@@ -3,7 +3,7 @@ Serves https on 127.0.0.1:443 for github.com and api.github.com (tools/demo.sh p
 Only the requests the deck needs: device login, user, repos, issues, PRs, git over smart HTTP.
 Usage: python3 mock_github.py REPO_DIR CERT_DIR"""
 import http.server, json, os, subprocess, sys, re, shutil, gzip
-ROOT = sys.argv[1]  # bare repos live in ROOT/kim/name.git
+ROOT = os.path.realpath(sys.argv[1])  # bare repos live in ROOT/kim/name.git
 CERTS = sys.argv[2]  # chain.crt and srv.key from tools/demo.sh
 import datetime
 NOW = (datetime.datetime.utcnow() - datetime.timedelta(minutes=3)).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -43,8 +43,32 @@ def next_num(repo):
     return CNT[repo]
 
 
+# Only these local teaching fixtures exist in demo.py and practice.py.
+OWNER_DIR = os.path.join(ROOT, "kim")
+REPOS = {key: os.path.join(OWNER_DIR, key + ".git")
+         for key in ("team-intro", "hello-git", "my-notes")}
+
+
+def fixture_repo(owner, name):
+    if owner != "kim" or not isinstance(name, str):
+        return None
+    location = REPOS.get(name)
+    if not location or os.path.islink(OWNER_DIR) or os.path.islink(location):
+        return None
+    return location
+
+
 def head_oid(repo, br):
-    return subprocess.run(["git", "--git-dir", os.path.join(ROOT, "kim", repo + ".git"), "rev-parse", br], capture_output=True, text=True).stdout.strip()
+    location = fixture_repo("kim", repo)
+    if not location or not valid_branch(br):
+        return ""
+    return subprocess.run(["git", "--git-dir", location, "rev-parse", "--verify", "refs/heads/" + br],
+                          capture_output=True, text=True, check=True).stdout.strip()
+
+
+def valid_branch(br):
+    return (isinstance(br, str) and bool(br) and "\x00" not in br
+            and subprocess.run(["git", "check-ref-format", "refs/heads/" + br]).returncode == 0)
 
 
 def pr_obj(n, inp):
@@ -62,10 +86,18 @@ def pr_obj(n, inp):
 
 def do_merge(p):
     import tempfile
-    d = tempfile.mkdtemp()
-    g = os.path.join(ROOT, "kim", p["repo"] + ".git")
+    g = fixture_repo("kim", p["repo"])
+    branch = p["headRefName"]
+    if not g or not valid_branch(branch):
+        raise ValueError("Unknown demo repository or branch")
     env = dict(os.environ, GIT_AUTHOR_NAME="kim", GIT_AUTHOR_EMAIL="kim@example.com", GIT_COMMITTER_NAME="GitHub", GIT_COMMITTER_EMAIL="noreply@github.com")
-    subprocess.run(f"git clone -q {g} {d}/w && cd {d}/w && git merge -q --no-ff origin/{p['headRefName']} -m 'Merge pull request #{p['number']} from kim/{p['headRefName']}' -m '{p['title']}' && git push -q origin main", shell=True, env=env)
+    with tempfile.TemporaryDirectory() as d:
+        checkout = os.path.join(d, "w")
+        subprocess.run(["git", "clone", "-q", "--", g, checkout], env=env, check=True)
+        message = f"Merge pull request #{p['number']} from kim/{branch}"
+        subprocess.run(["git", "merge", "-q", "--no-ff", "-m", message, "-m", p["title"],
+                        "refs/remotes/origin/" + branch], cwd=checkout, env=env, check=True)
+        subprocess.run(["git", "push", "-q", "origin", "main"], cwd=checkout, env=env, check=True)
     p["state"] = "MERGED"
 
 
@@ -92,6 +124,10 @@ class H(http.server.BaseHTTPRequestHandler):
 
     def git(self, b):
         path, _, qs = self.path.partition("?")
+        match = re.fullmatch(r"/kim/([A-Za-z0-9_-]+)(?:\.git)?/(info/refs|git-upload-pack|git-receive-pack)", path)
+        if not match or not fixture_repo("kim", match[1]):
+            return self.send_json(404, {"message": "Not Found"})
+        path = f"/kim/{match[1]}.git/{match[2]}"
         if self.headers.get("Content-Encoding") == "gzip":
             b = gzip.decompress(b)
         env = dict(os.environ, GIT_PROJECT_ROOT=ROOT, GIT_HTTP_EXPORT_ALL="1", PATH_INFO=path, QUERY_STRING=qs,
@@ -132,7 +168,9 @@ class H(http.server.BaseHTTPRequestHandler):
         m2 = re.match(r"^/repos/([^/]+)/([^/?]+)/readme", path)
         if m2:
             import base64
-            d = os.path.join(ROOT, m2[1], m2[2] + ".git")
+            d = fixture_repo(m2[1], m2[2])
+            if not d:
+                return self.send_json(404, {"message": "Not Found"})
             txt = subprocess.run(["git", "--git-dir", d, "show", "main:README.md"], capture_output=True).stdout
             if not txt:
                 return self.send_json(404, {"message": "Not Found"})
@@ -151,7 +189,10 @@ class H(http.server.BaseHTTPRequestHandler):
             if "delete_repo" not in STATE["scopes"]:
                 return self.send_json(403, {"message": "Must have admin rights to Repository.",
                                             "documentation_url": "https://docs.github.com/rest/repos/repos#delete-a-repository", "status": "403"})
-            shutil.rmtree(os.path.join(ROOT, m[1], m[2] + ".git"), ignore_errors=True)
+            target = fixture_repo(m[1], m[2])
+            if not target or m[2] != "my-notes" or not os.path.isdir(target):
+                return self.send_json(404, {"message": "Not Found"})
+            shutil.rmtree(target)
             self.send_response(204)
             self.send_header("X-Oauth-Scopes", STATE["scopes"])
             self.end_headers()
@@ -165,7 +206,7 @@ class H(http.server.BaseHTTPRequestHandler):
         own, name = var.get("owner", "kim"), var.get("name") or var.get("repo", "")
         u = f"https://github.com/{own}/{name}"
         if "__type(" in text:
-            names = re.findall(r'(\w+): __type\(name: "(\w+)"\)', text)
+            names = re.findall(r'\b(\w{1,128}): __type\(name: "(\w{1,128})"\)', text)
             return {"data": {a: {"fields": [{"name": f} for f in FIELDS.get(t, [])]} for a, t in names}}
         if "createIssue" in text:
             inp = var["input"]; n = next_num(inp["repositoryId"][2:])
@@ -201,10 +242,14 @@ class H(http.server.BaseHTTPRequestHandler):
         if "createRepository" in text:
             inp = var.get("input", {})
             nm = inp.get("name")
-            subprocess.run(["git", "init", "-q", "--bare", "-b", "main", os.path.join(ROOT, "kim", nm + ".git")])
+            target = fixture_repo("kim", nm)
+            if not target or nm != "my-notes" or os.path.exists(target):
+                return {"errors": [{"message": "Invalid demo repository"}]}
+            subprocess.run(["git", "init", "-q", "--bare", "-b", "main", target], check=True)
             return {"data": {"createRepository": {"repository": repo_obj("kim", nm, inp.get("visibility") == "PRIVATE")}}}
         if "repositories(" in text:
-            nodes = [repo_obj("kim", d[:-4]) for d in sorted(os.listdir(os.path.join(ROOT, "kim")))]
+            nodes = [repo_obj("kim", n) for n in sorted(REPOS)
+                     if fixture_repo("kim", n) and os.path.isdir(REPOS[n])]
             conn = {"totalCount": len(nodes), "nodes": nodes, "pageInfo": {"hasNextPage": False, "endCursor": None}}
             return {"data": {"viewer": {"login": "kim"}, "owner": {"login": "kim", "repositories": conn}, "repositoryOwner": {"login": "kim", "repositories": conn}}}
         al = re.findall(r'(repo_\d+): repository\(owner: "([^"]+)", name: "([^"]+)"\)', text)
@@ -214,7 +259,8 @@ class H(http.server.BaseHTTPRequestHandler):
                 d[a] = repo_obj(o, n)
             return {"data": d}
         if "repository(" in text:
-            if name and not os.path.isdir(os.path.join(ROOT, own, name + ".git")):
+            target = fixture_repo(own, name)
+            if name and (not target or not os.path.isdir(target)):
                 return {"data": {"repository": None}, "errors": [{"type": "NOT_FOUND", "path": ["repository"], "message": f"Could not resolve to a Repository with the name '{own}/{name}'."}]}
             return {"data": {"repository": repo_obj(own, name)}}
         if "viewer" in text:
@@ -225,8 +271,10 @@ class H(http.server.BaseHTTPRequestHandler):
 
 
 import ssl
-srv = http.server.ThreadingHTTPServer(("127.0.0.1", 443), H)
-ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
-ctx.load_cert_chain(os.path.join(CERTS, "chain.crt"), os.path.join(CERTS, "srv.key"))
-srv.socket = ctx.wrap_socket(srv.socket, server_side=True)
-srv.serve_forever()
+if __name__ == "__main__":
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 443), H)
+    ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+    ctx.minimum_version = ssl.TLSVersion.TLSv1_2
+    ctx.load_cert_chain(os.path.join(CERTS, "chain.crt"), os.path.join(CERTS, "srv.key"))
+    srv.socket = ctx.wrap_socket(srv.socket, server_side=True)
+    srv.serve_forever()

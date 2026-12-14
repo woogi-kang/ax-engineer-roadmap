@@ -145,7 +145,7 @@ def toks(line, st):
             if m:
                 out.append((m.group(), E_VAL)); i += len(m.group()); continue
             out.append((line[i], E_TXT)); i += 1; continue
-        m = re.match(r'<!--.*?-->', line[i:])
+        m = re.match(r'<!--[\s\S]*?--!?>', line[i:])
         if m:
             out.append((m.group(), E_COM)); i += len(m.group()); continue
         m = re.match(r'<!(doctype)', line[i:], re.I)

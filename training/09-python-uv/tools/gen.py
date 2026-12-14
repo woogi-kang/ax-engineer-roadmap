@@ -740,7 +740,7 @@ cmpr = [("파이썬 설치", "python.org에서 받아 설치", "없으면 uv가 
         ("실행", "python main.py", "uv run main.py", True), ("패키지 빼기", "pip uninstall fastapi  (10개 남아요)", "uv remove fastapi  (11개 다 빠져요)", True)]
 rws = []
 for job, old_, new, cmd in cmpr:
-    om = "" if old_.startswith("python.org") else f"font-family:{MONO};"
+    om = "" if job == "파이썬 설치" else f"font-family:{MONO};"
     nm = f"font-family:{MONO};font-weight:700;color:{TEAL}" if cmd else f"font-weight:700;color:{TEAL}"
     rws.append([(job, "font-weight:700;font-size:28px"), (e(old_), f"{om}font-size:26px;color:#8A6A33"), (e(new), f"{nm};font-size:27px")])
 tb, top = hrows(96, 210, [380, 720, 628], rws, 90, header=["할 일", "예전 (따라 치지 않아요)", "uv"], hcolors=[GRAY, OR, TEAL], rid="cmp",

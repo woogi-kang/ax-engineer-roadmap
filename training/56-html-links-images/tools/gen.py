@@ -135,7 +135,7 @@ def arrowline(x1, y1, x2, y2, color, width=4, attrs="", dash=None, head_=True, c
 
 
 # ---------- HTML code colored like VS Code ----------
-TOK = re.compile(r'(<!--.*?-->)|(<!doctype[^>]*>)|(</?)([a-zA-Z0-9]+)|(\s+)([a-zA-Z-]+)(=)("[^"]*")|(\s+)([a-zA-Z-]+)(?=[\s/>])|(/?>)|([^<]+)', re.I)
+TOK = re.compile(r'(<!--[\s\S]*?--!?>)|(<!doctype[^>]*>)|(</?)([a-zA-Z0-9]+)|(\s+)([a-zA-Z-]+)(=)("[^"]*")|(\s+)([a-zA-Z-]+)(?=[\s/>])|(/?>)|([^<]+)', re.I)
 
 
 def hcode(line, marks=None):

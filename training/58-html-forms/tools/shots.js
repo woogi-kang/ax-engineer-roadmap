@@ -3,7 +3,7 @@
 // Run through demo.sh: it starts a file server at 127.0.0.1:3000 (the address Live Preview uses) and xvfb.
 // Every picture is the whole window, cut to H css pixels tall, at device scale 2.
 const { chromium } = require('playwright');
-const { execSync } = require('child_process');
+const { execFileSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 
@@ -26,8 +26,8 @@ async function snap(page, name, h, blur = false) {
   if (blur) await page.evaluate(() => document.activeElement && document.activeElement.blur());
   await page.waitForTimeout(700);
   const tmp = path.join(IMG, '_root.png');
-  execSync(`import -window root ${tmp}`);
-  execSync(`convert ${tmp} -crop ${WIN_W * S}x${h * S}+0+0 +repage ${path.join(IMG, name + '.png')}`);
+  execFileSync('import', ['-window', 'root', tmp]);
+  execFileSync('convert', [tmp, '-crop', `${WIN_W * S}x${h * S}+0+0`, '+repage', path.join(IMG, name + '.png')]);
   fs.rmSync(tmp);
   LOG.push(`[${name}] ${page.url()}`);
   BOX[name] = await page.evaluate(() => ({
