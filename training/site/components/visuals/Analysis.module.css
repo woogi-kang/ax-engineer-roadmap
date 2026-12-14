@@ -9,7 +9,7 @@
 }
 
 .control { display: block; cursor: pointer; font-weight: 600; }
-.control strong, .outcome strong { color: var(--accent); }
+.control strong, .outcome strong { color: var(--ac); }
 .heading, .limits, .outcome {
   display: flex;
   align-items: baseline;
@@ -24,7 +24,7 @@
   margin: 0;
   height: 44px;
   cursor: pointer;
-  accent-color: var(--accent);
+  accent-color: var(--ac);
 }
 
 .limits, .legend { color: var(--sub); font-size: 13px; font-weight: 400; }
@@ -37,11 +37,11 @@
   height: 20px;
   margin-block: 7px;
   border-radius: 4px;
-  background: var(--sunken);
+  background: var(--code);
 }
 
-.work { background: var(--accent); }
-.machine { background: var(--run); }
+.work { background: var(--ac); }
+.machine { background: var(--ok); }
 .wait {
   background: repeating-linear-gradient(120deg, var(--sub) 0 2px, var(--line) 2px 5px);
 }
@@ -68,5 +68,5 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .track span { transition: width var(--dur-fast) var(--ease-arrive); }
+  .track span { transition: width var(--t-fast) cubic-bezier(.25,.8,.25,1); }
 }

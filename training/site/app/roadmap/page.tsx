@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ChevronRight } from "lucide-react";
 import { load } from "@/lib/content";
 import { roadmap } from "@/lib/roadmap";
 import { topicChapters, links } from "@/lib/links";
 import { chapterLogo, type LogoKey } from "@/lib/logos";
-import { ArrowRight } from "lucide-react";
-import { stageCount } from "@/lib/home";
-import { Diff, Ic, Logos, More } from "@/components/ui";
+import { Diff, Logos, More, PageHead, SecHead } from "@/components/ui";
 import "./roadmap.css";
 
 export const metadata: Metadata = { title: "로드맵" };
@@ -27,87 +26,102 @@ export default function RoadmapPage() {
   const byNo = new Map(load().chapters.map((c) => [c.no, c]));
   const logos = (nos: string[]): LogoKey[] => [...new Set(nos.map((n) => chapterLogo(n, byNo.get(n)!.track)))];
   return (
-    <div className="pathways-roadmap">
-      <h1>학습 로드맵</h1>
-      <p className="lede">지금 내 상황과 가까운 경로를 고르세요. 이미 아는 부분은 건너뛰어도 돼요.</p>
+    <div className="rm">
+      <PageHead title="학습 로드맵" lede="지금 내 상황과 가까운 경로를 고르세요. 이미 아는 부분은 건너뛰어도 돼요." />
       <nav className="rm-jump" aria-label="학습 경로">
         <Link href="/start/">처음 시작하는 분께</Link>
-        <a href="#stages">로드맵 5단계 보기 <ArrowRight size={15} aria-hidden /></a>
+        <a href="#stages">로드맵 5단계 보기</a>
       </nav>
-      {paths.map((path) => (
-        <section className="study-path" key={path.title}>
-          <h2>{path.title}</h2>
-          <p>{path.goal}</p>
-          <ol>
-            {path.steps.map(([title, href], i) => (
-              <li key={href}>
-                {i > 0 && <ArrowRight size={14} aria-hidden />}
-                <Link href={href}>{title}</Link>
-              </li>
-            ))}
-          </ol>
-        </section>
-      ))}
-      <h2 id="stages">AX 엔지니어 로드맵</h2>
-      <p className="lede">다섯 단계를 차례로 따라가요. 주제 옆의 로고는 먼저 익힐 기초 강의를 가리켜요.</p>
-      <nav className="rm-jump" aria-label="단계 바로 가기">
-        {r.stages.map((s) => <a href={`#stage-${s.no}`} key={s.no}>{s.no}단계</a>)}
-      </nav>
-      {r.stages.map((s) => (
-        <section key={s.no} className="stage" id={`stage-${s.no}`}>
-          <div className="th">
-            <div>
-              <span className="eyebrow">
-                {s.no}단계 · {stageCount(s.no)}
-              </span>
-              <h3>{s.title}</h3>
-            </div>
+
+      <section className="sec rm-paths">
+        <SecHead title="상황별 경로" />
+        {paths.map((path) => (
+          <div className="rm-path study-path" key={path.title}>
+            <h3>{path.title}</h3>
+            <p>{path.goal}</p>
+            <ol>
+              {path.steps.map(([title, href], i) => (
+                <li key={href}>
+                  {i > 0 && <ChevronRight aria-hidden />}
+                  <Link href={href}>{title}</Link>
+                </li>
+              ))}
+            </ol>
           </div>
-          <div className="rm-topics">
-            {s.no === 5
-              ? r.cases.map((c) => (
-                  <Link key={c.id} className="tp" href={`/library/cases/${c.id}/`}>
-                    <span className="hd">
-                      <b>{c.t}</b>
-                    </span>
-                    <span className="rm-cf">
-                      <Diff v={c.diff} />
-                      <span className="muted">{c.area}</span>
-                      {c.runnable && (
-                        <span className="run">
-                          <Ic n="play" />
-                          실행 예제
+        ))}
+      </section>
+
+      <section className="sec">
+        <h2 id="stages">AX 엔지니어 로드맵</h2>
+        <p className="lede">다섯 단계를 차례로 따라가요. 주제 옆의 로고는 먼저 익힐 기초 강의를 가리켜요.</p>
+        <nav className="rm-jump" aria-label="단계 바로 가기">
+          {r.stages.map((s) => (
+            <a href={`#stage-${s.no}`} key={s.no}>
+              {s.no}단계
+            </a>
+          ))}
+        </nav>
+        {r.stages.map((s) => (
+          <section key={s.no} className="rm-stage" id={`stage-${s.no}`}>
+            <h3>
+              <span className="rm-sno">{s.no}단계</span> {s.title}
+            </h3>
+            <ul className="rows">
+              {s.no === 5
+                ? r.cases.map((c) => (
+                    <li key={c.id}>
+                      <Link className="row" href={`/library/cases/${c.id}/`}>
+                        <span className="tx">
+                          <b>{c.t}</b>
+                          <span>{c.area}</span>
                         </span>
-                      )}
-                    </span>
-                  </Link>
-                ))
-              : s.topics.map((t) => {
-                  const nos = topicChapters(t.slug);
-                  const soon = links().byTopic[t.slug]?.soon;
-                  return (
-                    <Link key={t.slug} className="tp" href={`/roadmap/${t.slug}/`}>
-                      <span className="hd">
-                        <span className="rm-num">{s.no}.{t.n}</span>
-                        <b>{t.t}</b>
-                      </span>
-                      {t.kind === "project" && t.q && <small className="rm-q">{t.q}</small>}
-                      {nos.length ? <Logos ks={logos(nos)} size={22} /> : t.kind === "area" ? <span className="soon">강의 준비 중{soon ? `: ${soon}` : ""}</span> : null}
-                    </Link>
-                  );
-                })}
-          </div>
-          <More label={s.checks.length ? "단계 설명과 점검 질문" : "단계 설명"}>
-            <p>{s.lede}</p>
-            {s.checks.map((c) => (
-              <p key={c} style={{ display: "flex", gap: 8 }}>
-                <Ic n="circle-check" />
-                <span>{c}</span>
-              </p>
-            ))}
-          </More>
-        </section>
-      ))}
+                        <span className="meta">
+                          {c.runnable && <span className="badge ok">실행 예제</span>}
+                          <Diff v={c.diff} />
+                        </span>
+                        <ChevronRight className="go" aria-hidden />
+                      </Link>
+                    </li>
+                  ))
+                : s.topics.map((t) => {
+                    const nos = topicChapters(t.slug);
+                    const soon = links().byTopic[t.slug]?.soon;
+                    return (
+                      <li key={t.slug}>
+                        <Link className="row" href={`/roadmap/${t.slug}/`}>
+                          <span className="no">
+                            {s.no}.{t.n}
+                          </span>
+                          <span className="tx">
+                            <b>{t.t}</b>
+                            {t.kind === "project" && t.q && <span>{t.q}</span>}
+                          </span>
+                          {nos.length ? (
+                            <span className="meta">
+                              <Logos ks={logos(nos)} size={22} />
+                            </span>
+                          ) : t.kind === "area" ? (
+                            <span className="meta">강의 준비 중{soon ? `: ${soon}` : ""}</span>
+                          ) : null}
+                          <ChevronRight className="go" aria-hidden />
+                        </Link>
+                      </li>
+                    );
+                  })}
+            </ul>
+            <More label={s.checks.length ? "단계 설명과 점검 질문" : "단계 설명"}>
+              <p>{s.lede}</p>
+              {s.checks.length > 0 && (
+                <ul className="rm-checks">
+                  {s.checks.map((c) => (
+                    <li key={c}>{c}</li>
+                  ))}
+                </ul>
+              )}
+            </More>
+          </section>
+        ))}
+      </section>
     </div>
   );
 }

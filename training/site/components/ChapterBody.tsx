@@ -110,7 +110,7 @@ export default async function ChapterBody({
       {(!!related?.length || topics.length > 0 || applied.length > 0) && (
         <nav className="lesson-related" aria-label="관련 학습">
           {related?.map(r => <Link key={r.dir} href={`/chapters/${r.dir}/`}>관련 강의 · {r.no} {r.title}</Link>)}
-          {dir === "extras/agent-harness" && <Link href="/tips/harness/">하네스 실전 심화</Link>}
+          {dir === "extras/agent-harness" && <Link href="/tips/harness/">에이전트 심화</Link>}
           {topics.map(t => <Link key={t.slug} href={`/roadmap/${t.slug}/`}>로드맵 {t.stage}단계 · {t.t}</Link>)}
           {applied.map(p => <Link key={p.slug} href={`/ax/projects/${p.slug}/`}>AX 실습 · {p.title}</Link>)}
         </nav>

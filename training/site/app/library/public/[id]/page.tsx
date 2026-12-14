@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { roadmap, ghBlob } from "@/lib/roadmap";
 import { renderRoadmapMd } from "@/lib/markdown";
 import { library, regionKo, stageTone, verifyTone, IND_KO } from "@/lib/library";
-import { caseIcon } from "@/lib/site";
-import { Crumb, Ic, More, SecHead } from "@/components/ui";
+import { More, PageHead, SecHead } from "@/components/ui";
 import OrgMark from "@/components/OrgMark";
 import "../../library.css";
 
@@ -20,20 +19,6 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return { title: `${p?.org ?? ""}: ${p?.w ?? ""} · 공개 AX 사례` };
 }
 
-/** 굵은 이름마다 아이콘 */
-const PART_ICON: Record<string, string> = {
-  문제: "circle-exclamation-point",
-  "공개된 업무": "briefcase",
-  "확인된 흐름": "workflow",
-  "업무와 판단": "scale",
-  "AI의 역할": "bot",
-  "사람의 판단": "user-check",
-  "운영 경계": "shield",
-  "운영 통제": "shield-check",
-  "평가 방식": "gauge",
-  "기존 기록의 흐름": "clock",
-  "초기 흐름과 발표": "clock",
-};
 const RESULT = ["공개 결과", "이후 확인된 변화"];
 const LEARN = ["로드맵에서 배울 점", "실습에서 물을 점"];
 const EVID = ["근거와 한계", "주장 기록"];
@@ -65,57 +50,35 @@ export default async function PublicCasePage({ params }: Params) {
 
   return (
     <>
-      <Crumb items={[["사례와 자료", "/cases/"], ["공개 AX 사례", "/library/public/"], [p.org]]} />
-      <header className="lb-hero">
-        <OrgMark id={p.id} org={p.org} size="lg" />
+      <PageHead crumb={[["사례·자료", "/cases/"], ["공개 AX 사례", "/library/public/"], [p.org]]} icon={<OrgMark id={p.id} org={p.org} size="lg" />} title={p.org} lede={p.w} />
+
+      <dl className="lb-sum">
         <div>
-          <p className="lb-hero-e">
+          <dt>분류</dt>
+          <dd>
             <span className="mono">{p.id}</span> · {regionKo(p.region)} · {IND_KO[p.ind] ?? p.ind}
-          </p>
-          <h1>{p.org}</h1>
-          <p className="lb-hero-w">{p.w}</p>
+          </dd>
         </div>
-      </header>
-
-      <div className="lb-axes">
-        <div className="tile">
-          <small>도입 단계</small>
-          <span className={`badge lg ${stageTone(p.stage)}`}>{lib.stageKo(p.stage)}</span>
+        <div>
+          <dt>도입 단계와 성과</dt>
+          <dd>
+            <span className={`badge ${stageTone(p.stage)}`}>{lib.stageKo(p.stage)}</span> <span className={`badge ${verifyTone(p.verify)}`}>{lib.verifyKo(p.verify)}</span>
+          </dd>
         </div>
-        <div className="tile">
-          <small>성과 검증</small>
-          <span className={`badge lg ${verifyTone(p.verify)}`}>{lib.verifyKo(p.verify)}</span>
+        <div>
+          <dt>출처</dt>
+          <dd>
+            {lib.sourceKo(p.source)} <span className="muted lb-num">· 원문 확인 {p.checked}</span>
+          </dd>
         </div>
-        <div className="tile">
-          <small>출처</small>
-          <span className="badge lg">{lib.sourceKo(p.source)}</span>
-        </div>
-        <div className="tile">
-          <small>원문 확인일</small>
-          <b className="lb-num">{p.checked}</b>
-        </div>
-      </div>
-
-      {results.length > 0 && (
-        <section className="lb-result">
-          <Ic n="megaphone" />
-          <div>
-            <small>회사가 발표한 결과</small>
-            {resultsH.map((h, n) => (
-              <div key={n} className="prose" dangerouslySetInnerHTML={{ __html: h }} />
-            ))}
-          </div>
-        </section>
-      )}
+      </dl>
 
       <section className="sec">
         <SecHead title="업무는 이렇게 흘러가요" />
         <ol className="lb-flow">
           {steps.map((s, n) => (
             <li key={s.label}>
-              <span className="lb-flow-i">
-                <Ic n={PART_ICON[s.label] ?? "circle-dot"} />
-              </span>
+              <span className="lb-wn">{n + 1}</span>
               <div>
                 <b>{s.label}</b>
                 <div className="prose" dangerouslySetInnerHTML={{ __html: stepsH[n] }} />
@@ -125,13 +88,11 @@ export default async function PublicCasePage({ params }: Params) {
         </ol>
       </section>
 
-      {learns.length > 0 && (
-        <section className="lb-check lb-check-lg">
-          <small>
-            <Ic n="list-checks" />내 설계에서 볼 것
-          </small>
-          {learnsH.map((h, n) => (
-            <div key={n} className="prose" dangerouslySetInnerHTML={{ __html: h }} />
+      {results.length > 0 && (
+        <section className="sec">
+          <SecHead title="회사가 발표한 결과" />
+          {resultsH.map((h, n) => (
+            <div key={n} className="prose lb-body" dangerouslySetInnerHTML={{ __html: h }} />
           ))}
         </section>
       )}
@@ -139,10 +100,10 @@ export default async function PublicCasePage({ params }: Params) {
       <section className="sec">
         <SecHead title="근거와 한계" />
         {evidH.map((h, n) => (
-          <div key={n} className="prose lb-evid" dangerouslySetInnerHTML={{ __html: h }} />
+          <div key={n} className="prose lb-body" dangerouslySetInnerHTML={{ __html: h }} />
         ))}
         {p.notes.length > 0 && (
-          <More label={`추가 확인과 정정 ${p.notes.length}건`}>
+          <More label="추가 확인과 정정">
             <ul className="lb-notes">
               {p.notes.map((x, n) => (
                 <li key={n}>
@@ -153,56 +114,77 @@ export default async function PublicCasePage({ params }: Params) {
             </ul>
           </More>
         )}
-        <div className="lb-links">
-          {p.urls.map((u) => (
-            <a key={u} href={u} target="_blank" rel="noopener">
-              <ExternalLink aria-hidden="true" />
-              <span>
-                <b>{host(u)}</b>
-                <small>{decodeURI(u.replace(/^https?:\/\/[^/]+/, "")).slice(0, 60) || "/"}</small>
-              </span>
-            </a>
+      </section>
+
+      {learns.length > 0 && (
+        <section className="callout lb-callout">
+          <b>내 설계에서 볼 것</b>
+          {learnsH.map((h, n) => (
+            <div key={n} className="prose" dangerouslySetInnerHTML={{ __html: h }} />
           ))}
-        </div>
+        </section>
+      )}
+
+      <section className="sec">
+        <SecHead title="출처" />
+        <ul className="rows">
+          {p.urls.map((u) => (
+            <li key={u}>
+              <a className="row" href={u} target="_blank" rel="noopener">
+                <span className="tx">
+                  <b>{host(u)}</b>
+                  <span className="lb-url">{decodeURI(u.replace(/^https?:\/\/[^/]+/, "")).slice(0, 80) || "/"}</span>
+                </span>
+                <ChevronRight className="go" aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p className="lb-note">
+          원본: <a className="lk" href={ghBlob(src)}>research/public-ax-cases.md</a>. 주장마다 날짜, 표본, 방법, 한계는 <a className="lk" href={ghBlob("research/public-ax-cases.json")}>public-ax-cases.json</a>에 있어요.
+        </p>
       </section>
 
       {related.length > 0 && (
         <section className="sec">
           <SecHead title="비슷한 업무를 직접 설계해 봐요" />
-          <div className="lb-rels">
+          <ul className="rows">
             {related.map((c) => (
-              <Link key={c.id} className="tile lb-relc" href={`/library/cases/${c.id}/`}>
-                <Ic n={caseIcon(c.area)} />
-                <span>
-                  <small>업무 사례 · {c.area}</small>
-                  <b>{c.t}</b>
-                </span>
-              </Link>
+              <li key={c.id}>
+                <Link className="row" href={`/library/cases/${c.id}/`}>
+                  <span className="tx">
+                    <b>{c.t}</b>
+                    <span>업무 사례 · {c.area}</span>
+                  </span>
+                  <ChevronRight className="go" aria-hidden="true" />
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
       )}
 
       {same.length > 0 && (
         <section className="sec">
-          <SecHead title={`같은 산업의 공개 사례 (${IND_KO[p.ind] ?? p.ind})`} />
-          <div className="lb-orgs lb-orgs-sm">
+          <SecHead title={`같은 산업의 공개 사례: ${IND_KO[p.ind] ?? p.ind}`} />
+          <ul className="rows">
             {same.map((x) => (
-              <Link key={x.id} href={`/library/public/${x.id}/`} className="lb-org-card">
-                <OrgMark id={x.id} org={x.org} size="sm" />
-                <span className="lb-org-b">
-                  <b>{x.org}</b>
-                  <span className="lb-org-w">{x.w}</span>
-                </span>
-              </Link>
+              <li key={x.id}>
+                <Link className="row" href={`/library/public/${x.id}/`}>
+                  <span className="tx">
+                    <b>{x.org}</b>
+                    <span>{x.w}</span>
+                  </span>
+                  <span className="meta">
+                    <OrgMark id={x.id} org={x.org} />
+                  </span>
+                  <ChevronRight className="go" aria-hidden="true" />
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
       )}
-
-      <p className="lb-note">
-        원본: <a className="lk" href={ghBlob(src)}>research/public-ax-cases.md</a>. 주장마다 날짜, 표본, 방법, 한계는 <a className="lk" href={ghBlob("research/public-ax-cases.json")}>public-ax-cases.json</a>에 있어요.
-      </p>
 
       <nav className="pn" aria-label="이전, 다음 공개 사례">
         {prev ? (

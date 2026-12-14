@@ -1,19 +1,20 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
-import { Search, X } from "lucide-react";
+import { Search } from "lucide-react";
 
-export type LibOpt = { value: string; label: string; icon?: React.ReactNode; count?: number };
+export type LibOpt = { value: string; label: string; icon?: React.ReactNode };
 export type LibGroup = {
   /** 주소 뒤 ?키=값의 키이자, 칸의 data-키 이름 */
   key: string;
   label: string;
   options: LibOpt[];
-  /** chips: 버튼 줄, select: 고르기 상자(값이 많을 때) */
-  kind?: "chips" | "select";
+  /** chips: 칩 줄, select: 고르기 상자(값이 많을 때), toggle: 켜고 끄는 칩 하나(options 첫 값) */
+  kind?: "chips" | "select" | "toggle";
 };
 
 /**
- * 사례와 자료 화면의 거르기. 거르기 묶음 여러 개와 찾기 칸을 같이 써요(모두 맞는 칸만 보여요).
+ * 사례·자료 화면의 거르기 줄(DESIGN.md 4절 .filters). 찾기 칸 → 칩 → 고르기 상자 → 결과 개수 순서로 한 줄에 둬요.
+ * 묶음 여러 개와 찾기 칸을 같이 써요(모두 맞는 칸만 보여요).
  * target 안의 칸에는 data-<키>="값 값"과 찾을 글자 data-q를 달아요.
  * 고른 값은 주소 뒤 ?키=값에 남아서 링크로 나눌 수 있어요.
  */
@@ -63,61 +64,54 @@ export default function LibFilter({ target, groups, search, unit = "개" }: { ta
 
   const set = (k: string, x: string) => setV((o) => ({ ...o, [k]: x }));
   const dirty = q.trim() !== "" || groups.some((g) => v[g.key] !== "all");
+  const of = (k: LibGroup["kind"]) => groups.filter((g) => (g.kind ?? "chips") === k);
 
   return (
-    <div className="lf">
+    <div className="filters lf">
       {search && (
-        <label className="lf-q">
+        <label className="search-in">
           <Search aria-hidden="true" />
           <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={search} aria-label={search} />
         </label>
       )}
-      {groups
-        .filter((g) => g.kind !== "select")
-        .map((g) => (
-          <div key={g.key} className="lf-row">
-            <span className="lf-l">{g.label}</span>
-            <div className="fchips" role="group" aria-label={g.label}>
-              <button type="button" aria-pressed={v[g.key] === "all"} onClick={() => set(g.key, "all")}>
-                전체
-              </button>
-              {g.options.map((o) => (
-                <button key={o.value} type="button" aria-pressed={v[g.key] === o.value} onClick={() => set(g.key, o.value)}>
-                  {o.icon}
-                  {o.label}
-                  {o.count !== undefined ? <span className="lf-n"> {o.count}</span> : null}
-                </button>
-              ))}
-            </div>
-          </div>
-        ))}
-      {groups.some((g) => g.kind === "select") && (
-        <div className="lf-sels">
-          {groups
-            .filter((g) => g.kind === "select")
-            .map((g) => (
-              <label key={g.key} className={v[g.key] !== "all" ? "lf-sel on" : "lf-sel"}>
-                <span>{g.label}</span>
-                <select value={v[g.key]} onChange={(e) => set(g.key, e.target.value)}>
-                  <option value="all">전체</option>
-                  {g.options.map((o) => (
-                    <option key={o.value} value={o.value}>
-                      {o.label}
-                      {o.count !== undefined ? ` (${o.count})` : ""}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            ))}
+      {of("chips").map((g) => (
+        <div key={g.key} className="fchips" role="group" aria-label={g.label}>
+          <button type="button" aria-pressed={v[g.key] === "all"} onClick={() => set(g.key, "all")}>
+            전체
+          </button>
+          {g.options.map((o) => (
+            <button key={o.value} type="button" aria-pressed={v[g.key] === o.value} onClick={() => set(g.key, o.value)}>
+              {o.icon}
+              {o.label}
+            </button>
+          ))}
         </div>
-      )}
-      <div className="lf-st" aria-live="polite">
-        {shown !== null && (
-          <span>
-            {shown === total ? `${total}${unit}` : `${total}${unit} 중 ${shown}${unit}`}
-            {shown === 0 && " · 맞는 자료가 없어요"}
-          </span>
-        )}
+      ))}
+      {of("toggle").map((g) => {
+        const o = g.options[0];
+        const on = v[g.key] === o.value;
+        return (
+          <div key={g.key} className="fchips" role="group" aria-label={g.label}>
+            <button type="button" aria-pressed={on} onClick={() => set(g.key, on ? "all" : o.value)}>
+              {o.icon}
+              {o.label}
+            </button>
+          </div>
+        );
+      })}
+      {of("select").map((g) => (
+        <select key={g.key} className="sel" aria-label={g.label} value={v[g.key]} onChange={(e) => set(g.key, e.target.value)} data-on={v[g.key] !== "all" ? "" : undefined}>
+          <option value="all">{g.label} 전체</option>
+          {g.options.map((o) => (
+            <option key={o.value} value={o.value}>
+              {o.label}
+            </option>
+          ))}
+        </select>
+      ))}
+      <span className="count" aria-live="polite">
+        {shown !== null && (shown === total ? `${total}${unit}` : `${total}${unit} 중 ${shown}${unit}`)}
+        {shown === 0 && " · 맞는 사례가 없어요"}
         {dirty && (
           <button
             type="button"
@@ -127,11 +121,10 @@ export default function LibFilter({ target, groups, search, unit = "개" }: { ta
               setQ("");
             }}
           >
-            <X aria-hidden="true" />
-            필터 초기화
+            조건 지우기
           </button>
         )}
-      </div>
+      </span>
     </div>
   );
 }

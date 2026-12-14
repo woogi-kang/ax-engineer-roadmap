@@ -17,14 +17,14 @@ export default function SideNav() {
         용어 사전
       </NavLink>
 
-      <NavLink href="/tips/">실전 심화와 번외 강의</NavLink>
+      <NavLink href="/tips/">실전 심화</NavLink>
 
       <h4>AX 실무</h4>
       <NavLink href="/ax/" exact={false}>
         AX 엔지니어링
       </NavLink>
       <NavLink href="/tips/harness/" exact={false}>
-        에이전트 실전 심화
+        에이전트 심화
       </NavLink>
 
       <h4>로드맵</h4>
@@ -76,7 +76,7 @@ export default function SideNav() {
         </NavFold>
       ))}
 
-      <h4>사례와 자료</h4>
+      <h4>사례·자료</h4>
       <NavLink href="/cases/">사례·자료 둘러보기</NavLink>
       {d.library.map((l) => (
         <NavLink key={l.key} href={l.href} exact={l.key === "cases"}>

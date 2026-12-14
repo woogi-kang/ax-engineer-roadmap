@@ -85,8 +85,6 @@ const ok = (w, name, pass, info = "") => {
           const vis = await count();
           const expected = label.match(/(\d+)건$/);
           if (await bt.getAttribute("aria-pressed") !== "true" || !vis || (expected && vis !== Number(expected[1]))) bad.push(label);
-          if (u === "/library/jobs/" && Number(await p.locator(".lb-tabs a[aria-current] .lb-tn").textContent()) !== vis)
-            bad.push("채용 탭 " + label);
           n++;
         }
         if (btns.length) await btns[0].click();

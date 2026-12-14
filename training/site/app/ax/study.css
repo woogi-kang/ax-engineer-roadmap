@@ -1,109 +1,82 @@
-.ax-study {
-  margin-inline: auto;
-  max-width: 810px;
-  --surface: var(--card);
-  --sunken: var(--code);
-  --line-strong: var(--line2);
-  --muted: var(--mute);
-  --accent: var(--ac);
-  --accent-soft: var(--ac-s);
-  --accent-ink: var(--ac-ink);
-  --error: var(--err);
-  --error-soft: var(--err-s);
-  --run: var(--ok);
-  --check: var(--warn);
-  --r-sm: 6px;
-  --r-md: 10px;
-  --r-lg: 14px;
-  --shadow-raised: 0 1px 2px rgba(29,35,48,.06), 0 2px 8px rgba(29,35,48,.06);
-  --ease-arrive: cubic-bezier(.25,.8,.25,1);
-  --dur-fast: 120ms;
-  --dur-ui: 220ms;
-}
-.ax-study [id] { scroll-margin-top: calc(var(--top-h) + 18px); }
+/* AX 엔지니어링 화면(/ax/, /ax/<주제>/, /ax/projects/<프로젝트>/, /ax/lab/). 값은 tokens.css의 디자인 시스템 v1만 써요.
+   폭은 .main이 정해요. 글이 긴 부분만 --w-text로 줄여요. */
+.ax-study [id] { scroll-margin-top: calc(var(--top-h) + var(--sp-5)); }
 .ax-study :is(input, select, textarea) { font: inherit; color: inherit; }
 .ax-study :is(button, select) { cursor: pointer; }
 .ax-study button:disabled { cursor: default; }
-.ax-study .study-label a:hover { text-decoration: underline; }
-.ax-study .study-sequence a:last-child { color: var(--ac); }
-.ax-study h1 { letter-spacing: -.035em; text-wrap: balance; font-size: clamp(27px, 3vw, 36px); }
-.ax-study .lede { margin-top: 10px; text-wrap: pretty; }
-.ax-study .course-link, .study-basics a { display: inline-flex; gap: 6px; align-items: center; font-size: 15px; line-height: 1.45; font-weight: 600; color: var(--accent); text-decoration: none; min-height: 44px; }
-.ax-study .course-link:hover, .study-basics a:hover, .study-sequence a:hover { text-decoration: underline; }
-.study-info > span { color: var(--sub); line-height: 1.56; font-size: 15px; }
-.study-entry:hover strong { color: var(--accent); }
-.study-section, .ax-check h2 { margin: 46px 0 12px; font-size: 21px; line-height: 1.45; font-weight: 700; letter-spacing: -.026em; }
-.study-list { border-block: 1px solid var(--line-strong); }
-.study-entry { display: flex; gap: 17px; padding: 17px 2px; text-decoration: none; color: var(--ink); align-items: center; line-height: 1.5; }
-.study-entry + .study-entry { border-top: 1px solid var(--line); }
 .ax-study svg { flex-shrink: 0; }
-.study-entry > svg:first-child { color: var(--accent); }
-.study-entry > svg:last-child { margin-left: auto; color: var(--muted); }
-.study-no { font: 500 13.5px var(--font-mono); font-variant-numeric: tabular-nums; color: var(--accent); white-space: nowrap; }
-.study-entry strong { font-size: 17px; font-weight: 650; letter-spacing: -.015em; }
-.study-info { display: grid; gap: 3px; min-width: 0; }
-.study-experiment { margin: 20px 0 0; background: var(--accent-soft); padding-inline: 18px; border-radius: var(--r-md); }
-.study-actions, .study-files, .study-basics { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; margin-top: 16px; }
-.study-actions .btn, .study-files .btn { height: 44px; }
-.study-files { gap: 10px; }
-.study-label, .study-basics span { display: flex; align-items: center; gap: 8px; color: var(--sub); font-size: 14px; font-weight: 550; }
-.study-label { margin-bottom: 10px; }
-.study-label a { text-decoration: none; }
-.ax-study .prose { margin-top: 34px; }
-.ax-study .prose > h2:first-child { border-top: none; padding-top: 0; }
-.ax-study .prose pre { white-space: pre; }
+
+/* 강의 본문: 도입 → 도해 → 교안 */
+.ax-intro { color: var(--sub); font-size: var(--fs-lede); line-height: var(--lh-body); max-width: var(--w-text); }
+.ax-intro h2 { color: var(--ink); font-size: var(--fs-h2); margin: 0 0 var(--sp-2); }
+.ax-intro p { margin: 0; }
+.ax-graphic { margin: var(--sp-6) 0 0; border-radius: var(--r-l); border: 1px solid var(--line); padding: clamp(14px, 3vw, 26px); background: var(--card); }
+.ax-study .prose { max-width: var(--w-text); font-size: var(--fs-body); line-height: var(--lh-body); margin-top: var(--sp-8); }
+.ax-study .prose > :first-child { margin-top: 0; }
+.ax-study .prose h2 { font-size: var(--fs-h2); margin: var(--sp-10) 0 var(--sp-3); padding: 0; border: none; }
+.ax-study .prose h3 { font-size: var(--fs-h3); margin: var(--sp-6) 0 var(--sp-2); }
+.ax-study .prose li + li { margin-top: var(--sp-2); }
+.ax-study .prose pre { white-space: pre; border-radius: var(--r-m); font-size: var(--fs-ui); }
+.ax-study .prose pre code { white-space: inherit; }
+.ax-study .prose pre:has(.language-text), .ax-study .prose pre:has(.language-bash) { white-space: pre-wrap; overflow-wrap: anywhere; }
 .ax-study .prose :not(pre) > code { overflow-wrap: anywhere; }
-.ax-study .prose blockquote { border-radius: 0; border-left: 3px solid var(--accent); background: var(--surface); color: var(--ink); }
-.ax-study .prose h2 { letter-spacing: -.03em; }
+.ax-study .prose blockquote { border-radius: 0; border-left: 3px solid var(--line2); background: none; color: var(--sub); }
 .ax-study .prose .table-wrap { max-width: 100%; }
 .ax-study .prose td { min-width: 5em; }
 .ax-study .prose td:last-child { min-width: 6em; }
-.ax-study #practice, .ax-check { margin-block: 36px; }
-.ax-check { padding-top: 24px; border-top: 1px solid var(--line-strong); }
-.ax-check h2 { margin: 0; }
-.ax-check p { margin: 12px 0; }
-.ax-check > p { font-size: 17px; font-weight: 550; }
-.ax-check button { display: block; width: 100%; text-align: left; background: var(--surface); border-radius: var(--r-sm); padding: 11px 14px; border: 1px solid var(--line); cursor: pointer; margin-top: 7px; line-height: 1.55; }
-.ax-check button:is(:hover,[aria-pressed="true"]) { border-color: var(--accent); }
-.ax-check button[aria-pressed="true"] { background: var(--accent-soft); }
-.ax-check [role="status"] { color: var(--sub); }
-.ax-check strong { color: var(--ink); }
-.study-sequence { display: flex; justify-content: space-between; align-items: flex-start; border-top: 1px solid var(--line-strong); padding-top: 18px; margin-top: 44px; gap: 18px; }
-.study-sequence a { display: flex; align-items: center; font-size: 15px; font-weight: 600; text-decoration: none; line-height: 1.5; gap: 8px; min-height: 44px; }
-.study-sequence a:first-child { color: var(--sub); }
-.study-sequence a:last-child { text-align: right; }
-@media (max-width: 680px) {
-  .study-info > span { font-size: 14px; }
-  .study-section { font-size: 20px; margin-top: 36px; }
-  .study-entry { gap: 12px; padding-block: 15px; }
-  .study-entry strong { font-size: 16px; }
-  .study-no { font-size: 12px; }
-  .ax-study .prose h2 { font-size: 21px; }
-  .study-experiment { padding-inline: 12px; }
-  .study-label { font-size: 13px; }
-  .ax-study .prose th, .ax-study .prose td { padding-inline: 9px; }
-  .study-basics { column-gap: 14px; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .study-entry > svg:last-child { transition: transform var(--dur-ui) var(--ease-arrive); }
-  .study-entry:hover > svg:last-child { transform: translateX(3px); }
-}
-.ax-study .prose pre:has(.language-text), .ax-study .prose pre:has(.language-bash) { white-space: pre-wrap; overflow-wrap: anywhere; }
-.ax-study .prose pre code { white-space: inherit; }
-.ax-study .study-section + p { margin-top: 0; color: var(--sub); }
-.ax-intro { color: var(--sub); font-size: 17px; line-height: 1.65; margin-top: 12px; }
-.ax-intro h2 { color: var(--ink); font-size: 20px; margin: 20px 0 6px; letter-spacing: -.02em; }
-.ax-intro p { margin: 0; }
-.ax-graphic { margin: 24px 0 0; border-radius: var(--r-lg); border: 1px solid var(--line); padding: clamp(14px, 3vw, 26px); background: var(--surface); }
-.ax-reading .prose { max-width: 730px; line-height: 1.78; margin-top: 42px; }
-.ax-reading .prose h2 { padding: 0; margin: 37px 0 12px; border: none; font-size: 22px; }
-.ax-reading .prose h3 { font-size: 18px; margin: 22px 0 8px; }
-.ax-reading .prose li + li { margin-top: 8px; }
-.ax-reading .prose > :first-child { margin-top: 0; }
-.ax-reading .prose :where(ol,ul) li::marker { color: var(--accent); font-weight: 600; }
+.ax-study .prose img { border-radius: var(--r-m); }
 @media (max-width: 600px) {
-  .ax-intro { font-size: 16px; }
-  .ax-intro h2, .ax-reading .prose h2 { font-size: 20px; line-height: 1.42; }
-  .ax-graphic { margin-top: 18px; }
-  .ax-reading .prose { margin-top: 32px; }
+  .ax-study .prose th, .ax-study .prose td { padding-inline: 9px; }
+}
+
+/* 실습 칸은 교안 두 부분 사이에 있어요 */
+.ax-study #practice { margin-block: var(--sp-8); }
+
+/* 실습 파일 */
+.ax-note { color: var(--sub); margin: 0 0 var(--sp-3); }
+.ax-files { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); }
+
+/* 확인 문제 */
+.ax-check { margin-top: var(--sp-14); max-width: var(--w-text); }
+.ax-check h2 { margin: 0 0 var(--sp-3); font-size: var(--fs-h2); }
+.ax-check > p { margin: 0 0 var(--sp-2); font-size: var(--fs-body); font-weight: var(--fw-semibold); }
+.ax-check button { display: block; width: 100%; text-align: left; background: var(--card); color: var(--ink); border: 1px solid var(--line2); border-radius: var(--r-m); padding: var(--sp-3) var(--sp-4); margin-top: var(--sp-2); font-size: var(--fs-body); line-height: var(--lh-snug); }
+.ax-check button:hover { border-color: var(--ac); }
+.ax-check button[aria-pressed="true"] { background: var(--ac-s); border-color: var(--ac-line); color: var(--ac); }
+.ax-check [role="status"] { color: var(--sub); }
+.ax-check [role="status"] p { margin: var(--sp-3) 0 0; }
+.ax-check strong { color: var(--ink); }
+
+/* 이전·다음(.pn 공통 모양에 제목 줄만 맞춰요) */
+.ax-pager a { min-width: 0; overflow-wrap: anywhere; }
+.ax-pager b { display: block; margin-top: 3px; }
+
+/* ----- 예전 조각: components/AxCourseLinks.tsx(Entry, Sequence, PageLabel)를 쓰는 다른 화면이 아직 써요 ----- */
+.ax-study .course-link, .study-basics a { display: inline-flex; gap: 6px; align-items: center; font-size: var(--fs-ui); line-height: var(--lh-snug); font-weight: var(--fw-semibold); color: var(--ac); text-decoration: none; min-height: 44px; }
+.ax-study .course-link:hover, .study-basics a:hover, .study-sequence a:hover, .ax-study .study-label a:hover { text-decoration: underline; }
+.study-section { margin: var(--sp-14) 0 var(--sp-4); font-size: var(--fs-h2); line-height: var(--lh-tight); font-weight: var(--fw-bold); }
+.ax-study .study-section + p { margin-top: 0; color: var(--sub); }
+.study-list { border-block: 1px solid var(--line2); }
+.study-entry { display: flex; gap: var(--sp-4); padding: var(--sp-4) 2px; text-decoration: none; color: var(--ink); align-items: center; line-height: var(--lh-snug); }
+.study-entry + .study-entry { border-top: 1px solid var(--line); }
+.study-entry:hover strong { color: var(--ac); }
+.study-entry > svg:first-child { color: var(--mute); }
+.study-entry > svg:last-child { margin-left: auto; color: var(--mute); }
+.study-entry:hover > svg:last-child { color: var(--ac); }
+.study-no { font-family: var(--font-mono); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; color: var(--mute); white-space: nowrap; }
+.study-entry strong { font-size: var(--fs-body); font-weight: var(--fw-semibold); }
+.study-info { display: grid; gap: 2px; min-width: 0; }
+.study-info > span { color: var(--sub); line-height: var(--lh-snug); font-size: var(--fs-ui); }
+.study-actions, .study-files, .study-basics { display: flex; flex-wrap: wrap; align-items: center; gap: 6px var(--sp-5); margin-top: var(--sp-4); }
+.study-files { gap: var(--sp-3); }
+.study-label, .study-basics span { display: flex; align-items: center; gap: var(--sp-2); color: var(--mute); font-size: var(--fs-ui); font-weight: var(--fw-medium); }
+.study-label { margin-bottom: var(--sp-3); }
+.study-label a { text-decoration: none; }
+.study-sequence { display: flex; justify-content: space-between; align-items: flex-start; border-top: 1px solid var(--line2); padding-top: var(--sp-4); margin-top: var(--sp-10); gap: var(--sp-4); }
+.study-sequence a { display: flex; align-items: center; font-size: var(--fs-ui); font-weight: var(--fw-semibold); text-decoration: none; line-height: var(--lh-snug); gap: var(--sp-2); min-height: 44px; }
+.study-sequence a:first-child { color: var(--sub); }
+.study-sequence a:last-child { text-align: right; color: var(--ac); }
+@media (max-width: 680px) {
+  .study-entry { gap: var(--sp-3); }
+  .study-basics { column-gap: 14px; }
 }

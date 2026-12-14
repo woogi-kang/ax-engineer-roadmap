@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import fs from "node:fs";
 import path from "node:path";
 import Link from "next/link";
+import { ChevronRight } from "lucide-react";
 import { load } from "@/lib/content";
 import { roadmap, readRm, strip, sections, mapRoadmapLink, ghBlob, topicBySlug } from "@/lib/roadmap";
 import { renderRoadmapMd } from "@/lib/markdown";
 import { START } from "@/lib/home";
-import { Crumb, Ic, More, PageHead, SecHead } from "@/components/ui";
-import LecCard from "@/components/LecCard";
+import { More, PageHead, SecHead } from "@/components/ui";
 import "./start.css";
 
 export const metadata: Metadata = { title: "시작하기", description: "지금 나와 가까운 길을 골라 처음 할 일과 이어서 볼 주제, 강의를 봐요." };
@@ -25,6 +25,22 @@ function entryRoutes() {
     .map((l) => l.slice(1, -1).split(" | ").map((c) => strip(c.replace(/^\|\s*/, ""))));
   const detail = sections(md).filter((s) => /^\d\. /.test(s.title));
   return { rows, detail };
+}
+
+/** 줄 목록의 한 줄 */
+function Row({ href, title, sub, no }: { href: string; title: string; sub?: string; no?: string }) {
+  return (
+    <li>
+      <Link className="row" href={href}>
+        {no && <span className="no">{no}</span>}
+        <span className="tx">
+          <b>{title}</b>
+          {sub && <span>{sub}</span>}
+        </span>
+        <ChevronRight className="go" aria-hidden />
+      </Link>
+    </li>
+  );
 }
 
 export default async function StartPage() {
@@ -49,99 +65,79 @@ export default async function StartPage() {
   );
   return (
     <div className="start-guide">
-      <Crumb items={[["홈", "/"], ["시작하기"]]} />
       <PageHead title="어디서 시작할까요?" lede="지금 내 상황에 맞는 항목을 골라 보세요. 첫 실습과 이어서 볼 강의를 안내해요." />
-      <nav className="st-pick" aria-label="시작점 선택">
+      <ul className="rows" aria-label="시작점 선택">
         {START.map(({ key, href, label, hint }) => (
-          <Link key={key} href={href}>
-            <span><b>{label}</b><small>{hint}</small></span>
-            <Ic n="chevron-right" />
-          </Link>
+          <Row key={key} href={href} title={label} sub={hint} />
         ))}
-      </nav>
-      <Link className="use st-p1" href="/roadmap/01-safe-assistant/">
-        <span>
-          <small>어느 길이든 첫 실습은 같아요</small>
-          <b>P1 · 안전한 보조 도구</b>
-        </span>
-        <span className="go">
-          <Ic n="arrow-right" />
-        </span>
-      </Link>
+      </ul>
+      <p className="callout st-p1">
+        어느 길이든 첫 실습은 같아요. <Link href="/roadmap/01-safe-assistant/">P1 · 안전한 보조 도구 →</Link>
+      </p>
 
       {paths.map(({ key, c, st, s, row, det, detHtml, cs }) => (
-        <section key={key} id={key} className="stage st-path">
+        <section key={key} id={key} className="sec st-path">
           <h2>{st.label}</h2>
           <p className="st-who">{s.who}</p>
 
           <ol className="st-steps">
             {row && (
               <li>
-                <span className="sn" aria-hidden="true">1</span>
                 <small>먼저 채울 것</small>
-                <b>{row[1]}</b>
+                <span>{row[1]}</span>
               </li>
             )}
             {row && (
               <li>
-                <span className="sn" aria-hidden="true">2</span>
                 <small>시작할 실습</small>
-                <b>{row[2]}</b>
+                <span>{row[2]}</span>
               </li>
             )}
             {key === "run" && (
-              <li className="wide">
-                <span className="sn" aria-hidden="true">1</span>
+              <li>
                 <small>로드맵 레포 맨 위 폴더에서 실행</small>
-                <code className="st-cmd">{runCmd}</code>
+                <pre className="st-cmd">
+                  <code>{runCmd}</code>
+                </pre>
               </li>
             )}
             <li>
-              <span className="sn" aria-hidden="true">{key === "run" ? 2 : 3}</span>
               <small>첫 결과물</small>
-              <b>{s.first}</b>
+              <span>{s.first}</span>
             </li>
           </ol>
 
           {cs && (
-            <Link className="tp st-case" href={`/library/cases/${cs.id}/`}>
-              <span className="hd">
-                <b>{cs.t}</b>
-              </span>
-              <span className="run">
-                <Ic n="play" />
-                실행 예제
-              </span>
-            </Link>
-          )}
-
-          {c.topics.length > 0 && (
             <div className="st-sub">
-              <SecHead as="h3" title="이어서 볼 로드맵 주제" />
-              <div className="tiles t3">
-                {c.topics.map((slug) => {
-                  const t = topicBySlug(slug);
-                  return (
-                    <Link key={slug} className="tp" href={`/roadmap/${slug}/`}>
-                      <span className="hd">
-                        <span className="st-number">{t.stage}단계</span>
-                        <b>{t.t}</b>
-                      </span>
-                    </Link>
-                  );
-                })}
-              </div>
+              <SecHead as="h3" title="실행할 업무 사례" />
+              <ul className="rows">
+                <Row href={`/library/cases/${cs.id}/`} title={cs.t} sub={cs.runnable ? `${cs.area} · 실행 예제` : cs.area} />
+              </ul>
             </div>
           )}
 
           {c.chapters.length > 0 && (
             <div className="st-sub">
-              <SecHead as="h3" title="먼저 익힐 기초 강의" right={c.chaptersWhy ? <span className="cnt">{c.chaptersWhy}</span> : undefined} />
-              <div className="tiles t4">
-                {c.chapters.map((n) => (
-                  <LecCard key={n} c={byNo.get(n)!} />
-                ))}
-              </div>
+              <SecHead as="h3" title="먼저 익힐 기초 강의" />
+              {c.chaptersWhy && <p className="st-why">{c.chaptersWhy}</p>}
+              <ul className="rows">
+                {c.chapters.map((n) => {
+                  const ch = byNo.get(n)!;
+                  return <Row key={n} href={`/chapters/${ch.dir}/`} no={ch.no} title={ch.title} sub={ch.stageTitle} />;
+                })}
+              </ul>
+            </div>
+          )}
+
+          {c.topics.length > 0 && (
+            <div className="st-sub">
+              <SecHead as="h3" title="이어서 볼 로드맵 주제" />
+              <ul className="rows">
+                {c.topics.map((slug) => {
+                  const t = topicBySlug(slug);
+                  return <Row key={slug} href={`/roadmap/${slug}/`} title={t.t} sub={`${t.stage}단계`} />;
+                })}
+              </ul>
             </div>
           )}
 
@@ -154,7 +150,6 @@ export default async function StartPage() {
                 return (
                   <a key={l.href} href={h} {...(ext ? { target: "_blank", rel: "noopener" } : {})}>
                     {l.t}
-                    {ext && <Ic n="external-link" />}
                   </a>
                 );
               })}

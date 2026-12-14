@@ -26,12 +26,12 @@
 }
 
 .choices input:checked + span {
-  color: var(--accent);
+  color: var(--ac);
   border-color: currentColor;
   font-weight: 700;
 }
-.choices input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: -3px; }
-.choices label:hover span { color: var(--accent); }
+.choices input:focus-visible + span { outline: 2px solid var(--ac); outline-offset: -3px; }
+.choices label:hover span { color: var(--ac); }
 
 .timeline {
   display: grid;
@@ -54,7 +54,7 @@
   width: 100%;
   left: 50%;
   top: 50%;
-  background: var(--line-strong);
+  background: var(--line2);
 }
 
 .event:last-child .point::before { display: none; }
@@ -62,20 +62,20 @@
   position: relative;
   padding: 5px;
   box-sizing: content-box;
-  background: var(--surface);
+  background: var(--card);
 }
 .event time { color: var(--sub); font-size: 14px; }
 .detail { display: block; font-size: 14px; color: var(--sub); padding-inline: 4px; }
-.active { color: var(--accent); }
-.hold { color: var(--check); }
-.done { color: var(--run); }
+.active { color: var(--ac); }
+.hold { color: var(--warn); }
+.done { color: var(--ok); }
 .outcome {
   border-top: 1px solid var(--line);
   padding-top: 14px;
   display: grid;
   gap: 3px;
 }
-.outcome strong { color: var(--accent); }
+.outcome strong { color: var(--ac); }
 .outcome span { color: var(--sub); }
 
 @container (max-width: 36rem) {
@@ -93,7 +93,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .point svg { animation: arrive var(--dur-ui) var(--ease-arrive) both; }
+  .point svg { animation: arrive var(--t-ui) cubic-bezier(.25,.8,.25,1) both; }
   .event:nth-child(2) svg { animation-delay: 50ms; }
   .event:nth-child(3) svg { animation-delay: 100ms; }
   .event:nth-child(4) svg { animation-delay: 150ms; }

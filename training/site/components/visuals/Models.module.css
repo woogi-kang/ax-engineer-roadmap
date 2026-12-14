@@ -40,7 +40,7 @@
   border: none;
   background: transparent;
   padding: 0;
-  color: var(--accent);
+  color: var(--ac);
   text-decoration: underline;
   text-underline-offset: 3px;
   cursor: pointer;
@@ -55,13 +55,13 @@
   inset: 0;
 }
 
-.matrix tbody tr:not(.active):hover { background: var(--sunken); }
-.matrix .active { background: var(--accent-soft); }
-.matrix .active th { box-shadow: inset 3px 0 var(--accent); }
-.matrix .error { color: var(--error); font-weight: 700; }
+.matrix tbody tr:not(.active):hover { background: var(--code); }
+.matrix .active { background: var(--ac-s); }
+.matrix .active th { box-shadow: inset 3px 0 var(--ac); }
+.matrix .error { color: var(--err); font-weight: 700; }
 .matrix tfoot { font-weight: 700; }
 .explain p:first-child { font-size: 17px; color: var(--ink); margin-bottom: 6px; }
-.explain strong { color: var(--accent); }
+.explain strong { color: var(--ac); }
 
 @container (max-width: 22rem) {
   .matrix, .hint, .explain p { font-size: 14px; }

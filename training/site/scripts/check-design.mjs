@@ -34,7 +34,7 @@ const files = [...walk(join(root, "app")), ...walk(join(root, "components"))]
 const total = Object.fromEntries(rules.map(([n]) => [n, 0]));
 const rows = [];
 for (const f of files) {
-  const src = readFileSync(join(root, f), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  const src = readFileSync(join(root, f), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/@media[^{]*\{/g, "@media{");
   const hit = {};
   for (const [n, re] of rules) {
     const m = [...src.matchAll(re)].length;

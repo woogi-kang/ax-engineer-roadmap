@@ -1,3 +1,1 @@
-.cases-hub .study-actions { border-bottom: 1px solid var(--line); padding-bottom: 8px; }
-.cases-hub .study-no { min-width: 4em; font-family: inherit; }
-.cases-hub .study-list + .course-link { margin-top: 4px; }
+/* /cases/ 화면은 공통 조각(.rows, .sec)만 써요. 이 화면만의 모양은 없어요. */

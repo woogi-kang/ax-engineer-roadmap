@@ -7,7 +7,8 @@ import { links, topicChapters } from "@/lib/links";
 import { chapterLogo } from "@/lib/logos";
 import { stageShort } from "@/lib/site";
 import { topicSections, findSec, listOf, firstPara, secHtml, firstFlow, flowMarkup, templateLinks, docCards, type Sec } from "@/lib/topic";
-import { Crumb, Ic, Logo, More, SecHead } from "@/components/ui";
+import { ChevronRight } from "lucide-react";
+import { Logo, More, PageHead, SecHead } from "@/components/ui";
 import LecCard from "@/components/LecCard";
 import OpenOnHash from "./OpenOnHash";
 import "./topic.css";
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 const code = (t: Topic) => `${t.stage}.${t.n}`;
 function Chips({ nos, byNo }: { nos: string[]; byNo: Map<string, Chapter> }) {
-  if (!nos.length) return <em className="kn-soon">강의 준비 중</em>;
+  if (!nos.length) return <span className="kn-soon">강의 준비 중</span>;
   return (
     <span className="chips kn-chips">
       {nos.map((n) => {
@@ -46,11 +47,8 @@ function CheckCols({ pass, stop, passTitle, stopTitle }: { pass?: Sec; stop?: Se
     <section className="sec">
       <div className="ckcols">
         {pass && (
-          <div className="ck ok">
-            <h3>
-              <Ic n="circle-check" />
-              {passTitle}
-            </h3>
+          <div className="callout">
+            <h3>{passTitle}</h3>
             <ul>
               {listOf(pass.md).map((x) => (
                 <li key={x}>{x}</li>
@@ -59,11 +57,8 @@ function CheckCols({ pass, stop, passTitle, stopTitle }: { pass?: Sec; stop?: Se
           </div>
         )}
         {stop && (
-          <div className="ck stop">
-            <h3>
-              <Ic n="octagon-x" />
-              {stopTitle}
-            </h3>
+          <div className="callout warn">
+            <h3>{stopTitle}</h3>
             <ul>
               {listOf(stop.md).map((x) => (
                 <li key={x}>{x}</li>
@@ -175,16 +170,7 @@ export default async function TopicPage({ params }: Params) {
 
   return (
     <div className="tpc">
-      <Crumb items={[["로드맵", "/roadmap/"], [`${t.stage}. ${stageShort(stage.title)}`, `/roadmap/#stage-${t.stage}`], [t.t]]} />
-      <div className="th">
-        <div>
-          <span className="eyebrow">
-            {code(t)} · {stage.title}
-          </span>
-          <h1>{t.t}</h1>
-        </div>
-      </div>
-      {ask && <p className="ask">{ask}</p>}
+      <PageHead crumb={[["로드맵", "/roadmap/"], [`${t.stage}. ${stageShort(stage.title)}`, `/roadmap/#stage-${t.stage}`], [t.t]]} title={t.t} lede={ask || undefined} />
       {lead && (
         <More label={lead.label}>
           <div className="prose" dangerouslySetInnerHTML={{ __html: leadHtml }} />
@@ -202,16 +188,16 @@ export default async function TopicPage({ params }: Params) {
 
       {t.kind === "project" && (
         <section className="sec">
-          <div className="goal2">
-            <div className="tile big">
-              <small>목표 결과물</small>
-              <b>{t.q}</b>
+          <dl className="goal2">
+            <div>
+              <dt>목표 결과물</dt>
+              <dd>{t.q}</dd>
             </div>
-            <div className="tile big">
-              <small>다음 단계로 가기 전에 필요한 근거</small>
-              <b>{t.need}</b>
+            <div>
+              <dt>다음 단계로 가기 전에 필요한 근거</dt>
+              <dd>{t.need}</dd>
             </div>
-          </div>
+          </dl>
         </section>
       )}
 
@@ -224,28 +210,35 @@ export default async function TopicPage({ params }: Params) {
 
       {cards && (
         <section className="sec">
-          <SecHead title={cards.title} right={<span className="cnt">{cards.cards.length}개</span>} />
-          <div className={`tiles t${cards.cols} dcards`}>
-            {cards.cards.map((c) =>
-              c.id ? (
-                <a key={c.t} className="tile" href={`#${c.id}`}>
+          <SecHead title={cards.title} />
+          <ul className="rows">
+            {cards.cards.map((c) => {
+              const inner = (
+                <span className="tx">
                   <b>{c.t}</b>
-                  {c.d && <small>{c.d}</small>}
-                </a>
-              ) : (
-                <div key={c.t} className="tile">
-                  <b>{c.t}</b>
-                  {c.d && <small>{c.d}</small>}
-                </div>
-              ),
-            )}
-          </div>
+                  {c.d && <span>{c.d}</span>}
+                </span>
+              );
+              return (
+                <li key={c.t}>
+                  {c.id ? (
+                    <a className="row" href={`#${c.id}`}>
+                      {inner}
+                      <ChevronRight className="go" aria-hidden />
+                    </a>
+                  ) : (
+                    <div className="row">{inner}</div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
         </section>
       )}
 
       {nos.length > 0 ? (
         <section className="sec">
-          <SecHead title="먼저 익힐 기초 강의" right={<span className="cnt">{nos.length}챕터</span>} />
+          <SecHead title="먼저 익힐 기초 강의" />
           <div className="tiles t4">
             {nos.map((n) => (
               <LecCard key={n} c={byNo.get(n)!} />
@@ -256,13 +249,13 @@ export default async function TopicPage({ params }: Params) {
       ) : link?.soon ? (
         <section className="sec">
           <SecHead title="먼저 익힐 기초 강의" />
-          <p className="soonbox">강의 준비 중: {link.soon}</p>
+          <p className="soonline">강의 준비 중: {link.soon}</p>
         </section>
       ) : null}
 
       {know && (
         <section className="sec">
-          <SecHead title="알아야 할 것" right={<span className="cnt">{know.items.length}가지</span>} />
+          <SecHead title="알아야 할 것" />
           <div className="know">
             {know.items.map((k, n) => (
               <div key={k} className="kn">
@@ -276,15 +269,12 @@ export default async function TopicPage({ params }: Params) {
 
       {outputs.length > 0 && (
         <section className="sec">
-          <SecHead title={outputsTitle} right={<span className="cnt">{outputs.length}가지</span>} />
-          <div className="tiles t3 outs">
+          <SecHead title={outputsTitle} />
+          <ul className="outs">
             {outputs.map((o) => (
-              <div key={o} className="tile">
-                <Ic n="file-text" />
-                <span>{o}</span>
-              </div>
+              <li key={o}>{o}</li>
             ))}
-          </div>
+          </ul>
         </section>
       )}
 
@@ -293,13 +283,18 @@ export default async function TopicPage({ params }: Params) {
       {tmpls.length > 0 && (
         <section className="sec">
           <SecHead title="같이 쓰는 양식" />
-          <div className="tmpls">
+          <ul className="rows">
             {tmpls.map((x) => (
-              <Link key={x.slug} className="tile" href={`/library/templates/${x.slug}/`}>
-                <b>{x.t}</b>
-              </Link>
+              <li key={x.slug}>
+                <Link className="row" href={`/library/templates/${x.slug}/`}>
+                  <span className="tx">
+                    <b>{x.t}</b>
+                  </span>
+                  <ChevronRight className="go" aria-hidden />
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
       )}
 
@@ -308,7 +303,7 @@ export default async function TopicPage({ params }: Params) {
           title={t.kind === "doc" ? "문서 읽기" : "더 읽기"}
           right={
             <a href={ghBlob(t.path)} target="_blank" rel="noopener">
-              원문 <Ic n="external-link" />
+              원문 <ChevronRight aria-hidden />
             </a>
           }
         />
@@ -316,30 +311,25 @@ export default async function TopicPage({ params }: Params) {
           <details key={anchor} id={`sec-${n}`}>
             <summary id={anchor}>
               {s.title}
-              <Ic n="chevron-down" />
+              <ChevronRight aria-hidden />
             </summary>
             <div className="in prose" dangerouslySetInnerHTML={{ __html: restHtml[k] }} />
           </details>
         ))}
         <p className="src">
-          <span>
-            <Ic n="git-branch" />
-            ax-engineer-roadmap {r.version}
-          </span>
+          <span>ax-engineer-roadmap {r.version}</span>
           <a href={`${ROADMAP_URL}/edit/main/${t.path}`} target="_blank" rel="noopener">
-            <Ic n="pencil" />
             고치기 제안
           </a>
           <span>로드맵 레포의 글을 그대로 옮겼어요(MIT)</span>
         </p>
       </section>
 
-      <nav className="pn tpn" aria-label="이전, 다음 주제">
+      <nav className="pn" aria-label="이전, 다음 주제">
         {prev ? (
           <Link href={`/roadmap/${prev.slug}/`}>
-            <Ic n="arrow-left" />
             <span>
-              <small>이전 주제</small>
+              <small>이전</small>
               <b>{prev.t}</b>
             </span>
           </Link>
@@ -348,15 +338,13 @@ export default async function TopicPage({ params }: Params) {
         )}
         {next ? (
           <Link className="r" href={`/roadmap/${next.slug}/`}>
-            <Ic n="arrow-right" />
             <span>
-              <small>다음 주제</small>
+              <small>다음</small>
               <b>{next.t}</b>
             </span>
           </Link>
         ) : (
           <Link className="r" href="/roadmap/#stage-5">
-            <Ic n="arrow-right" />
             <span>
               <small>다음 단계</small>
               <b>{`5. ${r.stages[4].title}`}</b>

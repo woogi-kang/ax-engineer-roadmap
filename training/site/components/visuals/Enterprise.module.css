@@ -7,8 +7,8 @@
 .map {
   position: relative;
   isolation: isolate;
-  background: linear-gradient(to right, var(--accent-soft) 50%, var(--sunken) 50%);
-  border-radius: var(--r-md);
+  background: linear-gradient(to right, var(--ac-s) 50%, var(--code) 50%);
+  border-radius: var(--r-m);
   padding: 14px 0 18px;
 }
 
@@ -16,7 +16,7 @@
   content: "";
   position: absolute;
   inset: 0 auto 0 50%;
-  border-left: 1px dashed var(--muted);
+  border-left: 1px dashed var(--mute);
   z-index: -1;
 }
 
@@ -27,7 +27,7 @@
   font-size: 15px;
 }
 
-.zones b:first-child { color: var(--accent); }
+.zones b:first-child { color: var(--ac); }
 .zones b:last-child { color: var(--sub); }
 .lane { margin-top: 14px; }
 .lane + .lane { margin-top: 24px; }
@@ -47,17 +47,17 @@
   position: relative;
   justify-items: center;
   padding-top: 42px;
-  --wire: var(--accent);
+  --wire: var(--ac);
 }
 
-.lane[data-outside="true"] .route { --wire: var(--error); }
+.lane[data-outside="true"] .route { --wire: var(--err); }
 
 .route button {
   width: min(80%, 174px);
   min-height: 46px;
-  border: 1px solid var(--line-strong);
-  background: var(--surface);
-  border-radius: var(--r-sm);
+  border: 1px solid var(--line2);
+  background: var(--card);
+  border-radius: var(--r-s);
   color: var(--sub);
   cursor: pointer;
   padding: 6px;
@@ -99,7 +99,7 @@
 .lane[data-outside="true"] .route::after { left: 75%; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .wire { animation: draw var(--dur-ui) var(--ease-arrive); }
+  .wire { animation: draw var(--t-ui) cubic-bezier(.25,.8,.25,1); }
 }
 
 @keyframes draw { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
@@ -113,7 +113,7 @@
 }
 
 .diagnosis strong { color: var(--ink); font-size: 16px; }
-.diagnosis .warning { color: var(--error); }
+.diagnosis .warning { color: var(--err); }
 
 @container (max-width: 24rem) {
   .source, .route button { font-size: 14px; gap: 4px; }
