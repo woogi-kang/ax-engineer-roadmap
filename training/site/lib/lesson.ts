@@ -131,8 +131,11 @@ export function rehypeLesson() {
           const code = c.children.find((x) => isEl(x, "code")) as Element | undefined;
           const cls = (code?.properties?.className as string[] | undefined) ?? [];
           const lang = cls.find((x) => x.startsWith("language-"))?.slice(9) ?? "";
-          const kind = !lang || lang === "text" ? plainKind(code) : { label: LANG[lang] ?? lang, cls: ["cb"] };
-          const box = h("div", "cb", [h("div", "cb-h", [h("span", "cb-l", [t(kind.label)]), copyButton()]), c]);
+          const shell = ["bash", "sh", "shell", "console", "powershell", "ps"].includes(lang);
+          const kind = !lang || lang === "text" ? plainKind(code) : { label: LANG[lang] ?? lang, cls: shell ? ["cb", "sh"] : ["cb"] };
+          // 셸 칸과 터미널 기록은 터미널 창처럼 위 띠에 점 세 개를 붙여요
+          const dots = kind.cls.includes("sh") || kind.cls.includes("term") ? [h("span", "cb-dots", [h("i", null), h("i", null), h("i", null)], { ariaHidden: "true" })] : [];
+          const box = h("div", "cb", [h("div", "cb-h", [...dots, h("span", "cb-l", [t(kind.label)]), copyButton()]), c]);
           box.properties = { ...box.properties, className: kind.cls };
           (parent.children as ElementContent[])[i] = box;
         } else if (!c.properties?.className || !(c.properties.className as string[]).includes("cb")) wrap(c);
