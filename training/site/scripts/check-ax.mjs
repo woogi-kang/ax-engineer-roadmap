@@ -19,6 +19,11 @@ for (const [items, minimum, prefix] of [
   if (slugs.size < minimum || slugs.size !== items.length) errors.add(`${prefix} 목록 누락 또는 중복`);
   for (const slug of slugs) pages.add(`${prefix}${slug}/`);
 }
+const search = JSON.parse(fs.readFileSync(path.join(out, "search.json"), "utf8"));
+const indexed = new Set(search.map(item => item.h));
+for (const page of pages) {
+  if (!indexed.has(page)) errors.add(page + " 검색 색인 누락");
+}
 for (const folder of ["ax", "tips/harness"]) {
   const dir = path.join(out, folder);
   if (!fs.existsSync(dir)) continue;

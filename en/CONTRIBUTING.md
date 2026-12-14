@@ -39,6 +39,13 @@ npm run verify
 
 `verify` installs the dependency used for README rendering checks, then checks internal links, bilingual mirrors, case metadata, the public-case, failure-case, and hiring registries, version synchronization, README rendering, source-record validation regression tests, the Beauty/D2C Python tests and committed-artifact reproduction, and npm security audit. Full external-link health depends on the network and therefore runs separately through `npm run check:external` and the weekly workflow.
 
+## Website and practice engines
+
+- From the repository root, run `node --test training/site/engines/smoke.test.mjs` with Node.js 26. These engine tests require no packages or course data.
+- For site changes, follow the [site guide](../training/site/README.md) to run the type check and static build. Run `python3 training/site/scripts/test_ax_projects.py` from the repository root to verify the AX examples.
+- For course index or navigation changes, run `python3 tools/build_readme.py --check` from `training/`. Preserve existing student URLs.
+- Include the chapter URL, exercise title, browser, reproduction steps and expected and actual output in a bug report. Leave names and real customer data out of examples.
+
 ## Roadmap item format
 
 New roadmap items should answer the following questions whenever possible.
@@ -58,7 +65,7 @@ New roadmap items should answer the following questions whenever possible.
 
 When adding a tool or course, do not list only its name. Explain which competency it helps practice and how.
 
-When adding a Korean document, update the same path under `en/`. The English edition must preserve the same decisions, practice, and evidence rather than serving as a summary.
+When adding a Korean roadmap document, update the same path under `en/`. The English edition must preserve the same decisions, practice, and evidence rather than serving as a summary.
 
 ## Writing and terminology
 
@@ -110,4 +117,4 @@ To claim an outcome measured by the contributor, provide its period, sample, and
 
 ## License
 
-By contributing, you agree that your content may be distributed under the repository's [MIT License](../LICENSE). Do not reproduce another person's documents, tables, or images verbatim.
+Contributions to the roadmap and platform code are distributed under the [MIT License](../LICENSE). The [course terms](../NOTICE.md) apply to lesson materials, quizzes and exercise data. Do not reproduce another person's documents, tables, or images verbatim.

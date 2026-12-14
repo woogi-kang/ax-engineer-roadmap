@@ -1,8 +1,10 @@
 // 챕터마다 다루는 도구의 로고를 정해요. 브라우저 쪽 컴포넌트도 쓰니 node 모듈을 쓰지 않아요.
-// 그림은 assets/logos/에 있어요: devicon(MIT)의 공식 컬러 로고, uv는 Simple Icons(CC0), 데이터베이스는 Lucide(ISC) 모양.
+// 그림은 assets/logos/에 있어요: devicon(MIT)의 공식 컬러 로고, uv, HTML5, React는 Simple Icons(CC0), 데이터베이스는 Lucide(ISC) 모양.
 // 도구를 가리키는 데만 쓰고 모양과 색을 바꾸지 않아요(이용 안내에 적어 둬요).
 
 export const LOGOS = {
+  web: { title: "웹", file: "html5" },
+  react: { title: "React", file: "react" },
   terminal: { title: "터미널", file: "bash" },
   git: { title: "Git", file: "git" },
   github: { title: "GitHub", file: "github" },
@@ -43,6 +45,8 @@ const BY_CHAPTER: Record<string, LogoKey> = {
 };
 const SECOND: Record<string, LogoKey> = { "06": "github", "31": "docker", "33": "docker", "34": "docker", "44": "postgresql", "45": "pandas", "47": "numpy", "50": "pandas" };
 const BY_TRACK: Record<string, LogoKey> = {
+  웹: "web",
+  React: "react",
   터미널: "terminal",
   Git: "git",
   GitHub: "github",

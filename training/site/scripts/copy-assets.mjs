@@ -2,6 +2,7 @@
 // 원본은 레포에 있고, 여기서는 복사만 해요.
 import fs from "node:fs";
 import path from "node:path";
+import { siHtml5, siReact } from "simple-icons";
 
 const SITE = path.resolve(import.meta.dirname, "..");
 const ROOT = path.resolve(SITE, "..");
@@ -43,6 +44,12 @@ function copyTree(from, to, skip = () => false) {
   }
 }
 copyTree(path.join(SITE, "assets"), path.join(PUB, "img"));
+// 웹과 React 강의도 같은 크기의 컬러 로고로 표시해요.
+for (const { slug, hex, path: shape } of [siHtml5, siReact]) {
+  fs.writeFileSync(path.join(PUB, "img", "logos", slug + ".svg"),
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#${hex}" d="${shape}"/></svg>\n`);
+  files++;
+}
 // 새 챕터인데 표지가 없으면 알려 줘요(node scripts/shoot-covers.mjs 폴더)
 for (const c of cur.chapters) if (!fs.existsSync(path.join(SITE, "assets", "covers", `${c.dir.slice(0, 2)}.jpg`))) console.warn(`copy-assets: ${c.dir} 표지가 없어요. node scripts/shoot-covers.mjs ${c.dir}`);
 

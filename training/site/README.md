@@ -15,14 +15,21 @@ python3 -m venv .venv
 source .venv/bin/activate
 python3 -m pip install numpy==2.2.6 pandas==2.2.3
 npm run typecheck
+python3 scripts/test_ax_projects.py  # 다운로드용 실습 세 가지를 가상 데이터로 검사해요
 npm run dev      # http://localhost:3000 (그림을 복사한 뒤 켜요)
-npm run build    # out/에 정적 파일을 만들고, 페이지가 빠짐없이 생겼는지 세고, 실습 칸을 모두 실행해 수업 출력과 견줘요
+npm run build    # out/에 정적 파일을 만들고, 페이지가 빠짐없이 생겼는지 세고, Python과 SQL을 실행해 수업 출력과 견주고 AX 실습과 검색 링크를 확인해요
 python3 -m http.server 8766 --directory out --bind 127.0.0.1 &   # 만든 사이트 띄우기
 # 선택 검사에는 Playwright와 Chromium이 필요해요.
 # npm install --no-save --package-lock=false playwright && npx playwright install chromium
 npm run qa       # 모든 화면을 1440, 390 폭으로 열어 넘침, 오류, 깨진 링크를 찾아요 (THEME=dark 로 어두운 화면)
 npm run qa:click # 찾기, 거르기, 플레이어, 실습 칸, 확인 문제, 테마, 휴대폰 목차를 눌러 봐요
 ```
+
+## Cloudflare Pages에서 빌드할 때
+
+저장소 루트에 로드맵과 강의 자료를 함께 체크아웃해요. 사이트의 작업 디렉터리는 `training/site`, 빌드 명령은 `npm run build`, 결과 폴더는 작업 디렉터리 기준 `out`이에요. Node.js 26을 사용하세요. Pages 환경에서는 Python으로 퀴즈 정답을 실행하는 단계만 건너뛰므로 병합 전 GitHub Actions의 `Validate training site` 결과를 확인하세요.
+
+기존 학생용 GitHub Pages 주소는 `training/curriculum.json`에서 유지해요. 운영 도메인을 옮기기 전 미리보기에서 기존 챕터 URL과 PDF, Python·SQL 실행, HTML 미리보기, AX 프로젝트 다운로드를 확인하세요. 장애가 생기면 직전 배포로 되돌릴 수 있도록 기존 연결 정보를 보관하세요.
 
 ## 내용이 오는 곳
 
@@ -39,7 +46,7 @@ npm run qa:click # 찾기, 거르기, 플레이어, 실습 칸, 확인 문제, �
 | 로드맵 주제와 강의 챕터 잇기 | `content/roadmap-links.json` |
 | 덱 표지 그림 | `assets/covers/` (`npm run covers -- 폴더`로 찍어요. 표지의 옛 강의 이름은 사이트 이름으로 바꿔 찍어요) |
 | 파트 첫 장 그림 | `assets/parts/<폴더>/<쪽>.jpg`, 꿀팁은 `assets/parts/extras/<폴더>/` (`node scripts/shoot-parts.mjs [폴더]`로 찍어요. 덱이나 README 구성 표를 고치면 다시 찍어요) |
-| 도구 로고 | `assets/logos/` (devicon MIT 컬러 로고, uv는 Simple Icons CC0) |
+| 도구 로고 | `assets/logos/` (devicon MIT 컬러 로고, uv, HTML5, React는 Simple Icons CC0) |
 
 ## 주소
 
