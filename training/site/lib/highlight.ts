@@ -26,8 +26,8 @@ const theme: ThemeRegistration = {
     { scope: ["constant.other.option", "variable.parameter", "variable.other.normal.shell", "variable.other.readwrite"], settings: { foreground: v("var") } },
   ],
 };
-const LANGS = ["bash", "python", "sql", "yaml", "json", "powershell", "nginx", "html", "markdown"] as const;
-const ALIAS: Record<string, string> = { sh: "bash", shell: "bash", console: "bash", py: "python", yml: "yaml", ps: "powershell", md: "markdown" };
+const LANGS = ["bash", "python", "sql", "yaml", "json", "powershell", "nginx", "html", "markdown", "css", "javascript", "typescript", "tsx"] as const;
+const ALIAS: Record<string, string> = { sh: "bash", shell: "bash", console: "bash", py: "python", yml: "yaml", ps: "powershell", md: "markdown", js: "javascript", ts: "typescript" };
 
 let hl: Promise<Highlighter> | null = null;
 const getHl = () => (hl ??= createHighlighter({ themes: [theme], langs: [...LANGS] }));

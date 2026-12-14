@@ -1,0 +1,51 @@
+{
+ "status": 500,
+ "logs": [
+  {
+   "type": "error",
+   "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+  },
+  {
+   "type": "info",
+   "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+  },
+  {
+   "type": "pageerror",
+   "text": "./app/page.tsx:1:1\nError: Module not found: Can't resolve '@/component/Header'\n> 1 | import Header from \"@/component/Header\";\n    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  2 | import MenuList from \"@/components/MenuList\";\n  3 | import Footer from \"@/components/Footer\";\n  4 |\n\nImport map: aliased to relative './component/Header' inside of [project]/\n\n\nhttps://nextjs.org/docs/messages/module-not-found\n\n"
+  },
+  {
+   "type": "log",
+   "text": "[HMR] connected"
+  },
+  {
+   "type": "error",
+   "text": "./app/page.tsx:1:1\nError: Module not found: Can't resolve '@/component/Header'\n> 1 | import Header from \"@/component/Header\";\n    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  2 | import MenuList from \"@/components/MenuList\";\n  3 | import Footer from \"@/components/Footer\";\n  4 |\n\nImport map: aliased to relative './component/Header' inside of [project]/\n\nhttps://nextjs.org/docs/messages/module-not-found"
+  },
+  {
+   "type": "clear",
+   "text": "console.clear"
+  },
+  {
+   "type": "error",
+   "text": "./app/page.tsx:1:1\nError: Module not found: Can't resolve '@/component/Header'\n> 1 | import Header from \"@/component/Header\";\n    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  2 | import MenuList from \"@/components/MenuList\";\n  3 | import Footer from \"@/components/Footer\";\n  4 |\n\nImport map: aliased to relative './component/Header' inside of [project]/\n\nhttps://nextjs.org/docs/messages/module-not-found"
+  }
+ ],
+ "h1": null,
+ "title": "",
+ "lang": "",
+ "overlay": "solute;top:calc(var(--size-6) * -1);left:calc(var(--size) - var(--size-12));min-width:var(--size-16);height:var(--size-16);padding:0 var(--size-4);box-sizing:border-box;border-radius:var(--rounded-full);background:#171717;color:#fff;font-size:var(--size-10);font-weight:600;line-height:var(--size-16);text-align:center;font-variant-numeric:tabular-nums;box-shadow:0 0 0 1.5px #fff;pointer-events:none;z-index:1}[data-next-badge-root][data-right-edge]{[data-next-badge]{flex-direction:row-reverse}[data-collapse-chevron]{rotate:180deg}[data-collapsed-count]{left:auto;right:calc(var(--size) - var(--size-12))}}[data-issues-count-animation]{display:grid;place-items:center center;font-variant-numeric:tabular-nums;&[data-animate='false']{[data-issues-count-exit],[data-issues-count-enter]{animation-duration:0ms}}> *{grid-area:1 / 1}[data-issues-count-exit]{animation:fadeOut 300ms var(--timing) forwards}[data-issues-count-enter]{animation:fadeIn 300ms var(--timing) forwards}}.paused{stroke-dashoffset:0}@keyframes fadeIn{0%{opacity:0;filter:blur(2px);transform:translateY(8px)}100%{opacity:1;filter:blur(0px);transform:translateY(0)}}@keyframes fadeOut{0%{opacity:1;filter:blur(0px);transform:translateY(0)}100%{opacity:0;transform:translateY(-12px);filter:blur(2px)}}@media (prefers-reduced-motion){[data-issues-count-exit],[data-issues-count-enter]{animation-duration:0ms !important}}Drag to move the badge to another corner. To move it with a keyboard, open Preferences and choose Position.1Issue",
+ "rects": [
+  {
+   "tag": "p",
+   "text": "",
+   "r": [
+    7,
+    -1,
+    1,
+    1
+   ]
+  }
+ ],
+ "rawHasH1": false,
+ "rawBytes": 5062
+}

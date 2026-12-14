@@ -2,7 +2,8 @@
 // 내용은 사이트에서 고치지 않고 레포에서 고쳐요.
 import fs from "node:fs";
 import path from "node:path";
-import { execFileSync } from "node:child_process";
+import { parseFragment, type DefaultTreeAdapterTypes } from "parse5";
+import display from "../content/course-display.json";
 
 export const ROOT = path.resolve(process.cwd(), "..");
 export const REPO_URL = "https://github.com/woogi-kang/ax-engineer-roadmap";
@@ -19,6 +20,7 @@ type RawChapter = {
   slides: string;
   level: LevelName;
   keyword?: string;
+  shortGoal?: string;
   short?: string; // 사이트 목차와 화면에 쓰는 짧은 이름. 없으면 title을 써요
 };
 type RawExtra = { dir: string; title: string; related: string[]; summary: string; slides: string };
@@ -62,30 +64,12 @@ let cache: {
   updates: Update[];
 } | null = null;
 
-let shallow: boolean | undefined;
-function gitAddedDate(rel: string): string | null {
-  try {
-    // 얕은 복제본의 첫 커밋 날짜를 강의 공개일로 표시하지 않아요.
-    shallow ??= execFileSync("git", ["rev-parse", "--is-shallow-repository"], {
-      cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"],
-    }).trim() === "true";
-    if (shallow) return null;
-    const out = execFileSync("git", ["log", "--follow", "--diff-filter=A", "--format=%as", "--", rel], {
-      cwd: ROOT,
-      encoding: "utf8",
-      stdio: ["ignore", "pipe", "ignore"],
-    }).trim();
-    const lines = out.split("\n").filter(Boolean);
-    return lines.length ? lines[lines.length - 1] : null;
-  } catch {
-    return null;
-  }
-}
-
 export function load() {
   if (cache) return cache;
   const raw: Raw = JSON.parse(fs.readFileSync(path.join(ROOT, "curriculum.json"), "utf8"));
 
+  const shortGoals: Record<string, string> = display.shortGoals;
+  const { published }: { published: Record<string, string> } = JSON.parse(fs.readFileSync(path.join(ROOT, "course-source.json"), "utf8"));
   const chapters: Chapter[] = raw.chapters.map((c) => {
     if (!(c.track in TRACKS)) throw new Error(`${c.dir}: 모르는 분류 ${c.track}`);
     if (!(c.level in LEVELS)) throw new Error(`${c.dir}: 레벨이 없어요. curriculum.json에 level을 적어 주세요`);
@@ -93,23 +77,25 @@ export function load() {
       ...c,
       title: c.short ?? c.title,
       deckTitle: c.title,
-      no: c.dir.slice(0, 2),
+      no: c.dir.split("-")[0],
+      shortGoal: shortGoals[c.dir] ?? c.shortGoal,
       seq: 0,
       trackKey: TRACKS[c.track],
       stageNo: 0,
       stageTitle: "",
       groupTitle: "",
-      added: gitAddedDate(`${c.dir}/README.md`),
+      added: published[c.dir] ?? null,
       prev: null,
       next: null,
     };
   });
   const ref = (c: Chapter): ChapterRef => ({ dir: c.dir, no: c.no, title: c.title, seq: c.seq, stageNo: c.stageNo, stageTitle: c.stageTitle });
 
-  const stages: Stage[] = raw.stages.map((s, si) => {
+  const stages: Stage[] = raw.stages.map((stage, si) => {
+    const s = display.stages[si] ?? stage;
     let seq = 0;
     const groups = s.groups.map((g) => {
-      const list = chapters.filter((c) => c.no >= g.from && c.no <= g.to);
+      const list = chapters.filter((c) => Number(c.no) >= Number(g.from) && Number(c.no) <= Number(g.to));
       for (const c of list) {
         if (c.stageNo) throw new Error(`${c.dir}: 묶음 두 곳에 들어 있어요`);
         c.seq = ++seq;
@@ -195,38 +181,37 @@ export function news(): NewsItem[] {
         tag: "새 챕터",
       })),
   ];
-  return items.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.kind === "update" ? -1 : 1));
+  return items.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.kind === b.kind ? b.href.localeCompare(a.href, "en", { numeric: true }) : a.kind === "update" ? -1 : 1));
 }
 
 /** 빌드한 날 기준 7일 안에 처음 올라온 챕터에 "새 챕터" 표시를 달아요. */
 export function isNew(c: Chapter, today = new Date()) {
   if (!c.added) return false;
   const days = (today.getTime() - new Date(c.added + "T00:00:00+09:00").getTime()) / 86400000;
-  return days < 7;
+  return days >= 0 && days < 7;
 }
 
 export function deckUrl(dir: string, slides: string, extra = false) {
   return `/decks/${extra ? "extras/" : ""}${dir}/${slides}`;
 }
 export function pdfUrl(dir: string, slides: string, extra = false) {
-  // 수강생이 받는 PDF 링크는 GitHub Pages 주소로 걸어요 (CLAUDE.md 규칙)
-  return `${load().pages}/${extra ? "extras/" : ""}${dir}/${slides.replace(/\.html$/, ".pdf")}`;
+  return deckUrl(dir, slides, extra).replace(/\.html$/, ".pdf");
 }
 
 export type SlideInfo = { n: number; id: string; title: string; note: string };
 
-const strip = (h: string) =>
-  h
-    .replace(/<br\s*\/?>/gi, " ")
-    .replace(/<[^>]+>/g, "")
-    .replace(/&nbsp;/g, " ")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/&amp;/g, "&")
-    .replace(/\s+/g, " ")
-    .trim();
+function slideText(node: DefaultTreeAdapterTypes.Node): string {
+  if ("value" in node) return node.value;
+  if ("tagName" in node) {
+    if (node.tagName === "br") return " ";
+    if (node.tagName === "script" || node.tagName === "style") return "";
+  }
+  return "childNodes" in node ? node.childNodes.map(slideText).join("") : "";
+}
+
+function strip(fragment: string): string {
+  return slideText(parseFragment(fragment)).replace(/\s+/g, " ").trim();
+}
 
 /** 덱 HTML에서 장마다 제목과 발표자 노트를 꺼내요. */
 export function slidesOf(file: string): SlideInfo[] {

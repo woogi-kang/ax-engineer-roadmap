@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/69-js-functions/js-functions-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/69-js-functions/js-functions-slides.pdf) | [68 · JS 3: 반복문 (for, while, break, continue)](../68-js-loops) | [70 · JS 5: 배열과 객체로 값 묶어 쓰기](../70-js-arrays-objects) |
+| [브라우저로 열기](https://axroadmap.com/decks/69-js-functions/js-functions-slides.html) · [PDF 받기](https://axroadmap.com/decks/69-js-functions/js-functions-slides.pdf) | [68 · JS 3: 반복문 (for, while, break, continue)](../68-js-loops) | [70 · JS 5: 배열과 객체로 값 묶어 쓰기](../70-js-arrays-objects) |
 
 <!-- /curriculum:top -->
 

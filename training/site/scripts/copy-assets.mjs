@@ -1,8 +1,7 @@
-// 빌드 전에 레포의 덱 HTML, PDF, 릴리스 노트 그림, 디자인 시안을 public/으로 복사해요.
-// 원본은 레포에 있고, 여기서는 복사만 해요.
+// 배포본에는 슬라이드 HTML과 정적 자료를 넣어요. PDF는 개발 서버에서만 복사해요.
 import fs from "node:fs";
 import path from "node:path";
-import { siHtml5, siReact } from "simple-icons";
+import { siHtml5, siReact, siNextdotjs } from "simple-icons";
 
 const SITE = path.resolve(import.meta.dirname, "..");
 const ROOT = path.resolve(SITE, "..");
@@ -11,20 +10,74 @@ const cur = JSON.parse(fs.readFileSync(path.join(ROOT, "curriculum.json"), "utf8
 
 for (const d of ["decks", "updates", "img"]) fs.rmSync(path.join(PUB, d), { recursive: true, force: true });
 
+// 별도 탭에서 여는 슬라이드에도 사이트 파비콘을 표시해요. 원본 덱은 그대로 둬요.
+const favicon = '<link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg">';
+
+// 수강생이 외부 폰트 서버에 접속할 수 없는 환경에서도 덱의 글꼴을 유지해요.
+const fontDir = path.join(PUB, "decks", "fonts");
+fs.mkdirSync(fontDir, {recursive: true});
+for (const name of ["noto-sans-kr", "jetbrains-mono"]) {
+  const src = path.join(SITE, "node_modules", "@fontsource-variable", name);
+  const css = fs.readFileSync(path.join(src, "index.css"), "utf8").replaceAll(" Variable'", "'");
+  fs.writeFileSync(path.join(fontDir, name + ".css"), css);
+  fs.cpSync(path.join(src, "files"), path.join(fontDir, "files"), { recursive: true });
+  fs.copyFileSync(path.join(src, "LICENSE"), path.join(fontDir, name + "-LICENSE.txt"));
+}
+const localFonts = ["noto-sans-kr", "jetbrains-mono"]
+  .map(name => `<link rel="stylesheet" href="/decks/fonts/${name}.css">`).join("");
+
 let files = 0;
 function copy(from, to) {
   if (!fs.existsSync(from)) throw new Error(`없는 파일: ${path.relative(ROOT, from)}`);
   fs.mkdirSync(path.dirname(to), { recursive: true });
-  fs.copyFileSync(from, to);
+  if (to.endsWith("-slides.html")) {
+    const html = fs.readFileSync(from, "utf8");
+    const output = html.replace("</title>", "</title>" + favicon);
+    fs.writeFileSync(to, output.replace(/<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com\/css2\?family=Noto\+Sans\+KR:[^"]*family=JetBrains\+Mono:[^"]*">/g, localFonts));
+  } else {
+    fs.copyFileSync(from, to);
+  }
   files++;
 }
-function copyDeckHtml(from, to) {
-  copy(from, to);
-}
 function deck(srcDir, destDir, slides) {
-  copyDeckHtml(path.join(srcDir, slides), path.join(destDir, slides));
+  copy(path.join(srcDir, slides), path.join(destDir, slides));
   const pdf = slides.replace(/\.html$/, ".pdf");
-  copy(path.join(srcDir, pdf), path.join(destDir, pdf));
+  if (process.env.npm_lifecycle_event === "predev" && fs.existsSync(path.join(srcDir, pdf))) {
+    copy(path.join(srcDir, pdf), path.join(destDir, pdf));
+  }
+  // 예제끼리 참조하는 CSS·그림·스크립트도 같은 상대 경로로 옮겨요.
+  const dir = path.basename(srcDir);
+  const materials = ["example", "examples", "datasets", "sports.sql"];
+  if (dir === "35-docker-cli") materials.push("tools/shop_demo.sql");
+  if (dir === "61-css-box-model") materials.push("tools/stages");
+  if (dir === "68-js-loops") materials.push("tools/samples");
+  for (const name of materials) {
+    const from = path.join(srcDir, name);
+    const stat = fs.statSync(from, { throwIfNoEntry: false });
+    if (!stat) continue;
+    if (stat.isFile()) copy(from, path.join(destDir, name));
+    else {
+      for (const file of fs.readdirSync(from, { recursive: true })) {
+        const launch = file.split(path.sep).join("/") === "profile/.vscode/launch.json";
+        if ((launch || !file.split(path.sep).some(part => part.startsWith("."))) && fs.statSync(path.join(from, file)).isFile()) {
+          copy(path.join(from, file), path.join(destDir, name, file));
+        }
+      }
+    }
+  }
+  // 59~61강에서는 56강과 같은 예제의 첫 화면만 고쳐요. 기존 하위 페이지 링크를 유지해요.
+  if (["59-html-semantic", "60-css-basics", "61-css-box-model"].includes(dir)) {
+    for (const sub of ["cafe-site", "profile", "profile-start", "profile-div"]) {
+      const project = path.join(destDir, "examples", sub);
+      if (!fs.existsSync(path.join(project, "index.html"))) continue;
+      const cafe = sub === "cafe-site";
+      for (const name of cafe ? ["menu.html", "location.html"] : ["about.html"]) {
+        if (!fs.existsSync(path.join(project, name))) {
+          copy(path.join(ROOT, "56-html-links-images", "example", cafe ? sub : "profile", name), path.join(project, name));
+        }
+      }
+    }
+  }
 }
 
 for (const c of cur.chapters) deck(path.join(ROOT, c.dir), path.join(PUB, "decks", c.dir), c.slides);
@@ -45,12 +98,12 @@ function copyTree(from, to, skip = () => false) {
 }
 copyTree(path.join(SITE, "assets"), path.join(PUB, "img"));
 // 웹과 React 강의도 같은 크기의 컬러 로고로 표시해요.
-for (const { slug, hex, path: shape } of [siHtml5, siReact]) {
+for (const { slug, hex, path: shape } of [siHtml5, siReact, siNextdotjs]) {
   fs.writeFileSync(path.join(PUB, "img", "logos", slug + ".svg"),
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#${hex}" d="${shape}"/></svg>\n`);
   files++;
 }
 // 새 챕터인데 표지가 없으면 알려 줘요(node scripts/shoot-covers.mjs 폴더)
-for (const c of cur.chapters) if (!fs.existsSync(path.join(SITE, "assets", "covers", `${c.dir.slice(0, 2)}.jpg`))) console.warn(`copy-assets: ${c.dir} 표지가 없어요. node scripts/shoot-covers.mjs ${c.dir}`);
+for (const c of cur.chapters) if (!fs.existsSync(path.join(SITE, "assets", "covers", `${c.dir.split("-")[0]}.jpg`))) console.warn(`copy-assets: ${c.dir} 표지가 없어요. node scripts/shoot-covers.mjs ${c.dir}`);
 
 console.log(`copy-assets: ${files}개 파일을 public/으로 복사했어요`);

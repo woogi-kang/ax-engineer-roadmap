@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
-import { BookOpen, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "@fontsource-variable/jetbrains-mono";
 import "./tokens.css";
@@ -15,6 +15,9 @@ import Footer from "@/components/Footer";
 import { NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://axroadmap.com"),
+  manifest: "/site.webmanifest",
+  icons: { icon: [{ url: "/favicon.ico" }, { url: "/favicon.svg", type: "image/svg+xml" }], apple: "/apple-touch-icon.png" },
   title: { default: NAME, template: `%s · ${NAME}` },
   description: "AX 엔지니어가 되는 길(로드맵)과 그 길에 필요한 기초 강의, 업무 사례를 한곳에 모은 공개 자료예요.",
 };
@@ -40,9 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <header className="top">
           <Link className="brand" href="/" aria-label={`${NAME} 홈`}>
-            <span className="mk">
-              <BookOpen aria-hidden="true" />
-            </span>
+            <span className="mk" aria-hidden="true" />
             <b>{NAME}</b>
           </Link>
           <SideToggle />

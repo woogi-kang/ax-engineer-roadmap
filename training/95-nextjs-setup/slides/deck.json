@@ -1,0 +1,93 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-14T03:00:00Z"
+  },
+  "lists": "next",
+  "title": "Next.js 2: 설치와 프로젝트 구조",
+  "order": [
+    "cover",
+    "toc",
+    "why",
+    "why2",
+    "big",
+    "smallest",
+    "cmd",
+    "defaults",
+    "decode",
+    "custom1",
+    "custom2",
+    "install",
+    "map",
+    "package",
+    "layout",
+    "page",
+    "frame",
+    "css",
+    "config",
+    "dev",
+    "refresh",
+    "build",
+    "vs",
+    "source",
+    "enode",
+    "ename",
+    "eport",
+    "enoexport",
+    "xcafe",
+    "xcomp",
+    "xwhich",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "왜 만들기 도구를 쓰나요",
+      "start": "why"
+    },
+    "p2": {
+      "description": "만들기 명령과 질문",
+      "start": "cmd"
+    },
+    "p3": {
+      "description": "만들어진 폴더 읽기",
+      "start": "map"
+    },
+    "p4": {
+      "description": "개발 서버 켜기",
+      "start": "dev"
+    },
+    "vs": {
+      "description": "Vite 프로젝트와 비교",
+      "start": "vs"
+    },
+    "p5": {
+      "description": "오류와 함정",
+      "start": "enode"
+    },
+    "p6": {
+      "description": "실제 상황",
+      "start": "xcafe"
+    },
+    "end": {
+      "description": "정리",
+      "start": "recap"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

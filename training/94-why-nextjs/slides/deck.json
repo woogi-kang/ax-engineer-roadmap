@@ -1,0 +1,82 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-14T03:00:00Z"
+  },
+  "lists": "js",
+  "title": "Next.js 1: 왜 Next.js인가",
+  "order": [
+    "cover",
+    "toc",
+    "why_blank",
+    "why_nojs",
+    "why_slow",
+    "why_parts",
+    "big",
+    "what_next",
+    "lib_fw",
+    "lib_fw2",
+    "react_docs",
+    "min_code",
+    "min_src",
+    "min_nojs",
+    "race",
+    "cmp_table",
+    "when",
+    "e_node18",
+    "e_usestate",
+    "e_storage",
+    "e_build",
+    "x_share",
+    "x_pick",
+    "x_move",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "Vite 앱에서 막히는 곳",
+      "start": "why_blank"
+    },
+    "p2": {
+      "description": "큰 그림",
+      "start": "big"
+    },
+    "p3": {
+      "description": "같은 메뉴판을 Next.js로",
+      "start": "min_code"
+    },
+    "p4": {
+      "description": "비교하기",
+      "start": "race"
+    },
+    "p5": {
+      "description": "오류와 함정",
+      "start": "e_node18"
+    },
+    "p6": {
+      "description": "실제 상황",
+      "start": "x_share"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "recap"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

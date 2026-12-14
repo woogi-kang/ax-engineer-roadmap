@@ -1,0 +1,72 @@
+.months, .method > summary, .method > nav, .title, .list p, .controls label {
+  display: flex; align-items: center;
+}
+.months { flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.months button {
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  min-height: 44px; padding: 6px 13px; font-size: 15px; cursor: pointer;
+}
+.months b { margin-left: 4px; }
+.months button:hover { border-color: var(--ac); }
+.months button[aria-pressed=true] { background: var(--ac-s); border-color: var(--ac); color: var(--ac); }
+.source, .listHead p, .method, .list p, .date { font-size: 14px; color: var(--sub); line-height: 1.55; }
+.source { display: flex; flex-wrap: wrap; gap: 2px 20px; margin: 14px 0 22px; }
+.charts {
+  display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 5%;
+  border-block: 1px solid var(--line2); padding: 20px 0 22px;
+}
+.charts h2 { margin: 0 0 10px; font-size: 16px; letter-spacing: -.02em; }
+.charts small { margin-left: 8px; font-weight: 400; color: var(--sub); }
+.charts dl { display: grid; gap: 8px; margin: 0; font-size: 14px; line-height: 1.45; }
+.charts dl div { display: grid; grid-template-columns: 66px 1fr; align-items: center; gap: 8px; }
+.charts dd { margin: 0; display: grid; grid-template-columns: 1fr 42px; align-items: center; gap: 4px; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.charts dd span, .charts i { display: block; height: 8px; border-radius: 4px; background: var(--line); }
+.charts i { background: var(--ac); }
+.method > summary { width: fit-content; gap: 6px; min-height: 44px; cursor: pointer; font-weight: 550; }
+.method > summary::-webkit-details-marker { display: none; }
+.method[open] > summary svg { transform: rotate(180deg); }
+.method ul { padding-inline-start: 19px; }
+.method p { margin: 8px 0; }
+.method > nav { display: inline-flex; flex-wrap: wrap; gap: 4px 12px; }
+.method > a { margin-right: 12px; }
+.method > a, .method > nav a { color: var(--ac); text-decoration: underline; text-underline-offset: 3px; }
+.listHead { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 20px; margin: 24px 0 14px; }
+.listHead p { margin: 0; }
+.title { gap: 8px; margin: 0; font-size: 21px; letter-spacing: -.02em; }
+.title span { color: var(--ac); font-size: 16px; }
+.controls { display: grid; grid-template-columns: minmax(0,1fr) auto auto; gap: 10px; margin-bottom: 16px; }
+.controls label, .controls select {
+  padding: 0 12px; border: 1px solid var(--line2); border-radius: 10px;
+  background: var(--card); color: var(--ink); height: 44px; font: inherit; font-size: 15px;
+}
+.controls label { gap: 10px; color: var(--mute); }
+.controls label:focus-within { border-color: var(--ac); box-shadow: 0 0 0 2px var(--ac-s); }
+.controls input { width: 100%; min-width: 0; font: inherit; color: var(--ink); background: none; border: 0; padding: 0; outline: none; }
+.controls select { cursor: pointer; min-width: 0; }
+.exercise { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin: -8px 0 8px; color: var(--ac); font-size: 15px; font-weight: 550; text-decoration: none; }
+.exercise:hover { text-decoration: underline; }
+.list { padding: 0; margin: 0; list-style: none; border-top: 1px solid var(--line2); }
+.list li { display: grid; grid-template-columns: 70px minmax(0,1fr) auto; align-items: baseline; gap: 16px; border-bottom: 1px solid var(--line); padding: 18px 0; }
+.role { font-size: 14px; font-weight: 650; color: var(--ac); }
+.list a, .list strong { text-decoration: none; color: var(--ink); font-weight: 650; font-size: 16.5px; line-height: 1.45; letter-spacing: -.015em; overflow-wrap: anywhere; }
+.list a:hover { text-decoration: underline; color: var(--ac); }
+.list svg { display: inline; vertical-align: -2px; color: var(--mute); }
+.list p { margin: 4px 0 0; flex-wrap: wrap; gap: 2px 12px; }
+.list p b { font-weight: 550; }
+.date { text-align: right; }
+.date small { display: block; margin-top: 6px; font: 12px var(--font-mono); color: var(--mute); }
+.empty { text-align: center; padding: 20px 0; }
+@media (max-width: 730px) {
+  .charts { grid-template-columns: 1fr; gap: 18px; }
+  .charts dl { gap: 5px; }
+  .charts h2 { margin-bottom: 6px; }
+  .list li { grid-template-columns: 1fr auto; gap: 4px 8px; }
+  .list li > div:first-of-type { grid-column: 1 / -1; }
+  .date { grid-area: 1 / 2; font-size: 13px; }
+  .date small { display: none; }
+  .controls { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+  .controls label { grid-column: 1 / -1; font-size: 16px; }
+  .controls select { padding: 0 8px; }
+  .months { width: 100%; }
+  .months button { flex: 1; padding: 6px 2px; font-size: 14px; }
+}

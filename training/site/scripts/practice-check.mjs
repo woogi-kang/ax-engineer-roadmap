@@ -16,11 +16,11 @@ const ROOT = path.resolve(import.meta.dirname, "..", "..");
 const args = process.argv.slice(2);
 const accept = args.includes("--accept");
 const verbose = args.includes("-v");
-const pick = args.filter((a) => /^\d\d$/.test(a));
+const pick = args.filter((a) => /^\d{2,}$/.test(a));
 const dirs = fs
   .readdirSync(ROOT)
-  .filter((d) => /^\d\d-/.test(d) && fs.existsSync(path.join(ROOT, d, "practice.json")))
-  .filter((d) => !pick.length || pick.includes(d.slice(0, 2)))
+  .filter((d) => /^\d{2,}-/.test(d) && fs.existsSync(path.join(ROOT, d, "practice.json")))
+  .filter((d) => !pick.length || pick.includes(d.split("-")[0]))
   .sort();
 
 let py = null;

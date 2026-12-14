@@ -15,6 +15,19 @@ import type { Root, Element } from "hast";
 import { ROOT, REPO_URL } from "./content";
 import { rehypeHighlight } from "./highlight";
 
+const courseDir = /^(?:\d+-[a-z0-9-]+|extras\/[a-z0-9-]+)$/;
+const decks = path.join(ROOT, "site/public/decks");
+
+/** 빌드 전에 복사한 수업 자료만 노출해요. 제작용 slides와 tools 폴더는 탐색하지 않아요. */
+export function lessonFiles(dir: string) {
+  const base = path.join(decks, dir);
+  if (!courseDir.test(dir) || !fs.existsSync(base)) return [];
+  return fs.readdirSync(base, { recursive: true, encoding: "utf8" })
+    .filter((name) => /\.(?:html|sql|csv|js|css|png|jpg|json|ipynb|py)$/i.test(name) && !/-slides\.html$/i.test(name))
+    .map((name) => name.split(path.sep).join("/"))
+    .sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
+}
+
 /** 레포 안 경로(README가 있는 폴더 기준)를 사이트 주소로 바꿔요. */
 export function mapRepoLink(fromDir: string, href: string): string {
   if (/^([a-z]+:|#|\/\/)/i.test(href)) return href;
@@ -24,14 +37,65 @@ export function mapRepoLink(fromDir: string, href: string): string {
   const rel = path.posix.normalize(path.posix.join(fromDir, decodeURI(p))).replace(/\/$/, "");
   let m: RegExpMatchArray | null;
   if (rel === "README.md" || rel === "." || rel === "") return `/${h}`;
-  if ((m = rel.match(/^(\d\d-[a-z0-9-]+)(\/README\.md)?$/))) return `/chapters/${m[1]}/${h}`;
+  if ((m = rel.match(/^(\d{2,}-[a-z0-9-]+)(\/README\.md)?$/))) return `/chapters/${m[1]}/${h}`;
   if ((m = rel.match(/^extras\/([a-z0-9-]+)(\/README\.md)?$/))) return `/extras/${m[1]}/${h}`;
   if (/^extras(\/README\.md)?$/.test(rel)) return `/tips/${h}`;
   if ((m = rel.match(/^updates\/([^/]+)(\/README\.md)?$/))) return `/updates/${m[1]}/${h}`;
   if (/^updates(\/README\.md)?$/.test(rel)) return `/updates/${h}`;
   if ((m = rel.match(/^updates\/([^/]+)\/img\/(.+)$/))) return `/updates/${m[1]}/img/${m[2]}`;
+  if (courseDir.test(fromDir) && rel.startsWith(fromDir + "/")) {
+    const file = path.join(decks, rel);
+    const stat = fs.statSync(file, { throwIfNoEntry: false });
+    if (stat?.isFile()) return `/decks/${encodeURI(rel)}${h}`;
+    if (stat?.isDirectory()) {
+      if (fs.existsSync(path.join(file, "index.html"))) return `/decks/${encodeURI(rel)}/index.html${h}`;
+      return "#materials";
+    }
+  }
   const isDir = fs.existsSync(path.join(ROOT, rel)) && fs.statSync(path.join(ROOT, rel)).isDirectory();
   return `${REPO_URL}/${isDir ? "tree" : "blob"}/main/training/${encodeURI(rel)}${h}`;
+}
+
+function cells(row: Element) {
+  return row.children.filter((c): c is Element => c.type === "element" && (c.tagName === "td" || c.tagName === "th"));
+}
+
+/** 원문 구성 표의 쪽 번호를 슬라이드로 연결하고, 긴 오류·명령어 표는 좁은 화면에서 세로로 읽게 해요. */
+function prepareTable(table: Element) {
+  const rows: Element[] = [];
+  visit(table, "element", (el) => { if (el.tagName === "tr") rows.push(el); });
+  const text = (cell: Element) => cell.children[0]?.type === "text" ? cell.children[0].value.trim() : "";
+  if (!rows.length) return;
+  const labels = cells(rows[0]).map(text);
+  if (labels.join("/") !== "파트/쪽/내용") {
+    if (["해결", "원인과 해결", "고치는 법", "하는 일"].includes(labels.at(-1) ?? "")) {
+      table.properties.className = ["lesson-reference"];
+      for (const row of rows.slice(1)) {
+        cells(row).forEach((cell, i) => { if (labels.length > 2) cell.properties.dataLabel = labels[i]; });
+      }
+    }
+    return;
+  }
+  table.properties.className = ["slide-ranges"];
+  for (const row of rows.slice(1)) {
+    const cell = cells(row)[1];
+    if (!cell) continue;
+    const n = parseInt(text(cell), 10);
+    if (n > 0) cell.children = [{
+      type: "element", tagName: "a",
+      properties: { href: `#slide-${n}`, ariaLabel: `슬라이드 ${n}쪽부터 보기` },
+      children: cell.children,
+    }];
+  }
+}
+
+/** 수업 본문의 쪽 번호와 모바일 표에만 적용해요. */
+export function rehypeSlideLinks() {
+  return (tree: Root) => {
+    visit(tree, "element", (el) => {
+      if (el.tagName === "table") prepareTable(el);
+    });
+  };
 }
 
 type Mapper = (href: string) => string;
@@ -73,6 +137,8 @@ export type ReadmeOpts = { dropTitle?: boolean; plugins?: Plugin[] };
 export async function renderReadme(relDir: string, opts: ReadmeOpts = { dropTitle: true }) {
   let md = fs.readFileSync(path.join(ROOT, relDir, "README.md"), "utf8");
   md = md.replace(/<!-- curriculum:(\w+) -->[\s\S]*?<!-- \/curriculum:\1 -->\n?/g, "");
+  // 제작 명령이나 강사용 메모가 학생의 실습 순서로 섞이지 않게 해요.
+  if (courseDir.test(relDir)) md = md.split(/^## 강사용[ \t]*$/m, 1)[0].trimEnd().replace(/(?:\n---\s*)+$/, "");
   const title = md.match(/^# (.+)$/m)?.[1]?.trim() ?? "";
   if (opts.dropTitle) md = md.replace(/^# .+\n+/m, "");
   return { title, html: await renderMarkdown(md, (h) => mapRepoLink(relDir, h), opts.plugins) };

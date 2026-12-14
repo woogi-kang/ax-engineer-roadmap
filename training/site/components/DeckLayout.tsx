@@ -1,0 +1,125 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Download, ExternalLink } from "lucide-react";
+
+type Props = {
+  src: string;
+  pdf: string;
+  title: string;
+  slides: { n: number; title: string }[];
+  children: React.ReactNode;
+};
+
+// 표지 제목을 클릭 전에도 읽을 수 있게 해요. 발표용 원본과 플레이어의 단계는 그대로 둬요.
+function showCoverTitle(frame: HTMLIFrameElement | null) {
+  const doc = frame?.contentDocument;
+  if (!doc?.head || doc.getElementById("embedded-cover") || !doc.querySelector('#cover h1[data-build-in="slam order 1"]')) return;
+  const style = doc.createElement("style");
+  style.id = "embedded-cover";
+  style.textContent = '#cover h1[data-build-in="slam order 1"].pending.slam { opacity: .86 !important; transform: scale(.96) !important; transform-origin: left; }';
+  doc.head.appendChild(style);
+}
+
+export default function DeckLayout({ src, pdf, title, slides, children }: Props) {
+  const frame = useRef<HTMLIFrameElement>(null);
+  const menu = useRef<HTMLDetailsElement>(null);
+  const pending = useRef<number | null>(null);
+  const [current, setCurrent] = useState(1);
+
+  const go = useCallback((n: number) => {
+    const el = frame.current;
+    if (!el?.contentWindow || !Number.isInteger(n) || n < 1 || n > slides.length) return;
+    // 로딩 중에 고른 쪽도 플레이어가 준비되면 열어요.
+    pending.current = n;
+    try {
+      // Pages may redirect a deck to its extensionless URL. Update only its fragment.
+      const currentUrl = el.contentWindow.location;
+      if (currentUrl.pathname === src || currentUrl.pathname === src.replace(/\.html$/, "")) {
+        currentUrl.replace(currentUrl.pathname + currentUrl.search + "#" + n);
+        pending.current = null;
+      }
+    } catch {
+      el.src = src + "#" + n;
+    }
+    setCurrent(n);
+    if (menu.current) menu.current.open = false;
+    el.scrollIntoView({ block: "center" });
+    el.focus({ preventScroll: true });
+  }, [slides.length, src]);
+
+  useEffect(() => {
+    showCoverTitle(frame.current);
+    const fromHash = () => {
+      const hit = /^#slide-(\d+)$/.exec(location.hash);
+      if (hit) go(Number(hit[1]));
+    };
+    const jump = (event: Event) => go((event as CustomEvent<number>).detail);
+    const fullscreen = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey || e.key.toLowerCase() !== "f") return;
+      const target = e.target;
+      if (target instanceof HTMLElement && (target.isContentEditable || target.matches("input, textarea, select"))) return;
+      const el = frame.current;
+      if (!document.fullscreenEnabled || !el || el.getBoundingClientRect().bottom <= 0) return;
+      e.preventDefault();
+      if (document.fullscreenElement) void document.exitFullscreen().catch(() => {});
+      else void el.requestFullscreen().then(() => el.contentWindow?.focus()).catch(() => {});
+    };
+    // 덱 내부에서 장을 넘기면 replaceState로 쪽 번호를 바꿔 hashchange가 발생하지 않아요.
+    const timer = window.setInterval(() => {
+      if (document.hidden || pending.current !== null) return;
+      try {
+        const n = Number(frame.current?.contentWindow?.location.hash.slice(1));
+        if (Number.isInteger(n) && n > 0 && n <= slides.length) setCurrent(n);
+      } catch { /* 덱 밖으로 이동했을 때는 주소를 읽지 않아요. */ }
+    }, 400);
+    window.addEventListener("hashchange", fromHash);
+    window.addEventListener("deck-go", jump);
+    window.addEventListener("keydown", fullscreen);
+    fromHash();
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener("hashchange", fromHash);
+      window.removeEventListener("deck-go", jump);
+      window.removeEventListener("keydown", fullscreen);
+    };
+  }, [go, slides.length]);
+
+  return (
+    <div className="chapter-reading" onClick={(event) => {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>('a[href^="#slide-"]');
+      if (!link) return;
+      event.preventDefault();
+      history.replaceState(history.state, "", link.hash);
+      go(Number(link.hash.slice("#slide-".length)));
+    }}>
+      <div className="player slide-box" id="player">
+        <iframe ref={frame} src={src} title={title + " 슬라이드"} allow="fullscreen; clipboard-write" allowFullScreen
+          onLoad={e => {
+            showCoverTitle(e.currentTarget);
+            if (pending.current !== null) go(pending.current);
+          }} />
+      </div>
+      <div className="deck-actions">
+        <details className="slide-index" ref={menu} onToggle={e => {
+          if (!e.currentTarget.open) return;
+          const active = e.currentTarget.querySelector<HTMLElement>('a[aria-current="true"]');
+          if (active?.parentElement?.parentElement) active.parentElement.parentElement.scrollTop = active.offsetTop;
+        }}>
+          <summary>슬라이드 목차 <small>{current} / {slides.length}</small></summary>
+          <ol className="slides" aria-label="슬라이드 목차">
+            {slides.map(s => <li key={s.n}>
+              <a href={"#slide-" + s.n} data-n={s.n} aria-current={current === s.n || undefined}>
+                <span>{s.n}</span>{s.title}
+              </a>
+            </li>)}
+          </ol>
+        </details>
+        <a href={src} target="_blank" rel="noopener"><ExternalLink size={16} aria-hidden />새 창으로 보기</a>
+        <a href={pdf} target="_blank" rel="noopener"><Download size={16} aria-hidden />PDF 받기</a>
+      </div>
+      {children}
+    </div>
+  );
+}

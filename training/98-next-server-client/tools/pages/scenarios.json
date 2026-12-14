@@ -1,0 +1,279 @@
+{
+ "why": {
+  "shots": [
+   {
+    "name": "why",
+    "path": "/menu"
+   }
+  ]
+ },
+ "srvlog": {
+  "shots": [
+   {
+    "name": "srvlog",
+    "path": "/menu",
+    "source": true
+   }
+  ]
+ },
+ "notice": {
+  "shots": [
+   {
+    "name": "notice",
+    "path": "/menu",
+    "source": true
+   }
+  ]
+ },
+ "onclick": {
+  "shots": [
+   {
+    "name": "onclick",
+    "path": "/menu"
+   },
+   {
+    "name": "onclickov",
+    "path": "/menu",
+    "actions": [
+     [
+      "issues"
+     ]
+    ]
+   }
+  ]
+ },
+ "useclient": {
+  "shots": [
+   {
+    "name": "useclient0",
+    "path": "/menu",
+    "source": true
+   },
+   {
+    "name": "useclient2",
+    "path": "/menu",
+    "actions": [
+     [
+      "click",
+      "+",
+      0
+     ],
+     [
+      "click",
+      "+",
+      0
+     ],
+     [
+      "click",
+      "+",
+      2
+     ]
+    ]
+   },
+   {
+    "name": "nojs",
+    "path": "/menu",
+    "js": false,
+    "actions": [
+     [
+      "click",
+      "+",
+      0
+     ],
+     [
+      "click",
+      "+",
+      0
+     ]
+    ]
+   }
+  ]
+ },
+ "clog": {
+  "shots": [
+   {
+    "name": "clog",
+    "path": "/menu",
+    "actions": [
+     [
+      "click",
+      "+",
+      0
+     ]
+    ]
+   }
+  ]
+ },
+ "pageclient": {
+  "shots": [
+   {
+    "name": "pageclient",
+    "path": "/menu"
+   },
+   {
+    "name": "pageclientov",
+    "path": "/menu",
+    "actions": [
+     [
+      "issues"
+     ]
+    ]
+   }
+  ]
+ },
+ "good": {
+  "shots": [
+   {
+    "name": "good0",
+    "path": "/menu",
+    "source": true
+   },
+   {
+    "name": "good2",
+    "path": "/menu",
+    "actions": [
+     [
+      "click",
+      "+",
+      0
+     ],
+     [
+      "click",
+      "+",
+      0
+     ],
+     [
+      "click",
+      "+",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ "fnprop": {
+  "shots": [
+   {
+    "name": "fnprop",
+    "path": "/menu"
+   },
+   {
+    "name": "fnpropov",
+    "path": "/menu",
+    "actions": [
+     [
+      "issues"
+     ]
+    ]
+   }
+  ]
+ },
+ "fold": {
+  "shots": [
+   {
+    "name": "fold0",
+    "path": "/menu",
+    "source": true
+   },
+   {
+    "name": "fold1",
+    "path": "/menu",
+    "actions": [
+     [
+      "click",
+      "공지 펼치기",
+      0
+     ]
+    ]
+   }
+  ]
+ },
+ "foldimport": {
+  "shots": [
+   {
+    "name": "foldimport",
+    "path": "/menu"
+   }
+  ]
+ },
+ "after": {
+  "shots": [
+   {
+    "name": "after",
+    "path": "/menu"
+   }
+  ]
+ },
+ "typo": {
+  "shots": [
+   {
+    "name": "typo",
+    "path": "/menu"
+   }
+  ]
+ },
+ "window": {
+  "shots": [
+   {
+    "name": "window",
+    "path": "/menu"
+   },
+   {
+    "name": "windowov",
+    "path": "/menu",
+    "actions": [
+     [
+      "issues"
+     ]
+    ]
+   },
+   {
+    "name": "windowov2",
+    "path": "/menu",
+    "actions": [
+     [
+      "issues"
+     ],
+     [
+      "next"
+     ]
+    ]
+   }
+  ]
+ },
+ "windowfix": {
+  "shots": [
+   {
+    "name": "windowfix",
+    "path": "/menu"
+   }
+  ]
+ },
+ "errnouse": {
+  "shots": [
+   {
+    "name": "errnouse",
+    "path": "/menu"
+   }
+  ]
+ },
+ "search": {
+  "shots": [
+   {
+    "name": "search0",
+    "path": "/menu"
+   },
+   {
+    "name": "search1",
+    "path": "/menu",
+    "actions": [
+     [
+      "type",
+      "input",
+      "카"
+     ]
+    ]
+   }
+  ]
+ }
+}

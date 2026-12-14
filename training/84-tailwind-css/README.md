@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/84-tailwind-css/tailwind-css-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/84-tailwind-css/tailwind-css-slides.pdf) | [83 · React 4: TypeScript 기초, 실행하기 전에 오류 잡기](../83-ts-basics) | [85 · React 6: 컴포넌트 만들고 나누기](../85-react-components) |
+| [브라우저로 열기](https://axroadmap.com/decks/84-tailwind-css/tailwind-css-slides.html) · [PDF 받기](https://axroadmap.com/decks/84-tailwind-css/tailwind-css-slides.pdf) | [83 · React 4: TypeScript 기초, 실행하기 전에 오류 잡기](../83-ts-basics) | [85 · React 6: 컴포넌트 만들고 나누기](../85-react-components) |
 
 <!-- /curriculum:top -->
 

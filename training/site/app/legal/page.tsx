@@ -6,11 +6,11 @@ import { Crumb, Ict, PageHead } from "@/components/ui";
 export const metadata: Metadata = { title: "이용 안내와 저작권" };
 
 const OSS = [
-  ["Pretendard", "본문 글꼴", "SIL OFL 1.1"],
+  ["Pretendard, Noto Sans KR", "본문과 슬라이드 글꼴", "SIL OFL 1.1"],
   ["JetBrains Mono, D2Coding", "코드 글꼴 (D2Coding은 한글만)", "SIL OFL 1.1"],
   ["Lucide", "아이콘", "ISC"],
   ["devicon", "도구 컬러 로고", "MIT"],
-  ["Simple Icons", "uv, HTML5, React 로고와 일부 사례 회사 로고", "CC0 1.0"],
+  ["Simple Icons", "uv, HTML5, React, Next.js 로고와 일부 사례 회사 로고", "CC0 1.0"],
   ["svg-logos, ticker-logos, VectorLogoZone, CNCF Landscape, GitHub 조직 프로필 그림", "사례 회사 로고", "로고는 각 회사의 상표"],
   ["KRDS", "대한민국 정부 상징(국내 정부 기관 사례)", "KRDS 이용약관"],
   ["ax-engineer-roadmap", "로드맵, 사례, 템플릿, 채용 현황 내용", "MIT"],
@@ -33,6 +33,7 @@ export default function LegalPage() {
             <li>PDF를 받아 혼자 보거나 인쇄해서 공부하기</li>
             <li>예제 코드를 내 컴퓨터에서 따라 치고 고쳐 보기</li>
             <li>친구에게 사이트 주소(링크) 알려 주기</li>
+            <li>출처와 사이트 주소를 함께 적고 짧게 인용하기</li>
           </ul>
         </div>
         <div className="cant">
@@ -41,11 +42,12 @@ export default function LegalPage() {
             허락 없이는 할 수 없어요
           </h2>
           <ul>
-            <li>슬라이드, PDF, 글, 그림을 다른 사이트, 카페, 블로그, 메신저 방에 올리기</li>
+            <li>슬라이드, PDF, 글, 그림을 다른 사이트, 카페, 블로그, 메신저 방, 사내 시스템에 올리기</li>
             <li>고치거나 번역해서 다시 배포하기</li>
             <li>판매하거나 유료 강의, 다른 교육 자료, 회사 교육에 쓰기</li>
             <li>저작권 표시와 출처를 지우고 쓰기</li>
-            <li>교안을 한꺼번에 수집하거나 AI 학습용 데이터로 모으기</li>
+            <li>교안을 한꺼번에 내려받아 모으기(크롤링)</li>
+            <li>교안을 AI 모델 학습, 미세 조정, 평가 데이터나 검색용 색인(RAG)에 쓰기</li>
           </ul>
         </div>
       </div>
@@ -56,6 +58,15 @@ export default function LegalPage() {
           {CONTACT}
         </a>
       </div>
+      <h2 className="legal-h" id="terms">그 밖의 조건</h2>
+      <ol className="legal-terms">
+        <li>공개 저장소에서 MIT 라이선스가 적용되는 파일은 그 조건에 따라 쓰실 수 있어요.</li>
+        <li><a className="lk" href="/robots.txt">robots.txt</a>에 검색 엔진과 수집 봇의 접근 기준을 적어 두었어요. 목록에 없는 봇도 AI 학습이나 대량 수집을 위해 교안을 가져가려면 허락이 필요해요.</li>
+        <li>내용은 공부를 돕는 자료예요. 실무에 쓰기 전에 공식 문서와 회사 정책을 확인해 주세요. 예제를 따라 하다 생긴 손해는 운영자에게 고의나 중대한 과실이 없으면 책임지지 않아요.</li>
+        <li>진도와 화면 설정은 방문한 브라우저에만 남고 운영자에게 보내지 않아요.</li>
+        <li>이용 조건을 고치면 시행 7일 전에 <a className="lk" href="/updates/">소식</a>에 알려요.</li>
+      </ol>
+      <p className="note">운영자 {OWNER} · axroadmap.com</p>
       <h2 className="legal-h" id="oss">
         사용한 오픈 소스
       </h2>

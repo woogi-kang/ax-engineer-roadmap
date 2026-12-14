@@ -1,0 +1,14 @@
+<section id="lo3" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#3F5873">3. loading</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:52px;font-weight:700;line-height:1.2;color:#1D2330">Next.js가 page를 기다리는 동안 그 자리에 loading을 끼워요</h2>
+<p data-build-in="rise order 1" style="position:absolute;left:96px;top:200px;font-size:34px;font-weight:900;color:#B26A00">0초 · 기다리는 동안</p>
+<div data-build-in="rise order 1" style="position:absolute;left:96px;top:270px;width:828px;height:540px;box-sizing:border-box;border-radius:20px;border:5px solid #5A3BB8;background:#FFFFFF"></div>
+<p data-build-in="rise order 1" style="position:absolute;left:124px;top:288px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;font-weight:700;color:#5A3BB8">layout.tsx · 메뉴 줄</p>
+<div data-build-in="rise order 2" style="position:absolute;left:146px;top:380px;width:728px;height:380px;box-sizing:border-box;border-radius:16px;border:5px solid #B26A00;background:#FFF6E8;display:flex;align-items:center;justify-content:center"><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:44px;font-weight:700;color:#B26A00">loading.tsx</p></div>
+<p data-build-in="rise order 3" style="position:absolute;left:996px;top:200px;font-size:34px;font-weight:900;color:#2459C9">2초 · 다 받으면</p>
+<div data-build-in="rise order 3" style="position:absolute;left:996px;top:270px;width:828px;height:540px;box-sizing:border-box;border-radius:20px;border:5px solid #5A3BB8;background:#FFFFFF"></div>
+<p data-build-in="rise order 3" style="position:absolute;left:1024px;top:288px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;font-weight:700;color:#5A3BB8">layout.tsx · 메뉴 줄</p>
+<div data-build-in="rise order 4" style="position:absolute;left:1046px;top:380px;width:728px;height:380px;box-sizing:border-box;border-radius:16px;border:5px solid #2459C9;background:#EEF3FC;display:flex;align-items:center;justify-content:center"><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:44px;font-weight:700;color:#2459C9">page.tsx</p></div>
+<p data-build-in="fade order 5" style="position:absolute;left:96px;top:850px;width:1728px;font-size:28px;line-height:1.5;color:#1D2330">loading은 page를 <b>Suspense</b>로 감싸요. <b style="color:#5A3BB8">layout</b>은 감싸지 않아서 늘 보여요</p>
+<aside>Next.js가 안에서 하는 일을 그림으로 봐요. page가 await로 기다리는 동안 Next.js는 page 자리에 loading.tsx를 먼저 그려서 보내요. 2초 뒤 page가 다 그려지면 그 자리를 page로 바꿔요. 공식 문서는 loading.js가 같은 폴더의 page를 React의 Suspense로 감싼다고 적어요. 1 Issue가 Suspense로 감싸라고 했던 바로 그 일이에요. layout은 Suspense 바깥이라 기다리는 동안에도 메뉴 줄이 보여요. Suspense를 직접 쓰는 법은 이 덱에서 다루지 않아요.</aside>
+</section>

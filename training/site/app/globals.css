@@ -20,11 +20,11 @@ code { font-size: 0.86em; background: var(--code); padding: 1px 5px; border-radi
 .skip-link:focus { top: 8px; }
 
 /* ===== 머리글 ===== */
-.top { height: var(--top-h); border-bottom: 1px solid var(--line); display: grid; grid-template-columns: var(--side-w) minmax(0, 1fr) auto; align-items: center; position: sticky; top: 0; background: var(--bg); z-index: 30; }
+.top { height: var(--top-h); border-bottom: 1px solid var(--line); display: grid; grid-template-columns: max-content 40px minmax(0, 1fr) auto; align-items: center; position: sticky; top: 0; background: var(--bg); z-index: 30; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; padding: 0 20px; font-size: 16px; white-space: nowrap; }
-.brand .mk { width: 26px; height: 26px; border-radius: 7px; background: var(--ink); color: var(--bg); display: grid; place-items: center; flex: none; }
-.brand .mk svg { width: 16px; height: 16px; }
-.sf { display: flex; align-items: center; gap: 10px; max-width: 480px; width: 100%; height: 40px; padding: 0 12px; border: 1px solid var(--line2); border-radius: 8px; background: var(--side); color: var(--mute); font-size: 15px; cursor: pointer; margin-left: 24px; text-align: left; }
+.brand .mk { width: 37px; height: 26px; background: url("/brand/header.svg") center / contain no-repeat; flex: none; }
+:root[data-theme="dark"] .brand .mk { background-image: url("/brand/header-dark.svg"); }
+.sf { display: flex; align-items: center; gap: 10px; max-width: 480px; width: calc(100% - 20px); height: 40px; padding: 0 12px; border: 1px solid var(--line2); border-radius: 8px; background: var(--side); color: var(--mute); font-size: 15px; cursor: pointer; margin-left: 20px; text-align: left; }
 .sf span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sf kbd, .search kbd { font-size: 12px; border: 1px solid var(--line2); border-radius: 5px; padding: 1px 6px; background: var(--card); color: var(--sub); }
 .tn { display: flex; gap: 2px; padding: 0 16px 0 20px; align-items: center; }
@@ -95,6 +95,8 @@ h3 { font-size: 17px; font-weight: 700; line-height: 1.35; }
 .t5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .t4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .t3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.learning-paths { margin: 20px 0; }
+@media (max-width: 760px) { .tiles.learning-paths { grid-template-columns: 1fr; } }
 .t2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .tile { display: flex; flex-direction: column; gap: 12px; border: 1px solid var(--line); border-radius: 14px; padding: 18px; background: var(--card); transition: border-color 0.15s; min-width: 0; }
 a.tile:hover, button.tile:hover { border-color: var(--ac); }
@@ -246,7 +248,7 @@ a.chip:hover { border-color: var(--ac); }
   .top { grid-template-columns: auto minmax(0, 1fr) auto; }
   .brand { padding: 0 0 0 12px; }
   .brand b { display: none; }
-  .sf { margin-left: 12px; }
+  .sf { margin-left: 12px; width: calc(100% - 12px); }
   .sf kbd { display: none; }
   .tn { padding: 0 8px 0 8px; }
   .mtg { display: inline-grid; }
@@ -268,6 +270,9 @@ a.chip:hover { border-color: var(--ac); }
   .next a { min-width: 0; width: 100%; }
   .lede { font-size: 16px; }
   .tn a.st { padding: 7px 10px; margin-left: 4px; }
+  .sf { gap: 6px; padding: 0 8px; justify-content: center; }
+  .sf span { display: none; }
+  .sf::after { content: "찾기"; white-space: nowrap; }
 }
 .diff { display: inline-flex; gap: 3px; align-items: center; }
 .diff i { width: 16px; height: 6px; border-radius: 3px; background: var(--line2); display: block; }
@@ -321,6 +326,8 @@ a.chip:hover { border-color: var(--ac); }
 .legal-ask p { margin: 6px 0; color: var(--sub); }
 .legal-ask .mail { color: var(--ac); font-weight: 700; }
 .legal-h { margin-top: 40px; }
+.legal-terms { padding-inline-start: 1.4em; line-height: 1.7; }
+.legal-terms li + li { margin-top: 0.5em; }
 .legal-t { border-collapse: collapse; width: 100%; font-size: 14.5px; }
 .legal-t th, .legal-t td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
 .note { color: var(--mute); font-size: 13.5px; }
@@ -346,9 +353,8 @@ code.hl { color: var(--syn-fg); }
 .side .dn { margin-left: auto; padding-left: 8px; font-family: var(--font-mono); font-size: 11px; color: var(--mute); opacity: 0.7; flex: none; }
 .side .n { min-width: 15px; text-align: center; }
 
-/* 넓은 화면에서 목차 접기. 단추는 목차 칸 오른쪽 끝에 그대로 있어서 접어도 자리가 바뀌지 않아요 */
-.side-tg { position: absolute; left: calc(var(--side-w) - 46px); top: 50%; transform: translateY(-50%); }
-.brand { padding-right: 52px; }
+/* 로고와 목차 버튼이 각자 차지할 공간을 남겨요. */
+.brand { padding-right: 10px; }
 html[data-side="closed"] .shell { grid-template-columns: 0 minmax(0, 1fr); }
 html[data-side="closed"] .shell > .side { visibility: hidden; overflow: hidden; padding: 0; border: 0; }
 html[data-side="closed"] .main { margin: 0 auto; }

@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/71-js-arrays-2/js-arrays-2-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/71-js-arrays-2/js-arrays-2-slides.pdf) | [70 · JS 5: 배열과 객체로 값 묶어 쓰기](../70-js-arrays-objects) | [72 · JS 7: JSON으로 데이터 저장하고 주고받기](../72-js-json) |
+| [브라우저로 열기](https://axroadmap.com/decks/71-js-arrays-2/js-arrays-2-slides.html) · [PDF 받기](https://axroadmap.com/decks/71-js-arrays-2/js-arrays-2-slides.pdf) | [70 · JS 5: 배열과 객체로 값 묶어 쓰기](../70-js-arrays-objects) | [72 · JS 7: JSON으로 데이터 저장하고 주고받기](../72-js-json) |
 
 <!-- /curriculum:top -->
 

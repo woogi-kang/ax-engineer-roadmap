@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/90-react-filter/react-filter-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/90-react-filter/react-filter-slides.pdf) | [89 · React 10: 부모 함수를 자식에서 부르기](../89-react-function-props) | [91 · React 12: useEffect와 localStorage로 장바구니 지키기](../91-react-localstorage) |
+| [브라우저로 열기](https://axroadmap.com/decks/90-react-filter/react-filter-slides.html) · [PDF 받기](https://axroadmap.com/decks/90-react-filter/react-filter-slides.pdf) | [89 · React 10: 부모 함수를 자식에서 부르기](../89-react-function-props) | [91 · React 12: useEffect와 localStorage로 장바구니 지키기](../91-react-localstorage) |
 
 <!-- /curriculum:top -->
 

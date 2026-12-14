@@ -5,6 +5,7 @@
 
 <!-- curriculum:이름 --> 와 <!-- /curriculum:이름 --> 사이만 바꿔요. 그 밖의 글은 그대로 둬요.
 """
+import hashlib
 import json
 import pathlib
 import re
@@ -27,12 +28,38 @@ def block(text, name, body):
 
 
 def pdf(slides):
-    # 슬라이드 HTML 옆에 같은 이름의 PDF가 있어요 (주제-slides.pdf)
     return slides.removesuffix(".html") + ".pdf"
 
 
+def check_pdf_manifest(root, data):
+    manifest = json.loads((root / "pdf-manifest.json").read_text(encoding="utf-8"))
+    entries = data["chapters"] + [dict(e, dir="extras/" + e["dir"]) for e in data["extras"]]
+    names = {f"{c['dir']}/{pdf(c['slides'])}" for c in entries}
+    if not isinstance(manifest, dict) or manifest.keys() != names or len(names) != len(entries):
+        raise SystemExit("pdf-manifest.json and curriculum.json list different PDFs")
+    for c in entries:
+        html = root / c["dir"] / c["slides"]
+        name = f"{c['dir']}/{pdf(c['slides'])}"
+        item = manifest[name]
+        path = root / name
+        for need in (html, html.with_name("README.md")):
+            if not need.is_file() or not need.resolve().is_relative_to(root.resolve()):
+                raise SystemExit(f"Missing or invalid path: {need}")
+        if (not isinstance(item, dict) or type(item.get("bytes")) is not int or item["bytes"] <= 0
+                or not isinstance(item.get("sha256"), str) or not re.fullmatch(r"[a-f0-9]{64}", item["sha256"])
+                or item.get("htmlSha256") != hashlib.sha256(html.read_bytes()).hexdigest()):
+            raise SystemExit(f"Invalid or outdated pdf-manifest.json entry: {name}")
+        # Clean checkouts omit the PDF. An author's local export must match the published version.
+        if path.exists() or path.is_symlink():
+            if (not path.is_file() or not path.resolve().is_relative_to(root.resolve())
+                    or path.stat().st_size != item["bytes"]
+                    or hashlib.sha256(path.read_bytes()).hexdigest() != item["sha256"]):
+                raise SystemExit(f"Local PDF differs from pdf-manifest.json: {name}")
+    return manifest
+
+
 def label(ch):
-    return f"{ch['dir'][:2]} · {ch['title']}"
+    return f"{ch['dir'].split('-')[0]} · {ch['title']}"
 
 
 def main():
@@ -50,10 +77,7 @@ def main():
             text = block(text, name, body)
         out[path] = text
 
-    for c in chapters + [dict(e, dir="extras/" + e["dir"]) for e in extras]:
-        for need in ("README.md", c["slides"], pdf(c["slides"])):
-            if not (ROOT / c["dir"] / need).exists():
-                raise SystemExit(f"파일이 없어요: {c['dir']}/{need}")
+    check_pdf_manifest(ROOT, data)
 
     # 맨 위 README: 커리큘럼 표
     rows = [
