@@ -1,16 +1,13 @@
 import Link from "next/link";
 import { roadmap, ROADMAP_URL } from "@/lib/roadmap";
-import { CONTACT, COPYRIGHT } from "@/lib/site";
+import { CONTACT, COPYRIGHT, FOOTER_LINKS } from "@/lib/site";
 
 export default function Footer() {
   const r = roadmap();
   return (
     <footer className="ft">
       <nav aria-label="이용 정보">
-        <Link href="/start/">시작하기</Link>
-        <Link href="/glossary/">용어 사전</Link>
-        <Link href="/updates/">소식</Link>
-        <Link href="/legal/">이용 안내</Link>
+        {FOOTER_LINKS.map(([title, href]) => <Link key={href} href={href}>{title}</Link>)}
       </nav>
       <b>공익 목적으로 만드는 공개 자료예요. 가입이나 결제 없이 누구나 처음부터 끝까지 볼 수 있어요.</b>
       <p>

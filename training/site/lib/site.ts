@@ -14,6 +14,13 @@ export const MENU = [
 ] as const;
 export type MenuKey = (typeof MENU)[number][0];
 
+export const FOOTER_LINKS = [
+  ["시작하기", "/start/"],
+  ["용어 사전", "/glossary/"],
+  ["소식", "/updates/"],
+  ["이용 안내", "/legal/"],
+] as const;
+
 export function menuOf(path: string): MenuKey | "" {
   const [, section, page] = path.split("/");
   if (section === "library") return page === "jobs" ? "jobs" : "library";

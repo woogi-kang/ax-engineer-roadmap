@@ -13,6 +13,7 @@ export default function SearchDialog() {
   const [q, setQ] = useState("");
   const [items, setItems] = useState<Item[] | null>(null);
   const [on, setOn] = useState(0);
+  const dialog = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const list = useRef<HTMLDivElement>(null);
   const router = useRouter();
@@ -52,10 +53,16 @@ export default function SearchDialog() {
   }, [show]);
 
   useEffect(() => {
-    if (open) {
-      input.current?.focus();
-      document.body.style.overflow = "hidden";
-    } else document.body.style.overflow = "";
+    const box = dialog.current;
+    if (!open || !box) return;
+    const overflow = document.body.style.overflow;
+    box.showModal();
+    input.current?.focus();
+    document.body.style.overflow = "hidden";
+    return () => {
+      box.close();
+      document.body.style.overflow = overflow;
+    };
   }, [open]);
 
   const hits = useMemo(() => {
@@ -77,12 +84,25 @@ export default function SearchDialog() {
   }, [on]);
 
   if (!open) return null;
+  const dismiss = () => {
+    dialog.current?.close();
+    setOpen(false);
+    if (document.activeElement === document.body)
+      document.querySelector<HTMLButtonElement>("[data-search]")?.focus({ preventScroll: true });
+  };
   const go = (h: string) => {
     setOpen(false);
     router.push(h);
   };
   return (
-    <div className="dlg" role="dialog" aria-modal="true" aria-label="찾기" onMouseDown={(e) => e.target === e.currentTarget && setOpen(false)}>
+    <dialog ref={dialog} className="dlg" aria-label="찾기" onCancel={dismiss}
+      onMouseDown={(e) => e.target === e.currentTarget && dismiss()}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") {
+          e.preventDefault();
+          dismiss();
+        }
+      }}>
       <div className="dlg-box">
         <div className="dlg-in">
           <Search aria-hidden="true" />
@@ -98,8 +118,7 @@ export default function SearchDialog() {
               setOn(0);
             }}
             onKeyDown={(e) => {
-              if (e.key === "Escape") setOpen(false);
-              else if (e.key === "ArrowDown") {
+              if (e.key === "ArrowDown") {
                 e.preventDefault();
                 setOn((n) => Math.min(n + 1, hits.length - 1));
               } else if (e.key === "ArrowUp") {
@@ -133,6 +152,6 @@ export default function SearchDialog() {
           ))}
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }

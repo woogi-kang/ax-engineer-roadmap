@@ -99,7 +99,7 @@ for (const name of fs.readdirSync(OUT, { recursive: true })) {
 }
 const news = content("updates");
 const indexed = new Set(JSON.parse(fs.readFileSync(path.join(OUT, "search.json"), "utf8")).map(item => item.h));
-for (const route of [...routes, "library/jobs"]) {
+for (const route of [...routes, ...collections, "lectures", "start", "glossary", "updates", "legal"]) {
   if (!indexed.has("/" + route + "/")) throw new Error(route + " 검색 색인 누락");
 }
 for (const { dir } of cur.chapters) {
