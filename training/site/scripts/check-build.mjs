@@ -108,6 +108,13 @@ for (const { dir } of cur.chapters) {
   if (!news.includes(`href="/chapters/${dir}/"`)) throw new Error(dir + " 새 소식 누락");
 }
 const experiments = JSON.parse(fs.readFileSync(path.join(SITE, "content/experiments.json"), "utf8"));
+// 새 장면으로 옮긴 수업은 content/experiments/<폴더>.json에 따로 있어요. 슬라이드 쪽 번호는 slide에 적어요.
+const tryDir = path.join(SITE, "content/experiments");
+for (const file of fs.existsSync(tryDir) ? fs.readdirSync(tryDir) : []) {
+  if (!file.endsWith(".json")) continue;
+  const data = JSON.parse(fs.readFileSync(path.join(tryDir, file), "utf8"));
+  experiments[file.replace(/\.json$/, "")] = { page: data.slide };
+}
 const folders = new Set(routes.map(route => route.replace(/^chapters\//, "")));
 for (const dir of Object.keys(experiments)) {
   if (!folders.has(dir)) throw new Error("연결된 교안이 없는 실험 → " + dir);
