@@ -83,9 +83,11 @@ export function Crumb({ items }: { items: [string, string?][] }) {
 }
 
 /** 화면 머리: 아이콘(또는 로고)과 제목, 한 줄 설명 */
-export function PageHead({ icon, eyebrow, title, lede }: { icon?: React.ReactNode; eyebrow?: React.ReactNode; title: React.ReactNode; lede?: React.ReactNode }) {
+/** 화면 머리. DESIGN.md 4.1: 두 단계 아래 화면부터 crumb을 넘기고, 제목 옆에 개수를 쓰지 않는다. */
+export function PageHead({ icon, eyebrow, title, lede, crumb, acts }: { icon?: React.ReactNode; eyebrow?: React.ReactNode; title: React.ReactNode; lede?: React.ReactNode; crumb?: [string, string?][]; acts?: React.ReactNode }) {
   return (
-    <>
+    <header className="ph">
+      {crumb && <Crumb items={crumb} />}
       <div className="th">
         {icon}
         <div>
@@ -94,7 +96,8 @@ export function PageHead({ icon, eyebrow, title, lede }: { icon?: React.ReactNod
         </div>
       </div>
       {lede && <p className="lede">{lede}</p>}
-    </>
+      {acts && <div className="acts">{acts}</div>}
+    </header>
   );
 }
 
