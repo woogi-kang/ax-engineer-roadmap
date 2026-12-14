@@ -1,0 +1,48 @@
+name: Validate training site
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: training-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  training:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version-file: .python-version
+      - name: Check chapter indexes and navigation
+        working-directory: training
+        run: python3 tools/build_readme.py --check
+      - name: Test the three downloadable AX projects
+        run: python3 training/site/scripts/test_ax_projects.py
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version-file: training/site/.node-version
+          cache: npm
+          cache-dependency-path: training/site/package-lock.json
+      - name: Test the engines with independent examples
+        run: node --test training/site/engines/smoke.test.mjs
+      - name: Install packages for Python answer checks
+        run: |
+          python3 -m pip install --only-binary=:all: numpy==2.2.6 pandas==2.2.3
+      - name: Install site dependencies
+        working-directory: training/site
+        run: npm ci --no-fund --no-audit
+      - name: Check TypeScript
+        working-directory: training/site
+        run: npm run typecheck
+      - name: Build pages and verify quizzes and practice outputs
+        working-directory: training/site
+        run: npm run build

@@ -1,0 +1,107 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-10-30T02:00:00Z"
+  },
+  "lists": "css",
+  "title": "uv로 파이썬 시작하기",
+  "order": [
+    "cover",
+    "toc",
+    "why",
+    "run",
+    "pkg",
+    "venv",
+    "map",
+    "install",
+    "init",
+    "init-files",
+    "run1",
+    "run2",
+    "act",
+    "pyver",
+    "add",
+    "tree",
+    "use",
+    "remove",
+    "again",
+    "commit",
+    "sync-flow",
+    "sync-term",
+    "sync-when",
+    "jup-what",
+    "jup-ext",
+    "jup-kernel",
+    "jup-pick",
+    "jup-run",
+    "compare",
+    "trouble",
+    "trouble2",
+    "real-tutorial",
+    "real-notebook",
+    "real-team",
+    "cheatsheet"
+  ],
+  "sections": {
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "why": {
+      "description": "왜 필요할까",
+      "start": "why"
+    },
+    "big": {
+      "description": "큰 그림",
+      "start": "run"
+    },
+    "uv": {
+      "description": "uv 설치하기",
+      "start": "install"
+    },
+    "init": {
+      "description": "프로젝트 만들고 실행하기",
+      "start": "init"
+    },
+    "add": {
+      "description": "패키지 넣고 빼기",
+      "start": "add"
+    },
+    "sync": {
+      "description": "다른 컴퓨터에서 그대로",
+      "start": "commit"
+    },
+    "jupyter": {
+      "description": "VS Code에서 Jupyter 쓰기",
+      "start": "jup-what"
+    },
+    "compare": {
+      "description": "예전 방식과 비교",
+      "start": "compare"
+    },
+    "trouble": {
+      "description": "막힐 때",
+      "start": "trouble"
+    },
+    "real": {
+      "description": "실제 상황 예제",
+      "start": "real-tutorial"
+    },
+    "summary": {
+      "description": "정리",
+      "start": "cheatsheet"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

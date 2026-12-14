@@ -1,0 +1,318 @@
+{
+ "run-web": [
+  {
+   "cmd": "docker run -d --name web -p 8080:80 nginx",
+   "cwd": "~/cafe",
+   "out": [
+    "Unable to find image 'nginx:latest' locally",
+    "latest: Pulling from library/nginx",
+    "96b93a1524c5: Pull complete",
+    "cf84a1d9ec18: Pull complete",
+    "2930fe57ac18: Pull complete",
+    "0e963785aec6: Pull complete",
+    "7863f34d5b18: Pull complete",
+    "9c2c223cd436: Pull complete",
+    "40748add9f4f: Pull complete",
+    "93dea5ffef3a: Download complete",
+    "49964ceee462: Download complete",
+    "Digest: sha256:6a3df739b6312289e87d70947d900669c1b3087474ece5814b9c01bbf2e6dde3",
+    "Status: Downloaded newer image for nginx:latest",
+    "b349aaad33c084dd4aa0c5a15ad1d188ae3197986eb6ec8e5d74a73910e1489f"
+   ]
+  }
+ ],
+ "page-default": "<!DOCTYPE html>\n<html>\n<head>\n<title>Welcome to nginx!</title>\n<style>\nhtml { color-scheme: light dark; }\nbody { width: 35em; margin: 0 auto;\nfont-family: Tahoma, Verdana, Arial, sans-serif; }\n</style>\n</head>\n<body>\n<h1>Welcome to nginx!</h1>\n<p>If you see this page, nginx is successfully installed and working.\nFurther configuration is required for the web server, reverse proxy, \nAPI gateway, load balancer, content cache, or other features.</p>\n\n<p>For online documentation and support please refer to\n<a href=\"https://nginx.org/\">nginx.org</a>.<br/>\nTo engage with the community please visit\n<a href=\"https://community.nginx.org/\">community.nginx.org</a>.<br/>\nFor enterprise grade support, professional services, additional \nsecurity features and capabilities please refer to\n<a href=\"https://f5.com/nginx\">f5.com/nginx</a>.</p>\n\n<p><em>Thank you for using nginx.</em></p>\n</body>\n</html>\n",
+ "exec": [
+  {
+   "cmd": "docker exec -it web bash",
+   "cwd": "~/cafe",
+   "out": [
+    "root@b349aaad33c0:/# ls",
+    "bin   docker-entrypoint.d   home   media  proc  sbin  tmp",
+    "boot  docker-entrypoint.sh  lib    mnt    root  srv   usr",
+    "dev   etc                   lib64  opt    run   sys   var",
+    "root@b349aaad33c0:/# cd /usr/share/nginx/html",
+    "root@b349aaad33c0:/usr/share/nginx/html# ls",
+    "50x.html  index.html",
+    "root@b349aaad33c0:/usr/share/nginx/html# echo \"<h1>My Cafe</h1>\" > index.html",
+    "root@b349aaad33c0:/usr/share/nginx/html# cat index.html",
+    "<h1>My Cafe</h1>",
+    "root@b349aaad33c0:/usr/share/nginx/html# exit",
+    "exit"
+   ]
+  }
+ ],
+ "page-exec": "<h1>My Cafe</h1>\n",
+ "gone": [
+  {
+   "cmd": "docker stop web",
+   "cwd": "~/cafe",
+   "out": [
+    "web"
+   ]
+  },
+  {
+   "cmd": "docker rm web",
+   "cwd": "~/cafe",
+   "out": [
+    "web"
+   ]
+  },
+  {
+   "cmd": "docker run -d --name web -p 8080:80 nginx",
+   "cwd": "~/cafe",
+   "out": [
+    "3be523008fba16243003e172cdd9b3bd8d3ea37c855473ea26cbdf44b229fb2e"
+   ]
+  }
+ ],
+ "page-gone": "<!DOCTYPE html>\n<html>\n<head>\n<title>Welcome to nginx!</title>\n<style>\nhtml { color-scheme: light dark; }\nbody { width: 35em; margin: 0 auto;\nfont-family: Tahoma, Verdana, Arial, sans-serif; }\n</style>\n</head>\n<body>\n<h1>Welcome to nginx!</h1>\n<p>If you see this page, nginx is successfully installed and working.\nFurther configuration is required for the web server, reverse proxy, \nAPI gateway, load balancer, content cache, or other features.</p>\n\n<p>For online documentation and support please refer to\n<a href=\"https://nginx.org/\">nginx.org</a>.<br/>\nTo engage with the community please visit\n<a href=\"https://community.nginx.org/\">community.nginx.org</a>.<br/>\nFor enterprise grade support, professional services, additional \nsecurity features and capabilities please refer to\n<a href=\"https://f5.com/nginx\">f5.com/nginx</a>.</p>\n\n<p><em>Thank you for using nginx.</em></p>\n</body>\n</html>\n",
+ "exec-stopped": [
+  {
+   "cmd": "docker stop web",
+   "cwd": "~/cafe",
+   "out": [
+    "web"
+   ]
+  },
+  {
+   "cmd": "docker exec -it web bash",
+   "cwd": "~/cafe",
+   "out": [
+    "Error response from daemon: container 3be523008fba16243003e172cdd9b3bd8d3ea37c85",
+    "5473ea26cbdf44b229fb2e is not running"
+   ]
+  }
+ ],
+ "vol": [
+  {
+   "cmd": "docker run -d --name web -p 8080:80 -v cafe-html:/usr/share/nginx/html nginx",
+   "cwd": "~/cafe",
+   "out": [
+    "1cecae0ceef6bdcb38209b2145017acd5372a17296099edcc107aed8d4669ee7"
+   ]
+  },
+  {
+   "cmd": "docker exec -it web bash",
+   "cwd": "~/cafe",
+   "out": [
+    "root@1cecae0ceef6:/# cd /usr/share/nginx/html",
+    "root@1cecae0ceef6:/usr/share/nginx/html# echo \"<h1>My Cafe</h1>\" > index.html",
+    "root@1cecae0ceef6:/usr/share/nginx/html# exit",
+    "exit"
+   ]
+  },
+  {
+   "cmd": "docker stop web",
+   "cwd": "~/cafe",
+   "out": [
+    "web"
+   ]
+  },
+  {
+   "cmd": "docker rm web",
+   "cwd": "~/cafe",
+   "out": [
+    "web"
+   ]
+  },
+  {
+   "cmd": "docker run -d --name web -p 8080:80 -v cafe-html:/usr/share/nginx/html nginx",
+   "cwd": "~/cafe",
+   "out": [
+    "7be6b59c8534b9b172248a6e38958432334dbf1d10ecffbd5e9364c8769b8e47"
+   ]
+  }
+ ],
+ "page-vol": "<h1>My Cafe</h1>\n",
+ "vol-ls": [
+  {
+   "cmd": "docker volume ls",
+   "cwd": "~/cafe",
+   "out": [
+    "DRIVER    VOLUME NAME",
+    "local     cafe-html"
+   ]
+  }
+ ],
+ "bind": [
+  {
+   "cmd": "ls site",
+   "cwd": "~/cafe",
+   "out": [
+    "index.html"
+   ]
+  },
+  {
+   "cmd": "docker run -d --name web -p 8080:80 -v ./site:/usr/share/nginx/html nginx",
+   "cwd": "~/cafe",
+   "out": [
+    "6d4f0ce051bfae431340738f56f761fc45a5eefbc4183120d28fd8d426fa6d35"
+   ]
+  }
+ ],
+ "page-bind1": "<meta charset=\"utf-8\">\n<h1>우리 카페 메뉴</h1>\n<p>아메리카노 4,500원</p>\n",
+ "page-bind2": "<meta charset=\"utf-8\">\n<h1>우리 카페 메뉴</h1>\n<p>아메리카노 4,500원</p>\n<p>카페라테 5,000원</p>\n",
+ "bind-typo": [
+  {
+   "cmd": "docker run -d --name web -p 8080:80 -v site:/usr/share/nginx/html nginx",
+   "cwd": "~/cafe",
+   "out": [
+    "e088c3657acec85eef0dbd13fa479a3904d95649466ce404d2da5a5e0978c798"
+   ]
+  },
+  {
+   "cmd": "docker volume ls",
+   "cwd": "~/cafe",
+   "out": [
+    "DRIVER    VOLUME NAME",
+    "local     cafe-html",
+    "local     site"
+   ]
+  }
+ ],
+ "page-typo": "<!DOCTYPE html>\n<html>\n<head>\n<title>Welcome to nginx!</title>\n<style>\nhtml { color-scheme: light dark; }\nbody { width: 35em; margin: 0 auto;\nfont-family: Tahoma, Verdana, Arial, sans-serif; }\n</style>\n</head>\n<body>\n<h1>Welcome to nginx!</h1>\n<p>If you see this page, nginx is successfully installed and working.\nFurther configuration is required for the web server, reverse proxy, \nAPI gateway, load balancer, content cache, or other features.</p>\n\n<p>For online documentation and support please refer to\n<a href=\"https://nginx.org/\">nginx.org</a>.<br/>\nTo engage with the community please visit\n<a href=\"https://community.nginx.org/\">community.nginx.org</a>.<br/>\nFor enterprise grade support, professional services, additional \nsecurity features and capabilities please refer to\n<a href=\"https://f5.com/nginx\">f5.com/nginx</a>.</p>\n\n<p><em>Thank you for using nginx.</em></p>\n</body>\n</html>\n",
+ "cafe-ls": [
+  {
+   "cmd": "ls",
+   "cwd": "~/cafe",
+   "out": [
+    "compose.yaml",
+    "site"
+   ]
+  }
+ ],
+ "compose-up": [
+  {
+   "cmd": "docker compose up -d",
+   "cwd": "~/cafe",
+   "out": [
+    "[+] up 2/2",
+    " ✔ Network cafe_default Created                                             0.0s",
+    " ✔ Container cafe-web-1 Started                                             0.2s"
+   ]
+  }
+ ],
+ "compose-ps": [
+  {
+   "cmd": "docker compose ps",
+   "cwd": "~/cafe",
+   "out": [
+    "NAME         IMAGE     COMMAND                  SERVICE   CREATED                  STATUS                  PORTS",
+    "cafe-web-1   nginx     \"/docker-entrypoint.…\"   web       Less than a second ago   Up Less than a second   0.0.0.0:8080->80/tcp"
+   ]
+  }
+ ],
+ "page-compose": "<meta charset=\"utf-8\">\n<h1>우리 카페 메뉴</h1>\n<p>아메리카노 4,500원</p>\n",
+ "port-busy": [
+  {
+   "cmd": "docker run -d --name web -p 8080:80 nginx",
+   "cwd": "~/cafe",
+   "out": [
+    "744370bd4a6a5ce3149f95ea6d5cc0307eada7f204c813273366027fc695854c",
+    "docker: Error response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint web (f3d32cf17244a342662ae63c22add389baa3d1ff4cbb5b4606656ae06d3ef9bc): Bind for 0.0.0.0:8080 failed: port is already allocated",
+    "",
+    "Run 'docker run --help' for more information"
+   ]
+  }
+ ],
+ "compose-down": [
+  {
+   "cmd": "docker compose down",
+   "cwd": "~/cafe",
+   "out": [
+    "[+] down 2/2",
+    " ✔ Container cafe-web-1 Removed                                             0.2s",
+    " ✔ Network cafe_default Removed                                             0.2s"
+   ]
+  }
+ ],
+ "compose-none": [
+  {
+   "cmd": "docker compose up -d",
+   "cwd": "~",
+   "out": [
+    "no configuration file provided: not found"
+   ]
+  }
+ ],
+ "friend": [
+  {
+   "cmd": "ls",
+   "cwd": "~/cafe",
+   "out": [
+    "compose.yaml",
+    "site"
+   ]
+  },
+  {
+   "cmd": "docker compose up -d",
+   "cwd": "~/cafe",
+   "out": [
+    "[+] up 12/12",
+    " ✔ Image nginx          Pulled                                              2.4s",
+    " ✔ Network cafe_default Created                                             0.0s",
+    " ✔ Container cafe-web-1 Started                                             0.4s"
+   ]
+  },
+  {
+   "cmd": "docker compose ps",
+   "cwd": "~/cafe",
+   "out": [
+    "NAME         IMAGE     COMMAND                  SERVICE   CREATED        STATUS                  PORTS",
+    "cafe-web-1   nginx     \"/docker-entrypoint.…\"   web       1 second ago   Up Less than a second   0.0.0.0:8080->80/tcp"
+   ]
+  },
+  {
+   "cmd": "docker compose down",
+   "cwd": "~/cafe",
+   "out": [
+    "[+] down 2/2",
+    " ✔ Container cafe-web-1 Removed                                             0.2s",
+    " ✔ Network cafe_default Removed                                             0.1s"
+   ]
+  }
+ ],
+ "page-friend": "<meta charset=\"utf-8\">\n<h1>우리 카페 메뉴</h1>\n<p>아메리카노 4,500원</p>\n",
+ "clean": [
+  {
+   "cmd": "docker ps -a",
+   "cwd": "~/cafe",
+   "out": [
+    "CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES"
+   ]
+  },
+  {
+   "cmd": "docker volume ls",
+   "cwd": "~/cafe",
+   "out": [
+    "DRIVER    VOLUME NAME",
+    "local     cafe-html",
+    "local     site"
+   ]
+  },
+  {
+   "cmd": "docker volume rm cafe-html site",
+   "cwd": "~/cafe",
+   "out": [
+    "cafe-html",
+    "site"
+   ]
+  },
+  {
+   "cmd": "docker volume ls",
+   "cwd": "~/cafe",
+   "out": [
+    "DRIVER    VOLUME NAME"
+   ]
+  },
+  {
+   "cmd": "docker images",
+   "cwd": "~/cafe",
+   "out": [
+    "IMAGE          ID             DISK USAGE   CONTENT SIZE   EXTRA",
+    "nginx:latest   6a3df739b631        243MB         66.8MB        "
+   ]
+  }
+ ]
+}

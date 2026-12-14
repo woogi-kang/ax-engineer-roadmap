@@ -1,0 +1,92 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-08T05:00:00Z"
+  },
+  "lists": "js",
+  "title": "React 8: map으로 컴포넌트 여러 개 그리기",
+  "order": [
+    "cover",
+    "toc",
+    "why",
+    "same",
+    "big",
+    "mapnode",
+    "smallest",
+    "keyfix",
+    "objects",
+    "howruns",
+    "arrowbody",
+    "arrowobj",
+    "arrowwhen",
+    "datafile",
+    "addone",
+    "vs74",
+    "keywhy",
+    "idxkey",
+    "idkey",
+    "keyrules",
+    "field",
+    "filter",
+    "badge",
+    "tern",
+    "cond",
+    "enoreturn",
+    "enobraces",
+    "edupkey",
+    "ekeyplace",
+    "ezero",
+    "xdessert",
+    "xnotice",
+    "xcount",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "왜 map인가요",
+      "start": "why"
+    },
+    "p2": {
+      "description": "배열을 map으로 그려요",
+      "start": "mapnode"
+    },
+    "p3": {
+      "description": "key 제대로 쓰기",
+      "start": "keywhy"
+    },
+    "p4": {
+      "description": "골라서 그려요",
+      "start": "field"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    },
+    "p5": {
+      "description": "오류와 함정",
+      "start": "enoreturn"
+    },
+    "p6": {
+      "description": "실제 상황",
+      "start": "xdessert"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

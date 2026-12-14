@@ -1,0 +1,87 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-09T05:00:00Z"
+  },
+  "lists": "js",
+  "title": "React 12: 새로고침해도 장바구니 남기기",
+  "order": [
+    "cover",
+    "toc",
+    "why",
+    "why2",
+    "big",
+    "smallest",
+    "missing",
+    "stronly",
+    "objstr",
+    "json",
+    "apptab",
+    "deps",
+    "strict",
+    "save",
+    "erased",
+    "loadfx",
+    "order",
+    "lazy",
+    "lazyok",
+    "vs",
+    "eobj",
+    "enull",
+    "ebroken",
+    "etry",
+    "ekey",
+    "xclear",
+    "xsearch",
+    "where",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "왜 필요한가",
+      "start": "why"
+    },
+    "p2": {
+      "description": "서랍 쓰는 법",
+      "start": "smallest"
+    },
+    "p3": {
+      "description": "useEffect 다시 보기",
+      "start": "deps"
+    },
+    "p4": {
+      "description": "장바구니에 붙이기",
+      "start": "save"
+    },
+    "p5": {
+      "description": "오류와 함정",
+      "start": "eobj"
+    },
+    "p6": {
+      "description": "실제 상황",
+      "start": "xclear"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

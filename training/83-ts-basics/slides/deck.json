@@ -1,0 +1,88 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-07T15:00:00Z"
+  },
+  "lists": "js",
+  "title": "React 4: TypeScript 기초, 실행하기 전에 오류 잡기",
+  "order": [
+    "cover",
+    "toc",
+    "why-js",
+    "why-late",
+    "why-ts",
+    "big",
+    "setup",
+    "min",
+    "node",
+    "emit",
+    "annot",
+    "infer",
+    "arrays",
+    "objects",
+    "type",
+    "optional",
+    "union",
+    "interface",
+    "fn-basic",
+    "fn-args",
+    "fn-callback",
+    "compare",
+    "e-read",
+    "e-any",
+    "e-runtime",
+    "e-dev",
+    "x-cart",
+    "x-size",
+    "x-card",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "왜 TypeScript인가",
+      "start": "why-js"
+    },
+    "end": {
+      "description": "정리",
+      "start": "trouble"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "p3": {
+      "description": "검사하고 실행하기",
+      "start": "setup"
+    },
+    "p4": {
+      "description": "값, 배열, 객체에 타입",
+      "start": "annot"
+    },
+    "p5": {
+      "description": "type과 interface",
+      "start": "type"
+    },
+    "p6": {
+      "description": "함수에 타입",
+      "start": "fn-basic"
+    },
+    "p7": {
+      "description": "오류와 실제 상황",
+      "start": "e-read"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

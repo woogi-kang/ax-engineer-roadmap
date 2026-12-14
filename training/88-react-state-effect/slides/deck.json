@@ -1,0 +1,91 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-08T05:00:00Z"
+  },
+  "lists": "js",
+  "title": "React 9: useState와 useEffect",
+  "order": [
+    "cover",
+    "toc",
+    "why",
+    "big",
+    "smallest",
+    "hook",
+    "read",
+    "render",
+    "each",
+    "stale",
+    "twice",
+    "prev",
+    "push",
+    "spread",
+    "angle",
+    "object",
+    "vs75",
+    "input",
+    "search",
+    "fxwhy",
+    "shape",
+    "deps",
+    "strict",
+    "timerbad",
+    "cleanup",
+    "eminus",
+    "eloop1",
+    "eloop2",
+    "enovalue",
+    "enoimport",
+    "xmenu",
+    "xbanner",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "왜 state가 필요할까요",
+      "start": "why"
+    },
+    "p4": {
+      "description": "useEffect",
+      "start": "fxwhy"
+    },
+    "p6": {
+      "description": "실제 상황",
+      "start": "xmenu"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    },
+    "p2": {
+      "description": "useState 하나씩",
+      "start": "read"
+    },
+    "p3": {
+      "description": "입력창과 state",
+      "start": "input"
+    },
+    "p5": {
+      "description": "오류와 함정",
+      "start": "eminus"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

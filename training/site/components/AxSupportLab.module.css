@@ -1,0 +1,129 @@
+.lab {
+  container-type: inline-size;
+  min-width: 0;
+  margin-block: 28px;
+  padding: clamp(14px, 3vw, 22px);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--ink);
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.lab h3 {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.45;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 10px 24px;
+  margin-block: 18px;
+}
+
+.controls label,
+.threshold {
+  color: var(--sub);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.controls b {
+  color: var(--ink);
+  margin-left: 4px;
+}
+
+.controls select,
+.controls input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  margin: 4px 0 0;
+  cursor: pointer;
+  accent-color: var(--accent);
+}
+
+.slider {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.slider input { margin: 0; }
+.slider button {
+  min-height: 44px;
+  border: none;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--accent);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.slider button:not(:disabled):hover { background: var(--accent-soft); }
+.slider button:disabled,
+.slider input:disabled { cursor: default; color: var(--muted); }
+
+.controls select {
+  padding: 6px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  font: inherit;
+  font-size: 16px;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.result,
+.error {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px 12px;
+  margin-bottom: 6px;
+}
+
+.summary strong { font-size: 19px; }
+.summary b { color: var(--sub); font-size: 15px; }
+.summary .success { color: var(--accent); }
+.lab .result p,
+.lab .error p { margin: 3px 0 0; font-size: 14px; color: var(--sub); }
+
+.error {
+  margin-top: 14px;
+  font-size: 15px;
+}
+
+.error b {
+  display: inline-block;
+  margin-right: 5px;
+  font-size: 14px;
+  color: var(--error);
+}
+
+.retry {
+  padding: 0;
+  min-height: 44px;
+  border: none;
+  background: none;
+  color: var(--accent);
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+@container (max-width: 460px) {
+  .controls { grid-template-columns: minmax(0, 1fr); }
+}

@@ -78,7 +78,7 @@ Rapport Labs의 AX팀 공개 글은 구성원이 AI를 실제 업무에 쓰며 �
 
 | 구분 | 자료와 날짜 | 확인한 내용과 한계 |
 |---|---|---|
-| 기준일 이후 발표 | [GM, Sr. AI/Automation Engineer, HR Technology](https://search-careers.gm.com/en/jobs/jr-202605425/sr-ai-automation-engineer-hr-technology-remote-india-night-shift/) (2026-09-21 게시) | HR 조직의 ServiceNow·Workday 통합, 요구 분석, 테스트, 배포와 보안을 맡는다. AX라는 직함 없이 내부 업무 전환을 맡는 사례다. |
+| 기준일 이후 발표 | [GM, Sr. AI/Automation Engineer, HR Technology](hiring-signals.md#j017) (2026-09-21 게시) | HR 조직의 ServiceNow·Workday 통합, 요구 분석, 테스트, 배포와 보안을 맡는다. AX라는 직함 없이 내부 업무 전환을 맡는 사례다. |
 | 기준일 이후 발표 | [Anthropic, Claude Frontier Academy](https://www.anthropic.com/news/claude-frontier-academy) (2026-10-02 발표) | 모의 기업 배포와 실기평가 뒤 소속 조직의 실제 과제를 12주 수행하고 재평가한다. 2027년 말 1만 명 교육은 목표이며 완료 실적이 아니다. |
 | 게시일 미상인 현재 신호 | [OneSpan, AI Automation Engineer](https://www.onespan.com/about/careers/job/ai-automation-engineer-8278879?gh_jid=8278879&langcode=en) | R&D 수작업의 빈도와 비용을 살펴 에이전트나 스크립트를 선택하고 팀이 직접 운영하도록 넘긴다. 이번에 확인했다는 이유로 새 직무가 생겼다고 보지 않는다. |
 | 게시일 미상인 현재 신호 | [Anthropic, Staff Software Engineer, GTM AI Engineering](https://job-boards.greenhouse.io/anthropic/jobs/5390966008) | 사내 영업 에이전트, 평가, 승인, 운영 관측과 공유 코드의 품질을 맡는다. 검색에 남은 이전 제목 `GTM Claudification`과 현재 공식 제목을 같은 역할의 별칭으로 기록한다. |

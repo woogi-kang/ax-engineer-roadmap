@@ -1,0 +1,122 @@
+.lab {
+  container-type: inline-size;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.map {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(to right, var(--accent-soft) 50%, var(--sunken) 50%);
+  border-radius: var(--r-md);
+  padding: 14px 0 18px;
+}
+
+.map::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 50%;
+  border-left: 1px dashed var(--muted);
+  z-index: -1;
+}
+
+.zones, .route {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  text-align: center;
+  font-size: 15px;
+}
+
+.zones b:first-child { color: var(--accent); }
+.zones b:last-child { color: var(--sub); }
+.lane { margin-top: 14px; }
+.lane + .lane { margin-top: 24px; }
+
+.source, .route button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+}
+
+.source { width: 50%; text-align: center; }
+.source svg, .route button svg { flex: none; }
+
+.route {
+  position: relative;
+  justify-items: center;
+  padding-top: 42px;
+  --wire: var(--accent);
+}
+
+.lane[data-outside="true"] .route { --wire: var(--error); }
+
+.route button {
+  width: min(80%, 174px);
+  min-height: 46px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  border-radius: var(--r-sm);
+  color: var(--sub);
+  cursor: pointer;
+  padding: 6px;
+}
+
+.route button:hover { border-color: var(--sub); }
+
+.route button[aria-pressed="true"] {
+  color: var(--wire);
+  border-color: currentColor;
+  box-shadow: inset 0 0 0 1px currentColor;
+  font-weight: 700;
+}
+
+.wire {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 42px;
+  color: var(--wire);
+  fill: none;
+  stroke: currentColor;
+  pointer-events: none;
+}
+
+.wire path { vector-effect: non-scaling-stroke; stroke-width: 2.5px; }
+
+.route::after {
+  content: "";
+  position: absolute;
+  top: 32px;
+  left: 25%;
+  border: 5px solid transparent;
+  border-top: 9px solid var(--wire);
+  border-bottom: 0;
+  transform: translateX(-50%);
+}
+
+.lane[data-outside="true"] .route::after { left: 75%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .wire { animation: draw var(--dur-ui) var(--ease-arrive); }
+}
+
+@keyframes draw { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+
+.diagnosis {
+  display: grid;
+  gap: 4px;
+  margin-top: 16px;
+  font-size: 15px;
+  color: var(--sub);
+}
+
+.diagnosis strong { color: var(--ink); font-size: 16px; }
+.diagnosis .warning { color: var(--error); }
+
+@container (max-width: 24rem) {
+  .source, .route button { font-size: 14px; gap: 4px; }
+  .route button { width: 88%; padding: 4px; }
+  .source { flex-direction: column; }
+}

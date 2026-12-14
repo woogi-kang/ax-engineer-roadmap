@@ -1,0 +1,88 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-07T15:00:00Z"
+  },
+  "lists": "js",
+  "title": "React 1: nvm과 npm, Node 버전 고르고 패키지 받기",
+  "order": [
+    "cover",
+    "toc",
+    "why-vite",
+    "why-one",
+    "big",
+    "nvm-install",
+    "nvm-install-node",
+    "nvm-ls",
+    "nvm-use",
+    "alias",
+    "nvmrc",
+    "mac-win",
+    "init",
+    "pkg-json",
+    "init-y",
+    "install",
+    "require",
+    "scripts",
+    "npm-run",
+    "nm-restore",
+    "gitignore",
+    "uv-compare",
+    "e-nonvm",
+    "e-nopkg",
+    "e-nodev",
+    "e-cap",
+    "e-404",
+    "x-friend",
+    "x-vite",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "버전이 하나뿐이면",
+      "start": "why-vite"
+    },
+    "p2": {
+      "description": "nvm으로 Node 버전 고르기",
+      "start": "nvm-install"
+    },
+    "p3": {
+      "description": "npm init과 package.json",
+      "start": "init"
+    },
+    "p4": {
+      "description": "패키지 받고 실행하기",
+      "start": "install"
+    },
+    "p5": {
+      "description": "자주 나는 오류",
+      "start": "e-nonvm"
+    },
+    "p6": {
+      "description": "실제 상황",
+      "start": "x-friend"
+    },
+    "end": {
+      "description": "정리",
+      "start": "trouble"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

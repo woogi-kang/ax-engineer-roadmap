@@ -1,0 +1,58 @@
+[
+  {
+    "id": "TR-01",
+    "question": "출장 식비 한도",
+    "readers": ["staff", "finance"],
+    "effective": "2026-01-01",
+    "through": "2026-05-31",
+    "text": "국내 출장 식비는 하루 2만 원까지입니다."
+  },
+  {
+    "id": "TR-02",
+    "question": "출장 식비 한도",
+    "readers": ["staff", "finance"],
+    "effective": "2026-06-01",
+    "through": "2026-12-31",
+    "text": "국내 출장 식비는 하루 3만 원까지입니다."
+  },
+  {
+    "id": "TR-03",
+    "question": "출장 식비 한도",
+    "readers": ["staff", "finance"],
+    "effective": "2027-01-01",
+    "through": "2027-12-31",
+    "text": "국내 출장 식비는 하루 4만 원까지입니다."
+  },
+  {
+    "id": "FI-01",
+    "question": "정산 예외 처리",
+    "readers": ["finance"],
+    "effective": "2026-01-01",
+    "through": "2026-12-31",
+    "text": "재무팀은 한도를 넘긴 내역을 월말 정산 전에 검토함에 등록합니다."
+  },
+  {
+    "id": "TR-04",
+    "question": "숙박비 한도",
+    "readers": ["staff", "finance"],
+    "effective": "2026-01-01",
+    "through": "2026-05-31",
+    "text": "국내 출장 숙박비는 1박 8만 원까지입니다."
+  },
+  {
+    "id": "TR-05",
+    "question": "택시비 마감일",
+    "readers": ["staff", "finance"],
+    "effective": "2026-06-01",
+    "through": "2026-12-31",
+    "text": "택시비는 매달 20일에 마감합니다."
+  },
+  {
+    "id": "TR-06",
+    "question": "택시비 마감일",
+    "readers": ["staff", "finance"],
+    "effective": "2026-06-01",
+    "through": "2026-12-31",
+    "text": "택시비는 매달 25일에 마감합니다."
+  }
+]

@@ -1,0 +1,356 @@
+{
+ "base88": {
+  "files": [
+   "App.tsx",
+   "components/Footer.tsx",
+   "components/Header.tsx",
+   "components/MenuCard.tsx",
+   "components/MenuList.tsx",
+   "components/OrderButton.tsx",
+   "data/menu.ts"
+  ],
+  "shots": {
+   "base88": [],
+   "base88_c": [
+    [
+     "button:text-is('+')",
+     0
+    ],
+    [
+     "button:text-is('+')",
+     0
+    ],
+    [
+     "button:text-is('+')",
+     1
+    ]
+   ]
+  }
+ },
+ "why": {
+  "files": [
+   "App.tsx",
+   "components/Footer.tsx",
+   "components/Header.tsx",
+   "components/MenuCard.tsx",
+   "components/MenuList.tsx",
+   "components/OrderButton.tsx",
+   "data/menu.ts"
+  ],
+  "shots": {
+   "why": []
+  }
+ },
+ "min": {
+  "files": [
+   "App.tsx",
+   "components/Footer.tsx",
+   "components/Header.tsx",
+   "components/MenuCard.tsx",
+   "components/MenuList.tsx",
+   "components/OrderButton.tsx",
+   "data/menu.ts"
+  ],
+  "shots": {
+   "min0": [],
+   "min": [
+    [
+     "button:text-is('담기')",
+     0
+    ],
+    [
+     "button:text-is('담기')",
+     0
+    ],
+    [
+     "button:text-is('담기')",
+     1
+    ]
+   ]
+  }
+ },
+ "min_log": {
+  "files": [
+   "App.tsx",
+   "components/Footer.tsx",
+   "components/Header.tsx",
+   "components/MenuCard.tsx",
+   "components/MenuList.tsx",
+   "components/OrderButton.tsx",
+   "data/menu.ts"
+  ],
+  "shots": {
+   "min_log": [
+    [
+     "button:text-is('담기')",
+     0
+    ],
+    [
+     "button:text-is('담기')",
+     1
+    ],
+    [
+     "button:text-is('담기')",
+     2
+    ]
+   ]
+  }
+ },
+ "call_parent": {
+  "files": [
+   "App.tsx",
+   "components/Footer.tsx",
+   "components/Header.tsx",
+   "components/MenuCard.tsx",
+   "components/MenuList.tsx",
+   "components/OrderButton.tsx",
+   "data/menu.ts"
+  ],
+  "shots": {
+   "call_parent": []
+  }
+ },
+ "id": {
+  "files": [
+   "App.tsx",
+   "components/Footer.tsx",
+   "components/Header.tsx",
+   "components/MenuCard.tsx",
+   "components/MenuList.tsx",
+   "components/OrderButton.tsx",
+   "data/menu.ts"
+  ],
+  "shots": {
+   "id": [
+    [
+     "button:text-is('담기')",
+     0
+    ],
+    [
+     "button:text-is('담기')",
+     1
+    ],
+    [
+     "button:text-is('담기')",
+     2
+    ]
+   ]
+  }
+ },
+ "cart": {
+  "files": [
+   "App.tsx",
+   "components/Footer.tsx",
+   "components/Header.tsx",
+   "components/MenuCard.tsx",
+   "components/MenuList.tsx",
+   "components/OrderButton.tsx",
+   "data/menu.ts"
+  ],
+  "shots": {
+   "cart0": [],
+   "cart": [
+    [
+     "button:text-is('담기')",
+     0
+    ],
+    [
+     "button:text-is('담기')",
+     1
+    ],
+    [
+     "button:text-is('담기')",
+     2
+    ]
+   ]
+  }
+ },
+ "e_call_child": {
+  "files": [
+   "App.tsx",
+   "components/Footer.tsx",
+   "components/Header.tsx",
+   "components/MenuCard.tsx",
+   "components/MenuList.tsx",
+   "components/OrderButton.tsx",
+   "data/menu.ts"
+  ],
+  "shots": {
+   "e_call_child": []
+  }
+ },
+ "e_missing": {
+  "files": [
+   "App.tsx",
+   "components/Footer.tsx",
+   "components/Header.tsx",
+   "components/MenuCard.tsx",
+   "components/MenuList.tsx",
+   "components/OrderButton.tsx",
+   "data/menu.ts"
+  ],
+  "shots": {
+   "e_missing": [
+    [
+     "button:text-is('담기')",
+     0
+    ]
+   ]
+  }
+ },
+ "e_name": {
+  "files": [
+   "App.tsx",
+   "components/Footer.tsx",
+   "components/Header.tsx",
+   "components/MenuCard.tsx",
+   "components/MenuList.tsx",
+   "components/OrderButton.tsx",
+   "data/menu.ts"
+  ],
+  "shots": {
+   "e_name": [
+    [
+     "button:text-is('담기')",
+     0
+    ]
+   ]
+  }
+ },
+ "e_args": {
+  "files": [
+   "App.tsx",
+   "components/Footer.tsx",
+   "components/Header.tsx",
+   "components/MenuCard.tsx",
+   "components/MenuList.tsx",
+   "components/OrderButton.tsx",
+   "data/menu.ts"
+  ],
+  "shots": {
+   "e_args": [
+    [
+     "button:text-is('담기')",
+     1
+    ]
+   ]
+  }
+ },
+ "x_cart": {
+  "files": [
+   "App.tsx",
+   "components/Cart.tsx",
+   "components/Footer.tsx",
+   "components/Header.tsx",
+   "components/MenuCard.tsx",
+   "components/MenuList.tsx",
+   "components/OrderButton.tsx",
+   "data/menu.ts"
+  ],
+  "shots": {
+   "x_cart0": [],
+   "x_cart": [
+    [
+     "button:text-is('담기')",
+     0
+    ],
+    [
+     "button:text-is('담기')",
+     0
+    ],
+    [
+     "button:text-is('담기')",
+     1
+    ],
+    [
+     "button:text-is('담기')",
+     2
+    ]
+   ],
+   "x_cart_rm": [
+    [
+     "button:text-is('담기')",
+     0
+    ],
+    [
+     "button:text-is('담기')",
+     0
+    ],
+    [
+     "button:text-is('담기')",
+     1
+    ],
+    [
+     "button:text-is('담기')",
+     2
+    ],
+    [
+     "button:text-is('빼기')",
+     1
+    ]
+   ],
+   "x_cart_clear": [
+    [
+     "button:text-is('담기')",
+     0
+    ],
+    [
+     "button:text-is('담기')",
+     1
+    ],
+    [
+     "button:text-is('비우기')",
+     0
+    ]
+   ]
+  }
+ },
+ "x_app": {
+  "files": [
+   "App.tsx",
+   "components/Cart.tsx",
+   "components/Footer.tsx",
+   "components/Header.tsx",
+   "components/MenuCard.tsx",
+   "components/MenuList.tsx",
+   "components/OrderButton.tsx",
+   "components/SearchBox.tsx",
+   "data/menu.ts"
+  ],
+  "shots": {
+   "x_app": [
+    [
+     "button:text-is('담기')",
+     0
+    ],
+    [
+     "button:text-is('담기')",
+     0
+    ],
+    [
+     "button:text-is('담기')",
+     1
+    ],
+    [
+     "type",
+     "input",
+     "라"
+    ]
+   ],
+   "x_app_full": [
+    [
+     "button:text-is('담기')",
+     0
+    ],
+    [
+     "button:text-is('담기')",
+     0
+    ],
+    [
+     "button:text-is('담기')",
+     1
+    ]
+   ]
+  }
+ }
+}

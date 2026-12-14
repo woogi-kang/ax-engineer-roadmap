@@ -1,0 +1,351 @@
+{
+ "why": {
+  "files": [
+   "App.tsx",
+   "components/Header.tsx",
+   "components/Footer.tsx",
+   "components/MenuCard.tsx",
+   "components/MenuList.tsx",
+   "data/menu.ts"
+  ],
+  "shots": {
+   "why": []
+  }
+ },
+ "search": {
+  "files": [
+   "App.tsx",
+   "components/Header.tsx",
+   "components/Footer.tsx",
+   "components/MenuCard.tsx",
+   "components/MenuList.tsx",
+   "data/menu.ts"
+  ],
+  "shots": {
+   "search0": [],
+   "search_ra": [
+    [
+     "type",
+     "input:not([type=checkbox])",
+     "라"
+    ]
+   ],
+   "search_none": [
+    [
+     "type",
+     "input:not([type=checkbox])",
+     "쿠키쿠키"
+    ]
+   ]
+  }
+ },
+ "min": {
+  "files": [
+   "App.tsx",
+   "components/Header.tsx",
+   "components/Footer.tsx",
+   "components/MenuCard.tsx",
+   "components/MenuList.tsx",
+   "data/menu.ts"
+  ],
+  "shots": {
+   "min0": [],
+   "min_tea": [
+    [
+     "button",
+     2
+    ]
+   ]
+  }
+ },
+ "full": {
+  "files": [
+   "App.tsx",
+   "components/Header.tsx",
+   "components/Footer.tsx",
+   "components/MenuCard.tsx",
+   "components/MenuList.tsx",
+   "data/menu.ts"
+  ],
+  "shots": {
+   "full0": [],
+   "full_tea": [
+    [
+     "button",
+     2
+    ]
+   ],
+   "full_hide": [
+    [
+     "input[type=checkbox]",
+     0
+    ]
+   ],
+   "full_ra": [
+    [
+     "type",
+     "input:not([type=checkbox])",
+     "라"
+    ]
+   ],
+   "full_none": [
+    [
+     "type",
+     "input:not([type=checkbox])",
+     "쿠키쿠키"
+    ]
+   ],
+   "full_combo": [
+    [
+     "button",
+     1
+    ],
+    [
+     "input[type=checkbox]",
+     0
+    ]
+   ],
+   "full_space": [
+    [
+     "type",
+     "input:not([type=checkbox])",
+     "라떼 "
+    ]
+   ]
+  }
+ },
+ "chain": {
+  "files": [
+   "App.tsx",
+   "components/Header.tsx",
+   "components/Footer.tsx",
+   "components/MenuCard.tsx",
+   "components/MenuList.tsx",
+   "data/menu.ts"
+  ],
+  "shots": {
+   "chain_combo": [
+    [
+     "button",
+     1
+    ],
+    [
+     "input[type=checkbox]",
+     0
+    ]
+   ]
+  }
+ },
+ "e_shownstate": {
+  "files": [
+   "App.tsx",
+   "components/Header.tsx",
+   "components/Footer.tsx",
+   "components/MenuCard.tsx",
+   "components/MenuList.tsx",
+   "data/menu.ts"
+  ],
+  "shots": {
+   "e_shownstate": [
+    [
+     "type",
+     "input:not([type=checkbox])",
+     "라"
+    ]
+   ]
+  }
+ },
+ "e_return": {
+  "files": [
+   "App.tsx",
+   "components/Header.tsx",
+   "components/Footer.tsx",
+   "components/MenuCard.tsx",
+   "components/MenuList.tsx",
+   "data/menu.ts"
+  ],
+  "shots": {
+   "e_return": []
+  }
+ },
+ "e_mapmenus": {
+  "files": [
+   "App.tsx",
+   "components/Header.tsx",
+   "components/Footer.tsx",
+   "components/MenuCard.tsx",
+   "components/MenuList.tsx",
+   "data/menu.ts"
+  ],
+  "shots": {
+   "e_mapmenus": [
+    [
+     "type",
+     "input:not([type=checkbox])",
+     "라"
+    ]
+   ]
+  }
+ },
+ "e_overwrite": {
+  "files": [
+   "App.tsx",
+   "components/Header.tsx",
+   "components/Footer.tsx",
+   "components/MenuCard.tsx",
+   "components/MenuList.tsx",
+   "data/menu.ts"
+  ],
+  "shots": {
+   "e_overwrite0": [
+    [
+     "type",
+     "input:not([type=checkbox])",
+     "라떼"
+    ]
+   ],
+   "e_overwrite": [
+    [
+     "type",
+     "input:not([type=checkbox])",
+     "라떼"
+    ],
+    [
+     "press",
+     "input:not([type=checkbox])",
+     "Backspace"
+    ],
+    [
+     "press",
+     "input:not([type=checkbox])",
+     "Backspace"
+    ]
+   ]
+  }
+ },
+ "e_trim": {
+  "files": [
+   "App.tsx",
+   "components/Header.tsx",
+   "components/Footer.tsx",
+   "components/MenuCard.tsx",
+   "components/MenuList.tsx",
+   "data/menu.ts"
+  ],
+  "shots": {
+   "e_trim": [
+    [
+     "type",
+     "input:not([type=checkbox])",
+     "라떼 "
+    ]
+   ]
+  }
+ },
+ "min_log": {
+  "files": [
+   "App.tsx",
+   "components/Header.tsx",
+   "components/Footer.tsx",
+   "components/MenuCard.tsx",
+   "components/MenuList.tsx",
+   "data/menu.ts"
+  ],
+  "shots": {
+   "minlog0": [],
+   "minlog_tea": [
+    [
+     "button",
+     2
+    ]
+   ]
+  }
+ },
+ "lag": {
+  "files": [
+   "App.tsx",
+   "components/Header.tsx",
+   "components/Footer.tsx",
+   "components/MenuCard.tsx",
+   "components/MenuList.tsx",
+   "data/menu.ts"
+  ],
+  "shots": {
+   "lag_mo": [
+    [
+     "type",
+     "input:not([type=checkbox])",
+     "모"
+    ]
+   ],
+   "lag_back": [
+    [
+     "type",
+     "input:not([type=checkbox])",
+     "모"
+    ],
+    [
+     "press",
+     "input:not([type=checkbox])",
+     "Backspace"
+    ]
+   ]
+  }
+ },
+ "picks": {
+  "files": [
+   "App.tsx",
+   "components/Header.tsx",
+   "components/Footer.tsx",
+   "components/MenuCard.tsx",
+   "components/MenuList.tsx",
+   "data/menu.ts"
+  ],
+  "shots": {
+   "picks0": [],
+   "picks_tea": [
+    [
+     "button",
+     2
+    ]
+   ]
+  }
+ },
+ "board": {
+  "files": [
+   "App.tsx",
+   "components/Header.tsx",
+   "components/Footer.tsx",
+   "components/MenuCard.tsx",
+   "components/MenuList.tsx",
+   "data/menu.ts"
+  ],
+  "shots": {
+   "board0": [],
+   "board_set": [
+    [
+     "button",
+     3
+    ],
+    [
+     "button",
+     5
+    ]
+   ],
+   "board_reset": [
+    [
+     "button",
+     3
+    ],
+    [
+     "button",
+     5
+    ],
+    [
+     "button",
+     6
+    ]
+   ]
+  }
+ }
+}

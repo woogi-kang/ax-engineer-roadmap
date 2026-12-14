@@ -345,7 +345,7 @@ An internal role integrating AI and automation into HR platforms.
 - Limits: 2026-09-21 is the official page’s posting date, not proof of the role’s creation or market growth. Apply Now is visible, but the linked Workday body was not extracted. No application was submitted. Qualifications summarize the read body. An empty preference list means no separate list was verified, not that no preferences exist.
 - Practice links: [P3](../projects/03-sandbox-integration.md) · [P4](../projects/04-production-pilot.md) · [P5](../projects/05-second-workflow-reuse.md)
 
-- `J017-S1` [Company/institution or official ATS](https://search-careers.gm.com/en/jobs/jr-202605425/sr-ai-automation-engineer-hr-technology-remote-india-night-shift/): Body read · Open indication observed. Published 2026-09-21 / closes unknown / checked 2026-10-26. The official 2026-09-21 posting date and Apply Now link were observed.
+- `J017-S1` Company/institution or official ATS (HTTP 404, 2026-12-14) `https://search-careers.gm.com/en/jobs/jr-202605425/sr-ai-automation-engineer-hr-technology-remote-india-night-shift/`: Body read · Open indication observed. Published 2026-09-21 / closes unknown / checked 2026-10-26. The official 2026-09-21 posting date and Apply Now link were observed.
 - `J017-S2` [Company/institution or official ATS](https://generalmotors.wd5.myworkdayjobs.com/Careers_GM/job/Remote---India/Sr-AI-Automation-Engineer----HR-Technology--Remote-India---Night-Shift-_JR-202605425/apply): Body unavailable · Unverified. Published unknown / closes unknown / checked 2026-10-26. The company page links here for applications, but its body was not extracted. Availability is unknown.
 
 ### J018
@@ -462,7 +462,7 @@ Combines customer AX delivery with internal knowledge-base and platform developm
 - Limits: One posting without a years limit does not establish growth in entry-level demand or guarantee employment. The body gives a Seocho address while the platform classifies Gangnam. The actual location needs confirmation with the employer. Qualifications summarize the read body. An empty preference list means no separate list was verified, not that no preferences exist.
 - Practice links: [P1](../projects/01-safe-assistant.md) · [P3](../projects/03-sandbox-integration.md) · [P4](../projects/04-production-pilot.md)
 
-- `J024-S1` [Recruitment platform](https://groupby.kr/positions/13339): Body read · Open indication observed. Published unknown / closes unknown / checked 2026-10-26. The job body and an application action were observed.
+- `J024-S1` Recruitment platform (HTTP 410, 2026-12-14) `https://groupby.kr/positions/13339`: Body read · Open indication observed. Published unknown / closes unknown / checked 2026-10-26. The job body and an application action were observed.
 
 ### J025
 

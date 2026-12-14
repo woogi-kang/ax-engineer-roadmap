@@ -68,6 +68,7 @@ export function validateHiringSignals({ registry, schema, koreanCatalog, english
     const datedSources = [];
     let directlyRead = false;
     for (const source of posting.sources) {
+      if (source.link_check && source.link_check.checked_at < source.checked_at) failures.push(`${source.id}: link recheck predates the observation`);
       if (!source.id.startsWith(`${posting.id}-`)) failures.push(`${source.id}: source belongs to another posting`);
       if (sourceIds.has(source.id)) failures.push(`${source.id}: duplicate source ID`);
       sourceIds.add(source.id);
