@@ -62,8 +62,14 @@ let cache: {
   updates: Update[];
 } | null = null;
 
+let shallow: boolean | undefined;
 function gitAddedDate(rel: string): string | null {
   try {
+    // 얕은 복제본의 첫 커밋 날짜를 강의 공개일로 표시하지 않아요.
+    shallow ??= execFileSync("git", ["rev-parse", "--is-shallow-repository"], {
+      cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"],
+    }).trim() === "true";
+    if (shallow) return null;
     const out = execFileSync("git", ["log", "--follow", "--diff-filter=A", "--format=%as", "--", rel], {
       cwd: ROOT,
       encoding: "utf8",

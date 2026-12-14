@@ -29,6 +29,8 @@ npm run qa:click # 찾기, 거르기, 플레이어, 실습 칸, 확인 문제, �
 
 저장소 루트에 로드맵과 강의 자료를 함께 체크아웃해요. 사이트의 작업 디렉터리는 `training/site`, 빌드 명령은 `npm run build`, 결과 폴더는 작업 디렉터리 기준 `out`이에요. Node.js 26을 사용하세요. Pages 환경에서는 Python으로 퀴즈 정답을 실행하는 단계만 건너뛰므로 병합 전 GitHub Actions의 `Validate training site` 결과를 확인하세요.
 
+Git 이력이 일부만 있는 환경에서는 챕터를 처음 추가한 날짜를 알 수 없어 새 챕터 표시를 생략해요. 업데이트 노트는 그대로 보여요.
+
 기존 학생용 GitHub Pages 주소는 `training/curriculum.json`에서 유지해요. 운영 도메인을 옮기기 전 미리보기에서 기존 챕터 URL과 PDF, Python·SQL 실행, HTML 미리보기, AX 프로젝트 다운로드를 확인하세요. 장애가 생기면 직전 배포로 되돌릴 수 있도록 기존 연결 정보를 보관하세요.
 
 ## 내용이 오는 곳

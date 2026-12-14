@@ -1309,6 +1309,10 @@
         {
           "id": "J017-S1",
           "url": "https://search-careers.gm.com/en/jobs/jr-202605425/sr-ai-automation-engineer-hr-technology-remote-india-night-shift/",
+          "link_check": {
+            "checked_at": "2026-12-14",
+            "http_status": 404
+          },
           "authority": "company-official",
           "checked_at": "2026-10-26",
           "access_status": "read",
@@ -1907,6 +1911,10 @@
         {
           "id": "J024-S1",
           "url": "https://groupby.kr/positions/13339",
+          "link_check": {
+            "checked_at": "2026-12-14",
+            "http_status": 410
+          },
           "authority": "employer-platform",
           "checked_at": "2026-10-26",
           "access_status": "read",

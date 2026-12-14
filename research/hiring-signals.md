@@ -345,7 +345,7 @@ HR 플랫폼의 AI·자동화 통합을 맡는 내부 역할이다.
 - 한계: 2026-09-21은 공식 페이지 게시일이다. 직무가 처음 생긴 날이나 시장 증가를 뜻하지 않는다. Apply Now가 보이지만 연결된 Workday 본문은 추출하지 못했다. 지원 제출은 시도하지 않았다. 요건은 확인한 본문의 핵심 요약이다. 빈 우대 목록은 우대 조건이 없다는 뜻이 아니라 확인된 별도 목록이 없다는 뜻이다.
 - 실습 연결: [P3](../projects/03-sandbox-integration.md) · [P4](../projects/04-production-pilot.md) · [P5](../projects/05-second-workflow-reuse.md)
 
-- `J017-S1` [기업·기관 공식 또는 ATS](https://search-careers.gm.com/en/jobs/jr-202605425/sr-ai-automation-engineer-hr-technology-remote-india-night-shift/): 본문 확인 · 모집 표시 확인. 발행 2026-09-21 / 마감 미상 / 확인 2026-10-26. 공식 게시일 2026-09-21과 Apply Now를 확인했다.
+- `J017-S1` 기업·기관 공식 또는 ATS (HTTP 404, 2026-12-14) `https://search-careers.gm.com/en/jobs/jr-202605425/sr-ai-automation-engineer-hr-technology-remote-india-night-shift/`: 본문 확인 · 모집 표시 확인. 발행 2026-09-21 / 마감 미상 / 확인 2026-10-26. 공식 게시일 2026-09-21과 Apply Now를 확인했다.
 - `J017-S2` [기업·기관 공식 또는 ATS](https://generalmotors.wd5.myworkdayjobs.com/Careers_GM/job/Remote---India/Sr-AI-Automation-Engineer----HR-Technology--Remote-India---Night-Shift-_JR-202605425/apply): 본문 확인 불가 · 미확인. 발행 미상 / 마감 미상 / 확인 2026-10-26. 회사 페이지의 지원 링크 대상이지만 본문은 추출하지 못했다. 모집 상태는 미확인이다.
 
 ### J018
@@ -462,7 +462,7 @@ R&D 팀의 수작업을 줄이고 팀에 운영을 넘기는 공고다.
 - 한계: 연차 제한이 없는 단일 공고를 신입 수요 증가나 채용 보장으로 일반화하지 않는다. 본문 주소는 서초구인데 플랫폼 분류는 강남구다. 실제 근무지는 원문 담당자에게 재확인이 필요하다. 요건은 확인한 본문의 핵심 요약이다. 빈 우대 목록은 우대 조건이 없다는 뜻이 아니라 확인된 별도 목록이 없다는 뜻이다.
 - 실습 연결: [P1](../projects/01-safe-assistant.md) · [P3](../projects/03-sandbox-integration.md) · [P4](../projects/04-production-pilot.md)
 
-- `J024-S1` [채용 플랫폼](https://groupby.kr/positions/13339): 본문 확인 · 모집 표시 확인. 발행 미상 / 마감 미상 / 확인 2026-10-26. 직무 본문과 지원하기 액션을 확인했다.
+- `J024-S1` 채용 플랫폼 (HTTP 410, 2026-12-14) `https://groupby.kr/positions/13339`: 본문 확인 · 모집 표시 확인. 발행 미상 / 마감 미상 / 확인 2026-10-26. 직무 본문과 지원하기 액션을 확인했다.
 
 ### J025
 

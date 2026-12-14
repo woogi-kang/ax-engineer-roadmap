@@ -117,8 +117,13 @@ export function renderRecords(registry, language) {
       "",
     );
     for (const source of posting.sources) {
+      const authority = label(l.authority, source.authority, source.id);
+      const check = source.link_check;
+      const reference = check
+        ? `${authority} (HTTP ${check.http_status}, ${check.checked_at}) \`${source.url}\``
+        : `[${authority}](${source.url})`;
       lines.push(
-        `- \`${source.id}\` [${label(l.authority, source.authority, source.id)}](${source.url}): ${[
+        `- \`${source.id}\` ${reference}: ${[
           label(l.access, source.access_status, source.id),
           label(l.availability, source.availability, source.id),
         ].join(" · ")}. ${l.dates(source, l.unknownDate)}. ${source.note[language]}`,
