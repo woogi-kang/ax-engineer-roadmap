@@ -7,7 +7,21 @@ export type ViewPart = { name: string; range: string; questions: ViewQ[] };
 
 const go = (page: number) => dispatchEvent(new CustomEvent("deck-go", { detail: page }));
 /** 보기 길이를 잴 때만 써요(화면에 넣지 않아요). 태그와 문자 참조를 한 글자로 세요. */
-const textLength = (html: string) => html.replace(/<[^>]*>?/g, "").replace(/&[#\w]+;/g, "_").length;
+function textLength(html: string): number {
+  let n = 0;
+  let tag = false;
+  let ent = false;
+  for (const ch of html) {
+    if (tag) tag = ch !== ">";
+    else if (ch === "<") tag = true;
+    else if (ent) ent = ch !== ";";
+    else {
+      if (ch === "&") ent = true;
+      n++;
+    }
+  }
+  return n;
+}
 
 type Item = { q: ViewQ; part: number };
 
