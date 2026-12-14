@@ -1,94 +1,37 @@
-.glossary-guide { width: 100%; max-width: 810px; margin-inline: auto; }
-.glossary-guide h1 { font-size: clamp(27px, 3vw, 36px); letter-spacing: -.035em; }
-.gl-tools {
-  position: sticky;
-  top: var(--top-h);
-  z-index: 5;
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px 22px;
-  padding-block: 12px;
-  margin-top: 16px;
-  background: var(--bg);
-}
-.gl-find {
-  flex: 1 1 290px;
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  height: 46px;
-  padding: 0 8px 0 14px;
-  border: 1px solid var(--line2);
-  border-radius: 8px;
-  background: var(--card);
-}
-.gl-find:focus-within { border-color: var(--ac); outline: 2px solid var(--ac-line); }
-.gl-find > svg { width: 19px; height: 19px; color: var(--sub); flex: none; }
-.gl-find input { flex: 1; min-width: 0; border: 0; background: none; font: inherit; font-size: 16px; color: var(--ink); outline: none; }
-.gl-find input::-webkit-search-cancel-button { display: none; }
-.gl-tools .fchips { margin: 0; gap: clamp(12px, 2vw, 20px); }
-.gl-tools .fchips button {
-  padding: 0;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  border-radius: 0;
-  background: transparent;
-  color: var(--sub);
-  height: 42px;
-  font-size: 15px;
-  font-variant-numeric: tabular-nums;
-}
-.gl-tools .fchips button:hover { color: var(--ac); }
-.gl-tools .fchips button[aria-pressed="true"] {
-  background: transparent;
-  border-color: var(--ac);
-  color: var(--ac);
-  font-weight: 700;
-}
-.gl-tools .fchips .muted { color: inherit; font-size: 13px; }
-.gl-count { font-size: 14px; color: var(--sub); font-variant-numeric: tabular-nums; }
-.gl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 38px; }
-.gl-card {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  border-top: 1px solid var(--line2);
-  padding-block: 22px;
-  min-width: 0;
-  scroll-margin-top: 68px;
-}
-.gl-card:target { border-color: var(--ac); }
-.gl-card:target h2 { color: var(--ac); }
-.gl-card h2 { font-size: 21px; }
-.gl-mean { font-size: 16px; line-height: 1.6; }
-.gl-ask { display: flex; gap: 8px; align-items: flex-start; font-size: 15px; color: var(--sub); line-height: 1.55; }
-.gl-ask svg { width: 17px; height: 17px; color: var(--ac); flex: none; margin-top: 3px; }
-.gl-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: auto; padding-top: 4px; }
-.gl-topic { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; font-size: 14px; font-weight: 600; color: var(--ac); }
-.gl-topic span { flex: none; color: var(--sub); font-size: 13px; font-variant-numeric: tabular-nums; }
+/* 용어 사전(/glossary/). 폭은 .main이 정해요. */
+.gl-tools { position: sticky; top: var(--top-h); z-index: 5; padding-block: var(--sp-3); margin-bottom: 0; background: var(--bg); }
+.gl-tools .search-in { flex: 1 1 280px; }
+.gl-tools .search-in input::-webkit-search-cancel-button { display: none; }
+.gl-tools .clear { display: inline-grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: var(--r-s); background: none; color: var(--mute); cursor: pointer; flex: none; }
+.gl-tools .clear:hover { color: var(--ink); background: var(--hover); }
+.gl-tools .count { font-variant-numeric: tabular-nums; }
+
+/* 용어 목록: 용어는 굵은 글(dt)이에요 */
+.gl-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--sp-10); margin: 0; }
+.gl-item { display: flex; flex-direction: column; gap: var(--sp-2); border-top: 1px solid var(--line); padding-block: var(--sp-5); min-width: 0; scroll-margin-top: 68px; }
+.gl-item dt { font-size: var(--fs-h3); font-weight: var(--fw-bold); line-height: var(--lh-snug); }
+.gl-item dd { margin: 0; }
+.gl-item:target dt { color: var(--ac); }
+.gl-mean { line-height: var(--lh-body); }
+.gl-ask { display: grid; gap: 2px; font-size: var(--fs-ui); color: var(--sub); line-height: var(--lh-body); }
+.gl-ask small { font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--mute); }
+.gl-links { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-4); margin-top: auto; padding-top: var(--sp-1); }
+.gl-topic { display: inline-flex; align-items: center; gap: var(--sp-2); min-height: 32px; font-size: var(--fs-ui); font-weight: var(--fw-semibold); color: var(--ac); }
+.gl-topic span { flex: none; color: var(--mute); font-size: var(--fs-sm); font-weight: var(--fw-regular); font-variant-numeric: tabular-nums; }
 .gl-topic:hover { text-decoration: underline; }
-.gl-codes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); column-gap: 24px; }
-.gl-code { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding-block: 16px; border-top: 1px solid var(--line2); }
-a.gl-code:hover { border-color: var(--ac); }
-a.gl-code b { color: var(--ac); }
-a.gl-code:hover b { text-decoration: underline; }
-.gl-code code, .gl-cname { font-size: 16px; font-weight: 700; padding: 0; background: transparent; }
-.gl-code b { font-size: 15px; line-height: 1.45; }
-.gl-code small { font-size: 14px; color: var(--sub); line-height: 1.5; }
-.gl-note { margin-top: 14px; font-size: 14.5px; color: var(--sub); max-width: 760px; }
-.gl-src { margin-top: 32px; }
+
+/* 로드맵 코드 */
+.gl-codes .row .no { min-width: 6ch; }
+.gl-note { margin-top: var(--sp-3); font-size: var(--fs-ui); color: var(--sub); max-width: var(--w-text); }
+.gl-src { margin-top: var(--sp-8); }
 .gl-src a { text-decoration: underline; }
+
 @media (max-width: 760px) {
-  .gl-grid { grid-template-columns: minmax(0, 1fr); }
-  .gl-find { flex-basis: 100%; }
-  .gl-tools { gap: 4px 12px; padding-bottom: 4px; }
-  .gl-tools .fchips button { font-size: 14px; gap: 4px; }
-  .gl-count { margin-left: auto; }
-  .gl-card { padding-block: 18px; scroll-margin-top: 118px; }
+  .gl-list { grid-template-columns: minmax(0, 1fr); }
+  .gl-tools .search-in { flex-basis: 100%; }
+  .gl-item { padding-block: var(--sp-4); scroll-margin-top: 118px; }
 }
 @media (max-height: 500px) {
   .gl-tools { position: static; }
-  .gl-card { scroll-margin-top: 0; }
+  .gl-item { scroll-margin-top: 0; }
 }

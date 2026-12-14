@@ -1,11 +1,11 @@
 /* 교안 절(components/Lesson.tsx, lib/lesson.ts): 챕터와 꿀팁 화면이 같이 써요 */
 .lesson summary .lt { flex: 1; min-width: 0; }
-.lesson summary .lc-n { font-size: 13px; font-weight: 600; color: var(--mute); font-family: var(--font-sans); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lesson summary .lc-n { font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--mute); font-family: var(--font-sans); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .lesson .prose { max-width: none; }
 .lesson .prose > *:first-child { margin-top: 4px; }
 
 /* 복사 버튼 */
-.lesson .copy { all: unset; box-sizing: border-box; flex: none; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 8px; color: var(--mute); cursor: pointer; }
+.lesson .copy { all: unset; box-sizing: border-box; flex: none; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: var(--r-s); color: var(--mute); cursor: pointer; }
 .lesson .copy:hover { background: var(--hover); color: var(--ink); }
 .lesson .copy:focus-visible { outline: 2px solid var(--ac); outline-offset: 1px; }
 .lesson .copy svg { width: 16px; height: 16px; }
@@ -15,66 +15,86 @@
 .lesson .copy.done .i-ok { display: block; }
 
 /* 코드 칸 */
-.lesson .cb { margin: 12px 0; border-radius: 10px; background: var(--code); overflow: hidden; }
-.lesson .cb-h { display: flex; align-items: center; justify-content: space-between; padding: 2px 4px 0 14px; }
-.lesson .cb-l { font-size: 12px; font-weight: 600; color: var(--mute); letter-spacing: 0.02em; }
-.lesson .cb pre { margin: 0; border-radius: 0; padding: 4px 14px 14px; font-size: 14px; line-height: 1.6; }
+/* 코드 칸: 언제나 어두운 IDE 판. 위 띠에 언어 이름과 복사 버튼 */
+.lesson .cb { margin: 12px 0; border-radius: var(--r-m); background: var(--ide-bg); overflow: hidden; border: 1px solid var(--ide-line); }
+.lesson .cb-h { display: flex; align-items: center; justify-content: space-between; padding: 2px 4px 2px 14px; background: var(--ide-head); border-bottom: 1px solid var(--ide-line); }
+.lesson .cb-l { font-size: var(--fs-xs); font-weight: var(--fw-semibold); color: var(--ide-mute); letter-spacing: 0.02em; }
+.lesson .cb-h .copy { color: var(--ide-mute); }
+.lesson .cb-h .copy:hover { color: var(--syn-fg); background: var(--ide-line); }
+.lesson .cb pre { margin: 0; border-radius: 0; padding: 12px 14px 14px; font-size: var(--fs-ui); line-height: 1.6; background: var(--ide-bg); color: var(--syn-fg); }
+.lesson .cb pre::selection, .lesson .cb pre *::selection { background: var(--ide-sel); }
+/* 출력과 그림: 코드가 아니라 결과라서 밝은 판에 테두리만. 쳐 넣는 칸과 헷갈리지 않아요 */
+.lesson .cb.out { background: var(--card); border: 1px dashed var(--line2); }
+.lesson .cb.out .cb-h { background: none; border-bottom: 1px dashed var(--line); }
+.lesson .cb.out .cb-l { color: var(--mute); }
+.lesson .cb.out .cb-h .copy { color: var(--mute); }
+.lesson .cb.out .cb-h .copy:hover { color: var(--ink); background: var(--hover); }
+.lesson .cb.out pre { background: none; color: var(--sub); }
+.lesson .cb.fig pre { line-height: 1.35; }
+/* 셸 칸과 터미널 기록: 실제 터미널 창처럼. 위 띠에 점 세 개, 명령 줄 앞에 프롬프트(복사에는 안 들어가요) */
+.lesson .cb-dots { display: inline-flex; gap: 6px; margin-right: 10px; }
+.lesson .cb-dots i { width: 10px; height: 10px; border-radius: var(--r-full); background: var(--ide-line); }
+.lesson .cb-dots + .cb-l { flex: 1; }
+.lesson .cb.sh pre .line.cmd::before { content: "$ "; color: var(--ide-prompt); user-select: none; }
+.lesson .cb.sh code[class*="language-powershell"] .line.cmd::before { content: "PS> "; }
 
 /* 명령어 요약: 명령 카드 */
 .lesson .cmds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 12px 0; }
-.lesson .cmd { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
-.lesson .cmd-c { display: flex; align-items: flex-start; gap: 4px; background: var(--code); padding: 6px 4px 6px 12px; min-height: 44px; }
-.lesson .cmd-c > code { flex: 1; min-width: 0; background: none; padding: 5px 0; font-size: 13.5px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
-.lesson .cmd-c.multi { padding: 10px 12px; font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
-.lesson .cmd-c.multi code { font-size: 13.5px; }
-.lesson .cmd-d { padding: 10px 12px; font-size: 14.5px; line-height: 1.55; color: var(--sub); overflow-wrap: anywhere; }
+.lesson .cmd { border: 1px solid var(--line); border-radius: var(--r-m); overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+.lesson .cmd-c { display: flex; align-items: flex-start; gap: 4px; background: var(--ide-bg); color: var(--syn-fg); padding: 6px 4px 6px 12px; min-height: 44px; }
+.lesson .cmd-c code { color: var(--syn-fg); border: none; }
+.lesson .cmd-c .copy { color: var(--ide-mute); }
+.lesson .cmd-c .copy:hover { color: var(--syn-fg); background: var(--ide-line); }
+.lesson .cmd-c > code { flex: 1; min-width: 0; background: none; padding: 5px 0; font-size: var(--fs-sm); line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+.lesson .cmd-c.multi { padding: 10px 12px; font-size: var(--fs-ui); line-height: 1.6; overflow-wrap: anywhere; }
+.lesson .cmd-c.multi code { font-size: var(--fs-sm); }
+.lesson .cmd-d { padding: 10px 12px; font-size: var(--fs-ui); line-height: 1.55; color: var(--sub); overflow-wrap: anywhere; }
 
 /* 문제 해결: 메시지 카드 */
 .lesson .fixes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 12px 0; align-items: start; }
-.lesson .fix { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; min-width: 0; }
-.lesson .fix-m { display: flex; flex-direction: column; gap: 4px; font-weight: 600; overflow-wrap: anywhere; }
-.lesson .fix-k, .lesson .fix dt { font-size: 12px; font-weight: 600; color: var(--mute); }
+.lesson .fix { border: 1px solid var(--line); border-radius: var(--r-m); padding: 12px 14px; min-width: 0; }
+.lesson .fix-m { display: flex; flex-direction: column; gap: 4px; font-weight: var(--fw-semibold); overflow-wrap: anywhere; }
+.lesson .fix-k, .lesson .fix dt { font-size: var(--fs-xs); font-weight: var(--fw-semibold); color: var(--mute); }
 .lesson .fix-m code { color: var(--err); background: var(--err-s); }
-.lesson .fix dl { margin: 10px 0 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; font-size: 14.5px; line-height: 1.55; }
+.lesson .fix dl { margin: 10px 0 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; font-size: var(--fs-ui); line-height: 1.55; }
 .lesson .fix dt { padding-top: 2px; }
 .lesson .fix dd { margin: 0; overflow-wrap: anywhere; }
 
 /* 실습 단계 번호 */
-.lesson h3.step { display: flex; align-items: center; gap: 10px; margin-top: 26px; font-size: 17px; }
+.lesson h3.step { display: flex; align-items: center; gap: 10px; margin-top: 26px; font-size: var(--fs-h3); }
 .lesson h3.step:first-of-type { margin-top: 10px; }
-.step-n { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ac-s); color: var(--ac); font-size: 13px; font-weight: 700; font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
+.step-n { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ac-s); color: var(--ac); font-size: var(--fs-sm); font-weight: var(--fw-bold); font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
 
 /* 표: 한글은 낱말 중간에서 줄을 바꾸지 않아요. 칸이 좁으면 표가 넓어지고 가로로 밀어 봐요 */
 .lesson .table-wrap td, .lesson .table-wrap th { word-break: keep-all; overflow-wrap: break-word; }
 
 @media (max-width: 760px) {
-  .lesson .table-wrap td, .lesson .table-wrap th { min-width: 7.5em; padding: 8px 10px; font-size: 14px; }
+  .lesson .table-wrap td, .lesson .table-wrap th { min-width: 7.5em; padding: 8px 10px; font-size: var(--fs-ui); }
   .lesson .cmds, .lesson .fixes { grid-template-columns: minmax(0, 1fr); }
   .lesson .fix dl { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .lesson .fix dd + dt { margin-top: 6px; }
-  .lesson .cb pre { font-size: 13px; }
+  .lesson .cb pre { font-size: var(--fs-sm); }
 }
 
 /* 교안: 왼쪽 절 목록 + 고른 절 하나 */
 .lesson-v2 { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 32px; align-items: start; scroll-margin-top: calc(var(--top-h) + 60px); }
 .ls-toc { position: sticky; top: calc(var(--top-h) + 68px); display: flex; flex-direction: column; gap: 2px; }
-.ls-toc button { all: unset; box-sizing: border-box; cursor: pointer; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 9px 12px; border-radius: 8px; font-size: 15px; font-weight: 500; color: var(--sub); border-left: 2px solid transparent; }
+.ls-toc button { all: unset; box-sizing: border-box; cursor: pointer; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 9px 12px; border-radius: var(--r-s); font-size: var(--fs-ui); font-weight: var(--fw-medium); color: var(--sub); border-left: 2px solid transparent; }
 .ls-toc button:hover { background: var(--hover); color: var(--ink); }
-.ls-toc button[aria-current="true"] { color: var(--ac); font-weight: 700; background: var(--ac-s); }
+.ls-toc button[aria-current="true"] { color: var(--ac); font-weight: var(--fw-bold); background: var(--ac-s); }
 .ls-toc button:focus-visible { outline: 2px solid var(--ac); outline-offset: 1px; }
-.ls-toc small { font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-size: 12px; color: var(--mute); font-weight: 500; white-space: nowrap; }
+.ls-toc small { font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-size: var(--fs-xs); color: var(--mute); font-weight: var(--fw-medium); white-space: nowrap; }
 .ls-sec { scroll-margin-top: calc(var(--top-h) + 60px); min-width: 0; }
-.ls-sec > h2 { font-size: 22px; margin: 2px 0 12px; }
-.ls-sec .prose { font-size: 16px; line-height: 1.75; max-width: 760px; }
+.ls-sec > h2 { font-size: var(--fs-h2); margin: 2px 0 12px; }
+.ls-sec .prose { font-size: var(--fs-body); line-height: 1.75; max-width: var(--w-text); }
 .ls-sec .prose > :first-child { margin-top: 0; }
-.ls-sec .prose h3 { font-size: 18px; margin-top: 30px; }
+.ls-sec .prose h3 { font-size: var(--fs-h3); margin-top: 30px; }
 .ls-sec .prose .cmds, .ls-sec .prose .fixes, .ls-sec .prose .table-wrap { max-width: none; }
 
 @media (max-width: 900px) {
   .lesson-v2 { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .ls-toc { position: static; flex-direction: row; flex-wrap: wrap; gap: 6px; }
-  .ls-toc button { border: 1px solid var(--line2); border-radius: 18px; padding: 7px 13px; font-size: 14px; }
+  .ls-toc button { border: 1px solid var(--line2); border-radius: var(--r-full); padding: 7px 13px; font-size: var(--fs-ui); }
   .ls-toc button[aria-current="true"] { border-color: var(--ac-line); }
-  .ls-sec > h2 { font-size: 20px; }
-  .ls-sec .prose { font-size: 15.5px; }
+  .ls-sec > h2 { font-size: var(--fs-h3); }
 }

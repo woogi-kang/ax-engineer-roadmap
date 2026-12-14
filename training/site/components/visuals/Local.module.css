@@ -19,16 +19,16 @@
 .capacity button {
   min-height: 44px;
   padding: 6px 10px;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--r-sm);
-  background: var(--surface);
+  border: 1px solid var(--line2);
+  border-radius: var(--r-s);
+  background: var(--card);
   cursor: pointer;
 }
 
 .capacity button[aria-pressed="true"] {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--accent-ink);
+  border-color: var(--ac);
+  background: var(--ac);
+  color: var(--ac-ink);
   font-weight: 600;
 }
 
@@ -40,7 +40,7 @@
 .controls input {
   width: 18px;
   height: 18px;
-  accent-color: var(--accent);
+  accent-color: var(--ac);
   margin: 0;
   cursor: pointer;
 }
@@ -56,31 +56,31 @@
   content: "";
   width: 11px;
   height: 11px;
-  background: var(--accent);
+  background: var(--ac);
 }
 
-.legend .runtime::before, .extra { background: var(--check); }
+.legend .runtime::before, .extra { background: var(--warn); }
 .legend .limit::before { width: 2px; height: 16px; background: var(--ink); }
 .row + .row { margin-top: 20px; }
 .values span { color: var(--sub); }
 .values strong:last-child { margin-left: auto; }
-.over { color: var(--error); }
+.over { color: var(--err); }
 
 .track {
   display: flex;
   position: relative;
-  background: var(--sunken);
+  background: var(--code);
   height: 16px;
   margin-top: 8px;
 }
 
-.weights { background: var(--accent); }
+.weights { background: var(--ac); }
 .marker {
   position: absolute;
   inset-block: -4px;
   width: 2px;
   background: var(--ink);
-  box-shadow: 0 0 0 1px var(--surface);
+  box-shadow: 0 0 0 1px var(--card);
   transform: translateX(-1px);
 }
 
@@ -97,6 +97,6 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .marker { transition: left var(--dur-ui) var(--ease-arrive); }
-  .extra { transition: width var(--dur-ui) var(--ease-arrive); }
+  .marker { transition: left var(--t-ui) cubic-bezier(.25,.8,.25,1); }
+  .extra { transition: width var(--t-ui) cubic-bezier(.25,.8,.25,1); }
 }

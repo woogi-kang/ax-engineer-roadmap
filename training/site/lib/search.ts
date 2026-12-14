@@ -2,7 +2,7 @@ import { lessons, projects, advanced } from "./ax";
 // 찾기 창이 읽는 목록을 만들어요. 빌드할 때 /search.json 한 파일로 나가요.
 import { load } from "./content";
 import { roadmap, readRm } from "./roadmap";
-import { FOOTER_LINKS, LIB_HREF, LIB_NAME, stageShort, type LibKey } from "./site";
+import { FOOTER_LINKS, LIB_GROUP, LIB_HREF, LIB_NAME, stageShort } from "./site";
 
 export type SearchItem = { t: string; s: string; h: string; k?: string };
 
@@ -34,22 +34,20 @@ export function searchItems(): SearchItem[] {
   return [
     { t: "사례·자료", s: "실습과 업무 사례", h: "/cases/", k: "프로젝트 양식 템플릿" },
     { t: "학습 로드맵", s: "학습 경로", h: "/roadmap/", k: "상황별 시작점" },
-    { t: "실전 심화와 번외 강의", s: "학습 경로", h: "/tips/", k: "하네스 꿀팁" },
+    { t: "실전 심화", s: "학습 경로", h: "/tips/", k: "하네스 꿀팁" },
     { t: "개발 기초", s: "강의 목록", h: "/lectures/" },
-    ...(Object.keys(LIB_HREF) as LibKey[]).map((key) => ({
-      t: LIB_NAME[key], s: "사례와 자료", h: LIB_HREF[key],
-      k: key === "jobs" ? "채용 공고 AI AX 에이전트 FDE" : undefined,
-    })),
+    ...LIB_GROUP.map((key) => ({ t: LIB_NAME[key], s: "사례·자료", h: LIB_HREF[key] })),
+    { t: LIB_NAME.jobs, s: "채용", h: LIB_HREF.jobs, k: "채용 공고 AI AX 에이전트 FDE" },
     ...FOOTER_LINKS.map(([t, h]) => ({ t, h, s: "이용 정보" })),
     { t: "AX 엔지니어링", s: "AX 실무", h: "/ax/" },
     { t: "우리 회사에 맞는 AI 설계하기", s: "AX 설계 실습", h: "/ax/lab/", k: "예산 내부망 GPU" },
-    { t: "에이전트 실전 심화", s: "AX 실무", h: "/tips/harness/" },
+    { t: "에이전트 심화", s: "실전 심화", h: "/tips/#harness" },
     ...lessons.map((l) => ({ t: l.title, s: "AX 엔지니어링", h: `/ax/${l.slug}/`, k: l.summary })),
     ...projects.map((p) => ({ t: p.title, s: "AX 실무 프로젝트", h: `/ax/projects/${p.slug}/`, k: p.summary })),
-    ...advanced.map((l) => ({ t: l.title, s: "에이전트 실전 심화", h: `/tips/harness/${l.slug}/`, k: l.summary })),
+    ...advanced.map((l) => ({ t: l.title, s: "에이전트 심화", h: `/tips/harness/${l.slug}/`, k: l.summary })),
     ...r.topics.map((t) => ({ t: t.t, s: `로드맵 ${t.stage}단계 · ${stageShort(r.stages[t.stage - 1].title)}`, h: `/roadmap/${t.slug}/`, k: `${t.q ?? ""} ${body(t.path)}` })),
     ...chapters.map((c) => ({ t: `${c.seq}. ${c.title}`, s: `강의 · ${c.stageTitle}`, h: `/chapters/${c.dir}/`, k: plain(`${c.no} ${c.deckTitle} ${c.keyword ?? ""} ${c.goal} ${c.commands ?? ""}`) })),
-    ...extras.map((e) => ({ t: e.title, s: "꿀팁", h: `/extras/${e.dir}/`, k: plain(e.summary) })),
+    ...extras.map((e) => ({ t: e.title, s: "번외 강의", h: `/extras/${e.dir}/`, k: plain(e.summary) })),
     ...r.cases.map((c) => ({ t: c.t, s: `${LIB_NAME.cases} · ${c.area}`, h: `/library/cases/${c.id}/`, k: `${c.industry} ${c.scope} ${body(c.path)}` })),
     ...r.publicCases.map((c) => ({ t: `${c.org}: ${c.w}`, s: LIB_NAME.public, h: `/library/public/${c.id}/`, k: c.ind })),
     ...r.failures.map((c) => ({ t: `${c.org}: ${c.change}`, s: LIB_NAME.failures, h: `/library/failures/${c.id}/`, k: c.domain })),

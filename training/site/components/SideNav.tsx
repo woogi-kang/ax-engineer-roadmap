@@ -17,14 +17,12 @@ export default function SideNav() {
         용어 사전
       </NavLink>
 
-      <NavLink href="/tips/">실전 심화와 번외 강의</NavLink>
-
       <h4>AX 실무</h4>
       <NavLink href="/ax/" exact={false}>
         AX 엔지니어링
       </NavLink>
-      <NavLink href="/tips/harness/" exact={false}>
-        에이전트 실전 심화
+      <NavLink href="/tips/" exact={false}>
+        실전 심화
       </NavLink>
 
       <h4>로드맵</h4>
@@ -53,8 +51,9 @@ export default function SideNav() {
         전체 강의
       </NavLink>
       {d.lectures.map((s) => (
+        <div key={s.no}>
+        {s.areaStart && <p className="nav-area">{s.area}</p>}
         <NavFold
-          key={s.no}
           id={`lec-${s.no}`}
           href={s.chapters[0].href}
           head={
@@ -74,9 +73,10 @@ export default function SideNav() {
             </NavLink>
           ))}
         </NavFold>
+        </div>
       ))}
 
-      <h4>사례와 자료</h4>
+      <h4>사례·자료</h4>
       <NavLink href="/cases/">사례·자료 둘러보기</NavLink>
       {d.library.map((l) => (
         <NavLink key={l.key} href={l.href} exact={l.key === "cases"}>
@@ -85,6 +85,7 @@ export default function SideNav() {
       ))}
 
       <h4>그 밖</h4>
+      <NavLink href="/library/jobs/">채용 현황</NavLink>
       <NavLink href="/updates/" exact={false}>
         소식
       </NavLink>

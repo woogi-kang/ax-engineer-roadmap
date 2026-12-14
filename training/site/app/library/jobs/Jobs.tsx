@@ -1,11 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, ArrowUpRight, ChevronDown, Search } from "lucide-react";
+import { ChevronDown, ChevronRight, Search } from "lucide-react";
 import type { library } from "@/lib/library";
 import type { projects } from "@/lib/ax";
-import type { LibKey } from "@/lib/site";
-import LibraryTabs from "@/components/LibraryTabs";
 import styles from "./jobs.module.css";
 
 type Role = "ax" | "ai-agent" | "fde";
@@ -50,7 +48,7 @@ function Listing({ job, roles, tags }: { job: Posting } & Labels) {
       <span className={styles.role}>{roles[job.role] ?? job.role}</span>
       <div>
         {job.url ? <a href={job.url} target="_blank" rel="noopener noreferrer">
-          {job.title} <ArrowUpRight size={16} aria-hidden />
+          {job.title}
         </a> : <strong>{job.title} <small>원문 삭제</small></strong>}
         <p>
           <b>{job.company}</b><span>{job.location}</span><span>{job.experience}</span><span>{job.employment}</span>
@@ -66,7 +64,7 @@ function Listing({ job, roles, tags }: { job: Posting } & Labels) {
   );
 }
 
-export default function Jobs({ months, roles, tags, counts, children }: { months: Month[]; counts: Record<LibKey, number>; children: React.ReactNode } & Labels) {
+export default function Jobs({ months, roles, tags, children }: { months: Month[]; children: React.ReactNode } & Labels) {
   const [month, setMonth] = useState(months[0]);
   const [role, setRole] = useState<Role | "">("");
   const [status, setStatus] = useState("");
@@ -96,7 +94,6 @@ export default function Jobs({ months, roles, tags, counts, children }: { months
   return (
     <>
       <div className={styles.head}>
-        <h1>채용 현황</h1>
         <div className={styles.months} role="group" aria-label="수집 월">
           {months.map((m) => (
             <button type="button" key={m.month} value={m.month} aria-pressed={m.month === month.month}
@@ -106,7 +103,6 @@ export default function Jobs({ months, roles, tags, counts, children }: { months
           ))}
         </div>
       </div>
-      <LibraryTabs on="jobs" counts={{ ...counts, jobs: jobs.length }} />
       <p className={styles.source}>
         접수 시작일 {month.from} ~ {month.to}
         <span>수집 당시 {statusCounts.filter((s) => s.count).map((s) => `${s.name} ${s.count}건`).join(", ")}</span>
@@ -122,7 +118,7 @@ export default function Jobs({ months, roles, tags, counts, children }: { months
         <p>재게시와 프로젝트 공고가 섞여 있어요. 이 건수만으로 국내 채용 시장의 규모나 증감을 판단하기는 어려워요.</p>
         <p>공고 제목에서 FDE, AI Agent 순으로 직무를 구분하고 나머지는 AX로 분류했어요. 고용 형태는 첫 번째 표기를 사용했어요.</p>
         {tagSummary.length > 0 && <p>{tagSummary.join(" · ")}</p>}
-        <p>검색어는 {month.queries.join(", ")}입니다.</p>
+        <p>검색어: {month.queries.join(", ")}</p>
         <ul>{month.platforms.map((p) => <li key={p.name}><b>{p.name} · {p.collected ? "수집" : "미수집"}</b> {p.note}</li>)}</ul>
         <div className="tw">
           <table>
@@ -144,8 +140,8 @@ export default function Jobs({ months, roles, tags, counts, children }: { months
       </details>
       <section aria-labelledby="job-heading">
         <div className={styles.listHead}>
-          <h2 className={styles.title} id="job-heading">공고 목록 <span role="status">{results.length}건</span></h2>
-          <p id="job-source">{sources.join(", ")} · {month.checked} 기준입니다. 현재 모집 여부는 원문에서 확인하세요.</p>
+          <h2 className={styles.title} id="job-heading">공고 목록</h2>
+          <p id="job-source">{sources.join(", ")} · {month.checked} 기준이에요. 지금 모집 중인지는 원문에서 확인해 주세요.</p>
         </div>
         <div className={styles.controls}>
           <label>
@@ -163,9 +159,10 @@ export default function Jobs({ months, roles, tags, counts, children }: { months
               count || key !== "unknown" ? <option key={key} value={key}>{name} {count}건</option> : null
             ))}
           </select>
+          <span className={styles.count} role="status">{results.length}건</span>
         </div>
         {exercise && <a className={styles.exercise} href={`/ax/projects/${exercise.project}/#practice`}>
-          {roles[role]} 실습 · {exercise.title} <ArrowRight size={16} aria-hidden />
+          {roles[role]} 실습: {exercise.title} <ChevronRight size={16} aria-hidden />
         </a>}
         <ul className={styles.list} id="job-list">
           {results.map((job) => <Listing job={job} roles={roles} tags={tags} key={job.id} />)}

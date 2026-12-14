@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { roadmap, ghBlob } from "@/lib/roadmap";
 import { library, regionKo } from "@/lib/library";
-import { caseIcon } from "@/lib/site";
-import { Crumb, Ic, SecHead } from "@/components/ui";
+import { PageHead, SecHead } from "@/components/ui";
 import OrgMark from "@/components/OrgMark";
 import "../../library.css";
 
@@ -40,60 +39,56 @@ export default async function FailurePage({ params }: Params) {
 
   return (
     <>
-      <Crumb items={[["사례와 자료", "/cases/"], ["실패·중단 사례", "/library/failures/"], [f.org]]} />
-      <header className="lb-hero">
-        <OrgMark id={f.id} org={f.org} size="lg" />
+      <PageHead
+        crumb={[["사례·자료", "/cases/"], ["실패·중단 사례", "/library/failures/"], [f.org]]}
+        icon={<OrgMark id={f.id} org={f.org} size="lg" />}
+        title={f.org}
+        lede={f.domain}
+      />
+
+      <p className="lb-tags">
+        {f.outcome.map((o) => (
+          <span key={o} className="badge err" title={lib.outMean(o)}>
+            {lib.outShort(o)}
+          </span>
+        ))}
+        <span className="muted lb-num">
+          <span className="mono">{f.id}</span> · {regionKo(f.region)}
+          {f.disclosed && ` · 공개 ${f.disclosed}`}
+        </span>
+      </p>
+
+      <dl className="lb-sum">
         <div>
-          <p className="lb-hero-e">
-            <span className="mono">{f.id}</span> · {regionKo(f.region)} · {f.domain}
-          </p>
-          <h1>{f.org}</h1>
-          <p className="lb-hero-b">
-            {f.outcome.map((o) => (
-              <span key={o} className="badge lg err" title={lib.outMean(o)}>
-                {lib.outShort(o)}
-              </span>
-            ))}
-            {f.disclosed && <span className="muted lb-num">공개 {f.disclosed}</span>}
-          </p>
+          <dt>바꾸려 한 것</dt>
+          <dd>{f.change}</dd>
         </div>
-      </header>
-
-      <div className="lb-story">
-        <div className="tile">
-          <small>
-            <Ic n="target" />
-            바꾸려 한 것
-          </small>
-          <p>{f.change}</p>
+        <div>
+          <dt>무슨 일이 있었나</dt>
+          <dd>{f.happened}</dd>
         </div>
-        <div className="tile err">
-          <small>
-            <Ic n="circle-exclamation-point" />
-            무슨 일이 있었나
-          </small>
-          <p>{f.happened}</p>
+        <div>
+          <dt>내 설계에서 점검할 것</dt>
+          <dd>{f.check}</dd>
         </div>
-      </div>
-
-      <section className="lb-check lb-check-lg">
-        <small>
-          <Ic n="list-checks" />내 설계에서 점검할 것
-        </small>
-        <p>{f.check}</p>
-      </section>
+      </dl>
 
       <section className="sec">
         <SecHead title="왜 멈췄나" />
-        <div className="lb-why">
+        <ul className="rows">
           {causes.map((c) => (
-            <Link key={c.code} href={`/library/failures/?cause=${c.code}#fail-list`} className="tile">
-              <b>{c.ko}</b>
-              <small>{c.mean}</small>
-              <span className="muted">같은 원인 {c.n}건</span>
-            </Link>
+            <li key={c.code}>
+              <Link className="row" href={`/library/failures/?cause=${c.code}#fail-list`}>
+                <span className="tx">
+                  <b>{c.ko}</b>
+                  <span>{c.mean}</span>
+                </span>
+                <span className="meta">같은 원인 {c.n}개</span>
+                <ChevronRight className="go" aria-hidden="true" />
+              </Link>
+            </li>
           ))}
-        </div>
+        </ul>
         <h3 className="lb-h3">판단 지표</h3>
         <p className="lb-p">{f.metric}</p>
       </section>
@@ -101,13 +96,13 @@ export default async function FailurePage({ params }: Params) {
       {qs.length > 0 && (
         <section className="sec">
           <SecHead title="이 사례가 근거인 캡스톤 질문" right={<Link href="/library/failures/#캡스톤-설계에-쓰는-점검표">점검표 전체</Link>} />
-          <ol className="lb-qs lb-qs-1">
+          <ol className="rows lb-qs">
             {qs.map((c) => (
-              <li key={c.n}>
-                <span className="lb-qn">{c.n}</span>
-                <div>
-                  <p>{c.q}</p>
-                </div>
+              <li key={c.n} className="row">
+                <span className="no">{String(c.n).padStart(2, "0")}</span>
+                <span className="tx">
+                  <span className="lb-q">{c.q}</span>
+                </span>
               </li>
             ))}
           </ol>
@@ -117,22 +112,24 @@ export default async function FailurePage({ params }: Params) {
       <section className="sec">
         <SecHead title="근거" right={<span className="badge">{lib.evidShort(f.evidence)}</span>} />
         <p className="lb-p muted">{lib.evidMean(f.evidence)}</p>
-        <div className="lb-links lb-links-1">
+        <ul className="rows">
           {f.sources.map((s) => (
-            <a key={s.url} href={s.url} target="_blank" rel="noopener">
-              <ExternalLink aria-hidden="true" />
-              <span>
-                <b>{s.publisher || host(s.url)}</b>
-                <small>{s.supports}</small>
-                <small className="lb-num">
-                  {s.published ? `발행 ${s.published} · ` : ""}확인 {s.checked}
-                </small>
-              </span>
-            </a>
+            <li key={s.url}>
+              <a className="row" href={s.url} target="_blank" rel="noopener">
+                <span className="tx">
+                  <b>{s.publisher || host(s.url)}</b>
+                  <span>{s.supports}</span>
+                  <small className="lb-num">
+                    {s.published ? `발행 ${s.published} · ` : ""}확인 {s.checked}
+                  </small>
+                </span>
+                <ChevronRight className="go" aria-hidden="true" />
+              </a>
+            </li>
           ))}
-        </div>
+        </ul>
         {f.limits.length > 0 && (
-          <div className="lb-limit">
+          <div className="callout warn lb-callout">
             <b>한계</b>
             {f.limits.map((l) => (
               <p key={l}>{l}</p>
@@ -144,17 +141,19 @@ export default async function FailurePage({ params }: Params) {
       {related.length > 0 && (
         <section className="sec">
           <SecHead title="비슷한 업무를 직접 설계해 봐요" />
-          <div className="lb-rels">
+          <ul className="rows">
             {related.map((c) => (
-              <Link key={c.id} className="tile lb-relc" href={`/library/cases/${c.id}/`}>
-                <Ic n={caseIcon(c.area)} />
-                <span>
-                  <small>업무 사례 · {c.area}</small>
-                  <b>{c.t}</b>
-                </span>
-              </Link>
+              <li key={c.id}>
+                <Link className="row" href={`/library/cases/${c.id}/`}>
+                  <span className="tx">
+                    <b>{c.t}</b>
+                    <span>업무 사례 · {c.area}</span>
+                  </span>
+                  <ChevronRight className="go" aria-hidden="true" />
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
       )}
 

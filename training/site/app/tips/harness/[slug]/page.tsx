@@ -1,7 +1,10 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Entry, PageLabel, Sequence } from "@/components/AxCourseLinks";
+import { ChevronRight } from "lucide-react";
+import { PageHead, SecHead } from "@/components/ui";
 import { advanced, axNumber, lessons } from "@/lib/ax";
 import { pageText } from "@/lib/study";
+import "../../tips.css";
 
 type Props = { params: Promise<{slug: string}> };
 export const dynamicParams = false;
@@ -14,17 +17,47 @@ export async function generateMetadata({params}: Props) {
 export default async function Deep({params}: Props) {
   const lesson = find((await params).slug);
   const i = advanced.indexOf(lesson);
-  const to = (n: number) => ({href: `/tips/harness/${advanced[n].slug}/`, title: advanced[n].title});
-  return <div className="ax-study">
-    <PageLabel area="실전 심화" href="/tips/harness/" label={`하네스 ${axNumber(i)}`} />
-    <h1 className="page-title">{lesson.title}</h1>
-    <article className="prose" dangerouslySetInnerHTML={{__html: await pageText("harness", lesson.slug)}}/>
-    <h2 className="study-section">관련 AX 수업</h2>
-    <nav className="study-list" aria-label="관련 AX 수업">
-      {lessons.map((l,j) => l.extra === lesson.slug && <Entry key={l.slug} href={`/ax/${l.slug}/`} title={l.title} label={`AX ${axNumber(j)}`} />)}
-      <Entry href="/ax/projects/support/#files" title="반품 문의와 평가 파일 받기" label="실습"/>
-    </nav>
-    <Sequence prev={i ? to(i-1) : {href: "/tips/harness/", title: "심화 목록"}}
-      next={i+1 < advanced.length ? to(i+1) : {href: "/ax/projects/support/", title: "문의 분류 실험"}}/>
-  </div>;
+  const prev = i > 0 ? {href: `/tips/harness/${advanced[i - 1].slug}/`, title: `${axNumber(i - 1)} · ${advanced[i - 1].title}`} : null;
+  const next = i + 1 < advanced.length
+    ? {href: `/tips/harness/${advanced[i + 1].slug}/`, title: `${axNumber(i + 1)} · ${advanced[i + 1].title}`}
+    : {href: "/ax/projects/support/", title: "문의 분류 실험"};
+  const related = lessons.map((l, j) => ({...l, no: axNumber(j)})).filter(l => l.extra === lesson.slug);
+  return (
+    <>
+      <PageHead
+        crumb={[["실전 심화", "/tips/"], ["에이전트 심화", "/tips/#harness"]]}
+        eyebrow={axNumber(i)}
+        title={lesson.title}
+        lede={lesson.summary}
+      />
+      <article className="prose harness-text" dangerouslySetInnerHTML={{__html: await pageText("harness", lesson.slug)}}/>
+      <section className="sec">
+        <SecHead title="관련 AX 수업" />
+        <ul className="rows">
+          {related.map(l => (
+            <li key={l.slug}>
+              <Link className="row" href={`/ax/${l.slug}/`}>
+                <span className="no">{l.no}</span>
+                <span className="tx"><b>{l.title}</b></span>
+                <ChevronRight className="go" aria-hidden />
+              </Link>
+            </li>
+          ))}
+          <li>
+            <Link className="row" href="/ax/projects/support/#files">
+              <span className="no" aria-hidden />
+              <span className="tx"><b>반품 문의와 평가 파일 받기</b><span>실습</span></span>
+              <ChevronRight className="go" aria-hidden />
+            </Link>
+          </li>
+        </ul>
+      </section>
+      <nav className="pn" aria-label="이전, 다음 강의">
+        {prev ? (
+          <Link href={prev.href}><span><small>이전</small><b>{prev.title}</b></span></Link>
+        ) : <span className="empty" />}
+        <Link className="r" href={next.href}><span><small>다음</small><b>{next.title}</b></span></Link>
+      </nav>
+    </>
+  );
 }

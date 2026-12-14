@@ -57,19 +57,21 @@ function content(route) {
   return body;
 }
 const listing = content("lectures");
-if (!content("").includes("learning-paths") || !listing.includes("catalog-topics")) {
+if (!content("").includes("home-paths") || !listing.includes("catalog-topics")) {
   throw new Error("Expected the learning paths and subject catalog");
 }
 // 첫 화면과 자료실을 개편해도 학습 경로와 자료 묶음을 모두 열 수 있어야 해요.
-const collections = ["library", "library/public", "library/failures", "library/templates", "library/jobs"];
+// 채용 현황은 머리글 메뉴에만 두고 사례·자료 탭과 목록에는 넣지 않아요.
+const collections = ["library", "library/public", "library/failures", "library/templates"];
 for (const route of ["cases", ...collections]) {
   const html = content(route);
-  const nav = route === "cases" ? html : html.match(/<nav class="lb-tabs"[^>]*>.*?<\/nav>/s)?.[0];
-  if (!nav || collections.some(dest => !nav.includes(`href="/${dest}/"`))) {
+  const nav = route === "cases" ? html : html.match(/<nav class="tabs"[^>]*>.*?<\/nav>/s)?.[0];
+  if (!nav || collections.some(dest => !nav.includes(`href="/${dest}/"`)) || nav.includes('href="/library/jobs/"')) {
     throw new Error(`/${route}/에서 자료 묶음으로 가는 링크를 확인하세요.`);
   }
 }
-if ((content("roadmap").match(/class="study-path"/g) ?? []).length !== 4 ||
+if (/<nav class="tabs"/.test(content("library/jobs"))) throw new Error("/library/jobs/에는 사례·자료 탭을 두지 않아요.");
+if ((content("roadmap").match(/class="[^"]*\bstudy-path\b[^"]*"/g) ?? []).length !== 4 ||
     !content("").includes('href="/cases/"')) {
   throw new Error("상황별 학습 경로와 홈의 사례·자료 링크를 확인하세요.");
 }

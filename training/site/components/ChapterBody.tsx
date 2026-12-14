@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Download } from "lucide-react";
+import { ArrowUpRight, ChevronRight, Download } from "lucide-react";
 import { projects } from "@/lib/ax";
 import { chapterInfo } from "@/lib/chapter";
 import { deckUrl, pdfUrl, slidesOf, type ChapterRef } from "@/lib/content";
@@ -34,13 +34,48 @@ function Materials({ dir, files }: { dir: string; files: string[] }) {
   </ul>;
   return (
     <section id="materials" aria-labelledby="materials-heading" className="lesson-files">
-      <h2 id="materials-heading">실습 파일</h2>
+      <h3 id="materials-heading">실습 파일</h3>
       {files.length > 8 ? <details><summary>파일 {files.length}개 보기</summary>{list}</details> : list}
     </section>
   );
 }
 
-/** 슬라이드 아래에서 교안과 실습을 끊김 없이 읽고, 필요한 곳으로 바로 갈 수도 있어요. */
+function Row({ href, kind, title }: { href: string; kind: string; title: string }) {
+  return (
+    <li>
+      <Link className="row" href={href}>
+        <span className="tx"><b>{title}</b><span>{kind}</span></span>
+        <ChevronRight className="go" aria-hidden />
+      </Link>
+    </li>
+  );
+}
+
+/** 교안 HTML을 h2 절로 나눠 배우는 순서대로 다시 묶어요.
+ *  개념(학습 목표, 시작하기 전에, 핵심 개념 등) → 실습(실습 절과 그 뒤 절) → 찾아보기(명령어 요약, 단축키 요약, 문제 해결).
+ *  구성 표는 슬라이드 목차와 겹쳐서 뺐어요. */
+const REF = ["명령어-요약", "단축키-요약", "문제-해결"];
+function splitLesson(html: string) {
+  const parts = html.split(/(?=<h2 id=")/);
+  const concept: string[] = [];
+  const steps: string[] = [];
+  const ref: string[] = [];
+  let seen = false;
+  for (const part of parts) {
+    const id = /^<h2 id="([^"]+)"/.exec(part)?.[1];
+    if (id === "구성") continue;
+    if (id && REF.includes(id)) ref.push(part);
+    else if (id === "실습" || seen) {
+      seen = true;
+      steps.push(part);
+    } else concept.push(part);
+  }
+  const s = steps.join("");
+  const cut = s.indexOf("</h2>");
+  return { concept: concept.join(""), stepsHead: cut === -1 ? "" : s.slice(0, cut + 5), steps: cut === -1 ? s : s.slice(cut + 5), ref: ref.join("") };
+}
+
+/** 슬라이드 아래는 배우는 순서예요. 개념 → 직접 해 보기 → 실습(파일, 따라 하기, 바로 쳐 보기) → 확인 문제 → 찾아보기. */
 export default async function ChapterBody({
   chapter,
   related,
@@ -60,39 +95,50 @@ export default async function ChapterBody({
   const practice = no && practiceOf(dir)?.cells.some(cell => !cell.hidden);
   const quiz = no && loadQuiz(dir)?.parts.some(part => part.questions.length);
   const interactive = hasExperiment(dir);
-  // 단계별 예측을 개념 설명 다음, 따라 하는 실습 바로 앞에 둬요.
-  const at = html.indexOf('<h2 id="실습">');
-  const before = at === -1 ? html : html.slice(0, at);
-  const after = at === -1 ? "" : html.slice(at);
+  const { concept, stepsHead, steps, ref } = splitLesson(html);
+  const hasSteps = !!(stepsHead || steps);
+  const refFirst = /^<h2 id="([^"]+)"/.exec(ref)?.[1];
   return (
     <DeckLayout key={dir} title={title} slides={slides.map(({n, title}) => ({n, title}))}
       src={deckUrl(chapter.dir, file, extra)} pdf={pdfUrl(chapter.dir, file, extra)}>
-      <nav id="study" className="lesson-links" aria-label="수업 바로가기">
-        <a href="#lesson">교안</a>
+      <nav id="study" className="tabs lesson-links" aria-label="수업 바로가기">
+        <a href="#lesson">개념</a>
         {interactive && <a href="#interactive">직접 해 보기</a>}
-        {!!files.length && <a href="#materials">실습 파일</a>}
-        {practice && <a href="#practice">코드 실습</a>}
+        {(hasSteps || !!files.length) && <a href={hasSteps ? "#실습" : "#materials"}>실습</a>}
+        {practice && <a href="#practice">바로 쳐 보기</a>}
         {quiz && <a href="#quiz">확인 문제</a>}
-        {html.includes('id="명령어-요약"') && <a href="#명령어-요약">명령어 요약</a>}
-        {html.includes('id="문제-해결"') && <a href="#문제-해결">문제 해결</a>}
+        {refFirst && <a href={`#${refFirst}`}>찾아보기</a>}
       </nav>
       <div id="panel-lesson">
-        <article id="lesson" aria-label="교안" className="lesson">
-          <div id="panel-overview">
-            <div id="overview" className="prose" dangerouslySetInnerHTML={{ __html: before }} />
-          </div>
-          {interactive && <ChapterExperiment dir={dir} />}
-          {!!files.length && <Materials dir={dir} files={files} />}
-          {after && <div className="prose" dangerouslySetInnerHTML={{ __html: after }} />}
-          <LessonTools />
+        <article id="lesson" aria-label="개념" className="lesson">
+          <div id="overview" className="prose" dangerouslySetInnerHTML={{ __html: concept }} />
         </article>
       </div>
+      {interactive && <div id="panel-interactive"><ChapterExperiment dir={dir} /></div>}
+      {(hasSteps || !!files.length) && (
+        <div id="panel-steps">
+          <section aria-label="실습" className="lesson lesson-steps">
+            {stepsHead ? <div className="prose" dangerouslySetInnerHTML={{ __html: stepsHead }} /> : <div className="prose"><h2 id="실습">실습</h2></div>}
+            {!!files.length && <Materials dir={dir} files={files} />}
+            {steps && <div className="prose" dangerouslySetInnerHTML={{ __html: steps }} />}
+          </section>
+        </div>
+      )}
       {no && practice && <div id="panel-practice"><ChapterPractice dir={dir} no={no} /></div>}
       {no && quiz && <div id="panel-quiz"><ChapterQuiz dir={dir} no={no} parts={chapterInfo(dir).parts} /></div>}
+      {ref && (
+        <div id="panel-ref">
+          <section aria-label="찾아보기" className="lesson lesson-ref">
+            <p className="ref-k">찾아보기</p>
+            <div className="prose" dangerouslySetInnerHTML={{ __html: ref }} />
+          </section>
+        </div>
+      )}
+      <LessonTools />
       {withNotes.length > 0 && (
-        <details className="notes">
+        <details className="sec notes">
           <summary>
-            장마다 발표자 노트<small>{withNotes.length}장</small>
+            발표자 노트<small>{withNotes.length}장</small>
           </summary>
           <ol>
             {withNotes.map((s) => (
@@ -108,11 +154,14 @@ export default async function ChapterBody({
         </details>
       )}
       {(!!related?.length || topics.length > 0 || applied.length > 0) && (
-        <nav className="lesson-related" aria-label="관련 학습">
-          {related?.map(r => <Link key={r.dir} href={`/chapters/${r.dir}/`}>관련 강의 · {r.no} {r.title}</Link>)}
-          {dir === "extras/agent-harness" && <Link href="/tips/harness/">하네스 실전 심화</Link>}
-          {topics.map(t => <Link key={t.slug} href={`/roadmap/${t.slug}/`}>로드맵 {t.stage}단계 · {t.t}</Link>)}
-          {applied.map(p => <Link key={p.slug} href={`/ax/projects/${p.slug}/`}>AX 실습 · {p.title}</Link>)}
+        <nav className="sec lesson-related" aria-labelledby="related-h">
+          <h2 id="related-h">이어서 볼 것</h2>
+          <ul className="rows">
+            {related?.map(r => <Row key={r.dir} href={`/chapters/${r.dir}/`} kind="관련 강의" title={`${r.no} · ${r.title}`} />)}
+            {dir === "extras/agent-harness" && <Row href="/tips/#harness" kind="실전 심화" title="에이전트 심화" />}
+            {topics.map(t => <Row key={t.slug} href={`/roadmap/${t.slug}/`} kind={`로드맵 ${t.stage}단계`} title={t.t} />)}
+            {applied.map(p => <Row key={p.slug} href={`/ax/projects/${p.slug}/`} kind="AX 실습" title={p.title} />)}
+          </ul>
         </nav>
       )}
     </DeckLayout>

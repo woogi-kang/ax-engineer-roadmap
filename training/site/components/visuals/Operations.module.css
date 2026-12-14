@@ -2,18 +2,18 @@
 .legend, .title, .note { display: flex; gap: 8px 16px; align-items: center; flex-wrap: wrap; }
 .legend b { font-size: 16px; margin-right: auto; }
 .legend span, .note { font-size: 13px; color: var(--sub); }
-.legend span::before { content: ""; display:inline-block; width: 11px; height: 11px; margin-right: 5px; border-radius: 2px; background: var(--accent); }
-.legend span:last-child::before { background: var(--error); }
+.legend span::before { content: ""; display:inline-block; width: 11px; height: 11px; margin-right: 5px; border-radius: 2px; background: var(--ac); }
+.legend span:last-child::before { background: var(--err); }
 .row { margin-top: 18px; }
 .title { justify-content: space-between; font-weight: 600; }
-.bar { display:flex; height: 19px; margin: 5px 0; background: var(--sunken); border-radius: 4px; overflow: hidden; }
-.bar span { background: var(--accent); }
-.bar span + span { background: repeating-linear-gradient(120deg,var(--error),var(--error) 5px,color-mix(in srgb,var(--error) 75%,var(--surface)) 5px,color-mix(in srgb,var(--error) 75%,var(--surface)) 7px); }
-.note b { color: var(--error); font-weight: 550; }
+.bar { display:flex; height: 19px; margin: 5px 0; background: var(--code); border-radius: 4px; overflow: hidden; }
+.bar span { background: var(--ac); }
+.bar span + span { background: repeating-linear-gradient(120deg,var(--err),var(--err) 5px,color-mix(in srgb,var(--err) 75%,var(--card)) 5px,color-mix(in srgb,var(--err) 75%,var(--card)) 7px); }
+.note b { color: var(--err); font-weight: 550; }
 .control { margin-top: 21px; padding-top: 16px; border-top: 1px solid var(--line); display:grid; grid-template-columns: minmax(0,1fr) 44px; align-items:center; column-gap: 10px; font-size: 14px; }
-.control output { color: var(--accent); font-weight: 700; text-align: center; }
-.control input { width: 100%; margin: 0; accent-color: var(--accent); cursor: pointer; height: 42px; }
+.control output { color: var(--ac); font-weight: 700; text-align: center; }
+.control input { width: 100%; margin: 0; accent-color: var(--ac); cursor: pointer; height: 42px; }
 .control button { background:none; cursor: pointer; border:0; height:44px; display:grid; place-items:center; color:var(--sub); }
 .compare p { margin: 3px 0 0; color: var(--sub); }
 @media (max-width: 550px) { .legend b { flex: 0 0 100%; } .note { gap: 7px; } }
-@media (prefers-reduced-motion:no-preference) { .bar span { transition: width var(--dur-ui) var(--ease-arrive); } }
+@media (prefers-reduced-motion:no-preference) { .bar span { transition: width var(--t-ui) cubic-bezier(.25,.8,.25,1); } }

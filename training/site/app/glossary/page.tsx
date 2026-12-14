@@ -7,7 +7,8 @@ import { load } from "@/lib/content";
 import { ghBlob, readRm, strip, topicBySlug, ROADMAP_URL } from "@/lib/roadmap";
 import { renderMarkdown } from "@/lib/markdown";
 import { chapterLogo } from "@/lib/logos";
-import { Crumb, Ic, Logo, PageHead, SecHead } from "@/components/ui";
+import { ChevronRight } from "lucide-react";
+import { Logo, PageHead, SecHead } from "@/components/ui";
 import GlossaryTools from "./GlossaryTools";
 import "./glossary.css";
 
@@ -37,9 +38,8 @@ export default async function GlossaryPage() {
       })),
     )
   ).sort((a, b) => (a.g === b.g ? a.plain.localeCompare(b.plain, a.g === "ko" ? "ko" : "en") : a.g === "ko" ? -1 : 1));
-  const counts = { all: rows.length, ko: rows.filter((r) => r.g === "ko").length, en: rows.filter((r) => r.g === "en").length };
 
-  /* 로드맵 코드 한눈에 보기 */
+  /* 로드맵 코드: 원문 절 "로드맵 코드 한눈에 보기"에서 읽어요 */
   const md = readRm(SRC);
   const codeBlock = md.split("## 로드맵 코드 한눈에 보기")[1]?.split("\n## ")[0] ?? "";
   const codeRows = codeBlock
@@ -59,20 +59,19 @@ export default async function GlossaryPage() {
 
   return (
     <div className="glossary-guide">
-      <Crumb items={[["홈", "/"], ["용어 사전"]]} />
       <PageHead title="용어 사전" lede="기술 용어를 외우기보다 어떤 결정과 위험을 가리키는지 봐요." />
-      <GlossaryTools counts={counts} />
-      <div className="gl-grid" id="glo">
+      <GlossaryTools total={rows.length} />
+      <dl className="gl-list" id="glo">
         {rows.map((x) => (
-          <section key={x.id} id={x.id} className="gl-card" data-g={x.g} data-q={x.q}>
-            <h2 dangerouslySetInnerHTML={{ __html: x.termH }} />
-            <p className="gl-mean" dangerouslySetInnerHTML={{ __html: x.meanH }} />
-            <p className="gl-ask">
-              <Ic n="message-circle-question-mark" />
+          <div key={x.id} id={x.id} className="gl-item" data-g={x.g} data-q={x.q}>
+            <dt dangerouslySetInnerHTML={{ __html: x.termH }} />
+            <dd className="gl-mean" dangerouslySetInnerHTML={{ __html: x.meanH }} />
+            <dd className="gl-ask">
+              <small>꼭 물을 질문</small>
               <span dangerouslySetInnerHTML={{ __html: x.askH }} />
-            </p>
+            </dd>
             {(x.link.topics?.length || x.link.chapters?.length) && (
-              <div className="gl-links">
+              <dd className="gl-links">
                 {x.link.topics?.map((slug) => {
                   const t = topicBySlug(slug);
                   return (
@@ -91,34 +90,39 @@ export default async function GlossaryPage() {
                     </Link>
                   );
                 })}
-              </div>
+              </dd>
             )}
-          </section>
+          </div>
         ))}
-      </div>
+      </dl>
 
       <section className="sec">
-        <SecHead title="로드맵 코드 한눈에 보기" />
-        <div className="gl-codes">
+        <SecHead title="로드맵 코드" />
+        <ul className="rows gl-codes">
           {codes.map((c) => {
             const inner = (
               <>
-                {c.isCode ? <code dangerouslySetInnerHTML={{ __html: c.cH.replace(/<\/?code>/g, "") }} /> : <span className="gl-cname">{c.key}</span>}
-                <b>{c.mean}</b>
-                <small>{c.ask}</small>
+                <span className="no">{c.isCode ? <span dangerouslySetInnerHTML={{ __html: c.cH.replace(/<\/?code>/g, "") }} /> : c.key}</span>
+                <span className="tx">
+                  <b>{c.mean}</b>
+                  <span>{c.ask}</span>
+                </span>
               </>
             );
-            return c.href ? (
-              <a key={c.key} className="gl-code" href={c.href} {...(/^https?:/.test(c.href) ? { target: "_blank", rel: "noopener" } : {})}>
-                {inner}
-              </a>
-            ) : (
-              <div key={c.key} className="gl-code">
-                {inner}
-              </div>
+            return (
+              <li key={c.key}>
+                {c.href ? (
+                  <a className="row" href={c.href} {...(/^https?:/.test(c.href) ? { target: "_blank", rel: "noopener" } : {})}>
+                    {inner}
+                    <ChevronRight className="go" aria-hidden />
+                  </a>
+                ) : (
+                  <div className="row">{inner}</div>
+                )}
+              </li>
             );
           })}
-        </div>
+        </ul>
         {codeNote && <p className="gl-note">{codeNote}</p>}
       </section>
 

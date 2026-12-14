@@ -85,8 +85,6 @@ const ok = (w, name, pass, info = "") => {
           const vis = await count();
           const expected = label.match(/(\d+)건$/);
           if (await bt.getAttribute("aria-pressed") !== "true" || !vis || (expected && vis !== Number(expected[1]))) bad.push(label);
-          if (u === "/library/jobs/" && Number(await p.locator(".lb-tabs a[aria-current] .lb-tn").textContent()) !== vis)
-            bad.push("채용 탭 " + label);
           n++;
         }
         if (btns.length) await btns[0].click();
@@ -181,11 +179,11 @@ const ok = (w, name, pass, info = "") => {
       await rin.fill("git wrong");
       await rin.press("Enter");
       await p.waitForTimeout(300);
-      const t1 = await rin.evaluate((e) => e.closest(".pc").querySelector(".pc-note")?.innerText ?? "");
+      const t1 = await rin.evaluate((e) => e.closest(".pc").querySelector(".rp-err")?.innerText ?? "");
       await rin.fill('git config --global user.name "홍길동"');
       await rin.press("Enter");
       await p.waitForTimeout(400);
-      const t2 = await p.$eval(".rp-term", (e) => e.innerText);
+      const t2 = await p.$eval(".rp-body", (e) => e.innerText);
       ok(w, "재생형 칸(02): 맞는 명령을 치면 다음으로", t2.includes('user.name "홍길동"'), "");
       ok(w, "재생형 칸(02): 틀린 명령에 안내", t1.length > 0 && !t1.includes("Initialized"), t1.split("\n").slice(-2).join(" ").slice(0, 60));
     } else ok(w, "재생형 칸(02)", false, "입력 칸이 없어요");
@@ -209,22 +207,19 @@ const ok = (w, name, pass, info = "") => {
 
     // 5. 확인 문제
     await p.goto(BASE + "/chapters/13-python-strings-lists/", { waitUntil: "networkidle" });
-    const q = await p.$(".qz-q");
+    const q = await p.$(".qz-card");
     if (q) {
       await q.scrollIntoViewIfNeeded();
-      await (await q.$$(".qz-c"))[0].click();
+      await q.press("1");
       await p.waitForTimeout(200);
       const fb = await q.$eval(".qz-fb", (e) => e.textContent).catch(() => "");
-      ok(w, "확인 문제: 고르면 해설", /맞았어요|아쉬워요/.test(fb), fb.slice(0, 24));
-      const goBtn = await q.waitForSelector(".qz-fb button");
+      ok(w, "확인 문제: 숫자 키로 고르면 해설", /맞았어요|정답은/.test(fb), fb.slice(0, 24));
+      const before = await p.$eval(".qz-count", (e) => e.textContent);
+      await p.keyboard.press("Enter");
+      await p.waitForTimeout(200);
+      ok(w, "확인 문제: Enter로 다음 문제", (await p.$eval(".qz-count", (e) => e.textContent)) !== before);
+      const goBtn = await p.waitForSelector(".qz-card .qz-meta .qz-pg");
       await checkPage(goBtn, parseInt(await goBtn.textContent(), 10), "확인 문제에서 해당 쪽으로 이동");
-      const tabs = await p.$$(".qz-tabs button");
-      if (tabs.length > 1) {
-        await tabs[1].scrollIntoViewIfNeeded();
-        await tabs[1].click();
-        await p.waitForTimeout(200);
-        ok(w, "확인 문제: 파트 바꾸기", (await tabs[1].getAttribute("aria-selected")) === "true");
-      }
     } else ok(w, "확인 문제", false, "문제가 없어요");
 
     // 6. 테마와 휴대폰 목차
