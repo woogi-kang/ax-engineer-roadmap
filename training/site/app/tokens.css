@@ -5,6 +5,8 @@
   --card: #ffffff;
   --hover: #f0efeb;
   --code: #f4f3f0;
+  --tbl-head: #e9e6dd;
+  --tbl-row: #faf9f6;
   --ink: #1d2330;
   --sub: #4a5262;
   --mute: #666d7c;
@@ -36,6 +38,8 @@
   --card: #1f242c;
   --hover: #262c35;
   --code: #262c35;
+  --tbl-head: #2b313b;
+  --tbl-row: #232830;
   --ink: #eceae4;
   --sub: #b9bec8;
   --mute: #8f96a3;
