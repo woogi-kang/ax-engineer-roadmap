@@ -4,7 +4,16 @@ import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { runAll, run, measure } from "../lib/term-sim.ts";
+// Node 22.18 이전(Cloudflare Pages 기본 22.16)은 .ts를 바로 읽지 못해요. 그때는 타입 지우기를 켜고 이 검사를 다시 실행해요.
+let sim;
+try {
+  sim = await import("../lib/term-sim.ts");
+} catch (e) {
+  if (e?.code !== "ERR_UNKNOWN_FILE_EXTENSION" || process.execArgv.includes("--experimental-strip-types")) throw e;
+  const again = spawnSync(process.execPath, ["--experimental-strip-types", "--disable-warning=ExperimentalWarning", ...process.execArgv, fileURLToPath(import.meta.url)], { stdio: "inherit" });
+  process.exit(again.status ?? 1);
+}
+const { runAll, run, measure } = sim;
 
 const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIR = path.join(SITE, "content/experiments");
