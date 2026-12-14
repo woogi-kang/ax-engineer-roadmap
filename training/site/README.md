@@ -2,7 +2,7 @@
 
 AX 엔지니어 로드맵과 기초 강의를 한곳에 모은 공개 학습 사이트예요. Next.js로 정적 페이지를 만들고 PDF는 Pages Functions에서 R2에 연결해요. [운영 사이트](https://axroadmap.com/)와 [라이선스 안내](../../NOTICE.md)를 확인하세요.
 
-디자인 기준은 핸드북 스타일이에요(색과 크기는 `app/tokens.css`). 그림(로고, 표지, 아이콘)은 크게, 글은 짧게 두고 긴 설명은 "펼쳐 보기" 안에 넣어요.
+상단 메뉴에서 로드맵, 개발 기초, AX 엔지니어링, 실전 심화, 사례·자료, 채용 현황을 열 수 있어요. 화면이 넓으면 강의 본문 옆에 목차가 보여요. 다른 화면에서는 메뉴 버튼으로 목차를 열어요.
 
 ## 실행
 
@@ -58,11 +58,12 @@ npm run qa:click # 찾기, 거르기, 플레이어, 실습 칸, 확인 문제, �
 
 | 주소 | 화면 | 영역 |
 | --- | --- | --- |
-| `/` | 홈 | 공통 |
+| `/` | 교육 과정 세 가지, 실무 프로젝트 세 개, 로드맵과 소식 | 공통 |
 | `/start/`, `/glossary/` | 시작하기, 용어 사전 | 로드맵 |
-| `/roadmap/`, `/roadmap/<주제>/` | 로드맵 5단계, 주제 | 로드맵 |
+| `/roadmap/`, `/roadmap/<주제>/` | 상황별 학습 경로 네 가지, 로드맵 5단계와 주제 | 로드맵 |
 | `/ax/`, `/ax/<주제>/`, `/ax/projects/<프로젝트>/`, `/ax/lab/`, `/tips/harness/` | 도해와 퀴즈가 있는 강의, 실무 프로젝트, 설계 실습, 에이전트 심화 | AX 실무 |
-| `/lectures/`, `/chapters/<폴더>/`, `/tips/`, `/extras/<폴더>/` | 강의 목록, 챕터, 꿀팁 | 강의 |
+| `/lectures/`, `/chapters/<폴더>/`, `/tips/`, `/extras/<폴더>/` | 개발 기초 목록과 강의, 실전 심화와 번외 강의 | 강의 |
+| `/cases/` | 실무 프로젝트, 업무 사례와 양식을 한곳에서 보는 첫 화면 | 사례와 자료 |
 | `/library/`, `/library/cases/<id>/` | 업무 사례 목록과 상세 | 사례와 자료 |
 | `/library/public/`, `/library/failures/`, `/library/templates/`(+`<양식>/`), `/library/jobs/` | 공개 사례, 실패·중단, 템플릿, 채용 현황 | 사례와 자료 |
 | `/updates/`, `/updates/<폴더>/`, `/legal/` | 소식, 이 사이트에 대해 | 공통 |
@@ -72,7 +73,8 @@ npm run qa:click # 찾기, 거르기, 플레이어, 실습 칸, 확인 문제, �
 
 | 폴더 | 내용 |
 | --- | --- |
-| `app/layout.tsx` | 공통 틀: 머리글(찾기, 메뉴, 시작하기, 밝은/어두운 화면 버튼), 왼쪽 목차, 바닥글, 찾기 창 |
+| `app/layout.tsx` | 상단 메뉴, 검색, 테마 전환, 목차, 바닥글 |
+| `app/navigation.css` | 화면 너비에 따른 메뉴와 강의 목차 배치 |
 | `app/tokens.css` | 색 토큰. 밝은 화면과 어두운 화면(`[data-theme="dark"]`) 두 벌 |
 | `app/globals.css` | 여러 화면이 같이 쓰는 모양(타일, 표지 카드, 펼쳐 보기, 거르기 버튼, 찾기 창) |
 | `components/ui.tsx` | `Ic`(lucide 아이콘 이름으로), `Ict`(아이콘 칸), `Logo`, `Cover`, `More`(펼쳐 보기), `Crumb`, `PageHead`, `SecHead`, `Diff` |
@@ -80,7 +82,7 @@ npm run qa:click # 찾기, 거르기, 플레이어, 실습 칸, 확인 문제, �
 | `lib/` | `content.ts`(강의), `roadmap.ts`(로드맵 레포), `links.ts`, `chapter.ts`, `markdown.ts`, `search.ts`, `site.ts`(이름, 메뉴, 아이콘), `logos.ts` |
 | `scripts/` | `copy-assets.mjs`, `copy-engines.mjs`, `check-build.mjs`, `practice-check.mjs`, `shoot-covers.mjs`, `shoot-parts.mjs`, `qa.cjs`, `practice/`(실습 칸 데이터 만들기) |
 | `engines/` | 실습 칸 엔진 코드(파이썬 Pyodide, SQL PGlite, psql 화면 모양). 브라우저 워커와 `scripts/practice-check.mjs`가 같이 써요. `scripts/copy-engines.mjs`가 빌드 전에 `public/engines/`로 복사해요 |
-| `app/library/` | 사례와 자료 영역. 모양은 `library.css`, 데이터는 `lib/library.ts`(case.json, 공개·실패 사례 JSON, 월간 채용 JSON), 거르기는 `components/LibFilter.tsx`(묶음 여러 개와 찾기 칸, 주소 뒤 `?키=값`), 복사 버튼은 `components/CopyText.tsx` |
+| `app/library/` | 업무 사례, 공개 AX 사례, 실패·중단 사례, 실무 템플릿, 채용 현황을 탭으로 연결해요. 모양은 `library.css`, 데이터는 `lib/library.ts`(case.json, 공개·실패 사례 JSON, 월간 채용 JSON), 거르기는 `components/LibFilter.tsx`(묶음 여러 개와 찾기 칸, 주소 뒤 `?키=값`), 복사 버튼은 `components/CopyText.tsx` |
 
 ## 여러 작업이 동시에 고칠 때
 
