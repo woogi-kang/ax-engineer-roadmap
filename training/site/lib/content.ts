@@ -2,6 +2,7 @@
 // 내용은 사이트에서 고치지 않고 레포에서 고쳐요.
 import fs from "node:fs";
 import path from "node:path";
+import { parseFragment, type DefaultTreeAdapterTypes } from "parse5";
 import display from "../content/course-display.json";
 
 export const ROOT = path.resolve(process.cwd(), "..");
@@ -199,18 +200,18 @@ export function pdfUrl(dir: string, slides: string, extra = false) {
 
 export type SlideInfo = { n: number; id: string; title: string; note: string };
 
-const strip = (h: string) =>
-  h
-    .replace(/<br\s*\/?>/gi, " ")
-    .replace(/<[^>]+>/g, "")
-    .replace(/&nbsp;/g, " ")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/&amp;/g, "&")
-    .replace(/\s+/g, " ")
-    .trim();
+function slideText(node: DefaultTreeAdapterTypes.Node): string {
+  if ("value" in node) return node.value;
+  if ("tagName" in node) {
+    if (node.tagName === "br") return " ";
+    if (node.tagName === "script" || node.tagName === "style") return "";
+  }
+  return "childNodes" in node ? node.childNodes.map(slideText).join("") : "";
+}
+
+function strip(fragment: string): string {
+  return slideText(parseFragment(fragment)).replace(/\s+/g, " ").trim();
+}
 
 /** 덱 HTML에서 장마다 제목과 발표자 노트를 꺼내요. */
 export function slidesOf(file: string): SlideInfo[] {

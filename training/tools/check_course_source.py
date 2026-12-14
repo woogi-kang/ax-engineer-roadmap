@@ -102,6 +102,13 @@ def compare(repo, revision, root=ROOT):
             if path.read_bytes() != updated.encode():
                 errors.append(name)
             continue
+        # The capture tool now reads visible text through the browser’s HTML parser.
+        # Verify both the upstream and adapted copies, just as we do for renamed assets.
+        if name == "95-nextjs-setup/tools/shots.js":
+            if (digest != "838505911db634226ab875b9a60b33f095710740" or
+                    blob_id(path) != "ec3792457fdddca173bea7d7fdb688d747151b3d"):
+                errors.append(name)
+            continue
         if name in ("97-next-special-files/tools/pages.py", "97-next-special-files/tools/pages/scenarios.json"):
             expected_bytes = git("show", main + ":" + name).replace('"Loading":', '"loading_uppercase":').encode()
             if path.read_bytes() != expected_bytes:

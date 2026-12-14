@@ -44,7 +44,10 @@ fs.mkdirSync(OUT, { recursive: true });
   if (mode === 'edit') {
     const src = fs.readFileSync(file, 'utf8');
     fs.writeFileSync(file, src.replace(from, to));
-    await page.waitForFunction(t => document.body.innerText.includes(t), to.replace(/<[^>]+>/g, '').trim(), { timeout: 30000 });
+    const expectedText = await page.evaluate(markup =>
+      new DOMParser().parseFromString(markup, 'text/html').body.textContent.trim(), to);
+    if (!expectedText) throw new Error('Expected some visible text after the edit');
+    await page.waitForFunction(t => document.body.innerText.includes(t), expectedText, { timeout: 30000 });
     await page.waitForTimeout(1500);
     await page.screenshot({ path: path.join(OUT, name + '-after.png') });
     r.after = await info();

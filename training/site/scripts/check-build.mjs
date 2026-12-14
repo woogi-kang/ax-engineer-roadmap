@@ -1,6 +1,7 @@
 // 빌드가 끝나면 페이지가 빠짐없이 생겼는지 세요. 하나라도 없으면 실패로 끝나요.
 import fs from "node:fs";
 import path from "node:path";
+import { parse, serialize } from "parse5";
 
 const SITE = path.resolve(import.meta.dirname, "..");
 const OUT = path.join(SITE, "out");
@@ -38,11 +39,22 @@ if (missing.length) {
   process.exit(1);
 }
 // 목록에서 누락되거나 중복된 링크도 검사해요. Next 직렬화 데이터는 제외해요.
+const pages = new Map();
 function content(route) {
-  const html = fs.readFileSync(path.join(OUT, route, "index.html"), "utf8").replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
-  const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/);
+  if (pages.has(route)) return pages.get(route);
+  const doc = parse(fs.readFileSync(path.join(OUT, route, "index.html"), "utf8"));
+  const findMain = node => {
+    if (node.tagName === "main") return node;
+    for (const child of node.childNodes ?? []) {
+      const main = findMain(child);
+      if (main) return main;
+    }
+  };
+  const main = findMain(doc);
   if (!main) throw new Error("본문이 없어요. " + route);
-  return main[1];
+  const body = serialize(main);
+  pages.set(route, body);
+  return body;
 }
 const listing = content("lectures");
 if (!content("").includes("learning-paths") || !listing.includes("catalog-topics")) {
