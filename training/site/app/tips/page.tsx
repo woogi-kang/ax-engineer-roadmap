@@ -6,7 +6,7 @@ import { load } from "@/lib/content";
 import { plainInline } from "@/lib/inline";
 import "./tips.css";
 
-export const metadata = { title: "실전 심화", description: "AI 에이전트를 팀에서 운영하는 법과 개발 기초의 번외 강의를 모았어요." };
+export const metadata = { title: "실전 심화", description: "개발 기초의 번외 강의와, AI 에이전트를 팀에서 운영하는 에이전트 심화 강의를 한곳에 모았어요." };
 
 export default function TipsPage() {
   const { extras } = load();
@@ -30,7 +30,8 @@ export default function TipsPage() {
       </section>
       <section className="sec" id="harness">
         <SecHead title="에이전트 심화" />
-        <ul className="rows">
+        <p className="tips-lede">팀에서 쓰는 AI 에이전트가 무엇을 읽고, 어떤 일을 실행할 수 있을지 정해요.</p>
+        <ul className="rows" aria-label="에이전트 심화 강의">
           {advanced.map((lesson, i) => (
             <li key={lesson.slug}>
               <Link className="row" href={`/tips/harness/${lesson.slug}/`}>
@@ -40,6 +41,17 @@ export default function TipsPage() {
               </Link>
             </li>
           ))}
+        </ul>
+      </section>
+      <section className="sec" id="data">
+        <SecHead title="실습에 쓰는 데이터" />
+        <ul className="rows">
+          <li>
+            <Link className="row" href="/ax/projects/support/">
+              <span className="tx"><b>고객 문의 처리 시스템</b><span>반품 문의 20건과 정답표로 분류 결과를 확인해요.</span></span>
+              <ChevronRight className="go" aria-hidden />
+            </Link>
+          </li>
         </ul>
       </section>
     </>

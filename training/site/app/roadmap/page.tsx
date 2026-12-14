@@ -18,7 +18,7 @@ const paths = [
   { title: "회사 데이터를 외부에 보낼 수 없어요", goal: "직원별로 열람 가능한 규정을 찾고 내부에서 처리할 방법을 결정해요.",
     steps: [["로컬 LLM", "/ax/local/"], ["기업 환경 설계", "/ax/lab/"], ["사내 지식 검색", "/ax/projects/intranet/"]] },
   { title: "팀에서 에이전트를 운영하고 싶어요", goal: "어떤 동작에 승인을 받을지 정하고 문제가 생기면 자동화를 중단해요.",
-    steps: [["워크플로우", "/ax/workflow/"], ["하네스 설정", "/tips/harness/"], ["운영 검증", "/ax/operations/"], ["업무 사례", "/cases/"]] },
+    steps: [["워크플로우", "/ax/workflow/"], ["하네스 설정", "/tips/#harness"], ["운영 검증", "/ax/operations/"], ["업무 사례", "/cases/"]] },
 ];
 
 export default function RoadmapPage() {

@@ -2,7 +2,7 @@
 import { load } from "./content";
 import { roadmap } from "./roadmap";
 import { logosOf, chapterLogo, type LogoKey } from "./logos";
-import { STAGE_IC, AREA_IC, LIB_IC, LIB_HREF, LIB_NAME, stageShort, type LibKey } from "./site";
+import { STAGE_IC, AREA_IC, LIB_IC, LIB_GROUP, LIB_HREF, LIB_NAME, stageShort, type LibKey } from "./site";
 
 export type NavData = {
   roadmap: { no: number; title: string; icon: string; topics: { href: string; t: string; n: string }[] }[];
@@ -29,7 +29,7 @@ export function navData(): NavData {
       return { no: s.no, title: s.title, logo: logosOf(list)[0] ?? chapterLogo(list[0].no, list[0].track), chapters: list.map((c) => ({ href: `/chapters/${c.dir}/`, no: c.no, seq: c.seq, t: c.title })) };
     }),
     tips: extras.length,
-    library: (Object.keys(LIB_IC) as LibKey[]).map((k) => ({ key: k, title: LIB_NAME[k], icon: LIB_IC[k], href: LIB_HREF[k] })),
+    library: LIB_GROUP.map((k) => ({ key: k, title: LIB_NAME[k], icon: LIB_IC[k], href: LIB_HREF[k] })),
   };
 }
 export { AREA_IC };

@@ -28,7 +28,6 @@ export function menuOf(path: string): MenuKey | "" {
   if (section === "chapters" || section === "lectures") return "lectures";
   if (section === "extras" || section === "tips") return "tips";
   if (section === "ax" || section === "roadmap") return section;
-  if (section === "start") return "roadmap";
   return "";
 }
 
@@ -47,6 +46,8 @@ export const LIB_IC = { cases: "briefcase", public: "file-check", failures: "tri
 export type LibKey = keyof typeof LIB_IC;
 export const LIB_HREF: Record<LibKey, string> = { cases: "/library/", public: "/library/public/", failures: "/library/failures/", templates: "/library/templates/", jobs: "/library/jobs/" };
 export const LIB_NAME: Record<LibKey, string> = { cases: "업무 사례", public: "공개 AX 사례", failures: "실패·중단 사례", templates: "실무 템플릿", jobs: "채용 현황" };
+/** 사례·자료 묶음(탭, /cases/ 목록, 목차). 채용 현황은 머리글 메뉴에만 둬요. */
+export const LIB_GROUP = ["cases", "public", "failures", "templates"] as const satisfies readonly LibKey[];
 export const CASE_IC: Record<string, string> = { "고객·매출": "messages-square", "사람·협업": "users", "재무·구매": "receipt", "데이터·운영": "database", "공통 기능·운영": "layers" };
 export const caseIcon = (area: string) => CASE_IC[area] ?? "briefcase";
 

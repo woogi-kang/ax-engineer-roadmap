@@ -17,14 +17,12 @@ export default function SideNav() {
         용어 사전
       </NavLink>
 
-      <NavLink href="/tips/">실전 심화</NavLink>
-
       <h4>AX 실무</h4>
       <NavLink href="/ax/" exact={false}>
         AX 엔지니어링
       </NavLink>
-      <NavLink href="/tips/harness/" exact={false}>
-        에이전트 심화
+      <NavLink href="/tips/" exact={false}>
+        실전 심화
       </NavLink>
 
       <h4>로드맵</h4>
@@ -85,6 +83,7 @@ export default function SideNav() {
       ))}
 
       <h4>그 밖</h4>
+      <NavLink href="/library/jobs/">채용 현황</NavLink>
       <NavLink href="/updates/" exact={false}>
         소식
       </NavLink>

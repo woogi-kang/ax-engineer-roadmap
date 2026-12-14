@@ -25,7 +25,7 @@ export default async function Deep({params}: Props) {
   return (
     <>
       <PageHead
-        crumb={[["실전 심화", "/tips/"], ["에이전트 심화", "/tips/harness/"]]}
+        crumb={[["실전 심화", "/tips/"], ["에이전트 심화", "/tips/#harness"]]}
         eyebrow={axNumber(i)}
         title={lesson.title}
         lede={lesson.summary}

@@ -5,7 +5,6 @@ import { ghBlob } from "@/lib/roadmap";
 import { renderRoadmapMd } from "@/lib/markdown";
 import { library } from "@/lib/library";
 import { PageHead } from "@/components/ui";
-import LibTiles from "@/components/LibTiles";
 import Jobs from "./Jobs";
 import "../library.css";
 
@@ -26,8 +25,7 @@ export default async function JobsPage() {
   }));
   return (
     <>
-      <PageHead crumb={[["사례·자료", "/cases/"], ["채용 현황"]]} title="채용 현황" lede="AX, AI Agent, FDE 공고를 달마다 모았어요. 달을 고르면 그달의 공고와 분포를 볼 수 있어요." />
-      <LibTiles on="jobs" />
+      <PageHead title="채용 현황" lede="AX, AI Agent, FDE 공고를 달마다 모았어요. 달을 고르면 그달의 공고와 분포를 볼 수 있어요." />
       {months.length ? (
         <Jobs months={months} roles={ROLE_KO} tags={TAG_KO}>
           <nav aria-label="채용 관련 자료">

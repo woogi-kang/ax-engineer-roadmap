@@ -10,7 +10,15 @@ import { START } from "@/lib/home";
 import { More, PageHead, SecHead } from "@/components/ui";
 import "./start.css";
 
-export const metadata: Metadata = { title: "시작하기", description: "지금 나와 가까운 길을 골라 처음 할 일과 이어서 볼 주제, 강의를 봐요." };
+export const metadata: Metadata = { title: "시작하기", description: "AX 엔지니어 지망생, 업무에 AI 자동화를 쓰고 싶은 실무자, 개발자, 취업 준비생이 어디서 시작하면 좋을지 안내해요." };
+
+/** 이 사이트를 쓰는 사람. 각 줄은 그 사람이 먼저 볼 곳으로 이어져요. */
+const FOR = [
+  { href: "/roadmap/", title: "AX 엔지니어를 준비하는 분", sub: "이 직무가 하는 일부터 실무 프로젝트까지 다섯 단계로 따라가요." },
+  { href: "/start/#biz", title: "업무에 AI 자동화를 쓰고 싶은 실무자", sub: "기획, 마케팅, 운영, 고객 응대처럼 직군이 달라도 내 업무를 나누고 자동화할 범위부터 정해요." },
+  { href: "/start/#dev", title: "AI 기능을 맡게 된 개발자", sub: "이미 쓰는 코드 위에 AI 결과 평가, 승인 절차, 에이전트 운영을 더해요." },
+  { href: "/library/jobs/", title: "취업을 준비하는 분", sub: "실습 결과물을 포트폴리오로 쌓고, 회사들이 찾는 기술을 채용 현황에서 확인해요." },
+];
 
 type PathCfg = { start: number; route?: number; case?: string; topics: string[]; chapters: string[]; chaptersWhy?: string };
 const ENTRY = "learning-paths/entry-routes.md";
@@ -65,15 +73,31 @@ export default async function StartPage() {
   );
   return (
     <div className="start-guide">
-      <PageHead title="어디서 시작할까요?" lede="지금 내 상황에 맞는 항목을 골라 보세요. 첫 실습과 이어서 볼 강의를 안내해요." />
-      <ul className="rows" aria-label="시작점 선택">
-        {START.map(({ key, href, label, hint }) => (
-          <Row key={key} href={href} title={label} sub={hint} />
-        ))}
-      </ul>
-      <p className="callout st-p1">
-        어느 길이든 첫 실습은 같아요. <Link href="/roadmap/01-safe-assistant/">P1 · 안전한 보조 도구 →</Link>
-      </p>
+      <PageHead
+        title="처음 오셨나요"
+        lede="업무에 AI를 붙여 반복되는 일을 자동화하는 법을 배우는 곳이에요. 직무 이해부터 실무 프로젝트까지 순서대로 정리했어요."
+      />
+      <section className="sec st-for" aria-labelledby="for">
+        <h2 id="for">이런 분을 위해 만들었어요</h2>
+        <ul className="rows">
+          {FOR.map(({ href, title, sub }) => (
+            <Row key={href} href={href} title={title} sub={sub} />
+          ))}
+        </ul>
+      </section>
+
+      <section className="sec" aria-labelledby="where">
+        <h2 id="where">어디서 시작할까요</h2>
+        <p className="st-who">지금 내 상황에 맞는 항목을 고르면 첫 실습과 이어서 볼 강의를 안내해요.</p>
+        <ul className="rows st-pick" aria-label="시작점 선택">
+          {START.map(({ key, href, label, hint }) => (
+            <Row key={key} href={href} title={label} sub={hint} />
+          ))}
+        </ul>
+        <p className="callout st-p1">
+          어느 길이든 첫 실습은 같아요. <Link href="/roadmap/01-safe-assistant/">P1 · 안전한 보조 도구 →</Link>
+        </p>
+      </section>
 
       {paths.map(({ key, c, st, s, row, det, detHtml, cs }) => (
         <section key={key} id={key} className="sec st-path">

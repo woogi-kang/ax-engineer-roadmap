@@ -1,5 +1,8 @@
 /* 시작하기(/start/). 폭은 .main이 정하고, 긴 글만 --w-text로 줄여요. */
 .st-p1 { margin-top: var(--sp-6); }
+.st-for { margin-top: 0; }
+.st-for .rows { margin-top: var(--sp-4); }
+.st-pick { margin-top: var(--sp-4); }
 .st-p1 a { color: var(--ac); font-weight: var(--fw-semibold); }
 .st-p1 a:hover { text-decoration: underline; }
 .st-path { scroll-margin-top: var(--sp-2); }
