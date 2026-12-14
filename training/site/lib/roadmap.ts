@@ -91,7 +91,6 @@ export type RoadmapCase = {
 export type PublicCase = { id: string; org: string; w: string; ind: string; region: string; stage: string; verify: string };
 export type FailureCase = { id: string; org: string; domain: string; change: string; outcome: string; causes: string[]; check: string };
 export type Template = { slug: string; t: string; path: string; when: string };
-export type HiringRow = { type: string; n: number; open: number };
 
 let cache: ReturnType<typeof build> | null = null;
 export function roadmap() {
@@ -178,19 +177,7 @@ function build() {
     when: whenRows.find(([, items]) => items.includes(`[${m[1]}]`))?.[0] ?? "",
   }));
 
-  /* 월간 채용 현황 */
-  const hb = between(readme, "<!-- hiring-monthly:start -->", "<!-- hiring-monthly:end -->");
-  const hiring = {
-    lede: strip(hb.trim().split("\n\n")[0]),
-    rows: table(hb).map(([type, n, open]) => ({ type, n: +n, open: +open })) as HiringRow[],
-    note: "재게시와 프로젝트 공고가 섞여 있어 고유 채용 수는 아니에요.",
-    months: fs.existsSync(path.join(RM, "research/hiring-monthly"))
-      ? fs.readdirSync(path.join(RM, "research/hiring-monthly")).filter((f) => /^\d{4}-\d{2}\.json$/.test(f)).sort().map((f) => f.replace(".json", ""))
-      : [],
-  };
-  const hiringTotal = hiring.rows.reduce((a, r) => a + r.n, 0);
-
-  return { version, commit, date, defn, role, start, faq, stages, topics, cases, publicCases, failures, templates, hiring, hiringTotal };
+  return { version, commit, date, defn, role, start, faq, stages, topics, cases, publicCases, failures, templates };
 }
 
 export function topicBySlug(slug: string) {

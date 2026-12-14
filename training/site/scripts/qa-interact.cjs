@@ -73,7 +73,7 @@ const ok = (w, name, pass, info = "") => {
       ["/library/jobs/", "#job-list li[data-id]"],
     ]) {
       await p.goto(BASE + u, { waitUntil: "networkidle" });
-      const groups = await p.$$('main .fchips, main .catalog-topics, main [aria-label="수집 월"]');
+      const groups = await p.$$('main .fchips, main .catalog-topics, main [aria-label="수집 월과 범위"]');
       const count = () => p.locator(rows + ":visible").count();
       let n = 0;
       const bad = [];

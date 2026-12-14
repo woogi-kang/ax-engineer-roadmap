@@ -54,19 +54,24 @@
 .list a, .list strong { text-decoration: none; color: var(--ink); font-weight: var(--fw-semibold); font-size: var(--fs-body); line-height: var(--lh-snug); overflow-wrap: anywhere; }
 .list a:hover { color: var(--ac); }
 .list strong small { color: var(--mute); font-size: var(--fs-sm); font-weight: var(--fw-regular); margin-left: var(--sp-1); }
-.list p { margin: var(--sp-1) 0 0; flex-wrap: wrap; gap: 2px var(--sp-3); }
+.list p { overflow-wrap: anywhere; margin: var(--sp-1) 0 0; flex-wrap: wrap; gap: 2px var(--sp-3); }
 .list p b { font-weight: var(--fw-semibold); color: var(--ink); }
 .date { text-align: right; font-size: var(--fs-sm); }
-.date small { display: block; margin-top: var(--sp-1); font-size: var(--fs-xs); font-variant-numeric: tabular-nums; color: var(--mute); }
+.id, .date time, .date small { display: block; margin-top: var(--sp-1); font-size: var(--fs-xs); font-variant-numeric: tabular-nums; color: var(--mute); }
+.evidence { margin-top: var(--sp-1); color: var(--sub); font-size: var(--fs-ui); line-height: var(--lh-snug); overflow-wrap: anywhere; }
+.evidence summary { width: fit-content; cursor: pointer; color: var(--ac); padding-block: var(--sp-1); }
+.evidence p { display: block; word-break: normal; }
+.evidence a { font-size: inherit; font-weight: var(--fw-medium); margin-right: var(--sp-2); text-decoration: underline; }
 .empty { text-align: center; padding: var(--sp-5) 0; }
 @media (max-width: 730px) {
   .charts { grid-template-columns: 1fr; gap: var(--sp-5); }
   .charts dl { gap: 5px; }
   .charts h2 { margin-bottom: 6px; }
-  .list li { grid-template-columns: 1fr auto; gap: var(--sp-1) var(--sp-2); }
-  .list li > div:first-of-type { grid-column: 1 / -1; }
+  .list li { grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-1) var(--sp-2); }
+  .list li > div:first-of-type { grid-column: 1 / -1; min-width: 0; }
   .date { grid-area: 1 / 2; }
   .date small { display: none; }
+  .date time { display: inline; margin-left: var(--sp-2); }
   .controls { grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--sp-2); }
   .controls label { grid-column: 1 / -1; font-size: var(--fs-body); }
   .controls select { padding: 0 var(--sp-2); }

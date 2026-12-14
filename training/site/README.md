@@ -83,7 +83,9 @@ npm run qa:click # 찾기, 거르기, 플레이어, 실습 칸, 확인 문제, �
 | `lib/` | `content.ts`(강의), `roadmap.ts`(로드맵 레포), `links.ts`, `chapter.ts`, `markdown.ts`, `search.ts`, `site.ts`(이름, 메뉴, 아이콘), `logos.ts` |
 | `scripts/` | `copy-assets.mjs`, `copy-engines.mjs`, `check-build.mjs`, `practice-check.mjs`, `shoot-covers.mjs`, `shoot-parts.mjs`, `qa.cjs`, `practice/`(실습 칸 데이터 만들기) |
 | `engines/` | 실습 칸 엔진 코드(파이썬 Pyodide, SQL PGlite, psql 화면 모양). 브라우저 워커와 `scripts/practice-check.mjs`가 같이 써요. `scripts/copy-engines.mjs`가 빌드 전에 `public/engines/`로 복사해요 |
-| `app/library/` | 업무 사례, 공개 AX 사례, 실패·중단 사례, 실무 템플릿, 채용 현황을 탭으로 연결해요. 모양은 `library.css`, 데이터는 `lib/library.ts`(case.json, 공개·실패 사례 JSON, 월간 채용 JSON), 거르기는 `components/LibFilter.tsx`(묶음 여러 개와 찾기 칸, 주소 뒤 `?키=값`), 복사 버튼은 `components/CopyText.tsx` |
+| `app/library/` | 업무 사례, 공개 AX 사례, 실패·중단 사례, 실무 템플릿을 탭으로 연결해요. 채용 현황은 머리글 메뉴에서 열어요. 모양은 `library.css`, 데이터는 `lib/library.ts`(case.json, 공개·실패 사례 JSON, 월간 채용 JSON, 직무 해설과 추가 공고), 거르기는 `components/LibFilter.tsx`(묶음 여러 개와 찾기 칸, 주소 뒤 `?키=값`), 복사 버튼은 `components/CopyText.tsx` |
+
+채용 현황의 전체 목록은 월별 자료와 [직무 해설](../../research/hiring-signals.json), [추가 수집분](../../research/hiring-additions.json)을 합쳐요. 같은 잡코리아 번호로 연결한 해설은 월간 공고에 한 번만 표시해요. 새 자료를 넣을 때는 기존 번호와 출처를 대조하고 보류·미채택 기록을 따로 남겨요. 저장소 루트에서 `npm run test:hiring`으로 중복과 분류를 검사할 수 있어요.
 
 ## 여러 작업이 동시에 고칠 때
 

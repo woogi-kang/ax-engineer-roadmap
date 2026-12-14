@@ -130,6 +130,8 @@ Learn the responsibilities of an AX Engineer and how role scope differs between 
 Reposts and project postings are mixed in, so these are not unique vacancies. The list is updated monthly. For per-posting responsibilities and requirements, see [AX roles explained through job postings](research/hiring-signals.md). [Full November 2026 list](research/hiring-monthly/2026-11.md) · [Collection criteria](research/hiring-monthly/README.md) · Archive: [October 2026](research/hiring-monthly/2026-10.md)
 <!-- hiring-monthly:end -->
 
+The [supplemental hiring records](../research/hiring-additions.json) cover 85 postings checked from 2026-11-27 through 2026-12-14. Some are overseas or lack an application start date, so the monthly counts stay separate.
+
 ### Step 2. Learn the technical foundations
 
 Rather than memorizing product names, build the judgment to decide **when to choose an approach and what to test**. If a simpler approach meets the success criteria, keep it.

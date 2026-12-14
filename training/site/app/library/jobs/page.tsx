@@ -11,7 +11,7 @@ import "../library.css";
 export const metadata: Metadata = { title: "채용 현황" };
 
 export default async function JobsPage() {
-  const { hiring, hiringMd, ROLE_KO, TAG_KO } = library();
+  const { hiring, hiringTotal, supplement, hiringMd, ROLE_KO, TAG_KO } = library();
   const src = "research/hiring-monthly/README.md";
   const topics = [
     ["한계", hiringMd.limits],
@@ -25,11 +25,12 @@ export default async function JobsPage() {
   }));
   return (
     <>
-      <PageHead title="채용 현황" lede="AX, AI Agent, FDE 공고를 달마다 모았어요. 달을 고르면 그달의 공고와 분포를 볼 수 있어요." />
-      {months.length ? (
-        <Jobs months={months} roles={ROLE_KO} tags={TAG_KO}>
+      <PageHead title="채용 현황" lede="국내외 공고를 확인일순으로 모았어요. 추가 수집분과 국내 월별 공고를 따로 볼 수 있어요." />
+      {hiringTotal > 0 ? (
+        <Jobs months={months} supplement={supplement} additionsSource={ghBlob("research/hiring-additions.json")}
+          roles={ROLE_KO} tags={TAG_KO}>
           <nav aria-label="채용 관련 자료">
-            <a href={ghBlob(src)}>수집 기준</a>
+            <a href={ghBlob(src)}>월간 수집 기준</a>
             <a href={ghBlob("research/hiring-signals.md")}>공고로 보는 AX 직무 해설</a>
             <Link href="/roadmap/#stage-1">로드맵 1단계</Link>
             <a href={ghBlob("LICENSE")}>자료 이용 조건</a>
@@ -37,7 +38,7 @@ export default async function JobsPage() {
           <div className="doc">
             {await Promise.all(topics.map(async ([title, md]) => (
               <details key={title}>
-                <summary>{title}<ChevronDown aria-hidden="true" /></summary>
+                <summary>월간 조사 · {title}<ChevronDown aria-hidden="true" /></summary>
                 <div className="in prose" dangerouslySetInnerHTML={{ __html: await renderRoadmapMd(src, md) }} />
               </details>
             )))}
