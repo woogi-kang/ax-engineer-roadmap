@@ -65,7 +65,7 @@ export default async function PublicCasePage({ params }: Params) {
 
   return (
     <>
-      <Crumb items={[["사례와 자료", "/library/"], ["공개 AX 사례", "/library/public/"], [p.org]]} />
+      <Crumb items={[["사례와 자료", "/cases/"], ["공개 AX 사례", "/library/public/"], [p.org]]} />
       <header className="lb-hero">
         <OrgMark id={p.id} org={p.org} size="lg" />
         <div>

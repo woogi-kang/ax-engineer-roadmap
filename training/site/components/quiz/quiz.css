@@ -2,7 +2,7 @@
 .quiz-lede { margin: -6px 0 16px; color: var(--sub); font-size: 15px; }
 .qz-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
 .qz-tabs button { flex: none; display: flex; gap: 8px; align-items: center; height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid var(--line2); background: var(--card); color: var(--ink); font-size: 14.5px; font-weight: 600; cursor: pointer; white-space: nowrap; }
-.qz-tabs button small { font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: var(--mute); }
+.qz-tabs button small { font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-size: 12px; font-weight: 500; color: var(--mute); }
 .qz-tabs button[aria-selected="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .qz-tabs button[aria-selected="true"] small { color: inherit; opacity: 0.75; }
 .qz-part { border: 1px solid var(--line); border-radius: 14px; background: var(--card); padding: 20px 22px; }
@@ -29,7 +29,7 @@
 .qz-c.no { border-color: var(--err); background: var(--err-s); }
 .qz-c.no .qz-k { background: var(--err); border-color: var(--err); color: var(--bg); }
 .qz-c.dim { opacity: 0.6; }
-.qz-fb { margin: 12px 0 0 38px; padding: 14px 16px; border-radius: 10px; border-left: 4px solid; background: var(--side); }
+.qz-fb { margin: 12px 0 0 38px; padding: 14px 16px; border-radius: 10px; border: 1px solid; background: var(--side); }
 .qz-fb.ok { border-color: var(--ok); }
 .qz-fb.no { border-color: var(--err); }
 .qz-fb > b { font-size: 15px; }

@@ -4,9 +4,10 @@ import { ChevronDown } from "lucide-react";
 import { ghBlob } from "@/lib/roadmap";
 import { renderRoadmapMd } from "@/lib/markdown";
 import { library } from "@/lib/library";
-import { Crumb, Ict, PageHead } from "@/components/ui";
+import { Crumb } from "@/components/ui";
 import LibTiles from "@/components/LibTiles";
 import Jobs from "./Jobs";
+import styles from "./jobs.module.css";
 import "../library.css";
 
 export const metadata: Metadata = { title: "채용 현황" };
@@ -25,12 +26,10 @@ export default async function JobsPage() {
     source: ghBlob(`research/hiring-monthly/${m.month}.md`),
   }));
   return (
-    <>
-      <Crumb items={[["사례와 자료", "/library/"], ["채용 현황"]]} />
-      <PageHead icon={<Ict n="chart-column" size="lg" />} title="채용 현황" />
-      <LibTiles on="jobs" />
+    <div className={styles.page}>
+      <Crumb items={[["사례와 자료", "/cases/"], ["채용 현황"]]} />
       {months.length ? (
-        <Jobs months={months} roles={ROLE_KO} tags={TAG_KO}>
+        <Jobs months={months} roles={ROLE_KO} tags={TAG_KO} tabs={<LibTiles on="jobs" />}>
           <nav aria-label="채용 관련 자료">
             <a href={ghBlob(src)}>수집 기준</a>
             <a href={ghBlob("research/hiring-signals.md")}>공고로 보는 AX 직무 해설</a>
@@ -46,7 +45,13 @@ export default async function JobsPage() {
             )))}
           </div>
         </Jobs>
-      ) : <p className="soonbox">아직 모은 달이 없어요.</p>}
-    </>
+      ) : (
+        <>
+          <h1>채용 현황</h1>
+          <LibTiles on="jobs" />
+          <p className="soonbox">아직 모은 달이 없어요.</p>
+        </>
+      )}
+    </div>
   );
 }

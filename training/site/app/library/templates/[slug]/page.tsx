@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ChevronLeft, ChevronRight, Download, ExternalLink } from "lucide-react";
 import { roadmap, readRm, ghBlob, sections, strip } from "@/lib/roadmap";
 import { renderRoadmapMd } from "@/lib/markdown";
-import { Crumb, Ict, PageHead, SecHead } from "@/components/ui";
+import { Crumb, PageHead, SecHead } from "@/components/ui";
 import CopyText from "@/components/CopyText";
 import "../../library.css";
 
@@ -44,8 +44,8 @@ export default async function TemplatePage({ params }: Params) {
   const same = all.filter((x) => x.when === t.when && x.slug !== t.slug);
   return (
     <>
-      <Crumb items={[["사례와 자료", "/library/"], ["실무 템플릿", "/library/templates/"], [t.t]]} />
-      <PageHead icon={<Ict n="file-text" size="lg" />} title={t.t} />
+      <Crumb items={[["사례와 자료", "/cases/"], ["실무 템플릿", "/library/templates/"], [t.t]]} />
+      <PageHead title={t.t} />
       <div className="lb-whenbox">
         <small>언제 쓰나요</small>
         <b>{t.when}</b>

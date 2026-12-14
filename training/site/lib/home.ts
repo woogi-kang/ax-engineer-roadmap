@@ -16,10 +16,10 @@ export function stageCount(no: number) {
 
 /** 홈의 시작 타일. 시작하기 화면(/start/)의 같은 키 자리로 가요 */
 export const START = [
-  { key: "new", icon: "square-terminal", label: "개발이 처음이에요", href: "/start/#new" },
-  { key: "dev", icon: "code-xml", label: "개발 경험이 있어요", href: "/start/#dev" },
-  { key: "biz", icon: "briefcase", label: "업무는 잘 알아요", href: "/start/#biz" },
-  { key: "words", icon: "book-a", label: "용어부터 낯설어요", href: "/glossary/" },
-  { key: "run", icon: "play", label: "코드부터 돌려 볼래요", href: "/start/#run" },
-  { key: "class", icon: "presentation", label: "수업을 듣고 있어요", href: "/lectures/" },
+  { key: "new", icon: "square-terminal", label: "개발이 처음이에요", href: "/start/#new", hint: "터미널과 파이썬 기초" },
+  { key: "dev", icon: "code-xml", label: "개발 경험이 있어요", href: "/start/#dev", hint: "AI 평가와 승인 절차" },
+  { key: "biz", icon: "briefcase", label: "업무는 잘 알아요", href: "/start/#biz", hint: "업무 분석과 자동화 범위 정하기" },
+  { key: "words", icon: "book-a", label: "용어부터 낯설어요", href: "/glossary/", hint: "용어 사전에서 뜻 찾기" },
+  { key: "run", icon: "play", label: "코드부터 돌려 볼래요", href: "/start/#run", hint: "업무 사례로 실습하기" },
+  { key: "class", icon: "presentation", label: "수업을 듣고 있어요", href: "/lectures/", hint: "수업 순서대로 강의 찾기" },
 ] as const;

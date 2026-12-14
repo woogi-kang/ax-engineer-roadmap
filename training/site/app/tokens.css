@@ -1,18 +1,18 @@
 /* 디자인 토큰: 핸드북 스타일의 값이에요. 처음에는 밝은 화면이고, 오른쪽 위 버튼으로 어둡게 바꿔요. */
 :root {
-  --bg: #ffffff;
-  --side: #fafaf9;
+  --bg: #f6f5f1;
+  --side: #ffffff;
   --card: #ffffff;
   --hover: #f0efeb;
   --code: #f4f3f0;
   --ink: #1d2330;
-  --sub: #5f6675;
-  --mute: #8a909c;
-  --line: #eae9e6;
-  --line2: #d9d7d2;
+  --sub: #4a5262;
+  --mute: #666d7c;
+  --line: #e1ded6;
+  --line2: #c9c5ba;
   --ac: #2459c9;
   --ac-ink: #ffffff;
-  --ac-s: #eef3fd;
+  --ac-s: #e5ecfa;
   --ac-line: #c9d7f5;
   --ok: #1f7a4d;
   --ok-s: #e8f4ee;
@@ -26,7 +26,8 @@
   --shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
   --font-sans: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", "JetBrains Mono", "D2Coding Hangul", ui-monospace, Menlo, Consolas, monospace;
-  --top-h: 60px;
+  --accent: var(--ac);
+  --top-h: 56px;
   --side-w: 260px;
   color-scheme: light;
 }

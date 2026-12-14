@@ -1,4 +1,28 @@
-/* 로드맵 전체 화면에만 쓰는 모양 */
+.pathways-roadmap { max-width: 810px; margin-inline: auto; }
+.pathways-roadmap h1 { font-size: clamp(27px, 3vw, 36px); letter-spacing: -.035em; }
+.pathways-roadmap .lede { margin-top: 10px; }
+.rm-jump, .pathways-roadmap .study-path ol { display: flex; flex-wrap: wrap; align-items: center; margin: 10px 0 0; padding: 0; list-style: none; column-gap: 10px; }
+.rm-jump { column-gap: 24px; margin-bottom: 20px; }
+.rm-jump a, .pathways-roadmap .study-path li { display: flex; align-items: center; gap: 10px; color: var(--mute); }
+.rm-jump a, .pathways-roadmap .study-path a { padding-block: 10px; color: var(--ac); font-size: 15px; font-weight: 600; }
+.rm-jump a:hover, .pathways-roadmap .study-path a:hover { text-decoration: underline; }
+.pathways-roadmap .study-path { border-top: 1px solid var(--line); padding: 26px 0 22px; }
+.pathways-roadmap .study-path h2, .pathways-roadmap .stage h3 { margin: 0 0 6px; font-size: 21px; line-height: 1.45; font-weight: 700; letter-spacing: -.026em; }
+.pathways-roadmap .study-path p { color: var(--sub); line-height: 1.56; font-size: 15px; }
+.pathways-roadmap #stages { margin-top: 32px; font-size: clamp(23px, 3vw, 29px); }
+.pathways-roadmap .stage { margin-top: 32px; padding: 0; border: none; scroll-margin-top: 8px; }
+.pathways-roadmap .eyebrow { color: var(--sub); font-family: var(--font-sans); font-size: 14px; }
+.rm-topics { margin-top: 10px; border-block: 1px solid var(--line2); }
+.rm-topics .tp { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 20px; border: 0; background: transparent; border-radius: 0; padding: 16px 0; }
+.rm-topics .tp + .tp { border-top: 1px solid var(--line); }
+.rm-topics .tp:hover b { color: var(--ac); }
+.rm-topics .tp b { font-size: 16px; font-weight: 650; }
+.rm-topics .tp .hd { align-items: baseline; }
+.rm-num { flex: none; min-width: 2em; font-size: 14px; font-variant-numeric: tabular-nums; color: var(--ac); }
 .rm-cf { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 13px; }
-.rm-q { font-size: 13.5px; color: var(--sub); line-height: 1.45; }
-.stage .eyebrow { font-family: var(--font-sans); font-size: 14px; }
+.rm-q { grid-area: 2 / 1 / 3 / -1; padding-left: 38px; font-size: 14px; color: var(--sub); line-height: 1.45; }
+@media (max-width: 640px) {
+  .pathways-roadmap .study-path h2, .pathways-roadmap .stage h3 { font-size: 19px; }
+  .rm-topics .tp { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
+  .rm-topics .tp .lgs, .rm-topics .tp .soon { padding-left: 38px; }
+}

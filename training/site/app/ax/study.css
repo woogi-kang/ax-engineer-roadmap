@@ -1,4 +1,5 @@
 .ax-study {
+  margin-inline: auto;
   max-width: 810px;
   --surface: var(--card);
   --sunken: var(--code);

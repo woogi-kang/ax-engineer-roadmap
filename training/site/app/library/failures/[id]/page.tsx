@@ -40,7 +40,7 @@ export default async function FailurePage({ params }: Params) {
 
   return (
     <>
-      <Crumb items={[["사례와 자료", "/library/"], ["실패·중단 사례", "/library/failures/"], [f.org]]} />
+      <Crumb items={[["사례와 자료", "/cases/"], ["실패·중단 사례", "/library/failures/"], [f.org]]} />
       <header className="lb-hero">
         <OrgMark id={f.id} org={f.org} size="lg" />
         <div>

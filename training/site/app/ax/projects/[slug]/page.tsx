@@ -63,7 +63,7 @@ export default async function Project({params}: Props) {
         {project.basics.map(dir => <Link href={`/chapters/${dir}/`} key={dir}>{getChapter(dir).title}</Link>)}
       </nav>
       <Sequence prev={i > 0 ? to(i-1) : {href: "/ax/",title: "프로젝트 목록"}}
-        next={i < projects.length - 1 ? to(i+1) : {href: "/library/",title: "다른 업무에 적용하기"}} />
+        next={i < projects.length - 1 ? to(i+1) : {href: "/cases/",title: "다른 업무에 적용하기"}} />
     </div>
   );
 }

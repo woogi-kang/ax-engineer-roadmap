@@ -5,7 +5,7 @@ import { createRequire } from "node:module";
 
 const { lessons, projects, advanced } = createRequire(import.meta.url)("../lib/ax.ts");
 const out = path.resolve(import.meta.dirname, "../out");
-const pages = new Set(["/tips/harness/", "/ax/", "/ax/lab/"]);
+const pages = new Set(["/cases/", "/roadmap/", "/tips/", "/tips/harness/", "/ax/", "/ax/lab/"]);
 const errors = new Set();
 const origin = "https://site.invalid";
 let links = 0;

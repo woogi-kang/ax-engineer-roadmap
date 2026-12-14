@@ -64,7 +64,7 @@ function Listing({ job, roles, tags }: { job: Posting } & Labels) {
   );
 }
 
-export default function Jobs({ months, roles, tags, children }: { months: Month[]; children: React.ReactNode } & Labels) {
+export default function Jobs({ months, roles, tags, tabs, children }: { months: Month[]; tabs: React.ReactNode; children: React.ReactNode } & Labels) {
   const [month, setMonth] = useState(months[0]);
   const [role, setRole] = useState<Role | "">("");
   const [status, setStatus] = useState("");
@@ -93,14 +93,18 @@ export default function Jobs({ months, roles, tags, children }: { months: Month[
 
   return (
     <>
-      <div className={styles.months} role="group" aria-label="수집 월">
-        {months.map((m) => (
-          <button type="button" key={m.month} value={m.month} aria-pressed={m.month === month.month}
-            onClick={() => { setMonth(m); clearFilters(); }}>
-            {m.month.slice(0, 4)}년 {Number(m.month.slice(5))}월 <b>{m.postings.length}건</b>
-          </button>
-        ))}
+      <div className={styles.head}>
+        <h1>채용 현황</h1>
+        <div className={styles.months} role="group" aria-label="수집 월">
+          {months.map((m) => (
+            <button type="button" key={m.month} value={m.month} aria-pressed={m.month === month.month}
+              onClick={() => { setMonth(m); clearFilters(); }}>
+              {m.month.slice(0, 4)}년 {Number(m.month.slice(5))}월 <b>{m.postings.length}건</b>
+            </button>
+          ))}
+        </div>
       </div>
+      {tabs}
       <p className={styles.source}>
         접수 시작일 {month.from} ~ {month.to}
         <span>수집 당시 {statusCounts.filter((s) => s.count).map((s) => `${s.name} ${s.count}건`).join(", ")}</span>

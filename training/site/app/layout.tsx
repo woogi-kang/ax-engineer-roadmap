@@ -5,6 +5,7 @@ import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "@fontsource-variable/jetbrains-mono";
 import "./tokens.css";
 import "./globals.css";
+import "./navigation.css";
 import SideNav from "@/components/SideNav";
 import TopMenu from "@/components/TopMenu";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -44,22 +45,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <header className="top">
           <Link className="brand" href="/" aria-label={`${NAME} 홈`}>
             <span className="mk" aria-hidden="true" />
-            <b>{NAME}</b>
+            <b>풀스택 AI/AX <span>엔지니어</span></b>
           </Link>
-          <SideToggle />
-          <button className="sf" type="button" data-search aria-label="찾기">
-            <Search className="i" aria-hidden="true" />
-            <span>주제, 챕터, 명령어, 사례 찾기</span>
-            <kbd>/</kbd>
-          </button>
-          <nav className="tn" aria-label="메뉴">
+          <nav className="tn" aria-label="학습 메뉴">
             <TopMenu />
-            <Link className="st" href="/start/">
-              시작하기
-            </Link>
-            <ThemeToggle />
-            <NavToggle />
           </nav>
+          <div className="top-tools">
+            <button className="icon-btn sf" type="button" data-search aria-label="찾기" title="찾기 (/)">
+              <Search aria-hidden="true" />
+            </button>
+            <ThemeToggle />
+            <SideToggle />
+            <NavToggle />
+          </div>
         </header>
         <div className="shell">
           <SideNav />

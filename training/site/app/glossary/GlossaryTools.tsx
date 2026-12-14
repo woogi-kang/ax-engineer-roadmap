@@ -1,10 +1,11 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Search, X } from "lucide-react";
 
 /** 용어 거르기(가나다, 영문)와 용어 안 찾기. #glo 안의 [data-g] 칸을 숨기고 보여요. */
 export default function GlossaryTools({ counts }: { counts: { all: number; ko: number; en: number } }) {
   const [f, setF] = useState<"all" | "ko" | "en">("all");
+  const input = useRef<HTMLInputElement>(null);
   const [q, setQ] = useState("");
   const [shown, setShown] = useState(counts.all);
   useEffect(() => {
@@ -38,19 +39,18 @@ export default function GlossaryTools({ counts }: { counts: { all: number; ko: n
   ] as const;
   return (
     <div className="gl-tools">
-      <label className="gl-find">
+      <div className="gl-find">
         <Search aria-hidden="true" />
-        <span className="sr-only">용어 안에서 찾기</span>
-        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="용어, 뜻, 질문에서 찾기" enterKeyHint="search" />
+        <input ref={input} type="search" aria-label="용어 안에서 찾기" aria-controls="glo" value={q} onChange={(e) => setQ(e.target.value)} placeholder="용어, 뜻, 질문에서 찾기" enterKeyHint="search" />
         {q && (
-          <button type="button" className="icon-btn" onClick={() => setQ("")} aria-label="지우기">
-            <X />
+          <button type="button" className="icon-btn" onClick={() => { setQ(""); input.current?.focus(); }} aria-label="지우기">
+            <X aria-hidden="true" />
           </button>
         )}
-      </label>
+      </div>
       <div className="fchips" role="group" aria-label="용어 거르기">
         {opts.map(([v, l, c]) => (
-          <button key={v} type="button" aria-pressed={f === v} onClick={() => setF(v)}>
+          <button key={v} type="button" aria-controls="glo" aria-pressed={f === v} onClick={() => setF(v)}>
             {l}
             <span className="muted"> {c}</span>
           </button>
