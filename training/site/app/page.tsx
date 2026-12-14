@@ -13,8 +13,13 @@ export default function Home() {
   const counts = libCounts();
   return (
     <>
-      <h1>AX Engineer Roadmap</h1>
-      <p className="lede">개발 기초를 익히고 <Link href="/ax/" style={{ color: "var(--ac)" }}>AX 엔지니어링 실습</Link>에서 보고서 자동화, 고객 응대, 사내 검색을 직접 설계해 보세요.</p>
+      <h1>AI/AX 엔지니어를 꿈꾸는 당신을 위한 무료 로드맵</h1>
+      <p className="lede">어디서부터 공부할지 막막하다면 <Link href="/start/" style={{ color: "var(--ac)" }}>내 경험에 맞는 시작점</Link>을 찾아보세요.</p>
+      <nav className="tiles t3 learning-paths" aria-label="교육 과정">
+        <Link className="tile" href="/lectures/"><Ict n="presentation" /><b>개발 기초</b><small>파이썬과 SQL부터 React와 Next.js까지</small></Link>
+        <Link className="tile" href="/ax/"><Ict n="workflow" /><b>AX 엔지니어링</b><small>보고서 자동화, 고객 응대, 사내 검색 실습</small></Link>
+        <Link className="tile" href="/tips/harness/"><Ict n="bot" /><b>에이전트 실전 심화</b><small>스킬과 훅 설정, 팀의 승인 절차 설계</small></Link>
+      </nav>
       <button className="search" type="button" data-search>
         <Search aria-hidden="true" />
         <span>트랜잭션, MCP, 법인카드 정산처럼 찾아요</span>
@@ -64,7 +69,7 @@ export default function Home() {
 
       <section className="sec">
         <SecHead
-          title="기초 강의"
+          title="개발 기초"
           right={
             <Link href="/lectures/">
               {chapters.length}챕터 모두 <ArrowRight aria-hidden="true" />

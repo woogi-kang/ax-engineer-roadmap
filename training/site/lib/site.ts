@@ -6,7 +6,7 @@ export const COPYRIGHT = "메모리즈(강태욱)";
 /** 머리글 메뉴: [키, 이름, 주소] */
 export const MENU = [
   ["roadmap", "로드맵", "/roadmap/"],
-  ["lectures", "강의", "/lectures/"],
+  ["lectures", "개발 기초", "/lectures/"],
   ["library", "사례와 자료", "/library/"],
   ["news", "소식", "/updates/"],
 ] as const;

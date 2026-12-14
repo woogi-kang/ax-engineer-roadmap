@@ -36,48 +36,67 @@ const ok = (w, name, pass, info = "") => {
     await p.waitForTimeout(200);
     ok(w, "찾기: Esc로 닫기", !(await p.$(".dlg")));
 
-    // 2. 거르기: 거르기 버튼을 모두 눌러 보고, 보이는 칸이 0이 되지 않는지 봐요
-    for (const u of ["/lectures/", "/library/", "/library/public/", "/library/failures/", "/updates/", "/glossary/", "/library/templates/", "/library/jobs/"]) {
+    // 2. 거르기. 목차에 숨겨 둔 링크는 세지 않아요.
+    for (const [u, rows] of [
+      ["/lectures/", "#lec-list .ch-row"], ["/library/", "#case-list [data-item]"],
+      ["/library/public/", "#pub-list [data-item]"], ["/library/failures/", "#fail-list [data-item]"],
+      ["/updates/", "#news-list [data-f]"], ["/glossary/", "#glo [data-g]"],
+      ["/library/jobs/", "#job-list li[data-id]"],
+    ]) {
       await p.goto(BASE + u, { waitUntil: "networkidle" });
-      const groups = await p.$$("main .fchips");
+      const groups = await p.$$('main .fchips, main .catalog-topics, main [aria-label="수집 월"]');
+      const count = () => p.locator(rows + ":visible").count();
       let n = 0;
-      const zero = [];
+      const bad = [];
       for (const g of groups) {
         const btns = await g.$$("button");
         for (const bt of btns) {
           const label = (await bt.textContent()).trim();
-          if (!(await bt.isVisible())) {
-            await bt.scrollIntoViewIfNeeded().catch(() => {});
-          }
           await bt.click();
-          await p.waitForTimeout(150);
-          const vis = await p.$$eval("main [data-f]", (els) => els.filter((e) => e.offsetParent !== null).length);
-          const any = await p.$$eval("main [data-f]", (els) => els.length);
+          const vis = await count();
+          const expected = label.match(/(\d+)건$/);
+          if (await bt.getAttribute("aria-pressed") !== "true" || !vis || (expected && vis !== Number(expected[1]))) bad.push(label);
           n++;
-          if (any && !vis) zero.push(label);
         }
         if (btns.length) await btns[0].click();
       }
-      ok(w, `거르기 ${u}`, zero.length === 0, `묶음 ${groups.length}개, 버튼 ${n}개${zero.length ? ", 0칸: " + zero.join(",") : ""}`);
+      for (const select of await p.$$("main select")) {
+        const options = await select.$$eval("option", (xs) => xs.map((x) => ({ value: x.value, label: x.textContent })));
+        for (const { value, label } of options.slice(1)) {
+          await select.selectOption(value);
+          const expected = label.match(/(\d+)건$/);
+          const vis = await count();
+          if (expected ? vis !== Number(expected[1]) : !vis) bad.push(label);
+          n++;
+        }
+        await select.selectOption(options[0].value);
+      }
+      ok(w, `거르기 ${u}`, n > 0 && !bad.length, `조건 ${n}개 ${bad.join(", ")}`);
     }
+    await p.goto(BASE + "/library/templates/", { waitUntil: "networkidle" });
+    const template = p.locator("main a.lb-tplc").first();
+    const dest = await template.getAttribute("href");
+    await template.click();
+    await p.waitForURL(BASE + dest);
+    ok(w, "실무 템플릿 열기", await p.locator("main h1").isVisible());
 
-    // 3. 플레이어와 파트
+    // 3. 슬라이드는 처음부터 보여요. 목차와 교안에서 고른 쪽은 덱 내부 주소로 확인해요.
     await p.goto(BASE + "/chapters/36-sql-basics/", { waitUntil: "networkidle" });
-    await p.click(".player .cover-btn");
-    await p.waitForSelector(".player iframe");
-    await p.waitForTimeout(1800);
-    const fr = p.frames().find((f) => /sql-basics-slides(\.html)?(#|$)/.test(f.url()));
-    const sections = fr ? await fr.$$eval("section", (s) => s.length) : 0;
-    ok(w, "플레이어: 표지 누르면 덱이 열려요", sections > 10, `장 ${sections}개`);
-    const old = fr ? await fr.evaluate(() => document.body.innerText.includes("K" + "ANT")) : null;
-    ok(w, "플레이어: 덱 첫 화면에 옛 과정 이름이 없어요", old === false);
-    const parts = await p.$$(".part");
-    if (parts[3]) {
-      await parts[3].click();
-      await p.waitForTimeout(700);
-      const src = await p.$eval(".player iframe", (f) => f.getAttribute("src"));
-      ok(w, "플레이어: 파트를 누르면 그 쪽으로", /#\d+$/.test(src), src.split("/").pop());
-    } else ok(w, "플레이어: 파트", false, "파트 카드가 없어요");
+    const sheet = p.frameLocator("#player iframe");
+    const sections = await sheet.locator("section").count();
+    const beforeLesson = await p.evaluate(() => document.querySelector("#player").getBoundingClientRect().bottom <= document.querySelector("#lesson").getBoundingClientRect().top);
+    ok(w, "교안 위에 슬라이드 표시", beforeLesson && sections > 10 && sections === await p.locator(".slide-index [data-n]").count(), `${sections}장`);
+    ok(w, "플레이어: 덱 첫 화면에 옛 과정 이름이 없어요", !(await sheet.locator("body").innerText()).includes("K" + "ANT"));
+    const checkPage = async (button, page, label) => {
+      await button.click();
+      const opened = await p.waitForFunction((n) => document.querySelector("#player iframe").contentWindow.location.hash === "#" + n,
+        page, { timeout: 5000 }).then(() => true, () => false);
+      ok(w, label, opened, `${page}쪽`);
+    };
+    await p.click(".slide-index summary");
+    await checkPage(p.locator('.slide-index [data-n="4"]'), "4", "슬라이드 목차에서 이동");
+    const part = p.locator('#lesson .slide-ranges a[href^="#slide-"]').nth(1);
+    await checkPage(part, (await part.getAttribute("href")).slice(7), "교안에서 해당 쪽으로 이동");
 
     // 4. 실습 칸: 파이썬(13), SQL(36)
     for (const [u, name] of [["/chapters/13-python-strings-lists/", "파이썬"], ["/chapters/36-sql-basics/", "SQL"]]) {
@@ -95,11 +114,11 @@ const ok = (w, name, pass, info = "") => {
       } catch {}
       const st = await cell.evaluate((el) => ({ s: el.dataset.state, out: el.querySelector(".pc-out")?.textContent?.slice(0, 50), same: el.querySelector(".pc-st")?.textContent }));
       ok(w, `실습 칸 ${name}: 실행하면 수업 출력과 같아요`, st.s === "done" && /같아요/.test(st.same || ""), `${st.same || ""} · ${st.out || ""}`.replace(/\s+/g, " "));
-      const ed = await cell.$(".cm-content, textarea, [contenteditable=true]");
+      const ed = await cell.waitForSelector(".cm-content");
       if (ed) {
         await ed.click();
-        await p.keyboard.press("Control+End");
-        await p.keyboard.type(name === "SQL" ? "\nSELECT 1 AS x;" : "\nprint('다르게')");
+        await p.keyboard.press("ControlOrMeta+a");
+        await p.keyboard.insertText(name === "SQL" ? "SELECT 1 AS x;" : "print('다르게')");
         await (await cell.$(".pc-bar .btn.pri")).click();
         await p.waitForTimeout(400);
         try {
@@ -107,7 +126,7 @@ const ok = (w, name, pass, info = "") => {
         } catch {}
         const st2 = await cell.$eval(".pc-st", (e) => e.textContent);
         ok(w, `실습 칸 ${name}: 고치면 "달라요"`, /달라요/.test(st2), st2);
-        await cell.$$eval(".pc-bar .btn", (bs) => bs.find((x) => x.textContent.includes("처음으로"))?.click());
+        await (await cell.$('.pc-bar button:has-text("처음으로")')).click();
         await p.waitForTimeout(300);
         ok(w, `실습 칸 ${name}: 처음으로`, (await cell.evaluate((el) => el.dataset.state)) === "idle");
       } else ok(w, `실습 칸 ${name}: 코드 칸`, false, "입력 칸을 못 찾았어요");
@@ -121,7 +140,7 @@ const ok = (w, name, pass, info = "") => {
       await rin.fill("git wrong");
       await rin.press("Enter");
       await p.waitForTimeout(300);
-      const t1 = await rin.evaluate((e) => e.closest(".pc").innerText);
+      const t1 = await rin.evaluate((e) => e.closest(".pc").querySelector(".pc-note")?.innerText ?? "");
       await rin.fill('git config --global user.name "홍길동"');
       await rin.press("Enter");
       await p.waitForTimeout(400);
@@ -129,6 +148,23 @@ const ok = (w, name, pass, info = "") => {
       ok(w, "재생형 칸(02): 맞는 명령을 치면 다음으로", t2.includes('user.name "홍길동"'), "");
       ok(w, "재생형 칸(02): 틀린 명령에 안내", t1.length > 0 && !t1.includes("Initialized"), t1.split("\n").slice(-2).join(" ").slice(0, 60));
     } else ok(w, "재생형 칸(02)", false, "입력 칸이 없어요");
+
+    // HTML 실습 미리보기
+    await p.goto(BASE + "/chapters/56-html-links-images/#practice", { waitUntil: "networkidle" });
+    const html = p.locator("#practice article.pc").first();
+    await html.scrollIntoViewIfNeeded();
+    const htmlEditor = html.locator(".cm-content");
+    await htmlEditor.click();
+    const original = await htmlEditor.innerText();
+    await p.keyboard.press("ControlOrMeta+a");
+    await p.keyboard.insertText('<a href="https://example.invalid/">링크</a><b id="sample">예제</b>');
+    const preview = html.frameLocator("iframe");
+    await preview.locator("#sample").waitFor();
+    ok(w, "HTML 미리보기에서 외부 링크 차단", await preview.locator("a").getAttribute("href") === null &&
+      await html.locator("iframe").getAttribute("sandbox") === "" && await preview.locator("#sample").innerText() === "예제");
+    await html.getByRole("button", { name: "처음 코드로" }).click();
+    await preview.locator("#sample").waitFor({ state: "detached" });
+    ok(w, "HTML 처음 코드로", (await htmlEditor.innerText()) === original);
 
     // 5. 확인 문제
     await p.goto(BASE + "/chapters/13-python-strings-lists/", { waitUntil: "networkidle" });
@@ -139,12 +175,8 @@ const ok = (w, name, pass, info = "") => {
       await p.waitForTimeout(200);
       const fb = await q.$eval(".qz-fb", (e) => e.textContent).catch(() => "");
       ok(w, "확인 문제: 고르면 해설", /맞았어요|아쉬워요/.test(fb), fb.slice(0, 24));
-      const goBtn = await q.$(".qz-fb button");
-      if (goBtn) {
-        await goBtn.click();
-        await p.waitForTimeout(900);
-        ok(w, "확인 문제: 다시 보기로 그 쪽 열기", !!(await p.$(".player iframe")));
-      }
+      const goBtn = await q.waitForSelector(".qz-fb button");
+      await checkPage(goBtn, parseInt(await goBtn.textContent(), 10), "확인 문제에서 해당 쪽으로 이동");
       const tabs = await p.$$(".qz-tabs button");
       if (tabs.length > 1) {
         await tabs[1].scrollIntoViewIfNeeded();

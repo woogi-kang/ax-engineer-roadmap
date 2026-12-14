@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/80-nvm-npm/nvm-npm-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/80-nvm-npm/nvm-npm-slides.pdf) | [78 · JS 13: 동기와 비동기, 기다리는 일을 순서대로](../78-js-async) | [81 · React 2: Vite로 React 프로젝트 만들기](../81-vite-react) |
+| [브라우저로 열기](https://axroadmap.com/decks/80-nvm-npm/nvm-npm-slides.html) · [PDF 받기](https://axroadmap.com/decks/80-nvm-npm/nvm-npm-slides.pdf) | [78 · JS 13: 동기와 비동기, 기다리는 일을 순서대로](../78-js-async) | [81 · React 2: Vite로 React 프로젝트 만들기](../81-vite-react) |
 
 <!-- /curriculum:top -->
 

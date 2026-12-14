@@ -52,7 +52,7 @@ export default function SideNav() {
         </div>
       ))}
 
-      <h4>강의</h4>
+      <h4>개발 기초</h4>
       <NavLink href="/lectures/">
         <Ic n="presentation" />
         전체 강의

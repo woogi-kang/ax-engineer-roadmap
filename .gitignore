@@ -7,3 +7,7 @@ __pycache__/
 .claude/goals/
 .design-runs/
 .orchestration/
+
+# Local PDF exports, published separately to R2.
+/training/[0-9]*-*/*-slides.pdf
+/training/extras/*/*-slides.pdf

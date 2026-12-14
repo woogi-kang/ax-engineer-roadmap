@@ -158,12 +158,12 @@ export default function ReplayCell({ cell }: { cell: ReplayView }) {
           </button>
         )}
         {!done && (
-          <button type="button" className="btn" onClick={() => setN(steps.length)}>
+          <button type="button" className="btn" onClick={() => { setN(steps.length); setMiss(false); }}>
             <ListChecks aria-hidden="true" />
             끝까지 보기
           </button>
         )}
-        <button type="button" className="btn" onClick={reset} disabled={n === 0}>
+        <button type="button" className="btn" onClick={reset} disabled={n === 0 && !text && !miss}>
           <RotateCcw aria-hidden="true" />
           처음으로
         </button>

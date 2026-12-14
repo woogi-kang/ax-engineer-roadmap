@@ -7,7 +7,8 @@ import { useEffect, useRef, useState } from "react";
  */
 type Props = {
   value: string;
-  lang: "python" | "sql";
+  readOnly?: boolean;
+  lang: "python" | "sql" | "html";
   label: string;
   onChange: (v: string) => void;
   onRun: () => void;
@@ -15,11 +16,24 @@ type Props = {
   version: number; // 처음으로를 누르면 바뀌어요
 };
 
-export default function Editor({ value, lang, label, onChange, onRun, onFocus, version }: Props) {
+async function loadLanguage(lang: Props["lang"]) {
+  switch (lang) {
+    case "html":
+      return (await import("@codemirror/lang-html")).html();
+    case "python":
+      return (await import("@codemirror/lang-python")).python();
+    case "sql": {
+      const { sql, PostgreSQL } = await import("@codemirror/lang-sql");
+      return sql({ dialect: PostgreSQL });
+    }
+  }
+}
+
+export default function Editor({ value, readOnly, lang, label, onChange, onRun, onFocus, version }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const view = useRef<import("@codemirror/view").EditorView | null>(null);
-  const cb = useRef({ onChange, onRun, onFocus });
-  cb.current = { onChange, onRun, onFocus };
+  const cb = useRef({ onChange, onRun, onFocus, readOnly });
+  cb.current = { onChange, onRun, onFocus, readOnly };
   const [live, setLive] = useState(false);
 
   useEffect(() => {
@@ -31,7 +45,7 @@ export default function Editor({ value, lang, label, onChange, onRun, onFocus, v
         import("@codemirror/view"),
         import("@codemirror/state"),
         import("@codemirror/commands"),
-        lang === "python" ? import("@codemirror/lang-python").then((m) => m.python()) : import("@codemirror/lang-sql").then((m) => m.sql({ dialect: m.PostgreSQL })),
+        loadLanguage(lang),
         import("@codemirror/language"),
         import("@lezer/highlight"),
       ]);
@@ -55,6 +69,7 @@ export default function Editor({ value, lang, label, onChange, onRun, onFocus, v
             hl.bracketMatching(),
             lang_,
             EditorState.tabSize.of(4),
+            EditorState.changeFilter.of(() => !cb.current.readOnly),
             keymap.of([{ key: "Mod-Enter", run }, { key: "Shift-Enter", run }, cmds.indentWithTab, ...cmds.defaultKeymap, ...cmds.historyKeymap]),
             EditorView.updateListener.of((u) => {
               if (u.docChanged) cb.current.onChange(u.state.doc.toString());

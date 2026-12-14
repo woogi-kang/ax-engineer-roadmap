@@ -8,6 +8,7 @@ export const TRACKS = {
   데이터베이스: "db",
   웹: "web",
   React: "react",
+  "Next.js": "nextjs",
 } as const;
 export type TrackName = keyof typeof TRACKS;
 export type TrackKey = (typeof TRACKS)[TrackName];

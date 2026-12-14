@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/86-react-props/react-props-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/86-react-props/react-props-slides.pdf) | [85 · React 6: 컴포넌트 만들고 나누기](../85-react-components) | [87 · React 8: map으로 컴포넌트 여러 개 그리기](../87-react-lists) |
+| [브라우저로 열기](https://axroadmap.com/decks/86-react-props/react-props-slides.html) · [PDF 받기](https://axroadmap.com/decks/86-react-props/react-props-slides.pdf) | [85 · React 6: 컴포넌트 만들고 나누기](../85-react-components) | [87 · React 8: map으로 컴포넌트 여러 개 그리기](../87-react-lists) |
 
 <!-- /curriculum:top -->
 

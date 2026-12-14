@@ -1,0 +1,51 @@
+{
+ "status": 200,
+ "logs": [
+  {
+   "type": "info",
+   "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+  },
+  {
+   "type": "log",
+   "text": "[HMR] connected"
+  }
+ ],
+ "h1": "우리 카페",
+ "title": "우리 카페",
+ "lang": "ko",
+ "overlay": "ion:absolute;top:calc(var(--size-6) * -1);left:calc(var(--size) - var(--size-12));min-width:var(--size-16);height:var(--size-16);padding:0 var(--size-4);box-sizing:border-box;border-radius:var(--rounded-full);background:#171717;color:#fff;font-size:var(--size-10);font-weight:600;line-height:var(--size-16);text-align:center;font-variant-numeric:tabular-nums;box-shadow:0 0 0 1.5px #fff;pointer-events:none;z-index:1}[data-next-badge-root][data-right-edge]{[data-next-badge]{flex-direction:row-reverse}[data-collapse-chevron]{rotate:180deg}[data-collapsed-count]{left:auto;right:calc(var(--size) - var(--size-12))}}[data-issues-count-animation]{display:grid;place-items:center center;font-variant-numeric:tabular-nums;&[data-animate='false']{[data-issues-count-exit],[data-issues-count-enter]{animation-duration:0ms}}> *{grid-area:1 / 1}[data-issues-count-exit]{animation:fadeOut 300ms var(--timing) forwards}[data-issues-count-enter]{animation:fadeIn 300ms var(--timing) forwards}}.paused{stroke-dashoffset:0}@keyframes fadeIn{0%{opacity:0;filter:blur(2px);transform:translateY(8px)}100%{opacity:1;filter:blur(0px);transform:translateY(0)}}@keyframes fadeOut{0%{opacity:1;filter:blur(0px);transform:translateY(0)}100%{opacity:0;transform:translateY(-12px);filter:blur(2px)}}@media (prefers-reduced-motion){[data-issues-count-exit],[data-issues-count-enter]{animation-duration:0ms !important}}Drag to move the badge to another corner. To move it with a keyboard, open Preferences and choose Position.",
+ "rects": [
+  {
+   "tag": "main",
+   "text": "우리 카페매일 9시부터 21시까지 열어요",
+   "r": [
+    0,
+    0,
+    1200,
+    760
+   ]
+  },
+  {
+   "tag": "h1",
+   "text": "우리 카페",
+   "r": [
+    40,
+    40,
+    1120,
+    40
+   ]
+  },
+  {
+   "tag": "p",
+   "text": "매일 9시부터 21시까지 열어요",
+   "r": [
+    40,
+    88,
+    1120,
+    24
+   ]
+  }
+ ],
+ "rawHasH1": true,
+ "rawBytes": 10860
+}

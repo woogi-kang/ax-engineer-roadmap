@@ -35,6 +35,12 @@
 .pc-ed .tok-variableName.tok-definition, .pc-ed .tok-definition { color: var(--syn-var); }
 .pc-ed .tok-typeName, .pc-ed .tok-className { color: var(--syn-fn); }
 .pc-ed .tok-punctuation, .pc-ed .tok-operator { color: var(--syn-pn); }
+.pc-html { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 12px; margin-top: 10px; }
+.pc-html .pc-ed { min-width: 0; }
+.pc-html .cm-editor { height: 100%; }
+.pc-html .tok-typeName, .pc-html .tok-tagName { color: var(--syn-kw); }
+.pc-html .tok-propertyName { color: var(--syn-var); }
+.pc-html iframe { display: block; width: 100%; min-width: 0; height: 100%; min-height: 220px; background: white; border: 1px solid var(--line); border-radius: 10px; }
 
 /* 버튼 줄 */
 .pc-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }

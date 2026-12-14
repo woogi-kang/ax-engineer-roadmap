@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/82-react-structure/react-structure-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/82-react-structure/react-structure-slides.pdf) | [81 · React 2: Vite로 React 프로젝트 만들기](../81-vite-react) | [83 · React 4: TypeScript 기초, 실행하기 전에 오류 잡기](../83-ts-basics) |
+| [브라우저로 열기](https://axroadmap.com/decks/82-react-structure/react-structure-slides.html) · [PDF 받기](https://axroadmap.com/decks/82-react-structure/react-structure-slides.pdf) | [81 · React 2: Vite로 React 프로젝트 만들기](../81-vite-react) | [83 · React 4: TypeScript 기초, 실행하기 전에 오류 잡기](../83-ts-basics) |
 
 <!-- /curriculum:top -->
 

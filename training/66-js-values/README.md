@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/66-js-values/js-values-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/66-js-values/js-values-slides.pdf) | [61 · CSS 2: 박스 모델로 여백과 테두리 주기](../61-css-box-model) | [67 · JS 2: 연산과 조건](../67-js-conditions) |
+| [브라우저로 열기](https://axroadmap.com/decks/66-js-values/js-values-slides.html) · [PDF 받기](https://axroadmap.com/decks/66-js-values/js-values-slides.pdf) | [61 · CSS 2: 박스 모델로 여백과 테두리 주기](../61-css-box-model) | [67 · JS 2: 연산과 조건](../67-js-conditions) |
 
 <!-- /curriculum:top -->
 

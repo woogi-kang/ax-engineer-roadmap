@@ -1,0 +1,146 @@
+{
+ "s97": {
+  "s97": {
+   "url": "/menu",
+   "wait": 3500
+  }
+ },
+ "old": {
+  "old": {
+   "url": "/menu",
+   "wait": 3000,
+   "source": true
+  }
+ },
+ "old_rel": {
+  "old_rel": {
+   "url": "/menu",
+   "wait": 3000
+  }
+ },
+ "min": {
+  "min": {
+   "url": "/menu",
+   "wait": 3000,
+   "source": true,
+   "py": true
+  },
+  "min_issue": {
+   "url": "/menu",
+   "wait": 3000,
+   "issue": true
+  }
+ },
+ "min_load": {
+  "min_load": {
+   "url": "/menu",
+   "wait": 3000,
+   "py": true
+  },
+  "min_load_slow": {
+   "url": "/menu",
+   "server": "slow",
+   "times": [
+    1000,
+    4200
+   ]
+  }
+ },
+ "log": {
+  "log": {
+   "url": "/menu",
+   "wait": 3000,
+   "py": true
+  }
+ },
+ "susp": {
+  "susp_slow": {
+   "url": "/menu",
+   "server": "slow",
+   "times": [
+    1000,
+    4200
+   ]
+  }
+ },
+ "final": {
+  "final": {
+   "url": "/menu",
+   "wait": 3000
+  },
+  "final_off": {
+   "url": "/menu",
+   "server": "off",
+   "wait": 3000,
+   "retry": true
+  },
+  "final_price": {
+   "url": "/menu",
+   "wait": 3000,
+   "price": 4300
+  }
+ },
+ "final404": {
+  "final404": {
+   "url": "/menu",
+   "wait": 3000,
+   "py": true
+  }
+ },
+ "noerr404": {
+  "noerr404": {
+   "url": "/menu",
+   "wait": 3000,
+   "issue": true
+  }
+ },
+ "e_rel": {
+  "e_rel": {
+   "url": "/menu",
+   "wait": 3000,
+   "issue": true
+  }
+ },
+ "e_noawait": {
+  "e_noawait": {
+   "url": "/menu",
+   "wait": 3000,
+   "issue": true
+  }
+ },
+ "e_async_client": {
+  "e_async_client": {
+   "url": "/menu",
+   "wait": 4000,
+   "issue": true
+  }
+ },
+ "real": {
+  "real_3": {
+   "url": "/menu/3",
+   "wait": 3000
+  },
+  "real_9": {
+   "url": "/menu/9",
+   "wait": 3000
+  }
+ },
+ "search": {
+  "search": {
+   "url": "/menu",
+   "wait": 3000,
+   "type": "라"
+  }
+ },
+ "route": {
+  "route_api": {
+   "url": "/api/menus",
+   "wait": 1500
+  },
+  "route_kiosk": {
+   "url": "/kiosk",
+   "wait": 3000,
+   "net": true
+  }
+ }
+}

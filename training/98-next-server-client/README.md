@@ -1,0 +1,190 @@
+# 98 · Next.js 5: 서버 컴포넌트와 'use client'
+
+> 88에서 만든 수량 버튼(`useState`, `onClick`)을 97의 `next-cafe` 메뉴 페이지에 그대로 옮기면 빨간 Build Error 창이 떠요. Next.js는 컴포넌트를 서버에서 먼저 실행하기 때문이에요. 이번에는 서버에서만 도는 서버 컴포넌트와, 파일 맨 위에 `"use client"`를 적어 브라우저에도 보내는 클라이언트 컴포넌트를 나눠 봐요. 경계는 눌리는 버튼만큼 작게 긋고, 서버 컴포넌트를 품을 때는 86의 `children`으로 받아요. 실습은 97까지 만든 `~/next-cafe`를 이어서 고쳐요.
+
+<!-- curriculum:top -->
+
+| 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
+| --- | --- | --- |
+| [브라우저로 열기](https://axroadmap.com/decks/98-next-server-client/next-server-client-slides.html) · [PDF 받기](https://axroadmap.com/decks/98-next-server-client/next-server-client-slides.pdf) | [97 · Next.js 4: App Router 특수 파일](../97-next-special-files) | [99 · Next.js 6: 서버에서 데이터 받기](../99-next-fetch) |
+
+<!-- /curriculum:top -->
+
+## 학습 목표
+
+- Next.js의 컴포넌트는 따로 적지 않으면 서버 컴포넌트이고, 서버에서 실행된 결과가 HTML로 온다는 것을 설명할 수 있어요.
+- 서버 컴포넌트의 `console.log`가 터미널에 찍히는 것을 확인하고, 72의 `fs`로 파일을 바로 읽을 수 있어요.
+- 서버 컴포넌트에서 `useState`, `onClick`을 쓰면 나는 오류를 읽고, 파일 맨 위 `"use client";` 한 줄로 고칠 수 있어요.
+- `"use client"` 파일과 그 파일이 `import`한 것까지 브라우저로 간다는 것을 소스 보기로 확인할 수 있어요.
+- 클라이언트 컴포넌트도 첫 HTML은 서버가 그리고, 브라우저에서 깨어난다(하이드레이션)는 것을 설명할 수 있어요.
+- 버튼 부분만 `QtyButton`으로 떼어 내 경계를 작게 긋고, 서버에서 클라이언트로 넘기는 props는 글자로 바꿀 수 있는 값이어야 한다는 것을 알아요.
+- 클라이언트 컴포넌트 안에 서버 컴포넌트를 둘 때는 `import`하지 않고 `children`으로 받아요.
+
+## 시작하기 전에
+
+- 97까지 만든 `~/next-cafe`(Next.js 16.5.1, 위쪽 메뉴 막대가 있는 `app/layout.tsx`, `<main className="p-10">` 안에서 `await getMenus()`를 하는 `app/menu/page.tsx`, `app/menu/loading.tsx`와 `error.tsx`)를 그대로 써요. 메뉴 카드는 88의 `MenuCard`를 `components/MenuCard.tsx`로 가져와서 시작해요. VS Code에서 `next-cafe` 폴더를 열고 `npm run dev`를 켜 둔 채 `http://localhost:3000/menu`를 봐요.
+- 88의 `useState`와 `useEffect`, 75의 `onClick`, 86의 props와 `children`, 89의 함수 props, 91의 `localStorage`, 72의 `fs`, 82의 소스 보기(`Ctrl+U`, Mac `Cmd+Option+U`)를 배운 것으로 써요.
+- Node.js는 수업 기준 26이에요. Next.js 16은 Node.js 20.9 이상이 있어야 켜져요.
+- 파일은 저장할 때 Prettier가 정리해요(큰따옴표와 세미콜론).
+- 다루지 않아요: 서버 함수(`"use server"`), `server-only` 패키지, Context, 스트리밍과 캐시 설정, 서버에서 `fetch`(99).
+
+## 구성
+
+| 파트 | 쪽 | 내용 |
+| --- | --- | --- |
+| 들어가기 | 1~2 | 표지, 순서 |
+| 1 · 왜 필요한가 | 3~5 | 88의 수량 버튼을 옮기면 뜨는 Build Error, 오류 창에서 읽을 세 군데, 서버에서 먼저 실행하는 Next.js 큰 그림 |
+| 2 · 서버 컴포넌트 | 6~10 | `console.log`가 터미널에 찍히는 것, 소스 보기에 이미 들어 있는 메뉴, `fs`로 공지 파일 읽기, 서버 컴포넌트가 못 하는 일, `onClick`만 붙여도 나는 `Event handlers cannot be passed` |
+| 3 · 'use client' | 11~14 | 맨 첫 줄 `"use client";`로 버튼이 움직이는 것, 경계와 브라우저로 가는 파일, 처음 HTML은 서버가 그리고 브라우저에서 깨우기, `console.log`가 양쪽에 찍히는 것 |
+| 4 · 경계를 어디에 긋나요 | 15~23 | 페이지 맨 위에 붙이면 나는 async 오류, 눌리는 부분만 `QtyButton`으로 떼기, 브라우저로 가는 것은 `QtyButton` 코드와 `price` 값뿐, 함수 props는 서버에서 못 넘기는 것, `children`으로 서버 컴포넌트 품기, `import`하면 브라우저로 끌려가는 것, 고르는 질문, Vite와 비교 |
+| 5 · 오류와 함정 | 24~27 | `import` 아래에 적은 `"use client"`, 철자가 틀린 `"use clinet"`, `window is not defined`, 오류 문장으로 찾는 표 |
+| 6 · 실제 상황 | 28~30 | 검색칸(메뉴는 서버가 받고 거르기는 브라우저가), 97의 `error.tsx`에 `"use client"`가 있던 까닭, 지금까지 만든 파일 나눠 보기 |
+| 정리 | 31~32 | 이럴 때 이렇게 해요, 한 장 요약 |
+
+## 핵심 개념
+
+Next.js의 컴포넌트는 기본이 서버 컴포넌트예요. 서버에서 실행돼 다 그린 결과만 브라우저로 보내요. 그래서 `fs`로 파일을 읽거나 `await`로 데이터를 기다릴 수 있지만, 누르기(`onClick`)와 기억하기(`useState`)는 못 해요. 사람이 있는 브라우저에서 돌아야 하는 부분만 파일 맨 위에 `"use client";`를 적어 클라이언트 컴포넌트로 만들어요.
+
+```
+app/menu/page.tsx         서버 컴포넌트 (await getMenus())
+└─ components/MenuCard.tsx    서버 컴포넌트 (카드 모양)
+   └─ components/QtyButton.tsx   "use client" (− 잔 수 +)
+```
+
+```tsx
+"use client";
+
+import { useState } from "react";
+
+type QtyButtonProps = {
+  price: number;
+};
+
+export default function QtyButton({ price }: QtyButtonProps) {
+  const [qty, setQty] = useState(0);
+  // … 88과 같은 − 와 + 버튼
+}
+```
+
+- `"use client"` 파일과 그 파일이 `import`한 모듈은 모두 브라우저로 가요. 경계 아래 파일마다 다시 적지 않아요.
+- 클라이언트 컴포넌트도 첫 HTML은 서버가 그려요. 브라우저에 자바스크립트가 오면 React가 버튼에 `onClick`을 붙여 깨워요. 이 단계를 하이드레이션이라고 불러요.
+- 서버 컴포넌트가 클라이언트 컴포넌트에 넘기는 props는 글자로 바꿀 수 있는 값(숫자, 글자, 참거짓, `null`, 배열, 객체)이어야 해요. 함수는 못 넘겨요.
+- 클라이언트 컴포넌트 안에 서버 컴포넌트를 두려면 `import`하지 않고 `children`으로 받아요.
+
+| 질문 | 답이 하나라도 예라면 |
+| --- | --- |
+| `useState`나 `useEffect`를 쓰나요? | `"use client"` |
+| `onClick`이나 `onChange`를 붙이나요? | `"use client"` |
+| `window`나 `localStorage`를 쓰나요? | `"use client"` |
+| 모두 아니요 | 아무것도 안 적어요(서버 컴포넌트) |
+
+## 실습
+
+1. `npm run dev`를 켠 터미널을 보이게 두고 `components/MenuCard.tsx`의 함수 첫 줄에 로그를 넣어요. 저장하고 `http://localhost:3000/menu`를 새로고침해요.
+
+```tsx
+console.log("MenuCard를 그려요:", name);
+```
+
+```
+MenuCard를 그려요: 아메리카노
+MenuCard를 그려요: 라떼
+MenuCard를 그려요: 모카
+MenuCard를 그려요: 녹차
+ GET /menu 200 in 2.2s (next.js: 143ms, application-code: 2.1s)
+```
+
+2. 브라우저에서 `Ctrl+U`(Mac `Cmd+Option+U`)로 소스 보기를 열고 `아메리카노`를 찾아요. 82의 Vite 프로젝트와 달리 메뉴 글자가 HTML에 들어 있어요.
+
+3. `components/QtyButton.tsx`를 만들어 위 "핵심 개념"의 코드를 넣고(빼기와 더하기는 88과 같아요), `MenuCard.tsx`에서 수량 자리에 `<QtyButton price={price} />`를 놓아요. `MenuCard.tsx`에는 `"use client"`를 적지 않아요.
+
+```tsx
+import Link from "next/link";
+import QtyButton from "./QtyButton";
+```
+
+4. 더하기를 두 번 눌러 `2잔`과 `9000원`이 되는지 봐요. 브라우저 Console에는 `QtyButton` 쪽 로그만 찍히고, `MenuCard` 로그는 앞에 `Server` 표시를 달고 나와요.
+
+5. 공지 파일을 읽는 서버 컴포넌트를 만들어요. 프로젝트 맨 위에 `data/notice.txt`를 두고 `components/Notice.tsx`를 만들어요.
+
+```tsx
+import { readFileSync } from "fs";
+
+export default function Notice() {
+  const text = readFileSync("data/notice.txt", "utf8");
+
+  return (
+    <p className="mt-4 rounded-xl bg-amber-100 p-4 text-amber-900">{text}</p>
+  );
+}
+```
+
+6. 펼치고 접는 `components/Fold.tsx`(`"use client"`, `children: ReactNode`, `useState(false)`)를 만들고, `app/menu/page.tsx`에서 `Notice`를 `Fold` 태그 사이에 넣어요. 공지 펼치기를 누르면 서버가 읽은 공지가 나와요.
+
+```tsx
+<Fold>
+  <Notice />
+</Fold>
+```
+
+## 명령어 요약
+
+| 명령 | 하는 일 |
+| --- | --- |
+| `"use client";` | 파일 맨 첫 줄에 적어 이 파일부터 브라우저에도 보내요 |
+| `npm run dev` | 개발 서버를 켜요. 서버 컴포넌트의 `console.log`는 이 터미널에 찍혀요 |
+| `Ctrl+U` | 소스 보기로 서버가 보낸 HTML을 봐요(Mac `Cmd+Option+U`) |
+| `<QtyButton price={price} />` | 서버 컴포넌트가 클라이언트 컴포넌트에 글자로 바꿀 수 있는 값을 넘겨요 |
+| `<Fold><Notice /></Fold>` | 클라이언트 컴포넌트 안에 서버 컴포넌트를 `children`으로 넣어요 |
+| `useEffect(() => { ... }, []);` | `window`, `localStorage`는 화면을 그린 다음 브라우저에서만 읽어요 |
+
+## 문제 해결
+
+| 메시지 | 원인 | 해결 |
+| --- | --- | --- |
+| ``You're importing a module that depends on `useState` into a React Server Component module.`` | 서버 컴포넌트 파일에서 `useState`를 불렀어요 | 버튼 부분을 떼어 낸 파일 맨 위에 `"use client";`를 적어요 |
+| `Event handlers cannot be passed to Client Component props.` | 서버 컴포넌트에서 `onClick`을 붙였거나 함수를 props로 넘겼어요 | `onClick`과 함수는 `"use client"` 파일 안으로 옮겨요 |
+| `<MenuPage> is an async Client Component.` | `async` 페이지에 `"use client"`를 붙였어요 | 페이지에서 지우고 버튼만 떼어 내요 |
+| `Module not found: Can't resolve 'fs'` | `"use client"` 파일이 `fs`를 쓰는 서버 컴포넌트를 `import`했어요 | `import`하지 말고 `children`으로 받아요 |
+| `The "use client" directive must be placed before other expressions.` | `import` 아래에 적었어요. 저장하면 Prettier가 `("use client");`로 감싸요 | 파일 맨 첫 줄로 옮겨요 |
+| `ReferenceError: window is not defined` | 클라이언트 컴포넌트도 첫 HTML은 서버에서 그리는데, 함수 몸통에서 `window`를 읽었어요 | `useEffect` 안에서 읽어요 |
+| `"use client"`를 붙였는데 `useState` 오류가 그대로예요 | `"use clinet"`처럼 철자가 틀리면 아무 말 없이 서버 컴포넌트가 돼요 | 따옴표 안 철자를 봐요 |
+
+## 강사용
+
+<details>
+<summary>파일 구조와 다시 만드는 법</summary>
+
+```
+slides/
+  deck.json        슬라이드 순서와 파트 구분
+  *.html           한 장에 한 파일 (1920×1080, 발표자 노트는 <aside>)
+tools/
+  pages.py         장면마다 next-cafe 파일을 만들어요 (tools/pages/)
+  demo.js          장면마다 실제 Next.js 개발 서버를 켜고 Chromium으로 찍어요 (tools/out/)
+  gen.py           공용 그리기 함수, slides.py와 slides2.py를 불러 장을 만들어요
+  base.py          편집기, 브라우저, 터미널 그림
+next-server-client-slides.html   배포용 HTML
+next-server-client-slides.pdf    슬라이드 PDF
+```
+
+화면, 소스 보기, 오류 창, 터미널과 Console 출력은 `tools/demo.js`로 실제 Next.js 16.5.1(Turbopack), React 19.3.1, Tailwind 4.3.3, TypeScript 5.9.3, Prettier 3.8.1, Chromium 158을 Node.js v26.14.0에서 실행해 옮겼어요. 프로젝트 경로는 `/Users/haneul/next-cafe`로 맞췄어요. VS Code 창과 터미널 창은 그림으로 그렸어요. `getMenus()`는 97처럼 2초 기다리게 해서 `loading.tsx`가 보여요.
+
+```bash
+python3 tools/pages.py
+node tools/demo.js
+python3 tools/gen.py slides
+node ../tools/check.js slides shots
+node ../tools/build_player.js slides next-server-client-slides.html
+node ../tools/export.js slides next-server-client-slides.pdf
+```
+
+</details>
+
+---
+
+<!-- curriculum:nav -->
+
+[← 이전: 97 · Next.js 4: App Router 특수 파일](../97-next-special-files) · [커리큘럼](../README.md) · [다음: 99 · Next.js 6: 서버에서 데이터 받기 →](../99-next-fetch)
+
+<!-- /curriculum:nav -->

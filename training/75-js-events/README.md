@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/75-js-events/js-events-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/75-js-events/js-events-slides.pdf) | [74 · JS 9: DOM으로 화면 바꾸기](../74-js-dom) | [76 · JS 11: 예외 처리 (try, catch, finally, throw)](../76-js-try-catch) |
+| [브라우저로 열기](https://axroadmap.com/decks/75-js-events/js-events-slides.html) · [PDF 받기](https://axroadmap.com/decks/75-js-events/js-events-slides.pdf) | [74 · JS 9: DOM으로 화면 바꾸기](../74-js-dom) | [76 · JS 11: 예외 처리 (try, catch, finally, throw)](../76-js-try-catch) |
 
 <!-- /curriculum:top -->
 

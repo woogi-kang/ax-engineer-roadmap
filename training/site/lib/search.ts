@@ -32,6 +32,8 @@ export function searchItems(): SearchItem[] {
   const { chapters, extras, updates } = load();
   const r = roadmap();
   return [
+    { t: "개발 기초", s: "강의 목록", h: "/lectures/" },
+    { t: LIB_NAME.jobs, s: "사례와 자료", h: "/library/jobs/", k: "채용 공고 AI AX 에이전트 FDE" },
     { t: "AX 엔지니어링", s: "AX 실무", h: "/ax/" },
     { t: "우리 회사에 맞는 AI 설계하기", s: "AX 설계 실습", h: "/ax/lab/", k: "예산 내부망 GPU" },
     { t: "에이전트 실전 심화", s: "AX 실무", h: "/tips/harness/" },

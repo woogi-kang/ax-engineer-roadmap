@@ -12,6 +12,13 @@ const SITE = path.resolve(import.meta.dirname, "..");
 const ROOT = path.resolve(SITE, "..");
 const PUB = path.join(SITE, "public");
 const nm = (p) => path.join(SITE, "node_modules", p);
+const cur = JSON.parse(fs.readFileSync(path.join(ROOT, "curriculum.json"), "utf8"));
+const dirs = [...cur.chapters.map(c => c.dir), ...cur.extras.map(e => "extras/" + e.dir)];
+const practice = new Map();
+for (const dir of dirs) {
+  const file = path.join(ROOT, dir, "practice.json");
+  if (fs.existsSync(file)) practice.set(dir, JSON.parse(fs.readFileSync(file, "utf8")));
+}
 
 function copy(from, to) {
   fs.mkdirSync(path.dirname(to), { recursive: true });
@@ -28,10 +35,8 @@ for (const f of PY) copy(nm(`pyodide/${f}`), path.join(PUB, "engines/pyodide", f
 const lock = JSON.parse(fs.readFileSync(nm("pyodide/pyodide-lock.json"), "utf8"));
 const pyVer = JSON.parse(fs.readFileSync(nm("pyodide/package.json"), "utf8")).version;
 const want = new Set();
-for (const d of fs.readdirSync(ROOT)) {
-  const p = path.join(ROOT, d, "practice.json");
-  if (!/^\d\d-/.test(d) || !fs.existsSync(p)) continue;
-  const stack = [...(JSON.parse(fs.readFileSync(p, "utf8")).packages ?? [])];
+for (const { packages } of practice.values()) {
+  const stack = [...(packages ?? [])];
   while (stack.length) {
     const n = stack.pop();
     if (want.has(n)) continue;
@@ -49,12 +54,14 @@ const missing = [];
 for (const n of want) {
   const { file_name: f, sha256 } = lock.packages[n];
   const local = path.join(cache, f);
-  if (!fs.existsSync(local)) {
+  let buf;
+  const cached = fs.existsSync(local);
+  if (cached) buf = fs.readFileSync(local);
+  else {
     const url = `https://cdn.jsdelivr.net/pyodide/v${pyVer}/full/${f}`;
-    let buf = null;
     if (!skipFetch) {
       try {
-        const r = await fetch(url);
+        const r = await fetch(url, { signal: AbortSignal.timeout(60_000) });
         if (!r.ok) throw new Error(`${r.status}`);
         buf = Buffer.from(await r.arrayBuffer());
       } catch (e) {
@@ -65,11 +72,13 @@ for (const n of want) {
       missing.push(n);
       continue;
     }
+  }
+  const got = crypto.createHash("sha256").update(buf).digest("hex");
+  if (got !== sha256) throw new Error(`${f}의 sha256이 잠금 파일과 달라요`);
+  if (!cached) {
     fs.mkdirSync(cache, { recursive: true });
     fs.writeFileSync(local, buf);
   }
-  const got = crypto.createHash("sha256").update(fs.readFileSync(local)).digest("hex");
-  if (got !== sha256) throw new Error(`${f}의 sha256이 잠금 파일과 달라요`);
   copy(local, path.join(PUB, "engines/pyodide", f));
 }
 if (missing.length) {
@@ -79,16 +88,14 @@ if (missing.length) {
 const PG = nm("@electric-sql/pglite/dist");
 for (const f of fs.readdirSync(PG)) if (/\.(js|wasm|data)$/.test(f)) copy(path.join(PG, f), path.join(PUB, "engines/pglite", f));
 
-let n = 0;
-for (const d of fs.readdirSync(ROOT)) {
-  const p = path.join(ROOT, d, "practice.json");
-  if (/^\d\d-/.test(d) && fs.existsSync(p)) {
-    const data = JSON.parse(fs.readFileSync(p, "utf8"));
-    // 화면에서 실행할 때 쓰는 것만(앞 칸 코드, 준비 SQL). 수업 출력은 화면에 이미 있어요.
-    const slim = { kind: data.kind, setup: data.setup, packages: data.packages, prompt: data.prompt, cells: data.cells.map((c) => ({ id: c.id, chain: c.chain, code: c.code, noseed: c.noseed })) };
-    fs.mkdirSync(path.join(PUB, "practice"), { recursive: true });
-    fs.writeFileSync(path.join(PUB, "practice", `${d}.json`), JSON.stringify(slim));
-    n++;
-  }
+copy(nm("@electric-sql/pglite/LICENSE"), path.join(PUB, "engines/pglite/LICENSE.txt"));
+
+for (const [dir, data] of practice) {
+  // 수업 출력은 이미 화면에 있어요. 실행기에 전달할 코드만 복사해요.
+  const { kind, setup, packages, prompt } = data;
+  const cells = data.cells.map(({ id, chain, code, noseed }) => ({ id, chain, code, noseed }));
+  const dest = path.join(PUB, "practice", dir + ".json");
+  fs.mkdirSync(path.dirname(dest), { recursive: true });
+  fs.writeFileSync(dest, JSON.stringify({ kind, setup, packages, prompt, cells }));
 }
-console.log(`copy-engines: 엔진 복사, 파이썬 패키지 ${want.size - missing.length}개, 실습 데이터 ${n}개`);
+console.log(`copy-engines: 엔진 복사, 파이썬 패키지 ${want.size - missing.length}개, 실습 데이터 ${practice.size}개`);

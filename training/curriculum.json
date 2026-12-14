@@ -1,5 +1,5 @@
 {
-  "pages": "https://woogi-kang.github.io/fullstack-ax-ai-engineer",
+  "pages": "https://axroadmap.com/decks",
   "stages": [
     {"title": "터미널과 Git", "summary": "터미널로 파일을 다루고, Git과 GitHub으로 혼자 또 같이 기록을 남겨요.",
      "groups": [{"title": "터미널", "from": "01", "to": "01"}, {"title": "Git 혼자 쓰기", "from": "02", "to": "05"}, {"title": "Git 같이 쓰기", "from": "06", "to": "08"}, {"title": "터미널에서 GitHub", "from": "11", "to": "11"}]},
@@ -18,7 +18,8 @@
     {"title": "자바스크립트", "summary": "Node.js로 값, 조건, 반복, 함수, 배열과 객체를 익히고, 브라우저에서 DOM과 이벤트로 화면을 바꾸고, 오류와 비동기를 다뤄요.",
      "groups": [{"title": "JS 기초 문법", "from": "66", "to": "69"}, {"title": "배열, 객체, JSON", "from": "70", "to": "72"}, {"title": "브라우저에서 JS", "from": "74", "to": "75"}, {"title": "오류와 비동기", "from": "76", "to": "78"}]},
     {"title": "React", "summary": "nvm과 Vite로 프로젝트를 만들고, TypeScript와 Tailwind로 컴포넌트를 나눠 props와 state로 카페 앱을 만들고, 서버에서 데이터를 불러와요.",
-     "groups": [{"title": "프로젝트 준비", "from": "80", "to": "84"}, {"title": "컴포넌트와 props", "from": "85", "to": "87"}, {"title": "state와 이벤트", "from": "88", "to": "91"}, {"title": "서버 데이터", "from": "92", "to": "93"}]}
+     "groups": [{"title": "프로젝트 준비", "from": "80", "to": "84"}, {"title": "컴포넌트와 props", "from": "85", "to": "87"}, {"title": "state와 이벤트", "from": "88", "to": "91"}, {"title": "서버 데이터", "from": "92", "to": "93"}]},
+    {"title": "Next.js", "summary": "React로 만든 카페 앱을 Next.js로 옮기고, 폴더와 파일로 페이지 주소와 로딩 화면을 정해요.", "groups": [{"title": "프로젝트 시작", "from": "94", "to": "95"}, {"title": "페이지와 경로", "from": "96", "to": "97"}, {"title": "컴포넌트와 데이터", "from": "98", "to": "99"}]}
   ],
   "chapters": [
     {"dir": "01-linux-terminal", "title": "터미널 기초", "short": "터미널 기초", "track": "터미널",
@@ -280,7 +281,13 @@
      "commands": "`uv run python -m http.server 8000` `const res = await fetch(\"/api/menus.json\");` `const data = await res.json();` `useEffect(() => { loadMenus(); }, []);` `server: { proxy: { \"/api\": \"http://localhost:8000\" } }`", "slides": "react-fetch-slides.html", "level": "응용", "keyword": "fetch · await"},
     {"dir": "93-react-loading-error", "title": "React 14: 서버 데이터의 loading과 error 다루기", "short": "loading과 error 다루기", "track": "React",
      "goal": "서버가 느리거나 꺼져도 loading과 error state로 불러오는 중, 실패, 성공 화면을 나누고, try catch finally를 async 함수 안 await 둘레에 넣어요",
-     "commands": "`useState(true)` `useState<string | null>(null)` `if (!res.ok) { throw new Error(...) }` `} finally { setLoading(false); }` `useEffect(..., [tryCount])`", "slides": "react-loading-error-slides.html", "level": "응용", "keyword": "loading · error"}
+     "commands": "`useState(true)` `useState<string | null>(null)` `if (!res.ok) { throw new Error(...) }` `} finally { setLoading(false); }` `useEffect(..., [tryCount])`", "slides": "react-loading-error-slides.html", "level": "응용", "keyword": "loading · error"},
+    {"dir": "94-why-nextjs", "title": "Next.js 1: 왜 Next.js인가", "track": "Next.js", "goal": "Vite 앱의 빈 HTML과 Next.js 앱의 메뉴가 찬 HTML을 비교해 서버에서 그리기와 프레임워크를 이해하고, 언제 Next.js를 고를지 정해요", "commands": "`node -v` `npm run dev` `npm run build` `npm start` `Ctrl+U`", "slides": "why-nextjs-slides.html", "short": "왜 Next.js인가", "level": "기초"},
+    {"dir": "95-nextjs-setup", "title": "Next.js 2: 설치와 프로젝트 구조", "track": "Next.js", "goal": "create-next-app으로 next-cafe를 만들며 질문을 하나씩 읽고, layout.tsx와 page.tsx가 맡는 일을 Vite 프로젝트의 파일과 짝지어요", "commands": "`npx create-next-app@latest next-cafe` `npm run dev` `npm run build` `npm start` `npm run lint`", "slides": "nextjs-setup-slides.html", "short": "설치와 프로젝트 구조", "level": "기초"},
+    {"dir": "96-next-routing", "title": "Next.js 3: 폴더로 만드는 페이지 주소", "track": "Next.js", "goal": "app 안에 폴더와 page.tsx를 만들어 주소를 늘리고, Link로 페이지를 오가며, [id] 폴더 하나로 메뉴마다 상세 페이지를 만들어요", "commands": "`mkdir -p app/about` `app/about/page.tsx` `import Link from \"next/link\"` `app/menu/[id]/page.tsx` `const { id } = await params;`", "slides": "next-routing-slides.html", "short": "폴더로 만드는 페이지 주소", "level": "응용"},
+    {"dir": "97-next-special-files", "title": "Next.js 4: App Router 특수 파일", "track": "Next.js", "goal": "page, layout, loading, error, not-found 다섯 파일이 주소를 여는 어느 순간의 화면을 맡는지 알고, 없을 때 막히는 장면을 파일 하나로 풀어요", "commands": "`page.tsx` `layout.tsx` `loading.tsx` `\"use client\"` `retry()` `notFound()`", "slides": "next-special-files-slides.html", "short": "App Router 특수 파일", "level": "응용"},
+    {"dir": "98-next-server-client", "title": "Next.js 5: 서버 컴포넌트와 'use client'", "track": "Next.js", "goal": "Next.js 컴포넌트가 기본으로 서버에서 실행된다는 것을 확인하고, 누르고 기억하는 부분만 \"use client\"로 떼어 내 경계를 작게 그어요", "commands": "`\"use client\";` `npm run dev` `Ctrl+U` `<QtyButton price={price} />` `<Fold><Notice /></Fold>`", "slides": "next-server-client-slides.html", "short": "서버 컴포넌트와 'use client'", "level": "응용"},
+    {"dir": "99-next-fetch", "title": "Next.js 6: 서버에서 데이터 받기", "track": "Next.js", "goal": "async page 안에서 await fetch로 파이썬 서버의 메뉴를 받아 proxy 없이 그리고, loading.tsx와 error.tsx로 기다림과 실패를 맡기고, Route Handler로 데이터 주소를 만들어요", "commands": "`export default async function MenuPage()` `await fetch(\"http://localhost:8000/api/menus.json\")` `if (!res.ok) { throw new Error(...) }` `export async function GET()` `Response.json(menus)`", "slides": "next-fetch-slides.html", "short": "서버에서 데이터 받기", "level": "응용"}
   ],
   "extras": [
     {"dir": "terminal-path-help", "title": "터미널 환경에 적응하기", "related": ["01-linux-terminal", "02-git-basics", "09-python-uv"],

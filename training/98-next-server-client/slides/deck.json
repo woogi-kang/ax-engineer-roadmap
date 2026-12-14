@@ -1,0 +1,88 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-14T03:00:00Z"
+  },
+  "lists": "js",
+  "title": "Next.js 5: 서버 컴포넌트와 'use client'",
+  "order": [
+    "cover",
+    "toc",
+    "why",
+    "why2",
+    "big",
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "c1",
+    "c2",
+    "c3",
+    "c4",
+    "b1",
+    "b2",
+    "b3",
+    "b4",
+    "b5",
+    "b6",
+    "b7",
+    "b8",
+    "b9",
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "r1",
+    "r2",
+    "r3",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "p1": {
+      "description": "왜 필요한가",
+      "start": "why"
+    },
+    "p2": {
+      "description": "서버 컴포넌트",
+      "start": "s1"
+    },
+    "p3": {
+      "description": "'use client'",
+      "start": "c1"
+    },
+    "p4": {
+      "description": "경계를 어디에 긋나요",
+      "start": "b1"
+    },
+    "p5": {
+      "description": "오류와 함정",
+      "start": "e1"
+    },
+    "p6": {
+      "description": "실제 상황",
+      "start": "r1"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "recap"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

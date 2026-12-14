@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/67-js-conditions/js-conditions-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/67-js-conditions/js-conditions-slides.pdf) | [66 · JS 1: 자바스크립트 시작과 값](../66-js-values) | [68 · JS 3: 반복문 (for, while, break, continue)](../68-js-loops) |
+| [브라우저로 열기](https://axroadmap.com/decks/67-js-conditions/js-conditions-slides.html) · [PDF 받기](https://axroadmap.com/decks/67-js-conditions/js-conditions-slides.pdf) | [66 · JS 1: 자바스크립트 시작과 값](../66-js-values) | [68 · JS 3: 반복문 (for, while, break, continue)](../68-js-loops) |
 
 <!-- /curriculum:top -->
 

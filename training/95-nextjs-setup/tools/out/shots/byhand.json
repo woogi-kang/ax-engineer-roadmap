@@ -1,0 +1,59 @@
+{
+ "status": 500,
+ "logs": [
+  {
+   "type": "error",
+   "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+  },
+  {
+   "type": "info",
+   "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+  },
+  {
+   "type": "pageerror",
+   "text": "./app/page.tsx\nError: page.tsx doesn't have a root layout. To fix this error, make sure every page has a root layout.\n"
+  },
+  {
+   "type": "log",
+   "text": "[HMR] connected"
+  },
+  {
+   "type": "error",
+   "text": "./app/page.tsx\nError: page.tsx doesn't have a root layout. To fix this error, make sure every page has a root layout."
+  },
+  {
+   "type": "error",
+   "text": "./app/page.tsx\nError: Specified module format (CommonJs) is not matching the module format of the source code (EcmaScript Modules)\nThe CommonJs module format was specified in the package.json that is affecting this source file or by using an special extension, but Ecmascript import/export syntax is used in the source code.\nThe module was automatically converted to an EcmaScript module, but that is in conflict with the specified module format. Either change the \"type\" field in the package.json or replace EcmaScript import/export syntax with CommonJs syntas in the source file.\nIn some cases EcmaScript import/export syntax is added by an transform and isn't actually part of the source code. In these cases revisit transformation options to inject the correct syntax."
+  },
+  {
+   "type": "clear",
+   "text": "console.clear"
+  },
+  {
+   "type": "error",
+   "text": "./app/page.tsx\nError: page.tsx doesn't have a root layout. To fix this error, make sure every page has a root layout."
+  },
+  {
+   "type": "error",
+   "text": "./app/page.tsx\nError: Specified module format (CommonJs) is not matching the module format of the source code (EcmaScript Modules)\nThe CommonJs module format was specified in the package.json that is affecting this source file or by using an special extension, but Ecmascript import/export syntax is used in the source code.\nThe module was automatically converted to an EcmaScript module, but that is in conflict with the specified module format. Either change the \"type\" field in the package.json or replace EcmaScript import/export syntax with CommonJs syntas in the source file.\nIn some cases EcmaScript import/export syntax is added by an transform and isn't actually part of the source code. In these cases revisit transformation options to inject the correct syntax."
+  }
+ ],
+ "h1": null,
+ "title": "",
+ "lang": "",
+ "overlay": "solute;top:calc(var(--size-6) * -1);left:calc(var(--size) - var(--size-12));min-width:var(--size-16);height:var(--size-16);padding:0 var(--size-4);box-sizing:border-box;border-radius:var(--rounded-full);background:#171717;color:#fff;font-size:var(--size-10);font-weight:600;line-height:var(--size-16);text-align:center;font-variant-numeric:tabular-nums;box-shadow:0 0 0 1.5px #fff;pointer-events:none;z-index:1}[data-next-badge-root][data-right-edge]{[data-next-badge]{flex-direction:row-reverse}[data-collapse-chevron]{rotate:180deg}[data-collapsed-count]{left:auto;right:calc(var(--size) - var(--size-12))}}[data-issues-count-animation]{display:grid;place-items:center center;font-variant-numeric:tabular-nums;&[data-animate='false']{[data-issues-count-exit],[data-issues-count-enter]{animation-duration:0ms}}> *{grid-area:1 / 1}[data-issues-count-exit]{animation:fadeOut 300ms var(--timing) forwards}[data-issues-count-enter]{animation:fadeIn 300ms var(--timing) forwards}}.paused{stroke-dashoffset:0}@keyframes fadeIn{0%{opacity:0;filter:blur(2px);transform:translateY(8px)}100%{opacity:1;filter:blur(0px);transform:translateY(0)}}@keyframes fadeOut{0%{opacity:1;filter:blur(0px);transform:translateY(0)}100%{opacity:0;transform:translateY(-12px);filter:blur(2px)}}@media (prefers-reduced-motion){[data-issues-count-exit],[data-issues-count-enter]{animation-duration:0ms !important}}Drag to move the badge to another corner. To move it with a keyboard, open Preferences and choose Position.1Issue",
+ "rects": [
+  {
+   "tag": "p",
+   "text": "",
+   "r": [
+    7,
+    -1,
+    1,
+    1
+   ]
+  }
+ ],
+ "rawHasH1": false,
+ "rawBytes": 3983
+}

@@ -1,0 +1,82 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-14T05:00:00Z"
+  },
+  "lists": "js",
+  "title": "Next.js 4: App Router 특수 파일",
+  "order": [
+    "cover",
+    "toc",
+    "why",
+    "why2",
+    "big",
+    "big2",
+    "pg2",
+    "pg3",
+    "ly2",
+    "ly3",
+    "ly4",
+    "lo0",
+    "lo1",
+    "lo2",
+    "lo3",
+    "lo4",
+    "er1",
+    "er2",
+    "er3",
+    "er4",
+    "er5",
+    "nf1",
+    "nf2",
+    "nf3",
+    "nf4",
+    "tr1",
+    "tr2",
+    "ex1",
+    "ex2",
+    "recap"
+  ],
+  "sections": {
+    "p2": {
+      "description": "page와 layout",
+      "start": "pg2"
+    },
+    "p3": {
+      "description": "loading",
+      "start": "lo0"
+    },
+    "p4": {
+      "description": "error",
+      "start": "er1"
+    },
+    "p5": {
+      "description": "not-found",
+      "start": "nf1"
+    },
+    "p6": {
+      "description": "함정과 실제 상황",
+      "start": "tr1"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "recap"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

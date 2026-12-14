@@ -7,7 +7,7 @@ const loaded = new Set();
 async function ready(packages) {
   if (!enginePromise) {
     postMessage({ type: "status", text: "loading" });
-    enginePromise = makePython(loadPyodide, { indexURL: new URL("./pyodide/", import.meta.url).href });
+    enginePromise = makePython(loadPyodide, { indexURL: new URL("./pyodide/", import.meta.url).href, jsglobals: {} });
   }
   const engine = await enginePromise;
   const need = (packages || []).filter((p) => !loaded.has(p));
@@ -19,8 +19,7 @@ async function ready(packages) {
   return engine;
 }
 
-onmessage = async (e) => {
-  const { id, cell, warm } = e.data;
+async function handle({ id, cell, warm }) {
   try {
     const en = await ready(cell?.packages);
     if (warm) return postMessage({ type: "ready" });
@@ -41,4 +40,8 @@ onmessage = async (e) => {
   } catch (err) {
     postMessage({ type: "fail", id, text: String(err && err.message ? err.message : err) });
   }
-};
+}
+
+// Finish preloading packages before running the first cell.
+let queue = Promise.resolve();
+onmessage = ({ data }) => { queue = queue.then(() => handle(data)); };

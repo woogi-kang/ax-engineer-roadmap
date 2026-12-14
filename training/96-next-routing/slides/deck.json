@@ -1,0 +1,88 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-14T05:00:00Z"
+  },
+  "lists": "js",
+  "title": "Next.js 3: 폴더로 만드는 페이지 주소",
+  "order": [
+    "cover",
+    "toc",
+    "why",
+    "why2",
+    "big",
+    "goal",
+    "start",
+    "about",
+    "rule",
+    "pageonly",
+    "nested",
+    "c56",
+    "linkwhy",
+    "linkcode",
+    "navlayout",
+    "history",
+    "dynwhy",
+    "dynmin",
+    "params",
+    "find",
+    "listlink",
+    "nf99",
+    "badge",
+    "e_404",
+    "e_export",
+    "e_await",
+    "e_cmp",
+    "x_map",
+    "x_next",
+    "x_share",
+    "recap",
+    "next97"
+  ],
+  "sections": {
+    "p1": {
+      "description": "주소가 하나뿐인 앱",
+      "start": "why"
+    },
+    "p2": {
+      "description": "폴더가 곧 주소",
+      "start": "start"
+    },
+    "p3": {
+      "description": "Link로 페이지 옮기기",
+      "start": "linkwhy"
+    },
+    "p4": {
+      "description": "[id]로 메뉴 상세 페이지",
+      "start": "dynwhy"
+    },
+    "p5": {
+      "description": "오류와 함정",
+      "start": "e_404"
+    },
+    "p6": {
+      "description": "실제 상황",
+      "start": "x_map"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "recap"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

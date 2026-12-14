@@ -1,0 +1,503 @@
+{
+ "base": {
+  "files": [
+   "app/about/map/page.tsx",
+   "app/about/page.tsx",
+   "app/layout.tsx",
+   "app/menu/[id]/page.tsx",
+   "app/menu/page.tsx",
+   "app/page.tsx",
+   "data/menus.ts"
+  ],
+  "dirs": [],
+  "shots": {
+   "base_home": {
+    "url": "/"
+   },
+   "base_menu": {
+    "url": "/menu"
+   },
+   "base_id": {
+    "url": "/menu/1",
+    "indicator": true
+   },
+   "base_99": {
+    "url": "/menu/99"
+   }
+  }
+ },
+ "order_page": {
+  "files": [
+   "app/about/map/page.tsx",
+   "app/about/page.tsx",
+   "app/layout.tsx",
+   "app/menu/[id]/page.tsx",
+   "app/menu/page.tsx",
+   "app/order/page.tsx",
+   "app/page.tsx",
+   "data/menus.ts"
+  ],
+  "dirs": [],
+  "shots": {
+   "order_ok": {
+    "url": "/order"
+   }
+  }
+ },
+ "search": {
+  "files": [
+   "app/about/map/page.tsx",
+   "app/about/page.tsx",
+   "app/layout.tsx",
+   "app/menu/[id]/page.tsx",
+   "app/menu/page.tsx",
+   "app/page.tsx",
+   "data/menus.ts"
+  ],
+  "dirs": [],
+  "shots": {
+   "search_typed": {
+    "url": "/",
+    "steps": [
+     [
+      "type",
+      "input",
+      "라떼"
+     ]
+    ]
+   },
+   "search_moved": {
+    "url": "/",
+    "steps": [
+     [
+      "type",
+      "input",
+      "라떼"
+     ],
+     [
+      "click",
+      "nav a",
+      1
+     ],
+     [
+      "wait",
+      1200
+     ]
+    ]
+   }
+  }
+ },
+ "nested": {
+  "files": [
+   "app/about/map/page.tsx",
+   "app/about/page.tsx",
+   "app/layout.tsx",
+   "app/menu/[id]/page.tsx",
+   "app/menu/layout.tsx",
+   "app/menu/page.tsx",
+   "app/page.tsx",
+   "data/menus.ts"
+  ],
+  "dirs": [],
+  "shots": {
+   "nested_menu": {
+    "url": "/menu"
+   },
+   "nested_id": {
+    "url": "/menu/3"
+   },
+   "nested_about": {
+    "url": "/about"
+   }
+  }
+ },
+ "no_html": {
+  "files": [
+   "app/about/map/page.tsx",
+   "app/about/page.tsx",
+   "app/layout.tsx",
+   "app/menu/[id]/page.tsx",
+   "app/menu/page.tsx",
+   "app/page.tsx",
+   "data/menus.ts"
+  ],
+  "dirs": [],
+  "shots": {
+   "no_html": {
+    "url": "/",
+    "overlay": true
+   }
+  }
+ },
+ "no_layout": {
+  "files": [
+   "app/about/map/page.tsx",
+   "app/about/page.tsx",
+   "app/menu/[id]/page.tsx",
+   "app/menu/page.tsx",
+   "app/page.tsx",
+   "data/menus.ts"
+  ],
+  "dirs": [],
+  "shots": {
+   "no_layout": {
+    "url": "/about",
+    "overlay": true
+   }
+  }
+ },
+ "slow": {
+  "files": [
+   "app/about/map/page.tsx",
+   "app/about/page.tsx",
+   "app/layout.tsx",
+   "app/menu/[id]/page.tsx",
+   "app/menu/page.tsx",
+   "app/page.tsx",
+   "data/menus.ts"
+  ],
+  "dirs": [],
+  "shots": {
+   "slow_nav": {
+    "url": "/",
+    "steps": [
+     [
+      "click",
+      "nav a",
+      1
+     ],
+     [
+      "wait",
+      500
+     ]
+    ],
+    "noidle": true
+   },
+   "slow_done": {
+    "url": "/",
+    "steps": [
+     [
+      "click",
+      "nav a",
+      1
+     ],
+     [
+      "wait",
+      3000
+     ]
+    ]
+   },
+   "slow_issue": {
+    "url": "/menu",
+    "overlay": true,
+    "pill": true
+   }
+  }
+ },
+ "loading": {
+  "files": [
+   "app/about/map/page.tsx",
+   "app/about/page.tsx",
+   "app/layout.tsx",
+   "app/menu/[id]/loading.tsx",
+   "app/menu/[id]/page.tsx",
+   "app/menu/loading.tsx",
+   "app/menu/page.tsx",
+   "app/page.tsx",
+   "data/menus.ts"
+  ],
+  "dirs": [],
+  "shots": {
+   "load_nav": {
+    "url": "/",
+    "steps": [
+     [
+      "click",
+      "nav a",
+      1
+     ],
+     [
+      "wait",
+      500
+     ]
+    ],
+    "noidle": true
+   },
+   "load_first": {
+    "url": "/menu",
+    "early": 700
+   },
+   "load_done": {
+    "url": "/menu"
+   },
+   "load_id": {
+    "url": "/menu/1"
+   }
+  }
+ },
+ "loading_uppercase": {
+  "files": [
+   "app/about/map/page.tsx",
+   "app/about/page.tsx",
+   "app/layout.tsx",
+   "app/menu/Loading.tsx",
+   "app/menu/[id]/page.tsx",
+   "app/menu/page.tsx",
+   "app/page.tsx",
+   "data/menus.ts"
+  ],
+  "dirs": [],
+  "shots": {
+   "Loading_nav": {
+    "url": "/",
+    "steps": [
+     [
+      "click",
+      "nav a",
+      1
+     ],
+     [
+      "wait",
+      500
+     ]
+    ],
+    "noidle": true
+   }
+  }
+ },
+ "load_noexport": {
+  "files": [
+   "app/about/map/page.tsx",
+   "app/about/page.tsx",
+   "app/layout.tsx",
+   "app/menu/[id]/loading.tsx",
+   "app/menu/[id]/page.tsx",
+   "app/menu/loading.tsx",
+   "app/menu/page.tsx",
+   "app/page.tsx",
+   "data/menus.ts"
+  ],
+  "dirs": [],
+  "shots": {
+   "load_noexport": {
+    "url": "/menu",
+    "overlay": true
+   }
+  }
+ },
+ "err_none": {
+  "files": [
+   "app/about/map/page.tsx",
+   "app/about/page.tsx",
+   "app/layout.tsx",
+   "app/menu/[id]/loading.tsx",
+   "app/menu/[id]/page.tsx",
+   "app/menu/loading.tsx",
+   "app/menu/page.tsx",
+   "app/page.tsx",
+   "data/menus.ts"
+  ],
+  "dirs": [],
+  "shots": {
+   "err_none_dev": {
+    "url": "/menu",
+    "overlay": true
+   },
+   "err_none_page": {
+    "url": "/menu",
+    "hide_overlay": true
+   }
+  }
+ },
+ "err_nouse": {
+  "files": [
+   "app/about/map/page.tsx",
+   "app/about/page.tsx",
+   "app/layout.tsx",
+   "app/menu/[id]/loading.tsx",
+   "app/menu/[id]/page.tsx",
+   "app/menu/error.tsx",
+   "app/menu/loading.tsx",
+   "app/menu/page.tsx",
+   "app/page.tsx",
+   "data/menus.ts"
+  ],
+  "dirs": [],
+  "shots": {
+   "err_nouse": {
+    "url": "/menu",
+    "overlay": true
+   }
+  }
+ },
+ "err_use": {
+  "files": [
+   "app/about/map/page.tsx",
+   "app/about/page.tsx",
+   "app/layout.tsx",
+   "app/menu/[id]/loading.tsx",
+   "app/menu/[id]/page.tsx",
+   "app/menu/error.tsx",
+   "app/menu/loading.tsx",
+   "app/menu/page.tsx",
+   "app/page.tsx",
+   "data/menus.ts"
+  ],
+  "dirs": [],
+  "shots": {
+   "err_use": {
+    "url": "/menu"
+   },
+   "err_retry": {
+    "url": "/menu",
+    "steps": [
+     [
+      "serveron"
+     ],
+     [
+      "click",
+      "button",
+      0
+     ],
+     [
+      "wait",
+      500
+     ]
+    ],
+    "noidle": true
+   },
+   "err_retry_done": {
+    "url": "/menu",
+    "steps": [
+     [
+      "serveron"
+     ],
+     [
+      "click",
+      "button",
+      0
+     ],
+     [
+      "wait",
+      3200
+     ]
+    ]
+   }
+  }
+ },
+ "nf_if": {
+  "files": [
+   "app/about/map/page.tsx",
+   "app/about/page.tsx",
+   "app/layout.tsx",
+   "app/menu/[id]/loading.tsx",
+   "app/menu/[id]/page.tsx",
+   "app/menu/error.tsx",
+   "app/menu/loading.tsx",
+   "app/menu/page.tsx",
+   "app/page.tsx",
+   "data/menus.ts"
+  ],
+  "dirs": [],
+  "shots": {
+   "nf_if": {
+    "url": "/menu/99"
+   }
+  }
+ },
+ "nf_forgot": {
+  "files": [
+   "app/about/map/page.tsx",
+   "app/about/page.tsx",
+   "app/layout.tsx",
+   "app/menu/[id]/loading.tsx",
+   "app/menu/[id]/page.tsx",
+   "app/menu/error.tsx",
+   "app/menu/loading.tsx",
+   "app/menu/page.tsx",
+   "app/page.tsx",
+   "data/menus.ts"
+  ],
+  "dirs": [],
+  "shots": {
+   "nf_forgot": {
+    "url": "/menu/99"
+   }
+  }
+ },
+ "nf_call": {
+  "files": [
+   "app/about/map/page.tsx",
+   "app/about/page.tsx",
+   "app/layout.tsx",
+   "app/menu/[id]/loading.tsx",
+   "app/menu/[id]/page.tsx",
+   "app/menu/error.tsx",
+   "app/menu/loading.tsx",
+   "app/menu/page.tsx",
+   "app/page.tsx",
+   "data/menus.ts"
+  ],
+  "dirs": [],
+  "shots": {
+   "nf_call": {
+    "url": "/menu/99"
+   }
+  }
+ },
+ "nf_custom": {
+  "files": [
+   "app/about/map/page.tsx",
+   "app/about/page.tsx",
+   "app/layout.tsx",
+   "app/menu/[id]/loading.tsx",
+   "app/menu/[id]/not-found.tsx",
+   "app/menu/[id]/page.tsx",
+   "app/menu/error.tsx",
+   "app/menu/loading.tsx",
+   "app/menu/page.tsx",
+   "app/page.tsx",
+   "data/menus.ts"
+  ],
+  "dirs": [],
+  "shots": {
+   "nf_custom": {
+    "url": "/menu/99"
+   },
+   "nf_abc": {
+    "url": "/menu/abc"
+   },
+   "nf_nothing": {
+    "url": "/nothing"
+   },
+   "final_id": {
+    "url": "/menu/3"
+   }
+  }
+ },
+ "nf_root": {
+  "files": [
+   "app/about/map/page.tsx",
+   "app/about/page.tsx",
+   "app/layout.tsx",
+   "app/menu/[id]/loading.tsx",
+   "app/menu/[id]/not-found.tsx",
+   "app/menu/[id]/page.tsx",
+   "app/menu/error.tsx",
+   "app/menu/loading.tsx",
+   "app/menu/page.tsx",
+   "app/not-found.tsx",
+   "app/page.tsx",
+   "data/menus.ts"
+  ],
+  "dirs": [],
+  "shots": {
+   "nfr_nothing": {
+    "url": "/nothing"
+   },
+   "nfr_99": {
+    "url": "/menu/99"
+   }
+  }
+ }
+}

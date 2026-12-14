@@ -2,15 +2,11 @@
 import { useEffect, useRef, useState } from "react";
 import { Play, RotateCcw, Square, GitCompareArrows, LoaderCircle, Check, TriangleAlert, Presentation } from "lucide-react";
 import Editor from "./Editor";
-import { engine, jobOf, practiceData, type Kind, type Status } from "./engine";
+import { norm } from "../../engines/compare.mjs";
+import { engine, type Kind, type Status } from "./engine";
 
 export type ViewCell = { id: string; code: string; expect: string[]; page?: number; title?: string; diff?: string; err?: boolean; cut?: number };
 
-const norm = (a: string[]) => {
-  const b = a.map((l) => l.replace(/\s+$/, "").replace(/ at 0x[0-9a-f]+/g, " at 0x…"));
-  while (b.length && b[b.length - 1] === "") b.pop();
-  return b;
-};
 const MAX_SHOW = 400;
 
 /** 두 출력에서 서로 짝이 없는 줄을 표시해요(가장 긴 공통 줄 순서, LCS). */
@@ -67,22 +63,28 @@ export default function PracticeCell({ dir, kind, cell, size }: { dir: string; k
   const [eng, setEng] = useState<Status>("idle");
   const live = useRef("");
 
-  useEffect(() => engine(kind).on(setEng), [kind]);
+  const running = useRef(false);
+  useEffect(() => {
+    const runner = engine(kind);
+    const detach = runner.on(setEng);
+    return () => {
+      detach();
+      if (running.current) runner.stop();
+    };
+  }, [kind]);
 
-  const warm = () => {
-    const e = engine(kind);
-    if (e.status === "idle") practiceData(dir).then((d) => e.warm({ setup: d.setup, packages: d.packages })).catch(() => {});
-  };
+  const warm = () => { engine(kind).warm(dir).catch(() => {}); };
+  const available = eng === "idle" || eng === "ready";
 
   const run = async () => {
-    if (state === "busy") return;
+    if (running.current || !available) return;
+    running.current = true;
     setState("busy");
     setNote("");
     live.current = "";
     setOut([]);
     try {
-      const data = await practiceData(dir);
-      const r = await engine(kind).run(jobOf(data, cell.id, code), (s) => {
+      const r = await engine(kind).run(dir, cell.id, code, (s) => {
         live.current += s;
         setOut(live.current.replace(/\n$/, "").split("\n"));
       });
@@ -99,13 +101,23 @@ export default function PracticeCell({ dir, kind, cell, size }: { dir: string; k
       }
     } catch (e) {
       setNote(String((e as Error).message ?? e));
+    } finally {
+      running.current = false;
+      setState("done");
     }
-    setState("done");
   };
 
   const reset = () => {
     setCode(cell.code);
     setVer((v) => v + 1);
+    setCmp(false);
+    setOut(null);
+    setNote("");
+    setState("idle");
+  };
+
+  const edit = (value: string) => {
+    setCode(value);
     setOut(null);
     setNote("");
     setState("idle");
@@ -113,7 +125,7 @@ export default function PracticeCell({ dir, kind, cell, size }: { dir: string; k
 
   const mine = out ? norm(out) : null;
   const cls = norm(cell.expect);
-  const same = mine && state === "done" ? mine.length === cls.length && mine.every((l, i) => l === cls[i]) : null;
+  const same = mine && !note && state === "done" ? mine.length === cls.length && mine.every((l, i) => l === cls[i]) : null;
   const lm = mine && cmp && state === "done" ? lcsMarks(mine, cls) : null;
   const marksMine = lm?.ma;
   const marksCls = lm?.mb;
@@ -132,7 +144,7 @@ export default function PracticeCell({ dir, kind, cell, size }: { dir: string; k
         <h3>{cell.title}</h3>
         {cell.err && <span className="pc-tag">오류 예시</span>}
       </header>
-      <Editor value={code} lang={kind} label={`${label} 코드 칸`} onChange={setCode} onRun={run} onFocus={warm} version={ver} />
+      <Editor value={code} lang={kind} label={`${label} 코드 칸`} onChange={edit} readOnly={busy} onRun={run} onFocus={warm} version={ver} />
       <div className="pc-bar">
         {busy ? (
           <button type="button" className="btn" onClick={() => engine(kind).stop()}>
@@ -140,12 +152,12 @@ export default function PracticeCell({ dir, kind, cell, size }: { dir: string; k
             멈추기
           </button>
         ) : (
-          <button type="button" className="btn pri" onClick={run} onPointerEnter={warm} onFocus={warm}>
+          <button type="button" className="btn pri" onClick={run} disabled={!available} onPointerEnter={warm} onFocus={warm}>
             <Play aria-hidden="true" />
             실행
           </button>
         )}
-        <button type="button" className="btn" onClick={reset} disabled={busy || (code === cell.code && out === null)}>
+        <button type="button" className="btn" onClick={reset} disabled={busy || (code === cell.code && out === null && !note && !cmp)}>
           <RotateCcw aria-hidden="true" />
           처음으로
         </button>
@@ -176,7 +188,7 @@ export default function PracticeCell({ dir, kind, cell, size }: { dir: string; k
         </span>
       </div>
       {cell.diff && <p className="pc-diff">{cell.diff}</p>}
-      {note && <p className="pc-note">{note}</p>}
+      {note && <p className="pc-note" role="status">{note}</p>}
       {(out !== null || cmp) && (
         <div className={`pc-res${cmp ? " two" : ""}`}>
           {out !== null && (

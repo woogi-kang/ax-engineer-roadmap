@@ -1,0 +1,417 @@
+{
+ "v_switch": {
+  "proj": "vite",
+  "files": [
+   "src/App.tsx"
+  ],
+  "shots": {
+   "v_home": {
+    "url": "/",
+    "steps": []
+   },
+   "v_menu": {
+    "url": "/",
+    "steps": [
+     [
+      "click",
+      "button:text-is('메뉴')"
+     ]
+    ]
+   },
+   "v_about": {
+    "url": "/",
+    "steps": [
+     [
+      "click",
+      "button:text-is('소개')"
+     ]
+    ]
+   },
+   "v_reload": {
+    "url": "/",
+    "steps": [
+     [
+      "click",
+      "button:text-is('소개')"
+     ],
+     [
+      "reload"
+     ]
+    ]
+   }
+  }
+ },
+ "n_tpl": {
+  "proj": "next",
+  "files": [
+   "app/page.tsx",
+   "app/layout.tsx"
+  ],
+  "shots": {
+   "n_tpl": {
+    "url": "/"
+   }
+  }
+ },
+ "n_home": {
+  "proj": "next",
+  "files": [
+   "app/layout.tsx",
+   "app/page.tsx"
+  ],
+  "shots": {
+   "n_home": {
+    "url": "/"
+   },
+   "n_home_about404": {
+    "url": "/about"
+   }
+  }
+ },
+ "n_about": {
+  "proj": "next",
+  "files": [
+   "app/layout.tsx",
+   "app/page.tsx",
+   "app/about/page.tsx"
+  ],
+  "shots": {
+   "n_about": {
+    "url": "/about"
+   }
+  }
+ },
+ "n_menu_nopage": {
+  "proj": "next",
+  "files": [
+   "app/layout.tsx",
+   "app/page.tsx",
+   "app/about/page.tsx",
+   "app/menu/MenuList.tsx",
+   "data/menus.ts"
+  ],
+  "shots": {
+   "n_menu404": {
+    "url": "/menu"
+   },
+   "n_menulist404": {
+    "url": "/menu/MenuList"
+   }
+  }
+ },
+ "n_menu_page": {
+  "proj": "next",
+  "files": [
+   "app/layout.tsx",
+   "app/page.tsx",
+   "app/about/page.tsx",
+   "app/menu/page.tsx",
+   "data/menus.ts"
+  ],
+  "shots": {
+   "n_menu_static": {
+    "url": "/menu"
+   }
+  }
+ },
+ "n_err_files": {
+  "proj": "next",
+  "files": [
+   "app/layout.tsx",
+   "app/page.tsx",
+   "app/notice/Page.tsx",
+   "app/event/page.tsx"
+  ],
+  "shots": {
+   "n_notice404": {
+    "url": "/notice"
+   },
+   "n_event500": {
+    "url": "/event",
+    "overlay": true
+   }
+  }
+ },
+ "n_nested": {
+  "proj": "next",
+  "files": [
+   "app/layout.tsx",
+   "app/page.tsx",
+   "app/about/page.tsx",
+   "app/about/map/page.tsx"
+  ],
+  "shots": {
+   "n_map": {
+    "url": "/about/map"
+   }
+  }
+ },
+ "n_link_test": {
+  "proj": "next",
+  "files": [
+   "app/layout.tsx",
+   "app/page.tsx",
+   "app/about/page.tsx",
+   "app/menu/page.tsx",
+   "data/menus.ts"
+  ],
+  "shots": {
+   "lt_typed": {
+    "url": "/",
+    "steps": [
+     [
+      "fill",
+      "input",
+      "라떼 두 잔"
+     ]
+    ]
+   },
+   "lt_link": {
+    "url": "/",
+    "steps": [
+     [
+      "fill",
+      "input",
+      "라떼 두 잔"
+     ],
+     [
+      "net"
+     ],
+     [
+      "click",
+      "nav >> text=메뉴"
+     ]
+    ]
+   },
+   "lt_a": {
+    "url": "/",
+    "steps": [
+     [
+      "fill",
+      "input",
+      "라떼 두 잔"
+     ],
+     [
+      "net"
+     ],
+     [
+      "click",
+      "nav >> text=소개"
+     ]
+    ]
+   }
+  }
+ },
+ "n_nav": {
+  "proj": "next",
+  "files": [
+   "app/layout.tsx",
+   "app/page.tsx",
+   "app/about/page.tsx",
+   "data/menus.ts",
+   "app/menu/page.tsx"
+  ],
+  "shots": {
+   "nav_home": {
+    "url": "/"
+   },
+   "nav_menu": {
+    "url": "/",
+    "steps": [
+     [
+      "click",
+      "nav >> text=메뉴"
+     ]
+    ]
+   },
+   "nav_about": {
+    "url": "/",
+    "steps": [
+     [
+      "click",
+      "nav >> text=소개"
+     ]
+    ]
+   },
+   "nav_back": {
+    "url": "/",
+    "steps": [
+     [
+      "click",
+      "nav >> text=메뉴"
+     ],
+     [
+      "click",
+      "nav >> text=소개"
+     ],
+     [
+      "back"
+     ]
+    ]
+   }
+  }
+ },
+ "n_dyn_min": {
+  "proj": "next",
+  "files": [
+   "app/layout.tsx",
+   "app/page.tsx",
+   "app/about/page.tsx",
+   "data/menus.ts",
+   "app/menu/page.tsx",
+   "app/menu/[id]/page.tsx"
+  ],
+  "shots": {
+   "dm_2": {
+    "url": "/menu/2"
+   },
+   "dm_7": {
+    "url": "/menu/7"
+   },
+   "dm_abc": {
+    "url": "/menu/abc"
+   }
+  }
+ },
+ "n_dyn": {
+  "proj": "next",
+  "files": [
+   "app/layout.tsx",
+   "app/page.tsx",
+   "app/about/page.tsx",
+   "data/menus.ts",
+   "app/menu/page.tsx",
+   "app/menu/[id]/page.tsx"
+  ],
+  "shots": {
+   "d_list": {
+    "url": "/menu"
+   },
+   "d_click": {
+    "url": "/menu",
+    "steps": [
+     [
+      "net"
+     ],
+     [
+      "click",
+      "main >> text=라떼"
+     ]
+    ]
+   },
+   "d_1": {
+    "url": "/menu/1"
+   },
+   "d_99": {
+    "url": "/menu/99"
+   },
+   "d_badge": {
+    "url": "/menu/2",
+    "vh": 700,
+    "overlay": true,
+    "steps": [
+     [
+      "badge"
+     ]
+    ]
+   },
+   "d_share": {
+    "url": "/menu/3",
+    "steps": [
+     [
+      "reload"
+     ]
+    ]
+   }
+  }
+ },
+ "n_err_await": {
+  "proj": "next",
+  "files": [
+   "app/layout.tsx",
+   "app/page.tsx",
+   "app/about/page.tsx",
+   "data/menus.ts",
+   "app/menu/page.tsx",
+   "app/menu/[id]/page.tsx"
+  ],
+  "shots": {
+   "ea_2": {
+    "url": "/menu/2"
+   }
+  }
+ },
+ "n_err_cmp": {
+  "proj": "next",
+  "files": [
+   "app/layout.tsx",
+   "app/page.tsx",
+   "app/about/page.tsx",
+   "data/menus.ts",
+   "app/menu/page.tsx",
+   "app/menu/[id]/page.tsx"
+  ],
+  "shots": {
+   "ec_2": {
+    "url": "/menu/2"
+   }
+  }
+ },
+ "n_err_href": {
+  "proj": "next",
+  "files": [
+   "app/layout.tsx",
+   "app/page.tsx",
+   "app/about/page.tsx",
+   "data/menus.ts",
+   "app/menu/page.tsx",
+   "app/menu/[id]/page.tsx"
+  ],
+  "shots": {
+   "eh_click": {
+    "url": "/menu",
+    "steps": [
+     [
+      "click",
+      "main >> text=라떼"
+     ]
+    ]
+   }
+  }
+ },
+ "n_real": {
+  "proj": "next",
+  "files": [
+   "app/layout.tsx",
+   "app/page.tsx",
+   "app/about/page.tsx",
+   "data/menus.ts",
+   "app/menu/page.tsx",
+   "app/menu/[id]/page.tsx",
+   "app/about/map/page.tsx"
+  ],
+  "shots": {
+   "r_1": {
+    "url": "/menu/1"
+   },
+   "r_next": {
+    "url": "/menu/1",
+    "steps": [
+     [
+      "click",
+      "text=다음:"
+     ]
+    ]
+   },
+   "r_4": {
+    "url": "/menu/4"
+   },
+   "r_map": {
+    "url": "/about/map"
+   },
+   "r_home": {
+    "url": "/"
+   }
+  }
+ }
+}

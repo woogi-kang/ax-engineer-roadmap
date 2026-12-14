@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/77-js-spread-nullish/js-spread-nullish-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/77-js-spread-nullish/js-spread-nullish-slides.pdf) | [76 · JS 11: 예외 처리 (try, catch, finally, throw)](../76-js-try-catch) | [78 · JS 13: 동기와 비동기, 기다리는 일을 순서대로](../78-js-async) |
+| [브라우저로 열기](https://axroadmap.com/decks/77-js-spread-nullish/js-spread-nullish-slides.html) · [PDF 받기](https://axroadmap.com/decks/77-js-spread-nullish/js-spread-nullish-slides.pdf) | [76 · JS 11: 예외 처리 (try, catch, finally, throw)](../76-js-try-catch) | [78 · JS 13: 동기와 비동기, 기다리는 일을 순서대로](../78-js-async) |
 
 <!-- /curriculum:top -->
 

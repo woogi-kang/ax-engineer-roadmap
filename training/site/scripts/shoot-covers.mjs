@@ -14,7 +14,7 @@ const cur = JSON.parse(fs.readFileSync(path.join(ROOT, "curriculum.json"), "utf8
 const only = process.argv.slice(2);
 
 const jobs = [
-  ...cur.chapters.map((c) => ({ dir: c.dir, file: path.join(ROOT, c.dir, c.slides), out: `${c.dir.slice(0, 2)}.jpg` })),
+  ...cur.chapters.map((c) => ({ dir: c.dir, file: path.join(ROOT, c.dir, c.slides), out: `${c.dir.split("-")[0]}.jpg` })),
   ...cur.extras.map((e) => ({ dir: e.dir, file: path.join(ROOT, "extras", e.dir, e.slides), out: `x-${e.dir}.jpg` })),
 ].filter((j) => !only.length || only.includes(j.dir));
 

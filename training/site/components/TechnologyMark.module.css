@@ -1,0 +1,26 @@
+.mark {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: var(--mark-size, 38px);
+  height: var(--mark-size, 38px);
+  flex: none;
+  /* 검정·남색 로고도 어두운 화면에서 원래 색으로 읽을 수 있게 해요. */
+  background: #fff;
+  background: light-dark(transparent, #fff);
+  border-radius: 24%;
+  vertical-align: middle;
+}
+.mark img { display: block; width: 80%; height: 80%; object-fit: contain; }
+.mark img:first-child[data-tool="python"], .mark img:first-child[data-tool="docker"], .mark img:first-child[data-tool="nginx"] { width: 96%; height: 96%; }
+.mark img + img {
+  position: absolute;
+  width: 59%;
+  height: 59%;
+  right: -10%;
+  bottom: -9%;
+  background: #fff;
+  padding: 5%;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--line);
+}

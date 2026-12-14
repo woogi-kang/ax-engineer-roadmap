@@ -8,11 +8,11 @@
 
 An **AX Engineer** identifies work AI can help with, integrates it into existing systems and evaluates the results. The engineer and the process owner decide which steps to automate and where people need to make decisions. AX stands for AI Transformation. Titles and responsibilities vary by organization.
 
-This repository contains the learning platform, 87 introductory chapters in Korean and an engineering roadmap in Korean and English.
+This repository contains the learning platform, introductory programming lessons in Korean and an engineering roadmap in Korean and English.
 
 | Start with a question | Try it |
 | --- | --- |
-| Can I run code without a local setup? | Open [Python basics](https://axroadmap.com/chapters/12-python-basics/), select **바로 쳐 보기** and change `americano` in the café exercise. Check the total and the change due. |
+| Can I run code without a local setup? | Open [Python basics](https://axroadmap.com/chapters/12-python-basics/#practice), go to **바로 쳐 보기** and change `americano` in the café exercise. Check the total and the change due. |
 | What should I study next? | Browse the [course index](../training/README.md) or [explore the lessons online](https://axroadmap.com/lectures/). |
 | How do I apply AI at work? | Read [the role of an AX engineer](../training/site/content/ax/role.md) and decide which replies to automate in the [support exercise](../training/site/public/ax/support/lesson.md). Both are in Korean. |
 | Which decisions should stay with a person? | Follow the [customer feedback exercise](#classify-customer-feedback) below. |

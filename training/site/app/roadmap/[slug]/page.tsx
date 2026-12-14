@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import GithubSlugger from "github-slugger";
 import { load, type Chapter } from "@/lib/content";
 import { roadmap, topicBySlug, ghBlob, ROADMAP_URL, type Topic } from "@/lib/roadmap";
 import { links, topicChapters } from "@/lib/links";
@@ -158,9 +159,19 @@ export default async function TopicPage({ params }: Params) {
     if (flow) flowTitle = findSec(secs, /책임의 끝/)?.title.replace(/^\d+\.\s*/, "") ?? (t.slug === "competency-map" ? "영역이 이어지는 순서" : "반복해서 나타난 공통 책임");
   }
   const cards = t.kind === "doc" ? docCards(t, secs) : null;
-  const rest = secs.map((s, n) => ({ s, n })).filter(({ s }) => !used.has(s));
-  const restHtml = await Promise.all(rest.map(({ s }) => secHtml(t, s.md)));
-  const leadHtml = lead ? await secHtml(t, lead.md) : "";
+  const slugger = new GithubSlugger();
+  const rest = secs.map((s, n) => ({ s, n, anchor: slugger.slug(s.title) })).filter(({ s }) => !used.has(s));
+  // Each Markdown fragment starts its own heading counter. Reserve IDs in page order.
+  const seen = new Set(rest.flatMap(({ anchor, n }) => [anchor, `sec-${n}`]));
+  const uniqueHeadings = (html: string) =>
+    html.replace(/(<h[1-6] id=")([^"]+)"/g, (_, prefix, id) => {
+      let key = id;
+      for (let suffix = 1; seen.has(key); suffix++) key = `${id}-${suffix}`;
+      seen.add(key);
+      return `${prefix}${key}"`;
+    });
+  const leadHtml = lead ? uniqueHeadings(await secHtml(t, lead.md)) : "";
+  const restHtml = (await Promise.all(rest.map(({ s }) => secHtml(t, s.md)))).map(uniqueHeadings);
   const tmpls = templateLinks(t);
   const siblings = stage.topics;
   const i = r.topics.indexOf(t);
@@ -310,9 +321,9 @@ export default async function TopicPage({ params }: Params) {
             </a>
           }
         />
-        {rest.map(({ s, n }, k) => (
-          <details key={s.title} id={`sec-${n}`}>
-            <summary>
+        {rest.map(({ s, n, anchor }, k) => (
+          <details key={anchor} id={`sec-${n}`}>
+            <summary id={anchor}>
               {s.title}
               <Ic n="chevron-down" />
             </summary>

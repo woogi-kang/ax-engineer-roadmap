@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/92-react-fetch/react-fetch-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/92-react-fetch/react-fetch-slides.pdf) | [91 · React 12: useEffect와 localStorage로 장바구니 지키기](../91-react-localstorage) | [93 · React 14: 서버 데이터의 loading과 error 다루기](../93-react-loading-error) |
+| [브라우저로 열기](https://axroadmap.com/decks/92-react-fetch/react-fetch-slides.html) · [PDF 받기](https://axroadmap.com/decks/92-react-fetch/react-fetch-slides.pdf) | [91 · React 12: useEffect와 localStorage로 장바구니 지키기](../91-react-localstorage) | [93 · React 14: 서버 데이터의 loading과 error 다루기](../93-react-loading-error) |
 
 <!-- /curriculum:top -->
 

@@ -1,6 +1,6 @@
 # 학습 사이트 (site/)
 
-AX 엔지니어 로드맵과 기초 강의를 한곳에 모은 공개 학습 사이트예요. Next.js(App Router, TypeScript)를 정적 파일로만 내보내 Cloudflare Pages에 올려요. [운영 사이트](https://axroadmap.com/)와 [라이선스 안내](../../NOTICE.md)를 확인하세요.
+AX 엔지니어 로드맵과 기초 강의를 한곳에 모은 공개 학습 사이트예요. Next.js로 정적 페이지를 만들고 PDF는 Pages Functions에서 R2에 연결해요. [운영 사이트](https://axroadmap.com/)와 [라이선스 안내](../../NOTICE.md)를 확인하세요.
 
 디자인 기준은 핸드북 스타일이에요(색과 크기는 `app/tokens.css`). 그림(로고, 표지, 아이콘)은 크게, 글은 짧게 두고 긴 설명은 "펼쳐 보기" 안에 넣어요.
 
@@ -18,7 +18,7 @@ npm run typecheck
 python3 scripts/test_ax_projects.py  # 다운로드용 실습 세 가지를 가상 데이터로 검사해요
 npm run dev      # http://localhost:3000 (그림을 복사한 뒤 켜요)
 npm run build    # out/에 정적 파일을 만들고, 페이지가 빠짐없이 생겼는지 세고, Python과 SQL을 실행해 수업 출력과 견주고 AX 실습과 검색 링크를 확인해요
-python3 -m http.server 8766 --directory out --bind 127.0.0.1 &   # 만든 사이트 띄우기
+PORT=8766 npm run preview &   # PDF 다운로드도 확인하려면 먼저 필요한 PDF를 복원하세요.
 # 선택 검사에는 Playwright와 Chromium이 필요해요.
 # npm install --no-save --package-lock=false playwright && npx playwright install chromium
 npm run qa       # 모든 화면을 1440, 390 폭으로 열어 넘침, 오류, 깨진 링크를 찾아요 (THEME=dark 로 어두운 화면)
@@ -29,9 +29,11 @@ npm run qa:click # 찾기, 거르기, 플레이어, 실습 칸, 확인 문제, �
 
 저장소 루트에 로드맵과 강의 자료를 함께 체크아웃해요. 사이트의 작업 디렉터리는 `training/site`, 빌드 명령은 `npm run build`, 결과 폴더는 작업 디렉터리 기준 `out`이에요. Node.js 26을 사용하세요. Pages 환경에서는 Python으로 퀴즈 정답을 실행하는 단계만 건너뛰므로 병합 전 GitHub Actions의 `Validate training site` 결과를 확인하세요.
 
-Git 이력이 일부만 있는 환경에서는 챕터를 처음 추가한 날짜를 알 수 없어 새 챕터 표시를 생략해요. 업데이트 노트는 그대로 보여요.
+새 강의 표시는 `training/course-source.json`의 `published`에 기록한 최초 공개일을 기준으로 7일 동안 붙어요.
 
-기존 학생용 GitHub Pages 주소는 `training/curriculum.json`에서 유지해요. 운영 도메인을 옮기기 전 미리보기에서 기존 챕터 URL과 PDF, Python·SQL 실행, HTML 미리보기, AX 프로젝트 다운로드를 확인하세요. 장애가 생기면 직전 배포로 되돌릴 수 있도록 기존 연결 정보를 보관하세요.
+슬라이드와 PDF는 모두 이 사이트의 `/decks/`에서 열려요. 미리보기와 운영 환경에 R2 바인딩 `COURSE_PDFS`를 설정하고 `functions/`도 함께 배포하세요. [강의 한 편을 만드는 법](../COURSE-WORKFLOW.md)에서 교안 제작부터 PDF 업로드와 운영 확인까지 순서대로 볼 수 있어요. 전환 전에는 미리보기에서 슬라이드 목차와 특정 쪽 링크, 플레이어 안팎의 PDF 버튼, Python·SQL 실행, HTML 미리보기, AX 프로젝트 다운로드를 확인하세요.
+
+빌드 로그에서 배포 파일 수와 용량, 가장 큰 파일, R2에 따로 보관하는 PDF 용량을 확인할 수 있어요. 파일 수가 16,000개 이상이거나 한 파일이 20 MiB 이상이면 경고가 나와요. [Cloudflare Pages 무료 플랜 한도](https://developers.cloudflare.com/pages/platform/limits/)의 80%에 해당해요.
 
 ## 내용이 오는 곳
 
@@ -41,14 +43,16 @@ Git 이력이 일부만 있는 환경에서는 챕터를 처음 추가한 날짜
 | --- | --- |
 | AX 강의, 에이전트 심화, 실무 프로젝트 | `content/ax/`, `content/harness/`, `public/ax/` (목차, 퀴즈와 연결 정보는 `lib/ax.ts`) |
 | 강의 단계, 묶음, 레벨, 챕터, 꿀팁, 소식 | `training/curriculum.json` |
+| 목록의 단계별 표시와 짧은 목표 | `content/course-display.json` |
+| 슬라이드 쪽 번호, 예측 문제, 해설 | `content/experiments.json` |
 | 챕터 교안, 학습 목표, 구성(파트와 쪽) | 챕터 `README.md` (`lib/chapter.ts`) |
-| 슬라이드, PDF | 덱 HTML과 PDF (`scripts/copy-assets.mjs`가 `public/decks/`로 복사해요. 레포 원본과 GitHub Pages 덱, PDF는 그대로예요) |
+| 슬라이드, PDF | 빌드할 때 HTML을 `public/decks/`로 복사해요. PDF는 `pdf-manifest.json`에 등록한 버전만 R2에서 불러와요. |
 | 로드맵 5단계, 주제 문서, 업무 사례, 공개 사례, 실패·중단 사례, 템플릿, 채용 현황, 용어 사전 | [저장소 루트](../../README.md) (다른 작업본은 `ROADMAP_DIR`로 지정) |
 | 챕터 실습 칸(바로 쳐 보기) | 챕터 폴더의 `practice.json` (`scripts/practice/`의 스크립트가 수업 출력에서 만들어요. 형식과 만드는 법은 `scripts/practice/README.md`) |
 | 로드맵 주제와 강의 챕터 잇기 | `content/roadmap-links.json` |
 | 덱 표지 그림 | `assets/covers/` (`npm run covers -- 폴더`로 찍어요. 표지의 옛 강의 이름은 사이트 이름으로 바꿔 찍어요) |
 | 파트 첫 장 그림 | `assets/parts/<폴더>/<쪽>.jpg`, 꿀팁은 `assets/parts/extras/<폴더>/` (`node scripts/shoot-parts.mjs [폴더]`로 찍어요. 덱이나 README 구성 표를 고치면 다시 찍어요) |
-| 도구 로고 | `assets/logos/` (devicon MIT 컬러 로고, uv, HTML5, React는 Simple Icons CC0) |
+| 도구 로고 | `assets/logos/` (devicon MIT 컬러 로고, uv, HTML5, React, Next.js는 Simple Icons CC0) |
 
 ## 주소
 
@@ -72,7 +76,7 @@ Git 이력이 일부만 있는 환경에서는 챕터를 처음 추가한 날짜
 | `app/tokens.css` | 색 토큰. 밝은 화면과 어두운 화면(`[data-theme="dark"]`) 두 벌 |
 | `app/globals.css` | 여러 화면이 같이 쓰는 모양(타일, 표지 카드, 펼쳐 보기, 거르기 버튼, 찾기 창) |
 | `components/ui.tsx` | `Ic`(lucide 아이콘 이름으로), `Ict`(아이콘 칸), `Logo`, `Cover`, `More`(펼쳐 보기), `Crumb`, `PageHead`, `SecHead`, `Diff` |
-| `components/` | `Lesson`(교안 절, `lib/lesson.ts`가 명령 카드, 문제 해결 카드, 코드 복사 버튼을 만들어요), `SideNav`, `SearchDialog`, `FilterChips`(거르기), `Player`(표지 뒤 덱), `LecCard`, `LibTiles` |
+| `components/` | `Lesson`(교안 절, `lib/lesson.ts`가 명령 카드, 문제 해결 카드, 코드 복사 버튼을 만들어요), `SideNav`, `SearchDialog`, `FilterChips`(거르기), `DeckLayout`(슬라이드와 목차), `ChapterBody`(스크롤 교안과 실습), `LecCard`, `LibTiles` |
 | `lib/` | `content.ts`(강의), `roadmap.ts`(로드맵 레포), `links.ts`, `chapter.ts`, `markdown.ts`, `search.ts`, `site.ts`(이름, 메뉴, 아이콘), `logos.ts` |
 | `scripts/` | `copy-assets.mjs`, `copy-engines.mjs`, `check-build.mjs`, `practice-check.mjs`, `shoot-covers.mjs`, `shoot-parts.mjs`, `qa.cjs`, `practice/`(실습 칸 데이터 만들기) |
 | `engines/` | 실습 칸 엔진 코드(파이썬 Pyodide, SQL PGlite, psql 화면 모양). 브라우저 워커와 `scripts/practice-check.mjs`가 같이 써요. `scripts/copy-engines.mjs`가 빌드 전에 `public/engines/`로 복사해요 |
@@ -85,7 +89,7 @@ Git 이력이 일부만 있는 환경에서는 챕터를 처음 추가한 날짜
 - 작업 브랜치를 최신 main과 동기화한 뒤 변경 사항을 확인해요.
 - 아이콘은 뜻이 있는 자리(단계, 기술 영역, 자료 묶음, 업무 분야)에만 써요. 색은 강조 파랑과 도구 로고 고유색만 써요.
 - 숫자와 사례는 저장소에 있는 값만 써요. 지어낸 숫자, 점검 질문, 출력은 넣지 않아요. 사이트에는 옛 과정 이름을 쓰지 않아요.
-- 챕터 화면의 실습 칸과 문제 칸 자리: `app/chapters/[dir]/page.tsx`가 교안 절 바로 위에서 `components/practice/ChapterPractice.tsx`(바로 쳐 보기, 코드 실행 영역)와 `components/quiz/ChapterQuiz.tsx`(확인 문제 영역)를 불러요. 두 영역은 그 폴더 안만 고치고 챕터 화면 파일은 건드리지 않아요. 내용이 없는 챕터는 `null`을 돌려줘요.
+- `components/ChapterBody.tsx`는 슬라이드와 교안을 먼저 보여 줘요. 실습 파일과 예측 문제는 본문에서 열고, 코드 실습과 확인 문제는 데이터가 있는 강의에서 본문 아래에 표시해요.
 - 올리기 전에 `npm run build`와 `npm run qa`가 문제 0건으로 끝나는지 보고, 고친 화면은 1440과 390 폭 스크린샷을 직접 열어 봐요(밝은 화면, 어두운 화면 모두).
 
 ## 확인 문제
