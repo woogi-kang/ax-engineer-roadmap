@@ -37,7 +37,7 @@ export function alignComments(code: string, lang: string): string {
   const mark = lang === "sql" ? "--" : ["javascript", "typescript", "tsx", "jsx", "json", "css"].includes(lang) ? "//" : "#";
   if (!["bash", "python", "sql", "yaml", "powershell", "javascript", "typescript", "tsx", "jsx", "nginx"].includes(lang)) return code;
   const lines = code.split("\n");
-  const re = new RegExp(`^(.*?\\S)(\\s{2,})(${mark.replace(/\//g, "\\/")}\\s.*)$`);
+  const re = new RegExp(`^(.*?\\S)(\\s{2,})(${mark.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")}\\s.*)$`);
   // 따옴표 안의 #은 설명이 아니에요
   const quoteSafe = (head: string) => (head.match(/["'`]/g)?.length ?? 0) % 2 === 0;
   const hits = lines.map((l) => {
@@ -137,6 +137,7 @@ export function rehypeHighlight() {
 }
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const escAttr = (s: string) => esc(s).replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 
 /** 문제 칸처럼 마크다운 밖의 코드 글을 색 칸 HTML(code 안쪽)로 바꿔요. 언어를 모르면 글자만 그대로 돌려줘요.
  *  "~/practice $ 명령"처럼 프롬프트가 있는 터미널 기록은 프롬프트를 초록, 명령만 그 언어 색으로 칠하고 출력 줄은 그대로 둬요. */
@@ -157,6 +158,6 @@ function toHtml(n: ElementContent): string {
   if (n.type !== "element") return "";
   const cls = (n.properties.className as string[] | undefined)?.join(" ");
   const style = n.properties.style as string | undefined;
-  const attrs = (cls ? ` class="${cls}"` : "") + (style ? ` style="${esc(style)}"` : "");
+  const attrs = (cls ? ` class="${escAttr(cls)}"` : "") + (style ? ` style="${escAttr(style)}"` : "");
   return `<${n.tagName}${attrs}>${n.children.map(toHtml).join("")}</${n.tagName}>`;
 }

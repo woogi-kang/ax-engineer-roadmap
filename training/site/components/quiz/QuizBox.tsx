@@ -6,7 +6,8 @@ export type ViewQ = { id: string; q: string; code?: string; codeHtml?: string; c
 export type ViewPart = { name: string; range: string; questions: ViewQ[] };
 
 const go = (page: number) => dispatchEvent(new CustomEvent("deck-go", { detail: page }));
-const strip = (html: string) => html.replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+/** 보기 길이를 잴 때만 써요(화면에 넣지 않아요). 태그와 문자 참조를 한 글자로 세요. */
+const textLength = (html: string) => html.replace(/<[^>]*>?/g, "").replace(/&[#\w]+;/g, "_").length;
 
 type Item = { q: ViewQ; part: number };
 
@@ -124,7 +125,7 @@ export default function QuizBox({ parts, no }: { parts: ViewPart[]; no: string }
               {item.q.codeHtml ? <code className="hl" dangerouslySetInnerHTML={{ __html: item.q.codeHtml }} /> : <code>{item.q.code}</code>}
             </pre>
           )}
-          <div className={`qz-choices${item.q.choices.every((c) => strip(c).length <= 26) ? " short" : ""}`} role="group" aria-label="보기">
+          <div className={`qz-choices${item.q.choices.every((c) => textLength(c) <= 26) ? " short" : ""}`} role="group" aria-label="보기">
             {item.q.choices.map((c, k) => {
               const state = !answered ? "" : k === item.q.answer ? "ok" : k === pick ? "no" : "dim";
               return (
@@ -175,7 +176,7 @@ export default function QuizBox({ parts, no }: { parts: ViewPart[]; no: string }
               <ol className="qz-wrong">
                 {wrong.map((i) => (
                   <li key={all[i].q.id}>
-                    <span className="qz-wq">{strip(all[i].q.q)}</span>
+                    <span className="qz-wq" dangerouslySetInnerHTML={{ __html: all[i].q.q }} />
                     <button type="button" className="qz-pg" onClick={() => go(all[i].q.page)}>
                       <Presentation aria-hidden="true" />
                       {all[i].q.page}쪽
