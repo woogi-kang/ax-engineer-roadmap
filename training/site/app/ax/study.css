@@ -1,10 +1,11 @@
-/* AX 엔지니어링 화면(/ax/, /ax/<주제>/, /ax/projects/<프로젝트>/, /ax/lab/). 값은 tokens.css의 디자인 시스템 v1만 써요.
+/* AX 엔지니어링 목록과 강의, 실습 화면. 값은 tokens.css의 디자인 시스템 v1만 써요.
    폭은 .main이 정해요. 글이 긴 부분만 --w-text로 줄여요. */
 .ax-study [id] { scroll-margin-top: calc(var(--top-h) + var(--sp-5)); }
 .ax-study :is(input, select, textarea) { font: inherit; color: inherit; }
 .ax-study :is(button, select) { cursor: pointer; }
 .ax-study button:disabled { cursor: default; }
 .ax-study svg { flex-shrink: 0; }
+.ax-study .row .tx { overflow-wrap: anywhere; }
 
 /* 강의 본문: 도입 → 도해 → 교안 */
 .ax-intro { color: var(--sub); font-size: var(--fs-lede); line-height: var(--lh-body); max-width: var(--w-text); }

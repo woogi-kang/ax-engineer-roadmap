@@ -1,4 +1,5 @@
 import { lessons, projects, advanced } from "./ax";
+import { scenarios } from "./ax-scenarios";
 // 찾기 창이 읽는 목록을 만들어요. 빌드할 때 /search.json 한 파일로 나가요.
 import { load } from "./content";
 import { roadmap, readRm } from "./roadmap";
@@ -40,6 +41,9 @@ export function searchItems(): SearchItem[] {
     { t: LIB_NAME.jobs, s: "채용", h: LIB_HREF.jobs, k: "채용 공고 AI AX 에이전트 FDE" },
     ...FOOTER_LINKS.map(([t, h]) => ({ t, h, s: "이용 정보" })),
     { t: "AX 엔지니어링", s: "AX 실무", h: "/ax/" },
+    { t: "AX 엔지니어의 첫 출근", s: "AX 실무", h: "/ax/first-week/", k: "입사 첫 주 면담 인터뷰 제안서 마케팅 운영 개발" },
+    { t: "기업별 실무 시뮬레이션", s: "AX 실무", h: "/ax/scenarios/", k: "가상 회사 상황별 실습" },
+    ...scenarios.map(s => ({ t: s.title, s: "기업별 실무 시뮬레이션", h: `/ax/scenarios/${s.slug}/`, k: [s.task, s.summary, s.stack, s.policy].join(" ") })),
     { t: "우리 회사에 맞는 AI 설계하기", s: "AX 설계 실습", h: "/ax/lab/", k: "예산 내부망 GPU" },
     { t: "에이전트 심화", s: "실전 심화", h: "/tips/#harness" },
     ...lessons.map((l) => ({ t: l.title, s: "AX 엔지니어링", h: `/ax/${l.slug}/`, k: l.summary })),

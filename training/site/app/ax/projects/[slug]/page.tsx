@@ -36,7 +36,7 @@ export default async function Project({params}: Props) {
   const {slug, title, summary} = project;
   const [intro, solution] = await projectText(slug);
   const to = (n: number) => ({href: `/ax/projects/${projects[n].slug}/`, title: projects[n].title});
-  const prev = i > 0 ? {label: "이전 프로젝트", ...to(i - 1)} : {label: "이전", href: "/ax/", title: "프로젝트 목록"};
+  const prev = i > 0 ? {label: "이전 프로젝트", ...to(i - 1)} : {label: "이전", href: "/ax/#projects", title: "프로젝트 목록"};
   const next = i < projects.length - 1 ? {label: "다음 프로젝트", ...to(i + 1)} : {label: "다음", href: "/cases/", title: "다른 업무에 적용하기"};
   return (
     <div className="ax-study">

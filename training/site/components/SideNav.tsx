@@ -1,3 +1,4 @@
+import { axNumber, lessons } from "@/lib/ax";
 import { navData } from "@/lib/nav";
 import { Logo } from "./ui";
 import NavLink from "./NavLink";
@@ -18,9 +19,18 @@ export default function SideNav() {
       </NavLink>
 
       <h4>AX 실무</h4>
-      <NavLink href="/ax/" exact={false}>
-        AX 엔지니어링
-      </NavLink>
+      <NavLink href="/ax/">AX 엔지니어링</NavLink>
+      <NavGroup hrefs={[]} prefix="/ax/">
+        <NavLink href="/ax/first-week/">첫 출근</NavLink>
+        <NavLink href="/ax/scenarios/" exact={false}>기업별 실무 시뮬레이션</NavLink>
+        {lessons.map((l, i) => (
+          <NavLink key={l.slug} href={`/ax/${l.slug}/`}>
+            <span className="n">{axNumber(i)}</span>{l.title}
+          </NavLink>
+        ))}
+        <NavLink href="/ax/#projects">실무 프로젝트</NavLink>
+        <NavLink href="/ax/lab/">기업 환경 설계 실습</NavLink>
+      </NavGroup>
       <NavLink href="/tips/" exact={false}>
         실전 심화
       </NavLink>

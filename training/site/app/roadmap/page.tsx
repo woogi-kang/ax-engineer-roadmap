@@ -13,10 +13,10 @@ export const metadata: Metadata = { title: "로드맵" };
 const paths = [
   { title: "개발이 처음이에요", goal: "주문 파일에서 결제 금액을 계산하는 프로그램을 만들어요.",
     steps: [["터미널", "/chapters/01-linux-terminal/"], ["파이썬 설치", "/chapters/09-python-uv/"], ["파이썬 기초", "/chapters/12-python-basics/"], ["보고서 자동화", "/ax/projects/report/"]] },
-  { title: "개발은 해 봤는데 어디에 AI를 써야 할지 모르겠어요", goal: "반품 문의를 분류하고 잘못된 안내 없이 얼마나 시간을 아낄 수 있는지 재요.",
-    steps: [["AX의 역할", "/ax/role/"], ["업무 분석", "/ax/analysis/"], ["모델 평가", "/ax/models/"], ["문의 처리", "/ax/projects/support/"]] },
+  { title: "개발은 해 봤는데 어디에 AI를 써야 할지 모르겠어요", goal: "회사에서 먼저 바꿀 일을 고르고 반품 문의에 잘못된 안내 없이 얼마나 시간을 아낄 수 있는지 재요.",
+    steps: [["첫 출근", "/ax/first-week/"], ["업무 분석", "/ax/analysis/"], ["모델 평가", "/ax/models/"], ["문의 처리", "/ax/projects/support/"]] },
   { title: "회사 데이터를 외부에 보낼 수 없어요", goal: "직원별로 열람 가능한 규정을 찾고 내부에서 처리할 방법을 결정해요.",
-    steps: [["로컬 LLM", "/ax/local/"], ["기업 환경 설계", "/ax/lab/"], ["사내 지식 검색", "/ax/projects/intranet/"]] },
+    steps: [["데이터 사용 정책", "/ax/enterprise/"], ["로컬 LLM", "/ax/local/"], ["기업 환경 설계", "/ax/lab/"], ["사내 지식 검색", "/ax/projects/intranet/"]] },
   { title: "팀에서 에이전트를 운영하고 싶어요", goal: "어떤 동작에 승인을 받을지 정하고 문제가 생기면 자동화를 중단해요.",
     steps: [["워크플로우", "/ax/workflow/"], ["하네스 설정", "/tips/#harness"], ["운영 검증", "/ax/operations/"], ["업무 사례", "/cases/"]] },
 ];

@@ -1,0 +1,15 @@
+.scenario-brief, .scenario-review { max-width: var(--w-text); }
+.scenario-brief dl { margin: 0; border-block: 1px solid var(--line2); }
+.scenario-brief dl > div { display: grid; grid-template-columns: 7em 1fr; gap: var(--sp-3); padding-block: var(--sp-3); }
+.scenario-brief dl > div + div { border-top: 1px solid var(--line); }
+.scenario-brief dt { font-size: var(--fs-ui); font-weight: var(--fw-semibold); }
+.scenario-brief dd { margin: 0; color: var(--sub); font-size: var(--fs-ui); }
+.scenario-brief > p { margin-top: var(--sp-2); color: var(--mute); font-size: var(--fs-sm); }
+.scenario-step.ax-check { margin-top: var(--sp-10); }
+.scenario-step .sh h2 { margin: 0; }
+.scenario-step [role="status"] { scroll-margin-bottom: var(--sp-6); }
+.scenario-review { margin-top: var(--sp-6); }
+.scenario-review p { margin-top: var(--sp-2); }
+@media (max-width: 560px) {
+  .scenario-brief dl > div { grid-template-columns: 1fr; gap: var(--sp-1); }
+}

@@ -14,7 +14,7 @@ This repository contains the learning platform, introductory programming lessons
 | --- | --- |
 | Can I run code without a local setup? | Open [Python basics](https://axroadmap.com/chapters/12-python-basics/#practice), go to **바로 쳐 보기** and change `americano` in the café exercise. Check the total and the change due. |
 | What should I study next? | Browse the [course index](../training/README.md) or [explore the lessons online](https://axroadmap.com/lectures/). |
-| How do I apply AI at work? | Read [the role of an AX engineer](../training/site/content/ax/role.md) and decide which replies to automate in the [support exercise](../training/site/public/ax/support/lesson.md). Both are in Korean. |
+| How do I apply AI at work? | Read [the role of an AX engineer](../training/site/content/ax/role.md) and use the [workplace systems inventory](toolkit/company-environment.md) to scope a first project. Decide which replies to automate in the [support exercise](../training/site/public/ax/support/lesson.md). The lesson and exercise are in Korean. |
 | Which decisions should stay with a person? | Follow the [customer feedback exercise](#classify-customer-feedback) below. |
 | Can I use the practice engine with my own lessons? | See the [standalone test](#build-the-learning-site) and [licensing terms](../NOTICE.md). |
 
@@ -231,6 +231,7 @@ These forms capture decisions, responsibilities, and verification results that a
 
 | When to use | Template |
 |---|---|
+| Checking systems and data permissions | [Workplace systems inventory](toolkit/company-environment.md) |
 | Finding candidate workflows | [Workflow discovery card](toolkit/workflow-discovery-card.md) · [Use-case scorecard](toolkit/use-case-scorecard.md) |
 | Agreeing on goals, permissions, approvals, and stop criteria | [Workflow execution rules](toolkit/execution-contract.md) |
 | Testing small and recording results | [Experiment card](toolkit/experiment-card.md) · [Evidence ledger](toolkit/evidence-ledger.md) |

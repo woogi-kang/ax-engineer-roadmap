@@ -14,7 +14,7 @@
 | --- | --- |
 | 설치 없이 코드를 실행할 수 있나요? | [파이썬 기초](https://axroadmap.com/chapters/12-python-basics/#practice)의 **바로 쳐 보기**에서 카페 주문 예제의 `americano` 값을 바꿔 보세요. 합계와 잔돈이 얼마가 됐나요? |
 | 무엇부터 공부할까요? | [교안 목록](training/README.md)에서 슬라이드와 PDF를 찾거나 [온라인 강의](https://axroadmap.com/lectures/)를 순서대로 따라가세요. |
-| 회사 업무에 AI를 어떻게 적용할까요? | [AX 엔지니어의 역할](training/site/content/ax/role.md)을 읽고 [고객 문의 처리 실습](training/site/public/ax/support/lesson.md)에서 자동으로 답할 범위를 정해 보세요. |
+| 회사 업무에 AI를 어떻게 적용할까요? | [AX 엔지니어의 역할](training/site/content/ax/role.md)을 읽고 [회사 업무 환경 조사표](toolkit/company-environment.md)에 첫 과제의 범위를 적어 보세요. [고객 문의 처리 실습](training/site/public/ax/support/lesson.md)에서 자동으로 답할 범위를 정해 보세요. |
 | 사람에게 어떤 판단을 맡겨야 할까요? | 아래 [고객 문의 분류 실습](#고객-문의-분류-실습)에서 담당자가 검토할 문의를 찾아보세요. |
 | 내 수업에도 실습 엔진을 쓸 수 있나요? | [독립 실행 검사](#학습-사이트-실행하기)와 [이용 조건](NOTICE.md)을 확인하세요. |
 
@@ -231,6 +231,7 @@ python3 -m http.server 8766 --bind 127.0.0.1 --directory out
 
 | 언제 쓰나요 | 템플릿 |
 |---|---|
+| 도구와 자료 사용 범위를 확인할 때 | [회사 업무 환경 조사표](toolkit/company-environment.md) |
 | 바꿀 업무 후보를 찾을 때 | [업무 발굴 카드](toolkit/workflow-discovery-card.md) · [업무 후보 평가표](toolkit/use-case-scorecard.md) |
 | 목표·권한·승인·중단 기준을 합의할 때 | [업무 실행 규칙](toolkit/execution-contract.md) |
 | 작게 시험하고 결과를 남길 때 | [실험 카드](toolkit/experiment-card.md) · [근거 기록](toolkit/evidence-ledger.md) |

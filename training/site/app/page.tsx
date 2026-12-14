@@ -9,7 +9,7 @@ import "./pathways.css";
 
 const paths = [
   { href: "/lectures/", title: "개발 기초", text: "파이썬과 SQL로 데이터를 다루고 React로 웹 앱을 만들어요." },
-  { href: "/ax/", title: "AX 엔지니어링", text: "반복 업무를 분석하고 자동화한 뒤 얼마나 나아졌는지 검증해요." },
+  { href: "/ax/", title: "AX 엔지니어링", text: "회사에 합류해 첫 과제를 고르고 업무가 얼마나 나아졌는지 검증해요." },
   { href: "/tips/", title: "실전 심화", text: "에이전트의 스킬과 훅을 설정하고 팀의 승인 절차를 연결해요." },
 ];
 

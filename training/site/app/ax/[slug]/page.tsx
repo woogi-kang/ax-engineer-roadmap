@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ChevronRight } from "lucide-react";
+import { ghBlob, readRmJson, roadmap } from "@/lib/roadmap";
+import { scenarios } from "@/lib/ax-scenarios";
+import StudyRows, { type StudyLink } from "../StudyRows";
 import { PageHead, SecHead } from "@/components/ui";
 import AxQuiz from "@/components/AxQuiz";
 import { advanced, axNumber, lessons, projects } from "@/lib/ax";
@@ -17,6 +19,23 @@ export async function generateMetadata({params}: Props) {
   return {title, description: summary};
 }
 
+// 직무 해설은 당시 확인한 공고예요. 모집 중인 자리로 오해하지 않게 기록 날짜를 함께 보여 줘요.
+function evidence({ caseId, jobId }: typeof lessons[number]): StudyLink[] {
+  const { publicCases, failures } = roadmap();
+  const item = publicCases.find(c => c.id === caseId) ?? failures.find(c => c.id === caseId);
+  type Job = { id: string; company: string; title_original: string; added_at: string };
+  const job = readRmJson<{ postings: Job[] }>("research/hiring-signals.json").postings.find(p => p.id === jobId);
+  if (!item || !job) throw new Error(`AX 강의에 연결한 사례와 공고를 확인하세요. ${caseId}, ${jobId}`);
+  const record = "w" in item
+    ? { href: `/library/public/${item.id}/`, title: item.org, summary: `공개 AX 사례 · ${item.w}` }
+    : { href: `/library/failures/${item.id}/`, title: item.org, summary: `실패·중단 사례 · ${item.domain}` };
+  return [
+    record,
+    { href: ghBlob(`research/hiring-signals.md#${job.id.toLowerCase()}`), title: `${job.company} · ${job.title_original}`,
+      summary: `채용공고 기록 · ${job.added_at} · GitHub에서 담당 업무와 자격 요건을 읽어 보세요.` },
+  ];
+}
+
 export default async function Lesson({params}: Props) {
   const lesson = find((await params).slug);
   const i = lessons.indexOf(lesson);
@@ -24,15 +43,18 @@ export default async function Lesson({params}: Props) {
   const project = projects.find(p => p.slug === lesson.project)!;
   const extra = advanced.find(h => h.slug === lesson.extra);
   const to = (n: number) => ({href: `/ax/${lessons[n].slug}/`, title: `${axNumber(n)} · ${lessons[n].title}`});
-  const prev = i ? {label: "이전 강의", ...to(i - 1)} : {label: "이전", href: "/ax/", title: "강의 목록"};
+  const prev = i ? {label: "이전 강의", ...to(i - 1)} : {label: "이전", href: "/ax/first-week/", title: "AX 엔지니어의 첫 출근"};
   const next = i + 1 < lessons.length ? {label: "다음 강의", ...to(i + 1)} : {label: "다음", href: "/ax/#projects", title: "프로젝트 선택"};
-  const practice = [
-    ...(["local", "enterprise"].includes(lesson.slug) ? [{href: "/ax/lab/", title: "우리 회사에 맞는 AI 설계하기", meta: "설계 실습"}] : []),
-    {href: `/ax/projects/${project.slug}/`, title: project.title, meta: "실무 프로젝트"},
-    ...(extra ? [{href: `/tips/harness/${extra.slug}/`, title: extra.title, meta: "실전 심화"}] : []),
+  const practice: StudyLink[] = [
+    ...scenarios.filter(s => s.lesson === lesson.slug).map(s => ({
+      href: `/ax/scenarios/${s.slug}/`, title: s.task, summary: `기업별 실무 시뮬레이션 · ${s.title}`,
+    })),
+    ...(["local", "enterprise"].includes(lesson.slug) ? [{href: "/ax/lab/", title: "우리 회사에 맞는 AI 설계하기", summary: "설계 실습"}] : []),
+    {href: `/ax/projects/${project.slug}/`, title: project.title, summary: "실무 프로젝트"},
+    ...(extra ? [{href: `/tips/harness/${extra.slug}/`, title: extra.title, summary: "실전 심화"}] : []),
   ];
   return (
-    <div className="ax-study">
+    <div className="ax-study chapter-reading">
       <PageHead crumb={[["AX 엔지니어링", "/ax/#lessons"], [`${axNumber(i)}강`]]} title={lesson.title} />
       <article className="ax-reading">
         <div className="ax-intro" dangerouslySetInnerHTML={{ __html: intro }}/>
@@ -42,14 +64,11 @@ export default async function Lesson({params}: Props) {
       <AxQuiz key={lesson.slug} quiz={lesson.quiz}/>
       <section className="sec">
         <SecHead title="이어서 실습하기" />
-        <nav className="rows" aria-label="이어서 실습하기">
-          {practice.map(p => (
-            <Link className="row" key={p.href} href={p.href}>
-              <span className="tx"><strong>{p.title}</strong><span>{p.meta}</span></span>
-              <ChevronRight className="go" aria-hidden />
-            </Link>
-          ))}
-        </nav>
+        <StudyRows label="이어서 실습하기" items={practice} />
+      </section>
+      <section className="sec">
+        <SecHead title="기업 사례와 채용공고" />
+        <StudyRows label="기업 사례와 채용공고" items={evidence(lesson)} />
       </section>
       <nav className="pn ax-pager" aria-label="이전, 다음 강의">
         <Link href={prev.href}><span><small>{prev.label}</small><b>{prev.title}</b></span></Link>

@@ -22,6 +22,7 @@ PORT=8766 npm run preview &   # PDF 다운로드도 확인하려면 먼저 필�
 # 선택 검사에는 Playwright와 Chromium이 필요해요.
 # npm install --no-save --package-lock=false playwright && npx playwright install chromium
 npm run qa       # 모든 화면을 1440, 390 폭으로 열어 넘침, 오류, 깨진 링크를 찾아요 (THEME=dark 로 어두운 화면)
+node scripts/qa-ax-week.cjs  # 입사 첫 주 면담, 조건 변경, 제안서 내려받기를 확인해요.
 npm run qa:click # 찾기, 거르기, 플레이어, 실습 칸, 확인 문제, 테마, 휴대폰 목차를 눌러 봐요
 ```
 
@@ -41,6 +42,7 @@ npm run qa:click # 찾기, 거르기, 플레이어, 실습 칸, 확인 문제, �
 
 | 사이트 | 원본 |
 | --- | --- |
+| 입사 첫 주 실습, 기업별 실무 시뮬레이션 | `app/ax/first-week/week.ts`, `lib/ax-scenarios.ts`에 실습용 회사와 제약 조건, 선택에 따른 설명을 적어요. |
 | AX 강의, 에이전트 심화, 실무 프로젝트 | `content/ax/`, `content/harness/`, `public/ax/` (목차, 퀴즈와 연결 정보는 `lib/ax.ts`) |
 | 강의 단계, 묶음, 레벨, 챕터, 꿀팁, 소식 | `training/curriculum.json` |
 | 목록의 단계별 표시와 짧은 목표 | `content/course-display.json` |
@@ -61,6 +63,7 @@ npm run qa:click # 찾기, 거르기, 플레이어, 실습 칸, 확인 문제, �
 | `/` | 교육 과정 세 가지, 실무 프로젝트 세 개, 로드맵과 소식 | 공통 |
 | `/start/`, `/glossary/` | 이 사이트가 누구를 위한 곳인지와 시작점, 용어 사전 | 공통 |
 | `/roadmap/`, `/roadmap/<주제>/` | 상황별 학습 경로 네 가지, 로드맵 5단계와 주제 | 로드맵 |
+| `/ax/first-week/`, `/ax/scenarios/`, `/ax/scenarios/<회사>/` | 부서별 면담과 첫 실험 제안서, 기업별 의사결정 실습 | AX 실무 |
 | `/ax/`, `/ax/<주제>/`, `/ax/projects/<프로젝트>/`, `/ax/lab/` | 도해와 퀴즈가 있는 강의, 실무 프로젝트, 설계 실습 | AX 실무 |
 | `/lectures/`, `/chapters/<폴더>/`, `/tips/`, `/extras/<폴더>/`, `/tips/harness/<주제>/` | 개발 기초 목록과 강의, 실전 심화(번외 강의와 에이전트 심화 목록), 번외 강의, 에이전트 심화 강의. `/tips/harness/`는 `/tips/#harness`로 보내요 | 강의 |
 | `/cases/` | 실무 프로젝트, 업무 사례와 양식을 한곳에서 보는 첫 화면 | 사례와 자료 |
@@ -86,6 +89,12 @@ npm run qa:click # 찾기, 거르기, 플레이어, 실습 칸, 확인 문제, �
 | `app/library/` | 업무 사례, 공개 AX 사례, 실패·중단 사례, 실무 템플릿을 탭으로 연결해요. 채용 현황은 머리글 메뉴에서 열어요. 모양은 `library.css`, 데이터는 `lib/library.ts`(case.json, 공개·실패 사례 JSON, 월간 채용 JSON, 직무 해설과 추가 공고), 거르기는 `components/LibFilter.tsx`(묶음 여러 개와 찾기 칸, 주소 뒤 `?키=값`), 복사 버튼은 `components/CopyText.tsx` |
 
 채용 현황의 전체 목록은 월별 자료와 [직무 해설](../../research/hiring-signals.json), [추가 수집분](../../research/hiring-additions.json)을 합쳐요. 같은 잡코리아 번호로 연결한 해설은 월간 공고에 한 번만 표시해요. 새 자료를 넣을 때는 기존 번호와 출처를 대조하고 보류·미채택 기록을 따로 남겨요. 저장소 루트에서 `npm run test:hiring`으로 중복과 분류를 검사할 수 있어요.
+
+## AX 엔지니어링 과정
+
+첫 출근 실습과 기업별 실무 시뮬레이션은 가상 상황이에요. 제안서에 쓴 내용은 현재 화면에서만 관리하고 사용자가 Markdown으로 내려받아요. 별도 계정이나 외부 AI 연결은 필요 없어요.
+
+강의 순서는 `lib/ax.ts`의 `lessonGroups`에서 정해요. 번호가 바뀌어도 기존 강의 주소는 유지해요. 강의의 `caseId`는 공개 사례 또는 실패·중단 사례, `jobId`는 당시 채용공고 해설을 가리켜요. 회사별 실습은 `lesson`과 `project`에 강의와 프로젝트의 주소 이름을 적어요. 빌드 후 `node scripts/check-ax.mjs`로 검색 색인과 링크, 확인 문제를 다시 검사할 수 있어요.
 
 ## 여러 작업이 동시에 고칠 때
 

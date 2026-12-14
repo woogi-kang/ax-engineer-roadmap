@@ -1,0 +1,19 @@
+.heading { outline: none; }
+.heading > p { margin-bottom: var(--sp-1); }
+.note { max-width: var(--w-text); margin-bottom: var(--sp-4); color: var(--sub); }
+.option { cursor: pointer; }
+.option input { margin: var(--sp-1) 0 0; align-self: flex-start; width: var(--sp-4); height: var(--sp-4); flex-shrink: 0; accent-color: var(--ac); cursor: pointer; }
+.option:is(:hover, :has(input:checked)) strong, .interview summary:hover strong { color: var(--ac); }
+.interview summary { cursor: pointer; list-style: none; }
+.interview summary::-webkit-details-marker { display: none; }
+.interview[open] svg { transform: rotate(90deg); }
+.interview p { max-width: var(--w-text); margin: 0 0 var(--sp-4); }
+.hint { margin-top: var(--sp-3); color: var(--sub); font-size: var(--fs-ui); max-width: var(--w-text); }
+.feedback:not(:empty) { margin-top: var(--sp-4); max-width: var(--w-text); }
+.feedback strong { color: var(--warn); }
+.field { display: grid; gap: var(--sp-2); max-width: var(--w-text); margin-top: var(--sp-5); font-weight: var(--fw-semibold); }
+.workshop .field textarea { display: block; width: 100%; min-width: 0; padding: var(--sp-3); border: 1px solid var(--line2); border-radius: var(--r-m); background: var(--card); resize: vertical; font-weight: var(--fw-regular); }
+.workshop .actions { margin-top: var(--sp-6); }
+.workshop .actions button:disabled { background: var(--hover); color: var(--mute); border-color: var(--line2); filter: none; }
+.workshop .notes { margin-top: var(--sp-5); max-width: var(--w-text); }
+.workshop .notes p + p { margin-top: var(--sp-3); }

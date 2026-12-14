@@ -8,10 +8,12 @@ import Agents from "./Agents";
 import Workflow from "./Workflow";
 import Enterprise from "./Enterprise";
 import Operations from "./Operations";
+import { Environment, Adoption, Priority, Sourcing, Rollout } from "./Fieldwork";
 
 const graphics = {
-  role: Role, analysis: Analysis, automation: Automation, models: Models, local: Local,
-  knowledge: Knowledge, agents: Agents, workflow: Workflow, enterprise: Enterprise, operations: Operations,
+  role: Role, environment: Environment, adoption: Adoption, enterprise: Enterprise, analysis: Analysis,
+  priority: Priority, models: Models, sourcing: Sourcing, automation: Automation, knowledge: Knowledge,
+  agents: Agents, workflow: Workflow, local: Local, operations: Operations, rollout: Rollout,
 };
 
 export default function LessonGraphic({slug}: {slug: string}) {

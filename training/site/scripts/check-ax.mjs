@@ -3,15 +3,18 @@ import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
 
-const { lessons, projects, advanced } = createRequire(import.meta.url)("../lib/ax.ts");
+const require = createRequire(import.meta.url);
+const { lessons, projects, advanced } = require("../lib/ax.ts");
+const { scenarios } = require("../lib/ax-scenarios.ts");
 const out = path.resolve(import.meta.dirname, "../out");
-const pages = new Set(["/cases/", "/roadmap/", "/tips/", "/ax/", "/ax/lab/"]);
+const pages = new Set(["/cases/", "/roadmap/", "/tips/", "/ax/", "/ax/lab/", "/ax/first-week/", "/ax/scenarios/", "/library/templates/company-environment/"]);
 const errors = new Set();
 const origin = "https://site.invalid";
 let links = 0;
 
 for (const [items, minimum, prefix] of [
-  [lessons, 10, "/ax/"],
+  [lessons, 15, "/ax/"],
+  [scenarios, 8, "/ax/scenarios/"],
   [projects, 3, "/ax/projects/"],
   [advanced, 4, "/tips/harness/"],
 ]) {
@@ -55,8 +58,13 @@ for (const page of pages) {
     continue;
   }
   const body = html(file);
+  // 옆 목차에 있는 링크가 본문 누락을 가리지 않게 목록은 main 안에서만 검사해요.
+  const main = body.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] ?? "";
   const lesson = lessons.find(item => page === `/ax/${item.slug}/`);
   if (lesson) {
+    if (!main.includes(`/research/hiring-signals.md#${lesson.jobId.toLowerCase()}`) ||
+        !main.includes(`/library/${lesson.caseId.startsWith("F") ? "failures" : "public"}/${lesson.caseId}/`))
+      errors.add(page + " 사례 또는 채용공고 기록 누락");
     if (!/<figure\b[^>]*class="ax-graphic"/.test(body)) errors.add(page + " 도해 누락");
     const quiz = body.match(/<section\b[^>]*aria-labelledby="check"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "";
     if (!quiz.includes(lesson.quiz.question) || (quiz.match(/<button\b/g) ?? []).length !== lesson.quiz.options.length)
@@ -79,6 +87,18 @@ for (const page of pages) {
       }
     } catch {
       errors.add(`${page} 잘못된 링크 → ${href}`);
+    }
+  }
+  if (page === "/ax/" || page === "/ax/scenarios/") {
+    const required = page === "/ax/"
+      ? ["/ax/first-week/", "/ax/scenarios/", "/ax/lab/", "/library/templates/company-environment/", ...lessons.map(l => `/ax/${l.slug}/`)]
+      : scenarios.map(s => `/ax/scenarios/${s.slug}/`);
+    for (const href of required) if (!main.includes(`href="${href}"`)) errors.add(`${page} 목록 누락 → ${href}`);
+  }
+  const scenario = scenarios.find(item => page === `/ax/scenarios/${item.slug}/`);
+  if (scenario) {
+    for (const href of [`/ax/${scenario.lesson}/`, `/ax/projects/${scenario.project}/`]) {
+      if (!main.includes(`href="${href}"`)) errors.add(`${page} 실습 연결 누락 → ${href}`);
     }
   }
   const project = projects.find(item => page === `/ax/projects/${item.slug}/`);

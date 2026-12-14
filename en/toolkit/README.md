@@ -4,6 +4,7 @@ These templates help AX Engineers and their collaborators check decisions, owner
 
 ## Templates
 
+- [Workplace systems inventory](company-environment.md)
 - [Workflow discovery card](workflow-discovery-card.md)
 - [Use-case scorecard](use-case-scorecard.md)
 - [Workflow execution rules](execution-contract.md)
