@@ -41,6 +41,29 @@ const ok = (w, name, pass, info = "") => {
     await p.keyboard.press("Escape");
     await p.waitForTimeout(200);
     ok(w, "찾기: Esc로 닫기", !(await p.$(".dlg")));
+    await p.click(".mtg");
+    await p.waitForSelector(".side:visible");
+    await p.keyboard.press("Tab");
+    const inMenu = await p.locator(".side :focus").count();
+    const covered = await p.locator(".shell > .body[inert]").count();
+    await p.keyboard.press("Escape");
+    await p.waitForSelector(".side", { state: "hidden" });
+    ok(w, "목차를 닫으면 버튼으로 초점 복귀", inMenu === 1 && covered === 1 &&
+      await p.locator(".mtg:focus").count() === 1 && !(await p.locator(".shell > .body[inert]").count()));
+    await p.click(".mtg");
+    await p.waitForSelector(".side:visible");
+    await p.keyboard.press("/");
+    await p.waitForSelector(".dlg input:focus");
+    await p.waitForSelector(".side", { state: "hidden" });
+    for (const [term, href] of [["업무 사례", "/library/"], ["이용 안내", "/legal/"]]) {
+      await p.fill(".dlg input", term);
+      await p.waitForSelector(`.dlg-item.on[href="${href}"]`);
+    }
+    await p.keyboard.press("Tab");
+    const onResult = await p.locator(".dlg-item:focus").count();
+    await p.keyboard.press("Escape");
+    await p.waitForSelector(".dlg", { state: "hidden" });
+    ok(w, "검색 결과에서 Esc로 닫기", onResult === 1 && !(await p.locator(".side:visible").count()));
 
     // 2. 거르기. 목차에 숨겨 둔 링크는 세지 않아요.
     for (const [u, rows] of [
@@ -62,6 +85,8 @@ const ok = (w, name, pass, info = "") => {
           const vis = await count();
           const expected = label.match(/(\d+)건$/);
           if (await bt.getAttribute("aria-pressed") !== "true" || !vis || (expected && vis !== Number(expected[1]))) bad.push(label);
+          if (u === "/library/jobs/" && Number(await p.locator(".lb-tabs a[aria-current] .lb-tn").textContent()) !== vis)
+            bad.push("채용 탭 " + label);
           n++;
         }
         if (btns.length) await btns[0].click();
@@ -79,6 +104,16 @@ const ok = (w, name, pass, info = "") => {
       }
       ok(w, `거르기 ${u}`, n > 0 && !bad.length, `조건 ${n}개 ${bad.join(", ")}`);
     }
+    await p.locator("main details > summary").first().click();
+    await p.locator('main a[href="/roadmap/#stage-1"]').click();
+    await p.waitForURL(BASE + "/roadmap/#stage-1");
+    ok(w, "채용 화면에서 로드맵 1단계로 이동", await p.locator("#stage-1 h3").isVisible());
+    await p.goto(BASE + "/roadmap/08-standardization-and-scale/", { waitUntil: "networkidle" });
+    const revealed = await p.locator(".sibs a[aria-current]").evaluate((a) => {
+      const row = a.parentElement.getBoundingClientRect(), link = a.getBoundingClientRect();
+      return link.left >= row.left - 1 && link.right <= row.right + 1;
+    });
+    ok(w, "현재 주제가 목록 안에 보임", revealed);
     await p.goto(BASE + "/library/templates/", { waitUntil: "networkidle" });
     const template = p.locator("main a.lb-tplc").first();
     const dest = await template.getAttribute("href");

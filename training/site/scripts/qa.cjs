@@ -44,4 +44,5 @@ const exists = (u) => { const p = u.split("#")[0].split("?")[0]; if (!p.startsWi
   console.log(`검수: 화면 ${list.length}개 × 폭 2 = ${list.length * 2}번, 문제 ${bad}건, 깨진 내부 링크 ${broken.size}개`);
   [...broken].slice(0, 30).forEach((x) => console.log("  링크 " + x));
   await b.close();
+  if (bad || broken.size || !list.length) process.exitCode = 1;
 })();

@@ -2,7 +2,7 @@ import { lessons, projects, advanced } from "./ax";
 // 찾기 창이 읽는 목록을 만들어요. 빌드할 때 /search.json 한 파일로 나가요.
 import { load } from "./content";
 import { roadmap, readRm } from "./roadmap";
-import { LIB_NAME, stageShort } from "./site";
+import { FOOTER_LINKS, LIB_HREF, LIB_NAME, stageShort, type LibKey } from "./site";
 
 export type SearchItem = { t: string; s: string; h: string; k?: string };
 
@@ -36,7 +36,11 @@ export function searchItems(): SearchItem[] {
     { t: "학습 로드맵", s: "학습 경로", h: "/roadmap/", k: "상황별 시작점" },
     { t: "실전 심화와 번외 강의", s: "학습 경로", h: "/tips/", k: "하네스 꿀팁" },
     { t: "개발 기초", s: "강의 목록", h: "/lectures/" },
-    { t: LIB_NAME.jobs, s: "사례와 자료", h: "/library/jobs/", k: "채용 공고 AI AX 에이전트 FDE" },
+    ...(Object.keys(LIB_HREF) as LibKey[]).map((key) => ({
+      t: LIB_NAME[key], s: "사례와 자료", h: LIB_HREF[key],
+      k: key === "jobs" ? "채용 공고 AI AX 에이전트 FDE" : undefined,
+    })),
+    ...FOOTER_LINKS.map(([t, h]) => ({ t, h, s: "이용 정보" })),
     { t: "AX 엔지니어링", s: "AX 실무", h: "/ax/" },
     { t: "우리 회사에 맞는 AI 설계하기", s: "AX 설계 실습", h: "/ax/lab/", k: "예산 내부망 GPU" },
     { t: "에이전트 실전 심화", s: "AX 실무", h: "/tips/harness/" },

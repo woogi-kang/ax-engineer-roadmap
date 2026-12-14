@@ -223,7 +223,7 @@ export default async function CasePage({ params }: Params) {
             자율성 수준 뜻
           </Link>{" "}
           ·{" "}
-          <Link className="lk" href="/roadmap/">
+          <Link className="lk" href="/roadmap/#stage-4">
             P1~P5 실습 프로젝트
           </Link>
         </p>

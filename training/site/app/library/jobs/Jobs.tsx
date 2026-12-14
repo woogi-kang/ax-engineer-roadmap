@@ -4,6 +4,8 @@ import { useState } from "react";
 import { ArrowRight, ArrowUpRight, ChevronDown, Search } from "lucide-react";
 import type { library } from "@/lib/library";
 import type { projects } from "@/lib/ax";
+import type { LibKey } from "@/lib/site";
+import LibraryTabs from "@/components/LibraryTabs";
 import styles from "./jobs.module.css";
 
 type Role = "ax" | "ai-agent" | "fde";
@@ -64,7 +66,7 @@ function Listing({ job, roles, tags }: { job: Posting } & Labels) {
   );
 }
 
-export default function Jobs({ months, roles, tags, tabs, children }: { months: Month[]; tabs: React.ReactNode; children: React.ReactNode } & Labels) {
+export default function Jobs({ months, roles, tags, counts, children }: { months: Month[]; counts: Record<LibKey, number>; children: React.ReactNode } & Labels) {
   const [month, setMonth] = useState(months[0]);
   const [role, setRole] = useState<Role | "">("");
   const [status, setStatus] = useState("");
@@ -104,7 +106,7 @@ export default function Jobs({ months, roles, tags, tabs, children }: { months: 
           ))}
         </div>
       </div>
-      {tabs}
+      <LibraryTabs on="jobs" counts={{ ...counts, jobs: jobs.length }} />
       <p className={styles.source}>
         접수 시작일 {month.from} ~ {month.to}
         <span>수집 당시 {statusCounts.filter((s) => s.count).map((s) => `${s.name} ${s.count}건`).join(", ")}</span>

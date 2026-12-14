@@ -4,6 +4,7 @@ import { ChevronDown } from "lucide-react";
 import { ghBlob } from "@/lib/roadmap";
 import { renderRoadmapMd } from "@/lib/markdown";
 import { library } from "@/lib/library";
+import { libCounts } from "@/lib/home";
 import { Crumb } from "@/components/ui";
 import LibTiles from "@/components/LibTiles";
 import Jobs from "./Jobs";
@@ -29,11 +30,11 @@ export default async function JobsPage() {
     <div className={styles.page}>
       <Crumb items={[["사례와 자료", "/cases/"], ["채용 현황"]]} />
       {months.length ? (
-        <Jobs months={months} roles={ROLE_KO} tags={TAG_KO} tabs={<LibTiles on="jobs" />}>
+        <Jobs months={months} roles={ROLE_KO} tags={TAG_KO} counts={libCounts()}>
           <nav aria-label="채용 관련 자료">
             <a href={ghBlob(src)}>수집 기준</a>
             <a href={ghBlob("research/hiring-signals.md")}>공고로 보는 AX 직무 해설</a>
-            <Link href="/roadmap/">로드맵 1단계</Link>
+            <Link href="/roadmap/#stage-1">로드맵 1단계</Link>
             <a href={ghBlob("LICENSE")}>자료 이용 조건</a>
           </nav>
           <div className="doc">
