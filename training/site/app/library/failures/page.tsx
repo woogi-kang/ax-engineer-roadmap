@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ghBlob } from "@/lib/roadmap";
 import { renderRoadmapMd } from "@/lib/markdown";
 import { library, homeOf, regionKo } from "@/lib/library";
-import { Crumb, Ic, Ict, More, PageHead, SecHead } from "@/components/ui";
+import { Crumb, Ic, More, PageHead, SecHead } from "@/components/ui";
 import LibTiles from "@/components/LibTiles";
 import LibFilter from "@/components/LibFilter";
 import OrgMark from "@/components/OrgMark";
@@ -23,8 +23,8 @@ export default async function FailuresPage() {
 
   return (
     <>
-      <Crumb items={[["사례와 자료", "/library/"], ["실패·중단 사례"]]} />
-      <PageHead icon={<Ict n="triangle-exclamation-point" size="lg" />} title="실패·중단 사례" lede="AI를 도입했다가 멈추거나 되돌린 공개 기록이에요. 카드를 누르면 무슨 일이 있었고 무엇을 점검할지 볼 수 있어요." />
+      <Crumb items={[["사례와 자료", "/cases/"], ["실패·중단 사례"]]} />
+      <PageHead title="실패·중단 사례" lede="AI를 도입했다가 멈추거나 되돌린 공개 기록이에요. 카드를 누르면 무슨 일이 있었고 무엇을 점검할지 볼 수 있어요." />
       <LibTiles on="failures" />
 
       <section className="sec">

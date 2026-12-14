@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ghBlob } from "@/lib/roadmap";
 import { library, homeOf, regionKo, stageTone, IND_KO } from "@/lib/library";
-import { Crumb, Ic, Ict, PageHead } from "@/components/ui";
+import { Crumb, Ic, PageHead } from "@/components/ui";
 import LibTiles from "@/components/LibTiles";
 import LibFilter from "@/components/LibFilter";
 import OrgMark from "@/components/OrgMark";
@@ -29,8 +29,8 @@ export default function PublicPage() {
 
   return (
     <>
-      <Crumb items={[["사례와 자료", "/library/"], ["공개 AX 사례"]]} />
-      <PageHead icon={<Ict n="file-check" size="lg" />} title="공개 AX 사례" lede="회사와 기관이 직접 공개한 AX 업무 사례예요. 카드를 누르면 흐름과 근거를 볼 수 있어요." />
+      <Crumb items={[["사례와 자료", "/cases/"], ["공개 AX 사례"]]} />
+      <PageHead title="공개 AX 사례" lede="회사와 기관이 직접 공개한 AX 업무 사례예요. 카드를 누르면 흐름과 근거를 볼 수 있어요." />
       <LibTiles on="public" />
 
       <LibFilter

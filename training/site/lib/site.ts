@@ -7,17 +7,21 @@ export const COPYRIGHT = "메모리즈(강태욱)";
 export const MENU = [
   ["roadmap", "로드맵", "/roadmap/"],
   ["lectures", "개발 기초", "/lectures/"],
-  ["library", "사례와 자료", "/library/"],
-  ["news", "소식", "/updates/"],
+  ["ax", "AX 엔지니어링", "/ax/"],
+  ["tips", "실전 심화", "/tips/"],
+  ["library", "사례·자료", "/cases/"],
+  ["jobs", "채용 현황", "/library/jobs/"],
 ] as const;
 export type MenuKey = (typeof MENU)[number][0];
 
-/** 주소로 머리글 메뉴 고르기 */
 export function menuOf(path: string): MenuKey | "" {
-  if (path.startsWith("/roadmap")) return "roadmap";
-  if (/^\/(lectures|chapters|tips|extras|ax)/.test(path)) return "lectures";
-  if (path.startsWith("/library")) return "library";
-  if (path.startsWith("/updates")) return "news";
+  const [, section, page] = path.split("/");
+  if (section === "library") return page === "jobs" ? "jobs" : "library";
+  if (section === "cases") return "library";
+  if (section === "chapters" || section === "lectures") return "lectures";
+  if (section === "extras" || section === "tips") return "tips";
+  if (section === "ax" || section === "roadmap") return section;
+  if (section === "start") return "roadmap";
   return "";
 }
 

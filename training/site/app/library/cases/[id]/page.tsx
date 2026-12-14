@@ -5,7 +5,7 @@ import { roadmap, ghBlob, readRmJson, ROADMAP_URL } from "@/lib/roadmap";
 import { renderRoadmapMd } from "@/lib/markdown";
 import { autonomyLevels, autonomyRange, caseDetail, library, projectStages } from "@/lib/library";
 import { caseIcon } from "@/lib/site";
-import { Crumb, Diff, Ic, Ict, More, PageHead, SecHead } from "@/components/ui";
+import { Crumb, Diff, Ic, More, PageHead, SecHead } from "@/components/ui";
 import CopyText from "@/components/CopyText";
 import OrgMark from "@/components/OrgMark";
 import "../../library.css";
@@ -57,8 +57,8 @@ export default async function CasePage({ params }: Params) {
 
   return (
     <>
-      <Crumb items={[["사례와 자료", "/library/"], ["업무 사례", "/library/"], [c.t]]} />
-      <PageHead icon={<Ict n={caseIcon(c.area)} size="lg" />} eyebrow={`${c.area} · ${c.industry} · 추천 순서 ${c.json.learning_order}`} title={c.t} />
+      <Crumb items={[["사례와 자료", "/cases/"], ["업무 사례", "/library/"], [c.t]]} />
+      <PageHead eyebrow={`${c.area} · ${c.industry} · 추천 순서 ${c.json.learning_order}`} title={c.t} />
       {c.runnable && (
         <p className="lb-runline">
           <span className="run">

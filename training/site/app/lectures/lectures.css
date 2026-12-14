@@ -110,15 +110,15 @@
 .catalog-nav .catalog-next { gap: 6px; }
 .catalog-results { grid-area: results; min-width: 0; margin-top: 22px; }
 
-/* 전체 목차를 접었을 때만 과목별 목차를 목록 옆에 펼쳐요. */
+/* 넓은 화면에서는 과목별 목차를 목록 옆에 펼쳐요. */
 @container lectures (min-width: 940px) {
-  :root[data-side="closed"] .catalog-menu { display: none; }
-  :root[data-side="closed"] .catalog-layout {
+  .catalog-menu { display: none; }
+  .catalog-layout {
     grid-template-columns: 186px minmax(0, 1fr);
     grid-template-areas: "topics topics" "nav results";
     gap: 28px 30px;
   }
-  :root[data-side="closed"] .catalog-nav {
+  .catalog-nav {
     display: block;
     position: sticky;
     top: calc(var(--top-h) + 24px);
@@ -130,9 +130,9 @@
     padding: 0;
     border: 0;
   }
-  :root[data-side="closed"] .catalog-nav h2, :root[data-side="closed"] .catalog-subtopics { display: block; }
-  :root[data-side="closed"] .catalog-next { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
-  :root[data-side="closed"] .catalog-results { margin-top: 0; }
+  .catalog-nav h2, .catalog-subtopics { display: block; }
+  .catalog-next { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .catalog-results { margin-top: 0; }
 }
 .catalog-results .stage { margin-top: 0; padding-top: 0; border-top: 0; scroll-margin-top: 0; }
 .catalog-results .stage + .stage { margin-top: 32px; }

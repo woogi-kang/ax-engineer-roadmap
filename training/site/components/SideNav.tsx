@@ -1,5 +1,5 @@
 import { navData } from "@/lib/nav";
-import { Ic, Logo } from "./ui";
+import { Logo } from "./ui";
 import NavLink from "./NavLink";
 import NavGroup from "./NavGroup";
 import NavFold from "./NavFold";
@@ -11,33 +11,29 @@ export default function SideNav() {
     <nav className="side" id="side" aria-label="전체 목차">
       <h4>시작</h4>
       <NavLink href="/start/">
-        <Ic n="signpost" />
         처음 오셨나요
       </NavLink>
       <NavLink href="/glossary/">
-        <Ic n="book-a" />
         용어 사전
       </NavLink>
 
+      <NavLink href="/tips/">실전 심화와 번외 강의</NavLink>
+
       <h4>AX 실무</h4>
       <NavLink href="/ax/" exact={false}>
-        <Ic n="workflow" />
         AX 엔지니어링
       </NavLink>
       <NavLink href="/tips/harness/" exact={false}>
-        <Ic n="bot" />
         에이전트 실전 심화
       </NavLink>
 
       <h4>로드맵</h4>
       <NavLink href="/roadmap/">
-        <Ic n="route" />
         전체 단계
       </NavLink>
       {d.roadmap.map((s) => (
         <div key={s.no}>
           <NavLink href={`/roadmap/#stage-${s.no}`} exact>
-            <Ic n={s.icon} />
             {s.title}
           </NavLink>
           {s.no < 5 && (
@@ -54,7 +50,6 @@ export default function SideNav() {
 
       <h4>개발 기초</h4>
       <NavLink href="/lectures/">
-        <Ic n="presentation" />
         전체 강의
       </NavLink>
       {d.lectures.map((s) => (
@@ -80,26 +75,20 @@ export default function SideNav() {
           ))}
         </NavFold>
       ))}
-      <NavLink href="/tips/">
-        <Ic n="lightbulb" />
-        꿀팁
-      </NavLink>
 
       <h4>사례와 자료</h4>
+      <NavLink href="/cases/">사례·자료 둘러보기</NavLink>
       {d.library.map((l) => (
         <NavLink key={l.key} href={l.href} exact={l.key === "cases"}>
-          <Ic n={l.icon} />
           {l.title}
         </NavLink>
       ))}
 
       <h4>그 밖</h4>
       <NavLink href="/updates/" exact={false}>
-        <Ic n="megaphone" />
         소식
       </NavLink>
       <NavLink href="/legal/">
-        <Ic n="info" />
         이 사이트에 대해
       </NavLink>
     </nav>

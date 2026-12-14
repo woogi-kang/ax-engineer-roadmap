@@ -6,8 +6,7 @@ import { load } from "@/lib/content";
 import { roadmap, readRm, strip, sections, mapRoadmapLink, ghBlob, topicBySlug } from "@/lib/roadmap";
 import { renderRoadmapMd } from "@/lib/markdown";
 import { START } from "@/lib/home";
-import { AREA_IC, caseIcon } from "@/lib/site";
-import { Crumb, Ic, Ict, More, NumBox, PageHead, SecHead } from "@/components/ui";
+import { Crumb, Ic, More, PageHead, SecHead } from "@/components/ui";
 import LecCard from "@/components/LecCard";
 import "./start.css";
 
@@ -49,19 +48,18 @@ export default async function StartPage() {
     }),
   );
   return (
-    <>
+    <div className="start-guide">
       <Crumb items={[["홈", "/"], ["시작하기"]]} />
-      <PageHead icon={<Ict n="signpost" size="lg" />} title="어디서 시작할까요?" lede="지금 나와 가까운 길을 골라요. 처음 할 일과 이어서 볼 주제, 강의가 있어요." />
-      <div className="tiles t6 st-pick">
-        {START.map((x) => (
-          <Link key={x.key} className="tile c" href={x.href}>
-            <Ict n={x.icon} size="lg" />
-            <b>{x.label}</b>
+      <PageHead title="어디서 시작할까요?" lede="지금 내 상황에 맞는 항목을 골라 보세요. 첫 실습과 이어서 볼 강의를 안내해요." />
+      <nav className="st-pick" aria-label="시작점 선택">
+        {START.map(({ key, href, label, hint }) => (
+          <Link key={key} href={href}>
+            <span><b>{label}</b><small>{hint}</small></span>
+            <Ic n="chevron-right" />
           </Link>
         ))}
-      </div>
+      </nav>
       <Link className="use st-p1" href="/roadmap/01-safe-assistant/">
-        <Ict n="flag" />
         <span>
           <small>어느 길이든 첫 실습은 같아요</small>
           <b>P1 · 안전한 보조 도구</b>
@@ -73,38 +71,33 @@ export default async function StartPage() {
 
       {paths.map(({ key, c, st, s, row, det, detHtml, cs }) => (
         <section key={key} id={key} className="stage st-path">
-          <div className="th">
-            <Ict n={st.icon} size="lg" />
-            <div>
-              <span className="eyebrow">{s.who}</span>
-              <h2>{st.label}</h2>
-            </div>
-          </div>
+          <h2>{st.label}</h2>
+          <p className="st-who">{s.who}</p>
 
           <ol className="st-steps">
             {row && (
               <li>
-                <span className="sn">1</span>
+                <span className="sn" aria-hidden="true">1</span>
                 <small>먼저 채울 것</small>
                 <b>{row[1]}</b>
               </li>
             )}
             {row && (
               <li>
-                <span className="sn">2</span>
+                <span className="sn" aria-hidden="true">2</span>
                 <small>시작할 실습</small>
                 <b>{row[2]}</b>
               </li>
             )}
             {key === "run" && (
               <li className="wide">
-                <span className="sn">1</span>
+                <span className="sn" aria-hidden="true">1</span>
                 <small>로드맵 레포 맨 위 폴더에서 실행</small>
                 <code className="st-cmd">{runCmd}</code>
               </li>
             )}
             <li>
-              <span className="sn">{key === "run" ? 2 : 3}</span>
+              <span className="sn" aria-hidden="true">{key === "run" ? 2 : 3}</span>
               <small>첫 결과물</small>
               <b>{s.first}</b>
             </li>
@@ -113,7 +106,6 @@ export default async function StartPage() {
           {cs && (
             <Link className="tp st-case" href={`/library/cases/${cs.id}/`}>
               <span className="hd">
-                <Ict n={caseIcon(cs.area)} size="sm" tone="n" />
                 <b>{cs.t}</b>
               </span>
               <span className="run">
@@ -132,7 +124,7 @@ export default async function StartPage() {
                   return (
                     <Link key={slug} className="tp" href={`/roadmap/${slug}/`}>
                       <span className="hd">
-                        {AREA_IC[slug] ? <Ict n={AREA_IC[slug]} size="sm" /> : <NumBox>{`${t.stage}.${t.n}`}</NumBox>}
+                        <span className="st-number">{t.stage}단계</span>
                         <b>{t.t}</b>
                       </span>
                     </Link>
@@ -174,6 +166,6 @@ export default async function StartPage() {
       <p className="note st-src">
         원본: 로드맵 레포 <a href={ghBlob("README.md")}>README &quot;나에게 맞는 시작점&quot;</a>, <a href={ghBlob(ENTRY)}>{ENTRY}</a>
       </p>
-    </>
+    </div>
   );
 }

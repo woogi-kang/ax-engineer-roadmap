@@ -5,9 +5,9 @@ import { load, type Chapter } from "@/lib/content";
 import { roadmap, topicBySlug, ghBlob, ROADMAP_URL, type Topic } from "@/lib/roadmap";
 import { links, topicChapters } from "@/lib/links";
 import { chapterLogo } from "@/lib/logos";
-import { AREA_IC, STAGE_IC, stageShort } from "@/lib/site";
+import { stageShort } from "@/lib/site";
 import { topicSections, findSec, listOf, firstPara, secHtml, firstFlow, flowMarkup, templateLinks, docCards, type Sec } from "@/lib/topic";
-import { Crumb, Ic, Ict, Logo, More, NumBox, SecHead } from "@/components/ui";
+import { Crumb, Ic, Logo, More, SecHead } from "@/components/ui";
 import LecCard from "@/components/LecCard";
 import OpenOnHash from "./OpenOnHash";
 import "./topic.css";
@@ -23,11 +23,6 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 }
 
 const code = (t: Topic) => `${t.stage}.${t.n}`;
-function TopicIcon({ t, size }: { t: Topic; size?: "sm" | "lg" }) {
-  if (AREA_IC[t.slug]) return <Ict n={AREA_IC[t.slug]} size={size} />;
-  return size === "lg" ? <span className="ict lg n num tpnum">{code(t)}</span> : <NumBox>{code(t)}</NumBox>;
-}
-
 function Chips({ nos, byNo }: { nos: string[]; byNo: Map<string, Chapter> }) {
   if (!nos.length) return <em className="kn-soon">강의 준비 중</em>;
   return (
@@ -182,10 +177,9 @@ export default async function TopicPage({ params }: Params) {
     <div className="tpc">
       <Crumb items={[["로드맵", "/roadmap/"], [`${t.stage}. ${stageShort(stage.title)}`, `/roadmap/#stage-${t.stage}`], [t.t]]} />
       <div className="th">
-        <TopicIcon t={t} size="lg" />
         <div>
           <span className="eyebrow">
-            {t.stage}단계 · {stage.title}
+            {code(t)} · {stage.title}
           </span>
           <h1>{t.t}</h1>
         </div>
@@ -200,7 +194,7 @@ export default async function TopicPage({ params }: Params) {
       <nav className="sibs" aria-label={`${t.stage}단계 주제`}>
         {siblings.map((s) => (
           <Link key={s.slug} href={`/roadmap/${s.slug}/`} aria-current={s.slug === t.slug ? "page" : undefined}>
-            <TopicIcon t={s} size="sm" />
+            <span className="tpnum">{code(s)}</span>
             <span>{s.t}</span>
           </Link>
         ))}
@@ -210,12 +204,10 @@ export default async function TopicPage({ params }: Params) {
         <section className="sec">
           <div className="goal2">
             <div className="tile big">
-              <Ict n="package-check" />
               <small>목표 결과물</small>
               <b>{t.q}</b>
             </div>
             <div className="tile big">
-              <Ict n="file-check" />
               <small>다음 단계로 가기 전에 필요한 근거</small>
               <b>{t.need}</b>
             </div>
@@ -304,7 +296,6 @@ export default async function TopicPage({ params }: Params) {
           <div className="tmpls">
             {tmpls.map((x) => (
               <Link key={x.slug} className="tile" href={`/library/templates/${x.slug}/`}>
-                <Ict n="clipboard-check" size="sm" />
                 <b>{x.t}</b>
               </Link>
             ))}
@@ -346,7 +337,7 @@ export default async function TopicPage({ params }: Params) {
       <nav className="pn tpn" aria-label="이전, 다음 주제">
         {prev ? (
           <Link href={`/roadmap/${prev.slug}/`}>
-            <TopicIcon t={prev} />
+            <Ic n="arrow-left" />
             <span>
               <small>이전 주제</small>
               <b>{prev.t}</b>
@@ -357,7 +348,7 @@ export default async function TopicPage({ params }: Params) {
         )}
         {next ? (
           <Link className="r" href={`/roadmap/${next.slug}/`}>
-            <TopicIcon t={next} />
+            <Ic n="arrow-right" />
             <span>
               <small>다음 주제</small>
               <b>{next.t}</b>
@@ -365,7 +356,7 @@ export default async function TopicPage({ params }: Params) {
           </Link>
         ) : (
           <Link className="r" href="/roadmap/#stage-5">
-            <Ict n={STAGE_IC[5]} />
+            <Ic n="arrow-right" />
             <span>
               <small>다음 단계</small>
               <b>{`5. ${r.stages[4].title}`}</b>

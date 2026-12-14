@@ -1,7 +1,10 @@
-.months, .method > summary, .method > nav, .title, .list p, .controls label {
+.page { max-width: 810px; margin-inline: auto; }
+.head, .months, .method > summary, .method > nav, .title, .list p, .controls label {
   display: flex; align-items: center;
 }
-.months { flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.head { justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+.head h1 { font-size: clamp(27px, 3vw, 36px); letter-spacing: -.035em; }
+.months { flex-wrap: wrap; gap: 8px; }
 .months button {
   background: var(--card); border: 1px solid var(--line); border-radius: 10px;
   min-height: 44px; padding: 6px 13px; font-size: 15px; cursor: pointer;
@@ -54,7 +57,7 @@
 .list p { margin: 4px 0 0; flex-wrap: wrap; gap: 2px 12px; }
 .list p b { font-weight: 550; }
 .date { text-align: right; }
-.date small { display: block; margin-top: 6px; font: 12px var(--font-mono); color: var(--mute); }
+.date small { display: block; margin-top: 6px; font-size: 12px; font-variant-numeric: tabular-nums; color: var(--mute); }
 .empty { text-align: center; padding: 20px 0; }
 @media (max-width: 730px) {
   .charts { grid-template-columns: 1fr; gap: 18px; }
@@ -68,5 +71,5 @@
   .controls label { grid-column: 1 / -1; font-size: 16px; }
   .controls select { padding: 0 8px; }
   .months { width: 100%; }
-  .months button { flex: 1; padding: 6px 2px; font-size: 14px; }
+  .months button { flex: 1 1 123px; padding: 6px 2px; font-size: 14px; }
 }

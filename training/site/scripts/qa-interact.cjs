@@ -18,7 +18,13 @@ const ok = (w, name, pass, info = "") => {
 
     // 1. 찾기
     await p.goto(BASE + "/", { waitUntil: "networkidle" });
-    await p.click(w > 500 ? ".search" : ".sf");
+    ok(w, "학습 메뉴", await p.locator(".tn a:visible").count() === 6);
+    await p.click('.tn a[href="/cases/"]');
+    await p.waitForURL(BASE + "/cases/");
+    ok(w, "사례·자료 열기", await p.locator('main a[href^="/ax/projects/"]').count() >= 3);
+    await p.click(".brand");
+    await p.waitForURL(BASE + "/");
+    await p.click(".sf");
     await p.waitForSelector(".dlg input");
     await p.fill(".dlg input", "트랜잭션");
     await p.waitForTimeout(600);

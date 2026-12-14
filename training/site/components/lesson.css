@@ -1,6 +1,6 @@
 /* 교안 절(components/Lesson.tsx, lib/lesson.ts): 챕터와 꿀팁 화면이 같이 써요 */
 .lesson summary .lt { flex: 1; min-width: 0; }
-.lesson summary .lc-n { font-size: 13px; font-weight: 600; color: var(--mute); font-family: var(--font-mono); white-space: nowrap; }
+.lesson summary .lc-n { font-size: 13px; font-weight: 600; color: var(--mute); font-family: var(--font-sans); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .lesson .prose { max-width: none; }
 .lesson .prose > *:first-child { margin-top: 4px; }
 
@@ -31,7 +31,7 @@
 
 /* 문제 해결: 메시지 카드 */
 .lesson .fixes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 12px 0; align-items: start; }
-.lesson .fix { border: 1px solid var(--line); border-left: 3px solid var(--err); border-radius: 10px; padding: 12px 14px; min-width: 0; }
+.lesson .fix { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; min-width: 0; }
 .lesson .fix-m { display: flex; flex-direction: column; gap: 4px; font-weight: 600; overflow-wrap: anywhere; }
 .lesson .fix-k, .lesson .fix dt { font-size: 12px; font-weight: 600; color: var(--mute); }
 .lesson .fix-m code { color: var(--err); background: var(--err-s); }
@@ -42,7 +42,7 @@
 /* 실습 단계 번호 */
 .lesson h3.step { display: flex; align-items: center; gap: 10px; margin-top: 26px; font-size: 17px; }
 .lesson h3.step:first-of-type { margin-top: 10px; }
-.step-n { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ac-s); color: var(--ac); font-size: 13px; font-weight: 700; font-family: var(--font-mono); }
+.step-n { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ac-s); color: var(--ac); font-size: 13px; font-weight: 700; font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
 
 /* 표: 한글은 낱말 중간에서 줄을 바꾸지 않아요. 칸이 좁으면 표가 넓어지고 가로로 밀어 봐요 */
 .lesson .table-wrap td, .lesson .table-wrap th { word-break: keep-all; overflow-wrap: break-word; }
@@ -62,7 +62,7 @@
 .ls-toc button:hover { background: var(--hover); color: var(--ink); }
 .ls-toc button[aria-current="true"] { color: var(--ac); font-weight: 700; background: var(--ac-s); }
 .ls-toc button:focus-visible { outline: 2px solid var(--ac); outline-offset: 1px; }
-.ls-toc small { font-family: var(--font-mono); font-size: 12px; color: var(--mute); font-weight: 500; white-space: nowrap; }
+.ls-toc small { font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-size: 12px; color: var(--mute); font-weight: 500; white-space: nowrap; }
 .ls-sec { scroll-margin-top: calc(var(--top-h) + 60px); min-width: 0; }
 .ls-sec > h2 { font-size: 22px; margin: 2px 0 12px; }
 .ls-sec .prose { font-size: 16px; line-height: 1.75; max-width: 760px; }

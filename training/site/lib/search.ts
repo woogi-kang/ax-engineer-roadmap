@@ -32,6 +32,9 @@ export function searchItems(): SearchItem[] {
   const { chapters, extras, updates } = load();
   const r = roadmap();
   return [
+    { t: "사례·자료", s: "실습과 업무 사례", h: "/cases/", k: "프로젝트 양식 템플릿" },
+    { t: "학습 로드맵", s: "학습 경로", h: "/roadmap/", k: "상황별 시작점" },
+    { t: "실전 심화와 번외 강의", s: "학습 경로", h: "/tips/", k: "하네스 꿀팁" },
     { t: "개발 기초", s: "강의 목록", h: "/lectures/" },
     { t: LIB_NAME.jobs, s: "사례와 자료", h: "/library/jobs/", k: "채용 공고 AI AX 에이전트 FDE" },
     { t: "AX 엔지니어링", s: "AX 실무", h: "/ax/" },

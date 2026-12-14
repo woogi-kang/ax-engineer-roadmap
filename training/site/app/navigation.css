@@ -1,0 +1,78 @@
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 30px);
+  height: var(--top-h);
+  padding-inline: max(20px, (100% - 1170px) / 2);
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+.brand b { font-size: 16px; font-weight: 850; letter-spacing: -.02em; }
+.brand b span { color: var(--sub); font-weight: 500; }
+.brand .mk { width: 46px; height: 30px; background: url("/brand/header.svg") center / contain no-repeat; }
+:root[data-theme="dark"] .brand .mk { background-image: url("/brand/header-dark.svg"); }
+.tn { display: flex; margin-left: auto; align-self: stretch; gap: clamp(16px, 2.3vw, 36px); }
+.tn a {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  color: var(--sub);
+  font-size: 15px;
+  font-weight: 600;
+  border-bottom: 2px solid transparent;
+  padding-top: 2px;
+}
+.tn a:hover, .tn a[aria-current] { color: var(--ac); }
+.tn a[aria-current] { border-color: currentColor; }
+.top-tools { display: flex; }
+.icon-btn { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 8px; border: 0; background: none; color: var(--sub); cursor: pointer; flex: none; }
+.icon-btn:hover { background: var(--hover); color: var(--ink); }
+.icon-btn svg { width: 19px; height: 19px; }
+.side-tg { display: none; }
+.shell > .side { position: fixed; visibility: hidden; z-index: 40; left: 0; width: min(320px, 88vw); }
+:root[data-nav="open"] .side { visibility: visible; box-shadow: var(--shadow); }
+:root[data-nav="open"] .scrim { display: block; position: fixed; inset: var(--top-h) 0 0; background: var(--scrim); z-index: 35; }
+
+/* 긴 교안에서는 목차를 본문 옆에 고정해 둘 수 있어요. */
+@media (min-width: 961px) {
+  body:has(.chapter-reading) .side-tg { display: inline-grid; }
+  body:has(.chapter-reading) .mtg { display: none; }
+  :root:not([data-side="closed"]) .shell:has(.chapter-reading) {
+    display: grid;
+    grid-template-columns: var(--side-w) minmax(0, 1fr);
+  }
+  :root:not([data-side="closed"]) .shell:has(.chapter-reading) > .side {
+    position: sticky;
+    visibility: visible;
+    width: auto;
+    z-index: 10;
+    box-shadow: none;
+  }
+  .shell:has(.chapter-reading) .scrim { display: none; }
+}
+@media (max-width: 960px) {
+  :root { --top-h: 96px; }
+  .top { flex-wrap: wrap; padding-inline: 16px; gap: 0; }
+  .brand { height: 50px; }
+  .brand .mk { width: 36px; height: 25px; }
+  .brand b { font-size: 15px; }
+  .tn { order: 3; width: 100%; height: 45px; margin-inline: auto; gap: 0; justify-content: space-between; }
+  .top-tools { margin-left: auto; }
+  .tn a { font-size: clamp(12px, 3.45vw, 15px); }
+  .side a { padding-block: 9px; }
+}
+@media (max-width: 480px) {
+  .tn .jobs-suffix { display: none; }
+  .icon-btn { width: 36px; }
+  .brand { gap: 7px; }
+}
+@media (max-width: 374px) {
+  .top { padding-inline: 10px; }
+  .tn a { font-size: 11.5px; letter-spacing: -.04em; }
+  .brand b { font-size: 14px; }
+  .brand .mk { width: 30px; }
+}

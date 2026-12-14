@@ -1,38 +1,44 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowRight, MessagesSquare } from "lucide-react";
+import { Entry } from "@/components/AxCourseLinks";
+import { Cover, extraCoverSrc } from "@/components/ui";
+import { advanced, axNumber } from "@/lib/ax";
 import { load } from "@/lib/content";
 import { plainInline } from "@/lib/inline";
-import { Crumb, Cover, extraCoverSrc, Ict, PageHead } from "@/components/ui";
-import { chapterLogos } from "@/lib/logos";
-import { Logos } from "@/components/ui";
 import "./tips.css";
 
-export const metadata: Metadata = { title: "꿀팁", description: "배우는 순서와 상관없이 막혔을 때 펴 보는 자료예요." };
+export const metadata = { title: "실전 심화와 꿀팁", description: "AI 에이전트를 팀에서 운영하는 법과 기초 강의의 번외 자료를 모았어요." };
 
 export default function TipsPage() {
-  const { extras, chapters } = load();
+  const { extras } = load();
   return (
-    <>
-      <Crumb items={[["강의", "/lectures/"], ["꿀팁"]]} />
-      <PageHead icon={<Ict n="lightbulb" size="lg" />} title="꿀팁" lede={`배우는 순서와 상관없이 막혔을 때 펴 보는 자료예요. 지금 ${extras.length}개가 있어요.`} />
-      <Link className="btn" href="/tips/harness/">에이전트 실전 심화</Link>
-      <div className="tiles t3" style={{ marginTop: 24 }}>
-        {extras.map((e) => {
-          const rel = e.relatedChapters.map((r) => chapters.find((c) => c.dir === r.dir)!);
-          const logos = [...new Set(rel.flatMap((c) => chapterLogos(c.no, c.track)))].slice(0, 4);
-          return (
-            <Link key={e.dir} className="lc" href={`/extras/${e.dir}/`}>
-              <Cover src={extraCoverSrc(e.dir)} />
-              <div className="bd">
-                <Logos ks={logos} size={24} />
-                <b>{e.title}</b>
-                <small className="clamp2">{plainInline(e.summary)}</small>
-                <small>관련 강의 {e.relatedChapters.map((c) => `${c.stageTitle} ${c.seq}`).join(", ")}</small>
-              </div>
-            </Link>
-          );
-        })}
+    <div className="ax-study tips-hub">
+      <h1>실전 심화</h1>
+      <p className="lede">팀에서 쓰는 AI 에이전트가 무엇을 읽고 어떤 일을 실행할 수 있을지 정해요.</p>
+      <h2 className="study-section">
+        <Link href="/tips/harness/">AI 에이전트 하네스 <ArrowRight size={18} aria-hidden /></Link>
+      </h2>
+      <nav className="study-list" aria-label="심화 교안">
+        {advanced.map((lesson, i) => (
+          <Entry key={lesson.slug} label={axNumber(i)} {...lesson} href={`/tips/harness/${lesson.slug}/`} />
+        ))}
+      </nav>
+      <h2 className="study-section">실습에 쓰는 데이터</h2>
+      <Entry icon={MessagesSquare} href="/ax/projects/support/" title="고객 문의 처리 시스템" summary="반품 문의 20건과 정답표로 분류 결과를 확인해요." />
+
+      <h2 className="study-section" id="extras">개발 기초 꿀팁</h2>
+      <div className="tips-extras">
+        {extras.map((e) => (
+          <Link key={e.dir} className="lc" href={`/extras/${e.dir}/`}>
+            <Cover src={extraCoverSrc(e.dir)} />
+            <div className="bd">
+              <b>{e.title}</b>
+              <small className="clamp2">{plainInline(e.summary)}</small>
+              <small>관련 강의 {e.relatedChapters.map((c) => `${c.stageTitle} ${c.seq}`).join(", ")}</small>
+            </div>
+          </Link>
+        ))}
       </div>
-    </>
+    </div>
   );
 }

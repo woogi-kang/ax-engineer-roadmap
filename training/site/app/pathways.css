@@ -1,0 +1,46 @@
+.ax-study.pathways-home { width: 100%; max-width: 990px; margin-inline: auto; }
+.pathways-home .study-hero { padding-block: 12px 36px; }
+.pathways-home .study-hero h1 { margin: 0; font-size: clamp(32px, 4.35vw, 52px); line-height: 1.24; font-weight: 800; letter-spacing: -.046em; }
+.pathways-home .study-hero em { font-style: normal; color: var(--accent); }
+.pathways-home .study-hero .course-link { margin-top: 12px; font-size: 16px; }
+.pathways-home .study-paths { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--line-strong); padding: 26px 0; }
+.pathways-home .study-paths a { display: grid; justify-items: start; align-content: start; gap: 6px; color: var(--ink); padding: 2px 28px; border-right: 1px solid var(--line); }
+.pathways-home .study-paths a:first-child { padding-left: 0; }
+.pathways-home .study-paths a:last-child { padding-right: 0; border-right: 0; }
+.pathways-home .study-paths a > svg { margin-bottom: 7px; color: var(--accent); }
+.pathways-home .study-paths strong { font-size: 20px; letter-spacing: -.025em; display: inline-flex; align-items: center; gap: 9px; }
+.pathways-home .study-paths span { color: var(--sub); line-height: 1.56; font-size: 15px; }
+.pathways-home .study-paths a:hover strong, .pathways-steps a:hover strong { color: var(--accent); }
+.pathways-steps { padding: 6px 0 0; margin: 0; list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.pathways-steps li { position: relative; }
+.pathways-steps li:not(:last-child)::before { content: ""; position: absolute; top: 15px; left: 15px; width: 100%; height: 1px; background: var(--line-strong); }
+.pathways-steps a { position: relative; display: grid; justify-items: start; gap: 2px; padding-right: 12px; }
+.pathways-steps span { width: 31px; height: 31px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--ink); background: var(--bg); font-size: 14px; font-weight: 650; margin-bottom: 6px; }
+.pathways-steps a:hover span { background: var(--accent); border-color: var(--accent); color: var(--ac-ink); }
+.pathways-steps small { color: var(--sub); }
+.pathways-resources { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 28px; padding-block: 8px; border-block: 1px solid var(--line); }
+.pathways-resources a { padding-block: 10px; color: var(--accent); font-size: 15px; font-weight: 600; }
+.pathways-resources a:hover { text-decoration: underline; }
+.pathways-home .news time { font-family: inherit; font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) {
+  .pathways-home .study-paths a { padding-inline: 16px; }
+}
+@media (max-width: 680px) {
+  .pathways-home .study-hero { padding-block: 5px 22px; }
+  .pathways-home .study-hero h1 { font-size: clamp(24px, 7.55vw, 36px); }
+  .pathways-home .study-hero .course-link { font-size: 15px; margin-top: 8px; }
+  .pathways-home .study-paths { display: block; padding: 0; }
+  .pathways-home .study-paths a { grid-template-columns: 26px minmax(0, 1fr); gap: 4px 12px; border: 0; padding: 18px 0; }
+  .pathways-home .study-paths a + a { border-top: 1px solid var(--line); }
+  .pathways-home .study-paths a > svg { grid-row: 1/3; margin: 3px 0 0; }
+  .pathways-home .study-paths strong { font-size: 18px; justify-content: space-between; width: 100%; }
+  .pathways-home .study-paths span { font-size: 14px; }
+  .pathways-steps { grid-template-columns: 1fr; }
+  .pathways-steps li:not(:last-child)::before { top: 50%; width: 1px; height: 100%; }
+  .pathways-steps a { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 8px 0; }
+  .pathways-steps span { margin: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pathways-home .study-paths strong svg { transition: transform var(--dur-ui) var(--ease-arrive); }
+  .pathways-home .study-paths a:hover strong svg { transform: translateX(3px); }
+}

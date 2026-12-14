@@ -1,136 +1,73 @@
 import Link from "next/link";
-import { ArrowRight, Search } from "lucide-react";
-import { load, news } from "@/lib/content";
+import { ArrowRight, BookOpen, Workflow, Wrench } from "lucide-react";
+import { ProjectList } from "@/components/AxCourseLinks";
+import { SecHead } from "@/components/ui";
+import { news } from "@/lib/content";
+import { stageCount } from "@/lib/home";
 import { roadmap } from "@/lib/roadmap";
-import { logosOf } from "@/lib/logos";
-import { STAGE_IC, LIB_IC, LIB_HREF, LIB_NAME, stageShort, type LibKey } from "@/lib/site";
-import { libCounts, stageCount, START } from "@/lib/home";
-import { Ict, Logos, Cover, coverSrc, More, SecHead } from "@/components/ui";
+import { stageShort } from "@/lib/site";
+import "./pathways.css";
+
+const paths = [
+  { href: "/lectures/", title: "개발 기초", icon: BookOpen, text: "파이썬과 SQL로 데이터를 다루고 React로 웹 앱을 만들어요." },
+  { href: "/ax/", title: "AX 엔지니어링", icon: Workflow, text: "반복 업무를 분석하고 자동화한 뒤 얼마나 나아졌는지 검증해요." },
+  { href: "/tips/harness/", title: "실전 심화", icon: Wrench, text: "에이전트의 스킬과 훅을 설정하고 팀의 승인 절차를 연결해요." },
+];
 
 export default function Home() {
-  const { stages, chapters } = load();
-  const r = roadmap();
-  const counts = libCounts();
   return (
-    <>
-      <h1>AI/AX 엔지니어를 꿈꾸는 당신을 위한 무료 로드맵</h1>
-      <p className="lede">어디서부터 공부할지 막막하다면 <Link href="/start/" style={{ color: "var(--ac)" }}>내 경험에 맞는 시작점</Link>을 찾아보세요.</p>
-      <nav className="tiles t3 learning-paths" aria-label="교육 과정">
-        <Link className="tile" href="/lectures/"><Ict n="presentation" /><b>개발 기초</b><small>파이썬과 SQL부터 React와 Next.js까지</small></Link>
-        <Link className="tile" href="/ax/"><Ict n="workflow" /><b>AX 엔지니어링</b><small>보고서 자동화, 고객 응대, 사내 검색 실습</small></Link>
-        <Link className="tile" href="/tips/harness/"><Ict n="bot" /><b>에이전트 실전 심화</b><small>스킬과 훅 설정, 팀의 승인 절차 설계</small></Link>
-      </nav>
-      <button className="search" type="button" data-search>
-        <Search aria-hidden="true" />
-        <span>트랜잭션, MCP, 법인카드 정산처럼 찾아요</span>
-        <kbd>/</kbd>
-      </button>
-      <More label="AX 엔지니어는 어떤 일을 하나요?">
-        <p>{r.defn}</p>
-        <p>
-          <Link href="/roadmap/" style={{ color: "var(--ac)" }}>
-            로드맵에서 자세히 보기
+    <div className="ax-study pathways-home">
+      <div className="study-hero" id="start">
+        <h1>AI/AX 엔지니어를 꿈꾸는<br />당신을 위한 <em>무료 로드맵</em></h1>
+        <Link className="course-link" href="/roadmap/">
+          내 경험에 맞는 시작점 찾기 <ArrowRight size={16} aria-hidden />
+        </Link>
+      </div>
+      <nav className="study-paths learning-paths" aria-label="교육 과정">
+        {paths.map(({ href, title, icon: Icon, text }) => (
+          <Link href={href} key={href}>
+            <Icon size={23} strokeWidth={1.7} aria-hidden />
+            <strong>{title} <ArrowRight size={17} aria-hidden /></strong>
+            <span>{text}</span>
           </Link>
-        </p>
-      </More>
+        ))}
+      </nav>
+      <h2 className="study-section">직접 해결해 볼 업무</h2>
+      <ProjectList />
 
-      <section className="sec" id="start">
-        <SecHead title="어디서 시작할까요?" />
-        <div className="tiles t6">
-          {START.map((s) => (
-            <Link key={s.key} className="tile c" href={s.href}>
-              <Ict n={s.icon} size="lg" />
-              <b>{s.label}</b>
+      <h2 className="study-section">로드맵 5단계</h2>
+      <ol className="pathways-steps">
+        {roadmap().stages.map((stage) => (
+          <li key={stage.no}>
+            <Link href={`/roadmap/#stage-${stage.no}`}>
+              <span>{stage.no}</span>
+              <strong>{stageShort(stage.title)}</strong>
+              <small>{stageCount(stage.no)}</small>
             </Link>
-          ))}
-        </div>
-      </section>
+          </li>
+        ))}
+      </ol>
 
-      <section className="sec">
-        <SecHead
-          title="로드맵 5단계"
-          right={
-            <Link href="/roadmap/">
-              전체 보기 <ArrowRight aria-hidden="true" />
-            </Link>
-          }
-        />
-        <div className="tiles t5">
-          {r.stages.map((s) => (
-            <Link key={s.no} className="tile" href={`/roadmap/#stage-${s.no}`}>
-              <span className="no">{s.no}단계</span>
-              <Ict n={STAGE_IC[s.no]} size="lg" />
-              <b>{stageShort(s.title)}</b>
-              <small>{stageCount(s.no)}</small>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="sec">
-        <SecHead
-          title="개발 기초"
-          right={
-            <Link href="/lectures/">
-              {chapters.length}챕터 모두 <ArrowRight aria-hidden="true" />
-            </Link>
-          }
-        />
-        <div className="tiles t5">
-          {stages.map((s) => {
-            const list = chapters.filter((c) => c.stageNo === s.no);
-            return (
-              <Link key={s.no} className="lc" href={`/lectures/#stage-${s.no}`}>
-                <Cover src={coverSrc(s.from)} />
-                <div className="bd">
-                  <Logos ks={logosOf(list).slice(0, 4)} size={26} />
-                  <b>{s.title}</b>
-                  <small>
-                    {s.range} · {list.length}챕터
-                  </small>
-                </div>
-              </Link>
-            );
-          })}
-        </div>
-      </section>
-
-      <section className="sec">
-        <SecHead title="사례와 자료" />
-        <div className="tiles t5">
-          {(Object.keys(LIB_IC) as LibKey[]).map((k) => (
-            <Link key={k} className="tile" href={LIB_HREF[k]}>
-              <Ict n={LIB_IC[k]} />
-              <span className="num">{counts[k]}</span>
-              <b>{LIB_NAME[k]}</b>
-            </Link>
-          ))}
-        </div>
-      </section>
-
+      <nav className="pathways-resources" aria-label="학습 자료">
+        <Link href="/start/">처음 오셨나요?</Link>
+        <Link href="/glossary/">용어 사전</Link>
+        <Link href="/tips/">심화 강의와 꿀팁</Link>
+        <Link href="/cases/">사례·자료</Link>
+        <Link href="/library/jobs/">채용 현황</Link>
+      </nav>
       <section className="sec" id="news">
-        <SecHead
-          title={<span style={{ fontSize: 18 }}>소식</span>}
-          right={
-            <Link href="/updates/">
-              모두 보기 <ArrowRight aria-hidden="true" />
-            </Link>
-          }
-        />
+        <SecHead title="소식" right={<Link href="/updates/">모두 보기 <ArrowRight aria-hidden /></Link>} />
         <ul className="news">
-          {news()
-            .slice(0, 3)
-            .map((n) => (
-              <li key={n.href}>
-                <Link href={n.href}>
-                  <time dateTime={n.date}>{n.date}</time>
-                  <span className={n.kind === "update" ? "badge" : "badge ac"}>{n.kind === "update" ? "업데이트" : "새 챕터"}</span>
-                  <span>{n.title}</span>
-                </Link>
-              </li>
-            ))}
+          {news().slice(0, 3).map((n) => (
+            <li key={n.href}>
+              <Link href={n.href}>
+                <time dateTime={n.date}>{n.date}</time>
+                <span>{n.title}</span>
+              </Link>
+            </li>
+          ))}
         </ul>
       </section>
-    </>
+    </div>
   );
 }

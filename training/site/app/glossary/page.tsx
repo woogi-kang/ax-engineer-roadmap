@@ -7,8 +7,7 @@ import { load } from "@/lib/content";
 import { ghBlob, readRm, strip, topicBySlug, ROADMAP_URL } from "@/lib/roadmap";
 import { renderMarkdown } from "@/lib/markdown";
 import { chapterLogo } from "@/lib/logos";
-import { AREA_IC } from "@/lib/site";
-import { Crumb, Ic, Ict, Logo, NumBox, PageHead, SecHead } from "@/components/ui";
+import { Crumb, Ic, Logo, PageHead, SecHead } from "@/components/ui";
 import GlossaryTools from "./GlossaryTools";
 import "./glossary.css";
 
@@ -59,9 +58,9 @@ export default async function GlossaryPage() {
   );
 
   return (
-    <>
+    <div className="glossary-guide">
       <Crumb items={[["홈", "/"], ["용어 사전"]]} />
-      <PageHead icon={<Ict n="book-a" size="lg" />} title="용어 사전" lede="기술 용어를 외우기보다 어떤 결정과 위험을 가리키는지 봐요." />
+      <PageHead title="용어 사전" lede="기술 용어를 외우기보다 어떤 결정과 위험을 가리키는지 봐요." />
       <GlossaryTools counts={counts} />
       <div className="gl-grid" id="glo">
         {rows.map((x) => (
@@ -77,8 +76,8 @@ export default async function GlossaryPage() {
                 {x.link.topics?.map((slug) => {
                   const t = topicBySlug(slug);
                   return (
-                    <Link key={slug} className="chip gl-topic" href={`/roadmap/${slug}/`}>
-                      {AREA_IC[slug] ? <Ict n={AREA_IC[slug]} size="sm" /> : <NumBox>{`${t.stage}.${t.n}`}</NumBox>}
+                    <Link key={slug} className="gl-topic" href={`/roadmap/${slug}/`}>
+                      <span>{t.stage}단계</span>
                       {t.t}
                     </Link>
                   );
@@ -86,7 +85,7 @@ export default async function GlossaryPage() {
                 {x.link.chapters?.map((n) => {
                   const c = byNo.get(n)!;
                   return (
-                    <Link key={n} className="chip" href={`/chapters/${c.dir}/`} title={`${c.stageTitle} ${c.seq} · 수업 자료 ${n}`}>
+                    <Link key={n} className="gl-topic" href={`/chapters/${c.dir}/`} title={`${c.stageTitle} ${c.seq} · 수업 자료 ${n}`}>
                       <Logo k={chapterLogo(n, c.track)} size={18} />
                       {c.title}
                     </Link>
@@ -106,18 +105,15 @@ export default async function GlossaryPage() {
               <>
                 {c.isCode ? <code dangerouslySetInnerHTML={{ __html: c.cH.replace(/<\/?code>/g, "") }} /> : <span className="gl-cname">{c.key}</span>}
                 <b>{c.mean}</b>
-                <small>
-                  <Ic n="message-circle-question-mark" />
-                  {c.ask}
-                </small>
+                <small>{c.ask}</small>
               </>
             );
             return c.href ? (
-              <a key={c.key} className="tile" href={c.href} {...(/^https?:/.test(c.href) ? { target: "_blank", rel: "noopener" } : {})}>
+              <a key={c.key} className="gl-code" href={c.href} {...(/^https?:/.test(c.href) ? { target: "_blank", rel: "noopener" } : {})}>
                 {inner}
               </a>
             ) : (
-              <div key={c.key} className="tile">
+              <div key={c.key} className="gl-code">
                 {inner}
               </div>
             );
@@ -129,6 +125,6 @@ export default async function GlossaryPage() {
       <p className="note gl-src">
         원본: <a href={ghBlob(SRC)}>{SRC}</a> (로드맵 레포, MIT). 용어와 이어지는 주제, 강의는 이 사이트가 붙였어요.
       </p>
-    </>
+    </div>
   );
 }
