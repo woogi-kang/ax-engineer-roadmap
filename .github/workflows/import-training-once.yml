@@ -1,0 +1,30 @@
+name: Import approved training history once
+on:
+  push:
+    branches: [codex/integrate-ax-platform]
+permissions:
+  contents: write
+jobs:
+  import:
+    if: github.repository == 'woogi-kang/ax-engineer-roadmap' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+      - name: Merge the pinned public course history into training
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = "114e5860ad9cd7e0c6b3bbeef04658fa0f72856a"
+          test ! -e training
+          git fetch --no-tags https://github.com/woogi-kang/fullstack-ax-ai-engineer.git 268fa69d2b62ff17480ba7277f834fba92ade5d1
+          git merge-base --is-ancestor 2278573c3c54f8b471eb69ae659abec7d884cefc 268fa69d2b62ff17480ba7277f834fba92ade5d1
+          git read-tree --prefix=training/ 268fa69d2b62ff17480ba7277f834fba92ade5d1
+          tree=$(git write-tree)
+          test "$(git rev-parse "$tree:training")" = "091e5bd0eaecde66d89a1152e66878258a82bbdc"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          result=$(git commit-tree "$tree" -p "$GITHUB_SHA" -p 268fa69d2b62ff17480ba7277f834fba92ade5d1 -m "Import the training platform with the original development and course histories")
+          git push origin "$result:refs/heads/codex/integrate-ax-platform"
