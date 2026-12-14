@@ -22,6 +22,7 @@ code { font-size: 0.86em; background: var(--code); padding: 1px 5px; border-radi
 .side { border-right: 1px solid var(--line); background: var(--side); position: sticky; top: var(--top-h); height: calc(100vh - var(--top-h)); height: calc(100dvh - var(--top-h)); overflow: auto; padding: 20px 12px 40px; font-size: var(--fs-ui); overscroll-behavior: contain; }
 .side h4 { font-size: var(--fs-xs); font-weight: 700; color: var(--sub); margin: 20px 10px 6px; }
 .side h4:first-child { margin-top: 0; }
+.side .nav-area { margin: var(--sp-3) 10px var(--sp-1); font-size: var(--fs-xs); color: var(--mute); }
 .side a { display: flex; gap: 10px; align-items: center; padding: 6px 10px; border-radius: var(--r-s); color: var(--sub); }
 .side a:hover { background: var(--hover); color: var(--ink); }
 .side a[aria-current], .side a.on { background: var(--hover); color: var(--ink); font-weight: 700; }

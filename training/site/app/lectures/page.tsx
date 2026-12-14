@@ -6,16 +6,16 @@ import "./lectures.css";
 
 export const metadata: Metadata = {
   title: "개발 기초",
-  description: "터미널부터 파이썬, 데이터베이스, React, Next.js까지 과목과 난이도별로 강의를 찾아보세요.",
+  description: "개발 도구, 프로그래밍, 인프라와 데이터베이스, 데이터와 AI, 프런트엔드로 나눈 개발 기초 강의를 기술과 난이도별로 찾아보세요.",
 };
 
 export default function LecturesPage() {
-  const { stages, chapters, extras } = load();
+  const { areas, chapters, extras } = load();
   const fresh = chapters.filter((c) => isNew(c)).map((c) => c.dir);
   return (
     <>
-      <PageHead title="개발 기초" lede="터미널부터 파이썬, 데이터베이스, React, Next.js까지 단계 순서대로 들어요. 과목이나 강의 이름으로 찾을 수도 있어요." />
-      <CurriculumList stages={stages} extras={extras} fresh={fresh} />
+      <PageHead title="개발 기초" lede="분야별로 과목을 나눠 두었어요. 위에서부터 차례로 들으면 되고, 기술이나 강의 이름으로 찾을 수도 있어요." />
+      <CurriculumList areas={areas} extras={extras} fresh={fresh} />
     </>
   );
 }

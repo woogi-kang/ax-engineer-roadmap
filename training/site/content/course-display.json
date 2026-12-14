@@ -1,4 +1,81 @@
 {
+  "areas": [
+    {
+      "id": "tools",
+      "title": "개발 도구",
+      "summary": "터미널과 Git처럼 매일 쓰는 도구예요.",
+      "courses": [
+        {
+          "stage": 1,
+          "logo": "git"
+        }
+      ]
+    },
+    {
+      "id": "programming",
+      "title": "프로그래밍",
+      "summary": "자동화 코드를 적는 언어를 배워요.",
+      "courses": [
+        {
+          "stage": 2,
+          "logo": "python"
+        }
+      ]
+    },
+    {
+      "id": "infra",
+      "title": "인프라와 데이터베이스",
+      "summary": "서버를 띄우고 데이터를 저장하고 꺼내요.",
+      "courses": [
+        {
+          "stage": 3,
+          "logo": "docker"
+        },
+        {
+          "stage": 4,
+          "logo": "postgresql"
+        }
+      ]
+    },
+    {
+      "id": "data-ai",
+      "title": "데이터와 AI",
+      "summary": "표를 정리하고 모델을 학습해요.",
+      "courses": [
+        {
+          "stage": 5,
+          "logo": "pandas"
+        },
+        {
+          "stage": 6,
+          "logo": "sklearn"
+        }
+      ]
+    },
+    {
+      "id": "frontend",
+      "title": "프런트엔드",
+      "summary": "사용자가 보는 화면을 만들어요.",
+      "courses": [
+        {
+          "stage": 7,
+          "logo": "html"
+        },
+        {
+          "stage": 8,
+          "logo": "js"
+        },
+        {
+          "stage": 9,
+          "logo": "react"
+        },
+        {
+          "stage": 10,
+          "logo": "nextjs"
+        }
+      ]
+    }
+  ],
   "stages": [
     {
       "title": "도구와 협업",

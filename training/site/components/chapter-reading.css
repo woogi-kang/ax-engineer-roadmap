@@ -1,73 +1,87 @@
+/* 강의 화면(/chapters/, /extras/): 슬라이드 → 바로가기 줄 → 교안 → 실습 파일 → 코드 실습 → 확인 문제 → 이어서 볼 것.
+   값은 tokens.css 이름만 써요. 글로 읽는 부분은 같은 폭(--w-text)과 같은 왼쪽 선에 맞춰요. */
 .chapter-reading { min-width: 0; overflow-wrap: anywhere; }
-.chapter-reading .deck-actions,
-.lesson-links,
-.lesson-related { display: flex; align-items: center; flex-wrap: wrap; gap: 0 20px; }
-.chapter-reading .deck-actions { padding-block: 4px; }
+.chapter-reading > :is(#panel-lesson, .notes, .lesson-related) { max-width: var(--w-text); }
+
+/* 슬라이드 아래 한 줄: 왼쪽 슬라이드 목차, 오른쪽 새 창·PDF 링크 */
+.chapter-reading .deck-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0 var(--sp-5); padding-block: var(--sp-1); }
 .chapter-reading .deck-actions > a,
-.chapter-reading .slide-index summary,
-.lesson-links a,
-.lesson-related a,
-.lesson-files a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: var(--fs-ui); font-weight: 600; }
+.chapter-reading .slide-index summary { display: inline-flex; align-items: center; gap: var(--sp-2); min-height: 44px; font-size: var(--fs-ui); font-weight: var(--fw-semibold); }
 .chapter-reading .deck-actions > a { color: var(--sub); }
-.chapter-reading .slide-index { flex: 1; min-width: min(172px,100%); }
-.chapter-reading .slide-index summary { cursor: pointer; }
-.chapter-reading .slide-index summary::before { content: ""; width: 7px; height: 7px; margin: 0 6px 0 2px; border: solid var(--sub); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg) translateY(-2px); }
+.chapter-reading .deck-actions > a:hover { color: var(--ac); }
+.chapter-reading .slide-index { flex: 1; min-width: min(172px, 100%); }
+.chapter-reading .slide-index summary { cursor: pointer; list-style: none; }
+.chapter-reading .slide-index summary::-webkit-details-marker { display: none; }
+.chapter-reading .slide-index summary::before { content: ""; width: 7px; height: 7px; margin: 0 var(--sp-1) 0 2px; border: solid var(--sub); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg) translateY(-2px); }
 .chapter-reading .slide-index[open] { flex-basis: 100%; }
 .chapter-reading .slide-index[open] summary::before { transform: rotate(225deg) translateY(-1px); }
-.chapter-reading .slide-index small, .chapter-reading .notes small { color: var(--sub); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; font-weight: 500; margin-left: 4px; }
+.chapter-reading .slide-index small, .chapter-reading .notes small { color: var(--mute); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; font-weight: var(--fw-medium); margin-left: var(--sp-1); }
 .chapter-reading .slides, .chapter-reading .notes ol { margin: 0; padding: 0; list-style: none; }
-.chapter-reading .slides { position: relative; overflow-y: auto; overscroll-behavior: contain; max-height: min(45vh, 380px); }
-.chapter-reading .slides a { display: flex; align-items: baseline; gap: 10px; padding: 10px 12px; font-size: var(--fs-ui); border-radius: var(--r-s); }
+.chapter-reading .slides { position: relative; overflow-y: auto; overscroll-behavior: contain; max-height: min(45vh, 380px); border-block: 1px solid var(--line); }
+.chapter-reading .slides a { display: flex; align-items: baseline; gap: var(--sp-3); padding: var(--sp-2) var(--sp-3); font-size: var(--fs-ui); border-radius: var(--r-s); }
 .chapter-reading .slides a:hover { background: var(--hover); }
-.chapter-reading .slides a[aria-current] { background: var(--ac-s); color: var(--ac); font-weight: 650; }
-.chapter-reading .slides a span { flex: none; min-width: 2.6em; font-family: var(--font-mono); font-size: var(--fs-sm); }
-.lesson-links { border-block: 1px solid var(--line); }
-.lesson-links a, .lesson-files a, .lesson-related a, .chapter-reading .notes .s { color: var(--ac); }
-.lesson-links a:hover, .lesson-files a:hover, .lesson-related a:hover, .chapter-reading .deck-actions > a:hover { text-decoration: underline; }
-.lesson-files { margin-block: 32px; }
-.lesson-files h2 { margin: 0 0 8px; font-size: var(--fs-h2); }
-.lesson-files summary, .chapter-reading .notes summary { font-size: var(--fs-ui); font-weight: 600; padding-block: 10px; cursor: pointer; }
-.lesson-files ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0 20px; margin: 0; padding: 0; }
-.lesson-files li { min-width: 0; }
-.lesson-files svg { flex-shrink: 0; }
-.chapter-reading .notes, .chapter-reading .lesson-related { margin-top: 28px; border-top: 1px solid var(--line); padding-top: 12px; }
-.chapter-reading .notes li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 8px; align-items: baseline; padding-block: 8px; }
-.chapter-reading .notes .s { display: block; text-align: center; padding-block: 8px; font-family: var(--font-mono); }
-.chapter-reading .notes p { color: var(--sub); margin-top: 4px; }
-.chapter-reading :is(.notes, #lesson) { max-width: var(--w-text); }
-#lesson .prose { margin-top: 26px; font-size: var(--fs-body); line-height: 1.75; }
-#lesson .prose blockquote { border-radius: 0; border-left: 3px solid var(--line2); padding: 0 0 0 16px; }
-#lesson .prose h2 { font-size: var(--fs-h2); margin-top: 32px; letter-spacing: -.026em; }
-#lesson .prose h3 { font-size: var(--fs-h3); }
+.chapter-reading .slides a[aria-current] { background: var(--ac-s); color: var(--ac); font-weight: var(--fw-semibold); }
+.chapter-reading .slides a span { flex: none; min-width: 2.6em; font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--mute); }
+
+/* 수업 바로가기: 공통 탭 모양(.tabs)이고, 읽는 동안 화면 위에 붙어 있어요. */
+.chapter-reading .lesson-links { position: sticky; top: var(--top-h); z-index: 5; margin: var(--sp-4) 0 0; background: var(--bg); }
+
+/* 교안 본문 */
+#lesson .prose { margin-top: var(--sp-6); font-size: var(--fs-body); line-height: var(--lh-body); }
+#lesson .prose blockquote { border-radius: 0; border-left: 3px solid var(--line2); margin-inline: 0; padding: 0 0 0 var(--sp-4); }
+#lesson .prose h2 { font-size: var(--fs-h2); margin-top: var(--sp-10); }
+#lesson .prose h3 { font-size: var(--fs-h3); margin-top: var(--sp-6); }
 #lesson .prose .table-wrap { max-width: 100%; }
 #lesson .prose td { min-width: 4.5em; }
 #lesson .slide-ranges td:nth-child(2) { white-space: nowrap; font-variant-numeric: tabular-nums; }
 /* 표 안 링크도 본문 링크처럼 파란 글자에 밑줄이에요. */
 #lesson .prose td a { color: var(--ac); text-decoration: underline; text-underline-offset: 3px; }
 #lesson .slide-ranges a { display: inline-block; min-width: 42px; padding-block: 6px; margin-block: -6px; }
+/* 바로가기 줄이 위에 붙어 있어서 그만큼 띄워서 멈춰요. */
+.chapter-reading :is(#lesson, #interactive, #materials, #practice, #quiz, .prose h2) { scroll-margin-top: calc(var(--top-h) + var(--sp-14)); }
+
+/* 실습 파일: 이름만 늘어놓고, 여는 것과 받는 것을 아이콘 하나로 구분해요. */
+.lesson-files { margin-top: var(--sp-10); }
+.lesson-files h2 { margin: 0 0 var(--sp-2); font-size: var(--fs-h2); }
+.lesson-files ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0 var(--sp-5); margin: 0; padding: 0; }
+.lesson-files li { min-width: 0; }
+.lesson-files a { display: inline-flex; align-items: center; gap: var(--sp-2); min-height: 44px; font-size: var(--fs-ui); font-weight: var(--fw-semibold); color: var(--ac); }
+.lesson-files a:hover { text-decoration: underline; }
+.lesson-files svg { flex-shrink: 0; }
+.lesson-files summary, .chapter-reading .notes summary { font-weight: var(--fw-semibold); padding-block: var(--sp-3); cursor: pointer; }
+.lesson-files summary { font-size: var(--fs-ui); }
+
+/* 발표자 노트: 접어 둔 절 하나 */
+.chapter-reading .notes { border-top: 1px solid var(--line); padding-top: var(--sp-2); }
+.chapter-reading .notes summary { font-size: var(--fs-body); }
+.chapter-reading .notes li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: var(--sp-2); align-items: baseline; padding-block: var(--sp-2); }
+.chapter-reading .notes li + li { border-top: 1px solid var(--line); }
+.chapter-reading .notes .s { display: block; text-align: center; padding-block: var(--sp-2); font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--ac); }
+.chapter-reading .notes p { color: var(--sub); margin: var(--sp-1) 0 0; font-size: var(--fs-ui); }
+
+/* 이어서 볼 것: 공통 줄 목록. 이름 아래에 종류(관련 강의, 로드맵, AX 실습)를 적어요. */
+.chapter-reading .lesson-related h2 { margin: 0 0 var(--sp-3); font-size: var(--fs-h2); }
+
 @media (width <= 680px) {
-  .lesson-links { gap: 0 16px; }
-  .lesson-links a { font-size: var(--fs-ui); }
-  .chapter-reading .deck-actions { gap: 0 14px; }
-  .chapter-reading .deck-actions > a { font-size: var(--fs-ui); }
+  .chapter-reading .lesson-links { gap: var(--sp-5); }
+  .chapter-reading .deck-actions { gap: 0 var(--sp-4); }
   .chapter-reading .slide-index { flex-basis: 100%; }
   #lesson .copy { width: 44px; height: 44px; }
   #lesson .prose td { min-width: 0; overflow-wrap: anywhere; }
-  #lesson .prose h2 { margin-top: 32px; padding-top: 15px; font-size: var(--fs-h2); }
-  #lesson .prose h3 { font-size: var(--fs-h3); }
-  #lesson .prose li + li { margin-top: 8px; }
-  #lesson .prose th, #lesson .prose td { padding-inline: 10px; }
-  #lesson .prose pre { padding: 12px; font-size: var(--fs-sm); }
+  #lesson .prose h2 { margin-top: var(--sp-8); }
+  #lesson .prose li + li { margin-top: var(--sp-2); }
+  #lesson .prose th, #lesson .prose td { padding-inline: var(--sp-3); }
+  #lesson .prose pre { padding: var(--sp-3); font-size: var(--fs-sm); }
   /* 좁은 화면에서는 각 단원의 제목과 쪽을 같은 줄에 두고 설명을 그 아래에 놓아요. */
   #lesson :is(.slide-ranges,.lesson-reference) tbody { display: block; }
   #lesson :is(.slide-ranges,.lesson-reference) thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  #lesson :is(.slide-ranges,.lesson-reference) tr { display: grid; grid-template-columns: minmax(0,1fr); gap: 4px 10px; padding: 12px; }
+  #lesson :is(.slide-ranges,.lesson-reference) tr { display: grid; grid-template-columns: minmax(0,1fr); gap: var(--sp-1) var(--sp-3); padding: var(--sp-3); }
   #lesson :is(.slide-ranges,.lesson-reference) tr + tr { border-top: 1px solid var(--line); }
   #lesson :is(.slide-ranges,.lesson-reference) td { border: 0; padding: 0; }
-  #lesson .lesson-reference td:first-child { font-weight: 650; }
-  #lesson .lesson-reference td[data-label]::before { content: attr(data-label); font-size: var(--fs-sm); color: var(--sub); margin-right: 8px; }
-  #lesson .slide-ranges tr { grid-template-columns: minmax(0,1fr) auto; font-weight: 600; }
+  #lesson .lesson-reference td:first-child { font-weight: var(--fw-semibold); }
+  #lesson .lesson-reference td[data-label]::before { content: attr(data-label); font-size: var(--fs-sm); color: var(--sub); margin-right: var(--sp-2); }
+  #lesson .slide-ranges tr { grid-template-columns: minmax(0,1fr) auto; font-weight: var(--fw-semibold); }
   #lesson .slide-ranges td:nth-child(2) { text-align: right; }
-  #lesson .slide-ranges td:last-child { grid-column: 1 / -1; font-weight: 400; color: var(--sub); }
+  #lesson .slide-ranges td:last-child { grid-column: 1 / -1; font-weight: var(--fw-regular); color: var(--sub); }
   #lesson .slide-ranges a::after { content: "쪽"; }
 }

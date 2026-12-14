@@ -1,4 +1,4 @@
-/* 개발 기초(/lectures/): 거르기 줄 하나와 단계별 줄 목록. 줄 모양은 globals.css의 .rows, .row를 써요. */
+/* 개발 기초(/lectures/): 거르기 줄 하나와 분야 > 과목별 줄 목록. 줄 모양은 globals.css의 .rows, .row를 써요. */
 .lecture-catalog { container: lectures / inline-size; }
 
 /* 거르기 줄: 찾기 칸, 난이도, 결과 개수, 그 아래 과목 칩 한 줄 */
@@ -10,12 +10,12 @@
 .lecture-catalog .subjects::-webkit-scrollbar { display: none; }
 .lecture-catalog .subjects button { flex: none; }
 
-/* 넓은 화면에서는 단계 목차를 목록 옆에 붙여요. 좁은 화면에서는 목차 없이 목록만 보여요. */
+/* 넓은 화면에서는 분야와 과목 목차를 목록 옆에 붙여요. 좁은 화면에서는 목차 없이 목록만 보여요. */
 .catalog-layout { display: grid; grid-template-columns: minmax(0, 1fr); }
 .catalog-nav { display: none; }
 .catalog-results { min-width: 0; }
 @container lectures (min-width: 940px) {
-  .catalog-layout { grid-template-columns: 180px minmax(0, 1fr); gap: var(--sp-8); }
+  .catalog-layout { grid-template-columns: 200px minmax(0, 1fr); gap: var(--sp-8); }
   .catalog-nav {
     display: block;
     position: sticky;
@@ -26,23 +26,33 @@
     overscroll-behavior: contain;
   }
 }
-.catalog-nav h2 { font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--mute); margin: 0 0 var(--sp-2); }
-.catalog-nav a { display: flex; align-items: center; gap: var(--sp-2); min-height: 36px; font-size: var(--fs-ui); color: var(--sub); line-height: var(--lh-snug); }
-.catalog-nav a span { width: 2ch; flex: none; font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--mute); }
-.catalog-nav a:hover, .catalog-nav a:hover span { color: var(--ac); }
-.catalog-nav a[aria-current], .catalog-nav a[aria-current] span { color: var(--ac); font-weight: var(--fw-semibold); }
+.catalog-area + .catalog-area { margin-top: var(--sp-4); }
+.catalog-nav h2 { font-size: var(--fs-xs); font-weight: var(--fw-semibold); color: var(--mute); margin: 0 0 var(--sp-1); }
+.catalog-nav a { display: flex; align-items: center; gap: var(--sp-2); min-height: 34px; font-size: var(--fs-ui); color: var(--sub); line-height: var(--lh-snug); }
+.catalog-nav a .lg { flex: none; }
+.catalog-nav a:hover { color: var(--ac); }
+.catalog-nav a[aria-current] { color: var(--ac); font-weight: var(--fw-semibold); }
+.catalog-nav .catalog-extra { margin-top: var(--sp-4); }
 .catalog-nav a:focus-visible { outline-offset: -2px; }
-.catalog-subtopics { margin: 0 0 var(--sp-2) var(--sp-2); padding-left: var(--sp-4); border-left: 1px solid var(--line2); }
+.catalog-subtopics { margin: 0 0 var(--sp-2) 7px; padding-left: var(--sp-4); border-left: 1px solid var(--line2); }
 .catalog-subtopics a { min-height: 32px; font-size: var(--fs-sm); }
 .catalog-nav .catalog-next { margin-top: var(--sp-3); padding-top: var(--sp-3); border-top: 1px solid var(--line); color: var(--ac); gap: var(--sp-1); }
 .catalog-nav .catalog-next svg { width: 16px; height: 16px; }
 
-/* 단계 절: 번호는 순서라 제목 앞에 두고, 개수는 넣지 않아요. */
-.catalog-results .stage { scroll-margin-top: calc(var(--top-h) + var(--sp-4)); }
-.catalog-results .stage + .stage { margin-top: var(--sp-10); }
-.catalog-results .stage h2 { margin: 0 0 var(--sp-2); font-size: var(--fs-h2); }
-.stage-tg { display: flex; align-items: center; gap: var(--sp-2); width: 100%; min-height: 44px; padding: 0; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
-.stage-tg span { color: var(--mute); font-weight: var(--fw-semibold); }
+/* 분야: 이름과 한 줄 설명. 그 아래 과목 절이 이어져요. 번호(단계)는 쓰지 않고 위에서 아래가 듣는 순서예요. */
+.catalog-results .area { scroll-margin-top: calc(var(--top-h) + var(--sp-4)); }
+.catalog-results .area + .area, .catalog-results .area + .stage { margin-top: var(--sp-14); }
+.area-h { padding-bottom: var(--sp-3); border-bottom: 1px solid var(--line); }
+.area-h h2 { margin: 0; font-size: var(--fs-h2); }
+.area-h p { margin: var(--sp-1) 0 0; color: var(--sub); font-size: var(--fs-ui); }
+
+/* 과목 절: 로고와 이름, 한 줄 설명. 개수는 넣지 않아요. */
+.catalog-results .stage { scroll-margin-top: calc(var(--top-h) + var(--sp-4)); margin-top: var(--sp-6); }
+.catalog-results .stage h3 { margin: 0; font-size: var(--fs-h3); }
+.catalog-results #extras h2 { margin: 0 0 var(--sp-2); font-size: var(--fs-h2); }
+.stage-tg { display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: 44px; padding: 0; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
+.stage-tg .lg { flex: none; }
+.stage-sum { margin: 0 0 var(--sp-2) calc(24px + var(--sp-3)); color: var(--sub); font-size: var(--fs-ui); max-width: var(--w-text); }
 .stage-tg svg { width: 20px; height: 20px; margin-left: auto; color: var(--mute); flex: none; }
 .stage-tg[aria-expanded="false"] svg { transform: rotate(-90deg); }
 .stage-tg:hover svg { color: var(--ac); }

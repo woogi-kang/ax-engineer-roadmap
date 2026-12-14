@@ -9,6 +9,7 @@ export const ROOT = path.resolve(process.cwd(), "..");
 export const REPO_URL = "https://github.com/woogi-kang/ax-engineer-roadmap";
 
 import { TRACKS, LEVELS, type TrackName, type TrackKey, type LevelName } from "./meta";
+import { LOGOS, type LogoKey } from "./logos";
 export { TRACKS, LEVELS, type TrackName, type TrackKey, type LevelName };
 
 type RawChapter = {
@@ -44,7 +45,13 @@ export type Chapter = RawChapter & {
   next: ChapterRef | null;
 };
 export type Group = { title: string; from: string; to: string; chapters: Chapter[] };
-export type Stage = { no: number; title: string; summary: string; groups: Group[]; from: string; to: string; range: string; count: number };
+/** 과목. 데이터 이름은 예전처럼 stage지만 화면에서는 번호 대신 로고와 이름으로 보여요. */
+export type Stage = {
+  no: number; title: string; summary: string; groups: Group[]; from: string; to: string; range: string; count: number;
+  logo: LogoKey; areaId: string; areaTitle: string;
+};
+/** 분야. 과목 여러 개를 묶어요(개발 도구, 프로그래밍, 데이터와 AI 같은). course-display.json의 areas에 적어요. */
+export type Area = { id: string; title: string; summary: string; stages: Stage[]; count: number };
 export type Extra = RawExtra & { relatedChapters: ChapterRef[] };
 export type Update = RawUpdate;
 export type NewsItem = {
@@ -58,6 +65,7 @@ export type NewsItem = {
 
 let cache: {
   pages: string;
+  areas: Area[];
   stages: Stage[];
   chapters: Chapter[];
   extras: Extra[];
@@ -126,10 +134,33 @@ export function load() {
       to,
       range,
       count: groups.reduce((n, g) => n + g.chapters.length, 0),
+      logo: "git" as LogoKey,
+      areaId: "",
+      areaTitle: "",
     };
   });
+
+  // 분야: 과목마다 정확히 한 분야에 들어가고, 분야를 차례로 이은 순서가 학습 순서와 같아야 해요.
+  // 그래야 목록 순서와 강의 화면의 이전, 다음이 어긋나지 않아요. 새 분야(백엔드, RAG 등)는 순서에 맞는 자리에 넣어요.
+  const seen: number[] = [];
+  const areas: Area[] = display.areas.map((a) => {
+    const list = a.courses.map(({ stage, logo }) => {
+      const s = stages[stage - 1];
+      if (!s) throw new Error(`분야 ${a.id}: 없는 과목 ${stage}`);
+      if (seen.includes(stage)) throw new Error(`과목 ${stage}(${s.title})이 분야 두 곳에 들어 있어요`);
+      if (!(logo in LOGOS)) throw new Error(`과목 ${s.title}: 모르는 로고 ${logo}`);
+      seen.push(stage);
+      s.logo = logo as LogoKey;
+      s.areaId = a.id;
+      s.areaTitle = a.title;
+      return s;
+    });
+    return { id: a.id, title: a.title, summary: a.summary, stages: list, count: list.reduce((n, s) => n + s.count, 0) };
+  });
+  if (seen.length !== stages.length || seen.some((n, i) => n !== i + 1))
+    throw new Error(`course-display.json의 areas가 과목 ${stages.length}개를 학습 순서대로 한 번씩 담아야 해요(지금: ${seen.join(", ")})`);
   const loose = chapters.filter((c) => !c.stageNo).map((c) => c.dir);
-  if (loose.length) throw new Error(`단계 묶음에 없는 챕터: ${loose.join(", ")}. curriculum.json의 stages에 넣어 주세요`);
+  if (loose.length) throw new Error(`과목 묶음에 없는 챕터: ${loose.join(", ")}. curriculum.json의 stages에 넣어 주세요`);
 
   // 이전, 다음은 사이트 순서(단계, 단계 안 번호)로 이어요. 덱 번호로 이으면 단계 사이를 오가요
   const order = [...chapters].sort((a, b) => a.stageNo - b.stageNo || a.seq - b.seq);
@@ -148,7 +179,7 @@ export function load() {
     }),
   }));
 
-  cache = { pages: raw.pages, stages, chapters, extras, updates: raw.updates };
+  cache = { pages: raw.pages, areas, stages, chapters, extras, updates: raw.updates };
   return cache;
 }
 

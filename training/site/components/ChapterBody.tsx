@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Download } from "lucide-react";
+import { ArrowUpRight, ChevronRight, Download } from "lucide-react";
 import { projects } from "@/lib/ax";
 import { chapterInfo } from "@/lib/chapter";
 import { deckUrl, pdfUrl, slidesOf, type ChapterRef } from "@/lib/content";
@@ -40,6 +40,17 @@ function Materials({ dir, files }: { dir: string; files: string[] }) {
   );
 }
 
+function Row({ href, kind, title }: { href: string; kind: string; title: string }) {
+  return (
+    <li>
+      <Link className="row" href={href}>
+        <span className="tx"><b>{title}</b><span>{kind}</span></span>
+        <ChevronRight className="go" aria-hidden />
+      </Link>
+    </li>
+  );
+}
+
 /** 슬라이드 아래에서 교안과 실습을 끊김 없이 읽고, 필요한 곳으로 바로 갈 수도 있어요. */
 export default async function ChapterBody({
   chapter,
@@ -67,7 +78,7 @@ export default async function ChapterBody({
   return (
     <DeckLayout key={dir} title={title} slides={slides.map(({n, title}) => ({n, title}))}
       src={deckUrl(chapter.dir, file, extra)} pdf={pdfUrl(chapter.dir, file, extra)}>
-      <nav id="study" className="lesson-links" aria-label="수업 바로가기">
+      <nav id="study" className="tabs lesson-links" aria-label="수업 바로가기">
         <a href="#lesson">교안</a>
         {interactive && <a href="#interactive">직접 해 보기</a>}
         {!!files.length && <a href="#materials">실습 파일</a>}
@@ -90,9 +101,9 @@ export default async function ChapterBody({
       {no && practice && <div id="panel-practice"><ChapterPractice dir={dir} no={no} /></div>}
       {no && quiz && <div id="panel-quiz"><ChapterQuiz dir={dir} no={no} parts={chapterInfo(dir).parts} /></div>}
       {withNotes.length > 0 && (
-        <details className="notes">
+        <details className="sec notes">
           <summary>
-            장마다 발표자 노트<small>{withNotes.length}장</small>
+            발표자 노트<small>{withNotes.length}장</small>
           </summary>
           <ol>
             {withNotes.map((s) => (
@@ -108,11 +119,14 @@ export default async function ChapterBody({
         </details>
       )}
       {(!!related?.length || topics.length > 0 || applied.length > 0) && (
-        <nav className="lesson-related" aria-label="관련 학습">
-          {related?.map(r => <Link key={r.dir} href={`/chapters/${r.dir}/`}>관련 강의 · {r.no} {r.title}</Link>)}
-          {dir === "extras/agent-harness" && <Link href="/tips/#harness">에이전트 심화</Link>}
-          {topics.map(t => <Link key={t.slug} href={`/roadmap/${t.slug}/`}>로드맵 {t.stage}단계 · {t.t}</Link>)}
-          {applied.map(p => <Link key={p.slug} href={`/ax/projects/${p.slug}/`}>AX 실습 · {p.title}</Link>)}
+        <nav className="sec lesson-related" aria-labelledby="related-h">
+          <h2 id="related-h">이어서 볼 것</h2>
+          <ul className="rows">
+            {related?.map(r => <Row key={r.dir} href={`/chapters/${r.dir}/`} kind="관련 강의" title={`${r.no} · ${r.title}`} />)}
+            {dir === "extras/agent-harness" && <Row href="/tips/#harness" kind="실전 심화" title="에이전트 심화" />}
+            {topics.map(t => <Row key={t.slug} href={`/roadmap/${t.slug}/`} kind={`로드맵 ${t.stage}단계`} title={t.t} />)}
+            {applied.map(p => <Row key={p.slug} href={`/ax/projects/${p.slug}/`} kind="AX 실습" title={p.title} />)}
+          </ul>
         </nav>
       )}
     </DeckLayout>

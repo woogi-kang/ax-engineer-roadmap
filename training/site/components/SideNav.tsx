@@ -51,8 +51,9 @@ export default function SideNav() {
         전체 강의
       </NavLink>
       {d.lectures.map((s) => (
+        <div key={s.no}>
+        {s.areaStart && <p className="nav-area">{s.area}</p>}
         <NavFold
-          key={s.no}
           id={`lec-${s.no}`}
           href={s.chapters[0].href}
           head={
@@ -72,6 +73,7 @@ export default function SideNav() {
             </NavLink>
           ))}
         </NavFold>
+        </div>
       ))}
 
       <h4>사례·자료</h4>

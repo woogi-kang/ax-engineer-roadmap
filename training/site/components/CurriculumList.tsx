@@ -5,27 +5,26 @@ import { flushSync } from "react-dom";
 import { ChevronDown, ChevronRight, Search, X } from "lucide-react";
 import { LEVELS } from "@/lib/meta";
 import { useLectureFilter } from "@/app/lectures/LectureFilter";
-import type { Extra, Stage } from "@/lib/content";
+import type { Area, Extra, Stage } from "@/lib/content";
 import { plainInline, renderInline } from "@/lib/inline";
 import { matchesChapter, matchesExtra, subjects } from "@/lib/catalog";
 import { chapterLogos, extraLogos, LOGOS, logoSrc, type LogoKey } from "@/lib/logos";
 
-type Props = { stages: Stage[]; extras: Extra[]; fresh: string[] };
+type Props = { areas: Area[]; extras: Extra[]; fresh: string[] };
 
 // scripts/check-build.mjs와 qa-interact.cjs가 catalog-topics, ch-row 이름으로 찾아요.
 // components/ui.tsx의 Logo와 같은 모양이에요. ui.tsx는 아이콘 전체를 불러서 브라우저 쪽에서는 따로 그려요.
 // 어두운 화면에서 바탕과 대비가 낮은 로고만 밝은 바탕을 깔아요(ui.tsx의 DARK와 같은 목록).
 const DARK: LogoKey[] = ["nextjs", "github", "terminal", "mysql", "postgresql", "pandas", "nginx"];
-function Marks({ ks }: { ks: LogoKey[] }) {
+function Mark({ k, size, decorative }: { k: LogoKey; size: number; decorative?: boolean }) {
   return (
-    <span className="lgs">
-      {ks.slice(0, 3).map((k) => (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img key={k} className={`lg${DARK.includes(k) ? " dk" : ""} lg-${k}`} src={logoSrc(k)} alt={LOGOS[k].title} title={LOGOS[k].title}
-          width={20} height={20} style={{ "--s": "20px" } as React.CSSProperties} />
-      ))}
-    </span>
+    // eslint-disable-next-line @next/next/no-img-element
+    <img className={`lg${DARK.includes(k) ? " dk" : ""} lg-${k}`} src={logoSrc(k)} alt={decorative ? "" : LOGOS[k].title} title={decorative ? undefined : LOGOS[k].title}
+      width={size} height={size} style={{ "--s": `${size}px` } as React.CSSProperties} />
   );
+}
+function Marks({ ks }: { ks: LogoKey[] }) {
+  return <span className="lgs">{ks.slice(0, 3).map((k) => <Mark key={k} k={k} size={20} />)}</span>;
 }
 
 /** 난이도 막대. components/ui.tsx의 Diff와 같은 모양이에요. */
@@ -38,9 +37,9 @@ function Level({ name }: { name: keyof typeof LEVELS }) {
   );
 }
 
-/** 넓은 화면에서 목록 옆에 붙는 단계 목차예요. 스크롤 중인 단계의 소주제만 펼쳐요. */
-function StageNav({ stages, hasExtras, jump }: {
-  stages: Stage[]; hasExtras: boolean; jump: React.MouseEventHandler<HTMLAnchorElement>;
+/** 넓은 화면에서 목록 옆에 붙는 목차예요. 분야 아래 과목을 로고와 함께 두고, 스크롤 중인 과목의 묶음만 펼쳐요. */
+function StageNav({ areas, hasExtras, jump }: {
+  areas: Area[]; hasExtras: boolean; jump: React.MouseEventHandler<HTMLAnchorElement>;
 }) {
   const [current, setCurrent] = useState("stage-1");
   const nav = useRef<HTMLElement>(null);
@@ -83,34 +82,38 @@ function StageNav({ stages, hasExtras, jump }: {
     };
   }, []);
   return (
-    <nav ref={nav} id="stage-links" className="catalog-nav" aria-label="학습 순서">
-      <h2>학습 순서</h2>
-      {stages.map((s) => {
-        const id = `stage-${s.no}`;
-        const active = current === id;
-        return (
-          <div key={id}>
-            <a href={`#${id}`} onClick={jump} aria-current={active ? "location" : undefined}>
-              <span>{s.no}</span>{s.title}
-            </a>
-            {active && s.groups.length > 1 && <div className="catalog-subtopics">
-              {s.groups.map((g) => <a key={g.from} href={`#group-${g.from}`} onClick={jump}>{g.title}</a>)}
-            </div>}
-          </div>
-        );
-      })}
-      {hasExtras && <a href="#extras" onClick={jump} aria-current={current === "extras" ? "location" : undefined}><span>+</span>번외 강의</a>}
+    <nav ref={nav} id="stage-links" className="catalog-nav" aria-label="분야와 과목">
+      {areas.map((a) => (
+        <div className="catalog-area" key={a.id}>
+          <h2>{a.title}</h2>
+          {a.stages.map((s) => {
+            const id = `stage-${s.no}`;
+            const active = current === id;
+            return (
+              <div key={id}>
+                <a href={`#${id}`} onClick={jump} aria-current={active ? "location" : undefined}>
+                  <Mark k={s.logo} size={16} decorative />{s.title}
+                </a>
+                {active && s.groups.length > 1 && <div className="catalog-subtopics">
+                  {s.groups.map((g) => <a key={g.from} href={`#group-${g.from}`} onClick={jump}>{g.title}</a>)}
+                </div>}
+              </div>
+            );
+          })}
+        </div>
+      ))}
+      {hasExtras && <a className="catalog-extra" href="#extras" onClick={jump} aria-current={current === "extras" ? "location" : undefined}>번외 강의</a>}
       <Link className="catalog-next" href="/ax/">AX 엔지니어링 <ChevronRight aria-hidden /></Link>
     </nav>
   );
 }
 
-export default function CurriculumList({ stages, extras, fresh }: Props) {
+export default function CurriculumList({ areas, extras, fresh }: Props) {
   const { subject, level, search, apply, reset: clearFilters } = useLectureFilter();
   const [closed, setClosed] = useState<number[]>([]);
   const input = useRef<HTMLInputElement>(null);
   const query = search.trim().toLowerCase();
-  const visible = stages.map((stage) => {
+  const filterStage = (stage: Stage) => {
     const groups = stage.groups.map((g) => ({
       ...g,
       chapters: g.chapters.filter((c) =>
@@ -118,7 +121,11 @@ export default function CurriculumList({ stages, extras, fresh }: Props) {
       ),
     })).filter((g) => g.chapters.length);
     return { ...stage, groups, count: groups.reduce((n, g) => n + g.chapters.length, 0) };
-  }).filter((stage) => stage.count);
+  };
+  const visible = areas.map((a) => {
+    const list = a.stages.map(filterStage).filter((stage) => stage.count);
+    return { ...a, stages: list, count: list.reduce((n, stage) => n + stage.count, 0) };
+  }).filter((a) => a.count);
   const supplements = level === "all" ? extras.filter((e) => matchesExtra(e, subject, query)) : [];
   const count = visible.reduce((n, stage) => n + stage.count, 0);
 
@@ -146,7 +153,7 @@ export default function CurriculumList({ stages, extras, fresh }: Props) {
           {Object.entries(LEVELS).map(([label, value]) => <option value={value} key={value}>{label}</option>)}
         </select>
         <span className="count" role="status">{count}강{supplements.length ? ` · 번외 ${supplements.length}개` : ""}</span>
-        <div className="fchips subjects catalog-topics" role="group" aria-label="과목">
+        <div className="fchips subjects catalog-topics" role="group" aria-label="기술">
           {subjects.map(({ key, name }) => (
             <button key={key} type="button" aria-pressed={subject === key || (subject === "web" && key === "html")}
               onClick={() => { apply({ subject: subject === key ? "all" : key }); setClosed([]); }}>
@@ -156,18 +163,27 @@ export default function CurriculumList({ stages, extras, fresh }: Props) {
         </div>
       </div>
       <div className="catalog-layout">
-        <StageNav stages={stages} hasExtras={extras.length > 0} jump={jump} />
+        <StageNav areas={areas} hasExtras={extras.length > 0} jump={jump} />
         <div className="catalog-results" id="lec-list">
-          {visible.map((s) => {
+          {visible.map((a) => (
+            <div className="area" id={`area-${a.id}`} key={a.id}>
+              <header className="area-h">
+                <h2>{a.title}</h2>
+                <p>{a.summary}</p>
+              </header>
+          {a.stages.map((s) => {
             const isClosed = closed.includes(s.no);
             return (
               <section className="stage" data-stage={s.no} id={`stage-${s.no}`} key={s.no}>
-                <h2>
+                <h3>
                   <button className="stage-tg" type="button" aria-expanded={!isClosed} aria-controls={`chapters-${s.no}`}
                     onClick={() => setClosed(isClosed ? closed.filter((n) => n !== s.no) : [...closed, s.no])}>
-                    <span>{s.no}단계</span>{s.title}<ChevronDown aria-hidden />
+                    <Mark k={s.logo} size={24} decorative />
+                    <span className="stage-t">{s.title}</span>
+                    <ChevronDown aria-hidden />
                   </button>
-                </h2>
+                </h3>
+                {!isClosed && <p className="stage-sum">{s.summary}</p>}
                 <ul className="rows" id={`chapters-${s.no}`} hidden={isClosed}>
                   {s.groups.flatMap((g) => g.chapters.map((c, k) => (
                     <li key={c.dir} id={k === 0 ? `group-${g.from}` : undefined}>
@@ -186,6 +202,8 @@ export default function CurriculumList({ stages, extras, fresh }: Props) {
               </section>
             );
           })}
+            </div>
+          ))}
           {!count && !supplements.length && <div className="catalog-empty">
             <p>조건에 맞는 강의가 없어요.</p>
             <button type="button" className="btn" onClick={reset}>전체 강의 보기</button>
