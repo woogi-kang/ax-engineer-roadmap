@@ -52,7 +52,8 @@ const skipped = [];
 for (const d of dirs) {
   const file = path.join(ROOT, d, "practice.json");
   const data = JSON.parse(fs.readFileSync(file, "utf8"));
-  if (data.kind === "replay") continue;
+  if (data.kind === "replay" || data.kind === "html") continue;
+  if (!["python", "sql"].includes(data.kind)) throw new Error(`${d}: unknown exercise kind ${data.kind}`);
   if (data.packages && !hasPackages(data.packages)) {
     skipped.push(d);
     continue;

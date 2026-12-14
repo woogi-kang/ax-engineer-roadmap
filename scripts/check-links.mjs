@@ -7,6 +7,7 @@ const files = [];
 function walk(directory) {
   for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
     if (
+      (directory === root && entry.name === 'training') ||
       entry.name === '.git' ||
       entry.name === 'node_modules' ||
       entry.name === '.design-runs' ||

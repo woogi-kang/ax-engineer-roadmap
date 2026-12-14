@@ -15,7 +15,7 @@ const ignored = new Set([
 
 function walk(directory) {
   for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
-    if (ignored.has(entry.name)) continue;
+    if (ignored.has(entry.name) || (directory === root && entry.name === "training")) continue;
     const target = path.join(directory, entry.name);
     if (entry.isDirectory()) walk(target);
     else if (entry.name.endsWith(".md")) markdownFiles.push(target);

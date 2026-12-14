@@ -7,9 +7,9 @@ next-env.d.ts
 public/decks/
 public/updates/
 public/design/
-.roadmap/
 public/img/
 public/engines/
 public/practice/
 .pyodide-packages/
 __pycache__/
+.venv/

@@ -22,7 +22,7 @@ export default function LegalPage() {
   return (
     <>
       <Crumb items={[["홈", "/"], ["이 사이트에 대해"]]} />
-      <PageHead icon={<Ict n="info" size="lg" />} title="이용 안내와 저작권" lede={<>모든 챕터는 무료로 볼 수 있어요. 다만 자료의 저작권은 {OWNER}에게 있어서, 혼자 공부하는 데까지만 쓸 수 있어요.</>} />
+      <PageHead icon={<Ict n="info" size="lg" />} title="이용 안내와 저작권" lede={<>모든 강의는 무료예요. 아래 이용 조건은 {OWNER}의 교안, 그림, 슬라이드, PDF, 문제와 예제에 적용돼요. 로드맵과 직접 개발한 웹앱, 실습 엔진, 슬라이드 도구는 MIT 라이선스로 공개해요. <a href="https://github.com/woogi-kang/ax-engineer-roadmap/blob/main/NOTICE.md">파일별 이용 조건</a></>} />
       <div className="legal-2">
         <div className="can">
           <h2>
@@ -45,13 +45,13 @@ export default function LegalPage() {
             <li>고치거나 번역해서 다시 배포하기</li>
             <li>판매하거나 유료 강의, 다른 교육 자료, 회사 교육에 쓰기</li>
             <li>저작권 표시와 출처를 지우고 쓰기</li>
-            <li>사이트 내용을 한꺼번에 내려받아 모으기(크롤링)</li>
+            <li>교안을 한꺼번에 수집하거나 AI 학습용 데이터로 모으기</li>
           </ul>
         </div>
       </div>
       <div className="legal-ask">
         <b>허락이 필요할 때</b>
-        <p>쓰려는 곳과 범위를 적어 메일로 보내 주세요. 허락받은 뒤에도 &quot;출처: 풀스택 AI/AX 엔지니어&quot;와 사이트 주소를 함께 적어 주세요.</p>
+        <p>쓰려는 곳과 범위를 적어 메일로 보내 주세요. 허락받은 뒤에도 &quot;출처: AX Engineer Roadmap&quot;와 사이트 주소를 함께 적어 주세요.</p>
         <a className="mail" href={`mailto:${CONTACT}`}>
           {CONTACT}
         </a>

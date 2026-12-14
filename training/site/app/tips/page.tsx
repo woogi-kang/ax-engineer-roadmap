@@ -15,6 +15,7 @@ export default function TipsPage() {
     <>
       <Crumb items={[["강의", "/lectures/"], ["꿀팁"]]} />
       <PageHead icon={<Ict n="lightbulb" size="lg" />} title="꿀팁" lede={`배우는 순서와 상관없이 막혔을 때 펴 보는 자료예요. 지금 ${extras.length}개가 있어요.`} />
+      <Link className="btn" href="/tips/harness/">에이전트 실전 심화</Link>
       <div className="tiles t3" style={{ marginTop: 24 }}>
         {extras.map((e) => {
           const rel = e.relatedChapters.map((r) => chapters.find((c) => c.dir === r.dir)!);

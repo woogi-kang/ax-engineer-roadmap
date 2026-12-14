@@ -1,3 +1,4 @@
+import { lessons, projects, advanced } from "./ax";
 // 찾기 창이 읽는 목록을 만들어요. 빌드할 때 /search.json 한 파일로 나가요.
 import { load } from "./content";
 import { roadmap, readRm } from "./roadmap";
@@ -31,6 +32,12 @@ export function searchItems(): SearchItem[] {
   const { chapters, extras, updates } = load();
   const r = roadmap();
   return [
+    { t: "AX 엔지니어링", s: "AX 실무", h: "/ax/" },
+    { t: "우리 회사에 맞는 AI 설계하기", s: "AX 설계 실습", h: "/ax/lab/", k: "예산 내부망 GPU" },
+    { t: "에이전트 실전 심화", s: "AX 실무", h: "/tips/harness/" },
+    ...lessons.map((l) => ({ t: l.title, s: "AX 엔지니어링", h: `/ax/${l.slug}/`, k: l.summary })),
+    ...projects.map((p) => ({ t: p.title, s: "AX 실무 프로젝트", h: `/ax/projects/${p.slug}/`, k: p.summary })),
+    ...advanced.map((l) => ({ t: l.title, s: "에이전트 실전 심화", h: `/tips/harness/${l.slug}/`, k: l.summary })),
     ...r.topics.map((t) => ({ t: t.t, s: `로드맵 ${t.stage}단계 · ${stageShort(r.stages[t.stage - 1].title)}`, h: `/roadmap/${t.slug}/`, k: `${t.q ?? ""} ${body(t.path)}` })),
     ...chapters.map((c) => ({ t: `${c.seq}. ${c.title}`, s: `강의 · ${c.stageTitle}`, h: `/chapters/${c.dir}/`, k: plain(`${c.no} ${c.deckTitle} ${c.keyword ?? ""} ${c.goal} ${c.commands ?? ""}`) })),
     ...extras.map((e) => ({ t: e.title, s: "꿀팁", h: `/extras/${e.dir}/`, k: plain(e.summary) })),

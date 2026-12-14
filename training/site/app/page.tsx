@@ -13,8 +13,8 @@ export default function Home() {
   const counts = libCounts();
   return (
     <>
-      <h1>AX 엔지니어 핸드북</h1>
-      <p className="lede">AX 엔지니어가 되는 길과 그 길에 필요한 기초 강의를 한곳에 모았어요.</p>
+      <h1>AX Engineer Roadmap</h1>
+      <p className="lede">개발 기초를 익히고 <Link href="/ax/" style={{ color: "var(--ac)" }}>AX 엔지니어링 실습</Link>에서 보고서 자동화, 고객 응대, 사내 검색을 직접 설계해 보세요.</p>
       <button className="search" type="button" data-search>
         <Search aria-hidden="true" />
         <span>트랜잭션, MCP, 법인카드 정산처럼 찾아요</span>

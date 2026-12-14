@@ -5,7 +5,7 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 
 export const ROOT = path.resolve(process.cwd(), "..");
-export const REPO_URL = "https://github.com/woogi-kang/fullstack-ax-ai-engineer";
+export const REPO_URL = "https://github.com/woogi-kang/ax-engineer-roadmap";
 
 import { TRACKS, LEVELS, type TrackName, type TrackKey, type LevelName } from "./meta";
 export { TRACKS, LEVELS, type TrackName, type TrackKey, type LevelName };
@@ -64,7 +64,7 @@ let cache: {
 
 function gitAddedDate(rel: string): string | null {
   try {
-    const out = execFileSync("git", ["log", "--diff-filter=A", "--format=%as", "--", rel], {
+    const out = execFileSync("git", ["log", "--follow", "--diff-filter=A", "--format=%as", "--", rel], {
       cwd: ROOT,
       encoding: "utf8",
       stdio: ["ignore", "pipe", "ignore"],

@@ -16,17 +16,19 @@ type Cell = {
   page?: number;
   title?: string;
   part?: string;
+  goal?: string;
   hidden?: boolean;
   diff?: string;
   err?: boolean;
   cut?: number;
   steps?: { cmd: string; out: string[]; cwd?: string; note?: string }[];
 };
-type Data = { kind: "python" | "sql" | "replay"; cells: Cell[]; prompt?: string; source?: string };
+type Data = { kind: "python" | "sql" | "replay" | "html"; cells: Cell[]; prompt?: string; source?: string };
 
 const MAX = 400; // 화면에 넣는 수업 출력 줄 수
-const SIZE = { python: "13MB", sql: "16MB", replay: "" };
+const SIZE = { python: "13MB", sql: "16MB", replay: "", html: "" };
 const LEAD = {
+  html: "HTML과 CSS를 고쳐서 아래 미리보기를 확인하세요. 외부 리소스와 스크립트는 실행하지 않아요.",
   python: "코드를 고쳐서 바로 실행해 봐요. 브라우저 안에서 파이썬 3.14가 돌아가요.",
   sql: "SQL을 고쳐서 바로 실행해 봐요. 브라우저 안에서 PostgreSQL 19가 돌아가요. 수업은 PostgreSQL 18이라서 화면이 조금 다를 수 있어요.",
   replay: "수업에서 친 명령을 똑같이 쳐 봐요. 맞으면 수업에서 실제로 나온 화면이 나와요.",
@@ -50,7 +52,9 @@ export default function ChapterPractice({ dir, no }: { dir: string; no: string }
     let pt = parts.find((p) => p.name === name);
     if (!pt) parts.push((pt = { name, cells: [] }));
     count++;
-    if (data.kind === "replay") {
+    if (data.kind === "html") {
+      pt.cells.push({ id: c.id, code: c.code ?? "", title: c.title, goal: c.goal });
+    } else if (data.kind === "replay") {
       pt.cells.push({ id: c.id, page: c.page, title: c.title, steps: c.steps ?? [], diff: c.diff });
     } else {
       const expect = c.expect ?? [];

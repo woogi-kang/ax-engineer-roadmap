@@ -31,7 +31,7 @@ export function mapRepoLink(fromDir: string, href: string): string {
   if (/^updates(\/README\.md)?$/.test(rel)) return `/updates/${h}`;
   if ((m = rel.match(/^updates\/([^/]+)\/img\/(.+)$/))) return `/updates/${m[1]}/img/${m[2]}`;
   const isDir = fs.existsSync(path.join(ROOT, rel)) && fs.statSync(path.join(ROOT, rel)).isDirectory();
-  return `${REPO_URL}/${isDir ? "tree" : "blob"}/main/${encodeURI(rel)}${h}`;
+  return `${REPO_URL}/${isDir ? "tree" : "blob"}/main/training/${encodeURI(rel)}${h}`;
 }
 
 type Mapper = (href: string) => string;

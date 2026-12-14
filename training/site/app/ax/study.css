@@ -1,0 +1,108 @@
+.ax-study {
+  max-width: 810px;
+  --surface: var(--card);
+  --sunken: var(--code);
+  --line-strong: var(--line2);
+  --muted: var(--mute);
+  --accent: var(--ac);
+  --accent-soft: var(--ac-s);
+  --accent-ink: var(--ac-ink);
+  --error: var(--err);
+  --error-soft: var(--err-s);
+  --run: var(--ok);
+  --check: var(--warn);
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --shadow-raised: 0 1px 2px rgba(29,35,48,.06), 0 2px 8px rgba(29,35,48,.06);
+  --ease-arrive: cubic-bezier(.25,.8,.25,1);
+  --dur-fast: 120ms;
+  --dur-ui: 220ms;
+}
+.ax-study [id] { scroll-margin-top: calc(var(--top-h) + 18px); }
+.ax-study :is(input, select, textarea) { font: inherit; color: inherit; }
+.ax-study :is(button, select) { cursor: pointer; }
+.ax-study button:disabled { cursor: default; }
+.ax-study .study-label a:hover { text-decoration: underline; }
+.ax-study .study-sequence a:last-child { color: var(--ac); }
+.ax-study h1 { letter-spacing: -.035em; text-wrap: balance; font-size: clamp(27px, 3vw, 36px); }
+.ax-study .lede { margin-top: 10px; text-wrap: pretty; }
+.ax-study .course-link, .study-basics a { display: inline-flex; gap: 6px; align-items: center; font-size: 15px; line-height: 1.45; font-weight: 600; color: var(--accent); text-decoration: none; min-height: 44px; }
+.ax-study .course-link:hover, .study-basics a:hover, .study-sequence a:hover { text-decoration: underline; }
+.study-info > span { color: var(--sub); line-height: 1.56; font-size: 15px; }
+.study-entry:hover strong { color: var(--accent); }
+.study-section, .ax-check h2 { margin: 46px 0 12px; font-size: 21px; line-height: 1.45; font-weight: 700; letter-spacing: -.026em; }
+.study-list { border-block: 1px solid var(--line-strong); }
+.study-entry { display: flex; gap: 17px; padding: 17px 2px; text-decoration: none; color: var(--ink); align-items: center; line-height: 1.5; }
+.study-entry + .study-entry { border-top: 1px solid var(--line); }
+.ax-study svg { flex-shrink: 0; }
+.study-entry > svg:first-child { color: var(--accent); }
+.study-entry > svg:last-child { margin-left: auto; color: var(--muted); }
+.study-no { font: 500 13.5px var(--font-mono); font-variant-numeric: tabular-nums; color: var(--accent); white-space: nowrap; }
+.study-entry strong { font-size: 17px; font-weight: 650; letter-spacing: -.015em; }
+.study-info { display: grid; gap: 3px; min-width: 0; }
+.study-experiment { margin: 20px 0 0; background: var(--accent-soft); padding-inline: 18px; border-radius: var(--r-md); }
+.study-actions, .study-files, .study-basics { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; margin-top: 16px; }
+.study-actions .btn, .study-files .btn { height: 44px; }
+.study-files { gap: 10px; }
+.study-label, .study-basics span { display: flex; align-items: center; gap: 8px; color: var(--sub); font-size: 14px; font-weight: 550; }
+.study-label { margin-bottom: 10px; }
+.study-label a { text-decoration: none; }
+.ax-study .prose { margin-top: 34px; }
+.ax-study .prose > h2:first-child { border-top: none; padding-top: 0; }
+.ax-study .prose pre { white-space: pre; }
+.ax-study .prose :not(pre) > code { overflow-wrap: anywhere; }
+.ax-study .prose blockquote { border-radius: 0; border-left: 3px solid var(--accent); background: var(--surface); color: var(--ink); }
+.ax-study .prose h2 { letter-spacing: -.03em; }
+.ax-study .prose .table-wrap { max-width: 100%; }
+.ax-study .prose td { min-width: 5em; }
+.ax-study .prose td:last-child { min-width: 6em; }
+.ax-study #practice, .ax-check { margin-block: 36px; }
+.ax-check { padding-top: 24px; border-top: 1px solid var(--line-strong); }
+.ax-check h2 { margin: 0; }
+.ax-check p { margin: 12px 0; }
+.ax-check > p { font-size: 17px; font-weight: 550; }
+.ax-check button { display: block; width: 100%; text-align: left; background: var(--surface); border-radius: var(--r-sm); padding: 11px 14px; border: 1px solid var(--line); cursor: pointer; margin-top: 7px; line-height: 1.55; }
+.ax-check button:is(:hover,[aria-pressed="true"]) { border-color: var(--accent); }
+.ax-check button[aria-pressed="true"] { background: var(--accent-soft); }
+.ax-check [role="status"] { color: var(--sub); }
+.ax-check strong { color: var(--ink); }
+.study-sequence { display: flex; justify-content: space-between; align-items: flex-start; border-top: 1px solid var(--line-strong); padding-top: 18px; margin-top: 44px; gap: 18px; }
+.study-sequence a { display: flex; align-items: center; font-size: 15px; font-weight: 600; text-decoration: none; line-height: 1.5; gap: 8px; min-height: 44px; }
+.study-sequence a:first-child { color: var(--sub); }
+.study-sequence a:last-child { text-align: right; }
+@media (max-width: 680px) {
+  .study-info > span { font-size: 14px; }
+  .study-section { font-size: 20px; margin-top: 36px; }
+  .study-entry { gap: 12px; padding-block: 15px; }
+  .study-entry strong { font-size: 16px; }
+  .study-no { font-size: 12px; }
+  .ax-study .prose h2 { font-size: 21px; }
+  .study-experiment { padding-inline: 12px; }
+  .study-label { font-size: 13px; }
+  .ax-study .prose th, .ax-study .prose td { padding-inline: 9px; }
+  .study-basics { column-gap: 14px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .study-entry > svg:last-child { transition: transform var(--dur-ui) var(--ease-arrive); }
+  .study-entry:hover > svg:last-child { transform: translateX(3px); }
+}
+.ax-study .prose pre:has(.language-text), .ax-study .prose pre:has(.language-bash) { white-space: pre-wrap; overflow-wrap: anywhere; }
+.ax-study .prose pre code { white-space: inherit; }
+.ax-study .study-section + p { margin-top: 0; color: var(--sub); }
+.ax-intro { color: var(--sub); font-size: 17px; line-height: 1.65; margin-top: 12px; }
+.ax-intro h2 { color: var(--ink); font-size: 20px; margin: 20px 0 6px; letter-spacing: -.02em; }
+.ax-intro p { margin: 0; }
+.ax-graphic { margin: 24px 0 0; border-radius: var(--r-lg); border: 1px solid var(--line); padding: clamp(14px, 3vw, 26px); background: var(--surface); }
+.ax-reading .prose { max-width: 730px; line-height: 1.78; margin-top: 42px; }
+.ax-reading .prose h2 { padding: 0; margin: 37px 0 12px; border: none; font-size: 22px; }
+.ax-reading .prose h3 { font-size: 18px; margin: 22px 0 8px; }
+.ax-reading .prose li + li { margin-top: 8px; }
+.ax-reading .prose > :first-child { margin-top: 0; }
+.ax-reading .prose :where(ol,ul) li::marker { color: var(--accent); font-weight: 600; }
+@media (max-width: 600px) {
+  .ax-intro { font-size: 16px; }
+  .ax-intro h2, .ax-reading .prose h2 { font-size: 20px; line-height: 1.42; }
+  .ax-graphic { margin-top: 18px; }
+  .ax-reading .prose { margin-top: 32px; }
+}

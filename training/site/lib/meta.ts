@@ -7,6 +7,7 @@ export const TRACKS = {
   Docker: "docker",
   데이터베이스: "db",
   웹: "web",
+  React: "react",
 } as const;
 export type TrackName = keyof typeof TRACKS;
 export type TrackKey = (typeof TRACKS)[TrackName];

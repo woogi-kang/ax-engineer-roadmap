@@ -1,5 +1,5 @@
 // 빌드할 때 로드맵 레포(woogi-kang/ax-engineer-roadmap, MIT)를 읽어 사이트 데이터로 바꿔요.
-// 레포는 scripts/fetch-roadmap.mjs가 site/.roadmap에 받아 두거나, ROADMAP_DIR로 폴더를 적어요.
+// 기본값은 현재 체크아웃의 루트예요. 다른 작업본을 검토할 때 ROADMAP_DIR로 지정해요.
 // 숫자와 글은 레포에 있는 값만 써요. 내용은 사이트에서 고치지 않고 로드맵 레포에서 고쳐요.
 import fs from "node:fs";
 import path from "node:path";
@@ -7,14 +7,14 @@ import { execFileSync } from "node:child_process";
 
 export const ROADMAP_REPO = "woogi-kang/ax-engineer-roadmap";
 export const ROADMAP_URL = `https://github.com/${ROADMAP_REPO}`;
-export const RM = process.env.ROADMAP_DIR ? path.resolve(process.env.ROADMAP_DIR) : path.resolve(process.cwd(), ".roadmap");
+export const RM = process.env.ROADMAP_DIR ? path.resolve(process.env.ROADMAP_DIR) : path.resolve(process.cwd(), "../..");
 
 /** 레포 안 파일의 GitHub 주소 */
 export const ghBlob = (p: string) => `${ROADMAP_URL}/blob/main/${p}`;
 
 export function readRm(p: string): string {
   const f = path.join(RM, p);
-  if (!fs.existsSync(f)) throw new Error(`로드맵 레포에 없는 파일: ${p}. npm run fetch-roadmap을 먼저 쳐 주세요`);
+  if (!fs.existsSync(f)) throw new Error(`로드맵 레포에 없는 파일: ${p}. 저장소 루트와 ROADMAP_DIR를 확인하세요`);
   return fs.readFileSync(f, "utf8");
 }
 export const readRmJson = <T = unknown>(p: string): T => JSON.parse(readRm(p)) as T;
@@ -145,7 +145,10 @@ function build() {
   const defn = strip(readme.split("\n# AX Engineer Roadmap")[1]?.split("\n\n")[2] ?? "");
   const role = table(between(readme, "## AX 엔지니어는 어떤 일을 하나요?", "[역할 모델")).map(([does, not]) => ({ does: strip(does), not: strip(not) }));
   const start = table(between(readme, "## 나에게 맞는 시작점", "직함보다")).map(([who, go, first]) => ({ who, go: strip(go), goLinks: [...go.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g)].map((m) => ({ t: m[1], href: m[2] })), first: strip(first) }));
-  const faq = sections(between(readme, "## 자주 묻는 질문", "\n## 자료 원칙").replace(/^### /gm, "## ")).map((s) => ({ q: s.title, a: s.body }));
+  const faqBody = between(readme, "## 자주 묻는 질문", "\n## 자료 원칙");
+  const faq = [...faqBody.matchAll(/<details>\s*<summary>([^<]+)<\/summary>([\s\S]*?)<\/details>/g)]
+    .map(([, q, a]) => ({ q: q.trim(), a: a.trim() }));
+  if (!faq.length) faq.push(...sections(faqBody.replace(/^### /gm, "## ")).map(s => ({ q: s.title, a: s.body })));
 
   /* 업무 사례 */
   const cs = readRm("case-studies/README.md");

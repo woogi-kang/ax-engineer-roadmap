@@ -2,12 +2,13 @@
 import { useState } from "react";
 import PracticeCell, { type ViewCell } from "./PracticeCell";
 import ReplayCell, { type ReplayView } from "./ReplayCell";
+import HtmlCell, { type HtmlView } from "./HtmlCell";
 import type { Kind } from "./engine";
 
-export type PartView = { name: string; cells: (ViewCell | ReplayView)[] };
+export type PartView = { name: string; cells: (ViewCell | ReplayView | HtmlView)[] };
 
 /** 파트 고르기 버튼과 그 파트의 실습 칸들 */
-export default function PracticeBox({ dir, kind, parts, size }: { dir: string; kind: Kind | "replay"; parts: PartView[]; size: string }) {
+export default function PracticeBox({ dir, kind, parts, size }: { dir: string; kind: Kind | "replay" | "html"; parts: PartView[]; size: string }) {
   const [pick, setPick] = useState(0);
   const [all, setAll] = useState(false);
   const part = parts[pick];
@@ -31,7 +32,9 @@ export default function PracticeBox({ dir, kind, parts, size }: { dir: string; k
       )}
       <div className="pc-list" role="tabpanel">
         {list.map((c) =>
-          kind === "replay" ? (
+          kind === "html" ? (
+            <HtmlCell key={c.id} cell={c as HtmlView} />
+          ) : kind === "replay" ? (
             <ReplayCell key={c.id} cell={c as ReplayView} />
           ) : (
             <PracticeCell key={c.id} dir={dir} kind={kind} cell={c as ViewCell} size={size} />

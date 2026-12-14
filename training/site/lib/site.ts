@@ -1,7 +1,7 @@
 // 사이트 이름, 메뉴, 아이콘처럼 여러 화면이 같이 쓰는 값이에요. 브라우저 쪽 컴포넌트도 쓰니 node 모듈을 쓰지 않아요.
-export const NAME = "풀스택 AI/AX 엔지니어";
+export const NAME = "AX Engineer Roadmap";
 export const CONTACT = "woogi@memoriz.net";
-export const COPYRIGHT = "Taewook Kang (woogi)";
+export const COPYRIGHT = "메모리즈(강태욱)";
 
 /** 머리글 메뉴: [키, 이름, 주소] */
 export const MENU = [
@@ -15,7 +15,7 @@ export type MenuKey = (typeof MENU)[number][0];
 /** 주소로 머리글 메뉴 고르기 */
 export function menuOf(path: string): MenuKey | "" {
   if (path.startsWith("/roadmap")) return "roadmap";
-  if (/^\/(lectures|chapters|tips|extras)/.test(path)) return "lectures";
+  if (/^\/(lectures|chapters|tips|extras|ax)/.test(path)) return "lectures";
   if (path.startsWith("/library")) return "library";
   if (path.startsWith("/updates")) return "news";
   return "";

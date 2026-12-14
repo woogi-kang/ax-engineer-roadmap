@@ -4,14 +4,29 @@
 
 # AX Engineer Roadmap
 
-[한국어](README.md) · [English](en/README.md)
+[한국어](README.md) · [English](en/README.md) · [학습 사이트](https://axroadmap.com/) · [사이트 실행](#학습-사이트-실행하기) · [기여 안내](CONTRIBUTING.md)
 
-**AX 엔지니어**는 업무에서 AI가 도울 부분을 찾고, 기존 시스템에 연결해 직접 구현·평가·운영하는 엔지니어입니다. 업무 책임자와 함께 무엇을 자동으로 처리하고 어디서 사람이 판단할지도 정합니다.
+**AX 엔지니어**는 업무에서 AI가 도울 부분을 찾아 기존 시스템에 연결하고 결과를 평가합니다. 업무 책임자와 함께 어디까지 자동화하고 어디서 사람이 판단할지 정한 뒤 운영을 맡습니다. AX는 AI Transformation을 뜻하며 회사마다 직함과 책임 범위가 다릅니다.
 
-이 저장소는 AX 엔지니어를 준비하는 주니어와 직무 전환자를 위한 로드맵입니다. **직무를 이해하고, 필요한 역량을 익히고, 실제 업무를 바꾸는 프로젝트를 완성하는 순서**를 단계별로 안내합니다. AX는 AI Transformation을 뜻하며 회사마다 직함과 책임 범위가 다릅니다.
+이 저장소에는 학습 사이트 코드와 기초 강의 87개, 한국어와 영어로 쓴 엔지니어 로드맵이 있습니다.
 
-> [!TIP]
-> 처음이라면 [나에게 맞는 시작점](#나에게-맞는-시작점)에서 내 경험과 가까운 경로를 하나 고르세요. 전체 그림을 먼저 보고 싶다면 [로드맵 한눈에 보기](#로드맵-한눈에-보기)로 이동하세요.
+| 궁금한 점 | 시작할 곳 |
+| --- | --- |
+| 설치 없이 코드를 실행할 수 있나요? | [파이썬 기초](https://axroadmap.com/chapters/12-python-basics/)의 **바로 쳐 보기**에서 카페 주문 예제의 `americano` 값을 바꿔 보세요. 합계와 잔돈이 얼마가 됐나요? |
+| 무엇부터 공부할까요? | [교안 목록](training/README.md)에서 슬라이드와 PDF를 찾거나 [온라인 강의](https://axroadmap.com/lectures/)를 순서대로 따라가세요. |
+| 회사 업무에 AI를 어떻게 적용할까요? | [AX 엔지니어의 역할](training/site/content/ax/role.md)을 읽고 [고객 문의 처리 실습](training/site/public/ax/support/lesson.md)에서 자동으로 답할 범위를 정해 보세요. |
+| 사람에게 어떤 판단을 맡겨야 할까요? | 아래 [고객 문의 분류 실습](#고객-문의-분류-실습)에서 담당자가 검토할 문의를 찾아보세요. |
+| 내 수업에도 실습 엔진을 쓸 수 있나요? | [독립 실행 검사](#학습-사이트-실행하기)와 [이용 조건](NOTICE.md)을 확인하세요. |
+
+## 고객 문의 분류 실습
+
+고객이 제품의 펌프가 눌리지 않는다고 합니다. 포장 문제로 분류했다면 바로 처리해도 될까요? 저장소 루트에서 다음 명령으로 가상 고객 문의 16건을 처리해 보세요. Python 표준 라이브러리만 쓰므로 API 키는 필요 없습니다.
+
+```bash
+python3 case-studies/beauty-d2c-voc/pipeline/run_pipeline.py --verify-committed
+```
+
+[검토 목록](case-studies/beauty-d2c-voc/artifacts/review-queue.json)에서 `voc-006`을 찾아보세요. 규칙에 따라 포장 문제로 분류했지만 제품 ID가 빠져서 담당자가 확인해야 합니다. 입력값을 바꾸는 방법은 [실행 안내](case-studies/beauty-d2c-voc/RUNBOOK.md)에 있습니다.
 
 ## 목차
 
@@ -35,7 +50,7 @@
 | 축 | 지금 있는 것 | 아직 없는 것 |
 |---|---|---|
 | 시장 관측 | [공고로 보는 AX 직무 해설](research/hiring-signals.md) · [월간 채용 현황](research/hiring-monthly/README.md) · [공개 사례](research/public-ax-cases.md) · [실패·중단 사례](research/ax-failure-cases.md) | 공고의 경력·기술·역량 요건을 집계할 수 있게 정리한 데이터 |
-| 역량 지도 | [역할 모델](roadmap/role-model.md) · [역량 체계](roadmap/competency-map.md) · [기술 기초 7영역](technical-foundations/README.md) | 공고 데이터로 확인한 역량별 비중, 영역별 학습 자료 |
+| 역량 지도 | [역할 모델](roadmap/role-model.md) · [역량 체계](roadmap/competency-map.md) · [기술 기초 7영역](technical-foundations/README.md) | 공고 데이터로 확인한 역량별 비중, 영역별 학습 자료의 전체 대응표 |
 | 실습 키트 | [P1~P5 통과 기준](projects/README.md) · [업무별 사례](case-studies/README.md) · [합성 VOC 실행 예제](case-studies/beauty-d2c-voc/README.md) | 복제해서 바로 실행하는 P1~P3 시작 코드와 참조 구현 |
 
 아래 로드맵 5단계에서는 이 세 가지를 학습 순서대로 따라갑니다.
@@ -186,6 +201,27 @@ VOC 분석, 회의 후속 업무, 입퇴사 권한 관리, 법인카드 정산, 
 위 문의에 추가 확인이 필요한 이유와 담당자가 확인할 정보를 한 줄씩 적어 보세요. [실행 안내](case-studies/beauty-d2c-voc/RUNBOOK.md)에서 직접 재현할 수 있습니다.
 
 </details>
+
+## 학습 사이트 실행하기
+
+Node.js 26으로 저장소 루트에서 `node --test training/site/engines/smoke.test.mjs`를 실행하면 교안이나 외부 패키지 없이도 실습 셀 순서와 출력 비교 방식을 확인할 수 있습니다.
+
+[전체 사이트](training/site/README.md)를 실행하려면 Node.js 26과 npm, Python 3.11을 준비하세요. 빌드할 때 같은 저장소의 로드맵을 읽고 Pyodide와 PGlite로 실습 결과를 검증합니다. 첫 빌드에는 인터넷 연결이 필요합니다. macOS나 Linux에서 저장소 루트로 이동한 뒤 다음 명령을 실행하세요.
+
+```bash
+cd training/site
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install numpy==2.2.6 pandas==2.2.3
+npm ci
+npm run typecheck
+npm run build
+python3 -m http.server 8766 --bind 127.0.0.1 --directory out
+```
+
+브라우저에서 `http://127.0.0.1:8766/`을 여세요. 실습이 예상과 다르게 동작하면 [이슈](https://github.com/woogi-kang/ax-engineer-roadmap/issues)에 챕터 주소와 재현 순서, 예상한 결과와 실제 출력을 적어 주세요.
+
+로드맵과 자체 개발한 플랫폼 코드는 [MIT 라이선스](LICENSE)를 따릅니다. 교안과 슬라이드, 퀴즈, PDF에는 [별도 이용 조건](NOTICE.md)이 있습니다.
 
 ## 실무 템플릿
 

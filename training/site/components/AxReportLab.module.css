@@ -1,0 +1,57 @@
+.lab {
+  container-type: inline-size;
+  min-width: 0;
+  margin-block: 24px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+
+.lab h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 22px;
+  margin-block: 8px 12px;
+}
+
+.options label {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 44px;
+  gap: 8px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.options input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: inherit;
+}
+
+.result {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: var(--r-md);
+  background: var(--accent-soft);
+}
+
+.result span { font-size: 14px; color: var(--sub); }
+.result[data-blocked="true"] { background: var(--error-soft); }
+.result[data-blocked="true"] strong { color: var(--error); }
+
+@container (max-width: 26rem) {
+  .options { display: grid; grid-template-columns: minmax(0, 1fr); }
+}
