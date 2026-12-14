@@ -280,7 +280,7 @@ a.chip:hover { border-color: var(--ac); }
 .legal-h { margin-top: 40px; }
 .legal-terms { padding-inline-start: 1.4em; line-height: 1.7; }
 .legal-terms li + li { margin-top: 0.5em; }
-.legal-t { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+.legal-t { border-collapse: collapse; width: 100%; font-size: 14.5px; overflow-wrap: anywhere; }
 .legal-t th, .legal-t td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
 .note { color: var(--mute); font-size: 13.5px; }
 @media (max-width: 560px) { .legal-2 { grid-template-columns: 1fr; } }
