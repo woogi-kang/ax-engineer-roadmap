@@ -1116,7 +1116,7 @@ DT = [("<!DOCTYPE html>", 0, False), ('<html lang="ko">', 0, False), ("▶ <head
 
 def dt_html(t_):
     o_ = []
-    for m in re.finditer(r'(<!--.*?-->)|(</?[\w!]+|>|…)|(\s[\w-]+)(=)("[^"]*")|([▶▼] )|([^<>…]+)', t_):
+    for m in re.finditer(r'(<!--[\s\S]*?--!?>)|(</?[\w!]+|>|…)|(\s[\w-]+)(=)("[^"]*")|([▶▼] )|([^<>…]+)', t_):
         if m.group(1):
             o_.append(f'<span style="color:#236E25">{e(m.group(1))}</span>')
         elif m.group(2):

@@ -737,7 +737,7 @@ o = frame("pull", EB3, "docker pull로 받고 docker images로 받은 이미지�
 pl = OUTP("pull", "docker pull nginx")
 layers = [l for l in pl if ": " in l and len(l.split(":")[0]) == 12]
 head_ = pl[:2]
-tail_ = [l for l in pl if l.startswith("Digest") or l.startswith("Status") or l.startswith("docker.io")]
+tail_ = [l for l in pl if l.startswith("Digest") or l.startswith("Status") or l.partition("/")[0] == "docker.io"]
 lines = [("$", P, "docker pull nginx")] + [("o", l) for l in head_] + [("d", layers[0]), ("d", "…")] + [("o", l) for l in tail_] + [("o", ""), ("$", P, "docker images")] + [("o", l) for l in OUTP("pull", "docker images")]
 t = Term(lines, 96, 214, size=29, w=1728, lh=1.45)
 t.band(11, 12, order=3)
