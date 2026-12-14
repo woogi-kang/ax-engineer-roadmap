@@ -53,7 +53,7 @@ export default function ChapterPractice({ dir, no }: { dir: string; no: string }
     if (!pt) parts.push((pt = { name, cells: [] }));
     count++;
     if (data.kind === "html") {
-      pt.cells.push({ id: c.id, code: c.code ?? "", title: c.title, goal: c.goal });
+      pt.cells.push({ id: c.id, code: c.code ?? "", page: c.page, title: c.title, goal: c.goal });
     } else if (data.kind === "replay") {
       pt.cells.push({ id: c.id, page: c.page, title: c.title, steps: c.steps ?? [], diff: c.diff });
     } else {

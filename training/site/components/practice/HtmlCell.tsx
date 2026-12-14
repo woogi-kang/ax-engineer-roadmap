@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-export type HtmlView = { id: string; title?: string; goal?: string; code: string };
+export type HtmlView = { id: string; page?: number; title?: string; goal?: string; code: string };
 
 const head = `<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><style>body{overflow-wrap:anywhere}</style>`;
 
@@ -12,6 +12,11 @@ export default function HtmlCell({ cell }: { cell: HtmlView }) {
   return (
     <article className="pc">
       <header className="pc-h">
+        {cell.page && (
+          <button type="button" className="pc-pg" onClick={() => dispatchEvent(new CustomEvent("deck-go", { detail: cell.page }))} aria-label={`${cell.page}쪽 슬라이드 열기`}>
+            {cell.page}쪽
+          </button>
+        )}
         <h3>{title}</h3>
         <button className="btn" type="button" onClick={() => setCode(cell.code)}>처음 코드로</button>
       </header>
