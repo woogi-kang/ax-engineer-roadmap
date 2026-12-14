@@ -1,0 +1,217 @@
+{
+ "states": {
+  "base": {
+   "files": [
+    "App.tsx",
+    "components/Footer.tsx",
+    "components/Header.tsx",
+    "components/MenuCard.tsx",
+    "components/MenuList.tsx",
+    "components/OrderButton.tsx",
+    "data/menu.ts"
+   ],
+   "shots": {
+    "base": [],
+    "base_add": [
+     [
+      "button:text-is('담기')",
+      0
+     ],
+     [
+      "button:text-is('담기')",
+      1
+     ]
+    ]
+   }
+  },
+  "base_price": {
+   "files": [
+    "App.tsx",
+    "components/Footer.tsx",
+    "components/Header.tsx",
+    "components/MenuCard.tsx",
+    "components/MenuList.tsx",
+    "components/OrderButton.tsx",
+    "data/menu.ts"
+   ],
+   "shots": {
+    "base_price": []
+   }
+  },
+  "ok": {
+   "files": [
+    "@vite.config.ts",
+    "App.tsx",
+    "components/Footer.tsx",
+    "components/Header.tsx",
+    "components/MenuCard.tsx",
+    "components/MenuList.tsx",
+    "components/OrderButton.tsx",
+    "data/menu.ts"
+   ],
+   "shots": {
+    "ok": [],
+    "ok_add": [
+     [
+      "button:text-is('담기')",
+      0
+     ],
+     [
+      "button:text-is('담기')",
+      1
+     ]
+    ],
+    "py_json": [
+     [
+      "@url",
+      "http://localhost:8000/api/menus.json"
+     ]
+    ],
+    "py_dir": [
+     [
+      "@url",
+      "http://localhost:8000/"
+     ]
+    ],
+    "ok_price": [
+     [
+      "@json",
+      "price"
+     ]
+    ],
+    "ok_new": [
+     [
+      "@json",
+      "new"
+     ]
+    ],
+    "ok_search": [
+     [
+      "@json",
+      "new"
+     ],
+     [
+      "type",
+      "input",
+      "라"
+     ]
+    ]
+   }
+  },
+  "e_loop": {
+   "files": [
+    "@vite.config.ts",
+    "App.tsx",
+    "components/Footer.tsx",
+    "components/Header.tsx",
+    "components/MenuCard.tsx",
+    "components/MenuList.tsx",
+    "components/OrderButton.tsx",
+    "data/menu.ts"
+   ],
+   "shots": {
+    "e_loop": []
+   }
+  },
+  "e_asyncfx": {
+   "files": [
+    "@vite.config.ts",
+    "App.tsx",
+    "components/Footer.tsx",
+    "components/Header.tsx",
+    "components/MenuCard.tsx",
+    "components/MenuList.tsx",
+    "components/OrderButton.tsx",
+    "data/menu.ts"
+   ],
+   "shots": {
+    "e_asyncfx": []
+   }
+  },
+  "e_cors": {
+   "files": [
+    "@vite.config.ts",
+    "App.tsx",
+    "components/Footer.tsx",
+    "components/Header.tsx",
+    "components/MenuCard.tsx",
+    "components/MenuList.tsx",
+    "components/OrderButton.tsx",
+    "data/menu.ts"
+   ],
+   "shots": {
+    "e_cors": []
+   }
+  },
+  "e_noproxy": {
+   "files": [
+    "@vite.config.ts",
+    "App.tsx",
+    "components/Footer.tsx",
+    "components/Header.tsx",
+    "components/MenuCard.tsx",
+    "components/MenuList.tsx",
+    "components/OrderButton.tsx",
+    "data/menu.ts"
+   ],
+   "shots": {
+    "e_noproxy": []
+   }
+  },
+  "e_404": {
+   "files": [
+    "@vite.config.ts",
+    "App.tsx",
+    "components/Footer.tsx",
+    "components/Header.tsx",
+    "components/MenuCard.tsx",
+    "components/MenuList.tsx",
+    "components/OrderButton.tsx",
+    "data/menu.ts"
+   ],
+   "shots": {
+    "e_404": []
+   }
+  },
+  "e_noawait": {
+   "files": [
+    "@vite.config.ts",
+    "App.tsx",
+    "components/Footer.tsx",
+    "components/Header.tsx",
+    "components/MenuCard.tsx",
+    "components/MenuList.tsx",
+    "components/OrderButton.tsx",
+    "data/menu.ts"
+   ],
+   "shots": {
+    "e_noawait": []
+   }
+  },
+  "e_off": {
+   "files": [
+    "@vite.config.ts",
+    "App.tsx",
+    "components/Footer.tsx",
+    "components/Header.tsx",
+    "components/MenuCard.tsx",
+    "components/MenuList.tsx",
+    "components/OrderButton.tsx",
+    "data/menu.ts"
+   ],
+   "shots": {
+    "e_off": [
+     [
+      "@server",
+      "off"
+     ]
+    ]
+   }
+  }
+ },
+ "node": {
+  "n1": "async function main() {\n  const res = await fetch(\"http://localhost:8000/api/menus.json\");\n  console.log(res.status, res.ok);\n}\n\nmain();\n",
+  "n2": "async function main() {\n  const res = await fetch(\"http://localhost:8000/api/menus.json\");\n  console.log(res.json());\n}\n\nmain();\n",
+  "n3": "async function main() {\n  const res = await fetch(\"http://localhost:8000/api/menus.json\");\n  const data = await res.json();\n  console.log(data.length);\n  console.log(data[0]);\n}\n\nmain();\n"
+ }
+}

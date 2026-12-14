@@ -1,0 +1,82 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-09T05:00:00Z"
+  },
+  "lists": "js",
+  "title": "React 14: 서버 데이터의 loading과 error 다루기",
+  "order": [
+    "cover",
+    "toc",
+    "why",
+    "why2",
+    "big",
+    "lo1",
+    "lo2",
+    "lo3",
+    "tc1",
+    "tc2",
+    "tc3",
+    "tc4",
+    "tc5",
+    "tc6",
+    "ob1",
+    "ob2",
+    "ob3",
+    "ob3b",
+    "ob4",
+    "ob5",
+    "ob6",
+    "er1",
+    "er2",
+    "rt1",
+    "rt2",
+    "rt3",
+    "rt4",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p2": {
+      "description": "loading state",
+      "start": "lo1"
+    },
+    "p3": {
+      "description": "try / catch / finally",
+      "start": "tc1"
+    },
+    "p4": {
+      "description": "수업에서 막혔던 곳",
+      "start": "ob1"
+    },
+    "p5": {
+      "description": "오류와 함정",
+      "start": "er1"
+    },
+    "p6": {
+      "description": "실제 상황",
+      "start": "rt1"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

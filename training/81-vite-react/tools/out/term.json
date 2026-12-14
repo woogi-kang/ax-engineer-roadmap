@@ -1,0 +1,5198 @@
+{
+ "versions": {
+  "node": "v26.14.0",
+  "npm": "11.21.3"
+ },
+ "c_install": {
+  "lines": [
+   [
+    [
+     "Need to install the following packages:",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "create-vite@9.4.0",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "Ok to proceed? (y)",
+     "default",
+     false,
+     false
+    ]
+   ]
+  ],
+  "t": 1.5
+ },
+ "c_linter": {
+  "lines": [
+   [
+    [
+     "Need to install the following packages:",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "create-vite@9.4.0",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "Ok to proceed? (y) y",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [],
+   [
+    [
+     "> npx",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "> 'cva' my-cafe --template react-ts",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [],
+   [],
+   [
+    [
+     "create-vite v9.4.0",
+     "cyan",
+     false,
+     false
+    ]
+   ],
+   [],
+   [
+    [
+     "│",
+     "brightblack",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "◆",
+     "cyan",
+     false,
+     false
+    ],
+    [
+     "  Which linter to use?",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "│",
+     "cyan",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "●",
+     "green",
+     false,
+     false
+    ],
+    [
+     " Oxlint",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "│",
+     "cyan",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "○",
+     "default",
+     false,
+     true
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "ESLint",
+     "default",
+     false,
+     true
+    ]
+   ],
+   [
+    [
+     "│",
+     "cyan",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "↑/↓",
+     "default",
+     false,
+     true
+    ],
+    [
+     " to navigate • ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "Enter:",
+     "default",
+     false,
+     true
+    ],
+    [
+     " confirm",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "└",
+     "cyan",
+     false,
+     false
+    ]
+   ]
+  ],
+  "t": 3.5
+ },
+ "c_devtools": {
+  "lines": [
+   [
+    [
+     "Need to install the following packages:",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "create-vite@9.4.0",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "Ok to proceed? (y) y",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [],
+   [
+    [
+     "> npx",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "> 'cva' my-cafe --template react-ts",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [],
+   [],
+   [
+    [
+     "create-vite v9.4.0",
+     "cyan",
+     false,
+     false
+    ]
+   ],
+   [],
+   [
+    [
+     "│",
+     "brightblack",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "◇",
+     "green",
+     false,
+     false
+    ],
+    [
+     "  Which linter to use?",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "│",
+     "brightblack",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "Oxlint",
+     "default",
+     false,
+     true
+    ]
+   ],
+   [
+    [
+     "│",
+     "brightblack",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "◆",
+     "cyan",
+     false,
+     false
+    ],
+    [
+     "  Add Vite DevTools?",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "│",
+     "cyan",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "●",
+     "green",
+     false,
+     false
+    ],
+    [
+     " No",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "│",
+     "cyan",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "○",
+     "default",
+     false,
+     true
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "Yes",
+     "default",
+     false,
+     true
+    ]
+   ],
+   [
+    [
+     "│",
+     "cyan",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "↑/↓",
+     "default",
+     false,
+     true
+    ],
+    [
+     " to navigate • ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "Enter:",
+     "default",
+     false,
+     true
+    ],
+    [
+     " confirm",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "└",
+     "cyan",
+     false,
+     false
+    ]
+   ]
+  ],
+  "t": 4.9
+ },
+ "c_start": {
+  "lines": [
+   [
+    [
+     "Need to install the following packages:",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "create-vite@9.4.0",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "Ok to proceed? (y) y",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [],
+   [
+    [
+     "> npx",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "> 'cva' my-cafe --template react-ts",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [],
+   [],
+   [
+    [
+     "create-vite v9.4.0",
+     "cyan",
+     false,
+     false
+    ]
+   ],
+   [],
+   [
+    [
+     "│",
+     "brightblack",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "◇",
+     "green",
+     false,
+     false
+    ],
+    [
+     "  Which linter to use?",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "│",
+     "brightblack",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "Oxlint",
+     "default",
+     false,
+     true
+    ]
+   ],
+   [
+    [
+     "│",
+     "brightblack",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "◇",
+     "green",
+     false,
+     false
+    ],
+    [
+     "  Add Vite DevTools?",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "│",
+     "brightblack",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "No",
+     "default",
+     false,
+     true
+    ]
+   ],
+   [
+    [
+     "│",
+     "brightblack",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "◆",
+     "cyan",
+     false,
+     false
+    ],
+    [
+     "  Install with npm and start now?",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "│",
+     "cyan",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "●",
+     "green",
+     false,
+     false
+    ],
+    [
+     " Yes ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "/",
+     "default",
+     false,
+     true
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "○",
+     "default",
+     false,
+     true
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "No",
+     "default",
+     false,
+     true
+    ]
+   ],
+   [
+    [
+     "└",
+     "cyan",
+     false,
+     false
+    ]
+   ]
+  ],
+  "t": 6.4
+ },
+ "c_start_no": {
+  "lines": [
+   [
+    [
+     "Need to install the following packages:",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "create-vite@9.4.0",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "Ok to proceed? (y) y",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [],
+   [
+    [
+     "> npx",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "> 'cva' my-cafe --template react-ts",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [],
+   [],
+   [
+    [
+     "create-vite v9.4.0",
+     "cyan",
+     false,
+     false
+    ]
+   ],
+   [],
+   [
+    [
+     "│",
+     "brightblack",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "◇",
+     "green",
+     false,
+     false
+    ],
+    [
+     "  Which linter to use?",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "│",
+     "brightblack",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "Oxlint",
+     "default",
+     false,
+     true
+    ]
+   ],
+   [
+    [
+     "│",
+     "brightblack",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "◇",
+     "green",
+     false,
+     false
+    ],
+    [
+     "  Add Vite DevTools?",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "│",
+     "brightblack",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "No",
+     "default",
+     false,
+     true
+    ]
+   ],
+   [
+    [
+     "│",
+     "brightblack",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "◆",
+     "cyan",
+     false,
+     false
+    ],
+    [
+     "  Install with npm and start now?",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "│",
+     "cyan",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "○",
+     "default",
+     false,
+     true
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "Yes",
+     "default",
+     false,
+     true
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "/",
+     "default",
+     false,
+     true
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "●",
+     "green",
+     false,
+     false
+    ],
+    [
+     " No",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "└",
+     "cyan",
+     false,
+     false
+    ]
+   ]
+  ],
+  "t": 7.5
+ },
+ "c_done": {
+  "lines": [
+   [
+    [
+     "Need to install the following packages:",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "create-vite@9.4.0",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "Ok to proceed? (y) y",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [],
+   [
+    [
+     "> npx",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "> 'cva' my-cafe --template react-ts",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [],
+   [],
+   [
+    [
+     "create-vite v9.4.0",
+     "cyan",
+     false,
+     false
+    ]
+   ],
+   [],
+   [
+    [
+     "│",
+     "brightblack",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "◇",
+     "green",
+     false,
+     false
+    ],
+    [
+     "  Which linter to use?",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "│",
+     "brightblack",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "Oxlint",
+     "default",
+     false,
+     true
+    ]
+   ],
+   [
+    [
+     "│",
+     "brightblack",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "◇",
+     "green",
+     false,
+     false
+    ],
+    [
+     "  Add Vite DevTools?",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "│",
+     "brightblack",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "No",
+     "default",
+     false,
+     true
+    ]
+   ],
+   [
+    [
+     "│",
+     "brightblack",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "◇",
+     "green",
+     false,
+     false
+    ],
+    [
+     "  Install with npm and start now?",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "│",
+     "brightblack",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "No",
+     "default",
+     false,
+     true
+    ]
+   ],
+   [
+    [
+     "│",
+     "brightblack",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "◇",
+     "green",
+     false,
+     false
+    ],
+    [
+     "  Scaffolding project in /Users/haneul/my-cafe...",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "│",
+     "brightblack",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "└",
+     "brightblack",
+     false,
+     false
+    ],
+    [
+     "  Done. Now run:",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [],
+   [
+    [
+     "  cd my-cafe",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "  npm install",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "  npm run dev",
+     "default",
+     false,
+     false
+    ]
+   ]
+  ],
+  "t": 7.9
+ },
+ "tree0": [
+  ".gitignore",
+  ".oxlintrc.json",
+  "README.md",
+  "index.html",
+  "package.json",
+  "public",
+  "src",
+  "tsconfig.app.json",
+  "tsconfig.json",
+  "tsconfig.node.json",
+  "vite.config.ts"
+ ],
+ "pkg": "{\n  \"name\": \"my-cafe\",\n  \"private\": true,\n  \"version\": \"0.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"tsc -b && vite build\",\n    \"lint\": \"oxlint\",\n    \"preview\": \"vite preview\"\n  },\n  \"dependencies\": {\n    \"react\": \"^19.3.1\",\n    \"react-dom\": \"^19.3.1\"\n  },\n  \"devDependencies\": {\n    \"@types/node\": \"^26.6.6\",\n    \"@types/react\": \"^19.3.0\",\n    \"@types/react-dom\": \"^19.3.0\",\n    \"@vitejs/plugin-react\": \"^6.3.0\",\n    \"oxlint\": \"^1.94.0\",\n    \"typescript\": \"~7.0.2\",\n    \"vite\": \"^8.4.0\"\n  }\n}\n",
+ "oxlintrc": "{\n  \"$schema\": \"./node_modules/oxlint/configuration_schema.json\",\n  \"plugins\": [\"react\", \"typescript\", \"oxc\"],\n  \"rules\": {\n    \"react/rules-of-hooks\": \"error\",\n    \"react/only-export-components\": [\"warn\", { \"allowConstantExport\": true }]\n  }\n}\n",
+ "gitignore": "# Logs\nlogs\n*.log\nnpm-debug.log*\nyarn-debug.log*\nyarn-error.log*\npnpm-debug.log*\nlerna-debug.log*\n\nnode_modules\ndist\ndist-ssr\n*.local\n\n# Editor directories and files\n.vscode/*\n!.vscode/extensions.json\n.idea\n.DS_Store\n*.suo\n*.ntvs*\n*.njsproj\n*.sln\n*.sw?\n",
+ "nodash": {
+  "lines": [
+   [
+    [
+     "npm",
+     "default",
+     true,
+     false
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "warn",
+     "brown",
+     false,
+     false
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "\"react-ts\" is being parsed as a normal command line argument.",
+     "brightblue",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "npm",
+     "default",
+     true,
+     false
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "warn",
+     "brown",
+     false,
+     false
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "Unknown cli config \"--template\". This will stop working in the next major version of npm.",
+     "brightblue",
+     false,
+     false
+    ]
+   ],
+   [],
+   [
+    [
+     "> npx",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "> 'create-vite' test-cafe react-ts",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [],
+   [],
+   [
+    [
+     "create-vite v9.4.0",
+     "cyan",
+     false,
+     false
+    ]
+   ],
+   [],
+   [
+    [
+     "│",
+     "brightblack",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "◆",
+     "cyan",
+     false,
+     false
+    ],
+    [
+     "  Select a framework:",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "│",
+     "cyan",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "●",
+     "green",
+     false,
+     false
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "Vanilla",
+     "brown",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "│",
+     "cyan",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "○",
+     "default",
+     false,
+     true
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "Vue",
+     "green",
+     false,
+     true
+    ]
+   ],
+   [
+    [
+     "│",
+     "cyan",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "○",
+     "default",
+     false,
+     true
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "React",
+     "cyan",
+     false,
+     true
+    ]
+   ],
+   [
+    [
+     "│",
+     "cyan",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "○",
+     "default",
+     false,
+     true
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "Preact",
+     "magenta",
+     false,
+     true
+    ]
+   ],
+   [
+    [
+     "│",
+     "cyan",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "○",
+     "default",
+     false,
+     true
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "Lit",
+     "brightred",
+     false,
+     true
+    ]
+   ],
+   [
+    [
+     "│",
+     "cyan",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "○",
+     "default",
+     false,
+     true
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "Svelte",
+     "red",
+     false,
+     true
+    ]
+   ],
+   [
+    [
+     "│",
+     "cyan",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "○",
+     "default",
+     false,
+     true
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "Solid",
+     "blue",
+     false,
+     true
+    ]
+   ],
+   [
+    [
+     "│",
+     "cyan",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "○",
+     "default",
+     false,
+     true
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "Ember",
+     "brightred",
+     false,
+     true
+    ]
+   ],
+   [
+    [
+     "│",
+     "cyan",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "○",
+     "default",
+     false,
+     true
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "Qwik",
+     "brightblue",
+     false,
+     true
+    ]
+   ],
+   [
+    [
+     "│",
+     "cyan",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "○",
+     "default",
+     false,
+     true
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "Angular",
+     "red",
+     false,
+     true
+    ]
+   ],
+   [
+    [
+     "│",
+     "cyan",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "○",
+     "default",
+     false,
+     true
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "Marko",
+     "magenta",
+     false,
+     true
+    ]
+   ],
+   [
+    [
+     "│",
+     "cyan",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "○",
+     "default",
+     false,
+     true
+    ],
+    [
+     " Others",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "│",
+     "cyan",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "↑/↓",
+     "default",
+     false,
+     true
+    ],
+    [
+     " to navigate • ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "Enter:",
+     "default",
+     false,
+     true
+    ],
+    [
+     " confirm",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "└",
+     "cyan",
+     false,
+     false
+    ]
+   ]
+  ],
+  "t": 1.4
+ },
+ "nodash_cancel": {
+  "lines": [
+   [
+    [
+     "npm",
+     "default",
+     true,
+     false
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "warn",
+     "brown",
+     false,
+     false
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "\"react-ts\" is being parsed as a normal command line argument.",
+     "brightblue",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "npm",
+     "default",
+     true,
+     false
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "warn",
+     "brown",
+     false,
+     false
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "Unknown cli config \"--template\". This will stop working in the next major version of npm.",
+     "brightblue",
+     false,
+     false
+    ]
+   ],
+   [],
+   [
+    [
+     "> npx",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "> 'create-vite' test-cafe react-ts",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [],
+   [],
+   [
+    [
+     "create-vite v9.4.0",
+     "cyan",
+     false,
+     false
+    ]
+   ],
+   [],
+   [
+    [
+     "│",
+     "brightblack",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "■",
+     "red",
+     false,
+     false
+    ],
+    [
+     "  Select a framework:",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "│",
+     "brightblack",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "Vanilla",
+     "brown",
+     false,
+     true
+    ]
+   ],
+   [
+    [
+     "│",
+     "brightblack",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "└",
+     "brightblack",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "Operation cancelled",
+     "red",
+     false,
+     false
+    ]
+   ]
+  ],
+  "t": 1.9
+ },
+ "variant": {
+  "lines": [
+   [],
+   [
+    [
+     "> npx",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "> 'create-vite' test-cafe",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [],
+   [],
+   [
+    [
+     "create-vite v9.4.0",
+     "cyan",
+     false,
+     false
+    ]
+   ],
+   [],
+   [
+    [
+     "│",
+     "brightblack",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "◇",
+     "green",
+     false,
+     false
+    ],
+    [
+     "  Select a framework:",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "│",
+     "brightblack",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "React",
+     "cyan",
+     false,
+     true
+    ]
+   ],
+   [
+    [
+     "│",
+     "brightblack",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "◆",
+     "cyan",
+     false,
+     false
+    ],
+    [
+     "  Select a variant:",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "│",
+     "cyan",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "●",
+     "green",
+     false,
+     false
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "TypeScript",
+     "blue",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "│",
+     "cyan",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "○",
+     "default",
+     false,
+     true
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "TypeScript + React Compiler",
+     "blue",
+     false,
+     true
+    ]
+   ],
+   [
+    [
+     "│",
+     "cyan",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "○",
+     "default",
+     false,
+     true
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "JavaScript",
+     "brown",
+     false,
+     true
+    ]
+   ],
+   [
+    [
+     "│",
+     "cyan",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "○",
+     "default",
+     false,
+     true
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "JavaScript + React Compiler",
+     "brown",
+     false,
+     true
+    ]
+   ],
+   [
+    [
+     "│",
+     "cyan",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "○",
+     "default",
+     false,
+     true
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "RSC",
+     "magenta",
+     false,
+     true
+    ]
+   ],
+   [
+    [
+     "│",
+     "cyan",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "○",
+     "default",
+     false,
+     true
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "React Router v7 ↗",
+     "cyan",
+     false,
+     true
+    ],
+    [
+     " https://reactrouter.com",
+     "default",
+     false,
+     true
+    ]
+   ],
+   [
+    [
+     "│",
+     "cyan",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "○",
+     "default",
+     false,
+     true
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "TanStack Start ↗",
+     "cyan",
+     false,
+     true
+    ],
+    [
+     " https://tanstack.com/start",
+     "default",
+     false,
+     true
+    ]
+   ],
+   [
+    [
+     "│",
+     "cyan",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "○",
+     "default",
+     false,
+     true
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "TanStack Router ↗",
+     "cyan",
+     false,
+     true
+    ],
+    [
+     " https://tanstack.com/router",
+     "default",
+     false,
+     true
+    ]
+   ],
+   [
+    [
+     "│",
+     "cyan",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "○",
+     "default",
+     false,
+     true
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "RedwoodSDK ↗",
+     "cyan",
+     false,
+     true
+    ],
+    [
+     " https://rwsdk.com",
+     "default",
+     false,
+     true
+    ]
+   ],
+   [
+    [
+     "│",
+     "cyan",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "○",
+     "default",
+     false,
+     true
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "Vike ↗",
+     "cyan",
+     false,
+     true
+    ],
+    [
+     " https://vike.dev",
+     "default",
+     false,
+     true
+    ]
+   ],
+   [
+    [
+     "│",
+     "cyan",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "↑/↓",
+     "default",
+     false,
+     true
+    ],
+    [
+     " to navigate • ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "Enter:",
+     "default",
+     false,
+     true
+    ],
+    [
+     " confirm",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "└",
+     "cyan",
+     false,
+     false
+    ]
+   ]
+  ],
+  "t": 3.8
+ },
+ "notempty": {
+  "lines": [
+   [],
+   [
+    [
+     "> npx",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "> 'create-vite' my-cafe --template react-ts",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [],
+   [],
+   [
+    [
+     "create-vite v9.4.0",
+     "cyan",
+     false,
+     false
+    ]
+   ],
+   [],
+   [
+    [
+     "│",
+     "brightblack",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "◆",
+     "cyan",
+     false,
+     false
+    ],
+    [
+     "  Target directory \"my-cafe\" is not empty. Please choose how to proceed:",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "│",
+     "cyan",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "●",
+     "green",
+     false,
+     false
+    ],
+    [
+     " Cancel operation",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "│",
+     "cyan",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "○",
+     "default",
+     false,
+     true
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "Remove existing files and continue",
+     "default",
+     false,
+     true
+    ]
+   ],
+   [
+    [
+     "│",
+     "cyan",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "○",
+     "default",
+     false,
+     true
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "Ignore files and continue",
+     "default",
+     false,
+     true
+    ]
+   ],
+   [
+    [
+     "│",
+     "cyan",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "↑/↓",
+     "default",
+     false,
+     true
+    ],
+    [
+     " to navigate • ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "Enter:",
+     "default",
+     false,
+     true
+    ],
+    [
+     " confirm",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "└",
+     "cyan",
+     false,
+     false
+    ]
+   ]
+  ],
+  "t": 1.4
+ },
+ "notempty_cancel": {
+  "lines": [
+   [],
+   [
+    [
+     "> npx",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "> 'create-vite' my-cafe --template react-ts",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [],
+   [],
+   [
+    [
+     "create-vite v9.4.0",
+     "cyan",
+     false,
+     false
+    ]
+   ],
+   [],
+   [
+    [
+     "│",
+     "brightblack",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "■",
+     "red",
+     false,
+     false
+    ],
+    [
+     "  Target directory \"my-cafe\" is not empty. Please choose how to proceed:",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "│",
+     "brightblack",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "Cancel operation",
+     "default",
+     false,
+     true
+    ]
+   ],
+   [
+    [
+     "│",
+     "brightblack",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "└",
+     "brightblack",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "Operation cancelled",
+     "red",
+     false,
+     false
+    ]
+   ]
+  ],
+  "t": 1.9
+ },
+ "dev_home": {
+  "lines": [
+   [
+    [
+     "npm",
+     "default",
+     true,
+     false
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "error",
+     "red",
+     false,
+     false
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "code",
+     "brightblue",
+     false,
+     false
+    ],
+    [
+     " ENOENT",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "npm",
+     "default",
+     true,
+     false
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "error",
+     "red",
+     false,
+     false
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "syscall",
+     "brightblue",
+     false,
+     false
+    ],
+    [
+     " open",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "npm",
+     "default",
+     true,
+     false
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "error",
+     "red",
+     false,
+     false
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "path",
+     "brightblue",
+     false,
+     false
+    ],
+    [
+     " /Users/haneul/package.json",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "npm",
+     "default",
+     true,
+     false
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "error",
+     "red",
+     false,
+     false
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "errno",
+     "brightblue",
+     false,
+     false
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "-2",
+     "brown",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "npm",
+     "default",
+     true,
+     false
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "error",
+     "red",
+     false,
+     false
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "enoent",
+     "brightblue",
+     false,
+     false
+    ],
+    [
+     " Could not read package.json: Error: ENOENT: no such file or directory, open '/Users",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "/haneul/package.json'",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "npm",
+     "default",
+     true,
+     false
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "error",
+     "red",
+     false,
+     false
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "enoent",
+     "brightblue",
+     false,
+     false
+    ],
+    [
+     " This is related to npm not being able to find a file.",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "npm",
+     "default",
+     true,
+     false
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "error",
+     "red",
+     false,
+     false
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "enoent",
+     "brightblue",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "npm",
+     "default",
+     true,
+     false
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "error",
+     "red",
+     false,
+     false
+    ],
+    [
+     " A complete log of this run can be found in: /tmp/npm-cache-81/_logs/2026-12-08T00_14_10_14",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "9Z-debug-0.log",
+     "default",
+     false,
+     false
+    ]
+   ]
+  ],
+  "t": 0.1,
+  "secs": 0.1
+ },
+ "dev_noinstall": {
+  "lines": [
+   [],
+   [
+    [
+     "> my-cafe@0.0.0 dev",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "> vite",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [],
+   [
+    [
+     "sh: 1: vite: not found",
+     "default",
+     false,
+     false
+    ]
+   ]
+  ],
+  "t": 0.1,
+  "secs": 0.1
+ },
+ "install": {
+  "lines": [
+   [],
+   [
+    [
+     "added 28 packages, and audited 29 packages in 6s",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [],
+   [
+    [
+     "9 packages are looking for funding",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "  run `npm fund` for details",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [],
+   [
+    [
+     "found ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "0",
+     "green",
+     true,
+     false
+    ],
+    [
+     " vulnerabilities",
+     "default",
+     false,
+     false
+    ]
+   ]
+  ],
+  "t": 6.5,
+  "secs": 6.5
+ },
+ "tree1": [
+  ".gitignore",
+  ".oxlintrc.json",
+  "README.md",
+  "index.html",
+  "node_modules",
+  "package-lock.json",
+  "package.json",
+  "public",
+  "src",
+  "tsconfig.app.json",
+  "tsconfig.json",
+  "tsconfig.node.json",
+  "vite.config.ts"
+ ],
+ "nm_count": 25,
+ "nm_size": "99M",
+ "dev": {
+  "lines": [
+   [],
+   [
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "VITE",
+     "green",
+     true,
+     false
+    ],
+    [
+     " v8.4.1",
+     "green",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "ready in ",
+     "default",
+     false,
+     true
+    ],
+    [
+     "229",
+     "default",
+     true,
+     false
+    ],
+    [
+     " ms",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [],
+   [
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "➜",
+     "green",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "Local",
+     "default",
+     true,
+     false
+    ],
+    [
+     ":   ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "http://localhost:",
+     "cyan",
+     false,
+     false
+    ],
+    [
+     "5173",
+     "cyan",
+     true,
+     false
+    ],
+    [
+     "/",
+     "cyan",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "  ",
+     "default",
+     false,
+     true
+    ],
+    [
+     "➜",
+     "green",
+     false,
+     true
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     true
+    ],
+    [
+     "Network",
+     "default",
+     true,
+     true
+    ],
+    [
+     ": use ",
+     "default",
+     false,
+     true
+    ],
+    [
+     "--host",
+     "default",
+     true,
+     false
+    ],
+    [
+     " to expose",
+     "default",
+     false,
+     true
+    ]
+   ],
+   [
+    [
+     "  ➜",
+     "green",
+     false,
+     true
+    ],
+    [
+     "  press ",
+     "default",
+     false,
+     true
+    ],
+    [
+     "h + enter",
+     "default",
+     true,
+     false
+    ],
+    [
+     " to show help",
+     "default",
+     false,
+     true
+    ]
+   ]
+  ],
+  "t": 1.4
+ },
+ "dev_hmr": {
+  "lines": [
+   [
+    [
+     "12:14:22 AM",
+     "default",
+     false,
+     true
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "[vite]",
+     "cyan",
+     true,
+     false
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "(client)",
+     "brightblack",
+     false,
+     true
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "hmr update ",
+     "green",
+     false,
+     false
+    ],
+    [
+     "/src/App.tsx",
+     "default",
+     false,
+     true
+    ]
+   ]
+  ],
+  "t": 7.2
+ },
+ "dev2": {
+  "lines": [
+   [],
+   [
+    [
+     "> my-cafe@0.0.0 dev",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "> vite",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [],
+   [
+    [
+     "error when starting dev server:",
+     "red",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "Error: Found another Vite dev process for this project at http://localhost:5173/ (PID 509).",
+     "red",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "Pass --bypass-lock to bypass this check.",
+     "red",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "    at scanCommandLocks (file:///Users/haneul/my-cafe/node_modules/vite/dist/node/cli.js:741:9)",
+     "red",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "    at async Object.publish (file:///Users/haneul/my-cafe/node_modules/vite/dist/node/cli.js:808:4)",
+     "red",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "    at async BasicMinimalPluginContext.configureServer (file:///Users/haneul/my-cafe/node_modules/vi",
+     "red",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "te/dist/node/cli.js:852:3)",
+     "red",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "    at async applyMiddlewares (file:///Users/haneul/my-cafe/node_modules/vite/dist/node/chunks/node.",
+     "red",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "js:26096:84)",
+     "red",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "    at async _createServer (file:///Users/haneul/my-cafe/node_modules/vite/dist/node/chunks/node.js:",
+     "red",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "26008:3)",
+     "red",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "    at async CAC.<anonymous> (file:///Users/haneul/my-cafe/node_modules/vite/dist/node/cli.js:962:18",
+     "red",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     ") {",
+     "red",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "  plugin: 'vite:command-lock',",
+     "red",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "  hook: 'configureServer'",
+     "red",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "}",
+     "red",
+     false,
+     false
+    ]
+   ]
+  ],
+  "t": 0.4
+ },
+ "dev_help": {
+  "lines": [
+   [
+    [
+     "12:14:22 AM",
+     "default",
+     false,
+     true
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "[vite]",
+     "cyan",
+     true,
+     false
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "(client)",
+     "brightblack",
+     false,
+     true
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "hmr update ",
+     "green",
+     false,
+     false
+    ],
+    [
+     "/src/App.tsx",
+     "default",
+     false,
+     true
+    ]
+   ],
+   [
+    [
+     "h",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [],
+   [
+    [
+     "  Shortcuts",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "  press ",
+     "default",
+     false,
+     true
+    ],
+    [
+     "r + enter",
+     "default",
+     true,
+     false
+    ],
+    [
+     " to restart the server",
+     "default",
+     false,
+     true
+    ]
+   ],
+   [
+    [
+     "  press ",
+     "default",
+     false,
+     true
+    ],
+    [
+     "u + enter",
+     "default",
+     true,
+     false
+    ],
+    [
+     " to show server url",
+     "default",
+     false,
+     true
+    ]
+   ],
+   [
+    [
+     "  press ",
+     "default",
+     false,
+     true
+    ],
+    [
+     "o + enter",
+     "default",
+     true,
+     false
+    ],
+    [
+     " to open in browser",
+     "default",
+     false,
+     true
+    ]
+   ],
+   [
+    [
+     "  press ",
+     "default",
+     false,
+     true
+    ],
+    [
+     "c + enter",
+     "default",
+     true,
+     false
+    ],
+    [
+     " to clear console",
+     "default",
+     false,
+     true
+    ]
+   ],
+   [
+    [
+     "  press ",
+     "default",
+     false,
+     true
+    ],
+    [
+     "q + enter",
+     "default",
+     true,
+     false
+    ],
+    [
+     " to quit",
+     "default",
+     false,
+     true
+    ]
+   ]
+  ],
+  "t": 10.0
+ },
+ "dev_stop": {
+  "lines": [
+   [
+    [
+     "12:14:22 AM",
+     "default",
+     false,
+     true
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "[vite]",
+     "cyan",
+     true,
+     false
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "(client)",
+     "brightblack",
+     false,
+     true
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "hmr update ",
+     "green",
+     false,
+     false
+    ],
+    [
+     "/src/App.tsx",
+     "default",
+     false,
+     true
+    ]
+   ],
+   [
+    [
+     "h",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [],
+   [
+    [
+     "  Shortcuts",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "  press ",
+     "default",
+     false,
+     true
+    ],
+    [
+     "r + enter",
+     "default",
+     true,
+     false
+    ],
+    [
+     " to restart the server",
+     "default",
+     false,
+     true
+    ]
+   ],
+   [
+    [
+     "  press ",
+     "default",
+     false,
+     true
+    ],
+    [
+     "u + enter",
+     "default",
+     true,
+     false
+    ],
+    [
+     " to show server url",
+     "default",
+     false,
+     true
+    ]
+   ],
+   [
+    [
+     "  press ",
+     "default",
+     false,
+     true
+    ],
+    [
+     "o + enter",
+     "default",
+     true,
+     false
+    ],
+    [
+     " to open in browser",
+     "default",
+     false,
+     true
+    ]
+   ],
+   [
+    [
+     "  press ",
+     "default",
+     false,
+     true
+    ],
+    [
+     "c + enter",
+     "default",
+     true,
+     false
+    ],
+    [
+     " to clear console",
+     "default",
+     false,
+     true
+    ]
+   ],
+   [
+    [
+     "  press ",
+     "default",
+     false,
+     true
+    ],
+    [
+     "q + enter",
+     "default",
+     true,
+     false
+    ],
+    [
+     " to quit",
+     "default",
+     false,
+     true
+    ]
+   ],
+   [
+    [
+     "^C",
+     "default",
+     false,
+     false
+    ]
+   ]
+  ],
+  "t": 10.5
+ },
+ "lint_ox": {
+  "lines": [
+   [],
+   [
+    [
+     "> my-cafe@0.0.0 lint",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "> oxlint",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [],
+   [],
+   [
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "⚠",
+     "default",
+     true,
+     false
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "eslint(no-unused-vars)",
+     "default",
+     true,
+     false
+    ],
+    [
+     ": ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "Variable 'price' is declared but never used. Unused variables should sta",
+     "default",
+     true,
+     false
+    ]
+   ],
+   [
+    [
+     "rt with a '_'.",
+     "default",
+     true,
+     false
+    ]
+   ],
+   [
+    [
+     "   ╭─[",
+     "default",
+     false,
+     false
+    ],
+    [
+     "src/App.tsx",
+     "brightgreen",
+     true,
+     false
+    ],
+    [
+     ":8:9]",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "7",
+     "default",
+     false,
+     true
+    ],
+    [
+     " │ function App() {",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "8",
+     "default",
+     false,
+     true
+    ],
+    [
+     " │   const price = 4500",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "   ·         ──┬──",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "   ·           ╰── 'price' is declared here",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "9",
+     "default",
+     false,
+     true
+    ],
+    [
+     " │   const [count, setCount] = useState(0)",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "   ╰────",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "  help: Consider removing this declaration.",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [],
+   [
+    [
+     "Found 1 warning and 0 errors.",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "Finished in 11ms on 3 files with 116 rules using 4 threads.",
+     "default",
+     false,
+     false
+    ]
+   ]
+  ],
+  "t": 0.3,
+  "secs": 0.3
+ },
+ "lint_ox_ok": {
+  "lines": [
+   [],
+   [
+    [
+     "> my-cafe@0.0.0 lint",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "> oxlint",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [],
+   [
+    [
+     "Found 0 warnings and 0 errors.",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "Finished in 8ms on 3 files with 116 rules using 4 threads.",
+     "default",
+     false,
+     false
+    ]
+   ]
+  ],
+  "t": 0.2,
+  "secs": 0.2
+ },
+ "c_linter_es": {
+  "lines": [
+   [],
+   [
+    [
+     "> npx",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "> 'create-vite' lint-es --template react-ts",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [],
+   [],
+   [
+    [
+     "create-vite v9.4.0",
+     "cyan",
+     false,
+     false
+    ]
+   ],
+   [],
+   [
+    [
+     "│",
+     "brightblack",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "◆",
+     "cyan",
+     false,
+     false
+    ],
+    [
+     "  Which linter to use?",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "│",
+     "cyan",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "○",
+     "default",
+     false,
+     true
+    ],
+    [
+     " ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "Oxlint",
+     "default",
+     false,
+     true
+    ]
+   ],
+   [
+    [
+     "│",
+     "cyan",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "●",
+     "green",
+     false,
+     false
+    ],
+    [
+     " ESLint",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "│",
+     "cyan",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "↑/↓",
+     "default",
+     false,
+     true
+    ],
+    [
+     " to navigate • ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "Enter:",
+     "default",
+     false,
+     true
+    ],
+    [
+     " confirm",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "└",
+     "cyan",
+     false,
+     false
+    ]
+   ]
+  ],
+  "t": 2.5
+ },
+ "eslint_config": "import js from '@eslint/js'\nimport globals from 'globals'\nimport reactHooks from 'eslint-plugin-react-hooks'\nimport reactRefresh from 'eslint-plugin-react-refresh'\nimport tseslint from 'typescript-eslint'\nimport { defineConfig, globalIgnores } from 'eslint/config'\n\nexport default defineConfig([\n  globalIgnores(['dist']),\n  {\n    files: ['**/*.{ts,tsx}'],\n    extends: [\n      js.configs.recommended,\n      tseslint.configs.recommended,\n      reactHooks.configs.flat.recommended,\n      reactRefresh.configs.vite,\n    ],\n    languageOptions: {\n      globals: globals.browser,\n    },\n  },\n])\n",
+ "pkg_es": "{\n  \"name\": \"lint-es\",\n  \"private\": true,\n  \"version\": \"0.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"tsc -b && vite build\",\n    \"lint\": \"eslint .\",\n    \"preview\": \"vite preview\"\n  },\n  \"dependencies\": {\n    \"react\": \"^19.3.1\",\n    \"react-dom\": \"^19.3.1\"\n  },\n  \"devDependencies\": {\n    \"@eslint/js\": \"^10.0.1\",\n    \"@types/node\": \"^26.6.6\",\n    \"@types/react\": \"^19.3.0\",\n    \"@types/react-dom\": \"^19.3.0\",\n    \"@vitejs/plugin-react\": \"^6.3.0\",\n    \"eslint\": \"^10.15.0\",\n    \"eslint-plugin-react-hooks\": \"^7.1.1\",\n    \"eslint-plugin-react-refresh\": \"^0.5.8\",\n    \"globals\": \"^17.14.0\",\n    \"typescript\": \"~6.0.3\",\n    \"typescript-eslint\": \"^8.73.0\",\n    \"vite\": \"^8.4.0\"\n  }\n}\n",
+ "install_es": {
+  "lines": [
+   [],
+   [
+    [
+     "added 161 packages, and audited 162 packages in 9s",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [],
+   [
+    [
+     "42 packages are looking for funding",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "  run `npm fund` for details",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [],
+   [
+    [
+     "found ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "0",
+     "green",
+     true,
+     false
+    ],
+    [
+     " vulnerabilities",
+     "default",
+     false,
+     false
+    ]
+   ]
+  ],
+  "t": 9.1,
+  "secs": 9.1
+ },
+ "lint_es": {
+  "lines": [
+   [],
+   [
+    [
+     "> lint-es@0.0.0 lint",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "> eslint .",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [],
+   [],
+   [
+    [
+     "/Users/haneul/lint-es/src/App.tsx",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "8:9",
+     "default",
+     false,
+     true
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "error",
+     "red",
+     false,
+     false
+    ],
+    [
+     "  'price' is assigned a value but never used  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "@typescript-eslint/no-unused-vars",
+     "default",
+     false,
+     true
+    ]
+   ],
+   [],
+   [
+    [
+     "✖ 1 problem (1 error, 0 warnings)",
+     "red",
+     true,
+     false
+    ]
+   ]
+  ],
+  "t": 1.4,
+  "secs": 1.4
+ },
+ "time_ox": 0.05,
+ "time_es": 0.84,
+ "nm_count_es": 112,
+ "nm_size_es": "127M",
+ "c_yes_install": {
+  "lines": [
+   [],
+   [
+    [
+     "> npx",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "> 'create-vite' quick-cafe --template react-ts",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [],
+   [],
+   [
+    [
+     "create-vite v9.4.0",
+     "cyan",
+     false,
+     false
+    ]
+   ],
+   [],
+   [
+    [
+     "│",
+     "brightblack",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "◇",
+     "green",
+     false,
+     false
+    ],
+    [
+     "  Which linter to use?",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "│",
+     "brightblack",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "Oxlint",
+     "default",
+     false,
+     true
+    ]
+   ],
+   [
+    [
+     "│",
+     "brightblack",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "◇",
+     "green",
+     false,
+     false
+    ],
+    [
+     "  Add Vite DevTools?",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "│",
+     "brightblack",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "No",
+     "default",
+     false,
+     true
+    ]
+   ],
+   [
+    [
+     "│",
+     "brightblack",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "◇",
+     "green",
+     false,
+     false
+    ],
+    [
+     "  Install with npm and start now?",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "│",
+     "brightblack",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "Yes",
+     "default",
+     false,
+     true
+    ]
+   ],
+   [
+    [
+     "│",
+     "brightblack",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "◇",
+     "green",
+     false,
+     false
+    ],
+    [
+     "  Scaffolding project in /Users/haneul/quick-cafe...",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "│",
+     "brightblack",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "◇",
+     "green",
+     false,
+     false
+    ],
+    [
+     "  Installing dependencies with npm...",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [],
+   [
+    [
+     "added 28 packages, and audited 29 packages in 2s",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [],
+   [
+    [
+     "9 packages are looking for funding",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "  run `npm fund` for details",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [],
+   [
+    [
+     "found ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "0",
+     "green",
+     true,
+     false
+    ],
+    [
+     " vulnerabilities",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "│",
+     "brightblack",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "◇",
+     "green",
+     false,
+     false
+    ],
+    [
+     "  Starting dev server...",
+     "default",
+     false,
+     false
+    ]
+   ]
+  ],
+  "t": 6.7
+ },
+ "c_yes": {
+  "lines": [
+   [],
+   [
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "VITE",
+     "green",
+     true,
+     false
+    ],
+    [
+     " v8.4.1",
+     "green",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "ready in ",
+     "default",
+     false,
+     true
+    ],
+    [
+     "242",
+     "default",
+     true,
+     false
+    ],
+    [
+     " ms",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [],
+   [
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "➜",
+     "green",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "Local",
+     "default",
+     true,
+     false
+    ],
+    [
+     ":   ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "http://localhost:",
+     "cyan",
+     false,
+     false
+    ],
+    [
+     "5173",
+     "cyan",
+     true,
+     false
+    ],
+    [
+     "/",
+     "cyan",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "  ",
+     "default",
+     false,
+     true
+    ],
+    [
+     "➜",
+     "green",
+     false,
+     true
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     true
+    ],
+    [
+     "Network",
+     "default",
+     true,
+     true
+    ],
+    [
+     ": use ",
+     "default",
+     false,
+     true
+    ],
+    [
+     "--host",
+     "default",
+     true,
+     false
+    ],
+    [
+     " to expose",
+     "default",
+     false,
+     true
+    ]
+   ],
+   [
+    [
+     "  ➜",
+     "green",
+     false,
+     true
+    ],
+    [
+     "  press ",
+     "default",
+     false,
+     true
+    ],
+    [
+     "h + enter",
+     "default",
+     true,
+     false
+    ],
+    [
+     " to show help",
+     "default",
+     false,
+     true
+    ]
+   ]
+  ],
+  "t": 8.1
+ },
+ "oneshot": {
+  "lines": [
+   [],
+   [
+    [
+     "> npx",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "> 'create-vite' admin-page --template react-ts --no-interactive",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [],
+   [],
+   [
+    [
+     "create-vite v9.4.0",
+     "cyan",
+     false,
+     false
+    ]
+   ],
+   [],
+   [
+    [
+     "│",
+     "brightblack",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "◇",
+     "green",
+     false,
+     false
+    ],
+    [
+     "  Scaffolding project in /Users/haneul/admin-page...",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "│",
+     "brightblack",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "└",
+     "brightblack",
+     false,
+     false
+    ],
+    [
+     "  Done. Now run:",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [],
+   [
+    [
+     "  cd admin-page",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "  npm install",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "  npm run dev",
+     "default",
+     false,
+     false
+    ]
+   ]
+  ],
+  "t": 0.4,
+  "secs": 0.4
+ },
+ "tree_admin": [
+  ".gitignore",
+  ".oxlintrc.json",
+  "README.md",
+  "index.html",
+  "package.json",
+  "public",
+  "src",
+  "tsconfig.app.json",
+  "tsconfig.json",
+  "tsconfig.node.json",
+  "vite.config.ts"
+ ],
+ "git_status_ignored": "0\n.gitignore:10:node_modules\tnode_modules\n",
+ "clone": {
+  "lines": [
+   [
+    [
+     "Cloning into 'friend-cafe'...",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "done.",
+     "default",
+     false,
+     false
+    ]
+   ]
+  ],
+  "t": 0.0,
+  "secs": 0.0
+ },
+ "tree_friend": [
+  ".git",
+  ".gitignore",
+  ".oxlintrc.json",
+  "README.md",
+  "index.html",
+  "package-lock.json",
+  "package.json",
+  "public",
+  "src",
+  "tsconfig.app.json",
+  "tsconfig.json",
+  "tsconfig.node.json",
+  "vite.config.ts"
+ ],
+ "install_friend": {
+  "lines": [
+   [],
+   [
+    [
+     "added 28 packages, and audited 29 packages in 1s",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [],
+   [
+    [
+     "9 packages are looking for funding",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "  run `npm fund` for details",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [],
+   [
+    [
+     "found ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "0",
+     "green",
+     true,
+     false
+    ],
+    [
+     " vulnerabilities",
+     "default",
+     false,
+     false
+    ]
+   ]
+  ],
+  "t": 1.2,
+  "secs": 1.2
+ },
+ "dev_port": {
+  "lines": [
+   [],
+   [
+    [
+     "> my-cafe@0.0.0 dev",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "> vite",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [],
+   [
+    [
+     "Port 5173 is in use, trying another one...",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [],
+   [
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "VITE",
+     "green",
+     true,
+     false
+    ],
+    [
+     " v8.4.1",
+     "green",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "ready in ",
+     "default",
+     false,
+     true
+    ],
+    [
+     "243",
+     "default",
+     true,
+     false
+    ],
+    [
+     " ms",
+     "default",
+     false,
+     false
+    ]
+   ],
+   [],
+   [
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "➜",
+     "green",
+     false,
+     false
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "Local",
+     "default",
+     true,
+     false
+    ],
+    [
+     ":   ",
+     "default",
+     false,
+     false
+    ],
+    [
+     "http://localhost:",
+     "cyan",
+     false,
+     false
+    ],
+    [
+     "5174",
+     "cyan",
+     true,
+     false
+    ],
+    [
+     "/",
+     "cyan",
+     false,
+     false
+    ]
+   ],
+   [
+    [
+     "  ",
+     "default",
+     false,
+     true
+    ],
+    [
+     "➜",
+     "green",
+     false,
+     true
+    ],
+    [
+     "  ",
+     "default",
+     false,
+     true
+    ],
+    [
+     "Network",
+     "default",
+     true,
+     true
+    ],
+    [
+     ": use ",
+     "default",
+     false,
+     true
+    ],
+    [
+     "--host",
+     "default",
+     true,
+     false
+    ],
+    [
+     " to expose",
+     "default",
+     false,
+     true
+    ]
+   ],
+   [
+    [
+     "  ➜",
+     "green",
+     false,
+     true
+    ],
+    [
+     "  press ",
+     "default",
+     false,
+     true
+    ],
+    [
+     "h + enter",
+     "default",
+     true,
+     false
+    ],
+    [
+     " to show help",
+     "default",
+     false,
+     true
+    ]
+   ]
+  ],
+  "t": 1.4
+ }
+}

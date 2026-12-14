@@ -1,0 +1,217 @@
+{
+ "vite18": {
+  "cmd": "npm create vite@latest my-cafe -- --template react-ts",
+  "cwd": "/Users/haneul/vite-test",
+  "out": "\u001b[1G\u001b[0K⠙\u001b[1G\u001b[0K⠹\u001b[1G\u001b[0K\r\n> npx\r\n> cva my-cafe --template react-ts\r\n\r\n\u001b[1G\u001b[0K⠹\u001b[1G\u001b[0Kfile:///Users/haneul/.npm/_npx/1415fee72ff6294b/node_modules/create-vite/dist/index.js:1\r\nimport e,{closeSync as t,openSync as n,readSync as r,statSync as i}from\"node:fs\";import a,{basename as o,delimiter as s,dirname as c,normalize as l,resolve as u}from\"node:path\";import{fileURLToPath as d}from\"node:url\";import f,{styleText as p}from\"node:util\";import m,{cwd as h,stdin as g,stdout as _}from\"node:process\";import v from\"node:readline\";import{spawnSync as y}from\"node:child_process\";const b=(()=>{let e=/[\\uD800-\\uDBFF][\\uDC00-\\uDFFF]/g;return t=>{let n=0;for(e.lastIndex=0;e.test(t);)n+=1;return t.length-n}})(),x=e=>e===12288||e>=65281&&e<=65376||e>=65504&&e<=65510,S=e=>e===8987||e===9001||e>=12272&&e<=12287||e>=12289&&e<=12350||e>=12441&&e<=12543||e>=12549&&e<=12591||e>=12593&&e<=12686||e>=12688&&e<=12771||e>=12783&&e<=12830||e>=12832&&e<=12871||e>=12880&&e<=19903||e>=65040&&e<=65049||e>=65072&&e<=65106||e>=65108&&e<=65126||e>=65128&&e<=65131||e>=127488&&e<=127490||e>=127504&&e<=127547||e>=127552&&e<=127560||e>=131072&&e<=196605||e>=196608&&e<=262141,C=/[\\u001b\\u009b][[()#;?]*(?:[0-9]{1,4}(?:;[0-9]{0,4})*)?[0-9A-ORZcf-nqry=><]|\\u001b\\]8;[^;]*;.*?(?:\\u0007|\\u001b\\u005c)/y,w=/[\\x00-\\x08\\x0A-\\x1F\\x7F-\\x9F]{1,1000}/y,T=/(?:(?![\\uFF61-\\uFF9F\\uFF00-\\uFFEF])[\\p{Script=Han}\\p{Script=Hiragana}\\p{Script=Katakana}\\p{Script=Hangul}\\p{Script=Tangut}]){1,1000}/uy,ee=/\\t{1,1000}/y,te=/[\\u{1F1E6}-\\u{1F1FF}]{2}|\\u{1F3F4}[\\u{E0061}-\\u{E007A}]{2}[\\u{E0030}-\\u{E0039}\\u{E0061}-\\u{E007A}]{1,3}\\u{E007F}|(?:\\p{Emoji}\\uFE0F\\u20E3?|\\p{Emoji_Modifier_Base}\\p{Emoji_Modifier}?|\\p{Emoji_Presentation})(?:\\u200D(?:\\p{Emoji_Modifier_Base}\\p{Emoji_Modifier}?|\\p{Emoji_Presentation}|\\p{Emoji}\\uFE0F\\u20E3?))*/uy,ne=/(?:[\\x20-\\x7E\\xA0-\\xFF](?!\\uFE0F)){1,1000}/y,re=/\\p{M}+/gu,ie={limit:1/0,ellipsis:``},ae=(e,t={},n={})=>{let r=t.limit??1/0,i=t.ellipsis??``,a=t?.ellipsisWidth??(i?ae(i,ie,n).width:0),o=n.controlWidth??0,s=n.tabWidth??8,c=n.emojiWidth??2,l=n.regularWidth??1,u=n.wideWidth??2,d=[[ne,l],[C,0],[w,o],[ee,s],[te,c],[T,u]],f=0,p=0,m=e.length,h=0,g=!1,_=m,v=Math.max(0,r-a),y=0,E=0,D=0,O=0;outer:for(;;){if(E>y||p>=m&&p>f){let t=e.slice(y,E)||e.slice(f,p);h=0;for(let e of t.replaceAll(re,``)){let t=e.codePointAt(0)||0;if(O=x(t)?2:S(t)?u:l,D+O>v&&(_=Math.min(_,Math.max(y,f)+h)),D+O>r){g=!0;break outer}h+=e.length,D+=O}y=E=0}if(p>=m)break outer;for(let t=0,n=d.length;t<n;t++){let[n,i]=d[t];if(n.lastIndex=p,n.test(e)){if(h=n===T?b(e.slice(p,n.lastIndex)):n===te?1:n.lastIndex-p,O=h*i,D+O>v&&(_=Math.min(_,p+Math.floor((v-D)/i))),D+O>r){g=!0;break outer}D+=O,y=f,E=p,p=f=n.lastIndex;continue outer}}p+=1}return{width:g?v:D,index:g?_:m,truncated:g,ellipsed:g&&r>=a}},E={limit:1/0,ellipsis:``,ellipsisWidth:0},D=(e,t={})=>ae(e,E,t).width,O=`]8;;`,oe=RegExp(`(?:\\\\[(?<code>\\\\d+)m|\\\\${O}(?<uri>.*)\u0007)`,`y`),se=e=>{if(e>=30&&e<=37||e>=90&&e<=97)return 39;if(e>=40&&e<=47||e>=100&&e<=107)return 49;if(e===1||e===2)return 22;if(e===3)return 23;if(e===4)return 24;if(e===7)return 27;if(e===8)return 28;if(e===9)return 29;if(e===0)return 0},ce=e=>`\u001b[${e}m`,le=e=>`\u001b${O}${e}\u0007`,ue=(e,t,n)=>{let r=t[Symbol.iterator](),i=!1,a=!1,o=e.at(-1),s=o===void 0?0:D(o),c=r.next(),l=r.next(),u=0;for(;!c.done;){let o=c.value,d=D(o);s+d<=n?e[e.length-1]+=o:(e.push(o),s=0),(o===`\\x1B`||o===``)&&(i=!0,a=t.startsWith(O,u+1)),i?a?o===`\\x07`&&(i=!1,a=!1):o===`m`&&(i=!1):(s+=d,s===n&&!l.done&&(e.push(``),s=0)),c=l,l=r.next(),u+=o.length}o=e.at(-1),!s&&o!==void 0&&o.length&&e.length>1&&(e[e.length-2]+=e.pop())},de=e=>{let t=e.split(` `),n=t.length;for(;n&&!D(t[n-1]);)n--;return n===t.length?e:t.slice(0,n).join(` `)+t.slice(n).join(``)},fe=(e,t,n={})=>{if(n.trim!==!1&&e.trim()===``)return``;let r=``,i,a,o=e.split(` `),s=[``],c=0;for(let e=0;e<o.length;e++){let r=o[e];if(n.trim!==!1){let e=s.at(-1)??``,t=e.trimStart();e.length!==t.length&&(s[s.length-1]=t,c=D(t))}e!==0&&(c>=t&&(n.wordWrap===!1||n.trim===!1)&&(s.push(``),c=0),(c||n.trim===!1)&&(s[s.length-1]+=` `,c++));let i=D(r);if(n.hard&&i>t){let e=t-c,n=1+Math.floor((i-e-1)/t);Math.floor((i-1)/t)<n&&s.push(``),ue(s,r,t),c=D(s.at(-1)??``)}else{if(c+i>t&&c&&i){if(n.wordWrap===!1&&c<t){ue(s,r,t),c=D(s.at(-1)??``);continue}s.push(``),c=0}c+i>t&&n.wordWrap===!1?(ue(s,r,t),c=D(s.at(-1)??``)):(s[s.length-1]+=r,c+=i)}}n.trim!==!1&&(s=s.map(e=>de(e)));let l=s.join(`\r\n                                                                                                                                                                                                                                    ^^^^^^^^^\r\nSyntaxError: The requested module 'node:util' does not provide an export named 'styleText'\r\n\u001b[90m    at ModuleJob._instantiate (node:internal/modules/esm/module_job:123:21)\u001b[39m\r\n\u001b[90m    at async ModuleJob.run (node:internal/modules/esm/module_job:191:5)\u001b[39m\r\n\u001b[90m    at async ModuleLoader.import (node:internal/modules/esm/loader:337:24)\u001b[39m\r\n\u001b[90m    at async loadESM (node:internal/process/esm_loader:34:7)\u001b[39m\r\n\u001b[90m    at async handleMainPromise (node:internal/modules/run_main:106:12)\u001b[39m\r\n\r\nNode.js v18.20.8\r\n\u001b[1G\u001b[0K⠙\u001b[1G\u001b[0K\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m \u001b[94mcode\u001b[39m \u001b[33m1\u001b[39m\r\n\u001b[1G\u001b[0K⠙\u001b[1G\u001b[0K\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m \u001b[94mpath\u001b[39m /Users/haneul/vite-test\r\n\u001b[1G\u001b[0K⠙\u001b[1G\u001b[0K\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m command failed\r\n\u001b[1G\u001b[0K⠙\u001b[1G\u001b[0K\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m \u001b[94mcommand\u001b[39m sh -c cva my-cafe --template react-ts\r\n\u001b[1G\u001b[0K⠙\u001b[1G\u001b[0K\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m A complete log of this run can be found in: /Users/haneul/.npm/_logs/2026-12-08T00_21_03_285Z-debug-0.log\r\n\u001b[1G\u001b[0K⠙\u001b[1G\u001b[0K"
+ },
+ "v18": {
+  "cmd": "node -v",
+  "cwd": "/Users/haneul",
+  "out": "v18.20.8\r\n"
+ },
+ "nvmv": {
+  "cmd": "nvm -v",
+  "cwd": "/Users/haneul",
+  "out": "0.41.0\r\n"
+ },
+ "nonvm": {
+  "cmd": "PS1=\"$ \" exec bash --norc --noprofile -i",
+  "cwd": "/Users/haneul",
+  "out": "\u001b[?2004h$ nvm -v\r\n\u001b[?2004l\rbash: nvm: command not found\r\n\u001b[?2004h$ exit\r\n\u001b[?2004l\rexit\r\n"
+ },
+ "install-18": {
+  "cmd": "nvm install 18",
+  "cwd": "/Users/haneul",
+  "out": "Downloading and installing node v18.20.8...\r\nDownloading https://nodejs.org/dist/v18.20.8/node-v18.20.8-linux-x64.tar.xz...\r\n\r                                                                                                1.1%\r#########################################                                                      44.4%\r############################################################################################# 100.0%\r\nComputing checksum with sha256sum\r\nChecksums matched!\r\nNow using node v18.20.8 (npm v10.8.2)\r\nCreating default alias: default -> 18 (-> v18.20.8 *)\r\n"
+ },
+ "install-22": {
+  "cmd": "nvm install 22",
+  "cwd": "/Users/haneul",
+  "out": "Downloading and installing node v22.23.5...\r\nDownloading https://nodejs.org/dist/v22.23.5/node-v22.23.5-linux-x64.tar.xz...\r\n\r                                                                                                0.0%\r###########################                                                                    29.8%\r######################################################################                         75.8%\r############################################################################################# 100.0%\r\nComputing checksum with sha256sum\r\nChecksums matched!\r\nNow using node v22.23.5 (npm v10.9.9)\r\n"
+ },
+ "install-lts": {
+  "cmd": "nvm install --lts",
+  "cwd": "/Users/haneul",
+  "out": "Installing latest LTS version.\r\nDownloading and installing node v26.14.0...\r\nDownloading https://nodejs.org/dist/v26.14.0/node-v26.14.0-linux-x64.tar.xz...\r\n\r#                                                                                               1.1%\r####################################                                                           39.1%\r###################################################################################            89.3%\r############################################################################################# 100.0%\r\nComputing checksum with sha256sum\r\nChecksums matched!\r\nNow using node v26.14.0 (npm v11.21.3)\r\n"
+ },
+ "ls": {
+  "cmd": "nvm ls",
+  "cwd": "/Users/haneul",
+  "out": "\u001b[0;34m       v18.20.8\u001b[0m\r\n\u001b[0;34m       v22.23.5\u001b[0m\r\n\u001b[0;32m->     v26.14.0\u001b[0m\r\n\u001b[0;33m         system\u001b[0m (\u001b[0;33m-> v22.23.5\u001b[0m)\r\n\u001b[0;34mdefault\u001b[0m \u001b[0;90m->\u001b[0m \u001b[0;34m18\u001b[0m (\u001b[0;90m->\u001b[0m \u001b[0;34mv18.20.8\u001b[0m)\r\n\u001b[0;31miojs\u001b[0m \u001b[0;90m->\u001b[0m \u001b[0;31mN/A\u001b[0m \u001b[0;37m(default)\u001b[0m\r\n\u001b[0;31munstable\u001b[0m \u001b[0;90m->\u001b[0m \u001b[0;31mN/A\u001b[0m \u001b[0;37m(default)\u001b[0m\r\n\u001b[0;32mnode\u001b[0m \u001b[0;90m->\u001b[0m \u001b[0;32mstable\u001b[0m (\u001b[0;90m->\u001b[0m \u001b[0;32mv26.14.0\u001b[0m) \u001b[0;37m(default)\u001b[0m\r\n\u001b[0;32mstable\u001b[0m \u001b[0;90m->\u001b[0m \u001b[0;32m26.14\u001b[0m (\u001b[0;90m->\u001b[0m \u001b[0;32mv26.14.0\u001b[0m) \u001b[0;37m(default)\u001b[0m\r\n\u001b[1;33mlts/*\u001b[0m \u001b[0;90m->\u001b[0m \u001b[1;33mlts/lithium\u001b[0m (\u001b[0;90m->\u001b[0m \u001b[0;32mv26.14.0\u001b[0m)\r\n\u001b[1;33mlts/argon\u001b[0m \u001b[0;90m->\u001b[0m \u001b[0;31mv4.9.1\u001b[0m (\u001b[0;90m->\u001b[0m \u001b[0;31mN/A\u001b[0m)\r\n\u001b[1;33mlts/boron\u001b[0m \u001b[0;90m->\u001b[0m \u001b[0;31mv6.17.1\u001b[0m (\u001b[0;90m->\u001b[0m \u001b[0;31mN/A\u001b[0m)\r\n\u001b[1;33mlts/carbon\u001b[0m \u001b[0;90m->\u001b[0m \u001b[0;31mv8.17.0\u001b[0m (\u001b[0;90m->\u001b[0m \u001b[0;31mN/A\u001b[0m)\r\n\u001b[1;33mlts/dubnium\u001b[0m \u001b[0;90m->\u001b[0m \u001b[0;31mv10.24.1\u001b[0m (\u001b[0;90m->\u001b[0m \u001b[0;31mN/A\u001b[0m)\r\n\u001b[1;33mlts/erbium\u001b[0m \u001b[0;90m->\u001b[0m \u001b[0;31mv12.22.12\u001b[0m (\u001b[0;90m->\u001b[0m \u001b[0;31mN/A\u001b[0m)\r\n\u001b[1;33mlts/fermium\u001b[0m \u001b[0;90m->\u001b[0m \u001b[0;31mv14.21.3\u001b[0m (\u001b[0;90m->\u001b[0m \u001b[0;31mN/A\u001b[0m)\r\n\u001b[1;33mlts/gallium\u001b[0m \u001b[0;90m->\u001b[0m \u001b[0;31mv16.20.2\u001b[0m (\u001b[0;90m->\u001b[0m \u001b[0;31mN/A\u001b[0m)\r\n\u001b[1;33mlts/hydrogen\u001b[0m \u001b[0;90m->\u001b[0m \u001b[0;34mv18.20.8\u001b[0m\r\n\u001b[1;33mlts/iron\u001b[0m \u001b[0;90m->\u001b[0m \u001b[0;31mv20.20.2\u001b[0m (\u001b[0;90m->\u001b[0m \u001b[0;31mN/A\u001b[0m)\r\n\u001b[1;33mlts/jod\u001b[0m \u001b[0;90m->\u001b[0m \u001b[0;34mv22.23.5\u001b[0m\r\n\u001b[1;33mlts/krypton\u001b[0m \u001b[0;90m->\u001b[0m \u001b[0;31mv24.23.0\u001b[0m (\u001b[0;90m->\u001b[0m \u001b[0;31mN/A\u001b[0m)\r\n\u001b[1;33mlts/lithium\u001b[0m \u001b[0;90m->\u001b[0m \u001b[0;32mv26.14.0\u001b[0m\r\n"
+ },
+ "use22": {
+  "cmd": "nvm use 22 && node -v && npm -v",
+  "cwd": "/Users/haneul",
+  "out": "Now using node v22.23.5 (npm v10.9.9)\r\nv22.23.5\r\n10.9.9\r\n\u001b[1G\u001b[0K"
+ },
+ "which22": {
+  "cmd": "which node",
+  "cwd": "/Users/haneul",
+  "out": "/Users/haneul/.nvm/versions/node/v22.23.5/bin/node\r\n"
+ },
+ "use26": {
+  "cmd": "nvm use 26 && node -v && npm -v",
+  "cwd": "/Users/haneul",
+  "out": "Now using node v26.14.0 (npm v11.21.3)\r\nv26.14.0\r\n11.21.3\r\n"
+ },
+ "which26": {
+  "cmd": "which node",
+  "cwd": "/Users/haneul",
+  "out": "/Users/haneul/.nvm/versions/node/v26.14.0/bin/node\r\n"
+ },
+ "newtab0": {
+  "cmd": "node -v",
+  "cwd": "/Users/haneul",
+  "out": "v18.20.8\r\n"
+ },
+ "alias": {
+  "cmd": "nvm alias default 26",
+  "cwd": "/Users/haneul",
+  "out": "\u001b[0;34mdefault\u001b[0m \u001b[0;90m->\u001b[0m \u001b[0;34m26\u001b[0m (\u001b[0;90m->\u001b[0m \u001b[0;34mv26.14.0\u001b[0m)\r\n"
+ },
+ "newtab": {
+  "cmd": "node -v",
+  "cwd": "/Users/haneul",
+  "out": "v26.14.0\r\n"
+ },
+ "current": {
+  "cmd": "nvm current",
+  "cwd": "/Users/haneul",
+  "out": "v26.14.0\r\n"
+ },
+ "nvmrc": {
+  "cmd": "echo 26 > .nvmrc && cat .nvmrc && nvm use",
+  "cwd": "/Users/haneul/npm-practice",
+  "out": "26\r\nFound '/Users/haneul/npm-practice/.nvmrc' with version <26>\r\nNow using node v26.14.0 (npm v11.21.3)\r\n"
+ },
+ "npmv": {
+  "cmd": "node -v && npm -v",
+  "cwd": "/Users/haneul/npm-practice",
+  "out": "v26.14.0\r\n11.21.3\r\n"
+ },
+ "init": {
+  "cmd": "npm init",
+  "cwd": "/Users/haneul/npm-practice",
+  "out": "This utility will walk you through creating a package.json file.\r\nIt only covers the most common items, and tries to guess sensible defaults.\r\n\r\nSee `npm help init` for definitive documentation on these fields and exactly what they do.\r\n\r\nUse `npm install <pkg>` afterwards to install a package and save it as a dependency in the package.json file.\r\n\r\nPress ^C at any time to quit.\r\n\u001b[1G\u001b[0Jpackage name: (npm-practice) \u001b[30G\r\r\n\u001b[1G\u001b[0Jversion: (1.0.0) \u001b[18G\r\r\n\u001b[1G\u001b[0Jdescription: \u001b[14G우리 카페 연습 프로젝트\r\r\n\u001b[1G\u001b[0Jentry point: (index.js) \u001b[25Gmain.js\r\r\n\u001b[1G\u001b[0Jtest command: \u001b[15G\r\r\n\u001b[1G\u001b[0Jgit repository: \u001b[17G\r\r\n\u001b[1G\u001b[0Jkeywords: \u001b[11G\r\r\n\u001b[1G\u001b[0Jauthor: \u001b[9Ghaneul\r\r\n\u001b[1G\u001b[0Jlicense: (ISC) \u001b[16G\r\r\n\u001b[1G\u001b[0Jtype: (commonjs) \u001b[18G\r\r\nAbout to write to /Users/haneul/npm-practice/package.json:\r\n\r\n{\r\n  \"name\": \"npm-practice\",\r\n  \"version\": \"1.0.0\",\r\n  \"description\": \"우리 카페 연습 프로젝트\",\r\n  \"main\": \"main.js\",\r\n  \"scripts\": {\r\n    \"test\": \"echo \\\"Error: no test specified\\\" && exit 1\"\r\n  },\r\n  \"author\": \"haneul\",\r\n  \"license\": \"ISC\",\r\n  \"type\": \"commonjs\"\r\n}\r\n\r\n\r\n\u001b[1G\u001b[0JIs this OK? (yes) \u001b[19G\r\r\n⠙\u001b[1G\u001b[0K"
+ },
+ "cat-pkg0": {
+  "cmd": "cat package.json",
+  "cwd": "/Users/haneul/npm-practice",
+  "out": "{\r\n  \"name\": \"npm-practice\",\r\n  \"version\": \"1.0.0\",\r\n  \"description\": \"우리 카페 연습 프로젝트\",\r\n  \"license\": \"ISC\",\r\n  \"author\": \"haneul\",\r\n  \"type\": \"commonjs\",\r\n  \"main\": \"main.js\",\r\n  \"scripts\": {\r\n    \"test\": \"echo \\\"Error: no test specified\\\" && exit 1\"\r\n  }\r\n}\r\n"
+ },
+ "init-y": {
+  "cmd": "npm init -y",
+  "cwd": "/Users/haneul/quick-init",
+  "out": "Wrote to /Users/haneul/quick-init/package.json:\r\n\r\n{\r\n  \"name\": \"quick-init\",\r\n  \"version\": \"1.0.0\",\r\n  \"description\": \"\",\r\n  \"main\": \"index.js\",\r\n  \"scripts\": {\r\n    \"test\": \"echo \\\"Error: no test specified\\\" && exit 1\"\r\n  },\r\n  \"keywords\": [],\r\n  \"author\": \"\",\r\n  \"license\": \"ISC\",\r\n  \"type\": \"commonjs\"\r\n}\r\n\r\n\r\n⠙\u001b[1G\u001b[0K"
+ },
+ "init-cap": {
+  "cmd": "npm init",
+  "cwd": "/Users/haneul/Cafe-Shop",
+  "out": "This utility will walk you through creating a package.json file.\r\nIt only covers the most common items, and tries to guess sensible defaults.\r\n\r\nSee `npm help init` for definitive documentation on these fields and exactly what they do.\r\n\r\nUse `npm install <pkg>` afterwards to install a package and save it as a dependency in the package.json file.\r\n\r\nPress ^C at any time to quit.\r\n\u001b[1G\u001b[0Jpackage name: (cafe-shop) \u001b[27GCafe Shop\r\r\nSorry, name can only contain URL-friendly characters and name can no longer contain capital letters.\r\n\u001b[1G\u001b[0Jpackage name: (cafe-shop) \u001b[27G\r\n⠙\u001b[1G\u001b[0K\u001b[1mnpm\u001b[22m \u001b[33mwarn\u001b[39m \u001b[94minit\u001b[39m canceled\r\n⠙\u001b[1G\u001b[0K"
+ },
+ "install": {
+  "cmd": "npm install dayjs",
+  "cwd": "/Users/haneul/npm-practice",
+  "out": "⠙\u001b[1G\u001b[0K⠹\u001b[1G\u001b[0K⠸\u001b[1G\u001b[0K\r\nadded 1 package, and audited 2 packages in 482ms\r\n⠸\u001b[1G\u001b[0K\r\nfound \u001b[32m\u001b[1m0\u001b[22m\u001b[39m vulnerabilities\r\n⠼\u001b[1G\u001b[0K"
+ },
+ "ls-after": {
+  "cmd": "ls && ls node_modules",
+  "cwd": "/Users/haneul/npm-practice",
+  "out": "node_modules  package-lock.json  package.json\r\ndayjs\r\n"
+ },
+ "cat-pkg1": {
+  "cmd": "cat package.json",
+  "cwd": "/Users/haneul/npm-practice",
+  "out": "{\r\n  \"name\": \"npm-practice\",\r\n  \"version\": \"1.0.0\",\r\n  \"description\": \"우리 카페 연습 프로젝트\",\r\n  \"license\": \"ISC\",\r\n  \"author\": \"haneul\",\r\n  \"type\": \"commonjs\",\r\n  \"main\": \"main.js\",\r\n  \"scripts\": {\r\n    \"test\": \"echo \\\"Error: no test specified\\\" && exit 1\"\r\n  },\r\n  \"dependencies\": {\r\n    \"dayjs\": \"^1.11.23\"\r\n  }\r\n}\r\n"
+ },
+ "run-main": {
+  "cmd": "node main.js",
+  "cwd": "/Users/haneul/npm-practice",
+  "out": "오늘: 2026-12-07\r\n30일 뒤 2호점 오픈: 2027-01-06\r\n"
+ },
+ "cat-pkg2": {
+  "cmd": "cat package.json",
+  "cwd": "/Users/haneul/npm-practice",
+  "out": "{\r\n  \"name\": \"npm-practice\",\r\n  \"version\": \"1.0.0\",\r\n  \"description\": \"우리 카페 연습 프로젝트\",\r\n  \"license\": \"ISC\",\r\n  \"author\": \"haneul\",\r\n  \"type\": \"commonjs\",\r\n  \"main\": \"main.js\",\r\n  \"scripts\": {\r\n    \"start\": \"node main.js\",\r\n    \"test\": \"echo \\\"Error: no test specified\\\" && exit 1\"\r\n  },\r\n  \"dependencies\": {\r\n    \"dayjs\": \"^1.11.23\"\r\n  }\r\n}\r\n"
+ },
+ "npm-start": {
+  "cmd": "npm start",
+  "cwd": "/Users/haneul/npm-practice",
+  "out": "\r\n> npm-practice@1.0.0 start\r\n> node main.js\r\n\r\n오늘: 2026-12-07\r\n30일 뒤 2호점 오픈: 2027-01-06\r\n⠙\u001b[1G\u001b[0K"
+ },
+ "npm-run-start": {
+  "cmd": "npm run start",
+  "cwd": "/Users/haneul/npm-practice",
+  "out": "\r\n> npm-practice@1.0.0 start\r\n> node main.js\r\n\r\n오늘: 2026-12-07\r\n30일 뒤 2호점 오픈: 2027-01-06\r\n⠙\u001b[1G\u001b[0K"
+ },
+ "npm-run": {
+  "cmd": "npm run",
+  "cwd": "/Users/haneul/npm-practice",
+  "out": "\u001b[0m\u001b[1mLifecycle scripts\u001b[22m\u001b[0m included in \u001b[36mnpm-practice@1.0.0\u001b[39m:\r\n  start\r\n    \u001b[2mnode main.js\u001b[22m\r\n  test\r\n    \u001b[2mecho \"Error: no test specified\" && exit 1\u001b[22m\r\n"
+ },
+ "du": {
+  "cmd": "du -sh node_modules",
+  "cwd": "/Users/haneul/npm-practice",
+  "out": "2.1M\tnode_modules\r\n"
+ },
+ "rm-nm": {
+  "cmd": "rm -rf node_modules && ls",
+  "cwd": "/Users/haneul/npm-practice",
+  "out": "main.js  package-lock.json  package.json\r\n"
+ },
+ "nomod": {
+  "cmd": "node main.js",
+  "cwd": "/Users/haneul/npm-practice",
+  "out": "node:internal/modules/cjs/loader:1607\r\n  throw err;\r\n  ^\r\n\r\nError: Cannot find module 'dayjs'\r\nRequire stack:\r\n- /Users/haneul/npm-practice/main.js\r\n\u001b[90m    at Module._resolveFilename (node:internal/modules/cjs/loader:1603:15)\u001b[39m\r\n\u001b[90m    at wrapResolveFilename (node:internal/modules/cjs/loader:1145:27)\u001b[39m\r\n\u001b[90m    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1169:10)\u001b[39m\r\n\u001b[90m    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1196:12)\u001b[39m\r\n\u001b[90m    at Module._load (node:internal/modules/cjs/loader:1370:5)\u001b[39m\r\n\u001b[90m    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\u001b[39m\r\n\u001b[90m    at Module.require (node:internal/modules/cjs/loader:1713:12)\u001b[39m\r\n\u001b[90m    at require (node:internal/modules/helpers:332:16)\u001b[39m\r\n    at Object.<anonymous> \u001b[90m(/Users/haneul/npm-practice/\u001b[39mmain.js:1:15\u001b[90m)\u001b[39m\r\n\u001b[90m    at Module._compile (node:internal/modules/cjs/loader:1968:14)\u001b[39m {\r\n  code: \u001b[32m'MODULE_NOT_FOUND'\u001b[39m,\r\n  requireStack: [ \u001b[32m'/Users/haneul/npm-practice/main.js'\u001b[39m ]\r\n}\r\n\r\nNode.js v26.14.0\r\n"
+ },
+ "reinstall": {
+  "cmd": "npm install",
+  "cwd": "/Users/haneul/npm-practice",
+  "out": "⠙\u001b[1G\u001b[0K⠹\u001b[1G\u001b[0K\r\nadded 1 package, and audited 2 packages in 411ms\r\n⠸\u001b[1G\u001b[0K\r\nfound \u001b[32m\u001b[1m0\u001b[22m\u001b[39m vulnerabilities\r\n⠸\u001b[1G\u001b[0K"
+ },
+ "start-again": {
+  "cmd": "npm start",
+  "cwd": "/Users/haneul/npm-practice",
+  "out": "\r\n> npm-practice@1.0.0 start\r\n> node main.js\r\n\r\n오늘: 2026-12-07\r\n30일 뒤 2호점 오픈: 2027-01-06\r\n⠙\u001b[1G\u001b[0K"
+ },
+ "nopkg": {
+  "cmd": "npm start",
+  "cwd": "/Users/haneul",
+  "out": "\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m \u001b[94mcode\u001b[39m ENOENT\r\n\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m \u001b[94msyscall\u001b[39m open\r\n\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m \u001b[94mpath\u001b[39m /Users/haneul/package.json\r\n\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m \u001b[94merrno\u001b[39m \u001b[33m-2\u001b[39m\r\n\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m \u001b[94menoent\u001b[39m Could not read package.json: Error: ENOENT: no such file or directory, open '/Users/haneul/package.json'\r\n\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m \u001b[94menoent\u001b[39m This is related to npm not being able to find a file.\r\n\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m \u001b[94menoent\u001b[39m\r\n\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m A complete log of this run can be found in: /Users/haneul/.npm/_logs/2026-12-08T00_16_30_873Z-debug-0.log\r\n"
+ },
+ "nodev": {
+  "cmd": "npm run dev",
+  "cwd": "/Users/haneul/npm-practice",
+  "out": "\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m Missing script: \"dev\"\r\n\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m\r\n\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m To see a list of scripts, run:\r\n\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m   npm run\r\n\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m A complete log of this run can be found in: /Users/haneul/.npm/_logs/2026-12-08T00_16_31_501Z-debug-0.log\r\n"
+ },
+ "typo": {
+  "cmd": "npm install dayjss",
+  "cwd": "/Users/haneul/npm-practice",
+  "out": "⠙\u001b[1G\u001b[0K⠹\u001b[1G\u001b[0K\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m \u001b[94mcode\u001b[39m E404\r\n⠹\u001b[1G\u001b[0K\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m \u001b[94m404\u001b[39m Not Found - GET https://registry.npmjs.org/dayjss - Not found\r\n⠹\u001b[1G\u001b[0K\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m \u001b[94m404\u001b[39m\r\n⠹\u001b[1G\u001b[0K\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m \u001b[94m404\u001b[39m  The requested resource 'dayjss@*' could not be found or you do not have permission to access it.\r\n⠹\u001b[1G\u001b[0K\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m \u001b[94m404\u001b[39m\r\n⠹\u001b[1G\u001b[0K\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m \u001b[94m404\u001b[39m Note that you can also install from a\r\n⠹\u001b[1G\u001b[0K\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m \u001b[94m404\u001b[39m tarball, folder, http url, or git url.\r\n⠹\u001b[1G\u001b[0K\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m A complete log of this run can be found in: /Users/haneul/.npm/_logs/2026-12-08T00_16_32_119Z-debug-0.log\r\n⠹\u001b[1G\u001b[0K"
+ },
+ "friend-ls": {
+  "cmd": "ls -a",
+  "cwd": "/Users/haneul/friend-cafe",
+  "out": ".  ..  .gitignore  .nvmrc  main.js  package-lock.json  package.json\r\n"
+ },
+ "friend-use": {
+  "cmd": "nvm use",
+  "cwd": "/Users/haneul/friend-cafe",
+  "out": "Found '/Users/haneul/friend-cafe/.nvmrc' with version <26>\r\nNow using node v26.14.0 (npm v11.21.3)\r\n"
+ },
+ "friend-install": {
+  "cmd": "npm install",
+  "cwd": "/Users/haneul/friend-cafe",
+  "out": "⠙\u001b[1G\u001b[0K⠹\u001b[1G\u001b[0K\r\nadded 1 package, and audited 2 packages in 374ms\r\n⠹\u001b[1G\u001b[0K\r\nfound \u001b[32m\u001b[1m0\u001b[22m\u001b[39m vulnerabilities\r\n⠹\u001b[1G\u001b[0K"
+ },
+ "friend-start": {
+  "cmd": "npm start",
+  "cwd": "/Users/haneul/friend-cafe",
+  "out": "\r\n> friend-cafe@1.0.0 start\r\n> node main.js\r\n\r\n오늘: 2026-12-07\r\n30일 뒤 2호점 오픈: 2027-01-06\r\n⠙\u001b[1G\u001b[0K"
+ },
+ "vite26": {
+  "cmd": "npm create vite@latest my-cafe -- --template react-ts",
+  "cwd": "/Users/haneul/vite-test",
+  "out": "⠙\u001b[1G\u001b[0K\r\n> npx\r\n> 'create-vite' my-cafe --template react-ts\r\n\r\n⠙\u001b[1G\u001b[0K\r\n\u001b[36mcreate-vite v9.4.0\u001b[39m\r\n\r\n\r\nTo create in one go, run: create-vite <DIRECTORY> --no-interactive --template <TEMPLATE>\r\n\r\n\u001b[?25l\u001b[90m│\u001b[39m\r\n\u001b[36m◆\u001b[39m  Which linter to use?\r\n\u001b[36m│\u001b[39m  \u001b[32m●\u001b[39m Oxlint\r\n\u001b[36m│\u001b[39m  \u001b[2m○\u001b[22m \u001b[2mESLint\u001b[22m\r\n\u001b[36m│\u001b[39m  \u001b[2m↑/↓\u001b[22m to navigate • \u001b[2mEnter:\u001b[22m confirm\r\n\u001b[36m└\u001b[39m\r\n"
+ }
+}

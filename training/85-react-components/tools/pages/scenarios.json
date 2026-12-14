@@ -1,0 +1,142 @@
+{
+ "base84": [
+  "App.tsx"
+ ],
+ "add": [
+  "App.tsx"
+ ],
+ "miss": [
+  "App.tsx"
+ ],
+ "under": [
+  "App.tsx"
+ ],
+ "inline": [
+  "App.tsx"
+ ],
+ "inline_old": [
+  "App.tsx"
+ ],
+ "file": [
+  "App.tsx",
+  "components/OrderButton.tsx"
+ ],
+ "split": [
+  "App.tsx",
+  "components/Footer.tsx",
+  "components/Header.tsx",
+  "components/MenuList.tsx",
+  "components/OrderButton.tsx"
+ ],
+ "named": [
+  "App.tsx",
+  "components/Footer.tsx",
+  "components/Header.tsx",
+  "components/MenuList.tsx",
+  "components/OrderButton.tsx"
+ ],
+ "over": [
+  "App.tsx",
+  "components/Address.tsx",
+  "components/AmericanoCard.tsx",
+  "components/ButtonText.tsx",
+  "components/Footer.tsx",
+  "components/Header.tsx",
+  "components/Hours.tsx",
+  "components/LatteCard.tsx",
+  "components/MenuList.tsx",
+  "components/MochaCard.tsx",
+  "components/OrderButton.tsx",
+  "components/Phone.tsx",
+  "components/Title.tsx"
+ ],
+ "e_lower": [
+  "App.tsx",
+  "components/Footer.tsx",
+  "components/Header.tsx",
+  "components/MenuList.tsx",
+  "components/OrderButton.tsx"
+ ],
+ "e_noexport": [
+  "App.tsx",
+  "components/Footer.tsx",
+  "components/Header.tsx",
+  "components/MenuList.tsx",
+  "components/OrderButton.tsx"
+ ],
+ "e_named": [
+  "App.tsx",
+  "components/Footer.tsx",
+  "components/Header.tsx",
+  "components/MenuList.tsx",
+  "components/OrderButton.tsx"
+ ],
+ "e_named2": [
+  "App.tsx",
+  "components/Footer.tsx",
+  "components/Header.tsx",
+  "components/MenuList.tsx",
+  "components/OrderButton.tsx"
+ ],
+ "e_path": [
+  "App.tsx",
+  "components/Footer.tsx",
+  "components/Header.tsx",
+  "components/MenuList.tsx",
+  "components/OrderButton.tsx"
+ ],
+ "e_path2": [
+  "App.tsx",
+  "components/Footer.tsx",
+  "components/Header.tsx",
+  "components/MenuList.tsx",
+  "components/OrderButton.tsx"
+ ],
+ "e_roots": [
+  "App.tsx",
+  "components/Footer.tsx",
+  "components/Header.tsx",
+  "components/MenuList.tsx",
+  "components/OrderButton.tsx"
+ ],
+ "e_noreturn": [
+  "App.tsx",
+  "components/Footer.tsx",
+  "components/Header.tsx",
+  "components/MenuList.tsx",
+  "components/OrderButton.tsx"
+ ],
+ "e_roots_fix": [
+  "App.tsx",
+  "components/Footer.tsx",
+  "components/Header.tsx",
+  "components/MenuList.tsx",
+  "components/OrderButton.tsx"
+ ],
+ "x_banner": [
+  "App.tsx",
+  "components/Footer.tsx",
+  "components/Header.tsx",
+  "components/MenuList.tsx",
+  "components/OrderButton.tsx",
+  "components/TodayBanner.tsx"
+ ],
+ "x_dessert": [
+  "App.tsx",
+  "components/DessertList.tsx",
+  "components/Footer.tsx",
+  "components/Header.tsx",
+  "components/MenuList.tsx",
+  "components/OrderButton.tsx",
+  "components/TodayBanner.tsx"
+ ],
+ "x_restyle": [
+  "App.tsx",
+  "components/DessertList.tsx",
+  "components/Footer.tsx",
+  "components/Header.tsx",
+  "components/MenuList.tsx",
+  "components/OrderButton.tsx",
+  "components/TodayBanner.tsx"
+ ]
+}

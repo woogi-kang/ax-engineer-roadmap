@@ -1,0 +1,202 @@
+{
+ "base92": {
+  "files": [
+   "App.tsx",
+   "components/Footer.tsx",
+   "components/Header.tsx",
+   "components/MenuCard.tsx",
+   "components/MenuList.tsx",
+   "data/menu.ts"
+  ],
+  "shots": {
+   "base92_ok": {},
+   "base92_slow": {
+    "delay": 3000,
+    "early": true
+   },
+   "base92_down": {
+    "server": "off"
+   }
+  }
+ },
+ "lo": {
+  "files": [
+   "App.tsx",
+   "components/Footer.tsx",
+   "components/Header.tsx",
+   "components/MenuCard.tsx",
+   "components/MenuList.tsx",
+   "data/menu.ts"
+  ],
+  "shots": {
+   "lo_slow": {
+    "delay": 3000,
+    "early": true
+   },
+   "lo_down": {
+    "server": "off"
+   },
+   "lo_ok": {}
+  }
+ },
+ "full": {
+  "files": [
+   "App.tsx",
+   "components/Footer.tsx",
+   "components/Header.tsx",
+   "components/MenuCard.tsx",
+   "components/MenuList.tsx",
+   "data/menu.ts"
+  ],
+  "shots": {
+   "full_ok": {},
+   "full_slow": {
+    "delay": 3000,
+    "early": true
+   },
+   "full_down": {
+    "server": "off"
+   }
+  }
+ },
+ "retry": {
+  "files": [
+   "App.tsx",
+   "components/Footer.tsx",
+   "components/Header.tsx",
+   "components/MenuCard.tsx",
+   "components/MenuList.tsx",
+   "data/menu.ts"
+  ],
+  "shots": {
+   "retry_down": {
+    "server": "off"
+   },
+   "retry_ok": {
+    "server": "off",
+    "steps": [
+     [
+      "server",
+      "on"
+     ],
+     [
+      "button:text-is('다시 시도')",
+      0
+     ]
+    ]
+   },
+   "retry_again": {
+    "server": "off",
+    "steps": [
+     [
+      "button:text-is('다시 시도')",
+      0
+     ]
+    ]
+   }
+  }
+ },
+ "e_outside": {
+  "files": [
+   "App.tsx",
+   "components/Footer.tsx",
+   "components/Header.tsx",
+   "components/MenuCard.tsx",
+   "components/MenuList.tsx",
+   "data/menu.ts"
+  ],
+  "shots": {
+   "eo_down": {
+    "server": "off"
+   },
+   "eo_slow": {
+    "delay": 3000,
+    "early": true
+   },
+   "eo_end": {
+    "delay": 3000,
+    "early": true,
+    "wait": 3600
+   }
+  }
+ },
+ "e_asyncfx": {
+  "files": [
+   "App.tsx",
+   "components/Footer.tsx",
+   "components/Header.tsx",
+   "components/MenuCard.tsx",
+   "components/MenuList.tsx",
+   "data/menu.ts"
+  ],
+  "shots": {
+   "ea": {}
+  }
+ },
+ "e_404": {
+  "files": [
+   "App.tsx",
+   "components/Footer.tsx",
+   "components/Header.tsx",
+   "components/MenuCard.tsx",
+   "components/MenuList.tsx",
+   "data/menu.ts"
+  ],
+  "shots": {
+   "e404": {}
+  }
+ },
+ "e_nook": {
+  "files": [
+   "App.tsx",
+   "components/Footer.tsx",
+   "components/Header.tsx",
+   "components/MenuCard.tsx",
+   "components/MenuList.tsx",
+   "data/menu.ts"
+  ],
+  "shots": {
+   "nook": {}
+  }
+ },
+ "e_swallow": {
+  "files": [
+   "App.tsx",
+   "components/Footer.tsx",
+   "components/Header.tsx",
+   "components/MenuCard.tsx",
+   "components/MenuList.tsx",
+   "data/menu.ts"
+  ],
+  "shots": {
+   "sw_down": {
+    "server": "off"
+   }
+  }
+ },
+ "e_noreset": {
+  "files": [
+   "App.tsx",
+   "components/Footer.tsx",
+   "components/Header.tsx",
+   "components/MenuCard.tsx",
+   "components/MenuList.tsx",
+   "data/menu.ts"
+  ],
+  "shots": {
+   "nr": {
+    "server": "off",
+    "steps": [
+     [
+      "server",
+      "on"
+     ],
+     [
+      "button:text-is('다시 시도')",
+      0
+     ]
+    ]
+   }
+  }
+ }
+}

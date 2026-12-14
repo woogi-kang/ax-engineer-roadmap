@@ -1,0 +1,26 @@
+<section id="ob3b" data-transition="magic" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#087EA4">4. 수업에서 막혔던 곳</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:52px;font-weight:700;line-height:1.2;color:#1D2330">try를 await 둘레로 옮기면, 오류가 구간 안에서 터져요</h2>
+<p id="ob-l-try" style="position:absolute;left:96px;top:290px;width:260px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;font-weight:700;color:#2459C9">try (함수 안)</p>
+<p id="ob-l-wait" style="position:absolute;left:96px;top:430px;width:260px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;font-weight:700;color:#B26A00">loadMenus 안</p>
+<p id="ob-l-con" style="position:absolute;left:96px;top:576px;width:260px;font-family:'Noto Sans KR', Arial, sans-serif;font-size:26px;font-weight:700;color:#A33131">오류가 간 곳</p>
+<p id="ob-l-load" style="position:absolute;left:96px;top:722px;width:260px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;font-weight:700;color:#5A3BB8">loading</p>
+<svg id="ob-axis" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none"><g fill="none" stroke="#6A7180" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M360,840 L1810,840"/><path d="M1796,847 L1810,840 L1796,833"/></g></svg>
+<p id="ob-axl" style="position:absolute;left:1740px;top:854px;font-size:24px;color:#6A7180">시간 →</p>
+<div id="ob-net" style="position:absolute;left:370px;top:234px;width:1240px;height:258px;box-sizing:border-box;border:4px dashed #2459C9;border-radius:16px;background:rgba(36,89,201,0.07)"></div>
+<p style="position:absolute;left:384px;top:240px;font-size:22px;font-weight:700;color:#2459C9;white-space:nowrap">catch가 받아 주는 구간: 서버가 답할 때까지</p>
+<div id="ob-try" style="position:absolute;left:380px;top:280px;width:1220px;height:54px;border-radius:12px;background:#2459C9"></div>
+<p style="position:absolute;left:380px;top:280px;width:1060px;height:54px;font-size:24px;font-weight:700;line-height:54px;text-align:center;white-space:nowrap;color:#FFFFFF">try { await fetch … }</p>
+<div id="ob-wait" style="position:absolute;left:400px;top:420px;width:1080px;height:54px;border-radius:12px;background:#F3E2BF"></div>
+<p style="position:absolute;left:400px;top:420px;width:1080px;height:54px;font-size:24px;font-weight:700;line-height:54px;text-align:center;white-space:nowrap;color:#B26A00">await fetch: 서버를 기다려요 …</p>
+<p id="ob-x" style="position:absolute;left:1447px;top:414px;width:66px;height:66px;border-radius:50%;background:#A33131;color:#FFFFFF;font-size:38px;font-weight:900;line-height:66px;text-align:center">✕</p>
+<div id="ob-lt" style="position:absolute;left:380px;top:712px;width:1220px;height:54px;border-radius:12px;background:#B26A00"></div>
+<p style="position:absolute;left:380px;top:712px;width:1220px;height:54px;font-size:24px;font-weight:700;line-height:54px;text-align:center;white-space:nowrap;color:#FFFFFF">true: 기다리는 동안 '불러오는 중이에요…'</p>
+<div id="ob-lf" style="position:absolute;left:1600px;top:712px;width:200px;height:54px;border-radius:12px;background:#9AA1AE"></div>
+<p style="position:absolute;left:1600px;top:712px;width:200px;height:54px;font-size:24px;font-weight:700;line-height:54px;text-align:center;white-space:nowrap;color:#FFFFFF">false</p>
+<svg data-build-in="fade order 1" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none"><g fill="none" stroke="#1F8A4C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M1480,484 L1480,560"/><path d="M1473,546 L1480,560 L1487,546"/></g></svg>
+<p id="ob-con" data-build-in="rise order 1" style="position:absolute;left:960px;top:566px;width:840px;height:54px;box-sizing:border-box;border-radius:12px;background:#E6F4EC;border:2px solid #B5DEC5;font-size:24px;font-weight:700;line-height:50px;text-align:center;color:#1F8A4C;white-space:nowrap">catch가 받아요: setError("메뉴를 불러오지 못했어요")</p>
+<p data-build-in="rise order 2" style="position:absolute;left:1450px;top:780px;width:300px;text-align:center;font-size:24px;font-weight:700;color:#5A3BB8">finally가 여기서 꺼요</p>
+<p data-build-in="fade order 3" style="position:absolute;left:96px;top:937px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:32px;font-weight:700;line-height:1.45;color:#1D2330">바뀐 것은 try의 자리 하나예요. 이제 오류도 loading도 제때 처리돼요</p>
+<aside>같은 시간표에서 try의 자리만 바꿨어요. try와 catch를 loadMenus 함수 안, await fetch 둘레로 옮긴 모양이에요. await가 있는 줄에서 함수가 멈춰 서버를 기다리는 동안 try도 계속 열려 있어요. 그래서 파란 점선 상자가 서버가 답할 때까지 늘어나요. 502가 와서 throw가 실행되는 순간이 상자 안이라서 catch가 받아요. catch는 setError로 안내 글을 담아요. finally도 그다음에 실행되니까 loading은 기다리는 내내 true였다가 답이 온 뒤에 꺼져요. 바뀐 것은 try의 자리 하나예요.</aside>
+</section>

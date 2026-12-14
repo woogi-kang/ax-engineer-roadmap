@@ -1,0 +1,3768 @@
+{
+ "prettier": "3.8.1",
+ "node": "v22.23.5",
+ "vite": "8.4.1",
+ "react": "19.3.1",
+ "typescript": "Version 7.0.2",
+ "tailwind": "4.3.5",
+ "states": {
+  "base84": {
+   "files": {
+    "App.tsx": "function App() {\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">아메리카노</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">4500원</p>\n      </div>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">라떼</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">5000원</p>\n      </div>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">모카</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">5500원</p>\n      </div>\n    </main>\n  );\n}\n\nexport default App;\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "console": [
+    {
+     "type": "debug",
+     "text": "[vite] connecting..."
+    },
+    {
+     "type": "info",
+     "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+    },
+    {
+     "type": "debug",
+     "text": "[vite] connected."
+    }
+   ],
+   "dom": {
+    "h1": [
+     {
+      "tag": "h1",
+      "text": "우리 카페 메뉴",
+      "rect": [
+       40,
+       40,
+       480,
+       40
+      ]
+     }
+    ],
+    "header": [],
+    "section": [],
+    "card": [
+     {
+      "tag": "div",
+      "text": "아메리카노4500원",
+      "rect": [
+       88,
+       104,
+       384,
+       118
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "라떼5000원",
+      "rect": [
+       88,
+       246,
+       384,
+       118
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "모카5500원",
+      "rect": [
+       88,
+       388,
+       384,
+       118
+      ]
+     }
+    ],
+    "button": [],
+    "footer": [],
+    "p": [
+     {
+      "tag": "p",
+      "text": "4500원",
+      "rect": [
+       113,
+       169,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5000원",
+      "rect": [
+       113,
+       311,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5500원",
+      "rect": [
+       113,
+       453,
+       334,
+       28
+      ]
+     }
+    ],
+    "h2": [
+     {
+      "tag": "h2",
+      "text": "아메리카노",
+      "rect": [
+       113,
+       129,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "라떼",
+      "rect": [
+       113,
+       271,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "모카",
+      "rect": [
+       113,
+       413,
+       334,
+       32
+      ]
+     }
+    ],
+    "main": [
+     {
+      "tag": "main",
+      "text": "우리 카페 메뉴아메리카노4500원라떼5000원모카5500원",
+      "rect": [
+       0,
+       0,
+       560,
+       900
+      ]
+     }
+    ],
+    "body": 900,
+    "unknown": []
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m2888\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+  },
+  "add": {
+   "files": {
+    "App.tsx": "function App() {\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">아메리카노</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">4500원</p>\n        <button className=\"mt-4 rounded-lg bg-amber-700 px-4 py-2 font-bold text-white\">\n          담기\n        </button>\n      </div>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">라떼</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">5000원</p>\n        <button className=\"mt-4 rounded-lg bg-amber-700 px-4 py-2 font-bold text-white\">\n          담기\n        </button>\n      </div>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">모카</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">5500원</p>\n        <button className=\"mt-4 rounded-lg bg-amber-700 px-4 py-2 font-bold text-white\">\n          담기\n        </button>\n      </div>\n    </main>\n  );\n}\n\nexport default App;\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "console": [
+    {
+     "type": "debug",
+     "text": "[vite] connecting..."
+    },
+    {
+     "type": "debug",
+     "text": "[vite] connected."
+    },
+    {
+     "type": "info",
+     "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+    }
+   ],
+   "dom": {
+    "h1": [
+     {
+      "tag": "h1",
+      "text": "우리 카페 메뉴",
+      "rect": [
+       40,
+       40,
+       480,
+       40
+      ]
+     }
+    ],
+    "header": [],
+    "section": [],
+    "card": [
+     {
+      "tag": "div",
+      "text": "아메리카노4500원담기",
+      "rect": [
+       88,
+       104,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "라떼5000원담기",
+      "rect": [
+       88,
+       302,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "모카5500원담기",
+      "rect": [
+       88,
+       500,
+       384,
+       174
+      ]
+     }
+    ],
+    "button": [
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       213,
+       64,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       411,
+       64,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       609,
+       64,
+       40
+      ]
+     }
+    ],
+    "footer": [],
+    "p": [
+     {
+      "tag": "p",
+      "text": "4500원",
+      "rect": [
+       113,
+       169,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5000원",
+      "rect": [
+       113,
+       367,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5500원",
+      "rect": [
+       113,
+       565,
+       334,
+       28
+      ]
+     }
+    ],
+    "h2": [
+     {
+      "tag": "h2",
+      "text": "아메리카노",
+      "rect": [
+       113,
+       129,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "라떼",
+      "rect": [
+       113,
+       327,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "모카",
+      "rect": [
+       113,
+       525,
+       334,
+       32
+      ]
+     }
+    ],
+    "main": [
+     {
+      "tag": "main",
+      "text": "우리 카페 메뉴아메리카노4500원담기라떼5000원담기모카5500원담기",
+      "rect": [
+       0,
+       0,
+       560,
+       900
+      ]
+     }
+    ],
+    "body": 900,
+    "unknown": []
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m226\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+  },
+  "miss": {
+   "files": {
+    "App.tsx": "function App() {\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">아메리카노</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">4500원</p>\n        <button className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\">\n          담기\n        </button>\n      </div>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">라떼</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">5000원</p>\n        <button className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\">\n          담기\n        </button>\n      </div>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">모카</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">5500원</p>\n        <button className=\"mt-4 rounded-lg bg-amber-700 px-4 py-2 font-bold text-white\">\n          담기\n        </button>\n      </div>\n    </main>\n  );\n}\n\nexport default App;\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "console": [
+    {
+     "type": "debug",
+     "text": "[vite] connecting..."
+    },
+    {
+     "type": "info",
+     "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+    },
+    {
+     "type": "debug",
+     "text": "[vite] connected."
+    }
+   ],
+   "dom": {
+    "h1": [
+     {
+      "tag": "h1",
+      "text": "우리 카페 메뉴",
+      "rect": [
+       40,
+       40,
+       480,
+       40
+      ]
+     }
+    ],
+    "header": [],
+    "section": [],
+    "card": [
+     {
+      "tag": "div",
+      "text": "아메리카노4500원담기",
+      "rect": [
+       88,
+       104,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "라떼5000원담기",
+      "rect": [
+       88,
+       302,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "모카5500원담기",
+      "rect": [
+       88,
+       500,
+       384,
+       174
+      ]
+     }
+    ],
+    "button": [
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       213,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       411,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       609,
+       64,
+       40
+      ]
+     }
+    ],
+    "footer": [],
+    "p": [
+     {
+      "tag": "p",
+      "text": "4500원",
+      "rect": [
+       113,
+       169,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5000원",
+      "rect": [
+       113,
+       367,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5500원",
+      "rect": [
+       113,
+       565,
+       334,
+       28
+      ]
+     }
+    ],
+    "h2": [
+     {
+      "tag": "h2",
+      "text": "아메리카노",
+      "rect": [
+       113,
+       129,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "라떼",
+      "rect": [
+       113,
+       327,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "모카",
+      "rect": [
+       113,
+       525,
+       334,
+       32
+      ]
+     }
+    ],
+    "main": [
+     {
+      "tag": "main",
+      "text": "우리 카페 메뉴아메리카노4500원담기라떼5000원담기모카5500원담기",
+      "rect": [
+       0,
+       0,
+       560,
+       900
+      ]
+     }
+    ],
+    "body": 900,
+    "unknown": []
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m249\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+  },
+  "under": {
+   "files": {
+    "App.tsx": "function App() {\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <p className=\"mt-2 text-center text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">아메리카노</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">4500원</p>\n        <button className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\">\n          담기\n        </button>\n      </div>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">라떼</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">5000원</p>\n        <button className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\">\n          담기\n        </button>\n      </div>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">모카</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">5500원</p>\n        <button className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\">\n          담기\n        </button>\n      </div>\n      <footer className=\"mt-10 text-center text-sm text-amber-700\">\n        우리구 커피로 1 · 전화 02-123-4567\n      </footer>\n    </main>\n  );\n}\n\nexport default App;\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "console": [
+    {
+     "type": "debug",
+     "text": "[vite] connecting..."
+    },
+    {
+     "type": "debug",
+     "text": "[vite] connected."
+    },
+    {
+     "type": "info",
+     "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+    }
+   ],
+   "dom": {
+    "h1": [
+     {
+      "tag": "h1",
+      "text": "우리 카페 메뉴",
+      "rect": [
+       40,
+       40,
+       480,
+       40
+      ]
+     }
+    ],
+    "header": [],
+    "section": [],
+    "card": [
+     {
+      "tag": "div",
+      "text": "아메리카노4500원담기",
+      "rect": [
+       88,
+       136,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "라떼5000원담기",
+      "rect": [
+       88,
+       334,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "모카5500원담기",
+      "rect": [
+       88,
+       532,
+       384,
+       174
+      ]
+     }
+    ],
+    "button": [
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       245,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       443,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       641,
+       72,
+       40
+      ]
+     }
+    ],
+    "footer": [
+     {
+      "tag": "footer",
+      "text": "우리구 커피로 1 · 전화 02-123-4567",
+      "rect": [
+       40,
+       746,
+       480,
+       20
+      ]
+     }
+    ],
+    "p": [
+     {
+      "tag": "p",
+      "text": "매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       88,
+       480,
+       24
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "4500원",
+      "rect": [
+       113,
+       201,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5000원",
+      "rect": [
+       113,
+       399,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5500원",
+      "rect": [
+       113,
+       597,
+       334,
+       28
+      ]
+     }
+    ],
+    "h2": [
+     {
+      "tag": "h2",
+      "text": "아메리카노",
+      "rect": [
+       113,
+       161,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "라떼",
+      "rect": [
+       113,
+       359,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "모카",
+      "rect": [
+       113,
+       557,
+       334,
+       32
+      ]
+     }
+    ],
+    "main": [
+     {
+      "tag": "main",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요아메리카노4500원담기라떼5",
+      "rect": [
+       0,
+       0,
+       560,
+       900
+      ]
+     }
+    ],
+    "body": 900,
+    "unknown": []
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m205\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+  },
+  "inline": {
+   "files": {
+    "App.tsx": "function OrderButton() {\n  return (\n    <button className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\">\n      담기\n    </button>\n  );\n}\n\nfunction App() {\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">아메리카노</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">4500원</p>\n        <OrderButton />\n      </div>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">라떼</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">5000원</p>\n        <OrderButton />\n      </div>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">모카</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">5500원</p>\n        <OrderButton />\n      </div>\n    </main>\n  );\n}\n\nexport default App;\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "console": [
+    {
+     "type": "debug",
+     "text": "[vite] connecting..."
+    },
+    {
+     "type": "debug",
+     "text": "[vite] connected."
+    },
+    {
+     "type": "info",
+     "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+    }
+   ],
+   "dom": {
+    "h1": [
+     {
+      "tag": "h1",
+      "text": "우리 카페 메뉴",
+      "rect": [
+       40,
+       40,
+       480,
+       40
+      ]
+     }
+    ],
+    "header": [],
+    "section": [],
+    "card": [
+     {
+      "tag": "div",
+      "text": "아메리카노4500원담기",
+      "rect": [
+       88,
+       104,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "라떼5000원담기",
+      "rect": [
+       88,
+       302,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "모카5500원담기",
+      "rect": [
+       88,
+       500,
+       384,
+       174
+      ]
+     }
+    ],
+    "button": [
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       213,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       411,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       609,
+       72,
+       40
+      ]
+     }
+    ],
+    "footer": [],
+    "p": [
+     {
+      "tag": "p",
+      "text": "4500원",
+      "rect": [
+       113,
+       169,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5000원",
+      "rect": [
+       113,
+       367,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5500원",
+      "rect": [
+       113,
+       565,
+       334,
+       28
+      ]
+     }
+    ],
+    "h2": [
+     {
+      "tag": "h2",
+      "text": "아메리카노",
+      "rect": [
+       113,
+       129,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "라떼",
+      "rect": [
+       113,
+       327,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "모카",
+      "rect": [
+       113,
+       525,
+       334,
+       32
+      ]
+     }
+    ],
+    "main": [
+     {
+      "tag": "main",
+      "text": "우리 카페 메뉴아메리카노4500원담기라떼5000원담기모카5500원담기",
+      "rect": [
+       0,
+       0,
+       560,
+       900
+      ]
+     }
+    ],
+    "body": 900,
+    "unknown": []
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m229\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+  },
+  "inline_old": {
+   "files": {
+    "App.tsx": "function OrderButton() {\n  return (\n    <button className=\"mt-4 rounded-lg bg-amber-700 px-4 py-2 font-bold text-white\">\n      담기\n    </button>\n  );\n}\n\nfunction App() {\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">아메리카노</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">4500원</p>\n        <OrderButton />\n      </div>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">라떼</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">5000원</p>\n        <OrderButton />\n      </div>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">모카</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">5500원</p>\n        <OrderButton />\n      </div>\n    </main>\n  );\n}\n\nexport default App;\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "console": [
+    {
+     "type": "debug",
+     "text": "[vite] connecting..."
+    },
+    {
+     "type": "debug",
+     "text": "[vite] connected."
+    },
+    {
+     "type": "info",
+     "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+    }
+   ],
+   "dom": {
+    "h1": [
+     {
+      "tag": "h1",
+      "text": "우리 카페 메뉴",
+      "rect": [
+       40,
+       40,
+       480,
+       40
+      ]
+     }
+    ],
+    "header": [],
+    "section": [],
+    "card": [
+     {
+      "tag": "div",
+      "text": "아메리카노4500원담기",
+      "rect": [
+       88,
+       104,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "라떼5000원담기",
+      "rect": [
+       88,
+       302,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "모카5500원담기",
+      "rect": [
+       88,
+       500,
+       384,
+       174
+      ]
+     }
+    ],
+    "button": [
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       213,
+       64,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       411,
+       64,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       609,
+       64,
+       40
+      ]
+     }
+    ],
+    "footer": [],
+    "p": [
+     {
+      "tag": "p",
+      "text": "4500원",
+      "rect": [
+       113,
+       169,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5000원",
+      "rect": [
+       113,
+       367,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5500원",
+      "rect": [
+       113,
+       565,
+       334,
+       28
+      ]
+     }
+    ],
+    "h2": [
+     {
+      "tag": "h2",
+      "text": "아메리카노",
+      "rect": [
+       113,
+       129,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "라떼",
+      "rect": [
+       113,
+       327,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "모카",
+      "rect": [
+       113,
+       525,
+       334,
+       32
+      ]
+     }
+    ],
+    "main": [
+     {
+      "tag": "main",
+      "text": "우리 카페 메뉴아메리카노4500원담기라떼5000원담기모카5500원담기",
+      "rect": [
+       0,
+       0,
+       560,
+       900
+      ]
+     }
+    ],
+    "body": 900,
+    "unknown": []
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m233\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+  },
+  "file": {
+   "files": {
+    "App.tsx": "import OrderButton from \"./components/OrderButton\";\n\nfunction App() {\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">아메리카노</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">4500원</p>\n        <OrderButton />\n      </div>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">라떼</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">5000원</p>\n        <OrderButton />\n      </div>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">모카</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">5500원</p>\n        <OrderButton />\n      </div>\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/OrderButton.tsx": "function OrderButton() {\n  return (\n    <button className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\">\n      담기\n    </button>\n  );\n}\n\nexport default OrderButton;\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "console": [
+    {
+     "type": "debug",
+     "text": "[vite] connecting..."
+    },
+    {
+     "type": "debug",
+     "text": "[vite] connected."
+    },
+    {
+     "type": "info",
+     "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+    }
+   ],
+   "dom": {
+    "h1": [
+     {
+      "tag": "h1",
+      "text": "우리 카페 메뉴",
+      "rect": [
+       40,
+       40,
+       480,
+       40
+      ]
+     }
+    ],
+    "header": [],
+    "section": [],
+    "card": [
+     {
+      "tag": "div",
+      "text": "아메리카노4500원담기",
+      "rect": [
+       88,
+       104,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "라떼5000원담기",
+      "rect": [
+       88,
+       302,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "모카5500원담기",
+      "rect": [
+       88,
+       500,
+       384,
+       174
+      ]
+     }
+    ],
+    "button": [
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       213,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       411,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       609,
+       72,
+       40
+      ]
+     }
+    ],
+    "footer": [],
+    "p": [
+     {
+      "tag": "p",
+      "text": "4500원",
+      "rect": [
+       113,
+       169,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5000원",
+      "rect": [
+       113,
+       367,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5500원",
+      "rect": [
+       113,
+       565,
+       334,
+       28
+      ]
+     }
+    ],
+    "h2": [
+     {
+      "tag": "h2",
+      "text": "아메리카노",
+      "rect": [
+       113,
+       129,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "라떼",
+      "rect": [
+       113,
+       327,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "모카",
+      "rect": [
+       113,
+       525,
+       334,
+       32
+      ]
+     }
+    ],
+    "main": [
+     {
+      "tag": "main",
+      "text": "우리 카페 메뉴아메리카노4500원담기라떼5000원담기모카5500원담기",
+      "rect": [
+       0,
+       0,
+       560,
+       900
+      ]
+     }
+    ],
+    "body": 900,
+    "unknown": []
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m210\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+  },
+  "split": {
+   "files": {
+    "App.tsx": "import Header from \"./components/Header\";\nimport MenuList from \"./components/MenuList\";\nimport Footer from \"./components/Footer\";\n\nfunction App() {\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <Header />\n      <MenuList />\n      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/Footer.tsx": "function Footer() {\n  return (\n    <footer className=\"mt-10 text-center text-sm text-amber-700\">\n      우리구 커피로 1 · 전화 02-123-4567\n    </footer>\n  );\n}\n\nexport default Footer;\n",
+    "components/Header.tsx": "export default function Header() {\n  return (\n    <header>\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <p className=\"mt-2 text-center text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n    </header>\n  );\n}\n",
+    "components/MenuList.tsx": "import OrderButton from \"./OrderButton\";\n\nfunction MenuList() {\n  return (\n    <section>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">아메리카노</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">4500원</p>\n        <OrderButton />\n      </div>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">라떼</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">5000원</p>\n        <OrderButton />\n      </div>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">모카</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">5500원</p>\n        <OrderButton />\n      </div>\n    </section>\n  );\n}\n\nexport default MenuList;\n",
+    "components/OrderButton.tsx": "function OrderButton() {\n  return (\n    <button className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\">\n      담기\n    </button>\n  );\n}\n\nexport default OrderButton;\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "console": [
+    {
+     "type": "debug",
+     "text": "[vite] connecting..."
+    },
+    {
+     "type": "debug",
+     "text": "[vite] connected."
+    },
+    {
+     "type": "info",
+     "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+    }
+   ],
+   "dom": {
+    "h1": [
+     {
+      "tag": "h1",
+      "text": "우리 카페 메뉴",
+      "rect": [
+       40,
+       40,
+       480,
+       40
+      ]
+     }
+    ],
+    "header": [
+     {
+      "tag": "header",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       40,
+       480,
+       72
+      ]
+     }
+    ],
+    "section": [
+     {
+      "tag": "section",
+      "text": "아메리카노4500원담기라떼5000원담기모카5500원담기",
+      "rect": [
+       40,
+       136,
+       480,
+       570
+      ]
+     }
+    ],
+    "card": [
+     {
+      "tag": "div",
+      "text": "아메리카노4500원담기",
+      "rect": [
+       88,
+       136,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "라떼5000원담기",
+      "rect": [
+       88,
+       334,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "모카5500원담기",
+      "rect": [
+       88,
+       532,
+       384,
+       174
+      ]
+     }
+    ],
+    "button": [
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       245,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       443,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       641,
+       72,
+       40
+      ]
+     }
+    ],
+    "footer": [
+     {
+      "tag": "footer",
+      "text": "우리구 커피로 1 · 전화 02-123-4567",
+      "rect": [
+       40,
+       746,
+       480,
+       20
+      ]
+     }
+    ],
+    "p": [
+     {
+      "tag": "p",
+      "text": "매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       88,
+       480,
+       24
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "4500원",
+      "rect": [
+       113,
+       201,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5000원",
+      "rect": [
+       113,
+       399,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5500원",
+      "rect": [
+       113,
+       597,
+       334,
+       28
+      ]
+     }
+    ],
+    "h2": [
+     {
+      "tag": "h2",
+      "text": "아메리카노",
+      "rect": [
+       113,
+       161,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "라떼",
+      "rect": [
+       113,
+       359,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "모카",
+      "rect": [
+       113,
+       557,
+       334,
+       32
+      ]
+     }
+    ],
+    "main": [
+     {
+      "tag": "main",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요아메리카노4500원담기라떼5",
+      "rect": [
+       0,
+       0,
+       560,
+       900
+      ]
+     }
+    ],
+    "body": 900,
+    "unknown": []
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m220\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+  },
+  "named": {
+   "files": {
+    "App.tsx": "import Header from \"./components/Header\";\nimport MenuList from \"./components/MenuList\";\nimport { Footer } from \"./components/Footer\";\n\nfunction App() {\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <Header />\n      <MenuList />\n      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/Footer.tsx": "export function Footer() {\n  return (\n    <footer className=\"mt-10 text-center text-sm text-amber-700\">\n      우리구 커피로 1 · 전화 02-123-4567\n    </footer>\n  );\n}\n",
+    "components/Header.tsx": "export default function Header() {\n  return (\n    <header>\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <p className=\"mt-2 text-center text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n    </header>\n  );\n}\n",
+    "components/MenuList.tsx": "import OrderButton from \"./OrderButton\";\n\nfunction MenuList() {\n  return (\n    <section>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">아메리카노</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">4500원</p>\n        <OrderButton />\n      </div>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">라떼</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">5000원</p>\n        <OrderButton />\n      </div>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">모카</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">5500원</p>\n        <OrderButton />\n      </div>\n    </section>\n  );\n}\n\nexport default MenuList;\n",
+    "components/OrderButton.tsx": "function OrderButton() {\n  return (\n    <button className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\">\n      담기\n    </button>\n  );\n}\n\nexport default OrderButton;\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "console": [
+    {
+     "type": "debug",
+     "text": "[vite] connecting..."
+    },
+    {
+     "type": "info",
+     "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+    },
+    {
+     "type": "debug",
+     "text": "[vite] connected."
+    }
+   ],
+   "dom": {
+    "h1": [
+     {
+      "tag": "h1",
+      "text": "우리 카페 메뉴",
+      "rect": [
+       40,
+       40,
+       480,
+       40
+      ]
+     }
+    ],
+    "header": [
+     {
+      "tag": "header",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       40,
+       480,
+       72
+      ]
+     }
+    ],
+    "section": [
+     {
+      "tag": "section",
+      "text": "아메리카노4500원담기라떼5000원담기모카5500원담기",
+      "rect": [
+       40,
+       136,
+       480,
+       570
+      ]
+     }
+    ],
+    "card": [
+     {
+      "tag": "div",
+      "text": "아메리카노4500원담기",
+      "rect": [
+       88,
+       136,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "라떼5000원담기",
+      "rect": [
+       88,
+       334,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "모카5500원담기",
+      "rect": [
+       88,
+       532,
+       384,
+       174
+      ]
+     }
+    ],
+    "button": [
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       245,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       443,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       641,
+       72,
+       40
+      ]
+     }
+    ],
+    "footer": [
+     {
+      "tag": "footer",
+      "text": "우리구 커피로 1 · 전화 02-123-4567",
+      "rect": [
+       40,
+       746,
+       480,
+       20
+      ]
+     }
+    ],
+    "p": [
+     {
+      "tag": "p",
+      "text": "매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       88,
+       480,
+       24
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "4500원",
+      "rect": [
+       113,
+       201,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5000원",
+      "rect": [
+       113,
+       399,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5500원",
+      "rect": [
+       113,
+       597,
+       334,
+       28
+      ]
+     }
+    ],
+    "h2": [
+     {
+      "tag": "h2",
+      "text": "아메리카노",
+      "rect": [
+       113,
+       161,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "라떼",
+      "rect": [
+       113,
+       359,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "모카",
+      "rect": [
+       113,
+       557,
+       334,
+       32
+      ]
+     }
+    ],
+    "main": [
+     {
+      "tag": "main",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요아메리카노4500원담기라떼5",
+      "rect": [
+       0,
+       0,
+       560,
+       900
+      ]
+     }
+    ],
+    "body": 900,
+    "unknown": []
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m235\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+  },
+  "over": {
+   "files": {
+    "App.tsx": "import Header from \"./components/Header\";\nimport MenuList from \"./components/MenuList\";\nimport Footer from \"./components/Footer\";\n\nfunction App() {\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <Header />\n      <MenuList />\n      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/Address.tsx": "function Address() {\n  return <>우리구 커피로 1</>;\n}\n\nexport default Address;\n",
+    "components/AmericanoCard.tsx": "import OrderButton from \"./OrderButton\";\n\nfunction AmericanoCard() {\n  return (\n    <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n      <h2 className=\"text-2xl font-bold text-amber-900\">아메리카노</h2>\n      <p className=\"mt-2 text-lg text-amber-700\">4500원</p>\n      <OrderButton />\n    </div>\n  );\n}\n\nexport default AmericanoCard;\n",
+    "components/ButtonText.tsx": "function ButtonText() {\n  return <>담기</>;\n}\n\nexport default ButtonText;\n",
+    "components/Footer.tsx": "import Address from \"./Address\";\nimport Phone from \"./Phone\";\n\nfunction Footer() {\n  return (\n    <footer className=\"mt-10 text-center text-sm text-amber-700\">\n      <Address /> · <Phone />\n    </footer>\n  );\n}\n\nexport default Footer;\n",
+    "components/Header.tsx": "import Title from \"./Title\";\nimport Hours from \"./Hours\";\n\nfunction Header() {\n  return (\n    <header>\n      <Title />\n      <Hours />\n    </header>\n  );\n}\n\nexport default Header;\n",
+    "components/Hours.tsx": "function Hours() {\n  return (\n    <p className=\"mt-2 text-center text-amber-700\">\n      매일 9시부터 21시까지 열어요\n    </p>\n  );\n}\n\nexport default Hours;\n",
+    "components/LatteCard.tsx": "import OrderButton from \"./OrderButton\";\n\nfunction LatteCard() {\n  return (\n    <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n      <h2 className=\"text-2xl font-bold text-amber-900\">라떼</h2>\n      <p className=\"mt-2 text-lg text-amber-700\">5000원</p>\n      <OrderButton />\n    </div>\n  );\n}\n\nexport default LatteCard;\n",
+    "components/MenuList.tsx": "import AmericanoCard from \"./AmericanoCard\";\nimport LatteCard from \"./LatteCard\";\nimport MochaCard from \"./MochaCard\";\n\nfunction MenuList() {\n  return (\n    <section>\n      <AmericanoCard />\n      <LatteCard />\n      <MochaCard />\n    </section>\n  );\n}\n\nexport default MenuList;\n",
+    "components/MochaCard.tsx": "import OrderButton from \"./OrderButton\";\n\nfunction MochaCard() {\n  return (\n    <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n      <h2 className=\"text-2xl font-bold text-amber-900\">모카</h2>\n      <p className=\"mt-2 text-lg text-amber-700\">5500원</p>\n      <OrderButton />\n    </div>\n  );\n}\n\nexport default MochaCard;\n",
+    "components/OrderButton.tsx": "import ButtonText from \"./ButtonText\";\n\nfunction OrderButton() {\n  return (\n    <button className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\">\n      <ButtonText />\n    </button>\n  );\n}\n\nexport default OrderButton;\n",
+    "components/Phone.tsx": "function Phone() {\n  return <>전화 02-123-4567</>;\n}\n\nexport default Phone;\n",
+    "components/Title.tsx": "function Title() {\n  return (\n    <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n      우리 카페 메뉴\n    </h1>\n  );\n}\n\nexport default Title;\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "console": [
+    {
+     "type": "debug",
+     "text": "[vite] connecting..."
+    },
+    {
+     "type": "debug",
+     "text": "[vite] connected."
+    },
+    {
+     "type": "info",
+     "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+    }
+   ],
+   "dom": {
+    "h1": [
+     {
+      "tag": "h1",
+      "text": "우리 카페 메뉴",
+      "rect": [
+       40,
+       40,
+       480,
+       40
+      ]
+     }
+    ],
+    "header": [
+     {
+      "tag": "header",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       40,
+       480,
+       72
+      ]
+     }
+    ],
+    "section": [
+     {
+      "tag": "section",
+      "text": "아메리카노4500원담기라떼5000원담기모카5500원담기",
+      "rect": [
+       40,
+       136,
+       480,
+       570
+      ]
+     }
+    ],
+    "card": [
+     {
+      "tag": "div",
+      "text": "아메리카노4500원담기",
+      "rect": [
+       88,
+       136,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "라떼5000원담기",
+      "rect": [
+       88,
+       334,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "모카5500원담기",
+      "rect": [
+       88,
+       532,
+       384,
+       174
+      ]
+     }
+    ],
+    "button": [
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       245,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       443,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       641,
+       72,
+       40
+      ]
+     }
+    ],
+    "footer": [
+     {
+      "tag": "footer",
+      "text": "우리구 커피로 1 · 전화 02-123-4567",
+      "rect": [
+       40,
+       746,
+       480,
+       20
+      ]
+     }
+    ],
+    "p": [
+     {
+      "tag": "p",
+      "text": "매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       88,
+       480,
+       24
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "4500원",
+      "rect": [
+       113,
+       201,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5000원",
+      "rect": [
+       113,
+       399,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5500원",
+      "rect": [
+       113,
+       597,
+       334,
+       28
+      ]
+     }
+    ],
+    "h2": [
+     {
+      "tag": "h2",
+      "text": "아메리카노",
+      "rect": [
+       113,
+       161,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "라떼",
+      "rect": [
+       113,
+       359,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "모카",
+      "rect": [
+       113,
+       557,
+       334,
+       32
+      ]
+     }
+    ],
+    "main": [
+     {
+      "tag": "main",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요아메리카노4500원담기라떼5",
+      "rect": [
+       0,
+       0,
+       560,
+       900
+      ]
+     }
+    ],
+    "body": 900,
+    "unknown": []
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m304\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+  },
+  "e_lower": {
+   "files": {
+    "App.tsx": "import Header from \"./components/Header\";\nimport MenuList from \"./components/MenuList\";\nimport Footer from \"./components/Footer\";\n\nfunction App() {\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <Header />\n      <MenuList />\n      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/Footer.tsx": "function Footer() {\n  return (\n    <footer className=\"mt-10 text-center text-sm text-amber-700\">\n      우리구 커피로 1 · 전화 02-123-4567\n    </footer>\n  );\n}\n\nexport default Footer;\n",
+    "components/Header.tsx": "export default function Header() {\n  return (\n    <header>\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <p className=\"mt-2 text-center text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n    </header>\n  );\n}\n",
+    "components/MenuList.tsx": "import orderButton from \"./OrderButton\";\n\nfunction MenuList() {\n  return (\n    <section>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">아메리카노</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">4500원</p>\n        <orderButton />\n      </div>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">라떼</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">5000원</p>\n        <orderButton />\n      </div>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">모카</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">5500원</p>\n        <orderButton />\n      </div>\n    </section>\n  );\n}\n\nexport default MenuList;\n",
+    "components/OrderButton.tsx": "function orderButton() {\n  return (\n    <button className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\">\n      담기\n    </button>\n  );\n}\n\nexport default orderButton;\n"
+   },
+   "prettierError": {},
+   "tsc": "src/components/MenuList.tsx(1,8): error TS6133: 'orderButton' is declared but its value is never read.\nsrc/components/MenuList.tsx(9,9): error TS2339: Property 'orderButton' does not exist on type 'JSX.IntrinsicElements'.\nsrc/components/MenuList.tsx(14,9): error TS2339: Property 'orderButton' does not exist on type 'JSX.IntrinsicElements'.\nsrc/components/MenuList.tsx(19,9): error TS2339: Property 'orderButton' does not exist on type 'JSX.IntrinsicElements'.",
+   "console": [
+    {
+     "type": "debug",
+     "text": "[vite] connecting..."
+    },
+    {
+     "type": "debug",
+     "text": "[vite] connected."
+    },
+    {
+     "type": "info",
+     "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+    },
+    {
+     "type": "error",
+     "text": "<%s /> is using incorrect casing. Use PascalCase for React components, or lowercase for HTML elements. orderButton"
+    },
+    {
+     "type": "error",
+     "text": "The tag <%s> is unrecognized in this browser. If you meant to render a React component, start its name with an uppercase letter. orderButton"
+    },
+    {
+     "type": "error",
+     "text": "<%s /> is using incorrect casing. Use PascalCase for React components, or lowercase for HTML elements. orderButton"
+    },
+    {
+     "type": "error",
+     "text": "<%s /> is using incorrect casing. Use PascalCase for React components, or lowercase for HTML elements. orderButton"
+    }
+   ],
+   "dom": {
+    "h1": [
+     {
+      "tag": "h1",
+      "text": "우리 카페 메뉴",
+      "rect": [
+       40,
+       40,
+       480,
+       40
+      ]
+     }
+    ],
+    "header": [
+     {
+      "tag": "header",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       40,
+       480,
+       72
+      ]
+     }
+    ],
+    "section": [
+     {
+      "tag": "section",
+      "text": "아메리카노4500원라떼5000원모카5500원",
+      "rect": [
+       40,
+       136,
+       480,
+       402
+      ]
+     }
+    ],
+    "card": [
+     {
+      "tag": "div",
+      "text": "아메리카노4500원",
+      "rect": [
+       88,
+       136,
+       384,
+       118
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "라떼5000원",
+      "rect": [
+       88,
+       278,
+       384,
+       118
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "모카5500원",
+      "rect": [
+       88,
+       420,
+       384,
+       118
+      ]
+     }
+    ],
+    "button": [],
+    "footer": [
+     {
+      "tag": "footer",
+      "text": "우리구 커피로 1 · 전화 02-123-4567",
+      "rect": [
+       40,
+       578,
+       480,
+       20
+      ]
+     }
+    ],
+    "p": [
+     {
+      "tag": "p",
+      "text": "매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       88,
+       480,
+       24
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "4500원",
+      "rect": [
+       113,
+       201,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5000원",
+      "rect": [
+       113,
+       343,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5500원",
+      "rect": [
+       113,
+       485,
+       334,
+       28
+      ]
+     }
+    ],
+    "h2": [
+     {
+      "tag": "h2",
+      "text": "아메리카노",
+      "rect": [
+       113,
+       161,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "라떼",
+      "rect": [
+       113,
+       303,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "모카",
+      "rect": [
+       113,
+       445,
+       334,
+       32
+      ]
+     }
+    ],
+    "main": [
+     {
+      "tag": "main",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요아메리카노4500원라떼500",
+      "rect": [
+       0,
+       0,
+       560,
+       900
+      ]
+     }
+    ],
+    "body": 900,
+    "unknown": [
+     "<orderbutton></orderbutton>",
+     "<orderbutton></orderbutton>",
+     "<orderbutton></orderbutton>"
+    ]
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m294\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n\u001b[2m3:32:57 PM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[2m[console.error] \u001b[22m<orderButton /> is using incorrect casing. Use PascalCase for React components, or lowercase for HTML elements.\n\u001b[2m3:32:57 PM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[2m[console.error] \u001b[22mThe tag <orderButton> is unrecognized in this browser. If you meant to render a React component, start its name with an uppercase letter.\n\u001b[2m3:32:57 PM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[2m[console.error] \u001b[22m<orderButton /> is using incorrect casing. Use PascalCase for React components, or lowercase for HTML elements.\n\u001b[2m3:32:57 PM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[2m[console.error] \u001b[22m<orderButton /> is using incorrect casing. Use PascalCase for React components, or lowercase for HTML elements.\n"
+  },
+  "e_noexport": {
+   "files": {
+    "App.tsx": "import Header from \"./components/Header\";\nimport MenuList from \"./components/MenuList\";\nimport Footer from \"./components/Footer\";\n\nfunction App() {\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <Header />\n      <MenuList />\n      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/Footer.tsx": "function Footer() {\n  return (\n    <footer className=\"mt-10 text-center text-sm text-amber-700\">\n      우리구 커피로 1 · 전화 02-123-4567\n    </footer>\n  );\n}\n\nexport default Footer;\n",
+    "components/Header.tsx": "export default function Header() {\n  return (\n    <header>\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <p className=\"mt-2 text-center text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n    </header>\n  );\n}\n",
+    "components/MenuList.tsx": "import OrderButton from \"./OrderButton\";\n\nfunction MenuList() {\n  return (\n    <section>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">아메리카노</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">4500원</p>\n        <OrderButton />\n      </div>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">라떼</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">5000원</p>\n        <OrderButton />\n      </div>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">모카</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">5500원</p>\n        <OrderButton />\n      </div>\n    </section>\n  );\n}\n\nexport default MenuList;\n",
+    "components/OrderButton.tsx": "function OrderButton() {\n  return (\n    <button className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\">\n      담기\n    </button>\n  );\n}\n"
+   },
+   "prettierError": {},
+   "tsc": "src/components/MenuList.tsx(1,8): error TS1192: Module '\"/Users/haneul/my-cafe/src/components/OrderButton\"' has no default export.\nsrc/components/OrderButton.tsx(1,10): error TS6133: 'OrderButton' is declared but its value is never read.",
+   "console": [
+    {
+     "type": "debug",
+     "text": "[vite] connecting..."
+    },
+    {
+     "type": "pageerror",
+     "text": "The requested module '/src/components/OrderButton.tsx' does not provide an export named 'default'"
+    },
+    {
+     "type": "debug",
+     "text": "[vite] connected."
+    }
+   ],
+   "dom": {
+    "h1": [],
+    "header": [],
+    "section": [],
+    "card": [],
+    "button": [],
+    "footer": [],
+    "p": [],
+    "h2": [],
+    "main": [],
+    "body": 0,
+    "unknown": []
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m206\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n\u001b[2m3:33:01 PM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mSyntaxError\u001b[22m: The requested module '/src/components/OrderButton.tsx' does not provide an export named 'default'\n\u001b[39m\n"
+  },
+  "e_named": {
+   "files": {
+    "App.tsx": "import Header from \"./components/Header\";\nimport MenuList from \"./components/MenuList\";\nimport Footer from \"./components/Footer\";\n\nfunction App() {\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <Header />\n      <MenuList />\n      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/Footer.tsx": "export function Footer() {\n  return (\n    <footer className=\"mt-10 text-center text-sm text-amber-700\">\n      우리구 커피로 1 · 전화 02-123-4567\n    </footer>\n  );\n}\n",
+    "components/Header.tsx": "export default function Header() {\n  return (\n    <header>\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <p className=\"mt-2 text-center text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n    </header>\n  );\n}\n",
+    "components/MenuList.tsx": "import OrderButton from \"./OrderButton\";\n\nfunction MenuList() {\n  return (\n    <section>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">아메리카노</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">4500원</p>\n        <OrderButton />\n      </div>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">라떼</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">5000원</p>\n        <OrderButton />\n      </div>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">모카</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">5500원</p>\n        <OrderButton />\n      </div>\n    </section>\n  );\n}\n\nexport default MenuList;\n",
+    "components/OrderButton.tsx": "function OrderButton() {\n  return (\n    <button className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\">\n      담기\n    </button>\n  );\n}\n\nexport default OrderButton;\n"
+   },
+   "prettierError": {},
+   "tsc": "src/App.tsx(3,8): error TS2613: Module '\"/Users/haneul/my-cafe/src/components/Footer\"' has no default export. Did you mean to use 'import { Footer } from \"/Users/haneul/my-cafe/src/components/Footer\"' instead?",
+   "console": [
+    {
+     "type": "debug",
+     "text": "[vite] connecting..."
+    },
+    {
+     "type": "debug",
+     "text": "[vite] connected."
+    },
+    {
+     "type": "pageerror",
+     "text": "The requested module '/src/components/Footer.tsx' does not provide an export named 'default'"
+    }
+   ],
+   "dom": {
+    "h1": [],
+    "header": [],
+    "section": [],
+    "card": [],
+    "button": [],
+    "footer": [],
+    "p": [],
+    "h2": [],
+    "main": [],
+    "body": 0,
+    "unknown": []
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m225\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n\u001b[2m3:33:05 PM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mSyntaxError\u001b[22m: The requested module '/src/components/Footer.tsx' does not provide an export named 'default'\n\u001b[39m\n"
+  },
+  "e_named2": {
+   "files": {
+    "App.tsx": "import { Header } from \"./components/Header\";\nimport MenuList from \"./components/MenuList\";\nimport Footer from \"./components/Footer\";\n\nfunction App() {\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <Header />\n      <MenuList />\n      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/Footer.tsx": "function Footer() {\n  return (\n    <footer className=\"mt-10 text-center text-sm text-amber-700\">\n      우리구 커피로 1 · 전화 02-123-4567\n    </footer>\n  );\n}\n\nexport default Footer;\n",
+    "components/Header.tsx": "export default function Header() {\n  return (\n    <header>\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <p className=\"mt-2 text-center text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n    </header>\n  );\n}\n",
+    "components/MenuList.tsx": "import OrderButton from \"./OrderButton\";\n\nfunction MenuList() {\n  return (\n    <section>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">아메리카노</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">4500원</p>\n        <OrderButton />\n      </div>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">라떼</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">5000원</p>\n        <OrderButton />\n      </div>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">모카</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">5500원</p>\n        <OrderButton />\n      </div>\n    </section>\n  );\n}\n\nexport default MenuList;\n",
+    "components/OrderButton.tsx": "function OrderButton() {\n  return (\n    <button className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\">\n      담기\n    </button>\n  );\n}\n\nexport default OrderButton;\n"
+   },
+   "prettierError": {},
+   "tsc": "src/App.tsx(1,10): error TS2614: Module '\"./components/Header\"' has no exported member 'Header'. Did you mean to use 'import Header from \"./components/Header\"' instead?",
+   "console": [
+    {
+     "type": "debug",
+     "text": "[vite] connecting..."
+    },
+    {
+     "type": "pageerror",
+     "text": "The requested module '/src/components/Header.tsx' does not provide an export named 'Header'"
+    },
+    {
+     "type": "debug",
+     "text": "[vite] connected."
+    }
+   ],
+   "dom": {
+    "h1": [],
+    "header": [],
+    "section": [],
+    "card": [],
+    "button": [],
+    "footer": [],
+    "p": [],
+    "h2": [],
+    "main": [],
+    "body": 0,
+    "unknown": []
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m219\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n\u001b[2m3:33:08 PM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mSyntaxError\u001b[22m: The requested module '/src/components/Header.tsx' does not provide an export named 'Header'\n\u001b[39m\n"
+  },
+  "e_path": {
+   "files": {
+    "App.tsx": "import Header from \"./components/Heder\";\nimport MenuList from \"./components/MenuList\";\nimport Footer from \"./components/Footer\";\n\nfunction App() {\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <Header />\n      <MenuList />\n      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/Footer.tsx": "function Footer() {\n  return (\n    <footer className=\"mt-10 text-center text-sm text-amber-700\">\n      우리구 커피로 1 · 전화 02-123-4567\n    </footer>\n  );\n}\n\nexport default Footer;\n",
+    "components/Header.tsx": "export default function Header() {\n  return (\n    <header>\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <p className=\"mt-2 text-center text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n    </header>\n  );\n}\n",
+    "components/MenuList.tsx": "import OrderButton from \"./OrderButton\";\n\nfunction MenuList() {\n  return (\n    <section>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">아메리카노</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">4500원</p>\n        <OrderButton />\n      </div>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">라떼</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">5000원</p>\n        <OrderButton />\n      </div>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">모카</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">5500원</p>\n        <OrderButton />\n      </div>\n    </section>\n  );\n}\n\nexport default MenuList;\n",
+    "components/OrderButton.tsx": "function OrderButton() {\n  return (\n    <button className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\">\n      담기\n    </button>\n  );\n}\n\nexport default OrderButton;\n"
+   },
+   "prettierError": {},
+   "tsc": "src/App.tsx(1,20): error TS2307: Cannot find module './components/Heder' or its corresponding type declarations.",
+   "console": [
+    {
+     "type": "error",
+     "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+    },
+    {
+     "type": "debug",
+     "text": "[vite] connecting..."
+    },
+    {
+     "type": "debug",
+     "text": "[vite] connected."
+    }
+   ],
+   "dom": {
+    "h1": [],
+    "header": [],
+    "section": [],
+    "card": [],
+    "button": [],
+    "footer": [],
+    "p": [],
+    "h2": [],
+    "main": [],
+    "body": 0,
+    "unknown": []
+   },
+   "overlay": {
+    "plugin": "[plugin:vite:import-analysis] ",
+    "message": "Failed to resolve import \"./components/Heder\" from \"src/App.tsx\". Does the file exist?",
+    "file": "/Users/haneul/my-cafe/src/App.tsx:1:19",
+    "frame": "1  |  import Header from \"./components/Heder\";\n   |                      ^\n2  |  import MenuList from \"./components/MenuList\";\n3  |  import Footer from \"./components/Footer\";",
+    "tip": "Click outside, press Esc key, or fix the code to dismiss.You can also disable this overlay by setting server.hmr.overlay to false in vite.config.ts."
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m224\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n\u001b[2m3:33:12 PM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31mInternal server error: Failed to resolve import \"./components/Heder\" from \"src/App.tsx\". Does the file exist?\u001b[39m\n  Plugin: \u001b[35mvite:import-analysis\u001b[39m\n  File: \u001b[36m/Users/haneul/my-cafe/src/App.tsx\u001b[39m:1:19\n\u001b[33m  1  |  import Header from \"./components/Heder\";\n     |                      ^\n  2  |  import MenuList from \"./components/MenuList\";\n  3  |  import Footer from \"./components/Footer\";\u001b[39m\n      at TransformPluginContext._formatLog (file:///Users/haneul/my-cafe/node_modules/vite/dist/node/chunks/node.js:8811:39)\n      at TransformPluginContext.error (file:///Users/haneul/my-cafe/node_modules/vite/dist/node/chunks/node.js:8808:14)\n      at resolveId (file:///Users/haneul/my-cafe/node_modules/vite/dist/node/chunks/node.js:27769:18)\n      at async file:///Users/haneul/my-cafe/node_modules/vite/dist/node/chunks/node.js:27868:23\n      at async Promise.all (index 0)\n      at async TransformPluginContext.transform (file:///Users/haneul/my-cafe/node_modules/vite/dist/node/chunks/node.js:27841:4)\n      at async EnvironmentPluginContainer.transform (file:///Users/haneul/my-cafe/node_modules/vite/dist/node/chunks/node.js:8581:14)\n      at async loadAndTransform (file:///Users/haneul/my-cafe/node_modules/vite/dist/node/chunks/node.js:19126:26)\n\u001b[2m3:33:12 PM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m Pre-transform error: Failed to resolve import \"./components/Heder\" from \"src/App.tsx\". Does the file exist?\n  Plugin: \u001b[35mvite:import-analysis\u001b[39m\n  File: \u001b[36m/Users/haneul/my-cafe/src/App.tsx\u001b[39m:1:19\n\u001b[33m  1  |  import Header from \"./components/Heder\";\n     |                      ^\n  2  |  import MenuList from \"./components/MenuList\";\n  3  |  import Footer from \"./components/Footer\";\u001b[39m\n\u001b[2m3:33:12 PM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m Pre-transform error: Failed to resolve import \"./components/Heder\" from \"src/App.tsx\". Does the file exist?\n  Plugin: \u001b[35mvite:import-analysis\u001b[39m\n  File: \u001b[36m/Users/haneul/my-cafe/src/App.tsx\u001b[39m:1:19\n\u001b[33m  1  |  import Header from \"./components/Heder\";\n     |                      ^\n  2  |  import MenuList from \"./components/MenuList\";\n  3  |  import Footer from \"./components/Footer\";\u001b[39m\n"
+  },
+  "e_path2": {
+   "files": {
+    "App.tsx": "import Header from \"./components/Header\";\nimport MenuList from \"./components/MenuList\";\nimport Footer from \"./components/Footer\";\n\nfunction App() {\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <Header />\n      <MenuList />\n      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/Footer.tsx": "function Footer() {\n  return (\n    <footer className=\"mt-10 text-center text-sm text-amber-700\">\n      우리구 커피로 1 · 전화 02-123-4567\n    </footer>\n  );\n}\n\nexport default Footer;\n",
+    "components/Header.tsx": "export default function Header() {\n  return (\n    <header>\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <p className=\"mt-2 text-center text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n    </header>\n  );\n}\n",
+    "components/MenuList.tsx": "import OrderButton from \"./components/OrderButton\";\n\nfunction MenuList() {\n  return (\n    <section>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">아메리카노</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">4500원</p>\n        <OrderButton />\n      </div>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">라떼</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">5000원</p>\n        <OrderButton />\n      </div>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">모카</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">5500원</p>\n        <OrderButton />\n      </div>\n    </section>\n  );\n}\n\nexport default MenuList;\n",
+    "components/OrderButton.tsx": "function OrderButton() {\n  return (\n    <button className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\">\n      담기\n    </button>\n  );\n}\n\nexport default OrderButton;\n"
+   },
+   "prettierError": {},
+   "tsc": "src/components/MenuList.tsx(1,25): error TS2307: Cannot find module './components/OrderButton' or its corresponding type declarations.",
+   "console": [
+    {
+     "type": "error",
+     "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+    },
+    {
+     "type": "debug",
+     "text": "[vite] connecting..."
+    },
+    {
+     "type": "debug",
+     "text": "[vite] connected."
+    }
+   ],
+   "dom": {
+    "h1": [],
+    "header": [],
+    "section": [],
+    "card": [],
+    "button": [],
+    "footer": [],
+    "p": [],
+    "h2": [],
+    "main": [],
+    "body": 0,
+    "unknown": []
+   },
+   "overlay": {
+    "plugin": "[plugin:vite:import-analysis] ",
+    "message": "Failed to resolve import \"./components/OrderButton\" from \"src/components/MenuList.tsx\". Does the file exist?",
+    "file": "/Users/haneul/my-cafe/src/components/MenuList.tsx:1:24",
+    "frame": "1  |  import OrderButton from \"./components/OrderButton\";\n   |                           ^\n2  |  var _jsxFileName = \"/Users/haneul/my-cafe/src/components/MenuList.tsx\";\n3  |  import { jsxDEV as _jsxDEV } from \"react/jsx-dev-runtime\";",
+    "tip": "Click outside, press Esc key, or fix the code to dismiss.You can also disable this overlay by setting server.hmr.overlay to false in vite.config.ts."
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m201\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n\u001b[2m3:33:17 PM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31mInternal server error: Failed to resolve import \"./components/OrderButton\" from \"src/components/MenuList.tsx\". Does the file exist?\u001b[39m\n  Plugin: \u001b[35mvite:import-analysis\u001b[39m\n  File: \u001b[36m/Users/haneul/my-cafe/src/components/MenuList.tsx\u001b[39m:1:24\n\u001b[33m  1  |  import OrderButton from \"./components/OrderButton\";\n     |                           ^\n  2  |  var _jsxFileName = \"/Users/haneul/my-cafe/src/components/MenuList.tsx\";\n  3  |  import { jsxDEV as _jsxDEV } from \"react/jsx-dev-runtime\";\u001b[39m\n      at TransformPluginContext._formatLog (file:///Users/haneul/my-cafe/node_modules/vite/dist/node/chunks/node.js:8811:39)\n      at TransformPluginContext.error (file:///Users/haneul/my-cafe/node_modules/vite/dist/node/chunks/node.js:8808:14)\n      at resolveId (file:///Users/haneul/my-cafe/node_modules/vite/dist/node/chunks/node.js:27769:18)\n      at async file:///Users/haneul/my-cafe/node_modules/vite/dist/node/chunks/node.js:27868:23\n      at async Promise.all (index 0)\n      at async TransformPluginContext.transform (file:///Users/haneul/my-cafe/node_modules/vite/dist/node/chunks/node.js:27841:4)\n      at async EnvironmentPluginContainer.transform (file:///Users/haneul/my-cafe/node_modules/vite/dist/node/chunks/node.js:8581:14)\n      at async loadAndTransform (file:///Users/haneul/my-cafe/node_modules/vite/dist/node/chunks/node.js:19126:26)\n\u001b[2m3:33:17 PM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m Pre-transform error: Failed to resolve import \"./components/OrderButton\" from \"src/components/MenuList.tsx\". Does the file exist?\n  Plugin: \u001b[35mvite:import-analysis\u001b[39m\n  File: \u001b[36m/Users/haneul/my-cafe/src/components/MenuList.tsx\u001b[39m:1:24\n\u001b[33m  1  |  import OrderButton from \"./components/OrderButton\";\n     |                           ^\n  2  |  var _jsxFileName = \"/Users/haneul/my-cafe/src/components/MenuList.tsx\";\n  3  |  import { jsxDEV as _jsxDEV } from \"react/jsx-dev-runtime\";\u001b[39m\n\u001b[2m3:33:17 PM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m Pre-transform error: Failed to resolve import \"./components/OrderButton\" from \"src/components/MenuList.tsx\". Does the file exist?\n  Plugin: \u001b[35mvite:import-analysis\u001b[39m\n  File: \u001b[36m/Users/haneul/my-cafe/src/components/MenuList.tsx\u001b[39m:1:24\n\u001b[33m  1  |  import OrderButton from \"./components/OrderButton\";\n     |                           ^\n  2  |  var _jsxFileName = \"/Users/haneul/my-cafe/src/components/MenuList.tsx\";\n  3  |  import { jsxDEV as _jsxDEV } from \"react/jsx-dev-runtime\";\u001b[39m\n"
+  },
+  "e_roots": {
+   "files": {
+    "App.tsx": "import Header from \"./components/Header\";\nimport MenuList from \"./components/MenuList\";\nimport Footer from \"./components/Footer\";\n\nfunction App() {\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <Header />\n      <MenuList />\n      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/Footer.tsx": "function Footer() {\n  return (\n    <footer className=\"mt-10 text-center text-sm text-amber-700\">\n      우리구 커피로 1 · 전화 02-123-4567\n    </footer>\n  );\n}\n\nexport default Footer;\n",
+    "components/Header.tsx": "export default function Header() {\n  return (\n    <h1 className=\"text-center text-4xl font-bold text-amber-900\">우리 카페 메뉴</h1>\n    <p className=\"mt-2 text-center text-amber-700\">매일 9시부터 21시까지 열어요</p>\n  );\n}\n",
+    "components/MenuList.tsx": "import OrderButton from \"./OrderButton\";\n\nfunction MenuList() {\n  return (\n    <section>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">아메리카노</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">4500원</p>\n        <OrderButton />\n      </div>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">라떼</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">5000원</p>\n        <OrderButton />\n      </div>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">모카</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">5500원</p>\n        <OrderButton />\n      </div>\n    </section>\n  );\n}\n\nexport default MenuList;\n",
+    "components/OrderButton.tsx": "function OrderButton() {\n  return (\n    <button className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\">\n      담기\n    </button>\n  );\n}\n\nexport default OrderButton;\n"
+   },
+   "prettierError": {
+    "components/Header.tsx": "[error] ../../../..src/components/Header.tsx: SyntaxError: JSX expressions must have one parent element. (3:5)\n[error]   1 | export default function Header() {\n[error]   2 |   return (\n[error] > 3 |     <h1 className=\"text-center text-4xl font-bold text-amber-900\">우리 카페 메뉴</h1>\n[error]     |     ^\n[error]   4 |     <p className=\"mt-2 text-center text-amber-700\">매일 9시부터 21시까지 열어요</p>\n[error]   5 |   );\n[error]   6 | }\n"
+   },
+   "tsc": "src/components/Header.tsx(3,5): error TS2657: JSX expressions must have one parent element.",
+   "console": [
+    {
+     "type": "error",
+     "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+    },
+    {
+     "type": "debug",
+     "text": "[vite] connecting..."
+    },
+    {
+     "type": "debug",
+     "text": "[vite] connected."
+    }
+   ],
+   "dom": {
+    "h1": [],
+    "header": [],
+    "section": [],
+    "card": [],
+    "button": [],
+    "footer": [],
+    "p": [],
+    "h2": [],
+    "main": [],
+    "body": 0,
+    "unknown": []
+   },
+   "overlay": {
+    "plugin": "[plugin:vite:oxc] ",
+    "message": "Transform failed with 1 error:\n\n[PARSE_ERROR] Adjacent JSX elements must be wrapped in an enclosing tag.\n   ╭─[ src/components/Header.tsx:4:5 ]\n   │\n 4 │     <p className=\"mt-2 text-center text-amber-700\">매일 9시부터 21시까지 열어요</p>\n   │     ┬  \n   │     ╰── \n   │ \n   │ Help: Did you want a JSX fragment `<>...</>`?\n───╯",
+    "file": "/Users/haneul/my-cafe/src/components/Header.tsx",
+    "frame": "",
+    "tip": "Click outside, press Esc key, or fix the code to dismiss.You can also disable this overlay by setting server.hmr.overlay to false in vite.config.ts."
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m208\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n\u001b[2m3:33:21 PM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m Pre-transform error: Transform failed with 1 error:\n\n\u001b[31m[PARSE_ERROR] \u001b[0mAdjacent JSX elements must be wrapped in an enclosing tag.\n   \u001b[38;5;246m╭\u001b[0m\u001b[38;5;246m─\u001b[0m\u001b[38;5;246m[\u001b[0m src/components/Header.tsx:4:5 \u001b[38;5;246m]\u001b[0m\n   \u001b[38;5;246m│\u001b[0m\n \u001b[38;5;246m4 │\u001b[0m \u001b[38;5;249m \u001b[0m\u001b[38;5;249m \u001b[0m\u001b[38;5;249m \u001b[0m\u001b[38;5;249m \u001b[0m<\u001b[38;5;249mp\u001b[0m\u001b[38;5;249m \u001b[0m\u001b[38;5;249mc\u001b[0m\u001b[38;5;249ml\u001b[0m\u001b[38;5;249ma\u001b[0m\u001b[38;5;249ms\u001b[0m\u001b[38;5;249ms\u001b[0m\u001b[38;5;249mN\u001b[0m\u001b[38;5;249ma\u001b[0m\u001b[38;5;249mm\u001b[0m\u001b[38;5;249me\u001b[0m\u001b[38;5;249m=\u001b[0m\u001b[38;5;249m\"\u001b[0m\u001b[38;5;249mm\u001b[0m\u001b[38;5;249mt\u001b[0m\u001b[38;5;249m-\u001b[0m\u001b[38;5;249m2\u001b[0m\u001b[38;5;249m \u001b[0m\u001b[38;5;249mt\u001b[0m\u001b[38;5;249me\u001b[0m\u001b[38;5;249mx\u001b[0m\u001b[38;5;249mt\u001b[0m\u001b[38;5;249m-\u001b[0m\u001b[38;5;249mc\u001b[0m\u001b[38;5;249me\u001b[0m\u001b[38;5;249mn\u001b[0m\u001b[38;5;249mt\u001b[0m\u001b[38;5;249me\u001b[0m\u001b[38;5;249mr\u001b[0m\u001b[38;5;249m \u001b[0m\u001b[38;5;249mt\u001b[0m\u001b[38;5;249me\u001b[0m\u001b[38;5;249mx\u001b[0m\u001b[38;5;249mt\u001b[0m\u001b[38;5;249m-\u001b[0m\u001b[38;5;249ma\u001b[0m\u001b[38;5;249mm\u001b[0m\u001b[38;5;249mb\u001b[0m\u001b[38;5;249me\u001b[0m\u001b[38;5;249mr\u001b[0m\u001b[38;5;249m-\u001b[0m\u001b[38;5;249m7\u001b[0m\u001b[38;5;249m0\u001b[0m\u001b[38;5;249m0\u001b[0m\u001b[38;5;249m\"\u001b[0m\u001b[38;5;249m>\u001b[0m\u001b[38;5;249m매\u001b[0m\u001b[38;5;249m일\u001b[0m\u001b[38;5;249m \u001b[0m\u001b[38;5;249m9\u001b[0m\u001b[38;5;249m시\u001b[0m\u001b[38;5;249m부\u001b[0m\u001b[38;5;249m터\u001b[0m\u001b[38;5;249m \u001b[0m\u001b[38;5;249m2\u001b[0m\u001b[38;5;249m1\u001b[0m\u001b[38;5;249m시\u001b[0m\u001b[38;5;249m까\u001b[0m\u001b[38;5;249m지\u001b[0m\u001b[38;5;249m \u001b[0m\u001b[38;5;249m열\u001b[0m\u001b[38;5;249m어\u001b[0m\u001b[38;5;249m요\u001b[0m\u001b[38;5;249m<\u001b[0m\u001b[38;5;249m/\u001b[0m\u001b[38;5;249mp\u001b[0m\u001b[38;5;249m>\u001b[0m\n \u001b[38;5;240m  │\u001b[0m     ┬  \n \u001b[38;5;240m  │\u001b[0m     ╰── \n \u001b[38;5;240m  │\u001b[0m \n \u001b[38;5;240m  │\u001b[0m \u001b[38;5;115mHelp\u001b[0m: Did you want a JSX fragment `<>...</>`?\n\u001b[38;5;246m───╯\u001b[0m\n\n  Plugin: \u001b[35mvite:oxc\u001b[39m\n  File: \u001b[36m/Users/haneul/my-cafe/src/components/Header.tsx\u001b[39m\n\u001b[2m3:33:21 PM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31mInternal server error: Transform failed with 1 error:\n\n\u001b[31m[PARSE_ERROR] \u001b[0mAdjacent JSX elements must be wrapped in an enclosing tag.\n   \u001b[38;5;246m╭\u001b[0m\u001b[38;5;246m─\u001b[0m\u001b[38;5;246m[\u001b[0m src/components/Header.tsx:4:5 \u001b[38;5;246m]\u001b[0m\n   \u001b[38;5;246m│\u001b[0m\n \u001b[38;5;246m4 │\u001b[0m \u001b[38;5;249m \u001b[0m\u001b[38;5;249m \u001b[0m\u001b[38;5;249m \u001b[0m\u001b[38;5;249m \u001b[0m<\u001b[38;5;249mp\u001b[0m\u001b[38;5;249m \u001b[0m\u001b[38;5;249mc\u001b[0m\u001b[38;5;249ml\u001b[0m\u001b[38;5;249ma\u001b[0m\u001b[38;5;249ms\u001b[0m\u001b[38;5;249ms\u001b[0m\u001b[38;5;249mN\u001b[0m\u001b[38;5;249ma\u001b[0m\u001b[38;5;249mm\u001b[0m\u001b[38;5;249me\u001b[0m\u001b[38;5;249m=\u001b[0m\u001b[38;5;249m\"\u001b[0m\u001b[38;5;249mm\u001b[0m\u001b[38;5;249mt\u001b[0m\u001b[38;5;249m-\u001b[0m\u001b[38;5;249m2\u001b[0m\u001b[38;5;249m \u001b[0m\u001b[38;5;249mt\u001b[0m\u001b[38;5;249me\u001b[0m\u001b[38;5;249mx\u001b[0m\u001b[38;5;249mt\u001b[0m\u001b[38;5;249m-\u001b[0m\u001b[38;5;249mc\u001b[0m\u001b[38;5;249me\u001b[0m\u001b[38;5;249mn\u001b[0m\u001b[38;5;249mt\u001b[0m\u001b[38;5;249me\u001b[0m\u001b[38;5;249mr\u001b[0m\u001b[38;5;249m \u001b[0m\u001b[38;5;249mt\u001b[0m\u001b[38;5;249me\u001b[0m\u001b[38;5;249mx\u001b[0m\u001b[38;5;249mt\u001b[0m\u001b[38;5;249m-\u001b[0m\u001b[38;5;249ma\u001b[0m\u001b[38;5;249mm\u001b[0m\u001b[38;5;249mb\u001b[0m\u001b[38;5;249me\u001b[0m\u001b[38;5;249mr\u001b[0m\u001b[38;5;249m-\u001b[0m\u001b[38;5;249m7\u001b[0m\u001b[38;5;249m0\u001b[0m\u001b[38;5;249m0\u001b[0m\u001b[38;5;249m\"\u001b[0m\u001b[38;5;249m>\u001b[0m\u001b[38;5;249m매\u001b[0m\u001b[38;5;249m일\u001b[0m\u001b[38;5;249m \u001b[0m\u001b[38;5;249m9\u001b[0m\u001b[38;5;249m시\u001b[0m\u001b[38;5;249m부\u001b[0m\u001b[38;5;249m터\u001b[0m\u001b[38;5;249m \u001b[0m\u001b[38;5;249m2\u001b[0m\u001b[38;5;249m1\u001b[0m\u001b[38;5;249m시\u001b[0m\u001b[38;5;249m까\u001b[0m\u001b[38;5;249m지\u001b[0m\u001b[38;5;249m \u001b[0m\u001b[38;5;249m열\u001b[0m\u001b[38;5;249m어\u001b[0m\u001b[38;5;249m요\u001b[0m\u001b[38;5;249m<\u001b[0m\u001b[38;5;249m/\u001b[0m\u001b[38;5;249mp\u001b[0m\u001b[38;5;249m>\u001b[0m\n \u001b[38;5;240m  │\u001b[0m     ┬  \n \u001b[38;5;240m  │\u001b[0m     ╰── \n \u001b[38;5;240m  │\u001b[0m \n \u001b[38;5;240m  │\u001b[0m \u001b[38;5;115mHelp\u001b[0m: Did you want a JSX fragment `<>...</>`?\n\u001b[38;5;246m───╯\u001b[0m\n\u001b[39m\n  Plugin: \u001b[35mvite:oxc\u001b[39m\n  File: \u001b[36m/Users/haneul/my-cafe/src/components/Header.tsx\u001b[39m\n      at transformWithOxc (file:///Users/haneul/my-cafe/node_modules/vite/dist/node/chunks/node.js:7061:19)\n      at TransformPluginContext.transform (file:///Users/haneul/my-cafe/node_modules/vite/dist/node/chunks/node.js:7135:26)\n      at TransformPluginContext.<anonymous> (file:///Users/haneul/my-cafe/node_modules/vite/dist/node/chunks/node.js:34638:27)\n      at EnvironmentPluginContainer.transform (file:///Users/haneul/my-cafe/node_modules/vite/dist/node/chunks/node.js:8581:51)\n      at async loadAndTransform (file:///Users/haneul/my-cafe/node_modules/vite/dist/node/chunks/node.js:19126:26)\n      at async viteTransformMiddleware (file:///Users/haneul/my-cafe/node_modules/vite/dist/node/chunks/node.js:19349:20)\n"
+  },
+  "e_noreturn": {
+   "files": {
+    "App.tsx": "import Header from \"./components/Header\";\nimport MenuList from \"./components/MenuList\";\nimport Footer from \"./components/Footer\";\n\nfunction App() {\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <Header />\n      <MenuList />\n      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/Footer.tsx": "function Footer() {\n  return (\n    <footer className=\"mt-10 text-center text-sm text-amber-700\">\n      우리구 커피로 1 · 전화 02-123-4567\n    </footer>\n  );\n}\n\nexport default Footer;\n",
+    "components/Header.tsx": "export default function Header() {\n  <header>\n    <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n      우리 카페 메뉴\n    </h1>\n    <p className=\"mt-2 text-center text-amber-700\">\n      매일 9시부터 21시까지 열어요\n    </p>\n  </header>;\n}\n",
+    "components/MenuList.tsx": "import OrderButton from \"./OrderButton\";\n\nfunction MenuList() {\n  return (\n    <section>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">아메리카노</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">4500원</p>\n        <OrderButton />\n      </div>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">라떼</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">5000원</p>\n        <OrderButton />\n      </div>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">모카</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">5500원</p>\n        <OrderButton />\n      </div>\n    </section>\n  );\n}\n\nexport default MenuList;\n",
+    "components/OrderButton.tsx": "function OrderButton() {\n  return (\n    <button className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\">\n      담기\n    </button>\n  );\n}\n\nexport default OrderButton;\n"
+   },
+   "prettierError": {},
+   "tsc": "src/App.tsx(8,8): error TS2786: 'Header' cannot be used as a JSX component.\n  Its type '() => void' is not a valid JSX element type.\n    Type '() => void' is not assignable to type '(props: any) => Promise<ReactNode> | ReactNode'.\n      Type 'void' is not assignable to type 'Promise<ReactNode> | ReactNode'.",
+   "console": [
+    {
+     "type": "debug",
+     "text": "[vite] connecting..."
+    },
+    {
+     "type": "debug",
+     "text": "[vite] connected."
+    },
+    {
+     "type": "info",
+     "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+    }
+   ],
+   "dom": {
+    "h1": [],
+    "header": [],
+    "section": [
+     {
+      "tag": "section",
+      "text": "아메리카노4500원담기라떼5000원담기모카5500원담기",
+      "rect": [
+       40,
+       64,
+       480,
+       570
+      ]
+     }
+    ],
+    "card": [
+     {
+      "tag": "div",
+      "text": "아메리카노4500원담기",
+      "rect": [
+       88,
+       64,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "라떼5000원담기",
+      "rect": [
+       88,
+       262,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "모카5500원담기",
+      "rect": [
+       88,
+       460,
+       384,
+       174
+      ]
+     }
+    ],
+    "button": [
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       173,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       371,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       569,
+       72,
+       40
+      ]
+     }
+    ],
+    "footer": [
+     {
+      "tag": "footer",
+      "text": "우리구 커피로 1 · 전화 02-123-4567",
+      "rect": [
+       40,
+       674,
+       480,
+       20
+      ]
+     }
+    ],
+    "p": [
+     {
+      "tag": "p",
+      "text": "4500원",
+      "rect": [
+       113,
+       129,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5000원",
+      "rect": [
+       113,
+       327,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5500원",
+      "rect": [
+       113,
+       525,
+       334,
+       28
+      ]
+     }
+    ],
+    "h2": [
+     {
+      "tag": "h2",
+      "text": "아메리카노",
+      "rect": [
+       113,
+       89,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "라떼",
+      "rect": [
+       113,
+       287,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "모카",
+      "rect": [
+       113,
+       485,
+       334,
+       32
+      ]
+     }
+    ],
+    "main": [
+     {
+      "tag": "main",
+      "text": "아메리카노4500원담기라떼5000원담기모카5500원담기우리구 커피로 1 ",
+      "rect": [
+       0,
+       0,
+       560,
+       900
+      ]
+     }
+    ],
+    "body": 900,
+    "unknown": []
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m240\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+  },
+  "e_roots_fix": {
+   "files": {
+    "App.tsx": "import Header from \"./components/Header\";\nimport MenuList from \"./components/MenuList\";\nimport Footer from \"./components/Footer\";\n\nfunction App() {\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <Header />\n      <MenuList />\n      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/Footer.tsx": "function Footer() {\n  return (\n    <footer className=\"mt-10 text-center text-sm text-amber-700\">\n      우리구 커피로 1 · 전화 02-123-4567\n    </footer>\n  );\n}\n\nexport default Footer;\n",
+    "components/Header.tsx": "export default function Header() {\n  return (\n    <>\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <p className=\"mt-2 text-center text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n    </>\n  );\n}\n",
+    "components/MenuList.tsx": "import OrderButton from \"./OrderButton\";\n\nfunction MenuList() {\n  return (\n    <section>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">아메리카노</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">4500원</p>\n        <OrderButton />\n      </div>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">라떼</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">5000원</p>\n        <OrderButton />\n      </div>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">모카</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">5500원</p>\n        <OrderButton />\n      </div>\n    </section>\n  );\n}\n\nexport default MenuList;\n",
+    "components/OrderButton.tsx": "function OrderButton() {\n  return (\n    <button className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\">\n      담기\n    </button>\n  );\n}\n\nexport default OrderButton;\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "console": [
+    {
+     "type": "debug",
+     "text": "[vite] connecting..."
+    },
+    {
+     "type": "debug",
+     "text": "[vite] connected."
+    },
+    {
+     "type": "info",
+     "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+    }
+   ],
+   "dom": {
+    "h1": [
+     {
+      "tag": "h1",
+      "text": "우리 카페 메뉴",
+      "rect": [
+       40,
+       40,
+       480,
+       40
+      ]
+     }
+    ],
+    "header": [],
+    "section": [
+     {
+      "tag": "section",
+      "text": "아메리카노4500원담기라떼5000원담기모카5500원담기",
+      "rect": [
+       40,
+       136,
+       480,
+       570
+      ]
+     }
+    ],
+    "card": [
+     {
+      "tag": "div",
+      "text": "아메리카노4500원담기",
+      "rect": [
+       88,
+       136,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "라떼5000원담기",
+      "rect": [
+       88,
+       334,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "모카5500원담기",
+      "rect": [
+       88,
+       532,
+       384,
+       174
+      ]
+     }
+    ],
+    "button": [
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       245,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       443,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       641,
+       72,
+       40
+      ]
+     }
+    ],
+    "footer": [
+     {
+      "tag": "footer",
+      "text": "우리구 커피로 1 · 전화 02-123-4567",
+      "rect": [
+       40,
+       746,
+       480,
+       20
+      ]
+     }
+    ],
+    "p": [
+     {
+      "tag": "p",
+      "text": "매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       88,
+       480,
+       24
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "4500원",
+      "rect": [
+       113,
+       201,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5000원",
+      "rect": [
+       113,
+       399,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5500원",
+      "rect": [
+       113,
+       597,
+       334,
+       28
+      ]
+     }
+    ],
+    "h2": [
+     {
+      "tag": "h2",
+      "text": "아메리카노",
+      "rect": [
+       113,
+       161,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "라떼",
+      "rect": [
+       113,
+       359,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "모카",
+      "rect": [
+       113,
+       557,
+       334,
+       32
+      ]
+     }
+    ],
+    "main": [
+     {
+      "tag": "main",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요아메리카노4500원담기라떼5",
+      "rect": [
+       0,
+       0,
+       560,
+       900
+      ]
+     }
+    ],
+    "body": 900,
+    "unknown": []
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m249\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+  },
+  "x_banner": {
+   "files": {
+    "App.tsx": "import Header from \"./components/Header\";\nimport TodayBanner from \"./components/TodayBanner\";\nimport MenuList from \"./components/MenuList\";\nimport Footer from \"./components/Footer\";\n\nfunction App() {\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <Header />\n      <TodayBanner />\n      <MenuList />\n      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/Footer.tsx": "function Footer() {\n  return (\n    <footer className=\"mt-10 text-center text-sm text-amber-700\">\n      우리구 커피로 1 · 전화 02-123-4567\n    </footer>\n  );\n}\n\nexport default Footer;\n",
+    "components/Header.tsx": "export default function Header() {\n  return (\n    <header>\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <p className=\"mt-2 text-center text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n    </header>\n  );\n}\n",
+    "components/MenuList.tsx": "import OrderButton from \"./OrderButton\";\n\nfunction MenuList() {\n  return (\n    <section>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">아메리카노</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">4500원</p>\n        <OrderButton />\n      </div>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">라떼</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">5000원</p>\n        <OrderButton />\n      </div>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">모카</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">5500원</p>\n        <OrderButton />\n      </div>\n    </section>\n  );\n}\n\nexport default MenuList;\n",
+    "components/OrderButton.tsx": "function OrderButton() {\n  return (\n    <button className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\">\n      담기\n    </button>\n  );\n}\n\nexport default OrderButton;\n",
+    "components/TodayBanner.tsx": "function TodayBanner() {\n  return (\n    <p className=\"mx-auto mt-6 max-w-sm rounded-xl bg-amber-900 p-4 text-center font-bold text-white\">\n      오늘의 추천: 바닐라 라떼 10% 할인\n    </p>\n  );\n}\n\nexport default TodayBanner;\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "console": [
+    {
+     "type": "debug",
+     "text": "[vite] connecting..."
+    },
+    {
+     "type": "info",
+     "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+    },
+    {
+     "type": "debug",
+     "text": "[vite] connected."
+    }
+   ],
+   "dom": {
+    "h1": [
+     {
+      "tag": "h1",
+      "text": "우리 카페 메뉴",
+      "rect": [
+       40,
+       40,
+       480,
+       40
+      ]
+     }
+    ],
+    "header": [
+     {
+      "tag": "header",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       40,
+       480,
+       72
+      ]
+     }
+    ],
+    "section": [
+     {
+      "tag": "section",
+      "text": "아메리카노4500원담기라떼5000원담기모카5500원담기",
+      "rect": [
+       40,
+       216,
+       480,
+       570
+      ]
+     }
+    ],
+    "card": [
+     {
+      "tag": "div",
+      "text": "아메리카노4500원담기",
+      "rect": [
+       88,
+       216,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "라떼5000원담기",
+      "rect": [
+       88,
+       414,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "모카5500원담기",
+      "rect": [
+       88,
+       612,
+       384,
+       174
+      ]
+     }
+    ],
+    "button": [
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       325,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       523,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       721,
+       72,
+       40
+      ]
+     }
+    ],
+    "footer": [
+     {
+      "tag": "footer",
+      "text": "우리구 커피로 1 · 전화 02-123-4567",
+      "rect": [
+       40,
+       826,
+       480,
+       20
+      ]
+     }
+    ],
+    "p": [
+     {
+      "tag": "p",
+      "text": "매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       88,
+       480,
+       24
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "오늘의 추천: 바닐라 라떼 10% 할인",
+      "rect": [
+       88,
+       136,
+       384,
+       56
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "4500원",
+      "rect": [
+       113,
+       281,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5000원",
+      "rect": [
+       113,
+       479,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5500원",
+      "rect": [
+       113,
+       677,
+       334,
+       28
+      ]
+     }
+    ],
+    "h2": [
+     {
+      "tag": "h2",
+      "text": "아메리카노",
+      "rect": [
+       113,
+       241,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "라떼",
+      "rect": [
+       113,
+       439,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "모카",
+      "rect": [
+       113,
+       637,
+       334,
+       32
+      ]
+     }
+    ],
+    "main": [
+     {
+      "tag": "main",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요오늘의 추천: 바닐라 라떼 ",
+      "rect": [
+       0,
+       0,
+       560,
+       900
+      ]
+     }
+    ],
+    "body": 900,
+    "unknown": []
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m237\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+  },
+  "x_dessert": {
+   "files": {
+    "App.tsx": "import Header from \"./components/Header\";\nimport TodayBanner from \"./components/TodayBanner\";\nimport MenuList from \"./components/MenuList\";\nimport DessertList from \"./components/DessertList\";\nimport Footer from \"./components/Footer\";\n\nfunction App() {\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <Header />\n      <TodayBanner />\n      <MenuList />\n      <DessertList />\n      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/DessertList.tsx": "import OrderButton from \"./OrderButton\";\n\nfunction DessertList() {\n  return (\n    <section>\n      <h2 className=\"mt-10 text-center text-2xl font-bold text-amber-900\">\n        디저트\n      </h2>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">치즈케이크</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">6000원</p>\n        <OrderButton />\n      </div>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">쿠키</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">3000원</p>\n        <OrderButton />\n      </div>\n    </section>\n  );\n}\n\nexport default DessertList;\n",
+    "components/Footer.tsx": "function Footer() {\n  return (\n    <footer className=\"mt-10 text-center text-sm text-amber-700\">\n      우리구 커피로 1 · 전화 02-123-4567\n    </footer>\n  );\n}\n\nexport default Footer;\n",
+    "components/Header.tsx": "export default function Header() {\n  return (\n    <header>\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <p className=\"mt-2 text-center text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n    </header>\n  );\n}\n",
+    "components/MenuList.tsx": "import OrderButton from \"./OrderButton\";\n\nfunction MenuList() {\n  return (\n    <section>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">아메리카노</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">4500원</p>\n        <OrderButton />\n      </div>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">라떼</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">5000원</p>\n        <OrderButton />\n      </div>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">모카</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">5500원</p>\n        <OrderButton />\n      </div>\n    </section>\n  );\n}\n\nexport default MenuList;\n",
+    "components/OrderButton.tsx": "function OrderButton() {\n  return (\n    <button className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\">\n      담기\n    </button>\n  );\n}\n\nexport default OrderButton;\n",
+    "components/TodayBanner.tsx": "function TodayBanner() {\n  return (\n    <p className=\"mx-auto mt-6 max-w-sm rounded-xl bg-amber-900 p-4 text-center font-bold text-white\">\n      오늘의 추천: 바닐라 라떼 10% 할인\n    </p>\n  );\n}\n\nexport default TodayBanner;\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "console": [
+    {
+     "type": "debug",
+     "text": "[vite] connecting..."
+    },
+    {
+     "type": "info",
+     "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+    },
+    {
+     "type": "debug",
+     "text": "[vite] connected."
+    }
+   ],
+   "dom": {
+    "h1": [
+     {
+      "tag": "h1",
+      "text": "우리 카페 메뉴",
+      "rect": [
+       40,
+       40,
+       480,
+       40
+      ]
+     }
+    ],
+    "header": [
+     {
+      "tag": "header",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       40,
+       480,
+       72
+      ]
+     }
+    ],
+    "section": [
+     {
+      "tag": "section",
+      "text": "아메리카노4500원담기라떼5000원담기모카5500원담기",
+      "rect": [
+       40,
+       216,
+       480,
+       570
+      ]
+     },
+     {
+      "tag": "section",
+      "text": "디저트치즈케이크6000원담기쿠키3000원담기",
+      "rect": [
+       40,
+       826,
+       480,
+       428
+      ]
+     }
+    ],
+    "card": [
+     {
+      "tag": "div",
+      "text": "아메리카노4500원담기",
+      "rect": [
+       88,
+       216,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "라떼5000원담기",
+      "rect": [
+       88,
+       414,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "모카5500원담기",
+      "rect": [
+       88,
+       612,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "치즈케이크6000원담기",
+      "rect": [
+       88,
+       882,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "쿠키3000원담기",
+      "rect": [
+       88,
+       1080,
+       384,
+       174
+      ]
+     }
+    ],
+    "button": [
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       325,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       523,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       721,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       991,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       1189,
+       72,
+       40
+      ]
+     }
+    ],
+    "footer": [
+     {
+      "tag": "footer",
+      "text": "우리구 커피로 1 · 전화 02-123-4567",
+      "rect": [
+       40,
+       1294,
+       480,
+       20
+      ]
+     }
+    ],
+    "p": [
+     {
+      "tag": "p",
+      "text": "매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       88,
+       480,
+       24
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "오늘의 추천: 바닐라 라떼 10% 할인",
+      "rect": [
+       88,
+       136,
+       384,
+       56
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "4500원",
+      "rect": [
+       113,
+       281,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5000원",
+      "rect": [
+       113,
+       479,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5500원",
+      "rect": [
+       113,
+       677,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "6000원",
+      "rect": [
+       113,
+       947,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "3000원",
+      "rect": [
+       113,
+       1145,
+       334,
+       28
+      ]
+     }
+    ],
+    "h2": [
+     {
+      "tag": "h2",
+      "text": "아메리카노",
+      "rect": [
+       113,
+       241,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "라떼",
+      "rect": [
+       113,
+       439,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "모카",
+      "rect": [
+       113,
+       637,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "디저트",
+      "rect": [
+       40,
+       826,
+       480,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "치즈케이크",
+      "rect": [
+       113,
+       907,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "쿠키",
+      "rect": [
+       113,
+       1105,
+       334,
+       32
+      ]
+     }
+    ],
+    "main": [
+     {
+      "tag": "main",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요오늘의 추천: 바닐라 라떼 ",
+      "rect": [
+       0,
+       0,
+       560,
+       1354
+      ]
+     }
+    ],
+    "body": 1354,
+    "unknown": []
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m234\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+  },
+  "x_restyle": {
+   "files": {
+    "App.tsx": "import Header from \"./components/Header\";\nimport TodayBanner from \"./components/TodayBanner\";\nimport MenuList from \"./components/MenuList\";\nimport DessertList from \"./components/DessertList\";\nimport Footer from \"./components/Footer\";\n\nfunction App() {\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <Header />\n      <TodayBanner />\n      <MenuList />\n      <DessertList />\n      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/DessertList.tsx": "import OrderButton from \"./OrderButton\";\n\nfunction DessertList() {\n  return (\n    <section>\n      <h2 className=\"mt-10 text-center text-2xl font-bold text-amber-900\">\n        디저트\n      </h2>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">치즈케이크</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">6000원</p>\n        <OrderButton />\n      </div>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">쿠키</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">3000원</p>\n        <OrderButton />\n      </div>\n    </section>\n  );\n}\n\nexport default DessertList;\n",
+    "components/Footer.tsx": "function Footer() {\n  return (\n    <footer className=\"mt-10 text-center text-sm text-amber-700\">\n      우리구 커피로 1 · 전화 02-123-4567\n    </footer>\n  );\n}\n\nexport default Footer;\n",
+    "components/Header.tsx": "export default function Header() {\n  return (\n    <header>\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <p className=\"mt-2 text-center text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n    </header>\n  );\n}\n",
+    "components/MenuList.tsx": "import OrderButton from \"./OrderButton\";\n\nfunction MenuList() {\n  return (\n    <section>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">아메리카노</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">4500원</p>\n        <OrderButton />\n      </div>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">라떼</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">5000원</p>\n        <OrderButton />\n      </div>\n      <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n        <h2 className=\"text-2xl font-bold text-amber-900\">모카</h2>\n        <p className=\"mt-2 text-lg text-amber-700\">5500원</p>\n        <OrderButton />\n      </div>\n    </section>\n  );\n}\n\nexport default MenuList;\n",
+    "components/OrderButton.tsx": "function OrderButton() {\n  return (\n    <button className=\"mt-4 w-full rounded-full bg-amber-900 px-5 py-3 font-bold text-white\">\n      담기 +\n    </button>\n  );\n}\n\nexport default OrderButton;\n",
+    "components/TodayBanner.tsx": "function TodayBanner() {\n  return (\n    <p className=\"mx-auto mt-6 max-w-sm rounded-xl bg-amber-900 p-4 text-center font-bold text-white\">\n      오늘의 추천: 바닐라 라떼 10% 할인\n    </p>\n  );\n}\n\nexport default TodayBanner;\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "console": [
+    {
+     "type": "debug",
+     "text": "[vite] connecting..."
+    },
+    {
+     "type": "debug",
+     "text": "[vite] connected."
+    },
+    {
+     "type": "info",
+     "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+    }
+   ],
+   "dom": {
+    "h1": [
+     {
+      "tag": "h1",
+      "text": "우리 카페 메뉴",
+      "rect": [
+       40,
+       40,
+       480,
+       40
+      ]
+     }
+    ],
+    "header": [
+     {
+      "tag": "header",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       40,
+       480,
+       72
+      ]
+     }
+    ],
+    "section": [
+     {
+      "tag": "section",
+      "text": "아메리카노4500원담기 +라떼5000원담기 +모카5500원담기 +",
+      "rect": [
+       40,
+       216,
+       480,
+       594
+      ]
+     },
+     {
+      "tag": "section",
+      "text": "디저트치즈케이크6000원담기 +쿠키3000원담기 +",
+      "rect": [
+       40,
+       850,
+       480,
+       444
+      ]
+     }
+    ],
+    "card": [
+     {
+      "tag": "div",
+      "text": "아메리카노4500원담기 +",
+      "rect": [
+       88,
+       216,
+       384,
+       182
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "라떼5000원담기 +",
+      "rect": [
+       88,
+       422,
+       384,
+       182
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "모카5500원담기 +",
+      "rect": [
+       88,
+       628,
+       384,
+       182
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "치즈케이크6000원담기 +",
+      "rect": [
+       88,
+       906,
+       384,
+       182
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "쿠키3000원담기 +",
+      "rect": [
+       88,
+       1112,
+       384,
+       182
+      ]
+     }
+    ],
+    "button": [
+     {
+      "tag": "button",
+      "text": "담기 +",
+      "rect": [
+       113,
+       325,
+       334,
+       48
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기 +",
+      "rect": [
+       113,
+       531,
+       334,
+       48
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기 +",
+      "rect": [
+       113,
+       737,
+       334,
+       48
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기 +",
+      "rect": [
+       113,
+       1015,
+       334,
+       48
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기 +",
+      "rect": [
+       113,
+       1221,
+       334,
+       48
+      ]
+     }
+    ],
+    "footer": [
+     {
+      "tag": "footer",
+      "text": "우리구 커피로 1 · 전화 02-123-4567",
+      "rect": [
+       40,
+       1334,
+       480,
+       20
+      ]
+     }
+    ],
+    "p": [
+     {
+      "tag": "p",
+      "text": "매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       88,
+       480,
+       24
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "오늘의 추천: 바닐라 라떼 10% 할인",
+      "rect": [
+       88,
+       136,
+       384,
+       56
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "4500원",
+      "rect": [
+       113,
+       281,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5000원",
+      "rect": [
+       113,
+       487,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5500원",
+      "rect": [
+       113,
+       693,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "6000원",
+      "rect": [
+       113,
+       971,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "3000원",
+      "rect": [
+       113,
+       1177,
+       334,
+       28
+      ]
+     }
+    ],
+    "h2": [
+     {
+      "tag": "h2",
+      "text": "아메리카노",
+      "rect": [
+       113,
+       241,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "라떼",
+      "rect": [
+       113,
+       447,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "모카",
+      "rect": [
+       113,
+       653,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "디저트",
+      "rect": [
+       40,
+       850,
+       480,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "치즈케이크",
+      "rect": [
+       113,
+       931,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "쿠키",
+      "rect": [
+       113,
+       1137,
+       334,
+       32
+      ]
+     }
+    ],
+    "main": [
+     {
+      "tag": "main",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요오늘의 추천: 바닐라 라떼 ",
+      "rect": [
+       0,
+       0,
+       560,
+       1394
+      ]
+     }
+    ],
+    "body": 1394,
+    "unknown": []
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m283\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+  }
+ },
+ "chromium": "158.0.8127.88",
+ "devStart": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m2888\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+}

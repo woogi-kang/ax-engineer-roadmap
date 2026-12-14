@@ -1,0 +1,78 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-07T06:00:00Z"
+  },
+  "lists": "react",
+  "title": "React 3: 프로젝트 구조 읽기",
+  "order": [
+    "cover",
+    "toc",
+    "why",
+    "source",
+    "big",
+    "map",
+    "smallest",
+    "index",
+    "main",
+    "render",
+    "app",
+    "jsx",
+    "tsx",
+    "css",
+    "assets",
+    "package",
+    "config",
+    "build",
+    "vs",
+    "einroot",
+    "enoexport",
+    "etwo",
+    "eroot",
+    "efile",
+    "ewrongdir",
+    "xcafe",
+    "xtitle",
+    "xwhich",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "화면은 어디서 오나요",
+      "start": "why"
+    },
+    "p2": {
+      "description": "index.html → main.tsx → App.tsx",
+      "start": "index"
+    },
+    "p3": {
+      "description": "나머지 폴더와 설정 파일",
+      "start": "assets"
+    },
+    "p4": {
+      "description": "오류와 함정",
+      "start": "einroot"
+    },
+    "p5": {
+      "description": "실제 상황",
+      "start": "xcafe"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

@@ -1,0 +1,80 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-10-29T00:30:00Z"
+  },
+  "lists": "css",
+  "title": "커밋 전 변경 취소하기와 잠깐 보관하기",
+  "order": [
+    "cover",
+    "toc",
+    "why",
+    "map",
+    "r1",
+    "r2",
+    "r3",
+    "r-warn",
+    "s1",
+    "s2",
+    "s3",
+    "st0",
+    "st1",
+    "st-read",
+    "st2",
+    "st3",
+    "reset-vs",
+    "choose",
+    "pop-c",
+    "pop-r",
+    "t-1",
+    "team-flow",
+    "st-co",
+    "cheatsheet"
+  ],
+  "sections": {
+    "intro": {
+      "description": "언제 쓰는지, 네 칸 그림에서 보기",
+      "start": "cover"
+    },
+    "restore": {
+      "description": "git restore",
+      "start": "r1"
+    },
+    "staged": {
+      "description": "git restore --staged",
+      "start": "s1"
+    },
+    "stash": {
+      "description": "git stash",
+      "start": "st0"
+    },
+    "compare": {
+      "description": "비교하기",
+      "start": "reset-vs"
+    },
+    "errors": {
+      "description": "막힐 때",
+      "start": "pop-c"
+    },
+    "team": {
+      "description": "팀에서 쓰기",
+      "start": "team-flow"
+    },
+    "summary": {
+      "description": "한 장 요약",
+      "start": "cheatsheet"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

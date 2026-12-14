@@ -1,0 +1,94 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-10-29T05:00:00Z"
+  },
+  "lists": "css",
+  "title": "합치는 방법, 눈으로 비교하기",
+  "order": [
+    "cover",
+    "toc",
+    "why",
+    "map",
+    "story1",
+    "story2",
+    "ff",
+    "noff",
+    "split",
+    "merge",
+    "rb1",
+    "rb-hash",
+    "rb2",
+    "sq1",
+    "sq2",
+    "sq3",
+    "cmp",
+    "cmp-table",
+    "pl0",
+    "pl-none",
+    "pl-false",
+    "pl-true",
+    "pl-ff",
+    "pl-why",
+    "gh-btn",
+    "gh-res",
+    "cf-all",
+    "cf-rb",
+    "warn",
+    "trouble",
+    "ex1",
+    "ex2",
+    "ex3",
+    "cheatsheet"
+  ],
+  "sections": {
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "plain": {
+      "description": "갈라지지 않았을 때",
+      "start": "ff"
+    },
+    "split": {
+      "description": "갈라졌을 때",
+      "start": "split"
+    },
+    "compare": {
+      "description": "한눈에 비교",
+      "start": "cmp"
+    },
+    "pull": {
+      "description": "git pull",
+      "start": "pl0"
+    },
+    "github": {
+      "description": "GitHub PR 버튼",
+      "start": "gh-btn"
+    },
+    "trouble": {
+      "description": "충돌과 오류",
+      "start": "cf-all"
+    },
+    "examples": {
+      "description": "실제 상황 예제",
+      "start": "ex1"
+    },
+    "summary": {
+      "description": "정리",
+      "start": "cheatsheet"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

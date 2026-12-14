@@ -1,0 +1,82 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-09T05:00:00Z"
+  },
+  "lists": "js",
+  "title": "React 11: filter로 메뉴 걸러 보여 주기",
+  "order": [
+    "cover",
+    "toc",
+    "why",
+    "why2",
+    "big",
+    "smallest",
+    "rerender",
+    "table",
+    "prices",
+    "includes",
+    "search",
+    "cat",
+    "hide",
+    "full",
+    "truth",
+    "chain",
+    "count",
+    "shownstate",
+    "lag",
+    "derived",
+    "compare",
+    "ereturn",
+    "emap",
+    "eover",
+    "etrim",
+    "board",
+    "board2",
+    "picks",
+    "trouble",
+    "recap"
+  ],
+  "sections": {
+    "p2": {
+      "description": "filter 하나씩",
+      "start": "table"
+    },
+    "p3": {
+      "description": "조건 넓히기",
+      "start": "cat"
+    },
+    "p4": {
+      "description": "state가 아니라 계산",
+      "start": "shownstate"
+    },
+    "p5": {
+      "description": "오류와 함정",
+      "start": "ereturn"
+    },
+    "p6": {
+      "description": "실제 상황",
+      "start": "board"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

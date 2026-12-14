@@ -1,0 +1,741 @@
+{
+ "base87": {
+  "files": [
+   "App.tsx",
+   "components/Header.tsx",
+   "components/MenuList.tsx",
+   "components/MenuCard.tsx",
+   "components/OrderButton.tsx",
+   "components/Footer.tsx",
+   "data/menu.ts"
+  ],
+  "steps": [
+   {
+    "shot": "base87"
+   }
+  ]
+ },
+ "var": {
+  "files": [
+   "App.tsx",
+   "components/Header.tsx",
+   "components/MenuList.tsx",
+   "components/MenuCard.tsx",
+   "components/OrderButton.tsx",
+   "components/Footer.tsx",
+   "data/menu.ts"
+  ],
+  "steps": [
+   {
+    "shot": "var0"
+   },
+   {
+    "act": [
+     [
+      "click",
+      0,
+      "+",
+      3
+     ]
+    ],
+    "shot": "var3"
+   }
+  ]
+ },
+ "state": {
+  "files": [
+   "App.tsx",
+   "components/Header.tsx",
+   "components/MenuList.tsx",
+   "components/MenuCard.tsx",
+   "components/OrderButton.tsx",
+   "components/Footer.tsx",
+   "data/menu.ts"
+  ],
+  "steps": [
+   {
+    "shot": "state0"
+   },
+   {
+    "act": [
+     [
+      "click",
+      0,
+      "+",
+      3
+     ]
+    ],
+    "shot": "state3"
+   },
+   {
+    "act": [
+     [
+      "click",
+      2,
+      "+",
+      1
+     ]
+    ],
+    "shot": "state-each"
+   }
+  ]
+ },
+ "render": {
+  "files": [
+   "App.tsx",
+   "components/Header.tsx",
+   "components/MenuList.tsx",
+   "components/MenuCard.tsx",
+   "components/OrderButton.tsx",
+   "components/Footer.tsx",
+   "data/menu.ts"
+  ],
+  "steps": [
+   {
+    "shot": "render0"
+   },
+   {
+    "act": [
+     [
+      "click",
+      0,
+      "+",
+      1
+     ]
+    ],
+    "shot": "render1"
+   }
+  ]
+ },
+ "minus": {
+  "files": [
+   "App.tsx",
+   "components/Header.tsx",
+   "components/MenuList.tsx",
+   "components/MenuCard.tsx",
+   "components/OrderButton.tsx",
+   "components/Footer.tsx",
+   "data/menu.ts"
+  ],
+  "steps": [
+   {
+    "act": [
+     [
+      "click",
+      0,
+      "−",
+      2
+     ]
+    ],
+    "shot": "minus"
+   }
+  ]
+ },
+ "guard": {
+  "files": [
+   "App.tsx",
+   "components/Header.tsx",
+   "components/MenuList.tsx",
+   "components/MenuCard.tsx",
+   "components/OrderButton.tsx",
+   "components/Footer.tsx",
+   "data/menu.ts"
+  ],
+  "steps": [
+   {
+    "act": [
+     [
+      "click",
+      0,
+      "+",
+      1
+     ],
+     [
+      "click",
+      0,
+      "−",
+      3
+     ]
+    ],
+    "shot": "guard"
+   }
+  ]
+ },
+ "twice": {
+  "files": [
+   "App.tsx",
+   "components/Header.tsx",
+   "components/MenuList.tsx",
+   "components/MenuCard.tsx",
+   "components/OrderButton.tsx",
+   "components/Footer.tsx",
+   "data/menu.ts"
+  ],
+  "steps": [
+   {
+    "act": [
+     [
+      "click",
+      0,
+      "+2",
+      1
+     ]
+    ],
+    "shot": "twice1"
+   },
+   {
+    "act": [
+     [
+      "click",
+      0,
+      "+2",
+      1
+     ]
+    ],
+    "shot": "twice2"
+   }
+  ]
+ },
+ "prev": {
+  "files": [
+   "App.tsx",
+   "components/Header.tsx",
+   "components/MenuList.tsx",
+   "components/MenuCard.tsx",
+   "components/OrderButton.tsx",
+   "components/Footer.tsx",
+   "data/menu.ts"
+  ],
+  "steps": [
+   {
+    "act": [
+     [
+      "click",
+      0,
+      "+2",
+      1
+     ]
+    ],
+    "shot": "prev1"
+   },
+   {
+    "act": [
+     [
+      "click",
+      0,
+      "+2",
+      1
+     ]
+    ],
+    "shot": "prev2"
+   }
+  ]
+ },
+ "stale": {
+  "files": [
+   "App.tsx",
+   "components/Header.tsx",
+   "components/MenuList.tsx",
+   "components/MenuCard.tsx",
+   "components/OrderButton.tsx",
+   "components/Footer.tsx",
+   "data/menu.ts"
+  ],
+  "steps": [
+   {
+    "act": [
+     [
+      "click",
+      0,
+      "+",
+      3
+     ]
+    ],
+    "shot": "stale"
+   }
+  ]
+ },
+ "push": {
+  "files": [
+   "App.tsx",
+   "components/OrderLog.tsx"
+  ],
+  "steps": [
+   {
+    "act": [
+     [
+      "clickText",
+      "라떼 담기",
+      2
+     ]
+    ],
+    "shot": "push"
+   }
+  ]
+ },
+ "spread": {
+  "files": [
+   "App.tsx",
+   "components/OrderLog.tsx"
+  ],
+  "steps": [
+   {
+    "act": [
+     [
+      "clickText",
+      "라떼 담기",
+      2
+     ]
+    ],
+    "shot": "spread"
+   }
+  ]
+ },
+ "noangle": {
+  "files": [
+   "App.tsx",
+   "components/OrderLog.tsx"
+  ],
+  "steps": [
+   {
+    "shot": "noangle"
+   }
+  ]
+ },
+ "objbad": {
+  "files": [
+   "App.tsx",
+   "components/SizePicker.tsx"
+  ],
+  "steps": [
+   {
+    "shot": "obj0"
+   },
+   {
+    "act": [
+     [
+      "clickText",
+      "L로 바꾸기",
+      1
+     ]
+    ],
+    "shot": "objbad"
+   }
+  ]
+ },
+ "objgood": {
+  "files": [
+   "App.tsx",
+   "components/SizePicker.tsx"
+  ],
+  "steps": [
+   {
+    "act": [
+     [
+      "clickText",
+      "L로 바꾸기",
+      1
+     ]
+    ],
+    "shot": "objgood"
+   }
+  ]
+ },
+ "input": {
+  "files": [
+   "App.tsx",
+   "components/Header.tsx",
+   "components/MenuList.tsx",
+   "components/MenuCard.tsx",
+   "components/OrderButton.tsx",
+   "components/Footer.tsx",
+   "data/menu.ts"
+  ],
+  "steps": [
+   {
+    "shot": "input0"
+   },
+   {
+    "act": [
+     [
+      "type",
+      "라떼"
+     ]
+    ],
+    "shot": "input1"
+   }
+  ]
+ },
+ "search": {
+  "files": [
+   "App.tsx",
+   "components/Header.tsx",
+   "components/MenuList.tsx",
+   "components/MenuCard.tsx",
+   "components/OrderButton.tsx",
+   "components/Footer.tsx",
+   "data/menu.ts"
+  ],
+  "steps": [
+   {
+    "act": [
+     [
+      "type",
+      "라"
+     ]
+    ],
+    "shot": "search1"
+   },
+   {
+    "act": [
+     [
+      "fill",
+      ""
+     ],
+     [
+      "type",
+      "카"
+     ]
+    ],
+    "shot": "search2"
+   }
+  ]
+ },
+ "novalue": {
+  "files": [
+   "App.tsx",
+   "components/Header.tsx",
+   "components/MenuList.tsx",
+   "components/MenuCard.tsx",
+   "components/OrderButton.tsx",
+   "components/Footer.tsx",
+   "data/menu.ts"
+  ],
+  "steps": [
+   {
+    "act": [
+     [
+      "type",
+      "라"
+     ]
+    ],
+    "shot": "novalue"
+   }
+  ]
+ },
+ "empty": {
+  "files": [
+   "App.tsx",
+   "components/Header.tsx",
+   "components/MenuList.tsx",
+   "components/MenuCard.tsx",
+   "components/OrderButton.tsx",
+   "components/Footer.tsx",
+   "data/menu.ts"
+  ],
+  "steps": [
+   {
+    "act": [
+     [
+      "type",
+      "딸기"
+     ]
+    ],
+    "shot": "empty"
+   }
+  ]
+ },
+ "effects": {
+  "files": [
+   "App.tsx",
+   "components/Effects.tsx"
+  ],
+  "steps": [
+   {
+    "shot": "fx0"
+   },
+   {
+    "act": [
+     [
+      "clickText",
+      "+",
+      1
+     ]
+    ],
+    "shot": "fx1"
+   },
+   {
+    "act": [
+     [
+      "clickText",
+      "얼음",
+      1
+     ]
+    ],
+    "shot": "fx2"
+   }
+  ]
+ },
+ "title": {
+  "files": [
+   "App.tsx",
+   "components/Header.tsx",
+   "components/MenuList.tsx",
+   "components/MenuCard.tsx",
+   "components/OrderButton.tsx",
+   "components/Footer.tsx",
+   "data/menu.ts"
+  ],
+  "steps": [
+   {
+    "shot": "title0"
+   },
+   {
+    "act": [
+     [
+      "type",
+      "모카"
+     ]
+    ],
+    "shot": "title1"
+   }
+  ]
+ },
+ "timerbad": {
+  "files": [
+   "App.tsx",
+   "components/WaitTimer.tsx"
+  ],
+  "steps": [
+   {
+    "act": [
+     [
+      "wait",
+      3300
+     ]
+    ],
+    "shot": "timerbad"
+   }
+  ]
+ },
+ "timergood": {
+  "files": [
+   "App.tsx",
+   "components/WaitTimer.tsx"
+  ],
+  "steps": [
+   {
+    "act": [
+     [
+      "wait",
+      3300
+     ]
+    ],
+    "shot": "timergood"
+   }
+  ]
+ },
+ "cleanlog": {
+  "files": [
+   "App.tsx",
+   "components/WaitTimer.tsx"
+  ],
+  "steps": [
+   {
+    "act": [
+     [
+      "wait",
+      1300
+     ]
+    ],
+    "shot": "cleanlog"
+   }
+  ]
+ },
+ "loopbody": {
+  "files": [
+   "App.tsx",
+   "components/Header.tsx",
+   "components/MenuList.tsx",
+   "components/MenuCard.tsx",
+   "components/OrderButton.tsx",
+   "components/Footer.tsx",
+   "data/menu.ts"
+  ],
+  "steps": [
+   {
+    "shot": "loopbody"
+   }
+  ]
+ },
+ "loopfx": {
+  "files": [
+   "App.tsx",
+   "components/Header.tsx",
+   "components/MenuList.tsx",
+   "components/MenuCard.tsx",
+   "components/OrderButton.tsx",
+   "components/Footer.tsx",
+   "data/menu.ts"
+  ],
+  "steps": [
+   {
+    "act": [
+     [
+      "wait",
+      1500
+     ]
+    ],
+    "shot": "loopfx"
+   }
+  ]
+ },
+ "loopfixed": {
+  "files": [
+   "App.tsx",
+   "components/Header.tsx",
+   "components/MenuList.tsx",
+   "components/MenuCard.tsx",
+   "components/OrderButton.tsx",
+   "components/Footer.tsx",
+   "data/menu.ts"
+  ],
+  "steps": [
+   {
+    "act": [
+     [
+      "click",
+      0,
+      "+",
+      1
+     ]
+    ],
+    "shot": "loopfixed"
+   }
+  ]
+ },
+ "noimport": {
+  "files": [
+   "App.tsx",
+   "components/Header.tsx",
+   "components/MenuList.tsx",
+   "components/MenuCard.tsx",
+   "components/OrderButton.tsx",
+   "components/Footer.tsx",
+   "data/menu.ts"
+  ],
+  "steps": [
+   {
+    "shot": "noimport"
+   }
+  ]
+ },
+ "callclick": {
+  "files": [
+   "App.tsx",
+   "components/Header.tsx",
+   "components/MenuList.tsx",
+   "components/MenuCard.tsx",
+   "components/OrderButton.tsx",
+   "components/Footer.tsx",
+   "data/menu.ts"
+  ],
+  "steps": [
+   {
+    "shot": "callclick"
+   }
+  ]
+ },
+ "final": {
+  "files": [
+   "App.tsx",
+   "components/Header.tsx",
+   "components/MenuList.tsx",
+   "components/MenuCard.tsx",
+   "components/OrderButton.tsx",
+   "components/Footer.tsx",
+   "data/menu.ts"
+  ],
+  "steps": [
+   {
+    "shot": "final0"
+   },
+   {
+    "act": [
+     [
+      "click",
+      0,
+      "+",
+      2
+     ],
+     [
+      "click",
+      2,
+      "+",
+      1
+     ]
+    ],
+    "shot": "final1"
+   },
+   {
+    "act": [
+     [
+      "type",
+      "모"
+     ]
+    ],
+    "shot": "final2"
+   },
+   {
+    "act": [
+     [
+      "fill",
+      ""
+     ]
+    ],
+    "shot": "final3"
+   }
+  ]
+ },
+ "banner": {
+  "files": [
+   "App.tsx",
+   "components/Header.tsx",
+   "components/MenuList.tsx",
+   "components/MenuCard.tsx",
+   "components/OrderButton.tsx",
+   "components/Footer.tsx",
+   "data/menu.ts",
+   "components/TodayPick.tsx"
+  ],
+  "steps": [
+   {
+    "act": [
+     [
+      "wait",
+      300
+     ]
+    ],
+    "shot": "banner0"
+   },
+   {
+    "act": [
+     [
+      "wait",
+      3000
+     ]
+    ],
+    "shot": "banner1"
+   },
+   {
+    "act": [
+     [
+      "wait",
+      3000
+     ]
+    ],
+    "shot": "banner2"
+   }
+  ]
+ }
+}

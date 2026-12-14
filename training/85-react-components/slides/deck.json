@@ -1,0 +1,89 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-07T15:00:00Z"
+  },
+  "lists": "js",
+  "title": "React 6: 컴포넌트 만들고 나누기",
+  "order": [
+    "cover",
+    "toc",
+    "why",
+    "miss",
+    "big",
+    "smallest",
+    "oneplace",
+    "folder",
+    "export",
+    "import",
+    "split",
+    "exportfn",
+    "nested",
+    "named",
+    "twoways",
+    "vs",
+    "under",
+    "over",
+    "right",
+    "rule",
+    "epath",
+    "epath2",
+    "enoexport",
+    "ebraces",
+    "elower",
+    "eroots",
+    "enoreturn",
+    "xbanner",
+    "xdessert",
+    "xrestyle",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "왜 나누나요",
+      "start": "why"
+    },
+    "p2": {
+      "description": "파일로 떼어 내기",
+      "start": "folder"
+    },
+    "p3": {
+      "description": "두 가지 내보내기",
+      "start": "named"
+    },
+    "p4": {
+      "description": "얼마나 나눌까요",
+      "start": "under"
+    },
+    "p5": {
+      "description": "오류와 함정",
+      "start": "epath"
+    },
+    "p6": {
+      "description": "실제 상황",
+      "start": "xbanner"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}
