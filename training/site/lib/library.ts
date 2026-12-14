@@ -2,6 +2,7 @@
 // case.json, research/*.json, 월간 채용 JSON과 문서 표를 읽어요. 값은 레포에 있는 것만 써요.
 // 코드값을 한국어로 바꾸는 이름은 레포 문서의 "코드 읽는 법" 표에서 가져오고, 표가 없는 것만 여기 적어요.
 import fs from "node:fs";
+import { readAdditions, type Job } from "./hiring";
 import path from "node:path";
 import { RM, roadmap, readRm, readRmJson, existsRm, sections, strip, type RoadmapCase } from "./roadmap";
 
@@ -390,8 +391,8 @@ function build() {
   const capLede = strip(capSec.split("\n\n")[0] ?? "");
   const failMeta = { checked: fj.checked_at, patterns: sectionOf(fmd, /^반복되는 실패 원인/)?.body.split("\n\n").slice(2).join("\n\n") ?? "" };
 
-  /* 월간 채용 현황 */
-  type Posting = { id: string; company: string; title_original: string; role_type: string; start_date: string | null; start_basis: string; deadline: string | null; status: string; status_basis: string; employment: string; location: string; experience: string; tags: string[]; url: string | null; possible_duplicate_of?: string | null };
+  /* 채용 현황 */
+  type Posting = { id: string; company: string; title_original: string; role_type: string; deadline: string | null; status: string; employment: string; location: string; experience: string; tags: string[]; url: string | null };
   type Month = { month: string; window: { from: string; to: string }; checked_at: string; queries: string[]; platforms: { name: string; status: string; note: Ko }[]; postings: Posting[]; held: unknown[]; excluded: { reason: string }[] };
   const hdir = path.join(RM, "research/hiring-monthly");
   const months: Month[] = fs.existsSync(hdir)
@@ -407,6 +408,7 @@ function build() {
   const ROLE_KO: Record<string, string> = { ax: "AX", "ai-agent": "AI Agent", fde: "FDE" };
   const PLATFORM_KO: Record<string, string> = { jobkorea: "잡코리아", saramin: "사람인", wanted: "원티드", linkedin: "링크드인" };
   const TAG_KO: Record<string, string> = { "project-or-freelance": "프로젝트·프리랜서", "company-undisclosed": "기업명 비공개", "training-matching": "교육기관 매칭" };
+  const { annotations, supplement } = readAdditions();
   const hiring = months.map((m) => ({
     month: m.month,
     from: m.window.from,
@@ -416,21 +418,21 @@ function build() {
     platforms: m.platforms.map((p) => ({ name: PLATFORM_KO[p.name] ?? p.name, collected: p.status === "collected", note: p.note.ko })),
     held: m.held.length,
     excluded: m.excluded.length,
-    postings: m.postings.map((p) => ({
+    postings: m.postings.map((p): Job => ({
+      ...annotations[p.id],
+      checked: m.checked_at,
       id: p.id,
       company: p.company,
       title: p.title_original,
       role: p.role_type,
-      start: p.start_date ?? "",
       deadline: p.deadline ?? "",
-      open: p.status === "open",
       status: p.status,
       employment: p.employment,
       location: p.location,
       experience: p.experience,
       tags: p.tags,
       url: p.url,
-      dup: p.possible_duplicate_of ?? "",
+      removed: p.url === null,
     })),
   }));
 
@@ -451,6 +453,8 @@ function build() {
     evidShort: (e: string) => EVID_SHORT[EVID_CODE[e]] ?? e,
     evidMean: (e: string) => evidMean[EVID_CODE[e]] ?? "",
     hiring,
+    supplement,
+    hiringTotal: hiring.reduce((n, m) => n + m.postings.length, supplement.added.length + supplement.examples.length),
     hiringMd: { scope: hsec(/^수집 범위/), roles: hsec(/^직무 범위/), status: hsec(/^분류와 상태/), limits: hsec(/^한계/) },
     ROLE_KO,
     TAG_KO,

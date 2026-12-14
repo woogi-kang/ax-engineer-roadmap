@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { ChevronDown, ChevronRight, Search } from "lucide-react";
+import type { Job } from "@/lib/hiring";
 import type { library } from "@/lib/library";
 import type { projects } from "@/lib/ax";
 import styles from "./jobs.module.css";
@@ -12,17 +13,17 @@ const practice: Record<Role, { project: typeof projects[number]["slug"]; title: 
   "ai-agent": { project: "support", title: "고객 문의에 자동으로 답할 범위 정하기" },
   fde: { project: "intranet", title: "직원 권한에 맞춰 사내 규정 검색하기" },
 };
-const statuses: Record<string, string> = { open: "모집 중", closed: "마감", unknown: "미확인" };
+const statuses: Record<string, string> = { open: "모집 중", application: "지원 표시", closed: "마감", unknown: "미확인" };
 type Month = ReturnType<typeof library>["hiring"][number] & { source: string };
-type Posting = Month["postings"][number];
+type Supplement = ReturnType<typeof library>["supplement"];
 type Labels = { roles: Record<string, string>; tags: Record<string, string> };
 
-function Breakdown({ title, items }: { title: string; items: string[] }) {
+function Breakdown({ title, items, limit = 3 }: { title: string; items: string[]; limit?: number }) {
   const counts = new Map<string, number>();
   for (const item of items) counts.set(item, (counts.get(item) ?? 0) + 1);
   const unknown = counts.get("미확인");
   counts.delete("미확인");
-  const rows = [...counts].sort((a, b) => b[1] - a[1]).slice(0, 3);
+  const rows = [...counts].sort((a, b) => b[1] - a[1]).slice(0, limit);
   return (
     <div>
       <h2>{title}{unknown && <small>미확인 {unknown}건</small>}</h2>
@@ -41,40 +42,95 @@ function Breakdown({ title, items }: { title: string; items: string[] }) {
   );
 }
 
-function Listing({ job, roles, tags }: { job: Posting } & Labels) {
-  const deadline = job.deadline === "rolling" ? "상시 채용" : `마감일 ${job.deadline || "미확인"}`;
+function Listing({ job, roles, tags, monthly }: { job: Job; monthly: boolean } & Labels) {
+  const deadline = job.deadline === "rolling" ? "상시 채용" : job.deadline.replace(/ *; */g, " · ");
+  const monthlyDeadline = job.deadline === "rolling" ? deadline : `마감일 ${deadline || "미확인"}`;
+  const extra = job.follow_up;
+  const sources = extra?.cross_sources ?? job.crossSources ?? [];
+  const showDetails = job.family || job.evidence || job.note || extra || sources.length > 0 || job.signal_id;
   return (
     <li data-id={job.id}>
-      <span className={styles.role}>{roles[job.role] ?? job.role}</span>
+      <span className={styles.role}>{roles[job.role]}</span>
       <div>
         {job.url ? <a href={job.url} target="_blank" rel="noopener noreferrer">
           {job.title}
-        </a> : <strong>{job.title} <small>원문 삭제</small></strong>}
+        </a> : <strong>{job.title} <small>{job.removed ? "원문 삭제" : "원문 주소 미확인"}</small></strong>}
         <p>
-          <b>{job.company}</b><span>{job.location}</span><span>{job.experience}</span><span>{job.employment}</span>
+          <b>{job.company}</b>
+          {job.location !== "미확인" && <span>{job.location}</span>}
+          {job.experience && <span>{job.experience}</span>}
+          {job.level && !job.experience?.includes(job.level) && <span>{job.level}</span>}
+          {job.employment !== "미확인" && <span>{job.employment}</span>}
           {job.tags.map((tag) => <span key={tag}>{tags[tag] ?? tag}</span>)}
         </p>
+        {!monthly && deadline && <p>마감 조건 {deadline}</p>}
+        {!monthly && !showDetails && <small className={styles.id}>{job.id}</small>}
+        {showDetails && <details className={styles.evidence}>
+          <summary>확인 내용과 출처</summary>
+          <p>{job.id}{job.signal_id && ` · 직무 해설 ${job.signal_id}`}</p>
+          {job.family && <p>{job.family}{job.relevance && ` · 관련도 ${job.relevance}`}</p>}
+          {job.published && <p>게시일 {job.published}</p>}
+          {job.evidence && <p>{job.evidence}</p>}
+          {job.note && <p>{job.note.replace(/ *; */g, " · ")}</p>}
+          {extra && <p>{extra.checked_at} {extra.evidence} · 마감 조건 {extra.deadline} · {extra.id}</p>}
+          {sources.length > 0 && <p>교차 출처 {sources.map((source) =>
+            source.startsWith("https://") ? <a key={source} href={source} target="_blank" rel="noopener noreferrer">
+              {new URL(source).hostname.replace(/^www\./, "")}
+            </a> : <span key={source}>{source}</span>
+          )}</p>}
+        </details>}
       </div>
       <div className={styles.date}>
-        <span>{job.open ? deadline : statuses[job.status] ?? "미확인"}</span>
-        {!job.open && job.deadline && <small>{deadline}</small>}
-        <small>{job.id}</small>
+        {monthly ? <>
+          <span>{job.status === "open" ? monthlyDeadline : statuses[job.status]}</span>
+          {job.status !== "open" && deadline && <small>{monthlyDeadline}</small>}
+          <small>{job.id}</small>
+        </> : <>
+          <span>{job.status === "open" ? "당시 모집 중" : statuses[job.status]}</span>
+          <time dateTime={job.checked}>{job.checked} 확인</time>
+        </>}
       </div>
     </li>
   );
 }
 
-export default function Jobs({ months, roles, tags, children }: { months: Month[]; children: React.ReactNode } & Labels) {
-  const [month, setMonth] = useState(months[0]);
-  const [role, setRole] = useState<Role | "">("");
+type Props = Labels & {
+  months: Month[];
+  supplement: Supplement;
+  additionsSource: string;
+  children: React.ReactNode;
+};
+
+export default function Jobs({ months, supplement, additionsSource, roles: monthlyRoles, tags, children }: Props) {
+  const [view, setView] = useState("all");
+  const [role, setRole] = useState("");
   const [status, setStatus] = useState("");
   const [query, setQuery] = useState("");
-  const jobs = month.postings;
-  const exercise = role && practice[role];
+  const { added, examples } = supplement;
+  const all = useMemo(() => {
+    const historical = months.flatMap((m) => m.postings).map((job) => {
+      const update = job.follow_up;
+      if (!update) return job;
+      return {
+        ...job, checked: update.checked_at, deadline: update.deadline ?? "", status: update.status,
+        note: `${job.checked} 월간 조사에서 확인한 마감일은 ${job.deadline}이었어요.`,
+      };
+    });
+    return [...added, ...historical, ...examples].sort((a, b) => b.checked.localeCompare(a.checked));
+  }, [added, months, examples]);
+  const views = [
+    { key: "all", name: "전체", count: all.length },
+    { key: "added", name: "추가 수집", count: added.length },
+    ...months.map((m) => ({ key: m.month, name: `${m.month.slice(0, 4)}년 ${Number(m.month.slice(5))}월`, count: m.postings.length })),
+  ];
+  const month = months.find((m) => m.month === view);
+  const jobs = month ? month.postings : view === "added" ? added : all;
+  const roles: Record<string, string> = month ? monthlyRoles : { ...monthlyRoles, other: "기타" };
+  const exercise = role === "ax" || role === "ai-agent" || role === "fde" ? practice[role] : undefined;
   const statusCounts = Object.entries(statuses).map(([key, name]) => ({
     key, name, count: jobs.filter((p) => p.status === key).length,
-  }));
-  const sources = month.platforms.filter((p) => p.collected).map((p) => p.name);
+  })).filter((s) => s.count);
+  const sources = month?.platforms.filter((p) => p.collected).map((p) => p.name).join(", ");
   const tagSummary = Object.entries(tags).flatMap(([key, name]) => {
     const count = jobs.filter((p) => p.tags.includes(key)).length;
     return count ? [`${name} ${count}건`] : [];
@@ -82,7 +138,8 @@ export default function Jobs({ months, roles, tags, children }: { months: Month[
   const words = query.toLowerCase().trim().split(/\s+/);
   const results = jobs.filter((p) => {
     if ((role && p.role !== role) || (status && p.status !== status)) return false;
-    const text = [p.id, p.company, p.title, roles[p.role], p.location, p.experience, p.employment].join(" ").toLowerCase();
+    const text = [p.id, p.company, p.title, roles[p.role], p.location, p.experience, p.employment, p.checked,
+      p.family, p.level, p.relevance, p.signal_id, p.organization_id, p.follow_up?.id].join(" ").toLowerCase();
     return words.every((word) => text.includes(word));
   });
   function clearFilters() {
@@ -94,40 +151,47 @@ export default function Jobs({ months, roles, tags, children }: { months: Month[
   return (
     <>
       <div className={styles.head}>
-        <div className={styles.months} role="group" aria-label="수집 월">
-          {months.map((m) => (
-            <button type="button" key={m.month} value={m.month} aria-pressed={m.month === month.month}
-              onClick={() => { setMonth(m); clearFilters(); }}>
-              {m.month.slice(0, 4)}년 {Number(m.month.slice(5))}월 <b>{m.postings.length}건</b>
+        <div className={styles.months} role="group" aria-label="수집 월과 범위">
+          {views.filter((v) => v.count).map((v) => (
+            <button type="button" key={v.key} value={v.key} aria-pressed={v.key === view}
+              onClick={() => { setView(v.key); clearFilters(); }}>
+              {v.name} <b>{v.count}건</b>
             </button>
           ))}
         </div>
       </div>
       <p className={styles.source}>
-        접수 시작일 {month.from} ~ {month.to}
-        <span>수집 당시 {statusCounts.filter((s) => s.count).map((s) => `${s.name} ${s.count}건`).join(", ")}</span>
+        {month ? `접수 시작일 ${month.from} ~ ${month.to}` : `국내외 공고 · 확인일 ${jobs.at(-1)?.checked} ~ ${jobs[0]?.checked}`}
+        <span>수집 당시 {statusCounts.map((s) => `${s.name} ${s.count}건`).join(", ")}</span>
       </p>
-      <section className={styles.charts} aria-label="월별 공고 분포">
-        <Breakdown title="직무" items={jobs.map((p) => roles[p.role])} />
-        <Breakdown title="근무지 상위 3곳" items={jobs.map((p) => p.location.split(" ")[0] || "미확인")} />
-        <Breakdown title="고용 형태 상위 3개" items={jobs.map((p) => p.employment.split("·")[0].split("(")[0].trim())} />
+      <section className={styles.charts} aria-label="공고 분포">
+        <Breakdown title="직무" limit={4} items={jobs.map((p) => roles[p.role])} />
+        <Breakdown title="근무지 상위 3곳" items={jobs.map((p) => p.location.startsWith("Seoul,") ? "서울" : p.location.split(/[ (·;]/)[0] || "미확인")} />
+        <Breakdown title="고용 형태 상위 3개" items={jobs.map((p) => p.employment.split(/[·([]/)[0].trim() || "미확인")} />
       </section>
       <details className={styles.method}>
         <summary>수집 범위와 출처 <ChevronDown size={16} aria-hidden /></summary>
-        <p>국내 근무 공고를 모았어요. 접수 시작일이 없으면 공고 번호로 기간을 추정했어요. 범위 밖 {month.excluded}건과 보류 {month.held}건은 뺐어요.</p>
-        <p>재게시와 프로젝트 공고가 섞여 있어요. 이 건수만으로 국내 채용 시장의 규모나 증감을 판단하기는 어려워요.</p>
-        <p>공고 제목에서 FDE, AI Agent 순으로 직무를 구분하고 나머지는 AX로 분류했어요. 고용 형태는 첫 번째 표기를 사용했어요.</p>
+        {month ? <>
+          <p>국내 근무 공고를 모았어요. 접수 시작일이 없으면 공고 번호로 기간을 추정했어요. 범위 밖 {month.excluded}건과 보류 {month.held}건은 뺐어요.</p>
+          <p>공고 제목에서 FDE, AI Agent 순으로 직무를 구분하고 나머지는 AX로 분류했어요. 고용 형태는 첫 번째 표기를 사용했어요.</p>
+          <p>검색어는 {month.queries.join(", ")}입니다.</p>
+          <ul>{month.platforms.map((p) => <li key={p.name}><b>{p.name} · {p.collected ? "수집" : "미수집"}</b> {p.note}</li>)}</ul>
+        </> : <>
+          {view === "all" && <p>월별 공고 {all.length - added.length - examples.length}건과 직무 해설에서만 다룬 {examples.length}건에 국내외 공고 {added.length}건을 더했어요. 같은 공고 번호는 한 번만 셌어요.</p>}
+          <p>추가 수집분은 확인일순으로 정리했어요. 보류 {supplement.held}건과 미채택 {supplement.excluded}건은 목록에서 뺐어요. 월간 통계는 국내 근무 공고의 접수 시작일을 기준으로 집계해요.</p>
+          <p>지원 표시는 확인 당시에 지원 버튼이나 접수 경로가 보였다는 뜻이에요. 공고만 공개된 경우에는 접수 여부를 미확인으로 표시했어요.</p>
+          <p>추가 공고는 제목과 직무군을 보고 FDE, AI Agent, AX 순으로 분류했어요. 세 직무에 속하지 않거나 직무를 알 수 없으면 기타로 표시해요.</p>
+        </>}
+        <p>재게시와 프로젝트 공고가 섞여 있어요. 이 건수만으로 채용 시장의 규모나 증감을 판단하기는 어려워요.</p>
         {tagSummary.length > 0 && <p>{tagSummary.join(" · ")}</p>}
-        <p>검색어: {month.queries.join(", ")}</p>
-        <ul>{month.platforms.map((p) => <li key={p.name}><b>{p.name} · {p.collected ? "수집" : "미수집"}</b> {p.note}</li>)}</ul>
         <div className="tw">
           <table>
-            <thead><tr><th>직무</th>{Object.values(statuses).map((name) => <th key={name}>{name}</th>)}</tr></thead>
+            <thead><tr><th>직무</th>{statusCounts.map(({ key, name }) => <th key={key}>{name}</th>)}</tr></thead>
             <tbody>
               {Object.entries(roles).map(([key, name]) => (
                 <tr key={key}>
                   <th scope="row">{name}</th>
-                  {Object.keys(statuses).map((status) => (
+                  {statusCounts.map(({ key: status }) => (
                     <td key={status}>{jobs.filter((p) => p.role === key && p.status === status).length}건</td>
                   ))}
                 </tr>
@@ -135,13 +199,13 @@ export default function Jobs({ months, roles, tags, children }: { months: Month[
             </tbody>
           </table>
         </div>
-        <a href={month.source}>월별 원자료</a>
+        {month ? <a href={month.source}>월별 원자료</a> : <a href={additionsSource}>추가 수집 원자료</a>}
         {children}
       </details>
       <section aria-labelledby="job-heading">
         <div className={styles.listHead}>
           <h2 className={styles.title} id="job-heading">공고 목록</h2>
-          <p id="job-source">{sources.join(", ")} · {month.checked} 기준이에요. 지금 모집 중인지는 원문에서 확인해 주세요.</p>
+          <p id="job-source">{month ? `${sources} · ${month.checked} 기준이에요.` : "공고별 확인일이 달라요."} 지금 모집 중인지는 원문에서 확인해 주세요.</p>
         </div>
         <div className={styles.controls}>
           <label>
@@ -156,7 +220,7 @@ export default function Jobs({ months, roles, tags, children }: { months: Month[
           <select aria-label="확인 당시 모집 상태" aria-describedby="job-source" value={status} onChange={(e) => setStatus(e.target.value)}>
             <option value="">당시 모집 상태</option>
             {statusCounts.map(({ key, name, count }) => (
-              count || key !== "unknown" ? <option key={key} value={key}>{name} {count}건</option> : null
+              <option key={key} value={key}>{name} {count}건</option>
             ))}
           </select>
           <span className={styles.count} role="status">{results.length}건</span>
@@ -165,7 +229,7 @@ export default function Jobs({ months, roles, tags, children }: { months: Month[
           {roles[role]} 실습: {exercise.title} <ChevronRight size={16} aria-hidden />
         </a>}
         <ul className={styles.list} id="job-list">
-          {results.map((job) => <Listing job={job} roles={roles} tags={tags} key={job.id} />)}
+          {results.map((job) => <Listing monthly={!!month} job={job} roles={roles} tags={tags} key={job.id} />)}
         </ul>
         {!results.length && <div className={styles.empty}>
           <p>조건에 맞는 공고가 없어요.</p>

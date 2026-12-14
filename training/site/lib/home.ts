@@ -1,10 +1,11 @@
 // 홈과 사례와 자료 화면이 같이 쓰는 숫자와 시작 타일이에요. 숫자는 두 레포에 있는 값만 세요.
+import { library } from "./library";
 import { roadmap } from "./roadmap";
 import type { LibKey } from "./site";
 
 export function libCounts(): Record<LibKey, number> {
   const r = roadmap();
-  return { cases: r.cases.length, public: r.publicCases.length, failures: r.failures.length, templates: r.templates.length, jobs: r.hiringTotal };
+  return { cases: r.cases.length, public: r.publicCases.length, failures: r.failures.length, templates: r.templates.length, jobs: library().hiringTotal };
 }
 
 /** 단계 카드 아래 한 줄: "기술 7영역"처럼 */
