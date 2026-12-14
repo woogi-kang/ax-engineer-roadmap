@@ -1,36 +1,20 @@
-// 코드 칸에 IDE처럼 문법 색을 입히는 rehype 플러그인이에요(빌드할 때 한 번, 브라우저에서는 아무것도 안 돌아요).
-// 색 이름만 CSS 변수(--syn-*, app/tokens.css)로 넣어서 밝은 화면과 어두운 화면이 같은 HTML을 써요.
+// 코드 칸에 VS Code처럼 문법 색을 입히는 rehype 플러그인이에요(빌드할 때 한 번, 브라우저에서는 아무것도 안 돌아요).
+// 코드 칸은 밝은 화면에서도 어두운 판(VS Code Dark+)이라, 테마는 dark-plus 하나만 써요. 색은 shiki가 span마다 적어 줘요.
 // pre와 code의 속성(language- 이름)은 그대로 두고 안쪽 글자만 색 칸(span)으로 바꿔요. 복사 버튼은 textContent를 읽어서 글자만 복사돼요.
-import { createHighlighter, type Highlighter, type ThemeRegistration } from "shiki";
+// 언어 표시가 없는 코드 칸은 출력이나 그림이에요. 프롬프트(~ $, shop=#, >>>)가 있는 줄만 명령 색을 입혀요.
+import { createHighlighter, type Highlighter, type BundledLanguage } from "shiki";
 import { visit } from "unist-util-visit";
 import { toString } from "hast-util-to-string";
 import type { Root, Element, ElementContent } from "hast";
 
-// 색 대신 CSS 변수를 적은 테마예요. 실습 편집기(practice.css의 tok-*)와 같은 묶음으로 나눴어요.
-const v = (k: string) => `var(--syn-${k})`;
-const theme: ThemeRegistration = {
-  name: "site",
-  type: "light",
-  colors: { "editor.foreground": v("fg"), "editor.background": "transparent" },
-  tokenColors: [
-    { settings: { foreground: v("fg") } },
-    { scope: ["comment", "punctuation.definition.comment"], settings: { foreground: v("cm"), fontStyle: "italic" } },
-    { scope: ["punctuation", "keyword.operator", "meta.brace"], settings: { foreground: v("pn") } },
-    { scope: ["keyword", "storage", "keyword.operator.logical", "keyword.operator.word", "keyword.operator.new"], settings: { foreground: v("kw") } },
-    { scope: ["string", "string.unquoted.plain.out.yaml", "punctuation.definition.string"], settings: { foreground: v("str") } },
-    // 터미널 명령 뒤의 낱말(run, my-pg 같은 인자)은 글자색 그대로예요. 명령 이름과 옵션만 색을 달리해요
-    { scope: ["string.unquoted.argument.shell"], settings: { foreground: v("fg") } },
-    { scope: ["constant.numeric", "constant.language", "constant.character", "support.constant"], settings: { foreground: v("num") } },
-    { scope: ["entity.name.tag", "support.type.property-name"], settings: { foreground: v("num") } },
-    { scope: ["entity.name.function", "support.function", "entity.name.command", "meta.function-call.generic", "entity.name.type", "entity.other.inherited-class", "support.class"], settings: { foreground: v("fn") } },
-    { scope: ["constant.other.option", "variable.parameter", "variable.other.normal.shell", "variable.other.readwrite"], settings: { foreground: v("var") } },
-  ],
-};
-const LANGS = ["bash", "python", "sql", "yaml", "json", "powershell", "nginx", "html", "markdown", "css", "javascript", "typescript", "tsx"] as const;
-const ALIAS: Record<string, string> = { sh: "bash", shell: "bash", console: "bash", py: "python", yml: "yaml", ps: "powershell", md: "markdown", js: "javascript", ts: "typescript" };
+const THEME = "dark-plus";
+/** 터미널 기록의 프롬프트 색(VS Code 터미널의 초록 계열) */
+const PROMPT = "#4EC9B0";
+const LANGS = ["bash", "python", "sql", "yaml", "json", "powershell", "nginx", "html", "markdown", "css", "javascript", "typescript", "tsx", "jsx"] as const;
+const ALIAS: Record<string, string> = { sh: "bash", shell: "bash", console: "bash", py: "python", yml: "yaml", ps: "powershell", md: "markdown", "`markdown": "markdown", js: "javascript", ts: "typescript" };
 
 let hl: Promise<Highlighter> | null = null;
-const getHl = () => (hl ??= createHighlighter({ themes: [theme], langs: [...LANGS] }));
+const getHl = () => (hl ??= createHighlighter({ themes: [THEME], langs: [...LANGS] }));
 
 /** 명령 카드처럼 언어 표시가 없는 한 줄 코드의 언어를 짐작해요. 모르면 색을 안 입혀요. */
 export function guessLang(code: string): string | null {
@@ -48,27 +32,104 @@ function langOf(code: Element): string | null {
   return (LANGS as readonly string[]).includes(l) ? l : null;
 }
 
+/** 줄 끝 설명(#, //, --)의 시작 칸을 맞춰요. 원문 띄어쓰기가 줄마다 달라 설명이 들쭉날쭉해 보이던 것을 고쳐요. */
+export function alignComments(code: string, lang: string): string {
+  const mark = lang === "sql" ? "--" : ["javascript", "typescript", "tsx", "jsx", "json", "css"].includes(lang) ? "//" : "#";
+  if (!["bash", "python", "sql", "yaml", "powershell", "javascript", "typescript", "tsx", "jsx", "nginx"].includes(lang)) return code;
+  const lines = code.split("\n");
+  const re = new RegExp(`^(.*?\\S)(\\s{2,})(${mark.replace(/\//g, "\\/")}\\s.*)$`);
+  // 따옴표 안의 #은 설명이 아니에요
+  const quoteSafe = (head: string) => (head.match(/["'`]/g)?.length ?? 0) % 2 === 0;
+  const hits = lines.map((l) => {
+    const m = re.exec(l);
+    return m && quoteSafe(m[1]) ? m : null;
+  });
+  if (hits.filter(Boolean).length < 2) return code;
+  // 한 묶음(빈 줄로 나뉜 연속 줄)마다 맞춰요
+  const out = [...lines];
+  let i = 0;
+  while (i < lines.length) {
+    if (!hits[i]) { i++; continue; }
+    let j = i;
+    while (j < lines.length && lines[j].trim() !== "") j++;
+    const group = hits.slice(i, j).filter(Boolean) as RegExpExecArray[];
+    const col = Math.max(...group.map((m) => [...m[1]].length)) + 2;
+    for (let k = i; k < j; k++) {
+      const m = hits[k];
+      if (m && col <= 48) out[k] = m[1] + " ".repeat(col - [...m[1]].length) + m[3];
+    }
+    i = j;
+  }
+  return out.join("\n");
+}
+
+/** 프롬프트가 있는 터미널 기록이면 [프롬프트 길이 함수, 명령 언어]를 돌려줘요. */
+const PROMPTS: [RegExp, string][] = [
+  [/^(\S*\s?\$ )/, "bash"],
+  [/^([\w-]+=[*!]?[#>] )/, "sql"],
+  [/^(mysql> )/, "sql"],
+  [/^(>>> |\.\.\. )/, "python"],
+  [/^(PS [^>]*> )/, "powershell"],
+];
+export function sessionLang(text: string): boolean {
+  return text.split("\n").some((l) => PROMPTS.some(([re]) => re.test(l)));
+}
+
+type Tok = { content: string; color?: string; fontStyle?: number };
+const span = (t: Tok): ElementContent => ({
+  type: "element",
+  tagName: "span",
+  properties: t.color ? { style: `color:${t.color}${t.fontStyle && t.fontStyle & 1 ? ";font-style:italic" : ""}` } : {},
+  children: [{ type: "text", value: t.content }],
+});
+
+/** 터미널 기록: 프롬프트는 초록, 명령은 그 언어 색, 출력 줄은 글자색 그대로예요. */
+function sessionHast(h: Highlighter, text: string): ElementContent[] {
+  const out: ElementContent[] = [];
+  text.split("\n").forEach((line, i) => {
+    if (i) out.push({ type: "text", value: "\n" });
+    const hit = PROMPTS.map(([re, lang]) => [re.exec(line), lang] as const).find(([m]) => m);
+    const kids: ElementContent[] = [];
+    if (hit) {
+      const [m, lang] = hit;
+      kids.push(span({ content: m![1], color: PROMPT }));
+      const rest = line.slice(m![1].length);
+      if (rest) for (const t of h.codeToTokensBase(rest, { lang: lang as BundledLanguage, theme: THEME })[0] ?? []) kids.push(span(t));
+    } else if (line) kids.push({ type: "text", value: line });
+    out.push({ type: "element", tagName: "span", properties: { className: hit ? ["line", "cmd"] : ["line"] }, children: kids });
+  });
+  return out;
+}
+
+function inside(h: Highlighter, text: string, lang: string): ElementContent[] {
+  const out = h.codeToHast(text, { lang, theme: THEME });
+  let inner: ElementContent[] = [];
+  visit(out, "element", (el: Element) => {
+    if (el.tagName === "code") {
+      inner = el.children;
+      return false;
+    }
+  });
+  return inner;
+}
+
 export function rehypeHighlight() {
   return async (tree: Root) => {
-    const jobs: Element[] = [];
-    visit(tree, "element", (el: Element) => {
-      if (el.tagName === "code" && langOf(el)) jobs.push(el);
+    const jobs: { code: Element; pre: boolean }[] = [];
+    visit(tree, "element", (el: Element, _i, parent) => {
+      if (el.tagName !== "code") return;
+      const pre = !!parent && (parent as Element).tagName === "pre";
+      if (langOf(el) || (pre && sessionLang(toString(el)))) jobs.push({ code: el, pre });
     });
     if (!jobs.length) return;
     const h = await getHl();
-    for (const code of jobs) {
-      const lang = langOf(code)!;
+    for (const { code, pre } of jobs) {
+      const lang = langOf(code);
       const text = toString(code).replace(/\n$/, "");
-      const out = h.codeToHast(text, { lang, theme: "site" });
-      // shiki가 만든 pre > code 안쪽의 줄(span.line)만 가져와요
-      let inner: ElementContent[] = [];
-      visit(out, "element", (el: Element) => {
-        if (el.tagName === "code") {
-          inner = el.children;
-          return false;
-        }
-      });
-      code.children = inner;
+      if (!lang) {
+        code.children = sessionHast(h, text);
+        code.properties.dataKind = "term";
+      } else code.children = inside(h, pre ? alignComments(text, lang) : text, lang);
       const cls = ((code.properties.className as string[] | undefined) ?? []).filter((c) => c !== "hl");
       code.properties.className = [...cls, "hl"];
     }
@@ -78,24 +139,24 @@ export function rehypeHighlight() {
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 /** 문제 칸처럼 마크다운 밖의 코드 글을 색 칸 HTML(code 안쪽)로 바꿔요. 언어를 모르면 글자만 그대로 돌려줘요.
- *  "~/practice $ 명령"처럼 프롬프트가 있는 터미널 기록은 프롬프트를 흐리게, 명령만 bash 색으로 칠하고 출력 줄은 그대로 둬요. */
+ *  "~/practice $ 명령"처럼 프롬프트가 있는 터미널 기록은 프롬프트를 초록, 명령만 그 언어 색으로 칠하고 출력 줄은 그대로 둬요. */
 export async function highlightCode(code: string, fallback: string | null): Promise<string> {
   const h = await getHl();
-  const inner = (text: string, lang: string) => {
-    const html = h.codeToHtml(text, { lang, theme: "site" });
-    return html.replace(/^<pre[^>]*><code[^>]*>/, "").replace(/<\/code><\/pre>$/, "");
-  };
-  const lines = code.replace(/\n$/, "").split("\n");
-  if (lines.some((l) => /^\S*\s?\$ /.test(l))) {
-    return lines
-      .map((l) => {
-        const m = /^(\S*\s?\$ )(.*)$/.exec(l);
-        return m ? `<span style="color:var(--syn-cm)">${esc(m[1])}</span>${inner(m[2], "bash").replace(/^<span class="line">/, "").replace(/<\/span>$/, "")}` : esc(l);
-      })
-      .join("\n");
-  }
+  const text = code.replace(/\n$/, "");
+  const html = (kids: ElementContent[]) => kids.map(toHtml).join("");
+  if (sessionLang(text)) return html(sessionHast(h, text));
+  const lines = text.split("\n");
   const first = lines.find((l) => l.trim() && !/^\s*(#|--)/.test(l)) ?? "";
   const lang = guessLang(first) ?? fallback;
-  if (!lang) return esc(code);
-  return inner(code.replace(/\n$/, ""), lang);
+  if (!lang) return esc(text);
+  return html(inside(h, alignComments(text, lang), lang));
+}
+
+function toHtml(n: ElementContent): string {
+  if (n.type === "text") return esc(n.value);
+  if (n.type !== "element") return "";
+  const cls = (n.properties.className as string[] | undefined)?.join(" ");
+  const style = n.properties.style as string | undefined;
+  const attrs = (cls ? ` class="${cls}"` : "") + (style ? ` style="${esc(style)}"` : "");
+  return `<${n.tagName}${attrs}>${n.children.map(toHtml).join("")}</${n.tagName}>`;
 }

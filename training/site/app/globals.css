@@ -13,6 +13,8 @@ h1, h2, h3, h4, p { margin: 0; }
 button { font: inherit; color: inherit; }
 code, kbd, .mono { font-family: var(--font-mono); }
 code { font-size: 0.86em; background: var(--code); padding: 1px 5px; border-radius: var(--r-s); }
+/* 글 속 코드: 테두리로 글과 갈라요 */
+:not(pre) > code { border: 1px solid var(--line); color: var(--ink); padding: 0 5px; }
 .i { width: 18px; height: 18px; flex: none; }
 :focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; border-radius: var(--r-s); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -126,7 +128,7 @@ details.more > div p { margin: 6px 0; }
 .prose ul, .prose ol { padding-left: 22px; margin: 8px 0; }
 .prose li { margin: 3px 0; }
 .prose a { color: var(--ac); text-decoration: underline; text-underline-offset: 3px; }
-.prose pre { background: var(--code); border-radius: var(--r-m); padding: 12px 14px; overflow-x: auto; font-size: var(--fs-ui); }
+.prose pre { background: var(--ide-bg); color: var(--syn-fg); border-radius: var(--r-m); padding: 12px 14px; overflow-x: auto; font-size: var(--fs-ui); }
 .prose pre code { background: none; padding: 0; }
 .prose blockquote { margin: 12px 0; padding: 4px 14px; border-left: 3px solid var(--line2); color: var(--sub); }
 .prose img { max-width: 100%; height: auto; border-radius: var(--r-m); }
@@ -289,7 +291,7 @@ img.cv { height: auto; }
 @media (prefers-reduced-motion: reduce) { .side .fold-h > svg { transition: none; } }
 @media (max-width: 860px) { .side .fold-h { padding-top: 9px; padding-bottom: 9px; } }
 
-/* 코드 문법 색: lib/highlight.ts가 빌드할 때 색 칸마다 tokens.css의 --syn-* 색을 적어 둬요 */
+/* 코드 문법 색: lib/highlight.ts가 빌드할 때 색 칸마다 VS Code Dark+ 색을 적어 둬요 */
 code.hl { color: var(--syn-fg); }
 
 /* 단계마다 1부터 세는 번호 옆의 덱 원래 번호 */

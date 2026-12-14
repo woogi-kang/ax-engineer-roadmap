@@ -4,7 +4,7 @@
 // - "실습"의 ### 단계에는 번호 칸을 붙여요.
 import type { Root, Element, ElementContent, Text } from "hast";
 import { toString } from "hast-util-to-string";
-import { guessLang } from "./highlight";
+import { guessLang, sessionLang } from "./highlight";
 
 const h = (tagName: string, className: string | string[] | null, children: ElementContent[] = [], props: Record<string, unknown> = {}): Element => ({
   type: "element",
@@ -29,7 +29,14 @@ const COPY = ["M8 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6a2 2 0 0 
 const CHECK = ["M20 6 9 17l-5-5"];
 export const copyButton = (label = "코드 복사") => h("button", "copy", [svg(COPY, "i-copy"), svg(CHECK, "i-ok")], { type: "button", ariaLabel: label, title: label });
 
-const LANG: Record<string, string> = { bash: "터미널", sh: "터미널", powershell: "PowerShell", python: "Python", sql: "SQL", yaml: "YAML", nginx: "nginx", html: "HTML", markdown: "Markdown", json: "JSON" };
+const LANG: Record<string, string> = { bash: "터미널", sh: "터미널", shell: "터미널", console: "터미널", powershell: "PowerShell", ps: "PowerShell", python: "Python", py: "Python", sql: "SQL", yaml: "YAML", yml: "YAML", nginx: "nginx", html: "HTML", markdown: "Markdown", md: "Markdown", "`markdown": "Markdown", json: "JSON", css: "CSS", javascript: "JavaScript", js: "JavaScript", typescript: "TypeScript", ts: "TypeScript", tsx: "React (TSX)", jsx: "React (JSX)", text: "출력" };
+/** 언어 표시가 없는 칸이 무엇인지: 상자 그림 글자가 있으면 그림, 프롬프트가 있으면 터미널 기록, 나머지는 출력이에요. */
+function plainKind(code: Element | undefined): { label: string; cls: string[] } {
+  const text = code ? toString(code) : "";
+  if (/[─│┌┐└┘├┤┬┴┼▶▼◀▲━┃╭╮╰╯]/.test(text)) return { label: "그림", cls: ["cb", "out", "fig"] };
+  if (sessionLang(text)) return { label: "터미널 기록", cls: ["cb", "term"] };
+  return { label: "출력", cls: ["cb", "out"] };
+}
 
 function rows(table: Element) {
   const trs: Element[] = [];
@@ -124,7 +131,10 @@ export function rehypeLesson() {
           const code = c.children.find((x) => isEl(x, "code")) as Element | undefined;
           const cls = (code?.properties?.className as string[] | undefined) ?? [];
           const lang = cls.find((x) => x.startsWith("language-"))?.slice(9) ?? "";
-          (parent.children as ElementContent[])[i] = h("div", "cb", [h("div", "cb-h", [h("span", "cb-l", [t(LANG[lang] ?? (lang || "코드"))]), copyButton()]), c]);
+          const kind = !lang || lang === "text" ? plainKind(code) : { label: LANG[lang] ?? lang, cls: ["cb"] };
+          const box = h("div", "cb", [h("div", "cb-h", [h("span", "cb-l", [t(kind.label)]), copyButton()]), c]);
+          box.properties = { ...box.properties, className: kind.cls };
+          (parent.children as ElementContent[])[i] = box;
         } else if (!c.properties?.className || !(c.properties.className as string[]).includes("cb")) wrap(c);
       });
     };

@@ -58,26 +58,27 @@
   color-scheme: dark;
 }
 
-/* 코드 문법 색(IDE처럼): 교안 코드 칸(lib/highlight.ts)과 실습 편집기(practice.css)가 같이 써요 */
+/* 코드 칸(IDE): 밝은 화면에서도 VS Code Dark+ 판을 그대로 써요. 글과 코드가 한눈에 갈려요.
+   교안 코드 칸(lib/highlight.ts가 shiki dark-plus 색을 칸마다 적어요), 실습 편집기(practice.css), 문제 코드, 터미널이 같이 써요. */
 :root {
-  --syn-fg: #24292f;
-  --syn-kw: #cf222e;
-  --syn-str: #116329;
-  --syn-num: #0550ae;
-  --syn-fn: #8250df;
-  --syn-var: #953800;
-  --syn-cm: #6a737d;
-  --syn-pn: #57606a;
-}
-:root[data-theme="dark"] {
-  --syn-fg: #e6edf3;
-  --syn-kw: #ff7b72;
-  --syn-str: #7ee787;
-  --syn-num: #79c0ff;
-  --syn-fn: #d2a8ff;
-  --syn-var: #ffa657;
-  --syn-cm: #8b949e;
-  --syn-pn: #b1bac4;
+  --ide-bg: #1e1e1e;
+  --ide-head: #252526;
+  --ide-line: #3c3c3c;
+  --ide-mute: #9d9d9d;
+  --ide-sel: #264f78;
+  --ide-prompt: #4ec9b0;
+  --ide-err: #f48771;
+  --syn-fg: #d4d4d4;
+  --syn-kw: #569cd6;
+  --syn-ctl: #c586c0;
+  --syn-str: #ce9178;
+  --syn-num: #b5cea8;
+  --syn-fn: #dcdcaa;
+  --syn-var: #9cdcfe;
+  --syn-type: #4ec9b0;
+  --syn-cm: #6a9955;
+  --syn-pn: #d4d4d4;
+  --syn-tag: #808080;
 }
 
 /* ===== 디자인 시스템 v1 (DESIGN.md) =====
