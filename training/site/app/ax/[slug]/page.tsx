@@ -32,7 +32,7 @@ function evidence({ caseId, jobId }: typeof lessons[number]): StudyLink[] {
   return [
     record,
     { href: ghBlob(`research/hiring-signals.md#${job.id.toLowerCase()}`), title: `${job.company} · ${job.title_original}`,
-      summary: `채용공고 기록 · ${job.added_at} · GitHub에서 담당 업무와 자격 요건을 읽어 보세요.` },
+      summary: `채용공고 기록 · ${job.added_at} 수록 · 현재 모집 여부는 회사에서 확인하세요.` },
   ];
 }
 
@@ -50,8 +50,8 @@ export default async function Lesson({params}: Props) {
       href: `/ax/scenarios/${s.slug}/`, title: s.task, summary: `기업별 실무 시뮬레이션 · ${s.title}`,
     })),
     ...(["local", "enterprise"].includes(lesson.slug) ? [{href: "/ax/lab/", title: "우리 회사에 맞는 AI 설계하기", summary: "설계 실습"}] : []),
-    {href: `/ax/projects/${project.slug}/`, title: project.title, summary: "실무 프로젝트"},
-    ...(extra ? [{href: `/tips/harness/${extra.slug}/`, title: extra.title, summary: "실전 심화"}] : []),
+    {href: `/ax/projects/${project.slug}/`, title: project.title, summary: lesson.practice},
+    ...(extra ? [{href: `/tips/harness/${extra.slug}/`, title: extra.title, summary: extra.summary}] : []),
   ];
   return (
     <div className="ax-study chapter-reading">

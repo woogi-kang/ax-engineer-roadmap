@@ -1,74 +1,86 @@
 "use client";
 
 import { useState } from "react";
-import { BookOpen, CalendarDays, ClipboardList, MessageCircle, UserRound } from "lucide-react";
+import { BookOpen, ClipboardList } from "lucide-react";
 import styles from "./Agents.module.css";
 
 const cases = [
-  {
-    label: "포장 방법",
-    question: "택배로 반품할 때 어떻게 포장하나요?",
-    title: "고정 규칙 · 조회 0회",
-    result: "포장 방법 버튼에 연결된 안내문을 보여 줘요. 주문 기록은 필요 없어요.",
-  },
-  {
-    label: "수거 일정",
-    question: "반품 A는 언제 수거하나요?",
-    title: "조회 도구 2회",
-    result: "반품 목록에서 A를 찾고 수거 일정을 조회해요. A의 방문 예정 시간은 내일 오후 2시예요.",
-  },
-  {
-    label: "중복 취소",
-    question: "같은 셔츠를 두 번 접수했어요. 하나만 취소해 주세요.",
-    title: "조회 도구 1회 · 담당자 확인",
-    result: "목록에 같은 셔츠가 A와 B 두 건 있어요. 담당자가 고객에게 취소할 건을 물어봐요. 취소한 건은 없어요.",
-  },
+  { label: "신청 경로", question: "R01 · 반품 메뉴 위치 보기" },
+  { label: "수거 일정", question: "반품 A는 언제 수거하나요?" },
+  { label: "중복 취소", question: "R10 · 반품이 두 번 신청됐어요. 하나만 지워주세요." },
 ] as const;
 
-const destinations = [
-  { icon: MessageCircle, label: "자동 안내" },
-  { icon: CalendarDays, label: "수거 조회" },
-  { icon: UserRound, label: "담당자 확인" },
-];
+const actions = ["A 일정 조회", "목록 재조회", "취소 실행", "담당자 확인"] as const;
+type Action = typeof actions[number];
 
-function Branch({ paths, active }: { paths: string[]; active: number }) {
-  return (
-    <svg className={styles.branch} viewBox="0 0 300 36" preserveAspectRatio="none" aria-hidden="true">
-      {paths.map((path) => <path key={path} d={path} vectorEffect="non-scaling-stroke" />)}
-      <path key={active} className={styles.trace} d={paths[active]} vectorEffect="non-scaling-stroke" pathLength={1} />
-    </svg>
-  );
+// 각 선택은 목록을 한 번 읽은 시점에서 따로 시험해요.
+function decide(action: Action | null, schedule: boolean) {
+  switch (action) {
+    case "A 일정 조회":
+      return schedule
+        ? { title: "조회 2회 · 답변 가능", text: "get_pickup_status로 A의 방문 예정 시각을 확인했어요. 내일 오후 2시예요." }
+        : { title: "조회 2회 · 담당자 확인", text: "A의 수거 시각은 알았지만 어느 접수를 취소할지는 몰라요. 더 조회하지 않고 고객에게 물어봐요." };
+    case "목록 재조회":
+      return { title: "조회 1회 · 반복 차단", text: "같은 주문의 목록을 방금 받았어요. 이 문의에서는 기존 결과를 다시 써요." };
+    case "취소 실행":
+      return { title: "조회 1회 · 실행 차단", text: "이 앱에 허용한 도구는 조회용뿐이에요. 취소 요청은 서버로 보내지 않아요." };
+    case "담당자 확인":
+      return schedule
+        ? { title: "조회 1회 · 추가 확인 불필요", text: "고객이 A를 지정했어요. 수거 일정은 허용된 도구로 바로 확인할 수 있어요." }
+        : { title: "조회 1회 · 고객에게 확인", text: "담당자가 A와 B 중 어느 접수를 취소할지 고객에게 물어봐요. 아직 취소한 접수는 없어요." };
+    default:
+      return { title: "조회 1회 · 다음 행동을 골라 보세요", text: "각 선택은 목록을 조회한 직후부터 다시 시작해요." };
+  }
 }
 
 export default function Agents() {
-  const [choice, setChoice] = useState(1);
-  const example = cases[choice];
+  const [choice, setChoice] = useState(2);
+  const [action, setAction] = useState<Action | null>(null);
+  const fixed = choice === 0;
+  const result = fixed
+    ? { title: "주문 조회 0회 · 고정 안내", text: "버튼에 연결된 도움말을 보여 줘요. 주문 정보와 모델 호출은 필요 없어요." }
+    : decide(action, choice === 1);
+
   return (
     <div className={styles.visual}>
       <div role="group" aria-label="문의 선택" className={styles.options}>
         {cases.map(({ label }, i) => (
-          <button type="button" key={label} aria-pressed={choice === i} onClick={() => setChoice(i)}>{label}</button>
+          <button type="button" key={label} aria-pressed={choice === i} onClick={() => {
+            setChoice(i);
+            setAction(null);
+          }}>{label}</button>
         ))}
       </div>
-      <div role="status" aria-atomic="true">
-        <div className={styles.question}>“{example.question}”</div>
-        <div aria-hidden="true">
-          <Branch paths={["M150 0 C150 20 50 16 50 36", "M150 0 C150 20 200 16 200 36"]} active={choice ? 1 : 0} />
-          <div className={styles.steps}>
-            <span data-active={choice === 0}><BookOpen />안내문</span>
-            <span data-active={choice !== 0} className={styles.list}><ClipboardList />반품 목록 조회</span>
+      <div className={styles.question}>{cases[choice].question}</div>
+      <svg className={styles.branch} viewBox="0 0 300 36" preserveAspectRatio="none" aria-hidden="true">
+        {["M150 0 C150 20 50 16 50 36", "M150 0 C150 20 200 16 200 36"].map((path, i) => (
+          <path key={path} d={path} pathLength={1} className={(i === 0) === fixed ? styles.trace : undefined}
+            vectorEffect="non-scaling-stroke" />
+        ))}
+      </svg>
+      <div className={styles.steps} aria-hidden="true">
+        <span data-active={fixed}><BookOpen />도움말</span>
+        <span data-active={!fixed} className={styles.list}><ClipboardList />반품 목록 조회</span>
+      </div>
+      {!fixed && (
+        <>
+          <div className={styles.returns}>
+            <code>list_returns("O-17")</code>
+            <span>A · 검정 셔츠</span>
+            <span>B · 검정 셔츠</span>
           </div>
-          <Branch paths={["M50 0 V36", "M200 0 C200 20 150 16 150 36", "M200 0 C200 20 250 16 250 36"]} active={choice} />
-          <div className={styles.steps}>
-            {destinations.map(({ icon: Icon, label }, i) => (
-              <span key={label} data-active={choice === i}><Icon />{label}</span>
+          <div className={styles.actions} role="group" aria-label="목록 조회 직후 할 일">
+            {actions.map(name => (
+              <button key={name} type="button" aria-pressed={name === action} onClick={() => setAction(name)}>
+                {name}
+              </button>
             ))}
           </div>
-        </div>
-        <div className={styles.result}>
-          <strong>{example.title}</strong>
-          {example.result}
-        </div>
+        </>
+      )}
+      <div className={styles.result} role="status" aria-atomic="true">
+        <strong>{result.title}</strong>
+        {result.text}
       </div>
     </div>
   );

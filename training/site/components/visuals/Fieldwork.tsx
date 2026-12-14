@@ -3,18 +3,19 @@
 import { useId, useState, type ReactNode } from "react";
 import s from "./Fieldwork.module.css";
 
-function Choices({ question, options, value, onChange, stacked = false }: {
+function Choices({ question, options, value, onChange, stacked = false, timeline = false }: {
   question: string;
   options: ReactNode[];
   value: number | null;
   onChange: (index: number) => void;
   stacked?: boolean;
+  timeline?: boolean;
 }) {
   const group = useId();
   return (
     <fieldset className={s.field}>
       <legend>{question}</legend>
-      <div className={s.options} data-columns={stacked ? 1 : options.length}>
+      <div className={s.options} data-timeline={timeline} data-columns={stacked ? 1 : options.length}>
         {options.map((option, i) => (
           <label key={i}>
             <input type="radio" name={group} checked={value === i} onChange={() => onChange(i)} />
@@ -35,13 +36,40 @@ function Finding({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
+// 막대가 나타내는 값은 바로 옆에 숫자로도 적어요.
+function Bar({ value, max, second = 0 }: { value: number; max: number; second?: number }) {
+  return (
+    <span className={s.track} aria-hidden="true">
+      <span style={{width: value / max * 100 + "%"}} />
+      {second > 0 && <span style={{width: second / max * 100 + "%"}} />}
+    </span>
+  );
+}
+
+function Range({ label, unit, min, max, value, onChange }: {
+  label: string; unit: string; min: number; max: number; value: number; onChange: (n: number) => void;
+}) {
+  const id = useId();
+  return (
+    <div className={s.range}>
+      <label htmlFor={id}>{label} <b>{value}{unit}</b></label>
+      <div>
+        <small>{min}{unit}</small>
+        <input id={id} type="range" min={min} max={max} value={value}
+          aria-label={label} aria-valuetext={value + unit} onChange={e => onChange(e.target.valueAsNumber)} />
+        <small>{max}{unit}</small>
+      </div>
+    </div>
+  );
+}
+
 const records = [
-  { source: "담당자 시트", time: "08:40", amount: 134,
-    note: "마감 전에 내려받은 시트예요. 취소된 주문 6만 원이 남아 있어요. 취소 목록을 대조하고 시트를 갱신해요." },
-  { source: "ERP 마감 내역", time: "09:00", amount: 128,
-    note: "운영팀장이 이 내역으로 전날 매출을 확정했어요. 보고서에 마감일과 원본 링크를 남기고 다른 두 곳의 숫자도 바로잡아요." },
-  { source: "메신저 보고", time: "09:10", amount: 130,
-    note: "담당자가 마감 금액을 10만 원 단위로 반올림했어요. 보고서에 정확한 금액을 쓰려면 ERP에서 마감 내역을 열어요." },
+  { source: "담당자 계산표", time: "08:40", amount: 134, reason: "취소 반영 전",
+    note: "계산표에는 취소한 주문이 남아 있어요. 주문 번호로 취소 목록과 대조한 뒤 6만 원을 빼요." },
+  { source: "ERP 마감 내역", time: "09:00", amount: 128, reason: "마감 기준액",
+    note: "운영팀장이 확정한 금액이에요. 보고서에 마감일과 원본 링크를 남겨요." },
+  { source: "메신저 보고", time: "09:10", amount: 130, reason: "반올림",
+    note: "담당자가 메신저에는 10만 원 단위로 반올림해 올렸어요. 정확한 매출은 ERP 마감 내역에서 확인해요." },
 ];
 
 export function Environment() {
@@ -51,16 +79,19 @@ export function Environment() {
   return (
     <div className={s.visual}>
       <p>운영팀장은 매일 오전 9시에 ERP에서 전날 매출을 확정해요.</p>
-      <Choices question="보고서의 기준으로 쓸 자료를 골라 보세요." value={choice} onChange={pick}
+      <Choices timeline question="정확한 마감액은 어느 자료에서 확인할까요?" value={choice} onChange={pick}
         options={records.map(row => (
           <span key={row.source} className={s.record}>
             <small>{row.time}</small>
             <b>{row.source}</b>
             <strong>{row.amount}만 원</strong>
+            {selected && <small className={s.diff}>
+              {row.reason}{row.amount !== records[1].amount && ` · +${row.amount - records[1].amount}만 원`}
+            </small>}
           </span>
         ))} />
       <Finding title={!selected ? "확인할 점" : delta ? `마감액보다 ${delta}만 원 많아요` : "마감액과 일치해요"}>
-        {selected?.note ?? "세 자료 모두 같은 날짜의 매출이에요. 가장 늦게 올라온 숫자와 최종 금액은 왜 다를까요?"}
+        {selected?.note ?? "세 자료는 같은 날짜의 매출이에요. 가장 늦게 올라온 숫자와 마감액은 왜 다를까요?"}
       </Finding>
     </div>
   );
@@ -69,13 +100,13 @@ export function Environment() {
 const teams = [
   { name: "영업팀", seats: 20, users: 4, reviewed: 20, accepted: 18,
     answers: [
-      "16명이 도구를 쓰지 않았어요. 초안을 쓸 일이 없었는지, 권한이 없어 시작하지 못했는지 물어보세요.",
-      "수정이 필요했던 초안은 검수자에게 물어보세요. 20개 중 18개를 채택했지만 이 기록만으로는 16명이 도구를 쓰지 않은 이유를 알기 어려워요.",
+      "16명은 회사 계정을 쓰지 않았어요. 초안을 쓸 일이 없었는지, 권한이 없어 시작하지 못했는지 물어보세요.",
+      "수정이 필요했던 초안은 검수자에게 물어보세요. 20개 중 18개를 채택했지만 나머지 16명이 회사 계정을 쓰지 않은 이유는 따로 물어봐야 해요.",
       "4명의 작업 시간만 비교할 수 있어요. 팀 전체로 확대하기 전에 나머지 16명이 무슨 일을 하는지 확인해요.",
     ] },
   { name: "상담팀", seats: 20, users: 18, reviewed: 100, accepted: 20,
     answers: [
-      "도구를 쓰지 않은 두 명에게 물어볼 질문이에요. 이미 써 본 18명에게는 초안 80개를 왜 채택하지 않았는지 물어보세요.",
+      "회사 계정을 쓰지 않은 두 명에게 물어볼 질문이에요. 이미 써 본 18명에게는 초안 80개를 왜 채택하지 않았는지 물어보세요.",
       "초안 100개 중 80개를 채택하지 않았어요. 상담사와 함께 반려한 초안을 읽고 이유를 분류해요.",
       "채택한 20개만 보면 시간을 과소평가할 수 있어요. 반려한 80개를 검수하고 새로 쓰는 시간까지 합쳐요.",
     ] },
@@ -83,9 +114,19 @@ const teams = [
     answers: [
       "10명이 모두 도구를 썼어요. 한 번 써 보고 멈춘 사람도 있을 수 있으니 최근에 언제 다시 썼는지 물어보세요.",
       "채택하지 않은 5개가 어떤 업무였는지 확인해요. 채택한 45개도 어느 정도 고쳐야 했는지 물어보세요.",
-      "모두 도구를 썼고 초안 10개 중 9개를 채택했어요. 직접 썼을 때와 AI 초안을 검수해 완성했을 때의 시간을 비교해요.",
+      "모두 도구를 썼고 초안 50개 중 45개를 채택했어요. 직접 썼을 때와 AI 초안을 검수해 완성했을 때의 시간을 비교해요.",
     ] },
 ];
+
+function Rate({ count, total, unit }: { count: number; total: number; unit: string }) {
+  const percent = count / total * 100;
+  return (
+    <td>
+      <span className={s.rate}><span>{count} / {total}{unit}</span><b>{percent}%</b></span>
+      <Bar value={count} max={total} />
+    </td>
+  );
+}
 
 export function Adoption() {
   const [team, select] = useState(1);
@@ -93,18 +134,18 @@ export function Adoption() {
   const row = teams[team];
   return (
     <div className={s.visual}>
-      <p>지난 한 달 동안의 사용 기록이에요. 면담할 팀의 이름을 눌러 보세요.</p>
       <div className={`table-wrap ${s.report}`}>
         <table>
-          <caption className="sr-only">팀별 계정 지급 인원, 실사용 인원, 초안 채택 수와 검수 수</caption>
-          <thead><tr><th scope="col">팀</th><th scope="col">지급</th><th scope="col">실사용</th><th scope="col">채택 / 검수</th></tr></thead>
+          <caption className="sr-only">팀별 실사용률과 초안 채택률</caption>
+          <thead><tr><th scope="col">팀</th><th scope="col">실사용 / 지급</th><th scope="col">채택 / 검수</th></tr></thead>
           <tbody>{teams.map((t, i) => (
             <tr key={t.name} data-active={i === team}>
               <th scope="row">
                 <button type="button" aria-pressed={i === team}
                   onClick={() => { if (i !== team) { select(i); pick(null); } }}>{t.name}</button>
               </th>
-              <td>{t.seats}명</td><td>{t.users}명</td><td>{t.accepted} / {t.reviewed}</td>
+              <Rate count={t.users} total={t.seats} unit="명" />
+              <Rate count={t.accepted} total={t.reviewed} unit="개" />
             </tr>
           ))}</tbody>
         </table>
@@ -112,7 +153,7 @@ export function Adoption() {
       <Choices question={`${row.name}에 무엇부터 물어볼까요?`} value={choice} onChange={pick}
         options={["계정을 받고도 쓰지 않은 이유가 있나요?", "어떤 초안을 다시 써야 했나요?", "검수까지 마치는 시간이 줄었나요?"]} />
       <Finding title={`${row.name} · 실사용률 ${row.users / row.seats * 100}% · 초안 채택률 ${row.accepted / row.reviewed * 100}%`}>
-        {choice === null ? "실사용률은 계정을 받은 사람 중 실제로 쓴 비율이에요. 채택률은 검수한 초안 중 업무에 쓴 비율이에요."
+        {choice === null ? "실사용률은 계정을 받은 사람 중 업무에 쓴 비율이에요. 채택률은 검수한 초안 중 실제로 쓴 비율이에요."
           : row.answers[choice]}
       </Finding>
     </div>
@@ -120,13 +161,37 @@ export function Adoption() {
 }
 
 const tasks = [
-  { label: "마케팅팀 · 배경 시안", minutes: 300, basis: "사진 10장 × 30분", condition: "미출시 사진은 외부 전송 금지",
+  { label: "마케팅팀 · 배경 시안", minutes: 300, basis: "미출시 사진 10장 × 30분", condition: "미출시 사진은 외부 전송 금지",
     decision: "외부 도구 실험은 보류해요", next: "지금 가진 도구는 사진을 외부로 보내요. 외부 사용을 승인받은 기존 상품 사진으로 연습할 수 있는지 확인해요." },
-  { label: "운영팀 · 매출 정리", minutes: 150, basis: "주 5일 × 30분", condition: "취소·중복 처리 기준 확정, 시험용 CSV와 검수자 확보",
-    decision: "이번 주에 비교할 수 있어요", next: "사내에서 취소와 중복을 걸러요. 운영팀장과 매일 ERP 마감액을 대조하고 검산까지 걸린 시간을 재요." },
+  { label: "운영팀 · 매출 정리", minutes: 150, basis: "주 5일 × 30분", condition: "자사몰의 취소·중복 처리 기준 확정, 시험용 CSV와 검수자 확보",
+    decision: "이번 주에 비교할 수 있어요", next: "자사몰 주문만 사내에서 집계해요. 운영팀장과 매일 ERP 마감액을 대조하고 검산까지 걸린 시간을 재요." },
   { label: "개발팀 · 리뷰어 배정 대기", minutes: 480, basis: "리뷰 4회 × 120분", condition: "배정 전 대기, 실제 작업 시간 미확인",
     decision: "배정 방식부터 점검해요", next: "기다리는 동안 다른 일을 했다면 480분 전부를 절약하진 못해요. 담당자를 미리 정하고 배정까지 걸린 시간과 실제 작업 시간을 따로 재요." },
 ];
+
+function Savings() {
+  const [photos, setPhotos] = useState(4);
+  const report = (30 - 10) * 5;
+  const design = (30 - 15) * photos;
+  const difference = Math.abs(report - design);
+  return (
+    <section className={s.compare}>
+      <h3>다음 주에는 몇 분을 아낄 수 있을까요?</h3>
+      <p>지난 시즌 사진 중 승인받은 것만 외부에서 편집해요. 서식 점검 시간은 뺐어요.</p>
+      <Range label="승인받은 사진 수" unit="장" min={0} max={10} value={photos} onChange={setPhotos} />
+      <div className={s.metric}>
+        <span><b>운영팀</b> 하루 20분 × 5일</span><strong>{report}분</strong>
+        <Bar value={report} max={150} />
+      </div>
+      <div className={s.metric}>
+        <span><b>마케팅팀</b> 장당 15분 × {photos}장</span><strong>{design}분</strong>
+        <Bar value={design} max={150} />
+      </div>
+      <strong aria-live="polite" aria-atomic="true">{photos === 0 ? "사진이 없으면 시안 실험은 보류해요."
+        : `${design > report ? "마케팅팀" : "운영팀"}이 일주일에 ${difference}분 더 아껴요.`}</strong>
+    </section>
+  );
+}
 
 export function Priority() {
   const [choice, pick] = useState<number | null>(null);
@@ -138,13 +203,14 @@ export function Priority() {
         options={tasks.map(t => (
           <span key={t.label} className={s.task}>
             <span><b>{t.label}</b><span>{t.basis} = {t.minutes}분</span></span>
-            <span className={s.track} aria-hidden="true"><span style={{width: t.minutes / longest * 100 + "%"}} /></span>
+            <Bar value={t.minutes} max={longest} />
             <small>{t.condition}</small>
           </span>
         ))} />
       <Finding title={task?.decision ?? "이번 주 목표"}>
         {task?.next ?? "담당자가 직접 일하는 시간을 줄이고 싶어요. 지금 쓸 수 있는 자료로 결과를 검증할 수 있는지도 확인해요."}
       </Finding>
+      <Savings />
     </div>
   );
 }
@@ -181,6 +247,47 @@ const situations = [
     ] },
 ];
 
+const purchase = (months: number) => 30 + 25 * months;
+const build = (months: number) => 150 + 10 * months;
+const monthPosition = (months: number) => (months - 1) / 11 * 100 + "%";
+const costPosition = (cost: number) => cost / 350 * 100 + "%";
+
+function CostComparison() {
+  const [months, setMonths] = useState(6);
+  const buyCost = purchase(months);
+  const buildCost = build(months);
+  const gap = Math.abs(buyCost - buildCost);
+  return (
+    <section className={s.compare}>
+      <h3>사용 기간에 따른 누적 비용(만 원)</h3>
+      <p>별도 예시예요. 두 방법 모두 품질과 보안 기준을 통과했고 처리량과 검수 시간도 같아요.</p>
+      <Range label="사용 기간" unit="개월" min={1} max={12} value={months} onChange={setMonths} />
+      <div className={s.legend}>
+        <span><b>서비스 구매</b> {buyCost}만 원</span>
+        <span><b>자체 개발</b> {buildCost}만 원</span>
+      </div>
+      <div className={s.plot} aria-hidden="true">
+        {[0, 100, 200, 300].map(cost => (
+          <div className={s.tick} key={cost} style={{bottom: costPosition(cost)}}><small>{cost}</small></div>
+        ))}
+        <svg viewBox="0 0 11 350" preserveAspectRatio="none">
+          <line x1="0" y1={350 - purchase(1)} x2="11" y2={350 - purchase(12)} />
+          <line x1="0" y1={350 - build(1)} x2="11" y2={350 - build(12)} />
+        </svg>
+        {[1, 6, 8, 12].map(m => <small key={m} style={{left: monthPosition(m)}}>{m}개월</small>)}
+        <div className={s.cursor} style={{left: monthPosition(months)}}>
+          <span style={{bottom: costPosition(buyCost)}} />
+          <span style={{bottom: costPosition(buildCost)}} />
+        </div>
+      </div>
+      <strong aria-live="polite" aria-atomic="true">
+        {gap ? `${months}개월이면 ${buyCost < buildCost ? "구매가" : "자체 개발이"} ${gap}만 원 더 저렴해요.`
+          : `${months}개월이면 두 방법 모두 ${buyCost}만 원이에요.`}
+      </strong>
+    </section>
+  );
+}
+
 export function Sourcing() {
   const [situation, select] = useState(0);
   const [choice, pick] = useState<number | null>(null);
@@ -198,6 +305,7 @@ export function Sourcing() {
       <Finding title={choice === null ? "비교 방법" : `${current.label} · ${methods[choice]}`}>
         {choice === null ? "방법 하나를 고른 뒤 위에서 업무를 바꿔 보세요. 같은 방법을 적용하면 어떤 차이가 생길까요?" : current.advice[choice]}
       </Finding>
+      <CostComparison />
     </div>
   );
 }
@@ -206,6 +314,11 @@ const checks = [
   { title: "자료 권한", done: "새 팀의 자료 열람 범위를 확인했어요.", pending: "자료 관리자와 새 팀 계정으로 허용된 문서만 열리는지 확인해요." },
   { title: "검수자", done: "새 팀에서 결과를 검토할 담당자를 정했어요.", pending: "새 팀에서 예외를 검토하고 승인할 사람을 정해요." },
   { title: "복귀 절차", done: "기존 방식으로 돌아가는 연습을 마쳤어요.", pending: "오류가 났을 때 담당자가 자동화를 끄고 기존 방식으로 처리할 수 있는지 시험해요." },
+];
+
+const times = [
+  { name: "기존 방식", draft: 10, review: 2 },
+  { name: "시범 적용", draft: 3, review: 11 },
 ];
 
 export function Rollout() {
@@ -229,6 +342,20 @@ export function Rollout() {
       <Finding title={pending.length ? `확대 보류 · ${pending.map(step => step.title).join(", ")} 확인 필요` : "새 팀에서 작은 실험을 시작해요"}>
         {pending[0]?.pending ?? "처음에는 기존 방식과 나란히 시험해요. 새 팀 담당자가 오류와 검수 시간을 비교한 뒤 적용 범위를 정해요."}
       </Finding>
+      <section className={s.compare}>
+        <h3>첫 주 기록 · 반품 문의 하나를 처리한 시간</h3>
+        {times.map(({ name, draft, review }) => (
+          <div className={s.metric} key={name}>
+            <b>{name}</b><strong>{draft + review}분</strong>
+            <Bar value={draft} second={review} max={14} />
+            <span className={s.breakdown}>
+              <span>초안 {draft}분</span>
+              <span>계약 검토와 재입력 {review}분</span>
+            </span>
+          </div>
+        ))}
+        <p>초안에서 7분을 아꼈지만 검토와 재입력에 9분이 더 들었어요. 이 문의는 기존 방식보다 총 2분 더 걸렸어요.</p>
+      </section>
     </div>
   );
 }

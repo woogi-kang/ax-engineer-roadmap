@@ -29,7 +29,8 @@
 .matrix thead th {
   height: 34px;
   font-weight: 500;
-  color: var(--sub);
+  color: var(--ink);
+  background: var(--tbl-head);
 }
 
 .matrix tbody tr {
@@ -55,7 +56,7 @@
   inset: 0;
 }
 
-.matrix tbody tr:not(.active):hover { background: var(--code); }
+.matrix tbody tr:has(button):not(.active):hover { background: var(--hover); }
 .matrix .active { background: var(--ac-s); }
 .matrix .active th { box-shadow: inset 3px 0 var(--ac); }
 .matrix .error { color: var(--err); font-weight: 700; }
@@ -67,3 +68,38 @@
   .matrix, .hint, .explain p { font-size: 14px; }
   .explain p:first-child { font-size: 16px; }
 }
+
+.comparison > :first-child { margin-top: 0; }
+.matrix tfoot td, .matrix tfoot th { height: 34px; }
+.matrix tbody tr:nth-child(even):not(.active) { background: var(--tbl-row); }
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 44px;
+  margin-block: var(--sp-3);
+  cursor: pointer;
+  font-weight: var(--fw-semibold);
+}
+.check input { accent-color: var(--ac); width: 1em; height: 1em; flex-shrink: 0; }
+.photo { margin-top: var(--sp-5); }
+.photo > div:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-4);
+  justify-content: space-between;
+}
+.strip {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: var(--sp-1);
+  margin-top: var(--sp-2);
+}
+.strip span {
+  background: var(--code);
+  color: var(--sub);
+  text-align: center;
+  padding-block: var(--sp-1);
+  border-radius: var(--r-s);
+}
+.strip span[data-accepted="true"] { background: var(--ok-s); color: var(--ok); }

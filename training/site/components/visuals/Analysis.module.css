@@ -32,6 +32,7 @@
 .row { margin-top: 20px; }
 .row .heading span { font-size: 14px; }
 .track {
+  position: relative;
   display: flex;
   overflow: hidden;
   height: 20px;
@@ -69,4 +70,28 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .track span { transition: width var(--t-fast) cubic-bezier(.25,.8,.25,1); }
+}
+
+.deadline {
+  position: absolute;
+  inset-block: 0;
+  border-inline-start: 2px solid var(--ink);
+  border-inline-end: 1px solid var(--card);
+}
+.results {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-2) var(--sp-6);
+}
+.results span {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--sp-1);
+  border-top: 1px solid var(--line);
+  padding-block-start: var(--sp-2);
+}
+.results strong { color: var(--ink); }
+@container (max-width: 30rem) {
+  .results { grid-template-columns: 1fr; }
 }

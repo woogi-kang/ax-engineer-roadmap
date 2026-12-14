@@ -4,8 +4,9 @@ import { useState } from "react";
 import policies from "../../public/ax/intranet/policies.json";
 import s from "./Knowledge.module.css";
 
-const questions = ["출장 식비 한도", "정산 예외 처리", "택시비 마감일"];
-const days = ["2026-05-31", "2026-07-01", "2027-01-01"];
+const questions = ["출장 식비 한도", "정산 예외 처리", "택시비 마감일", "숙박비 한도"];
+const terms = ["기본 검색어", "출장 밥값", "출장 밥값 + 사전"];
+const days = ["2026-05-31", "2026-06-01", "2026-07-01", "2027-01-01"];
 const stages = ["전체", "열람 가능", "질문 일치", "기간 적용"];
 type Policy = (typeof policies)[number];
 
@@ -45,15 +46,18 @@ function Flow({ rows }: { rows: Policy[][] }) {
 
 export default function Knowledge() {
   const [question, setQuestion] = useState(questions[0]);
-  const [day, setDay] = useState(days[1]);
+  const [day, setDay] = useState("2026-07-01");
+  const [term, setTerm] = useState(terms[0]);
   const [finance, setFinance] = useState(false);
-  const byRole = question === questions[1];
-  const role = byRole && finance ? "finance" : "staff";
-  const date = byRole ? days[1] : day;
-  const rows = narrow(question, role, date);
+  const role = finance ? "finance" : "staff";
+  const meal = question === questions[0];
+  // 이 예시 사전은 '출장 밥값' 한 표현만 표준 질문으로 바꿔요.
+  const query = meal && term === terms[1] ? term : question;
+  const rows = narrow(query, role, day);
   const [, , candidates, result] = rows;
   const match = result.length === 1 ? result[0] : null;
-  const reason = !candidates.length ? "열람 범위 안에 일치하는 문서가 없어요."
+  const reason = query !== question ? "‘출장 밥값’과 일치하는 질문이 없어요. 사전을 적용해 보세요."
+    : !candidates.length ? "열람 범위 안에 일치하는 문서가 없어요."
     : !result.length ? "이 날짜에 적용할 규정이 없어요."
     : "같은 시행일에 마감일이 두 가지예요. 담당자 확인이 필요해요.";
 
@@ -65,36 +69,40 @@ export default function Knowledge() {
         ))}
       </div>
       <div className={s.setting}>
-        <span>{byRole ? "2026.07.01" : "일반 직원"}</span>
-        {byRole ? (
-          <div role="group" aria-label="열람 역할">
-            <button type="button" aria-pressed={!finance} onClick={() => setFinance(false)}>일반 직원</button>
-            <button type="button" aria-pressed={finance} onClick={() => setFinance(true)}>재무팀</button>
-          </div>
-        ) : (
-          <div role="group" aria-label="적용 기준일">
-            {days.map(d => (
-              <button key={d} type="button" aria-pressed={day === d} onClick={() => setDay(d)}>{d.replaceAll("-", ".")}</button>
-            ))}
-          </div>
-        )}
+        <div role="group" aria-label="열람 역할">
+          <button type="button" aria-pressed={!finance} onClick={() => setFinance(false)}>일반 직원</button>
+          <button type="button" aria-pressed={finance} onClick={() => setFinance(true)}>재무팀</button>
+        </div>
+        <div role="group" aria-label="적용 기준일">
+          {days.map(d => (
+            <button key={d} type="button" aria-pressed={day === d} onClick={() => setDay(d)}>{d.replaceAll("-", ".")}</button>
+          ))}
+        </div>
       </div>
+      {meal && (
+        <div className={s.terms} role="group" aria-label="식비 검색어">
+          {terms.map(t => (
+            <button key={t} type="button" aria-pressed={term === t} onClick={() => setTerm(t)}>{t}</button>
+          ))}
+        </div>
+      )}
       <div role="status" aria-atomic="true">
         <div className={s.stages}>
           {stages.map((label, i) => <div key={label}>{label}<b>{rows[i].length}건</b></div>)}
         </div>
-        <Flow key={question + date + role} rows={rows}/>
+        <Flow key={query + day + role} rows={rows}/>
         {candidates.length > 0 && (
           <div className={s.candidates}>
             {candidates.map(doc => (
               <span key={doc.id} className={result.includes(doc) ? s.active : undefined}>
-                {doc.id} {doc.effective > date ? "시행 전" : doc.through < date ? "만료" : result.length > 1 ? "충돌" : "적용"}
+                {doc.id} {doc.effective > day ? "시행 전" : doc.through < day ? "만료" : !result.includes(doc) ? "구판" : result.length > 1 ? "충돌" : "적용"}
               </span>
             ))}
           </div>
         )}
         <div className={s.answer}>
           <strong>{match ? match.text : "답변 보류"}</strong>
+          {meal && term === terms[2] && <span>검색어 변환 · 출장 밥값 → 출장 식비 한도</span>}
           <span>{match ? `근거 ${match.id} · ${match.effective} 시행` : reason}</span>
         </div>
       </div>

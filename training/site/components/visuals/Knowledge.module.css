@@ -21,22 +21,20 @@
 
 .options {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 3px;
-  padding: 3px;
-  background: var(--code);
-  border-radius: var(--r-m);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-bottom: 1px solid var(--line);
 }
 
 .options button[aria-pressed="true"] {
-  background: var(--card);
-  color: var(--ink);
-  font-weight: 700;
-  box-shadow: 0 1px 2px rgba(29,35,48,.06), 0 2px 8px rgba(29,35,48,.06);
+  color: var(--ac);
+  font-weight: var(--fw-bold);
+  border-bottom: 2px solid currentColor;
+  border-radius: 0;
 }
 
 .setting,
-.setting > div {
+.setting > div,
+.terms {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -45,11 +43,22 @@
 
 .setting {
   flex-wrap: wrap;
-  margin: 10px 0 20px;
+  margin-block: var(--sp-2);
   font-size: 14px;
   color: var(--sub);
 }
 
+.terms {
+  margin-bottom: var(--sp-4);
+  flex-wrap: wrap;
+  gap: 0 var(--sp-2);
+}
+.terms button { padding-inline: var(--sp-2); font-size: var(--fs-ui); }
+.terms button[aria-pressed="true"] {
+  background: var(--ac-s);
+  color: var(--ac);
+  font-weight: var(--fw-semibold);
+}
 .setting button[aria-pressed="true"] {
   color: var(--ac);
   font-weight: 700;
@@ -114,11 +123,16 @@
 
 .answer span { color: var(--sub); font-size: 14px; }
 
+@container (max-width: 31rem) {
+  .options, .setting > div:last-child { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .setting { flex-direction: column; }
+}
+
 @container (max-width: 25rem) {
   .lab button { font-size: 14px; padding-inline: 2px; }
-  .setting { flex-direction: column; gap: 0; }
+  .setting { gap: 0; }
   .setting > div { flex-wrap: wrap; gap: 0 6px; }
-  .setting button { font-size: 13px; }
+  .setting button, .terms button { font-size: var(--fs-sm); }
   .candidates { gap: 4px 8px; font-size: 13px; }
   .stages { font-size: 13px; }
 }

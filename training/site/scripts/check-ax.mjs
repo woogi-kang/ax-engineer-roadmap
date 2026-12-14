@@ -65,10 +65,22 @@ for (const page of pages) {
     if (!main.includes(`/research/hiring-signals.md#${lesson.jobId.toLowerCase()}`) ||
         !main.includes(`/library/${lesson.caseId.startsWith("F") ? "failures" : "public"}/${lesson.caseId}/`))
       errors.add(page + " 사례 또는 채용공고 기록 누락");
-    if (!/<figure\b[^>]*class="ax-graphic"/.test(body)) errors.add(page + " 도해 누락");
-    const quiz = body.match(/<section\b[^>]*aria-labelledby="check"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "";
-    if (!quiz.includes(lesson.quiz.question) || (quiz.match(/<button\b/g) ?? []).length !== lesson.quiz.options.length)
-      errors.add(`${page} 확인 문제 또는 선택지 누락`);
+    const article = main.match(/<article\b[^>]*class="ax-reading"[^>]*>([\s\S]*?)<\/article>/)?.[1] ?? "";
+    if (!article.includes("ax-graphic") || !article.includes('class="prose"') ||
+        !/<(?:input|button|select)\b/.test(article)) errors.add(page + " 실습 도해 또는 교안 누락");
+    const prose = article.replace(/<(pre|code)\b[^>]*>[\s\S]*?<\/\1>/g, "");
+    if (prose.includes("**")) errors.add(page + " 강조 표시가 글자로 남았어요.");
+    if (!main.includes(lesson.practice) || !main.includes('/ax/projects/' + lesson.project + '/'))
+      errors.add(page + " 강의별 프로젝트 안내 누락");
+    const quiz = main.match(/<section\b[^>]*aria-labelledby="check"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "";
+    const { question, table, options, correct, feedback } = lesson.quiz;
+    if (!quiz.includes(question) || (quiz.match(/<button\b/g) ?? []).length !== options.length ||
+        !options.every(option => quiz.includes(option)) || (table && !table.flat().every(cell => quiz.includes(cell))))
+      errors.add(`${page} 확인 문제, 자료 또는 선택지 누락`);
+    if (!options[correct] || new Set(options).size !== options.length ||
+        feedback.length !== options.length || new Set(feedback).size !== options.length ||
+        feedback.some(text => !text.trim()))
+      errors.add(page + " 확인 문제의 정답과 선택지별 해설을 확인하세요.");
   }
   const paths = new Set();
   for (const [, href] of body.matchAll(/<a\b[^>]*?\shref=["']([^"']*)["']/gi)) {

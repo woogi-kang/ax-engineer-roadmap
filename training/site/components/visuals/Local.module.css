@@ -2,7 +2,7 @@
   min-width: 0;
   container-type: inline-size;
   line-height: 1.5;
-  font-size: 15px;
+  font-size: var(--fs-body);
   font-variant-numeric: tabular-nums;
 }
 
@@ -14,7 +14,8 @@
 
 .controls, .scale { justify-content: space-between; }
 .controls, .legend, .values { flex-wrap: wrap; }
-.capacity strong { margin-right: 4px; }
+.capacity strong { margin-right: var(--sp-1); }
+.capacity button:disabled { opacity: 0.55; }
 
 .capacity button {
   min-height: 44px;
@@ -29,7 +30,7 @@
   border-color: var(--ac);
   background: var(--ac);
   color: var(--ac-ink);
-  font-weight: 600;
+  font-weight: var(--fw-semibold);
 }
 
 .controls label {
@@ -49,7 +50,7 @@
   gap: 8px 18px;
   color: var(--sub);
   margin: 16px 0 20px;
-  font-size: 14px;
+  font-size: var(--fs-ui);
 }
 
 .legend span::before {
@@ -84,14 +85,15 @@
   transform: translateX(-1px);
 }
 
-.scale { margin-top: 6px; font-size: 13px; color: var(--sub); }
+.scale { margin-top: 6px; font-size: var(--fs-sm); color: var(--sub); }
 .note { margin: 16px 0 0; color: var(--sub); }
 
 @container (max-width: 22rem) {
-  .controls { gap: 0; }
+  .controls { gap: var(--sp-2); }
   .capacity { gap: 5px; width: 100%; }
-  .capacity button { padding-inline: 4px; flex: 1; }
-  .values, .note { font-size: 14px; }
+  .capacity button { padding-inline: var(--sp-1); flex: 1; }
+  .capacity strong { min-width: 4.5em; font-size: var(--fs-ui); }
+  .values, .note { font-size: var(--fs-ui); }
   .legend { gap: 8px 12px; margin-top: 10px; }
   .legend span { gap: 6px; }
 }

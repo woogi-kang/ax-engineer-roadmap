@@ -32,6 +32,7 @@ function Route({ index, outside, setOutside }: { index: number; outside: boolean
 export default function Enterprise() {
   const [api, setApi] = useState(false);
   const [externalLog, setExternalLog] = useState(true);
+  const [includeQuestion, setIncludeQuestion] = useState(false);
   const count = Number(api) + Number(externalLog);
 
   return (
@@ -41,12 +42,22 @@ export default function Enterprise() {
         <Route index={0} outside={api} setOutside={setApi}/>
         <Route index={1} outside={externalLog} setOutside={setExternalLog}/>
       </div>
-      <div className={s.diagnosis} role="status" aria-atomic="true">
-        <strong className={count ? s.warning : undefined}>
-          {count ? `외부로 나가는 경로 ${count}곳 · 정책 위반` : "외부 전송 없음 · 두 경로 모두 사내 처리"}
-        </strong>
-        <span>{api ? "외부 API가 질문과 발췌문을 받아요." : "질문과 발췌문은 사내 모델이 읽어요."}</span>
-        <span>{externalLog ? "오류가 나면 질문과 발췌문이 담긴 기록이 외부 분석 도구로 나가요." : "내부에는 요청 번호와 처리 결과 등 운영에 필요한 기록만 남겨요."}</span>
+      <div className={s.diagnosis}>
+        <label>
+          <input type="checkbox" checked={includeQuestion} onChange={event => setIncludeQuestion(event.target.checked)} />
+          {" "}오류 기록에 질문 원문도 남기기
+        </label>
+        <div role="status" aria-atomic="true" className={s.diagnosis}>
+          <strong className={count ? s.warning : undefined}>
+            {count ? `외부 전송 경로 ${count}곳 · 정책 위반` : "외부 전송 없음 · 두 경로 모두 사내 처리"}
+          </strong>
+          <span>권한 확인에 성공하면 {api ? "외부 API" : "사내 모델"}에 질문과 발췌문을 보내요.</span>
+          <span>권한 확인에 실패하면 모델 호출을 멈추고 {externalLog ? "외부 분석 도구" : "내부 로그"}에 오류를 기록해요.</span>
+          <code>2026-07-02T09:15:00+09:00 Q-104 policy-v3 HOLD{includeQuestion && " 정산 예외 처리"}</code>
+          {includeQuestion
+            ? <strong className={s.warning}>기록 규칙 위반 · 내부 로그에도 질문 원문을 남기면 안 돼요.</strong>
+            : <span>{externalLog ? "원문을 빼도 처리 기록은 외부로 보낼 수 없어요." : "내부 로그에 질문 원문을 남기지 않았어요."}</span>}
+        </div>
       </div>
     </div>
   );

@@ -88,3 +88,38 @@
   from { stroke-dashoffset: 1; }
   to { stroke-dashoffset: 0; }
 }
+
+.returns, .actions {
+  display: grid;
+  gap: var(--sp-2);
+  align-items: center;
+  text-align: center;
+  font-size: var(--fs-ui);
+  margin-block: var(--sp-3);
+}
+.returns {
+  grid-template-columns: 2fr 1fr 1fr;
+  padding-block: var(--sp-3);
+  border-block: 1px solid var(--line);
+}
+.returns code { font-family: var(--font-mono); }
+.actions { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.actions button {
+  min-height: 44px;
+  color: var(--ink);
+  border: 1px solid var(--line2);
+  background: var(--card);
+  border-radius: var(--r-m);
+  padding: var(--sp-2);
+}
+.actions button:hover { border-color: var(--ac); }
+.actions button[aria-pressed="true"] {
+  background: var(--ac-s);
+  border-color: var(--ac-line);
+  color: var(--ac);
+  font-weight: var(--fw-semibold);
+}
+@container (max-width: 30rem) {
+  .actions, .returns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .returns code { grid-column: span 2; }
+}

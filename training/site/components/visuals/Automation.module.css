@@ -10,7 +10,7 @@
 
 .choices {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   border-bottom: 1px solid var(--line);
 }
 
@@ -69,16 +69,38 @@
 .active { color: var(--ac); }
 .hold { color: var(--warn); }
 .done { color: var(--ok); }
+.orders {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--sp-2);
+  font-size: var(--fs-sm);
+  text-align: center;
+  color: var(--sub);
+  margin-block: var(--sp-4);
+}
+.orders > div {
+  display: grid;
+  align-content: start;
+  gap: var(--sp-1);
+  border-top: 2px solid var(--line2);
+  padding-block: var(--sp-2);
+}
+.orders strong { color: var(--ink); }
+.orders > div:has(s) strong { color: var(--sub); font-weight: var(--fw-regular); }
+.orders s { display: inline-block; }
+.orders > [data-missing="true"] { border-color: var(--warn); }
+.orders [data-missing="true"] strong { color: var(--warn); }
 .outcome {
   border-top: 1px solid var(--line);
   padding-top: 14px;
   display: grid;
   gap: 3px;
 }
-.outcome strong { color: var(--ac); }
+.outcome strong { color: var(--ink); }
 .outcome span { color: var(--sub); }
 
 @container (max-width: 36rem) {
+  .orders { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .timeline { grid-template-columns: minmax(0, 1fr); margin-block: 12px; }
   .event {
     grid-template-columns: 44px 32px minmax(0, 1fr);

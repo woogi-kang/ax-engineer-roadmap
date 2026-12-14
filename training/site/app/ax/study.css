@@ -41,6 +41,11 @@
 .ax-check { margin-top: var(--sp-14); max-width: var(--w-text); }
 .ax-check h2 { margin: 0 0 var(--sp-3); font-size: var(--fs-h2); }
 .ax-check > p { margin: 0 0 var(--sp-2); font-size: var(--fs-body); font-weight: var(--fw-semibold); }
+.ax-sample { width: 100%; border-collapse: collapse; margin: var(--sp-4) 0; font-size: var(--fs-ui); font-variant-numeric: tabular-nums; }
+.ax-sample th, .ax-sample td { padding: var(--sp-2) var(--sp-3); border-bottom: 1px solid var(--line); text-align: end; overflow-wrap: anywhere; }
+.ax-sample th:first-child { text-align: start; }
+.ax-sample thead { background: var(--tbl-head); }
+.ax-sample th { font-weight: var(--fw-semibold); }
 .ax-check button { display: block; width: 100%; text-align: left; background: var(--card); color: var(--ink); border: 1px solid var(--line2); border-radius: var(--r-m); padding: var(--sp-3) var(--sp-4); margin-top: var(--sp-2); font-size: var(--fs-body); line-height: var(--lh-snug); }
 .ax-check button:hover { border-color: var(--ac); }
 .ax-check button[aria-pressed="true"] { background: var(--ac-s); border-color: var(--ac-line); color: var(--ac); }
