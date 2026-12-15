@@ -291,4 +291,4 @@ python3 -m http.server 8766 --bind 127.0.0.1 --directory out
 
 [기여 안내](CONTRIBUTING.md) · [질문과 지원](SUPPORT.md) · [출처 정책](research/source-policy.md) · [프로젝트 운영](GOVERNANCE.md) · [보안](SECURITY.md) · [행동강령](CODE_OF_CONDUCT.md)
 
-최신 릴리스: `v0.4.0` · 이전 릴리스: `v0.3.0` · [MIT License](LICENSE)
+최신 릴리스: `v0.5.0` · 이전 릴리스: `v0.4.0` · [MIT License](LICENSE)
