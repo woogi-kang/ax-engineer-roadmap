@@ -17,13 +17,13 @@ const bucket = {
   },
 };
 
-function send({ path = file, method, headers, storage = bucket } = {}) {
+function send({ path = file, method, headers, storage = bucket, list = manifest } = {}) {
   const request = new Request("https://example.org/decks/" + path, { method, headers });
   return servePdf({
     request,
     env: { COURSE_PDFS: storage },
     next: () => new Response("static"),
-  }, manifest);
+  }, list);
 }
 
 test("serve the listed PDF inline and leave static assets alone", async () => {
@@ -71,4 +71,32 @@ test("unlisted PDFs, writes and storage errors never fall through to the static 
     assert.equal(res.status, 502);
     assert.equal(res.headers.get("Cache-Control"), "no-store");
   }
+});
+
+test("v2 entries find the PDF by the deck HTML digest and read its size from R2", async () => {
+  const htmlSha256 = "b".repeat(64);
+  const list = { [file]: { htmlSha256 } };
+  const v2 = {
+    async head(key) {
+      assert.equal(key, `v2/${htmlSha256}/demo-slides.pdf`);
+      return { size: data.length };
+    },
+    async get(key, { range } = {}) {
+      const body = range ? data.slice(range.offset, range.offset + range.length) : data;
+      return { ...await this.head(key), body: new Response(body).body };
+    },
+  };
+  const res = await send({ list, storage: v2 });
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get("ETag"), `"v2-${htmlSha256}"`);
+  assert.equal(res.headers.get("Content-Length"), "10");
+  assert.equal(await res.text(), data);
+  const part = await send({ list, storage: v2, headers: { Range: "bytes=-2" } });
+  assert.equal(part.headers.get("Content-Range"), "bytes 8-9/10");
+  assert.equal(await part.text(), "45");
+  // Not uploaded yet: CI publishes v2 PDFs after the merge.
+  const absent = await send({ list, storage: { head: async () => null } });
+  assert.equal(absent.status, 404);
+  assert.equal(absent.headers.get("Cache-Control"), "no-store");
+  assert.equal((await send({ list, storage: { head: async () => { throw Error("R2"); } } })).status, 502);
 });

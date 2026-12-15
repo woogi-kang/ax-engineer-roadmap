@@ -18,7 +18,8 @@ class Preview(SimpleHTTPRequestHandler):
         if route.startswith("/decks/") and name in PDFS:
             source = (COURSE / name).resolve()
             if source.is_relative_to(COURSE) and source.is_file():
-                if hashlib.sha256(source.read_bytes()).hexdigest() == PDFS[name]["sha256"]:
+                pinned = PDFS[name].get("sha256")
+                if pinned is None or hashlib.sha256(source.read_bytes()).hexdigest() == pinned:
                     return str(source)
         return super().translate_path(path)
 
