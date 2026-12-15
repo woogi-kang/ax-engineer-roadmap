@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { Search } from "lucide-react";
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
-import "@fontsource-variable/jetbrains-mono";
 import "./tokens.css";
 import "./globals.css";
 import "./navigation.css";
