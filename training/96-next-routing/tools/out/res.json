@@ -1,0 +1,4815 @@
+{
+ "states": {
+  "v_switch": {
+   "proj": "vite",
+   "files": {
+    "src/App.tsx": "import { useState } from \"react\";\n\nfunction App() {\n  const [page, setPage] = useState(\"home\");\n\n  return (\n    <div className=\"min-h-screen\">\n      <nav className=\"flex gap-6 bg-amber-900 px-10 py-4 text-lg font-bold text-white\">\n        <button onClick={() => setPage(\"home\")}>홈</button>\n        <button onClick={() => setPage(\"menu\")}>메뉴</button>\n        <button onClick={() => setPage(\"about\")}>소개</button>\n      </nav>\n      <main className=\"p-10\">\n        {page === \"home\" && (\n          <h1 className=\"text-4xl font-bold text-amber-900\">우리 카페</h1>\n        )}\n        {page === \"menu\" && (\n          <h1 className=\"text-4xl font-bold text-amber-900\">메뉴</h1>\n        )}\n        {page === \"about\" && (\n          <h1 className=\"text-4xl font-bold text-amber-900\">가게 소개</h1>\n        )}\n      </main>\n    </div>\n  );\n}\n\nexport default App;\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "devStart": "\n  VITE v8.4.2  ready in 290 ms\n\n  ➜  Local:   http://localhost:5173/\n  ➜  Network: use --host to expose\n",
+   "shots": {
+    "v_home": {
+     "console": [
+      {
+       "type": "debug",
+       "text": "[vite] connecting..."
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected."
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+      }
+     ],
+     "requests": [],
+     "urlBefore": "/",
+     "url": "/",
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "우리 카페",
+        "rect": [
+         40,
+         100,
+         480,
+         40
+        ]
+       }
+      ],
+      "p": [],
+      "li": [],
+      "a": [],
+      "nav": [
+       {
+        "tag": "nav",
+        "text": "홈메뉴소개",
+        "rect": [
+         0,
+         0,
+         560,
+         60
+        ]
+       }
+      ],
+      "input": [],
+      "main": [
+       {
+        "tag": "main",
+        "text": "우리 카페",
+        "rect": [
+         0,
+         60,
+         560,
+         120
+        ]
+       }
+      ],
+      "button": [
+       {
+        "tag": "button",
+        "text": "홈",
+        "rect": [
+         40,
+         16,
+         18,
+         28
+        ]
+       },
+       {
+        "tag": "button",
+        "text": "메뉴",
+        "rect": [
+         82,
+         16,
+         36,
+         28
+        ]
+       },
+       {
+        "tag": "button",
+        "text": "소개",
+        "rect": [
+         142,
+         16,
+         36,
+         28
+        ]
+       }
+      ],
+      "navHtml": "<nav class=\"flex gap-6 bg-amber-900 px-10 py-4 text-lg font-bold text-white\"><button>홈</button><button>메뉴</button><button>소개</button></nav>",
+      "text": "홈\n메뉴\n소개\n우리 카페",
+      "title": "my-cafe"
+     },
+     "inputValue": null,
+     "dev": []
+    },
+    "v_menu": {
+     "console": [
+      {
+       "type": "debug",
+       "text": "[vite] connecting..."
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected."
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+      }
+     ],
+     "requests": [],
+     "urlBefore": "/",
+     "url": "/",
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "메뉴",
+        "rect": [
+         40,
+         100,
+         480,
+         40
+        ]
+       }
+      ],
+      "p": [],
+      "li": [],
+      "a": [],
+      "nav": [
+       {
+        "tag": "nav",
+        "text": "홈메뉴소개",
+        "rect": [
+         0,
+         0,
+         560,
+         60
+        ]
+       }
+      ],
+      "input": [],
+      "main": [
+       {
+        "tag": "main",
+        "text": "메뉴",
+        "rect": [
+         0,
+         60,
+         560,
+         120
+        ]
+       }
+      ],
+      "button": [
+       {
+        "tag": "button",
+        "text": "홈",
+        "rect": [
+         40,
+         16,
+         18,
+         28
+        ]
+       },
+       {
+        "tag": "button",
+        "text": "메뉴",
+        "rect": [
+         82,
+         16,
+         36,
+         28
+        ]
+       },
+       {
+        "tag": "button",
+        "text": "소개",
+        "rect": [
+         142,
+         16,
+         36,
+         28
+        ]
+       }
+      ],
+      "navHtml": "<nav class=\"flex gap-6 bg-amber-900 px-10 py-4 text-lg font-bold text-white\"><button>홈</button><button>메뉴</button><button>소개</button></nav>",
+      "text": "홈\n메뉴\n소개\n메뉴",
+      "title": "my-cafe"
+     },
+     "inputValue": null,
+     "dev": []
+    },
+    "v_about": {
+     "console": [
+      {
+       "type": "debug",
+       "text": "[vite] connecting..."
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected."
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+      }
+     ],
+     "requests": [],
+     "urlBefore": "/",
+     "url": "/",
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "가게 소개",
+        "rect": [
+         40,
+         100,
+         480,
+         40
+        ]
+       }
+      ],
+      "p": [],
+      "li": [],
+      "a": [],
+      "nav": [
+       {
+        "tag": "nav",
+        "text": "홈메뉴소개",
+        "rect": [
+         0,
+         0,
+         560,
+         60
+        ]
+       }
+      ],
+      "input": [],
+      "main": [
+       {
+        "tag": "main",
+        "text": "가게 소개",
+        "rect": [
+         0,
+         60,
+         560,
+         120
+        ]
+       }
+      ],
+      "button": [
+       {
+        "tag": "button",
+        "text": "홈",
+        "rect": [
+         40,
+         16,
+         18,
+         28
+        ]
+       },
+       {
+        "tag": "button",
+        "text": "메뉴",
+        "rect": [
+         82,
+         16,
+         36,
+         28
+        ]
+       },
+       {
+        "tag": "button",
+        "text": "소개",
+        "rect": [
+         142,
+         16,
+         36,
+         28
+        ]
+       }
+      ],
+      "navHtml": "<nav class=\"flex gap-6 bg-amber-900 px-10 py-4 text-lg font-bold text-white\"><button>홈</button><button>메뉴</button><button>소개</button></nav>",
+      "text": "홈\n메뉴\n소개\n가게 소개",
+      "title": "my-cafe"
+     },
+     "inputValue": null,
+     "dev": []
+    },
+    "v_reload": {
+     "console": [
+      {
+       "type": "debug",
+       "text": "[vite] connecting..."
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected."
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connecting..."
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected."
+      }
+     ],
+     "requests": [],
+     "urlBefore": "/",
+     "url": "/",
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "우리 카페",
+        "rect": [
+         40,
+         100,
+         480,
+         40
+        ]
+       }
+      ],
+      "p": [],
+      "li": [],
+      "a": [],
+      "nav": [
+       {
+        "tag": "nav",
+        "text": "홈메뉴소개",
+        "rect": [
+         0,
+         0,
+         560,
+         60
+        ]
+       }
+      ],
+      "input": [],
+      "main": [
+       {
+        "tag": "main",
+        "text": "우리 카페",
+        "rect": [
+         0,
+         60,
+         560,
+         120
+        ]
+       }
+      ],
+      "button": [
+       {
+        "tag": "button",
+        "text": "홈",
+        "rect": [
+         40,
+         16,
+         18,
+         28
+        ]
+       },
+       {
+        "tag": "button",
+        "text": "메뉴",
+        "rect": [
+         82,
+         16,
+         36,
+         28
+        ]
+       },
+       {
+        "tag": "button",
+        "text": "소개",
+        "rect": [
+         142,
+         16,
+         36,
+         28
+        ]
+       }
+      ],
+      "navHtml": "<nav class=\"flex gap-6 bg-amber-900 px-10 py-4 text-lg font-bold text-white\"><button>홈</button><button>메뉴</button><button>소개</button></nav>",
+      "text": "홈\n메뉴\n소개\n우리 카페",
+      "title": "my-cafe"
+     },
+     "inputValue": null,
+     "dev": []
+    }
+   }
+  },
+  "n_tpl": {
+   "proj": "next",
+   "files": {
+    "app/page.tsx": "import Image from \"next/image\";\n\nexport default function Home() {\n  return (\n    <div className=\"flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black\">\n      <main className=\"flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start\">\n        <Image\n          className=\"dark:invert h-5 w-[100px]\"\n          src=\"/next.svg\"\n          alt=\"Next.js logo\"\n          width={100}\n          height={20}\n          priority\n        />\n        <div className=\"flex flex-col items-center gap-6 text-center sm:items-start sm:text-left\">\n          <h1 className=\"max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50\">\n            To get started, edit the{\" \"}\n            <code className=\"rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]\">\n              page.tsx\n            </code>{\" \"}\n            file.\n          </h1>\n          <p className=\"max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400\">\n            Looking for a starting point or more instructions? Head over to{\" \"}\n            <a\n              href=\"https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app\"\n              className=\"font-medium text-zinc-950 dark:text-zinc-50\"\n            >\n              Templates\n            </a>{\" \"}\n            or the{\" \"}\n            <a\n              href=\"https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app\"\n              className=\"font-medium text-zinc-950 dark:text-zinc-50\"\n            >\n              Learning\n            </a>{\" \"}\n            center.\n          </p>\n        </div>\n        <div className=\"flex flex-col gap-4 text-base font-medium sm:flex-row\">\n          <a\n            className=\"flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]\"\n            href=\"https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app\"\n            target=\"_blank\"\n            rel=\"noopener noreferrer\"\n          >\n            <Image\n              className=\"dark:invert h-[14px] w-4\"\n              src=\"/vercel.svg\"\n              alt=\"Vercel logomark\"\n              width={16}\n              height={14}\n            />\n            Deploy Now\n          </a>\n          <a\n            className=\"flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]\"\n            href=\"https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app\"\n            target=\"_blank\"\n            rel=\"noopener noreferrer\"\n          >\n            Documentation\n          </a>\n        </div>\n      </main>\n    </div>\n  );\n}\n",
+    "app/layout.tsx": "import type { Metadata } from \"next\";\nimport { Geist, Geist_Mono } from \"next/font/google\";\nimport \"./globals.css\";\n\nconst geistSans = Geist({\n  variable: \"--font-geist-sans\",\n  subsets: [\"latin\"],\n});\n\nconst geistMono = Geist_Mono({\n  variable: \"--font-geist-mono\",\n  subsets: [\"latin\"],\n});\n\nexport const metadata: Metadata = {\n  title: \"Create Next App\",\n  description: \"Generated by create next app\",\n};\n\nexport default function RootLayout({ children }: LayoutProps<\"/\">) {\n  return (\n    <html\n      lang=\"en\"\n      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}\n    >\n      <body className=\"min-h-full flex flex-col\">{children}</body>\n    </html>\n  );\n}\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "devStart": "▲ Next.js 16.5.1 (Turbopack)\n- Local:         http://localhost:3000\n- Network:       http://192.0.2.2:3000\n✓ Ready in 198ms\n✓ Running next.config.ts took 29ms\n- Cache Components enabled\n- Partial Prefetching enabled\n\n",
+   "shots": {
+    "n_tpl": {
+     "console": [
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+      },
+      {
+       "type": "log",
+       "text": "[HMR] connected"
+      }
+     ],
+     "requests": [],
+     "urlBefore": "/",
+     "url": "/",
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "To get started, edit the page.tsx file.",
+        "rect": [
+         120,
+         319.5,
+         320,
+         81
+        ]
+       }
+      ],
+      "p": [
+       {
+        "tag": "p",
+        "text": "Looking for a starting point or more ins",
+        "rect": [
+         64,
+         424.5,
+         432,
+         64
+        ]
+       }
+      ],
+      "li": [],
+      "a": [
+       {
+        "tag": "a",
+        "text": "Templates",
+        "rect": [
+         196.046875,
+         460.5,
+         86.765625,
+         23
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "Learning",
+        "rect": [
+         340.390625,
+         460.5,
+         73.40625,
+         23
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "Deploy Now",
+        "rect": [
+         201.796875,
+         660,
+         156.390625,
+         48
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "Documentation",
+        "rect": [
+         201.796875,
+         724,
+         156.390625,
+         48
+        ]
+       }
+      ],
+      "nav": [],
+      "input": [],
+      "main": [
+       {
+        "tag": "main",
+        "text": "To get started, edit the page.tsx file.L",
+        "rect": [
+         0,
+         0,
+         560,
+         900
+        ]
+       }
+      ],
+      "button": [],
+      "navHtml": "",
+      "text": "To get started, edit the page.tsx file.\n\nLooking for a starting point or more instructions? Head over to Templates or the Learning center.\n\nDeploy Now\nDocumentation",
+      "title": "Create Next App"
+     },
+     "inputValue": null,
+     "dev": [
+      " GET / 200 in 27ms (next.js: 1.1ms, application-code: 26ms)"
+     ]
+    }
+   }
+  },
+  "n_home": {
+   "proj": "next",
+   "files": {
+    "app/layout.tsx": "import type { Metadata } from \"next\";\nimport { Geist, Geist_Mono } from \"next/font/google\";\nimport \"./globals.css\";\n\nconst geistSans = Geist({\n  variable: \"--font-geist-sans\",\n  subsets: [\"latin\"],\n});\n\nconst geistMono = Geist_Mono({\n  variable: \"--font-geist-mono\",\n  subsets: [\"latin\"],\n});\n\nexport const metadata: Metadata = {\n  title: \"우리 카페\",\n  description: \"Generated by create next app\",\n};\n\nexport default function RootLayout({ children }: LayoutProps<\"/\">) {\n  return (\n    <html\n      lang=\"ko\"\n      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}\n    >\n      <body className=\"min-h-full flex flex-col\">{children}</body>\n    </html>\n  );\n}\n",
+    "app/page.tsx": "export default function Home() {\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">우리 카페</h1>\n      <p className=\"mt-4 text-lg text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n    </main>\n  );\n}\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "devStart": "▲ Next.js 16.5.1 (Turbopack)\n- Local:         http://localhost:3000\n- Network:       http://192.0.2.2:3000\n✓ Ready in 213ms\n✓ Running next.config.ts took 29ms\n- Cache Components enabled\n- Partial Prefetching enabled\n\n",
+   "shots": {
+    "n_home": {
+     "console": [
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+      },
+      {
+       "type": "log",
+       "text": "[HMR] connected"
+      }
+     ],
+     "requests": [],
+     "urlBefore": "/",
+     "url": "/",
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "우리 카페",
+        "rect": [
+         40,
+         40,
+         480,
+         40
+        ]
+       }
+      ],
+      "p": [
+       {
+        "tag": "p",
+        "text": "매일 9시부터 21시까지 열어요",
+        "rect": [
+         40,
+         96,
+         480,
+         28
+        ]
+       }
+      ],
+      "li": [],
+      "a": [],
+      "nav": [],
+      "input": [],
+      "main": [
+       {
+        "tag": "main",
+        "text": "우리 카페매일 9시부터 21시까지 열어요",
+        "rect": [
+         0,
+         0,
+         560,
+         164
+        ]
+       }
+      ],
+      "button": [],
+      "navHtml": "",
+      "text": "우리 카페\n\n매일 9시부터 21시까지 열어요",
+      "title": "우리 카페"
+     },
+     "inputValue": null,
+     "dev": [
+      " GET / 200 in 30ms (next.js: 1.3ms, application-code: 29ms)"
+     ]
+    },
+    "n_home_about404": {
+     "console": [
+      {
+       "type": "error",
+       "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+      },
+      {
+       "type": "log",
+       "text": "[HMR] connected"
+      }
+     ],
+     "requests": [],
+     "urlBefore": "/about",
+     "url": "/about",
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "404",
+        "rect": [
+         135.46875,
+         425.5,
+         71,
+         49
+        ]
+       }
+      ],
+      "p": [],
+      "li": [],
+      "a": [],
+      "nav": [],
+      "input": [],
+      "main": [],
+      "button": [],
+      "navHtml": "",
+      "text": "404\nThis page could not be found.",
+      "title": "404: This page could not be found."
+     },
+     "inputValue": null,
+     "dev": [
+      " GET /about 404 in 33ms (next.js: 5ms, application-code: 28ms)"
+     ]
+    }
+   }
+  },
+  "n_about": {
+   "proj": "next",
+   "files": {
+    "app/layout.tsx": "import type { Metadata } from \"next\";\nimport { Geist, Geist_Mono } from \"next/font/google\";\nimport \"./globals.css\";\n\nconst geistSans = Geist({\n  variable: \"--font-geist-sans\",\n  subsets: [\"latin\"],\n});\n\nconst geistMono = Geist_Mono({\n  variable: \"--font-geist-mono\",\n  subsets: [\"latin\"],\n});\n\nexport const metadata: Metadata = {\n  title: \"우리 카페\",\n  description: \"Generated by create next app\",\n};\n\nexport default function RootLayout({ children }: LayoutProps<\"/\">) {\n  return (\n    <html\n      lang=\"ko\"\n      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}\n    >\n      <body className=\"min-h-full flex flex-col\">{children}</body>\n    </html>\n  );\n}\n",
+    "app/page.tsx": "export default function Home() {\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">우리 카페</h1>\n      <p className=\"mt-4 text-lg text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n    </main>\n  );\n}\n",
+    "app/about/page.tsx": "export default function About() {\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">가게 소개</h1>\n      <p className=\"mt-4 text-lg text-amber-700\">\n        작은 동네 카페예요. 원두는 매일 아침 볶아요\n      </p>\n    </main>\n  );\n}\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "devStart": "▲ Next.js 16.5.1 (Turbopack)\n- Local:         http://localhost:3000\n- Network:       http://192.0.2.2:3000\n✓ Ready in 191ms\n✓ Running next.config.ts took 31ms\n- Cache Components enabled\n- Partial Prefetching enabled\n\n",
+   "shots": {
+    "n_about": {
+     "console": [
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+      },
+      {
+       "type": "log",
+       "text": "[HMR] connected"
+      }
+     ],
+     "requests": [],
+     "urlBefore": "/about",
+     "url": "/about",
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "가게 소개",
+        "rect": [
+         40,
+         40,
+         480,
+         40
+        ]
+       }
+      ],
+      "p": [
+       {
+        "tag": "p",
+        "text": "작은 동네 카페예요. 원두는 매일 아침 볶아요",
+        "rect": [
+         40,
+         96,
+         480,
+         28
+        ]
+       }
+      ],
+      "li": [],
+      "a": [],
+      "nav": [],
+      "input": [],
+      "main": [
+       {
+        "tag": "main",
+        "text": "가게 소개작은 동네 카페예요. 원두는 매일 아침 볶아요",
+        "rect": [
+         0,
+         0,
+         560,
+         164
+        ]
+       }
+      ],
+      "button": [],
+      "navHtml": "",
+      "text": "가게 소개\n\n작은 동네 카페예요. 원두는 매일 아침 볶아요",
+      "title": "우리 카페"
+     },
+     "inputValue": null,
+     "dev": [
+      " GET /about 200 in 27ms (next.js: 1.1ms, application-code: 26ms)"
+     ]
+    }
+   }
+  },
+  "n_menu_nopage": {
+   "proj": "next",
+   "files": {
+    "app/layout.tsx": "import type { Metadata } from \"next\";\nimport { Geist, Geist_Mono } from \"next/font/google\";\nimport \"./globals.css\";\n\nconst geistSans = Geist({\n  variable: \"--font-geist-sans\",\n  subsets: [\"latin\"],\n});\n\nconst geistMono = Geist_Mono({\n  variable: \"--font-geist-mono\",\n  subsets: [\"latin\"],\n});\n\nexport const metadata: Metadata = {\n  title: \"우리 카페\",\n  description: \"Generated by create next app\",\n};\n\nexport default function RootLayout({ children }: LayoutProps<\"/\">) {\n  return (\n    <html\n      lang=\"ko\"\n      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}\n    >\n      <body className=\"min-h-full flex flex-col\">{children}</body>\n    </html>\n  );\n}\n",
+    "app/page.tsx": "export default function Home() {\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">우리 카페</h1>\n      <p className=\"mt-4 text-lg text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n    </main>\n  );\n}\n",
+    "app/about/page.tsx": "export default function About() {\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">가게 소개</h1>\n      <p className=\"mt-4 text-lg text-amber-700\">\n        작은 동네 카페예요. 원두는 매일 아침 볶아요\n      </p>\n    </main>\n  );\n}\n",
+    "app/menu/MenuList.tsx": "export default function MenuList() {\n  return <p>메뉴 목록이 들어갈 자리</p>;\n}\n",
+    "data/menus.ts": "export type Menu = {\n  id: number;\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n\nexport const menus: Menu[] = [\n  { id: 1, name: \"아메리카노\", price: 4500, soldOut: false },\n  { id: 2, name: \"라떼\", price: 5000, soldOut: true },\n  { id: 3, name: \"모카\", price: 5500, soldOut: false },\n  { id: 4, name: \"녹차\", price: 4800, soldOut: false },\n];\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "devStart": "▲ Next.js 16.5.1 (Turbopack)\n- Local:         http://localhost:3000\n- Network:       http://192.0.2.2:3000\n✓ Ready in 205ms\n✓ Running next.config.ts took 33ms\n- Cache Components enabled\n- Partial Prefetching enabled\n\n",
+   "shots": {
+    "n_menu404": {
+     "console": [
+      {
+       "type": "error",
+       "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+      },
+      {
+       "type": "log",
+       "text": "[HMR] connected"
+      }
+     ],
+     "requests": [],
+     "urlBefore": "/menu",
+     "url": "/menu",
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "404",
+        "rect": [
+         135.46875,
+         425.5,
+         71,
+         49
+        ]
+       }
+      ],
+      "p": [],
+      "li": [],
+      "a": [],
+      "nav": [],
+      "input": [],
+      "main": [],
+      "button": [],
+      "navHtml": "",
+      "text": "404\nThis page could not be found.",
+      "title": "404: This page could not be found."
+     },
+     "inputValue": null,
+     "dev": [
+      " GET /menu 404 in 48ms (next.js: 5ms, application-code: 42ms)"
+     ]
+    },
+    "n_menulist404": {
+     "console": [
+      {
+       "type": "error",
+       "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+      },
+      {
+       "type": "log",
+       "text": "[HMR] connected"
+      }
+     ],
+     "requests": [],
+     "urlBefore": "/menu/MenuList",
+     "url": "/menu/MenuList",
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "404",
+        "rect": [
+         135.46875,
+         425.5,
+         71,
+         49
+        ]
+       }
+      ],
+      "p": [],
+      "li": [],
+      "a": [],
+      "nav": [],
+      "input": [],
+      "main": [],
+      "button": [],
+      "navHtml": "",
+      "text": "404\nThis page could not be found.",
+      "title": "404: This page could not be found."
+     },
+     "inputValue": null,
+     "dev": [
+      " GET /menu/MenuList 404 in 32ms (next.js: 6ms, application-code: 26ms)"
+     ]
+    }
+   }
+  },
+  "n_menu_page": {
+   "proj": "next",
+   "files": {
+    "app/layout.tsx": "import type { Metadata } from \"next\";\nimport { Geist, Geist_Mono } from \"next/font/google\";\nimport \"./globals.css\";\n\nconst geistSans = Geist({\n  variable: \"--font-geist-sans\",\n  subsets: [\"latin\"],\n});\n\nconst geistMono = Geist_Mono({\n  variable: \"--font-geist-mono\",\n  subsets: [\"latin\"],\n});\n\nexport const metadata: Metadata = {\n  title: \"우리 카페\",\n  description: \"Generated by create next app\",\n};\n\nexport default function RootLayout({ children }: LayoutProps<\"/\">) {\n  return (\n    <html\n      lang=\"ko\"\n      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}\n    >\n      <body className=\"min-h-full flex flex-col\">{children}</body>\n    </html>\n  );\n}\n",
+    "app/page.tsx": "export default function Home() {\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">우리 카페</h1>\n      <p className=\"mt-4 text-lg text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n    </main>\n  );\n}\n",
+    "app/about/page.tsx": "export default function About() {\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">가게 소개</h1>\n      <p className=\"mt-4 text-lg text-amber-700\">\n        작은 동네 카페예요. 원두는 매일 아침 볶아요\n      </p>\n    </main>\n  );\n}\n",
+    "app/menu/page.tsx": "import { menus } from \"@/data/menus\";\n\nexport default function MenuPage() {\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">메뉴</h1>\n      <ul className=\"mt-6 space-y-3\">\n        {menus.map((m) => (\n          <li key={m.id} className=\"text-xl text-amber-800\">\n            {m.name} {m.price}원\n          </li>\n        ))}\n      </ul>\n    </main>\n  );\n}\n",
+    "data/menus.ts": "export type Menu = {\n  id: number;\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n\nexport const menus: Menu[] = [\n  { id: 1, name: \"아메리카노\", price: 4500, soldOut: false },\n  { id: 2, name: \"라떼\", price: 5000, soldOut: true },\n  { id: 3, name: \"모카\", price: 5500, soldOut: false },\n  { id: 4, name: \"녹차\", price: 4800, soldOut: false },\n];\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "devStart": "▲ Next.js 16.5.1 (Turbopack)\n- Local:         http://localhost:3000\n- Network:       http://192.0.2.2:3000\n✓ Ready in 210ms\n✓ Running next.config.ts took 29ms\n- Cache Components enabled\n- Partial Prefetching enabled\n\n",
+   "shots": {
+    "n_menu_static": {
+     "console": [
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+      },
+      {
+       "type": "log",
+       "text": "[HMR] connected"
+      }
+     ],
+     "requests": [],
+     "urlBefore": "/menu",
+     "url": "/menu",
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "메뉴",
+        "rect": [
+         40,
+         40,
+         480,
+         40
+        ]
+       }
+      ],
+      "p": [],
+      "li": [
+       {
+        "tag": "li",
+        "text": "아메리카노 4500원",
+        "rect": [
+         40,
+         104,
+         480,
+         28
+        ]
+       },
+       {
+        "tag": "li",
+        "text": "라떼 5000원",
+        "rect": [
+         40,
+         144,
+         480,
+         28
+        ]
+       },
+       {
+        "tag": "li",
+        "text": "모카 5500원",
+        "rect": [
+         40,
+         184,
+         480,
+         28
+        ]
+       },
+       {
+        "tag": "li",
+        "text": "녹차 4800원",
+        "rect": [
+         40,
+         224,
+         480,
+         28
+        ]
+       }
+      ],
+      "a": [],
+      "nav": [],
+      "input": [],
+      "main": [
+       {
+        "tag": "main",
+        "text": "메뉴아메리카노 4500원라떼 5000원모카 5500원녹차 4800원",
+        "rect": [
+         0,
+         0,
+         560,
+         292
+        ]
+       }
+      ],
+      "button": [],
+      "navHtml": "",
+      "text": "메뉴\n아메리카노 4500원\n라떼 5000원\n모카 5500원\n녹차 4800원",
+      "title": "우리 카페"
+     },
+     "inputValue": null,
+     "dev": [
+      " GET /menu 200 in 29ms (next.js: 1.9ms, application-code: 27ms)"
+     ]
+    }
+   }
+  },
+  "n_err_files": {
+   "proj": "next",
+   "files": {
+    "app/layout.tsx": "import type { Metadata } from \"next\";\nimport { Geist, Geist_Mono } from \"next/font/google\";\nimport \"./globals.css\";\n\nconst geistSans = Geist({\n  variable: \"--font-geist-sans\",\n  subsets: [\"latin\"],\n});\n\nconst geistMono = Geist_Mono({\n  variable: \"--font-geist-mono\",\n  subsets: [\"latin\"],\n});\n\nexport const metadata: Metadata = {\n  title: \"우리 카페\",\n  description: \"Generated by create next app\",\n};\n\nexport default function RootLayout({ children }: LayoutProps<\"/\">) {\n  return (\n    <html\n      lang=\"ko\"\n      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}\n    >\n      <body className=\"min-h-full flex flex-col\">{children}</body>\n    </html>\n  );\n}\n",
+    "app/page.tsx": "export default function Home() {\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">우리 카페</h1>\n      <p className=\"mt-4 text-lg text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n    </main>\n  );\n}\n",
+    "app/notice/Page.tsx": "export default function Notice() {\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">공지</h1>\n    </main>\n  );\n}\n",
+    "app/event/page.tsx": "function Event() {\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">이벤트</h1>\n    </main>\n  );\n}\n"
+   },
+   "prettierError": {},
+   "tsc": ".next/types/validator.ts(48,31): error TS2344: Type 'typeof import(\"/tmp/work/next-cafe/app/event/page\")' does not satisfy the constraint 'AppPageConfig<\"/event\">'.",
+   "devStart": "▲ Next.js 16.5.1 (Turbopack)\n- Local:         http://localhost:3000\n- Network:       http://192.0.2.2:3000\n✓ Ready in 192ms\n✓ Running next.config.ts took 27ms\n- Cache Components enabled\n- Partial Prefetching enabled\n\n",
+   "shots": {
+    "n_notice404": {
+     "console": [
+      {
+       "type": "error",
+       "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+      },
+      {
+       "type": "log",
+       "text": "[HMR] connected"
+      }
+     ],
+     "requests": [],
+     "urlBefore": "/notice",
+     "url": "/notice",
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "404",
+        "rect": [
+         135.46875,
+         425.5,
+         71,
+         49
+        ]
+       }
+      ],
+      "p": [],
+      "li": [],
+      "a": [],
+      "nav": [],
+      "input": [],
+      "main": [],
+      "button": [],
+      "navHtml": "",
+      "text": "404\nThis page could not be found.",
+      "title": "404: This page could not be found."
+     },
+     "inputValue": null,
+     "dev": [
+      " GET /notice 404 in 29ms (next.js: 5ms, application-code: 24ms)"
+     ]
+    },
+    "n_event500": {
+     "console": [
+      {
+       "type": "error",
+       "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+      },
+      {
+       "type": "pageerror",
+       "text": "The default export is not a React Component in \"/event/page\""
+      },
+      {
+       "type": "log",
+       "text": "[HMR] connected"
+      }
+     ],
+     "requests": [],
+     "urlBefore": "/event",
+     "url": "/event",
+     "dom": {
+      "h1": [],
+      "p": [
+       {
+        "tag": "p",
+        "text": "",
+        "rect": [
+         7,
+         -1,
+         1,
+         1
+        ]
+       }
+      ],
+      "li": [],
+      "a": [],
+      "nav": [],
+      "input": [],
+      "main": [],
+      "button": [],
+      "navHtml": "",
+      "text": "",
+      "title": ""
+     },
+     "inputValue": null,
+     "overlayText": ":host {\n  all: initial;\n\n  /* the direction property is not reset by 'all' */\n  direction: ltr;\n}\n\n/*!\n * Bootstrap Reboot v4.4.1 (https://getbootstrap.com/)\n * Copyright 2011-2019 The Bootstrap Authors\n * Copyright 2011-2019 Twitter, Inc.\n * Licensed under MIT (https://github.com/twbs/bootstrap/blob/master/LICENSE)\n * Forked from Normalize.css, licensed MIT (https://github.com/necolas/normalize.css/blob/master/LICENSE.md)\n */\n*,\n*::before,\n*::after {\n  box-sizing: border-box;\n}\n\n:host {\n  font-family: sans-serif;\n  line-height: 1.15;\n  -webkit-text-size-adjust: 100%;\n  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);\n}\n\narticle,\naside,\nfigcaption,\nfigure,\nfooter,\nheader,\nhgroup,\nmain,\nnav,\nsection {\n  display: block;\n}\n\n:host {\n  margin: 0;\n  font-family:\n    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue',\n    Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',\n    'Segoe UI Symbol', 'Noto Color Emoji';\n  font-size: 16px;\n  font-weight: 400;\n  line-height: 1.5;\n  color: var(--color-font);\n  text-align: left;\n}\n\n:host:not(button) {\n  background-color: #fff;\n}\n\n[tabindex='-1']:focus:not(:focus-visible) {\n  outline: 0 !important;\n}\n\nhr {\n  box-sizing: content-box;\n  height: 0;\n  overflow: visible;\n}\n\nh1,\nh2,\nh3,\nh4,\nh5,\nh6 {\n  margin-top: 0;\n  margin-bottom: 8px;\n}\n\np {\n  margin-top: 0;\n  margin-bottom: 16px;\n}\n\nabbr[title],\nabbr[data-original-title] {\n  text-decoration: underline;\n  -webkit-text-decoration: underline dotted;\n  text-dec",
+     "dev": [
+      "⨯ Error: The default export is not a React Component in \"/event/page\"",
+      "    at ignore-listed frames",
+      "⨯ Error: The default export is not a React Component in \"/event/page\"",
+      "    at ignore-listed frames {",
+      "  page: '/event'",
+      "}",
+      " GET /event 500 in 21ms (next.js: 16ms, application-code: 6ms)",
+      "[browser] Uncaught Error: The default export is not a React Component in \"/event/page\""
+     ]
+    }
+   }
+  },
+  "n_nested": {
+   "proj": "next",
+   "files": {
+    "app/layout.tsx": "import type { Metadata } from \"next\";\nimport { Geist, Geist_Mono } from \"next/font/google\";\nimport \"./globals.css\";\n\nconst geistSans = Geist({\n  variable: \"--font-geist-sans\",\n  subsets: [\"latin\"],\n});\n\nconst geistMono = Geist_Mono({\n  variable: \"--font-geist-mono\",\n  subsets: [\"latin\"],\n});\n\nexport const metadata: Metadata = {\n  title: \"우리 카페\",\n  description: \"Generated by create next app\",\n};\n\nexport default function RootLayout({ children }: LayoutProps<\"/\">) {\n  return (\n    <html\n      lang=\"ko\"\n      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}\n    >\n      <body className=\"min-h-full flex flex-col\">{children}</body>\n    </html>\n  );\n}\n",
+    "app/page.tsx": "export default function Home() {\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">우리 카페</h1>\n      <p className=\"mt-4 text-lg text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n    </main>\n  );\n}\n",
+    "app/about/page.tsx": "export default function About() {\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">가게 소개</h1>\n      <p className=\"mt-4 text-lg text-amber-700\">\n        작은 동네 카페예요. 원두는 매일 아침 볶아요\n      </p>\n    </main>\n  );\n}\n",
+    "app/about/map/page.tsx": "export default function Map() {\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">오시는 길</h1>\n      <p className=\"mt-4 text-lg text-amber-700\">\n        역 3번 출구에서 걸어서 5분이에요\n      </p>\n    </main>\n  );\n}\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "devStart": "▲ Next.js 16.5.1 (Turbopack)\n- Local:         http://localhost:3000\n- Network:       http://192.0.2.2:3000\n✓ Ready in 227ms\n✓ Running next.config.ts took 43ms\n- Cache Components enabled\n- Partial Prefetching enabled\n\n",
+   "shots": {
+    "n_map": {
+     "console": [
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+      },
+      {
+       "type": "log",
+       "text": "[HMR] connected"
+      }
+     ],
+     "requests": [],
+     "urlBefore": "/about/map",
+     "url": "/about/map",
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "오시는 길",
+        "rect": [
+         40,
+         40,
+         480,
+         40
+        ]
+       }
+      ],
+      "p": [
+       {
+        "tag": "p",
+        "text": "역 3번 출구에서 걸어서 5분이에요",
+        "rect": [
+         40,
+         96,
+         480,
+         28
+        ]
+       }
+      ],
+      "li": [],
+      "a": [],
+      "nav": [],
+      "input": [],
+      "main": [
+       {
+        "tag": "main",
+        "text": "오시는 길역 3번 출구에서 걸어서 5분이에요",
+        "rect": [
+         0,
+         0,
+         560,
+         164
+        ]
+       }
+      ],
+      "button": [],
+      "navHtml": "",
+      "text": "오시는 길\n\n역 3번 출구에서 걸어서 5분이에요",
+      "title": "우리 카페"
+     },
+     "inputValue": null,
+     "dev": [
+      " GET /about/map 200 in 41ms (next.js: 1.4ms, application-code: 39ms)"
+     ]
+    }
+   }
+  },
+  "n_link_test": {
+   "proj": "next",
+   "files": {
+    "app/layout.tsx": "import type { Metadata } from \"next\";\nimport { Geist, Geist_Mono } from \"next/font/google\";\nimport Link from \"next/link\";\nimport \"./globals.css\";\n\nconst geistSans = Geist({\n  variable: \"--font-geist-sans\",\n  subsets: [\"latin\"],\n});\n\nconst geistMono = Geist_Mono({\n  variable: \"--font-geist-mono\",\n  subsets: [\"latin\"],\n});\n\nexport const metadata: Metadata = {\n  title: \"우리 카페\",\n  description: \"Generated by create next app\",\n};\n\nexport default function RootLayout({ children }: LayoutProps<\"/\">) {\n  return (\n    <html\n      lang=\"ko\"\n      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}\n    >\n      <body className=\"min-h-full flex flex-col\">\n        <nav className=\"flex gap-6 bg-amber-900 px-10 py-4 text-lg font-bold text-white\">\n          <Link href=\"/\">홈</Link>\n          <Link href=\"/menu\">메뉴</Link>\n          <a href=\"/about\">소개</a>\n          <input\n            placeholder=\"메모\"\n            className=\"rounded px-3 text-base font-normal text-black\"\n          />\n        </nav>\n        {children}\n      </body>\n    </html>\n  );\n}\n",
+    "app/page.tsx": "export default function Home() {\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">우리 카페</h1>\n      <p className=\"mt-4 text-lg text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n    </main>\n  );\n}\n",
+    "app/about/page.tsx": "export default function About() {\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">가게 소개</h1>\n      <p className=\"mt-4 text-lg text-amber-700\">\n        작은 동네 카페예요. 원두는 매일 아침 볶아요\n      </p>\n    </main>\n  );\n}\n",
+    "app/menu/page.tsx": "import { menus } from \"@/data/menus\";\n\nexport default function MenuPage() {\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">메뉴</h1>\n      <ul className=\"mt-6 space-y-3\">\n        {menus.map((m) => (\n          <li key={m.id} className=\"text-xl text-amber-800\">\n            {m.name} {m.price}원\n          </li>\n        ))}\n      </ul>\n    </main>\n  );\n}\n",
+    "data/menus.ts": "export type Menu = {\n  id: number;\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n\nexport const menus: Menu[] = [\n  { id: 1, name: \"아메리카노\", price: 4500, soldOut: false },\n  { id: 2, name: \"라떼\", price: 5000, soldOut: true },\n  { id: 3, name: \"모카\", price: 5500, soldOut: false },\n  { id: 4, name: \"녹차\", price: 4800, soldOut: false },\n];\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "devStart": "▲ Next.js 16.5.1 (Turbopack)\n- Local:         http://localhost:3000\n- Network:       http://192.0.2.2:3000\n✓ Ready in 206ms\n✓ Running next.config.ts took 38ms\n- Cache Components enabled\n- Partial Prefetching enabled\n\n",
+   "shots": {
+    "lt_typed": {
+     "console": [
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+      },
+      {
+       "type": "log",
+       "text": "[HMR] connected"
+      }
+     ],
+     "requests": [],
+     "urlBefore": "/",
+     "url": "/",
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "우리 카페",
+        "rect": [
+         40,
+         100,
+         480,
+         40
+        ]
+       }
+      ],
+      "p": [
+       {
+        "tag": "p",
+        "text": "매일 9시부터 21시까지 열어요",
+        "rect": [
+         40,
+         156,
+         480,
+         28
+        ]
+       }
+      ],
+      "li": [],
+      "a": [
+       {
+        "tag": "a",
+        "text": "홈",
+        "rect": [
+         40,
+         16,
+         18,
+         28
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "메뉴",
+        "rect": [
+         82,
+         16,
+         36,
+         28
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "소개",
+        "rect": [
+         142,
+         16,
+         36,
+         28
+        ]
+       }
+      ],
+      "nav": [
+       {
+        "tag": "nav",
+        "text": "홈메뉴소개",
+        "rect": [
+         0,
+         0,
+         560,
+         60
+        ]
+       }
+      ],
+      "input": [
+       {
+        "tag": "input",
+        "text": "",
+        "rect": [
+         202,
+         16,
+         231,
+         28
+        ]
+       }
+      ],
+      "main": [
+       {
+        "tag": "main",
+        "text": "우리 카페매일 9시부터 21시까지 열어요",
+        "rect": [
+         0,
+         60,
+         560,
+         164
+        ]
+       }
+      ],
+      "button": [],
+      "navHtml": "<nav class=\"flex gap-6 bg-amber-900 px-10 py-4 text-lg font-bold text-white\"><a href=\"/\">홈</a><a href=\"/menu\">메뉴</a><a href=\"/about\">소개</a><input placeholder=\"메모\" class=\"rounded px-3 text-base font-normal text-black\"></nav>",
+      "text": "홈\n메뉴\n소개\n우리 카페\n\n매일 9시부터 21시까지 열어요",
+      "title": "우리 카페"
+     },
+     "inputValue": "라떼 두 잔",
+     "dev": [
+      " GET / 200 in 27ms (next.js: 1.2ms, application-code: 26ms)"
+     ]
+    },
+    "lt_link": {
+     "console": [
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+      },
+      {
+       "type": "log",
+       "text": "[HMR] connected"
+      },
+      {
+       "type": "log",
+       "text": "[Fast Refresh] rebuilding"
+      },
+      {
+       "type": "log",
+       "text": "[Fast Refresh] done in 243ms"
+      }
+     ],
+     "requests": [
+      {
+       "type": "fetch",
+       "url": "/menu?_rsc=bDxByZpqNar9PdVL"
+      },
+      {
+       "type": "script",
+       "url": "/_next/static/chunks/_12s2v0gwrs6rk._.js"
+      }
+     ],
+     "urlBefore": "/",
+     "url": "/menu",
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "메뉴",
+        "rect": [
+         40,
+         100,
+         480,
+         40
+        ]
+       },
+       {
+        "tag": "h1",
+        "text": "우리 카페",
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "p": [
+       {
+        "tag": "p",
+        "text": "매일 9시부터 21시까지 열어요",
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "li": [
+       {
+        "tag": "li",
+        "text": "아메리카노 4500원",
+        "rect": [
+         40,
+         164,
+         480,
+         28
+        ]
+       },
+       {
+        "tag": "li",
+        "text": "라떼 5000원",
+        "rect": [
+         40,
+         204,
+         480,
+         28
+        ]
+       },
+       {
+        "tag": "li",
+        "text": "모카 5500원",
+        "rect": [
+         40,
+         244,
+         480,
+         28
+        ]
+       },
+       {
+        "tag": "li",
+        "text": "녹차 4800원",
+        "rect": [
+         40,
+         284,
+         480,
+         28
+        ]
+       }
+      ],
+      "a": [
+       {
+        "tag": "a",
+        "text": "홈",
+        "rect": [
+         40,
+         16,
+         18,
+         28
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "메뉴",
+        "rect": [
+         82,
+         16,
+         36,
+         28
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "소개",
+        "rect": [
+         142,
+         16,
+         36,
+         28
+        ]
+       }
+      ],
+      "nav": [
+       {
+        "tag": "nav",
+        "text": "홈메뉴소개",
+        "rect": [
+         0,
+         0,
+         560,
+         60
+        ]
+       }
+      ],
+      "input": [
+       {
+        "tag": "input",
+        "text": "",
+        "rect": [
+         202,
+         16,
+         231,
+         28
+        ]
+       }
+      ],
+      "main": [
+       {
+        "tag": "main",
+        "text": "메뉴아메리카노 4500원라떼 5000원모카 5500원녹차 4800원",
+        "rect": [
+         0,
+         60,
+         560,
+         292
+        ]
+       },
+       {
+        "tag": "main",
+        "text": "우리 카페매일 9시부터 21시까지 열어요",
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "button": [],
+      "navHtml": "<nav class=\"flex gap-6 bg-amber-900 px-10 py-4 text-lg font-bold text-white\"><a href=\"/\">홈</a><a href=\"/menu\">메뉴</a><a href=\"/about\">소개</a><input placeholder=\"메모\" class=\"rounded px-3 text-base font-normal text-black\"></nav>",
+      "text": "홈\n메뉴\n소개\n메뉴\n아메리카노 4500원\n라떼 5000원\n모카 5500원\n녹차 4800원",
+      "title": "우리 카페"
+     },
+     "inputValue": "라떼 두 잔",
+     "dev": [
+      " GET / 200 in 25ms (next.js: 1.0ms, application-code: 24ms)",
+      " GET /menu 200 in 42ms (next.js: 6ms, application-code: 36ms)"
+     ]
+    },
+    "lt_a": {
+     "console": [
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+      },
+      {
+       "type": "log",
+       "text": "[HMR] connected"
+      },
+      {
+       "type": "log",
+       "text": "[Fast Refresh] rebuilding"
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+      },
+      {
+       "type": "log",
+       "text": "[HMR] connected"
+      }
+     ],
+     "requests": [
+      {
+       "type": "document",
+       "url": "/about"
+      },
+      {
+       "type": "font",
+       "url": "/_next/static/media/07a39a8a4660cc7c-s.p.0r6juujl39pe6.woff2"
+      },
+      {
+       "type": "font",
+       "url": "/_next/static/media/605ce01b664af129-s.p.0wgildi0cnwt9.woff2"
+      },
+      {
+       "type": "stylesheet",
+       "url": "/_next/static/chunks/%5Broot-of-the-server%5D__0cbk-n2kjjn59._.css"
+      },
+      {
+       "type": "script",
+       "url": "/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_0e27i7-3y4qvy._.js"
+      },
+      {
+       "type": "script",
+       "url": "/_next/static/chunks/node_modules_next_dist_compiled_next-devtools_index_090k2jmam7qwg.js"
+      },
+      {
+       "type": "script",
+       "url": "/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js"
+      },
+      {
+       "type": "script",
+       "url": "/_next/static/chunks/1q96_modules_next_dist_compiled_react-dom_cjs_react-dom_development_1sqry0_53krp4.js"
+      },
+      {
+       "type": "script",
+       "url": "/_next/static/chunks/node_modules_next_dist_compiled_react-dom_1qbtdezxzgjrw._.js"
+      },
+      {
+       "type": "script",
+       "url": "/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js"
+      },
+      {
+       "type": "script",
+       "url": "/_next/static/chunks/node_modules_next_dist_compiled_0b8pxyeiy7d15._.js"
+      },
+      {
+       "type": "script",
+       "url": "/_next/static/chunks/node_modules_next_dist_client_0z3830vciduov._.js"
+      },
+      {
+       "type": "script",
+       "url": "/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js"
+      },
+      {
+       "type": "script",
+       "url": "/_next/static/chunks/node_modules_%40swc_helpers_cjs_1r9vbqwj2323d._.js"
+      },
+      {
+       "type": "script",
+       "url": "/_next/static/chunks/_1anvha4rlo79g._.js"
+      },
+      {
+       "type": "script",
+       "url": "/_next/static/chunks/turbopack-_0s0pk1o31ix7q._.js"
+      },
+      {
+       "type": "script",
+       "url": "/_next/static/chunks/_1ihvo1x5l23wo._.js"
+      },
+      {
+       "type": "script",
+       "url": "/_next/static/chunks/node_modules_next_dist_1m98q_e-5n--p._.js"
+      },
+      {
+       "type": "script",
+       "url": "/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_1mojsayzyj2p6._.js"
+      },
+      {
+       "type": "font",
+       "url": "/__nextjs_font/geist-latin.woff2"
+      }
+     ],
+     "urlBefore": "/",
+     "url": "/about",
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "가게 소개",
+        "rect": [
+         40,
+         100,
+         480,
+         40
+        ]
+       }
+      ],
+      "p": [
+       {
+        "tag": "p",
+        "text": "작은 동네 카페예요. 원두는 매일 아침 볶아요",
+        "rect": [
+         40,
+         156,
+         480,
+         28
+        ]
+       }
+      ],
+      "li": [],
+      "a": [
+       {
+        "tag": "a",
+        "text": "홈",
+        "rect": [
+         40,
+         16,
+         18,
+         28
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "메뉴",
+        "rect": [
+         82,
+         16,
+         36,
+         28
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "소개",
+        "rect": [
+         142,
+         16,
+         36,
+         28
+        ]
+       }
+      ],
+      "nav": [
+       {
+        "tag": "nav",
+        "text": "홈메뉴소개",
+        "rect": [
+         0,
+         0,
+         560,
+         60
+        ]
+       }
+      ],
+      "input": [
+       {
+        "tag": "input",
+        "text": "",
+        "rect": [
+         202,
+         16,
+         231,
+         28
+        ]
+       }
+      ],
+      "main": [
+       {
+        "tag": "main",
+        "text": "가게 소개작은 동네 카페예요. 원두는 매일 아침 볶아요",
+        "rect": [
+         0,
+         60,
+         560,
+         164
+        ]
+       }
+      ],
+      "button": [],
+      "navHtml": "<nav class=\"flex gap-6 bg-amber-900 px-10 py-4 text-lg font-bold text-white\"><a href=\"/\">홈</a><a href=\"/menu\">메뉴</a><a href=\"/about\">소개</a><input placeholder=\"메모\" class=\"rounded px-3 text-base font-normal text-black\"></nav>",
+      "text": "홈\n메뉴\n소개\n가게 소개\n\n작은 동네 카페예요. 원두는 매일 아침 볶아요",
+      "title": "우리 카페"
+     },
+     "inputValue": "",
+     "dev": [
+      " GET / 200 in 20ms (next.js: 0.8ms, application-code: 19ms)",
+      " GET /about 200 in 31ms (next.js: 4ms, application-code: 27ms)"
+     ]
+    }
+   }
+  },
+  "n_nav": {
+   "proj": "next",
+   "files": {
+    "app/layout.tsx": "import type { Metadata } from \"next\";\nimport { Geist, Geist_Mono } from \"next/font/google\";\nimport Link from \"next/link\";\nimport \"./globals.css\";\n\nconst geistSans = Geist({\n  variable: \"--font-geist-sans\",\n  subsets: [\"latin\"],\n});\n\nconst geistMono = Geist_Mono({\n  variable: \"--font-geist-mono\",\n  subsets: [\"latin\"],\n});\n\nexport const metadata: Metadata = {\n  title: \"우리 카페\",\n  description: \"Generated by create next app\",\n};\n\nexport default function RootLayout({ children }: LayoutProps<\"/\">) {\n  return (\n    <html\n      lang=\"ko\"\n      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}\n    >\n      <body className=\"min-h-full flex flex-col\">\n        <nav className=\"flex gap-6 bg-amber-900 px-10 py-4 text-lg font-bold text-white\">\n          <Link href=\"/\">홈</Link>\n          <Link href=\"/menu\">메뉴</Link>\n          <Link href=\"/about\">소개</Link>\n        </nav>\n        {children}\n      </body>\n    </html>\n  );\n}\n",
+    "app/page.tsx": "export default function Home() {\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">우리 카페</h1>\n      <p className=\"mt-4 text-lg text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n    </main>\n  );\n}\n",
+    "app/about/page.tsx": "export default function About() {\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">가게 소개</h1>\n      <p className=\"mt-4 text-lg text-amber-700\">\n        작은 동네 카페예요. 원두는 매일 아침 볶아요\n      </p>\n    </main>\n  );\n}\n",
+    "data/menus.ts": "export type Menu = {\n  id: number;\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n\nexport const menus: Menu[] = [\n  { id: 1, name: \"아메리카노\", price: 4500, soldOut: false },\n  { id: 2, name: \"라떼\", price: 5000, soldOut: true },\n  { id: 3, name: \"모카\", price: 5500, soldOut: false },\n  { id: 4, name: \"녹차\", price: 4800, soldOut: false },\n];\n",
+    "app/menu/page.tsx": "import { menus } from \"@/data/menus\";\n\nexport default function MenuPage() {\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">메뉴</h1>\n      <ul className=\"mt-6 space-y-3\">\n        {menus.map((m) => (\n          <li key={m.id} className=\"text-xl text-amber-800\">\n            {m.name} {m.price}원\n          </li>\n        ))}\n      </ul>\n    </main>\n  );\n}\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "devStart": "▲ Next.js 16.5.1 (Turbopack)\n- Local:         http://localhost:3000\n- Network:       http://192.0.2.2:3000\n✓ Ready in 204ms\n✓ Running next.config.ts took 32ms\n- Cache Components enabled\n- Partial Prefetching enabled\n\n",
+   "shots": {
+    "nav_home": {
+     "console": [
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+      },
+      {
+       "type": "log",
+       "text": "[HMR] connected"
+      }
+     ],
+     "requests": [],
+     "urlBefore": "/",
+     "url": "/",
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "우리 카페",
+        "rect": [
+         40,
+         100,
+         480,
+         40
+        ]
+       }
+      ],
+      "p": [
+       {
+        "tag": "p",
+        "text": "매일 9시부터 21시까지 열어요",
+        "rect": [
+         40,
+         156,
+         480,
+         28
+        ]
+       }
+      ],
+      "li": [],
+      "a": [
+       {
+        "tag": "a",
+        "text": "홈",
+        "rect": [
+         40,
+         16,
+         18,
+         28
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "메뉴",
+        "rect": [
+         82,
+         16,
+         36,
+         28
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "소개",
+        "rect": [
+         142,
+         16,
+         36,
+         28
+        ]
+       }
+      ],
+      "nav": [
+       {
+        "tag": "nav",
+        "text": "홈메뉴소개",
+        "rect": [
+         0,
+         0,
+         560,
+         60
+        ]
+       }
+      ],
+      "input": [],
+      "main": [
+       {
+        "tag": "main",
+        "text": "우리 카페매일 9시부터 21시까지 열어요",
+        "rect": [
+         0,
+         60,
+         560,
+         164
+        ]
+       }
+      ],
+      "button": [],
+      "navHtml": "<nav class=\"flex gap-6 bg-amber-900 px-10 py-4 text-lg font-bold text-white\"><a href=\"/\">홈</a><a href=\"/menu\">메뉴</a><a href=\"/about\">소개</a></nav>",
+      "text": "홈\n메뉴\n소개\n우리 카페\n\n매일 9시부터 21시까지 열어요",
+      "title": "우리 카페"
+     },
+     "inputValue": null,
+     "dev": [
+      " GET / 200 in 43ms (next.js: 1.8ms, application-code: 42ms)"
+     ]
+    },
+    "nav_menu": {
+     "console": [
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+      },
+      {
+       "type": "log",
+       "text": "[HMR] connected"
+      },
+      {
+       "type": "log",
+       "text": "[Fast Refresh] rebuilding"
+      },
+      {
+       "type": "log",
+       "text": "[Fast Refresh] done in 263ms"
+      }
+     ],
+     "requests": [],
+     "urlBefore": "/",
+     "url": "/menu",
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "메뉴",
+        "rect": [
+         40,
+         100,
+         480,
+         40
+        ]
+       },
+       {
+        "tag": "h1",
+        "text": "우리 카페",
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "p": [
+       {
+        "tag": "p",
+        "text": "매일 9시부터 21시까지 열어요",
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "li": [
+       {
+        "tag": "li",
+        "text": "아메리카노 4500원",
+        "rect": [
+         40,
+         164,
+         480,
+         28
+        ]
+       },
+       {
+        "tag": "li",
+        "text": "라떼 5000원",
+        "rect": [
+         40,
+         204,
+         480,
+         28
+        ]
+       },
+       {
+        "tag": "li",
+        "text": "모카 5500원",
+        "rect": [
+         40,
+         244,
+         480,
+         28
+        ]
+       },
+       {
+        "tag": "li",
+        "text": "녹차 4800원",
+        "rect": [
+         40,
+         284,
+         480,
+         28
+        ]
+       }
+      ],
+      "a": [
+       {
+        "tag": "a",
+        "text": "홈",
+        "rect": [
+         40,
+         16,
+         18,
+         28
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "메뉴",
+        "rect": [
+         82,
+         16,
+         36,
+         28
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "소개",
+        "rect": [
+         142,
+         16,
+         36,
+         28
+        ]
+       }
+      ],
+      "nav": [
+       {
+        "tag": "nav",
+        "text": "홈메뉴소개",
+        "rect": [
+         0,
+         0,
+         560,
+         60
+        ]
+       }
+      ],
+      "input": [],
+      "main": [
+       {
+        "tag": "main",
+        "text": "메뉴아메리카노 4500원라떼 5000원모카 5500원녹차 4800원",
+        "rect": [
+         0,
+         60,
+         560,
+         292
+        ]
+       },
+       {
+        "tag": "main",
+        "text": "우리 카페매일 9시부터 21시까지 열어요",
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "button": [],
+      "navHtml": "<nav class=\"flex gap-6 bg-amber-900 px-10 py-4 text-lg font-bold text-white\"><a href=\"/\">홈</a><a href=\"/menu\">메뉴</a><a href=\"/about\">소개</a></nav>",
+      "text": "홈\n메뉴\n소개\n메뉴\n아메리카노 4500원\n라떼 5000원\n모카 5500원\n녹차 4800원",
+      "title": "우리 카페"
+     },
+     "inputValue": null,
+     "dev": [
+      " GET / 200 in 24ms (next.js: 1.3ms, application-code: 23ms)",
+      " GET /menu 200 in 31ms (next.js: 6ms, application-code: 25ms)"
+     ]
+    },
+    "nav_about": {
+     "console": [
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+      },
+      {
+       "type": "log",
+       "text": "[HMR] connected"
+      },
+      {
+       "type": "log",
+       "text": "[Fast Refresh] rebuilding"
+      },
+      {
+       "type": "log",
+       "text": "[Fast Refresh] done in 180ms"
+      }
+     ],
+     "requests": [],
+     "urlBefore": "/",
+     "url": "/about",
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "가게 소개",
+        "rect": [
+         40,
+         100,
+         480,
+         40
+        ]
+       },
+       {
+        "tag": "h1",
+        "text": "우리 카페",
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "p": [
+       {
+        "tag": "p",
+        "text": "작은 동네 카페예요. 원두는 매일 아침 볶아요",
+        "rect": [
+         40,
+         156,
+         480,
+         28
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "매일 9시부터 21시까지 열어요",
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "li": [],
+      "a": [
+       {
+        "tag": "a",
+        "text": "홈",
+        "rect": [
+         40,
+         16,
+         18,
+         28
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "메뉴",
+        "rect": [
+         82,
+         16,
+         36,
+         28
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "소개",
+        "rect": [
+         142,
+         16,
+         36,
+         28
+        ]
+       }
+      ],
+      "nav": [
+       {
+        "tag": "nav",
+        "text": "홈메뉴소개",
+        "rect": [
+         0,
+         0,
+         560,
+         60
+        ]
+       }
+      ],
+      "input": [],
+      "main": [
+       {
+        "tag": "main",
+        "text": "가게 소개작은 동네 카페예요. 원두는 매일 아침 볶아요",
+        "rect": [
+         0,
+         60,
+         560,
+         164
+        ]
+       },
+       {
+        "tag": "main",
+        "text": "우리 카페매일 9시부터 21시까지 열어요",
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "button": [],
+      "navHtml": "<nav class=\"flex gap-6 bg-amber-900 px-10 py-4 text-lg font-bold text-white\"><a href=\"/\">홈</a><a href=\"/menu\">메뉴</a><a href=\"/about\">소개</a></nav>",
+      "text": "홈\n메뉴\n소개\n가게 소개\n\n작은 동네 카페예요. 원두는 매일 아침 볶아요",
+      "title": "우리 카페"
+     },
+     "inputValue": null,
+     "dev": [
+      " GET / 200 in 23ms (next.js: 1.1ms, application-code: 22ms)",
+      " GET /about 200 in 24ms (next.js: 5ms, application-code: 19ms)"
+     ]
+    },
+    "nav_back": {
+     "console": [
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+      },
+      {
+       "type": "log",
+       "text": "[HMR] connected"
+      }
+     ],
+     "requests": [],
+     "urlBefore": "/",
+     "url": "/menu",
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "메뉴",
+        "rect": [
+         40,
+         100,
+         480,
+         40
+        ]
+       },
+       {
+        "tag": "h1",
+        "text": "가게 소개",
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "tag": "h1",
+        "text": "우리 카페",
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "p": [
+       {
+        "tag": "p",
+        "text": "작은 동네 카페예요. 원두는 매일 아침 볶아요",
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "매일 9시부터 21시까지 열어요",
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "li": [
+       {
+        "tag": "li",
+        "text": "아메리카노 4500원",
+        "rect": [
+         40,
+         164,
+         480,
+         28
+        ]
+       },
+       {
+        "tag": "li",
+        "text": "라떼 5000원",
+        "rect": [
+         40,
+         204,
+         480,
+         28
+        ]
+       },
+       {
+        "tag": "li",
+        "text": "모카 5500원",
+        "rect": [
+         40,
+         244,
+         480,
+         28
+        ]
+       },
+       {
+        "tag": "li",
+        "text": "녹차 4800원",
+        "rect": [
+         40,
+         284,
+         480,
+         28
+        ]
+       }
+      ],
+      "a": [
+       {
+        "tag": "a",
+        "text": "홈",
+        "rect": [
+         40,
+         16,
+         18,
+         28
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "메뉴",
+        "rect": [
+         82,
+         16,
+         36,
+         28
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "소개",
+        "rect": [
+         142,
+         16,
+         36,
+         28
+        ]
+       }
+      ],
+      "nav": [
+       {
+        "tag": "nav",
+        "text": "홈메뉴소개",
+        "rect": [
+         0,
+         0,
+         560,
+         60
+        ]
+       }
+      ],
+      "input": [],
+      "main": [
+       {
+        "tag": "main",
+        "text": "메뉴아메리카노 4500원라떼 5000원모카 5500원녹차 4800원",
+        "rect": [
+         0,
+         60,
+         560,
+         292
+        ]
+       },
+       {
+        "tag": "main",
+        "text": "가게 소개작은 동네 카페예요. 원두는 매일 아침 볶아요",
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "tag": "main",
+        "text": "우리 카페매일 9시부터 21시까지 열어요",
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "button": [],
+      "navHtml": "<nav class=\"flex gap-6 bg-amber-900 px-10 py-4 text-lg font-bold text-white\"><a href=\"/\">홈</a><a href=\"/menu\">메뉴</a><a href=\"/about\">소개</a></nav>",
+      "text": "홈\n메뉴\n소개\n메뉴\n아메리카노 4500원\n라떼 5000원\n모카 5500원\n녹차 4800원",
+      "title": "우리 카페"
+     },
+     "inputValue": null,
+     "dev": [
+      " GET / 200 in 21ms (next.js: 1.0ms, application-code: 20ms)",
+      " GET /menu 200 in 19ms (next.js: 1.8ms, application-code: 17ms)",
+      " GET /about 200 in 20ms (next.js: 1.2ms, application-code: 19ms)"
+     ]
+    }
+   }
+  },
+  "n_dyn_min": {
+   "proj": "next",
+   "files": {
+    "app/layout.tsx": "import type { Metadata } from \"next\";\nimport { Geist, Geist_Mono } from \"next/font/google\";\nimport Link from \"next/link\";\nimport \"./globals.css\";\n\nconst geistSans = Geist({\n  variable: \"--font-geist-sans\",\n  subsets: [\"latin\"],\n});\n\nconst geistMono = Geist_Mono({\n  variable: \"--font-geist-mono\",\n  subsets: [\"latin\"],\n});\n\nexport const metadata: Metadata = {\n  title: \"우리 카페\",\n  description: \"Generated by create next app\",\n};\n\nexport default function RootLayout({ children }: LayoutProps<\"/\">) {\n  return (\n    <html\n      lang=\"ko\"\n      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}\n    >\n      <body className=\"min-h-full flex flex-col\">\n        <nav className=\"flex gap-6 bg-amber-900 px-10 py-4 text-lg font-bold text-white\">\n          <Link href=\"/\">홈</Link>\n          <Link href=\"/menu\">메뉴</Link>\n          <Link href=\"/about\">소개</Link>\n        </nav>\n        {children}\n      </body>\n    </html>\n  );\n}\n",
+    "app/page.tsx": "export default function Home() {\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">우리 카페</h1>\n      <p className=\"mt-4 text-lg text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n    </main>\n  );\n}\n",
+    "app/about/page.tsx": "export default function About() {\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">가게 소개</h1>\n      <p className=\"mt-4 text-lg text-amber-700\">\n        작은 동네 카페예요. 원두는 매일 아침 볶아요\n      </p>\n    </main>\n  );\n}\n",
+    "data/menus.ts": "export type Menu = {\n  id: number;\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n\nexport const menus: Menu[] = [\n  { id: 1, name: \"아메리카노\", price: 4500, soldOut: false },\n  { id: 2, name: \"라떼\", price: 5000, soldOut: true },\n  { id: 3, name: \"모카\", price: 5500, soldOut: false },\n  { id: 4, name: \"녹차\", price: 4800, soldOut: false },\n];\n",
+    "app/menu/page.tsx": "import { menus } from \"@/data/menus\";\n\nexport default function MenuPage() {\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">메뉴</h1>\n      <ul className=\"mt-6 space-y-3\">\n        {menus.map((m) => (\n          <li key={m.id} className=\"text-xl text-amber-800\">\n            {m.name} {m.price}원\n          </li>\n        ))}\n      </ul>\n    </main>\n  );\n}\n",
+    "app/menu/[id]/page.tsx": "export default async function MenuDetail({\n  params,\n}: {\n  params: Promise<{ id: string }>;\n}) {\n  const { id } = await params;\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">{id}번 메뉴</h1>\n    </main>\n  );\n}\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "devStart": "▲ Next.js 16.5.1 (Turbopack)\n- Local:         http://localhost:3000\n- Network:       http://192.0.2.2:3000\n✓ Ready in 247ms\n✓ Running next.config.ts took 37ms\n- Cache Components enabled\n- Partial Prefetching enabled\n\n",
+   "shots": {
+    "dm_2": {
+     "console": [
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+      },
+      {
+       "type": "log",
+       "text": "[HMR] connected"
+      },
+      {
+       "type": "error",
+       "text": "Error: Route \"/menu/[id]\": Next.js encountered runtime data during prerendering.\n\n`cookies()`, `headers()`, `params`, or `searchParams` accessed outside of `<Suspense>` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.\n\nWays to fix this:\n  - [stream] Provide a placeholder with `<Suspense fallback={...}>` around the data access\n  - [block] Set `export const instant = false` to allow a blocking route\n\nLearn more: https://nextjs.org/docs/messages/blocking-prerender-runtime\n    at MenuDetail (about://React/Server/file:///tmp/work/next-cafe/.next/dev/server/chunks/ssr/%5Broot-of-the-server%5D__16p9_68u94jgo._.js?8:25:20)\n    at resolveErrorDev (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2046:105)\n    at getOutlinedModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1583:28)\n    at parseModelString (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1703:50)\n    at reviveModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2656:66)\n    at reviveModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2659:61)\n    at reviveModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2738:112)\n    at parseModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2651:16)\n    at initializeModelChunk (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1152:25)\n    at resolveModelChunk (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1050:43)\n    at processFullStringRow (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2607:371)\n    at processFullBinaryRow (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2529:9)\n    at processBinaryChunk (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2636:221)\n    at progress (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2823:13)"
+      }
+     ],
+     "requests": [],
+     "urlBefore": "/menu/2",
+     "url": "/menu/2",
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "2번 메뉴",
+        "rect": [
+         40,
+         100,
+         480,
+         40
+        ]
+       }
+      ],
+      "p": [],
+      "li": [],
+      "a": [
+       {
+        "tag": "a",
+        "text": "홈",
+        "rect": [
+         40,
+         16,
+         18,
+         28
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "메뉴",
+        "rect": [
+         82,
+         16,
+         36,
+         28
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "소개",
+        "rect": [
+         142,
+         16,
+         36,
+         28
+        ]
+       }
+      ],
+      "nav": [
+       {
+        "tag": "nav",
+        "text": "홈메뉴소개",
+        "rect": [
+         0,
+         0,
+         560,
+         60
+        ]
+       }
+      ],
+      "input": [],
+      "main": [
+       {
+        "tag": "main",
+        "text": "2번 메뉴",
+        "rect": [
+         0,
+         60,
+         560,
+         120
+        ]
+       }
+      ],
+      "button": [],
+      "navHtml": "<nav class=\"flex gap-6 bg-amber-900 px-10 py-4 text-lg font-bold text-white\"><a href=\"/\">홈</a><a href=\"/menu\">메뉴</a><a href=\"/about\">소개</a></nav>",
+      "text": "홈\n메뉴\n소개\n2번 메뉴",
+      "title": "우리 카페"
+     },
+     "inputValue": null,
+     "dev": [
+      " GET /menu/2 200 in 69ms (next.js: 4ms, generate-params: 20ms, application-code: 45ms)",
+      "Error: Route \"/menu/[id]\": Next.js encountered runtime data during prerendering.",
+      "`cookies()`, `headers()`, `params`, or `searchParams` accessed outside of `<Suspense>` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.",
+      "Ways to fix this:",
+      "  - [stream] Provide a placeholder with `<Suspense fallback={...}>` around the data access",
+      "  - [block] Set `export const instant = false` to allow a blocking route",
+      "Learn more: https://nextjs.org/docs/messages/blocking-prerender-runtime",
+      "    at MenuDetail (app/menu/[id]/page.tsx:6:18)",
+      "  4 |   params: Promise<{ id: string }>;",
+      "  5 | }) {",
+      "> 6 |   const { id } = await params;",
+      "    |                  ^",
+      "  7 |   return (",
+      "  8 |     <main className=\"p-10\">",
+      "  9 |       <h1 className=\"text-4xl font-bold text-amber-900\">{id}번 메뉴</h1>"
+     ]
+    },
+    "dm_7": {
+     "console": [
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+      },
+      {
+       "type": "log",
+       "text": "[HMR] connected"
+      },
+      {
+       "type": "error",
+       "text": "Error: Route \"/menu/[id]\": Next.js encountered runtime data during prerendering.\n\n`cookies()`, `headers()`, `params`, or `searchParams` accessed outside of `<Suspense>` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.\n\nWays to fix this:\n  - [stream] Provide a placeholder with `<Suspense fallback={...}>` around the data access\n  - [block] Set `export const instant = false` to allow a blocking route\n\nLearn more: https://nextjs.org/docs/messages/blocking-prerender-runtime\n    at MenuDetail (about://React/Server/file:///tmp/work/next-cafe/.next/dev/server/chunks/ssr/%5Broot-of-the-server%5D__16p9_68u94jgo._.js?8:25:20)\n    at resolveErrorDev (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2046:105)\n    at getOutlinedModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1583:28)\n    at parseModelString (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1703:50)\n    at reviveModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2656:66)\n    at reviveModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2659:61)\n    at reviveModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2738:112)\n    at parseModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2651:16)\n    at initializeModelChunk (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1152:25)\n    at resolveModelChunk (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1050:43)\n    at processFullStringRow (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2607:371)\n    at processFullBinaryRow (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2529:9)\n    at processBinaryChunk (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2636:221)\n    at progress (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2823:13)"
+      }
+     ],
+     "requests": [],
+     "urlBefore": "/menu/7",
+     "url": "/menu/7",
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "7번 메뉴",
+        "rect": [
+         40,
+         100,
+         480,
+         40
+        ]
+       }
+      ],
+      "p": [],
+      "li": [],
+      "a": [
+       {
+        "tag": "a",
+        "text": "홈",
+        "rect": [
+         40,
+         16,
+         18,
+         28
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "메뉴",
+        "rect": [
+         82,
+         16,
+         36,
+         28
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "소개",
+        "rect": [
+         142,
+         16,
+         36,
+         28
+        ]
+       }
+      ],
+      "nav": [
+       {
+        "tag": "nav",
+        "text": "홈메뉴소개",
+        "rect": [
+         0,
+         0,
+         560,
+         60
+        ]
+       }
+      ],
+      "input": [],
+      "main": [
+       {
+        "tag": "main",
+        "text": "7번 메뉴",
+        "rect": [
+         0,
+         60,
+         560,
+         120
+        ]
+       }
+      ],
+      "button": [],
+      "navHtml": "<nav class=\"flex gap-6 bg-amber-900 px-10 py-4 text-lg font-bold text-white\"><a href=\"/\">홈</a><a href=\"/menu\">메뉴</a><a href=\"/about\">소개</a></nav>",
+      "text": "홈\n메뉴\n소개\n7번 메뉴",
+      "title": "우리 카페"
+     },
+     "inputValue": null,
+     "dev": [
+      " GET /menu/7 200 in 90ms (next.js: 1.3ms, generate-params: 8ms, application-code: 80ms)",
+      "Error: Route \"/menu/[id]\": Next.js encountered runtime data during prerendering.",
+      "`cookies()`, `headers()`, `params`, or `searchParams` accessed outside of `<Suspense>` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.",
+      "Ways to fix this:",
+      "  - [stream] Provide a placeholder with `<Suspense fallback={...}>` around the data access",
+      "  - [block] Set `export const instant = false` to allow a blocking route",
+      "Learn more: https://nextjs.org/docs/messages/blocking-prerender-runtime",
+      "    at MenuDetail (app/menu/[id]/page.tsx:6:18)",
+      "  4 |   params: Promise<{ id: string }>;",
+      "  5 | }) {",
+      "> 6 |   const { id } = await params;",
+      "    |                  ^",
+      "  7 |   return (",
+      "  8 |     <main className=\"p-10\">",
+      "  9 |       <h1 className=\"text-4xl font-bold text-amber-900\">{id}번 메뉴</h1>"
+     ]
+    },
+    "dm_abc": {
+     "console": [
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+      },
+      {
+       "type": "log",
+       "text": "[HMR] connected"
+      },
+      {
+       "type": "error",
+       "text": "Error: Route \"/menu/[id]\": Next.js encountered runtime data during prerendering.\n\n`cookies()`, `headers()`, `params`, or `searchParams` accessed outside of `<Suspense>` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.\n\nWays to fix this:\n  - [stream] Provide a placeholder with `<Suspense fallback={...}>` around the data access\n  - [block] Set `export const instant = false` to allow a blocking route\n\nLearn more: https://nextjs.org/docs/messages/blocking-prerender-runtime\n    at MenuDetail (about://React/Server/file:///tmp/work/next-cafe/.next/dev/server/chunks/ssr/%5Broot-of-the-server%5D__16p9_68u94jgo._.js?8:25:20)\n    at resolveErrorDev (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2046:105)\n    at getOutlinedModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1583:28)\n    at parseModelString (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1703:50)\n    at reviveModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2656:66)\n    at reviveModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2659:61)\n    at reviveModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2738:112)\n    at parseModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2651:16)\n    at initializeModelChunk (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1152:25)\n    at resolveModelChunk (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1050:43)\n    at processFullStringRow (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2607:371)\n    at processFullBinaryRow (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2529:9)\n    at processBinaryChunk (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2636:221)\n    at progress (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2823:13)"
+      }
+     ],
+     "requests": [],
+     "urlBefore": "/menu/abc",
+     "url": "/menu/abc",
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "abc번 메뉴",
+        "rect": [
+         40,
+         100,
+         480,
+         40
+        ]
+       }
+      ],
+      "p": [],
+      "li": [],
+      "a": [
+       {
+        "tag": "a",
+        "text": "홈",
+        "rect": [
+         40,
+         16,
+         18,
+         28
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "메뉴",
+        "rect": [
+         82,
+         16,
+         36,
+         28
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "소개",
+        "rect": [
+         142,
+         16,
+         36,
+         28
+        ]
+       }
+      ],
+      "nav": [
+       {
+        "tag": "nav",
+        "text": "홈메뉴소개",
+        "rect": [
+         0,
+         0,
+         560,
+         60
+        ]
+       }
+      ],
+      "input": [],
+      "main": [
+       {
+        "tag": "main",
+        "text": "abc번 메뉴",
+        "rect": [
+         0,
+         60,
+         560,
+         120
+        ]
+       }
+      ],
+      "button": [],
+      "navHtml": "<nav class=\"flex gap-6 bg-amber-900 px-10 py-4 text-lg font-bold text-white\"><a href=\"/\">홈</a><a href=\"/menu\">메뉴</a><a href=\"/about\">소개</a></nav>",
+      "text": "홈\n메뉴\n소개\nabc번 메뉴",
+      "title": "우리 카페"
+     },
+     "inputValue": null,
+     "dev": [
+      " GET /menu/abc 200 in 56ms (next.js: 1.5ms, generate-params: 9ms, application-code: 45ms)",
+      "Error: Route \"/menu/[id]\": Next.js encountered runtime data during prerendering.",
+      "`cookies()`, `headers()`, `params`, or `searchParams` accessed outside of `<Suspense>` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.",
+      "Ways to fix this:",
+      "  - [stream] Provide a placeholder with `<Suspense fallback={...}>` around the data access",
+      "  - [block] Set `export const instant = false` to allow a blocking route",
+      "Learn more: https://nextjs.org/docs/messages/blocking-prerender-runtime",
+      "    at MenuDetail (app/menu/[id]/page.tsx:6:18)",
+      "  4 |   params: Promise<{ id: string }>;",
+      "  5 | }) {",
+      "> 6 |   const { id } = await params;",
+      "    |                  ^",
+      "  7 |   return (",
+      "  8 |     <main className=\"p-10\">",
+      "  9 |       <h1 className=\"text-4xl font-bold text-amber-900\">{id}번 메뉴</h1>"
+     ]
+    }
+   }
+  },
+  "n_dyn": {
+   "proj": "next",
+   "files": {
+    "app/layout.tsx": "import type { Metadata } from \"next\";\nimport { Geist, Geist_Mono } from \"next/font/google\";\nimport Link from \"next/link\";\nimport \"./globals.css\";\n\nconst geistSans = Geist({\n  variable: \"--font-geist-sans\",\n  subsets: [\"latin\"],\n});\n\nconst geistMono = Geist_Mono({\n  variable: \"--font-geist-mono\",\n  subsets: [\"latin\"],\n});\n\nexport const metadata: Metadata = {\n  title: \"우리 카페\",\n  description: \"Generated by create next app\",\n};\n\nexport default function RootLayout({ children }: LayoutProps<\"/\">) {\n  return (\n    <html\n      lang=\"ko\"\n      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}\n    >\n      <body className=\"min-h-full flex flex-col\">\n        <nav className=\"flex gap-6 bg-amber-900 px-10 py-4 text-lg font-bold text-white\">\n          <Link href=\"/\">홈</Link>\n          <Link href=\"/menu\">메뉴</Link>\n          <Link href=\"/about\">소개</Link>\n        </nav>\n        {children}\n      </body>\n    </html>\n  );\n}\n",
+    "app/page.tsx": "export default function Home() {\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">우리 카페</h1>\n      <p className=\"mt-4 text-lg text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n    </main>\n  );\n}\n",
+    "app/about/page.tsx": "export default function About() {\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">가게 소개</h1>\n      <p className=\"mt-4 text-lg text-amber-700\">\n        작은 동네 카페예요. 원두는 매일 아침 볶아요\n      </p>\n    </main>\n  );\n}\n",
+    "data/menus.ts": "export type Menu = {\n  id: number;\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n\nexport const menus: Menu[] = [\n  { id: 1, name: \"아메리카노\", price: 4500, soldOut: false },\n  { id: 2, name: \"라떼\", price: 5000, soldOut: true },\n  { id: 3, name: \"모카\", price: 5500, soldOut: false },\n  { id: 4, name: \"녹차\", price: 4800, soldOut: false },\n];\n",
+    "app/menu/page.tsx": "import Link from \"next/link\";\nimport { menus } from \"@/data/menus\";\n\nexport default function MenuPage() {\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">메뉴</h1>\n      <ul className=\"mt-6 space-y-3\">\n        {menus.map((m) => (\n          <li key={m.id}>\n            <Link\n              href={`/menu/${m.id}`}\n              className=\"text-xl text-amber-800 underline\"\n            >\n              {m.name} {m.price}원\n            </Link>\n          </li>\n        ))}\n      </ul>\n    </main>\n  );\n}\n",
+    "app/menu/[id]/page.tsx": "import Link from \"next/link\";\nimport { menus } from \"@/data/menus\";\n\nexport default async function MenuDetail({\n  params,\n}: {\n  params: Promise<{ id: string }>;\n}) {\n  const { id } = await params;\n  const menu = menus.find((m) => m.id === Number(id));\n\n  if (!menu) {\n    return <p className=\"p-10 text-xl\">없는 메뉴예요</p>;\n  }\n\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">{menu.name}</h1>\n      <p className=\"mt-2 text-2xl text-amber-700\">{menu.price}원</p>\n      {menu.soldOut && (\n        <p className=\"mt-2 font-bold text-red-700\">오늘은 품절이에요</p>\n      )}\n      <Link href=\"/menu\" className=\"mt-6 inline-block text-amber-800 underline\">\n        ← 메뉴 목록\n      </Link>\n    </main>\n  );\n}\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "devStart": "▲ Next.js 16.5.1 (Turbopack)\n- Local:         http://localhost:3000\n- Network:       http://192.0.2.2:3000\n✓ Ready in 188ms\n✓ Running next.config.ts took 28ms\n- Cache Components enabled\n- Partial Prefetching enabled\n\n",
+   "shots": {
+    "d_list": {
+     "console": [
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+      },
+      {
+       "type": "log",
+       "text": "[HMR] connected"
+      }
+     ],
+     "requests": [],
+     "urlBefore": "/menu",
+     "url": "/menu",
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "메뉴",
+        "rect": [
+         40,
+         100,
+         480,
+         40
+        ]
+       }
+      ],
+      "p": [],
+      "li": [
+       {
+        "tag": "li",
+        "text": "아메리카노 4500원",
+        "rect": [
+         40,
+         164,
+         480,
+         28
+        ]
+       },
+       {
+        "tag": "li",
+        "text": "라떼 5000원",
+        "rect": [
+         40,
+         204,
+         480,
+         28
+        ]
+       },
+       {
+        "tag": "li",
+        "text": "모카 5500원",
+        "rect": [
+         40,
+         244,
+         480,
+         28
+        ]
+       },
+       {
+        "tag": "li",
+        "text": "녹차 4800원",
+        "rect": [
+         40,
+         284,
+         480,
+         28
+        ]
+       }
+      ],
+      "a": [
+       {
+        "tag": "a",
+        "text": "홈",
+        "rect": [
+         40,
+         16,
+         18,
+         28
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "메뉴",
+        "rect": [
+         82,
+         16,
+         36,
+         28
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "소개",
+        "rect": [
+         142,
+         16,
+         36,
+         28
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "아메리카노 4500원",
+        "rect": [
+         40,
+         167,
+         170.0625,
+         22
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "라떼 5000원",
+        "rect": [
+         40,
+         207,
+         110.0625,
+         22
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "모카 5500원",
+        "rect": [
+         40,
+         247,
+         110.0625,
+         22
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "녹차 4800원",
+        "rect": [
+         40,
+         287,
+         110.0625,
+         22
+        ]
+       }
+      ],
+      "nav": [
+       {
+        "tag": "nav",
+        "text": "홈메뉴소개",
+        "rect": [
+         0,
+         0,
+         560,
+         60
+        ]
+       }
+      ],
+      "input": [],
+      "main": [
+       {
+        "tag": "main",
+        "text": "메뉴아메리카노 4500원라떼 5000원모카 5500원녹차 4800원",
+        "rect": [
+         0,
+         60,
+         560,
+         292
+        ]
+       }
+      ],
+      "button": [],
+      "navHtml": "<nav class=\"flex gap-6 bg-amber-900 px-10 py-4 text-lg font-bold text-white\"><a href=\"/\">홈</a><a href=\"/menu\">메뉴</a><a href=\"/about\">소개</a></nav>",
+      "text": "홈\n메뉴\n소개\n메뉴\n아메리카노 4500원\n라떼 5000원\n모카 5500원\n녹차 4800원",
+      "title": "우리 카페"
+     },
+     "inputValue": null,
+     "dev": [
+      " GET /menu 200 in 31ms (next.js: 1.1ms, application-code: 30ms)"
+     ]
+    },
+    "d_click": {
+     "console": [
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+      },
+      {
+       "type": "log",
+       "text": "[HMR] connected"
+      },
+      {
+       "type": "log",
+       "text": "[Fast Refresh] rebuilding"
+      },
+      {
+       "type": "log",
+       "text": "[Fast Refresh] done in 238ms"
+      },
+      {
+       "type": "error",
+       "text": "Error: Route \"/menu/[id]\": Next.js encountered runtime data during prerendering.\n\n`cookies()`, `headers()`, `params`, or `searchParams` accessed outside of `<Suspense>` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.\n\nWays to fix this:\n  - [stream] Provide a placeholder with `<Suspense fallback={...}>` around the data access\n  - [block] Set `export const instant = false` to allow a blocking route\n\nLearn more: https://nextjs.org/docs/messages/blocking-prerender-runtime\n    at MenuDetail (about://React/Server/file:///tmp/work/next-cafe/.next/dev/server/chunks/ssr/%5Broot-of-the-server%5D__0coqxpxez83__._.js?20:29:20)\n    at resolveErrorDev (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2046:105)\n    at getOutlinedModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1583:28)\n    at parseModelString (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1703:50)\n    at reviveModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2656:66)\n    at reviveModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2659:61)\n    at reviveModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2738:112)\n    at parseModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2651:16)\n    at initializeModelChunk (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1152:25)\n    at resolveModelChunk (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1050:43)\n    at processFullStringRow (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2607:371)\n    at processFullBinaryRow (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2529:9)\n    at processBinaryChunk (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2636:221)\n    at progress (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2823:13)"
+      }
+     ],
+     "requests": [
+      {
+       "type": "fetch",
+       "url": "/menu/2?_rsc=m_PhELrAUkzUL3J6"
+      },
+      {
+       "type": "script",
+       "url": "/_next/static/chunks/_0u6iah30hw1sv._.js"
+      },
+      {
+       "type": "fetch",
+       "url": "/__nextjs_original-stack-frames"
+      }
+     ],
+     "urlBefore": "/menu",
+     "url": "/menu/2",
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "라떼",
+        "rect": [
+         40,
+         100,
+         480,
+         40
+        ]
+       },
+       {
+        "tag": "h1",
+        "text": "메뉴",
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "p": [
+       {
+        "tag": "p",
+        "text": "5000원",
+        "rect": [
+         40,
+         148,
+         480,
+         32
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "오늘은 품절이에요",
+        "rect": [
+         40,
+         188,
+         480,
+         24
+        ]
+       }
+      ],
+      "li": [
+       {
+        "tag": "li",
+        "text": "아메리카노 4500원",
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "tag": "li",
+        "text": "라떼 5000원",
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "tag": "li",
+        "text": "모카 5500원",
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "tag": "li",
+        "text": "녹차 4800원",
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "a": [
+       {
+        "tag": "a",
+        "text": "홈",
+        "rect": [
+         40,
+         16,
+         18,
+         28
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "메뉴",
+        "rect": [
+         82,
+         16,
+         36,
+         28
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "소개",
+        "rect": [
+         142,
+         16,
+         36,
+         28
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "← 메뉴 목록",
+        "rect": [
+         40,
+         236,
+         88.890625,
+         24
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "아메리카노 4500원",
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "라떼 5000원",
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "모카 5500원",
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "녹차 4800원",
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "nav": [
+       {
+        "tag": "nav",
+        "text": "홈메뉴소개",
+        "rect": [
+         0,
+         0,
+         560,
+         60
+        ]
+       }
+      ],
+      "input": [],
+      "main": [
+       {
+        "tag": "main",
+        "text": "라떼5000원오늘은 품절이에요← 메뉴 목록",
+        "rect": [
+         0,
+         60,
+         560,
+         240
+        ]
+       },
+       {
+        "tag": "main",
+        "text": "메뉴아메리카노 4500원라떼 5000원모카 5500원녹차 4800원",
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "button": [],
+      "navHtml": "<nav class=\"flex gap-6 bg-amber-900 px-10 py-4 text-lg font-bold text-white\"><a href=\"/\">홈</a><a href=\"/menu\">메뉴</a><a href=\"/about\">소개</a></nav>",
+      "text": "홈\n메뉴\n소개\n라떼\n\n5000원\n\n오늘은 품절이에요\n\n← 메뉴 목록",
+      "title": "우리 카페"
+     },
+     "inputValue": null,
+     "dev": [
+      " GET /menu 200 in 27ms (next.js: 1.1ms, application-code: 26ms)",
+      " GET /menu/2 200 in 243ms (next.js: 5ms, generate-params: 210ms, application-code: 28ms)",
+      "Error: Route \"/menu/[id]\": Next.js encountered runtime data during prerendering.",
+      "`cookies()`, `headers()`, `params`, or `searchParams` accessed outside of `<Suspense>` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.",
+      "Ways to fix this:",
+      "  - [stream] Provide a placeholder with `<Suspense fallback={...}>` around the data access",
+      "  - [block] Set `export const instant = false` to allow a blocking route",
+      "Learn more: https://nextjs.org/docs/messages/blocking-prerender-runtime",
+      "    at MenuDetail (app/menu/[id]/page.tsx:9:18)",
+      "   7 |   params: Promise<{ id: string }>;",
+      "   8 | }) {",
+      ">  9 |   const { id } = await params;",
+      "     |                  ^",
+      "  10 |   const menu = menus.find((m) => m.id === Number(id));",
+      "  11 |",
+      "  12 |   if (!menu) {"
+     ]
+    },
+    "d_1": {
+     "console": [
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+      },
+      {
+       "type": "log",
+       "text": "[HMR] connected"
+      },
+      {
+       "type": "error",
+       "text": "Error: Route \"/menu/[id]\": Next.js encountered runtime data during prerendering.\n\n`cookies()`, `headers()`, `params`, or `searchParams` accessed outside of `<Suspense>` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.\n\nWays to fix this:\n  - [stream] Provide a placeholder with `<Suspense fallback={...}>` around the data access\n  - [block] Set `export const instant = false` to allow a blocking route\n\nLearn more: https://nextjs.org/docs/messages/blocking-prerender-runtime\n    at MenuDetail (about://React/Server/file:///tmp/work/next-cafe/.next/dev/server/chunks/ssr/%5Broot-of-the-server%5D__0coqxpxez83__._.js?10:29:20)\n    at resolveErrorDev (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2046:105)\n    at getOutlinedModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1583:28)\n    at parseModelString (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1703:50)\n    at reviveModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2656:66)\n    at reviveModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2659:61)\n    at reviveModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2738:112)\n    at parseModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2651:16)\n    at initializeModelChunk (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1152:25)\n    at resolveModelChunk (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1050:43)\n    at processFullStringRow (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2607:371)\n    at processFullBinaryRow (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2529:9)\n    at processBinaryChunk (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2636:221)\n    at progress (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2823:13)"
+      }
+     ],
+     "requests": [],
+     "urlBefore": "/menu/1",
+     "url": "/menu/1",
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "아메리카노",
+        "rect": [
+         40,
+         100,
+         480,
+         40
+        ]
+       }
+      ],
+      "p": [
+       {
+        "tag": "p",
+        "text": "4500원",
+        "rect": [
+         40,
+         148,
+         480,
+         32
+        ]
+       }
+      ],
+      "li": [],
+      "a": [
+       {
+        "tag": "a",
+        "text": "홈",
+        "rect": [
+         40,
+         16,
+         18,
+         28
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "메뉴",
+        "rect": [
+         82,
+         16,
+         36,
+         28
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "소개",
+        "rect": [
+         142,
+         16,
+         36,
+         28
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "← 메뉴 목록",
+        "rect": [
+         40,
+         204,
+         88.890625,
+         24
+        ]
+       }
+      ],
+      "nav": [
+       {
+        "tag": "nav",
+        "text": "홈메뉴소개",
+        "rect": [
+         0,
+         0,
+         560,
+         60
+        ]
+       }
+      ],
+      "input": [],
+      "main": [
+       {
+        "tag": "main",
+        "text": "아메리카노4500원← 메뉴 목록",
+        "rect": [
+         0,
+         60,
+         560,
+         208
+        ]
+       }
+      ],
+      "button": [],
+      "navHtml": "<nav class=\"flex gap-6 bg-amber-900 px-10 py-4 text-lg font-bold text-white\"><a href=\"/\">홈</a><a href=\"/menu\">메뉴</a><a href=\"/about\">소개</a></nav>",
+      "text": "홈\n메뉴\n소개\n아메리카노\n\n4500원\n\n← 메뉴 목록",
+      "title": "우리 카페"
+     },
+     "inputValue": null,
+     "dev": [
+      " GET /menu/1 200 in 33ms (next.js: 1.1ms, generate-params: 7ms, application-code: 25ms)",
+      "Error: Route \"/menu/[id]\": Next.js encountered runtime data during prerendering.",
+      "`cookies()`, `headers()`, `params`, or `searchParams` accessed outside of `<Suspense>` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.",
+      "Ways to fix this:",
+      "  - [stream] Provide a placeholder with `<Suspense fallback={...}>` around the data access",
+      "  - [block] Set `export const instant = false` to allow a blocking route",
+      "Learn more: https://nextjs.org/docs/messages/blocking-prerender-runtime",
+      "    at MenuDetail (app/menu/[id]/page.tsx:9:18)",
+      "   7 |   params: Promise<{ id: string }>;",
+      "   8 | }) {",
+      ">  9 |   const { id } = await params;",
+      "     |                  ^",
+      "  10 |   const menu = menus.find((m) => m.id === Number(id));",
+      "  11 |",
+      "  12 |   if (!menu) {"
+     ]
+    },
+    "d_99": {
+     "console": [
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+      },
+      {
+       "type": "log",
+       "text": "[HMR] connected"
+      },
+      {
+       "type": "error",
+       "text": "Error: Route \"/menu/[id]\": Next.js encountered runtime data during prerendering.\n\n`cookies()`, `headers()`, `params`, or `searchParams` accessed outside of `<Suspense>` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.\n\nWays to fix this:\n  - [stream] Provide a placeholder with `<Suspense fallback={...}>` around the data access\n  - [block] Set `export const instant = false` to allow a blocking route\n\nLearn more: https://nextjs.org/docs/messages/blocking-prerender-runtime\n    at MenuDetail (about://React/Server/file:///tmp/work/next-cafe/.next/dev/server/chunks/ssr/%5Broot-of-the-server%5D__0coqxpxez83__._.js?8:29:20)\n    at resolveErrorDev (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2046:105)\n    at getOutlinedModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1583:28)\n    at parseModelString (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1703:50)\n    at reviveModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2656:66)\n    at reviveModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2659:61)\n    at reviveModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2738:112)\n    at parseModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2651:16)\n    at initializeModelChunk (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1152:25)\n    at resolveModelChunk (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1050:43)\n    at processFullStringRow (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2607:371)\n    at processFullBinaryRow (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2529:9)\n    at processBinaryChunk (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2636:221)\n    at progress (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2823:13)"
+      }
+     ],
+     "requests": [],
+     "urlBefore": "/menu/99",
+     "url": "/menu/99",
+     "dom": {
+      "h1": [],
+      "p": [
+       {
+        "tag": "p",
+        "text": "없는 메뉴예요",
+        "rect": [
+         0,
+         60,
+         560,
+         108
+        ]
+       }
+      ],
+      "li": [],
+      "a": [
+       {
+        "tag": "a",
+        "text": "홈",
+        "rect": [
+         40,
+         16,
+         18,
+         28
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "메뉴",
+        "rect": [
+         82,
+         16,
+         36,
+         28
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "소개",
+        "rect": [
+         142,
+         16,
+         36,
+         28
+        ]
+       }
+      ],
+      "nav": [
+       {
+        "tag": "nav",
+        "text": "홈메뉴소개",
+        "rect": [
+         0,
+         0,
+         560,
+         60
+        ]
+       }
+      ],
+      "input": [],
+      "main": [],
+      "button": [],
+      "navHtml": "<nav class=\"flex gap-6 bg-amber-900 px-10 py-4 text-lg font-bold text-white\"><a href=\"/\">홈</a><a href=\"/menu\">메뉴</a><a href=\"/about\">소개</a></nav>",
+      "text": "홈\n메뉴\n소개\n\n없는 메뉴예요",
+      "title": "우리 카페"
+     },
+     "inputValue": null,
+     "dev": [
+      " GET /menu/99 200 in 29ms (next.js: 1.1ms, generate-params: 6ms, application-code: 21ms)",
+      "Error: Route \"/menu/[id]\": Next.js encountered runtime data during prerendering.",
+      "`cookies()`, `headers()`, `params`, or `searchParams` accessed outside of `<Suspense>` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.",
+      "Ways to fix this:",
+      "  - [stream] Provide a placeholder with `<Suspense fallback={...}>` around the data access",
+      "  - [block] Set `export const instant = false` to allow a blocking route",
+      "Learn more: https://nextjs.org/docs/messages/blocking-prerender-runtime",
+      "    at MenuDetail (app/menu/[id]/page.tsx:9:18)",
+      "   7 |   params: Promise<{ id: string }>;",
+      "   8 | }) {",
+      ">  9 |   const { id } = await params;",
+      "     |                  ^",
+      "  10 |   const menu = menus.find((m) => m.id === Number(id));",
+      "  11 |",
+      "  12 |   if (!menu) {"
+     ]
+    },
+    "d_badge": {
+     "console": [
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+      },
+      {
+       "type": "log",
+       "text": "[HMR] connected"
+      },
+      {
+       "type": "error",
+       "text": "Error: Route \"/menu/[id]\": Next.js encountered runtime data during prerendering.\n\n`cookies()`, `headers()`, `params`, or `searchParams` accessed outside of `<Suspense>` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.\n\nWays to fix this:\n  - [stream] Provide a placeholder with `<Suspense fallback={...}>` around the data access\n  - [block] Set `export const instant = false` to allow a blocking route\n\nLearn more: https://nextjs.org/docs/messages/blocking-prerender-runtime\n    at MenuDetail (about://React/Server/file:///tmp/work/next-cafe/.next/dev/server/chunks/ssr/%5Broot-of-the-server%5D__0coqxpxez83__._.js?10:29:20)\n    at resolveErrorDev (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2046:105)\n    at getOutlinedModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1583:28)\n    at parseModelString (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1703:50)\n    at reviveModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2656:66)\n    at reviveModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2659:61)\n    at reviveModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2738:112)\n    at parseModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2651:16)\n    at initializeModelChunk (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1152:25)\n    at resolveModelChunk (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1050:43)\n    at processFullStringRow (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2607:371)\n    at processFullBinaryRow (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2529:9)\n    at processBinaryChunk (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2636:221)\n    at progress (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2823:13)"
+      }
+     ],
+     "requests": [],
+     "urlBefore": "/menu/2",
+     "badgeClick": true,
+     "url": "/menu/2",
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "라떼",
+        "rect": [
+         40,
+         100,
+         480,
+         40
+        ]
+       }
+      ],
+      "p": [
+       {
+        "tag": "p",
+        "text": "5000원",
+        "rect": [
+         40,
+         148,
+         480,
+         32
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "오늘은 품절이에요",
+        "rect": [
+         40,
+         188,
+         480,
+         24
+        ]
+       }
+      ],
+      "li": [],
+      "a": [
+       {
+        "tag": "a",
+        "text": "홈",
+        "rect": [
+         40,
+         16,
+         18,
+         28
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "메뉴",
+        "rect": [
+         82,
+         16,
+         36,
+         28
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "소개",
+        "rect": [
+         142,
+         16,
+         36,
+         28
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "← 메뉴 목록",
+        "rect": [
+         40,
+         236,
+         88.890625,
+         24
+        ]
+       }
+      ],
+      "nav": [
+       {
+        "tag": "nav",
+        "text": "홈메뉴소개",
+        "rect": [
+         0,
+         0,
+         560,
+         60
+        ]
+       }
+      ],
+      "input": [],
+      "main": [
+       {
+        "tag": "main",
+        "text": "라떼5000원오늘은 품절이에요← 메뉴 목록",
+        "rect": [
+         0,
+         60,
+         560,
+         240
+        ]
+       }
+      ],
+      "button": [],
+      "navHtml": "<nav class=\"flex gap-6 bg-amber-900 px-10 py-4 text-lg font-bold text-white\"><a href=\"/\">홈</a><a href=\"/menu\">메뉴</a><a href=\"/about\">소개</a></nav>",
+      "text": "홈\n메뉴\n소개\n라떼\n\n5000원\n\n오늘은 품절이에요\n\n← 메뉴 목록",
+      "title": "우리 카페"
+     },
+     "inputValue": null,
+     "overlayText": ":host {\n  all: initial;\n\n  /* the direction property is not reset by 'all' */\n  direction: ltr;\n}\n\n/*!\n * Bootstrap Reboot v4.4.1 (https://getbootstrap.com/)\n * Copyright 2011-2019 The Bootstrap Authors\n * Copyright 2011-2019 Twitter, Inc.\n * Licensed under MIT (https://github.com/twbs/bootstrap/blob/master/LICENSE)\n * Forked from Normalize.css, licensed MIT (https://github.com/necolas/normalize.css/blob/master/LICENSE.md)\n */\n*,\n*::before,\n*::after {\n  box-sizing: border-box;\n}\n\n:host {\n  font-family: sans-serif;\n  line-height: 1.15;\n  -webkit-text-size-adjust: 100%;\n  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);\n}\n\narticle,\naside,\nfigcaption,\nfigure,\nfooter,\nheader,\nhgroup,\nmain,\nnav,\nsection {\n  display: block;\n}\n\n:host {\n  margin: 0;\n  font-family:\n    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue',\n    Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',\n    'Segoe UI Symbol', 'Noto Color Emoji';\n  font-size: 16px;\n  font-weight: 400;\n  line-height: 1.5;\n  color: var(--color-font);\n  text-align: left;\n}\n\n:host:not(button) {\n  background-color: #fff;\n}\n\n[tabindex='-1']:focus:not(:focus-visible) {\n  outline: 0 !important;\n}\n\nhr {\n  box-sizing: content-box;\n  height: 0;\n  overflow: visible;\n}\n\nh1,\nh2,\nh3,\nh4,\nh5,\nh6 {\n  margin-top: 0;\n  margin-bottom: 8px;\n}\n\np {\n  margin-top: 0;\n  margin-bottom: 16px;\n}\n\nabbr[title],\nabbr[data-original-title] {\n  text-decoration: underline;\n  -webkit-text-decoration: underline dotted;\n  text-dec",
+     "dev": [
+      " GET /menu/2 200 in 37ms (next.js: 0.9ms, generate-params: 7ms, application-code: 29ms)",
+      "Error: Route \"/menu/[id]\": Next.js encountered runtime data during prerendering.",
+      "`cookies()`, `headers()`, `params`, or `searchParams` accessed outside of `<Suspense>` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.",
+      "Ways to fix this:",
+      "  - [stream] Provide a placeholder with `<Suspense fallback={...}>` around the data access",
+      "  - [block] Set `export const instant = false` to allow a blocking route",
+      "Learn more: https://nextjs.org/docs/messages/blocking-prerender-runtime",
+      "    at MenuDetail (app/menu/[id]/page.tsx:9:18)",
+      "   7 |   params: Promise<{ id: string }>;",
+      "   8 | }) {",
+      ">  9 |   const { id } = await params;",
+      "     |                  ^",
+      "  10 |   const menu = menus.find((m) => m.id === Number(id));",
+      "  11 |",
+      "  12 |   if (!menu) {"
+     ]
+    },
+    "d_share": {
+     "console": [
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+      },
+      {
+       "type": "log",
+       "text": "[HMR] connected"
+      },
+      {
+       "type": "error",
+       "text": "Error: Route \"/menu/[id]\": Next.js encountered runtime data during prerendering.\n\n`cookies()`, `headers()`, `params`, or `searchParams` accessed outside of `<Suspense>` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.\n\nWays to fix this:\n  - [stream] Provide a placeholder with `<Suspense fallback={...}>` around the data access\n  - [block] Set `export const instant = false` to allow a blocking route\n\nLearn more: https://nextjs.org/docs/messages/blocking-prerender-runtime\n    at MenuDetail (about://React/Server/file:///tmp/work/next-cafe/.next/dev/server/chunks/ssr/%5Broot-of-the-server%5D__0coqxpxez83__._.js?10:29:20)\n    at resolveErrorDev (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2046:105)\n    at getOutlinedModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1583:28)\n    at parseModelString (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1703:50)\n    at reviveModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2656:66)\n    at reviveModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2659:61)\n    at reviveModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2738:112)\n    at parseModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2651:16)\n    at initializeModelChunk (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1152:25)\n    at resolveModelChunk (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1050:43)\n    at processFullStringRow (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2607:371)\n    at processFullBinaryRow (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2529:9)\n    at processBinaryChunk (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2636:221)\n    at progress (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2823:13)"
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+      },
+      {
+       "type": "log",
+       "text": "[HMR] connected"
+      },
+      {
+       "type": "error",
+       "text": "Error: Route \"/menu/[id]\": Next.js encountered runtime data during prerendering.\n\n`cookies()`, `headers()`, `params`, or `searchParams` accessed outside of `<Suspense>` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.\n\nWays to fix this:\n  - [stream] Provide a placeholder with `<Suspense fallback={...}>` around the data access\n  - [block] Set `export const instant = false` to allow a blocking route\n\nLearn more: https://nextjs.org/docs/messages/blocking-prerender-runtime\n    at MenuDetail (about://React/Server/file:///tmp/work/next-cafe/.next/dev/server/chunks/ssr/%5Broot-of-the-server%5D__0coqxpxez83__._.js?10:29:20)\n    at resolveErrorDev (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2046:105)\n    at getOutlinedModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1583:28)\n    at parseModelString (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1703:50)\n    at reviveModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2656:66)\n    at reviveModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2659:61)\n    at reviveModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2738:112)\n    at parseModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2651:16)\n    at initializeModelChunk (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1152:25)\n    at resolveModelChunk (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1050:43)\n    at processFullStringRow (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2607:371)\n    at processFullBinaryRow (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2529:9)\n    at processBinaryChunk (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2636:221)\n    at progress (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2823:13)"
+      }
+     ],
+     "requests": [],
+     "urlBefore": "/menu/3",
+     "url": "/menu/3",
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "모카",
+        "rect": [
+         40,
+         100,
+         480,
+         40
+        ]
+       }
+      ],
+      "p": [
+       {
+        "tag": "p",
+        "text": "5500원",
+        "rect": [
+         40,
+         148,
+         480,
+         32
+        ]
+       }
+      ],
+      "li": [],
+      "a": [
+       {
+        "tag": "a",
+        "text": "홈",
+        "rect": [
+         40,
+         16,
+         18,
+         28
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "메뉴",
+        "rect": [
+         82,
+         16,
+         36,
+         28
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "소개",
+        "rect": [
+         142,
+         16,
+         36,
+         28
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "← 메뉴 목록",
+        "rect": [
+         40,
+         204,
+         88.890625,
+         24
+        ]
+       }
+      ],
+      "nav": [
+       {
+        "tag": "nav",
+        "text": "홈메뉴소개",
+        "rect": [
+         0,
+         0,
+         560,
+         60
+        ]
+       }
+      ],
+      "input": [],
+      "main": [
+       {
+        "tag": "main",
+        "text": "모카5500원← 메뉴 목록",
+        "rect": [
+         0,
+         60,
+         560,
+         208
+        ]
+       }
+      ],
+      "button": [],
+      "navHtml": "<nav class=\"flex gap-6 bg-amber-900 px-10 py-4 text-lg font-bold text-white\"><a href=\"/\">홈</a><a href=\"/menu\">메뉴</a><a href=\"/about\">소개</a></nav>",
+      "text": "홈\n메뉴\n소개\n모카\n\n5500원\n\n← 메뉴 목록",
+      "title": "우리 카페"
+     },
+     "inputValue": null,
+     "dev": [
+      " GET /menu/3 200 in 31ms (next.js: 0.9ms, generate-params: 7ms, application-code: 23ms)",
+      "Error: Route \"/menu/[id]\": Next.js encountered runtime data during prerendering.",
+      "`cookies()`, `headers()`, `params`, or `searchParams` accessed outside of `<Suspense>` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.",
+      "Ways to fix this:",
+      "  - [stream] Provide a placeholder with `<Suspense fallback={...}>` around the data access",
+      "  - [block] Set `export const instant = false` to allow a blocking route",
+      "Learn more: https://nextjs.org/docs/messages/blocking-prerender-runtime",
+      "    at MenuDetail (app/menu/[id]/page.tsx:9:18)",
+      "   7 |   params: Promise<{ id: string }>;",
+      "   8 | }) {",
+      ">  9 |   const { id } = await params;",
+      "     |                  ^",
+      "  10 |   const menu = menus.find((m) => m.id === Number(id));",
+      "  11 |",
+      "  12 |   if (!menu) {",
+      " GET /menu/3 200 in 32ms (next.js: 0.9ms, generate-params: 7ms, application-code: 24ms)",
+      "Error: Route \"/menu/[id]\": Next.js encountered runtime data during prerendering.",
+      "`cookies()`, `headers()`, `params`, or `searchParams` accessed outside of `<Suspense>` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.",
+      "Ways to fix this:",
+      "  - [stream] Provide a placeholder with `<Suspense fallback={...}>` around the data access",
+      "  - [block] Set `export const instant = false` to allow a blocking route",
+      "Learn more: https://nextjs.org/docs/messages/blocking-prerender-runtime",
+      "    at MenuDetail (app/menu/[id]/page.tsx:9:18)",
+      "   7 |   params: Promise<{ id: string }>;",
+      "   8 | }) {",
+      ">  9 |   const { id } = await params;",
+      "     |                  ^",
+      "  10 |   const menu = menus.find((m) => m.id === Number(id));",
+      "  11 |",
+      "  12 |   if (!menu) {"
+     ]
+    }
+   }
+  },
+  "n_err_await": {
+   "proj": "next",
+   "files": {
+    "app/layout.tsx": "import type { Metadata } from \"next\";\nimport { Geist, Geist_Mono } from \"next/font/google\";\nimport Link from \"next/link\";\nimport \"./globals.css\";\n\nconst geistSans = Geist({\n  variable: \"--font-geist-sans\",\n  subsets: [\"latin\"],\n});\n\nconst geistMono = Geist_Mono({\n  variable: \"--font-geist-mono\",\n  subsets: [\"latin\"],\n});\n\nexport const metadata: Metadata = {\n  title: \"우리 카페\",\n  description: \"Generated by create next app\",\n};\n\nexport default function RootLayout({ children }: LayoutProps<\"/\">) {\n  return (\n    <html\n      lang=\"ko\"\n      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}\n    >\n      <body className=\"min-h-full flex flex-col\">\n        <nav className=\"flex gap-6 bg-amber-900 px-10 py-4 text-lg font-bold text-white\">\n          <Link href=\"/\">홈</Link>\n          <Link href=\"/menu\">메뉴</Link>\n          <Link href=\"/about\">소개</Link>\n        </nav>\n        {children}\n      </body>\n    </html>\n  );\n}\n",
+    "app/page.tsx": "export default function Home() {\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">우리 카페</h1>\n      <p className=\"mt-4 text-lg text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n    </main>\n  );\n}\n",
+    "app/about/page.tsx": "export default function About() {\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">가게 소개</h1>\n      <p className=\"mt-4 text-lg text-amber-700\">\n        작은 동네 카페예요. 원두는 매일 아침 볶아요\n      </p>\n    </main>\n  );\n}\n",
+    "data/menus.ts": "export type Menu = {\n  id: number;\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n\nexport const menus: Menu[] = [\n  { id: 1, name: \"아메리카노\", price: 4500, soldOut: false },\n  { id: 2, name: \"라떼\", price: 5000, soldOut: true },\n  { id: 3, name: \"모카\", price: 5500, soldOut: false },\n  { id: 4, name: \"녹차\", price: 4800, soldOut: false },\n];\n",
+    "app/menu/page.tsx": "import Link from \"next/link\";\nimport { menus } from \"@/data/menus\";\n\nexport default function MenuPage() {\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">메뉴</h1>\n      <ul className=\"mt-6 space-y-3\">\n        {menus.map((m) => (\n          <li key={m.id}>\n            <Link\n              href={`/menu/${m.id}`}\n              className=\"text-xl text-amber-800 underline\"\n            >\n              {m.name} {m.price}원\n            </Link>\n          </li>\n        ))}\n      </ul>\n    </main>\n  );\n}\n",
+    "app/menu/[id]/page.tsx": "import Link from \"next/link\";\nimport { menus } from \"@/data/menus\";\n\nexport default async function MenuDetail({\n  params,\n}: {\n  params: Promise<{ id: string }>;\n}) {\n  const menu = menus.find((m) => m.id === Number(params.id));\n\n  if (!menu) {\n    return <p className=\"p-10 text-xl\">없는 메뉴예요</p>;\n  }\n\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">{menu.name}</h1>\n      <p className=\"mt-2 text-2xl text-amber-700\">{menu.price}원</p>\n      {menu.soldOut && (\n        <p className=\"mt-2 font-bold text-red-700\">오늘은 품절이에요</p>\n      )}\n      <Link href=\"/menu\" className=\"mt-6 inline-block text-amber-800 underline\">\n        ← 메뉴 목록\n      </Link>\n    </main>\n  );\n}\n"
+   },
+   "prettierError": {},
+   "tsc": "app/menu/[id]/page.tsx(9,57): error TS2339: Property 'id' does not exist on type 'Promise<{ id: string; }>'.",
+   "devStart": "▲ Next.js 16.5.1 (Turbopack)\n- Local:         http://localhost:3000\n- Network:       http://192.0.2.2:3000\n✓ Ready in 229ms\n✓ Running next.config.ts took 34ms\n- Cache Components enabled\n- Partial Prefetching enabled\n\n",
+   "shots": {
+    "ea_2": {
+     "console": [
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+      },
+      {
+       "type": "log",
+       "text": "[HMR] connected"
+      },
+      {
+       "type": "error",
+       "text": "%c%s%c background: #e6e6e6;background: light-dark(rgba(0,0,0,0.1), rgba(255,255,255,0.25));color: #000000;color: light-dark(#000000, #ffffff);border-radius: 2px  Prerender   Error: Route \"/menu/[id]\" used `params.id`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis\n    at <anonymous> (about://React/Prerender/file:///tmp/work/next-cafe/.next/dev/server/chunks/ssr/%5Broot-of-the-server%5D__0coqxpxez83__._.js?3:29:170)\n    at Array.find (<anonymous>:1:19)\n    at MenuDetail (about://React/Prerender/file:///tmp/work/next-cafe/.next/dev/server/chunks/ssr/%5Broot-of-the-server%5D__0coqxpxez83__._.js?4:29:137)\n    at resolveErrorDev (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2046:105)\n    at getOutlinedModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1583:28)\n    at parseModelString (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1703:50)\n    at reviveModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2656:66)\n    at parseModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2651:16)\n    at initializeModelChunk (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1152:25)\n    at getOutlinedModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1517:17)\n    at parseModelString (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1758:50)\n    at reviveModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2656:66)\n    at reviveModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2659:61)\n    at parseModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2651:16)\n    at initializeModelChunk (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1152:25)\n    at resolveConsoleEntry (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2178:96)\n    at processFullStringRow (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2589:17)\n    at processFullBinaryRow (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2529:9)\n    at processBinaryChunk (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2636:221)\n    at progress (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2810:20)"
+      }
+     ],
+     "requests": [],
+     "urlBefore": "/menu/2",
+     "url": "/menu/2",
+     "dom": {
+      "h1": [],
+      "p": [
+       {
+        "tag": "p",
+        "text": "없는 메뉴예요",
+        "rect": [
+         0,
+         60,
+         560,
+         108
+        ]
+       }
+      ],
+      "li": [],
+      "a": [
+       {
+        "tag": "a",
+        "text": "홈",
+        "rect": [
+         40,
+         16,
+         18,
+         28
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "메뉴",
+        "rect": [
+         82,
+         16,
+         36,
+         28
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "소개",
+        "rect": [
+         142,
+         16,
+         36,
+         28
+        ]
+       }
+      ],
+      "nav": [
+       {
+        "tag": "nav",
+        "text": "홈메뉴소개",
+        "rect": [
+         0,
+         0,
+         560,
+         60
+        ]
+       }
+      ],
+      "input": [],
+      "main": [],
+      "button": [],
+      "navHtml": "<nav class=\"flex gap-6 bg-amber-900 px-10 py-4 text-lg font-bold text-white\"><a href=\"/\">홈</a><a href=\"/menu\">메뉴</a><a href=\"/about\">소개</a></nav>",
+      "text": "홈\n메뉴\n소개\n\n없는 메뉴예요",
+      "title": "우리 카페"
+     },
+     "inputValue": null,
+     "dev": [
+      "Error: Route \"/menu/[id]\" used `params.id`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis",
+      "    at <unknown> (app/menu/[id]/page.tsx:9:57)",
+      "    at Array.find (<anonymous>)",
+      "    at MenuDetail (app/menu/[id]/page.tsx:9:22)",
+      "   7 |   params: Promise<{ id: string }>;",
+      "   8 | }) {",
+      ">  9 |   const menu = menus.find((m) => m.id === Number(params.id));",
+      "     |                                                         ^",
+      "  10 |",
+      "  11 |   if (!menu) {",
+      "  12 |     return <p className=\"p-10 text-xl\">없는 메뉴예요</p>;",
+      " GET /menu/2 200 in 62ms (next.js: 1.6ms, generate-params: 14ms, application-code: 46ms)"
+     ]
+    }
+   }
+  },
+  "n_err_cmp": {
+   "proj": "next",
+   "files": {
+    "app/layout.tsx": "import type { Metadata } from \"next\";\nimport { Geist, Geist_Mono } from \"next/font/google\";\nimport Link from \"next/link\";\nimport \"./globals.css\";\n\nconst geistSans = Geist({\n  variable: \"--font-geist-sans\",\n  subsets: [\"latin\"],\n});\n\nconst geistMono = Geist_Mono({\n  variable: \"--font-geist-mono\",\n  subsets: [\"latin\"],\n});\n\nexport const metadata: Metadata = {\n  title: \"우리 카페\",\n  description: \"Generated by create next app\",\n};\n\nexport default function RootLayout({ children }: LayoutProps<\"/\">) {\n  return (\n    <html\n      lang=\"ko\"\n      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}\n    >\n      <body className=\"min-h-full flex flex-col\">\n        <nav className=\"flex gap-6 bg-amber-900 px-10 py-4 text-lg font-bold text-white\">\n          <Link href=\"/\">홈</Link>\n          <Link href=\"/menu\">메뉴</Link>\n          <Link href=\"/about\">소개</Link>\n        </nav>\n        {children}\n      </body>\n    </html>\n  );\n}\n",
+    "app/page.tsx": "export default function Home() {\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">우리 카페</h1>\n      <p className=\"mt-4 text-lg text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n    </main>\n  );\n}\n",
+    "app/about/page.tsx": "export default function About() {\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">가게 소개</h1>\n      <p className=\"mt-4 text-lg text-amber-700\">\n        작은 동네 카페예요. 원두는 매일 아침 볶아요\n      </p>\n    </main>\n  );\n}\n",
+    "data/menus.ts": "export type Menu = {\n  id: number;\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n\nexport const menus: Menu[] = [\n  { id: 1, name: \"아메리카노\", price: 4500, soldOut: false },\n  { id: 2, name: \"라떼\", price: 5000, soldOut: true },\n  { id: 3, name: \"모카\", price: 5500, soldOut: false },\n  { id: 4, name: \"녹차\", price: 4800, soldOut: false },\n];\n",
+    "app/menu/page.tsx": "import Link from \"next/link\";\nimport { menus } from \"@/data/menus\";\n\nexport default function MenuPage() {\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">메뉴</h1>\n      <ul className=\"mt-6 space-y-3\">\n        {menus.map((m) => (\n          <li key={m.id}>\n            <Link\n              href={`/menu/${m.id}`}\n              className=\"text-xl text-amber-800 underline\"\n            >\n              {m.name} {m.price}원\n            </Link>\n          </li>\n        ))}\n      </ul>\n    </main>\n  );\n}\n",
+    "app/menu/[id]/page.tsx": "import Link from \"next/link\";\nimport { menus } from \"@/data/menus\";\n\nexport default async function MenuDetail({\n  params,\n}: {\n  params: Promise<{ id: string }>;\n}) {\n  const { id } = await params;\n  const menu = menus.find((m) => m.id === id);\n\n  if (!menu) {\n    return <p className=\"p-10 text-xl\">없는 메뉴예요</p>;\n  }\n\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">{menu.name}</h1>\n      <p className=\"mt-2 text-2xl text-amber-700\">{menu.price}원</p>\n      {menu.soldOut && (\n        <p className=\"mt-2 font-bold text-red-700\">오늘은 품절이에요</p>\n      )}\n      <Link href=\"/menu\" className=\"mt-6 inline-block text-amber-800 underline\">\n        ← 메뉴 목록\n      </Link>\n    </main>\n  );\n}\n"
+   },
+   "prettierError": {},
+   "tsc": "app/menu/[id]/page.tsx(10,34): error TS2367: This comparison appears to be unintentional because the types 'number' and 'string' have no overlap.",
+   "devStart": "▲ Next.js 16.5.1 (Turbopack)\n- Local:         http://localhost:3000\n- Network:       http://192.0.2.2:3000\n✓ Ready in 205ms\n✓ Running next.config.ts took 28ms\n- Cache Components enabled\n- Partial Prefetching enabled\n\n",
+   "shots": {
+    "ec_2": {
+     "console": [
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+      },
+      {
+       "type": "log",
+       "text": "[HMR] connected"
+      },
+      {
+       "type": "error",
+       "text": "Error: Route \"/menu/[id]\": Next.js encountered runtime data during prerendering.\n\n`cookies()`, `headers()`, `params`, or `searchParams` accessed outside of `<Suspense>` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.\n\nWays to fix this:\n  - [stream] Provide a placeholder with `<Suspense fallback={...}>` around the data access\n  - [block] Set `export const instant = false` to allow a blocking route\n\nLearn more: https://nextjs.org/docs/messages/blocking-prerender-runtime\n    at MenuDetail (about://React/Server/file:///tmp/work/next-cafe/.next/dev/server/chunks/ssr/%5Broot-of-the-server%5D__0coqxpxez83__._.js?8:29:20)\n    at resolveErrorDev (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2046:105)\n    at getOutlinedModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1583:28)\n    at parseModelString (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1703:50)\n    at reviveModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2656:66)\n    at reviveModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2659:61)\n    at reviveModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2738:112)\n    at parseModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2651:16)\n    at initializeModelChunk (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1152:25)\n    at resolveModelChunk (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1050:43)\n    at processFullStringRow (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2607:371)\n    at processFullBinaryRow (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2529:9)\n    at processBinaryChunk (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2636:221)\n    at progress (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2823:13)"
+      }
+     ],
+     "requests": [],
+     "urlBefore": "/menu/2",
+     "url": "/menu/2",
+     "dom": {
+      "h1": [],
+      "p": [
+       {
+        "tag": "p",
+        "text": "없는 메뉴예요",
+        "rect": [
+         0,
+         60,
+         560,
+         108
+        ]
+       }
+      ],
+      "li": [],
+      "a": [
+       {
+        "tag": "a",
+        "text": "홈",
+        "rect": [
+         40,
+         16,
+         18,
+         28
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "메뉴",
+        "rect": [
+         82,
+         16,
+         36,
+         28
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "소개",
+        "rect": [
+         142,
+         16,
+         36,
+         28
+        ]
+       }
+      ],
+      "nav": [
+       {
+        "tag": "nav",
+        "text": "홈메뉴소개",
+        "rect": [
+         0,
+         0,
+         560,
+         60
+        ]
+       }
+      ],
+      "input": [],
+      "main": [],
+      "button": [],
+      "navHtml": "<nav class=\"flex gap-6 bg-amber-900 px-10 py-4 text-lg font-bold text-white\"><a href=\"/\">홈</a><a href=\"/menu\">메뉴</a><a href=\"/about\">소개</a></nav>",
+      "text": "홈\n메뉴\n소개\n\n없는 메뉴예요",
+      "title": "우리 카페"
+     },
+     "inputValue": null,
+     "dev": [
+      " GET /menu/2 200 in 54ms (next.js: 1.3ms, generate-params: 17ms, application-code: 36ms)",
+      "Error: Route \"/menu/[id]\": Next.js encountered runtime data during prerendering.",
+      "`cookies()`, `headers()`, `params`, or `searchParams` accessed outside of `<Suspense>` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.",
+      "Ways to fix this:",
+      "  - [stream] Provide a placeholder with `<Suspense fallback={...}>` around the data access",
+      "  - [block] Set `export const instant = false` to allow a blocking route",
+      "Learn more: https://nextjs.org/docs/messages/blocking-prerender-runtime",
+      "    at MenuDetail (app/menu/[id]/page.tsx:9:18)",
+      "   7 |   params: Promise<{ id: string }>;",
+      "   8 | }) {",
+      ">  9 |   const { id } = await params;",
+      "     |                  ^",
+      "  10 |   const menu = menus.find((m) => m.id === id);",
+      "  11 |",
+      "  12 |   if (!menu) {"
+     ]
+    }
+   }
+  },
+  "n_err_href": {
+   "proj": "next",
+   "files": {
+    "app/layout.tsx": "import type { Metadata } from \"next\";\nimport { Geist, Geist_Mono } from \"next/font/google\";\nimport Link from \"next/link\";\nimport \"./globals.css\";\n\nconst geistSans = Geist({\n  variable: \"--font-geist-sans\",\n  subsets: [\"latin\"],\n});\n\nconst geistMono = Geist_Mono({\n  variable: \"--font-geist-mono\",\n  subsets: [\"latin\"],\n});\n\nexport const metadata: Metadata = {\n  title: \"우리 카페\",\n  description: \"Generated by create next app\",\n};\n\nexport default function RootLayout({ children }: LayoutProps<\"/\">) {\n  return (\n    <html\n      lang=\"ko\"\n      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}\n    >\n      <body className=\"min-h-full flex flex-col\">\n        <nav className=\"flex gap-6 bg-amber-900 px-10 py-4 text-lg font-bold text-white\">\n          <Link href=\"/\">홈</Link>\n          <Link href=\"/menu\">메뉴</Link>\n          <Link href=\"/about\">소개</Link>\n        </nav>\n        {children}\n      </body>\n    </html>\n  );\n}\n",
+    "app/page.tsx": "export default function Home() {\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">우리 카페</h1>\n      <p className=\"mt-4 text-lg text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n    </main>\n  );\n}\n",
+    "app/about/page.tsx": "export default function About() {\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">가게 소개</h1>\n      <p className=\"mt-4 text-lg text-amber-700\">\n        작은 동네 카페예요. 원두는 매일 아침 볶아요\n      </p>\n    </main>\n  );\n}\n",
+    "data/menus.ts": "export type Menu = {\n  id: number;\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n\nexport const menus: Menu[] = [\n  { id: 1, name: \"아메리카노\", price: 4500, soldOut: false },\n  { id: 2, name: \"라떼\", price: 5000, soldOut: true },\n  { id: 3, name: \"모카\", price: 5500, soldOut: false },\n  { id: 4, name: \"녹차\", price: 4800, soldOut: false },\n];\n",
+    "app/menu/page.tsx": "import Link from \"next/link\";\nimport { menus } from \"@/data/menus\";\n\nexport default function MenuPage() {\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">메뉴</h1>\n      <ul className=\"mt-6 space-y-3\">\n        {menus.map((m) => (\n          <li key={m.id}>\n            <Link\n              href={`/menus/${m.id}`}\n              className=\"text-xl text-amber-800 underline\"\n            >\n              {m.name} {m.price}원\n            </Link>\n          </li>\n        ))}\n      </ul>\n    </main>\n  );\n}\n",
+    "app/menu/[id]/page.tsx": "import Link from \"next/link\";\nimport { menus } from \"@/data/menus\";\n\nexport default async function MenuDetail({\n  params,\n}: {\n  params: Promise<{ id: string }>;\n}) {\n  const { id } = await params;\n  const menu = menus.find((m) => m.id === Number(id));\n\n  if (!menu) {\n    return <p className=\"p-10 text-xl\">없는 메뉴예요</p>;\n  }\n\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">{menu.name}</h1>\n      <p className=\"mt-2 text-2xl text-amber-700\">{menu.price}원</p>\n      {menu.soldOut && (\n        <p className=\"mt-2 font-bold text-red-700\">오늘은 품절이에요</p>\n      )}\n      <Link href=\"/menu\" className=\"mt-6 inline-block text-amber-800 underline\">\n        ← 메뉴 목록\n      </Link>\n    </main>\n  );\n}\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "devStart": "▲ Next.js 16.5.1 (Turbopack)\n- Local:         http://localhost:3000\n- Network:       http://192.0.2.2:3000\n✓ Ready in 242ms\n✓ Running next.config.ts took 29ms\n- Cache Components enabled\n- Partial Prefetching enabled\n\n",
+   "shots": {
+    "eh_click": {
+     "console": [
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+      },
+      {
+       "type": "log",
+       "text": "[HMR] connected"
+      },
+      {
+       "type": "log",
+       "text": "[Fast Refresh] rebuilding"
+      },
+      {
+       "type": "error",
+       "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      },
+      {
+       "type": "log",
+       "text": "[Fast Refresh] done in 249ms"
+      },
+      {
+       "type": "error",
+       "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+      },
+      {
+       "type": "log",
+       "text": "[HMR] connected"
+      }
+     ],
+     "requests": [],
+     "urlBefore": "/menu",
+     "url": "/menus/2",
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "404",
+        "rect": [
+         135.46875,
+         485.5,
+         71,
+         49
+        ]
+       }
+      ],
+      "p": [],
+      "li": [],
+      "a": [
+       {
+        "tag": "a",
+        "text": "홈",
+        "rect": [
+         40,
+         16,
+         18,
+         28
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "메뉴",
+        "rect": [
+         82,
+         16,
+         36,
+         28
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "소개",
+        "rect": [
+         142,
+         16,
+         36,
+         28
+        ]
+       }
+      ],
+      "nav": [
+       {
+        "tag": "nav",
+        "text": "홈메뉴소개",
+        "rect": [
+         0,
+         0,
+         560,
+         60
+        ]
+       }
+      ],
+      "input": [],
+      "main": [],
+      "button": [],
+      "navHtml": "<nav class=\"flex gap-6 bg-amber-900 px-10 py-4 text-lg font-bold text-white\"><a href=\"/\">홈</a><a href=\"/menu\">메뉴</a><a href=\"/about\">소개</a></nav>",
+      "text": "홈\n메뉴\n소개\n404\nThis page could not be found.",
+      "title": "404: This page could not be found."
+     },
+     "inputValue": null,
+     "dev": [
+      " GET /menu 200 in 31ms (next.js: 1.1ms, application-code: 30ms)",
+      " GET /menus/2 404 in 346ms (next.js: 322ms, application-code: 24ms)",
+      " GET /menus/2 404 in 31ms (next.js: 7ms, application-code: 24ms)"
+     ]
+    }
+   }
+  },
+  "n_real": {
+   "proj": "next",
+   "files": {
+    "app/layout.tsx": "import type { Metadata } from \"next\";\nimport { Geist, Geist_Mono } from \"next/font/google\";\nimport Link from \"next/link\";\nimport \"./globals.css\";\n\nconst geistSans = Geist({\n  variable: \"--font-geist-sans\",\n  subsets: [\"latin\"],\n});\n\nconst geistMono = Geist_Mono({\n  variable: \"--font-geist-mono\",\n  subsets: [\"latin\"],\n});\n\nexport const metadata: Metadata = {\n  title: \"우리 카페\",\n  description: \"Generated by create next app\",\n};\n\nexport default function RootLayout({ children }: LayoutProps<\"/\">) {\n  return (\n    <html\n      lang=\"ko\"\n      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}\n    >\n      <body className=\"min-h-full flex flex-col\">\n        <nav className=\"flex gap-6 bg-amber-900 px-10 py-4 text-lg font-bold text-white\">\n          <Link href=\"/\">홈</Link>\n          <Link href=\"/menu\">메뉴</Link>\n          <Link href=\"/about\">소개</Link>\n        </nav>\n        {children}\n      </body>\n    </html>\n  );\n}\n",
+    "app/page.tsx": "export default function Home() {\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">우리 카페</h1>\n      <p className=\"mt-4 text-lg text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n    </main>\n  );\n}\n",
+    "app/about/page.tsx": "export default function About() {\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">가게 소개</h1>\n      <p className=\"mt-4 text-lg text-amber-700\">\n        작은 동네 카페예요. 원두는 매일 아침 볶아요\n      </p>\n    </main>\n  );\n}\n",
+    "data/menus.ts": "export type Menu = {\n  id: number;\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n\nexport const menus: Menu[] = [\n  { id: 1, name: \"아메리카노\", price: 4500, soldOut: false },\n  { id: 2, name: \"라떼\", price: 5000, soldOut: true },\n  { id: 3, name: \"모카\", price: 5500, soldOut: false },\n  { id: 4, name: \"녹차\", price: 4800, soldOut: false },\n];\n",
+    "app/menu/page.tsx": "import Link from \"next/link\";\nimport { menus } from \"@/data/menus\";\n\nexport default function MenuPage() {\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">메뉴</h1>\n      <ul className=\"mt-6 space-y-3\">\n        {menus.map((m) => (\n          <li key={m.id}>\n            <Link\n              href={`/menu/${m.id}`}\n              className=\"text-xl text-amber-800 underline\"\n            >\n              {m.name} {m.price}원\n            </Link>\n          </li>\n        ))}\n      </ul>\n    </main>\n  );\n}\n",
+    "app/menu/[id]/page.tsx": "import Link from \"next/link\";\nimport { menus } from \"@/data/menus\";\n\nexport default async function MenuDetail({\n  params,\n}: {\n  params: Promise<{ id: string }>;\n}) {\n  const { id } = await params;\n  const menu = menus.find((m) => m.id === Number(id));\n\n  if (!menu) {\n    return <p className=\"p-10 text-xl\">없는 메뉴예요</p>;\n  }\n\n  const next = menus.find((m) => m.id === menu.id + 1);\n\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">{menu.name}</h1>\n      <p className=\"mt-2 text-2xl text-amber-700\">{menu.price}원</p>\n      {menu.soldOut && (\n        <p className=\"mt-2 font-bold text-red-700\">오늘은 품절이에요</p>\n      )}\n      <div className=\"mt-6 flex gap-6 text-amber-800 underline\">\n        <Link href=\"/menu\">← 메뉴 목록</Link>\n        {next && <Link href={`/menu/${next.id}`}>다음: {next.name} →</Link>}\n      </div>\n    </main>\n  );\n}\n",
+    "app/about/map/page.tsx": "export default function Map() {\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">오시는 길</h1>\n      <p className=\"mt-4 text-lg text-amber-700\">\n        역 3번 출구에서 걸어서 5분이에요\n      </p>\n    </main>\n  );\n}\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "devStart": "▲ Next.js 16.5.1 (Turbopack)\n- Local:         http://localhost:3000\n- Network:       http://192.0.2.2:3000\n✓ Ready in 184ms\n✓ Running next.config.ts took 24ms\n- Cache Components enabled\n- Partial Prefetching enabled\n\n",
+   "shots": {
+    "r_1": {
+     "console": [
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+      },
+      {
+       "type": "log",
+       "text": "[HMR] connected"
+      },
+      {
+       "type": "error",
+       "text": "Error: Route \"/menu/[id]\": Next.js encountered runtime data during prerendering.\n\n`cookies()`, `headers()`, `params`, or `searchParams` accessed outside of `<Suspense>` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.\n\nWays to fix this:\n  - [stream] Provide a placeholder with `<Suspense fallback={...}>` around the data access\n  - [block] Set `export const instant = false` to allow a blocking route\n\nLearn more: https://nextjs.org/docs/messages/blocking-prerender-runtime\n    at MenuDetail (about://React/Server/file:///tmp/work/next-cafe/.next/dev/server/chunks/ssr/%5Broot-of-the-server%5D__0coqxpxez83__._.js?12:29:20)\n    at resolveErrorDev (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2046:105)\n    at getOutlinedModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1583:28)\n    at parseModelString (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1703:50)\n    at reviveModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2656:66)\n    at reviveModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2659:61)\n    at reviveModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2738:112)\n    at parseModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2651:16)\n    at initializeModelChunk (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1152:25)\n    at resolveModelChunk (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1050:43)\n    at processFullStringRow (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2607:371)\n    at processFullBinaryRow (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2529:9)\n    at processBinaryChunk (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2636:221)\n    at progress (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2823:13)"
+      }
+     ],
+     "requests": [],
+     "urlBefore": "/menu/1",
+     "url": "/menu/1",
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "아메리카노",
+        "rect": [
+         40,
+         100,
+         480,
+         40
+        ]
+       }
+      ],
+      "p": [
+       {
+        "tag": "p",
+        "text": "4500원",
+        "rect": [
+         40,
+         148,
+         480,
+         32
+        ]
+       }
+      ],
+      "li": [],
+      "a": [
+       {
+        "tag": "a",
+        "text": "홈",
+        "rect": [
+         40,
+         16,
+         18,
+         28
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "메뉴",
+        "rect": [
+         82,
+         16,
+         36,
+         28
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "소개",
+        "rect": [
+         142,
+         16,
+         36,
+         28
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "← 메뉴 목록",
+        "rect": [
+         40,
+         204,
+         88.890625,
+         24
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "다음: 라떼 →",
+        "rect": [
+         152.890625,
+         204,
+         93.34375,
+         24
+        ]
+       }
+      ],
+      "nav": [
+       {
+        "tag": "nav",
+        "text": "홈메뉴소개",
+        "rect": [
+         0,
+         0,
+         560,
+         60
+        ]
+       }
+      ],
+      "input": [],
+      "main": [
+       {
+        "tag": "main",
+        "text": "아메리카노4500원← 메뉴 목록다음: 라떼 →",
+        "rect": [
+         0,
+         60,
+         560,
+         208
+        ]
+       }
+      ],
+      "button": [],
+      "navHtml": "<nav class=\"flex gap-6 bg-amber-900 px-10 py-4 text-lg font-bold text-white\"><a href=\"/\">홈</a><a href=\"/menu\">메뉴</a><a href=\"/about\">소개</a></nav>",
+      "text": "홈\n메뉴\n소개\n아메리카노\n\n4500원\n\n← 메뉴 목록\n다음: 라떼 →",
+      "title": "우리 카페"
+     },
+     "inputValue": null,
+     "dev": [
+      " GET /menu/1 200 in 76ms (next.js: 1.3ms, generate-params: 37ms, application-code: 38ms)",
+      "Error: Route \"/menu/[id]\": Next.js encountered runtime data during prerendering.",
+      "`cookies()`, `headers()`, `params`, or `searchParams` accessed outside of `<Suspense>` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.",
+      "Ways to fix this:",
+      "  - [stream] Provide a placeholder with `<Suspense fallback={...}>` around the data access",
+      "  - [block] Set `export const instant = false` to allow a blocking route",
+      "Learn more: https://nextjs.org/docs/messages/blocking-prerender-runtime",
+      "    at MenuDetail (app/menu/[id]/page.tsx:9:18)",
+      "   7 |   params: Promise<{ id: string }>;",
+      "   8 | }) {",
+      ">  9 |   const { id } = await params;",
+      "     |                  ^",
+      "  10 |   const menu = menus.find((m) => m.id === Number(id));",
+      "  11 |",
+      "  12 |   if (!menu) {"
+     ]
+    },
+    "r_next": {
+     "console": [
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+      },
+      {
+       "type": "log",
+       "text": "[HMR] connected"
+      },
+      {
+       "type": "error",
+       "text": "Error: Route \"/menu/[id]\": Next.js encountered runtime data during prerendering.\n\n`cookies()`, `headers()`, `params`, or `searchParams` accessed outside of `<Suspense>` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.\n\nWays to fix this:\n  - [stream] Provide a placeholder with `<Suspense fallback={...}>` around the data access\n  - [block] Set `export const instant = false` to allow a blocking route\n\nLearn more: https://nextjs.org/docs/messages/blocking-prerender-runtime\n    at MenuDetail (about://React/Server/file:///tmp/work/next-cafe/.next/dev/server/chunks/ssr/%5Broot-of-the-server%5D__0coqxpxez83__._.js?12:29:20)\n    at resolveErrorDev (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2046:105)\n    at getOutlinedModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1583:28)\n    at parseModelString (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1703:50)\n    at reviveModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2656:66)\n    at reviveModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2659:61)\n    at reviveModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2738:112)\n    at parseModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2651:16)\n    at initializeModelChunk (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1152:25)\n    at resolveModelChunk (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1050:43)\n    at processFullStringRow (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2607:371)\n    at processFullBinaryRow (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2529:9)\n    at processBinaryChunk (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2636:221)\n    at progress (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2823:13)"
+      },
+      {
+       "type": "error",
+       "text": "Error: Route \"/menu/[id]\": Next.js encountered runtime data during prerendering.\n\n`cookies()`, `headers()`, `params`, or `searchParams` accessed outside of `<Suspense>` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.\n\nWays to fix this:\n  - [stream] Provide a placeholder with `<Suspense fallback={...}>` around the data access\n  - [block] Set `export const instant = false` to allow a blocking route\n\nLearn more: https://nextjs.org/docs/messages/blocking-prerender-runtime\n    at MenuDetail (about://React/Server/file:///tmp/work/next-cafe/.next/dev/server/chunks/ssr/%5Broot-of-the-server%5D__0coqxpxez83__._.js?12:29:20)\n    at resolveErrorDev (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2046:105)\n    at getOutlinedModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1583:28)\n    at parseModelString (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1703:50)\n    at reviveModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2656:66)\n    at reviveModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2659:61)\n    at reviveModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2738:112)\n    at parseModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2651:16)\n    at initializeModelChunk (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1152:25)\n    at resolveModelChunk (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1050:43)\n    at processFullStringRow (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2607:371)\n    at processFullBinaryRow (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2529:9)\n    at processBinaryChunk (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2636:221)\n    at progress (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2823:13)"
+      }
+     ],
+     "requests": [],
+     "urlBefore": "/menu/1",
+     "url": "/menu/2",
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "라떼",
+        "rect": [
+         40,
+         100,
+         480,
+         40
+        ]
+       },
+       {
+        "tag": "h1",
+        "text": "아메리카노",
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "p": [
+       {
+        "tag": "p",
+        "text": "5000원",
+        "rect": [
+         40,
+         148,
+         480,
+         32
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "오늘은 품절이에요",
+        "rect": [
+         40,
+         188,
+         480,
+         24
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "4500원",
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "li": [],
+      "a": [
+       {
+        "tag": "a",
+        "text": "홈",
+        "rect": [
+         40,
+         16,
+         18,
+         28
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "메뉴",
+        "rect": [
+         82,
+         16,
+         36,
+         28
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "소개",
+        "rect": [
+         142,
+         16,
+         36,
+         28
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "← 메뉴 목록",
+        "rect": [
+         40,
+         236,
+         88.890625,
+         24
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "다음: 모카 →",
+        "rect": [
+         152.890625,
+         236,
+         93.34375,
+         24
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "← 메뉴 목록",
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "다음: 라떼 →",
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "nav": [
+       {
+        "tag": "nav",
+        "text": "홈메뉴소개",
+        "rect": [
+         0,
+         0,
+         560,
+         60
+        ]
+       }
+      ],
+      "input": [],
+      "main": [
+       {
+        "tag": "main",
+        "text": "라떼5000원오늘은 품절이에요← 메뉴 목록다음: 모카 →",
+        "rect": [
+         0,
+         60,
+         560,
+         240
+        ]
+       },
+       {
+        "tag": "main",
+        "text": "아메리카노4500원← 메뉴 목록다음: 라떼 →",
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "button": [],
+      "navHtml": "<nav class=\"flex gap-6 bg-amber-900 px-10 py-4 text-lg font-bold text-white\"><a href=\"/\">홈</a><a href=\"/menu\">메뉴</a><a href=\"/about\">소개</a></nav>",
+      "text": "홈\n메뉴\n소개\n라떼\n\n5000원\n\n오늘은 품절이에요\n\n← 메뉴 목록\n다음: 모카 →",
+      "title": "우리 카페"
+     },
+     "inputValue": null,
+     "dev": [
+      " GET /menu/1 200 in 36ms (next.js: 1.2ms, generate-params: 7ms, application-code: 28ms)",
+      "Error: Route \"/menu/[id]\": Next.js encountered runtime data during prerendering.",
+      "`cookies()`, `headers()`, `params`, or `searchParams` accessed outside of `<Suspense>` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.",
+      "Ways to fix this:",
+      "  - [stream] Provide a placeholder with `<Suspense fallback={...}>` around the data access",
+      "  - [block] Set `export const instant = false` to allow a blocking route",
+      "Learn more: https://nextjs.org/docs/messages/blocking-prerender-runtime",
+      "    at MenuDetail (app/menu/[id]/page.tsx:9:18)",
+      "   7 |   params: Promise<{ id: string }>;",
+      "   8 | }) {",
+      ">  9 |   const { id } = await params;",
+      "     |                  ^",
+      "  10 |   const menu = menus.find((m) => m.id === Number(id));",
+      "  11 |",
+      "  12 |   if (!menu) {",
+      " GET /menu/2 200 in 49ms (next.js: 2ms, generate-params: 7ms, application-code: 39ms)",
+      "Error: Route \"/menu/[id]\": Next.js encountered runtime data during prerendering.",
+      "`cookies()`, `headers()`, `params`, or `searchParams` accessed outside of `<Suspense>` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.",
+      "Ways to fix this:",
+      "  - [stream] Provide a placeholder with `<Suspense fallback={...}>` around the data access",
+      "  - [block] Set `export const instant = false` to allow a blocking route",
+      "Learn more: https://nextjs.org/docs/messages/blocking-prerender-runtime",
+      "    at MenuDetail (app/menu/[id]/page.tsx:9:18)",
+      "   7 |   params: Promise<{ id: string }>;",
+      "   8 | }) {",
+      ">  9 |   const { id } = await params;",
+      "     |                  ^",
+      "  10 |   const menu = menus.find((m) => m.id === Number(id));",
+      "  11 |",
+      "  12 |   if (!menu) {"
+     ]
+    },
+    "r_4": {
+     "console": [
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+      },
+      {
+       "type": "log",
+       "text": "[HMR] connected"
+      },
+      {
+       "type": "error",
+       "text": "Error: Route \"/menu/[id]\": Next.js encountered runtime data during prerendering.\n\n`cookies()`, `headers()`, `params`, or `searchParams` accessed outside of `<Suspense>` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.\n\nWays to fix this:\n  - [stream] Provide a placeholder with `<Suspense fallback={...}>` around the data access\n  - [block] Set `export const instant = false` to allow a blocking route\n\nLearn more: https://nextjs.org/docs/messages/blocking-prerender-runtime\n    at MenuDetail (about://React/Server/file:///tmp/work/next-cafe/.next/dev/server/chunks/ssr/%5Broot-of-the-server%5D__0coqxpxez83__._.js?10:29:20)\n    at resolveErrorDev (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2046:105)\n    at getOutlinedModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1583:28)\n    at parseModelString (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1703:50)\n    at reviveModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2656:66)\n    at reviveModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2659:61)\n    at reviveModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2738:112)\n    at parseModel (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2651:16)\n    at initializeModelChunk (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1152:25)\n    at resolveModelChunk (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1050:43)\n    at processFullStringRow (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2607:371)\n    at processFullBinaryRow (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2529:9)\n    at processBinaryChunk (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2636:221)\n    at progress (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2823:13)"
+      }
+     ],
+     "requests": [],
+     "urlBefore": "/menu/4",
+     "url": "/menu/4",
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "녹차",
+        "rect": [
+         40,
+         100,
+         480,
+         40
+        ]
+       }
+      ],
+      "p": [
+       {
+        "tag": "p",
+        "text": "4800원",
+        "rect": [
+         40,
+         148,
+         480,
+         32
+        ]
+       }
+      ],
+      "li": [],
+      "a": [
+       {
+        "tag": "a",
+        "text": "홈",
+        "rect": [
+         40,
+         16,
+         18,
+         28
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "메뉴",
+        "rect": [
+         82,
+         16,
+         36,
+         28
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "소개",
+        "rect": [
+         142,
+         16,
+         36,
+         28
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "← 메뉴 목록",
+        "rect": [
+         40,
+         204,
+         88.890625,
+         24
+        ]
+       }
+      ],
+      "nav": [
+       {
+        "tag": "nav",
+        "text": "홈메뉴소개",
+        "rect": [
+         0,
+         0,
+         560,
+         60
+        ]
+       }
+      ],
+      "input": [],
+      "main": [
+       {
+        "tag": "main",
+        "text": "녹차4800원← 메뉴 목록",
+        "rect": [
+         0,
+         60,
+         560,
+         208
+        ]
+       }
+      ],
+      "button": [],
+      "navHtml": "<nav class=\"flex gap-6 bg-amber-900 px-10 py-4 text-lg font-bold text-white\"><a href=\"/\">홈</a><a href=\"/menu\">메뉴</a><a href=\"/about\">소개</a></nav>",
+      "text": "홈\n메뉴\n소개\n녹차\n\n4800원\n\n← 메뉴 목록",
+      "title": "우리 카페"
+     },
+     "inputValue": null,
+     "dev": [
+      " GET /menu/4 200 in 40ms (next.js: 1.2ms, generate-params: 7ms, application-code: 31ms)",
+      "Error: Route \"/menu/[id]\": Next.js encountered runtime data during prerendering.",
+      "`cookies()`, `headers()`, `params`, or `searchParams` accessed outside of `<Suspense>` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.",
+      "Ways to fix this:",
+      "  - [stream] Provide a placeholder with `<Suspense fallback={...}>` around the data access",
+      "  - [block] Set `export const instant = false` to allow a blocking route",
+      "Learn more: https://nextjs.org/docs/messages/blocking-prerender-runtime",
+      "    at MenuDetail (app/menu/[id]/page.tsx:9:18)",
+      "   7 |   params: Promise<{ id: string }>;",
+      "   8 | }) {",
+      ">  9 |   const { id } = await params;",
+      "     |                  ^",
+      "  10 |   const menu = menus.find((m) => m.id === Number(id));",
+      "  11 |",
+      "  12 |   if (!menu) {"
+     ]
+    },
+    "r_map": {
+     "console": [
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+      },
+      {
+       "type": "log",
+       "text": "[HMR] connected"
+      }
+     ],
+     "requests": [],
+     "urlBefore": "/about/map",
+     "url": "/about/map",
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "오시는 길",
+        "rect": [
+         40,
+         100,
+         480,
+         40
+        ]
+       }
+      ],
+      "p": [
+       {
+        "tag": "p",
+        "text": "역 3번 출구에서 걸어서 5분이에요",
+        "rect": [
+         40,
+         156,
+         480,
+         28
+        ]
+       }
+      ],
+      "li": [],
+      "a": [
+       {
+        "tag": "a",
+        "text": "홈",
+        "rect": [
+         40,
+         16,
+         18,
+         28
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "메뉴",
+        "rect": [
+         82,
+         16,
+         36,
+         28
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "소개",
+        "rect": [
+         142,
+         16,
+         36,
+         28
+        ]
+       }
+      ],
+      "nav": [
+       {
+        "tag": "nav",
+        "text": "홈메뉴소개",
+        "rect": [
+         0,
+         0,
+         560,
+         60
+        ]
+       }
+      ],
+      "input": [],
+      "main": [
+       {
+        "tag": "main",
+        "text": "오시는 길역 3번 출구에서 걸어서 5분이에요",
+        "rect": [
+         0,
+         60,
+         560,
+         164
+        ]
+       }
+      ],
+      "button": [],
+      "navHtml": "<nav class=\"flex gap-6 bg-amber-900 px-10 py-4 text-lg font-bold text-white\"><a href=\"/\">홈</a><a href=\"/menu\">메뉴</a><a href=\"/about\">소개</a></nav>",
+      "text": "홈\n메뉴\n소개\n오시는 길\n\n역 3번 출구에서 걸어서 5분이에요",
+      "title": "우리 카페"
+     },
+     "inputValue": null,
+     "dev": [
+      " GET /about/map 200 in 29ms (next.js: 1.2ms, application-code: 28ms)"
+     ]
+    },
+    "r_home": {
+     "console": [
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+      },
+      {
+       "type": "log",
+       "text": "[HMR] connected"
+      }
+     ],
+     "requests": [],
+     "urlBefore": "/",
+     "url": "/",
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "우리 카페",
+        "rect": [
+         40,
+         100,
+         480,
+         40
+        ]
+       }
+      ],
+      "p": [
+       {
+        "tag": "p",
+        "text": "매일 9시부터 21시까지 열어요",
+        "rect": [
+         40,
+         156,
+         480,
+         28
+        ]
+       }
+      ],
+      "li": [],
+      "a": [
+       {
+        "tag": "a",
+        "text": "홈",
+        "rect": [
+         40,
+         16,
+         18,
+         28
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "메뉴",
+        "rect": [
+         82,
+         16,
+         36,
+         28
+        ]
+       },
+       {
+        "tag": "a",
+        "text": "소개",
+        "rect": [
+         142,
+         16,
+         36,
+         28
+        ]
+       }
+      ],
+      "nav": [
+       {
+        "tag": "nav",
+        "text": "홈메뉴소개",
+        "rect": [
+         0,
+         0,
+         560,
+         60
+        ]
+       }
+      ],
+      "input": [],
+      "main": [
+       {
+        "tag": "main",
+        "text": "우리 카페매일 9시부터 21시까지 열어요",
+        "rect": [
+         0,
+         60,
+         560,
+         164
+        ]
+       }
+      ],
+      "button": [],
+      "navHtml": "<nav class=\"flex gap-6 bg-amber-900 px-10 py-4 text-lg font-bold text-white\"><a href=\"/\">홈</a><a href=\"/menu\">메뉴</a><a href=\"/about\">소개</a></nav>",
+      "text": "홈\n메뉴\n소개\n우리 카페\n\n매일 9시부터 21시까지 열어요",
+      "title": "우리 카페"
+     },
+     "inputValue": null,
+     "dev": [
+      " GET / 200 in 28ms (next.js: 1.1ms, application-code: 27ms)"
+     ]
+    }
+   }
+  }
+ },
+ "node": "v26.14.0",
+ "prettier": "3.8.1",
+ "next": "16.5.1",
+ "react": "19.3.1",
+ "typescript": "5.9.3",
+ "tailwind": "4.3.3",
+ "vite": "8.4.2",
+ "chromium": "158.0.8127.88"
+}

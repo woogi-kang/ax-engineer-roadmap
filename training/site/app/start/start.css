@@ -1,0 +1,34 @@
+/* 시작하기(/start/). 폭은 .main이 정하고, 긴 글만 --w-text로 줄여요. */
+.st-p1 { margin-top: var(--sp-6); }
+.st-for { margin-top: 0; }
+.st-for .rows { margin-top: var(--sp-4); }
+.st-pick { margin-top: var(--sp-4); }
+.st-p1 a { color: var(--ac); font-weight: var(--fw-semibold); }
+.st-p1 a:hover { text-decoration: underline; }
+.st-path { scroll-margin-top: var(--sp-2); }
+.st-who { margin-top: var(--sp-1); color: var(--sub); max-width: var(--w-text); }
+
+/* 공부 순서: 번호가 순서를 뜻해요 */
+.st-steps { list-style: none; margin: var(--sp-5) 0 0; padding: 0; counter-reset: st; max-width: var(--w-text); display: grid; gap: var(--sp-4); }
+.st-steps li { counter-increment: st; display: grid; grid-template-columns: 2ch minmax(0, 1fr); column-gap: var(--sp-3); min-width: 0; }
+.st-steps li::before { content: counter(st); grid-row: span 2; font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--mute); line-height: var(--lh-body); }
+.st-steps small { font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--mute); line-height: var(--lh-body); }
+.st-steps span { line-height: var(--lh-body); }
+.st-cmd { margin: var(--sp-2) 0 0; padding: var(--sp-3) var(--sp-4); border-radius: var(--r-m); background: var(--ide-bg); border: 1px solid var(--ide-line); color: var(--syn-fg); font-size: var(--fs-ui); line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+.st-cmd code { background: none; border: 0; padding: 0; font-size: inherit; color: inherit; }
+
+.st-sub { margin-top: var(--sp-8); }
+.st-sub .sh { margin-bottom: var(--sp-2); }
+.st-sub .sh h3 { margin: 0; }
+.st-why { margin-bottom: var(--sp-3); font-size: var(--fs-ui); color: var(--sub); }
+.start-guide .row .no { min-width: 2ch; }
+
+.st-det { font-size: var(--fs-ui); }
+.st-links { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); margin-top: var(--sp-3); }
+.st-links a { color: var(--ac); font-weight: var(--fw-semibold); }
+.st-links a:hover { text-decoration: underline; }
+.st-src { margin-top: var(--sp-10); }
+.st-src a { text-decoration: underline; }
+@media (max-width: 560px) {
+  .st-det .table-wrap table { min-width: 560px; }
+}

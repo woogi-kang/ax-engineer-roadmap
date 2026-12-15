@@ -1,0 +1,228 @@
+{
+  "parts": [
+    {
+      "part": "주소가 하나뿐인 앱",
+      "questions": [
+        {
+          "id": "o1",
+          "q": "React의 `useState(\"home\")`만으로 홈·메뉴·소개 화면을 바꾸는 앱에서 메뉴를 보다가 `F5`(새로고침)를 누르면 어떻게 되나요?",
+          "choices": [
+            "메뉴 화면이 그대로 유지돼요",
+            "404 페이지가 나와요",
+            "앱이 처음부터 다시 실행돼 처음 값 `\"home\"`으로 돌아가요"
+          ],
+          "answer": 2,
+          "explain": "보이는 화면이 주소가 아니라 `state` 하나에만 들어 있어서, 새로고침하면 `state`가 초기화돼 홈으로 돌아가요.",
+          "page": 4
+        },
+        {
+          "id": "o2",
+          "q": "Next.js App Router에서 주소 `/menu/2`를 열면 `app` 폴더에서 어떤 길로 화면 파일을 찾나요?",
+          "choices": [
+            "`app/menu/[id]/page.tsx`",
+            "`app/menu/2.tsx`",
+            "`app/page.tsx`의 `state`를 바꿔요"
+          ],
+          "answer": 0,
+          "explain": "`app`에서 출발해 `/menu`는 `menu` 폴더, `/2`는 `[id]` 폴더로 내려가 마지막 폴더의 `page.tsx`를 화면으로 보여 줘요.",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "part": "폴더가 곧 주소",
+      "questions": [
+        {
+          "id": "f1",
+          "q": "`app/about/map/page.tsx` 파일을 만들면 어떤 주소가 생기나요?",
+          "choices": [
+            "`/map`",
+            "`/about/map`",
+            "`/about/map/page`"
+          ],
+          "answer": 1,
+          "explain": "`page.tsx`가 있는 폴더까지의 길이 그대로 주소가 돼요. `about` 폴더 안의 `map` 폴더이므로 `/about/map`이에요.",
+          "page": 9
+        },
+        {
+          "id": "f2",
+          "q": "`app/menu` 폴더 안에 `page.tsx`는 없고 `MenuList.tsx`만 있어요. `/menu`와 `/menu/MenuList`를 열면 어떻게 되나요?",
+          "choices": [
+            "`/menu/MenuList`만 열려요",
+            "`/menu`가 `MenuList.tsx`를 보여 줘요",
+            "둘 다 404가 나와요"
+          ],
+          "answer": 2,
+          "explain": "주소를 여는 파일은 `page.tsx` 하나뿐이에요. 덕분에 화면에 쓰는 다른 부품 파일은 같은 폴더에 함께 둬도 주소가 생기지 않아요.",
+          "page": 10
+        },
+        {
+          "id": "f3",
+          "q": "56의 HTML 페이지 방식과 Next.js App Router의 차이를 바르게 설명한 것은 무엇인가요?",
+          "choices": [
+            "HTML은 파일 이름이 주소였고, Next.js는 폴더가 주소이며 `page.tsx`만 열려요",
+            "둘 다 폴더 안의 모든 파일이 주소가 돼요",
+            "Next.js는 `.html` 파일만 주소가 돼요"
+          ],
+          "answer": 0,
+          "explain": "HTML에서는 `about.html`이 `/about.html`이었지만, Next.js는 `app/about/page.tsx`가 `/about`이 돼요.",
+          "page": 12
+        }
+      ]
+    },
+    {
+      "part": "Link로 페이지 옮기기",
+      "questions": [
+        {
+          "id": "l1",
+          "q": "메뉴 줄의 메모 칸에 글자를 적은 뒤 `<Link href=\"/menu\">`를 누를 때와 `<a href=\"/about\">`을 누를 때의 차이는 무엇인가요?",
+          "choices": [
+            "`Link`는 새 탭으로 열리고, `a`는 같은 탭에서 열려요",
+            "`Link`는 바뀐 부분만 받아 와 메모가 남고, `a`는 페이지를 통째로 다시 받아 메모가 지워져요",
+            "둘 다 페이지 전체를 새로 받아 메모가 지워져요"
+          ],
+          "answer": 1,
+          "explain": "`Link`는 바뀐 화면 조각만 받아 와서 빠르고 `layout`의 입력 글자도 남아요. `a`는 글꼴·CSS·스크립트를 처음부터 다시 받아요.",
+          "page": 13
+        },
+        {
+          "id": "l2",
+          "q": "`next/link`에서 불러온 `<Link href=\"/menu\">메뉴</Link>`는 F12 Elements에서 어떤 HTML 태그로 그려지나요?",
+          "choices": [
+            "`<button>` 태그",
+            "`<link>` 태그",
+            "`<a href=\"/menu\">메뉴</a>` 태그"
+          ],
+          "answer": 2,
+          "explain": "화면에는 `<a>` 태그로 그려져서 주소 미리보기나 새 탭 열기가 그대로 되고, 누를 때만 Next.js가 가로채서 바뀐 부분만 받아요.",
+          "page": 14
+        },
+        {
+          "id": "l3",
+          "q": "홈, 메뉴, 소개 어느 페이지를 열어도 같은 메뉴 줄(`<nav>`)이 나오게 하려면 어디에 적나요?",
+          "choices": [
+            "`app/layout.tsx`의 `{children}` 위에 한 번만 적어요",
+            "각 폴더의 `page.tsx`마다 복사해서 적어요",
+            "`public/nav.html`에 적어요"
+          ],
+          "answer": 0,
+          "explain": "`app/layout.tsx`에 `<nav>`를 한 번만 두면 `{children}` 자리만 주소마다 다른 `page.tsx`로 바뀌어요.",
+          "page": 15
+        }
+      ]
+    },
+    {
+      "part": "[id]로 메뉴 상세 페이지",
+      "questions": [
+        {
+          "id": "d1",
+          "q": "`app/menu/[id]/page.tsx`에서 `/menu/2`로 들어왔을 때 `const { id } = await params;`의 `id` 값과 타입은 무엇인가요?",
+          "choices": [
+            "숫자 `2` (`number`)",
+            "글자 `\"2\"` (`string`)",
+            "배열 `[\"2\"]`"
+          ],
+          "answer": 1,
+          "explain": "`params`는 `Promise<{ id: string }>`이라 `await`로 기다려 꺼내고, 주소에서 온 값이라 늘 글자(`string`)예요.",
+          "page": 19
+        },
+        {
+          "id": "d2",
+          "q": "`data/menus.ts`의 메뉴 `id`가 숫자일 때, 주소에서 꺼낸 `id`로 메뉴를 찾는 올바른 코드는 무엇인가요?",
+          "code": "const { id } = await params;\nconst menu = menus.find((m) => ???);",
+          "choices": [
+            "`m.id === id`",
+            "`String(m.id) === Number(id)`",
+            "`m.id === Number(id)`"
+          ],
+          "answer": 2,
+          "explain": "주소에서 온 `id`는 글자 `\"2\"`이고 `m.id`는 숫자 `2`라서 `Number(id)`로 숫자로 바꾼 뒤 비교해야 맞아요.",
+          "page": 20
+        },
+        {
+          "id": "d3",
+          "q": "`/menu/99`처럼 없는 번호를 열었을 때 `if (!menu)` 검사가 없으면 어떤 일이 생기나요?",
+          "choices": [
+            "`find`가 돌려준 `undefined`에서 `menu.name`을 읽으려다 오류가 나요",
+            "자동으로 404 페이지로 옮겨 가요",
+            "첫 번째 메뉴가 대신 나와요"
+          ],
+          "answer": 0,
+          "explain": "없는 번호면 `find`가 `undefined`를 돌려주기 때문에 `if (!menu)`로 먼저 막아야 다음 줄의 `menu.name`에서 오류가 나지 않아요.",
+          "page": 22
+        }
+      ]
+    },
+    {
+      "part": "오류와 함정",
+      "questions": [
+        {
+          "id": "e1",
+          "q": "`app/notice/Page.tsx`처럼 대문자로 파일을 만들고 `/notice`를 열면 어떻게 되나요?",
+          "choices": [
+            "빨간 Runtime Error 창이 떠요",
+            "오류 창 없이 404가 나와요",
+            "정상적으로 열려요"
+          ],
+          "answer": 1,
+          "explain": "Next.js는 소문자 `page.tsx`만 찾아요. 이름이 틀리거나 `Link` 주소에 오타가 있으면 오류 메시지 없이 404가 나와요.",
+          "page": 24
+        },
+        {
+          "id": "e2",
+          "q": "`app/menu/[id]/page.tsx`에서 `await` 없이 `params.id`를 바로 쓰면 어떤 문제가 생기나요?",
+          "choices": [
+            "자동으로 `await`가 붙어서 잘 돌아가요",
+            "숫자 `0`으로 바뀌어 들어가요",
+            "VS Code에 `Promise`에는 `id`가 없다는 밑줄이 생기고, 터미널에 `await`로 풀라는 오류가 찍혀요"
+          ],
+          "answer": 2,
+          "explain": "`params`는 `Promise`라서 바로 `.id`를 읽을 수 없어요. `const { id } = await params;`로 먼저 꺼내야 해요.",
+          "page": 26
+        },
+        {
+          "id": "e3",
+          "q": "`menus.find((m) => m.id === id)`처럼 글자 `id`를 숫자 `m.id`와 바로 비교하면 화면에 무엇이 나오나요?",
+          "choices": [
+            "오류 창 없이 모든 메뉴가 `없는 메뉴예요`로 나와요",
+            "빨간 오류 창이 떠요",
+            "첫 번째 메뉴만 나와요"
+          ],
+          "answer": 0,
+          "explain": "`2 === \"2\"`는 타입이 달라 `false`예요. `find`가 늘 `undefined`를 돌려줘서 오류 창 없이 모든 메뉴가 없다고 나와요.",
+          "page": 27
+        }
+      ]
+    },
+    {
+      "part": "실제 상황",
+      "questions": [
+        {
+          "id": "s1",
+          "q": "우리 카페 상세 페이지에서 다음 메뉴 링크를 만들 때, 마지막 메뉴(4번 녹차)에서는 왜 다음 링크가 보이지 않나요?",
+          "code": "const next = menus.find((m) => m.id === menu.id + 1);\n// ...\n{next && <Link href={`/menu/${next.id}`}>다음: {next.name} →</Link>}",
+          "choices": [
+            "`Link`는 3번까지만 지원해요",
+            "`id`가 5인 메뉴가 없어 `next`가 `undefined`이고, `next &&`가 링크를 그리지 않아요",
+            "`/menu/4`는 `[id]` 폴더가 아니에요"
+          ],
+          "answer": 1,
+          "explain": "`menu.id + 1`에 해당하는 메뉴가 없으면 `find`가 `undefined`를 돌려주고, `next &&` 덕분에 다음 링크가 생략돼요.",
+          "page": 29
+        },
+        {
+          "id": "s2",
+          "q": "Next.js 앱에서 `/menu/3`을 보다가 `F5`(새로고침)를 눌러도 모카 화면이 그대로 열리는 까닭은 무엇인가요?",
+          "choices": [
+            "`localStorage`에 저장해 뒀기 때문이에요",
+            "Next.js는 새로고침을 막아 둬요",
+            "보이는 화면이 주소(`/menu/3`)에 적혀 있기 때문이에요"
+          ],
+          "answer": 2,
+          "explain": "주소가 화면을 기억하므로 새로고침해도, 주소를 친구에게 보내도 같은 메뉴가 바로 열려요.",
+          "page": 30
+        }
+      ]
+    }
+  ]
+}

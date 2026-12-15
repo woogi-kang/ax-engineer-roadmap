@@ -1,0 +1,40 @@
+/* 첫 화면(/). 폭은 .main이 정해요. */
+.home-hero { padding-bottom: var(--sp-8); }
+.home-hero h1 { margin: 0; font-size: var(--fs-display); line-height: var(--lh-tight); font-weight: var(--fw-bold); letter-spacing: -.04em; }
+.home-start { display: inline-flex; gap: var(--sp-1); align-items: center; min-height: 44px; margin-top: var(--sp-3); font-size: var(--fs-body); font-weight: var(--fw-semibold); color: var(--ac); }
+.home-start svg { width: 18px; height: 18px; }
+.home-start:hover { text-decoration: underline; }
+.home-more { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-5); margin-top: var(--sp-2); font-size: var(--fs-ui); color: var(--sub); }
+.home-more a:hover { color: var(--ac); text-decoration: underline; }
+
+/* 과정 세 개 */
+.home-paths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--line2); }
+.home-paths a { display: grid; align-content: start; gap: var(--sp-2); padding: var(--sp-6); color: var(--ink); min-width: 0; }
+.home-paths a + a { border-left: 1px solid var(--line); }
+.home-paths a:first-child { padding-left: 0; }
+.home-paths a:last-child { padding-right: 0; }
+.home-paths strong { display: inline-flex; gap: var(--sp-1); align-items: center; font-size: var(--fs-h3); font-weight: var(--fw-bold); line-height: var(--lh-snug); }
+.home-paths strong svg { width: 18px; height: 18px; color: var(--mute); }
+.home-paths span { font-size: var(--fs-ui); line-height: var(--lh-body); color: var(--sub); }
+.home-paths a:hover strong, .home-paths a:hover strong svg { color: var(--ac); }
+
+/* 로드맵 단계: 번호가 순서를 뜻해요 */
+.home-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--sp-3); }
+.home-steps a { display: grid; gap: var(--sp-1); padding-top: var(--sp-3); border-top: 2px solid var(--line2); color: var(--ink); }
+.home-steps .no { font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--mute); font-variant-numeric: tabular-nums; }
+.home-steps b { font-size: var(--fs-body); font-weight: var(--fw-semibold); line-height: var(--lh-snug); }
+.home-steps a:hover { border-color: var(--ac); }
+.home-steps a:hover b { color: var(--ac); }
+
+@media (max-width: 860px) {
+  .home-paths a { padding-inline: var(--sp-4); }
+}
+@media (max-width: 680px) {
+  .home-hero { padding-bottom: var(--sp-5); }
+  .home-paths { grid-template-columns: minmax(0, 1fr); }
+  .home-paths a, .home-paths a:first-child, .home-paths a:last-child { padding: var(--sp-4) 0; }
+  .home-paths a + a { border-left: 0; border-top: 1px solid var(--line); }
+  .home-steps { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .home-steps a { grid-template-columns: 2ch minmax(0, 1fr); gap: var(--sp-3); align-items: baseline; padding: var(--sp-3) 0; border-top-width: 1px; }
+  .home-steps li:last-child a { border-bottom: 1px solid var(--line2); }
+}

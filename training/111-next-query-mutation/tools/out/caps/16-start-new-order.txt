@@ -1,0 +1,11 @@
+$ curl -s http://localhost:3000/admin/orders | grep -o "<span class=\"flex-1\">[^/]*"
+<span class="flex-1">하늘<!-- --> 님 · <!-- -->9000<!-- -->원<
+<span class="flex-1">바다<!-- --> 님 · <!-- -->10300<!-- -->원<
+<span class="flex-1">구름<!-- --> 님 · <!-- -->4500<!-- -->원<
+$ curl -X POST http://localhost:3000/api/orders -H "Content-Type: application/json" -d '{"customer":"별","items":[{"menuId":4,"qty":2}]}'
+{"id":4,"customer":"별","items":[{"menuId":4,"name":"녹차","price":4800,"qty":2}],"total":9600,"status":"준비 중","createdAt":"2026-12-15T04:14:24.091Z"}
+$ curl -s http://localhost:3000/admin/orders | grep -o "<span class=\"flex-1\">[^/]*"
+<span class="flex-1">하늘<!-- --> 님 · <!-- -->9000<!-- -->원<
+<span class="flex-1">바다<!-- --> 님 · <!-- -->10300<!-- -->원<
+<span class="flex-1">구름<!-- --> 님 · <!-- -->4500<!-- -->원<
+<span class="flex-1">별<!-- --> 님 · <!-- -->9600<!-- -->원<

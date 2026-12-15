@@ -1,0 +1,8 @@
+{
+ "logs": [
+  {
+   "type": "pageerror",
+   "text": "Missing initializer in const declaration"
+  }
+ ]
+}

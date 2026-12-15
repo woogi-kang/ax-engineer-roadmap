@@ -1,0 +1,124 @@
+.lab {
+  container-type: inline-size;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.lab button {
+  min-height: 44px;
+  min-width: 0;
+  border: 0;
+  border-radius: var(--r-s);
+  padding: 6px;
+  color: var(--sub);
+  background: transparent;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.lab button:hover { color: var(--ac); }
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3px;
+  padding: 3px;
+  background: var(--code);
+  border-radius: var(--r-m);
+}
+
+.options button[aria-pressed="true"] {
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 700;
+  box-shadow: 0 1px 2px rgba(29,35,48,.06), 0 2px 8px rgba(29,35,48,.06);
+}
+
+.setting,
+.setting > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.setting {
+  flex-wrap: wrap;
+  margin: 10px 0 20px;
+  font-size: 14px;
+  color: var(--sub);
+}
+
+.setting button[aria-pressed="true"] {
+  color: var(--ac);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.stages {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  color: var(--sub);
+  text-align: center;
+  font-size: 14px;
+}
+
+.stages b {
+  display: block;
+  color: var(--ink);
+  font-size: 19px;
+}
+
+.flow {
+  display: block;
+  width: 100%;
+  height: 98px;
+  margin-block: 6px 12px;
+  fill: none;
+  stroke: var(--ac);
+}
+
+.flow path { vector-effect: non-scaling-stroke; }
+.dot { stroke-width: 7px; stroke-linecap: round; }
+.kept { stroke-width: 2px; }
+.stopped { stroke: var(--line2); stroke-width: 2px; stroke-dasharray: 3 3; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .flow > g { animation: showPath var(--t-ui) cubic-bezier(.25,.8,.25,1) both; }
+  .flow > g:nth-child(n+8) { animation-delay: 90ms; }
+  .flow > g:nth-child(n+15) { animation-delay: 180ms; }
+}
+
+@keyframes showPath { from { opacity: 0; } to { opacity: 1; } }
+
+.candidates {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 18px;
+  font-size: 14px;
+  color: var(--sub);
+}
+
+.active { color: var(--ac); font-weight: 700; }
+
+.answer {
+  display: grid;
+  gap: 4px;
+  border-top: 1px solid var(--line);
+  margin-top: 18px;
+  padding-top: 14px;
+}
+
+.answer span { color: var(--sub); font-size: 14px; }
+
+@container (max-width: 25rem) {
+  .lab button { font-size: 14px; padding-inline: 2px; }
+  .setting { flex-direction: column; gap: 0; }
+  .setting > div { flex-wrap: wrap; gap: 0 6px; }
+  .setting button { font-size: 13px; }
+  .candidates { gap: 4px 8px; font-size: 13px; }
+  .stages { font-size: 13px; }
+}

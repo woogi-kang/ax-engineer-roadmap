@@ -1,0 +1,7815 @@
+{
+ "prettier": "3.8.1",
+ "node": "v22.23.5",
+ "vite": "8.4.1",
+ "react": "19.3.1",
+ "typescript": "Version 7.0.2",
+ "tailwind": "4.3.5",
+ "states": {
+  "base86": {
+   "files": {
+    "App.tsx": "import Header from \"./components/Header\";\nimport MenuList from \"./components/MenuList\";\nimport Footer from \"./components/Footer\";\n\nfunction App() {\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <Header />\n      <MenuList />\n      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/Footer.tsx": "function Footer() {\n  return (\n    <footer className=\"mt-10 text-center text-sm text-amber-700\">\n      우리구 커피로 1 · 전화 02-123-4567\n    </footer>\n  );\n}\n\nexport default Footer;\n",
+    "components/Header.tsx": "export default function Header() {\n  return (\n    <header>\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <p className=\"mt-2 text-center text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n    </header>\n  );\n}\n",
+    "components/MenuCard.tsx": "import OrderButton from \"./OrderButton\";\n\ntype MenuCardProps = {\n  name: string;\n  price: number;\n};\n\nfunction MenuCard({ name, price }: MenuCardProps) {\n  return (\n    <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n      <h2 className=\"text-2xl font-bold text-amber-900\">{name}</h2>\n      <p className=\"mt-2 text-lg text-amber-700\">{price}원</p>\n      <OrderButton />\n    </div>\n  );\n}\n\nexport default MenuCard;\n",
+    "components/MenuList.tsx": "import MenuCard from \"./MenuCard\";\n\nfunction MenuList() {\n  return (\n    <section>\n      <MenuCard name=\"아메리카노\" price={4500} />\n      <MenuCard name=\"라떼\" price={5000} />\n      <MenuCard name=\"모카\" price={5500} />\n    </section>\n  );\n}\n\nexport default MenuList;\n",
+    "components/OrderButton.tsx": "function OrderButton() {\n  return (\n    <button className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\">\n      담기\n    </button>\n  );\n}\n\nexport default OrderButton;\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "console": [
+    {
+     "type": "debug",
+     "text": "[vite] connecting..."
+    },
+    {
+     "type": "info",
+     "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+    },
+    {
+     "type": "debug",
+     "text": "[vite] connected."
+    }
+   ],
+   "dom": {
+    "li": [],
+    "span": [],
+    "input": [],
+    "h1": [
+     {
+      "tag": "h1",
+      "text": "우리 카페 메뉴",
+      "rect": [
+       40,
+       40,
+       480,
+       40
+      ]
+     }
+    ],
+    "header": [
+     {
+      "tag": "header",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       40,
+       480,
+       72
+      ]
+     }
+    ],
+    "section": [
+     {
+      "tag": "section",
+      "text": "아메리카노4500원담기라떼5000원담기모카5500원담기",
+      "rect": [
+       40,
+       136,
+       480,
+       570
+      ]
+     }
+    ],
+    "card": [
+     {
+      "tag": "div",
+      "text": "아메리카노4500원담기",
+      "rect": [
+       88,
+       136,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "라떼5000원담기",
+      "rect": [
+       88,
+       334,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "모카5500원담기",
+      "rect": [
+       88,
+       532,
+       384,
+       174
+      ]
+     }
+    ],
+    "button": [
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       245,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       443,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       641,
+       72,
+       40
+      ]
+     }
+    ],
+    "footer": [
+     {
+      "tag": "footer",
+      "text": "우리구 커피로 1 · 전화 02-123-4567",
+      "rect": [
+       40,
+       746,
+       480,
+       20
+      ]
+     }
+    ],
+    "p": [
+     {
+      "tag": "p",
+      "text": "매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       88,
+       480,
+       24
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "4500원",
+      "rect": [
+       113,
+       201,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5000원",
+      "rect": [
+       113,
+       399,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5500원",
+      "rect": [
+       113,
+       597,
+       334,
+       28
+      ]
+     }
+    ],
+    "h2": [
+     {
+      "tag": "h2",
+      "text": "아메리카노",
+      "rect": [
+       113,
+       161,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "라떼",
+      "rect": [
+       113,
+       359,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "모카",
+      "rect": [
+       113,
+       557,
+       334,
+       32
+      ]
+     }
+    ],
+    "main": [
+     {
+      "tag": "main",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요아메리카노4500원담기라떼5",
+      "rect": [
+       0,
+       0,
+       560,
+       900
+      ]
+     }
+    ],
+    "body": 900,
+    "unknown": []
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m285\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+  },
+  "why20": {
+   "files": {
+    "App.tsx": "import Header from \"./components/Header\";\nimport MenuList from \"./components/MenuList\";\nimport Footer from \"./components/Footer\";\n\nfunction App() {\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <Header />\n      <MenuList />\n      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/Footer.tsx": "function Footer() {\n  return (\n    <footer className=\"mt-10 text-center text-sm text-amber-700\">\n      우리구 커피로 1 · 전화 02-123-4567\n    </footer>\n  );\n}\n\nexport default Footer;\n",
+    "components/Header.tsx": "export default function Header() {\n  return (\n    <header>\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <p className=\"mt-2 text-center text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n    </header>\n  );\n}\n",
+    "components/MenuCard.tsx": "import OrderButton from \"./OrderButton\";\n\ntype MenuCardProps = {\n  name: string;\n  price: number;\n};\n\nfunction MenuCard({ name, price }: MenuCardProps) {\n  return (\n    <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n      <h2 className=\"text-2xl font-bold text-amber-900\">{name}</h2>\n      <p className=\"mt-2 text-lg text-amber-700\">{price}원</p>\n      <OrderButton />\n    </div>\n  );\n}\n\nexport default MenuCard;\n",
+    "components/MenuList.tsx": "import MenuCard from \"./MenuCard\";\n\nfunction MenuList() {\n  return (\n    <section>\n      <MenuCard name=\"아메리카노\" price={4500} />\n      <MenuCard name=\"라떼\" price={5000} />\n      <MenuCard name=\"모카\" price={5500} />\n      <MenuCard name=\"녹차\" price={4800} />\n      <MenuCard name=\"카푸치노\" price={5000} />\n      <MenuCard name=\"바닐라라떼\" price={5500} />\n      <MenuCard name=\"카라멜마키아토\" price={5800} />\n      <MenuCard name=\"콜드브루\" price={5000} />\n      <MenuCard name=\"에스프레소\" price={4000} />\n      <MenuCard name=\"플랫화이트\" price={5500} />\n      <MenuCard name=\"아인슈페너\" price={6000} />\n      <MenuCard name=\"흑당라떼\" price={5800} />\n      <MenuCard name=\"말차라떼\" price={5500} />\n      <MenuCard name=\"고구마라떼\" price={5500} />\n      <MenuCard name=\"딸기라떼\" price={6000} />\n      <MenuCard name=\"레몬에이드\" price={5500} />\n      <MenuCard name=\"자몽에이드\" price={5500} />\n      <MenuCard name=\"유자차\" price={5000} />\n      <MenuCard name=\"캐모마일\" price={4500} />\n      <MenuCard name=\"핫초코\" price={5000} />\n    </section>\n  );\n}\n\nexport default MenuList;\n",
+    "components/OrderButton.tsx": "function OrderButton() {\n  return (\n    <button className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\">\n      담기\n    </button>\n  );\n}\n\nexport default OrderButton;\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "console": [
+    {
+     "type": "debug",
+     "text": "[vite] connecting..."
+    },
+    {
+     "type": "debug",
+     "text": "[vite] connected."
+    },
+    {
+     "type": "info",
+     "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+    }
+   ],
+   "dom": {
+    "li": [],
+    "span": [],
+    "input": [],
+    "h1": [
+     {
+      "tag": "h1",
+      "text": "우리 카페 메뉴",
+      "rect": [
+       40,
+       40,
+       480,
+       40
+      ]
+     }
+    ],
+    "header": [
+     {
+      "tag": "header",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       40,
+       480,
+       72
+      ]
+     }
+    ],
+    "section": [
+     {
+      "tag": "section",
+      "text": "아메리카노4500원담기라떼5000원담기모카5500원담기녹차4800원담기카",
+      "rect": [
+       40,
+       136,
+       480,
+       3936
+      ]
+     }
+    ],
+    "card": [
+     {
+      "tag": "div",
+      "text": "아메리카노4500원담기",
+      "rect": [
+       88,
+       136,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "라떼5000원담기",
+      "rect": [
+       88,
+       334,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "모카5500원담기",
+      "rect": [
+       88,
+       532,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "녹차4800원담기",
+      "rect": [
+       88,
+       730,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "카푸치노5000원담기",
+      "rect": [
+       88,
+       928,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "바닐라라떼5500원담기",
+      "rect": [
+       88,
+       1126,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "카라멜마키아토5800원담기",
+      "rect": [
+       88,
+       1324,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "콜드브루5000원담기",
+      "rect": [
+       88,
+       1522,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "에스프레소4000원담기",
+      "rect": [
+       88,
+       1720,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "플랫화이트5500원담기",
+      "rect": [
+       88,
+       1918,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "아인슈페너6000원담기",
+      "rect": [
+       88,
+       2116,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "흑당라떼5800원담기",
+      "rect": [
+       88,
+       2314,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "말차라떼5500원담기",
+      "rect": [
+       88,
+       2512,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "고구마라떼5500원담기",
+      "rect": [
+       88,
+       2710,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "딸기라떼6000원담기",
+      "rect": [
+       88,
+       2908,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "레몬에이드5500원담기",
+      "rect": [
+       88,
+       3106,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "자몽에이드5500원담기",
+      "rect": [
+       88,
+       3304,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "유자차5000원담기",
+      "rect": [
+       88,
+       3502,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "캐모마일4500원담기",
+      "rect": [
+       88,
+       3700,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "핫초코5000원담기",
+      "rect": [
+       88,
+       3898,
+       384,
+       174
+      ]
+     }
+    ],
+    "button": [
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       245,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       443,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       641,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       839,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       1037,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       1235,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       1433,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       1631,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       1829,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       2027,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       2225,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       2423,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       2621,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       2819,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       3017,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       3215,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       3413,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       3611,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       3809,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       4007,
+       72,
+       40
+      ]
+     }
+    ],
+    "footer": [
+     {
+      "tag": "footer",
+      "text": "우리구 커피로 1 · 전화 02-123-4567",
+      "rect": [
+       40,
+       4112,
+       480,
+       20
+      ]
+     }
+    ],
+    "p": [
+     {
+      "tag": "p",
+      "text": "매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       88,
+       480,
+       24
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "4500원",
+      "rect": [
+       113,
+       201,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5000원",
+      "rect": [
+       113,
+       399,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5500원",
+      "rect": [
+       113,
+       597,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "4800원",
+      "rect": [
+       113,
+       795,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5000원",
+      "rect": [
+       113,
+       993,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5500원",
+      "rect": [
+       113,
+       1191,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5800원",
+      "rect": [
+       113,
+       1389,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5000원",
+      "rect": [
+       113,
+       1587,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "4000원",
+      "rect": [
+       113,
+       1785,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5500원",
+      "rect": [
+       113,
+       1983,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "6000원",
+      "rect": [
+       113,
+       2181,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5800원",
+      "rect": [
+       113,
+       2379,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5500원",
+      "rect": [
+       113,
+       2577,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5500원",
+      "rect": [
+       113,
+       2775,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "6000원",
+      "rect": [
+       113,
+       2973,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5500원",
+      "rect": [
+       113,
+       3171,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5500원",
+      "rect": [
+       113,
+       3369,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5000원",
+      "rect": [
+       113,
+       3567,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "4500원",
+      "rect": [
+       113,
+       3765,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5000원",
+      "rect": [
+       113,
+       3963,
+       334,
+       28
+      ]
+     }
+    ],
+    "h2": [
+     {
+      "tag": "h2",
+      "text": "아메리카노",
+      "rect": [
+       113,
+       161,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "라떼",
+      "rect": [
+       113,
+       359,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "모카",
+      "rect": [
+       113,
+       557,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "녹차",
+      "rect": [
+       113,
+       755,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "카푸치노",
+      "rect": [
+       113,
+       953,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "바닐라라떼",
+      "rect": [
+       113,
+       1151,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "카라멜마키아토",
+      "rect": [
+       113,
+       1349,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "콜드브루",
+      "rect": [
+       113,
+       1547,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "에스프레소",
+      "rect": [
+       113,
+       1745,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "플랫화이트",
+      "rect": [
+       113,
+       1943,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "아인슈페너",
+      "rect": [
+       113,
+       2141,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "흑당라떼",
+      "rect": [
+       113,
+       2339,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "말차라떼",
+      "rect": [
+       113,
+       2537,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "고구마라떼",
+      "rect": [
+       113,
+       2735,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "딸기라떼",
+      "rect": [
+       113,
+       2933,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "레몬에이드",
+      "rect": [
+       113,
+       3131,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "자몽에이드",
+      "rect": [
+       113,
+       3329,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "유자차",
+      "rect": [
+       113,
+       3527,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "캐모마일",
+      "rect": [
+       113,
+       3725,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "핫초코",
+      "rect": [
+       113,
+       3923,
+       334,
+       32
+      ]
+     }
+    ],
+    "main": [
+     {
+      "tag": "main",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요아메리카노4500원담기라떼5",
+      "rect": [
+       0,
+       0,
+       560,
+       4172
+      ]
+     }
+    ],
+    "body": 4172,
+    "unknown": []
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m157\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+  },
+  "names": {
+   "files": {
+    "App.tsx": "import Header from \"./components/Header\";\nimport MenuList from \"./components/MenuList\";\nimport Footer from \"./components/Footer\";\n\nfunction App() {\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <Header />\n      <MenuList />\n      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/Footer.tsx": "function Footer() {\n  return (\n    <footer className=\"mt-10 text-center text-sm text-amber-700\">\n      우리구 커피로 1 · 전화 02-123-4567\n    </footer>\n  );\n}\n\nexport default Footer;\n",
+    "components/Header.tsx": "export default function Header() {\n  return (\n    <header>\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <p className=\"mt-2 text-center text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n    </header>\n  );\n}\n",
+    "components/MenuCard.tsx": "import OrderButton from \"./OrderButton\";\n\ntype MenuCardProps = {\n  name: string;\n  price: number;\n};\n\nfunction MenuCard({ name, price }: MenuCardProps) {\n  return (\n    <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n      <h2 className=\"text-2xl font-bold text-amber-900\">{name}</h2>\n      <p className=\"mt-2 text-lg text-amber-700\">{price}원</p>\n      <OrderButton />\n    </div>\n  );\n}\n\nexport default MenuCard;\n",
+    "components/MenuList.tsx": "function MenuList() {\n  const names = [\"아메리카노\", \"라떼\", \"모카\"];\n\n  return (\n    <section>\n      {names.map((name) => (\n        <p className=\"mt-4 text-center text-2xl\">{name}</p>\n      ))}\n    </section>\n  );\n}\n\nexport default MenuList;\n",
+    "components/OrderButton.tsx": "function OrderButton() {\n  return (\n    <button className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\">\n      담기\n    </button>\n  );\n}\n\nexport default OrderButton;\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "console": [
+    {
+     "type": "debug",
+     "text": "[vite] connecting..."
+    },
+    {
+     "type": "info",
+     "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+    },
+    {
+     "type": "error",
+     "text": "Each child in a list should have a unique \"key\" prop.%s%s See https://react.dev/link/warning-keys for more information. \n\nCheck the render method of `MenuList`. "
+    },
+    {
+     "type": "debug",
+     "text": "[vite] connected."
+    }
+   ],
+   "dom": {
+    "li": [],
+    "span": [],
+    "input": [],
+    "h1": [
+     {
+      "tag": "h1",
+      "text": "우리 카페 메뉴",
+      "rect": [
+       40,
+       40,
+       480,
+       40
+      ]
+     }
+    ],
+    "header": [
+     {
+      "tag": "header",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       40,
+       480,
+       72
+      ]
+     }
+    ],
+    "section": [
+     {
+      "tag": "section",
+      "text": "아메리카노라떼모카",
+      "rect": [
+       40,
+       128,
+       480,
+       128
+      ]
+     }
+    ],
+    "card": [],
+    "button": [],
+    "footer": [
+     {
+      "tag": "footer",
+      "text": "우리구 커피로 1 · 전화 02-123-4567",
+      "rect": [
+       40,
+       296,
+       480,
+       20
+      ]
+     }
+    ],
+    "p": [
+     {
+      "tag": "p",
+      "text": "매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       88,
+       480,
+       24
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "아메리카노",
+      "rect": [
+       40,
+       128,
+       480,
+       32
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "라떼",
+      "rect": [
+       40,
+       176,
+       480,
+       32
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "모카",
+      "rect": [
+       40,
+       224,
+       480,
+       32
+      ]
+     }
+    ],
+    "h2": [],
+    "main": [
+     {
+      "tag": "main",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요아메리카노라떼모카우리구 커피",
+      "rect": [
+       0,
+       0,
+       560,
+       900
+      ]
+     }
+    ],
+    "body": 900,
+    "unknown": []
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m173\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n\u001b[2m4:10:56 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[2m[console.error] \u001b[22mEach child in a list should have a unique \"key\" prop.\n\nCheck the render method of `MenuList`. See https://react.dev/link/warning-keys for more information.\n"
+  },
+  "names_key": {
+   "files": {
+    "App.tsx": "import Header from \"./components/Header\";\nimport MenuList from \"./components/MenuList\";\nimport Footer from \"./components/Footer\";\n\nfunction App() {\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <Header />\n      <MenuList />\n      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/Footer.tsx": "function Footer() {\n  return (\n    <footer className=\"mt-10 text-center text-sm text-amber-700\">\n      우리구 커피로 1 · 전화 02-123-4567\n    </footer>\n  );\n}\n\nexport default Footer;\n",
+    "components/Header.tsx": "export default function Header() {\n  return (\n    <header>\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <p className=\"mt-2 text-center text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n    </header>\n  );\n}\n",
+    "components/MenuCard.tsx": "import OrderButton from \"./OrderButton\";\n\ntype MenuCardProps = {\n  name: string;\n  price: number;\n};\n\nfunction MenuCard({ name, price }: MenuCardProps) {\n  return (\n    <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n      <h2 className=\"text-2xl font-bold text-amber-900\">{name}</h2>\n      <p className=\"mt-2 text-lg text-amber-700\">{price}원</p>\n      <OrderButton />\n    </div>\n  );\n}\n\nexport default MenuCard;\n",
+    "components/MenuList.tsx": "function MenuList() {\n  const names = [\"아메리카노\", \"라떼\", \"모카\"];\n\n  return (\n    <section>\n      {names.map((name) => (\n        <p key={name} className=\"mt-4 text-center text-2xl\">\n          {name}\n        </p>\n      ))}\n    </section>\n  );\n}\n\nexport default MenuList;\n",
+    "components/OrderButton.tsx": "function OrderButton() {\n  return (\n    <button className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\">\n      담기\n    </button>\n  );\n}\n\nexport default OrderButton;\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "console": [
+    {
+     "type": "debug",
+     "text": "[vite] connecting..."
+    },
+    {
+     "type": "debug",
+     "text": "[vite] connected."
+    },
+    {
+     "type": "info",
+     "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+    }
+   ],
+   "dom": {
+    "li": [],
+    "span": [],
+    "input": [],
+    "h1": [
+     {
+      "tag": "h1",
+      "text": "우리 카페 메뉴",
+      "rect": [
+       40,
+       40,
+       480,
+       40
+      ]
+     }
+    ],
+    "header": [
+     {
+      "tag": "header",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       40,
+       480,
+       72
+      ]
+     }
+    ],
+    "section": [
+     {
+      "tag": "section",
+      "text": "아메리카노라떼모카",
+      "rect": [
+       40,
+       128,
+       480,
+       128
+      ]
+     }
+    ],
+    "card": [],
+    "button": [],
+    "footer": [
+     {
+      "tag": "footer",
+      "text": "우리구 커피로 1 · 전화 02-123-4567",
+      "rect": [
+       40,
+       296,
+       480,
+       20
+      ]
+     }
+    ],
+    "p": [
+     {
+      "tag": "p",
+      "text": "매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       88,
+       480,
+       24
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "아메리카노",
+      "rect": [
+       40,
+       128,
+       480,
+       32
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "라떼",
+      "rect": [
+       40,
+       176,
+       480,
+       32
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "모카",
+      "rect": [
+       40,
+       224,
+       480,
+       32
+      ]
+     }
+    ],
+    "h2": [],
+    "main": [
+     {
+      "tag": "main",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요아메리카노라떼모카우리구 커피",
+      "rect": [
+       0,
+       0,
+       560,
+       900
+      ]
+     }
+    ],
+    "body": 900,
+    "unknown": []
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m162\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+  },
+  "objects": {
+   "files": {
+    "App.tsx": "import Header from \"./components/Header\";\nimport MenuList from \"./components/MenuList\";\nimport Footer from \"./components/Footer\";\n\nfunction App() {\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <Header />\n      <MenuList />\n      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/Footer.tsx": "function Footer() {\n  return (\n    <footer className=\"mt-10 text-center text-sm text-amber-700\">\n      우리구 커피로 1 · 전화 02-123-4567\n    </footer>\n  );\n}\n\nexport default Footer;\n",
+    "components/Header.tsx": "export default function Header() {\n  return (\n    <header>\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <p className=\"mt-2 text-center text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n    </header>\n  );\n}\n",
+    "components/MenuCard.tsx": "import OrderButton from \"./OrderButton\";\n\ntype MenuCardProps = {\n  name: string;\n  price: number;\n};\n\nfunction MenuCard({ name, price }: MenuCardProps) {\n  return (\n    <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n      <h2 className=\"text-2xl font-bold text-amber-900\">{name}</h2>\n      <p className=\"mt-2 text-lg text-amber-700\">{price}원</p>\n      <OrderButton />\n    </div>\n  );\n}\n\nexport default MenuCard;\n",
+    "components/MenuList.tsx": "import MenuCard from \"./MenuCard\";\n\nfunction MenuList() {\n  const menus = [\n    { id: 1, name: \"아메리카노\", price: 4500 },\n    { id: 2, name: \"라떼\", price: 5000 },\n    { id: 3, name: \"모카\", price: 5500 },\n  ];\n\n  return (\n    <section>\n      {menus.map((m) => (\n        <MenuCard key={m.id} name={m.name} price={m.price} />\n      ))}\n    </section>\n  );\n}\n\nexport default MenuList;\n",
+    "components/OrderButton.tsx": "function OrderButton() {\n  return (\n    <button className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\">\n      담기\n    </button>\n  );\n}\n\nexport default OrderButton;\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "console": [
+    {
+     "type": "debug",
+     "text": "[vite] connecting..."
+    },
+    {
+     "type": "debug",
+     "text": "[vite] connected."
+    },
+    {
+     "type": "info",
+     "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+    }
+   ],
+   "dom": {
+    "li": [],
+    "span": [],
+    "input": [],
+    "h1": [
+     {
+      "tag": "h1",
+      "text": "우리 카페 메뉴",
+      "rect": [
+       40,
+       40,
+       480,
+       40
+      ]
+     }
+    ],
+    "header": [
+     {
+      "tag": "header",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       40,
+       480,
+       72
+      ]
+     }
+    ],
+    "section": [
+     {
+      "tag": "section",
+      "text": "아메리카노4500원담기라떼5000원담기모카5500원담기",
+      "rect": [
+       40,
+       136,
+       480,
+       570
+      ]
+     }
+    ],
+    "card": [
+     {
+      "tag": "div",
+      "text": "아메리카노4500원담기",
+      "rect": [
+       88,
+       136,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "라떼5000원담기",
+      "rect": [
+       88,
+       334,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "모카5500원담기",
+      "rect": [
+       88,
+       532,
+       384,
+       174
+      ]
+     }
+    ],
+    "button": [
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       245,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       443,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       641,
+       72,
+       40
+      ]
+     }
+    ],
+    "footer": [
+     {
+      "tag": "footer",
+      "text": "우리구 커피로 1 · 전화 02-123-4567",
+      "rect": [
+       40,
+       746,
+       480,
+       20
+      ]
+     }
+    ],
+    "p": [
+     {
+      "tag": "p",
+      "text": "매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       88,
+       480,
+       24
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "4500원",
+      "rect": [
+       113,
+       201,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5000원",
+      "rect": [
+       113,
+       399,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5500원",
+      "rect": [
+       113,
+       597,
+       334,
+       28
+      ]
+     }
+    ],
+    "h2": [
+     {
+      "tag": "h2",
+      "text": "아메리카노",
+      "rect": [
+       113,
+       161,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "라떼",
+      "rect": [
+       113,
+       359,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "모카",
+      "rect": [
+       113,
+       557,
+       334,
+       32
+      ]
+     }
+    ],
+    "main": [
+     {
+      "tag": "main",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요아메리카노4500원담기라떼5",
+      "rect": [
+       0,
+       0,
+       560,
+       900
+      ]
+     }
+    ],
+    "body": 900,
+    "unknown": []
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m153\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+  },
+  "datafile": {
+   "files": {
+    "App.tsx": "import Header from \"./components/Header\";\nimport MenuList from \"./components/MenuList\";\nimport Footer from \"./components/Footer\";\n\nfunction App() {\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <Header />\n      <MenuList />\n      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/Footer.tsx": "function Footer() {\n  return (\n    <footer className=\"mt-10 text-center text-sm text-amber-700\">\n      우리구 커피로 1 · 전화 02-123-4567\n    </footer>\n  );\n}\n\nexport default Footer;\n",
+    "components/Header.tsx": "export default function Header() {\n  return (\n    <header>\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <p className=\"mt-2 text-center text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n    </header>\n  );\n}\n",
+    "components/MenuCard.tsx": "import OrderButton from \"./OrderButton\";\n\ntype MenuCardProps = {\n  name: string;\n  price: number;\n};\n\nfunction MenuCard({ name, price }: MenuCardProps) {\n  return (\n    <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n      <h2 className=\"text-2xl font-bold text-amber-900\">{name}</h2>\n      <p className=\"mt-2 text-lg text-amber-700\">{price}원</p>\n      <OrderButton />\n    </div>\n  );\n}\n\nexport default MenuCard;\n",
+    "components/MenuList.tsx": "import MenuCard from \"./MenuCard\";\nimport { menus } from \"../data/menu\";\n\nfunction MenuList() {\n  return (\n    <section>\n      {menus.map((m) => (\n        <MenuCard key={m.id} name={m.name} price={m.price} />\n      ))}\n    </section>\n  );\n}\n\nexport default MenuList;\n",
+    "components/OrderButton.tsx": "function OrderButton() {\n  return (\n    <button className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\">\n      담기\n    </button>\n  );\n}\n\nexport default OrderButton;\n",
+    "data/menu.ts": "export type Menu = {\n  id: number;\n  name: string;\n  price: number;\n};\n\nexport const menus: Menu[] = [\n  { id: 1, name: \"아메리카노\", price: 4500 },\n  { id: 2, name: \"라떼\", price: 5000 },\n  { id: 3, name: \"모카\", price: 5500 },\n];\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "console": [
+    {
+     "type": "debug",
+     "text": "[vite] connecting..."
+    },
+    {
+     "type": "debug",
+     "text": "[vite] connected."
+    },
+    {
+     "type": "info",
+     "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+    }
+   ],
+   "dom": {
+    "li": [],
+    "span": [],
+    "input": [],
+    "h1": [
+     {
+      "tag": "h1",
+      "text": "우리 카페 메뉴",
+      "rect": [
+       40,
+       40,
+       480,
+       40
+      ]
+     }
+    ],
+    "header": [
+     {
+      "tag": "header",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       40,
+       480,
+       72
+      ]
+     }
+    ],
+    "section": [
+     {
+      "tag": "section",
+      "text": "아메리카노4500원담기라떼5000원담기모카5500원담기",
+      "rect": [
+       40,
+       136,
+       480,
+       570
+      ]
+     }
+    ],
+    "card": [
+     {
+      "tag": "div",
+      "text": "아메리카노4500원담기",
+      "rect": [
+       88,
+       136,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "라떼5000원담기",
+      "rect": [
+       88,
+       334,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "모카5500원담기",
+      "rect": [
+       88,
+       532,
+       384,
+       174
+      ]
+     }
+    ],
+    "button": [
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       245,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       443,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       641,
+       72,
+       40
+      ]
+     }
+    ],
+    "footer": [
+     {
+      "tag": "footer",
+      "text": "우리구 커피로 1 · 전화 02-123-4567",
+      "rect": [
+       40,
+       746,
+       480,
+       20
+      ]
+     }
+    ],
+    "p": [
+     {
+      "tag": "p",
+      "text": "매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       88,
+       480,
+       24
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "4500원",
+      "rect": [
+       113,
+       201,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5000원",
+      "rect": [
+       113,
+       399,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5500원",
+      "rect": [
+       113,
+       597,
+       334,
+       28
+      ]
+     }
+    ],
+    "h2": [
+     {
+      "tag": "h2",
+      "text": "아메리카노",
+      "rect": [
+       113,
+       161,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "라떼",
+      "rect": [
+       113,
+       359,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "모카",
+      "rect": [
+       113,
+       557,
+       334,
+       32
+      ]
+     }
+    ],
+    "main": [
+     {
+      "tag": "main",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요아메리카노4500원담기라떼5",
+      "rect": [
+       0,
+       0,
+       560,
+       900
+      ]
+     }
+    ],
+    "body": 900,
+    "unknown": []
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m176\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+  },
+  "addone": {
+   "files": {
+    "App.tsx": "import Header from \"./components/Header\";\nimport MenuList from \"./components/MenuList\";\nimport Footer from \"./components/Footer\";\n\nfunction App() {\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <Header />\n      <MenuList />\n      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/Footer.tsx": "function Footer() {\n  return (\n    <footer className=\"mt-10 text-center text-sm text-amber-700\">\n      우리구 커피로 1 · 전화 02-123-4567\n    </footer>\n  );\n}\n\nexport default Footer;\n",
+    "components/Header.tsx": "export default function Header() {\n  return (\n    <header>\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <p className=\"mt-2 text-center text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n    </header>\n  );\n}\n",
+    "components/MenuCard.tsx": "import OrderButton from \"./OrderButton\";\n\ntype MenuCardProps = {\n  name: string;\n  price: number;\n};\n\nfunction MenuCard({ name, price }: MenuCardProps) {\n  return (\n    <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n      <h2 className=\"text-2xl font-bold text-amber-900\">{name}</h2>\n      <p className=\"mt-2 text-lg text-amber-700\">{price}원</p>\n      <OrderButton />\n    </div>\n  );\n}\n\nexport default MenuCard;\n",
+    "components/MenuList.tsx": "import MenuCard from \"./MenuCard\";\nimport { menus } from \"../data/menu\";\n\nfunction MenuList() {\n  return (\n    <section>\n      {menus.map((m) => (\n        <MenuCard key={m.id} name={m.name} price={m.price} />\n      ))}\n    </section>\n  );\n}\n\nexport default MenuList;\n",
+    "components/OrderButton.tsx": "function OrderButton() {\n  return (\n    <button className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\">\n      담기\n    </button>\n  );\n}\n\nexport default OrderButton;\n",
+    "data/menu.ts": "export type Menu = {\n  id: number;\n  name: string;\n  price: number;\n};\n\nexport const menus: Menu[] = [\n  { id: 1, name: \"아메리카노\", price: 4500 },\n  { id: 2, name: \"라떼\", price: 5000 },\n  { id: 3, name: \"모카\", price: 5500 },\n  { id: 4, name: \"녹차\", price: 4800 },\n];\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "console": [
+    {
+     "type": "debug",
+     "text": "[vite] connecting..."
+    },
+    {
+     "type": "debug",
+     "text": "[vite] connected."
+    },
+    {
+     "type": "info",
+     "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+    }
+   ],
+   "dom": {
+    "li": [],
+    "span": [],
+    "input": [],
+    "h1": [
+     {
+      "tag": "h1",
+      "text": "우리 카페 메뉴",
+      "rect": [
+       40,
+       40,
+       480,
+       40
+      ]
+     }
+    ],
+    "header": [
+     {
+      "tag": "header",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       40,
+       480,
+       72
+      ]
+     }
+    ],
+    "section": [
+     {
+      "tag": "section",
+      "text": "아메리카노4500원담기라떼5000원담기모카5500원담기녹차4800원담기",
+      "rect": [
+       40,
+       136,
+       480,
+       768
+      ]
+     }
+    ],
+    "card": [
+     {
+      "tag": "div",
+      "text": "아메리카노4500원담기",
+      "rect": [
+       88,
+       136,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "라떼5000원담기",
+      "rect": [
+       88,
+       334,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "모카5500원담기",
+      "rect": [
+       88,
+       532,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "녹차4800원담기",
+      "rect": [
+       88,
+       730,
+       384,
+       174
+      ]
+     }
+    ],
+    "button": [
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       245,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       443,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       641,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       839,
+       72,
+       40
+      ]
+     }
+    ],
+    "footer": [
+     {
+      "tag": "footer",
+      "text": "우리구 커피로 1 · 전화 02-123-4567",
+      "rect": [
+       40,
+       944,
+       480,
+       20
+      ]
+     }
+    ],
+    "p": [
+     {
+      "tag": "p",
+      "text": "매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       88,
+       480,
+       24
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "4500원",
+      "rect": [
+       113,
+       201,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5000원",
+      "rect": [
+       113,
+       399,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5500원",
+      "rect": [
+       113,
+       597,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "4800원",
+      "rect": [
+       113,
+       795,
+       334,
+       28
+      ]
+     }
+    ],
+    "h2": [
+     {
+      "tag": "h2",
+      "text": "아메리카노",
+      "rect": [
+       113,
+       161,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "라떼",
+      "rect": [
+       113,
+       359,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "모카",
+      "rect": [
+       113,
+       557,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "녹차",
+      "rect": [
+       113,
+       755,
+       334,
+       32
+      ]
+     }
+    ],
+    "main": [
+     {
+      "tag": "main",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요아메리카노4500원담기라떼5",
+      "rect": [
+       0,
+       0,
+       560,
+       1004
+      ]
+     }
+    ],
+    "body": 1004,
+    "unknown": []
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m185\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+  },
+  "idx_a": {
+   "files": {
+    "App.tsx": "import Header from \"./components/Header\";\nimport MenuList from \"./components/MenuList\";\nimport Footer from \"./components/Footer\";\n\nfunction App() {\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <Header />\n      <MenuList />\n      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/Footer.tsx": "function Footer() {\n  return (\n    <footer className=\"mt-10 text-center text-sm text-amber-700\">\n      우리구 커피로 1 · 전화 02-123-4567\n    </footer>\n  );\n}\n\nexport default Footer;\n",
+    "components/Header.tsx": "export default function Header() {\n  return (\n    <header>\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <p className=\"mt-2 text-center text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n    </header>\n  );\n}\n",
+    "components/MenuCard.tsx": "import OrderButton from \"./OrderButton\";\n\ntype MenuCardProps = {\n  name: string;\n  price: number;\n};\n\nfunction MenuCard({ name, price }: MenuCardProps) {\n  return (\n    <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n      <h2 className=\"text-2xl font-bold text-amber-900\">{name}</h2>\n      <p className=\"mt-2 text-lg text-amber-700\">{price}원</p>\n      <OrderButton />\n      <input\n        className=\"mt-4 w-full rounded-lg border border-amber-300 px-3 py-2\"\n        placeholder=\"요청 사항\"\n      />\n    </div>\n  );\n}\n\nexport default MenuCard;\n",
+    "components/MenuList.tsx": "import MenuCard from \"./MenuCard\";\nimport { menus } from \"../data/menu\";\n\nfunction MenuList() {\n  return (\n    <section>\n      {menus.map((m, index) => (\n        <MenuCard key={index} name={m.name} price={m.price} />\n      ))}\n    </section>\n  );\n}\n\nexport default MenuList;\n",
+    "components/OrderButton.tsx": "function OrderButton() {\n  return (\n    <button className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\">\n      담기\n    </button>\n  );\n}\n\nexport default OrderButton;\n",
+    "data/menu.ts": "export type Menu = {\n  id: number;\n  name: string;\n  price: number;\n};\n\nexport const menus: Menu[] = [\n  { id: 1, name: \"아메리카노\", price: 4500 },\n  { id: 2, name: \"라떼\", price: 5000 },\n  { id: 3, name: \"모카\", price: 5500 },\n];\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "console": [
+    {
+     "type": "debug",
+     "text": "[vite] connecting..."
+    },
+    {
+     "type": "info",
+     "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+    },
+    {
+     "type": "debug",
+     "text": "[vite] connected."
+    }
+   ],
+   "dom": {
+    "li": [],
+    "span": [],
+    "input": [
+     {
+      "tag": "input",
+      "text": "",
+      "rect": [
+       113,
+       301,
+       334,
+       42
+      ]
+     },
+     {
+      "tag": "input",
+      "text": "",
+      "rect": [
+       113,
+       557,
+       334,
+       42
+      ]
+     },
+     {
+      "tag": "input",
+      "text": "",
+      "rect": [
+       113,
+       813,
+       334,
+       42
+      ]
+     }
+    ],
+    "h1": [
+     {
+      "tag": "h1",
+      "text": "우리 카페 메뉴",
+      "rect": [
+       40,
+       40,
+       480,
+       40
+      ]
+     }
+    ],
+    "header": [
+     {
+      "tag": "header",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       40,
+       480,
+       72
+      ]
+     }
+    ],
+    "section": [
+     {
+      "tag": "section",
+      "text": "아메리카노4500원담기라떼5000원담기모카5500원담기",
+      "rect": [
+       40,
+       136,
+       480,
+       744
+      ]
+     }
+    ],
+    "card": [
+     {
+      "tag": "div",
+      "text": "아메리카노4500원담기",
+      "rect": [
+       88,
+       136,
+       384,
+       232
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "라떼5000원담기",
+      "rect": [
+       88,
+       392,
+       384,
+       232
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "모카5500원담기",
+      "rect": [
+       88,
+       648,
+       384,
+       232
+      ]
+     }
+    ],
+    "button": [
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       245,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       501,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       757,
+       72,
+       40
+      ]
+     }
+    ],
+    "footer": [
+     {
+      "tag": "footer",
+      "text": "우리구 커피로 1 · 전화 02-123-4567",
+      "rect": [
+       40,
+       920,
+       480,
+       20
+      ]
+     }
+    ],
+    "p": [
+     {
+      "tag": "p",
+      "text": "매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       88,
+       480,
+       24
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "4500원",
+      "rect": [
+       113,
+       201,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5000원",
+      "rect": [
+       113,
+       457,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5500원",
+      "rect": [
+       113,
+       713,
+       334,
+       28
+      ]
+     }
+    ],
+    "h2": [
+     {
+      "tag": "h2",
+      "text": "아메리카노",
+      "rect": [
+       113,
+       161,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "라떼",
+      "rect": [
+       113,
+       417,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "모카",
+      "rect": [
+       113,
+       673,
+       334,
+       32
+      ]
+     }
+    ],
+    "main": [
+     {
+      "tag": "main",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요아메리카노4500원담기라떼5",
+      "rect": [
+       0,
+       0,
+       560,
+       980
+      ]
+     }
+    ],
+    "body": 980,
+    "unknown": []
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m159\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+  },
+  "id_a": {
+   "files": {
+    "App.tsx": "import Header from \"./components/Header\";\nimport MenuList from \"./components/MenuList\";\nimport Footer from \"./components/Footer\";\n\nfunction App() {\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <Header />\n      <MenuList />\n      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/Footer.tsx": "function Footer() {\n  return (\n    <footer className=\"mt-10 text-center text-sm text-amber-700\">\n      우리구 커피로 1 · 전화 02-123-4567\n    </footer>\n  );\n}\n\nexport default Footer;\n",
+    "components/Header.tsx": "export default function Header() {\n  return (\n    <header>\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <p className=\"mt-2 text-center text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n    </header>\n  );\n}\n",
+    "components/MenuCard.tsx": "import OrderButton from \"./OrderButton\";\n\ntype MenuCardProps = {\n  name: string;\n  price: number;\n};\n\nfunction MenuCard({ name, price }: MenuCardProps) {\n  return (\n    <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n      <h2 className=\"text-2xl font-bold text-amber-900\">{name}</h2>\n      <p className=\"mt-2 text-lg text-amber-700\">{price}원</p>\n      <OrderButton />\n      <input\n        className=\"mt-4 w-full rounded-lg border border-amber-300 px-3 py-2\"\n        placeholder=\"요청 사항\"\n      />\n    </div>\n  );\n}\n\nexport default MenuCard;\n",
+    "components/MenuList.tsx": "import MenuCard from \"./MenuCard\";\nimport { menus } from \"../data/menu\";\n\nfunction MenuList() {\n  return (\n    <section>\n      {menus.map((m) => (\n        <MenuCard key={m.id} name={m.name} price={m.price} />\n      ))}\n    </section>\n  );\n}\n\nexport default MenuList;\n",
+    "components/OrderButton.tsx": "function OrderButton() {\n  return (\n    <button className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\">\n      담기\n    </button>\n  );\n}\n\nexport default OrderButton;\n",
+    "data/menu.ts": "export type Menu = {\n  id: number;\n  name: string;\n  price: number;\n};\n\nexport const menus: Menu[] = [\n  { id: 1, name: \"아메리카노\", price: 4500 },\n  { id: 2, name: \"라떼\", price: 5000 },\n  { id: 3, name: \"모카\", price: 5500 },\n];\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "console": [
+    {
+     "type": "debug",
+     "text": "[vite] connecting..."
+    },
+    {
+     "type": "debug",
+     "text": "[vite] connected."
+    },
+    {
+     "type": "info",
+     "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+    }
+   ],
+   "dom": {
+    "li": [],
+    "span": [],
+    "input": [
+     {
+      "tag": "input",
+      "text": "",
+      "rect": [
+       113,
+       301,
+       334,
+       42
+      ]
+     },
+     {
+      "tag": "input",
+      "text": "",
+      "rect": [
+       113,
+       557,
+       334,
+       42
+      ]
+     },
+     {
+      "tag": "input",
+      "text": "",
+      "rect": [
+       113,
+       813,
+       334,
+       42
+      ]
+     }
+    ],
+    "h1": [
+     {
+      "tag": "h1",
+      "text": "우리 카페 메뉴",
+      "rect": [
+       40,
+       40,
+       480,
+       40
+      ]
+     }
+    ],
+    "header": [
+     {
+      "tag": "header",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       40,
+       480,
+       72
+      ]
+     }
+    ],
+    "section": [
+     {
+      "tag": "section",
+      "text": "아메리카노4500원담기라떼5000원담기모카5500원담기",
+      "rect": [
+       40,
+       136,
+       480,
+       744
+      ]
+     }
+    ],
+    "card": [
+     {
+      "tag": "div",
+      "text": "아메리카노4500원담기",
+      "rect": [
+       88,
+       136,
+       384,
+       232
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "라떼5000원담기",
+      "rect": [
+       88,
+       392,
+       384,
+       232
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "모카5500원담기",
+      "rect": [
+       88,
+       648,
+       384,
+       232
+      ]
+     }
+    ],
+    "button": [
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       245,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       501,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       757,
+       72,
+       40
+      ]
+     }
+    ],
+    "footer": [
+     {
+      "tag": "footer",
+      "text": "우리구 커피로 1 · 전화 02-123-4567",
+      "rect": [
+       40,
+       920,
+       480,
+       20
+      ]
+     }
+    ],
+    "p": [
+     {
+      "tag": "p",
+      "text": "매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       88,
+       480,
+       24
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "4500원",
+      "rect": [
+       113,
+       201,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5000원",
+      "rect": [
+       113,
+       457,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5500원",
+      "rect": [
+       113,
+       713,
+       334,
+       28
+      ]
+     }
+    ],
+    "h2": [
+     {
+      "tag": "h2",
+      "text": "아메리카노",
+      "rect": [
+       113,
+       161,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "라떼",
+      "rect": [
+       113,
+       417,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "모카",
+      "rect": [
+       113,
+       673,
+       334,
+       32
+      ]
+     }
+    ],
+    "main": [
+     {
+      "tag": "main",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요아메리카노4500원담기라떼5",
+      "rect": [
+       0,
+       0,
+       560,
+       980
+      ]
+     }
+    ],
+    "body": 980,
+    "unknown": []
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m148\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+  },
+  "field_miss": {
+   "files": {
+    "App.tsx": "import Header from \"./components/Header\";\nimport MenuList from \"./components/MenuList\";\nimport Footer from \"./components/Footer\";\n\nfunction App() {\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <Header />\n      <MenuList />\n      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/Footer.tsx": "function Footer() {\n  return (\n    <footer className=\"mt-10 text-center text-sm text-amber-700\">\n      우리구 커피로 1 · 전화 02-123-4567\n    </footer>\n  );\n}\n\nexport default Footer;\n",
+    "components/Header.tsx": "export default function Header() {\n  return (\n    <header>\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <p className=\"mt-2 text-center text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n    </header>\n  );\n}\n",
+    "components/MenuCard.tsx": "import OrderButton from \"./OrderButton\";\n\ntype MenuCardProps = {\n  name: string;\n  price: number;\n};\n\nfunction MenuCard({ name, price }: MenuCardProps) {\n  return (\n    <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n      <h2 className=\"text-2xl font-bold text-amber-900\">{name}</h2>\n      <p className=\"mt-2 text-lg text-amber-700\">{price}원</p>\n      <OrderButton />\n    </div>\n  );\n}\n\nexport default MenuCard;\n",
+    "components/MenuList.tsx": "import MenuCard from \"./MenuCard\";\nimport { menus } from \"../data/menu\";\n\nfunction MenuList() {\n  return (\n    <section>\n      {menus.map((m) => (\n        <MenuCard key={m.id} name={m.name} price={m.price} />\n      ))}\n    </section>\n  );\n}\n\nexport default MenuList;\n",
+    "components/OrderButton.tsx": "function OrderButton() {\n  return (\n    <button className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\">\n      담기\n    </button>\n  );\n}\n\nexport default OrderButton;\n",
+    "data/menu.ts": "export type Menu = {\n  id: number;\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n\nexport const menus: Menu[] = [\n  { id: 1, name: \"아메리카노\", price: 4500, soldOut: false },\n  { id: 2, name: \"라떼\", price: 5000, soldOut: true },\n  { id: 3, name: \"모카\", price: 5500, soldOut: false },\n  { id: 4, name: \"녹차\", price: 4800 },\n];\n"
+   },
+   "prettierError": {},
+   "tsc": "src/data/menu.ts(12,3): error TS2741: Property 'soldOut' is missing in type '{ id: number; name: string; price: number; }' but required in type 'Menu'.",
+   "console": [
+    {
+     "type": "debug",
+     "text": "[vite] connecting..."
+    },
+    {
+     "type": "info",
+     "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+    },
+    {
+     "type": "debug",
+     "text": "[vite] connected."
+    }
+   ],
+   "dom": {
+    "li": [],
+    "span": [],
+    "input": [],
+    "h1": [
+     {
+      "tag": "h1",
+      "text": "우리 카페 메뉴",
+      "rect": [
+       40,
+       40,
+       480,
+       40
+      ]
+     }
+    ],
+    "header": [
+     {
+      "tag": "header",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       40,
+       480,
+       72
+      ]
+     }
+    ],
+    "section": [
+     {
+      "tag": "section",
+      "text": "아메리카노4500원담기라떼5000원담기모카5500원담기녹차4800원담기",
+      "rect": [
+       40,
+       136,
+       480,
+       768
+      ]
+     }
+    ],
+    "card": [
+     {
+      "tag": "div",
+      "text": "아메리카노4500원담기",
+      "rect": [
+       88,
+       136,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "라떼5000원담기",
+      "rect": [
+       88,
+       334,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "모카5500원담기",
+      "rect": [
+       88,
+       532,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "녹차4800원담기",
+      "rect": [
+       88,
+       730,
+       384,
+       174
+      ]
+     }
+    ],
+    "button": [
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       245,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       443,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       641,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       839,
+       72,
+       40
+      ]
+     }
+    ],
+    "footer": [
+     {
+      "tag": "footer",
+      "text": "우리구 커피로 1 · 전화 02-123-4567",
+      "rect": [
+       40,
+       944,
+       480,
+       20
+      ]
+     }
+    ],
+    "p": [
+     {
+      "tag": "p",
+      "text": "매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       88,
+       480,
+       24
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "4500원",
+      "rect": [
+       113,
+       201,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5000원",
+      "rect": [
+       113,
+       399,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5500원",
+      "rect": [
+       113,
+       597,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "4800원",
+      "rect": [
+       113,
+       795,
+       334,
+       28
+      ]
+     }
+    ],
+    "h2": [
+     {
+      "tag": "h2",
+      "text": "아메리카노",
+      "rect": [
+       113,
+       161,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "라떼",
+      "rect": [
+       113,
+       359,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "모카",
+      "rect": [
+       113,
+       557,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "녹차",
+      "rect": [
+       113,
+       755,
+       334,
+       32
+      ]
+     }
+    ],
+    "main": [
+     {
+      "tag": "main",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요아메리카노4500원담기라떼5",
+      "rect": [
+       0,
+       0,
+       560,
+       1004
+      ]
+     }
+    ],
+    "body": 1004,
+    "unknown": []
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m162\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+  },
+  "filter": {
+   "files": {
+    "App.tsx": "import Header from \"./components/Header\";\nimport MenuList from \"./components/MenuList\";\nimport Footer from \"./components/Footer\";\n\nfunction App() {\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <Header />\n      <MenuList />\n      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/Footer.tsx": "function Footer() {\n  return (\n    <footer className=\"mt-10 text-center text-sm text-amber-700\">\n      우리구 커피로 1 · 전화 02-123-4567\n    </footer>\n  );\n}\n\nexport default Footer;\n",
+    "components/Header.tsx": "export default function Header() {\n  return (\n    <header>\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <p className=\"mt-2 text-center text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n    </header>\n  );\n}\n",
+    "components/MenuCard.tsx": "import OrderButton from \"./OrderButton\";\n\ntype MenuCardProps = {\n  name: string;\n  price: number;\n};\n\nfunction MenuCard({ name, price }: MenuCardProps) {\n  return (\n    <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n      <h2 className=\"text-2xl font-bold text-amber-900\">{name}</h2>\n      <p className=\"mt-2 text-lg text-amber-700\">{price}원</p>\n      <OrderButton />\n    </div>\n  );\n}\n\nexport default MenuCard;\n",
+    "components/MenuList.tsx": "import MenuCard from \"./MenuCard\";\nimport { menus } from \"../data/menu\";\n\nfunction MenuList() {\n  return (\n    <section>\n      {menus\n        .filter((m) => !m.soldOut)\n        .map((m) => (\n          <MenuCard key={m.id} name={m.name} price={m.price} />\n        ))}\n    </section>\n  );\n}\n\nexport default MenuList;\n",
+    "components/OrderButton.tsx": "function OrderButton() {\n  return (\n    <button className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\">\n      담기\n    </button>\n  );\n}\n\nexport default OrderButton;\n",
+    "data/menu.ts": "export type Menu = {\n  id: number;\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n\nexport const menus: Menu[] = [\n  { id: 1, name: \"아메리카노\", price: 4500, soldOut: false },\n  { id: 2, name: \"라떼\", price: 5000, soldOut: true },\n  { id: 3, name: \"모카\", price: 5500, soldOut: false },\n  { id: 4, name: \"녹차\", price: 4800, soldOut: false },\n];\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "console": [
+    {
+     "type": "debug",
+     "text": "[vite] connecting..."
+    },
+    {
+     "type": "info",
+     "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+    },
+    {
+     "type": "debug",
+     "text": "[vite] connected."
+    }
+   ],
+   "dom": {
+    "li": [],
+    "span": [],
+    "input": [],
+    "h1": [
+     {
+      "tag": "h1",
+      "text": "우리 카페 메뉴",
+      "rect": [
+       40,
+       40,
+       480,
+       40
+      ]
+     }
+    ],
+    "header": [
+     {
+      "tag": "header",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       40,
+       480,
+       72
+      ]
+     }
+    ],
+    "section": [
+     {
+      "tag": "section",
+      "text": "아메리카노4500원담기모카5500원담기녹차4800원담기",
+      "rect": [
+       40,
+       136,
+       480,
+       570
+      ]
+     }
+    ],
+    "card": [
+     {
+      "tag": "div",
+      "text": "아메리카노4500원담기",
+      "rect": [
+       88,
+       136,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "모카5500원담기",
+      "rect": [
+       88,
+       334,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "녹차4800원담기",
+      "rect": [
+       88,
+       532,
+       384,
+       174
+      ]
+     }
+    ],
+    "button": [
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       245,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       443,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       641,
+       72,
+       40
+      ]
+     }
+    ],
+    "footer": [
+     {
+      "tag": "footer",
+      "text": "우리구 커피로 1 · 전화 02-123-4567",
+      "rect": [
+       40,
+       746,
+       480,
+       20
+      ]
+     }
+    ],
+    "p": [
+     {
+      "tag": "p",
+      "text": "매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       88,
+       480,
+       24
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "4500원",
+      "rect": [
+       113,
+       201,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5500원",
+      "rect": [
+       113,
+       399,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "4800원",
+      "rect": [
+       113,
+       597,
+       334,
+       28
+      ]
+     }
+    ],
+    "h2": [
+     {
+      "tag": "h2",
+      "text": "아메리카노",
+      "rect": [
+       113,
+       161,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "모카",
+      "rect": [
+       113,
+       359,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "녹차",
+      "rect": [
+       113,
+       557,
+       334,
+       32
+      ]
+     }
+    ],
+    "main": [
+     {
+      "tag": "main",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요아메리카노4500원담기모카5",
+      "rect": [
+       0,
+       0,
+       560,
+       900
+      ]
+     }
+    ],
+    "body": 900,
+    "unknown": []
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m146\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+  },
+  "badge": {
+   "files": {
+    "App.tsx": "import Header from \"./components/Header\";\nimport MenuList from \"./components/MenuList\";\nimport Footer from \"./components/Footer\";\n\nfunction App() {\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <Header />\n      <MenuList />\n      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/Footer.tsx": "function Footer() {\n  return (\n    <footer className=\"mt-10 text-center text-sm text-amber-700\">\n      우리구 커피로 1 · 전화 02-123-4567\n    </footer>\n  );\n}\n\nexport default Footer;\n",
+    "components/Header.tsx": "export default function Header() {\n  return (\n    <header>\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <p className=\"mt-2 text-center text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n    </header>\n  );\n}\n",
+    "components/MenuCard.tsx": "import OrderButton from \"./OrderButton\";\n\ntype MenuCardProps = {\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n\nfunction MenuCard({ name, price, soldOut }: MenuCardProps) {\n  return (\n    <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n      <h2 className=\"text-2xl font-bold text-amber-900\">\n        {name}\n        {soldOut && (\n          <span className=\"ml-2 rounded-full bg-red-100 px-3 py-1 text-sm font-bold text-red-700\">\n            품절\n          </span>\n        )}\n      </h2>\n      <p className=\"mt-2 text-lg text-amber-700\">{price}원</p>\n      <OrderButton />\n    </div>\n  );\n}\n\nexport default MenuCard;\n",
+    "components/MenuList.tsx": "import MenuCard from \"./MenuCard\";\nimport { menus } from \"../data/menu\";\n\nfunction MenuList() {\n  return (\n    <section>\n      {menus.map((m) => (\n        <MenuCard\n          key={m.id}\n          name={m.name}\n          price={m.price}\n          soldOut={m.soldOut}\n        />\n      ))}\n    </section>\n  );\n}\n\nexport default MenuList;\n",
+    "components/OrderButton.tsx": "function OrderButton() {\n  return (\n    <button className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\">\n      담기\n    </button>\n  );\n}\n\nexport default OrderButton;\n",
+    "data/menu.ts": "export type Menu = {\n  id: number;\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n\nexport const menus: Menu[] = [\n  { id: 1, name: \"아메리카노\", price: 4500, soldOut: false },\n  { id: 2, name: \"라떼\", price: 5000, soldOut: true },\n  { id: 3, name: \"모카\", price: 5500, soldOut: false },\n  { id: 4, name: \"녹차\", price: 4800, soldOut: false },\n];\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "console": [
+    {
+     "type": "debug",
+     "text": "[vite] connecting..."
+    },
+    {
+     "type": "debug",
+     "text": "[vite] connected."
+    },
+    {
+     "type": "info",
+     "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+    }
+   ],
+   "dom": {
+    "li": [],
+    "span": [
+     {
+      "tag": "span",
+      "text": "품절",
+      "rect": [
+       169,
+       366,
+       52,
+       25
+      ]
+     }
+    ],
+    "input": [],
+    "h1": [
+     {
+      "tag": "h1",
+      "text": "우리 카페 메뉴",
+      "rect": [
+       40,
+       40,
+       480,
+       40
+      ]
+     }
+    ],
+    "header": [
+     {
+      "tag": "header",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       40,
+       480,
+       72
+      ]
+     }
+    ],
+    "section": [
+     {
+      "tag": "section",
+      "text": "아메리카노4500원담기라떼품절5000원담기모카5500원담기녹차4800원담",
+      "rect": [
+       40,
+       136,
+       480,
+       768
+      ]
+     }
+    ],
+    "card": [
+     {
+      "tag": "div",
+      "text": "아메리카노4500원담기",
+      "rect": [
+       88,
+       136,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "라떼품절5000원담기",
+      "rect": [
+       88,
+       334,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "모카5500원담기",
+      "rect": [
+       88,
+       532,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "녹차4800원담기",
+      "rect": [
+       88,
+       730,
+       384,
+       174
+      ]
+     }
+    ],
+    "button": [
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       245,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       443,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       641,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       839,
+       72,
+       40
+      ]
+     }
+    ],
+    "footer": [
+     {
+      "tag": "footer",
+      "text": "우리구 커피로 1 · 전화 02-123-4567",
+      "rect": [
+       40,
+       944,
+       480,
+       20
+      ]
+     }
+    ],
+    "p": [
+     {
+      "tag": "p",
+      "text": "매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       88,
+       480,
+       24
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "4500원",
+      "rect": [
+       113,
+       201,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5000원",
+      "rect": [
+       113,
+       399,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5500원",
+      "rect": [
+       113,
+       597,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "4800원",
+      "rect": [
+       113,
+       795,
+       334,
+       28
+      ]
+     }
+    ],
+    "h2": [
+     {
+      "tag": "h2",
+      "text": "아메리카노",
+      "rect": [
+       113,
+       161,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "라떼품절",
+      "rect": [
+       113,
+       359,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "모카",
+      "rect": [
+       113,
+       557,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "녹차",
+      "rect": [
+       113,
+       755,
+       334,
+       32
+      ]
+     }
+    ],
+    "main": [
+     {
+      "tag": "main",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요아메리카노4500원담기라떼품",
+      "rect": [
+       0,
+       0,
+       560,
+       1004
+      ]
+     }
+    ],
+    "body": 1004,
+    "unknown": []
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m149\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+  },
+  "tern": {
+   "files": {
+    "App.tsx": "import Header from \"./components/Header\";\nimport MenuList from \"./components/MenuList\";\nimport Footer from \"./components/Footer\";\n\nfunction App() {\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <Header />\n      <MenuList />\n      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/Footer.tsx": "function Footer() {\n  return (\n    <footer className=\"mt-10 text-center text-sm text-amber-700\">\n      우리구 커피로 1 · 전화 02-123-4567\n    </footer>\n  );\n}\n\nexport default Footer;\n",
+    "components/Header.tsx": "export default function Header() {\n  return (\n    <header>\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <p className=\"mt-2 text-center text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n    </header>\n  );\n}\n",
+    "components/MenuCard.tsx": "import OrderButton from \"./OrderButton\";\n\ntype MenuCardProps = {\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n\nfunction MenuCard({ name, price, soldOut }: MenuCardProps) {\n  return (\n    <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n      <h2 className=\"text-2xl font-bold text-amber-900\">\n        {name}\n        {soldOut && (\n          <span className=\"ml-2 rounded-full bg-red-100 px-3 py-1 text-sm font-bold text-red-700\">\n            품절\n          </span>\n        )}\n      </h2>\n      <p className=\"mt-2 text-lg text-amber-700\">{price}원</p>\n      {soldOut ? (\n        <p className=\"mt-4 font-bold text-gray-400\">오늘은 품절이에요</p>\n      ) : (\n        <OrderButton />\n      )}\n    </div>\n  );\n}\n\nexport default MenuCard;\n",
+    "components/MenuList.tsx": "import MenuCard from \"./MenuCard\";\nimport { menus } from \"../data/menu\";\n\nfunction MenuList() {\n  return (\n    <section>\n      {menus.map((m) => (\n        <MenuCard\n          key={m.id}\n          name={m.name}\n          price={m.price}\n          soldOut={m.soldOut}\n        />\n      ))}\n    </section>\n  );\n}\n\nexport default MenuList;\n",
+    "components/OrderButton.tsx": "function OrderButton() {\n  return (\n    <button className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\">\n      담기\n    </button>\n  );\n}\n\nexport default OrderButton;\n",
+    "data/menu.ts": "export type Menu = {\n  id: number;\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n\nexport const menus: Menu[] = [\n  { id: 1, name: \"아메리카노\", price: 4500, soldOut: false },\n  { id: 2, name: \"라떼\", price: 5000, soldOut: true },\n  { id: 3, name: \"모카\", price: 5500, soldOut: false },\n  { id: 4, name: \"녹차\", price: 4800, soldOut: false },\n];\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "console": [
+    {
+     "type": "debug",
+     "text": "[vite] connecting..."
+    },
+    {
+     "type": "debug",
+     "text": "[vite] connected."
+    },
+    {
+     "type": "info",
+     "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+    }
+   ],
+   "dom": {
+    "li": [],
+    "span": [
+     {
+      "tag": "span",
+      "text": "품절",
+      "rect": [
+       169,
+       366,
+       52,
+       25
+      ]
+     }
+    ],
+    "input": [],
+    "h1": [
+     {
+      "tag": "h1",
+      "text": "우리 카페 메뉴",
+      "rect": [
+       40,
+       40,
+       480,
+       40
+      ]
+     }
+    ],
+    "header": [
+     {
+      "tag": "header",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       40,
+       480,
+       72
+      ]
+     }
+    ],
+    "section": [
+     {
+      "tag": "section",
+      "text": "아메리카노4500원담기라떼품절5000원오늘은 품절이에요모카5500원담기녹",
+      "rect": [
+       40,
+       136,
+       480,
+       752
+      ]
+     }
+    ],
+    "card": [
+     {
+      "tag": "div",
+      "text": "아메리카노4500원담기",
+      "rect": [
+       88,
+       136,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "라떼품절5000원오늘은 품절이에요",
+      "rect": [
+       88,
+       334,
+       384,
+       158
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "모카5500원담기",
+      "rect": [
+       88,
+       516,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "녹차4800원담기",
+      "rect": [
+       88,
+       714,
+       384,
+       174
+      ]
+     }
+    ],
+    "button": [
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       245,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       625,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       823,
+       72,
+       40
+      ]
+     }
+    ],
+    "footer": [
+     {
+      "tag": "footer",
+      "text": "우리구 커피로 1 · 전화 02-123-4567",
+      "rect": [
+       40,
+       928,
+       480,
+       20
+      ]
+     }
+    ],
+    "p": [
+     {
+      "tag": "p",
+      "text": "매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       88,
+       480,
+       24
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "4500원",
+      "rect": [
+       113,
+       201,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5000원",
+      "rect": [
+       113,
+       399,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "오늘은 품절이에요",
+      "rect": [
+       113,
+       443,
+       334,
+       24
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5500원",
+      "rect": [
+       113,
+       581,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "4800원",
+      "rect": [
+       113,
+       779,
+       334,
+       28
+      ]
+     }
+    ],
+    "h2": [
+     {
+      "tag": "h2",
+      "text": "아메리카노",
+      "rect": [
+       113,
+       161,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "라떼품절",
+      "rect": [
+       113,
+       359,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "모카",
+      "rect": [
+       113,
+       541,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "녹차",
+      "rect": [
+       113,
+       739,
+       334,
+       32
+      ]
+     }
+    ],
+    "main": [
+     {
+      "tag": "main",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요아메리카노4500원담기라떼품",
+      "rect": [
+       0,
+       0,
+       560,
+       988
+      ]
+     }
+    ],
+    "body": 988,
+    "unknown": []
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m171\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+  },
+  "e_noreturn": {
+   "files": {
+    "App.tsx": "import Header from \"./components/Header\";\nimport MenuList from \"./components/MenuList\";\nimport Footer from \"./components/Footer\";\n\nfunction App() {\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <Header />\n      <MenuList />\n      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/Footer.tsx": "function Footer() {\n  return (\n    <footer className=\"mt-10 text-center text-sm text-amber-700\">\n      우리구 커피로 1 · 전화 02-123-4567\n    </footer>\n  );\n}\n\nexport default Footer;\n",
+    "components/Header.tsx": "export default function Header() {\n  return (\n    <header>\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <p className=\"mt-2 text-center text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n    </header>\n  );\n}\n",
+    "components/MenuCard.tsx": "import OrderButton from \"./OrderButton\";\n\ntype MenuCardProps = {\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n\nfunction MenuCard({ name, price, soldOut }: MenuCardProps) {\n  return (\n    <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n      <h2 className=\"text-2xl font-bold text-amber-900\">\n        {name}\n        {soldOut && (\n          <span className=\"ml-2 rounded-full bg-red-100 px-3 py-1 text-sm font-bold text-red-700\">\n            품절\n          </span>\n        )}\n      </h2>\n      <p className=\"mt-2 text-lg text-amber-700\">{price}원</p>\n      {soldOut ? (\n        <p className=\"mt-4 font-bold text-gray-400\">오늘은 품절이에요</p>\n      ) : (\n        <OrderButton />\n      )}\n    </div>\n  );\n}\n\nexport default MenuCard;\n",
+    "components/MenuList.tsx": "import MenuCard from \"./MenuCard\";\nimport { menus } from \"../data/menu\";\n\nfunction MenuList() {\n  return (\n    <section>\n      {menus.map((m) => {\n        <MenuCard\n          key={m.id}\n          name={m.name}\n          price={m.price}\n          soldOut={m.soldOut}\n        />;\n      })}\n    </section>\n  );\n}\n\nexport default MenuList;\n",
+    "components/OrderButton.tsx": "function OrderButton() {\n  return (\n    <button className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\">\n      담기\n    </button>\n  );\n}\n\nexport default OrderButton;\n",
+    "data/menu.ts": "export type Menu = {\n  id: number;\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n\nexport const menus: Menu[] = [\n  { id: 1, name: \"아메리카노\", price: 4500, soldOut: false },\n  { id: 2, name: \"라떼\", price: 5000, soldOut: true },\n  { id: 3, name: \"모카\", price: 5500, soldOut: false },\n  { id: 4, name: \"녹차\", price: 4800, soldOut: false },\n];\n"
+   },
+   "prettierError": {},
+   "tsc": "src/components/MenuList.tsx(7,7): error TS2322: Type 'void[]' is not assignable to type 'ReactNode'.\n  Type 'void[]' is not assignable to type 'Iterable<ReactNode>'.\n    The types returned by '[Symbol.iterator]().next(...)' are incompatible between these types.\n      Type 'IteratorResult<void, undefined>' is not assignable to type 'IteratorResult<ReactNode, any>'.\n        Type 'IteratorYieldResult<void>' is not assignable to type 'IteratorResult<ReactNode, any>'.\n          Type 'IteratorYieldResult<void>' is not assignable to type 'IteratorYieldResult<ReactNode>'.\n            Type 'void' is not assignable to type 'ReactNode'.",
+   "console": [
+    {
+     "type": "debug",
+     "text": "[vite] connecting..."
+    },
+    {
+     "type": "debug",
+     "text": "[vite] connected."
+    },
+    {
+     "type": "info",
+     "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+    }
+   ],
+   "dom": {
+    "li": [],
+    "span": [],
+    "input": [],
+    "h1": [
+     {
+      "tag": "h1",
+      "text": "우리 카페 메뉴",
+      "rect": [
+       40,
+       40,
+       480,
+       40
+      ]
+     }
+    ],
+    "header": [
+     {
+      "tag": "header",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       40,
+       480,
+       72
+      ]
+     }
+    ],
+    "section": [
+     {
+      "tag": "section",
+      "text": "",
+      "rect": [
+       40,
+       112,
+       480,
+       0
+      ]
+     }
+    ],
+    "card": [],
+    "button": [],
+    "footer": [
+     {
+      "tag": "footer",
+      "text": "우리구 커피로 1 · 전화 02-123-4567",
+      "rect": [
+       40,
+       152,
+       480,
+       20
+      ]
+     }
+    ],
+    "p": [
+     {
+      "tag": "p",
+      "text": "매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       88,
+       480,
+       24
+      ]
+     }
+    ],
+    "h2": [],
+    "main": [
+     {
+      "tag": "main",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요우리구 커피로 1 · 전화 ",
+      "rect": [
+       0,
+       0,
+       560,
+       900
+      ]
+     }
+    ],
+    "body": 900,
+    "unknown": []
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m156\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+  },
+  "e_nobraces": {
+   "files": {
+    "App.tsx": "import Header from \"./components/Header\";\nimport MenuList from \"./components/MenuList\";\nimport Footer from \"./components/Footer\";\n\nfunction App() {\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <Header />\n      <MenuList />\n      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/Footer.tsx": "function Footer() {\n  return (\n    <footer className=\"mt-10 text-center text-sm text-amber-700\">\n      우리구 커피로 1 · 전화 02-123-4567\n    </footer>\n  );\n}\n\nexport default Footer;\n",
+    "components/Header.tsx": "export default function Header() {\n  return (\n    <header>\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <p className=\"mt-2 text-center text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n    </header>\n  );\n}\n",
+    "components/MenuCard.tsx": "import OrderButton from \"./OrderButton\";\n\ntype MenuCardProps = {\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n\nfunction MenuCard({ name, price, soldOut }: MenuCardProps) {\n  return (\n    <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n      <h2 className=\"text-2xl font-bold text-amber-900\">\n        {name}\n        {soldOut && (\n          <span className=\"ml-2 rounded-full bg-red-100 px-3 py-1 text-sm font-bold text-red-700\">\n            품절\n          </span>\n        )}\n      </h2>\n      <p className=\"mt-2 text-lg text-amber-700\">{price}원</p>\n      {soldOut ? (\n        <p className=\"mt-4 font-bold text-gray-400\">오늘은 품절이에요</p>\n      ) : (\n        <OrderButton />\n      )}\n    </div>\n  );\n}\n\nexport default MenuCard;\n",
+    "components/MenuList.tsx": "import MenuCard from \"./MenuCard\";\nimport { menus } from \"../data/menu\";\n\nfunction MenuList() {\n  return (\n    <section>\n      menus.map((m) => (\n        <MenuCard key={m.id} name={m.name} price={m.price} soldOut={m.soldOut} />\n      ))\n    </section>\n  );\n}\n\nexport default MenuList;\n",
+    "components/OrderButton.tsx": "function OrderButton() {\n  return (\n    <button className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\">\n      담기\n    </button>\n  );\n}\n\nexport default OrderButton;\n",
+    "data/menu.ts": "export type Menu = {\n  id: number;\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n\nexport const menus: Menu[] = [\n  { id: 1, name: \"아메리카노\", price: 4500, soldOut: false },\n  { id: 2, name: \"라떼\", price: 5000, soldOut: true },\n  { id: 3, name: \"모카\", price: 5500, soldOut: false },\n  { id: 4, name: \"녹차\", price: 4800, soldOut: false },\n];\n"
+   },
+   "prettierError": {
+    "components/MenuList.tsx": "[error] ../../../../..src/components/MenuList.tsx: SyntaxError: Unexpected token. Did you mean `{'>'}` or `&gt;`? (7:22)\n[error]    5 |   return (\n[error]    6 |     <section>\n[error] >  7 |       menus.map((m) => (\n[error]      |                      ^\n[error]    8 |         <MenuCard key={m.id} name={m.name} price={m.price} soldOut={m.soldOut} />\n[error]    9 |       ))\n[error]   10 |     </section>\n"
+   },
+   "tsc": "src/components/MenuList.tsx(7,22): error TS1382: Unexpected token. Did you mean `{'>'}` or `&gt;`?",
+   "console": [
+    {
+     "type": "error",
+     "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+    },
+    {
+     "type": "debug",
+     "text": "[vite] connecting..."
+    },
+    {
+     "type": "debug",
+     "text": "[vite] connected."
+    }
+   ],
+   "dom": {
+    "li": [],
+    "span": [],
+    "input": [],
+    "h1": [],
+    "header": [],
+    "section": [],
+    "card": [],
+    "button": [],
+    "footer": [],
+    "p": [],
+    "h2": [],
+    "main": [],
+    "body": 0,
+    "unknown": []
+   },
+   "overlay": {
+    "plugin": "[plugin:vite:oxc] ",
+    "message": "Transform failed with 1 error:\n\n[PARSE_ERROR] Unexpected token. Did you mean `{'>'}` or `&gt;`?\n   ╭─[ src/components/MenuList.tsx:7:22 ]\n   │\n 7 │       menus.map((m) => (\n   │                      │ \n   │                      ╰─ \n───╯",
+    "file": "/Users/haneul/my-cafe/src/components/MenuList.tsx",
+    "frame": "",
+    "tip": "Click outside, press Esc key, or fix the code to dismiss.You can also disable this overlay by setting server.hmr.overlay to false in vite.config.ts."
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m180\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n\u001b[2m4:11:42 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m Pre-transform error: Transform failed with 1 error:\n\n\u001b[31m[PARSE_ERROR] \u001b[0mUnexpected token. Did you mean `{'>'}` or `&gt;`?\n   \u001b[38;5;246m╭\u001b[0m\u001b[38;5;246m─\u001b[0m\u001b[38;5;246m[\u001b[0m src/components/MenuList.tsx:7:22 \u001b[38;5;246m]\u001b[0m\n   \u001b[38;5;246m│\u001b[0m\n \u001b[38;5;246m7 │\u001b[0m \u001b[38;5;249m \u001b[0m\u001b[38;5;249m \u001b[0m\u001b[38;5;249m \u001b[0m\u001b[38;5;249m \u001b[0m\u001b[38;5;249m \u001b[0m\u001b[38;5;249m \u001b[0m\u001b[38;5;249mm\u001b[0m\u001b[38;5;249me\u001b[0m\u001b[38;5;249mn\u001b[0m\u001b[38;5;249mu\u001b[0m\u001b[38;5;249ms\u001b[0m\u001b[38;5;249m.\u001b[0m\u001b[38;5;249mm\u001b[0m\u001b[38;5;249ma\u001b[0m\u001b[38;5;249mp\u001b[0m\u001b[38;5;249m(\u001b[0m\u001b[38;5;249m(\u001b[0m\u001b[38;5;249mm\u001b[0m\u001b[38;5;249m)\u001b[0m\u001b[38;5;249m \u001b[0m\u001b[38;5;249m=\u001b[0m\u001b[38;5;249m>\u001b[0m\u001b[38;5;249m \u001b[0m\u001b[38;5;249m(\u001b[0m\n \u001b[38;5;240m  │\u001b[0m                      │ \n \u001b[38;5;240m  │\u001b[0m                      ╰─ \n\u001b[38;5;246m───╯\u001b[0m\n\n  Plugin: \u001b[35mvite:oxc\u001b[39m\n  File: \u001b[36m/Users/haneul/my-cafe/src/components/MenuList.tsx\u001b[39m\n\u001b[2m4:11:42 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31mInternal server error: Transform failed with 1 error:\n\n\u001b[31m[PARSE_ERROR] \u001b[0mUnexpected token. Did you mean `{'>'}` or `&gt;`?\n   \u001b[38;5;246m╭\u001b[0m\u001b[38;5;246m─\u001b[0m\u001b[38;5;246m[\u001b[0m src/components/MenuList.tsx:7:22 \u001b[38;5;246m]\u001b[0m\n   \u001b[38;5;246m│\u001b[0m\n \u001b[38;5;246m7 │\u001b[0m \u001b[38;5;249m \u001b[0m\u001b[38;5;249m \u001b[0m\u001b[38;5;249m \u001b[0m\u001b[38;5;249m \u001b[0m\u001b[38;5;249m \u001b[0m\u001b[38;5;249m \u001b[0m\u001b[38;5;249mm\u001b[0m\u001b[38;5;249me\u001b[0m\u001b[38;5;249mn\u001b[0m\u001b[38;5;249mu\u001b[0m\u001b[38;5;249ms\u001b[0m\u001b[38;5;249m.\u001b[0m\u001b[38;5;249mm\u001b[0m\u001b[38;5;249ma\u001b[0m\u001b[38;5;249mp\u001b[0m\u001b[38;5;249m(\u001b[0m\u001b[38;5;249m(\u001b[0m\u001b[38;5;249mm\u001b[0m\u001b[38;5;249m)\u001b[0m\u001b[38;5;249m \u001b[0m\u001b[38;5;249m=\u001b[0m\u001b[38;5;249m>\u001b[0m\u001b[38;5;249m \u001b[0m\u001b[38;5;249m(\u001b[0m\n \u001b[38;5;240m  │\u001b[0m                      │ \n \u001b[38;5;240m  │\u001b[0m                      ╰─ \n\u001b[38;5;246m───╯\u001b[0m\n\u001b[39m\n  Plugin: \u001b[35mvite:oxc\u001b[39m\n  File: \u001b[36m/Users/haneul/my-cafe/src/components/MenuList.tsx\u001b[39m\n      at transformWithOxc (file:///Users/haneul/my-cafe/node_modules/vite/dist/node/chunks/node.js:7061:19)\n      at TransformPluginContext.transform (file:///Users/haneul/my-cafe/node_modules/vite/dist/node/chunks/node.js:7135:26)\n      at TransformPluginContext.<anonymous> (file:///Users/haneul/my-cafe/node_modules/vite/dist/node/chunks/node.js:34638:27)\n      at EnvironmentPluginContainer.transform (file:///Users/haneul/my-cafe/node_modules/vite/dist/node/chunks/node.js:8581:51)\n      at async loadAndTransform (file:///Users/haneul/my-cafe/node_modules/vite/dist/node/chunks/node.js:19126:26)\n      at async viteTransformMiddleware (file:///Users/haneul/my-cafe/node_modules/vite/dist/node/chunks/node.js:19349:20)\n"
+  },
+  "e_dupkey": {
+   "files": {
+    "App.tsx": "import Header from \"./components/Header\";\nimport MenuList from \"./components/MenuList\";\nimport Footer from \"./components/Footer\";\n\nfunction App() {\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <Header />\n      <MenuList />\n      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/Footer.tsx": "function Footer() {\n  return (\n    <footer className=\"mt-10 text-center text-sm text-amber-700\">\n      우리구 커피로 1 · 전화 02-123-4567\n    </footer>\n  );\n}\n\nexport default Footer;\n",
+    "components/Header.tsx": "export default function Header() {\n  return (\n    <header>\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <p className=\"mt-2 text-center text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n    </header>\n  );\n}\n",
+    "components/MenuCard.tsx": "import OrderButton from \"./OrderButton\";\n\ntype MenuCardProps = {\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n\nfunction MenuCard({ name, price, soldOut }: MenuCardProps) {\n  return (\n    <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n      <h2 className=\"text-2xl font-bold text-amber-900\">\n        {name}\n        {soldOut && (\n          <span className=\"ml-2 rounded-full bg-red-100 px-3 py-1 text-sm font-bold text-red-700\">\n            품절\n          </span>\n        )}\n      </h2>\n      <p className=\"mt-2 text-lg text-amber-700\">{price}원</p>\n      {soldOut ? (\n        <p className=\"mt-4 font-bold text-gray-400\">오늘은 품절이에요</p>\n      ) : (\n        <OrderButton />\n      )}\n    </div>\n  );\n}\n\nexport default MenuCard;\n",
+    "components/MenuList.tsx": "import MenuCard from \"./MenuCard\";\nimport { menus } from \"../data/menu\";\n\nfunction MenuList() {\n  return (\n    <section>\n      {menus.map((m) => (\n        <MenuCard\n          key={m.id}\n          name={m.name}\n          price={m.price}\n          soldOut={m.soldOut}\n        />\n      ))}\n    </section>\n  );\n}\n\nexport default MenuList;\n",
+    "components/OrderButton.tsx": "function OrderButton() {\n  return (\n    <button className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\">\n      담기\n    </button>\n  );\n}\n\nexport default OrderButton;\n",
+    "data/menu.ts": "export type Menu = {\n  id: number;\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n\nexport const menus: Menu[] = [\n  { id: 1, name: \"아메리카노\", price: 4500, soldOut: false },\n  { id: 2, name: \"라떼\", price: 5000, soldOut: true },\n  { id: 2, name: \"모카\", price: 5500, soldOut: false },\n  { id: 4, name: \"녹차\", price: 4800, soldOut: false },\n];\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "console": [
+    {
+     "type": "debug",
+     "text": "[vite] connecting..."
+    },
+    {
+     "type": "debug",
+     "text": "[vite] connected."
+    },
+    {
+     "type": "info",
+     "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+    },
+    {
+     "type": "error",
+     "text": "Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version. 2"
+    }
+   ],
+   "dom": {
+    "li": [],
+    "span": [
+     {
+      "tag": "span",
+      "text": "품절",
+      "rect": [
+       169,
+       366,
+       52,
+       25
+      ]
+     }
+    ],
+    "input": [],
+    "h1": [
+     {
+      "tag": "h1",
+      "text": "우리 카페 메뉴",
+      "rect": [
+       40,
+       40,
+       480,
+       40
+      ]
+     }
+    ],
+    "header": [
+     {
+      "tag": "header",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       40,
+       480,
+       72
+      ]
+     }
+    ],
+    "section": [
+     {
+      "tag": "section",
+      "text": "아메리카노4500원담기라떼품절5000원오늘은 품절이에요모카5500원담기녹",
+      "rect": [
+       40,
+       136,
+       480,
+       752
+      ]
+     }
+    ],
+    "card": [
+     {
+      "tag": "div",
+      "text": "아메리카노4500원담기",
+      "rect": [
+       88,
+       136,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "라떼품절5000원오늘은 품절이에요",
+      "rect": [
+       88,
+       334,
+       384,
+       158
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "모카5500원담기",
+      "rect": [
+       88,
+       516,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "녹차4800원담기",
+      "rect": [
+       88,
+       714,
+       384,
+       174
+      ]
+     }
+    ],
+    "button": [
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       245,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       625,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       823,
+       72,
+       40
+      ]
+     }
+    ],
+    "footer": [
+     {
+      "tag": "footer",
+      "text": "우리구 커피로 1 · 전화 02-123-4567",
+      "rect": [
+       40,
+       928,
+       480,
+       20
+      ]
+     }
+    ],
+    "p": [
+     {
+      "tag": "p",
+      "text": "매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       88,
+       480,
+       24
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "4500원",
+      "rect": [
+       113,
+       201,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5000원",
+      "rect": [
+       113,
+       399,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "오늘은 품절이에요",
+      "rect": [
+       113,
+       443,
+       334,
+       24
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5500원",
+      "rect": [
+       113,
+       581,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "4800원",
+      "rect": [
+       113,
+       779,
+       334,
+       28
+      ]
+     }
+    ],
+    "h2": [
+     {
+      "tag": "h2",
+      "text": "아메리카노",
+      "rect": [
+       113,
+       161,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "라떼품절",
+      "rect": [
+       113,
+       359,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "모카",
+      "rect": [
+       113,
+       541,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "녹차",
+      "rect": [
+       113,
+       739,
+       334,
+       32
+      ]
+     }
+    ],
+    "main": [
+     {
+      "tag": "main",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요아메리카노4500원담기라떼품",
+      "rect": [
+       0,
+       0,
+       560,
+       988
+      ]
+     }
+    ],
+    "body": 988,
+    "unknown": []
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m169\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n\u001b[2m4:11:46 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[2m[console.error] \u001b[22mEncountered two children with the same key, `2`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.\n"
+  },
+  "e_keyplace": {
+   "files": {
+    "App.tsx": "import Header from \"./components/Header\";\nimport MenuList from \"./components/MenuList\";\nimport Footer from \"./components/Footer\";\n\nfunction App() {\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <Header />\n      <MenuList />\n      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/Footer.tsx": "function Footer() {\n  return (\n    <footer className=\"mt-10 text-center text-sm text-amber-700\">\n      우리구 커피로 1 · 전화 02-123-4567\n    </footer>\n  );\n}\n\nexport default Footer;\n",
+    "components/Header.tsx": "export default function Header() {\n  return (\n    <header>\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <p className=\"mt-2 text-center text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n    </header>\n  );\n}\n",
+    "components/MenuCard.tsx": "import OrderButton from \"./OrderButton\";\n\ntype MenuCardProps = {\n  id: number;\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n\nfunction MenuCard({ id, name, price, soldOut }: MenuCardProps) {\n  return (\n    <div\n      key={id}\n      className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\"\n    >\n      <h2 className=\"text-2xl font-bold text-amber-900\">\n        {name}\n        {soldOut && (\n          <span className=\"ml-2 rounded-full bg-red-100 px-3 py-1 text-sm font-bold text-red-700\">\n            품절\n          </span>\n        )}\n      </h2>\n      <p className=\"mt-2 text-lg text-amber-700\">{price}원</p>\n      {soldOut ? (\n        <p className=\"mt-4 font-bold text-gray-400\">오늘은 품절이에요</p>\n      ) : (\n        <OrderButton />\n      )}\n    </div>\n  );\n}\n\nexport default MenuCard;\n",
+    "components/MenuList.tsx": "import MenuCard from \"./MenuCard\";\nimport { menus } from \"../data/menu\";\n\nfunction MenuList() {\n  return (\n    <section>\n      {menus.map((m) => (\n        <MenuCard id={m.id} name={m.name} price={m.price} soldOut={m.soldOut} />\n      ))}\n    </section>\n  );\n}\n\nexport default MenuList;\n",
+    "components/OrderButton.tsx": "function OrderButton() {\n  return (\n    <button className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\">\n      담기\n    </button>\n  );\n}\n\nexport default OrderButton;\n",
+    "data/menu.ts": "export type Menu = {\n  id: number;\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n\nexport const menus: Menu[] = [\n  { id: 1, name: \"아메리카노\", price: 4500, soldOut: false },\n  { id: 2, name: \"라떼\", price: 5000, soldOut: true },\n  { id: 3, name: \"모카\", price: 5500, soldOut: false },\n  { id: 4, name: \"녹차\", price: 4800, soldOut: false },\n];\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "console": [
+    {
+     "type": "debug",
+     "text": "[vite] connecting..."
+    },
+    {
+     "type": "debug",
+     "text": "[vite] connected."
+    },
+    {
+     "type": "info",
+     "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+    },
+    {
+     "type": "error",
+     "text": "Each child in a list should have a unique \"key\" prop.%s%s See https://react.dev/link/warning-keys for more information. \n\nCheck the render method of `MenuList`. "
+    }
+   ],
+   "dom": {
+    "li": [],
+    "span": [
+     {
+      "tag": "span",
+      "text": "품절",
+      "rect": [
+       169,
+       366,
+       52,
+       25
+      ]
+     }
+    ],
+    "input": [],
+    "h1": [
+     {
+      "tag": "h1",
+      "text": "우리 카페 메뉴",
+      "rect": [
+       40,
+       40,
+       480,
+       40
+      ]
+     }
+    ],
+    "header": [
+     {
+      "tag": "header",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       40,
+       480,
+       72
+      ]
+     }
+    ],
+    "section": [
+     {
+      "tag": "section",
+      "text": "아메리카노4500원담기라떼품절5000원오늘은 품절이에요모카5500원담기녹",
+      "rect": [
+       40,
+       136,
+       480,
+       752
+      ]
+     }
+    ],
+    "card": [
+     {
+      "tag": "div",
+      "text": "아메리카노4500원담기",
+      "rect": [
+       88,
+       136,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "라떼품절5000원오늘은 품절이에요",
+      "rect": [
+       88,
+       334,
+       384,
+       158
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "모카5500원담기",
+      "rect": [
+       88,
+       516,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "녹차4800원담기",
+      "rect": [
+       88,
+       714,
+       384,
+       174
+      ]
+     }
+    ],
+    "button": [
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       245,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       625,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       823,
+       72,
+       40
+      ]
+     }
+    ],
+    "footer": [
+     {
+      "tag": "footer",
+      "text": "우리구 커피로 1 · 전화 02-123-4567",
+      "rect": [
+       40,
+       928,
+       480,
+       20
+      ]
+     }
+    ],
+    "p": [
+     {
+      "tag": "p",
+      "text": "매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       88,
+       480,
+       24
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "4500원",
+      "rect": [
+       113,
+       201,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5000원",
+      "rect": [
+       113,
+       399,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "오늘은 품절이에요",
+      "rect": [
+       113,
+       443,
+       334,
+       24
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5500원",
+      "rect": [
+       113,
+       581,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "4800원",
+      "rect": [
+       113,
+       779,
+       334,
+       28
+      ]
+     }
+    ],
+    "h2": [
+     {
+      "tag": "h2",
+      "text": "아메리카노",
+      "rect": [
+       113,
+       161,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "라떼품절",
+      "rect": [
+       113,
+       359,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "모카",
+      "rect": [
+       113,
+       541,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "녹차",
+      "rect": [
+       113,
+       739,
+       334,
+       32
+      ]
+     }
+    ],
+    "main": [
+     {
+      "tag": "main",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요아메리카노4500원담기라떼품",
+      "rect": [
+       0,
+       0,
+       560,
+       988
+      ]
+     }
+    ],
+    "body": 988,
+    "unknown": []
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m174\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n\u001b[2m4:11:50 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[2m[console.error] \u001b[22mEach child in a list should have a unique \"key\" prop.\n\nCheck the render method of `MenuList`. See https://react.dev/link/warning-keys for more information.\n"
+  },
+  "e_zero1": {
+   "files": {
+    "App.tsx": "import Header from \"./components/Header\";\nimport MenuList from \"./components/MenuList\";\nimport Footer from \"./components/Footer\";\n\nfunction App() {\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <Header />\n      <MenuList />\n      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/Footer.tsx": "function Footer() {\n  return (\n    <footer className=\"mt-10 text-center text-sm text-amber-700\">\n      우리구 커피로 1 · 전화 02-123-4567\n    </footer>\n  );\n}\n\nexport default Footer;\n",
+    "components/Header.tsx": "export default function Header() {\n  return (\n    <header>\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <p className=\"mt-2 text-center text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n    </header>\n  );\n}\n",
+    "components/MenuCard.tsx": "import OrderButton from \"./OrderButton\";\n\ntype MenuCardProps = {\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n\nfunction MenuCard({ name, price, soldOut }: MenuCardProps) {\n  return (\n    <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n      <h2 className=\"text-2xl font-bold text-amber-900\">\n        {name}\n        {soldOut && (\n          <span className=\"ml-2 rounded-full bg-red-100 px-3 py-1 text-sm font-bold text-red-700\">\n            품절\n          </span>\n        )}\n      </h2>\n      <p className=\"mt-2 text-lg text-amber-700\">{price}원</p>\n      {soldOut ? (\n        <p className=\"mt-4 font-bold text-gray-400\">오늘은 품절이에요</p>\n      ) : (\n        <OrderButton />\n      )}\n    </div>\n  );\n}\n\nexport default MenuCard;\n",
+    "components/MenuList.tsx": "import MenuCard from \"./MenuCard\";\nimport { menus } from \"../data/menu\";\n\nfunction MenuList() {\n  const soldOutCount = menus.filter((m) => m.soldOut).length;\n\n  return (\n    <section>\n      {soldOutCount && (\n        <p className=\"mt-6 text-center text-lg font-bold text-amber-900\">\n          품절 메뉴 {soldOutCount}개\n        </p>\n      )}\n      {menus.map((m) => (\n        <MenuCard\n          key={m.id}\n          name={m.name}\n          price={m.price}\n          soldOut={m.soldOut}\n        />\n      ))}\n    </section>\n  );\n}\n\nexport default MenuList;\n",
+    "components/OrderButton.tsx": "function OrderButton() {\n  return (\n    <button className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\">\n      담기\n    </button>\n  );\n}\n\nexport default OrderButton;\n",
+    "data/menu.ts": "export type Menu = {\n  id: number;\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n\nexport const menus: Menu[] = [\n  { id: 1, name: \"아메리카노\", price: 4500, soldOut: false },\n  { id: 2, name: \"라떼\", price: 5000, soldOut: true },\n  { id: 3, name: \"모카\", price: 5500, soldOut: false },\n  { id: 4, name: \"녹차\", price: 4800, soldOut: false },\n];\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "console": [
+    {
+     "type": "debug",
+     "text": "[vite] connecting..."
+    },
+    {
+     "type": "debug",
+     "text": "[vite] connected."
+    },
+    {
+     "type": "info",
+     "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+    }
+   ],
+   "dom": {
+    "li": [],
+    "span": [
+     {
+      "tag": "span",
+      "text": "품절",
+      "rect": [
+       169,
+       418,
+       52,
+       25
+      ]
+     }
+    ],
+    "input": [],
+    "h1": [
+     {
+      "tag": "h1",
+      "text": "우리 카페 메뉴",
+      "rect": [
+       40,
+       40,
+       480,
+       40
+      ]
+     }
+    ],
+    "header": [
+     {
+      "tag": "header",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       40,
+       480,
+       72
+      ]
+     }
+    ],
+    "section": [
+     {
+      "tag": "section",
+      "text": "품절 메뉴 1개아메리카노4500원담기라떼품절5000원오늘은 품절이에요모카",
+      "rect": [
+       40,
+       136,
+       480,
+       804
+      ]
+     }
+    ],
+    "card": [
+     {
+      "tag": "div",
+      "text": "아메리카노4500원담기",
+      "rect": [
+       88,
+       188,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "라떼품절5000원오늘은 품절이에요",
+      "rect": [
+       88,
+       386,
+       384,
+       158
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "모카5500원담기",
+      "rect": [
+       88,
+       568,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "녹차4800원담기",
+      "rect": [
+       88,
+       766,
+       384,
+       174
+      ]
+     }
+    ],
+    "button": [
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       297,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       677,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       875,
+       72,
+       40
+      ]
+     }
+    ],
+    "footer": [
+     {
+      "tag": "footer",
+      "text": "우리구 커피로 1 · 전화 02-123-4567",
+      "rect": [
+       40,
+       980,
+       480,
+       20
+      ]
+     }
+    ],
+    "p": [
+     {
+      "tag": "p",
+      "text": "매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       88,
+       480,
+       24
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "품절 메뉴 1개",
+      "rect": [
+       40,
+       136,
+       480,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "4500원",
+      "rect": [
+       113,
+       253,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5000원",
+      "rect": [
+       113,
+       451,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "오늘은 품절이에요",
+      "rect": [
+       113,
+       495,
+       334,
+       24
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5500원",
+      "rect": [
+       113,
+       633,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "4800원",
+      "rect": [
+       113,
+       831,
+       334,
+       28
+      ]
+     }
+    ],
+    "h2": [
+     {
+      "tag": "h2",
+      "text": "아메리카노",
+      "rect": [
+       113,
+       213,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "라떼품절",
+      "rect": [
+       113,
+       411,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "모카",
+      "rect": [
+       113,
+       593,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "녹차",
+      "rect": [
+       113,
+       791,
+       334,
+       32
+      ]
+     }
+    ],
+    "main": [
+     {
+      "tag": "main",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요품절 메뉴 1개아메리카노45",
+      "rect": [
+       0,
+       0,
+       560,
+       1040
+      ]
+     }
+    ],
+    "body": 1040,
+    "unknown": []
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m179\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+  },
+  "e_zero0": {
+   "files": {
+    "App.tsx": "import Header from \"./components/Header\";\nimport MenuList from \"./components/MenuList\";\nimport Footer from \"./components/Footer\";\n\nfunction App() {\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <Header />\n      <MenuList />\n      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/Footer.tsx": "function Footer() {\n  return (\n    <footer className=\"mt-10 text-center text-sm text-amber-700\">\n      우리구 커피로 1 · 전화 02-123-4567\n    </footer>\n  );\n}\n\nexport default Footer;\n",
+    "components/Header.tsx": "export default function Header() {\n  return (\n    <header>\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <p className=\"mt-2 text-center text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n    </header>\n  );\n}\n",
+    "components/MenuCard.tsx": "import OrderButton from \"./OrderButton\";\n\ntype MenuCardProps = {\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n\nfunction MenuCard({ name, price, soldOut }: MenuCardProps) {\n  return (\n    <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n      <h2 className=\"text-2xl font-bold text-amber-900\">\n        {name}\n        {soldOut && (\n          <span className=\"ml-2 rounded-full bg-red-100 px-3 py-1 text-sm font-bold text-red-700\">\n            품절\n          </span>\n        )}\n      </h2>\n      <p className=\"mt-2 text-lg text-amber-700\">{price}원</p>\n      {soldOut ? (\n        <p className=\"mt-4 font-bold text-gray-400\">오늘은 품절이에요</p>\n      ) : (\n        <OrderButton />\n      )}\n    </div>\n  );\n}\n\nexport default MenuCard;\n",
+    "components/MenuList.tsx": "import MenuCard from \"./MenuCard\";\nimport { menus } from \"../data/menu\";\n\nfunction MenuList() {\n  const soldOutCount = menus.filter((m) => m.soldOut).length;\n\n  return (\n    <section>\n      {soldOutCount && (\n        <p className=\"mt-6 text-center text-lg font-bold text-amber-900\">\n          품절 메뉴 {soldOutCount}개\n        </p>\n      )}\n      {menus.map((m) => (\n        <MenuCard\n          key={m.id}\n          name={m.name}\n          price={m.price}\n          soldOut={m.soldOut}\n        />\n      ))}\n    </section>\n  );\n}\n\nexport default MenuList;\n",
+    "components/OrderButton.tsx": "function OrderButton() {\n  return (\n    <button className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\">\n      담기\n    </button>\n  );\n}\n\nexport default OrderButton;\n",
+    "data/menu.ts": "export type Menu = {\n  id: number;\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n\nexport const menus: Menu[] = [\n  { id: 1, name: \"아메리카노\", price: 4500, soldOut: false },\n  { id: 2, name: \"라떼\", price: 5000, soldOut: false },\n  { id: 3, name: \"모카\", price: 5500, soldOut: false },\n  { id: 4, name: \"녹차\", price: 4800, soldOut: false },\n];\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "console": [
+    {
+     "type": "debug",
+     "text": "[vite] connecting..."
+    },
+    {
+     "type": "debug",
+     "text": "[vite] connected."
+    },
+    {
+     "type": "info",
+     "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+    }
+   ],
+   "dom": {
+    "li": [],
+    "span": [],
+    "input": [],
+    "h1": [
+     {
+      "tag": "h1",
+      "text": "우리 카페 메뉴",
+      "rect": [
+       40,
+       40,
+       480,
+       40
+      ]
+     }
+    ],
+    "header": [
+     {
+      "tag": "header",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       40,
+       480,
+       72
+      ]
+     }
+    ],
+    "section": [
+     {
+      "tag": "section",
+      "text": "0아메리카노4500원담기라떼5000원담기모카5500원담기녹차4800원담기",
+      "rect": [
+       40,
+       112,
+       480,
+       816
+      ]
+     }
+    ],
+    "card": [
+     {
+      "tag": "div",
+      "text": "아메리카노4500원담기",
+      "rect": [
+       88,
+       160,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "라떼5000원담기",
+      "rect": [
+       88,
+       358,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "모카5500원담기",
+      "rect": [
+       88,
+       556,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "녹차4800원담기",
+      "rect": [
+       88,
+       754,
+       384,
+       174
+      ]
+     }
+    ],
+    "button": [
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       269,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       467,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       665,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       863,
+       72,
+       40
+      ]
+     }
+    ],
+    "footer": [
+     {
+      "tag": "footer",
+      "text": "우리구 커피로 1 · 전화 02-123-4567",
+      "rect": [
+       40,
+       968,
+       480,
+       20
+      ]
+     }
+    ],
+    "p": [
+     {
+      "tag": "p",
+      "text": "매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       88,
+       480,
+       24
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "4500원",
+      "rect": [
+       113,
+       225,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5000원",
+      "rect": [
+       113,
+       423,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5500원",
+      "rect": [
+       113,
+       621,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "4800원",
+      "rect": [
+       113,
+       819,
+       334,
+       28
+      ]
+     }
+    ],
+    "h2": [
+     {
+      "tag": "h2",
+      "text": "아메리카노",
+      "rect": [
+       113,
+       185,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "라떼",
+      "rect": [
+       113,
+       383,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "모카",
+      "rect": [
+       113,
+       581,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "녹차",
+      "rect": [
+       113,
+       779,
+       334,
+       32
+      ]
+     }
+    ],
+    "main": [
+     {
+      "tag": "main",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요0아메리카노4500원담기라떼",
+      "rect": [
+       0,
+       0,
+       560,
+       1028
+      ]
+     }
+    ],
+    "body": 1028,
+    "unknown": []
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m217\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+  },
+  "e_zero_fix": {
+   "files": {
+    "App.tsx": "import Header from \"./components/Header\";\nimport MenuList from \"./components/MenuList\";\nimport Footer from \"./components/Footer\";\n\nfunction App() {\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <Header />\n      <MenuList />\n      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/Footer.tsx": "function Footer() {\n  return (\n    <footer className=\"mt-10 text-center text-sm text-amber-700\">\n      우리구 커피로 1 · 전화 02-123-4567\n    </footer>\n  );\n}\n\nexport default Footer;\n",
+    "components/Header.tsx": "export default function Header() {\n  return (\n    <header>\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <p className=\"mt-2 text-center text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n    </header>\n  );\n}\n",
+    "components/MenuCard.tsx": "import OrderButton from \"./OrderButton\";\n\ntype MenuCardProps = {\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n\nfunction MenuCard({ name, price, soldOut }: MenuCardProps) {\n  return (\n    <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n      <h2 className=\"text-2xl font-bold text-amber-900\">\n        {name}\n        {soldOut && (\n          <span className=\"ml-2 rounded-full bg-red-100 px-3 py-1 text-sm font-bold text-red-700\">\n            품절\n          </span>\n        )}\n      </h2>\n      <p className=\"mt-2 text-lg text-amber-700\">{price}원</p>\n      {soldOut ? (\n        <p className=\"mt-4 font-bold text-gray-400\">오늘은 품절이에요</p>\n      ) : (\n        <OrderButton />\n      )}\n    </div>\n  );\n}\n\nexport default MenuCard;\n",
+    "components/MenuList.tsx": "import MenuCard from \"./MenuCard\";\nimport { menus } from \"../data/menu\";\n\nfunction MenuList() {\n  const soldOutCount = menus.filter((m) => m.soldOut).length;\n\n  return (\n    <section>\n      {soldOutCount > 0 && (\n        <p className=\"mt-6 text-center text-lg font-bold text-amber-900\">\n          품절 메뉴 {soldOutCount}개\n        </p>\n      )}\n      {menus.map((m) => (\n        <MenuCard\n          key={m.id}\n          name={m.name}\n          price={m.price}\n          soldOut={m.soldOut}\n        />\n      ))}\n    </section>\n  );\n}\n\nexport default MenuList;\n",
+    "components/OrderButton.tsx": "function OrderButton() {\n  return (\n    <button className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\">\n      담기\n    </button>\n  );\n}\n\nexport default OrderButton;\n",
+    "data/menu.ts": "export type Menu = {\n  id: number;\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n\nexport const menus: Menu[] = [\n  { id: 1, name: \"아메리카노\", price: 4500, soldOut: false },\n  { id: 2, name: \"라떼\", price: 5000, soldOut: false },\n  { id: 3, name: \"모카\", price: 5500, soldOut: false },\n  { id: 4, name: \"녹차\", price: 4800, soldOut: false },\n];\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "console": [
+    {
+     "type": "debug",
+     "text": "[vite] connecting..."
+    },
+    {
+     "type": "debug",
+     "text": "[vite] connected."
+    },
+    {
+     "type": "info",
+     "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+    }
+   ],
+   "dom": {
+    "li": [],
+    "span": [],
+    "input": [],
+    "h1": [
+     {
+      "tag": "h1",
+      "text": "우리 카페 메뉴",
+      "rect": [
+       40,
+       40,
+       480,
+       40
+      ]
+     }
+    ],
+    "header": [
+     {
+      "tag": "header",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       40,
+       480,
+       72
+      ]
+     }
+    ],
+    "section": [
+     {
+      "tag": "section",
+      "text": "아메리카노4500원담기라떼5000원담기모카5500원담기녹차4800원담기",
+      "rect": [
+       40,
+       136,
+       480,
+       768
+      ]
+     }
+    ],
+    "card": [
+     {
+      "tag": "div",
+      "text": "아메리카노4500원담기",
+      "rect": [
+       88,
+       136,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "라떼5000원담기",
+      "rect": [
+       88,
+       334,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "모카5500원담기",
+      "rect": [
+       88,
+       532,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "녹차4800원담기",
+      "rect": [
+       88,
+       730,
+       384,
+       174
+      ]
+     }
+    ],
+    "button": [
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       245,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       443,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       641,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       839,
+       72,
+       40
+      ]
+     }
+    ],
+    "footer": [
+     {
+      "tag": "footer",
+      "text": "우리구 커피로 1 · 전화 02-123-4567",
+      "rect": [
+       40,
+       944,
+       480,
+       20
+      ]
+     }
+    ],
+    "p": [
+     {
+      "tag": "p",
+      "text": "매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       88,
+       480,
+       24
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "4500원",
+      "rect": [
+       113,
+       201,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5000원",
+      "rect": [
+       113,
+       399,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5500원",
+      "rect": [
+       113,
+       597,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "4800원",
+      "rect": [
+       113,
+       795,
+       334,
+       28
+      ]
+     }
+    ],
+    "h2": [
+     {
+      "tag": "h2",
+      "text": "아메리카노",
+      "rect": [
+       113,
+       161,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "라떼",
+      "rect": [
+       113,
+       359,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "모카",
+      "rect": [
+       113,
+       557,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "녹차",
+      "rect": [
+       113,
+       755,
+       334,
+       32
+      ]
+     }
+    ],
+    "main": [
+     {
+      "tag": "main",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요아메리카노4500원담기라떼5",
+      "rect": [
+       0,
+       0,
+       560,
+       1004
+      ]
+     }
+    ],
+    "body": 1004,
+    "unknown": []
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m205\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+  },
+  "x_dessert": {
+   "files": {
+    "App.tsx": "import Header from \"./components/Header\";\nimport MenuList from \"./components/MenuList\";\nimport DessertList from \"./components/DessertList\";\nimport Footer from \"./components/Footer\";\n\nfunction App() {\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <Header />\n      <MenuList />\n      <DessertList />\n      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/DessertList.tsx": "import MenuCard from \"./MenuCard\";\nimport { desserts } from \"../data/menu\";\n\nfunction DessertList() {\n  return (\n    <section>\n      <h2 className=\"mt-10 text-center text-3xl font-bold text-amber-900\">\n        디저트\n      </h2>\n      {desserts.map((m) => (\n        <MenuCard\n          key={m.id}\n          name={m.name}\n          price={m.price}\n          soldOut={m.soldOut}\n        />\n      ))}\n    </section>\n  );\n}\n\nexport default DessertList;\n",
+    "components/Footer.tsx": "function Footer() {\n  return (\n    <footer className=\"mt-10 text-center text-sm text-amber-700\">\n      우리구 커피로 1 · 전화 02-123-4567\n    </footer>\n  );\n}\n\nexport default Footer;\n",
+    "components/Header.tsx": "export default function Header() {\n  return (\n    <header>\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <p className=\"mt-2 text-center text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n    </header>\n  );\n}\n",
+    "components/MenuCard.tsx": "import OrderButton from \"./OrderButton\";\n\ntype MenuCardProps = {\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n\nfunction MenuCard({ name, price, soldOut }: MenuCardProps) {\n  return (\n    <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n      <h2 className=\"text-2xl font-bold text-amber-900\">\n        {name}\n        {soldOut && (\n          <span className=\"ml-2 rounded-full bg-red-100 px-3 py-1 text-sm font-bold text-red-700\">\n            품절\n          </span>\n        )}\n      </h2>\n      <p className=\"mt-2 text-lg text-amber-700\">{price}원</p>\n      {soldOut ? (\n        <p className=\"mt-4 font-bold text-gray-400\">오늘은 품절이에요</p>\n      ) : (\n        <OrderButton />\n      )}\n    </div>\n  );\n}\n\nexport default MenuCard;\n",
+    "components/MenuList.tsx": "import MenuCard from \"./MenuCard\";\nimport { menus } from \"../data/menu\";\n\nfunction MenuList() {\n  return (\n    <section>\n      {menus.map((m) => (\n        <MenuCard\n          key={m.id}\n          name={m.name}\n          price={m.price}\n          soldOut={m.soldOut}\n        />\n      ))}\n    </section>\n  );\n}\n\nexport default MenuList;\n",
+    "components/OrderButton.tsx": "function OrderButton() {\n  return (\n    <button className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\">\n      담기\n    </button>\n  );\n}\n\nexport default OrderButton;\n",
+    "data/menu.ts": "export type Menu = {\n  id: number;\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n\nexport const menus: Menu[] = [\n  { id: 1, name: \"아메리카노\", price: 4500, soldOut: false },\n  { id: 2, name: \"라떼\", price: 5000, soldOut: true },\n  { id: 3, name: \"모카\", price: 5500, soldOut: false },\n  { id: 4, name: \"녹차\", price: 4800, soldOut: false },\n];\n\nexport const desserts: Menu[] = [\n  { id: 101, name: \"치즈케이크\", price: 6000, soldOut: false },\n  { id: 102, name: \"쿠키\", price: 3000, soldOut: false },\n];\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "console": [
+    {
+     "type": "debug",
+     "text": "[vite] connecting..."
+    },
+    {
+     "type": "info",
+     "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+    },
+    {
+     "type": "debug",
+     "text": "[vite] connected."
+    }
+   ],
+   "dom": {
+    "li": [],
+    "span": [
+     {
+      "tag": "span",
+      "text": "품절",
+      "rect": [
+       169,
+       366,
+       52,
+       25
+      ]
+     }
+    ],
+    "input": [],
+    "h1": [
+     {
+      "tag": "h1",
+      "text": "우리 카페 메뉴",
+      "rect": [
+       40,
+       40,
+       480,
+       40
+      ]
+     }
+    ],
+    "header": [
+     {
+      "tag": "header",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       40,
+       480,
+       72
+      ]
+     }
+    ],
+    "section": [
+     {
+      "tag": "section",
+      "text": "아메리카노4500원담기라떼품절5000원오늘은 품절이에요모카5500원담기녹",
+      "rect": [
+       40,
+       136,
+       480,
+       752
+      ]
+     },
+     {
+      "tag": "section",
+      "text": "디저트치즈케이크6000원담기쿠키3000원담기",
+      "rect": [
+       40,
+       928,
+       480,
+       432
+      ]
+     }
+    ],
+    "card": [
+     {
+      "tag": "div",
+      "text": "아메리카노4500원담기",
+      "rect": [
+       88,
+       136,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "라떼품절5000원오늘은 품절이에요",
+      "rect": [
+       88,
+       334,
+       384,
+       158
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "모카5500원담기",
+      "rect": [
+       88,
+       516,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "녹차4800원담기",
+      "rect": [
+       88,
+       714,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "치즈케이크6000원담기",
+      "rect": [
+       88,
+       988,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "쿠키3000원담기",
+      "rect": [
+       88,
+       1186,
+       384,
+       174
+      ]
+     }
+    ],
+    "button": [
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       245,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       625,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       823,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       1097,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       1295,
+       72,
+       40
+      ]
+     }
+    ],
+    "footer": [
+     {
+      "tag": "footer",
+      "text": "우리구 커피로 1 · 전화 02-123-4567",
+      "rect": [
+       40,
+       1400,
+       480,
+       20
+      ]
+     }
+    ],
+    "p": [
+     {
+      "tag": "p",
+      "text": "매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       88,
+       480,
+       24
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "4500원",
+      "rect": [
+       113,
+       201,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5000원",
+      "rect": [
+       113,
+       399,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "오늘은 품절이에요",
+      "rect": [
+       113,
+       443,
+       334,
+       24
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5500원",
+      "rect": [
+       113,
+       581,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "4800원",
+      "rect": [
+       113,
+       779,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "6000원",
+      "rect": [
+       113,
+       1053,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "3000원",
+      "rect": [
+       113,
+       1251,
+       334,
+       28
+      ]
+     }
+    ],
+    "h2": [
+     {
+      "tag": "h2",
+      "text": "아메리카노",
+      "rect": [
+       113,
+       161,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "라떼품절",
+      "rect": [
+       113,
+       359,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "모카",
+      "rect": [
+       113,
+       541,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "녹차",
+      "rect": [
+       113,
+       739,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "디저트",
+      "rect": [
+       40,
+       928,
+       480,
+       36
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "치즈케이크",
+      "rect": [
+       113,
+       1013,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "쿠키",
+      "rect": [
+       113,
+       1211,
+       334,
+       32
+      ]
+     }
+    ],
+    "main": [
+     {
+      "tag": "main",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요아메리카노4500원담기라떼품",
+      "rect": [
+       0,
+       0,
+       560,
+       1460
+      ]
+     }
+    ],
+    "body": 1460,
+    "unknown": []
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m147\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+  },
+  "x_notice": {
+   "files": {
+    "App.tsx": "import Header from \"./components/Header\";\nimport Notice from \"./components/Notice\";\nimport MenuList from \"./components/MenuList\";\nimport Footer from \"./components/Footer\";\n\nfunction App() {\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <Header />\n      <Notice />\n      <MenuList />\n      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/Footer.tsx": "function Footer() {\n  return (\n    <footer className=\"mt-10 text-center text-sm text-amber-700\">\n      우리구 커피로 1 · 전화 02-123-4567\n    </footer>\n  );\n}\n\nexport default Footer;\n",
+    "components/Header.tsx": "export default function Header() {\n  return (\n    <header>\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <p className=\"mt-2 text-center text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n    </header>\n  );\n}\n",
+    "components/MenuCard.tsx": "import OrderButton from \"./OrderButton\";\n\ntype MenuCardProps = {\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n\nfunction MenuCard({ name, price, soldOut }: MenuCardProps) {\n  return (\n    <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n      <h2 className=\"text-2xl font-bold text-amber-900\">\n        {name}\n        {soldOut && (\n          <span className=\"ml-2 rounded-full bg-red-100 px-3 py-1 text-sm font-bold text-red-700\">\n            품절\n          </span>\n        )}\n      </h2>\n      <p className=\"mt-2 text-lg text-amber-700\">{price}원</p>\n      {soldOut ? (\n        <p className=\"mt-4 font-bold text-gray-400\">오늘은 품절이에요</p>\n      ) : (\n        <OrderButton />\n      )}\n    </div>\n  );\n}\n\nexport default MenuCard;\n",
+    "components/MenuList.tsx": "import MenuCard from \"./MenuCard\";\nimport { menus } from \"../data/menu\";\n\nfunction MenuList() {\n  return (\n    <section>\n      {menus.map((m) => (\n        <MenuCard\n          key={m.id}\n          name={m.name}\n          price={m.price}\n          soldOut={m.soldOut}\n        />\n      ))}\n    </section>\n  );\n}\n\nexport default MenuList;\n",
+    "components/Notice.tsx": "const notices = [\n  \"12월 25일은 쉬어요\",\n  \"텀블러를 가져오면 300원 빼 드려요\",\n  \"디카페인으로 바꿀 수 있어요\",\n];\n\nfunction Notice() {\n  return (\n    <ul className=\"mx-auto mt-6 max-w-sm rounded-2xl bg-amber-100 p-6 text-amber-900\">\n      {notices.map((text) => (\n        <li key={text}>· {text}</li>\n      ))}\n    </ul>\n  );\n}\n\nexport default Notice;\n",
+    "components/OrderButton.tsx": "function OrderButton() {\n  return (\n    <button className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\">\n      담기\n    </button>\n  );\n}\n\nexport default OrderButton;\n",
+    "data/menu.ts": "export type Menu = {\n  id: number;\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n\nexport const menus: Menu[] = [\n  { id: 1, name: \"아메리카노\", price: 4500, soldOut: false },\n  { id: 2, name: \"라떼\", price: 5000, soldOut: true },\n  { id: 3, name: \"모카\", price: 5500, soldOut: false },\n  { id: 4, name: \"녹차\", price: 4800, soldOut: false },\n];\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "console": [
+    {
+     "type": "debug",
+     "text": "[vite] connecting..."
+    },
+    {
+     "type": "info",
+     "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+    },
+    {
+     "type": "debug",
+     "text": "[vite] connected."
+    }
+   ],
+   "dom": {
+    "li": [
+     {
+      "tag": "li",
+      "text": "· 12월 25일은 쉬어요",
+      "rect": [
+       112,
+       160,
+       336,
+       24
+      ]
+     },
+     {
+      "tag": "li",
+      "text": "· 텀블러를 가져오면 300원 빼 드려요",
+      "rect": [
+       112,
+       184,
+       336,
+       24
+      ]
+     },
+     {
+      "tag": "li",
+      "text": "· 디카페인으로 바꿀 수 있어요",
+      "rect": [
+       112,
+       208,
+       336,
+       24
+      ]
+     }
+    ],
+    "span": [
+     {
+      "tag": "span",
+      "text": "품절",
+      "rect": [
+       169,
+       510,
+       52,
+       25
+      ]
+     }
+    ],
+    "input": [],
+    "h1": [
+     {
+      "tag": "h1",
+      "text": "우리 카페 메뉴",
+      "rect": [
+       40,
+       40,
+       480,
+       40
+      ]
+     }
+    ],
+    "header": [
+     {
+      "tag": "header",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       40,
+       480,
+       72
+      ]
+     }
+    ],
+    "section": [
+     {
+      "tag": "section",
+      "text": "아메리카노4500원담기라떼품절5000원오늘은 품절이에요모카5500원담기녹",
+      "rect": [
+       40,
+       280,
+       480,
+       752
+      ]
+     }
+    ],
+    "card": [
+     {
+      "tag": "div",
+      "text": "아메리카노4500원담기",
+      "rect": [
+       88,
+       280,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "라떼품절5000원오늘은 품절이에요",
+      "rect": [
+       88,
+       478,
+       384,
+       158
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "모카5500원담기",
+      "rect": [
+       88,
+       660,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "녹차4800원담기",
+      "rect": [
+       88,
+       858,
+       384,
+       174
+      ]
+     }
+    ],
+    "button": [
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       389,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       769,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       967,
+       72,
+       40
+      ]
+     }
+    ],
+    "footer": [
+     {
+      "tag": "footer",
+      "text": "우리구 커피로 1 · 전화 02-123-4567",
+      "rect": [
+       40,
+       1072,
+       480,
+       20
+      ]
+     }
+    ],
+    "p": [
+     {
+      "tag": "p",
+      "text": "매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       88,
+       480,
+       24
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "4500원",
+      "rect": [
+       113,
+       345,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5000원",
+      "rect": [
+       113,
+       543,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "오늘은 품절이에요",
+      "rect": [
+       113,
+       587,
+       334,
+       24
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5500원",
+      "rect": [
+       113,
+       725,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "4800원",
+      "rect": [
+       113,
+       923,
+       334,
+       28
+      ]
+     }
+    ],
+    "h2": [
+     {
+      "tag": "h2",
+      "text": "아메리카노",
+      "rect": [
+       113,
+       305,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "라떼품절",
+      "rect": [
+       113,
+       503,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "모카",
+      "rect": [
+       113,
+       685,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "녹차",
+      "rect": [
+       113,
+       883,
+       334,
+       32
+      ]
+     }
+    ],
+    "main": [
+     {
+      "tag": "main",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요· 12월 25일은 쉬어요·",
+      "rect": [
+       0,
+       0,
+       560,
+       1132
+      ]
+     }
+    ],
+    "body": 1132,
+    "unknown": []
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m160\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+  },
+  "x_count": {
+   "files": {
+    "App.tsx": "import Header from \"./components/Header\";\nimport MenuList from \"./components/MenuList\";\nimport Footer from \"./components/Footer\";\n\nfunction App() {\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <Header />\n      <MenuList />\n      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/Footer.tsx": "function Footer() {\n  return (\n    <footer className=\"mt-10 text-center text-sm text-amber-700\">\n      우리구 커피로 1 · 전화 02-123-4567\n    </footer>\n  );\n}\n\nexport default Footer;\n",
+    "components/Header.tsx": "export default function Header() {\n  return (\n    <header>\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <p className=\"mt-2 text-center text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n    </header>\n  );\n}\n",
+    "components/MenuCard.tsx": "import OrderButton from \"./OrderButton\";\n\ntype MenuCardProps = {\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n\nfunction MenuCard({ name, price, soldOut }: MenuCardProps) {\n  return (\n    <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n      <h2 className=\"text-2xl font-bold text-amber-900\">\n        {name}\n        {soldOut && (\n          <span className=\"ml-2 rounded-full bg-red-100 px-3 py-1 text-sm font-bold text-red-700\">\n            품절\n          </span>\n        )}\n      </h2>\n      <p className=\"mt-2 text-lg text-amber-700\">{price}원</p>\n      {soldOut ? (\n        <p className=\"mt-4 font-bold text-gray-400\">오늘은 품절이에요</p>\n      ) : (\n        <OrderButton />\n      )}\n    </div>\n  );\n}\n\nexport default MenuCard;\n",
+    "components/MenuList.tsx": "import MenuCard from \"./MenuCard\";\nimport { menus } from \"../data/menu\";\n\nfunction MenuList() {\n  const available = menus.filter((m) => !m.soldOut);\n\n  return (\n    <section>\n      <p className=\"mt-6 text-center text-lg font-bold text-amber-900\">\n        {available.length === 0\n          ? \"오늘은 모두 품절이에요\"\n          : `지금 주문할 수 있는 메뉴 ${available.length}개`}\n      </p>\n      {menus.map((m) => (\n        <MenuCard\n          key={m.id}\n          name={m.name}\n          price={m.price}\n          soldOut={m.soldOut}\n        />\n      ))}\n    </section>\n  );\n}\n\nexport default MenuList;\n",
+    "components/OrderButton.tsx": "function OrderButton() {\n  return (\n    <button className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\">\n      담기\n    </button>\n  );\n}\n\nexport default OrderButton;\n",
+    "data/menu.ts": "export type Menu = {\n  id: number;\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n\nexport const menus: Menu[] = [\n  { id: 1, name: \"아메리카노\", price: 4500, soldOut: false },\n  { id: 2, name: \"라떼\", price: 5000, soldOut: true },\n  { id: 3, name: \"모카\", price: 5500, soldOut: false },\n  { id: 4, name: \"녹차\", price: 4800, soldOut: false },\n];\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "console": [
+    {
+     "type": "debug",
+     "text": "[vite] connecting..."
+    },
+    {
+     "type": "debug",
+     "text": "[vite] connected."
+    },
+    {
+     "type": "info",
+     "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+    }
+   ],
+   "dom": {
+    "li": [],
+    "span": [
+     {
+      "tag": "span",
+      "text": "품절",
+      "rect": [
+       169,
+       418,
+       52,
+       25
+      ]
+     }
+    ],
+    "input": [],
+    "h1": [
+     {
+      "tag": "h1",
+      "text": "우리 카페 메뉴",
+      "rect": [
+       40,
+       40,
+       480,
+       40
+      ]
+     }
+    ],
+    "header": [
+     {
+      "tag": "header",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       40,
+       480,
+       72
+      ]
+     }
+    ],
+    "section": [
+     {
+      "tag": "section",
+      "text": "지금 주문할 수 있는 메뉴 3개아메리카노4500원담기라떼품절5000원오늘",
+      "rect": [
+       40,
+       136,
+       480,
+       804
+      ]
+     }
+    ],
+    "card": [
+     {
+      "tag": "div",
+      "text": "아메리카노4500원담기",
+      "rect": [
+       88,
+       188,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "라떼품절5000원오늘은 품절이에요",
+      "rect": [
+       88,
+       386,
+       384,
+       158
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "모카5500원담기",
+      "rect": [
+       88,
+       568,
+       384,
+       174
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "녹차4800원담기",
+      "rect": [
+       88,
+       766,
+       384,
+       174
+      ]
+     }
+    ],
+    "button": [
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       297,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       677,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       875,
+       72,
+       40
+      ]
+     }
+    ],
+    "footer": [
+     {
+      "tag": "footer",
+      "text": "우리구 커피로 1 · 전화 02-123-4567",
+      "rect": [
+       40,
+       980,
+       480,
+       20
+      ]
+     }
+    ],
+    "p": [
+     {
+      "tag": "p",
+      "text": "매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       88,
+       480,
+       24
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "지금 주문할 수 있는 메뉴 3개",
+      "rect": [
+       40,
+       136,
+       480,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "4500원",
+      "rect": [
+       113,
+       253,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5000원",
+      "rect": [
+       113,
+       451,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "오늘은 품절이에요",
+      "rect": [
+       113,
+       495,
+       334,
+       24
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5500원",
+      "rect": [
+       113,
+       633,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "4800원",
+      "rect": [
+       113,
+       831,
+       334,
+       28
+      ]
+     }
+    ],
+    "h2": [
+     {
+      "tag": "h2",
+      "text": "아메리카노",
+      "rect": [
+       113,
+       213,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "라떼품절",
+      "rect": [
+       113,
+       411,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "모카",
+      "rect": [
+       113,
+       593,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "녹차",
+      "rect": [
+       113,
+       791,
+       334,
+       32
+      ]
+     }
+    ],
+    "main": [
+     {
+      "tag": "main",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요지금 주문할 수 있는 메뉴 ",
+      "rect": [
+       0,
+       0,
+       560,
+       1040
+      ]
+     }
+    ],
+    "body": 1040,
+    "unknown": []
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m162\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+  },
+  "x_count0": {
+   "files": {
+    "App.tsx": "import Header from \"./components/Header\";\nimport MenuList from \"./components/MenuList\";\nimport Footer from \"./components/Footer\";\n\nfunction App() {\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <Header />\n      <MenuList />\n      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/Footer.tsx": "function Footer() {\n  return (\n    <footer className=\"mt-10 text-center text-sm text-amber-700\">\n      우리구 커피로 1 · 전화 02-123-4567\n    </footer>\n  );\n}\n\nexport default Footer;\n",
+    "components/Header.tsx": "export default function Header() {\n  return (\n    <header>\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <p className=\"mt-2 text-center text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n    </header>\n  );\n}\n",
+    "components/MenuCard.tsx": "import OrderButton from \"./OrderButton\";\n\ntype MenuCardProps = {\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n\nfunction MenuCard({ name, price, soldOut }: MenuCardProps) {\n  return (\n    <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n      <h2 className=\"text-2xl font-bold text-amber-900\">\n        {name}\n        {soldOut && (\n          <span className=\"ml-2 rounded-full bg-red-100 px-3 py-1 text-sm font-bold text-red-700\">\n            품절\n          </span>\n        )}\n      </h2>\n      <p className=\"mt-2 text-lg text-amber-700\">{price}원</p>\n      {soldOut ? (\n        <p className=\"mt-4 font-bold text-gray-400\">오늘은 품절이에요</p>\n      ) : (\n        <OrderButton />\n      )}\n    </div>\n  );\n}\n\nexport default MenuCard;\n",
+    "components/MenuList.tsx": "import MenuCard from \"./MenuCard\";\nimport { menus } from \"../data/menu\";\n\nfunction MenuList() {\n  const available = menus.filter((m) => !m.soldOut);\n\n  return (\n    <section>\n      <p className=\"mt-6 text-center text-lg font-bold text-amber-900\">\n        {available.length === 0\n          ? \"오늘은 모두 품절이에요\"\n          : `지금 주문할 수 있는 메뉴 ${available.length}개`}\n      </p>\n      {menus.map((m) => (\n        <MenuCard\n          key={m.id}\n          name={m.name}\n          price={m.price}\n          soldOut={m.soldOut}\n        />\n      ))}\n    </section>\n  );\n}\n\nexport default MenuList;\n",
+    "components/OrderButton.tsx": "function OrderButton() {\n  return (\n    <button className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\">\n      담기\n    </button>\n  );\n}\n\nexport default OrderButton;\n",
+    "data/menu.ts": "export type Menu = {\n  id: number;\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n\nexport const menus: Menu[] = [\n  { id: 1, name: \"아메리카노\", price: 4500, soldOut: true },\n  { id: 2, name: \"라떼\", price: 5000, soldOut: true },\n  { id: 3, name: \"모카\", price: 5500, soldOut: true },\n  { id: 4, name: \"녹차\", price: 4800, soldOut: true },\n];\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "console": [
+    {
+     "type": "debug",
+     "text": "[vite] connecting..."
+    },
+    {
+     "type": "debug",
+     "text": "[vite] connected."
+    },
+    {
+     "type": "info",
+     "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+    }
+   ],
+   "dom": {
+    "li": [],
+    "span": [
+     {
+      "tag": "span",
+      "text": "품절",
+      "rect": [
+       241,
+       220,
+       52,
+       25
+      ]
+     },
+     {
+      "tag": "span",
+      "text": "품절",
+      "rect": [
+       169,
+       402,
+       52,
+       25
+      ]
+     },
+     {
+      "tag": "span",
+      "text": "품절",
+      "rect": [
+       169,
+       584,
+       52,
+       25
+      ]
+     },
+     {
+      "tag": "span",
+      "text": "품절",
+      "rect": [
+       169,
+       766,
+       52,
+       25
+      ]
+     }
+    ],
+    "input": [],
+    "h1": [
+     {
+      "tag": "h1",
+      "text": "우리 카페 메뉴",
+      "rect": [
+       40,
+       40,
+       480,
+       40
+      ]
+     }
+    ],
+    "header": [
+     {
+      "tag": "header",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       40,
+       480,
+       72
+      ]
+     }
+    ],
+    "section": [
+     {
+      "tag": "section",
+      "text": "오늘은 모두 품절이에요아메리카노품절4500원오늘은 품절이에요라떼품절500",
+      "rect": [
+       40,
+       136,
+       480,
+       756
+      ]
+     }
+    ],
+    "card": [
+     {
+      "tag": "div",
+      "text": "아메리카노품절4500원오늘은 품절이에요",
+      "rect": [
+       88,
+       188,
+       384,
+       158
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "라떼품절5000원오늘은 품절이에요",
+      "rect": [
+       88,
+       370,
+       384,
+       158
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "모카품절5500원오늘은 품절이에요",
+      "rect": [
+       88,
+       552,
+       384,
+       158
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "녹차품절4800원오늘은 품절이에요",
+      "rect": [
+       88,
+       734,
+       384,
+       158
+      ]
+     }
+    ],
+    "button": [],
+    "footer": [
+     {
+      "tag": "footer",
+      "text": "우리구 커피로 1 · 전화 02-123-4567",
+      "rect": [
+       40,
+       932,
+       480,
+       20
+      ]
+     }
+    ],
+    "p": [
+     {
+      "tag": "p",
+      "text": "매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       88,
+       480,
+       24
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "오늘은 모두 품절이에요",
+      "rect": [
+       40,
+       136,
+       480,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "4500원",
+      "rect": [
+       113,
+       253,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "오늘은 품절이에요",
+      "rect": [
+       113,
+       297,
+       334,
+       24
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5000원",
+      "rect": [
+       113,
+       435,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "오늘은 품절이에요",
+      "rect": [
+       113,
+       479,
+       334,
+       24
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5500원",
+      "rect": [
+       113,
+       617,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "오늘은 품절이에요",
+      "rect": [
+       113,
+       661,
+       334,
+       24
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "4800원",
+      "rect": [
+       113,
+       799,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "오늘은 품절이에요",
+      "rect": [
+       113,
+       843,
+       334,
+       24
+      ]
+     }
+    ],
+    "h2": [
+     {
+      "tag": "h2",
+      "text": "아메리카노품절",
+      "rect": [
+       113,
+       213,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "라떼품절",
+      "rect": [
+       113,
+       395,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "모카품절",
+      "rect": [
+       113,
+       577,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "녹차품절",
+      "rect": [
+       113,
+       759,
+       334,
+       32
+      ]
+     }
+    ],
+    "main": [
+     {
+      "tag": "main",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요오늘은 모두 품절이에요아메리",
+      "rect": [
+       0,
+       0,
+       560,
+       992
+      ]
+     }
+    ],
+    "body": 992,
+    "unknown": []
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m147\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+  },
+  "idx_b": {
+   "files": {
+    "App.tsx": "import Header from \"./components/Header\";\nimport MenuList from \"./components/MenuList\";\nimport Footer from \"./components/Footer\";\n\nfunction App() {\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <Header />\n      <MenuList />\n      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/Footer.tsx": "function Footer() {\n  return (\n    <footer className=\"mt-10 text-center text-sm text-amber-700\">\n      우리구 커피로 1 · 전화 02-123-4567\n    </footer>\n  );\n}\n\nexport default Footer;\n",
+    "components/Header.tsx": "export default function Header() {\n  return (\n    <header>\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <p className=\"mt-2 text-center text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n    </header>\n  );\n}\n",
+    "components/MenuCard.tsx": "import OrderButton from \"./OrderButton\";\n\ntype MenuCardProps = {\n  name: string;\n  price: number;\n};\n\nfunction MenuCard({ name, price }: MenuCardProps) {\n  return (\n    <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n      <h2 className=\"text-2xl font-bold text-amber-900\">{name}</h2>\n      <p className=\"mt-2 text-lg text-amber-700\">{price}원</p>\n      <OrderButton />\n      <input\n        className=\"mt-4 w-full rounded-lg border border-amber-300 px-3 py-2\"\n        placeholder=\"요청 사항\"\n      />\n    </div>\n  );\n}\n\nexport default MenuCard;\n",
+    "components/MenuList.tsx": "import MenuCard from \"./MenuCard\";\nimport { menus } from \"../data/menu\";\n\nfunction MenuList() {\n  return (\n    <section>\n      {menus.map((m, index) => (\n        <MenuCard key={index} name={m.name} price={m.price} />\n      ))}\n    </section>\n  );\n}\n\nexport default MenuList;\n",
+    "components/OrderButton.tsx": "function OrderButton() {\n  return (\n    <button className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\">\n      담기\n    </button>\n  );\n}\n\nexport default OrderButton;\n",
+    "data/menu.ts": "export type Menu = {\n  id: number;\n  name: string;\n  price: number;\n};\n\nexport const menus: Menu[] = [\n  { id: 5, name: \"콜드브루\", price: 5000 },\n  { id: 1, name: \"아메리카노\", price: 4500 },\n  { id: 2, name: \"라떼\", price: 5000 },\n  { id: 3, name: \"모카\", price: 5500 },\n];\n"
+   },
+   "prettierError": {},
+   "from": "idx_a",
+   "console": [
+    {
+     "type": "debug",
+     "text": "[vite] connecting..."
+    },
+    {
+     "type": "debug",
+     "text": "[vite] connected."
+    },
+    {
+     "type": "info",
+     "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+    },
+    {
+     "type": "debug",
+     "text": "[vite] hot updated: /src/index.css"
+    },
+    {
+     "type": "debug",
+     "text": "[vite] hot updated: /src/components/MenuList.tsx"
+    }
+   ],
+   "domBefore": {
+    "li": [],
+    "span": [],
+    "input": [
+     {
+      "tag": "input",
+      "text": "",
+      "rect": [
+       113,
+       301,
+       334,
+       42
+      ]
+     },
+     {
+      "tag": "input",
+      "text": "",
+      "rect": [
+       113,
+       557,
+       334,
+       42
+      ]
+     },
+     {
+      "tag": "input",
+      "text": "",
+      "rect": [
+       113,
+       813,
+       334,
+       42
+      ]
+     }
+    ],
+    "h1": [
+     {
+      "tag": "h1",
+      "text": "우리 카페 메뉴",
+      "rect": [
+       40,
+       40,
+       480,
+       40
+      ]
+     }
+    ],
+    "header": [
+     {
+      "tag": "header",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       40,
+       480,
+       72
+      ]
+     }
+    ],
+    "section": [
+     {
+      "tag": "section",
+      "text": "아메리카노4500원담기라떼5000원담기모카5500원담기",
+      "rect": [
+       40,
+       136,
+       480,
+       744
+      ]
+     }
+    ],
+    "card": [
+     {
+      "tag": "div",
+      "text": "아메리카노4500원담기",
+      "rect": [
+       88,
+       136,
+       384,
+       232
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "라떼5000원담기",
+      "rect": [
+       88,
+       392,
+       384,
+       232
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "모카5500원담기",
+      "rect": [
+       88,
+       648,
+       384,
+       232
+      ]
+     }
+    ],
+    "button": [
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       245,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       501,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       757,
+       72,
+       40
+      ]
+     }
+    ],
+    "footer": [
+     {
+      "tag": "footer",
+      "text": "우리구 커피로 1 · 전화 02-123-4567",
+      "rect": [
+       40,
+       920,
+       480,
+       20
+      ]
+     }
+    ],
+    "p": [
+     {
+      "tag": "p",
+      "text": "매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       88,
+       480,
+       24
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "4500원",
+      "rect": [
+       113,
+       201,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5000원",
+      "rect": [
+       113,
+       457,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5500원",
+      "rect": [
+       113,
+       713,
+       334,
+       28
+      ]
+     }
+    ],
+    "h2": [
+     {
+      "tag": "h2",
+      "text": "아메리카노",
+      "rect": [
+       113,
+       161,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "라떼",
+      "rect": [
+       113,
+       417,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "모카",
+      "rect": [
+       113,
+       673,
+       334,
+       32
+      ]
+     }
+    ],
+    "main": [
+     {
+      "tag": "main",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요아메리카노4500원담기라떼5",
+      "rect": [
+       0,
+       0,
+       560,
+       980
+      ]
+     }
+    ],
+    "body": 980,
+    "unknown": []
+   },
+   "valuesBefore": [
+    "",
+    "얼음 적게",
+    ""
+   ],
+   "dom": {
+    "li": [],
+    "span": [],
+    "input": [
+     {
+      "tag": "input",
+      "text": "",
+      "rect": [
+       113,
+       301,
+       334,
+       42
+      ]
+     },
+     {
+      "tag": "input",
+      "text": "",
+      "rect": [
+       113,
+       557,
+       334,
+       42
+      ]
+     },
+     {
+      "tag": "input",
+      "text": "",
+      "rect": [
+       113,
+       813,
+       334,
+       42
+      ]
+     },
+     {
+      "tag": "input",
+      "text": "",
+      "rect": [
+       113,
+       1069,
+       334,
+       42
+      ]
+     }
+    ],
+    "h1": [
+     {
+      "tag": "h1",
+      "text": "우리 카페 메뉴",
+      "rect": [
+       40,
+       40,
+       480,
+       40
+      ]
+     }
+    ],
+    "header": [
+     {
+      "tag": "header",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       40,
+       480,
+       72
+      ]
+     }
+    ],
+    "section": [
+     {
+      "tag": "section",
+      "text": "콜드브루5000원담기아메리카노4500원담기라떼5000원담기모카5500원담",
+      "rect": [
+       40,
+       136,
+       480,
+       1000
+      ]
+     }
+    ],
+    "card": [
+     {
+      "tag": "div",
+      "text": "콜드브루5000원담기",
+      "rect": [
+       88,
+       136,
+       384,
+       232
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "아메리카노4500원담기",
+      "rect": [
+       88,
+       392,
+       384,
+       232
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "라떼5000원담기",
+      "rect": [
+       88,
+       648,
+       384,
+       232
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "모카5500원담기",
+      "rect": [
+       88,
+       904,
+       384,
+       232
+      ]
+     }
+    ],
+    "button": [
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       245,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       501,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       757,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       1013,
+       72,
+       40
+      ]
+     }
+    ],
+    "footer": [
+     {
+      "tag": "footer",
+      "text": "우리구 커피로 1 · 전화 02-123-4567",
+      "rect": [
+       40,
+       1176,
+       480,
+       20
+      ]
+     }
+    ],
+    "p": [
+     {
+      "tag": "p",
+      "text": "매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       88,
+       480,
+       24
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5000원",
+      "rect": [
+       113,
+       201,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "4500원",
+      "rect": [
+       113,
+       457,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5000원",
+      "rect": [
+       113,
+       713,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5500원",
+      "rect": [
+       113,
+       969,
+       334,
+       28
+      ]
+     }
+    ],
+    "h2": [
+     {
+      "tag": "h2",
+      "text": "콜드브루",
+      "rect": [
+       113,
+       161,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "아메리카노",
+      "rect": [
+       113,
+       417,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "라떼",
+      "rect": [
+       113,
+       673,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "모카",
+      "rect": [
+       113,
+       929,
+       334,
+       32
+      ]
+     }
+    ],
+    "main": [
+     {
+      "tag": "main",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요콜드브루5000원담기아메리카",
+      "rect": [
+       0,
+       0,
+       560,
+       1236
+      ]
+     }
+    ],
+    "body": 1236,
+    "unknown": []
+   },
+   "values": [
+    "",
+    "얼음 적게",
+    "",
+    ""
+   ],
+   "navigations": 1,
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m147\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n\u001b[2m4:12:23 AM\u001b[22m \u001b[36m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[90m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[32mhmr update \u001b[39m\u001b[2m/src/index.css, /src/components/MenuList.tsx\u001b[22m\n"
+  },
+  "id_b": {
+   "files": {
+    "App.tsx": "import Header from \"./components/Header\";\nimport MenuList from \"./components/MenuList\";\nimport Footer from \"./components/Footer\";\n\nfunction App() {\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <Header />\n      <MenuList />\n      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/Footer.tsx": "function Footer() {\n  return (\n    <footer className=\"mt-10 text-center text-sm text-amber-700\">\n      우리구 커피로 1 · 전화 02-123-4567\n    </footer>\n  );\n}\n\nexport default Footer;\n",
+    "components/Header.tsx": "export default function Header() {\n  return (\n    <header>\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <p className=\"mt-2 text-center text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n    </header>\n  );\n}\n",
+    "components/MenuCard.tsx": "import OrderButton from \"./OrderButton\";\n\ntype MenuCardProps = {\n  name: string;\n  price: number;\n};\n\nfunction MenuCard({ name, price }: MenuCardProps) {\n  return (\n    <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n      <h2 className=\"text-2xl font-bold text-amber-900\">{name}</h2>\n      <p className=\"mt-2 text-lg text-amber-700\">{price}원</p>\n      <OrderButton />\n      <input\n        className=\"mt-4 w-full rounded-lg border border-amber-300 px-3 py-2\"\n        placeholder=\"요청 사항\"\n      />\n    </div>\n  );\n}\n\nexport default MenuCard;\n",
+    "components/MenuList.tsx": "import MenuCard from \"./MenuCard\";\nimport { menus } from \"../data/menu\";\n\nfunction MenuList() {\n  return (\n    <section>\n      {menus.map((m) => (\n        <MenuCard key={m.id} name={m.name} price={m.price} />\n      ))}\n    </section>\n  );\n}\n\nexport default MenuList;\n",
+    "components/OrderButton.tsx": "function OrderButton() {\n  return (\n    <button className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\">\n      담기\n    </button>\n  );\n}\n\nexport default OrderButton;\n",
+    "data/menu.ts": "export type Menu = {\n  id: number;\n  name: string;\n  price: number;\n};\n\nexport const menus: Menu[] = [\n  { id: 5, name: \"콜드브루\", price: 5000 },\n  { id: 1, name: \"아메리카노\", price: 4500 },\n  { id: 2, name: \"라떼\", price: 5000 },\n  { id: 3, name: \"모카\", price: 5500 },\n];\n"
+   },
+   "prettierError": {},
+   "from": "id_a",
+   "console": [
+    {
+     "type": "debug",
+     "text": "[vite] connecting..."
+    },
+    {
+     "type": "debug",
+     "text": "[vite] connected."
+    },
+    {
+     "type": "info",
+     "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+    },
+    {
+     "type": "debug",
+     "text": "[vite] hot updated: /src/index.css"
+    },
+    {
+     "type": "debug",
+     "text": "[vite] hot updated: /src/components/MenuList.tsx"
+    }
+   ],
+   "domBefore": {
+    "li": [],
+    "span": [],
+    "input": [
+     {
+      "tag": "input",
+      "text": "",
+      "rect": [
+       113,
+       301,
+       334,
+       42
+      ]
+     },
+     {
+      "tag": "input",
+      "text": "",
+      "rect": [
+       113,
+       557,
+       334,
+       42
+      ]
+     },
+     {
+      "tag": "input",
+      "text": "",
+      "rect": [
+       113,
+       813,
+       334,
+       42
+      ]
+     }
+    ],
+    "h1": [
+     {
+      "tag": "h1",
+      "text": "우리 카페 메뉴",
+      "rect": [
+       40,
+       40,
+       480,
+       40
+      ]
+     }
+    ],
+    "header": [
+     {
+      "tag": "header",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       40,
+       480,
+       72
+      ]
+     }
+    ],
+    "section": [
+     {
+      "tag": "section",
+      "text": "아메리카노4500원담기라떼5000원담기모카5500원담기",
+      "rect": [
+       40,
+       136,
+       480,
+       744
+      ]
+     }
+    ],
+    "card": [
+     {
+      "tag": "div",
+      "text": "아메리카노4500원담기",
+      "rect": [
+       88,
+       136,
+       384,
+       232
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "라떼5000원담기",
+      "rect": [
+       88,
+       392,
+       384,
+       232
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "모카5500원담기",
+      "rect": [
+       88,
+       648,
+       384,
+       232
+      ]
+     }
+    ],
+    "button": [
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       245,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       501,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       757,
+       72,
+       40
+      ]
+     }
+    ],
+    "footer": [
+     {
+      "tag": "footer",
+      "text": "우리구 커피로 1 · 전화 02-123-4567",
+      "rect": [
+       40,
+       920,
+       480,
+       20
+      ]
+     }
+    ],
+    "p": [
+     {
+      "tag": "p",
+      "text": "매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       88,
+       480,
+       24
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "4500원",
+      "rect": [
+       113,
+       201,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5000원",
+      "rect": [
+       113,
+       457,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5500원",
+      "rect": [
+       113,
+       713,
+       334,
+       28
+      ]
+     }
+    ],
+    "h2": [
+     {
+      "tag": "h2",
+      "text": "아메리카노",
+      "rect": [
+       113,
+       161,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "라떼",
+      "rect": [
+       113,
+       417,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "모카",
+      "rect": [
+       113,
+       673,
+       334,
+       32
+      ]
+     }
+    ],
+    "main": [
+     {
+      "tag": "main",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요아메리카노4500원담기라떼5",
+      "rect": [
+       0,
+       0,
+       560,
+       980
+      ]
+     }
+    ],
+    "body": 980,
+    "unknown": []
+   },
+   "valuesBefore": [
+    "",
+    "얼음 적게",
+    ""
+   ],
+   "dom": {
+    "li": [],
+    "span": [],
+    "input": [
+     {
+      "tag": "input",
+      "text": "",
+      "rect": [
+       113,
+       301,
+       334,
+       42
+      ]
+     },
+     {
+      "tag": "input",
+      "text": "",
+      "rect": [
+       113,
+       557,
+       334,
+       42
+      ]
+     },
+     {
+      "tag": "input",
+      "text": "",
+      "rect": [
+       113,
+       813,
+       334,
+       42
+      ]
+     },
+     {
+      "tag": "input",
+      "text": "",
+      "rect": [
+       113,
+       1069,
+       334,
+       42
+      ]
+     }
+    ],
+    "h1": [
+     {
+      "tag": "h1",
+      "text": "우리 카페 메뉴",
+      "rect": [
+       40,
+       40,
+       480,
+       40
+      ]
+     }
+    ],
+    "header": [
+     {
+      "tag": "header",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       40,
+       480,
+       72
+      ]
+     }
+    ],
+    "section": [
+     {
+      "tag": "section",
+      "text": "콜드브루5000원담기아메리카노4500원담기라떼5000원담기모카5500원담",
+      "rect": [
+       40,
+       136,
+       480,
+       1000
+      ]
+     }
+    ],
+    "card": [
+     {
+      "tag": "div",
+      "text": "콜드브루5000원담기",
+      "rect": [
+       88,
+       136,
+       384,
+       232
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "아메리카노4500원담기",
+      "rect": [
+       88,
+       392,
+       384,
+       232
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "라떼5000원담기",
+      "rect": [
+       88,
+       648,
+       384,
+       232
+      ]
+     },
+     {
+      "tag": "div",
+      "text": "모카5500원담기",
+      "rect": [
+       88,
+       904,
+       384,
+       232
+      ]
+     }
+    ],
+    "button": [
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       245,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       501,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       757,
+       72,
+       40
+      ]
+     },
+     {
+      "tag": "button",
+      "text": "담기",
+      "rect": [
+       113,
+       1013,
+       72,
+       40
+      ]
+     }
+    ],
+    "footer": [
+     {
+      "tag": "footer",
+      "text": "우리구 커피로 1 · 전화 02-123-4567",
+      "rect": [
+       40,
+       1176,
+       480,
+       20
+      ]
+     }
+    ],
+    "p": [
+     {
+      "tag": "p",
+      "text": "매일 9시부터 21시까지 열어요",
+      "rect": [
+       40,
+       88,
+       480,
+       24
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5000원",
+      "rect": [
+       113,
+       201,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "4500원",
+      "rect": [
+       113,
+       457,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5000원",
+      "rect": [
+       113,
+       713,
+       334,
+       28
+      ]
+     },
+     {
+      "tag": "p",
+      "text": "5500원",
+      "rect": [
+       113,
+       969,
+       334,
+       28
+      ]
+     }
+    ],
+    "h2": [
+     {
+      "tag": "h2",
+      "text": "콜드브루",
+      "rect": [
+       113,
+       161,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "아메리카노",
+      "rect": [
+       113,
+       417,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "라떼",
+      "rect": [
+       113,
+       673,
+       334,
+       32
+      ]
+     },
+     {
+      "tag": "h2",
+      "text": "모카",
+      "rect": [
+       113,
+       929,
+       334,
+       32
+      ]
+     }
+    ],
+    "main": [
+     {
+      "tag": "main",
+      "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요콜드브루5000원담기아메리카",
+      "rect": [
+       0,
+       0,
+       560,
+       1236
+      ]
+     }
+    ],
+    "body": 1236,
+    "unknown": []
+   },
+   "values": [
+    "",
+    "",
+    "얼음 적게",
+    ""
+   ],
+   "navigations": 1,
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m170\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n\u001b[2m4:12:30 AM\u001b[22m \u001b[36m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[90m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[32mhmr update \u001b[39m\u001b[2m/src/index.css, /src/components/MenuList.tsx\u001b[22m\n"
+  }
+ },
+ "chromium": "158.0.8127.88",
+ "devStart": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m285\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+}

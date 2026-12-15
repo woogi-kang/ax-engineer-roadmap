@@ -1,0 +1,86 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-08T04:00:00Z"
+  },
+  "lists": "js",
+  "title": "React 10: 부모 함수를 자식에서 부르기",
+  "order": [
+    "cover",
+    "toc",
+    "why",
+    "why2",
+    "big",
+    "smallest",
+    "relay",
+    "smallest2",
+    "ptype",
+    "pass",
+    "callvs",
+    "naming",
+    "needid",
+    "arrow",
+    "when",
+    "order",
+    "cart",
+    "owner",
+    "rule",
+    "vs",
+    "ecall",
+    "emissing",
+    "ename",
+    "eargs",
+    "xcart",
+    "xremove",
+    "xapp",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "왜 부모가 갖나요",
+      "start": "why"
+    },
+    "p2": {
+      "description": "함수를 props로 넘기기",
+      "start": "ptype"
+    },
+    "p3": {
+      "description": "값을 들고 부르기",
+      "start": "needid"
+    },
+    "p4": {
+      "description": "state는 누가 갖나요",
+      "start": "owner"
+    },
+    "p5": {
+      "description": "오류와 함정",
+      "start": "ecall"
+    },
+    "p6": {
+      "description": "실제 상황",
+      "start": "xcart"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

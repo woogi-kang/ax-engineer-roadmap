@@ -1,0 +1,245 @@
+{
+  "parts": [
+    {
+      "part": "왜 필요한가",
+      "questions": [
+        {
+          "id": "w1",
+          "q": "버튼의 `onClick`에서 `patchOrderStatus(o.id, \"완료\")`만 바로 불렀을 때 서버 파일은 완료로 바뀌었는데 화면의 1번 주문이 계속 `준비 중`으로 남는 까닭은 무엇인가요?",
+          "choices": [
+            "`PATCH` 메서드는 서버 파일을 고칠 수 없기 때문이에요",
+            "`useQuery`가 `PATCH` 응답을 자동으로 삭제하기 때문이에요",
+            "화면은 `[\"orders\"]` 캐시 칸을 그리는데 `PATCH`만 보내서는 그 캐시 칸에 바뀐 사실을 알리지 않았기 때문이에요"
+          ],
+          "answer": 2,
+          "explain": "`staleTime`이 60초라 1분 동안은 다시 받지도 않아요. 바꾼 뒤 `invalidateQueries`로 캐시 칸을 다시 받게 알려 줘야 해요.",
+          "page": 4
+        },
+        {
+          "id": "w2",
+          "q": "111에서 읽기(`useQuery`), 쓰기(`useMutation`), 서버 미리 받기(`prefetchQuery`) 세 조각이 만나는 공통 지점은 무엇인가요?",
+          "choices": [
+            "같은 캐시 칸 키 `[\"orders\"]`",
+            "`localStorage`의 `cart` 키",
+            "`app/admin/actions.ts` 파일"
+          ],
+          "answer": 0,
+          "explain": "서버에서 `[\"orders\"]`로 미리 채우고, `useQuery`가 `[\"orders\"]`를 읽으며, `useMutation` 성공 뒤 `[\"orders\"]`를 다시 받게 해요.",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "part": "가장 작은 예제",
+      "questions": [
+        {
+          "id": "m1",
+          "q": "`useMutation`에서 `onSuccess: () => queryClient.invalidateQueries({ queryKey: [\"orders\"] })`를 추가하고 1번 완료 버튼을 누르면 `npm run dev` 터미널에 어떤 순서로 요청이 찍히나요?",
+          "choices": [
+            "`GET /api/orders 200`만 한 번 찍혀요",
+            "`PATCH /api/orders/1 200` 다음에 `GET /api/orders 200`이 이어서 찍혀요",
+            "`PATCH /api/orders/1 200`만 한 번 찍혀요"
+          ],
+          "answer": 1,
+          "explain": "`mutationFn`이 `PATCH`를 보내 성공하면 `onSuccess`의 `invalidateQueries`가 `[\"orders\"]`를 낡았다고 표시해 `useQuery`가 `GET /api/orders`로 다시 받아요.",
+          "page": 8
+        },
+        {
+          "id": "m2",
+          "q": "`OrderAdmin`에서 `invalidateQueries`를 부르기 위해 `queryClient`를 꺼내는 훅은 무엇인가요?",
+          "choices": [
+            "`new QueryClient()`",
+            "`useActionState()`",
+            "`useQueryClient()`"
+          ],
+          "answer": 2,
+          "explain": "`useQueryClient()`를 부르면 `app/providers.tsx`의 `QueryClientProvider`가 내려 준 바로 그 `QueryClient`를 꺼내 쓸 수 있어요.",
+          "page": 7
+        }
+      ]
+    },
+    {
+      "part": "하나씩 보기",
+      "questions": [
+        {
+          "id": "d1",
+          "q": "주문 세 줄이 하나의 `mutation`을 같이 쓸 때, 누른 줄(1번)만 `disabled`와 `바꾸는 중`으로 바꾸는 올바른 조건은 무엇인가요?",
+          "code": "disabled={???}",
+          "choices": [
+            "`mutation.isPending && mutation.variables === o.id`를 함께 확인해요",
+            "`mutation.isPending`만 확인해요",
+            "`mutation.isError && o.id === 1`을 확인해요"
+          ],
+          "answer": 0,
+          "explain": "`isPending`만 보면 세 버튼이 모두 회색이 돼요. `mutate(o.id)`로 넘긴 값인 `mutation.variables`가 해당 줄의 `o.id`와 같은지 함께 확인해요.",
+          "page": 10
+        },
+        {
+          "id": "d2",
+          "q": "같은 탭에서 `/admin/orders`의 1번을 완료로 바꾼 뒤 위쪽 메뉴 줄의 `주문 현황`(`/orders`)을 눌러 옮겼을 때 `/api` 요청이 0번인데도 1번이 완료로 보이는 까닭은 무엇인가요?",
+          "choices": [
+            "`/orders`가 `localStorage`에서 상태를 읽어 왔기 때문이에요",
+            "`OrderAdmin`과 `OrderBoard`가 같은 탭의 `QueryClient`와 `[\"orders\"]` 칸을 같이 쓰고, 방금 다시 받아 `staleTime`(60초) 안이라 새것으로 보기 때문이에요",
+            "Next.js가 `/orders`를 새로고침하지 못하게 막았기 때문이에요"
+          ],
+          "answer": 1,
+          "explain": "같은 탭 안에서는 `QueryClient` 하나를 공유하므로 같은 키를 보는 다른 페이지도 바로 최신 캐시를 그려요.",
+          "page": 12
+        },
+        {
+          "id": "d3",
+          "q": "`onSuccess: () => { queryClient.invalidateQueries(...); }`처럼 중괄호로 감싸면 생기는 문제와, 중괄호 없이 `Promise`를 돌려줄 때의 차이는 무엇인가요?",
+          "choices": [
+            "중괄호로 감싸면 `invalidateQueries`가 아예 실행되지 않아요",
+            "두 모양은 완전히 똑같이 동작해요",
+            "중괄호로 감싸면 `Promise`를 돌려주지 않아 `PATCH` 직후 `isPending`이 끝나 버튼이 잠깐 `완료로 바꾸기`로 돌아오지만, `Promise`를 돌려주면 `GET` 다시 받기까지 `바꾸는 중`을 유지해요"
+          ],
+          "answer": 2,
+          "explain": "`onSuccess`가 `invalidateQueries`의 `Promise`를 반환해야 `useMutation`이 목록 재요청까지 기다린 뒤 `isPending`을 `false`로 바꿔요.",
+          "page": 13
+        }
+      ]
+    },
+    {
+      "part": "서버에서 미리 받기",
+      "questions": [
+        {
+          "id": "pf1",
+          "q": "서버 컴포넌트 `app/admin/orders/page.tsx`에서 `prefetchQuery`로 미리 받은 주문을 브라우저의 `OrderAdmin`으로 넘기는 짝꿍 두 가지는 무엇인가요?",
+          "code": "<HydrationBoundary state={dehydrate(queryClient)}>\n  <OrderAdmin />\n</HydrationBoundary>",
+          "choices": [
+            "`dehydrate(queryClient)`와 `<HydrationBoundary state={...}>`",
+            "`JSON.stringify`와 `<input type=\"hidden\">`",
+            "`persist`와 `rehydrate()`"
+          ],
+          "answer": 0,
+          "explain": "`dehydrate`가 서버에서 받은 캐시 칸을 JSON으로 바꿔 HTML에 실으면, `HydrationBoundary`가 브라우저 `QueryClient`의 같은 키 칸에 넣어 줘요.",
+          "page": 15
+        },
+        {
+          "id": "pf2",
+          "q": "서버에서 `prefetchQuery`를 했는데 `Providers`의 `staleTime`이 `0`이면 브라우저가 `/admin/orders`를 열었을 때 어떤 일이 생기나요?",
+          "choices": [
+            "오류가 나서 목록이 비어요",
+            "미리 받은 칸이 붙자마자 낡았다고 보고 브라우저가 곧바로 `GET /api/orders`를 1번 더 보내요. `staleTime`을 60초처럼 0보다 크게 둬야 중복 요청을 막아요",
+            "`staleTime: 0`일 때만 `HydrationBoundary`가 동작해요"
+          ],
+          "answer": 1,
+          "explain": "서버에서 미리 받을 때는 `staleTime`을 0보다 크게 두어야 브라우저가 붙자마자 불필요하게 다시 받지 않아요.",
+          "page": 17
+        },
+        {
+          "id": "pf3",
+          "q": "서버 `page.tsx`의 `prefetchQuery`에서 `queryFn`으로 `fetchOrders` 대신 `getOrders`를 넣는 까닭은 무엇인가요?",
+          "choices": [
+            "`fetchOrders`는 `Promise`를 돌려주지 않기 때문이에요",
+            "`getOrders`만 `dehydrate`할 수 있기 때문이에요",
+            "서버에는 주소창이 없어 `fetch(\"/api/orders\")`가 실패하므로, 이미 서버 안인 `page.tsx`에서는 `data/orders.ts`의 `getOrders`를 바로 불러요"
+          ],
+          "answer": 2,
+          "explain": "서버 컴포넌트는 자기 Route Handler에 HTTP로 다시 묻지 않고 데이터 읽기 함수를 바로 불러요.",
+          "page": 18
+        }
+      ]
+    },
+    {
+      "part": "비교하기",
+      "questions": [
+        {
+          "id": "c1",
+          "q": "106의 `useOptimistic`과 TanStack Query의 `onMutate` 낙관적 업데이트를 비교할 때 가장 큰 차이는 무엇인가요?",
+          "choices": [
+            "`useOptimistic`은 실패 시 React가 원래 `props`로 저절로 되돌리지만, `onMutate`는 `before` 값을 챙겨 두었다가 `onError`에서 `setQueryData`로 직접 되돌려요",
+            "`useOptimistic`은 `PATCH` API에만 쓰고 `onMutate`는 Server Action에만 써요",
+            "`onMutate`는 실패해도 되돌릴 필요가 없어요"
+          ],
+          "answer": 0,
+          "explain": "다시 받기가 수십 밀리초로 빠른 화면에서는 복잡한 `onMutate` 대신 `onSuccess`의 `invalidateQueries`만으로 충분한 경우가 많아요.",
+          "page": 21
+        },
+        {
+          "id": "c2",
+          "q": "서버 `prefetchQuery`가 있을 때와 없을 때의 차이를 바르게 설명한 것은 무엇인가요?",
+          "choices": [
+            "있을 때는 브라우저에서 `useMutation`을 못 써요",
+            "있을 때는 첫 HTML에 주문 줄이 바로 들어 있고 초기 `GET /api/orders` 1번이 줄지만, 서버가 주문을 읽는 동안 `loading.tsx` 틀을 먼저 보내요",
+            "없을 때가 첫 HTML에 주문 줄이 더 많이 들어 있어요"
+          ],
+          "answer": 1,
+          "explain": "빈 목록 깜빡임이 사라지고 초기 클라이언트 요청이 줄어드는 대신 서버에서 읽는 시간 동안 `loading.tsx`가 스트리밍돼요.",
+          "page": 23
+        }
+      ]
+    },
+    {
+      "part": "오류와 함정",
+      "questions": [
+        {
+          "id": "e1",
+          "q": "서버 `page.tsx`의 `prefetchQuery`에 `getOrders` 대신 `fetchOrders`를 잘못 넣으면 왜 고장 난 줄 모르고 지나치기 쉬운가요?",
+          "choices": [
+            "Next.js가 `fetchOrders`를 자동으로 `getOrders`로 바꿔 실행하기 때문이에요",
+            "개발 서버가 자동으로 `404`를 숨기기 때문이에요",
+            "`prefetchQuery`는 실패해도 예외를 던지지 않고 넘어가서, 첫 HTML만 빈 `<ul>`로 가고 브라우저의 `useQuery`가 다시 받아 결국 목록은 보이기 때문이에요"
+          ],
+          "answer": 2,
+          "explain": "미리 받기가 정말 됐는지 확인하려면 `curl`로 첫 HTML을 보거나 잠깐 `fetchQuery`로 바꿔 오류를 확인해요.",
+          "page": 24
+        },
+        {
+          "id": "e2",
+          "q": "서버 `prefetchQuery` 키를 `[\"admin-orders\"]`, `OrderAdmin`의 `useQuery` 키를 `[\"orders\"]`로 다르게 쓰거나, `invalidateQueries` 키에 `[\"order\"]`처럼 오타를 내면 어떻게 되나요?",
+          "choices": [
+            "둘 다 오류 없이 조용히 지나가며, 각각 미리 받은 칸을 못 찾거나 수정 후 목록을 다시 받지 않아요",
+            "TypeScript가 즉시 컴파일 오류를 내요",
+            "TanStack Query가 비슷한 키를 자동으로 맞춰 줘요"
+          ],
+          "answer": 0,
+          "explain": "키는 캐시 칸의 이름이므로 서버 `prefetchQuery`, 브라우저 `useQuery`, `invalidateQueries`가 글자 하나까지 똑같아야 해요.",
+          "page": 25
+        },
+        {
+          "id": "e3",
+          "q": "`app/admin/orders/loading.tsx`를 지운 채 `await connection()`을 부르면 어떤 일이 생기나요?",
+          "choices": [
+            "오류 없이 정적 페이지 `○`로 빌드돼요",
+            "dev에서 `<Suspense>` 밖에서 `connection()`을 불렀다는 오류가 뜨고, `npm run build`도 실패해요",
+            "`prefetchQuery`만 건너뛰고 정상 빌드돼요"
+          ],
+          "answer": 1,
+          "explain": "`loading.tsx`가 `page`를 `<Suspense>`로 감싸 주므로 `connection()`과 함께 두어야 해요.",
+          "page": 27
+        }
+      ]
+    },
+    {
+      "part": "실제 상황",
+      "questions": [
+        {
+          "id": "s1",
+          "q": "주방 태블릿(`/admin/orders`)에서 1번 주문을 완료로 바꿨을 때, 주방 화면과 다른 기기의 계산대 화면(`/orders`)은 각각 어떻게 바뀌나요?",
+          "choices": [
+            "`invalidateQueries`가 같은 와이파이의 모든 기기 캐시를 동시에 비워 줘요",
+            "계산대 화면은 `F5`를 눌러야만 바뀌어요",
+            "주방 화면은 `invalidateQueries`로 바로 바뀌고, 다른 기기인 계산대 화면은 `QueryClient`가 따로라서 `refetchInterval: 5000`의 다음 차례에 따라와요"
+          ],
+          "answer": 2,
+          "explain": "서로 다른 기기는 `QueryClient`가 따로이므로 같은 기기(탭)는 `invalidateQueries`로 즉시, 다른 기기는 `refetchInterval`로 따라와요.",
+          "page": 29
+        },
+        {
+          "id": "s2",
+          "q": "`npm run build` 뒤 `npm start`로 띄운 상태에서 새 4번 주문을 넣고 `/admin/orders`를 `curl`로 다시 받아도 첫 HTML에 4번이 바로 들어 있는 까닭은 무엇인가요?",
+          "choices": [
+            "`await connection()` 덕분에 `/admin/orders`가 `◐`로 빌드되어 틀만 빌드 때 만들고 주문은 요청 때마다 `getOrders`로 읽기 때문이에요",
+            "`npm start`가 주문이 들어올 때마다 자동으로 다시 빌드하기 때문이에요",
+            "`getOrders`에 `\"use cache\"`가 붙어 있기 때문이에요"
+          ],
+          "answer": 0,
+          "explain": "계속 늘어나는 주문 목록은 빌드 때 굳히지 않고 `connection()`으로 요청마다 새로 읽어야 해요.",
+          "page": 30
+        }
+      ]
+    }
+  ]
+}

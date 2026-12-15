@@ -1,0 +1,3435 @@
+{
+ "steps": {
+  "s104_empty": {
+   "dom": {
+    "input": [
+     {
+      "text": "",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "",
+      "rect": [
+       40,
+       164,
+       234,
+       42
+      ],
+      "disabled": false,
+      "cls": "rounded-lg border border-amber-300 bg-white px-4 py-2"
+     },
+     {
+      "text": "",
+      "rect": [
+       286,
+       164,
+       128,
+       42
+      ],
+      "disabled": false,
+      "cls": "w-32 rounded-lg border border-amber-300 bg-white px-4 py-2"
+     }
+    ],
+    "button": [
+     {
+      "text": "메뉴 추가",
+      "rect": [
+       426,
+       164,
+       96.171875,
+       42
+      ],
+      "disabled": false,
+      "cls": "rounded-lg bg-amber-700 px-4 py-2 font-bold text-white"
+     }
+    ],
+    "p": [],
+    "li": [
+     {
+      "text": "아메리카노4500원",
+      "rect": [
+       40,
+       230,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "라떼5000원품절",
+      "rect": [
+       40,
+       283,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "모카5500원",
+      "rect": [
+       40,
+       336,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "녹차4800원",
+      "rect": [
+       40,
+       389,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     }
+    ],
+    "form": [
+     {
+      "text": "메뉴 추가",
+      "rect": [
+       40,
+       164,
+       680,
+       42
+      ],
+      "disabled": false,
+      "cls": "mt-6 flex gap-3"
+     }
+    ],
+    "h1": [
+     {
+      "text": "가게 관리",
+      "rect": [
+       40,
+       100,
+       680,
+       40
+      ],
+      "disabled": false,
+      "cls": "text-4xl font-bold text-amber-900"
+     }
+    ],
+    "body": 620
+   }
+  },
+  "s104_filled": {
+   "dom": {
+    "input": [
+     {
+      "text": "",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "바닐라라떼",
+      "rect": [
+       40,
+       164,
+       234,
+       42
+      ],
+      "disabled": false,
+      "cls": "rounded-lg border border-amber-300 bg-white px-4 py-2"
+     },
+     {
+      "text": "5200",
+      "rect": [
+       286,
+       164,
+       128,
+       42
+      ],
+      "disabled": false,
+      "cls": "w-32 rounded-lg border border-amber-300 bg-white px-4 py-2"
+     }
+    ],
+    "button": [
+     {
+      "text": "메뉴 추가",
+      "rect": [
+       426,
+       164,
+       96.171875,
+       42
+      ],
+      "disabled": false,
+      "cls": "rounded-lg bg-amber-700 px-4 py-2 font-bold text-white"
+     }
+    ],
+    "p": [],
+    "li": [
+     {
+      "text": "아메리카노4500원",
+      "rect": [
+       40,
+       230,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "라떼5000원품절",
+      "rect": [
+       40,
+       283,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "모카5500원",
+      "rect": [
+       40,
+       336,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "녹차4800원",
+      "rect": [
+       40,
+       389,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     }
+    ],
+    "form": [
+     {
+      "text": "메뉴 추가",
+      "rect": [
+       40,
+       164,
+       680,
+       42
+      ],
+      "disabled": false,
+      "cls": "mt-6 flex gap-3"
+     }
+    ],
+    "h1": [
+     {
+      "text": "가게 관리",
+      "rect": [
+       40,
+       100,
+       680,
+       40
+      ],
+      "disabled": false,
+      "cls": "text-4xl font-bold text-amber-900"
+     }
+    ],
+    "body": 620
+   }
+  },
+  "s104_after": {
+   "dom": {
+    "input": [
+     {
+      "text": "",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "",
+      "rect": [
+       40,
+       164,
+       234,
+       42
+      ],
+      "disabled": false,
+      "cls": "rounded-lg border border-amber-300 bg-white px-4 py-2"
+     },
+     {
+      "text": "",
+      "rect": [
+       286,
+       164,
+       128,
+       42
+      ],
+      "disabled": false,
+      "cls": "w-32 rounded-lg border border-amber-300 bg-white px-4 py-2"
+     }
+    ],
+    "button": [
+     {
+      "text": "메뉴 추가",
+      "rect": [
+       426,
+       164,
+       96.171875,
+       42
+      ],
+      "disabled": false,
+      "cls": "rounded-lg bg-amber-700 px-4 py-2 font-bold text-white"
+     }
+    ],
+    "p": [],
+    "li": [
+     {
+      "text": "아메리카노4500원",
+      "rect": [
+       40,
+       230,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "라떼5000원품절",
+      "rect": [
+       40,
+       283,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "모카5500원",
+      "rect": [
+       40,
+       336,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "녹차4800원",
+      "rect": [
+       40,
+       389,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "바닐라라떼5200원",
+      "rect": [
+       40,
+       442,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     }
+    ],
+    "form": [
+     {
+      "text": "메뉴 추가",
+      "rect": [
+       40,
+       164,
+       680,
+       42
+      ],
+      "disabled": false,
+      "cls": "mt-6 flex gap-3"
+     }
+    ],
+    "h1": [
+     {
+      "text": "가게 관리",
+      "rect": [
+       40,
+       100,
+       680,
+       40
+      ],
+      "disabled": false,
+      "cls": "text-4xl font-bold text-amber-900"
+     }
+    ],
+    "body": 620
+   }
+  },
+  "s104_bad": {
+   "dom": {
+    "input": [
+     {
+      "text": "",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "",
+      "rect": [
+       40,
+       164,
+       234,
+       42
+      ],
+      "disabled": false,
+      "cls": "rounded-lg border border-amber-300 bg-white px-4 py-2"
+     },
+     {
+      "text": "",
+      "rect": [
+       286,
+       164,
+       128,
+       42
+      ],
+      "disabled": false,
+      "cls": "w-32 rounded-lg border border-amber-300 bg-white px-4 py-2"
+     }
+    ],
+    "button": [
+     {
+      "text": "메뉴 추가",
+      "rect": [
+       426,
+       164,
+       96.171875,
+       42
+      ],
+      "disabled": false,
+      "cls": "rounded-lg bg-amber-700 px-4 py-2 font-bold text-white"
+     }
+    ],
+    "p": [],
+    "li": [
+     {
+      "text": "아메리카노4500원",
+      "rect": [
+       40,
+       230,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "라떼5000원품절",
+      "rect": [
+       40,
+       283,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "모카5500원",
+      "rect": [
+       40,
+       336,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "녹차4800원",
+      "rect": [
+       40,
+       389,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "-500원",
+      "rect": [
+       40,
+       442,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "수상한메뉴원",
+      "rect": [
+       40,
+       495,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     }
+    ],
+    "form": [
+     {
+      "text": "메뉴 추가",
+      "rect": [
+       40,
+       164,
+       680,
+       42
+      ],
+      "disabled": false,
+      "cls": "mt-6 flex gap-3"
+     }
+    ],
+    "h1": [
+     {
+      "text": "가게 관리",
+      "rect": [
+       40,
+       100,
+       680,
+       40
+      ],
+      "disabled": false,
+      "cls": "text-4xl font-bold text-amber-900"
+     }
+    ],
+    "body": 620
+   }
+  },
+  "s104_double": {
+   "dom": {
+    "input": [
+     {
+      "text": "",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "",
+      "rect": [
+       40,
+       164,
+       234,
+       42
+      ],
+      "disabled": false,
+      "cls": "rounded-lg border border-amber-300 bg-white px-4 py-2"
+     },
+     {
+      "text": "",
+      "rect": [
+       286,
+       164,
+       128,
+       42
+      ],
+      "disabled": false,
+      "cls": "w-32 rounded-lg border border-amber-300 bg-white px-4 py-2"
+     }
+    ],
+    "button": [
+     {
+      "text": "메뉴 추가",
+      "rect": [
+       426,
+       164,
+       96.171875,
+       42
+      ],
+      "disabled": false,
+      "cls": "rounded-lg bg-amber-700 px-4 py-2 font-bold text-white"
+     }
+    ],
+    "p": [],
+    "li": [
+     {
+      "text": "아메리카노4500원",
+      "rect": [
+       40,
+       230,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "라떼5000원품절",
+      "rect": [
+       40,
+       283,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "모카5500원",
+      "rect": [
+       40,
+       336,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "녹차4800원",
+      "rect": [
+       40,
+       389,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "바닐라라떼5200원",
+      "rect": [
+       40,
+       442,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "바닐라라떼5200원",
+      "rect": [
+       40,
+       495,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     }
+    ],
+    "form": [
+     {
+      "text": "메뉴 추가",
+      "rect": [
+       40,
+       164,
+       680,
+       42
+      ],
+      "disabled": false,
+      "cls": "mt-6 flex gap-3"
+     }
+    ],
+    "h1": [
+     {
+      "text": "가게 관리",
+      "rect": [
+       40,
+       100,
+       680,
+       40
+      ],
+      "disabled": false,
+      "cls": "text-4xl font-bold text-amber-900"
+     }
+    ],
+    "body": 620
+   }
+  },
+  "step2_filled": {
+   "dom": {
+    "input": [
+     {
+      "text": "",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "{\"id\":\"60799e3bf76b72443dc39864a8f32cc8918e2e25af\",\"bound\":\"",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "[{\"message\":\"\"}]",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "k59e65b933c13f2cde5f1479485d973d5",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "바닐라라떼",
+      "rect": [
+       40,
+       164,
+       234,
+       42
+      ],
+      "disabled": false,
+      "cls": "rounded-lg border border-amber-300 bg-white px-4 py-2"
+     },
+     {
+      "text": "5200",
+      "rect": [
+       286,
+       164,
+       128,
+       42
+      ],
+      "disabled": false,
+      "cls": "w-32 rounded-lg border border-amber-300 bg-white px-4 py-2"
+     }
+    ],
+    "button": [
+     {
+      "text": "메뉴 추가",
+      "rect": [
+       426,
+       164,
+       96.171875,
+       42
+      ],
+      "disabled": false,
+      "cls": "rounded-lg bg-amber-700 px-4 py-2 font-bold text-white"
+     }
+    ],
+    "p": [],
+    "li": [
+     {
+      "text": "아메리카노4500원",
+      "rect": [
+       40,
+       230,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "라떼5000원품절",
+      "rect": [
+       40,
+       283,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "모카5500원",
+      "rect": [
+       40,
+       336,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "녹차4800원",
+      "rect": [
+       40,
+       389,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     }
+    ],
+    "form": [
+     {
+      "text": "메뉴 추가",
+      "rect": [
+       40,
+       164,
+       680,
+       42
+      ],
+      "disabled": false,
+      "cls": "mt-6 space-y-3"
+     }
+    ],
+    "h1": [
+     {
+      "text": "가게 관리",
+      "rect": [
+       40,
+       100,
+       680,
+       40
+      ],
+      "disabled": false,
+      "cls": "text-4xl font-bold text-amber-900"
+     }
+    ],
+    "body": 620
+   }
+  },
+  "step2_ok": {
+   "dom": {
+    "input": [
+     {
+      "text": "",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "{\"id\":\"60799e3bf76b72443dc39864a8f32cc8918e2e25af\",\"bound\":\"",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "[{\"message\":\"\"}]",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "k59e65b933c13f2cde5f1479485d973d5",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "",
+      "rect": [
+       40,
+       164,
+       234,
+       42
+      ],
+      "disabled": false,
+      "cls": "rounded-lg border border-amber-300 bg-white px-4 py-2"
+     },
+     {
+      "text": "",
+      "rect": [
+       286,
+       164,
+       128,
+       42
+      ],
+      "disabled": false,
+      "cls": "w-32 rounded-lg border border-amber-300 bg-white px-4 py-2"
+     }
+    ],
+    "button": [
+     {
+      "text": "메뉴 추가",
+      "rect": [
+       426,
+       164,
+       96.171875,
+       42
+      ],
+      "disabled": false,
+      "cls": "rounded-lg bg-amber-700 px-4 py-2 font-bold text-white"
+     }
+    ],
+    "p": [
+     {
+      "text": "바닐라라떼 메뉴를 추가했어요",
+      "rect": [
+       40,
+       218,
+       680,
+       24
+      ],
+      "disabled": false,
+      "cls": "text-amber-900"
+     }
+    ],
+    "li": [
+     {
+      "text": "아메리카노4500원",
+      "rect": [
+       40,
+       266,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "라떼5000원품절",
+      "rect": [
+       40,
+       319,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "모카5500원",
+      "rect": [
+       40,
+       372,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "녹차4800원",
+      "rect": [
+       40,
+       425,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "바닐라라떼5200원",
+      "rect": [
+       40,
+       478,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     }
+    ],
+    "form": [
+     {
+      "text": "메뉴 추가바닐라라떼 메뉴를 추가했어요",
+      "rect": [
+       40,
+       164,
+       680,
+       78
+      ],
+      "disabled": false,
+      "cls": "mt-6 space-y-3"
+     }
+    ],
+    "h1": [
+     {
+      "text": "가게 관리",
+      "rect": [
+       40,
+       100,
+       680,
+       40
+      ],
+      "disabled": false,
+      "cls": "text-4xl font-bold text-amber-900"
+     }
+    ],
+    "body": 620
+   }
+  },
+  "step2log_two": {
+   "dom": {
+    "input": [
+     {
+      "text": "",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "{\"id\":\"60446d23607c1b4711db42c7715ed9bea4820ff8a0\",\"bound\":\"",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "[{\"message\":\"\"}]",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "k59e65b933c13f2cde5f1479485d973d5",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "",
+      "rect": [
+       40,
+       164,
+       234,
+       42
+      ],
+      "disabled": false,
+      "cls": "rounded-lg border border-amber-300 bg-white px-4 py-2"
+     },
+     {
+      "text": "",
+      "rect": [
+       286,
+       164,
+       128,
+       42
+      ],
+      "disabled": false,
+      "cls": "w-32 rounded-lg border border-amber-300 bg-white px-4 py-2"
+     }
+    ],
+    "button": [
+     {
+      "text": "메뉴 추가",
+      "rect": [
+       426,
+       164,
+       96.171875,
+       42
+      ],
+      "disabled": false,
+      "cls": "rounded-lg bg-amber-700 px-4 py-2 font-bold text-white"
+     }
+    ],
+    "p": [
+     {
+      "text": "바닐라라떼 메뉴를 추가했어요",
+      "rect": [
+       40,
+       218,
+       680,
+       24
+      ],
+      "disabled": false,
+      "cls": "text-amber-900"
+     }
+    ],
+    "li": [
+     {
+      "text": "아메리카노4500원",
+      "rect": [
+       40,
+       266,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "라떼5000원품절",
+      "rect": [
+       40,
+       319,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "모카5500원",
+      "rect": [
+       40,
+       372,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "녹차4800원",
+      "rect": [
+       40,
+       425,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "바닐라라떼5200원",
+      "rect": [
+       40,
+       478,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "바닐라라떼5200원",
+      "rect": [
+       40,
+       531,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     }
+    ],
+    "form": [
+     {
+      "text": "메뉴 추가바닐라라떼 메뉴를 추가했어요",
+      "rect": [
+       40,
+       164,
+       680,
+       78
+      ],
+      "disabled": false,
+      "cls": "mt-6 space-y-3"
+     }
+    ],
+    "h1": [
+     {
+      "text": "가게 관리",
+      "rect": [
+       40,
+       100,
+       680,
+       40
+      ],
+      "disabled": false,
+      "cls": "text-4xl font-bold text-amber-900"
+     }
+    ],
+    "body": 620
+   }
+  },
+  "final_empty": {
+   "dom": {
+    "input": [
+     {
+      "text": "",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "{\"id\":\"60b8cedf1f631afcf52dc0cef72998e367f5bc7ecc\",\"bound\":\"",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "[{\"message\":\"\"}]",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "k59e65b933c13f2cde5f1479485d973d5",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "",
+      "rect": [
+       40,
+       164,
+       234,
+       42
+      ],
+      "disabled": false,
+      "cls": "rounded-lg border border-amber-300 bg-white px-4 py-2"
+     },
+     {
+      "text": "",
+      "rect": [
+       286,
+       164,
+       128,
+       42
+      ],
+      "disabled": false,
+      "cls": "w-32 rounded-lg border border-amber-300 bg-white px-4 py-2"
+     }
+    ],
+    "button": [
+     {
+      "text": "메뉴 추가",
+      "rect": [
+       426,
+       164,
+       96.171875,
+       40
+      ],
+      "disabled": false,
+      "cls": "h-fit rounded-lg bg-amber-700 px-4 py-2 font-bold text-white disabled:bg-gray-400"
+     }
+    ],
+    "p": [],
+    "li": [
+     {
+      "text": "아메리카노4500원",
+      "rect": [
+       40,
+       230,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "라떼5000원품절",
+      "rect": [
+       40,
+       283,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "모카5500원",
+      "rect": [
+       40,
+       336,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "녹차4800원",
+      "rect": [
+       40,
+       389,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     }
+    ],
+    "form": [
+     {
+      "text": "메뉴 추가",
+      "rect": [
+       40,
+       164,
+       680,
+       42
+      ],
+      "disabled": false,
+      "cls": "mt-6 space-y-3"
+     }
+    ],
+    "h1": [
+     {
+      "text": "가게 관리",
+      "rect": [
+       40,
+       100,
+       680,
+       40
+      ],
+      "disabled": false,
+      "cls": "text-4xl font-bold text-amber-900"
+     }
+    ],
+    "body": 620
+   }
+  },
+  "final_case0": {
+   "dom": {
+    "input": [
+     {
+      "text": "",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "{\"id\":\"60b8cedf1f631afcf52dc0cef72998e367f5bc7ecc\",\"bound\":\"",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "[{\"message\":\"\"}]",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "k59e65b933c13f2cde5f1479485d973d5",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "",
+      "rect": [
+       40,
+       164,
+       234,
+       42
+      ],
+      "disabled": false,
+      "cls": "rounded-lg border border-amber-300 bg-white px-4 py-2"
+     },
+     {
+      "text": "4500",
+      "rect": [
+       286,
+       164,
+       128,
+       42
+      ],
+      "disabled": false,
+      "cls": "w-32 rounded-lg border border-amber-300 bg-white px-4 py-2"
+     }
+    ],
+    "button": [
+     {
+      "text": "메뉴 추가",
+      "rect": [
+       426,
+       164,
+       96.171875,
+       40
+      ],
+      "disabled": false,
+      "cls": "h-fit rounded-lg bg-amber-700 px-4 py-2 font-bold text-white disabled:bg-gray-400"
+     }
+    ],
+    "p": [
+     {
+      "text": "메뉴 이름을 적어 주세요",
+      "rect": [
+       40,
+       210,
+       234,
+       20
+      ],
+      "disabled": false,
+      "cls": "mt-1 text-sm text-red-700"
+     },
+     {
+      "text": "입력한 내용을 확인해 주세요",
+      "rect": [
+       40,
+       242,
+       680,
+       24
+      ],
+      "disabled": false,
+      "cls": "text-amber-900"
+     }
+    ],
+    "li": [
+     {
+      "text": "아메리카노4500원",
+      "rect": [
+       40,
+       290,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "라떼5000원품절",
+      "rect": [
+       40,
+       343,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "모카5500원",
+      "rect": [
+       40,
+       396,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "녹차4800원",
+      "rect": [
+       40,
+       449,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     }
+    ],
+    "form": [
+     {
+      "text": "메뉴 이름을 적어 주세요메뉴 추가입력한 내용을 확인해 주세요",
+      "rect": [
+       40,
+       164,
+       680,
+       102
+      ],
+      "disabled": false,
+      "cls": "mt-6 space-y-3"
+     }
+    ],
+    "h1": [
+     {
+      "text": "가게 관리",
+      "rect": [
+       40,
+       100,
+       680,
+       40
+      ],
+      "disabled": false,
+      "cls": "text-4xl font-bold text-amber-900"
+     }
+    ],
+    "body": 620
+   }
+  },
+  "final_case1": {
+   "dom": {
+    "input": [
+     {
+      "text": "",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "{\"id\":\"60b8cedf1f631afcf52dc0cef72998e367f5bc7ecc\",\"bound\":\"",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "[{\"message\":\"\"}]",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "k59e65b933c13f2cde5f1479485d973d5",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "바닐라라떼",
+      "rect": [
+       40,
+       164,
+       234,
+       42
+      ],
+      "disabled": false,
+      "cls": "rounded-lg border border-amber-300 bg-white px-4 py-2"
+     },
+     {
+      "text": "-500",
+      "rect": [
+       286,
+       164,
+       128,
+       42
+      ],
+      "disabled": false,
+      "cls": "w-32 rounded-lg border border-amber-300 bg-white px-4 py-2"
+     }
+    ],
+    "button": [
+     {
+      "text": "메뉴 추가",
+      "rect": [
+       445.5,
+       164,
+       96.171875,
+       40
+      ],
+      "disabled": false,
+      "cls": "h-fit rounded-lg bg-amber-700 px-4 py-2 font-bold text-white disabled:bg-gray-400"
+     }
+    ],
+    "p": [
+     {
+      "text": "가격은 0원보다 커야 해요",
+      "rect": [
+       286,
+       210,
+       147.5,
+       20
+      ],
+      "disabled": false,
+      "cls": "mt-1 text-sm text-red-700"
+     },
+     {
+      "text": "입력한 내용을 확인해 주세요",
+      "rect": [
+       40,
+       242,
+       680,
+       24
+      ],
+      "disabled": false,
+      "cls": "text-amber-900"
+     }
+    ],
+    "li": [
+     {
+      "text": "아메리카노4500원",
+      "rect": [
+       40,
+       290,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "라떼5000원품절",
+      "rect": [
+       40,
+       343,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "모카5500원",
+      "rect": [
+       40,
+       396,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "녹차4800원",
+      "rect": [
+       40,
+       449,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     }
+    ],
+    "form": [
+     {
+      "text": "가격은 0원보다 커야 해요메뉴 추가입력한 내용을 확인해 주세요",
+      "rect": [
+       40,
+       164,
+       680,
+       102
+      ],
+      "disabled": false,
+      "cls": "mt-6 space-y-3"
+     }
+    ],
+    "h1": [
+     {
+      "text": "가게 관리",
+      "rect": [
+       40,
+       100,
+       680,
+       40
+      ],
+      "disabled": false,
+      "cls": "text-4xl font-bold text-amber-900"
+     }
+    ],
+    "body": 620
+   }
+  },
+  "final_case2": {
+   "dom": {
+    "input": [
+     {
+      "text": "",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "{\"id\":\"60b8cedf1f631afcf52dc0cef72998e367f5bc7ecc\",\"bound\":\"",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "[{\"message\":\"\"}]",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "k59e65b933c13f2cde5f1479485d973d5",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "바닐라라떼",
+      "rect": [
+       40,
+       164,
+       234,
+       42
+      ],
+      "disabled": false,
+      "cls": "rounded-lg border border-amber-300 bg-white px-4 py-2"
+     },
+     {
+      "text": "사천오백",
+      "rect": [
+       286,
+       164,
+       128,
+       42
+      ],
+      "disabled": false,
+      "cls": "w-32 rounded-lg border border-amber-300 bg-white px-4 py-2"
+     }
+    ],
+    "button": [
+     {
+      "text": "메뉴 추가",
+      "rect": [
+       451.5,
+       164,
+       96.171875,
+       40
+      ],
+      "disabled": false,
+      "cls": "h-fit rounded-lg bg-amber-700 px-4 py-2 font-bold text-white disabled:bg-gray-400"
+     }
+    ],
+    "p": [
+     {
+      "text": "가격은 숫자로 적어 주세요",
+      "rect": [
+       286,
+       210,
+       153.5,
+       20
+      ],
+      "disabled": false,
+      "cls": "mt-1 text-sm text-red-700"
+     },
+     {
+      "text": "입력한 내용을 확인해 주세요",
+      "rect": [
+       40,
+       242,
+       680,
+       24
+      ],
+      "disabled": false,
+      "cls": "text-amber-900"
+     }
+    ],
+    "li": [
+     {
+      "text": "아메리카노4500원",
+      "rect": [
+       40,
+       290,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "라떼5000원품절",
+      "rect": [
+       40,
+       343,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "모카5500원",
+      "rect": [
+       40,
+       396,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "녹차4800원",
+      "rect": [
+       40,
+       449,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     }
+    ],
+    "form": [
+     {
+      "text": "가격은 숫자로 적어 주세요메뉴 추가입력한 내용을 확인해 주세요",
+      "rect": [
+       40,
+       164,
+       680,
+       102
+      ],
+      "disabled": false,
+      "cls": "mt-6 space-y-3"
+     }
+    ],
+    "h1": [
+     {
+      "text": "가게 관리",
+      "rect": [
+       40,
+       100,
+       680,
+       40
+      ],
+      "disabled": false,
+      "cls": "text-4xl font-bold text-amber-900"
+     }
+    ],
+    "body": 620
+   }
+  },
+  "final_case3": {
+   "dom": {
+    "input": [
+     {
+      "text": "",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "{\"id\":\"60b8cedf1f631afcf52dc0cef72998e367f5bc7ecc\",\"bound\":\"",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "[{\"message\":\"\"}]",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "k59e65b933c13f2cde5f1479485d973d5",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "바닐라라떼",
+      "rect": [
+       40,
+       164,
+       234,
+       42
+      ],
+      "disabled": false,
+      "cls": "rounded-lg border border-amber-300 bg-white px-4 py-2"
+     },
+     {
+      "text": "4500.5",
+      "rect": [
+       286,
+       164,
+       128,
+       42
+      ],
+      "disabled": false,
+      "cls": "w-32 rounded-lg border border-amber-300 bg-white px-4 py-2"
+     }
+    ],
+    "button": [
+     {
+      "text": "메뉴 추가",
+      "rect": [
+       497.5,
+       164,
+       96.171875,
+       40
+      ],
+      "disabled": false,
+      "cls": "h-fit rounded-lg bg-amber-700 px-4 py-2 font-bold text-white disabled:bg-gray-400"
+     }
+    ],
+    "p": [
+     {
+      "text": "가격은 원 단위 정수로 적어 주세요",
+      "rect": [
+       286,
+       210,
+       199.5,
+       20
+      ],
+      "disabled": false,
+      "cls": "mt-1 text-sm text-red-700"
+     },
+     {
+      "text": "입력한 내용을 확인해 주세요",
+      "rect": [
+       40,
+       242,
+       680,
+       24
+      ],
+      "disabled": false,
+      "cls": "text-amber-900"
+     }
+    ],
+    "li": [
+     {
+      "text": "아메리카노4500원",
+      "rect": [
+       40,
+       290,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "라떼5000원품절",
+      "rect": [
+       40,
+       343,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "모카5500원",
+      "rect": [
+       40,
+       396,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "녹차4800원",
+      "rect": [
+       40,
+       449,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     }
+    ],
+    "form": [
+     {
+      "text": "가격은 원 단위 정수로 적어 주세요메뉴 추가입력한 내용을 확인해 주세요",
+      "rect": [
+       40,
+       164,
+       680,
+       102
+      ],
+      "disabled": false,
+      "cls": "mt-6 space-y-3"
+     }
+    ],
+    "h1": [
+     {
+      "text": "가게 관리",
+      "rect": [
+       40,
+       100,
+       680,
+       40
+      ],
+      "disabled": false,
+      "cls": "text-4xl font-bold text-amber-900"
+     }
+    ],
+    "body": 620
+   }
+  },
+  "final_case4": {
+   "dom": {
+    "input": [
+     {
+      "text": "",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "{\"id\":\"60b8cedf1f631afcf52dc0cef72998e367f5bc7ecc\",\"bound\":\"",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "[{\"message\":\"\"}]",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "k59e65b933c13f2cde5f1479485d973d5",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": " ",
+      "rect": [
+       40,
+       164,
+       234,
+       42
+      ],
+      "disabled": false,
+      "cls": "rounded-lg border border-amber-300 bg-white px-4 py-2"
+     },
+     {
+      "text": "",
+      "rect": [
+       286,
+       164,
+       128,
+       42
+      ],
+      "disabled": false,
+      "cls": "w-32 rounded-lg border border-amber-300 bg-white px-4 py-2"
+     }
+    ],
+    "button": [
+     {
+      "text": "메뉴 추가",
+      "rect": [
+       445.5,
+       164,
+       96.171875,
+       40
+      ],
+      "disabled": false,
+      "cls": "h-fit rounded-lg bg-amber-700 px-4 py-2 font-bold text-white disabled:bg-gray-400"
+     }
+    ],
+    "p": [
+     {
+      "text": "메뉴 이름을 적어 주세요",
+      "rect": [
+       40,
+       210,
+       234,
+       20
+      ],
+      "disabled": false,
+      "cls": "mt-1 text-sm text-red-700"
+     },
+     {
+      "text": "가격은 0원보다 커야 해요",
+      "rect": [
+       286,
+       210,
+       147.5,
+       20
+      ],
+      "disabled": false,
+      "cls": "mt-1 text-sm text-red-700"
+     },
+     {
+      "text": "입력한 내용을 확인해 주세요",
+      "rect": [
+       40,
+       242,
+       680,
+       24
+      ],
+      "disabled": false,
+      "cls": "text-amber-900"
+     }
+    ],
+    "li": [
+     {
+      "text": "아메리카노4500원",
+      "rect": [
+       40,
+       290,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "라떼5000원품절",
+      "rect": [
+       40,
+       343,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "모카5500원",
+      "rect": [
+       40,
+       396,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "녹차4800원",
+      "rect": [
+       40,
+       449,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     }
+    ],
+    "form": [
+     {
+      "text": "메뉴 이름을 적어 주세요가격은 0원보다 커야 해요메뉴 추가입력한 내용을 확인해 주세요",
+      "rect": [
+       40,
+       164,
+       680,
+       102
+      ],
+      "disabled": false,
+      "cls": "mt-6 space-y-3"
+     }
+    ],
+    "h1": [
+     {
+      "text": "가게 관리",
+      "rect": [
+       40,
+       100,
+       680,
+       40
+      ],
+      "disabled": false,
+      "cls": "text-4xl font-bold text-amber-900"
+     }
+    ],
+    "body": 620
+   }
+  },
+  "final_ok": {
+   "dom": {
+    "input": [
+     {
+      "text": "",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "{\"id\":\"60b8cedf1f631afcf52dc0cef72998e367f5bc7ecc\",\"bound\":\"",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "[{\"message\":\"\"}]",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "k59e65b933c13f2cde5f1479485d973d5",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "",
+      "rect": [
+       40,
+       164,
+       234,
+       42
+      ],
+      "disabled": false,
+      "cls": "rounded-lg border border-amber-300 bg-white px-4 py-2"
+     },
+     {
+      "text": "",
+      "rect": [
+       286,
+       164,
+       128,
+       42
+      ],
+      "disabled": false,
+      "cls": "w-32 rounded-lg border border-amber-300 bg-white px-4 py-2"
+     }
+    ],
+    "button": [
+     {
+      "text": "메뉴 추가",
+      "rect": [
+       426,
+       164,
+       96.171875,
+       40
+      ],
+      "disabled": false,
+      "cls": "h-fit rounded-lg bg-amber-700 px-4 py-2 font-bold text-white disabled:bg-gray-400"
+     }
+    ],
+    "p": [
+     {
+      "text": "바닐라라떼 메뉴를 추가했어요",
+      "rect": [
+       40,
+       218,
+       680,
+       24
+      ],
+      "disabled": false,
+      "cls": "text-amber-900"
+     }
+    ],
+    "li": [
+     {
+      "text": "아메리카노4500원",
+      "rect": [
+       40,
+       266,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "라떼5000원품절",
+      "rect": [
+       40,
+       319,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "모카5500원",
+      "rect": [
+       40,
+       372,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "녹차4800원",
+      "rect": [
+       40,
+       425,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "바닐라라떼5200원",
+      "rect": [
+       40,
+       478,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     }
+    ],
+    "form": [
+     {
+      "text": "메뉴 추가바닐라라떼 메뉴를 추가했어요",
+      "rect": [
+       40,
+       164,
+       680,
+       78
+      ],
+      "disabled": false,
+      "cls": "mt-6 space-y-3"
+     }
+    ],
+    "h1": [
+     {
+      "text": "가게 관리",
+      "rect": [
+       40,
+       100,
+       680,
+       40
+      ],
+      "disabled": false,
+      "cls": "text-4xl font-bold text-amber-900"
+     }
+    ],
+    "body": 620
+   }
+  },
+  "slow_pending": {
+   "dom": {
+    "input": [
+     {
+      "text": "",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "{\"id\":\"603e9853e9d0d44fa10bec3044789c0f2aa5e17dae\",\"bound\":\"",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "[{\"message\":\"\"}]",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "k59e65b933c13f2cde5f1479485d973d5",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "바닐라라떼",
+      "rect": [
+       40,
+       164,
+       234,
+       42
+      ],
+      "disabled": false,
+      "cls": "rounded-lg border border-amber-300 bg-white px-4 py-2"
+     },
+     {
+      "text": "5200",
+      "rect": [
+       286,
+       164,
+       128,
+       42
+      ],
+      "disabled": false,
+      "cls": "w-32 rounded-lg border border-amber-300 bg-white px-4 py-2"
+     }
+    ],
+    "button": [
+     {
+      "text": "추가하는 중...",
+      "rect": [
+       426,
+       164,
+       123.203125,
+       40
+      ],
+      "disabled": true,
+      "cls": "h-fit rounded-lg bg-amber-700 px-4 py-2 font-bold text-white disabled:bg-gray-400"
+     }
+    ],
+    "p": [],
+    "li": [
+     {
+      "text": "아메리카노4500원",
+      "rect": [
+       40,
+       230,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "라떼5000원품절",
+      "rect": [
+       40,
+       283,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "모카5500원",
+      "rect": [
+       40,
+       336,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "녹차4800원",
+      "rect": [
+       40,
+       389,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     }
+    ],
+    "form": [
+     {
+      "text": "추가하는 중...",
+      "rect": [
+       40,
+       164,
+       680,
+       42
+      ],
+      "disabled": false,
+      "cls": "mt-6 space-y-3"
+     }
+    ],
+    "h1": [
+     {
+      "text": "가게 관리",
+      "rect": [
+       40,
+       100,
+       680,
+       40
+      ],
+      "disabled": false,
+      "cls": "text-4xl font-bold text-amber-900"
+     }
+    ],
+    "body": 620
+   }
+  },
+  "slow_done": {
+   "dom": {
+    "input": [
+     {
+      "text": "",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "{\"id\":\"603e9853e9d0d44fa10bec3044789c0f2aa5e17dae\",\"bound\":\"",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "[{\"message\":\"\"}]",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "k59e65b933c13f2cde5f1479485d973d5",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "",
+      "rect": [
+       40,
+       164,
+       234,
+       42
+      ],
+      "disabled": false,
+      "cls": "rounded-lg border border-amber-300 bg-white px-4 py-2"
+     },
+     {
+      "text": "",
+      "rect": [
+       286,
+       164,
+       128,
+       42
+      ],
+      "disabled": false,
+      "cls": "w-32 rounded-lg border border-amber-300 bg-white px-4 py-2"
+     }
+    ],
+    "button": [
+     {
+      "text": "메뉴 추가",
+      "rect": [
+       426,
+       164,
+       96.171875,
+       40
+      ],
+      "disabled": false,
+      "cls": "h-fit rounded-lg bg-amber-700 px-4 py-2 font-bold text-white disabled:bg-gray-400"
+     }
+    ],
+    "p": [
+     {
+      "text": "바닐라라떼 메뉴를 추가했어요",
+      "rect": [
+       40,
+       218,
+       680,
+       24
+      ],
+      "disabled": false,
+      "cls": "text-amber-900"
+     }
+    ],
+    "li": [
+     {
+      "text": "아메리카노4500원",
+      "rect": [
+       40,
+       266,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "라떼5000원품절",
+      "rect": [
+       40,
+       319,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "모카5500원",
+      "rect": [
+       40,
+       372,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "녹차4800원",
+      "rect": [
+       40,
+       425,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "바닐라라떼5200원",
+      "rect": [
+       40,
+       478,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     }
+    ],
+    "form": [
+     {
+      "text": "메뉴 추가바닐라라떼 메뉴를 추가했어요",
+      "rect": [
+       40,
+       164,
+       680,
+       78
+      ],
+      "disabled": false,
+      "cls": "mt-6 space-y-3"
+     }
+    ],
+    "h1": [
+     {
+      "text": "가게 관리",
+      "rect": [
+       40,
+       100,
+       680,
+       40
+      ],
+      "disabled": false,
+      "cls": "text-4xl font-bold text-amber-900"
+     }
+    ],
+    "body": 620
+   }
+  },
+  "nodefault_err": {
+   "dom": {
+    "input": [
+     {
+      "text": "",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "{\"id\":\"608392c677a4beb2646c22d3549ed0d436fc68fa66\",\"bound\":\"",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "[{\"message\":\"\"}]",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "k59e65b933c13f2cde5f1479485d973d5",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "",
+      "rect": [
+       40,
+       164,
+       234,
+       42
+      ],
+      "disabled": false,
+      "cls": "rounded-lg border border-amber-300 bg-white px-4 py-2"
+     },
+     {
+      "text": "",
+      "rect": [
+       286,
+       164,
+       128,
+       42
+      ],
+      "disabled": false,
+      "cls": "w-32 rounded-lg border border-amber-300 bg-white px-4 py-2"
+     }
+    ],
+    "button": [
+     {
+      "text": "메뉴 추가",
+      "rect": [
+       451.5,
+       164,
+       96.171875,
+       40
+      ],
+      "disabled": false,
+      "cls": "h-fit rounded-lg bg-amber-700 px-4 py-2 font-bold text-white disabled:bg-gray-400"
+     }
+    ],
+    "p": [
+     {
+      "text": "가격은 숫자로 적어 주세요",
+      "rect": [
+       286,
+       210,
+       153.5,
+       20
+      ],
+      "disabled": false,
+      "cls": "mt-1 text-sm text-red-700"
+     },
+     {
+      "text": "입력한 내용을 확인해 주세요",
+      "rect": [
+       40,
+       242,
+       680,
+       24
+      ],
+      "disabled": false,
+      "cls": "text-amber-900"
+     }
+    ],
+    "li": [
+     {
+      "text": "아메리카노4500원",
+      "rect": [
+       40,
+       290,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "라떼5000원품절",
+      "rect": [
+       40,
+       343,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "모카5500원",
+      "rect": [
+       40,
+       396,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "녹차4800원",
+      "rect": [
+       40,
+       449,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     }
+    ],
+    "form": [
+     {
+      "text": "가격은 숫자로 적어 주세요메뉴 추가입력한 내용을 확인해 주세요",
+      "rect": [
+       40,
+       164,
+       680,
+       102
+      ],
+      "disabled": false,
+      "cls": "mt-6 space-y-3"
+     }
+    ],
+    "h1": [
+     {
+      "text": "가게 관리",
+      "rect": [
+       40,
+       100,
+       680,
+       40
+      ],
+      "disabled": false,
+      "cls": "text-4xl font-bold text-amber-900"
+     }
+    ],
+    "body": 620
+   }
+  },
+  "same_pending": {
+   "dom": {
+    "input": [
+     {
+      "text": "",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "{\"id\":\"60a09c26a971e2b70ce3184bf6964d872fca73721d\",\"bound\":\"",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "[{\"message\":\"\"}]",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "k59e65b933c13f2cde5f1479485d973d5",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "바닐라라떼",
+      "rect": [
+       40,
+       164,
+       234,
+       42
+      ],
+      "disabled": false,
+      "cls": "rounded-lg border border-amber-300 bg-white px-4 py-2"
+     },
+     {
+      "text": "5200",
+      "rect": [
+       286,
+       164,
+       128,
+       42
+      ],
+      "disabled": false,
+      "cls": "w-32 rounded-lg border border-amber-300 bg-white px-4 py-2"
+     }
+    ],
+    "button": [
+     {
+      "text": "메뉴 추가",
+      "rect": [
+       426,
+       164,
+       64,
+       42
+      ],
+      "disabled": false,
+      "cls": ""
+     }
+    ],
+    "p": [],
+    "li": [
+     {
+      "text": "아메리카노4500원",
+      "rect": [
+       40,
+       230,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "라떼5000원품절",
+      "rect": [
+       40,
+       283,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "모카5500원",
+      "rect": [
+       40,
+       336,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     },
+     {
+      "text": "녹차4800원",
+      "rect": [
+       40,
+       389,
+       680,
+       45
+      ],
+      "disabled": false,
+      "cls": "flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900"
+     }
+    ],
+    "form": [
+     {
+      "text": "메뉴 추가",
+      "rect": [
+       40,
+       164,
+       680,
+       42
+      ],
+      "disabled": false,
+      "cls": "mt-6 space-y-3"
+     }
+    ],
+    "h1": [
+     {
+      "text": "가게 관리",
+      "rect": [
+       40,
+       100,
+       680,
+       40
+      ],
+      "disabled": false,
+      "cls": "text-4xl font-bold text-amber-900"
+     }
+    ],
+    "body": 620
+   }
+  },
+  "oldsig_dev": {
+   "dom": {
+    "input": [],
+    "button": [],
+    "p": [],
+    "li": [],
+    "form": [],
+    "h1": [],
+    "body": 620
+   }
+  }
+ },
+ "files": {
+  "s104": {
+   "app/admin/actions.ts": "\"use server\";\n\nimport { updateTag } from \"next/cache\";\nimport { addMenu } from \"@/data/menus\";\n\nexport async function createMenu(formData: FormData) {\n  const name = String(formData.get(\"name\"));\n  const price = Number(formData.get(\"price\"));\n  await addMenu(name, price);\n  updateTag(\"menus\");\n}\n",
+   "app/admin/page.tsx": "import type { Metadata } from \"next\";\nimport { getMenus } from \"@/data/menus\";\nimport { createMenu } from \"./actions\";\n\nexport const metadata: Metadata = {\n  title: \"가게 관리\",\n  robots: {\n    index: false,\n  },\n};\n\nexport default async function AdminPage() {\n  const menus = await getMenus();\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">가게 관리</h1>\n      <form action={createMenu} className=\"mt-6 flex gap-3\">\n        <input\n          name=\"name\"\n          placeholder=\"메뉴 이름\"\n          required\n          className=\"rounded-lg border border-amber-300 bg-white px-4 py-2\"\n        />\n        <input\n          name=\"price\"\n          type=\"number\"\n          placeholder=\"가격\"\n          required\n          className=\"w-32 rounded-lg border border-amber-300 bg-white px-4 py-2\"\n        />\n        <button className=\"rounded-lg bg-amber-700 px-4 py-2 font-bold text-white\">\n          메뉴 추가\n        </button>\n      </form>\n      <ul className=\"mt-6 space-y-2\">\n        {menus.map((m) => (\n          <li\n            key={m.id}\n            className=\"flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900\"\n          >\n            <span className=\"w-40 font-bold\">{m.name}</span>\n            <span>{m.price}원</span>\n            {m.soldOut && <span className=\"text-red-700\">품절</span>}\n          </li>\n        ))}\n      </ul>\n    </main>\n  );\n}\n"
+  },
+  "s104slow": {
+   "app/admin/actions.ts": "\"use server\";\n\nimport { updateTag } from \"next/cache\";\nimport { addMenu } from \"@/data/menus\";\n\nexport async function createMenu(formData: FormData) {\n  await new Promise((resolve) => setTimeout(resolve, 2000));\n  const name = String(formData.get(\"name\"));\n  const price = Number(formData.get(\"price\"));\n  await addMenu(name, price);\n  updateTag(\"menus\");\n}\n",
+   "app/admin/page.tsx": "import type { Metadata } from \"next\";\nimport { getMenus } from \"@/data/menus\";\nimport { createMenu } from \"./actions\";\n\nexport const metadata: Metadata = {\n  title: \"가게 관리\",\n  robots: {\n    index: false,\n  },\n};\n\nexport default async function AdminPage() {\n  const menus = await getMenus();\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">가게 관리</h1>\n      <form action={createMenu} className=\"mt-6 flex gap-3\">\n        <input\n          name=\"name\"\n          placeholder=\"메뉴 이름\"\n          required\n          className=\"rounded-lg border border-amber-300 bg-white px-4 py-2\"\n        />\n        <input\n          name=\"price\"\n          type=\"number\"\n          placeholder=\"가격\"\n          required\n          className=\"w-32 rounded-lg border border-amber-300 bg-white px-4 py-2\"\n        />\n        <button className=\"rounded-lg bg-amber-700 px-4 py-2 font-bold text-white\">\n          메뉴 추가\n        </button>\n      </form>\n      <ul className=\"mt-6 space-y-2\">\n        {menus.map((m) => (\n          <li\n            key={m.id}\n            className=\"flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900\"\n          >\n            <span className=\"w-40 font-bold\">{m.name}</span>\n            <span>{m.price}원</span>\n            {m.soldOut && <span className=\"text-red-700\">품절</span>}\n          </li>\n        ))}\n      </ul>\n    </main>\n  );\n}\n"
+  },
+  "step2": {
+   "app/admin/actions.ts": "\"use server\";\n\nimport { updateTag } from \"next/cache\";\nimport { addMenu } from \"@/data/menus\";\n\nexport type MenuFormState = {\n  message: string;\n};\n\nexport async function createMenu(\n  prevState: MenuFormState,\n  formData: FormData,\n): Promise<MenuFormState> {\n  const name = String(formData.get(\"name\"));\n  const price = Number(formData.get(\"price\"));\n  const menu = await addMenu(name, price);\n  updateTag(\"menus\");\n  return { message: `${menu.name} 메뉴를 추가했어요` };\n}\n",
+   "app/admin/page.tsx": "import type { Metadata } from \"next\";\nimport { getMenus } from \"@/data/menus\";\nimport MenuForm from \"@/components/MenuForm\";\n\nexport const metadata: Metadata = {\n  title: \"가게 관리\",\n  robots: {\n    index: false,\n  },\n};\n\nexport default async function AdminPage() {\n  const menus = await getMenus();\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">가게 관리</h1>\n      <MenuForm />\n      <ul className=\"mt-6 space-y-2\">\n        {menus.map((m) => (\n          <li\n            key={m.id}\n            className=\"flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900\"\n          >\n            <span className=\"w-40 font-bold\">{m.name}</span>\n            <span>{m.price}원</span>\n            {m.soldOut && <span className=\"text-red-700\">품절</span>}\n          </li>\n        ))}\n      </ul>\n    </main>\n  );\n}\n",
+   "components/MenuForm.tsx": "\"use client\";\n\nimport { useActionState } from \"react\";\nimport { createMenu, type MenuFormState } from \"@/app/admin/actions\";\n\nconst initialState: MenuFormState = { message: \"\" };\n\nexport default function MenuForm() {\n  const [state, formAction, pending] = useActionState(createMenu, initialState);\n\n  return (\n    <form action={formAction} className=\"mt-6 space-y-3\">\n      <div className=\"flex gap-3\">\n        <input\n          name=\"name\"\n          placeholder=\"메뉴 이름\"\n          required\n          className=\"rounded-lg border border-amber-300 bg-white px-4 py-2\"\n        />\n        <input\n          name=\"price\"\n          type=\"number\"\n          placeholder=\"가격\"\n          required\n          className=\"w-32 rounded-lg border border-amber-300 bg-white px-4 py-2\"\n        />\n        <button\n          disabled={pending}\n          className=\"rounded-lg bg-amber-700 px-4 py-2 font-bold text-white\"\n        >\n          메뉴 추가\n        </button>\n      </div>\n      {state.message && (\n        <p aria-live=\"polite\" className=\"text-amber-900\">\n          {state.message}\n        </p>\n      )}\n    </form>\n  );\n}\n"
+  },
+  "step2log": {
+   "app/admin/actions.ts": "\"use server\";\n\nimport { updateTag } from \"next/cache\";\nimport { addMenu } from \"@/data/menus\";\n\nexport type MenuFormState = {\n  message: string;\n};\n\nexport async function createMenu(\n  prevState: MenuFormState,\n  formData: FormData,\n): Promise<MenuFormState> {\n  console.log(\"지난번 state:\", prevState);\n  const name = String(formData.get(\"name\"));\n  const price = Number(formData.get(\"price\"));\n  const menu = await addMenu(name, price);\n  updateTag(\"menus\");\n  return { message: `${menu.name} 메뉴를 추가했어요` };\n}\n",
+   "app/admin/page.tsx": "import type { Metadata } from \"next\";\nimport { getMenus } from \"@/data/menus\";\nimport MenuForm from \"@/components/MenuForm\";\n\nexport const metadata: Metadata = {\n  title: \"가게 관리\",\n  robots: {\n    index: false,\n  },\n};\n\nexport default async function AdminPage() {\n  const menus = await getMenus();\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">가게 관리</h1>\n      <MenuForm />\n      <ul className=\"mt-6 space-y-2\">\n        {menus.map((m) => (\n          <li\n            key={m.id}\n            className=\"flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900\"\n          >\n            <span className=\"w-40 font-bold\">{m.name}</span>\n            <span>{m.price}원</span>\n            {m.soldOut && <span className=\"text-red-700\">품절</span>}\n          </li>\n        ))}\n      </ul>\n    </main>\n  );\n}\n",
+   "components/MenuForm.tsx": "\"use client\";\n\nimport { useActionState } from \"react\";\nimport { createMenu, type MenuFormState } from \"@/app/admin/actions\";\n\nconst initialState: MenuFormState = { message: \"\" };\n\nexport default function MenuForm() {\n  const [state, formAction, pending] = useActionState(createMenu, initialState);\n\n  return (\n    <form action={formAction} className=\"mt-6 space-y-3\">\n      <div className=\"flex gap-3\">\n        <input\n          name=\"name\"\n          placeholder=\"메뉴 이름\"\n          required\n          className=\"rounded-lg border border-amber-300 bg-white px-4 py-2\"\n        />\n        <input\n          name=\"price\"\n          type=\"number\"\n          placeholder=\"가격\"\n          required\n          className=\"w-32 rounded-lg border border-amber-300 bg-white px-4 py-2\"\n        />\n        <button\n          disabled={pending}\n          className=\"rounded-lg bg-amber-700 px-4 py-2 font-bold text-white\"\n        >\n          메뉴 추가\n        </button>\n      </div>\n      {state.message && (\n        <p aria-live=\"polite\" className=\"text-amber-900\">\n          {state.message}\n        </p>\n      )}\n    </form>\n  );\n}\n"
+  },
+  "final": {
+   "app/admin/actions.ts": "\"use server\";\n\nimport { updateTag } from \"next/cache\";\nimport { z } from \"zod\";\nimport { addMenu } from \"@/data/menus\";\n\nconst MenuSchema = z.object({\n  name: z.string().trim().min(1, \"메뉴 이름을 적어 주세요\"),\n  price: z.coerce\n    .number({ error: \"가격은 숫자로 적어 주세요\" })\n    .int(\"가격은 원 단위 정수로 적어 주세요\")\n    .positive(\"가격은 0원보다 커야 해요\"),\n});\n\nexport type MenuFormState = {\n  message: string;\n  errors?: {\n    name?: string[];\n    price?: string[];\n  };\n  values?: {\n    name: string;\n    price: string;\n  };\n};\n\nexport async function createMenu(\n  prevState: MenuFormState,\n  formData: FormData,\n): Promise<MenuFormState> {\n  const values = {\n    name: String(formData.get(\"name\") ?? \"\"),\n    price: String(formData.get(\"price\") ?? \"\"),\n  };\n  const result = MenuSchema.safeParse(values);\n\n  if (!result.success) {\n    return {\n      message: \"입력한 내용을 확인해 주세요\",\n      errors: z.flattenError(result.error).fieldErrors,\n      values,\n    };\n  }\n\n  const menu = await addMenu(result.data.name, result.data.price);\n  updateTag(\"menus\");\n  return { message: `${menu.name} 메뉴를 추가했어요` };\n}\n",
+   "app/admin/page.tsx": "import type { Metadata } from \"next\";\nimport { getMenus } from \"@/data/menus\";\nimport MenuForm from \"@/components/MenuForm\";\n\nexport const metadata: Metadata = {\n  title: \"가게 관리\",\n  robots: {\n    index: false,\n  },\n};\n\nexport default async function AdminPage() {\n  const menus = await getMenus();\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">가게 관리</h1>\n      <MenuForm />\n      <ul className=\"mt-6 space-y-2\">\n        {menus.map((m) => (\n          <li\n            key={m.id}\n            className=\"flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900\"\n          >\n            <span className=\"w-40 font-bold\">{m.name}</span>\n            <span>{m.price}원</span>\n            {m.soldOut && <span className=\"text-red-700\">품절</span>}\n          </li>\n        ))}\n      </ul>\n    </main>\n  );\n}\n",
+   "components/MenuForm.tsx": "\"use client\";\n\nimport { useActionState } from \"react\";\nimport { createMenu, type MenuFormState } from \"@/app/admin/actions\";\nimport SubmitButton from \"./SubmitButton\";\n\nconst initialState: MenuFormState = { message: \"\" };\n\nexport default function MenuForm() {\n  const [state, formAction] = useActionState(createMenu, initialState);\n\n  return (\n    <form action={formAction} className=\"mt-6 space-y-3\">\n      <div className=\"flex gap-3\">\n        <div>\n          <input\n            name=\"name\"\n            placeholder=\"메뉴 이름\"\n            defaultValue={state.values?.name}\n            className=\"rounded-lg border border-amber-300 bg-white px-4 py-2\"\n          />\n          {state.errors?.name && (\n            <p className=\"mt-1 text-sm text-red-700\">{state.errors.name[0]}</p>\n          )}\n        </div>\n        <div>\n          <input\n            name=\"price\"\n            placeholder=\"가격\"\n            defaultValue={state.values?.price}\n            className=\"w-32 rounded-lg border border-amber-300 bg-white px-4 py-2\"\n          />\n          {state.errors?.price && (\n            <p className=\"mt-1 text-sm text-red-700\">{state.errors.price[0]}</p>\n          )}\n        </div>\n        <SubmitButton />\n      </div>\n      {state.message && (\n        <p aria-live=\"polite\" className=\"text-amber-900\">\n          {state.message}\n        </p>\n      )}\n    </form>\n  );\n}\n",
+   "components/SubmitButton.tsx": "\"use client\";\n\nimport { useFormStatus } from \"react-dom\";\n\nexport default function SubmitButton() {\n  const { pending } = useFormStatus();\n\n  return (\n    <button\n      disabled={pending}\n      className=\"h-fit rounded-lg bg-amber-700 px-4 py-2 font-bold text-white disabled:bg-gray-400\"\n    >\n      {pending ? \"추가하는 중...\" : \"메뉴 추가\"}\n    </button>\n  );\n}\n"
+  },
+  "slow": {
+   "app/admin/actions.ts": "\"use server\";\n\nimport { updateTag } from \"next/cache\";\nimport { z } from \"zod\";\nimport { addMenu } from \"@/data/menus\";\n\nconst MenuSchema = z.object({\n  name: z.string().trim().min(1, \"메뉴 이름을 적어 주세요\"),\n  price: z.coerce\n    .number({ error: \"가격은 숫자로 적어 주세요\" })\n    .int(\"가격은 원 단위 정수로 적어 주세요\")\n    .positive(\"가격은 0원보다 커야 해요\"),\n});\n\nexport type MenuFormState = {\n  message: string;\n  errors?: {\n    name?: string[];\n    price?: string[];\n  };\n  values?: {\n    name: string;\n    price: string;\n  };\n};\n\nexport async function createMenu(\n  prevState: MenuFormState,\n  formData: FormData,\n): Promise<MenuFormState> {\n  await new Promise((resolve) => setTimeout(resolve, 2000));\n  const values = {\n    name: String(formData.get(\"name\") ?? \"\"),\n    price: String(formData.get(\"price\") ?? \"\"),\n  };\n  const result = MenuSchema.safeParse(values);\n\n  if (!result.success) {\n    return {\n      message: \"입력한 내용을 확인해 주세요\",\n      errors: z.flattenError(result.error).fieldErrors,\n      values,\n    };\n  }\n\n  const menu = await addMenu(result.data.name, result.data.price);\n  updateTag(\"menus\");\n  return { message: `${menu.name} 메뉴를 추가했어요` };\n}\n",
+   "app/admin/page.tsx": "import type { Metadata } from \"next\";\nimport { getMenus } from \"@/data/menus\";\nimport MenuForm from \"@/components/MenuForm\";\n\nexport const metadata: Metadata = {\n  title: \"가게 관리\",\n  robots: {\n    index: false,\n  },\n};\n\nexport default async function AdminPage() {\n  const menus = await getMenus();\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">가게 관리</h1>\n      <MenuForm />\n      <ul className=\"mt-6 space-y-2\">\n        {menus.map((m) => (\n          <li\n            key={m.id}\n            className=\"flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900\"\n          >\n            <span className=\"w-40 font-bold\">{m.name}</span>\n            <span>{m.price}원</span>\n            {m.soldOut && <span className=\"text-red-700\">품절</span>}\n          </li>\n        ))}\n      </ul>\n    </main>\n  );\n}\n",
+   "components/MenuForm.tsx": "\"use client\";\n\nimport { useActionState } from \"react\";\nimport { createMenu, type MenuFormState } from \"@/app/admin/actions\";\nimport SubmitButton from \"./SubmitButton\";\n\nconst initialState: MenuFormState = { message: \"\" };\n\nexport default function MenuForm() {\n  const [state, formAction] = useActionState(createMenu, initialState);\n\n  return (\n    <form action={formAction} className=\"mt-6 space-y-3\">\n      <div className=\"flex gap-3\">\n        <div>\n          <input\n            name=\"name\"\n            placeholder=\"메뉴 이름\"\n            defaultValue={state.values?.name}\n            className=\"rounded-lg border border-amber-300 bg-white px-4 py-2\"\n          />\n          {state.errors?.name && (\n            <p className=\"mt-1 text-sm text-red-700\">{state.errors.name[0]}</p>\n          )}\n        </div>\n        <div>\n          <input\n            name=\"price\"\n            placeholder=\"가격\"\n            defaultValue={state.values?.price}\n            className=\"w-32 rounded-lg border border-amber-300 bg-white px-4 py-2\"\n          />\n          {state.errors?.price && (\n            <p className=\"mt-1 text-sm text-red-700\">{state.errors.price[0]}</p>\n          )}\n        </div>\n        <SubmitButton />\n      </div>\n      {state.message && (\n        <p aria-live=\"polite\" className=\"text-amber-900\">\n          {state.message}\n        </p>\n      )}\n    </form>\n  );\n}\n",
+   "components/SubmitButton.tsx": "\"use client\";\n\nimport { useFormStatus } from \"react-dom\";\n\nexport default function SubmitButton() {\n  const { pending } = useFormStatus();\n\n  return (\n    <button\n      disabled={pending}\n      className=\"h-fit rounded-lg bg-amber-700 px-4 py-2 font-bold text-white disabled:bg-gray-400\"\n    >\n      {pending ? \"추가하는 중...\" : \"메뉴 추가\"}\n    </button>\n  );\n}\n"
+  },
+  "nodefault": {
+   "app/admin/actions.ts": "\"use server\";\n\nimport { updateTag } from \"next/cache\";\nimport { z } from \"zod\";\nimport { addMenu } from \"@/data/menus\";\n\nconst MenuSchema = z.object({\n  name: z.string().trim().min(1, \"메뉴 이름을 적어 주세요\"),\n  price: z.coerce\n    .number({ error: \"가격은 숫자로 적어 주세요\" })\n    .int(\"가격은 원 단위 정수로 적어 주세요\")\n    .positive(\"가격은 0원보다 커야 해요\"),\n});\n\nexport type MenuFormState = {\n  message: string;\n  errors?: {\n    name?: string[];\n    price?: string[];\n  };\n  values?: {\n    name: string;\n    price: string;\n  };\n};\n\nexport async function createMenu(\n  prevState: MenuFormState,\n  formData: FormData,\n): Promise<MenuFormState> {\n  const values = {\n    name: String(formData.get(\"name\") ?? \"\"),\n    price: String(formData.get(\"price\") ?? \"\"),\n  };\n  const result = MenuSchema.safeParse(values);\n\n  if (!result.success) {\n    return {\n      message: \"입력한 내용을 확인해 주세요\",\n      errors: z.flattenError(result.error).fieldErrors,\n      values,\n    };\n  }\n\n  const menu = await addMenu(result.data.name, result.data.price);\n  updateTag(\"menus\");\n  return { message: `${menu.name} 메뉴를 추가했어요` };\n}\n",
+   "app/admin/page.tsx": "import type { Metadata } from \"next\";\nimport { getMenus } from \"@/data/menus\";\nimport MenuForm from \"@/components/MenuForm\";\n\nexport const metadata: Metadata = {\n  title: \"가게 관리\",\n  robots: {\n    index: false,\n  },\n};\n\nexport default async function AdminPage() {\n  const menus = await getMenus();\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">가게 관리</h1>\n      <MenuForm />\n      <ul className=\"mt-6 space-y-2\">\n        {menus.map((m) => (\n          <li\n            key={m.id}\n            className=\"flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900\"\n          >\n            <span className=\"w-40 font-bold\">{m.name}</span>\n            <span>{m.price}원</span>\n            {m.soldOut && <span className=\"text-red-700\">품절</span>}\n          </li>\n        ))}\n      </ul>\n    </main>\n  );\n}\n",
+   "components/MenuForm.tsx": "\"use client\";\n\nimport { useActionState } from \"react\";\nimport { createMenu, type MenuFormState } from \"@/app/admin/actions\";\nimport SubmitButton from \"./SubmitButton\";\n\nconst initialState: MenuFormState = { message: \"\" };\n\nexport default function MenuForm() {\n  const [state, formAction] = useActionState(createMenu, initialState);\n\n  return (\n    <form action={formAction} className=\"mt-6 space-y-3\">\n      <div className=\"flex gap-3\">\n        <div>\n          <input\n            name=\"name\"\n            placeholder=\"메뉴 이름\"\n            className=\"rounded-lg border border-amber-300 bg-white px-4 py-2\"\n          />\n          {state.errors?.name && (\n            <p className=\"mt-1 text-sm text-red-700\">{state.errors.name[0]}</p>\n          )}\n        </div>\n        <div>\n          <input\n            name=\"price\"\n            placeholder=\"가격\"\n            className=\"w-32 rounded-lg border border-amber-300 bg-white px-4 py-2\"\n          />\n          {state.errors?.price && (\n            <p className=\"mt-1 text-sm text-red-700\">{state.errors.price[0]}</p>\n          )}\n        </div>\n        <SubmitButton />\n      </div>\n      {state.message && (\n        <p aria-live=\"polite\" className=\"text-amber-900\">\n          {state.message}\n        </p>\n      )}\n    </form>\n  );\n}\n",
+   "components/SubmitButton.tsx": "\"use client\";\n\nimport { useFormStatus } from \"react-dom\";\n\nexport default function SubmitButton() {\n  const { pending } = useFormStatus();\n\n  return (\n    <button\n      disabled={pending}\n      className=\"h-fit rounded-lg bg-amber-700 px-4 py-2 font-bold text-white disabled:bg-gray-400\"\n    >\n      {pending ? \"추가하는 중...\" : \"메뉴 추가\"}\n    </button>\n  );\n}\n"
+  },
+  "same": {
+   "app/admin/actions.ts": "\"use server\";\n\nimport { updateTag } from \"next/cache\";\nimport { z } from \"zod\";\nimport { addMenu } from \"@/data/menus\";\n\nconst MenuSchema = z.object({\n  name: z.string().trim().min(1, \"메뉴 이름을 적어 주세요\"),\n  price: z.coerce\n    .number({ error: \"가격은 숫자로 적어 주세요\" })\n    .int(\"가격은 원 단위 정수로 적어 주세요\")\n    .positive(\"가격은 0원보다 커야 해요\"),\n});\n\nexport type MenuFormState = {\n  message: string;\n  errors?: {\n    name?: string[];\n    price?: string[];\n  };\n  values?: {\n    name: string;\n    price: string;\n  };\n};\n\nexport async function createMenu(\n  prevState: MenuFormState,\n  formData: FormData,\n): Promise<MenuFormState> {\n  await new Promise((resolve) => setTimeout(resolve, 2000));\n  const values = {\n    name: String(formData.get(\"name\") ?? \"\"),\n    price: String(formData.get(\"price\") ?? \"\"),\n  };\n  const result = MenuSchema.safeParse(values);\n\n  if (!result.success) {\n    return {\n      message: \"입력한 내용을 확인해 주세요\",\n      errors: z.flattenError(result.error).fieldErrors,\n      values,\n    };\n  }\n\n  const menu = await addMenu(result.data.name, result.data.price);\n  updateTag(\"menus\");\n  return { message: `${menu.name} 메뉴를 추가했어요` };\n}\n",
+   "app/admin/page.tsx": "import type { Metadata } from \"next\";\nimport { getMenus } from \"@/data/menus\";\nimport MenuForm from \"@/components/MenuForm\";\n\nexport const metadata: Metadata = {\n  title: \"가게 관리\",\n  robots: {\n    index: false,\n  },\n};\n\nexport default async function AdminPage() {\n  const menus = await getMenus();\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">가게 관리</h1>\n      <MenuForm />\n      <ul className=\"mt-6 space-y-2\">\n        {menus.map((m) => (\n          <li\n            key={m.id}\n            className=\"flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900\"\n          >\n            <span className=\"w-40 font-bold\">{m.name}</span>\n            <span>{m.price}원</span>\n            {m.soldOut && <span className=\"text-red-700\">품절</span>}\n          </li>\n        ))}\n      </ul>\n    </main>\n  );\n}\n",
+   "components/MenuForm.tsx": "\"use client\";\n\nimport { useActionState } from \"react\";\nimport { useFormStatus } from \"react-dom\";\nimport { createMenu, type MenuFormState } from \"@/app/admin/actions\";\n\nconst initialState: MenuFormState = { message: \"\" };\n\nexport default function MenuForm() {\n  const [state, formAction] = useActionState(createMenu, initialState);\n  const { pending } = useFormStatus();\n\n  return (\n    <form action={formAction} className=\"mt-6 space-y-3\">\n      <div className=\"flex gap-3\">\n        <div>\n          <input\n            name=\"name\"\n            placeholder=\"메뉴 이름\"\n            defaultValue={state.values?.name}\n            className=\"rounded-lg border border-amber-300 bg-white px-4 py-2\"\n          />\n          {state.errors?.name && (\n            <p className=\"mt-1 text-sm text-red-700\">{state.errors.name[0]}</p>\n          )}\n        </div>\n        <div>\n          <input\n            name=\"price\"\n            placeholder=\"가격\"\n            defaultValue={state.values?.price}\n            className=\"w-32 rounded-lg border border-amber-300 bg-white px-4 py-2\"\n          />\n          {state.errors?.price && (\n            <p className=\"mt-1 text-sm text-red-700\">{state.errors.price[0]}</p>\n          )}\n        </div>\n        <button disabled={pending}>{pending ? \"추가하는 중...\" : \"메뉴 추가\"}</button>\n      </div>\n      {state.message && (\n        <p aria-live=\"polite\" className=\"text-amber-900\">\n          {state.message}\n        </p>\n      )}\n    </form>\n  );\n}\n"
+  },
+  "oldsig": {
+   "app/admin/actions.ts": "\"use server\";\n\nimport { updateTag } from \"next/cache\";\nimport { addMenu } from \"@/data/menus\";\n\nexport type MenuFormState = {\n  message: string;\n};\n\nexport async function createMenu(formData: FormData) {\n  const name = String(formData.get(\"name\"));\n  const price = Number(formData.get(\"price\"));\n  const menu = await addMenu(name, price);\n  updateTag(\"menus\");\n  return { message: `${menu.name} 메뉴를 추가했어요` };\n}\n",
+   "app/admin/page.tsx": "import type { Metadata } from \"next\";\nimport { getMenus } from \"@/data/menus\";\nimport MenuForm from \"@/components/MenuForm\";\n\nexport const metadata: Metadata = {\n  title: \"가게 관리\",\n  robots: {\n    index: false,\n  },\n};\n\nexport default async function AdminPage() {\n  const menus = await getMenus();\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">가게 관리</h1>\n      <MenuForm />\n      <ul className=\"mt-6 space-y-2\">\n        {menus.map((m) => (\n          <li\n            key={m.id}\n            className=\"flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900\"\n          >\n            <span className=\"w-40 font-bold\">{m.name}</span>\n            <span>{m.price}원</span>\n            {m.soldOut && <span className=\"text-red-700\">품절</span>}\n          </li>\n        ))}\n      </ul>\n    </main>\n  );\n}\n",
+   "components/MenuForm.tsx": "\"use client\";\n\nimport { useActionState } from \"react\";\nimport { createMenu, type MenuFormState } from \"@/app/admin/actions\";\n\nconst initialState: MenuFormState = { message: \"\" };\n\nexport default function MenuForm() {\n  const [state, formAction, pending] = useActionState(createMenu, initialState);\n\n  return (\n    <form action={formAction} className=\"mt-6 space-y-3\">\n      <div className=\"flex gap-3\">\n        <input\n          name=\"name\"\n          placeholder=\"메뉴 이름\"\n          required\n          className=\"rounded-lg border border-amber-300 bg-white px-4 py-2\"\n        />\n        <input\n          name=\"price\"\n          type=\"number\"\n          placeholder=\"가격\"\n          required\n          className=\"w-32 rounded-lg border border-amber-300 bg-white px-4 py-2\"\n        />\n        <button\n          disabled={pending}\n          className=\"rounded-lg bg-amber-700 px-4 py-2 font-bold text-white\"\n        >\n          메뉴 추가\n        </button>\n      </div>\n      {state.message && (\n        <p aria-live=\"polite\" className=\"text-amber-900\">\n          {state.message}\n        </p>\n      )}\n    </form>\n  );\n}\n"
+  },
+  "nouse": {
+   "app/admin/actions.ts": "\"use server\";\n\nimport { updateTag } from \"next/cache\";\nimport { addMenu } from \"@/data/menus\";\n\nexport type MenuFormState = {\n  message: string;\n};\n\nexport async function createMenu(\n  prevState: MenuFormState,\n  formData: FormData,\n): Promise<MenuFormState> {\n  const name = String(formData.get(\"name\"));\n  const price = Number(formData.get(\"price\"));\n  const menu = await addMenu(name, price);\n  updateTag(\"menus\");\n  return { message: `${menu.name} 메뉴를 추가했어요` };\n}\n",
+   "app/admin/page.tsx": "import type { Metadata } from \"next\";\nimport { getMenus } from \"@/data/menus\";\nimport MenuForm from \"@/components/MenuForm\";\n\nexport const metadata: Metadata = {\n  title: \"가게 관리\",\n  robots: {\n    index: false,\n  },\n};\n\nexport default async function AdminPage() {\n  const menus = await getMenus();\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">가게 관리</h1>\n      <MenuForm />\n      <ul className=\"mt-6 space-y-2\">\n        {menus.map((m) => (\n          <li\n            key={m.id}\n            className=\"flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900\"\n          >\n            <span className=\"w-40 font-bold\">{m.name}</span>\n            <span>{m.price}원</span>\n            {m.soldOut && <span className=\"text-red-700\">품절</span>}\n          </li>\n        ))}\n      </ul>\n    </main>\n  );\n}\n",
+   "components/MenuForm.tsx": "import { useActionState } from \"react\";\nimport { createMenu, type MenuFormState } from \"@/app/admin/actions\";\n\nconst initialState: MenuFormState = { message: \"\" };\n\nexport default function MenuForm() {\n  const [state, formAction, pending] = useActionState(createMenu, initialState);\n\n  return (\n    <form action={formAction} className=\"mt-6 space-y-3\">\n      <div className=\"flex gap-3\">\n        <input\n          name=\"name\"\n          placeholder=\"메뉴 이름\"\n          required\n          className=\"rounded-lg border border-amber-300 bg-white px-4 py-2\"\n        />\n        <input\n          name=\"price\"\n          type=\"number\"\n          placeholder=\"가격\"\n          required\n          className=\"w-32 rounded-lg border border-amber-300 bg-white px-4 py-2\"\n        />\n        <button\n          disabled={pending}\n          className=\"rounded-lg bg-amber-700 px-4 py-2 font-bold text-white\"\n        >\n          메뉴 추가\n        </button>\n      </div>\n      {state.message && (\n        <p aria-live=\"polite\" className=\"text-amber-900\">\n          {state.message}\n        </p>\n      )}\n    </form>\n  );\n}\n"
+  }
+ },
+ "port": "3105",
+ "node": "v26.14.0",
+ "next": "16.5.1",
+ "react": "19.3.1",
+ "zod": {
+  "ok": "{ success: true, data: { name: '바닐라라떼', price: 5200 } }\n",
+  "bad": "false\n{\n  formErrors: [],\n  fieldErrors: { name: [ '메뉴 이름을 적어 주세요' ], price: [ '가격은 0원보다 커야 해요' ] }\n}\n{ name: [ '메뉴 이름을 적어 주세요' ], price: [ '가격은 0원보다 커야 해요' ] }\n",
+  "table": "\"4500\"       통과 4500\n\"-500\"       가격은 0원보다 커야 해요\n\"0\"          가격은 0원보다 커야 해요\n\"4500.5\"     가격은 원 단위 정수로 적어 주세요\n\"사천오백\"       가격은 숫자로 적어 주세요\n\"abc\"        가격은 숫자로 적어 주세요\n\"\"           가격은 0원보다 커야 해요\n\"4,500\"      가격은 숫자로 적어 주세요\n",
+  "nocoerce": "{ price: [ 'Invalid input: expected number, received string' ] }\n",
+  "number": "\"4500\" 4500\n\"-500\" -500\n\"4500.5\" 4500.5\n\"사천오백\" NaN\n\"abc\" NaN\n\"\" 0\n\"4,500\" NaN\n\"0\" 0\n",
+  "pipe": "\"\" 가격을 적어 주세요\n\"4500\" 4500\n\"-500\" 가격은 0원보다 커야 해요\n\"abc\" 가격은 숫자로 적어 주세요\n"
+ },
+ "typescript": "5.9.3",
+ "s104AfterJson": "[\n  {\n    \"id\": 1,\n    \"name\": \"아메리카노\",\n    \"price\": 4500,\n    \"soldOut\": false,\n    \"image\": \"/images/americano.jpg\"\n  },\n  {\n    \"id\": 2,\n    \"name\": \"라떼\",\n    \"price\": 5000,\n    \"soldOut\": true,\n    \"image\": \"/images/latte.jpg\"\n  },\n  {\n    \"id\": 3,\n    \"name\": \"모카\",\n    \"price\": 5500,\n    \"soldOut\": false,\n    \"image\": \"/images/mocha.jpg\"\n  },\n  {\n    \"id\": 4,\n    \"name\": \"녹차\",\n    \"price\": 4800,\n    \"soldOut\": false,\n    \"image\": \"/images/greentea.jpg\"\n  },\n  {\n    \"id\": 5,\n    \"name\": \"바닐라라떼\",\n    \"price\": 5200,\n    \"soldOut\": false,\n    \"image\": \"/images/new.jpg\"\n  }\n]",
+ "s104Log": "⚠ [next]/internal/font/google/671590f6216d696d-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:9/none.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/671590f6216d696d-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\nmenus.json에서 메뉴를 읽어요\n Cache  menus.json에서 메뉴를 읽어요\n GET /admin 200 in 307ms (next.js: 88ms, application-code: 219ms)\n Cache  menus.json에서 메뉴를 읽어요\n Cache  menus.json에서 메뉴를 읽어요\n⚠ [next]/internal/font/google/671590f6216d696d-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:9/none.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/671590f6216d696d-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n Cache  menus.json에서 메뉴를 읽어요\n GET /admin 200 in 64ms (next.js: 4ms, application-code: 60ms)\n⚠ [next]/internal/font/google/671590f6216d696d-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:9/none.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/671590f6216d696d-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n⚠ [next]/internal/font/google/671590f6216d696d-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:9/none.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/671590f6216d696d-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\nmenus.json에서 메뉴를 읽어요\n Cache  menus.json에서 메뉴를 읽어요\n POST /admin 200 in 61ms (next.js: 3ms, application-code: 58ms)\n  └─ ƒ createMenu({}) in 3ms app/admin/actions.ts\n",
+ "s104Hidden": [
+  [
+   "$ACTION_ID_40f7bb4558702b95b96132d8df25a0434a5c174455",
+   ""
+  ]
+ ],
+ "curl104": [
+  "200",
+  "200"
+ ],
+ "curl104Tail": "  {\n    \"id\": 5,\n    \"name\": \"\",\n    \"price\": -500,\n    \"soldOut\": false,\n    \"image\": \"/images/new.jpg\"\n  },\n  {\n    \"id\": 6,\n    \"name\": \"수상한메뉴\",\n    \"price\": null,\n    \"soldOut\": false,\n    \"image\": \"/images/new.jpg\"\n  }\n]",
+ "doubleLog": "○ Compiling /admin ...\nmenus.json에서 메뉴를 읽어요\n Cache  menus.json에서 메뉴를 읽어요\n GET /admin 200 in 439ms (next.js: 152ms, application-code: 287ms)\n⚠ [next]/internal/font/google/671590f6216d696d-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:9/none.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/671590f6216d696d-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n Cache  menus.json에서 메뉴를 읽어요\n Cache  menus.json에서 메뉴를 읽어요\n⚠ [next]/internal/font/google/671590f6216d696d-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:9/none.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/671590f6216d696d-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n Cache  menus.json에서 메뉴를 읽어요\n GET /admin 200 in 200ms (next.js: 14ms, application-code: 186ms)\n⚠ [next]/internal/font/google/671590f6216d696d-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:9/none.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/671590f6216d696d-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n⚠ [next]/internal/font/google/671590f6216d696d-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:9/none.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/671590f6216d696d-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\nmenus.json에서 메뉴를 읽어요\n Cache  menus.json에서 메뉴를 읽어요\n POST /admin 200 in 2.3s (next.js: 6ms, application-code: 2.3s)\n  └─ ƒ createMenu({}) in 2014ms app/admin/actions.ts\n⚠ [next]/internal/font/google/671590f6216d696d-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:9/none.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/671590f6216d696d-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\nmenus.json에서 메뉴를 읽어요\n Cache  menus.json에서 메뉴를 읽어요\n POST /admin 200 in 2.1s (next.js: 2.0ms, application-code: 2.1s)\n  └─ ƒ createMenu({}) in 2005ms app/admin/actions.ts\n",
+ "doubleJson": "[\n  {\n    \"id\": 1,\n    \"name\": \"아메리카노\",\n    \"price\": 4500,\n    \"soldOut\": false,\n    \"image\": \"/images/americano.jpg\"\n  },\n  {\n    \"id\": 2,\n    \"name\": \"라떼\",\n    \"price\": 5000,\n    \"soldOut\": true,\n    \"image\": \"/images/latte.jpg\"\n  },\n  {\n    \"id\": 3,\n    \"name\": \"모카\",\n    \"price\": 5500,\n    \"soldOut\": false,\n    \"image\": \"/images/mocha.jpg\"\n  },\n  {\n    \"id\": 4,\n    \"name\": \"녹차\",\n    \"price\": 4800,\n    \"soldOut\": false,\n    \"image\": \"/images/greentea.jpg\"\n  },\n  {\n    \"id\": 5,\n    \"name\": \"바닐라라떼\",\n    \"price\": 5200,\n    \"soldOut\": false,\n    \"image\": \"/images/new.jpg\"\n  },\n  {\n    \"id\": 6,\n    \"name\": \"바닐라라떼\",\n    \"price\": 5200,\n    \"soldOut\": false,\n    \"image\": \"/images/new.jpg\"\n  }\n]",
+ "step2Form": [
+  "<form class=\"mt-6 space-y-3\" action=\"\" encType=\"multipart/form-data\" method=\"POST\">",
+  "<input type=\"hidden\" name=\"$ACTION_REF_1\"/>",
+  "<input type=\"hidden\" name=\"$ACTION_1:0\" value=\"{&quot;id&quot;:&quot;60799e3bf76b72443dc39864a8f32cc8918e2e25af&quot;,&quot;bound&quot;:&quot;$@1&quot;}\"/>",
+  "<input type=\"hidden\" name=\"$ACTION_1:1\" value=\"[{&quot;message&quot;:&quot;&quot;}]\"/>",
+  "<input type=\"hidden\" name=\"$ACTION_KEY\" value=\"k59e65b933c13f2cde5f1479485d973d5\"/>",
+  "<div class=\"flex gap-3\">",
+  "<input placeholder=\"메뉴 이름\" required=\"\" class=\"rounded-lg border border-amber-300 bg-white px-4 py-2\" name=\"name\"/>",
+  "<input type=\"number\" placeholder=\"가격\" required=\"\" class=\"w-32 rounded-lg border border-amber-300 bg-white px-4 py-2\" name=\"price\"/>",
+  "<button class=\"rounded-lg bg-amber-700 px-4 py-2 font-bold text-white\">메뉴 추가</button>",
+  "</div>",
+  "</form>"
+ ],
+ "step2Hidden": [
+  [
+   "$ACTION_REF_1",
+   ""
+  ],
+  [
+   "$ACTION_1:0",
+   "{\"id\":\"60799e3bf76b72443dc39864a8f32cc8918e2e25af\",\"bound\":\"$@1\"}"
+  ],
+  [
+   "$ACTION_1:1",
+   "[{\"message\":\"\"}]"
+  ],
+  [
+   "$ACTION_KEY",
+   "k59e65b933c13f2cde5f1479485d973d5"
+  ]
+ ],
+ "step2NoJs": [
+  "<form class=\"mt-6 space-y-3\" action=\"\" encType=\"multipart/form-data\" method=\"POST\">",
+  "<input type=\"hidden\" name=\"$ACTION_REF_1\"/>",
+  "<input type=\"hidden\" name=\"$ACTION_1:0\" value=\"{&quot;id&quot;:&quot;60799e3bf76b72443dc39864a8f32cc8918e2e25af&quot;,&quot;bound&quot;:&quot;$@1&quot;}\"/>",
+  "<input type=\"hidden\" name=\"$ACTION_1:1\" value=\"[{&quot;message&quot;:&quot;바닐라라떼 메뉴를 추가했어요&quot;}]\"/>",
+  "<input type=\"hidden\" name=\"$ACTION_KEY\" value=\"k59e65b933c13f2cde5f1479485d973d5\"/>",
+  "<div class=\"flex gap-3\">",
+  "<input placeholder=\"메뉴 이름\" required=\"\" class=\"rounded-lg border border-amber-300 bg-white px-4 py-2\" name=\"name\"/>",
+  "<input type=\"number\" placeholder=\"가격\" required=\"\" class=\"w-32 rounded-lg border border-amber-300 bg-white px-4 py-2\" name=\"price\"/>",
+  "<button class=\"rounded-lg bg-amber-700 px-4 py-2 font-bold text-white\">메뉴 추가</button>",
+  "</div>",
+  "<p aria-live=\"polite\" class=\"text-amber-900\">바닐라라떼 메뉴를 추가했어요</p>",
+  "</form>"
+ ],
+ "step2Json": "[\n  {\n    \"id\": 1,\n    \"name\": \"아메리카노\",\n    \"price\": 4500,\n    \"soldOut\": false,\n    \"image\": \"/images/americano.jpg\"\n  },\n  {\n    \"id\": 2,\n    \"name\": \"라떼\",\n    \"price\": 5000,\n    \"soldOut\": true,\n    \"image\": \"/images/latte.jpg\"\n  },\n  {\n    \"id\": 3,\n    \"name\": \"모카\",\n    \"price\": 5500,\n    \"soldOut\": false,\n    \"image\": \"/images/mocha.jpg\"\n  },\n  {\n    \"id\": 4,\n    \"name\": \"녹차\",\n    \"price\": 4800,\n    \"soldOut\": false,\n    \"image\": \"/images/greentea.jpg\"\n  },\n  {\n    \"id\": 5,\n    \"name\": \"바닐라라떼\",\n    \"price\": 5200,\n    \"soldOut\": false,\n    \"image\": \"/images/new.jpg\"\n  }\n]",
+ "prevLog": "○ Compiling /admin ...\nmenus.json에서 메뉴를 읽어요\n Cache  menus.json에서 메뉴를 읽어요\n GET /admin 200 in 453ms (next.js: 114ms, application-code: 338ms)\n⚠ [next]/internal/font/google/671590f6216d696d-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:9/none.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/671590f6216d696d-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n Cache  menus.json에서 메뉴를 읽어요\n Cache  menus.json에서 메뉴를 읽어요\n⚠ [next]/internal/font/google/671590f6216d696d-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:9/none.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/671590f6216d696d-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n Cache  menus.json에서 메뉴를 읽어요\n GET /admin 200 in 54ms (next.js: 1.8ms, application-code: 52ms)\n⚠ [next]/internal/font/google/671590f6216d696d-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:9/none.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/671590f6216d696d-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n⚠ [next]/internal/font/google/671590f6216d696d-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:9/none.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/671590f6216d696d-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n지난번 state: { message: '' }\nmenus.json에서 메뉴를 읽어요\n Cache  menus.json에서 메뉴를 읽어요\n POST /admin 200 in 144ms (next.js: 7ms, application-code: 137ms)\n  └─ ƒ createMenu({\"message\":\"\"}, {}) in 11ms app/admin/actions.ts\n⚠ [next]/internal/font/google/671590f6216d696d-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:9/none.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/671590f6216d696d-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n지난번 state: { message: '바닐라라떼 메뉴를 추가했어요' }\nmenus.json에서 메뉴를 읽어요\n Cache  menus.json에서 메뉴를 읽어요\n POST /admin 200 in 129ms (next.js: 11ms, application-code: 118ms)\n  └─ ƒ createMenu({\"message\":\"바닐라라떼 메뉴를 추가했어요\"}, {}) in 10ms app/admin/actions.ts\n",
+ "finalForm": [
+  "<form class=\"mt-6 space-y-3\" action=\"\" encType=\"multipart/form-data\" method=\"POST\">",
+  "<input type=\"hidden\" name=\"$ACTION_REF_1\"/>",
+  "<input type=\"hidden\" name=\"$ACTION_1:0\" value=\"{&quot;id&quot;:&quot;60b8cedf1f631afcf52dc0cef72998e367f5bc7ecc&quot;,&quot;bound&quot;:&quot;$@1&quot;}\"/>",
+  "<input type=\"hidden\" name=\"$ACTION_1:1\" value=\"[{&quot;message&quot;:&quot;&quot;}]\"/>",
+  "<input type=\"hidden\" name=\"$ACTION_KEY\" value=\"k59e65b933c13f2cde5f1479485d973d5\"/>",
+  "<div class=\"flex gap-3\">",
+  "<div>",
+  "<input placeholder=\"메뉴 이름\" class=\"rounded-lg border border-amber-300 bg-white px-4 py-2\" name=\"name\"/>",
+  "</div>",
+  "<div>",
+  "<input placeholder=\"가격\" class=\"w-32 rounded-lg border border-amber-300 bg-white px-4 py-2\" name=\"price\"/>",
+  "</div>",
+  "<button class=\"h-fit rounded-lg bg-amber-700 px-4 py-2 font-bold text-white disabled:bg-gray-400\">메뉴 추가</button>",
+  "</div>",
+  "</form>"
+ ],
+ "finalCaseJson": "[\n  { \"id\": 1, \"name\": \"아메리카노\", \"price\": 4500, \"soldOut\": false , \"image\": \"/images/americano.jpg\"},\n  { \"id\": 2, \"name\": \"라떼\", \"price\": 5000, \"soldOut\": true , \"image\": \"/images/latte.jpg\"},\n  { \"id\": 3, \"name\": \"모카\", \"price\": 5500, \"soldOut\": false , \"image\": \"/images/mocha.jpg\"},\n  { \"id\": 4, \"name\": \"녹차\", \"price\": 4800, \"soldOut\": false , \"image\": \"/images/greentea.jpg\"}\n]\n",
+ "finalNoJs": {
+  "바닐라라떼|사천오백": [
+   "<form class=\"mt-6 space-y-3\" action=\"\" encType=\"multipart/form-data\" method=\"POST\">",
+   "<input type=\"hidden\" name=\"$ACTION_REF_1\"/>",
+   "<input type=\"hidden\" name=\"$ACTION_1:0\" value=\"{&quot;id&quot;:&quot;60b8cedf1f631afcf52dc0cef72998e367f5bc7ecc&quot;,&quot;bound&quot;:&quot;$@1&quot;}\"/>",
+   "<input type=\"hidden\" name=\"$ACTION_1:1\" value=\"[{&quot;message&quot;:&quot;입력한 내용을 확인해 주세요&quot;,&quot;errors&quot;:{&quot;price&quot;:[&quot;가격은 숫자로 적어 주세요&quot;]},&quot;values&quot;:{&quot;name&quot;:&quot;바닐라라떼&quot;,&quot;price&quot;:&quot;사천오백&quot;}}]\"/>",
+   "<input type=\"hidden\" name=\"$ACTION_KEY\" value=\"k59e65b933c13f2cde5f1479485d973d5\"/>",
+   "<div class=\"flex gap-3\">",
+   "<div>",
+   "<input placeholder=\"메뉴 이름\" class=\"rounded-lg border border-amber-300 bg-white px-4 py-2\" name=\"name\" value=\"바닐라라떼\"/>",
+   "</div>",
+   "<div>",
+   "<input placeholder=\"가격\" class=\"w-32 rounded-lg border border-amber-300 bg-white px-4 py-2\" name=\"price\" value=\"사천오백\"/>",
+   "<p class=\"mt-1 text-sm text-red-700\">가격은 숫자로 적어 주세요</p>",
+   "</div>",
+   "<button class=\"h-fit rounded-lg bg-amber-700 px-4 py-2 font-bold text-white disabled:bg-gray-400\">메뉴 추가</button>",
+   "</div>",
+   "<p aria-live=\"polite\" class=\"text-amber-900\">입력한 내용을 확인해 주세요</p>",
+   "</form>"
+  ],
+  "|-500": [
+   "<form class=\"mt-6 space-y-3\" action=\"\" encType=\"multipart/form-data\" method=\"POST\">",
+   "<input type=\"hidden\" name=\"$ACTION_REF_1\"/>",
+   "<input type=\"hidden\" name=\"$ACTION_1:0\" value=\"{&quot;id&quot;:&quot;60b8cedf1f631afcf52dc0cef72998e367f5bc7ecc&quot;,&quot;bound&quot;:&quot;$@1&quot;}\"/>",
+   "<input type=\"hidden\" name=\"$ACTION_1:1\" value=\"[{&quot;message&quot;:&quot;입력한 내용을 확인해 주세요&quot;,&quot;errors&quot;:{&quot;name&quot;:[&quot;메뉴 이름을 적어 주세요&quot;],&quot;price&quot;:[&quot;가격은 0원보다 커야 해요&quot;]},&quot;values&quot;:{&quot;name&quot;:&quot;&quot;,&quot;price&quot;:&quot;-500&quot;}}]\"/>",
+   "<input type=\"hidden\" name=\"$ACTION_KEY\" value=\"k59e65b933c13f2cde5f1479485d973d5\"/>",
+   "<div class=\"flex gap-3\">",
+   "<div>",
+   "<input placeholder=\"메뉴 이름\" class=\"rounded-lg border border-amber-300 bg-white px-4 py-2\" name=\"name\" value=\"\"/>",
+   "<p class=\"mt-1 text-sm text-red-700\">메뉴 이름을 적어 주세요</p>",
+   "</div>",
+   "<div>",
+   "<input placeholder=\"가격\" class=\"w-32 rounded-lg border border-amber-300 bg-white px-4 py-2\" name=\"price\" value=\"-500\"/>",
+   "<p class=\"mt-1 text-sm text-red-700\">가격은 0원보다 커야 해요</p>",
+   "</div>",
+   "<button class=\"h-fit rounded-lg bg-amber-700 px-4 py-2 font-bold text-white disabled:bg-gray-400\">메뉴 추가</button>",
+   "</div>",
+   "<p aria-live=\"polite\" class=\"text-amber-900\">입력한 내용을 확인해 주세요</p>",
+   "</form>"
+  ]
+ },
+ "finalHidden": [
+  [
+   "$ACTION_REF_1",
+   ""
+  ],
+  [
+   "$ACTION_1:0",
+   "{\"id\":\"60b8cedf1f631afcf52dc0cef72998e367f5bc7ecc\",\"bound\":\"$@1\"}"
+  ],
+  [
+   "$ACTION_1:1",
+   "[{\"message\":\"\"}]"
+  ],
+  [
+   "$ACTION_KEY",
+   "k59e65b933c13f2cde5f1479485d973d5"
+  ]
+ ],
+ "attack": [
+  "text-sm text-red-700\">메뉴 이름을 적어 주세요",
+  "text-sm text-red-700\">가격은 0원보다 커야 해요"
+ ],
+ "attackCount": 4,
+ "finalOkJson": "[\n  {\n    \"id\": 1,\n    \"name\": \"아메리카노\",\n    \"price\": 4500,\n    \"soldOut\": false,\n    \"image\": \"/images/americano.jpg\"\n  },\n  {\n    \"id\": 2,\n    \"name\": \"라떼\",\n    \"price\": 5000,\n    \"soldOut\": true,\n    \"image\": \"/images/latte.jpg\"\n  },\n  {\n    \"id\": 3,\n    \"name\": \"모카\",\n    \"price\": 5500,\n    \"soldOut\": false,\n    \"image\": \"/images/mocha.jpg\"\n  },\n  {\n    \"id\": 4,\n    \"name\": \"녹차\",\n    \"price\": 4800,\n    \"soldOut\": false,\n    \"image\": \"/images/greentea.jpg\"\n  },\n  {\n    \"id\": 5,\n    \"name\": \"바닐라라떼\",\n    \"price\": 5200,\n    \"soldOut\": false,\n    \"image\": \"/images/new.jpg\"\n  }\n]",
+ "finalLog": "- Cache Components enabled\n- Partial Prefetching enabled\n\n○ Compiling /admin ...\nmenus.json에서 메뉴를 읽어요\n Cache  menus.json에서 메뉴를 읽어요\n GET /admin 200 in 528ms (next.js: 203ms, application-code: 326ms)\n Cache  menus.json에서 메뉴를 읽어요\n Cache  menus.json에서 메뉴를 읽어요\n Cache  menus.json에서 메뉴를 읽어요\n GET /admin 200 in 239ms (next.js: 17ms, application-code: 222ms)\n⚠ [next]/internal/font/google/671590f6216d696d-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:9/none.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/671590f6216d696d-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n⚠ [next]/internal/font/google/671590f6216d696d-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:9/none.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/671590f6216d696d-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n⚠ [next]/internal/font/google/671590f6216d696d-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:9/none.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/671590f6216d696d-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n Cache  menus.json에서 메뉴를 읽어요\n GET /admin 200 in 279ms (next.js: 9ms, application-code: 271ms)\n⚠ [next]/internal/font/google/671590f6216d696d-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:9/none.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/671590f6216d696d-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n⚠ [next]/internal/font/google/671590f6216d696d-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:9/none.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/671590f6216d696d-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n Cache  menus.json에서 메뉴를 읽어요\n GET /admin 200 in 70ms (next.js: 9ms, application-code: 61ms)\n⚠ [next]/internal/font/google/671590f6216d696d-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:9/none.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/671590f6216d696d-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n⚠ [next]/internal/font/google/671590f6216d696d-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:9/none.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/671590f6216d696d-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n POST /admin 200 in 74ms (next.js: 17ms, application-code: 57ms)\n  └─ ƒ createMenu({\"message\":\"\"}, {}) in 8ms app/admin/actions.ts\n⚠ [next]/internal/font/google/671590f6216d696d-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:9/none.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/671590f6216d696d-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n Cache  menus.json에서 메뉴를 읽어요\n GET /admin 200 in 51ms (next.js: 1.9ms, application-code: 50ms)\n⚠ [next]/internal/font/google/671590f6216d696d-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:9/none.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/671590f6216d696d-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n⚠ [next]/internal/font/google/671590f6216d696d-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:9/none.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/671590f6216d696d-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n POST /admin 200 in 16ms (next.js: 1.2ms, application-code: 15ms)\n  └─ ƒ createMenu({\"message\":\"\"}, {}) in 0ms app/admin/actions.ts\n⚠ [next]/internal/font/google/671590f6216d696d-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:9/none.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/671590f6216d696d-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n Cache  menus.json에서 메뉴를 읽어요\n GET /admin 200 in 68ms (next.js: 1.9ms, application-code: 66ms)\n⚠ [next]/internal/font/google/671590f6216d696d-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:9/none.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/671590f6216d696d-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n⚠ [next]/internal/font/google/671590f6216d696d-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:9/none.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/671590f6216d696d-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n POST /admin 200 in 120ms (next.js: 12ms, application-code: 108ms)\n  └─ ƒ createMenu({\"message\":\"\"}, {}) in 0ms app/admin/actions.ts\n⚠ [next]/internal/font/google/671590f6216d696d-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:9/none.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/671590f6216d696d-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n Cache  menus.json에서 메뉴를 읽어요\n GET /admin 200 in 117ms (next.js: 2ms, application-code: 114ms)\n⚠ [next]/internal/font/google/671590f6216d696d-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:9/none.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/671590f6216d696d-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n⚠ [next]/internal/font/google/671590f6216d696d-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:9/none.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/671590f6216d696d-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n POST /admin 200 in 35ms (next.js: 2ms, application-code: 32ms)\n  └─ ƒ createMenu({\"message\":\"\"}, {}) in 0ms app/admin/actions.ts\n⚠ [next]/internal/font/google/671590f6216d696d-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:9/none.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/671590f6216d696d-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n Cache  menus.json에서 메뉴를 읽어요\n GET /admin 200 in 39ms (next.js: 1.2ms, application-code: 38ms)\n⚠ [next]/internal/font/google/671590f6216d696d-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:9/none.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/671590f6216d696d-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n⚠ [next]/internal/font/google/671590f6216d696d-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:9/none.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/671590f6216d696d-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n POST /admin 200 in 57ms (next.js: 20ms, application-code: 38ms)\n  └─ ƒ createMenu({\"message\":\"\"}, {}) in 0ms app/admin/actions.ts\n⚠ [next]/internal/font/google/671590f6216d696d-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:9/none.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/671590f6216d696d-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n⚠ [next]/internal/font/google/671590f6216d696d-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:9/none.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/671590f6216d696d-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n⚠ [next]/internal/font/google/671590f6216d696d-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:9/none.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/671590f6216d696d-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n⚠ [next]/internal/font/google/671590f6216d696d-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:9/none.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/671590f6216d696d-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n⚠ [next]/internal/font/google/671590f6216d696d-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:9/none.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/671590f6216d696d-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n⚠ [next]/internal/font/google/671590f6216d696d-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:9/none.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/671590f6216d696d-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n Cache  menus.json에서 메뉴를 읽어요\n GET /admin 200 in 155ms (next.js: 5ms, application-code: 150ms)\n Cache  menus.json에서 메뉴를 읽어요\n POST /admin 200 in 153ms (next.js: 2ms, application-code: 151ms)\n Cache  menus.json에서 메뉴를 읽어요\n GET /admin 200 in 140ms (next.js: 1.3ms, application-code: 139ms)\n Cache  menus.json에서 메뉴를 읽어요\n POST /admin 200 in 70ms (next.js: 1.0ms, application-code: 69ms)\n Cache  menus.json에서 메뉴를 읽어요\n GET /admin 200 in 79ms (next.js: 2ms, application-code: 77ms)\n Cache  menus.json에서 메뉴를 읽어요\n POST /admin 200 in 126ms (next.js: 1.7ms, application-code: 124ms)\n⚠ [next]/internal/font/google/671590f6216d696d-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:9/none.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/671590f6216d696d-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n Cache  menus.json에서 메뉴를 읽어요\n GET /admin 200 in 77ms (next.js: 2.0ms, application-code: 75ms)\n⚠ [next]/internal/font/google/671590f6216d696d-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:9/none.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/671590f6216d696d-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n⚠ [next]/internal/font/google/671590f6216d696d-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:9/none.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/671590f6216d696d-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\nmenus.json에서 메뉴를 읽어요\n Cache  menus.json에서 메뉴를 읽어요\n POST /admin 200 in 195ms (next.js: 21ms, application-code: 174ms)\n  └─ ƒ createMenu({\"message\":\"\"}, {}) in 15ms app/admin/actions.ts\n",
+ "slowLog": "○ Compiling /admin ...\nmenus.json에서 메뉴를 읽어요\n Cache  menus.json에서 메뉴를 읽어요\n GET /admin 200 in 552ms (next.js: 153ms, application-code: 400ms)\n⚠ [next]/internal/font/google/671590f6216d696d-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:9/none.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/671590f6216d696d-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n Cache  menus.json에서 메뉴를 읽어요\n Cache  menus.json에서 메뉴를 읽어요\n⚠ [next]/internal/font/google/671590f6216d696d-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:9/none.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/671590f6216d696d-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n Cache  menus.json에서 메뉴를 읽어요\n GET /admin 200 in 276ms (next.js: 8ms, application-code: 268ms)\n⚠ [next]/internal/font/google/671590f6216d696d-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:9/none.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/671590f6216d696d-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n⚠ [next]/internal/font/google/671590f6216d696d-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:9/none.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/671590f6216d696d-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\nmenus.json에서 메뉴를 읽어요\n Cache  menus.json에서 메뉴를 읽어요\n POST /admin 200 in 2.1s (next.js: 1.8ms, application-code: 2.1s)\n  └─ ƒ createMenu({\"message\":\"\"}, {}) in 2022ms app/admin/actions.ts\n",
+ "nodefaultNoJs": [
+  "<form class=\"mt-6 space-y-3\" action=\"\" encType=\"multipart/form-data\" method=\"POST\">",
+  "<input type=\"hidden\" name=\"$ACTION_REF_1\"/>",
+  "<input type=\"hidden\" name=\"$ACTION_1:0\" value=\"{&quot;id&quot;:&quot;608392c677a4beb2646c22d3549ed0d436fc68fa66&quot;,&quot;bound&quot;:&quot;$@1&quot;}\"/>",
+  "<input type=\"hidden\" name=\"$ACTION_1:1\" value=\"[{&quot;message&quot;:&quot;입력한 내용을 확인해 주세요&quot;,&quot;errors&quot;:{&quot;price&quot;:[&quot;가격은 숫자로 적어 주세요&quot;]},&quot;values&quot;:{&quot;name&quot;:&quot;바닐라라떼&quot;,&quot;price&quot;:&quot;사천오백&quot;}}]\"/>",
+  "<input type=\"hidden\" name=\"$ACTION_KEY\" value=\"k59e65b933c13f2cde5f1479485d973d5\"/>",
+  "<div class=\"flex gap-3\">",
+  "<div>",
+  "<input placeholder=\"메뉴 이름\" class=\"rounded-lg border border-amber-300 bg-white px-4 py-2\" name=\"name\"/>",
+  "</div>",
+  "<div>",
+  "<input placeholder=\"가격\" class=\"w-32 rounded-lg border border-amber-300 bg-white px-4 py-2\" name=\"price\"/>",
+  "<p class=\"mt-1 text-sm text-red-700\">가격은 숫자로 적어 주세요</p>",
+  "</div>",
+  "<button class=\"h-fit rounded-lg bg-amber-700 px-4 py-2 font-bold text-white disabled:bg-gray-400\">메뉴 추가</button>",
+  "</div>",
+  "<p aria-live=\"polite\" class=\"text-amber-900\">입력한 내용을 확인해 주세요</p>",
+  "</form>"
+ ],
+ "tscSame": {
+  "code": 0,
+  "out": ""
+ },
+ "oldsigLog": "○ Compiling /admin ...\nmenus.json에서 메뉴를 읽어요\n Cache  menus.json에서 메뉴를 읽어요\n GET /admin 200 in 411ms (next.js: 148ms, application-code: 263ms)\n⚠ [next]/internal/font/google/671590f6216d696d-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:9/none.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/671590f6216d696d-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n Cache  menus.json에서 메뉴를 읽어요\n Cache  menus.json에서 메뉴를 읽어요\n⚠ [next]/internal/font/google/671590f6216d696d-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:9/none.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/671590f6216d696d-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n Cache  menus.json에서 메뉴를 읽어요\n GET /admin 200 in 104ms (next.js: 1.8ms, application-code: 102ms)\n⚠ [next]/internal/font/google/671590f6216d696d-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:9/none.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/671590f6216d696d-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n⚠ [next]/internal/font/google/671590f6216d696d-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:9/none.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/671590f6216d696d-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n⨯ TypeError: formData.get is not a function\n    at createMenu (app/admin/actions.ts:11:32)\n   9 |\n  10 | export async function createMenu(formData: FormData) {\n> 11 |   const name = String(formData.get(\"name\"));\n     |                                ^\n  12 |   const price = Number(formData.get(\"price\"));\n  13 |   const menu = await addMenu(name, price);\n  14 |   updateTag(\"menus\"); {\n  digest: '3875488646'\n}\n POST /admin 500 in 1197ms (next.js: 7ms, application-code: 1190ms)\n  └─ ƒ createMenu({\"message\":\"\"}) in 1ms app/admin/actions.ts\n[browser] Uncaught TypeError: formData.get is not a function\n    at createMenu (app/admin/actions.ts:11:32)\n    at AdminPage (app/admin/page.tsx:17:7)\n   9 |\n  10 | export async function createMenu(formData: FormData) {\n> 11 |   const name = String(formData.get(\"name\"));\n     |                                ^\n  12 |   const price = Number(formData.get(\"price\"));\n  13 |   const menu = await addMenu(name, price);\n  14 |   updateTag(\"menus\");\n",
+ "buildOld": {
+  "code": 1,
+  "out": "\n> proj@0.1.0 build\n> next build\n\n▲ Next.js 16.5.1 (Turbopack)\n- Environments: .env.local\n✓ Running next.config.ts took 62ms\n- Cache Components enabled\n- Partial Prefetching enabled\n\n  Creating an optimized production build ...\n✓ Compiled successfully in 5.9s\n  Running TypeScript ...\ncomponents/MenuForm.tsx(9,55): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(action: (state: MenuFormState) => MenuFormState | Promise<MenuFormState>, initialState: MenuFormState, permalink?: string | undefined): [state: ...]', gave the following error.\n    Argument of type '(formData: FormData) => Promise<{ message: string; }>' is not assignable to parameter of type '(state: MenuFormState) => MenuFormState | Promise<MenuFormState>'.\n      Types of parameters 'formData' and 'state' are incompatible.\n        Type 'MenuFormState' is missing the following properties from type 'FormData': append, delete, get, getAll, and 7 more.\n  Overload 2 of 2, '(action: (state: MenuFormState, payload: unknown) => MenuFormState | Promise<MenuFormState>, initialState: MenuFormState, permalink?: string | undefined): [state: ...]', gave the following error.\n    Argument of type '(formData: FormData) => Promise<{ message: string; }>' is not assignable to parameter of type '(state: MenuFormState, payload: unknown) => MenuFormState | Promise<MenuFormState>'.\n      Types of parameters 'formData' and 'state' are incompatible.\n        Type 'MenuFormState' is missing the following properties from type 'FormData': append, delete, get, getAll, and 7 more.\nFailed to type check.\n\n"
+ },
+ "buildNoUse": {
+  "code": 1,
+  "out": "\n> proj@0.1.0 build\n> next build\n\n▲ Next.js 16.5.1 (Turbopack)\n- Environments: .env.local\n✓ Running next.config.ts took 31ms\n- Cache Components enabled\n- Partial Prefetching enabled\n\n  Creating an optimized production build ...\n\n> Build error occurred\nError: Turbopack build failed with 1 error:\n./components/MenuForm.tsx:1:10\nError: You're importing a module that depends on `useActionState` into a React Server Component module. This API is only available in Client Components. To fix, mark the file (or its parent) with the `\"use client\"` directive.\n    Learn more: https://nextjs.org/docs/app/api-reference/directives/use-client\n> 1 | import { useActionState } from \"react\";\n    |          ^^^^^^^^^^^^^^\n  2 | import { createMenu, type MenuFormState } from \"@/app/admin/actions\";\n  3 |\n  4 | const initialState: MenuFormState = { message: \"\" };\n\nEcmascript file had an error\n\nImport trace:\n  Server Component:\n    ./components/MenuForm.tsx\n    ./app/admin/page.tsx\n\n\n    at printBuildErrors (/home/user/w/shared/d105/node_modules/next/dist/build/print-build-errors.js:134:15)\n    at turbopackBuild (/home/user/w/shared/d105/node_modules/next/dist/build/turbopack-build/impl.js:160:69)\n    at async Span.traceAsyncFn (/home/user/w/shared/d105/node_modules/next/dist/trace/trace.js:168:20)\n    at async /home/user/w/shared/d105/node_modules/next/dist/build/index.js:994:99\n    at async Span.traceAsyncFn (/home/user/w/shared/d105/node_modules/next/dist/trace/trace.js:168:20)\n    at async build (/home/user/w/shared/d105/node_modules/next/dist/build/index.js:491:16)\n"
+ },
+ "buildFinal": {
+  "code": 0,
+  "out": "\n> proj@0.1.0 build\n> next build\n\n▲ Next.js 16.5.1 (Turbopack)\n- Environments: .env.local\n✓ Running next.config.ts took 131ms\n- Cache Components enabled\n- Partial Prefetching enabled\n\n  Creating an optimized production build ...\n✓ Compiled successfully in 5.6s\n  Running TypeScript ...\n  Finished TypeScript in 4.1s ...\n  Collecting page data using 3 workers ...\n  Generating static pages using 3 workers (0/16) ...\nmenus.json에서 메뉴를 읽어요\nmenus.json에서 메뉴를 읽어요\n  Generating static pages using 3 workers (4/16) \n  Generating static pages using 3 workers (8/16) \n파이썬 서버에 공지를 물어요\n  Generating static pages using 3 workers (12/16) \n✓ Generating static pages using 3 workers (16/16) in 652ms\n  Finalizing page optimization ...\n\nRoute (app)                 Revalidate  Expire\n┌ ○ /\n├ ○ /_not-found\n├ ○ /about\n├ ○ /about/map\n├ ○ /admin                          1h      1d\n├ ○ /api/menus                      1h      1d\n├ ƒ /api/revalidate/menus\n├ ƒ /api/revalidate/notice\n├ ○ /icon.png\n├ ○ /kiosk\n├ ○ /menu                           1h      1d\n├   /menu/[id]\n│ └ ◐ /menu/[id]\n├ ○ /opengraph-image.png\n├ ○ /robots.txt\n└ ○ /sitemap.xml                    1h      1d\n\n\n○  (Static)             prerendered as static content\n◐  (Partial Prerender)  prerendered as static HTML with dynamic server-streamed content\nƒ  (Dynamic)            server-rendered on demand\n\n"
+ },
+ "packageJson": "{\n  \"name\": \"proj\",\n  \"version\": \"0.1.0\",\n  \"private\": true,\n  \"scripts\": {\n    \"dev\": \"next dev\",\n    \"build\": \"next build\",\n    \"start\": \"next start\",\n    \"lint\": \"eslint\"\n  },\n  \"dependencies\": {\n    \"@tanstack/react-query\": \"^5.108.7\",\n    \"@tanstack/react-query-devtools\": \"^5.108.7\",\n    \"next\": \"16.5.1\",\n    \"react\": \"19.3.1\",\n    \"react-dom\": \"19.3.1\",\n    \"zod\": \"^4.6.7\",\n    \"zustand\": \"^5.1.0\"\n  },\n  \"devDependencies\": {\n    \"@tailwindcss/turbopack\": \"4.3.3\",\n    \"@types/node\": \"^20\",\n    \"@types/react\": \"^19\",\n    \"@types/react-dom\": \"^19\",\n    \"eslint\": \"^10\",\n    \"eslint-config-next\": \"16.5.1\",\n    \"tailwindcss\": \"4.3.3\",\n    \"typescript\": \"^5\"\n  }\n}\n",
+ "zod3": {
+  "src": "import { z } from \"zod\";\n\nexport const OldSchema = z.object({\n  name: z.string({\n    invalid_type_error: \"메뉴 이름은 글자로 적어 주세요\",\n  }),\n});\n",
+  "tsc": {
+   "code": 2,
+   "out": "lib/zod-old.ts(5,5): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(params?: string | $ZodStringParams | undefined): ZodString', gave the following error.\n    Object literal may only specify known properties, and 'invalid_type_error' does not exist in type '$ZodStringParams'.\n  Overload 2 of 2, '(params?: string | $ZodStringParams | undefined): $ZodType<string, string, $ZodTypeInternals<string, string>>', gave the following error.\n    Object literal may only specify known properties, and 'invalid_type_error' does not exist in type '$ZodStringParams'.\n"
+  }
+ }
+}

@@ -11,6 +11,7 @@ function walk(directory) {
       entry.name === 'node_modules' ||
       entry.name === '.design-runs' ||
       entry.name === '.orchestration' ||
+      ['.next', '.venv', '.pyodide-packages', '.pytest_cache'].includes(entry.name) ||
       entry.name === 'dist' ||
       entry.name === 'out' ||
       entry.name === '__pycache__'
@@ -50,6 +51,9 @@ const koreanMarkdownFiles = walk(root)
   .map((file) => path.relative(root, file).split(path.sep).join('/'))
   .filter(
     (file) =>
+      !file.startsWith('training/') &&
+      !file.startsWith('labs/') &&
+      file !== 'NOTICE.md' &&
       !file.startsWith('en/') &&
       !file.startsWith('.github/') &&
       !file.startsWith('.claude/')

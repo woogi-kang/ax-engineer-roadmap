@@ -1,0 +1,2 @@
+$ curl -s -o /dev/null -w "%{http_code}\n" http://localhost:3000/admin -H "Origin: http://localhost:3000" --form-string '$ACTION_ID_4054211271cc9fc72055f6c5e07d7be9ce25ad4bf5=' --form-string "name=바닐라라떼" --form-string "price=5800"
+200

@@ -1,0 +1,84 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-11-02T03:00:00Z"
+  },
+  "lists": "css",
+  "title": "파이썬 기초 2 (문자열, 리스트, for)",
+  "order": [
+    "cover",
+    "toc",
+    "why",
+    "bigpic",
+    "str-make",
+    "str-index",
+    "str-slice",
+    "print-sep",
+    "fmt-ways",
+    "fmt-sd",
+    "fmt-format",
+    "fmt-width",
+    "fmt-float",
+    "fmt-comma",
+    "fmt-align",
+    "fmt-compare",
+    "fmt-err",
+    "list-make",
+    "list-index",
+    "list-change",
+    "list-methods",
+    "list-find",
+    "list-slice",
+    "list-nested",
+    "list-more",
+    "list-str",
+    "list-compare",
+    "tuple",
+    "orders",
+    "tuple-more",
+    "for-intro",
+    "for-orders",
+    "for-total",
+    "list-err",
+    "for-err",
+    "ex-line",
+    "ex-receipt",
+    "ex-memo",
+    "trouble",
+    "cheatsheet"
+  ],
+  "sections": {
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "strings": {
+      "description": "문자열과 출력",
+      "start": "str-make"
+    },
+    "lists": {
+      "description": "리스트, 튜플, for",
+      "start": "list-make"
+    },
+    "examples": {
+      "description": "영수증 만들기",
+      "start": "ex-line"
+    },
+    "trouble": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

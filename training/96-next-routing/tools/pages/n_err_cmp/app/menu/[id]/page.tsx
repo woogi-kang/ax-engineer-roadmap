@@ -1,0 +1,26 @@
+import Link from "next/link";
+import { menus } from "@/data/menus";
+
+export default async function MenuDetail({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  const menu = menus.find((m) => m.id === id);
+
+  if (!menu) {
+    return <p className="p-10 text-xl">없는 메뉴예요</p>;
+  }
+
+  return (
+    <main className="p-10">
+      <h1 className="text-4xl font-bold text-amber-900">{menu.name}</h1>
+      <p className="mt-2 text-2xl text-amber-700">{menu.price}원</p>
+      {menu.soldOut && <p className="mt-2 font-bold text-red-700">오늘은 품절이에요</p>}
+      <Link href="/menu" className="mt-6 inline-block text-amber-800 underline">
+        ← 메뉴 목록
+      </Link>
+    </main>
+  );
+}

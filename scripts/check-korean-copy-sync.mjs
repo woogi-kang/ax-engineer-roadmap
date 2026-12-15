@@ -104,7 +104,7 @@ export function loadReadmeCopyInputs() {
   const ignored = new Set([".claude", ".git", ".design-runs", "en", "node_modules", ".next", "dist", "out"]);
   function collect(directory) {
     for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
-      if (ignored.has(entry.name)) continue;
+      if (ignored.has(entry.name) || (directory === root && entry.name === "training")) continue;
       const target = path.join(directory, entry.name);
       if (entry.isDirectory()) collect(target);
       else if (entry.name.endsWith(".md")) koreanSources.push({ file: path.relative(root, target), source: fs.readFileSync(target, "utf8") });

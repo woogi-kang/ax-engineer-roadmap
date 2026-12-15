@@ -68,3 +68,16 @@ test("replaces only the marked block", () => {
   assert.equal(replaceBlock(source, "새 내용"), `앞\n${markers[0]}\n새 내용\n${markers[1]}\n뒤\n`);
   assert.equal(replaceBlock("표시 없음", "새 내용"), null);
 });
+
+test("an unavailable link keeps its original URL and dated observation in both catalogs", () => {
+  const data = fixture();
+  const source = data.postings[0].sources[0];
+  source.link_check = { checked_at: "2026-12-14", http_status: 410 };
+  for (const language of ["ko", "en"]) {
+    const md = renderRecords(data, language);
+    assert.ok(md.includes(`(HTTP 410, 2026-12-14) \`${source.url}\``));
+    assert.ok(!md.includes(`](${source.url})`));
+    assert.ok(md.includes(source.checked_at));
+    assert.ok(md.includes(source.note[language]));
+  }
+});

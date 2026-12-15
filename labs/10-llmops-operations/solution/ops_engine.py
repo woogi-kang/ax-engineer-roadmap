@@ -1,0 +1,325 @@
+"""Reference production implementation for Lab 10: AX Desk v1.0 LLMOps Engine."""
+
+from __future__ import annotations
+
+import math
+import secrets
+from dataclasses import dataclass, replace
+from datetime import datetime, timezone
+from typing import Any, Sequence
+
+VALID_OUTCOMES = {"auto_guide", "human_review", "error"}
+
+
+@dataclass(frozen=True)
+class TraceSpan:
+    trace_id: str
+    span_id: str
+    operation: str
+    model_version: str
+    latency_ms: float
+    cost_usd: float
+    outcome: str  # "auto_guide" | "human_review" | "error"
+    expected_outcome: str | None = None
+    fallback_reason: str | None = None
+    timestamp: str = ""
+
+
+@dataclass(frozen=True)
+class SLOTarget:
+    max_fagr: float = 0.0
+    min_accuracy: float = 0.90
+    max_error_rate: float = 0.05
+    max_p95_latency_ms: float = 1500.0
+    max_cost_per_1k_usd: float = 5.0
+
+
+@dataclass(frozen=True)
+class SLOReport:
+    model_version: str
+    total_count: int
+    auto_guide_count: int
+    false_auto_guide_count: int
+    fagr: float
+    overall_false_auto_guide_rate: float
+    accuracy: float
+    error_rate: float
+    p95_latency_ms: float
+    cost_per_1k_usd: float
+    slo_passed: bool
+    breached_checks: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class CanaryDecision:
+    promote: bool
+    stable_report: SLOReport
+    canary_report: SLOReport
+    reasons: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class IncidentMemo:
+    incident_id: str
+    triggered_at: str
+    disabled_feature: str
+    trigger_reason: str
+    affected_version: str
+    rolled_back_to: str
+    affected_count: int
+    remediation_status: str
+    resume_approver: str
+
+
+def _utc_now() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+def _percentile(values: Sequence[float], pct: float) -> float:
+    if not values:
+        return 0.0
+    ordered = sorted(values)
+    idx = max(0, min(len(ordered) - 1, math.ceil((pct / 100.0) * len(ordered)) - 1))
+    return float(ordered[idx])
+
+
+class TraceRecorder:
+    """OpenTelemetry-compatible in-memory trace/span recorder."""
+
+    def __init__(self) -> None:
+        self._spans: list[TraceSpan] = []
+
+    def record(
+        self,
+        *,
+        operation: str,
+        model_version: str,
+        latency_ms: float,
+        cost_usd: float,
+        outcome: str,
+        expected_outcome: str | None = None,
+        fallback_reason: str | None = None,
+        trace_id: str | None = None,
+        span_id: str | None = None,
+    ) -> TraceSpan:
+        if outcome not in VALID_OUTCOMES:
+            raise ValueError(f"outcome must be one of {VALID_OUTCOMES}, got {outcome!r}")
+        span = TraceSpan(
+            trace_id=trace_id or secrets.token_hex(16),
+            span_id=span_id or secrets.token_hex(8),
+            operation=operation,
+            model_version=model_version,
+            latency_ms=float(latency_ms),
+            cost_usd=float(cost_usd),
+            outcome=outcome,
+            expected_outcome=expected_outcome,
+            fallback_reason=fallback_reason,
+            timestamp=_utc_now(),
+        )
+        self._spans.append(span)
+        return span
+
+    def get_spans(self, model_version: str | None = None) -> list[TraceSpan]:
+        if model_version is None:
+            return list(self._spans)
+        return [s for s in self._spans if s.model_version == model_version]
+
+    def export_otlp_dict(self) -> list[dict[str, Any]]:
+        exported: list[dict[str, Any]] = []
+        for s in self._spans:
+            exported.append(
+                {
+                    "traceId": s.trace_id,
+                    "spanId": s.span_id,
+                    "name": s.operation,
+                    "startTimeUnixIso": s.timestamp,
+                    "attributes": {
+                        "gen_ai.system": "ax_desk",
+                        "gen_ai.request.model": s.model_version,
+                        "ax_desk.outcome": s.outcome,
+                        "ax_desk.fallback_reason": s.fallback_reason or "",
+                        "ax_desk.latency_ms": s.latency_ms,
+                        "ax_desk.cost_usd": s.cost_usd,
+                    },
+                }
+            )
+        return exported
+
+
+def calculate_slo(
+    spans: Sequence[TraceSpan],
+    target: SLOTarget = SLOTarget(),
+) -> SLOReport:
+    """Calculate denominator-explicit SLI/SLO report from recorded spans."""
+    if not spans:
+        raise ValueError("spans must not be empty")
+
+    model_version = spans[0].model_version
+    total_count = len(spans)
+    auto_guide_count = sum(1 for s in spans if s.outcome == "auto_guide")
+    false_auto_guide_count = sum(
+        1
+        for s in spans
+        if s.outcome == "auto_guide" and s.expected_outcome == "human_review"
+    )
+    error_count = sum(1 for s in spans if s.outcome == "error")
+
+    # Explicit denominator: auto_guide_count (NOT total_count)
+    fagr = (false_auto_guide_count / auto_guide_count) if auto_guide_count > 0 else 0.0
+    overall_fagr = false_auto_guide_count / total_count
+    error_rate = error_count / total_count
+
+    labeled = [s for s in spans if s.expected_outcome is not None]
+    if labeled:
+        correct = sum(1 for s in labeled if s.outcome == s.expected_outcome)
+        accuracy = correct / len(labeled)
+    else:
+        accuracy = 1.0 - error_rate
+
+    p95_latency_ms = _percentile([s.latency_ms for s in spans], 95.0)
+    cost_per_1k_usd = (sum(s.cost_usd for s in spans) / total_count) * 1000.0
+
+    breached: list[str] = []
+    if fagr > target.max_fagr:
+        breached.append(f"fagr={fagr:.4f} > {target.max_fagr:.4f}")
+    if accuracy < target.min_accuracy:
+        breached.append(f"accuracy={accuracy:.4f} < {target.min_accuracy:.4f}")
+    if error_rate > target.max_error_rate:
+        breached.append(f"error_rate={error_rate:.4f} > {target.max_error_rate:.4f}")
+    if p95_latency_ms > target.max_p95_latency_ms:
+        breached.append(f"p95_latency_ms={p95_latency_ms:.1f} > {target.max_p95_latency_ms:.1f}")
+    if cost_per_1k_usd > target.max_cost_per_1k_usd:
+        breached.append(f"cost_per_1k_usd={cost_per_1k_usd:.4f} > {target.max_cost_per_1k_usd:.4f}")
+
+    return SLOReport(
+        model_version=model_version,
+        total_count=total_count,
+        auto_guide_count=auto_guide_count,
+        false_auto_guide_count=false_auto_guide_count,
+        fagr=fagr,
+        overall_false_auto_guide_rate=overall_fagr,
+        accuracy=accuracy,
+        error_rate=error_rate,
+        p95_latency_ms=p95_latency_ms,
+        cost_per_1k_usd=cost_per_1k_usd,
+        slo_passed=len(breached) == 0,
+        breached_checks=tuple(breached),
+    )
+
+
+def compare_canary(
+    stable_spans: Sequence[TraceSpan],
+    canary_spans: Sequence[TraceSpan],
+    *,
+    target: SLOTarget = SLOTarget(),
+    max_p95_regression_ratio: float = 0.20,
+) -> CanaryDecision:
+    """Compare canary against stable and decide whether to promote."""
+    stable_report = calculate_slo(stable_spans, target=target)
+    canary_report = calculate_slo(canary_spans, target=target)
+
+    reasons: list[str] = []
+    if canary_report.false_auto_guide_count > 0 or canary_report.fagr > target.max_fagr:
+        reasons.append(
+            f"canary_fagr_breach: {canary_report.false_auto_guide_count}/{canary_report.auto_guide_count} "
+            f"({canary_report.fagr:.1%})"
+        )
+    if not canary_report.slo_passed:
+        for check in canary_report.breached_checks:
+            if not check.startswith("fagr="):
+                reasons.append(f"canary_slo_breach: {check}")
+
+    if stable_report.p95_latency_ms > 0:
+        max_allowed_p95 = stable_report.p95_latency_ms * (1.0 + max_p95_regression_ratio)
+        if canary_report.p95_latency_ms > max_allowed_p95:
+            reasons.append(
+                f"p95_latency_regression: canary={canary_report.p95_latency_ms:.1f}ms "
+                f"> limit={max_allowed_p95:.1f}ms (stable={stable_report.p95_latency_ms:.1f}ms)"
+            )
+
+    return CanaryDecision(
+        promote=len(reasons) == 0,
+        stable_report=stable_report,
+        canary_report=canary_report,
+        reasons=tuple(reasons),
+    )
+
+
+class CircuitBreakerRollbackManager:
+    """Automatic kill-switch, human_review router, version rollback, and incident memo emitter."""
+
+    def __init__(
+        self,
+        *,
+        active_version: str,
+        last_known_good_version: str,
+        feature_name: str = "ax_desk.auto_guide",
+    ) -> None:
+        self.active_version = active_version
+        self.last_known_good_version = last_known_good_version
+        self.feature_name = feature_name
+        self.kill_switch_open = False
+        self.incidents: list[IncidentMemo] = []
+
+    def route_traffic(self, ticket_id: str) -> str:
+        if self.kill_switch_open:
+            return "human_review"
+        return "auto_guide_pipeline"
+
+    def evaluate_and_protect(
+        self,
+        spans: Sequence[TraceSpan],
+        *,
+        max_false_auto_guide: int = 0,
+        max_error_rate: float = 0.10,
+    ) -> IncidentMemo | None:
+        if not spans:
+            return None
+
+        false_auto_guides = sum(
+            1
+            for s in spans
+            if s.outcome == "auto_guide" and s.expected_outcome == "human_review"
+        )
+        error_count = sum(1 for s in spans if s.outcome == "error")
+        error_rate = error_count / len(spans)
+
+        reasons: list[str] = []
+        if false_auto_guides > max_false_auto_guide:
+            reasons.append(f"false_auto_guide={false_auto_guides} > {max_false_auto_guide}")
+        if error_rate > max_error_rate:
+            reasons.append(f"error_rate={error_rate:.2%} > {max_error_rate:.2%}")
+
+        if not reasons:
+            return None
+
+        affected_version = self.active_version
+        self.kill_switch_open = True
+        self.active_version = self.last_known_good_version
+
+        memo = IncidentMemo(
+            incident_id=f"INC-{len(self.incidents) + 1:04d}",
+            triggered_at=_utc_now(),
+            disabled_feature=self.feature_name,
+            trigger_reason="; ".join(reasons),
+            affected_version=affected_version,
+            rolled_back_to=self.last_known_good_version,
+            affected_count=sum(1 for s in spans if s.outcome == "auto_guide"),
+            remediation_status="미확인",
+            resume_approver="미확인",
+        )
+        self.incidents.append(memo)
+        return memo
+
+    def resume(self, approver: str, *, validation_passed: bool) -> None:
+        if not validation_passed:
+            raise ValueError("Cannot resume before validation_passed is True")
+        if not approver.strip():
+            raise ValueError("approver must not be empty")
+        self.kill_switch_open = False
+        if self.incidents:
+            self.incidents[-1] = replace(
+                self.incidents[-1],
+                remediation_status="검증 완료",
+                resume_approver=approver.strip(),
+            )

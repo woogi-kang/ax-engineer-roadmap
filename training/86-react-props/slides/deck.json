@@ -1,0 +1,80 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-08T12:00:00Z"
+  },
+  "lists": "js",
+  "title": "React 7: props로 값 넘기기",
+  "order": [
+    "cover",
+    "toc",
+    "why",
+    "noprop",
+    "big",
+    "smallest",
+    "send",
+    "receive",
+    "log",
+    "type",
+    "destr",
+    "default",
+    "children",
+    "readonly",
+    "oneway",
+    "vs",
+    "estring",
+    "ebare",
+    "emissing",
+    "etypo",
+    "enobrace",
+    "enochildren",
+    "xdessert",
+    "xsale",
+    "xbutton",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "왜 props가 필요한가요",
+      "start": "why"
+    },
+    "p4": {
+      "description": "오류와 함정",
+      "start": "estring"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    },
+    "p2": {
+      "description": "넘기고 받기",
+      "start": "send"
+    },
+    "p3": {
+      "description": "기본값, children, 읽기 전용",
+      "start": "default"
+    },
+    "p5": {
+      "description": "실제 상황",
+      "start": "xdessert"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

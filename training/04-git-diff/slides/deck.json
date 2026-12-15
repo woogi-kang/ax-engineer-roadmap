@@ -1,0 +1,83 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-10-29T00:30:00Z"
+  },
+  "lists": "css",
+  "title": "Git diff, 눈으로 보기",
+  "order": [
+    "cover",
+    "toc",
+    "why",
+    "map",
+    "d1",
+    "read-lines",
+    "read-hunk",
+    "d2",
+    "d3",
+    "d4a",
+    "d4b",
+    "d5",
+    "show",
+    "br1",
+    "br2",
+    "ig1",
+    "ig2",
+    "ig3",
+    "compare",
+    "t-empty",
+    "t-pager",
+    "ig4",
+    "br3",
+    "conflict",
+    "resolve",
+    "ex2",
+    "cheatsheet"
+  ],
+  "sections": {
+    "intro": {
+      "description": "status와 diff, 비교하는 두 칸",
+      "start": "cover"
+    },
+    "diff": {
+      "description": "git diff와 출력 읽기",
+      "start": "d1"
+    },
+    "staged": {
+      "description": "git diff --staged",
+      "start": "d3"
+    },
+    "show": {
+      "description": "git show와 브랜치 비교",
+      "start": "show"
+    },
+    "ignore": {
+      "description": ".gitignore",
+      "start": "ig1"
+    },
+    "trouble": {
+      "description": "비교와 막힐 때",
+      "start": "compare"
+    },
+    "real": {
+      "description": "실제 상황",
+      "start": "br3"
+    },
+    "summary": {
+      "description": "한 장 요약",
+      "start": "cheatsheet"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

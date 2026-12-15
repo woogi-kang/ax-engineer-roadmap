@@ -1,0 +1,96 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-11-02T03:00:00Z"
+  },
+  "lists": "css",
+  "title": "파이썬 기초 1 (변수, 타입, 연산)",
+  "order": [
+    "cover",
+    "toc",
+    "why",
+    "big",
+    "ready",
+    "assign",
+    "show",
+    "reassign",
+    "update",
+    "last-line",
+    "name-err",
+    "types",
+    "type-follows",
+    "quotes",
+    "convert",
+    "convert-err",
+    "ops4",
+    "ops3",
+    "order",
+    "order-ladder",
+    "order-pow",
+    "order-same",
+    "order-mix",
+    "order-paren",
+    "order-quiz",
+    "plus-eq",
+    "str-ops",
+    "compare",
+    "eq",
+    "bool-var",
+    "and",
+    "or",
+    "not",
+    "ride",
+    "logic-order",
+    "ex-order",
+    "ex-split",
+    "ex-discount",
+    "trouble",
+    "cheatsheet"
+  ],
+  "sections": {
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "why": {
+      "description": "왜 필요한가",
+      "start": "why"
+    },
+    "var": {
+      "description": "변수에 값 넣기",
+      "start": "assign"
+    },
+    "types": {
+      "description": "변수 타입",
+      "start": "types"
+    },
+    "calc": {
+      "description": "사칙연산",
+      "start": "ops4"
+    },
+    "logic": {
+      "description": "비교와 논리연산",
+      "start": "compare"
+    },
+    "cafe": {
+      "description": "카페 주문으로 풀어 보기",
+      "start": "ex-order"
+    },
+    "trouble": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

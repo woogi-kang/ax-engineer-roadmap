@@ -1,0 +1,47 @@
+{
+  "v": 1,
+  "kind": "dom",
+  "source": "수업 덱의 코드를 브라우저 안에서 바로 고쳐 보는 칸이에요",
+  "cells": [
+    {
+      "id": "d74a",
+      "page": 8,
+      "part": "1 · 브라우저에서 JS 돌리기",
+      "title": "가장 짧은 DOM 한 줄",
+      "goal": "\"우리 카페 메뉴판\"을 다른 이름으로 바꾸고 다시 실행해 보세요. HTML의 h1 글자가 JS 한 줄로 바뀌어요.",
+      "code": "<h1>우리 카페</h1>\n<p class=\"notice\">매일 아침 9시에 열어요</p>\n<p id=\"today\">오늘의 메뉴: 라떼</p>\n<script>\n  document.querySelector(\"h1\").textContent = \"우리 카페 메뉴판\";\n</script>\n"
+    },
+    {
+      "id": "d74b",
+      "page": 15,
+      "part": "3 · 글자와 class 바꾸기",
+      "title": "textContent로 오늘의 메뉴 바꾸기",
+      "goal": "pick 값을 \"녹차\"로 바꾸고 다시 실행해 보세요. 화면의 오늘의 메뉴와 아래 콘솔 출력이 함께 바뀌어요.",
+      "code": "<h1>우리 카페</h1>\n<p id=\"today\">오늘의 메뉴: 라떼</p>\n<script>\n  const today = document.querySelector(\"#today\");\n  const pick = \"모카\";\n  today.textContent = `오늘의 메뉴: ${pick}`;\n  console.log(today.textContent);\n</script>\n"
+    },
+    {
+      "id": "d74c",
+      "page": 16,
+      "part": "3 · 글자와 class 바꾸기",
+      "title": "classList.add와 remove로 품절 표시하기",
+      "goal": "classList.add(\"soldout\")을 classList.remove(\"soldout\")으로 바꾸거나 #latte 대신 #mocha를 골라 다시 실행해 보세요.",
+      "code": "<style>\n  .soldout {\n    color: gray;\n    text-decoration: line-through;\n  }\n</style>\n<h1>우리 카페</h1>\n<ul id=\"menu\">\n  <li>아메리카노 4500원</li>\n  <li id=\"latte\">라떼 5000원</li>\n  <li id=\"mocha\">모카 5500원</li>\n</ul>\n<script>\n  const latte = document.querySelector(\"#latte\");\n  latte.classList.add(\"soldout\");\n</script>\n"
+    },
+    {
+      "id": "d74d",
+      "page": 21,
+      "part": "4 · 요소 만들어 붙이기",
+      "title": "배열을 돌며 메뉴판 만들기",
+      "goal": "menus 배열에 새 메뉴를 하나 추가하거나 라떼의 soldOut을 false로 바꾸고 다시 실행해 보세요.",
+      "code": "<style>\n  .soldout {\n    color: gray;\n    text-decoration: line-through;\n  }\n</style>\n<h1>우리 카페</h1>\n<h2>메뉴판</h2>\n<ul id=\"menu\"></ul>\n<script>\n  const menus = [\n    { name: \"아메리카노\", price: 4500, soldOut: false },\n    { name: \"라떼\", price: 5000, soldOut: true },\n    { name: \"모카\", price: 5500, soldOut: false },\n    { name: \"녹차\", price: 4800, soldOut: false },\n  ];\n\n  const menuList = document.querySelector(\"#menu\");\n\n  for (const m of menus) {\n    const li = document.createElement(\"li\");\n    li.textContent = `${m.name} ${m.price}원`;\n    if (m.soldOut) {\n      li.classList.add(\"soldout\");\n    }\n    menuList.append(li);\n  }\n</script>\n"
+    },
+    {
+      "id": "d74e",
+      "page": 30,
+      "part": "6 · 실제 상황",
+      "title": "카페 메뉴판 페이지 완성",
+      "goal": "menus의 soldOut 값이나 pick의 번호(menus[2])를 바꿔 다시 실행해 보세요. 목록, 주문 가능 수, 오늘의 메뉴가 한꺼번에 갱신돼요.",
+      "code": "<style>\n  .soldout {\n    color: gray;\n    text-decoration: line-through;\n  }\n</style>\n<h1>우리 카페</h1>\n<p id=\"today\">오늘의 메뉴: 준비 중</p>\n<h2>메뉴판</h2>\n<ul id=\"menu\"></ul>\n<p id=\"count\"></p>\n<script>\n  const menus = [\n    { name: \"아메리카노\", price: 4500, soldOut: false },\n    { name: \"라떼\", price: 5000, soldOut: true },\n    { name: \"모카\", price: 5500, soldOut: false },\n    { name: \"녹차\", price: 4800, soldOut: false },\n  ];\n\n  const menuList = document.querySelector(\"#menu\");\n\n  for (const m of menus) {\n    const li = document.createElement(\"li\");\n    li.textContent = `${m.name} ${m.price}원`;\n    if (m.soldOut) {\n      li.classList.add(\"soldout\");\n    }\n    menuList.append(li);\n  }\n\n  const ready = menus.filter((m) => !m.soldOut);\n  const sold = menus.filter((m) => m.soldOut);\n  const count = document.querySelector(\"#count\");\n  count.textContent = `주문 가능 ${ready.length}개 · 품절 ${sold.length}개`;\n\n  const pick = menus[2];\n  const today = document.querySelector(\"#today\");\n  today.textContent = `오늘의 메뉴: ${pick.name} ${pick.price}원`;\n</script>\n"
+    }
+  ]
+}

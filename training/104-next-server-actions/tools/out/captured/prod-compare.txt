@@ -1,0 +1,29 @@
+[시작 전 menus.json] 0
+== none
+[POST 응답 /admin 마지막 줄] 바닐라라떼  5800원
+[다시 연 /admin 마지막 줄] 녹차  4800원
+[/menu 바닐라라떼 수] 0
+[/api/menus] 
+[menus.json] 1
+[시작 전 menus.json] 0
+== refresh
+[POST 응답 /admin 마지막 줄] 바닐라라떼  5800원
+[다시 연 /admin 마지막 줄] 녹차  4800원
+[/menu 바닐라라떼 수] 0
+[/api/menus] 
+[menus.json] 1
+[시작 전 menus.json] 0
+== revalidatePath
+[POST 응답 /admin 마지막 줄] 바닐라라떼  5800원
+[다시 연 /admin 마지막 줄] 바닐라라떼  5800원
+[/menu 바닐라라떼 수] 0
+[/api/menus] 
+[menus.json] 1
+[시작 전 menus.json] 0
+== updateTag
+[POST 응답 /admin 마지막 줄] 바닐라라떼  5800원
+[다시 연 /admin 마지막 줄] 바닐라라떼  5800원
+[/menu 바닐라라떼 수] 1
+[/api/menus] 바닐라라떼
+[menus.json] 1
+[시작 전 menus.json] 0

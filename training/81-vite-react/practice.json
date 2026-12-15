@@ -1,0 +1,177 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "81-vite-react 덱의 터미널 화면(챕터 도구로 실제 실행한 출력)",
+ "cells": [
+  {
+   "id": "s0-create",
+   "page": 15,
+   "title": "Vite로 React + TypeScript 프로젝트를 만들어요",
+   "part": "2 · 만들기 명령과 선택 화면",
+   "steps": [
+    {
+     "cmd": "npm create vite@latest my-cafe -- --template react-ts",
+     "cwd": "~",
+     "out": [
+      "create-vite v9.4.0",
+      "",
+      "◇  Which linter to use?",
+      "│  Oxlint",
+      "◇  Add Vite DevTools?",
+      "│  No",
+      "◇  Install with npm and start now?",
+      "│  No",
+      "◇  Scaffolding project in /Users/haneul/my-cafe...",
+      "└  Done. Now run:",
+      "",
+      "  cd my-cafe",
+      "  npm install",
+      "  npm run dev"
+     ]
+    },
+    {
+     "cmd": "ls my-cafe",
+     "cwd": "~",
+     "out": [
+      ".gitignore  .oxlintrc.json  README.md  index.html  package.json",
+      "public  src  tsconfig.app.json  tsconfig.json  tsconfig.node.json  vite.config.ts"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s1-install-dev",
+   "page": 18,
+   "title": "부품을 받고 개발 서버를 켜요",
+   "part": "3 · 설치하고 켜기",
+   "steps": [
+    {
+     "cmd": "cd my-cafe",
+     "cwd": "~",
+     "out": []
+    },
+    {
+     "cmd": "npm install",
+     "cwd": "~/my-cafe",
+     "out": [
+      "",
+      "added 28 packages, and audited 29 packages in 6s",
+      "",
+      "9 packages are looking for funding",
+      "  run `npm fund` for details",
+      "",
+      "found 0 vulnerabilities"
+     ]
+    },
+    {
+     "cmd": "npm run dev",
+     "cwd": "~/my-cafe",
+     "out": [
+      "",
+      "  VITE v8.4.1  ready in 229 ms",
+      "",
+      "  ➜  Local:   http://localhost:5173/",
+      "  ➜  Network: use --host to expose",
+      "  ➜  press h + enter to show help"
+     ],
+     "note": "파일을 저장하면 새로고침 없이 화면이 바뀌어요(HMR). 끌 때는 Ctrl+C를 눌러요."
+    }
+   ]
+  },
+  {
+   "id": "s2-lint",
+   "page": 23,
+   "title": "Oxlint로 쓰지 않는 변수 실수를 찾아요",
+   "part": "4 · Oxlint와 ESLint",
+   "steps": [
+    {
+     "cmd": "npm run lint",
+     "cwd": "~/my-cafe",
+     "out": [
+      "",
+      "> my-cafe@0.0.0 lint",
+      "> oxlint",
+      "",
+      "  ⚠ eslint(no-unused-vars): Variable 'price' is declared but never used.",
+      "   ╭─[src/App.tsx:8:9]",
+      " 8 │   const price = 4500",
+      "   ╰────",
+      "  help: Consider removing this declaration.",
+      "",
+      "Found 1 warning and 0 errors."
+     ]
+    },
+    {
+     "cmd": "npm run lint",
+     "cwd": "~/my-cafe",
+     "out": [
+      "",
+      "> my-cafe@0.0.0 lint",
+      "> oxlint",
+      "",
+      "Found 0 warnings and 0 errors.",
+      "Finished in 8ms on 3 files with 116 rules using 4 threads."
+     ],
+     "note": "쓰지 않는 price 줄을 지우고 다시 돌리면 경고가 사라져요."
+    }
+   ]
+  },
+  {
+   "id": "s3-errors",
+   "page": 27,
+   "title": "폴더 밖이나 설치 전에 켜면 나는 오류를 봐요",
+   "part": "5 · 오류와 함정",
+   "steps": [
+    {
+     "cmd": "npm run dev",
+     "cwd": "~",
+     "out": [
+      "npm error code ENOENT",
+      "npm error syscall open",
+      "npm error path /Users/haneul/package.json",
+      "npm error Could not read package.json"
+     ],
+     "note": "프로젝트 폴더 밖에서 치면 package.json을 찾지 못해요."
+    },
+    {
+     "cmd": "npm run dev",
+     "cwd": "~/my-cafe",
+     "out": [
+      "",
+      "> my-cafe@0.0.0 dev",
+      "> vite",
+      "",
+      "sh: 1: vite: not found"
+     ],
+     "note": "npm install을 하기 전이라 node_modules가 비어 있어요."
+    }
+   ]
+  },
+  {
+   "id": "s4-oneshot",
+   "page": 31,
+   "title": "질문 없이 한 번에 프로젝트를 만들어요",
+   "part": "6 · 실제 상황",
+   "steps": [
+    {
+     "cmd": "npm create vite@latest admin-page -- --template react-ts --no-interactive",
+     "cwd": "~",
+     "out": [
+      "",
+      "> npx",
+      "> 'create-vite' admin-page --template react-ts --no-interactive",
+      "",
+      "create-vite v9.4.0",
+      "",
+      "◇  Scaffolding project in /Users/haneul/admin-page...",
+      "└  Done. Now run:",
+      "",
+      "  cd admin-page",
+      "  npm install",
+      "  npm run dev"
+     ]
+    }
+   ]
+  }
+ ]
+}

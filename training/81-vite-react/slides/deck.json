@@ -1,0 +1,91 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-07T15:00:00Z"
+  },
+  "lists": "js",
+  "title": "React 2: Vite로 React 프로젝트 만들기",
+  "order": [
+    "cover",
+    "toc",
+    "setup",
+    "why-hand",
+    "big",
+    "minimal",
+    "anatomy",
+    "dashdash",
+    "variant",
+    "proceed",
+    "prompt-ui",
+    "q-linter",
+    "q-devtools",
+    "q-start",
+    "done",
+    "pkg",
+    "install",
+    "dev",
+    "hmr",
+    "stop",
+    "compare-uv",
+    "lint-why",
+    "lint-compare",
+    "lint-table",
+    "lint-config",
+    "e-home",
+    "e-noinstall",
+    "e-notempty",
+    "e-port",
+    "x-friend",
+    "x-oneshot",
+    "x-daily",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "왜 필요한가",
+      "start": "why-hand"
+    },
+    "p4": {
+      "description": "Oxlint와 ESLint",
+      "start": "lint-why"
+    },
+    "p5": {
+      "description": "오류와 함정",
+      "start": "e-home"
+    },
+    "p6": {
+      "description": "실제 상황",
+      "start": "x-friend"
+    },
+    "end": {
+      "description": "정리",
+      "start": "trouble"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "p2": {
+      "description": "만들기 명령과 선택 화면",
+      "start": "minimal"
+    },
+    "p3": {
+      "description": "설치하고 켜기",
+      "start": "pkg"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

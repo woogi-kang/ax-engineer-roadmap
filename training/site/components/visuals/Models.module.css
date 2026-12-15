@@ -1,0 +1,69 @@
+.comparison {
+  container-type: inline-size;
+  min-width: 0;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+.hint, .explain p {
+  margin: 0;
+  color: var(--sub);
+  font-size: 15px;
+}
+
+.matrix {
+  width: 100%;
+  table-layout: fixed;
+  border-spacing: 0;
+  margin: 14px 0 18px;
+  font-size: 15px;
+}
+
+.matrix th, .matrix td {
+  padding: 0;
+  height: 45px;
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.matrix thead th {
+  height: 34px;
+  font-weight: 500;
+  color: var(--sub);
+}
+
+.matrix tbody tr {
+  position: relative;
+}
+
+.matrix button {
+  border: none;
+  background: transparent;
+  padding: 0;
+  color: var(--ac);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  min-height: 44px;
+  width: 100%;
+}
+
+/* 행 전체를 눌러도 같은 문의를 열어요. */
+.matrix button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.matrix tbody tr:not(.active):hover { background: var(--code); }
+.matrix .active { background: var(--ac-s); }
+.matrix .active th { box-shadow: inset 3px 0 var(--ac); }
+.matrix .error { color: var(--err); font-weight: 700; }
+.matrix tfoot { font-weight: 700; }
+.explain p:first-child { font-size: 17px; color: var(--ink); margin-bottom: 6px; }
+.explain strong { color: var(--ac); }
+
+@container (max-width: 22rem) {
+  .matrix, .hint, .explain p { font-size: 14px; }
+  .explain p:first-child { font-size: 16px; }
+}

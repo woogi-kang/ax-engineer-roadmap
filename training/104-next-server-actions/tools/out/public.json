@@ -1,0 +1,86 @@
+{
+ "steps": [
+  {
+   "cmd": "ID=$(curl -s http://localhost:3104/admin | grep -o '\\$ACTION_ID_[0-9a-f]*'); echo $ID",
+   "out": "$ACTION_ID_4069268ee2235bccb92952fa4336580e0f011ba486\n",
+   "log": " Cache  menus.json에서 메뉴를 읽어요\n GET /admin 200 in 32ms (next.js: 1.2ms, application-code: 31ms)\n"
+  },
+  {
+   "cmd": "curl -s -o /dev/null -w \"%{http_code}\\n\" http://localhost:3104/admin -H \"Origin: http://other-site.example\" --form-string \"$ID=\" --form-string \"name=공짜커피\" --form-string \"price=-4500\"",
+   "out": "500\n",
+   "log": "`x-forwarded-host` header with value `localhost:3104` does not match `origin` header with value `other-site.example` from a forwarded Server Actions request. Aborting the action.\n⨯ Error: Invalid Server Actions request.\n    at ignore-listed frames\n⨯ Error: Invalid Server Actions request.\n    at ignore-listed frames {\n  page: '/admin'\n}\n POST /admin 500 in 1108ms (next.js: 1053ms, application-code: 56ms)\n"
+  },
+  {
+   "cmd": "curl -s -o /dev/null -w \"%{http_code}\\n\" http://localhost:3104/admin -H \"Origin: http://localhost:3104\" --form-string \"$ID=\" --form-string \"name=공짜커피\" --form-string \"price=-4500\"",
+   "out": "200\n",
+   "log": "menus.json에서 메뉴를 읽어요\n Cache  menus.json에서 메뉴를 읽어요\n POST /admin 200 in 42ms (next.js: 1.1ms, application-code: 41ms)\n"
+  },
+  {
+   "cmd": "curl -s -o /dev/null -w \"%{http_code}\\n\" http://localhost:3104/admin -H \"Origin: http://localhost:3104\" --form-string \"$ID=\" --form-string \"name=\" --form-string \"price=abc\"",
+   "out": "200\n",
+   "log": "menus.json에서 메뉴를 읽어요\n Cache  menus.json에서 메뉴를 읽어요\n POST /admin 200 in 33ms (next.js: 1.1ms, application-code: 32ms)\n"
+  },
+  {
+   "cmd": "tail -15 data/menus.json",
+   "out": "  {\n    \"id\": 5,\n    \"name\": \"공짜커피\",\n    \"price\": -4500,\n    \"soldOut\": false,\n    \"image\": \"/images/new.jpg\"\n  },\n  {\n    \"id\": 6,\n    \"name\": \"\",\n    \"price\": null,\n    \"soldOut\": false,\n    \"image\": \"/images/new.jpg\"\n  }\n]",
+   "log": ""
+  }
+ ],
+ "admin": [
+  {
+   "text": "아메리카노4500원",
+   "rect": [
+    40,
+    230,
+    560,
+    45
+   ]
+  },
+  {
+   "text": "라떼5000원품절",
+   "rect": [
+    40,
+    283,
+    560,
+    45
+   ]
+  },
+  {
+   "text": "모카5500원",
+   "rect": [
+    40,
+    336,
+    560,
+    45
+   ]
+  },
+  {
+   "text": "녹차4800원",
+   "rect": [
+    40,
+    389,
+    560,
+    45
+   ]
+  },
+  {
+   "text": "공짜커피-4500원",
+   "rect": [
+    40,
+    442,
+    560,
+    45
+   ]
+  },
+  {
+   "text": "원",
+   "rect": [
+    40,
+    495,
+    560,
+    45
+   ]
+  }
+ ],
+ "devlog": "▲ Next.js 16.5.1 (Turbopack)\n- Local:         http://localhost:3104\n- Network:       http://192.0.2.2:3104\n- Environments: .env.local\n✓ Ready in 227ms\n✓ Running next.config.ts took 37ms\n- Cache Components enabled\n- Partial Prefetching enabled\n\nmenus.json에서 메뉴를 읽어요\n Cache  menus.json에서 메뉴를 읽어요\n GET /admin 200 in 250ms (next.js: 89ms, application-code: 161ms)\n Cache  menus.json에서 메뉴를 읽어요\n Cache  menus.json에서 메뉴를 읽어요\n Cache  menus.json에서 메뉴를 읽어요\n GET /admin 200 in 32ms (next.js: 1.2ms, application-code: 31ms)\n`x-forwarded-host` header with value `localhost:3104` does not match `origin` header with value `other-site.example` from a forwarded Server Actions request. Aborting the action.\n⨯ Error: Invalid Server Actions request.\n    at ignore-listed frames\n⨯ Error: Invalid Server Actions request.\n    at ignore-listed frames {\n  page: '/admin'\n}\n POST /admin 500 in 1108ms (next.js: 1053ms, application-code: 56ms)\nmenus.json에서 메뉴를 읽어요\n Cache  menus.json에서 메뉴를 읽어요\n POST /admin 200 in 42ms (next.js: 1.1ms, application-code: 41ms)\nmenus.json에서 메뉴를 읽어요\n Cache  menus.json에서 메뉴를 읽어요\n POST /admin 200 in 33ms (next.js: 1.1ms, application-code: 32ms)\nmenus.json에서 메뉴를 읽어요\n Cache  menus.json에서 메뉴를 읽어요\n GET /admin 200 in 60ms (next.js: 1.4ms, application-code: 59ms)\n Cache  menus.json에서 메뉴를 읽어요\n Cache  menus.json에서 메뉴를 읽어요\n\u001b[?25h\n"
+}

@@ -1,0 +1,166 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "95-nextjs-setup 덱의 터미널 화면",
+ "cells": [
+  {
+   "id": "s1-create-next-app",
+   "page": 7,
+   "title": "create-next-app으로 프로젝트 만들기",
+   "part": "2. 만들기 명령과 질문",
+   "steps": [
+    {
+     "cmd": "node -v",
+     "out": [
+      "v26.14.0"
+     ]
+    },
+    {
+     "cmd": "cd ~",
+     "out": []
+    },
+    {
+     "cmd": "npx create-next-app@latest next-cafe",
+     "out": [
+      "Need to install the following packages:",
+      "create-next-app@16.5.1",
+      "Ok to proceed? (y) y",
+      "✔ Would you like to use the recommended Next.js defaults? › Yes, use recommended defaults",
+      "Creating a new Next.js app in /Users/haneul/next-cafe.",
+      "Initializing project with template: app-tw",
+      "added 349 packages, and audited 350 packages in 19s",
+      "✓ Types generated successfully",
+      "Success! Created next-cafe at /Users/haneul/next-cafe"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2-inspect-structure",
+   "page": 13,
+   "title": "만들어진 폴더와 package.json 읽기",
+   "part": "3. 만들어진 폴더 읽기",
+   "steps": [
+    {
+     "cmd": "cd ~/next-cafe && ls",
+     "out": [
+      "AGENTS.md",
+      "app",
+      "eslint.config.mjs",
+      "next.config.ts",
+      "node_modules",
+      "package.json",
+      "public",
+      "tsconfig.json"
+     ]
+    },
+    {
+     "cmd": "ls app",
+     "cwd": "~/next-cafe",
+     "out": [
+      "favicon.ico",
+      "globals.css",
+      "layout.tsx",
+      "page.tsx"
+     ]
+    },
+    {
+     "cmd": "grep -A 5 '\"scripts\"' package.json",
+     "cwd": "~/next-cafe",
+     "out": [
+      "  \"scripts\": {",
+      "    \"dev\": \"next dev\",",
+      "    \"build\": \"next build\",",
+      "    \"start\": \"next start\",",
+      "    \"lint\": \"eslint\"",
+      "  },"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3-dev-server",
+   "page": 20,
+   "title": "개발 서버 켜고 3000번 포트 확인하기",
+   "part": "4. 개발 서버 켜기",
+   "steps": [
+    {
+     "cmd": "npm run dev",
+     "cwd": "~/next-cafe",
+     "out": [
+      "> next-cafe@0.1.0 dev",
+      "> next dev",
+      "",
+      "▲ Next.js 16.5.1 (Turbopack)",
+      "- Local:         http://localhost:3000",
+      "- Network:       http://192.0.2.2:3000",
+      "✓ Ready in 211ms",
+      "- Cache Components enabled"
+     ]
+    },
+    {
+     "cmd": "curl -I http://localhost:3000",
+     "cwd": "~/next-cafe",
+     "out": [
+      "HTTP/1.1 200 OK",
+      "Content-Type: text/html; charset=utf-8",
+      "X-Powered-By: Next.js"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s4-build-and-start",
+   "page": 22,
+   "title": "완성본 빌드(.next)와 서버 실행하기",
+   "part": "4. 개발 서버 켜기",
+   "steps": [
+    {
+     "cmd": "npm run build",
+     "cwd": "~/next-cafe",
+     "out": [
+      "▲ Next.js 16.5.1 (Turbopack)",
+      "✓ Compiled successfully in 2.6s",
+      "Route (app)",
+      "┌ ○ /",
+      "└ ○ /_not-found",
+      "",
+      "○  (Static)  prerendered as static content"
+     ]
+    },
+    {
+     "cmd": "npm start",
+     "cwd": "~/next-cafe",
+     "out": [
+      "▲ Next.js 16.5.1",
+      "- Local:         http://localhost:3000",
+      "✓ Ready in 79ms"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s5-name-error-and-lint",
+   "page": 26,
+   "title": "대문자 폴더 이름 오류와 코드 검사(lint)",
+   "part": "5. 오류와 함정",
+   "steps": [
+    {
+     "cmd": "npx create-next-app@latest NextCafe",
+     "out": [
+      "Could not create a project called \"NextCafe\" because of npm naming restrictions:",
+      "    * name can no longer contain capital letters"
+     ]
+    },
+    {
+     "cmd": "npm run lint",
+     "cwd": "~/next-cafe",
+     "out": [
+      "> next-cafe@0.1.0 lint",
+      "> eslint"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,2 @@
+/* 이전·다음은 globals.css의 .pn 모양을 그대로 써요. 긴 제목만 줄을 바꿔요. */
+.chapter-pager a { overflow-wrap: anywhere; }

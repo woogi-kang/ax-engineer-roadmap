@@ -1,0 +1,63 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+import { Search, X } from "lucide-react";
+
+/** 용어 거르기(가나다, 영문)와 용어 안 찾기. #glo 안의 [data-g] 칸을 숨기고 보여요. */
+export default function GlossaryTools({ total }: { total: number }) {
+  const [f, setF] = useState<"all" | "ko" | "en">("all");
+  const input = useRef<HTMLInputElement>(null);
+  const [q, setQ] = useState("");
+  const [shown, setShown] = useState(total);
+  useEffect(() => {
+    const s = new URLSearchParams(location.search);
+    const g = s.get("g");
+    if (g === "ko" || g === "en") setF(g);
+    const qq = s.get("q");
+    if (qq) setQ(qq);
+  }, []);
+  useEffect(() => {
+    const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let n = 0;
+    document.querySelectorAll<HTMLElement>("#glo [data-g]").forEach((el) => {
+      const text = (el.dataset.q ?? "").toLowerCase();
+      const ok = (f === "all" || el.dataset.g === f) && words.every((w) => text.includes(w));
+      el.hidden = !ok;
+      if (ok) n++;
+    });
+    setShown(n);
+    const u = new URL(location.href);
+    if (f === "all") u.searchParams.delete("g");
+    else u.searchParams.set("g", f);
+    if (q.trim()) u.searchParams.set("q", q.trim());
+    else u.searchParams.delete("q");
+    history.replaceState(history.state, "", u);
+  }, [f, q]);
+  const opts = [
+    ["all", "전체"],
+    ["ko", "가나다"],
+    ["en", "영문"],
+  ] as const;
+  return (
+    <div className="filters gl-tools">
+      <label className="search-in">
+        <Search aria-hidden="true" />
+        <input ref={input} type="search" aria-label="용어 안에서 찾기" aria-controls="glo" value={q} onChange={(e) => setQ(e.target.value)} placeholder="용어, 뜻, 질문에서 찾기" enterKeyHint="search" />
+        {q && (
+          <button type="button" className="clear" onClick={() => { setQ(""); input.current?.focus(); }} aria-label="검색어 지우기">
+            <X aria-hidden="true" />
+          </button>
+        )}
+      </label>
+      <div className="fchips" role="group" aria-label="용어 거르기">
+        {opts.map(([v, l]) => (
+          <button key={v} type="button" aria-controls="glo" aria-pressed={f === v} onClick={() => setF(v)}>
+            {l}
+          </button>
+        ))}
+      </div>
+      <p className="count" aria-live="polite">
+        {shown === 0 ? "맞는 용어가 없어요. 다른 말로 찾아 보세요." : `${shown}개`}
+      </p>
+    </div>
+  );
+}

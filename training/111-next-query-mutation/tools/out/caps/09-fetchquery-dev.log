@@ -1,0 +1,16 @@
+
+
+
+
+
+
+⨯ TypeError: Failed to parse URL from /api/orders
+    at ignore-listed frames {
+  digest: '842722801',
+  [cause]: TypeError: Invalid URL
+      at ignore-listed frames {
+    code: 'ERR_INVALID_URL',
+    input: '/api/orders'
+  }
+}
+ GET /admin/orders 200 in 99ms (next.js: 1.5ms, application-code: 97ms)

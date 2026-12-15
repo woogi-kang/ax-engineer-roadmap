@@ -1,0 +1,102 @@
+.memory {
+  min-width: 0;
+  container-type: inline-size;
+  line-height: 1.5;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.controls, .capacity, .controls label, .legend, .legend span, .values, .scale {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.controls, .scale { justify-content: space-between; }
+.controls, .legend, .values { flex-wrap: wrap; }
+.capacity strong { margin-right: 4px; }
+
+.capacity button {
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid var(--line2);
+  border-radius: var(--r-s);
+  background: var(--card);
+  cursor: pointer;
+}
+
+.capacity button[aria-pressed="true"] {
+  border-color: var(--ac);
+  background: var(--ac);
+  color: var(--ac-ink);
+  font-weight: 600;
+}
+
+.controls label {
+  cursor: pointer;
+  min-height: 44px;
+}
+
+.controls input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--ac);
+  margin: 0;
+  cursor: pointer;
+}
+
+.legend {
+  gap: 8px 18px;
+  color: var(--sub);
+  margin: 16px 0 20px;
+  font-size: 14px;
+}
+
+.legend span::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  background: var(--ac);
+}
+
+.legend .runtime::before, .extra { background: var(--warn); }
+.legend .limit::before { width: 2px; height: 16px; background: var(--ink); }
+.row + .row { margin-top: 20px; }
+.values span { color: var(--sub); }
+.values strong:last-child { margin-left: auto; }
+.over { color: var(--err); }
+
+.track {
+  display: flex;
+  position: relative;
+  background: var(--code);
+  height: 16px;
+  margin-top: 8px;
+}
+
+.weights { background: var(--ac); }
+.marker {
+  position: absolute;
+  inset-block: -4px;
+  width: 2px;
+  background: var(--ink);
+  box-shadow: 0 0 0 1px var(--card);
+  transform: translateX(-1px);
+}
+
+.scale { margin-top: 6px; font-size: 13px; color: var(--sub); }
+.note { margin: 16px 0 0; color: var(--sub); }
+
+@container (max-width: 22rem) {
+  .controls { gap: 0; }
+  .capacity { gap: 5px; width: 100%; }
+  .capacity button { padding-inline: 4px; flex: 1; }
+  .values, .note { font-size: 14px; }
+  .legend { gap: 8px 12px; margin-top: 10px; }
+  .legend span { gap: 6px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marker { transition: left var(--t-ui) cubic-bezier(.25,.8,.25,1); }
+  .extra { transition: width var(--t-ui) cubic-bezier(.25,.8,.25,1); }
+}

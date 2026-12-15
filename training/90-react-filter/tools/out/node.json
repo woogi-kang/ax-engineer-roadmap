@@ -1,0 +1,27 @@
+{
+ "table": {
+  "code": "const menus = [\n  { name: \"아메리카노\", price: 4500, soldOut: false },\n  { name: \"라떼\", price: 5000, soldOut: true },\n  { name: \"모카\", price: 5500, soldOut: false },\n  { name: \"녹차\", price: 4800, soldOut: false },\n];\n\nconst flags = menus.map((m) => m.price <= 5000);\nconsole.log(flags);\nconst cheap = menus.filter((m) => m.price <= 5000);\nconsole.log(cheap.map((m) => m.name));\nconsole.log(menus.length);\n",
+  "out": "[ true, true, false, true ]\n[ '아메리카노', '라떼', '녹차' ]\n4\n"
+ },
+ "prices": {
+  "code": "const prices = [4500, 5000, 5500, 4800];\nconst cheap = prices.filter((p) => p <= 5000);\nconsole.log(cheap);\nconsole.log(prices);\n",
+  "out": "[ 4500, 5000, 4800 ]\n[ 4500, 5000, 5500, 4800 ]\n"
+ },
+ "empty": {
+  "code": "console.log(\"라떼\".includes(\"라\"));\nconsole.log(\"라떼\".includes(\"\"));\nconsole.log(\"라떼\".includes(\"라 \"));\nconsole.log(\"라떼\".includes(\"라 \".trim()));\nconsole.log(\"Latte\".includes(\"latte\"));\nconsole.log(\"Latte\".toLowerCase().includes(\"latte\"));\n",
+  "out": "true\ntrue\nfalse\ntrue\nfalse\ntrue\n"
+ },
+ "noreturn": {
+  "code": "const menus = [\n  { name: \"아메리카노\", price: 4500, soldOut: false },\n  { name: \"라떼\", price: 5000, soldOut: true },\n  { name: \"모카\", price: 5500, soldOut: false },\n  { name: \"녹차\", price: 4800, soldOut: false },\n];\n\nconst a = menus.filter((m) => { m.price <= 5000; });\nconst b = menus.filter((m) => { return m.price <= 5000; });\nconsole.log(a.length, b.length);\n",
+  "out": "0 3\n"
+ },
+ "twoWays": {
+  "code": "const menus = [\n  { name: \"아메리카노\", price: 4500, soldOut: false },\n  { name: \"라떼\", price: 5000, soldOut: true },\n  { name: \"모카\", price: 5500, soldOut: false },\n  { name: \"녹차\", price: 4800, soldOut: false },\n];\n\nconst one = menus.filter((m) => m.price <= 5000 && !m.soldOut);\nconst two = menus.filter((m) => m.price <= 5000).filter((m) => !m.soldOut);\nconsole.log(one.map((m) => m.name));\nconsole.log(two.map((m) => m.name));\n",
+  "out": "[ '아메리카노', '녹차' ]\n[ '아메리카노', '녹차' ]\n"
+ },
+ "truth": {
+  "code": "const menus = [\n  { name: \"아메리카노\", soldOut: false, category: \"커피\" },\n  { name: \"라떼\", soldOut: true, category: \"커피\" },\n  { name: \"모카\", soldOut: false, category: \"커피\" },\n  { name: \"녹차\", soldOut: false, category: \"차\" },\n  { name: \"유자차\", soldOut: false, category: \"차\" },\n  { name: \"치즈케이크\", soldOut: false, category: \"디저트\" },\n  { name: \"마들렌\", soldOut: true, category: \"디저트\" },\n  { name: \"쿠키\", soldOut: false, category: \"디저트\" },\n];\nconst keyword = \"\";\nconst category = \"커피\";\nconst hideSold = true;\n\nfor (const m of menus) {\n  const matchName = m.name.includes(keyword.trim());\n  const matchCategory = category === \"전체\" || m.category === category;\n  const matchSold = !hideSold || !m.soldOut;\n  console.log(m.name, matchName, matchCategory, matchSold);\n}\n",
+  "out": "아메리카노 true true true\n라떼 true true false\n모카 true true true\n녹차 true false true\n유자차 true false true\n치즈케이크 true false true\n마들렌 true false false\n쿠키 true false true\n"
+ },
+ "node": "v22.23.5"
+}

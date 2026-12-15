@@ -1,0 +1,37 @@
+/* 용어 사전(/glossary/). 폭은 .main이 정해요. */
+.gl-tools { position: sticky; top: var(--top-h); z-index: 5; padding-block: var(--sp-3); margin-bottom: 0; background: var(--bg); }
+.gl-tools .search-in { flex: 1 1 280px; }
+.gl-tools .search-in input::-webkit-search-cancel-button { display: none; }
+.gl-tools .clear { display: inline-grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: var(--r-s); background: none; color: var(--mute); cursor: pointer; flex: none; }
+.gl-tools .clear:hover { color: var(--ink); background: var(--hover); }
+.gl-tools .count { font-variant-numeric: tabular-nums; }
+
+/* 용어 목록: 용어는 굵은 글(dt)이에요 */
+.gl-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--sp-10); margin: 0; }
+.gl-item { display: flex; flex-direction: column; gap: var(--sp-2); border-top: 1px solid var(--line); padding-block: var(--sp-5); min-width: 0; scroll-margin-top: 68px; }
+.gl-item dt { font-size: var(--fs-h3); font-weight: var(--fw-bold); line-height: var(--lh-snug); }
+.gl-item dd { margin: 0; }
+.gl-item:target dt { color: var(--ac); }
+.gl-mean { line-height: var(--lh-body); }
+.gl-ask { display: grid; gap: 2px; font-size: var(--fs-ui); color: var(--sub); line-height: var(--lh-body); }
+.gl-ask small { font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--mute); }
+.gl-links { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-4); margin-top: auto; padding-top: var(--sp-1); }
+.gl-topic { display: inline-flex; align-items: center; gap: var(--sp-2); min-height: 32px; font-size: var(--fs-ui); font-weight: var(--fw-semibold); color: var(--ac); }
+.gl-topic span { flex: none; color: var(--mute); font-size: var(--fs-sm); font-weight: var(--fw-regular); font-variant-numeric: tabular-nums; }
+.gl-topic:hover { text-decoration: underline; }
+
+/* 로드맵 코드 */
+.gl-codes .row .no { min-width: 6ch; }
+.gl-note { margin-top: var(--sp-3); font-size: var(--fs-ui); color: var(--sub); max-width: var(--w-text); }
+.gl-src { margin-top: var(--sp-8); }
+.gl-src a { text-decoration: underline; }
+
+@media (max-width: 760px) {
+  .gl-list { grid-template-columns: minmax(0, 1fr); }
+  .gl-tools .search-in { flex-basis: 100%; }
+  .gl-item { padding-block: var(--sp-4); scroll-margin-top: 118px; }
+}
+@media (max-height: 500px) {
+  .gl-tools { position: static; }
+  .gl-item { scroll-margin-top: 0; }
+}

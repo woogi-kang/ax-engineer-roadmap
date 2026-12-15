@@ -1,0 +1,275 @@
+{
+ "status": null,
+ "logs": [
+  {
+   "type": "warning",
+   "text": "The resource http://localhost:3000/next.svg was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+  },
+  {
+   "type": "warning",
+   "text": "The resource http://localhost:3000/_next/static/media/605ce01b664af129-s.p.0wgildi0cnwt9.woff2 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+  },
+  {
+   "type": "warning",
+   "text": "The resource http://localhost:3000/_next/static/media/07a39a8a4660cc7c-s.p.0r6juujl39pe6.woff2 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+  }
+ ],
+ "h1": null,
+ "title": "",
+ "lang": "",
+ "overlay": "",
+ "rects": [
+  {
+   "tag": "a",
+   "text": "/_next/static/chunks/%5Broot-of-the-serv",
+   "r": [
+    2145.390625,
+    23,
+    516.5625,
+    15
+   ]
+  },
+  {
+   "tag": "a",
+   "text": "/_next/static/chunks/%5Bturbopack%5D_bro",
+   "r": [
+    3757.78125,
+    23,
+    720.0625,
+    15
+   ]
+  },
+  {
+   "tag": "a",
+   "text": "/_next/static/chunks/node_modules_next_d",
+   "r": [
+    4603.09375,
+    23,
+    696.578125,
+    15
+   ]
+  },
+  {
+   "tag": "a",
+   "text": "/_next/static/chunks/1daa_next_dist_comp",
+   "r": [
+    5558,
+    23,
+    813.984375,
+    15
+   ]
+  },
+  {
+   "tag": "a",
+   "text": "/_next/static/chunks/1q96_modules_next_d",
+   "r": [
+    6630.3125,
+    23,
+    821.8125,
+    15
+   ]
+  },
+  {
+   "tag": "a",
+   "text": "/_next/static/chunks/node_modules_next_d",
+   "r": [
+    7710.453125,
+    23,
+    633.96875,
+    15
+   ]
+  },
+  {
+   "tag": "a",
+   "text": "/_next/static/chunks/node_modules_next_d",
+   "r": [
+    8602.75,
+    23,
+    767.015625,
+    15
+   ]
+  },
+  {
+   "tag": "a",
+   "text": "/_next/static/chunks/node_modules_next_d",
+   "r": [
+    9628.09375,
+    23,
+    555.703125,
+    15
+   ]
+  },
+  {
+   "tag": "a",
+   "text": "/_next/static/chunks/node_modules_next_d",
+   "r": [
+    10442.125,
+    23,
+    540.046875,
+    15
+   ]
+  },
+  {
+   "tag": "a",
+   "text": "/_next/static/chunks/node_modules_next_d",
+   "r": [
+    11240.5,
+    23,
+    485.265625,
+    15
+   ]
+  },
+  {
+   "tag": "a",
+   "text": "/_next/static/chunks/node_modules_%40swc",
+   "r": [
+    11984.09375,
+    23,
+    555.703125,
+    15
+   ]
+  },
+  {
+   "tag": "a",
+   "text": "/_next/static/chunks/_1anvha4rlo79g._.js",
+   "r": [
+    12798.125,
+    23,
+    313.078125,
+    15
+   ]
+  },
+  {
+   "tag": "a",
+   "text": "/_next/static/chunks/turbopack-_0s0pk1o3",
+   "r": [
+    13369.53125,
+    23,
+    391.34375,
+    15
+   ]
+  },
+  {
+   "tag": "a",
+   "text": "/_next/static/chunks/_219uq1sj0q91c._.js",
+   "r": [
+    14019.203125,
+    23,
+    313.078125,
+    15
+   ]
+  },
+  {
+   "tag": "a",
+   "text": "/_next/static/chunks/node_modules_next_d",
+   "r": [
+    14590.609375,
+    23,
+    485.265625,
+    15
+   ]
+  },
+  {
+   "tag": "a",
+   "text": "/_next/static/chunks/node_modules_next_d",
+   "r": [
+    15334.203125,
+    23,
+    485.265625,
+    15
+   ]
+  },
+  {
+   "tag": "a",
+   "text": "/favicon.ico?favicon.117ezoe8m31dk.ico",
+   "r": [
+    16899.6875,
+    23,
+    297.421875,
+    15
+   ]
+  },
+  {
+   "tag": "a",
+   "text": "/_next/static/chunks/node_modules_next_d",
+   "r": [
+    17917.265625,
+    23,
+    626.140625,
+    15
+   ]
+  },
+  {
+   "tag": "a",
+   "text": "/next.svg",
+   "r": [
+    22355.34375,
+    23,
+    70.453125,
+    15
+   ]
+  },
+  {
+   "tag": "a",
+   "text": "https://vercel.com/templates?framework=n",
+   "r": [
+    25279.609375,
+    23,
+    1127.046875,
+    15
+   ]
+  },
+  {
+   "tag": "a",
+   "text": "https://nextjs.org/learn?utm_source=crea",
+   "r": [
+    27189.40625,
+    23,
+    923.546875,
+    15
+   ]
+  },
+  {
+   "tag": "a",
+   "text": "https://vercel.com/new?utm_source=create",
+   "r": [
+    30821.125,
+    23,
+    907.90625,
+    15
+   ]
+  },
+  {
+   "tag": "a",
+   "text": "/vercel.svg",
+   "r": [
+    33325.890625,
+    23,
+    86.09375,
+    15
+   ]
+  },
+  {
+   "tag": "a",
+   "text": "https://nextjs.org/docs?utm_source=creat",
+   "r": [
+    35462.625,
+    23,
+    915.734375,
+    15
+   ]
+  },
+  {
+   "tag": "a",
+   "text": "/_next/static/chunks/%5Bturbopack%5D_bro",
+   "r": [
+    40080.5625,
+    23,
+    720.0625,
+    15
+   ]
+  }
+ ],
+ "rawHasH1": false,
+ "rawBytes": 0
+}

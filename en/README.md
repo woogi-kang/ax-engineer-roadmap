@@ -4,14 +4,29 @@
 
 # AX Engineer Roadmap
 
-[한국어](../README.md) · [English](README.md)
+[한국어](../README.md) · [English](README.md) · [Learning site in Korean](https://axroadmap.com/) · [Build the site](#build-the-learning-site) · [Contribute](CONTRIBUTING.md)
 
-An **AX Engineer** identifies work AI can help with, integrates it with existing systems, and takes responsibility for implementation, evaluation, and operations. Together with the process owner, the engineer decides what can be automated and where human judgment must remain.
+An **AX Engineer** identifies work AI can help with, integrates it into existing systems and evaluates the results. The engineer and the process owner decide which steps to automate and where people need to make decisions. AX stands for AI Transformation. Titles and responsibilities vary by organization.
 
-This repository is a roadmap for juniors and career changers preparing for AX engineering. It guides you step by step to **understand the role, develop the required skills, and complete a project that changes real work**. AX here means AI Transformation; titles and responsibilities vary across organizations.
+This repository contains the learning platform, introductory programming lessons in Korean and an engineering roadmap in Korean and English.
 
-> [!TIP]
-> New here? Pick the route closest to your experience in [Find your starting point](#find-your-starting-point). To see the whole picture first, go to [Roadmap at a glance](#roadmap-at-a-glance).
+| Start with a question | Try it |
+| --- | --- |
+| Can I run code without a local setup? | Open [Python basics](https://axroadmap.com/chapters/12-python-basics/#practice), go to **바로 쳐 보기** and change `americano` in the café exercise. Check the total and the change due. |
+| What should I study next? | Browse the [course index](../training/README.md) or [explore the lessons online](https://axroadmap.com/lectures/). |
+| How do I apply AI at work? | Read [the role of an AX engineer](../training/site/content/ax/role.md) and decide which replies to automate in the [support exercise](../training/site/public/ax/support/lesson.md). Both are in Korean. |
+| Which decisions should stay with a person? | Follow the [customer feedback exercise](#classify-customer-feedback) below. |
+| Can I use the practice engine with my own lessons? | See the [standalone test](#build-the-learning-site) and [licensing terms](../NOTICE.md). |
+
+## Classify customer feedback
+
+A customer reports that the pump on a product will not work. Is a packaging label enough to route the case automatically? Run the example from the repository root with Python 3. It uses 16 synthetic messages and requires no API key.
+
+```bash
+python3 case-studies/beauty-d2c-voc/pipeline/run_pipeline.py --verify-committed
+```
+
+Look for `voc-006` in the [review queue](../case-studies/beauty-d2c-voc/artifacts/review-queue.json). The rules identify a packaging issue, but the missing product ID sends it to a person. The [runbook](case-studies/beauty-d2c-voc/RUNBOOK.md) explains how to change the inputs.
 
 ## Contents
 
@@ -115,6 +130,8 @@ Learn the responsibilities of an AX Engineer and how role scope differs between 
 Reposts and project postings are mixed in, so these are not unique vacancies. The list is updated monthly. For per-posting responsibilities and requirements, see [AX roles explained through job postings](research/hiring-signals.md). [Full November 2026 list](research/hiring-monthly/2026-11.md) · [Collection criteria](research/hiring-monthly/README.md) · Archive: [October 2026](research/hiring-monthly/2026-10.md)
 <!-- hiring-monthly:end -->
 
+The [supplemental hiring records](../research/hiring-additions.json) cover 85 postings checked from 2026-11-27 through 2026-12-14. Some are overseas or lack an application start date, so the monthly counts stay separate.
+
 ### Step 2. Learn the technical foundations
 
 Rather than memorizing product names, build the judgment to decide **when to choose an approach and what to test**. If a simpler approach meets the success criteria, keep it.
@@ -186,6 +203,27 @@ This is a translation of synthetic VOC `voc-006`. It is classified as a packagin
 Write one line for why this inquiry needs further review and one for what the reviewer should confirm. You can reproduce it yourself with the [runbook](case-studies/beauty-d2c-voc/RUNBOOK.md).
 
 </details>
+
+## Build the learning site
+
+With Node.js 26, run `node --test training/site/engines/smoke.test.mjs` from the repository root to check cell order and output formatting without course data or third-party packages.
+
+For the [full site](../training/site/README.md), use Node.js 26, npm and Python 3.11. The build reads the roadmap from this checkout and verifies exercises using Pyodide and PGlite. The first build downloads dependencies. On macOS or Linux, run these commands from the repository root.
+
+```bash
+cd training/site
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install numpy==2.2.6 pandas==2.2.3
+npm ci
+npm run typecheck
+npm run build
+python3 -m http.server 8766 --bind 127.0.0.1 --directory out
+```
+
+Open `http://127.0.0.1:8766/`. If an exercise fails, report the chapter URL, steps, expected result and actual output in an [issue](https://github.com/woogi-kang/ax-engineer-roadmap/issues).
+
+The [MIT License](../LICENSE) covers the original roadmap and platform code. Course materials, including slides, quizzes and PDFs, have [separate terms](../NOTICE.md).
 
 ## Working templates
 

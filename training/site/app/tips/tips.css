@@ -1,0 +1,13 @@
+/* 실전 심화(/tips/): 번외 강의는 표지가 있어 카드로, 에이전트 심화는 줄 목록으로 보여요. */
+.tips-lede { margin: 0 0 var(--sp-4); color: var(--sub); max-width: var(--w-text); }
+.tips-extras { display: grid; gap: var(--sp-5); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tips-extras .card .bd .clamp2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--sub); font-size: var(--fs-ui); line-height: var(--lh-snug); }
+@media (width <= 560px) {
+  .tips-extras { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* 에이전트 심화 강의 화면(/tips/harness/<주제>/) */
+.harness-text { max-width: var(--w-text); }
+.harness-text pre { white-space: pre; }
+.harness-text :not(pre) > code { overflow-wrap: anywhere; }
+.rows .row .no:empty { visibility: hidden; }

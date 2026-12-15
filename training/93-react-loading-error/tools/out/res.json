@@ -1,0 +1,3866 @@
+{
+ "prettier": "3.8.1",
+ "node": "v26.14.0",
+ "vite": "8.4.2",
+ "react": "19.3.1",
+ "typescript": "Version 7.0.2",
+ "tailwind": "4.3.5",
+ "states": {
+  "base92": {
+   "files": {
+    "App.tsx": "import { useState } from \"react\";\nimport Header from \"./components/Header\";\nimport MenuList from \"./components/MenuList\";\nimport Footer from \"./components/Footer\";\n\nfunction App() {\n  const [count, setCount] = useState(0);\n\n  function handleAdd() {\n    setCount(count + 1);\n  }\n\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <Header count={count} />\n      <MenuList onAdd={handleAdd} />\n      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/Footer.tsx": "function Footer() {\n  return (\n    <footer className=\"mt-10 text-center text-sm text-amber-700\">\n      우리구 커피로 1 · 전화 02-123-4567\n    </footer>\n  );\n}\n\nexport default Footer;\n",
+    "components/Header.tsx": "type HeaderProps = {\n  count: number;\n};\n\nexport default function Header({ count }: HeaderProps) {\n  return (\n    <header>\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <p className=\"mt-2 text-center text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n      <p className=\"mx-auto mt-6 max-w-sm rounded-xl bg-amber-900 p-4 text-center text-lg font-bold text-white\">\n        장바구니 {count}잔\n      </p>\n    </header>\n  );\n}\n",
+    "components/MenuCard.tsx": "type MenuCardProps = {\n  name: string;\n  price: number;\n  soldOut: boolean;\n  onAdd: () => void;\n};\n\nfunction MenuCard({ name, price, soldOut, onAdd }: MenuCardProps) {\n  return (\n    <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n      <h2 className=\"text-2xl font-bold text-amber-900\">\n        {name}\n        {soldOut && (\n          <span className=\"ml-2 rounded-full bg-red-100 px-3 py-1 text-sm font-bold text-red-700\">\n            품절\n          </span>\n        )}\n      </h2>\n      <p className=\"mt-2 text-lg text-amber-700\">{price}원</p>\n      {soldOut ? (\n        <p className=\"mt-4 font-bold text-gray-400\">오늘은 품절이에요</p>\n      ) : (\n        <button\n          className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\"\n          onClick={onAdd}\n        >\n          담기\n        </button>\n      )}\n    </div>\n  );\n}\n\nexport default MenuCard;\n",
+    "components/MenuList.tsx": "import { useEffect, useState } from \"react\";\nimport MenuCard from \"./MenuCard\";\nimport type { Menu } from \"../data/menu\";\n\ntype MenuListProps = {\n  onAdd: () => void;\n};\n\nfunction MenuList({ onAdd }: MenuListProps) {\n  const [menus, setMenus] = useState<Menu[]>([]);\n  const [keyword, setKeyword] = useState(\"\");\n  const shown = menus.filter((m) => m.name.includes(keyword));\n\n  useEffect(() => {\n    async function loadMenus() {\n      const res = await fetch(\"/api/menus.json\");\n      const data = await res.json();\n      setMenus(data);\n    }\n\n    loadMenus();\n  }, []);\n\n  useEffect(() => {\n    document.title = keyword ? `${keyword} 찾는 중 - 우리 카페` : \"우리 카페\";\n  }, [keyword]);\n\n  return (\n    <section>\n      <input\n        className=\"mx-auto mt-6 block w-full max-w-sm rounded-lg border border-amber-300 bg-white px-4 py-2\"\n        placeholder=\"메뉴 찾기\"\n        value={keyword}\n        onChange={(e) => setKeyword(e.target.value)}\n      />\n      {shown.length === 0 && (\n        <p className=\"mt-4 text-center text-amber-700\">찾는 메뉴가 없어요</p>\n      )}\n      {shown.map((m) => (\n        <MenuCard\n          key={m.id}\n          name={m.name}\n          price={m.price}\n          soldOut={m.soldOut}\n          onAdd={onAdd}\n        />\n      ))}\n    </section>\n  );\n}\n\nexport default MenuList;\n",
+    "data/menu.ts": "export type Menu = {\n  id: number;\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "shots": {
+    "base92_ok": {
+     "console": [
+      {
+       "type": "debug",
+       "text": "[vite] connecting...",
+       "t": 215
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+       "t": 226
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected.",
+       "t": 299
+      }
+     ],
+     "t0": 1796795045157,
+     "events": [],
+     "loadConsole": 3,
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "우리 카페 메뉴",
+        "rect": [
+         40,
+         40,
+         480,
+         40
+        ]
+       }
+      ],
+      "header": [
+       {
+        "tag": "header",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔",
+        "rect": [
+         40,
+         40,
+         480,
+         156
+        ]
+       }
+      ],
+      "section": [
+       {
+        "tag": "section",
+        "text": "아메리카노4500원담기라떼품절5000원오늘은 품절이에요모카5500원담기녹",
+        "rect": [
+         40,
+         220,
+         480,
+         818
+        ]
+       }
+      ],
+      "card": [
+       {
+        "tag": "div",
+        "text": "아메리카노4500원담기",
+        "rect": [
+         88,
+         286,
+         384,
+         174
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "라떼품절5000원오늘은 품절이에요",
+        "rect": [
+         88,
+         484,
+         384,
+         158
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "모카5500원담기",
+        "rect": [
+         88,
+         666,
+         384,
+         174
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "녹차4800원담기",
+        "rect": [
+         88,
+         864,
+         384,
+         174
+        ]
+       }
+      ],
+      "button": [
+       {
+        "tag": "button",
+        "text": "담기",
+        "rect": [
+         113,
+         395,
+         72,
+         40
+        ]
+       },
+       {
+        "tag": "button",
+        "text": "담기",
+        "rect": [
+         113,
+         775,
+         72,
+         40
+        ]
+       },
+       {
+        "tag": "button",
+        "text": "담기",
+        "rect": [
+         113,
+         973,
+         72,
+         40
+        ]
+       }
+      ],
+      "p": [
+       {
+        "tag": "p",
+        "text": "매일 9시부터 21시까지 열어요",
+        "rect": [
+         40,
+         88,
+         480,
+         24
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "장바구니 0잔",
+        "rect": [
+         88,
+         136,
+         384,
+         60
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "4500원",
+        "rect": [
+         113,
+         351,
+         334,
+         28
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "5000원",
+        "rect": [
+         113,
+         549,
+         334,
+         28
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "오늘은 품절이에요",
+        "rect": [
+         113,
+         593,
+         334,
+         24
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "5500원",
+        "rect": [
+         113,
+         731,
+         334,
+         28
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "4800원",
+        "rect": [
+         113,
+         929,
+         334,
+         28
+        ]
+       }
+      ],
+      "h2": [
+       {
+        "tag": "h2",
+        "text": "아메리카노",
+        "rect": [
+         113,
+         311,
+         334,
+         32
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "라떼품절",
+        "rect": [
+         113,
+         509,
+         334,
+         32
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "모카",
+        "rect": [
+         113,
+         691,
+         334,
+         32
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "녹차",
+        "rect": [
+         113,
+         889,
+         334,
+         32
+        ]
+       }
+      ],
+      "li": [],
+      "input": [
+       {
+        "tag": "input",
+        "text": "",
+        "rect": [
+         88,
+         220,
+         384,
+         42
+        ]
+       }
+      ],
+      "main": [
+       {
+        "tag": "main",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔아메리카노450",
+        "rect": [
+         0,
+         0,
+         560,
+         1138
+        ]
+       }
+      ],
+      "body": 1138,
+      "unknown": []
+     },
+     "consoleTotal": 3
+    },
+    "base92_slow": {
+     "console": [
+      {
+       "type": "debug",
+       "text": "[vite] connecting...",
+       "t": 43
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected.",
+       "t": 63
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+       "t": 93
+      }
+     ],
+     "t0": 1796795047525,
+     "events": [],
+     "loadConsole": 3,
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "우리 카페 메뉴",
+        "rect": [
+         40,
+         40,
+         480,
+         40
+        ]
+       }
+      ],
+      "header": [
+       {
+        "tag": "header",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔",
+        "rect": [
+         40,
+         40,
+         480,
+         156
+        ]
+       }
+      ],
+      "section": [
+       {
+        "tag": "section",
+        "text": "찾는 메뉴가 없어요",
+        "rect": [
+         40,
+         220,
+         480,
+         82
+        ]
+       }
+      ],
+      "card": [],
+      "button": [],
+      "p": [
+       {
+        "tag": "p",
+        "text": "매일 9시부터 21시까지 열어요",
+        "rect": [
+         40,
+         88,
+         480,
+         24
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "장바구니 0잔",
+        "rect": [
+         88,
+         136,
+         384,
+         60
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "찾는 메뉴가 없어요",
+        "rect": [
+         40,
+         278,
+         480,
+         24
+        ]
+       }
+      ],
+      "h2": [],
+      "li": [],
+      "input": [
+       {
+        "tag": "input",
+        "text": "",
+        "rect": [
+         88,
+         220,
+         384,
+         42
+        ]
+       }
+      ],
+      "main": [
+       {
+        "tag": "main",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔찾는 메뉴가 없",
+        "rect": [
+         0,
+         0,
+         560,
+         900
+        ]
+       }
+      ],
+      "body": 900,
+      "unknown": []
+     },
+     "consoleTotal": 3
+    },
+    "base92_down": {
+     "console": [
+      {
+       "type": "debug",
+       "text": "[vite] connecting...",
+       "t": 40
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected.",
+       "t": 52
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+       "t": 73
+      },
+      {
+       "type": "error",
+       "text": "Failed to load resource: the server responded with a status of 502 (Bad Gateway)",
+       "t": 484
+      },
+      {
+       "type": "pageerror",
+       "text": "Failed to execute 'json' on 'Response': Unexpected end of JSON input",
+       "t": 486
+      },
+      {
+       "type": "error",
+       "text": "Failed to load resource: the server responded with a status of 502 (Bad Gateway)",
+       "t": 486
+      },
+      {
+       "type": "pageerror",
+       "text": "Failed to execute 'json' on 'Response': Unexpected end of JSON input",
+       "t": 486
+      }
+     ],
+     "t0": 1796795049544,
+     "events": [],
+     "loadConsole": 7,
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "우리 카페 메뉴",
+        "rect": [
+         40,
+         40,
+         480,
+         40
+        ]
+       }
+      ],
+      "header": [
+       {
+        "tag": "header",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔",
+        "rect": [
+         40,
+         40,
+         480,
+         156
+        ]
+       }
+      ],
+      "section": [
+       {
+        "tag": "section",
+        "text": "찾는 메뉴가 없어요",
+        "rect": [
+         40,
+         220,
+         480,
+         82
+        ]
+       }
+      ],
+      "card": [],
+      "button": [],
+      "p": [
+       {
+        "tag": "p",
+        "text": "매일 9시부터 21시까지 열어요",
+        "rect": [
+         40,
+         88,
+         480,
+         24
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "장바구니 0잔",
+        "rect": [
+         88,
+         136,
+         384,
+         60
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "찾는 메뉴가 없어요",
+        "rect": [
+         40,
+         278,
+         480,
+         24
+        ]
+       }
+      ],
+      "h2": [],
+      "li": [],
+      "input": [
+       {
+        "tag": "input",
+        "text": "",
+        "rect": [
+         88,
+         220,
+         384,
+         42
+        ]
+       }
+      ],
+      "main": [
+       {
+        "tag": "main",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔찾는 메뉴가 없",
+        "rect": [
+         0,
+         0,
+         560,
+         900
+        ]
+       }
+      ],
+      "body": 900,
+      "unknown": []
+     },
+     "consoleTotal": 7
+    }
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.2\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m1730\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n\u001b[2m5:44:10 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31mhttp proxy error: /api/menus.json\u001b[39m\nError: connect ECONNREFUSED 127.0.0.1:8000\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2084:16)\n\u001b[2m5:44:10 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31mhttp proxy error: /api/menus.json\u001b[39m\nError: connect ECONNREFUSED 127.0.0.1:8000\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2084:16)\n\u001b[2m5:44:10 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled rejection] \u001b[1mSyntaxError\u001b[22m: Failed to execute 'json' on 'Response': Unexpected end of JSON input\n\u001b[39m > loadMenus src/components/MenuList.tsx:17:29\n    15 |      async function loadMenus() {\n    16 |        const res = await fetch(\"/api/menus.json\");\n    17 |        const data = await res.json();\n       |                               ^\n    18 |        setMenus(data);\n    19 |      }\n\n\u001b[2m5:44:10 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled rejection] \u001b[1mSyntaxError\u001b[22m: Failed to execute 'json' on 'Response': Unexpected end of JSON input\n\u001b[39m > loadMenus src/components/MenuList.tsx:17:29\n    15 |      async function loadMenus() {\n    16 |        const res = await fetch(\"/api/menus.json\");\n    17 |        const data = await res.json();\n       |                               ^\n    18 |        setMenus(data);\n    19 |      }\n\n"
+  },
+  "lo": {
+   "files": {
+    "App.tsx": "import { useState } from \"react\";\nimport Header from \"./components/Header\";\nimport MenuList from \"./components/MenuList\";\nimport Footer from \"./components/Footer\";\n\nfunction App() {\n  const [count, setCount] = useState(0);\n\n  function handleAdd() {\n    setCount(count + 1);\n  }\n\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <Header count={count} />\n      <MenuList onAdd={handleAdd} />\n      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/Footer.tsx": "function Footer() {\n  return (\n    <footer className=\"mt-10 text-center text-sm text-amber-700\">\n      우리구 커피로 1 · 전화 02-123-4567\n    </footer>\n  );\n}\n\nexport default Footer;\n",
+    "components/Header.tsx": "type HeaderProps = {\n  count: number;\n};\n\nexport default function Header({ count }: HeaderProps) {\n  return (\n    <header>\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <p className=\"mt-2 text-center text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n      <p className=\"mx-auto mt-6 max-w-sm rounded-xl bg-amber-900 p-4 text-center text-lg font-bold text-white\">\n        장바구니 {count}잔\n      </p>\n    </header>\n  );\n}\n",
+    "components/MenuCard.tsx": "type MenuCardProps = {\n  name: string;\n  price: number;\n  soldOut: boolean;\n  onAdd: () => void;\n};\n\nfunction MenuCard({ name, price, soldOut, onAdd }: MenuCardProps) {\n  return (\n    <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n      <h2 className=\"text-2xl font-bold text-amber-900\">\n        {name}\n        {soldOut && (\n          <span className=\"ml-2 rounded-full bg-red-100 px-3 py-1 text-sm font-bold text-red-700\">\n            품절\n          </span>\n        )}\n      </h2>\n      <p className=\"mt-2 text-lg text-amber-700\">{price}원</p>\n      {soldOut ? (\n        <p className=\"mt-4 font-bold text-gray-400\">오늘은 품절이에요</p>\n      ) : (\n        <button\n          className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\"\n          onClick={onAdd}\n        >\n          담기\n        </button>\n      )}\n    </div>\n  );\n}\n\nexport default MenuCard;\n",
+    "components/MenuList.tsx": "import { useEffect, useState } from \"react\";\nimport MenuCard from \"./MenuCard\";\nimport type { Menu } from \"../data/menu\";\n\ntype MenuListProps = {\n  onAdd: () => void;\n};\n\nfunction MenuList({ onAdd }: MenuListProps) {\n  const [menus, setMenus] = useState<Menu[]>([]);\n  const [keyword, setKeyword] = useState(\"\");\n  const [loading, setLoading] = useState(true);\n  const shown = menus.filter((m) => m.name.includes(keyword));\n\n  useEffect(() => {\n    async function loadMenus() {\n      const res = await fetch(\"/api/menus.json\");\n      const data = await res.json();\n      setMenus(data);\n      setLoading(false);\n    }\n\n    loadMenus();\n  }, []);\n\n  useEffect(() => {\n    document.title = keyword ? `${keyword} 찾는 중 - 우리 카페` : \"우리 카페\";\n  }, [keyword]);\n\n  return (\n    <section>\n      <input\n        className=\"mx-auto mt-6 block w-full max-w-sm rounded-lg border border-amber-300 bg-white px-4 py-2\"\n        placeholder=\"메뉴 찾기\"\n        value={keyword}\n        onChange={(e) => setKeyword(e.target.value)}\n      />\n      {loading && (\n        <p className=\"mt-6 text-center text-lg text-amber-700\">\n          메뉴를 불러오는 중이에요…\n        </p>\n      )}\n      {!loading && shown.length === 0 && (\n        <p className=\"mt-4 text-center text-amber-700\">찾는 메뉴가 없어요</p>\n      )}\n      {shown.map((m) => (\n        <MenuCard\n          key={m.id}\n          name={m.name}\n          price={m.price}\n          soldOut={m.soldOut}\n          onAdd={onAdd}\n        />\n      ))}\n    </section>\n  );\n}\n\nexport default MenuList;\n",
+    "data/menu.ts": "export type Menu = {\n  id: number;\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "shots": {
+    "lo_slow": {
+     "console": [
+      {
+       "type": "debug",
+       "text": "[vite] connecting...",
+       "t": 194
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected.",
+       "t": 197
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+       "t": 210
+      }
+     ],
+     "t0": 1796795054919,
+     "events": [],
+     "loadConsole": 3,
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "우리 카페 메뉴",
+        "rect": [
+         40,
+         40,
+         480,
+         40
+        ]
+       }
+      ],
+      "header": [
+       {
+        "tag": "header",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔",
+        "rect": [
+         40,
+         40,
+         480,
+         156
+        ]
+       }
+      ],
+      "section": [
+       {
+        "tag": "section",
+        "text": "메뉴를 불러오는 중이에요…",
+        "rect": [
+         40,
+         220,
+         480,
+         94
+        ]
+       }
+      ],
+      "card": [],
+      "button": [],
+      "p": [
+       {
+        "tag": "p",
+        "text": "매일 9시부터 21시까지 열어요",
+        "rect": [
+         40,
+         88,
+         480,
+         24
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "장바구니 0잔",
+        "rect": [
+         88,
+         136,
+         384,
+         60
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "메뉴를 불러오는 중이에요…",
+        "rect": [
+         40,
+         286,
+         480,
+         28
+        ]
+       }
+      ],
+      "h2": [],
+      "li": [],
+      "input": [
+       {
+        "tag": "input",
+        "text": "",
+        "rect": [
+         88,
+         220,
+         384,
+         42
+        ]
+       }
+      ],
+      "main": [
+       {
+        "tag": "main",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔메뉴를 불러오는",
+        "rect": [
+         0,
+         0,
+         560,
+         900
+        ]
+       }
+      ],
+      "body": 900,
+      "unknown": []
+     },
+     "consoleTotal": 3
+    },
+    "lo_down": {
+     "console": [
+      {
+       "type": "debug",
+       "text": "[vite] connecting...",
+       "t": 57
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected.",
+       "t": 64
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+       "t": 74
+      },
+      {
+       "type": "error",
+       "text": "Failed to load resource: the server responded with a status of 502 (Bad Gateway)",
+       "t": 123
+      },
+      {
+       "type": "pageerror",
+       "text": "Unexpected end of JSON input",
+       "t": 123
+      },
+      {
+       "type": "error",
+       "text": "Failed to load resource: the server responded with a status of 502 (Bad Gateway)",
+       "t": 124
+      },
+      {
+       "type": "pageerror",
+       "text": "Failed to execute 'json' on 'Response': Unexpected end of JSON input",
+       "t": 127
+      }
+     ],
+     "t0": 1796795057057,
+     "events": [],
+     "loadConsole": 7,
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "우리 카페 메뉴",
+        "rect": [
+         40,
+         40,
+         480,
+         40
+        ]
+       }
+      ],
+      "header": [
+       {
+        "tag": "header",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔",
+        "rect": [
+         40,
+         40,
+         480,
+         156
+        ]
+       }
+      ],
+      "section": [
+       {
+        "tag": "section",
+        "text": "메뉴를 불러오는 중이에요…",
+        "rect": [
+         40,
+         220,
+         480,
+         94
+        ]
+       }
+      ],
+      "card": [],
+      "button": [],
+      "p": [
+       {
+        "tag": "p",
+        "text": "매일 9시부터 21시까지 열어요",
+        "rect": [
+         40,
+         88,
+         480,
+         24
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "장바구니 0잔",
+        "rect": [
+         88,
+         136,
+         384,
+         60
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "메뉴를 불러오는 중이에요…",
+        "rect": [
+         40,
+         286,
+         480,
+         28
+        ]
+       }
+      ],
+      "h2": [],
+      "li": [],
+      "input": [
+       {
+        "tag": "input",
+        "text": "",
+        "rect": [
+         88,
+         220,
+         384,
+         42
+        ]
+       }
+      ],
+      "main": [
+       {
+        "tag": "main",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔메뉴를 불러오는",
+        "rect": [
+         0,
+         0,
+         560,
+         900
+        ]
+       }
+      ],
+      "body": 900,
+      "unknown": []
+     },
+     "consoleTotal": 7
+    },
+    "lo_ok": {
+     "console": [
+      {
+       "type": "debug",
+       "text": "[vite] connecting...",
+       "t": 39
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected.",
+       "t": 58
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+       "t": 81
+      }
+     ],
+     "t0": 1796795059908,
+     "events": [],
+     "loadConsole": 3,
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "우리 카페 메뉴",
+        "rect": [
+         40,
+         40,
+         480,
+         40
+        ]
+       }
+      ],
+      "header": [
+       {
+        "tag": "header",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔",
+        "rect": [
+         40,
+         40,
+         480,
+         156
+        ]
+       }
+      ],
+      "section": [
+       {
+        "tag": "section",
+        "text": "아메리카노4500원담기라떼품절5000원오늘은 품절이에요모카5500원담기녹",
+        "rect": [
+         40,
+         220,
+         480,
+         818
+        ]
+       }
+      ],
+      "card": [
+       {
+        "tag": "div",
+        "text": "아메리카노4500원담기",
+        "rect": [
+         88,
+         286,
+         384,
+         174
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "라떼품절5000원오늘은 품절이에요",
+        "rect": [
+         88,
+         484,
+         384,
+         158
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "모카5500원담기",
+        "rect": [
+         88,
+         666,
+         384,
+         174
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "녹차4800원담기",
+        "rect": [
+         88,
+         864,
+         384,
+         174
+        ]
+       }
+      ],
+      "button": [
+       {
+        "tag": "button",
+        "text": "담기",
+        "rect": [
+         113,
+         395,
+         72,
+         40
+        ]
+       },
+       {
+        "tag": "button",
+        "text": "담기",
+        "rect": [
+         113,
+         775,
+         72,
+         40
+        ]
+       },
+       {
+        "tag": "button",
+        "text": "담기",
+        "rect": [
+         113,
+         973,
+         72,
+         40
+        ]
+       }
+      ],
+      "p": [
+       {
+        "tag": "p",
+        "text": "매일 9시부터 21시까지 열어요",
+        "rect": [
+         40,
+         88,
+         480,
+         24
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "장바구니 0잔",
+        "rect": [
+         88,
+         136,
+         384,
+         60
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "4500원",
+        "rect": [
+         113,
+         351,
+         334,
+         28
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "5000원",
+        "rect": [
+         113,
+         549,
+         334,
+         28
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "오늘은 품절이에요",
+        "rect": [
+         113,
+         593,
+         334,
+         24
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "5500원",
+        "rect": [
+         113,
+         731,
+         334,
+         28
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "4800원",
+        "rect": [
+         113,
+         929,
+         334,
+         28
+        ]
+       }
+      ],
+      "h2": [
+       {
+        "tag": "h2",
+        "text": "아메리카노",
+        "rect": [
+         113,
+         311,
+         334,
+         32
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "라떼품절",
+        "rect": [
+         113,
+         509,
+         334,
+         32
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "모카",
+        "rect": [
+         113,
+         691,
+         334,
+         32
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "녹차",
+        "rect": [
+         113,
+         889,
+         334,
+         32
+        ]
+       }
+      ],
+      "li": [],
+      "input": [
+       {
+        "tag": "input",
+        "text": "",
+        "rect": [
+         88,
+         220,
+         384,
+         42
+        ]
+       }
+      ],
+      "main": [
+       {
+        "tag": "main",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔아메리카노450",
+        "rect": [
+         0,
+         0,
+         560,
+         1138
+        ]
+       }
+      ],
+      "body": 1138,
+      "unknown": []
+     },
+     "consoleTotal": 3
+    }
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.2\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m218\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n\u001b[2m5:44:17 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31mhttp proxy error: /api/menus.json\u001b[39m\nError: connect ECONNREFUSED 127.0.0.1:8000\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2084:16)\n\u001b[2m5:44:17 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31mhttp proxy error: /api/menus.json\u001b[39m\nError: connect ECONNREFUSED 127.0.0.1:8000\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2084:16)\n\u001b[2m5:44:17 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled rejection] \u001b[1mSyntaxError\u001b[22m: Failed to execute 'json' on 'Response': Unexpected end of JSON input\n\u001b[39m > loadMenus src/components/MenuList.tsx:18:29\n    16 |      async function loadMenus() {\n    17 |        const res = await fetch(\"/api/menus.json\");\n    18 |        const data = await res.json();\n       |                               ^\n    19 |        setMenus(data);\n    20 |        setLoading(false);\n\n"
+  },
+  "full": {
+   "files": {
+    "App.tsx": "import { useState } from \"react\";\nimport Header from \"./components/Header\";\nimport MenuList from \"./components/MenuList\";\nimport Footer from \"./components/Footer\";\n\nfunction App() {\n  const [count, setCount] = useState(0);\n\n  function handleAdd() {\n    setCount(count + 1);\n  }\n\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <Header count={count} />\n      <MenuList onAdd={handleAdd} />\n      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/Footer.tsx": "function Footer() {\n  return (\n    <footer className=\"mt-10 text-center text-sm text-amber-700\">\n      우리구 커피로 1 · 전화 02-123-4567\n    </footer>\n  );\n}\n\nexport default Footer;\n",
+    "components/Header.tsx": "type HeaderProps = {\n  count: number;\n};\n\nexport default function Header({ count }: HeaderProps) {\n  return (\n    <header>\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <p className=\"mt-2 text-center text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n      <p className=\"mx-auto mt-6 max-w-sm rounded-xl bg-amber-900 p-4 text-center text-lg font-bold text-white\">\n        장바구니 {count}잔\n      </p>\n    </header>\n  );\n}\n",
+    "components/MenuCard.tsx": "type MenuCardProps = {\n  name: string;\n  price: number;\n  soldOut: boolean;\n  onAdd: () => void;\n};\n\nfunction MenuCard({ name, price, soldOut, onAdd }: MenuCardProps) {\n  return (\n    <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n      <h2 className=\"text-2xl font-bold text-amber-900\">\n        {name}\n        {soldOut && (\n          <span className=\"ml-2 rounded-full bg-red-100 px-3 py-1 text-sm font-bold text-red-700\">\n            품절\n          </span>\n        )}\n      </h2>\n      <p className=\"mt-2 text-lg text-amber-700\">{price}원</p>\n      {soldOut ? (\n        <p className=\"mt-4 font-bold text-gray-400\">오늘은 품절이에요</p>\n      ) : (\n        <button\n          className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\"\n          onClick={onAdd}\n        >\n          담기\n        </button>\n      )}\n    </div>\n  );\n}\n\nexport default MenuCard;\n",
+    "components/MenuList.tsx": "import { useEffect, useState } from \"react\";\nimport MenuCard from \"./MenuCard\";\nimport type { Menu } from \"../data/menu\";\n\ntype MenuListProps = {\n  onAdd: () => void;\n};\n\nfunction MenuList({ onAdd }: MenuListProps) {\n  const [menus, setMenus] = useState<Menu[]>([]);\n  const [keyword, setKeyword] = useState(\"\");\n  const [loading, setLoading] = useState(true);\n  const [error, setError] = useState<string | null>(null);\n  const shown = menus.filter((m) => m.name.includes(keyword));\n\n  useEffect(() => {\n    async function loadMenus() {\n      try {\n        const res = await fetch(\"/api/menus.json\");\n        if (!res.ok) {\n          throw new Error(`서버 응답 오류: ${res.status}`);\n        }\n        const data = await res.json();\n        setMenus(data);\n      } catch (err) {\n        console.error(err);\n        setError(\"메뉴를 불러오지 못했어요\");\n      } finally {\n        setLoading(false);\n      }\n    }\n\n    loadMenus();\n  }, []);\n\n  useEffect(() => {\n    document.title = keyword ? `${keyword} 찾는 중 - 우리 카페` : \"우리 카페\";\n  }, [keyword]);\n\n  return (\n    <section>\n      <input\n        className=\"mx-auto mt-6 block w-full max-w-sm rounded-lg border border-amber-300 bg-white px-4 py-2\"\n        placeholder=\"메뉴 찾기\"\n        value={keyword}\n        onChange={(e) => setKeyword(e.target.value)}\n      />\n      {loading && (\n        <p className=\"mt-6 text-center text-lg text-amber-700\">\n          메뉴를 불러오는 중이에요…\n        </p>\n      )}\n      {error && (\n        <p className=\"mx-auto mt-6 max-w-sm rounded-xl bg-red-50 p-4 text-center font-bold text-red-700\">\n          {error}\n        </p>\n      )}\n      {!loading && !error && shown.length === 0 && (\n        <p className=\"mt-4 text-center text-amber-700\">찾는 메뉴가 없어요</p>\n      )}\n      {shown.map((m) => (\n        <MenuCard\n          key={m.id}\n          name={m.name}\n          price={m.price}\n          soldOut={m.soldOut}\n          onAdd={onAdd}\n        />\n      ))}\n    </section>\n  );\n}\n\nexport default MenuList;\n",
+    "data/menu.ts": "export type Menu = {\n  id: number;\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "shots": {
+    "full_ok": {
+     "console": [
+      {
+       "type": "debug",
+       "text": "[vite] connecting...",
+       "t": 180
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+       "t": 184
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected.",
+       "t": 197
+      }
+     ],
+     "t0": 1796795065525,
+     "events": [],
+     "loadConsole": 3,
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "우리 카페 메뉴",
+        "rect": [
+         40,
+         40,
+         480,
+         40
+        ]
+       }
+      ],
+      "header": [
+       {
+        "tag": "header",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔",
+        "rect": [
+         40,
+         40,
+         480,
+         156
+        ]
+       }
+      ],
+      "section": [
+       {
+        "tag": "section",
+        "text": "아메리카노4500원담기라떼품절5000원오늘은 품절이에요모카5500원담기녹",
+        "rect": [
+         40,
+         220,
+         480,
+         818
+        ]
+       }
+      ],
+      "card": [
+       {
+        "tag": "div",
+        "text": "아메리카노4500원담기",
+        "rect": [
+         88,
+         286,
+         384,
+         174
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "라떼품절5000원오늘은 품절이에요",
+        "rect": [
+         88,
+         484,
+         384,
+         158
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "모카5500원담기",
+        "rect": [
+         88,
+         666,
+         384,
+         174
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "녹차4800원담기",
+        "rect": [
+         88,
+         864,
+         384,
+         174
+        ]
+       }
+      ],
+      "button": [
+       {
+        "tag": "button",
+        "text": "담기",
+        "rect": [
+         113,
+         395,
+         72,
+         40
+        ]
+       },
+       {
+        "tag": "button",
+        "text": "담기",
+        "rect": [
+         113,
+         775,
+         72,
+         40
+        ]
+       },
+       {
+        "tag": "button",
+        "text": "담기",
+        "rect": [
+         113,
+         973,
+         72,
+         40
+        ]
+       }
+      ],
+      "p": [
+       {
+        "tag": "p",
+        "text": "매일 9시부터 21시까지 열어요",
+        "rect": [
+         40,
+         88,
+         480,
+         24
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "장바구니 0잔",
+        "rect": [
+         88,
+         136,
+         384,
+         60
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "4500원",
+        "rect": [
+         113,
+         351,
+         334,
+         28
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "5000원",
+        "rect": [
+         113,
+         549,
+         334,
+         28
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "오늘은 품절이에요",
+        "rect": [
+         113,
+         593,
+         334,
+         24
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "5500원",
+        "rect": [
+         113,
+         731,
+         334,
+         28
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "4800원",
+        "rect": [
+         113,
+         929,
+         334,
+         28
+        ]
+       }
+      ],
+      "h2": [
+       {
+        "tag": "h2",
+        "text": "아메리카노",
+        "rect": [
+         113,
+         311,
+         334,
+         32
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "라떼품절",
+        "rect": [
+         113,
+         509,
+         334,
+         32
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "모카",
+        "rect": [
+         113,
+         691,
+         334,
+         32
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "녹차",
+        "rect": [
+         113,
+         889,
+         334,
+         32
+        ]
+       }
+      ],
+      "li": [],
+      "input": [
+       {
+        "tag": "input",
+        "text": "",
+        "rect": [
+         88,
+         220,
+         384,
+         42
+        ]
+       }
+      ],
+      "main": [
+       {
+        "tag": "main",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔아메리카노450",
+        "rect": [
+         0,
+         0,
+         560,
+         1138
+        ]
+       }
+      ],
+      "body": 1138,
+      "unknown": []
+     },
+     "consoleTotal": 3
+    },
+    "full_slow": {
+     "console": [
+      {
+       "type": "debug",
+       "text": "[vite] connecting...",
+       "t": 63
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected.",
+       "t": 68
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+       "t": 91
+      }
+     ],
+     "t0": 1796795067778,
+     "events": [],
+     "loadConsole": 3,
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "우리 카페 메뉴",
+        "rect": [
+         40,
+         40,
+         480,
+         40
+        ]
+       }
+      ],
+      "header": [
+       {
+        "tag": "header",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔",
+        "rect": [
+         40,
+         40,
+         480,
+         156
+        ]
+       }
+      ],
+      "section": [
+       {
+        "tag": "section",
+        "text": "메뉴를 불러오는 중이에요…",
+        "rect": [
+         40,
+         220,
+         480,
+         94
+        ]
+       }
+      ],
+      "card": [],
+      "button": [],
+      "p": [
+       {
+        "tag": "p",
+        "text": "매일 9시부터 21시까지 열어요",
+        "rect": [
+         40,
+         88,
+         480,
+         24
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "장바구니 0잔",
+        "rect": [
+         88,
+         136,
+         384,
+         60
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "메뉴를 불러오는 중이에요…",
+        "rect": [
+         40,
+         286,
+         480,
+         28
+        ]
+       }
+      ],
+      "h2": [],
+      "li": [],
+      "input": [
+       {
+        "tag": "input",
+        "text": "",
+        "rect": [
+         88,
+         220,
+         384,
+         42
+        ]
+       }
+      ],
+      "main": [
+       {
+        "tag": "main",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔메뉴를 불러오는",
+        "rect": [
+         0,
+         0,
+         560,
+         900
+        ]
+       }
+      ],
+      "body": 900,
+      "unknown": []
+     },
+     "consoleTotal": 3
+    },
+    "full_down": {
+     "console": [
+      {
+       "type": "debug",
+       "text": "[vite] connecting...",
+       "t": 39
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected.",
+       "t": 59
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+       "t": 90
+      },
+      {
+       "type": "error",
+       "text": "Failed to load resource: the server responded with a status of 502 (Bad Gateway)",
+       "t": 141
+      },
+      {
+       "type": "error",
+       "text": "Error: 서버 응답 오류: 502\n    at loadMenus (http://localhost:5173/src/components/MenuList.tsx:18:12)",
+       "t": 142
+      },
+      {
+       "type": "error",
+       "text": "Failed to load resource: the server responded with a status of 502 (Bad Gateway)",
+       "t": 144
+      },
+      {
+       "type": "error",
+       "text": "Error: 서버 응답 오류: 502\n    at loadMenus (http://localhost:5173/src/components/MenuList.tsx:18:12)",
+       "t": 144
+      }
+     ],
+     "t0": 1796795069789,
+     "events": [],
+     "loadConsole": 7,
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "우리 카페 메뉴",
+        "rect": [
+         40,
+         40,
+         480,
+         40
+        ]
+       }
+      ],
+      "header": [
+       {
+        "tag": "header",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔",
+        "rect": [
+         40,
+         40,
+         480,
+         156
+        ]
+       }
+      ],
+      "section": [
+       {
+        "tag": "section",
+        "text": "메뉴를 불러오지 못했어요",
+        "rect": [
+         40,
+         220,
+         480,
+         122
+        ]
+       }
+      ],
+      "card": [],
+      "button": [],
+      "p": [
+       {
+        "tag": "p",
+        "text": "매일 9시부터 21시까지 열어요",
+        "rect": [
+         40,
+         88,
+         480,
+         24
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "장바구니 0잔",
+        "rect": [
+         88,
+         136,
+         384,
+         60
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "메뉴를 불러오지 못했어요",
+        "rect": [
+         88,
+         286,
+         384,
+         56
+        ]
+       }
+      ],
+      "h2": [],
+      "li": [],
+      "input": [
+       {
+        "tag": "input",
+        "text": "",
+        "rect": [
+         88,
+         220,
+         384,
+         42
+        ]
+       }
+      ],
+      "main": [
+       {
+        "tag": "main",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔메뉴를 불러오지",
+        "rect": [
+         0,
+         0,
+         560,
+         900
+        ]
+       }
+      ],
+      "body": 900,
+      "unknown": []
+     },
+     "consoleTotal": 7
+    }
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.2\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m169\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n\u001b[2m5:44:29 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31mhttp proxy error: /api/menus.json\u001b[39m\nError: connect ECONNREFUSED 127.0.0.1:8000\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2084:16)\n\u001b[2m5:44:29 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31mhttp proxy error: /api/menus.json\u001b[39m\nError: connect ECONNREFUSED 127.0.0.1:8000\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2084:16)\n\u001b[2m5:44:29 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[2m[console.error] \u001b[22mError: 서버 응답 오류: 502\n    at loadMenus (http://localhost:5173/src/components/MenuList.tsx:18:12)\n\u001b[2m5:44:29 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[2m[console.error] \u001b[22mError: 서버 응답 오류: 502\n    at loadMenus (http://localhost:5173/src/components/MenuList.tsx:18:12)\n"
+  },
+  "retry": {
+   "files": {
+    "App.tsx": "import { useState } from \"react\";\nimport Header from \"./components/Header\";\nimport MenuList from \"./components/MenuList\";\nimport Footer from \"./components/Footer\";\n\nfunction App() {\n  const [count, setCount] = useState(0);\n\n  function handleAdd() {\n    setCount(count + 1);\n  }\n\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <Header count={count} />\n      <MenuList onAdd={handleAdd} />\n      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/Footer.tsx": "function Footer() {\n  return (\n    <footer className=\"mt-10 text-center text-sm text-amber-700\">\n      우리구 커피로 1 · 전화 02-123-4567\n    </footer>\n  );\n}\n\nexport default Footer;\n",
+    "components/Header.tsx": "type HeaderProps = {\n  count: number;\n};\n\nexport default function Header({ count }: HeaderProps) {\n  return (\n    <header>\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <p className=\"mt-2 text-center text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n      <p className=\"mx-auto mt-6 max-w-sm rounded-xl bg-amber-900 p-4 text-center text-lg font-bold text-white\">\n        장바구니 {count}잔\n      </p>\n    </header>\n  );\n}\n",
+    "components/MenuCard.tsx": "type MenuCardProps = {\n  name: string;\n  price: number;\n  soldOut: boolean;\n  onAdd: () => void;\n};\n\nfunction MenuCard({ name, price, soldOut, onAdd }: MenuCardProps) {\n  return (\n    <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n      <h2 className=\"text-2xl font-bold text-amber-900\">\n        {name}\n        {soldOut && (\n          <span className=\"ml-2 rounded-full bg-red-100 px-3 py-1 text-sm font-bold text-red-700\">\n            품절\n          </span>\n        )}\n      </h2>\n      <p className=\"mt-2 text-lg text-amber-700\">{price}원</p>\n      {soldOut ? (\n        <p className=\"mt-4 font-bold text-gray-400\">오늘은 품절이에요</p>\n      ) : (\n        <button\n          className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\"\n          onClick={onAdd}\n        >\n          담기\n        </button>\n      )}\n    </div>\n  );\n}\n\nexport default MenuCard;\n",
+    "components/MenuList.tsx": "import { useEffect, useState } from \"react\";\nimport MenuCard from \"./MenuCard\";\nimport type { Menu } from \"../data/menu\";\n\ntype MenuListProps = {\n  onAdd: () => void;\n};\n\nfunction MenuList({ onAdd }: MenuListProps) {\n  const [menus, setMenus] = useState<Menu[]>([]);\n  const [keyword, setKeyword] = useState(\"\");\n  const [loading, setLoading] = useState(true);\n  const [error, setError] = useState<string | null>(null);\n  const [tryCount, setTryCount] = useState(0);\n  const shown = menus.filter((m) => m.name.includes(keyword));\n\n  useEffect(() => {\n    async function loadMenus() {\n      setLoading(true);\n      setError(null);\n      try {\n        const res = await fetch(\"/api/menus.json\");\n        if (!res.ok) {\n          throw new Error(`서버 응답 오류: ${res.status}`);\n        }\n        const data = await res.json();\n        setMenus(data);\n      } catch (err) {\n        console.error(err);\n        setError(\"메뉴를 불러오지 못했어요\");\n      } finally {\n        setLoading(false);\n      }\n    }\n\n    loadMenus();\n  }, [tryCount]);\n\n  useEffect(() => {\n    document.title = keyword ? `${keyword} 찾는 중 - 우리 카페` : \"우리 카페\";\n  }, [keyword]);\n\n  return (\n    <section>\n      <input\n        className=\"mx-auto mt-6 block w-full max-w-sm rounded-lg border border-amber-300 bg-white px-4 py-2\"\n        placeholder=\"메뉴 찾기\"\n        value={keyword}\n        onChange={(e) => setKeyword(e.target.value)}\n      />\n      {loading && (\n        <p className=\"mt-6 text-center text-lg text-amber-700\">\n          메뉴를 불러오는 중이에요…\n        </p>\n      )}\n      {error && (\n        <div className=\"mx-auto mt-6 max-w-sm rounded-xl bg-red-50 p-4 text-center font-bold text-red-700\">\n          <p>{error}</p>\n          <button\n            className=\"mt-3 rounded-full bg-red-700 px-5 py-2 text-white\"\n            onClick={() => setTryCount(tryCount + 1)}\n          >\n            다시 시도\n          </button>\n        </div>\n      )}\n      {!loading && !error && shown.length === 0 && (\n        <p className=\"mt-4 text-center text-amber-700\">찾는 메뉴가 없어요</p>\n      )}\n      {shown.map((m) => (\n        <MenuCard\n          key={m.id}\n          name={m.name}\n          price={m.price}\n          soldOut={m.soldOut}\n          onAdd={onAdd}\n        />\n      ))}\n    </section>\n  );\n}\n\nexport default MenuList;\n",
+    "data/menu.ts": "export type Menu = {\n  id: number;\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "shots": {
+    "retry_down": {
+     "console": [
+      {
+       "type": "debug",
+       "text": "[vite] connecting...",
+       "t": 197
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected.",
+       "t": 204
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+       "t": 207
+      },
+      {
+       "type": "error",
+       "text": "Failed to load resource: the server responded with a status of 502 (Bad Gateway)",
+       "t": 249
+      },
+      {
+       "type": "error",
+       "text": "Error: 서버 응답 오류: 502\n    at loadMenus (http://localhost:5173/src/components/MenuList.tsx:21:12)",
+       "t": 250
+      },
+      {
+       "type": "error",
+       "text": "Failed to load resource: the server responded with a status of 502 (Bad Gateway)",
+       "t": 255
+      },
+      {
+       "type": "error",
+       "text": "Error: 서버 응답 오류: 502\n    at loadMenus (http://localhost:5173/src/components/MenuList.tsx:21:12)",
+       "t": 255
+      }
+     ],
+     "t0": 1796795074212,
+     "events": [],
+     "loadConsole": 7,
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "우리 카페 메뉴",
+        "rect": [
+         40,
+         40,
+         480,
+         40
+        ]
+       }
+      ],
+      "header": [
+       {
+        "tag": "header",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔",
+        "rect": [
+         40,
+         40,
+         480,
+         156
+        ]
+       }
+      ],
+      "section": [
+       {
+        "tag": "section",
+        "text": "메뉴를 불러오지 못했어요다시 시도",
+        "rect": [
+         40,
+         220,
+         480,
+         174
+        ]
+       }
+      ],
+      "card": [],
+      "button": [
+       {
+        "tag": "button",
+        "text": "다시 시도",
+        "rect": [
+         226.09375,
+         338,
+         107.796875,
+         40
+        ]
+       }
+      ],
+      "p": [
+       {
+        "tag": "p",
+        "text": "매일 9시부터 21시까지 열어요",
+        "rect": [
+         40,
+         88,
+         480,
+         24
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "장바구니 0잔",
+        "rect": [
+         88,
+         136,
+         384,
+         60
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "메뉴를 불러오지 못했어요",
+        "rect": [
+         104,
+         302,
+         352,
+         24
+        ]
+       }
+      ],
+      "h2": [],
+      "li": [],
+      "input": [
+       {
+        "tag": "input",
+        "text": "",
+        "rect": [
+         88,
+         220,
+         384,
+         42
+        ]
+       }
+      ],
+      "main": [
+       {
+        "tag": "main",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔메뉴를 불러오지",
+        "rect": [
+         0,
+         0,
+         560,
+         900
+        ]
+       }
+      ],
+      "body": 900,
+      "unknown": []
+     },
+     "consoleTotal": 7
+    },
+    "retry_ok": {
+     "console": [
+      {
+       "type": "debug",
+       "text": "[vite] connecting...",
+       "t": 34
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected.",
+       "t": 52
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+       "t": 77
+      },
+      {
+       "type": "error",
+       "text": "Failed to load resource: the server responded with a status of 502 (Bad Gateway)",
+       "t": 93
+      },
+      {
+       "type": "error",
+       "text": "Error: 서버 응답 오류: 502\n    at loadMenus (http://localhost:5173/src/components/MenuList.tsx:21:12)",
+       "t": 93
+      },
+      {
+       "type": "error",
+       "text": "Failed to load resource: the server responded with a status of 502 (Bad Gateway)",
+       "t": 112
+      },
+      {
+       "type": "error",
+       "text": "Error: 서버 응답 오류: 502\n    at loadMenus (http://localhost:5173/src/components/MenuList.tsx:21:12)",
+       "t": 112
+      }
+     ],
+     "t0": 1796795076530,
+     "events": [],
+     "loadConsole": 7,
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "우리 카페 메뉴",
+        "rect": [
+         40,
+         40,
+         480,
+         40
+        ]
+       }
+      ],
+      "header": [
+       {
+        "tag": "header",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔",
+        "rect": [
+         40,
+         40,
+         480,
+         156
+        ]
+       }
+      ],
+      "section": [
+       {
+        "tag": "section",
+        "text": "아메리카노4500원담기라떼품절5000원오늘은 품절이에요모카5500원담기녹",
+        "rect": [
+         40,
+         220,
+         480,
+         818
+        ]
+       }
+      ],
+      "card": [
+       {
+        "tag": "div",
+        "text": "아메리카노4500원담기",
+        "rect": [
+         88,
+         286,
+         384,
+         174
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "라떼품절5000원오늘은 품절이에요",
+        "rect": [
+         88,
+         484,
+         384,
+         158
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "모카5500원담기",
+        "rect": [
+         88,
+         666,
+         384,
+         174
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "녹차4800원담기",
+        "rect": [
+         88,
+         864,
+         384,
+         174
+        ]
+       }
+      ],
+      "button": [
+       {
+        "tag": "button",
+        "text": "담기",
+        "rect": [
+         113,
+         395,
+         72,
+         40
+        ]
+       },
+       {
+        "tag": "button",
+        "text": "담기",
+        "rect": [
+         113,
+         775,
+         72,
+         40
+        ]
+       },
+       {
+        "tag": "button",
+        "text": "담기",
+        "rect": [
+         113,
+         973,
+         72,
+         40
+        ]
+       }
+      ],
+      "p": [
+       {
+        "tag": "p",
+        "text": "매일 9시부터 21시까지 열어요",
+        "rect": [
+         40,
+         88,
+         480,
+         24
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "장바구니 0잔",
+        "rect": [
+         88,
+         136,
+         384,
+         60
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "4500원",
+        "rect": [
+         113,
+         351,
+         334,
+         28
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "5000원",
+        "rect": [
+         113,
+         549,
+         334,
+         28
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "오늘은 품절이에요",
+        "rect": [
+         113,
+         593,
+         334,
+         24
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "5500원",
+        "rect": [
+         113,
+         731,
+         334,
+         28
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "4800원",
+        "rect": [
+         113,
+         929,
+         334,
+         28
+        ]
+       }
+      ],
+      "h2": [
+       {
+        "tag": "h2",
+        "text": "아메리카노",
+        "rect": [
+         113,
+         311,
+         334,
+         32
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "라떼품절",
+        "rect": [
+         113,
+         509,
+         334,
+         32
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "모카",
+        "rect": [
+         113,
+         691,
+         334,
+         32
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "녹차",
+        "rect": [
+         113,
+         889,
+         334,
+         32
+        ]
+       }
+      ],
+      "li": [],
+      "input": [
+       {
+        "tag": "input",
+        "text": "",
+        "rect": [
+         88,
+         220,
+         384,
+         42
+        ]
+       }
+      ],
+      "main": [
+       {
+        "tag": "main",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔아메리카노450",
+        "rect": [
+         0,
+         0,
+         560,
+         1138
+        ]
+       }
+      ],
+      "body": 1138,
+      "unknown": []
+     },
+     "consoleTotal": 7
+    },
+    "retry_again": {
+     "console": [
+      {
+       "type": "debug",
+       "text": "[vite] connecting...",
+       "t": 53
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected.",
+       "t": 58
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+       "t": 69
+      },
+      {
+       "type": "error",
+       "text": "Failed to load resource: the server responded with a status of 502 (Bad Gateway)",
+       "t": 96
+      },
+      {
+       "type": "error",
+       "text": "Error: 서버 응답 오류: 502\n    at loadMenus (http://localhost:5173/src/components/MenuList.tsx:21:12)",
+       "t": 97
+      },
+      {
+       "type": "error",
+       "text": "Failed to load resource: the server responded with a status of 502 (Bad Gateway)",
+       "t": 97
+      },
+      {
+       "type": "error",
+       "text": "Error: 서버 응답 오류: 502\n    at loadMenus (http://localhost:5173/src/components/MenuList.tsx:21:12)",
+       "t": 97
+      },
+      {
+       "type": "error",
+       "text": "Failed to load resource: the server responded with a status of 502 (Bad Gateway)",
+       "t": 1648
+      },
+      {
+       "type": "error",
+       "text": "Error: 서버 응답 오류: 502\n    at loadMenus (http://localhost:5173/src/components/MenuList.tsx:21:12)",
+       "t": 1649
+      }
+     ],
+     "t0": 1796795081710,
+     "events": [],
+     "loadConsole": 7,
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "우리 카페 메뉴",
+        "rect": [
+         40,
+         40,
+         480,
+         40
+        ]
+       }
+      ],
+      "header": [
+       {
+        "tag": "header",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔",
+        "rect": [
+         40,
+         40,
+         480,
+         156
+        ]
+       }
+      ],
+      "section": [
+       {
+        "tag": "section",
+        "text": "메뉴를 불러오지 못했어요다시 시도",
+        "rect": [
+         40,
+         220,
+         480,
+         174
+        ]
+       }
+      ],
+      "card": [],
+      "button": [
+       {
+        "tag": "button",
+        "text": "다시 시도",
+        "rect": [
+         226.09375,
+         338,
+         107.796875,
+         40
+        ]
+       }
+      ],
+      "p": [
+       {
+        "tag": "p",
+        "text": "매일 9시부터 21시까지 열어요",
+        "rect": [
+         40,
+         88,
+         480,
+         24
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "장바구니 0잔",
+        "rect": [
+         88,
+         136,
+         384,
+         60
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "메뉴를 불러오지 못했어요",
+        "rect": [
+         104,
+         302,
+         352,
+         24
+        ]
+       }
+      ],
+      "h2": [],
+      "li": [],
+      "input": [
+       {
+        "tag": "input",
+        "text": "",
+        "rect": [
+         88,
+         220,
+         384,
+         42
+        ]
+       }
+      ],
+      "main": [
+       {
+        "tag": "main",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔메뉴를 불러오지",
+        "rect": [
+         0,
+         0,
+         560,
+         900
+        ]
+       }
+      ],
+      "body": 900,
+      "unknown": []
+     },
+     "consoleTotal": 9
+    }
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.2\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m163\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n\u001b[2m5:44:34 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31mhttp proxy error: /api/menus.json\u001b[39m\nError: connect ECONNREFUSED 127.0.0.1:8000\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2084:16)\n\u001b[2m5:44:34 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[2m[console.error] \u001b[22mError: 서버 응답 오류: 502\n    at loadMenus (http://localhost:5173/src/components/MenuList.tsx:21:12)\n\u001b[2m5:44:34 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31mhttp proxy error: /api/menus.json\u001b[39m\nError: connect ECONNREFUSED 127.0.0.1:8000\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2084:16)\n\u001b[2m5:44:34 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[2m[console.error] \u001b[22mError: 서버 응답 오류: 502\n    at loadMenus (http://localhost:5173/src/components/MenuList.tsx:21:12)\n\u001b[2m5:44:36 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31mhttp proxy error: /api/menus.json\u001b[39m\nError: connect ECONNREFUSED 127.0.0.1:8000\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2084:16)\n\u001b[2m5:44:36 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31mhttp proxy error: /api/menus.json\u001b[39m\nError: connect ECONNREFUSED 127.0.0.1:8000\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2084:16)\n\u001b[2m5:44:36 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[2m[console.error] \u001b[22mError: 서버 응답 오류: 502\n    at loadMenus (http://localhost:5173/src/components/MenuList.tsx:21:12)\n\u001b[2m5:44:36 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[2m[console.error] \u001b[22mError: 서버 응답 오류: 502\n    at loadMenus (http://localhost:5173/src/components/MenuList.tsx:21:12)\n\u001b[2m5:44:41 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31mhttp proxy error: /api/menus.json\u001b[39m\nError: connect ECONNREFUSED 127.0.0.1:8000\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2084:16)\n\u001b[2m5:44:41 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31mhttp proxy error: /api/menus.json\u001b[39m\nError: connect ECONNREFUSED 127.0.0.1:8000\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2084:16)\n\u001b[2m5:44:41 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[2m[console.error] \u001b[22mError: 서버 응답 오류: 502\n    at loadMenus (http://localhost:5173/src/components/MenuList.tsx:21:12)\n\u001b[2m5:44:41 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[2m[console.error] \u001b[22mError: 서버 응답 오류: 502\n    at loadMenus (http://localhost:5173/src/components/MenuList.tsx:21:12)\n\u001b[2m5:44:43 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31mhttp proxy error: /api/menus.json\u001b[39m\nError: connect ECONNREFUSED 127.0.0.1:8000\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2084:16)\n\u001b[2m5:44:43 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[2m[console.error] \u001b[22mError: 서버 응답 오류: 502\n    at loadMenus (http://localhost:5173/src/components/MenuList.tsx:21:12)\n"
+  },
+  "e_outside": {
+   "files": {
+    "App.tsx": "import { useState } from \"react\";\nimport Header from \"./components/Header\";\nimport MenuList from \"./components/MenuList\";\nimport Footer from \"./components/Footer\";\n\nfunction App() {\n  const [count, setCount] = useState(0);\n\n  function handleAdd() {\n    setCount(count + 1);\n  }\n\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <Header count={count} />\n      <MenuList onAdd={handleAdd} />\n      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/Footer.tsx": "function Footer() {\n  return (\n    <footer className=\"mt-10 text-center text-sm text-amber-700\">\n      우리구 커피로 1 · 전화 02-123-4567\n    </footer>\n  );\n}\n\nexport default Footer;\n",
+    "components/Header.tsx": "type HeaderProps = {\n  count: number;\n};\n\nexport default function Header({ count }: HeaderProps) {\n  return (\n    <header>\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <p className=\"mt-2 text-center text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n      <p className=\"mx-auto mt-6 max-w-sm rounded-xl bg-amber-900 p-4 text-center text-lg font-bold text-white\">\n        장바구니 {count}잔\n      </p>\n    </header>\n  );\n}\n",
+    "components/MenuCard.tsx": "type MenuCardProps = {\n  name: string;\n  price: number;\n  soldOut: boolean;\n  onAdd: () => void;\n};\n\nfunction MenuCard({ name, price, soldOut, onAdd }: MenuCardProps) {\n  return (\n    <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n      <h2 className=\"text-2xl font-bold text-amber-900\">\n        {name}\n        {soldOut && (\n          <span className=\"ml-2 rounded-full bg-red-100 px-3 py-1 text-sm font-bold text-red-700\">\n            품절\n          </span>\n        )}\n      </h2>\n      <p className=\"mt-2 text-lg text-amber-700\">{price}원</p>\n      {soldOut ? (\n        <p className=\"mt-4 font-bold text-gray-400\">오늘은 품절이에요</p>\n      ) : (\n        <button\n          className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\"\n          onClick={onAdd}\n        >\n          담기\n        </button>\n      )}\n    </div>\n  );\n}\n\nexport default MenuCard;\n",
+    "components/MenuList.tsx": "import { useEffect, useState } from \"react\";\nimport MenuCard from \"./MenuCard\";\nimport type { Menu } from \"../data/menu\";\n\ntype MenuListProps = {\n  onAdd: () => void;\n};\n\nfunction MenuList({ onAdd }: MenuListProps) {\n  const [menus, setMenus] = useState<Menu[]>([]);\n  const [keyword, setKeyword] = useState(\"\");\n  const [loading, setLoading] = useState(true);\n  const [error, setError] = useState<string | null>(null);\n  const shown = menus.filter((m) => m.name.includes(keyword));\n\n  useEffect(() => {\n    async function loadMenus() {\n      const res = await fetch(\"/api/menus.json\");\n      console.log(\"4. 서버 답이 왔어요:\", res.status);\n      if (!res.ok) {\n        throw new Error(`서버 응답 오류: ${res.status}`);\n      }\n      const data = await res.json();\n      setMenus(data);\n    }\n\n    try {\n      console.log(\"1. try 안에서 loadMenus를 불러요\");\n      loadMenus();\n      console.log(\"2. loadMenus() 부르기가 끝났어요\");\n    } catch (err) {\n      console.error(err);\n      setError(\"메뉴를 불러오지 못했어요\");\n    } finally {\n      console.log(\"3. finally: loading을 꺼요\");\n      setLoading(false);\n    }\n  }, []);\n\n  useEffect(() => {\n    document.title = keyword ? `${keyword} 찾는 중 - 우리 카페` : \"우리 카페\";\n  }, [keyword]);\n\n  return (\n    <section>\n      <input\n        className=\"mx-auto mt-6 block w-full max-w-sm rounded-lg border border-amber-300 bg-white px-4 py-2\"\n        placeholder=\"메뉴 찾기\"\n        value={keyword}\n        onChange={(e) => setKeyword(e.target.value)}\n      />\n      {loading && (\n        <p className=\"mt-6 text-center text-lg text-amber-700\">\n          메뉴를 불러오는 중이에요…\n        </p>\n      )}\n      {error && (\n        <p className=\"mx-auto mt-6 max-w-sm rounded-xl bg-red-50 p-4 text-center font-bold text-red-700\">\n          {error}\n        </p>\n      )}\n      {!loading && !error && shown.length === 0 && (\n        <p className=\"mt-4 text-center text-amber-700\">찾는 메뉴가 없어요</p>\n      )}\n      {shown.map((m) => (\n        <MenuCard\n          key={m.id}\n          name={m.name}\n          price={m.price}\n          soldOut={m.soldOut}\n          onAdd={onAdd}\n        />\n      ))}\n    </section>\n  );\n}\n\nexport default MenuList;\n",
+    "data/menu.ts": "export type Menu = {\n  id: number;\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "shots": {
+    "eo_down": {
+     "console": [
+      {
+       "type": "debug",
+       "text": "[vite] connecting...",
+       "t": 166
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+       "t": 171
+      },
+      {
+       "type": "log",
+       "text": "1. try 안에서 loadMenus를 불러요",
+       "t": 211
+      },
+      {
+       "type": "log",
+       "text": "2. loadMenus() 부르기가 끝났어요",
+       "t": 214
+      },
+      {
+       "type": "log",
+       "text": "3. finally: loading을 꺼요",
+       "t": 214
+      },
+      {
+       "type": "log",
+       "text": "1. try 안에서 loadMenus를 불러요",
+       "t": 214
+      },
+      {
+       "type": "log",
+       "text": "2. loadMenus() 부르기가 끝났어요",
+       "t": 215
+      },
+      {
+       "type": "log",
+       "text": "3. finally: loading을 꺼요",
+       "t": 215
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected.",
+       "t": 215
+      },
+      {
+       "type": "error",
+       "text": "Failed to load resource: the server responded with a status of 502 (Bad Gateway)",
+       "t": 227
+      },
+      {
+       "type": "log",
+       "text": "4. 서버 답이 왔어요: 502",
+       "t": 227
+      },
+      {
+       "type": "pageerror",
+       "text": "서버 응답 오류: 502",
+       "t": 228
+      },
+      {
+       "type": "error",
+       "text": "Failed to load resource: the server responded with a status of 502 (Bad Gateway)",
+       "t": 232
+      },
+      {
+       "type": "log",
+       "text": "4. 서버 답이 왔어요: 502",
+       "t": 232
+      },
+      {
+       "type": "pageerror",
+       "text": "서버 응답 오류: 502",
+       "t": 232
+      }
+     ],
+     "t0": 1796795086932,
+     "events": [],
+     "loadConsole": 15,
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "우리 카페 메뉴",
+        "rect": [
+         40,
+         40,
+         480,
+         40
+        ]
+       }
+      ],
+      "header": [
+       {
+        "tag": "header",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔",
+        "rect": [
+         40,
+         40,
+         480,
+         156
+        ]
+       }
+      ],
+      "section": [
+       {
+        "tag": "section",
+        "text": "찾는 메뉴가 없어요",
+        "rect": [
+         40,
+         220,
+         480,
+         82
+        ]
+       }
+      ],
+      "card": [],
+      "button": [],
+      "p": [
+       {
+        "tag": "p",
+        "text": "매일 9시부터 21시까지 열어요",
+        "rect": [
+         40,
+         88,
+         480,
+         24
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "장바구니 0잔",
+        "rect": [
+         88,
+         136,
+         384,
+         60
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "찾는 메뉴가 없어요",
+        "rect": [
+         40,
+         278,
+         480,
+         24
+        ]
+       }
+      ],
+      "h2": [],
+      "li": [],
+      "input": [
+       {
+        "tag": "input",
+        "text": "",
+        "rect": [
+         88,
+         220,
+         384,
+         42
+        ]
+       }
+      ],
+      "main": [
+       {
+        "tag": "main",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔찾는 메뉴가 없",
+        "rect": [
+         0,
+         0,
+         560,
+         900
+        ]
+       }
+      ],
+      "body": 900,
+      "unknown": []
+     },
+     "consoleTotal": 15
+    },
+    "eo_slow": {
+     "console": [
+      {
+       "type": "debug",
+       "text": "[vite] connecting...",
+       "t": 54
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected.",
+       "t": 59
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+       "t": 93
+      },
+      {
+       "type": "log",
+       "text": "1. try 안에서 loadMenus를 불러요",
+       "t": 106
+      },
+      {
+       "type": "log",
+       "text": "2. loadMenus() 부르기가 끝났어요",
+       "t": 107
+      },
+      {
+       "type": "log",
+       "text": "3. finally: loading을 꺼요",
+       "t": 107
+      },
+      {
+       "type": "log",
+       "text": "1. try 안에서 loadMenus를 불러요",
+       "t": 107
+      },
+      {
+       "type": "log",
+       "text": "2. loadMenus() 부르기가 끝났어요",
+       "t": 107
+      },
+      {
+       "type": "log",
+       "text": "3. finally: loading을 꺼요",
+       "t": 107
+      }
+     ],
+     "t0": 1796795089883,
+     "events": [],
+     "loadConsole": 9,
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "우리 카페 메뉴",
+        "rect": [
+         40,
+         40,
+         480,
+         40
+        ]
+       }
+      ],
+      "header": [
+       {
+        "tag": "header",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔",
+        "rect": [
+         40,
+         40,
+         480,
+         156
+        ]
+       }
+      ],
+      "section": [
+       {
+        "tag": "section",
+        "text": "찾는 메뉴가 없어요",
+        "rect": [
+         40,
+         220,
+         480,
+         82
+        ]
+       }
+      ],
+      "card": [],
+      "button": [],
+      "p": [
+       {
+        "tag": "p",
+        "text": "매일 9시부터 21시까지 열어요",
+        "rect": [
+         40,
+         88,
+         480,
+         24
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "장바구니 0잔",
+        "rect": [
+         88,
+         136,
+         384,
+         60
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "찾는 메뉴가 없어요",
+        "rect": [
+         40,
+         278,
+         480,
+         24
+        ]
+       }
+      ],
+      "h2": [],
+      "li": [],
+      "input": [
+       {
+        "tag": "input",
+        "text": "",
+        "rect": [
+         88,
+         220,
+         384,
+         42
+        ]
+       }
+      ],
+      "main": [
+       {
+        "tag": "main",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔찾는 메뉴가 없",
+        "rect": [
+         0,
+         0,
+         560,
+         900
+        ]
+       }
+      ],
+      "body": 900,
+      "unknown": []
+     },
+     "consoleTotal": 9
+    },
+    "eo_end": {
+     "console": [
+      {
+       "type": "debug",
+       "text": "[vite] connecting...",
+       "t": 47
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected.",
+       "t": 57
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+       "t": 93
+      },
+      {
+       "type": "log",
+       "text": "1. try 안에서 loadMenus를 불러요",
+       "t": 118
+      },
+      {
+       "type": "log",
+       "text": "2. loadMenus() 부르기가 끝났어요",
+       "t": 119
+      },
+      {
+       "type": "log",
+       "text": "3. finally: loading을 꺼요",
+       "t": 119
+      },
+      {
+       "type": "log",
+       "text": "1. try 안에서 loadMenus를 불러요",
+       "t": 119
+      },
+      {
+       "type": "log",
+       "text": "2. loadMenus() 부르기가 끝났어요",
+       "t": 120
+      },
+      {
+       "type": "log",
+       "text": "3. finally: loading을 꺼요",
+       "t": 120
+      },
+      {
+       "type": "log",
+       "text": "4. 서버 답이 왔어요: 200",
+       "t": 3134
+      },
+      {
+       "type": "log",
+       "text": "4. 서버 답이 왔어요: 200",
+       "t": 3134
+      }
+     ],
+     "t0": 1796795091403,
+     "events": [],
+     "loadConsole": 9,
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "우리 카페 메뉴",
+        "rect": [
+         40,
+         40,
+         480,
+         40
+        ]
+       }
+      ],
+      "header": [
+       {
+        "tag": "header",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔",
+        "rect": [
+         40,
+         40,
+         480,
+         156
+        ]
+       }
+      ],
+      "section": [
+       {
+        "tag": "section",
+        "text": "아메리카노4500원담기라떼품절5000원오늘은 품절이에요모카5500원담기녹",
+        "rect": [
+         40,
+         220,
+         480,
+         818
+        ]
+       }
+      ],
+      "card": [
+       {
+        "tag": "div",
+        "text": "아메리카노4500원담기",
+        "rect": [
+         88,
+         286,
+         384,
+         174
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "라떼품절5000원오늘은 품절이에요",
+        "rect": [
+         88,
+         484,
+         384,
+         158
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "모카5500원담기",
+        "rect": [
+         88,
+         666,
+         384,
+         174
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "녹차4800원담기",
+        "rect": [
+         88,
+         864,
+         384,
+         174
+        ]
+       }
+      ],
+      "button": [
+       {
+        "tag": "button",
+        "text": "담기",
+        "rect": [
+         113,
+         395,
+         72,
+         40
+        ]
+       },
+       {
+        "tag": "button",
+        "text": "담기",
+        "rect": [
+         113,
+         775,
+         72,
+         40
+        ]
+       },
+       {
+        "tag": "button",
+        "text": "담기",
+        "rect": [
+         113,
+         973,
+         72,
+         40
+        ]
+       }
+      ],
+      "p": [
+       {
+        "tag": "p",
+        "text": "매일 9시부터 21시까지 열어요",
+        "rect": [
+         40,
+         88,
+         480,
+         24
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "장바구니 0잔",
+        "rect": [
+         88,
+         136,
+         384,
+         60
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "4500원",
+        "rect": [
+         113,
+         351,
+         334,
+         28
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "5000원",
+        "rect": [
+         113,
+         549,
+         334,
+         28
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "오늘은 품절이에요",
+        "rect": [
+         113,
+         593,
+         334,
+         24
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "5500원",
+        "rect": [
+         113,
+         731,
+         334,
+         28
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "4800원",
+        "rect": [
+         113,
+         929,
+         334,
+         28
+        ]
+       }
+      ],
+      "h2": [
+       {
+        "tag": "h2",
+        "text": "아메리카노",
+        "rect": [
+         113,
+         311,
+         334,
+         32
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "라떼품절",
+        "rect": [
+         113,
+         509,
+         334,
+         32
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "모카",
+        "rect": [
+         113,
+         691,
+         334,
+         32
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "녹차",
+        "rect": [
+         113,
+         889,
+         334,
+         32
+        ]
+       }
+      ],
+      "li": [],
+      "input": [
+       {
+        "tag": "input",
+        "text": "",
+        "rect": [
+         88,
+         220,
+         384,
+         42
+        ]
+       }
+      ],
+      "main": [
+       {
+        "tag": "main",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔아메리카노450",
+        "rect": [
+         0,
+         0,
+         560,
+         1138
+        ]
+       }
+      ],
+      "body": 1138,
+      "unknown": []
+     },
+     "consoleTotal": 11
+    }
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.2\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m158\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n\u001b[2m5:44:47 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31mhttp proxy error: /api/menus.json\u001b[39m\nError: connect ECONNREFUSED 127.0.0.1:8000\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2084:16)\n\u001b[2m5:44:47 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled rejection] \u001b[1mError\u001b[22m: 서버 응답 오류: 502\n\u001b[39m > loadMenus src/components/MenuList.tsx:21:14\n    19 |        console.log(\"4. 서버 답이 왔어요:\", res.status);\n    20 |        if (!res.ok) {\n    21 |          throw new Error(`서버 응답 오류: ${res.status}`);\n       |                ^\n    22 |        }\n    23 |        const data = await res.json();\n\n\u001b[2m5:44:47 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31mhttp proxy error: /api/menus.json\u001b[39m\nError: connect ECONNREFUSED 127.0.0.1:8000\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2084:16)\n\u001b[2m5:44:47 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled rejection] \u001b[1mError\u001b[22m: 서버 응답 오류: 502\n\u001b[39m > loadMenus src/components/MenuList.tsx:21:14\n    19 |        console.log(\"4. 서버 답이 왔어요:\", res.status);\n    20 |        if (!res.ok) {\n    21 |          throw new Error(`서버 응답 오류: ${res.status}`);\n       |                ^\n    22 |        }\n    23 |        const data = await res.json();\n\n"
+  },
+  "e_asyncfx": {
+   "files": {
+    "App.tsx": "import { useState } from \"react\";\nimport Header from \"./components/Header\";\nimport MenuList from \"./components/MenuList\";\nimport Footer from \"./components/Footer\";\n\nfunction App() {\n  const [count, setCount] = useState(0);\n\n  function handleAdd() {\n    setCount(count + 1);\n  }\n\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <Header count={count} />\n      <MenuList onAdd={handleAdd} />\n      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/Footer.tsx": "function Footer() {\n  return (\n    <footer className=\"mt-10 text-center text-sm text-amber-700\">\n      우리구 커피로 1 · 전화 02-123-4567\n    </footer>\n  );\n}\n\nexport default Footer;\n",
+    "components/Header.tsx": "type HeaderProps = {\n  count: number;\n};\n\nexport default function Header({ count }: HeaderProps) {\n  return (\n    <header>\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <p className=\"mt-2 text-center text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n      <p className=\"mx-auto mt-6 max-w-sm rounded-xl bg-amber-900 p-4 text-center text-lg font-bold text-white\">\n        장바구니 {count}잔\n      </p>\n    </header>\n  );\n}\n",
+    "components/MenuCard.tsx": "type MenuCardProps = {\n  name: string;\n  price: number;\n  soldOut: boolean;\n  onAdd: () => void;\n};\n\nfunction MenuCard({ name, price, soldOut, onAdd }: MenuCardProps) {\n  return (\n    <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n      <h2 className=\"text-2xl font-bold text-amber-900\">\n        {name}\n        {soldOut && (\n          <span className=\"ml-2 rounded-full bg-red-100 px-3 py-1 text-sm font-bold text-red-700\">\n            품절\n          </span>\n        )}\n      </h2>\n      <p className=\"mt-2 text-lg text-amber-700\">{price}원</p>\n      {soldOut ? (\n        <p className=\"mt-4 font-bold text-gray-400\">오늘은 품절이에요</p>\n      ) : (\n        <button\n          className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\"\n          onClick={onAdd}\n        >\n          담기\n        </button>\n      )}\n    </div>\n  );\n}\n\nexport default MenuCard;\n",
+    "components/MenuList.tsx": "import { useEffect, useState } from \"react\";\nimport MenuCard from \"./MenuCard\";\nimport type { Menu } from \"../data/menu\";\n\ntype MenuListProps = {\n  onAdd: () => void;\n};\n\nfunction MenuList({ onAdd }: MenuListProps) {\n  const [menus, setMenus] = useState<Menu[]>([]);\n  const [keyword, setKeyword] = useState(\"\");\n  const [loading, setLoading] = useState(true);\n  const [error, setError] = useState<string | null>(null);\n  const shown = menus.filter((m) => m.name.includes(keyword));\n\n  useEffect(async () => {\n    async function loadMenus() {\n      try {\n        const res = await fetch(\"/api/menus.json\");\n        if (!res.ok) {\n          throw new Error(`서버 응답 오류: ${res.status}`);\n        }\n        const data = await res.json();\n        setMenus(data);\n      } catch (err) {\n        console.error(err);\n        setError(\"메뉴를 불러오지 못했어요\");\n      } finally {\n        setLoading(false);\n      }\n    }\n\n    loadMenus();\n  }, []);\n\n  useEffect(() => {\n    document.title = keyword ? `${keyword} 찾는 중 - 우리 카페` : \"우리 카페\";\n  }, [keyword]);\n\n  return (\n    <section>\n      <input\n        className=\"mx-auto mt-6 block w-full max-w-sm rounded-lg border border-amber-300 bg-white px-4 py-2\"\n        placeholder=\"메뉴 찾기\"\n        value={keyword}\n        onChange={(e) => setKeyword(e.target.value)}\n      />\n      {loading && (\n        <p className=\"mt-6 text-center text-lg text-amber-700\">\n          메뉴를 불러오는 중이에요…\n        </p>\n      )}\n      {error && (\n        <p className=\"mx-auto mt-6 max-w-sm rounded-xl bg-red-50 p-4 text-center font-bold text-red-700\">\n          {error}\n        </p>\n      )}\n      {!loading && !error && shown.length === 0 && (\n        <p className=\"mt-4 text-center text-amber-700\">찾는 메뉴가 없어요</p>\n      )}\n      {shown.map((m) => (\n        <MenuCard\n          key={m.id}\n          name={m.name}\n          price={m.price}\n          soldOut={m.soldOut}\n          onAdd={onAdd}\n        />\n      ))}\n    </section>\n  );\n}\n\nexport default MenuList;\n",
+    "data/menu.ts": "export type Menu = {\n  id: number;\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n"
+   },
+   "prettierError": {},
+   "tsc": "src/components/MenuList.tsx(16,13): error TS2345: Argument of type '() => Promise<void>' is not assignable to parameter of type 'EffectCallback'.\n  Type 'Promise<void>' is not assignable to type 'void | Destructor'.",
+   "shots": {
+    "ea": {
+     "console": [
+      {
+       "type": "debug",
+       "text": "[vite] connecting...",
+       "t": 192
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected.",
+       "t": 197
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+       "t": 199
+      },
+      {
+       "type": "error",
+       "text": "%s must not return anything besides a function, which is used for clean-up.%s useEffect \n\nIt looks like you wrote useEffect(async () => ...) or returned a Promise. Instead, write the async function inside your effect and call it immediately:\n\nuseEffect(() => {\n  async function fetchData() {\n    // You can await here\n    const response = await MyAPI.getData(someId);\n    // ...\n  }\n  fetchData();\n}, [someId]); // Or [] if effect doesn't need props or state\n\nLearn more about data fetching with Hooks: https://react.dev/link/hooks-data-fetching",
+       "t": 226
+      },
+      {
+       "type": "error",
+       "text": "%s must not return anything besides a function, which is used for clean-up.%s useEffect \n\nIt looks like you wrote useEffect(async () => ...) or returned a Promise. Instead, write the async function inside your effect and call it immediately:\n\nuseEffect(() => {\n  async function fetchData() {\n    // You can await here\n    const response = await MyAPI.getData(someId);\n    // ...\n  }\n  fetchData();\n}, [someId]); // Or [] if effect doesn't need props or state\n\nLearn more about data fetching with Hooks: https://react.dev/link/hooks-data-fetching",
+       "t": 229
+      },
+      {
+       "type": "pageerror",
+       "text": "destroy is not a function",
+       "t": 230
+      },
+      {
+       "type": "warning",
+       "text": "%s\n\n%s\n An error occurred in the <MenuList> component. Consider adding an error boundary to your tree to customize error handling behavior.\nVisit https://react.dev/link/error-boundaries to learn more about error boundaries.",
+       "t": 230
+      },
+      {
+       "type": "pageerror",
+       "text": "destroy is not a function",
+       "t": 231
+      },
+      {
+       "type": "warning",
+       "text": "%s\n\n%s\n An error occurred in the <MenuList> component. Consider adding an error boundary to your tree to customize error handling behavior.\nVisit https://react.dev/link/error-boundaries to learn more about error boundaries.",
+       "t": 231
+      }
+     ],
+     "t0": 1796795099933,
+     "events": [],
+     "loadConsole": 9,
+     "dom": {
+      "h1": [],
+      "header": [],
+      "section": [],
+      "card": [],
+      "button": [],
+      "p": [],
+      "h2": [],
+      "li": [],
+      "input": [],
+      "main": [],
+      "body": 0,
+      "unknown": []
+     },
+     "consoleTotal": 9
+    }
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.2\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m145\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n\u001b[2m5:45:00 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[2m[console.error] \u001b[22museEffect must not return anything besides a function, which is used for clean-up.\n\nIt looks like you wrote useEffect(async () => ...) or returned a Promise. Instead, write the async function inside your effect and call it immediately:\n\nuseEffect(() => {\n  async function fetchData() {\n    // You can await here\n    const response = await MyAPI.getData(someId);\n    // ...\n  }\n  fetchData();\n}, [someId]); // Or [] if effect doesn't need props or state\n\nLearn more about data fetching with Hooks: https://react.dev/link/hooks-data-fetching\n\u001b[2m5:45:00 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[2m[console.error] \u001b[22museEffect must not return anything besides a function, which is used for clean-up.\n\nIt looks like you wrote useEffect(async () => ...) or returned a Promise. Instead, write the async function inside your effect and call it immediately:\n\nuseEffect(() => {\n  async function fetchData() {\n    // You can await here\n    const response = await MyAPI.getData(someId);\n    // ...\n  }\n  fetchData();\n}, [someId]); // Or [] if effect doesn't need props or state\n\nLearn more about data fetching with Hooks: https://react.dev/link/hooks-data-fetching\n\u001b[2m5:45:00 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mTypeError\u001b[22m: destroy is not a function\n\u001b[39m > Object.react_stack_bottom_frame node_modules/react-dom/cjs/react-dom-client.development.js:28668:12\n > runWithFiberInDEV node_modules/react-dom/cjs/react-dom-client.development.js:1045:29\n > commitHookEffectListUnmount node_modules/react-dom/cjs/react-dom-client.development.js:13815:16\n > commitHookPassiveUnmountEffects node_modules/react-dom/cjs/react-dom-client.development.js:13846:10\n > disconnectPassiveEffect node_modules/react-dom/cjs/react-dom-client.development.js:17706:10\n > recursivelyTraverseDisconnectPassiveEffects node_modules/react-dom/cjs/react-dom-client.development.js:17694:8\n > disconnectPassiveEffect node_modules/react-dom/cjs/react-dom-client.development.js:17720:10\n > recursivelyTraverseDisconnectPassiveEffects node_modules/react-dom/cjs/react-dom-client.development.js:17694:8\n > disconnectPassiveEffect node_modules/react-dom/cjs/react-dom-client.development.js:17711:10\n > recursivelyTraverseDisconnectPassiveEffects node_modules/react-dom/cjs/react-dom-client.development.js:17694:8\n\n\u001b[2m5:45:00 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[2m[console.warn] \u001b[22mAn error occurred in the <MenuList> component.\n\nConsider adding an error boundary to your tree to customize error handling behavior.\nVisit https://react.dev/link/error-boundaries to learn more about error boundaries.\n\n\u001b[2m5:45:00 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mTypeError\u001b[22m: destroy is not a function\n\u001b[39m > Object.react_stack_bottom_frame node_modules/react-dom/cjs/react-dom-client.development.js:28668:12\n > runWithFiberInDEV node_modules/react-dom/cjs/react-dom-client.development.js:1045:29\n > commitHookEffectListUnmount node_modules/react-dom/cjs/react-dom-client.development.js:13815:16\n > commitHookPassiveUnmountEffects node_modules/react-dom/cjs/react-dom-client.development.js:13846:10\n > commitPassiveUnmountEffectsInsideOfDeletedTree_begin node_modules/react-dom/cjs/react-dom-client.development.js:17754:12\n > recursivelyTraversePassiveUnmountEffects node_modules/react-dom/cjs/react-dom-client.development.js:17575:12\n > commitPassiveUnmountOnFiber node_modules/react-dom/cjs/react-dom-client.development.js:17617:10\n > flushPassiveEffects node_modules/react-dom/cjs/react-dom-client.development.js:20130:8\n > flushPendingEffects node_modules/react-dom/cjs/react-dom-client.development.js:20060:13\n > flushSpawnedWork node_modules/react-dom/cjs/react-dom-client.development.js:20016:43\n\n\u001b[2m5:45:00 AM\u001b[22m \u001b[33m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[33m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[2m[console.warn] \u001b[22mAn error occurred in the <MenuList> component.\n\nConsider adding an error boundary to your tree to customize error handling behavior.\nVisit https://react.dev/link/error-boundaries to learn more about error boundaries.\n\n"
+  },
+  "e_404": {
+   "files": {
+    "App.tsx": "import { useState } from \"react\";\nimport Header from \"./components/Header\";\nimport MenuList from \"./components/MenuList\";\nimport Footer from \"./components/Footer\";\n\nfunction App() {\n  const [count, setCount] = useState(0);\n\n  function handleAdd() {\n    setCount(count + 1);\n  }\n\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <Header count={count} />\n      <MenuList onAdd={handleAdd} />\n      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/Footer.tsx": "function Footer() {\n  return (\n    <footer className=\"mt-10 text-center text-sm text-amber-700\">\n      우리구 커피로 1 · 전화 02-123-4567\n    </footer>\n  );\n}\n\nexport default Footer;\n",
+    "components/Header.tsx": "type HeaderProps = {\n  count: number;\n};\n\nexport default function Header({ count }: HeaderProps) {\n  return (\n    <header>\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <p className=\"mt-2 text-center text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n      <p className=\"mx-auto mt-6 max-w-sm rounded-xl bg-amber-900 p-4 text-center text-lg font-bold text-white\">\n        장바구니 {count}잔\n      </p>\n    </header>\n  );\n}\n",
+    "components/MenuCard.tsx": "type MenuCardProps = {\n  name: string;\n  price: number;\n  soldOut: boolean;\n  onAdd: () => void;\n};\n\nfunction MenuCard({ name, price, soldOut, onAdd }: MenuCardProps) {\n  return (\n    <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n      <h2 className=\"text-2xl font-bold text-amber-900\">\n        {name}\n        {soldOut && (\n          <span className=\"ml-2 rounded-full bg-red-100 px-3 py-1 text-sm font-bold text-red-700\">\n            품절\n          </span>\n        )}\n      </h2>\n      <p className=\"mt-2 text-lg text-amber-700\">{price}원</p>\n      {soldOut ? (\n        <p className=\"mt-4 font-bold text-gray-400\">오늘은 품절이에요</p>\n      ) : (\n        <button\n          className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\"\n          onClick={onAdd}\n        >\n          담기\n        </button>\n      )}\n    </div>\n  );\n}\n\nexport default MenuCard;\n",
+    "components/MenuList.tsx": "import { useEffect, useState } from \"react\";\nimport MenuCard from \"./MenuCard\";\nimport type { Menu } from \"../data/menu\";\n\ntype MenuListProps = {\n  onAdd: () => void;\n};\n\nfunction MenuList({ onAdd }: MenuListProps) {\n  const [menus, setMenus] = useState<Menu[]>([]);\n  const [keyword, setKeyword] = useState(\"\");\n  const [loading, setLoading] = useState(true);\n  const [error, setError] = useState<string | null>(null);\n  const shown = menus.filter((m) => m.name.includes(keyword));\n\n  useEffect(() => {\n    async function loadMenus() {\n      try {\n        const res = await fetch(\"/api/menu.json\");\n        if (!res.ok) {\n          throw new Error(`서버 응답 오류: ${res.status}`);\n        }\n        const data = await res.json();\n        setMenus(data);\n      } catch (err) {\n        console.error(err);\n        setError(\"메뉴를 불러오지 못했어요\");\n      } finally {\n        setLoading(false);\n      }\n    }\n\n    loadMenus();\n  }, []);\n\n  useEffect(() => {\n    document.title = keyword ? `${keyword} 찾는 중 - 우리 카페` : \"우리 카페\";\n  }, [keyword]);\n\n  return (\n    <section>\n      <input\n        className=\"mx-auto mt-6 block w-full max-w-sm rounded-lg border border-amber-300 bg-white px-4 py-2\"\n        placeholder=\"메뉴 찾기\"\n        value={keyword}\n        onChange={(e) => setKeyword(e.target.value)}\n      />\n      {loading && (\n        <p className=\"mt-6 text-center text-lg text-amber-700\">\n          메뉴를 불러오는 중이에요…\n        </p>\n      )}\n      {error && (\n        <p className=\"mx-auto mt-6 max-w-sm rounded-xl bg-red-50 p-4 text-center font-bold text-red-700\">\n          {error}\n        </p>\n      )}\n      {!loading && !error && shown.length === 0 && (\n        <p className=\"mt-4 text-center text-amber-700\">찾는 메뉴가 없어요</p>\n      )}\n      {shown.map((m) => (\n        <MenuCard\n          key={m.id}\n          name={m.name}\n          price={m.price}\n          soldOut={m.soldOut}\n          onAdd={onAdd}\n        />\n      ))}\n    </section>\n  );\n}\n\nexport default MenuList;\n",
+    "data/menu.ts": "export type Menu = {\n  id: number;\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "shots": {
+    "e404": {
+     "console": [
+      {
+       "type": "debug",
+       "text": "[vite] connecting...",
+       "t": 175
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected.",
+       "t": 181
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+       "t": 184
+      },
+      {
+       "type": "error",
+       "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+       "t": 213
+      },
+      {
+       "type": "error",
+       "text": "Error: 서버 응답 오류: 404\n    at loadMenus (http://localhost:5173/src/components/MenuList.tsx:18:12)",
+       "t": 214
+      },
+      {
+       "type": "error",
+       "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+       "t": 216
+      },
+      {
+       "type": "error",
+       "text": "Error: 서버 응답 오류: 404\n    at loadMenus (http://localhost:5173/src/components/MenuList.tsx:18:12)",
+       "t": 216
+      }
+     ],
+     "t0": 1796795105792,
+     "events": [],
+     "loadConsole": 7,
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "우리 카페 메뉴",
+        "rect": [
+         40,
+         40,
+         480,
+         40
+        ]
+       }
+      ],
+      "header": [
+       {
+        "tag": "header",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔",
+        "rect": [
+         40,
+         40,
+         480,
+         156
+        ]
+       }
+      ],
+      "section": [
+       {
+        "tag": "section",
+        "text": "메뉴를 불러오지 못했어요",
+        "rect": [
+         40,
+         220,
+         480,
+         122
+        ]
+       }
+      ],
+      "card": [],
+      "button": [],
+      "p": [
+       {
+        "tag": "p",
+        "text": "매일 9시부터 21시까지 열어요",
+        "rect": [
+         40,
+         88,
+         480,
+         24
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "장바구니 0잔",
+        "rect": [
+         88,
+         136,
+         384,
+         60
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "메뉴를 불러오지 못했어요",
+        "rect": [
+         88,
+         286,
+         384,
+         56
+        ]
+       }
+      ],
+      "h2": [],
+      "li": [],
+      "input": [
+       {
+        "tag": "input",
+        "text": "",
+        "rect": [
+         88,
+         220,
+         384,
+         42
+        ]
+       }
+      ],
+      "main": [
+       {
+        "tag": "main",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔메뉴를 불러오지",
+        "rect": [
+         0,
+         0,
+         560,
+         900
+        ]
+       }
+      ],
+      "body": 900,
+      "unknown": []
+     },
+     "consoleTotal": 7
+    }
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.2\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m157\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n\u001b[2m5:45:06 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[2m[console.error] \u001b[22mError: 서버 응답 오류: 404\n    at loadMenus (http://localhost:5173/src/components/MenuList.tsx:18:12)\n\u001b[2m5:45:06 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[2m[console.error] \u001b[22mError: 서버 응답 오류: 404\n    at loadMenus (http://localhost:5173/src/components/MenuList.tsx:18:12)\n"
+  },
+  "e_nook": {
+   "files": {
+    "App.tsx": "import { useState } from \"react\";\nimport Header from \"./components/Header\";\nimport MenuList from \"./components/MenuList\";\nimport Footer from \"./components/Footer\";\n\nfunction App() {\n  const [count, setCount] = useState(0);\n\n  function handleAdd() {\n    setCount(count + 1);\n  }\n\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <Header count={count} />\n      <MenuList onAdd={handleAdd} />\n      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/Footer.tsx": "function Footer() {\n  return (\n    <footer className=\"mt-10 text-center text-sm text-amber-700\">\n      우리구 커피로 1 · 전화 02-123-4567\n    </footer>\n  );\n}\n\nexport default Footer;\n",
+    "components/Header.tsx": "type HeaderProps = {\n  count: number;\n};\n\nexport default function Header({ count }: HeaderProps) {\n  return (\n    <header>\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <p className=\"mt-2 text-center text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n      <p className=\"mx-auto mt-6 max-w-sm rounded-xl bg-amber-900 p-4 text-center text-lg font-bold text-white\">\n        장바구니 {count}잔\n      </p>\n    </header>\n  );\n}\n",
+    "components/MenuCard.tsx": "type MenuCardProps = {\n  name: string;\n  price: number;\n  soldOut: boolean;\n  onAdd: () => void;\n};\n\nfunction MenuCard({ name, price, soldOut, onAdd }: MenuCardProps) {\n  return (\n    <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n      <h2 className=\"text-2xl font-bold text-amber-900\">\n        {name}\n        {soldOut && (\n          <span className=\"ml-2 rounded-full bg-red-100 px-3 py-1 text-sm font-bold text-red-700\">\n            품절\n          </span>\n        )}\n      </h2>\n      <p className=\"mt-2 text-lg text-amber-700\">{price}원</p>\n      {soldOut ? (\n        <p className=\"mt-4 font-bold text-gray-400\">오늘은 품절이에요</p>\n      ) : (\n        <button\n          className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\"\n          onClick={onAdd}\n        >\n          담기\n        </button>\n      )}\n    </div>\n  );\n}\n\nexport default MenuCard;\n",
+    "components/MenuList.tsx": "import { useEffect, useState } from \"react\";\nimport MenuCard from \"./MenuCard\";\nimport type { Menu } from \"../data/menu\";\n\ntype MenuListProps = {\n  onAdd: () => void;\n};\n\nfunction MenuList({ onAdd }: MenuListProps) {\n  const [menus, setMenus] = useState<Menu[]>([]);\n  const [keyword, setKeyword] = useState(\"\");\n  const [loading, setLoading] = useState(true);\n  const [error, setError] = useState<string | null>(null);\n  const shown = menus.filter((m) => m.name.includes(keyword));\n\n  useEffect(() => {\n    async function loadMenus() {\n      try {\n        const res = await fetch(\"/api/menu.json\");\n        const data = await res.json();\n        setMenus(data);\n      } catch (err) {\n        console.error(err);\n        setError(\"메뉴를 불러오지 못했어요\");\n      } finally {\n        setLoading(false);\n      }\n    }\n\n    loadMenus();\n  }, []);\n\n  useEffect(() => {\n    document.title = keyword ? `${keyword} 찾는 중 - 우리 카페` : \"우리 카페\";\n  }, [keyword]);\n\n  return (\n    <section>\n      <input\n        className=\"mx-auto mt-6 block w-full max-w-sm rounded-lg border border-amber-300 bg-white px-4 py-2\"\n        placeholder=\"메뉴 찾기\"\n        value={keyword}\n        onChange={(e) => setKeyword(e.target.value)}\n      />\n      {loading && (\n        <p className=\"mt-6 text-center text-lg text-amber-700\">\n          메뉴를 불러오는 중이에요…\n        </p>\n      )}\n      {error && (\n        <p className=\"mx-auto mt-6 max-w-sm rounded-xl bg-red-50 p-4 text-center font-bold text-red-700\">\n          {error}\n        </p>\n      )}\n      {!loading && !error && shown.length === 0 && (\n        <p className=\"mt-4 text-center text-amber-700\">찾는 메뉴가 없어요</p>\n      )}\n      {shown.map((m) => (\n        <MenuCard\n          key={m.id}\n          name={m.name}\n          price={m.price}\n          soldOut={m.soldOut}\n          onAdd={onAdd}\n        />\n      ))}\n    </section>\n  );\n}\n\nexport default MenuList;\n",
+    "data/menu.ts": "export type Menu = {\n  id: number;\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "shots": {
+    "nook": {
+     "console": [
+      {
+       "type": "debug",
+       "text": "[vite] connecting...",
+       "t": 162
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected.",
+       "t": 169
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+       "t": 172
+      },
+      {
+       "type": "error",
+       "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+       "t": 207
+      },
+      {
+       "type": "error",
+       "text": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON",
+       "t": 208
+      },
+      {
+       "type": "error",
+       "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+       "t": 221
+      },
+      {
+       "type": "error",
+       "text": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON",
+       "t": 222
+      }
+     ],
+     "t0": 1796795111590,
+     "events": [],
+     "loadConsole": 7,
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "우리 카페 메뉴",
+        "rect": [
+         40,
+         40,
+         480,
+         40
+        ]
+       }
+      ],
+      "header": [
+       {
+        "tag": "header",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔",
+        "rect": [
+         40,
+         40,
+         480,
+         156
+        ]
+       }
+      ],
+      "section": [
+       {
+        "tag": "section",
+        "text": "메뉴를 불러오지 못했어요",
+        "rect": [
+         40,
+         220,
+         480,
+         122
+        ]
+       }
+      ],
+      "card": [],
+      "button": [],
+      "p": [
+       {
+        "tag": "p",
+        "text": "매일 9시부터 21시까지 열어요",
+        "rect": [
+         40,
+         88,
+         480,
+         24
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "장바구니 0잔",
+        "rect": [
+         88,
+         136,
+         384,
+         60
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "메뉴를 불러오지 못했어요",
+        "rect": [
+         88,
+         286,
+         384,
+         56
+        ]
+       }
+      ],
+      "h2": [],
+      "li": [],
+      "input": [
+       {
+        "tag": "input",
+        "text": "",
+        "rect": [
+         88,
+         220,
+         384,
+         42
+        ]
+       }
+      ],
+      "main": [
+       {
+        "tag": "main",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔메뉴를 불러오지",
+        "rect": [
+         0,
+         0,
+         560,
+         900
+        ]
+       }
+      ],
+      "body": 900,
+      "unknown": []
+     },
+     "consoleTotal": 7
+    }
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.2\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m167\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n\u001b[2m5:45:11 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[2m[console.error] \u001b[22mSyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON\n\u001b[2m5:45:11 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[2m[console.error] \u001b[22mSyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON\n"
+  },
+  "e_swallow": {
+   "files": {
+    "App.tsx": "import { useState } from \"react\";\nimport Header from \"./components/Header\";\nimport MenuList from \"./components/MenuList\";\nimport Footer from \"./components/Footer\";\n\nfunction App() {\n  const [count, setCount] = useState(0);\n\n  function handleAdd() {\n    setCount(count + 1);\n  }\n\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <Header count={count} />\n      <MenuList onAdd={handleAdd} />\n      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/Footer.tsx": "function Footer() {\n  return (\n    <footer className=\"mt-10 text-center text-sm text-amber-700\">\n      우리구 커피로 1 · 전화 02-123-4567\n    </footer>\n  );\n}\n\nexport default Footer;\n",
+    "components/Header.tsx": "type HeaderProps = {\n  count: number;\n};\n\nexport default function Header({ count }: HeaderProps) {\n  return (\n    <header>\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <p className=\"mt-2 text-center text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n      <p className=\"mx-auto mt-6 max-w-sm rounded-xl bg-amber-900 p-4 text-center text-lg font-bold text-white\">\n        장바구니 {count}잔\n      </p>\n    </header>\n  );\n}\n",
+    "components/MenuCard.tsx": "type MenuCardProps = {\n  name: string;\n  price: number;\n  soldOut: boolean;\n  onAdd: () => void;\n};\n\nfunction MenuCard({ name, price, soldOut, onAdd }: MenuCardProps) {\n  return (\n    <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n      <h2 className=\"text-2xl font-bold text-amber-900\">\n        {name}\n        {soldOut && (\n          <span className=\"ml-2 rounded-full bg-red-100 px-3 py-1 text-sm font-bold text-red-700\">\n            품절\n          </span>\n        )}\n      </h2>\n      <p className=\"mt-2 text-lg text-amber-700\">{price}원</p>\n      {soldOut ? (\n        <p className=\"mt-4 font-bold text-gray-400\">오늘은 품절이에요</p>\n      ) : (\n        <button\n          className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\"\n          onClick={onAdd}\n        >\n          담기\n        </button>\n      )}\n    </div>\n  );\n}\n\nexport default MenuCard;\n",
+    "components/MenuList.tsx": "import { useEffect, useState } from \"react\";\nimport MenuCard from \"./MenuCard\";\nimport type { Menu } from \"../data/menu\";\n\ntype MenuListProps = {\n  onAdd: () => void;\n};\n\nfunction MenuList({ onAdd }: MenuListProps) {\n  const [menus, setMenus] = useState<Menu[]>([]);\n  const [keyword, setKeyword] = useState(\"\");\n  const [loading, setLoading] = useState(true);\n  const [error, setError] = useState<string | null>(null);\n  const shown = menus.filter((m) => m.name.includes(keyword));\n\n  useEffect(() => {\n    async function loadMenus() {\n      try {\n        const res = await fetch(\"/api/menus.json\");\n        if (!res.ok) {\n          throw new Error(`서버 응답 오류: ${res.status}`);\n        }\n        const data = await res.json();\n        setMenus(data);\n      } catch (err) {\n        console.error(err);\n      } finally {\n        setLoading(false);\n      }\n    }\n\n    loadMenus();\n  }, []);\n\n  useEffect(() => {\n    document.title = keyword ? `${keyword} 찾는 중 - 우리 카페` : \"우리 카페\";\n  }, [keyword]);\n\n  return (\n    <section>\n      <input\n        className=\"mx-auto mt-6 block w-full max-w-sm rounded-lg border border-amber-300 bg-white px-4 py-2\"\n        placeholder=\"메뉴 찾기\"\n        value={keyword}\n        onChange={(e) => setKeyword(e.target.value)}\n      />\n      {loading && (\n        <p className=\"mt-6 text-center text-lg text-amber-700\">\n          메뉴를 불러오는 중이에요…\n        </p>\n      )}\n      {error && (\n        <p className=\"mx-auto mt-6 max-w-sm rounded-xl bg-red-50 p-4 text-center font-bold text-red-700\">\n          {error}\n        </p>\n      )}\n      {!loading && !error && shown.length === 0 && (\n        <p className=\"mt-4 text-center text-amber-700\">찾는 메뉴가 없어요</p>\n      )}\n      {shown.map((m) => (\n        <MenuCard\n          key={m.id}\n          name={m.name}\n          price={m.price}\n          soldOut={m.soldOut}\n          onAdd={onAdd}\n        />\n      ))}\n    </section>\n  );\n}\n\nexport default MenuList;\n",
+    "data/menu.ts": "export type Menu = {\n  id: number;\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n"
+   },
+   "prettierError": {},
+   "tsc": "src/components/MenuList.tsx(13,17): error TS6133: 'setError' is declared but its value is never read.",
+   "shots": {
+    "sw_down": {
+     "console": [
+      {
+       "type": "debug",
+       "text": "[vite] connecting...",
+       "t": 216
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+       "t": 222
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected.",
+       "t": 239
+      },
+      {
+       "type": "error",
+       "text": "Failed to load resource: the server responded with a status of 502 (Bad Gateway)",
+       "t": 260
+      },
+      {
+       "type": "error",
+       "text": "Error: 서버 응답 오류: 502\n    at loadMenus (http://localhost:5173/src/components/MenuList.tsx:18:12)",
+       "t": 261
+      },
+      {
+       "type": "error",
+       "text": "Failed to load resource: the server responded with a status of 502 (Bad Gateway)",
+       "t": 264
+      },
+      {
+       "type": "error",
+       "text": "Error: 서버 응답 오류: 502\n    at loadMenus (http://localhost:5173/src/components/MenuList.tsx:18:12)",
+       "t": 265
+      }
+     ],
+     "t0": 1796795116599,
+     "events": [],
+     "loadConsole": 7,
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "우리 카페 메뉴",
+        "rect": [
+         40,
+         40,
+         480,
+         40
+        ]
+       }
+      ],
+      "header": [
+       {
+        "tag": "header",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔",
+        "rect": [
+         40,
+         40,
+         480,
+         156
+        ]
+       }
+      ],
+      "section": [
+       {
+        "tag": "section",
+        "text": "찾는 메뉴가 없어요",
+        "rect": [
+         40,
+         220,
+         480,
+         82
+        ]
+       }
+      ],
+      "card": [],
+      "button": [],
+      "p": [
+       {
+        "tag": "p",
+        "text": "매일 9시부터 21시까지 열어요",
+        "rect": [
+         40,
+         88,
+         480,
+         24
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "장바구니 0잔",
+        "rect": [
+         88,
+         136,
+         384,
+         60
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "찾는 메뉴가 없어요",
+        "rect": [
+         40,
+         278,
+         480,
+         24
+        ]
+       }
+      ],
+      "h2": [],
+      "li": [],
+      "input": [
+       {
+        "tag": "input",
+        "text": "",
+        "rect": [
+         88,
+         220,
+         384,
+         42
+        ]
+       }
+      ],
+      "main": [
+       {
+        "tag": "main",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔찾는 메뉴가 없",
+        "rect": [
+         0,
+         0,
+         560,
+         900
+        ]
+       }
+      ],
+      "body": 900,
+      "unknown": []
+     },
+     "consoleTotal": 7
+    }
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.2\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m162\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n\u001b[2m5:45:16 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31mhttp proxy error: /api/menus.json\u001b[39m\nError: connect ECONNREFUSED 127.0.0.1:8000\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2084:16)\n\u001b[2m5:45:16 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31mhttp proxy error: /api/menus.json\u001b[39m\nError: connect ECONNREFUSED 127.0.0.1:8000\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2084:16)\n\u001b[2m5:45:16 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[2m[console.error] \u001b[22mError: 서버 응답 오류: 502\n    at loadMenus (http://localhost:5173/src/components/MenuList.tsx:18:12)\n\u001b[2m5:45:16 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[2m[console.error] \u001b[22mError: 서버 응답 오류: 502\n    at loadMenus (http://localhost:5173/src/components/MenuList.tsx:18:12)\n"
+  },
+  "e_noreset": {
+   "files": {
+    "App.tsx": "import { useState } from \"react\";\nimport Header from \"./components/Header\";\nimport MenuList from \"./components/MenuList\";\nimport Footer from \"./components/Footer\";\n\nfunction App() {\n  const [count, setCount] = useState(0);\n\n  function handleAdd() {\n    setCount(count + 1);\n  }\n\n  return (\n    <main className=\"min-h-screen bg-amber-50 p-10\">\n      <Header count={count} />\n      <MenuList onAdd={handleAdd} />\n      <Footer />\n    </main>\n  );\n}\n\nexport default App;\n",
+    "components/Footer.tsx": "function Footer() {\n  return (\n    <footer className=\"mt-10 text-center text-sm text-amber-700\">\n      우리구 커피로 1 · 전화 02-123-4567\n    </footer>\n  );\n}\n\nexport default Footer;\n",
+    "components/Header.tsx": "type HeaderProps = {\n  count: number;\n};\n\nexport default function Header({ count }: HeaderProps) {\n  return (\n    <header>\n      <h1 className=\"text-center text-4xl font-bold text-amber-900\">\n        우리 카페 메뉴\n      </h1>\n      <p className=\"mt-2 text-center text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n      <p className=\"mx-auto mt-6 max-w-sm rounded-xl bg-amber-900 p-4 text-center text-lg font-bold text-white\">\n        장바구니 {count}잔\n      </p>\n    </header>\n  );\n}\n",
+    "components/MenuCard.tsx": "type MenuCardProps = {\n  name: string;\n  price: number;\n  soldOut: boolean;\n  onAdd: () => void;\n};\n\nfunction MenuCard({ name, price, soldOut, onAdd }: MenuCardProps) {\n  return (\n    <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n      <h2 className=\"text-2xl font-bold text-amber-900\">\n        {name}\n        {soldOut && (\n          <span className=\"ml-2 rounded-full bg-red-100 px-3 py-1 text-sm font-bold text-red-700\">\n            품절\n          </span>\n        )}\n      </h2>\n      <p className=\"mt-2 text-lg text-amber-700\">{price}원</p>\n      {soldOut ? (\n        <p className=\"mt-4 font-bold text-gray-400\">오늘은 품절이에요</p>\n      ) : (\n        <button\n          className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\"\n          onClick={onAdd}\n        >\n          담기\n        </button>\n      )}\n    </div>\n  );\n}\n\nexport default MenuCard;\n",
+    "components/MenuList.tsx": "import { useEffect, useState } from \"react\";\nimport MenuCard from \"./MenuCard\";\nimport type { Menu } from \"../data/menu\";\n\ntype MenuListProps = {\n  onAdd: () => void;\n};\n\nfunction MenuList({ onAdd }: MenuListProps) {\n  const [menus, setMenus] = useState<Menu[]>([]);\n  const [keyword, setKeyword] = useState(\"\");\n  const [loading, setLoading] = useState(true);\n  const [error, setError] = useState<string | null>(null);\n  const [tryCount, setTryCount] = useState(0);\n  const shown = menus.filter((m) => m.name.includes(keyword));\n\n  useEffect(() => {\n    async function loadMenus() {\n      setLoading(true);\n      try {\n        const res = await fetch(\"/api/menus.json\");\n        if (!res.ok) {\n          throw new Error(`서버 응답 오류: ${res.status}`);\n        }\n        const data = await res.json();\n        setMenus(data);\n      } catch (err) {\n        console.error(err);\n        setError(\"메뉴를 불러오지 못했어요\");\n      } finally {\n        setLoading(false);\n      }\n    }\n\n    loadMenus();\n  }, [tryCount]);\n\n  useEffect(() => {\n    document.title = keyword ? `${keyword} 찾는 중 - 우리 카페` : \"우리 카페\";\n  }, [keyword]);\n\n  return (\n    <section>\n      <input\n        className=\"mx-auto mt-6 block w-full max-w-sm rounded-lg border border-amber-300 bg-white px-4 py-2\"\n        placeholder=\"메뉴 찾기\"\n        value={keyword}\n        onChange={(e) => setKeyword(e.target.value)}\n      />\n      {loading && (\n        <p className=\"mt-6 text-center text-lg text-amber-700\">\n          메뉴를 불러오는 중이에요…\n        </p>\n      )}\n      {error && (\n        <div className=\"mx-auto mt-6 max-w-sm rounded-xl bg-red-50 p-4 text-center font-bold text-red-700\">\n          <p>{error}</p>\n          <button\n            className=\"mt-3 rounded-full bg-red-700 px-5 py-2 text-white\"\n            onClick={() => setTryCount(tryCount + 1)}\n          >\n            다시 시도\n          </button>\n        </div>\n      )}\n      {!loading && !error && shown.length === 0 && (\n        <p className=\"mt-4 text-center text-amber-700\">찾는 메뉴가 없어요</p>\n      )}\n      {shown.map((m) => (\n        <MenuCard\n          key={m.id}\n          name={m.name}\n          price={m.price}\n          soldOut={m.soldOut}\n          onAdd={onAdd}\n        />\n      ))}\n    </section>\n  );\n}\n\nexport default MenuList;\n",
+    "data/menu.ts": "export type Menu = {\n  id: number;\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n"
+   },
+   "prettierError": {},
+   "tsc": "",
+   "shots": {
+    "nr": {
+     "console": [
+      {
+       "type": "debug",
+       "text": "[vite] connecting...",
+       "t": 229
+      },
+      {
+       "type": "info",
+       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+       "t": 233
+      },
+      {
+       "type": "debug",
+       "text": "[vite] connected.",
+       "t": 250
+      },
+      {
+       "type": "error",
+       "text": "Failed to load resource: the server responded with a status of 502 (Bad Gateway)",
+       "t": 275
+      },
+      {
+       "type": "error",
+       "text": "Error: 서버 응답 오류: 502\n    at loadMenus (http://localhost:5173/src/components/MenuList.tsx:20:12)",
+       "t": 277
+      },
+      {
+       "type": "error",
+       "text": "Failed to load resource: the server responded with a status of 502 (Bad Gateway)",
+       "t": 277
+      },
+      {
+       "type": "error",
+       "text": "Error: 서버 응답 오류: 502\n    at loadMenus (http://localhost:5173/src/components/MenuList.tsx:20:12)",
+       "t": 277
+      }
+     ],
+     "t0": 1796795121223,
+     "events": [],
+     "loadConsole": 7,
+     "dom": {
+      "h1": [
+       {
+        "tag": "h1",
+        "text": "우리 카페 메뉴",
+        "rect": [
+         40,
+         40,
+         480,
+         40
+        ]
+       }
+      ],
+      "header": [
+       {
+        "tag": "header",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔",
+        "rect": [
+         40,
+         40,
+         480,
+         156
+        ]
+       }
+      ],
+      "section": [
+       {
+        "tag": "section",
+        "text": "메뉴를 불러오지 못했어요다시 시도아메리카노4500원담기라떼품절5000원오",
+        "rect": [
+         40,
+         220,
+         480,
+         950
+        ]
+       }
+      ],
+      "card": [
+       {
+        "tag": "div",
+        "text": "아메리카노4500원담기",
+        "rect": [
+         88,
+         418,
+         384,
+         174
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "라떼품절5000원오늘은 품절이에요",
+        "rect": [
+         88,
+         616,
+         384,
+         158
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "모카5500원담기",
+        "rect": [
+         88,
+         798,
+         384,
+         174
+        ]
+       },
+       {
+        "tag": "div",
+        "text": "녹차4800원담기",
+        "rect": [
+         88,
+         996,
+         384,
+         174
+        ]
+       }
+      ],
+      "button": [
+       {
+        "tag": "button",
+        "text": "다시 시도",
+        "rect": [
+         226.09375,
+         338,
+         107.796875,
+         40
+        ]
+       },
+       {
+        "tag": "button",
+        "text": "담기",
+        "rect": [
+         113,
+         527,
+         72,
+         40
+        ]
+       },
+       {
+        "tag": "button",
+        "text": "담기",
+        "rect": [
+         113,
+         907,
+         72,
+         40
+        ]
+       },
+       {
+        "tag": "button",
+        "text": "담기",
+        "rect": [
+         113,
+         1105,
+         72,
+         40
+        ]
+       }
+      ],
+      "p": [
+       {
+        "tag": "p",
+        "text": "매일 9시부터 21시까지 열어요",
+        "rect": [
+         40,
+         88,
+         480,
+         24
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "장바구니 0잔",
+        "rect": [
+         88,
+         136,
+         384,
+         60
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "메뉴를 불러오지 못했어요",
+        "rect": [
+         104,
+         302,
+         352,
+         24
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "4500원",
+        "rect": [
+         113,
+         483,
+         334,
+         28
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "5000원",
+        "rect": [
+         113,
+         681,
+         334,
+         28
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "오늘은 품절이에요",
+        "rect": [
+         113,
+         725,
+         334,
+         24
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "5500원",
+        "rect": [
+         113,
+         863,
+         334,
+         28
+        ]
+       },
+       {
+        "tag": "p",
+        "text": "4800원",
+        "rect": [
+         113,
+         1061,
+         334,
+         28
+        ]
+       }
+      ],
+      "h2": [
+       {
+        "tag": "h2",
+        "text": "아메리카노",
+        "rect": [
+         113,
+         443,
+         334,
+         32
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "라떼품절",
+        "rect": [
+         113,
+         641,
+         334,
+         32
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "모카",
+        "rect": [
+         113,
+         823,
+         334,
+         32
+        ]
+       },
+       {
+        "tag": "h2",
+        "text": "녹차",
+        "rect": [
+         113,
+         1021,
+         334,
+         32
+        ]
+       }
+      ],
+      "li": [],
+      "input": [
+       {
+        "tag": "input",
+        "text": "",
+        "rect": [
+         88,
+         220,
+         384,
+         42
+        ]
+       }
+      ],
+      "main": [
+       {
+        "tag": "main",
+        "text": "우리 카페 메뉴매일 9시부터 21시까지 열어요장바구니 0잔메뉴를 불러오지",
+        "rect": [
+         0,
+         0,
+         560,
+         1270
+        ]
+       }
+      ],
+      "body": 1270,
+      "unknown": []
+     },
+     "consoleTotal": 7
+    }
+   },
+   "devLog": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.2\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m252\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n\u001b[2m5:45:21 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31mhttp proxy error: /api/menus.json\u001b[39m\nError: connect ECONNREFUSED 127.0.0.1:8000\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2084:16)\n\u001b[2m5:45:21 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31mhttp proxy error: /api/menus.json\u001b[39m\nError: connect ECONNREFUSED 127.0.0.1:8000\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2084:16)\n\u001b[2m5:45:21 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[2m[console.error] \u001b[22mError: 서버 응답 오류: 502\n    at loadMenus (http://localhost:5173/src/components/MenuList.tsx:20:12)\n\u001b[2m5:45:21 AM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[2m[console.error] \u001b[22mError: 서버 응답 오류: 502\n    at loadMenus (http://localhost:5173/src/components/MenuList.tsx:20:12)\n"
+  }
+ },
+ "chromium": "158.0.8127.88",
+ "devStart": "\n> my-cafe@0.0.0 dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.2\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m1730\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n"
+}

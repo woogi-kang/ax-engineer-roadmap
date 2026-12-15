@@ -1,0 +1,166 @@
+{
+ "base85": [
+  "App.tsx",
+  "components/Footer.tsx",
+  "components/Header.tsx",
+  "components/MenuList.tsx",
+  "components/OrderButton.tsx"
+ ],
+ "noprop": [
+  "App.tsx",
+  "components/Footer.tsx",
+  "components/Header.tsx",
+  "components/MenuCard.tsx",
+  "components/MenuList.tsx",
+  "components/OrderButton.tsx"
+ ],
+ "props": [
+  "App.tsx",
+  "components/Footer.tsx",
+  "components/Header.tsx",
+  "components/MenuCard.tsx",
+  "components/MenuList.tsx",
+  "components/OrderButton.tsx"
+ ],
+ "notype": [
+  "App.tsx",
+  "components/Footer.tsx",
+  "components/Header.tsx",
+  "components/MenuCard.tsx",
+  "components/MenuList.tsx",
+  "components/OrderButton.tsx"
+ ],
+ "log": [
+  "App.tsx",
+  "components/Footer.tsx",
+  "components/Header.tsx",
+  "components/MenuCard.tsx",
+  "components/MenuList.tsx",
+  "components/OrderButton.tsx"
+ ],
+ "destr": [
+  "App.tsx",
+  "components/Footer.tsx",
+  "components/Header.tsx",
+  "components/MenuCard.tsx",
+  "components/MenuList.tsx",
+  "components/OrderButton.tsx"
+ ],
+ "default": [
+  "App.tsx",
+  "components/Footer.tsx",
+  "components/Header.tsx",
+  "components/MenuCard.tsx",
+  "components/MenuList.tsx",
+  "components/OrderButton.tsx"
+ ],
+ "children": [
+  "App.tsx",
+  "components/Footer.tsx",
+  "components/Header.tsx",
+  "components/MenuCard.tsx",
+  "components/MenuList.tsx",
+  "components/MenuSection.tsx",
+  "components/OrderButton.tsx"
+ ],
+ "nochildren": [
+  "App.tsx",
+  "components/Footer.tsx",
+  "components/Header.tsx",
+  "components/MenuCard.tsx",
+  "components/MenuList.tsx",
+  "components/MenuSection.tsx",
+  "components/OrderButton.tsx"
+ ],
+ "readonly": [
+  "App.tsx",
+  "components/Footer.tsx",
+  "components/Header.tsx",
+  "components/MenuCard.tsx",
+  "components/MenuList.tsx",
+  "components/OrderButton.tsx"
+ ],
+ "readonly_fix": [
+  "App.tsx",
+  "components/Footer.tsx",
+  "components/Header.tsx",
+  "components/MenuCard.tsx",
+  "components/MenuList.tsx",
+  "components/OrderButton.tsx"
+ ],
+ "e_string": [
+  "App.tsx",
+  "components/Footer.tsx",
+  "components/Header.tsx",
+  "components/MenuCard.tsx",
+  "components/MenuList.tsx",
+  "components/OrderButton.tsx"
+ ],
+ "e_string_add": [
+  "App.tsx",
+  "components/Footer.tsx",
+  "components/Header.tsx",
+  "components/MenuCard.tsx",
+  "components/MenuList.tsx",
+  "components/OrderButton.tsx"
+ ],
+ "e_missing": [
+  "App.tsx",
+  "components/Footer.tsx",
+  "components/Header.tsx",
+  "components/MenuCard.tsx",
+  "components/MenuList.tsx",
+  "components/OrderButton.tsx"
+ ],
+ "e_typo": [
+  "App.tsx",
+  "components/Footer.tsx",
+  "components/Header.tsx",
+  "components/MenuCard.tsx",
+  "components/MenuList.tsx",
+  "components/OrderButton.tsx"
+ ],
+ "e_nobrace": [
+  "App.tsx",
+  "components/Footer.tsx",
+  "components/Header.tsx",
+  "components/MenuCard.tsx",
+  "components/MenuList.tsx",
+  "components/OrderButton.tsx"
+ ],
+ "e_bare": [
+  "App.tsx",
+  "components/Footer.tsx",
+  "components/Header.tsx",
+  "components/MenuCard.tsx",
+  "components/MenuList.tsx",
+  "components/OrderButton.tsx"
+ ],
+ "x_dessert": [
+  "App.tsx",
+  "components/Footer.tsx",
+  "components/Header.tsx",
+  "components/MenuCard.tsx",
+  "components/MenuList.tsx",
+  "components/MenuSection.tsx",
+  "components/OrderButton.tsx"
+ ],
+ "x_sale": [
+  "App.tsx",
+  "components/Footer.tsx",
+  "components/Header.tsx",
+  "components/MenuCard.tsx",
+  "components/MenuList.tsx",
+  "components/MenuSection.tsx",
+  "components/OrderButton.tsx"
+ ],
+ "x_button": [
+  "App.tsx",
+  "components/Footer.tsx",
+  "components/Header.tsx",
+  "components/MenuCard.tsx",
+  "components/MenuList.tsx",
+  "components/MenuSection.tsx",
+  "components/OrderButton.tsx"
+ ]
+}

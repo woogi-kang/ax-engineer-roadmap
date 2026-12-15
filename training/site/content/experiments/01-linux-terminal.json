@@ -1,0 +1,30 @@
+{
+  "scene": "terminal",
+  "slide": 21,
+  "title": "메모를 옮기면 원래 자리에는?",
+  "why": "옮기기와 복사 모두 새 위치에 파일이 생겨요. 원래 폴더까지 열어 봐야 두 명령의 차이가 보여요.",
+  "start": { "cwd": "practice", "tree": { "practice": { "memo.md": null, "notes": {} } } },
+  "intro": "practice 폴더에 memo.md와 빈 폴더 notes가 있어요.",
+  "steps": [
+    { "run": "mv memo.md notes/", "note": "memo.md가 notes 안으로 옮겨졌어요. practice에는 이제 파일이 없어요." },
+    { "run": "cp notes/memo.md plan.md", "note": "notes의 메모를 복사해 practice에 plan.md로 뒀어요. 원본도 그대로 남아요." },
+    { "run": "cd notes", "note": "내가 보는 폴더만 notes로 바뀌었어요. 파일은 그대로예요." },
+    { "run": "ls", "note": "지금 위치인 notes 안의 목록이 나와요." }
+  ],
+  "predict": {
+    "after": 1,
+    "ask": "mv memo.md notes/ 직후 practice와 notes에 있는 파일은 모두 몇 개일까요?",
+    "options": ["0개", "1개", "2개"],
+    "answer": "1개",
+    "expect": { "count": ["practice", "practice/notes"] },
+    "why": "mv는 옮기기라서 원래 자리에는 남지 않아요. 파일을 하나 더 만드는 건 다음 줄의 cp예요."
+  },
+  "again": {
+    "run": "cp memo.md ../copy.md",
+    "ask": "마지막 화면에서 cp memo.md ../copy.md를 실행하면 copy.md는 어느 폴더에 생길까요?",
+    "options": ["notes", "practice", "~"],
+    "answer": "practice",
+    "expect": { "where": "copy.md" },
+    "why": "지금 위치가 notes라서 ..은 바로 위의 practice를 가리켜요."
+  }
+}

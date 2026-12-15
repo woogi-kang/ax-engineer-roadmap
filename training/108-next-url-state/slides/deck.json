@@ -1,0 +1,98 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-15T09:00:00Z"
+  },
+  "lists": "js",
+  "title": "Next.js 15: URL에 상태 두기, 검색과 searchParams",
+  "order": [
+    "cover",
+    "toc",
+    "why",
+    "send",
+    "big",
+    "min1",
+    "min2",
+    "min3",
+    "shape",
+    "promise",
+    "sort",
+    "both",
+    "html",
+    "filter",
+    "params",
+    "replace",
+    "back",
+    "default",
+    "link",
+    "table",
+    "stream",
+    "cache",
+    "cmp1",
+    "cmp2",
+    "er1",
+    "er2",
+    "er3",
+    "er4",
+    "er5",
+    "rt1",
+    "rt2",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "p1": {
+      "description": "왜 필요한가",
+      "start": "why"
+    },
+    "p2": {
+      "description": "가장 작은 예제",
+      "start": "min1"
+    },
+    "p3": {
+      "description": "하나씩 보기",
+      "start": "shape"
+    },
+    "p4": {
+      "description": "입력칸이 주소를 바꾸게",
+      "start": "filter"
+    },
+    "p5": {
+      "description": "요청마다 만드는 페이지",
+      "start": "table"
+    },
+    "p6": {
+      "description": "비교하기",
+      "start": "cmp1"
+    },
+    "p7": {
+      "description": "오류와 함정",
+      "start": "er1"
+    },
+    "p8": {
+      "description": "실제 상황",
+      "start": "rt1"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

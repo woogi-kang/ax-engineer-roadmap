@@ -1,0 +1,220 @@
+{
+ "status": 200,
+ "logs": [
+  {
+   "type": "info",
+   "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+  },
+  {
+   "type": "log",
+   "text": "[HMR] connected"
+  }
+ ],
+ "h1": "To get started, edit the page.tsx file.",
+ "title": "Create Next App",
+ "lang": "en",
+ "overlay": "ion:absolute;top:calc(var(--size-6) * -1);left:calc(var(--size) - var(--size-12));min-width:var(--size-16);height:var(--size-16);padding:0 var(--size-4);box-sizing:border-box;border-radius:var(--rounded-full);background:#171717;color:#fff;font-size:var(--size-10);font-weight:600;line-height:var(--size-16);text-align:center;font-variant-numeric:tabular-nums;box-shadow:0 0 0 1.5px #fff;pointer-events:none;z-index:1}[data-next-badge-root][data-right-edge]{[data-next-badge]{flex-direction:row-reverse}[data-collapse-chevron]{rotate:180deg}[data-collapsed-count]{left:auto;right:calc(var(--size) - var(--size-12))}}[data-issues-count-animation]{display:grid;place-items:center center;font-variant-numeric:tabular-nums;&[data-animate='false']{[data-issues-count-exit],[data-issues-count-enter]{animation-duration:0ms}}> *{grid-area:1 / 1}[data-issues-count-exit]{animation:fadeOut 300ms var(--timing) forwards}[data-issues-count-enter]{animation:fadeIn 300ms var(--timing) forwards}}.paused{stroke-dashoffset:0}@keyframes fadeIn{0%{opacity:0;filter:blur(2px);transform:translateY(8px)}100%{opacity:1;filter:blur(0px);transform:translateY(0)}}@keyframes fadeOut{0%{opacity:1;filter:blur(0px);transform:translateY(0)}100%{opacity:0;transform:translateY(-12px);filter:blur(2px)}}@media (prefers-reduced-motion){[data-issues-count-exit],[data-issues-count-enter]{animation-duration:0ms !important}}Drag to move the badge to another corner. To move it with a keyboard, open Preferences and choose Position.",
+ "rects": [
+  {
+   "tag": "main",
+   "text": "To get started, edit the page.tsx file.L",
+   "r": [
+    216,
+    0,
+    768,
+    760
+   ]
+  },
+  {
+   "tag": "img",
+   "text": "Next.js logo",
+   "r": [
+    280,
+    128,
+    100,
+    20
+   ]
+  },
+  {
+   "tag": "h1",
+   "text": "To get started, edit the page.tsx file.",
+   "r": [
+    280,
+    281.5,
+    320,
+    81
+   ]
+  },
+  {
+   "tag": "code",
+   "text": "page.tsx",
+   "r": [
+    280,
+    322.5,
+    135.609375,
+    39
+   ]
+  },
+  {
+   "tag": "p",
+   "text": "Looking for a starting point or more ins",
+   "r": [
+    280,
+    386.5,
+    448,
+    64
+   ]
+  },
+  {
+   "tag": "a",
+   "text": "Templates",
+   "r": [
+    389.71875,
+    422.5,
+    86.765625,
+    23
+   ]
+  },
+  {
+   "tag": "a",
+   "text": "Learning",
+   "r": [
+    534.0625,
+    422.5,
+    73.40625,
+    23
+   ]
+  },
+  {
+   "tag": "a",
+   "text": "Deploy Now",
+   "r": [
+    280,
+    584,
+    158,
+    48
+   ]
+  },
+  {
+   "tag": "img",
+   "text": "Vercel logomark",
+   "r": [
+    301.875,
+    601,
+    16,
+    14
+   ]
+  },
+  {
+   "tag": "a",
+   "text": "Documentation",
+   "r": [
+    454,
+    584,
+    158,
+    48
+   ]
+  }
+ ],
+ "rawHasH1": true,
+ "rawBytes": 16304,
+ "after": {
+  "h1": "우리 카페에 어서 오세요",
+  "title": "Create Next App",
+  "lang": "en",
+  "overlay": "ion:absolute;top:calc(var(--size-6) * -1);left:calc(var(--size) - var(--size-12));min-width:var(--size-16);height:var(--size-16);padding:0 var(--size-4);box-sizing:border-box;border-radius:var(--rounded-full);background:#171717;color:#fff;font-size:var(--size-10);font-weight:600;line-height:var(--size-16);text-align:center;font-variant-numeric:tabular-nums;box-shadow:0 0 0 1.5px #fff;pointer-events:none;z-index:1}[data-next-badge-root][data-right-edge]{[data-next-badge]{flex-direction:row-reverse}[data-collapse-chevron]{rotate:180deg}[data-collapsed-count]{left:auto;right:calc(var(--size) - var(--size-12))}}[data-issues-count-animation]{display:grid;place-items:center center;font-variant-numeric:tabular-nums;&[data-animate='false']{[data-issues-count-exit],[data-issues-count-enter]{animation-duration:0ms}}> *{grid-area:1 / 1}[data-issues-count-exit]{animation:fadeOut 300ms var(--timing) forwards}[data-issues-count-enter]{animation:fadeIn 300ms var(--timing) forwards}}.paused{stroke-dashoffset:0}@keyframes fadeIn{0%{opacity:0;filter:blur(2px);transform:translateY(8px)}100%{opacity:1;filter:blur(0px);transform:translateY(0)}}@keyframes fadeOut{0%{opacity:1;filter:blur(0px);transform:translateY(0)}100%{opacity:0;transform:translateY(-12px);filter:blur(2px)}}@media (prefers-reduced-motion){[data-issues-count-exit],[data-issues-count-enter]{animation-duration:0ms !important}}Drag to move the badge to another corner. To move it with a keyboard, open Preferences and choose Position.",
+  "rects": [
+   {
+    "tag": "main",
+    "text": "우리 카페에 어서 오세요Looking for a starting poin",
+    "r": [
+     216,
+     0,
+     768,
+     760
+    ]
+   },
+   {
+    "tag": "img",
+    "text": "Next.js logo",
+    "r": [
+     280,
+     128,
+     100,
+     20
+    ]
+   },
+   {
+    "tag": "h1",
+    "text": "우리 카페에 어서 오세요",
+    "r": [
+     280,
+     302,
+     311.5,
+     40
+    ]
+   },
+   {
+    "tag": "p",
+    "text": "Looking for a starting point or more ins",
+    "r": [
+     280,
+     366,
+     448,
+     64
+    ]
+   },
+   {
+    "tag": "a",
+    "text": "Templates",
+    "r": [
+     389.71875,
+     402,
+     86.765625,
+     23
+    ]
+   },
+   {
+    "tag": "a",
+    "text": "Learning",
+    "r": [
+     534.0625,
+     402,
+     73.40625,
+     23
+    ]
+   },
+   {
+    "tag": "a",
+    "text": "Deploy Now",
+    "r": [
+     280,
+     584,
+     158,
+     48
+    ]
+   },
+   {
+    "tag": "img",
+    "text": "Vercel logomark",
+    "r": [
+     301.875,
+     601,
+     16,
+     14
+    ]
+   },
+   {
+    "tag": "a",
+    "text": "Documentation",
+    "r": [
+     454,
+     584,
+     158,
+     48
+    ]
+   }
+  ]
+ },
+ "loads": 1
+}

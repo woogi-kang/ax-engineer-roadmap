@@ -1,0 +1,100 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-15T06:00:00Z"
+  },
+  "lists": "js",
+  "title": "Next.js 14: HTTP 요청 다시 보기와 쓰기 API",
+  "order": [
+    "cover",
+    "toc",
+    "why",
+    "why2",
+    "big",
+    "min1",
+    "min2",
+    "min3",
+    "methods",
+    "status",
+    "ctype",
+    "fetchopts",
+    "resok",
+    "curlopts",
+    "routefile",
+    "get",
+    "post",
+    "fill",
+    "r201",
+    "patch",
+    "delete",
+    "sa1",
+    "sa2",
+    "sa3",
+    "cmp1",
+    "cmp2",
+    "er1",
+    "er2",
+    "er3",
+    "er4",
+    "rt1",
+    "rt2",
+    "rt3",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "p1": {
+      "description": "왜 필요한가",
+      "start": "why"
+    },
+    "p2": {
+      "description": "가장 작은 예제",
+      "start": "min1"
+    },
+    "p3": {
+      "description": "하나씩 보기",
+      "start": "methods"
+    },
+    "p4": {
+      "description": "쓰기 API 만들기",
+      "start": "routefile"
+    },
+    "p5": {
+      "description": "Server Action도 POST",
+      "start": "sa1"
+    },
+    "p6": {
+      "description": "비교하기",
+      "start": "cmp1"
+    },
+    "p7": {
+      "description": "오류와 함정",
+      "start": "er1"
+    },
+    "p8": {
+      "description": "실제 상황",
+      "start": "rt1"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

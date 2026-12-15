@@ -1,0 +1,536 @@
+{
+ "snippets": {
+  "annot": {
+   "raw": "let menu: string = \"라떼\";\nlet price: number = 5000;\nlet soldOut: boolean = false;\n\nprice = \"오천 원\";\nsoldOut = \"품절\";\nconsole.log(menu, price, soldOut);\n",
+   "code": "let menu: string = \"라떼\";\nlet price: number = 5000;\nlet soldOut: boolean = false;\n\nprice = \"오천 원\";\nsoldOut = \"품절\";\nconsole.log(menu, price, soldOut);\n",
+   "changed": false,
+   "prettierErr": "",
+   "file": "main.ts",
+   "tsc": "\u001b[96mmain.ts\u001b[0m:\u001b[93m5\u001b[0m:\u001b[93m1\u001b[0m - \u001b[91merror\u001b[0m\u001b[90m TS2322: \u001b[0mType 'string' is not assignable to type 'number'.\n\n\u001b[7m5\u001b[0m price = \"오천 원\";\n\u001b[7m \u001b[0m \u001b[91m~~~~~\u001b[0m\n\n\u001b[96mmain.ts\u001b[0m:\u001b[93m6\u001b[0m:\u001b[93m1\u001b[0m - \u001b[91merror\u001b[0m\u001b[90m TS2322: \u001b[0mType 'string' is not assignable to type 'boolean'.\n\n\u001b[7m6\u001b[0m soldOut = \"품절\";\n\u001b[7m \u001b[0m \u001b[91m~~~~~~~\u001b[0m\n\n\nFound 2 errors in the same file, starting at: main.ts\u001b[90m:5\u001b[0m\n\n",
+   "tscStatus": 1,
+   "diags": [
+    {
+     "line": 5,
+     "col": 1,
+     "code": "TS2322",
+     "msg": "Type 'string' is not assignable to type 'number'.",
+     "len": 5
+    },
+    {
+     "line": 6,
+     "col": 1,
+     "code": "TS2322",
+     "msg": "Type 'string' is not assignable to type 'boolean'.",
+     "len": 7
+    }
+   ],
+   "node": "라떼 오천 원 품절\n",
+   "nodeErr": "",
+   "nodeStatus": 0
+  },
+  "arrays": {
+   "raw": "const prices: number[] = [4500, 5000, 5500];\nconst names = [\"아메리카노\", \"라떼\"];\n\nprices.push(4800);\nprices.push(\"4800\");\nnames.push(3);\nconsole.log(prices, names);\n",
+   "code": "const prices: number[] = [4500, 5000, 5500];\nconst names = [\"아메리카노\", \"라떼\"];\n\nprices.push(4800);\nprices.push(\"4800\");\nnames.push(3);\nconsole.log(prices, names);\n",
+   "changed": false,
+   "prettierErr": "",
+   "file": "main.ts",
+   "tsc": "\u001b[96mmain.ts\u001b[0m:\u001b[93m5\u001b[0m:\u001b[93m13\u001b[0m - \u001b[91merror\u001b[0m\u001b[90m TS2345: \u001b[0mArgument of type 'string' is not assignable to parameter of type 'number'.\n\n\u001b[7m5\u001b[0m prices.push(\"4800\");\n\u001b[7m \u001b[0m \u001b[91m            ~~~~~~\u001b[0m\n\n\u001b[96mmain.ts\u001b[0m:\u001b[93m6\u001b[0m:\u001b[93m12\u001b[0m - \u001b[91merror\u001b[0m\u001b[90m TS2345: \u001b[0mArgument of type 'number' is not assignable to parameter of type 'string'.\n\n\u001b[7m6\u001b[0m names.push(3);\n\u001b[7m \u001b[0m \u001b[91m           ~\u001b[0m\n\n\nFound 2 errors in the same file, starting at: main.ts\u001b[90m:5\u001b[0m\n\n",
+   "tscStatus": 1,
+   "diags": [
+    {
+     "line": 5,
+     "col": 13,
+     "code": "TS2345",
+     "msg": "Argument of type 'string' is not assignable to parameter of type 'number'.",
+     "len": 6
+    },
+    {
+     "line": 6,
+     "col": 12,
+     "code": "TS2345",
+     "msg": "Argument of type 'number' is not assignable to parameter of type 'string'.",
+     "len": 1
+    }
+   ],
+   "node": "[ \u001b[33m4500\u001b[39m, \u001b[33m5000\u001b[39m, \u001b[33m5500\u001b[39m, \u001b[33m4800\u001b[39m, \u001b[32m'4800'\u001b[39m ] [ \u001b[32m'아메리카노'\u001b[39m, \u001b[32m'라떼'\u001b[39m, \u001b[33m3\u001b[39m ]\n",
+   "nodeErr": "",
+   "nodeStatus": 0
+  },
+  "e-any": {
+   "raw": "function addShot(price, shot) {\n  return price + shot;\n}\n\nconsole.log(addShot(5000, 500));\n",
+   "code": "function addShot(price, shot) {\n  return price + shot;\n}\n\nconsole.log(addShot(5000, 500));\n",
+   "changed": false,
+   "prettierErr": "",
+   "file": "main.ts",
+   "tsc": "\u001b[96mmain.ts\u001b[0m:\u001b[93m1\u001b[0m:\u001b[93m18\u001b[0m - \u001b[91merror\u001b[0m\u001b[90m TS7006: \u001b[0mParameter 'price' implicitly has an 'any' type.\n\n\u001b[7m1\u001b[0m function addShot(price, shot) {\n\u001b[7m \u001b[0m \u001b[91m                 ~~~~~\u001b[0m\n\n\u001b[96mmain.ts\u001b[0m:\u001b[93m1\u001b[0m:\u001b[93m25\u001b[0m - \u001b[91merror\u001b[0m\u001b[90m TS7006: \u001b[0mParameter 'shot' implicitly has an 'any' type.\n\n\u001b[7m1\u001b[0m function addShot(price, shot) {\n\u001b[7m \u001b[0m \u001b[91m                        ~~~~\u001b[0m\n\n\nFound 2 errors in the same file, starting at: main.ts\u001b[90m:1\u001b[0m\n\n",
+   "tscStatus": 1,
+   "diags": [
+    {
+     "line": 1,
+     "col": 18,
+     "code": "TS7006",
+     "msg": "Parameter 'price' implicitly has an 'any' type.",
+     "len": 5
+    },
+    {
+     "line": 1,
+     "col": 25,
+     "code": "TS7006",
+     "msg": "Parameter 'shot' implicitly has an 'any' type.",
+     "len": 4
+    }
+   ],
+   "node": "\u001b[33m5500\u001b[39m\n",
+   "nodeErr": "",
+   "nodeStatus": 0
+  },
+  "e-runtime": {
+   "raw": "type Order = { menu: string; qty: number };\n\nconst text = '{ \"menu\": \"라떼\", \"qty\": \"2\" }';\nconst order: Order = JSON.parse(text);\n\nconsole.log(order.qty + 1);\nconsole.log(Number(order.qty) + 1);\n",
+   "code": "type Order = { menu: string; qty: number };\n\nconst text = '{ \"menu\": \"라떼\", \"qty\": \"2\" }';\nconst order: Order = JSON.parse(text);\n\nconsole.log(order.qty + 1);\nconsole.log(Number(order.qty) + 1);\n",
+   "changed": false,
+   "prettierErr": "",
+   "file": "main.ts",
+   "tsc": "",
+   "tscStatus": 0,
+   "diags": [],
+   "node": "21\n\u001b[33m3\u001b[39m\n",
+   "nodeErr": "",
+   "nodeStatus": 0
+  },
+  "fn-args": {
+   "raw": "function total(price: number, qty: number) {\n  return price * qty;\n}\nconsole.log(total(4500));\n\nfunction total2(price: number, qty = 1) {\n  return price * qty;\n}\nconsole.log(total2(4500));\nconsole.log(total2(4500, \"2\"));\n",
+   "code": "function total(price: number, qty: number) {\n  return price * qty;\n}\nconsole.log(total(4500));\n\nfunction total2(price: number, qty = 1) {\n  return price * qty;\n}\nconsole.log(total2(4500));\nconsole.log(total2(4500, \"2\"));\n",
+   "changed": false,
+   "prettierErr": "",
+   "file": "main.ts",
+   "tsc": "\u001b[96mmain.ts\u001b[0m:\u001b[93m4\u001b[0m:\u001b[93m13\u001b[0m - \u001b[91merror\u001b[0m\u001b[90m TS2554: \u001b[0mExpected 2 arguments, but got 1.\n\n\u001b[7m4\u001b[0m console.log(total(4500));\n\u001b[7m \u001b[0m \u001b[91m            ~~~~~\u001b[0m\n\n  \u001b[96mmain.ts\u001b[0m:\u001b[93m1\u001b[0m:\u001b[93m31\u001b[0m - An argument for 'qty' was not provided.\n    \u001b[7m1\u001b[0m function total(price: number, qty: number) {\n    \u001b[7m \u001b[0m \u001b[96m                              ~~~~~~~~~~~\u001b[0m\n\n\u001b[96mmain.ts\u001b[0m:\u001b[93m10\u001b[0m:\u001b[93m26\u001b[0m - \u001b[91merror\u001b[0m\u001b[90m TS2345: \u001b[0mArgument of type 'string' is not assignable to parameter of type 'number'.\n\n\u001b[7m10\u001b[0m console.log(total2(4500, \"2\"));\n\u001b[7m  \u001b[0m \u001b[91m                         ~~~\u001b[0m\n\n\nFound 2 errors in the same file, starting at: main.ts\u001b[90m:4\u001b[0m\n\n",
+   "tscStatus": 1,
+   "diags": [
+    {
+     "line": 4,
+     "col": 13,
+     "code": "TS2554",
+     "msg": "Expected 2 arguments, but got 1.",
+     "len": 5
+    },
+    {
+     "line": 10,
+     "col": 26,
+     "code": "TS2345",
+     "msg": "Argument of type 'string' is not assignable to parameter of type 'number'.",
+     "len": 3
+    }
+   ],
+   "node": "\u001b[33mNaN\u001b[39m\n\u001b[33m4500\u001b[39m\n\u001b[33m9000\u001b[39m\n",
+   "nodeErr": "",
+   "nodeStatus": 0
+  },
+  "fn-basic": {
+   "raw": "function total(price: number, qty: number): number {\n  return price * qty;\n}\n\nfunction label(price: number): string {\n  return price;\n}\n\nconst sum = total(4500, 2);\nconsole.log(sum, label(sum));\n",
+   "code": "function total(price: number, qty: number): number {\n  return price * qty;\n}\n\nfunction label(price: number): string {\n  return price;\n}\n\nconst sum = total(4500, 2);\nconsole.log(sum, label(sum));\n",
+   "changed": false,
+   "prettierErr": "",
+   "file": "main.ts",
+   "tsc": "\u001b[96mmain.ts\u001b[0m:\u001b[93m6\u001b[0m:\u001b[93m3\u001b[0m - \u001b[91merror\u001b[0m\u001b[90m TS2322: \u001b[0mType 'number' is not assignable to type 'string'.\n\n\u001b[7m6\u001b[0m   return price;\n\u001b[7m \u001b[0m \u001b[91m  ~~~~~~\u001b[0m\n\n\nFound 1 error in main.ts\u001b[90m:6\u001b[0m\n\n",
+   "tscStatus": 1,
+   "diags": [
+    {
+     "line": 6,
+     "col": 3,
+     "code": "TS2322",
+     "msg": "Type 'number' is not assignable to type 'string'.",
+     "len": 6
+    }
+   ],
+   "node": "\u001b[33m9000\u001b[39m \u001b[33m9000\u001b[39m\n",
+   "nodeErr": "",
+   "nodeStatus": 0
+  },
+  "fn-callback": {
+   "raw": "type Menu = { name: string; price: number; soldOut: boolean };\n\nconst menus: Menu[] = [\n  { name: \"아메리카노\", price: 4500, soldOut: false },\n  { name: \"라떼\", price: 5000, soldOut: true },\n  { name: \"모카\", price: 5500, soldOut: false },\n];\n\nconst openMenus = menus.filter((m) => !m.soldOut);\nconst menuNames = openMenus.map((m) => m.name);\nconst sum = openMenus.reduce((acc, m) => acc + m.price, 0);\nconst addTip = (price: number, tip: number) => price + tip;\n\nconsole.log(menuNames);\nconsole.log(addTip(sum, 1000));\n",
+   "code": "type Menu = { name: string; price: number; soldOut: boolean };\n\nconst menus: Menu[] = [\n  { name: \"아메리카노\", price: 4500, soldOut: false },\n  { name: \"라떼\", price: 5000, soldOut: true },\n  { name: \"모카\", price: 5500, soldOut: false },\n];\n\nconst openMenus = menus.filter((m) => !m.soldOut);\nconst menuNames = openMenus.map((m) => m.name);\nconst sum = openMenus.reduce((acc, m) => acc + m.price, 0);\nconst addTip = (price: number, tip: number) => price + tip;\n\nconsole.log(menuNames);\nconsole.log(addTip(sum, 1000));\n",
+   "changed": false,
+   "prettierErr": "",
+   "file": "main.ts",
+   "tsc": "",
+   "tscStatus": 0,
+   "diags": [],
+   "node": "[ \u001b[32m'아메리카노'\u001b[39m, \u001b[32m'모카'\u001b[39m ]\n\u001b[33m11000\u001b[39m\n",
+   "nodeErr": "",
+   "nodeStatus": 0
+  },
+  "infer": {
+   "raw": "let menu = \"라떼\";\nlet price = 5000;\nlet soldOut = false;\n\nprice = \"오천 원\";\nconsole.log(menu, price, soldOut);\n",
+   "code": "let menu = \"라떼\";\nlet price = 5000;\nlet soldOut = false;\n\nprice = \"오천 원\";\nconsole.log(menu, price, soldOut);\n",
+   "changed": false,
+   "prettierErr": "",
+   "file": "main.ts",
+   "tsc": "\u001b[96mmain.ts\u001b[0m:\u001b[93m5\u001b[0m:\u001b[93m1\u001b[0m - \u001b[91merror\u001b[0m\u001b[90m TS2322: \u001b[0mType 'string' is not assignable to type 'number'.\n\n\u001b[7m5\u001b[0m price = \"오천 원\";\n\u001b[7m \u001b[0m \u001b[91m~~~~~\u001b[0m\n\n\nFound 1 error in main.ts\u001b[90m:5\u001b[0m\n\n",
+   "tscStatus": 1,
+   "diags": [
+    {
+     "line": 5,
+     "col": 1,
+     "code": "TS2322",
+     "msg": "Type 'string' is not assignable to type 'number'.",
+     "len": 5
+    }
+   ],
+   "node": "라떼 오천 원 \u001b[33mfalse\u001b[39m\n",
+   "nodeErr": "",
+   "nodeStatus": 0
+  },
+  "interface": {
+   "raw": "interface Menu {\n  name: string;\n  price: number;\n  soldOut: boolean;\n}\n\nconst latte: Menu = { name: \"라떼\", price: 5000, soldOut: true };\nconsole.log(latte.name);\n",
+   "code": "interface Menu {\n  name: string;\n  price: number;\n  soldOut: boolean;\n}\n\nconst latte: Menu = { name: \"라떼\", price: 5000, soldOut: true };\nconsole.log(latte.name);\n",
+   "changed": false,
+   "prettierErr": "",
+   "file": "main.ts",
+   "tsc": "",
+   "tscStatus": 0,
+   "diags": [],
+   "node": "라떼\n",
+   "nodeErr": "",
+   "nodeStatus": 0
+  },
+  "min-ok": {
+   "raw": "function addShot(price: number, shot: number) {\n  return price + shot;\n}\n\nconsole.log(addShot(4500, 500));\nconsole.log(addShot(4500, 1000));\n",
+   "code": "function addShot(price: number, shot: number) {\n  return price + shot;\n}\n\nconsole.log(addShot(4500, 500));\nconsole.log(addShot(4500, 1000));\n",
+   "changed": false,
+   "prettierErr": "",
+   "file": "main.ts",
+   "tsc": "",
+   "tscStatus": 0,
+   "diags": [],
+   "node": "\u001b[33m5000\u001b[39m\n\u001b[33m5500\u001b[39m\n",
+   "nodeErr": "",
+   "nodeStatus": 0
+  },
+  "min": {
+   "raw": "function addShot(price: number, shot: number) {\n  return price + shot;\n}\n\nconsole.log(addShot(4500, 500));\nconsole.log(addShot(4500, \"500\"));\n",
+   "code": "function addShot(price: number, shot: number) {\n  return price + shot;\n}\n\nconsole.log(addShot(4500, 500));\nconsole.log(addShot(4500, \"500\"));\n",
+   "changed": false,
+   "prettierErr": "",
+   "file": "main.ts",
+   "tsc": "\u001b[96mmain.ts\u001b[0m:\u001b[93m6\u001b[0m:\u001b[93m27\u001b[0m - \u001b[91merror\u001b[0m\u001b[90m TS2345: \u001b[0mArgument of type 'string' is not assignable to parameter of type 'number'.\n\n\u001b[7m6\u001b[0m console.log(addShot(4500, \"500\"));\n\u001b[7m \u001b[0m \u001b[91m                          ~~~~~\u001b[0m\n\n\nFound 1 error in main.ts\u001b[90m:6\u001b[0m\n\n",
+   "tscStatus": 1,
+   "diags": [
+    {
+     "line": 6,
+     "col": 27,
+     "code": "TS2345",
+     "msg": "Argument of type 'string' is not assignable to parameter of type 'number'.",
+     "len": 5
+    }
+   ],
+   "node": "\u001b[33m5000\u001b[39m\n4500500\n",
+   "nodeErr": "",
+   "nodeStatus": 0
+  },
+  "objects": {
+   "raw": "const latte: { name: string; price: number } = {\n  name: \"라떼\",\n  price: 5000,\n};\n\nconst mocha: { name: string; price: number } = {\n  name: \"모카\",\n};\n\nconsole.log(latte.prcie, mocha);\n",
+   "code": "const latte: { name: string; price: number } = {\n  name: \"라떼\",\n  price: 5000,\n};\n\nconst mocha: { name: string; price: number } = {\n  name: \"모카\",\n};\n\nconsole.log(latte.prcie, mocha);\n",
+   "changed": false,
+   "prettierErr": "",
+   "file": "main.ts",
+   "tsc": "\u001b[96mmain.ts\u001b[0m:\u001b[93m6\u001b[0m:\u001b[93m7\u001b[0m - \u001b[91merror\u001b[0m\u001b[90m TS2741: \u001b[0mProperty 'price' is missing in type '{ name: string; }' but required in type '{ name: string; price: number; }'.\n\n\u001b[7m6\u001b[0m const mocha: { name: string; price: number } = {\n\u001b[7m \u001b[0m \u001b[91m      ~~~~~\u001b[0m\n\n  \u001b[96mmain.ts\u001b[0m:\u001b[93m6\u001b[0m:\u001b[93m30\u001b[0m - 'price' is declared here.\n    \u001b[7m6\u001b[0m const mocha: { name: string; price: number } = {\n    \u001b[7m \u001b[0m \u001b[96m                             ~~~~~\u001b[0m\n\n\u001b[96mmain.ts\u001b[0m:\u001b[93m10\u001b[0m:\u001b[93m19\u001b[0m - \u001b[91merror\u001b[0m\u001b[90m TS2551: \u001b[0mProperty 'prcie' does not exist on type '{ name: string; price: number; }'. Did you mean 'price'?\n\n\u001b[7m10\u001b[0m console.log(latte.prcie, mocha);\n\u001b[7m  \u001b[0m \u001b[91m                  ~~~~~\u001b[0m\n\n  \u001b[96mmain.ts\u001b[0m:\u001b[93m1\u001b[0m:\u001b[93m30\u001b[0m - 'price' is declared here.\n    \u001b[7m1\u001b[0m const latte: { name: string; price: number } = {\n    \u001b[7m \u001b[0m \u001b[96m                             ~~~~~\u001b[0m\n\n\nFound 2 errors in the same file, starting at: main.ts\u001b[90m:6\u001b[0m\n\n",
+   "tscStatus": 1,
+   "diags": [
+    {
+     "line": 6,
+     "col": 7,
+     "code": "TS2741",
+     "msg": "Property 'price' is missing in type '{ name: string; }' but required in type '{ name: string; price: number; }'.",
+     "len": 5
+    },
+    {
+     "line": 10,
+     "col": 19,
+     "code": "TS2551",
+     "msg": "Property 'prcie' does not exist on type '{ name: string; price: number; }'. Did you mean 'price'?",
+     "len": 5
+    }
+   ],
+   "node": "\u001b[90mundefined\u001b[39m { name: \u001b[32m'모카'\u001b[39m }\n",
+   "nodeErr": "",
+   "nodeStatus": 0
+  },
+  "optional-ok": {
+   "raw": "type Order = {\n  menu: string;\n  qty: number;\n  memo?: string;\n};\n\nconst a: Order = { menu: \"라떼\", qty: 1 };\nconst b: Order = { menu: \"모카\", qty: 2, memo: \"샷 추가\" };\n\nconsole.log(a.memo ?? \"요청 없음\");\nconsole.log(b.memo ?? \"요청 없음\");\n",
+   "code": "type Order = {\n  menu: string;\n  qty: number;\n  memo?: string;\n};\n\nconst a: Order = { menu: \"라떼\", qty: 1 };\nconst b: Order = { menu: \"모카\", qty: 2, memo: \"샷 추가\" };\n\nconsole.log(a.memo ?? \"요청 없음\");\nconsole.log(b.memo ?? \"요청 없음\");\n",
+   "changed": false,
+   "prettierErr": "",
+   "file": "main.ts",
+   "tsc": "",
+   "tscStatus": 0,
+   "diags": [],
+   "node": "요청 없음\n샷 추가\n",
+   "nodeErr": "",
+   "nodeStatus": 0
+  },
+  "optional": {
+   "raw": "type Order = {\n  menu: string;\n  qty: number;\n  memo?: string;\n};\n\nconst a: Order = { menu: \"라떼\", qty: 1 };\nconst b: Order = { menu: \"모카\", qty: 2, memo: \"샷 추가\" };\n\nconsole.log(a.memo.length);\nconsole.log(a.memo ?? \"요청 없음\");\nconsole.log(b.memo ?? \"요청 없음\");\n",
+   "code": "type Order = {\n  menu: string;\n  qty: number;\n  memo?: string;\n};\n\nconst a: Order = { menu: \"라떼\", qty: 1 };\nconst b: Order = { menu: \"모카\", qty: 2, memo: \"샷 추가\" };\n\nconsole.log(a.memo.length);\nconsole.log(a.memo ?? \"요청 없음\");\nconsole.log(b.memo ?? \"요청 없음\");\n",
+   "changed": false,
+   "prettierErr": "",
+   "file": "main.ts",
+   "tsc": "\u001b[96mmain.ts\u001b[0m:\u001b[93m10\u001b[0m:\u001b[93m13\u001b[0m - \u001b[91merror\u001b[0m\u001b[90m TS18048: \u001b[0m'a.memo' is possibly 'undefined'.\n\n\u001b[7m10\u001b[0m console.log(a.memo.length);\n\u001b[7m  \u001b[0m \u001b[91m            ~~~~~~\u001b[0m\n\n\nFound 1 error in main.ts\u001b[90m:10\u001b[0m\n\n",
+   "tscStatus": 1,
+   "diags": [
+    {
+     "line": 10,
+     "col": 13,
+     "code": "TS18048",
+     "msg": "'a.memo' is possibly 'undefined'.",
+     "len": 6
+    }
+   ],
+   "node": "",
+   "nodeErr": "file:///Users/haneul/ts-basics/main.ts:10\nconsole.log(a.memo.length);\n                   ^\n\nTypeError: Cannot read properties of undefined (reading 'length')\n    at Object.<anonymous> \u001b[90m(file:///Users/haneul/ts-basics/\u001b[39mmain.ts:10:20\u001b[90m)\u001b[39m\n\u001b[90m    at Module._compile (node:internal/modules/cjs/loader:1968:14)\u001b[39m\n\u001b[90m    at Object..js (node:internal/modules/cjs/loader:2108:10)\u001b[39m\n\u001b[90m    at Module.load (node:internal/modules/cjs/loader:1690:32)\u001b[39m\n\u001b[90m    at Module._load (node:internal/modules/cjs/loader:1480:12)\u001b[39m\n\u001b[90m    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\u001b[39m\n\u001b[90m    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:173:5)\u001b[39m\n\u001b[90m    at node:internal/main/run_main_module:33:47\u001b[39m\n\nNode.js v26.14.0\n",
+   "nodeStatus": 1
+  },
+  "type": {
+   "raw": "type Menu = {\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n\nconst latte: Menu = { name: \"라떼\", price: 5000, soldOut: true };\nconst menus: Menu[] = [\n  latte,\n  { name: \"모카\", price: 5500, soldOut: false },\n  { name: \"녹차\", price: 4800, soldout: false },\n];\nconsole.log(menus.length);\n",
+   "code": "type Menu = {\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n\nconst latte: Menu = { name: \"라떼\", price: 5000, soldOut: true };\nconst menus: Menu[] = [\n  latte,\n  { name: \"모카\", price: 5500, soldOut: false },\n  { name: \"녹차\", price: 4800, soldout: false },\n];\nconsole.log(menus.length);\n",
+   "changed": false,
+   "prettierErr": "",
+   "file": "main.ts",
+   "tsc": "\u001b[96mmain.ts\u001b[0m:\u001b[93m11\u001b[0m:\u001b[93m30\u001b[0m - \u001b[91merror\u001b[0m\u001b[90m TS2561: \u001b[0mObject literal may only specify known properties, but 'soldout' does not exist in type 'Menu'. Did you mean to write 'soldOut'?\n\n\u001b[7m11\u001b[0m   { name: \"녹차\", price: 4800, soldout: false },\n\u001b[7m  \u001b[0m \u001b[91m                             ~~~~~~~\u001b[0m\n\n\nFound 1 error in main.ts\u001b[90m:11\u001b[0m\n\n",
+   "tscStatus": 1,
+   "diags": [
+    {
+     "line": 11,
+     "col": 30,
+     "code": "TS2561",
+     "msg": "Object literal may only specify known properties, but 'soldout' does not exist in type 'Menu'. Did you mean to write 'soldOut'?",
+     "len": 7
+    }
+   ],
+   "node": "\u001b[33m3\u001b[39m\n",
+   "nodeErr": "",
+   "nodeStatus": 0
+  },
+  "union": {
+   "raw": "type Size = \"S\" | \"M\" | \"L\";\n\nfunction sizePrice(size: Size) {\n  if (size === \"L\") {\n    return 500;\n  }\n  return 0;\n}\n\nconsole.log(sizePrice(\"L\"));\nconsole.log(sizePrice(\"XL\"));\n",
+   "code": "type Size = \"S\" | \"M\" | \"L\";\n\nfunction sizePrice(size: Size) {\n  if (size === \"L\") {\n    return 500;\n  }\n  return 0;\n}\n\nconsole.log(sizePrice(\"L\"));\nconsole.log(sizePrice(\"XL\"));\n",
+   "changed": false,
+   "prettierErr": "",
+   "file": "main.ts",
+   "tsc": "\u001b[96mmain.ts\u001b[0m:\u001b[93m11\u001b[0m:\u001b[93m23\u001b[0m - \u001b[91merror\u001b[0m\u001b[90m TS2345: \u001b[0mArgument of type '\"XL\"' is not assignable to parameter of type 'Size'.\n\n\u001b[7m11\u001b[0m console.log(sizePrice(\"XL\"));\n\u001b[7m  \u001b[0m \u001b[91m                      ~~~~\u001b[0m\n\n\nFound 1 error in main.ts\u001b[90m:11\u001b[0m\n\n",
+   "tscStatus": 1,
+   "diags": [
+    {
+     "line": 11,
+     "col": 23,
+     "code": "TS2345",
+     "msg": "Argument of type '\"XL\"' is not assignable to parameter of type 'Size'.",
+     "len": 4
+    }
+   ],
+   "node": "\u001b[33m500\u001b[39m\n\u001b[33m0\u001b[39m\n",
+   "nodeErr": "",
+   "nodeStatus": 0
+  },
+  "why-js": {
+   "raw": "const latte = { name: \"라떼\", price: 5000 };\n\nfunction addShot(price, shot) {\n  return price + shot;\n}\n\nconsole.log(addShot(latte.price, \"500\"));\nconsole.log(latte.prcie * 2);\nconsole.log(addShot(latte.price));\n",
+   "code": "const latte = { name: \"라떼\", price: 5000 };\n\nfunction addShot(price, shot) {\n  return price + shot;\n}\n\nconsole.log(addShot(latte.price, \"500\"));\nconsole.log(latte.prcie * 2);\nconsole.log(addShot(latte.price));\n",
+   "changed": false,
+   "prettierErr": "",
+   "file": "main.js",
+   "node": "5000500\n\u001b[33mNaN\u001b[39m\n\u001b[33mNaN\u001b[39m\n",
+   "nodeErr": "",
+   "nodeStatus": 0
+  },
+  "why-late-ts": {
+   "raw": "const latte = { name: \"라떼\", price: 5000 };\n\nfunction closing(hour: number) {\n  console.log(`${hour}시 정산 시작`);\n  if (hour >= 22) {\n    console.log(\"마감 메뉴:\", latte.nmae.length);\n  }\n}\n\nclosing(14);\nclosing(18);\nclosing(22);\n",
+   "code": "const latte = { name: \"라떼\", price: 5000 };\n\nfunction closing(hour: number) {\n  console.log(`${hour}시 정산 시작`);\n  if (hour >= 22) {\n    console.log(\"마감 메뉴:\", latte.nmae.length);\n  }\n}\n\nclosing(14);\nclosing(18);\nclosing(22);\n",
+   "changed": false,
+   "prettierErr": "",
+   "file": "main.ts",
+   "tsc": "\u001b[96mmain.ts\u001b[0m:\u001b[93m6\u001b[0m:\u001b[93m33\u001b[0m - \u001b[91merror\u001b[0m\u001b[90m TS2339: \u001b[0mProperty 'nmae' does not exist on type '{ name: string; price: number; }'.\n\n\u001b[7m6\u001b[0m     console.log(\"마감 메뉴:\", latte.nmae.length);\n\u001b[7m \u001b[0m \u001b[91m                                ~~~~\u001b[0m\n\n\nFound 1 error in main.ts\u001b[90m:6\u001b[0m\n\n",
+   "tscStatus": 1,
+   "diags": [
+    {
+     "line": 6,
+     "col": 33,
+     "code": "TS2339",
+     "msg": "Property 'nmae' does not exist on type '{ name: string; price: number; }'.",
+     "len": 4
+    }
+   ],
+   "node": "14시 정산 시작\n18시 정산 시작\n22시 정산 시작\n",
+   "nodeErr": "file:///Users/haneul/ts-basics/main.ts:6\n    console.log(\"마감 메뉴:\", latte.nmae.length);\n                                     ^\n\nTypeError: Cannot read properties of undefined (reading 'length')\n    at closing \u001b[90m(file:///Users/haneul/ts-basics/\u001b[39mmain.ts:6:38\u001b[90m)\u001b[39m\n    at Object.<anonymous> \u001b[90m(file:///Users/haneul/ts-basics/\u001b[39mmain.ts:12:1\u001b[90m)\u001b[39m\n\u001b[90m    at Module._compile (node:internal/modules/cjs/loader:1968:14)\u001b[39m\n\u001b[90m    at Object..js (node:internal/modules/cjs/loader:2108:10)\u001b[39m\n\u001b[90m    at Module.load (node:internal/modules/cjs/loader:1690:32)\u001b[39m\n\u001b[90m    at Module._load (node:internal/modules/cjs/loader:1480:12)\u001b[39m\n\u001b[90m    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\u001b[39m\n\u001b[90m    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:173:5)\u001b[39m\n\u001b[90m    at node:internal/main/run_main_module:33:47\u001b[39m\n\nNode.js v26.14.0\n",
+   "nodeStatus": 1
+  },
+  "why-late": {
+   "raw": "const latte = { name: \"라떼\", price: 5000 };\n\nfunction closing(hour) {\n  console.log(`${hour}시 정산 시작`);\n  if (hour >= 22) {\n    console.log(\"마감 메뉴:\", latte.nmae.length);\n  }\n}\n\nclosing(14);\nclosing(18);\nclosing(22);\n",
+   "code": "const latte = { name: \"라떼\", price: 5000 };\n\nfunction closing(hour) {\n  console.log(`${hour}시 정산 시작`);\n  if (hour >= 22) {\n    console.log(\"마감 메뉴:\", latte.nmae.length);\n  }\n}\n\nclosing(14);\nclosing(18);\nclosing(22);\n",
+   "changed": false,
+   "prettierErr": "",
+   "file": "main.js",
+   "node": "14시 정산 시작\n18시 정산 시작\n22시 정산 시작\n",
+   "nodeErr": "/Users/haneul/ts-basics/main.js:6\n    console.log(\"마감 메뉴:\", latte.nmae.length);\n                                     ^\n\nTypeError: Cannot read properties of undefined (reading 'length')\n    at closing \u001b[90m(/Users/haneul/ts-basics/\u001b[39mmain.js:6:38\u001b[90m)\u001b[39m\n    at Object.<anonymous> \u001b[90m(/Users/haneul/ts-basics/\u001b[39mmain.js:12:1\u001b[90m)\u001b[39m\n\u001b[90m    at Module._compile (node:internal/modules/cjs/loader:1968:14)\u001b[39m\n\u001b[90m    at Object..js (node:internal/modules/cjs/loader:2108:10)\u001b[39m\n\u001b[90m    at Module.load (node:internal/modules/cjs/loader:1690:32)\u001b[39m\n\u001b[90m    at Module._load (node:internal/modules/cjs/loader:1480:12)\u001b[39m\n\u001b[90m    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\u001b[39m\n\u001b[90m    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:173:5)\u001b[39m\n\u001b[90m    at node:internal/main/run_main_module:33:47\u001b[39m\n\nNode.js v26.14.0\n",
+   "nodeStatus": 1
+  },
+  "why-ts": {
+   "raw": "const latte = { name: \"라떼\", price: 5000 };\n\nfunction addShot(price: number, shot: number) {\n  return price + shot;\n}\n\nconsole.log(addShot(latte.price, \"500\"));\nconsole.log(latte.prcie * 2);\nconsole.log(addShot(latte.price));\n",
+   "code": "const latte = { name: \"라떼\", price: 5000 };\n\nfunction addShot(price: number, shot: number) {\n  return price + shot;\n}\n\nconsole.log(addShot(latte.price, \"500\"));\nconsole.log(latte.prcie * 2);\nconsole.log(addShot(latte.price));\n",
+   "changed": false,
+   "prettierErr": "",
+   "file": "main.ts",
+   "tsc": "\u001b[96mmain.ts\u001b[0m:\u001b[93m7\u001b[0m:\u001b[93m34\u001b[0m - \u001b[91merror\u001b[0m\u001b[90m TS2345: \u001b[0mArgument of type 'string' is not assignable to parameter of type 'number'.\n\n\u001b[7m7\u001b[0m console.log(addShot(latte.price, \"500\"));\n\u001b[7m \u001b[0m \u001b[91m                                 ~~~~~\u001b[0m\n\n\u001b[96mmain.ts\u001b[0m:\u001b[93m8\u001b[0m:\u001b[93m19\u001b[0m - \u001b[91merror\u001b[0m\u001b[90m TS2551: \u001b[0mProperty 'prcie' does not exist on type '{ name: string; price: number; }'. Did you mean 'price'?\n\n\u001b[7m8\u001b[0m console.log(latte.prcie * 2);\n\u001b[7m \u001b[0m \u001b[91m                  ~~~~~\u001b[0m\n\n  \u001b[96mmain.ts\u001b[0m:\u001b[93m1\u001b[0m:\u001b[93m29\u001b[0m - 'price' is declared here.\n    \u001b[7m1\u001b[0m const latte = { name: \"라떼\", price: 5000 };\n    \u001b[7m \u001b[0m \u001b[96m                            ~~~~~~~~~~~\u001b[0m\n\n\u001b[96mmain.ts\u001b[0m:\u001b[93m9\u001b[0m:\u001b[93m13\u001b[0m - \u001b[91merror\u001b[0m\u001b[90m TS2554: \u001b[0mExpected 2 arguments, but got 1.\n\n\u001b[7m9\u001b[0m console.log(addShot(latte.price));\n\u001b[7m \u001b[0m \u001b[91m            ~~~~~~~\u001b[0m\n\n  \u001b[96mmain.ts\u001b[0m:\u001b[93m3\u001b[0m:\u001b[93m33\u001b[0m - An argument for 'shot' was not provided.\n    \u001b[7m3\u001b[0m function addShot(price: number, shot: number) {\n    \u001b[7m \u001b[0m \u001b[96m                                ~~~~~~~~~~~~\u001b[0m\n\n\nFound 3 errors in the same file, starting at: main.ts\u001b[90m:7\u001b[0m\n\n",
+   "tscStatus": 1,
+   "diags": [
+    {
+     "line": 7,
+     "col": 34,
+     "code": "TS2345",
+     "msg": "Argument of type 'string' is not assignable to parameter of type 'number'.",
+     "len": 5
+    },
+    {
+     "line": 8,
+     "col": 19,
+     "code": "TS2551",
+     "msg": "Property 'prcie' does not exist on type '{ name: string; price: number; }'. Did you mean 'price'?",
+     "len": 5
+    },
+    {
+     "line": 9,
+     "col": 13,
+     "code": "TS2554",
+     "msg": "Expected 2 arguments, but got 1.",
+     "len": 7
+    }
+   ],
+   "node": "5000500\n\u001b[33mNaN\u001b[39m\n\u001b[33mNaN\u001b[39m\n",
+   "nodeErr": "",
+   "nodeStatus": 0
+  },
+  "x-card-ok": {
+   "raw": "type Menu = { name: string; price: number; soldOut: boolean; tag?: string };\n\nconst menus: Menu[] = [\n  { name: \"아메리카노\", price: 4500, soldOut: false, tag: \"인기\" },\n  { name: \"라떼\", price: 5000, soldOut: true },\n  { name: \"모카\", price: 5500, soldOut: false },\n];\n\nfunction cardText(m: Menu): string {\n  const state = m.soldOut ? \"품절\" : `${m.price}원`;\n  return `[${m.tag ?? \"기본\"}] ${m.name} · ${state}`;\n}\n\nfor (const m of menus) {\n  console.log(cardText(m));\n}\n",
+   "code": "type Menu = { name: string; price: number; soldOut: boolean; tag?: string };\n\nconst menus: Menu[] = [\n  { name: \"아메리카노\", price: 4500, soldOut: false, tag: \"인기\" },\n  { name: \"라떼\", price: 5000, soldOut: true },\n  { name: \"모카\", price: 5500, soldOut: false },\n];\n\nfunction cardText(m: Menu): string {\n  const state = m.soldOut ? \"품절\" : `${m.price}원`;\n  return `[${m.tag ?? \"기본\"}] ${m.name} · ${state}`;\n}\n\nfor (const m of menus) {\n  console.log(cardText(m));\n}\n",
+   "changed": false,
+   "prettierErr": "",
+   "file": "main.ts",
+   "tsc": "",
+   "tscStatus": 0,
+   "diags": [],
+   "node": "[인기] 아메리카노 · 4500원\n[기본] 라떼 · 품절\n[기본] 모카 · 5500원\n",
+   "nodeErr": "",
+   "nodeStatus": 0
+  },
+  "x-card": {
+   "raw": "type Menu = { name: string; price: number; soldOut: boolean; tag?: string };\n\nconst menus: Menu[] = [\n  { name: \"아메리카노\", price: 4500, soldOut: false, tag: \"인기\" },\n  { name: \"라떼\", price: 5000, soldOut: true },\n  { name: \"모카\", price: 5500 },\n];\n\nfunction cardText(m: Menu): string {\n  const state = m.soldOut ? \"품절\" : `${m.price}원`;\n  return `[${m.tag ?? \"기본\"}] ${m.name} · ${state}`;\n}\n\nfor (const m of menus) {\n  console.log(cardText(m));\n}\n",
+   "code": "type Menu = { name: string; price: number; soldOut: boolean; tag?: string };\n\nconst menus: Menu[] = [\n  { name: \"아메리카노\", price: 4500, soldOut: false, tag: \"인기\" },\n  { name: \"라떼\", price: 5000, soldOut: true },\n  { name: \"모카\", price: 5500 },\n];\n\nfunction cardText(m: Menu): string {\n  const state = m.soldOut ? \"품절\" : `${m.price}원`;\n  return `[${m.tag ?? \"기본\"}] ${m.name} · ${state}`;\n}\n\nfor (const m of menus) {\n  console.log(cardText(m));\n}\n",
+   "changed": false,
+   "prettierErr": "",
+   "file": "main.ts",
+   "tsc": "\u001b[96mmain.ts\u001b[0m:\u001b[93m6\u001b[0m:\u001b[93m3\u001b[0m - \u001b[91merror\u001b[0m\u001b[90m TS2741: \u001b[0mProperty 'soldOut' is missing in type '{ name: string; price: number; }' but required in type 'Menu'.\n\n\u001b[7m6\u001b[0m   { name: \"모카\", price: 5500 },\n\u001b[7m \u001b[0m \u001b[91m  ~~~~~~~~~~~~~~~~~~~~~~~~~~~\u001b[0m\n\n  \u001b[96mmain.ts\u001b[0m:\u001b[93m1\u001b[0m:\u001b[93m44\u001b[0m - 'soldOut' is declared here.\n    \u001b[7m1\u001b[0m type Menu = { name: string; price: number; soldOut: boolean; tag?: string };\n    \u001b[7m \u001b[0m \u001b[96m                                           ~~~~~~~\u001b[0m\n\n\nFound 1 error in main.ts\u001b[90m:6\u001b[0m\n\n",
+   "tscStatus": 1,
+   "diags": [
+    {
+     "line": 6,
+     "col": 3,
+     "code": "TS2741",
+     "msg": "Property 'soldOut' is missing in type '{ name: string; price: number; }' but required in type 'Menu'.",
+     "len": 27
+    }
+   ],
+   "node": "[인기] 아메리카노 · 4500원\n[기본] 라떼 · 품절\n[기본] 모카 · 5500원\n",
+   "nodeErr": "",
+   "nodeStatus": 0
+  },
+  "x-cart-ok": {
+   "raw": "type CartItem = { name: string; price: number; qty: number };\n\nconst cart: CartItem[] = [\n  { name: \"아메리카노\", price: 4500, qty: 2 },\n  { name: \"라떼\", price: 5000, qty: 1 },\n];\n\nfunction cartTotal(items: CartItem[]): number {\n  return items.reduce((sum, item) => sum + item.price * item.qty, 0);\n}\n\ncart.push({ name: \"모카\", price: 5500, qty: 1 });\nconsole.log(`합계 ${cartTotal(cart)}원`);\n",
+   "code": "type CartItem = { name: string; price: number; qty: number };\n\nconst cart: CartItem[] = [\n  { name: \"아메리카노\", price: 4500, qty: 2 },\n  { name: \"라떼\", price: 5000, qty: 1 },\n];\n\nfunction cartTotal(items: CartItem[]): number {\n  return items.reduce((sum, item) => sum + item.price * item.qty, 0);\n}\n\ncart.push({ name: \"모카\", price: 5500, qty: 1 });\nconsole.log(`합계 ${cartTotal(cart)}원`);\n",
+   "changed": false,
+   "prettierErr": "",
+   "file": "main.ts",
+   "tsc": "",
+   "tscStatus": 0,
+   "diags": [],
+   "node": "합계 19500원\n",
+   "nodeErr": "",
+   "nodeStatus": 0
+  },
+  "x-cart": {
+   "raw": "type CartItem = { name: string; price: number; qty: number };\n\nconst cart: CartItem[] = [\n  { name: \"아메리카노\", price: 4500, qty: 2 },\n  { name: \"라떼\", price: 5000, qty: 1 },\n];\n\nfunction cartTotal(items: CartItem[]): number {\n  return items.reduce((sum, item) => sum + item.price * item.qty, 0);\n}\n\ncart.push({ name: \"모카\", price: 5500, qty: \"1\" });\nconsole.log(`합계 ${cartTotal(cart)}원`);\n",
+   "code": "type CartItem = { name: string; price: number; qty: number };\n\nconst cart: CartItem[] = [\n  { name: \"아메리카노\", price: 4500, qty: 2 },\n  { name: \"라떼\", price: 5000, qty: 1 },\n];\n\nfunction cartTotal(items: CartItem[]): number {\n  return items.reduce((sum, item) => sum + item.price * item.qty, 0);\n}\n\ncart.push({ name: \"모카\", price: 5500, qty: \"1\" });\nconsole.log(`합계 ${cartTotal(cart)}원`);\n",
+   "changed": false,
+   "prettierErr": "",
+   "file": "main.ts",
+   "tsc": "\u001b[96mmain.ts\u001b[0m:\u001b[93m12\u001b[0m:\u001b[93m38\u001b[0m - \u001b[91merror\u001b[0m\u001b[90m TS2322: \u001b[0mType 'string' is not assignable to type 'number'.\n\n\u001b[7m12\u001b[0m cart.push({ name: \"모카\", price: 5500, qty: \"1\" });\n\u001b[7m  \u001b[0m \u001b[91m                                     ~~~\u001b[0m\n\n  \u001b[96mmain.ts\u001b[0m:\u001b[93m1\u001b[0m:\u001b[93m48\u001b[0m - The expected type comes from property 'qty' which is declared here on type 'CartItem'\n    \u001b[7m1\u001b[0m type CartItem = { name: string; price: number; qty: number };\n    \u001b[7m \u001b[0m \u001b[96m                                               ~~~\u001b[0m\n\n\nFound 1 error in main.ts\u001b[90m:12\u001b[0m\n\n",
+   "tscStatus": 1,
+   "diags": [
+    {
+     "line": 12,
+     "col": 38,
+     "code": "TS2322",
+     "msg": "Type 'string' is not assignable to type 'number'.",
+     "len": 3
+    }
+   ],
+   "node": "합계 19500원\n",
+   "nodeErr": "",
+   "nodeStatus": 0
+  },
+  "x-size-ok": {
+   "raw": "type Size = \"S\" | \"M\" | \"L\";\ntype Order = { menu: string; price: number; size: Size };\n\nfunction finalPrice(order: Order): number {\n  switch (order.size) {\n    case \"S\":\n      return order.price - 500;\n    case \"M\":\n      return order.price;\n    case \"L\":\n      return order.price + 500;\n  }\n}\n\nconst orders: Order[] = [\n  { menu: \"라떼\", price: 5000, size: \"S\" },\n  { menu: \"모카\", price: 5500, size: \"L\" },\n  { menu: \"녹차\", price: 4800, size: \"M\" },\n];\n\nfor (const o of orders) {\n  console.log(`${o.menu} ${o.size} ${finalPrice(o)}원`);\n}\n",
+   "code": "type Size = \"S\" | \"M\" | \"L\";\ntype Order = { menu: string; price: number; size: Size };\n\nfunction finalPrice(order: Order): number {\n  switch (order.size) {\n    case \"S\":\n      return order.price - 500;\n    case \"M\":\n      return order.price;\n    case \"L\":\n      return order.price + 500;\n  }\n}\n\nconst orders: Order[] = [\n  { menu: \"라떼\", price: 5000, size: \"S\" },\n  { menu: \"모카\", price: 5500, size: \"L\" },\n  { menu: \"녹차\", price: 4800, size: \"M\" },\n];\n\nfor (const o of orders) {\n  console.log(`${o.menu} ${o.size} ${finalPrice(o)}원`);\n}\n",
+   "changed": false,
+   "prettierErr": "",
+   "file": "main.ts",
+   "tsc": "",
+   "tscStatus": 0,
+   "diags": [],
+   "node": "라떼 S 4500원\n모카 L 6000원\n녹차 M 4800원\n",
+   "nodeErr": "",
+   "nodeStatus": 0
+  },
+  "x-size": {
+   "raw": "type Size = \"S\" | \"M\" | \"L\";\ntype Order = { menu: string; price: number; size: Size };\n\nfunction finalPrice(order: Order): number {\n  switch (order.size) {\n    case \"S\":\n      return order.price - 500;\n    case \"M\":\n      return order.price;\n    case \"L\":\n      return order.price + 500;\n  }\n}\n\nconst orders: Order[] = [\n  { menu: \"라떼\", price: 5000, size: \"S\" },\n  { menu: \"모카\", price: 5500, size: \"L\" },\n  { menu: \"녹차\", price: 4800, size: \"Large\" },\n];\n\nfor (const o of orders) {\n  console.log(`${o.menu} ${o.size} ${finalPrice(o)}원`);\n}\n",
+   "code": "type Size = \"S\" | \"M\" | \"L\";\ntype Order = { menu: string; price: number; size: Size };\n\nfunction finalPrice(order: Order): number {\n  switch (order.size) {\n    case \"S\":\n      return order.price - 500;\n    case \"M\":\n      return order.price;\n    case \"L\":\n      return order.price + 500;\n  }\n}\n\nconst orders: Order[] = [\n  { menu: \"라떼\", price: 5000, size: \"S\" },\n  { menu: \"모카\", price: 5500, size: \"L\" },\n  { menu: \"녹차\", price: 4800, size: \"Large\" },\n];\n\nfor (const o of orders) {\n  console.log(`${o.menu} ${o.size} ${finalPrice(o)}원`);\n}\n",
+   "changed": false,
+   "prettierErr": "",
+   "file": "main.ts",
+   "tsc": "\u001b[96mmain.ts\u001b[0m:\u001b[93m18\u001b[0m:\u001b[93m30\u001b[0m - \u001b[91merror\u001b[0m\u001b[90m TS2322: \u001b[0mType '\"Large\"' is not assignable to type 'Size'.\n\n\u001b[7m18\u001b[0m   { menu: \"녹차\", price: 4800, size: \"Large\" },\n\u001b[7m  \u001b[0m \u001b[91m                             ~~~~\u001b[0m\n\n  \u001b[96mmain.ts\u001b[0m:\u001b[93m2\u001b[0m:\u001b[93m45\u001b[0m - The expected type comes from property 'size' which is declared here on type 'Order'\n    \u001b[7m2\u001b[0m type Order = { menu: string; price: number; size: Size };\n    \u001b[7m \u001b[0m \u001b[96m                                            ~~~~\u001b[0m\n\n\nFound 1 error in main.ts\u001b[90m:18\u001b[0m\n\n",
+   "tscStatus": 1,
+   "diags": [
+    {
+     "line": 18,
+     "col": 30,
+     "code": "TS2322",
+     "msg": "Type '\"Large\"' is not assignable to type 'Size'.",
+     "len": 4
+    }
+   ],
+   "node": "라떼 S 4500원\n모카 L 6000원\n녹차 Large undefined원\n",
+   "nodeErr": "",
+   "nodeStatus": 0
+  }
+ },
+ "nodeV": "v26.14.0\n",
+ "prettier": "3.8.1",
+ "setup": {
+  "init": "Wrote to /Users/haneul/ts-basics/package.json:\n\n{\n  \"name\": \"ts-basics\",\n  \"version\": \"1.0.0\",\n  \"description\": \"\",\n  \"main\": \"index.js\",\n  \"scripts\": {\n    \"test\": \"echo \\\"Error: no test specified\\\" && exit 1\"\n  },\n  \"keywords\": [],\n  \"author\": \"\",\n  \"license\": \"ISC\",\n  \"type\": \"commonjs\"\n}\n\n\n",
+  "install": "\nadded 2 packages, and audited 3 packages in 632ms\n\nfound \u001b[32m\u001b[1m0\u001b[22m\u001b[39m vulnerabilities\n",
+  "version": "Version 7.0.2\n",
+  "pkg": "{\n  \"name\": \"ts-basics\",\n  \"version\": \"1.0.0\",\n  \"description\": \"\",\n  \"main\": \"index.js\",\n  \"scripts\": {\n    \"test\": \"echo \\\"Error: no test specified\\\" && exit 1\"\n  },\n  \"keywords\": [],\n  \"author\": \"\",\n  \"license\": \"ISC\",\n  \"type\": \"commonjs\",\n  \"devDependencies\": {\n    \"typescript\": \"^7.0.2\"\n  }\n}\n"
+ },
+ "tscV": "Version 7.0.2",
+ "emit": {
+  "tsc": "",
+  "status": 0,
+  "js": "\"use strict\";\nfunction addShot(price, shot) {\n    return price + shot;\n}\nconsole.log(addShot(4500, 500));\nconsole.log(addShot(4500, 1000));\n",
+  "ls": "main.js  main.ts  node_modules\tpackage-lock.json  package.json\n"
+ },
+ "react": {
+  "app": "import { useState } from 'react'\nimport heroImg from './assets/hero.png'\nimport reactLogo from './assets/react.svg'\nimport viteLogo from './assets/vite.svg'\nimport './App.css'\n\nfunction App() {\n  const [count, setCount] = useState(0)\n  const shop: string = 1004\n\n  return (\n    <>\n      <section id=\"center\">\n        <div className=\"hero\">\n          <img src={heroImg} className=\"base\" width=\"170\" height=\"179\" alt=\"\" />\n          <img src={reactLogo} className=\"framework\" alt=\"React logo\" />\n          <img src={viteLogo} className=\"vite\" alt=\"Vite logo\" />\n        </div>\n        <div>\n          <h1>{shop}</h1>\n          <p>\n            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>\n          </p>\n        </div>\n        <button\n          type=\"button\"\n          className=\"counter\"\n          onClick={() => setCount((count) => count + 1)}\n        >\n          Count is {count}\n        </button>\n      </section>\n\n      <div className=\"ticks\"></div>\n\n      <section id=\"next-steps\">\n        <div id=\"docs\">\n          <svg className=\"icon\" role=\"presentation\" aria-hidden=\"true\">\n            <use href=\"/icons.svg#documentation-icon\"></use>\n          </svg>\n          <h2>Documentation</h2>\n          <p>Your questions, answered</p>\n          <ul>\n            <li>\n              <a href=\"https://vite.dev/\" target=\"_blank\">\n                <img className=\"logo\" src={viteLogo} alt=\"\" />\n                Explore Vite\n              </a>\n            </li>\n            <li>\n              <a href=\"https://react.dev/\" target=\"_blank\">\n                <img className=\"button-icon\" src={reactLogo} alt=\"\" />\n                Learn more\n              </a>\n            </li>\n          </ul>\n        </div>\n        <div id=\"social\">\n          <svg className=\"icon\" role=\"presentation\" aria-hidden=\"true\">\n            <use href=\"/icons.svg#social-icon\"></use>\n          </svg>\n          <h2>Connect with us</h2>\n          <p>Join the Vite community</p>\n          <ul>\n            <li>\n              <a href=\"https://github.com/vitejs/vite\" target=\"_blank\">\n                <svg\n                  className=\"button-icon\"\n                  role=\"presentation\"\n                  aria-hidden=\"true\"\n                >\n                  <use href=\"/icons.svg#github-icon\"></use>\n                </svg>\n                GitHub\n              </a>\n            </li>\n            <li>\n              <a href=\"https://chat.vite.dev/\" target=\"_blank\">\n                <svg\n                  className=\"button-icon\"\n                  role=\"presentation\"\n                  aria-hidden=\"true\"\n                >\n                  <use href=\"/icons.svg#discord-icon\"></use>\n                </svg>\n                Discord\n              </a>\n            </li>\n            <li>\n              <a href=\"https://x.com/vite_js\" target=\"_blank\">\n                <svg\n                  className=\"button-icon\"\n                  role=\"presentation\"\n                  aria-hidden=\"true\"\n                >\n                  <use href=\"/icons.svg#x-icon\"></use>\n                </svg>\n                X.com\n              </a>\n            </li>\n            <li>\n              <a href=\"https://bsky.app/profile/vite.dev\" target=\"_blank\">\n                <svg\n                  className=\"button-icon\"\n                  role=\"presentation\"\n                  aria-hidden=\"true\"\n                >\n                  <use href=\"/icons.svg#bluesky-icon\"></use>\n                </svg>\n                Bluesky\n              </a>\n            </li>\n          </ul>\n        </div>\n      </section>\n\n      <div className=\"ticks\"></div>\n      <section id=\"spacer\"></section>\n    </>\n  )\n}\n\nexport default App\n",
+  "errLine": 9,
+  "dev": "\n> my-cafe@0.0.0 dev\n> vite\n\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m175\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n\u001b[2m\u001b[32m  ➜\u001b[39m\u001b[22m\u001b[2m  press \u001b[22m\u001b[1mh + enter\u001b[22m\u001b[2m to show help\u001b[22m\n",
+  "build": "\n> my-cafe@0.0.0 build\n> tsc -b && vite build\n\n\u001b[96msrc/App.tsx\u001b[0m:\u001b[93m9\u001b[0m:\u001b[93m9\u001b[0m - \u001b[91merror\u001b[0m\u001b[90m TS2322: \u001b[0mType 'number' is not assignable to type 'string'.\n\n\u001b[7m9\u001b[0m   const shop: string = 1004\n\u001b[7m \u001b[0m \u001b[91m        ~~~~\u001b[0m\n\n\nFound 1 error in src/App.tsx\u001b[90m:9\u001b[0m\n\n",
+  "buildStatus": 1,
+  "pkg": "~7.0.2"
+ }
+}

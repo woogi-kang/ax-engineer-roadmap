@@ -1,0 +1,185 @@
+.lab {
+  container-type: inline-size;
+  min-width: 0;
+  margin-block: 28px;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.lab .heading h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-bold);
+}
+
+.reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  color: var(--sub);
+  background: transparent;
+  font-size: var(--fs-ui);
+  cursor: pointer;
+}
+
+.reset:hover { color: var(--ac); }
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-block: 12px 6px;
+}
+
+.fields label {
+  color: var(--sub);
+  font-size: var(--fs-ui);
+  font-weight: var(--fw-medium);
+}
+
+.fields select {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 5px;
+  padding: 6px 8px;
+  border: 1px solid var(--line2);
+  border-radius: var(--r-s);
+  font: inherit;
+  font-size: var(--fs-body);
+  background: var(--card);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  margin-bottom: 16px;
+}
+
+.checks label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: var(--fs-ui);
+  cursor: pointer;
+}
+
+.checks input {
+  accent-color: var(--ac);
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  cursor: inherit;
+}
+
+.checks label:has(:disabled) { color: var(--mute); cursor: default; }
+
+.result {
+  border: 1px solid var(--line2);
+  background: var(--card);
+  padding: 20px;
+  border-radius: var(--r-m);
+}
+
+.result .heading { font-weight: var(--fw-semibold); }
+.result .heading span { color: var(--sub); font-size: var(--fs-ui); }
+.lab .result p { margin: 6px 0 0; font-size: var(--fs-ui); color: var(--sub); }
+
+.lab .flow {
+  display: flex;
+  margin: 18px 0 0;
+  padding: 18px 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+
+.flow li {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  font-size: var(--fs-ui);
+  font-weight: var(--fw-semibold);
+}
+
+.connector {
+  position: absolute;
+  color: var(--ac);
+  left: -8px;
+  top: calc(50% - 8px);
+}
+
+.routes {
+  margin: 14px 0 0;
+  font-size: var(--fs-ui);
+}
+
+.routes > div {
+  display: grid;
+  grid-template-columns: 92px 176px minmax(0, 1fr);
+  gap: 2px 12px;
+  align-items: baseline;
+  border-bottom: 1px solid var(--line);
+  padding-block: 12px;
+}
+
+.routes dt { font-weight: var(--fw-semibold); }
+.routes dd { margin: 0; color: var(--sub); }
+.routes .blocked { color: var(--err); }
+.assumptions { font-size: var(--fs-ui); color: var(--sub); }
+.assumptions summary { display: flex; align-items: center; gap: 6px; padding-block: 12px; cursor: pointer; }
+.assumptions summary::before { content: "›"; display: inline-block; width: 1ch; font-size: var(--fs-body); line-height: 1; color: var(--mute); }
+.assumptions[open] summary::before { transform: rotate(90deg); }
+.assumptions summary:hover { color: var(--ink); }
+.lab .assumptions p { margin: 0 0 8px; }
+
+@container (max-width: 560px) {
+  .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .checks { column-gap: 16px; }
+  .result { padding: 16px; }
+  .routes > div { grid-template-columns: 1fr auto; }
+  .routes dd:last-child { grid-column: 1 / -1; }
+}
+
+@container (max-width: 430px) {
+  .lab .flow { flex-direction: column; gap: 20px; }
+  .flow li { flex-direction: row; gap: 12px; }
+  .connector { left: 2.5px; top: -18px; transform: rotate(90deg); }
+}
+
+@container (max-width: 255px) {
+  .routes > div, .fields { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .flow li { animation: enter var(--t-ui) cubic-bezier(.25,.8,.25,1) both; }
+  .flow li:nth-child(2) { animation-delay: 60ms; }
+  .flow li:nth-child(3) { animation-delay: 120ms; }
+  .flow li:nth-child(4) { animation-delay: 180ms; }
+}
+
+@keyframes enter {
+  from { opacity: 0; transform: translateY(4px); }
+}

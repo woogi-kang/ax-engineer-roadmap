@@ -1,0 +1,899 @@
+{
+  "node": "v22.23.5",
+  "prettier": "3.8.1",
+  "scen": {
+    "base": {
+      "url": "http://localhost:5173/",
+      "logs": [
+        {
+          "kind": "debug",
+          "text": "[vite] connecting...",
+          "loc": {
+            "url": "http://localhost:5173/@vite/client",
+            "line": 933,
+            "column": 8,
+            "lineNumber": 933,
+            "columnNumber": 8
+          }
+        },
+        {
+          "kind": "debug",
+          "text": "[vite] connected.",
+          "loc": {
+            "url": "http://localhost:5173/@vite/client",
+            "line": 1042,
+            "column": 11,
+            "lineNumber": 1042,
+            "columnNumber": 11
+          }
+        },
+        {
+          "kind": "info",
+          "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+          "loc": {
+            "url": "http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=85051dae",
+            "line": 15793,
+            "column": 48,
+            "lineNumber": 15793,
+            "columnNumber": 48
+          }
+        }
+      ],
+      "title": "my-cafe",
+      "root": "<div id=\"root\"><section id=\"center\"><div class=\"hero\"><img class=\"base\" width=\"170\" height=\"179\" alt=\"\" src=\"/src/assets/hero.png\"><img class=\"framework\" alt=\"React logo\" src=\"/src/assets/react.svg\"><img class=\"vite\" alt=\"Vite logo\" src=\"/src/assets/vite.svg\"></div><div><h1>Get started</h1><p>Edit <code>src/App.tsx</code> and save to test <code>HMR</code></p></div><button type=\"button\" class=\"counter\">Count is 0</button></section><div class=\"ticks\"></div><section id=\"next-steps\"><div id=\"docs\"><svg class=\"icon\" role=\"presentation\" aria-hidden=\"true\"><use href=\"/icons.svg#documentation-icon\"></use></svg><h2>Documentation</h2><p>Your questions, answered</p><ul><li><a href=\"https://vite.dev/\" target=\"_blank\"><img class=\"logo\" alt=\"\" src=\"/src/assets/vite.svg\">Explore Vite</a></li><li><a href=\"https://react.dev/\" target=\"_blank\"><img class=\"button-icon\" alt=\"\" src=\"/src/assets/react.svg\">Learn more</a></li></ul></div><div id=\"social\"><svg class=\"icon\" role=\"presentation\" aria-hidden=\"true\"><use href=\"/icons.svg#social-icon\"></use></svg><h2>Connect with us</h2><p>Join the Vite community</p><ul><li><a href=\"https://github.com/vitejs/vite\" target=\"_blank\"><svg class=\"button-icon\" role=\"presentation\" aria-hidden=\"true\"><use href=\"/icons.svg#github-icon\"></use></svg>GitHub</a></li><li><a href=\"https://chat.vite.dev/\" target=\"_blank\"><svg class=\"button-icon\" role=\"presentation\" aria-hidden=\"true\"><use href=\"/icons.svg#discord-icon\"></use></svg>Discord</a></li><li><a href=\"https://x.com/vite_js\" target=\"_blank\"><svg class=\"button-icon\" role=\"presentation\" aria-hidden=\"true\"><use href=\"/icons.svg#x-icon\"></use></svg>X.com</a></li><li><a href=\"https://bsky.app/profile/vite.dev\" target=\"_blank\"><svg class=\"button-icon\" role=\"presentation\" aria-hidden=\"true\"><use href=\"/icons.svg#bluesky-icon\"></use></svg>Bluesky</a></li></ul></div></section><div class=\"ticks\"></div><section id=\"spacer\"></section></div>",
+      "body": "\n    <div id=\"root\"><section id=\"center\"><div class=\"hero\"><img class=\"base\" width=\"170\" height=\"179\" alt=\"\" src=\"/src/assets/hero.png\"><img class=\"framework\" alt=\"React logo\" src=\"/src/assets/react.svg\"><img class=\"vite\" alt=\"Vite logo\" src=\"/src/assets/vite.svg\"></div><div><h1>Get started</h1><p>Edit <code>src/App.tsx</code> and save to test <code>HMR</code></p></div><button type=\"button\" class=\"counter\">Count is 0</button></section><div class=\"ticks\"></div><section id=\"next-steps\"><div id=\"docs\"><svg class=\"icon\" role=\"presentation\" aria-hidden=\"true\"><use href=\"/icons.svg#documentation-icon\"></use></svg><h2>Documentation</h2><p>Your questions, answered</p><ul><li><a href=\"https://vite.dev/\" target=\"_blank\"><img class=\"logo\" alt=\"\" src=\"/src/assets/vite.svg\">Explore Vite</a></li><li><a href=\"https://react.dev/\" target=\"_blank\"><img class=\"button-icon\" alt=\"\" src=\"/src/assets/react.svg\">Learn more</a></li></ul></div><div id=\"social\"><svg class=\"icon\" role=\"presentation\" aria-hidden=\"true\"><use href=\"/icons.svg#social-icon\"></use></svg><h2>Connect with us</h2><p>Join the Vite community</p><ul><li><a href=\"https://github.com/vitejs/vite\" target=\"_blank\"><svg class=\"button-icon\" role=\"presentation\" aria-hidden=\"true\"><use href=\"/icons.svg#github-icon\"></use></svg>GitHub</a></li><li><a href=\"https://chat.vite.dev/\" target=\"_blank\"><svg class=\"button-icon\" role=\"presentation\" aria-hidden=\"true\"><use href=\"/icons.svg#discord-icon\"></use></svg>Discord</a></li><li><a href=\"https://x.com/vite_js\" target=\"_blank\"><svg class=\"button-icon\" role=\"presentation\" aria-hidden=\"true\"><use href=\"/icons.svg#x-icon\"></use></svg>X.com</a></li><li><a href=\"https://bsky.app/profile/vite.dev\" target=\"_blank\"><svg class=\"button-icon\" role=\"presentation\" aria-hidden=\"true\"><use href=\"/icons.svg#bluesky-icon\"></use></svg>Bluesky</a></li></ul></div></section><div class=\"ticks\"></div><section id=\"spacer\"></section></div>\n    <script type=\"module\" src=\"/src/main.tsx\"></script>\n  \n\n",
+      "overlay": null,
+      "rects": [
+        {
+          "tag": "div",
+          "text": "Get startedEdit src/App.tsx and save to ",
+          "r": [
+            37,
+            0,
+            1126,
+            760
+          ]
+        },
+        {
+          "tag": "h1",
+          "text": "Get started",
+          "r": [
+            426.46875,
+            251.578125,
+            347.0625,
+            26.09375
+          ]
+        },
+        {
+          "tag": "p",
+          "text": "Edit src/App.tsx and save to test HMR",
+          "r": [
+            426.46875,
+            309.671875,
+            347.0625,
+            28.25
+          ]
+        },
+        {
+          "tag": "button",
+          "text": "Count is 0",
+          "r": [
+            539.828125,
+            362.921875,
+            120.34375,
+            33
+          ]
+        },
+        {
+          "tag": "p",
+          "text": "Your questions, answered",
+          "r": [
+            70,
+            542.8125,
+            497.5,
+            26.09375
+          ]
+        },
+        {
+          "tag": "ul",
+          "text": "Explore ViteLearn more",
+          "r": [
+            70,
+            600.90625,
+            497.5,
+            38.09375
+          ]
+        },
+        {
+          "tag": "li",
+          "text": "Explore Vite",
+          "r": [
+            70,
+            600.90625,
+            154.171875,
+            38.09375
+          ]
+        },
+        {
+          "tag": "li",
+          "text": "Learn more",
+          "r": [
+            232.171875,
+            600.90625,
+            138.25,
+            38.09375
+          ]
+        },
+        {
+          "tag": "p",
+          "text": "Join the Vite community",
+          "r": [
+            632.5,
+            542.8125,
+            497.5,
+            26.09375
+          ]
+        },
+        {
+          "tag": "ul",
+          "text": "GitHubDiscordX.comBluesky",
+          "r": [
+            632.5,
+            600.90625,
+            497.5,
+            38.09375
+          ]
+        },
+        {
+          "tag": "li",
+          "text": "GitHub",
+          "r": [
+            632.5,
+            600.90625,
+            103.28125,
+            38.09375
+          ]
+        },
+        {
+          "tag": "li",
+          "text": "Discord",
+          "r": [
+            743.78125,
+            600.90625,
+            109.421875,
+            38.09375
+          ]
+        },
+        {
+          "tag": "li",
+          "text": "X.com",
+          "r": [
+            861.203125,
+            600.90625,
+            99.1875,
+            38.09375
+          ]
+        },
+        {
+          "tag": "li",
+          "text": "Bluesky",
+          "r": [
+            968.390625,
+            600.90625,
+            110.625,
+            38.09375
+          ]
+        }
+      ],
+      "shot": "base.png"
+    },
+    "nojs": {
+      "url": "http://localhost:5173/",
+      "logs": [],
+      "title": "my-cafe",
+      "root": "<div id=\"root\"></div>",
+      "body": "\n    <div id=\"root\"></div>\n    <script type=\"module\" src=\"/src/main.tsx\"></script>\n  \n\n",
+      "overlay": null,
+      "rects": [
+        {
+          "tag": "div",
+          "text": "",
+          "r": [
+            8,
+            8,
+            1184,
+            0
+          ]
+        }
+      ],
+      "shot": "nojs.png"
+    },
+    "hello": {
+      "shot": "hello.png",
+      "rects": [
+        [
+          38,
+          32,
+          1124,
+          26.09375
+        ]
+      ]
+    },
+    "inroot": {
+      "url": "http://localhost:5173/",
+      "logs": [
+        {
+          "kind": "debug",
+          "text": "[vite] connecting...",
+          "loc": {
+            "url": "http://localhost:5173/@vite/client",
+            "line": 933,
+            "column": 8,
+            "lineNumber": 933,
+            "columnNumber": 8
+          }
+        },
+        {
+          "kind": "info",
+          "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+          "loc": {
+            "url": "http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=85051dae",
+            "line": 15793,
+            "column": 48,
+            "lineNumber": 15793,
+            "columnNumber": 48
+          }
+        },
+        {
+          "kind": "debug",
+          "text": "[vite] connected.",
+          "loc": {
+            "url": "http://localhost:5173/@vite/client",
+            "line": 1042,
+            "column": 11,
+            "lineNumber": 1042,
+            "columnNumber": 11
+          }
+        }
+      ],
+      "title": "my-cafe",
+      "root": "<div id=\"root\"><section id=\"center\"><div class=\"hero\"><img class=\"base\" width=\"170\" height=\"179\" alt=\"\" src=\"/src/assets/hero.png\"><img class=\"framework\" alt=\"React logo\" src=\"/src/assets/react.svg\"><img class=\"vite\" alt=\"Vite logo\" src=\"/src/assets/vite.svg\"></div><div><h1>Get started</h1><p>Edit <code>src/App.tsx</code> and save to test <code>HMR</code></p></div><button type=\"button\" class=\"counter\">Count is 0</button></section><div class=\"ticks\"></div><section id=\"next-steps\"><div id=\"docs\"><svg class=\"icon\" role=\"presentation\" aria-hidden=\"true\"><use href=\"/icons.svg#documentation-icon\"></use></svg><h2>Documentation</h2><p>Your questions, answered</p><ul><li><a href=\"https://vite.dev/\" target=\"_blank\"><img class=\"logo\" alt=\"\" src=\"/src/assets/vite.svg\">Explore Vite</a></li><li><a href=\"https://react.dev/\" target=\"_blank\"><img class=\"button-icon\" alt=\"\" src=\"/src/assets/react.svg\">Learn more</a></li></ul></div><div id=\"social\"><svg class=\"icon\" role=\"presentation\" aria-hidden=\"true\"><use href=\"/icons.svg#social-icon\"></use></svg><h2>Connect with us</h2><p>Join the Vite community</p><ul><li><a href=\"https://github.com/vitejs/vite\" target=\"_blank\"><svg class=\"button-icon\" role=\"presentation\" aria-hidden=\"true\"><use href=\"/icons.svg#github-icon\"></use></svg>GitHub</a></li><li><a href=\"https://chat.vite.dev/\" target=\"_blank\"><svg class=\"button-icon\" role=\"presentation\" aria-hidden=\"true\"><use href=\"/icons.svg#discord-icon\"></use></svg>Discord</a></li><li><a href=\"https://x.com/vite_js\" target=\"_blank\"><svg class=\"button-icon\" role=\"presentation\" aria-hidden=\"true\"><use href=\"/icons.svg#x-icon\"></use></svg>X.com</a></li><li><a href=\"https://bsky.app/profile/vite.dev\" target=\"_blank\"><svg class=\"button-icon\" role=\"presentation\" aria-hidden=\"true\"><use href=\"/icons.svg#bluesky-icon\"></use></svg>Bluesky</a></li></ul></div></section><div class=\"ticks\"></div><section id=\"spacer\"></section></div>",
+      "body": "\n    <div id=\"root\"><section id=\"center\"><div class=\"hero\"><img class=\"base\" width=\"170\" height=\"179\" alt=\"\" src=\"/src/assets/hero.png\"><img class=\"framework\" alt=\"React logo\" src=\"/src/assets/react.svg\"><img class=\"vite\" alt=\"Vite logo\" src=\"/src/assets/vite.svg\"></div><div><h1>Get started</h1><p>Edit <code>src/App.tsx</code> and save to test <code>HMR</code></p></div><button type=\"button\" class=\"counter\">Count is 0</button></section><div class=\"ticks\"></div><section id=\"next-steps\"><div id=\"docs\"><svg class=\"icon\" role=\"presentation\" aria-hidden=\"true\"><use href=\"/icons.svg#documentation-icon\"></use></svg><h2>Documentation</h2><p>Your questions, answered</p><ul><li><a href=\"https://vite.dev/\" target=\"_blank\"><img class=\"logo\" alt=\"\" src=\"/src/assets/vite.svg\">Explore Vite</a></li><li><a href=\"https://react.dev/\" target=\"_blank\"><img class=\"button-icon\" alt=\"\" src=\"/src/assets/react.svg\">Learn more</a></li></ul></div><div id=\"social\"><svg class=\"icon\" role=\"presentation\" aria-hidden=\"true\"><use href=\"/icons.svg#social-icon\"></use></svg><h2>Connect with us</h2><p>Join the Vite community</p><ul><li><a href=\"https://github.com/vitejs/vite\" target=\"_blank\"><svg class=\"button-icon\" role=\"presentation\" aria-hidden=\"true\"><use href=\"/icons.svg#github-icon\"></use></svg>GitHub</a></li><li><a href=\"https://chat.vite.dev/\" target=\"_blank\"><svg class=\"button-icon\" role=\"presentation\" aria-hidden=\"true\"><use href=\"/icons.svg#discord-icon\"></use></svg>Discord</a></li><li><a href=\"https://x.com/vite_js\" target=\"_blank\"><svg class=\"button-icon\" role=\"presentation\" aria-hidden=\"true\"><use href=\"/icons.svg#x-icon\"></use></svg>X.com</a></li><li><a href=\"https://bsky.app/profile/vite.dev\" target=\"_blank\"><svg class=\"button-icon\" role=\"presentation\" aria-hidden=\"true\"><use href=\"/icons.svg#bluesky-icon\"></use></svg>Bluesky</a></li></ul></div></section><div class=\"ticks\"></div><section id=\"spacer\"></section></div>\n    <script type=\"module\" src=\"/src/main.tsx\"></script>\n  \n\n",
+      "overlay": null,
+      "rects": [
+        {
+          "tag": "div",
+          "text": "Get startedEdit src/App.tsx and save to ",
+          "r": [
+            37,
+            0,
+            1126,
+            760
+          ]
+        },
+        {
+          "tag": "h1",
+          "text": "Get started",
+          "r": [
+            426.46875,
+            251.578125,
+            347.0625,
+            26.09375
+          ]
+        },
+        {
+          "tag": "p",
+          "text": "Edit src/App.tsx and save to test HMR",
+          "r": [
+            426.46875,
+            309.671875,
+            347.0625,
+            28.25
+          ]
+        },
+        {
+          "tag": "button",
+          "text": "Count is 0",
+          "r": [
+            539.828125,
+            362.921875,
+            120.34375,
+            33
+          ]
+        },
+        {
+          "tag": "p",
+          "text": "Your questions, answered",
+          "r": [
+            70,
+            542.8125,
+            497.5,
+            26.09375
+          ]
+        },
+        {
+          "tag": "ul",
+          "text": "Explore ViteLearn more",
+          "r": [
+            70,
+            600.90625,
+            497.5,
+            38.09375
+          ]
+        },
+        {
+          "tag": "li",
+          "text": "Explore Vite",
+          "r": [
+            70,
+            600.90625,
+            154.171875,
+            38.09375
+          ]
+        },
+        {
+          "tag": "li",
+          "text": "Learn more",
+          "r": [
+            232.171875,
+            600.90625,
+            138.25,
+            38.09375
+          ]
+        },
+        {
+          "tag": "p",
+          "text": "Join the Vite community",
+          "r": [
+            632.5,
+            542.8125,
+            497.5,
+            26.09375
+          ]
+        },
+        {
+          "tag": "ul",
+          "text": "GitHubDiscordX.comBluesky",
+          "r": [
+            632.5,
+            600.90625,
+            497.5,
+            38.09375
+          ]
+        },
+        {
+          "tag": "li",
+          "text": "GitHub",
+          "r": [
+            632.5,
+            600.90625,
+            103.28125,
+            38.09375
+          ]
+        },
+        {
+          "tag": "li",
+          "text": "Discord",
+          "r": [
+            743.78125,
+            600.90625,
+            109.421875,
+            38.09375
+          ]
+        },
+        {
+          "tag": "li",
+          "text": "X.com",
+          "r": [
+            861.203125,
+            600.90625,
+            99.1875,
+            38.09375
+          ]
+        },
+        {
+          "tag": "li",
+          "text": "Bluesky",
+          "r": [
+            968.390625,
+            600.90625,
+            110.625,
+            38.09375
+          ]
+        }
+      ],
+      "shot": "inroot.png",
+      "files": {
+        "index.html": {
+          "text": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>my-cafe</title>\n  </head>\n  <body>\n    <div id=\"root\">\n      <h1>오늘의 메뉴</h1>\n    </div>\n    <script type=\"module\" src=\"/src/main.tsx\"></script>\n  </body>\n</html>\n",
+          "prettier": "ok"
+        }
+      },
+      "term": "\n> my-cafe@0.0.0 dev\n> vite\n\n\n\u001b[1;1H\u001b[0J\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m123\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n\u001b[2m\u001b[32m  ➜\u001b[39m\u001b[22m\u001b[2m  press \u001b[22m\u001b[1mh + enter\u001b[22m\u001b[2m to show help\u001b[22m\n"
+    },
+    "inrootNojs": {
+      "url": "http://localhost:5173/",
+      "logs": [],
+      "title": "my-cafe",
+      "root": "<div id=\"root\">\n      <h1>오늘의 메뉴</h1>\n    </div>",
+      "body": "\n    <div id=\"root\">\n      <h1>오늘의 메뉴</h1>\n    </div>\n    <script type=\"module\" src=\"/src/main.tsx\"></script>\n  \n\n",
+      "overlay": null,
+      "rects": [
+        {
+          "tag": "div",
+          "text": "오늘의 메뉴",
+          "r": [
+            8,
+            21.4375,
+            1184,
+            44
+          ]
+        },
+        {
+          "tag": "h1",
+          "text": "오늘의 메뉴",
+          "r": [
+            8,
+            21.4375,
+            1184,
+            44
+          ]
+        }
+      ],
+      "shot": "inroot-nojs.png"
+    },
+    "noroot": {
+      "url": "http://localhost:5173/",
+      "logs": [
+        {
+          "kind": "debug",
+          "text": "[vite] connecting...",
+          "loc": {
+            "url": "http://localhost:5173/@vite/client",
+            "line": 933,
+            "column": 8,
+            "lineNumber": 933,
+            "columnNumber": 8
+          }
+        },
+        {
+          "kind": "debug",
+          "text": "[vite] connected.",
+          "loc": {
+            "url": "http://localhost:5173/@vite/client",
+            "line": 1042,
+            "column": 11,
+            "lineNumber": 1042,
+            "columnNumber": 11
+          }
+        },
+        {
+          "kind": "info",
+          "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+          "loc": {
+            "url": "http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=85051dae",
+            "line": 15793,
+            "column": 48,
+            "lineNumber": 15793,
+            "columnNumber": 48
+          }
+        },
+        {
+          "kind": "pageerror",
+          "name": "Error",
+          "text": "Target container is not a DOM element."
+        }
+      ],
+      "title": "my-cafe",
+      "root": "<div id=\"app\"></div>",
+      "body": "\n    <div id=\"app\"></div>\n    <script type=\"module\" src=\"/src/main.tsx\"></script>\n  \n\n",
+      "overlay": null,
+      "rects": [],
+      "shot": "noroot.png",
+      "files": {
+        "index.html": {
+          "text": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>my-cafe</title>\n  </head>\n  <body>\n    <div id=\"app\"></div>\n    <script type=\"module\" src=\"/src/main.tsx\"></script>\n  </body>\n</html>\n",
+          "prettier": "ok"
+        }
+      },
+      "term": "\n> my-cafe@0.0.0 dev\n> vite\n\n\n\u001b[1;1H\u001b[0J\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m170\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n\u001b[2m\u001b[32m  ➜\u001b[39m\u001b[22m\u001b[2m  press \u001b[22m\u001b[1mh + enter\u001b[22m\u001b[2m to show help\u001b[22m\n\u001b[2m2:42:45 PM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mError\u001b[22m: Target container is not a DOM element.\n\u001b[39m > exports.createRoot node_modules/react-dom/cjs/react-dom-client.development.js:31158:14\n > src/main.tsx:6:0\n    4  |  import App from './App.tsx'\n    5  |  \n    6  |  createRoot(document.getElementById('root')!).render(\n       |  ^\n    7  |    <StrictMode>\n    8  |      <App />\n\n"
+    },
+    "noexport": {
+      "url": "http://localhost:5173/",
+      "logs": [
+        {
+          "kind": "debug",
+          "text": "[vite] connecting...",
+          "loc": {
+            "url": "http://localhost:5173/@vite/client",
+            "line": 933,
+            "column": 8,
+            "lineNumber": 933,
+            "columnNumber": 8
+          }
+        },
+        {
+          "kind": "debug",
+          "text": "[vite] connected.",
+          "loc": {
+            "url": "http://localhost:5173/@vite/client",
+            "line": 1042,
+            "column": 11,
+            "lineNumber": 1042,
+            "columnNumber": 11
+          }
+        },
+        {
+          "kind": "pageerror",
+          "name": "SyntaxError",
+          "text": "The requested module '/src/App.tsx' does not provide an export named 'default'"
+        }
+      ],
+      "title": "my-cafe",
+      "root": "<div id=\"root\"></div>",
+      "body": "\n    <div id=\"root\"></div>\n    <script type=\"module\" src=\"/src/main.tsx\"></script>\n  \n\n",
+      "overlay": null,
+      "rects": [
+        {
+          "tag": "div",
+          "text": "",
+          "r": [
+            8,
+            8,
+            1184,
+            0
+          ]
+        }
+      ],
+      "shot": "noexport.png",
+      "files": {
+        "App.tsx": {
+          "text": "function App() {\n  return <h1>우리 카페</h1>;\n}\n",
+          "prettier": "ok"
+        }
+      },
+      "term": "\n> my-cafe@0.0.0 dev\n> vite\n\n\n\u001b[1;1H\u001b[0J\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m173\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n\u001b[2m\u001b[32m  ➜\u001b[39m\u001b[22m\u001b[2m  press \u001b[22m\u001b[1mh + enter\u001b[22m\u001b[2m to show help\u001b[22m\n\u001b[2m2:43:05 PM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[31m[Unhandled error] \u001b[1mSyntaxError\u001b[22m: The requested module '/src/App.tsx' does not provide an export named 'default'\n\u001b[39m\n"
+    },
+    "twoparents": {
+      "url": "http://localhost:5173/",
+      "logs": [
+        {
+          "kind": "error",
+          "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+          "loc": {
+            "url": "http://localhost:5173/src/App.tsx",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "kind": "requestfailed",
+          "text": "net::ERR_ABORTED",
+          "url": "http://localhost:5173/src/App.tsx"
+        },
+        {
+          "kind": "debug",
+          "text": "[vite] connecting...",
+          "loc": {
+            "url": "http://localhost:5173/@vite/client",
+            "line": 933,
+            "column": 8,
+            "lineNumber": 933,
+            "columnNumber": 8
+          }
+        },
+        {
+          "kind": "debug",
+          "text": "[vite] connected.",
+          "loc": {
+            "url": "http://localhost:5173/@vite/client",
+            "line": 1042,
+            "column": 11,
+            "lineNumber": 1042,
+            "columnNumber": 11
+          }
+        }
+      ],
+      "title": "my-cafe",
+      "root": "<div id=\"root\"></div>",
+      "body": "\n    <div id=\"root\"></div>\n    <script type=\"module\" src=\"/src/main.tsx\"></script>\n  \n\n<vite-error-overlay></vite-error-overlay>",
+      "overlay": {
+        "message": "[plugin:vite:oxc] Transform failed with 1 error:\n\n[PARSE_ERROR] Adjacent JSX elements must be wrapped in an enclosing tag.\n   ╭─[ src/App.tsx:4:5 ]\n   │\n 4 │     <p>오늘의 메뉴</p>\n   │     ┬  \n   │     ╰── \n   │ \n   │ Help: Did you want a JSX fragment `<>...</>`?\n───╯",
+        "file": "/Users/haneul/my-cafe/src/App.tsx",
+        "frame": "",
+        "plugin": "[plugin:vite:oxc] "
+      },
+      "rects": [
+        {
+          "tag": "div",
+          "text": "",
+          "r": [
+            8,
+            8,
+            1184,
+            0
+          ]
+        }
+      ],
+      "shot": "twoparents.png",
+      "files": {
+        "App.tsx": {
+          "text": "function App() {\n  return (\n    <h1>우리 카페</h1>\n    <p>오늘의 메뉴</p>\n  )\n}\n\nexport default App\n",
+          "prettier": "[error] ../../../../Users/haneul/my-cafe/src/App.tsx: SyntaxError: JSX expressions must have one parent element. (3:5)"
+        }
+      },
+      "term": "\n> my-cafe@0.0.0 dev\n> vite\n\n\n\u001b[1;1H\u001b[0J\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m157\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n\u001b[2m\u001b[32m  ➜\u001b[39m\u001b[22m\u001b[2m  press \u001b[22m\u001b[1mh + enter\u001b[22m\u001b[2m to show help\u001b[22m\n\n\u001b[1;1H\u001b[0J\u001b[2m2:43:25 PM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31mInternal server error: Transform failed with 1 error:\n\n\u001b[31m[PARSE_ERROR] \u001b[0mAdjacent JSX elements must be wrapped in an enclosing tag.\n   \u001b[38;5;246m╭\u001b[0m\u001b[38;5;246m─\u001b[0m\u001b[38;5;246m[\u001b[0m src/App.tsx:4:5 \u001b[38;5;246m]\u001b[0m\n   \u001b[38;5;246m│\u001b[0m\n \u001b[38;5;246m4 │\u001b[0m \u001b[38;5;249m \u001b[0m\u001b[38;5;249m \u001b[0m\u001b[38;5;249m \u001b[0m\u001b[38;5;249m \u001b[0m<\u001b[38;5;249mp\u001b[0m\u001b[38;5;249m>\u001b[0m\u001b[38;5;249m오\u001b[0m\u001b[38;5;249m늘\u001b[0m\u001b[38;5;249m의\u001b[0m\u001b[38;5;249m \u001b[0m\u001b[38;5;249m메\u001b[0m\u001b[38;5;249m뉴\u001b[0m\u001b[38;5;249m<\u001b[0m\u001b[38;5;249m/\u001b[0m\u001b[38;5;249mp\u001b[0m\u001b[38;5;249m>\u001b[0m\n \u001b[38;5;240m  │\u001b[0m     ┬  \n \u001b[38;5;240m  │\u001b[0m     ╰── \n \u001b[38;5;240m  │\u001b[0m \n \u001b[38;5;240m  │\u001b[0m \u001b[38;5;115mHelp\u001b[0m: Did you want a JSX fragment `<>...</>`?\n\u001b[38;5;246m───╯\u001b[0m\n\u001b[39m\n  Plugin: \u001b[35mvite:oxc\u001b[39m\n  File: \u001b[36m/Users/haneul/my-cafe/src/App.tsx\u001b[39m\n      at transformWithOxc (file:///Users/haneul/my-cafe/node_modules/vite/dist/node/chunks/node.js:7061:19)\n      at TransformPluginContext.transform (file:///Users/haneul/my-cafe/node_modules/vite/dist/node/chunks/node.js:7135:26)\n      at TransformPluginContext.<anonymous> (file:///Users/haneul/my-cafe/node_modules/vite/dist/node/chunks/node.js:34638:27)\n      at EnvironmentPluginContainer.transform (file:///Users/haneul/my-cafe/node_modules/vite/dist/node/chunks/node.js:8581:51)\n      at async loadAndTransform (file:///Users/haneul/my-cafe/node_modules/vite/dist/node/chunks/node.js:19126:26)\n\u001b[2m2:43:25 PM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m Pre-transform error: Transform failed with 1 error:\n\n\u001b[31m[PARSE_ERROR] \u001b[0mAdjacent JSX elements must be wrapped in an enclosing tag.\n   \u001b[38;5;246m╭\u001b[0m\u001b[38;5;246m─\u001b[0m\u001b[38;5;246m[\u001b[0m src/App.tsx:4:5 \u001b[38;5;246m]\u001b[0m\n   \u001b[38;5;246m│\u001b[0m\n \u001b[38;5;246m4 │\u001b[0m \u001b[38;5;249m \u001b[0m\u001b[38;5;249m \u001b[0m\u001b[38;5;249m \u001b[0m\u001b[38;5;249m \u001b[0m<\u001b[38;5;249mp\u001b[0m\u001b[38;5;249m>\u001b[0m\u001b[38;5;249m오\u001b[0m\u001b[38;5;249m늘\u001b[0m\u001b[38;5;249m의\u001b[0m\u001b[38;5;249m \u001b[0m\u001b[38;5;249m메\u001b[0m\u001b[38;5;249m뉴\u001b[0m\u001b[38;5;249m<\u001b[0m\u001b[38;5;249m/\u001b[0m\u001b[38;5;249mp\u001b[0m\u001b[38;5;249m>\u001b[0m\n \u001b[38;5;240m  │\u001b[0m     ┬  \n \u001b[38;5;240m  │\u001b[0m     ╰── \n \u001b[38;5;240m  │\u001b[0m \n \u001b[38;5;240m  │\u001b[0m \u001b[38;5;115mHelp\u001b[0m: Did you want a JSX fragment `<>...</>`?\n\u001b[38;5;246m───╯\u001b[0m\n\n  Plugin: \u001b[35mvite:oxc\u001b[39m\n  File: \u001b[36m/Users/haneul/my-cafe/src/App.tsx\u001b[39m\n"
+    },
+    "cafe": {
+      "url": "http://localhost:5173/",
+      "logs": [
+        {
+          "kind": "debug",
+          "text": "[vite] connecting...",
+          "loc": {
+            "url": "http://localhost:5173/@vite/client",
+            "line": 933,
+            "column": 8,
+            "lineNumber": 933,
+            "columnNumber": 8
+          }
+        },
+        {
+          "kind": "debug",
+          "text": "[vite] connected.",
+          "loc": {
+            "url": "http://localhost:5173/@vite/client",
+            "line": 1042,
+            "column": 11,
+            "lineNumber": 1042,
+            "columnNumber": 11
+          }
+        },
+        {
+          "kind": "info",
+          "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+          "loc": {
+            "url": "http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=85051dae",
+            "line": 15793,
+            "column": 48,
+            "lineNumber": 15793,
+            "columnNumber": 48
+          }
+        }
+      ],
+      "title": "우리 카페",
+      "root": "<div id=\"root\"><main class=\"cafe\"><h1>우리 카페</h1><p>오늘의 메뉴</p><ul><li>아메리카노 4500원</li><li>라떼 5000원</li><li>모카 5500원</li></ul></main></div>",
+      "body": "\n    <div id=\"root\"><main class=\"cafe\"><h1>우리 카페</h1><p>오늘의 메뉴</p><ul><li>아메리카노 4500원</li><li>라떼 5000원</li><li>모카 5500원</li></ul></main></div>\n    <script type=\"module\" src=\"/src/main.tsx\"></script>\n  \n\n",
+      "overlay": null,
+      "rects": [
+        {
+          "tag": "div",
+          "text": "우리 카페오늘의 메뉴아메리카노 4500원라떼 5000원모카 5500원",
+          "r": [
+            37,
+            0,
+            1126,
+            760
+          ]
+        },
+        {
+          "tag": "main",
+          "text": "우리 카페오늘의 메뉴아메리카노 4500원라떼 5000원모카 5500원",
+          "r": [
+            38,
+            0,
+            1124,
+            420.1875
+          ]
+        },
+        {
+          "tag": "h1",
+          "text": "우리 카페",
+          "r": [
+            62,
+            88,
+            1076,
+            26.09375
+          ]
+        },
+        {
+          "tag": "p",
+          "text": "오늘의 메뉴",
+          "r": [
+            62,
+            146.09375,
+            1076,
+            26.09375
+          ]
+        },
+        {
+          "tag": "ul",
+          "text": "아메리카노 4500원라떼 5000원모카 5500원",
+          "r": [
+            62,
+            196.1875,
+            1076,
+            144
+          ]
+        },
+        {
+          "tag": "li",
+          "text": "아메리카노 4500원",
+          "r": [
+            62,
+            196.1875,
+            1076,
+            48
+          ]
+        },
+        {
+          "tag": "li",
+          "text": "라떼 5000원",
+          "r": [
+            62,
+            244.1875,
+            1076,
+            48
+          ]
+        },
+        {
+          "tag": "li",
+          "text": "모카 5500원",
+          "r": [
+            62,
+            292.1875,
+            1076,
+            48
+          ]
+        }
+      ],
+      "shot": "cafe.png",
+      "files": {
+        "App.css": {
+          "text": ".cafe {\n  padding: 56px 24px;\n}\n\n.cafe ul {\n  list-style: none;\n  padding: 0;\n  font-size: 24px;\n  line-height: 2;\n}\n",
+          "prettier": "ok"
+        },
+        "App.tsx": {
+          "text": "import \"./App.css\";\n\nfunction App() {\n  return (\n    <main className=\"cafe\">\n      <h1>우리 카페</h1>\n      <p>오늘의 메뉴</p>\n      <ul>\n        <li>아메리카노 4500원</li>\n        <li>라떼 5000원</li>\n        <li>모카 5500원</li>\n      </ul>\n    </main>\n  );\n}\n\nexport default App;\n",
+          "prettier": "ok"
+        },
+        "index.html": {
+          "text": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>우리 카페</title>\n  </head>\n  <body>\n    <div id=\"root\"></div>\n    <script type=\"module\" src=\"/src/main.tsx\"></script>\n  </body>\n</html>\n",
+          "prettier": "ok"
+        }
+      },
+      "term": "\n> my-cafe@0.0.0 dev\n> vite\n\n\n\u001b[1;1H\u001b[0J\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m252\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n\u001b[2m\u001b[32m  ➜\u001b[39m\u001b[22m\u001b[2m  press \u001b[22m\u001b[1mh + enter\u001b[22m\u001b[2m to show help\u001b[22m\n"
+    },
+    "file": {
+      "url": "file:///Users/haneul/my-cafe/index.html",
+      "logs": [
+        {
+          "kind": "error",
+          "text": "Access to script at 'file:///src/main.tsx' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
+          "loc": {
+            "url": "file:///Users/haneul/my-cafe/index.html",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "kind": "requestfailed",
+          "text": "net::ERR_FAILED",
+          "url": "file:///src/main.tsx"
+        },
+        {
+          "kind": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "loc": {
+            "url": "file:///src/main.tsx",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        }
+      ],
+      "title": "my-cafe",
+      "root": "<div id=\"root\"></div>",
+      "body": "\n    <div id=\"root\"></div>\n    <script type=\"module\" src=\"/src/main.tsx\"></script>\n  \n\n",
+      "overlay": null,
+      "rects": [
+        {
+          "tag": "div",
+          "text": "",
+          "r": [
+            8,
+            8,
+            1184,
+            0
+          ]
+        }
+      ],
+      "shot": "file.png"
+    }
+  },
+  "term": {
+    "dev": "\n> my-cafe@0.0.0 dev\n> vite\n\n\n\u001b[1;1H\u001b[0J\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m151\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n\u001b[2m\u001b[32m  ➜\u001b[39m\u001b[22m\u001b[2m  press \u001b[22m\u001b[1mh + enter\u001b[22m\u001b[2m to show help\u001b[22m\n",
+    "hmr": "\n\u001b[1;1H\u001b[0J\u001b[2m2:41:42 PM\u001b[22m \u001b[36m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[90m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[32mhmr update \u001b[39m\u001b[2m/src/App.tsx\u001b[22m\n",
+    "overlay": "\n\u001b[1;1H\u001b[0J\u001b[2m2:42:03 PM\u001b[22m \u001b[36m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[90m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[32mhmr update \u001b[39m\u001b[2m/src/App.tsx\u001b[22m\n\n\u001b[1;1H\u001b[0J\u001b[2m2:42:03 PM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31mInternal server error: Transform failed with 1 error:\n\n\u001b[31m[PARSE_ERROR] \u001b[0mAdjacent JSX elements must be wrapped in an enclosing tag.\n   \u001b[38;5;246m╭\u001b[0m\u001b[38;5;246m─\u001b[0m\u001b[38;5;246m[\u001b[0m src/App.tsx:4:5 \u001b[38;5;246m]\u001b[0m\n   \u001b[38;5;246m│\u001b[0m\n \u001b[38;5;246m4 │\u001b[0m \u001b[38;5;249m \u001b[0m\u001b[38;5;249m \u001b[0m\u001b[38;5;249m \u001b[0m\u001b[38;5;249m \u001b[0m<\u001b[38;5;249mp\u001b[0m\u001b[38;5;249m>\u001b[0m\u001b[38;5;249m오\u001b[0m\u001b[38;5;249m늘\u001b[0m\u001b[38;5;249m의\u001b[0m\u001b[38;5;249m \u001b[0m\u001b[38;5;249m메\u001b[0m\u001b[38;5;249m뉴\u001b[0m\u001b[38;5;249m<\u001b[0m\u001b[38;5;249m/\u001b[0m\u001b[38;5;249mp\u001b[0m\u001b[38;5;249m>\u001b[0m\n \u001b[38;5;240m  │\u001b[0m     ┬  \n \u001b[38;5;240m  │\u001b[0m     ╰── \n \u001b[38;5;240m  │\u001b[0m \n \u001b[38;5;240m  │\u001b[0m \u001b[38;5;115mHelp\u001b[0m: Did you want a JSX fragment `<>...</>`?\n\u001b[38;5;246m───╯\u001b[0m\n\u001b[39m\n  Plugin: \u001b[35mvite:oxc\u001b[39m\n  File: \u001b[36m/Users/haneul/my-cafe/src/App.tsx\u001b[39m\n      at transformWithOxc (file:///Users/haneul/my-cafe/node_modules/vite/dist/node/chunks/node.js:7061:19)\n      at TransformPluginContext.transform (file:///Users/haneul/my-cafe/node_modules/vite/dist/node/chunks/node.js:7135:26)\n      at TransformPluginContext.<anonymous> (file:///Users/haneul/my-cafe/node_modules/vite/dist/node/chunks/node.js:34638:27)\n      at EnvironmentPluginContainer.transform (file:///Users/haneul/my-cafe/node_modules/vite/dist/node/chunks/node.js:8581:51)\n      at async loadAndTransform (file:///Users/haneul/my-cafe/node_modules/vite/dist/node/chunks/node.js:19126:26)\n      at async viteTransformMiddleware (file:///Users/haneul/my-cafe/node_modules/vite/dist/node/chunks/node.js:19349:20)\n\u001b[2m2:42:03 PM\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[2m[console.error] \u001b[22m[vite] Failed to reload /src/App.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above)\n",
+    "build": "\n> my-cafe@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.4.1 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\n\u001b[32m✓\u001b[0m 20 modules transformed.\nrendering chunks (1)...computing gzip size...\n\u001b[2mdist/\u001b[0m\u001b[32mindex.html                 \u001b[0m\u001b[1;2m  0.45 kB\u001b[0m\u001b[2m │ gzip:  0.29 kB\u001b[0m\n\u001b[2mdist/\u001b[0m\u001b[2massets/\u001b[0m\u001b[32mreact-CHdo91hT.svg  \u001b[0m\u001b[1;2m  4.12 kB\u001b[0m\u001b[2m │ gzip:  2.06 kB\u001b[0m\n\u001b[2mdist/\u001b[0m\u001b[2massets/\u001b[0m\u001b[32mvite-BF8QNONU.svg   \u001b[0m\u001b[1;2m  8.70 kB\u001b[0m\u001b[2m │ gzip:  1.60 kB\u001b[0m\n\u001b[2mdist/\u001b[0m\u001b[2massets/\u001b[0m\u001b[32mhero-CLDdwZDr.png   \u001b[0m\u001b[1;2m 13.05 kB\u001b[0m\n\u001b[2mdist/\u001b[0m\u001b[2massets/\u001b[0m\u001b[35mindex-D64VDMd1.css  \u001b[0m\u001b[1;2m  4.10 kB\u001b[0m\u001b[2m │ gzip:  1.47 kB\u001b[0m\n\u001b[2mdist/\u001b[0m\u001b[2massets/\u001b[0m\u001b[36mindex-C1aSjDV5.js   \u001b[0m\u001b[1;2m221.92 kB\u001b[0m\u001b[2m │ gzip: 69.16 kB\u001b[0m\n\n\u001b[32m✓ built in 152ms\u001b[39m\n",
+    "wrongdir": "\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m \u001b[94mcode\u001b[39m ENOENT\n\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m \u001b[94msyscall\u001b[39m open\n\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m \u001b[94mpath\u001b[39m /Users/haneul/package.json\n\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m \u001b[94merrno\u001b[39m \u001b[33m-2\u001b[39m\n\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m \u001b[94menoent\u001b[39m Could not read package.json: Error: ENOENT: no such file or directory, open '/Users/haneul/package.json'\n\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m \u001b[94menoent\u001b[39m This is related to npm not being able to find a file.\n\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m \u001b[94menoent\u001b[39m\n\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m A complete log of this run can be found in: /Users/haneul/.npm/_logs/2026-12-07T14_43_53_060Z-debug-0.log\n",
+    "port": "\n> my-cafe@0.0.0 dev\n> vite\n\n\n\u001b[1;1H\u001b[0J\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.1\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m129\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m3000\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n\u001b[2m\u001b[32m  ➜\u001b[39m\u001b[22m\u001b[2m  press \u001b[22m\u001b[1mh + enter\u001b[22m\u001b[2m to show help\u001b[22m\n"
+  },
+  "vite": "8.4.1",
+  "react": "19.3.1",
+  "ts": "7.0.2",
+  "chromium": "158.0.8127.88",
+  "tree": [
+    ".",
+    "./.gitignore",
+    "./.oxlintrc.json",
+    "./README.md",
+    "./index.html",
+    "./package-lock.json",
+    "./package.json",
+    "./public",
+    "./public/favicon.svg",
+    "./public/icons.svg",
+    "./src",
+    "./src/App.css",
+    "./src/App.tsx",
+    "./src/assets",
+    "./src/assets/hero.png",
+    "./src/assets/react.svg",
+    "./src/assets/vite.svg",
+    "./src/index.css",
+    "./src/main.tsx",
+    "./tsconfig.app.json",
+    "./tsconfig.json",
+    "./tsconfig.node.json",
+    "./vite.config.ts"
+  ],
+  "files": {
+    "index.html": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>my-cafe</title>\n  </head>\n  <body>\n    <div id=\"root\"></div>\n    <script type=\"module\" src=\"/src/main.tsx\"></script>\n  </body>\n</html>\n",
+    "package.json": "{\n  \"name\": \"my-cafe\",\n  \"private\": true,\n  \"version\": \"0.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"tsc -b && vite build\",\n    \"lint\": \"oxlint\",\n    \"preview\": \"vite preview\"\n  },\n  \"dependencies\": {\n    \"react\": \"^19.3.1\",\n    \"react-dom\": \"^19.3.1\"\n  },\n  \"devDependencies\": {\n    \"@types/node\": \"^26.6.6\",\n    \"@types/react\": \"^19.3.0\",\n    \"@types/react-dom\": \"^19.3.0\",\n    \"@vitejs/plugin-react\": \"^6.3.0\",\n    \"oxlint\": \"^1.94.0\",\n    \"typescript\": \"~7.0.2\",\n    \"vite\": \"^8.4.0\"\n  }\n}\n",
+    "vite.config.ts": "import react from '@vitejs/plugin-react'\nimport { defineConfig } from 'vite'\n\n// https://vite.dev/config/\nexport default defineConfig({\n  plugins: [react()],\n})\n",
+    "tsconfig.json": "{\n  \"files\": [],\n  \"references\": [\n    { \"path\": \"./tsconfig.app.json\" },\n    { \"path\": \"./tsconfig.node.json\" }\n  ]\n}\n",
+    "tsconfig.app.json": "{\n  \"compilerOptions\": {\n    \"tsBuildInfoFile\": \"./node_modules/.tmp/tsconfig.app.tsbuildinfo\",\n    \"target\": \"es2023\",\n    \"lib\": [\"ES2023\", \"DOM\"],\n    \"module\": \"esnext\",\n    \"types\": [\"vite/client\"],\n    \"allowArbitraryExtensions\": true,\n    \"skipLibCheck\": true,\n\n    /* Bundler mode */\n    \"moduleResolution\": \"bundler\",\n    \"allowImportingTsExtensions\": true,\n    \"verbatimModuleSyntax\": true,\n    \"moduleDetection\": \"force\",\n    \"noEmit\": true,\n    \"jsx\": \"react-jsx\",\n\n    /* Linting */\n    \"noUnusedLocals\": true,\n    \"noUnusedParameters\": true,\n    \"erasableSyntaxOnly\": true,\n    \"noFallthroughCasesInSwitch\": true\n  },\n  \"include\": [\"src\"]\n}\n",
+    "tsconfig.node.json": "{\n  \"compilerOptions\": {\n    \"tsBuildInfoFile\": \"./node_modules/.tmp/tsconfig.node.tsbuildinfo\",\n    \"target\": \"es2023\",\n    \"lib\": [\"ES2023\"],\n    \"types\": [\"node\"],\n    \"skipLibCheck\": true,\n\n    /* Bundler mode */\n    \"module\": \"nodenext\",\n    \"allowImportingTsExtensions\": true,\n    \"verbatimModuleSyntax\": true,\n    \"moduleDetection\": \"force\",\n    \"noEmit\": true,\n\n    /* Linting */\n    \"noUnusedLocals\": true,\n    \"noUnusedParameters\": true,\n    \"erasableSyntaxOnly\": true,\n    \"noFallthroughCasesInSwitch\": true\n  },\n  \"include\": [\"vite.config.ts\"]\n}\n",
+    ".gitignore": "# Logs\nlogs\n*.log\nnpm-debug.log*\nyarn-debug.log*\nyarn-error.log*\npnpm-debug.log*\nlerna-debug.log*\n\nnode_modules\ndist\ndist-ssr\n*.local\n\n# Editor directories and files\n.vscode/*\n!.vscode/extensions.json\n.idea\n.DS_Store\n*.suo\n*.ntvs*\n*.njsproj\n*.sln\n*.sw?\n",
+    ".oxlintrc.json": "{\n  \"$schema\": \"./node_modules/oxlint/configuration_schema.json\",\n  \"plugins\": [\"react\", \"typescript\", \"oxc\"],\n  \"rules\": {\n    \"react/rules-of-hooks\": \"error\",\n    \"react/only-export-components\": [\"warn\", { \"allowConstantExport\": true }]\n  }\n}\n",
+    "src/main.tsx": "import { StrictMode } from 'react'\nimport { createRoot } from 'react-dom/client'\nimport './index.css'\nimport App from './App.tsx'\n\ncreateRoot(document.getElementById('root')!).render(\n  <StrictMode>\n    <App />\n  </StrictMode>,\n)\n",
+    "src/App.tsx": "import { useState } from 'react'\nimport heroImg from './assets/hero.png'\nimport reactLogo from './assets/react.svg'\nimport viteLogo from './assets/vite.svg'\nimport './App.css'\n\nfunction App() {\n  const [count, setCount] = useState(0)\n\n  return (\n    <>\n      <section id=\"center\">\n        <div className=\"hero\">\n          <img src={heroImg} className=\"base\" width=\"170\" height=\"179\" alt=\"\" />\n          <img src={reactLogo} className=\"framework\" alt=\"React logo\" />\n          <img src={viteLogo} className=\"vite\" alt=\"Vite logo\" />\n        </div>\n        <div>\n          <h1>Get started</h1>\n          <p>\n            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>\n          </p>\n        </div>\n        <button\n          type=\"button\"\n          className=\"counter\"\n          onClick={() => setCount((count) => count + 1)}\n        >\n          Count is {count}\n        </button>\n      </section>\n\n      <div className=\"ticks\"></div>\n\n      <section id=\"next-steps\">\n        <div id=\"docs\">\n          <svg className=\"icon\" role=\"presentation\" aria-hidden=\"true\">\n            <use href=\"/icons.svg#documentation-icon\"></use>\n          </svg>\n          <h2>Documentation</h2>\n          <p>Your questions, answered</p>\n          <ul>\n            <li>\n              <a href=\"https://vite.dev/\" target=\"_blank\">\n                <img className=\"logo\" src={viteLogo} alt=\"\" />\n                Explore Vite\n              </a>\n            </li>\n            <li>\n              <a href=\"https://react.dev/\" target=\"_blank\">\n                <img className=\"button-icon\" src={reactLogo} alt=\"\" />\n                Learn more\n              </a>\n            </li>\n          </ul>\n        </div>\n        <div id=\"social\">\n          <svg className=\"icon\" role=\"presentation\" aria-hidden=\"true\">\n            <use href=\"/icons.svg#social-icon\"></use>\n          </svg>\n          <h2>Connect with us</h2>\n          <p>Join the Vite community</p>\n          <ul>\n            <li>\n              <a href=\"https://github.com/vitejs/vite\" target=\"_blank\">\n                <svg\n                  className=\"button-icon\"\n                  role=\"presentation\"\n                  aria-hidden=\"true\"\n                >\n                  <use href=\"/icons.svg#github-icon\"></use>\n                </svg>\n                GitHub\n              </a>\n            </li>\n            <li>\n              <a href=\"https://chat.vite.dev/\" target=\"_blank\">\n                <svg\n                  className=\"button-icon\"\n                  role=\"presentation\"\n                  aria-hidden=\"true\"\n                >\n                  <use href=\"/icons.svg#discord-icon\"></use>\n                </svg>\n                Discord\n              </a>\n            </li>\n            <li>\n              <a href=\"https://x.com/vite_js\" target=\"_blank\">\n                <svg\n                  className=\"button-icon\"\n                  role=\"presentation\"\n                  aria-hidden=\"true\"\n                >\n                  <use href=\"/icons.svg#x-icon\"></use>\n                </svg>\n                X.com\n              </a>\n            </li>\n            <li>\n              <a href=\"https://bsky.app/profile/vite.dev\" target=\"_blank\">\n                <svg\n                  className=\"button-icon\"\n                  role=\"presentation\"\n                  aria-hidden=\"true\"\n                >\n                  <use href=\"/icons.svg#bluesky-icon\"></use>\n                </svg>\n                Bluesky\n              </a>\n            </li>\n          </ul>\n        </div>\n      </section>\n\n      <div className=\"ticks\"></div>\n      <section id=\"spacer\"></section>\n    </>\n  )\n}\n\nexport default App\n",
+    "src/index.css": ":root {\n  --text: #6b6375;\n  --text-h: #08060d;\n  --bg: #fff;\n  --border: #e5e4e7;\n  --code-bg: #f4f3ec;\n  --accent: #aa3bff;\n  --accent-bg: rgba(170, 59, 255, 0.1);\n  --accent-border: rgba(170, 59, 255, 0.5);\n  --social-bg: rgba(244, 243, 236, 0.5);\n  --shadow:\n    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;\n\n  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;\n  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;\n  --mono: ui-monospace, Consolas, monospace;\n\n  font: 18px/145% var(--sans);\n  letter-spacing: 0.18px;\n  color-scheme: light dark;\n  color: var(--text);\n  background: var(--bg);\n  font-synthesis: none;\n  text-rendering: optimizeLegibility;\n  -webkit-font-smoothing: antialiased;\n  -moz-osx-font-smoothing: grayscale;\n\n  @media (max-width: 1024px) {\n    font-size: 16px;\n  }\n}\n\n@media (prefers-color-scheme: dark) {\n  :root {\n    --text: #9ca3af;\n    --text-h: #f3f4f6;\n    --bg: #16171d;\n    --border: #2e303a;\n    --code-bg: #1f2028;\n    --accent: #c084fc;\n    --accent-bg: rgba(192, 132, 252, 0.15);\n    --accent-border: rgba(192, 132, 252, 0.5);\n    --social-bg: rgba(47, 48, 58, 0.5);\n    --shadow:\n      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;\n  }\n\n  #social .button-icon {\n    filter: invert(1) brightness(2);\n  }\n}\n\n#root {\n  width: 1126px;\n  max-width: 100%;\n  margin: 0 auto;\n  text-align: center;\n  border-inline: 1px solid var(--border);\n  min-height: 100svh;\n  display: flex;\n  flex-direction: column;\n  box-sizing: border-box;\n}\n\nbody {\n  margin: 0;\n}\n\nh1,\nh2 {\n  font-family: var(--heading);\n  font-weight: 500;\n  color: var(--text-h);\n}\n\nh1 {\n  font-size: 56px;\n  letter-spacing: -1.68px;\n  margin: 32px 0;\n  @media (max-width: 1024px) {\n    font-size: 36px;\n    margin: 20px 0;\n  }\n}\nh2 {\n  font-size: 24px;\n  line-height: 118%;\n  letter-spacing: -0.24px;\n  margin: 0 0 8px;\n  @media (max-width: 1024px) {\n    font-size: 20px;\n  }\n}\np {\n  margin: 0;\n}\n\ncode,\n.counter {\n  font-family: var(--mono);\n  display: inline-flex;\n  border-radius: 4px;\n  color: var(--text-h);\n}\n\ncode {\n  font-size: 15px;\n  line-height: 135%;\n  padding: 4px 8px;\n  background: var(--code-bg);\n}\n",
+    "src/App.css": ".counter {\n  font-size: 16px;\n  padding: 5px 10px;\n  border-radius: 5px;\n  color: var(--accent);\n  background: var(--accent-bg);\n  border: 2px solid transparent;\n  transition: border-color 0.3s;\n  margin-bottom: 24px;\n\n  &:hover {\n    border-color: var(--accent-border);\n  }\n  &:focus-visible {\n    outline: 2px solid var(--accent);\n    outline-offset: 2px;\n  }\n}\n\n.hero {\n  position: relative;\n\n  .base,\n  .framework,\n  .vite {\n    inset-inline: 0;\n    margin: 0 auto;\n  }\n\n  .base {\n    width: 170px;\n    position: relative;\n    z-index: 0;\n  }\n\n  .framework,\n  .vite {\n    position: absolute;\n  }\n\n  .framework {\n    z-index: 1;\n    top: 34px;\n    height: 28px;\n    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)\n      scale(1.4);\n  }\n\n  .vite {\n    z-index: 0;\n    top: 107px;\n    height: 26px;\n    width: auto;\n    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)\n      scale(0.8);\n  }\n}\n\n#center {\n  display: flex;\n  flex-direction: column;\n  gap: 25px;\n  place-content: center;\n  place-items: center;\n  flex-grow: 1;\n\n  @media (max-width: 1024px) {\n    padding: 32px 20px 24px;\n    gap: 18px;\n  }\n}\n\n#next-steps {\n  display: flex;\n  border-top: 1px solid var(--border);\n  text-align: left;\n\n  & > div {\n    flex: 1 1 0;\n    padding: 32px;\n    @media (max-width: 1024px) {\n      padding: 24px 20px;\n    }\n  }\n\n  .icon {\n    margin-bottom: 16px;\n    width: 22px;\n    height: 22px;\n  }\n\n  @media (max-width: 1024px) {\n    flex-direction: column;\n    text-align: center;\n  }\n}\n\n#docs {\n  border-right: 1px solid var(--border);\n\n  @media (max-width: 1024px) {\n    border-right: none;\n    border-bottom: 1px solid var(--border);\n  }\n}\n\n#next-steps ul {\n  list-style: none;\n  padding: 0;\n  display: flex;\n  gap: 8px;\n  margin: 32px 0 0;\n\n  .logo {\n    height: 18px;\n  }\n\n  a {\n    color: var(--text-h);\n    font-size: 16px;\n    border-radius: 6px;\n    background: var(--social-bg);\n    display: flex;\n    padding: 6px 12px;\n    align-items: center;\n    gap: 8px;\n    text-decoration: none;\n    transition: box-shadow 0.3s;\n\n    &:hover {\n      box-shadow: var(--shadow);\n    }\n    .button-icon {\n      height: 18px;\n      width: 18px;\n    }\n  }\n\n  @media (max-width: 1024px) {\n    margin-top: 20px;\n    flex-wrap: wrap;\n    justify-content: center;\n\n    li {\n      flex: 1 1 calc(50% - 8px);\n    }\n\n    a {\n      width: 100%;\n      justify-content: center;\n      box-sizing: border-box;\n    }\n  }\n}\n\n#spacer {\n  height: 88px;\n  border-top: 1px solid var(--border);\n  @media (max-width: 1024px) {\n    height: 48px;\n  }\n}\n\n.ticks {\n  position: relative;\n  width: 100%;\n\n  &::before,\n  &::after {\n    content: '';\n    position: absolute;\n    top: -4.5px;\n    border: 5px solid transparent;\n  }\n\n  &::before {\n    left: 0;\n    border-left-color: var(--border);\n  }\n  &::after {\n    right: 0;\n    border-right-color: var(--border);\n  }\n}\n"
+  },
+  "raw": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <script type=\"module\">import { injectIntoGlobalHook } from \"/@react-refresh\";\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () => {};\nwindow.$RefreshSig$ = () => (type) => type;</script>\n\n    <script type=\"module\" src=\"/@vite/client\"></script>\n\n    <meta charset=\"UTF-8\" />\n    <link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>my-cafe</title>\n  </head>\n  <body>\n    <div id=\"root\"></div>\n    <script type=\"module\" src=\"/src/main.tsx\"></script>\n  </body>\n</html>\n",
+  "mainjs": "const StrictMode = __vite__cjsImport0_react[\"StrictMode\"];const createRoot = __vite__cjsImport1_reactDom_client[\"createRoot\"];const _jsxDEV = __vite__cjsImport4_react_jsxDevRuntime[\"jsxDEV\"];import __vite__cjsImport0_react from \"/node_modules/.vite/deps/react.js?v=85051dae\";\nimport __vite__cjsImport1_reactDom_client from \"/node_modules/.vite/deps/react-dom_client.js?v=85051dae\";\nimport \"/src/index.css\";\nimport App from \"/src/App.tsx\";\nvar _jsxFileName = \"/Users/haneul/my-cafe/src/main.tsx\";\nimport __vite__cjsImport4_react_jsxDevRuntime from \"/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=85051dae\";\ncreateRoot(document.getElementById(\"root\")).render(/* @__PURE__ */ _jsxDEV(StrictMode, { children: /* @__PURE__ */ _jsxDEV(App, {}, void 0, false, {\n\tfileName: _jsxFileName,\n\tlineNumber: 8,\n\tcolumnNumber: 5\n}, this) }, void 0, false, {\n\tfileName: _jsxFileName,\n\tlineNumber: 7,\n\tcolumnNumber: 3\n}, this));\n\n//# sourceMappingURL=data:application/json;base64,eyJtYXBwaW5ncyI6IkFBQUEsU0FBUyxrQkFBa0I7QUFDM0IsU0FBUyxrQkFBa0I7QUFDM0IsT0FBTztBQUNQLE9BQU8sU0FBUzs7O0FBRWhCLFdBQVcsU0FBUyxlQUFlLE1BQU0sQ0FBRSxDQUFDLENBQUMsT0FDM0Msd0JBQUMsWUFBRCxZQUNFLHdCQUFDLEtBQUQsQ0FBTTs7OztTQUNJOzs7O1FBQ2QiLCJuYW1lcyI6W10sInNvdXJjZXMiOlsibWFpbi50c3giXSwidmVyc2lvbiI6Mywic291cmNlc0NvbnRlbnQiOlsiaW1wb3J0IHsgU3RyaWN0TW9kZSB9IGZyb20gJ3JlYWN0J1xuaW1wb3J0IHsgY3JlYXRlUm9vdCB9IGZyb20gJ3JlYWN0LWRvbS9jbGllbnQnXG5pbXBvcnQgJy4vaW5kZXguY3NzJ1xuaW1wb3J0IEFwcCBmcm9tICcuL0FwcC50c3gnXG5cbmNyZWF0ZVJvb3QoZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3Jvb3QnKSEpLnJlbmRlcihcbiAgPFN0cmljdE1vZGU+XG4gICAgPEFwcCAvPlxuICA8L1N0cmljdE1vZGU+LFxuKVxuIl19",
+  "appjs": "import { createHotContext as __vite__createHotContext } from \"/@vite/client\";import.meta.hot = __vite__createHotContext(\"/src/App.tsx\");const useState = __vite__cjsImport0_react[\"useState\"];const _jsxDEV = __vite__cjsImport5_react_jsxDevRuntime[\"jsxDEV\"]; const _Fragment = __vite__cjsImport5_react_jsxDevRuntime[\"Fragment\"];import __vite__cjsImport0_react from \"/node_modules/.vite/deps/react.js?v=85051dae\";\nimport heroImg from \"/src/assets/hero.png?import\";\nimport reactLogo from \"/src/assets/react.svg?import\";\nimport viteLogo from \"/src/assets/vite.svg?import\";\nimport \"/src/App.css\";\nvar _jsxFileName = \"/Users/haneul/my-cafe/src/App.tsx\";\nimport __vite__cjsImport5_react_jsxDevRuntime from \"/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=85051dae\";\nvar _s = $RefreshSig$();\nfunction App() {\n\t_s();\n\tconst [count, setCount] = useState(0);\n\treturn /* @__PURE__ */ _jsxDEV(_Fragment, { children: [\n\t\t/* @__PURE__ */ _jsxDEV(\"section\", {\n\t\t\tid: \"center\",\n\t\t\tchildren: [\n\t\t\t\t/* @__PURE__ */ _jsxDEV(\"div\", {\n\t\t\t\t\tclassName: \"hero\",\n\t\t\t\t\tchildren: [\n\t\t\t\t\t\t/* @__PURE__ */ _jsxDEV(\"img\", {\n\t\t\t\t\t\t\tsrc: heroImg,\n\t\t\t\t\t\t\tclassName: \"base\",\n\t\t\t\t\t\t\twidth: \"170\",\n\t\t\t\t\t\t\theight: \"179\",\n\t\t\t\t\t\t\talt: \"\"\n\t\t\t\t\t\t}, void 0, false, {\n\t\t\t\t\t\t\tfileName: _jsxFileName,\n\t\t\t\t\t\t\tlineNumber: 14,\n\t\t\t\t\t\t\tcolumnNumber: 11\n\t\t\t\t\t\t}, this),\n\t\t\t\t\t\t/* @__PURE__ */ _jsxDEV(\"img\", {\n\t\t\t\t\t\t\tsrc: reactLogo,\n\t\t\t\t\t\t\tclassName: \"framework\",\n\t\t\t\t\t\t\talt: \"React logo\"\n\t\t\t\t\t\t}, void 0, false, {\n\t\t\t\t\t\t\tfileName: _jsxFileName,\n\t\t\t\t\t\t\tlineNumber: 15,\n\t\t\t\t\t\t\tcolumnNumber: 11\n\t\t\t\t\t\t}, this),\n\t\t\t\t\t\t/* @__PURE__ */ _jsxDEV(\"img\", {\n\t\t\t\t\t\t\tsrc: viteLogo,\n\t\t\t\t\t\t\tclassName: \"vite\",\n\t\t\t\t\t\t\talt: \"Vite logo\"\n\t\t\t\t\t\t}, void 0, false, {\n\t\t\t\t\t\t\tfileName: _jsxFileName,\n\t\t\t\t\t\t\tlineNumber: 16,\n\t\t\t\t\t\t\tcolumnNumber: 11\n\t\t\t\t\t\t}, this)\n\t\t\t\t\t]\n\t\t\t\t}, void 0, true, {\n\t\t\t\t\tfileName: _jsxFileName,\n\t\t\t\t\tlineNumber: 13,\n\t\t\t\t\tcolumnNumber: 9\n\t\t\t\t}, this),\n\t\t\t\t/* @__PURE__ */ _jsxDEV(\"div\", { children: [/* @__PURE__ */ _jsxDEV(\"h1\", { children: \"Get started\" }, void 0, false, {\n\t\t\t\t\tfileName: _jsxFileName,\n\t\t\t\t\tlineNumber: 19,\n\t\t\t\t\tcolumnNumber: 11\n\t\t\t\t}, this), /* @__PURE__ */ _jsxDEV(\"p\", { children: [\n\t\t\t\t\t\"Edit \",\n\t\t\t\t\t/* @__PURE__ */ _jsxDEV(\"code\", { children: \"src/App.tsx\" }, void 0, false, {\n\t\t\t\t\t\tfileName: _jsxFileName,\n\t\t\t\t\t\tlineNumber: 21,\n\t\t\t\t\t\tcolumnNumber: 18\n\t\t\t\t\t}, this),\n\t\t\t\t\t\" and save to test \",\n\t\t\t\t\t/* @__PURE__ */ _jsxDEV(\"code\", { children: \"HMR\" }, void 0, false, {\n\t\t\t\t\t\tfileName: _jsxFileName,\n\t\t\t\t\t\tlineNumber: 21,\n\t\t\t\t\t\tcolumnNumber: 60\n\t\t\t\t\t}, this)\n\t\t\t\t] }, void 0, true, {\n\t\t\t\t\tfileName: _jsxFileName,\n\t\t\t\t\tlineNumber: 20,\n\t\t\t\t\tcolumnNumber: 11\n\t\t\t\t}, this)] }, void 0, true, {\n\t\t\t\t\tfileName: _jsxFileName,\n\t\t\t\t\tlineNumber: 18,\n\t\t\t\t\tcolumnNumber: 9\n\t\t\t\t}, this),\n\t\t\t\t/* @__PURE__ */ _jsxDEV(\"button\", {\n\t\t\t\t\ttype: \"button\",\n\t\t\t\t\tclassName: \"counter\",\n\t\t\t\t\tonClick: () => setCount((count) => count + 1),\n\t\t\t\t\tchildren: [\"Count is \", count]\n\t\t\t\t}, void 0, true, {\n\t\t\t\t\tfileName: _jsxFileName,\n\t\t\t\t\tlineNumber: 24,\n\t\t\t\t\tcolumnNumber: 9\n\t\t\t\t}, this)\n\t\t\t]\n\t\t}, void 0, true, {\n\t\t\tfileName: _jsxFileName,\n\t\t\tlineNumber: 12,\n\t\t\tcolumnNumber: 7\n\t\t}, this),\n\t\t/* @__PURE__ */ _jsxDEV(\"div\", { className: \"ticks\" }, void 0, false, {\n\t\t\tfileName: _jsxFileName,\n\t\t\tlineNumber: 33,\n\t\t\tcolumnNumber: 7\n\t\t}, this),\n\t\t/* @__PURE__ */ _jsxDEV(\"section\", {\n\t\t\tid: \"next-steps\",\n\t\t\tchildren: [/* @__PURE__ */ _jsxDEV(\"div\", {\n\t\t\t\tid: \"docs\",\n\t\t\t\tchildren: [\n\t\t\t\t\t/* @__PURE__ */ _jsxDEV(\"svg\", {\n\t\t\t\t\t\tclassName: \"icon\",\n\t\t\t\t\t\trole: \"presentation\",\n\t\t\t\t\t\t\"aria-hidden\": \"true\",\n\t\t\t\t\t\tchildren: /* @__PURE__ */ _jsxDEV(\"use\", { href: \"/icons.svg#documentation-icon\" }, void 0, false, {\n\t\t\t\t\t\t\tfileName: _jsxFileName,\n\t\t\t\t\t\t\tlineNumber: 38,\n\t\t\t\t\t\t\tcolumnNumber: 13\n\t\t\t\t\t\t}, this)\n\t\t\t\t\t}, void 0, false, {\n\t\t\t\t\t\tfileName: _jsxFileName,\n\t\t\t\t\t\tlineNumber: 37,\n\t\t\t\t\t\tcolumnNumber: 11\n\t\t\t\t\t}, this),\n\t\t\t\t\t/* @__PURE__ */ _jsxDEV(\"h2\", { children: \"Documentation\" }, void 0, false, {\n\t\t\t\t\t\tfileName: _jsxFileName,\n\t\t\t\t\t\tlineNumber: 40,\n\t\t\t\t\t\tcolumnNumber: 11\n\t\t\t\t\t}, this),\n\t\t\t\t\t/* @__PURE__ */ _jsxDEV(\"p\", { children: \"Your questions, answered\" }, void 0, false, {\n\t\t\t\t\t\tfileName: _jsxFileName,\n\t\t\t\t\t\tlineNumber: 41,\n\t\t\t\t\t\tcolumnNumber: 11\n\t\t\t\t\t}, this),\n\t\t\t\t\t/* @__PURE__ */ _jsxDEV(\"ul\", { children: [/* @__PURE__ */ _jsxDEV(\"li\", { children: /* @__PURE__ */ _jsxDEV(\"a\", {\n\t\t\t\t\t\thref: \"https://vite.dev/\",\n\t\t\t\t\t\ttarget: \"_blank\",\n\t\t\t\t\t\tchildren: [/* @__PURE__ */ _jsxDEV(\"img\", {\n\t\t\t\t\t\t\tclassName: \"logo\",\n\t\t\t\t\t\t\tsrc: viteLogo,\n\t\t\t\t\t\t\talt: \"\"\n\t\t\t\t\t\t}, void 0, false, {\n\t\t\t\t\t\t\tfileName: _jsxFileName,\n\t\t\t\t\t\t\tlineNumber: 45,\n\t\t\t\t\t\t\tcolumnNumber: 17\n\t\t\t\t\t\t}, this), \"Explore Vite\"]\n\t\t\t\t\t}, void 0, true, {\n\t\t\t\t\t\tfileName: _jsxFileName,\n\t\t\t\t\t\tlineNumber: 44,\n\t\t\t\t\t\tcolumnNumber: 15\n\t\t\t\t\t}, this) }, void 0, false, {\n\t\t\t\t\t\tfileName: _jsxFileName,\n\t\t\t\t\t\tlineNumber: 43,\n\t\t\t\t\t\tcolumnNumber: 13\n\t\t\t\t\t}, this), /* @__PURE__ */ _jsxDEV(\"li\", { children: /* @__PURE__ */ _jsxDEV(\"a\", {\n\t\t\t\t\t\thref: \"https://react.dev/\",\n\t\t\t\t\t\ttarget: \"_blank\",\n\t\t\t\t\t\tchildren: [/* @__PURE__ */ _jsxDEV(\"img\", {\n\t\t\t\t\t\t\tclassName: \"button-icon\",\n\t\t\t\t\t\t\tsrc: reactLogo,\n\t\t\t\t\t\t\talt: \"\"\n\t\t\t\t\t\t}, void 0, false, {\n\t\t\t\t\t\t\tfileName: _jsxFileName,\n\t\t\t\t\t\t\tlineNumber: 51,\n\t\t\t\t\t\t\tcolumnNumber: 17\n\t\t\t\t\t\t}, this), \"Learn more\"]\n\t\t\t\t\t}, void 0, true, {\n\t\t\t\t\t\tfileName: _jsxFileName,\n\t\t\t\t\t\tlineNumber: 50,\n\t\t\t\t\t\tcolumnNumber: 15\n\t\t\t\t\t}, this) }, void 0, false, {\n\t\t\t\t\t\tfileName: _jsxFileName,\n\t\t\t\t\t\tlineNumber: 49,\n\t\t\t\t\t\tcolumnNumber: 13\n\t\t\t\t\t}, this)] }, void 0, true, {\n\t\t\t\t\t\tfileName: _jsxFileName,\n\t\t\t\t\t\tlineNumber: 42,\n\t\t\t\t\t\tcolumnNumber: 11\n\t\t\t\t\t}, this)\n\t\t\t\t]\n\t\t\t}, void 0, true, {\n\t\t\t\tfileName: _jsxFileName,\n\t\t\t\tlineNumber: 36,\n\t\t\t\tcolumnNumber: 9\n\t\t\t}, this), /* @__PURE__ */ _jsxDEV(\"div\", {\n\t\t\t\tid: \"social\",\n\t\t\t\tchildren: [\n\t\t\t\t\t/* @__PURE__ */ _jsxDEV(\"svg\", {\n\t\t\t\t\t\tclassName: \"icon\",\n\t\t\t\t\t\trole: \"presentation\",\n\t\t\t\t\t\t\"aria-hidden\": \"true\",\n\t\t\t\t\t\tchildren: /* @__PURE__ */ _jsxDEV(\"use\", { href: \"/icons.svg#social-icon\" }, void 0, false, {\n\t\t\t\t\t\t\tfileName: _jsxFileName,\n\t\t\t\t\t\t\tlineNumber: 59,\n\t\t\t\t\t\t\tcolumnNumber: 13\n\t\t\t\t\t\t}, this)\n\t\t\t\t\t}, void 0, false, {\n\t\t\t\t\t\tfileName: _jsxFileName,\n\t\t\t\t\t\tlineNumber: 58,\n\t\t\t\t\t\tcolumnNumber: 11\n\t\t\t\t\t}, this),\n\t\t\t\t\t/* @__PURE__ */ _jsxDEV(\"h2\", { children: \"Connect with us\" }, void 0, false, {\n\t\t\t\t\t\tfileName: _jsxFileName,\n\t\t\t\t\t\tlineNumber: 61,\n\t\t\t\t\t\tcolumnNumber: 11\n\t\t\t\t\t}, this),\n\t\t\t\t\t/* @__PURE__ */ _jsxDEV(\"p\", { children: \"Join the Vite community\" }, void 0, false, {\n\t\t\t\t\t\tfileName: _jsxFileName,\n\t\t\t\t\t\tlineNumber: 62,\n\t\t\t\t\t\tcolumnNumber: 11\n\t\t\t\t\t}, this),\n\t\t\t\t\t/* @__PURE__ */ _jsxDEV(\"ul\", { children: [\n\t\t\t\t\t\t/* @__PURE__ */ _jsxDEV(\"li\", { children: /* @__PURE__ */ _jsxDEV(\"a\", {\n\t\t\t\t\t\t\thref: \"https://github.com/vitejs/vite\",\n\t\t\t\t\t\t\ttarget: \"_blank\",\n\t\t\t\t\t\t\tchildren: [/* @__PURE__ */ _jsxDEV(\"svg\", {\n\t\t\t\t\t\t\t\tclassName: \"button-icon\",\n\t\t\t\t\t\t\t\trole: \"presentation\",\n\t\t\t\t\t\t\t\t\"aria-hidden\": \"true\",\n\t\t\t\t\t\t\t\tchildren: /* @__PURE__ */ _jsxDEV(\"use\", { href: \"/icons.svg#github-icon\" }, void 0, false, {\n\t\t\t\t\t\t\t\t\tfileName: _jsxFileName,\n\t\t\t\t\t\t\t\t\tlineNumber: 71,\n\t\t\t\t\t\t\t\t\tcolumnNumber: 19\n\t\t\t\t\t\t\t\t}, this)\n\t\t\t\t\t\t\t}, void 0, false, {\n\t\t\t\t\t\t\t\tfileName: _jsxFileName,\n\t\t\t\t\t\t\t\tlineNumber: 66,\n\t\t\t\t\t\t\t\tcolumnNumber: 17\n\t\t\t\t\t\t\t}, this), \"GitHub\"]\n\t\t\t\t\t\t}, void 0, true, {\n\t\t\t\t\t\t\tfileName: _jsxFileName,\n\t\t\t\t\t\t\tlineNumber: 65,\n\t\t\t\t\t\t\tcolumnNumber: 15\n\t\t\t\t\t\t}, this) }, void 0, false, {\n\t\t\t\t\t\t\tfileName: _jsxFileName,\n\t\t\t\t\t\t\tlineNumber: 64,\n\t\t\t\t\t\t\tcolumnNumber: 13\n\t\t\t\t\t\t}, this),\n\t\t\t\t\t\t/* @__PURE__ */ _jsxDEV(\"li\", { children: /* @__PURE__ */ _jsxDEV(\"a\", {\n\t\t\t\t\t\t\thref: \"https://chat.vite.dev/\",\n\t\t\t\t\t\t\ttarget: \"_blank\",\n\t\t\t\t\t\t\tchildren: [/* @__PURE__ */ _jsxDEV(\"svg\", {\n\t\t\t\t\t\t\t\tclassName: \"button-icon\",\n\t\t\t\t\t\t\t\trole: \"presentation\",\n\t\t\t\t\t\t\t\t\"aria-hidden\": \"true\",\n\t\t\t\t\t\t\t\tchildren: /* @__PURE__ */ _jsxDEV(\"use\", { href: \"/icons.svg#discord-icon\" }, void 0, false, {\n\t\t\t\t\t\t\t\t\tfileName: _jsxFileName,\n\t\t\t\t\t\t\t\t\tlineNumber: 83,\n\t\t\t\t\t\t\t\t\tcolumnNumber: 19\n\t\t\t\t\t\t\t\t}, this)\n\t\t\t\t\t\t\t}, void 0, false, {\n\t\t\t\t\t\t\t\tfileName: _jsxFileName,\n\t\t\t\t\t\t\t\tlineNumber: 78,\n\t\t\t\t\t\t\t\tcolumnNumber: 17\n\t\t\t\t\t\t\t}, this), \"Discord\"]\n\t\t\t\t\t\t}, void 0, true, {\n\t\t\t\t\t\t\tfileName: _jsxFileName,\n\t\t\t\t\t\t\tlineNumber: 77,\n\t\t\t\t\t\t\tcolumnNumber: 15\n\t\t\t\t\t\t}, this) }, void 0, false, {\n\t\t\t\t\t\t\tfileName: _jsxFileName,\n\t\t\t\t\t\t\tlineNumber: 76,\n\t\t\t\t\t\t\tcolumnNumber: 13\n\t\t\t\t\t\t}, this),\n\t\t\t\t\t\t/* @__PURE__ */ _jsxDEV(\"li\", { children: /* @__PURE__ */ _jsxDEV(\"a\", {\n\t\t\t\t\t\t\thref: \"https://x.com/vite_js\",\n\t\t\t\t\t\t\ttarget: \"_blank\",\n\t\t\t\t\t\t\tchildren: [/* @__PURE__ */ _jsxDEV(\"svg\", {\n\t\t\t\t\t\t\t\tclassName: \"button-icon\",\n\t\t\t\t\t\t\t\trole: \"presentation\",\n\t\t\t\t\t\t\t\t\"aria-hidden\": \"true\",\n\t\t\t\t\t\t\t\tchildren: /* @__PURE__ */ _jsxDEV(\"use\", { href: \"/icons.svg#x-icon\" }, void 0, false, {\n\t\t\t\t\t\t\t\t\tfileName: _jsxFileName,\n\t\t\t\t\t\t\t\t\tlineNumber: 95,\n\t\t\t\t\t\t\t\t\tcolumnNumber: 19\n\t\t\t\t\t\t\t\t}, this)\n\t\t\t\t\t\t\t}, void 0, false, {\n\t\t\t\t\t\t\t\tfileName: _jsxFileName,\n\t\t\t\t\t\t\t\tlineNumber: 90,\n\t\t\t\t\t\t\t\tcolumnNumber: 17\n\t\t\t\t\t\t\t}, this), \"X.com\"]\n\t\t\t\t\t\t}, void 0, true, {\n\t\t\t\t\t\t\tfileName: _jsxFileName,\n\t\t\t\t\t\t\tlineNumber: 89,\n\t\t\t\t\t\t\tcolumnNumber: 15\n\t\t\t\t\t\t}, this) }, void 0, false, {\n\t\t\t\t\t\t\tfileName: _jsxFileName,\n\t\t\t\t\t\t\tlineNumber: 88,\n\t\t\t\t\t\t\tcolumnNumber: 13\n\t\t\t\t\t\t}, this),\n\t\t\t\t\t\t/* @__PURE__ */ _jsxDEV(\"li\", { children: /* @__PURE__ */ _jsxDEV(\"a\", {\n\t\t\t\t\t\t\thref: \"https://bsky.app/profile/vite.dev\",\n\t\t\t\t\t\t\ttarget: \"_blank\",\n\t\t\t\t\t\t\tchildren: [/* @__PURE__ */ _jsxDEV(\"svg\", {\n\t\t\t\t\t\t\t\tclassName: \"button-icon\",\n\t\t\t\t\t\t\t\trole: \"presentation\",\n\t\t\t\t\t\t\t\t\"aria-hidden\": \"true\",\n\t\t\t\t\t\t\t\tchildren: /* @__PURE__ */ _jsxDEV(\"use\", { href: \"/icons.svg#bluesky-icon\" }, void 0, false, {\n\t\t\t\t\t\t\t\t\tfileName: _jsxFileName,\n\t\t\t\t\t\t\t\t\tlineNumber: 107,\n\t\t\t\t\t\t\t\t\tcolumnNumber: 19\n\t\t\t\t\t\t\t\t}, this)\n\t\t\t\t\t\t\t}, void 0, false, {\n\t\t\t\t\t\t\t\tfileName: _jsxFileName,\n\t\t\t\t\t\t\t\tlineNumber: 102,\n\t\t\t\t\t\t\t\tcolumnNumber: 17\n\t\t\t\t\t\t\t}, this), \"Bluesky\"]\n\t\t\t\t\t\t}, void 0, true, {\n\t\t\t\t\t\t\tfileName: _jsxFileName,\n\t\t\t\t\t\t\tlineNumber: 101,\n\t\t\t\t\t\t\tcolumnNumber: 15\n\t\t\t\t\t\t}, this) }, void 0, false, {\n\t\t\t\t\t\t\tfileName: _jsxFileName,\n\t\t\t\t\t\t\tlineNumber: 100,\n\t\t\t\t\t\t\tcolumnNumber: 13\n\t\t\t\t\t\t}, this)\n\t\t\t\t\t] }, void 0, true, {\n\t\t\t\t\t\tfileName: _jsxFileName,\n\t\t\t\t\t\tlineNumber: 63,\n\t\t\t\t\t\tcolumnNumber: 11\n\t\t\t\t\t}, this)\n\t\t\t\t]\n\t\t\t}, void 0, true, {\n\t\t\t\tfileName: _jsxFileName,\n\t\t\t\tlineNumber: 57,\n\t\t\t\tcolumnNumber: 9\n\t\t\t}, this)]\n\t\t}, void 0, true, {\n\t\t\tfileName: _jsxFileName,\n\t\t\tlineNumber: 35,\n\t\t\tcolumnNumber: 7\n\t\t}, this),\n\t\t/* @__PURE__ */ _jsxDEV(\"div\", { className: \"ticks\" }, void 0, false, {\n\t\t\tfileName: _jsxFileName,\n\t\t\tlineNumber: 116,\n\t\t\tcolumnNumber: 7\n\t\t}, this),\n\t\t/* @__PURE__ */ _jsxDEV(\"section\", { id: \"spacer\" }, void 0, false, {\n\t\t\tfileName: _jsxFileName,\n\t\t\tlineNumber: 117,\n\t\t\tcolumnNumber: 7\n\t\t}, this)\n\t] }, void 0, true, {\n\t\tfileName: _jsxFileName,\n\t\tlineNumber: 11,\n\t\tcolumnNumber: 5\n\t}, this);\n}\n_s(App, \"oDgYfYHkD9Wkv4hrAPCkI/ev3YU=\");\n_c = App;\nexport default App;\nvar _c;\n$RefreshReg$(_c, \"App\");\nimport * as RefreshRuntime from \"/@react-refresh\";\nconst inWebWorker = typeof WorkerGlobalScope !== 'undefined' && self instanceof WorkerGlobalScope;\nimport * as __vite_react_currentExports from \"/src/App.tsx\";\nif (import.meta.hot && !inWebWorker) {\n  if (!window.$RefreshReg$) {\n    throw new Error(\n      \"@vitejs/plugin-react can't detect preamble. Something is wrong.\"\n    );\n  }\n\n  const currentExports = __vite_react_currentExports;\n  queueMicrotask(() => {\n    RefreshRuntime.registerExportsForReactRefresh(\"/Users/haneul/my-cafe/src/App.tsx\", currentExports);\n    import.meta.hot.accept((nextExports) => {\n      if (!nextExports) return;\n      const invalidateMessage = RefreshRuntime.validateRefreshBoundaryAndEnqueueUpdate(\"/Users/haneul/my-cafe/src/App.tsx\", currentExports, nextExports);\n      if (invalidateMessage) import.meta.hot.invalidate(invalidateMessage);\n    });\n  });\n}\nfunction $RefreshReg$(type, id) { return RefreshRuntime.register(type, \"/Users/haneul/my-cafe/src/App.tsx\" + ' ' + id); }\nfunction $RefreshSig$() { return RefreshRuntime.createSignatureFunctionForTransform(); }\n\n//# sourceMappingURL=data:application/json;base64,eyJtYXBwaW5ncyI6IkFBQUEsU0FBUyxnQkFBZ0I7QUFDekIsT0FBTyxhQUFhO0FBQ3BCLE9BQU8sZUFBZTtBQUN0QixPQUFPLGNBQWM7QUFDckIsT0FBTzs7OztBQUVQLFNBQVMsTUFBTTs7Q0FDYixNQUFNLENBQUMsT0FBTyxZQUFZLFNBQVMsQ0FBQztDQUVwQyxPQUNFO0VBQ0Usd0JBQUMsV0FBRDtHQUFTLElBQUc7YUFBWjtJQUNFLHdCQUFDLE9BQUQ7S0FBSyxXQUFVO2VBQWY7TUFDRSx3QkFBQyxPQUFEO09BQUssS0FBSztPQUFTLFdBQVU7T0FBTyxPQUFNO09BQU0sUUFBTztPQUFNLEtBQUk7TUFBSTs7Ozs7TUFDckUsd0JBQUMsT0FBRDtPQUFLLEtBQUs7T0FBVyxXQUFVO09BQVksS0FBSTtNQUFjOzs7OztNQUM3RCx3QkFBQyxPQUFEO09BQUssS0FBSztPQUFVLFdBQVU7T0FBTyxLQUFJO01BQWE7Ozs7O0tBQ25EOzs7Ozs7SUFDTCx3QkFBQyxPQUFELGFBQ0Usd0JBQUMsTUFBRCxZQUFJLGNBQWU7Ozs7Y0FDbkIsd0JBQUMsS0FBRDtLQUFHO0tBQ0ksd0JBQUMsUUFBRCxZQUFNLGNBQWlCOzs7OztLQUFDO0tBQWtCLHdCQUFDLFFBQUQsWUFBTSxNQUFTOzs7OztJQUM3RDs7OztZQUNBOzs7OztJQUNMLHdCQUFDLFVBQUQ7S0FDRSxNQUFLO0tBQ0wsV0FBVTtLQUNWLGVBQWUsVUFBVSxVQUFVLFFBQVEsQ0FBQztlQUg5QyxDQUlDLGFBQ1csS0FDSjs7Ozs7O0dBQ0Q7Ozs7OztFQUVULHdCQUFDLE9BQUQsRUFBSyxXQUFVLFFBQWE7Ozs7O0VBRTVCLHdCQUFDLFdBQUQ7R0FBUyxJQUFHO2FBQVosQ0FDRSx3QkFBQyxPQUFEO0lBQUssSUFBRztjQUFSO0tBQ0Usd0JBQUMsT0FBRDtNQUFLLFdBQVU7TUFBTyxNQUFLO01BQWUsZUFBWTtnQkFDcEQsd0JBQUMsT0FBRCxFQUFLLE1BQUssZ0NBQXFDOzs7OztLQUM1Qzs7Ozs7S0FDTCx3QkFBQyxNQUFELFlBQUksZ0JBQWlCOzs7OztLQUNyQix3QkFBQyxLQUFELFlBQUcsMkJBQTJCOzs7OztLQUM5Qix3QkFBQyxNQUFELGFBQ0Usd0JBQUMsTUFBRCxZQUNFLHdCQUFDLEtBQUQ7TUFBRyxNQUFLO01BQW9CLFFBQU87Z0JBQW5DLENBQ0Usd0JBQUMsT0FBRDtPQUFLLFdBQVU7T0FBTyxLQUFLO09BQVUsS0FBSTtNQUFJOzs7O2dCQUFDLGNBRTdDOzs7OztjQUNEOzs7O2VBQ0osd0JBQUMsTUFBRCxZQUNFLHdCQUFDLEtBQUQ7TUFBRyxNQUFLO01BQXFCLFFBQU87Z0JBQXBDLENBQ0Usd0JBQUMsT0FBRDtPQUFLLFdBQVU7T0FBYyxLQUFLO09BQVcsS0FBSTtNQUFJOzs7O2dCQUFDLFlBRXJEOzs7OztjQUNEOzs7O2FBQ0Y7Ozs7O0lBQ0Q7Ozs7O2FBQ0wsd0JBQUMsT0FBRDtJQUFLLElBQUc7Y0FBUjtLQUNFLHdCQUFDLE9BQUQ7TUFBSyxXQUFVO01BQU8sTUFBSztNQUFlLGVBQVk7Z0JBQ3BELHdCQUFDLE9BQUQsRUFBSyxNQUFLLHlCQUE4Qjs7Ozs7S0FDckM7Ozs7O0tBQ0wsd0JBQUMsTUFBRCxZQUFJLGtCQUFtQjs7Ozs7S0FDdkIsd0JBQUMsS0FBRCxZQUFHLDBCQUEwQjs7Ozs7S0FDN0Isd0JBQUMsTUFBRDtNQUNFLHdCQUFDLE1BQUQsWUFDRSx3QkFBQyxLQUFEO09BQUcsTUFBSztPQUFpQyxRQUFPO2lCQUFoRCxDQUNFLHdCQUFDLE9BQUQ7UUFDRSxXQUFVO1FBQ1YsTUFBSztRQUNMLGVBQVk7a0JBRVosd0JBQUMsT0FBRCxFQUFLLE1BQUsseUJBQThCOzs7OztPQUNyQzs7OztpQkFBQyxRQUVMOzs7OztlQUNEOzs7OztNQUNKLHdCQUFDLE1BQUQsWUFDRSx3QkFBQyxLQUFEO09BQUcsTUFBSztPQUF5QixRQUFPO2lCQUF4QyxDQUNFLHdCQUFDLE9BQUQ7UUFDRSxXQUFVO1FBQ1YsTUFBSztRQUNMLGVBQVk7a0JBRVosd0JBQUMsT0FBRCxFQUFLLE1BQUssMEJBQStCOzs7OztPQUN0Qzs7OztpQkFBQyxTQUVMOzs7OztlQUNEOzs7OztNQUNKLHdCQUFDLE1BQUQsWUFDRSx3QkFBQyxLQUFEO09BQUcsTUFBSztPQUF3QixRQUFPO2lCQUF2QyxDQUNFLHdCQUFDLE9BQUQ7UUFDRSxXQUFVO1FBQ1YsTUFBSztRQUNMLGVBQVk7a0JBRVosd0JBQUMsT0FBRCxFQUFLLE1BQUssb0JBQXlCOzs7OztPQUNoQzs7OztpQkFBQyxPQUVMOzs7OztlQUNEOzs7OztNQUNKLHdCQUFDLE1BQUQsWUFDRSx3QkFBQyxLQUFEO09BQUcsTUFBSztPQUFvQyxRQUFPO2lCQUFuRCxDQUNFLHdCQUFDLE9BQUQ7UUFDRSxXQUFVO1FBQ1YsTUFBSztRQUNMLGVBQVk7a0JBRVosd0JBQUMsT0FBRCxFQUFLLE1BQUssMEJBQStCOzs7OztPQUN0Qzs7OztpQkFBQyxTQUVMOzs7OztlQUNEOzs7OztLQUNGOzs7OztJQUNEOzs7OztXQUNFOzs7Ozs7RUFFVCx3QkFBQyxPQUFELEVBQUssV0FBVSxRQUFhOzs7OztFQUM1Qix3QkFBQyxXQUFELEVBQVMsSUFBRyxTQUFrQjs7Ozs7Q0FDOUI7Ozs7O0FBRU47OztBQUVBLGVBQWUiLCJuYW1lcyI6W10sInNvdXJjZXMiOlsiQXBwLnRzeCJdLCJ2ZXJzaW9uIjozLCJzb3VyY2VzQ29udGVudCI6WyJpbXBvcnQgeyB1c2VTdGF0ZSB9IGZyb20gJ3JlYWN0J1xuaW1wb3J0IGhlcm9JbWcgZnJvbSAnLi9hc3NldHMvaGVyby5wbmcnXG5pbXBvcnQgcmVhY3RMb2dvIGZyb20gJy4vYXNzZXRzL3JlYWN0LnN2ZydcbmltcG9ydCB2aXRlTG9nbyBmcm9tICcuL2Fzc2V0cy92aXRlLnN2ZydcbmltcG9ydCAnLi9BcHAuY3NzJ1xuXG5mdW5jdGlvbiBBcHAoKSB7XG4gIGNvbnN0IFtjb3VudCwgc2V0Q291bnRdID0gdXNlU3RhdGUoMClcblxuICByZXR1cm4gKFxuICAgIDw+XG4gICAgICA8c2VjdGlvbiBpZD1cImNlbnRlclwiPlxuICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cImhlcm9cIj5cbiAgICAgICAgICA8aW1nIHNyYz17aGVyb0ltZ30gY2xhc3NOYW1lPVwiYmFzZVwiIHdpZHRoPVwiMTcwXCIgaGVpZ2h0PVwiMTc5XCIgYWx0PVwiXCIgLz5cbiAgICAgICAgICA8aW1nIHNyYz17cmVhY3RMb2dvfSBjbGFzc05hbWU9XCJmcmFtZXdvcmtcIiBhbHQ9XCJSZWFjdCBsb2dvXCIgLz5cbiAgICAgICAgICA8aW1nIHNyYz17dml0ZUxvZ299IGNsYXNzTmFtZT1cInZpdGVcIiBhbHQ9XCJWaXRlIGxvZ29cIiAvPlxuICAgICAgICA8L2Rpdj5cbiAgICAgICAgPGRpdj5cbiAgICAgICAgICA8aDE+R2V0IHN0YXJ0ZWQ8L2gxPlxuICAgICAgICAgIDxwPlxuICAgICAgICAgICAgRWRpdCA8Y29kZT5zcmMvQXBwLnRzeDwvY29kZT4gYW5kIHNhdmUgdG8gdGVzdCA8Y29kZT5ITVI8L2NvZGU+XG4gICAgICAgICAgPC9wPlxuICAgICAgICA8L2Rpdj5cbiAgICAgICAgPGJ1dHRvblxuICAgICAgICAgIHR5cGU9XCJidXR0b25cIlxuICAgICAgICAgIGNsYXNzTmFtZT1cImNvdW50ZXJcIlxuICAgICAgICAgIG9uQ2xpY2s9eygpID0+IHNldENvdW50KChjb3VudCkgPT4gY291bnQgKyAxKX1cbiAgICAgICAgPlxuICAgICAgICAgIENvdW50IGlzIHtjb3VudH1cbiAgICAgICAgPC9idXR0b24+XG4gICAgICA8L3NlY3Rpb24+XG5cbiAgICAgIDxkaXYgY2xhc3NOYW1lPVwidGlja3NcIj48L2Rpdj5cblxuICAgICAgPHNlY3Rpb24gaWQ9XCJuZXh0LXN0ZXBzXCI+XG4gICAgICAgIDxkaXYgaWQ9XCJkb2NzXCI+XG4gICAgICAgICAgPHN2ZyBjbGFzc05hbWU9XCJpY29uXCIgcm9sZT1cInByZXNlbnRhdGlvblwiIGFyaWEtaGlkZGVuPVwidHJ1ZVwiPlxuICAgICAgICAgICAgPHVzZSBocmVmPVwiL2ljb25zLnN2ZyNkb2N1bWVudGF0aW9uLWljb25cIj48L3VzZT5cbiAgICAgICAgICA8L3N2Zz5cbiAgICAgICAgICA8aDI+RG9jdW1lbnRhdGlvbjwvaDI+XG4gICAgICAgICAgPHA+WW91ciBxdWVzdGlvbnMsIGFuc3dlcmVkPC9wPlxuICAgICAgICAgIDx1bD5cbiAgICAgICAgICAgIDxsaT5cbiAgICAgICAgICAgICAgPGEgaHJlZj1cImh0dHBzOi8vdml0ZS5kZXYvXCIgdGFyZ2V0PVwiX2JsYW5rXCI+XG4gICAgICAgICAgICAgICAgPGltZyBjbGFzc05hbWU9XCJsb2dvXCIgc3JjPXt2aXRlTG9nb30gYWx0PVwiXCIgLz5cbiAgICAgICAgICAgICAgICBFeHBsb3JlIFZpdGVcbiAgICAgICAgICAgICAgPC9hPlxuICAgICAgICAgICAgPC9saT5cbiAgICAgICAgICAgIDxsaT5cbiAgICAgICAgICAgICAgPGEgaHJlZj1cImh0dHBzOi8vcmVhY3QuZGV2L1wiIHRhcmdldD1cIl9ibGFua1wiPlxuICAgICAgICAgICAgICAgIDxpbWcgY2xhc3NOYW1lPVwiYnV0dG9uLWljb25cIiBzcmM9e3JlYWN0TG9nb30gYWx0PVwiXCIgLz5cbiAgICAgICAgICAgICAgICBMZWFybiBtb3JlXG4gICAgICAgICAgICAgIDwvYT5cbiAgICAgICAgICAgIDwvbGk+XG4gICAgICAgICAgPC91bD5cbiAgICAgICAgPC9kaXY+XG4gICAgICAgIDxkaXYgaWQ9XCJzb2NpYWxcIj5cbiAgICAgICAgICA8c3ZnIGNsYXNzTmFtZT1cImljb25cIiByb2xlPVwicHJlc2VudGF0aW9uXCIgYXJpYS1oaWRkZW49XCJ0cnVlXCI+XG4gICAgICAgICAgICA8dXNlIGhyZWY9XCIvaWNvbnMuc3ZnI3NvY2lhbC1pY29uXCI+PC91c2U+XG4gICAgICAgICAgPC9zdmc+XG4gICAgICAgICAgPGgyPkNvbm5lY3Qgd2l0aCB1czwvaDI+XG4gICAgICAgICAgPHA+Sm9pbiB0aGUgVml0ZSBjb21tdW5pdHk8L3A+XG4gICAgICAgICAgPHVsPlxuICAgICAgICAgICAgPGxpPlxuICAgICAgICAgICAgICA8YSBocmVmPVwiaHR0cHM6Ly9naXRodWIuY29tL3ZpdGVqcy92aXRlXCIgdGFyZ2V0PVwiX2JsYW5rXCI+XG4gICAgICAgICAgICAgICAgPHN2Z1xuICAgICAgICAgICAgICAgICAgY2xhc3NOYW1lPVwiYnV0dG9uLWljb25cIlxuICAgICAgICAgICAgICAgICAgcm9sZT1cInByZXNlbnRhdGlvblwiXG4gICAgICAgICAgICAgICAgICBhcmlhLWhpZGRlbj1cInRydWVcIlxuICAgICAgICAgICAgICAgID5cbiAgICAgICAgICAgICAgICAgIDx1c2UgaHJlZj1cIi9pY29ucy5zdmcjZ2l0aHViLWljb25cIj48L3VzZT5cbiAgICAgICAgICAgICAgICA8L3N2Zz5cbiAgICAgICAgICAgICAgICBHaXRIdWJcbiAgICAgICAgICAgICAgPC9hPlxuICAgICAgICAgICAgPC9saT5cbiAgICAgICAgICAgIDxsaT5cbiAgICAgICAgICAgICAgPGEgaHJlZj1cImh0dHBzOi8vY2hhdC52aXRlLmRldi9cIiB0YXJnZXQ9XCJfYmxhbmtcIj5cbiAgICAgICAgICAgICAgICA8c3ZnXG4gICAgICAgICAgICAgICAgICBjbGFzc05hbWU9XCJidXR0b24taWNvblwiXG4gICAgICAgICAgICAgICAgICByb2xlPVwicHJlc2VudGF0aW9uXCJcbiAgICAgICAgICAgICAgICAgIGFyaWEtaGlkZGVuPVwidHJ1ZVwiXG4gICAgICAgICAgICAgICAgPlxuICAgICAgICAgICAgICAgICAgPHVzZSBocmVmPVwiL2ljb25zLnN2ZyNkaXNjb3JkLWljb25cIj48L3VzZT5cbiAgICAgICAgICAgICAgICA8L3N2Zz5cbiAgICAgICAgICAgICAgICBEaXNjb3JkXG4gICAgICAgICAgICAgIDwvYT5cbiAgICAgICAgICAgIDwvbGk+XG4gICAgICAgICAgICA8bGk+XG4gICAgICAgICAgICAgIDxhIGhyZWY9XCJodHRwczovL3guY29tL3ZpdGVfanNcIiB0YXJnZXQ9XCJfYmxhbmtcIj5cbiAgICAgICAgICAgICAgICA8c3ZnXG4gICAgICAgICAgICAgICAgICBjbGFzc05hbWU9XCJidXR0b24taWNvblwiXG4gICAgICAgICAgICAgICAgICByb2xlPVwicHJlc2VudGF0aW9uXCJcbiAgICAgICAgICAgICAgICAgIGFyaWEtaGlkZGVuPVwidHJ1ZVwiXG4gICAgICAgICAgICAgICAgPlxuICAgICAgICAgICAgICAgICAgPHVzZSBocmVmPVwiL2ljb25zLnN2ZyN4LWljb25cIj48L3VzZT5cbiAgICAgICAgICAgICAgICA8L3N2Zz5cbiAgICAgICAgICAgICAgICBYLmNvbVxuICAgICAgICAgICAgICA8L2E+XG4gICAgICAgICAgICA8L2xpPlxuICAgICAgICAgICAgPGxpPlxuICAgICAgICAgICAgICA8YSBocmVmPVwiaHR0cHM6Ly9ic2t5LmFwcC9wcm9maWxlL3ZpdGUuZGV2XCIgdGFyZ2V0PVwiX2JsYW5rXCI+XG4gICAgICAgICAgICAgICAgPHN2Z1xuICAgICAgICAgICAgICAgICAgY2xhc3NOYW1lPVwiYnV0dG9uLWljb25cIlxuICAgICAgICAgICAgICAgICAgcm9sZT1cInByZXNlbnRhdGlvblwiXG4gICAgICAgICAgICAgICAgICBhcmlhLWhpZGRlbj1cInRydWVcIlxuICAgICAgICAgICAgICAgID5cbiAgICAgICAgICAgICAgICAgIDx1c2UgaHJlZj1cIi9pY29ucy5zdmcjYmx1ZXNreS1pY29uXCI+PC91c2U+XG4gICAgICAgICAgICAgICAgPC9zdmc+XG4gICAgICAgICAgICAgICAgQmx1ZXNreVxuICAgICAgICAgICAgICA8L2E+XG4gICAgICAgICAgICA8L2xpPlxuICAgICAgICAgIDwvdWw+XG4gICAgICAgIDwvZGl2PlxuICAgICAgPC9zZWN0aW9uPlxuXG4gICAgICA8ZGl2IGNsYXNzTmFtZT1cInRpY2tzXCI+PC9kaXY+XG4gICAgICA8c2VjdGlvbiBpZD1cInNwYWNlclwiPjwvc2VjdGlvbj5cbiAgICA8Lz5cbiAgKVxufVxuXG5leHBvcnQgZGVmYXVsdCBBcHBcbiJdfQ==",
+  "hello": "function App() {\n  return <h1>우리 카페</h1>;\n}\n\nexport default App;\n",
+  "hmrSamePage": true,
+  "overlayHmr": {
+    "message": "[plugin:vite:oxc] Transform failed with 1 error:\n\n[PARSE_ERROR] Adjacent JSX elements must be wrapped in an enclosing tag.\n   ╭─[ src/App.tsx:4:5 ]\n   │\n 4 │     <p>오늘의 메뉴</p>\n   │     ┬  \n   │     ╰── \n   │ \n   │ Help: Did you want a JSX fragment `<>...</>`?\n───╯",
+    "file": "/Users/haneul/my-cafe/src/App.tsx",
+    "frame": "",
+    "plugin": "[plugin:vite:oxc] ",
+    "tip": "Click outside, press Esc key, or fix the code to dismiss.You can also disable this overlay by setting server.hmr.overlay to false in vite.config.ts."
+  },
+  "dist": [
+    "dist/assets/hero-CLDdwZDr.png",
+    "dist/assets/index-C1aSjDV5.js",
+    "dist/assets/index-D64VDMd1.css",
+    "dist/assets/react-CHdo91hT.svg",
+    "dist/assets/vite-BF8QNONU.svg",
+    "dist/favicon.svg",
+    "dist/icons.svg",
+    "dist/index.html"
+  ],
+  "distIndex": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>my-cafe</title>\n    <script type=\"module\" crossorigin src=\"/assets/index-C1aSjDV5.js\"></script>\n    <link rel=\"stylesheet\" crossorigin href=\"/assets/index-D64VDMd1.css\">\n  </head>\n  <body>\n    <div id=\"root\"></div>\n  </body>\n</html>\n",
+  "port": {
+    "vite.config.ts": {
+      "text": "import react from \"@vitejs/plugin-react\";\nimport { defineConfig } from \"vite\";\n\n// https://vite.dev/config/\nexport default defineConfig({\n  plugins: [react()],\n  server: { port: 3000 },\n});\n",
+      "prettier": "ok"
+    }
+  }
+}

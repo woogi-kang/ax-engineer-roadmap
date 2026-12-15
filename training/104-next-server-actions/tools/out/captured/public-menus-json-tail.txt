@@ -1,0 +1,16 @@
+  },
+  {
+    "id": 5,
+    "name": "공짜커피",
+    "price": -4500,
+    "soldOut": false,
+    "image": "/images/new.jpg"
+  },
+  {
+    "id": 6,
+    "name": "",
+    "price": null,
+    "soldOut": false,
+    "image": "/images/new.jpg"
+  }
+]

@@ -1,0 +1,120 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "101-next-metadata 덱의 터미널 화면",
+ "cells": [
+  {
+   "id": "s1-about-head",
+   "page": 7,
+   "title": "/about HTML head의 title과 description 확인하기",
+   "part": "2. 가장 작은 예제",
+   "steps": [
+    {
+     "cmd": "curl -s http://localhost:3000/about | grep -oE '<title>[^<]+</title>|<meta name=\"description\"[^>]+>'",
+     "cwd": "~/next-cafe",
+     "out": [
+      "<title>가게 소개 | 우리 카페</title>",
+      "<meta name=\"description\" content=\"작은 동네 카페예요. 원두는 매일 아침 볶아요\"/>"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2-template-dynamic",
+   "page": 10,
+   "title": "title.template과 generateMetadata 결과 비교하기",
+   "part": "3. 하나씩 보기",
+   "steps": [
+    {
+     "cmd": "for p in / /menu /menu/3 /menu/9; do echo \"$p -> $(curl -s http://localhost:3000$p | grep -oE '<title>[^<]+</title>')\"; done",
+     "cwd": "~/next-cafe",
+     "out": [
+      "/ -> <title>우리 카페</title>",
+      "/menu -> <title>메뉴 | 우리 카페</title>",
+      "/menu/3 -> <title>모카 | 우리 카페</title>",
+      "/menu/9 -> <title>없는 메뉴 | 우리 카페</title>"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3-og-icon",
+   "page": 12,
+   "title": "opengraph-image.png와 icon.png 메타 태그 확인하기",
+   "part": "3. 하나씩 보기",
+   "steps": [
+    {
+     "cmd": "ls app/*.png",
+     "cwd": "~/next-cafe",
+     "out": [
+      "app/icon.png",
+      "app/opengraph-image.png"
+     ]
+    },
+    {
+     "cmd": "curl -s http://localhost:3000/menu/3 | grep -oE '<meta property=\"og:(title|description|image)\"[^>]+>'",
+     "cwd": "~/next-cafe",
+     "out": [
+      "<meta property=\"og:title\" content=\"모카 | 우리 카페\"/>",
+      "<meta property=\"og:description\" content=\"모카 5500원이에요\"/>",
+      "<meta property=\"og:image\" content=\"http://localhost:3000/opengraph-image.png\"/>"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s4-sitemap-robots",
+   "page": 15,
+   "title": "/sitemap.xml과 /robots.txt 응답 확인하기",
+   "part": "3. 하나씩 보기",
+   "steps": [
+    {
+     "cmd": "curl -s http://localhost:3000/sitemap.xml | grep -oE '<loc>[^<]+</loc>'",
+     "cwd": "~/next-cafe",
+     "out": [
+      "<loc>http://localhost:3000</loc>",
+      "<loc>http://localhost:3000/menu</loc>",
+      "<loc>http://localhost:3000/about</loc>",
+      "<loc>http://localhost:3000/menu/1</loc>",
+      "<loc>http://localhost:3000/menu/2</loc>",
+      "<loc>http://localhost:3000/menu/3</loc>",
+      "<loc>http://localhost:3000/menu/4</loc>"
+     ]
+    },
+    {
+     "cmd": "curl -s http://localhost:3000/robots.txt",
+     "cwd": "~/next-cafe",
+     "out": [
+      "User-Agent: *",
+      "Allow: /",
+      "Disallow: /api/",
+      "",
+      "Sitemap: http://localhost:3000/sitemap.xml"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s5-kiosk-noindex",
+   "page": 24,
+   "title": "키오스크 noindex 설정과 data/site.ts 확인하기",
+   "part": "6. 실제 상황",
+   "steps": [
+    {
+     "cmd": "curl -s http://localhost:3000/kiosk | grep -oE '<meta name=\"robots\"[^>]+>'",
+     "cwd": "~/next-cafe",
+     "out": [
+      "<meta name=\"robots\" content=\"noindex\"/>"
+     ]
+    },
+    {
+     "cmd": "cat data/site.ts",
+     "cwd": "~/next-cafe",
+     "out": [
+      "export const siteUrl = \"http://localhost:3000\";"
+     ]
+    }
+   ]
+  }
+ ]
+}

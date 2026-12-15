@@ -1,0 +1,27 @@
+/* 로드맵(/roadmap/). 폭은 .main이 정해요. */
+.rm-jump { display: flex; flex-wrap: wrap; gap: 0 var(--sp-6); margin: calc(-1 * var(--sp-6)) 0 0; }
+.rm-jump a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--fs-ui); font-weight: var(--fw-semibold); color: var(--ac); }
+.rm-jump a:hover { text-decoration: underline; }
+
+/* 상황별 경로 */
+.rm-paths { margin-top: var(--sp-10); }
+.rm-path { border-top: 1px solid var(--line); padding: var(--sp-5) 0; max-width: var(--w-text); }
+.rm-path:last-child { border-bottom: 1px solid var(--line); }
+.rm-path h3 { margin: 0; }
+.rm-path p { margin-top: var(--sp-1); font-size: var(--fs-ui); line-height: var(--lh-body); color: var(--sub); }
+.rm-path ol { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--sp-2); margin: var(--sp-2) 0 0; padding: 0; list-style: none; }
+.rm-path li { display: flex; align-items: center; gap: var(--sp-2); color: var(--mute); }
+.rm-path li svg { width: 14px; height: 14px; }
+.rm-path a { display: inline-flex; align-items: center; min-height: 36px; font-size: var(--fs-ui); font-weight: var(--fw-semibold); color: var(--ac); }
+.rm-path a:hover { text-decoration: underline; }
+
+/* 다섯 단계 */
+#stages { scroll-margin-top: var(--sp-2); }
+.rm .sec > .lede { margin-top: var(--sp-2); }
+.rm .sec > .rm-jump { margin-top: var(--sp-2); }
+.rm-stage { margin-top: var(--sp-8); scroll-margin-top: var(--sp-2); }
+.rm-stage h3 { margin: 0 0 var(--sp-3); font-size: var(--fs-h3); font-weight: var(--fw-bold); }
+.rm-sno { color: var(--mute); font-weight: var(--fw-semibold); font-variant-numeric: tabular-nums; margin-right: var(--sp-1); }
+.rm .row .no { min-width: 3ch; }
+.rm-checks { margin: var(--sp-2) 0 0; padding-left: var(--sp-5); }
+.rm-checks li { margin: var(--sp-1) 0; }

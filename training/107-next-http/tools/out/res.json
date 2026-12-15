@@ -1,0 +1,1604 @@
+{
+ "curl": {
+  "before_menus": {
+   "cmd": "curl -i -X POST http://localhost:3000/api/menus -H \"Content-Type: application/json\" -d '{\"customer\":\"하늘\",\"items\":[{\"menuId\":1,\"qty\":2}]}'",
+   "out": "HTTP/1.1 405 Method Not Allowed\nvary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch\nDate: Tue, 15 Dec 2026 05:02:49 GMT\nConnection: keep-alive\nKeep-Alive: timeout=5\nTransfer-Encoding: chunked\n\n",
+   "err": ""
+  },
+  "before_orders": {
+   "cmd": "curl -i -X POST http://localhost:3000/api/orders -H \"Content-Type: application/json\" -d '{\"customer\":\"하늘\",\"items\":[{\"menuId\":1,\"qty\":2}]}'",
+   "out": "HTTP/1.1 404 Not Found\nCache-Control: no-store\nVary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding\nX-Powered-By: Next.js\nContent-Type: text/html; charset=utf-8\nDate: Tue, 15 Dec 2026 05:02:52 GMT\nConnection: keep-alive\nKeep-Alive: timeout=5\nTransfer-Encoding: chunked\n\n<!DOCTYPE html><html lang=\"ko\" class=\"h-full antialiased\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"stylesheet\" href=\"/_next/static/chunks/%5Broot-of-the-server%5D__0-7-3n4jp91_6._.css\" data-precedence=\"next_static/chunks/[root-of-the-server]__0-7-3n4jp91_6._.css\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_0e27i7-3y4qvy._.js\"/><script src=\"/_next/static/chunks/node_modules_next_dist_compiled_next-devtools_index_090k2jmam7qwg.js\" async=\"\"></script><script src=\"/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js\" async=\"\"></script><script src=\"/_next/static/chunks/1q96_modules_next_dist_compiled_react-dom_cjs_react-dom_development_1sqry0_53krp4.js\" async=\"\"></script><script src=\"/_next/static/chunks/node_modules_next_dist_compiled_react-dom_1qbtdezxzgjrw._.js\" async=\"\"></script><script src=\"/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js\" async=\"\"></script><script src=\"/_next/static/chunks/node_modules_next_dist_compiled_0b8pxyeiy7d15._.js\" async=\"\"></script><script src=\"/_next/static/chunks/node_modules_next_dist_client_0z3830vciduov._.js\" async=\"\"></script><script src=\"/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js\" async=\"\"></script><script src=\"/_next/static/chunks/node_modules_%40swc_helpers_cjs_1r9vbqwj2323d._.js\" async=\"\"></script><script src=\"/_next/static/chunks/_1anvha4rlo79g._.js\" async=\"\"></script><script src=\"/_next/static/chunks/turbopack-_0s0pk1o31ix7q._.js\" async=\"\"></script><script src=\"/_next/static/chunks/_18x7jxupx5rou._.js\" async=\"\"></script><script src=\"/_next/static/chunks/node_modules_next_dist_1m98q_e-5n--p._.js\" async=\"\"></script><meta name=\"robots\" content=\"noindex\"/><title>우리 카페</title><meta name=\"description\" content=\"매일 9시부터 21시까지 여는 동네 카페예요. 원두는 매일 아침 볶아요\"/><meta property=\"og:title\" content=\"우리 카페\"/><meta property=\"og:description\" content=\"매일 9시부터 21시까지 여는 동네 카페예요. 원두는 매일 아침 볶아요\"/><meta property=\"og:image\" content=\"http://localhost:3000/opengraph-image.png?opengraph-image.3td-p0yb1-6fy.png\"/><meta property=\"og:image:type\" content=\"image/png\"/><meta property=\"og:image:width\" content=\"1200\"/><meta property=\"og:image:height\" content=\"630\"/><meta name=\"twitter:card\" content=\"summary_large_image\"/><meta name=\"twitter:title\" content=\"우리 카페\"/><meta name=\"twitter:description\" content=\"매일 9시부터 21시까지 여는 동네 카페예요. 원두는 매일 아침 볶아요\"/><meta name=\"twitter:image\" content=\"http://localhost:3000/opengraph-image.png?opengraph-image.3td-p0yb1-6fy.png\"/><meta name=\"twitter:image:type\" content=\"image/png\"/><meta name=\"twitter:image:width\" content=\"1200\"/><meta name=\"twitter:image:height\" content=\"630\"/><link rel=\"icon\" href=\"/icon.png?icon.2n8w2-vcl30nf.png\" sizes=\"512x512\" type=\"image/png\"/><meta name=\"next-size-adjust\" content=\"\"/><script src=\"/_next/static/chunks/node_modules_next_dist_build_polyfills_polyfill-nomodule.js\" noModule=\"\"></script></head><body class=\"noto_sans_kr_35c75dee-module__bzpf7q__className min-h-full flex flex-col\"><div hidden=\"\"><!--$--><!--/$--></div><nav class=\"flex gap-6 bg-amber-900 px-10 py-4 text-lg font-bold text-white\"><a href=\"/\">홈</a><a href=\"/menu\">메뉴</a><a href=\"/about\">소개</a><a href=\"/admin\">관리</a></nav><!--&--><!--&--><main class=\"p-10\"><p class=\"text-xl font-bold text-amber-900\">없는 주소예요.</p><a class=\"mt-4 inline-block text-amber-800 underline\" href=\"/\">홈으로</a></main><!--$--><!--/$--><!--/&--><!--/&--><script id=\"_R_\">self.__next_r=\"_Np9zU7tHKvzMQUZumu5b\";var __nextHmrInitialVersion=\"0\";;if(document.cookie.indexOf('next-instant-navigation-testing=')>-1){self.__next_instant_test=fetch(location.pathname+'?_rsc=xhdorIanPcIpYSsE',{credentials:'same-origin',headers:{'rsc':'1','next-router-prefetch':'1','next-router-segment-prefetch':'/_full'}})}</script><script src=\"/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_0e27i7-3y4qvy._.js\" async=\"\"></script><script>(self.__next_f=self.__next_f||[]).push([0])</script><script>self.__next_f.push([1,\"7:\\\"[project]/node_modules/next/dist/next-devtools/userspace/app/segment-explorer-node.js [app-client] (ecmascript)\\\"\\n8:\\\"/_next/static/chunks/node_modules_next_dist_1m98q_e-5n--p._.js\\\"\\n9:\\\"/_next/static/chunks/_18x7jxupx5rou._.js\\\"\\na:I[\\\"$7\\\",[\\\"$8\\\",\\\"$9\\\"],\\\"SegmentViewNode\\\"]\\nc:\\\"$Sreact.fragment\\\"\\n23:\\\"[project]/node_modules/next/dist/client/app-dir/link.js [app-client] (ecmascript)\\\"\\n24:I[\\\"$23\\\",[\\\"$8\\\",\\\"$9\\\"],\\\"\\\"]\\n35:\\\"[project]/node_modules/next/dist/client/components/layout-router.js [app-client] (ecmascript)\\\"\\n36:I[\\\"$35\\\",[\\\"$8\\\",\\\"$9\\\"],\\\"default\\\"]\\n38:\\\"[project]/node_modules/next/dist/client/components/render-from-template-context.js [app-client] (ecmascript)\\\"\\n39:I[\\\"$38\\\",[\\\"$8\\\",\\\"$9\\\"],\\\"default\\\"]\\n63:\\\"[project]/node_modules/next/dist/lib/framework/boundary-components.js [app-client] (ecmascript)\\\"\\n64:I[\\\"$63\\\",[\\\"$8\\\",\\\"$9\\\"],\\\"OutletBoundary\\\"]\\n66:\\\"$Sreact.suspense\\\"\\n74:\\\"ViewportBoundary\\\"\\n75:I[\\\"$63\\\",[\\\"$8\\\",\\\"$9\\\"],\\\"$74\\\"]\\n7e:\\\"MetadataBoundary\\\"\\n7f:I[\\\"$63\\\",[\\\"$8\\\",\\\"$9\\\"],\\\"$7e\\\"]\\n8b:\\\"[project]/node_modules/next/dist/client/components/builtin/global-error.js [app-client] (ecmascript)\\\"\\n8c:I[\\\"$8b\\\",[\\\"$8\\\",\\\"$9\\\"],\\\"default\\\",1]\\n:HL[\\\"/_next/static/chunks/%5Broot-of-the-server%5D__0-7-3n4jp91_6._.css\\\",\\\"style\\\"]\\n1:D\\\"$4\\\"\\n1:D\\\"$2\\\"\\n1:D\\\"$5\\\"\\n1:null\\nf:D\\\"$19\\\"\\nf:D\\\"$10\\\"\\nf:D\\\"$1b\\\"\\n1e:D\\\"$20\\\"\\n1e:D\\\"$1f\\\"\\n1e:D\\\"$22\\\"\\n1e:[\\\"$\\\",\\\"$L24\\\",null,{\\\"href\\\":\\\"/\\\",\\\"children\\\":\\\"홈\\\"},\\\"$1f\\\",\\\"$21\\\",1]\\n25:D\\\"$27\\\"\\n25:D\\\"$26\\\"\\n25:D\\\"$29\\\"\\n25:[\\\"$\\\",\\\"$L24\\\",null,{\\\"href\\\":\\\"/menu\\\",\\\"children\\\":\\\"메뉴\\\"},\\\"$26\\\",\\\"$28\\\",1]\\n2a:D\\\"$2c\\\"\\n2a:D\\\"$2b\\\"\\n2a:D\\\"$2e\\\"\\n2a:[\\\"$\\\",\\\"$L24\\\",null,{\\\"href\\\":\\\"/about\\\",\\\"children\\\":\\\"소개\\\"},\\\"$2b\\\",\\\"$2d\\\",1]\\n2f:D\\\"$31\\\"\\n2f:D\\\"$30\\\"\\n2f:D\\\"$33\\\"\\n2f:[\\\"$\\\",\\\"$L24\\\",null,{\\\"href\\\":\\\"/admin\\\",\\\"children\\\":\\\"관리\\\"},\\\"$30\\\",\\\"$32\\\",1]\\n3b:D\\\"$3d\\\"\\n3b:D\\\"$3c\\\"\\n3b:D\\\"$3f\\\"\\n41:D\\\"$43\\\"\\n41:D\\\"$42\\\"\\n41:D\\\"$45\\\"\\n41:[\\\"$\\\",\\\"$L24\\\",null,{\\\"href\\\":\\\"/\\\",\\\"className\\\":\\\"mt-4 inline-block text-amber-800 underline\\\",\\\"children\\\":\\\"홈으로\\\"},\\\"$42\\\",\\\"$44\\\",1]\\n3b:[\\\"$\\\",\\\"main\\\",null,{\\\"className\\\":\\\"p-10\\\",\\\"children\\\":[[\\\"$\\\",\\\"p\\\",null,{\\\"className\\\":\\\"text-xl font-bold text-amber-900\\\",\\\"children\\\":\\\"없는 주소예요.\\\"},\\\"$3c\\\",\\\"$40\\\",1],\\\"$41\\\"]},\\\"$3c\\\",\\\"$3e\\\",1]\\nf:[\\\"$\\\",\\\"html\\\",null,{\\\"lang\\\":\\\"ko\\\",\\\"className\\\":\\\"h-full antialiased\\\",\\\"children\\\":[\\\"$\\\",\\\"body\\\",null,{\\\"className\\\":\\\"noto_sans_kr_35c75dee-module__bzpf7q__className min-h-full flex flex-col\\\",\\\"children\\\":[[\\\"$\\\",\\\"nav\\\",null,{\\\"className\\\":\\\"flex gap-6 bg-amber-900 px-10 py-4 text-lg font-bold text-white\\\",\\\"children\\\":[\\\"$1e\\\",\\\"$25\\\",\\\"$2a\\\",\\\"$2f\\\"]},\\\"$10\\\",\\\"$1d\\\",1],[\\\"$\\\",\\\"$L36\\\",null,{\\\"parallelRouterKey\\\":\\\"children\\\",\\\"error\\\":\\\"$undefined\\\",\\\"errorStyles\\\":\\\"$undefined\\\",\\\"errorScripts\\\":\\\"$undefined\\\",\\\"template\\\":[\\\"$\\\",\\\"$L39\\\",null,{},null,\\\"$37\\\",1],\\\"templateStyles\\\":\\\"$undefined\\\",\\\"templateScripts\\\":\\\"$undefined\\\",\\\"notFound\\\":[\\\"$\\\",\\\"$La\\\",\\\"c-not-found\\\",{\\\"type\\\":\\\"not-found\\\",\\\"pagePath\\\":\\\"not-found.tsx\\\",\\\"children\\\":[\\\"$3b\\\",[]]},null,\\\"$3a\\\",0],\\\"forbidden\\\":\\\"$undefined\\\",\\\"unauthorized\\\":\\\"$undefined\\\",\\\"segmentViewBoundaries\\\":[[\\\"$\\\",\\\"$La\\\",null,{\\\"type\\\":\\\"boundary:not-found\\\",\\\"pagePath\\\":\\\"not-found.tsx@boundary\\\"},null,\\\"$46\\\",1],\\\"$undefined\\\",\\\"$undefined\\\",[\\\"$\\\",\\\"$La\\\",null,{\\\"type\\\":\\\"boundary:global-error\\\",\\\"pagePath\\\":\\\"__next_builtin__global-error.js\\\"},null,\\\"$47\\\",1]]},null,\\\"$34\\\",1]]},\\\"$10\\\",\\\"$1c\\\",1]},\\\"$10\\\",\\\"$1a\\\",1]\\n4c:X\\n50:D\\\"$54\\\"\\n50:D\\\"$51\\\"\\n50:D\\\"$56\\\"\\n58:D\\\"$5a\\\"\\n58:D\\\"$59\\\"\\n58:D\\\"$5c\\\"\\n58:[\\\"$\\\",\\\"$L24\\\",null,{\\\"href\\\":\\\"/\\\",\\\"className\\\":\\\"mt-4 inline-block text-amber-800 underline\\\",\\\"children\\\":\\\"홈으로\\\"},\\\"$59\\\",\\\"$5b\\\",1]\\n50:[\\\"$\\\",\\\"main\\\",null,{\\\"className\\\":\\\"p-10\\\",\\\"children\\\":[[\\\"$\\\",\\\"p\\\",null,{\\\"className\\\":\\\"text-xl font-bold text-amber-900\\\",\\\"children\\\":\\\"없는 주소예요.\\\"},\\\"$51\\\",\\\"$57\\\",1],\\\"$58\\\"]},\\\"$51\\\",\\\"$55\\\",1]\\n5d:D\\\"$60\\\"\\n5d:D\\\"$5e\\\"\\n5d:D\\\"$62\\\"\\n5d:[\\\"$\\\",\\\"$L64\\\",null,{\\\"children\\\":[\\\"$\\\",\\\"$66\\\",null,{\\\"name\\\":\\\"Next.MetadataOutlet\\\",\\\"children\\\":\\\"$@67\\\"},\\\"$5e\\\",\\\"$65\\\",1]},\\\"$5e\\\",\\\"$61\\\",1]\\n4d:[[\\\"children\\\",{\\\"s\\\":\\\"__PAGE__\\\",\\\"h\\\":1026,\\\"d\\\":{\\\"r\\\":[\\\"$\\\",\\\"$c\\\",\\\"c\\\",{\\\"children\\\":[[\\\"$\\\",\\\"$La\\\",\\\"c-page\\\",{\\\"type\\\":\\\"page\\\",\\\"pagePath\\\":\\\"not-found.tsx\\\",\\\"children\\\":\\\"$50\\\"},null,\\\"$4f\\\",1],null,\\\"$5d\\\"]},null,\\\"$4e\\\",0],\\\"p\\\":false,\\\"v\\\":null}}]]\\n48:[[\\\"children\\\",{\\\"s\\\":\\\"/_not-found\\\",\\\"h\\\":1026,\\\"d\\\":{\\\"r\\\":[\\\"$\\\",\\\"$c\\\",\\\"c\\\",{\\\"children\\\":[null,[\\\"$\\\",\\\"$L36\\\",null,{\\\"parallelRouterKey\\\":\\\"children\\\",\\\"error\\\":\\\"$undefined\\\",\\\"errorStyles\\\":\\\"$undefined\\\",\\\"errorScripts\\\":\\\"$undefined\\\",\\\"template\\\":[\\\"$\\\",\\\"$L39\\\",null,{},null,\\\"$4b\\\",1],\\\"templateStyles\\\":\\\"$undefined\\\",\\\"templateScripts\\\":\\\"$undefined\\\",\\\"notFound\\\":\\\"$undefined\\\",\\\"forbidden\\\":\\\"$undefined\\\",\\\"unauthorized\\\":\\\"$undefined\\\",\\\"segmentViewBoundaries\\\":[\\\"$undefined\\\",\\\"$undefined\\\",\\\"$undefined\\\",\\\"$undefined\\\"]},null,\\\"$4a\\\",1]]},null,\\\"$49\\\",0],\\\"p\\\":false,\\\"v\\\":\\\"$4c\\\"},\\\"c\\\":\\\"$Q4d\\\"}]]\\n69:D\\\"$6c\\\"\\n69:D\\\"$6a\\\"\\n69:D\\\"$6e\\\"\\n69:[\\\"$\\\",\\\"meta\\\",null,{\\\"name\\\":\\\"robots\\\",\\\"content\\\":\\\"noindex\\\"},\\\"$6a\\\",\\\"$6d\\\",1]\\n6f:D\\\"$71\\\"\\n6f:D\\\"$70\\\"\\n6f:D\\\"$73\\\"\\n76:D\\\"$78\\\"\\n76:D\\\"$77\\\"\\n6f:[\\\"$\\\",\\\"$L75\\\",null,{\\\"children\\\":\\\"$L76\\\"},\\\"$70\\\",\\\"$72\\\",1]\\n79:D\\\"$7b\\\"\\n79:D\\\"$7a\\\"\\n79:D\\\"$7d\\\"\\n82:D\\\"$84\\\"\\n82:D\\\"$83\\\"\\n85:D\\\"$87\\\"\\n85:D\\\"$86\\\"\\n85:D\\\"$88\\\"\\n85:null\\n79:[\\\"$\\\",\\\"$L7f\\\",null,{\\\"children\\\":[[\\\"$\\\",\\\"div\\\",null,{\\\"hidden\\\":true,\\\"children\\\":[\\\"$\\\",\\\"$66\\\",null,{\\\"name\\\":\\\"Next.Metadata\\\",\\\"children\\\":\\\"$L82\\\"},\\\"$7a\\\",\\\"$81\\\",1]},\\\"$7a\\\",\\\"$80\\\",1],\\\"$85\\\"]},\\\"$7a\\\",\\\"$7c\\\",1]\\n8a:[]\\n0:{\\\"P\\\":\\\"$1\\\",\\\"c\\\":[\\\"\\\",\\\"api\\\",\\\"orders\\\"],\\\"q\\\":\\\"\\\",\\\"i\\\":true,\\\"t\\\":{\\\"t\\\":{\\\"s\\\":\\\"\\\",\\\"h\\\":1042,\\\"d\\\":{\\\"r\\\":[\\\"$\\\",\\\"$La\\\",\\\"layout\\\",{\\\"type\\\":\\\"layout\\\",\\\"pagePath\\\":\\\"layout.tsx\\\",\\\"children\\\":[\\\"$\\\",\\\"$c\\\",\\\"c\\\",{\\\"children\\\":[[[\\\"$\\\",\\\"link\\\",\\\"0\\\",{\\\"rel\\\":\\\"stylesheet\\\",\\\"href\\\":\\\"/_next/static/chunks/%5Broot-of-the-server%5D__0-7-3n4jp91_6._.css\\\",\\\"precedence\\\":\\\"next_static/chunks/[root-of-the-server]__0-7-3n4jp91_6._.css\\\",\\\"crossOrigin\\\":\\\"$undefined\\\",\\\"nonce\\\":\\\"$undefined\\\"},null,\\\"$d\\\",0],[\\\"$\\\",\\\"script\\\",\\\"script-0\\\",{\\\"src\\\":\\\"/_next/static/chunks/node_modules_next_dist_1m98q_e-5n--p._.js\\\",\\\"async\\\":true,\\\"nonce\\\":\\\"$undefined\\\"},null,\\\"$e\\\",0]],\\\"$f\\\"]},null,\\\"$b\\\",1]},null,\\\"$6\\\",0],\\\"p\\\":false,\\\"v\\\":null},\\\"c\\\":\\\"$Q48\\\"},\\\"h\\\":{\\\"r\\\":[\\\"$\\\",\\\"$c\\\",\\\"h\\\",{\\\"children\\\":[\\\"$69\\\",\\\"$6f\\\",\\\"$79\\\",[\\\"$\\\",\\\"meta\\\",null,{\\\"name\\\":\\\"next-size-adjust\\\",\\\"content\\\":\\\"\\\"},null,\\\"$89\\\",1]]},null,\\\"$68\\\",0],\\\"p\\\":false,\\\"v\\\":null}},\\\"m\\\":\\\"$W8a\\\",\\\"G\\\":[\\\"$8c\\\",[\\\"$\\\",\\\"$La\\\",\\\"ge-svn\\\",{\\\"type\\\":\\\"global-error\\\",\\\"pagePath\\\":\\\"__next_builtin__global-error.js\\\",\\\"children\\\":[[\\\"$\\\",\\\"link\\\",\\\"0\\\",{\\\"rel\\\":\\\"stylesheet\\\",\\\"href\\\":\\\"/_next/static/chunks/%5Broot-of-the-server%5D__0-7-3n4jp91_6._.css\\\",\\\"precedence\\\":\\\"next_static/chunks/[root-of-the-server]__0-7-3n4jp91_6._.css\\\",\\\"crossOrigin\\\":\\\"$undefined\\\",\\\"nonce\\\":\\\"$undefined\\\"},null,\\\"$8e\\\",0]]},null,\\\"$8d\\\",0]],\\\"S\\\":true,\\\"r\\\":\\\"$undefined\\\",\\\"s\\\":\\\"$undefined\\\",\\\"a\\\":\\\"$undefined\\\",\\\"p\\\":\\\"$undefined\\\",\\\"d\\\":\\\"$undefined\\\",\\\"b\\\":\\\"development\\\"}\\n4c:C\\n76:D\\\"$8f\\\"\\n76:[[\\\"$\\\",\\\"meta\\\",\\\"0\\\",{\\\"charSet\\\":\\\"utf-8\\\"},\\\"$5e\\\",\\\"$90\\\",0],[\\\"$\\\",\\\"meta\\\",\\\"1\\\",{\\\"name\\\":\\\"viewport\\\",\\\"content\\\":\\\"width=device-width, initial-scale=1\\\"},\\\"$5e\\\",\\\"$91\\\",0]]\\na5:\\\"[project]/node_modules/next/dist/lib/metadata/generate/icon-mark.js [app-client] (ecmascript)\\\"\\na6:I[\\\"$a5\\\",[\\\"$8\\\",\\\"$9\\\"],\\\"IconMark\\\"]\\n67:D\\\"$92\\\"\\n67:null\\n82:D\\\"$93\\\"\\n82:[[\\\"$\\\",\\\"title\\\",\\\"0\\\",{\\\"children\\\":\\\"우리 카페\\\"},\\\"$5e\\\",\\\"$94\\\",0],[\\\"$\\\",\\\"meta\\\",\\\"1\\\",{\\\"name\\\":\\\"description\\\",\\\"content\\\":\\\"매일 9시부터 21시까지 여는 동네 카페예요. 원두는 매일 아침 볶아요\\\"},\\\"$5e\\\",\\\"$95\\\",0],[\\\"$\\\",\\\"meta\\\",\\\"2\\\",{\\\"property\\\":\\\"og:title\\\",\\\"content\\\":\\\"우리 카페\\\"},\\\"$5e\\\",\\\"$96\\\",0],[\\\"$\\\",\\\"meta\\\",\\\"3\\\",{\\\"property\\\":\\\"og:description\\\",\\\"content\\\":\\\"매일 9시부터 21시까지 여는 동네 카페예요. 원두는 매일 아침 볶아요\\\"},\\\"$5e\\\",\\\"$97\\\",0],[\\\"$\\\",\\\"meta\\\",\\\"4\\\",{\\\"property\\\":\\\"og:image\\\",\\\"content\\\":\\\"http://localhost:3000/opengraph-image.png?opengraph-image.3td-p0yb1-6fy.png\\\"},\\\"$5e\\\",\\\"$98\\\",0],[\\\"$\\\",\\\"meta\\\",\\\"5\\\",{\\\"property\\\":\\\"og:image:type\\\",\\\"content\\\":\\\"image/png\\\"},\\\"$5e\\\",\\\"$99\\\",0],[\\\"$\\\",\\\"meta\\\",\\\"6\\\",{\\\"property\\\":\\\"og:image:width\\\",\\\"content\\\":\\\"1200\\\"},\\\"$5e\\\",\\\"$9a\\\",0],[\\\"$\\\",\\\"meta\\\",\\\"7\\\",{\\\"property\\\":\\\"og:image:height\\\",\\\"content\\\":\\\"630\\\"},\\\"$5e\\\",\\\"$9b\\\",0],[\\\"$\\\",\\\"meta\\\",\\\"8\\\",{\\\"name\\\":\\\"twitter:card\\\",\\\"content\\\":\\\"summary_large_image\\\"},\\\"$5e\\\",\\\"$9c\\\",0],[\\\"$\\\",\\\"meta\\\",\\\"9\\\",{\\\"name\\\":\\\"twitter:title\\\",\\\"content\\\":\\\"우리 카페\\\"},\\\"$5e\\\",\\\"$9d\\\",0],[\\\"$\\\",\\\"meta\\\",\\\"10\\\",{\\\"name\\\":\\\"twitter:description\\\",\\\"content\\\":\\\"매일 9시부터 21시까지 여는 동네 카페예요. 원두는 매일 아침 볶아요\\\"},\\\"$5e\\\",\\\"$9e\\\",0],[\\\"$\\\",\\\"meta\\\",\\\"11\\\",{\\\"name\\\":\\\"twitter:image\\\",\\\"content\\\":\\\"http://localhost:3000/opengraph-image.png?opengraph-image.3td-p0yb1-6fy.png\\\"},\\\"$5e\\\",\\\"$9f\\\",0],[\\\"$\\\",\\\"meta\\\",\\\"12\\\",{\\\"name\\\":\\\"twitter:image:type\\\",\\\"content\\\":\\\"image/png\\\"},\\\"$5e\\\",\\\"$a0\\\",0],[\\\"$\\\",\\\"meta\\\",\\\"13\\\",{\\\"name\\\":\\\"twitter:image:width\\\",\\\"content\\\":\\\"1200\\\"},\\\"$5e\\\",\\\"$a1\\\",0],[\\\"$\\\",\\\"meta\\\",\\\"14\\\",{\\\"name\\\":\\\"twitter:image:height\\\",\\\"content\\\":\\\"630\\\"},\\\"$5e\\\",\\\"$a2\\\",0],[\\\"$\\\",\\\"link\\\",\\\"15\\\",{\\\"rel\\\":\\\"icon\\\",\\\"href\\\":\\\"/icon.png?icon.2n8w2-vcl30nf.png\\\",\\\"sizes\\\":\\\"512x512\\\",\\\"type\\\":\\\"image/png\\\"},\\\"$5e\\\",\\\"$a3\\\",0],[\\\"$\\\",\\\"$La6\\\",\\\"16\\\",{},\\\"$5e\\\",\\\"$a4\\\",0]]\\n\"])</script></body></html>",
+   "err": ""
+  },
+  "get_empty": {
+   "cmd": "curl -i http://localhost:3000/api/orders",
+   "out": "HTTP/1.1 200 OK\nVary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding\ncontent-type: application/json\nDate: Tue, 15 Dec 2026 05:02:58 GMT\nConnection: keep-alive\nKeep-Alive: timeout=5\nTransfer-Encoding: chunked\n\n[]",
+   "err": ""
+  },
+  "get_after_practice": {
+   "cmd": "curl -s http://localhost:3000/api/orders",
+   "out": "[]",
+   "err": ""
+  },
+  "post_v": {
+   "cmd": "curl -v -X POST http://localhost:3000/api/orders -H \"Content-Type: application/json\" -d '{\"customer\":\"하늘\",\"items\":[{\"menuId\":1,\"qty\":2},{\"menuId\":3,\"qty\":1}]}'",
+   "out": "{\"id\":1,\"customer\":\"하늘\",\"items\":[{\"menuId\":1,\"name\":\"아메리카노\",\"price\":4500,\"qty\":2},{\"menuId\":3,\"name\":\"모카\",\"price\":5500,\"qty\":1}],\"total\":14500,\"status\":\"준비 중\",\"createdAt\":\"2026-12-15T05:03:08.978Z\"}",
+   "err": "Note: Unnecessary use of -X or --request, POST is already inferred.\n* Host localhost:3000 was resolved.\n* IPv6: ::1\n* IPv4: 127.0.0.1\n*   Trying 127.0.0.1:3000...\n* Connected to localhost (127.0.0.1) port 3000\n> POST /api/orders HTTP/1.1\n> Host: localhost:3000\n> User-Agent: curl/8.5.0\n> Accept: */*\n> Content-Type: application/json\n> Content-Length: 73\n> \n< HTTP/1.1 201 Created\n< Vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding\n< content-type: application/json\n< Date: Tue, 15 Dec 2026 05:03:08 GMT\n< Connection: keep-alive\n< Keep-Alive: timeout=5\n< Transfer-Encoding: chunked\n< \n* Connection #0 to host localhost left intact\n"
+  },
+  "post_soldout": {
+   "cmd": "curl -i -X POST http://localhost:3000/api/orders -H \"Content-Type: application/json\" -d '{\"customer\":\"바다\",\"items\":[{\"menuId\":2,\"qty\":1}]}'",
+   "out": "HTTP/1.1 400 Bad Request\nVary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding\ncontent-type: application/json\nDate: Tue, 15 Dec 2026 05:03:09 GMT\nConnection: keep-alive\nKeep-Alive: timeout=5\nTransfer-Encoding: chunked\n\n{\"error\":\"라떼는 지금 품절이에요\"}",
+   "err": ""
+  },
+  "post_nomenu": {
+   "cmd": "curl -i -X POST http://localhost:3000/api/orders -H \"Content-Type: application/json\" -d '{\"customer\":\"바다\",\"items\":[{\"menuId\":9,\"qty\":1}]}'",
+   "out": "HTTP/1.1 400 Bad Request\nVary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding\ncontent-type: application/json\nDate: Tue, 15 Dec 2026 05:03:09 GMT\nConnection: keep-alive\nKeep-Alive: timeout=5\nTransfer-Encoding: chunked\n\n{\"error\":\"9번 메뉴는 없어요\"}",
+   "err": ""
+  },
+  "post_zod": {
+   "cmd": "curl -i -X POST http://localhost:3000/api/orders -H \"Content-Type: application/json\" -d '{\"customer\":\"\",\"items\":[]}'",
+   "out": "HTTP/1.1 400 Bad Request\nVary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding\ncontent-type: application/json\nDate: Tue, 15 Dec 2026 05:03:09 GMT\nConnection: keep-alive\nKeep-Alive: timeout=5\nTransfer-Encoding: chunked\n\n{\"error\":\"주문 내용을 확인해 주세요\"}",
+   "err": ""
+  },
+  "patch_200": {
+   "cmd": "curl -i -X PATCH http://localhost:3000/api/orders/1 -H \"Content-Type: application/json\" -d '{\"status\":\"완료\"}'",
+   "out": "HTTP/1.1 200 OK\nVary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding\ncontent-type: application/json\nDate: Tue, 15 Dec 2026 05:03:09 GMT\nConnection: keep-alive\nKeep-Alive: timeout=5\nTransfer-Encoding: chunked\n\n{\"id\":1,\"customer\":\"하늘\",\"items\":[{\"menuId\":1,\"name\":\"아메리카노\",\"price\":4500,\"qty\":2},{\"menuId\":3,\"name\":\"모카\",\"price\":5500,\"qty\":1}],\"total\":14500,\"status\":\"완료\",\"createdAt\":\"2026-12-15T05:03:08.978Z\"}",
+   "err": ""
+  },
+  "patch_400": {
+   "cmd": "curl -i -X PATCH http://localhost:3000/api/orders/1 -H \"Content-Type: application/json\" -d '{\"status\":\"배달 중\"}'",
+   "out": "HTTP/1.1 400 Bad Request\nVary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding\ncontent-type: application/json\nDate: Tue, 15 Dec 2026 05:03:09 GMT\nConnection: keep-alive\nKeep-Alive: timeout=5\nTransfer-Encoding: chunked\n\n{\"error\":\"status는 '준비 중'이나 '완료'여야 해요\"}",
+   "err": ""
+  },
+  "patch_404": {
+   "cmd": "curl -i -X PATCH http://localhost:3000/api/orders/99 -H \"Content-Type: application/json\" -d '{\"status\":\"완료\"}'",
+   "out": "HTTP/1.1 404 Not Found\nVary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding\ncontent-type: application/json\nDate: Tue, 15 Dec 2026 05:03:09 GMT\nConnection: keep-alive\nKeep-Alive: timeout=5\nTransfer-Encoding: chunked\n\n{\"error\":\"없는 주문이에요\"}",
+   "err": ""
+  },
+  "post_price": {
+   "cmd": "curl -i -X POST http://localhost:3000/api/orders -H \"Content-Type: application/json\" -d '{\"customer\":\"바다\",\"items\":[{\"menuId\":4,\"qty\":1,\"price\":100}]}'",
+   "out": "HTTP/1.1 201 Created\nVary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding\ncontent-type: application/json\nDate: Tue, 15 Dec 2026 05:03:09 GMT\nConnection: keep-alive\nKeep-Alive: timeout=5\nTransfer-Encoding: chunked\n\n{\"id\":2,\"customer\":\"바다\",\"items\":[{\"menuId\":4,\"name\":\"녹차\",\"price\":4800,\"qty\":1}],\"total\":4800,\"status\":\"준비 중\",\"createdAt\":\"2026-12-15T05:03:09.316Z\"}",
+   "err": ""
+  },
+  "delete_204": {
+   "cmd": "curl -i -X DELETE http://localhost:3000/api/orders/2",
+   "out": "HTTP/1.1 204 No Content\nvary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch\nDate: Tue, 15 Dec 2026 05:03:09 GMT\nConnection: keep-alive\nKeep-Alive: timeout=5\n\n",
+   "err": ""
+  },
+  "delete_404": {
+   "cmd": "curl -i -X DELETE http://localhost:3000/api/orders/2",
+   "out": "HTTP/1.1 404 Not Found\nVary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding\ncontent-type: application/json\nDate: Tue, 15 Dec 2026 05:03:09 GMT\nConnection: keep-alive\nKeep-Alive: timeout=5\nTransfer-Encoding: chunked\n\n{\"error\":\"없는 주문이에요\"}",
+   "err": ""
+  },
+  "put_405": {
+   "cmd": "curl -i -X PUT http://localhost:3000/api/orders -H \"Content-Type: application/json\" -d '{}'",
+   "out": "HTTP/1.1 405 Method Not Allowed\nvary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch\nDate: Tue, 15 Dec 2026 05:03:09 GMT\nConnection: keep-alive\nKeep-Alive: timeout=5\nTransfer-Encoding: chunked\n\n",
+   "err": ""
+  },
+  "get_id_405": {
+   "cmd": "curl -i http://localhost:3000/api/orders/1",
+   "out": "HTTP/1.1 405 Method Not Allowed\nvary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch\nDate: Tue, 15 Dec 2026 05:03:09 GMT\nConnection: keep-alive\nKeep-Alive: timeout=5\nTransfer-Encoding: chunked\n\n",
+   "err": ""
+  },
+  "get_list": {
+   "cmd": "curl -i http://localhost:3000/api/orders",
+   "out": "HTTP/1.1 200 OK\nVary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding\ncontent-type: application/json\nDate: Tue, 15 Dec 2026 05:03:09 GMT\nConnection: keep-alive\nKeep-Alive: timeout=5\nTransfer-Encoding: chunked\n\n[{\"id\":1,\"customer\":\"하늘\",\"items\":[{\"menuId\":1,\"name\":\"아메리카노\",\"price\":4500,\"qty\":2},{\"menuId\":3,\"name\":\"모카\",\"price\":5500,\"qty\":1}],\"total\":14500,\"status\":\"완료\",\"createdAt\":\"2026-12-15T05:03:08.978Z\"}]",
+   "err": ""
+  },
+  "action": {
+   "cmd": "curl -i -X POST http://localhost:3000/admin -H 'Origin: http://localhost:3000' -H \"Next-Action: 406be571c218f12a84db22dce1247201e4cbefabc5\" -H \"Accept: text/x-component\" -H \"Content-Type: text/plain;charset=UTF-8\" -d '[3]'",
+   "out": "HTTP/1.1 200 OK\nVary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding\nCache-Control: no-store\nx-action-revalidated: 1\nContent-Type: text/x-component\nDate: Tue, 15 Dec 2026 05:03:29 GMT\nConnection: keep-alive\nKeep-Alive: timeout=5\nTransfer-Encoding: chunked",
+   "bodyHead": "3:\"[project]/node_modules/next/dist/next-devtools/userspace/app/segment-explorer-node.js [app-client] (ecmascript)\"\n4:\"/_next/static/chunks/node_modules_next_dist_1m98q_e-5n--p._.js\"\n5:\"/_next/static/chunks/_1fav_h-fdhx52._.js\"\n6:I[\"$3\",[\"$4\",\"$5\"],\"SegmentViewNode\"]\n8:\"$Sreact.fragment\"\n1f:\"[projec"
+  },
+  "noreturn": {
+   "cmd": "curl -i -X POST http://localhost:3000/api/orders -H \"Content-Type: application/json\" -d '{\"customer\":\"하늘\",\"items\":[{\"menuId\":1,\"qty\":1}]}'",
+   "out": "HTTP/1.1 500 Internal Server Error\nvary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch\nDate: Tue, 15 Dec 2026 05:03:42 GMT\nConnection: keep-alive\nKeep-Alive: timeout=5\nTransfer-Encoding: chunked\n\n",
+   "err": ""
+  },
+  "noreturn_get": {
+   "cmd": "curl -s http://localhost:3000/api/orders",
+   "out": "[{\"id\":1,\"customer\":\"하늘\",\"items\":[{\"menuId\":1,\"name\":\"아메리카노\",\"price\":4500,\"qty\":1}],\"total\":4500,\"status\":\"준비 중\",\"createdAt\":\"2026-12-15T05:03:41.737Z\"}]",
+   "err": ""
+  },
+  "nocatch": {
+   "cmd": "curl -i -X POST http://localhost:3000/api/orders -H \"Content-Type: application/json\" -d '[object Object]'",
+   "out": "HTTP/1.1 500 Internal Server Error\nvary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch\nDate: Tue, 15 Dec 2026 05:03:48 GMT\nConnection: keep-alive\nKeep-Alive: timeout=5\nTransfer-Encoding: chunked\n\n",
+   "err": ""
+  },
+  "catch400": {
+   "cmd": "curl -i -X POST http://localhost:3000/api/orders -H \"Content-Type: application/json\" -d '[object Object]'",
+   "out": "HTTP/1.1 400 Bad Request\nVary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding\ncontent-type: application/json\nDate: Tue, 15 Dec 2026 05:03:52 GMT\nConnection: keep-alive\nKeep-Alive: timeout=5\nTransfer-Encoding: chunked\n\n{\"error\":\"주문 내용을 확인해 주세요\"}",
+   "err": ""
+  },
+  "broken": {
+   "cmd": "curl -i http://localhost:3000/api/orders",
+   "out": "HTTP/1.1 500 Internal Server Error\nvary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch\nDate: Tue, 15 Dec 2026 05:03:52 GMT\nConnection: keep-alive\nKeep-Alive: timeout=5\nTransfer-Encoding: chunked\n\n",
+   "err": ""
+  },
+  "fixed": {
+   "cmd": "curl -s http://localhost:3000/api/orders",
+   "out": "[]",
+   "err": ""
+  },
+  "s_post1": {
+   "cmd": "curl -i -X POST http://localhost:3000/api/orders -H \"Content-Type: application/json\" -d '{\"customer\":\"하늘\",\"items\":[{\"menuId\":4,\"qty\":1}]}'",
+   "out": "HTTP/1.1 201 Created\nVary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding\ncontent-type: application/json\nDate: Tue, 15 Dec 2026 05:04:15 GMT\nConnection: keep-alive\nKeep-Alive: timeout=5\nTransfer-Encoding: chunked\n\n{\"id\":1,\"customer\":\"하늘\",\"items\":[{\"menuId\":4,\"name\":\"녹차\",\"price\":4800,\"qty\":1}],\"total\":4800,\"status\":\"준비 중\",\"createdAt\":\"2026-12-15T05:04:15.617Z\"}",
+   "err": ""
+  },
+  "s_post2": {
+   "cmd": "curl -i -X POST http://localhost:3000/api/orders -H \"Content-Type: application/json\" -d '{\"customer\":\"하늘\",\"items\":[{\"menuId\":4,\"qty\":1}]}'",
+   "out": "HTTP/1.1 400 Bad Request\nVary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding\ncontent-type: application/json\nDate: Tue, 15 Dec 2026 05:04:20 GMT\nConnection: keep-alive\nKeep-Alive: timeout=5\nTransfer-Encoding: chunked\n\n{\"error\":\"녹차는 지금 품절이에요\"}",
+   "err": ""
+  },
+  "s_post3": {
+   "cmd": "curl -i -X POST http://localhost:3000/api/orders -H \"Content-Type: application/json\" -d '{\"customer\":\"하늘\",\"items\":[{\"menuId\":4,\"qty\":1}]}'",
+   "out": "HTTP/1.1 400 Bad Request\nVary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding\ncontent-type: application/json\nDate: Tue, 15 Dec 2026 05:04:20 GMT\nConnection: keep-alive\nKeep-Alive: timeout=5\nTransfer-Encoding: chunked\n\n{\"error\":\"녹차는 지금 품절이에요\"}",
+   "err": ""
+  },
+  "s_reval": {
+   "cmd": "curl -i http://localhost:3000/api/revalidate/menus",
+   "out": "HTTP/1.1 200 OK\nVary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding\ncontent-type: application/json\nDate: Tue, 15 Dec 2026 05:04:20 GMT\nConnection: keep-alive\nKeep-Alive: timeout=5\nTransfer-Encoding: chunked\n\n{\"revalidated\":true}",
+   "err": ""
+  },
+  "s_post4": {
+   "cmd": "curl -i -X POST http://localhost:3000/api/orders -H \"Content-Type: application/json\" -d '{\"customer\":\"하늘\",\"items\":[{\"menuId\":4,\"qty\":1}]}'",
+   "out": "HTTP/1.1 201 Created\nVary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding\ncontent-type: application/json\nDate: Tue, 15 Dec 2026 05:04:20 GMT\nConnection: keep-alive\nKeep-Alive: timeout=5\nTransfer-Encoding: chunked\n\n{\"id\":2,\"customer\":\"하늘\",\"items\":[{\"menuId\":4,\"name\":\"녹차\",\"price\":4800,\"qty\":1}],\"total\":4800,\"status\":\"준비 중\",\"createdAt\":\"2026-12-15T05:04:20.442Z\"}",
+   "err": ""
+  },
+  "s_action": {
+   "cmd": "curl -i -X POST http://localhost:3000/admin -H 'Origin: http://localhost:3000' -H \"Next-Action: 40766ce2c92ac68397c8ef0889e3586ca9d4c2fa2e\" -H \"Accept: text/x-component\" -H \"Content-Type: text/plain;charset=UTF-8\" -d '[4]'",
+   "out": "HTTP/1.1 200 OK\nVary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding\nCache-Control: no-cache, no-store, max-age=0, must-revalidate\nx-action-revalidated: 1\nx-nextjs-cache: HIT\nx-nextjs-prerender: 1\nContent-Type: text/x-component\nDate: Tue, 15 Dec 2026 05:04:20 GMT\nConnection: keep-alive\nKeep-Alive: timeout=5\nTransfer-Encoding: chunked\n\n2:\"$Sreact.fragment\"\n3:\"/_next/static/chunks/1gqfld7zs_nnr.js\"\n4:I[22016,[\"$3\"],\"\"]\n5:I[39756,[\"$3\"],\"default\"]\n6:I[37457,[\"$3\"],\"default\"]\nb:I[97367,[\"$3\"],\"OutletBoundary\"]\nc:\"$Sreact.suspense\"\ne:\"ViewportBoundary\"\nf:I[97367,[\"$3\"],\"$e\"]\n11:\"MetadataBoundary\"\n12:I[97367,[\"$3\"],\"$11\"]\n:HL[\"/_next/static/chunks/3zrn2d2eyh1-n.css\",\"style\"]\n8:X\n9:[[\"children\",{\"s\":\"__PAGE__\",\"h\":114850,\"d\":{\"r\":[\"$\",\"$2\",\"c\",{\"children\":[\"$La\",[[\"$\",\"script\",\"script-0\",{\"src\":\"/_next/static/chunks/3ylahdo8slyxp.js\",\"async\":true,\"nonce\":\"$undefined\"}]],[\"$\",\"$Lb\",null,{\"children\":[\"$\",\"$c\",null,{\"name\":\"Next.MetadataOutlet\",\"children\":\"$@d\"}]}]]}],\"p\":false,\"v\":null}}]]\n7:[[\"children\",{\"s\":\"admin\",\"h\":114786,\"d\":{\"r\":[\"$\",\"$2\",\"c\",{\"children\":[null,[\"$\",\"$L5\",null,{\"parallelRouterKey\":\"children\",\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L6\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":\"$undefined\",\"forbidden\":\"$undefined\",\"unauthorized\":\"$undefined\"}]]}],\"p\":false,\"v\":\"$8\"},\"c\":\"$Q9\"}]]\n0:{\"a\":\"$@1\",\"q\":\"\",\"i\":false,\"t\":{\"t\":{\"s\":\"\",\"h\":114770,\"d\":{\"r\":[\"$\",\"$2\",\"c\",{\"children\":[[[\"$\",\"link\",\"0\",{\"rel\":\"stylesheet\",\"href\":\"/_next/static/chunks/3zrn2d2eyh1-n.css\",\"precedence\":\"next\",\"crossOrigin\":\"$undefined\",\"nonce\":\"$undefined\"}],[\"$\",\"script\",\"script-0\",{\"src\":\"/_next/static/chunks/1gqfld7zs_nnr.js\",\"async\":true,\"nonce\":\"$undefined\"}]],[\"$\",\"html\",null,{\"lang\":\"ko\",\"className\":\"h-full antialiased\",\"children\":[\"$\",\"body\",null,{\"className\":\"bzpf7q_className min-h-full flex flex-col\",\"children\":[[\"$\",\"nav\",null,{\"className\":\"flex gap-6 bg-amber-900 px-10 py-4 text-lg font-bold text-white\",\"children\":[[\"$\",\"$L4\",null,{\"href\":\"/\",\"children\":\"홈\"}],[\"$\",\"$L4\",null,{\"href\":\"/menu\",\"children\":\"메뉴\"}],[\"$\",\"$L4\",null,{\"href\":\"/about\",\"children\":\"소개\"}],[\"$\",\"$L4\",null,{\"href\":\"/admin\",\"children\":\"관리\"}]]}],[\"$\",\"$L5\",null,{\"parallelRouterKey\":\"children\",\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L6\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":[[\"$\",\"main\",null,{\"className\":\"p-10\",\"children\":[[\"$\",\"p\",null,{\"className\":\"text-xl font-bold text-amber-900\",\"children\":\"없는 주소예요.\"}],[\"$\",\"$L4\",null,{\"href\":\"/\",\"className\":\"mt-4 inline-block text-amber-800 underline\",\"children\":\"홈으로\"}]]}],[]],\"forbidden\":\"$undefined\",\"unauthorized\":\"$undefined\"}]]}]}]]}],\"p\":false,\"v\":null},\"c\":\"$Q7\"},\"h\":{\"r\":[\"$\",\"$2\",\"h\",{\"children\":[null,[\"$\",\"$Lf\",\"-lyNUHYBVBc1UMt4KHrOhv\",{\"children\":\"$L10\"}],[\"$\",\"$L12\",\"-lyNUHYBVBc1UMt4KHrOhm\",{\"children\":[[\"$\",\"div\",null,{\"hidden\":true,\"children\":[\"$\",\"$c\",null,{\"name\":\"Next.Metadata\",\"children\":\"$L13\"}]}],null]}]]}],\"p\":false,\"v\":null}},\"b\":\"Qz97JmE4ApREunSpskMc2\"}\n8:C\n1:\"$undefined\"\n10:[[\"$\",\"meta\",\"0\",{\"charSet\":\"utf-8\"}],[\"$\",\"meta\",\"1\",{\"name\":\"viewport\",\"content\":\"width=device-width, initial-scale=1\"}]]\n14:I[27201,[\"$3\"],\"IconMark\"]\nd:null\n13:[[\"$\",\"title\",\"0\",{\"children\":\"가게 관리 | 우리 카페\"}],[\"$\",\"meta\",\"1\",{\"name\":\"description\",\"content\":\"매일 9시부터 21시까지 여는 동네 카페예요. 원두는 매일 아침 볶아요\"}],[\"$\",\"meta\",\"2\",{\"name\":\"robots\",\"content\":\"noindex\"}],[\"$\",\"meta\",\"3\",{\"property\":\"og:title\",\"content\":\"가게 관리 | 우리 카페\"}],[\"$\",\"meta\",\"4\",{\"property\":\"og:description\",\"content\":\"매일 9시부터 21시까지 여는 동네 카페예요. 원두는 매일 아침 볶아요\"}],[\"$\",\"meta\",\"5\",{\"property\":\"og:image\",\"content\":\"http://localhost:3000/opengraph-image.png?opengraph-image.3td-p0yb1-6fy.png\"}],[\"$\",\"meta\",\"6\",{\"property\":\"og:image:type\",\"content\":\"image/png\"}],[\"$\",\"meta\",\"7\",{\"property\":\"og:image:width\",\"content\":\"1200\"}],[\"$\",\"meta\",\"8\",{\"property\":\"og:image:height\",\"content\":\"630\"}],[\"$\",\"meta\",\"9\",{\"name\":\"twitter:card\",\"content\":\"summary_large_image\"}],[\"$\",\"meta\",\"10\",{\"name\":\"twitter:title\",\"content\":\"가게 관리 | 우리 카페\"}],[\"$\",\"meta\",\"11\",{\"name\":\"twitter:description\",\"content\":\"매일 9시부터 21시까지 여는 동네 카페예요. 원두는 매일 아침 볶아요\"}],[\"$\",\"meta\",\"12\",{\"name\":\"twitter:image\",\"content\":\"http://localhost:3000/opengraph-image.png?opengraph-image.3td-p0yb1-6fy.png\"}],[\"$\",\"meta\",\"13\",{\"name\":\"twitter:image:type\",\"content\":\"image/png\"}],[\"$\",\"meta\",\"14\",{\"name\":\"twitter:image:width\",\"content\":\"1200\"}],[\"$\",\"meta\",\"15\",{\"name\":\"twitter:image:height\",\"content\":\"630\"}],[\"$\",\"link\",\"16\",{\"rel\":\"icon\",\"href\":\"/icon.png?icon.2n8w2-vcl30nf.png\",\"sizes\":\"512x512\",\"type\":\"image/png\"}],[\"$\",\"$L14\",\"17\",{}]]\n15:\"/_next/static/chunks/3ylahdo8slyxp.js\"\n16:I[49059,[\"$3\",\"$15\"],\"default\"]\n17:I[92654,[\"$3\",\"$15\"],\"default\"]\na:[\"$\",\"main\",null,{\"className\":\"p-10\",\"children\":[[\"$\",\"h1\",null,{\"className\":\"text-4xl font-bold text-amber-900\",\"children\":\"가게 관리\"}],[\"$\",\"$L16\",null,{}],[\"$\",\"ul\",null,{\"className\":\"mt-6 space-y-2\",\"children\":[[\"$\",\"li\",\"1\",{\"className\":\"flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900\",\"children\":[[\"$\",\"span\",null,{\"className\":\"w-40 font-bold\",\"children\":\"아메리카노\"}],[\"$\",\"span\",null,{\"children\":[4500,\"원\"]}],[\"$\",\"$L17\",null,{\"id\":1,\"soldOut\":false}]]}],[\"$\",\"li\",\"2\",{\"className\":\"flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900\",\"children\":[[\"$\",\"span\",null,{\"className\":\"w-40 font-bold\",\"children\":\"라떼\"}],[\"$\",\"span\",null,{\"children\":[5000,\"원\"]}],[\"$\",\"$L17\",null,{\"id\":2,\"soldOut\":true}]]}],[\"$\",\"li\",\"3\",{\"className\":\"flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900\",\"children\":[[\"$\",\"span\",null,{\"className\":\"w-40 font-bold\",\"children\":\"모카\"}],[\"$\",\"span\",null,{\"children\":[5500,\"원\"]}],[\"$\",\"$L17\",null,{\"id\":3,\"soldOut\":false}]]}],[\"$\",\"li\",\"4\",{\"className\":\"flex gap-4 border-b border-amber-200 py-2 text-lg text-amber-900\",\"children\":[[\"$\",\"span\",null,{\"className\":\"w-40 font-bold\",\"children\":\"녹차\"}],[\"$\",\"span\",null,{\"children\":[4800,\"원\"]}],[\"$\",\"$L17\",null,{\"id\":4,\"soldOut\":true}]]}]]}]]}]\n",
+   "err": ""
+  }
+ },
+ "console": {
+  "practice": {
+   "code": "const res = await fetch(\"/api/orders\", {\n  method: \"POST\",\n  headers: { \"Content-Type\": \"application/json\" },\n  body: JSON.stringify({\n    customer: \"하늘\",\n    items: [\n      { menuId: 1, qty: 2 },\n      { menuId: 3, qty: 1 },\n    ],\n  }),\n});\nconst order = await res.json();\nconsole.log(res.status, res.ok, order);\n\nconst patched = await fetch(\"/api/orders/1\", {\n  method: \"PATCH\",\n  headers: { \"Content-Type\": \"application/json\" },\n  body: JSON.stringify({ status: \"완료\" }),\n});\nconsole.log(patched.status, (await patched.json()).status);\n\nconst deleted = await fetch(\"/api/orders/1\", { method: \"DELETE\" });\nconsole.log(deleted.status, deleted.ok);\n\nconst bad = await fetch(\"/api/orders\", {\n  method: \"POST\",\n  headers: { \"Content-Type\": \"application/json\" },\n  body: JSON.stringify({ customer: \"하늘\", items: [{ menuId: 1, qty: 0 }] }),\n});\nconsole.log(bad.status, bad.ok, await bad.json());",
+   "rows": [
+    {
+     "kind": "log",
+     "text": "201 true {id: 1, customer: '하늘', items: Array(2), total: 14500, status: '준비 중', …}"
+    },
+    {
+     "kind": "log",
+     "text": "[Fast Refresh] rebuilding"
+    },
+    {
+     "kind": "log",
+     "text": "[Fast Refresh] done in 630ms"
+    },
+    {
+     "kind": "log",
+     "text": "200 완료"
+    },
+    {
+     "kind": "log",
+     "text": "204 true"
+    },
+    {
+     "kind": "net",
+     "text": "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+     "url": "http://localhost:3000/api/orders",
+     "status": 400,
+     "statusText": "Bad Request"
+    },
+    {
+     "kind": "log",
+     "text": "400 false {error: '주문 내용을 확인해 주세요'}"
+    }
+   ],
+   "requests": [
+    {
+     "method": "POST",
+     "url": "http://localhost:3000/api/orders",
+     "headers": {
+      "sec-ch-ua-platform": "\"Linux\"",
+      "referer": "http://localhost:3000/",
+      "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36",
+      "sec-ch-ua": "\"Chromium\";v=\"160\", \"HeadlessChrome\";v=\"160\", \"Not)A;Brand\";v=\"99\"",
+      "content-type": "application/json",
+      "sec-ch-ua-mobile": "?0",
+      "accept-language": "ko-KR"
+     },
+     "body": "{\"customer\":\"하늘\",\"items\":[{\"menuId\":1,\"qty\":2},{\"menuId\":3,\"qty\":1}]}"
+    },
+    {
+     "method": "PATCH",
+     "url": "http://localhost:3000/api/orders/1",
+     "headers": {
+      "sec-ch-ua-platform": "\"Linux\"",
+      "referer": "http://localhost:3000/",
+      "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36",
+      "sec-ch-ua": "\"Chromium\";v=\"160\", \"HeadlessChrome\";v=\"160\", \"Not)A;Brand\";v=\"99\"",
+      "content-type": "application/json",
+      "sec-ch-ua-mobile": "?0",
+      "accept-language": "ko-KR"
+     },
+     "body": "{\"status\":\"완료\"}"
+    },
+    {
+     "method": "DELETE",
+     "url": "http://localhost:3000/api/orders/1",
+     "headers": {
+      "sec-ch-ua-platform": "\"Linux\"",
+      "referer": "http://localhost:3000/",
+      "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36",
+      "sec-ch-ua": "\"Chromium\";v=\"160\", \"HeadlessChrome\";v=\"160\", \"Not)A;Brand\";v=\"99\"",
+      "accept-language": "ko-KR",
+      "sec-ch-ua-mobile": "?0"
+     },
+     "body": null
+    },
+    {
+     "method": "POST",
+     "url": "http://localhost:3000/api/orders",
+     "headers": {
+      "sec-ch-ua-platform": "\"Linux\"",
+      "referer": "http://localhost:3000/",
+      "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36",
+      "sec-ch-ua": "\"Chromium\";v=\"160\", \"HeadlessChrome\";v=\"160\", \"Not)A;Brand\";v=\"99\"",
+      "content-type": "application/json",
+      "sec-ch-ua-mobile": "?0",
+      "accept-language": "ko-KR"
+     },
+     "body": "{\"customer\":\"하늘\",\"items\":[{\"menuId\":1,\"qty\":0}]}"
+    }
+   ],
+   "log": "menus.json에서 메뉴를 읽어요\n Cache  menus.json에서 메뉴를 읽어요\n POST /api/orders 201 in 216ms (next.js: 1.2ms, application-code: 214ms)\n PATCH /api/orders/1 200 in 901ms (next.js: 873ms, application-code: 28ms)\n DELETE /api/orders/1 204 in 40ms (next.js: 28ms, application-code: 13ms)\n POST /api/orders 400 in 40ms (next.js: 15ms, application-code: 25ms)\n"
+  },
+  "nostringify": {
+   "code": "const res = await fetch(\"/api/orders\", {\n  method: \"POST\",\n  headers: { \"Content-Type\": \"application/json\" },\n  body: { customer: \"바다\", items: [{ menuId: 1, qty: 1 }] },\n});\nconsole.log(res.status, await res.json());",
+   "rows": [
+    {
+     "kind": "net",
+     "text": "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+     "url": "http://localhost:3000/api/orders",
+     "status": 400,
+     "statusText": "Bad Request"
+    },
+    {
+     "kind": "log",
+     "text": "400 {error: '주문 내용을 확인해 주세요'}"
+    }
+   ],
+   "requests": [
+    {
+     "method": "POST",
+     "url": "http://localhost:3000/api/orders",
+     "headers": {
+      "sec-ch-ua-platform": "\"Linux\"",
+      "referer": "http://localhost:3000/",
+      "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36",
+      "sec-ch-ua": "\"Chromium\";v=\"160\", \"HeadlessChrome\";v=\"160\", \"Not)A;Brand\";v=\"99\"",
+      "content-type": "application/json",
+      "sec-ch-ua-mobile": "?0",
+      "accept-language": "ko-KR"
+     },
+     "body": "[object Object]"
+    }
+   ],
+   "log": " POST /api/orders 400 in 6ms (next.js: 1.2ms, application-code: 4ms)\n"
+  },
+  "nomethod": {
+   "code": "const res = await fetch(\"/api/orders\", {\n  headers: { \"Content-Type\": \"application/json\" },\n  body: JSON.stringify({ customer: \"바다\", items: [{ menuId: 1, qty: 1 }] }),\n});",
+   "rows": [
+    {
+     "kind": "uncaught",
+     "text": "Uncaught TypeError: Failed to execute 'fetch' on 'Window': Request with GET/HEAD method cannot have body."
+    }
+   ],
+   "requests": [],
+   "log": ""
+  },
+  "noheaders": {
+   "code": "const res = await fetch(\"/api/orders\", {\n  method: \"POST\",\n  body: JSON.stringify({ customer: \"바다\", items: [{ menuId: 1, qty: 1 }] }),\n});\nconsole.log(res.status, (await res.json()).id);",
+   "rows": [
+    {
+     "kind": "log",
+     "text": "201 1"
+    }
+   ],
+   "requests": [
+    {
+     "method": "POST",
+     "url": "http://localhost:3000/api/orders",
+     "headers": {
+      "sec-ch-ua-platform": "\"Linux\"",
+      "referer": "http://localhost:3000/",
+      "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36",
+      "sec-ch-ua": "\"Chromium\";v=\"160\", \"HeadlessChrome\";v=\"160\", \"Not)A;Brand\";v=\"99\"",
+      "content-type": "text/plain;charset=UTF-8",
+      "sec-ch-ua-mobile": "?0",
+      "accept-language": "ko-KR"
+     },
+     "body": "{\"customer\":\"바다\",\"items\":[{\"menuId\":1,\"qty\":1}]}"
+    }
+   ],
+   "log": " Cache  menus.json에서 메뉴를 읽어요\n POST /api/orders 201 in 14ms (next.js: 1.8ms, application-code: 12ms)\n"
+  },
+  "json204": {
+   "code": "const res = await fetch(\"/api/orders/1\", { method: \"DELETE\" });\nconsole.log(res.status);\nconst data = await res.json();",
+   "rows": [
+    {
+     "kind": "log",
+     "text": "204"
+    },
+    {
+     "kind": "uncaught",
+     "text": "Uncaught SyntaxError: Unexpected end of JSON input"
+    }
+   ],
+   "requests": [
+    {
+     "method": "DELETE",
+     "url": "http://localhost:3000/api/orders/1",
+     "headers": {
+      "sec-ch-ua-platform": "\"Linux\"",
+      "referer": "http://localhost:3000/",
+      "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36",
+      "sec-ch-ua": "\"Chromium\";v=\"160\", \"HeadlessChrome\";v=\"160\", \"Not)A;Brand\";v=\"99\"",
+      "accept-language": "ko-KR",
+      "sec-ch-ua-mobile": "?0"
+     },
+     "body": null
+    }
+   ],
+   "log": " DELETE /api/orders/1 204 in 22ms (next.js: 9ms, application-code: 13ms)\n"
+  },
+  "notfound": {
+   "code": "const res = await fetch(\"/api/orders/99\", { method: \"DELETE\" });\nconsole.log(res.status, res.ok, await res.json());",
+   "rows": [
+    {
+     "kind": "net",
+     "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+     "url": "http://localhost:3000/api/orders/99",
+     "status": 404,
+     "statusText": "Not Found"
+    },
+    {
+     "kind": "log",
+     "text": "404 false {error: '없는 주문이에요'}"
+    }
+   ],
+   "requests": [
+    {
+     "method": "DELETE",
+     "url": "http://localhost:3000/api/orders/99",
+     "headers": {
+      "sec-ch-ua-platform": "\"Linux\"",
+      "referer": "http://localhost:3000/",
+      "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36",
+      "sec-ch-ua": "\"Chromium\";v=\"160\", \"HeadlessChrome\";v=\"160\", \"Not)A;Brand\";v=\"99\"",
+      "accept-language": "ko-KR",
+      "sec-ch-ua-mobile": "?0"
+     },
+     "body": null
+    }
+   ],
+   "log": " DELETE /api/orders/99 404 in 18ms (next.js: 14ms, application-code: 5ms)\n"
+  },
+  "okcheck": {
+   "code": "const res = await fetch(\"/api/orders/99\", { method: \"DELETE\" });\nif (!res.ok) {\n  const { error } = await res.json();\n  console.error(res.status, error);\n}",
+   "rows": [
+    {
+     "kind": "net",
+     "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+     "url": "http://localhost:3000/api/orders/99",
+     "status": 404,
+     "statusText": "Not Found"
+    },
+    {
+     "kind": "error",
+     "text": "404 없는 주문이에요"
+    }
+   ],
+   "requests": [
+    {
+     "method": "DELETE",
+     "url": "http://localhost:3000/api/orders/99",
+     "headers": {
+      "sec-ch-ua-platform": "\"Linux\"",
+      "referer": "http://localhost:3000/",
+      "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36",
+      "sec-ch-ua": "\"Chromium\";v=\"160\", \"HeadlessChrome\";v=\"160\", \"Not)A;Brand\";v=\"99\"",
+      "accept-language": "ko-KR",
+      "sec-ch-ua-mobile": "?0"
+     },
+     "body": null
+    }
+   ],
+   "log": " DELETE /api/orders/99 404 in 27ms (next.js: 18ms, application-code: 9ms)\n[browser] 404 없는 주문이에요 \n    at <unknown> (<anonymous>:4:11) (<anonymous>:4:11)\n"
+  }
+ },
+ "log": {
+  "before": " POST /api/menus 405 in 142ms (next.js: 63ms, application-code: 80ms)\n POST /api/orders 404 in 2.8s (next.js: 2.6s, application-code: 201ms)\n",
+  "get_empty": " GET /api/orders 200 in 146ms (next.js: 67ms, application-code: 79ms)\n",
+  "console_practice": "menus.json에서 메뉴를 읽어요\n Cache  menus.json에서 메뉴를 읽어요\n POST /api/orders 201 in 216ms (next.js: 1.2ms, application-code: 214ms)\n PATCH /api/orders/1 200 in 901ms (next.js: 873ms, application-code: 28ms)\n DELETE /api/orders/1 204 in 40ms (next.js: 28ms, application-code: 13ms)\n POST /api/orders 400 in 40ms (next.js: 15ms, application-code: 25ms)\n",
+  "curl": " GET /api/orders 200 in 14ms (next.js: 1.0ms, application-code: 13ms)\n Cache  menus.json에서 메뉴를 읽어요\n POST /api/orders 201 in 15ms (next.js: 1.1ms, application-code: 14ms)\n Cache  menus.json에서 메뉴를 읽어요\n POST /api/orders 400 in 11ms (next.js: 3ms, application-code: 9ms)\n Cache  menus.json에서 메뉴를 읽어요\n POST /api/orders 400 in 14ms (next.js: 4ms, application-code: 9ms)\n POST /api/orders 400 in 13ms (next.js: 0.9ms, application-code: 12ms)\n PATCH /api/orders/1 200 in 46ms (next.js: 23ms, application-code: 22ms)\n PATCH /api/orders/1 400 in 7ms (next.js: 1.0ms, application-code: 6ms)\n PATCH /api/orders/99 404 in 12ms (next.js: 3ms, application-code: 9ms)\n Cache  menus.json에서 메뉴를 읽어요\n POST /api/orders 201 in 18ms (next.js: 1.2ms, application-code: 17ms)\n DELETE /api/orders/2 204 in 18ms (next.js: 5ms, application-code: 13ms)\n DELETE /api/orders/2 404 in 15ms (next.js: 0.8ms, application-code: 14ms)\n PUT /api/orders 405 in 16ms (next.js: 0.7ms, application-code: 16ms)\n GET /api/orders/1 405 in 4ms (next.js: 0.8ms, application-code: 3ms)\n GET /api/orders 200 in 9ms (next.js: 1.9ms, application-code: 7ms)\n",
+  "console_nostringify": " POST /api/orders 400 in 6ms (next.js: 1.2ms, application-code: 4ms)\n",
+  "console_nomethod": "",
+  "console_noheaders": " Cache  menus.json에서 메뉴를 읽어요\n POST /api/orders 201 in 14ms (next.js: 1.8ms, application-code: 12ms)\n",
+  "console_json204": " DELETE /api/orders/1 204 in 22ms (next.js: 9ms, application-code: 13ms)\n",
+  "console_notfound": " DELETE /api/orders/99 404 in 18ms (next.js: 14ms, application-code: 5ms)\n",
+  "console_okcheck": " DELETE /api/orders/99 404 in 27ms (next.js: 18ms, application-code: 9ms)\n[browser] 404 없는 주문이에요 \n    at <unknown> (<anonymous>:4:11) (<anonymous>:4:11)\n",
+  "click": "menus.json에서 메뉴를 읽어요\n Cache  menus.json에서 메뉴를 읽어요\n POST /admin 200 in 197ms (next.js: 4ms, application-code: 193ms)\n  └─ ƒ toggleSoldOut(3) in 14ms app/admin/actions.ts\n",
+  "action_curl": "menus.json에서 메뉴를 읽어요\n Cache  menus.json에서 메뉴를 읽어요\n POST /admin 200 in 50ms (next.js: 6ms, application-code: 44ms)\n  └─ ƒ toggleSoldOut(3) in 2ms app/admin/actions.ts\n",
+  "nojs": "menus.json에서 메뉴를 읽어요\n Cache  menus.json에서 메뉴를 읽어요\n POST /admin 200 in 60ms (next.js: 0.7ms, application-code: 59ms)\n",
+  "noreturn": "menus.json에서 메뉴를 읽어요\n Cache  menus.json에서 메뉴를 읽어요\n POST /api/orders 500 in 409ms (next.js: 1.3ms, application-code: 408ms)\n⨯ Error: No response is returned from route handler '[project]/app/api/orders/route.ts'. Expected a Response object but received 'undefined' (method: POST, url: /api/orders). Ensure you return a `Response` or a `NextResponse` in all branches of your handler.\n    at ignore-listed frames\n",
+  "nocatch": "⨯ SyntaxError: \"[object Object]\" is not valid JSON\n    at JSON.parse (<anonymous>)\n POST /api/orders 500 in 8ms (next.js: 1.1ms, application-code: 6ms)\n",
+  "broken": " POST /api/orders 400 in 6ms (next.js: 1.2ms, application-code: 5ms)\n GET /api/orders 500 in 11ms (next.js: 0.9ms, application-code: 10ms)\n⨯ SyntaxError: Unexpected token ']', ...\".000Z\" },\n]\n\" is not valid JSON\n    at JSON.parse (<anonymous>)\n    at getOrders (data/orders.ts:27:15)\n    at async GET (app/api/orders/route.ts:19:18)\n  25 | export async function getOrders(): Promise<Order[]> {\n  26 |   const text = await readFile(FILE, \"utf8\");\n> 27 |   return JSON.parse(text);\n     |               ^\n  28 | }\n  29 |\n  30 | async function saveOrders(orders: Order[]) {\n",
+  "start": "menus.json에서 메뉴를 읽어요\nmenus.json에서 메뉴를 읽어요\n파이썬 서버에 공지를 물어요\nmenus.json에서 메뉴를 읽어요\nmenus.json에서 메뉴를 읽어요\n"
+ },
+ "files": {
+  "data/orders.ts": "import { readFile, writeFile } from \"node:fs/promises\";\nimport path from \"node:path\";\nimport { getMenus } from \"./menus\";\n\nexport type OrderItem = {\n  menuId: number;\n  name: string;\n  price: number;\n  qty: number;\n};\n\nexport type OrderStatus = \"준비 중\" | \"완료\";\n\nexport type Order = {\n  id: number;\n  customer: string;\n  items: OrderItem[];\n  total: number;\n  status: OrderStatus;\n  createdAt: string;\n};\n\nconst FILE = path.join(process.cwd(), \"data\", \"orders.json\");\n\nexport async function getOrders(): Promise<Order[]> {\n  const text = await readFile(FILE, \"utf8\");\n  return JSON.parse(text);\n}\n\nasync function saveOrders(orders: Order[]) {\n  await writeFile(FILE, JSON.stringify(orders, null, 2));\n}\n\nexport class OrderError extends Error {}\n\nexport async function addOrder(\n  customer: string,\n  lines: { menuId: number; qty: number }[],\n): Promise<Order> {\n  const menus = await getMenus();\n  const items: OrderItem[] = lines.map(({ menuId, qty }) => {\n    const menu = menus.find((m) => m.id === menuId);\n    if (!menu) {\n      throw new OrderError(`${menuId}번 메뉴는 없어요`);\n    }\n    if (menu.soldOut) {\n      throw new OrderError(`${menu.name}는 지금 품절이에요`);\n    }\n    return { menuId, name: menu.name, price: menu.price, qty };\n  });\n\n  const orders = await getOrders();\n  const order: Order = {\n    id: Math.max(0, ...orders.map((o) => o.id)) + 1,\n    customer,\n    items,\n    total: items.reduce((sum, i) => sum + i.price * i.qty, 0),\n    status: \"준비 중\",\n    createdAt: new Date().toISOString(),\n  };\n  await saveOrders([...orders, order]);\n  return order;\n}\n\nexport async function updateOrderStatus(\n  id: number,\n  status: OrderStatus,\n): Promise<Order | undefined> {\n  const orders = await getOrders();\n  const order = orders.find((o) => o.id === id);\n  if (!order) {\n    return undefined;\n  }\n  order.status = status;\n  await saveOrders(orders);\n  return order;\n}\n\nexport async function deleteOrder(id: number): Promise<boolean> {\n  const orders = await getOrders();\n  const rest = orders.filter((o) => o.id !== id);\n  if (rest.length === orders.length) {\n    return false;\n  }\n  await saveOrders(rest);\n  return true;\n}\n",
+  "app/api/orders/route.ts": "import { connection } from \"next/server\";\nimport { z } from \"zod\";\nimport { addOrder, getOrders, OrderError } from \"@/data/orders\";\n\nconst OrderSchema = z.object({\n  customer: z.string().trim().min(1),\n  items: z\n    .array(\n      z.object({\n        menuId: z.number().int(),\n        qty: z.number().int().positive(),\n      }),\n    )\n    .min(1),\n});\n\nexport async function GET() {\n  await connection();\n  const orders = await getOrders();\n  return Response.json(orders);\n}\n\nexport async function POST(request: Request) {\n  const body = await request.json().catch(() => null);\n  const result = OrderSchema.safeParse(body);\n  if (!result.success) {\n    return Response.json(\n      { error: \"주문 내용을 확인해 주세요\" },\n      { status: 400 },\n    );\n  }\n\n  try {\n    const order = await addOrder(result.data.customer, result.data.items);\n    return Response.json(order, { status: 201 });\n  } catch (error) {\n    if (error instanceof OrderError) {\n      return Response.json({ error: error.message }, { status: 400 });\n    }\n    throw error;\n  }\n}\n",
+  "app/api/orders/[id]/route.ts": "import { z } from \"zod\";\nimport { deleteOrder, updateOrderStatus } from \"@/data/orders\";\n\nconst StatusSchema = z.object({\n  status: z.enum([\"준비 중\", \"완료\"]),\n});\n\nexport async function PATCH(\n  request: Request,\n  { params }: RouteContext<\"/api/orders/[id]\">,\n) {\n  const { id } = await params;\n  const body = await request.json().catch(() => null);\n  const result = StatusSchema.safeParse(body);\n  if (!result.success) {\n    return Response.json(\n      { error: \"status는 '준비 중'이나 '완료'여야 해요\" },\n      { status: 400 },\n    );\n  }\n\n  const order = await updateOrderStatus(Number(id), result.data.status);\n  if (!order) {\n    return Response.json({ error: \"없는 주문이에요\" }, { status: 404 });\n  }\n  return Response.json(order);\n}\n\nexport async function DELETE(\n  _request: Request,\n  { params }: RouteContext<\"/api/orders/[id]\">,\n) {\n  const { id } = await params;\n  const deleted = await deleteOrder(Number(id));\n  if (!deleted) {\n    return Response.json({ error: \"없는 주문이에요\" }, { status: 404 });\n  }\n  return new Response(null, { status: 204 });\n}\n",
+  "app/admin/actions.ts": "\"use server\";\n\nimport { updateTag } from \"next/cache\";\nimport { z } from \"zod\";\nimport { addMenu, toggleMenuSoldOut } from \"@/data/menus\";\n\nconst MenuSchema = z.object({\n  name: z.string().trim().min(1, \"메뉴 이름을 적어 주세요\"),\n  price: z.coerce\n    .number({ error: \"가격은 숫자로 적어 주세요\" })\n    .int(\"가격은 원 단위 정수로 적어 주세요\")\n    .positive(\"가격은 0원보다 커야 해요\"),\n});\n\nexport type MenuFormState = {\n  message: string;\n  errors?: {\n    name?: string[];\n    price?: string[];\n  };\n  values?: {\n    name: string;\n    price: string;\n  };\n};\n\nexport async function createMenu(\n  prevState: MenuFormState,\n  formData: FormData,\n): Promise<MenuFormState> {\n  const values = {\n    name: String(formData.get(\"name\") ?? \"\"),\n    price: String(formData.get(\"price\") ?? \"\"),\n  };\n  const result = MenuSchema.safeParse(values);\n\n  if (!result.success) {\n    return {\n      message: \"입력한 내용을 확인해 주세요\",\n      errors: z.flattenError(result.error).fieldErrors,\n      values,\n    };\n  }\n\n  const menu = await addMenu(result.data.name, result.data.price);\n  updateTag(\"menus\");\n  return { message: `${menu.name} 메뉴를 추가했어요` };\n}\n\nexport async function toggleSoldOut(id: number) {\n  await toggleMenuSoldOut(id);\n  updateTag(\"menus\");\n}\n",
+  "components/SoldOutToggle.tsx": "\"use client\";\n\nimport { useOptimistic, useState, useTransition } from \"react\";\nimport { toggleSoldOut } from \"@/app/admin/actions\";\n\ntype SoldOutToggleProps = {\n  id: number;\n  soldOut: boolean;\n};\n\nexport default function SoldOutToggle({ id, soldOut }: SoldOutToggleProps) {\n  const [optimisticSoldOut, setOptimisticSoldOut] = useOptimistic(soldOut);\n  const [isPending, startTransition] = useTransition();\n  const [error, setError] = useState(\"\");\n\n  function toggle() {\n    setError(\"\");\n    startTransition(async () => {\n      setOptimisticSoldOut(!optimisticSoldOut);\n      try {\n        await toggleSoldOut(id);\n      } catch {\n        setError(\"서버에 저장하지 못해서 되돌렸어요\");\n      }\n    });\n  }\n\n  return (\n    <span className=\"flex items-center gap-2\">\n      <button\n        onClick={toggle}\n        className={`rounded-full px-3 py-1 text-sm font-bold ${\n          optimisticSoldOut\n            ? \"bg-red-100 text-red-700\"\n            : \"bg-green-100 text-green-800\"\n        }`}\n      >\n        {optimisticSoldOut ? \"품절\" : \"판매 중\"}\n      </button>\n      {isPending && <span className=\"text-sm text-gray-500\">저장하는 중</span>}\n      {error && <span className=\"text-sm text-red-700\">{error}</span>}\n    </span>\n  );\n}\n",
+  "components/MenuForm.tsx": "\"use client\";\n\nimport { useActionState } from \"react\";\nimport { createMenu, type MenuFormState } from \"@/app/admin/actions\";\nimport SubmitButton from \"./SubmitButton\";\n\nconst initialState: MenuFormState = { message: \"\" };\n\nexport default function MenuForm() {\n  const [state, formAction] = useActionState(createMenu, initialState);\n\n  return (\n    <form action={formAction} className=\"mt-6 space-y-3\">\n      <div className=\"flex gap-3\">\n        <div>\n          <input\n            name=\"name\"\n            placeholder=\"메뉴 이름\"\n            defaultValue={state.values?.name}\n            className=\"rounded-lg border border-amber-300 bg-white px-4 py-2\"\n          />\n          {state.errors?.name && (\n            <p className=\"mt-1 text-sm text-red-700\">{state.errors.name[0]}</p>\n          )}\n        </div>\n        <div>\n          <input\n            name=\"price\"\n            placeholder=\"가격\"\n            defaultValue={state.values?.price}\n            className=\"w-32 rounded-lg border border-amber-300 bg-white px-4 py-2\"\n          />\n          {state.errors?.price && (\n            <p className=\"mt-1 text-sm text-red-700\">{state.errors.price[0]}</p>\n          )}\n        </div>\n        <SubmitButton />\n      </div>\n      {state.message && (\n        <p aria-live=\"polite\" className=\"text-amber-900\">\n          {state.message}\n        </p>\n      )}\n    </form>\n  );\n}\n",
+  "data/menus.json": "[\n  { \"id\": 1, \"name\": \"아메리카노\", \"price\": 4500, \"soldOut\": false , \"image\": \"/images/americano.jpg\"},\n  { \"id\": 2, \"name\": \"라떼\", \"price\": 5000, \"soldOut\": true , \"image\": \"/images/latte.jpg\"},\n  { \"id\": 3, \"name\": \"모카\", \"price\": 5500, \"soldOut\": false , \"image\": \"/images/mocha.jpg\"},\n  { \"id\": 4, \"name\": \"녹차\", \"price\": 4800, \"soldOut\": false , \"image\": \"/images/greentea.jpg\"}\n]\n",
+  "data/menus.ts": "import { readFile, writeFile } from \"node:fs/promises\";\nimport path from \"node:path\";\nimport { cacheLife, cacheTag } from \"next/cache\";\n\nexport type Menu = {\n  id: number;\n  name: string;\n  price: number;\n  soldOut: boolean;\n  image: string;\n};\n\nconst FILE = path.join(process.cwd(), \"data\", \"menus.json\");\n\nasync function readMenus(): Promise<Menu[]> {\n  const text = await readFile(FILE, \"utf8\");\n  return JSON.parse(text);\n}\n\nexport async function getMenus(): Promise<Menu[]> {\n  \"use cache\";\n  cacheLife(\"hours\");\n  cacheTag(\"menus\");\n  console.log(\"menus.json에서 메뉴를 읽어요\");\n  return readMenus();\n}\n\nexport async function addMenu(name: string, price: number): Promise<Menu> {\n  const menus = await readMenus();\n  const id = Math.max(0, ...menus.map((m) => m.id)) + 1;\n  const menu = { id, name, price, soldOut: false, image: \"/images/new.jpg\" };\n  await writeFile(FILE, JSON.stringify([...menus, menu], null, 2));\n  return menu;\n}\n\nexport async function toggleMenuSoldOut(id: number): Promise<Menu> {\n  const menus = await readMenus();\n  const menu = menus.find((m) => m.id === id);\n  if (!menu) {\n    throw new Error(`없는 메뉴예요: ${id}`);\n  }\n  menu.soldOut = !menu.soldOut;\n  await writeFile(FILE, JSON.stringify(menus, null, 2));\n  return menu;\n}\n",
+  "noreturn": "import { connection } from \"next/server\";\nimport { z } from \"zod\";\nimport { addOrder, getOrders, OrderError } from \"@/data/orders\";\n\nconst OrderSchema = z.object({\n  customer: z.string().trim().min(1),\n  items: z\n    .array(\n      z.object({\n        menuId: z.number().int(),\n        qty: z.number().int().positive(),\n      }),\n    )\n    .min(1),\n});\n\nexport async function GET() {\n  await connection();\n  const orders = await getOrders();\n  return Response.json(orders);\n}\n\nexport async function POST(request: Request) {\n  const body = await request.json().catch(() => null);\n  const result = OrderSchema.safeParse(body);\n  if (!result.success) {\n    return Response.json(\n      { error: \"주문 내용을 확인해 주세요\" },\n      { status: 400 },\n    );\n  }\n\n  try {\n    const order = await addOrder(result.data.customer, result.data.items);\n    Response.json(order, { status: 201 });\n  } catch (error) {\n    if (error instanceof OrderError) {\n      return Response.json({ error: error.message }, { status: 400 });\n    }\n    throw error;\n  }\n}\n",
+  "broken": "[\n  { \"id\": 1, \"customer\": \"하늘\", \"items\": [], \"total\": 0, \"status\": \"완료\", \"createdAt\": \"2026-12-15T04:00:00.000Z\" },\n]\n",
+  "handEdited": "[\n  {\n    \"id\": 1,\n    \"name\": \"아메리카노\",\n    \"price\": 4500,\n    \"soldOut\": false,\n    \"image\": \"/images/americano.jpg\"\n  },\n  {\n    \"id\": 2,\n    \"name\": \"라떼\",\n    \"price\": 5000,\n    \"soldOut\": true,\n    \"image\": \"/images/latte.jpg\"\n  },\n  {\n    \"id\": 3,\n    \"name\": \"모카\",\n    \"price\": 5500,\n    \"soldOut\": false,\n    \"image\": \"/images/mocha.jpg\"\n  },\n  {\n    \"id\": 4,\n    \"name\": \"녹차\",\n    \"price\": 4800,\n    \"soldOut\": false,\n    \"image\": \"/images/greentea.jpg\"\n  }\n]"
+ },
+ "shots": {
+  "before_404": {
+   "url": "http://localhost:3000/api/orders",
+   "h1": [],
+   "li": [],
+   "button": [],
+   "p": [
+    {
+     "text": "없는 주소예요.",
+     "rect": [
+      40,
+      100,
+      480,
+      28
+     ]
+    }
+   ],
+   "input": [],
+   "pre": [],
+   "body": "홈\n메뉴\n소개\n관리\n\n없는 주소예요.\n\n홈으로",
+   "height": 900
+  },
+  "admin_before": {
+   "url": "http://localhost:3000/admin",
+   "h1": [
+    {
+     "text": "가게 관리",
+     "rect": [
+      40,
+      100,
+      480,
+      40
+     ]
+    }
+   ],
+   "li": [
+    {
+     "text": "아메리카노4500원판매 중",
+     "rect": [
+      40,
+      252,
+      480,
+      45
+     ]
+    },
+    {
+     "text": "라떼5000원품절",
+     "rect": [
+      40,
+      305,
+      480,
+      45
+     ]
+    },
+    {
+     "text": "모카5500원판매 중",
+     "rect": [
+      40,
+      358,
+      480,
+      45
+     ]
+    },
+    {
+     "text": "녹차4800원판매 중",
+     "rect": [
+      40,
+      411,
+      480,
+      45
+     ]
+    }
+   ],
+   "button": [
+    {
+     "text": "메뉴 추가",
+     "rect": [
+      426,
+      164,
+      94,
+      64
+     ]
+    },
+    {
+     "text": "판매 중",
+     "rect": [
+      285,
+      260,
+      66.984375,
+      28
+     ]
+    },
+    {
+     "text": "품절",
+     "rect": [
+      285,
+      313,
+      50.328125,
+      28
+     ]
+    },
+    {
+     "text": "판매 중",
+     "rect": [
+      285,
+      366,
+      66.984375,
+      28
+     ]
+    },
+    {
+     "text": "판매 중",
+     "rect": [
+      285,
+      419,
+      66.984375,
+      28
+     ]
+    }
+   ],
+   "p": [],
+   "input": [
+    {
+     "text": "",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "text": "",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "text": "",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "text": "",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "text": "",
+     "rect": [
+      40,
+      164,
+      234,
+      42
+     ]
+    },
+    {
+     "text": "",
+     "rect": [
+      286,
+      164,
+      128,
+      42
+     ]
+    }
+   ],
+   "pre": [],
+   "body": "홈\n메뉴\n소개\n관리\n가게 관리\n메뉴 추가\n아메리카노\n4500원\n판매 중\n라떼\n5000원\n품절\n모카\n5500원\n판매 중\n녹차\n4800원\n판매 중",
+   "height": 900
+  },
+  "admin_clicked": {
+   "url": "http://localhost:3000/admin",
+   "h1": [
+    {
+     "text": "가게 관리",
+     "rect": [
+      40,
+      100,
+      480,
+      40
+     ]
+    }
+   ],
+   "li": [
+    {
+     "text": "아메리카노4500원판매 중",
+     "rect": [
+      40,
+      252,
+      480,
+      45
+     ]
+    },
+    {
+     "text": "라떼5000원품절",
+     "rect": [
+      40,
+      305,
+      480,
+      45
+     ]
+    },
+    {
+     "text": "모카5500원품절",
+     "rect": [
+      40,
+      358,
+      480,
+      45
+     ]
+    },
+    {
+     "text": "녹차4800원판매 중",
+     "rect": [
+      40,
+      411,
+      480,
+      45
+     ]
+    }
+   ],
+   "button": [
+    {
+     "text": "메뉴 추가",
+     "rect": [
+      426,
+      164,
+      94,
+      64
+     ]
+    },
+    {
+     "text": "판매 중",
+     "rect": [
+      285,
+      260,
+      66.984375,
+      28
+     ]
+    },
+    {
+     "text": "품절",
+     "rect": [
+      285,
+      313,
+      50.328125,
+      28
+     ]
+    },
+    {
+     "text": "품절",
+     "rect": [
+      285,
+      366,
+      50.328125,
+      28
+     ]
+    },
+    {
+     "text": "판매 중",
+     "rect": [
+      285,
+      419,
+      66.984375,
+      28
+     ]
+    }
+   ],
+   "p": [],
+   "input": [
+    {
+     "text": "",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "text": "",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "text": "",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "text": "",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "text": "",
+     "rect": [
+      40,
+      164,
+      234,
+      42
+     ]
+    },
+    {
+     "text": "",
+     "rect": [
+      286,
+      164,
+      128,
+      42
+     ]
+    }
+   ],
+   "pre": [],
+   "body": "홈\n메뉴\n소개\n관리\n가게 관리\n메뉴 추가\n아메리카노\n4500원\n판매 중\n라떼\n5000원\n품절\n모카\n5500원\n품절\n녹차\n4800원\n판매 중",
+   "height": 900
+  },
+  "admin_curl": {
+   "url": "http://localhost:3000/admin",
+   "h1": [
+    {
+     "text": "가게 관리",
+     "rect": [
+      40,
+      100,
+      480,
+      40
+     ]
+    }
+   ],
+   "li": [
+    {
+     "text": "아메리카노4500원판매 중",
+     "rect": [
+      40,
+      252,
+      480,
+      45
+     ]
+    },
+    {
+     "text": "라떼5000원품절",
+     "rect": [
+      40,
+      305,
+      480,
+      45
+     ]
+    },
+    {
+     "text": "모카5500원품절",
+     "rect": [
+      40,
+      358,
+      480,
+      45
+     ]
+    },
+    {
+     "text": "녹차4800원판매 중",
+     "rect": [
+      40,
+      411,
+      480,
+      45
+     ]
+    }
+   ],
+   "button": [
+    {
+     "text": "메뉴 추가",
+     "rect": [
+      426,
+      164,
+      94,
+      64
+     ]
+    },
+    {
+     "text": "판매 중",
+     "rect": [
+      285,
+      260,
+      66.984375,
+      28
+     ]
+    },
+    {
+     "text": "품절",
+     "rect": [
+      285,
+      313,
+      50.328125,
+      28
+     ]
+    },
+    {
+     "text": "품절",
+     "rect": [
+      285,
+      366,
+      50.328125,
+      28
+     ]
+    },
+    {
+     "text": "판매 중",
+     "rect": [
+      285,
+      419,
+      66.984375,
+      28
+     ]
+    }
+   ],
+   "p": [],
+   "input": [
+    {
+     "text": "",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "text": "",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "text": "",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "text": "",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "text": "",
+     "rect": [
+      40,
+      164,
+      234,
+      42
+     ]
+    },
+    {
+     "text": "",
+     "rect": [
+      286,
+      164,
+      128,
+      42
+     ]
+    }
+   ],
+   "pre": [],
+   "body": "홈\n메뉴\n소개\n관리\n가게 관리\n메뉴 추가\n아메리카노\n4500원\n판매 중\n라떼\n5000원\n품절\n모카\n5500원\n품절\n녹차\n4800원\n판매 중",
+   "height": 900
+  },
+  "admin_nojs": {
+   "url": "http://localhost:3000/admin",
+   "h1": [
+    {
+     "text": "가게 관리",
+     "rect": [
+      40,
+      100,
+      480,
+      40
+     ]
+    }
+   ],
+   "li": [
+    {
+     "text": "아메리카노4500원판매 중",
+     "rect": [
+      40,
+      288,
+      480,
+      45
+     ]
+    },
+    {
+     "text": "라떼5000원품절",
+     "rect": [
+      40,
+      341,
+      480,
+      45
+     ]
+    },
+    {
+     "text": "모카5500원판매 중",
+     "rect": [
+      40,
+      394,
+      480,
+      45
+     ]
+    },
+    {
+     "text": "녹차4800원판매 중",
+     "rect": [
+      40,
+      447,
+      480,
+      45
+     ]
+    },
+    {
+     "text": "바닐라라떼5800원판매 중",
+     "rect": [
+      40,
+      500,
+      480,
+      45
+     ]
+    }
+   ],
+   "button": [
+    {
+     "text": "메뉴 추가",
+     "rect": [
+      426,
+      164,
+      94,
+      64
+     ]
+    },
+    {
+     "text": "판매 중",
+     "rect": [
+      285,
+      296,
+      66.984375,
+      28
+     ]
+    },
+    {
+     "text": "품절",
+     "rect": [
+      285,
+      349,
+      50.328125,
+      28
+     ]
+    },
+    {
+     "text": "판매 중",
+     "rect": [
+      285,
+      402,
+      66.984375,
+      28
+     ]
+    },
+    {
+     "text": "판매 중",
+     "rect": [
+      285,
+      455,
+      66.984375,
+      28
+     ]
+    },
+    {
+     "text": "판매 중",
+     "rect": [
+      285,
+      508,
+      66.984375,
+      28
+     ]
+    }
+   ],
+   "p": [
+    {
+     "text": "바닐라라떼 메뉴를 추가했어요",
+     "rect": [
+      40,
+      240,
+      480,
+      24
+     ]
+    }
+   ],
+   "input": [
+    {
+     "text": "",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "text": "",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "text": "",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "text": "",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "text": "",
+     "rect": [
+      40,
+      164,
+      234,
+      42
+     ]
+    },
+    {
+     "text": "",
+     "rect": [
+      286,
+      164,
+      128,
+      42
+     ]
+    }
+   ],
+   "pre": [],
+   "body": "홈\n메뉴\n소개\n관리\n가게 관리\n메뉴 추가\n\n바닐라라떼 메뉴를 추가했어요\n\n아메리카노\n4500원\n판매 중\n라떼\n5000원\n품절\n모카\n5500원\n판매 중\n녹차\n4800원\n판매 중\n바닐라라떼\n5800원\n판매 중",
+   "height": 900
+  },
+  "start_admin_before": {
+   "url": "http://localhost:3000/admin",
+   "h1": [
+    {
+     "text": "가게 관리",
+     "rect": [
+      40,
+      100,
+      480,
+      40
+     ]
+    }
+   ],
+   "li": [
+    {
+     "text": "아메리카노4500원판매 중",
+     "rect": [
+      40,
+      252,
+      480,
+      45
+     ]
+    },
+    {
+     "text": "라떼5000원품절",
+     "rect": [
+      40,
+      305,
+      480,
+      45
+     ]
+    },
+    {
+     "text": "모카5500원판매 중",
+     "rect": [
+      40,
+      358,
+      480,
+      45
+     ]
+    },
+    {
+     "text": "녹차4800원판매 중",
+     "rect": [
+      40,
+      411,
+      480,
+      45
+     ]
+    }
+   ],
+   "button": [
+    {
+     "text": "메뉴 추가",
+     "rect": [
+      426,
+      164,
+      94,
+      64
+     ]
+    },
+    {
+     "text": "판매 중",
+     "rect": [
+      285,
+      260,
+      66.984375,
+      28
+     ]
+    },
+    {
+     "text": "품절",
+     "rect": [
+      285,
+      313,
+      50.328125,
+      28
+     ]
+    },
+    {
+     "text": "판매 중",
+     "rect": [
+      285,
+      366,
+      66.984375,
+      28
+     ]
+    },
+    {
+     "text": "판매 중",
+     "rect": [
+      285,
+      419,
+      66.984375,
+      28
+     ]
+    }
+   ],
+   "p": [],
+   "input": [
+    {
+     "text": "",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "text": "",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "text": "",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "text": "",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "text": "",
+     "rect": [
+      40,
+      164,
+      234,
+      42
+     ]
+    },
+    {
+     "text": "",
+     "rect": [
+      286,
+      164,
+      128,
+      42
+     ]
+    }
+   ],
+   "pre": [],
+   "body": "홈\n메뉴\n소개\n관리\n가게 관리\n메뉴 추가\n아메리카노\n4500원\n판매 중\n라떼\n5000원\n품절\n모카\n5500원\n판매 중\n녹차\n4800원\n판매 중",
+   "height": 900
+  },
+  "start_admin_soldout": {
+   "url": "http://localhost:3000/admin",
+   "h1": [
+    {
+     "text": "가게 관리",
+     "rect": [
+      40,
+      100,
+      480,
+      40
+     ]
+    }
+   ],
+   "li": [
+    {
+     "text": "아메리카노4500원판매 중",
+     "rect": [
+      40,
+      252,
+      480,
+      45
+     ]
+    },
+    {
+     "text": "라떼5000원품절",
+     "rect": [
+      40,
+      305,
+      480,
+      45
+     ]
+    },
+    {
+     "text": "모카5500원판매 중",
+     "rect": [
+      40,
+      358,
+      480,
+      45
+     ]
+    },
+    {
+     "text": "녹차4800원품절",
+     "rect": [
+      40,
+      411,
+      480,
+      45
+     ]
+    }
+   ],
+   "button": [
+    {
+     "text": "메뉴 추가",
+     "rect": [
+      426,
+      164,
+      94,
+      64
+     ]
+    },
+    {
+     "text": "판매 중",
+     "rect": [
+      285,
+      260,
+      66.984375,
+      28
+     ]
+    },
+    {
+     "text": "품절",
+     "rect": [
+      285,
+      313,
+      50.328125,
+      28
+     ]
+    },
+    {
+     "text": "판매 중",
+     "rect": [
+      285,
+      366,
+      66.984375,
+      28
+     ]
+    },
+    {
+     "text": "품절",
+     "rect": [
+      285,
+      419,
+      50.328125,
+      28
+     ]
+    }
+   ],
+   "p": [],
+   "input": [
+    {
+     "text": "",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "text": "",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "text": "",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "text": "",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "text": "",
+     "rect": [
+      40,
+      164,
+      234,
+      42
+     ]
+    },
+    {
+     "text": "",
+     "rect": [
+      286,
+      164,
+      128,
+      42
+     ]
+    }
+   ],
+   "pre": [],
+   "body": "홈\n메뉴\n소개\n관리\n가게 관리\n메뉴 추가\n아메리카노\n4500원\n판매 중\n라떼\n5000원\n품절\n모카\n5500원\n판매 중\n녹차\n4800원\n품절",
+   "height": 900
+  }
+ },
+ "devStart": "▲ Next.js 16.5.1 (Turbopack)\n- Local:         http://localhost:3000\n- Network:       http://192.0.2.2:3000\n- Environments: .env.local\n✓ Ready in 300ms\n✓ Running next.config.ts took 43ms\n- Cache Components enabled\n- Partial Prefetching enabled\n\n",
+ "click": {
+  "requests": [
+   {
+    "method": "POST",
+    "url": "http://localhost:3000/admin",
+    "headers": {
+     "sec-ch-ua-platform": "\"Linux\"",
+     "next-action": "406be571c218f12a84db22dce1247201e4cbefabc5",
+     "x-nextjs-request-id": "2604e29b",
+     "referer": "http://localhost:3000/admin",
+     "accept-language": "ko-KR",
+     "sec-ch-ua": "\"Chromium\";v=\"160\", \"HeadlessChrome\";v=\"160\", \"Not)A;Brand\";v=\"99\"",
+     "sec-ch-ua-mobile": "?0",
+     "next-router-state-tree": "%5B%22%22%2C%7B%22children%22%3A%5B%22admin%22%2C%7B%22children%22%3A%5B%22__PAGE__%22%2C%7B%7D%2Cnull%2Cnull%2C1026%5D%7D%2Cnull%2Cnull%2C1026%5D%7D%2Cnull%2Cnull%2C1042%5D",
+     "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36",
+     "accept": "text/x-component",
+     "content-type": "text/plain;charset=UTF-8",
+     "x-nextjs-html-request-id": "arwyo1y4DYbDm-JPzoIIi"
+    },
+    "body": "[3]"
+   },
+   {
+    "method": "POST",
+    "url": "http://localhost:3000/admin",
+    "headers": {
+     "sec-ch-ua-platform": "\"Linux\"",
+     "next-action": "406be571c218f12a84db22dce1247201e4cbefabc5",
+     "x-nextjs-request-id": "91198e04",
+     "referer": "http://localhost:3000/admin",
+     "accept-language": "ko-KR",
+     "sec-ch-ua": "\"Chromium\";v=\"160\", \"HeadlessChrome\";v=\"160\", \"Not)A;Brand\";v=\"99\"",
+     "sec-ch-ua-mobile": "?0",
+     "next-router-state-tree": "%5B%22%22%2C%7B%22children%22%3A%5B%22admin%22%2C%7B%22children%22%3A%5B%22__PAGE__%22%2C%7B%7D%2Cnull%2Cnull%2C1026%5D%7D%2Cnull%2Cnull%2C1026%5D%7D%2Cnull%2Cnull%2C1042%5D",
+     "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36",
+     "accept": "text/x-component",
+     "content-type": "text/plain;charset=UTF-8",
+     "x-nextjs-html-request-id": "arwyo1y4DYbDm-JPzoIIi"
+    },
+    "body": "[3]"
+   }
+  ],
+  "responses": [
+   {
+    "status": 200,
+    "headers": {
+     "cache-control": "no-store",
+     "connection": "keep-alive",
+     "content-encoding": "gzip",
+     "content-type": "text/x-component",
+     "date": "Tue, 15 Dec 2026 05:03:24 GMT",
+     "keep-alive": "timeout=5",
+     "transfer-encoding": "chunked",
+     "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+     "x-action-revalidated": "1"
+    }
+   },
+   {
+    "status": 200,
+    "headers": {
+     "cache-control": "no-store",
+     "connection": "keep-alive",
+     "content-encoding": "gzip",
+     "content-type": "text/x-component",
+     "date": "Tue, 15 Dec 2026 05:03:27 GMT",
+     "keep-alive": "timeout=5",
+     "transfer-encoding": "chunked",
+     "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+     "x-action-revalidated": "1"
+    }
+   }
+  ],
+  "menus": {
+   "id": 3,
+   "name": "모카",
+   "price": 5500,
+   "soldOut": true,
+   "image": "/images/mocha.jpg"
+  }
+ },
+ "devActionId": "406be571c218f12a84db22dce1247201e4cbefabc5",
+ "actionMenus": {
+  "id": 3,
+  "name": "모카",
+  "price": 5500,
+  "soldOut": true,
+  "image": "/images/mocha.jpg"
+ },
+ "nojs": {
+  "requests": [
+   {
+    "method": "POST",
+    "url": "http://localhost:3000/admin",
+    "headers": {
+     "accept-language": "ko-KR",
+     "content-type": "multipart/form-data; boundary=----WebKitFormBoundarycAtYkmQAcBpoNFDz",
+     "origin": "http://localhost:3000",
+     "referer": "http://localhost:3000/admin",
+     "upgrade-insecure-requests": "1",
+     "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36",
+     "sec-ch-ua": "\"Chromium\";v=\"160\", \"HeadlessChrome\";v=\"160\", \"Not)A;Brand\";v=\"99\"",
+     "sec-ch-ua-mobile": "?0",
+     "sec-ch-ua-platform": "\"Linux\""
+    },
+    "body": "------WebKitFormBoundarycAtYkmQAcBpoNFDz\r\nContent-Disposition: form-data; name=\"$ACTION_REF_1\"\r\n\r\n\r\n------WebKitFormBoundarycAtYkmQAcBpoNFDz\r\nContent-Disposition: form-data; name=\"$ACTION_1:0\"\r\n\r\n{\"id\":\"606e27393c26d8f87a6713193b3a22ea8747d92595\",\"bound\":\"$@1\"}\r\n------WebKitFormBoundarycAtYkmQAcBpoNFDz\r\nContent-Disposition: form-data; name=\"$ACTION_1:1\"\r\n\r\n[{\"message\":\"\"}]\r\n------WebKitFormBoundarycAtYkmQAcBpoNFDz\r\nContent-Disposition: form-data; name=\"$ACTION_KEY\"\r\n\r\nk59e65b933c13f2cde5f1479485d973d5\r\n------WebKitFormBoundarycAtYkmQAcBpoNFDz\r\nContent-Disposition: form-data; name=\"name\"\r\n\r\n바닐라라떼\r\n------WebKitFormBoundarycAtYkmQAcBpoNFDz\r\nContent-Disposition: form-data; name=\"price\"\r\n\r\n5800\r\n------WebKitFormBoundarycAtYkmQAcBpoNFDz--\r\n"
+   }
+  ],
+  "responses": [
+   {
+    "status": 200,
+    "headers": {
+     "cache-control": "no-store",
+     "connection": "keep-alive",
+     "content-encoding": "gzip",
+     "content-type": "text/html; charset=utf-8",
+     "date": "Tue, 15 Dec 2026 05:03:36 GMT",
+     "keep-alive": "timeout=5",
+     "link": "</>; rel=preconnect; crossorigin=\"\", </_next/static/chunks/%5Broot-of-the-server%5D__0-7-3n4jp91_6._.css>; rel=preload; as=\"style\"",
+     "transfer-encoding": "chunked",
+     "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+     "x-powered-by": "Next.js"
+    }
+   }
+  ],
+  "menus": [
+   "아메리카노",
+   "라떼",
+   "모카",
+   "녹차",
+   "바닐라라떼"
+  ]
+ },
+ "axios": {
+  "code": "// The same order sent with axios (26 of deck 107). BASE is the dev server; run by tools/demo.js in a folder with axios.\nimport axios from \"axios\";\nconst BASE = process.env.BASE ?? \"http://localhost:3000\";\n\nconst res = await axios.post(`${BASE}/api/orders`, {\n  customer: \"하늘\",\n  items: [{ menuId: 1, qty: 1 }],\n});\nconsole.log(res.status, res.data.total, res.config.headers[\"Content-Type\"]);\n\ntry {\n  await axios.post(`${BASE}/api/orders`, { customer: \"\", items: [] });\n} catch (error) {\n  console.log(error.name, error.message);\n  console.log(error.response.status, error.response.data);\n}\nawait axios.delete(`${BASE}/api/orders/${res.data.id}`);\n",
+  "out": "201 4500 application/json\nAxiosError Request failed with status code 400\n400 { error: '주문 내용을 확인해 주세요' }\n",
+  "version": "1.22.0"
+ },
+ "buildNoConnection": {
+  "code": 0,
+  "out": "▲ Next.js 16.5.1 (Turbopack)\n- Environments: .env.local\n✓ Running next.config.ts took 29ms\n- Cache Components enabled\n- Partial Prefetching enabled\n\n  Creating an optimized production build ...\n✓ Compiled successfully in 7.8s\n  Running TypeScript ...\n  Finished TypeScript in 3.2s ...\n  Collecting page data using 3 workers ...\n  Generating static pages using 3 workers (0/17) ...\nmenus.json에서 메뉴를 읽어요\nmenus.json에서 메뉴를 읽어요\n  Generating static pages using 3 workers (4/17) \n  Generating static pages using 3 workers (8/17) \n파이썬 서버에 공지를 물어요\n  Generating static pages using 3 workers (12/17) \n✓ Generating static pages using 3 workers (17/17) in 545ms\n  Finalizing page optimization ...\n\nRoute (app)                 Revalidate  Expire\n┌ ○ /\n├ ○ /_not-found\n├ ○ /about\n├ ○ /about/map\n├ ○ /admin                          1h      1d\n├ ○ /api/menus                      1h      1d\n├ ƒ /api/orders\n├ ƒ /api/orders/[id]\n├ ƒ /api/revalidate/menus\n├ ƒ /api/revalidate/notice\n├ ○ /icon.png\n├ ○ /kiosk\n├ ○ /menu                           1h      1d\n├   /menu/[id]\n│ └ ◐ /menu/[id]\n├ ○ /opengraph-image.png\n├ ○ /robots.txt\n└ ○ /sitemap.xml                    1h      1d\n\n\n○  (Static)             prerendered as static content\n◐  (Partial Prerender)  prerendered as static HTML with dynamic server-streamed content\nƒ  (Dynamic)            server-rendered on demand\n\n"
+ },
+ "build": {
+  "code": 0,
+  "out": "▲ Next.js 16.5.1 (Turbopack)\n- Environments: .env.local\n✓ Running next.config.ts took 36ms\n- Cache Components enabled\n- Partial Prefetching enabled\n\n  Creating an optimized production build ...\n✓ Compiled successfully in 1116ms\n  Running TypeScript ...\n  Finished TypeScript in 3.4s ...\n  Collecting page data using 3 workers ...\n  Generating static pages using 3 workers (0/17) ...\nmenus.json에서 메뉴를 읽어요\nmenus.json에서 메뉴를 읽어요\n  Generating static pages using 3 workers (4/17) \n  Generating static pages using 3 workers (8/17) \n파이썬 서버에 공지를 물어요\n  Generating static pages using 3 workers (12/17) \n✓ Generating static pages using 3 workers (17/17) in 805ms\n  Finalizing page optimization ...\n\nRoute (app)                 Revalidate  Expire\n┌ ○ /\n├ ○ /_not-found\n├ ○ /about\n├ ○ /about/map\n├ ○ /admin                          1h      1d\n├ ○ /api/menus                      1h      1d\n├ ƒ /api/orders\n├ ƒ /api/orders/[id]\n├ ƒ /api/revalidate/menus\n├ ƒ /api/revalidate/notice\n├ ○ /icon.png\n├ ○ /kiosk\n├ ○ /menu                           1h      1d\n├   /menu/[id]\n│ └ ◐ /menu/[id]\n├ ○ /opengraph-image.png\n├ ○ /robots.txt\n└ ○ /sitemap.xml                    1h      1d\n\n\n○  (Static)             prerendered as static content\n◐  (Partial Prerender)  prerendered as static HTML with dynamic server-streamed content\nƒ  (Dynamic)            server-rendered on demand\n\n"
+ },
+ "startLog": "▲ Next.js 16.5.1\n- Local:         http://localhost:3000\n- Network:       http://192.0.2.2:3000\n✓ Ready in 279ms\n✓ Running next.config.ts took 74ms\n",
+ "buildActionId": "40766ce2c92ac68397c8ef0889e3586ca9d4c2fa2e",
+ "startMenus": {
+  "id": 4,
+  "name": "녹차",
+  "price": 4800,
+  "soldOut": true,
+  "image": "/images/greentea.jpg"
+ }
+}

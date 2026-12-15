@@ -1,0 +1,161 @@
+/* 디자인 토큰: 핸드북 스타일의 값이에요. 처음에는 밝은 화면이고, 오른쪽 위 버튼으로 어둡게 바꿔요. */
+:root {
+  --bg: #f6f5f1;
+  --side: #ffffff;
+  --card: #ffffff;
+  --hover: #f0efeb;
+  --code: #efeee9;
+  --inline-code-bg: #e7edf8;
+  --inline-code-ink: #1b439b;
+  --inline-code-line: #c7d5f0;
+  --tbl-head: #dfe5f0;
+  --tbl-row: #f2f4f8;
+  --tbl-line: #cfd6e3;
+  --ink: #1d2330;
+  --sub: #4a5262;
+  --mute: #666d7c;
+  --line: #e1ded6;
+  --line2: #c9c5ba;
+  --ac: #2459c9;
+  --ac-ink: #ffffff;
+  --ac-s: #e5ecfa;
+  --ac-line: #c9d7f5;
+  --ok: #1f7a4d;
+  --ok-s: #e8f4ee;
+  --warn: #9a5b00;
+  --warn-s: #f8efdf;
+  --err: #a33131;
+  --err-s: #f8e6e6;
+  --cover-bg: #1d2330;
+  --logo-bg: #ffffff;
+  --scrim: rgba(29, 35, 48, 0.4);
+  --shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+  --font-sans: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-mono: "D2Coding", ui-monospace, Menlo, Consolas, monospace;
+  --top-h: 56px;
+  --side-w: 260px;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #15181e;
+  --side: #1a1e25;
+  --card: #1f242c;
+  --hover: #262c35;
+  --code: #262c35;
+  --inline-code-bg: #22304a;
+  --inline-code-ink: #a8c7ff;
+  --inline-code-line: #364e78;
+  --tbl-head: #2a3446;
+  --tbl-row: #232a36;
+  --tbl-line: #394354;
+  --ink: #eceae4;
+  --sub: #b9bec8;
+  --mute: #8f96a3;
+  --line: #2c323c;
+  --line2: #434a57;
+  --ac: #7aa4f2;
+  --ac-ink: #0e1420;
+  --ac-s: #1e2a42;
+  --ac-line: #34507f;
+  --ok: #6fcf98;
+  --ok-s: #173325;
+  --warn: #e2a64b;
+  --warn-s: #36291a;
+  --err: #ee8a8a;
+  --err-s: #3a1e20;
+  --cover-bg: #0f1217;
+  --logo-bg: #f4f2ed;
+  --scrim: rgba(0, 0, 0, 0.55);
+  --shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+}
+
+/* 코드 칸(IDE): 밝은 화면에서도 VS Code Dark+ 판을 그대로 써요. 글과 코드가 한눈에 갈려요.
+   교안 코드 칸(lib/highlight.ts가 shiki dark-plus 색을 칸마다 적어요), 실습 편집기(practice.css), 문제 코드, 터미널이 같이 써요. */
+:root {
+  --ide-bg: #1e1e1e;
+  --ide-head: #252526;
+  --ide-line: #3c3c3c;
+  --ide-code: #2b2d30;
+  --ide-mute: #9d9d9d;
+  --ide-gutter: #6e7681;
+  --ide-sel: #264f78;
+  --ide-now: #2a2d2e;
+  --ide-prompt: #4ec9b0;
+  --ide-warn: #e2a64b;
+  --ide-err: #f48771;
+  --ide-dot-r: #ff5f56;
+  --ide-dot-y: #ffbd2e;
+  --ide-dot-g: #27c93f;
+  --syn-fg: #d4d4d4;
+  --syn-kw: #569cd6;
+  --syn-ctl: #c586c0;
+  --syn-str: #ce9178;
+  --syn-num: #b5cea8;
+  --syn-fn: #dcdcaa;
+  --syn-var: #9cdcfe;
+  --syn-type: #4ec9b0;
+  --syn-cm: #6a9955;
+  --syn-pn: #d4d4d4;
+  --syn-tag: #808080;
+  /* 슬라이드 재생 버튼과 직접 해 보기 그림 색 */
+  --play-bg: #ffffff;
+  --play-ink: #1d2330;
+  --play-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  --play-scrim: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0.3) 60%, rgba(0, 0, 0, 0.38) 100%);
+  --lab-pt: #d66b37;
+  --lab-ink: #1d2330;
+  --lab-margin: #31596a;
+  --lab-pad: #f3c387;
+  --lab-core-fg: #064f42;
+  --lab-core-bg: #c9eee1;
+}
+
+/* ===== 디자인 시스템 v1 (DESIGN.md) =====
+   색 말고도 글자 크기, 굵기, 간격, 모서리, 폭을 여기서만 정해요.
+   화면 CSS에는 숫자 대신 이 이름을 써요. 도해(components/visuals)와 실습 칸 안쪽 그림은 예외예요. */
+:root {
+  /* 글자 크기: 8단계만 써요 */
+  --fs-xs: 12px;   /* 표시, 번호 옆 작은 글 */
+  --fs-sm: 13px;   /* 날짜, 개수, 보조 정보 */
+  --fs-ui: 14px;   /* 버튼, 거르기, 표, 목차 */
+  --fs-body: 16px; /* 본문 */
+  --fs-lede: 18px; /* 화면 머리 한 줄 설명 */
+  --fs-h3: 18px;   /* 항목 제목 */
+  --fs-h2: 22px;   /* 절 제목 */
+  --fs-h1: clamp(28px, 3vw, 34px);
+  --fs-display: clamp(32px, 4.2vw, 48px); /* 첫 화면 머리에만 */
+  --fs-mono: 0.9em;
+  /* 굵기: 네 가지만 써요 */
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  /* 줄 간격 */
+  --lh-tight: 1.3;
+  --lh-snug: 1.45;
+  --lh-body: 1.65;
+  /* 간격: 4의 배수 */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+  --sp-14: 56px;
+  --sp-20: 80px;
+  /* 모서리: 세 가지와 동그라미 */
+  --r-s: 6px;   /* 표시, 칩, 코드 */
+  --r-m: 10px;  /* 카드, 버튼, 입력 칸, 표 */
+  --r-l: 14px;  /* 슬라이드, 큰 그림 */
+  --r-full: 999px;
+  /* 폭: 화면 틀은 하나, 글 줄 길이는 하나 */
+  --w-page: 1040px;   /* 강의 본문을 뺀 모든 화면의 틀 */
+  --w-text: 720px;    /* 설명 문단, 머리 설명, 마크다운 본문 */
+  --w-lesson: 1084px; /* 목차가 옆에 붙는 강의 화면 */
+  /* 움직임 */
+  --t-fast: 120ms;
+  --t-ui: 180ms;
+}

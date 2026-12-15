@@ -83,6 +83,15 @@
           "type": "string",
           "format": "uri"
         },
+        "link_check": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["checked_at", "http_status"],
+          "properties": {
+            "checked_at": { "type": "string", "format": "date" },
+            "http_status": { "enum": [404, 410] }
+          }
+        },
         "authority": {
           "enum": [
             "company-official",
