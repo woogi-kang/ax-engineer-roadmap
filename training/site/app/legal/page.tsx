@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 const OSS = [
   ["Pretendard, Noto Sans KR", "본문과 슬라이드 글꼴", "SIL OFL 1.1"],
-  ["JetBrains Mono, D2Coding", "코드 글꼴 (D2Coding은 한글만)", "SIL OFL 1.1"],
+  ["D2Coding, JetBrains Mono", "코드·터미널 글꼴 (JetBrains Mono는 슬라이드)", "SIL OFL 1.1"],
   ["Lucide", "아이콘", "ISC"],
   ["devicon", "도구 컬러 로고", "MIT"],
   ["Simple Icons", "uv, HTML5, React, Next.js 로고와 일부 사례 회사 로고", "CC0 1.0"],

@@ -1,8 +1,8 @@
 /* 사이트 공통 모양: 핸드북 시안 v16. 색은 tokens.css의 변수만 써요.
    한 화면에만 쓰는 모양은 그 화면 폴더의 .css에 두고, 여기에는 여러 화면이 같이 쓰는 것만 둬요. */
 
-@font-face { font-family: "D2Coding Hangul"; font-weight: 400; font-display: swap; size-adjust: 120%; unicode-range: U+AC00-D7A3, U+3131-318E; src: url("./fonts/d2coding-hangul-400.woff2") format("woff2"); }
-@font-face { font-family: "D2Coding Hangul"; font-weight: 700; font-display: swap; size-adjust: 120%; unicode-range: U+AC00-D7A3, U+3131-318E; src: url("./fonts/d2coding-hangul-700.woff2") format("woff2"); }
+@font-face { font-family: "D2Coding"; font-weight: 400; font-display: swap; src: url("./fonts/d2coding-400.woff2") format("woff2"); }
+@font-face { font-family: "D2Coding"; font-weight: 700; font-display: swap; src: url("./fonts/d2coding-700.woff2") format("woff2"); }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--top-h) + 16px); }
@@ -12,7 +12,7 @@ img, svg { display: block; }
 h1, h2, h3, h4, p { margin: 0; }
 button { font: inherit; color: inherit; }
 pre, code, kbd, .mono { font-family: var(--font-mono); }
-code { font-size: 0.84em; background: var(--code); padding: 0.1em 0.38em; border-radius: var(--r-s); }
+code { font-size: 0.9em; background: var(--code); padding: 0.1em 0.38em; border-radius: var(--r-s); }
 /* 글 속 코드: 색과 테두리로 본문과 또렷하게 갈라요 */
 :not(pre) > code { background: var(--inline-code-bg); border: 1px solid var(--inline-code-line); color: var(--inline-code-ink); font-weight: 500; line-height: 1.35; vertical-align: 0.02em; padding: 0.08em 0.4em; }
 .i { width: 18px; height: 18px; flex: none; }
