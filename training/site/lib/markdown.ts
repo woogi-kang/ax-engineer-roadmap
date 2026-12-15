@@ -115,6 +115,31 @@ function rewrite(map: Mapper) {
       }
       if (el.tagName === "img") el.properties.loading = "lazy";
     });
+    // mermaid 코드 블록은 전용 도해 컨테이너로 바꿔요
+    visit(tree, "element", (el: Element, i, parent) => {
+      if (el.tagName !== "pre" || !parent || i === undefined) return;
+      const code = el.children.find((c): c is Element => c.type === "element" && c.tagName === "code");
+      const cls = (code?.properties?.className as string[] | undefined) ?? [];
+      if (!code || !cls.includes("language-mermaid")) return;
+      const raw = code.children
+        .map((c) => (c.type === "text" ? c.value : ""))
+        .join("")
+        .trim();
+      (parent.children as Element[])[i] = {
+        type: "element",
+        tagName: "figure",
+        properties: { className: ["ax-mermaid"], dataMermaid: raw },
+        children: [
+          {
+            type: "element",
+            tagName: "pre",
+            properties: { className: ["mermaid-fallback"] },
+            children: [{ type: "text", value: raw }],
+          },
+        ],
+      };
+      return i + 1;
+    });
     // 넓은 표는 가로로 밀어 볼 수 있게 감싸요
     visit(tree, "element", (el: Element, i, parent) => {
       if (el.tagName !== "table" || !parent || i === undefined) return;

@@ -23,13 +23,13 @@
 
 엔터프라이즈 RAG의 핵심은 모델 크기가 아니라 **검색 전 검문소(Pre-Retrieval Gate)**와 **보류(Abstention) 규칙**입니다.
 
-```text
-질문(query) + 로그인 역할(user_role) + 기준일(as_of_date)
-  ├─ 1. 검색 전 권한·시점 필터 ── user_role ∈ readers AND effective_from <= as_of <= effective_until
-  │                               (권한 외·구판·시행 예정 문서는 점수 계산 전에 원천 제외)
-  ├─ 2. 하이브리드 검색 + RRF ─── BM25(키워드·코드) + 코사인 유사도(의미·동의어) → RRF 순위 결합
-  ├─ 3. 관련도·상충 검증 ──────── 관련도 미달 또는 동일 policy_group 복수 유효 문서 → 보류(abstain)
-  └─ 4. 필수 원문 인용 생성 ───── doc_id + effective_from + 원문 그대로 인용(verbatim quote) 반환
+```mermaid
+flowchart TD
+    Q["질문 + 로그인 역할(user_role) + 기준일(as_of_date)"] --> F1["1. 검색 전 ACL · 시행일 필터\n권한 외 · 구판 · 시행 예정 원천 제외"]
+    F1 --> F2["2. 하이브리드 검색 + RRF\nBM25(키워드) + 코사인 유사도(의미)"]
+    F2 --> F3{"3. 관련도 · 상충 검증"}
+    F3 -->|권한 문서 없음 · 관련도 미달 · 정책 상충| AB["답변 보류 (abstain)\n담당자 확인 요청"]
+    F3 -->|단일 유효 근거 확보| ANS["4. 필수 원문 인용 답변\ndoc_id + effective_from + 원문 인용"]
 ```
 
 ### 검색·청킹 방식별 트레이드오프

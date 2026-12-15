@@ -26,13 +26,18 @@ A와 B는 네 건 중 세 건을 맞혔지만 오류의 성격이 다릅니다. 
 
 LLM은 단독으로 결정을 내리는 블랙박스가 아니라, **앞뒤에 결정론적(Deterministic) 검문소를 둔 분류기**로 감싸야 합니다.
 
-```text
-고객 문의(Ticket)
-  ├─ 1. 데이터 경계 검사 ── 외부 전송 금지(allow_external_api=false) → 외부 API 호출 전 차단(검토)
-  ├─ 2. 모델 호출 ───────── 고정 시스템 지시문 + Strict JSON Schema + 명시적 타임아웃
-  ├─ 3. 형식·오류 검사 ──── 타임아웃/거절/JSON 파싱 실패 → Fail-Closed(검토) + 오류 사유 별도 기록
-  ├─ 4. 근거 원문 검증 ──── evidence가 고객 원문에 그대로 포함되는지 확인 → 불일치 시 환각 차단(검토)
-  └─ 5. 신뢰도 임계치 ───── 안내 판정이라도 confidence < 0.90이면 보수적으로 검토 전환
+```mermaid
+flowchart TD
+    IN["고객 문의 (Ticket)"] --> S1{"1. 데이터 경계\nallow_external_api"}
+    S1 -->|false · 외부 API| FB["Fail-Closed 검토 전환\nfallback_reason 기록"]
+    S1 -->|허용| S2["2. 모델 호출\nStrict JSON Schema + 타임아웃"]
+    S2 --> S3{"3. 응답 · 스키마 검증"}
+    S3 -->|오류 · 거절 · JSON 깨짐| FB
+    S3 -->|통과| S4{"4. 원문 근거 일치?\nevidence in message"}
+    S4 -->|환각 · 불일치| FB
+    S4 -->|일치| S5{"5. 신뢰도 임계치\nconfidence >= 0.90"}
+    S5 -->|미달 또는 검토| REV["정상 검토 큐 전달"]
+    S5 -->|통과 · 안내| AUTO["자동 안내 발송"]
 ```
 
 ### 방식별 트레이드오프
