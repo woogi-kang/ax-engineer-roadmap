@@ -1,0 +1,158 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "96-next-routing 덱의 터미널 화면",
+ "cells": [
+  {
+   "id": "s1-about-route",
+   "page": 8,
+   "title": "app/about/page.tsx 만들기 전후 응답 비교하기",
+   "part": "2. 폴더가 곧 주소",
+   "steps": [
+    {
+     "cmd": "curl -I http://localhost:3000/about",
+     "cwd": "~/next-cafe",
+     "out": [
+      "HTTP/1.1 404 Not Found",
+      "Content-Type: text/html; charset=utf-8"
+     ]
+    },
+    {
+     "cmd": "mkdir -p app/about && ls app/about",
+     "cwd": "~/next-cafe",
+     "out": [
+      "page.tsx"
+     ]
+    },
+    {
+     "cmd": "curl -I http://localhost:3000/about",
+     "cwd": "~/next-cafe",
+     "out": [
+      "HTTP/1.1 200 OK",
+      "Content-Type: text/html; charset=utf-8"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2-nested-route",
+   "page": 11,
+   "title": "폴더 안의 폴더(/about/map)로 긴 주소 만들기",
+   "part": "2. 폴더가 곧 주소",
+   "steps": [
+    {
+     "cmd": "mkdir -p app/about/map",
+     "cwd": "~/next-cafe",
+     "out": []
+    },
+    {
+     "cmd": "find app -name \"page.tsx\" | sort",
+     "cwd": "~/next-cafe",
+     "out": [
+      "app/about/map/page.tsx",
+      "app/about/page.tsx",
+      "app/page.tsx"
+     ]
+    },
+    {
+     "cmd": "curl -I http://localhost:3000/about/map",
+     "cwd": "~/next-cafe",
+     "out": [
+      "HTTP/1.1 200 OK",
+      "Content-Type: text/html; charset=utf-8"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3-dynamic-id-route",
+   "page": 18,
+   "title": "[id] 폴더로 메뉴 상세 주소 열기",
+   "part": "4. [id]로 메뉴 상세 페이지",
+   "steps": [
+    {
+     "cmd": "ls app/menu",
+     "cwd": "~/next-cafe",
+     "out": [
+      "[id]",
+      "page.tsx"
+     ]
+    },
+    {
+     "cmd": "ls \"app/menu/[id]\"",
+     "cwd": "~/next-cafe",
+     "out": [
+      "page.tsx"
+     ]
+    },
+    {
+     "cmd": "curl -s http://localhost:3000/menu/2 | grep -oE \"라떼|5000원|오늘은 품절이에요\"",
+     "cwd": "~/next-cafe",
+     "out": [
+      "라떼",
+      "5000원",
+      "오늘은 품절이에요"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s4-params-typecheck",
+   "page": 26,
+   "title": "await 없는 params.id 타입 오류 확인하기",
+   "part": "5. 오류와 함정",
+   "steps": [
+    {
+     "cmd": "npx tsc --noEmit",
+     "cwd": "~/next-cafe",
+     "out": [
+      "app/menu/[id]/page.tsx(9,22): error TS2339: Property 'id' does not exist on type 'Promise<{ id: string; }>'."
+     ]
+    },
+    {
+     "cmd": "grep -n \"await params\" \"app/menu/[id]/page.tsx\"",
+     "cwd": "~/next-cafe",
+     "out": [
+      "9:  const { id } = await params;"
+     ]
+    },
+    {
+     "cmd": "npx tsc --noEmit",
+     "cwd": "~/next-cafe",
+     "out": []
+    }
+   ]
+  },
+  {
+   "id": "s5-all-routes-check",
+   "page": 28,
+   "title": "만든 모든 주소의 상태 코드 한눈에 보기",
+   "part": "6. 실제 상황",
+   "steps": [
+    {
+     "cmd": "find app -name \"page.tsx\" | sort",
+     "cwd": "~/next-cafe",
+     "out": [
+      "app/about/map/page.tsx",
+      "app/about/page.tsx",
+      "app/menu/[id]/page.tsx",
+      "app/menu/page.tsx",
+      "app/page.tsx"
+     ]
+    },
+    {
+     "cmd": "for p in / /about /about/map /menu /menu/1 /menus; do echo \"$p -> $(curl -s -o /dev/null -w '%{http_code}' http://localhost:3000$p)\"; done",
+     "cwd": "~/next-cafe",
+     "out": [
+      "/ -> 200",
+      "/about -> 200",
+      "/about/map -> 200",
+      "/menu -> 200",
+      "/menu/1 -> 200",
+      "/menus -> 404"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import { CONTACT, COPYRIGHT as OWNER } from "@/lib/site";
 import { PageHead } from "@/components/ui";
 
-export const metadata: Metadata = { title: "이용 안내와 저작권" };
+export const metadata: Metadata = {
+  title: "이용 안내와 저작권",
+  description: "AX Engineer Roadmap 사이트의 무료 이용 범위, 저작권, 오픈 소스 라이선스, 상표 안내예요.",
+};
 
 const OSS = [
   ["Pretendard, Noto Sans KR", "본문과 슬라이드 글꼴", "SIL OFL 1.1"],
@@ -15,6 +18,12 @@ const OSS = [
   ["ax-engineer-roadmap", "로드맵, 사례, 템플릿, 채용 현황 내용", "MIT"],
   ["Next.js, React", "사이트 틀", "MIT"],
   ["unified, remark, rehype", "README를 화면으로 바꾸기", "MIT"],
+  ["Pyodide", "브라우저 Python 실행 환경", "MPL-2.0"],
+  ["@electric-sql/pglite", "브라우저 PostgreSQL 실행 환경", "Apache-2.0"],
+  ["@codemirror/*", "브라우저 코드 편집기", "MIT"],
+  ["Sucrase", "브라우저 TypeScript·JSX 변환", "MIT"],
+  ["shiki", "코드 구문 강조", "MIT"],
+  ["parse5", "HTML 구문 분석과 빌드 검사", "MIT"],
 ];
 
 export default function LegalPage() {
@@ -55,7 +64,9 @@ export default function LegalPage() {
           <li>진도와 화면 설정은 방문한 브라우저에만 남고 운영자에게 보내지 않아요.</li>
           <li>이용 조건을 고치면 시행 7일 전에 <a href="/updates/">소식</a>에 알려요.</li>
         </ol>
-        <p className="note">운영자 {OWNER} · axroadmap.com</p>
+        <p className="note">
+          운영자 {OWNER} · axroadmap.com · 최종 업데이트 <time dateTime="2026-12-15">2026-12-15</time>
+        </p>
         <h2 id="oss">사용한 오픈 소스</h2>
         <p>아래는 각 라이선스대로 쓰고, 이 사이트의 저작권 범위에 들어가지 않아요.</p>
         <div className="table-wrap">
@@ -79,7 +90,7 @@ export default function LegalPage() {
           </table>
         </div>
         <p className="note">
-          Git, GitHub, Python, uv, Jupyter, Docker, NGINX, MySQL, PostgreSQL, NumPy, pandas 로고와 이름은 각 상표권자의 것이에요. 이 사이트는 어떤 도구를 배우는지 알려 주는 데만 쓰고, 상표권자와 제휴하거나 후원받지 않아요.
+          Git, GitHub, Python, uv, Jupyter, Docker, NGINX, MySQL, PostgreSQL, NumPy, pandas, scikit-learn, JavaScript, TypeScript, React, Next.js, TanStack, Zustand 로고와 이름은 각 상표권자의 것이에요. 이 사이트는 어떤 도구를 배우는지 알려 주는 데만 쓰고, 상표권자와 제휴하거나 후원받지 않아요.
         </p>
         <p className="note">
           사례와 자료의 조직 로고는 어느 조직의 공개 기록인지 알아보는 데만 써요. 국내 정부 기관 사례에는 대한민국 정부 상징을 붙였어요. 로고가 없는 조직은 이름 첫 글자로 보여 줘요. 상표와 상징은 각 소유자의 것이고, 이 사이트는 그 조직들과 관계가 없어요.

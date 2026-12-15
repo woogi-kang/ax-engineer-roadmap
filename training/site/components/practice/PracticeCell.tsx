@@ -30,7 +30,7 @@ function lcsMarks(a: string[], b: string[]) {
   }
   return { ma, mb };
 }
-const isErr = (l: string, kind: Kind) => (kind === "sql" ? /^(ERROR|DETAIL|HINT|LINE \d+|\s+\^$)/.test(l) : /^[A-Z]\w*(Error|Exception|Interrupt)\b/.test(l));
+const isErr = (l: string, kind: Kind) => (kind === "sql" ? /^(ERROR|DETAIL|HINT|LINE \d+|\s+\^$)/.test(l) : /^(?:[A-Z]\w*)?(Error|Exception|Interrupt)\b/.test(l));
 
 function Lines({ lines, kind, marks, label }: { lines: string[]; kind: Kind; marks?: boolean[]; label: string }) {
   const shown = lines.slice(0, MAX_SHOW);
@@ -170,7 +170,7 @@ export default function PracticeCell({ dir, kind, cell, size }: { dir: string; k
             <>
               <LoaderCircle className="spin" aria-hidden="true" />
               {STATUS[eng] ?? STATUS.running}
-              {eng === "loading" ? ` (처음 한 번, 약 ${size})` : ""}
+              {eng === "loading" && size ? ` (처음 한 번, 약 ${size})` : ""}
             </>
           )}
           {same === true && (

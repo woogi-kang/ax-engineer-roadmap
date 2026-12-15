@@ -1,0 +1,159 @@
+{
+  "v": 1,
+  "kind": "js",
+  "source": "수업 코드 예제(브라우저 자바스크립트 실행)",
+  "cells": [
+    {
+      "id": "p1c1",
+      "chain": "p1c1",
+      "page": 6,
+      "title": "function으로 만들고, 이름 뒤에 ()를 붙여 불러요",
+      "part": "1. 왜 필요한가와 첫 함수",
+      "code": "function sayHello() {\n  console.log(\"어서 오세요\");\n  console.log(\"우리 카페예요\");\n}\n\nsayHello();\nsayHello();",
+      "expect": [
+        "어서 오세요",
+        "우리 카페예요",
+        "어서 오세요",
+        "우리 카페예요"
+      ]
+    },
+    {
+      "id": "p2c1",
+      "chain": "p2c1",
+      "page": 11,
+      "title": "매개변수에 = 값을 적으면 인자가 없을 때 그 값을 써요",
+      "part": "2. 매개변수와 return",
+      "code": "function order(menu, qty = 1) {\n  console.log(`${menu} ${qty}잔 주문`);\n}\n\norder(\"라떼\");\norder(\"라떼\", 3);",
+      "expect": [
+        "라떼 1잔 주문",
+        "라떼 3잔 주문"
+      ]
+    },
+    {
+      "id": "p2c2",
+      "chain": "p2c2",
+      "page": 12,
+      "title": "return 뒤의 값이 부른 자리로 돌아와요",
+      "part": "2. 매개변수와 return",
+      "code": "function total(price, qty) {\n  return price * qty;\n}\n\nconst a = total(4500, 2);\nconst b = total(5000, 3);\nconsole.log(a + b);",
+      "expect": [
+        "24000"
+      ]
+    },
+    {
+      "id": "p2c3",
+      "chain": "p2c3",
+      "page": 13,
+      "title": "console.log는 화면에 찍기만 하고 값은 돌려주지 않아요",
+      "part": "2. 매개변수와 return",
+      "code": "function totalLog(price, qty) {\n  console.log(price * qty);\n}\n\nfunction totalReturn(price, qty) {\n  return price * qty;\n}\n\nconst a = totalLog(4500, 2);\nconst b = totalReturn(4500, 2);\nconsole.log(\"a:\", a);\nconsole.log(\"b:\", b);",
+      "expect": [
+        "9000",
+        "a: undefined",
+        "b: 9000"
+      ]
+    },
+    {
+      "id": "p3c1",
+      "chain": "p3c1",
+      "page": 16,
+      "title": "function 대신 => 를 쓰면 화살표 함수예요",
+      "part": "3. 함수를 만드는 모양과 호이스팅",
+      "code": "const total = (price, qty) => {\n  return price * qty;\n};\n\nconst total2 = (price, qty) => price * qty;\n\nconsole.log(total(4500, 2));\nconsole.log(total2(4500, 2));",
+      "expect": [
+        "9000",
+        "9000"
+      ]
+    },
+    {
+      "id": "p3c2",
+      "chain": "p3c2",
+      "page": 19,
+      "title": "함수 선언은 위에서 불러도 되고, const 함수는 안 돼요",
+      "part": "3. 함수를 만드는 모양과 호이스팅",
+      "code": "console.log(add1(1, 2));\nconsole.log(add2(1, 2));\n\nfunction add1(a, b) {\n  return a + b;\n}\n\nconst add2 = (a, b) => a + b;",
+      "err": true,
+      "expect": [
+        "3",
+        "ReferenceError: Cannot access 'add2' before initialization"
+      ]
+    },
+    {
+      "id": "p4c1",
+      "chain": "p4c1",
+      "page": 23,
+      "title": "함수 안에서 만든 변수는 함수 밖에서 안 보여요",
+      "part": "4. 변수가 보이는 범위",
+      "code": "function makeReceipt() {\n  const message = \"감사합니다\";\n  console.log(message);\n}\n\nmakeReceipt();\nconsole.log(message);",
+      "err": true,
+      "expect": [
+        "감사합니다",
+        "ReferenceError: message is not defined"
+      ]
+    },
+    {
+      "id": "p5c1",
+      "chain": "p5c1",
+      "page": 27,
+      "title": "함수를 다른 함수의 인자로 넘길 수 있어요",
+      "part": "5. 함수를 값으로 넘기기",
+      "code": "const add = (a, b) => a + b;\nconst sub = (a, b) => a - b;\n\nfunction calc(a, b, op) {\n  return op(a, b);\n}\n\nconsole.log(calc(10, 4, add));\nconsole.log(calc(10, 4, sub));",
+      "expect": [
+        "14",
+        "6"
+      ]
+    },
+    {
+      "id": "p5c2",
+      "chain": "p5c2",
+      "page": 28,
+      "title": "나중에 불러 달라고 넘기는 함수를 콜백이라고 해요",
+      "part": "5. 함수를 값으로 넘기기",
+      "code": "function repeat(n, action) {\n  for (let i = 1; i <= n; i++) {\n    action(i);\n  }\n}\n\nrepeat(3, (i) => console.log(`${i}번 손님 주문 받았어요`));",
+      "expect": [
+        "1번 손님 주문 받았어요",
+        "2번 손님 주문 받았어요",
+        "3번 손님 주문 받았어요"
+      ]
+    },
+    {
+      "id": "p6c1",
+      "chain": "p6c1",
+      "page": 30,
+      "title": "괄호를 빼면 값 대신 [Function: 이름]이 찍혀요",
+      "part": "6. 오류와 함정",
+      "code": "function todayMenu() {\n  return \"딸기라떼\";\n}\n\nconsole.log(\"오늘의 메뉴:\", todayMenu);\nconsole.log(\"오늘의 메뉴:\", todayMenu());",
+      "expect": [
+        "오늘의 메뉴: [Function: todayMenu]",
+        "오늘의 메뉴: 딸기라떼"
+      ]
+    },
+    {
+      "id": "p7c1",
+      "chain": "p7c1",
+      "page": 35,
+      "title": "메뉴, 잔 수, 크기로 주문 금액 계산하기",
+      "part": "7. 실제 상황",
+      "code": "function orderPrice(menu, qty = 1, size = \"M\") {\n  let price = 0;\n  if (menu === \"아메리카노\") {\n    price = 4500;\n  } else if (menu === \"라떼\") {\n    price = 5000;\n  }\n  if (size === \"L\") {\n    price = price + 500;\n  }\n  return price * qty;\n}\n\nconsole.log(orderPrice(\"아메리카노\"));\nconsole.log(orderPrice(\"라떼\", 2));\nconsole.log(orderPrice(\"라떼\", 2, \"L\"));\nconsole.log(orderPrice(\"아메리카노\") + orderPrice(\"라떼\", 2, \"L\"));",
+      "expect": [
+        "4500",
+        "10000",
+        "11000",
+        "15500"
+      ]
+    },
+    {
+      "id": "p7c2",
+      "chain": "p7c2",
+      "page": 36,
+      "title": "할인 방법을 함수로 넘겨서 갈아 끼우기",
+      "part": "7. 실제 상황",
+      "code": "const noDiscount = (price) => price;\nconst memberDiscount = (price) => price * 0.9;\nconst couponDiscount = (price) => price - 2000;\n\nfunction checkout(price, discount = noDiscount) {\n  const pay = discount(price);\n  console.log(`${price}원을 ${pay}원으로`);\n}\n\ncheckout(10000);\ncheckout(10000, memberDiscount);\ncheckout(10000, couponDiscount);",
+      "expect": [
+        "10000원을 10000원으로",
+        "10000원을 9000원으로",
+        "10000원을 8000원으로"
+      ]
+    }
+  ]
+}

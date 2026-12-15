@@ -1,0 +1,202 @@
+{
+  "parts": [
+    {
+      "part": "브라우저에서 JS 돌리기",
+      "questions": [
+        {
+          "id": "b1",
+          "q": "`document.querySelector(\"h1\").textContent = \"우리 카페 메뉴판\";`이 들어 있는 `main.js`를 터미널에서 `node main.js`로 실행하면 어떤 오류가 나나요?",
+          "choices": [
+            "`ReferenceError: document is not defined`",
+            "`SyntaxError`",
+            "`404 Not Found`"
+          ],
+          "answer": 0,
+          "explain": "`document`는 브라우저가 HTML로 만든 DOM 객체예요. Node.js에는 없어서 `node`로 실행하면 `document is not defined` 오류가 나요.",
+          "page": 5
+        },
+        {
+          "id": "b2",
+          "q": "DOM(Document Object Model)에 대한 설명으로 맞는 것은 무엇인가요?",
+          "choices": [
+            "CSS 파일의 다른 이름이에요",
+            "브라우저가 HTML을 읽어 태그 하나하나를 JS 객체로 다룰 수 있게 만든 모형이에요",
+            "Node.js에서만 쓰는 파일 저장 도구예요"
+          ],
+          "answer": 1,
+          "explain": "브라우저가 `index.html`을 읽어 DOM을 만들고, JS가 그 DOM을 바꾸면 화면이 다시 그려져요.",
+          "page": 6
+        },
+        {
+          "id": "b3",
+          "q": "`main.js`가 `h1`의 글자를 `\"우리 카페 메뉴판\"`으로 바꾼 뒤 브라우저에서 '소스 보기'를 열면 어떻게 보이나요?",
+          "choices": [
+            "`index.html` 파일 자체도 `우리 카페 메뉴판`으로 바뀌어 있어요",
+            "파일이 비어 있어요",
+            "원래 `index.html` 파일 내용은 그대로 `우리 카페`이고, 바뀐 것은 브라우저 안의 DOM이에요"
+          ],
+          "answer": 2,
+          "explain": "JS는 디스크의 HTML 파일을 수정하지 않고 브라우저 메모리의 DOM만 바꿔요. 바뀐 모습은 개발자 도구 Elements 탭에서 볼 수 있어요.",
+          "page": 9
+        }
+      ]
+    },
+    {
+      "part": "요소 찾기",
+      "questions": [
+        {
+          "id": "q1",
+          "q": "`<p class=\"notice\">`와 `<p id=\"today\">`를 `document.querySelector`로 찾는 선택자가 바르게 짝지어진 것은 무엇인가요?",
+          "choices": [
+            "`\".notice\"`와 `\"#today\"`",
+            "`\"#notice\"`와 `\".today\"`",
+            "`\"notice\"`와 `\"today\"`"
+          ],
+          "answer": 0,
+          "explain": "`querySelector`에는 60에서 배운 CSS 선택자를 그대로 넣어요. class는 점(`.`), id는 샵(`#`)을 붙여요.",
+          "page": 11
+        },
+        {
+          "id": "q2",
+          "q": "페이지에 `<li>`가 세 개 있고 `#coupon`은 없을 때, `document.querySelector(\"li\")`와 `document.querySelector(\"#coupon\")`은 각각 무엇을 돌려주나요?",
+          "choices": [
+            "모든 `<li>` 배열과 `undefined`",
+            "맨 위 첫 번째 `<li>` 하나와 `null`",
+            "마지막 `<li>` 하나와 빈 문자열 `\"\"`"
+          ],
+          "answer": 1,
+          "explain": "`querySelector`는 맞는 태그가 여럿이면 첫 번째 하나만 돌려주고, 하나도 없으면 `null`을 돌려줘요.",
+          "page": 12
+        }
+      ]
+    },
+    {
+      "part": "글자와 class 바꾸기",
+      "questions": [
+        {
+          "id": "t1",
+          "q": "`const today = document.querySelector(\"#today\");`로 찾은 요소의 안쪽 글자를 `\"오늘의 메뉴: 모카\"`로 바꾸는 코드는 무엇인가요?",
+          "choices": [
+            "`today.text(\"오늘의 메뉴: 모카\");`",
+            "`today.value = \"오늘의 메뉴: 모카\";`",
+            "`today.textContent = \"오늘의 메뉴: 모카\";`"
+          ],
+          "answer": 2,
+          "explain": "태그 안의 글자를 읽거나 바꿀 때는 `textContent` 속성을 써요.",
+          "page": 15
+        },
+        {
+          "id": "t2",
+          "q": "품절된 라떼(`#latte`)에 `.soldout` 스타일을 입혔다가 다시 입고되어 원래 모양으로 되돌릴 때 쓰는 메서드 짝은 무엇인가요?",
+          "choices": [
+            "붙일 때 `classList.add(\"soldout\")`, 뗄 때 `classList.remove(\"soldout\")`",
+            "붙일 때 `classList.push(\"soldout\")`, 뗄 때 `classList.pop(\"soldout\")`",
+            "붙일 때 `classList.add(\".soldout\")`, 뗄 때 `classList.remove(\".soldout\")`"
+          ],
+          "answer": 0,
+          "explain": "`classList.add`로 class를 붙이고 `classList.remove`로 떼요. 이때 이름 앞에 점(`.`)은 붙이지 않아요.",
+          "page": 16
+        }
+      ]
+    },
+    {
+      "part": "요소 만들어 붙이기",
+      "questions": [
+        {
+          "id": "c1",
+          "q": "`const li = document.createElement(\"li\"); li.textContent = \"녹차 4800원\";`까지만 실행하면 브라우저 화면에는 어떻게 보이나요?",
+          "choices": [
+            "메뉴판 맨 아래에 바로 추가돼요",
+            "아직 DOM 나무에 붙이지 않아서 화면에는 나오지 않아요",
+            "`TypeError`가 나요"
+          ],
+          "answer": 1,
+          "explain": "`createElement`로 만든 태그는 변수에만 있을 뿐 DOM에 없어요. `menuList.append(li)`로 붙여야 화면에 나와요.",
+          "page": 18
+        },
+        {
+          "id": "c2",
+          "q": "만든 `li` 요소를 `#menu` 목록의 맨 끝에 붙이는 코드는 무엇인가요?",
+          "choices": [
+            "`menuList.push(li);`",
+            "`menuList.add(li);`",
+            "`menuList.append(li);`"
+          ],
+          "answer": 2,
+          "explain": "부모 요소를 찾아 `menuList.append(li)`를 부르면 자식 요소로 맨 끝에 붙어 화면에 나타나요.",
+          "page": 19
+        }
+      ]
+    },
+    {
+      "part": "오류와 함정",
+      "questions": [
+        {
+          "id": "e1",
+          "q": "`<script src=\"main.js\"></script>`를 `<body>` 맨 끝이 아니라 `<head>` 안에 두면 `querySelector`가 왜 `null`을 돌려주나요?",
+          "choices": [
+            "브라우저가 아직 `<body>`의 태그들을 읽기 전에 `main.js`가 먼저 실행되기 때문이에요",
+            "`<head>` 안에서는 자바스크립트가 아예 실행되지 않기 때문이에요",
+            "CSS 파일이 먼저 로드되지 않았기 때문이에요"
+          ],
+          "answer": 0,
+          "explain": "HTML은 위에서 아래로 읽히므로 `<head>`에서 `main.js`가 돌면 아직 DOM에 `<h1>`이나 `<ul id=\"menu\">`가 없어서 `null`이 나와요.",
+          "page": 23
+        },
+        {
+          "id": "e2",
+          "q": "`const today = document.querySelector(\"today\");` 뒤에 `today.textContent = ...`를 실행했더니 `Cannot set properties of null` 오류가 났어요. 원인은 무엇인가요?",
+          "choices": [
+            "`textContent` 철자가 틀렸어요",
+            "id 선택자 `#`을 빼먹어서 `<today>` 태그를 찾다가 `null`이 됐어요",
+            "`main.js` 파일 이름이 틀렸어요"
+          ],
+          "answer": 1,
+          "explain": "`\"today\"`는 `<today>` 태그를 찾아요. id가 `today`인 요소를 찾으려면 `\"#today\"`라고 적어야 해요.",
+          "page": 24
+        },
+        {
+          "id": "e3",
+          "q": "`latte.classList.add(\".soldout\");`처럼 점(`.`)을 넣어 호출하면 어떤 일이 생기나요?",
+          "choices": [
+            "`SyntaxError`가 나요",
+            "CSS의 `.soldout` 모양이 정상 적용돼요",
+            "HTML에 `class=\".soldout\"`처럼 점까지 이름으로 들어가서 CSS 규칙과 안 맞아 모양이 안 바뀌어요"
+          ],
+          "answer": 2,
+          "explain": "`classList.add`에는 선택자가 아니라 순수 class 이름 `\"soldout\"`만 넘겨야 해요.",
+          "page": 26
+        }
+      ]
+    },
+    {
+      "part": "실제 상황",
+      "questions": [
+        {
+          "id": "r1",
+          "q": "`menus` 배열에서 주문 가능한 메뉴 수와 품절 메뉴 수를 화면 `#count`에 표시할 때 쓰는 조합은 무엇인가요?",
+          "choices": [
+            "`menus.filter(...)`로 각각 고른 뒤 `.length`를 `count.textContent`에 넣어요",
+            "`menus.map(...)` 결과를 바로 `count.classList.add`에 넣어요",
+            "`document.createElement(\"count\")`로 숫자를 세요"
+          ],
+          "answer": 0,
+          "explain": "`filter((m) => !m.soldOut)`과 `filter((m) => m.soldOut)`으로 배열을 나눈 뒤 `.length`를 템플릿 문자열로 `count.textContent`에 넣어요.",
+          "page": 28
+        },
+        {
+          "id": "r2",
+          "q": "`menus` 배열이 `[아메리카노, 라떼, 모카, 녹차]`일 때 `const pick = menus[2];`로 오늘의 메뉴를 표시하면 어느 메뉴가 나오나요?",
+          "choices": [
+            "`라떼`",
+            "`모카`",
+            "`녹차`"
+          ],
+          "answer": 1,
+          "explain": "배열 번호는 0부터 세므로 `menus[2]`는 세 번째 칸인 `모카`예요. `3`으로 바꾸면 `녹차`가 나와요.",
+          "page": 29
+        }
+      ]
+    }
+  ]
+}

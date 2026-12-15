@@ -1,0 +1,227 @@
+{
+  "parts": [
+    {
+      "part": "왜 필요한가",
+      "questions": [
+        {
+          "id": "w1",
+          "q": "88에서 만든 `MenuCard.tsx`를 Next.js 프로젝트로 그대로 옮겼을 때 빨간 Build Error 창이 뜨는 까닭은 무엇인가요?",
+          "choices": [
+            "Next.js에서는 `useState` 대신 다른 함수 이름을 써야 해요",
+            "Next.js App Router의 컴포넌트는 기본이 서버 컴포넌트인데, `useState`는 Client Component에서만 쓸 수 있어요",
+            "`components` 폴더 안의 파일은 실행되지 않아요"
+          ],
+          "answer": 1,
+          "explain": "따로 표시하지 않으면 모든 컴포넌트가 서버 컴포넌트예요. `useState`를 쓰려면 파일이나 부모에 `\"use client\"`를 붙여야 해요.",
+          "page": 3
+        },
+        {
+          "id": "w2",
+          "q": "Next.js에서 서버 컴포넌트의 코드와 결과는 브라우저로 어떻게 전해지나요?",
+          "choices": [
+            "서버 컴포넌트의 JS 코드까지 모두 브라우저로 내려가요",
+            "브라우저가 서버 컴포넌트 코드를 받아 직접 실행해요",
+            "서버 컴포넌트의 코드는 브라우저로 안 가고, 다 그린 결과(HTML)만 가요"
+          ],
+          "answer": 2,
+          "explain": "서버 컴포넌트는 서버에서 실행돼 결과(HTML)만 브라우저로 보내고, `\"use client\"`가 붙은 버튼 코드만 브라우저로 가요.",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "part": "서버 컴포넌트",
+      "questions": [
+        {
+          "id": "sc1",
+          "q": "서버 컴포넌트인 `MenuCard`에 `console.log(\"MenuCard를 그려요:\", name)`를 넣으면 어디에 찍히나요?",
+          "choices": [
+            "`npm run dev`를 켠 터미널에 찍히고, 브라우저 Console에는 회색 `Server` 표시가 붙어 보여요",
+            "브라우저 Console에만 찍히고 터미널에는 안 찍혀요",
+            "어디에도 찍히지 않아요"
+          ],
+          "answer": 0,
+          "explain": "서버에서 실행됐기 때문에 터미널에 찍혀요. 개발 중에 보기 쉽도록 Next.js가 브라우저 Console에도 `Server` 표시를 달아 옮겨 보여 줘요.",
+          "page": 6
+        },
+        {
+          "id": "sc2",
+          "q": "서버 컴포넌트 `Notice.tsx`에서 `fs`의 `readFileSync(\"data/notice.txt\", \"utf8\")`로 파일을 바로 읽을 수 있는 까닭은 무엇인가요?",
+          "choices": [
+            "브라우저가 `data` 폴더에 직접 접근할 수 있어서예요",
+            "서버 컴포넌트는 Node.js 서버에서 실행되기 때문이에요",
+            "Next.js가 `.txt` 파일을 자동으로 JSON으로 바꿔 줘서예요"
+          ],
+          "answer": 1,
+          "explain": "서버 컴포넌트는 서버에서 실행되므로 브라우저를 거치지 않고 파일이나 데이터베이스를 바로 읽을 수 있어요.",
+          "page": 8
+        },
+        {
+          "id": "sc3",
+          "q": "다음 중 서버 컴포넌트에서 쓸 수 **없는** 것들만 묶은 것은 무엇인가요?",
+          "choices": [
+            "`async`/`await`, `fs.readFileSync`, `Link`",
+            "`props`, `map`, Tailwind `className`",
+            "`useState`, `useEffect`, `onClick`, `window`/`localStorage`"
+          ],
+          "answer": 2,
+          "explain": "서버에는 누르는 손도 브라우저 창도 없어서 `useState`, `useEffect`, `onClick`, `window`/`localStorage`는 클라이언트 컴포넌트에서만 쓸 수 있어요.",
+          "page": 9
+        }
+      ]
+    },
+    {
+      "part": "'use client'",
+      "questions": [
+        {
+          "id": "uc1",
+          "q": "파일 맨 첫 줄에 `\"use client\";`를 붙였을 때 브라우저로 함께 가는 범위는 어디까지인가요?",
+          "choices": [
+            "그 파일과 그 파일이 `import`한 모듈까지 브라우저로 가요",
+            "프로젝트의 모든 `app` 폴더 파일이 브라우저로 가요",
+            "그 파일의 `return` 문만 브라우저로 가요"
+          ],
+          "answer": 0,
+          "explain": "`\"use client\"`가 경계가 되어 그 파일과 그 파일이 불러온 모듈이 브라우저 묶음에 들어가요. 위쪽 `page.tsx`는 서버에 남아요.",
+          "page": 12
+        },
+        {
+          "id": "uc2",
+          "q": "`\"use client\"`를 붙인 클라이언트 컴포넌트의 첫 HTML은 어디에서 만드나요?",
+          "choices": [
+            "처음부터 브라우저에서만 그려서 소스 보기가 비어 있어요",
+            "클라이언트 컴포넌트도 처음 HTML은 서버가 그려서 보내고, 브라우저에서 JS가 도착해 `onClick`을 붙여 깨워요(하이드레이션)",
+            "서버가 버튼 클릭까지 모두 대신 처리해요"
+          ],
+          "answer": 1,
+          "explain": "클라이언트 컴포넌트도 첫 화면은 서버에서 한 번 그려 보내요. 그래서 `\"use client\"` 컴포넌트의 `console.log`는 처음 열 때 터미널과 브라우저 양쪽에 찍혀요.",
+          "page": 13
+        },
+        {
+          "id": "uc3",
+          "q": "클라이언트 컴포넌트 `MenuCard`에서 `+` 버튼을 눌렀을 때 실행되는 `console.log`는 어디에 찍히나요?",
+          "choices": [
+            "터미널과 브라우저 Console 양쪽에 찍혀요",
+            "터미널에만 찍혀요",
+            "브라우저 Console에만 찍혀요"
+          ],
+          "answer": 2,
+          "explain": "처음 열 때는 서버와 브라우저 양쪽에서 돌지만, 버튼을 누른 뒤의 다시 그리기는 브라우저 혼자 하므로 브라우저 Console에만 찍혀요.",
+          "page": 14
+        }
+      ]
+    },
+    {
+      "part": "경계를 어디에 긋나요",
+      "questions": [
+        {
+          "id": "bd1",
+          "q": "`export default async function MenuPage()`처럼 `async` 페이지 맨 위에 `\"use client\"`를 붙이면 왜 오류가 나나요?",
+          "choices": [
+            "현재 `async` 컴포넌트는 서버 컴포넌트만 될 수 있고, 페이지 전체를 클라이언트로 만들면 서버 일까지 잃어요",
+            "`page.tsx`에는 지시어를 쓸 수 없어서예요",
+            "`MenuPage`라는 함수 이름이 예약어라서예요"
+          ],
+          "answer": 0,
+          "explain": "페이지 전체가 아니라 `QtyButton`처럼 눌리는 작은 조각만 떼어 `\"use client\"`를 붙여요.",
+          "page": 15
+        },
+        {
+          "id": "bd2",
+          "q": "서버 컴포넌트 `MenuPage`에서 클라이언트 컴포넌트 `MenuCard`로 넘길 수 **없는** `props`는 무엇인가요?",
+          "choices": [
+            "숫자(`4500`)나 문자열(`\"아메리카노\"`)",
+            "함수(`onAdd={handleAdd}`)",
+            "객체 배열(`menus`)"
+          ],
+          "answer": 1,
+          "explain": "서버에서 브라우저로 건너가는 `props`는 JSON처럼 글자로 바꿀 수 있는 값이어야 해요. 함수는 보낼 수 없어 클라이언트 컴포넌트끼리만 넘겨요.",
+          "page": 19
+        },
+        {
+          "id": "bd3",
+          "q": "클라이언트 컴포넌트 `Fold` 안에 `fs`로 파일을 읽는 서버 컴포넌트 `Notice`를 넣는 올바른 방법은 무엇인가요?",
+          "code": "<Fold>\n  <Notice />\n</Fold>",
+          "choices": [
+            "`Fold.tsx` 안에서 `Notice`를 직접 `import`해요",
+            "`Notice.tsx`에도 `\"use client\"`를 붙여요",
+            "`page.tsx`에서 `<Fold><Notice /></Fold>`처럼 `children`으로 넘겨요"
+          ],
+          "answer": 2,
+          "explain": "`Fold` 안에서 `Notice`를 `import`하면 `Notice`도 브라우저용이 돼 `fs` 오류가 나요. `children`으로 넘기면 `Notice`는 서버에서 실행된 결과로 들어가요.",
+          "page": 20
+        }
+      ]
+    },
+    {
+      "part": "오류와 함정",
+      "questions": [
+        {
+          "id": "e1",
+          "q": "`import { useState } from \"react\";` 아래 줄에 `\"use client\";`를 적고 저장하면 어떤 일이 생기나요?",
+          "choices": [
+            "Prettier가 `(\"use client\");`처럼 괄호로 감싸고, Next.js가 맨 위에 적으라는 Build Error를 띄워요",
+            "정상적으로 클라이언트 컴포넌트가 돼요",
+            "자동으로 맨 첫 줄로 옮겨 줘요"
+          ],
+          "answer": 0,
+          "explain": "`\"use client\";`는 `import`보다 위, 주석을 제외한 파일 맨 첫 줄에 적어야 지시어로 인정돼요.",
+          "page": 24
+        },
+        {
+          "id": "e2",
+          "q": "파일 맨 첫 줄에 `\"use clinet\";`처럼 철자를 틀리게 적으면 Next.js는 어떻게 반응하나요?",
+          "choices": [
+            "`'use clinet' is a typo`라고 철자 오류를 알려 줘요",
+            "오류 없이 지나쳐서 서버 컴포넌트로 남고, `useState` 오류가 그대로 떠요",
+            "자동으로 `\"use client\"`로 고쳐 실행해요"
+          ],
+          "answer": 1,
+          "explain": "모르는 문장이라 그냥 지나쳐 버려요. `\"use client\"`를 붙였는데도 `useState` 오류가 나면 철자와 따옴표부터 확인해요.",
+          "page": 25
+        },
+        {
+          "id": "e3",
+          "q": "`\"use client\"` 컴포넌트 함수 몸통에서 `window.localStorage.getItem(\"qty\")`를 바로 부르면 `window is not defined` 오류가 나는 까닭과 고치는 법은 무엇인가요?",
+          "choices": [
+            "`localStorage`는 Next.js에서 금지돼서 못 써요",
+            "`\"use client\"`를 지우고 서버 컴포넌트로 바꿔요",
+            "클라이언트 컴포넌트도 첫 HTML은 서버에서 그리기 때문이에요. `useEffect` 안으로 옮겨요"
+          ],
+          "answer": 2,
+          "explain": "서버에는 `window`가 없어요. `useEffect`는 브라우저에서 화면을 그린 다음에만 실행되므로 `window`와 `localStorage`는 `useEffect` 안에서 써요.",
+          "page": 26
+        }
+      ]
+    },
+    {
+      "part": "실제 상황",
+      "questions": [
+        {
+          "id": "s1",
+          "q": "메뉴 검색 기능에서 서버 컴포넌트 `app/menu/page.tsx`와 클라이언트 컴포넌트 `MenuSearch`가 일을 나누는 방식은 무엇인가요?",
+          "choices": [
+            "`page.tsx`가 서버에서 `getMenus()`로 메뉴를 받아 `props`로 넘기고, `MenuSearch`가 `useState`와 `filter`로 걸러요",
+            "`MenuSearch`가 `useEffect`로 직접 메뉴를 받아와요",
+            "`page.tsx`에 `\"use client\"`를 붙여 한 파일에서 다 해요"
+          ],
+          "answer": 0,
+          "explain": "데이터 받기는 서버 컴포넌트, 손님이 치고 거르는 일은 클라이언트 컴포넌트로 나눠요.",
+          "page": 28
+        },
+        {
+          "id": "s2",
+          "q": "97에서 만든 `app/menu/error.tsx`에 `\"use client\"`가 꼭 필요한 까닭은 무엇인가요?",
+          "choices": [
+            "`error.tsx`는 파일 이름이 특수 파일이라서 모든 특수 파일에 붙여야 해요",
+            "오류 화면에는 브라우저에서 눌러야 하는 다시 시도 버튼(`onClick`)이 있기 때문이에요",
+            "`error.tsx` 안에서 `fs`로 로그 파일을 읽어야 해서예요"
+          ],
+          "answer": 1,
+          "explain": "다시 시도 버튼이 브라우저에서 눌려야 하므로 Next.js는 `error.tsx`를 늘 클라이언트 컴포넌트로 만들게 해요.",
+          "page": 29
+        }
+      ]
+    }
+  ]
+}

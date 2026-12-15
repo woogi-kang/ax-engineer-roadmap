@@ -7,8 +7,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { loadPyodide } from "pyodide";
 import { PGlite } from "@electric-sql/pglite";
+import { transform as sucraseTransform } from "sucrase";
 import { makePython } from "../engines/python-core.mjs";
 import { makeSql } from "../engines/sql-core.mjs";
+import { makeJs } from "../engines/js-core.mjs";
 import { jobOf } from "../engines/practice.mjs";
 import { compare } from "../engines/compare.mjs";
 
@@ -25,6 +27,7 @@ const dirs = fs
 
 let py = null;
 let sql = null;
+let js = null;
 let total = 0;
 let same = 0;
 let noted = 0;
@@ -52,8 +55,27 @@ const skipped = [];
 for (const d of dirs) {
   const file = path.join(ROOT, d, "practice.json");
   const data = JSON.parse(fs.readFileSync(file, "utf8"));
-  if (data.kind === "replay" || data.kind === "html") continue;
-  if (!["python", "sql"].includes(data.kind)) throw new Error(`${d}: unknown exercise kind ${data.kind}`);
+  if (data.kind === "replay" || data.kind === "html" || data.kind === "dom") continue;
+  if (data.kind === "react") {
+    for (const cell of data.cells) {
+      if (cell.hidden || !cell.code) continue;
+      total++;
+      try {
+        const cleaned = cell.code
+          .replace(/^\s*import\s+[\s\S]*?from\s+["'][^"']+["'];?\s*$/gm, "")
+          .replace(/^\s*import\s+["'][^"']+["'];?\s*$/gm, "")
+          .replace(/^\s*export\s+default\s+/gm, "")
+          .replace(/^\s*export\s+(?=(?:async\s+)?(?:function|const|let|var|class|interface|type)\b)/gm, "");
+        sucraseTransform(cleaned, { transforms: ["typescript", "jsx"], jsxRuntime: "classic" });
+        same++;
+      } catch (err) {
+        bad.push({ d, cell, c: { a: [String(err?.message ?? err)], b: ["(TSX/JSX 변환 성공)"] } });
+      }
+    }
+    console.log(`${d}: ${data.cells.filter((c) => !c.hidden).length}칸 (react)`);
+    continue;
+  }
+  if (!["python", "sql", "js"].includes(data.kind)) throw new Error(`${d}: unknown exercise kind ${data.kind}`);
   if (data.packages && !hasPackages(data.packages)) {
     skipped.push(d);
     continue;
@@ -70,6 +92,9 @@ for (const d of dirs) {
       py ??= await makePython(loadPyodide, fs.existsSync(cache) ? { packageCacheDir: cache } : {});
       if (data.packages) await py.loadPackages(data.packages);
       r = await py.run(job);
+    } else if (data.kind === "js") {
+      js ??= makeJs();
+      r = await js.run(job);
     } else {
       sql ??= makeSql(PGlite);
       r = await sql.run(job);

@@ -1,0 +1,144 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "94-why-nextjs 덱의 터미널 화면",
+ "cells": [
+  {
+   "id": "s1-vite-source",
+   "page": 3,
+   "title": "Vite 앱이 보내는 빈 HTML 확인하기",
+   "part": "1. Vite 앱에서 막히는 곳",
+   "steps": [
+    {
+     "cmd": "cd ~/my-cafe",
+     "out": []
+    },
+    {
+     "cmd": "curl -s http://localhost:5173 | grep -E \"root|main.tsx\"",
+     "cwd": "~/my-cafe",
+     "out": [
+      "    <div id=\"root\"></div>",
+      "    <script type=\"module\" src=\"/src/main.tsx\"></script>"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2-folder-compare",
+   "page": 10,
+   "title": "Vite와 Next.js의 시작 파일 비교하기",
+   "part": "2. 큰 그림",
+   "steps": [
+    {
+     "cmd": "ls ~/my-cafe/src",
+     "out": [
+      "App.tsx",
+      "components",
+      "index.css",
+      "main.tsx"
+     ]
+    },
+    {
+     "cmd": "ls ~/next-cafe/app",
+     "out": [
+      "about",
+      "globals.css",
+      "layout.tsx",
+      "page.tsx"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3-next-source",
+   "page": 13,
+   "title": "Next.js가 보낸 HTML 안의 메뉴 확인하기",
+   "part": "3. 같은 메뉴판을 Next.js로",
+   "steps": [
+    {
+     "cmd": "cd ~/next-cafe",
+     "out": []
+    },
+    {
+     "cmd": "curl -s http://localhost:3000 | grep -oE \"아메리카노|라떼|모카|녹차\"",
+     "cwd": "~/next-cafe",
+     "out": [
+      "아메리카노",
+      "라떼",
+      "모카",
+      "녹차"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s4-node-version",
+   "page": 18,
+   "title": "Next.js 16 실행 전 Node.js 버전 맞추기",
+   "part": "5. 오류와 함정",
+   "steps": [
+    {
+     "cmd": "node -v",
+     "out": [
+      "v18.20.8"
+     ]
+    },
+    {
+     "cmd": "npm run dev",
+     "cwd": "~/next-cafe",
+     "out": [
+      "> next-cafe@0.1.0 dev",
+      "> next dev",
+      "",
+      "You are using Node.js 18.20.8. For Next.js, Node.js version \">=20.9.0\" is required."
+     ]
+    },
+    {
+     "cmd": "nvm use 26 && node -v",
+     "out": [
+      "Now using node v26.14.0 (npm v11.7.0)",
+      "v26.14.0"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s5-build-start",
+   "page": 21,
+   "title": ".next 폴더 빌드와 npm start 확인하기",
+   "part": "5. 오류와 함정",
+   "steps": [
+    {
+     "cmd": "npm run build",
+     "cwd": "~/next-cafe",
+     "out": [
+      "▲ Next.js 16.5.1 (Turbopack)",
+      "✓ Compiled successfully in 2.4s",
+      "✓ Generating static pages using 3 workers (4/4) in 310ms",
+      "",
+      "Route (app)",
+      "┌ ○ /",
+      "├ ○ /_not-found",
+      "└ ○ /about"
+     ]
+    },
+    {
+     "cmd": "ls -d .next",
+     "cwd": "~/next-cafe",
+     "out": [
+      ".next"
+     ]
+    },
+    {
+     "cmd": "npm start",
+     "cwd": "~/next-cafe",
+     "out": [
+      "▲ Next.js 16.5.1",
+      "- Local:         http://localhost:3000",
+      "✓ Ready in 84ms"
+     ]
+    }
+   ]
+  }
+ ]
+}

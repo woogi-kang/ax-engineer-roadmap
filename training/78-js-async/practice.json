@@ -1,0 +1,137 @@
+{
+  "v": 1,
+  "kind": "js",
+  "source": "78-js-async 수업 덱의 자바스크립트 예제를 브라우저에서 바로 실행한 출력",
+  "cells": [
+    {
+      "id": "j78a",
+      "chain": "j78a",
+      "page": 8,
+      "part": "2 · 비동기 순서 읽기",
+      "title": "setTimeout(..., 0)도 지금 줄이 끝난 뒤에 실행돼요",
+      "code": "console.log(\"A 주문 받기\");\n\nconst done = new Promise((resolve) => {\n  setTimeout(() => {\n    console.log(\"B 진동벨 울리기\");\n    resolve();\n  }, 0);\n});\n\nconsole.log(\"C 다음 손님 받기\");\nawait done;",
+      "expect": [
+        "A 주문 받기",
+        "C 다음 손님 받기",
+        "B 진동벨 울리기"
+      ]
+    },
+    {
+      "id": "j78b",
+      "chain": "j78b",
+      "page": 9,
+      "part": "2 · 비동기 순서 읽기",
+      "title": "맡겨 둔 일은 끝나는 순서로 와요",
+      "code": "function callBell(number, ms) {\n  return new Promise((resolve) => {\n    setTimeout(() => {\n      console.log(`${number}번 진동벨이 울려요`);\n      resolve();\n    }, ms);\n  });\n}\n\nconst bells = [\n  callBell(12, 45),\n  callBell(13, 10),\n  callBell(14, 25),\n];\nconsole.log(\"주문을 다 받았어요\");\nawait Promise.all(bells);",
+      "expect": [
+        "주문을 다 받았어요",
+        "13번 진동벨이 울려요",
+        "14번 진동벨이 울려요",
+        "12번 진동벨이 울려요"
+      ]
+    },
+    {
+      "id": "j78c",
+      "chain": "j78c",
+      "page": 13,
+      "part": "3 · Promise",
+      "title": "new Promise와 then으로 결과 받기",
+      "code": "function makeCoffee(menu) {\n  return new Promise((resolve) => {\n    setTimeout(() => {\n      resolve(`${menu} 완성`);\n    }, 15);\n  });\n}\n\nconst task = makeCoffee(\"라떼\").then((coffee) => {\n  console.log(coffee, \"받아 가세요\");\n});\nconsole.log(\"다음 손님 받을게요\");\nawait task;",
+      "expect": [
+        "다음 손님 받을게요",
+        "라떼 완성 받아 가세요"
+      ]
+    },
+    {
+      "id": "j78d",
+      "chain": "j78d",
+      "page": 15,
+      "part": "3 · Promise",
+      "title": "reject와 catch, finally",
+      "code": "function makeCoffee(menu) {\n  return new Promise((resolve, reject) => {\n    setTimeout(() => {\n      if (menu === \"딸기라떼\") {\n        reject(new Error(`${menu} 재료가 떨어졌어요`));\n      } else {\n        resolve(`${menu} 완성`);\n      }\n    }, 15);\n  });\n}\n\nawait makeCoffee(\"라떼\")\n  .then((coffee) => console.log(coffee, \"받아 가세요\"))\n  .catch((error) => console.log(\"실패:\", error.message))\n  .finally(() => console.log(\"12번 진동벨 반납\"));\n\nawait makeCoffee(\"딸기라떼\")\n  .then((coffee) => console.log(coffee, \"받아 가세요\"))\n  .catch((error) => console.log(\"실패:\", error.message))\n  .finally(() => console.log(\"13번 진동벨 반납\"));",
+      "expect": [
+        "라떼 완성 받아 가세요",
+        "12번 진동벨 반납",
+        "실패: 딸기라떼 재료가 떨어졌어요",
+        "13번 진동벨 반납"
+      ]
+    },
+    {
+      "id": "j78e",
+      "chain": "j78e",
+      "page": 17,
+      "part": "4 · async와 await",
+      "title": "가장 짧은 async와 await",
+      "code": "function makeCoffee(menu) {\n  return new Promise((resolve) => {\n    setTimeout(() => {\n      resolve(`${menu} 완성`);\n    }, 15);\n  });\n}\n\nasync function order() {\n  console.log(\"라떼 주문했어요\");\n  const coffee = await makeCoffee(\"라떼\");\n  console.log(coffee, \"받아 가세요\");\n}\n\nconst task = order();\nconsole.log(\"다음 손님 받을게요\");\nawait task;",
+      "expect": [
+        "라떼 주문했어요",
+        "다음 손님 받을게요",
+        "라떼 완성 받아 가세요"
+      ]
+    },
+    {
+      "id": "j78f",
+      "chain": "j78f",
+      "page": 21,
+      "part": "4 · async와 await",
+      "title": "await와 try, catch, finally",
+      "code": "function makeCoffee(menu) {\n  return new Promise((resolve, reject) => {\n    setTimeout(() => {\n      if (menu === \"딸기라떼\") {\n        reject(new Error(`${menu} 재료가 떨어졌어요`));\n      } else {\n        resolve(`${menu} 완성`);\n      }\n    }, 15);\n  });\n}\n\nasync function order(menu) {\n  try {\n    const coffee = await makeCoffee(menu);\n    console.log(coffee, \"받아 가세요\");\n  } catch (error) {\n    console.log(\"실패:\", error.message);\n  } finally {\n    console.log(\"진동벨 반납\");\n  }\n}\n\nawait order(\"딸기라떼\");",
+      "expect": [
+        "실패: 딸기라떼 재료가 떨어졌어요",
+        "진동벨 반납"
+      ]
+    },
+    {
+      "id": "j78g",
+      "chain": "j78g",
+      "page": 22,
+      "part": "4 · async와 await",
+      "title": "한 잔씩과 동시에 (Promise.all)",
+      "code": "function makeCoffee(menu) {\n  return new Promise((resolve) => {\n    setTimeout(() => {\n      resolve(`${menu} 완성`);\n    }, 15);\n  });\n}\n\nasync function main() {\n  const a = await makeCoffee(\"라떼\");\n  const b = await makeCoffee(\"아메리카노\");\n  console.log(\"한 잔씩:\", a, b);\n\n  const [c, d] = await Promise.all([\n    makeCoffee(\"라떼\"),\n    makeCoffee(\"아메리카노\"),\n  ]);\n  console.log(\"동시에:\", c, d);\n}\n\nawait main();",
+      "expect": [
+        "한 잔씩: 라떼 완성 아메리카노 완성",
+        "동시에: 라떼 완성 아메리카노 완성"
+      ]
+    },
+    {
+      "id": "j78h",
+      "chain": "j78h",
+      "page": 23,
+      "part": "5 · 오류와 함정",
+      "title": "await를 빼먹으면 [object Promise]",
+      "code": "function makeCoffee(menu) {\n  return new Promise((resolve) => {\n    setTimeout(() => {\n      resolve(`${menu} 완성`);\n    }, 15);\n  });\n}\n\nasync function order() {\n  const coffee = makeCoffee(\"라떼\");\n  console.log(`${coffee} 받아 가세요`);\n}\n\nawait order();",
+      "expect": [
+        "[object Promise] 받아 가세요"
+      ]
+    },
+    {
+      "id": "j78i",
+      "chain": "j78i",
+      "page": 24,
+      "part": "5 · 오류와 함정",
+      "title": "async 없는 함수 안에서 await는 SyntaxError",
+      "err": true,
+      "code": "function makeCoffee(menu) {\n  return new Promise((resolve) => {\n    setTimeout(() => {\n      resolve(`${menu} 완성`);\n    }, 15);\n  });\n}\n\nfunction order() {\n  const coffee = await makeCoffee(\"라떼\");\n  console.log(coffee, \"받아 가세요\");\n}\n\norder();",
+      "expect": [
+        "SyntaxError: await is only valid in async functions and the top level bodies of modules"
+      ]
+    },
+    {
+      "id": "j78j",
+      "chain": "j78j",
+      "page": 28,
+      "part": "6 · 실제 상황",
+      "title": "실패한 주문만 빼고 계속 받기",
+      "code": "function makeCoffee(menu) {\n  return new Promise((resolve, reject) => {\n    setTimeout(() => {\n      if (menu === \"딸기라떼\") {\n        reject(new Error(`${menu} 재료가 떨어졌어요`));\n      } else {\n        resolve(`${menu} 완성`);\n      }\n    }, 15);\n  });\n}\n\nconst orders = [\n  { bell: 12, menu: \"라떼\" },\n  { bell: 13, menu: \"딸기라떼\" },\n  { bell: 14, menu: \"아메리카노\" },\n];\n\nasync function run() {\n  for (const order of orders) {\n    try {\n      const coffee = await makeCoffee(order.menu);\n      console.log(`${order.bell}번: ${coffee}`);\n    } catch (error) {\n      console.log(`${order.bell}번: ${error.message}. 다른 메뉴를 골라 주세요`);\n    } finally {\n      console.log(`${order.bell}번 진동벨 반납`);\n    }\n  }\n  console.log(\"오늘 주문 끝\");\n}\n\nawait run();",
+      "expect": [
+        "12번: 라떼 완성",
+        "12번 진동벨 반납",
+        "13번: 딸기라떼 재료가 떨어졌어요. 다른 메뉴를 골라 주세요",
+        "13번 진동벨 반납",
+        "14번: 아메리카노 완성",
+        "14번 진동벨 반납",
+        "오늘 주문 끝"
+      ]
+    }
+  ]
+}

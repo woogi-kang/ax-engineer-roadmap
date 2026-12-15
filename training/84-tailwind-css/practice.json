@@ -1,0 +1,47 @@
+{
+ "v": 1,
+ "kind": "react",
+ "source": "84-tailwind-css 덱의 Tailwind CSS 실습 코드",
+ "cells": [
+  {
+   "id": "s0-first-heading",
+   "page": 9,
+   "title": "className으로 첫 제목 꾸미기",
+   "part": "1 · 왜 쓰고 어떻게 넣나",
+   "goal": "글자 크기(text-2xl), 굵기(font-bold), 색(text-amber-600) 클래스를 바꿔 보며 화면 변화를 확인해요.",
+   "code": "function App() {\n  return (\n    <main className=\"bg-amber-50 p-6 rounded-lg\">\n      <h1 className=\"text-2xl font-bold text-amber-600\">우리 카페</h1>\n      <p className=\"mt-2 text-sm text-gray-600\">\n        className에 유틸리티 이름을 붙여 바로 꾸며요.\n      </p>\n    </main>\n  );\n}\n"
+  },
+  {
+   "id": "s1-spacing-center",
+   "page": 13,
+   "title": "여백(p, mt)과 가운데 배치(max-w-md, mx-auto)",
+   "part": "2 · 클래스 이름 읽기",
+   "goal": "안쪽 여백(p-4, p-6)과 바깥 여백(mt-4), 최대 너비(max-w-md)를 조합해 상자를 가운데 놓아 봐요.",
+   "code": "function App() {\n  return (\n    <main className=\"bg-amber-50 p-6 rounded-lg\">\n      <div className=\"max-w-md mx-auto bg-white p-6 rounded-lg border border-gray-200\">\n        <h2 className=\"text-xl font-bold text-gray-900\">영업시간 안내</h2>\n        <p className=\"mt-2 text-base text-gray-600\">매일 09:00 ~ 21:00</p>\n        <p className=\"mt-4 text-xs text-amber-600\">여백 한 칸은 4px이에요 (p-6 = 24px)</p>\n      </div>\n    </main>\n  );\n}\n"
+  },
+  {
+   "id": "s2-box-card",
+   "page": 16,
+   "title": "테두리, 둥근 모서리, 그림자로 메뉴 카드 만들기",
+   "part": "2 · 클래스 이름 읽기",
+   "goal": "border, rounded-lg, shadow, bg-white를 붙여 아메리카노 메뉴 카드 한 장을 꾸며 봐요.",
+   "code": "function App() {\n  return (\n    <main className=\"bg-amber-50 p-6 rounded-lg\">\n      <div className=\"max-w-md mx-auto bg-white p-6 rounded-lg border border-gray-200 shadow\">\n        <h2 className=\"text-2xl font-bold text-gray-900\">아메리카노</h2>\n        <p className=\"mt-2 text-lg font-semibold text-amber-600\">4500원</p>\n        <p className=\"mt-2 text-sm text-gray-500\">고소한 원두로 내린 기본 커피</p>\n      </div>\n    </main>\n  );\n}\n"
+  },
+  {
+   "id": "s3-soldout-card",
+   "page": 29,
+   "title": "품절 배지와 취소선(line-through) 붙이기",
+   "part": "6 · 메뉴 카드 완성하기",
+   "goal": "rounded-full 배지와 line-through로 품절된 메뉴 카드를 구분해 봐요.",
+   "code": "function App() {\n  return (\n    <main className=\"bg-amber-50 p-6 rounded-lg\">\n      <div className=\"max-w-md mx-auto bg-gray-100 p-6 rounded-lg border border-gray-200\">\n        <div className=\"flex items-center justify-between\">\n          <h2 className=\"text-xl font-bold text-gray-500 line-through\">라떼</h2>\n          <span className=\"rounded-full bg-red-500 px-3 py-1 text-xs font-bold text-white\">\n            품절\n          </span>\n        </div>\n        <p className=\"mt-2 text-base text-gray-500 line-through\">5000원</p>\n      </div>\n    </main>\n  );\n}\n"
+  },
+  {
+   "id": "s4-menu-board",
+   "page": 30,
+   "title": "우리 카페 메뉴판 세 장 완성하기",
+   "part": "6 · 메뉴 카드 완성하기",
+   "goal": "flex-col과 gap-3으로 아메리카노, 라떼, 모카 카드 세 장을 세로로 배치해 봐요.",
+   "code": "function App() {\n  return (\n    <main className=\"bg-amber-50 p-6 rounded-lg\">\n      <h1 className=\"text-2xl font-bold text-amber-600 mb-4\">우리 카페 메뉴</h1>\n      <div className=\"flex flex-col gap-3 max-w-md\">\n        <div className=\"bg-white p-4 rounded-lg border border-gray-200 shadow\">\n          <h2 className=\"text-lg font-bold text-gray-900\">아메리카노</h2>\n          <p className=\"mt-2 text-base text-amber-600\">4500원</p>\n        </div>\n        <div className=\"bg-white p-4 rounded-lg border border-gray-200 shadow\">\n          <h2 className=\"text-lg font-bold text-gray-900\">라떼</h2>\n          <p className=\"mt-2 text-base text-amber-600\">5000원</p>\n        </div>\n        <div className=\"bg-white p-4 rounded-lg border border-gray-200 shadow\">\n          <h2 className=\"text-lg font-bold text-gray-900\">모카</h2>\n          <p className=\"mt-2 text-base text-amber-600\">5500원</p>\n        </div>\n      </div>\n    </main>\n  );\n}\n"
+  }
+ ]
+}

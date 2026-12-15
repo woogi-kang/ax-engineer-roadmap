@@ -1,0 +1,226 @@
+{
+  "parts": [
+    {
+      "part": "버전이 하나뿐이면",
+      "questions": [
+        {
+          "id": "v1",
+          "q": "Node 18에서 `npm create vite@latest my-cafe -- --template react-ts`를 실행하면 왜 멈추나요?",
+          "choices": [
+            "새 React 프로젝트 도구가 Node 20.19 이상을 필요로 하기 때문이에요",
+            "npm이 설치되어 있지 않기 때문이에요",
+            "폴더 이름에 빼기표(-)를 쓸 수 없기 때문이에요"
+          ],
+          "answer": 0,
+          "explain": "Node 18에서는 `create-vite`가 필요한 `node:util`의 `styleText`가 없어 `SyntaxError`로 멈춰요. Node 20.19 이상(수업은 26)이 필요해요.",
+          "page": 3
+        },
+        {
+          "id": "v2",
+          "q": "컴퓨터에 Node를 하나만 깔아 두는 대신 nvm을 쓰는 까닭은 무엇인가요?",
+          "choices": [
+            "Node 없이도 자바스크립트를 실행할 수 있어서예요",
+            "여러 버전의 Node를 나란히 깔아 두고 프로젝트마다 골라 쓸 수 있어서예요",
+            "브라우저에서 Node 코드를 바로 실행하기 위해서예요"
+          ],
+          "answer": 1,
+          "explain": "Node가 하나뿐이면 옛 프로젝트(18)와 새 프로젝트(26)를 오갈 때마다 지우고 다시 깔아야 해요. nvm은 버전별 서랍에 나눠 두고 골라 쓰게 해 줘요.",
+          "page": 4
+        },
+        {
+          "id": "v3",
+          "q": "nvm과 npm의 역할을 바르게 짝지은 것은 무엇인가요?",
+          "choices": [
+            "nvm은 패키지 받기, npm은 Node 버전 고르기",
+            "둘 다 프로젝트 폴더마다 따로 깔아서 써요",
+            "nvm은 컴퓨터에 하나 두고 Node 버전을 고르고, npm은 프로젝트마다 필요한 패키지를 받아요"
+          ],
+          "answer": 2,
+          "explain": "nvm은 `~/.nvm/versions/node/` 아래에 Node 버전을 관리하고, npm은 `registry.npmjs.org`에서 프로젝트에 필요한 패키지를 받아 와요.",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "part": "nvm으로 Node 버전 고르기",
+      "questions": [
+        {
+          "id": "n1",
+          "q": "`nvm use 26`으로 버전을 바꿨는데 새 터미널을 열었더니 다시 18로 돌아갔어요. 새 터미널도 26으로 시작하게 하려면 어떤 명령을 치나요?",
+          "choices": [
+            "`nvm current 26`",
+            "`nvm alias default 26`",
+            "`nvm ls 26`"
+          ],
+          "answer": 1,
+          "explain": "`nvm use`는 지금 연 터미널에만 적용돼요. 새 터미널이 시작할 때 쓸 기본 버전은 `nvm alias default 26`으로 바꿔요.",
+          "page": 10
+        },
+        {
+          "id": "n2",
+          "q": "프로젝트 폴더 맨 위에 `.nvmrc` 파일을 만들고 `26`을 적어 두면 무엇이 편해지나요?",
+          "choices": [
+            "그 폴더에서 버전 번호 없이 `nvm use`만 쳐도 적힌 버전으로 바뀌어요",
+            "Node를 설치하지 않아도 바로 실행돼요",
+            "`package.json`을 만들지 않아도 돼요"
+          ],
+          "answer": 0,
+          "explain": "`.nvmrc`는 프로젝트가 쓰는 Node 버전을 적어 둔 파일이에요. GitHub에 같이 올려 두면 다른 사람도 `nvm use`로 같은 버전을 맞출 수 있어요.",
+          "page": 11
+        },
+        {
+          "id": "n3",
+          "q": "Mac의 nvm과 Windows의 nvm-windows를 비교했을 때 맞는 설명은 무엇인가요?",
+          "choices": [
+            "Windows에서도 `.nvmrc`를 두고 `nvm use`만 치면 자동으로 읽어요",
+            "Windows에서는 `nvm use 26`을 관리자 권한 Git Bash에서 치고, 마지막에 고른 버전이 계속 남아요",
+            "Windows에서는 `nvm install --lts`처럼 하이픈 두 개를 붙여야 해요"
+          ],
+          "answer": 1,
+          "explain": "nvm-windows는 `.nvmrc`를 읽지 않고, `nvm install lts`와 `nvm list`를 써요. 또 `nvm use`가 컴퓨터 전체에 남아 `nvm alias default` 단계가 없어요.",
+          "page": 12
+        }
+      ]
+    },
+    {
+      "part": "npm init과 package.json",
+      "questions": [
+        {
+          "id": "p1",
+          "q": "`npm init`을 실행했을 때 나오는 질문에 답해 만들어지는 파일은 무엇인가요?",
+          "choices": [
+            "`package.json`",
+            "`.nvmrc`",
+            "`main.js`"
+          ],
+          "answer": 0,
+          "explain": "`npm init`은 프로젝트 이름, 설명, 시작 파일(`main`), `type` 같은 질문에 답을 받아 `package.json`을 만들어 줘요.",
+          "page": 13
+        },
+        {
+          "id": "p2",
+          "q": "`npm init -y`는 `npm init`과 어떻게 다른가요?",
+          "choices": [
+            "이미 있는 `package.json`을 지워요",
+            "패키지를 한꺼번에 설치해요",
+            "질문을 묻지 않고 기본값으로 `package.json`을 바로 만들어요"
+          ],
+          "answer": 2,
+          "explain": "`-y`를 붙이면 괄호 안의 기본값으로 `package.json`을 바로 만들어요. 필요한 칸은 나중에 파일을 열어 고치면 돼요.",
+          "page": 15
+        }
+      ]
+    },
+    {
+      "part": "패키지 받고 실행하기",
+      "questions": [
+        {
+          "id": "k1",
+          "q": "`npm install dayjs`를 실행한 뒤 `package.json`의 `scripts`에 `\"start\": \"node main.js\"`를 적었어요. 이 명령을 실행하는 가장 짧은 방법은 무엇인가요?",
+          "choices": [
+            "`npm install start`",
+            "`npm start`",
+            "`nvm start`"
+          ],
+          "answer": 1,
+          "explain": "`scripts`에 `start`를 적어 두면 `npm start`로 실행할 수 있어요. 다른 이름의 명령은 `npm run 이름`으로 실행해요.",
+          "page": 18
+        },
+        {
+          "id": "k2",
+          "q": "`node_modules` 폴더를 지웠더니 `Error: Cannot find module 'dayjs'`가 나왔어요. 어떻게 되살리나요?",
+          "choices": [
+            "패키지 이름 없이 `npm install`을 쳐요",
+            "`npm init -y`를 다시 쳐요",
+            "`nvm use 26`을 다시 쳐요"
+          ],
+          "answer": 0,
+          "explain": "`package.json`과 `package-lock.json`에 필요한 패키지 목록과 정확한 버전이 남아 있어서 `npm install` 한 번이면 `node_modules`가 다시 생겨요.",
+          "page": 20
+        },
+        {
+          "id": "k3",
+          "q": "프로젝트를 GitHub에 올릴 때 `.gitignore`에 적어 두고 올리지 않는 것은 무엇인가요?",
+          "choices": [
+            "`package.json`",
+            "`package-lock.json`",
+            "`node_modules`"
+          ],
+          "answer": 2,
+          "explain": "`node_modules`는 용량이 크고 `npm install`로 언제든 다시 만들 수 있어서 올리지 않아요. 09에서 파이썬의 `.venv`를 올리지 않은 것과 같아요.",
+          "page": 21
+        }
+      ]
+    },
+    {
+      "part": "자주 나는 오류",
+      "questions": [
+        {
+          "id": "e1",
+          "q": "nvm을 설치한 직후 `nvm -v`를 쳤는데 `nvm: command not found`가 나왔어요. 먼저 무엇을 해 봐야 하나요?",
+          "choices": [
+            "터미널을 닫고 새로 열어요",
+            "`npm install nvm`을 쳐요",
+            "`package.json`을 삭제해요"
+          ],
+          "answer": 0,
+          "explain": "설치 전부터 열려 있던 터미널은 `~/.zshrc`에 추가된 nvm 설정을 아직 읽지 않았어요. 터미널을 닫고 새로 열면 명령이 생겨요.",
+          "page": 23
+        },
+        {
+          "id": "e2",
+          "q": "`npm start`를 쳤는데 `npm error enoent Could not read package.json`이 나왔어요. 원인은 무엇인가요?",
+          "choices": [
+            "Node 버전이 너무 높아요",
+            "`package.json`이 없는 폴더에서 명령을 쳤어요",
+            "`dayjs` 패키지 철자가 틀렸어요"
+          ],
+          "answer": 1,
+          "explain": "`ENOENT`는 파일이 없다는 뜻이에요. `pwd`로 지금 위치를 확인하고 `cd`로 `package.json`이 있는 프로젝트 폴더에 들어가서 다시 쳐요.",
+          "page": 24
+        },
+        {
+          "id": "e3",
+          "q": "`npm run dev`를 쳤는데 `npm error Missing script: \"dev\"`가 나왔어요. 이 프로젝트에서 쓸 수 있는 명령 목록을 보려면 무엇을 치나요?",
+          "choices": [
+            "`nvm ls`",
+            "`npm init`",
+            "`npm run`"
+          ],
+          "answer": 2,
+          "explain": "이름 없이 `npm run`만 치면 `package.json`의 `scripts`에 적힌 명령 목록을 보여 줘요.",
+          "page": 25
+        }
+      ]
+    },
+    {
+      "part": "실제 상황",
+      "questions": [
+        {
+          "id": "r1",
+          "q": "친구 프로젝트(`friend-cafe`)를 받아 왔어요. 폴더 안에 `.nvmrc`, `package.json`, `package-lock.json`, `main.js`가 있고 `node_modules`는 없어요. 어떤 순서로 켜나요?",
+          "choices": [
+            "`nvm use` → `npm install` → `npm start`",
+            "`npm start` → `npm init` → `nvm install`",
+            "`npm install` → `npm init -y` → `nvm ls`"
+          ],
+          "answer": 0,
+          "explain": "`.nvmrc`에 적힌 Node 버전으로 `nvm use`를 맞추고, `npm install`로 `node_modules`를 만든 뒤 `npm start`로 실행해요.",
+          "page": 28
+        },
+        {
+          "id": "r2",
+          "q": "Node 버전을 26으로 바꾼 뒤 `npm create vite@latest my-cafe -- --template react-ts`를 다시 치면 1파트와 어떻게 달라지나요?",
+          "choices": [
+            "같은 `SyntaxError`가 다시 나와요",
+            "오류 없이 `create-vite`의 첫 질문(`Which linter to use?`)까지 진행돼요",
+            "`node_modules`가 자동으로 삭제돼요"
+          ],
+          "answer": 1,
+          "explain": "Node 26은 `create-vite`가 요구하는 버전을 만족해서, 멈추지 않고 프로젝트 만들기 선택 화면으로 넘어가요.",
+          "page": 29
+        }
+      ]
+    }
+  ]
+}

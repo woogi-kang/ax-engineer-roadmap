@@ -1,0 +1,47 @@
+{
+  "v": 1,
+  "kind": "react",
+  "source": "수업 코드 예제(브라우저 React 19 실행)",
+  "cells": [
+    {
+      "id": "r88a",
+      "page": 9,
+      "part": "2 · useState 하나씩",
+      "title": "카드마다 따로 움직이는 qty state",
+      "goal": "아메리카노와 모카의 +, − 버튼을 각각 눌러 보세요. 카드마다 qty state가 따로 있어서 다른 카드 숫자는 바뀌지 않고, 0잔 밑으로도 내려가지 않아요.",
+      "code": "import { useState } from \"react\";\n\ntype MenuCardProps = {\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n\nfunction MenuCard({ name, price, soldOut }: MenuCardProps) {\n  const [qty, setQty] = useState(0);\n\n  function minus() {\n    if (qty > 0) {\n      setQty(qty - 1);\n    }\n  }\n\n  return (\n    <div className=\"rounded-lg border border-gray-200 bg-white p-3 shadow\">\n      <div className=\"flex items-center justify-between\">\n        <div>\n          <h2 className=\"text-base font-bold\">{name}</h2>\n          <p className=\"text-sm text-gray-600\">{price}원</p>\n        </div>\n        {soldOut ? (\n          <span className=\"text-sm font-medium text-gray-500\">오늘은 품절이에요</span>\n        ) : (\n          <div className=\"flex items-center gap-2\">\n            <button\n              className=\"rounded bg-blue-600 px-3 py-1 font-bold text-white cursor-pointer\"\n              onClick={minus}\n            >\n              −\n            </button>\n            <span className=\"font-bold\">{qty}잔</span>\n            <button\n              className=\"rounded bg-blue-600 px-3 py-1 font-bold text-white cursor-pointer\"\n              onClick={() => setQty(qty + 1)}\n            >\n              +\n            </button>\n          </div>\n        )}\n      </div>\n    </div>\n  );\n}\n\nfunction App() {\n  const menus = [\n    { id: 1, name: \"아메리카노\", price: 4500, soldOut: false },\n    { id: 2, name: \"라떼\", price: 5000, soldOut: true },\n    { id: 3, name: \"모카\", price: 5500, soldOut: false },\n  ];\n\n  return (\n    <section className=\"max-w-md flex flex-col gap-2\">\n      {menus.map((m) => (\n        <MenuCard key={m.id} name={m.name} price={m.price} soldOut={m.soldOut} />\n      ))}\n    </section>\n  );\n}\n"
+    },
+    {
+      "id": "r88b",
+      "page": 12,
+      "part": "2 · useState 하나씩",
+      "title": "prev 함수와 배열 state 펼치기",
+      "goal": "\"+2 시도(옛값)\"과 \"+2 제대로(prev)\"를 차례로 눌러 차이를 확인하세요. 아래 버튼으로 배열 state에 새 항목을 펼치기(...)로 쌓는 것도 눌러 보세요.",
+      "code": "import { useState } from \"react\";\n\nfunction App() {\n  const [qty, setQty] = useState(0);\n  const [orders, setOrders] = useState<string[]>([]);\n\n  function addTwoWrong() {\n    setQty(qty + 1);\n    setQty(qty + 1);\n  }\n\n  function addTwoRight() {\n    setQty((prev) => prev + 1);\n    setQty((prev) => prev + 1);\n  }\n\n  function addOrder(name: string) {\n    setOrders([...orders, name]);\n  }\n\n  return (\n    <div className=\"max-w-md flex flex-col gap-3\">\n      <div className=\"rounded border border-gray-200 bg-white p-3\">\n        <p className=\"text-lg font-bold mb-2\">현재 수량: {qty}잔</p>\n        <div className=\"flex flex-wrap gap-2\">\n          <button\n            className=\"rounded bg-red-500 px-3 py-1 text-sm text-white cursor-pointer\"\n            onClick={addTwoWrong}\n          >\n            +2 시도 (옛값)\n          </button>\n          <button\n            className=\"rounded bg-green-600 px-3 py-1 text-sm text-white cursor-pointer\"\n            onClick={addTwoRight}\n          >\n            +2 제대로 (prev)\n          </button>\n          <button\n            className=\"rounded border px-3 py-1 text-sm bg-gray-100 cursor-pointer\"\n            onClick={() => setQty(0)}\n          >\n            초기화\n          </button>\n        </div>\n      </div>\n      <div className=\"rounded border border-gray-200 bg-white p-3\">\n        <div className=\"flex gap-2 mb-2\">\n          <button\n            className=\"rounded bg-blue-600 px-3 py-1 text-sm text-white cursor-pointer\"\n            onClick={() => addOrder(\"라떼\")}\n          >\n            라떼 추가\n          </button>\n          <button\n            className=\"rounded bg-blue-600 px-3 py-1 text-sm text-white cursor-pointer\"\n            onClick={() => addOrder(\"모카\")}\n          >\n            모카 추가\n          </button>\n        </div>\n        <p className=\"text-sm text-gray-700\">\n          주문 목록 ({orders.length}): {orders.length > 0 ? orders.join(\", \") : \"비어 있어요\"}\n        </p>\n      </div>\n    </div>\n  );\n}\n"
+    },
+    {
+      "id": "r88c",
+      "page": 19,
+      "part": "3 · 입력창과 state",
+      "title": "검색창 value·onChange로 메뉴 거르기",
+      "goal": "검색 칸에 \"모\"나 \"라\"를 쳐 보세요. 칠 때마다 keyword state가 바뀌고 목록이 바로 걸러져요. 없는 글자를 치면 안내 글이 나와요.",
+      "code": "import { useState } from \"react\";\n\nconst menus = [\n  { id: 1, name: \"아메리카노\", price: 4500 },\n  { id: 2, name: \"라떼\", price: 5000 },\n  { id: 3, name: \"모카\", price: 5500 },\n  { id: 4, name: \"녹차\", price: 4800 },\n];\n\nfunction App() {\n  const [keyword, setKeyword] = useState(\"\");\n  const shown = menus.filter((m) => m.name.includes(keyword));\n\n  return (\n    <section className=\"max-w-md flex flex-col gap-2\">\n      <input\n        className=\"w-full rounded border border-gray-200 bg-white px-3 py-2 text-sm\"\n        placeholder=\"메뉴 찾기 (예: 라, 모)\"\n        value={keyword}\n        onChange={(e) => setKeyword(e.target.value)}\n      />\n      <p className=\"text-xs text-gray-500\">검색 결과: {shown.length}개</p>\n      {shown.length === 0 && (\n        <p className=\"rounded bg-amber-50 p-3 text-sm text-amber-600\">\n          찾는 메뉴가 없어요\n        </p>\n      )}\n      {shown.map((m) => (\n        <div\n          key={m.id}\n          className=\"flex justify-between rounded border border-gray-200 bg-white p-2 text-sm\"\n        >\n          <span className=\"font-semibold\">{m.name}</span>\n          <span className=\"text-gray-600\">{m.price}원</span>\n        </div>\n      ))}\n    </section>\n  );\n}\n"
+    },
+    {
+      "id": "r88d",
+      "page": 25,
+      "part": "4 · useEffect",
+      "title": "useEffect 정리 함수로 타이머 켜고 끄기",
+      "goal": "초가 1초마다 올라가는지 보고 \"타이머 숨기기\"를 눌러 보세요. 아래 콘솔에 정리 함수 로그가 찍히며 setInterval이 깔끔하게 멈춰요.",
+      "code": "import { useEffect, useState } from \"react\";\n\nfunction WaitTimer() {\n  const [sec, setSec] = useState(0);\n\n  useEffect(() => {\n    console.log(\"타이머 시작\");\n    const id = setInterval(() => {\n      setSec((prev) => prev + 1);\n    }, 1000);\n\n    return () => {\n      clearInterval(id);\n      console.log(\"정리 함수 실행: 타이머 종료\");\n    };\n  }, []);\n\n  return (\n    <div className=\"rounded-lg border border-gray-200 bg-white p-4 shadow\">\n      <p className=\"text-sm text-gray-600\">주문한 지</p>\n      <p className=\"mt-2 text-2xl font-bold text-blue-600\">{sec}초</p>\n    </div>\n  );\n}\n\nfunction App() {\n  const [show, setShow] = useState(true);\n\n  return (\n    <div className=\"max-w-md flex flex-col gap-3\">\n      <button\n        className=\"rounded bg-blue-600 px-3 py-2 text-sm font-medium text-white cursor-pointer\"\n        onClick={() => setShow(!show)}\n      >\n        {show ? \"타이머 숨기기 (언마운트)\" : \"타이머 다시 켜기\"}\n      </button>\n      {show && <WaitTimer />}\n    </div>\n  );\n}\n"
+    },
+    {
+      "id": "r88e",
+      "page": 32,
+      "part": "6 · 실제 상황",
+      "title": "3초마다 바뀌는 오늘의 추천 배너",
+      "goal": "3초마다 오늘의 추천 메뉴가 자동으로 바뀌어요. \"일시정지\"를 누르면 정리 함수로 타이머가 꺼지고, \"다시 재생\"을 누르면 이어서 돌아요.",
+      "code": "import { useEffect, useState } from \"react\";\n\nconst picks = [\n  { name: \"아메리카노\", desc: \"고소한 원두, 4500원\" },\n  { name: \"모카\", desc: \"진한 초콜릿 시럽, 5500원\" },\n  { name: \"녹차\", desc: \"제주 첫물 녹차, 4800원\" },\n];\n\nfunction App() {\n  const [index, setIndex] = useState(0);\n  const [running, setRunning] = useState(true);\n\n  useEffect(() => {\n    if (!running) return;\n    const id = setInterval(() => {\n      setIndex((prev) => (prev + 1) % picks.length);\n    }, 3000);\n    return () => clearInterval(id);\n  }, [running]);\n\n  const pick = picks[index];\n\n  return (\n    <div className=\"max-w-md rounded-lg border border-gray-200 bg-amber-50 p-4\">\n      <p className=\"text-xs font-bold text-amber-600\">\n        오늘의 추천 ({index + 1} / {picks.length})\n      </p>\n      <h2 className=\"mt-2 text-xl font-bold text-gray-900\">{pick.name}</h2>\n      <p className=\"text-sm text-gray-700\">{pick.desc}</p>\n      <div className=\"mt-3 flex gap-2\">\n        <button\n          className=\"rounded bg-blue-600 px-3 py-1 text-sm text-white cursor-pointer\"\n          onClick={() => setRunning(!running)}\n        >\n          {running ? \"일시정지\" : \"다시 재생\"}\n        </button>\n        <button\n          className=\"rounded border bg-white px-3 py-1 text-sm cursor-pointer\"\n          onClick={() => setIndex((prev) => (prev + 1) % picks.length)}\n        >\n          다음 추천\n        </button>\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

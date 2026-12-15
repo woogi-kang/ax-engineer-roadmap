@@ -1,0 +1,173 @@
+{
+  "parts": [
+    {
+      "part": "오류가 나면 멈춰요",
+      "questions": [
+        {
+          "id": "w1",
+          "q": "파일이 있는지는 `fs.existsSync`로 미리 물을 수 있지만, `JSON.parse`에 `try`와 `catch`가 필요한 이유는 무엇인가요?",
+          "choices": [
+            "파일 안의 JSON 글자가 규칙에 맞는지 미리 묻는 함수가 없어서 직접 `parse`해 봐야 알 수 있기 때문이에요",
+            "`JSON.parse`는 `if` 문 안에서 쓸 수 없기 때문이에요",
+            "`fs.readFileSync`가 항상 오류를 내기 때문이에요"
+          ],
+          "answer": 0,
+          "explain": "미리 조건으로 확인할 수 없는 실패는 `try`로 감싸 실행해 보고, 실패하면 `catch`로 넘겨 프로그램이 멈추지 않게 해요.",
+          "page": 5
+        },
+        {
+          "id": "w2",
+          "q": "`try` 블록 안에서 오류가 났을 때 `catch` 블록이 실행된 뒤 프로그램은 어떻게 되나요?",
+          "choices": [
+            "`catch`가 끝나면 프로그램이 바로 종료돼요",
+            "`catch`를 실행한 뒤 `try...catch` 다음 줄로 이어서 계속 실행돼요",
+            "`try` 첫 줄로 돌아가 다시 실행해요"
+          ],
+          "answer": 1,
+          "explain": "`try`에서 난 오류를 `catch`가 잡으면 프로그램이 멈추지 않고 아래 줄을 이어서 실행해요.",
+          "page": 6
+        }
+      ]
+    },
+    {
+      "part": "try와 catch 하나씩",
+      "questions": [
+        {
+          "id": "t1",
+          "q": "`try` 블록 안에서 3번째 줄에 오류가 났다면, 같은 `try` 블록 안의 4번째 줄과 `catch` 블록은 어떻게 되나요?",
+          "choices": [
+            "4번째 줄까지 실행한 뒤 `catch`로 가요",
+            "4번째 줄을 건너뛰고 바로 `catch`로 가요",
+            "4번째 줄도 `catch`도 모두 건너뛰어요"
+          ],
+          "answer": 1,
+          "explain": "`try` 안에서 오류가 나면 그 아래 줄은 건너뛰고 바로 `catch`로 넘어가요. 반대로 오류가 없으면 `catch`를 건너뛰어요.",
+          "page": 8
+        },
+        {
+          "id": "t2",
+          "q": "`catch (error)`의 `error` 객체에서 오류 종류 이름과 설명 글자를 꺼내는 속성은 무엇인가요?",
+          "choices": [
+            "`error.type`과 `error.text`",
+            "`error.code`와 `error.desc`",
+            "`error.name`과 `error.message`"
+          ],
+          "answer": 2,
+          "explain": "`error.name`에는 `SyntaxError`, `TypeError` 같은 오류 이름이, `error.message`에는 구체적인 설명이 들어 있어요.",
+          "page": 9
+        },
+        {
+          "id": "t3",
+          "q": "함수 안의 `try` 또는 `catch`에서 `return`으로 값을 돌려줄 때 `finally { }` 블록은 어떻게 되나요?",
+          "choices": [
+            "`return`으로 함수가 끝나기 전에 `finally`가 먼저 꼭 실행돼요",
+            "`return`을 만나면 `finally`는 건너뛰어요",
+            "오류가 났을 때만 `finally`가 실행돼요"
+          ],
+          "answer": 0,
+          "explain": "`finally`는 성공해도, 실패해도, 심지어 `return`을 만나도 마지막에 꼭 실행되는 마무리 자리예요.",
+          "page": 12
+        }
+      ]
+    },
+    {
+      "part": "throw로 직접 오류 내기",
+      "questions": [
+        {
+          "id": "h1",
+          "q": "주문 수량이 1 미만일 때 직접 오류 객체를 만들어 던지는 올바른 코드는 무엇인가요?",
+          "choices": [
+            "`throw new Error(\"수량은 1 이상이어야 해요\");`",
+            "`return Error(\"수량은 1 이상이어야 해요\");`",
+            "`catch new Error(\"수량은 1 이상이어야 해요\");`"
+          ],
+          "answer": 0,
+          "explain": "`new Error(\"설명\")`으로 오류 객체를 만들고 `throw`로 던지면 부른 곳의 `catch`가 그 오류를 잡을 수 있어요.",
+          "page": 16
+        },
+        {
+          "id": "h2",
+          "q": "잘못된 수량이 들어왔을 때 `return -1` 대신 `throw new Error(...)`를 쓰는 이유로 맞는 것은 무엇인가요?",
+          "choices": [
+            "`return -1`은 자바스크립트에서 문법 오류이기 때문이에요",
+            "`return -1`은 부른 곳에서 확인을 빼먹으면 `-1`이 합계에 그대로 더해져 틀린 금액이 나오기 때문이에요",
+            "`throw`를 쓰면 오류가 나도 합계가 0으로 자동 계산되기 때문이에요"
+          ],
+          "answer": 1,
+          "explain": "`throw`로 오류를 던지면 잘못된 값이 조용히 계산에 섞이지 않고 즉시 `catch`로 넘어가 처리돼요.",
+          "page": 18
+        }
+      ]
+    },
+    {
+      "part": "오류와 함정",
+      "questions": [
+        {
+          "id": "e1",
+          "q": "`try { const cart = JSON.parse(text); } catch (error) { ... }` 뒤에서 `console.log(cart.length);`를 쓰면 `ReferenceError: cart is not defined`가 나요. 어떻게 고치나요?",
+          "choices": [
+            "`try` 앞에 `let cart = [];`를 먼저 만들어 두고 `try` 안에서 값을 다시 담아요",
+            "`const` 대신 `throw`를 써요",
+            "`catch` 안에서 `const cart`를 한 번 더 만들어요"
+          ],
+          "answer": 0,
+          "explain": "`try { }`도 블록이라 안에서 만든 `const`는 밖에서 안 보여요. `try` 앞에 `let`으로 변수를 만들어 두면 밖에서도 쓸 수 있어요.",
+          "page": 20
+        },
+        {
+          "id": "e2",
+          "q": "`throw \"수량은 1 이상이어야 해요\";`처럼 `new Error()` 없이 글자만 던졌을 때 `catch (error)`에서 `error.message`를 찍으면 무엇이 나오나요?",
+          "choices": [
+            "`수량은 1 이상이어야 해요`",
+            "`undefined`",
+            "`Error`"
+          ],
+          "answer": 1,
+          "explain": "글자에는 `.message` 속성이 없어서 `undefined`가 나와요. 항상 `throw new Error(\"설명\")` 모양으로 던져요.",
+          "page": 22
+        },
+        {
+          "id": "e3",
+          "q": "`try` 블록의 닫는 중괄호 `}`를 빼먹은 것처럼 코드 자체에 문법 오류가 있으면 `catch`가 잡을 수 있나요?",
+          "choices": [
+            "네, `catch (error)`가 `SyntaxError`로 잡아요",
+            "`finally`만 실행돼요",
+            "아니요, 문법 오류는 실행 전에 걸려서 파일이 아예 실행되지 않으므로 `try`가 못 잡아요"
+          ],
+          "answer": 2,
+          "explain": "`try...catch`는 실행 중에 나는 오류만 잡아요. 코드 문법이 틀리면 파일 실행 자체가 시작되지 않아요.",
+          "page": 23
+        }
+      ]
+    },
+    {
+      "part": "실제 상황",
+      "questions": [
+        {
+          "id": "r1",
+          "q": "설정 파일 `config.json`이 깨져 있어도 카페 프로그램이 기본 설정으로 켜지게 하려면 어떻게 짜나요?",
+          "choices": [
+            "`try` 앞에 기본 설정을 `let config = { ... };`로 두고, `try` 안에서 파일 읽기·파싱에 실패하면 `catch`에서 안내만 찍고 기본 설정을 그대로 써요",
+            "`config.json`을 지운 뒤 `throw`를 써요",
+            "`catch` 안에서 `JSON.parse`를 한 번 더 불러요"
+          ],
+          "answer": 0,
+          "explain": "기본 설정을 `try` 앞에 준비해 두면 파일이 없거나 깨져 `catch`로 빠져도 기본 설정으로 안전하게 이어 갈 수 있어요.",
+          "page": 24
+        },
+        {
+          "id": "r2",
+          "q": "여러 주문이 담긴 목록을 돌면서 잘못된 주문만 건너뛰고 나머지 주문은 계속 받으려면 `try...catch`를 어디에 두어야 하나요?",
+          "choices": [
+            "`for` 반복문 바깥에 한 번만 감싸요",
+            "`for` 반복문 안쪽에 두어 주문 하나가 `throw`해도 다음 주문으로 넘어가게 해요",
+            "`try` 없이 `if`만 써요"
+          ],
+          "answer": 1,
+          "explain": "반복 안에 `try...catch`를 두면 잘못된 주문 하나만 `catch`에서 처리하고 남은 주문은 계속 받을 수 있어요.",
+          "page": 26
+        }
+      ]
+    }
+  ]
+}
