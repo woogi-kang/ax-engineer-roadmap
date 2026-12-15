@@ -1,0 +1,95 @@
+{
+ "steps": {
+  "status_before": {
+   "cmd": "git status",
+   "out": "On branch main\nnothing to commit, working tree clean",
+   "code": 0
+  },
+  "ls_env": {
+   "cmd": "ls -a",
+   "out": ".\n..\n.env.local\n.git\n.gitignore\n.next\nAGENTS.md\nREADME.md\napp\ncomponents\ndata\neslint.config.mjs\nnext-env.d.ts\nnext.config.ts\nnode_modules\npackage-lock.json\npackage.json\npublic\ntsconfig.json",
+   "code": 0
+  },
+  "status_after": {
+   "cmd": "git status",
+   "out": "On branch main\nnothing to commit, working tree clean",
+   "code": 0
+  },
+  "check_ignore": {
+   "cmd": "git check-ignore -v .env.local",
+   "out": ".gitignore:34:.env*\t.env.local",
+   "code": 0
+  },
+  "status_ignored": {
+   "cmd": "git status --ignored",
+   "out": "On branch main\nIgnored files:\n  (use \"git add -f <file>...\" to include in what will be committed)\n\t.env.local\n\t.next/\n\tnext-env.d.ts\n\tnode_modules/\n\nnothing to commit, working tree clean",
+   "code": 0
+  },
+  "gitignore_env": {
+   "cmd": "grep -n -B1 'env' .gitignore",
+   "out": "32-\n33:# env files (can opt-in for committing if needed)\n34:.env*\n--\n40-*.tsbuildinfo\n41:next-env.d.ts",
+   "code": 0
+  },
+  "dev_env": {
+   "cmd": "npm run dev",
+   "out": "\n> next-cafe@0.1.0 dev\n> next dev\n\n▲ Next.js 16.5.1 (Turbopack)\n- Local:         http://localhost:3000\n- Environments: .env.local\n✓ Ready in 331ms\n✓ Running next.config.ts took 47ms\n- Cache Components enabled\n- Partial Prefetching enabled",
+   "code": 0
+  },
+  "err_nodot_status": {
+   "cmd": "git status",
+   "out": "On branch main\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\tenv.local\n\nnothing added to commit but untracked files present (use \"git add\" to track)",
+   "code": 0
+  },
+  "err_nodot_dev": {
+   "cmd": "npm run dev",
+   "out": "\n> next-cafe@0.1.0 dev\n> next dev\n\n▲ Next.js 16.5.1 (Turbopack)\n- Local:         http://localhost:3000\n✓ Ready in 321ms\n✓ Running next.config.ts took 52ms\n- Cache Components enabled\n- Partial Prefetching enabled",
+   "code": 0
+  },
+  "err_noignore_status": {
+   "cmd": "git status",
+   "out": "On branch main\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tmodified:   .gitignore\n\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\t.env.local\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")",
+   "code": 0
+  },
+  "ex_status": {
+   "cmd": "git status",
+   "out": "On branch main\nnothing to commit, working tree clean",
+   "code": 0
+  },
+  "ex_check": {
+   "cmd": "git check-ignore -v .env.example",
+   "out": ".gitignore:34:.env*\t.env.example",
+   "code": 0
+  },
+  "ex_tail": {
+   "cmd": "tail -n 3 .gitignore",
+   "out": "*.tsbuildinfo\nnext-env.d.ts\n!.env.example",
+   "code": 0
+  },
+  "ex_status2": {
+   "cmd": "git status",
+   "out": "On branch main\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tmodified:   .gitignore\n\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\t.env.example\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")",
+   "code": 0
+  },
+  "sb_status": {
+   "cmd": "npx supabase status -o pretty",
+   "out": "Not linked.\n╭──────────────────────────────────────╮\n│ 🔧 Development Tools                 │\n├─────────┬────────────────────────────┤\n│ Studio  │ http://127.0.0.1:54323     │\n│ Mailpit │ http://127.0.0.1:54324     │\n│ MCP     │ http://127.0.0.1:54321/mcp │\n╰─────────┴────────────────────────────╯\n\n╭──────────────────────────────────────────────────────╮\n│ 🌐 APIs                                              │\n├────────────────┬─────────────────────────────────────┤\n│ Project URL    │ http://127.0.0.1:54321              │\n│ REST           │ http://127.0.0.1:54321/rest/v1      │\n│ GraphQL        │ http://127.0.0.1:54321/graphql/v1   │\n│ Edge Functions │ http://127.0.0.1:54321/functions/v1 │\n╰────────────────┴─────────────────────────────────────╯\n\n╭───────────────────────────────────────────────────────────────╮\n│ ⛁ Database                                                    │\n├─────┬─────────────────────────────────────────────────────────┤\n│ URL │ postgresql://postgres:••••••••@127.0.0.1:54322/postgres │\n╰─────┴─────────────────────────────────────────────────────────╯\n\n╭──────────────────────────────────────────────────────────────╮\n│ 🔑 Authentication Keys                                       │\n├─────────────┬────────────────────────────────────────────────┤\n│ Publishable │ sb_publishable_••••••••••••••••••••••••••••••• │\n│ Secret      │ sb_secret_•••••••••••••••••••••••••••••••      │\n╰─────────────┴────────────────────────────────────────────────╯\n\n╭───────────────────────────────────────────────────────────────────────────────╮\n│ 📦 Storage (S3)                                                               │\n├────────────┬──────────────────────────────────────────────────────────────────┤\n│ URL        │ http://127.0.0.1:54321/storage/v1/s3                             │\n│ Access Key │ 625729a08b••••••••••••••••••••••                                 │\n│ Secret Key │ 850181e465•••••••••••••••••••••••••••••••••••••••••••••••••••••• │\n│ Region     │ local                                                            │\n╰────────────┴──────────────────────────────────────────────────────────────────╯\nsupabase local development setup is running.",
+   "code": 0
+  },
+  "curl_menus": {
+   "cmd": "curl -s \"$NEXT_PUBLIC_SUPABASE_URL/rest/v1/menus\" -H \"apikey: $NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY\"",
+   "out": "{\"code\":\"PGRST205\",\"details\":null,\"hint\":null,\"message\":\"Could not find the table 'public.menus' in the schema cache\"}",
+   "code": 0
+  },
+  "curl_auth": {
+   "cmd": "curl -s \"$NEXT_PUBLIC_SUPABASE_URL/auth/v1/health\" -H \"apikey: $NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY\"",
+   "out": "{\"version\":\"v2.199.0\",\"name\":\"GoTrue\",\"description\":\"GoTrue is a user registration and authentication API\"}",
+   "code": 0
+  }
+ },
+ "versions": {
+  "node": "v26.14.0",
+  "next": "16.5.1",
+  "git": "git version 2.43.0",
+  "supabase_cli": "3.6.0"
+ }
+}

@@ -1,0 +1,20 @@
+<section id="cheatsheet" data-transition="fade" style="background:#FFFFFF;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#2F5D50">한 장 요약</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:52px;font-weight:700;line-height:1.2;color:#1D2330">Supabase 프로젝트를 이을 때 쓰는 것</h2>
+<p style="position:absolute;left:96px;top:192px;font-size:32px;font-weight:900;color:#5A3BB8">잇고 확인하기</p>
+<div style="position:absolute;left:96px;top:250px;width:1000px;height:122px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:170px;flex:none;font-size:24px;font-weight:700;color:#4A5262">.env.local</p><p style="flex:1;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:18px;line-height:31px;color:#1D2330;white-space:pre">NEXT_PUBLIC_SUPABASE_URL=https://프로젝트ID.supabase.co
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_…</p></div>
+<div style="position:absolute;left:96px;top:372px;width:1000px;height:153px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:170px;flex:none;font-size:24px;font-weight:700;color:#4A5262">확인</p><p style="flex:1;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:18px;line-height:31px;color:#1D2330;white-space:pre">git status                       목록에 없어야 해요
+git check-ignore -v .env.local   .gitignore:34:.env*
+npm run dev                      - Environments: .env.local</p></div>
+<div style="position:absolute;left:96px;top:525px;width:1000px;height:122px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:170px;flex:none;font-size:24px;font-weight:700;color:#4A5262">팀과 나누기</p><p style="flex:1;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:18px;line-height:31px;color:#1D2330;white-space:pre">.gitignore 끝에  !.env.example
+.env.example에는 이름만, 값은 비워요</p></div>
+<p style="position:absolute;left:1150px;top:192px;font-size:32px;font-weight:900;color:#B26A00">기억할 것</p>
+<div style="position:absolute;left:1150px;top:250px;width:674px;height:153px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:170px;flex:none;font-size:24px;font-weight:700;color:#4A5262">무료 플랜</p><p style="flex:1;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:18px;line-height:31px;color:#1D2330;white-space:pre">프로젝트 2개 · 1주일 안 쓰면 멈춤
+DB 500MB · 파일 1GB(하나 50MB)
+월간 사용자 5만 명 · 백업 없음</p></div>
+<div style="position:absolute;left:1150px;top:403px;width:674px;height:122px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:170px;flex:none;font-size:24px;font-weight:700;color:#4A5262">키</p><p style="flex:1;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:18px;line-height:31px;color:#1D2330;white-space:pre">publishable  브라우저에 보여도 돼요
+secret       서버에만, NEXT_PUBLIC_ 금지</p></div>
+<div style="position:absolute;left:1150px;top:525px;width:674px;height:91px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:170px;flex:none;font-size:24px;font-weight:700;color:#4A5262">다음</p><p style="flex:1;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:18px;line-height:31px;color:#1D2330;white-space:pre">114 Database · 115 Auth · 116 Storage</p></div>
+<aside>오늘 쓴 것을 한 장에 모았어요. 왼쪽은 .env.local 두 줄과 확인하는 명령 세 개, 팀과 나누는 .env.example이에요. 오른쪽은 무료 플랜에서 기억할 한도, 두 키의 차이, 다음 강의 순서예요. 실습하다 모양이 기억나지 않으면 이 장을 열어 봐요. 요금과 한도는 supabase.com/pricing을 2026-12-14에 읽은 값이에요. 바뀔 수 있으니 수업 전에 한 번 더 확인해요.</aside>
+</section>
