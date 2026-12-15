@@ -33,7 +33,8 @@ export default async function Lesson({params}: Props) {
   ];
   return (
     <div className="ax-study">
-      <PageHead crumb={[["AX 엔지니어링", "/ax/#lessons"], [`${axNumber(i)}강`]]} title={lesson.title} />
+      <PageHead crumb={[["AX 엔지니어링", "/ax/#lessons"], [`${axNumber(i)}강 · AX Desk ${lesson.version}`]]} title={lesson.title}
+        lede={`Tier 1 실무 설계는 이 페이지에서 바로 진행하고, Tier 2 엔지니어링 실습은 labs/${lesson.lab}/ 코드 랩으로 검증합니다.`} />
       <article className="ax-reading">
         <div className="ax-intro" dangerouslySetInnerHTML={{ __html: intro }}/>
         <LessonGraphic slug={lesson.slug} />

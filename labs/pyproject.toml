@@ -1,0 +1,27 @@
+[project]
+name = "ax-desk-labs"
+version = "1.0.0"
+description = "Production-grade open-source labs for the AX Engineer Roadmap (AX Desk v0.1 -> v1.0)"
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+dev = [
+  "pytest>=8.0.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = [
+  "01-discovery/tests",
+  "02-process-redesign/tests",
+  "03-reliable-automation/tests",
+  "04-llm-engineering-eval/tests",
+  "05-local-llm-serving/tests",
+  "06-enterprise-rag/tests",
+  "07-agents-and-mcp/tests",
+  "08-hitl-workflows/tests",
+  "09-enterprise-security/tests",
+  "10-llmops-operations/tests",
+]
+addopts = "-v"
