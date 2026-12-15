@@ -8,6 +8,7 @@ import { lessonFiles, rehypeSlideLinks, renderReadme } from "@/lib/markdown";
 import { chapterTopics } from "@/lib/links";
 import { topicBySlug } from "@/lib/roadmap";
 import ChapterExperiment, { hasExperiment } from "./ChapterExperiment";
+import ChapterTabs, { type ChapterTab } from "./ChapterTabs";
 import DeckLayout from "./DeckLayout";
 import LessonTools from "./LessonTools";
 import ChapterPractice, { practiceOf } from "./practice/ChapterPractice";
@@ -92,31 +93,36 @@ export default async function ChapterBody({
   const applied = projects.filter(project => project.basics.some(id => id === dir));
   const withNotes = slides.filter((s) => s.note);
   const files = lessonFiles(dir);
-  const practice = no && practiceOf(dir)?.cells.some(cell => !cell.hidden);
-  const quiz = no && loadQuiz(dir)?.parts.some(part => part.questions.length);
+  const practiceData = no ? practiceOf(dir) : null;
+  const practiceCount = practiceData?.cells.filter((cell) => !cell.hidden).length ?? 0;
+  const practice = practiceCount > 0;
+  const quizData = no ? loadQuiz(dir) : null;
+  const quizCount = quizData?.parts.reduce((sum, part) => sum + part.questions.length, 0) ?? 0;
+  const quiz = quizCount > 0;
   const interactive = hasExperiment(dir);
   const { concept, stepsHead, steps, ref } = splitLesson(html);
   const hasSteps = !!(stepsHead || steps);
   const refFirst = /^<h2 id="([^"]+)"/.exec(ref)?.[1];
+  const tabs: ChapterTab[] = [
+    { id: "lesson", label: "개념", hash: "lesson", matchHashes: ["lesson", "overview"] },
+    ...(interactive ? [{ id: "interactive", label: "직접 해 보기", hash: "interactive", matchHashes: ["interactive"] }] : []),
+    ...(hasSteps || !!files.length ? [{ id: "steps", label: "실습", hash: hasSteps ? "실습" : "materials", matchHashes: ["실습", "materials"] }] : []),
+    ...(practice ? [{ id: "practice", label: "바로 쳐 보기", hash: "practice", count: practiceCount, matchHashes: ["practice"] }] : []),
+    ...(quiz ? [{ id: "quiz", label: "확인 문제", hash: "quiz", count: quizCount, matchHashes: ["quiz"] }] : []),
+    ...(refFirst ? [{ id: "ref", label: "찾아보기", hash: refFirst, matchHashes: [refFirst, "명령어-요약", "단축키-요약", "문제-해결"] }] : []),
+  ];
   return (
     <DeckLayout key={dir} title={title} slides={slides.map(({n, title}) => ({n, title}))}
       src={deckUrl(chapter.dir, file, extra)} pdf={pdfUrl(chapter.dir, file, extra)}>
-      <nav id="study" className="tabs lesson-links" aria-label="수업 바로가기">
-        <a href="#lesson">개념</a>
-        {interactive && <a href="#interactive">직접 해 보기</a>}
-        {(hasSteps || !!files.length) && <a href={hasSteps ? "#실습" : "#materials"}>실습</a>}
-        {practice && <a href="#practice">바로 쳐 보기</a>}
-        {quiz && <a href="#quiz">확인 문제</a>}
-        {refFirst && <a href={`#${refFirst}`}>찾아보기</a>}
-      </nav>
-      <div id="panel-lesson">
+      <ChapterTabs tabs={tabs} />
+      <div id="panel-lesson" role="tabpanel" aria-labelledby="tab-lesson">
         <article id="lesson" aria-label="개념" className="lesson">
           <div id="overview" className="prose" dangerouslySetInnerHTML={{ __html: concept }} />
         </article>
       </div>
-      {interactive && <div id="panel-interactive"><ChapterExperiment dir={dir} /></div>}
+      {interactive && <div id="panel-interactive" role="tabpanel" aria-labelledby="tab-interactive" hidden><ChapterExperiment dir={dir} /></div>}
       {(hasSteps || !!files.length) && (
-        <div id="panel-steps">
+        <div id="panel-steps" role="tabpanel" aria-labelledby="tab-steps" hidden>
           <section aria-label="실습" className="lesson lesson-steps">
             {stepsHead ? <div className="prose" dangerouslySetInnerHTML={{ __html: stepsHead }} /> : <div className="prose"><h2 id="실습">실습</h2></div>}
             {!!files.length && <Materials dir={dir} files={files} />}
@@ -124,10 +130,10 @@ export default async function ChapterBody({
           </section>
         </div>
       )}
-      {no && practice && <div id="panel-practice"><ChapterPractice dir={dir} no={no} /></div>}
-      {no && quiz && <div id="panel-quiz"><ChapterQuiz dir={dir} no={no} parts={chapterInfo(dir).parts} /></div>}
+      {no && practice && <div id="panel-practice" role="tabpanel" aria-labelledby="tab-practice" hidden><ChapterPractice dir={dir} no={no} /></div>}
+      {no && quiz && <div id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden><ChapterQuiz dir={dir} no={no} parts={chapterInfo(dir).parts} /></div>}
       {ref && (
-        <div id="panel-ref">
+        <div id="panel-ref" role="tabpanel" aria-labelledby="tab-ref" hidden>
           <section aria-label="찾아보기" className="lesson lesson-ref">
             <p className="ref-k">찾아보기</p>
             <div className="prose" dangerouslySetInnerHTML={{ __html: ref }} />

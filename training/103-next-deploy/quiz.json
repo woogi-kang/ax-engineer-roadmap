@@ -1,0 +1,284 @@
+{
+  "parts": [
+    {
+      "part": "왜 필요한가",
+      "questions": [
+        {
+          "id": "w1",
+          "q": "내 노트북에서 잘 열리는 `localhost:3000/menu` 주소를 친구 휴대폰으로 보냈는데 `ERR_CONNECTION_REFUSED`가 뜨는 까닭은 무엇인가요?",
+          "choices": [
+            "`localhost`는 지금 이 기기 자신을 가리켜서, 친구 휴대폰이 자기 휴대폰의 3000번에 묻기 때문이에요",
+            "휴대폰 브라우저는 3000번 포트를 지원하지 않아서예요",
+            "`npm run dev`가 HTTPS를 쓰기 때문이에요"
+          ],
+          "answer": 0,
+          "explain": "어디서나 누구나 열 수 있게 하려면 인터넷 서버(Vercel 등)에 배포해 `https://` 주소를 받아야 해요.",
+          "page": 3
+        },
+        {
+          "id": "w2",
+          "q": "`npm run dev` 서버를 그대로 손님에게 열어 두기 어려운 까닭은 무엇인가요?",
+          "choices": [
+            "`npm run dev`는 한 번에 한 페이지만 열 수 있어요",
+            "손님 화면에도 `N` 표시와 `1 Issue`가 뜨고, 오류 시 서버 주소가 노출되며, 열 때마다 묶고 큰 개발용 파일을 보내 느려요",
+            "`npm run dev`에서는 `fetch`가 동작하지 않아요"
+          ],
+          "answer": 1,
+          "explain": "개발 서버는 만드는 사람용이에요. 손님에게는 `npm run build`로 만든 결과물을 `npm start`나 Vercel로 보여 줘요.",
+          "page": 4
+        }
+      ]
+    },
+    {
+      "part": "가장 작은 예제",
+      "questions": [
+        {
+          "id": "m1",
+          "q": "`npm run build`를 실행할 때 일어나는 일로 맞는 것은 무엇인가요?",
+          "choices": [
+            "개발 서버를 3000번에 자동으로 띄워 줘요",
+            "GitHub에 자동으로 코드를 올려 줘요",
+            "코드를 손님용으로 묶고 TypeScript 타입 검사를 한 뒤, 미리 만들 수 있는 페이지를 HTML로 만들어 `.next` 폴더에 저장해요"
+          ],
+          "answer": 2,
+          "explain": "`npm run build`는 타입 검사와 정적 페이지 생성까지 하며, `use cache`가 붙은 메뉴·공지도 이때 받아 둬요.",
+          "page": 6
+        },
+        {
+          "id": "m2",
+          "q": "`npm run build` 뒤에 `npm start`로 켠 `localhost:3000/menu`가 `npm run dev`와 달라진 점은 무엇인가요?",
+          "choices": [
+            "왼쪽 아래 `N` 표시가 없고, 처음 여는 시간과 전송량이 크게 줄어요",
+            "포트 번호가 8080으로 바뀌어요",
+            "코드를 저장할 때마다 더 빠르게 자동 반영돼요"
+          ],
+          "answer": 0,
+          "explain": "`npm start`는 `.next`에 미리 만들어 둔 손님용 결과물을 실행하므로 빠르고 개발 도구 표시가 없어요.",
+          "page": 7
+        }
+      ]
+    },
+    {
+      "part": "하나씩 보기",
+      "questions": [
+        {
+          "id": "d1",
+          "q": "`npm run build` 끝의 Route 표에서 기호 `○`, `◐`, `ƒ`의 뜻이 순서대로 맞는 것은 무엇인가요?",
+          "choices": [
+            "`○` 오류 없음, `◐` 경고 있음, `ƒ` 실패함",
+            "`○` Static(빌드 때 HTML 완성), `◐` Partial Prerender(틀은 빌드 때, 내용은 열 때), `ƒ` Dynamic(부를 때마다 실행)",
+            "`○` 클라이언트 컴포넌트, `◐` 혼합 컴포넌트, `ƒ` 서버 컴포넌트"
+          ],
+          "answer": 1,
+          "explain": "`/`·`/about`은 `○`, `/menu/[id]`는 `◐`, `/api/revalidate/...`는 `ƒ`로 표시돼요.",
+          "page": 8
+        },
+        {
+          "id": "d2",
+          "q": "`npm start`로 띄운 상태에서 `/menu`를 두 번 열었는데 파이썬 서버 터미널에 새 요청 줄이 찍히지 않는 까닭은 무엇인가요?",
+          "choices": [
+            "`npm start`는 파이썬 서버에 연결할 수 없어서예요",
+            "브라우저가 `localStorage`에서 메뉴를 읽었기 때문이에요",
+            "`build` 때 `getMenus()`가 받아 둔 메뉴로 `.next/server/app/menu.html`을 미리 만들어 뒀기 때문이에요"
+          ],
+          "answer": 2,
+          "explain": "`○ /menu 1h 1d`는 빌드 때 메뉴까지 넣어 HTML을 만들고, 1시간이 지나거나 `revalidate` 주소를 불러야 다시 물어요.",
+          "page": 9
+        },
+        {
+          "id": "d3",
+          "q": "`npm start`로 서버를 켜 둔 채 `app/page.tsx`의 영업시간을 수정하고 저장한 뒤 브라우저를 새로고침하면 어떻게 되나요?",
+          "choices": [
+            "바뀌지 않아요. `npm run build`를 다시 한 뒤 `npm start`를 켜야 바뀌어요",
+            "바로 새 영업시간이 나와요",
+            "500 오류가 나요"
+          ],
+          "answer": 0,
+          "explain": "`npm start`는 소스 파일이 아니라 `.next` 결과물을 실행해요. 고치면서 볼 때는 `dev`, 확인할 때는 `build`+`start`를 써요.",
+          "page": 10
+        }
+      ]
+    },
+    {
+      "part": "Vercel에 올리기",
+      "questions": [
+        {
+          "id": "v1",
+          "q": "GitHub에 올린 `next-cafe`를 환경 변수 없이 Vercel에 처음 Deploy했을 때 빌드가 멈춘 원인은 무엇인가요?",
+          "choices": [
+            "Vercel이 Next.js 16을 지원하지 않아서예요",
+            "`.env.local`은 GitHub에 안 올라가서 `process.env.MENU_API_URL`이 `undefined`가 되어 빌드 중 `/api/menus` 생성에서 실패했어요",
+            "`public/images` 폴더가 너무 커서예요"
+          ],
+          "answer": 1,
+          "explain": "빌드 때 메뉴를 받아 두는 페이지가 있는데 `MENU_API_URL`이 비어 `Failed to parse URL from undefined/api/menus.json`이 났어요.",
+          "page": 15
+        },
+        {
+          "id": "v2",
+          "q": "Vercel의 `MENU_API_URL`에 `http://localhost:8000`을 적으면 안 되는 까닭은 무엇인가요?",
+          "choices": [
+            "Vercel은 `8000`번 포트를 금지해서예요",
+            "Vercel 환경 변수에는 `http://`를 적을 수 없어서예요",
+            "Vercel 서버에서 `localhost`는 Vercel 서버 자신을 가리켜 `ECONNREFUSED`가 나므로, 누구나 닿는 `https` 주소가 필요해요"
+          ],
+          "answer": 2,
+          "explain": "내 노트북의 파이썬 서버에는 인터넷에서 닿을 수 없어서 `menus.json`을 GitHub raw 주소 같은 공개 `https` 주소에 뒀어요.",
+          "page": 16
+        },
+        {
+          "id": "v3",
+          "q": "Vercel Settings의 Environment Variables에 `MENU_API_URL`과 `NEXT_PUBLIC_SHOP_PHONE`을 저장한 뒤 꼭 해야 하는 일은 무엇인가요?",
+          "choices": [
+            "환경 변수는 새 배포부터 적용되므로 Deployments에서 `Redeploy`를 누르거나 새로 push해요",
+            "저장하자마자 실패했던 배포가 자동으로 Ready가 되니 기다리기만 해요",
+            "`.env.local`을 GitHub에 같이 push해요"
+          ],
+          "answer": 0,
+          "explain": "저장만 해서는 이전 배포가 바뀌지 않아요. `Redeploy`로 새 빌드를 돌려야 변수가 적용돼요.",
+          "page": 17
+        }
+      ]
+    },
+    {
+      "part": "push하면 다시 배포",
+      "questions": [
+        {
+          "id": "p1",
+          "q": "Vercel과 GitHub 레포를 연결해 둔 뒤 `git push origin main`을 하면 무슨 일이 일어나나요?",
+          "choices": [
+            "Vercel 대시보드에서 매번 프로젝트를 새로 Import해야 해요",
+            "Vercel이 새 커밋을 알아채고 자동으로 다시 빌드해 손님이 보는 Production 주소에 반영해요",
+            "코드만 올라가고 배포는 수동으로만 돼요"
+          ],
+          "answer": 1,
+          "explain": "`main` 브랜치에 push하면 Vercel이 자동으로 Production 배포를 진행해요.",
+          "page": 20
+        },
+        {
+          "id": "p2",
+          "q": "`main`이 아닌 `new-menu` 같은 새 브랜치를 만들어 `git push origin new-menu`를 하면 Vercel은 무엇을 만들어 주나요?",
+          "choices": [
+            "Production 주소를 즉시 덮어써요",
+            "`main`이 아닌 브랜치는 무시해요",
+            "손님이 보는 Production 주소는 그대로 두고, 링크를 받은 사람만 볼 수 있는 별도의 Preview(미리보기) 주소를 만들어요"
+          ],
+          "answer": 2,
+          "explain": "PR을 열면 Vercel이 미리보기 주소를 댓글로 달아 줘서 팀원이 확인한 뒤 merge할 수 있어요.",
+          "page": 21
+        }
+      ]
+    },
+    {
+      "part": "비교하기",
+      "questions": [
+        {
+          "id": "c1",
+          "q": "Vite의 `dist/`와 Next.js의 `.next/` 빌드 결과물을 배포하는 방식의 차이는 무엇인가요?",
+          "choices": [
+            "Vite의 `dist/`는 정적 파일 묶음이라 파일만 놓으면 되지만, Next.js의 `.next/`는 서버에서 할 일이 있어 `npm start`나 Vercel 같은 Next 서버가 실행해요",
+            "둘 다 `index.html` 파일 하나만 올리면 돼요",
+            "Vite의 `dist/`가 Node.js 서버를 꼭 필요로 해요"
+          ],
+          "answer": 0,
+          "explain": "Next.js에는 동적 렌더링(`◐`), 재검증(`1h`), `route.ts` 같은 서버 기능이 있어서 서버가 함께 돌아가요.",
+          "page": 22
+        },
+        {
+          "id": "c2",
+          "q": "내 컴퓨터의 `npm run build + start`와 Vercel 배포 환경에서 가장 크게 다른 설정 자리는 어디인가요?",
+          "choices": [
+            "사용하는 Next.js 프레임워크 종류",
+            "환경 변수 자리(내 컴퓨터는 `.env.local`, Vercel은 Settings의 Environment Variables)",
+            "Git 브랜치 이름"
+          ],
+          "answer": 1,
+          "explain": "Vercel도 같은 `npm run build`를 실행하므로 내 컴퓨터에서 build+start가 되면 Vercel에서도 거의 같게 돼요. 환경 변수만 따로 등록해요.",
+          "page": 23
+        }
+      ]
+    },
+    {
+      "part": "오류와 함정",
+      "questions": [
+        {
+          "id": "e1",
+          "q": "`npm run dev`에서는 열리던 페이지가 `npm run build`나 Vercel 배포에서 `error TS2367: Failed to type check`로 멈추면 손님이 보던 기존 배포 주소는 어떻게 되나요?",
+          "choices": [
+            "손님 주소도 즉시 오류 화면으로 바뀌어요",
+            "Vercel 프로젝트가 삭제돼요",
+            "실패한 배포는 나가지 않고, 앞의 정상 배포가 그대로 남아요"
+          ],
+          "answer": 2,
+          "explain": "타입 오류를 미리 잡으려면 push 전에 내 컴퓨터에서 `npm run build`를 먼저 쳐 보는 습관이 좋아요.",
+          "page": 24
+        },
+        {
+          "id": "e2",
+          "q": "`git clone`으로 막 받은 프로젝트에서 `npm run build` 없이 `npm start`를 바로 치면 어떤 오류가 나나요?",
+          "choices": [
+            "`Could not find a production build in the '.next' directory` 오류가 나고 바로 꺼져요",
+            "자동으로 `npm run build`를 먼저 실행해 줘요",
+            "개발 서버 모드로 대신 켜져요"
+          ],
+          "answer": 0,
+          "explain": "`.next`는 `.gitignore`에 있어 저장소에 없어요. `npm install` → `npm run build` → `npm start` 순서로 실행해요.",
+          "page": 25
+        },
+        {
+          "id": "e3",
+          "q": "Vercel Settings에서 `NEXT_PUBLIC_SHOP_PHONE` 값을 고치고 Save를 눌렀는데 사이트 전화번호가 안 바뀌는 까닭은 무엇인가요?",
+          "choices": [
+            "Vercel에서는 `NEXT_PUBLIC_` 변수를 바꿀 수 없어요",
+            "`NEXT_PUBLIC_` 변수는 build 때 JS 안에 값이 적혀 들어가고, 환경 변수 변경은 새 배포(Redeploy)부터 적용돼요",
+            "브라우저 쿠키를 지워야만 바뀌어요"
+          ],
+          "answer": 1,
+          "explain": "저장한 뒤 반드시 Redeploy하거나 새로 push해서 다시 빌드해야 새 값이 반영돼요.",
+          "page": 26
+        }
+      ]
+    },
+    {
+      "part": "실제 상황",
+      "questions": [
+        {
+          "id": "s1",
+          "q": "`git push origin main` 전에 내 컴퓨터에서 1분 점검하는 순서로 맞는 것은 무엇인가요?",
+          "choices": [
+            "`git push` → `npm run dev` → `.env.local` 추가",
+            "`rm -rf .next` → `npm start` → `git push`",
+            "`npm run build` → `npm start` 확인 → `git status`(`.env.local`, `.next` 없는지) → `git push origin main`"
+          ],
+          "answer": 2,
+          "explain": "내 컴퓨터에서 build와 start로 먼저 확인하고 비밀 파일이 안 올라가는지 본 뒤 push하는 게 훨씬 빨라요.",
+          "page": 27
+        },
+        {
+          "id": "s2",
+          "q": "배포한 뒤 `cafe-server`의 `menus.json` 가격을 4500원에서 4300원으로 바꿨는데 `/menu`가 그대로 4500원일 때, `next-cafe`를 다시 배포하지 않고 새 가격을 반영하는 방법은 무엇인가요?",
+          "choices": [
+            "100에서 만든 `https://.../api/revalidate/menus` 주소를 불러 캐시를 버려요",
+            "`next-cafe`의 `app/menu/page.tsx`를 고쳐 push해요",
+            "Vercel Settings에서 `MENU_API_URL`을 지웠다가 다시 넣어요"
+          ],
+          "answer": 0,
+          "explain": "`○ /menu 1h` 캐시 때문에 1시간 동안 옛 메뉴를 쓰므로 `/api/revalidate/menus`로 버려요. (GitHub raw도 최대 5분 캐시가 있을 수 있어요.)",
+          "page": 28
+        },
+        {
+          "id": "s3",
+          "q": "배포 주소가 `https://next-cafe-haneul.vercel.app`으로 정해졌을 때 `data/site.ts`의 `siteUrl` 한 줄만 바꾸면 함께 바뀌는 세 가지는 무엇인가요?",
+          "choices": [
+            "`MENU_API_URL`, `NEXT_PUBLIC_SHOP_PHONE`, `package.json`의 `name`",
+            "`/robots.txt`의 Sitemap 줄, `/sitemap.xml`의 주소들, `metadataBase`로 만든 `og:image` 주소",
+            "`app/page.tsx`의 제목, `globals.css`의 색, `next.config.ts`의 `remotePatterns`"
+          ],
+          "answer": 1,
+          "explain": "101에서 사이트 주소를 `data/site.ts` 한 곳에 모아 둔 덕분에 한 줄만 바꾸면 SEO와 공유 카드 주소가 모두 바뀌어요.",
+          "page": 29
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-15T09:00:00Z"
+  },
+  "lists": "js",
+  "title": "Next.js 11: 폼과 Server Action",
+  "order": [
+    "cover",
+    "toc",
+    "why",
+    "post501",
+    "big",
+    "move",
+    "action",
+    "press",
+    "formhtml",
+    "usesrv",
+    "formget",
+    "entries",
+    "twosrc",
+    "noupd",
+    "updtag",
+    "cmp100",
+    "refresh",
+    "redir",
+    "nojs",
+    "curl",
+    "jsonoff",
+    "origin",
+    "forged",
+    "cmp3",
+    "choose",
+    "er1",
+    "er2",
+    "er3",
+    "er4",
+    "er5",
+    "rt1",
+    "rt2",
+    "rt3",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "p1": {
+      "description": "왜 필요한가",
+      "start": "why"
+    },
+    "p2": {
+      "description": "가장 작은 예제",
+      "start": "move"
+    },
+    "p3": {
+      "description": "하나씩 보기",
+      "start": "formhtml"
+    },
+    "p4": {
+      "description": "저장 뒤 화면 새로 고치기",
+      "start": "noupd"
+    },
+    "p5": {
+      "description": "JavaScript를 꺼도 되는 폼",
+      "start": "nojs"
+    },
+    "p6": {
+      "description": "누구나 부를 수 있는 주소",
+      "start": "origin"
+    },
+    "p7": {
+      "description": "비교하기",
+      "start": "cmp3"
+    },
+    "p8": {
+      "description": "오류와 함정",
+      "start": "er1"
+    },
+    "p9": {
+      "description": "실제 상황",
+      "start": "rt1"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

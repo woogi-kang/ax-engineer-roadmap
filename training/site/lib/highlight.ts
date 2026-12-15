@@ -19,10 +19,23 @@ const getHl = () => (hl ??= createHighlighter({ themes: [THEME], langs: [...LANG
 /** 명령 카드처럼 언어 표시가 없는 한 줄 코드의 언어를 짐작해요. 모르면 색을 안 입혀요. */
 export function guessLang(code: string): string | null {
   const s = code.trim();
-  if (/^(\$ |git |gh |docker |uv |cd |ls |pwd|mkdir |touch |cat |rm |cp |mv |echo |curl |brew |winget |wsl |npm |node |psql |mysql |source |deactivate|export |code |open |start |explorer|nano |vim |clear|exit|chmod |which |where |history|tree|python3? )/.test(s)) return "bash";
+  if (/^<[A-Za-z>/!]/.test(s)) return "tsx";
+  if (/^(export\s+(default\s+|function\s+|const\s+|let\s+|type\s+|interface\s+|class\s+|async\s+|\{)|import\s+(type\s+)?[\w{*"']|const\s+|let\s+|var\s+|function\s+|async\s+function\b|interface\s+|type\s+\w+\s*=|console\.|document\.|window\.|fetch\(|useState|useEffect|useRef|useMemo|return\s+<)/.test(s)) return "tsx";
+  if (/^([.#@:][\w-]+\s*\{|@media\b|@keyframes\b|@import\b|(display|flex|grid|background|color|padding|margin|position)\s*:)/.test(s)) return "css";
+  if (/^(\$ |git |gh |docker |uv |cd |ls\b|pwd\b|mkdir |touch |cat |rm |cp |mv |echo |curl |brew |winget |wsl |npm |npx |pnpm |yarn |nvm |node |psql |mysql |source |deactivate\b|export [A-Z_]|code |open |start |explorer|nano |vim |clear\b|exit\b|chmod |which |where |history\b|tree\b|python3? |pip |pytest |uvicorn |fastapi )/.test(s)) return "bash";
   if (/^(SELECT|INSERT|UPDATE|DELETE|CREATE|DROP|ALTER|TRUNCATE|BEGIN|COMMIT|ROLLBACK|WITH|SHOW|USE|DESCRIBE|GRANT|EXPLAIN|FROM|WHERE|GROUP BY|ORDER BY|HAVING|LIMIT|JOIN|LEFT JOIN|UNION|CASE|SET)\b/i.test(s)) return "sql";
-  if (/^(def |class |for |while |if |elif |else|import |from |return|print\(|lambda |with |try|@)/.test(s) || /^[A-Za-z_][\w.]*\s*(\(|=[^=]|\[)/.test(s)) return "python";
+  if (/^(def |class |for |while |if |elif |else:|import |from \w+ import |return\b|print\(|lambda |with |try:|except\b|@)/.test(s) || /^[A-Za-z_][\w.]*\s*(\(|=[^=]|\[)/.test(s)) return "python";
   return null;
+}
+
+/** 고정폭 글꼴에서 한글·전각 문자는 2칸, 영문·기호는 1칸으로 세어요. */
+function displayWidth(s: string): number {
+  let w = 0;
+  for (const ch of s) {
+    const c = ch.codePointAt(0)!;
+    w += (c >= 0x1100 && c <= 0x11ff) || (c >= 0x2e80 && c <= 0x9fff) || (c >= 0xac00 && c <= 0xd7a3) || (c >= 0xf900 && c <= 0xfaff) || (c >= 0xfe30 && c <= 0xfe6f) || (c >= 0xff00 && c <= 0xff60) ? 2 : 1;
+  }
+  return w;
 }
 
 function langOf(code: Element): string | null {
@@ -53,10 +66,10 @@ export function alignComments(code: string, lang: string): string {
     let j = i;
     while (j < lines.length && lines[j].trim() !== "") j++;
     const group = hits.slice(i, j).filter(Boolean) as RegExpExecArray[];
-    const col = Math.max(...group.map((m) => [...m[1]].length)) + 2;
+    const col = Math.max(...group.map((m) => displayWidth(m[1]))) + 2;
     for (let k = i; k < j; k++) {
       const m = hits[k];
-      if (m && col <= 48) out[k] = m[1] + " ".repeat(col - [...m[1]].length) + m[3];
+      if (m && col <= 54) out[k] = m[1] + " ".repeat(Math.max(2, col - displayWidth(m[1]))) + m[3];
     }
     i = j;
   }
@@ -96,12 +109,12 @@ function sessionHast(h: Highlighter, text: string): ElementContent[] {
       const rest = line.slice(m![1].length);
       if (rest) for (const t of h.codeToTokensBase(rest, { lang: lang as BundledLanguage, theme: THEME })[0] ?? []) kids.push(span(t));
     } else if (line) kids.push({ type: "text", value: line });
-    out.push({ type: "element", tagName: "span", properties: { className: hit ? ["line", "cmd"] : ["line"] }, children: kids });
+    out.push({ type: "element", tagName: "span", properties: { className: hit ? ["line", "ln-cmd"] : ["line"] }, children: kids });
   });
   return out;
 }
 
-/** 셸 코드 칸에서 명령이 시작하는 줄에 cmd를 붙여요. CSS가 그 줄 앞에 프롬프트($)를 그려요(복사에는 안 들어가요).
+/** 셸 코드 칸에서 명령이 시작하는 줄에 ln-cmd를 붙여요(.sh, .cmd는 다른 곳에서 쓰는 이름이라 피해요). CSS가 그 줄 앞에 프롬프트($)를 그려요(복사에는 안 들어가요).
  *  설명만 있는 줄, 빈 줄, 앞 줄이 \ 로 끝나 이어지는 줄에는 붙이지 않아요. */
 function markPrompts(lines: ElementContent[]) {
   let cont = false; // 앞 줄이 \ 로 끝났어요
@@ -114,7 +127,7 @@ function markPrompts(lines: ElementContent[]) {
       continue;
     }
     // shiki는 줄 칸의 이름을 class 글자로 적어 둬요
-    if (t.trim() && !cont && !/^\s*#/.test(t)) l.properties.class = `${(l.properties.class as string | undefined) ?? "line"} cmd`;
+    if (t.trim() && !cont && !/^\s*#/.test(t)) l.properties.class = `${(l.properties.class as string | undefined) ?? "line"} ln-cmd`;
     cont = /\\\s*$/.test(t);
     doc = /<<-?\s*['"]?(\w+)['"]?/.exec(t)?.[1] ?? null;
   }
@@ -178,7 +191,8 @@ export async function highlightCode(code: string, fallback: string | null): Prom
 function toHtml(n: ElementContent): string {
   if (n.type === "text") return esc(n.value);
   if (n.type !== "element") return "";
-  const cls = (n.properties.className as string[] | undefined)?.join(" ");
+  const rawCls = n.properties.className ?? n.properties.class;
+  const cls = Array.isArray(rawCls) ? rawCls.join(" ") : typeof rawCls === "string" ? rawCls : "";
   const style = n.properties.style as string | undefined;
   const attrs = (cls ? ` class="${escAttr(cls)}"` : "") + (style ? ` style="${escAttr(style)}"` : "");
   return `<${n.tagName}${attrs}>${n.children.map(toHtml).join("")}</${n.tagName}>`;

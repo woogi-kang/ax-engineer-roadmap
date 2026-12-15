@@ -1,0 +1,99 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-15T14:00:00Z"
+  },
+  "lists": "js",
+  "title": "Next.js 17: TanStack Query 1, 읽기와 캐시",
+  "order": [
+    "cover",
+    "toc",
+    "why",
+    "owner",
+    "effect",
+    "install",
+    "providers",
+    "usequery",
+    "screen",
+    "client",
+    "querykey",
+    "queryfn",
+    "branches",
+    "updated",
+    "firsthtml",
+    "fresh",
+    "staletime",
+    "interval",
+    "devlog",
+    "onekey",
+    "retry",
+    "devtools",
+    "nodevtools",
+    "cmpcode",
+    "cmpserver",
+    "cmpstate",
+    "trap1",
+    "trap2",
+    "trap3",
+    "trap4",
+    "tablet",
+    "pick",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "p1": {
+      "description": "왜 필요한가",
+      "start": "why"
+    },
+    "p2": {
+      "description": "가장 작은 예제",
+      "start": "install"
+    },
+    "p3": {
+      "description": "하나씩 보기",
+      "start": "client"
+    },
+    "p4": {
+      "description": "캐시와 다시 받기",
+      "start": "fresh"
+    },
+    "p5": {
+      "description": "Devtools",
+      "start": "devtools"
+    },
+    "p6": {
+      "description": "비교하기",
+      "start": "cmpcode"
+    },
+    "p7": {
+      "description": "오류와 함정",
+      "start": "trap1"
+    },
+    "p8": {
+      "description": "실제 상황",
+      "start": "tablet"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

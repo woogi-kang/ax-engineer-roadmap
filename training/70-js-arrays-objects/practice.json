@@ -1,0 +1,161 @@
+{
+  "v": 1,
+  "kind": "js",
+  "source": "수업 코드 예제(브라우저 자바스크립트 실행)",
+  "cells": [
+    {
+      "id": "p1c1",
+      "chain": "p1c1",
+      "page": 7,
+      "title": "번호는 0부터 세고, 칸 수는 length예요",
+      "part": "1. 배열 만들고 꺼내기",
+      "code": "const menus = [\"아메리카노\", \"라떼\", \"모카\"];\nconsole.log(menus[0]);\nconsole.log(menus[2]);\nconsole.log(menus.length);\nconsole.log(menus[menus.length - 1]);",
+      "expect": [
+        "아메리카노",
+        "모카",
+        "3",
+        "모카"
+      ]
+    },
+    {
+      "id": "p1c2",
+      "chain": "p1c2",
+      "page": 9,
+      "title": "push는 맨 뒤에 넣고, pop은 맨 뒤에서 꺼내요",
+      "part": "1. 배열 만들고 꺼내기",
+      "code": "const menus = [\"아메리카노\", \"라떼\"];\nmenus.push(\"모카\");\nconsole.log(menus);\nconst last = menus.pop();\nconsole.log(last);\nconsole.log(menus);",
+      "expect": [
+        "[ '아메리카노', '라떼', '모카' ]",
+        "모카",
+        "[ '아메리카노', '라떼' ]"
+      ]
+    },
+    {
+      "id": "p1c3",
+      "chain": "p1c3",
+      "page": 10,
+      "title": "있는지 묻고, 몇 번인지 찾고, 글자로 이어요",
+      "part": "1. 배열 만들고 꺼내기",
+      "code": "const menus = [\"아메리카노\", \"라떼\", \"모카\"];\nconsole.log(menus.includes(\"라떼\"));\nconsole.log(menus.includes(\"녹차\"));\nconsole.log(menus.indexOf(\"모카\"));\nconsole.log(menus.indexOf(\"녹차\"));\nconsole.log(menus.join(\", \"));",
+      "expect": [
+        "true",
+        "false",
+        "2",
+        "-1",
+        "아메리카노, 라떼, 모카"
+      ]
+    },
+    {
+      "id": "p2c1",
+      "chain": "p2c1",
+      "page": 11,
+      "title": "for...of는 칸을 하나씩 꺼내 변수에 담아 줘요",
+      "part": "2. 배열 돌기와 map, filter",
+      "code": "const menus = [\"아메리카노\", \"라떼\", \"모카\"];\nfor (const menu of menus) {\n  console.log(menu);\n}",
+      "expect": [
+        "아메리카노",
+        "라떼",
+        "모카"
+      ]
+    },
+    {
+      "id": "p2c2",
+      "chain": "p2c2",
+      "page": 13,
+      "title": "map은 칸마다 바꾼 값으로 새 배열을 만들어요",
+      "part": "2. 배열 돌기와 map, filter",
+      "code": "const prices = [4500, 5000, 6500, 3000];\nconst up = prices.map((p) => p + 500);\nconsole.log(up);\nconsole.log(prices);",
+      "expect": [
+        "[ 5000, 5500, 7000, 3500 ]",
+        "[ 4500, 5000, 6500, 3000 ]"
+      ]
+    },
+    {
+      "id": "p2c3",
+      "chain": "p2c3",
+      "page": 15,
+      "title": "filter로 고른 다음 map으로 바꿔요",
+      "part": "2. 배열 돌기와 map, filter",
+      "code": "const prices = [4500, 5000, 6500, 3000];\nconst result = prices.filter((p) => p >= 5000).map((p) => p + 500);\nconsole.log(result);",
+      "expect": [
+        "[ 5500, 7000 ]"
+      ]
+    },
+    {
+      "id": "p3c1",
+      "chain": "p3c1",
+      "page": 18,
+      "title": "중괄호에 키: 값을 쉼표로 나눠 담으면 객체예요",
+      "part": "3. 객체",
+      "code": "const latte = { name: \"라떼\", price: 5000, hot: true };\nconsole.log(latte);\nconsole.log(latte.name);\nconsole.log(latte[\"price\"]);",
+      "expect": [
+        "{ name: '라떼', price: 5000, hot: true }",
+        "라떼",
+        "5000"
+      ]
+    },
+    {
+      "id": "p3c2",
+      "chain": "p3c2",
+      "page": 20,
+      "title": "같은 문법으로 고치고, 없던 키면 새로 생겨요",
+      "part": "3. 객체",
+      "code": "const latte = { name: \"라떼\", price: 5000 };\nlatte.price = 5500;\nlatte.size = \"L\";\ndelete latte.name;\nconsole.log(latte);",
+      "expect": [
+        "{ price: 5500, size: 'L' }"
+      ]
+    },
+    {
+      "id": "p3c3",
+      "chain": "p3c3",
+      "page": 22,
+      "title": "Object.entries와 for...of로 키와 값을 같이 돌아요",
+      "part": "3. 객체",
+      "code": "const menu = { americano: 4500, latte: 5000, mocha: 5500 };\nfor (const [name, price] of Object.entries(menu)) {\n  console.log(name, price);\n}",
+      "expect": [
+        "americano 4500",
+        "latte 5000",
+        "mocha 5500"
+      ]
+    },
+    {
+      "id": "p4c1",
+      "chain": "p4c1",
+      "page": 26,
+      "title": "map으로 이름만 뽑고, filter로 싼 메뉴만 골라요",
+      "part": "4. 객체가 담긴 배열",
+      "code": "const cart = [\n  { name: \"아메리카노\", price: 4500, qty: 2 },\n  { name: \"라떼\", price: 5000, qty: 1 },\n  { name: \"모카\", price: 5500, qty: 1 },\n];\nconst names = cart.map((item) => item.name);\nconsole.log(names);\nconst cheap = cart.filter((item) => item.price < 5000);\nconsole.log(cheap);\nconsole.log(cheap[0].name);",
+      "expect": [
+        "[ '아메리카노', '라떼', '모카' ]",
+        "[ { name: '아메리카노', price: 4500, qty: 2 } ]",
+        "아메리카노"
+      ]
+    },
+    {
+      "id": "p5c1",
+      "chain": "p5c1",
+      "page": 29,
+      "title": "map에 중괄호를 쓰면 return을 꼭 적어요",
+      "part": "5. 오류와 함정",
+      "code": "const prices = [4500, 5000, 6500, 3000];\nconst up = prices.map((p) => {\n  p + 500;\n});\nconsole.log(up);\nconst fixed = prices.map((p) => {\n  return p + 500;\n});\nconsole.log(fixed);",
+      "expect": [
+        "[ undefined, undefined, undefined, undefined ]",
+        "[ 5000, 5500, 7000, 3500 ]"
+      ]
+    },
+    {
+      "id": "p6c1",
+      "chain": "p6c1",
+      "page": 31,
+      "title": "장바구니로 영수증 줄과 합계를 만들어요",
+      "part": "6. 실제 상황",
+      "code": "const cart = [\n  { name: \"아메리카노\", price: 4500, qty: 2 },\n  { name: \"라떼\", price: 5000, qty: 1 },\n  { name: \"모카\", price: 5500, qty: 1 },\n];\nlet total = 0;\nfor (const item of cart) {\n  total = total + item.price * item.qty;\n}\nconst lines = cart.map((it) => `${it.name} ${it.qty}잔 ${it.price * it.qty}원`);\nconsole.log(lines.join(\"\\n\"));\nconsole.log(\"합계\", total);",
+      "expect": [
+        "아메리카노 2잔 9000원",
+        "라떼 1잔 5000원",
+        "모카 1잔 5500원",
+        "합계 19500"
+      ]
+    }
+  ]
+}

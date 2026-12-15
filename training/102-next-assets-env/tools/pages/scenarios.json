@@ -1,0 +1,219 @@
+{
+ "s0": {
+  "s0": {
+   "url": "/",
+   "wait": 2500
+  }
+ },
+ "w_img": {
+  "w_img_slow": {
+   "url": "/",
+   "slow": "images",
+   "times": [
+    900,
+    4000
+   ],
+   "cls": true,
+   "net": true
+  },
+  "w_img": {
+   "url": "/",
+   "wait": 3000,
+   "net": true,
+   "imgs": true
+  }
+ },
+ "w_font": {
+  "w_font_slow": {
+   "url": "/",
+   "slow": "fonts",
+   "times": [
+    900,
+    4000
+   ],
+   "net": true
+  }
+ },
+ "w_env": {
+  "w_env_8001": {
+   "url": "/menu",
+   "wait": 3500,
+   "port": 8001
+  }
+ },
+ "i_min": {
+  "i_min_slow": {
+   "url": "/",
+   "slow": "images",
+   "times": [
+    900,
+    4000
+   ],
+   "cls": true,
+   "net": true
+  },
+  "i_min": {
+   "url": "/",
+   "wait": 3000,
+   "net": true,
+   "imgs": true
+  }
+ },
+ "i_remote_err": {
+  "i_remote_err": {
+   "url": "/about",
+   "wait": 3000,
+   "issue": true
+  }
+ },
+ "i_remote": {
+  "i_remote": {
+   "url": "/about",
+   "wait": 3000,
+   "net": true,
+   "imgs": true
+  }
+ },
+ "f_min": {
+  "f_min_slow": {
+   "url": "/",
+   "slow": "fonts",
+   "times": [
+    900,
+    4000
+   ],
+   "net": true
+  },
+  "f_min_fw": {
+   "url": "/",
+   "wait": 3000,
+   "fontw": [
+    "sans-serif",
+    "\"Jua Fallback\"",
+    "Jua"
+   ]
+  },
+  "f_min": {
+   "url": "/",
+   "wait": 3000,
+   "net": true
+  }
+ },
+ "f_site": {
+  "f_site": {
+   "url": "/",
+   "wait": 3000
+  },
+  "f_site_menu": {
+   "url": "/menu",
+   "wait": 3500
+  }
+ },
+ "e_min": {
+  "e_min": {
+   "url": "/menu",
+   "wait": 3500
+  }
+ },
+ "e_port": {
+  "e_port": {
+   "url": "/menu",
+   "wait": 3500,
+   "port": 8001
+  }
+ },
+ "e_client": {
+  "e_client": {
+   "url": "/",
+   "wait": 3000,
+   "click": "전화번호 보기"
+  }
+ },
+ "e_public": {
+  "e_public": {
+   "url": "/",
+   "wait": 3000,
+   "click": "전화번호 보기",
+   "grep": "02-123-4567"
+  }
+ },
+ "t_nowh": {
+  "t_nowh": {
+   "url": "/",
+   "wait": 3000,
+   "issue": true
+  }
+ },
+ "t_localip": {
+  "t_localip": {
+   "url": "/",
+   "wait": 3500
+  }
+ },
+ "t_noweight": {
+  "t_noweight": {
+   "url": "/",
+   "wait": 3500,
+   "issue": true
+  }
+ },
+ "t_noenv": {
+  "t_noenv": {
+   "url": "/menu",
+   "wait": 3500,
+   "issue": true
+  }
+ },
+ "t_hydra": {
+  "t_hydra": {
+   "url": "/",
+   "wait": 3500,
+   "issue": true
+  }
+ },
+ "r_photo": {
+  "r_photo_menu": {
+   "url": "/menu",
+   "wait": 4000,
+   "json": "img",
+   "net": true
+  },
+  "r_photo_3": {
+   "url": "/menu/3",
+   "wait": 3500,
+   "json": "img",
+   "net": true,
+   "head": true
+  }
+ },
+ "r_photo_nopre": {
+  "r_photo_nopre_3": {
+   "url": "/menu/3",
+   "wait": 3500,
+   "json": "img",
+   "head": true
+  }
+ },
+ "r_example": {
+  "r_example": {
+   "url": "/",
+   "wait": 2000,
+   "git": [
+    "git check-ignore -v .env.local",
+    "git check-ignore -v .env.example",
+    "git status --short --ignored .env.local .env.example"
+   ]
+  }
+ },
+ "final": {
+  "final": {
+   "url": "/menu/3",
+   "wait": 3500,
+   "json": "img",
+   "git": [
+    "git check-ignore -v .env.local",
+    "git status --short .env.local .env.example"
+   ]
+  }
+ }
+}

@@ -1,0 +1,53 @@
+[
+  {
+    "id": 1,
+    "customer": "하늘",
+    "items": [
+      {
+        "menuId": 1,
+        "name": "아메리카노",
+        "price": 4500,
+        "qty": 2
+      }
+    ],
+    "total": 9000,
+    "status": "준비 중",
+    "createdAt": "2026-12-15T04:11:00.044Z"
+  },
+  {
+    "id": 2,
+    "customer": "바다",
+    "items": [
+      {
+        "menuId": 3,
+        "name": "모카",
+        "price": 5500,
+        "qty": 1
+      },
+      {
+        "menuId": 4,
+        "name": "녹차",
+        "price": 4800,
+        "qty": 1
+      }
+    ],
+    "total": 10300,
+    "status": "준비 중",
+    "createdAt": "2026-12-15T04:11:00.059Z"
+  },
+  {
+    "id": 3,
+    "customer": "구름",
+    "items": [
+      {
+        "menuId": 1,
+        "name": "아메리카노",
+        "price": 4500,
+        "qty": 1
+      }
+    ],
+    "total": 4500,
+    "status": "준비 중",
+    "createdAt": "2026-12-15T04:11:00.074Z"
+  }
+]

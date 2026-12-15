@@ -1,0 +1,182 @@
+[
+  {
+    "doc_id": "TR-01",
+    "policy_group": "domestic_meal",
+    "title": "국내 출장 식비 한도 (구판)",
+    "text": "국내 출장 식비는 하루 2만 원까지 지급합니다. (2026년 5월 31일부로 폐지)",
+    "readers": ["staff", "support", "finance"],
+    "effective_from": "2025-01-01",
+    "effective_until": "2026-05-31",
+    "keywords": ["출장", "식비", "밥값", "국내출장", "한도"]
+  },
+  {
+    "doc_id": "TR-02",
+    "policy_group": "domestic_meal",
+    "title": "국내 출장 식비 한도 (현행)",
+    "text": "국내 출장 식비는 하루 3만 원까지 지급합니다. 영수증은 출장 종료 후 7일 이내에 제출해야 합니다.",
+    "readers": ["staff", "support", "finance"],
+    "effective_from": "2026-06-01",
+    "effective_until": "2026-12-31",
+    "keywords": ["출장", "식비", "밥값", "국내출장", "한도", "영수증"]
+  },
+  {
+    "doc_id": "TR-03",
+    "policy_group": "domestic_meal",
+    "title": "국내 출장 식비 한도 (2027년 개정 예정)",
+    "text": "국내 출장 식비는 하루 4만 원까지 지급합니다. (2027년 1월 1일부터 시행)",
+    "readers": ["staff", "support", "finance"],
+    "effective_from": "2027-01-01",
+    "effective_until": null,
+    "keywords": ["출장", "식비", "밥값", "국내출장", "한도"]
+  },
+  {
+    "doc_id": "TR-04",
+    "policy_group": "overseas_meal",
+    "title": "해외 출장 식비 한도",
+    "text": "해외 출장 식비는 하루 미화 80달러까지 실비 정산합니다. 현지 통화 영수증 원본을 첨부해야 합니다.",
+    "readers": ["staff", "support", "finance"],
+    "effective_from": "2026-01-01",
+    "effective_until": null,
+    "keywords": ["해외출장", "해외", "식비", "달러", "실비"]
+  },
+  {
+    "doc_id": "TR-05",
+    "policy_group": "taxi_deadline",
+    "title": "야근 및 출장 택시비 정산 마감일 (총무 공지)",
+    "text": "출장 및 야근 택시비 영수증은 매월 20일까지 경비 시스템에 등록해야 당월 정산됩니다.",
+    "readers": ["staff", "support", "finance"],
+    "effective_from": "2026-06-01",
+    "effective_until": null,
+    "keywords": ["택시비", "택시", "마감일", "정산", "영수증"]
+  },
+  {
+    "doc_id": "TR-06",
+    "policy_group": "taxi_deadline",
+    "title": "야근 및 출장 택시비 정산 마감일 (재무 안내)",
+    "text": "출장 및 야근 택시비 영수증은 매월 25일까지 경비 시스템에 등록해야 당월 정산됩니다.",
+    "readers": ["staff", "support", "finance"],
+    "effective_from": "2026-06-01",
+    "effective_until": null,
+    "keywords": ["택시비", "택시", "마감일", "정산", "영수증"]
+  },
+  {
+    "doc_id": "TR-07",
+    "policy_group": "domestic_lodging",
+    "title": "국내 출장 숙박비 한도",
+    "text": "국내 출장 숙박비는 1박당 12만 원까지 지원합니다. 성수기 초과는 사전 팀장 승인이 필요합니다.",
+    "readers": ["staff", "support", "finance"],
+    "effective_from": "2026-01-01",
+    "effective_until": null,
+    "keywords": ["숙박비", "호텔", "숙소", "출장", "1박"]
+  },
+  {
+    "doc_id": "TR-08",
+    "policy_group": "ktx_upgrade",
+    "title": "KTX 특실 이용 기준",
+    "text": "국내 출장 철도 이동은 일반실이 원칙이며, 편도 3시간 이상 구간에서 일반실 매진 시에만 특실을 허용합니다.",
+    "readers": ["staff", "finance"],
+    "effective_from": "2026-01-01",
+    "effective_until": null,
+    "keywords": ["KTX", "특실", "철도", "기차", "일반실"]
+  },
+  {
+    "doc_id": "FIN-01",
+    "policy_group": "settlement_exception",
+    "title": "정산 예외 처리 내부 승인 기준 (재무팀 전용)",
+    "text": "재무팀 전용: 마감일 경과 영수증은 50만 원 이하일 때 재무 파트장 전결로 익월 소급 정산하며, 50만 원 초과는 CFO 승인이 필요합니다.",
+    "readers": ["finance"],
+    "effective_from": "2026-01-01",
+    "effective_until": null,
+    "keywords": ["정산예외", "예외처리", "소급정산", "재무팀", "전결", "CFO"]
+  },
+  {
+    "doc_id": "FIN-02",
+    "policy_group": "corp_card_overlimit",
+    "title": "법인카드 한도 초과 소명 및 제재 절차 (재무팀 전용)",
+    "text": "재무팀 전용: 법인카드 월 한도 120% 초과 사용 시 3영업일 내 소명서를 징구하며, 2회 누적 시 카드 정지 대상입니다.",
+    "readers": ["finance"],
+    "effective_from": "2026-03-01",
+    "effective_until": null,
+    "keywords": ["법인카드", "한도초과", "소명서", "카드정지", "재무팀"]
+  },
+  {
+    "doc_id": "HR-01",
+    "policy_group": "severance_leave",
+    "title": "퇴직 정산 및 미사용 연차 수당 산정 기준 (인사팀 전용)",
+    "text": "인사팀 전용: 퇴직 시 미사용 연차 수당은 최종 3개월 평균 통상임금 기준으로 산정해 퇴직일로부터 14일 이내 지급합니다.",
+    "readers": ["hr"],
+    "effective_from": "2026-01-01",
+    "effective_until": null,
+    "keywords": ["퇴직정산", "연차수당", "통상임금", "인사팀", "퇴직"]
+  },
+  {
+    "doc_id": "HR-02",
+    "policy_group": "disciplinary_records",
+    "title": "징계 위원회 비공개 회의록 열람 지침 (인사팀 전용)",
+    "text": "인사팀 전용: 징계 위원회 회의록은 인사팀장과 법무 담당자만 열람할 수 있으며 사외 반출을 전면 금지합니다.",
+    "readers": ["hr"],
+    "effective_from": "2026-01-01",
+    "effective_until": null,
+    "keywords": ["징계", "회의록", "비공개", "인사팀", "법무"]
+  },
+  {
+    "doc_id": "RET-01",
+    "policy_group": "return_window",
+    "title": "일반 상품 반품 신청 기한",
+    "text": "단순 변심 반품은 상품 수령일로부터 7일 이내에 마이페이지에서 직접 접수할 수 있습니다.",
+    "readers": ["staff", "support", "finance"],
+    "effective_from": "2026-01-01",
+    "effective_until": null,
+    "keywords": ["반품", "기한", "7일", "단순변심", "마이페이지"]
+  },
+  {
+    "doc_id": "RET-02",
+    "policy_group": "return_shipping_fee",
+    "title": "반품 배송비 안내 (구판)",
+    "text": "단순 변심 반품 시 왕복 배송비는 5,000원입니다. (2026년 3월 31일부로 폐지)",
+    "readers": ["staff", "support", "finance"],
+    "effective_from": "2025-01-01",
+    "effective_until": "2026-03-31",
+    "keywords": ["반품", "배송비", "왕복", "단순변심"]
+  },
+  {
+    "doc_id": "RET-03",
+    "policy_group": "return_shipping_fee",
+    "title": "반품 배송비 안내 (현행)",
+    "text": "단순 변심 반품 시 편도 배송비 3,000원(초기 무료배송 상품은 왕복 6,000원)이 환불 금액에서 차감됩니다.",
+    "readers": ["staff", "support", "finance"],
+    "effective_from": "2026-04-01",
+    "effective_until": null,
+    "keywords": ["반품", "배송비", "3000원", "6000원", "차감", "환불"]
+  },
+  {
+    "doc_id": "RET-04",
+    "policy_group": "return_defect_exception",
+    "title": "파손 및 오배송 무료 반품 예외",
+    "text": "상품 파손 또는 오배송이 확인된 경우 반품 배송비는 전액 회사 부담이며, 상담원 확인 후 무상 수거를 접수합니다.",
+    "readers": ["staff", "support", "finance"],
+    "effective_from": "2026-01-01",
+    "effective_until": null,
+    "keywords": ["파손", "파손되어", "오배송", "반품", "배송비", "무료반품", "예외", "무상수거"]
+  },
+  {
+    "doc_id": "RET-05",
+    "policy_group": "return_non_returnable",
+    "title": "신선식품 및 맞춤 제작 상품 반품 불가 예외",
+    "text": "신선식품과 고객 요청으로 맞춤 제작된 상품은 단순 변심 반품이 불가하며, 품질 하자 시에만 24시간 내 사진 첨부 후 환불합니다.",
+    "readers": ["staff", "support", "finance"],
+    "effective_from": "2026-01-01",
+    "effective_until": null,
+    "keywords": ["신선식품", "맞춤제작", "반품불가", "예외", "품질하자"]
+  },
+  {
+    "doc_id": "SEC-01",
+    "policy_group": "external_ai_boundary",
+    "title": "사내 규정 및 고객 개인정보 외부 AI 전송 금지",
+    "text": "고객 계좌번호·카드번호와 사내 비공개 규정 원문은 외부 상용 AI API로 전송할 수 없으며 사내 로컬 모델만 사용합니다.",
+    "readers": ["staff", "support", "finance", "hr"],
+    "effective_from": "2026-01-01",
+    "effective_until": null,
+    "keywords": ["개인정보", "외부AI", "전송금지", "보안", "로컬모델"]
+  }
+]

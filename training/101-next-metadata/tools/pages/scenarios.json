@@ -1,0 +1,124 @@
+{
+ "s0": {
+  "tabs": [
+   "/",
+   "/menu",
+   "/menu/3",
+   "/about"
+  ],
+  "src": [
+   "/",
+   "/about",
+   "/menu/3"
+  ]
+ },
+ "min": {
+  "tabs": [
+   "/",
+   "/menu",
+   "/about"
+  ],
+  "src": [
+   "/about"
+  ],
+  "page": [
+   "/about"
+  ]
+ },
+ "tpl": {
+  "tabs": [
+   "/",
+   "/menu",
+   "/menu/3",
+   "/about"
+  ],
+  "src": [
+   "/",
+   "/menu",
+   "/about"
+  ]
+ },
+ "gen": {
+  "tabs": [
+   "/menu/1",
+   "/menu/2",
+   "/menu/3",
+   "/menu/9"
+  ],
+  "src": [
+   "/menu/2",
+   "/menu/3",
+   "/menu/9"
+  ],
+  "py": "/menu/3"
+ },
+ "log": {
+  "py": "/menu/3"
+ },
+ "og": {
+  "src": [
+   "/",
+   "/menu/2",
+   "/menu/3",
+   "/about"
+  ],
+  "text": [
+   "/opengraph-image.png"
+  ]
+ },
+ "icon": {
+  "tabs": [
+   "/",
+   "/menu",
+   "/menu/3",
+   "/about"
+  ],
+  "src": [
+   "/"
+  ]
+ },
+ "final": {
+  "tabs": [
+   "/",
+   "/menu",
+   "/menu/3",
+   "/about"
+  ],
+  "src": [
+   "/",
+   "/menu/3",
+   "/kiosk"
+  ],
+  "text": [
+   "/sitemap.xml",
+   "/robots.txt"
+  ]
+ },
+ "e_home": {
+  "tabs": [
+   "/",
+   "/menu",
+   "/menu/3",
+   "/about"
+  ],
+  "src": [
+   "/"
+  ]
+ },
+ "e_ogobj": {
+  "src": [
+   "/menu/3"
+  ]
+ },
+ "e_client": {
+  "overlay": "/kiosk"
+ },
+ "e_both": {
+  "overlay": "/menu/3"
+ },
+ "e_typo": {
+  "src": [
+   "/"
+  ]
+ }
+}

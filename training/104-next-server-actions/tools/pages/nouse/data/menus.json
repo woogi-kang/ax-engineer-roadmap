@@ -1,0 +1,6 @@
+[
+  { "id": 1, "name": "아메리카노", "price": 4500, "soldOut": false , "image": "/images/americano.jpg"},
+  { "id": 2, "name": "라떼", "price": 5000, "soldOut": true , "image": "/images/latte.jpg"},
+  { "id": 3, "name": "모카", "price": 5500, "soldOut": false , "image": "/images/mocha.jpg"},
+  { "id": 4, "name": "녹차", "price": 4800, "soldOut": false , "image": "/images/greentea.jpg"}
+]

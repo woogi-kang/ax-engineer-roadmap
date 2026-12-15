@@ -7,6 +7,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
+import { build as esbuild } from "esbuild";
 
 const SITE = path.resolve(import.meta.dirname, "..");
 const ROOT = path.resolve(SITE, "..");
@@ -26,7 +27,17 @@ function copy(from, to) {
 }
 for (const d of ["engines", "practice"]) fs.rmSync(path.join(PUB, d), { recursive: true, force: true });
 
-for (const f of fs.readdirSync(path.join(SITE, "engines"))) if (f.endsWith(".mjs") && !f.endsWith(".test.mjs")) copy(path.join(SITE, "engines", f), path.join(PUB, "engines", f));
+for (const f of fs.readdirSync(path.join(SITE, "engines"))) if (f.endsWith(".mjs") && !f.endsWith(".test.mjs") && f !== "react-entry.mjs") copy(path.join(SITE, "engines", f), path.join(PUB, "engines", f));
+
+await esbuild({
+  entryPoints: [path.join(SITE, "engines/react-entry.mjs")],
+  bundle: true,
+  minify: true,
+  format: "iife",
+  platform: "browser",
+  define: { "process.env.NODE_ENV": '"production"' },
+  outfile: path.join(PUB, "engines/react-runtime.js"),
+});
 
 const PY = ["pyodide.mjs", "pyodide.asm.mjs", "pyodide.asm.wasm", "python_stdlib.zip", "pyodide-lock.json"];
 for (const f of PY) copy(nm(`pyodide/${f}`), path.join(PUB, "engines/pyodide", f));

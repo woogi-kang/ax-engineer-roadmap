@@ -1,0 +1,145 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "97-next-special-files 덱의 터미널 화면",
+ "cells": [
+  {
+   "id": "s1-layout-children",
+   "page": 9,
+   "title": "루트 layout.tsx의 children 자리 확인하기",
+   "part": "2. page와 layout",
+   "steps": [
+    {
+     "cmd": "find app -maxdepth 3 -name \"*.tsx\" | sort",
+     "cwd": "~/next-cafe",
+     "out": [
+      "app/about/page.tsx",
+      "app/layout.tsx",
+      "app/menu/[id]/page.tsx",
+      "app/menu/page.tsx",
+      "app/page.tsx"
+     ]
+    },
+    {
+     "cmd": "grep -n \"children\" app/layout.tsx",
+     "cwd": "~/next-cafe",
+     "out": [
+      "12:export default function RootLayout({ children }: { children: React.ReactNode }) {",
+      "20:        {children}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2-loading-file",
+   "page": 14,
+   "title": "loading.tsx 배치와 2초 지연 응답 확인하기",
+   "part": "3. loading",
+   "steps": [
+    {
+     "cmd": "ls app/menu",
+     "cwd": "~/next-cafe",
+     "out": [
+      "[id]",
+      "loading.tsx",
+      "page.tsx"
+     ]
+    },
+    {
+     "cmd": "curl -s -o /dev/null -w \"status=%{http_code} time=%{time_total}s\\n\" http://localhost:3000/menu",
+     "cwd": "~/next-cafe",
+     "out": [
+      "status=200 time=2.048s"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3-error-client",
+   "page": 19,
+   "title": "error.tsx의 'use client'와 retry 확인하기",
+   "part": "4. error",
+   "steps": [
+    {
+     "cmd": "head -n 3 app/menu/error.tsx",
+     "cwd": "~/next-cafe",
+     "out": [
+      "\"use client\";",
+      "",
+      "export default function Error({ retry }: { retry: () => void }) {"
+     ]
+    },
+    {
+     "cmd": "grep -n \"retry\" app/menu/error.tsx",
+     "cwd": "~/next-cafe",
+     "out": [
+      "3:export default function Error({ retry }: { retry: () => void }) {",
+      "11:        onClick={() => retry()}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s4-not-found",
+   "page": 24,
+   "title": "not-found.tsx 배치와 없는 메뉴·주소 404 확인하기",
+   "part": "5. not-found",
+   "steps": [
+    {
+     "cmd": "find app -name \"not-found.tsx\" | sort",
+     "cwd": "~/next-cafe",
+     "out": [
+      "app/menu/[id]/not-found.tsx",
+      "app/not-found.tsx"
+     ]
+    },
+    {
+     "cmd": "curl -I http://localhost:3000/menu/99",
+     "cwd": "~/next-cafe",
+     "out": [
+      "HTTP/1.1 404 Not Found",
+      "Content-Type: text/html; charset=utf-8"
+     ]
+    },
+    {
+     "cmd": "curl -I http://localhost:3000/nothing",
+     "cwd": "~/next-cafe",
+     "out": [
+      "HTTP/1.1 404 Not Found",
+      "Content-Type: text/html; charset=utf-8"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s5-special-files-check",
+   "page": 26,
+   "title": "대문자 파일 이름 실수와 타입 검사 확인하기",
+   "part": "6. 함정과 실제 상황",
+   "steps": [
+    {
+     "cmd": "find app -name \"[A-Z]*.tsx\"",
+     "cwd": "~/next-cafe",
+     "out": []
+    },
+    {
+     "cmd": "find app/menu -maxdepth 2 -name \"*.tsx\" | sort",
+     "cwd": "~/next-cafe",
+     "out": [
+      "app/menu/[id]/loading.tsx",
+      "app/menu/[id]/not-found.tsx",
+      "app/menu/[id]/page.tsx",
+      "app/menu/error.tsx",
+      "app/menu/loading.tsx",
+      "app/menu/page.tsx"
+     ]
+    },
+    {
+     "cmd": "npx tsc --noEmit",
+     "cwd": "~/next-cafe",
+     "out": []
+    }
+   ]
+  }
+ ]
+}

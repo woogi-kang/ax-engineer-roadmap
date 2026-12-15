@@ -1,0 +1,20 @@
+<section id="cheatsheet" data-transition="fade" style="background:#FFFFFF;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#3F5873">한 장 요약</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:52px;font-weight:700;line-height:1.2;color:#1D2330">올리기 전과 올릴 때 쓰는 줄</h2>
+<p style="position:absolute;left:96px;top:192px;font-size:32px;font-weight:900;color:#2459C9">내 컴퓨터</p>
+<div style="position:absolute;left:96px;top:250px;width:1020px;height:128px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:150px;flex:none;font-size:24px;font-weight:700;color:#4A5262">확인</p><p style="flex:1;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:20px;line-height:34px;color:#1D2330;white-space:pre">npm run build
+npm start            → localhost:3000</p></div>
+<div style="position:absolute;left:96px;top:378px;width:1020px;height:162px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:150px;flex:none;font-size:24px;font-weight:700;color:#4A5262">올리기</p><p style="flex:1;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:20px;line-height:34px;color:#1D2330;white-space:pre">git add app components data public
+git commit -m "feat: …"
+git push origin main</p></div>
+<div style="position:absolute;left:96px;top:540px;width:1020px;height:128px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:150px;flex:none;font-size:24px;font-weight:700;color:#4A5262">처음 한 번</p><p style="flex:1;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:20px;line-height:34px;color:#1D2330;white-space:pre">gh repo create next-cafe --public --source=. --remote=origin
+Vercel: Add New… → Project → Import → Deploy</p></div>
+<p style="position:absolute;left:1170px;top:192px;font-size:32px;font-weight:900;color:#5A3BB8">Vercel과 함정</p>
+<div style="position:absolute;left:1170px;top:250px;width:654px;height:162px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:150px;flex:none;font-size:24px;font-weight:700;color:#4A5262">Vercel</p><p style="flex:1;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:20px;line-height:34px;color:#1D2330;white-space:pre">Settings → Environment Variables
+Deployments → ⋯ → Redeploy
+브랜치 push → Preview 주소</p></div>
+<div style="position:absolute;left:1170px;top:412px;width:654px;height:162px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:150px;flex:none;font-size:24px;font-weight:700;color:#4A5262">하지 않기</p><p style="flex:1;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:20px;line-height:34px;color:#A33131;white-space:pre">.env.local을 git add
+Vercel에 localhost 주소
+build 없이 npm start</p></div>
+<aside>올리기 전과 올릴 때 쓰는 줄을 한 장에 모았어요. 왼쪽은 내 컴퓨터에서 치는 명령이에요. build와 start로 확인하고, add, commit, push로 올려요. 처음 한 번은 gh repo create와 Vercel의 Import가 필요해요. 오른쪽은 Vercel에서 누르는 곳과 하지 말아야 할 세 가지예요.</aside>
+</section>

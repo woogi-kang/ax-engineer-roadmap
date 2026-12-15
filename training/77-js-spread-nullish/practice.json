@@ -1,0 +1,140 @@
+{
+  "v": 1,
+  "kind": "js",
+  "source": "77-js-spread-nullish 수업 덱의 자바스크립트 예제를 브라우저에서 바로 실행한 출력",
+  "cells": [
+    {
+      "id": "j77a",
+      "chain": "j77a",
+      "page": 7,
+      "part": "1 · 객체 펼치기",
+      "title": "{ ...base } 복사와 뒤에 적은 키가 이기는 규칙",
+      "code": "const base = { menu: \"라떼\", size: \"M\", shot: 1 };\nconst a = { ...base, size: \"L\" };\nconst b = { size: \"L\", ...base };\nconst c = { ...base, ice: true };\nconsole.log(a);\nconsole.log(b);\nconsole.log(c);",
+      "expect": [
+        "{ menu: '라떼', size: 'L', shot: 1 }",
+        "{ size: 'M', menu: '라떼', shot: 1 }",
+        "{ menu: '라떼', size: 'M', shot: 1, ice: true }"
+      ]
+    },
+    {
+      "id": "j77b",
+      "chain": "j77b",
+      "page": 8,
+      "part": "1 · 객체 펼치기",
+      "title": "기본 주문 위에 고객 옵션 덮어쓰기",
+      "code": "const base = { menu: \"라떼\", size: \"M\", shot: 1, milk: \"우유\" };\nconst custom = { size: \"L\", milk: \"귀리\" };\nconst order = { ...base, ...custom };\nconsole.log(order);\nconsole.log(base);",
+      "expect": [
+        "{ menu: '라떼', size: 'L', shot: 1, milk: '귀리' }",
+        "{ menu: '라떼', size: 'M', shot: 1, milk: '우유' }"
+      ]
+    },
+    {
+      "id": "j77c",
+      "chain": "j77c",
+      "page": 10,
+      "part": "2 · 나머지 매개변수",
+      "title": "...prices로 인자를 몇 개든 배열로 모으기",
+      "code": "function total(...prices) {\n  console.log(prices);\n  return prices.reduce((sum, p) => sum + p, 0);\n}\nconsole.log(total(4500, 5000));\nconsole.log(total(4500, 5000, 5500, 4800));\nconsole.log(total());",
+      "expect": [
+        "[ 4500, 5000 ]",
+        "9500",
+        "[ 4500, 5000, 5500, 4800 ]",
+        "19800",
+        "[]",
+        "0"
+      ]
+    },
+    {
+      "id": "j77d",
+      "chain": "j77d",
+      "page": 12,
+      "part": "2 · 나머지 매개변수",
+      "title": "부를 때 펼치기와 받을 때 모으기",
+      "code": "function total(...prices) {\n  return prices.reduce((sum, p) => sum + p, 0);\n}\nconst cart = [4500, 5000, 5500];\nconsole.log(total(...cart));\nconsole.log(total(cart));",
+      "expect": [
+        "15000",
+        "04500,5000,5500"
+      ]
+    },
+    {
+      "id": "j77e",
+      "chain": "j77e",
+      "page": 15,
+      "part": "3 · ?. 옵셔널 체이닝",
+      "title": "?.로 주소 없는 회원도 멈추지 않게",
+      "code": "const members = [\n  { name: \"하늘\", address: { city: \"서울\" } },\n  { name: \"바다\" },\n  { name: \"구름\", address: { city: \"부산\" } },\n];\nfor (const m of members) {\n  console.log(m.name, m.address?.city);\n}",
+      "expect": [
+        "하늘 서울",
+        "바다 undefined",
+        "구름 부산"
+      ]
+    },
+    {
+      "id": "j77f",
+      "chain": "j77f",
+      "page": 16,
+      "part": "3 · ?. 옵셔널 체이닝",
+      "title": "메서드와 배열 칸에 ?. 쓰기",
+      "code": "const sky = { name: \"하늘\", phone: \"010-1234-5678\" };\nconst sea = { name: \"바다\" };\nconsole.log(sky.phone?.slice(-4));\nconsole.log(sea.phone?.slice(-4));\nconst orders = [\"라떼\", \"모카\"];\nconsole.log(orders[5]?.length);",
+      "expect": [
+        "5678",
+        "undefined",
+        "undefined"
+      ]
+    },
+    {
+      "id": "j77g",
+      "chain": "j77g",
+      "page": 20,
+      "part": "4 · ?? 기본값",
+      "title": "0을 그대로 두는 ?? 기본값",
+      "code": "const order = { menu: \"라떼\", qty: 0, discount: 0 };\nconst qty = order.qty ?? 1;\nconst discount = order.discount ?? 10;\nconsole.log(\"수량\", qty);\nconsole.log(\"할인\", discount, \"%\");\nconsole.log(order.size ?? \"M\");",
+      "expect": [
+        "수량 0",
+        "할인 0 %",
+        "M"
+      ]
+    },
+    {
+      "id": "j77h",
+      "chain": "j77h",
+      "page": 21,
+      "part": "4 · ?? 기본값",
+      "title": "||와 ?? 다섯 가지 값 비교",
+      "code": "console.log([undefined || \"기본\", undefined ?? \"기본\"]);\nconsole.log([null || \"기본\", null ?? \"기본\"]);\nconsole.log([0 || \"기본\", 0 ?? \"기본\"]);\nconsole.log([\"\" || \"기본\", \"\" ?? \"기본\"]);\nconsole.log([false || \"기본\", false ?? \"기본\"]);",
+      "expect": [
+        "[ '기본', '기본' ]",
+        "[ '기본', '기본' ]",
+        "[ '기본', 0 ]",
+        "[ '기본', '' ]",
+        "[ '기본', false ]"
+      ]
+    },
+    {
+      "id": "j77i",
+      "chain": "j77i",
+      "page": 26,
+      "part": "5 · 오류와 함정",
+      "title": "?.를 엉뚱한 자리에 붙이면 TypeError",
+      "err": true,
+      "code": "const sea = { name: \"바다\" };\nconsole.log(sea?.address?.city);\nconsole.log(sea?.address.city);",
+      "expect": [
+        "undefined",
+        "TypeError: Cannot read properties of undefined (reading 'city')"
+      ]
+    },
+    {
+      "id": "j77j",
+      "chain": "j77j",
+      "page": 30,
+      "part": "6 · 실제 상황",
+      "title": "쿠폰과 나머지 매개변수로 결제 계산",
+      "code": "function pay(coupon, ...prices) {\n  const sum = prices.reduce((s, p) => s + p, 0);\n  const rate = coupon?.rate ?? 0;\n  return sum - (sum * rate) / 100;\n}\nconsole.log(pay({ rate: 10 }, 4500, 5000));\nconsole.log(pay({ rate: 0 }, 4500, 5000));\nconsole.log(pay(null, 4500, 5000, 5500));",
+      "expect": [
+        "8550",
+        "9500",
+        "15000"
+      ]
+    }
+  ]
+}

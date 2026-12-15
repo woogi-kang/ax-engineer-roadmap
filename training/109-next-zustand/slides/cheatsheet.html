@@ -1,0 +1,18 @@
+<section id="cheatsheet" data-transition="fade" style="background:#FFFFFF;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#3F5873">한 장 요약</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:52px;font-weight:700;line-height:1.2;color:#1D2330">store를 만들고 읽는 줄</h2>
+<p style="position:absolute;left:96px;top:192px;font-size:32px;font-weight:900;color:#0F7C86">stores/cart-store.ts</p>
+<div style="position:absolute;left:96px;top:250px;width:860px;height:120px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:170px;flex:none;font-size:28px;font-weight:700;color:#4A5262">설치</p><p style="flex:1;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:23px;line-height:44px;color:#1D2330;white-space:pre">npm install zustand</p></div>
+<div style="position:absolute;left:96px;top:370px;width:860px;height:208px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:170px;flex:none;font-size:28px;font-weight:700;color:#4A5262">store</p><p style="flex:1;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:23px;line-height:44px;color:#1D2330;white-space:pre">createStore&lt;CartStore&gt;()(
+  persist((set) =&gt; ({ … }),
+    { name: "cart", skipHydration: true }))</p></div>
+<div style="position:absolute;left:96px;top:578px;width:860px;height:120px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:170px;flex:none;font-size:28px;font-weight:700;color:#4A5262">바꾸기</p><p style="flex:1;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:23px;line-height:44px;color:#1D2330;white-space:pre">set((state) =&gt; ({ items: … }))</p></div>
+<p style="position:absolute;left:1010px;top:192px;font-size:32px;font-weight:900;color:#3F5873">components/CartStoreProvider.tsx</p>
+<div style="position:absolute;left:1010px;top:250px;width:814px;height:164px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:170px;flex:none;font-size:28px;font-weight:700;color:#4A5262">Provider</p><p style="flex:1;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:23px;line-height:44px;color:#1D2330;white-space:pre">useState(() =&gt; createCartStore())
+useEffect(() =&gt; store.persist.rehydrate())</p></div>
+<div style="position:absolute;left:1010px;top:414px;width:814px;height:120px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:170px;flex:none;font-size:28px;font-weight:700;color:#4A5262">읽기</p><p style="flex:1;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:23px;line-height:44px;color:#1D2330;white-space:pre">useStore(store, (s) =&gt; s.값)</p></div>
+<div style="position:absolute;left:1010px;top:534px;width:814px;height:208px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:170px;flex:none;font-size:28px;font-weight:700;color:#4A5262">하지 않기</p><p style="flex:1;font-family:'Noto Sans KR', Arial, sans-serif;font-size:26px;line-height:44px;color:#A33131;white-space:pre">selector 없이 통째로 받기
+객체를 돌려주는 selector
+그리는 중에 localStorage 읽기</p></div>
+<aside>store를 만들고 읽는 줄을 한 장에 모았어요. 왼쪽은 stores/cart-store.ts예요. createStore를 persist로 감싸고 이름과 skipHydration을 적어요. 값은 set에 함수를 넘겨 바꿔요. 오른쪽은 CartStoreProvider예요. useState로 store를 한 번 만들고, useEffect에서 rehydrate()를 불러요. 읽을 때는 useStore에 selector를 넘겨요. 아래 빨간 세 줄은 하지 않을 것이에요.</aside>
+</section>

@@ -1,0 +1,203 @@
+{
+  "parts": [
+    {
+      "part": "왜 state가 필요할까요",
+      "questions": [
+        {
+          "id": "w1",
+          "q": "`MenuCard` 안에서 `let qty = 0;` 변수를 만들고 버튼 클릭 시 `qty = qty + 1;`을 했는데 화면은 0잔 그대로예요. 왜 그런가요?",
+          "choices": [
+            "버튼의 `onClick`이 숫자를 더하지 못하기 때문이에요",
+            "React에서는 `let` 변수를 선언할 수 없기 때문이에요",
+            "일반 변수를 바꿔도 React는 알지 못해 컴포넌트를 다시 그리지 않고, 다시 불려도 첫 줄에서 0으로 돌아가기 때문이에요"
+          ],
+          "answer": 2,
+          "explain": "React는 `useState`의 바꾸는 함수(`setQty`)가 불려야 값이 바뀐 걸 알고 컴포넌트 함수를 다시 불러 화면을 새로 그려요.",
+          "page": 4
+        },
+        {
+          "id": "w2",
+          "q": "`useState`나 `useEffect` 같은 hook을 부를 때 꼭 지켜야 하는 자리 규칙은 무엇인가요?",
+          "choices": [
+            "컴포넌트 함수 맨 위, `return` 앞에 적어요",
+            "`if` 문 안이나 `for` 문 안에서 필요할 때만 불러요",
+            "컴포넌트 함수 바깥 맨 아래에 적어요"
+          ],
+          "answer": 0,
+          "explain": "hook은 `use`로 시작하는 React 함수이며, 반드시 컴포넌트 함수 맨 위(`return` 앞)에 적어야 하고 `if`, `for`, 컴포넌트 밖에는 적지 않아요.",
+          "page": 6
+        }
+      ]
+    },
+    {
+      "part": "useState 하나씩",
+      "questions": [
+        {
+          "id": "s1",
+          "q": "한 번의 클릭 안에서 `setQty(qty + 1); setQty(qty + 1);`을 두 번 불렀더니 2가 아니라 1만 올랐어요. 2씩 올리려면 어떻게 적나요?",
+          "code": "setQty((prev) => prev + 1);\nsetQty((prev) => prev + 1);",
+          "choices": [
+            "`qty = qty + 2`를 먼저 적어요",
+            "`setQty((prev) => prev + 1)`처럼 이전 결과(`prev`)를 받아 이어서 더해요",
+            "`useState(2)`로 처음 값을 바꿔요"
+          ],
+          "answer": 1,
+          "explain": "`setQty`는 지금 `qty` 변수를 바로 바꾸지 않아서 두 줄 모두 같은 옛값을 써요. 앞의 결과에 이어서 바꿀 때는 `(prev) => prev + 1` 함수를 넘겨요.",
+          "page": 12
+        },
+        {
+          "id": "s2",
+          "q": "배열 state에 `orders.push(\"라떼\"); setOrders(orders);`라고 했더니 화면이 안 바뀌어요. 어떻게 고쳐야 하나요?",
+          "choices": [
+            "`orders`를 `let`으로 바꿔요",
+            "`setOrders(orders.push(\"라떼\"));`로 한 줄로 합쳐요",
+            "`setOrders([...orders, \"라떼\"]);`처럼 펼치기로 새 배열을 만들어 넘겨요"
+          ],
+          "answer": 2,
+          "explain": "원래 배열을 `push`로 고쳐서 그대로 넘기면 React가 같은 배열로 보고 다시 그리지 않아요. 펼치기(`[...orders, \"라떼\"]`)로 새 배열을 만들어 넘겨요.",
+          "page": 14
+        },
+        {
+          "id": "s3",
+          "q": "빈 배열로 시작하는 state `useState([])`에 문자열을 넣으려 했더니 `Type 'string' is not assignable to type 'never'` 오류가 났어요. 어떻게 고치나요?",
+          "choices": [
+            "`useState<string[]>([])`처럼 꺾쇠 안에 담을 타입을 적어요",
+            "`useState(\"\")`로 바꿔요",
+            "배열에 빈 문자열을 미리 열 개 넣어 둬요"
+          ],
+          "answer": 0,
+          "explain": "빈 배열 `[]`만 있으면 TypeScript가 무엇을 담을지 몰라 `never[]`로 추론해요. `useState<string[]>([])`처럼 타입을 명시해 줘요.",
+          "page": 15
+        }
+      ]
+    },
+    {
+      "part": "입력창과 state",
+      "questions": [
+        {
+          "id": "i1",
+          "q": "검색 입력창의 글자를 `keyword` state와 연결할 때 `<input>`에 늘 함께 적는 두 속성은 무엇인가요?",
+          "choices": [
+            "`name={keyword}`와 `onClick={() => setKeyword()}`",
+            "`value={keyword}`와 `onChange={(e) => setKeyword(e.target.value)}`",
+            "`placeholder={keyword}`와 `type=\"text\"`"
+          ],
+          "answer": 1,
+          "explain": "`value`가 state 값을 입력창에 보여 주고, `onChange`가 사용자가 친 글자(`e.target.value`)로 state를 바꿔요.",
+          "page": 18
+        },
+        {
+          "id": "i2",
+          "q": "`MenuList`에서 검색어 `keyword`로 메뉴를 걸러 그릴 때 쓰는 코드는 무엇인가요?",
+          "choices": [
+            "`const shown = menus.find((m) => m.price === keyword);`",
+            "`const shown = menus.push(keyword);`",
+            "`const shown = menus.filter((m) => m.name.includes(keyword));`"
+          ],
+          "answer": 2,
+          "explain": "`menus.filter((m) => m.name.includes(keyword))`로 이름에 검색어가 포함된 메뉴만 골라 `shown`을 만들고, 이를 `map`으로 그려요.",
+          "page": 19
+        }
+      ]
+    },
+    {
+      "part": "useEffect",
+      "questions": [
+        {
+          "id": "u1",
+          "q": "`useEffect(() => { ... }, [언제])`에서 두 번째 인자인 대괄호를 `[]`처럼 비워 두면 언제 실행되나요?",
+          "choices": [
+            "처음 화면을 그린 뒤 한 번만 실행돼요",
+            "화면을 그릴 때마다 매번 실행돼요",
+            "한 번도 실행되지 않아요"
+          ],
+          "answer": 0,
+          "explain": "대괄호가 없으면 그릴 때마다, `[]`로 비우면 처음 한 번, `[keyword]`처럼 값을 넣으면 처음과 그 값이 바뀔 때 실행돼요.",
+          "page": 22
+        },
+        {
+          "id": "u2",
+          "q": "`useEffect` 안에서 `setInterval`로 1초 타이머를 켰는데 정리 함수를 안 적었더니 개발 중 1초에 2씩 올라가요. 어떻게 고치나요?",
+          "choices": [
+            "`main.tsx`에서 `<StrictMode>`를 지워요",
+            "`return () => { clearInterval(id); };` 정리 함수를 돌려줘서 타이머를 꺼요",
+            "1000을 2000으로 바꿔요"
+          ],
+          "answer": 1,
+          "explain": "개발 중 `<StrictMode>`가 `useEffect`를 한 번 더 실행해 보면서 정리 함수가 빠진 실수를 드러내 줘요. 정리 함수에서 `clearInterval(id)`로 켠 타이머를 꺼야 해요.",
+          "page": 25
+        }
+      ]
+    },
+    {
+      "part": "오류와 함정",
+      "questions": [
+        {
+          "id": "e1",
+          "q": "`MenuCard` 함수 몸통에 `setQty(qty + 1);`을 바로 적었더니 `Too many re-renders` 오류가 나며 화면이 하얘졌어요. 왜 그런가요?",
+          "choices": [
+            "`useState`를 두 번 가져왔기 때문이에요",
+            "`qty`의 처음 값이 0이기 때문이에요",
+            "화면을 그릴 때마다 `setQty`가 불려 다시 그리기를 끝없이 반복하기 때문이에요"
+          ],
+          "answer": 2,
+          "explain": "state를 바꾸는 함수는 컴포넌트 몸통에서 바로 부르면 무한 반복이 생겨요. 버튼의 `onClick` 안으로 옮겨야 해요.",
+          "page": 27
+        },
+        {
+          "id": "e2",
+          "q": "대괄호 없이 `useEffect(() => { setQty(qty + 1); });`을 적으면 어떤 오류가 나나요?",
+          "choices": [
+            "`Maximum update depth exceeded.`",
+            "`useState is not defined`",
+            "`Type 'string' is not assignable to type 'never'`"
+          ],
+          "answer": 0,
+          "explain": "그린 다음 `setQty`를 부르면 다시 그려지고, 대괄호가 없어 또 `useEffect`가 실행되는 무한 반복에 빠져 `Maximum update depth exceeded` 오류가 나요.",
+          "page": 28
+        },
+        {
+          "id": "e3",
+          "q": "`<input value={keyword} />`처럼 `value`만 적고 `onChange`를 빼먹으면 브라우저에서 어떤 일이 일어나나요?",
+          "choices": [
+            "글자가 거꾸로 입력돼요",
+            "키보드로 글자를 쳐도 입력창에 아무 글자도 써지지 않고 Console에 경고가 떠요",
+            "입력창이 화면에서 사라져요"
+          ],
+          "answer": 1,
+          "explain": "`value`가 `keyword` state로 고정되어 있는데 `onChange`로 state를 바꾸지 않으니 글자가 안 쳐져요. 둘은 항상 같이 적어요.",
+          "page": 29
+        }
+      ]
+    },
+    {
+      "part": "실제 상황",
+      "questions": [
+        {
+          "id": "r1",
+          "q": "완성한 메뉴판에서 검색창에 `모`를 쳤을 때 `useEffect`의 `[keyword]`가 해 주는 일은 무엇인가요?",
+          "choices": [
+            "품절 메뉴를 삭제해요",
+            "모카의 가격을 자동으로 할인해요",
+            "브라우저 탭 제목(`document.title`)을 `모 찾는 중 - 우리 카페`로 바꿔요"
+          ],
+          "answer": 2,
+          "explain": "`keyword`가 바뀔 때마다 `useEffect`가 실행되어 `document.title`을 갱신하고, 칸을 비우면 `우리 카페`로 돌려놔요.",
+          "page": 31
+        },
+        {
+          "id": "r2",
+          "q": "3초마다 바뀌는 오늘의 추천(`TodayPick`) 컴포넌트에서 켠 `setInterval`은 어떻게 정리해야 안전한가요?",
+          "choices": [
+            "`useEffect`가 돌려주는 정리 함수 안에서 `clearInterval(id)`를 불러요",
+            "페이지가 열려 있는 동안은 정리할 필요가 없어요",
+            "`setIndex(0)`을 호출하면 자동으로 꺼져요"
+          ],
+          "answer": 0,
+          "explain": "`setInterval`처럼 밖에서 계속 도는 작업은 `useEffect`의 정리 함수에서 `clearInterval`로 꺼야 중복 실행이나 누수를 막을 수 있어요.",
+          "page": 32
+        }
+      ]
+    }
+  ]
+}

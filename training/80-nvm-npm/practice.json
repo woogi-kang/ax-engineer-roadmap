@@ -1,0 +1,223 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "80-nvm-npm 덱의 터미널 화면(챕터 도구로 실제 실행한 출력)",
+ "cells": [
+  {
+   "id": "s0-nvm-use",
+   "page": 9,
+   "title": "nvm으로 Node 26을 고르고 기본값으로 정해요",
+   "part": "2 · nvm으로 Node 버전 고르기",
+   "steps": [
+    {
+     "cmd": "nvm ls",
+     "cwd": "~",
+     "out": [
+      "       v18.20.8",
+      "       v22.23.5",
+      "->     v26.14.0",
+      "default -> 18 (-> v18.20.8)"
+     ]
+    },
+    {
+     "cmd": "nvm use 26 && node -v && npm -v",
+     "cwd": "~",
+     "out": [
+      "Now using node v26.14.0 (npm v11.21.3)",
+      "v26.14.0",
+      "11.21.3"
+     ]
+    },
+    {
+     "cmd": "nvm alias default 26",
+     "cwd": "~",
+     "out": [
+      "default -> 26 (-> v26.14.0)"
+     ],
+     "note": "이제 새 터미널을 열어도 Node 26으로 시작해요."
+    }
+   ]
+  },
+  {
+   "id": "s1-nvmrc",
+   "page": 11,
+   "title": ".nvmrc로 프로젝트 버전을 맞춰요",
+   "part": "2 · nvm으로 Node 버전 고르기",
+   "steps": [
+    {
+     "cmd": "mkdir ~/npm-practice && cd ~/npm-practice",
+     "cwd": "~",
+     "out": []
+    },
+    {
+     "cmd": "echo 26 > .nvmrc",
+     "cwd": "~/npm-practice",
+     "out": []
+    },
+    {
+     "cmd": "nvm use",
+     "cwd": "~/npm-practice",
+     "out": [
+      "Found '/Users/haneul/npm-practice/.nvmrc' with version <26>",
+      "Now using node v26.14.0 (npm v11.21.3)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2-init-y",
+   "page": 15,
+   "title": "npm init -y로 package.json을 만들어요",
+   "part": "3 · npm init과 package.json",
+   "steps": [
+    {
+     "cmd": "npm init -y",
+     "cwd": "~/quick-init",
+     "out": [
+      "Wrote to /Users/haneul/quick-init/package.json:",
+      "",
+      "{",
+      "  \"name\": \"quick-init\",",
+      "  \"version\": \"1.0.0\",",
+      "  \"description\": \"\",",
+      "  \"main\": \"index.js\",",
+      "  \"scripts\": {",
+      "    \"test\": \"echo \\\"Error: no test specified\\\" && exit 1\"",
+      "  },",
+      "  \"keywords\": [],",
+      "  \"author\": \"\",",
+      "  \"license\": \"ISC\",",
+      "  \"type\": \"commonjs\"",
+      "}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3-install-start",
+   "page": 18,
+   "title": "dayjs를 설치하고 npm start로 실행해요",
+   "part": "4 · 패키지 받고 실행하기",
+   "steps": [
+    {
+     "cmd": "npm install dayjs",
+     "cwd": "~/npm-practice",
+     "out": [
+      "",
+      "added 1 package, and audited 2 packages in 482ms",
+      "",
+      "found 0 vulnerabilities"
+     ]
+    },
+    {
+     "cmd": "npm run",
+     "cwd": "~/npm-practice",
+     "out": [
+      "Lifecycle scripts included in npm-practice@1.0.0:",
+      "  start",
+      "    node main.js",
+      "  test",
+      "    echo \"Error: no test specified\" && exit 1"
+     ]
+    },
+    {
+     "cmd": "npm start",
+     "cwd": "~/npm-practice",
+     "out": [
+      "",
+      "> npm-practice@1.0.0 start",
+      "> node main.js",
+      "",
+      "오늘: 2026-12-07",
+      "30일 뒤 2호점 오픈: 2027-01-06"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s4-nm-restore",
+   "page": 20,
+   "title": "node_modules를 지우고 npm install로 되살려요",
+   "part": "4 · 패키지 받고 실행하기",
+   "steps": [
+    {
+     "cmd": "rm -rf node_modules && ls",
+     "cwd": "~/npm-practice",
+     "out": [
+      "main.js  package-lock.json  package.json"
+     ]
+    },
+    {
+     "cmd": "node main.js",
+     "cwd": "~/npm-practice",
+     "out": [
+      "Error: Cannot find module 'dayjs'",
+      "Require stack:",
+      "- /Users/haneul/npm-practice/main.js"
+     ],
+     "note": "node_modules가 없으면 패키지를 못 찾아요."
+    },
+    {
+     "cmd": "npm install",
+     "cwd": "~/npm-practice",
+     "out": [
+      "",
+      "added 1 package, and audited 2 packages in 411ms",
+      "",
+      "found 0 vulnerabilities"
+     ]
+    },
+    {
+     "cmd": "npm start",
+     "cwd": "~/npm-practice",
+     "out": [
+      "",
+      "> npm-practice@1.0.0 start",
+      "> node main.js",
+      "",
+      "오늘: 2026-12-07",
+      "30일 뒤 2호점 오픈: 2027-01-06"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s5-friend",
+   "page": 28,
+   "title": "친구 프로젝트를 받아 버전을 맞추고 켜요",
+   "part": "6 · 실제 상황",
+   "steps": [
+    {
+     "cmd": "nvm use",
+     "cwd": "~/friend-cafe",
+     "out": [
+      "Found '/Users/haneul/friend-cafe/.nvmrc' with version <26>",
+      "Now using node v26.14.0 (npm v11.21.3)"
+     ]
+    },
+    {
+     "cmd": "npm install",
+     "cwd": "~/friend-cafe",
+     "out": [
+      "",
+      "added 1 package, and audited 2 packages in 374ms",
+      "",
+      "found 0 vulnerabilities"
+     ]
+    },
+    {
+     "cmd": "npm start",
+     "cwd": "~/friend-cafe",
+     "out": [
+      "",
+      "> friend-cafe@1.0.0 start",
+      "> node main.js",
+      "",
+      "오늘: 2026-12-07",
+      "30일 뒤 2호점 오픈: 2027-01-06"
+     ]
+    }
+   ]
+  }
+ ]
+}

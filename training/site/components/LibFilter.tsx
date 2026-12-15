@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Search } from "lucide-react";
 
 export type LibOpt = { value: string; label: string; icon?: React.ReactNode };
@@ -24,8 +24,10 @@ export default function LibFilter({ target, groups, search, unit = "개" }: { ta
   const [q, setQ] = useState("");
   const [shown, setShown] = useState<number | null>(null);
   const [total, setTotal] = useState(0);
+  const initialized = useRef(false);
 
   useEffect(() => {
+    initialized.current = false;
     const sp = new URLSearchParams(location.search);
     const next: Record<string, string> = {};
     for (const g of groups) {
@@ -37,6 +39,10 @@ export default function LibFilter({ target, groups, search, unit = "개" }: { ta
   }, [groups]);
 
   useEffect(() => {
+    if (!initialized.current) {
+      initialized.current = true;
+      return;
+    }
     const box = document.querySelector(target);
     if (!box) return;
     const items = box.querySelectorAll<HTMLElement>("[data-item]");
@@ -61,6 +67,24 @@ export default function LibFilter({ target, groups, search, unit = "개" }: { ta
     else u.searchParams.delete("q");
     history.replaceState(history.state, "", u);
   }, [v, q, target, groups]);
+
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      const el = (e.target as HTMLElement).closest<HTMLElement>("[data-filter-key][data-filter-value]");
+      if (!el) return;
+      const k = el.dataset.filterKey;
+      const val = el.dataset.filterValue;
+      if (!k || !val) return;
+      const group = groups.find((g) => g.key === k);
+      if (!group || !group.options.some((o) => o.value === val)) return;
+      e.preventDefault();
+      setV((o) => ({ ...o, [k]: val }));
+      document.querySelector(target)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, [groups, target]);
 
   const set = (k: string, x: string) => setV((o) => ({ ...o, [k]: x }));
   const dirty = q.trim() !== "" || groups.some((g) => v[g.key] !== "all");

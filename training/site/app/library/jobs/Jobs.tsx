@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import { ChevronDown, ChevronRight, Search } from "lucide-react";
 import type { Job } from "@/lib/hiring";
 import type { library } from "@/lib/library";
@@ -101,11 +102,15 @@ type Props = Labels & {
   children: React.ReactNode;
 };
 
+const PAGE_SIZE = 50;
+
 export default function Jobs({ months, supplement, additionsSource, roles: monthlyRoles, tags, children }: Props) {
   const [view, setView] = useState("all");
   const [role, setRole] = useState("");
   const [status, setStatus] = useState("");
   const [query, setQuery] = useState("");
+  const [limit, setLimit] = useState(PAGE_SIZE);
+  const initialized = useRef(false);
   const { added, examples } = supplement;
   const all = useMemo(() => {
     const historical = months.flatMap((m) => m.postings).map((job) => {
@@ -118,13 +123,17 @@ export default function Jobs({ months, supplement, additionsSource, roles: month
     });
     return [...added, ...historical, ...examples].sort((a, b) => b.checked.localeCompare(a.checked));
   }, [added, months, examples]);
-  const views = [
-    { key: "all", name: "전체", count: all.length },
-    { key: "added", name: "추가 수집", count: added.length },
-    ...months.map((m) => ({ key: m.month, name: `${m.month.slice(0, 4)}년 ${Number(m.month.slice(5))}월`, count: m.postings.length })),
-  ];
+  const views = useMemo(
+    () => [
+      { key: "all", name: "전체", count: all.length },
+      { key: "added", name: "추가 수집", count: added.length },
+      { key: "examples", name: "직무 해설", count: examples.length },
+      ...months.map((m) => ({ key: m.month, name: `${m.month.slice(0, 4)}년 ${Number(m.month.slice(5))}월`, count: m.postings.length })),
+    ],
+    [all.length, added.length, examples.length, months],
+  );
   const month = months.find((m) => m.month === view);
-  const jobs = month ? month.postings : view === "added" ? added : all;
+  const jobs = month ? month.postings : view === "added" ? added : view === "examples" ? examples : all;
   const roles: Record<string, string> = month ? monthlyRoles : { ...monthlyRoles, other: "기타" };
   const exercise = role === "ax" || role === "ai-agent" || role === "fde" ? practice[role] : undefined;
   const statusCounts = Object.entries(statuses).map(([key, name]) => ({
@@ -135,17 +144,57 @@ export default function Jobs({ months, supplement, additionsSource, roles: month
     const count = jobs.filter((p) => p.tags.includes(key)).length;
     return count ? [`${name} ${count}건`] : [];
   });
-  const words = query.toLowerCase().trim().split(/\s+/);
+  const words = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
   const results = jobs.filter((p) => {
     if ((role && p.role !== role) || (status && p.status !== status)) return false;
     const text = [p.id, p.company, p.title, roles[p.role], p.location, p.experience, p.employment, p.checked,
       p.family, p.level, p.relevance, p.signal_id, p.organization_id, p.follow_up?.id].join(" ").toLowerCase();
     return words.every((word) => text.includes(word));
   });
+  const shown = results.slice(0, limit);
+
+  useEffect(() => {
+    initialized.current = false;
+    const sp = new URLSearchParams(window.location.search);
+    const v = sp.get("view") ?? "";
+    const validView = views.some((item) => item.key === v && item.count > 0) ? v : "all";
+    const r = sp.get("role") ?? "";
+    const isMonthly = months.some((m) => m.month === validView);
+    const validRole = r === "ax" || r === "ai-agent" || r === "fde" || (!isMonthly && r === "other") ? r : "";
+    const s = sp.get("status") ?? "";
+    const validStatus = s in statuses ? s : "";
+    setView(validView);
+    setRole(validRole);
+    setStatus(validStatus);
+    setQuery(sp.get("q") ?? "");
+  }, [views]);
+
+  useEffect(() => {
+    if (!initialized.current) {
+      initialized.current = true;
+      return;
+    }
+    const u = new URL(window.location.href);
+    if (view && view !== "all") u.searchParams.set("view", view);
+    else u.searchParams.delete("view");
+    if (role) u.searchParams.set("role", role);
+    else u.searchParams.delete("role");
+    if (status) u.searchParams.set("status", status);
+    else u.searchParams.delete("status");
+    if (query.trim()) u.searchParams.set("q", query.trim());
+    else u.searchParams.delete("q");
+    history.replaceState(history.state, "", u);
+  }, [view, role, status, query]);
+
+  useEffect(() => {
+    setLimit(PAGE_SIZE);
+  }, [view, role, status, query]);
+
   function clearFilters() {
     setQuery("");
     setRole("");
     setStatus("");
+    setLimit(PAGE_SIZE);
   }
 
   return (
@@ -177,7 +226,8 @@ export default function Jobs({ months, supplement, additionsSource, roles: month
           <p>검색어는 {month.queries.join(", ")}입니다.</p>
           <ul>{month.platforms.map((p) => <li key={p.name}><b>{p.name} · {p.collected ? "수집" : "미수집"}</b> {p.note}</li>)}</ul>
         </> : <>
-          {view === "all" && <p>월별 공고 {all.length - added.length - examples.length}건과 직무 해설에서만 다룬 {examples.length}건에 국내외 공고 {added.length}건을 더했어요. 같은 공고 번호는 한 번만 셌어요.</p>}
+          {view === "all" && <p>월별 공고 {all.length - added.length - examples.length}건, 추가 수집 {added.length}건, 직무 해설 단독 공고 {examples.length}건을 합쳤어요. 같은 공고 번호는 한 번만 셌어요.</p>}
+          {view === "examples" && <p>직무 해설(hiring-signals.json)에서만 다룬 단독 공고 {examples.length}건이에요. 월간 조사와 겹치는 공고는 월간 목록에 합쳤어요.</p>}
           <p>추가 수집분은 확인일순으로 정리했어요. 보류 {supplement.held}건과 미채택 {supplement.excluded}건은 목록에서 뺐어요. 월간 통계는 국내 근무 공고의 접수 시작일을 기준으로 집계해요.</p>
           <p>지원 표시는 확인 당시에 지원 버튼이나 접수 경로가 보였다는 뜻이에요. 공고만 공개된 경우에는 접수 여부를 미확인으로 표시했어요.</p>
           <p>추가 공고는 제목과 직무군을 보고 FDE, AI Agent, AX 순으로 분류했어요. 세 직무에 속하지 않거나 직무를 알 수 없으면 기타로 표시해요.</p>
@@ -225,12 +275,20 @@ export default function Jobs({ months, supplement, additionsSource, roles: month
           </select>
           <span className={styles.count} role="status">{results.length}건</span>
         </div>
-        {exercise && <a className={styles.exercise} href={`/ax/projects/${exercise.project}/#practice`}>
+        {exercise && <Link className={styles.exercise} href={`/ax/projects/${exercise.project}/#practice`}>
           {roles[role]} 실습: {exercise.title} <ChevronRight size={16} aria-hidden />
-        </a>}
+        </Link>}
         <ul className={styles.list} id="job-list">
-          {results.map((job) => <Listing monthly={!!month} job={job} roles={roles} tags={tags} key={job.id} />)}
+          {shown.map((job) => <Listing monthly={!!month} job={job} roles={roles} tags={tags} key={job.id} />)}
         </ul>
+        {results.length > limit && <div className="acts" style={{ justifyContent: "center", marginTop: "var(--sp-5)" }}>
+          <button type="button" className="btn" onClick={() => setLimit((n) => n + PAGE_SIZE)}>
+            +{Math.min(PAGE_SIZE, results.length - limit)}건 더 보기 ({shown.length} / {results.length}건)
+          </button>
+          <button type="button" className="btn" onClick={() => setLimit(results.length)}>
+            전체 보기
+          </button>
+        </div>}
         {!results.length && <div className={styles.empty}>
           <p>조건에 맞는 공고가 없어요.</p>
           <button type="button" className="btn secondary" onClick={clearFilters}>검색 조건 초기화</button>

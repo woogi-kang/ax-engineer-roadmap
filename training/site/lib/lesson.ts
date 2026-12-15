@@ -27,15 +27,99 @@ const svg = (paths: string[], cls: string): Element =>
   );
 const COPY = ["M8 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z", "M4 16V8a2 2 0 0 1 2-2"];
 const CHECK = ["M20 6 9 17l-5-5"];
-export const copyButton = (label = "코드 복사") => h("button", "copy", [svg(COPY, "i-copy"), svg(CHECK, "i-ok")], { type: "button", ariaLabel: label, title: label });
+const FLOW_ARROW = ["M5 12h14", "m13 6 6 6-6 6"];
+
+function charWidth(ch: string) {
+  const cp = ch.codePointAt(0) ?? 0;
+  return (cp >= 0x1100 && cp <= 0x11ff) || (cp >= 0x3000 && cp <= 0xd7af) || (cp >= 0xff00 && cp <= 0xffef) ? 2 : 1;
+}
+
+function sliceByWidth(line: string, startW: number, endW: number) {
+  let w = 0;
+  let out = "";
+  for (const ch of line) {
+    const cw = charWidth(ch);
+    if (w >= endW) break;
+    if (w + cw > startW) out += ch;
+    w += cw;
+  }
+  return out.trim();
+}
+
+/** 다열 가로 흐름도(예: `단계1 ───── 단계2 ───── 단계3`)를 카드 목록으로 파싱해요. */
+function parseFlowDiagram(text: string): { title: string; body: string[] }[] | null {
+  const lines = text.replace(/\n+$/, "").split("\n");
+  if (lines.length === 0 || lines.length > 10) return null;
+  // 박스 테두리나 세로 분기가 있는 복잡한 도식은 원문 <pre>를 유지해요.
+  if (/[┌┐└┘├┤┬┴┼│┃╭╮╰╯▼▲]/.test(text)) return null;
+
+  // 단일 행 화살표 흐름 (예: A → B → C)
+  if (lines.length === 1 && /\s*(?:──+▶?|→)\s*/.test(lines[0])) {
+    const parts = lines[0].split(/\s*(?:──+▶?|→)\s*/).map((s) => s.trim()).filter(Boolean);
+    if (parts.length >= 2 && parts.length <= 5) return parts.map((title) => ({ title, body: [] }));
+    return null;
+  }
+
+  // 다열 흐름: `───` 또는 `──▶` 연결선이 있는 줄에서 컬럼 경계를 찾아요.
+  const connIdx = lines.findIndex((l) => /─{3,}▶?/.test(l));
+  if (connIdx === -1) return null;
+  const connLine = lines[connIdx];
+  const cuts: [number, number][] = [];
+  let w = 0;
+  let i = 0;
+  const chars = [...connLine];
+  while (i < chars.length) {
+    if (chars[i] === "─") {
+      const startW = w;
+      while (i < chars.length && (chars[i] === "─" || chars[i] === "▶")) {
+        w += charWidth(chars[i]);
+        i++;
+      }
+      if (w - startW >= 3) cuts.push([startW, w]);
+    } else {
+      w += charWidth(chars[i]);
+      i++;
+    }
+  }
+  if (cuts.length < 1 || cuts.length > 4) return null;
+
+  const ranges: [number, number][] = [];
+  let prev = 0;
+  for (const [s, e] of cuts) {
+    ranges.push([prev, s]);
+    prev = e;
+  }
+  ranges.push([prev, Infinity]);
+
+  const cols = ranges.map(([s, e]) =>
+    lines
+      .map((l) => sliceByWidth(l, s, e).replace(/^─+▶?\s*|\s*─+▶?$/g, "").trim())
+      .filter(Boolean),
+  );
+  if (cols.some((c) => c.length === 0)) return null;
+  return cols.map(([title, ...body]) => ({ title, body }));
+}
+export const copyButton = (label = "코드 복사", withText = false) =>
+  h(
+    "button",
+    withText ? ["copy", "copy-tx"] : "copy",
+    withText
+      ? [svg(COPY, "i-copy"), svg(CHECK, "i-ok"), h("span", "cp-t", [t("복사")]), h("span", "cp-ok", [t("복사됨")])]
+      : [svg(COPY, "i-copy"), svg(CHECK, "i-ok")],
+    { type: "button", ariaLabel: label, title: label },
+  );
 
 const LANG: Record<string, string> = { bash: "터미널", sh: "터미널", shell: "터미널", console: "터미널", powershell: "PowerShell", ps: "PowerShell", python: "Python", py: "Python", sql: "SQL", yaml: "YAML", yml: "YAML", nginx: "nginx", html: "HTML", markdown: "Markdown", md: "Markdown", "`markdown": "Markdown", json: "JSON", css: "CSS", javascript: "JavaScript", js: "JavaScript", typescript: "TypeScript", ts: "TypeScript", tsx: "React (TSX)", jsx: "React (JSX)", text: "출력" };
-/** 언어 표시가 없는 칸이 무엇인지: 상자 그림 글자가 있으면 그림, 프롬프트가 있으면 터미널 기록, 나머지는 출력이에요. */
-function plainKind(code: Element | undefined): { label: string; cls: string[] } {
+/** 언어 표시가 없는 칸이 무엇인지: 서버·에러 로그, 터미널 기록, 폴더 구조, 흐름도, 출력 순으로 나눠요. */
+function plainKind(code: Element | undefined): { label: string; cls: string[]; copy?: boolean } {
   const text = code ? toString(code) : "";
-  if (/[─│┌┐└┘├┤┬┴┼▶▼◀▲━┃╭╮╰╯]/.test(text)) return { label: "그림", cls: ["cb", "out", "fig"] };
-  if (sessionLang(text)) return { label: "터미널 기록", cls: ["cb", "term"] };
-  return { label: "출력", cls: ["cb", "out"] };
+  if (/(?:^|\n)\s*(?:GET|POST|PUT|PATCH|DELETE|HEAD)\s+\/\S*\s+\d{3}\b|^[⨯✓]\s|\b(?:Error|TypeError|SyntaxError|ReferenceError):|\bat\s+\S+\s+\([^)]+:\d+:\d+\)|digest:\s*['"]|(?:^|\n)\s*└\s*ƒ\s/m.test(text)) {
+    return { label: "터미널 출력", cls: ["cb", "term"], copy: false };
+  }
+  if (sessionLang(text)) return { label: "터미널 기록", cls: ["cb", "term"], copy: true };
+  if (/(?:^|\n)\s*[├└]──\s+\S/.test(text)) return { label: "폴더 구조", cls: ["cb", "out", "fig"], copy: false };
+  if (/[┌┐┘┬┴┼▶▼◀▲━┃╭╮╰╯]|──+/.test(text)) return { label: "흐름도", cls: ["cb", "out", "fig"], copy: false };
+  return { label: "출력", cls: ["cb", "out"], copy: false };
 }
 
 function rows(table: Element) {
@@ -132,11 +216,34 @@ export function rehypeLesson() {
           const cls = (code?.properties?.className as string[] | undefined) ?? [];
           const lang = cls.find((x) => x.startsWith("language-"))?.slice(9) ?? "";
           const shell = ["bash", "sh", "shell", "console", "powershell", "ps"].includes(lang);
-          const kind = !lang || lang === "text" ? plainKind(code) : { label: LANG[lang] ?? lang, cls: shell ? ["cb", "sh"] : ["cb"] };
+          const kind = !lang || lang === "text" ? plainKind(code) : { label: LANG[lang] ?? lang, cls: shell ? ["cb", "cb-shell"] : ["cb"], copy: true };
+          const text = code ? toString(code).replace(/\n$/, "") : "";
+          const multiLine = text.includes("\n");
+          const clsList = [...kind.cls];
+          if (multiLine && !clsList.includes("cb-shell") && !clsList.includes("term") && !clsList.includes("out")) clsList.push("cb-lines");
           // 셸 칸과 터미널 기록은 터미널 창처럼 위 띠에 점 세 개를 붙여요
-          const dots = kind.cls.includes("sh") || kind.cls.includes("term") ? [h("span", "cb-dots", [h("i", null), h("i", null), h("i", null)], { ariaHidden: "true" })] : [];
-          const box = h("div", "cb", [h("div", "cb-h", [...dots, h("span", "cb-l", [t(kind.label)]), copyButton()]), c]);
-          box.properties = { ...box.properties, className: kind.cls };
+          const dots = clsList.includes("cb-shell") || clsList.includes("term") ? [h("span", "cb-dots", [h("i", null), h("i", null), h("i", null)], { ariaHidden: "true" })] : [];
+          const headItems: ElementContent[] = [...dots, h("span", "cb-l", [t(kind.label)])];
+          if (kind.copy !== false) headItems.push(copyButton("코드 복사", true));
+          const flowSteps = kind.label === "흐름도" ? parseFlowDiagram(text) : null;
+          const bodyEl: ElementContent = flowSteps
+            ? h(
+                "ol",
+                "cb-flow",
+                flowSteps.flatMap((step, idx) => {
+                  const card = h("li", "cb-fstep", [
+                    h("span", "cb-fno", [t(String(idx + 1))]),
+                    h("strong", "cb-ft", [t(step.title)]),
+                    ...(step.body.length ? [h("div", "cb-fb", step.body.map((line) => h("p", null, [t(line)])))] : []),
+                  ]);
+                  return idx < flowSteps.length - 1
+                    ? [card, h("li", "cb-farr", [svg(FLOW_ARROW, "i-arr")], { ariaHidden: "true" })]
+                    : [card];
+                }),
+              )
+            : c;
+          const box = h("div", "cb", [h("div", "cb-h", headItems), bodyEl]);
+          box.properties = { ...box.properties, className: clsList };
           (parent.children as ElementContent[])[i] = box;
         } else if (!c.properties?.className || !(c.properties.className as string[]).includes("cb")) wrap(c);
       });

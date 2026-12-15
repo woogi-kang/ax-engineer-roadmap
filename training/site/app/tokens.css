@@ -4,9 +4,13 @@
   --side: #ffffff;
   --card: #ffffff;
   --hover: #f0efeb;
-  --code: #f4f3f0;
-  --tbl-head: #e9e6dd;
-  --tbl-row: #faf9f6;
+  --code: #efeee9;
+  --inline-code-bg: #e7edf8;
+  --inline-code-ink: #1b439b;
+  --inline-code-line: #c7d5f0;
+  --tbl-head: #dfe5f0;
+  --tbl-row: #f2f4f8;
+  --tbl-line: #cfd6e3;
   --ink: #1d2330;
   --sub: #4a5262;
   --mute: #666d7c;
@@ -27,7 +31,7 @@
   --scrim: rgba(29, 35, 48, 0.4);
   --shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
   --font-sans: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", "D2Coding Hangul", ui-monospace, Menlo, Consolas, monospace;
+  --font-mono: "D2Coding", ui-monospace, Menlo, Consolas, monospace;
   --top-h: 56px;
   --side-w: 260px;
   color-scheme: light;
@@ -38,8 +42,12 @@
   --card: #1f242c;
   --hover: #262c35;
   --code: #262c35;
-  --tbl-head: #2b313b;
-  --tbl-row: #232830;
+  --inline-code-bg: #22304a;
+  --inline-code-ink: #a8c7ff;
+  --inline-code-line: #364e78;
+  --tbl-head: #2a3446;
+  --tbl-row: #232a36;
+  --tbl-line: #394354;
   --ink: #eceae4;
   --sub: #b9bec8;
   --mute: #8f96a3;
@@ -68,10 +76,17 @@
   --ide-bg: #1e1e1e;
   --ide-head: #252526;
   --ide-line: #3c3c3c;
+  --ide-code: #2b2d30;
   --ide-mute: #9d9d9d;
+  --ide-gutter: #6e7681;
   --ide-sel: #264f78;
+  --ide-now: #2a2d2e;
   --ide-prompt: #4ec9b0;
+  --ide-warn: #e2a64b;
   --ide-err: #f48771;
+  --ide-dot-r: #ff5f56;
+  --ide-dot-y: #ffbd2e;
+  --ide-dot-g: #27c93f;
   --syn-fg: #d4d4d4;
   --syn-kw: #569cd6;
   --syn-ctl: #c586c0;
@@ -83,6 +98,17 @@
   --syn-cm: #6a9955;
   --syn-pn: #d4d4d4;
   --syn-tag: #808080;
+  /* 슬라이드 재생 버튼과 직접 해 보기 그림 색 */
+  --play-bg: #ffffff;
+  --play-ink: #1d2330;
+  --play-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  --play-scrim: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0.3) 60%, rgba(0, 0, 0, 0.38) 100%);
+  --lab-pt: #d66b37;
+  --lab-ink: #1d2330;
+  --lab-margin: #31596a;
+  --lab-pad: #f3c387;
+  --lab-core-fg: #064f42;
+  --lab-core-bg: #c9eee1;
 }
 
 /* ===== 디자인 시스템 v1 (DESIGN.md) =====

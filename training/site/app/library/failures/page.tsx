@@ -5,6 +5,7 @@ import { ghBlob } from "@/lib/roadmap";
 import { renderRoadmapMd } from "@/lib/markdown";
 import { library, homeOf, regionKo } from "@/lib/library";
 import { More, PageHead, SecHead } from "@/components/ui";
+import CopyText from "@/components/CopyText";
 import LibTiles from "@/components/LibTiles";
 import LibFilter from "@/components/LibFilter";
 import OrgMark from "@/components/OrgMark";
@@ -20,6 +21,11 @@ export default async function FailuresPage() {
   const max = Math.max(...lib.causes.map((c) => c.n));
   const causeKo = (c: string) => lib.causes.find((x) => x.code === c)?.ko ?? c;
   const patternsHtml = await renderRoadmapMd(src, lib.failMeta.patterns);
+  const checklistMd = [
+    "# 캡스톤 설계 점검표",
+    "",
+    ...lib.capstone.map((c, n) => `- [ ] ${n + 1}. ${c.q}${c.ids.length ? ` (${c.ids.join(", ")})` : ""}`),
+  ].join("\n");
 
   return (
     <>
@@ -68,8 +74,11 @@ export default async function FailuresPage() {
         <p className="lb-note lb-lead">한 사례에 원인을 여럿 붙였어요. 원인을 누르면 그 원인의 사례만 보여요.</p>
         <div className="lb-bars lb-causes">
           {lib.causes.map((c) => (
-            <a key={c.code} className="lb-bar" href={`?cause=${c.code}#fail-list`} title={c.mean}>
-              <span className="lb-bl">{c.ko}</span>
+            <a key={c.code} className="lb-bar" href={`?cause=${c.code}#fail-list`} data-filter-key="cause" data-filter-value={c.code}>
+              <span className="lb-bl">
+                {c.ko}
+                {c.mean && <span className="sr-only"> — {c.mean}</span>}
+              </span>
               <span className="lb-track">
                 <i style={{ width: `${(c.n / max) * 100}%` }} />
               </span>
@@ -77,6 +86,16 @@ export default async function FailuresPage() {
             </a>
           ))}
         </div>
+        <More label="원인별 설명 보기">
+          <dl className="lb-sum">
+            {lib.causes.map((c) => (
+              <div key={c.code}>
+                <dt>{c.ko}</dt>
+                <dd>{c.mean}</dd>
+              </div>
+            ))}
+          </dl>
+        </More>
         <More label="세 가지 흐름이 반복돼요">
           <div className="prose" dangerouslySetInnerHTML={{ __html: patternsHtml }} />
         </More>
@@ -96,6 +115,9 @@ export default async function FailuresPage() {
           </Link>
           에 옮겨요. 질문 아래 번호는 근거가 된 사례예요.
         </p>
+        <div className="acts" style={{ marginBottom: "var(--sp-4)" }}>
+          <CopyText text={checklistMd} label="점검표 마크다운 복사" done="복사했어요" />
+        </div>
         <ol className="rows lb-qs">
           {lib.capstone.map((c, n) => (
             <li key={n} className="row">

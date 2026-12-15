@@ -3,6 +3,7 @@
 .vscode/
 node_modules/
 __pycache__/
+.pytest_cache/
 *.py[cod]
 .claude/goals/
 .design-runs/

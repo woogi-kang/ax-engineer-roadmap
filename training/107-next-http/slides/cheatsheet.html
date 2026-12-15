@@ -1,0 +1,23 @@
+<section id="cheatsheet" data-transition="fade" style="background:#FFFFFF;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#3F5873">한 장 요약</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:52px;font-weight:700;line-height:1.2;color:#1D2330">보내는 쪽과 받는 쪽에 쓰는 줄</h2>
+<p style="position:absolute;left:96px;top:192px;font-size:32px;font-weight:900;color:#1F8A4C">보내는 쪽</p>
+<div style="position:absolute;left:96px;top:250px;width:880px;height:256px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:136px;flex:none;font-size:28px;font-weight:700;color:#4A5262">fetch</p><p style="flex:1;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:23px;line-height:40px;color:#1D2330;white-space:pre">await fetch("/api/orders", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify(주문),
+});</p></div>
+<div style="position:absolute;left:96px;top:506px;width:880px;height:136px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:136px;flex:none;font-size:28px;font-weight:700;color:#4A5262">확인</p><p style="flex:1;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:23px;line-height:40px;color:#1D2330;white-space:pre">res.status · res.ok
+204면 res.json() 부르지 않기</p></div>
+<div style="position:absolute;left:96px;top:642px;width:880px;height:136px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:136px;flex:none;font-size:28px;font-weight:700;color:#4A5262">curl</p><p style="flex:1;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:23px;line-height:40px;color:#1D2330;white-space:pre">curl -i 주소
+curl -i -X PATCH 주소/1 -H "…" -d '{…}'</p></div>
+<p style="position:absolute;left:1016px;top:192px;font-size:32px;font-weight:900;color:#2459C9">받는 쪽 (Route Handler)</p>
+<div style="position:absolute;left:1016px;top:250px;width:808px;height:136px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:136px;flex:none;font-size:28px;font-weight:700;color:#4A5262">route.ts</p><p style="flex:1;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:23px;line-height:40px;color:#1D2330;white-space:pre">export async function POST(request: Request)
+await request.json().catch(() =&gt; null)</p></div>
+<div style="position:absolute;left:1016px;top:386px;width:808px;height:136px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:136px;flex:none;font-size:28px;font-weight:700;color:#4A5262">돌려주기</p><p style="flex:1;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:23px;line-height:40px;color:#1D2330;white-space:pre">Response.json(값, { status: 201 })
+new Response(null, { status: 204 })</p></div>
+<div style="position:absolute;left:1016px;top:522px;width:808px;height:176px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:136px;flex:none;font-size:28px;font-weight:700;color:#4A5262">하지 않기</p><p style="flex:1;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:23px;line-height:40px;color:#A33131;white-space:pre">body에 객체 그대로
+return 빠뜨리기
+가격을 손님 값으로</p></div>
+<aside>보내는 쪽과 받는 쪽에 쓰는 줄을 한 장에 모았어요. 왼쪽은 fetch와 curl이에요. method, headers, body 세 칸을 채우고, 결과는 res.status와 res.ok로 봐요. 오른쪽은 Route Handler예요. 메서드 이름으로 함수를 내보내고, request.json()에 .catch를 붙여 읽고, Response.json에 상태 코드를 적어 돌려줘요. 아래는 오늘 본 세 가지 실수예요.</aside>
+</section>

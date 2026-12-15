@@ -1,0 +1,191 @@
+{
+  "parts": [
+    {
+      "part": "왜 필요한가",
+      "questions": [
+        {
+          "id": "w1",
+          "q": "전체 메뉴 목록(`menus`) 외에 `coffeeMenus`처럼 분류별 복사본 배열을 따로 만들어 두면 어떤 문제가 생기나요?",
+          "choices": [
+            "React에서는 배열을 두 개 이상 만들 수 없어요",
+            "라떼의 가격이나 품절 상태를 한쪽만 고쳤을 때 서로 어긋나고, 조건이 늘어나면 만들어야 할 목록이 끝없이 늘어나요",
+            "복사본 배열은 `map`을 쓸 수 없어요"
+          ],
+          "answer": 1,
+          "explain": "원본 `menus`는 하나만 두고 건드리지 않은 채, 조건 state(`keyword`, `category`, `hideSold`)에 따라 `filter`로 `shown`을 새로 걸러 그려요.",
+          "page": 4
+        },
+        {
+          "id": "w2",
+          "q": "`MenuList`에서 분류 버튼을 눌렀을 때 `shown`이 새로 걸러지는 순서로 맞는 것은 무엇인가요?",
+          "choices": [
+            "브라우저를 새로고침해야 `shown`이 바뀜",
+            "`menus` 원본 배열에서 다른 분류가 영구 삭제됨",
+            "`setCategory`로 분류 state 변경 → `MenuList` 함수가 다시 실행됨 → 새 `category`로 `menus.filter(...)`가 다시 계산되어 `shown`이 바뀜"
+          ],
+          "answer": 2,
+          "explain": "조건 state가 바뀌면 컴포넌트 함수가 다시 불리면서 `const shown = menus.filter(...)`가 새 조건으로 다시 계산돼요.",
+          "page": 7
+        }
+      ]
+    },
+    {
+      "part": "filter 하나씩",
+      "questions": [
+        {
+          "id": "f1",
+          "q": "`const cheap = prices.filter((p) => p <= 5000);`을 실행한 뒤 원본 배열 `prices`는 어떻게 되나요?",
+          "choices": [
+            "원본 `prices`는 그대로 남고, 조건이 `true`인 칸만 담긴 새 배열 `cheap`이 만들어져요",
+            "5000 이하인 값만 남고 나머지는 지워져요",
+            "원본 `prices`가 빈 배열이 돼요"
+          ],
+          "answer": 0,
+          "explain": "`filter`는 원본 배열을 바꾸지 않고, 콜백이 `true`를 돌려준 칸만 모아 새 배열을 돌려줘요.",
+          "page": 9
+        },
+        {
+          "id": "f2",
+          "q": "`\"라떼\".includes(\"\")`와 `\"라떼\".includes(\"라 \")`의 결과는 각각 무엇인가요?",
+          "choices": [
+            "둘 다 `true`예요",
+            "`\"라떼\".includes(\"\")`는 `true`, `\"라떼\".includes(\"라 \")`는 `false`예요",
+            "둘 다 `false`예요"
+          ],
+          "answer": 1,
+          "explain": "빈 글자 `\"\"`는 모든 문자열에 포함되어 `true`라 빈 검색어일 때 전체 메뉴가 나와요. 반면 끝의 공백도 글자로 찾으므로 `keyword.trim()`으로 앞뒤 공백을 지워요.",
+          "page": 10
+        }
+      ]
+    },
+    {
+      "part": "조건 넓히기",
+      "questions": [
+        {
+          "id": "c1",
+          "q": "품절 빼기 체크박스(`hideSold`)가 꺼져 있을 때는 모든 메뉴를 통과시키고, 켜져 있을 때는 품절이 아닌 메뉴만 남기는 조건식은 무엇인가요?",
+          "choices": [
+            "`!hideSold && m.soldOut`",
+            "`hideSold && m.soldOut`",
+            "`!hideSold || !m.soldOut`"
+          ],
+          "answer": 2,
+          "explain": "`hideSold`가 `false`면 `!hideSold`가 `true`라서 모두 통과하고, `hideSold`가 `true`면 `!m.soldOut`이 `true`인 메뉴만 남아요.",
+          "page": 13
+        },
+        {
+          "id": "c2",
+          "q": "검색어(`matchName`), 분류(`matchCategory`), 품절 빼기(`matchSold`) 세 조건을 모두 만족하는 메뉴만 남기려면 `filter` 안에서 어떻게 돌려주나요?",
+          "choices": [
+            "`return matchName && matchCategory && matchSold;`",
+            "`return matchName || matchCategory || matchSold;`",
+            "`return !matchName && !matchCategory;`"
+          ],
+          "answer": 0,
+          "explain": "세 조건이 모두 `true`여야 남으므로 `&&`로 이어요. 한 번에 `&&`로 쓰든 `filter`를 세 번 이어 쓰든 결과는 같아요.",
+          "page": 14
+        },
+        {
+          "id": "c3",
+          "q": "걸러 낸 메뉴 개수와 결과가 0개일 때 안내 문구는 어느 배열에서 얻어야 하나요?",
+          "choices": [
+            "원본 `menus` 배열의 `menus.length`",
+            "걸러 낸 `shown` 배열의 `shown.length`",
+            "`categories` 배열의 `categories.length`"
+          ],
+          "answer": 1,
+          "explain": "`shown`은 걸러 낸 새 배열이므로 개수(`{shown.length}개`), 빈 결과 안내(`{shown.length === 0 && ...}`), 카드 그리기(`shown.map(...)`) 모두 `shown`을 써요.",
+          "page": 17
+        }
+      ]
+    },
+    {
+      "part": "state가 아니라 계산",
+      "questions": [
+        {
+          "id": "s1",
+          "q": "`shown`을 state로 따로 두고 `setKeyword(text); setShown(menus.filter((m) => m.name.includes(keyword)));`처럼 적으면 어떤 문제가 생기나요?",
+          "choices": [
+            "원본 `menus`가 지워져요",
+            "아무 문제 없이 바로 걸러져요",
+            "`setKeyword` 바로 다음 줄의 `keyword`는 아직 옛값이라 화면이 늘 한 글자씩 늦게 걸러져요"
+          ],
+          "answer": 2,
+          "explain": "사용자가 바꾸는 조건(`keyword`, `category`, `hideSold`)만 state로 두고, 그 값으로 계산할 수 있는 `shown`과 `shown.length`는 그릴 때 계산하면 어긋날 일이 없어요.",
+          "page": 19
+        },
+        {
+          "id": "s2",
+          "q": "다음 중 `useState`에 두어야 할 값과 그릴 때 계산해야 할 값을 바르게 나눈 것은 무엇인가요?",
+          "choices": [
+            "state: `keyword`, `category`, `hideSold` / 계산: `shown`, `shown.length`",
+            "state: `shown`, `shown.length` / 계산: `keyword`, `category`",
+            "모두 state에 둬야 해요"
+          ],
+          "answer": 0,
+          "explain": "사용자가 직접 바꾸는 입력·선택 값만 state로 두고, 기존 state와 원본 데이터로 만들어 낼 수 있는 값은 그릴 때마다 계산해요.",
+          "page": 20
+        }
+      ]
+    },
+    {
+      "part": "오류와 함정",
+      "questions": [
+        {
+          "id": "e1",
+          "q": "아래 코드처럼 `filter`에 중괄호를 열고 `return`을 빼먹으면 어떻게 되나요?",
+          "code": "const a = menus.filter((m) => {\n  m.price <= 5000;\n});",
+          "choices": [
+            "TypeScript가 빨간 밑줄로 막아 줘요",
+            "오류 메시지 없이 빈 배열(0개)이 되어 카드가 하나도 안 나와요",
+            "모든 메뉴가 그대로 통과해요"
+          ],
+          "answer": 1,
+          "explain": "`return`이 없으면 `undefined`(거짓)가 돌아가서 오류 메시지 없이 0개가 남아요. `return`을 적거나 중괄호 없이 한 줄로 적어야 해요.",
+          "page": 22
+        },
+        {
+          "id": "e2",
+          "q": "`const [list, setList] = useState(menus);`로 두고 검색할 때마다 `setList(list.filter(...))`로 덮어쓰면 어떤 함정에 빠지나요?",
+          "choices": [
+            "화면이 자동으로 새로고침돼요",
+            "검색 결과가 두 배로 늘어나요",
+            "검색어를 지워도 이미 걸러져 사라진 메뉴가 다시 돌아오지 않아요"
+          ],
+          "answer": 2,
+          "explain": "걸러 낸 결과로 원본 state를 덮어쓰면 이전 항목이 사라져요. 원본 `menus`는 고치지 말고 조건 state만 바꿔야 해요.",
+          "page": 24
+        }
+      ]
+    },
+    {
+      "part": "실제 상황",
+      "questions": [
+        {
+          "id": "r1",
+          "q": "조건 지우기(`reset`) 버튼을 눌렀을 때 원래 8개 메뉴판으로 돌아오게 하려면 `reset` 함수는 무엇을 하면 되나요?",
+          "choices": [
+            "`keyword`, `category`, `hideSold`, `maxPrice` 네 조건 state를 모두 처음 값으로 되돌려요",
+            "`menus` 배열을 새로 복사해서 넣어요",
+            "페이지를 새로고침해요"
+          ],
+          "answer": 0,
+          "explain": "원본 `menus`는 8개 그대로 남아 있으므로 조건 state만 처음 값(`\"\"`, `\"전체\"`, `false`, `10000`)으로 되돌리면 `shown`이 다시 8개로 계산돼요.",
+          "page": 27
+        },
+        {
+          "id": "r2",
+          "q": "같은 `menus`에서 `picks = menus.filter((m) => !m.soldOut && m.price <= 4500)`으로 오늘의 추천을 따로 걸렀어요. 사용자가 분류 버튼을 `차`로 바꿔도 오늘의 추천이 그대로인 까닭은 무엇인가요?",
+          "choices": [
+            "`picks`는 `localStorage`에 저장되어 있기 때문이에요",
+            "원본 `menus`는 그대로이고 `picks`는 `category` state를 쓰지 않고 따로 걸러 계산하기 때문이에요",
+            "`filter`는 한 컴포넌트에서 처음 한 번만 실행되기 때문이에요"
+          ],
+          "answer": 1,
+          "explain": "원본 `menus`를 고치지 않으므로 한 원본에서 `shown`과 `picks`처럼 서로 다른 조건의 목록을 여러 개 만들어도 섞이지 않아요.",
+          "page": 28
+        }
+      ]
+    }
+  ]
+}

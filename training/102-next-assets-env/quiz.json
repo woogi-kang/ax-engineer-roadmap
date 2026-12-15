@@ -1,0 +1,255 @@
+{
+  "parts": [
+    {
+      "part": "왜 필요한가",
+      "questions": [
+        {
+          "id": "w1",
+          "q": "2MB짜리 큰 사진을 일반 `<img>` 태그로 넣었을 때 생기는 문제 두 가지는 무엇인가요?",
+          "choices": [
+            "Next.js가 `<img>` 태그를 아예 그리지 않아요",
+            "사진이 흑백으로만 나와요",
+            "사진 자리가 비어 있다가 늦게 도착하면 글자가 아래로 밀려나고, 작게 그려도 원본 2MB를 그대로 받아요"
+          ],
+          "answer": 2,
+          "explain": "화면이 밀리는 현상(CLS)이 생기고 불필요하게 큰 원본을 그대로 내려받아요. ESLint도 `next/image`로 바꾸라고 경고해요.",
+          "page": 3
+        },
+        {
+          "id": "w2",
+          "q": "파이썬 서버 주소 `http://localhost:8000`을 코드 두 곳에 직접 적어 두었을 때 생기는 문제로 맞는 것은 무엇인가요?",
+          "choices": [
+            "친구 컴퓨터나 배포 서버에서 주소가 다르면 코드를 고쳐야 하고, 비밀 키였다면 `git push` 때 GitHub에 그대로 올라가요",
+            "코드에 주소를 적으면 `fetch`가 동작하지 않아요",
+            "`use cache`를 붙일 수 없어요"
+          ],
+          "answer": 0,
+          "explain": "컴퓨터마다 달라지는 주소나 비밀 값은 코드 밖 `.env.local`에 두고 `process.env`로 읽어요.",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "part": "이미지",
+      "questions": [
+        {
+          "id": "i1",
+          "q": "`next/image`의 `<Image>`를 쓰면 사진이 늦게 와도 글자가 움직이지 않는(CLS 0) 까닭은 무엇인가요?",
+          "choices": [
+            "사진이 올 때까지 글자를 아예 숨기기 때문이에요",
+            "`width`와 `height`로 사진이 들어갈 칸을 먼저 비워 두기 때문이에요",
+            "사진을 CSS 배경으로만 그리기 때문이에요"
+          ],
+          "answer": 1,
+          "explain": "`width`와 `height`로 480×360 자리를 먼저 잡아 두고 사진이 오면 그 칸에 채워요.",
+          "page": 8
+        },
+        {
+          "id": "i2",
+          "q": "`<Image src=\"/images/mocha.jpg\" width={480} height={360} />`를 썼을 때 2MB 원본 사진이 브라우저에 6KB대로 줄어드는 까닭은 무엇인가요?",
+          "choices": [
+            "브라우저가 원본을 받은 뒤 스스로 압축하기 때문이에요",
+            "`public` 폴더의 원본 파일을 덮어써서 줄이기 때문이에요",
+            "Next 서버의 `/_next/image` 창구가 원본을 화면 크기에 맞게 줄이고 WebP로 바꿔 보내기 때문이에요"
+          ],
+          "answer": 2,
+          "explain": "원본은 `public` 폴더에 그대로 있고, Next 서버가 필요한 크기의 WebP로 줄여 보내요.",
+          "page": 9
+        },
+        {
+          "id": "i3",
+          "q": "GitHub 같은 다른 사이트의 사진 주소를 `<Image>`에 넣으려면 `next.config.ts`에 무엇을 적어야 하나요?",
+          "choices": [
+            "`images.remotePatterns`에 허락할 `protocol`, `hostname`, `pathname`을 적어요",
+            "`images.allowAll: true`를 적어요",
+            "아무 설정 없이 주소만 넣으면 바로 열려요"
+          ],
+          "answer": 0,
+          "explain": "남의 서버 사진을 마음대로 줄여 주는 창구가 되지 않도록 `remotePatterns`에 허락한 호스트만 적어요.",
+          "page": 12
+        }
+      ]
+    },
+    {
+      "part": "글꼴",
+      "questions": [
+        {
+          "id": "f1",
+          "q": "`<link>` 대신 `next/font/google`로 Jua 글꼴을 불러오면 손님 브라우저가 구글 서버로 보내는 요청 수는 몇 개인가요?",
+          "choices": [
+            "5개",
+            "0개 (글꼴 파일을 우리 서버 `/_next/static/media`에서 줘요)",
+            "1개"
+          ],
+          "answer": 1,
+          "explain": "Next가 개발 서버나 빌드 때 구글에서 글꼴을 미리 받아 두고 우리 서버 주소로 주기 때문에 브라우저가 구글에 묻지 않아요.",
+          "page": 14
+        },
+        {
+          "id": "f2",
+          "q": "`next/font/google`에서 `Jua`는 `weight: \"400\"`을 적어야 하지만 `Noto_Sans_KR`은 `weight`를 빼도 되는 까닭은 무엇인가요?",
+          "choices": [
+            "`layout.tsx`에서는 모든 글꼴의 `weight`를 생략할 수 있어서예요",
+            "`Noto_Sans_KR`은 영어만 들어 있어서예요",
+            "`Noto_Sans_KR`은 굵기를 자유롭게 고르는 가변 글꼴이고, `Jua`는 굵기가 400 하나뿐인 고정 글꼴이에요"
+          ],
+          "answer": 2,
+          "explain": "고정 글꼴인 `Jua`는 `weight`를 빼면 Build Error가 나지만, 가변 글꼴인 `Noto_Sans_KR`은 생략할 수 있어요.",
+          "page": 16
+        },
+        {
+          "id": "f3",
+          "q": "사이트 전체에 `Noto_Sans_KR` 글꼴을 한 번에 입히려면 어디에 `notoSansKr.className`을 넣나요?",
+          "choices": [
+            "`app/layout.tsx`의 `<body>` `className`",
+            "`app/globals.css`의 `@import` 줄",
+            "각 폴더의 `page.tsx`마다 하나씩"
+          ],
+          "answer": 0,
+          "explain": "모든 페이지를 감싸는 `app/layout.tsx`의 `<body>`에 한 번 입히면 메뉴·소개 페이지까지 함께 적용돼요.",
+          "page": 16
+        }
+      ]
+    },
+    {
+      "part": "환경 변수",
+      "questions": [
+        {
+          "id": "v1",
+          "q": "`.env.local`에 `SHOP_PHONE=02-123-4567`을 적었을 때 서버 컴포넌트(`page.tsx`)와 `'use client'` 컴포넌트(`CallButton`)에서 `process.env.SHOP_PHONE`을 읽으면 각각 어떻게 나오나요?",
+          "choices": [
+            "양쪽 모두 `\"02-123-4567\"`이 나와요",
+            "서버에서는 `\"02-123-4567\"`, `'use client'`에서는 `undefined`예요",
+            "양쪽 모두 `undefined`예요"
+          ],
+          "answer": 1,
+          "explain": "`.env.local` 값은 기본으로 서버에서만 읽혀서 비밀 키가 브라우저 코드로 새어 나가지 않아요.",
+          "page": 19
+        },
+        {
+          "id": "v2",
+          "q": "브라우저에서도 써야 하는 공개 값에 `NEXT_PUBLIC_`을 붙이면 Next는 이 값을 어떻게 처리하나요?",
+          "choices": [
+            "암호화해서 브라우저로 보내므로 F12에서도 볼 수 없어요",
+            "서버에서만 읽히고 브라우저에서는 여전히 `undefined`예요",
+            "브라우저가 받은 JS 파일에 값 자체가 글자 그대로 박혀서 누구나 F12로 볼 수 있어요"
+          ],
+          "answer": 2,
+          "explain": "`NEXT_PUBLIC_`은 누구나 봐도 되는 공개 값에만 붙이고, 비밀번호나 API 키에는 절대 붙이지 않아요.",
+          "page": 20
+        },
+        {
+          "id": "v3",
+          "q": "`.env.local` 파일이 `git add .`를 쳐도 GitHub에 올라가지 않는 까닭은 무엇인가요?",
+          "choices": [
+            "`create-next-app`이 만든 `.gitignore`에 `.env*` 줄이 들어 있기 때문이에요",
+            "Git이 `.local` 확장자 파일을 원래 무시하기 때문이에요",
+            "Next.js가 커밋 직전에 파일을 자동으로 지우기 때문이에요"
+          ],
+          "answer": 0,
+          "explain": "`.gitignore`의 `.env*` 때문에 `.env`로 시작하는 파일은 기본적으로 git이 무시해요.",
+          "page": 21
+        }
+      ]
+    },
+    {
+      "part": "56, 60, 99와 비교",
+      "questions": [
+        {
+          "id": "c1",
+          "q": "56·60·99에서 배운 방법과 102의 Next.js 방법을 바르게 짝지은 것은 무엇인가요?",
+          "choices": [
+            "`<img>` → `next/font`, `<link>` 글꼴 → `remotePatterns`, 서버 주소 → `NEXT_PUBLIC_` 필수",
+            "`<img>` → `<Image>`(width, height 필수), `<link>` 글꼴 → `next/font/google`, 코드에 적은 서버 주소 → `.env.local` + `process.env`",
+            "56의 `<img>`와 60의 `<link>`는 Next.js에서 문법 오류가 나므로 아예 실행되지 않아요"
+          ],
+          "answer": 1,
+          "explain": "기존 방법도 돌아가지만 Next.js의 `Image`, `next/font`, `.env.local`을 쓰면 크기·요청·비밀 값 관리를 프레임워크가 챙겨 줘요.",
+          "page": 22
+        },
+        {
+          "id": "c2",
+          "q": "앞 챕터에서 코드에 직접 적던 값 중, 브라우저에서도 보여야 하는 가게 전화번호를 102 방식으로 옮길 때 붙이는 이름은 무엇인가요?",
+          "choices": [
+            "`SERVER_`로 시작하는 이름",
+            "`VITE_`로 시작하는 이름",
+            "`NEXT_PUBLIC_`으로 시작하는 이름"
+          ],
+          "answer": 2,
+          "explain": "서버 전용 값은 일반 이름으로, 브라우저에서도 쓰는 공개 값은 `NEXT_PUBLIC_`을 붙여 `.env.local`에 둬요.",
+          "page": 22
+        }
+      ]
+    },
+    {
+      "part": "오류와 함정",
+      "questions": [
+        {
+          "id": "e1",
+          "q": "`<Image src=\"http://localhost:8000/images/mocha.jpg\" ... />`처럼 내 컴퓨터(`localhost`) 사진을 `<Image>`로 불러오면 왜 막히나요?",
+          "choices": [
+            "서버가 안쪽 주소(`127.0.0.1`)를 대신 받아 주면 바깥 사람이 서버 내부를 들여다볼 위험(SSRF)이 있어 기본으로 막아요",
+            "`localhost`는 HTTPS가 아니라서 `<img>`에서도 안 열려요",
+            "파이썬 서버가 `.jpg` 파일을 보낼 수 없어서예요"
+          ],
+          "answer": 0,
+          "explain": "우리 사진은 `public/images`에 두고 `/images/mocha.jpg`로 불러요. `dangerouslyAllowLocalIP`는 수업에서 쓰지 않아요.",
+          "page": 25
+        },
+        {
+          "id": "e2",
+          "q": "`git clone`으로 받은 친구 컴퓨터에서 `.env.local`을 만들지 않고 메뉴 페이지를 열면 어떤 오류가 나나요?",
+          "choices": [
+            "`Hydration failed` 오류가 나요",
+            "`Failed to parse URL from undefined/api/menus.json` 오류가 나요",
+            "`Missing weight` 오류가 나요"
+          ],
+          "answer": 1,
+          "explain": "`process.env.MENU_API_URL`이 비어 있어 주소 앞에 `undefined`가 붙어요. `.env.local`을 만든 뒤 개발 서버를 다시 켜요.",
+          "page": 26
+        },
+        {
+          "id": "e3",
+          "q": "`'use client'` 컴포넌트에서 `NEXT_PUBLIC_`이 없는 `process.env.SHOP_PHONE`을 첫 화면에 바로 그리면 `Hydration failed` 오류가 나는 까닭은 무엇인가요?",
+          "choices": [
+            "`'use client'` 파일에서는 `process`라는 단어를 쓰면 문법 오류가 나요",
+            "`.env.local`에 한글이 들어 있어서예요",
+            "첫 HTML을 그린 서버에서는 값이 읽혀 번호가 들어가지만, 브라우저가 다시 그릴 때는 `undefined`라 화면이 어긋나요"
+          ],
+          "answer": 2,
+          "explain": "서버와 브라우저의 첫 렌더 결과가 달라져 하이드레이션 오류가 나요. 브라우저에서도 보일 값이면 `NEXT_PUBLIC_`을 붙여요.",
+          "page": 27
+        }
+      ]
+    },
+    {
+      "part": "실제 상황",
+      "questions": [
+        {
+          "id": "s1",
+          "q": "메뉴 상세 페이지 맨 위의 큰 `<Image>`에 `preload` 속성을 붙이는 까닭과 주의점은 무엇인가요?",
+          "choices": [
+            "화면 맨 위 큰 사진을 `lazy` 대신 먼저 받아 LCP 경고를 없애며, 페이지마다 맨 위 사진 하나에만 붙여요",
+            "목록의 모든 카드 사진에 다 붙여야 가장 빨라요",
+            "사진 크기를 자동으로 절반으로 줄여 줘요"
+          ],
+          "answer": 0,
+          "explain": "여러 장에 `preload`를 붙이면 먼저 받을 것이 많아져 오히려 느려져요. Next.js 16에서는 예전 `priority`가 `preload`로 바뀌었어요.",
+          "page": 29
+        },
+        {
+          "id": "s2",
+          "q": "친구에게 필요한 환경 변수 이름을 알려 주려고 `.env.example`을 GitHub에 올리려면 `.gitignore`에 어떤 줄을 더해야 하나요?",
+          "choices": [
+            "`.env*` 줄을 아예 지워요",
+            "`.env*` 아래에 `!.env.example`을 더해요",
+            "`.env.local`을 함께 커밋해요"
+          ],
+          "answer": 1,
+          "explain": "`.env*`는 `.env.example`까지 무시하므로 `!.env.example`로 예외를 둬서 예시 파일만 올리고, 진짜 비밀 키는 적지 않아요.",
+          "page": 30
+        }
+      ]
+    }
+  ]
+}

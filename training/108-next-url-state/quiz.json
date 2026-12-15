@@ -1,0 +1,273 @@
+{
+  "parts": [
+    {
+      "part": "왜 필요한가",
+      "questions": [
+        {
+          "id": "w1",
+          "q": "`useState`로 만든 메뉴 검색(`MenuSearch`)에서 `'라'`를 친 뒤 `F5`(새로고침)를 누르면 검색어가 사라지는 까닭은 무엇인가요?",
+          "choices": [
+            "Next.js가 `input` 태그의 값을 자동으로 지우기 때문이에요",
+            "`menus.json`에 라떼가 없기 때문이에요",
+            "검색어가 브라우저 탭의 메모리(`useState`)에만 있고 주소창은 그대로 `/menu`이기 때문이에요"
+          ],
+          "answer": 2,
+          "explain": "검색어와 정렬을 주소(`?q=라&sort=price-asc`)에 두면 새로고침해도, 새 탭에서 열어도, 친구에게 보내도 같은 화면이 나와요.",
+          "page": 3
+        },
+        {
+          "id": "w2",
+          "q": "URL에 상태를 둘 때 브라우저(`MenuFilter`)와 서버(`app/menu/page.tsx`)의 역할 나누기로 맞는 것은 무엇인가요?",
+          "choices": [
+            "`MenuFilter`는 `router.replace`로 주소만 바꾸고, `page.tsx`가 `await searchParams`로 읽어 거르고 정렬해 HTML을 그려요",
+            "`MenuFilter`가 메뉴를 직접 `filter`하고 `page.tsx`는 주소를 읽지 않아요",
+            "둘 다 `useState`로 검색어를 따로 관리해요"
+          ],
+          "answer": 0,
+          "explain": "바꾸는 건 브라우저, 거르고 그리는 건 서버 한 곳에서 맡아 어디서 들어오든 같은 주소면 같은 화면이 나와요.",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "part": "가장 작은 예제",
+      "questions": [
+        {
+          "id": "m1",
+          "q": "`app/menu/page.tsx`에서 `searchParams`를 받는 타입 `PageProps<\"/menu\">`에 대한 설명으로 맞는 것은 무엇인가요?",
+          "code": "export default async function MenuPage({ searchParams }: PageProps<\"/menu\">) {\n  const { q, sort } = await searchParams;\n}",
+          "choices": [
+            "`react` 패키지에서 직접 `import`해야 해요",
+            "Next.js가 폴더 구조를 보고 주소마다 만들어 주는 타입이라 따로 `import`하지 않아도 돼요",
+            "클라이언트 컴포넌트에서만 쓸 수 있어요"
+          ],
+          "answer": 1,
+          "explain": "`searchParams`는 `Promise`이므로 `await`로 꺼내 쓰고, `PageProps<\"/menu\">`는 별도 `import` 없이 써요.",
+          "page": 6
+        },
+        {
+          "id": "m2",
+          "q": "`/menu?q=빙수`처럼 맞는 메뉴가 하나도 없을 때 `list.length === 0` 조건으로 안내 문구를 그리는 까닭은 무엇인가요?",
+          "choices": [
+            "`list`가 비어 있으면 React가 오류를 던지기 때문이에요",
+            "`searchParams`를 비우기 위해서예요",
+            "아무것도 안 보이면 화면이 고장 난 것처럼 보이기 때문이에요"
+          ],
+          "answer": 2,
+          "explain": "빈 상태 문구를 그려 주면 검색 결과가 없다는 사실을 손님이 바로 알 수 있어요.",
+          "page": 8
+        }
+      ]
+    },
+    {
+      "part": "하나씩 보기",
+      "questions": [
+        {
+          "id": "d1",
+          "q": "`await searchParams`로 꺼낸 `q`의 값이 될 수 있는 세 가지 모양은 무엇인가요?",
+          "choices": [
+            "`string`(`?q=라`), `string[]`(`?q=라&q=모`), `undefined`(없을 때)",
+            "`string`, `number`, `boolean`",
+            "항상 `string` 하나뿐이에요"
+          ],
+          "answer": 0,
+          "explain": "같은 이름이 두 번 오면 배열(`string[]`)이 되므로 `typeof q === \"string\" ? q : \"\"`처럼 글자일 때만 검색어로 써요.",
+          "page": 9
+        },
+        {
+          "id": "d2",
+          "q": "`const list = menus.filter(...);` 뒤에 `list.sort((a, b) => a.price - b.price);`를 해도 `getMenus()`가 준 원본 `menus` 배열이 바뀌지 않는 까닭은 무엇인가요?",
+          "choices": [
+            "`sort`는 원래 새 배열을 만들어 돌려주기 때문이에요",
+            "`filter`가 이미 새 배열 `list`를 만들어 주었고 그 `list`를 정렬했기 때문이에요",
+            "`menus`는 숫자가 아니라서 정렬되지 않기 때문이에요"
+          ],
+          "answer": 1,
+          "explain": "`sort`는 배열 자체를 바꾸는 메서드지만, `filter`가 만든 새 배열을 정렬하므로 캐시된 원본 `menus`는 안전해요.",
+          "page": 11
+        },
+        {
+          "id": "d3",
+          "q": "`/menu?q=라&sort=price-asc`를 `curl`로 받았을 때 응답 HTML 안에 라떼 카드와 `<input ... value=\"라\" />`가 이미 들어 있는 까닭은 무엇인가요?",
+          "choices": [
+            "`curl`이 브라우저 JavaScript를 실행해 채워 넣었기 때문이에요",
+            "`localStorage`에 저장된 값이 HTML에 들어갔기 때문이에요",
+            "서버가 주소를 읽고 거르고 정렬해 다 그린 HTML을 보내기 때문이에요"
+          ],
+          "answer": 2,
+          "explain": "JS가 실행되기 전에도 검색 결과와 입력칸 값이 HTML에 이미 들어 있어요.",
+          "page": 13
+        }
+      ]
+    },
+    {
+      "part": "입력칸이 주소를 바꾸게",
+      "questions": [
+        {
+          "id": "f1",
+          "q": "`MenuFilter.tsx`에서 `useSearchParams()`로 받은 값을 `new URLSearchParams(searchParams)`로 복사해 고치는 까닭은 무엇인가요?",
+          "choices": [
+            "`useSearchParams()`가 돌려주는 값은 읽기 전용이라 직접 `set`이나 `delete`를 할 수 없기 때문이에요",
+            "`URLSearchParams`를 쓰지 않으면 한글을 읽지 못하기 때문이에요",
+            "`router.replace`가 `URLSearchParams` 객체만 받기 때문이에요"
+          ],
+          "answer": 0,
+          "explain": "복사본에서 값이 있으면 `set`, 비었으면 `delete`로 이름째 지워 `?q=` 같은 빈 칸이 남지 않게 해요.",
+          "page": 14
+        },
+        {
+          "id": "f2",
+          "q": "검색 입력칸에서 주소를 바꿀 때 `router.push` 대신 `router.replace`를 쓰는 까닭은 무엇인가요?",
+          "choices": [
+            "`router.push`는 쿼리 문자열(`?q=...`)을 붙일 수 없기 때문이에요",
+            "`router.push`는 글자마다 브라우저 기록을 쌓아 뒤로 가기가 불편해지지만, `router.replace`는 현재 기록만 바꿔 뒤로 가기 한 번으로 이전 페이지로 가요",
+            "`router.replace`는 서버 `page.tsx`를 다시 실행하지 않기 때문이에요"
+          ],
+          "answer": 1,
+          "explain": "검색·필터 변경은 `replace`, 다른 페이지로 이동할 때는 `Link`나 `push`가 어울려요.",
+          "page": 17
+        },
+        {
+          "id": "f3",
+          "q": "`<Link href={{ pathname: \"/menu\", query: { q: \"모카\" } }}>`처럼 `href`를 객체로 적으면 좋은 점은 무엇인가요?",
+          "choices": [
+            "클라이언트 컴포넌트에서만 쓸 수 있어요",
+            "뒤로 가기 기록을 남기지 않아요",
+            "Next.js가 한글 `\"모카\"`를 `%EB%AA%A8%EC%B9%B4`로 알아서 인코딩해 주소를 만들어 줘요"
+          ],
+          "answer": 2,
+          "explain": "객체로 `pathname`과 `query`를 넘기면 한글 검색어도 안전하게 인코딩된 링크가 만들어져요.",
+          "page": 19
+        }
+      ]
+    },
+    {
+      "part": "요청마다 만드는 페이지",
+      "questions": [
+        {
+          "id": "p1",
+          "q": "`app/menu/page.tsx`가 `await searchParams`를 읽게 바꾼 뒤 `npm run build` Route 표에서 `/menu`의 기호가 `○`에서 `◐`로 바뀐 까닭은 무엇인가요?",
+          "choices": [
+            "손님마다 주소 뒤쪽(`?q=...`)이 달라 메뉴 목록을 미리 하나로 만들 수 없어, 틀만 빌드 때 만들고 메뉴는 요청 때 이어 보내기(Partial Prerender) 때문이에요",
+            "`/menu`에 오류가 생겨 정적 빌드에 실패했기 때문이에요",
+            "`getMenus()`의 `\"use cache\"`를 지웠기 때문이에요"
+          ],
+          "answer": 0,
+          "explain": "빌드 때 만든 틀(`loading.tsx` 문구)이 먼저 가고, 요청 때 만든 메뉴 목록이 숨긴 칸(`S:0`)으로 뒤따라와 자리를 바꿔 끼워요.",
+          "page": 20
+        },
+        {
+          "id": "p2",
+          "q": "`/menu`가 요청마다 다시 실행되는데도 `data/menus.json` 파일을 매번 다시 읽지 않는 까닭은 무엇인가요?",
+          "choices": [
+            "브라우저가 `menus.json`을 캐시해 보내 주기 때문이에요",
+            "`searchParams`는 `page.tsx`에서만 읽고, `getMenus()`는 주소를 모른 채 `\"use cache\"`로 메뉴 배열을 캐시해 꺼내 쓰기 때문이에요",
+            "요청마다 실행되면 `readFile`이 건너뛰어지기 때문이에요"
+          ],
+          "answer": 1,
+          "explain": "메뉴 읽기는 `getMenus()` 캐시에서 꺼내고, 주소에 따라 거르고 정렬하는 일만 `page.tsx`가 요청마다 해요.",
+          "page": 22
+        }
+      ]
+    },
+    {
+      "part": "비교하기",
+      "questions": [
+        {
+          "id": "c1",
+          "q": "`useState`, `localStorage`, URL(주소) 중 URL에 두기에 가장 어울리는 상태와 절대 넣지 말아야 할 것은 무엇인가요?",
+          "choices": [
+            "어울리는 것: 비밀번호·토큰, 넣지 말 것: 검색어",
+            "어울리는 것: 장바구니, 넣지 말 것: 정렬 기준",
+            "어울리는 것: 검색어·정렬·고른 분류, 넣지 말 것: 비밀번호나 개인 정보"
+          ],
+          "answer": 2,
+          "explain": "주소는 그대로 보이고 방문 기록에도 남으므로 남에게 공유해도 되는 검색·정렬 상태만 둬요.",
+          "page": 23
+        },
+        {
+          "id": "c2",
+          "q": "서버 컴포넌트(`page.tsx`)와 클라이언트 컴포넌트(`MenuFilter.tsx`)에서 쿼리 문자열을 읽는 방법이 바르게 짝지어진 것은 무엇인가요?",
+          "choices": [
+            "서버: `await searchParams`, 브라우저: `useSearchParams().get(\"q\")`",
+            "서버: `useSearchParams()`, 브라우저: `await searchParams`",
+            "양쪽 모두 `window.location.search`"
+          ],
+          "answer": 0,
+          "explain": "서버는 매개변수 `searchParams`를 `await`해 객체로 읽고, 브라우저는 `useSearchParams` 훅의 `.get()`으로 읽어요.",
+          "page": 24
+        }
+      ]
+    },
+    {
+      "part": "오류와 함정",
+      "questions": [
+        {
+          "id": "e1",
+          "q": "`const { q, sort } = await searchParams;` 뒤에 `const keyword = q ?? \"\";`라고 쓰면 `npm run build`에서 `TS2345` 오류가 나는 까닭은 무엇인가요?",
+          "choices": [
+            "`??` 연산자는 서버 컴포넌트에서 쓸 수 없기 때문이에요",
+            "`??`는 `null`과 `undefined`만 바꿔 주고 `string[]` 배열은 그대로 남아 `includes(keyword)`에 넣을 수 없기 때문이에요",
+            "`q`가 숫자 타입이기 때문이에요"
+          ],
+          "answer": 1,
+          "explain": "`typeof q === \"string\" ? q : \"\"`로 글자일 때만 남겨야 타입이 `string` 하나로 좁혀져요.",
+          "page": 26
+        },
+        {
+          "id": "e2",
+          "q": "`app/menu/loading.tsx`를 지운 채로 `npm run build`를 실행하면 `/menu`에서 빌드가 멈추는 까닭은 무엇인가요?",
+          "choices": [
+            "`loading.tsx`가 없으면 `MenuFilter`가 import되지 않기 때문이에요",
+            "`searchParams`를 쓰는 폴더에는 `error.tsx`와 `loading.tsx`가 모두 필수 문법이기 때문이에요",
+            "`searchParams` 같은 요청 시점 값을 `<Suspense>` 밖에서 읽으면 미리 그릴 수 없는데, `loading.tsx`가 `page`를 `<Suspense>`로 감싸는 역할을 하기 때문이에요"
+          ],
+          "answer": 2,
+          "explain": "Cache Components 설정에서는 `searchParams` 접근을 `<Suspense>`(또는 `loading.tsx`)로 감싸야 빌드가 통과해요.",
+          "page": 28
+        },
+        {
+          "id": "e3",
+          "q": "한글로 `아메`를 칠 때 `ㅇ → 아 → 암 → 아메`마다 GET 요청이 4번 나가는 문제를 줄이기 위해 `MenuFilter`에서 쓰는 방법은 무엇인가요?",
+          "choices": [
+            "`clearTimeout`과 `setTimeout(..., 300)`으로 300ms 기다렸다 마지막 한 번만 `update(\"q\", value)`를 불러요",
+            "`onChange`를 지우고 `F5`를 누르게 해요",
+            "`router.push`로 바꿔요"
+          ],
+          "answer": 0,
+          "explain": "다음 글자가 들어오면 앞의 예약을 지우고 300ms 뒤 한 번만 주소를 바꿔 불필요한 요청을 줄여요.",
+          "page": 29
+        }
+      ]
+    },
+    {
+      "part": "실제 상황",
+      "questions": [
+        {
+          "id": "s1",
+          "q": "`/menu?q=모카&sort=price-asc` 주소를 복사해 새 탭에 붙여 넣었을 때 입력칸, 정렬 상자, 메뉴 목록이 모두 똑같이 열리는 까닭은 무엇인가요?",
+          "choices": [
+            "크롬이 이전 탭의 `useState`를 새 탭으로 자동 복사하기 때문이에요",
+            "새 탭이 주소만 들고 서버에 물으면 서버가 주소대로 거르고 정렬해 HTML을 만들고, `MenuFilter`가 `defaultValue`로 입력칸과 정렬 상자를 채우기 때문이에요",
+            "`localStorage`에 마지막 검색어가 저장되어 있기 때문이에요"
+          ],
+          "answer": 1,
+          "explain": "새 탭은 아무 기억도 없지만 상태가 주소에 들어 있어 같은 화면을 그대로 복원해요.",
+          "page": 30
+        },
+        {
+          "id": "s2",
+          "q": "`curl \"http://localhost:3000/menu?q=라\"`처럼 주소에 한글을 그대로 넣으면 `400 Bad Request`가 오는 까닭과 올바른 `curl` 옵션은 무엇인가요?",
+          "choices": [
+            "`curl`은 한글 응답을 받을 수 없어서 `-H \"Accept-Language: ko\"`를 붙여야 해요",
+            "`POST`로 보내야 한글이 들어가요",
+            "HTTP 요청 주소 줄에는 영어·숫자·기호만 들어가야 해서, `-G --data-urlencode \"q=라\"`로 `%EB%9D%BC`처럼 인코딩해 보내요"
+          ],
+          "answer": 2,
+          "explain": "브라우저 주소창과 `Link`는 알아서 인코딩하지만, `curl`에서는 `-G`와 `--data-urlencode`를 함께 써야 해요.",
+          "page": 31
+        }
+      ]
+    }
+  ]
+}
