@@ -1,0 +1,103 @@
+name: Publish course PDFs
+
+# main에 들어온 강의 중 pdf-manifest.json에 v2 항목({ htmlSha256 })으로 적혀 있고
+# R2에 아직 PDF가 없는 것만 골라, CI에서 덱 HTML로 PDF를 만들어 비공개 버킷에 올린다.
+# 올린 PDF는 v2/<덱 HTML SHA-256>/<파일명>에 두므로 목록을 다시 커밋할 필요가 없다.
+# 이미 있는 PDF는 덮어쓰지 않는다. 인증 값은 저장소 시크릿에만 두고 로그에 찍지 않는다.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - training/pdf-manifest.json
+      - .github/workflows/course-pdfs.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: course-pdfs
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version-file: training/site/.node-version
+          cache: npm
+          cache-dependency-path: training/site/package-lock.json
+      - name: Check secrets
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          missing=""
+          [ -n "$CLOUDFLARE_ACCOUNT_ID" ] || missing="$missing CLOUDFLARE_ACCOUNT_ID"
+          [ -n "$CLOUDFLARE_API_TOKEN" ] || missing="$missing CLOUDFLARE_API_TOKEN"
+          if [ -n "$missing" ]; then
+            echo "::error::Repository Actions secret missing:$missing"
+            exit 1
+          fi
+      - name: Install site dependencies
+        working-directory: training/site
+        run: npm ci --no-fund --no-audit
+      - name: Find PDFs that R2 does not have yet
+        id: missing
+        working-directory: training/site
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          node scripts/course-pdfs.mjs missing > "$RUNNER_TEMP/missing.txt"
+          while read -r dir pdf; do
+            [[ "$dir" =~ ^(extras/)?[a-z0-9-]+$ && "$pdf" =~ ^[a-z0-9-]+-slides\.pdf$ ]] || { echo "::error::Unexpected lesson: $dir $pdf"; exit 1; }
+          done < "$RUNNER_TEMP/missing.txt"
+          count=$(wc -l < "$RUNNER_TEMP/missing.txt")
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+          echo "R2에 없는 PDF: $count개"
+          cat "$RUNNER_TEMP/missing.txt"
+      - name: Install Chromium and Korean fonts
+        if: steps.missing.outputs.count != '0'
+        working-directory: training/site
+        run: |
+          npm install --no-save --package-lock=false --no-fund --no-audit playwright@1.66.0
+          npx playwright install --with-deps chromium
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+      - name: Build and publish the missing PDFs
+        if: steps.missing.outputs.count != '0'
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          export NODE_PATH="$GITHUB_WORKSPACE/training/site/node_modules"
+          echo "### R2에 올린 PDF" >> "$GITHUB_STEP_SUMMARY"
+          while read -r dir pdf; do
+            echo "::group::$dir"
+            # The export script only needs the browser, not the cloud credentials.
+            (cd "training/$dir" && env -u CLOUDFLARE_ACCOUNT_ID -u CLOUDFLARE_API_TOKEN \
+              node "$GITHUB_WORKSPACE/training/tools/export.js" slides "$pdf")
+            (cd training/site && node scripts/course-pdfs.mjs publish "$dir")
+            echo "- $dir/$pdf" >> "$GITHUB_STEP_SUMMARY"
+            echo "::endgroup::"
+          done < "$RUNNER_TEMP/missing.txt"
+      - name: Confirm nothing is missing
+        working-directory: training/site
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          left=$(node scripts/course-pdfs.mjs missing)
+          if [ -n "$left" ]; then
+            echo "::error::Still missing in R2: $left"
+            exit 1
+          fi
+          echo "v2 PDF가 모두 R2에 있어요."
