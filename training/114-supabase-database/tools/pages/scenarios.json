@@ -1,0 +1,256 @@
+{
+ "run": [
+  {
+   "id": "db_create",
+   "db": [
+    "reset",
+    "create",
+    "insert",
+    "select"
+   ]
+  },
+  {
+   "id": "js_select_off",
+   "js": [
+    "select"
+   ]
+  },
+  {
+   "id": "s99_off",
+   "state": "s99",
+   "get": [
+    "/menu"
+   ]
+  },
+  {
+   "id": "server",
+   "state": "server"
+  },
+  {
+   "id": "min",
+   "state": "min",
+   "get": [
+    "/menu"
+   ],
+   "shot": true
+  },
+  {
+   "id": "min_err",
+   "state": "min_err",
+   "get": [
+    "/menu"
+   ]
+  },
+  {
+   "id": "js_filters",
+   "db": [
+    "where",
+    "order",
+    "ilike"
+   ],
+   "js": [
+    "eq",
+    "order",
+    "ilike",
+    "single",
+    "wrong_col"
+   ]
+  },
+  {
+   "id": "getm",
+   "state": "getm",
+   "get": [
+    "/menu"
+   ]
+  },
+  {
+   "id": "p3ok",
+   "state": "p3ok",
+   "get": [
+    "/menu",
+    "/menu/3",
+    "/api/menus"
+   ],
+   "shot": true
+  },
+  {
+   "id": "js_insert_off",
+   "js": [
+    "insert"
+   ],
+   "db_after": [
+    "select",
+    "delete_extra"
+   ]
+  },
+  {
+   "id": "rls_on",
+   "db": [
+    "rls"
+   ],
+   "js": [
+    "select",
+    "insert",
+    "update",
+    "delete"
+   ],
+   "state": "p3ok",
+   "get": [
+    "/menu"
+   ],
+   "shot": true
+  },
+  {
+   "id": "policy",
+   "db": [
+    "policy",
+    "policies"
+   ],
+   "js": [
+    "select",
+    "insert",
+    "update",
+    "update_all"
+   ],
+   "state": "p3ok",
+   "get": [
+    "/menu"
+   ],
+   "shot": true
+  },
+  {
+   "id": "e_table",
+   "state": "e_table",
+   "get": [
+    "/menu"
+   ],
+   "shot": true
+  },
+  {
+   "id": "e_env",
+   "state": "e_env",
+   "get": [
+    "/menu"
+   ],
+   "shot": true
+  },
+  {
+   "id": "update_all",
+   "db": [
+    "update_all",
+    "select"
+   ],
+   "state": "p3ok",
+   "get": [
+    "/menu"
+   ],
+   "db_after": [
+    "update_fix",
+    "select"
+   ],
+   "shot": true
+  },
+  {
+   "id": "soldout",
+   "db": [
+    "soldout_on",
+    "select"
+   ],
+   "state": "p3ok",
+   "get": [
+    "/menu"
+   ],
+   "db_after": [
+    "soldout_off"
+   ],
+   "shot": true
+  },
+  {
+   "id": "detail",
+   "state": "detail",
+   "get": [
+    "/menu/3",
+    "/menu/4",
+    "/menu/99"
+   ],
+   "shot": true
+  },
+  {
+   "id": "final",
+   "state": "final",
+   "get": [
+    "/menu",
+    "/menu?q=%EC%B9%B4",
+    "/menu?q=%EB%9D%BC",
+    "/menu/2",
+    "/menu/99",
+    "/api/menus"
+   ],
+   "shot": true
+  }
+ ],
+ "shots": {
+  "min": {
+   "min": {
+    "url": "/menu"
+   }
+  },
+  "p3ok": {
+   "p3ok": {
+    "url": "/menu"
+   }
+  },
+  "rls_on": {
+   "rls_empty": {
+    "url": "/menu"
+   }
+  },
+  "policy": {
+   "policy": {
+    "url": "/menu"
+   }
+  },
+  "e_table": {
+   "e_table": {
+    "url": "/menu",
+    "wait": 3500
+   }
+  },
+  "e_env": {
+   "e_env": {
+    "url": "/menu",
+    "wait": 3500,
+    "issue": true
+   }
+  },
+  "update_all": {
+   "update_all": {
+    "url": "/menu"
+   }
+  },
+  "soldout": {
+   "soldout": {
+    "url": "/menu"
+   }
+  },
+  "detail": {
+   "detail_3": {
+    "url": "/menu/3"
+   },
+   "detail_99": {
+    "url": "/menu/99"
+   }
+  },
+  "final": {
+   "final": {
+    "url": "/menu"
+   },
+   "final_q": {
+    "url": "/menu?q=카"
+   },
+   "final_api": {
+    "url": "/api/menus"
+   }
+  }
+ }
+}
