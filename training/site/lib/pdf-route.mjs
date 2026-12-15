@@ -1,6 +1,9 @@
 // Only manifest entries select objects. The bucket itself stays private.
+// v1 entries pin the PDF's own SHA-256 and size. v2 entries pin the deck HTML's SHA-256,
+// so CI can build and upload the PDF after merge without writing the manifest back.
 export function pdfKey(relativePath, entry) {
-  return `v1/${entry.sha256}/${relativePath.split("/").at(-1)}`;
+  const file = relativePath.split("/").at(-1);
+  return entry.sha256 ? `v1/${entry.sha256}/${file}` : `v2/${entry.htmlSha256}/${file}`;
 }
 
 function error(status, headers = {}) {
@@ -30,8 +33,19 @@ export async function servePdf(context, manifest) {
 
   const entry = manifest[name];
   const key = pdfKey(name, entry);
-  const etag = `"${entry.sha256}"`;
-  const size = entry.bytes;
+  const etag = `"${entry.sha256 ?? "v2-" + entry.htmlSha256}"`;
+  let size = entry.bytes;
+  if (!entry.sha256) {
+    // A v2 PDF is uploaded by CI after the deploy, so it may not be there yet.
+    let meta;
+    try {
+      meta = await bucket.head(key);
+    } catch {
+      return error(502);
+    }
+    if (!meta) return error(404);
+    size = meta.size;
+  }
   const headers = { ETag: etag, "Cache-Control": "public, no-cache" };
   const validators = request.headers.get("If-None-Match")?.split(",") ?? [];
   if (validators.some(value => ["*", etag].includes(value.trim().replace(/^W\//, "")))) {
