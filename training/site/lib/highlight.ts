@@ -96,12 +96,12 @@ function sessionHast(h: Highlighter, text: string): ElementContent[] {
       const rest = line.slice(m![1].length);
       if (rest) for (const t of h.codeToTokensBase(rest, { lang: lang as BundledLanguage, theme: THEME })[0] ?? []) kids.push(span(t));
     } else if (line) kids.push({ type: "text", value: line });
-    out.push({ type: "element", tagName: "span", properties: { className: hit ? ["line", "cmd"] : ["line"] }, children: kids });
+    out.push({ type: "element", tagName: "span", properties: { className: hit ? ["line", "ln-cmd"] : ["line"] }, children: kids });
   });
   return out;
 }
 
-/** 셸 코드 칸에서 명령이 시작하는 줄에 cmd를 붙여요. CSS가 그 줄 앞에 프롬프트($)를 그려요(복사에는 안 들어가요).
+/** 셸 코드 칸에서 명령이 시작하는 줄에 ln-cmd를 붙여요(.sh, .cmd는 다른 곳에서 쓰는 이름이라 피해요). CSS가 그 줄 앞에 프롬프트($)를 그려요(복사에는 안 들어가요).
  *  설명만 있는 줄, 빈 줄, 앞 줄이 \ 로 끝나 이어지는 줄에는 붙이지 않아요. */
 function markPrompts(lines: ElementContent[]) {
   let cont = false; // 앞 줄이 \ 로 끝났어요
@@ -114,7 +114,7 @@ function markPrompts(lines: ElementContent[]) {
       continue;
     }
     // shiki는 줄 칸의 이름을 class 글자로 적어 둬요
-    if (t.trim() && !cont && !/^\s*#/.test(t)) l.properties.class = `${(l.properties.class as string | undefined) ?? "line"} cmd`;
+    if (t.trim() && !cont && !/^\s*#/.test(t)) l.properties.class = `${(l.properties.class as string | undefined) ?? "line"} ln-cmd`;
     cont = /\\\s*$/.test(t);
     doc = /<<-?\s*['"]?(\w+)['"]?/.exec(t)?.[1] ?? null;
   }

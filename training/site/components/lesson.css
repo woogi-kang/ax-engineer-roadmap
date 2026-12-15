@@ -35,8 +35,8 @@
 .lesson .cb-dots { display: inline-flex; gap: 6px; margin-right: 10px; }
 .lesson .cb-dots i { width: 10px; height: 10px; border-radius: var(--r-full); background: var(--ide-line); }
 .lesson .cb-dots + .cb-l { flex: 1; }
-.lesson .cb.sh pre .line.cmd::before { content: "$ "; color: var(--ide-prompt); user-select: none; }
-.lesson .cb.sh code[class*="language-powershell"] .line.cmd::before { content: "PS> "; }
+.lesson .cb.cb-shell pre .line.ln-cmd::before { content: "$ "; color: var(--ide-prompt); user-select: none; }
+.lesson .cb.cb-shell code[class*="language-powershell"] .line.ln-cmd::before { content: "PS> "; }
 
 /* 명령어 요약: 명령 카드 */
 .lesson .cmds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 12px 0; }
