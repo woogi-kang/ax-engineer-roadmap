@@ -12,30 +12,31 @@ export const advanced = [
 
 export type Quiz = { question: string; options: [string, string, string]; correct: number; why: string };
 type Lesson = {
-  slug: string; title: string; summary: string; project: typeof projects[number]["slug"];
+  slug: string; title: string; summary: string; version: string; lab: string;
+  project: typeof projects[number]["slug"];
   extra?: typeof advanced[number]["slug"]; quiz: Quiz;
 };
 
 export const lessons: Lesson[] = [
-  { slug: "role", title: "AX 엔지니어의 역할", summary: "팀에서 챗봇을 만들어 달라고 하면, 무엇부터 물어볼까요?", project: "support",
+  { slug: "role", version: "v0.1", lab: "01-discovery", title: "AX 엔지니어의 역할", summary: "팀에서 챗봇을 만들어 달라고 하면, 무엇부터 물어볼까요?", project: "support",
     quiz: {question: "상담팀이 ‘챗봇이 필요해요’라고 했어요. 오늘 가장 먼저 확인할 일은?", options: ["최근 문의를 유형별로 나누고 처리 시간을 잰다", "응답이 가장 빠른 모델을 산다", "모든 문의에 쓸 답변을 한 번에 만든다"], correct: 0, why: "반복되는 일이 메뉴 안내인지, 주문 조회인지, 승인 대기인지에 따라 해결 방법이 달라져요."} },
-  { slug: "analysis", title: "업무 분석과 재설계", summary: "반복 작업과 대기 시간을 구분하고 자동화의 효과를 계산해요.", project: "report",
+  { slug: "analysis", version: "v0.2", lab: "02-process-redesign", title: "업무 분석과 재설계", summary: "반복 작업과 대기 시간을 구분하고 자동화의 효과를 계산해요.", project: "report",
     quiz: {question: "하루에 15분을 절약하고 매달 20일 일해요. 월 점검에 1시간이 들면 매달 몇 시간이 남을까요?", options: ["5시간", "4시간", "6시간"], correct: 1, why: "15분 × 20일은 300분이에요. 매달 점검하는 60분을 빼면 240분, 즉 4시간이 남아요."} },
-  { slug: "automation", title: "업무 자동화", summary: "스케줄과 웹훅에서 시작해 API와 파이썬으로 보고서를 만들어요.", project: "report",
+  { slug: "automation", version: "v0.3", lab: "03-reliable-automation", title: "업무 자동화", summary: "스케줄과 웹훅에서 시작해 API와 파이썬으로 보고서를 만들어요.", project: "report",
     quiz: {question: "같은 주문 번호에 결제 금액이 두 개예요. 최신 변경 시각도 없어요.", options: ["두 금액을 모두 더한다", "마지막 줄을 선택한다", "발행을 멈추고 원본을 대조한다"], correct: 2, why: "행 순서만으로 정정 여부를 알 수 없어요. 원본을 확인할 때까지 이전에 검증한 보고서를 보존해요."} },
-  { slug: "models", title: "LLM 엔지니어링", summary: "GPT·Claude·Gemini의 분류 결과를 같은 기준으로 비교해요.", project: "support", extra: "start",
+  { slug: "models", version: "v0.4", lab: "04-llm-engineering-eval", title: "LLM 엔지니어링", summary: "GPT·Claude·Gemini의 분류 결과를 같은 기준으로 비교해요.", project: "support", extra: "start",
     quiz: {question: "모델이 올바른 JSON으로 ‘대신 접수해 주세요’를 ‘안내’로 분류했어요. 어떤 검사에서 잡힐까요?", options: ["정답과 분류 결과 대조", "JSON 문법 검사", "응답 시간 측정"], correct: 0, why: "형식이 정확해도 고객의 의도를 놓칠 수 있어요. 미리 판정한 정답과 비교하면 잘못된 자동 안내를 찾을 수 있어요."} },
-  { slug: "local", title: "로컬 LLM과 인프라", summary: "모델 크기와 GPU 메모리, 동시 요청 수를 보고 도입 여부를 판단해요.", project: "intranet",
+  { slug: "local", version: "v0.5", lab: "05-local-llm-serving", title: "로컬 LLM과 인프라", summary: "모델 크기와 GPU 메모리, 동시 요청 수를 보고 도입 여부를 판단해요.", project: "intranet",
     quiz: {question: "가중치가 GPU 메모리에 딱 들어가면 바로 운영할 수 있을까요?", options: ["항상 가능하다", "동시 요청과 긴 입력을 넣어 추가 메모리와 지연을 잰다", "입력 길이는 계산에서 제외한다"], correct: 1, why: "실행 중에는 중간 계산과 이전 토큰의 상태를 담을 공간도 필요해요. 목표 부하에서 측정한 값으로 판단해요."} },
-  { slug: "knowledge", title: "사내 지식 시스템", summary: "직원이 열람할 수 있고 해당 날짜에 유효한 근거를 검색해요.", project: "intranet", extra: "security",
+  { slug: "knowledge", version: "v0.6", lab: "06-enterprise-rag", title: "사내 지식 시스템", summary: "직원이 열람할 수 있고 해당 날짜에 유효한 근거를 검색해요.", project: "intranet", extra: "security",
     quiz: {question: "내년부터 적용할 규정이 검색 1위예요. 올해 출장의 식비 한도는?", options: ["가장 최근 등록 문서를 따른다", "두 금액의 평균을 쓴다", "출장일에 유효하고 열람 가능한 근거를 다시 찾는다"], correct: 2, why: "유사도 순위에는 시행 시점과 열람 권한이 반영되지 않을 수 있어요. 유효한 근거가 없으면 답변을 보류해요."} },
-  { slug: "agents", title: "AI 에이전트와 도구 호출", summary: "정해진 절차로 충분한 일과 도구 선택이 필요한 일을 구별해요.", project: "support", extra: "workflow",
+  { slug: "agents", version: "v0.7", lab: "07-agents-and-mcp", title: "AI 에이전트와 도구 호출", summary: "정해진 절차로 충분한 일과 도구 선택이 필요한 일을 구별해요.", project: "support", extra: "workflow",
     quiz: {question: "반품 방법을 묻는 버튼을 눌렀을 때 필요한 권한은?", options: ["주문 변경", "승인된 도움말 읽기", "고객 파일 내보내기"], correct: 1, why: "안내문을 보여 주는 일에는 주문을 바꿀 이유가 없어요. 정해진 도움말 하나라면 고정된 처리로 충분해요."} },
-  { slug: "workflow", title: "워크플로우 설계", summary: "승인을 기다리거나 재시도해도 같은 요청이 두 번 처리되지 않게 해요.", project: "support", extra: "workflow",
+  { slug: "workflow", version: "v0.8", lab: "08-hitl-workflows", title: "워크플로우 설계", summary: "승인을 기다리거나 재시도해도 같은 요청이 두 번 처리되지 않게 해요.", project: "support", extra: "workflow",
     quiz: {question: "접수를 요청한 뒤 응답이 끊겼어요. 다음 행동은?", options: ["기존 요청 번호로 처리 결과를 확인한다", "새 요청 번호를 만들어 즉시 다시 접수한다", "바로 실패로 처리하고 고객에게 알린다"], correct: 0, why: "응답을 받지 못해도 상대 시스템에서는 접수가 끝났을 수 있어요. 결과가 불명확하면 확인 전까지 후속 처리를 멈춰요."} },
-  { slug: "enterprise", title: "기업 환경과 보안", summary: "내부망과 외부 API 사이에서 데이터가 이동할 수 있는 범위를 설계해요.", project: "intranet", extra: "security",
+  { slug: "enterprise", version: "v0.9", lab: "09-enterprise-security", title: "기업 환경과 보안", summary: "내부망과 외부 API 사이에서 데이터가 이동할 수 있는 범위를 설계해요.", project: "intranet", extra: "security",
     quiz: {question: "회사 정책상 원문과 처리 기록의 외부 전송이 금지돼요. 모델만 사내에 두면 충분할까요?", options: ["모델 위치만 확인한다", "로그는 전송해도 된다", "검색·저장·로그의 목적지도 함께 확인한다"], correct: 2, why: "모델에 보내는 입력 외에도 검색어, 오류 메시지, 기록에 원문이 남을 수 있어요. 각 단계에서 경계를 확인해요."} },
-  { slug: "operations", title: "AX 서비스 운영", summary: "오류와 비용을 비교하고 자동화를 멈추거나 되돌릴 기준을 정해요.", project: "support", extra: "operations",
+  { slug: "operations", version: "v1.0", lab: "10-llmops-operations", title: "AX 서비스 운영", summary: "오류와 비용을 비교하고 자동화를 멈추거나 되돌릴 기준을 정해요.", project: "support", extra: "operations",
     quiz: {question: "담당자 시간이 둘 다 36분이에요. 오안내 0건이 목표라면 어떤 설정을 다음 검증에 쓸까요?", options: ["오안내 1건, 자동 10건", "오안내 0건, 자동 8건", "자동 건수가 같아질 때까지 기준을 완화한다"], correct: 1, why: "처리량이 높아도 정정 시간이 늘어나면 이득이 없어요. 목표를 만족한 설정도 새로운 문의로 재검증해야 해요."} },
 ];
 export const axNumber = (index: number) => String(index + 1).padStart(2, "0");

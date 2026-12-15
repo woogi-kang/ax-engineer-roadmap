@@ -1,0 +1,141 @@
+"""Starter skeleton for Lab 08: AX Desk v0.8 Durable HITL Workflow Engine.
+
+Fill in the TODOs below and run:
+    AX_LAB_TARGET=starter pytest 08-hitl-workflows/tests
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any, Callable
+
+CreateReturnFn = Callable[[str, str, dict[str, Any]], str]
+NotifyOrRefundFn = Callable[[str, str, dict[str, Any]], None]
+CompensateFn = Callable[[str, str, str], str]
+
+
+@dataclass(frozen=True)
+class ActionResult:
+    action_key: str
+    ticket_id: str
+    receipt_id: str | None
+    state: str
+    replayed: bool
+    version: int
+    error: str | None = None
+    compensation_id: str | None = None
+
+
+@dataclass(frozen=True)
+class ApprovalDecision:
+    action_key: str
+    ticket_id: str
+    decision: str
+    reviewer_id: str
+    reason: str
+    approved_version: int
+    decided_at: str
+
+
+def _default_create_return(action_key: str, ticket_id: str, payload: dict[str, Any]) -> str:
+    return f"B-{ticket_id}-{action_key}"
+
+
+def _default_compensate(receipt_id: str, ticket_id: str, reason: str) -> str:
+    return f"COMP-{receipt_id}"
+
+
+class DurableWorkflowEngine:
+    """SQLite-backed durable HITL workflow engine with idempotency & compensation.
+
+    TODO:
+    1. Initialize SQLite tables (`workflows`, `approval_events`, `state_history`)
+       so state survives process restarts.
+    2. Implement `submit_action(...)`:
+       - If `action_key` already exists in SQLite, return the stored result with
+         `replayed=True` without calling `create_return_fn` again.
+       - If `requires_approval=True`, persist a `PENDING_APPROVAL` checkpoint and return.
+       - If `requires_approval=False`, execute immediately and persist `COMPLETED`
+         (or `COMPENSATION_REQUIRED` / `COMPENSATED` on downstream failure).
+    3. Implement `record_decision(...)`:
+       - Validate `decision in {"approve", "reject"}` and non-empty `reviewer_id`.
+       - Transition `PENDING_APPROVAL` -> `APPROVED` (with `approved_version = request_version`)
+         or `REJECTED`, and record an immutable event in `approval_events`.
+    4. Implement `update_request_payload(...)`:
+       - Update payload, increment `request_version`, and reset `APPROVED` back to
+         `PENDING_APPROVAL` so stale approvals cannot execute.
+    5. Implement `resume_action(...)`:
+       - If already `COMPLETED` or `COMPENSATED`, return existing result with `replayed=True`.
+       - Enforce atomic transition from `APPROVED` where `approved_version == request_version`.
+       - Commit `receipt_id` immediately after `create_return_fn` succeeds; if
+         `simulate_response_drop=True`, raise `ConnectionError` AFTER commit.
+       - If `notify_or_refund_fn` raises an exception, mark `COMPENSATION_REQUIRED`
+         and run idempotent compensation when `auto_compensate=True`.
+    6. Implement `compensate(...)`, `lookup_action(...)`, and `get_state_history(...)`.
+    """
+
+    def __init__(
+        self,
+        db_path: str | Path = ":memory:",
+        *,
+        create_return_fn: CreateReturnFn | None = None,
+        notify_or_refund_fn: NotifyOrRefundFn | None = None,
+        compensate_fn: CompensateFn | None = None,
+    ) -> None:
+        self.db_path = str(db_path)
+        self._create_return_fn = create_return_fn or _default_create_return
+        self._notify_or_refund_fn = notify_or_refund_fn
+        self._compensate_fn = compensate_fn or _default_compensate
+        raise NotImplementedError("Lab 08 starter TODO: implement DurableWorkflowEngine.__init__()")
+
+    def close(self) -> None:
+        raise NotImplementedError("Lab 08 starter TODO: implement close()")
+
+    def submit_action(
+        self,
+        action_key: str,
+        ticket_id: str,
+        payload: dict[str, Any],
+        *,
+        requires_approval: bool = True,
+        version: int = 1,
+        simulate_response_drop: bool = False,
+        auto_compensate: bool = False,
+    ) -> ActionResult:
+        raise NotImplementedError("Lab 08 starter TODO: implement submit_action()")
+
+    def record_decision(
+        self,
+        action_key: str,
+        *,
+        decision: str,
+        reviewer_id: str,
+        reason: str = "",
+    ) -> ApprovalDecision:
+        raise NotImplementedError("Lab 08 starter TODO: implement record_decision()")
+
+    def update_request_payload(
+        self,
+        action_key: str,
+        new_payload: dict[str, Any],
+    ) -> int:
+        raise NotImplementedError("Lab 08 starter TODO: implement update_request_payload()")
+
+    def resume_action(
+        self,
+        action_key: str,
+        *,
+        simulate_response_drop: bool = False,
+        auto_compensate: bool = False,
+    ) -> ActionResult:
+        raise NotImplementedError("Lab 08 starter TODO: implement resume_action()")
+
+    def compensate(self, action_key: str) -> ActionResult:
+        raise NotImplementedError("Lab 08 starter TODO: implement compensate()")
+
+    def lookup_action(self, action_key: str) -> ActionResult | None:
+        raise NotImplementedError("Lab 08 starter TODO: implement lookup_action()")
+
+    def get_state_history(self, action_key: str) -> list[str]:
+        raise NotImplementedError("Lab 08 starter TODO: implement get_state_history()")

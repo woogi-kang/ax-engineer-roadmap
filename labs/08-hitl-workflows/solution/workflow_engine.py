@@ -1,0 +1,453 @@
+"""Reference production implementation for Lab 08: AX Desk v0.8 Durable HITL Workflow Engine."""
+
+from __future__ import annotations
+
+import json
+import sqlite3
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Callable
+
+CreateReturnFn = Callable[[str, str, dict[str, Any]], str]
+NotifyOrRefundFn = Callable[[str, str, dict[str, Any]], None]
+CompensateFn = Callable[[str, str, str], str]
+
+STATE_PENDING_APPROVAL = "PENDING_APPROVAL"
+STATE_APPROVED = "APPROVED"
+STATE_REJECTED = "REJECTED"
+STATE_IN_PROGRESS = "IN_PROGRESS"
+STATE_COMPLETED = "COMPLETED"
+STATE_COMPENSATION_REQUIRED = "COMPENSATION_REQUIRED"
+STATE_COMPENSATED = "COMPENSATED"
+
+
+@dataclass(frozen=True)
+class ActionResult:
+    action_key: str
+    ticket_id: str
+    receipt_id: str | None
+    state: str
+    replayed: bool
+    version: int
+    error: str | None = None
+    compensation_id: str | None = None
+
+
+@dataclass(frozen=True)
+class ApprovalDecision:
+    action_key: str
+    ticket_id: str
+    decision: str
+    reviewer_id: str
+    reason: str
+    approved_version: int
+    decided_at: str
+
+
+def _utc_now() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+def _default_create_return(action_key: str, ticket_id: str, payload: dict[str, Any]) -> str:
+    return f"B-{ticket_id}-{action_key}"
+
+
+def _default_compensate(receipt_id: str, ticket_id: str, reason: str) -> str:
+    return f"COMP-{receipt_id}"
+
+
+class DurableWorkflowEngine:
+    """SQLite-backed durable HITL workflow engine with idempotency & compensation."""
+
+    def __init__(
+        self,
+        db_path: str | Path = ":memory:",
+        *,
+        create_return_fn: CreateReturnFn | None = None,
+        notify_or_refund_fn: NotifyOrRefundFn | None = None,
+        compensate_fn: CompensateFn | None = None,
+    ) -> None:
+        self.db_path = str(db_path)
+        self._create_return_fn = create_return_fn or _default_create_return
+        self._notify_or_refund_fn = notify_or_refund_fn
+        self._compensate_fn = compensate_fn or _default_compensate
+        self._conn = sqlite3.connect(self.db_path)
+        self._conn.row_factory = sqlite3.Row
+        self._init_schema()
+
+    def _init_schema(self) -> None:
+        with self._conn:
+            self._conn.executescript(
+                """
+                CREATE TABLE IF NOT EXISTS workflows (
+                    action_key TEXT PRIMARY KEY,
+                    ticket_id TEXT NOT NULL,
+                    payload_json TEXT NOT NULL,
+                    state TEXT NOT NULL,
+                    request_version INTEGER NOT NULL,
+                    approved_version INTEGER,
+                    receipt_id TEXT,
+                    compensation_id TEXT,
+                    error TEXT,
+                    updated_at TEXT NOT NULL
+                );
+
+                CREATE TABLE IF NOT EXISTS approval_events (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    action_key TEXT NOT NULL,
+                    ticket_id TEXT NOT NULL,
+                    decision TEXT NOT NULL,
+                    reviewer_id TEXT NOT NULL,
+                    reason TEXT NOT NULL,
+                    approved_version INTEGER NOT NULL,
+                    decided_at TEXT NOT NULL
+                );
+
+                CREATE TABLE IF NOT EXISTS state_history (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    action_key TEXT NOT NULL,
+                    state TEXT NOT NULL,
+                    recorded_at TEXT NOT NULL
+                );
+                """
+            )
+
+    def close(self) -> None:
+        self._conn.close()
+
+    def _record_state(self, action_key: str, state: str) -> None:
+        self._conn.execute(
+            "INSERT INTO state_history (action_key, state, recorded_at) VALUES (?, ?, ?)",
+            (action_key, state, _utc_now()),
+        )
+
+    def _row_to_result(self, row: sqlite3.Row, *, replayed: bool) -> ActionResult:
+        return ActionResult(
+            action_key=row["action_key"],
+            ticket_id=row["ticket_id"],
+            receipt_id=row["receipt_id"],
+            state=row["state"],
+            replayed=replayed,
+            version=row["request_version"],
+            error=row["error"],
+            compensation_id=row["compensation_id"],
+        )
+
+    def _fetch_row(self, action_key: str) -> sqlite3.Row | None:
+        return self._conn.execute(
+            "SELECT * FROM workflows WHERE action_key = ?",
+            (action_key,),
+        ).fetchone()
+
+    def submit_action(
+        self,
+        action_key: str,
+        ticket_id: str,
+        payload: dict[str, Any],
+        *,
+        requires_approval: bool = True,
+        version: int = 1,
+        simulate_response_drop: bool = False,
+        auto_compensate: bool = False,
+    ) -> ActionResult:
+        if not action_key.strip():
+            raise ValueError("action_key must not be empty")
+        if not ticket_id.strip():
+            raise ValueError("ticket_id must not be empty")
+
+        existing = self._fetch_row(action_key)
+        if existing is not None:
+            if existing["ticket_id"] != ticket_id:
+                raise ValueError(
+                    f"Idempotency key conflict: {action_key} belongs to {existing['ticket_id']}, not {ticket_id}"
+                )
+            return self._row_to_result(existing, replayed=True)
+
+        payload_json = json.dumps(payload, ensure_ascii=False, sort_keys=True)
+        now = _utc_now()
+        initial_state = STATE_PENDING_APPROVAL if requires_approval else STATE_APPROVED
+        approved_version = None if requires_approval else version
+
+        with self._conn:
+            self._conn.execute(
+                """
+                INSERT INTO workflows (
+                    action_key, ticket_id, payload_json, state,
+                    request_version, approved_version, receipt_id,
+                    compensation_id, error, updated_at
+                ) VALUES (?, ?, ?, ?, ?, ?, NULL, NULL, NULL, ?)
+                """,
+                (
+                    action_key,
+                    ticket_id,
+                    payload_json,
+                    initial_state,
+                    version,
+                    approved_version,
+                    now,
+                ),
+            )
+            self._record_state(action_key, initial_state)
+
+        if requires_approval:
+            row = self._fetch_row(action_key)
+            assert row is not None
+            return self._row_to_result(row, replayed=False)
+
+        return self.resume_action(
+            action_key,
+            simulate_response_drop=simulate_response_drop,
+            auto_compensate=auto_compensate,
+        )
+
+    def record_decision(
+        self,
+        action_key: str,
+        *,
+        decision: str,
+        reviewer_id: str,
+        reason: str = "",
+    ) -> ApprovalDecision:
+        if decision not in {"approve", "reject"}:
+            raise ValueError(f"decision must be 'approve' or 'reject', got {decision!r}")
+        if not reviewer_id.strip():
+            raise ValueError("reviewer_id must not be empty")
+
+        row = self._fetch_row(action_key)
+        if row is None:
+            raise KeyError(f"Unknown action_key: {action_key}")
+        if row["state"] != STATE_PENDING_APPROVAL:
+            raise ValueError(
+                f"Cannot record decision for {action_key} in state {row['state']}"
+            )
+
+        now = _utc_now()
+        next_state = STATE_APPROVED if decision == "approve" else STATE_REJECTED
+        approved_version = row["request_version"] if decision == "approve" else 0
+        error_msg = None if decision == "approve" else (reason or "rejected_by_reviewer")
+
+        with self._conn:
+            self._conn.execute(
+                """
+                UPDATE workflows
+                SET state = ?, approved_version = ?, error = ?, updated_at = ?
+                WHERE action_key = ? AND state = ?
+                """,
+                (
+                    next_state,
+                    approved_version if decision == "approve" else None,
+                    error_msg,
+                    now,
+                    action_key,
+                    STATE_PENDING_APPROVAL,
+                ),
+            )
+            self._conn.execute(
+                """
+                INSERT INTO approval_events (
+                    action_key, ticket_id, decision, reviewer_id,
+                    reason, approved_version, decided_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    action_key,
+                    row["ticket_id"],
+                    decision,
+                    reviewer_id.strip(),
+                    reason,
+                    approved_version,
+                    now,
+                ),
+            )
+            self._record_state(action_key, next_state)
+
+        return ApprovalDecision(
+            action_key=action_key,
+            ticket_id=row["ticket_id"],
+            decision=decision,
+            reviewer_id=reviewer_id.strip(),
+            reason=reason,
+            approved_version=approved_version,
+            decided_at=now,
+        )
+
+    def update_request_payload(
+        self,
+        action_key: str,
+        new_payload: dict[str, Any],
+    ) -> int:
+        row = self._fetch_row(action_key)
+        if row is None:
+            raise KeyError(f"Unknown action_key: {action_key}")
+        if row["state"] in {STATE_IN_PROGRESS, STATE_COMPLETED, STATE_COMPENSATED}:
+            raise ValueError(f"Cannot modify payload in terminal/active state {row['state']}")
+
+        new_version = int(row["request_version"]) + 1
+        payload_json = json.dumps(new_payload, ensure_ascii=False, sort_keys=True)
+        now = _utc_now()
+
+        with self._conn:
+            self._conn.execute(
+                """
+                UPDATE workflows
+                SET payload_json = ?, request_version = ?, state = ?, updated_at = ?
+                WHERE action_key = ?
+                """,
+                (payload_json, new_version, STATE_PENDING_APPROVAL, now, action_key),
+            )
+            self._record_state(action_key, STATE_PENDING_APPROVAL)
+
+        return new_version
+
+    def resume_action(
+        self,
+        action_key: str,
+        *,
+        simulate_response_drop: bool = False,
+        auto_compensate: bool = False,
+    ) -> ActionResult:
+        row = self._fetch_row(action_key)
+        if row is None:
+            raise KeyError(f"Unknown action_key: {action_key}")
+
+        # Idempotent replay for already-committed terminal states
+        if row["state"] in {STATE_COMPLETED, STATE_COMPENSATED}:
+            return self._row_to_result(row, replayed=True)
+
+        if row["state"] == STATE_REJECTED:
+            raise ValueError(f"Action {action_key} was rejected and cannot be resumed")
+
+        if row["state"] == STATE_COMPENSATION_REQUIRED:
+            if auto_compensate:
+                return self.compensate(action_key)
+            return self._row_to_result(row, replayed=True)
+
+        if row["state"] != STATE_APPROVED:
+            raise ValueError(
+                f"Action {action_key} is in state {row['state']}, expected {STATE_APPROVED}"
+            )
+
+        if row["approved_version"] != row["request_version"]:
+            raise ValueError(
+                f"Stale approval for {action_key}: approved_version={row['approved_version']} "
+                f"!= request_version={row['request_version']}"
+            )
+
+        # Optimistic concurrency guard: only one caller wins APPROVED -> IN_PROGRESS
+        now = _utc_now()
+        with self._conn:
+            cur = self._conn.execute(
+                """
+                UPDATE workflows
+                SET state = ?, updated_at = ?
+                WHERE action_key = ?
+                  AND state = ?
+                  AND approved_version = request_version
+                """,
+                (STATE_IN_PROGRESS, now, action_key, STATE_APPROVED),
+            )
+            if cur.rowcount != 1:
+                raise RuntimeError(f"Concurrent or stale transition detected for {action_key}")
+            self._record_state(action_key, STATE_IN_PROGRESS)
+
+        payload = json.loads(row["payload_json"])
+        ticket_id = row["ticket_id"]
+
+        # Step 1: Create return and commit receipt_id durably BEFORE downstream steps
+        receipt_id = self._create_return_fn(action_key, ticket_id, payload)
+        with self._conn:
+            self._conn.execute(
+                "UPDATE workflows SET receipt_id = ?, updated_at = ? WHERE action_key = ?",
+                (receipt_id, _utc_now(), action_key),
+            )
+
+        # Step 2: Optional downstream notification / refund step
+        if self._notify_or_refund_fn is not None:
+            try:
+                self._notify_or_refund_fn(receipt_id, ticket_id, payload)
+            except Exception as exc:  # noqa: BLE001 - intentional partial-failure capture
+                err_msg = f"downstream_failed: {exc}"
+                with self._conn:
+                    self._conn.execute(
+                        """
+                        UPDATE workflows
+                        SET state = ?, error = ?, updated_at = ?
+                        WHERE action_key = ?
+                        """,
+                        (STATE_COMPENSATION_REQUIRED, err_msg, _utc_now(), action_key),
+                    )
+                    self._record_state(action_key, STATE_COMPENSATION_REQUIRED)
+                if auto_compensate:
+                    return self.compensate(action_key)
+                failed_row = self._fetch_row(action_key)
+                assert failed_row is not None
+                return self._row_to_result(failed_row, replayed=False)
+
+        # Step 3: Mark COMPLETED durably
+        with self._conn:
+            self._conn.execute(
+                """
+                UPDATE workflows
+                SET state = ?, error = NULL, updated_at = ?
+                WHERE action_key = ?
+                """,
+                (STATE_COMPLETED, _utc_now(), action_key),
+            )
+            self._record_state(action_key, STATE_COMPLETED)
+
+        # Simulate network drop AFTER server has durably committed B-71
+        if simulate_response_drop:
+            raise ConnectionError(
+                f"Simulated network drop after committing receipt {receipt_id} for {action_key}"
+            )
+
+        done_row = self._fetch_row(action_key)
+        assert done_row is not None
+        return self._row_to_result(done_row, replayed=False)
+
+    def compensate(self, action_key: str) -> ActionResult:
+        row = self._fetch_row(action_key)
+        if row is None:
+            raise KeyError(f"Unknown action_key: {action_key}")
+
+        if row["state"] == STATE_COMPENSATED:
+            return self._row_to_result(row, replayed=True)
+
+        if row["state"] != STATE_COMPENSATION_REQUIRED:
+            raise ValueError(
+                f"Cannot compensate {action_key} in state {row['state']}"
+            )
+
+        receipt_id = row["receipt_id"]
+        if not receipt_id:
+            raise ValueError(f"No receipt_id recorded for {action_key}")
+
+        comp_id = self._compensate_fn(receipt_id, row["ticket_id"], row["error"] or "")
+        with self._conn:
+            self._conn.execute(
+                """
+                UPDATE workflows
+                SET state = ?, compensation_id = ?, updated_at = ?
+                WHERE action_key = ?
+                """,
+                (STATE_COMPENSATED, comp_id, _utc_now(), action_key),
+            )
+            self._record_state(action_key, STATE_COMPENSATED)
+
+        comp_row = self._fetch_row(action_key)
+        assert comp_row is not None
+        return self._row_to_result(comp_row, replayed=False)
+
+    def lookup_action(self, action_key: str) -> ActionResult | None:
+        row = self._fetch_row(action_key)
+        if row is None:
+            return None
+        return self._row_to_result(row, replayed=True)
+
+    def get_state_history(self, action_key: str) -> list[str]:
+        rows = self._conn.execute(
+            "SELECT state FROM state_history WHERE action_key = ? ORDER BY id ASC",
+            (action_key,),
+        ).fetchall()
+        return [str(r["state"]) for r in rows]
