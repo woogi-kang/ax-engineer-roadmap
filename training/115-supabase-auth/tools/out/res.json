@@ -1,484 +1,815 @@
 {
- "versions": {
-  "next": "16.5.1",
-  "react": "19.3.1",
-  "@supabase/supabase-js": "2.120.0",
-  "@supabase/ssr": "0.12.7",
-  "supabase CLI": "3.6.0",
-  "typescript": "5.9.3",
-  "prettier": "3.10.3",
-  "node": "26.14.0",
-  "postgres": "17"
+ "files": {
+  "s114": {
+   "data/orders.ts": "import { readFile, writeFile } from \"node:fs/promises\";\nimport path from \"node:path\";\nimport { getMenus } from \"./menus\";\n\nexport type OrderItem = {\n  menuId: number;\n  name: string;\n  price: number;\n  qty: number;\n};\n\nexport type OrderStatus = \"준비 중\" | \"완료\";\n\nexport type Order = {\n  id: number;\n  customer: string;\n  items: OrderItem[];\n  total: number;\n  status: OrderStatus;\n  createdAt: string;\n};\n\nconst FILE = path.join(process.cwd(), \"data\", \"orders.json\");\n\nexport async function getOrders(): Promise<Order[]> {\n  const text = await readFile(FILE, \"utf8\");\n  return JSON.parse(text);\n}\n\nasync function saveOrders(orders: Order[]) {\n  await writeFile(FILE, JSON.stringify(orders, null, 2));\n}\n\nexport class OrderError extends Error {}\n\nexport async function addOrder(\n  customer: string,\n  lines: { menuId: number; qty: number }[],\n): Promise<Order> {\n  const menus = await getMenus();\n  const items: OrderItem[] = lines.map(({ menuId, qty }) => {\n    const menu = menus.find((m) => m.id === menuId);\n    if (!menu) {\n      throw new OrderError(`${menuId}번 메뉴는 없어요`);\n    }\n    if (menu.soldOut) {\n      throw new OrderError(`${menu.name}는 지금 품절이에요`);\n    }\n    return { menuId, name: menu.name, price: menu.price, qty };\n  });\n\n  const orders = await getOrders();\n  const order: Order = {\n    id: Math.max(0, ...orders.map((o) => o.id)) + 1,\n    customer,\n    items,\n    total: items.reduce((sum, i) => sum + i.price * i.qty, 0),\n    status: \"준비 중\",\n    createdAt: new Date().toISOString(),\n  };\n  await saveOrders([...orders, order]);\n  return order;\n}\n\nexport async function updateOrderStatus(\n  id: number,\n  status: OrderStatus,\n): Promise<Order | undefined> {\n  const orders = await getOrders();\n  const order = orders.find((o) => o.id === id);\n  if (!order) {\n    return undefined;\n  }\n  order.status = status;\n  await saveOrders(orders);\n  return order;\n}\n\nexport async function deleteOrder(id: number): Promise<boolean> {\n  const orders = await getOrders();\n  const rest = orders.filter((o) => o.id !== id);\n  if (rest.length === orders.length) {\n    return false;\n  }\n  await saveOrders(rest);\n  return true;\n}\n",
+   "app/cart/actions.ts": "\"use server\";\n\nimport { z } from \"zod\";\nimport { addOrder, OrderError } from \"@/data/orders\";\n\nconst OrderSchema = z.object({\n  customer: z.string().trim().min(1, \"주문하는 분 이름을 적어 주세요\"),\n  items: z\n    .array(\n      z.object({\n        menuId: z.number().int(),\n        qty: z.number().int().positive(),\n      }),\n    )\n    .min(1, \"장바구니가 비어 있어요\"),\n});\n\nexport type OrderFormState = {\n  message: string;\n  orderId?: number;\n  errors?: {\n    customer?: string[];\n    items?: string[];\n  };\n  customer?: string;\n};\n\nexport async function placeOrder(\n  prevState: OrderFormState,\n  formData: FormData,\n): Promise<OrderFormState> {\n  const customer = String(formData.get(\"customer\") ?? \"\");\n  const result = OrderSchema.safeParse({\n    customer,\n    items: JSON.parse(String(formData.get(\"items\") ?? \"[]\")),\n  });\n\n  if (!result.success) {\n    return {\n      message: \"주문 내용을 확인해 주세요\",\n      errors: z.flattenError(result.error).fieldErrors,\n      customer,\n    };\n  }\n\n  try {\n    const order = await addOrder(result.data.customer, result.data.items);\n    return { message: `${order.id}번 주문을 받았어요`, orderId: order.id };\n  } catch (error) {\n    if (error instanceof OrderError) {\n      return { message: error.message, customer };\n    }\n    throw error;\n  }\n}\n",
+   "components/OrderForm.tsx": "\"use client\";\n\nimport Link from \"next/link\";\nimport { useActionState, useEffect } from \"react\";\nimport { placeOrder, type OrderFormState } from \"@/app/cart/actions\";\nimport { useCartStore } from \"./CartStoreProvider\";\n\nconst initialState: OrderFormState = { message: \"\" };\n\nexport default function OrderForm() {\n  const items = useCartStore((s) => s.items);\n  const clear = useCartStore((s) => s.clear);\n  const [state, formAction, pending] = useActionState(placeOrder, initialState);\n\n  useEffect(() => {\n    if (state.orderId) {\n      clear();\n    }\n  }, [state.orderId, clear]);\n\n  if (state.orderId) {\n    return (\n      <div className=\"mt-6\">\n        <p className=\"text-xl font-bold text-amber-900\">{state.message}</p>\n        <Link\n          href=\"/orders\"\n          className=\"mt-2 inline-block text-amber-800 underline\"\n        >\n          주문 현황 보기\n        </Link>\n      </div>\n    );\n  }\n\n  return (\n    <form action={formAction} className=\"mt-6 space-y-3\">\n      <input\n        type=\"hidden\"\n        name=\"items\"\n        value={JSON.stringify(\n          items.map((i) => ({ menuId: i.menuId, qty: i.qty })),\n        )}\n      />\n      <input\n        name=\"customer\"\n        placeholder=\"주문하는 분 이름\"\n        defaultValue={state.customer}\n        className=\"rounded-lg border border-amber-300 bg-white px-4 py-2\"\n      />\n      {state.errors?.customer && (\n        <p className=\"text-sm text-red-700\">{state.errors.customer[0]}</p>\n      )}\n      {state.errors?.items && (\n        <p className=\"text-sm text-red-700\">{state.errors.items[0]}</p>\n      )}\n      <button\n        disabled={pending}\n        className=\"ml-3 rounded-lg bg-amber-700 px-4 py-2 font-bold text-white disabled:bg-gray-400\"\n      >\n        {pending ? \"주문하는 중...\" : \"주문하기\"}\n      </button>\n      {state.message && !state.errors && (\n        <p className=\"text-red-700\">{state.message}</p>\n      )}\n    </form>\n  );\n}\n",
+   ".env.example": "# 메뉴 서버 주소 (서버에서만 읽어요)\nMENU_API_URL=http://localhost:8000\n\n# 가게 전화번호 (브라우저에도 보여요)\nNEXT_PUBLIC_SHOP_PHONE=02-123-4567\n\n# Supabase 데이터베이스 연결 문자열 (서버에서만 읽어요, NEXT_PUBLIC_을 붙이지 않아요)\n# Supabase 대시보드 > Connect > Transaction pooler 값을 넣고 [YOUR-PASSWORD]를 바꿔요\nDATABASE_URL=postgresql://postgres.[PROJECT-REF]:[YOUR-PASSWORD]@[POOLER-HOST]:6543/postgres\n",
+   "lib/db.ts": "import \"server-only\";\nimport { Pool } from \"pg\";\n\nconst connectionString = process.env.DATABASE_URL;\n\nif (!connectionString) {\n  throw new Error(\"DATABASE_URL이 없어요. .env.local을 확인하세요.\");\n}\n\n// dev 서버는 파일을 고칠 때마다 이 파일을 다시 읽어요.\n// 그때마다 연결 묶음(Pool)을 새로 만들지 않게 globalThis에 하나만 둬요.\nconst globalForDb = globalThis as unknown as { pool?: Pool };\n\nexport const pool = globalForDb.pool ?? new Pool({ connectionString, max: 5 });\n\nif (process.env.NODE_ENV !== \"production\") {\n  globalForDb.pool = pool;\n}\n"
+  },
+  "s115": {
+   "data/orders.ts": "import \"server-only\";\nimport { pool } from \"@/lib/db\";\nimport { getMenus } from \"./menus\";\n\nexport type OrderItem = {\n  menuId: number;\n  name: string;\n  price: number;\n  qty: number;\n};\n\nexport type OrderStatus = \"준비 중\" | \"완료\";\n\nexport type Order = {\n  id: number;\n  customer: string;\n  items: OrderItem[];\n  total: number;\n  status: OrderStatus;\n  createdAt: string;\n};\n\ntype OrderRow = {\n  id: number;\n  customer: string;\n  items: OrderItem[];\n  total: number;\n  status: OrderStatus;\n  created_at: Date;\n};\n\nconst COLUMNS = \"id, customer, items, total, status, created_at\";\n\nfunction toOrder(row: OrderRow): Order {\n  return {\n    id: row.id,\n    customer: row.customer,\n    items: row.items,\n    total: row.total,\n    status: row.status,\n    createdAt: row.created_at.toISOString(),\n  };\n}\n\nexport async function getOrders(): Promise<Order[]> {\n  const { rows } = await pool.query<OrderRow>(\n    `select ${COLUMNS} from orders order by id`,\n  );\n  return rows.map(toOrder);\n}\n\n// userId는 폼이 아니라 로그인 토큰(getClaims의 sub)에서 꺼낸 값만 넘겨요.\nexport async function getMyOrders(userId: string): Promise<Order[]> {\n  const { rows } = await pool.query<OrderRow>(\n    `select ${COLUMNS} from orders where user_id = $1 order by id desc`,\n    [userId],\n  );\n  return rows.map(toOrder);\n}\n\nexport class OrderError extends Error {}\n\nexport async function addOrder(\n  customer: string,\n  lines: { menuId: number; qty: number }[],\n  userId: string | null = null,\n): Promise<Order> {\n  const menus = await getMenus();\n  const items: OrderItem[] = lines.map(({ menuId, qty }) => {\n    const menu = menus.find((m) => m.id === menuId);\n    if (!menu) {\n      throw new OrderError(`${menuId}번 메뉴는 없어요`);\n    }\n    if (menu.soldOut) {\n      throw new OrderError(`${menu.name}는 지금 품절이에요`);\n    }\n    return { menuId, name: menu.name, price: menu.price, qty };\n  });\n  const total = items.reduce((sum, i) => sum + i.price * i.qty, 0);\n\n  const { rows } = await pool.query<OrderRow>(\n    `insert into orders (user_id, customer, items, total)\n     values ($1, $2, $3, $4)\n     returning ${COLUMNS}`,\n    [userId, customer, JSON.stringify(items), total],\n  );\n  return toOrder(rows[0]);\n}\n\nexport async function updateOrderStatus(\n  id: number,\n  status: OrderStatus,\n): Promise<Order | undefined> {\n  const { rows } = await pool.query<OrderRow>(\n    `update orders set status = $2 where id = $1 returning ${COLUMNS}`,\n    [id, status],\n  );\n  return rows[0] ? toOrder(rows[0]) : undefined;\n}\n\nexport async function deleteOrder(id: number): Promise<boolean> {\n  const { rowCount } = await pool.query(\"delete from orders where id = $1\", [id]);\n  return (rowCount ?? 0) > 0;\n}\n",
+   "app/cart/actions.ts": "\"use server\";\n\nimport { z } from \"zod\";\nimport { addOrder, OrderError } from \"@/data/orders\";\nimport { createClient } from \"@/lib/supabase/server\";\n\nconst OrderSchema = z.object({\n  customer: z.string().trim().min(1, \"주문하는 분 이름을 적어 주세요\"),\n  items: z\n    .array(\n      z.object({\n        menuId: z.number().int(),\n        qty: z.number().int().positive(),\n      }),\n    )\n    .min(1, \"장바구니가 비어 있어요\"),\n});\n\nexport type OrderFormState = {\n  message: string;\n  orderId?: number;\n  errors?: {\n    customer?: string[];\n    items?: string[];\n  };\n  customer?: string;\n};\n\nexport async function placeOrder(\n  prevState: OrderFormState,\n  formData: FormData,\n): Promise<OrderFormState> {\n  const customer = String(formData.get(\"customer\") ?? \"\");\n  const result = OrderSchema.safeParse({\n    customer,\n    items: JSON.parse(String(formData.get(\"items\") ?? \"[]\")),\n  });\n\n  if (!result.success) {\n    return {\n      message: \"주문 내용을 확인해 주세요\",\n      errors: z.flattenError(result.error).fieldErrors,\n      customer,\n    };\n  }\n\n  const supabase = await createClient();\n  const { data } = await supabase.auth.getClaims();\n  const userId = data?.claims?.sub;\n  if (!userId) {\n    return { message: \"로그인하고 주문해 주세요\", customer };\n  }\n\n  try {\n    const order = await addOrder(\n      result.data.customer,\n      result.data.items,\n      userId,\n    );\n    return { message: `${order.id}번 주문을 받았어요`, orderId: order.id };\n  } catch (error) {\n    if (error instanceof OrderError) {\n      return { message: error.message, customer };\n    }\n    throw error;\n  }\n}\n",
+   ".env.example": "# 메뉴 서버 주소 (서버에서만 읽어요)\nMENU_API_URL=http://localhost:8000\n\n# 가게 전화번호 (브라우저에도 보여요)\nNEXT_PUBLIC_SHOP_PHONE=02-123-4567\n\n# Supabase 데이터베이스 연결 문자열 (서버에서만 읽어요, NEXT_PUBLIC_을 붙이지 않아요)\n# Supabase 대시보드 > Connect > Transaction pooler 값을 넣고 [YOUR-PASSWORD]를 바꿔요\nDATABASE_URL=postgresql://postgres.[PROJECT-REF]:[YOUR-PASSWORD]@[POOLER-HOST]:6543/postgres\n\n# Supabase 프로젝트 주소와 publishable 키 (브라우저에 보여도 되는 값이에요)\n# Supabase 대시보드 > Connect > App Frameworks에서 복사해요\nNEXT_PUBLIC_SUPABASE_URL=https://[PROJECT-REF].supabase.co\nNEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...\n",
+   "lib/supabase/server.ts": "import { createServerClient } from \"@supabase/ssr\";\nimport { cookies } from \"next/headers\";\nimport { connection } from \"next/server\";\n\nexport async function createClient() {\n  // 로그인 정보는 요청마다 달라요. 미리 그려 두지 말고 요청이 올 때 만들어요.\n  await connection();\n  const cookieStore = await cookies();\n\n  return createServerClient(\n    process.env.NEXT_PUBLIC_SUPABASE_URL!,\n    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,\n    {\n      cookies: {\n        getAll() {\n          return cookieStore.getAll();\n        },\n        setAll(cookiesToSet) {\n          try {\n            cookiesToSet.forEach(({ name, value, options }) =>\n              cookieStore.set(name, value, options),\n            );\n          } catch {\n            // 서버 컴포넌트에서는 쿠키를 못 써요. proxy.ts가 세션을 새로 고쳐요.\n          }\n        },\n      },\n    },\n  );\n}\n",
+   "lib/supabase/proxy.ts": "import { createServerClient } from \"@supabase/ssr\";\nimport { NextResponse, type NextRequest } from \"next/server\";\n\nexport async function updateSession(request: NextRequest) {\n  let supabaseResponse = NextResponse.next({ request });\n\n  const supabase = createServerClient(\n    process.env.NEXT_PUBLIC_SUPABASE_URL!,\n    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,\n    {\n      cookies: {\n        getAll() {\n          return request.cookies.getAll();\n        },\n        setAll(cookiesToSet, headers) {\n          cookiesToSet.forEach(({ name, value }) =>\n            request.cookies.set(name, value),\n          );\n          supabaseResponse = NextResponse.next({ request });\n          cookiesToSet.forEach(({ name, value, options }) =>\n            supabaseResponse.cookies.set(name, value, options),\n          );\n          Object.entries(headers).forEach(([key, value]) =>\n            supabaseResponse.headers.set(key, value),\n          );\n        },\n      },\n    },\n  );\n\n  // createServerClient와 getClaims 사이에는 다른 코드를 넣지 않아요.\n  const { data } = await supabase.auth.getClaims();\n  const user = data?.claims;\n\n  if (!user && request.nextUrl.pathname.startsWith(\"/my-orders\")) {\n    const url = request.nextUrl.clone();\n    url.pathname = \"/login\";\n    return NextResponse.redirect(url);\n  }\n\n  return supabaseResponse;\n}\n",
+   "proxy.ts": "import { type NextRequest } from \"next/server\";\nimport { updateSession } from \"@/lib/supabase/proxy\";\n\nexport async function proxy(request: NextRequest) {\n  return await updateSession(request);\n}\n\nexport const config = {\n  matcher: [\n    \"/((?!_next/static|_next/image|favicon.ico|.*\\\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)\",\n  ],\n};\n",
+   "app/login/actions.ts": "\"use server\";\n\nimport { revalidatePath } from \"next/cache\";\nimport { redirect } from \"next/navigation\";\nimport { createClient } from \"@/lib/supabase/server\";\n\nexport type AuthState = { message: string };\n\nexport async function signUp(\n  prev: AuthState,\n  formData: FormData,\n): Promise<AuthState> {\n  const supabase = await createClient();\n  const { data, error } = await supabase.auth.signUp({\n    email: String(formData.get(\"email\")),\n    password: String(formData.get(\"password\")),\n  });\n  if (error) {\n    return { message: error.message };\n  }\n  if (!data.session) {\n    return { message: \"메일함에서 확인 링크를 눌러 주세요\" };\n  }\n  revalidatePath(\"/\", \"layout\");\n  redirect(\"/my-orders\");\n}\n\nexport async function signIn(\n  prev: AuthState,\n  formData: FormData,\n): Promise<AuthState> {\n  const supabase = await createClient();\n  const { error } = await supabase.auth.signInWithPassword({\n    email: String(formData.get(\"email\")),\n    password: String(formData.get(\"password\")),\n  });\n  if (error) {\n    return { message: error.message };\n  }\n  revalidatePath(\"/\", \"layout\");\n  redirect(\"/my-orders\");\n}\n\nexport async function signOut() {\n  const supabase = await createClient();\n  await supabase.auth.signOut();\n  revalidatePath(\"/\", \"layout\");\n  redirect(\"/login\");\n}\n",
+   "app/login/page.tsx": "import LoginForm from \"@/components/LoginForm\";\n\nexport default function LoginPage() {\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">로그인</h1>\n      <LoginForm />\n    </main>\n  );\n}\n",
+   "components/LoginForm.tsx": "\"use client\";\n\nimport { useActionState } from \"react\";\nimport { signIn, signUp } from \"@/app/login/actions\";\n\nexport default function LoginForm() {\n  const [upState, upAction, upPending] = useActionState(signUp, {\n    message: \"\",\n  });\n  const [inState, inAction, inPending] = useActionState(signIn, {\n    message: \"\",\n  });\n  const message = inState.message || upState.message;\n\n  return (\n    <form className=\"mt-6 flex max-w-sm flex-col gap-3\">\n      <input\n        className=\"rounded-lg border border-amber-300 bg-white px-4 py-2\"\n        name=\"email\"\n        type=\"email\"\n        placeholder=\"이메일\"\n        required\n      />\n      <input\n        className=\"rounded-lg border border-amber-300 bg-white px-4 py-2\"\n        name=\"password\"\n        type=\"password\"\n        placeholder=\"비밀번호 (6자 이상)\"\n        required\n      />\n      <div className=\"flex gap-3\">\n        <button\n          className=\"rounded-lg bg-amber-700 px-4 py-2 font-bold text-white\"\n          formAction={inAction}\n          disabled={inPending}\n        >\n          로그인\n        </button>\n        <button\n          className=\"rounded-lg border border-amber-700 px-4 py-2 font-bold text-amber-800\"\n          formAction={upAction}\n          disabled={upPending}\n        >\n          가입하기\n        </button>\n      </div>\n      {message && <p className=\"font-bold text-red-700\">{message}</p>}\n    </form>\n  );\n}\n",
+   "components/UserMenu.tsx": "import Link from \"next/link\";\nimport { signOut } from \"@/app/login/actions\";\nimport { createClient } from \"@/lib/supabase/server\";\n\nexport default async function UserMenu() {\n  const supabase = await createClient();\n  const { data } = await supabase.auth.getClaims();\n  const email = data?.claims?.email;\n\n  if (!email) {\n    return <Link href=\"/login\">로그인</Link>;\n  }\n\n  return (\n    <form action={signOut} className=\"flex items-center gap-4\">\n      <span className=\"font-normal\">{email}</span>\n      <button className=\"rounded-lg bg-white px-3 py-1 text-amber-900\">\n        로그아웃\n      </button>\n    </form>\n  );\n}\n",
+   "app/my-orders/page.tsx": "import type { Metadata } from \"next\";\nimport { redirect } from \"next/navigation\";\nimport { getMyOrders } from \"@/data/orders\";\nimport { createClient } from \"@/lib/supabase/server\";\n\nexport const metadata: Metadata = {\n  title: \"내 주문\",\n};\n\nexport default async function MyOrdersPage() {\n  const supabase = await createClient();\n  const { data } = await supabase.auth.getClaims();\n  const userId = data?.claims?.sub;\n  if (!userId) {\n    redirect(\"/login\");\n  }\n\n  const orders = await getMyOrders(userId);\n\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">내 주문</h1>\n      {orders.length === 0 ? (\n        <p className=\"mt-6 text-lg text-amber-700\">아직 주문이 없어요</p>\n      ) : (\n        <ul className=\"mt-6 space-y-2 text-xl text-amber-900\">\n          {orders.map((o) => (\n            <li key={o.id}>\n              {o.id}번 · {o.items.map((i) => `${i.name} ${i.qty}잔`).join(\", \")}{\" \"}\n              · {o.total}원 · {o.status}\n            </li>\n          ))}\n        </ul>\n      )}\n    </main>\n  );\n}\n",
+   "db/orders.sql": "-- Supabase SQL Editor에 붙여 넣고 Run을 눌러요\ncreate table orders (\n  id integer generated always as identity primary key,\n  user_id uuid references auth.users (id) on delete set null,\n  customer text not null,\n  items jsonb not null,\n  total integer not null,\n  status text not null default '준비 중' check (status in ('준비 중', '완료')),\n  created_at timestamptz not null default now()\n);\n\n-- menus처럼 브라우저용 API로는 못 읽게 막아 둬요.\nalter table orders enable row level security;\n",
+   "app/layout.tsx": "import type { Metadata } from \"next\";\nimport { Noto_Sans_KR } from \"next/font/google\";\nimport Link from \"next/link\";\nimport { Suspense } from \"react\";\nimport \"./globals.css\";\nimport CartCount from \"@/components/CartCount\";\nimport UserMenu from \"@/components/UserMenu\";\nimport Providers from \"./providers\";\nimport { siteUrl } from \"@/data/site\";\n\nconst notoSansKr = Noto_Sans_KR({\n  subsets: [\"latin\"],\n});\n\nexport const metadata: Metadata = {\n  metadataBase: new URL(siteUrl),\n  title: {\n    default: \"우리 카페\",\n    template: \"%s | 우리 카페\",\n  },\n  description:\n    \"매일 9시부터 21시까지 여는 동네 카페예요. 원두는 매일 아침 볶아요\",\n};\n\nexport default function RootLayout({ children }: LayoutProps<\"/\">) {\n  return (\n    <html lang=\"ko\" className=\"h-full antialiased\">\n      <body className={`${notoSansKr.className} min-h-full flex flex-col`}>\n        <Providers>\n          <nav className=\"flex gap-6 bg-amber-900 px-10 py-4 text-lg font-bold text-white\">\n            <Link href=\"/\">홈</Link>\n            <Link href=\"/menu\">메뉴</Link>\n            <Link href=\"/about\">소개</Link>\n            <Link href=\"/orders\">주문 현황</Link>\n            <Link href=\"/admin\">관리</Link>\n            <Link href=\"/my-orders\">내 주문</Link>\n            <CartCount />\n            <div className=\"ml-auto\">\n              <Suspense fallback={null}>\n                <UserMenu />\n              </Suspense>\n            </div>\n          </nav>\n          {children}\n        </Providers>\n      </body>\n    </html>\n  );\n}\n",
+   "package.json": "{\n  \"name\": \"next-cafe\",\n  \"version\": \"0.1.0\",\n  \"private\": true,\n  \"scripts\": {\n    \"dev\": \"next dev\",\n    \"build\": \"next build\",\n    \"start\": \"next start\",\n    \"lint\": \"eslint\"\n  },\n  \"dependencies\": {\n    \"@supabase/ssr\": \"^0.12.7\",\n    \"@supabase/supabase-js\": \"^2.120.0\",\n    \"@tanstack/react-query\": \"^5.108.7\",\n    \"@tanstack/react-query-devtools\": \"^5.108.7\",\n    \"next\": \"16.5.1\",\n    \"pg\": \"^8.23.1\",\n    \"react\": \"19.3.1\",\n    \"react-dom\": \"19.3.1\",\n    \"server-only\": \"^0.0.1\",\n    \"zod\": \"^4.6.7\",\n    \"zustand\": \"^5.1.0\"\n  },\n  \"devDependencies\": {\n    \"@tailwindcss/turbopack\": \"4.3.3\",\n    \"@types/node\": \"^20\",\n    \"@types/pg\": \"^8.23.1\",\n    \"@types/react\": \"^19\",\n    \"@types/react-dom\": \"^19\",\n    \"eslint\": \"^10\",\n    \"eslint-config-next\": \"16.5.1\",\n    \"tailwindcss\": \"4.3.3\",\n    \"typescript\": \"^5\"\n  }\n}\n"
+  }
  },
- "note": "브라우저 없이 모은 실제 출력이에요. 개발 서버는 다른 실습과 포트가 겹치지 않게 3115번, 로컬 Supabase는 57321번에서 돌렸어요. 폼 제출은 tools/nojs.py(자바스크립트 없는 폼 POST), 표 직접 요청은 tools/rls_probe.mjs, DB 쪽은 psql로 모았어요.",
- "states": {
-  "e_datenow": {
-   "files": {
-    "lib/supabase/server.ts": "import { createServerClient } from \"@supabase/ssr\";\nimport { cookies } from \"next/headers\";\n\nexport async function createClient() {\n  const cookieStore = await cookies();\n\n  return createServerClient(\n    process.env.NEXT_PUBLIC_SUPABASE_URL!,\n    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,\n    {\n      cookies: {\n        getAll() {\n          return cookieStore.getAll();\n        },\n        setAll(cookiesToSet) {\n          try {\n            cookiesToSet.forEach(({ name, value, options }) =>\n              cookieStore.set(name, value, options),\n            );\n          } catch {\n            // 서버 컴포넌트에서는 쿠키를 못 써요. proxy.ts가 세션을 새로 고쳐요.\n          }\n        },\n      },\n    },\n  );\n}\n"
-   }
+ "variants": {
+  "e_form_user_id": {
+   "components/OrderForm.tsx": "\"use client\";\n\nimport Link from \"next/link\";\nimport { useActionState, useEffect } from \"react\";\nimport { placeOrder, type OrderFormState } from \"@/app/cart/actions\";\nimport { useCartStore } from \"./CartStoreProvider\";\n\nconst initialState: OrderFormState = { message: \"\" };\n\nexport default function OrderForm({ userId }: { userId: string }) {\n  const items = useCartStore((s) => s.items);\n  const clear = useCartStore((s) => s.clear);\n  const [state, formAction, pending] = useActionState(placeOrder, initialState);\n\n  useEffect(() => {\n    if (state.orderId) {\n      clear();\n    }\n  }, [state.orderId, clear]);\n\n  if (state.orderId) {\n    return (\n      <div className=\"mt-6\">\n        <p className=\"text-xl font-bold text-amber-900\">{state.message}</p>\n        <Link\n          href=\"/orders\"\n          className=\"mt-2 inline-block text-amber-800 underline\"\n        >\n          주문 현황 보기\n        </Link>\n      </div>\n    );\n  }\n\n  return (\n    <form action={formAction} className=\"mt-6 space-y-3\">\n      <input type=\"hidden\" name=\"user_id\" value={userId} />\n      <input\n        type=\"hidden\"\n        name=\"items\"\n        value={JSON.stringify(\n          items.map((i) => ({ menuId: i.menuId, qty: i.qty })),\n        )}\n      />\n      <input\n        name=\"customer\"\n        placeholder=\"주문하는 분 이름\"\n        defaultValue={state.customer}\n        className=\"rounded-lg border border-amber-300 bg-white px-4 py-2\"\n      />\n      {state.errors?.customer && (\n        <p className=\"text-sm text-red-700\">{state.errors.customer[0]}</p>\n      )}\n      {state.errors?.items && (\n        <p className=\"text-sm text-red-700\">{state.errors.items[0]}</p>\n      )}\n      <button\n        disabled={pending}\n        className=\"ml-3 rounded-lg bg-amber-700 px-4 py-2 font-bold text-white disabled:bg-gray-400\"\n      >\n        {pending ? \"주문하는 중...\" : \"주문하기\"}\n      </button>\n      {state.message && !state.errors && (\n        <p className=\"text-red-700\">{state.message}</p>\n      )}\n    </form>\n  );\n}\n",
+   "app/cart/loading.tsx": "export default function Loading() {\n  return <p className=\"p-10 text-lg text-amber-700\">장바구니를 불러오는 중이에요</p>;\n}\n",
+   "app/cart/actions.ts": "\"use server\";\n\nimport { z } from \"zod\";\nimport { addOrder, OrderError } from \"@/data/orders\";\n\nconst OrderSchema = z.object({\n  customer: z.string().trim().min(1, \"주문하는 분 이름을 적어 주세요\"),\n  items: z\n    .array(\n      z.object({\n        menuId: z.number().int(),\n        qty: z.number().int().positive(),\n      }),\n    )\n    .min(1, \"장바구니가 비어 있어요\"),\n});\n\nexport type OrderFormState = {\n  message: string;\n  orderId?: number;\n  errors?: {\n    customer?: string[];\n    items?: string[];\n  };\n  customer?: string;\n};\n\nexport async function placeOrder(\n  prevState: OrderFormState,\n  formData: FormData,\n): Promise<OrderFormState> {\n  const customer = String(formData.get(\"customer\") ?? \"\");\n  const result = OrderSchema.safeParse({\n    customer,\n    items: JSON.parse(String(formData.get(\"items\") ?? \"[]\")),\n  });\n\n  if (!result.success) {\n    return {\n      message: \"주문 내용을 확인해 주세요\",\n      errors: z.flattenError(result.error).fieldErrors,\n      customer,\n    };\n  }\n\n  // 잘못된 예: 주문한 사람을 폼에서 받아요\n  const userId = String(formData.get(\"user_id\") ?? \"\");\n  if (!userId) {\n    return { message: \"로그인하고 주문해 주세요\", customer };\n  }\n\n  try {\n    const order = await addOrder(\n      result.data.customer,\n      result.data.items,\n      userId,\n    );\n    return { message: `${order.id}번 주문을 받았어요`, orderId: order.id };\n  } catch (error) {\n    if (error instanceof OrderError) {\n      return { message: error.message, customer };\n    }\n    throw error;\n  }\n}\n",
+   "app/cart/page.tsx": "import type { Metadata } from \"next\";\nimport CartList from \"@/components/CartList\";\nimport OrderForm from \"@/components/OrderForm\";\nimport { createClient } from \"@/lib/supabase/server\";\n\nexport const metadata: Metadata = {\n  title: \"장바구니\",\n};\n\nexport default async function CartPage() {\n  const supabase = await createClient();\n  const { data } = await supabase.auth.getClaims();\n\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">장바구니</h1>\n      <CartList />\n      <OrderForm userId={data?.claims?.sub ?? \"\"} />\n    </main>\n  );\n}\n"
   },
   "e_getsession": {
-   "files": {
-    "components/UserMenu.tsx": "import Link from \"next/link\";\nimport { signOut } from \"@/app/login/actions\";\nimport { createClient } from \"@/lib/supabase/server\";\n\nexport default async function UserMenu() {\n  const supabase = await createClient();\n  const { data } = await supabase.auth.getSession();\n  const email = data.session?.user.email;\n\n  if (!email) {\n    return <Link href=\"/login\">로그인</Link>;\n  }\n\n  return (\n    <form action={signOut} className=\"flex items-center gap-4\">\n      <span className=\"font-normal\">{email}</span>\n      <button className=\"rounded-lg bg-white px-3 py-1 text-amber-900\">\n        로그아웃\n      </button>\n    </form>\n  );\n}\n"
-   }
+   "components/UserMenu.tsx": "import Link from \"next/link\";\nimport { signOut } from \"@/app/login/actions\";\nimport { createClient } from \"@/lib/supabase/server\";\n\nexport default async function UserMenu() {\n  const supabase = await createClient();\n  const { data } = await supabase.auth.getSession();\n  const email = data.session?.user.email;\n\n  if (!email) {\n    return <Link href=\"/login\">로그인</Link>;\n  }\n\n  return (\n    <form action={signOut} className=\"flex items-center gap-4\">\n      <span className=\"font-normal\">{email}</span>\n      <button className=\"rounded-lg bg-white px-3 py-1 text-amber-900\">\n        로그아웃\n      </button>\n    </form>\n  );\n}\n"
   },
-  "e_no_user_id": {
-   "files": {
-    "app/orders/actions.ts": "\"use server\";\n\nimport { revalidatePath } from \"next/cache\";\nimport { createClient } from \"@/lib/supabase/server\";\n\nexport type OrderState = { message: string };\n\nexport async function addOrder(\n  prev: OrderState,\n  formData: FormData,\n): Promise<OrderState> {\n  const supabase = await createClient();\n\n  const { error } = await supabase.from(\"orders\").insert({\n    menu_id: Number(formData.get(\"menu_id\")),\n    qty: Number(formData.get(\"qty\")),\n  });\n  if (error) {\n    return { message: error.message };\n  }\n  revalidatePath(\"/orders\");\n  return { message: \"\" };\n}\n"
-   }
+  "e_no_connection": {
+   "lib/supabase/server.ts": "import { createServerClient } from \"@supabase/ssr\";\nimport { cookies } from \"next/headers\";\n\nexport async function createClient() {\n  const cookieStore = await cookies();\n\n  return createServerClient(\n    process.env.NEXT_PUBLIC_SUPABASE_URL!,\n    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,\n    {\n      cookies: {\n        getAll() {\n          return cookieStore.getAll();\n        },\n        setAll(cookiesToSet) {\n          try {\n            cookiesToSet.forEach(({ name, value, options }) =>\n              cookieStore.set(name, value, options),\n            );\n          } catch {\n            // 서버 컴포넌트에서는 쿠키를 못 써요. proxy.ts가 세션을 새로 고쳐요.\n          }\n        },\n      },\n    },\n  );\n}\n"
   },
   "e_proxy_in_app": {
-   "files": {
-    "app/proxy.ts": "import { type NextRequest } from \"next/server\";\nimport { updateSession } from \"@/lib/supabase/proxy\";\n\nexport async function proxy(request: NextRequest) {\n  return await updateSession(request);\n}\n\nexport const config = {\n  matcher: [\n    \"/((?!_next/static|_next/image|favicon.ico|.*\\\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)\",\n  ],\n};\n"
-   }
-  },
-  "final": {
-   "files": {
-    "app/about/map/page.tsx": "export default function Map() {\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">오시는 길</h1>\n      <p className=\"mt-4 text-lg text-amber-700\">\n        역 3번 출구에서 걸어서 5분이에요\n      </p>\n    </main>\n  );\n}\n",
-    "app/about/page.tsx": "export default function About() {\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">가게 소개</h1>\n      <p className=\"mt-4 text-lg text-amber-700\">\n        작은 동네 카페예요. 원두는 매일 아침 볶아요\n      </p>\n    </main>\n  );\n}\n",
-    "app/api/menus/route.ts": "import { getMenus } from \"@/data/menus\";\n\nexport async function GET() {\n  const menus = await getMenus();\n  return Response.json(menus.filter((m) => !m.sold_out));\n}\n",
-    "app/kiosk/page.tsx": "import KioskBoard from \"@/components/KioskBoard\";\n\nexport default function KioskPage() {\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">지금 주문할 수 있어요</h1>\n      <KioskBoard />\n    </main>\n  );\n}\n",
-    "app/layout.tsx": "import type { Metadata } from \"next\";\nimport { Geist, Geist_Mono } from \"next/font/google\";\nimport Link from \"next/link\";\nimport { Suspense } from \"react\";\nimport UserMenu from \"@/components/UserMenu\";\nimport \"./globals.css\";\n\nconst geistSans = Geist({\n  variable: \"--font-geist-sans\",\n  subsets: [\"latin\"],\n});\n\nconst geistMono = Geist_Mono({\n  variable: \"--font-geist-mono\",\n  subsets: [\"latin\"],\n});\n\nexport const metadata: Metadata = {\n  title: \"우리 카페\",\n  description: \"Generated by create next app\",\n};\n\nexport default function RootLayout({ children }: LayoutProps<\"/\">) {\n  return (\n    <html\n      lang=\"ko\"\n      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}\n    >\n      <body className=\"min-h-full flex flex-col\">\n        <nav className=\"flex gap-6 bg-amber-900 px-10 py-4 text-lg font-bold text-white\">\n          <Link href=\"/\">홈</Link>\n          <Link href=\"/menu\">메뉴</Link>\n          <Link href=\"/about\">소개</Link>\n          <Link href=\"/orders\">내 주문</Link>\n          <div className=\"ml-auto\">\n            <Suspense fallback={null}>\n              <UserMenu />\n            </Suspense>\n          </div>\n        </nav>\n        {children}\n      </body>\n    </html>\n  );\n}\n",
-    "app/login/actions.ts": "\"use server\";\n\nimport { revalidatePath } from \"next/cache\";\nimport { redirect } from \"next/navigation\";\nimport { createClient } from \"@/lib/supabase/server\";\n\nexport type AuthState = { message: string };\n\nexport async function signUp(\n  prev: AuthState,\n  formData: FormData,\n): Promise<AuthState> {\n  const supabase = await createClient();\n  const { data, error } = await supabase.auth.signUp({\n    email: String(formData.get(\"email\")),\n    password: String(formData.get(\"password\")),\n  });\n  if (error) {\n    return { message: error.message };\n  }\n  if (!data.session) {\n    return { message: \"메일함에서 확인 링크를 눌러 주세요\" };\n  }\n  revalidatePath(\"/\", \"layout\");\n  redirect(\"/orders\");\n}\n\nexport async function signIn(\n  prev: AuthState,\n  formData: FormData,\n): Promise<AuthState> {\n  const supabase = await createClient();\n  const { error } = await supabase.auth.signInWithPassword({\n    email: String(formData.get(\"email\")),\n    password: String(formData.get(\"password\")),\n  });\n  if (error) {\n    return { message: error.message };\n  }\n  revalidatePath(\"/\", \"layout\");\n  redirect(\"/orders\");\n}\n\nexport async function signOut() {\n  const supabase = await createClient();\n  await supabase.auth.signOut();\n  revalidatePath(\"/\", \"layout\");\n  redirect(\"/login\");\n}\n",
-    "app/login/page.tsx": "import LoginForm from \"@/components/LoginForm\";\n\nexport default function LoginPage() {\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">로그인</h1>\n      <LoginForm />\n    </main>\n  );\n}\n",
-    "app/menu/[id]/loading.tsx": "export default function Loading() {\n  return <p className=\"p-10 text-xl text-amber-700\">메뉴를 찾는 중이에요…</p>;\n}\n",
-    "app/menu/[id]/not-found.tsx": "import Link from \"next/link\";\n\nexport default function NotFound() {\n  return (\n    <main className=\"p-10\">\n      <p className=\"text-xl font-bold text-amber-900\">찾는 메뉴가 없어요.</p>\n      <Link href=\"/menu\" className=\"mt-4 inline-block text-amber-800 underline\">\n        ← 메뉴 목록\n      </Link>\n    </main>\n  );\n}\n",
-    "app/menu/[id]/page.tsx": "import { notFound } from \"next/navigation\";\nimport Link from \"next/link\";\nimport { getMenu } from \"@/data/menus\";\n\nexport default async function MenuDetail({\n  params,\n}: {\n  params: Promise<{ id: string }>;\n}) {\n  const { id } = await params;\n  const menu = await getMenu(Number(id));\n\n  if (!menu) {\n    notFound();\n  }\n\n  const next = await getMenu(menu.id + 1);\n\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">{menu.name}</h1>\n      <p className=\"mt-2 text-2xl text-amber-700\">{menu.price}원</p>\n      {menu.sold_out && (\n        <p className=\"mt-2 font-bold text-red-700\">오늘은 품절이에요</p>\n      )}\n      <div className=\"mt-6 flex gap-6 text-amber-800 underline\">\n        <Link href=\"/menu\">← 메뉴 목록</Link>\n        {next && <Link href={`/menu/${next.id}`}>다음: {next.name} →</Link>}\n      </div>\n    </main>\n  );\n}\n",
-    "app/menu/error.tsx": "\"use client\";\n\nexport default function Error({ retry }: { retry: () => void }) {\n  return (\n    <main className=\"p-10\">\n      <p className=\"text-xl font-bold text-red-700\">\n        메뉴를 불러오지 못했어요.\n      </p>\n      <button\n        className=\"mt-4 rounded-full bg-red-700 px-5 py-2 text-white\"\n        onClick={() => retry()}\n      >\n        다시 시도\n      </button>\n    </main>\n  );\n}\n",
-    "app/menu/loading.tsx": "export default function Loading() {\n  return (\n    <p className=\"p-10 text-xl text-amber-700\">메뉴를 불러오는 중이에요…</p>\n  );\n}\n",
-    "app/menu/page.tsx": "import MenuCard from \"@/components/MenuCard\";\nimport Notice from \"@/components/Notice\";\nimport { getMenus } from \"@/data/menus\";\n\nexport default async function MenuPage() {\n  const list = await getMenus();\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">메뉴</h1>\n      <div className=\"mt-6 space-y-3\">\n        <Notice />\n        {list.map((m) => (\n          <MenuCard\n            key={m.id}\n            id={m.id}\n            name={m.name}\n            price={m.price}\n            soldOut={m.sold_out}\n          />\n        ))}\n      </div>\n    </main>\n  );\n}\n",
-    "app/not-found.tsx": "import Link from \"next/link\";\n\nexport default function NotFound() {\n  return (\n    <main className=\"p-10\">\n      <p className=\"text-xl font-bold text-amber-900\">없는 주소예요.</p>\n      <Link href=\"/\" className=\"mt-4 inline-block text-amber-800 underline\">\n        홈으로\n      </Link>\n    </main>\n  );\n}\n",
-    "app/orders/actions.ts": "\"use server\";\n\nimport { revalidatePath } from \"next/cache\";\nimport { createClient } from \"@/lib/supabase/server\";\n\nexport type OrderState = { message: string };\n\nexport async function addOrder(\n  prev: OrderState,\n  formData: FormData,\n): Promise<OrderState> {\n  const supabase = await createClient();\n  const { data } = await supabase.auth.getClaims();\n  const userId = data?.claims?.sub;\n\n  const { error } = await supabase.from(\"orders\").insert({\n    user_id: userId,\n    menu_id: Number(formData.get(\"menu_id\")),\n    qty: Number(formData.get(\"qty\")),\n  });\n  if (error) {\n    return { message: error.message };\n  }\n  revalidatePath(\"/orders\");\n  return { message: \"\" };\n}\n",
-    "app/orders/loading.tsx": "export default function Loading() {\n  return (\n    <p className=\"p-10 text-xl text-amber-700\">주문을 불러오는 중이에요…</p>\n  );\n}\n",
-    "app/orders/page.tsx": "import { redirect } from \"next/navigation\";\nimport OrderForm from \"@/components/OrderForm\";\nimport { getMenus } from \"@/data/menus\";\nimport { createClient } from \"@/lib/supabase/server\";\n\nexport default async function OrdersPage() {\n  const supabase = await createClient();\n  const { data: auth } = await supabase.auth.getClaims();\n  if (!auth?.claims) {\n    redirect(\"/login\");\n  }\n\n  const { data: orders, error } = await supabase\n    .from(\"orders\")\n    .select(\"id, menu_id, qty\")\n    .order(\"id\");\n  if (error) {\n    throw new Error(error.message);\n  }\n  const menus = await getMenus();\n  const nameOf = (id: number) => menus.find((m) => m.id === id)?.name;\n\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">내 주문</h1>\n      <ul className=\"mt-6 space-y-2 text-xl text-amber-900\">\n        {orders.map((o) => (\n          <li key={o.id}>\n            {nameOf(o.menu_id)} {o.qty}잔\n          </li>\n        ))}\n      </ul>\n      {orders.length === 0 && (\n        <p className=\"mt-6 text-lg text-amber-700\">아직 주문이 없어요</p>\n      )}\n      <OrderForm menus={menus.filter((m) => !m.sold_out)} />\n    </main>\n  );\n}\n",
-    "app/page.tsx": "export default function Home() {\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">우리 카페</h1>\n      <p className=\"mt-4 text-lg text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n    </main>\n  );\n}\n",
-    "components/KioskBoard.tsx": "\"use client\";\n\nimport { useEffect, useState } from \"react\";\nimport type { Menu } from \"@/data/menus\";\n\nexport default function KioskBoard() {\n  const [menus, setMenus] = useState<Menu[]>([]);\n\n  useEffect(() => {\n    async function load() {\n      const res = await fetch(\"/api/menus\");\n      setMenus(await res.json());\n    }\n\n    load();\n  }, []);\n\n  return (\n    <ul className=\"mt-6 space-y-2 text-xl text-amber-900\">\n      {menus.map((m) => (\n        <li key={m.id}>\n          {m.name} {m.price}원\n        </li>\n      ))}\n    </ul>\n  );\n}\n",
-    "components/LoginForm.tsx": "\"use client\";\n\nimport { useActionState } from \"react\";\nimport { signIn, signUp } from \"@/app/login/actions\";\n\nexport default function LoginForm() {\n  const [upState, upAction, upPending] = useActionState(signUp, {\n    message: \"\",\n  });\n  const [inState, inAction, inPending] = useActionState(signIn, {\n    message: \"\",\n  });\n  const message = inState.message || upState.message;\n\n  return (\n    <form className=\"mt-6 flex max-w-sm flex-col gap-3\">\n      <input\n        className=\"rounded-lg border border-amber-300 bg-white px-4 py-2\"\n        name=\"email\"\n        type=\"email\"\n        placeholder=\"이메일\"\n        required\n      />\n      <input\n        className=\"rounded-lg border border-amber-300 bg-white px-4 py-2\"\n        name=\"password\"\n        type=\"password\"\n        placeholder=\"비밀번호 (6자 이상)\"\n        required\n      />\n      <div className=\"flex gap-3\">\n        <button\n          className=\"rounded-lg bg-amber-700 px-4 py-2 font-bold text-white\"\n          formAction={inAction}\n          disabled={inPending}\n        >\n          로그인\n        </button>\n        <button\n          className=\"rounded-lg border border-amber-700 px-4 py-2 font-bold text-amber-800\"\n          formAction={upAction}\n          disabled={upPending}\n        >\n          가입하기\n        </button>\n      </div>\n      {message && <p className=\"font-bold text-red-700\">{message}</p>}\n    </form>\n  );\n}\n",
-    "components/MenuCard.tsx": "import Link from \"next/link\";\nimport QtyButton from \"./QtyButton\";\n\ntype MenuCardProps = {\n  id: number;\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n\nexport default function MenuCard({ id, name, price, soldOut }: MenuCardProps) {\n  return (\n    <div className=\"rounded-xl border border-amber-200 bg-white p-4\">\n      <h2 className=\"text-2xl font-bold text-amber-900\">\n        <Link href={`/menu/${id}`}>{name}</Link>\n        {soldOut && (\n          <span className=\"ml-2 rounded-full bg-red-100 px-3 py-1 text-sm text-red-700\">\n            품절\n          </span>\n        )}\n      </h2>\n      <p className=\"mt-2 text-lg text-amber-700\">{price}원</p>\n      {soldOut ? (\n        <p className=\"mt-4 font-bold text-gray-400\">오늘은 품절이에요</p>\n      ) : (\n        <QtyButton price={price} />\n      )}\n    </div>\n  );\n}\n",
-    "components/MenuSearch.tsx": "\"use client\";\n\nimport { useState } from \"react\";\nimport type { Menu } from \"@/data/menus\";\n\ntype MenuSearchProps = {\n  menus: Menu[];\n};\n\nexport default function MenuSearch({ menus }: MenuSearchProps) {\n  const [keyword, setKeyword] = useState(\"\");\n  const shown = menus.filter((m) => m.name.includes(keyword));\n\n  return (\n    <div>\n      <input\n        className=\"w-full rounded-lg border border-amber-300 bg-white px-4 py-2\"\n        value={keyword}\n        onChange={(e) => setKeyword(e.target.value)}\n        placeholder=\"메뉴 이름으로 찾기\"\n      />\n      <ul className=\"mt-4\">\n        {shown.map((m) => (\n          <li\n            key={m.id}\n            className=\"border-b border-amber-200 py-2 text-lg text-amber-900\"\n          >\n            {m.name} {m.price}원\n          </li>\n        ))}\n      </ul>\n    </div>\n  );\n}\n",
-    "components/Notice.tsx": "import { readFileSync } from \"fs\";\n\nexport default function Notice() {\n  const text = readFileSync(\"data/notice.txt\", \"utf8\");\n\n  return (\n    <p className=\"mt-4 rounded-xl bg-amber-100 p-4 text-amber-900\">{text}</p>\n  );\n}\n",
-    "components/OrderForm.tsx": "\"use client\";\n\nimport { useActionState } from \"react\";\nimport { addOrder } from \"@/app/orders/actions\";\nimport type { Menu } from \"@/data/menus\";\n\ntype OrderFormProps = {\n  menus: Menu[];\n};\n\nexport default function OrderForm({ menus }: OrderFormProps) {\n  const [state, action, pending] = useActionState(addOrder, { message: \"\" });\n\n  return (\n    <form action={action} className=\"mt-8 flex items-center gap-3\">\n      <select\n        className=\"rounded-lg border border-amber-300 bg-white px-4 py-2\"\n        name=\"menu_id\"\n      >\n        {menus.map((m) => (\n          <option key={m.id} value={m.id}>\n            {m.name}\n          </option>\n        ))}\n      </select>\n      <input\n        className=\"w-20 rounded-lg border border-amber-300 bg-white px-4 py-2\"\n        name=\"qty\"\n        type=\"number\"\n        min={1}\n        defaultValue={1}\n      />\n      <button\n        className=\"rounded-lg bg-amber-700 px-4 py-2 font-bold text-white\"\n        disabled={pending}\n      >\n        주문 넣기\n      </button>\n      {state.message && (\n        <p className=\"font-bold text-red-700\">{state.message}</p>\n      )}\n    </form>\n  );\n}\n",
-    "components/QtyButton.tsx": "\"use client\";\n\nimport { useState } from \"react\";\n\ntype QtyButtonProps = {\n  price: number;\n};\n\nexport default function QtyButton({ price }: QtyButtonProps) {\n  const [qty, setQty] = useState(0);\n\n  function minus() {\n    if (qty > 0) {\n      setQty(qty - 1);\n    }\n  }\n\n  return (\n    <div className=\"mt-4 flex items-center\">\n      <button\n        className=\"rounded-lg bg-amber-700 px-4 py-2 font-bold text-white\"\n        onClick={() => minus()}\n      >\n        −\n      </button>\n      <span className=\"mx-4 text-xl font-bold text-amber-900\">{qty}잔</span>\n      <button\n        className=\"rounded-lg bg-amber-700 px-4 py-2 font-bold text-white\"\n        onClick={() => setQty(qty + 1)}\n      >\n        +\n      </button>\n      <span className=\"ml-auto text-lg font-bold text-amber-900\">\n        {qty * price}원\n      </span>\n    </div>\n  );\n}\n",
-    "components/UserMenu.tsx": "import Link from \"next/link\";\nimport { signOut } from \"@/app/login/actions\";\nimport { createClient } from \"@/lib/supabase/server\";\n\nexport default async function UserMenu() {\n  const supabase = await createClient();\n  const { data } = await supabase.auth.getClaims();\n  const email = data?.claims?.email;\n\n  if (!email) {\n    return <Link href=\"/login\">로그인</Link>;\n  }\n\n  return (\n    <form action={signOut} className=\"flex items-center gap-4\">\n      <span className=\"font-normal\">{email}</span>\n      <button className=\"rounded-lg bg-white px-3 py-1 text-amber-900\">\n        로그아웃\n      </button>\n    </form>\n  );\n}\n",
-    "data/menus.ts": "import { createClient } from \"@/lib/supabase/server\";\n\nexport type Menu = {\n  id: number;\n  name: string;\n  price: number;\n  sold_out: boolean;\n};\n\nexport async function getMenus(): Promise<Menu[]> {\n  const supabase = await createClient();\n  const { data, error } = await supabase\n    .from(\"menus\")\n    .select(\"id, name, price, sold_out\")\n    .order(\"id\");\n  if (error) {\n    throw new Error(error.message);\n  }\n  return data;\n}\n\nexport async function getMenu(id: number): Promise<Menu | null> {\n  const supabase = await createClient();\n  const { data, error } = await supabase\n    .from(\"menus\")\n    .select(\"id, name, price, sold_out\")\n    .eq(\"id\", id)\n    .maybeSingle();\n  if (error) {\n    throw new Error(error.message);\n  }\n  return data;\n}\n",
-    "data/notice.txt": "이번 주는 모카 원두를 바꿨어요.\n",
-    "lib/supabase/client.ts": "import { createBrowserClient } from \"@supabase/ssr\";\n\nexport function createClient() {\n  return createBrowserClient(\n    process.env.NEXT_PUBLIC_SUPABASE_URL!,\n    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,\n  );\n}\n",
-    "lib/supabase/proxy.ts": "import { createServerClient } from \"@supabase/ssr\";\nimport { NextResponse, type NextRequest } from \"next/server\";\n\nexport async function updateSession(request: NextRequest) {\n  let supabaseResponse = NextResponse.next({ request });\n\n  const supabase = createServerClient(\n    process.env.NEXT_PUBLIC_SUPABASE_URL!,\n    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,\n    {\n      cookies: {\n        getAll() {\n          return request.cookies.getAll();\n        },\n        setAll(cookiesToSet, headers) {\n          cookiesToSet.forEach(({ name, value }) =>\n            request.cookies.set(name, value),\n          );\n          supabaseResponse = NextResponse.next({ request });\n          cookiesToSet.forEach(({ name, value, options }) =>\n            supabaseResponse.cookies.set(name, value, options),\n          );\n          Object.entries(headers).forEach(([key, value]) =>\n            supabaseResponse.headers.set(key, value),\n          );\n        },\n      },\n    },\n  );\n\n  // createServerClient와 getClaims 사이에는 다른 코드를 넣지 않아요.\n  const { data } = await supabase.auth.getClaims();\n  const user = data?.claims;\n\n  if (!user && request.nextUrl.pathname.startsWith(\"/orders\")) {\n    const url = request.nextUrl.clone();\n    url.pathname = \"/login\";\n    return NextResponse.redirect(url);\n  }\n\n  return supabaseResponse;\n}\n",
-    "lib/supabase/server.ts": "import { createServerClient } from \"@supabase/ssr\";\nimport { cookies } from \"next/headers\";\nimport { connection } from \"next/server\";\n\nexport async function createClient() {\n  // 로그인 정보는 요청마다 달라요. 미리 그려 두지 말고 요청이 올 때 만들어요.\n  await connection();\n  const cookieStore = await cookies();\n\n  return createServerClient(\n    process.env.NEXT_PUBLIC_SUPABASE_URL!,\n    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,\n    {\n      cookies: {\n        getAll() {\n          return cookieStore.getAll();\n        },\n        setAll(cookiesToSet) {\n          try {\n            cookiesToSet.forEach(({ name, value, options }) =>\n              cookieStore.set(name, value, options),\n            );\n          } catch {\n            // 서버 컴포넌트에서는 쿠키를 못 써요. proxy.ts가 세션을 새로 고쳐요.\n          }\n        },\n      },\n    },\n  );\n}\n",
-    "proxy.ts": "import { type NextRequest } from \"next/server\";\nimport { updateSession } from \"@/lib/supabase/proxy\";\n\nexport async function proxy(request: NextRequest) {\n  return await updateSession(request);\n}\n\nexport const config = {\n  matcher: [\n    \"/((?!_next/static|_next/image|favicon.ico|.*\\\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)\",\n  ],\n};\n"
-   }
-  },
-  "s114": {
-   "files": {
-    "app/about/map/page.tsx": "export default function Map() {\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">오시는 길</h1>\n      <p className=\"mt-4 text-lg text-amber-700\">\n        역 3번 출구에서 걸어서 5분이에요\n      </p>\n    </main>\n  );\n}\n",
-    "app/about/page.tsx": "export default function About() {\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">가게 소개</h1>\n      <p className=\"mt-4 text-lg text-amber-700\">\n        작은 동네 카페예요. 원두는 매일 아침 볶아요\n      </p>\n    </main>\n  );\n}\n",
-    "app/api/menus/route.ts": "import { getMenus } from \"@/data/menus\";\n\nexport async function GET() {\n  const menus = await getMenus();\n  return Response.json(menus.filter((m) => !m.sold_out));\n}\n",
-    "app/kiosk/page.tsx": "import KioskBoard from \"@/components/KioskBoard\";\n\nexport default function KioskPage() {\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">지금 주문할 수 있어요</h1>\n      <KioskBoard />\n    </main>\n  );\n}\n",
-    "app/layout.tsx": "import type { Metadata } from \"next\";\nimport { Geist, Geist_Mono } from \"next/font/google\";\nimport Link from \"next/link\";\nimport \"./globals.css\";\n\nconst geistSans = Geist({\n  variable: \"--font-geist-sans\",\n  subsets: [\"latin\"],\n});\n\nconst geistMono = Geist_Mono({\n  variable: \"--font-geist-mono\",\n  subsets: [\"latin\"],\n});\n\nexport const metadata: Metadata = {\n  title: \"우리 카페\",\n  description: \"Generated by create next app\",\n};\n\nexport default function RootLayout({ children }: LayoutProps<\"/\">) {\n  return (\n    <html\n      lang=\"ko\"\n      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}\n    >\n      <body className=\"min-h-full flex flex-col\">\n        <nav className=\"flex gap-6 bg-amber-900 px-10 py-4 text-lg font-bold text-white\">\n          <Link href=\"/\">홈</Link>\n          <Link href=\"/menu\">메뉴</Link>\n          <Link href=\"/about\">소개</Link>\n        </nav>\n        {children}\n      </body>\n    </html>\n  );\n}\n",
-    "app/menu/[id]/loading.tsx": "export default function Loading() {\n  return <p className=\"p-10 text-xl text-amber-700\">메뉴를 찾는 중이에요…</p>;\n}\n",
-    "app/menu/[id]/not-found.tsx": "import Link from \"next/link\";\n\nexport default function NotFound() {\n  return (\n    <main className=\"p-10\">\n      <p className=\"text-xl font-bold text-amber-900\">찾는 메뉴가 없어요.</p>\n      <Link href=\"/menu\" className=\"mt-4 inline-block text-amber-800 underline\">\n        ← 메뉴 목록\n      </Link>\n    </main>\n  );\n}\n",
-    "app/menu/[id]/page.tsx": "import { notFound } from \"next/navigation\";\nimport Link from \"next/link\";\nimport { getMenu } from \"@/data/menus\";\n\nexport default async function MenuDetail({\n  params,\n}: {\n  params: Promise<{ id: string }>;\n}) {\n  const { id } = await params;\n  const menu = await getMenu(Number(id));\n\n  if (!menu) {\n    notFound();\n  }\n\n  const next = await getMenu(menu.id + 1);\n\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">{menu.name}</h1>\n      <p className=\"mt-2 text-2xl text-amber-700\">{menu.price}원</p>\n      {menu.sold_out && (\n        <p className=\"mt-2 font-bold text-red-700\">오늘은 품절이에요</p>\n      )}\n      <div className=\"mt-6 flex gap-6 text-amber-800 underline\">\n        <Link href=\"/menu\">← 메뉴 목록</Link>\n        {next && <Link href={`/menu/${next.id}`}>다음: {next.name} →</Link>}\n      </div>\n    </main>\n  );\n}\n",
-    "app/menu/error.tsx": "\"use client\";\n\nexport default function Error({ retry }: { retry: () => void }) {\n  return (\n    <main className=\"p-10\">\n      <p className=\"text-xl font-bold text-red-700\">\n        메뉴를 불러오지 못했어요.\n      </p>\n      <button\n        className=\"mt-4 rounded-full bg-red-700 px-5 py-2 text-white\"\n        onClick={() => retry()}\n      >\n        다시 시도\n      </button>\n    </main>\n  );\n}\n",
-    "app/menu/loading.tsx": "export default function Loading() {\n  return (\n    <p className=\"p-10 text-xl text-amber-700\">메뉴를 불러오는 중이에요…</p>\n  );\n}\n",
-    "app/menu/page.tsx": "import MenuCard from \"@/components/MenuCard\";\nimport Notice from \"@/components/Notice\";\nimport { getMenus } from \"@/data/menus\";\n\nexport default async function MenuPage() {\n  const list = await getMenus();\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">메뉴</h1>\n      <div className=\"mt-6 space-y-3\">\n        <Notice />\n        {list.map((m) => (\n          <MenuCard\n            key={m.id}\n            id={m.id}\n            name={m.name}\n            price={m.price}\n            soldOut={m.sold_out}\n          />\n        ))}\n      </div>\n    </main>\n  );\n}\n",
-    "app/not-found.tsx": "import Link from \"next/link\";\n\nexport default function NotFound() {\n  return (\n    <main className=\"p-10\">\n      <p className=\"text-xl font-bold text-amber-900\">없는 주소예요.</p>\n      <Link href=\"/\" className=\"mt-4 inline-block text-amber-800 underline\">\n        홈으로\n      </Link>\n    </main>\n  );\n}\n",
-    "app/page.tsx": "export default function Home() {\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">우리 카페</h1>\n      <p className=\"mt-4 text-lg text-amber-700\">\n        매일 9시부터 21시까지 열어요\n      </p>\n    </main>\n  );\n}\n",
-    "components/KioskBoard.tsx": "\"use client\";\n\nimport { useEffect, useState } from \"react\";\nimport type { Menu } from \"@/data/menus\";\n\nexport default function KioskBoard() {\n  const [menus, setMenus] = useState<Menu[]>([]);\n\n  useEffect(() => {\n    async function load() {\n      const res = await fetch(\"/api/menus\");\n      setMenus(await res.json());\n    }\n\n    load();\n  }, []);\n\n  return (\n    <ul className=\"mt-6 space-y-2 text-xl text-amber-900\">\n      {menus.map((m) => (\n        <li key={m.id}>\n          {m.name} {m.price}원\n        </li>\n      ))}\n    </ul>\n  );\n}\n",
-    "components/MenuCard.tsx": "import Link from \"next/link\";\nimport QtyButton from \"./QtyButton\";\n\ntype MenuCardProps = {\n  id: number;\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n\nexport default function MenuCard({ id, name, price, soldOut }: MenuCardProps) {\n  return (\n    <div className=\"rounded-xl border border-amber-200 bg-white p-4\">\n      <h2 className=\"text-2xl font-bold text-amber-900\">\n        <Link href={`/menu/${id}`}>{name}</Link>\n        {soldOut && (\n          <span className=\"ml-2 rounded-full bg-red-100 px-3 py-1 text-sm text-red-700\">\n            품절\n          </span>\n        )}\n      </h2>\n      <p className=\"mt-2 text-lg text-amber-700\">{price}원</p>\n      {soldOut ? (\n        <p className=\"mt-4 font-bold text-gray-400\">오늘은 품절이에요</p>\n      ) : (\n        <QtyButton price={price} />\n      )}\n    </div>\n  );\n}\n",
-    "components/MenuSearch.tsx": "\"use client\";\n\nimport { useState } from \"react\";\nimport type { Menu } from \"@/data/menus\";\n\ntype MenuSearchProps = {\n  menus: Menu[];\n};\n\nexport default function MenuSearch({ menus }: MenuSearchProps) {\n  const [keyword, setKeyword] = useState(\"\");\n  const shown = menus.filter((m) => m.name.includes(keyword));\n\n  return (\n    <div>\n      <input\n        className=\"w-full rounded-lg border border-amber-300 bg-white px-4 py-2\"\n        value={keyword}\n        onChange={(e) => setKeyword(e.target.value)}\n        placeholder=\"메뉴 이름으로 찾기\"\n      />\n      <ul className=\"mt-4\">\n        {shown.map((m) => (\n          <li\n            key={m.id}\n            className=\"border-b border-amber-200 py-2 text-lg text-amber-900\"\n          >\n            {m.name} {m.price}원\n          </li>\n        ))}\n      </ul>\n    </div>\n  );\n}\n",
-    "components/Notice.tsx": "import { readFileSync } from \"fs\";\n\nexport default function Notice() {\n  const text = readFileSync(\"data/notice.txt\", \"utf8\");\n\n  return (\n    <p className=\"mt-4 rounded-xl bg-amber-100 p-4 text-amber-900\">{text}</p>\n  );\n}\n",
-    "components/QtyButton.tsx": "\"use client\";\n\nimport { useState } from \"react\";\n\ntype QtyButtonProps = {\n  price: number;\n};\n\nexport default function QtyButton({ price }: QtyButtonProps) {\n  const [qty, setQty] = useState(0);\n\n  function minus() {\n    if (qty > 0) {\n      setQty(qty - 1);\n    }\n  }\n\n  return (\n    <div className=\"mt-4 flex items-center\">\n      <button\n        className=\"rounded-lg bg-amber-700 px-4 py-2 font-bold text-white\"\n        onClick={() => minus()}\n      >\n        −\n      </button>\n      <span className=\"mx-4 text-xl font-bold text-amber-900\">{qty}잔</span>\n      <button\n        className=\"rounded-lg bg-amber-700 px-4 py-2 font-bold text-white\"\n        onClick={() => setQty(qty + 1)}\n      >\n        +\n      </button>\n      <span className=\"ml-auto text-lg font-bold text-amber-900\">\n        {qty * price}원\n      </span>\n    </div>\n  );\n}\n",
-    "data/menus.ts": "import { createClient } from \"@/lib/supabase/server\";\n\nexport type Menu = {\n  id: number;\n  name: string;\n  price: number;\n  sold_out: boolean;\n};\n\nexport async function getMenus(): Promise<Menu[]> {\n  const supabase = await createClient();\n  const { data, error } = await supabase\n    .from(\"menus\")\n    .select(\"id, name, price, sold_out\")\n    .order(\"id\");\n  if (error) {\n    throw new Error(error.message);\n  }\n  return data;\n}\n\nexport async function getMenu(id: number): Promise<Menu | null> {\n  const supabase = await createClient();\n  const { data, error } = await supabase\n    .from(\"menus\")\n    .select(\"id, name, price, sold_out\")\n    .eq(\"id\", id)\n    .maybeSingle();\n  if (error) {\n    throw new Error(error.message);\n  }\n  return data;\n}\n",
-    "data/notice.txt": "이번 주는 모카 원두를 바꿨어요.\n",
-    "lib/supabase/server.ts": "import { createServerClient } from \"@supabase/ssr\";\nimport { cookies } from \"next/headers\";\n\nexport async function createClient() {\n  const cookieStore = await cookies();\n\n  return createServerClient(\n    process.env.NEXT_PUBLIC_SUPABASE_URL!,\n    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,\n    {\n      cookies: {\n        getAll() {\n          return cookieStore.getAll();\n        },\n        setAll(cookiesToSet) {\n          try {\n            cookiesToSet.forEach(({ name, value, options }) =>\n              cookieStore.set(name, value, options),\n            );\n          } catch {\n            // 서버 컴포넌트에서는 쿠키를 못 써요. proxy.ts가 세션을 새로 고쳐요.\n          }\n        },\n      },\n    },\n  );\n}\n"
-   }
+   "app/proxy.ts": "import { type NextRequest } from \"next/server\";\nimport { updateSession } from \"@/lib/supabase/proxy\";\n\nexport async function proxy(request: NextRequest) {\n  return await updateSession(request);\n}\n\nexport const config = {\n  matcher: [\n    \"/((?!_next/static|_next/image|favicon.ico|.*\\\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)\",\n  ],\n};\n"
   }
  },
- "run": {
-  "anon_orders": {
-   "status": 307,
-   "location": "/login",
-   "set_cookie": [],
-   "red": [],
-   "nav": "",
-   "main": "",
-   "cookies": []
-  },
-  "anon_menu": {
-   "status": 200,
-   "location": null,
-   "set_cookie": [],
-   "red": [],
-   "nav": "홈 메뉴 소개 내 주문",
-   "main": "메뉴 이번 주는 모카 원두를 바꿨어요. 아메리카노 4500 원 − 0 잔 + 0 원 라떼 품절 5000 원 오늘은 품절이에요 모카 5500 원 − 0 잔 + 0 원 녹차 4800 원 − 0 잔 + 0 원",
-   "cookies": []
-  },
-  "wrong_login": {
-   "status": 200,
-   "location": null,
-   "set_cookie": [],
-   "red": [
-    "Invalid login credentials"
-   ],
-   "nav": "홈 메뉴 소개 내 주문 로그인",
-   "main": "로그인 로그인 가입하기 Invalid login credentials",
-   "cookies": []
-  },
-  "short_pw": {
-   "status": 200,
-   "location": null,
-   "set_cookie": [
-    "sb-127-auth-token-flow-604100bb9864d6a9822233c4fd69916b-code-verifier"
-   ],
-   "red": [
-    "Password should be at least 6 characters."
-   ],
-   "nav": "홈 메뉴 소개 내 주문 로그인",
-   "main": "로그인 로그인 가입하기 Password should be at least 6 characters.",
-   "cookies": [
-    "sb-127-auth-token-code-verifier"
-   ]
-  },
-  "signup_a": {
-   "status": 303,
-   "location": "/orders",
-   "set_cookie": [
-    "sb-127-auth-token-flow-e9296e935138eaa9a5f5c29090c0f033-code-verifier"
-   ],
-   "red": [],
-   "nav": "",
-   "main": "",
-   "cookies": [
-    "sb-127-auth-token-flow-e9296e935138eaa9a5f5c29090c0f033-code-verifier",
-    "sb-127-auth-token-flows-code-verifier",
-    "sb-127-auth-token-code-verifier",
-    "sb-127-auth-token"
-   ]
-  },
-  "a_orders_empty": {
-   "status": 200,
-   "location": null,
-   "set_cookie": [],
-   "red": [],
-   "nav": "홈 메뉴 소개 내 주문",
-   "main": "내 주문 아직 주문이 없어요",
-   "cookies": [
-    "sb-127-auth-token-flow-e9296e935138eaa9a5f5c29090c0f033-code-verifier",
-    "sb-127-auth-token-flows-code-verifier",
-    "sb-127-auth-token-code-verifier",
-    "sb-127-auth-token"
-   ]
-  },
-  "a_add": {
-   "status": 200,
-   "location": null,
-   "set_cookie": [],
-   "red": [],
-   "nav": "홈 메뉴 소개 내 주문 a@example.com 로그아웃",
-   "main": "내 주문 아메리카노 2 잔",
-   "cookies": [
-    "sb-127-auth-token-flow-e9296e935138eaa9a5f5c29090c0f033-code-verifier",
-    "sb-127-auth-token-flows-code-verifier",
-    "sb-127-auth-token-code-verifier",
-    "sb-127-auth-token"
-   ]
-  },
-  "a_orders": {
-   "status": 200,
-   "location": null,
-   "set_cookie": [],
-   "red": [],
-   "nav": "홈 메뉴 소개 내 주문",
-   "main": "내 주문 아메리카노 2 잔",
-   "cookies": [
-    "sb-127-auth-token-flow-e9296e935138eaa9a5f5c29090c0f033-code-verifier",
-    "sb-127-auth-token-flows-code-verifier",
-    "sb-127-auth-token-code-verifier",
-    "sb-127-auth-token"
-   ]
-  },
-  "a_add_zero": {
-   "status": 200,
-   "location": null,
-   "set_cookie": [],
-   "red": [
-    "new row for relation &quot;orders&quot; violates check constraint &quot;orders_qty_check&quot;"
-   ],
-   "nav": "홈 메뉴 소개 내 주문 a@example.com 로그아웃",
-   "main": "내 주문 아메리카노 2 잔",
-   "cookies": [
-    "sb-127-auth-token-flow-e9296e935138eaa9a5f5c29090c0f033-code-verifier",
-    "sb-127-auth-token-flows-code-verifier",
-    "sb-127-auth-token-code-verifier",
-    "sb-127-auth-token"
-   ]
-  },
-  "signup_dup": {
-   "status": 200,
-   "location": null,
-   "set_cookie": [
-    "sb-127-auth-token-flow-f421b89084440e0c8854de13bcd53b9b-code-verifier"
-   ],
-   "red": [
-    "User already registered"
-   ],
-   "nav": "홈 메뉴 소개 내 주문 로그인",
-   "main": "로그인 로그인 가입하기 User already registered",
-   "cookies": [
-    "sb-127-auth-token-code-verifier"
-   ]
-  },
-  "signup_b": {
-   "status": 303,
-   "location": "/orders",
-   "set_cookie": [
-    "sb-127-auth-token-code-verifier"
-   ],
-   "red": [],
-   "nav": "",
-   "main": "",
-   "cookies": [
-    "sb-127-auth-token-code-verifier",
-    "sb-127-auth-token-flow-7535f13de70aa56df339c9d5922b1756-code-verifier",
-    "sb-127-auth-token-flows-code-verifier",
-    "sb-127-auth-token"
-   ]
-  },
-  "b_add": {
-   "status": 200,
-   "location": null,
-   "set_cookie": [],
-   "red": [],
-   "nav": "홈 메뉴 소개 내 주문 b@example.com 로그아웃",
-   "main": "내 주문 모카 1 잔",
-   "cookies": [
-    "sb-127-auth-token-code-verifier",
-    "sb-127-auth-token-flow-7535f13de70aa56df339c9d5922b1756-code-verifier",
-    "sb-127-auth-token-flows-code-verifier",
-    "sb-127-auth-token"
-   ]
-  },
-  "b_orders": {
-   "status": 200,
-   "location": null,
-   "set_cookie": [],
-   "red": [],
-   "nav": "홈 메뉴 소개 내 주문",
-   "main": "내 주문 모카 1 잔",
-   "cookies": [
-    "sb-127-auth-token-code-verifier",
-    "sb-127-auth-token-flow-7535f13de70aa56df339c9d5922b1756-code-verifier",
-    "sb-127-auth-token-flows-code-verifier",
-    "sb-127-auth-token"
-   ]
-  },
-  "a_menu_header": {
-   "status": 200,
-   "location": null,
-   "set_cookie": [],
-   "red": [],
-   "nav": "홈 메뉴 소개 내 주문",
-   "main": "메뉴 이번 주는 모카 원두를 바꿨어요. 아메리카노 4500 원 − 0 잔 + 0 원 라떼 품절 5000 원 오늘은 품절이에요 모카 5500 원 − 0 잔 + 0 원 녹차 4800 원 − 0 잔 + 0 원",
-   "cookies": [
-    "sb-127-auth-token-flow-e9296e935138eaa9a5f5c29090c0f033-code-verifier",
-    "sb-127-auth-token-flows-code-verifier",
-    "sb-127-auth-token-code-verifier",
-    "sb-127-auth-token"
-   ]
-  },
-  "a_signout": {
-   "status": 303,
-   "location": "/login",
-   "set_cookie": [
-    "sb-127-auth-token-flow-e9296e935138eaa9a5f5c29090c0f033-code-verifier"
-   ],
-   "red": [],
-   "nav": "",
-   "main": "",
-   "cookies": []
-  },
-  "a_after_signout_orders": {
-   "status": 307,
-   "location": "/login",
-   "set_cookie": [],
-   "red": [],
-   "nav": "",
-   "main": "",
-   "cookies": []
-  },
-  "a_signin_again": {
-   "status": 303,
-   "location": "/orders",
-   "set_cookie": [
-    "sb-127-auth-token"
-   ],
-   "red": [],
-   "nav": "",
-   "main": "",
-   "cookies": [
-    "sb-127-auth-token"
-   ]
-  },
-  "a_orders_again": {
-   "status": 200,
-   "location": null,
-   "set_cookie": [],
-   "red": [],
-   "nav": "홈 메뉴 소개 내 주문",
-   "main": "내 주문 아메리카노 2 잔",
-   "cookies": [
-    "sb-127-auth-token"
-   ]
-  }
+ "t": {
+  "auth-users.txt": "                  id                  |     email     |          created_at           \n--------------------------------------+---------------+-------------------------------\n f4e99251-a2a3-413b-b2ff-98298c176576 | a@example.com | 2026-12-15 05:32:04.476393+00\n(1 row)\n\n",
+  "curl-myorders-proxyinapp.txt": "HTTP/1.1 200 OK\nVary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding\nLink: </>; rel=preconnect; crossorigin=\"\"\nhttp-equiv=\"refresh\" content=\"1;url=/login\"/\n",
+  "curl-myorders.txt": "HTTP/1.1 307 Temporary Redirect\nlocation: /login\nDate: Tue, 15 Dec 2026 05:31:52 GMT\n",
+  "curl-noenv.txt": "500\n",
+  "dataapi-1.txt": "## anon menus\nHTTP/1.1 200 OK\n[]\n## anon orders\nHTTP/1.1 200 OK\n[]\n## secret menus\n[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500}, \n {\"id\":2,\"name\":\"라떼\",\"price\":5000}, \n {\"id\":3,\"name\":\"모카\",\"price\":5500}, \n {\"id\":4,\"name\":\"녹차\",\"price\":4800}]\n",
+  "dataapi-2.txt": "## anon orders\nHTTP/1.1 200 OK\n[]\n## a orders\nHTTP/1.1 200 OK\n[]\n## a insert\nHTTP/1.1 403 Forbidden\n{\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"new row violates row-level security policy for table \\\"orders\\\"\"}\n",
+  "menus-sql.txt": "CREATE TABLE\nALTER TABLE\nINSERT 0 4\n",
+  "orders-formuid.txt": " id |     email     |                             items                              \n----+---------------+----------------------------------------------------------------\n  1 | a@example.com | [{\"qty\": 2, \"name\": \"아메리카노\", \"price\": 4500, \"menuId\": 1}]\n  2 | b@example.com | [{\"qty\": 1, \"name\": \"모카\", \"price\": 5500, \"menuId\": 3}]\n  4 | b@example.com | [{\"qty\": 3, \"name\": \"녹차\", \"price\": 4800, \"menuId\": 4}]\n(3 rows)\n\n",
+  "orders-join.txt": " id |     email     | customer |                             items                              | total \n----+---------------+----------+----------------------------------------------------------------+-------\n  1 | a@example.com | 민수     | [{\"qty\": 2, \"name\": \"아메리카노\", \"price\": 4500, \"menuId\": 1}] |  9000\n  2 | b@example.com | 민수     | [{\"qty\": 1, \"name\": \"모카\", \"price\": 5500, \"menuId\": 3}]       |  5500\n(2 rows)\n\n",
+  "orders-sql.txt": "CREATE TABLE\nALTER TABLE\n",
+  "why-gitstatus.txt": " M data/orders.json\n",
+  "why-orders.json": "[\n  {\n    \"id\": 1,\n    \"customer\": \"민수\",\n    \"items\": [\n      {\n        \"menuId\": 1,\n        \"name\": \"아메리카노\",\n        \"price\": 4500,\n        \"qty\": 2\n      }\n    ],\n    \"total\": 9000,\n    \"status\": \"준비 중\",\n    \"createdAt\": \"2026-12-15T05:31:32.722Z\"\n  },\n  {\n    \"id\": 2,\n    \"customer\": \"민수\",\n    \"items\": [\n      {\n        \"menuId\": 3,\n        \"name\": \"모카\",\n        \"price\": 5500,\n        \"qty\": 1\n      }\n    ],\n    \"total\": 5500,\n    \"status\": \"준비 중\",\n    \"createdAt\": \"2026-12-15T05:31:37.324Z\"\n  }\n]"
  },
- "dev": {
-  "final": " GET /menu 200 in 105ms (next.js: 16ms, proxy.ts: 1.6ms, application-code: 88ms)\n GET /login 200 in 49ms (next.js: 9ms, proxy.ts: 1.8ms, application-code: 38ms)\n POST /login 200 in 66ms (next.js: 7ms, proxy.ts: 5ms, application-code: 54ms)\n GET /login 200 in 33ms (next.js: 3ms, proxy.ts: 2ms, application-code: 28ms)\n POST /login 200 in 95ms (next.js: 8ms, proxy.ts: 10ms, application-code: 77ms)\n GET /login 200 in 59ms (next.js: 12ms, proxy.ts: 3ms, application-code: 44ms)\n POST /login 303 in 122ms (next.js: 6ms, proxy.ts: 4ms, application-code: 111ms)\n GET /orders 200 in 106ms (next.js: 8ms, proxy.ts: 4ms, application-code: 94ms)\n GET /orders 200 in 70ms (next.js: 3ms, proxy.ts: 3ms, application-code: 64ms)\n POST /orders 200 in 107ms (next.js: 10ms, proxy.ts: 7ms, application-code: 90ms)\n GET /orders 200 in 65ms (next.js: 4ms, proxy.ts: 4ms, application-code: 58ms)\n GET /orders 200 in 77ms (next.js: 6ms, proxy.ts: 4ms, application-code: 67ms)\n POST /orders 200 in 96ms (next.js: 6ms, proxy.ts: 5ms, application-code: 85ms)\n GET /login 200 in 40ms (next.js: 11ms, proxy.ts: 2ms, application-code: 26ms)\n POST /login 200 in 57ms (next.js: 3ms, proxy.ts: 2ms, application-code: 51ms)\n GET /login 200 in 35ms (next.js: 3ms, proxy.ts: 4ms, application-code: 28ms)\n POST /login 303 in 123ms (next.js: 3ms, proxy.ts: 3ms, application-code: 117ms)\n GET /orders 200 in 97ms (next.js: 8ms, proxy.ts: 7ms, application-code: 83ms)\n POST /orders 200 in 87ms (next.js: 9ms, proxy.ts: 6ms, application-code: 72ms)\n GET /orders 200 in 69ms (next.js: 3ms, proxy.ts: 9ms, application-code: 57ms)\n GET /menu 200 in 64ms (next.js: 5ms, proxy.ts: 6ms, application-code: 52ms)\n GET /menu 200 in 117ms (next.js: 12ms, proxy.ts: 15ms, application-code: 90ms)\n POST /menu 303 in 26ms (next.js: 3ms, proxy.ts: 5ms, application-code: 17ms)\n GET /login 200 in 46ms (next.js: 13ms, proxy.ts: 4ms, application-code: 29ms)\n POST /login 303 in 106ms (next.js: 3ms, proxy.ts: 2ms, application-code: 100ms)\n GET /orders 200 in 83ms (next.js: 4ms, proxy.ts: 3ms, application-code: 76ms)\n",
-  "e_no_user_id": "✓ Compiled in 40ms\n GET /login 200 in 33ms (next.js: 3ms, proxy.ts: 3ms, application-code: 27ms)\n POST /login 303 in 102ms (next.js: 3ms, proxy.ts: 2ms, application-code: 97ms)\n GET /menu 200 in 67ms (next.js: 3ms, proxy.ts: 4ms, application-code: 60ms)\n GET /orders 200 in 111ms (next.js: 42ms, proxy.ts: 10ms, application-code: 58ms)\n GET /orders 200 in 61ms (next.js: 3ms, proxy.ts: 3ms, application-code: 55ms)\n POST /orders 200 in 77ms (next.js: 3ms, proxy.ts: 3ms, application-code: 71ms)\n",
-  "e_getsession": "✓ Compiled in 8ms\n GET /login 200 in 51ms (next.js: 15ms, proxy.ts: 3ms, application-code: 33ms)\n POST /login 303 in 113ms (next.js: 7ms, proxy.ts: 3ms, application-code: 103ms)\nUsing the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usually cookies on the server) and may not be authentic. Use supabase.auth.getUser() instead which authenticates the data by contacting the Supabase Auth server.\n GET /menu 200 in 84ms (next.js: 7ms, proxy.ts: 4ms, application-code: 73ms)\nUsing the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usually cookies on the server) and may not be authentic. Use supabase.auth.getUser() instead which authenticates the data by contacting the Supabase Auth server.\n GET /orders 200 in 80ms (next.js: 15ms, proxy.ts: 4ms, application-code: 60ms)\nUsing the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usually cookies on the server) and may not be authentic. Use supabase.auth.getUser() instead which authenticates the data by contacting the Supabase Auth server.\n GET /orders 200 in 135ms (next.js: 13ms, proxy.ts: 12ms, application-code: 110ms)\nUsing the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usually cookies on the server) and may not be authentic. Use supabase.auth.getUser() instead which authenticates the data by contacting the Supabase Auth server.\n POST /orders 200 in 107ms (next.js: 6ms, proxy.ts: 6ms, application-code: 96ms)\n",
-  "e_datenow": "✓ Compiled in 27ms\n GET /login 200 in 54ms (next.js: 19ms, proxy.ts: 3ms, application-code: 32ms)\n POST /login 303 in 111ms (next.js: 6ms, proxy.ts: 3ms, application-code: 102ms)\n GET /menu 200 in 76ms (next.js: 15ms, proxy.ts: 3ms, application-code: 57ms)\nError: Route \"/menu\": Next.js encountered the unstable value `Date.now()` while prerendering.\n\nThis value can change between renders, so it must be either prerendered or computed later.\n\nWays to fix this:\n  - [dynamic] Render at request time by calling `await io()` before this read inside a parent `<Suspense>` boundary\n  - [cache] Prerender and cache the value with `\"use cache\"`\n  - [client] Move the read into a Client Component and wrap it in a parent `<Suspense>` boundary\n  - [measure] If the value is for telemetry, use a timing API such as `performance.now()`\n\nLearn more: https://nextjs.org/docs/messages/blocking-prerender-current-time\n    at RootLayout (app/layout.tsx:37:15)\n  35 |           <div className=\"ml-auto\">\n  36 |             <Suspense fallback={null}>\n> 37 |               <UserMenu />\n     |               ^\n  38 |             </Suspense>\n  39 |           </div>\n  40 |         </nav>\n GET /orders 200 in 103ms (next.js: 26ms, proxy.ts: 24ms, application-code: 53ms)\nError: Route \"/orders\": Next.js encountered the unstable value `Date.now()` while prerendering.\n\nThis value can change between renders, so it must be either prerendered or computed later.\n\nWays to fix this:\n  - [dynamic] Render at request time by calling `await io()` before this read inside a parent `<Suspense>` boundary\n  - [cache] Prerender and cache the value with `\"use cache\"`\n  - [client] Move the read into a Client Component and wrap it in a parent `<Suspense>` boundary\n  - [measure] If the value is for telemetry, use a timing API such as `performance.now()`\n\nLearn more: https://nextjs.org/docs/messages/blocking-prerender-current-time\n    at RootLayout (app/layout.tsx:37:15)\n  35 |           <div className=\"ml-auto\">\n  36 |             <Suspense fallback={null}>\n> 37 |               <UserMenu />\n     |               ^\n  38 |             </Suspense>\n  39 |           </div>\n  40 |         </nav>\n GET /orders 200 in 75ms (next.js: 8ms, proxy.ts: 19ms, application-code: 48ms)\nError: Route \"/orders\": Next.js encountered the unstable value `Date.now()` while prerendering.\n\nThis value can change between renders, so it must be either prerendered or computed later.\n\nWays to fix this:\n  - [dynamic] Render at request time by calling `await io()` before this read inside a parent `<Suspense>` boundary\n  - [cache] Prerender and cache the value with `\"use cache\"`\n  - [client] Move the read into a Client Component and wrap it in a parent `<Suspense>` boundary\n  - [measure] If the value is for telemetry, use a timing API such as `performance.now()`\n\nLearn more: https://nextjs.org/docs/messages/blocking-prerender-current-time\n    at RootLayout (app/layout.tsx:37:15)\n  35 |           <div className=\"ml-auto\">\n  36 |             <Suspense fallback={null}>\n> 37 |               <UserMenu />\n     |               ^\n  38 |             </Suspense>\n  39 |           </div>\n  40 |         </nav>\n POST /orders 200 in 90ms (next.js: 9ms, proxy.ts: 28ms, application-code: 53ms)\n",
-  "e_proxy_in_app": "✓ Compiled in 41ms\n GET /login 200 in 34ms (next.js: 1.5ms, application-code: 33ms)\n POST /login 303 in 104ms (next.js: 0.6ms, application-code: 103ms)\n GET /orders 200 in 153ms (next.js: 0.6ms, application-code: 152ms)\nError [AuthApiError]: Invalid Refresh Token: Already Used\n    at ignore-listed frames {\n  __isAuthError: true,\n  status: 400,\n  code: 'refresh_token_already_used'\n}\nError [AuthApiError]: Invalid Refresh Token: Already Used\n    at ignore-listed frames {\n  __isAuthError: true,\n  status: 400,\n  code: 'refresh_token_already_used'\n}\nError [AuthApiError]: Invalid Refresh Token: Already Used\n    at ignore-listed frames {\n  __isAuthError: true,\n  status: 400,\n  code: 'refresh_token_already_used'\n}\nError [AuthApiError]: Invalid Refresh Token: Already Used\n    at ignore-listed frames {\n  __isAuthError: true,\n  status: 400,\n  code: 'refresh_token_already_used'\n}\n GET /orders 200 in 160ms (next.js: 1.6ms, application-code: 158ms)\nError [AuthApiError]: Invalid Refresh Token: Already Used\n    at ignore-listed frames {\n  __isAuthError: true,\n  status: 400,\n  code: 'refresh_token_already_used'\n}\nError [AuthApiError]: Invalid Refresh Token: Already Used\n    at ignore-listed frames {\n  __isAuthError: true,\n  status: 400,\n  code: 'refresh_token_already_used'\n}\nError [AuthApiError]: Invalid Refresh Token: Already Used\n    at ignore-listed frames {\n  __isAuthError: true,\n  status: 400,\n  code: 'refresh_token_already_used'\n}\nError [AuthApiError]: Invalid Refresh Token: Already Used\n    at ignore-listed frames {\n  __isAuthError: true,\n  status: 400,\n  code: 'refresh_token_already_used'\n}\n GET /orders 200 in 90ms (next.js: 0.9ms, application-code: 89ms)\nError [AuthApiError]: Invalid Refresh Token: Already Used\n    at ignore-listed frames {\n  __isAuthError: true,\n  status: 400,\n  code: 'refresh_token_already_used'\n}\nError [AuthApiError]: Invalid Refresh Token: Already Used\n    at ignore-listed frames {\n  __isAuthError: true,\n  status: 400,\n  code: 'refresh_token_already_used'\n}\nError [AuthApiError]: Invalid Refresh Token: Already Used\n    at ignore-listed frames {\n  __isAuthError: true,\n  status: 400,\n  code: 'refresh_token_already_used'\n}\nError [AuthApiError]: Invalid Refresh Token: Already Used\n    at ignore-listed frames {\n  __isAuthError: true,\n  status: 400,\n  code: 'refresh_token_already_used'\n}\n GET /orders 200 in 115ms (next.js: 0.9ms, application-code: 114ms)\n",
-  "expiry_in_app": "✓ Compiled in 23ms\n GET /login 200 in 46ms (next.js: 0.9ms, application-code: 45ms)\n POST /login 303 in 168ms (next.js: 0.7ms, application-code: 167ms)\n GET /orders 200 in 182ms (next.js: 0.7ms, application-code: 181ms)\nError [AuthApiError]: Invalid Refresh Token: Already Used\n    at ignore-listed frames {\n  __isAuthError: true,\n  status: 400,\n  code: 'refresh_token_already_used'\n}\nError [AuthApiError]: Invalid Refresh Token: Already Used\n    at ignore-listed frames {\n  __isAuthError: true,\n  status: 400,\n  code: 'refresh_token_already_used'\n}\nError [AuthApiError]: Invalid Refresh Token: Already Used\n    at ignore-listed frames {\n  __isAuthError: true,\n  status: 400,\n  code: 'refresh_token_already_used'\n}\nError [AuthApiError]: Invalid Refresh Token: Already Used\n    at ignore-listed frames {\n  __isAuthError: true,\n  status: 400,\n  code: 'refresh_token_already_used'\n}\n GET /orders 200 in 192ms (next.js: 2.0ms, application-code: 190ms)\nError [AuthApiError]: Invalid Refresh Token: Already Used\n    at ignore-listed frames {\n  __isAuthError: true,\n  status: 400,\n  code: 'refresh_token_already_used'\n}\nError [AuthApiError]: Invalid Refresh Token: Already Used\n    at ignore-listed frames {\n  __isAuthError: true,\n  status: 400,\n  code: 'refresh_token_already_used'\n}\nError [AuthApiError]: Invalid Refresh Token: Already Used\n    at ignore-listed frames {\n  __isAuthError: true,\n  status: 400,\n  code: 'refresh_token_already_used'\n}\nError [AuthApiError]: Invalid Refresh Token: Already Used\n    at ignore-listed frames {\n  __isAuthError: true,\n  status: 400,\n  code: 'refresh_token_already_used'\n}\n GET /orders 200 in 77ms (next.js: 0.8ms, application-code: 76ms)\nError [AuthApiError]: Invalid Refresh Token: Already Used\n    at ignore-listed frames {\n  __isAuthError: true,\n  status: 400,\n  code: 'refresh_token_already_used'\n}\nError [AuthApiError]: Invalid Refresh Token: Already Used\n    at ignore-listed frames {\n  __isAuthError: true,\n  status: 400,\n  code: 'refresh_token_already_used'\n}\nError [AuthApiError]: Invalid Refresh Token: Already Used\n    at ignore-listed frames {\n  __isAuthError: true,\n  status: 400,\n  code: 'refresh_token_already_used'\n}\nError [AuthApiError]: Invalid Refresh Token: Already Used\n    at ignore-listed frames {\n  __isAuthError: true,\n  status: 400,\n  code: 'refresh_token_already_used'\n}\n GET /orders 200 in 95ms (next.js: 0.9ms, application-code: 94ms)\n"
+ "logs": {
+  "dev-confirm": [
+   "▲ Next.js 16.5.1 (Turbopack)",
+   "- Local:         http://localhost:3115",
+   "- Network:       http://192.0.2.2:3115",
+   "- Environments: .env.local",
+   "✓ Ready in 357ms",
+   "✓ Running next.config.ts took 42ms",
+   "- Cache Components enabled",
+   "- Partial Prefetching enabled",
+   "○ Compiling / ...",
+   " GET / 200 in 4.4s (next.js: 4.0s, proxy.ts: 72ms, application-code: 363ms)",
+   " GET /login 200 in 745ms (next.js: 641ms, proxy.ts: 12ms, application-code: 92ms)",
+   " POST /login 200 in 214ms (next.js: 7ms, proxy.ts: 11ms, application-code: 195ms)",
+   "  └─ ƒ signUp({\"message\":\"\"}, {}) in 153ms app/login/actions.ts",
+   " GET /login 200 in 133ms (next.js: 79ms, proxy.ts: 16ms, application-code: 38ms)",
+   " POST /login 200 in 118ms (next.js: 5ms, proxy.ts: 6ms, application-code: 107ms)",
+   "  └─ ƒ signIn({\"message\":\"\"}, {}) in 96ms app/login/actions.ts",
+   " GET /login 200 in 72ms (next.js: 9ms, proxy.ts: 5ms, application-code: 59ms)",
+   " POST /login 200 in 218ms (next.js: 6ms, proxy.ts: 13ms, application-code: 199ms)",
+   "  └─ ƒ signUp({\"message\":\"\"}, {}) in 136ms app/login/actions.ts",
+   " GET /login 200 in 75ms (next.js: 17ms, proxy.ts: 6ms, application-code: 52ms)",
+   " POST /login 200 in 103ms (next.js: 5ms, proxy.ts: 5ms, application-code: 94ms)",
+   "  └─ ƒ signIn({\"message\":\"\"}, {}) in 87ms app/login/actions.ts",
+   " GET /?code=6538c078-af06-4461-ba94-d1c9dfab9bc1 200 in 240ms (next.js: 46ms, proxy.ts: 8ms, application-code: 186ms)",
+   "[browser] Image with src \"/images/mocha.jpg\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.",
+   "Read more: https://nextjs.org/docs/app/api-reference/components/image#loading",
+   " GET /login 200 in 224ms (next.js: 12ms, proxy.ts: 8ms, application-code: 204ms)",
+   " GET /my-orders 200 in 1174ms (next.js: 947ms, proxy.ts: 57ms, application-code: 171ms)",
+   " POST /login 200 in 1327ms (next.js: 4ms, proxy.ts: 5ms, application-code: 1318ms)",
+   "  └─ ƒ signIn({\"message\":\"\"}, {}) in 121ms app/login/actions.ts"
+  ],
+  "dev-e_form_user_id": [
+   "▲ Next.js 16.5.1 (Turbopack)",
+   "- Local:         http://localhost:3115",
+   "- Network:       http://192.0.2.2:3115",
+   "- Environments: .env.local",
+   "✓ Ready in 284ms",
+   "✓ Running next.config.ts took 49ms",
+   "- Cache Components enabled",
+   "- Partial Prefetching enabled",
+   " GET / 200 in 2.6s (next.js: 2.4s, proxy.ts: 74ms, application-code: 205ms)",
+   " GET /login 200 in 467ms (next.js: 401ms, proxy.ts: 8ms, application-code: 58ms)",
+   " GET /my-orders 200 in 630ms (next.js: 499ms, proxy.ts: 25ms, application-code: 106ms)",
+   " POST /login 200 in 794ms (next.js: 5ms, proxy.ts: 8ms, application-code: 782ms)",
+   "  └─ ƒ signIn({\"message\":\"\"}, {}) in 119ms app/login/actions.ts",
+   "DB에서 메뉴를 읽어요",
+   " Cache  DB에서 메뉴를 읽어요",
+   "파이썬 서버에 공지를 물어요",
+   " Cache  파이썬 서버에 공지를 물어요",
+   " GET /menu 200 in 642ms (next.js: 424ms, proxy.ts: 7ms, application-code: 210ms)",
+   " Cache  DB에서 메뉴를 읽어요",
+   " Cache  파이썬 서버에 공지를 물어요",
+   " Cache  DB에서 메뉴를 읽어요",
+   " Cache  파이썬 서버에 공지를 물어요",
+   "[browser] Image with src \"/images/americano.jpg\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.",
+   "Read more: https://nextjs.org/docs/app/api-reference/components/image#loading",
+   " GET /cart 200 in 759ms (next.js: 695ms, proxy.ts: 6ms, application-code: 58ms)",
+   " Cache  DB에서 메뉴를 읽어요",
+   " POST /cart 200 in 83ms (next.js: 4ms, proxy.ts: 5ms, application-code: 73ms)",
+   "  └─ ƒ placeOrder({\"message\":\"\"}, {}) in 12ms app/cart/actions.ts",
+   " GET /login 200 in 331ms (next.js: 276ms, proxy.ts: 11ms, application-code: 44ms)",
+   " GET /my-orders 200 in 83ms (next.js: 35ms, proxy.ts: 6ms, application-code: 42ms)",
+   " POST /login 200 in 275ms (next.js: 37ms, proxy.ts: 6ms, application-code: 231ms)",
+   "  └─ ƒ signIn({\"message\":\"\"}, {}) in 133ms app/login/actions.ts",
+   " GET /my-orders 200 in 74ms (next.js: 4ms, proxy.ts: 5ms, application-code: 64ms)"
+  ],
+  "dev-e_getsession": [
+   "▲ Next.js 16.5.1 (Turbopack)",
+   "- Local:         http://localhost:3115",
+   "- Network:       http://192.0.2.2:3115",
+   "- Environments: .env.local",
+   "✓ Ready in 490ms",
+   "✓ Running next.config.ts took 54ms",
+   "- Cache Components enabled",
+   "- Partial Prefetching enabled",
+   " GET / 200 in 2.7s (next.js: 2.4s, proxy.ts: 83ms, application-code: 219ms)",
+   " GET /login 200 in 521ms (next.js: 434ms, proxy.ts: 10ms, application-code: 77ms)",
+   "Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usually cookies on the server) and may not be authentic. Use supabase.auth.getUser() instead which authenticates the data by contacting the Supabase Auth server.",
+   " GET /my-orders 200 in 681ms (next.js: 534ms, proxy.ts: 16ms, application-code: 131ms)",
+   " POST /login 200 in 835ms (next.js: 5ms, proxy.ts: 8ms, application-code: 822ms)",
+   "  └─ ƒ signIn({\"message\":\"\"}, {}) in 111ms app/login/actions.ts",
+   "Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usually cookies on the server) and may not be authentic. Use supabase.auth.getUser() instead which authenticates the data by contacting the Supabase Auth server.",
+   "DB에서 메뉴를 읽어요",
+   " Cache  DB에서 메뉴를 읽어요",
+   "파이썬 서버에 공지를 물어요",
+   " Cache  파이썬 서버에 공지를 물어요",
+   " GET /menu 200 in 624ms (next.js: 415ms, proxy.ts: 6ms, application-code: 203ms)",
+   " Cache  DB에서 메뉴를 읽어요",
+   " Cache  파이썬 서버에 공지를 물어요",
+   "Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usually cookies on the server) and may not be authentic. Use supabase.auth.getUser() instead which authenticates the data by contacting the Supabase Auth server.",
+   " Cache  DB에서 메뉴를 읽어요",
+   " Cache  파이썬 서버에 공지를 물어요",
+   "[browser] Image with src \"/images/americano.jpg\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.",
+   "Read more: https://nextjs.org/docs/app/api-reference/components/image#loading",
+   " GET /login 200 in 62ms (next.js: 4ms, proxy.ts: 3ms, application-code: 55ms)",
+   "Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usually cookies on the server) and may not be authentic. Use supabase.auth.getUser() instead which authenticates the data by contacting the Supabase Auth server.",
+   " GET /my-orders 200 in 66ms (next.js: 4ms, proxy.ts: 5ms, application-code: 57ms)",
+   " POST /login 200 in 182ms (next.js: 4ms, proxy.ts: 4ms, application-code: 174ms)",
+   "  └─ ƒ signIn({\"message\":\"\"}, {}) in 94ms app/login/actions.ts",
+   "Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usually cookies on the server) and may not be authentic. Use supabase.auth.getUser() instead which authenticates the data by contacting the Supabase Auth server.",
+   " GET /my-orders 200 in 103ms (next.js: 4ms, proxy.ts: 4ms, application-code: 94ms)"
+  ],
+  "dev-e_no_connection": [
+   "▲ Next.js 16.5.1 (Turbopack)",
+   "- Local:         http://localhost:3115",
+   "- Network:       http://192.0.2.2:3115",
+   "- Environments: .env.local",
+   "✓ Ready in 269ms",
+   "✓ Running next.config.ts took 38ms",
+   "- Cache Components enabled",
+   "- Partial Prefetching enabled",
+   " GET / 200 in 2.5s (next.js: 2.3s, proxy.ts: 72ms, application-code: 183ms)",
+   " GET /login 200 in 568ms (next.js: 448ms, proxy.ts: 7ms, application-code: 113ms)",
+   " GET /my-orders 200 in 627ms (next.js: 510ms, proxy.ts: 16ms, application-code: 100ms)",
+   " POST /login 200 in 811ms (next.js: 4ms, proxy.ts: 7ms, application-code: 799ms)",
+   "  └─ ƒ signIn({\"message\":\"\"}, {}) in 117ms app/login/actions.ts",
+   "Error: Route \"/my-orders\": Next.js encountered the unstable value `Date.now()` while prerendering.",
+   "This value can change between renders, so it must be either prerendered or computed later.",
+   "Ways to fix this:",
+   "  - [dynamic] Render at request time by calling `await io()` before this read inside a parent `<Suspense>` boundary",
+   "  - [cache] Prerender and cache the value with `\"use cache\"`",
+   "  - [client] Move the read into a Client Component and wrap it in a parent `<Suspense>` boundary",
+   "  - [measure] If the value is for telemetry, use a timing API such as `performance.now()`",
+   "Learn more: https://nextjs.org/docs/messages/blocking-prerender-current-time",
+   "    at RootLayout (app/layout.tsx:40:17)",
+   "  38 |             <div className=\"ml-auto\">",
+   "  39 |               <Suspense fallback={null}>",
+   "> 40 |                 <UserMenu />",
+   "     |                 ^",
+   "  41 |               </Suspense>",
+   "  42 |             </div>",
+   "  43 |           </nav>",
+   " GET /my-orders 200 in 84ms (next.js: 4ms, proxy.ts: 7ms, application-code: 73ms)",
+   "Error: Route \"/my-orders\": Next.js encountered the unstable value `Date.now()` while prerendering.",
+   "This value can change between renders, so it must be either prerendered or computed later.",
+   "Ways to fix this:",
+   "  - [dynamic] Render at request time by calling `await io()` before this read inside a parent `<Suspense>` boundary",
+   "  - [cache] Prerender and cache the value with `\"use cache\"`",
+   "  - [client] Move the read into a Client Component and wrap it in a parent `<Suspense>` boundary",
+   "  - [measure] If the value is for telemetry, use a timing API such as `performance.now()`",
+   "Learn more: https://nextjs.org/docs/messages/blocking-prerender-current-time",
+   "    at RootLayout (app/layout.tsx:40:17)",
+   "  38 |             <div className=\"ml-auto\">",
+   "  39 |               <Suspense fallback={null}>",
+   "> 40 |                 <UserMenu />",
+   "     |                 ^",
+   "  41 |               </Suspense>",
+   "  42 |             </div>",
+   "  43 |           </nav>"
+  ],
+  "dev-e_proxy_in_app": [
+   "▲ Next.js 16.5.1 (Turbopack)",
+   "- Local:         http://localhost:3115",
+   "- Network:       http://192.0.2.2:3115",
+   "- Environments: .env.local",
+   "✓ Ready in 280ms",
+   "✓ Running next.config.ts took 39ms",
+   "- Cache Components enabled",
+   "- Partial Prefetching enabled",
+   " GET / 200 in 337ms (next.js: 138ms, application-code: 199ms)",
+   " GET /my-orders 200 in 94ms (next.js: 16ms, application-code: 79ms)",
+   " GET /my-orders 200 in 59ms (next.js: 1.7ms, application-code: 57ms)"
+  ],
+  "dev-noenv": [
+   "▲ Next.js 16.5.1 (Turbopack)",
+   "- Local:         http://localhost:3115",
+   "- Network:       http://192.0.2.2:3115",
+   "- Environments: .env.local",
+   "✓ Ready in 269ms",
+   "✓ Running next.config.ts took 40ms",
+   "- Cache Components enabled",
+   "- Partial Prefetching enabled",
+   "⨯ Error: Your project's URL and Key are required to create a Supabase client!",
+   "Check your Supabase project's API settings to find these values",
+   "https://supabase.com/dashboard/project/_/settings/api",
+   "    at updateSession (lib/supabase/proxy.ts:7:38)",
+   "    at proxy (proxy.ts:5:29)",
+   "   5 |   let supabaseResponse = NextResponse.next({ request });",
+   "   6 |",
+   ">  7 |   const supabase = createServerClient(",
+   "     |                                      ^",
+   "   8 |     process.env.NEXT_PUBLIC_SUPABASE_URL!,",
+   "   9 |     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,",
+   "  10 |     {",
+   "⨯ Error: Your project's URL and Key are required to create a Supabase client!",
+   "Check your Supabase project's API settings to find these values",
+   "https://supabase.com/dashboard/project/_/settings/api",
+   "    at updateSession (lib/supabase/proxy.ts:7:38)",
+   "    at proxy (proxy.ts:5:29)",
+   "   5 |   let supabaseResponse = NextResponse.next({ request });",
+   "   6 |",
+   ">  7 |   const supabase = createServerClient(",
+   "     |                                      ^",
+   "   8 |     process.env.NEXT_PUBLIC_SUPABASE_URL!,",
+   "   9 |     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,",
+   "  10 |     {",
+   "  Reload env: .env.local",
+   "✓ Compiled in 12ms"
+  ],
+  "dev-s114-env": [
+   "▲ Next.js 16.5.1 (Turbopack)",
+   "- Local:         http://localhost:3115",
+   "- Network:       http://192.0.2.2:3115",
+   "- Environments: .env.local",
+   "✓ Ready in 292ms",
+   "✓ Running next.config.ts took 52ms",
+   "- Cache Components enabled",
+   "- Partial Prefetching enabled",
+   " GET / 200 in 282ms (next.js: 119ms, application-code: 162ms)",
+   "DB에서 메뉴를 읽어요",
+   " Cache  DB에서 메뉴를 읽어요",
+   "파이썬 서버에 공지를 물어요",
+   " Cache  파이썬 서버에 공지를 물어요",
+   " GET /menu 200 in 277ms (next.js: 23ms, application-code: 255ms)",
+   " Cache  DB에서 메뉴를 읽어요",
+   " Cache  파이썬 서버에 공지를 물어요",
+   " Cache  DB에서 메뉴를 읽어요",
+   " Cache  파이썬 서버에 공지를 물어요",
+   "[browser] Image with src \"/images/americano.jpg\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.",
+   "Read more: https://nextjs.org/docs/app/api-reference/components/image#loading",
+   " GET /cart 200 in 112ms (next.js: 58ms, application-code: 54ms)",
+   " Cache  DB에서 메뉴를 읽어요",
+   " POST /cart 200 in 44ms (next.js: 1.3ms, application-code: 43ms)",
+   "  └─ ƒ placeOrder({\"message\":\"\"}, {}) in 11ms app/cart/actions.ts",
+   " Cache  DB에서 메뉴를 읽어요",
+   " Cache  파이썬 서버에 공지를 물어요",
+   " GET /menu 200 in 152ms (next.js: 1.5ms, application-code: 150ms)",
+   "[browser] Image with src \"/images/americano.jpg\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.",
+   "Read more: https://nextjs.org/docs/app/api-reference/components/image#loading",
+   " GET /cart 200 in 54ms (next.js: 1.0ms, application-code: 53ms)",
+   " Cache  DB에서 메뉴를 읽어요",
+   " POST /cart 200 in 18ms (next.js: 1.2ms, application-code: 16ms)",
+   "  └─ ƒ placeOrder({\"message\":\"\"}, {}) in 3ms app/cart/actions.ts",
+   " GET /orders 200 in 54ms (next.js: 8ms, application-code: 46ms)",
+   " GET /api/orders 200 in 147ms (next.js: 82ms, application-code: 65ms)",
+   "  Reload env: .env.local"
+  ],
+  "dev-s114": [
+   "▲ Next.js 16.5.1 (Turbopack)",
+   "- Local:         http://localhost:3115",
+   "- Network:       http://192.0.2.2:3115",
+   "- Environments: .env.local",
+   "✓ Ready in 292ms",
+   "✓ Running next.config.ts took 52ms",
+   "- Cache Components enabled",
+   "- Partial Prefetching enabled",
+   " GET / 200 in 282ms (next.js: 119ms, application-code: 162ms)",
+   "DB에서 메뉴를 읽어요",
+   " Cache  DB에서 메뉴를 읽어요",
+   "파이썬 서버에 공지를 물어요",
+   " Cache  파이썬 서버에 공지를 물어요",
+   " GET /menu 200 in 277ms (next.js: 23ms, application-code: 255ms)",
+   " Cache  DB에서 메뉴를 읽어요",
+   " Cache  파이썬 서버에 공지를 물어요",
+   " Cache  DB에서 메뉴를 읽어요",
+   " Cache  파이썬 서버에 공지를 물어요",
+   "[browser] Image with src \"/images/americano.jpg\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.",
+   "Read more: https://nextjs.org/docs/app/api-reference/components/image#loading",
+   " GET /cart 200 in 112ms (next.js: 58ms, application-code: 54ms)",
+   " Cache  DB에서 메뉴를 읽어요",
+   " POST /cart 200 in 44ms (next.js: 1.3ms, application-code: 43ms)",
+   "  └─ ƒ placeOrder({\"message\":\"\"}, {}) in 11ms app/cart/actions.ts",
+   " Cache  DB에서 메뉴를 읽어요",
+   " Cache  파이썬 서버에 공지를 물어요",
+   " GET /menu 200 in 152ms (next.js: 1.5ms, application-code: 150ms)",
+   "[browser] Image with src \"/images/americano.jpg\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.",
+   "Read more: https://nextjs.org/docs/app/api-reference/components/image#loading",
+   " GET /cart 200 in 54ms (next.js: 1.0ms, application-code: 53ms)",
+   " Cache  DB에서 메뉴를 읽어요",
+   " POST /cart 200 in 18ms (next.js: 1.2ms, application-code: 16ms)",
+   "  └─ ƒ placeOrder({\"message\":\"\"}, {}) in 3ms app/cart/actions.ts",
+   " GET /orders 200 in 54ms (next.js: 8ms, application-code: 46ms)",
+   " GET /api/orders 200 in 147ms (next.js: 82ms, application-code: 65ms)",
+   "  Reload env: .env.local"
+  ],
+  "dev-s115-main": [
+   "▲ Next.js 16.5.1 (Turbopack)",
+   "- Local:         http://localhost:3115",
+   "- Network:       http://192.0.2.2:3115",
+   "- Environments: .env.local",
+   "✓ Ready in 281ms",
+   "✓ Running next.config.ts took 43ms",
+   "- Cache Components enabled",
+   "- Partial Prefetching enabled",
+   " GET / 200 in 3.1s (next.js: 2.8s, proxy.ts: 88ms, application-code: 251ms)",
+   " GET /login 200 in 504ms (next.js: 412ms, proxy.ts: 6ms, application-code: 87ms)",
+   "DB에서 메뉴를 읽어요",
+   " Cache  DB에서 메뉴를 읽어요",
+   "파이썬 서버에 공지를 물어요",
+   " Cache  파이썬 서버에 공지를 물어요",
+   " GET /menu 200 in 830ms (next.js: 596ms, proxy.ts: 6ms, application-code: 228ms)",
+   " Cache  DB에서 메뉴를 읽어요",
+   " Cache  파이썬 서버에 공지를 물어요",
+   " Cache  DB에서 메뉴를 읽어요",
+   " Cache  파이썬 서버에 공지를 물어요",
+   "[browser] Image with src \"/images/americano.jpg\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.",
+   "Read more: https://nextjs.org/docs/app/api-reference/components/image#loading",
+   " GET /cart 200 in 837ms (next.js: 777ms, proxy.ts: 7ms, application-code: 53ms)",
+   " POST /cart 200 in 67ms (next.js: 5ms, proxy.ts: 7ms, application-code: 56ms)",
+   "  └─ ƒ placeOrder({\"message\":\"\"}, {}) in 17ms app/cart/actions.ts",
+   " GET /login 200 in 362ms (next.js: 272ms, proxy.ts: 19ms, application-code: 70ms)",
+   " GET /my-orders 200 in 630ms (next.js: 538ms, proxy.ts: 22ms, application-code: 70ms)",
+   " POST /login 200 in 849ms (next.js: 37ms, proxy.ts: 9ms, application-code: 803ms)",
+   "  └─ ƒ signUp({\"message\":\"\"}, {}) in 155ms app/login/actions.ts",
+   " GET /login 200 in 123ms (next.js: 12ms, proxy.ts: 11ms, application-code: 100ms)",
+   " GET /my-orders 200 in 62ms (next.js: 5ms, proxy.ts: 7ms, application-code: 51ms)",
+   " POST /login 200 in 195ms (next.js: 6ms, proxy.ts: 6ms, application-code: 183ms)",
+   "  └─ ƒ signIn({\"message\":\"\"}, {}) in 102ms app/login/actions.ts",
+   "DB에서 메뉴를 읽어요",
+   " Cache  DB에서 메뉴를 읽어요",
+   "파이썬 서버에 공지를 물어요",
+   " Cache  파이썬 서버에 공지를 물어요",
+   " GET /menu 200 in 145ms (next.js: 18ms, proxy.ts: 8ms, application-code: 119ms)",
+   " Cache  DB에서 메뉴를 읽어요",
+   " Cache  파이썬 서버에 공지를 물어요",
+   " Cache  DB에서 메뉴를 읽어요",
+   " Cache  파이썬 서버에 공지를 물어요",
+   "[browser] Image with src \"/images/americano.jpg\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.",
+   "Read more: https://nextjs.org/docs/app/api-reference/components/image#loading",
+   " GET /cart 200 in 67ms (next.js: 15ms, proxy.ts: 6ms, application-code: 45ms)",
+   " Cache  DB에서 메뉴를 읽어요",
+   " POST /cart 200 in 35ms (next.js: 9ms, proxy.ts: 5ms, application-code: 21ms)",
+   "  └─ ƒ placeOrder({\"message\":\"\"}, {}) in 14ms app/cart/actions.ts",
+   " GET /my-orders 200 in 166ms (next.js: 48ms, proxy.ts: 7ms, application-code: 112ms)",
+   " GET /login 200 in 67ms (next.js: 21ms, proxy.ts: 4ms, application-code: 42ms)",
+   " GET /my-orders 200 in 66ms (next.js: 9ms, proxy.ts: 8ms, application-code: 49ms)",
+   " POST /login 200 in 225ms (next.js: 5ms, proxy.ts: 7ms, application-code: 214ms)",
+   "  └─ ƒ signUp({\"message\":\"\"}, {}) in 135ms app/login/actions.ts",
+   "DB에서 메뉴를 읽어요",
+   " Cache  DB에서 메뉴를 읽어요",
+   "파이썬 서버에 공지를 물어요",
+   " Cache  파이썬 서버에 공지를 물어요",
+   " GET /menu 200 in 146ms (next.js: 28ms, proxy.ts: 8ms, application-code: 110ms)",
+   " Cache  DB에서 메뉴를 읽어요",
+   " Cache  파이썬 서버에 공지를 물어요",
+   " Cache  DB에서 메뉴를 읽어요",
+   " Cache  파이썬 서버에 공지를 물어요",
+   "[browser] Image with src \"/images/americano.jpg\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.",
+   "Read more: https://nextjs.org/docs/app/api-reference/components/image#loading",
+   " GET /cart 200 in 162ms (next.js: 20ms, proxy.ts: 7ms, application-code: 135ms)",
+   " Cache  DB에서 메뉴를 읽어요",
+   " POST /cart 200 in 35ms (next.js: 7ms, proxy.ts: 8ms, application-code: 20ms)",
+   "  └─ ƒ placeOrder({\"message\":\"\"}, {}) in 11ms app/cart/actions.ts",
+   " GET /my-orders 200 in 80ms (next.js: 17ms, proxy.ts: 6ms, application-code: 58ms)",
+   " GET /orders 200 in 656ms (next.js: 607ms, proxy.ts: 4ms, application-code: 44ms)",
+   " GET /api/orders 200 in 873ms (next.js: 807ms, proxy.ts: 9ms, application-code: 57ms)",
+   " GET /login 200 in 49ms (next.js: 6ms, proxy.ts: 4ms, application-code: 39ms)",
+   " POST /orders 200 in 123ms (next.js: 13ms, proxy.ts: 15ms, application-code: 95ms)",
+   "  └─ ƒ signOut() in 24ms app/login/actions.ts",
+   " GET /login 200 in 93ms (next.js: 30ms, proxy.ts: 5ms, application-code: 58ms)",
+   " POST /login 200 in 108ms (next.js: 6ms, proxy.ts: 6ms, application-code: 96ms)",
+   "  └─ ƒ signIn({\"message\":\"\"}, {}) in 88ms app/login/actions.ts",
+   " GET /login 200 in 44ms (next.js: 3ms, proxy.ts: 3ms, application-code: 38ms)",
+   " POST /login 200 in 54ms (next.js: 5ms, proxy.ts: 3ms, application-code: 46ms)",
+   "  └─ ƒ signUp({\"message\":\"\"}, {}) in 14ms app/login/actions.ts",
+   " GET /login 200 in 76ms (next.js: 16ms, proxy.ts: 5ms, application-code: 55ms)",
+   " POST /login 200 in 67ms (next.js: 10ms, proxy.ts: 6ms, application-code: 51ms)",
+   "  └─ ƒ signUp({\"message\":\"\"}, {}) in 13ms app/login/actions.ts"
+  ],
+  "dev-s115": [
+   "▲ Next.js 16.5.1 (Turbopack)",
+   "- Local:         http://localhost:3115",
+   "- Network:       http://192.0.2.2:3115",
+   "- Environments: .env.local",
+   "✓ Ready in 281ms",
+   "✓ Running next.config.ts took 43ms",
+   "- Cache Components enabled",
+   "- Partial Prefetching enabled",
+   " GET / 200 in 3.1s (next.js: 2.8s, proxy.ts: 88ms, application-code: 251ms)",
+   " GET /login 200 in 504ms (next.js: 412ms, proxy.ts: 6ms, application-code: 87ms)",
+   "DB에서 메뉴를 읽어요",
+   " Cache  DB에서 메뉴를 읽어요",
+   "파이썬 서버에 공지를 물어요",
+   " Cache  파이썬 서버에 공지를 물어요",
+   " GET /menu 200 in 830ms (next.js: 596ms, proxy.ts: 6ms, application-code: 228ms)",
+   " Cache  DB에서 메뉴를 읽어요",
+   " Cache  파이썬 서버에 공지를 물어요",
+   " Cache  DB에서 메뉴를 읽어요",
+   " Cache  파이썬 서버에 공지를 물어요",
+   "[browser] Image with src \"/images/americano.jpg\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.",
+   "Read more: https://nextjs.org/docs/app/api-reference/components/image#loading",
+   " GET /cart 200 in 837ms (next.js: 777ms, proxy.ts: 7ms, application-code: 53ms)",
+   " POST /cart 200 in 67ms (next.js: 5ms, proxy.ts: 7ms, application-code: 56ms)",
+   "  └─ ƒ placeOrder({\"message\":\"\"}, {}) in 17ms app/cart/actions.ts",
+   " GET /login 200 in 362ms (next.js: 272ms, proxy.ts: 19ms, application-code: 70ms)",
+   " GET /my-orders 200 in 630ms (next.js: 538ms, proxy.ts: 22ms, application-code: 70ms)",
+   " POST /login 200 in 849ms (next.js: 37ms, proxy.ts: 9ms, application-code: 803ms)",
+   "  └─ ƒ signUp({\"message\":\"\"}, {}) in 155ms app/login/actions.ts",
+   " GET /login 200 in 123ms (next.js: 12ms, proxy.ts: 11ms, application-code: 100ms)",
+   " GET /my-orders 200 in 62ms (next.js: 5ms, proxy.ts: 7ms, application-code: 51ms)",
+   " POST /login 200 in 195ms (next.js: 6ms, proxy.ts: 6ms, application-code: 183ms)",
+   "  └─ ƒ signIn({\"message\":\"\"}, {}) in 102ms app/login/actions.ts",
+   "DB에서 메뉴를 읽어요",
+   " Cache  DB에서 메뉴를 읽어요",
+   "파이썬 서버에 공지를 물어요",
+   " Cache  파이썬 서버에 공지를 물어요",
+   " GET /menu 200 in 145ms (next.js: 18ms, proxy.ts: 8ms, application-code: 119ms)",
+   " Cache  DB에서 메뉴를 읽어요",
+   " Cache  파이썬 서버에 공지를 물어요",
+   " Cache  DB에서 메뉴를 읽어요",
+   " Cache  파이썬 서버에 공지를 물어요",
+   "[browser] Image with src \"/images/americano.jpg\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.",
+   "Read more: https://nextjs.org/docs/app/api-reference/components/image#loading",
+   " GET /cart 200 in 67ms (next.js: 15ms, proxy.ts: 6ms, application-code: 45ms)",
+   " Cache  DB에서 메뉴를 읽어요",
+   " POST /cart 200 in 35ms (next.js: 9ms, proxy.ts: 5ms, application-code: 21ms)",
+   "  └─ ƒ placeOrder({\"message\":\"\"}, {}) in 14ms app/cart/actions.ts",
+   " GET /my-orders 200 in 166ms (next.js: 48ms, proxy.ts: 7ms, application-code: 112ms)",
+   " GET /login 200 in 67ms (next.js: 21ms, proxy.ts: 4ms, application-code: 42ms)",
+   " GET /my-orders 200 in 66ms (next.js: 9ms, proxy.ts: 8ms, application-code: 49ms)",
+   " POST /login 200 in 225ms (next.js: 5ms, proxy.ts: 7ms, application-code: 214ms)",
+   "  └─ ƒ signUp({\"message\":\"\"}, {}) in 135ms app/login/actions.ts",
+   "DB에서 메뉴를 읽어요",
+   " Cache  DB에서 메뉴를 읽어요",
+   "파이썬 서버에 공지를 물어요",
+   " Cache  파이썬 서버에 공지를 물어요",
+   " GET /menu 200 in 146ms (next.js: 28ms, proxy.ts: 8ms, application-code: 110ms)",
+   " Cache  DB에서 메뉴를 읽어요",
+   " Cache  파이썬 서버에 공지를 물어요",
+   " Cache  DB에서 메뉴를 읽어요",
+   " Cache  파이썬 서버에 공지를 물어요",
+   "[browser] Image with src \"/images/americano.jpg\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.",
+   "Read more: https://nextjs.org/docs/app/api-reference/components/image#loading",
+   " GET /cart 200 in 162ms (next.js: 20ms, proxy.ts: 7ms, application-code: 135ms)",
+   " Cache  DB에서 메뉴를 읽어요",
+   " POST /cart 200 in 35ms (next.js: 7ms, proxy.ts: 8ms, application-code: 20ms)",
+   "  └─ ƒ placeOrder({\"message\":\"\"}, {}) in 11ms app/cart/actions.ts",
+   " GET /my-orders 200 in 80ms (next.js: 17ms, proxy.ts: 6ms, application-code: 58ms)",
+   " GET /orders 200 in 656ms (next.js: 607ms, proxy.ts: 4ms, application-code: 44ms)",
+   " GET /api/orders 200 in 873ms (next.js: 807ms, proxy.ts: 9ms, application-code: 57ms)",
+   " GET /login 200 in 49ms (next.js: 6ms, proxy.ts: 4ms, application-code: 39ms)",
+   " POST /orders 200 in 123ms (next.js: 13ms, proxy.ts: 15ms, application-code: 95ms)",
+   "  └─ ƒ signOut() in 24ms app/login/actions.ts",
+   " GET /login 200 in 93ms (next.js: 30ms, proxy.ts: 5ms, application-code: 58ms)",
+   " POST /login 200 in 108ms (next.js: 6ms, proxy.ts: 6ms, application-code: 96ms)",
+   "  └─ ƒ signIn({\"message\":\"\"}, {}) in 88ms app/login/actions.ts",
+   " GET /login 200 in 44ms (next.js: 3ms, proxy.ts: 3ms, application-code: 38ms)",
+   " POST /login 200 in 54ms (next.js: 5ms, proxy.ts: 3ms, application-code: 46ms)",
+   "  └─ ƒ signUp({\"message\":\"\"}, {}) in 14ms app/login/actions.ts",
+   " GET /login 200 in 76ms (next.js: 16ms, proxy.ts: 5ms, application-code: 55ms)",
+   " POST /login 200 in 67ms (next.js: 10ms, proxy.ts: 6ms, application-code: 51ms)",
+   "  └─ ƒ signUp({\"message\":\"\"}, {}) in 13ms app/login/actions.ts",
+   " GET /login 200 in 50ms (next.js: 3ms, proxy.ts: 3ms, application-code: 44ms)",
+   " GET /my-orders 200 in 101ms (next.js: 16ms, proxy.ts: 7ms, application-code: 79ms)",
+   " POST /login 200 in 243ms (next.js: 5ms, proxy.ts: 5ms, application-code: 233ms)",
+   "  └─ ƒ signIn({\"message\":\"\"}, {}) in 113ms app/login/actions.ts",
+   "DB에서 메뉴를 읽어요",
+   " Cache  DB에서 메뉴를 읽어요",
+   "파이썬 서버에 공지를 물어요",
+   " Cache  파이썬 서버에 공지를 물어요",
+   " GET /menu 200 in 171ms (next.js: 15ms, proxy.ts: 6ms, application-code: 150ms)",
+   " Cache  DB에서 메뉴를 읽어요",
+   " Cache  파이썬 서버에 공지를 물어요",
+   " Cache  DB에서 메뉴를 읽어요",
+   " Cache  파이썬 서버에 공지를 물어요",
+   "[browser] Image with src \"/images/americano.jpg\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.",
+   "Read more: https://nextjs.org/docs/app/api-reference/components/image#loading"
+  ],
+  "npm-install": [
+   "npm warn ERESOLVE overriding peer dependency",
+   "npm warn While resolving: eslint-plugin-import@2.32.0",
+   "npm warn Found: eslint@10.17.0",
+   "npm warn node_modules/eslint",
+   "npm warn   peer eslint@\"^6.0.0 || ^7.0.0 || >=8.0.0\" from @eslint-community/eslint-utils@4.10.1",
+   "npm warn   node_modules/@eslint-community/eslint-utils",
+   "npm warn     @eslint-community/eslint-utils@\"^4.9.1\" from @typescript-eslint/utils@8.76.0",
+   "npm warn     node_modules/@typescript-eslint/utils",
+   "npm warn     1 more (eslint)",
+   "npm warn   10 more (@eslint-community/eslint-utils, ...)",
+   "npm warn",
+   "npm warn Could not resolve dependency:",
+   "npm warn peer eslint@\"^2 || ^3 || ^4 || ^5 || ^6 || ^7.2.0 || ^8 || ^9\" from eslint-plugin-import@2.32.0",
+   "npm warn node_modules/eslint-config-next/node_modules/eslint-plugin-import",
+   "npm warn   eslint-plugin-import@\"^2.32.0\" from eslint-config-next@16.5.1",
+   "npm warn   node_modules/eslint-config-next",
+   "npm warn   1 more (eslint-import-resolver-typescript)",
+   "npm warn",
+   "npm warn Conflicting peer dependency: eslint@9.39.5",
+   "npm warn node_modules/eslint",
+   "npm warn   peer eslint@\"^2 || ^3 || ^4 || ^5 || ^6 || ^7.2.0 || ^8 || ^9\" from eslint-plugin-import@2.32.0",
+   "npm warn   node_modules/eslint-config-next/node_modules/eslint-plugin-import",
+   "npm warn     eslint-plugin-import@\"^2.32.0\" from eslint-config-next@16.5.1",
+   "npm warn     node_modules/eslint-config-next",
+   "npm warn     1 more (eslint-import-resolver-typescript)",
+   "npm warn ERESOLVE overriding peer dependency",
+   "npm warn While resolving: eslint-plugin-jsx-a11y@6.10.2",
+   "npm warn Found: eslint@10.17.0",
+   "npm warn node_modules/eslint",
+   "npm warn   peer eslint@\"^6.0.0 || ^7.0.0 || >=8.0.0\" from @eslint-community/eslint-utils@4.10.1",
+   "npm warn   node_modules/@eslint-community/eslint-utils",
+   "npm warn     @eslint-community/eslint-utils@\"^4.9.1\" from @typescript-eslint/utils@8.76.0",
+   "npm warn     node_modules/@typescript-eslint/utils",
+   "npm warn     1 more (eslint)",
+   "npm warn   10 more (@eslint-community/eslint-utils, ...)",
+   "npm warn",
+   "npm warn Could not resolve dependency:",
+   "npm warn peer eslint@\"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9\" from eslint-plugin-jsx-a11y@6.10.2",
+   "npm warn node_modules/eslint-config-next/node_modules/eslint-plugin-jsx-a11y",
+   "npm warn   eslint-plugin-jsx-a11y@\"^6.10.0\" from eslint-config-next@16.5.1",
+   "npm warn   node_modules/eslint-config-next",
+   "npm warn",
+   "npm warn Conflicting peer dependency: eslint@9.39.5",
+   "npm warn node_modules/eslint",
+   "npm warn   peer eslint@\"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9\" from eslint-plugin-jsx-a11y@6.10.2",
+   "npm warn   node_modules/eslint-config-next/node_modules/eslint-plugin-jsx-a11y",
+   "npm warn     eslint-plugin-jsx-a11y@\"^6.10.0\" from eslint-config-next@16.5.1",
+   "npm warn     node_modules/eslint-config-next",
+   "npm warn ERESOLVE overriding peer dependency",
+   "npm warn While resolving: eslint-plugin-react@7.37.5",
+   "npm warn Found: eslint@10.17.0",
+   "npm warn node_modules/eslint",
+   "npm warn   peer eslint@\"^6.0.0 || ^7.0.0 || >=8.0.0\" from @eslint-community/eslint-utils@4.10.1",
+   "npm warn   node_modules/@eslint-community/eslint-utils",
+   "npm warn     @eslint-community/eslint-utils@\"^4.9.1\" from @typescript-eslint/utils@8.76.0",
+   "npm warn     node_modules/@typescript-eslint/utils",
+   "npm warn     1 more (eslint)",
+   "npm warn   10 more (@eslint-community/eslint-utils, ...)",
+   "npm warn",
+   "npm warn Could not resolve dependency:",
+   "npm warn peer eslint@\"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9.7\" from eslint-plugin-react@7.37.5",
+   "npm warn node_modules/eslint-config-next/node_modules/eslint-plugin-react",
+   "npm warn   eslint-plugin-react@\"^7.37.0\" from eslint-config-next@16.5.1",
+   "npm warn   node_modules/eslint-config-next",
+   "npm warn",
+   "npm warn Conflicting peer dependency: eslint@9.39.5",
+   "npm warn node_modules/eslint",
+   "npm warn   peer eslint@\"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9.7\" from eslint-plugin-react@7.37.5",
+   "npm warn   node_modules/eslint-config-next/node_modules/eslint-plugin-react",
+   "npm warn     eslint-plugin-react@\"^7.37.0\" from eslint-config-next@16.5.1",
+   "npm warn     node_modules/eslint-config-next",
+   "added 15 packages, and audited 425 packages in 2s",
+   "149 packages are looking for funding",
+   "  run `npm fund` for details",
+   "found 0 vulnerabilities"
+  ]
  },
- "rls": {
-  "anon_select": {
-   "status": 200,
-   "data": [],
-   "error": null
-  },
-  "anon_insert": {
-   "status": 401,
-   "data": null,
-   "error": {
-    "code": "42501",
-    "details": null,
-    "hint": null,
-    "message": "new row violates row-level security policy for table \"orders\""
-   }
-  },
-  "a_role": "authenticated",
-  "a_select": {
-   "status": 200,
-   "data": [
-    {
-     "id": 1,
-     "user_id": "afd544d2-8cd4-4ac0-ad88-8b773d6c8c0d",
-     "menu_id": 1,
-     "qty": 2
-    }
-   ],
-   "error": null
-  },
-  "b_select": {
-   "status": 200,
-   "data": [
-    {
-     "id": 3,
-     "user_id": "b95b363c-c71e-4cb6-a22d-2945101242d4",
-     "menu_id": 3,
-     "qty": 1
-    }
-   ],
-   "error": null
-  },
-  "a_insert_no_user_id": {
-   "status": 403,
-   "data": null,
-   "error": {
-    "code": "42501",
-    "details": null,
-    "hint": null,
-    "message": "new row violates row-level security policy for table \"orders\""
-   }
-  },
-  "a_insert_as_b": {
-   "status": 403,
-   "data": null,
-   "error": {
-    "code": "42501",
-    "details": null,
-    "hint": null,
-    "message": "new row violates row-level security policy for table \"orders\""
-   }
-  },
-  "a_update_b_row": {
-   "status": 200,
-   "data": [],
-   "error": null
-  },
-  "a_delete_all": {
-   "status": 200,
-   "data": [],
-   "error": null
-  }
- },
- "psql": {
-  "orders_all": " id |     email     |    name    | qty \n----+---------------+------------+-----\n  1 | a@example.com | 아메리카노 |   2\n  3 | b@example.com | 모카       |   1\n(2 rows)\n\n",
-  "users": "     email     |     role      | confirmed \n---------------+---------------+-----------\n a@example.com | authenticated | t\n b@example.com | authenticated | t\n(2 rows)\n\n",
-  "policies": "      policyname      |  cmd   |        roles         |                  qual                   |               with_check                \n----------------------+--------+----------------------+-----------------------------------------+-----------------------------------------\n 누구나 메뉴를 읽어요 | SELECT | {anon,authenticated} | true                                    | \n 내 주문만 넣어요     | INSERT | {authenticated}      |                                         | (( SELECT auth.uid() AS uid) = user_id)\n 내 주문만 봐요       | SELECT | {authenticated}      | (( SELECT auth.uid() AS uid) = user_id) | \n(3 rows)\n\n"
- },
- "curl_orders": "HTTP/1.1 307 Temporary Redirect\nlocation: /login\nDate: Tue, 15 Dec 2026 04:12:51 GMT\nConnection: keep-alive\nKeep-Alive: timeout=5\nTransfer-Encoding: chunked\n\n/login",
- "mail": "Confirm your email address\n{'Name': 'Admin', 'Address': 'admin@email.com'}\n--------------------------\nConfirm your email address\n--------------------------\n\nFollow the link below to confirm this email address and finish signing up.\n\nConfirm email address ( http://127.0.0.1:57321/auth/v1/verify?token=…&type=signup&redirect_to=http://localhost:3000 )\n",
- "claims": [
+ "cookies": [
   {
-   "cookie_name": "sb-127-auth-token",
-   "value_prefix": "base64-",
-   "value_len": 2771,
-   "path": "/",
-   "expires": true
+   "name": "sb-127-auth-token-flow-0d740f599ef5676547b77f1fce72e0db-code-verifier",
+   "httpOnly": false,
+   "sameSite": "Lax",
+   "len": 159
   },
   {
-   "session_keys": [
-    "access_token",
-    "expires_at",
-    "expires_in",
-    "refresh_token",
-    "token_type",
-    "user",
-    "weak_password"
-   ],
-   "token_type": "bearer",
-   "expires_in": 3600
+   "name": "sb-127-auth-token-flows-code-verifier",
+   "httpOnly": false,
+   "sameSite": "Lax",
+   "len": 55
   },
   {
-   "claims_keys": [
-    "aal",
-    "amr",
-    "app_metadata",
-    "aud",
-    "email",
-    "exp",
-    "iat",
-    "is_anonymous",
-    "iss",
-    "phone",
-    "role",
-    "session_id",
-    "sub",
-    "user_metadata"
-   ],
-   "claims": {
-    "iss": "http://127.0.0.1:57321/auth/v1",
-    "sub": "afd544d2-8cd4-4ac0-ad88-8b773d6c8c0d",
-    "aud": "authenticated",
-    "exp": 1797311571,
-    "iat": 1797307971,
-    "email": "a@example.com",
-    "role": "authenticated",
-    "aal": "aal1",
-    "is_anonymous": false
-   }
+   "name": "sb-127-auth-token-code-verifier",
+   "httpOnly": false,
+   "sameSite": "Lax",
+   "len": 159
+  },
+  {
+   "name": "sb-127-auth-token",
+   "httpOnly": false,
+   "sameSite": "Lax",
+   "len": 2690
   }
  ],
- "variant_out": {
-  "e_no_user_id": "login 303 None\nGET /menu 200\nGET /orders 200\nadd 200 ['new row violates row-level security policy for table &quot;orders&quot;']\n",
-  "e_getsession": "login 303 None\nGET /menu 200\nGET /orders 200\nadd 200 []\n",
-  "e_datenow": "login 303 None\nGET /menu 200\nGET /orders 200\nadd 200 []\n",
-  "confirm_on": "signup c2@example.com 200 None ['메일함에서 확인 링크를 눌러 주세요']\nsignup d2@example.com 200 None ['메일함에서 확인 링크를 눌러 주세요']\nsignup e2@example.com 200 None ['메일함에서 확인 링크를 눌러 주세요']\nsignup f2@example.com 200 None ['메일함에서 확인 링크를 눌러 주세요']\nsignin_unconfirmed 200 None ['Email not confirmed']\ntotal 4\nadmin@email.com f2@example.com Confirm your email address\nadmin@email.com e2@example.com Confirm your email address\nadmin@email.com d2@example.com Confirm your email address\nadmin@email.com c2@example.com Confirm your email address\n",
-  "e_proxy_in_app": "login 303 None\nt0 200 None set-cookie: False | 내 주문 아메리카노 2 잔\nt35 200 None set-cookie: False | 내 주문 아메리카노 2 잔\nt50 200 None set-cookie: False | \nt65 200 None set-cookie: False | \n",
-  "proxy_ok": "login 303 None\nt0 200 None set-cookie: True | 내 주문 아메리카노 2 잔\nt35 200 None set-cookie: True | 내 주문 아메리카노 2 잔\nt50 200 None set-cookie: True | 내 주문 아메리카노 2 잔\nt65 200 None set-cookie: True | 내 주문 아메리카노 2 잔\n"
+ "session_keys": [
+  "access_token",
+  "token_type",
+  "expires_in",
+  "expires_at",
+  "refresh_token",
+  "user"
+ ],
+ "claims": {
+  "iss": "http://127.0.0.1:57321/auth/v1",
+  "sub": "f4e99251-a2a3-413b-b2ff-98298c176576",
+  "aud": "authenticated",
+  "exp": 1797316324,
+  "iat": 1797312724,
+  "email": "a@example.com",
+  "phone": "",
+  "app_metadata": {
+   "provider": "email",
+   "providers": [
+    "email"
+   ]
+  },
+  "user_metadata": {
+   "email": "a@example.com",
+   "email_verified": true,
+   "phone_verified": false,
+   "sub": "f4e99251-a2a3-413b-b2ff-98298c176576"
+  },
+  "role": "authenticated",
+  "aal": "aal1",
+  "amr": [
+   {
+    "method": "password",
+    "timestamp": 1797312724
+   }
+  ],
+  "session_id": "58e028f0-30c1-4bfa-9d59-f332bd55df67",
+  "is_anonymous": false
  },
- "variant_note": {
-  "confirm_on": "[auth.email] enable_confirmations = true로 바꾸고 다시 켠 뒤 찍었어요. 로컬은 Mailpit이 메일을 받아서 한 시간 2통 제한이 걸리지 않아요(그 제한은 custom SMTP를 켰을 때만 적용된다고 config에 적혀 있어요).",
-  "e_proxy_in_app": "jwt_expiry = 30으로 줄이고 proxy.ts를 app/ 안으로 옮긴 뒤, 로그인하고 35초, 50초, 65초에 /orders를 열었어요. refresh_token_reuse_interval은 기본값 10초예요."
+ "jwt_alg": "ES256",
+ "texts": {
+  "why-cart-before": {
+   "url": "/cart",
+   "main": "홈\n메뉴\n소개\n주문 현황\n관리\n장바구니 2잔\n장바구니\n아메리카노 2잔\n9000원\n\n합계 9000원\n\n비우기\n주문하기"
+  },
+  "why-cart": {
+   "url": "/cart",
+   "main": "홈\n메뉴\n소개\n주문 현황\n관리\n장바구니 0잔\n장바구니\n\n장바구니가 비어 있어요\n\n1번 주문을 받았어요\n\n주문 현황 보기"
+  },
+  "why-orders": {
+   "url": "/orders",
+   "main": "홈\n메뉴\n소개\n주문 현황\n관리\n장바구니 0잔\n주문 현황\n\n오후 2:31:40에 받아 왔어요\n\n1번\n민수 님 · 아메리카노 2잔\n준비 중\n2번\n민수 님 · 모카 1잔\n준비 중"
+  },
+  "login-page": {
+   "url": "/login",
+   "main": "홈\n메뉴\n소개\n주문 현황\n관리\n내 주문\n장바구니 0잔\n로그인\n로그인\n로그인\n가입하기"
+  },
+  "cart-anon-before": {
+   "url": "/cart",
+   "main": "홈\n메뉴\n소개\n주문 현황\n관리\n내 주문\n장바구니 1잔\n로그인\n장바구니\n아메리카노 1잔\n4500원\n\n합계 4500원\n\n비우기\n주문하기"
+  },
+  "cart-anon": {
+   "url": "/cart",
+   "main": "홈\n메뉴\n소개\n주문 현황\n관리\n내 주문\n장바구니 1잔\n로그인\n장바구니\n아메리카노 1잔\n4500원\n\n합계 4500원\n\n비우기\n주문하기\n\n로그인하고 주문해 주세요"
+  },
+  "signup-a-before": {
+   "url": "/login",
+   "main": "홈\n메뉴\n소개\n주문 현황\n관리\n내 주문\n장바구니 0잔\n로그인\n로그인\n로그인\n가입하기"
+  },
+  "signup-a": {
+   "url": "/my-orders",
+   "main": "홈\n메뉴\n소개\n주문 현황\n관리\n내 주문\n장바구니 0잔\na@example.com\n로그아웃\n내 주문\n\n아직 주문이 없어요"
+  },
+  "cart-a-before": {
+   "url": "/cart",
+   "main": "홈\n메뉴\n소개\n주문 현황\n관리\n내 주문\n장바구니 2잔\na@example.com\n로그아웃\n장바구니\n아메리카노 2잔\n9000원\n\n합계 9000원\n\n비우기\n주문하기"
+  },
+  "cart-a": {
+   "url": "/cart",
+   "main": "홈\n메뉴\n소개\n주문 현황\n관리\n내 주문\n장바구니 0잔\na@example.com\n로그아웃\n장바구니\n\n장바구니가 비어 있어요\n\n1번 주문을 받았어요\n\n주문 현황 보기"
+  },
+  "my-a": {
+   "url": "/my-orders",
+   "main": "홈\n메뉴\n소개\n주문 현황\n관리\n내 주문\n장바구니 0잔\na@example.com\n로그아웃\n내 주문\n1번 · 아메리카노 2잔 · 9000원 · 준비 중"
+  },
+  "cart-b-before": {
+   "url": "/cart",
+   "main": "홈\n메뉴\n소개\n주문 현황\n관리\n내 주문\n장바구니 1잔\nb@example.com\n로그아웃\n장바구니\n모카 1잔\n5500원\n\n합계 5500원\n\n비우기\n주문하기"
+  },
+  "cart-b": {
+   "url": "/cart",
+   "main": "홈\n메뉴\n소개\n주문 현황\n관리\n내 주문\n장바구니 0잔\nb@example.com\n로그아웃\n장바구니\n\n장바구니가 비어 있어요\n\n2번 주문을 받았어요\n\n주문 현황 보기"
+  },
+  "my-b": {
+   "url": "/my-orders",
+   "main": "홈\n메뉴\n소개\n주문 현황\n관리\n내 주문\n장바구니 0잔\nb@example.com\n로그아웃\n내 주문\n2번 · 모카 1잔 · 5500원 · 준비 중"
+  },
+  "orders-all": {
+   "url": "/orders",
+   "main": "홈\n메뉴\n소개\n주문 현황\n관리\n내 주문\n장바구니 0잔\nb@example.com\n로그아웃\n주문 현황\n\n오후 2:32:27에 받아 왔어요\n\n1번\n민수 님 · 아메리카노 2잔\n준비 중\n2번\n민수 님 · 모카 1잔\n준비 중"
+  },
+  "after-logout": {
+   "url": "/login",
+   "main": "홈\n메뉴\n소개\n주문 현황\n관리\n내 주문\n장바구니 0잔\n로그인\n로그인\n로그인\n가입하기"
+  },
+  "err-wrongpw-before": {
+   "url": "/login",
+   "main": "홈\n메뉴\n소개\n주문 현황\n관리\n내 주문\n장바구니 0잔\n로그인\n로그인\n로그인\n가입하기"
+  },
+  "err-wrongpw": {
+   "url": "/login",
+   "main": "홈\n메뉴\n소개\n주문 현황\n관리\n내 주문\n장바구니 0잔\n로그인\n로그인\n로그인\n가입하기\n\nInvalid login credentials"
+  },
+  "err-exists-before": {
+   "url": "/login",
+   "main": "홈\n메뉴\n소개\n주문 현황\n관리\n내 주문\n장바구니 0잔\n로그인\n로그인\n로그인\n가입하기"
+  },
+  "err-exists": {
+   "url": "/login",
+   "main": "홈\n메뉴\n소개\n주문 현황\n관리\n내 주문\n장바구니 0잔\n로그인\n로그인\n로그인\n가입하기\n\nUser already registered"
+  },
+  "err-short-before": {
+   "url": "/login",
+   "main": "홈\n메뉴\n소개\n주문 현황\n관리\n내 주문\n장바구니 0잔\n로그인\n로그인\n로그인\n가입하기"
+  },
+  "err-short": {
+   "url": "/login",
+   "main": "홈\n메뉴\n소개\n주문 현황\n관리\n내 주문\n장바구니 0잔\n로그인\n로그인\n로그인\n가입하기\n\nPassword should be at least 6 characters."
+  },
+  "forge": {
+   "url": "/menu",
+   "main": "홈\n메뉴\n소개\n주문 현황\n관리\n내 주문\n장바구니 0잔\n로그인\n메뉴\n기본 순서\n낮은 가격순\n높은 가격순\n\n이번 주는 모카 원두를 바꿨어요.\n\n아메리카노\n\n4500원\n\n−\n0잔\n+\n0원\n라떼품절\n\n5000원\n\n오늘은 품절이에요\n\n모카\n\n5500원\n\n−\n0잔\n+\n0원\n녹차\n\n4800원\n\n−\n0잔\n+\n0원"
+  },
+  "forge-getsession": {
+   "url": "/menu",
+   "main": "홈\n메뉴\n소개\n주문 현황\n관리\n내 주문\n장바구니 0잔\nb@example.com\n로그아웃\n메뉴\n기본 순서\n낮은 가격순\n높은 가격순\n\n이번 주는 모카 원두를 바꿨어요.\n\n아메리카노\n\n4500원\n\n−\n0잔\n+\n0원\n라떼품절\n\n5000원\n\n오늘은 품절이에요\n\n모카\n\n5500원\n\n−\n0잔\n+\n0원\n녹차\n\n4800원\n\n−\n0잔\n+\n0원"
+  },
+  "getsession": {
+   "url": "/my-orders",
+   "main": "홈\n메뉴\n소개\n주문 현황\n관리\n내 주문\n장바구니 0잔\na@example.com\n로그아웃\n내 주문\n1번 · 아메리카노 2잔 · 9000원 · 준비 중"
+  },
+  "noconn": {
+   "url": "/my-orders",
+   "main": "홈\n메뉴\n소개\n주문 현황\n관리\n내 주문\n장바구니 0잔\na@example.com\n로그아웃\n내 주문\n1번 · 아메리카노 2잔 · 9000원 · 준비 중"
+  },
+  "formuid_hidden": "<input type=\"hidden\" name=\"user_id\" value=\"651dab2f-fa65-4ada-aef5-169c133a37ac\">",
+  "formuid-a": {
+   "url": "/cart",
+   "main": "홈\n메뉴\n소개\n주문 현황\n관리\n내 주문\n장바구니 0잔\na@example.com\n로그아웃\n장바구니\n\n장바구니가 비어 있어요\n\n4번 주문을 받았어요\n\n주문 현황 보기"
+  },
+  "formuid-b": {
+   "url": "/my-orders",
+   "main": "홈\n메뉴\n소개\n주문 현황\n관리\n내 주문\n장바구니 0잔\nb@example.com\n로그아웃\n내 주문\n4번 · 녹차 3잔 · 14400원 · 준비 중\n2번 · 모카 1잔 · 5500원 · 준비 중"
+  },
+  "confirm-signup-before": {
+   "url": "/login",
+   "main": "홈\n메뉴\n소개\n주문 현황\n관리\n내 주문\n장바구니 0잔\n로그인\n로그인\n로그인\n가입하기"
+  },
+  "confirm-signup": {
+   "url": "/login",
+   "main": "홈\n메뉴\n소개\n주문 현황\n관리\n내 주문\n장바구니 0잔\n로그인\n로그인\n로그인\n가입하기\n\n메일함에서 확인 링크를 눌러 주세요"
+  },
+  "confirm-early-before": {
+   "url": "/login",
+   "main": "홈\n메뉴\n소개\n주문 현황\n관리\n내 주문\n장바구니 0잔\n로그인\n로그인\n로그인\n가입하기"
+  },
+  "confirm-early": {
+   "url": "/login",
+   "main": "홈\n메뉴\n소개\n주문 현황\n관리\n내 주문\n장바구니 0잔\n로그인\n로그인\n로그인\n가입하기\n\nEmail not confirmed"
+  },
+  "confirm_link": "http://127.0.0.1:57321/auth/v1/verify?token=...&type=signup&redirect_to=http://localhost:3115",
+  "confirm_landed": "http://localhost:3115/?code=6538c078-af06-4461-ba94-d1c9dfab9bc1",
+  "confirm-after-before": {
+   "url": "/login",
+   "main": "홈\n메뉴\n소개\n주문 현황\n관리\n내 주문\n장바구니 0잔\n로그인\n로그인\n로그인\n가입하기"
+  },
+  "confirm-after": {
+   "url": "/my-orders",
+   "main": "홈\n메뉴\n소개\n주문 현황\n관리\n내 주문\n장바구니 0잔\nc@example.com\n로그아웃\n내 주문\n\n아직 주문이 없어요"
+  }
+ },
+ "versions": {
+  "@supabase/ssr": "^0.12.7",
+  "@supabase/supabase-js": "^2.120.0",
+  "@tanstack/react-query": "^5.108.7",
+  "@tanstack/react-query-devtools": "^5.108.7",
+  "next": "16.5.1",
+  "pg": "^8.23.1",
+  "react": "19.3.1",
+  "react-dom": "19.3.1",
+  "server-only": "^0.0.1",
+  "zod": "^4.6.7",
+  "zustand": "^5.1.0"
  }
 }

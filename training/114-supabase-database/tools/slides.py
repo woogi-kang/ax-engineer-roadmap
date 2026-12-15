@@ -1,19 +1,17 @@
 # Slides of deck 114, cover to part 3. Run through gen.py, which defines the helpers.
-P1, P2, P3, P4, P5, P6 = "1. 왜 필요한가", "2. 가장 작은 예제", "3. 하나씩 보기", "4. 99와 비교", "5. RLS와 오류", "6. 실제 상황"
-SQL = json.load(open(os.path.join(HERE, "pages", "sql.json")))
+P1, P2, P3, P4, P5, P6 = "1. 왜 필요한가", "2. 가장 작은 예제", "3. 하나씩 보기", "4. 비교", "5. 오류와 함정", "6. 실제 상황"
+URL_ADMIN, URL_MENU = "localhost:3000/admin", "localhost:3000/menu"
+DBURL_LOCAL = "postgresql://postgres:pos•••••@127.0.0.1:54322/postgres"
 
 
-def errblock(dev, drop=()):
-    """The dev-terminal lines from the first ⨯ through the GET line after it, as term() rows (font warnings skipped)."""
-    ls = dev.rstrip("\n").split("\n")
-    i = next(k for k, l in enumerate(ls) if l.startswith("⨯"))
-    j = next(k for k in range(i, len(ls)) if ls[k].startswith(" GET"))
-    rows = []
-    for l in ls[i:j + 1]:
-        if not l.strip() or any(d in l for d in drop):
-            continue
-        rows.append(("dim" if l.startswith(" GET") else ("err" if l.startswith("⨯") else "out"), l))
-    return rows
+def mono(s, color=None, size=None):
+    st = f"font-family:{MONO};white-space:nowrap;" + (f"color:{color};" if color else "") + (f"font-size:{size}px;" if size else "")
+    return f'<span style="{st}">{e(s)}</span>'
+
+
+def tline(x, cy, text, fs, pre=""):
+    """(x, w) of `text` inside a terminal line whose text starts at x and already holds `pre` before it."""
+    return x + tw(pre, fs), tw(text, fs)
 
 
 # =====================================================================================================================
@@ -21,268 +19,318 @@ def errblock(dev, drop=()):
 # =====================================================================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
        '<p style="font-size:28px;font-weight:700;color:#B9A6F2;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 114</p>',
-       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">메뉴를<br>Supabase 표로</h1>',
-       '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">SQL Editor로 표를 만들고<br>Next 서버가 supabase-js로 읽어요</p>']
+       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">Supabase 2<br>데이터베이스</h1>',
+       '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">menus.json을 Postgres 표로 옮기고<br>Next 서버가 pg로 직접 읽어요</p>']
 CX = 1240
-for k, (t, c, sub) in enumerate([("브라우저", "#5BC48A", "localhost:3000/menu"), ("Next 서버", "#7FA6F2", "supabase.from(\"menus\")"), ("Supabase", "#B9A6F2", "Postgres · menus 표")]):
+for k, (t, c, sub) in enumerate([("브라우저", "#5BC48A", "/menu · /admin"), ("Next 서버", "#7FA6F2", "lib/db.ts · Pool"), ("Supabase Postgres", "#B9A6F2", "menus 표")]):
     cov.append(nbox(CX, 170 + k * 260, 520, 140, t, c, sub, 2 + k, fs=36, fill="#252C3A", subc="#C9D2E3"))
 for k in range(2):
     cov.append(arrow(CX + 260, 170 + k * 260 + 150, CX + 260, 170 + (k + 1) * 260 - 10, "#E79A2C", 3 + k, 5, 20))
-W("cover", cov, "오늘은 메뉴를 파이썬 서버의 파일에서 Supabase의 표로 옮겨요. 99에서는 Next 서버가 파이썬 서버(92)의 menus.json을 fetch로 받아 왔어요. 113에서 Supabase 프로젝트를 만들고 주소와 키를 .env.local에 넣었어요. 오늘은 SQL Editor에서 menus 표를 만들고, Next 서버가 supabase-js로 그 표를 읽어 메뉴 화면을 그려요. 표를 지키는 RLS와 자주 나는 오류도 실제 출력으로 봐요.")
+cov.append(p(f"position:absolute;left:{CX + 290}px;top:{170 + 260 + 180}px;font-family:{MONO};font-size:24px;font-weight:700;color:#E79A2C", "DATABASE_URL", fade(4)))
+W("cover", cov, "오늘은 112까지 menus.json 파일에 적던 메뉴를 Supabase의 Postgres 표로 옮겨요. Next 서버가 pg라는 패키지로 데이터베이스에 직접 붙어서 메뉴를 읽고, 추가하고, 품절을 바꿔요. 연결 정보는 DATABASE_URL이라는 이름으로 .env.local에 넣어요. 페이지 코드는 하나도 바꾸지 않고 data/menus.ts의 속만 바꾸는 것이 오늘의 목표예요. 이 덱은 수업 내용을 복습하도록 정리했어요.")
 ORDER.append("toc")
 
 # =====================================================================================================================
 # Part 1: why
 # =====================================================================================================================
-o = [sec("why")] + head(P1, "파이썬 서버를 끄면 메뉴 화면이 멈춰요")
-ew = ed("s99", "data/menus.ts", left=96, top=196, w=860, fs=23)
-o.append(ew.html())
-i_f = ew.find("await fetch")
-o.append(ew.lsp(1, i_f, bar=DATC))
-o.append(tag(ew.left, ew.top + ew.h + 44, "99의 끝: 메뉴는 파이썬 서버의 menus.json", SUB, 1, 26, lead=False))
-OFF = errblock(G("s99_off")["dev"], drop=("at ignore-listed",))
-th, thh, tcy = term(1004, 196, 820, OFF, 21, "npm run dev")
-o.append(f'<div{rise(2)}>' + th + '</div>')
-k_e = next(k for k, r in enumerate(OFF) if "ECONNREFUSED" in r[1])
-o.append(box(3, 1004 + 30, tcy(k_e) - 18, 820 - 60, 36, ERRC, 4, 8))
-o.append(caption(196 + max(thh, ew.h) + 110, "가격 하나를 바꿔도 menus.json을 고치고, 서버를 늘 켜 둬야 해요", 4, SUB, 30))
-W("why", o, "99의 메뉴 화면은 파이썬 서버가 꺼지면 바로 멈춰요. 왼쪽은 99에서 끝낸 data/menus.ts예요. Next 서버가 localhost:8000의 menus.json을 fetch로 받아요. 파이썬 서버를 끄고 /menu를 열면 터미널에 fetch failed와 ECONNREFUSED가 찍혀요. 8000번에 아무도 없다는 뜻이에요. 화면은 97에서 만든 error.tsx가 맡아요. 메뉴 가격 하나를 바꾸려 해도 파일을 고쳐야 하고, 그 파일은 내 컴퓨터에만 있어요." + PRET + TERM)
-
-o = [sec("why2")] + head(P1, "메뉴를 늘 켜져 있는 데이터베이스에 두고 싶어요")
-ROWS = [("menus.json", "92", "내 컴퓨터의 파일", "파이썬 서버를 켜야 해요", "fetch(\"localhost:8000/…\")", GRAY),
-        ("Docker Postgres", "34", "내 컴퓨터의 컨테이너", "docker start를 해야 해요", "SQL을 보낼 드라이버 필요", GRAY),
-        ("Supabase", "113", "클라우드의 Postgres", "늘 켜져 있어요", "supabase.from(\"menus\")", SBC)]
-hd = (f'<div style="height:70px;display:flex;flex-direction:row;align-items:center;border-bottom:3px solid {INK}">'
-      + p(f"width:420px;font-size:26px;font-weight:700;color:{SUB}", "어디에 두나") + p(f"width:400px;font-size:26px;font-weight:700;color:{SUB}", "있는 곳")
-      + p(f"width:420px;font-size:26px;font-weight:700;color:{SUB}", "켜 두기") + p(f"flex:1;font-size:26px;font-weight:700;color:{SUB}", "Next에서 읽기") + '</div>')
-rows_ = []
-for nm, ch, where, on, how, c in ROWS:
-    rows_.append(f'<div style="height:150px;display:flex;flex-direction:row;align-items:center;border-bottom:2px solid {LINE}">'
-                 + f'<div style="width:420px">' + p(f"font-size:38px;font-weight:900;color:{c}", e(nm)) + p(f"font-size:22px;color:{GRAY}", f"{ch}에서 배웠어요") + '</div>'
-                 + p(f"width:400px;font-size:30px;color:{INK}", e(where)) + p(f"width:420px;font-size:30px;font-weight:700;color:{SBC if c == SBC else INK}", e(on))
-                 + p(f"flex:1;font-family:{MONO};font-size:24px;color:{DATC if c == SBC else SUB}", e(how)) + '</div>')
-o.append(f'<div style="position:absolute;left:96px;top:230px;width:1728px">{hd}<div{STAGGER(1, 120)} style="display:flex;flex-direction:column">' + "".join(rows_) + '</div></div>')
-o.append(box(2, 90, 230 + 70 + 2 * 150 + 4, 1740, 142, SBC, 5, 14))
-o.append(caption(830, "Supabase는 Postgres 데이터베이스에 바로 부를 수 있는 주소(Data API)를 붙여 줘요", 3, SUB, 30))
-W("why2", o, "메뉴를 둘 곳을 셋 비교해요. 92의 menus.json은 파일이라 파이썬 서버를 켜야 읽혀요. 34에서 만든 Docker Postgres는 진짜 데이터베이스지만 내 컴퓨터에서만 돌고, Next에서 쓰려면 SQL을 보내는 드라이버를 따로 붙여야 해요. 113에서 만든 Supabase는 클라우드에 있는 Postgres라서 늘 켜져 있어요. 그리고 표마다 Data API라는 주소를 자동으로 만들어 줘서, Next는 supabase-js로 그 주소를 불러 표를 읽어요. 36~43에서 배운 SQL을 그대로 써요.")
-
-# big picture
-o = [sec("big")] + head(P1, "Next 서버가 Supabase에 묻고, 메뉴가 든 HTML을 보내요")
-NY, NH, NW = 360, 200, 440
-nodes = [(96, "브라우저", "localhost:3000/menu", BRW), (740, "Next 서버", "data/menus.ts", NXS)]
-for x, t_, s_, c in nodes:
-    o.append(nbox(x, NY, NW, NH, t_, c, s_, None, fs=36))
-# Supabase: Data API in front of Postgres
-SBX, SBW = 1384, 440
-o.append(f'<div style="position:absolute;left:{SBX}px;top:{NY - 70}px;width:{SBW}px;height:{NH + 300}px;box-sizing:border-box;border:4px solid {SBC};border-radius:18px;background:#FFFFFF"></div>')
-o.append(p(f"position:absolute;left:{SBX + 28}px;top:{NY - 54}px;font-size:34px;font-weight:900;color:{SBC}", "Supabase"))
-o.append(nbox(SBX + 30, NY + 10, SBW - 60, 120, "Data API", SBC, "RLS로 검사", None, fs=30, fill="#F3EFFC"))
-o.append(nbox(SBX + 30, NY + 200, SBW - 60, 120, "Postgres", SBC, "menus 표", None, fs=30, fill="#F3EFFC"))
-o.append(arrow(SBX + SBW // 2, NY + 138, SBX + SBW // 2, NY + 192, SBC, None, 4, 16))
-A1, A2 = NY + 60, NY + 140
-o.append(arrow(96 + NW + 8, A1, 740 - 8, A1, BRW, 1, 5, 20))
-o.append(arrow(740 + NW + 8, A1, SBX + 22, A1, NXS, 2, 5, 20))
-o.append(arrow(SBX + 22, A2, 740 + NW + 8, A2, DATC, 3, 5, 20, dash=True))
-o.append(arrow(740 - 8, A2, 96 + NW + 8, A2, NXS, 4, 5, 20, dash=True))
-for x, y, t, c, od in [(96 + NW + 102, A1 - 34, "① GET /menu", BRW, 1), (740 + NW + 102, A1 - 34, "② select()", NXS, 2), (740 + NW + 102, A2 + 36, "③ 메뉴 4줄", DATC, 3), (96 + NW + 102, A2 + 36, "④ HTML", NXS, 4)]:
-    o.append(label(x, y, t, c, od, 22))
-o.append(svgpath("big-p2", f"M{740 + NW + 60},{A1} L{SBX - 40},{A1}"))
-o.append(svgpath("big-p3", f"M{SBX - 30},{A2} L{740 + NW + 70},{A2}"))
-o.append(dot(SBX - 40, A1, "요청", NXS, PATH(2, "big-p2", 1100), 18))
-o.append(dot(740 + NW + 70, A2, "JSON", DATC, PATH(3, "big-p3", 1100), 18))
-o.append(p(f"position:absolute;left:740px;top:{NY + NH + 36}px;width:{NW}px;text-align:center;font-family:{MONO};font-size:22px;line-height:1.6;color:{NXS}", ".env.local<br>URL + publishable 키", fade(2)))
-o.append(caption(900, "브라우저는 Supabase를 직접 부르지 않아요. 99처럼 Next 서버가 받아 와요", 5, SUB, 28))
-W("big", o, "오늘의 큰 그림이에요. 첫째, 브라우저가 Next 서버에 /menu를 달라고 해요. 둘째, Next 서버가 .env.local의 주소와 publishable 키로 Supabase의 Data API에 menus 표를 달라고 해요. Data API는 RLS라는 규칙으로 읽어도 되는지 보고 Postgres에서 줄을 꺼내요. 셋째, 메뉴 네 줄이 JSON으로 돌아와요. 넷째, Next 서버가 메뉴를 넣어 다 그린 HTML을 브라우저에 보내요. 99에서 파이썬 서버 자리에 Supabase가 들어간 그림이에요. RLS는 5파트에서 직접 켜 봐요.")
-
-# =====================================================================================================================
-# Part 2: smallest example
-# =====================================================================================================================
-o = [sec("min1")] + head(P2, "SQL Editor에서 menus 표를 만들어요")
-sh_, shh, scy = sqled(96, 196, 1100, SQL["create"], 27)
-o.append(sh_)
-CL = SQL["create"].split("\n")
-for k, (needle, txt, c) in enumerate([("id bigint", "번호는 Postgres가 1, 2, 3…으로 매겨요", SBC), ("sold_out", "안 적으면 false", DATC), ("created_at", "넣은 시각이 자동으로 들어가요", GRAY)]):
-    i = next(j for j, l in enumerate(CL) if needle in l)
-    o.append(tag(1230, scy(i), txt, c, k + 1, 26))
-rh_, rhh = results(96, 196 + shh + 36, 1100, Q("db_create", "create")["out"], 26, rise(4))
-o.append(rh_)
-o.append(why("generated always as identity: 번호를 직접 넣지 않고 Postgres에 맡겨요", 4))
-W("min1", o, "Supabase 대시보드 왼쪽의 SQL Editor를 열고 menus 표를 만들어요. 36과 37에서 배운 create table 그대로예요. id는 generated always as identity라서 번호를 우리가 넣지 않고 Postgres가 1, 2, 3으로 매겨요. sold_out은 품절 여부이고 기본값이 false예요. created_at은 넣은 시각이 자동으로 들어가요. Run을 누르면 아래 결과 칸에 CREATE TABLE이 떠요. 칸 이름은 99의 soldOut 대신 데이터베이스에서 흔히 쓰는 sold_out으로 지어요. 이 차이는 3파트에서 다시 만나요." + SQLR)
-
-o = [sec("min2")] + head(P2, "메뉴 네 개를 넣고 select로 확인해요")
-sh_, shh, scy = sqled(96, 196, 820, SQL["insert"], 25)
-o.append(sh_)
-o.append(results(96, 196 + shh + 30, 820, Q("db_create", "insert")["out"], 24)[0])
-sh2, sh2h, _ = sqled(1004, 196, 820, SQL["select"], 23, rise(1))
-o.append(sh2)
-rh_, rhh = results(1004, 196 + sh2h + 30, 820, Q("db_create", "select")["out"], 25, rise(1), hl=[1], hlc=ERRC, order=2)
-o.append(rh_)
-o.append(tag(1004, 196 + sh2h + 30 + rhh + 50, "라떼만 sold_out이 t(true)예요", ERRC, 2, 28, lead=False))
-W("min2", o, "표에 메뉴 네 개를 넣어요. 42에서 배운 insert into를 한 번에 네 줄 넣는 모양이에요. id와 created_at은 적지 않아도 돼요. 결과는 INSERT 0 4로, 네 줄이 들어갔다는 뜻이에요. 오른쪽처럼 select로 바로 확인해요. id가 1부터 4까지 매겨졌고, 라떼만 품절이에요. Postgres는 true와 false를 t와 f로 보여 줘요. 이제 이 표를 Next에서 읽어요." + SQLR)
-
-o = [sec("min3")] + head(P2, "Next에서 Supabase를 부를 패키지 두 개를 설치해요")
-inst = RES["install"].rstrip("\n").split("\n")
-nwarn = sum(1 for l in inst if l.startswith("npm warn"))
-tail_ = [l for l in inst if not l.startswith("npm warn")]
-TL = [("cmd", "npm install @supabase/supabase-js @supabase/ssr"), ("dim", f"npm warn … (ESLint 버전 경고 {nwarn}줄)")] + [("ok" if l.startswith("added") else "out", l) for l in tail_ if l.strip()]
-th, thh, tcy = term(96, 196, 1100, TL, 24, "next-cafe")
+o = [sec("why")] + head(P1, "112의 관리 화면은 새 메뉴를 내 컴퓨터의 파일에 적어요")
+h_, bh, pt = bshot(96, 196, 620, "s112-admin-add.png", (0, 0, 560, 600), URL_ADMIN)
+o.append(h_)
+x0, y0 = pt(36, 530)
+x1, y1 = pt(524, 576)
+o.append(box(1, x0, y0, x1 - x0, y1 - y0, DATC, 5, 10))
+TL = [("cmd", "git status --short"), ("warn", " M data/menus.json"), ("cmd", "tail -8 data/menus.json")] + rows_of(rd("s112-menus-tail.txt"))
+th, tth, tcy = term(780, 196, 1044, TL, 22, title="터미널 · next-cafe")
 o.append(th)
-k_a = next(k for k, r in enumerate(TL) if r[1].startswith("added"))
-o.append(underline(1, 96 + 24 + tw("", 24), 96 + 24 + tw(TL[k_a][1], 24), tcy(k_a) + 18, GR, 5))
-PK = [("@supabase/supabase-js", RES["supabaseJs"], "표를 읽고 쓰는 함수 (from, select, eq …)"), ("@supabase/ssr", RES["ssr"], "Next 서버에서 쓰는 클라이언트 (쿠키 연결)")]
-for k, (nm, v, d_) in enumerate(PK):
-    yy = 196 + thh + 60 + k * 150
-    o.append(p(f"position:absolute;left:96px;top:{yy}px;font-family:{MONO};font-size:34px;font-weight:700;color:{SBC}", e(nm), rise(2 + k)))
-    o.append(p(f"position:absolute;left:96px;top:{yy + 54}px;font-size:28px;color:{SUB}", e(f"{v} · {d_}"), rise(2 + k)))
-ENVL = ["NEXT_PUBLIC_SUPABASE_URL=https://…supabase.co", "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_…"]
-o.append(p(f"position:absolute;left:1260px;top:196px;font-size:28px;font-weight:700;color:{SUB}", "113에서 넣어 둔 .env.local"))
-ev = Ed(1260, 246, 564, ENVL, fname=".env.local", fs=18, path="next-cafe", min_fs=13)
-o.append(ev.html())
-o.append(note(1260, 246 + ev.h + 26, 564, "값은 각자 프로젝트의 주소와 키예요. 이 두 이름을 3분 뒤 코드에서 그대로 불러요", SUB, 24))
-W("min3", o, "Next에서 Supabase를 부르려면 패키지 두 개가 필요해요. supabase-js는 from, select, eq처럼 표를 읽고 쓰는 함수를 줘요. ssr은 Next 서버에서 쓸 클라이언트를 만들어 주고, 로그인할 때 쓰는 쿠키를 Next와 이어 줘요. 80에서 배운 npm install로 둘을 한 번에 넣어요. 위쪽 npm warn 줄은 ESLint 버전 경고라 이번 설치와 상관없어서 줄였어요. 오른쪽은 113에서 만든 .env.local이에요. 주소와 publishable 키, 이 두 이름을 다음 장 코드에서 그대로 불러요. 설치 출력은 실제로 친 결과에서 경고 줄만 줄였어요.")
+o.append(tint(2, 780 + 20, tcy(1) - 16, 300, 32, DATC, 0.30))
+ux, uw = tline(780 + 24, 0, "바닐라라떼", 22, '    "name": "')
+o.append(underline(3, ux, ux + uw, tcy(5) + 16, DATC, 5))
+o.append(note(780, 196 + tth + 40, 1044, '관리 화면에서 추가한 <b>바닐라라떼</b>는 이 노트북의 <span style="font-family:' + MONO + f';color:{DATC}">data/menus.json</span>에만 들어가요. git도 이 파일이 바뀌었다고 알려요.', INK, 30, rise(3)))
+W("why", o, "112에서 만든 /admin 화면에서 바닐라라떼를 6000원으로 추가했어요. 화면 위에 바닐라라떼 메뉴를 추가했어요라는 문구가 뜨고 목록 맨 아래에 다섯째 줄이 생겼어요. 이 메뉴는 어디에 저장됐을까요. 터미널에서 git status --short를 치면 data/menus.json이 바뀌었다고 나와요. tail로 파일 끝을 보면 id 5번 바닐라라떼가 들어 있어요. 112의 addMenu는 이 파일을 읽고 새 메뉴를 붙여 파일 전체를 다시 써요. 내 노트북 하나에서 연습할 때는 이걸로 충분했어요." + SHOT + TERM + " git status에는 강의 준비용 폴더 두 줄도 나왔는데 빼고 옮겼어요.")
 
-o = [sec("min4")] + head(P2, "lib/supabase/server.ts: Next 서버에서 쓸 Supabase 클라이언트예요")
-es = ed("server", "lib/supabase/server.ts", left=96, top=180, w=1180, fs=19)
-o.append(es.html())
-i_c = es.find("createServerClient(")
-i_u = es.find("SUPABASE_URL")
-i_k = es.find("PUBLISHABLE_KEY")
-i_g = es.find("cookies: {")
-i_t = es.find("} catch")
-o.append(es.lsp(1, i_c, bar=SBC))
-o.append(tag(1310, es.cy(i_c), "Supabase를 부르는 객체를 만들어요", SBC, 1, 26))
-o.append(es.lsp(2, i_u, 2, bar=DATC))
-o.append(tag(1310, es.cy(i_u) + 16, ".env.local의 두 값", DATC, 2, 26))
-o.append(es.lsp(3, i_g, i_t - i_g + 4, bar=USRC))
-o.append(tag(1310, es.cy(i_g + 4), "쿠키 연결: 로그인에서 써요", USRC, 3, 26))
-o.append(tag(1310, es.cy(i_g + 4) + 48, "지금은 공식 문서 모양 그대로", SUB, 3, 24, lead=False))
-o.append(lspot_off(4))
-o.append(tag(1310, es.cy(es.find("export async function")), "부를 때마다 await createClient()", NXS, 4, 26))
-W("min4", o, "lib 폴더에 supabase 폴더를 만들고 server.ts를 넣어요. Supabase 문서의 Next.js 안내에 있는 모양을 그대로 옮긴 거예요. createServerClient가 Supabase를 부르는 객체를 만들어요. 첫째와 둘째 값은 .env.local에서 읽어요. 이름이 한 글자라도 다르면 5파트에서 보는 오류가 나요. 뒤의 cookies 부분은 로그인한 사용자를 알아보는 쿠키를 Next와 잇는 코드예요. 지금 단계에서는 쓰지 않지만, 로그인을 붙일 때 이 파일을 그대로 써서 미리 넣어 둬요. catch는 Server Component에서 쿠키를 바꾸려다 나는 오류를 넘기는 자리예요. cookies()가 await라서 createClient도 async 함수이고, 쓰는 쪽은 await createClient()로 불러요." + PRET)
+o = [sec("why2")] + head(P1, "배포하면 서버마다 자기 파일을 따로 가져요")
+o.append(p(f"position:absolute;left:96px;top:212px;font-size:32px;font-weight:900;color:{ERRC}", "파일에 저장할 때"))
+o.append(p(f"position:absolute;left:1040px;top:212px;font-size:32px;font-weight:900;color:{SBC}", "DB 표에 저장할 때", fade(1)))
+o.append(f'<div style="position:absolute;left:958px;top:220px;width:4px;height:600px;background:{LINE}"></div>')
+L1 = [("사장님", 330, "바닐라라떼 추가"), ("손님", 590, "메뉴 보기")]
+for who, y, act in L1:
+    o.append(p(f"position:absolute;left:96px;top:{y + 30}px;font-size:30px;font-weight:700;color:{BRW}", who))
+    o.append(p(f"position:absolute;left:96px;top:{y + 76}px;font-size:22px;color:{SUB}", act))
+    o.append(arrow(286, y + 70, 396, y + 70, BRW, None, 5, 16))
+o.append(nbox(400, 300, 480, 150, "서버 A", NXS, "menus.json · 5개", fs=32))
+o.append(nbox(400, 560, 480, 150, "서버 B", NXS, "menus.json · 4개", fs=32))
+o.append(p(f"position:absolute;left:400px;top:730px;width:480px;font-size:26px;font-weight:700;color:{ERRC};word-break:keep-all", "B로 간 손님에게는 바닐라라떼가 없어요"))
+o.append(f'<div{fade(1)} style="position:absolute;left:0;top:0;width:1920px;height:1080px">'
+         + nbox(1040, 300, 320, 150, "서버 A", NXS, None, fs=32) + nbox(1040, 560, 320, 150, "서버 B", NXS, None, fs=32) + '</div>')
+o.append(nbox(1480, 400, 344, 210, "Postgres", SBC, "menus 표 · 5개", 2, fs=34))
+o.append(arrow(1360, 375, 1476, 470, DATC, 2, 5, 18))
+o.append(arrow(1360, 635, 1476, 545, DATC, 2, 5, 18))
+o.append(p(f"position:absolute;left:1040px;top:730px;width:784px;font-size:26px;font-weight:700;color:{GR};word-break:keep-all", "어느 서버로 가도 같은 다섯 줄을 읽어요", fade(3)))
+o.append(caption(860, "메뉴를 여러 서버가 같이 읽고 쓰려면 파일이 아니라 한곳의 데이터베이스에 둬요", 4))
+W("why2", o, "103에서 배포해 봤듯이 실제 서비스는 내 노트북이 아니라 배포한 서버에서 돌아요. 그런데 서버는 하나가 아닐 수 있어요. Vercel 같은 곳은 요청이 많으면 서버를 여러 개 띄우고, 다시 배포하면 저장소에 있던 파일로 새로 시작해요. 배포 환경에 따라서는 파일 쓰기가 아예 막혀 있기도 해요. 서버 A에서 사장님이 바닐라라떼를 추가해도 서버 B의 menus.json은 그대로라서, B로 간 손님은 메뉴 네 개만 봐요. 오른쪽처럼 메뉴를 한곳의 데이터베이스 표에 두면 어느 서버로 가도 같은 다섯 줄을 읽어요. 113에서 만든 Supabase 프로젝트의 Postgres를 그 자리로 써요.")
 
-o = [sec("min5")] + head(P2, "page.tsx에서 select() 한 줄로 표를 읽어요")
-em = ed("min", left=96, top=196, w=1100, fs=21, a=2, b=22, squig={})
-i_s = em.find(".select()")
-i_m = em.find("menus.map")
-it = tsc_items("min")[0]
-em.squig = {i_m: "menus"}
-o.append(em.html())
-o.append(em.lsp(1, i_s - 1, 2, bar=SBC))
-o.append(tag(1230, em.cy(i_s), "from(표 이름).select()", SBC, 1, 28))
-o.append(em.tint(2, i_m, 1, ERRC, 0.18))
-o.append(hover(1230, em.ly(i_m) - 20, 594, it[4], "ts(" + it[3][2:] + ")", 2))
-o.append(note(1230, em.ly(i_m) + 130, 594, "표를 못 읽으면 menus는 null이에요. TypeScript가 그 경우를 짚어요", SUB, 26, fade(3)))
-o.append(why("const { data: menus }: 받은 data를 menus라는 이름으로 꺼내요", 3))
-W("min5", o, "가장 작게 써 봐요. createClient로 클라이언트를 만들고, from에 표 이름을, select에 아무것도 안 넣으면 모든 칸을 읽어요. 돌아온 객체에서 data를 꺼내 menus라는 이름을 붙여요. 71에서 배운 구조 분해에 이름 바꾸기를 더한 모양이에요. 저장하면 menus.map 아래 빨간 밑줄이 생겨요. 표를 읽지 못하면 data가 null이라서, null에 map을 부를 수 있다고 TypeScript가 알려 줘요. 표를 잘 읽는 지금은 화면도 나오지만, 실패를 다루는 줄이 필요해요." + PRET + TSC)
+o = [sec("big")] + head(P1, "오늘 만들 길: Next 서버가 pg로 Postgres에 직접 물어요")
+o.append(nbox(96, 430, 300, 170, "브라우저", BRW, "/menu · /admin", fs=34))
+o.append(arrow(396, 515, 500, 515, BRW, None, 5, 18))
+o.append(f'<div style="position:absolute;left:504px;top:250px;width:520px;height:530px;box-sizing:border-box;border-radius:20px;border:5px solid {NXS};background:#EEF3FC">'
+         + p(f"position:absolute;left:30px;top:20px;font-size:32px;font-weight:900;color:{NXS}", "Next 서버") + '</div>')
+INNER = [("app/menu/page.tsx", "getMenus() 그대로", INK), ("data/menus.ts", "함수 속만 SQL로", DATC), ("lib/db.ts", "Pool 하나 · server-only", NXS)]
+for k, (f_, s_, c) in enumerate(INNER):
+    o.append(f'<div{rise(1)}{DELAY(110 * k)} style="position:absolute;left:534px;top:{330 + k * 140}px;width:460px;height:112px;box-sizing:border-box;border-radius:14px;background:#FFFFFF;border:3px solid {c};padding:14px 24px">'
+             + p(f"font-family:{MONO};font-size:26px;font-weight:700;color:{c}", e(f_)) + p(f"font-size:22px;color:{SUB};margin-top:4px", e(s_)) + '</div>')
+o.append(f'<div style="position:absolute;left:1260px;top:220px;width:564px;height:620px;box-sizing:border-box;border-radius:20px;border:5px solid {SBC};background:#F4F1FB">'
+         + p(f"position:absolute;left:30px;top:20px;font-size:32px;font-weight:900;color:{SBC}", "Supabase") + '</div>')
+o.append(nbox(1290, 300, 504, 230, "Postgres", SBC, "menus 표 · RLS 켜짐, 정책 없음", fs=34, tid="pg"))
+o.append(nbox(1290, 640, 504, 160, "Data API", GRAY, "/rest/v1/menus", 4, fs=30))
+o.append(arrow(1030, 620, 1286, 440, DATC, 2, 6, 20))
+o.append(label(1160, 614, "DATABASE_URL", DATC, 2, 22))
+o.append(svgpath("p-big", "M1036,614 L1270,450"))
+o.append(dot(1270, 450, "SQL", DATC, PATH(3, "p-big", 1400), 20))
+o.append(f'<svg{fade(4)} viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none"><g fill="none" stroke="{GRAY}" stroke-width="4" stroke-dasharray="12 10" stroke-linecap="round">'
+         f'<path d="M246,600 L246,880 L1542,880 L1542,804"/><path d="M1528,822 L1542,804 L1556,822"/><path d="M1542,640 L1542,536"/></g></svg>')
+o.append(label(700, 880, "publishable 키로 직접", GRAY, 4, 22, mono=False))
+o.append(p(f"position:absolute;left:1316px;top:570px;width:204px;text-align:right;font-size:22px;font-weight:700;color:{ERRC};white-space:nowrap", "RLS가 막아서 [ ]", fade(4)))
+o.append(caption(912, "오늘은 회색 점선 길을 쓰지 않아요. 표는 서버의 pg로만 읽고 써요", 5, SUB, 28))
+W("big", o, "오늘 만들 길을 먼저 봐요. 브라우저가 /menu나 /admin을 요청하면 Next 서버의 페이지가 getMenus를 불러요. 페이지는 그대로이고, data/menus.ts의 함수 속만 SQL로 바꿔요. 그 함수는 lib/db.ts가 만든 Pool 하나를 빌려 Supabase의 Postgres에 직접 물어요. 어디로 붙을지는 DATABASE_URL이라는 연결 문자열이 알려 줘요. Supabase에는 Data API라는 길도 있어요. 브라우저가 publishable 키로 표를 바로 읽는 길인데, 오늘은 menus 표에 RLS를 켜고 정책을 만들지 않아서 이 길로는 빈 배열만 와요. 표를 읽고 쓰는 일은 모두 서버의 pg가 맡고, 누가 무엇을 할 수 있는지도 서버 코드가 정해요. supabase-js는 115 Auth와 116 Storage에서 써요.")
 
-o = [sec("min6")] + head(P2, "error를 먼저 확인하면 밑줄이 사라지고 메뉴가 떠요")
-em = ed("min_err", left=96, top=196, w=1000, fs=19, a=2, b=26)
-i_e = em.find("if (error)")
-o.append(em.html())
-o.append(em.tint(1, i_e, 3, ERRC, 0.20))
-o.append(tag(em.left + em.w - 330, em.cy(i_e + 1), "실패하면 error.tsx로", ERRC, 1, 24))
-bh, bhh = pend(1140, 196, 684, 600, "min", "localhost:3000/menu", "min_err", attrs=rise(2))
-o.append(bh)
-dl = dev_rows(G("min_err")["dev"], keep=lambda l: "GET /menu" in l)
-th, thh, _ = term(1140, 196 + 600 + 30, 684, [("dim", dl[0][1].strip())], 17, "npm run dev")
-o.append(f'<div{rise(3)}>' + th + '</div>')
-W("min6", o, "error가 있으면 throw로 던져요. 97에서 만든 error.tsx가 그 오류를 받아 메뉴를 불러오지 못했어요를 보여 줘요. throw 아래에서는 error가 없으니 data가 배열이라는 것을 TypeScript도 알아서 빨간 밑줄이 사라져요. 브라우저에서 /menu를 열면 Supabase 표의 메뉴 네 개가 99와 같은 카드로 떠요. 터미널에는 GET /menu 200이 찍혀요. 파이썬 서버는 이제 켜지 않아도 돼요." + PRET + PEND + TERM)
+# =====================================================================================================================
+# Part 2: the smallest example
+# =====================================================================================================================
+o = [sec("min1")] + head(P2, "SQL Editor에 db/menus.sql을 붙여 넣고 Run을 눌러요")
+h_, bh, pt = bshot(96, 196, 1150, "studio-sql.png", (305, 48, 1135, 547))
+o.append(h_)
+x0, y0 = pt(362, 337)
+x1, y1 = pt(722, 358)
+o.append(box(1, x0, y0, x1 - x0, y1 - y0, DATC, 5, 8))
+o.append(tag(x1 + 14, (y0 + y1) / 2, "RLS를 켜요", DATC, 1, 26))
+x0, y0 = pt(322, 556)
+x1, y1 = pt(538, 578)
+o.append(box(2, x0, y0, x1 - x0, y1 - y0, GR, 5, 8))
+STP = [("SQL Editor", "왼쪽 메뉴에서 새 쿼리를 열어요"), ("붙여 넣기", "db/menus.sql 내용을 그대로"), ("Run", "Ctrl+Enter도 같아요")]
+for k, (a_, b_) in enumerate(STP):
+    yy = 210 + k * 112
+    o.append(badge(1290, yy, k + 1, SBC))
+    o.append(p(f"position:absolute;left:1362px;top:{yy - 2}px;font-size:28px;font-weight:700;color:{INK};white-space:nowrap", e(a_)))
+    o.append(p(f"position:absolute;left:1362px;top:{yy + 42}px;font-size:24px;color:{SUB};white-space:nowrap", e(b_)))
+o.append(keys(2, 1362, 560, "Control+Enter", 26))
+th, tth, tcy = term(1290, 660, 534, [("cmd", "psql -f db/menus.sql")] + rows_of(rd("psql-menus-sql.txt"), "ok"), 22, title="같은 파일을 psql로")
+o.append(f'<div{rise(3)}>{th}</div>')
+o.append(note(96, 196 + bh + 26, 1150, "결과 칸의 <b>Success. No rows returned</b>는 표를 만들고 네 줄을 넣었다는 뜻이에요. 돌려줄 줄이 없을 뿐이에요.", SUB, 26, fade(2)))
+o.append(why("만드는 SQL을 db/menus.sql로 남겨 두면 클라우드에서도 그대로 다시 만들어요"))
+W("min1", o, "113에서 만든 Supabase 프로젝트를 열고 왼쪽 메뉴에서 SQL Editor를 눌러요. 새 쿼리 칸에 next-cafe의 db/menus.sql 내용을 그대로 붙여 넣고 Run을 누르거나 Ctrl+Enter를 쳐요. create table로 menus 표를 만들어요. id는 integer generated always as identity라서 번호를 DB가 하나씩 매겨요. price에는 0보다 커야 한다는 check를 걸었어요. 품절 열 이름은 SQL 관례대로 밑줄을 쓴 sold_out이에요. 12번째 줄이 오늘의 핵심인 alter table menus enable row level security예요. RLS를 켜고 정책은 만들지 않아요. 마지막 insert로 메뉴 네 줄을 넣어요. 결과 칸의 Success. No rows returned는 돌려줄 줄이 없다는 뜻이고 실패가 아니에요. 오른쪽 아래는 같은 파일을 psql로 실행했을 때 Postgres가 돌려준 태그예요. 주석의 anon 키는 113에서 본 publishable 키의 예전 이름이에요." + STUDIO + TERM)
+
+o = [sec("min2")] + head(P2, "표가 생겼어요. RLS는 켜져 있고 정책은 하나도 없어요")
+h_, bh, pt = bshot(96, 196, 1728, "studio-table.png", (305, 48, 1135, 264))
+o.append(h_)
+x0, y0 = pt(860, 137)
+x1, y1 = pt(980, 311)
+o.append(box(1, x0, y0, x1 - x0, y1 - y0, DATC, 5, 8))
+x0, y0 = pt(1028, 102)
+x1, y1 = pt(1156, 129)
+o.append(ring(3, x0, y0, x1 - x0, y1 - y0, ERRC, 6))
+q1, q2 = rd("psql-rls.txt").strip().split("\n\n")
+r1, rh1 = results(96, 660, 840, q1, 24, title="pg_class · menus 표의 RLS", attrs=rise(2))
+r2, rh2 = results(984, 660, 840, q2, 24, title="pg_policies · menus 표의 정책 수", attrs=rise(2))
+o += [r1, r2]
+o.append(caption(660 + rh1 + 30, "relrowsecurity가 t(켜짐)이고 정책은 0개예요. 그래서 위에 Add RLS policy 버튼이 보여요", 3, SUB, 28))
+W("min2", o, "왼쪽 메뉴의 Table Editor에서 menus를 누르면 방금 넣은 네 줄이 보여요. id는 1부터 4까지 DB가 매겼고, 라떼의 sold_out만 TRUE예요. created_at에는 넣은 시각이 저절로 들어갔어요. 위쪽의 Add RLS policy 버튼은 이 표에 RLS가 켜져 있는데 정책이 하나도 없다는 신호예요. 아래 두 칸은 Postgres에 직접 물어본 결과예요. pg_class의 relrowsecurity가 t이고, pg_policies에서 menus 표의 정책 수를 세면 0이에요. 정책이 없으면 Data API로 들어온 요청은 아무 줄도 보지 못해요. 이 덕분에 publishable 키가 브라우저에 보여도 메뉴 표를 바로 읽거나 고치지 못해요. 우리는 이 버튼을 누르지 않아요." + STUDIO + DRAWN)
+
+o = [sec("min3")] + head(P2, "pg와 server-only를 설치하고, 타입은 개발용으로 따로 받아요")
+npm1 = rd("npm-install-pg.clean.txt").rstrip("\n").split("\n")
+npm2 = rd("npm-install-types.clean.txt").rstrip("\n").split("\n")
+nw1 = sum(1 for l in npm1 if l.startswith("npm warn"))
+nw2 = sum(1 for l in npm2 if l.startswith("npm warn"))
+TL = ([("cmd", "npm install pg server-only"), ("warn", npm1[0]), ("dim", f"  (npm warn {nw1 - 1}줄 더, eslint 쪽 경고예요)")]
+      + [("ok" if "found 0" in l else "out", l) for l in npm1 if not l.startswith("npm warn")]
+      + [("cmd", "npm install -D @types/pg"), ("dim", f"  (같은 npm warn {nw2}줄)")]
+      + [("ok" if "found 0" in l else "out", l) for l in npm2 if not l.startswith("npm warn")][:1])
+th, tth, tcy = term(96, 196, 1040, TL, 22, title="터미널 · next-cafe")
+o.append(th)
+o.append(tint(1, 96 + 20, tcy(3) - 16, 670, 32, GR, 0.25))
+o.append(tint(2, 96 + 20, tcy(len(TL) - 1) - 16, 670, 32, GR, 0.25))
+pj = code("s114_package.json", 10, 33)
+E = ed(pj, 1180, 196, 644, 20, "package.json", start=11, lang="{}")
+o.append(E.html())
+o.append(E.tint(1, E.find('"pg"'), 1, DATC, 0.30))
+o.append(E.tint(1, E.find('"server-only"'), 1, DATC, 0.30))
+o.append(E.tint(2, E.find('"@types/pg"'), 1, DATC, 0.30))
+o.append(tag(E.end(E.find('"pg"')) + 14, E.cy(E.find('"pg"')), "dependencies", DATC, 1, 22))
+o.append(tag(E.end(E.find('"@types/pg"')) + 14, E.cy(E.find('"@types/pg"')), "devDependencies", DATC, 2, 22))
+PK = [("pg", "Node에서 Postgres에 붙는 드라이버"), ("server-only", "서버 전용 파일이라는 표시"), ("@types/pg", "pg의 타입 정보, -D라서 개발용")]
+o.append(f'<div{STAGGER(3, 120)} style="position:absolute;left:96px;top:{196 + tth + 34}px;width:1040px;display:flex;flex-direction:column;gap:14px">'
+         + "".join(f'<div style="display:flex;flex-direction:row;align-items:baseline;gap:22px">' + p(f"width:200px;flex:none;font-family:{MONO};font-size:26px;font-weight:700;color:{DATC}", e(a_)) + p(f"font-size:26px;color:{INK}", e(b_)) + '</div>' for a_, b_ in PK) + '</div>')
+o.append(why("@types/pg는 실행에 필요 없고 VS Code와 tsc가 타입을 알게 해 줘요"))
+W("min3", o, "next-cafe 터미널에서 npm install pg server-only를 쳐요. pg는 Node에서 Postgres에 붙는 드라이버예요. 34에서 psql로 붙었던 일을 코드에서 해 줘요. server-only는 이 파일을 서버에서만 쓴다고 표시하는 작은 패키지예요. 클라이언트 컴포넌트가 이 표시가 있는 파일을 불러오면 빌드가 멈춰요. 이건 5파트에서 직접 봐요. 설치할 때 npm warn ERESOLVE 줄이 여러 줄 나오는데 eslint 패키지끼리의 버전 경고라서 오늘 설치와는 상관없어요. added 15 packages와 found 0 vulnerabilities가 보이면 잘 깔린 거예요. pg는 타입 정보를 따로 받아야 해서 npm install -D @types/pg를 한 번 더 쳐요. -D를 붙이면 package.json의 devDependencies에 들어가요. 실행할 때는 필요 없고 VS Code와 tsc가 pool.query의 모양을 알게 해 줘요." + TERM + " 회색 괄호 줄은 길어서 줄인 자리를 표시한 거예요. npm 11.21.3으로 받은 출력이에요.")
+
+o = [sec("min4")] + head(P2, "연결 문자열을 DATABASE_URL이라는 이름으로 .env.local에 넣어요")
+st = loc(rd("supabase-status-env.txt")).split("\n")
+dbl = next(l for l in st if l.startswith("DB_URL="))
+STL = [("cmd", "npx supabase status -o env"), ("dim", "(여러 줄 가운데 DB_URL 줄만 봐요)"), ("out", dbl)]
+th, tth, tcy = term(96, 196, 940, STL, 21, title="로컬 Supabase 연습용")
+o.append(th)
+uline = 2
+ENV = ["MENU_API_URL=http://localhost:8000", "NEXT_PUBLIC_SHOP_PHONE=02-123-4567", "", "# Supabase 데이터베이스 (서버에서만 읽어요)", "DATABASE_URL=" + DBURL_LOCAL]
+eh, ehh, ecy = envbox(96, 196 + tth + 70, 940, ENV, 21, attrs=rise(1))
+o.append(eh)
+o.append(arrow(560, tcy(uline) + 22, 560, 196 + tth + 66, DATC, 1, 5, 18))
+o.append(tint(1, 96 + 60, ecy(4) - 17, 860, 34, DATC, 0.22))
+DEV = [("cmd", "npm run dev")] + rows_of(loc("\n".join(rd("dev-s112.log").split("\n")[:4])), "out", [("Environments", "ok")]) + [("dim", "  (/admin을 열어 둔 채 .env.local을 저장해요)"), ("warn", "  Reload env: .env.local"), ("ok", "✓ Compiled in 72ms")]
+dh, dhh, dcy = term(1076, 196, 748, DEV, 20, title="npm run dev")
+o.append(dh)
+o.append(tint(2, 1076 + 20, dcy(6) - 16, 340, 32, DATC, 0.30))
+o.append(note(1076, 196 + dhh + 30, 748, "dev 서버를 켠 채로 저장하면 <b>Reload env</b> 줄이 뜨고 새 값을 읽어요.", INK, 28, rise(2)))
+o.append(note(1076, 196 + dhh + 150, 748, "이미 만든 연결 묶음은 옛 값을 계속 써요. 값을 <b>바꿨다면</b> dev를 껐다 켜요. 5파트에서 봐요.", SUB, 26, rise(3)))
+o.append(why("DATABASE_URL에는 NEXT_PUBLIC_을 붙이지 않아요. 브라우저로 보내지 않을 값이에요"))
+W("min4", o, "pg가 어디로 붙을지는 연결 문자열 하나로 알려 줘요. postgresql://사용자:비밀번호@주소:포트/데이터베이스 모양이에요. 연습은 로컬 Supabase로 해요. npx supabase status -o env를 치면 DB_URL 줄에 값이 나와요. 이 값을 102에서 만든 .env.local 맨 아래에 DATABASE_URL이라는 이름으로 넣어요. 주석에 적은 대로 이 값은 서버에서만 읽어요. 비밀번호가 들어 있어서 NEXT_PUBLIC_을 붙이면 안 돼요. 클라우드 프로젝트의 값은 6파트에서 Connect 창으로 가져와요. npm run dev를 켠 채로 .env.local을 저장하면 Reload env: .env.local 줄이 뜨고 Next가 파일을 다시 읽어요. 처음 넣을 때는 이걸로 충분해요. 그런데 이미 만든 연결 묶음은 처음 값을 그대로 들고 있어서, 값을 바꿨다면 Ctrl+C로 끄고 다시 켜요." + TERM + " 비밀번호는 로컬 기본값이어도 가렸어요. 강의 준비 환경은 포트를 563xx로 옮겨 띄워서, 출력의 포트를 기본값 54322와 3000으로 바꿔 적었어요.")
+
+o = [sec("min5")] + head(P2, "Next에 넣기 전에 node 스크립트 하나로 표를 읽어 봐요")
+E = ed(rd("try.mjs").rstrip("\n").split("\n"), 96, 196, 1728, 22, "try.mjs")
+o.append(E.html())
+o.append(E.lsp(1, 2))
+o.append(E.lsp(2, 4))
+TL = [("cmd", "node --env-file=.env.local try.mjs")] + rows_of(rd("try1.txt"))
+th, tth, tcy = term(96, 196 + E.h + 28, 1728, TL, 21, title="터미널 · next-cafe")
+o.append(th)
+o.append(lspot_off(3))
+o.append(tint(3, 96 + 20, tcy(1) - 15, 60, 30, GR, 0.35))
+o.append(tag(170, tcy(1), "rowCount: 줄 수", GR, 3, 24))
+o.append(tint(4, 96 + 20, tcy(3) - 15, 920, 30, DATC, 0.25))
+o.append(tag(1040, tcy(3), "열 이름 그대로 sold_out", DATC, 4, 24))
+o.append(why("--env-file=.env.local은 Node가 이 파일 값을 process.env에 넣게 해요"))
+W("min5", o, "Next에 넣기 전에 연결이 되는지 작은 스크립트로 먼저 봐요. next-cafe 맨 위에 try.mjs를 만들어요. 3번째 줄에서 pg의 Pool을 만들고 connectionString으로 process.env.DATABASE_URL을 줘요. 5번째 줄의 pool.query가 SQL을 보내고 결과를 기다려요. 결과의 rowCount는 줄 수이고 rows는 줄마다 객체 하나인 배열이에요. 마지막 pool.end는 연결을 닫아서 스크립트가 끝나게 해요. node는 Next와 달리 .env.local을 저절로 읽지 않아서 --env-file=.env.local을 붙여 실행해요. 4가 찍히고 네 줄이 나왔어요. 객체의 키는 SQL의 열 이름 그대로라서 sold_out이에요. 이 점이 잠시 뒤에 문제가 돼요. 확인이 끝나면 try.mjs는 지워도 돼요." + TERM)
+
+o = [sec("min6")] + head(P2, "lib/db.ts: 서버 전용 Pool을 하나만 만들어 나눠 써요")
+E = ed(code("s114_lib_db.ts"), 96, 196, 1120, 24, "db.ts", path="next-cafe › lib › db.ts")
+o.append(E.html())
+TAGS = [(0, 1, "서버 전용 표시예요. 클라이언트에서 부르면 빌드가 멈춰요"), (5, 3, "값이 없으면 바로 알려 줘요"),
+        (11, 3, "Pool이 이미 있으면 그걸 쓰고 없을 때만 만들어요"), (15, 3, "dev에서만 globalThis에 걸어 둬요")]
+for k, (i, n, t) in enumerate(TAGS):
+    o.append(E.lsp(k + 1, i, n))
+    o.append(note(1260, E.cy(i + (n - 1) / 2) - 36, 564, e(t), INK, 26, fade(k + 1)))
+o.append(E.under(3, 13, "max: 5", DATC))
+o.append(why("Pool은 연결 몇 개를 열어 두고 요청마다 빌려줘요. 매번 새로 붙으면 느려요"))
+W("min6", o, "이제 Next에서 쓸 연결 파일을 lib/db.ts로 만들어요. 첫 줄 import server-only는 이 파일이 서버 전용이라는 표시예요. 2번째 줄에서 pg의 Pool을 가져와요. Pool은 데이터베이스 연결 몇 개를 열어 두고 요청이 올 때마다 빌려주는 연결 묶음이에요. 요청마다 새로 접속하면 매번 인증을 거쳐서 느려요. 6번째 줄은 DATABASE_URL이 없을 때 무엇을 고칠지 알려 주는 오류를 던져요. 14번째 줄이 Pool을 만드는 곳이에요. max: 5는 한 번에 열 연결을 다섯 개까지로 묶어요. dev 서버는 파일을 고칠 때마다 이 파일을 다시 실행하는데, 그때마다 Pool을 새로 만들면 연결이 쌓여요. 그래서 만든 Pool을 globalThis라는 전역 객체에 걸어 두고 다음에는 그걸 다시 써요. 배포한 서버는 파일을 다시 읽지 않아서 이 일을 dev에서만 해요. 3파트에서 Pool 개수를 직접 세 봐요." + CODE)
+
+o = [sec("min7")] + head(P2, "getMenus만 SQL로 바꿨더니, 품절인 라떼에 주문 버튼이 보여요")
+E = ed(code("../menus-first.ts", 21, 31), 96, 196, 1000, 23, "menus.ts", path="next-cafe › data › menus.ts", start=22)
+o.append(E.html())
+o.append(E.boxw(1, 5, "pool.query<Menu>", ERRC))
+th, tth, tcy = term(96, 196 + E.h + 28, 1000, [("cmd", "npx tsc --noEmit"), ("dim", "(아무것도 찍히지 않아요)")], 22, title="터미널 · next-cafe")
+o.append(f'<div{rise(2)}>{th}</div>')
+h_, bh, pt = bshot(1150, 196, 674, "first-menu.png", (0, 980, 560, 350), URL_MENU)
+o.append(h_)
+x0, y0 = pt(52, 1256)
+x1, y1 = pt(212, 1308)
+o.append(ring(3, x0, y0, x1 - x0, y1 - y0, ERRC, 6))
+o.append(f'<div{rise(4)} style="position:absolute;left:1150px;top:{196 + bh + 34}px;width:674px;display:flex;flex-direction:column;gap:16px">'
+         + p(f"font-size:26px;color:{INK}", f'DB가 준 키 {mono("sold_out: true", DATC)}')
+         + p(f"font-size:26px;color:{INK}", f'화면이 읽는 키 {mono("menu.soldOut", NXS)} 는 {mono("undefined", ERRC)}') + '</div>')
+o.append(why("pool.query&lt;Menu&gt;는 타입을 붙여 줄 뿐, 열 이름이 맞는지는 보지 않아요"))
+W("min7", o, "data/menus.ts에서 getMenus의 마지막 줄만 바꿔 봤어요. menus.json을 읽던 자리에 pool.query로 select를 보내고, pool.query 옆에 <Menu>를 붙여 rows를 Menu 배열로 돌려줘요. tsc --noEmit은 아무 오류도 내지 않아요. 그런데 /menu를 열면 라떼가 품절인데도 주문 버튼이 보여요. try.mjs에서 봤듯이 DB가 주는 키는 sold_out이에요. 화면은 menu.soldOut을 읽는데 그런 키는 없어서 undefined가 되고, 품절이 아닌 것으로 보여요. pool.query<Menu>의 <Menu>는 TypeScript에게 이렇게 믿으라고 알려 줄 뿐이고, 실제 열 이름을 확인하지 않아요. 그래서 타입 검사는 통과하고 화면만 틀려요. 이런 잘못은 실제 화면을 열어 봐야 찾을 수 있어요." + SHOT + TERM)
+
+o = [sec("min8")] + head(P2, "toMenu 한 곳에서 sold_out을 soldOut으로 옮겨 담아요")
+E = ed(code("s114_data_menus.ts", 12, 30), 96, 196, 900, 22, "menus.ts", path="next-cafe › data › menus.ts", start=13)
+o.append(E.html())
+o.append(E.lsp(1, 1, 7))
+o.append(E.lsp(2, 9, 9))
+o.append(E.boxw(2, E.find("soldOut: row.sold_out"), "row.sold_out", DATC))
+DIFF = [(" ", "  const { rows } = await pool.query<MenuRow>("), ("-", "  return rows;"), ("+", "  return rows.map(toMenu);")]
+dl = []
+for k, (m_, t) in enumerate(DIFF):
+    bg = {"-": "rgba(248,81,73,0.22)", "+": "rgba(63,185,80,0.22)", " ": "transparent"}[m_]
+    col = {"-": "#FFA198", "+": "#7EE787", " ": SY["punc"]}[m_]
+    dl.append(f'<div style="height:40px;display:flex;align-items:center;background:{bg};padding-left:18px;font-family:{MONO};font-size:22px;white-space:pre;color:{col}">{e(m_ + " " + t)}</div>')
+o.append(f'<div{rise(3)} style="position:absolute;left:1040px;top:196px;width:784px;box-sizing:border-box;padding:18px 0;background:{ED_BG};border-radius:16px">'
+         + p(f"padding:0 18px 10px;font-family:{SANS};font-size:20px;color:#8B949E", "getMenus의 바뀐 줄") + "".join(dl) + '</div>')
+for k, (f_, lab, c) in enumerate([("first-menu.png", "고치기 전", ERRC), ("final-menu.png", "고친 뒤", GR)]):
+    xx = 1040 + k * 412
+    h_, bh, pt = bshot(xx, 460, 372, f_, (40, 1170, 260, 150))
+    o.append(f'<div{rise(4)}{DELAY(150 * k)}>' + h_ + p(f"position:absolute;left:{xx}px;top:{460 + bh + 14}px;font-size:24px;font-weight:700;color:{c}", lab) + '</div>')
+o.append(why("DB 이름과 앱 이름이 다를 때는 바꾸는 곳을 toMenu 하나로 모아요"))
+W("min8", o, "DB에서 온 한 줄과 앱에서 쓰는 Menu를 따로 적어요. MenuRow는 DB가 실제로 주는 모양이라 sold_out이에요. toMenu는 MenuRow 하나를 받아 Menu로 옮겨 담는 함수예요. soldOut 자리에 row.sold_out을 넣는 줄이 핵심이에요. getMenus는 pool.query<MenuRow>로 받고 rows.map(toMenu)로 돌려줘요. 이제 SQL의 이름이 바뀌어도 고칠 곳은 MenuRow와 toMenu 두 군데뿐이에요. /menu를 새로고침하면 라떼 옆에 품절 표시가 붙고 주문 버튼 대신 오늘은 품절이에요가 보여요. SQL에서 select sold_out as \"soldOut\"처럼 별칭을 붙이는 방법도 있지만, 따옴표를 빠뜨리기 쉬워서 이 과정은 toMenu로 옮겨 담아요." + CODE + SHOT)
 
 # =====================================================================================================================
 # Part 3: one by one
 # =====================================================================================================================
-o = [sec("p3res")] + head(P3, "결과는 늘 data와 error 두 칸으로 와요")
-ej = jsed("select", "js_select_off", left=96, top=196, w=860, fs=22)
-o.append(ej.html())
-o.append(note(96, ej.top + ej.h + 24, 860, "try.mjs: 프로젝트 폴더에서 연습용으로 만든 파일이에요", GRAY, 22))
-R1 = js_rows("js_select_off", "select")
-th, thh, tcy = term(1004, 196, 820, R1, 19, "next-cafe")
-o.append(f'<div{rise(1)}>' + th + '</div>')
-o.append(tag(1004 + 24 + tw(R1[-1][1], 19) + 20, tcy(len(R1) - 1), "error: null", GR, 1, 24))
-R2 = js_rows("js_filters", "wrong_col")
-th2, th2h, tcy2 = term(1004, 196 + thh + 30, 820, R2, 19, "select(\"id, name, prize\")")
-o.append(f'<div{rise(2)}>' + th2 + '</div>')
-k_m = next(k for k, r in enumerate(R2) if "message" in r[1])
-o.append(box(3, 1004 + 30, tcy2(k_m) - 16, 780, 32, ERRC, 4, 8))
-o.append(tag(1004, 196 + thh + 30 + th2h + 40, "칸 이름을 틀리면 data는 null, 이유는 error.message에", ERRC, 3, 24, lead=False))
-o.append(why("node --env-file=.env.local: .env.local의 값을 읽고 실행해요", 3))
-W("p3res", o, "supabase-js의 결과는 언제나 data와 error 두 칸이에요. 하나씩 보려고 프로젝트 폴더에 try.mjs를 만들고 Node로 바로 실행해요. --env-file=.env.local을 붙이면 Next처럼 .env.local의 값을 process.env로 읽어요. 위 터미널은 잘 읽었을 때예요. data에 메뉴 배열이, error에 null이 와요. 아래는 price를 prize로 틀렸을 때예요. data는 null이고, error에 오류 코드와 이유가 와요. hint에 혹시 price였냐는 말까지 있어요. 그래서 코드에서는 error부터 확인해요." + NODE)
+o = [sec("p3add")] + head(P3, "addMenu: insert의 값은 $1, $2 자리로 따로 보내요")
+E = ed(code("s114_data_menus.ts", 42, 49), 96, 196, 1728, 22, "menus.ts", path="next-cafe › data › menus.ts", start=43)
+o.append(E.html())
+o.append(E.boxw(1, 2, "($1, $2)", DATC))
+o.append(E.boxw(1, 3, "[name, price]", DATC))
+o.append(E.under(2, 2, "returning id, name, price, sold_out, image", NXS))
+h_, bh, pt = bshot(96, 196 + E.h + 32, 600, "final-admin-add.png", (0, 262, 560, 330), URL_ADMIN)
+o.append(h_)
+x0, y0 = pt(36, 530)
+x1, y1 = pt(524, 576)
+o.append(box(3, x0, y0, x1 - x0, y1 - y0, DATC, 5, 10))
+r_, rh_ = results(760, 196 + E.h + 32, 1064, rd("psql-after-add.txt"), 22, hl=[4], order=3, rowh=40, title="select id, name, price, sold_out from menus order by id")
+o.append(r_)
+o.append(why("값을 SQL 글자와 따로 보내면 따옴표가 섞인 이름도 안전하게 들어가요"))
+W("p3add", o, "addMenu는 insert into menus (name, price) values ($1, $2)를 보내요. $1과 $2는 값이 들어갈 자리이고, 실제 값은 두 번째 인자 배열 [name, price]로 따로 보내요. pg는 SQL 글자와 값을 Postgres에 나눠서 넘겨서, 이름에 따옴표가 있어도 SQL이 깨지지 않아요. id는 쓰지 않아요. 표를 만들 때 identity로 정해 둬서 DB가 다음 번호를 매겨요. returning은 넣은 줄을 바로 돌려받는 SQL이에요. 그래서 다시 select하지 않아도 toMenu(rows[0])로 새 메뉴를 돌려줄 수 있어요. 112와 같은 /admin에서 바닐라라떼를 6000원으로 추가했더니 같은 문구가 뜨고, 오른쪽 결과처럼 표에 5번 줄이 생겼어요. 이번에는 menus.json이 아니라 Supabase의 표에 들어갔어요." + CODE + SHOT + DRAWN)
 
+o = [sec("p3toggle")] + head(P3, "toggleMenuSoldOut: update 한 문장으로 품절을 뒤집어요")
+E = ed(code("s114_data_menus.ts", 50, 60), 96, 196, 1728, 22, "menus.ts", path="next-cafe › data › menus.ts", start=51)
+o.append(E.html())
+o.append(E.boxw(1, 2, "set sold_out = not sold_out", DATC))
+o.append(E.boxw(1, 2, "where id = $1", NXS))
+o.append(E.lsp(2, 5, 3))
+o.append(tag(E.end(5) + 20, E.cy(5), "없는 id면 0줄이 와요", ERRC, 2, 24))
+o.append(lspot_off(3))
+h_, bh, pt = bshot(96, 196 + E.h + 26, 560, "final-admin-toggle.png", (0, 282, 560, 266), URL_ADMIN)
+o.append(h_)
+x0, y0 = pt(36, 389)
+x1, y1 = pt(524, 433)
+o.append(box(3, x0, y0, x1 - x0, y1 - y0, DATC, 5, 10))
+r_, rh_ = results(720, 196 + E.h + 26, 1104, rd("psql-after-toggle.txt"), 20, hl=[2], order=3, rowh=36, title="select id, name, price, sold_out from menus order by id")
+o.append(r_)
+o.append(why("not sold_out은 지금 값을 뒤집어요. 읽고 다시 쓰는 일을 DB가 한 번에 해요"))
+W("p3toggle", o, "112의 toggleMenuSoldOut은 파일을 읽고, find로 메뉴를 찾고, soldOut을 뒤집고, 파일 전체를 다시 썼어요. 이제는 update menus set sold_out = not sold_out where id = $1 한 문장이에요. not sold_out은 지금 값의 반대라서 false는 true로, true는 false로 바뀌어요. where id = $1이 바꿀 줄을 하나로 좁혀요. where가 없으면 모든 메뉴가 뒤집혀요. returning으로 바뀐 줄을 받는데, 그런 id가 없으면 rows가 빈 배열이라 없는 메뉴예요라는 오류를 던져요. 112의 if (!menu)와 같은 일을 해요. /admin에서 모카의 판매 중을 눌렀더니 품절로 바뀌었고, 표에서도 3번 모카의 sold_out이 t가 됐어요." + CODE + SHOT + DRAWN)
 
-def filt(sid, title, sql_key, js_key, js_word, sql_word, notes, why_=None):
-    o = [sec(sid)] + head(P3, title)
-    sh_, shh, scy = sqled(96, 196, 820, SQL[sql_key], 24, title="SQL Editor")
-    o.append(sh_)
-    rh_, rhh = results(96, 196 + shh + 24, 820, Q("js_filters", sql_key)["out"], 24)
-    o.append(rh_)
-    ej = jsed(js_key, "js_filters", left=1004, top=196, w=820, fs=21, attrs=rise(1))
-    o.append(ej.html())
-    R = js_rows("js_filters", js_key)
-    th, thh, tcy = term(1004, 196 + ej.h + 24, 820, R, 18, "next-cafe")
-    o.append(f'<div{rise(1)}>' + th + '</div>')
-    i_w = ej.find(js_word)
-    x, y, w_, h_ = ej.word(i_w, js_word)
-    o.append(box(2, x - 4, y + 2, w_ + 8, h_ - 4, DATC, 4, 8))
-    li = next(j for j, l in enumerate(SQL[sql_key].split("\n")) if sql_word in l)
-    sx = 96 + 30 + tw(SQL[sql_key].split("\n")[li][:SQL[sql_key].split("\n")[li].index(sql_word)], 24)
-    o.append(box(2, sx - 4, scy(li) - 18, tw(sql_word, 24) + 8, 36, DATC, 4, 8))
-    o.append(link(3, sx + tw(sql_word, 24) / 2, scy(li) + 22, x + w_ / 2, y + h_ - 2, DATC, 4))
-    if why_:
-        o.append(why(why_, 3))
-    W(sid, o, notes + SQLR + NODE)
+o = [sec("p3pages")] + head(P3, "바뀐 파일은 데이터 쪽뿐이고 페이지는 하나도 그대로예요")
+DS = [l[:60] for l in rd("diff-stat.txt").rstrip("\n").split("\n")]
+TL = [("cmd", "git diff --stat s112 s114")] + [("out", l) for l in DS]
+th, tth, tcy = term(96, 196, 1000, TL, 24, title="터미널 · next-cafe")
+o.append(th)
+for k, l in enumerate(DS):
+    if any(s in l for s in ("data/menus.ts", "lib/db.ts", "db/menus.sql")):
+        o.append(tint(1, 96 + 20, tcy(k + 1) - 18, 330, 36, DATC, 0.28))
+    if "menus.json" in l:
+        o.append(tint(2, 96 + 20, tcy(k + 1) - 18, 330, 36, ERRC, 0.22))
+o.append(tag(96 + 24 + tw(DS[1], 24) + 20, tcy(2), "지웠어요", ERRC, 2, 24))
+EXP = [(0, "app", "open", None), (1, "menu/page.tsx", "tsx", None), (1, "menu/[id]/page.tsx", "tsx", None), (1, "admin/page.tsx", "tsx", None),
+       (1, "admin/actions.ts", "tsx", None), (1, "api/menus/route.ts", "tsx", None), (0, "components", "open", None), (1, "KioskBoard.tsx", "tsx", None)]
+xh, ys, xhh = explorer(1160, 196, 664, EXP, 24, title="바뀌지 않은 파일", tid="untouched")
+o.append(f'<div{rise(3)}>{xh}</div>')
+o.append(note(1160, 196 + xhh + 30, 664, f'모두 {mono("getMenus", NXS)}, {mono("addMenu", NXS)}, {mono("toggleMenuSoldOut", NXS)}를 이름 그대로 불러요.', INK, 26, rise(3)))
+o.append(caption(196 + tth + 40, "함수 이름과 돌려주는 Menu 모양을 지켰더니, 저장하는 곳이 바뀐 것을 부르는 쪽은 몰라요", 4, INK, 30, 96, 1000))
+W("p3pages", o, "112와 114를 git diff --stat으로 비교했어요. 바뀐 파일은 .env.example, data/menus.ts, 새로 만든 db/menus.sql과 lib/db.ts, 그리고 설치 때문에 바뀐 package.json과 package-lock.json이에요. data/menus.json은 이제 쓰지 않아서 지웠어요. app 아래 파일은 목록에 하나도 없어요. /menu 페이지, 메뉴 상세, /admin 화면과 서버 액션, /api/menus Route Handler, 키오스크 화면 모두 getMenus, addMenu, toggleMenuSoldOut을 예전 이름 그대로 불러요. 함수 이름과 돌려주는 Menu 모양을 지켰기 때문에, 데이터가 파일에서 데이터베이스로 옮겨 간 것을 부르는 쪽은 알 필요가 없어요. 데이터를 다루는 코드를 data 폴더에 모아 둔 덕분이에요. 주문은 이번 강의에서 그대로 JSON 파일에 둬요." + TERM + " package-lock.json 줄의 + 표시는 길어서 잘라 옮겼어요.")
 
+o = [sec("p3global")] + head(P3, "globalThis에 두면 파일을 저장해도 Pool이 늘지 않아요")
+NG = rd("dev-noglobal.log").rstrip("\n").split("\n")
+GL = rd("dev-global.log").rstrip("\n").split("\n")
+cut_ng = NG[NG.index("✓ Compiled in 21ms"):NG.index("✓ Compiled in 21ms") + 8]
+cut_gl = GL[GL.index("✓ Compiled in 17ms"):GL.index("✓ Compiled in 17ms") + 8]
+for k, (lines_, n_, lab, c, x) in enumerate([(cut_ng, NG.count("새 Pool을 만들어요"), "globalThis 없이", ERRC, 96), (cut_gl, GL.count("새 Pool을 만들어요"), "globalThis에 둘 때", GR, 984)]):
+    o.append(p(f"position:absolute;left:{x}px;top:206px;font-size:32px;font-weight:900;color:{c}", e(lab), fade(k + 1) if k else ""))
+    rows_ = [("warn" if "Pool" in l else ("dim" if l.startswith(" ") else "out"), l) for l in lines_]
+    rows_ += [("cmd", 'grep -c "새 Pool을 만들어요" dev.log'), ("ok" if k else "err", str(n_))]
+    th, tth, tcy = term(x, 266, 840, rows_, 18, title="npm run dev · lib/db.ts 저장 4번")
+    o.append(f'<div{rise(k + 1)}>{th}</div>' if k else th)
+    o.append(p(f"position:absolute;left:{x}px;top:{266 + tth + 44}px;font-size:120px;font-weight:900;line-height:1.1;color:{c}", str(n_), COUNT(k + 1, 1000)))
+    o.append(p(f"position:absolute;left:{x + 24 + 72 * len(str(n_))}px;top:{266 + tth + 86}px;font-size:28px;font-weight:700;color:{SUB};white-space:nowrap", "번 새로 만들었어요", fade(k + 1) if k else ""))
+W("p3global", o, "lib/db.ts의 globalThis가 정말 필요한지 세 봤어요. Pool을 만드는 자리에 새 Pool을 만들어요라는 console.log를 잠깐 넣고, dev 서버를 켠 채 lib/db.ts를 네 번 저장하면서 그때마다 /admin에서 품절 버튼을 눌렀어요. globalThis 없이 매번 new Pool을 하면 저장할 때마다 Pool이 두 개씩 새로 생겨서 모두 10번이 찍혔어요. 옛 Pool은 버려진 채 남아요. 쉬는 연결은 잠시 뒤 닫히지만, 접속 수가 적은 무료 플랜에서는 쌓이는 연결이 부담이 될 수 있어요. globalThis에 걸어 둔 코드로 같은 순서를 반복하면 처음의 2번 뒤로 늘지 않았어요. 실험이 끝나면 console.log는 지워요." + TERM + " 두 로그는 같은 순서로 받은 실제 출력이고, 터미널에는 저장 한 번 뒤의 부분만 옮겼어요.")
 
-filt("p3eq", "eq는 SQL의 where 칸 = 값이에요", "where", "eq", '.eq("sold_out", false)', "where sold_out = false",
-     "왼쪽은 SQL Editor, 오른쪽은 supabase-js예요. 품절이 아닌 메뉴만 고르려면 SQL에서는 where sold_out = false를 써요. supabase-js에서는 eq에 칸 이름과 값을 넣어요. eq는 equal, 같다는 뜻이에요. 결과는 양쪽 다 아메리카노, 모카, 녹차 세 개예요. select에 name, price만 적어서 두 칸만 왔어요.",
-     'eq("칸", 값): 칸이 값과 같은 줄만 남겨요')
-filt("p3order", "order와 limit은 SQL의 order by, limit이에요", "order", "order", '{ ascending: false }', "desc",
-     "비싼 메뉴 두 개만 보고 싶어요. SQL은 order by price desc limit 2예요. supabase-js는 order에 칸 이름을 넣고, 큰 값부터면 ascending을 false로 줘요. 아무것도 안 주면 작은 값부터예요. limit은 SQL과 같은 이름이에요. 둘 다 모카 5500원, 라떼 5000원이 와요.",
-     "ascending: false는 desc, 안 적으면 asc(작은 값부터)예요")
-filt("p3ilike", "ilike는 이름에 글자가 들어 있는지 찾아요", "ilike", "ilike", '"%카%"', "'%카%'",
-     "이름에 카가 들어간 메뉴를 찾아요. SQL에서는 ilike와 퍼센트 기호를 써요. 퍼센트는 아무 글자나 몇 개든이라는 뜻이라서, %카%는 앞뒤에 무엇이 있든 카가 들어 있으면 맞아요. ilike의 i는 대소문자를 가리지 않는다는 뜻이에요. supabase-js도 같은 이름 ilike에 같은 글자를 넣어요. 아메리카노와 모카가 나와요. 6파트에서 검색칸에 이 줄을 써요.",
-     "%: 아무 글자나 0개 이상, ilike는 대소문자를 가리지 않아요")
-
-o = [sec("p3getm")] + head(P3, "표를 읽는 코드는 data/menus.ts의 getMenus로 모아요")
-eg = ed("p3ok", "data/menus.ts", left=96, top=196, w=1060, fs=23)
-o.append(eg.html())
-i_t = eg.find("sold_out: boolean")
-i_s = eg.find(".select(")
-i_o = eg.find(".order(")
-i_e = eg.find("if (error)")
-o.append(eg.boxw(1, i_t, "sold_out", DATC))
-o.append(tag(1190, eg.cy(i_t), "표의 칸 이름과 같아요", DATC, 1, 26))
-o.append(eg.under(2, i_s, '"id, name, price, sold_out"', SBC))
-o.append(tag(1190, eg.cy(i_s), "필요한 칸만 골라요", SBC, 2, 26))
-o.append(eg.under(3, i_o, '"id"', SBC))
-o.append(tag(1190, eg.cy(i_o), "id 순서로", SBC, 3, 26))
-o.append(eg.tint(4, i_e, 3, ERRC, 0.18))
-o.append(tag(1190, eg.cy(i_e + 1), "error.tsx가 받아요", ERRC, 4, 26))
-W("p3getm", o, "99에서 getMenus를 data/menus.ts에 모아 /menu와 /menu/[id]가 같이 썼어요. 이번에도 같은 자리에 같은 이름으로 둬요. 안의 내용만 fetch에서 supabase로 바뀌어요. Menu 타입의 칸 이름은 표와 같은 sold_out이에요. select에는 화면에 필요한 네 칸만 적고, order로 id 순서를 정해요. order를 빼면 Postgres는 순서를 약속하지 않아요. error가 있으면 메뉴를 읽지 못했어요라는 말을 붙여 던져요. 그러면 터미널에서 어디서 난 오류인지 바로 알아봐요." + PRET)
-
-o = [sec("p3sold")] + head(P3, "칸 이름을 sold_out으로 바꾸면 TypeScript가 고칠 곳을 알려 줘요")
-TI = tsc_items("getm")
-rows_ = []
-for f_, ln, col, code, msg in TI:
-    rows_.append(f'<div style="display:flex;flex-direction:row;align-items:flex-start;gap:18px;padding:20px 26px;border-bottom:1px solid #2B2B2B">'
-                 + '<span style="flex:none;width:26px;height:26px;margin-top:6px;border-radius:50%;background:#F14C4C;color:#1E1E1E;font-size:18px;font-weight:900;line-height:26px;text-align:center">✕</span>'
-                 + '<div style="flex:1">' + p(f"font-family:{MONO};font-size:24px;line-height:1.45;color:#CCCCCC", e(msg)) + p(f"margin-top:6px;font-family:{MONO};font-size:21px;color:#8B949E", e(f"{f_}  [{ln}, {col}]  ts({code[2:]})")) + '</div></div>')
-PROB = (f'<div{STAGGER(1, 150)} style="position:absolute;left:96px;top:250px;width:1728px;background:#1E1E1E;border-radius:16px;overflow:hidden">'
-        + f'<div style="height:54px;background:#181818;display:flex;align-items:center;gap:30px;padding:0 26px">'
-        + p(f"font-family:{SANS};font-size:20px;color:#FFFFFF;border-bottom:2px solid #0078D4;line-height:50px", f"문제 {len(TI)}") + p(f"font-family:{SANS};font-size:20px;color:#8B949E", "출력") + p(f"font-family:{SANS};font-size:20px;color:#8B949E", "터미널") + '</div>'
-        + "".join(rows_) + '</div>')
-o.append(p(f"position:absolute;left:96px;top:196px;font-size:26px;color:{SUB}", "page.tsx를 getMenus()로 바꾸고 저장한 뒤 VS Code 아래 문제 칸"))
-o.append(PROB)
-o.append(caption(250 + 54 + len(TI) * 132 + 60, "Did you mean 'sold_out'? 세 곳의 m.soldOut을 m.sold_out으로 바꿔요. MenuCard의 soldOut 이름은 그대로 둬요", 2, INK, 30))
-W("p3sold", o, "Menu 타입의 칸 이름을 sold_out으로 바꾸면 soldOut을 쓰던 곳이 모두 빨개져요. VS Code 아래 문제 칸을 열면 세 군데가 나와요. route.ts, 상세 페이지, 메뉴 페이지예요. 메시지 끝의 Did you mean 'sold_out'?이 고칠 이름까지 알려 줘요. 세 곳의 m.soldOut을 m.sold_out으로 바꿔요. MenuCard는 98에서 만든 props 이름 soldOut을 그대로 두고, 넘기는 값만 soldOut={m.sold_out}으로 바꿔요. 이렇게 TypeScript가 이름이 바뀐 자리를 빠짐없이 찾아 줘요." + TSC)
-
-o = [sec("p3ok")] + head(P3, "고치고 나면 /menu와 /api/menus가 표에서 읽어요")
-bh, bhh = pend(96, 196, 860, 760, "p3ok", "localhost:3000/menu", "p3ok", "/menu")
-o.append(bh)
-api = G("p3ok", "/api/menus")["html"]
-items = json.loads(api)
-apl = ["["] + ["  " + json.dumps(m, ensure_ascii=False) + ("," if k < len(items) - 1 else "") for k, m in enumerate(items)] + ["]"]
-o.append(p(f"position:absolute;left:1004px;top:196px;font-size:28px;font-weight:700;color:{SUB}", "localhost:3000/api/menus", rise(1)))
-ap = card(1004, 250, 820, 70 + 40 * len(apl), "".join(p(f"font-family:{MONO};font-size:19px;line-height:40px;color:{DATC};white-space:pre", e(l)) for l in apl), 1)
-o.append(ap)
-o.append(note(1004, 250 + 70 + 40 * len(apl) + 30, 820, "route.ts의 filter((m) => !m.sold_out)로 품절인 라떼가 빠져요", SUB, 26, fade(2)))
-W("p3ok", o, "세 곳을 고치면 문제 칸이 비고 화면이 다시 나와요. 메뉴 화면은 6장 전과 같지만 이번에는 getMenus 함수를 거쳐요. 99에서 만든 키오스크용 /api/menus도 같은 getMenus를 쓰니 따로 고칠 게 없어요. 품절을 거르는 filter의 칸 이름만 바꿨고, 라떼가 빠진 세 개가 JSON으로 와요." + PEND + " JSON은 그때 /api/menus가 실제로 돌려준 값이에요.")
+o = [sec("p3rls")] + head(P3, "같은 표를 두 길로 물어봤어요: Data API는 [], pg는 4줄")
+o.append(p(f"position:absolute;left:96px;top:206px;font-size:30px;font-weight:900;color:{GRAY}", "브라우저용 길 · publishable 키"))
+CU = [("cmd", "curl -s -w '\\nHTTP %{http_code}\\n' \\"), ("out", '  "http://127.0.0.1:54321/rest/v1/menus?select=id,name,price" \\'), ("out", '  -H "apikey: sb_publishable_…"')] + rows_of(rd("dataapi-publishable.txt"), "out", [("[]", "err")])
+th, tth, tcy = term(96, 262, 840, CU, 19, title="터미널")
+o.append(th)
+o.append(tint(1, 96 + 20, tcy(3) - 15, 60, 30, ERRC, 0.35))
+o.append(p(f"position:absolute;left:984px;top:206px;font-size:30px;font-weight:900;color:{DATC}", "서버의 길 · DATABASE_URL", fade(2)))
+TL = [("cmd", "node --env-file=.env.local try.mjs")] + rows_of(rd("try1.txt"))
+th2, tth2, tcy2 = term(984, 262, 840, TL, 19, title="터미널")
+o.append(f'<div{rise(2)}>{th2}</div>')
+o.append(tint(2, 984 + 20, tcy2(1) - 15, 40, 30, GR, 0.35))
+o.append(note(96, 262 + tth + 40, 840, "RLS가 켜져 있고 정책이 없으니 <b>보여 줄 줄이 0개</b>예요. 오류가 아니라 HTTP 200에 빈 배열이에요.", INK, 28, rise(3)))
+o.append(note(984, 262 + tth2 + 40, 840, "pg는 <b>postgres 역할</b>로 붙어서 RLS를 건너뛰어요. 그래서 누가 무엇을 할 수 있는지는 서버 코드가 지켜요.", INK, 28, rise(4)))
+W("p3rls", o, "RLS를 켜고 정책을 만들지 않은 효과를 직접 봐요. 왼쪽은 Supabase의 Data API에 publishable 키를 붙여 menus를 물은 결과예요. 113에서 본 /rest/v1 주소예요. 응답은 HTTP 200에 빈 배열이에요. 표가 없거나 키가 틀린 것이 아니라, RLS가 이 요청에게 보여 줄 줄을 하나도 허락하지 않은 거예요. 오른쪽은 같은 표를 pg로 물은 try.mjs이고 네 줄이 다 와요. DATABASE_URL의 사용자는 postgres 역할이고, 표를 만든 주인이라 RLS를 건너뛰어요. 그래서 이 과정은 표를 읽고 쓰는 일을 모두 서버의 pg로 하고, 권한 검사는 서버 코드에 둬요. publishable 키가 브라우저에 보여도 menus 표는 이 길로 열리지 않아요." + TERM + " publishable 키는 앞부분만 남겼어요. 강의 준비 환경의 포트를 기본값 54321로 바꿔 적었어요.")

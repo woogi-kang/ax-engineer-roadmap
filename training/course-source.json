@@ -95,6 +95,10 @@
     "96-next-routing": "2026-12-14",
     "97-next-special-files": "2026-12-14",
     "98-next-server-client": "2026-12-14",
-    "99-next-fetch": "2026-12-14"
+    "99-next-fetch": "2026-12-14",
+    "113-supabase-intro": "2026-12-15",
+    "114-supabase-database": "2026-12-15",
+    "115-supabase-auth": "2026-12-15",
+    "116-supabase-storage": "2026-12-15"
   }
 }

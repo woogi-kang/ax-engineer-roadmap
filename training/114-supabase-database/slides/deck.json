@@ -2,7 +2,7 @@
   "v": 4,
   "createdOnFiles": {
     "v": 1,
-    "at": "2026-12-15T05:00:00Z"
+    "at": "2026-12-15T06:00:00Z"
   },
   "lists": "js",
   "title": "Supabase 2: 데이터베이스",
@@ -18,13 +18,13 @@
     "min4",
     "min5",
     "min6",
-    "p3res",
-    "p3eq",
-    "p3order",
-    "p3ilike",
-    "p3getm",
-    "p3sold",
-    "p3ok",
+    "min7",
+    "min8",
+    "p3add",
+    "p3toggle",
+    "p3pages",
+    "p3global",
+    "p3rls",
     "cmp1",
     "cmp2",
     "er1",
@@ -33,11 +33,11 @@
     "er4",
     "er5",
     "er6",
-    "er7",
     "rt1",
     "rt2",
     "rt3",
     "rt4",
+    "rt5",
     "trouble",
     "recap",
     "cheatsheet"
@@ -57,14 +57,14 @@
     },
     "p3": {
       "description": "하나씩 보기",
-      "start": "p3res"
+      "start": "p3add"
     },
     "p4": {
-      "description": "99와 비교",
+      "description": "비교",
       "start": "cmp1"
     },
     "p5": {
-      "description": "RLS와 오류",
+      "description": "오류와 함정",
       "start": "er1"
     },
     "p6": {

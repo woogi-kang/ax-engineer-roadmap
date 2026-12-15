@@ -53,7 +53,7 @@ def note(x, y, w, text, color=None, size=26, attrs=""):
 
 def tw(s, fs):
     """Rendered width of a code string: Hangul about one em, the rest 0.6 em (JetBrains Mono)."""
-    return sum(fs * (1.0 if '가' <= ch <= '힣' else 0.6) for ch in s)
+    return sum(fs * (0.92 if '가' <= ch <= '힣' else 0.6) for ch in s)
 
 
 def tint(order, x, y, w, h, color, alpha=0.20, r=6):
@@ -200,7 +200,7 @@ class Ed:
     """A VS Code editor box; remembers its geometry so overlays can be placed on line i.
     squig = {line index: word}: a red wavy underline under the first such word on that line (VS Code's error mark)."""
     def __init__(self, left, top, w, lines, fname="App.tsx", fs=24, start=1, tid=None, attrs="", lh=1.5, h=None, folder="next-cafe",
-                 unsaved=False, squig=None, extra_tabs=(), path=None, min_fs=15, clip=False):
+                 unsaved=False, squig=None, extra_tabs=(), path=None, min_fs=15, clip=False, lang=None):
         # shrink the font until the longest line fits (VS Code would cut it at the edge)
         while fs > min_fs:
             gut = int(fs * 0.6 * max(2, len(str(start + len(lines) - 1))) + 40)
@@ -221,7 +221,7 @@ class Ed:
         self.gut = int(fs * 0.6 * max(2, len(str(start + len(lines) - 1))) + 40)
         self.h = h or int(ED_TABH + 2 * ED_PAD + len(lines) * fs * lh)
         self.tid, self.attrs, self.fname, self.folder, self.unsaved = tid, attrs, fname, folder, unsaved
-        self.squig, self.extra_tabs, self.path = squig or {}, extra_tabs, path
+        self.squig, self.extra_tabs, self.path, self.lang = squig or {}, extra_tabs, path, lang
 
     def ly(self, i):
         return self.top + ED_TABH + ED_PAD + i * self.fs * self.lh
@@ -274,11 +274,11 @@ class Ed:
                 body = re.sub(r"(>[^<]*?)(" + re.escape(wd.replace(" ", "&#160;")) + ")", lambda m: m.group(1) + f'<span style="text-decoration:underline wavy #F14C4C;text-decoration-skip-ink:none;text-underline-offset:6px">{m.group(2)}</span>', body, count=1)
             rows.append(f'<div style="display:flex;flex-direction:row;height:{lh:.1f}px;align-items:center">'
                         + p(f"width:{self.gut}px;flex:none;padding-right:14px;box-sizing:border-box;text-align:right;font-family:{MONO};font-size:{self.fs * 0.8:.0f}px;color:{ED_LN}", str(self.start + k))
-                        + p(f"font-family:{MONO};font-size:{self.fs}px;line-height:{lh:.1f}px;white-space:pre;color:{SY['punc']}", body) + '</div>')
+                        + p(f"font-family:{MONO};font-size:{self.fs}px;line-height:{lh:.1f}px;white-space:pre;text-rendering:geometricPrecision;color:{SY['punc']}", body) + '</div>')
         dot = '<div style="width:14px;height:14px;border-radius:50%;background:#FFFFFF;margin-left:6px"></div>' if self.unsaved else ""
         err = any(True for _ in self.squig)
         tabs = (f'<div style="height:{ED_TABH - 8}px;padding:0 24px;background:{ED_BG};border-top:2px solid #0078D4;display:flex;align-items:center;gap:12px">'
-                + p(f"font-family:{SANS};font-size:19px;font-weight:900;color:#3E9FD6", "TS" if self.fname.endswith(".ts") else ("JS" if self.fname.endswith(".mjs") else "TSX"))
+                + p(f"font-family:{SANS};font-size:19px;font-weight:900;color:#3E9FD6", self.lang or ("TS" if self.fname.endswith(".ts") else ("JS" if self.fname.endswith(".mjs") else "TSX")))
                 + p(f"font-family:{SANS};font-size:22px;color:{'#F14C4C' if err else '#FFFFFF'}", e(self.fname)) + dot + '</div>')
         for t in self.extra_tabs:
             tabs += (f'<div style="height:{ED_TABH - 8}px;padding:0 22px;display:flex;align-items:center;gap:10px">'
@@ -450,9 +450,9 @@ def term(x, y, w, lines, fs=22, title="터미널", attrs="", tid=None):
     idt = f' id="{tid}"' if tid else ""
     rows = []
     for k, (kind, text) in enumerate(lines):
-        pre = p(f"font-family:{MONO};font-size:{fs}px;color:#8B949E;white-space:pre", "$&#160;") if kind == "cmd" else ""
+        pre = p(f"font-family:{MONO};font-size:{fs}px;color:#8B949E;white-space:pre;text-rendering:geometricPrecision", "$&#160;") if kind == "cmd" else ""
         rows.append(f'<div style="display:flex;flex-direction:row;height:{lh:.1f}px;align-items:center">' + pre
-                    + p(f"font-family:{MONO};font-size:{fs}px;line-height:{lh:.1f}px;white-space:pre;color:{TERM_COL[kind]}", e(text).replace(" ", "&#160;")) + "</div>")
+                    + p(f"font-family:{MONO};font-size:{fs}px;line-height:{lh:.1f}px;white-space:pre;text-rendering:geometricPrecision;color:{TERM_COL[kind]}", e(text).replace(" ", "&#160;")) + "</div>")
     html_ = (f'<div{idt}{attrs} style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;background:{TERM_BG};border-radius:16px;overflow:hidden">'
              f'<div style="height:52px;background:#2D2D2D;display:flex;flex-direction:row;align-items:center;gap:10px;padding:0 20px">'
              + "".join(f'<div style="width:14px;height:14px;border-radius:50%;background:{c}"></div>' for c in ("#FF5F57", "#FEBC2E", "#28C840"))

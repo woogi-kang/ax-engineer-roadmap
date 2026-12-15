@@ -1,0 +1,8 @@
+ .env.example      |   4 ++
+ data/menus.json   |   6 --
+ data/menus.ts     |  53 ++++++++++-------
+ db/menus.sql      |  18 ++++++
+ lib/db.ts         |  18 ++++++
+ package-lock.json | 167 ++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ package.json      |   3 +
+ 7 files changed, 244 insertions(+), 25 deletions(-)

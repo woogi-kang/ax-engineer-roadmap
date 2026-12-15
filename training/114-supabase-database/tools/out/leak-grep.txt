@@ -1,0 +1,1 @@
+2pc2-jr6-yb35.js:tate)([]);return(0,c.useEffect)(()=>{console.log("연결 문자열:","postgresql://postgres:pos●●●●●@127.0.0.1:56322/postgres"

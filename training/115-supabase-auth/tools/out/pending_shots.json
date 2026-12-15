@@ -1,38 +1,10 @@
 [
  {
-  "shot": "login_error",
-  "what": "틀린 비밀번호로 로그인한 /login"
- },
- {
-  "shot": "login",
-  "what": "/login 빈 폼"
- },
- {
-  "shot": "menu_header",
-  "what": "로그인한 뒤 머리글"
- },
- {
-  "shot": "orders_a",
-  "what": "a로 로그인한 /orders"
- },
- {
-  "shot": "orders_b",
-  "what": "b로 로그인한 /orders"
- },
- {
-  "shot": "e_no_user_id",
-  "what": "user_id를 뺀 addOrder로 주문 넣기"
- },
- {
-  "shot": "e_datenow-overlay",
-  "what": "Date.now() 오류의 개발 오버레이"
- },
- {
   "shot": "cloud_confirm_email",
-  "what": "Confirm email 스위치를 끈 화면"
+  "what": "Authentication의 Sign In / Providers에서 Email을 펼친 화면. Confirm email 스위치가 보이게 찍어요."
  },
  {
-  "shot": "cloud_smtp",
-  "what": "기본 메일 서버 안내와 Custom SMTP 설정 화면"
+  "shot": "vercel_env_supabase",
+  "what": "Settings의 Environment Variables에 NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY를 더한 화면. 값은 가려서 찍어요."
  }
 ]

@@ -5,84 +5,69 @@
    "out": "On branch main\nnothing to commit, working tree clean",
    "code": 0
   },
-  "ls_env": {
-   "cmd": "ls -a",
-   "out": ".\n..\n.env.local\n.git\n.gitignore\n.next\nAGENTS.md\nREADME.md\napp\ncomponents\ndata\neslint.config.mjs\nnext-env.d.ts\nnext.config.ts\nnode_modules\npackage-lock.json\npackage.json\npublic\ntsconfig.json",
-   "code": 0
-  },
-  "status_after": {
+  "status_order": {
    "cmd": "git status",
-   "out": "On branch main\nnothing to commit, working tree clean",
+   "out": "On branch main\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tmodified:   data/orders.json\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")",
    "code": 0
   },
-  "check_ignore": {
-   "cmd": "git check-ignore -v .env.local",
-   "out": ".gitignore:34:.env*\t.env.local",
+  "cat_orders": {
+   "cmd": "cat data/orders.json",
+   "out": "[\n  {\n    \"id\": 1,\n    \"customer\": \"하늘\",\n    \"items\": [\n      {\n        \"menuId\": 1,\n        \"name\": \"아메리카노\",\n        \"price\": 4500,\n        \"qty\": 2\n      }\n    ],\n    \"total\": 9000,\n    \"status\": \"준비 중\",\n    \"createdAt\": \"2026-12-15T05:28:32.655Z\"\n  }\n]",
    "code": 0
   },
-  "status_ignored": {
-   "cmd": "git status --ignored",
-   "out": "On branch main\nIgnored files:\n  (use \"git add -f <file>...\" to include in what will be committed)\n\t.env.local\n\t.next/\n\tnext-env.d.ts\n\tnode_modules/\n\nnothing to commit, working tree clean",
-   "code": 0
-  },
-  "gitignore_env": {
-   "cmd": "grep -n -B1 'env' .gitignore",
-   "out": "32-\n33:# env files (can opt-in for committing if needed)\n34:.env*\n--\n40-*.tsbuildinfo\n41:next-env.d.ts",
-   "code": 0
-  },
-  "dev_env": {
-   "cmd": "npm run dev",
-   "out": "\n> next-cafe@0.1.0 dev\n> next dev\n\n▲ Next.js 16.5.1 (Turbopack)\n- Local:         http://localhost:3000\n- Environments: .env.local\n✓ Ready in 331ms\n✓ Running next.config.ts took 47ms\n- Cache Components enabled\n- Partial Prefetching enabled",
-   "code": 0
-  },
-  "err_nodot_status": {
-   "cmd": "git status",
-   "out": "On branch main\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\tenv.local\n\nnothing added to commit but untracked files present (use \"git add\" to track)",
-   "code": 0
-  },
-  "err_nodot_dev": {
-   "cmd": "npm run dev",
-   "out": "\n> next-cafe@0.1.0 dev\n> next dev\n\n▲ Next.js 16.5.1 (Turbopack)\n- Local:         http://localhost:3000\n✓ Ready in 321ms\n✓ Running next.config.ts took 52ms\n- Cache Components enabled\n- Partial Prefetching enabled",
-   "code": 0
-  },
-  "err_noignore_status": {
-   "cmd": "git status",
-   "out": "On branch main\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tmodified:   .gitignore\n\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\t.env.local\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")",
-   "code": 0
-  },
-  "ex_status": {
-   "cmd": "git status",
-   "out": "On branch main\nnothing to commit, working tree clean",
-   "code": 0
-  },
-  "ex_check": {
-   "cmd": "git check-ignore -v .env.example",
-   "out": ".gitignore:34:.env*\t.env.example",
-   "code": 0
-  },
-  "ex_tail": {
-   "cmd": "tail -n 3 .gitignore",
-   "out": "*.tsbuildinfo\nnext-env.d.ts\n!.env.example",
-   "code": 0
-  },
-  "ex_status2": {
-   "cmd": "git status",
-   "out": "On branch main\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tmodified:   .gitignore\n\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\t.env.example\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")",
-   "code": 0
-  },
-  "sb_status": {
-   "cmd": "npx supabase status -o pretty",
-   "out": "Not linked.\n╭──────────────────────────────────────╮\n│ 🔧 Development Tools                 │\n├─────────┬────────────────────────────┤\n│ Studio  │ http://127.0.0.1:54323     │\n│ Mailpit │ http://127.0.0.1:54324     │\n│ MCP     │ http://127.0.0.1:54321/mcp │\n╰─────────┴────────────────────────────╯\n\n╭──────────────────────────────────────────────────────╮\n│ 🌐 APIs                                              │\n├────────────────┬─────────────────────────────────────┤\n│ Project URL    │ http://127.0.0.1:54321              │\n│ REST           │ http://127.0.0.1:54321/rest/v1      │\n│ GraphQL        │ http://127.0.0.1:54321/graphql/v1   │\n│ Edge Functions │ http://127.0.0.1:54321/functions/v1 │\n╰────────────────┴─────────────────────────────────────╯\n\n╭───────────────────────────────────────────────────────────────╮\n│ ⛁ Database                                                    │\n├─────┬─────────────────────────────────────────────────────────┤\n│ URL │ postgresql://postgres:••••••••@127.0.0.1:54322/postgres │\n╰─────┴─────────────────────────────────────────────────────────╯\n\n╭──────────────────────────────────────────────────────────────╮\n│ 🔑 Authentication Keys                                       │\n├─────────────┬────────────────────────────────────────────────┤\n│ Publishable │ sb_publishable_••••••••••••••••••••••••••••••• │\n│ Secret      │ sb_secret_•••••••••••••••••••••••••••••••      │\n╰─────────────┴────────────────────────────────────────────────╯\n\n╭───────────────────────────────────────────────────────────────────────────────╮\n│ 📦 Storage (S3)                                                               │\n├────────────┬──────────────────────────────────────────────────────────────────┤\n│ URL        │ http://127.0.0.1:54321/storage/v1/s3                             │\n│ Access Key │ 625729a08b••••••••••••••••••••••                                 │\n│ Secret Key │ 850181e465•••••••••••••••••••••••••••••••••••••••••••••••••••••• │\n│ Region     │ local                                                            │\n╰────────────┴──────────────────────────────────────────────────────────────────╯\nsupabase local development setup is running.",
+  "grep_newjpg": {
+   "cmd": "grep -n \"new.jpg\" data/menus.ts",
+   "out": "31:  const menu = { id, name, price, soldOut: false, image: \"/images/new.jpg\" };",
    "code": 0
   },
   "curl_menus": {
-   "cmd": "curl -s \"$NEXT_PUBLIC_SUPABASE_URL/rest/v1/menus\" -H \"apikey: $NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY\"",
+   "cmd": "curl -s \"$URL/rest/v1/menus\" -H \"apikey: $KEY\"",
    "out": "{\"code\":\"PGRST205\",\"details\":null,\"hint\":null,\"message\":\"Could not find the table 'public.menus' in the schema cache\"}",
    "code": 0
   },
   "curl_auth": {
-   "cmd": "curl -s \"$NEXT_PUBLIC_SUPABASE_URL/auth/v1/health\" -H \"apikey: $NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY\"",
+   "cmd": "curl -s \"$URL/auth/v1/health\" -H \"apikey: $KEY\"",
    "out": "{\"version\":\"v2.199.0\",\"name\":\"GoTrue\",\"description\":\"GoTrue is a user registration and authentication API\"}",
+   "code": 0
+  },
+  "psql_menus": {
+   "cmd": "psql 'postgresql://postgres:••••••••@127.0.0.1:55322/postgres' -f /home/claude/w/r113/captures/menus-s114.sql",
+   "out": "CREATE TABLE\nALTER TABLE\nINSERT 0 4",
+   "code": 0
+  },
+  "curl_pub": {
+   "cmd": "curl -s \"$URL/rest/v1/menus?select=id,name,price\" -H \"apikey: $KEY\"",
+   "out": "[]",
+   "code": 0
+  },
+  "curl_secret": {
+   "cmd": "curl -s \"$URL/rest/v1/menus?select=id,name,price\" -H \"apikey: $SECRET\"",
+   "out": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500}, \n {\"id\":2,\"name\":\"라떼\",\"price\":5000}, \n {\"id\":3,\"name\":\"모카\",\"price\":5500}, \n {\"id\":4,\"name\":\"녹차\",\"price\":4800}]",
+   "code": 0
+  },
+  "psql_select": {
+   "cmd": "psql 'postgresql://postgres:••••••••@127.0.0.1:55322/postgres' -c 'select id, name, price from menus'",
+   "out": " id |    name    | price \n----+------------+-------\n  1 | 아메리카노 |  4500\n  2 | 라떼       |  5000\n  3 | 모카       |  5500\n  4 | 녹차       |  4800\n(4 rows)",
+   "code": 0
+  },
+  "url_at": {
+   "cmd": "psql \"postgresql://postgres:ab@cd@127.0.0.1:55322/postgres\" -c \"select 1\"",
+   "out": "psql: error: could not translate host name \"cd@127.0.0.1\" to address: Name or service not known",
+   "code": 2
+  },
+  "url_enc": {
+   "cmd": "psql \"postgresql://postgres:ab%40cd@127.0.0.1:55322/postgres\" -c \"select 1\"",
+   "out": "psql: error: connection to server at \"127.0.0.1\", port 55322 failed: FATAL:  password authentication failed for user \"postgres\"",
+   "code": 2
+  },
+  "url_placeholder": {
+   "cmd": "psql \"postgresql://postgres:[YOUR-DATABASE-PASSWORD]@127.0.0.1:55322/postgres\" -c \"select 1\"",
+   "out": "psql: error: connection to server at \"127.0.0.1\", port 55322 failed: FATAL:  password authentication failed for user \"postgres\"",
+   "code": 2
+  },
+  "db_reset": {
+   "cmd": "/home/claude/sb/node_modules/.bin/supabase db reset",
+   "out": "{\"version\":\"\",\"message\":\"Reset local database.\",\"target\":{\"kind\":\"local\",\"host\":\"127.0.0.1\",\"port\":55322}}\nTarget: local stack (127.0.0.1:55322)\nResetting local database...\nRecreating database...\nInitialising schema...\nSeeding globals from roles.sql...\nno files matched pattern: supabase/seed.sql\nRestarting containers...\nFinished supabase db reset.",
    "code": 0
   }
  },
@@ -90,6 +75,7 @@
   "node": "v26.14.0",
   "next": "16.5.1",
   "git": "git version 2.43.0",
-  "supabase_cli": "3.6.0"
+  "supabase_cli": "3.6.0",
+  "postgres": "17.12"
  }
 }

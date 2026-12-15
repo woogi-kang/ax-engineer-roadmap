@@ -1,0 +1,90 @@
+▲ Next.js 16.5.1 (Turbopack)
+- Local:         http://localhost:3114
+- Network:       http://192.0.2.2:3114
+- Environments: .env.local
+✓ Ready in 484ms
+✓ Running next.config.ts took 55ms
+- Cache Components enabled
+- Partial Prefetching enabled
+
+○ Compiling /admin ...
+새 Pool을 만들어요
+DB에서 메뉴를 읽어요
+ Cache  DB에서 메뉴를 읽어요
+ GET /admin 200 in 579ms (next.js: 188ms, application-code: 391ms)
+ Cache  DB에서 메뉴를 읽어요
+ Cache  DB에서 메뉴를 읽어요
+새 Pool을 만들어요
+DB에서 메뉴를 읽어요
+ Cache  DB에서 메뉴를 읽어요
+ POST /admin 200 in 103ms (next.js: 1.5ms, application-code: 101ms)
+  └─ ƒ toggleSoldOut(4) in 27ms app/admin/actions.ts
+✓ Compiled in 25ms
+DB에서 메뉴를 읽어요
+ Cache  DB에서 메뉴를 읽어요
+ GET /admin 200 in 117ms (next.js: 12ms, application-code: 105ms)
+ Cache  DB에서 메뉴를 읽어요
+ Cache  DB에서 메뉴를 읽어요
+DB에서 메뉴를 읽어요
+ Cache  DB에서 메뉴를 읽어요
+ POST /admin 200 in 89ms (next.js: 1.1ms, application-code: 88ms)
+  └─ ƒ toggleSoldOut(4) in 2ms app/admin/actions.ts
+✓ Compiled in 19ms
+DB에서 메뉴를 읽어요
+ Cache  DB에서 메뉴를 읽어요
+ GET /admin 200 in 59ms (next.js: 2ms, application-code: 57ms)
+ Cache  DB에서 메뉴를 읽어요
+ Cache  DB에서 메뉴를 읽어요
+DB에서 메뉴를 읽어요
+ Cache  DB에서 메뉴를 읽어요
+ POST /admin 200 in 45ms (next.js: 1.9ms, application-code: 43ms)
+  └─ ƒ toggleSoldOut(4) in 2ms app/admin/actions.ts
+✓ Compiled in 19ms
+✓ Compiled in 21ms
+새 Pool을 만들어요
+DB에서 메뉴를 읽어요
+ Cache  DB에서 메뉴를 읽어요
+ GET /admin 200 in 215ms (next.js: 4ms, application-code: 211ms)
+ Cache  DB에서 메뉴를 읽어요
+ Cache  DB에서 메뉴를 읽어요
+새 Pool을 만들어요
+DB에서 메뉴를 읽어요
+ Cache  DB에서 메뉴를 읽어요
+ POST /admin 200 in 133ms (next.js: 2ms, application-code: 130ms)
+  └─ ƒ toggleSoldOut(4) in 4ms app/admin/actions.ts
+✓ Compiled in 10ms
+새 Pool을 만들어요
+DB에서 메뉴를 읽어요
+ Cache  DB에서 메뉴를 읽어요
+ GET /admin 200 in 367ms (next.js: 7ms, application-code: 359ms)
+ Cache  DB에서 메뉴를 읽어요
+ Cache  DB에서 메뉴를 읽어요
+새 Pool을 만들어요
+DB에서 메뉴를 읽어요
+ Cache  DB에서 메뉴를 읽어요
+ POST /admin 200 in 130ms (next.js: 1.5ms, application-code: 128ms)
+  └─ ƒ toggleSoldOut(4) in 7ms app/admin/actions.ts
+✓ Compiled in 26ms
+새 Pool을 만들어요
+DB에서 메뉴를 읽어요
+ Cache  DB에서 메뉴를 읽어요
+ GET /admin 200 in 127ms (next.js: 3ms, application-code: 124ms)
+ Cache  DB에서 메뉴를 읽어요
+ Cache  DB에서 메뉴를 읽어요
+새 Pool을 만들어요
+DB에서 메뉴를 읽어요
+ Cache  DB에서 메뉴를 읽어요
+ POST /admin 200 in 69ms (next.js: 1.1ms, application-code: 68ms)
+  └─ ƒ toggleSoldOut(4) in 3ms app/admin/actions.ts
+✓ Compiled in 20ms
+새 Pool을 만들어요
+DB에서 메뉴를 읽어요
+ Cache  DB에서 메뉴를 읽어요
+ GET /admin 200 in 84ms (next.js: 2ms, application-code: 82ms)
+ Cache  DB에서 메뉴를 읽어요
+ Cache  DB에서 메뉴를 읽어요
+새 Pool을 만들어요
+DB에서 메뉴를 읽어요
+ Cache  DB에서 메뉴를 읽어요
+ POST /admin 200 in 82ms (next.js: 1.0ms, application-code: 81ms)
+  └─ ƒ toggleSoldOut(4) in 3ms app/admin/actions.ts

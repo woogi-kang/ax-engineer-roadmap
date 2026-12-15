@@ -2,7 +2,7 @@
   "v": 4,
   "createdOnFiles": {
     "v": 1,
-    "at": "2026-12-15T05:00:00Z"
+    "at": "2026-12-15T06:00:00Z"
   },
   "lists": "js",
   "title": "Supabase 3: 로그인과 내 주문",
@@ -19,16 +19,21 @@
     "min5",
     "min6",
     "min7",
+    "min8",
+    "min9",
+    "p3menu",
     "p3cookie",
     "p3claims",
-    "p3redirect",
     "p3sql",
-    "p3roles",
+    "p3data",
+    "p3cart",
     "p3ab",
-    "p3add",
-    "p3out",
+    "p3all",
+    "p3rls",
+    "p3roles",
     "cmp1",
     "cmp2",
+    "cmp3",
     "er1",
     "er2",
     "er3",
@@ -55,10 +60,10 @@
     },
     "p3": {
       "description": "하나씩 보기",
-      "start": "p3cookie"
+      "start": "p3menu"
     },
     "p4": {
-      "description": "비교",
+      "description": "112와 비교",
       "start": "cmp1"
     },
     "p5": {

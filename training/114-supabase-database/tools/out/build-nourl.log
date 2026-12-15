@@ -1,0 +1,59 @@
+
+> next-cafe@0.1.0 build
+> next build
+
+▲ Next.js 16.5.1 (Turbopack)
+- Environments: .env.local
+✓ Running next.config.ts took 75ms
+- Cache Components enabled
+- Partial Prefetching enabled
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 8.5s
+  Running TypeScript ...
+  Finished TypeScript in 6.0s ...
+  Collecting page data using 3 workers ...
+Error: Failed to collect configuration for /api/menus
+    at ignore-listed frames {
+  [cause]: Error: DATABASE_URL이 없어요. .env.local을 확인하세요.
+      at <unknown> (lib/db.ts:7:9)
+     5 |
+     6 | if (!connectionString) {
+  >  7 |   throw new Error("DATABASE_URL이 없어요. .env.local을 확인하세요.");
+       |         ^
+     8 | }
+     9 |
+    10 | // dev 서버는 파일을 고칠 때마다 이 파일을 다시 읽어요.
+}
+Error: Failed to collect configuration for /api/orders
+    at ignore-listed frames {
+  [cause]: Error: DATABASE_URL이 없어요. .env.local을 확인하세요.
+      at <unknown> (lib/db.ts:7:9)
+     5 |
+     6 | if (!connectionString) {
+  >  7 |   throw new Error("DATABASE_URL이 없어요. .env.local을 확인하세요.");
+       |         ^
+     8 | }
+     9 |
+    10 | // dev 서버는 파일을 고칠 때마다 이 파일을 다시 읽어요.
+}
+Error: Failed to collect configuration for /api/orders/[id]
+    at ignore-listed frames {
+  [cause]: Error: DATABASE_URL이 없어요. .env.local을 확인하세요.
+      at <unknown> (lib/db.ts:7:9)
+     5 |
+     6 | if (!connectionString) {
+  >  7 |   throw new Error("DATABASE_URL이 없어요. .env.local을 확인하세요.");
+       |         ^
+     8 | }
+     9 |
+    10 | // dev 서버는 파일을 고칠 때마다 이 파일을 다시 읽어요.
+}
+
+> Build error occurred
+Error: Failed to collect page data for /api/menus
+    at /home/claude/w/r114/node_modules/next/dist/build/utils.js:911:15
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  type: 'Error'
+}
+exit 1

@@ -275,6 +275,10 @@
     "96-next-routing": "폴더 하나로 메뉴마다 상세 페이지 주소를 만들어요",
     "97-next-special-files": "메뉴를 기다릴 때, 요청에 실패할 때, 없는 번호를 열 때 안내를 달리해요",
     "98-next-server-client": "메뉴 카드는 서버에서 그리고 수량 버튼만 브라우저에서 움직이게 해요",
-    "99-next-fetch": "Next 서버에서 메뉴를 받아 화면에 띄우고 응답 코드를 확인해요"
+    "99-next-fetch": "Next 서버에서 메뉴를 받아 화면에 띄우고 응답 코드를 확인해요",
+    "113-supabase-intro": "next-cafe 프로젝트를 만들고 연결 값을 정리해요",
+    "114-supabase-database": "메뉴를 Postgres 표로 옮기고 pg로 읽고 써요",
+    "115-supabase-auth": "로그인한 손님이 자기 주문만 보게 해요",
+    "116-supabase-storage": "메뉴 사진과 영수증을 Storage 버킷에 올리고 열어요"
   }
 }

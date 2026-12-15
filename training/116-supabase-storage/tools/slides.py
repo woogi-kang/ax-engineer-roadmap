@@ -1,13 +1,45 @@
 # Slides of deck 116. Run through gen.py, which defines the helpers and loads tools/out/res.json as RES.
 P1, P2, P3, P4, P5, P6 = "1. 왜 필요한가", "2. 가장 작은 예제", "3. 하나씩 보기", "4. 비교", "5. 오류와 함정", "6. 실제 상황"
-U = RES["upload"]
-R = RES["receipts"]
-NX = RES["next"]
-A_ID = R["user_a"]
+R = RES
+A_ID = R["signup"].split("\n")[0].split()[1]
+B_ID = R["signup"].split("\n")[1].split()[1]
+PUB_URL = [l for l in R["s116-menus"].split("\n") if "storage" in l][0].split("|")[3].strip()
+PHOTO = PUB_URL.rsplit("/", 1)[1]                      # 1797311946943.jpg
+REC = R["receipts-objects"].split("\n")[2].split("|")[1].strip()   # <a id>/<time>.png
+REC_FILE = REC.split("/")[1]
+TP = R["token-payload"]
+ST = R["signed-times"]
+ADMIN = "localhost:3116/admin"
+SIGNED_BAR = "127.0.0.1:58321/storage/v1/object/sign/receipts/c9c2b1e7-…/" + REC_FILE + "?token=eyJhbGciOi…"
+SIGNED_SHORT = "…/sign/receipts/…?token=…"
+SIGNED_MID = "…/sign/receipts/c9c2b1e7-…/" + REC_FILE + "?token=…"
 
 
-def err_rows(err):
-    return [("err", f'message: "{err["message"]}"'), ("dim", f'statusCode: "{err["statusCode"]}"')]
+def form_shot(left, top, w, shot, tid=None, attrs="", y0=180, h=110, url=ADMIN):
+    """The /admin form row and its message line (css y 180..290 of the page)."""
+    return Shot(left, top, w, shot, url, (20, y0, 960, h), tid=tid, attrs=attrs)
+
+
+def msg_ring(sh, order, w_css=470, color=ERRC):
+    x, y, w, h = sh.rect((38, 254, w_css, 25), 6)
+    return box(order, x, y, w, h, color, 4, 8)
+
+
+def tlines(text):
+    """Terminal rows from a saved transcript: '$ ' lines are commands, '(' lines are notes."""
+    out = []
+    for l in text.split("\n"):
+        if l.startswith("$ "):
+            out.append(("cmd", l[2:]))
+        elif l.startswith("("):
+            out.append(("dim", l))
+        elif l.startswith("4") or "error" in l.lower():
+            out.append(("err", l))
+        elif l.startswith("2"):
+            out.append(("ok", l))
+        else:
+            out.append(("out", l))
+    return out
 
 
 # =====================================================================================================================
@@ -16,403 +48,596 @@ def err_rows(err):
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
        '<p style="font-size:28px;font-weight:700;color:#C9B8F5;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 116</p>',
        f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">Supabase 4:<br>Storage</h1>',
-       '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">사진 파일은 버킷에 두고<br>표에는 경로 한 줄만 적어요</p>']
-CX = 1240
-for k, (t, c, sub) in enumerate([("브라우저", "#5BC48A", "사진 고르기"), ("Next 서버", "#7FA6F2", "upload(path, file)"), ("Storage 버킷", "#B9A6F2", "menu-images/1-….png")]):
-    cov.append(nbox(CX, 170 + k * 260, 520, 140, t, c, sub, 2 + k, fs=36, fill="#252C3A", subc="#C9D2E3"))
-for k in range(2):
-    cov.append(arrow(CX + 260, 170 + k * 260 + 150, CX + 260, 170 + (k + 1) * 260 - 10, "#E79A2C", 3 + k, 5, 20))
-W("cover", cov, "오늘은 Supabase Storage로 파일을 다뤄요. 114에서 메뉴를 표에 넣었고, 115에서 로그인과 내 주문을 만들었어요. 이번에는 메뉴마다 사진을 붙이고, 주문마다 영수증 파일을 올려요. 사진 파일은 Storage의 버킷이라는 창고에 두고, menus 표에는 그 파일의 경로만 적어요. 누구나 보는 메뉴 사진과 나만 보는 영수증을 어떻게 다르게 지키는지도 같이 봐요. 이 덱은 수업 내용을 복습하도록 정리했어요.")
+       '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">메뉴 사진과 영수증 파일을<br>Storage 버킷에 올려요</p>']
+CX = 1180
+cov.append(nbox(CX + 150, 150, 340, 130, "브라우저", "#5BC48A", "사진 고르기", 2, fs=34, fill="#252C3A", subc="#C9D2E3"))
+cov.append(nbox(CX + 150, 400, 340, 130, "Next 서버", "#7FA6F2", "createMenu", 3, fs=34, fill="#252C3A", subc="#C9D2E3"))
+cov.append(nbox(CX, 680, 300, 150, "Storage 버킷", "#B9A6F2", "파일 · supabase-js", 4, fs=30, fill="#252C3A", subc="#C9D2E3"))
+cov.append(nbox(CX + 340, 680, 300, 150, "menus 표", "#E79A2C", "주소 · pg", 4, fs=30, fill="#252C3A", subc="#C9D2E3"))
+cov.append(arrow(CX + 320, 290, CX + 320, 390, "#8B95A8", 3, 4, 18))
+cov.append(arrow(CX + 280, 540, CX + 160, 670, "#B9A6F2", 4, 4, 18))
+cov.append(arrow(CX + 360, 540, CX + 480, 670, "#E79A2C", 4, 4, 18))
+W("cover", cov, "오늘은 Supabase Storage로 파일을 다뤄요. 112에서 만든 메뉴 추가 폼은 사진을 고를 수 없어서 새 메뉴의 사진이 늘 같은 그림이었어요. 이번에는 폼에서 고른 사진을 Storage의 버킷에 올리고, 그 사진의 주소를 menus 표에 적어요. 손님이 올리는 영수증은 나만 보는 비공개 버킷에 둬요. 표에 쓰는 일은 지금까지처럼 서버에서 pg로 하고, 파일은 supabase-js의 Storage로 올린다는 역할 나누기가 오늘의 중심이에요. 이 덱은 수업 내용을 복습하도록 정리했어요.")
 ORDER.append("toc")
 
 # =====================================================================================================================
 # Part 1: why
 # =====================================================================================================================
-o = [sec("why")] + head(P1, "사진을 public 폴더에 넣으면 바꿀 때마다 다시 배포해요")
-steps = [("사장님", "라떼 사진을 바꾸고 싶어요", AUTH), ("개발자", "public/latte.png 교체", NXS), ("git push", "커밋하고 올리기", GRAY), ("빌드", "npm run build", GRAY), ("배포", "몇 분 뒤 화면에 보여요", BRW)]
-o.append(f'<div{STAGGER(1)} style="position:absolute;left:96px;top:300px;width:1728px;height:200px">')
-for k, (t, s, c) in enumerate(steps):
-    o.append(nbox(k * 356, 0, 300, 180, t, c, None, fs=34, attrs=""))
-    o.append(p(f"position:absolute;left:{k * 356}px;top:200px;width:300px;text-align:center;font-size:24px;line-height:1.4;color:{SUB};word-break:keep-all", e(s)))
-o.append('</div>')
-for k in range(4):
-    o.append(arrow(96 + k * 356 + 306, 390, 96 + (k + 1) * 356 - 8, 390, GRAY, 1, 4, 16))
-o.append(caption(640, "메뉴 사진은 사장님이 자주 바꿔요. 코드와 같이 배포하면 사진 한 장에 개발자가 필요해요.", 2, SUB, 30))
-o.append(caption(760, "화면에서 파일을 골라 올리면 바로 보이게 만들 거예요.", 3, INK, 36))
-W("why", o, "Next에서 사진을 가장 쉽게 쓰는 방법은 public 폴더에 넣는 거예요. 그런데 public 폴더는 코드와 같이 배포돼요. 사장님이 라떼 사진을 바꾸고 싶으면 개발자가 파일을 바꾸고, 커밋하고, 빌드하고, 배포해야 해요. 메뉴 사진처럼 운영하면서 자주 바뀌는 파일은 코드 밖에 둬야 해요. 오늘 목표는 화면에서 파일을 골라 올리면 바로 보이게 만드는 거예요.", ("p1", "왜 필요한가"))
-
-o = [sec("why2")] + head(P1, "사진을 표 칸에 넣으면 메뉴 네 줄이 8MB 가까이 돼요")
-b64 = [l for l in RES["psql"]["b64"].split("\n") if l.strip()]
-rows = [("out", l) for l in b64]
-th, hh, tc = term(96, 196, 1100, rows, fs=21, title="psql · 사진을 base64 글자로 바꿔 photo 칸에 넣어 봤어요")
+o = [sec("why")] + head(P1, "112에서 추가한 메뉴는 사진이 늘 new.jpg예요")
+sh = Shot(96, 196, 820, "s115-menu-new-card", "localhost:3116/menu", (0, 0, 1000, 520), tid="w-card")
+o.append(sh.html())
+x, y, w_, h_ = sh.rect((57, 21, 448, 336), 4)
+o.append(box(2, x, y, w_, h_, ERRC, 5, 10))
+rows = R["s115-menus"].split("\n")
+th, hh, tc = psql(980, 196, 844, "\n".join(rows[:-1]), 22, "psql · menus 표")
 o.append(th)
-i_after = next(k for k, l in enumerate(b64) if "7896" in l)
-i_cell = next(k for k, l in enumerate(b64) if "1890" in l)
-o.append(ring(1, 96 + 24, tc(i_after) - 20, 160, 40, ERRC))
-o.append(ring(2, 96 + 24, tc(i_cell) - 20, 160, 40, ERRC))
-o.append(f'<p{COUNT(1)} style="position:absolute;left:1300px;top:300px;font-size:120px;font-weight:900;color:{ERRC}">7896</p>')
-o.append(p(f"position:absolute;left:1300px;top:450px;font-size:32px;font-weight:700;color:{INK}", "kB, 사진 넣은 뒤 표 크기"))
-o.append(p(f"position:absolute;left:1300px;top:520px;width:520px;font-size:26px;line-height:1.5;color:{SUB};word-break:keep-all", "넣기 전에는 16 kB였어요. 메뉴를 읽을 때마다 사진 글자까지 같이 실려 와요."))
-o.append(note(1300, 700, 520, "1.4MB 사진(Pillow로 만든 1600×1200 JPEG)이 base64로 바뀌면서 칸 하나가 1890 kB가 됐어요.", GRAY, 22))
-W("why2", o, "다른 쉬운 방법은 사진을 글자로 바꿔 표 칸에 넣는 거예요. 실제로 해 봤어요. 휴대폰 사진 크기인 1.4MB짜리 JPEG를 base64 글자로 바꿔 메뉴 네 줄에 넣었더니, 16 kB이던 표가 7896 kB가 됐어요. 칸 하나가 1890 kB예요. 메뉴 목록을 읽을 때마다 이 글자를 모두 실어 와야 해요. 데이터베이스는 이름, 가격 같은 작은 값을 빠르게 찾는 곳이에요. 큰 파일은 따로 둬요. 사진은 테스트용으로 Pillow로 만든 이미지예요." + LOCAL)
+k5 = next(i for i, l in enumerate(rows) if "new.jpg" in l)
+o.append(box(1, 980 + 24 + tw2(rows[k5].split("/images")[0], 22) - 6, tc(k5) - 19, tw("/images/new.jpg", 22) + 12, 38, ERRC, 4, 8))
+o.append(tag(980, 196 + hh + 60, "바닐라 라떼를 추가했더니 image 칸이 기본값이에요", ERRC, 1, 26, lead=False, w=844))
+o.append(caption(760, "폼에는 이름과 가격 칸만 있어요. 사장님이 사진을 고를 곳이 없어요.", 3, INK, 32))
+W("why", o, "115가 끝난 카페에서 /admin의 메뉴 추가 폼으로 바닐라 라떼를 추가해 봤어요. 메뉴는 잘 들어갔는데 /menu의 카드에는 112에서 정한 기본 사진 new.jpg가 나와요. psql로 menus 표를 보면 5번 줄의 image 칸이 /images/new.jpg예요. 폼에는 이름과 가격 칸만 있어서 사진을 고를 방법이 없어요. 새 메뉴마다 진짜 사진을 붙이는 게 오늘의 첫 목표예요." + LOCAL, ("p1", "왜 필요한가"))
 
-o = [sec("big")] + head(P1, "파일은 버킷에 두고, 표에는 경로만 적어요")
-o.append(nbox(96, 330, 360, 170, "브라우저", BRW, "파일 고르기", 1, "b-br", 36))
-o.append(nbox(720, 330, 400, 170, "Next 서버", NXS, "Server Action", 1, "b-nx", 36))
-o.append(nbox(1400, 250, 424, 170, "Storage 버킷", SUPA, "menu-images", 2, "b-st", 36))
-o.append(nbox(1400, 560, 424, 170, "menus 표", DATA, "image_path", 3, "b-db", 36))
-o.append(svgpath("pth1", "M456,415 L720,415"))
-o.append(svgpath("pth2", "M1120,380 L1400,335"))
-o.append(arrow(460, 415, 712, 415, BRW, 2, 5, 18, wipe=True))
-o.append(dot(588, 415, "사진 파일", BRW, PATH(2, "pth1")))
-o.append(arrow(1124, 380, 1392, 336, SUPA, 2, 5, 18, wipe=True))
-o.append(dot(1260, 357, "1-1797….png", SUPA, PATH(2, "pth2")))
-o.append(arrow(1124, 460, 1392, 620, DATA, 3, 5, 18, wipe=True))
-o.append(label(1250, 560, "경로 한 줄", DATA, 3, 24, False))
-o.append(arrow(1612, 250, 280, 320, BRW, 4, 4, 18, dash=True))
-o.append(tag(760, 210, "화면은 공개 주소로 버킷에서 바로 사진을 받아요", BRW, 4, 26, lead=False))
-o.append(caption(820, "Storage는 파일 창고, 버킷은 그 안의 칸, 표는 어느 칸의 어느 파일인지만 기억해요.", 5, SUB, 28))
-W("big", o, "오늘의 큰 그림이에요. 브라우저에서 파일을 고르면 Next 서버의 Server Action이 받아요. 서버는 Supabase Storage의 버킷에 파일을 올리고, 올린 파일의 경로 한 줄을 menus 표의 image_path 칸에 적어요. 화면에 사진을 그릴 때는 그 경로로 공개 주소를 만들고, 브라우저가 버킷에서 사진을 바로 받아요. 버킷은 파일을 넣는 칸이에요. 공개 버킷과 비공개 버킷을 따로 만들 수 있어요. 색은 브라우저 초록, Next 서버 파랑, Supabase 보라, 데이터 주황이에요.")
+o = [sec("why2")] + head(P1, "public 폴더에 사진을 넣어도 켜 둔 서버는 몰라요")
+pl = tlines(R["public-after-start"])
+th, hh, tc = term(96, 196, 1340, pl, 23, "터미널 · npm run build 뒤 npm run start로 켠 서버", tid="w2-t")
+o.append(th)
+k404 = next(i for i, (k, t) in enumerate(pl) if t == "404")
+o.append(box(1, 96 + 24 - 6, tc(k404) - 19, 60, 38, ERRC, 4, 8))
+o.append(tag(200, tc(k404), "켠 뒤에 넣은 파일은 404", ERRC, 1, 26))
+k200 = [i for i, (k, t) in enumerate(pl) if t == "200"]
+o.append(box(2, 96 + 24 - 6, tc(k200[1]) - 19, 60, 38, BRW, 4, 8))
+o.append(tag(200, tc(k200[1]), "서버를 다시 켜야 보여요", BRW, 2, 26))
+o.append(note(1480, 220, 344, "public 폴더의 파일 목록은 서버가 켜질 때 정해져요.", SUB, 26, fade(3)))
+o.append(note(1480, 420, 344, "배포한 사이트라면 사진 한 장마다 다시 배포해야 해요.", INK, 28, fade(3)))
+o.append(caption(196 + hh + 50, "사진은 코드 밖, 언제든 올릴 수 있는 곳에 둬야 해요.", 4, INK, 32))
+W("why2", o, "사진을 public/images에 넣으면 되지 않을까요? npm run build 뒤 npm run start로 켠 서버에서 실제로 해 봤어요. 원래 있던 new.jpg는 200이에요. 서버를 켜 둔 채 vanilla.jpg를 public/images에 복사하고 열었더니 404가 나왔어요. 서버를 껐다 다시 켜니 200이 됐어요. public 폴더의 파일 목록은 서버가 켜질 때 정해지기 때문이에요. 103에서 Vercel에 배포한 사이트라면 사진 한 장을 바꿀 때마다 커밋하고 다시 배포해야 해요. 사장님이 화면에서 사진을 고르면 바로 쓸 수 있는 곳이 필요해요. 이 실험은 npm run dev가 아니라 배포와 같은 npm run start로 했어요.")
+
+o = [sec("big")] + head(P1, "표는 pg로 쓰고, 파일은 supabase-js로 Storage에 올려요")
+o.append(f'<div{fade(2)} style="position:absolute;left:1180px;top:236px;width:644px;height:624px;border:3px dashed #CBBDF0;border-radius:22px"></div>')
+o.append(sat_label(1206, 250, "Supabase 프로젝트", SUPA, fade(2), 24))
+o.append(nbox(96, 430, 330, 170, "브라우저", BRW, "/admin 폼", 1, "b-br", 36))
+o.append(nbox(620, 430, 380, 170, "Next 서버", NXS, "createMenu", 1, "b-nx", 36))
+o.append(nbox(1240, 300, 524, 170, "menus 표", DATA, "image 칸", 3, "b-db", 36))
+o.append(nbox(1240, 640, 524, 170, "Storage 버킷", SUPA, "menu-images", 2, "b-st", 36))
+o.append(svgpath("pth1", "M426,515 L620,515"))
+o.append(arrow(430, 515, 612, 515, BRW, 1, 5, 18, wipe=True))
+o.append(dot(523, 515, "사진 파일", BRW, PATH(1, "pth1")))
+o.append(svgpath("pth2", "M1000,560 L1240,700"))
+o.append(arrow(1004, 562, 1232, 696, SUPA, 2, 5, 18, wipe=True))
+o.append(dot(1120, 630, PHOTO, SUPA, PATH(2, "pth2"), 20))
+o.append(label(1010, 740, "supabase-js · upload", SUPA, 2, 24))
+o.append(arrow(1004, 468, 1232, 400, DATA, 3, 5, 18, wipe=True))
+o.append(label(1090, 390, "pg · insert", DATA, 3, 24))
+o.append(f'<svg{WIPE(4)} viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none"><path d="M1500,812 L1500,930 L260,930 L260,640" fill="none" stroke="{BRW}" stroke-width="4" stroke-dasharray="12 10"/></svg>')
+o.append(arrow(260, 660, 260, 606, BRW, 4, 4, 18))
+o.append(label(880, 930, "/menu는 공개 주소로 버킷에서 사진을 바로 받아요", BRW, 4, 26, False))
+o.append(caption(236, "파일은 버킷에, 그 파일의 주소는 표에 적어요.", 5, SUB, 30, w=1040))
+W("big", o, "오늘의 큰 그림이에요. 브라우저의 폼에서 사진을 고르면 Next 서버의 createMenu가 받아요. 서버는 두 가지 일을 해요. 사진 파일은 supabase-js로 Supabase Storage의 menu-images 버킷에 올리고, 올린 사진의 주소는 지금까지처럼 pg로 menus 표의 image 칸에 적어요. 버킷은 Storage 안에 파일을 넣는 칸이에요. 표 읽고 쓰기는 pg, 파일은 supabase-js라는 역할이 이 덱 끝까지 같아요. 손님이 /menu를 열면 브라우저는 표에 적힌 공개 주소로 버킷에서 사진을 바로 받아요. 색은 브라우저 초록, Next 서버 파랑, Supabase 보라, 데이터 주황이에요.")
 
 # =====================================================================================================================
 # Part 2: the smallest example
 # =====================================================================================================================
-o = [sec("min1")] + head(P2, "대시보드에서 menu-images 버킷을 Public으로 만들어요")
-o.append(pending(96, 196, 1080, 700, "dash_bucket.png", "supabase.com/dashboard/project/…/storage/buckets", "Storage › New bucket 창. 이름 menu-images, Public bucket 켜기", cloud=True))
-sh, shh, sc = sql_box(1240, 196, 584, ["-- 로컬 스택에서는 이 줄로 대신 만들었어요", "insert into storage.buckets", "  (id, name, public)", "values ('menu-images',", "  'menu-images', true);"], 21, "로컬 대역")
-o.append(sh)
-th, hh, tc = term(1240, 196 + shh + 30, 584, [("out", "INSERT 0 1")], 22, "psql")
-o.append(th)
-o.append(tag(1240, 196 + shh + 30 + hh + 50, "public = true: 주소만 알면 누구나 봐요", SUPA, 1, 24, lead=False))
-o.append(why("버킷마다 공개를 정해요. 메뉴 사진은 손님 누구나 봐야 하니 공개예요."))
-W("min1", o, "Supabase 대시보드의 Storage 메뉴에서 New bucket을 눌러 menu-images라는 버킷을 만들어요. Public bucket을 켜면 주소만 알면 누구나 파일을 볼 수 있어요. 메뉴 사진은 가게 앞 메뉴판처럼 손님 누구나 봐야 하니 공개로 만들어요. 오른쪽은 이 덱의 출력을 만든 로컬 스택에서 같은 버킷을 SQL로 만든 줄이에요. 수업에서는 대시보드에서 만들어요." + PEND)
+o = [sec("bucket1")] + head(P2, "Storage에서 menu-images 버킷을 Public으로 만들어요")
+sh = Shot(96, 196, 860, "studio-new-bucket-menu-images", "127.0.0.1:58323/project/default/storage/files", (400, 118, 600, 440), tid="b1-s")
+o.append(sh.html())
+x, y, w_, h_ = sh.rect((426, 280, 388, 46), 6)
+o.append(box(1, x, y, w_, h_, SUPA, 5, 10))
+o.append(pending(1010, 196, 814, 470, "dash-new-bucket.png", "supabase.com/dashboard/project/…/storage/files", "Storage › Files › New bucket 창에서 이름 menu-images, Public bucket 켬", cloud=True))
+o.append(tag(1010, 720, "Public bucket: 주소만 알면 누구나 읽어요", SUPA, 1, 28, lead=False, w=814))
+o.append(note(1010, 790, 814, "왼쪽은 로컬 Studio에서 만든 화면이에요. 수업에서는 클라우드 대시보드에서 같은 창을 열어요.", GRAY, 23))
+o.append(why("버킷마다 공개를 정해요. 메뉴 사진은 손님 누구나 봐야 해서 공개예요."))
+W("bucket1", o, "대시보드 왼쪽의 Storage 메뉴에서 New bucket을 눌러 버킷을 만들어요. 이름은 menu-images예요. 이름은 만든 뒤에 바꿀 수 없어요. Public bucket을 켜면 주소만 알면 누구나 파일을 읽을 수 있어요. 메뉴 사진은 가게 앞 메뉴판처럼 손님 누구나 봐야 하니 공개로 만들어요. 왼쪽 화면은 이 덱의 출력을 만든 로컬 Supabase 스택의 Studio에서 같은 창을 연 거예요. 오른쪽 점선 칸에 클라우드 대시보드 화면이 들어가요." + PEND)
 
-o = [sec("min2")] + head(P2, "버킷만 있고 정책이 없으면 올리기가 막혀요")
-ea = ed("final", "app/admin/menus/actions.ts", left=96, top=196, w=1040, fs=24, a=17, b=23)
+o = [sec("bucket2")] + head(P2, "receipts는 Public을 끄고 만들어요")
+sh = Shot(96, 196, 1300, "studio-buckets", "127.0.0.1:58323/project/default/storage/files", (330, 236, 1000, 224), tid="b2-s")
+o.append(sh.html())
+x, y, w_, h_ = sh.rect((488, 416, 58, 22), 6)
+o.append(box(1, x, y, w_, h_, SUPA, 4, 8))
+x2, y2, w2, h2 = sh.rect((660, 298, 84, 150), 4)
+o.append(box(2, x2, y2, w2, h2, ERRC, 4, 8))
+th, hh, tc = psql(96, 196 + sh.h + 40, 1300, R["buckets"].split("\n(")[0], 22, "psql · storage.buckets")
+o.append(th)
+o.append(tag(1420, 500, "PUBLIC은 menu-images에만", SUPA, 1, 26))
+o.append(tag(1420, 420, "정책은 아직 0개", ERRC, 2, 26))
+o.append(note(1440, 580, 384, "영수증은 올린 손님만 봐야 해서 비공개예요. 비공개 버킷은 서명한 주소로 열어요(3파트).", SUB, 24, fade(3)))
+W("bucket2", o, "같은 방법으로 receipts 버킷을 만들고, 이번에는 Public bucket을 끈 채로 둬요. 목록을 보면 menu-images에만 PUBLIC 표시가 붙어요. psql로 storage.buckets 표를 보면 public 칸이 t와 f로 나뉘어요. 두 버킷 모두 정책 칸이 0이에요. 정책이 없으면 무슨 일이 생기는지는 곧 봐요. 영수증은 올린 손님만 봐야 해서 비공개로 만들었고, 비공개 버킷의 파일은 3파트에서 시간이 정해진 주소로 열어요. 화면은 로컬 Studio예요." + LOCAL)
+
+o = [sec("form")] + head(P2, "/admin 폼에 사진을 고르는 칸을 더해요")
+ea = ed("s116", "components/MenuForm.tsx", left=96, top=196, w=1100, fs=27, a=36, b=43)
 o.append(ea.html())
-o.append(ea.lsp(1, 1, 3, SUPA))
-th, hh, tc = term(96, 196 + ea.h + 40, 1040, [("cmd", "upload(path, file)")] + err_rows(RES["upload"]["no_policy"]), 24, "결과의 error", tid="m2-t", attrs=rise(2))
-o.append(th)
-o.append(shake(2, "m2-t"))
-o.append(tag(1200, 260, "storage.objects 표에도 RLS가 켜져 있어요", ERRC, 3, 26, lead=False))
-o.append(note(1200, 320, 624, "115에서 orders에 정책이 없으면 못 넣었던 것과 같아요. 파일 한 개는 storage.objects 표의 한 줄이에요.", SUB, 24, fade(3)))
-o.append(why("upload(경로, 파일): 버킷 안 어느 이름으로 둘지 우리가 정해서 넘겨요."))
-W("min2", o, "업로드 코드는 supabase.storage.from(버킷 이름).upload(경로, 파일) 한 줄이에요. 로그인한 상태에서 이 줄을 실행했더니 new row violates row-level security policy가 돌아왔어요. 115에서 orders 표에 정책이 없을 때 본 문장과 같아요. Storage의 파일 하나하나는 storage.objects라는 표의 한 줄이고, 이 표에도 RLS가 켜져 있어요. 그래서 누가 올릴 수 있는지 정책을 만들어야 해요. 출력은 같은 호출을 supabase-js로 실행해 받은 error 값이에요." + LOCAL)
+o.append(ea.lsp(1, 1, 4, BRW))
+o.append(tag(1240, ea.cy(1), 'name="photo": 서버가 이 이름으로 꺼내요', BRW, 1, 26, w=584))
+o.append(tag(1240, ea.cy(3), "accept: 사진 파일만 보여 줘요", GRAY, 2, 24))
+sh = form_shot(96, 196 + ea.h + 40, 1728, "s116-admin-form", y0=180, h=80, tid="f-s")
+o.append(sh.html())
+o.append(spot(3, *sh.rect((442, 203, 210, 30), 10)))
+o.append(spot_off(4))
+o.append(why('type="file": 브라우저가 파일 고르는 버튼을 그려요.'))
+W("form", o, "components/MenuForm.tsx의 가격 칸 다음에 input 하나를 더해요. type이 file이면 브라우저가 파일을 고르는 버튼을 그려요. 화면의 Choose File이 그 버튼이에요. 한국어 브라우저에서는 파일 선택으로 보여요. name은 photo예요. 서버의 Server Action이 formData.get(\"photo\")로 이 이름의 파일을 꺼내요. accept=\"image/*\"는 고르는 창에서 사진 파일만 보여 주는 설정이에요. 104에서 만든 useActionState 폼 그대로라서, 버튼을 누르면 고른 파일이 이름, 가격과 함께 createMenu로 가요." + PRET + LOCAL)
 
-o = [sec("min3")] + head(P2, "insert 정책 하나를 더하면 올라가요")
-pol = ['create policy "로그인하면 메뉴 사진을 올려요"', "on storage.objects for insert to authenticated", "with check (bucket_id = 'menu-images');"]
-sh, shh, sc = sql_box(96, 196, 1100, pol, 26)
-o.append(sh)
-o.append(underline(1, 96 + 28 + tw("on ", 26), 96 + 28 + tw("on storage.objects", 26), sc(1) + 20, SUPA, 5))
-o.append(underline(2, 96 + 28 + tw("with check (", 26), 96 + 28 + tw("with check (bucket_id = 'menu-images'", 26), sc(2) + 20, DATA, 5))
-ok = U["ok"]
-rows = [("cmd", "upload(path, file)"), ("ok", "data: {"), ("ok", f'  path: "{ok["path"]}",'), ("ok", f'  id: "{ok["id"][:8]}…",'), ("ok", f'  fullPath: "{ok["fullPath"]}"'), ("ok", "}"), ("dim", "error: null")]
-th, hh, tc = term(96, 196 + shh + 40, 1100, rows, 23, "다시 올린 결과", attrs=rise(3))
-o.append(th)
-o.append(tag(1240, tc(4), "버킷 이름 / 경로", DATA, 3, 26))
-o.append(note(1240, 330, 584, "표는 storage.objects, 행동은 insert, 대상은 로그인한 사람(authenticated)이에요.", SUB, 26))
-o.append(why("bucket_id = 'menu-images': 이 버킷에 넣는 줄만 허락해요."))
-W("min3", o, "SQL Editor에서 정책 하나를 만들어요. storage.objects 표에 insert를, 로그인한 사람에게, menu-images 버킷일 때만 허락해요. 115에서 만든 orders 정책과 모양이 같아요. 다시 올리면 error가 null이고 data에 path, id, fullPath가 와요. fullPath는 버킷 이름과 경로를 붙인 값이에요. 지금은 연습으로 1.png라는 이름을 썼고, 3파트에서 이름 정하는 법을 고쳐요." + LOCAL)
+o = [sec("upload")] + head(P2, "createMenu가 고른 사진을 menu-images에 올려요")
+ea = ed("s116", "app/admin/actions.ts", left=96, top=196, w=1180, fs=23, a=45, b=62)
+o.append(ea.html())
+steps = [(2, 2, "사진을 골랐을 때만 올려요", BRW), (4, 1, "로그인 쿠키를 실은 supabase-js", AUTH), (6, 2, "이름: 올린 시각.확장자", DATA),
+         (8, 3, "menu-images 버킷에 올려요", SUPA), (11, 3, "막히면 폼에 이유를 보여요", ERRC)]
+for k, (i, n, t, c) in enumerate(steps):
+    o.append(ea.lsp(k + 1, i, n, c))
+    o.append(tag(1310, ea.cy(i) + (n - 1) * ea.fs * ea.lh / 2, t, c, k + 1, 26))
+o.append(ea.lsp(6, 14, 2, GRAY))
+o.append(tag(1310, ea.cy(14) + ea.fs * ea.lh / 2, "주소 만들기는 3파트에서", GRAY, 6, 24))
+o.append(lspot_off(7))
+o.append(why('.from("menu-images").upload(path, photo): 어느 버킷에 어떤 이름으로 둘지 정해요.'))
+W("upload", o, "app/admin/actions.ts의 createMenu에 사진을 올리는 부분을 더해요. 먼저 formData에서 photo를 꺼내 정말 고른 파일인지 봐요. 사진을 안 골랐으면 이 부분을 건너뛰고 112처럼 기본 사진을 써요. createClient는 115에서 만든 서버용 supabase-js예요. 로그인 쿠키를 실어서 요청해요. 파일 이름은 올린 시각과 원래 확장자로 코드가 정해요. supabase.storage.from(\"menu-images\").upload(path, photo)가 버킷에 파일을 올리는 줄이에요. 실패하면 error가 오고, 폼에 사진을 못 올렸어요와 이유를 보여 줘요. 마지막 두 줄은 올린 사진의 주소를 만드는 줄이라 3파트에서 봐요." + PRET)
 
-o = [sec("min4")] + head(P2, "getPublicUrl이 만든 주소는 누구나 열 수 있어요")
-code = ['supabase.storage', '  .from("menu-images")', '  .getPublicUrl("1.png").data.publicUrl']
-ch, chh, cc = code_card(96, 196, 1100, tsx_lines(code), 28, title="getPublicUrl", lang="TS", path="")
-o.append(ch)
-url = U["public_url"]
-o.append(p(f"position:absolute;left:96px;top:{196 + chh + 50}px;font-size:26px;font-weight:700;color:{SUB}", "돌려준 주소"))
-o.append(p(f"position:absolute;left:96px;top:{196 + chh + 100}px;width:1728px;font-family:{MONO};font-size:30px;line-height:1.5;color:{SUPA};word-break:break-all", e(url), STAGGER(1)))
-th, hh, tc = term(96, 650, 1100, [("cmd", 'curl -o /dev/null -w "%{http_code} %{content_type} %{size_download}" <공개 주소>'), ("ok", RES["curl_public"])], 20, "터미널 · 로그인 없이 열기", attrs=rise(2))
+o = [sec("nopol")] + head(P2, "정책이 없으면 로그인해도 올리기가 막혀요")
+sh = form_shot(96, 196, 1728, "s116-nopolicy-login", tid="np-s")
+o.append(sh.html())
+o.append(msg_ring(sh, 1, 480))
+o.append(shake(1, "np-s"))
+wsh = Shot(96, 196 + sh.h + 60, 1060, "studio-new-bucket-menu-images", "", (424, 338, 552, 116), bar=False, tid="np-w", attrs=rise(2))
+o.append(wsh.html())
+o.append(tag(1200, 196 + sh.h + 60 + 40, "버킷을 만들 때 Studio가 보여 준 안내예요", GRAY, 2, 24, lead=False, w=624))
+o.append(note(1200, 196 + sh.h + 120, 624, "공개 버킷도 올리기와 지우기에는 RLS 정책이 있어야 해요.", INK, 28, fade(2)))
+o.append(caption(820, "Storage의 파일 하나는 storage.objects 표의 한 줄이고, 이 표에 RLS가 켜져 있어요.", 3, INK, 30))
+W("nopol", o, "버킷만 만든 상태에서 a@example.com으로 로그인하고 바닐라 라떼와 사진을 골라 메뉴 추가를 눌렀어요. 사진을 못 올렸어요: new row violates row-level security policy가 나왔어요. 115에서 본 RLS 문장이에요. Storage에 올린 파일 하나하나는 storage.objects라는 표의 한 줄이고, 이 표에 RLS가 켜져 있어요. 정책이 하나도 없으니 넣는 줄을 모두 막아요. 버킷을 만들 때 Studio도 공개 버킷은 읽기만 열려 있고, 올리기와 지우기에는 RLS 정책이 필요하다고 알려 줬어요. 로그아웃한 상태에서 올려도 같은 문장이 나와요. 사진에서 막혀서 메뉴 줄도 넣지 않고 돌아왔어요." + LOCAL)
+
+o = [sec("policy")] + head(P2, "db/storage.sql의 첫 정책으로 로그인한 사람에게 올리기를 열어요")
+pol = F("s116", "db/storage.sql")[2:6]
+sh_, shh, sc = sql_box(96, 196, 1300, pol, 30, "SQL Editor · db/storage.sql")
+o.append(sh_)
+X0 = 96 + 28
+o.append(underline(1, X0 + tw("on ", 30), X0 + tw("on storage.objects", 30), sc(2) + 22, SUPA, 5))
+o.append(underline(2, X0 + tw("on storage.objects for ", 30), X0 + tw("on storage.objects for insert", 30), sc(2) + 22, BRW, 5))
+o.append(underline(3, X0 + tw("on storage.objects for insert to ", 30), X0 + tw("on storage.objects for insert to authenticated", 30), sc(2) + 22, AUTH, 5))
+o.append(underline(4, X0 + tw("with check (", 30), X0 + tw("with check (bucket_id = 'menu-images'", 30), sc(3) + 22, DATA, 5))
+o.append(tag(1440, 300, "storage.objects 표에", SUPA, 1, 28, lead=False))
+o.append(tag(1440, 360, "넣기(insert)를", BRW, 2, 28, lead=False))
+o.append(tag(1440, 420, "로그인한 사람에게", AUTH, 3, 28, lead=False))
+o.append(tag(1440, 480, "menu-images일 때만", DATA, 4, 28, lead=False))
+th, hh, tc = term(96, 196 + shh + 50, 1300, [("out", l) for l in R["storage-sql"].split("\n")], 24, "storage.sql 전체를 실행한 결과", attrs=rise(5))
 o.append(th)
-o.append(tag(1240, tc(1), "로그인 없이도 200", BRW, 2, 30))
-o.append(caption(880, "공개 버킷이라 정책 없이도 읽혀요. 사진을 고른 사람만 올리고, 보는 건 누구나예요.", 3, SUB, 28))
-W("min4", o, "올린 사진을 화면에 쓰려면 주소가 필요해요. getPublicUrl에 경로를 주면 공개 주소를 돌려줘요. 그 주소를 로그인 없이 curl로 열었더니 200과 image/png, 5395바이트가 왔어요. 공개 버킷은 주소만 알면 누구나 읽을 수 있어요. 올리기는 정책으로 막고, 읽기는 열어 둔 거예요." + LOCAL)
+o.append(tag(1440, tc(1), "나머지 둘은 영수증 정책(3파트)", GRAY, 5, 24))
+o.append(why("with check (…): 새로 넣는 줄이 이 조건에 맞을 때만 들어가요."))
+W("policy", o, "db/storage.sql을 대시보드의 SQL Editor에 붙여 넣고 Run을 눌러요. 첫 정책은 storage.objects 표에 insert를, 로그인한 사람(authenticated)에게, bucket_id가 menu-images일 때만 허락해요. with check 괄호 안은 새로 들어가는 줄이 맞아야 하는 조건이에요. 파일에는 정책이 셋 있어서 CREATE POLICY가 세 번 나와요. 나머지 둘은 영수증 버킷의 정책이라 3파트에서 봐요. menus나 orders 표에는 정책을 만들지 않았어요. 표는 서버가 pg로 쓰니까요. Storage는 supabase-js가 로그인 세션으로 요청하니 이 정책이 실제로 열고 막아요. 로컬에서는 같은 파일을 psql로 실행했어요." + PRET)
+
+o = [sec("ok")] + head(P2, "다시 올리면 메뉴가 추가되고 파일이 한 줄 생겨요")
+sh = form_shot(96, 196, 1728, "s116-policy-login", tid="ok-s")
+o.append(sh.html())
+o.append(msg_ring(sh, 1, 230, BRW))
+th, hh, tc = psql(96, 196 + sh.h + 60, 1260, R["s116-objects"].split("\n(")[0], 26, "psql · storage.objects", attrs=rise(2))
+o.append(th)
+xo = 96 + 24 + tw(" menu-images | " + PHOTO + " | ", 26)
+o.append(underline(3, xo, xo + tw(A_ID, 26), tc(2) + 22, AUTH, 5))
+o.append(arrow(1370, tc(2), 1420, tc(2), AUTH, 3, 4, 16))
+o.append(chip(1436, tc(2) - 26, "a@example.com", AUTH, fade(3), 26))
+o.append(tag(1436, tc(2) + 70, "올린 사람의 아이디(owner_id)", AUTH, 3, 24, lead=False))
+o.append(caption(196 + sh.h + 60 + hh + 70, "파일 하나가 storage.objects 표의 한 줄이에요.", 2, SUPA, 32))
+W("ok", o, "정책을 만든 뒤 같은 폼으로 다시 올렸어요. 이번에는 바닐라 라떼 메뉴를 추가했어요가 나왔어요. psql로 storage.objects 표를 보면 menu-images 버킷에 " + PHOTO + "이라는 줄이 하나 생겼어요. owner_id는 올린 사람 a@example.com의 아이디예요. supabase-js가 로그인 세션으로 요청해서 Storage가 누가 올렸는지 알아요. 이 이름이 어디서 왔고 메뉴 표에는 무엇이 들어갔는지 3파트에서 하나씩 봐요." + LOCAL)
 
 # =====================================================================================================================
 # Part 3: one by one
 # =====================================================================================================================
-o = [sec("p3path")] + head(P3, "파일 이름은 코드가 정해요")
-th, hh, tc = term(96, 196, 820, [("cmd", 'upload("메뉴.png", file)')] + err_rows(U["korean_name"]), 24, "한글 이름으로 올린 결과")
-o.append(th)
-o.append(ring(1, 96 + 24 + tw('message: "', 24) - 6, tc(1) - 22, tw("Invalid key", 24) + 12, 44, ERRC))
-ea = ed("final", "app/admin/menus/actions.ts", left=96, top=196 + hh + 60, w=1100, fs=25, a=13, b=16)
+o = [sec("logout")] + head(P3, "로그아웃하고 /admin에서 사진을 올리면 어떻게 될까요?")
+sh = Shot(96, 196, 1240, "s116-policy-logout", ADMIN, (0, 0, 1000, 300), tid="lo-s")
+o.append(sh.html())
+x, y, w_, h_ = sh.rect((880, 14, 92, 40), 6)
+o.append(box(1, x, y, w_, h_, AUTH, 4, 8))
+o.append(msg_ring(sh, 3, 480))
+o.append(tag(1380, 250, "헤더에 로그인 버튼: 로그아웃 상태예요", AUTH, 1, 26, lead=False, w=444))
+o.append(tag(1380, 380, "/admin 화면은 열려요. 115의 proxy는 /my-orders만 막았어요.", GRAY, 2, 24, lead=False, w=444))
+o.append(tag(1380, 560, "로그인 쿠키가 없으면 supabase-js는 손님(anon)으로 요청해요.", ERRC, 3, 24, lead=False, w=444))
+o.append(tag(1380, 700, "정책은 to authenticated라서 막혀요.", ERRC, 4, 26, lead=False, w=444))
+pol = F("s116", "db/storage.sql")[3:6]
+sq, sqh, sqc = sql_box(96, 196 + sh.h + 50, 1240, pol, 26, "db/storage.sql", attrs=rise(4))
+o.append(sq)
+o.append(underline(4, 124 + tw("on storage.objects for insert to ", 26), 124 + tw("on storage.objects for insert to authenticated", 26), sqc(1) + 20, AUTH, 5))
+W("logout", o, "정책을 만든 뒤 로그아웃하고 /admin에서 같은 사진을 올려 보면 어떻게 될까요? 먼저 예측해 봐요. 115의 proxy는 로그아웃 상태로 /my-orders를 열 때만 로그인 화면으로 보냈어요. 그래서 /admin 화면은 열리고 폼도 보내져요. 그런데 결과는 new row violates row-level security policy예요. 로그인 쿠키가 없으니 supabase-js가 로그인하지 않은 손님, anon 역할로 Storage에 요청해요. 정책은 to authenticated, 로그인한 사람에게만 insert를 열었으니 막혀요. 화면을 막지 않아도 Storage는 정책으로 지켜져요. 사진 없이 이름과 가격만 보내면 메뉴 줄은 pg로 들어가요. 표 쓰기는 서버 코드가 권한을 확인해야 하는 부분이라, 관리 화면의 로그인 확인은 이 강의 범위 밖이에요." + LOCAL)
+
+o = [sec("path")] + head(P3, "파일 이름은 코드가 정해요: 올린 시각과 확장자")
+ea = ed("s116", "app/admin/actions.ts", left=96, top=196, w=1180, fs=30, a=50, b=53)
 o.append(ea.html())
-o.append(ea.lsp(2, 2, bar=DATA))
-o.append(tag(1240, ea.cy(2), "1-1797307743420.png", DATA, 2, 28, mono=True))
-o.append(note(1240, 220, 584, "Storage 경로에는 한글 이름을 못 써요. 사용자가 준 이름 대신 메뉴 번호와 올린 시각으로 이름을 지어요.", SUB, 26, fade(2)))
-o.append(why("Date.now(): 지금 시각을 밀리초 숫자로 줘요. 올릴 때마다 이름이 달라져요."))
-W("p3path", o, "파일 이름을 사용자가 고른 이름 그대로 쓰면 안 돼요. 메뉴.png처럼 한글 이름으로 올렸더니 Invalid key: 메뉴.png가 돌아왔어요. 이름이 겹칠 수도 있어요. 그래서 경로는 코드가 정해요. 메뉴 번호, 올린 시각, 확장자를 이어 붙여 1-1797307743420.png 같은 이름을 만들어요. Date.now()는 지금 시각을 밀리초 숫자로 돌려줘서 올릴 때마다 이름이 달라져요. 확장자는 원래 파일 이름의 마지막 점 뒤에서 가져와요." + PRET + LOCAL)
-
-o = [sec("p3col")] + head(P3, "menus에 image_path 칸과 update 정책을 더해요")
-sql = ["alter table menus add column image_path text;", "", 'create policy "로그인하면 메뉴 사진 경로를 바꿔요"', "on menus for update to authenticated", "using (true) with check (true);"]
-sh, shh, sc = sql_box(96, 196, 1100, sql, 24)
-o.append(sh)
-o.append(box(1, 96 + 22, sc(0) - 20, tw("alter table menus add column image_path text;", 24) + 12, 40, DATA, 4, 8))
-o.append(box(3, 96 + 22, sc(2) - 20, tw("on menus for update to authenticated", 24) + 12, 40 + 37 * 2, SUPA, 4, 8))
-nu = RES["menus_update_no_policy"]
-th, hh, tc = term(1240, 196, 584, [("cmd", "update 정책이 없을 때"), ("out", f"data: {json.dumps(nu['data'])}"), ("out", f"error: {json.dumps(nu['error'])}"), ("err", "image_path: 그대로")], 22, "update(...).select() 결과", attrs=rise(2))
+o.append(ea.under(1, 1, "photo.name.split(\".\").pop()", DATA, 5))
+o.append(ea.under(2, 2, "Date.now()", NXS, 5))
+o.append(tag(1310, ea.cy(1), '"vanilla.jpg"에서 "jpg"', DATA, 1, 28))
+o.append(tag(1310, ea.cy(2) + 10, "올릴 때마다 다른 숫자", NXS, 2, 28))
+PY = 196 + ea.h + 70
+th, hh, tc = psql(96, PY, 1196, R["s116-objects"].split("\n(")[0], 26, "psql · storage.objects", attrs=rise(3))
 o.append(th)
-o.append(note(1240, 196 + hh + 30, 584, "오류 없이 0줄이 바뀌어요. 114에는 읽기 정책만 있었어요.", ERRC, 26, fade(2)))
-fin = [l for l in RES["psql"]["final"].split("\n") if l.strip()]
-k0 = next(k for k, l in enumerate(fin) if l.strip().startswith("id |"))
-tb = fin[k0:k0 + 6]
-th2, hh2, tc2 = term(96, 196 + shh + 40, 1100, [("out", l) for l in tb], 22, "psql · 사진을 다 올린 뒤", attrs=rise(4))
-o.append(th2)
-o.append(why("using (true) with check (true): 연습이라 로그인한 누구나 바꿔요. 6파트에서 다시 봐요."))
-W("p3col", o, "올린 파일의 경로를 적을 칸이 필요해요. menus 표에 image_path라는 text 칸을 더해요. 또 하나 필요한 게 있어요. 114에서는 메뉴 읽기 정책만 만들었어요. update 정책 없이 image_path를 바꿨더니 오류는 없는데 data가 빈 배열이고 값이 그대로였어요. RLS는 허락하지 않은 줄을 조용히 건너뛰어요. 그래서 로그인한 사람이 메뉴를 바꾸는 update 정책을 더해요. 지금은 연습이라 로그인한 누구나 바꿀 수 있어요. 실제 가게라면 사장님 계정만 허락해야 해요. 아래 표는 화면에서 사진 넷을 올린 뒤 psql로 본 menus예요." + LOCAL)
+nx = 96 + 24 + tw(" menu-images | ", 26)
+o.append(box(3, nx - 8, tc(2) - 22, tw(PHOTO, 26) + 22, 44, NXS, 4, 8))
+o.append(note(1310, PY + 20, 514, "1797311946943은 2026-12-15 05:19:06 UTC를 밀리초로 센 값이에요.", SUB, 26, fade(3)))
+o.append(note(1310, PY + 200, 514, "사람이 고른 이름을 쓰지 않으니 한글 이름이나 같은 이름 문제가 없어요(5파트).", INK, 26, fade(4)))
+o.append(why("Date.now(): 1970년 1월 1일부터 지금까지의 밀리초예요. 올릴 때마다 달라져요."))
+W("path", o, "버킷 안에서 파일을 부르는 이름을 경로라고 해요. 이 코드는 고른 파일의 이름을 그대로 쓰지 않고 새로 지어요. photo.name을 점으로 나눠 마지막 조각, 확장자를 꺼내고, 앞에는 Date.now()를 붙여요. Date.now()는 1970년부터 지금까지 흐른 시간을 밀리초로 센 숫자라 올릴 때마다 달라요. 그래서 storage.objects에 1797311946943.jpg라는 이름이 생겼어요. 2026년 12월 15일 05시 19분 6초(UTC)예요. 사람이 고른 이름을 쓰면 생기는 문제는 5파트에서 실제로 봐요." + PRET + LOCAL)
 
-o = [sec("p3url")] + head(P3, "getPublicUrl은 주소만 만들어요")
-em = ed("final", "data/menus.ts", left=96, top=196, w=1100, fs=24, a=13, b=24)
-o.append(em.html())
-o.append(em.lsp(1, em.find("getPublicUrl"), 2, SUPA))
-o.append(tag(em.left + 40, em.top + em.h + 40, "await가 없어요. 서버에 묻지 않고 글자를 이어 붙여요.", SUPA, 1, 26, lead=False))
-parts = [("http://127.0.0.1:58321", "프로젝트 주소", GRAY), ("/storage/v1/object/public/", "공개 파일 길", SUPA), ("menu-images/", "버킷", SUPA), ("1-1797307743420.png", "경로(image_path)", DATA)]
-y = 270
-for k, (t, lab, c) in enumerate(parts):
-    o.append(p(f"position:absolute;left:1260px;top:{y}px;font-family:{MONO};font-size:24px;font-weight:700;color:{c};white-space:nowrap", e(t), rise(2) + DELAY(k * 120)))
-    o.append(p(f"position:absolute;left:1260px;top:{y + 40}px;font-size:22px;color:{SUB}", e(lab), rise(2) + DELAY(k * 120)))
-    y += 120
-o.append(note(1260, y + 10, 564, "그래서 비공개 버킷에도 주소는 만들어져요. 열리지 않을 뿐이에요.", ERRC, 24, fade(3)))
-o.append(why("? : 경로가 있으면 주소, 없으면 null. 사진 없는 메뉴는 그림 칸을 비워요."))
-W("p3url", o, "data/menus.ts에서 메뉴를 읽은 뒤 사진 주소를 붙여요. getPublicUrl 앞에는 await가 없어요. 이 함수는 Supabase 서버에 묻지 않고 프로젝트 주소, 공개 파일 길, 버킷 이름, 경로를 이어 붙인 글자를 돌려줘요. 그래서 파일이 없거나 비공개 버킷이어도 주소는 만들어져요. 열어 봐야 열리는지 알 수 있어요. 경로가 없는 메뉴는 null로 두고 MenuCard가 그림 칸을 비워요." + PRET + LOCAL)
-
-o = [sec("p3img")] + head(P3, "next/image에는 Supabase 주소를 허락해 둬요")
-en = ed("final", "next.config.ts", left=96, top=196, w=1100, fs=24, a=6, b=13)
-o.append(en.html())
-o.append(en.lsp(1, en.find("images"), 7, NXS))
-ec = ed("final", "components/MenuCard.tsx", left=96, top=196 + en.h + 30, w=1100, fs=22, a=21, b=29)
-o.append(ec.html())
-o.append(ec.lsp(2, ec.find("<Image"), 6, BRW))
-o.append(note(1250, 230, 574, "next/image는 사진을 화면 크기에 맞춰 줄여 보내요. 허락한 주소의 사진만 받아요.", SUB, 26))
-o.append(tag(1250, 420, "/storage/v1/object/public/** 아래만", NXS, 1, 24, lead=False))
-o.append(note(1250, 470, 574, "환경 변수의 주소를 그대로 써서 클라우드와 로컬이 같은 코드예요.", GRAY, 22, fade(1)))
-o.append(why("remotePatterns: 바깥 사진 주소 중 next/image가 받아도 되는 곳의 목록이에요."))
-W("p3img", o, "MenuCard는 next/image의 Image로 사진을 그려요. Image는 사진을 화면 크기에 맞춰 줄이고 브라우저가 처리하기 좋은 형식으로 바꿔 보내요. 그런데 아무 주소의 사진이나 받지는 않아요. next.config.ts의 images.remotePatterns에 허락한 주소만 받아요. NEXT_PUBLIC_SUPABASE_URL 뒤에 공개 파일 길을 붙여서, 우리 프로젝트의 공개 파일만 허락해요. 허락하지 않으면 어떻게 되는지는 5파트에서 봐요. 그냥 img 태그를 써도 사진은 나오지만, 줄이기 없이 원본이 그대로 내려가요." + PRET)
-
-o = [sec("p3admin")] + head(P3, "관리자 화면은 파일 칸 하나와 Server Action이에요")
-ef = ed("final", "app/admin/menus/PhotoForm.tsx", left=96, top=196, w=1000, fs=21, a=5, b=21)
-o.append(ef.html())
-o.append(ef.lsp(1, ef.find('type="file"'), bar=BRW))
-o.append(ef.lsp(2, ef.find("<form"), bar=NXS))
-o.append(pending(1150, 196, 674, 700, "admin_done.png", "localhost:3000/admin/menus", "a@example.com으로 로그인한 /admin/menus. 메뉴 넷마다 작은 사진, 파일 칸, 올리기 버튼"))
-o.append(why('type="file": 파일 고르기 칸. 고른 파일은 formData.get("photo")로 꺼내요.'))
-W("p3admin", o, "사장님이 쓰는 화면은 /admin/menus예요. 로그인하지 않았으면 115의 /orders처럼 /login으로 보내요. 메뉴마다 PhotoForm이 하나씩 있고, 폼 안에는 메뉴 번호를 담은 hidden 칸, 파일 고르기 칸, 올리기 버튼이 있어요. 115의 로그인 폼처럼 useActionState로 Server Action을 연결해요. 서버에서는 formData.get(\"photo\")로 파일을 꺼내 앞에서 본 upload에 넘겨요. 실패하면 error.message를 돌려줘서 빨간 글씨로 보여요. 화면에서 사진 넷을 올리는 것은 JS 없이 보내는 폼으로 실제로 확인했어요." + PRET + PEND)
-
-o = [sec("p3private")] + head(P3, "비공개 버킷의 공개 주소는 400이에요")
-o.append(note(96, 200, 1728, f'receipts 버킷은 Public을 끄고 만들었어요. getPublicUrl은 주소를 만들어 주지만 열면 이렇게 와요.', SUB, 28))
-cr = RES["curl_receipts"].split("\n")
-th, hh, tc = term(96, 290, 1728, [("cmd", "curl " + R["public_url_on_private"].replace(A_ID, A_ID[:8] + "…")), ("err", cr[1]), ("err", cr[2])], 23, "터미널")
+o = [sec("puburl")] + head(P3, "getPublicUrl은 주소 글자만 만들어요")
+ea = ed("s116", "app/admin/actions.ts", left=96, top=196, w=1180, fs=28, a=59, b=61)
+o.append(ea.html())
+o.append(ea.tint(1, 0, 2, SUPA))
+o.append(p(f"position:absolute;left:96px;top:{196 + ea.h + 40}px;font-size:26px;font-weight:700;color:{SUB}", "image에 담긴 값"))
+o.append(p(f"position:absolute;left:96px;top:{196 + ea.h + 84}px;width:1728px;font-family:{MONO};font-size:29px;line-height:1.5;color:{SUPA};word-break:break-all", e(PUB_URL), fade(1)))
+cp = R["curl-public"].split("\n")
+nf = R["getpublicurl-nofile"].split("\n")
+rows = [("cmd", "curl … " + PHOTO), ("ok", cp[1]), ("dim", 'getPublicUrl("no-such-file.jpg")를 열면'), ("err", nf[1])]
+th, hh, tc = term(96, 520, 1728, rows, 24, "터미널 · 로그인 없이 열기", attrs=rise(2))
 o.append(th)
-o.append(underline(1, 96 + 24 + tw('{"statusCode":"404","error":', 23), 96 + 24 + tw('{"statusCode":"404","error":"Bucket not found"', 23), tc(1) + 18, ERRC, 5))
-o.append(tag(96, 290 + hh + 60, "공개 길(/object/public/)로는 비공개 버킷이 없는 것처럼 보여요", ERRC, 2, 28, lead=False))
-o.append(note(96, 290 + hh + 120, 1728, "영수증은 내 것만 봐야 해요. 공개 주소 대신 잠깐만 열리는 서명 주소를 만들어요.", INK, 30, fade(3)))
-W("p3private", o, "영수증은 주문한 사람만 봐야 하니 Public을 끈 비공개 버킷 receipts에 둬요. 여기에 getPublicUrl을 쓰면 주소는 만들어져요. 앞 장에서 본 것처럼 글자만 이어 붙이니까요. 그 주소를 열면 400과 Bucket not found가 와요. 공개 길로는 비공개 버킷이 아예 없는 것처럼 보여요. 비공개 파일은 서명 주소로 열어요." + LOCAL)
+o.append(tag(96 + 24 + tw(cp[1], 24) + 30, tc(1), "공개 버킷이라 로그인 없이 200", BRW, 2, 26))
+nx0 = 96 + 24 + tw(nf[1].split('"message"')[0], 24)
+o.append(underline(3, nx0, nx0 + tw('"message":"Object not found"', 24), tc(3) + 18, ERRC))
+o.append(caption(520 + hh + 60, "없는 파일 이름을 줘도 주소는 나와요. 요청을 보내지 않고 글자만 이어 붙여서예요.", 3, SUB, 28))
+o.append(why("getPublicUrl(path).data.publicUrl: await가 없어요. 주소 글자만 돌려줘요."))
+W("puburl", o, "올린 사진을 화면에 쓰려면 주소가 필요해요. getPublicUrl에 경로를 주면 공개 주소를 돌려줘요. 이 함수에는 await가 없어요. 서버에 묻지 않고 프로젝트 주소, storage/v1/object/public, 버킷 이름, 경로를 이어 붙인 글자예요. 그 주소를 로그인 없이 curl로 열면 200과 image/jpeg, 29594바이트가 와요. 공개 버킷이라 읽기는 정책 없이 열려 있어요. 일부러 없는 파일 이름 no-such-file.jpg로 주소를 만들어 열어 보면 주소는 나오지만 열 때 Object not found가 와요. 주소가 나왔다고 파일이 있는 건 아니에요." + PRET + LOCAL)
 
-o = [sec("p3signed")] + head(P3, "서명 주소는 60초 동안만 열려요")
-code = ['const { data } = await supabase.storage', '  .from("receipts")', '  .createSignedUrl(`${userId}/${f.name}`, 60);']
-ch, chh, cc = code_card(96, 196, 1100, tsx_lines(code), 26, title="createSignedUrl", lang="TS", path="")
-o.append(ch)
-o.append(underline(1, 96 + 36 + tw("  .createSignedUrl(`${userId}/${f.name}`, ", 26), 96 + 36 + tw("  .createSignedUrl(`${userId}/${f.name}`, 60", 26), cc(2) + 22, AUTH, 5))
-o.append(p(f"position:absolute;left:1240px;top:220px;width:584px;font-family:{MONO};font-size:22px;line-height:1.5;color:{SUPA};word-break:break-all", e(R["signed_url_short"].replace(A_ID, A_ID[:8] + "…"))))
-o.append(tag(1240, 380, "/object/sign/ + token", SUPA, 1, 24, lead=False))
-# a time axis: now 200, 64 s later 400
-ax_y = 640
-o.append(f'<div{WIPE(2)} style="position:absolute;left:96px;top:{ax_y}px;width:1728px;height:6px;border-radius:3px;background:{GRAY}"></div>')
-o.append(f'<div{WIPE(2)} style="position:absolute;left:96px;top:{ax_y - 8}px;width:1000px;height:22px;border-radius:11px;background:rgba(15,124,134,.25)"></div>')
-o.append(label(96 + 1000, ax_y + 50, "60초", AUTH, 2, 24))
-o.append(label(140, ax_y - 40, "0초", GRAY, 2, 24))
-th, hh, tc = term(96, ax_y + 100, 820, [("cmd", "curl 서명 주소   # 바로"), ("ok", cr[4])], 22, "바로 열기", attrs=rise(3))
+o = [sec("addmenu")] + head(P3, "사진 주소는 pg로 menus.image에 적어요")
+ea = ed("s116", "data/menus.ts", left=96, top=196, w=1300, fs=24, a=42, b=53)
+o.append(ea.html())
+o.append(ea.lsp(1, 3, 1, DATA))
+o.append(tag(1430, ea.cy(3), "안 넘기면 112의 기본 사진", GRAY, 1, 24))
+o.append(ea.lsp(2, 6, 2, DATA))
+o.append(tag(1430, ea.cy(6) + ea.fs * ea.lh / 2, "세 번째 칸에 주소", DATA, 2, 26))
+o.append(lspot_off(3))
+rows = R["s116-menus"].split("\n")
+last = [l for l in rows if "storage" in l][0]
+short = rows[:2] + [last]
+th, hh, tc = psql(96, 196 + ea.h + 40, 1728, "\n".join(short), 20, "psql · menus 표 (6번 줄)", attrs=rise(3))
 o.append(th)
-jw = json.loads(cr[9])
-th2, hh2, tc2 = term(1000, ax_y + 100, 824, [("cmd", "curl 서명 주소   # 64초 뒤"), ("err", cr[10]), ("err", f'"error":"{jw["error"]}"'), ("err", f'"message":"{jw["message"]}"')], 22, "64초 뒤", attrs=rise(4))
-o.append(th2)
-o.append(why("createSignedUrl(경로, 초): 그 시간 동안만 열리는 주소를 만들어요."))
-W("p3signed", o, "createSignedUrl에 경로와 초를 주면 서명 주소를 만들어요. 주소 끝에 token이 붙어 있고, 이 token에 끝나는 시각이 들어 있어요. 60을 줬더니 바로 열 때는 200과 image/png, 12495바이트가 왔어요. 64초 뒤에 같은 주소를 열었더니 400과 InvalidJWT, exp claim timestamp check failed가 왔어요. exp는 끝나는 시각이라는 뜻이에요. 주소가 새어 나가도 1분 뒤에는 쓸모가 없어요. 대신 이 함수는 await가 필요해요. Supabase가 이 사람이 이 파일을 볼 수 있는지 정책으로 확인하고 서명해 주거든요." + PRET + LOCAL)
+o.append(tag(96, 196 + ea.h + 40 + hh + 44, "createMenu는 addMenu(이름, 가격, image)로 넘겨요. 표 쓰기는 늘 pg예요.", DATA, 3, 26, lead=False))
+o.append(why("image = \"/images/new.jpg\": 값을 안 넘기면 이 기본값을 써요."))
+W("addmenu", o, "주소를 표에 적는 건 supabase-js가 아니라 지금까지 쓰던 pg예요. data/menus.ts의 addMenu에 세 번째 매개변수 image를 더했어요. 기본값이 /images/new.jpg라서 사진을 안 고르면 112와 똑같이 동작해요. insert 문에도 image 칸과 $3을 더했어요. createMenu는 addMenu(result.data.name, result.data.price, image)로 넘겨요. psql로 보면 6번 줄의 image 칸에 Storage의 공개 주소가 들어 있어요. 5번은 처음 정책 없이 해 본 줄을 지워서 비었어요. 함수 이름과 Menu 타입은 그대로예요." + PRET + LOCAL)
 
-o = [sec("p3folder")] + head(P3, "첫 폴더가 내 아이디일 때만 허락해요")
-pol = ['create policy "내 폴더에만 영수증을 올려요"', "on storage.objects for insert to authenticated", "with check (", "  bucket_id = 'receipts'", "  and (storage.foldername(name))[1]", "      = (select auth.uid())::text", ");"]
-sh, shh, sc = sql_box(96, 196, 1000, pol, 24)
-o.append(sh)
-o.append(box(1, 96 + 22, sc(4) - 20, tw("  and (storage.foldername(name))[1]", 24) + 12, 40 + 37, AUTH, 4, 8))
-o.append(note(96, 196 + shh + 24, 1000, '같은 조건으로 "내 폴더 영수증만 봐요" select 정책도 만들어요.', SUB, 24))
-rows = [[M("a/receipt-1.png"), "a", '<span style="color:#1F8A4C;font-weight:700">올라가요</span>'],
-        [M("b/receipt-1.png"), "a", f'<span style="color:{RED};font-weight:700">RLS 오류 403</span>'],
-        [M("receipt-2.png"), "a", f'<span style="color:{RED};font-weight:700">RLS 오류 403</span>'],
-        [M("list(\"a\")"), "b", f'<span style="color:{GRAY};font-weight:700">[] 빈 목록</span>'],
-        [M("createSignedUrl(a/…)"), "b", f'<span style="color:{RED};font-weight:700">Object not found</span>']]
-o.append(grid(1150, 196, ["경로", "누가", "결과"], rows, [330, 90, 254], 23, 70, attrs=STAGGER(2)))
-o.append(note(1150, 640, 674, "a, b는 a@example.com, b@example.com의 아이디(uuid)예요.", GRAY, 22))
-o.append(why("storage.foldername(name)[1]: 경로를 /로 나눈 폴더 목록의 첫 칸이에요."))
-W("p3folder", o, "영수증은 receipts 버킷 안에 사람마다 폴더를 나눠 둬요. 경로를 내 아이디/파일 이름으로 만들고, 정책은 storage.foldername(name)의 첫 칸이 auth.uid()와 같을 때만 허락해요. foldername은 경로를 슬래시로 나눈 폴더 목록이고, Postgres 배열은 1부터 세요. 테스트 계정 두 개로 확인했어요. a가 자기 폴더에 올리면 올라가고, b의 폴더나 폴더 없는 경로에 올리면 RLS 오류예요. b가 a의 폴더를 list하면 빈 목록이고, a의 영수증 서명 주소를 만들려 하면 Object not found예요. 정책이 줄을 아예 안 보여 주니 없는 파일처럼 보여요." + LOCAL)
+o = [sec("remote")] + head(P3, "next/image는 next.config에 적은 주소의 사진만 그려요")
+ea = ed("s116", "next.config.ts", left=96, top=196, w=1100, fs=24, a=14, b=27)
+o.append(ea.html())
+o.append(ea.lsp(1, 7, 4, SUPA))
+o.append(tag(1230, ea.cy(8), "Storage 공개 버킷 주소 아래 모두", SUPA, 1, 26))
+o.append(lspot_off(2))
+sh = Shot(1230, 700, 594, "s116-err-host", "localhost:3116/menu", (0, 0, 1000, 300), tid="rm-s", attrs=rise(2))
+o.append(sh.html())
+o.append(tag(1230, 660, "이 줄을 빼면 /menu가 오류 화면이에요", ERRC, 2, 24, lead=False))
+msg = R["s116-err-host"]
+hv = hover(96, 196 + ea.h + 30, 1100, msg.replace(" on `next/image`", "\non `next/image`"), "next/image · 개발 서버 오류 메시지", 3, 20)
+o.append(hv)
+o.append(why("remotePatterns: 다른 서버의 사진은 허락한 주소만 최적화해 줘요."))
+W("remote", o, "MenuCard는 next/image의 Image로 사진을 그려요. 다른 서버의 사진은 next.config.ts의 images.remotePatterns에 적은 주소만 받아요. 아무 주소나 받으면 남의 서버 사진을 대신 크기 줄이는 데 쓰일 수 있어서예요. 그래서 Supabase 프로젝트 주소 뒤의 storage/v1/object/public 아래를 모두 허락하는 줄을 더했어요. 102에서 배운 NEXT_PUBLIC_SUPABASE_URL을 그대로 써요. 이 줄을 빼고 /menu를 열면 메뉴를 불러오지 못했어요 화면이 나오고, 개발 서버의 오류에 hostname is not configured under images in your next.config.js가 적혀 있어요. next.config.ts를 고치면 개발 서버가 스스로 다시 켜져요." + PRET + LOCAL)
 
-o = [sec("p3orders")] + head(P3, "/orders는 내 폴더를 list하고 서명 주소를 붙여요")
-er = ed("final", "app/orders/Receipts.tsx", left=96, top=196, w=1050, fs=21, a=2, b=15)
-o.append(er.html())
-o.append(er.lsp(1, er.find(".list("), bar=SUPA))
-o.append(er.lsp(2, er.find("createSignedUrl"), 2, AUTH))
-o.append(pending(1200, 196, 624, 700, "orders_receipts.png", "localhost:3000/orders", "내 주문 목록 아래 영수증 올리기 칸과 영수증 링크 둘, 링크 옆 '60초 동안 열려요'"))
-o.append(why("list(폴더): 그 폴더의 파일 목록을 줘요. 정책이 허락한 줄만 보여요."))
-W("p3orders", o, "/orders 아래에 영수증 칸을 붙였어요. ReceiptForm은 관리자 화면처럼 파일 칸과 Server Action이에요. 경로는 로그인한 사람의 아이디 폴더 아래에 올린 시각으로 지어요. Receipts는 서버 컴포넌트예요. 내 폴더를 list해서 파일 목록을 받고, 파일마다 60초짜리 서명 주소를 만들어 링크로 보여 줘요. 페이지를 열 때마다 새 주소를 만드니, 1분이 지나면 새로고침하면 돼요. 화면에서 영수증을 올리고 링크 둘을 받아 200으로 열리는 것까지, b 계정에서는 목록이 비어 있는 것까지 JS 없이 보내는 폼으로 실제로 확인했어요." + PRET + PEND)
+o = [sec("menu")] + head(P3, "/menu에 새 메뉴의 사진이 나와요")
+sh = Shot(96, 196, 1100, "s116-menu-new-card", "localhost:3116/menu", (0, 0, 1000, 520), tid="mn-s")
+o.append(sh.html())
+x, y, w_, h_ = sh.rect((57, 21, 448, 336), 4)
+o.append(box(1, x - 8, y - 8, w_ + 16, h_ + 16, BRW, 5, 10))
+cmp = Shot(1260, 196, 564, "s115-menu-new-card", "115 · 같은 폼", (0, 0, 1000, 520), tid="mn-old", attrs=fade(2))
+o.append(cmp.html())
+o.append(tag(1260, 196 + cmp.h + 40, "사진을 고르기 전에는 new.jpg", GRAY, 2, 24, lead=False))
+o.append(note(1260, 196 + cmp.h + 100, 564, "브라우저는 menus.image에 적힌 Storage 주소로 사진을 받아요.", SUB, 26, fade(3)))
+W("menu", o, "이제 /menu를 열면 바닐라 라떼 카드에 고른 사진이 나와요. 오른쪽 작은 화면은 115에서 같은 폼으로 추가했을 때의 new.jpg예요. getMenus는 그대로 pg로 menus 표를 읽고, MenuCard는 image 칸의 주소를 next/image에 넘겨요. 사진 파일은 Storage에서 와요. 강사용 메모: 로컬 Supabase 스택은 주소가 127.0.0.1이라서 Next 16의 이미지 최적화가 사설 주소라며 거절해요. 이 화면은 캡처할 때만 next.config.ts에 images.dangerouslyAllowLocalIP: true를 더해서 찍었고, 찍은 뒤 되돌렸어요. 클라우드 프로젝트의 주소는 공개 주소라 이 설정이 필요 없어요." + LOCAL)
+
+o = [sec("rpol")] + head(P3, "receipts는 첫 폴더가 내 아이디일 때만 허락해요")
+pol = F("s116", "db/storage.sql")[7:20]
+sh_, shh, sc = sql_box(96, 196, 1180, pol, 23, "SQL Editor · db/storage.sql")
+o.append(sh_)
+X0 = 96 + 28
+for k, i in enumerate((5, 11)):
+    o.append(tint(k + 1, X0 - 6, sc(i) - 18, tw(pol[i], 23) + 12, 36, AUTH, 0.18))
+o.append(tag(1310, sc(2), "insert: 올리기", BRW, 1, 26))
+o.append(tag(1310, sc(8), "select: 목록 보기와 주소 만들기", NXS, 2, 26, w=500))
+o.append(f'<div{rise(3)} style="position:absolute;left:96px;top:{196 + shh + 40}px;width:1728px;height:120px">')
+parts = [("receipts", SUPA, "버킷"), (A_ID, AUTH, "foldername(name)[1]"), (REC_FILE, DATA, "파일")]
+xx = 0
+for t, c, lab in parts:
+    wd = tw(t, 26) + 56
+    o.append(chip(xx, 20, e(t), c, "", 26))
+    o.append(p(f"position:absolute;left:{xx}px;top:84px;font-size:22px;font-weight:700;color:{c};white-space:nowrap", e(lab)))
+    xx += wd + 50
+    if t != REC_FILE:
+        o.append(p(f"position:absolute;left:{xx - 42}px;top:22px;font-family:{MONO};font-size:34px;color:{GRAY}", "/"))
+o.append('</div>')
+o.append(why("(select auth.uid())::text: 요청한 사람의 아이디를 글자로 바꿔 폴더 이름과 비교해요."))
+W("rpol", o, "db/storage.sql의 나머지 두 정책이에요. receipts 버킷에 올리기(insert)와 보기(select)를 로그인한 사람에게 열되, 경로의 첫 폴더 이름이 내 아이디일 때만이에요. storage.foldername(name)은 경로를 폴더 이름의 배열로 나눠요. [1]은 그 첫 칸이에요. PostgreSQL 배열은 1부터 세요. auth.uid()는 요청한 사람의 아이디예요. 그래서 a@example.com은 c9c2b1e7로 시작하는 폴더에만 올리고 볼 수 있어요. 목록을 읽거나 서명한 주소를 만들 때도 select 정책을 거쳐요." + PRET + LOCAL)
+
+o = [sec("rup")] + head(P3, "uploadReceipt는 로그인한 아이디로 폴더 이름을 만들어요")
+ea = ed("s116", "app/my-orders/actions.ts", left=96, top=196, w=1240, fs=21, a=5, b=27)
+o.append(ea.html())
+o.append(ea.lsp(1, 2, 4, AUTH))
+o.append(tag(1370, ea.cy(3), "아이디는 폼이 아니라 getClaims에서", AUTH, 1, 26, w=454))
+o.append(ea.lsp(2, 14, 1, DATA))
+o.append(tag(1370, ea.cy(14), "내 아이디/올린 시각.확장자", DATA, 2, 26))
+o.append(ea.lsp(3, 16, 1, SUPA))
+o.append(tag(1370, ea.cy(16), "receipts 버킷에", SUPA, 3, 26))
+o.append(ea.lsp(4, 20, 1, NXS))
+o.append(tag(1370, ea.cy(20), "/my-orders를 다시 그려요", NXS, 4, 26))
+o.append(lspot_off(5))
+W("rup", o, "영수증을 올리는 Server Action은 app/my-orders/actions.ts의 uploadReceipt예요. 115처럼 getClaims로 로그인한 사람의 아이디 sub를 꺼내요. 폼에서 아이디를 받지 않는 게 중요해요. 폼 값은 누구나 바꿔 보낼 수 있으니까요. 경로는 아이디 폴더 아래에 올린 시각과 확장자로 지어요. supabase.storage.from(\"receipts\").upload(path, file)로 올리고, 성공하면 revalidatePath로 /my-orders를 다시 그려요. 104의 useActionState를 쓰는 ReceiptForm이 이 함수를 불러요." + PRET)
+
+o = [sec("rshot")] + head(P3, "/my-orders에서 영수증을 올리면 내 폴더에 들어가요")
+sh = Shot(96, 196, 1240, "s116-receipt-a", "localhost:3116/my-orders", (0, 0, 1000, 400), tid="rs-s")
+o.append(sh.html())
+x, y, w_, h_ = sh.rect((360, 280, 180, 42), 6)
+o.append(spot(1, x, y, w_, h_))
+o.append(spot_off(2))
+x, y, w_, h_ = sh.rect((32, 346, 280, 30), 2)
+o.append(box(2, x, y, w_, h_, BRW, 4, 8))
+LY = y + h_ / 2
+th, hh, tc = psql(96, 196 + sh.h + 40, 1240, R["receipts-objects"].split("\n(")[0], 22, "psql · storage.objects", attrs=rise(3))
+o.append(th)
+o.append(underline(4, 96 + 24 + tw(" receipts  | ", 22), 96 + 24 + tw(" receipts  | " + A_ID, 22), tc(2) + 18, AUTH, 5))
+o.append(tag(1380, 260, "올린 사람: a@example.com", AUTH, 1, 26, lead=False, w=444))
+o.append(tag(1380, LY, "링크 글자는 파일 이름, 옆에 60초 안내", BRW, 2, 24, lead=False, w=444))
+o.append(tag(1380, tc(2), "첫 폴더가 a의 아이디", AUTH, 4, 26, lead=False))
+W("rshot", o, "a@example.com으로 로그인해서 /my-orders를 열면 영수증 칸이 생겼어요. 영수증 사진을 골라 영수증 올리기를 누르면 아래에 링크가 하나 생겨요. 링크 글자는 파일 이름이고, 옆에 60초 동안 열려요라고 적혀 있어요. psql로 보면 receipts 버킷에 a의 아이디 폴더 아래 파일이 생겼어요. 영수증 사진은 테스트용으로 브라우저에서 그린 그림이에요. 주문은 비어 있지만 영수증 칸은 주문과 따로 동작해요." + LOCAL)
+
+o = [sec("signed")] + head(P3, "createSignedUrl(경로, 60)은 60초짜리 주소를 만들어요")
+ea = ed("s116", "app/my-orders/Receipts.tsx", left=96, top=196, w=1180, fs=22, a=3, b=14)
+o.append(ea.html())
+o.append(ea.lsp(1, 1, 1, SUPA))
+o.append(tag(1310, ea.cy(1), "내 폴더의 파일 목록", SUPA, 1, 26))
+o.append(ea.lsp(2, 6, 3, AUTH))
+o.append(tag(1310, ea.cy(8), "60초 동안 열리는 주소", AUTH, 2, 26))
+o.append(lspot_off(3))
+pl = [("out", R["signed-url"].replace("http://", "")[:70] + "…"), ("dim", "token 안의 내용"),
+      ("out", f'url: "{TP["url"][:36]}…", scope: "{TP["scope"]}"'), ("ok", f'iat: {TP["iat"]}'), ("ok", f'exp: {TP["exp"]}')]
+th, hh, tc = term(96, 196 + ea.h + 30, 1180, pl, 22, "signedUrl과 token 안의 내용", attrs=rise(3))
+o.append(th)
+o.append(link(4, 96 + 24 + tw(pl[4][1], 22) + 20, tc(4), 1300, tc(4), AUTH))
+o.append(p(f"position:absolute;left:1310px;top:{tc(4) - 22:.0f}px;font-size:28px;font-weight:700;color:{AUTH};white-space:nowrap", "exp - iat = " + str(TP["exp"] - TP["iat"]) + "초", fade(4)))
+o.append(why("token: 서명한 허가증이에요. 이 경로를 언제까지 내려받을 수 있는지 적혀 있어요."))
+W("signed", o, "Receipts 컴포넌트는 서버 컴포넌트예요. list(userId)로 내 폴더의 파일 목록을 읽고, 파일마다 createSignedUrl(경로, 60)으로 주소를 만들어요. 비공개 버킷이라 getPublicUrl 주소로는 열리지 않아요. 서명한 주소는 끝에 token이 붙어요. token 가운데 부분을 풀어 보면 url, scope, iat, exp가 들어 있어요. iat는 만든 시각, exp는 끝나는 시각이고 차이가 60초예요. 만들 때 정책을 거치니, 주소를 받은 뒤에는 로그인 없이도 60초 동안 열려요. 덱에서는 token을 앞 글자만 남기고 가렸어요." + PRET + LOCAL)
+
+o = [sec("expire")] + head(P3, "60초 안에는 열리고, 지나면 같은 주소가 닫혀요")
+AX0, AX1, AY = 160, 1760, 520
+T1 = 100
+def tx(t):
+    return AX0 + (AX1 - AX0) * t / T1
+o.append(arrow(AX0, AY, AX1 + 40, AY, GRAY, None, 4, 18))
+o.append(f'<div{WIPE(1)} style="position:absolute;left:{AX0}px;top:{AY - 14}px;width:{tx(60) - AX0:.0f}px;height:28px;border-radius:8px;background:rgba(15,124,134,.22)"></div>')
+for t, lab in ((0, "만든 시각 iat"), (60, "exp")):
+    o.append(f'<div style="position:absolute;left:{tx(t) - 3:.0f}px;top:{AY - 40}px;width:6px;height:80px;background:{AUTH}"></div>')
+    o.append(label(tx(t), AY + 70, lab, AUTH, None, 24, False))
+o.append(label(tx(30), AY - 50, "60초 동안 열려요", AUTH, 1, 26, False))
+t200, t400, trl = ST["signed-200"], ST["signed-expired"], ST["signed-reload"]
+ok_sh = Shot(int(tx(t200)) - 60, 196, 420, "s116-signed-open", "…/sign/receipts/…", (230, 0, 500, 200), tid="ex-ok", attrs=rise(2))
+o.append(ok_sh.html())
+o.append(arrow(tx(t200), 196 + ok_sh.h + 6, tx(t200), AY - 18, BRW, 2, 4, 16))
+o.append(label(tx(t200), AY + 120, f"+{t200}초 · " + R["signed-200"], BRW, 2, 24))
+bad = Shot(int(tx(t400)) - 560, 640, 760, "s116-signed-expired", SIGNED_MID, (0, 0, 1000, 60), tid="ex-bad", attrs=rise(3))
+o.append(bad.html())
+o.append(arrow(tx(t400), AY + 18, tx(t400), 634, ERRC, 3, 4, 16))
+o.append(label(tx(t400), 640 + bad.h + 40, f"+{t400}초 · HTTP 400", ERRC, 3, 24))
+o.append(shake(3, "ex-bad"))
+o.append(label(tx(trl) - 30, AY - 50, f"+{trl}초 · 새로고침", NXS, 4, 22, False))
+o.append(caption(900, "/my-orders를 새로고침하면 새 주소를 만들어서 다시 열려요(" + R["signed-reload"] + ").", 4, SUB, 28))
+W("expire", o, "실제로 시간을 재 봤어요. 주소를 만든 뒤 8초에 열었더니 200, image/png, 22897바이트가 와서 영수증이 보였어요. 85초에 같은 주소를 다시 열었더니 HTTP 400과 InvalidJWT, exp claim timestamp check failed가 왔어요. token의 exp가 지나서 Storage가 허가증을 받지 않은 거예요. /my-orders를 새로고침하면 Receipts가 서버에서 다시 실행되면서 새 주소를 만들고, 그 주소는 다시 200으로 열려요. 링크를 복사해 다른 사람에게 보내도 60초 뒤에는 쓸 수 없어요. 시각은 token의 iat부터 센 초예요." + LOCAL)
+
+o = [sec("other")] + head(P3, "b 계정은 a의 영수증을 못 열어요")
+sh = Shot(96, 196, 900, "s116-receipt-b", "localhost:3116/my-orders", (0, 0, 1000, 380), tid="ot-s")
+o.append(sh.html())
+x, y, w_, h_ = sh.rect((708, 12, 270, 40), 4)
+o.append(box(1, x, y, w_, h_, AUTH, 4, 8))
+o.append(tag(96, 196 + sh.h + 40, "b로 로그인하면 영수증 목록이 비어 있어요", AUTH, 1, 26, lead=False))
+bl = R["b-try"].split("\n")
+rows = [("dim", "b로 로그인해서 a의 경로 " + A_ID[:8] + "…/" + REC_FILE + "에")]
+for l in bl:
+    rows.append(("err" if ("error" in l or "400" in l) else "out", l.replace('{"statusCode":"404","error":"Bucket not found","message":"Bucket not found","code":"NoSuchBucket"}', "Bucket not found")))
+th, hh, tc = term(1040, 196, 784, rows, 21, "node · 확인용 스크립트", attrs=rise(2))
+o.append(th)
+o.append(tag(1040, 196 + hh + 50, "select 정책: 서명 주소도 목록도 안 돼요", ERRC, 3, 24, lead=False, w=784))
+o.append(tag(1040, 196 + hh + 110, "insert 정책: a의 폴더에 올리기도 막혀요", ERRC, 4, 24, lead=False, w=784))
+o.append(tag(1040, 196 + hh + 170, "비공개 버킷: 공개 주소로는 열리지 않아요", ERRC, 5, 24, lead=False, w=784))
+W("other", o, "b@example.com으로 로그인해서 /my-orders를 열면 영수증 목록이 비어 있어요. Receipts가 b의 아이디 폴더를 읽으니까요. 그럼 b가 a의 경로를 알아내서 직접 요청하면 어떨까요? 확인용 스크립트로 b로 로그인해서 a의 경로에 네 가지를 해 봤어요. createSignedUrl은 Object not found, list는 빈 배열, a의 폴더에 올리기는 RLS 문장으로 막혔어요. 비공개 버킷이라 getPublicUrl 주소를 열면 400이에요. 정책의 첫 폴더 조건이 b의 아이디와 맞지 않아서예요. 이 스크립트는 앱 코드가 아니라 정책을 확인하려고 만든 것이에요." + LOCAL)
 
 # =====================================================================================================================
 # Part 4: compare
 # =====================================================================================================================
-o = [sec("cmp1")] + head(P4, "공개 버킷은 주소가 열쇠, 비공개 버킷은 정책이 열쇠예요")
-rows = [["주소", M("/object/public/…"), M("/object/sign/…?token=…")],
-        ["누가 읽어요", "주소를 아는 누구나", "정책이 허락한 사람, 서명 주소를 받은 사람"],
-        ["주소 수명", "계속 열려요", "정한 초가 지나면 400"],
-        ["만드는 함수", M("getPublicUrl (await 없음)"), M("createSignedUrl (await)")],
-        ["오늘 쓴 곳", "menu-images, 메뉴 사진", "receipts, 영수증"]]
-o.append(grid(96, 210, ["", "공개 버킷", "비공개 버킷"], rows, [300, 714, 714], 27, 96, attrs=STAGGER(1)))
-o.append(caption(860, "올리기는 둘 다 insert 정책이 막아요. 다른 건 읽는 길뿐이에요.", 2, SUB, 30))
-W("cmp1", o, "두 버킷을 나란히 놓았어요. 공개 버킷은 /object/public/ 주소를 아는 누구나 읽고, 주소는 계속 열려요. 비공개 버킷은 select 정책이 허락한 사람만 읽고, 다른 사람에게 보여 줄 때는 몇 초짜리 서명 주소를 만들어요. 공개 주소는 글자만 이어 붙이니 await가 없고, 서명 주소는 Supabase가 확인하니 await가 있어요. 올리기는 둘 다 insert 정책이 막아요.")
+o = [sec("cmp1")] + head(P4, "공개 버킷과 비공개 버킷은 읽는 방법이 달라요")
+rows = [["누가 읽어요", "주소를 아는 누구나", "정책이 허락한 사람"],
+        ["주소 만들기", M("getPublicUrl(path)"), M("createSignedUrl(path, 60)")],
+        ["주소 모양", M("…/object/public/…"), M("…/object/sign/…?token=…")],
+        ["주소의 수명", "늘 같아요(표에 적어 둬요)", "60초 뒤 닫혀요(그때마다 만들어요)"],
+        ["올리기", "insert 정책 (로그인한 사람)", "insert 정책 (내 폴더만)"],
+        ["이 앱에서", "menu-images · 메뉴 사진", "receipts · 영수증"]]
+o.append(grid(96, 200, ["", "공개 (Public)", "비공개"], rows, [330, 699, 699], 26, 92, attrs=STAGGER(1)))
+o.append(caption(890, "손님 누구나 볼 파일은 공개, 올린 사람만 볼 파일은 비공개예요.", 2, INK, 30))
+W("cmp1", o, "두 버킷을 나란히 놓았어요. 공개 버킷은 주소만 알면 누구나 읽어요. 주소는 getPublicUrl로 만들고 늘 같으니 menus 표에 적어 둬요. 비공개 버킷은 select 정책이 허락한 사람만 읽고, createSignedUrl로 만든 주소는 60초 뒤 닫혀요. 그래서 표에 적지 않고 화면을 그릴 때마다 만들어요. 올리기는 둘 다 insert 정책이 필요해요. 무엇을 공개로 둘지는 그 파일이 남에게 보여도 되는지로 정해요.")
 
-o = [sec("cmp2")] + head(P4, "같은 이름에 덮어쓰기보다 새 이름으로 올려요")
-eu = ed("upsert", "app/admin/menus/actions.ts", left=96, top=196, w=860, fs=21, a=14, b=20, path="upsert로 덮어쓰기")
-o.append(eu.html())
-o.append(eu.lsp(1, eu.find("upsert"), bar=OR))
-rows = [("cmd", "같은 이름 다시"), ("err", f'"{U["duplicate"]["message"]}" {U["duplicate"]["statusCode"]}'),
-        ("cmd", "upsert: true, insert 정책만"), ("err", f'"{U["upsert_insert_only"]["message"]}"'),
-        ("cmd", "update, select 정책까지 더하면"), ("ok", "올라가요"),
-        ("cmd", "그런데 /menu의 사진은"), ("err", "X-Nextjs-Cache: HIT, 예전 사진 그대로")]
-th, hh, tc = term(96, 196 + eu.h + 24, 860, rows, 20, "덮어쓰기에서 본 것", attrs=rise(2))
+o = [sec("cmp2")] + head(P4, "표는 서버 코드가 지키고, 파일은 Storage 정책이 지켜요")
+L, Rx, CW = 96, 980, 844
+o.append(nbox(L, 200, CW, 110, "표 · pg", DATA, "lib/db.ts · DATABASE_URL", 1, fs=36))
+o.append(nbox(Rx, 200, CW, 110, "파일 · supabase-js", SUPA, "storage.from(…)", 1, fs=36))
+lrows = ["postgres 역할로 접속해서 RLS를 건너뛰어요", "그래서 서버 코드가 확인해요: where user_id = $1", "$1은 폼이 아니라 getClaims의 sub", "표에는 RLS만 켜고 정책은 없어요"]
+rrows = ["로그인 세션을 실어 요청해요", "storage.objects 정책이 실제로 열고 막아요", "로그아웃하면 anon, 남의 폴더면 막혀요", "db/storage.sql에 정책 셋"]
+for k, (a_, b_) in enumerate(zip(lrows, rrows)):
+    yy = 350 + k * 84
+    o.append(p(f"position:absolute;left:{L}px;top:{yy}px;width:{CW}px;font-size:28px;line-height:1.4;color:{INK};border-bottom:2px solid {LINE};padding-bottom:16px;word-break:keep-all", e(a_), rise(2 + k)))
+    o.append(p(f"position:absolute;left:{Rx}px;top:{yy}px;width:{CW}px;font-size:28px;line-height:1.4;color:{INK};border-bottom:2px solid {LINE};padding-bottom:16px;word-break:keep-all", e(b_), rise(2 + k)))
+cl = R["dataapi-menus"].split("\n")
+th, hh, tc = term(L, 710, CW, [("cmd", 'curl "…/rest/v1/menus" -H "apikey: …"'), ("out", cl[1])], 22, "publishable 키로 menus 표 읽기", attrs=rise(6))
 o.append(th)
-ef2 = ed("final", "app/admin/menus/actions.ts", left=1000, top=196, w=824, fs=21, a=14, b=20, path="새 이름으로 올리기")
-o.append(ef2.html())
-o.append(ef2.lsp(3, ef2.find("Date.now"), bar=BRW))
-o.append(note(1000, 196 + ef2.h + 30, 824, "이름이 매번 달라서 겹칠 일이 없고 정책도 insert 하나예요. 대신 지난 사진은 버킷에 남아요.", INK, 26, fade(3)))
-fin = RES["psql"]["final"].split("\n")
-k1 = next(k for k, l in enumerate(fin) if "bucket_id" in l)
-th2, hh2, tc2 = term(1000, 196 + ef2.h + 150, 824, [("out", l) for l in fin[k1 + 2:k1 + 9]], 18, "psql · storage.objects (menu-images)", attrs=rise(4))
+o.append(tag(L + 24 + 60, tc(1), "정책이 없어서 빈 배열", DATA, 6, 24))
+th2, hh2, tc2 = term(Rx, 710, CW, [("dim", "로그아웃 상태로 menu-images에 upload"), ("err", "new row violates row-level security policy")], 22, "같은 키로 Storage에 올리기", attrs=rise(6))
 o.append(th2)
-W("cmp2", o, "처음에는 메뉴 번호만으로 1.png 같은 이름을 쓰고 덮어쓰려 했어요. 같은 이름으로 다시 올리면 The resource already exists, 409가 와요. upsert: true를 주면 덮어쓰는데, insert 정책만으로는 RLS 오류였어요. update와 select 정책까지 더하니 올라갔어요. 그런데 Storage에는 새 사진이 들어갔는데 Next의 이미지 최적화가 예전 사진을 캐시에서 그대로 줬어요(X-Nextjs-Cache: HIT, 바이트가 같았어요). 공개 주소에도 max-age=3600이 붙어 있어요. 그래서 올릴 때마다 시각을 붙여 새 이름으로 올려요. 정책은 insert 하나면 되고 주소가 바뀌니 캐시 걱정이 없어요. 대신 지난 사진은 버킷에 남아요. 오른쪽 아래가 그 목록이에요. 지우려면 remove와 delete 정책이 필요한데, 오늘은 다루지 않아요." + PRET + LOCAL)
+W("cmp2", o, "두 길을 나란히 봐요. 표는 lib/db.ts의 pg가 DATABASE_URL로 postgres 역할로 접속해요. 이 역할은 RLS를 건너뛰니, 내 주문만 읽는 것 같은 권한은 서버 코드가 where user_id = $1로 확인해요. $1은 폼 값이 아니라 getClaims의 sub예요. 표에는 RLS만 켜고 정책을 만들지 않아서, 브라우저에 공개된 publishable 키로 Data API를 불러도 빈 배열만 와요. 파일은 supabase-js가 로그인 세션을 실어 Storage에 요청해요. 이때는 storage.objects의 정책이 실제로 열고 막아요. 표 쓰기는 pg, 파일은 supabase-js. 115와 116에서 supabase-js를 쓰는 곳은 Auth와 Storage뿐이에요." + LOCAL)
 
 # =====================================================================================================================
-# Part 5: errors
+# Part 5: errors and traps
 # =====================================================================================================================
-o = [sec("er1")] + head(P5, "new row violates row-level security policy는 정책 문제예요")
-th, hh, tc = term(96, 196, 1728, [("cmd", "로그아웃 상태에서 upload")] + err_rows(U["anon"]) + [("cmd", "로그인했지만 정책 없이 upload")] + err_rows(U["no_policy"]) + [("cmd", "남의 폴더에 영수증 upload")] + err_rows(R["other_folder"]), 24, "같은 문장, 세 가지 경우")
+o = [sec("er1")] + head(P5, "고른 파일 이름을 그대로 쓰면 한글 이름이 막혀요")
+ea = ed("detour", "app/admin/actions.ts", left=96, top=196, w=1000, fs=26, a=50, b=52, path="next-cafe › app › admin › actions.ts (잠깐 바꿔 본 코드)")
+o.append(ea.html())
+o.append(ea.tint(1, 0, 2, ERRC))
+sh = form_shot(96, 500, 1728, "s116-err-invalidkey", tid="e1-s")
+o.append(sh.html())
+o.append(msg_ring(sh, 2, 330))
+kt = R["key-test"].split("\n")
+rows = [("dim", "로그인한 a로 이름만 바꿔 올려 봤어요")] + [("err" if "error" in l else "ok", l) for l in kt]
+th, hh, tc = term(1140, 196, 684, rows, 20, "node · 이름 실험", attrs=rise(3))
 o.append(th)
-for k, i in enumerate((1, 4, 7)):
-    o.append(underline(k + 1, 96 + 24 + tw('message: "', 24), 96 + 24 + tw('message: "new row violates row-level security policy', 24), tc(i) + 20, ERRC, 5))
-o.append(caption(196 + hh + 50, "확인 순서: 로그인했나요 → 그 버킷의 insert 정책이 있나요 → 경로가 정책 조건에 맞나요", 4, INK, 30))
-W("er1", o, "Storage에서 가장 자주 보는 오류예요. 로그아웃 상태에서 올려도, 로그인했지만 정책이 없어도, 정책은 있지만 남의 폴더에 올려도 같은 문장이 와요. new row violates row-level security policy는 storage.objects에 줄을 넣는 것을 정책이 막았다는 뜻이에요. 위에서부터 확인해요. 헤더에 이메일이 보이는지, 대시보드 Storage의 Policies에 그 버킷의 insert 정책이 있는지, 올리는 경로가 정책의 조건, 예를 들어 첫 폴더가 내 아이디인지 봐요." + LOCAL)
+o.append(tag(1140, 196 + hh + 34, "빈칸만 있는 이름은 괜찮고, 한글이 막혀요", ERRC, 3, 24, lead=False, w=684))
+o.append(note(96, 500 + sh.h + 40, 1728, "고치기: 이름은 코드가 지어요. Date.now()와 확장자(2파트 코드)", INK, 28, fade(4)))
+o.append(why("photo.name: 손님 컴퓨터에 있던 파일 이름 그대로예요. 한글이 섞일 수 있어요."))
+W("er1", o, "고른 파일 이름을 경로로 그대로 쓰면 어떨까요? createMenu의 이름 짓는 두 줄을 const path = photo.name으로 잠깐 바꿔서 라떼 사진.jpg를 올렸더니 Invalid key: 라떼 사진.jpg가 나왔어요. 원인이 빈칸인지 한글인지 확인용 스크립트로 나눠 봤어요. my photo.jpg는 올라가고, 라떼.jpg는 Invalid key예요. 빈칸이 아니라 한글이 문제예요. 사장님이 휴대폰에서 고른 사진 이름은 대부분 한글이나 알 수 없는 글자예요. 그래서 2파트 코드처럼 이름은 코드가 지어요. 실험한 코드는 되돌렸어요." + LOCAL)
 
-o = [sec("er2")] + head(P5, "next/image에 허락하지 않은 주소를 주면 페이지가 깨져요")
-msg = NX["unconfigured_host"].split("\n")
-th, hh, tc = term(96, 196, 1728, [("cmd", "npm run dev   # images 설정 없이 /menu 열기"), ("err", msg[0][:95]), ("err", "  " + msg[0][95:]), ("dim", msg[1])], 22, "npm run dev 터미널")
-o.append(th)
-o.append(ring(1, 96 + 24 + tw("  on `next/image`, ", 22) - 4, tc(2) - 22, tw('hostname "127.0.0.1" is not configured', 22) + 8, 44, ERRC))
-eh = ed("final", "next.config.ts", left=96, top=196 + hh + 50, w=1100, fs=24, a=6, b=13, path="고친 next.config.ts")
-o.append(eh.html())
-o.append(eh.tint(2, 0, 7, BRW))
-o.append(note(1250, 196 + hh + 60, 574, "클라우드에서는 hostname 자리에 프로젝트 주소(…supabase.co)가 나와요.", SUB, 26))
-o.append(note(1250, 196 + hh + 220, 574, "브라우저에는 Next의 빨간 오류 창이 떠요.", GRAY, 24))
-o.append(pending(1250, 196 + hh + 300, 574, 300, "e_host-overlay.png", "localhost:3000/menu", "Invalid src prop 오류 창"))
-W("er2", o, "images.remotePatterns 없이 사진 주소를 Image에 넣으면 페이지를 그리다 멈춰요. 터미널에 Invalid src prop, hostname is not configured under images in your next.config.js가 찍혀요. 사진이 안 나오는 게 아니라 페이지가 깨지니 놀라지 말고 next.config.ts를 열어요. remotePatterns에 Supabase 공개 파일 주소를 더하고 저장하면 개발 서버가 스스로 다시 켜져요." + LOCAL + PEND)
+o = [sec("er2")] + head(P5, "같은 이름으로 다시 올리면 already exists예요")
+a = form_shot(96, 196, 1728, "s116-name-first", tid="e2-a")
+o.append(a.html())
+o.append(msg_ring(a, 1, 290, BRW))
+o.append(tag(96, 196 + a.h + 36, "vanilla.jpg로 처음 올리면 성공", BRW, 1, 26, lead=False))
+b = form_shot(96, 196 + a.h + 90, 1728, "s116-err-exists", tid="e2-b", attrs=rise(2))
+o.append(b.html())
+o.append(msg_ring(b, 2, 380))
+o.append(shake(2, "e2-b"))
+o.append(tag(96, 196 + a.h + 90 + b.h + 36, "다른 메뉴에 같은 사진 파일을 고르면 막혀요", ERRC, 2, 26, lead=False))
+o.append(note(1180, 196 + a.h + 90 + b.h + 16, 644, "upload는 기본으로 덮어쓰지 않아요. 이름을 늘 새로 지으면 생기지 않아요.", INK, 26, fade(3)))
+W("er2", o, "고른 이름을 그대로 쓰는 코드에서 하나 더 봤어요. vanilla.jpg로 바닐라 라떼 큰 잔을 추가하면 성공해요. 다른 메뉴를 추가하면서 같은 vanilla.jpg를 고르면 The resource already exists가 나와요. upload는 같은 경로에 파일이 있으면 기본으로 덮어쓰지 않아요. 덮어쓰면 앞 메뉴의 사진까지 바뀌니 다행이에요. 이름을 올린 시각으로 지으면 같은 사진을 두 번 골라도 다른 이름이 돼서 이 오류가 나지 않아요." + LOCAL)
 
-o = [sec("er3")] + head(P5, "1MB가 넘는 사진은 Server Action이 받기 전에 막아요")
-bl = NX["body_limit"].split("\n")
-th, hh, tc = term(96, 196, 1728, [("cmd", "2MB 사진을 /admin/menus에서 올리기")] + [("err", bl[0]), ("dim", bl[1][:100]), ("dim", "  " + bl[1][100:]), ("err", "  statusCode: 413")], 22, "npm run dev 터미널")
+o = [sec("er3")] + head(P5, "확장자가 없는 한글 이름은 지금 코드에서도 막혀요")
+sh = form_shot(96, 196, 1728, "s116-noext", tid="e3-s")
+o.append(sh.html())
+o.append(msg_ring(sh, 1, 420))
+ea = ed("s116", "app/admin/actions.ts", left=96, top=196 + sh.h + 50, w=1180, fs=28, a=51, b=53)
+o.append(ea.html())
+o.append(ea.boxw(2, 0, 'photo.name.split(".").pop()', ERRC))
+o.append(tag(1310, ea.cy(0), '"바닐라"에는 점이 없어서 이름 전체', ERRC, 2, 24, w=514))
+o.append(tag(1310, ea.cy(1) + 40, "경로: 1797312109079.바닐라", ERRC, 3, 24, lead=False, mono=True))
+o.append(caption(890, "사진 파일에는 보통 확장자가 있어요. 이런 이름을 보면 파일 이름에 .jpg를 붙여 다시 골라요.", 4, SUB, 26))
+W("er3", o, "2파트의 코드로도 막히는 이름이 있어요. 확장자 없이 바닐라라는 이름의 사진 파일을 골랐더니 Invalid key: 1797312109079.바닐라가 나왔어요. split(\".\").pop()은 점으로 나눈 마지막 조각을 꺼내는데, 점이 없으면 이름 전체가 확장자 자리에 들어가요. 그 이름이 한글이라 막혀요. 휴대폰과 컴퓨터의 사진은 보통 .jpg나 .png가 붙어 있어서 흔하지 않아요. 만나면 파일 이름에 확장자를 붙여 다시 골라요. 강의 코드는 바꾸지 않았어요." + PRET + LOCAL)
+
+o = [sec("er4")] + head(P5, "1MB보다 큰 사진은 Server Action이 받지 않아요")
+ov = Shot(96, 196, 1000, "s116-err-1mb", ADMIN, (0, 40, 1000, 520), tid="e4-s")
+o.append(ov.html())
+x, y, w_, h_ = ov.rect((40, 171, 196, 24), 6)
+o.append(box(1, x, y, w_, h_, ERRC, 4, 6))
+dl = R["dev-1mb"].split("\n")
+rows = [("err", dl[0]), ("out", dl[1][:50] + "…"), ("out", "  statusCode: 413,"), ("err", R["dev-1mb-post"].split(" in ")[0])]
+th, hh, tc = term(1140, 196, 684, rows, 19, "터미널 · npm run dev", attrs=rise(2))
 o.append(th)
-o.append(ring(1, 96 + 24 - 6, tc(1) - 22, tw("⨯ Error: Body exceeded 1 MB limit.", 22) + 12, 44, ERRC))
-o.append(caption(196 + hh + 50, "Server Action은 기본으로 1MB까지만 받아요. Storage까지 가지도 않아요.", 2, INK, 32))
-o.append(note(96, 196 + hh + 140, 1728, "고치는 길은 둘이에요. 사진을 줄여서 올리거나, next.config.ts의 experimental.serverActions.bodySizeLimit을 늘려요. 클라우드 무료 플랜은 파일 하나에 50MB까지예요.", SUB, 28, fade(3)))
-W("er3", o, "휴대폰으로 찍은 사진은 2, 3MB가 흔해요. 2MB 파일을 관리자 화면에서 올렸더니 터미널에 Body exceeded 1 MB limit, statusCode 413이 찍히고 요청이 500으로 끝났어요. Server Action은 기본으로 요청 크기를 1MB까지만 받아요. 파일이 Storage에 가기도 전에 Next가 막은 거예요. 사진을 줄여서 올리거나 next.config.ts에서 bodySizeLimit을 늘려요. Storage 쪽에도 한도가 있어요. 클라우드 무료 플랜은 파일 하나에 50MB까지예요. 버킷마다 크기와 파일 종류를 더 좁게 정할 수도 있어요." + LOCAL)
+os_ = R["objects-size"].split("\n")
+o.append(note(1140, 196 + hh + 40, 684, "고른 사진: phone-photo.jpg, 1869264바이트(약 1.8MB)", INK, 26, fade(3)))
+o.append(note(1140, 196 + hh + 130, 684, "Server Action으로 보내는 폼은 기본 1MB까지 받아요. 사진은 Storage에 닿지도 못했어요.", SUB, 24, fade(3)))
+W("er4", o, "휴대폰 사진 크기인 4032×3024, 1.8MB 사진을 골라 메뉴 추가를 눌렀어요. 개발 화면에 Runtime Error, Body exceeded 1 MB limit가 떴고, 터미널에는 statusCode 413과 POST /admin 500이 남았어요. Server Action으로 보내는 폼 데이터는 기본으로 1MB까지만 받아요. 파일이 서버에 도착하기 전에 막혔으니 Storage에는 아무것도 올라가지 않았어요. 메시지 아래 주소가 고치는 법인 bodySizeLimit 설명이에요. 이 화면만 Next 개발 표시를 가리지 않고 찍었어요." + LOCAL)
+
+o = [sec("er5")] + head(P5, "bodySizeLimit을 늘리면 큰 사진도 올라가요")
+ea = ed("detour", "next.config.ts", left=96, top=196, w=900, fs=24, a=3, b=11)
+o.append(ea.html())
+o.append(ea.lsp(1, 2, 5, NXS))
+o.append(lspot_off(2))
+rl = R["dev-config-restart"].split("\n")
+k = next(i for i, l in enumerate(rl) if l.startswith("⚠"))
+rows = [("warn", rl[k][:58] + "…")] + [("out", l) for l in rl[k + 1:k + 2]] + [("ok", l) for l in rl if l.startswith("✓ Ready")] + [("out", l) for l in rl[-2:]]
+th, hh, tc = term(1040, 196, 784, rows, 20, "터미널 · 저장하면 다시 켜져요", attrs=rise(2))
+o.append(th)
+sh = form_shot(96, 196 + max(ea.h, hh) + 40, 1400, "s116-1mb-fixed", tid="e5-s", attrs=rise(3))
+o.append(sh.html())
+o.append(msg_ring(sh, 3, 230, BRW))
+o.append(tag(96, 196 + max(ea.h, hh) + 40 + sh.h + 30, "같은 1.8MB 사진으로 딸기 라떼를 추가했어요 · storage.objects size 1869264", BRW, 4, 24, lead=False))
+o.append(why('bodySizeLimit: "5mb": Server Action이 받는 폼 크기의 한도를 5MB로 올려요.'))
+W("er5", o, "next.config.ts에 experimental.serverActions.bodySizeLimit을 \"5mb\"로 더했어요. 저장하면 개발 서버가 설정이 바뀐 걸 알고 스스로 다시 켜지고, Experiments에 serverActions가 보여요. 같은 1.8MB 사진으로 딸기 라떼를 추가하니 성공했고, storage.objects에 1869264바이트 파일이 생겼어요. 한도를 너무 크게 잡으면 큰 파일이 서버를 거쳐 가요. 메뉴 사진에 맞는 정도로 정하거나, 올리기 전에 사진을 줄여요. 이 설정은 강의 코드에 넣지 않고 실험만 했어요. 실험할 때의 next.config.ts에는 로컬 캡처용 dangerouslyAllowLocalIP도 들어 있었어요." + PRET + LOCAL)
 
 # =====================================================================================================================
-# Part 6: real use
+# Part 6: real situations
 # =====================================================================================================================
-o = [sec("rt1")] + head(P6, "사장님은 사진을 올리고, 손님은 메뉴에서 바로 봐요")
-o.append(pending(96, 196, 840, 700, "admin_done.png", "localhost:3000/admin/menus", "사진 넷을 올린 뒤의 관리자 화면"))
-o.append(pending(984, 196, 840, 700, "menu_photos.png", "localhost:3000/menu", "로그아웃 상태의 /menu. 카드마다 사진이 보여요"))
-o.append(arrow(940, 546, 980, 546, DATA, 1, 5, 16))
-o.append(caption(930, "올리기 → image_path 저장 → revalidatePath(\"/menu\") → 다음 방문에 새 사진", 2, SUB, 28))
-W("rt1", o, "실제 흐름을 이어서 봐요. 사장님이 관리자 화면에서 사진을 고르고 올리기를 누르면, Server Action이 버킷에 올리고 menus의 image_path를 바꾼 뒤 revalidatePath로 /admin/menus와 /menu를 새로 그리게 해요. 손님은 로그인하지 않아도 /menu에서 사진을 봐요. 메뉴 읽기 정책과 공개 버킷 덕분이에요. 화면 넷에 사진을 올리고 /menu HTML에 사진 주소가 들어간 것까지는 브라우저 없이 확인했어요." + PEND)
+o = [sec("rt1")] + head(P6, "사장님: 새 메뉴를 사진과 함께 올려요")
+shots = [("s116-admin-filled", "1. 이름, 가격, 사진 고르기", NXS), ("s116-policy-login", "2. 메뉴 추가", BRW)]
+for k, (s_, t, c) in enumerate(shots):
+    sh = form_shot(96, 220 + k * 250, 1000, s_, tid=f"r1-{k}", attrs=rise(k + 1), h=80 if k == 0 else 110)
+    o.append(sh.html())
+    o.append(p(f"position:absolute;left:96px;top:{220 + k * 250 - 2 - 36}px;font-size:26px;font-weight:700;color:{c}", e(t), fade(k + 1)))
+card = Shot(1160, 220, 664, "s116-menu-new-card", "localhost:3116/menu", (0, 0, 1000, 520), tid="r1-c", attrs=rise(3))
+o.append(card.html())
+o.append(p(f"position:absolute;left:1160px;top:182px;font-size:26px;font-weight:700;color:{BRW}", "3. /menu에 바로 보여요", fade(3)))
+o.append(note(96, 720, 1728, "배포도 개발자도 없이 사진이 바뀌어요. 로그인한 관리자 계정이어야 Storage가 받아 줘요.", INK, 28, fade(4)))
+W("rt1", o, "1파트의 문제를 다시 풀어요. 사장님이 로그인하고 /admin에서 이름, 가격을 적고 사진을 골라 메뉴 추가를 눌러요. 서버는 사진을 menu-images에 올리고, 공개 주소를 pg로 menus 표에 적어요. 손님이 /menu를 열면 그 사진이 바로 보여요. public 폴더처럼 서버를 다시 켜거나 배포할 필요가 없어요. 로그아웃한 상태라면 Storage 정책이 사진을 받지 않아요." + LOCAL)
 
-o = [sec("rt2")] + head(P6, "손님은 자기 영수증만 보고, 링크는 1분 뒤 닫혀요")
-o.append(pending(96, 196, 840, 620, "orders_receipts.png", "localhost:3000/orders", "a@example.com의 내 주문과 영수증 링크"))
-o.append(pending(984, 196, 840, 620, "receipt_expired.png", "localhost:3000/… (서명 주소)", "61초 뒤 같은 링크를 연 화면. InvalidJWT 글자"))
-rows = [("cmd", "python3 app_flow.py   # b@example.com으로 /orders"), ("out", "b sees: []")]
-th, hh, tc = term(96, 850, 1728, rows, 22, "같은 화면, 다른 사람", attrs=rise(1))
-W("rt2", o + [th], "손님 쪽 흐름이에요. 주문한 사람은 /orders에서 영수증을 올리고, 링크를 누르면 영수증이 열려요. 같은 화면을 b 계정으로 열면 영수증 목록이 비어 있어요. 폴더 정책이 a의 파일을 b에게 아예 보여 주지 않아요. 링크를 복사해 두었다가 1분 뒤에 열면 InvalidJWT가 와요. 다시 보려면 /orders를 새로고침해서 새 링크를 받아요." + PEND)
+o = [sec("rt2")] + head(P6, "손님: 영수증을 올리고 1분 안에 열어요")
+s1 = Shot(96, 220, 860, "s116-receipt-a", "localhost:3116/my-orders", (0, 220, 1000, 160), tid="r2-a", attrs=rise(1))
+o.append(s1.html())
+o.append(p(f"position:absolute;left:96px;top:180px;font-size:26px;font-weight:700;color:{AUTH}", "1. 영수증 올리기, 링크가 생겨요", fade(1)))
+s2 = Shot(1000, 220, 380, "s116-signed-open", "…/sign/receipts/…", (230, 0, 500, 520), tid="r2-b", attrs=rise(2))
+o.append(s2.html())
+o.append(p(f"position:absolute;left:1000px;top:180px;font-size:26px;font-weight:700;color:{BRW}", f"2. {ST['signed-200']}초 뒤 열기", fade(2)))
+s3 = Shot(1420, 220, 404, "s116-signed-expired", "…/sign/receipts/…", (0, 0, 560, 80), tid="r2-c", attrs=rise(3))
+o.append(s3.html())
+o.append(p(f"position:absolute;left:1420px;top:180px;font-size:26px;font-weight:700;color:{ERRC}", f"3. {ST['signed-expired']}초 뒤 같은 주소", fade(3)))
+s4 = Shot(96, 220 + s1.h + 110, 860, "s116-receipt-a-reload", "localhost:3116/my-orders", (0, 220, 1000, 160), tid="r2-d", attrs=rise(4))
+o.append(s4.html())
+o.append(p(f"position:absolute;left:96px;top:{220 + s1.h + 70}px;font-size:26px;font-weight:700;color:{NXS}", "4. 새로고침하면 새 주소, 다시 열려요", fade(4)))
+o.append(note(1420, 400, 404, "닫힌 주소는 다시 열 수 없어요. 페이지에서 링크를 새로 받아요.", SUB, 24, fade(3)))
+W("rt2", o, "손님 쪽 흐름이에요. /my-orders에서 영수증을 올리면 링크가 생겨요. 링크를 누르면 60초 안에는 영수증이 열려요. 페이지를 띄워 둔 채 1분이 지나 같은 링크를 누르면 InvalidJWT로 닫혀 있어요. 그럴 때는 /my-orders를 새로고침해요. 서버가 새 서명 주소를 만들어서 다시 열려요. 다른 손님은 이 파일의 목록도 주소도 받을 수 없어요." + LOCAL)
 
-o = [sec("rt3")] + head(P6, "어떤 파일을 공개 버킷에 둘까요?")
-items = [("메뉴 사진", "공개", "손님 누구나 봐야 해요", BRW), ("프로필 사진", "공개", "다른 사람에게 보여 주려고 올려요", BRW), ("영수증", "비공개", "주문한 사람만 봐요", AUTH), ("계약서", "비공개", "당사자만, 서명 주소로 잠깐", AUTH)]
-for k, (t, ans, why_, c) in enumerate(items):
-    x = 96 + k * 440
-    o.append(nbox(x, 260, 400, 160, t, INK, None, None, fs=38))
-    o.append(p(f"position:absolute;left:{x}px;top:470px;width:400px;text-align:center;font-size:44px;font-weight:900;color:{c}", ans, rise(k + 1)))
-    o.append(p(f"position:absolute;left:{x}px;top:550px;width:400px;text-align:center;font-size:26px;line-height:1.45;color:{SUB};word-break:keep-all", e(why_), rise(k + 1)))
-o.append(caption(760, "주소가 새어 나가도 괜찮은가? 괜찮으면 공개, 아니면 비공개예요.", 5, INK, 34))
-W("rt3", o, "파일을 올릴 때마다 공개로 둘지 비공개로 둘지 정해요. 기준은 하나예요. 주소가 남에게 새어 나가도 괜찮은가. 메뉴 사진은 어차피 손님 모두가 보니 공개예요. 프로필 사진도 보통 남에게 보여 주려고 올리니 공개로 많이 둬요. 영수증에는 주문 내용과 금액이 있으니 비공개예요. 계약서는 당연히 비공개이고, 보여 줄 때도 짧은 서명 주소로 줘요. 한 번 학생들에게 먼저 물어본 뒤 하나씩 열어요.")
+o = [sec("rt3")] + head(P6, "클라우드 프로젝트에서 달라지는 것")
+rows = [["주소", M("127.0.0.1:58321"), M("<프로젝트>.supabase.co")],
+        ["버킷 만들기", "로컬 Studio", "대시보드 Storage › New bucket"],
+        ["정책 실행", "psql로 db/storage.sql", "SQL Editor에 붙여 넣고 Run"],
+        ["next/image", "캡처 때만 dangerouslyAllowLocalIP", "설정 없이 remotePatterns만"],
+        ["배포", "-", "Vercel 환경 변수에 NEXT_PUBLIC_SUPABASE_URL"]]
+o.append(grid(96, 200, ["", "이 덱의 출력(로컬)", "수업(클라우드)"], rows, [300, 640, 788], 25, 76, attrs=STAGGER(1)))
+o.append(pending(1040, 700, 784, 330, "dash-buckets.png", "supabase.com/dashboard/…", "Storage › Files의 버킷 목록 (menu-images PUBLIC, receipts)", cloud=True))
+o.append(note(96, 740, 900, "next.config.ts가 NEXT_PUBLIC_SUPABASE_URL을 읽어요. 103에서 Vercel에 넣은 값이 있어야 사진 주소를 허락해요.", INK, 26, fade(2)))
+W("rt3", o, "이 덱의 출력은 로컬 Supabase 스택에서 받았어요. 수업의 클라우드 프로젝트에서는 몇 가지가 달라요. 주소는 프로젝트 주소예요. 버킷은 대시보드의 Storage에서 만들고, db/storage.sql은 SQL Editor에서 실행해요. 클라우드의 사진 주소는 공개 주소라 dangerouslyAllowLocalIP는 필요 없어요. next.config.ts가 NEXT_PUBLIC_SUPABASE_URL로 허락할 주소를 만드니, 103에서 Vercel 환경 변수에 넣은 값이 그대로 있어야 해요." + PEND)
 
 # =====================================================================================================================
 # wrap
 # =====================================================================================================================
-o = [sec("trouble", bg="#FFFFFF")] + head("막힐 때", "막힐 때 보는 표")
-rows = [[M("new row violates row-level security policy"), "로그아웃, insert 정책 없음, 경로가 조건과 다름"],
-        [M("The resource already exists"), "같은 이름에 다시 올림. 이름에 Date.now()를 붙여요"],
-        [M("Invalid key: 메뉴.png"), "경로에 한글. 코드가 지은 이름을 써요"],
-        [M("update가 [] 를 돌려줌"), "menus에 update 정책이 없어요"],
-        [M('hostname "…" is not configured'), "next.config.ts의 images.remotePatterns"],
-        [M("hostname resolved to private IP"), "로컬 스택(127.0.0.1)에서만. 아래 노트"],
+o = [sec("trouble")] + head("막힐 때", "이 문장이 보이면 여기를 봐요")
+rows = [[M("new row violates row-level security policy"), "로그인했나요? db/storage.sql을 실행했나요? 영수증은 첫 폴더가 내 아이디인가요?"],
+        [M("Invalid key: …"), "경로에 한글이 있어요. 이름은 코드가 짓고, 확장자가 있는 파일을 골라요"],
+        [M("The resource already exists"), "같은 경로가 있어요. 올릴 때마다 새 이름(Date.now())"],
         [M("Body exceeded 1 MB limit."), "사진을 줄이거나 bodySizeLimit"],
-        [M('"exp" claim timestamp check failed'), "서명 주소 시간이 지났어요. 새로고침"]]
-o.append(grid(96, 196, ["보이는 것", "확인할 곳"], rows, [960, 768], 23, 78))
-W("trouble", o, "막힐 때 보는 표예요. 대부분 정책 문제예요. RLS 문장이 보이면 로그인, insert 정책, 경로 순서로 봐요. update가 빈 배열을 돌려주면 menus의 update 정책이 없는 거예요. 로컬 Supabase 스택으로 연습하는 사람만 hostname resolved to private IP를 볼 수 있어요. Next 16은 127.0.0.1 같은 내부 주소의 사진을 최적화하지 않아요. 연습용 컴퓨터에서만 next.config.ts의 images에 dangerouslyAllowLocalIP: true를 더해요. 클라우드 프로젝트는 해당이 없어요.")
+        [M('hostname "…" is not configured under images'), "next.config.ts의 remotePatterns, 고친 뒤 개발 서버가 다시 켜져요"],
+        [M('"exp" claim timestamp check failed'), "서명 주소 60초가 지났어요. 새로고침"],
+        [M("Object not found"), "경로가 틀렸거나, 남의 폴더라 정책이 막았어요"]]
+o.append(grid(96, 196, ["보이는 것", "확인할 곳"], rows, [880, 848], 22, 92))
+W("trouble", o, "막힐 때 보는 표예요. RLS 문장이 가장 흔해요. 로그인했는지, storage.sql을 실행했는지, 영수증이라면 경로의 첫 폴더가 내 아이디인지 순서대로 봐요. Invalid key는 한글 이름, already exists는 같은 이름, Body exceeded는 1MB 한도예요. next/image 주소 문장은 next.config.ts, exp 문장은 시간이 지난 서명 주소예요. Object not found는 경로가 틀렸거나 남의 폴더일 때 나와요. 로컬 Supabase 스택으로 연습하는 사람만 hostname resolved to private IP를 볼 수 있어요. 그때만 연습용 컴퓨터에서 dangerouslyAllowLocalIP를 켜요.")
 
-o = [sec("recap")] + head("정리", "오늘 만든 것")
-items = [("버킷 둘", "menu-images 공개, receipts 비공개", SUPA), ("정책 셋", "메뉴 사진 insert, 영수증 insert·select(내 폴더)", AUTH), ("menus.image_path", "경로 한 줄과 update 정책", DATA),
-         ("/admin/menus", "파일 칸, uploadPhoto, 새 이름", NXS), ("MenuCard", "getPublicUrl과 next/image", BRW), ("/orders", "list와 createSignedUrl(path, 60)", AUTH)]
-o.append(f'<div{STAGGER(1)} style="position:absolute;left:96px;top:220px;width:1728px;height:640px">')
-for k, (t, s, c) in enumerate(items):
-    x, y = (k % 2) * 884, (k // 2) * 210
-    o.append(f'<div style="position:absolute;left:{x}px;top:{y}px;width:844px;height:180px;border-bottom:2px solid {LINE};display:flex;flex-direction:column;justify-content:center;gap:10px">'
-             + p(f"font-family:{MONO};font-size:36px;font-weight:700;color:{c}", e(t)) + p(f"font-size:28px;color:{SUB}", e(s)) + '</div>')
-o.append('</div>')
-o.append(caption(900, "다음 챕터에서는 지금까지 만든 카페를 배포해요.", 2, INK, 30))
-W("recap", o, "오늘 만든 것을 모았어요. 버킷 둘을 만들고 정책 셋을 걸었어요. menus에 image_path 칸과 update 정책을 더했고, 관리자 화면에서 사진을 올리면 MenuCard가 공개 주소로 그려요. 영수증은 내 폴더에만 올라가고, /orders가 60초짜리 서명 주소로 보여 줘요. 파일은 버킷, 경로는 표, 누가 무엇을 하는지는 정책이 정해요.")
+o = [sec("recap")] + head("정리", "오늘 만든 것과 언제 쓰는지")
+rows = [["누구나 보는 파일 (메뉴 사진)", "공개 버킷, " + M("upload") + "와 " + M("getPublicUrl") + ", 주소는 표에"],
+        ["올린 사람만 보는 파일 (영수증)", "비공개 버킷, 내 폴더 정책, " + M("createSignedUrl(path, 60)")],
+        ["표의 줄 (메뉴, 주문)", "지금처럼 서버에서 pg, 권한은 서버 코드가 확인"],
+        ["누가 올리고 보는지", M("db/storage.sql") + "의 정책 셋"]]
+o.append(grid(96, 196, ["이럴 때", "이렇게"], rows, [700, 1028], 26, 100, attrs=STAGGER(1)))
+o.append(caption(760, "Supabase 네 강의를 마쳤어요. 메뉴는 표에서, 로그인은 Auth로, 사진과 영수증은 Storage로 다뤄요.", 2, INK, 30))
+W("recap", o, "오늘 만든 것을 언제 쓰는지로 정리했어요. 누구나 봐도 되는 파일은 공개 버킷에 올리고 공개 주소를 표에 적어요. 올린 사람만 봐야 하는 파일은 비공개 버킷의 내 폴더에 올리고, 볼 때마다 서명 주소를 만들어요. 표의 줄은 지금처럼 서버에서 pg로 읽고 쓰고, 권한은 서버 코드가 확인해요. 파일을 누가 올리고 보는지는 storage.sql의 정책이 정해요. 이것으로 Supabase 네 강의가 끝나요.")
 
 o = [sec("cheatsheet", bg="#FFFFFF")] + head("한 장 요약", "Storage를 쓸 때 쓰는 줄")
-CA = [("올리기", 'await supabase.storage\n  .from("menu-images")\n  .upload(`${id}-${Date.now()}.${ext}`, file);'),
+CA = [("올리기", 'await supabase.storage\n  .from("menu-images")\n  .upload(`${Date.now()}.${ext}`, photo);'),
       ("공개 주소", 'supabase.storage.from("menu-images")\n  .getPublicUrl(path).data.publicUrl'),
       ("서명 주소", 'await supabase.storage.from("receipts")\n  .createSignedUrl(path, 60);'),
-      ("목록", 'await supabase.storage.from("receipts").list(userId);')]
+      ("목록", 'await supabase.storage.from("receipts").list(userId);'),
+      ("표에 적기", "await addMenu(name, price, image); // pg")]
 CB = [("정책", "on storage.objects for insert to authenticated\nwith check (bucket_id = 'menu-images')"),
       ("내 폴더", "(storage.foldername(name))[1]\n  = (select auth.uid())::text"),
-      ("next.config", "images: { remotePatterns: [\n  new URL(`${URL}/storage/v1/object/public/**`) ] }")]
+      ("next.config", "images: { remotePatterns: [ new URL(\n  `${URL}/storage/v1/object/public/**`) ] }"),
+      ("1MB 넘게", 'experimental: { serverActions:\n  { bodySizeLimit: "5mb" } }')]
 
 
 def sheet(x, title, color, rows, w=840):
     out = [p(f"position:absolute;left:{x}px;top:192px;font-size:32px;font-weight:900;color:{color}", title)]
     y = 250
     for a_, b_ in rows:
-        hh = 50 + 31 * (b_.count("\n") + 1)
+        hh = 44 + 30 * (b_.count("\n") + 1)
         body = light(b_) if a_ not in ("정책", "내 폴더") else e(b_)
         out.append(f'<div style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{hh}px;display:flex;flex-direction:row;align-items:center;border-top:2px solid {LINE}">'
                    + p(f"width:150px;flex:none;font-size:24px;font-weight:700;color:{SUB}", e(a_))
-                   + p(f"flex:1;font-family:{MONO};font-size:19px;line-height:31px;color:{INK};white-space:pre", body) + '</div>')
+                   + p(f"flex:1;font-family:{MONO};font-size:19px;line-height:30px;color:{INK};white-space:pre", body) + '</div>')
         y += hh
     return out
 
 
-o += sheet(96, "supabase-js", SUPA, CA, 900)
+o += sheet(96, "supabase-js와 pg", SUPA, CA, 900)
 o += sheet(1050, "정책과 설정", AUTH, CB, 774)
-W("cheatsheet", o, "Storage를 쓸 때 쓰는 줄을 한 장에 모았어요. 왼쪽은 supabase-js의 네 함수예요. upload, getPublicUrl, createSignedUrl, list. 오른쪽은 SQL 정책의 모양, 내 폴더 조건, next.config.ts의 images 설정이에요. 실습하다 모양이 기억나지 않으면 이 장을 열어 봐요.")
+W("cheatsheet", o, "Storage를 쓸 때 쓰는 줄을 한 장에 모았어요. 왼쪽은 supabase-js의 네 함수와, 주소를 표에 적는 pg 함수예요. 오른쪽은 storage.objects 정책의 모양, 내 폴더 조건, next.config.ts의 images 설정, 1MB 한도를 늘리는 설정이에요. 실습하다 모양이 기억나지 않으면 이 장을 열어 봐요.")
 
 # ---------- order and toc ----------
-PARTS = [("Lightbulb", ERRC, "왜 필요한가", "why", "big"), ("Play", DATA, "가장 작은 예제", "min1", "min4"), ("Search", NXS, "하나씩 보기", "p3path", "p3orders"),
-         ("Clock", AUTH, "비교", "cmp1", "cmp2"), ("Warning", RED, "오류와 함정", "er1", "er3"), ("Star", BRW, "실제 상황", "rt1", "rt3")]
+PARTS = [("Lightbulb", ERRC, "왜 필요한가", "why", "big"), ("Play", DATA, "가장 작은 예제", "bucket1", "ok"), ("Search", NXS, "하나씩 보기", "logout", "other"),
+         ("Clock", AUTH, "비교", "cmp1", "cmp2"), ("Warning", RED, "오류와 함정", "er1", "er5"), ("Star", BRW, "실제 상황", "rt1", "rt3")]
 SECTIONS["intro"] = {"description": "들어가기", "start": "cover"}
-SECTIONS["p1"] = {"description": "왜 필요한가", "start": "why"}
-SECTIONS["p2"] = {"description": "가장 작은 예제", "start": "min1"}
-SECTIONS["p3"] = {"description": "하나씩 보기", "start": "p3path"}
+SECTIONS["p2"] = {"description": "가장 작은 예제", "start": "bucket1"}
+SECTIONS["p3"] = {"description": "하나씩 보기", "start": "logout"}
 SECTIONS["p4"] = {"description": "비교", "start": "cmp1"}
 SECTIONS["p5"] = {"description": "오류와 함정", "start": "er1"}
 SECTIONS["p6"] = {"description": "실제 상황", "start": "rt1"}
 SECTIONS["wrap"] = {"description": "정리", "start": "trouble"}
-want = ["cover", "toc", "why", "why2", "big", "min1", "min2", "min3", "min4", "p3path", "p3col", "p3url", "p3img", "p3admin", "p3private", "p3signed",
-        "p3folder", "p3orders", "cmp1", "cmp2", "er1", "er2", "er3", "rt1", "rt2", "rt3", "trouble", "recap", "cheatsheet"]
+want = ["cover", "toc", "why", "why2", "big", "bucket1", "bucket2", "form", "upload", "nopol", "policy", "ok",
+        "logout", "path", "puburl", "addmenu", "remote", "menu", "rpol", "rup", "rshot", "signed", "expire", "other",
+        "cmp1", "cmp2", "er1", "er2", "er3", "er4", "er5", "rt1", "rt2", "rt3", "trouble", "recap", "cheatsheet"]
 if sorted(want) == sorted(ORDER):
     ORDER[:] = want
 else:
@@ -422,13 +647,13 @@ t = [f'<section id="toc" data-transition="fade" style="background:#F6F5F1;color:
      f'<h2 style="position:absolute;left:96px;top:72px;font-size:64px;font-weight:700;line-height:1.15;color:{INK}">오늘의 순서</h2>']
 for i, (ic, c, h, a_, b_) in enumerate(PARTS):
     x, y = 96 + (i // 3) * 884, 230 + (i % 3) * 190
-    rng = f"{page.get(a_, 0)}–{page.get(b_, 0)}쪽"
+    rng = f"{page.get(a_, 0)}~{page.get(b_, 0)}쪽"
     t.append(f'<div{rise(1)}{DELAY(i * 70)} style="position:absolute;left:{x}px;top:{y}px;width:844px;height:160px;display:flex;flex-direction:row;align-items:center;gap:28px;border-bottom:2px solid {LINE}">'
              f'<p style="width:70px;font-size:72px;font-weight:900;color:{c}">{i + 1}</p><x-icon name="{ic}" style="width:52px;height:52px;color:{c}"></x-icon>'
              f'<p style="flex:1;font-size:40px;font-weight:700;color:{INK}">{e(h)}</p><p style="font-size:28px;color:{GRAY}">{rng}</p></div>')
-t.append(f'<p style="position:absolute;left:96px;top:880px;font-size:30px;color:{SUB}">{page.get("trouble", 0)}–{page.get("cheatsheet", 0)}쪽은 막힐 때, 정리, 한 장 요약이에요.</p>')
+t.append(f'<p style="position:absolute;left:96px;top:880px;font-size:30px;color:{SUB}">{page.get("trouble", 0)}~{page.get("cheatsheet", 0)}쪽은 막힐 때, 정리, 한 장 요약이에요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
-    f.write("\n".join(t) + "\n<aside>" + e("1파트는 사진을 public 폴더나 표 칸에 넣으면 생기는 일과 큰 그림이에요. 2파트는 공개 버킷을 만들고 정책 없이 막힌 뒤 정책 하나로 올리고 공개 주소로 열어요. 3파트는 파일 이름, image_path와 update 정책, getPublicUrl, next/image 설정, 관리자 화면, 비공개 버킷과 서명 주소, 내 폴더 정책, /orders의 영수증을 하나씩 봐요. 4파트는 공개와 비공개, 덮어쓰기와 새 이름을 비교하고, 5파트는 자주 나는 오류 셋이에요. 6파트는 사장님과 손님의 실제 흐름, 무엇을 공개로 둘지 골라 봐요.") + "</aside>\n</section>\n")
+    f.write("\n".join(t) + "\n<aside>" + e("1파트는 112의 메뉴 추가가 늘 new.jpg라는 것과 public 폴더의 한계, 표는 pg 파일은 supabase-js라는 큰 그림이에요. 2파트는 버킷 둘을 만들고, 폼에 사진 칸과 업로드를 더하고, 정책 없이 막힌 뒤 정책 하나로 올려요. 3파트는 로그아웃 상태, 파일 이름, getPublicUrl, addMenu의 세 번째 칸, next/image 설정, 영수증의 내 폴더 정책과 60초 서명 주소를 하나씩 봐요. 4파트는 공개와 비공개, pg와 supabase-js를 비교하고, 5파트는 실제로 만난 오류 다섯 가지예요. 6파트는 사장님과 손님의 흐름, 클라우드에서 달라지는 것이에요.") + "</aside>\n</section>\n")
 deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-15T05:00:00Z"}, "lists": "js", "title": "Supabase 4: Storage", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},

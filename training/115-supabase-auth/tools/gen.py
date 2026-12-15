@@ -1,37 +1,19 @@
 """Generates every slide of the deck "Supabase 3: 로그인과 내 주문" (115) and slides/deck.json.
 
-Story: 114 ended with next-cafe reading the menus table of a Supabase project through lib/supabase/server.ts and
-data/menus.ts (getMenus, getMenu, sold_out). 115 adds email and password sign-in and an orders table whose two RLS
-policies let a signed-in customer insert and read only their own rows. Part 1 shows why: one orders table holds
-everyone's rows (psql as postgres sees both), and 91's localStorage cart stays on one device; the big picture is the
-browser, the Next server (proxy.ts and Server Actions) and Supabase Auth and the database, with a cookie between them.
-Part 2 builds the smallest version: the three @supabase/ssr files (client.ts, server.ts, proxy.ts) and why three,
-signUp and signIn as Server Actions read with useActionState (104 and 105), the first sign-up (303 to /orders, the
-sb-127-auth-token cookie, a row in auth.users) and the header that reads the email with getClaims. Part 3 goes through
-the pieces: what the cookie holds (claims), getClaims against getSession (the official warning and the terminal
-warning), the redirect of /orders (307), the orders table and its two policies, anon against authenticated, A and B
-against postgres, addOrder writing user_id from claims.sub, and signOut. Part 4 compares 91's cart with a table behind a
-login, and hiding a button with blocking in the database. Part 5: login errors, a missing user_id, proxy.ts in the wrong
-folder (sessions lapse when the access token expires), and Date.now() under Cache Components. Part 6: the classroom
-setting on the cloud (Confirm email off, two mails an hour), the confirmation path through Mailpit, and update and
-delete that touch zero rows when no policy allows them.
+Story: 112 ended with a cart (/cart) that asks only for a name and writes data/orders.json; 114 moved the menus to
+Supabase Postgres through pg (lib/db.ts, DATABASE_URL). 115 adds the first supabase-js code: sign-up, sign-in and
+sign-out with @supabase/ssr (lib/supabase/server.ts, lib/supabase/proxy.ts, proxy.ts), and moves the orders to an orders
+table read and written by pg on the server. Who ordered comes from getClaims' sub, never from the form. The table keeps
+RLS on with no policy, so the Data API with the publishable key answers []; the server code does the permission check.
 
-Every code box is the file as saved (Prettier 3.10.3). Outputs (status lines, cookies, error strings, psql tables, the
-dev server's lines) are what a local stack (supabase CLI 3.6.0) and `next dev` (Next.js 16.5.1, React 19.3.1,
-@supabase/ssr 0.12.7, @supabase/supabase-js 2.120.0, Node.js 26.14.0) reported, gathered without a browser by
-tools/capture.py, tools/rls_probe.mjs and psql (tools/out/res.json). This machine had no Chromium, so every browser
-picture is a "캡처 대기" frame that names its file in tools/out/shots/; tools/demo.js takes them, and gen.py puts a shot
-in as soon as its file exists. Cloud dashboard pictures are listed the same way and are taken by hand.
+Every code box is the file at tag s114 or s115 of the next-cafe repo (tools/out/res.json, gathered by tools/capture.sh
+and tools/collect.py). Outputs (terminal lines, psql tables, curl answers, error strings) and the browser pictures
+(tools/out/shots, Playwright and Chromium) are what a local Supabase stack and `next dev` really gave.
 
-Layout rules (Stageshow skill, github.com/benjitaylor/skills: SKILL.md, references/teaching, craft and annotations read
-for this deck):
-1. one focal object per slide; satellites sit at an edge
-2. labels sit on the subject (leader tags, pen marks), not in cards
-3. say it once: the notes carry the explanation, the slide keeps one line
-4. one color per role on every slide: browser green, Next server blue, Supabase purple, data orange,
-   user and Auth teal, error red
-5. a comparison changes one thing
-Highlights come from tools/HIGHLIGHT.md. No typing effect. New syntax gets the "왜 이렇게 쓰나요?" line.
+Layout rules (Stageshow skill, github.com/benjitaylor/skills: SKILL.md, references craft, framing, annotations, motion,
+teaching): one focal object per slide; labels sit on the subject; say it once (notes carry the explanation); one color
+per role on every slide (browser green, Next server blue, Supabase purple, data orange, user and Auth teal, error red);
+a comparison changes one thing. Highlights come from tools/HIGHLIGHT.md. No typing effect.
 Usage: python3 tools/gen.py slides
 """
 
@@ -45,7 +27,6 @@ os.makedirs(OUT, exist_ok=True)
 HERE = os.path.dirname(os.path.abspath(__file__))
 RES = json.load(open(os.path.join(HERE, "out", "res.json")))
 SHOTS = os.path.join(HERE, "out", "shots")
-ST = RES["states"]
 SANS = "'Noto Sans KR', Arial, sans-serif"
 MONO = "'JetBrains Mono', 'Noto Sans KR', monospace"
 INK, SUB, LINE, CARD = "#1D2330", "#4A5262", "#E1DED6", "#FFFFFF"
@@ -54,7 +35,7 @@ RC = "#3F5873"     # eyebrow color of the Next and Supabase chapters
 BRW, NXS, SBC, DATA, AUTH, ERRC = GR, BL, PUR, OR, TEAL, RED   # one color per role on every slide
 PRET = " 코드는 저장할 때 Prettier가 정리한 모양 그대로예요."
 TERM = " 터미널 줄은 로컬 Supabase와 next dev를 켜고 실제로 찍힌 줄을 옮겼고, 터미널 창은 그림이에요."
-WAIT = " 브라우저 화면은 아직 캡처 전이라 자리만 잡아 뒀어요. 그 안의 글자는 서버가 실제로 보낸 HTML에서 옮겼어요."
+SHOT = " 브라우저 화면은 로컬에서 실제로 띄운 앱을 Chromium으로 찍은 그림이에요."
 CLOUD = " 클라우드 대시보드 화면은 강사가 따로 찍어 넣을 자리예요."
 PENDING = []      # (shot, what) still to be taken
 
@@ -62,7 +43,8 @@ exec(open(os.path.join(HERE, "base.py")).read())
 
 
 def L(state, f, a=None, b=None):
-    return ST[state]["files"][f].rstrip("\n").split("\n")[a:b]
+    src = RES["variants"][state][f] if state.startswith("e_") else RES["files"][state][f]
+    return src.rstrip("\n").split("\n")[a:b]
 
 
 def ed(state, f, left=96, top=196, w=1100, fs=22, a=None, b=None, **kw):
@@ -123,7 +105,7 @@ class SqlEd(Ed):
 
 
 def sqled(f, left=96, top=196, w=1100, fs=22, a=None, b=None, title=None, **kw):
-    lines = open(os.path.join(HERE, "sql", f)).read().rstrip("\n").split("\n")[a:b]
+    lines = RES["files"]["s115"][f].rstrip("\n").split("\n")[a:b]
     kw.setdefault("min_fs", 16)
     return SqlEd(left, top, w, lines, fname=title or f, fs=fs, start=(a or 0) + 1, path="Supabase › SQL Editor", **kw)
 
@@ -150,13 +132,13 @@ def caption(y, text, order=None, color=None, size=30, x=96, w=1728):
     return p(f"position:absolute;left:{x}px;top:{y}px;width:{w}px;font-size:{size}px;line-height:1.45;font-weight:700;color:{color or INK};word-break:keep-all", text, rise(order) if order else "")
 
 
-def nbox(x, y, w, h, title, color, sub=None, order=None, tid=None, fs=30, attrs="", fill="#FFFFFF", subc=None):
+def nbox(x, y, w, h, title, color, sub=None, order=None, tid=None, fs=30, attrs="", fill="#FFFFFF", subc=None, submono=True):
     idt = f' id="{tid}"' if tid else ""
     at = (rise(order) if order else "") + attrs
     s = (f'<div{idt}{at} style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;box-sizing:border-box;border-radius:16px;background:{fill};border:4px solid {color};display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px">'
          + p(f"font-family:{SANS};font-size:{fs}px;font-weight:900;color:{color};white-space:nowrap", title))
     if sub:
-        s += p(f"font-family:{MONO};font-size:22px;color:{subc or SUB};white-space:nowrap", sub)
+        s += p(f"font-family:{MONO if submono else SANS};font-size:{22 if submono else 24}px;color:{subc or SUB};white-space:nowrap", sub)
     return s + '</div>'
 
 
@@ -200,30 +182,42 @@ def dev_rows(txt, keep=None, n=None):
     return rows[:n] if n else rows
 
 
-def frame(x, y, w, h, url, shot, what, lines=(), attrs="", fs=24, kind="browser"):
-    """A browser window. With tools/out/shots/<shot>.png it shows the real picture; otherwise a labelled frame that
-    names the file still to take, with the text the server really sent (never drawn to look like a screenshot)."""
-    path = os.path.join(SHOTS, shot + ".png")
-    bar = (f'<div style="height:{BAR}px;background:#DEE1E6;display:flex;flex-direction:row;align-items:center;gap:10px;padding:0 20px">'
-           + "".join(f'<div style="width:16px;height:16px;flex:none;border-radius:50%;background:{c}"></div>' for c in ("#FF5F57", "#FEBC2E", "#28C840"))
-           + p(f"margin-left:14px;flex:1;height:36px;border-radius:18px;background:#FFFFFF;font-family:{SANS};font-size:20px;line-height:36px;padding-left:20px;color:#3C4043;white-space:nowrap;overflow:hidden", e(url)) + '</div>')
-    if os.path.exists(path):
-        im = Image.open(path)
-        ch = int((h - BAR) * im.size[0] / w)
-        body = f'<img src="{img_uri(path, (0, 0, im.size[0], min(ch, im.size[1])))}" style="position:absolute;left:0;top:{BAR}px;width:{w}px">'
-    else:
-        if shot not in [s for s, _ in PENDING]:
-            PENDING.append((shot, what))
-        tx = "".join(p(f"font-family:{SANS};font-size:{fs}px;line-height:1.5;color:{INK};word-break:keep-all", l) for l in lines)
-        body = (f'<div style="position:absolute;left:18px;top:{BAR + 18}px;right:18px;bottom:18px;box-sizing:border-box;border:3px dashed #C9C5BA;border-radius:10px;padding:22px 26px;display:flex;flex-direction:column;gap:6px">'
-                + p(f"font-family:{MONO};font-size:19px;font-weight:700;color:{GRAY}", e(f"캡처 대기 · shots/{shot}.png"))
-                + (p(f"margin-top:6px;font-size:17px;color:{GRAY}", "서버가 보낸 HTML의 글자") if lines else "") + tx + '</div>')
-    return (f'<div{attrs} style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;border-radius:14px;overflow:hidden;background:#FFFFFF;box-shadow:0 2px 0 #D9D6CE, 0 18px 40px rgba(29,35,48,0.10)">'
-            + bar + body + '</div>')
+CSSW = 960   # the screenshots are 960 css px wide at device scale 2
+
+
+class Win:
+    """A browser window showing rows y0..y1 (css px) of a real screenshot, scaled to width w.
+    pt(x, y) maps a point of the page (css px) onto the slide."""
+    def __init__(self, x, y, w, shot, url, y0=0, y1=None, attrs="", tid=None):
+        self.x, self.y, self.w, self.shot, self.url, self.y0, self.attrs, self.tid = x, y, w, shot, url, y0, attrs, tid
+        im = Image.open(os.path.join(SHOTS, shot + ".png"))
+        self.y1 = y1 or im.size[1] / 2
+        self.s = w / CSSW
+        self.h = int(BAR + (self.y1 - self.y0) * self.s)
+
+    def pt(self, x, y):
+        return self.x + x * self.s, self.y + BAR + (y - self.y0) * self.s
+
+    def rect(self, x, y, w, h, pad=6):
+        a, b = self.pt(x, y)
+        return a - pad, b - pad, w * self.s + 2 * pad, h * self.s + 2 * pad
+
+    def html(self):
+        idt = f' id="{self.tid}"' if self.tid else ""
+        uri = img_uri(os.path.join(SHOTS, self.shot + ".png"), (0, int(self.y0 * 2), CSSW * 2, int(self.y1 * 2)))
+        return (f'<div{idt}{self.attrs} style="position:absolute;left:{self.x}px;top:{self.y}px;width:{self.w}px;height:{self.h}px;border-radius:14px;overflow:hidden;background:#FFFFFF;box-shadow:0 2px 0 #D9D6CE, 0 18px 40px rgba(29,35,48,0.10)">'
+                f'<div style="height:{BAR}px;background:#DEE1E6;display:flex;flex-direction:row;align-items:center;gap:10px;padding:0 20px">'
+                + "".join(f'<div style="width:16px;height:16px;flex:none;border-radius:50%;background:{c}"></div>' for c in ("#FF5F57", "#FEBC2E", "#28C840"))
+                + p(f"margin-left:14px;flex:1;height:36px;border-radius:18px;background:#FFFFFF;font-family:{SANS};font-size:20px;line-height:36px;padding-left:20px;color:#3C4043;white-space:nowrap;overflow:hidden", e(self.url))
+                + f'</div><img src="{uri}" style="position:absolute;left:0;top:{BAR}px;width:{self.w}px;height:{self.h - BAR}px"></div>')
+
+
+def win(x, y, w, shot, url, y0=0, y1=None, attrs="", tid=None):
+    return Win(x, y, w, shot, url, y0, y1, attrs, tid)
 
 
 def cloudframe(x, y, w, h, shot, what, path_text, attrs=""):
-    """A Supabase dashboard picture taken by hand later (cloud project)."""
+    """A Supabase or Vercel dashboard picture the instructor takes later on a real cloud account."""
     p_ = os.path.join(SHOTS, shot + ".png")
     if os.path.exists(p_):
         return f'<img{attrs} src="{img_uri(p_)}" style="position:absolute;left:{x}px;top:{y}px;width:{w}px;border-radius:12px;box-shadow:0 18px 40px rgba(29,35,48,0.12)">'
@@ -240,7 +234,6 @@ def say(x, y, w, text, color=INK, size=28, order=None, weight=700, attrs=""):
 
 
 exec(open(os.path.join(HERE, "slides.py")).read())
-exec(open(os.path.join(HERE, "slides2.py")).read())
 with open(os.path.join(HERE, "out", "pending_shots.json"), "w") as f:
     json.dump([{"shot": s, "what": w} for s, w in PENDING], f, ensure_ascii=False, indent=1)
 print("pending shots:", ", ".join(s for s, _ in PENDING) or "none")

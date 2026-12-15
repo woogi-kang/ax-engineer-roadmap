@@ -1,34 +1,33 @@
 """Generates every slide of the deck "Supabase 1: 왜 Supabase인가" (113) and slides/deck.json.
-Story: 99 ended with next-cafe (Next.js 16.5.1) getting its menus from the Python server of 92 (menus.json on 8000).
-Part 1 asks what the cafe app needs for sign-up and login, saved orders and menu photos, and lists what we would have
-to build ourselves (a DB server as in 34, an API as in 92, password storage and sessions, a file server, a computer
-that stays on). The big picture puts Supabase on the server side: one project gives Postgres, an API made from the
-tables, Auth and Storage, and next-cafe reaches it with two values, a URL and a key. Part 2 is the smallest
-example: make a project (cloud, the student's own account), copy the two values into .env.local, check with
-git status that the file is not tracked, and see `npm run dev` say "Environments: .env.local". Part 3 goes through the
-Product menu: Database, the auto API (one real curl), Authentication, Storage, then the six we only name. Part 4
-compares building it ourselves with Supabase, the publishable and secret keys, and the Free and Pro plans
-(supabase.com/pricing, 2026-12-14). Part 5: env.local without the dot, .env* taken out of .gitignore, a paused
-free project. Part 6: why it fits a side project, the 114-116 road for next-cafe, sharing the names in .env.example.
-No npm package is installed and no code changes in 113; @supabase/ssr and lib/supabase/server.ts come in 114.
+Story: 112 ended with next-cafe (Next.js 16.5.1) keeping menus and orders in data/menus.json and data/orders.json,
+with /admin open to anyone and every new menu getting the same photo path. Part 1 shows that for real (an order
+placed in the browser turns up in git status as a change to data/orders.json) and names what is missing: storage
+that many people share, login, photos. The big picture puts one Supabase project behind the Next server: Postgres
+(read and written with pg, DATABASE_URL, 114), Auth and Storage (supabase-js with the project URL and publishable
+key, 115 and 116), and the Data API, kept shut by RLS with no policy. Part 2 makes the project (cloud, still to be
+captured) and runs one query in the SQL Editor. Part 3 walks the dashboard (Table Editor, Authentication, Storage),
+asks the Data API once (PGRST205, no table yet), then reads the Connect sheet and API Keys: what the three connection
+strings and the keys are and which chapter uses which. Part 4 compares 112's JSON files with Supabase, the three
+connection strings, the two keys on 114's menus table (a preview: [] with the publishable key, four rows with the
+secret key) and the Free and Pro plans (supabase.com/pricing, 2026-12-14). Part 5: a paused free project, the
+password placeholder and special characters (psql against the local database), Direct needing IPv6. Part 6: the road from 113 to 116, why it fits a
+side project, what to have ready for 114. No code changes in 113 (113's end is tag s112); no npm package.
 
-Every terminal line is what the command printed (tools/terminal.py saves them in tools/out/term.json): next-cafe made
-by `npx create-next-app@16.5.1 next-cafe --yes` with 99's last files, Node.js 26.14.0, git 2.43.0. The class uses a
-cloud project; the commands here ran against a local Supabase stack (CLI 3.6.0), so the URL and key in .env.local
-were the local ones. Cloud screens (sign-up, new project form, Connect, paused project) can only be captured in the
-student's own account and local Studio screens need a browser: those slides show a "캡처 예정" frame until the file
-is in tools/out/shots/ (tools/demo.js takes the Studio ones; the list is printed at the end). The Product menu
-picture is the supabase.com menu as the course owner captured it on 2026-12-15.
+Terminal lines and app screens come from tools/terminal.py (it runs tools/demo.js): next-cafe at tag s112 of the
+course repo, Node.js 26.14.0, git 2.43.0; Supabase answers come from a local stack (CLI 3.6.0, Postgres 17.12) that
+stands in for the cloud project, and the Studio screens are that stack's local Studio. Cloud-only screens (New
+project, the Connect sheet with the pooler choices, a paused project) show a "캡처 대기" frame until the file is in
+tools/out/shots/; the list is printed at the end.
 
-Layout rules (Stageshow skill, github.com/benjitaylor/skills: SKILL.md and references/craft, teaching read for
-this deck):
-1. one focal object per slide (the diagram, the terminal or the screen); satellites sit at an edge
-2. terms are labelled on the subject with leader tags and pen marks, not in cards
+Layout rules (Stageshow skill, github.com/benjitaylor/skills: SKILL.md and references craft, framing, teaching,
+annotations, review read for this deck):
+1. one focal object per slide (the screen, the terminal or the diagram); labels sit beside it, not in cards
+2. crop the capture to the panel the story happens in; real words only where the story is
 3. say it once: the notes carry the explanation, the slide keeps one line
 4. one color per role on every slide: browser green, Next server blue, Supabase purple, data orange,
-   users and Auth teal, error red
-5. a comparison changes one thing (build it yourself vs Supabase, publishable vs secret, Free vs Pro)
-6. motion has a cause: the two values travel from Next to Supabase, rows come in as they are read
+   Auth teal, error red
+5. a comparison changes one thing (JSON file vs table, publishable vs secret on the same table, Free vs Pro)
+6. motion has a cause: an order lands in the file, a request travels to Postgres, rows arrive with one key only
 Highlights come from tools/HIGHLIGHT.md, as many kinds as fit. No typing effect.
 New syntax gets the "왜 이렇게 쓰나요?" line at the bottom left (CLAUDE.md 2-3).
 Usage: python3 tools/gen.py slides
@@ -51,11 +50,12 @@ INK, SUB, LINE, CARD = "#1D2330", "#4A5262", "#E1DED6", "#FFFFFF"
 BL, GR, OR, PUR, RED, TEAL, GRAY = "#2459C9", "#1F8A4C", "#B26A00", "#5A3BB8", "#A33131", "#0F7C86", "#6A7180"
 RC = "#2F5D50"     # Supabase chapters' eyebrow color (a dark take on the Supabase green)
 BRW, NXS, SUPA, DATA, AUTHC, ERRC = GR, BL, PUR, OR, TEAL, RED   # one color per role on every slide
-TERM = " 터미널 줄은 tools/terminal.py가 실제 next-cafe(create-next-app 16.5.1, Node.js 26.14.0)에서 명령을 실행해 받은 출력을 옮겼고, 터미널 창은 그림이에요."
-LOCAL = " Supabase에 보낸 요청은 수강생의 클라우드 프로젝트 대신 내 컴퓨터에 띄운 로컬 Supabase(CLI 3.6.0)로 보냈어요. 응답 모양은 같아요."
+TERM = " 터미널 줄은 tools/terminal.py가 112 끝 모양의 next-cafe(태그 s112, Node.js 26.14.0)에서 명령을 실행해 받은 출력을 옮겼고, 터미널 창은 그림이에요."
+LOCAL = " Supabase에 보낸 요청은 수강생의 클라우드 프로젝트 대신 내 컴퓨터에 띄운 로컬 Supabase(CLI 3.6.0)로 보냈어요. URL과 KEY에는 그 프로젝트 주소와 publishable 키를 넣어 두었어요."
 PRICE = " 요금과 한도는 supabase.com/pricing을 2026-12-14에 읽은 값이에요. 바뀔 수 있으니 수업 전에 한 번 더 확인해요."
 PEND = " 회색 점선 칸은 아직 넣지 못한 화면 캡처 자리예요."
-MENU = " 왼쪽 그림은 supabase.com의 Product 메뉴를 2026-12-15에 캡처한 실제 화면이에요."
+STUDIO = " 화면은 로컬 Supabase의 Studio를 찍었어요. 클라우드 대시보드와 메뉴는 같고, 프로젝트 이름 자리에 Supabase Studio (CLI)가 보여요. 키는 앞부분만 남기고 가렸어요."
+APP = " 앱 화면은 112 끝 모양의 next-cafe를 실제로 띄워 찍었어요."
 exec(open(os.path.join(HERE, "base.py")).read())
 
 
@@ -145,7 +145,7 @@ def shot(x, y, w, h, name, what, kind, attrs="", crop=None):
     src = "수강생 계정에서 직접 캡처" if kind == "cloud" else "tools/demo.js가 로컬 Studio에서 캡처"
     return (f'<div{attrs} style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;box-sizing:border-box;border-radius:16px;border:4px dashed #B9B5AB;background:#EFEDE7;'
             f'display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px">'
-            + p(f"font-size:30px;font-weight:900;color:{GRAY}", "캡처 예정")
+            + p(f"font-size:30px;font-weight:900;color:{GRAY}", "캡처 대기")
             + p(f"font-size:26px;color:{SUB};text-align:center;width:{w - 80}px;word-break:keep-all", e(what))
             + p(f"font-family:{MONO};font-size:20px;color:{GRAY}", e(f"tools/out/shots/{name}.png · {src}")) + '</div>'), h
 

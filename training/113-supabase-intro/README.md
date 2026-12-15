@@ -1,62 +1,79 @@
 # 113 · Supabase 1: 왜 Supabase인가
 
-> 99까지 만든 `~/next-cafe`는 파이썬 서버의 `menus.json`을 받아 메뉴를 보여 줘요. 손님이 가입하고 로그인하고, 주문을 저장하고, 사장님이 메뉴 사진을 올리려면 데이터베이스, 로그인, 파일 서버를 늘 켜 두어야 해요. 이 챕터에서는 그 서버 쪽을 한 프로젝트로 빌려주는 Supabase가 무엇인지, 어떤 기능이 있고 무료로 어디까지 쓰는지 알아봐요. 실습은 supabase.com에서 `next-cafe` 프로젝트를 만들고, 프로젝트 주소와 publishable 키를 `.env.local`에 넣은 뒤 `git status`와 `npm run dev`로 확인하는 데까지 해요. 코드는 바꾸지 않아요.
+> 112까지 만든 `~/next-cafe`는 메뉴와 주문을 `data/` 폴더의 JSON 파일에 적어요. 손님 휴대폰, 주방 태블릿, 사장님 노트북이 같은 주문을 보고, 손님과 사장님을 구분하고, 메뉴 사진을 올리려면 모두가 닿는 저장소와 로그인, 파일 저장소가 있어야 해요. 이 챕터에서는 그 서버 쪽을 프로젝트 하나로 빌려주는 Supabase가 무엇인지 알아보고, supabase.com에 `next-cafe` 프로젝트를 만들어 대시보드와 Connect 창을 둘러봐요. 코드는 바꾸지 않고 npm 패키지도 설치하지 않아요. 114부터 이 프로젝트에 next-cafe를 하나씩 이어요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/113-supabase-intro/supabase-intro-slides.html) · [PDF 받기](https://axroadmap.com/decks/113-supabase-intro/supabase-intro-slides.pdf) | [99 · Next.js 6: 서버에서 데이터 받기](../99-next-fetch) | [114 · Supabase 2: Database](../114-supabase-database) |
+| [브라우저로 열기](https://axroadmap.com/decks/113-supabase-intro/supabase-intro-slides.html) · [PDF 받기](https://axroadmap.com/decks/113-supabase-intro/supabase-intro-slides.pdf) | [99 · Next.js 6: 서버에서 데이터 받기](../99-next-fetch) | [114 · Supabase 2: 데이터베이스](../114-supabase-database) |
 
 <!-- /curriculum:top -->
 
 ## 학습 목표
 
-- 카페 앱에 로그인, 주문 저장, 사진 올리기를 붙일 때 서버 쪽에 무엇이 필요한지 말할 수 있어요.
-- Supabase 프로젝트 하나에 Postgres 데이터베이스, 자동 API, Authentication, Storage가 같이 있다는 것을 알아요.
-- supabase.com에서 프로젝트를 만들고 Connect 창의 두 값을 `.env.local`에 넣을 수 있어요.
-- `git status`와 `git check-ignore -v`로 `.env.local`이 커밋되지 않는지 확인할 수 있어요.
-- `npm run dev`의 `- Environments: .env.local` 줄로 Next.js가 값을 읽었는지 확인할 수 있어요.
-- publishable 키와 secret 키를 어디에 두는지 구분할 수 있어요.
-- 무료 플랜의 한도(프로젝트 2개, 1주일 쉬면 일시 중지, DB 500MB, 파일 1GB)를 말할 수 있어요.
-- Product 메뉴의 기능 가운데 이 과정에서 쓰는 셋과 소개만 하는 기능을 나눌 수 있어요.
+- 112의 카페 앱에 무엇이 더 필요한지(여러 사람이 같이 보는 메뉴와 주문 저장, 로그인, 사진 저장) 말할 수 있어요.
+- Supabase 프로젝트 하나에 Postgres, Data API, Auth, Storage가 같이 있다는 것을 알아요.
+- supabase.com에서 `next-cafe` 프로젝트를 만들고 데이터베이스 비밀번호를 따로 적어 둘 수 있어요.
+- 대시보드의 Table Editor, SQL Editor, Authentication, Storage가 무엇을 보여 주는지 알아요.
+- Connect 창의 Direct, Session pooler, Transaction pooler 문자열과 publishable 키가 무엇이고 어느 강의에서 쓰는지 말할 수 있어요.
+- publishable 키와 secret 키를 구분하고, secret 키는 서버 전용이라 이 과정에서 쓰지 않는다는 것을 알아요.
+- 무료 플랜의 한도와 1주일 쉬면 일시 중지된다는 것을 알고, 멈춘 프로젝트를 다시 켤 수 있어요.
 
 ## 시작하기 전에
 
-- 99의 `~/next-cafe`를 그대로 써요. VS Code에서 `next-cafe` 폴더를 열어 둬요.
+- 112 끝 모양의 `~/next-cafe`를 그대로 써요. `npm run dev`로 메뉴, 장바구니, 주문 현황, 관리 화면이 열리고, 102에서 만든 `.env.local`과 `.env.example`이 있는 상태예요. VS Code에서 `next-cafe` 폴더를 열어 둬요.
 - GitHub 계정이 있어야 해요. Supabase 가입은 GitHub 계정으로 해요.
-- 34의 Postgres, 36~44의 SQL, 92의 파이썬 서버와 `fetch`, 95의 create-next-app이 만든 `.gitignore`를 배운 것으로 써요.
-- npm 패키지는 설치하지 않아요. `@supabase/supabase-js`와 연결 파일은 114에서 만들어요.
-- 다루지 않아요: 표 만들기와 RLS(114), 가입과 로그인 화면(115), 사진 올리기(116), Edge Functions, Realtime, Vector, Cron의 실제 사용, 유료 플랜, 직접 띄우는 Supabase.
+- 34의 Postgres, 36~44의 SQL과 psql, 102의 `.env.local`과 `NEXT_PUBLIC_`을 배운 것으로 써요.
+- npm 패키지는 설치하지 않아요. `pg`는 114에서, `@supabase/supabase-js`는 115에서 설치해요.
+- 다루지 않아요: 표 만들기와 RLS(114), 가입과 로그인(115), 사진 올리기(116), Edge Functions, Realtime 같은 나머지 기능, 유료 플랜, 직접 띄우는 Supabase.
 
 ## 구성
 
 | 파트 | 쪽 | 내용 |
 | --- | --- | --- |
 | 들어가기 | 1~2 | 표지, 순서 |
-| 1 · 왜 필요한가 | 3~4 | 로그인, 주문 저장, 사진 올리기에 필요한 서버들, Supabase 프로젝트 하나가 그 자리를 맡는 큰 그림 |
-| 2 · 가장 작은 예제 | 5~8 | 프로젝트 만들기, Connect 창의 두 값을 `.env.local`에, `git status`와 `git check-ignore -v`, `npm run dev`의 Environments 줄 |
-| 3 · 하나씩 보기 | 9~14 | Product 메뉴, Database, 자동 API(`PGRST205`), Authentication, Storage, 나머지 여섯 기능 |
-| 4 · 비교 | 15~17 | 직접 만들기와 Supabase, publishable 키와 secret 키, Free와 Pro |
-| 5 · 오류와 함정 | 18~20 | 점이 빠진 `env.local`, `.gitignore`에서 지운 `.env*`, 1주일 쉬어 멈춘 프로젝트 |
-| 6 · 실제 상황 | 21~23 | 사이드 프로젝트에 맞는 까닭, 113~116 순서, `.env.example`과 `!.env.example` |
-| 마무리 | 24~26 | 막힐 때, 정리, 한 장 요약 |
+| 1 · 왜 필요한가 | 3~5 | 주문이 `data/orders.json`에 쌓이는 모습, 누구나 여는 관리 화면과 고정된 `/images/new.jpg`, Supabase 프로젝트 하나에 넷이 같이 있는 큰 그림 |
+| 2 · 가장 작은 예제 | 6~8 | 프로젝트 만들기, 왼쪽 막대와 Connect 단추, SQL Editor에서 첫 SQL |
+| 3 · 하나씩 보기 | 9~16 | Table Editor, Authentication, Storage, Data API(`PGRST205`), Connect 창의 탭, 연결 문자열의 다섯 칸, API Keys, 어느 값을 언제 쓰는지 |
+| 4 · 비교 | 17~20 | JSON 파일과 Supabase 표, 연결 문자열 세 가지, 같은 표에 두 키로 물어보기, Free와 Pro |
+| 5 · 오류와 함정 | 21~23 | 1주일 쉬어 멈춘 프로젝트, 비밀번호 자리와 특수문자, IPv6로만 붙는 Direct |
+| 6 · 실제 상황 | 24~26 | 113~116 순서, 사이드 프로젝트에 맞는 까닭, 114 전에 챙길 것 |
+| 마무리 | 27~29 | 막힐 때, 정리, 한 장 요약 |
 
 ## 핵심 개념
 
 ```
-브라우저 ──▶ Next 서버 (next-cafe) ──URL + 키──▶ Supabase 프로젝트
-               .env.local                        ├─ Postgres 데이터베이스
-                                                 ├─ 자동 API (/rest/v1/표이름)
-                                                 ├─ Authentication (가입, 로그인)
-                                                 └─ Storage (사진 같은 파일)
+브라우저 ──▶ Next 서버 (next-cafe) ──▶ Supabase 프로젝트
+                                        ├─ Postgres      pg, DATABASE_URL       114
+                                        ├─ Auth          supabase-js            115
+                                        ├─ Storage       supabase-js            116
+                                        └─ Data API      표마다 주소, 이 과정은 RLS로 닫아 둬요
 ```
 
-- Supabase 프로젝트 하나에 Postgres 데이터베이스와 그 위의 API, 로그인, 파일 저장이 같이 들어 있어요. 늘 켜져 있어서 내 컴퓨터를 꺼도 돼요.
-- 표를 만들면 `프로젝트 주소/rest/v1/표이름` 주소가 저절로 생겨요. 92에서 파이썬 서버가 하던 일을 서버 코드 없이 해요.
-- next-cafe는 프로젝트 주소(`NEXT_PUBLIC_SUPABASE_URL`)와 publishable 키(`NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`)만 알면 Supabase에 물을 수 있어요.
-- publishable 키(`sb_publishable_…`)는 브라우저에 보여도 되고 표마다 정한 규칙(RLS)을 따라요. secret 키(`sb_secret_…`)는 모든 규칙을 건너뛰어서 서버 코드에만 두고 `NEXT_PUBLIC_`을 붙이지 않아요.
-- `.env.local`은 커밋하지 않는 값을 두는 파일이에요. create-next-app이 만든 `.gitignore` 34번째 줄 `.env*`가 막아 줘요.
+- Supabase 프로젝트 하나에 Postgres 데이터베이스, 표마다 주소가 생기는 Data API, 가입과 로그인을 맡는 Auth, 파일을 두는 Storage가 같이 켜져요. 늘 켜져 있어서 내 노트북을 꺼도 돼요.
+- next-cafe는 셋을 써요. 표는 Next 서버가 `pg`로 Postgres에 바로 붙어 읽고 써요(114). 로그인(115)과 사진(116)은 `supabase-js`가 프로젝트 주소와 publishable 키로 다뤄요.
+- 표마다 RLS를 켜고 정책을 두지 않아요. 그래서 publishable 키로 Data API에 물으면 빈 목록 `[]`이 와요. 브라우저가 표를 바로 읽지 못하게 막고, 누가 무엇을 읽을지는 서버 코드가 가려요.
+- publishable 키(`sb_publishable_…`)는 브라우저에 보여도 되는 키예요. secret 키(`sb_secret_…`)는 모든 규칙을 건너뛰는 서버 전용 키라서 이 과정에서는 쓰지 않아요. 예전 프로젝트의 anon 키와 service_role 키가 각각 이 둘의 예전 이름이에요.
+
+Connect 창의 연결 문자열(Supabase 문서, 2026-12-14에 읽은 값)
+
+| 이름 | 모양 | 포트 | 인터넷 주소 | 쓰는 곳 |
+| --- | --- | --- | --- | --- |
+| Direct | `postgres@db.[PROJECT-REF].supabase.co` | 5432 | 무료 플랜은 IPv6만 | IPv6가 되는 오래 켜 둔 서버 |
+| Session pooler | `postgres.[PROJECT-REF]@aws-[INDEX]-[REGION].pooler.supabase.com` | 5432 | IPv4 | IPv6가 안 되는 오래 켜 둔 서버 |
+| Transaction pooler | `postgres.[PROJECT-REF]@aws-[INDEX]-[REGION].pooler.supabase.com` | 6543 | IPv4 | Vercel 같은 서버리스, 이 과정의 `DATABASE_URL`(114) |
+
+어느 값을 언제 쓰나요
+
+| 이름 | 어디서 복사해요 | 언제 | 어디에 둬요 |
+| --- | --- | --- | --- |
+| `DATABASE_URL` | Connect > Transaction pooler | 114 | 서버만, `NEXT_PUBLIC_` 없이 |
+| `NEXT_PUBLIC_SUPABASE_URL` | Connect > Framework (Next.js, App Router) | 115 | 브라우저에도 가요 |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Connect > Framework (Next.js, App Router) | 115 | 브라우저에도 가요 |
+| secret 키 | Settings > API Keys | 안 써요 | 어디에도 넣지 않아요 |
+
+값을 넣는 일은 102에서 배운 대로 114와 115에서 `.env.local`과 `.env.example`에 해요. 오늘은 넣지 않아요.
 
 무료 플랜(supabase.com/pricing, 2026-12-14에 읽은 값)
 
@@ -71,118 +88,13 @@
 | 내보내는 데이터 | 5GB | 250GB |
 | 백업 | 없어요 | 매일, 7일 보관 |
 
-요금과 한도는 바뀔 수 있으니 수업 전에 supabase.com/pricing을 한 번 더 확인해요.
+Free에는 Edge Functions 호출 500,000회, Realtime 동시 접속 200개, 로그 1일 보관도 들어 있어요. 요금과 한도는 바뀔 수 있으니 수업 전에 supabase.com/pricing을 한 번 더 확인해요.
 
 ## 실습
 
-### 1. 프로젝트 만들기 (브라우저)
+### 1. 112 앱에 무엇이 빠졌는지 보기
 
-1. supabase.com에서 Start your project를 누르고 GitHub 계정으로 가입해요.
-2. New project를 누르고 이름은 `next-cafe`, 지역은 가까운 곳(서울)을 골라요.
-3. Database Password는 Generate로 만들고 따로 적어 둬요. 대시보드가 다시 보여 주지 않아요.
-4. Create new project를 누르고 프로젝트 화면이 열릴 때까지 기다려요.
-5. 프로젝트 화면 위쪽의 Connect를 눌러 Next.js 안내에 나온 두 줄을 복사해요.
-
-### 2. `.env.local` 만들기
-
-VS Code에서 `next-cafe` 맨 위, `package.json`과 같은 높이에 `.env.local`을 만들고 복사한 두 줄을 붙여 넣어요. 값은 프로젝트마다 달라요.
-
-```bash
-NEXT_PUBLIC_SUPABASE_URL=https://프로젝트ID.supabase.co
-NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_…
-```
-
-### 3. 커밋되지 않는지 확인하기
-
-```bash
-ls -a
-```
-
-```
-.
-..
-.env.local
-.git
-.gitignore
-.next
-AGENTS.md
-README.md
-app
-components
-data
-eslint.config.mjs
-next-env.d.ts
-next.config.ts
-node_modules
-package-lock.json
-package.json
-public
-tsconfig.json
-```
-
-```bash
-git status
-```
-
-```
-On branch main
-nothing to commit, working tree clean
-```
-
-```bash
-git check-ignore -v .env.local
-```
-
-```
-.gitignore:34:.env*	.env.local
-```
-
-새 파일을 만들었는데도 커밋할 것이 없다고 나오면 맞아요. `.gitignore` 34번째 줄의 `.env*`가 막고 있어요.
-
-### 4. Next.js가 읽었는지 확인하기
-
-```bash
-npm run dev
-```
-
-```
-▲ Next.js 16.5.1 (Turbopack)
-- Local:         http://localhost:3000
-- Environments: .env.local
-✓ Ready in 331ms
-✓ Running next.config.ts took 47ms
-- Cache Components enabled
-- Partial Prefetching enabled
-```
-
-`- Environments: .env.local` 줄이 보이면 두 값을 읽었어요. 수강생 화면에는 `- Network:` 줄도 있어요. `.env.local`을 고친 뒤에는 Ctrl+C로 끄고 다시 켜요.
-
-### 5. (따라 치지 않아도 돼요) 자동 API에 물어보기
-
-```bash
-source .env.local
-curl -s "$NEXT_PUBLIC_SUPABASE_URL/rest/v1/menus" -H "apikey: $NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY"
-```
-
-```
-{"code":"PGRST205","details":null,"hint":null,"message":"Could not find the table 'public.menus' in the schema cache"}
-```
-
-아직 `menus` 표가 없어서 `PGRST205`가 와요. 114에서 표를 만들면 같은 주소가 메뉴를 돌려줘요.
-
-### 6. 팀원과 나누기: `.env.example`
-
-값을 비운 `.env.example`을 만들어도 `.env*`에 같이 막혀서 `git status`에 나오지 않아요. `.gitignore` 맨 끝에 한 줄을 더해요.
-
-```bash
-tail -n 3 .gitignore
-```
-
-```
-*.tsbuildinfo
-next-env.d.ts
-!.env.example
-```
+`npm run dev`로 next-cafe를 켜고 메뉴에서 아메리카노 두 잔을 담아 주문해요. 주문 현황에 1번 주문이 뜨면 터미널을 하나 더 열어요.
 
 ```bash
 git status
@@ -193,37 +105,181 @@ On branch main
 Changes not staged for commit:
   (use "git add <file>..." to update what will be committed)
   (use "git restore <file>..." to discard changes in working directory)
-	modified:   .gitignore
-
-Untracked files:
-  (use "git add <file>..." to include in what will be committed)
-	.env.example
+	modified:   data/orders.json
 
 no changes added to commit (use "git add" and/or "git commit -a")
 ```
+
+주문이 내 노트북의 `data/orders.json` 파일 하나에 적혔어요. 손님 휴대폰이나 주방 태블릿은 이 파일을 볼 수 없어요.
+
+```bash
+cat data/orders.json
+```
+
+```
+[
+  {
+    "id": 1,
+    "customer": "하늘",
+    "items": [
+      {
+        "menuId": 1,
+        "name": "아메리카노",
+        "price": 4500,
+        "qty": 2
+      }
+    ],
+    "total": 9000,
+    "status": "준비 중",
+    "createdAt": "2026-12-15T05:28:32.655Z"
+  }
+]
+```
+
+위쪽 메뉴의 관리를 누르면 로그인 없이 누구나 `/admin`을 열어요. 메뉴를 더하는 코드도 찾아봐요.
+
+```bash
+grep -n "new.jpg" data/menus.ts
+```
+
+```
+31:  const menu = { id, name, price, soldOut: false, image: "/images/new.jpg" };
+```
+
+새 메뉴의 사진은 늘 `/images/new.jpg`예요. 사진을 올릴 곳이 없어서예요. 그래서 더 필요한 것은 같이 보는 저장소(114, 115), 로그인(115), 사진 저장(116) 세 가지예요. 확인한 뒤에는 `git restore data/orders.json`으로 주문 파일을 되돌려요.
+
+### 2. 프로젝트 만들기 (브라우저)
+
+1. supabase.com에서 Start your project를 누르고 GitHub 계정으로 가입해요.
+2. New project를 누르고 이름은 `next-cafe`로 적어요.
+3. 지역(Region)은 손님과 가까운 서울 근처를 골라요.
+4. Database password는 Generate로 만들고 따로 적어 둬요. 114의 `DATABASE_URL`에 들어가요.
+5. Create new project를 누르고 프로젝트 화면이 열릴 때까지 기다려요.
+
+무료 계정은 프로젝트를 2개까지 만들어요.
+
+### 3. 대시보드 둘러보기
+
+왼쪽 막대는 위에서부터 Home, Table Editor, SQL Editor, Database, Authentication, Storage 순서예요.
+
+- Table Editor: 표를 엑셀처럼 보고 칸을 눌러 고쳐요. 지금은 `No tables or views`예요. 이 과정은 표를 SQL Editor에서 만들어요(114).
+- SQL Editor: SQL을 적고 Run을 눌러요. 위쪽의 Role이 `postgres`예요. 모든 표를 다루는 관리자 역할이고, 114의 `pg`도 이 역할로 붙어요.
+- Authentication: 가입한 사람이 Users에 한 줄씩 쌓여요. 115에서 `a@example.com` 같은 예시 주소로 가입해 봐요.
+- Storage: 파일을 버킷에 담아요. 116에서 공개 버킷 `menu-images`와 비공개 버킷 `receipts`를 만들어요.
+
+SQL Editor에 한 줄을 적고 Run을 눌러요.
+
+```sql
+select current_user, version();
+```
+
+```
+ current_user |                                    version
+--------------+-------------------------------------------------------------------------------
+ postgres     | PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (GCC) 15.2.0, 64-bit
+```
+
+위는 같은 SQL을 psql로 돌린 출력이고, SQL Editor의 결과 칸에도 같은 한 줄이 표로 나와요. 클라우드 프로젝트는 버전 숫자가 다를 수 있어요.
+
+### 4. Connect 창 읽기
+
+화면 맨 위의 Connect를 누르면 오른쪽에 창이 열리고, 위쪽 탭이 붙이는 방법을 나눠요.
+
+- Framework 탭: Next.js와 App Router를 고르면 두 줄이 나와요. 115에서 써요.
+
+  ```
+  NEXT_PUBLIC_SUPABASE_URL=https://[PROJECT-REF].supabase.co
+  NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_…
+  ```
+
+- Direct 탭: Postgres에 붙는 연결 문자열이에요. 클라우드 프로젝트에서는 Direct, Session pooler, Transaction pooler 가운데 하나를 골라요. 114에서는 Transaction pooler를 골라 `DATABASE_URL`에 넣어요.
+
+  ```
+  postgresql://postgres.[PROJECT-REF]:[YOUR-DATABASE-PASSWORD]@aws-[INDEX]-[REGION].pooler.supabase.com:6543/postgres
+  ```
+
+  `postgresql://` 뒤에 사용자 이름, 비밀번호, 서버 주소, 포트, 데이터베이스 이름 다섯 칸이 있어요. 44의 psycopg DSN과 같은 다섯 칸이에요. 대괄호 자리는 Connect 창에서 그대로 복사하고, 비밀번호 자리만 적어 둔 비밀번호로 바꿔요. 대괄호도 지워요.
+- Server, ORM, MCP 탭은 이 과정에서 쓰지 않아요.
+- 왼쪽 아래 설정의 API Keys에는 publishable 키와 secret 키가 있어요. secret 키는 복사하지 않아요.
+
+### 5. (따라 치지 않아도 돼요) Data API에 물어보기
+
+`URL`에 프로젝트 주소를, `KEY`에 publishable 키를 넣고 물어봐요.
+
+```bash
+URL=https://[PROJECT-REF].supabase.co
+KEY=sb_publishable_…
+curl -s "$URL/rest/v1/menus" -H "apikey: $KEY"
+```
+
+```
+{"code":"PGRST205","details":null,"hint":null,"message":"Could not find the table 'public.menus' in the schema cache"}
+```
+
+아직 `menus` 표가 없어서 `PGRST205`가 와요. 주소와 키는 통했다는 뜻이에요. Auth도 같은 프로젝트 주소에서 대답해요.
+
+```bash
+curl -s "$URL/auth/v1/health" -H "apikey: $KEY"
+```
+
+```
+{"version":"v2.199.0","name":"GoTrue","description":"GoTrue is a user registration and authentication API"}
+```
+
+114에서 `menus` 표를 만들고 RLS를 켠 뒤 정책을 두지 않으면, 같은 주소가 빈 목록을 돌려줘요.
+
+```bash
+curl -s "$URL/rest/v1/menus?select=id,name,price" -H "apikey: $KEY"
+```
+
+```
+[]
+```
+
+정상이에요. 이 과정은 브라우저가 표를 바로 읽지 못하게 막아 두고, 표는 서버가 `pg`로 읽어요.
+
+### 6. (따라 치지 않아도 돼요) 연결 문자열에서 자주 하는 실수
+
+비밀번호 자리의 `[YOUR-DATABASE-PASSWORD]`를 그대로 두면 그 글자를 비밀번호로 보내요.
+
+```
+psql: error: connection to server at "127.0.0.1", port 55322 failed: FATAL:  password authentication failed for user "postgres"
+```
+
+비밀번호에 `@`가 있으면(예: `ab@cd`) 첫 `@` 뒤를 서버 주소로 읽어요.
+
+```bash
+psql "postgresql://postgres:ab@cd@127.0.0.1:55322/postgres" -c "select 1"
+```
+
+```
+psql: error: could not translate host name "cd@127.0.0.1" to address: Name or service not known
+```
+
+`@`를 `%40`으로 바꾸면 주소를 제대로 읽어요. 예시 비밀번호라 이번에는 `password authentication failed`가 나오지만, 서버는 찾았다는 뜻이에요. `#`은 `%23`, `/`는 `%2F`로 바꿔요. Generate로 만든 비밀번호는 특수문자가 없어서 이 문제를 피하기 쉬워요.
 
 ## 명령어 요약
 
 | 명령 | 하는 일 |
 | --- | --- |
-| `ls -a` | 점으로 시작하는 숨은 파일까지 보여 줘요 |
-| `git status` | `.env.local`이 커밋 목록에 없는지 봐요 |
-| `git check-ignore -v .env.local` | 그 파일을 `.gitignore`의 몇 번째 줄이 막는지 알려 줘요 |
-| `npm run dev` | `- Environments: .env.local` 줄로 값을 읽었는지 봐요 |
-| `mv env.local .env.local` | 점이 빠진 파일 이름을 고쳐요 |
-| `git restore .gitignore` | 지운 `.env*` 줄을 되돌려요 |
+| `git status` | 주문이 `data/orders.json`을 바꿨는지 봐요 |
+| `grep -n "new.jpg" data/menus.ts` | 새 메뉴 사진이 한 주소로 박혀 있는지 봐요 |
+| `git restore data/orders.json` | 연습으로 넣은 주문을 되돌려요 |
+| `select current_user, version();` | SQL Editor에서 역할과 Postgres 버전을 봐요 |
+| `curl -s "$URL/rest/v1/menus" -H "apikey: $KEY"` | Data API에 표를 물어봐요 (따라 치지 않아도 돼요) |
+| `curl -s "$URL/auth/v1/health" -H "apikey: $KEY"` | Auth가 대답하는지 봐요 (따라 치지 않아도 돼요) |
 
 ## 문제 해결
 
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |
-| `git status`의 Untracked files에 `.env.local` | `.gitignore`에서 `.env*` 줄이 빠졌어요 | `git restore .gitignore`로 되돌려요. secret 키를 올렸다면 새 키를 만들고 옛 키를 지워요 |
-| `git status`의 Untracked files에 `env.local` | 파일 이름 앞의 점이 빠졌어요 | `mv env.local .env.local` |
-| `npm run dev`에 `- Environments` 줄이 없어요 | 파일 이름이나 자리가 달라요 | `package.json` 옆에 `.env.local`이 있는지 봐요 |
-| `PGRST205` `Could not find the table` | 아직 그 표가 없어요 | 114에서 표를 만들어요 |
-| 프로젝트가 멈춰 있어요 | 무료 프로젝트를 1주일 동안 안 썼어요 | 대시보드의 Restore를 눌러요 |
 | 새 프로젝트가 안 만들어져요 | 무료 프로젝트 2개를 다 썼어요 | 안 쓰는 연습 프로젝트를 지워요 |
-| `.env.example`이 `git status`에 안 보여요 | `.env*`가 같이 막아요 | `.gitignore` 끝에 `!.env.example`을 더해요 |
+| 프로젝트가 멈춰 있어요 | 무료 프로젝트를 1주일 동안 안 썼어요 | 프로젝트 화면에서 Restore를 눌러요 |
+| `PGRST205` `Could not find the table` | 아직 그 표가 없어요 | 114에서 표를 만들어요 |
+| publishable 키로 물었더니 `[]` | RLS를 켜고 정책이 없어요 | 정상이에요. 표는 서버가 `pg`로 읽어요 |
+| `password authentication failed` | 비밀번호 자리를 안 바꿨거나 틀렸어요 | 적어 둔 비밀번호를 넣어요. 잊었다면 데이터베이스 설정에서 새로 만들어요 |
+| `could not translate host name` | 비밀번호의 특수문자를 그대로 넣었어요 | `@`는 `%40`처럼 바꿔요 |
+| Direct 문자열로 붙지 않아요 | 무료 플랜의 Direct는 IPv6만 돼요 | Transaction pooler 문자열을 써요 |
 
 ## 강사용
 
@@ -235,32 +291,47 @@ slides/
   deck.json        슬라이드 순서와 파트 구분
   *.html           한 장에 한 파일 (1920×1080, 발표자 노트는 <aside>)
 tools/
-  terminal.py      99 끝 모양의 next-cafe에 .env.local을 만들고 git, npm run dev, curl을 실제로 실행해 tools/out/term.json에 저장해요
-  demo.js          로컬 Supabase Studio 화면을 Chromium으로 찍어 tools/out/shots/에 저장해요
-  base.py          편집기, 터미널, 탐색기 그림 (99 덱과 같은 도구)
+  terminal.py      112 끝 모양의 next-cafe와 로컬 Supabase에서 명령을 실제로 실행해 tools/out/term.json에 저장해요
+  demo.js          next-cafe 화면(app)과 로컬 Supabase Studio 화면(studio)을 Chromium으로 찍어 tools/out/shots/에 저장해요
+  base.py          편집기, 터미널, 탐색기 그림
   gen.py           장 생성 (도우미를 정의하고 slides.py를 실행)
-  slides.py        26장의 내용
-  out/shots/       화면 캡처 (product-menu.png는 supabase.com의 Product 메뉴)
+  slides.py        29장의 내용
+  out/shots/       화면 캡처 (app-*, studio-*)
 supabase-intro-slides.html   배포용 HTML
-supabase-intro-slides.pdf    슬라이드 PDF
+supabase-intro-slides.pdf    슬라이드 PDF (커밋하지 않아요)
 ```
 
-- 터미널 줄은 `terminal.py`가 실제로 실행한 값이에요. create-next-app 16.5.1(권장 설정)로 만든 프로젝트에 99의 `app/`, `components/`, `data/`를 넣고 커밋한 뒤, Node.js v26.14.0, git 2.43.0에서 실행했어요.
-- Supabase에 보낸 요청(`curl`)은 수강생의 클라우드 프로젝트 대신 로컬 Supabase(CLI 3.6.0, `npx supabase start`)로 보냈어요. `.env.local`의 주소는 로컬 주소(`http://127.0.0.1:54321`)였고, 응답 JSON 모양은 클라우드와 같다고 보고 썼어요.
-- 키와 데이터베이스 비밀번호는 로컬 기본값이라도 `term.json`에 넣지 않아요. `terminal.py`가 앞부분만 남기고 가려요.
-- `npm run dev`는 다른 프로그램이 3000번 포트를 쓰지 않게 따로 떼어 낸 네트워크(`unshare -n`)에서 켰어요. 그래서 출력에 `- Network:` 줄이 없어요.
-- 회색 점선 칸은 아직 넣지 못한 캡처예요. `studio-*`는 `demo.js`가 로컬 Studio에서 찍고, `cloud-*`(New project 화면, Connect 창, 일시 중지된 프로젝트)는 강사 계정에서 직접 찍어 `tools/out/shots/`에 같은 이름으로 넣어요. 그 뒤 `gen.py`를 다시 실행하면 칸이 화면으로 바뀌어요.
+- 코드는 바꾸지 않아요. 113의 끝은 next-cafe 태그 `s112`와 같아요.
+- 터미널 줄은 `terminal.py`가 112 끝 모양의 next-cafe(태그 `s112`)에서 Node.js v26.14.0, Next.js 16.5.1, git 2.43.0으로 실행한 출력이에요. 실행하면 작업 폴더를 `s112`로 되돌리고 브랜치를 `main`으로 맞춘 뒤 시작해요.
+- `npm run dev`는 다른 작업과 겹치지 않게 3113번 포트에서 켰어요. 수업 화면은 3000번 포트예요. 슬라이드 출력에는 포트가 나오지 않아요.
+- Supabase에 보낸 요청(`curl`)과 Studio 화면은 수강생의 클라우드 프로젝트 대신 로컬 Supabase(CLI 3.6.0, Postgres 17.12, 스택 폴더 `/home/claude/sb113`, API 55321, DB 55322, Studio 55323)로 받았어요. Studio 화면의 프로젝트 이름 자리에는 `Supabase Studio (CLI)`가 보여요. 로컬 Connect 창의 탭은 Framework, Server, Direct, ORM, MCP이고 pooler를 고르는 칸이 없어요.
+- 슬라이드 19(같은 표에 두 키로 물어보기)는 114의 `db/menus.sql`(태그 `s114`)을 psql로 넣고 두 키로 물어본 뒤 `supabase db reset`으로 지웠어요. 로컬 Kong은 키를 검사하지 않아서 틀린 키 장면은 넣지 않았어요.
+- 슬라이드 22의 psql 오류는 로컬 데이터베이스(55322번 포트)에 붙여 재현했어요. 클라우드에서는 주소와 포트가 pooler 값으로 바뀌어요.
+- Studio의 SQL Editor는 `demo.js`를 다시 돌릴 때마다 왼쪽의 저장된 쿼리 목록이 한 줄씩 늘어요. 캡처에 목록이 길게 보이면 Studio에서 지우고 다시 찍어요.
+- 키와 데이터베이스 비밀번호는 로컬 기본값이라도 `term.json`과 화면에 넣지 않아요. `terminal.py`와 `demo.js`가 `sb_publishable_`, `sb_secret_` 앞부분만 남기고 가려요.
+- 연결 문자열 표의 주소, 포트, IPv4와 IPv6, 사용자 이름 모양은 Supabase 문서(Connect to your database, 2026-12-14)를 옮겼어요. Transaction pooler는 prepared statement를 지원하지 않아요. `pg`는 쿼리에 이름을 붙이지 않으면 prepared statement를 만들지 않는다고 설명했지만, 클라우드 Transaction pooler에서 next-cafe를 직접 실행해 확인하지는 않았어요.
 - 요금과 한도는 supabase.com/pricing을 2026-12-14에 읽은 값이에요.
+- 회색 점선 칸 셋은 클라우드에서만 보이는 화면이라 아직 넣지 못한 캡처예요. 강사 계정에서 찍어 `tools/out/shots/`에 같은 이름으로 넣고 `gen.py`를 다시 실행하면 칸이 화면으로 바뀌어요.
+  - `cloud-new-project.png` (6쪽): New project 화면, 이름, 데이터베이스 비밀번호, 지역 칸
+  - `cloud-connect-pooler.png` (18쪽): Connect 창에서 Direct, Session pooler, Transaction pooler를 고르는 칸
+  - `cloud-paused.png` (21쪽): 일시 중지된 프로젝트와 Restore 단추
+- 클라우드 화면의 Region, Restore, pooler 고르는 칸의 정확한 이름은 이 캡처로 확인하지 못했어요. 캡처를 넣을 때 슬라이드 문구와 맞춰 봐요.
+
+다시 만들기(이 챕터 폴더에서):
 
 ```bash
-python3 tools/terminal.py
-node tools/demo.js
-python3 tools/gen.py slides
-node ../tools/check.js slides shots
-node ../tools/boxcheck.js slides
+export PATH=/tmp/n26/node_modules/node/bin:$PATH NEXT_TELEMETRY_DISABLED=1 SUPABASE_TELEMETRY_DISABLED=1 DO_NOT_TRACK=1
+export NODE_PATH=/home/claude/ax-engineer-roadmap/training/site/node_modules PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers
+python3 tools/terminal.py                     # 출력과 화면 캡처 (demo.js app, demo.js studio를 같이 실행해요)
+python3 tools/gen.py slides                   # slides/*.html과 deck.json
 node ../tools/build_player.js slides supabase-intro-slides.html
 node ../tools/export.js slides supabase-intro-slides.pdf
+node ../tools/check.js slides /home/claude/review/113/raw
+node ../tools/boxcheck.js slides
+node ../tools/playshots.js supabase-intro-slides.html /home/claude/review/113/played
 ```
+
+`terminal.py`를 돌리기 전에 로컬 Supabase 스택(`/home/claude/sb113`)과 112의 공지 서버(127.0.0.1:8000)가 켜져 있어야 해요.
 
 </details>
 
@@ -268,6 +339,6 @@ node ../tools/export.js slides supabase-intro-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 99 · Next.js 6: 서버에서 데이터 받기](../99-next-fetch) · [커리큘럼](../README.md) · [다음: 114 · Supabase 2: Database →](../114-supabase-database)
+[← 이전: 99 · Next.js 6: 서버에서 데이터 받기](../99-next-fetch) · [커리큘럼](../README.md) · [다음: 114 · Supabase 2: 데이터베이스 →](../114-supabase-database)
 
 <!-- /curriculum:nav -->

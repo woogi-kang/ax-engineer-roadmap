@@ -1,31 +1,23 @@
 """Generates every slide of the deck "Supabase 2: 데이터베이스" (114) and slides/deck.json.
 
-Story: 99 ended with data/menus.ts fetching the menus from the Python server of 92 (localhost:8000): switch it off and
-/menu fails, change a price and someone edits menus.json. 113 made a Supabase project and put its URL and publishable key
-in .env.local. Part 1 shows the Python server off (ECONNREFUSED in the dev terminal) and the big picture: the browser asks
-Next, the Next server asks Supabase's Data API with supabase-js, the Data API reads the Postgres table under RLS. Part 2
-makes the menus table in the SQL Editor (create table, insert, select), installs @supabase/supabase-js and @supabase/ssr,
-writes lib/supabase/server.ts (createServerClient with cookies()) and the smallest page: supabase.from("menus").select()
-(tsc: 'menus' is possibly 'null', then the error check). Part 3 goes through {data, error} and the filters eq, order and
-limit, ilike next to their SQL, moves the query into data/menus.ts (getMenus) and follows tsc's "Did you mean
-'sold_out'?" through three files. Part 4 compares 99's getMenus with today's and SQL with supabase-js. Part 5: RLS off
-lets anyone with the publishable key insert, RLS on with no policy reads [] with no error, a select policy brings the
-menus back while insert stays blocked (42501), a wrong table name (PGRST205), a wrong env name ("URL and Key are
-required"), and an update with no WHERE (UPDATE 4 in the SQL Editor, "UPDATE requires a WHERE clause" from supabase-js).
-Part 6: sold-out from the SQL Editor shows on the next load, getMenu with maybeSingle and notFound for the detail page,
-the search box on the server with ?q= and ilike, and the kiosk's Route Handler unchanged.
+Story (starts where 112 ended): the /admin page of 112 writes new menus into data/menus.json on one computer, so a
+deployed copy never shares them. This chapter puts the menus in a Supabase Postgres table (db/menus.sql in the SQL
+Editor; RLS on and no policy, so the Data API with the publishable key reads [] while server pg reads 4 rows), installs
+pg, server-only and @types/pg, puts DATABASE_URL in .env.local, reads the table from a plain node script first
+(try.mjs), writes lib/db.ts (server-only, one Pool kept on globalThis) and changes only the inside of data/menus.ts
+(toMenu, $1 parameters). Function names stay, so no page changes. Part 5 reproduces the traps: no DATABASE_URL, a wrong
+password, a client component importing lib/db, NEXT_PUBLIC_DATABASE_URL ending up in .next/static, string
+concatenation instead of $1, node without --env-file. Part 6 is the cloud: the Transaction pooler string from the
+Connect window, .env.example, DATABASE_URL on Vercel (the build reads the table), prepared statements.
 
-Every code box is the file after Prettier 3.8.1 (tools/run.js saves each one with prettier --write). SQL results, script
-output (node --env-file=.env.local try.mjs), dev-server lines, tsc messages and the words in the HTML the Next server sent
-come from tools/run.js against a local Supabase stack (Supabase CLI, the same Postgres and Data API as the cloud) and the
-project made by `npx create-next-app@latest next-cafe` (Next.js 16.5.1, React 19.3.1, Node.js 26.14.0), see
-tools/out/res.json. Browser pictures are taken by tools/demo.js (Playwright Chromium); until a picture exists in
-tools/out/shots/, the slide draws a dashed frame named after the missing file with the words the server sent.
+Every output comes from tools/capture.sh against a local Supabase stack (Supabase CLI 3.6.0) and the next-cafe project
+at tags s112 and s114 (Next.js 16.5.1, Node.js 26.14.0, npm 11.21.3, pg 8.23.1), saved in tools/out/ with passwords
+masked. The capture stack ran on ports 563xx and the dev server on 3114; the slides show the default local ports
+(54321, 54322) and 3000. Browser pictures are real Chromium captures (tools/shot.js, tools/studio.js). Screens that
+exist only in the cloud dashboard are dashed "캡처 대기" frames named after the file to take.
 
-Layout rules (Stageshow, tools/DESIGN.md): one focal object per slide; terms labelled on the subject; say it once (the
-notes carry the explanation); one color per role: browser green, Next server blue, Supabase purple, data orange,
-user/Auth teal, error red; a comparison changes one thing; motion has a cause. Highlights from tools/HIGHLIGHT.md, no
-typing effect. New syntax gets the "왜 이렇게 쓰나요?" line at the bottom left.
+Layout (Stageshow, tools/DESIGN.md): one focal object per slide, labels on the subject, said once, one color per role
+(browser green, Next server blue, Supabase purple, data orange, error red). Highlights from tools/HIGHLIGHT.md.
 Usage: python3 tools/gen.py slides
 """
 
@@ -37,80 +29,29 @@ from PIL import Image
 OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
 HERE = os.path.dirname(os.path.abspath(__file__))
-RES = json.load(open(os.path.join(HERE, "out", "res.json")))
-SHOTS = os.path.join(HERE, "out", "shots")
-ST, STEP = RES["states"], RES["steps"]
+O = os.path.join(HERE, "out")
+SHOTS = os.path.join(O, "shots")
+RES = {"states": {}}
 SANS = "'Noto Sans KR', Arial, sans-serif"
 MONO = "'JetBrains Mono', 'Noto Sans KR', monospace"
 INK, SUB, LINE, CARD = "#1D2330", "#4A5262", "#E1DED6", "#FFFFFF"
 BL, GR, OR, PUR, RED, TEAL, GRAY = "#2459C9", "#1F8A4C", "#B26A00", "#5A3BB8", "#A33131", "#0F7C86", "#6A7180"
 RC = "#5A3BB8"     # Supabase chapters' eyebrow color
-BRW, NXS, SBC, DATC, USRC, ERRC = GR, BL, PUR, OR, TEAL, RED   # one color per role on every slide
-PRET = " 코드는 저장할 때 Prettier가 정리한 모양 그대로예요."
-TERM = " 터미널 줄은 그때 npm run dev가 실제로 찍은 줄을 옮겼고, 터미널 창은 그림이에요."
-NODE = " 출력은 같은 스크립트를 node --env-file=.env.local try.mjs로 실제로 실행한 결과예요."
-SQLR = " 결과 칸은 같은 SQL을 Supabase의 Postgres에서 실제로 실행한 출력이고, SQL Editor 모양은 따라 그린 그림이에요."
-TSC = " 빨간 밑줄 메시지는 같은 파일을 TypeScript(tsc)로 검사한 실제 메시지이고, 말풍선 모양은 VS Code를 따라 그린 그림이에요."
-PEND = " 점선 칸은 브라우저 캡처가 들어갈 자리이고, 안의 글자는 Next 서버가 보낸 HTML에 실제로 들어 있던 글자예요."
+BRW, NXS, SBC, DATC, ERRC = GR, BL, PUR, OR, RED   # one color per role on every slide
+
+TERM = " 터미널 줄은 실제로 실행한 출력을 옮겼고, 터미널 창은 그림이에요."
 SHOT = " 브라우저 화면은 이 프로젝트를 npm run dev로 띄우고 실제 Chromium에서 찍은 캡처예요."
+STUDIO = " SQL Editor와 Table Editor 화면은 로컬 Supabase(CLI)의 Studio를 실제 Chromium으로 찍은 캡처예요. 클라우드 대시보드도 같은 Studio라 모양이 같아요."
+CODE = " 코드는 next-cafe 저장소의 s114 태그에 있는 파일 그대로예요."
+DRAWN = " 결과 칸은 같은 SQL을 psql로 실제로 실행한 출력이고, 칸 모양은 따라 그린 그림이에요."
+PEND = " 점선 칸은 클라우드 대시보드 화면이 들어갈 자리예요. 강의 준비 때 각자 계정에서 캡처해 넣어요."
 
 exec(open(os.path.join(HERE, "base.py")).read())
 
-
-def L(state, f="app/menu/page.tsx", a=None, b=None):
-    return ST[state]["files"][f].rstrip("\n").split("\n")[a:b]
-
-
-def ed(state, f="app/menu/page.tsx", left=96, top=196, w=1100, fs=22, a=None, b=None, **kw):
-    lines = L(state, f, a, b)
-    name = f.split("/")[-1]
-    path = "next-cafe › " + " › ".join(f.split("/"))
-    kw.setdefault("clip", True)
-    kw.setdefault("min_fs", 17)
-    return Ed(left, top, w, lines, fname=name, fs=fs, start=(a or 0) + 1, path=kw.pop("path", path), **kw)
-
-
-def G(step, url="/menu"):
-    return STEP[step]["get"][url]
-
-
-def J(step, key):
-    return next(j for j in STEP[step]["js"] if j["key"] == key)
-
-
-def Q(step, key, nth=0, after=False):
-    return [q for q in STEP[step]["after" if after else "sql"] if q["key"] == key][nth]
-
-
-def tsc_items(state):
-    out = ST[state]["tsc"].strip()
-    return [m.groups() for m in re.finditer(r"^(\S+)\((\d+),(\d+)\): error (TS\d+): (.*)$", out, re.M)]
-
-
-def dev_rows(text, keep=None, n=None):
-    """Lines of the `npm run dev` terminal as term() rows."""
-    rows = []
-    for l in text.rstrip("\n").split("\n"):
-        if keep and not keep(l):
-            continue
-        kind = "err" if (l.startswith("⨯") or "Error" in l) else ("dim" if l.startswith(" GET") else "out")
-        rows.append((kind, l))
-    return rows[:n] if n else rows
-
-
-def js_rows(step, key, cmd=True):
-    rows = [("cmd", "node --env-file=.env.local try.mjs")] if cmd else []
-    for l in J(step, key)["out"].rstrip("\n").split("\n"):
-        rows.append(("err" if ("code: '" in l or "message:" in l) else "out", l))
-    return rows
-
-
-# ---------- SQL Editor (Supabase Studio, drawn) ----------
 SQLKW = {"create", "table", "primary", "key", "not", "null", "default", "insert", "into", "values", "select", "from", "where", "order",
          "by", "limit", "desc", "update", "set", "delete", "alter", "enable", "row", "level", "security", "policy", "on", "for", "to",
-         "using", "generated", "always", "as", "identity", "ilike", "and", "true", "false"}
+         "using", "generated", "always", "as", "identity", "and", "true", "false", "check", "returning", "count"}
 SQLTY = {"bigint", "text", "integer", "boolean", "timestamptz", "now"}
-
 
 def sql_line(s):
     out = []
@@ -155,7 +96,7 @@ def psql_grid(out):
     return None, [], " / ".join(l.strip() for l in ls)
 
 
-def results(x, y, w, out, fs=24, attrs="", tid=None, hl=None, hlc=None, order=None, rowh=None):
+def results(x, y, w, out, fs=24, attrs="", tid=None, hl=None, hlc=None, order=None, rowh=None, title="Results"):
     """Studio's Results pane, drawn, holding a real psql output. hl: row indexes to tint on `order`."""
     hd, rows, tagline = psql_grid(out)
     rh = rowh or int(fs * 1.9)
@@ -179,54 +120,7 @@ def results(x, y, w, out, fs=24, attrs="", tid=None, hl=None, hlc=None, order=No
         h = 52 + rh * (len(rows) + 1) + int((fs - 4) * 1.5) + 22
     return (f'<div{idt}{attrs} style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;background:#FFFFFF;border-radius:14px;overflow:hidden;box-shadow:0 2px 0 #D9D6CE, 0 18px 40px rgba(29,35,48,0.10)">'
             + f'<div style="height:52px;background:#F8F9FA;border-bottom:1px solid #E5E7EB;display:flex;align-items:center;padding:0 24px">'
-            + p(f"font-family:{SANS};font-size:20px;font-weight:700;color:{INK}", "Results") + '</div>' + body + '</div>'), h
-
-
-# ---------- the browser: a real screenshot when tools/demo.js made one, else a dashed frame ----------
-def sketch_rows(words):
-    """Groups the words of /menu-like HTML into (title, [details]) rows: a link to /menu/N starts a card."""
-    rows, cur = [], None
-    for w_ in words:
-        t = w_["text"]
-        if t in ("홈", "메뉴", "소개") and not rows and cur is None:
-            continue
-        rows.append(t)
-    return rows
-
-
-def pend(x, y, w, h, shot, url, step=None, path="/menu", lines=None, attrs="", fs=26, tid=None):
-    """A browser window. With tools/out/shots/<shot>.png: the picture (Browser). Without: a dashed frame named after the
-    missing file, holding the visible words of the HTML the Next server sent for that request."""
-    f = os.path.join(SHOTS, shot + ".png")
-    if os.path.exists(f):
-        b = Browser(x, y, w, shot, url=url, h_css=(h - BAR) * 560 / w, tid=tid, attrs=attrs)
-        return b.html(), b.h
-    PEND_LIST.append(shot)
-    if lines is None:
-        ws = [w_["text"] for w_ in G(step, path)["words"]]
-        ws = [t for t in ws if t not in ("홈", "메뉴", "소개", "−", "+", "0잔", "0원") or ws.index(t) > 3]
-        ws = [t for t in ws if t not in ("−", "+", "0잔", "0원", "메뉴를 불러오는 중이에요…", "메뉴를 찾는 중이에요…")]
-        lines = ws
-    idt = f' id="{tid}"' if tid else ""
-    body = []
-    for t in lines:
-        if isinstance(t, tuple):
-            t, style = t
-        else:
-            style = ""
-        big = t in ("메뉴",) or style == "h1"
-        col = ERRC if ("품절" in t or style == "err") else (INK if big else SUB)
-        body.append(p(f"font-size:{fs + (14 if big else 0)}px;font-weight:{900 if big else 500};line-height:1.5;color:{col};white-space:nowrap", e(t)))
-    return (f'<div{idt}{attrs} style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;border-radius:14px;overflow:hidden;background:#FFFFFF;box-shadow:0 2px 0 #D9D6CE, 0 18px 40px rgba(29,35,48,0.10)">'
-            f'<div style="height:{BAR}px;background:#DEE1E6;display:flex;flex-direction:row;align-items:center;gap:10px;padding:0 20px">'
-            + "".join(f'<div style="width:16px;height:16px;flex:none;border-radius:50%;background:{c}"></div>' for c in ("#FF5F57", "#FEBC2E", "#28C840"))
-            + p(f"margin-left:14px;flex:1;height:36px;border-radius:18px;background:#FFFFFF;font-family:{SANS};font-size:20px;line-height:36px;padding-left:20px;color:#3C4043;white-space:nowrap;overflow:hidden", e(url))
-            + f'</div><div style="position:absolute;left:16px;top:{BAR + 14}px;right:16px;bottom:16px;border:3px dashed #B9BEC8;border-radius:10px;padding:18px 26px;box-sizing:border-box;overflow:hidden">'
-            + p(f"font-family:{MONO};font-size:17px;color:{GRAY};margin-bottom:10px", e(f"화면 캡처 자리: {shot}.png"))
-            + "".join(body) + '</div></div>'), h
-
-
-PEND_LIST = []
+            + p(f"font-family:{MONO if title != 'Results' else SANS};font-size:20px;font-weight:700;color:{INK};white-space:nowrap", e(title)) + '</div>' + body + '</div>'), h
 
 
 def caption(y, text, order=None, color=None, size=30, x=96, w=1728):
@@ -261,10 +155,124 @@ def card(x, y, w, h, inner, order=None, border=LINE, attrs=""):
     return f'<div{at} style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;box-sizing:border-box;padding:24px 30px;border-radius:16px;background:#FFFFFF;border:2px solid {border}">{inner}</div>'
 
 
-def jsed(key, step, left=96, top=196, w=900, fs=24, **kw):
-    """The try.mjs script of a step as an editor box."""
-    lines = J(step, key)["code"].rstrip("\n").split("\n")
-    return Ed(left, top, w, lines, fname="try.mjs", fs=fs, path="next-cafe › try.mjs", **kw)
+
+
+# ---------- helpers of this deck ----------
+def rd(name):
+    return open(os.path.join(O, name), encoding="utf8").read().replace("●", "•")
+
+
+def loc(s):
+    """The capture stack ran on ports 563xx and the dev server on 3114; the slides show the defaults."""
+    return s.replace("56322", "54322").replace("56321", "54321").replace("56323", "54323").replace("3114", "3000")
+
+
+def code(name, a=None, b=None):
+    return rd("code/" + name).rstrip("\n").split("\n")[a:b]
+
+
+def ed(lines, left, top, w, fs=24, fname="menus.ts", path=None, start=1, **kw):
+    kw.setdefault("clip", True)
+    kw.setdefault("min_fs", 17)
+    return Ed(left, top, w, lines, fname=fname, fs=fs, start=start, path=path or ("next-cafe › " + fname), **kw)
+
+
+def rows_of(text, kind="out", rules=()):
+    """Text to term() rows. rules: (substring, kind) pairs checked in order."""
+    out = []
+    for l in loc(text).rstrip("\n").split("\n"):
+        k = kind
+        for sub, kk in rules:
+            if sub in l:
+                k = kk
+                break
+        out.append((k, l))
+    return out
+
+
+def crop_uri(fname, box):
+    im = Image.open(os.path.join(SHOTS, fname)).convert("RGB").crop(box)
+    b = io.BytesIO()
+    im.save(b, "PNG", optimize=True)
+    return "data:image/png;base64," + base64.b64encode(b.getvalue()).decode()
+
+
+def bshot(x, y, w, fname, css, url=None, tid=None, attrs="", img_attrs="", radius=14):
+    """A crop of a real screenshot (2x pictures). css = (x, y, w, h) in css px. With url, a browser address bar on top.
+    Returns (html, height, pt) where pt maps a page point (css px) onto the slide."""
+    cx, cy, cw, ch = css
+    s = w / cw
+    bar = BAR if url else 0
+    h = int(bar + ch * s)
+    uri = crop_uri(fname, (int(cx * 2), int(cy * 2), int((cx + cw) * 2), int((cy + ch) * 2)))
+    idt = f' id="{tid}"' if tid else ""
+    top_bar = ""
+    if url:
+        top_bar = (f'<div style="height:{BAR}px;background:#DEE1E6;display:flex;flex-direction:row;align-items:center;gap:10px;padding:0 20px">'
+                   + "".join(f'<div style="width:16px;height:16px;flex:none;border-radius:50%;background:{c}"></div>' for c in ("#FF5F57", "#FEBC2E", "#28C840"))
+                   + p(f"margin-left:14px;flex:1;height:36px;border-radius:18px;background:#FFFFFF;font-family:{SANS};font-size:20px;line-height:36px;padding-left:20px;color:#3C4043;white-space:nowrap;overflow:hidden", e(url))
+                   + '</div>')
+    html_ = (f'<div{idt}{attrs} style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;border-radius:{radius}px;overflow:hidden;background:#FFFFFF;box-shadow:0 2px 0 #D9D6CE, 0 18px 40px rgba(29,35,48,0.10)">'
+             + top_bar + f'<img{img_attrs} src="{uri}" style="position:absolute;left:0;top:{bar}px;width:{w}px;height:{h - bar}px"></div>')
+    pt = lambda px, py: (x + (px - cx) * s, y + bar + (py - cy) * s)
+    return html_, h, pt
+
+
+PENDING = []
+
+
+def pending(x, y, w, h, fname, what, lines=(), attrs=""):
+    """A dashed frame for a screen that only exists in the cloud dashboard."""
+    PENDING.append((fname, what))
+    body = "".join(p(f"font-size:26px;line-height:1.5;color:{SUB};word-break:keep-all", t) for t in lines)
+    return (f'<div{attrs} style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;box-sizing:border-box;border:4px dashed #B9B5AB;border-radius:16px;background:#EFEDE7;padding:30px 36px;display:flex;flex-direction:column;gap:14px">'
+            + p(f"font-size:30px;font-weight:900;color:{GRAY}", "캡처 대기")
+            + p(f"font-size:28px;font-weight:700;color:{INK};word-break:keep-all", e(what)) + body
+            + p(f"margin-top:auto;font-family:{MONO};font-size:20px;color:{GRAY};white-space:nowrap", e("tools/out/shots/" + fname))
+            + p(f"font-size:20px;color:{GRAY}", "각자 계정에서 직접 캡처해요") + '</div>')
+
+
+def envbox(x, y, w, lines, fs=24, fname=".env.local", attrs="", tid=None, path=None):
+    """A .env file in a dark editor: comments green, names light blue, values orange. Returns (html, h, line center)."""
+    lh = fs * 1.5
+    gut = 60
+    h = int(ED_TABH + 2 * ED_PAD + len(lines) * lh)
+    rows = []
+    for k, l in enumerate(lines):
+        if l.startswith("#"):
+            body = _sp(SY["com"], l)
+        elif "=" in l:
+            a, b = l.split("=", 1)
+            body = _sp(SY["var"], a) + _sp(SY["punc"], "=") + _sp(SY["str"], b)
+        else:
+            body = "&#160;"
+        rows.append(f'<div style="display:flex;flex-direction:row;height:{lh:.1f}px;align-items:center">'
+                    + p(f"width:{gut}px;flex:none;padding-right:16px;box-sizing:border-box;text-align:right;font-family:{MONO};font-size:{fs * 0.8:.0f}px;color:{ED_LN}", str(k + 1))
+                    + p(f"font-family:{MONO};font-size:{fs}px;line-height:{lh:.1f}px;white-space:pre;text-rendering:geometricPrecision", body.replace(" ", "&#160;").replace("<span&#160;style", "<span style")) + '</div>')
+    idt = f' id="{tid}"' if tid else ""
+    tab = (f'<div style="height:{ED_TABH}px;background:{ED_TAB};display:flex;flex-direction:row;align-items:flex-end">'
+           f'<div style="height:{ED_TABH - 8}px;padding:0 24px;background:{ED_BG};border-top:2px solid #0078D4;display:flex;align-items:center;gap:12px">'
+           + p(f"font-family:{SANS};font-size:17px;font-weight:900;color:#E5C07B", "ENV") + p(f"font-family:{SANS};font-size:22px;color:#FFFFFF", e(fname)) + '</div>'
+           + p(f"margin-left:auto;margin-right:22px;align-self:center;font-family:{SANS};font-size:20px;color:#8B949E;white-space:nowrap", e(path or ("next-cafe › " + fname))) + '</div>')
+    return (f'<div{idt}{attrs} style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;background:{ED_BG};border-radius:16px;overflow:hidden">'
+            + tab + f'<div style="padding:{ED_PAD}px 0">' + "".join(rows) + '</div></div>'), h, (lambda i: y + ED_TABH + ED_PAD + i * lh + lh / 2)
+
+
+def table(x, y, cols, rows, fs=26, rh=84, attrs="", head_color=SUB, mono_cols=(), colors=None):
+    """A ruled table. cols: [(title, width)], rows: [[cell html]]. colors: {col: color}."""
+    w = sum(c for _, c in cols)
+    hd = (f'<div style="height:60px;display:flex;flex-direction:row;align-items:center;border-bottom:3px solid {INK}">'
+          + "".join(p(f"width:{cw}px;flex:none;padding-right:20px;box-sizing:border-box;font-size:{fs - 2}px;font-weight:700;color:{head_color}", t) for t, cw in cols) + '</div>')
+    body = []
+    for r in rows:
+        body.append(f'<div style="min-height:{rh}px;display:flex;flex-direction:row;align-items:center;border-bottom:2px solid {LINE}">'
+                    + "".join(p(f"width:{cw}px;flex:none;padding:10px 20px 10px 0;box-sizing:border-box;font-family:{MONO if i in mono_cols else SANS};font-size:{fs - (3 if i in mono_cols else 0)}px;line-height:1.4;font-weight:{700 if i == 0 else 400};color:{(colors or {}).get(i, INK)};word-break:keep-all", c)
+                              for i, ((t, cw), c) in enumerate(zip(cols, r))) + '</div>')
+    return f'<div{attrs} style="position:absolute;left:{x}px;top:{y}px;width:{w}px">' + hd + f'<div{STAGGER(1, 90)}>' + "".join(body) + '</div></div>'
+
+
+def badge(x, y, n, color, order=None, size=52):
+    return p(f"position:absolute;left:{x:.0f}px;top:{y:.0f}px;width:{size}px;height:{size}px;border-radius:50%;background:{color};color:#FFFFFF;font-size:{size * 0.54:.0f}px;font-weight:900;line-height:{size}px;text-align:center", str(n), fade(order) if order else "")
 
 
 exec(open(os.path.join(HERE, "slides.py")).read())

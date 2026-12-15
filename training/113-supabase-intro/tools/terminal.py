@@ -1,133 +1,116 @@
-"""Runs every terminal command the deck (113) shows and saves what the student sees.
+"""Runs every terminal command deck 113 shows, takes its browser captures, and saves what the student sees.
 
-No browser is needed. Usage (chapter folder): python3 tools/terminal.py
-1. PROJ is next-cafe as 99 left it: `npx create-next-app@16.5.1 next-cafe --yes` (recommended defaults), then the
-   files of 99's last state (tools/pages/route in 99) copied in and committed, so `git status` starts clean.
-2. SB is a local Supabase stack (`npx supabase init` and `npx supabase start`, CLI 3.6.0). The class uses a cloud
-   project; the local stack stands in for it here, so the URL and key in .env.local are the local ones.
-   Nothing is created in it: the script only reads `supabase status` and sends one GET.
-3. Saves tools/out/term.json: each step's command and its output (ANSI colors stripped).
+113 changes no code: next-cafe stays as 112 left it (tag s112 of /home/claude/w/next-cafe).
+Usage (chapter folder): python3 tools/terminal.py
+1. PROJ (/home/claude/w/r113) is set to s112 with /home/claude/w/use.sh. Its .env.local is 112's
+   (MENU_API_URL, NEXT_PUBLIC_SHOP_PHONE); the notice server of 112 answers on 127.0.0.1:8000.
+2. `npm run dev -- -p 3113` serves it (the class uses port 3000; nothing printed here shows the port).
+   tools/demo.js app places an order from /menu and /cart and takes /orders and /admin. Then git status shows where
+   the order went, and grep shows the fixed photo path of addMenu. data/orders.json is put back afterwards.
+3. SB (/home/claude/sb113) is a local Supabase stack (CLI 3.6.0). The class uses a cloud project; the local stack
+   stands in for it. URL and KEY in the shell hold its project URL and publishable key, SECRET its secret key.
+   First one GET to the Data API with no table (PGRST205) and one to Auth's health. Then, only to check what 114
+   will show, db/menus.sql of tag s114 (RLS on, no policy) goes in with psql, the two keys ask again, and
+   `supabase db reset` empties the database. tools/demo.js studio takes the Studio screens before that.
+4. Saves tools/out/term.json (commands and output, ANSI colors stripped, keys and passwords masked) and copies the
+   raw logs to /home/claude/w/r113/captures/.
 """
-import json, os, re, shutil, signal, subprocess, tempfile, threading, time
+import json, os, re, shutil, signal, subprocess, threading, time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-PROJ = Path(os.environ.get('PROJ', '/home/claude/w113/next-cafe'))
-SB = Path(os.environ.get('SB', '/home/claude/sbtest'))
+PROJ = Path(os.environ.get('PROJ', '/home/claude/w/r113'))
+SB = Path(os.environ.get('SB', '/home/claude/sb113'))
+CAPS = PROJ / 'captures'
 NODEBIN = os.environ.get('NODEBIN', '/tmp/n26/node_modules/node/bin')   # Node.js 26.14.0, the class version
-ENV = {**os.environ, 'PATH': NODEBIN + ':' + os.environ['PATH'], 'NEXT_TELEMETRY_DISABLED': '1', 'DO_NOT_TRACK': '1'}
+CLI = '/home/claude/sb/node_modules/.bin/supabase'
+ENV = {**os.environ, 'PATH': NODEBIN + ':' + os.environ['PATH'], 'NEXT_TELEMETRY_DISABLED': '1', 'DO_NOT_TRACK': '1',
+       'SUPABASE_TELEMETRY_DISABLED': '1', 'PLAYWRIGHT_BROWSERS_PATH': '/opt/pw-browsers',
+       'NEXT_FONT_GOOGLE_MOCKED_RESPONSES': '/home/claude/w/fontmock/fontmock.js'}
 strip = lambda s: re.sub(r'\x1b\[[0-9;?]*[A-Za-z]', '', s)
 res = {'steps': {}}
 
 
-def run(key, cmd, cwd=PROJ, show=None):
-    p = subprocess.run(cmd, cwd=cwd, shell=True, capture_output=True, text=True, env=ENV)
+def run(key, cmd, cwd=PROJ, show=None, env=None):
+    p = subprocess.run(cmd, cwd=cwd, shell=True, capture_output=True, text=True, env=env or ENV)
     out = strip(p.stdout + p.stderr).rstrip('\n')
     res['steps'][key] = {'cmd': show or cmd, 'out': out, 'code': p.returncode}
+    print('--', key, p.returncode)
     return out
 
 
-# `npm run dev` runs in its own network namespace with only loopback up, so it gets port 3000 even when other
-# projects on this machine hold it. The banner's "Network:" line (the LAN address) is missing for that reason.
-LO_UP = """import fcntl, os, socket, struct, sys
-s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-f = struct.unpack('16sH14s', fcntl.ioctl(s, 0x8913, struct.pack('16sH14s', b'lo', 0, b'')))[1]
-fcntl.ioctl(s, 0x8914, struct.pack('16sH14s', b'lo', f | 1, b''))
-os.execvp(sys.argv[1], sys.argv[1:])"""
-
-
-def dev(key, cwd):
-    """`npm run dev` until Ready, then stop it. Returns the banner."""
-    shutil.rmtree(cwd / '.next', ignore_errors=True)
-    p = subprocess.Popen(['unshare', '-n', 'python3', '-c', LO_UP, 'npm', 'run', 'dev'], cwd=cwd, env=ENV, stdout=subprocess.PIPE,
-                         stderr=subprocess.STDOUT, text=True, start_new_session=True)
-    buf = []
-    threading.Thread(target=lambda: [buf.append(l) for l in p.stdout], daemon=True).start()
-    for _ in range(300):
-        if 'Ready' in strip(''.join(buf)):
-            break
-        time.sleep(0.2)
-    time.sleep(0.8)
-    os.killpg(p.pid, signal.SIGTERM)
-    p.wait()
-    log = ''.join(buf)
-    res['steps'][key] = {'cmd': 'npm run dev', 'out': strip(log).rstrip('\n'), 'code': 0}
-
-
-status = json.loads(subprocess.run('npx supabase status -o json', cwd=SB, shell=True, capture_output=True,
-                                   text=True, env=ENV).stdout)
-URL, KEY = status['API_URL'], status['PUBLISHABLE_KEY']
+CAPS.mkdir(exist_ok=True)
+subprocess.run(['/home/claude/w/use.sh', 's112', str(PROJ)], check=True)
+# the student's next-cafe is on branch main; the work folder's own leftovers stay out of git status
+subprocess.run(['git', 'checkout', '-q', '-B', 'main'], cwd=PROJ, check=True)
+subprocess.run(['git', 'branch', '-q', '--unset-upstream'], cwd=PROJ, stderr=subprocess.DEVNULL)
+excl = PROJ / '.git' / 'info' / 'exclude'
+if 'captures/' not in excl.read_text():
+    excl.write_text(excl.read_text() + '\ncaptures/\ntools/\n')
+status = json.loads(subprocess.run([CLI, 'status', '-o', 'json'], cwd=SB, capture_output=True, text=True, env=ENV).stdout)
+URL, KEY, SECRET = status['API_URL'], status['PUBLISHABLE_KEY'], status['SECRET_KEY']
 res['versions'] = {
     'node': subprocess.run([NODEBIN + '/node', '-v'], capture_output=True, text=True).stdout.strip(),
     'next': json.loads((PROJ / 'node_modules/next/package.json').read_text())['version'],
     'git': subprocess.run(['git', '--version'], capture_output=True, text=True).stdout.strip(),
-    'supabase_cli': strip(subprocess.run('npx supabase --version', cwd=SB, shell=True, capture_output=True,
-                                         text=True, env=ENV).stdout).strip(),
+    'supabase_cli': subprocess.run([CLI, '--version'], capture_output=True, text=True, env=ENV).stdout.strip(),
+    'postgres': strip(subprocess.run(['psql', status['DB_URL'], '-Atc', 'show server_version'], capture_output=True, text=True).stdout).strip(),
 }
 
-# 1. before: clean working tree, then .env.local written, still clean
-(PROJ / '.env.local').unlink(missing_ok=True)
+# ---- 1. next-cafe as 112 left it --------------------------------------------------------------------------------
 run('status_before', 'git status')
-(PROJ / '.env.local').write_text(f'NEXT_PUBLIC_SUPABASE_URL={URL}\nNEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY={KEY}\n')
-run('ls_env', 'ls -a')
-run('status_after', 'git status')
-run('check_ignore', 'git check-ignore -v .env.local')
-run('status_ignored', 'git status --ignored')
-run('gitignore_env', "grep -n -B1 'env' .gitignore")
-dev('dev_env', PROJ)
+shutil.rmtree(PROJ / '.next', ignore_errors=True)
+dev = subprocess.Popen('npm run dev -- -p 3113', cwd=PROJ, shell=True, env=ENV, stdout=subprocess.PIPE,
+                       stderr=subprocess.STDOUT, text=True, start_new_session=True)
+buf = []
+threading.Thread(target=lambda: [buf.append(l) for l in dev.stdout], daemon=True).start()
+for _ in range(300):
+    if 'Ready' in strip(''.join(buf)):
+        break
+    time.sleep(0.2)
+try:
+    subprocess.run([NODEBIN + '/node', str(HERE / 'demo.js'), 'app'], env=ENV, check=True)
+    run('status_order', 'git status')
+    run('cat_orders', 'cat data/orders.json')
+    run('grep_newjpg', 'grep -n "new.jpg" data/menus.ts')
+finally:
+    os.killpg(dev.pid, signal.SIGTERM)
+    dev.wait()
+    (CAPS / 'dev.log').write_text(strip(''.join(buf)))
+    subprocess.run(['git', 'checkout', '--', 'data/orders.json'], cwd=PROJ)
 
-# 2. mistakes, each in a throwaway copy (node_modules hard-linked) so next-cafe itself stays as it is
-def clone():
-    d = Path(tempfile.mkdtemp(prefix='cafe-'))
-    shutil.copytree(PROJ, d / 'next-cafe', symlinks=True, ignore=shutil.ignore_patterns('node_modules', '.next', '.env*'))
-    subprocess.run(['cp', '-al', str(PROJ / 'node_modules'), str(d / 'next-cafe' / 'node_modules')], check=True)
-    return d / 'next-cafe'
+# ---- 2. the Supabase project: Studio screens, Data API and Auth -------------------------------------------------
+subprocess.run([NODEBIN + '/node', str(HERE / 'demo.js'), 'studio'], env=ENV, check=True)
+SENV = {**ENV, 'URL': URL, 'KEY': KEY, 'SECRET': SECRET}
+run('curl_menus', 'curl -s "$URL/rest/v1/menus" -H "apikey: $KEY"', env=SENV)
+run('curl_auth', 'curl -s "$URL/auth/v1/health" -H "apikey: $KEY"', env=SENV)
 
-c = clone()   # the dot is missing: env.local
-(c / 'env.local').write_text((PROJ / '.env.local').read_text())
-run('err_nodot_status', 'git status', cwd=c)
-dev('err_nodot_dev', c)
-time.sleep(1); shutil.rmtree(c.parent, ignore_errors=True)
+# what 114 will show (instructor check, and the preview on the keys slide): menus with RLS on and no policy
+sql = subprocess.run(['git', '-C', '/home/claude/w/next-cafe', 'show', 's114:db/menus.sql'], capture_output=True, text=True).stdout
+(CAPS / 'menus-s114.sql').write_text(sql)
+run('psql_menus', f"psql '{status['DB_URL']}' -f {CAPS / 'menus-s114.sql'}")
+time.sleep(4)   # PostgREST reloads its schema cache after the DDL
+run('curl_pub', 'curl -s "$URL/rest/v1/menus?select=id,name,price" -H "apikey: $KEY"', env=SENV)
+run('curl_secret', 'curl -s "$URL/rest/v1/menus?select=id,name,price" -H "apikey: $SECRET"', env=SENV)
+run('psql_select', f"psql '{status['DB_URL']}' -c 'select id, name, price from menus'")
+# connection strings: a special character left as it is, and the password placeholder left in (local DB port 55322)
+run('url_at', 'psql "postgresql://postgres:ab@cd@127.0.0.1:55322/postgres" -c "select 1"')
+run('url_enc', 'psql "postgresql://postgres:ab%40cd@127.0.0.1:55322/postgres" -c "select 1"')
+run('url_placeholder', 'psql "postgresql://postgres:[YOUR-DATABASE-PASSWORD]@127.0.0.1:55322/postgres" -c "select 1"')
+run('db_reset', f'{CLI} db reset', cwd=SB)
 
-c = clone()   # .env* taken out of .gitignore
-g = c / '.gitignore'
-g.write_text(g.read_text().replace('.env*\n', ''))
-(c / '.env.local').write_text((PROJ / '.env.local').read_text())
-run('err_noignore_status', 'git status', cwd=c)
-time.sleep(1); shutil.rmtree(c.parent, ignore_errors=True)
-
-c = clone()   # a team shares the names, not the values: .env.example is caught by .env* until it gets its own line
-(c / '.env.local').write_text((PROJ / '.env.local').read_text())
-(c / '.env.example').write_text('NEXT_PUBLIC_SUPABASE_URL=\nNEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=\n')
-run('ex_status', 'git status', cwd=c)
-run('ex_check', 'git check-ignore -v .env.example', cwd=c)
-with open(c / '.gitignore', 'a') as f:
-    f.write('!.env.example\n')
-run('ex_tail', 'tail -n 3 .gitignore', cwd=c)
-run('ex_status2', 'git status', cwd=c)
-time.sleep(1); shutil.rmtree(c.parent, ignore_errors=True)
-
-# 3. the local stack (instructor notes) and one GET to the auto API: there is no table yet
-run('sb_status', 'npx supabase status -o pretty', cwd=SB)
-# in next-cafe, with the two values of .env.local read into the shell (bash's `source`, here `.`)
-run('curl_menus', '. ./.env.local && curl -s "$NEXT_PUBLIC_SUPABASE_URL/rest/v1/menus" -H "apikey: $NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY"',
-    show='curl -s "$NEXT_PUBLIC_SUPABASE_URL/rest/v1/menus" -H "apikey: $NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY"')
-run('curl_auth', '. ./.env.local && curl -s "$NEXT_PUBLIC_SUPABASE_URL/auth/v1/health" -H "apikey: $NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY"',
-    show='curl -s "$NEXT_PUBLIC_SUPABASE_URL/auth/v1/health" -H "apikey: $NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY"')
-
-# Keys never go into the repo, even the local stack's well-known defaults (the publishable one included, so nobody
-# copies it as if it were theirs): keep the sb_..._ prefix or the first 10 characters, hide the rest.
+# ---- 3. mask and save -------------------------------------------------------------------------------------------
 def keep(h):
     return h.rfind('_') + 1 if h.startswith('sb_') else 10
 
 
-hide = [status[k] for k in ('PUBLISHABLE_KEY', 'SECRET_KEY', 'ANON_KEY', 'SERVICE_ROLE_KEY', 'JWT_SECRET') if status.get(k)] + [status['S3_PROTOCOL_ACCESS_KEY_ID'], status['S3_PROTOCOL_ACCESS_KEY_SECRET']]
-dbpw = status['DB_URL'].split('//', 1)[1].split('@', 1)[0].split(':', 1)[1]
+hide = [status[k] for k in ('PUBLISHABLE_KEY', 'SECRET_KEY', 'ANON_KEY', 'SERVICE_ROLE_KEY', 'JWT_SECRET') if status.get(k)]
 for v in res['steps'].values():
-    v['out'] = v['out'].replace(':' + dbpw + '@', ':' + '•' * len(dbpw) + '@')
-    for h in hide:
-        v['out'] = v['out'].replace(h, h[:keep(h)] + '•' * (len(h) - keep(h)))
-
+    for f in ('cmd', 'out'):
+        v[f] = v[f].replace(status['DB_URL'], 'postgresql://postgres:••••••••@127.0.0.1:55322/postgres')
+        for h in hide:
+            v[f] = v[f].replace(h, h[:keep(h)] + '•' * 12)
 (HERE / 'out').mkdir(exist_ok=True)
 (HERE / 'out' / 'term.json').write_text(json.dumps(res, ensure_ascii=False, indent=1) + '\n')
+shutil.copy(HERE / 'out' / 'term.json', CAPS / 'term.json')
 print('saved', HERE / 'out' / 'term.json', len(res['steps']), 'steps')

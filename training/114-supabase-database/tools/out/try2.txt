@@ -1,0 +1,3 @@
+select id, name from menus where name = '' or '1'='1'
+이어붙이기: 4 줄
+$1: 0 줄

@@ -1,14 +1,46 @@
-# Slides of deck 115, cover to part 3. Run through gen.py, which defines the helpers.
+import re
+# Slides of deck 115. Run through gen.py, which defines the helpers and loads tools/out/res.json.
 P1, P2, P3, P4, P5, P6 = "1. 왜 필요한가", "2. 가장 작은 예제", "3. 하나씩 보기", "4. 비교", "5. 오류와 함정", "6. 실제 상황"
-RUN = RES["run"]
-RLS = RES["rls"]
+T = RES["t"]
+LOG = RES["logs"]
 CL = RES["claims"]
-NAV_A = RUN["a_add"]["nav"]          # 홈 메뉴 소개 내 주문 a@example.com 로그아웃
+HOST = "localhost:3000"
 
 
-def dl(state, word):
-    """first dev-log line of a state that contains word"""
-    return next(l for l in RES["dev"][state].split("\n") if word in l)
+def tl(name):
+    """lines of a captured text file, without empty lines at the end"""
+    return T[name].rstrip("\n").split("\n")
+
+
+def li(f, n):
+    """index in an editor box of file line n"""
+    return n - f.start
+
+
+def up(html_, order):
+    """give the outer div of a box a rise build"""
+    return html_.replace('<div style="position:absolute', f'<div{rise(order)} style="position:absolute', 1)
+
+
+def panel(x, y, w, h, title, color, order=None, sub=None):
+    at = rise(order) if order else ""
+    s = (f'<div{at} style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;box-sizing:border-box;border-radius:18px;background:#FFFFFF;border:4px solid {color}">'
+         + p(f"position:absolute;left:26px;top:16px;font-size:30px;font-weight:900;color:{color};white-space:nowrap", title))
+    if sub:
+        s += p(f"position:absolute;left:26px;top:60px;font-size:22px;color:{SUB};white-space:nowrap", sub)
+    return s + '</div>'
+
+
+def pill(x, y, w, text, color, order=None, fs=24, mono=True, h=56):
+    at = rise(order) if order else ""
+    return p(f"position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;box-sizing:border-box;border-radius:12px;border:3px solid {color};background:#FFFFFF;"
+             f"font-family:{MONO if mono else SANS};font-size:{fs}px;font-weight:700;color:{color};line-height:{h - 6}px;text-align:center;white-space:nowrap", text, at)
+
+
+def flag(x, y, text, color, order=None, size=24):
+    """a small filled label (잘못된 예, 115 and the like)"""
+    at = fade(order) if order else ""
+    return p(f"position:absolute;left:{x}px;top:{y}px;padding:4px 16px;border-radius:8px;background:{color};color:#FFFFFF;font-size:{size}px;font-weight:900;white-space:nowrap", e(text), at)
 
 
 # =====================================================================================================================
@@ -16,290 +48,587 @@ def dl(state, word):
 # =====================================================================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
        '<p style="font-size:28px;font-weight:700;color:#7DD3F0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 115</p>',
-       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">로그인하고<br>내 주문만 보기</h1>',
-       '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">Supabase Auth로 가입과 로그인을 붙이고<br>RLS 정책 두 줄로 남의 주문을 막아요</p>']
+       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">로그인과<br>내 주문</h1>',
+       '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">Supabase Auth로 가입하고 로그인해요<br>주문은 서버가 pg로 내 것만 골라 와요</p>']
 CX = 1240
-for k, (t, c, sub) in enumerate([("브라우저", "#5BC48A", "이메일 · 비밀번호"), ("Next 서버", "#7FA6F2", "Server Action · proxy.ts"), ("Supabase", "#B9A6F2", "Auth · orders + RLS")]):
-    cov.append(nbox(CX, 170 + k * 260, 520, 140, t, c, sub, 2 + k, fs=36, fill="#252C3A", subc="#C9D2E3"))
+for k, (t, c, sub) in enumerate([("브라우저", "#5BC48A", "쿠키에 로그인 토큰"), ("Next 서버", "#7FA6F2", "getClaims · pg"), ("Supabase", "#B9A6F2", "Auth · orders 표")]):
+    cov.append(nbox(CX, 170 + k * 260, 520, 140, t, c, sub, 2 + k, fs=36, fill="#252C3A", subc="#C9D2E3", submono=(k == 1)))
 for k in range(2):
     cov.append(arrow(CX + 260, 170 + k * 260 + 150, CX + 260, 170 + (k + 1) * 260 - 10, "#5FC6CF", 3 + k, 5, 20))
-W("cover", cov, "오늘은 카페 앱에 로그인을 붙여요. 114에서 메뉴를 Supabase 표에서 읽었어요. 이번에는 이메일과 비밀번호로 가입하고 로그인하고 로그아웃하는 흐름을 만들어요. 그다음 orders 표를 만들고 RLS 정책 두 개를 달아서, 로그인한 사람이 자기 주문만 넣고 자기 주문만 보게 해요. 폼은 104와 105에서 배운 Server Action과 useActionState로 만들어요. 이 덱은 수업 내용을 복습하도록 정리했어요.")
+W("cover", cov, "오늘은 카페 앱에 로그인을 붙이고, 로그인한 사람이 자기 주문만 보게 만들어요. 114에서 메뉴를 Supabase 표로 옮겼고 Next 서버가 pg로 읽었어요. 오늘은 supabase-js를 처음 써요. 가입, 로그인, 로그아웃만 supabase-js로 하고, 주문 표는 114처럼 서버가 pg로 읽고 써요. 누가 주문했는지는 로그인 토큰에서 꺼내요. 이 덱은 수업 내용을 복습하도록 정리했어요.")
 ORDER.append("toc")
 
 # =====================================================================================================================
 # Part 1: why
 # =====================================================================================================================
-o = [sec("why")] + head(P1, "주문은 한 표에 모이는데, 누구 것인지 가려야 해요")
-th, thh, _ = term(96, 220, 980, psql_rows(RES["psql"]["orders_all"]), 26, "psql · postgres 계정(관리자)")
+o = [sec("why")] + head(P1, "주문한 사람이 둘 다 민수예요")
+wa = win(96, 200, 820, "why-cart-before", HOST + "/cart", 60, 400)
+wb = win(1004, 200, 820, "why-orders", HOST + "/orders", 60, 350)
+o += [wa.html(), wb.html()]
+o.append(outline(1, *wa.rect(36, 335, 256, 41), ERRC))
+o.append(outline(2, *wb.rect(20, 214, 920, 38), ERRC))
+o.append(outline(2, *wb.rect(20, 292, 920, 38), ERRC))
+o.append(caption(700, "112의 장바구니는 이름만 받아요. 이름이 같으면 누가 주문했는지 가릴 수 없어요", 3, INK, 30))
+o.append(caption(770, "오늘의 목표: 로그인한 사람으로 주문을 받고, 내 주문만 보여 줘요", 4, AUTH, 30))
+W("why", o, "112에서 만든 장바구니를 다시 열어 봐요. 왼쪽이 /cart예요. 주문할 때 받는 건 이름 칸 하나예요. 오른쪽 주문 현황에는 1번도 민수, 2번도 민수예요. 실제로는 두 사람이 주문했는데 화면만으로는 같은 사람인지 다른 사람인지 몰라요. 이름은 누구나 아무렇게나 적을 수 있으니까요. 그래서 오늘은 로그인을 붙여요. 로그인한 사람을 주문에 적어 두면, 내가 주문한 것만 따로 보여 줄 수 있어요." + SHOT)
+
+o = [sec("why2")] + head(P1, "주문은 프로젝트 안 파일에 쌓이고 있어요")
+jl = tl("why-orders.json")[:17]
+fj = Ed(96, 196, 860, jl, fname="orders.json", fs=21, path="next-cafe › data › orders.json", min_fs=16)
+o.append(fj.html())
+th, thh, _ = term(1010, 196, 814, [("cmd", "git status --short -- data")] + [("out", l) for l in tl("why-gitstatus.txt")], 24, "터미널 · 주문 두 번 뒤")
 o.append(th)
-o.append(say(96, 220 + thh + 30, 980, "관리자 계정으로 보면 손님 둘의 주문이 한 표에 다 보여요", SUB, 26, 1, 400))
-for k, (who, row, c) in enumerate([("a@example.com으로 로그인", "아메리카노 2잔", AUTH), ("b@example.com으로 로그인", "모카 1잔", AUTH)]):
-    y = 240 + k * 300
-    o.append(nbox(1200, y, 620, 120, who, c, None, 2 + 2 * k, fs=30))
-    o.append(arrow(1510, y + 130, 1510, y + 180, c, 3 + 2 * k, 5, 16))
-    o.append(chip(1330, y + 196, f"보이는 줄: {row} 하나", DATA, fade(3 + 2 * k), 26, False))
-o.append(caption(880, "오늘의 목표: 같은 표에서 로그인한 사람이 자기 줄만 넣고, 자기 줄만 봐요", 6, AUTH, 30))
-W("why", o, "카페 앱의 주문은 orders라는 표 하나에 모여요. 왼쪽은 관리자 계정인 postgres로 psql에 들어가서 본 실제 표예요. a@example.com의 아메리카노 2잔과 b@example.com의 모카 1잔이 한 표에 같이 있어요. 손님 화면은 달라야 해요. a로 로그인하면 아메리카노 한 줄만, b로 로그인하면 모카 한 줄만 보여야 해요. 이걸 하려면 두 가지가 필요해요. 지금 누가 쓰는지 알아내는 로그인, 그리고 그 사람 줄만 내주는 규칙이에요. 오늘 둘 다 만들어요. 이 표는 오늘 실습을 끝까지 한 뒤의 모습이에요." + TERM)
+o.append(tag(1010, 196 + thh + 40, "주문할 때마다 소스 폴더의 파일이 바뀌어요", ERRC, 1, 26, False, w=814))
+o.append(nbox(1010, 560, 814, 150, "배포한 서버", NXS, "여러 대로 나뉘고, 파일을 함께 쓰지 못해요", 2, fs=30, submono=False))
+o.append(nbox(1010, 760, 814, 150, "데이터베이스의 orders 표", SBC, "어느 서버에서 읽어도 같은 줄이 나와요", 3, fs=30, submono=False))
+W("why2", o, "112의 주문은 data/orders.json 파일에 저장돼요. 왼쪽이 주문을 두 번 한 뒤의 파일이에요. 오른쪽 git status를 보면 data/orders.json이 바뀐 파일로 떠요. 주문이 소스 코드와 같은 폴더에 쌓이는 거예요. 내 컴퓨터에서는 그럭저럭 돌아가지만, 103처럼 Vercel에 배포하면 서버가 여러 대로 나뉘어 돌고 서버 안의 파일을 손님 모두가 함께 쓰는 저장소로 쓸 수 없어요. 그래서 주문도 114의 메뉴처럼 데이터베이스 표로 옮겨요. 표는 어느 서버에서 읽어도 같은 줄을 돌려줘요." + TERM)
 
-o = [sec("why2")] + head(P1, "91의 장바구니는 그 기기에만 남아요")
-o.append(nbox(96, 240, 760, 300, "휴대폰 브라우저", BRW, None, None, fs=34))
-o.append(chip(170, 380, 'localStorage "cart"', DATA, "", 28))
-o.append(say(170, 450, 640, "아메리카노 2잔이 들어 있어요", INK, 28))
-o.append(nbox(1064, 240, 760, 300, "노트북 브라우저", BRW, None, 1, fs=34))
-o.append(chip(1138, 380, 'localStorage "cart"', GRAY, fade(1), 28))
-o.append(say(1138, 450, 640, "비어 있어요", ERRC, 28, 1))
-o.append(arrow(880, 390, 1040, 390, ERRC, 1, 5, 18, dash=True))
-o.append(label(960, 340, "옮겨 가지 않아요", ERRC, 1, 24, False))
-o.append(nbox(580, 640, 760, 170, "Supabase orders 표", SBC, "누구 주문인지 user_id로 적어 둬요", 2, fs=34))
-o.append(arrow(476, 550, 640, 630, AUTH, 3, 5, 18))
-o.append(arrow(1444, 550, 1280, 630, AUTH, 3, 5, 18))
-o.append(label(420, 600, "a로 로그인", AUTH, 3, 24, False))
-o.append(label(1500, 600, "a로 로그인", AUTH, 3, 24, False))
-o.append(caption(870, "서버 표에 두고 로그인으로 사람을 알아보면, 어느 기기에서 열어도 같은 주문이 나와요", 4, INK, 30))
-W("why2", o, "91에서는 장바구니를 localStorage의 cart에 저장했어요. 새로고침해도 남아서 좋았지만, 그 브라우저 안에만 있어요. 휴대폰에서 담은 장바구니는 노트북에서 열면 비어 있어요. 주문처럼 남아야 하는 기록은 서버 쪽 표에 둬야 해요. 그런데 표에 두면 모든 손님의 주문이 섞이니, 지금 들어온 사람이 누구인지 알아야 해요. 그래서 로그인이 필요해요. 같은 a 계정으로 로그인하면 어느 기기에서 열어도 a의 주문이 나와요.")
-
-o = [sec("big")] + head(P1, "로그인은 세 곳을 오가요")
-o.append(nbox(96, 300, 440, 170, "브라우저", BRW, "로그인 폼", None, fs=36))
-o.append(nbox(740, 300, 440, 170, "Next 서버", NXS, "Server Action", 1, fs=36))
-o.append(nbox(1384, 300, 440, 170, "Supabase Auth", AUTH, "auth.users", 2, fs=36))
-o.append(arrow(546, 360, 730, 360, BRW, 1, 5, 18))
-o.append(label(638, 322, "① 이메일·비번", BRW, 1, 22, False))
-o.append(arrow(1190, 360, 1374, 360, NXS, 2, 5, 18))
-o.append(label(1282, 322, "② signIn…", NXS, 2, 22))
-o.append(arrow(1374, 420, 1190, 420, AUTH, 3, 5, 18))
-o.append(label(1282, 460, "③ 세션(토큰)", AUTH, 3, 22, False))
-o.append(arrow(730, 420, 546, 420, NXS, 4, 5, 18))
-o.append(label(638, 460, "④ 쿠키에 저장", DATA, 4, 22, False))
-o.append(nbox(96, 640, 440, 150, "다음 요청마다", BRW, "쿠키가 같이 가요", 5, fs=32))
-o.append(nbox(740, 640, 440, 150, "proxy.ts", NXS, "쿠키 확인 · 새로 고침", 5, fs=32))
-o.append(nbox(1384, 640, 440, 150, "orders 표", SBC, "RLS: 내 줄만", 6, fs=32))
-o.append(arrow(546, 715, 730, 715, BRW, 5, 5, 18))
-o.append(arrow(1190, 715, 1374, 715, NXS, 6, 5, 18))
-o.append(label(1282, 676, "토큰을 들고", NXS, 6, 22, False))
-o.append(caption(860, "로그인 결과는 쿠키에 남고, 표는 그 토큰을 보고 줄을 골라요", 7, INK, 30))
-W("big", o, "오늘 만들 흐름을 한 장에 그렸어요. 위는 로그인하는 순간이에요. 브라우저가 폼으로 이메일과 비밀번호를 보내면, Next 서버의 Server Action이 Supabase Auth에 로그인을 요청해요. Auth는 확인이 되면 세션을 돌려주는데, 이 세션 안에 토큰이 들어 있어요. Next 서버는 그 세션을 쿠키에 담아 브라우저에 보내요. 아래는 그다음 요청이에요. 브라우저는 요청마다 쿠키를 같이 보내고, proxy.ts가 쿠키를 확인하고 필요하면 새로 고쳐요. 페이지가 orders 표를 읽을 때는 그 토큰을 들고 가요. 표에 달린 RLS 정책이 토큰 속 사용자 번호를 보고 그 사람 줄만 내줘요. 색은 끝까지 같아요. 브라우저는 초록, Next 서버는 파랑, Supabase는 보라, 사용자와 Auth는 청록, 데이터는 주황, 오류는 빨강이에요.")
+o = [sec("big")] + head(P1, "로그인은 supabase-js, 주문 표는 pg예요")
+o.append(panel(96, 220, 360, 560, "브라우저", BRW))
+o.append(pill(126, 330, 300, "로그인 폼", BRW, None, 26, False))
+o.append(pill(126, 430, 300, "쿠키", BRW, None, 26, False))
+o.append(say(126, 520, 300, "sb-…-auth-token에 로그인 토큰이 들어 있어요", SUB, 22, None, 400))
+o.append(panel(560, 220, 600, 560, "Next 서버", NXS, 1))
+o.append(pill(590, 320, 540, "proxy.ts · 쿠키 새로 고침", NXS, 1, 24))
+o.append(pill(590, 410, 540, "Server Action · signIn, placeOrder", NXS, 1, 22))
+o.append(pill(590, 500, 540, "getClaims() → sub", AUTH, 2, 24))
+o.append(pill(590, 640, 540, "pg Pool · DATABASE_URL", DATA, 3, 24))
+o.append(panel(1434, 220, 390, 250, "Supabase Auth", AUTH, 2, "auth.users"))
+o.append(pill(1464, 370, 330, "가입 · 로그인 · 토큰", AUTH, 2, 24, False))
+o.append(panel(1434, 530, 390, 250, "Postgres", SBC, 3, "RLS 켬 · 정책 없음"))
+o.append(pill(1464, 680, 330, "orders 표 · user_id", SBC, 3, 24, False))
+o.append(arrow(466, 450, 550, 450, BRW, 1, 5, 18))
+o.append(arrow(1170, 345, 1424, 345, AUTH, 2, 5, 18))
+o.append(label(1297, 300, "supabase-js", AUTH, 2, 22))
+o.append(label(1297, 392, "publishable 키", AUTH, 2, 21, False))
+o.append(arrow(1170, 668, 1424, 668, DATA, 3, 5, 18))
+o.append(label(1297, 622, "pg", DATA, 3, 22))
+o.append(label(1297, 714, "DATABASE_URL", DATA, 3, 21))
+o.append(caption(830, "누구인지는 Auth가 알려 주고, 그 사람 줄만 고르는 일은 서버 코드가 해요", 4, INK, 30))
+W("big", o, "오늘 만들 그림이에요. 브라우저는 로그인 폼으로 이메일과 비밀번호를 보내고, 로그인이 되면 쿠키에 토큰을 받아 둬요. Next 서버에는 세 가지가 있어요. 요청마다 쿠키를 새로 고치는 proxy.ts, 폼을 받는 Server Action, 그리고 쿠키 속 토큰을 확인해 사용자 번호를 꺼내는 getClaims예요. 이 번호를 claims의 sub라고 불러요. Supabase 쪽으로는 길이 둘이에요. 가입과 로그인은 supabase-js가 publishable 키로 Auth에 부탁해요. 주문 표는 114의 메뉴처럼 pg가 DATABASE_URL로 읽고 써요. pg로 들어가는 postgres 계정은 RLS를 건너뛰니까, 그 사람 줄만 고르는 일은 서버 코드가 where user_id로 해요. 색은 끝까지 같아요. 브라우저는 초록, Next 서버는 파랑, Supabase는 보라, 로그인과 Auth는 청록, 데이터는 주황, 오류는 빨강이에요.")
 
 # =====================================================================================================================
-# Part 2: the smallest example
+# Part 2: smallest example
 # =====================================================================================================================
-o = [sec("min1")] + head(P2, "패키지 둘을 깔고, 파일 셋으로 연결해요")
-th, thh, _ = term(96, 210, 900, [("cmd", "npm install @supabase/supabase-js @supabase/ssr"), ("dim", "..."),
-                                  ("out", f'@supabase/supabase-js {RES["versions"]["@supabase/supabase-js"]}'),
-                                  ("out", f'@supabase/ssr {RES["versions"]["@supabase/ssr"]}')], 24, "next-cafe")
+o = [sec("min1")] + head(P2, "supabase-js와 @supabase/ssr을 설치해요", BL)
+npm = LOG["npm-install"]
+rows = [("cmd", "npm install @supabase/supabase-js @supabase/ssr")] + [("warn", l) for l in npm[:2]] + [("dim", "… (eslint 플러그인끼리의 버전 경고가 이어져요)")] + [("out", l) for l in npm[-4:]]
+th, thh, cy = term(96, 196, 1100, rows, 22, "터미널 · ~/next-cafe")
 o.append(th)
-o.append(say(96, 210 + thh + 20, 900, "설치된 판: npm ls로 확인한 값이에요", GRAY, 20, None, 400))
-items = [(0, "next-cafe", "open"), (1, "lib/supabase", "open"), (2, "client.ts", "file", None, fade(2)), (2, "server.ts", "file", None, ""),
-         (2, "proxy.ts", "file", NXS, fade(3)), (1, "proxy.ts", "file", NXS, fade(3)), (1, ".env.local", "file")]
-ex, ys, exh = explorer(1000, 210, 420, items, 26, "NEXT-CAFE")
-o.append(ex)
-o.append(tag(1440, ys[2], "브라우저 컴포넌트용", BRW, 2, 24))
-o.append(tag(1440, ys[3], "서버(page, action)용 · 114", NXS, None, 24))
-o.append(tag(1440, ys[4], "요청마다 쿠키 새로 고침", NXS, 3, 24))
-o.append(tag(1440, ys[5], "Next가 부르는 자리", NXS, 3, 24))
-o.append(say(96, 560, 900, "쿠키를 읽고 쓰는 방법이 자리마다 달라서 셋이에요", INK, 30, 4))
-o.append(rows_table(96, 640, 900, [("자리", 260), ("쿠키를 어떻게", 640)],
-                    [("브라우저", "document.cookie를 라이브러리가 알아서"), ("서버 컴포넌트", "next/headers의 cookies()"), ("proxy", "request와 response 쿠키")],
-                    24, 70, 20, {(0, 0): BRW, (1, 0): NXS, (2, 0): NXS}, rise(4)))
-W("min1", o, "먼저 패키지 둘을 깔아요. supabase-js는 114에서 쓴 클라이언트이고, ssr은 그 클라이언트가 쿠키에 세션을 넣고 꺼내게 해 주는 도우미예요. 파일은 공식 안내대로 셋을 둬요. lib/supabase/client.ts는 브라우저에서 도는 컴포넌트용, server.ts는 114에서 만든 서버용이에요. 오늘 새로 lib/supabase/proxy.ts와 프로젝트 맨 위 proxy.ts를 만들어요. 왜 셋이냐면 쿠키를 다루는 방법이 자리마다 달라서예요. 브라우저는 라이브러리가 알아서 하고, 서버 컴포넌트와 Server Action은 next/headers의 cookies를 쓰고, proxy는 요청과 응답에 붙은 쿠키를 직접 만져요. .env.local은 114에서 만든 그대로예요. 오늘 실습에서 client.ts는 만들어만 두고, 다음 시간에 브라우저에서 파일을 올릴 때 써요.")
+o.append(tint(1, 112, cy(4) - 17, 1068, 33 * 4, GR, 0.22))
+fp = ed("s115", "package.json", 1250, 196, 574, 22, 10, 23)
+o.append(fp.html())
+o.append(fp.tint(2, li(fp, 12), 2, OR))
+o.append(tag(1250, fp.top + fp.h + 40, "dependencies에 두 줄이 생겨요", OR, 2, 26, False, w=574))
+o.append(say(96, 196 + thh + 40, 1100, "supabase-js는 Supabase를 부르는 도구, @supabase/ssr은 로그인 정보를 쿠키에 담아 Next 서버와 주고받게 해 줘요", INK, 28, 3))
+W("min1", o, "먼저 패키지 두 개를 설치해요. @supabase/supabase-js는 Supabase의 Auth나 Storage를 부르는 공식 도구예요. @supabase/ssr은 로그인 정보를 쿠키에 담아서, 브라우저와 Next 서버가 같은 로그인 상태를 보게 해 줘요. 114까지는 pg만 썼으니 supabase-js는 오늘 처음이에요. 설치하면 npm warn 줄이 많이 나와요. eslint 플러그인끼리 버전이 맞지 않는다는 경고라 오늘 설치와는 상관없어요. added 15 packages와 found 0 vulnerabilities가 나오면 끝이에요. package.json의 dependencies에 두 줄이 생겨요. 버전은 찍은 날 기준이에요." + TERM)
 
-o = [sec("min2")] + head(P2, "서버용 클라이언트는 요청의 쿠키로 만들어요")
-es = ed("final", "lib/supabase/server.ts", left=96, top=196, w=1180, fs=18, a=4, b=27)
-o.append(es.html())
-o.append(es.lsp(1, es.find("cookieStore.getAll()"), bar=DATA))
-o.append(tag(es.left + es.w + 24, es.cy(es.find("cookieStore.getAll()")), "들어온 쿠키를 읽어요", DATA, 1, 26))
-o.append(es.tint(2, es.find("cookieStore.set("), 2, DATA))
-o.append(tag(es.left + es.w + 24, es.cy(es.find("cookieStore.set(")), "새 세션을 쿠키에 써요", DATA, 2, 26))
-o.append(es.tint(3, es.find("await connection()"), 1, NXS))
-o.append(tag(es.left + es.w + 24, es.cy(es.find("await connection()")), "요청이 올 때 만들어요", NXS, 3, 26))
-o.append(why("getAll과 setAll 두 칸만 주면, 로그인 정보를 쿠키에 넣고 빼는 일은 라이브러리가 해요", 4))
-W("min2", o, "114에서 만든 server.ts예요. createServerClient에 주소와 키를 주고, 쿠키를 읽는 getAll과 쓰는 setAll 두 함수를 넘겨요. 로그인하면 라이브러리가 setAll로 세션을 쿠키에 쓰고, 다음 요청에서 getAll로 꺼내 읽어요. 서버 컴포넌트에서는 쿠키를 쓸 수 없어서 try와 catch로 감싸 두는데, 그 일은 proxy.ts가 맡아요. 오늘 한 줄을 더했어요. 7번째 줄의 await connection()이에요. 로그인 정보는 요청마다 달라서 미리 그려 둘 수 없어요. Cache Components가 켜진 프로젝트에서 이 줄이 없으면 로그인한 뒤에 오류가 나요. 그 장면은 5파트에서 봐요." + PRET)
+o = [sec("min2")] + head(P2, ".env.local에 두 값을 더해요", BL)
+ex = ed("s115", ".env.example", 96, 196, 1100, 22, 6, 14)
+o.append(ex.html())
+o.append(ex.tint(1, li(ex, 11), 4, AUTH))
+env = ["MENU_API_URL=http://localhost:8000", "NEXT_PUBLIC_SHOP_PHONE=02-123-4567", "DATABASE_URL=postgresql://postgres:***@127.0.0.1:57322/postgres",
+       "NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:57321", "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_ACJW…"]
+fe = Ed(96, 196 + ex.h + 30, 1100, env, fname=".env.local", fs=22, path="로컬 Supabase 값, 키는 가렸어요")
+o.append(up(fe.html(), 2))
+o.append(fe.tint(3, 3, 2, AUTH))
+th, thh, _ = term(1250, 196, 574, [("dim", l) for l in LOG["dev-s114-env"][-1:]], 22, "next dev 터미널")
+o.append(up(th, 4))
+o.append(tag(1250, 196 + thh + 40, "저장하면 next dev가 다시 읽어요", NXS, 4, 26, False, w=574))
+o.append(tag(1250, 560, "주소와 publishable 키는 Supabase 대시보드 Connect 창에서 복사해요", AUTH, 3, 26, False, w=574))
+W("min2", o, "102에서 배운 대로 .env.local에 값을 넣어요. 위는 저장소에 올리는 .env.example이에요. 아래 두 줄이 오늘 더한 값이에요. NEXT_PUBLIC_SUPABASE_URL은 프로젝트 주소, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY는 publishable 키예요. 둘 다 Supabase 대시보드의 Connect 창에서 App Frameworks를 고르면 복사할 수 있어요. 아래 .env.local은 강사가 로컬 Supabase로 찍은 값이라 주소가 127.0.0.1이에요. 여러분은 클라우드 프로젝트의 https 주소를 넣어요. 키와 비밀번호는 가렸어요. 파일을 저장하면 next dev 터미널에 Reload env 줄이 찍히고 새 값을 읽어요. .env.example에는 진짜 값 대신 자리 표시만 적어요.")
 
-o = [sec("min3")] + head(P2, "proxy.ts는 모든 요청 앞에서 세션을 확인해요")
-ep = ed("final", "proxy.ts", left=96, top=196, w=860, fs=20)
-o.append(ep.html())
-o.append(ep.under(1, ep.find("export async function proxy"), "proxy", NXS))
-o.append(tag(96, ep.top + ep.h + 36, "이름이 proxy.ts, 자리는 프로젝트 맨 위(app 밖)", NXS, 1, 24, lead=False))
-eu = ed("final", "lib/supabase/proxy.ts", left=1000, top=196, w=824, fs=19, a=29, b=42)
-o.append(sx("final", eu, rise(2)))
-i_c = eu.find("getClaims()")
-o.append(eu.lsp(3, i_c, bar=AUTH))
-o.append(tag(1000, eu.top + eu.h + 36, "쿠키의 토큰을 확인하고, 낡았으면 새로 받아 와요", AUTH, 3, 24, lead=False))
-o.append(eu.tint(4, eu.find("if (!user"), 5, ERRC, 0.18))
-o.append(tag(1000, eu.top + eu.h + 80, "로그인 안 했는데 /orders면 /login으로", ERRC, 4, 24, lead=False))
-o.append(why("Next 16에서 middleware.ts가 proxy.ts로 이름이 바뀌었어요. 하는 일은 같아요", 5))
-W("min3", o, "왼쪽은 프로젝트 맨 위에 두는 proxy.ts예요. Next 16에서 middleware.ts가 proxy.ts로 이름이 바뀌었어요. 페이지가 그려지기 전에 모든 요청이 이 함수를 먼저 지나가요. matcher는 그림 파일 같은 정적 파일만 빼는 공식 안내의 값 그대로예요. 오른쪽은 lib/supabase/proxy.ts의 뒷부분이에요. 앞부분은 server.ts처럼 쿠키 두 칸을 주는 코드이고, 응답 쪽 쿠키에도 써 주는 점만 달라요. 핵심은 getClaims 한 줄이에요. 쿠키의 토큰이 진짜인지 확인하고, 시간이 지나 낡았으면 새 토큰을 받아 응답 쿠키에 실어 보내요. 공식 안내는 createServerClient와 getClaims 사이에 다른 코드를 넣지 말라고 해요. 마지막으로 로그인하지 않았는데 /orders로 오면 /login으로 보내요. 이 세 줄은 오늘 덧붙인 거예요." + PRET)
+o = [sec("min3")] + head(P2, "브라우저에 보여도 되는 키, 숨겨야 하는 키", BL)
+cols = [("값", 640), ("어디에 두나", 380), ("이 값으로 할 수 있는 일", 708)]
+rws = [("DATABASE_URL (114)", "서버만, NEXT_PUBLIC_ 없음", "postgres 계정으로 모든 표를 읽고 써요"),
+       ("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", "브라우저에 실려도 돼요", "RLS가 허락한 것만. 정책이 없으면 []"),
+       ("secret 키 (sb_secret_…)", "어디에도 넣지 않아요", "RLS를 건너뛰어요. 오늘은 쓰지 않아요")]
+o.append(rows_table(96, 190, 1728, cols, rws, 25, 84, 22, {(0, 0): DATA, (1, 0): AUTH, (2, 0): ERRC}, mono_cols=(0,)))
+d1 = tl("dataapi-1.txt")
+rows = [("cmd", 'curl -s -i "$API/rest/v1/menus?select=*" -H "apikey: $PK" | sed -n \'1p;$p\'')] + [("out", l) for l in d1[1:3]] + \
+       [("cmd", 'curl -s "$API/rest/v1/menus?select=id,name,price" -H "apikey: $SK"')] + [("out", l) for l in d1[7:11]]
+th, thh, cy = term(96, 560, 1728, rows, 22, "터미널 · $PK는 publishable 키, $SK는 secret 키")
+o.append(up(th, 1))
+o.append(tag(1000, cy(2), "publishable 키: 빈 배열", AUTH, 2, 26))
+o.append(tag(1000, cy(5), "secret 키: 네 줄이 다 와요", ERRC, 3, 26))
+W("min3", o, "키가 셋이라 헷갈리기 쉬워요. 114의 DATABASE_URL은 비밀번호가 들어 있는 연결 문자열이에요. postgres 계정으로 들어가서 모든 표를 마음대로 읽고 쓰니, NEXT_PUBLIC_을 붙이지 않고 서버에서만 읽어요. 오늘 더한 publishable 키는 이름에 NEXT_PUBLIC_이 붙어서 브라우저에 실려도 돼요. 이 키로 할 수 있는 일은 RLS가 허락한 것뿐이에요. 아래 첫 번째 curl이 그 증거예요. publishable 키로 menus를 달라고 하면 정책이 없으니 빈 배열이 와요. 두 번째는 secret 키예요. RLS를 건너뛰어서 네 줄이 다 와요. 그래서 secret 키는 브라우저는 물론이고 어디에도 넣지 않아요. 표는 이미 서버의 pg로 읽고 있으니 secret 키가 필요한 곳이 없어요. 로컬 Supabase에서 찍었고 키는 변수로 가렸어요." + TERM)
 
-o = [sec("min4")] + head(P2, "가입과 로그인은 Server Action 두 개예요")
-ea = ed("final", "app/login/actions.ts", left=96, top=196, w=880, fs=18, a=8, b=26)
-eb = ed("final", "app/login/actions.ts", left=1004, top=196, w=820, fs=18, a=27, b=42)
-o.append(ea.html())
-o.append(sx("final", eb, rise(2)))
-o.append(ea.boxw(1, ea.find("auth.signUp"), "auth.signUp", AUTH))
-o.append(eb.boxw(2, eb.find("auth.signInWithPassword"), "auth.signInWithPassword", AUTH))
-o.append(ea.tint(3, ea.find("if (error)"), 3, ERRC, 0.18))
-o.append(eb.tint(3, eb.find("if (error)"), 3, ERRC, 0.18))
-o.append(ea.tint(4, ea.find('redirect("/orders")'), 1, BRW, 0.2))
-o.append(eb.tint(4, eb.find('redirect("/orders")'), 1, BRW, 0.2))
-o.append(ea.tint(5, ea.find("if (!data.session)"), 3, GRAY, 0.2))
-yb = max(ea.top + ea.h, eb.top + eb.h) + 40
-o.append(tag(96, yb, "빨강: 실패하면 error.message를 돌려줘요 · 초록: 성공하면 /orders로", INK, 4, 26, lead=False))
-o.append(tag(96, yb + 50, "회색: 메일 확인을 켠 프로젝트면 가입 직후 세션이 없어요 (6파트)", GRAY, 5, 24, lead=False))
-o.append(why("첫 인자 prev는 useActionState가 넘겨 주는 지난 결과예요(105)", 6))
-W("min4", o, "app/login/actions.ts예요. 맨 위의 use server로 이 파일의 함수는 서버에서만 돌아요. 104에서 배운 Server Action이에요. signUp은 auth.signUp을, signIn은 auth.signInWithPassword를 불러요. 둘 다 폼에서 email과 password를 꺼내 넘겨요. 실패하면 error.message를 담아 돌려주고, 화면이 그 글자를 빨갛게 보여 줘요. 성공하면 세션이 쿠키에 담기고, revalidatePath로 화면을 새로 그리게 한 뒤 /orders로 보내요. signUp에는 한 줄이 더 있어요. 가입했는데 세션이 없으면 메일 확인을 기다리는 상태라서 안내를 돌려줘요. 로컬에서는 메일 확인이 꺼져 있어 바로 로그인돼요. 첫 인자 prev는 105에서 본 대로 useActionState가 넘겨 주는 지난 결과예요. 이 파일 아래쪽에 signOut도 있는데 3파트에서 봐요." + PRET)
+o = [sec("min4")] + head(P2, "lib/supabase/server.ts: 서버에서 쓰는 Supabase", BL)
+fs_ = ed("s115", "lib/supabase/server.ts", 96, 184, 1100, 17, 2, 30)
+o.append(fs_.html())
+o.append(fs_.tint(1, li(fs_, 7), 1, AUTH))
+o.append(tag(1240, fs_.cy(li(fs_, 7)), "요청이 올 때 만들어요", AUTH, 1, 28))
+o.append(fs_.tint(2, li(fs_, 11), 2, OR))
+o.append(tag(1240, fs_.cy(li(fs_, 11)) + 12, ".env.local의 두 값", OR, 2, 28))
+o.append(fs_.tint(3, li(fs_, 15), 3, NXS))
+o.append(tag(1240, fs_.cy(li(fs_, 16)), "쿠키를 읽어요", NXS, 3, 28))
+o.append(fs_.tint(4, li(fs_, 18), 9, NXS, 0.14))
+o.append(tag(1240, fs_.cy(li(fs_, 22)), "쿠키를 써요. 서버 컴포넌트에서는 못 써서 넘겨요", NXS, 4, 26, w=580))
+W("min4", o, "서버 쪽 Supabase를 만드는 함수예요. Supabase 문서의 Next.js 예제와 같은 모양이에요. createServerClient에 주소와 publishable 키를 넣고, 쿠키를 읽는 getAll과 쓰는 setAll을 알려 줘요. 로그인 정보가 쿠키에 있으니까요. 7번째 줄의 await connection()이 중요해요. 이 앱은 캐시 컴포넌트를 켜 두어서 Next가 페이지를 미리 그려 두려고 해요. 그런데 로그인 정보는 요청마다 달라요. connection()을 먼저 부르면 요청이 들어왔을 때 만들라고 Next에 알려 줘요. 이 줄을 빼면 어떻게 되는지는 5파트에서 실제 오류로 봐요. setAll의 try catch는 서버 컴포넌트에서는 쿠키를 쓸 수 없어서 넣었어요. 쿠키 새로 고침은 다음 장의 proxy가 맡아요." + PRET)
 
-o = [sec("min5")] + head(P2, "폼 하나에 버튼 둘, 버튼마다 다른 action이에요")
-ef = ed("final", "components/LoginForm.tsx", left=96, top=196, w=880, fs=19, a=5, b=13)
-eg = ed("final", "components/LoginForm.tsx", left=1004, top=196, w=820, fs=17, a=31, b=47)
-o.append(ef.html())
-o.append(sx("final", eg, rise(2)))
-o.append(ef.tint(1, ef.find("useActionState(signUp"), 3, AUTH, 0.2))
-o.append(ef.tint(1, ef.find("useActionState(signIn"), 3, AUTH, 0.2))
-o.append(eg.boxw(2, eg.find("formAction={inAction}"), "formAction={inAction}", BRW))
-o.append(eg.boxw(2, eg.find("formAction={upAction}"), "formAction={upAction}", BRW))
-o.append(eg.tint(3, eg.find("{message &&"), 1, ERRC, 0.22))
-o.append(tag(1004, eg.top + eg.h + 40, "로그인 → signIn, 가입하기 → signUp, 돌아온 글자는 빨갛게", BRW, 3, 24, lead=False))
-o.append(frame(96, ef.top + ef.h + 30, 880, 940 - (ef.top + ef.h + 30), "localhost:3000/login", "login_error", "틀린 비밀번호로 로그인한 /login",
-               ["로그인", "[이메일] [비밀번호 (6자 이상)]", "[로그인] [가입하기]", f'<span style="color:{ERRC};font-weight:700">{RUN["wrong_login"]["red"][0]}</span>'], rise(4)))
-o.append(why("버튼의 formAction은 그 버튼으로 보낼 때만 쓸 action이에요. 폼 하나로 두 동작을 나눠요", 5))
-W("min5", o, "components/LoginForm.tsx예요. 'use client' 컴포넌트이고, page.tsx는 이 폼을 그리기만 해요. 105에서 배운 useActionState를 두 번 써요. 하나는 signUp, 하나는 signIn이에요. 각각 지금 상태, 폼에 줄 action, 보내는 중인지를 돌려줘요. 폼은 하나이고 입력 칸도 이메일과 비밀번호 둘이에요. 버튼에 formAction을 주면 그 버튼을 눌렀을 때만 그 action으로 보내요. 로그인 버튼은 signIn으로, 가입하기 버튼은 signUp으로 가요. 돌아온 message가 있으면 아래에 빨간 글자로 보여 줘요. 보내는 동안은 버튼을 눌러도 다시 가지 않게 disabled를 걸었어요." + PRET)
+o = [sec("min5")] + head(P2, "lib/supabase/proxy.ts: 요청마다 세션을 새로 고쳐요", BL)
+fa = ed("s115", "lib/supabase/proxy.ts", 96, 180, 1100, 17, 3, 15)
+fb = ed("s115", "lib/supabase/proxy.ts", 96, 180 + fa.h + 20, 1100, 17, 30, 42)
+o += [fa.html(), fb.html()]
+o.append(fa.tint(1, li(fa, 7), 1, AUTH))
+o.append(tag(1240, fa.cy(li(fa, 7)), "server.ts와 같은 함수", AUTH, 1, 26))
+o.append(fa.tint(1, li(fa, 13), 1, NXS))
+o.append(tag(1240, fa.cy(li(fa, 13)), "요청의 쿠키를 읽어요", NXS, 1, 26))
+o.append(fb.tint(2, li(fb, 32), 1, AUTH))
+o.append(tag(1240, fb.cy(li(fb, 32)), "토큰을 확인하고 필요하면 새로 받아요", AUTH, 2, 26, w=580))
+o.append(fb.tint(3, li(fb, 35), 5, ERRC, 0.16))
+o.append(tag(1240, fb.cy(li(fb, 37)), "로그인 안 했으면 /my-orders 대신 /login", ERRC, 3, 26, w=580))
+W("min5", o, "proxy는 페이지보다 먼저 도는 코드예요. 여기서 하는 일은 두 가지예요. 첫째, 요청에 실린 쿠키로 Supabase를 만들고 getClaims를 불러요. 토큰이 곧 끝나면 이때 새 토큰을 받아 응답 쿠키에 실어 보내요. setAll이 그 일을 해요. 둘째, 로그인 안 한 사람이 /my-orders로 오면 /login으로 보내요. 31번째 줄 주석처럼 createServerClient와 getClaims 사이에는 다른 코드를 넣지 않아요. Supabase 문서가 이 순서를 지키라고 해요. 위 상자는 4~15번째 줄, 아래는 31~42번째 줄이고, 사이의 setAll 나머지는 응답에 쿠키를 옮겨 담는 코드예요." + PRET)
 
-o = [sec("min6")] + head(P2, "가입하기를 누르면 쿠키가 생기고 /orders로 가요")
-o.append(frame(96, 196, 640, 420, "localhost:3000/login", "login", "/login 빈 폼", ["로그인", "[이메일] [비밀번호 (6자 이상)]", "[로그인] [가입하기]"]))
-SA = RUN["signup_a"]
-rows = dev_rows(RES["dev"]["final"], lambda l: "POST /login 303" in l, 1) + dev_rows(RES["dev"]["final"], lambda l: "GET /orders" in l, 1)
-th, thh, _ = term(780, 196, 1044, rows, 19, "npm run dev")
-o.append(th)
-o.append(say(780, 196 + thh + 16, 1044, f'POST /login → 303, location: {SA["location"]}', NXS, 24, 1))
-o.append(say(780, 196 + thh + 70, 1044, "응답에 붙은 쿠키", AUTH, 24, 2))
-o.append(chip(780, 196 + thh + 116, SA["cookies"][-1], AUTH, fade(2), 24))
-o.append(say(780, 196 + thh + 180, 1044, f'값은 base64-로 시작하는 {CL[0]["value_len"]}글자', GRAY, 22, 2, 400))
-th2, thh2, _ = term(96, 680, 1728, psql_rows(RES["psql"]["users"]), 22, "psql · auth.users")
-o.append(th2.replace('<div style="position:absolute', f'<div{rise(3)} style="position:absolute', 1))
-W("min6", o, "a@example.com과 secret123으로 가입하기를 눌렀어요. 터미널에는 POST /login 303이 찍혀요. 303은 다른 주소로 가라는 답이고, 가라는 곳이 /orders예요. 이 303 응답에 sb-127-auth-token이라는 쿠키가 같이 와요. 브라우저는 쿠키를 저장하고 /orders를 열어서 GET /orders가 이어 찍혀요. 이름에 code-verifier가 붙은 보조 쿠키도 몇 개 생기는데, 라이브러리가 쓰는 것이라 신경 쓰지 않아도 돼요. 이름의 127은 Supabase 주소 127.0.0.1에서 왔어요. 값은 base64-로 시작하는 긴 글자이고, 그 안에 세션이 들어 있어요. 아래는 psql로 본 auth.users 표예요. a와 b가 authenticated 역할로 들어 있어요. b는 같은 방법으로 나중에 만들었어요. confirmed가 t인 것은 로컬에서 메일 확인이 꺼져 있어서 가입과 동시에 확인된 것으로 치기 때문이에요. 테스트 계정은 로컬에만 있는 예시 주소예요." + TERM + WAIT)
+o = [sec("min6")] + head(P2, "proxy.ts는 프로젝트 맨 위에 둬요", BL)
+fr = ed("s115", "proxy.ts", 96, 196, 1100, 22)
+o.append(fr.html())
+o.append(fr.tint(1, li(fr, 4), 3, NXS))
+o.append(fr.tint(2, li(fr, 10), 1, GRAY, 0.25))
+o.append(tag(96, fr.top + fr.h + 34, "그림 파일을 뺀 모든 요청에서 돌아요", GRAY, 2, 26, False))
+ex_html, _, _ = explorer(1260, 196, 564, [(0, "app", "dir"), (0, "components", "dir"), (0, "lib", "open"), (1, "supabase", "open"), (2, "proxy.ts", "file"), (2, "server.ts", "file"),
+                                       (0, "proxy.ts", "file", NXS), (0, "package.json", "file")], 24)
+o.append(ex_html)
+rows = [("cmd", f"curl -si http://{HOST}/my-orders | head -2")] + [("out", l) for l in tl("curl-myorders.txt")[:2]]
+th, thh, _ = term(96, 790, 1100, rows, 22, "터미널 · 로그인하지 않고")
+o.append(up(th, 3))
+o.append(tag(1220, 790 + thh / 2 + 20, "페이지를 그리기 전에 돌려보내요", ERRC, 3, 26, w=600))
+W("min6", o, "앞 장의 updateSession을 부르는 파일이 proxy.ts예요. 이 파일은 app 폴더 안이 아니라 프로젝트 맨 위, package.json 옆에 둬요. 오른쪽 탐색기처럼요. Next 16에서는 예전 middleware.ts의 새 이름이 proxy.ts예요. config의 matcher는 그림 파일과 _next의 정적 파일을 뺀 모든 요청이라는 뜻이에요. 로그인하지 않고 curl로 /my-orders를 부르면 307과 location: /login이 와요. proxy가 페이지를 그리기 전에 돌려보낸 거예요. 수업은 3000번 포트 기준으로 적었어요." + TERM)
 
-o = [sec("min7")] + head(P2, "머리글은 getClaims로 지금 누구인지 읽어요")
-eum = ed("final", "components/UserMenu.tsx", left=96, top=196, w=1000, fs=20)
-o.append(eum.html())
-o.append(eum.lsp(1, eum.find("getClaims()"), bar=AUTH))
-o.append(eum.under(2, eum.find("claims?.email"), "data?.claims?.email", AUTH))
-o.append(eum.tint(3, eum.find("if (!email)"), 3, BRW, 0.18))
-o.append(tag(eum.left + eum.w + 24, eum.cy(eum.find("if (!email)")), "없으면 로그인 링크", BRW, 3, 24))
-o.append(eum.tint(4, eum.find("<form action={signOut}"), 1, NXS, 0.2))
-o.append(tag(eum.left + eum.w + 24, eum.cy(eum.find("<form action={signOut}")), "있으면 이메일과 로그아웃", NXS, 4, 24))
-o.append(frame(1150, 740, 674, 210, "localhost:3000/menu", "menu_header", "로그인한 뒤 머리글", ["머리글: " + NAV_A]))
-o.append(why("getClaims는 토큰이 진짜인지 확인한 뒤, 안에 든 정보(claims)를 꺼내 줘요", 5))
-W("min7", o, "components/UserMenu.tsx예요. 서버 컴포넌트라 async 함수로 쓰고, server.ts의 createClient를 불러요. getClaims는 쿠키의 토큰을 확인한 뒤 그 안의 정보를 꺼내 줘요. 이 정보를 claims라고 불러요. claims의 email이 없으면 로그인 링크를, 있으면 이메일과 로그아웃 버튼을 그려요. 로그아웃 버튼은 form의 action에 signOut을 줬어요. layout.tsx의 nav 오른쪽에 Suspense로 감싸 넣었어요. 오른쪽 아래는 로그인한 뒤 서버가 보낸 머리글 글자예요. 홈, 메뉴, 소개, 내 주문 다음에 a@example.com과 로그아웃이 붙었어요." + PRET + WAIT)
+o = [sec("min7")] + head(P2, "가입, 로그인, 로그아웃은 Server Action 세 개예요", BL)
+fl = ed("s115", "app/login/actions.ts", 96, 184, 852, 18, 8, 26)
+fr2 = ed("s115", "app/login/actions.ts", 972, 184, 852, 18, 27, 49)
+o += [fl.html(), fr2.html()]
+o.append(fl.tint(1, li(fl, 14), 4, AUTH))
+o.append(fr2.tint(1, li(fr2, 33), 4, AUTH))
+o.append(fr2.tint(1, li(fr2, 46), 1, AUTH))
+o.append(fl.tint(2, li(fl, 18), 3, ERRC, 0.16))
+o.append(fr2.tint(2, li(fr2, 37), 3, ERRC, 0.16))
+o.append(fl.tint(3, li(fl, 21), 3, OR))
+o.append(fl.tint(4, li(fl, 24), 2, NXS))
+o.append(fr2.tint(4, li(fr2, 40), 2, NXS))
+y = max(fl.top + fl.h, fr2.top + fr2.h) + 30
+o.append(caption(y, "실패하면 Supabase가 준 메시지를 그대로 돌려주고, 성공하면 화면을 새로 그려 /my-orders로 보내요", 4, INK, 28))
+W("min7", o, "105에서 배운 Server Action 모양 그대로예요. 첫 인자는 이전 상태, 둘째는 폼 데이터예요. 가입은 supabase.auth.signUp, 로그인은 signInWithPassword, 로그아웃은 signOut이에요. 셋 다 server.ts의 createClient로 만든 Supabase를 써요. 실패하면 error.message를 그대로 돌려줘요. 어떤 메시지가 오는지는 5파트에서 실제 화면으로 봐요. 가입했는데 세션이 없으면 메일 확인을 기다리는 중이라는 뜻이에요. 이 경우는 6파트에서 봐요. 성공하면 revalidatePath로 레이아웃을 새로 그리게 하고 /my-orders로 보내요. 위쪽 메뉴의 로그인 글자가 이메일로 바뀌어야 하니까요." + PRET)
+
+o = [sec("min8")] + head(P2, "LoginForm: 버튼마다 다른 Action을 불러요", BL)
+fx = ed("s115", "components/LoginForm.tsx", 96, 184, 1000, 18, 6, 13)
+fy = ed("s115", "components/LoginForm.tsx", 96, 184 + fx.h + 20, 1000, 18, 31, 47)
+o += [fx.html(), fy.html()]
+o.append(fx.tint(1, li(fx, 7), 1, AUTH))
+o.append(fx.tint(1, li(fx, 10), 1, NXS))
+o.append(fy.tint(2, li(fy, 34), 1, NXS))
+o.append(fy.tint(2, li(fy, 41), 1, AUTH))
+wl = win(1130, 184, 694, "login-page", HOST + "/login", 0, 330)
+o.append(wl.html())
+o.append(outline(3, *wl.rect(38, 272, 80, 42), NXS))
+o.append(outline(3, *wl.rect(128, 272, 100, 42), AUTH))
+o.append(tag(1130, wl.y + wl.h + 40, "로그인 버튼은 signIn, 가입하기 버튼은 signUp", INK, 3, 26, False, w=694))
+W("min8", o, "로그인 화면의 폼이에요. 폼 하나에 버튼이 둘이에요. useActionState를 두 번 불러서 signUp용과 signIn용을 따로 만들고, 각 버튼의 formAction에 하나씩 달아요. 그러면 어느 버튼을 눌렀는지에 따라 다른 Server Action이 돌아요. 메시지는 둘 중 내용이 있는 쪽을 보여 줘요. 오른쪽이 실제 /login 화면이에요. 위쪽 메뉴 맨 오른쪽에 로그인 링크가 보여요." + PRET + SHOT)
+
+o = [sec("min9")] + head(P2, "a@example.com으로 가입하면 바로 로그인돼요", BL)
+ws = win(96, 184, 860, "signup-a", HOST + "/my-orders", 0, 210)
+o.append(ws.html())
+o.append(outline(1, *ws.rect(662, 12, 292, 44), AUTH))
+o.append(tag(1000, ws.pt(0, 34)[1], "위쪽 메뉴에 내 이메일", AUTH, 1, 28, False))
+o.append(tag(1000, ws.pt(0, 186)[1], "proxy가 막지 않아 /my-orders가 열려요", INK, 1, 28, False, w=820))
+dv = [l for l in LOG["dev-s115"] if "POST /login" in l][:1] + [l for l in LOG["dev-s115"] if "ƒ signUp" in l][:1]
+th, thh, _ = term(96, 500, 1728, [("dim", dv[0]), ("out", dv[1])], 22, "next dev 터미널")
+o.append(up(th, 2))
+th2, thh2, cy2 = term(96, 500 + thh + 24, 1728, [("cmd", "psql \"$DB\" -c \"select id, email, created_at from auth.users\"")] + psql_rows(T["auth-users.txt"]), 22, "psql · 로컬 Supabase")
+o.append(up(th2, 3))
+o.append(tint(4, 112, cy2(3) - 17, 1696, 34, AUTH, 0.25))
+W("min9", o, "이제 /login에서 a@example.com과 6자 이상 비밀번호를 넣고 가입하기를 눌러요. 비밀번호는 화면에 적지 않았어요. 로컬 Supabase는 메일 확인이 꺼져 있어서 가입하자마자 로그인돼요. 위쪽 메뉴의 로그인 자리에 a@example.com과 로그아웃 버튼이 생기고, /my-orders로 넘어가서 아직 주문이 없어요가 보여요. 가운데는 next dev 터미널이에요. POST /login 줄 아래에 signUp이 불렸다는 줄이 찍혀요. 아래는 Supabase의 auth.users 표예요. 가입한 사람은 Supabase Auth가 이 표에 적어요. 맨 앞 id가 이 사람의 번호이고, 곧 주문 표의 user_id에 들어갈 값이에요. 클라우드에서는 대시보드의 Authentication 메뉴에서 같은 목록을 볼 수 있어요." + SHOT + TERM)
 
 # =====================================================================================================================
-# Part 3: one by one
+# Part 3: one at a time
 # =====================================================================================================================
-o = [sec("p3cookie")] + head(P3, "쿠키 안의 토큰을 풀면 이런 정보가 나와요")
-C2 = CL[2]["claims"]
-cr = [("sub", C2["sub"], "사용자 번호 (auth.users의 id)", AUTH), ("email", C2["email"], "가입한 이메일", AUTH), ("role", C2["role"], "로그인한 사람의 역할", AUTH),
-      ("aud", C2["aud"], "누구에게 쓰는 토큰인지", GRAY), ("iss", C2["iss"], "토큰을 만든 곳", GRAY), ("exp − iat", str(C2["exp"] - C2["iat"]) + "초", "한 시간 쓰고 새로 받아요", DATA)]
-o.append(rows_table(96, 210, 1728, [("이름", 260), ("값", 820), ("뜻", 648)], [(a, e(b), c) for a, b, c, _ in cr], 24, 84, 22,
-                    {(k, 0): c for k, (_, _, _, c) in enumerate(cr)}, STAGGER(1, 80), mono_cols=(0, 1)))
-o.append(outline(2, 96, 262, 1728, 86, AUTH, 4, 10))
-o.append(caption(880, "RLS 정책은 이 sub를 auth.uid()로 읽어서 표의 user_id와 견줘요", 3, AUTH, 30))
-W("p3cookie", o, "쿠키에 든 세션에는 토큰이 있어요. 토큰을 풀면 이런 항목이 나와요. 실제로 a@example.com으로 로그인해 getClaims가 돌려준 값이에요. sub는 사용자 번호예요. auth.users 표의 id와 같아요. email은 가입한 이메일, role은 authenticated예요. 로그인한 사람은 이 역할로 표에 들어가요. iss는 토큰을 만든 곳, 여기서는 로컬 Supabase의 auth 주소예요. exp와 iat의 차이가 3600초, 한 시간이에요. 한 시간이 지나면 proxy.ts가 새 토큰을 받아 쿠키를 바꿔요. 이 중 sub가 오늘 제일 중요해요. RLS 정책이 auth.uid()로 이 값을 읽어요.")
+o = [sec("p3menu")] + head(P3, "UserMenu: 위쪽 메뉴의 로그인 자리", NXS)
+fu = ed("s115", "components/UserMenu.tsx", 96, 184, 1000, 20)
+o.append(fu.html())
+o.append(fu.tint(1, li(fu, 7), 2, AUTH))
+o.append(fu.tint(2, li(fu, 10), 3, GRAY, 0.25))
+o.append(fu.tint(3, li(fu, 15), 6, NXS, 0.16))
+fly_ = ed("s115", "app/layout.tsx", 1130, 184, 694, 18, 36, 42)
+o.append(fly_.html())
+o.append(fly_.tint(4, li(fly_, 39), 3, OR))
+wn = win(1130, 184 + fly_.h + 30, 694, "login-page", HOST + "/login", 0, 60)
+wy = win(1130, wn.y + wn.h + 24, 694, "signup-a", HOST + "/my-orders", 0, 68)
+o += [up(wn.html(), 2), up(wy.html(), 3)]
+o.append(tag(1130, wy.y + wy.h + 40, "Suspense 안에서 요청 때 그려요", OR, 4, 26, False, w=694))
+W("p3menu", o, "위쪽 메뉴 오른쪽에 붙는 UserMenu예요. 서버 컴포넌트라서 async로 쓰고 getClaims로 지금 로그인한 사람의 claims를 읽어요. 이메일이 없으면 로그인 링크를 보여 주고, 있으면 이메일과 로그아웃 버튼을 보여 줘요. 로그아웃 버튼은 form의 action에 signOut을 달아서 JavaScript 없이도 동작해요. 오른쪽 위는 layout.tsx에 넣은 모습이에요. UserMenu는 요청마다 다른 값을 쓰니 Suspense로 감싸요. 그 아래 두 줄은 로그인 전과 후의 실제 위쪽 메뉴예요. 메뉴 가운데 장바구니 글자는 ml-auto가 두 곳에 있어서 가운데로 밀려나 있어요." + PRET + SHOT)
 
-o = [sec("p3claims")] + head(P3, "서버에서는 getSession을 믿지 않아요")
-egs = ed("e_getsession", "components/UserMenu.tsx", left=96, top=196, w=900, fs=20, a=4, b=9)
-o.append(egs.html())
-o.append(egs.boxw(1, egs.find("getSession()"), "getSession()", ERRC))
-warn = next(l for l in RES["dev"]["e_getsession"].split("\n") if l.startswith("Using the user object"))
-o.append(card(96, 196 + egs.h + 30, 900, 330, p(f"font-family:{MONO};font-size:19px;line-height:1.5;color:{ERRC};word-break:break-word", e(warn)), 2, ERRC))
-o.append(say(96, 196 + egs.h + 380, 900, "터미널에 요청마다 찍히는 경고", GRAY, 22, 2, 400))
-o.append(say(1060, 230, 764, "Supabase 공식 안내", SBC, 26))
-o.append(card(1060, 290, 764, 220, p(f"font-size:30px;line-height:1.5;color:{INK};font-style:italic", "“<b>Never</b> trust <code>supabase.auth.getSession()</code> inside server code such as Proxy. It reads the session out of the cookie without revalidating it.”"), 3, SBC))
-o.append(rows_table(1060, 560, 764, [("", 260), ("하는 일", 504)], [("getSession", "쿠키에 적힌 그대로 꺼내요"), ("getClaims", "토큰의 서명을 확인하고 꺼내요")], 26, 90, 20,
-                    {(0, 0): ERRC, (1, 0): AUTH}, rise(4), mono_cols=(0,)))
-o.append(why("쿠키는 브라우저가 고쳐 보낼 수 있어요. 서버는 확인한 값(getClaims)만 써요", 5))
-W("p3claims", o, "UserMenu에서 getClaims 대신 getSession을 써 봤어요. 화면은 똑같이 이메일을 보여 줘요. 그런데 터미널에 요청마다 경고가 찍혀요. getSession이 돌려준 user는 쿠키에서 바로 온 값이라 진짜가 아닐 수 있으니 확인하는 함수를 쓰라는 내용이에요. 공식 안내도 Proxy 같은 서버 코드에서는 getSession을 절대 믿지 말라고 해요. 쿠키는 브라우저가 가진 값이라 누군가 고쳐서 보낼 수 있어요. getClaims는 토큰의 서명을 확인한 뒤 꺼내 주니, 서버에서 누구인지 판단할 때는 getClaims를 써요. 경고 문장은 getUser를 권하는데, getClaims도 서명을 확인하는 함수라 공식 Next.js 안내는 getClaims를 써요." + TERM)
+o = [sec("p3cookie")] + head(P3, "로그인 정보는 쿠키 속 토큰이에요", NXS)
+ck = sorted([c["name"] for c in RES["cookies"]], key=lambda s: (not s.endswith("auth-token"), len(s)))
+o.append(say(96, 196, 800, "브라우저에 생긴 쿠키 (a로 로그인한 뒤)", SUB, 24))
+for k, n in enumerate(ck):
+    main_ = n.endswith("auth-token")
+    o.append(chip(96, 246 + k * 66, e(n if len(n) < 44 else n[:40] + "…"), AUTH if main_ else GRAY, "", 24 if main_ else 20))
+o.append(say(96, 540, 800, "sb-127-auth-token 값을 풀면 이런 칸이 있어요", SUB, 24, 1))
+for k, n in enumerate(RES["session_keys"]):
+    o.append(chip(96 + (k % 3) * 270, 594 + (k // 3) * 76, e(n), AUTH if n == "access_token" else GRAY, fade(1), 22))
+cl = [("iss", f'"{CL["iss"]}"'), ("sub", f'"{CL["sub"]}"'), ("aud", f'"{CL["aud"]}"'), ("exp", str(CL["exp"])), ("email", f'"{CL["email"]}"'),
+      ("role", f'"{CL["role"]}"'), ("session_id", f'"{CL["session_id"][:8]}…"'), ("is_anonymous", str(CL["is_anonymous"]).lower())]
+lines = [S("punc", "{")] + [f'  {S("str", chr(34) + k_ + chr(34))}{S("punc", ": ")}{S("num" if not v.startswith(chr(34)) else "str", v)}{S("punc", ",") if i < len(cl) - 1 else ""}' for i, (k_, v) in enumerate(cl)] + [S("punc", "}")]
+cc_html, cch, ccy = code_card(1000, 236, 824, lines, 20, rise(2), "access_token의 claims", "JSON", "서명 " + RES["jwt_alg"])
+o.append(cc_html)
+o.append(tint(3, 1016, ccy(2) - 16, 792, 32, AUTH, 0.3))
+o.append(tag(1000, 236 + cch + 40, "sub가 이 사람의 번호, auth.users의 id와 같아요", AUTH, 3, 26, False, w=824))
+W("p3cookie", o, "로그인하면 브라우저에 쿠키가 생겨요. 이름이 sb로 시작하고 auth-token으로 끝나는 쿠키가 로그인 정보예요. 127은 로컬 주소에서 따온 부분이라 클라우드에서는 프로젝트 이름이 들어가요. code-verifier로 끝나는 쿠키들은 로그인 과정에서 쓰는 보조 값이에요. auth-token의 값을 풀면 access_token, refresh_token, user 같은 칸이 나와요. access_token은 JWT라는 서명된 토큰이에요. 그 안의 claims를 풀어 보면 오른쪽과 같아요. sub가 사용자 번호이고 앞 장 auth.users의 id와 같아요. exp는 끝나는 시각이고, 이 토큰은 3600초 동안 써요. phone, app_metadata 같은 칸은 줄였어요. 토큰 전체와 refresh_token은 화면에 싣지 않았어요.")
 
-o = [sec("p3redirect")] + head(P3, "로그인 안 하고 /orders를 열면 /login으로 가요")
-CU = RES["curl_orders"].split("\n")
-th, thh, _ = term(96, 210, 960, [("cmd", "curl -i http://localhost:3000/orders")] + [("err" if "307" in l else "out", l) for l in CU[:2]], 24, "터미널 · 쿠키 없이")
+o = [sec("p3claims")] + head(P3, "getClaims는 서명을 확인하고, getSession은 믿어요", NXS)
+w1 = win(96, 184, 860, "forge-getsession", HOST + "/menu", 0, 150)
+w2 = win(964, 184, 860, "forge-getclaims", HOST + "/menu", 0, 150)
+o += [w1.html(), w2.html()]
+o.append(outline(1, *w1.rect(662, 12, 292, 44), ERRC))
+o.append(outline(2, *w2.rect(856, 8, 96, 42), AUTH))
+f1 = ed("e_getsession", "components/UserMenu.tsx", 96, w1.y + w1.h + 24, 860, 21, 6, 8, path="getSession을 쓴 UserMenu")
+f2 = ed("s115", "components/UserMenu.tsx", 964, w2.y + w2.h + 24, 860, 21, 6, 8, path="115의 UserMenu")
+o += [up(f1.html(), 1), up(f2.html(), 2)]
+o.append(tag(96, f1.top + f1.h + 30, "b라고 믿어요", ERRC, 1, 26, False))
+o.append(tag(964, f2.top + f2.h + 30, "서명이 안 맞아 로그인 안 한 사람으로 봐요", AUTH, 2, 26, False))
+wl_ = [l for l in LOG["dev-e_getsession"] if l.startswith("Using the user object")][0]
+parts = [wl_[:wl_.index("This value")].strip(), wl_[wl_.index("This value"):wl_.index("Use supabase")].strip(), wl_[wl_.index("Use supabase"):].strip()]
+th, thh, _ = term(96, f1.top + f1.h + 80, 1728, [("warn", s) for s in parts], 18, "getSession을 쓴 next dev 터미널 (한 줄을 세 줄로 나눴어요)")
+o.append(up(th, 3))
+W("p3claims", o, "왜 getSession이 아니라 getClaims를 쓰는지 실험으로 봐요. a로 로그인해서 받은 쿠키를 꺼내, 토큰과 user 칸의 이메일만 b@example.com으로 바꿨어요. 서명은 그대로 두었으니 서명과 내용이 맞지 않는 쿠키예요. 이 쿠키를 넣고 /menu를 열었어요. 왼쪽은 UserMenu에서 getSession을 쓴 경우예요. 쿠키에 적힌 대로 b@example.com이라고 보여 줘요. 오른쪽은 115의 getClaims예요. 토큰의 서명을 확인하고, 맞지 않으니 로그인 안 한 사람으로 보고 로그인 링크를 보여 줘요. getSession을 쓰면 터미널에 아래 경고도 찍혀요. 쿠키에서 바로 온 값이라 진짜가 아닐 수 있다는 내용이에요. 그래서 서버에서 사람을 확인할 때는 getClaims를 써요. getClaims는 키로 서명을 확인하고, 필요할 때만 Auth 서버에 물어요." + SHOT + TERM)
+
+o = [sec("p3sql")] + head(P3, "db/orders.sql: 주문 표를 만들어요", NXS)
+fq = sqled("db/orders.sql", 96, 184, 1140, 22)
+o.append(fq.html())
+o.append(fq.tint(1, li(fq, 4), 1, AUTH))
+o.append(tag(1270, fq.cy(li(fq, 4)), "auth.users의 id를 가리켜요", AUTH, 1, 26, w=554))
+o.append(fq.tint(2, li(fq, 5), 3, OR))
+o.append(tag(1270, fq.cy(li(fq, 6)), "112의 주문과 같은 칸", OR, 2, 26))
+o.append(fq.tint(3, li(fq, 13), 1, SBC))
+o.append(tag(1270, fq.cy(li(fq, 13)), "RLS를 켜고 정책은 만들지 않아요", SBC, 3, 26, w=554))
+th, thh, _ = term(96, fq.top + fq.h + 30, 1140, [("cmd", 'psql "$DB" -f db/orders.sql')] + [("ok", l) for l in tl("orders-sql.txt")], 22, "psql · 로컬 Supabase")
+o.append(up(th, 4))
+W("p3sql", o, "주문을 담을 orders 표예요. 114의 db/menus.sql처럼 Supabase SQL Editor에 붙여 넣고 Run을 눌러요. 칸은 112의 주문과 거의 같아요. customer는 손님이 적은 이름, items는 담은 메뉴를 JSON 그대로 담는 jsonb, total은 합계, status는 준비 중이나 완료예요. 새로 생긴 칸은 user_id예요. auth.users의 id를 가리켜서 이 주문을 누가 했는지 적어요. 가입한 사람이 지워지면 주문은 남기고 user_id만 비워요. 마지막 줄에서 RLS를 켜요. menus처럼 정책은 만들지 않아요. 그래서 브라우저용 API로는 아무것도 읽을 수 없어요. 아래는 강사가 로컬에서 psql로 같은 파일을 실행한 결과예요.")
+
+o = [sec("p3data")] + head(P3, "data/orders.ts: 함수 이름은 그대로, 안만 pg로 바꿔요", NXS)
+da = ed("s115", "data/orders.ts", 96, 184, 860, 19, 44, 59)
+db_ = ed("s115", "data/orders.ts", 980, 184, 844, 19, 62, 67)
+dc = ed("s115", "data/orders.ts", 980, 184 + db_.h + 24, 844, 19, 80, 86)
+o += [da.html(), db_.html(), dc.html()]
+o.append(da.tint(1, li(da, 45), 1, GRAY, 0.25))
+o.append(da.tint(2, li(da, 52), 1, AUTH, 0.22))
+o.append(da.tint(2, li(da, 55), 2, AUTH))
+o.append(db_.tint(3, li(db_, 66), 1, OR))
+o.append(dc.tint(3, li(dc, 82), 4, OR))
+y = max(da.top + da.h, dc.top + dc.h) + 34
+o.append(caption(y, "getMyOrders는 where user_id = $1로 그 사람 줄만, addOrder는 받은 userId를 user_id 칸에 넣어요", 4, INK, 28))
+W("p3data", o, "data/orders.ts는 112에서 JSON 파일을 읽고 쓰던 곳이에요. 함수 이름은 그대로 두고 안만 114의 pg Pool로 바꿨어요. getOrders는 모든 주문을 읽어서 주문 현황과 관리 화면이 그대로 써요. 새로 생긴 getMyOrders는 where user_id = $1로 한 사람의 주문만 읽어요. $1 자리에 값을 따로 넘기니 114에서 본 것처럼 SQL에 문자열을 이어 붙이지 않아요. 52번째 줄 주석이 핵심이에요. userId는 폼이 아니라 로그인 토큰의 sub에서 꺼낸 값만 넘겨요. addOrder에는 세 번째 인자 userId가 생겼어요. 기본값이 null이라 예전처럼 두 인자로 불러도 돌아가요. 그 값을 insert의 user_id 칸에 넣어요." + PRET)
+
+o = [sec("p3cart")] + head(P3, "주문할 때 누가 주문하는지는 서버가 꺼내요", NXS)
+fc = ed("s115", "app/cart/actions.ts", 96, 184, 940, 21, 46, 60)
+o.append(fc.html())
+o.append(fc.tint(1, li(fc, 47), 3, AUTH))
+o.append(fc.tint(2, li(fc, 50), 3, ERRC, 0.16))
+o.append(fc.tint(3, li(fc, 55), 5, OR))
+wc = win(1070, 184, 754, "cart-anon", HOST + "/cart", 60, 420)
+o.append(up(wc.html(), 2))
+o.append(outline(2, *wc.rect(14, 386, 230, 28), ERRC))
+o.append(tag(1070, wc.y + wc.h + 40, "로그인하지 않고 주문하기를 누르면", ERRC, 2, 26, False, w=754))
+o.append(caption(fc.top + fc.h + 40, "폼에는 이름과 메뉴만 있어요. 사용자 번호는 서버가 쿠키의 토큰에서 꺼내요", 4, INK, 28, w=940))
+W("p3cart", o, "장바구니의 placeOrder예요. 104에서 만든 Server Action에 몇 줄을 더했어요. zod 검사가 끝난 뒤 getClaims로 지금 로그인한 사람의 sub를 꺼내요. 없으면 로그인하고 주문해 주세요를 돌려줘요. 오른쪽이 로그인하지 않고 주문하기를 누른 실제 화면이에요. 이름 칸에 민수를 적었지만 주문은 들어가지 않아요. sub가 있으면 addOrder의 세 번째 인자로 넘겨요. 폼에는 이름과 메뉴만 있고, 누가 주문하는지는 폼에 없어요. 이게 오늘의 가장 중요한 규칙이에요." + PRET + SHOT)
+
+o = [sec("p3ab")] + head(P3, "a와 b가 같은 이름으로 주문해도 서로 안 보여요", NXS)
+w1 = win(96, 260, 860, "my-a", HOST + "/my-orders", 0, 215)
+w2 = win(964, 260, 860, "my-b", HOST + "/my-orders", 0, 215)
+o.append(say(96, 196, 860, "a로 로그인 · 아메리카노 2잔 · 이름 민수", AUTH, 28))
+o.append(say(964, 196, 860, "b로 로그인 · 모카 1잔 · 이름 민수", AUTH, 28, 1))
+o.append(w1.html())
+o.append(up(w2.html(), 1))
+o.append(outline(2, *w1.rect(20, 176, 420, 22), AUTH))
+o.append(outline(2, *w2.rect(20, 176, 330, 22), AUTH))
+o.append(caption(w1.y + w1.h + 50, "/my-orders는 getClaims의 sub로 getMyOrders를 불러요. 같은 페이지인데 사람마다 다른 줄이 나와요", 3, INK, 30))
+o.append(caption(w1.y + w1.h + 150, "로그아웃하고 /my-orders로 가면 proxy가 /login으로 보내요", 4, SUB, 28))
+W("p3ab", o, "두 계정으로 실험해요. a@example.com으로 아메리카노 2잔을 주문하고, 로그아웃한 뒤 b@example.com으로 가입해서 모카 1잔을 주문했어요. 둘 다 이름 칸에는 일부러 민수를 적었어요. 1파트에서 가릴 수 없던 바로 그 상황이에요. 이제 a의 내 주문에는 1번만, b의 내 주문에는 2번만 보여요. 페이지 코드는 하나인데, 요청마다 쿠키의 토큰이 다르니 sub도 다르고 getMyOrders가 고르는 줄도 달라요. 로그아웃하면 /login으로 가고, 그 상태로 /my-orders를 열면 proxy가 다시 /login으로 보내요." + SHOT)
+
+o = [sec("p3all")] + head(P3, "표에는 둘 다 있고, 주문 현황은 112처럼 열려 있어요", NXS)
+q_ = "select o.id, u.email, o.customer, o.items, o.total from orders o left join auth.users u on u.id = o.user_id order by o.id"
+th, thh, cy = term(96, 184, 1728, [("cmd", f'psql "$DB" -c "{q_}"')] + psql_rows(T["orders-join.txt"]), 19, "psql · 로컬 Supabase (postgres 계정)")
 o.append(th)
-o.append(tint(1, 96 + 14, 210 + 52 + 16 + 36, 920, 36, ERRC, 0.22))
-o.append(say(96, 210 + thh + 30, 960, "307은 잠깐 다른 주소로 가라는 답이에요", INK, 28, 2))
-eu2 = ed("final", "lib/supabase/proxy.ts", left=1100, top=210, w=724, fs=20, a=34, b=39)
-o.append(sx("final", eu2, rise(3)))
-o.append(tag(1100, eu2.top + eu2.h + 36, "proxy.ts가 page보다 먼저 보내요", NXS, 3, 24, lead=False))
-eo = ed("final", "app/orders/page.tsx", left=1100, top=eu2.top + eu2.h + 90, w=724, fs=20, a=6, b=11)
-o.append(sx("final", eo, rise(4)))
-o.append(tag(1100, eo.top + eo.h + 36, "page에도 한 번 더 둬요", NXS, 4, 24, lead=False))
-o.append(frame(96, 600, 960, 330, "localhost:3000/login", "login", "/login 빈 폼", ["로그인", "[이메일] [비밀번호 (6자 이상)]", "[로그인] [가입하기]"], rise(2)))
-W("p3redirect", o, "로그인하지 않은 채 /orders를 열면 어떻게 될까요. 쿠키 없이 curl로 물어봤어요. 답은 307 Temporary Redirect이고, location이 /login이에요. 브라우저는 이 답을 받으면 바로 /login을 열어요. 이 일은 proxy.ts가 page보다 먼저 해요. 그래서 orders 페이지 코드는 아예 돌지 않아요. 그래도 page 안에서 getClaims로 한 번 더 확인하고 redirect해요. proxy의 matcher를 바꾸거나 파일을 잘못 두면 page가 그대로 열릴 수 있어서, 데이터를 읽는 자리 가까이에서 한 번 더 막아 두는 거예요. 진짜 마지막 문은 다음 장의 RLS예요." + TERM + WAIT)
+o.append(tint(1, 112, cy(3) - 15, 1696, 29, AUTH, 0.22))
+o.append(tint(1, 112, cy(4) - 15, 1696, 29, AUTH, 0.22))
+wo = win(96, 184 + thh + 30, 900, "orders-all", HOST + "/orders", 60, 360)
+o.append(up(wo.html(), 2))
+o.append(say(1040, wo.y + 20, 784, "/orders와 /admin은 112처럼 로그인 없이도 열려요", INK, 30, 3))
+o.append(say(1040, wo.y + 140, 784, "getOrders로 모든 주문을 읽으니까요. 관리자만 보게 하는 권한은 오늘 다루지 않아요", SUB, 26, 3, 400))
+W("p3all", o, "관리자 계정인 postgres로 표 전체를 보면 두 줄이 다 있어요. user_id를 auth.users와 이어 붙이면 1번은 a, 2번은 b의 주문이에요. 이름은 둘 다 민수지만 user_id로 정확히 가려져요. 아래는 주문 현황 /orders예요. 이 화면은 112와 똑같이 getOrders로 모든 주문을 읽어서, 로그인과 상관없이 누구나 볼 수 있어요. 관리 화면 /admin도 마찬가지예요. 가게 직원만 보게 하는 관리자 권한은 오늘 다루지 않아요. 오늘은 손님이 내 주문만 보는 데까지예요." + TERM + SHOT)
 
-o = [sec("p3sql")] + head(P3, "orders 표를 만들고, RLS를 켜고, 정책 두 개를 달아요")
-eq = sqled("115_orders.sql", left=96, top=196, w=1160, fs=22, title="orders.sql")
-o.append(eq.html())
-o.append(eq.under(1, eq.find("user_id uuid"), "user_id", DATA))
-o.append(tag(eq.left + eq.w + 24, eq.cy(eq.find("user_id uuid")), "누구 주문인지", DATA, 1, 24))
-o.append(eq.tint(2, eq.find("enable row level security"), 1, SBC, 0.25))
-o.append(tag(eq.left + eq.w + 24, eq.cy(eq.find("enable row level security")), "켜면 정책이 없는 일은 다 막혀요", SBC, 2, 24, w=540))
-o.append(eq.tint(3, eq.find('"내 주문만 봐요"'), 3, AUTH, 0.22))
-o.append(tag(eq.left + eq.w + 24, eq.cy(eq.find('"내 주문만 봐요"') + 1), "읽기: 내 번호 = user_id인 줄만", AUTH, 3, 24, w=540))
-o.append(eq.tint(4, eq.find('"내 주문만 넣어요"'), 3, AUTH, 0.22))
-o.append(tag(eq.left + eq.w + 24, eq.cy(eq.find('"내 주문만 넣어요"') + 1), "넣기: user_id가 내 번호인 줄만", AUTH, 4, 24, w=540))
-o.append(why("using은 읽을 줄을 고르고, with check는 새로 넣을 줄을 검사해요", 5))
-W("p3sql", o, "Supabase의 SQL Editor에서 이 SQL을 돌렸어요. orders 표에는 user_id가 있어요. auth.users의 id를 가리키고, 사용자가 지워지면 그 주문도 같이 지워져요. qty는 0보다 커야 해요. 그다음 줄이 핵심이에요. enable row level security로 RLS를 켜면, 정책으로 허락하지 않은 일은 다 막혀요. 정책은 두 개예요. 내 주문만 봐요는 select 정책이에요. 로그인한 사람에게만 적용되고, using 조건이 참인 줄만 보여 줘요. 조건은 auth.uid(), 곧 토큰의 sub가 그 줄의 user_id와 같은가예요. 내 주문만 넣어요는 insert 정책이에요. with check 조건을 통과한 새 줄만 들어가요. auth.uid()를 select로 감싼 것은 공식 안내가 권하는 모양이에요. 줄마다 다시 계산하지 않아서 빨라요. 수정과 삭제 정책은 일부러 만들지 않았어요. 6파트에서 그 결과를 봐요.")
+o = [sec("p3rls")] + head(P3, "브라우저용 API로 orders를 부르면 무엇이 올까요", NXS)
+d2 = tl("dataapi-2.txt")
+SED = " | sed -n '1p;$p'"
+rows = [("cmd", 'curl -s -i "$API/rest/v1/orders?select=*" -H "apikey: $PK"' + SED), ("out", ""), ("out", ""), ("out", ""),
+        ("cmd", 'curl -s -i "$API/rest/v1/orders?select=*" -H "apikey: $PK" \\'), ("cont", '  -H "Authorization: Bearer $TOK"' + SED), ("out", ""), ("out", ""), ("out", ""),
+        ("cmd", 'curl -s -i "$API/rest/v1/orders" -H "apikey: $PK" -H "Authorization: Bearer $TOK" \\'),
+        ("cont", '  -H "Content-Type: application/json" -d \'{"customer":"민수","items":[],"total":0}\'' + SED), ("out", ""), ("out", "")]
+th, thh, cy = term(96, 184, 1728, rows, 20, "터미널 · $PK는 publishable 키, $TOK는 a로 로그인해 받은 토큰, sed로 첫 줄과 끝 줄만")
+o.append(th)
+for i, a_, b_, od in [(1, d2[1], d2[2], 1), (6, d2[4], d2[5], 2), (11, d2[7], d2[8], 3)]:
+    for j, txt in enumerate((a_, b_)):
+        col = TERM_COL["err"] if "403" in a_ else (TERM_COL["ok"] if j else TERM_COL["out"])
+        o.append(p(f"position:absolute;left:120px;top:{cy(i + j) - 15:.0f}px;font-family:{MONO};font-size:{20 if len(txt) < 110 else 18}px;line-height:30px;white-space:pre;color:{col}", e(txt), fade(od)))
+o.append(say(1400, cy(1) - 20, 420, "로그인 없이", "#8B949E", 26, 1))
+o.append(say(1400, cy(6) - 20, 420, "a의 토큰을 실어도", "#8B949E", 26, 2))
+o.append(say(1500, cy(11) - 20, 320, "넣으려 해도", "#8B949E", 26, 3))
+o.append(caption(184 + thh + 34, "정책이 없으니 publishable 키로는 읽기도 쓰기도 막혀요. orders 표는 서버의 pg로만 다뤄요", 4, SBC, 30))
+W("p3rls", o, "예측해 봐요. Supabase는 표마다 브라우저용 API를 자동으로 열어 줘요. publishable 키로 orders를 달라고 하면 무엇이 올까요. 로그인 없이 부르면 200과 빈 배열이 와요. a로 로그인해서 받은 토큰을 실어도 빈 배열이에요. a의 주문이 표에 있는데도요. 주문을 넣으려고 하면 403과 row-level security policy를 어겼다는 메시지가 와요. RLS를 켜고 정책을 하나도 만들지 않았기 때문이에요. 정책이 없으면 RLS는 아무것도 허락하지 않아요. 오류가 아니라 빈 배열이 온다는 점을 기억해요. 그래서 orders 표는 브라우저에서 직접 부를 수 없고, Next 서버의 pg로만 읽고 써요. 토큰은 a의 비밀번호로 Auth의 token 주소에서 받았고, 키와 토큰은 변수로 가렸어요. 응답 머리글이 길어서 sed로 상태 줄과 본문 줄만 남겼어요." + TERM)
 
-o = [sec("p3roles")] + head(P3, "로그인 안 한 사람이 orders를 읽으면 몇 줄이 나올까요?")
-o.append(say(96, 210, 1728, "예상해 봐요: 에러가 날까요, 빈 목록일까요, 두 줄이 다 나올까요?", SUB, 30, None, 400))
-an = RLS["anon_select"]
-ai = RLS["anon_insert"]
-rows = [("select", "anon (로그인 안 함)", f'{an["status"]} · [] (0줄, 에러 없음)', "정책이 없으니 보이는 줄이 없어요"),
-        ("insert", "anon (로그인 안 함)", f'{ai["status"]} · {ai["error"]["code"]}', "넣기 정책이 없으니 막혀요"),
-        ("select", "authenticated (a)", f'{RLS["a_select"]["status"]} · {len(RLS["a_select"]["data"])}줄', "내 주문만 봐요"),
-        ("insert", "authenticated (a)", "200 · 1줄 들어감", "user_id가 내 번호일 때만")]
-o.append(rows_table(96, 300, 1728, [("동작", 200), ("역할", 480), ("실제 결과", 520), ("까닭", 528)], [tuple(e(x) for x in r) for r in rows], 26, 96, 22,
-                    {(0, 2): DATA, (1, 2): ERRC, (2, 2): AUTH, (3, 2): AUTH, (0, 1): GRAY, (1, 1): GRAY, (2, 1): AUTH, (3, 1): AUTH}, rise(1), mono_cols=(0, 2)))
-o.append(outline(1, 96, 352, 1728, 96, DATA, 4, 10))
-o.append(card(96, 800, 1728, 140, p(f"font-family:{MONO};font-size:22px;line-height:1.5;color:{ERRC}", e(ai["error"]["message"])), 2, ERRC))
-W("p3roles", o, "먼저 예상해 봐요. 로그인하지 않은 사람이 orders 표를 select하면 몇 줄이 나올까요. 답은 0줄이에요. 에러도 나지 않아요. 상태 코드 200에 빈 목록이 와요. 로그인 안 한 사람의 역할은 anon이고, anon에게 select를 허락한 정책이 없으니 보이는 줄이 하나도 없어요. RLS는 읽기를 막을 때 에러 대신 빈 결과를 줘요. 넣기는 달라요. anon이 insert하면 401과 코드 42501, 그리고 아래 빨간 문장이 와요. 로그인한 a는 authenticated 역할이라 두 정책이 적용돼요. 자기 줄 하나를 읽고, user_id가 자기 번호인 줄을 넣을 수 있어요. 이 결과는 tools/rls_probe.mjs로 supabase-js에서 직접 요청해 받은 실제 값이에요.")
+o = [sec("p3roles")] + head(P3, "역할을 나눠요: 로그인은 Auth, 표는 서버의 pg", NXS)
+o.append(panel(96, 200, 840, 330, "supabase-js + publishable 키", AUTH, None, "lib/supabase/server.ts, proxy.ts"))
+for k, t_ in enumerate(["signUp · signInWithPassword · signOut", "getClaims() → claims.sub"]):
+    o.append(pill(136, 320 + k * 86, 760, t_, AUTH, 1, 24))
+o.append(panel(984, 200, 840, 330, "pg Pool + DATABASE_URL", DATA, None, "lib/db.ts, data/*.ts"))
+for k, t_ in enumerate(["getMyOrders(userId) · where user_id = $1", "addOrder(customer, lines, userId)"]):
+    o.append(pill(1024, 320 + k * 86, 760, t_, DATA, 2, 24))
+o.append(arrow(936, 450, 984, 450, NXS, 3, 5, 16))
+o.append(nbox(96, 580, 1728, 150, "권한 확인은 서버 코드가 해요", NXS, "postgres 계정은 RLS를 건너뛰어요. 그래서 sub로 where를 거는 쪽이 서버 코드예요", 3, fs=34, submono=False))
+o.append(nbox(96, 780, 1728, 150, "브라우저용 Data API (publishable 키)", GRAY, "RLS를 켜고 정책을 두지 않아 menus도 orders도 []예요", 4, fs=30, submono=False))
+W("p3roles", o, "오늘 쓴 도구를 역할로 나눠 봐요. supabase-js는 로그인에만 써요. 가입, 로그인, 로그아웃, 그리고 지금 누구인지 확인하는 getClaims예요. 표는 114처럼 pg가 DATABASE_URL로 읽고 써요. 이 연결은 postgres 계정이라 RLS를 건너뛰어요. 그래서 누구 줄을 보여 줄지는 데이터베이스가 아니라 서버 코드가 정해요. getClaims에서 꺼낸 sub를 where user_id = $1에 넣는 거예요. 브라우저용 Data API는 RLS를 켜고 정책을 두지 않아 문을 닫아 두었어요. 116의 사진 올리기도 같은 나눔으로 가요. Storage는 supabase-js로, 표는 pg로요.")
 
-o = [sec("p3ab")] + head(P3, "같은 표, 누가 읽느냐에 따라 다른 줄이 나와요")
-nm = {1: "아메리카노", 3: "모카"}
-for k, (who, key, c) in enumerate([("a@example.com", "a_select", AUTH), ("b@example.com", "b_select", AUTH)]):
-    x = 96 + k * 600
-    o.append(nbox(x, 220, 560, 110, who, c, "authenticated", 1 + k, fs=28))
-    rr = RLS[key]["data"]
-    o.append(rows_table(x, 370, 560, [("id", 100), ("menu_id", 180), ("qty", 120)], [(str(r["id"]), str(r["menu_id"]), str(r["qty"])) for r in rr], 26, 70, 20, None, rise(1 + k), mono_cols=(0, 1, 2)))
-    o.append(say(x, 520, 560, f'{len(rr)}줄 · {nm[rr[0]["menu_id"]]} {rr[0]["qty"]}잔', DATA, 28, 1 + k))
-o.append(nbox(1296, 220, 528, 110, "postgres (관리자)", SBC, "RLS를 건너뛰어요", 3, fs=28))
-th, thh, _ = term(1296, 370, 528, psql_rows(RES["psql"]["orders_all"]), 18, "psql")
-o.append(th.replace('<div style="position:absolute', f'<div{rise(3)} style="position:absolute', 1))
-o.append(say(96, 640, 1728, "id가 1 다음 3인 것은 실패한 넣기(qty 0)가 번호 2를 쓰고 끝났기 때문이에요", GRAY, 24, 4, 400))
-o.append(frame(96, 720, 860, 250, "localhost:3000/orders", "orders_a", "a로 로그인한 /orders", ["내 주문", "아메리카노 2잔"], rise(5), 26))
-o.append(frame(964, 720, 860, 250, "localhost:3000/orders", "orders_b", "b로 로그인한 /orders", ["내 주문", "모카 1잔"], rise(5), 26))
-W("p3ab", o, "같은 orders 표를 세 사람이 읽었어요. a로 로그인해 select하면 id 1, 아메리카노 2잔 한 줄만 와요. b로 로그인하면 id 3, 모카 1잔 한 줄만 와요. 코드는 똑같이 select만 했어요. where를 쓰지 않았는데도 정책이 알아서 걸러요. 오른쪽은 관리자인 postgres로 본 표예요. 관리자는 RLS를 건너뛰니 두 줄이 다 보여요. 대시보드의 Table Editor도 관리자 권한이라 다 보여요. 그래서 대시보드에서 보이는 것과 앱에서 보이는 것이 다를 수 있어요. 번호가 1 다음 3인 까닭은 중간에 qty 0으로 넣다 실패한 요청이 2번을 쓰고 끝나서예요. 아래 두 창은 브라우저에서 본 /orders 자리예요." + WAIT)
+# =====================================================================================================================
+# Part 4: comparison
+# =====================================================================================================================
+o = [sec("cmp1")] + head(P4, "112의 주문과 115의 주문", RC)
+cols = [("", 420), ("112 (114 끝)", 600), ("115", 708)]
+rws = [("주문을 두는 곳", "data/orders.json 파일", "Supabase orders 표 (pg)"),
+       ("누가 주문했나", "이름 칸 customer만", "user_id = getClaims의 sub"),
+       ("로그인 안 하고 주문", "그대로 들어가요", "로그인하고 주문해 주세요"),
+       ("내 주문만 보기", "없어요", "/my-orders · where user_id = $1"),
+       ("배포한 서버에서", "파일을 함께 쓰지 못해요", "어느 서버든 같은 표를 읽어요"),
+       ("주문 현황 · 관리", "누구나 열어요", "그대로 누구나 열어요")]
+colors = {(k, 2): AUTH for k in range(5)}
+colors.update({(k, 0): SUB for k in range(6)})
+o.append(rows_table(96, 196, 1728, cols, rws, 28, 100, 24, colors))
+W("cmp1", o, "112와 오늘을 한 표로 비교해요. 주문은 파일에서 표로 옮겼어요. 누가 주문했는지는 이름 칸이 아니라 user_id로 알아요. 로그인하지 않으면 주문을 받지 않고, 로그인한 사람은 /my-orders에서 자기 주문만 봐요. 표는 데이터베이스에 있으니 배포한 서버가 몇 대든 같은 줄을 읽어요. 바뀌지 않은 것도 있어요. 주문 현황과 관리 화면은 여전히 누구나 열 수 있어요. 관리자 권한은 오늘 다루지 않아요.")
 
-o = [sec("p3add")] + head(P3, "주문 넣기는 user_id를 토큰에서 꺼내 넣어요")
-ead = ed("final", "app/orders/actions.ts", left=96, top=196, w=1040, fs=21, a=7, b=26)
-o.append(ead.html())
-o.append(ead.lsp(1, ead.find("claims?.sub"), bar=AUTH))
-o.append(tag(ead.left + ead.w + 24, ead.cy(ead.find("claims?.sub")), "토큰의 sub = 내 번호", AUTH, 1, 26))
-o.append(ead.under(2, ead.find("user_id: userId"), "user_id: userId", DATA))
-o.append(tag(ead.left + ead.w + 24, ead.cy(ead.find("user_id: userId")), "정책이 이 값을 검사해요", DATA, 2, 26))
-o.append(ead.tint(3, ead.find('revalidatePath("/orders")'), 1, BRW, 0.2))
-o.append(tag(ead.left + ead.w + 24, ead.cy(ead.find('revalidatePath("/orders")')), "목록을 새로 그려요", BRW, 3, 26))
-o.append(frame(1180, 196, 644, 240, "localhost:3000/orders", "orders_a", "a로 로그인한 /orders", ["내 주문", "아메리카노 2잔", "[아메리카노 ▾] [2] [주문 넣기]"], rise(4), 24))
-o.append(why("사용자가 보낸 칸이 아니라 서버가 확인한 토큰에서 user_id를 꺼내요", 5))
-W("p3add", o, "app/orders/actions.ts의 addOrder예요. OrderForm 컴포넌트가 useActionState로 이 action을 써요. 먼저 getClaims로 토큰을 확인하고 sub를 꺼내요. 이 값이 내 사용자 번호예요. insert할 때 user_id에 이 값을 넣어요. 폼에 user_id 칸을 두고 브라우저가 보내게 하지 않는 것이 중요해요. 브라우저가 보낸 값은 바꿔 보낼 수 있어요. 메뉴 번호와 잔 수만 폼에서 받고, 누구 주문인지는 서버가 확인한 토큰에서 꺼내요. 혹시 다른 번호를 넣으려 해도 내 주문만 넣어요 정책이 막아요. 성공하면 revalidatePath로 /orders를 새로 그려서 방금 넣은 주문이 목록에 나와요." + PRET + WAIT)
+o = [sec("cmp2")] + head(P4, "user_id를 폼으로 받으면 누구든 바꿀 수 있어요", RC)
+fv = ed("e_form_user_id", "app/cart/actions.ts", 96, 184, 900, 21, 45, 50, path="잘못된 예 · app/cart/actions.ts")
+o.append(fv.html())
+o.append(fv.tint(1, li(fv, 47), 1, ERRC, 0.3))
+hid = RES["texts"]["formuid_hidden"]
+hid_s = hid[:hid.index('value="') + 16] + '…">'
+o.append(chip(96, fv.top + fv.h + 30, e(hid_s), ERRC, rise(2), 20))
+o.append(say(96, fv.top + fv.h + 100, 900, "a로 로그인한 채, DevTools에서 이 값을 b의 id로 바꾸고 주문했어요", INK, 26, 2))
+wf1 = win(1030, 184, 794, "formuid-a", HOST + "/cart", 60, 290)
+wf2 = win(1030, 184 + wf1.h + 20, 794, "formuid-b", HOST + "/my-orders", 60, 240)
+o.append(up(wf1.html(), 3))
+o.append(up(wf2.html(), 4))
+o.append(outline(4, *wf2.rect(20, 176, 330, 22), ERRC))
+q2 = "select o.id, u.email, o.items from orders o join auth.users u on u.id = o.user_id order by o.id"
+rows = [("cmd", f'psql "$DB" -c "{q2}"')] + psql_rows(T["orders-formuid.txt"])[:5]
+th, thh, cy = term(96, max(wf2.y + wf2.h, fv.top + fv.h + 150) + 24, 1728, rows, 19, "psql · 로컬 Supabase")
+o.append(up(th, 5))
+o.append(tint(5, 112, cy(5) - 15, 1696, 29, ERRC, 0.3))
+W("cmp2", o, "누가 주문하는지를 폼으로 받으면 어떻게 될까요. 일부러 잘못 만든 코드로 실험했어요. 장바구니 페이지가 로그인한 사람의 id를 숨은 input에 넣어 두고, placeOrder는 그 값을 formData에서 꺼내요. a로 로그인한 채 브라우저 DevTools에서 숨은 input의 값을 b의 id로 바꾸고 녹차 3잔을 주문했어요. 화면에는 4번 주문을 받았어요가 떠요. 그런데 b로 로그인해서 내 주문을 열면 b가 하지 않은 4번 녹차 3잔이 있어요. 표에서도 4번 줄의 주인은 b예요. 폼의 값은 브라우저에서 온 것이라 손님이 얼마든지 바꿀 수 있어요. 3번이 비어 있는 건 앞 실험에서 Data API로 넣으려다 막힌 시도가 번호 하나를 썼기 때문이에요." + SHOT + TERM)
 
-o = [sec("p3out")] + head(P3, "로그아웃하면 쿠키가 비고, /orders는 다시 막혀요")
-eso = ed("final", "app/login/actions.ts", left=96, top=196, w=860, fs=22, a=43, b=49)
-o.append(eso.html())
-o.append(eso.boxw(1, eso.find("auth.signOut()"), "auth.signOut()", AUTH))
-seq = [("로그아웃 버튼", f'POST /menu → {RUN["a_signout"]["status"]}, location: {RUN["a_signout"]["location"]}', NXS),
-       ("쿠키", "sb-127-auth-token이 지워져요 (남은 쿠키 0개)" if not RUN["a_signout"]["cookies"] else str(RUN["a_signout"]["cookies"]), AUTH),
-       ("다시 /orders", f'{RUN["a_after_signout_orders"]["status"]} → {RUN["a_after_signout_orders"]["location"]}', ERRC),
-       ("a로 다시 로그인", f'{RUN["a_signin_again"]["status"]} → /orders · ' + RUN["a_orders_again"]["main"].replace("내 주문 ", "").replace(" 잔", "잔"), DATA)]
-for k, (a_, b_, c) in enumerate(seq):
-    y = 530 + k * 110
-    o.append(badge(96, y, k + 1, c, 2 + k))
-    o.append(say(170, y + 4, 300, a_, c, 28, 2 + k))
-    o.append(say(480, y + 6, 1344, e(b_), INK, 26, 2 + k, 400, ""))
-W("p3out", o, "로그아웃은 actions.ts 맨 아래의 signOut이에요. auth.signOut을 부르면 세션이 끝나고 쿠키가 지워져요. 그다음 /login으로 보내요. 메뉴 화면에서 로그아웃을 눌러 실제로 따라가 봤어요. POST /menu에 303이 오고 location은 /login이에요. 응답 뒤 남은 쿠키는 없어요. 이 상태로 /orders를 열면 다시 307로 /login에 가요. a로 다시 로그인하면 아까 넣은 아메리카노 2잔이 그대로 있어요. 주문은 브라우저가 아니라 표에 남았으니까요.")
+o = [sec("cmp3")] + head(P4, "누구 것인지는 서명된 토큰에서 꺼내요", RC)
+fv2 = ed("e_form_user_id", "app/cart/actions.ts", 96, 240, 852, 20, 45, 50, path="잘못된 예")
+fg = ed("s115", "app/cart/actions.ts", 972, 240, 852, 20, 46, 52, path="115")
+o.append(flag(96, 184, "폼에서 받기", ERRC))
+o.append(flag(972, 184, "토큰에서 꺼내기", AUTH))
+o += [fv2.html(), fg.html()]
+o.append(fv2.tint(1, li(fv2, 47), 1, ERRC, 0.3))
+o.append(fg.tint(1, li(fg, 47), 3, AUTH, 0.3))
+y = max(fv2.top + fv2.h, fg.top + fg.h) + 40
+cols = [("", 400), ("폼에서 받기", 640), ("토큰에서 꺼내기", 688)]
+rws = [("값이 오는 곳", "브라우저가 보낸 폼", "쿠키의 access_token, getClaims"),
+       ("손님이 바꾸면", "바꾼 값 그대로 들어가요", "서명이 안 맞아 로그인 안 한 사람"),
+       ("내 주문 읽기", "getMyOrders(폼 값)", "getMyOrders(claims.sub)")]
+o.append(rows_table(96, y, 1728, cols, rws, 26, 84, 22, {(0, 1): ERRC, (1, 1): ERRC, (0, 2): AUTH, (1, 2): AUTH, (2, 2): AUTH}, attrs=rise(2)))
+W("cmp3", o, "두 방법을 나란히 놓았어요. 왼쪽은 폼에서 받는 잘못된 예, 오른쪽이 115의 코드예요. 오른쪽은 쿠키의 토큰을 getClaims로 확인해서 sub를 꺼내요. 손님이 쿠키 속 이메일이나 번호를 바꾸면 서명이 맞지 않아 getClaims가 받아 주지 않아요. 3파트에서 본 실험 그대로예요. 그래서 서버 코드에서 사용자 번호는 언제나 getClaims의 sub에서만 가져와요. 주문을 넣을 때도, 내 주문을 읽을 때도요." + PRET)
+
+# =====================================================================================================================
+# Part 5: errors and traps
+# =====================================================================================================================
+o = [sec("er1")] + head(P5, "로그인 화면에서 실제로 본 메시지", ERRC)
+for k, (sh, t_) in enumerate([("err-wrongpw", "틀린 비밀번호로 로그인"), ("err-exists", "이미 가입한 a로 또 가입"), ("err-short", "비밀번호 3자로 가입")]):
+    x = 96 + k * 584
+    o.append(say(x, 190, 560, t_, INK, 26, k + 1))
+    wv = win(x, 240, 560, sh, HOST + "/login", 150, 380)
+    o.append(up(wv.html(), k + 1))
+    o.append(outline(k + 1, *wv.rect(16, 326, 388, 28), ERRC))
+fz = ed("s115", "app/login/actions.ts", 96, 560, 900, 22, 17, 20)
+o.append(up(fz.html(), 4))
+o.append(fz.tint(4, li(fz, 19), 1, ERRC, 0.25))
+o.append(say(1030, 580, 794, "메시지는 Supabase Auth가 준 영어 그대로예요. error.message를 돌려주니까요", INK, 28, 4))
+o.append(say(1030, 720, 794, "한국어로 보여 주려면 메시지마다 바꿔 주는 코드를 따로 써야 해요", SUB, 26, 5, 400))
+W("er1", o, "로그인 화면에서 자주 만나는 메시지 셋이에요. 모두 실제로 눌러서 나온 화면이에요. 비밀번호를 틀리면 Invalid login credentials가 나와요. 가입하지 않은 이메일로 로그인해도 같은 메시지예요. 어느 쪽이 틀렸는지 알려 주지 않는 건 남의 가입 여부를 캐지 못하게 하려는 거예요. 이미 가입한 a@example.com으로 가입하기를 누르면 User already registered가 나와요. 이때는 로그인 버튼을 누르면 돼요. 비밀번호를 6자보다 짧게 쓰면 Password should be at least 6 characters.가 나와요. 모두 Supabase Auth가 준 문장을 error.message로 그대로 보여 준 거예요." + SHOT + PRET)
+
+o = [sec("er2")] + head(P5, "connection()을 빼면 Date.now() 오류가 나요", ERRC)
+fk = ed("s115", "lib/supabase/server.ts", 96, 184, 860, 22, 4, 8)
+o.append(fk.html())
+o.append(fk.tint(1, li(fk, 7), 1, ERRC, 0.3))
+o.append(tag(96, fk.top + fk.h + 34, "이 줄을 지우고 로그인해서 /my-orders를 열면", ERRC, 1, 26, False))
+nl = LOG["dev-e_no_connection"]
+i0 = next(i for i, l in enumerate(nl) if l.startswith("Error: Route"))
+rows = [("err", nl[i0]), ("out", nl[i0 + 1]), ("dim", nl[i0 + 8]), ("out", nl[i0 + 11])]
+th, thh, cy = term(96, 490, 1728, rows, 20, "next dev 터미널")
+o.append(up(th, 2))
+wk = win(1000, 184, 824, "noconn", HOST + "/my-orders", 520, 640)
+o.append(up(wk.html(), 3))
+o.append(outline(3, *wk.rect(16, 590, 160, 40), ERRC))
+o.append(caption(490 + thh + 40, "화면은 나오지만 Next가 오류를 알려요. 로그인 정보는 요청마다 다르니 요청 때 만들라고 connection()을 먼저 불러요", 4, INK, 28))
+W("er2", o, "server.ts의 await connection()을 지우면 어떻게 될까요. 로그인하고 /my-orders를 열면 화면은 멀쩡히 나와요. 그런데 next dev 터미널에 Date.now()라는 불안정한 값을 미리 그리는 중에 만났다는 오류가 찍히고, 화면 왼쪽 아래 Next 표시에 1 Issue가 떠요. 오류는 layout.tsx의 UserMenu를 가리켜요. supabase-js가 안에서 시간을 읽는데, 캐시 컴포넌트를 켠 앱은 페이지를 미리 그리려 하니 부딪힌 거예요. next build는 그대로 통과해서 개발 중에만 보여요. connection()을 먼저 불러 요청이 올 때 만들라고 알려 주면 사라져요." + PRET + TERM + SHOT)
+
+o = [sec("er3")] + head(P5, "proxy.ts를 app 안에 두면 돌지 않아요", ERRC)
+o.append(flag(96, 184, "app/proxy.ts", ERRC))
+o.append(flag(972, 184, "proxy.ts (맨 위)", AUTH))
+pa = [l for l in LOG["dev-e_proxy_in_app"] if l.startswith(" GET /my-orders")][0]
+pb = [l for l in LOG["dev-s115"] if l.startswith(" GET /my-orders")][0]
+ca = tl("curl-myorders-proxyinapp.txt")
+t1, h1, _ = term(96, 240, 852, [("cmd", f"curl -si http://{HOST}/my-orders"), ("out", ca[0]), ("dim", "… 본문: http-equiv=\"refresh\" content=\"1;url=/login\"")], 20, "로그인하지 않고")
+t2, h2, _ = term(972, 240, 852, [("cmd", f"curl -si http://{HOST}/my-orders"), ("out", tl("curl-myorders.txt")[0]), ("out", tl("curl-myorders.txt")[1])], 20, "로그인하지 않고")
+o += [t1, up(t2, 1)]
+t3, h3, cy3 = term(96, 240 + h1 + 40, 1728, [("dim", pa), ("dim", pb)], 22, "next dev 터미널 · 위는 app/proxy.ts, 아래는 맨 위 proxy.ts")
+o.append(up(t3, 2))
+o.append(tint(3, 112, cy3(1) - 17, 1696, 34, AUTH, 0.25))
+o.append(caption(240 + h1 + 40 + h3 + 40, "맨 위에 있어야 요청마다 proxy.ts가 돌아요. 로그에 proxy.ts 시간이 찍히는지 보면 알 수 있어요", 4, INK, 30))
+W("er3", o, "proxy.ts를 app 폴더 안에 넣는 실수가 많아요. 그러면 Next가 proxy로 알아보지 않아요. 왼쪽은 app/proxy.ts로 옮긴 경우예요. 로그인하지 않고 /my-orders를 부르면 307이 아니라 200이 와요. 페이지 안의 redirect가 meta refresh로 /login에 보내긴 하지만, 페이지가 먼저 돌아간 뒤예요. 오른쪽 맨 위 proxy.ts는 페이지를 그리기 전에 307로 보내요. next dev 터미널을 보면 차이가 더 잘 보여요. proxy가 돌면 줄마다 proxy.ts 시간이 찍히고, app 안에 두면 그 칸이 없어요. 오류 메시지는 따로 나오지 않아서 이 칸으로 알아채야 해요." + TERM)
+
+o = [sec("er4")] + head(P5, "두 값을 빼먹으면 모든 페이지가 500이에요", ERRC)
+nv = LOG["dev-noenv"]
+i0 = next(i for i, l in enumerate(nv) if l.startswith("⨯"))
+rows = [("err", nv[i0]), ("out", nv[i0 + 1]), ("dim", nv[i0 + 3]), ("dim", nv[i0 + 4]), ("out", nv[i0 + 7]), ("out", nv[i0 + 9]), ("out", nv[i0 + 10])]
+th, thh, cy = term(96, 184, 1728, rows, 22, "next dev 터미널 · .env.local에서 NEXT_PUBLIC_SUPABASE 두 줄을 지웠을 때")
+o.append(th)
+t2, h2, _ = term(96, 184 + thh + 30, 1728, [("cmd", f"curl -s -o /dev/null -w \"%{{http_code}}\\n\" http://{HOST}/menu"), ("err", tl("curl-noenv.txt")[0])], 22, "터미널")
+o.append(up(t2, 1))
+o.append(say(96, 184 + thh + 30 + h2 + 40, 1728, "proxy가 모든 요청에서 Supabase를 만드니, 로그인과 상관없는 /menu도 500이에요", INK, 30, 2))
+o.append(say(96, 184 + thh + 30 + h2 + 110, 1728, "이름 오타도 같아요. 두 이름을 .env.example에서 복사해 와요", SUB, 28, 3, 400))
+W("er4", o, ".env.local에서 두 값을 빼먹거나 이름을 틀리면 이 오류가 나요. Supabase를 만들려면 주소와 키가 필요하다는 메시지예요. 위치는 lib/supabase/proxy.ts의 createServerClient예요. proxy는 그림 파일을 뺀 모든 요청에서 도니까 로그인과 상관없는 /menu도 500이 돼요. 값을 넣고 저장하면 next dev가 Reload env 줄과 함께 다시 읽어서 고쳐져요. 이름이 길어서 오타가 나기 쉬우니 .env.example에서 복사해 와요. 배포한 Vercel에서 이 값을 빼먹어도 같은 일이 생겨요." + TERM)
+
+# =====================================================================================================================
+# Part 6: real world
+# =====================================================================================================================
+o = [sec("rt1")] + head(P6, "메일 확인을 켜면 가입 뒤에 한 단계가 더 있어요", GR)
+for k, (sh, t_) in enumerate([("confirm-signup", "① 가입하기"), ("confirm-early", "② 링크를 누르기 전에 로그인하면")]):
+    x = 96 + k * 884
+    o.append(say(x, 184, 844, t_, INK, 26, k + 1))
+    wv = win(x, 230, 844, sh, HOST + "/login", 150, 352)
+    o.append(up(wv.html(), k + 1))
+    o.append(outline(k + 1, *wv.rect(20, 330, 280 if k == 0 else 200, 18), AUTH if k == 0 else ERRC))
+wm = win(96, 570, 844, "confirm-mail", "127.0.0.1:54324 (Mailpit)", 60, 330)
+o.append(say(96, 524, 844, "③ 메일의 링크를 누르고", INK, 26, 3))
+o.append(up(wm.html(), 3))
+wd = win(980, 570, 844, "confirm-after", HOST + "/my-orders", 0, 210)
+o.append(say(980, 524, 844, "④ 다시 로그인하면 들어가요", INK, 26, 4))
+o.append(up(wd.html(), 4))
+W("rt1", o, "Supabase에는 가입한 사람이 메일의 링크를 눌러야 로그인할 수 있게 하는 설정이 있어요. Confirm email이에요. 로컬에서 이 설정을 켜고 c@example.com으로 흐름을 찍었어요. 가입하기를 누르면 세션이 없어서 우리 코드가 메일함에서 확인 링크를 눌러 주세요를 보여 줘요. 링크를 누르기 전에 로그인하면 Email not confirmed가 나와요. 로컬 Supabase는 보낸 메일을 Mailpit이라는 메일함에 모아 둬요. 거기서 Confirm your email address 메일의 링크를 누른 뒤 다시 로그인하면 /my-orders로 들어가요. Mailpit 주소는 로컬 기본 포트로 적었어요." + SHOT)
+
+o = [sec("rt2")] + head(P6, "클라우드에서는 Confirm email 설정을 먼저 봐요", GR)
+o.append(cloudframe(96, 184, 1000, 560, "cloud_confirm_email", "Authentication의 Sign In / Providers에서 Email을 펼친 화면. Confirm email 스위치가 보이게 찍어요.", "Supabase 대시보드 › Authentication › Sign In / Providers › Email › Confirm email"))
+for k, (a_, b_) in enumerate([("기본 메일 발송", "한 시간에 2통까지예요"), ("받을 수 있는 주소", "프로젝트 팀원의 주소만"), ("다른 주소로 가입하면", "Email address not authorized.")]):
+    y = 200 + k * 160
+    o.append(say(1140, y, 684, a_, SUB, 24, k + 1))
+    o.append(say(1140, y + 40, 684, e(b_), ERRC if k == 2 else INK, 30, k + 1))
+o.append(say(1140, 700, 684, "Supabase 문서 · Auth의 SMTP 안내", GRAY, 20, 4, 400))
+o.append(caption(790, "수업에서는 Confirm email을 끄고 a@example.com, b@example.com으로 가입해요. 실제 서비스는 메일 서비스를 따로 연결해요", 4, INK, 28))
+W("rt2", o, "클라우드 프로젝트에서는 Confirm email이 켜진 채로 시작해요. 로컬과 다른 점이에요. 켜진 채로 수업을 하면 막혀요. Supabase가 기본으로 보내 주는 메일은 한 시간에 2통까지이고, 프로젝트 팀원으로 등록된 주소에만 보내요. 그 밖의 주소로 가입하면 Email address not authorized. 오류가 나요. 숫자는 요금제와 상관없이 같고, 예고 없이 바뀔 수 있다고 문서에 적혀 있어요. 그래서 수업에서는 Authentication 메뉴에서 Confirm email을 끄고, 예시 주소로 가입해요. 그러면 우리 코드처럼 가입하자마자 로그인돼요. 실제 서비스에서는 메일 발송 서비스를 따로 연결하고 다시 켜요. 왼쪽 대시보드 화면은 강사가 클라우드 계정에서 찍어 넣을 자리예요. 문서 내용은 supabase.com/docs/guides/auth/auth-smtp를 2026년 12월에 본 기준이에요." + CLOUD)
+
+o = [sec("rt3")] + head(P6, "Vercel에도 두 값을 넣어요", GR)
+o.append(cloudframe(96, 184, 1000, 560, "vercel_env_supabase", "Settings의 Environment Variables에 NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY를 더한 화면. 값은 가려서 찍어요.", "Vercel › 프로젝트 › Settings › Environment Variables"))
+KS = f'<span style="font-family:{SANS};font-size:22px">'
+for k, (t_, c) in enumerate([("NEXT_PUBLIC_SUPABASE_URL", AUTH), ("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", AUTH), (f"DATABASE_URL {KS}(114에서 넣었어요)</span>", DATA), (f"secret {KS}키는 넣지 않아요</span>", ERRC)]):
+    o.append(chip(1140, 200 + k * 96, t_, c, fade(k + 1), 21))
+o.append(say(1140, 600, 684, "NEXT_PUBLIC_ 값은 빌드할 때 들어가요. 넣은 뒤 Redeploy해요", INK, 26, 5))
+o.append(caption(790, "배포한 주소에서 가입하고 /my-orders가 열리면 끝이에요", 6, INK, 30))
+W("rt3", o, "배포한 앱도 같은 두 값이 필요해요. 103에서 한 것처럼 Vercel 프로젝트의 Settings, Environment Variables에 NEXT_PUBLIC_SUPABASE_URL과 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY를 더해요. DATABASE_URL은 114에서 이미 넣었어요. secret 키는 어디에도 넣지 않아요. NEXT_PUBLIC_으로 시작하는 값은 빌드할 때 코드에 들어가니, 값을 넣은 뒤에는 Redeploy를 눌러 다시 빌드해요. 빼먹으면 5파트에서 본 것처럼 모든 페이지가 500이에요. 배포한 주소에서 가입하고 내 주문이 열리면 끝이에요. Confirm email을 켜서 쓴다면 Authentication의 URL Configuration에서 Site URL도 배포 주소로 바꿔야 메일 링크가 그 주소로 와요." + CLOUD)
+
+# =====================================================================================================================
+# wrap-up
+# =====================================================================================================================
+o = [sec("trouble")] + head("정리", "막힐 때 보는 표", RC)
+cols = [("이렇게 보이면", 820), ("까닭", 440), ("이렇게 해요", 468)]
+rws = [("Your project's URL and Key are required…", "두 값이 없거나 이름이 틀림", ".env.example에서 이름을 복사"),
+       ("Invalid login credentials", "비밀번호가 틀렸거나 가입 전", "가입부터, 또는 비밀번호 확인"),
+       ("User already registered", "이미 가입한 이메일", "로그인 버튼을 눌러요"),
+       ("Password should be at least 6 characters.", "비밀번호가 6자보다 짧음", "6자 이상"),
+       ("Email not confirmed", "Confirm email이 켜져 있음", "메일 링크, 수업에서는 끄기"),
+       ("Email address not authorized.", "기본 메일은 팀원 주소만", "Confirm email 끄기"),
+       ("unstable value `Date.now()` while prerendering", "server.ts의 connection() 빠짐", "await connection() 먼저"),
+       ("dev 로그에 proxy.ts 시간이 없음", "proxy.ts가 app 안에 있음", "프로젝트 맨 위로")]
+o.append(rows_table(96, 184, 1728, cols, rws, 21, 82, 21, {(k, 0): ERRC for k in range(8)}, mono_cols=(0,)))
+W("trouble", o, "막힐 때 보는 표예요. 왼쪽 글자는 모두 오늘 실제로 본 메시지예요. Email address not authorized.만 클라우드의 기본 메일 설정에서 나는 메시지로, Supabase 문서에서 옮겼어요. 대부분은 메시지를 그대로 검색하면 이 표의 한 줄로 이어져요. 남의 주문이 보인다면 서버 코드에서 user_id를 폼이나 주소에서 받고 있지 않은지 먼저 봐요.")
+
+o = [sec("recap")] + head("정리", "오늘 배운 것", RC)
+items = [("Key", AUTH, "supabase-js와 @supabase/ssr을 설치하고 주소와 publishable 키를 .env.local에 넣었어요. secret 키는 쓰지 않아요"),
+         ("Code", NXS, "server.ts는 await connection() 뒤에 만들고, 맨 위 proxy.ts가 요청마다 세션을 새로 고쳐요"),
+         ("Lock", AUTH, "가입, 로그인, 로그아웃은 Server Action이고, 누구인지는 getClaims의 sub로 확인해요"),
+         ("Database", DATA, "orders 표는 서버의 pg로 읽고 써요. user_id는 폼이 아니라 토큰에서 꺼내요"),
+         ("Verified", SBC, "RLS는 켜고 정책은 두지 않아요. publishable 키로 부르면 []라서 표는 서버만 다뤄요")]
+for k, (ic, c, t_) in enumerate(items):
+    y = 200 + k * 150
+    o.append(f'<div{rise(k + 1)} style="position:absolute;left:96px;top:{y}px;width:1728px;height:120px;display:flex;flex-direction:row;align-items:center;gap:34px;border-bottom:2px solid {LINE}">'
+             f'<x-icon name="{ic}" style="width:56px;height:56px;flex:none;color:{c}"></x-icon>'
+             + p(f"flex:1;font-size:32px;line-height:1.4;color:{INK};word-break:keep-all", e(t_)) + '</div>')
+W("recap", o, "오늘 배운 것을 다섯 줄로 모았어요. 패키지 두 개와 env 두 값으로 시작했어요. 서버용 Supabase와 proxy로 쿠키 속 로그인 정보를 다뤘어요. 로그인 화면은 Server Action 세 개였어요. 주문 표는 pg로 다루고, 누가 주문했는지는 언제나 getClaims의 sub에서 꺼냈어요. RLS는 켜 두되 정책은 두지 않아서 브라우저용 API로는 아무것도 읽을 수 없어요. 다음 116에서는 같은 나눔으로 메뉴 사진을 Storage에 올려요.")
+
+o = [sec("cheatsheet")] + head("정리", "한 장 요약", RC)
+CA = [("설치", "npm install @supabase/supabase-js @supabase/ssr"),
+      (".env.local", "NEXT_PUBLIC_SUPABASE_URL=…\nNEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=…"),
+      ("서버에서", "const supabase = await createClient();\nconst { data } = await supabase.auth.getClaims();\nconst userId = data?.claims?.sub;"),
+      ("Action", "await supabase.auth.signUp({ email, password });\nawait supabase.auth.signInWithPassword({ email, password });\nawait supabase.auth.signOut();")]
+CB = [("내 주문", "select … from orders\nwhere user_id = $1 order by id desc"),
+      ("표", "user_id uuid references auth.users (id)\nalter table orders enable row level security;"),
+      ("파일 자리", "proxy.ts  (프로젝트 맨 위)\nlib/supabase/server.ts\nlib/supabase/proxy.ts"),
+      ("하지 않기", "user_id를 폼에서 받기\ngetSession으로 사람 확인하기\nsecret 키를 env에 넣기")]
+
+
+def kmix(t_):
+    return re.sub(r"([가-힣][가-힣 ]*[가-힣]|[가-힣])", lambda m: f'<span style="font-family:{SANS};font-size:19px">{m.group(1)}</span>', e(t_))
+
+
+def sheet(x, title, col, rows_, w):
+    out = [p(f"position:absolute;left:{x}px;top:184px;font-size:28px;font-weight:900;color:{col}", e(title))]
+    y = 236
+    for a_, b_ in rows_:
+        n = b_.count("\n") + 1
+        hh = 28 + n * 31
+        plain = a_ in ("하지 않기", "파일 자리", ".env.local", "설치", "내 주문", "표")
+        out.append(f'<div style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{hh}px;display:flex;flex-direction:row;align-items:center;border-top:2px solid {LINE}">'
+                   + p(f"width:150px;flex:none;font-size:24px;font-weight:700;color:{SUB}", e(a_))
+                   + p(f"flex:1;font-family:{MONO};font-size:18px;line-height:31px;color:{RED if a_ == '하지 않기' else INK};white-space:pre", kmix(b_) if plain else light(b_)) + '</div>')
+        y += hh
+    return out
+
+
+o += sheet(96, "로그인", AUTH, CA, 1020)
+o += sheet(1170, "주문 표", DATA, CB, 654)
+W("cheatsheet", o, "오늘 쓴 줄을 한 장에 모았어요. 왼쪽은 설치와 env, 서버에서 사람을 확인하는 세 줄, 그리고 Server Action 안의 세 함수예요. 오른쪽은 주문 표 쪽이에요. 내 주문을 읽는 SQL, 표를 만들 때의 user_id 칸과 RLS, 파일 자리, 그리고 하지 말아야 할 세 가지예요. 실습하다 모양이 기억나지 않으면 이 장을 열어 봐요.")
+
+# ---------- order and toc ----------
+PARTS = [("Lightbulb", ERRC, "왜 필요한가", "why", "big"), ("Play", BL, "가장 작은 예제", "min1", "min9"), ("Search", NXS, "하나씩 보기", "p3menu", "p3roles"),
+         ("Clock", RC, "112와 비교", "cmp1", "cmp3"), ("Warning", RED, "오류와 함정", "er1", "er4"), ("Star", GR, "실제 상황", "rt1", "rt3")]
+for key, d_, st in [("intro", "들어가기", "cover"), ("p1", "왜 필요한가", "why"), ("p2", "가장 작은 예제", "min1"), ("p3", "하나씩 보기", "p3menu"), ("p4", "112와 비교", "cmp1"),
+                    ("p5", "오류와 함정", "er1"), ("p6", "실제 상황", "rt1"), ("wrap", "정리", "trouble")]:
+    SECTIONS[key] = {"description": d_, "start": st}
+want = ["cover", "toc", "why", "why2", "big", "min1", "min2", "min3", "min4", "min5", "min6", "min7", "min8", "min9",
+        "p3menu", "p3cookie", "p3claims", "p3sql", "p3data", "p3cart", "p3ab", "p3all", "p3rls", "p3roles", "cmp1", "cmp2", "cmp3",
+        "er1", "er2", "er3", "er4", "rt1", "rt2", "rt3", "trouble", "recap", "cheatsheet"]
+if sorted(want) == sorted(ORDER):
+    ORDER[:] = want
+else:
+    print("missing:", [w for w in want if w not in ORDER], "extra:", [w for w in ORDER if w not in want])
+page = {sid: i + 1 for i, sid in enumerate(ORDER)}
+t = [f'<section id="toc" data-transition="fade" style="background:#F6F5F1;color:{INK};font-family:{SANS};font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">',
+     f'<h2 style="position:absolute;left:96px;top:72px;font-size:64px;font-weight:700;line-height:1.15;color:{INK}">오늘의 순서</h2>']
+for i, (ic, c, h, a_, b_) in enumerate(PARTS):
+    x, y = 96 + (i // 3) * 884, 230 + (i % 3) * 190
+    rng = f"{page.get(a_, 0)}~{page.get(b_, 0)}쪽"
+    t.append(f'<div{rise(1)}{DELAY(i * 70)} style="position:absolute;left:{x}px;top:{y}px;width:844px;height:160px;display:flex;flex-direction:row;align-items:center;gap:28px;border-bottom:2px solid {LINE}">'
+             f'<p style="width:70px;font-size:72px;font-weight:900;color:{c}">{i + 1}</p><x-icon name="{ic}" style="width:52px;height:52px;color:{c}"></x-icon>'
+             f'<p style="flex:1;font-size:40px;font-weight:700;color:{INK}">{e(h)}</p><p style="font-size:28px;color:{GRAY}">{rng}</p></div>')
+t.append(f'<p style="position:absolute;left:96px;top:880px;font-size:30px;color:{SUB}">{page.get("trouble", 0)}~{page.get("cheatsheet", 0)}쪽은 막힐 때 보는 표, 정리, 한 장 요약이에요.</p>')
+with open(os.path.join(OUT, "toc.html"), "w") as f:
+    f.write("\n".join(t) + "\n<aside>" + e("1파트는 이름만 받던 112의 주문에서 출발해 오늘의 큰 그림을 봐요. 2파트는 설치, env, 서버용 Supabase, proxy, 로그인 화면까지 가장 작은 로그인을 만들어요. 3파트는 위쪽 메뉴, 쿠키 속 토큰, getClaims, 주문 표와 pg, 두 계정 실험, RLS를 하나씩 봐요. 4파트는 112와 비교하고, user_id를 폼으로 받으면 생기는 일을 실험해요. 5파트는 실제로 본 오류 넷이고, 6파트는 메일 확인과 배포예요. 끝에는 막힐 때 보는 표와 정리를 모았어요.") + "</aside>\n</section>\n")
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-15T06:00:00Z"}, "lists": "js", "title": "Supabase 3: 로그인과 내 주문", "order": ORDER, "sections": SECTIONS,
+        "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
+                  "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},
+        "designSystems": []}
+with open(os.path.join(OUT, "deck.json"), "w") as f:
+    json.dump(deck, f, ensure_ascii=False, indent=2)
+print(len(ORDER), "slides")
