@@ -106,7 +106,7 @@ for k, (a_, b_) in enumerate(STEPS):
 h_, hh = shot(900, 200, 924, 700, "cloud-new-project", "New project 화면: 이름 next-cafe, 데이터베이스 비밀번호, 지역을 고르는 칸", "cloud")
 o.append(h_)
 o.append(why("데이터베이스 비밀번호는 114의 DATABASE_URL에 들어가요. 만들 때 따로 적어 둬요"))
-W("min1", o, "supabase.com에 들어가 Start your project를 눌러요. GitHub 계정으로 가입하면 따로 비밀번호를 만들 필요가 없어요. New project를 누르고 이름을 next-cafe로 적어요. 지역은 손님과 가까운 곳을 고르는데, 우리는 서울 근처를 골라요. 데이터베이스 비밀번호는 Generate로 만들고 비밀번호 관리 앱이나 메모에 따로 적어 둬요. 114에서 next-cafe 서버가 데이터베이스에 붙을 때 이 비밀번호를 연결 문자열에 넣어요. Create new project를 누르고 잠시 기다리면 프로젝트 화면이 열려요. 무료 계정은 프로젝트를 2개까지 만들 수 있어요. 가입과 프로젝트 만들기는 각자 계정에서 하는 일이라 이 덱에는 화면 자리만 두었어요." + PEND)
+W("min1", o, "supabase.com에 들어가 Start your project를 눌러요. GitHub 계정으로 가입하면 따로 비밀번호를 만들 필요가 없어요. New project를 누르고 이름을 next-cafe로 적어요. 지역은 손님과 가까운 곳을 고르는데, 우리는 서울 근처를 골라요. 데이터베이스 비밀번호는 Generate로 만들고 비밀번호 관리 앱이나 메모에 따로 적어 둬요. 114에서 next-cafe 서버가 데이터베이스에 붙을 때 이 비밀번호를 연결 문자열에 넣어요. Create new project를 누르고 잠시 기다리면 프로젝트 화면이 열려요. 무료 계정은 프로젝트를 2개까지 만들 수 있어요. Data access 칸은 기본값 그대로 둬요. RLS는 114에서 SQL로 직접 켜요. 오른쪽은 클라우드의 New project 화면이고, 조직 이름은 가렸어요.")
 
 o = [sec("min2")] + head(P2, "프로젝트를 열면 왼쪽 막대에 메뉴가 모여 있어요")
 h_, hh, XS, YS = pic(96, 230, 110, "studio-home", (0, 100, 96, 566))
@@ -331,12 +331,12 @@ for name, host, port, ip, use, c in CS:
                  + p(f"width:558px;font-size:25px;color:{c if hot else SUB};font-weight:{700 if hot else 400};word-break:keep-all", e(use)) + '</div>')
 o.append(f'<div{STAGGER(1, 110)} style="position:absolute;left:96px;top:190px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
 o.append(box(2, 90, 190 + 56 + 220 + 4, 1740, 104, DATA, 5))
-h_, hh = shot(96, 610, 860, 330, "cloud-connect-pooler", "클라우드 Connect 창: Direct, Session pooler, Transaction pooler를 고르는 칸", "cloud")
+h_, hh = shot(96, 610, 860, 330, "cloud-connect-pooler", "클라우드 Connect 창: Direct, Session pooler, Transaction pooler를 고르는 칸", "cloud", crop=(16, 262, 840, 522))
 o.append(h_)
 o.append(note(1010, 630, 814, "사용자 이름도 달라요. Direct는 postgres이고, pooler 둘은 postgres 뒤에 점과 프로젝트 아이디가 붙어요.", INK, 26, fade(3)))
 o.append(note(1010, 760, 814, "포트 하나 차이라 복사할 때 6543인지 꼭 봐요.", DATA, 26, fade(3)))
 o.append(why("Vercel 서버는 요청마다 켜졌다 꺼져요. 그래서 연결을 나눠 쓰는 Transaction pooler를 써요"))
-W("cmp2", o, "Connect 창의 연결 문자열은 세 가지예요. Direct는 데이터베이스에 바로 붙는 문자열인데 무료 플랜에서는 IPv6로만 붙어요. Session pooler와 Transaction pooler는 지역마다 있는 공유 pooler를 거쳐 붙고, IPv4로도 돼요. 둘은 주소가 같고 포트만 달라요. Session은 5432, Transaction은 6543이에요. Session pooler는 한 번 붙으면 그 연결을 계속 쓰는 오래 켜 둔 서버에 맞고, Transaction pooler는 요청 하나가 끝나면 연결을 돌려주는 방식이라 Vercel처럼 요청마다 잠깐 켜지는 서버에 맞아요. next-cafe는 Vercel에 올리니 Transaction pooler를 DATABASE_URL에 넣어요. Transaction 방식은 prepared statement를 지원하지 않아요. 114에서 쓰는 pg는 쿼리에 이름을 붙이지 않으면 prepared statement를 만들지 않아서 그대로 써요. 표의 주소와 포트는 Supabase 문서(2026-12-14)에서 옮겼어요." + PEND)
+W("cmp2", o, "Connect 창의 연결 문자열은 세 가지예요. Direct는 데이터베이스에 바로 붙는 문자열인데 무료 플랜에서는 IPv6로만 붙어요. Session pooler와 Transaction pooler는 지역마다 있는 공유 pooler를 거쳐 IPv4로 붙어요. 둘은 주소가 같고 포트만 달라요. Session은 5432, Transaction은 6543이에요. Session pooler는 한 번 붙으면 그 연결을 계속 쓰는 오래 켜 둔 서버에 맞고, Transaction pooler는 요청 하나가 끝나면 연결을 돌려주는 방식이라 Vercel처럼 요청마다 잠깐 켜지는 서버에 맞아요. next-cafe는 Vercel에 올리니 Transaction pooler를 DATABASE_URL에 넣어요. Transaction 방식은 prepared statement를 지원하지 않아요. 114에서 쓰는 pg는 쿼리에 이름을 붙이지 않으면 prepared statement를 만들지 않아서 그대로 써요. 표의 주소와 포트는 Supabase 문서(2026-12-14)에서 옮겼어요. 왼쪽 아래는 클라우드 Connect 창의 Connection Method 칸이에요.")
 
 o = [sec("cmp3")] + head(P4, "같은 menus 표에 두 키로 물어보면")
 o.append(p(f"position:absolute;left:96px;top:196px;font-family:{MONO};font-size:30px;font-weight:700;color:{BRW}", "publishable 키"))

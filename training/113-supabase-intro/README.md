@@ -311,11 +311,10 @@ supabase-intro-slides.pdf    슬라이드 PDF (커밋하지 않아요)
 - 키와 데이터베이스 비밀번호는 로컬 기본값이라도 `term.json`과 화면에 넣지 않아요. `terminal.py`와 `demo.js`가 `sb_publishable_`, `sb_secret_` 앞부분만 남기고 가려요.
 - 연결 문자열 표의 주소, 포트, IPv4와 IPv6, 사용자 이름 모양은 Supabase 문서(Connect to your database, 2026-12-14)를 옮겼어요. Transaction pooler는 prepared statement를 지원하지 않아요. `pg`는 쿼리에 이름을 붙이지 않으면 prepared statement를 만들지 않는다고 설명했지만, 클라우드 Transaction pooler에서 next-cafe를 직접 실행해 확인하지는 않았어요.
 - 요금과 한도는 supabase.com/pricing을 2026-12-14에 읽은 값이에요.
-- 회색 점선 칸 셋은 클라우드에서만 보이는 화면이라 아직 넣지 못한 캡처예요. 강사 계정에서 찍어 `tools/out/shots/`에 같은 이름으로 넣고 `gen.py`를 다시 실행하면 칸이 화면으로 바뀌어요.
-  - `cloud-new-project.png` (6쪽): New project 화면, 이름, 데이터베이스 비밀번호, 지역 칸
-  - `cloud-connect-pooler.png` (18쪽): Connect 창에서 Direct, Session pooler, Transaction pooler를 고르는 칸
+- 6쪽과 18쪽의 클라우드 화면은 강사 계정에서 2026-12-15에 찍었어요. 조직 이름과 프로젝트 ID는 모자이크로 가렸어요. 18쪽은 Connect 창의 Connection Method 칸만 잘라 썼어요.
+- 회색 점선 칸 하나는 아직 넣지 못한 캡처예요. 강사 계정에서 찍어 `tools/out/shots/`에 같은 이름으로 넣고 `gen.py`를 다시 실행하면 칸이 화면으로 바뀌어요.
   - `cloud-paused.png` (21쪽): 일시 중지된 프로젝트와 Restore 단추
-- 클라우드 화면의 Region, Restore, pooler 고르는 칸의 정확한 이름은 이 캡처로 확인하지 못했어요. 캡처를 넣을 때 슬라이드 문구와 맞춰 봐요.
+- 클라우드 화면의 이름은 New project의 Region, Connect 창의 Direct connection, Transaction pooler, Session pooler로 확인했어요. Restore 단추 이름은 아직 확인하지 못했어요.
 
 다시 만들기(이 챕터 폴더에서):
 

@@ -141,8 +141,9 @@ W("er6", o, "try.mjs를 node try.mjs로만 실행하면 connect ECONNREFUSED 127
 # Part 6: real world
 # =====================================================================================================================
 o = [sec("rt1")] + head(P6, "클라우드 값은 Connect 창의 Transaction pooler 문자열을 써요")
-o.append(pending(96, 196, 760, 640, "cloud-connect-pooler.png", "Connect 창의 Transaction pooler 연결 문자열",
-                 ["프로젝트 화면 위쪽의 Connect를 눌러요", "Transaction pooler 문자열을 복사해요", "[YOUR-PASSWORD] 자리를 DB 비밀번호로 바꿔요"]))
+_cp = os.path.join(SHOTS, "cloud-connect-pooler.png")
+o.append(f'<img src="{img_uri(_cp, (0, 280, 835, 925))}" style="position:absolute;left:96px;top:196px;width:760px;height:587px;border-radius:12px;'
+         f'box-shadow:0 2px 0 #D9D6CE, 0 18px 40px rgba(29,35,48,0.12)">')
 PARTS_ = [("postgresql://", "연결 문자열의 시작", GRAY), ("postgres.[PROJECT-REF]", "사용자 · postgres. 뒤에 프로젝트 ID", NXS), (":[YOUR-PASSWORD]", "113에서 만든 DB 비밀번호로 바꿔요", ERRC),
           ("@aws-[INDEX]-[REGION].pooler.supabase.com", "풀러 주소 · 지역마다 달라요", SBC), (":6543", "Transaction 모드 포트", DATC), ("/postgres", "데이터베이스 이름", GRAY)]
 for k, (t, lab, c) in enumerate(PARTS_):
@@ -152,18 +153,18 @@ for k, (t, lab, c) in enumerate(PARTS_):
              + (p(f"font-size:23px;color:{SUB};margin-top:6px;white-space:nowrap", e(lab)) if lab else "") + '</div>')
 o.append(note(96, 870, 1728, "비밀번호의 대괄호까지 지우고 넣어요. @, :, / 같은 글자가 있으면 퍼센트 인코딩해요.", INK, 28, rise(6)))
 o.append(why("Vercel 같은 서버리스는 짧은 연결을 많이 열어서 6543번 풀러를 써요"))
-W("rt1", o, "배포할 때는 클라우드 프로젝트의 연결 문자열을 써요. Supabase 대시보드에서 프로젝트를 열고 위쪽의 Connect를 누르면 연결 방법이 몇 가지 나와요. 이 과정은 Transaction pooler 문자열을 써요. 모양을 나눠 보면 사용자가 postgres 뒤에 점과 프로젝트 ID를 붙인 모양이에요. 풀러가 여러 프로젝트를 함께 받아서 사용자 이름으로 어느 프로젝트인지 구분해요. 비밀번호 자리는 113에서 프로젝트를 만들 때 정한 데이터베이스 비밀번호로 바꾸고, 대괄호도 지워요. 주소는 지역마다 다른 풀러 주소이고 포트는 6543이에요. 서버리스 환경은 요청마다 짧은 연결을 많이 여는데, 풀러가 그 연결들을 적은 수의 진짜 DB 연결에 나눠 태워 줘요. 비밀번호에 주소에 쓰이는 글자가 있으면 퍼센트 인코딩해요. 비밀번호 자리의 이름은 화면에 따라 [YOUR-DATABASE-PASSWORD]처럼 다르게 보일 수 있어요." + PEND)
+W("rt1", o, "배포할 때는 클라우드 프로젝트의 연결 문자열을 써요. Supabase 대시보드에서 프로젝트를 열고 위쪽의 Connect를 누르면 연결 방법이 몇 가지 나와요. 이 과정은 Transaction pooler 문자열을 써요. 모양을 나눠 보면 사용자가 postgres 뒤에 점과 프로젝트 ID를 붙인 모양이에요. 풀러가 여러 프로젝트를 함께 받아서 사용자 이름으로 어느 프로젝트인지 구분해요. 비밀번호 자리는 113에서 프로젝트를 만들 때 정한 데이터베이스 비밀번호로 바꾸고, 대괄호도 지워요. 주소는 지역마다 다른 풀러 주소이고 포트는 6543이에요. 서버리스 환경은 요청마다 짧은 연결을 많이 여는데, 풀러가 그 연결들을 적은 수의 진짜 DB 연결에 나눠 태워 줘요. 비밀번호에 주소에 쓰이는 글자가 있으면 퍼센트 인코딩해요. 비밀번호 자리의 이름은 화면에 따라 [YOUR-DATABASE-PASSWORD]처럼 다르게 보일 수 있어요. 왼쪽은 실제 Connect 창이고 프로젝트 ID는 가렸어요. 창 가운데의 Transaction pooler uses IPv6 by default 안내는 전용 풀러 이야기예요. 우리가 쓰는 건 그 아래 Shared pooler라고 적힌 공유 풀러 문자열이고, 공유 풀러는 IPv4로 붙어서 IPv4 애드온 없이 써요.")
 
 o = [sec("rt2")] + head(P6, "Direct, Session, Transaction: 무료 플랜의 Direct는 IPv6만 돼요")
 ROWS = [[cell("주소"), cell(("c", "db.[REF].supabase.co:5432")), cell(("c", "[POOLER-HOST]:5432")), cell(("c", "[POOLER-HOST]:6543", DATC))],
         [cell("사용자"), cell(("c", "postgres")), cell(("c", "postgres.[REF]")), cell(("c", "postgres.[REF]"))],
-        [cell("네트워크"), cell("IPv6 (IPv4는 유료 애드온)"), cell("IPv4, IPv6"), cell("IPv4, IPv6")],
+        [cell("네트워크"), cell("IPv6 (IPv4는 유료 애드온)"), cell("IPv4"), cell("IPv4")],
         [cell("맞는 곳"), cell("늘 켜 둔 서버, IPv6가 되는 곳"), cell("IPv4만 되는 곳의 늘 켜 둔 서버"), cell("서버리스, 짧은 연결이 많은 곳")],
         [cell("prepared statement"), cell("돼요"), cell("돼요"), cell("공유 풀러에서는 안 돼요")]]
 o.append(table(96, 200, [("", 300), ("Direct", 476), ("Session pooler", 476), ("Transaction pooler", 476)], ROWS, 25, 110, colors={0: INK}))
 o.append(tint(2, 96 + 300 + 952 - 10, 200, 486, 60 + 5 * 112, DATC, 0.10, 12))
 o.append(caption(900, "next-cafe는 Vercel에 배포하니 Transaction pooler, 6543번이에요", 2, INK, 30))
-W("rt2", o, "Connect 창의 세 가지 연결을 비교해요. Direct는 데이터베이스에 바로 붙는 길인데 IPv6 주소만 있어요. IPv4 주소는 유료 애드온을 붙여야 생겨서, IPv6가 안 되는 집 공유기나 일부 서버에서는 붙지 않아요. Session pooler와 Transaction pooler는 Supabase의 풀러를 거치는 길이라 IPv4로도 붙어요. Session 모드는 연결 하나가 끝날 때까지 DB 연결 하나를 붙잡고, Transaction 모드는 SQL 한 묶음이 끝나면 DB 연결을 돌려줘요. 그래서 요청마다 잠깐 붙었다 떨어지는 서버리스에 Transaction 모드가 맞아요. next-cafe는 103에서 Vercel에 배포했으니 6543번 Transaction pooler를 써요. 대신 공유 풀러의 Transaction 모드는 prepared statement를 지원하지 않아요. 이건 뒤에서 봐요. 표의 내용은 Supabase 공식 문서의 데이터베이스 연결 안내를 따랐어요.")
+W("rt2", o, "Connect 창의 세 가지 연결을 비교해요. Direct는 데이터베이스에 바로 붙는 길인데 IPv6 주소만 있어요. IPv4 주소는 유료 애드온을 붙여야 생겨서, IPv6가 안 되는 집 공유기나 일부 서버에서는 붙지 않아요. Session pooler와 Transaction pooler는 Supabase의 공유 풀러를 거치는 길이고, 공유 풀러는 IPv4로 붙어요. 그래서 IPv6가 안 되는 곳에서도 써요. Session 모드는 연결 하나가 끝날 때까지 DB 연결 하나를 붙잡고, Transaction 모드는 SQL 한 묶음이 끝나면 DB 연결을 돌려줘요. 그래서 요청마다 잠깐 붙었다 떨어지는 서버리스에 Transaction 모드가 맞아요. next-cafe는 103에서 Vercel에 배포했으니 6543번 Transaction pooler를 써요. 대신 공유 풀러의 Transaction 모드는 prepared statement를 지원하지 않아요. 이건 뒤에서 봐요. 표의 내용은 Supabase 공식 문서의 데이터베이스 연결 안내를 따랐어요.")
 
 o = [sec("rt3")] + head(P6, ".env.example에는 이름과 모양만, 비밀번호는 자리만 적어요")
 DF = rd("env-example-diff.txt").rstrip("\n").split("\n")[5:]

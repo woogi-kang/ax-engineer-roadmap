@@ -338,7 +338,7 @@ postgresql://postgres.[PROJECT-REF]:[YOUR-PASSWORD]@aws-[INDEX]-[REGION].pooler.
 ```
 
 - `[YOUR-PASSWORD]`는 대괄호까지 지우고 113에서 적어 둔 데이터베이스 비밀번호로 바꿔요. 화면에 따라 `[YOUR-DATABASE-PASSWORD]`처럼 보일 수 있어요. 비밀번호에 `@`, `:`, `/`가 있으면 퍼센트 인코딩해요(`@`는 `%40`).
-- 무료 플랜의 Direct 문자열(`db.[REF].supabase.co:5432`)은 IPv6로만 붙어요. Vercel 같은 서버리스는 짧은 연결을 많이 열어서 6543번 Transaction pooler를 써요.
+- 무료 플랜의 Direct 문자열(`db.[REF].supabase.co:5432`)은 IPv6로만 붙어요. Connect 창의 "Transaction pooler uses IPv6 by default" 안내는 전용 풀러 이야기이고, 그 아래 "Shared pooler"로 적힌 문자열은 공유 풀러라 IPv4로 붙어요. Vercel 같은 서버리스는 짧은 연결을 많이 열어서 6543번 Transaction pooler를 써요.
 - Transaction pooler는 prepared statement를 지원하지 않아요. `pg`는 쿼리에 `name`을 줄 때만 이름 붙인 문장을 만들어서, 이 과정의 코드처럼 `name` 없이 보내면 돼요.
 
 `.env.example`에는 이름과 모양만 적어요.
@@ -417,8 +417,8 @@ supabase-database-slides.pdf    슬라이드 PDF (커밋하지 않아요)
 - 16쪽의 Pool 개수는 `lib/db.ts`에 `console.log("새 Pool을 만들어요")`를 잠깐 넣고, dev를 켠 채 파일을 네 번 저장하며 `/admin`의 품절 버튼을 누른 로그예요(없을 때 10번, 있을 때 2번). `console.log`를 넣은 자리는 기록하지 않았어요. 있을 때도 0이 아니라 2번인 까닭은 확인하지 않았어요.
 - 22쪽의 틀린 비밀번호는 dev를 켠 채 값만 바꾸면 옛 Pool이 남아 그대로 저장돼서, dev를 다시 켠 뒤의 로그와 화면을 썼어요.
 - 로컬 Data API는 키를 검사하지 않아서 키 없이 물어도 `[]`가 와요. 18쪽은 publishable 키를 붙인 요청만 보여 줘요.
-- 회색 점선 칸 둘은 클라우드에서만 보이는 화면이라 아직 넣지 못한 캡처예요. 강사 계정에서 찍어 `tools/out/shots/`에 같은 이름으로 넣고 `gen.py`를 다시 실행하면 칸이 화면으로 바뀌어요.
-  - `cloud-connect-pooler.png` (27쪽): Connect 창의 Transaction pooler 연결 문자열
+- 27쪽의 Connect 창은 강사 계정에서 2026-12-15에 찍었어요. 프로젝트 ID는 모자이크로 가렸어요.
+- 회색 점선 칸 하나는 클라우드에서만 보이는 화면이라 아직 넣지 못한 캡처예요. 강사 계정에서 찍어 `tools/out/shots/`에 같은 이름으로 넣고 `gen.py`를 다시 실행하면 칸이 화면으로 바뀌어요.
   - `vercel-env.png` (30쪽): Vercel 프로젝트 Settings의 Environment Variables
 - 연결 문자열 세 가지의 주소, 포트, IPv4와 IPv6, 사용자 이름 모양과 prepared statement 내용은 Supabase 문서(Connect to your database)를 옮겼어요. 클라우드 Transaction pooler에서 next-cafe를 직접 실행해 보지는 않았어요.
 
