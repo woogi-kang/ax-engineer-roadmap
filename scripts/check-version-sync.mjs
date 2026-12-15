@@ -13,7 +13,7 @@ for (const [name, value] of [
   if (value !== version) failures.push(`${name}: ${value ?? "missing"} (expected ${version})`);
 }
 
-for (const file of ["README.md", "en/README.md"]) {
+for (const file of ["README.md", "README.ko.md", "en/README.md"]) {
   if (!fs.readFileSync(file, "utf8").includes(`v${version}`)) {
     failures.push(`${file}: v${version} 표기 누락`);
   }
@@ -41,7 +41,8 @@ if (isKoreanCandidate !== isEnglishCandidate) {
 }
 if (isKoreanCandidate) {
   for (const [file, marker] of [
-    ["README.md", `다음 릴리스 후보: \`v${version}\``],
+    ["README.ko.md", `다음 릴리스 후보: \`v${version}\``],
+    ["README.md", `Next release candidate: \`v${version}\``],
     ["en/README.md", `Next release candidate: \`v${version}\``],
   ]) {
     if (!fs.readFileSync(file, "utf8").includes(marker)) {

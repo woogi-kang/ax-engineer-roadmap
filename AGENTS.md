@@ -21,3 +21,16 @@
 발표일, 실제 관측기간, 확인일을 구분한다. 접근하지 못한 출처, 자기보고 성과, 과거 공고를 현재 검증된 사실처럼 쓰지 않는다. 실습 지침을 추가한 것과 실행 코드를 구현한 것을 구분하며, 근거 없이 사례의 실행 단계나 성과 등급을 올리지 않는다.
 
 변경에 맞는 문서·사례·실습 검사를 실행한다. 자동 검사는 한영 문장의 의미나 사실 정확성을 보장하지 않으므로 본문을 별도로 검토한다. 완료 보고에는 실제 검사 결과와 남은 한계를 적는다.
+
+## English Summary (for Codex and International Contributors)
+
+Full English instructions live in [en/AGENTS.md](en/AGENTS.md). Key rules for agents working in this repository:
+
+- **Scope & safety**: Work strictly within the user's request. Preserve uncommitted changes and research evidence. Never commit, push, or deploy unless explicitly asked.
+- **Evidence boundaries**: Distinguish publication dates, observation periods, and verification dates. Never upgrade a case's implementation stage or claim verified outcomes without evidence.
+- **Bilingual parity**: Keep Korean (`README.ko.md`, root roadmap docs) and English (`README.md`, `en/`) editions aligned on scope, responsibilities, exit criteria, and limitations.
+- **Verification commands**:
+  - Docs, links, research registries, case boundaries, README rendering, and VOC Python tests: `npm run validate`
+  - 10-stage AX Desk Python labs (80 tests): `cd labs && pytest`
+  - Browser practice engine smoke test (Node.js 26): `node --test training/site/engines/smoke.test.mjs`
+  - Learning site TypeScript check: `cd training/site && npm run typecheck`
