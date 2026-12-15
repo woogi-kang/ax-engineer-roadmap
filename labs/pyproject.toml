@@ -2,8 +2,15 @@
 name = "ax-desk-labs"
 version = "1.0.0"
 description = "Production-grade open-source labs for the AX Engineer Roadmap (AX Desk v0.1 -> v1.0)"
+readme = "README.md"
+license = "MIT"
 requires-python = ">=3.11"
 dependencies = []
+
+[project.urls]
+Homepage = "https://axroadmap.com/"
+Repository = "https://github.com/woogi-kang/ax-engineer-roadmap"
+Issues = "https://github.com/woogi-kang/ax-engineer-roadmap/issues"
 
 [dependency-groups]
 dev = [

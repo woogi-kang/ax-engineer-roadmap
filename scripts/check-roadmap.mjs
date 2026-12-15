@@ -54,6 +54,7 @@ const koreanMarkdownFiles = walk(root)
       !file.startsWith('training/') &&
       !file.startsWith('labs/') &&
       file !== 'NOTICE.md' &&
+      file !== 'README.ko.md' &&
       !file.startsWith('en/') &&
       !file.startsWith('.github/') &&
       !file.startsWith('.claude/')

@@ -98,7 +98,7 @@ export function roadmap() {
 }
 
 function build() {
-  const readme = readRm("README.md");
+  const readme = readRm("README.ko.md");
   const version = /최신 릴리스: `([^`]+)`/.exec(readme)?.[1] ?? "";
   let commit = "";
   let date = "";
@@ -206,7 +206,7 @@ export function mapRoadmapLink(fromFile: string, href: string): string {
   if (rel === "research/ax-failure-cases.md") return `/library/failures/${h}`;
   if (rel === "toolkit/README.md" || rel === "toolkit") return `/library/templates/${h}`;
   if (rel.startsWith("research/hiring-monthly")) return `/library/jobs/${h}`;
-  if (rel === "README.md") return `/roadmap/${h}`;
+  if (rel === "README.md" || rel === "README.ko.md") return `/roadmap/${h}`;
   const isDir = fs.existsSync(path.join(RM, rel)) && fs.statSync(path.join(RM, rel)).isDirectory();
   return `${ROADMAP_URL}/${isDir ? "tree" : "blob"}/main/${encodeURI(rel)}${h}`;
 }

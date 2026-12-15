@@ -59,8 +59,13 @@ export function validateReadmeCopy({ readmes, indexes, cases, koreanSources }) {
     failures.push("현재 사례에는 README의 두 요약 분류에 없는 근거 단계가 있습니다. 요약 범위를 확인하세요.");
   }
 
-  for (const [language, file] of [["ko", "README.md"], ["en", "en/README.md"]]) {
-    const source = readmes[language];
+  for (const [language, file, key] of [
+    ["ko", "README.ko.md", "ko"],
+    ["en", "README.md", "enRoot"],
+    ["en", "en/README.md", "en"],
+  ]) {
+    const source = readmes[key] ?? readmes[language];
+    if (!source) continue;
     const links = localLinks(source, file);
     const languageRoot = language === "en" ? "en" : "";
     for (const target of navigation) {
@@ -112,7 +117,7 @@ export function loadReadmeCopyInputs() {
   }
   collect(root);
   return {
-    readmes: { ko: read("README.md"), en: read("en/README.md") },
+    readmes: { ko: read("README.ko.md"), enRoot: read("README.md"), en: read("en/README.md") },
     indexes: { ko: read("case-studies/README.md"), en: read("en/case-studies/README.md") },
     cases,
     koreanSources,
