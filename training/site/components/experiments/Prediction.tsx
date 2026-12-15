@@ -78,30 +78,36 @@ export default function Prediction({ data }: { data: Scenario }) {
                 aria-pressed={i === step}
                 onClick={() => go(i)}
               >
-                {i + 1}
+                {i + 1}단계
               </button>
             ))}
           </div>
-          <button
-            type="button"
-            className="link"
-            onClick={() => {
-              if (last) setStep(0);
-              setPlaying(!playing);
-            }}
-          >
-            {playing ? <Pause size={16} /> : <Play size={16} />}
-            {playing ? "일시 정지" : last ? "다시 재생" : "재생"}
-          </button>
+          <div className="strip">
+            <span className="exp-step-count">{step + 1} / {frames.length}단계</span>
+            <button
+              type="button"
+              className="link"
+              onClick={() => {
+                if (last) setStep(0);
+                setPlaying(!playing);
+              }}
+            >
+              {playing ? <Pause size={16} /> : <Play size={16} />}
+              {playing ? "일시 정지" : last ? "다시 재생" : "자동 재생"}
+            </button>
+          </div>
         </div>
         <div aria-live="polite" aria-atomic="true">
-          <h3>{title}</h3>
+          <h3><span className="exp-step-tag">{step + 1}단계</span> {title}</h3>
           <div className="tiles" style={{ gridTemplateColumns: `repeat(${labels.length}, minmax(0, 1fr))` }}>
             {labels.map((label, i) => {
               const changed = previous && previous[i] !== values[i];
               return (
                 <div key={i} className={changed ? "tile active is-moving" : "tile"}>
-                  <small>{label}</small>
+                  <div className="tile-head">
+                    <small>{label}</small>
+                    {changed && <span className="tile-diff">바뀜</span>}
+                  </div>
                   <b>{values[i]}</b>
                   {changed && (
                     <span className="deltaStack">
@@ -140,6 +146,7 @@ export default function Prediction({ data }: { data: Scenario }) {
         </div>
       </div>
       <div className="question">
+        <p className="exp-q-label">확인 질문</p>
         <h3>{data.ask}</h3>
         <div className="strip">
           {options.map((value) => (
@@ -147,16 +154,16 @@ export default function Prediction({ data }: { data: Scenario }) {
               type="button"
               key={value}
               aria-pressed={choice === value}
-              className={choice === value && value === wrong ? "wrong" : ""}
+              className={choice === value ? (value === answer ? "ok" : "wrong") : ""}
               onClick={() => choose(value)}
             >
               {value}
             </button>
           ))}
         </div>
-        <p role="status">
+        <p role="status" className={choice ? (choice === answer ? "exp-fb ok" : "exp-fb wrong") : ""}>
           {choice &&
-            (choice === answer ? "맞아요. 어떤 값이 바뀌었는지 위의 단계에서 확인해 보세요." : data.hint)}
+            (choice === answer ? "정답이에요. 어떤 값이 바뀌었는지 위의 단계에서 확인해 보세요." : `다시 생각해 보세요. ${data.hint}`)}
         </p>
       </div>
       {data.lab && <LiveLab id={data.lab} />}
