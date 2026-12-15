@@ -24,13 +24,18 @@
 
 AX Desk `v0.2`는 모든 티켓과 보고서 흐름을 **유한 상태 머신(Finite State Machine)**으로 모델링합니다. 허용되지 않은 상태 전이와 비인간 주체(`system`, `ai_bot`)의 승인은 코드 레벨에서 즉시 차단합니다.
 
-```text
-RECEIVED
-   └─▶ TRIAGED
-          ├─ (단순 절차 안내) ──▶ AUTO_GUIDED ──────────────────────────▶ COMPLETED
-          └─ (대리 접수·예외) ──▶ PENDING_APPROVAL
-                                     ├─ (사람 승인 + 사유 필수) ─▶ APPROVED ─▶ COMPLETED
-                                     └─ (사람 반려 + 사유 필수) ─▶ REJECTED ─▶ COMPLETED
+```mermaid
+stateDiagram-v2
+    [*] --> RECEIVED
+    RECEIVED --> TRIAGED: 분류 완료
+    TRIAGED --> AUTO_GUIDED: 단순 절차 안내
+    TRIAGED --> PENDING_APPROVAL: 대리 접수 · 예외
+    AUTO_GUIDED --> COMPLETED: 안내 발송
+    PENDING_APPROVAL --> APPROVED: 사람 승인 (사유 필수)
+    PENDING_APPROVAL --> REJECTED: 사람 반려 (사유 필수)
+    APPROVED --> COMPLETED
+    REJECTED --> COMPLETED
+    COMPLETED --> [*]
 ```
 
 ### 프로세스 개선 방식별 트레이드오프

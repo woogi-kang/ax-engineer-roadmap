@@ -23,13 +23,14 @@
 
 AX Desk `v0.5`는 모든 문의를 로컬로 돌리지 않습니다. **데이터 경계(`allow_external_api`)**를 기준으로 외부 전송이 금지된 민감 문의만 사내 GPU 서빙 엔진(vLLM/Ollama)으로 보내고, 일반 문의는 비용·지연이 유리한 상용 API와 병행합니다.
 
-```text
-고객·사내 문의
-  ├─ allow_external_api=true  ──▶ 상용 API (낮은 초기 고정비, 탄력적 동시성)
-  └─ allow_external_api=false ──▶ 사내 서빙 게이트웨이 (vLLM / Ollama)
-                                    ├─ 1. VRAM 용량 검증 (가중치 + KV 캐시 + 활성화 여유)
-                                    ├─ 2. 동시성 큐 제어 (최대 배치·문맥 길이 상한)
-                                    └─ 3. 사내 전용 임베딩·로그 저장소 (외부 전송 0건)
+```mermaid
+flowchart TD
+    Q["고객 · 사내 문의"] --> B{"외부 전송 허용?\nallow_external_api"}
+    B -->|true| API["상용 API\n낮은 초기 고정비 · 탄력적 동시성"]
+    B -->|false| GW["사내 서빙 게이트웨이 (vLLM / Ollama)"]
+    GW --> V1["1. VRAM 용량 검증\n가중치 + KV 캐시 + 활성화 여유"]
+    V1 --> V2["2. 동시성 큐 제어\n최대 배치 · 문맥 길이 상한"]
+    V2 --> V3["3. 사내 전용 저장소\n임베딩 · 로그 외부 전송 0건"]
 ```
 
 ### 서빙 방식별 트레이드오프

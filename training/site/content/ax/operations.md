@@ -28,15 +28,15 @@ AX Desk `v1.0` 운영 환경에서 담당자가 문의 1건을 검토하는 데 
 
 운영 중인 AI 서비스는 **OpenTelemetry 추적 → 분모 명시형 SLO → 카나리 게이트 → 자동 킬스위치 및 롤백** 4단계로 보호합니다.
 
-```text
-운영 트래픽(AX Desk v1.0)
-  ├─ 1. Trace/Span 기록 ──── trace_id, model_version, latency_ms, cost_usd, outcome, fallback_reason
-  ├─ 2. 분모 명시 SLO ────── FAGR(분모=auto_guide), 정확도, 오류율, p95 지연, 1천 건당 비용
-  ├─ 3. 카나리 비교 게이트 ─ FAGR > 0 또는 p95 회귀 > 20% → 승격 자동 거부(promote=False)
-  └─ 4. 자동 킬스위치 ────── false_auto_guide >= 1 또는 error_rate > 10%
-        ├─ 신규 트래픽 전량 human_review 우회
-        ├─ active_version → last_known_good_version 즉시 롤백
-        └─ 구조화 운영 메모(IncidentMemo) 생성 (검증 통과 + 책임자 승인 전 재개 불가)
+```mermaid
+flowchart TD
+    TR["운영 트래픽 (AX Desk v1.0)"] --> S1["1. OTel Trace / Span 기록\nversion · latency · cost · outcome · fallback"]
+    S1 --> S2["2. 분모 명시 SLI / SLO 집계\nFAGR(분모=auto_guide) · p95 · 1k건 비용"]
+    S2 --> S3{"3. 카나리 비교 게이트\nFAGR=0 & p95 회귀 <= 20%"}
+    S3 -->|미달| REJ["승격 거부 (promote=False)"]
+    S3 -->|통과| S4{"4. 실시간 킬스위치 감시\n오안내 >= 1 또는 오류율 > 10%"}
+    S4 -->|정상| RUN["서비스 유지"]
+    S4 -->|임계치 초과| KILL["자동 차단 · 이전 버전 롤백\n신규 트래픽 human_review 우회 + IncidentMemo"]
 ```
 
 ### 배포·복구 전략별 트레이드오프

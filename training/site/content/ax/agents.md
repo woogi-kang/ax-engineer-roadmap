@@ -23,18 +23,16 @@
 
 모든 문의에 에이전트를 쓰지 않습니다. 정해진 순서로 끝나는 작업은 **고정 워크플로우**로 처리하고, 앞선 조회 결과에 따라 다음 도구가 달라질 때만 **예산과 가드가 걸린 에이전트 루프**를 사용합니다.
 
-```text
-고객 문의 + 인증된 customer_id
-  └─ AgentController (max_steps=2, max_cost_usd=$0.02)
-       ├─ 1. ToolGuard (클라이언트 측 검문소)
-       │     ├─ 읽기 전용 Allowlist 검사 (cancel_return 등 쓰기 도구 즉시 차단)
-       │     ├─ 엄격한 인자 스키마 검사 (추가 키·빈 값 차단)
-       │     └─ 중복 호출 루프 탐지 (동일 name + arguments 재호출 차단)
-       ├─ 2. MCP JSON-RPC 2.0 서버 (tools/list, tools/call)
-       │     └─ 서버 측 소유권 검증 (caller_customer_id != owner → -32003 forbidden)
-       └─ 3. 구조화 종료
-             ├─ 해결 가능 ──▶ 최종 안내(answered)
-             └─ 모호·차단·예산 도달 ──▶ HandoffSummary(verified_facts + open_questions)
+```mermaid
+flowchart TD
+    REQ["고객 문의 + 인증된 customer_id"] --> CTL["AgentController\nmax_steps=2 · max_cost=$0.02"]
+    CTL --> TG{"1. ToolGuard 검문소\n읽기 Allowlist · 인자 스키마 · 중복 루프"}
+    TG -->|쓰기 도구 · 스키마 오류 · 루프| HAND["구조화 핸드오프 (HandoffSummary)\nverified_facts + open_questions"]
+    TG -->|허용| MCP{"2. MCP JSON-RPC 2.0 서버\n소유권 검증 (owner == caller)"}
+    MCP -->|타인 주문 (-32003)| HAND
+    MCP -->|정상 조회| DEC{"3. 해결 가능 여부"}
+    DEC -->|명확| ANS["최종 안내 (answered)"]
+    DEC -->|모호 · 예산 도달| HAND
 ```
 
 ### 워크플로우 vs 에이전트 트레이드오프

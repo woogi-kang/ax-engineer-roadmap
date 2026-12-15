@@ -24,18 +24,19 @@ AX Desk `v0.3`은 **스케줄(정시 조회)과 웹훅(마감 알림)을 함께 
 
 신뢰할 수 있는 자동화는 트리거 계층(n8n·Cron·Webhook)과 검증·집계 계층(Python + DB)을 분리합니다.
 
-```text
-[Schedule 09:00 / 09:10] + [Webhook 마감 알림]
-   └─▶ 1. 마감 상태 확인 (cutoff_closed == true?)
-          ├─ False ─▶ DEFERRED (0원 발행 금지, idempotency_key 미점유 → 다음 트리거 재시도 허용)
-          └─ True  ─▶ 2. 멱등성 조회 (settlement_runs WHERE idempotency_key = "YYYY-MM-DD:revN")
-                         ├─ 이미 PUBLISHED ─▶ 캐시 보고서 반환 (from_cache=True, 이중 발행 차단)
-                         └─ 신규 실행 ─────▶ 3. 영업일 필터 + expected_row_count 검증
-                                               ├─ 불일치 ─▶ DLQ(row_count_mismatch) + 기존 보고서 보존
-                                               └─ 일치 ──▶ 4. 중복 검사 (동일 중복 제거 / 금액 충돌 시 DLQ)
-                                                             └─▶ 5. 취소 제외 합산 + expected_ledger_total 대조
-                                                                   ├─ 불일치 ─▶ DLQ(reconciliation_mismatch) + 기존 보존
-                                                                   └─ 일치 ──▶ 6. SQLite 트랜잭션 원자적 발행
+```mermaid
+flowchart TD
+    T["트리거: Schedule (09:00/09:10) + Webhook"] --> C{"1. 마감 완료?\ncutoff_closed"}
+    C -->|False| DEF["DEFERRED 보류\n0원 발행 금지 · 키 미점유"]
+    C -->|True| IDEM{"2. 멱등성 조회\nsettlement_runs"}
+    IDEM -->|이미 PUBLISHED| CACHE["캐시 보고서 반환\n이중 발행 차단"]
+    IDEM -->|신규 실행| ROW{"3. 영업일 필터 · 건수 검증"}
+    ROW -->|불일치| DLQ["DLQ 격리 · 기존 검증 보고서 보존"]
+    ROW -->|일치| DUP{"4. 중복 · 금액 충돌 검사"}
+    DUP -->|금액 충돌| DLQ
+    DUP -->|정상| REC{"5. 취소 제외 합산 · 원장 대조"}
+    REC -->|불일치| DLQ
+    REC -->|일치| PUB["6. SQLite 트랜잭션 원자적 발행"]
 ```
 
 ### 트리거·상태 저장 방식별 트레이드오프

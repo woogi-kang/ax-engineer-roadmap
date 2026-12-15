@@ -23,13 +23,16 @@ AX Desk `v0.9`가 도입되는 가상 회사는 질문과 문서, 처리 기록�
 
 기업용 AI 서비스는 모델 앞에 **결정론적 보안 게이트웨이(AI Gateway)**를 세워 모든 요청과 응답을 통과시킵니다.
 
-```text
-사용자 질의(GatewayRequest)
-  ├─ 1. 한국어 PII 마스킹 ─── 주민번호·카드·계좌·전화·이메일 → [REDACTED_<TYPE>] (로그 저장 전 수행)
-  ├─ 2. 인젝션·도구오염 탐지 ─ 한/영 지시 무시·도구 강제 패턴 → 즉시 BLOCKED (security_violation)
-  ├─ 3. 이중 Egress 경계 ──── 모델 주소 + 텔레메트리 주소 모두 검사 → 외부 주소면 BLOCKED
-  ├─ 4. RBAC 권한 검증 ────── 현재 UserContext.roles에 required_role 없음 → HOLD (rbac_denied)
-  └─ 5. RBAC 응답 캐시 ────── 키=(query_hash, role_scope) + 히트 시 역할 재검증 → 원문 없는 감사 로그 기록
+```mermaid
+flowchart TD
+    REQ["사용자 질의 (GatewayRequest)"] --> P1["1. 한국어 PII 5종 마스킹\n로그 저장 전 원문 제거"]
+    P1 --> P2{"2. 인젝션 · 도구 오염 탐지"}
+    P2 -->|탐지| BLK["BLOCKED (security_violation)\n원문 없는 감사 로그 기록"]
+    P2 -->|정상| P3{"3. 이중 Egress 경계\n모델 주소 + 텔레메트리 주소"}
+    P3 -->|외부 주소 차단| BLK
+    P3 -->|내부 허용| P4{"4. RBAC 권한 검증"}
+    P4 -->|권한 부족| HOLD["HOLD (rbac_denied)"]
+    P4 -->|허용| P5["5. RBAC 응답 캐시\n키=(query_hash, role_scope) + 히트 시 역할 재검증"]
 ```
 
 ### 배포·보안 구성별 트레이드오프

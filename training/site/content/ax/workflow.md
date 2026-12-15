@@ -25,16 +25,18 @@ AX Desk `v0.8`은 고객의 대리 반품 요청 `R05`를 승인하고 동작 �
 
 고위험 쓰기 작업은 한 번에 끝까지 실행하지 않고, **승인 체크포인트(Interrupt/Resume)**와 **영속 멱등성 저장소(SQLite/PostgreSQL)** 사이에 가둡니다.
 
-```text
-submit_action(K1, R05, payload)
-  ├─ 1. 멱등성 조회 ──────── 이미 COMPLETED/COMPENSATED → 기존 B-71 반환 (replayed=True)
-  ├─ 2. 승인 체크포인트 ──── 고위험 작업 → PENDING_APPROVAL 저장 후 중단(Interrupt)
-  │     ├─ 요청 수정 ──────── request_version += 1, 승인 무효화 → 재승인 강제
-  │     └─ 담당자 판정 ────── approve(approved_version 기록) 또는 reject(실행 차단)
-  └─ 3. 재개 및 실행(Resume)
-        ├─ 조건부 전이 ────── APPROVED & approved_version == request_version → IN_PROGRESS
-        ├─ 반품 생성 커밋 ─── B-71 즉시 영속화 (이후 응답 유실돼도 재시도 안전)
-        └─ 후속 환불/알림 ─── 성공 → COMPLETED / 실패 → COMPENSATION_REQUIRED → 보상 → COMPENSATED
+```mermaid
+flowchart TD
+    SUB["submit_action(K1, R05, payload)"] --> ID{"1. 멱등성 조회\n이미 COMPLETED / COMPENSATED?"}
+    ID -->|Yes| REP["기존 B-71 반환 (replayed=True)"]
+    ID -->|No| HITL["2. 승인 체크포인트\nPENDING_APPROVAL 저장 후 중단"]
+    HITL -->|요청 수정| VER["request_version += 1\n기존 승인 무효화"]
+    VER --> HITL
+    HITL -->|반려| REJ["REJECTED · 실행 차단"]
+    HITL -->|승인 (버전 일치)| RES["3. 재개 (Resume)\nB-71 생성 즉시 커밋"]
+    RES --> NEXT{"후속 환불 · 알림 성공?"}
+    NEXT -->|성공| DONE["COMPLETED"]
+    NEXT -->|실패| COMP["COMPENSATION_REQUIRED\n보상 트랜잭션 → COMPENSATED"]
 ```
 
 ### 실행 제어 방식별 트레이드오프

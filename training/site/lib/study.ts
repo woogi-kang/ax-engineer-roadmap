@@ -17,5 +17,9 @@ export async function lessonText(slug: string) {
   const md = await readFile(path.join(process.cwd(), "content", "ax", slug + ".md"), "utf8");
   const parts = md.split("<!-- visual -->");
   if (parts.length !== 2) throw new Error(`${slug} 수업의 도해 위치를 확인하세요.`);
-  return Promise.all(parts.map(part => renderMarkdown(part)));
+  const [introMd, restMd] = parts;
+  const practiceMarker = restMd.search(/^## Tier 1\b/m);
+  const theoryMd = practiceMarker === -1 ? restMd : restMd.slice(0, practiceMarker);
+  const practiceMd = practiceMarker === -1 ? "" : restMd.slice(practiceMarker);
+  return Promise.all([renderMarkdown(introMd), renderMarkdown(theoryMd), renderMarkdown(practiceMd)]);
 }
