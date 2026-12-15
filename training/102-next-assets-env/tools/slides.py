@@ -1,5 +1,6 @@
 # Slides of deck 102, cover to part 3. Run through gen.py, which defines the helpers.
 P1, P2, P3, P4, P5, P6, P7 = "1. 왜 필요한가", "2. 이미지", "3. 글꼴", "4. 환경 변수", "5. 56, 60, 99와 비교", "6. 오류와 함정", "7. 실제 상황"
+from urllib.parse import urlsplit
 KB = lambda n: f"{n:,} B"
 
 
@@ -34,8 +35,8 @@ def crop_css(x, y, w, shot, top, bottom, attrs="", shadow=True):
 NET = lambda shot: SH[shot]["net"]
 JPG = next(r for r in NET("w_img") if r["url"].endswith("/images/mocha.jpg"))
 WEBP = next(r for r in NET("i_min") if "/_next/image" in r["url"])
-G_CSS = [r for r in NET("w_font_slow") if "fonts.googleapis.com" in r["url"]]
-G_FILES = [r for r in NET("w_font_slow") if "fonts.gstatic.com" in r["url"]]
+G_CSS = [r for r in NET("w_font_slow") if urlsplit(r["url"]).hostname == "fonts.googleapis.com"]
+G_FILES = [r for r in NET("w_font_slow") if urlsplit(r["url"]).hostname == "fonts.gstatic.com"]
 OWN_FONTS = [r for r in NET("f_min") if r["url"].endswith(".woff2")]
 assert JPG["size"] > 2_000_000 and WEBP["type"] == "image/webp" and len(G_CSS) == 1 and not [r for r in NET("f_min") if "google" in r["url"].split("/")[2]]
 
