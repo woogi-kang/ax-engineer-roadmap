@@ -150,11 +150,13 @@ function Terminal({ frames, step, painted, hideFrom }: { frames: Frame[]; step: 
 
 /* ---------- 코드 장면 ---------- */
 
-function CodePane({ frame, askLine }: { frame: Frame; askLine?: number }) {
+const LANG_LABEL: Record<string, string> = { python: "Python", javascript: "JavaScript", typescript: "TypeScript", sql: "SQL", bash: "터미널" };
+
+function CodePane({ frame, lang, askLine }: { frame: Frame; lang: string; askLine?: number }) {
   const { lines, line, out } = frame.code!;
   return (
     <div className="tt-term tt-code" role="group" aria-label="코드">
-      <div className="tt-bar"><span className="tt-dots"><i /><i /><i /></span>python</div>
+      <div className="tt-bar"><span className="tt-dots"><i /><i /><i /></span>{LANG_LABEL[lang] ?? lang}</div>
       <pre>
         {lines.map((html, i) => {
           const n = i + 1;
@@ -335,7 +337,7 @@ export default function TryIt({ data, painted }: { data: TryData; painted: Paint
           {data.scene === "terminal" ? (
             <Terminal frames={frames} step={phase === "run" ? step : 0} painted={[...painted.main, ...painted.again]} hideFrom={phase === "predict" ? predict.after : undefined} />
           ) : (
-            <CodePane frame={phase === "run" ? frame : base[0]} askLine={phase === "predict" ? askLine : undefined} />
+            <CodePane frame={phase === "run" ? frame : base[0]} lang={data.lang} askLine={phase === "predict" ? askLine : undefined} />
           )}
         </div>
         <div className="tt-view">

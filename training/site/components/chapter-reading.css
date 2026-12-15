@@ -66,7 +66,8 @@
   .chapter-reading .lesson-links { gap: var(--sp-5); }
   .chapter-reading .deck-actions { gap: 0 var(--sp-4); }
   .chapter-reading .slide-index { flex-basis: 100%; }
-  .lesson .copy { width: 44px; height: 44px; }
+  .lesson .copy:not(.copy-tx) { width: 44px; height: 44px; }
+  .lesson .copy.copy-tx { min-height: 36px; padding: 0 12px; }
   .lesson .prose td { min-width: 0; overflow-wrap: anywhere; }
   .lesson .prose h2 { margin-top: var(--sp-8); }
   .lesson .prose li + li { margin-top: var(--sp-2); }

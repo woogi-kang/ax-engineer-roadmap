@@ -27,7 +27,15 @@ const svg = (paths: string[], cls: string): Element =>
   );
 const COPY = ["M8 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z", "M4 16V8a2 2 0 0 1 2-2"];
 const CHECK = ["M20 6 9 17l-5-5"];
-export const copyButton = (label = "코드 복사") => h("button", "copy", [svg(COPY, "i-copy"), svg(CHECK, "i-ok")], { type: "button", ariaLabel: label, title: label });
+export const copyButton = (label = "코드 복사", withText = false) =>
+  h(
+    "button",
+    withText ? ["copy", "copy-tx"] : "copy",
+    withText
+      ? [svg(COPY, "i-copy"), svg(CHECK, "i-ok"), h("span", "cp-t", [t("복사")]), h("span", "cp-ok", [t("복사됨")])]
+      : [svg(COPY, "i-copy"), svg(CHECK, "i-ok")],
+    { type: "button", ariaLabel: label, title: label },
+  );
 
 const LANG: Record<string, string> = { bash: "터미널", sh: "터미널", shell: "터미널", console: "터미널", powershell: "PowerShell", ps: "PowerShell", python: "Python", py: "Python", sql: "SQL", yaml: "YAML", yml: "YAML", nginx: "nginx", html: "HTML", markdown: "Markdown", md: "Markdown", "`markdown": "Markdown", json: "JSON", css: "CSS", javascript: "JavaScript", js: "JavaScript", typescript: "TypeScript", ts: "TypeScript", tsx: "React (TSX)", jsx: "React (JSX)", text: "출력" };
 /** 언어 표시가 없는 칸이 무엇인지: 상자 그림 글자가 있으면 그림, 프롬프트가 있으면 터미널 기록, 나머지는 출력이에요. */
@@ -133,10 +141,14 @@ export function rehypeLesson() {
           const lang = cls.find((x) => x.startsWith("language-"))?.slice(9) ?? "";
           const shell = ["bash", "sh", "shell", "console", "powershell", "ps"].includes(lang);
           const kind = !lang || lang === "text" ? plainKind(code) : { label: LANG[lang] ?? lang, cls: shell ? ["cb", "cb-shell"] : ["cb"] };
+          const text = code ? toString(code).replace(/\n$/, "") : "";
+          const multiLine = text.includes("\n");
+          const clsList = [...kind.cls];
+          if (multiLine && !clsList.includes("cb-shell") && !clsList.includes("term") && !clsList.includes("out")) clsList.push("cb-lines");
           // 셸 칸과 터미널 기록은 터미널 창처럼 위 띠에 점 세 개를 붙여요
-          const dots = kind.cls.includes("cb-shell") || kind.cls.includes("term") ? [h("span", "cb-dots", [h("i", null), h("i", null), h("i", null)], { ariaHidden: "true" })] : [];
-          const box = h("div", "cb", [h("div", "cb-h", [...dots, h("span", "cb-l", [t(kind.label)]), copyButton()]), c]);
-          box.properties = { ...box.properties, className: kind.cls };
+          const dots = clsList.includes("cb-shell") || clsList.includes("term") ? [h("span", "cb-dots", [h("i", null), h("i", null), h("i", null)], { ariaHidden: "true" })] : [];
+          const box = h("div", "cb", [h("div", "cb-h", [...dots, h("span", "cb-l", [t(kind.label)]), copyButton("코드 복사", true)]), c]);
+          box.properties = { ...box.properties, className: clsList };
           (parent.children as ElementContent[])[i] = box;
         } else if (!c.properties?.className || !(c.properties.className as string[]).includes("cb")) wrap(c);
       });
