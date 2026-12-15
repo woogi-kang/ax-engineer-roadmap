@@ -1,6 +1,6 @@
 // 챕터마다 다루는 도구의 로고를 정해요. 브라우저 쪽 컴포넌트도 쓰니 node 모듈을 쓰지 않아요.
 // assets/logos/ 원본은 devicon(MIT), uv는 Simple Icons(CC0), 데이터베이스는 Lucide(ISC)예요.
-// scripts/copy-assets.mjs에서 HTML5, React, Next.js 로고도 Simple Icons로 만들어요.
+// scripts/copy-assets.mjs에서 HTML5, React, Next.js, Supabase 로고도 Simple Icons로 만들어요.
 // 도구를 가리키는 데만 쓰고 모양과 색을 바꾸지 않아요(이용 안내에 적어 둬요).
 
 import type { TrackName } from "./meta";
@@ -31,6 +31,7 @@ export const LOGOS = {
   tailwind: { title: "Tailwind CSS", file: "tailwindcss" },
   react: { title: "React", file: "react" },
   nextjs: { title: "Next.js", file: "nextdotjs" },
+  supabase: { title: "Supabase", file: "supabase" },
   claude: { title: "Claude Code", file: "claude" },
 } as const;
 export type LogoKey = keyof typeof LOGOS;
@@ -63,7 +64,7 @@ const BY_CHAPTER: Record<string, LogoKey> = {
 
 // 강의 번호가 달라지거나 새 강의가 들어와도 폴더 이름으로 세부 기술을 식별해요.
 const BY_PREFIX: Record<string, LogoKey> = {
-  html: "html", css: "css", js: "js", vite: "vite", ts: "ts", tailwind: "tailwind", react: "react", next: "nextjs", nextjs: "nextjs",
+  html: "html", css: "css", js: "js", vite: "vite", ts: "ts", tailwind: "tailwind", react: "react", next: "nextjs", nextjs: "nextjs", supabase: "supabase",
 };
 export function extraLogos(dir: string): LogoKey[] {
   if (dir === "terminal-path-help") return ["terminal"];
@@ -74,6 +75,7 @@ export function extraLogos(dir: string): LogoKey[] {
 const SECOND: Record<string, LogoKey> = {
   "06": "github", "31": "docker", "33": "docker", "34": "docker", "44": "postgresql", "45": "pandas",
   "47": "numpy", "50": "pandas", "66": "node", "80": "npm", "81": "react", "83": "react", "84": "react",
+  "114": "postgresql",
 };
 const BY_TRACK: Record<TrackName, LogoKey> = {
   터미널: "terminal",
@@ -85,6 +87,7 @@ const BY_TRACK: Record<TrackName, LogoKey> = {
   웹: "html",
   React: "react",
   "Next.js": "nextjs",
+  Supabase: "supabase",
 };
 
 /** 챕터의 로고(대표 하나, 있으면 둘째) */

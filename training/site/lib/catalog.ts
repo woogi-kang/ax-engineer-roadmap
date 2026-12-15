@@ -16,6 +16,7 @@ export const subjects: { key: Subject; name: string; logo?: LogoKey }[] = [
   { key: "js", name: "JavaScript", logo: "js" },
   { key: "react", name: "React", logo: "react" },
   { key: "nextjs", name: "Next.js", logo: "nextjs" },
+  { key: "supabase", name: "Supabase", logo: "supabase" },
 ];
 
 const aliases: Record<LogoKey, string> = {
@@ -27,6 +28,7 @@ const aliases: Record<LogoKey, string> = {
   html: "HTML5 에이치티엠엘", css: "CSS3 스타일시트", js: "JS 자바스크립트",
   node: "nodejs 노드", npm: "엔피엠", vite: "비트", ts: "TS 타입스크립트",
   nextjs: "nextjs 넥스트 넥스트JS 넥스트제이에스",
+  supabase: "수파베이스 슈파베이스 수퍼베이스 supa",
   tailwind: "tailwindcss 테일윈드", react: "리액트", claude: "클로드 하네스 harness agent",
 };
 
