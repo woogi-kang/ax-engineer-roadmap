@@ -1,0 +1,5 @@
+lib/zod-old.ts(5,5): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(params?: string | $ZodStringParams | undefined): ZodString', gave the following error.
+    Object literal may only specify known properties, and 'invalid_type_error' does not exist in type '$ZodStringParams'.
+  Overload 2 of 2, '(params?: string | $ZodStringParams | undefined): $ZodType<string, string, $ZodTypeInternals<string, string>>', gave the following error.
+    Object literal may only specify known properties, and 'invalid_type_error' does not exist in type '$ZodStringParams'.

@@ -1,0 +1,83 @@
+{
+ "s104": {
+  "base": "104",
+  "drop": [],
+  "files": []
+ },
+ "s104slow": {
+  "base": "104",
+  "drop": [],
+  "files": [
+   "app/admin/actions.ts"
+  ]
+ },
+ "step2": {
+  "base": "105",
+  "drop": [
+   "components/SubmitButton.tsx"
+  ],
+  "files": [
+   "app/admin/actions.ts",
+   "components/MenuForm.tsx"
+  ]
+ },
+ "step2log": {
+  "base": "105",
+  "drop": [
+   "components/SubmitButton.tsx"
+  ],
+  "files": [
+   "app/admin/actions.ts",
+   "components/MenuForm.tsx"
+  ]
+ },
+ "final": {
+  "base": "105",
+  "drop": [],
+  "files": []
+ },
+ "slow": {
+  "base": "105",
+  "drop": [],
+  "files": [
+   "app/admin/actions.ts"
+  ]
+ },
+ "oldsig": {
+  "base": "105",
+  "drop": [
+   "components/SubmitButton.tsx"
+  ],
+  "files": [
+   "app/admin/actions.ts",
+   "components/MenuForm.tsx"
+  ]
+ },
+ "nouse": {
+  "base": "105",
+  "drop": [
+   "components/SubmitButton.tsx"
+  ],
+  "files": [
+   "app/admin/actions.ts",
+   "components/MenuForm.tsx"
+  ]
+ },
+ "nodefault": {
+  "base": "105",
+  "drop": [],
+  "files": [
+   "components/MenuForm.tsx"
+  ]
+ },
+ "same": {
+  "base": "105",
+  "drop": [
+   "components/SubmitButton.tsx"
+  ],
+  "files": [
+   "app/admin/actions.ts",
+   "components/MenuForm.tsx"
+  ]
+ }
+}

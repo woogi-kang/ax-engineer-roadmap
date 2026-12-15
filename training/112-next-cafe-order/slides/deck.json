@@ -1,0 +1,97 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-15T05:00:00Z"
+  },
+  "lists": "js",
+  "title": "Next.js 19: 미니 프로젝트, 카페 주문 앱",
+  "order": [
+    "cover",
+    "toc",
+    "pieces",
+    "nocart",
+    "big",
+    "min1",
+    "min2",
+    "min3",
+    "hidden",
+    "parse",
+    "addorder",
+    "refill",
+    "soldout",
+    "clear",
+    "f1",
+    "f2",
+    "f3",
+    "f4",
+    "f5",
+    "f6",
+    "states",
+    "where",
+    "cmp1",
+    "cmp2",
+    "er1",
+    "er2",
+    "er3",
+    "rt1",
+    "rt2",
+    "rt3",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "p1": {
+      "description": "왜 필요한가",
+      "start": "pieces"
+    },
+    "p2": {
+      "description": "가장 작은 예제",
+      "start": "min1"
+    },
+    "p3": {
+      "description": "하나씩 보기",
+      "start": "hidden"
+    },
+    "p4": {
+      "description": "한 흐름으로 따라가기",
+      "start": "f1"
+    },
+    "p5": {
+      "description": "상태는 어디에",
+      "start": "states"
+    },
+    "p6": {
+      "description": "비교하기",
+      "start": "cmp1"
+    },
+    "p7": {
+      "description": "오류와 함정",
+      "start": "er1"
+    },
+    "p8": {
+      "description": "실제 상황",
+      "start": "rt1"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

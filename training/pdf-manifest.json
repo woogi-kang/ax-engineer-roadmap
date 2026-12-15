@@ -493,5 +493,50 @@
     "sha256": "e1216d48514c5f5fa2b0c326c4cca3ec382acb7f692fbf59bfda1598a6aa721f",
     "bytes": 3704204,
     "htmlSha256": "de2c9d9a495d85e2f383a8189a3c9aafe9c0af894871229ad3768dce3ec795f2"
+  },
+  "104-next-server-actions/next-server-actions-slides.pdf": {
+    "sha256": "9edc045446cb792825e370e2de58b3da11b2bd6b68a5c61246cd1170d09ff59a",
+    "bytes": 4291485,
+    "htmlSha256": "6730b9d7a5641b8431648d4d614f572070f075ff4e03ed2a87d87907ba6753bf"
+  },
+  "105-next-action-state/next-action-state-slides.pdf": {
+    "sha256": "e2852a6755ed04f592a61d1e6b712d02c8a580d4fbf74951c5fee033a3262ff2",
+    "bytes": 3519091,
+    "htmlSha256": "4bdc4536979d62013b112ed6c620ead6eeba47364bd6520c85eb2be8b88ae765"
+  },
+  "106-next-optimistic/next-optimistic-slides.pdf": {
+    "sha256": "18c76f5ec335042219cac1e0ecec5e29af0dd693bd888ebf853cb9f754918cf0",
+    "bytes": 3548587,
+    "htmlSha256": "c98a9b70585d6c640dd7c09e25e703f554bc6d4a49d954d3ef5b847a75a93dc1"
+  },
+  "107-next-http/next-http-slides.pdf": {
+    "sha256": "efa94313cecde64106d96317ffb3b6faf0984929e9a2f14b9e926f24b9434264",
+    "bytes": 2994064,
+    "htmlSha256": "d578b8cfdf331fb64e591c5312da4fbd9fa88e4c1ef58448e2613bccc99c3a4b"
+  },
+  "108-next-url-state/next-url-state-slides.pdf": {
+    "sha256": "2d00a40a5aac1b418542405cb1111312afbd2d71aa54631017b9ddb4e9098018",
+    "bytes": 3302087,
+    "htmlSha256": "6e6c67ae98a80c02327b0628df25102ce1e2db01b6b2ce27afc59b71768b5437"
+  },
+  "109-next-zustand/next-zustand-slides.pdf": {
+    "sha256": "e73ca268a36d33fc8bde83323045d7289d3612057987068d7495b701c3644bd1",
+    "bytes": 3258231,
+    "htmlSha256": "6322b971e2a3760cb89ea98a2fc7755254a5a6f91141d32f5d950aa7ec57fc23"
+  },
+  "110-next-tanstack-query/next-tanstack-query-slides.pdf": {
+    "sha256": "47481aa138f1d22859c0784ab7330326d6f42f9f4b5bfdd4ac17160cf4f472f6",
+    "bytes": 4162803,
+    "htmlSha256": "f61ed57736ab445e253617ae43e3fb7030eda10711379534721369f70c530d60"
+  },
+  "111-next-query-mutation/next-query-mutation-slides.pdf": {
+    "sha256": "82bc6f2c2acf9b54b6c70443641f945cf19a30061939c5867a299b3ab66d4d49",
+    "bytes": 3486701,
+    "htmlSha256": "7548ce6aa7bf469dab834280c7fbc339252742d812cb5aa508d0bec4468ea369"
+  },
+  "112-next-cafe-order/next-cafe-order-slides.pdf": {
+    "sha256": "50c00cbf69dc764a73208990d88cfdd6d64920e78891423f5bc53d66267849fa",
+    "bytes": 3419071,
+    "htmlSha256": "5760c8ec14c035492048527d57667d18ef0d14e31428fe48b1746c6119f64845"
   }
 }

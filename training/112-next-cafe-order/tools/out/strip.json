@@ -1,0 +1,6 @@
+{
+ "sent": "[{\"menuId\":1,\"qty\":2,\"name\":\"아메리카노\",\"price\":100}]",
+ "success": true,
+ "data": "{\"customer\":\"바다\",\"items\":[{\"menuId\":1,\"qty\":2}]}",
+ "items": "[{\"menuId\":1,\"qty\":2}]"
+}
