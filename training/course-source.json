@@ -95,6 +95,10 @@
     "96-next-routing": "2026-12-14",
     "97-next-special-files": "2026-12-14",
     "98-next-server-client": "2026-12-14",
-    "99-next-fetch": "2026-12-14"
+    "99-next-fetch": "2026-12-14",
+    "100-next-cache": "2026-12-15",
+    "101-next-metadata": "2026-12-15",
+    "102-next-assets-env": "2026-12-15",
+    "103-next-deploy": "2026-12-15"
   }
 }
