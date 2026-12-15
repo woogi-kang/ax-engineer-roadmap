@@ -1,0 +1,144 @@
+{
+ "env": {
+  "supabase_cli": "3.6.0",
+  "supabase_js": "2.120.0",
+  "ssr": "0.12.7",
+  "next": "16.5.1",
+  "react": "19.3.1",
+  "node": "26.14.0",
+  "api": "http://127.0.0.1:58321",
+  "note": "로컬 스택(project_id w116, 포트 +4000)이 수업의 클라우드 프로젝트 대신이에요. 주소 호스트는 클라우드에서 <프로젝트>.supabase.co예요."
+ },
+ "upload": {
+  "no_policy": {
+   "message": "new row violates row-level security policy",
+   "status": 400,
+   "statusCode": "403"
+  },
+  "ok": {
+   "path": "1.png",
+   "id": "9527c17f-965f-4a39-a544-3491cdde260d",
+   "fullPath": "menu-images/1.png"
+  },
+  "duplicate": {
+   "message": "The resource already exists",
+   "status": 400,
+   "statusCode": "409"
+  },
+  "upsert_insert_only": {
+   "message": "new row violates row-level security policy",
+   "status": 400,
+   "statusCode": "403"
+  },
+  "upsert_insert_update": {
+   "message": "new row violates row-level security policy",
+   "status": 400,
+   "statusCode": "403"
+  },
+  "upsert_insert_update_select": {
+   "path": "1.png",
+   "id": "9527c17f-965f-4a39-a544-3491cdde260d",
+   "fullPath": "menu-images/1.png"
+  },
+  "anon": {
+   "message": "new row violates row-level security policy",
+   "status": 400,
+   "statusCode": "403"
+  },
+  "korean_name": {
+   "message": "Invalid key: 메뉴.png",
+   "status": 400,
+   "statusCode": "400"
+  },
+  "public_url": "http://127.0.0.1:58321/storage/v1/object/public/menu-images/1.png"
+ },
+ "curl_public": "200 image/png 5395",
+ "receipts": {
+  "own_folder": {
+   "path": "10e9b948-9264-4e5d-a32e-7882d9d85d35/receipt-1.png",
+   "id": "f30b60bf-71fc-4db8-9bea-69348a80125c",
+   "fullPath": "receipts/10e9b948-9264-4e5d-a32e-7882d9d85d35/receipt-1.png"
+  },
+  "other_folder": {
+   "message": "new row violates row-level security policy",
+   "status": 400,
+   "statusCode": "403"
+  },
+  "no_folder": {
+   "message": "new row violates row-level security policy",
+   "status": 400,
+   "statusCode": "403"
+  },
+  "list_a": [
+   {
+    "name": "receipt-1.png",
+    "size": 12495,
+    "mimetype": "image/png"
+   }
+  ],
+  "list_a_by_b": [],
+  "signed_by_b": {
+   "message": "Object not found",
+   "status": 400,
+   "statusCode": "404"
+  },
+  "public_url_on_private": "http://127.0.0.1:58321/storage/v1/object/public/receipts/10e9b948-9264-4e5d-a32e-7882d9d85d35/receipt-1.png",
+  "signed_url_short": "http://127.0.0.1:58321/storage/v1/object/sign/receipts/10e9b948-9264-4e5d-a32e-7882d9d85d35/receipt-1.png?token=eyJhbGciOiJI…",
+  "user_a": "10e9b948-9264-4e5d-a32e-7882d9d85d35",
+  "user_b": "4cb778f1-9421-4c32-b25a-dea52faa5356"
+ },
+ "curl_receipts": "== public url on private\n{\"statusCode\":\"404\",\"error\":\"Bucket not found\",\"message\":\"Bucket not found\",\"code\":\"NoSuchBucket\"}\nHTTP 400\n== signed 60 now\nHTTP 200 image/png 12495\n== signed 5 after 8s\n{\"statusCode\":\"400\",\"error\":\"InvalidJWT\",\"message\":\"\\\"exp\\\" claim timestamp check failed\",\"code\":\"InvalidJWT\"}\nHTTP 400\n== signed 60 after 64s\n{\"statusCode\":\"400\",\"error\":\"InvalidJWT\",\"message\":\"\\\"exp\\\" claim timestamp check failed\",\"code\":\"InvalidJWT\"}\nHTTP 400\n",
+ "size": {
+  "global_60mb_local": {
+   "data": {
+    "path": "big.png",
+    "id": "8729a91f-d00f-4eed-94b3-873414ed7f7a",
+    "fullPath": "menu-images/big.png"
+   },
+   "error": null
+  },
+  "bucket_1mb": {
+   "message": "The object exceeded the maximum allowed size",
+   "status": 400,
+   "statusCode": "413"
+  },
+  "bucket_mime": {
+   "message": "mime type text/plain is not supported",
+   "status": 400,
+   "statusCode": "415"
+  },
+  "storage_env": "FILE_SIZE_LIMIT=52428800 (config.jsonc storage.file_size_limit \"50MiB\")"
+ },
+ "psql": {
+  "b64": "SELECT 4\n 사진 없음 \n-----------\n 16 kB\n(1 row)\n\nALTER TABLE\nUPDATE 4\n 사진 4장 \n----------\n 7896 kB\n(1 row)\n\n 한 칸 크기 \n------------\n 1890 kB\n(1 row)\n\nDROP TABLE\n",
+  "objects_before": "  bucket_id  |                        name                        |   size   | mimetype  \n-------------+----------------------------------------------------+----------+-----------\n menu-images | 1.png                                              | 5395     | image/png\n receipts    | 10e9b948-9264-4e5d-a32e-7882d9d85d35/receipt-1.png | 12495    | image/png\n menu-images | big.png                                            | 62914560 | image/png\n(3 rows)\n\n",
+  "final": "DROP POLICY\nDROP POLICY\nUPDATE 1\n  bucket_id  |                          name                          \n-------------+--------------------------------------------------------\n menu-images | 1-1797307743420.png\n menu-images | 1.png\n menu-images | 2-1797307743628.png\n menu-images | 2-1797307750668.png\n menu-images | 3-1797307743828.png\n menu-images | 3-1797307752244.png\n menu-images | 3-1797307775947.png\n menu-images | 4-1797307744034.png\n receipts    | 10e9b948-9264-4e5d-a32e-7882d9d85d35/1797307797194.png\n receipts    | 10e9b948-9264-4e5d-a32e-7882d9d85d35/receipt-1.png\n(10 rows)\n\n     id      |    name     | public \n-------------+-------------+--------\n menu-images | menu-images | t\n receipts    | receipts    | f\n(2 rows)\n\n          policyname           |  cmd   \n-------------------------------+--------\n 내 폴더 영수증만 봐요         | SELECT\n 내 폴더에만 영수증을 올려요   | INSERT\n 로그인하면 메뉴 사진을 올려요 | INSERT\n(3 rows)\n\n id |    name    |     image_path      \n----+------------+---------------------\n  1 | 아메리카노 | 1-1797307743420.png\n  2 | 라떼       | 2-1797307750668.png\n  3 | 모카       | 3-1797307775947.png\n  4 | 녹차       | 4-1797307744034.png\n(4 rows)\n\n"
+ },
+ "next": {
+  "unconfigured_host": "⨯ Error: Invalid src prop (http://127.0.0.1:58321/storage/v1/object/public/menu-images/1.png) on `next/image`, hostname \"127.0.0.1\" is not configured under images in your `next.config.js`\nSee more info: https://nextjs.org/docs/messages/next-image-unconfigured-host",
+  "private_ip": "⨯ upstream image http://127.0.0.1:58321/storage/v1/object/public/menu-images/1.png hostname resolved to private IP [\"127.0.0.1\"] If this is expected and you understand SSRF risk, use images.dangerouslyAllowLocalIP = true to continue.",
+  "optimizer_400_body": "\"url\" parameter is not allowed",
+  "body_limit": "⨯ Error: Body exceeded 1 MB limit.\nTo configure the body size limit for Server Actions, see: https://nextjs.org/docs/app/api-reference/next-config-js/serverActions#bodysizelimit\n    at ignore-listed frames {\n  statusCode: 413\n}",
+  "upload_2mb_status": 500,
+  "cache_after_same_name": {
+   "x_nextjs_cache": "HIT",
+   "optimized_md5_before": "da39799b303fa596d834d9c33683f8c3",
+   "optimized_md5_after": "da39799b303fa596d834d9c33683f8c3",
+   "storage_md5_after": "c3b9beec342e214c25d997ba06347cbb",
+   "storage_cache_control": "max-age=3600"
+  },
+  "date_now_warning": "Error: Route \"/admin/menus\": Next.js encountered the unstable value `Date.now()` while prerendering."
+ },
+ "app": {
+  "login": "303 /orders (sb-127-auth-token)",
+  "admin_upload": "200, 오류 없음, menus.image_path = 1-1797307743420.png",
+  "receipts": "upload 200 []\na sees: ['1797307797194.png', 'receipt-1.png']\n1797307797194.png 200 image/png 12495\nreceipt-1.png 200 image/png 12495\nb sees: []\n"
+ },
+ "menus_update_no_policy": {
+  "data": [],
+  "error": null,
+  "status": 200,
+  "count": null,
+  "image_path_after": "1-1797307743420.png (그대로)"
+ }
+}

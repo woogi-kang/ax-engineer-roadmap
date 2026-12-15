@@ -1,0 +1,29 @@
+import { notFound } from "next/navigation";
+import Link from "next/link";
+import { getMenu } from "@/data/menus";
+
+export default async function MenuDetail({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  const menu = await getMenu(Number(id));
+
+  if (!menu) {
+    notFound();
+  }
+
+  return (
+    <main className="p-10">
+      <h1 className="text-4xl font-bold text-amber-900">{menu.name}</h1>
+      <p className="mt-2 text-2xl text-amber-700">{menu.price}원</p>
+      {menu.sold_out && (
+        <p className="mt-2 font-bold text-red-700">오늘은 품절이에요</p>
+      )}
+      <div className="mt-6 flex gap-6 text-amber-800 underline">
+        <Link href="/menu">← 메뉴 목록</Link>
+      </div>
+    </main>
+  );
+}
