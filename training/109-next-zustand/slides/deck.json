@@ -1,0 +1,100 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-15T09:00:00Z"
+  },
+  "lists": "js",
+  "title": "Next.js 16: Context에서 Zustand로",
+  "order": [
+    "cover",
+    "toc",
+    "why",
+    "recap89",
+    "layout",
+    "ctxcode",
+    "ctxlimit",
+    "big",
+    "install",
+    "create",
+    "screen",
+    "set",
+    "selector",
+    "rerender",
+    "whole",
+    "persist",
+    "lsvalue",
+    "f5",
+    "server",
+    "leak",
+    "createstore",
+    "provider",
+    "perreq",
+    "serverhtml",
+    "hydration",
+    "skiphyd",
+    "cmp1",
+    "cmp2",
+    "er1",
+    "er2",
+    "er3",
+    "cart",
+    "navcart",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "p1": {
+      "description": "왜 필요한가",
+      "start": "why"
+    },
+    "p2": {
+      "description": "가장 작은 예제",
+      "start": "install"
+    },
+    "p3": {
+      "description": "하나씩 보기",
+      "start": "set"
+    },
+    "p4": {
+      "description": "persist로 저장하기",
+      "start": "persist"
+    },
+    "p5": {
+      "description": "Next.js에서 store 만들기",
+      "start": "server"
+    },
+    "p6": {
+      "description": "비교하기",
+      "start": "cmp1"
+    },
+    "p7": {
+      "description": "오류와 함정",
+      "start": "er1"
+    },
+    "p8": {
+      "description": "실제 상황",
+      "start": "cart"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

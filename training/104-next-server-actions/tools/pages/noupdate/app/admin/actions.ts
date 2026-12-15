@@ -1,0 +1,9 @@
+"use server";
+
+import { addMenu } from "@/data/menus";
+
+export async function createMenu(formData: FormData) {
+  const name = String(formData.get("name"));
+  const price = Number(formData.get("price"));
+  await addMenu(name, price);
+}

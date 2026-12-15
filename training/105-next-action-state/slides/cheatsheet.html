@@ -1,0 +1,27 @@
+<section id="cheatsheet" data-transition="fade" style="background:#FFFFFF;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#3F5873">한 장 요약</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:52px;font-weight:700;line-height:1.2;color:#1D2330">결과와 오류를 보여 주는 폼의 줄들</h2>
+<p style="position:absolute;left:96px;top:186px;font-size:32px;font-weight:900;color:#B26A00">서버 · actions.ts</p>
+<div style="position:absolute;left:96px;top:240px;width:830px;height:204px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:110px;flex:none;font-size:24px;font-weight:700;color:#4A5262">액션</p><p style="flex:1;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:21px;line-height:38px;color:#1D2330;white-space:pre">export async function createMenu(
+  prevState: MenuFormState,
+  formData: FormData,
+): Promise&lt;MenuFormState&gt;</p></div>
+<div style="position:absolute;left:96px;top:444px;width:830px;height:204px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:110px;flex:none;font-size:24px;font-weight:700;color:#4A5262">검사</p><p style="flex:1;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:21px;line-height:38px;color:#1D2330;white-space:pre">const result = MenuSchema.safeParse(values);
+if (!result.success) return {
+  message, values,
+  errors: z.flattenError(result.error).fieldErrors };</p></div>
+<div style="position:absolute;left:96px;top:648px;width:830px;height:166px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:110px;flex:none;font-size:24px;font-weight:700;color:#4A5262">스키마</p><p style="flex:1;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:21px;line-height:38px;color:#1D2330;white-space:pre">name: z.string().trim().min(1, "…"),
+price: z.coerce.number({ error: "…" })
+  .int("…").positive("…"),</p></div>
+<p style="position:absolute;left:990px;top:186px;font-size:32px;font-weight:900;color:#2459C9">브라우저 · MenuForm, SubmitButton</p>
+<div style="position:absolute;left:990px;top:240px;width:834px;height:242px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:110px;flex:none;font-size:24px;font-weight:700;color:#4A5262">폼</p><p style="flex:1;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:21px;line-height:38px;color:#1D2330;white-space:pre">"use client";
+const [state, formAction] =
+  useActionState(createMenu, initialState);
+&lt;form action={formAction}&gt;
+&lt;input defaultValue={state.values?.name} /&gt;</p></div>
+<div style="position:absolute;left:990px;top:482px;width:834px;height:166px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:110px;flex:none;font-size:24px;font-weight:700;color:#4A5262">버튼</p><p style="flex:1;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:21px;line-height:38px;color:#1D2330;white-space:pre">import { useFormStatus } from "react-dom";
+const { pending } = useFormStatus();
+&lt;button disabled={pending}&gt;</p></div>
+<div style="position:absolute;left:990px;top:648px;width:834px;height:90px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:110px;flex:none;font-size:24px;font-weight:700;color:#4A5262">설치</p><p style="flex:1;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:21px;line-height:38px;color:#1D2330;white-space:pre">npm install zod</p></div>
+<aside>오늘 쓴 줄을 한 장에 모았어요. 왼쪽은 서버의 actions.ts예요. 액션은 prevState와 formData를 받고 MenuFormState를 돌려줘요. safeParse로 검사해서 실패하면 메시지, 적은 값, 칸별 오류를 돌려줘요. 스키마는 이름과 가격 규칙 두 줄이에요. 오른쪽은 브라우저예요. MenuForm은 'use client'로 시작해 useActionState를 부르고, form에 formAction을 넣고, 칸에 defaultValue를 줘요. SubmitButton은 react-dom의 useFormStatus로 버튼을 막아요. 문구 자리는 …로 줄였어요.</aside>
+</section>

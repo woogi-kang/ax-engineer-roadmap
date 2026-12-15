@@ -1,0 +1,98 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-15T05:00:00Z"
+  },
+  "lists": "js",
+  "title": "Next.js 12: useActionState로 결과와 오류 보여 주기",
+  "order": [
+    "cover",
+    "toc",
+    "why",
+    "why2",
+    "big",
+    "min1",
+    "min2",
+    "min3",
+    "three",
+    "init",
+    "prev",
+    "hidden",
+    "zod",
+    "schema",
+    "name",
+    "price",
+    "safe",
+    "flat",
+    "double",
+    "submit",
+    "child",
+    "cmp1",
+    "cmp2",
+    "er1",
+    "er2",
+    "er3",
+    "er4",
+    "er5",
+    "cases",
+    "blocked",
+    "trim",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "p1": {
+      "description": "왜 필요한가",
+      "start": "why"
+    },
+    "p2": {
+      "description": "가장 작은 예제",
+      "start": "min1"
+    },
+    "p3": {
+      "description": "하나씩 보기",
+      "start": "three"
+    },
+    "p4": {
+      "description": "Zod로 서버에서 검사",
+      "start": "zod"
+    },
+    "p5": {
+      "description": "제출 중 버튼 막기",
+      "start": "double"
+    },
+    "p6": {
+      "description": "비교하기",
+      "start": "cmp1"
+    },
+    "p7": {
+      "description": "오류와 함정",
+      "start": "er1"
+    },
+    "p8": {
+      "description": "실제 상황",
+      "start": "cases"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

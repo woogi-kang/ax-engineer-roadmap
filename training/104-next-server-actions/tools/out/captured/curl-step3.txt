@@ -1,0 +1,7 @@
+$ grep -B 1 -A 4 바닐라라떼 data/menus.json
+    "id": 5,
+    "name": "바닐라라떼",
+    "price": 5800,
+    "soldOut": false,
+    "image": "/images/new.jpg"
+  }

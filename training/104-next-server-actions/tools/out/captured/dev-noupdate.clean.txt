@@ -1,0 +1,20 @@
+▲ Next.js 16.5.1 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.0.2.2:3000
+- Environments: .env.local
+✓ Ready in 223ms
+✓ Running next.config.ts took 32ms
+- Cache Components enabled
+- Partial Prefetching enabled
+
+menus.json에서 메뉴를 읽어요
+ Cache  menus.json에서 메뉴를 읽어요
+ GET /admin 200 in 378ms (next.js: 156ms, application-code: 222ms)
+ Cache  menus.json에서 메뉴를 읽어요
+ Cache  menus.json에서 메뉴를 읽어요
+ Cache  menus.json에서 메뉴를 읽어요
+ GET /admin 200 in 59ms (next.js: 7ms, application-code: 52ms)
+ Cache  menus.json에서 메뉴를 읽어요
+ POST /admin 200 in 113ms (next.js: 7ms, application-code: 106ms)
+ Cache  menus.json에서 메뉴를 읽어요
+ GET /admin 200 in 93ms (next.js: 1.9ms, application-code: 91ms)
