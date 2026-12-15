@@ -1,0 +1,12 @@
+const { createClient } = await import(process.env.SUPA_JS ?? "@supabase/supabase-js");
+import fs from "node:fs";
+const URL = process.env.API, KEY = process.env.KEY, IMG = process.env.IMG;
+const e = (x) => x && { message: x.message, status: x.status, statusCode: x.statusCode };
+const out = {};
+const sb = createClient(URL, KEY, { auth: { persistSession: false } });
+await sb.auth.signInWithPassword({ email: "a@example.com", password: "password123" });
+const png = (n) => fs.readFileSync(`${IMG}/${n}.png`);
+let r = await sb.storage.from("menu-images").upload("1.png", png(1), { contentType: "image/png", upsert: true });
+out.upsertWithUpdate = { data: r.data, error: e(r.error) };
+fs.writeFileSync(process.argv[2], JSON.stringify(out, null, 2));
+console.log(JSON.stringify(out, null, 2));

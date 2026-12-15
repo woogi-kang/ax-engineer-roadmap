@@ -1,0 +1,23 @@
+const { createClient } = await import(process.env.SUPA_JS ?? "@supabase/supabase-js");
+import fs from "node:fs";
+const URL = process.env.API, KEY = process.env.KEY, IMG = process.env.IMG;
+const e = (x) => x && { message: x.message, status: x.status, statusCode: x.statusCode };
+const out = {};
+const sb = createClient(URL, KEY, { auth: { persistSession: false } });
+await sb.auth.signInWithPassword({ email: "a@example.com", password: "password123" });
+const png = (n) => fs.readFileSync(`${IMG}/${n}.png`);
+let r = await sb.storage.from("menu-images").upload("1.png", png(1), { contentType: "image/png" });
+out.upload = { data: r.data, error: e(r.error) };
+r = await sb.storage.from("menu-images").upload("1.png", png(1), { contentType: "image/png" });
+out.duplicate = { data: r.data, error: e(r.error) };
+r = await sb.storage.from("menu-images").upload("1.png", png(1), { contentType: "image/png", upsert: true });
+out.upsertNoUpdatePolicy = { data: r.data, error: e(r.error) };
+out.publicUrl = sb.storage.from("menu-images").getPublicUrl("1.png");
+// anon (signed out) upload
+const anon = createClient(URL, KEY, { auth: { persistSession: false } });
+r = await anon.storage.from("menu-images").upload("x.png", png(2), { contentType: "image/png" });
+out.anonUpload = { data: r.data, error: e(r.error) };
+r = await sb.storage.from("menu-images").upload("메뉴.png", png(2), { contentType: "image/png" });
+out.koreanName = { data: r.data, error: e(r.error) };
+fs.writeFileSync(process.argv[2], JSON.stringify(out, null, 2));
+console.log(JSON.stringify(out, null, 2));
