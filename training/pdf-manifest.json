@@ -473,5 +473,25 @@
     "sha256": "88017a2b0a980ba5cc44bc11a05cbb6b434bde23eebf47eb6d00e4e74f7a8bb3",
     "bytes": 2851242,
     "htmlSha256": "18e54ab5c3a0ae297a13199a50cb72f7761a11cf233f8ee71dc212f2661ec0f7"
+  },
+  "100-next-cache/next-cache-slides.pdf": {
+    "sha256": "e0112a42f76dc1a3675c6e267de3fa8a31143b6572670d11582b9527964f1d42",
+    "bytes": 3428822,
+    "htmlSha256": "1fdbc74a9d3c2ed322a3bf2af9ddc406d7ac7f259897c5a250d39d8719819194"
+  },
+  "101-next-metadata/next-metadata-slides.pdf": {
+    "sha256": "492c2805cd3167723f017cf47b02cb4b6cd49c4924b90defa805d8e44d455cbf",
+    "bytes": 3066989,
+    "htmlSha256": "0a1d593588c95f5deb3b26ddd1c92075e47ea8ec83ea5ff166195aa22403e4b6"
+  },
+  "102-next-assets-env/next-assets-env-slides.pdf": {
+    "sha256": "684ef1f216663f3c51d5b2c73042d8c4f1f7dc8f2aa4554271c920acf5fd4567",
+    "bytes": 4888360,
+    "htmlSha256": "f12b7af8e3538ee0b5fe7a96cb43c749a1768b0331e067f7b522acf58835c83a"
+  },
+  "103-next-deploy/next-deploy-slides.pdf": {
+    "sha256": "e1216d48514c5f5fa2b0c326c4cca3ec382acb7f692fbf59bfda1598a6aa721f",
+    "bytes": 3704204,
+    "htmlSha256": "de2c9d9a495d85e2f383a8189a3c9aafe9c0af894871229ad3768dce3ec795f2"
   }
 }

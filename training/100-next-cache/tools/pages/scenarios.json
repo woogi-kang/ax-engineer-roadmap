@@ -1,0 +1,330 @@
+{
+ "s99": [
+  {
+   "server": "slow"
+  },
+  {
+   "at": [
+    600
+   ],
+   "go": "/menu",
+   "shot": "s99_v1"
+  },
+  {
+   "at": [
+    600
+   ],
+   "go": "/menu",
+   "shot": "s99_v2"
+  },
+  {
+   "at": [
+    600
+   ],
+   "go": "/menu",
+   "shot": "s99_v3"
+  }
+ ],
+ "min": [
+  {
+   "server": "slow"
+  },
+  {
+   "at": [
+    600
+   ],
+   "go": "/menu",
+   "shot": "min_v1"
+  },
+  {
+   "at": [
+    600
+   ],
+   "go": "/menu",
+   "shot": "min_v2"
+  },
+  {
+   "at": [
+    600
+   ],
+   "go": "/menu",
+   "shot": "min_v3"
+  },
+  {
+   "edit": "menus",
+   "from": "\"price\": 4500",
+   "to": "\"price\": 4300"
+  },
+  {
+   "wait": 2500,
+   "go": "/menu",
+   "shot": "min_old"
+  }
+ ],
+ "life": [
+  {
+   "wait": 2500,
+   "go": "/menu",
+   "shot": "life_v0"
+  },
+  {
+   "edit": "menus",
+   "from": "\"price\": 4500",
+   "to": "\"price\": 4300"
+  },
+  {
+   "sleep": 8000
+  },
+  {
+   "wait": 2000,
+   "go": "/menu",
+   "shot": "life_v1"
+  },
+  {
+   "sleep": 52000
+  },
+  {
+   "wait": 2000,
+   "go": "/menu",
+   "shot": "life_v2"
+  },
+  {
+   "sleep": 1500
+  },
+  {
+   "wait": 2000,
+   "go": "/menu",
+   "shot": "life_v3"
+  }
+ ],
+ "tagmax": [
+  {
+   "wait": 2500,
+   "go": "/menu",
+   "shot": "tagmax_v0"
+  },
+  {
+   "edit": "menus",
+   "from": "\"price\": 4500",
+   "to": "\"price\": 4300"
+  },
+  {
+   "wait": 2000,
+   "go": "/menu",
+   "shot": "tagmax_v1"
+  },
+  {
+   "go": "/api/revalidate/menus",
+   "shot": "tagmax_hit",
+   "json": true
+  },
+  {
+   "wait": 2000,
+   "go": "/menu",
+   "shot": "tagmax_v2"
+  },
+  {
+   "wait": 2000,
+   "go": "/menu",
+   "shot": "tagmax_v3"
+  }
+ ],
+ "tagnow": [
+  {
+   "wait": 2500,
+   "go": "/menu",
+   "shot": "tagnow_v0"
+  },
+  {
+   "edit": "menus",
+   "from": "\"price\": 4500",
+   "to": "\"price\": 4300"
+  },
+  {
+   "go": "/api/revalidate/menus",
+   "shot": "tagnow_hit",
+   "json": true
+  },
+  {
+   "wait": 2000,
+   "go": "/menu",
+   "shot": "tagnow_v1"
+  },
+  {
+   "wait": 2000,
+   "go": "/menu/1",
+   "shot": "tagnow_d1"
+  }
+ ],
+ "notice": [
+  {
+   "wait": 2500,
+   "go": "/menu",
+   "shot": "notice_v0"
+  },
+  {
+   "wait": 2000,
+   "go": "/menu",
+   "shot": "notice_v1"
+  },
+  {
+   "go": "/api/revalidate/path",
+   "shot": "path_hit",
+   "json": true
+  },
+  {
+   "wait": 2500,
+   "go": "/menu",
+   "shot": "path_v"
+  },
+  {
+   "go": "/api/revalidate/menus",
+   "shot": "tag_hit",
+   "json": true
+  },
+  {
+   "wait": 2500,
+   "go": "/menu",
+   "shot": "tag_v"
+  }
+ ],
+ "e_life": [
+  {
+   "wait": 3000,
+   "issue": true,
+   "go": "/menu",
+   "shot": "e_life"
+  }
+ ],
+ "e_first": [
+  {
+   "wait": 3000,
+   "issue": true,
+   "go": "/menu",
+   "shot": "e_first"
+  }
+ ],
+ "e_typo": [
+  {
+   "wait": 2500,
+   "go": "/menu",
+   "shot": "e_typo_v0"
+  },
+  {
+   "edit": "menus",
+   "from": "\"price\": 4500",
+   "to": "\"price\": 4300"
+  },
+  {
+   "go": "/api/revalidate/menus",
+   "shot": "e_typo_hit",
+   "json": true
+  },
+  {
+   "wait": 2000,
+   "go": "/menu",
+   "shot": "e_typo_v1"
+  }
+ ],
+ "e_render": [
+  {
+   "wait": 3000,
+   "issue": true,
+   "go": "/menu",
+   "shot": "e_render"
+  }
+ ],
+ "e_onearg": [],
+ "e_bypass": [
+  {
+   "wait": 2500,
+   "go": "/menu",
+   "shot": "e_bypass_v0"
+  },
+  {
+   "wait": 2000,
+   "headers": {
+    "cache-control": "no-cache"
+   },
+   "go": "/menu",
+   "shot": "e_bypass_v1"
+  }
+ ],
+ "final": [
+  {
+   "wait": 2500,
+   "go": "/menu",
+   "shot": "final_v0"
+  },
+  {
+   "wait": 2500,
+   "go": "/menu/3",
+   "shot": "final_d0"
+  },
+  {
+   "wait": 2500,
+   "go": "/kiosk",
+   "shot": "final_k0"
+  },
+  {
+   "edit": "menus",
+   "from": "\"name\": \"모카\", \"price\": 5500, \"soldOut\": false",
+   "to": "\"name\": \"모카\", \"price\": 5500, \"soldOut\": true"
+  },
+  {
+   "wait": 2000,
+   "go": "/menu",
+   "shot": "final_v1"
+  },
+  {
+   "go": "/api/revalidate/menus",
+   "shot": "final_hit",
+   "json": true
+  },
+  {
+   "wait": 2500,
+   "go": "/menu",
+   "shot": "final_v2"
+  },
+  {
+   "wait": 2500,
+   "go": "/menu/3",
+   "shot": "final_d2"
+  },
+  {
+   "wait": 2500,
+   "go": "/kiosk",
+   "shot": "final_k2"
+  },
+  {
+   "edit": "notice",
+   "from": "이번 주는 모카 원두를 바꿨어요.",
+   "to": "오늘은 오후 3시에 문을 닫아요."
+  },
+  {
+   "wait": 2000,
+   "go": "/menu",
+   "shot": "final_n1"
+  },
+  {
+   "wait": 2000,
+   "go": "/menu",
+   "shot": "final_n2"
+  },
+  {
+   "go": "/api/revalidate/notice",
+   "shot": "final_nhit",
+   "json": true
+  },
+  {
+   "wait": 2500,
+   "go": "/menu",
+   "shot": "final_n3"
+  },
+  {
+   "wait": 2500,
+   "go": "/menu",
+   "shot": "final_n4"
+  }
+ ]
+}

@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/99-next-fetch/next-fetch-slides.html) · [PDF 받기](https://axroadmap.com/decks/99-next-fetch/next-fetch-slides.pdf) | [98 · Next.js 5: 서버 컴포넌트와 'use client'](../98-next-server-client) | 준비 중 |
+| [브라우저로 열기](https://axroadmap.com/decks/99-next-fetch/next-fetch-slides.html) · [PDF 받기](https://axroadmap.com/decks/99-next-fetch/next-fetch-slides.pdf) | [98 · Next.js 5: 서버 컴포넌트와 'use client'](../98-next-server-client) | [100 · Next.js 7: 캐싱과 다시 불러오기](../100-next-cache) |
 
 <!-- /curriculum:top -->
 
@@ -191,6 +191,6 @@ node ../tools/export.js slides next-fetch-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 98 · Next.js 5: 서버 컴포넌트와 'use client'](../98-next-server-client) · [커리큘럼](../README.md)
+[← 이전: 98 · Next.js 5: 서버 컴포넌트와 'use client'](../98-next-server-client) · [커리큘럼](../README.md) · [다음: 100 · Next.js 7: 캐싱과 다시 불러오기 →](../100-next-cache)
 
 <!-- /curriculum:nav -->
