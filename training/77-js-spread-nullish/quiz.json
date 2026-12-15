@@ -1,0 +1,214 @@
+{
+  "parts": [
+    {
+      "part": "객체 펼치기",
+      "questions": [
+        {
+          "id": "s1",
+          "q": "`const base = { menu: \"라떼\", size: \"M\", shot: 1 };`에서 `const myOrder = { ...base }; myOrder.size = \"L\";`을 실행한 뒤 `base.size`는 무엇인가요?",
+          "choices": [
+            "`\"M\"` (원래 `base`는 바뀌지 않아요)",
+            "`\"L\"` (`base`도 같이 바뀌어요)",
+            "`undefined`"
+          ],
+          "answer": 0,
+          "explain": "`=`로 대입하면 같은 객체를 가리켜 원본도 바뀌지만, `{ ...base }`는 키를 펼쳐 담은 새 객체를 만들어 원본을 지켜요.",
+          "page": 6
+        },
+        {
+          "id": "s2",
+          "q": "`const base = { menu: \"라떼\", size: \"M\" };`일 때 `const a = { ...base, size: \"L\" };`과 `const b = { size: \"L\", ...base };`의 `size` 값은 각각 무엇인가요?",
+          "choices": [
+            "둘 다 `\"L\"`",
+            "`a.size`는 `\"L\"`, `b.size`는 `\"M\"`",
+            "`a.size`는 `\"M\"`, `b.size`는 `\"L\"`"
+          ],
+          "answer": 1,
+          "explain": "같은 키를 여러 번 적으면 뒤에 적은 값이 이겨요. 그래서 덮어쓸 키나 옵션 객체는 펼치기 뒤에 적어요.",
+          "page": 7
+        },
+        {
+          "id": "s3",
+          "q": "기본 주문 `base` 위에 고객 옵션 객체 `custom`을 통째로 덮어쓴 새 주문 객체를 만드는 코드는 무엇인가요?",
+          "choices": [
+            "`{ ...custom, ...base }`",
+            "`[...base, ...custom]`",
+            "`{ ...base, ...custom }`"
+          ],
+          "answer": 2,
+          "explain": "`{ ...base, ...custom }`처럼 `custom`을 뒤에 펼치면 기본값은 유지하면서 고객이 바꾼 키만 덮어써요.",
+          "page": 8
+        }
+      ]
+    },
+    {
+      "part": "나머지 매개변수",
+      "questions": [
+        {
+          "id": "r1",
+          "q": "`function total(...prices) { return prices.reduce((sum, p) => sum + p, 0); }`를 인자 없이 `total()`로 부르면 `prices`와 반환값은 각각 무엇인가요?",
+          "choices": [
+            "`[]`(빈 배열)과 `0`",
+            "`undefined`와 `NaN`",
+            "`null`과 `0`"
+          ],
+          "answer": 0,
+          "explain": "나머지 매개변수 `...prices`는 들어온 인자를 모두 배열로 모아요. 인자가 없으면 빈 배열 `[]`이 되고 `reduce` 초기값 `0`이 돌아와요.",
+          "page": 10
+        },
+        {
+          "id": "r2",
+          "q": "`function receipt(name, ...menus)`를 `receipt(\"하늘\", \"라떼\", \"모카\", \"녹차\")`로 부르면 `name`과 `menus`에는 무엇이 담기나요?",
+          "choices": [
+            "`name`은 `\"하늘\"`, `menus`는 `\"라떼\"`",
+            "`name`은 `\"하늘\"`, `menus`는 `['라떼', '모카', '녹차']`",
+            "`name`은 `['하늘']`, `menus`는 `['라떼', '모카', '녹차']`"
+          ],
+          "answer": 1,
+          "explain": "앞 매개변수 `name`부터 채우고, 남은 인자들이 모두 `...menus` 배열에 모여요.",
+          "page": 11
+        }
+      ]
+    },
+    {
+      "part": "`?.` 옵셔널 체이닝",
+      "questions": [
+        {
+          "id": "o1",
+          "q": "`const sea = { name: \"바다\" };`에서 `sea.address.city`와 `sea.address?.city`의 결과 차이는 무엇인가요?",
+          "choices": [
+            "둘 다 `undefined`가 나와요",
+            "`sea.address.city`는 `null`, `sea.address?.city`는 `\"\"`가 나와요",
+            "`sea.address.city`는 `TypeError`로 멈추고, `sea.address?.city`는 멈추지 않고 `undefined`를 돌려줘요"
+          ],
+          "answer": 2,
+          "explain": "`?.`는 앞의 값이 `null`이나 `undefined`이면 더 꺼내지 않고 그 자리에서 `undefined`를 돌려줘요.",
+          "page": 15
+        },
+        {
+          "id": "o2",
+          "q": "`const sea = { name: \"바다\" };`에서 `sea.phone?.slice(-4)`처럼 메서드 호출 앞에 `?.`를 붙이면 어떻게 되나요?",
+          "choices": [
+            "`sea.phone`이 `undefined`이므로 `slice`를 부르지 않고 `undefined`를 돌려줘요",
+            "`\"\"` 빈 문자열을 돌려줘요",
+            "`TypeError`가 나요"
+          ],
+          "answer": 0,
+          "explain": "`?.`는 속성뿐 아니라 메서드를 부를 때(`phone?.slice(-4)`)나 배열 칸(`orders[5]?.length`)에도 쓸 수 있어요.",
+          "page": 16
+        }
+      ]
+    },
+    {
+      "part": "`??` 기본값",
+      "questions": [
+        {
+          "id": "n1",
+          "q": "`const order = { qty: 0, discount: 0 };`에서 `order.qty || 1`과 `order.qty ?? 1`의 결과는 각각 무엇인가요?",
+          "choices": [
+            "`0`과 `0`",
+            "`1`과 `0`",
+            "`0`과 `1`"
+          ],
+          "answer": 1,
+          "explain": "`||`는 `0`, `\"\"`, `false`까지 거짓 같은 값으로 봐서 오른쪽 `1`을 써요. `??`는 `null`과 `undefined`일 때만 오른쪽 값을 써서 `0`을 지켜요.",
+          "page": 20
+        },
+        {
+          "id": "n2",
+          "q": "다음 중 `??` 연산자를 썼을 때 오른쪽 기본값 `\"기본\"`이 선택되는 왼쪽 값은 무엇인가요?",
+          "choices": [
+            "`0`",
+            "`\"\"` (빈 문자열)",
+            "`null` 또는 `undefined`"
+          ],
+          "answer": 2,
+          "explain": "`??`는 오직 왼쪽이 `null`이거나 `undefined`일 때만 오른쪽 기본값을 돌려줘요.",
+          "page": 21
+        },
+        {
+          "id": "n3",
+          "q": "주소가 아예 없거나(`{ name: \"바다\" }`) 빈 객체(`{ name: \"구름\", address: {} }`)인 회원에게 `\"주소 미등록\"`을 한 줄로 꺼내는 코드는 무엇인가요?",
+          "choices": [
+            "`m.address?.city ?? \"주소 미등록\"`",
+            "`m.address.city ?? \"주소 미등록\"`",
+            "`m.address ?? city`"
+          ],
+          "answer": 0,
+          "explain": "`?.`로 안전하게 `city`를 꺼내고, 결과가 `undefined`면 `??`로 `\"주소 미등록\"`을 채워요.",
+          "page": 22
+        }
+      ]
+    },
+    {
+      "part": "오류와 함정",
+      "questions": [
+        {
+          "id": "e1",
+          "q": "`function receipt(...menus, name)`처럼 나머지 매개변수를 맨 뒤가 아닌 곳에 적으면 어떻게 되나요?",
+          "choices": [
+            "마지막 인자가 `name`에 들어가요",
+            "`SyntaxError: Rest parameter must be last formal parameter` 오류가 나요",
+            "`name`이 `undefined`가 돼요"
+          ],
+          "answer": 1,
+          "explain": "나머지 매개변수(`...menus`)는 항상 매개변수 목록의 맨 뒤에만 적을 수 있어요.",
+          "page": 24
+        },
+        {
+          "id": "e2",
+          "q": "`const base = { menu: \"라떼\", extra: { syrup: 0 } }; const mine = { ...base }; mine.extra.syrup = 2;`를 실행하면 `base.extra.syrup`은 무엇이 되나요?",
+          "choices": [
+            "`0`",
+            "`undefined`",
+            "`2` (펼치기는 한 겹만 복사해서 안쪽 객체 `extra`는 같이 바뀌어요)"
+          ],
+          "answer": 2,
+          "explain": "`{ ...base }`는 겉 한 겹만 복사해요. 안쪽 객체까지 따로 두려면 `extra: { ...base.extra }`처럼 안쪽도 펼쳐야 해요.",
+          "page": 25
+        },
+        {
+          "id": "e3",
+          "q": "`order.qty || order.count ?? 1`처럼 `||`와 `??`를 괄호 없이 섞어 쓰면 어떻게 되나요?",
+          "choices": [
+            "`SyntaxError`가 나요. 괄호로 묶어 순서를 정해야 해요",
+            "왼쪽부터 차례로 계산돼요",
+            "`??`가 먼저 계산돼요"
+          ],
+          "answer": 0,
+          "explain": "자바스크립트는 `||`와 `??`를 괄호 없이 섞는 것을 문법 오류로 막아요.",
+          "page": 27
+        }
+      ]
+    },
+    {
+      "part": "실제 상황",
+      "questions": [
+        {
+          "id": "a1",
+          "q": "회원 명단에서 `m.phone ?? \"미등록\"`과 `m.address?.city ?? \"-\"`를 같이 썼을 때 `{ name: \"바다\", phone: null }`은 어떻게 나오나요?",
+          "choices": [
+            "전화는 `null`, 도시는 `undefined`",
+            "전화는 `\"미등록\"`, 도시는 `\"-\"`",
+            "`TypeError`로 멈춰요"
+          ],
+          "answer": 1,
+          "explain": "`phone`이 `null`이라 `??`가 `\"미등록\"`을 채우고, `address`가 없어 `?.`가 `undefined`를 돌려준 뒤 `??`가 `\"-\"`를 채워요.",
+          "page": 29
+        },
+        {
+          "id": "a2",
+          "q": "`function pay(coupon, ...prices)` 안에서 할인율을 `const rate = coupon?.rate ?? 0;`으로 구할 때, `pay({ rate: 0 }, 4500, 5000)`과 `pay(null, 4500, 5000)`에서 `rate`는 각각 무엇인가요?",
+          "choices": [
+            "둘 다 `0`이에요",
+            "`0`과 `undefined`예요",
+            "`undefined`와 `0`이에요"
+          ],
+          "answer": 0,
+          "explain": "`{ rate: 0 }`에서는 `0`이 그대로 쓰이고, `null`에서는 `coupon?.rate`가 `undefined`가 되어 `?? 0`으로 `0`이 들어가요.",
+          "page": 30
+        }
+      ]
+    }
+  ]
+}

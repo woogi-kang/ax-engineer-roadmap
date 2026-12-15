@@ -1,0 +1,180 @@
+{
+  "parts": [
+    {
+      "part": "왜 필요한가",
+      "questions": [
+        {
+          "id": "w1",
+          "q": "92의 코드에서 서버 응답이 3초 늦어질 때, 손님 화면에 3초 동안 엉뚱하게 \"찾는 메뉴가 없어요\"가 뜨는 까닭은 무엇인가요?",
+          "choices": [
+            "3초가 지나면 서버가 자동으로 빈 배열을 보내기 때문이에요",
+            "답이 오기 전에는 `menus`가 빈 배열 `[]`이라서 `shown.length === 0` 조건이 참이 되기 때문이에요",
+            "검색창에 공백이 들어가기 때문이에요"
+          ],
+          "answer": 1,
+          "explain": "기다리는 중(`loading`)인지 정말 메뉴가 없는지 구분하지 않아서 빈 배열일 때 안내 문구가 떠요.",
+          "page": 3
+        },
+        {
+          "id": "w2",
+          "q": "서버에 데이터를 요청할 때 화면이 나눠서 보여 줘야 하는 세 상태는 무엇인가요?",
+          "choices": [
+            "저장, 삭제, 복사",
+            "열림, 닫힘, 품절",
+            "기다리는 중(`loading`), 성공(`menus`), 실패(`error`)"
+          ],
+          "answer": 2,
+          "explain": "요청을 보낸 직후의 기다리는 중, 응답을 잘 받은 성공, 서버 꺼짐·404 등의 실패 세 갈래로 화면을 나눠 안내해야 해요.",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "part": "loading state",
+      "questions": [
+        {
+          "id": "l1",
+          "q": "페이지가 열리자마자 메뉴를 불러오는 `loading` state의 처음 값으로 알맞은 것은 무엇인가요?",
+          "choices": [
+            "`useState(true)`",
+            "`useState(false)`",
+            "`useState(\"\")`"
+          ],
+          "answer": 0,
+          "explain": "화면이 열리자마자 서버에 물어보기 시작하므로 처음 값은 `true`로 두고, 답이 끝나면 `false`로 꺼요.",
+          "page": 6
+        },
+        {
+          "id": "l2",
+          "q": "`try / catch / finally` 없이 `setMenus(data)` 다음 줄에만 `setLoading(false)`를 두었을 때 서버가 꺼져 있으면 화면은 어떻게 되나요?",
+          "choices": [
+            "자동으로 오류 화면으로 바뀌어요",
+            "앞줄에서 멈춰 `setLoading(false)`에 닿지 못해서 끝까지 \"불러오는 중\" 화면에 갇혀요",
+            "메뉴 카드 4장이 그대로 보여요"
+          ],
+          "answer": 1,
+          "explain": "실패해도 기다림은 끝났으므로 `try / catch / finally`를 붙여 `finally`에서 `loading`을 꺼 줘야 해요.",
+          "page": 8
+        }
+      ]
+    },
+    {
+      "part": "try / catch / finally",
+      "questions": [
+        {
+          "id": "t1",
+          "q": "주소를 `/api/menu.json`으로 틀려 서버가 404를 돌려줬는데도 `fetch`는 오류로 던지지 않아요. 404나 500도 `catch`로 보내려면 어떻게 해야 하나요?",
+          "code": "const res = await fetch(\"/api/menus.json\");\nif (!res.ok) {\n  throw new Error(`서버 응답 오류: ${res.status}`);\n}",
+          "choices": [
+            "`res.status`를 `200`으로 바꿔요",
+            "`fetch`를 두 번 연속으로 불러요",
+            "`res.json()`을 부르기 전에 `if (!res.ok)`를 확인하고 `throw new Error(...)`를 던져요"
+          ],
+          "answer": 2,
+          "explain": "`fetch`는 404나 500도 응답이 왔다고 보고 그냥 지나가요. `res.ok`가 `false`일 때 직접 `throw`해야 `catch` 블록으로 넘어가요.",
+          "page": 12
+        },
+        {
+          "id": "t2",
+          "q": "`setLoading(false)`를 `try` 끝이 아니라 `finally` 블록에 적는 까닭은 무엇인가요?",
+          "choices": [
+            "요청이 성공하든 실패하든 마지막에 꼭 한 번 실행되어 `loading`을 안전하게 끌 수 있기 때문이에요",
+            "`finally` 안에서만 `useState`의 set 함수를 부를 수 있기 때문이에요",
+            "성공했을 때만 실행되기 때문이에요"
+          ],
+          "answer": 0,
+          "explain": "`try` 끝에만 두면 실패 시 영원히 로딩 상태가 되고, `try`와 `catch` 양쪽에 쓰면 중복돼요. `finally` 한 곳에 두는 것이 가장 안전해요.",
+          "page": 14
+        }
+      ]
+    },
+    {
+      "part": "수업에서 막혔던 곳",
+      "questions": [
+        {
+          "id": "b1",
+          "q": "아래 코드처럼 `async` 함수 바깥에서 `try { loadMenus(); } catch (err) { ... }`로 감쌌더니 502 오류가 나도 `catch`가 한 번도 안 불렸어요. 왜 그런가요?",
+          "code": "try {\n  loadMenus();\n} catch (err) {\n  setError(\"메뉴를 불러오지 못했어요\");\n}",
+          "choices": [
+            "`catch` 블록 안에서는 `setError`를 부를 수 없기 때문이에요",
+            "`loadMenus()`는 Promise만 돌려주고 즉시 끝나 `try` 블록이 이미 닫혀 버리고, 실제 오류는 한참 뒤 `await fetch`에서 터지기 때문이에요",
+            "`loadMenus` 함수 이름이 잘못되었기 때문이에요"
+          ],
+          "answer": 1,
+          "explain": "`try`는 `await`가 있는 줄을 직접 감싸야 기다리는 동안 열린 채로 오류를 잡아요. `try / catch / finally`를 `async function loadMenus()` 안쪽으로 옮겨야 해요.",
+          "page": 17
+        },
+        {
+          "id": "b2",
+          "q": "`try`가 오류를 잡도록 고치는 올바른 구조는 무엇인가요?",
+          "choices": [
+            "`useEffect(async () => { try { await fetch(...); } catch ... }, [])`",
+            "`try { useEffect(() => { ... }, []); } catch ...`",
+            "`useEffect(() => { async function loadMenus() { try { await fetch(...); } catch ... finally ... } loadMenus(); }, [])`"
+          ],
+          "answer": 2,
+          "explain": "`useEffect` 콜백 자체에는 `async`를 붙일 수 없어요. 안쪽에 `async function`을 만들고, 그 안의 `await` 둘레를 `try / catch / finally`로 감싸요.",
+          "page": 21
+        }
+      ]
+    },
+    {
+      "part": "오류와 함정",
+      "questions": [
+        {
+          "id": "e1",
+          "q": "`catch` 블록에서 `console.error(err)`만 적고 `setError(...)`를 빼먹으면 서버가 꺼졌을 때 손님 화면에는 어떻게 보이나요?",
+          "choices": [
+            "`error`가 계속 `null`이고 `menus`가 비어 있어서 \"찾는 메뉴가 없어요\"로 보여요",
+            "브라우저가 Console의 오류를 화면에 대신 그려 줘요",
+            "\"메뉴를 불러오는 중이에요\"가 계속 떠요"
+          ],
+          "answer": 0,
+          "explain": "개발자 도구 Console만 찍으면 손님은 이유를 몰라요. `catch` 안에서 `setError(\"메뉴를 불러오지 못했어요\")`를 꼭 불러야 오류 화면이 나와요.",
+          "page": 22
+        },
+        {
+          "id": "e2",
+          "q": "다시 시도 버튼을 눌러 새로 불러올 때 `loadMenus` 시작 부분에서 `setError(null)`을 빼먹으면 어떤 문제가 생기나요?",
+          "choices": [
+            "다시 시도 버튼이 눌리지 않아요",
+            "새로 불러오기에 성공해 메뉴 카드가 나와도 이전에 떠 있던 빨간 오류 안내 글이 함께 남아요",
+            "`loading`이 꺼지지 않아요"
+          ],
+          "answer": 1,
+          "explain": "다시 요청을 시작할 때는 `setLoading(true)`와 함께 `setError(null)`로 옛 오류를 비워 줘야 해요.",
+          "page": 23
+        }
+      ]
+    },
+    {
+      "part": "실제 상황",
+      "questions": [
+        {
+          "id": "r1",
+          "q": "오류 화면에 붙인 \"다시 시도\" 버튼을 눌렀을 때 `useEffect` 안의 `loadMenus`를 다시 실행하게 만드는 방법은 무엇인가요?",
+          "choices": [
+            "`useEffect`의 대괄호를 지워요",
+            "`window.close()`를 불러요",
+            "`tryCount` 숫자 state를 만들고 `useEffect(..., [tryCount])`로 연결한 뒤, 버튼 클릭 시 `setTryCount((c) => c + 1)`로 숫자를 올려요"
+          ],
+          "answer": 2,
+          "explain": "의존성 배열에 `[tryCount]`를 넣어 두면 버튼을 눌러 숫자가 바뀔 때마다 `useEffect`가 다시 실행되어 서버에 새로 요청해요.",
+          "page": 24
+        },
+        {
+          "id": "r2",
+          "q": "기다리는 중, 실패, 성공(결과 없음 포함) 세 화면이 서로 겹치지 않게 JSX 조건을 나누는 바른 모양은 무엇인가요?",
+          "choices": [
+            "`{loading && ...}`, `{error && ...}`, `{!loading && !error && shown.length === 0 && ...}`",
+            "세 안내 글을 조건 없이 나란히 적어요",
+            "`{loading || error}` 하나로 합쳐서 적어요"
+          ],
+          "answer": 0,
+          "explain": "로딩 중에는 로딩 안내, 실패 시에는 오류 안내와 다시 시도 버튼, 로딩도 오류도 아닐 때(`!loading && !error`)만 메뉴 목록이나 빈 결과 안내를 보여 줘요.",
+          "page": 26
+        }
+      ]
+    }
+  ]
+}

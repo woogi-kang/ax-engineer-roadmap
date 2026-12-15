@@ -1,0 +1,272 @@
+{
+  "parts": [
+    {
+      "part": "왜 필요한가",
+      "questions": [
+        {
+          "id": "w1",
+          "q": "109의 장바구니와 110의 주문 목록이 근본적으로 다른 점은 무엇인가요?",
+          "choices": [
+            "주문 목록은 배열이고 장바구니는 객체예요",
+            "장바구니는 내 브라우저가 주인이라 내가 담을 때만 바뀌지만, 주문 목록은 서버(`data/orders.json`)가 주인이라 화면에 있는 건 언제든 낡을 수 있는 사본이에요",
+            "장바구니는 서버에 저장되고 주문 목록은 `localStorage`에 저장돼요"
+          ],
+          "answer": 1,
+          "explain": "서버가 주인인 데이터는 다른 손님이나 바리스타가 바꿀 수 있어서 받는 중, 실패, 낡음, 다시 받기를 챙겨야 해요.",
+          "page": 4
+        },
+        {
+          "id": "w2",
+          "q": "`useEffect` + `fetch` + `setInterval`로 주문 목록을 직접 만들었을 때 생기는 부담으로 맞는 것은 무엇인가요?",
+          "choices": [
+            "`useEffect` 안에서는 `fetch`를 부를 수 없어요",
+            "`setInterval`은 5초 이상으로 설정할 수 없어요",
+            "상태 네 개와 `try`/`catch`/`finally`, `clearInterval` 정리를 매번 적어야 하고, 같은 데이터를 쓰는 컴포넌트가 늘면 요청도 중복돼요"
+          ],
+          "answer": 2,
+          "explain": "이 네 가지 일을 `useQuery` 한 번의 호출로 맡길 수 있어요.",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "part": "가장 작은 예제",
+      "questions": [
+        {
+          "id": "m1",
+          "q": "`app/providers.tsx`에서 `QueryClientProvider`를 따로 파일로 빼고 `app/layout.tsx`를 감싸는 까닭은 무엇인가요?",
+          "choices": [
+            "`layout.tsx`는 `metadata`를 내보내는 서버 컴포넌트 그대로 두고, `useState`와 `QueryClientProvider`처럼 브라우저에서 돌아야 하는 감싸개만 `'use client'`로 분리해요",
+            "`layout.tsx`에서는 `children`을 감쌀 수 없어서예요",
+            "`QueryClient`는 `providers.tsx`라는 파일 이름에서만 동작해서예요"
+          ],
+          "answer": 0,
+          "explain": "109의 `CartStoreProvider`도 `app/providers.tsx` 안으로 함께 모아 `layout.tsx`를 서버 컴포넌트로 유지해요.",
+          "page": 7
+        },
+        {
+          "id": "m2",
+          "q": "`useQuery({ queryKey: [\"orders\"], queryFn: fetchOrders, refetchInterval: 5000 })`에서 각 옵션의 역할로 맞는 것은 무엇인가요?",
+          "choices": [
+            "`queryKey`: API 주소, `queryFn`: 화면 컴포넌트, `refetchInterval`: 타임아웃 시간",
+            "`queryKey`: 캐시 칸 이름, `queryFn`: 데이터를 받는 함수, `refetchInterval`: 5초마다 다시 받기",
+            "`queryKey`: 정렬 순서, `queryFn`: 캐시 삭제 함수, `refetchInterval`: 재시도 횟수"
+          ],
+          "answer": 1,
+          "explain": "`queryFn`에는 괄호 없이 함수 이름(`fetchOrders`)만 넘기고, 언제 다시 받을지는 `useQuery`가 관리해요.",
+          "page": 8
+        }
+      ]
+    },
+    {
+      "part": "하나씩 보기",
+      "questions": [
+        {
+          "id": "d1",
+          "q": "`app/providers.tsx`에서 `new QueryClient()`를 그냥 부르지 않고 `useState(() => new QueryClient(...))`로 만드는 까닭은 무엇인가요?",
+          "choices": [
+            "`new QueryClient()`는 `useState` 안에서만 문법적으로 허용되기 때문이에요",
+            "`QueryClient`를 매번 새로 만들어야 최신 주문이 보이기 때문이에요",
+            "컴포넌트가 다시 그려질 때마다 새 보관함이 생겨 캐시가 비는 것을 막고, 파일 맨 위에 두어 서버에서 여러 손님이 공유하는 것도 막기 위해서예요"
+          ],
+          "answer": 2,
+          "explain": "109의 `CartStoreProvider`가 `useState(() => createCartStore())`로 store를 만든 것과 같은 이유예요.",
+          "page": 10
+        },
+        {
+          "id": "d2",
+          "q": "`fetchOrders` 안에서 `if (!res.ok) { throw new Error(...); }`를 꼭 적어야 하는 까닭은 무엇인가요?",
+          "choices": [
+            "`fetch`는 404나 500 응답에도 예외를 던지지 않는데, `useQuery`는 `queryFn`이 `throw`해야 실패(`isError`)로 알기 때문이에요",
+            "`throw`를 적지 않으면 `res.json()`이 실행되지 않기 때문이에요",
+            "`refetchInterval`이 동작하려면 `throw`가 필수이기 때문이에요"
+          ],
+          "answer": 0,
+          "explain": "`res.ok`를 확인해 직접 `throw`해야 실패 상태로 넘어가고 자동 재시도(`retry`)도 동작해요.",
+          "page": 12
+        },
+        {
+          "id": "d3",
+          "q": "`curl -s localhost:3000/orders`로 받은 첫 HTML에 주문 목록 대신 `주문을 불러오는 중이에요`만 들어 있는 까닭은 무엇인가요?",
+          "choices": [
+            "`/api/orders`가 `curl` 요청을 막아 뒀기 때문이에요",
+            "`useQuery`는 브라우저에서 JS가 실행된 뒤에 `/api/orders`를 받아 그리므로, 처음 HTML에는 `isPending` 화면만 들어가요",
+            "`data/orders.json`이 비어 있기 때문이에요"
+          ],
+          "answer": 1,
+          "explain": "검색에 나와야 하는 메뉴판은 서버 컴포넌트가, 열어 둔 채 계속 바뀌는 주문 현황은 `useQuery`가 잘 맞아요.",
+          "page": 15
+        }
+      ]
+    },
+    {
+      "part": "캐시와 다시 받기",
+      "questions": [
+        {
+          "id": "ca1",
+          "q": "`staleTime: 60 * 1000`(60초)이 설정되어 있고 `refetchInterval`은 없을 때, 10초 만에 다른 페이지에 갔다가 `/orders`로 돌아오면 어떻게 되나요?",
+          "choices": [
+            "돌아올 때마다 무조건 `/api/orders`를 다시 요청해요",
+            "60초가 지나면 화면이 비어 버려요",
+            "아직 신선(`fresh`)해서 서버에 묻지 않고 캐시를 바로 보여 줘요. 60초가 지난 뒤 돌아오면 낡은(`stale`) 것으로 보고 다시 받아요"
+          ],
+          "answer": 2,
+          "explain": "`staleTime`은 데이터를 얼마 동안 신선하다고 믿을지 정해요. `staleTime: 0`이면 돌아오자마자 다시 받아요.",
+          "page": 17
+        },
+        {
+          "id": "ca2",
+          "q": "같은 화면에 `OrderCount`와 `OrderBoard` 두 컴포넌트가 모두 `queryKey: [\"orders\"]`로 `useQuery`를 부르면 5초마다 `/api/orders` 요청은 몇 번 나가나요?",
+          "choices": [
+            "같은 `queryKey` 칸을 나눠 쓰므로 요청은 한 번만 나가요",
+            "컴포넌트가 둘이므로 두 번 나가요",
+            "두 컴포넌트가 충돌해 오류가 나요"
+          ],
+          "answer": 0,
+          "explain": "`useEffect`로 두 개를 만들면 매번 두 번씩 요청하지만, `useQuery`는 같은 키의 요청을 하나로 합쳐 써요.",
+          "page": 20
+        },
+        {
+          "id": "ca3",
+          "q": "주소를 `/api/order`로 잘못 적어 404가 났는데 `주문을 불러오지 못했어요` 문구가 약 7초 뒤에 뜨는 까닭은 무엇인가요?",
+          "choices": [
+            "`refetchInterval`이 5초라서 5초 뒤에 실패하기 때문이에요",
+            "TanStack Query가 실패하면 바로 포기하지 않고 기본으로 3번 더 재시도(약 1초, 2초, 4초 간격)한 뒤에 `isError`로 바꾸기 때문이에요",
+            "Next 서버가 404 응답을 7초 늦게 보내기 때문이에요"
+          ],
+          "answer": 1,
+          "explain": "잠깐 끊긴 네트워크에서는 재시도하면 성공하는 경우가 많아요. 횟수는 `retry` 옵션으로 바꿀 수 있어요.",
+          "page": 21
+        }
+      ]
+    },
+    {
+      "part": "Devtools",
+      "questions": [
+        {
+          "id": "dv1",
+          "q": "`<ReactQueryDevtools />`를 `app/providers.tsx`에 넣어 둔 채로 `npm run build` 뒤 배포해도 괜찮은 까닭은 무엇인가요?",
+          "choices": [
+            "손님도 캐시 상태를 볼 수 있으면 좋기 때문이에요",
+            "배포 서버에서는 자동으로 비밀번호가 걸리기 때문이에요",
+            "`NODE_ENV`가 `production`이면 아무것도 그리지 않고, 빌드 결과물(`.next/static`)에서도 Devtools 코드가 빠져서 가벼워요"
+          ],
+          "answer": 2,
+          "explain": "개발 서버(`npm run dev`)에서만 오른쪽 아래 로고가 보이고, `npm start`와 배포에서는 자동으로 빠져요.",
+          "page": 23
+        },
+        {
+          "id": "dv2",
+          "q": "개발 서버에서 ReactQueryDevtools 패널을 열었을 때 `[\"orders\"]` 칸에서 확인할 수 있는 정보로 맞는 것은 무엇인가요?",
+          "choices": [
+            "`fresh`/`stale` 상태, 이 칸을 보는 컴포넌트 수(`Observers`), 마지막 받은 시각, 담긴 데이터(`Data`)와 수동 `Refetch` 버튼",
+            "서버의 `.env.local` 비밀 키 목록",
+            "TypeScript 컴파일 오류 목록"
+          ],
+          "answer": 0,
+          "explain": "화면이 이상할 때 Devtools에서 캐시에 실제로 어떤 데이터가 들어 있고 신선한지 바로 확인할 수 있어요.",
+          "page": 22
+        }
+      ]
+    },
+    {
+      "part": "비교하기",
+      "questions": [
+        {
+          "id": "c1",
+          "q": "99의 서버 컴포넌트에서 데이터 받기와 110의 `useQuery`가 각각 더 잘 맞는 화면은 무엇인가요?",
+          "choices": [
+            "메뉴판은 `useQuery`, 주문 현황은 서버 컴포넌트",
+            "검색에 나와야 하고 열 때 한 번 보면 되는 메뉴판·소개는 서버 컴포넌트, 열어 둔 채 계속 바뀌는 주문 현황·카운터 화면은 `useQuery`",
+            "모든 화면을 무조건 `useQuery`로만 만들어요"
+          ],
+          "answer": 1,
+          "explain": "서버 컴포넌트는 첫 HTML에 내용이 들어 있고, `useQuery`는 열어 둔 동안 주기적으로 최신 상태를 따라와요.",
+          "page": 25
+        },
+        {
+          "id": "c2",
+          "q": "`useQuery`로 받아 온 주문 목록을 다시 Zustand store에 옮겨 담지 않는 까닭은 무엇인가요?",
+          "choices": [
+            "Zustand에는 배열을 저장할 수 없어서예요",
+            "한 앱에서 Zustand와 TanStack Query를 같이 설치할 수 없어서예요",
+            "주문 목록은 서버가 주인이라 언제든 낡을 수 있는데, Zustand에 옮겨 담으면 낡음과 다시 받기를 직접 챙겨야 해서 같은 일을 두 번 하게 돼요"
+          ],
+          "answer": 2,
+          "explain": "내 브라우저가 주인인 장바구니는 Zustand, 서버가 주인인 주문 목록은 TanStack Query에 나눠 맡겨요.",
+          "page": 26
+        }
+      ]
+    },
+    {
+      "part": "오류와 함정",
+      "questions": [
+        {
+          "id": "e1",
+          "q": "`app/layout.tsx`를 `Providers`로 감싸지 않고 `OrderBoard`를 열면 어떤 오류가 나나요?",
+          "choices": [
+            "`No QueryClient set, use QueryClientProvider to set one`",
+            "`Failed to parse URL from /api/orders`",
+            "`'data' is possibly 'undefined'`"
+          ],
+          "answer": 0,
+          "explain": "`useQuery`는 위쪽의 `QueryClientProvider`에서 캐시 보관함을 찾으므로 `layout.tsx`를 `Providers`로 감싸야 해요.",
+          "page": 27
+        },
+        {
+          "id": "e2",
+          "q": "`useQuery({ queryKey: \"orders\", ... })`처럼 `queryKey`를 문자열로 적거나, `if (isPending)` 확인 없이 `data.length`를 쓰면 각각 어떤 타입 오류가 나나요?",
+          "choices": [
+            "둘 다 오류가 나지 않고 정상 실행돼요",
+            "`queryKey`는 배열(`[\"orders\"]`)이어야 해서 `TS2769`, `data`는 받기 전에 `undefined`일 수 있어 `TS18048`이 나요",
+            "둘 다 `404 Not Found`가 나요"
+          ],
+          "answer": 1,
+          "explain": "`queryKey`는 배열로 적고, `if (isPending)`과 `if (isError)` 분기를 먼저 적어야 아래에서 `data`가 안전하게 좁혀져요.",
+          "page": 30
+        },
+        {
+          "id": "e3",
+          "q": "`async` 서버 컴포넌트 `app/orders/page.tsx`에서 브라우저용 `fetchOrders()`(`fetch(\"/api/orders\")`)를 바로 부르면 왜 `Failed to parse URL` 오류가 나나요?",
+          "choices": [
+            "`fetchOrders`에 `\"use client\"`가 빠져 있기 때문이에요",
+            "서버에서는 `async`/`await`를 못 쓰기 때문이에요",
+            "서버에는 현재 페이지 주소창이 없어 `/api/orders` 같은 짧은 주소를 완성하지 못하기 때문이에요"
+          ],
+          "answer": 2,
+          "explain": "계속 따라 받을 화면이면 클라이언트 컴포넌트의 `useQuery`에서, 서버에서 한 번 받을 거라면 서버 함수를 직접 불러요.",
+          "page": 29
+        }
+      ]
+    },
+    {
+      "part": "실제 상황",
+      "questions": [
+        {
+          "id": "s1",
+          "q": "카운터 태블릿에 `/orders`를 띄워 둘 때 화면 보호기나 다른 탭으로 넘어가면 안 되는 까닭은 무엇인가요?",
+          "choices": [
+            "기본 설정(`refetchIntervalInBackground: false`)에서는 탭이 뒤로 가면 주기적 받기를 멈췄다가 돌아올 때 다시 받기 때문이에요",
+            "탭이 뒤로 가면 `QueryClient`가 삭제되기 때문이에요",
+            "5초마다 화면이 강제 새로고침되기 때문이에요"
+          ],
+          "answer": 0,
+          "explain": "화면을 계속 보려면 탭이 뒤로 가지 않게 두거나 필요 시 `refetchIntervalInBackground: true`를 고려해요.",
+          "page": 31
+        },
+        {
+          "id": "s2",
+          "q": "`refetchInterval`을 1초(`1000`)로 무조건 짧게 잡지 않고 카운터는 5초(`5000`), 통계는 30초(`30000`)처럼 골라 쓰는 까닭은 무엇인가요?",
+          "choices": [
+            "TanStack Query가 5초보다 짧은 간격을 금지하기 때문이에요",
+            "간격이 1초면 화면 1대당 1시간에 3,600번 요청이 가고 화면이 10대면 10배가 되어, 늦어도 되는 시간과 서버 부담 사이에서 균형을 맞춰야 해요",
+            "1초마다 받으면 `staleTime`이 깨지기 때문이에요"
+          ],
+          "answer": 1,
+          "explain": "화면에 늦게 떠도 되는 시간과 서버 요청 수를 함께 계산해 적절한 간격을 골라요.",
+          "page": 32
+        }
+      ]
+    }
+  ]
+}

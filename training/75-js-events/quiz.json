@@ -1,0 +1,232 @@
+{
+  "parts": [
+    {
+      "part": "누르면 실행하기",
+      "questions": [
+        {
+          "id": "e1",
+          "q": "`button.addEventListener(\"click\", () => { ... });`에서 세 칸(점 앞, 첫 번째 인자, 두 번째 인자)이 각각 뜻하는 것은 무엇인가요?",
+          "choices": [
+            "대상(어디서), 이벤트 이름(무슨 일이 나면), 함수(무엇을)",
+            "이벤트 이름, 대상, CSS 클래스",
+            "함수, 대상, 기다릴 시간"
+          ],
+          "answer": 0,
+          "explain": "`대상.addEventListener(\"이벤트 이름\", 함수)` 모양으로 '이 버튼에서 click이 나면 이 함수를 불러 줘'라고 맡겨요.",
+          "page": 7
+        },
+        {
+          "id": "e2",
+          "q": "아래 코드를 브라우저에서 열었을 때, 아직 버튼을 누르지 않은 상태에서 Console에 찍히는 것은 무엇인가요?",
+          "code": "console.log(\"1. 시작\");\nbutton.addEventListener(\"click\", () => {\n  console.log(\"2. 눌렀어요\");\n});\nconsole.log(\"3. 끝\");",
+          "choices": [
+            "`1. 시작`, `2. 눌렀어요`, `3. 끝`",
+            "`1. 시작`, `3. 끝`",
+            "`1. 시작`만 찍히고 기다려요"
+          ],
+          "answer": 1,
+          "explain": "`addEventListener`는 함수를 맡기기만 하고 바로 다음 줄로 지나가요. 안쪽의 `2. 눌렀어요`는 버튼을 눌렀을 때 실행돼요.",
+          "page": 8
+        }
+      ]
+    },
+    {
+      "part": "클릭으로 화면 바꾸기",
+      "questions": [
+        {
+          "id": "c1",
+          "q": "더하기 버튼(`#add`)과 빼기 버튼(`#sub`) 두 개가 있을 때 각각 클릭 동작을 붙이는 방법은 무엇인가요?",
+          "choices": [
+            "버튼마다 `addEventListener(\"click\", ...)`를 따로 붙여요",
+            "하나의 `querySelector`에 두 id를 쉼표로 넣으면 자동으로 둘 다 붙어요",
+            "빼기 버튼에는 `removeEventListener`를 써요"
+          ],
+          "answer": 0,
+          "explain": "버튼이 둘이면 `addButton`과 `subButton`에 각각 `addEventListener`를 붙여 동작을 맡겨요.",
+          "page": 11
+        },
+        {
+          "id": "c2",
+          "q": "이름이 붙은 함수 `addOne`을 클릭 이벤트에 넘길 때 올바른 모양은 무엇인가요?",
+          "choices": [
+            "`addButton.addEventListener(\"click\", addOne());`",
+            "`addButton.addEventListener(\"click\", addOne);`",
+            "`addButton.addEventListener(\"click\", \"addOne\");`"
+          ],
+          "answer": 1,
+          "explain": "함수 자체를 맡겨야 하므로 괄호 `()` 없이 이름만 넘겨요.",
+          "page": 12
+        }
+      ]
+    },
+    {
+      "part": "이벤트 객체와 target",
+      "questions": [
+        {
+          "id": "t1",
+          "q": "브라우저가 이벤트 함수에 넣어 주는 `event` 객체에서 `event.type`과 `event.target`은 각각 무엇을 알려 주나요?",
+          "choices": [
+            "`event.type`은 누른 버튼 태그, `event.target`은 이벤트 이름",
+            "`event.type`은 파일 이름, `event.target`은 줄 번호",
+            "`event.type`은 일어난 이벤트 이름(예: `\"click\"`), `event.target`은 그 일이 일어난 태그 요소"
+          ],
+          "answer": 2,
+          "explain": "`event.type`은 무슨 일인지, `event.target`은 어느 태그에서 일어났는지 알려 줘요.",
+          "page": 13
+        },
+        {
+          "id": "t2",
+          "q": "같은 `.menu` 클래스를 가진 버튼 세 개를 한꺼번에 찾아 모두에게 클릭 이벤트를 붙일 때 쓰는 DOM 메서드는 무엇인가요?",
+          "choices": [
+            "`document.querySelectorAll(\".menu\")`",
+            "`document.querySelector(\".menu\")`",
+            "`document.createElement(\".menu\")`"
+          ],
+          "answer": 0,
+          "explain": "`querySelector`는 첫 번째 하나만 찾아요. 여러 개를 모두 찾아 `for...of`로 이벤트를 붙이려면 `querySelectorAll`을 써요.",
+          "page": 14
+        }
+      ]
+    },
+    {
+      "part": "입력과 보내기",
+      "questions": [
+        {
+          "id": "i1",
+          "q": "주문서 `<form>`의 `submit` 이벤트 안에서 첫 줄에 `event.preventDefault();`를 적는 이유는 무엇인가요?",
+          "choices": [
+            "입력 칸의 글자를 모두 지우기 위해서예요",
+            "`form`을 보낼 때 페이지가 새로 열리거나 이동하는 기본 동작을 막고 JS가 그 자리에서 처리하려고요",
+            "`required` 검사를 끄기 위해서예요"
+          ],
+          "answer": 1,
+          "explain": "`preventDefault()`가 없으면 폼을 보내자마자 페이지가 새로고침되어 JS로 바꾼 내용이 사라져요.",
+          "page": 17
+        },
+        {
+          "id": "i2",
+          "q": "`submit` 이벤트를 주문 버튼의 `click` 대신 `<form>`에 거는 이유로 맞는 것은 무엇인가요?",
+          "choices": [
+            "버튼에는 `addEventListener`를 쓸 수 없기 때문이에요",
+            "HTML `required` 검사를 통과해야 불리고, 버튼을 누르지 않고 Enter 키로 보내도 함께 동작하기 때문이에요",
+            "`form`에 걸면 `preventDefault()`를 안 써도 되기 때문이에요"
+          ],
+          "answer": 1,
+          "explain": "버튼 `click`은 빈칸이어도 불리지만 `form`의 `submit`은 입력 검사를 통과해야 불리고 Enter 키 제출도 처리해요.",
+          "page": 18
+        },
+        {
+          "id": "i3",
+          "q": "입력 칸(`<input>`)에 한 글자 칠 때마다 현재 적힌 글자를 읽으려면 어떤 이벤트와 속성을 쓰나요?",
+          "choices": [
+            "`\"click\"` 이벤트와 `textContent`",
+            "`\"submit\"` 이벤트와 `classList`",
+            "`\"input\"` 이벤트와 `value`"
+          ],
+          "answer": 2,
+          "explain": "`\"input\"` 이벤트는 칸에 한 글자 칠 때마다 불리고, 입력 칸 안의 글자는 `input.value`로 읽어요.",
+          "page": 19
+        }
+      ]
+    },
+    {
+      "part": "앞에서 배운 것과 비교",
+      "questions": [
+        {
+          "id": "p1",
+          "q": "HTML 태그에 `onclick=\"addOne()\"`을 직접 적는 대신 `main.js`에서 `addEventListener`를 쓰는 흐름과 연결되는 설명으로 맞는 것은 무엇인가요?",
+          "choices": [
+            "HTML은 뼈대, `main.js`는 동작으로 역할을 나누어 한곳에서 관리할 수 있어요",
+            "HTML의 `onclick`은 최신 브라우저에서 아예 동작하지 않아요",
+            "`onclick`을 쓰면 CSS가 적용되지 않아요"
+          ],
+          "answer": 0,
+          "explain": "`onclick`도 동작은 하지만 HTML과 JS를 분리해 `main.js`에 `addEventListener`로 모아 두는 편이 관리하기 좋아요.",
+          "page": 20
+        },
+        {
+          "id": "p2",
+          "q": "Node.js의 `node main.js`와 브라우저의 `main.js`(이벤트 사용)가 끝나는 시점의 차이는 무엇인가요?",
+          "choices": [
+            "둘 다 마지막 줄을 실행하면 즉시 끝나요",
+            "`node main.js`는 마지막 줄까지 실행하면 끝나지만, 브라우저의 `main.js`는 탭을 닫을 때까지 이벤트를 기다려요",
+            "브라우저의 `main.js`는 클릭을 한 번 받으면 끝나요"
+          ],
+          "answer": 1,
+          "explain": "브라우저에서 `addEventListener`로 함수를 맡겨 두면 탭을 닫을 때까지 사용자의 입력을 기다리며 반응해요.",
+          "page": 21
+        }
+      ]
+    },
+    {
+      "part": "오류와 함정",
+      "questions": [
+        {
+          "id": "f1",
+          "q": "`addButton.addEventListener(\"click\", addOne());`처럼 함수 뒤에 괄호를 붙이면 어떤 일이 일어나나요?",
+          "choices": [
+            "버튼을 누를 때마다 두 번씩 실행돼요",
+            "페이지를 열자마자 `addOne`이 한 번 실행되고, 그 뒤 버튼을 눌러도 늘어나지 않아요",
+            "`SyntaxError`가 나서 페이지가 안 열려요"
+          ],
+          "answer": 1,
+          "explain": "`addOne()`이 등록 시점에 바로 실행되어 버리고, 그 반환값(`undefined`)이 이벤트에 넘어가 클릭해도 아무 일이 안 일어나요.",
+          "page": 22
+        },
+        {
+          "id": "f2",
+          "q": "`addButton.addEventListener(\"onclick\", ...)`처럼 이벤트 이름을 잘못 적으면 어떻게 되나요?",
+          "choices": [
+            "오류 메시지 없이 아무 일도 일어나지 않아요",
+            "`ReferenceError`가 나요",
+            "`\"click\"`으로 자동 고쳐져서 동작해요"
+          ],
+          "answer": 0,
+          "explain": "이벤트 이름 오타(`onclick`, `Click` 등)는 오류가 나지 않아 찾기 어려워요. 소문자 `\"click\"`, `\"input\"`, `\"submit\"`인지 확인해요.",
+          "page": 24
+        },
+        {
+          "id": "f3",
+          "q": "`let count = 1;`에 `<input>`의 값 `\"2\"`를 `count = count + moreInput.value;`로 더하면 왜 `3`이 아니라 `12`가 되나요?",
+          "choices": [
+            "`count`가 문자열이기 때문이에요",
+            "`moreInput.value`는 숫자를 쳐도 늘 문자열이라서 `1 + \"2\"`가 이어 붙기 때문이에요",
+            "`addEventListener`가 두 번 불리기 때문이에요"
+          ],
+          "answer": 1,
+          "explain": "입력 칸의 `value`는 항상 문자열이에요. 숫자로 더하려면 `Number(moreInput.value)`로 바꿔야 해요.",
+          "page": 26
+        }
+      ]
+    },
+    {
+      "part": "실제 상황",
+      "questions": [
+        {
+          "id": "r1",
+          "q": "담기와 빼기가 되는 장바구니 코드에서 항목이 바뀔 때마다 `render()` 함수를 부르는 이유는 무엇인가요?",
+          "choices": [
+            "`cart` 배열이 바뀔 때마다 이름 목록과 합계를 다시 계산해 화면에 맞추려고요",
+            "페이지를 새로고침하려고요",
+            "파일에 JSON을 저장하려고요"
+          ],
+          "answer": 0,
+          "explain": "배열(`cart`)에 담거나 뺀 뒤 `map`과 `reduce`로 화면 글자를 갱신하는 일을 `render()` 함수 하나로 묶어 두면 편리해요.",
+          "page": 27
+        },
+        {
+          "id": "r2",
+          "q": "메뉴 검색 기능에서 `show(items)` 함수 맨 첫 줄에 `list.textContent = \"\";`를 적는 이유는 무엇인가요?",
+          "choices": [
+            "검색 입력 칸을 비우려고요",
+            "이전에 그려 둔 `<li>` 목록을 먼저 비우고, 걸러진 메뉴만 새로 붙이려고요",
+            "검색 결과가 없다는 오류를 내려고요"
+          ],
+          "answer": 1,
+          "explain": "`list.textContent = \"\";`로 기존 목록을 비우지 않으면 한 글자 칠 때마다 이전 검색 결과 아래에 새 `<li>`가 계속 쌓여요.",
+          "page": 29
+        }
+      ]
+    }
+  ]
+}

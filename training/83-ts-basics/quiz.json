@@ -1,0 +1,227 @@
+{
+  "parts": [
+    {
+      "part": "왜 TypeScript인가",
+      "questions": [
+        {
+          "id": "w1",
+          "q": "JS에서 `addShot(5000, \"500\")`이나 `latte.prcie * 2`를 실행했을 때 가장 위험한 점은 무엇인가요?",
+          "choices": [
+            "오류 없이 `5000500`이나 `NaN` 같은 틀린 값이 그대로 나오고 지나가요",
+            "컴퓨터가 바로 꺼져요",
+            "`node` 명령이 실행되지 않아요"
+          ],
+          "answer": 0,
+          "explain": "JS는 오류를 내지 않고 잘못된 값을 찍고 지나가거나, `if` 안의 오타처럼 그 줄이 실행될 때야 뒤늦게 터져요.",
+          "page": 3
+        },
+        {
+          "id": "w2",
+          "q": "TypeScript 파일(`.ts`)이 실행되는 과정으로 맞는 것은 무엇인가요?",
+          "choices": [
+            "브라우저와 Node가 타입 문법을 그대로 실행해요",
+            "타입으로 실행 전에 검사한 뒤, 실행할 때는 타입을 지운 JS를 Node나 브라우저가 실행해요",
+            "실행할 때마다 VS Code가 자동으로 코드를 지워요"
+          ],
+          "answer": 1,
+          "explain": "타입은 실행 전 검사에만 쓰이고 실행할 때는 지워져요. 그래서 실행 결과는 JS와 같아요.",
+          "page": 6
+        }
+      ]
+    },
+    {
+      "part": "검사하고 실행하기",
+      "questions": [
+        {
+          "id": "r1",
+          "q": "`npx tsc --noEmit main.ts` 명령이 하는 일은 무엇인가요?",
+          "choices": [
+            "`main.ts`를 바로 실행해서 결과를 출력해요",
+            "TypeScript 패키지를 삭제해요",
+            "JS 파일을 만들지 않고 타입 오류만 검사해요"
+          ],
+          "answer": 2,
+          "explain": "`--noEmit`은 `.js` 파일을 내보내지 않고 검사만 한다는 뜻이에요. 오류가 없으면 아무것도 출력하지 않고 조용히 끝나요.",
+          "page": 8
+        },
+        {
+          "id": "r2",
+          "q": "`main.ts`에 빨간 줄(타입 오류)이 있는 상태로 `node main.ts`를 실행하면 어떻게 되나요?",
+          "choices": [
+            "타입 검사 없이 타입을 지우고 그냥 실행해요",
+            "Node가 타입 검사를 해서 실행을 막아요",
+            "VS Code가 자동으로 오류를 고쳐서 실행해요"
+          ],
+          "answer": 0,
+          "explain": "검사와 실행은 따로예요. `node main.ts`는 빨간 줄이 있어도 검사 없이 실행하므로, 먼저 빨간 줄이나 `npx tsc --noEmit`으로 고쳐야 해요.",
+          "page": 9
+        },
+        {
+          "id": "r3",
+          "q": "`npx tsc main.ts`처럼 `--noEmit`을 빼고 실행하면 어떤 파일이 생기나요?",
+          "choices": [
+            "`package.json` 파일이 새로 생겨요",
+            "타입 표기가 지워진 `main.js` 파일이 생겨요",
+            "`main.ts` 원본이 지워져요"
+          ],
+          "answer": 1,
+          "explain": "`--noEmit`을 빼면 TypeScript 컴파일러(`tsc`)가 타입을 지운 순수 자바스크립트 파일 `main.js`를 만들어요.",
+          "page": 10
+        }
+      ]
+    },
+    {
+      "part": "값, 배열, 객체에 타입",
+      "questions": [
+        {
+          "id": "t1",
+          "q": "`let price = 5000;`처럼 값을 바로 넣은 변수에 `: number`를 적지 않고 `price = \"오천 원\";`을 쓰면 어떻게 되나요?",
+          "choices": [
+            "타입을 안 적었으니 오류가 안 나요",
+            "`5000`이 글자로 자동 변환돼요",
+            "TypeScript가 처음 값 `5000`을 보고 `number`로 알아내서 빨간 줄이 생겨요"
+          ],
+          "answer": 2,
+          "explain": "값을 바로 넣으면 TypeScript가 타입을 스스로 알아내요. 그래서 보통 변수에는 생략하고, 값이 나중에 들어오는 함수 매개변수나 빈 배열에 꼭 적어요.",
+          "page": 12
+        },
+        {
+          "id": "t2",
+          "q": "숫자만 담는 배열 `prices`의 타입을 바르게 적은 것은 무엇인가요?",
+          "choices": [
+            "`const prices: number[] = [];`",
+            "`const prices: [number] = [];`",
+            "`const prices: array = [];`"
+          ],
+          "answer": 0,
+          "explain": "배열은 칸에 들어갈 타입 뒤에 `[]`를 붙여 `number[]`처럼 적어요. 그러면 문자열을 `push`할 때 빨간 줄로 막아 줘요.",
+          "page": 13
+        },
+        {
+          "id": "t3",
+          "q": "`const mocha: { name: string; price: number } = { name: \"모카\" };`처럼 `price`를 빼먹으면 어떤 오류가 나나요?",
+          "choices": [
+            "`price`가 자동으로 `0`으로 채워져요",
+            "`Property 'price' is missing` 빨간 줄이 생겨요",
+            "오류 없이 통과해요"
+          ],
+          "answer": 1,
+          "explain": "객체 모양에 적어 둔 필수 키가 빠지면 `is missing` 오류로 바로 알려 줘요.",
+          "page": 14
+        }
+      ]
+    },
+    {
+      "part": "type과 interface",
+      "questions": [
+        {
+          "id": "i1",
+          "q": "아래 코드에서 `a.memo.length`에 빨간 줄이 생기는 까닭은 무엇인가요?",
+          "code": "type Order = {\n  menu: string;\n  qty: number;\n  memo?: string;\n};\nconst a: Order = { menu: \"라떼\", qty: 1 };\nconsole.log(a.memo.length);",
+          "choices": [
+            "`Order`의 `qty`가 숫자이기 때문이에요",
+            "`string`에는 `length` 속성이 없기 때문이에요",
+            "`memo?`는 없어도 되는 키라서 `undefined`일 수 있기 때문이에요"
+          ],
+          "answer": 2,
+          "explain": "`?`를 붙인 키는 생략할 수 있어 `undefined`일 가능성이 있어요. 꺼낼 때는 `??`나 `?.`로 없을 때를 챙겨야 해요.",
+          "page": 16
+        },
+        {
+          "id": "i2",
+          "q": "`type Size = \"S\" | \"M\" | \"L\";`로 타입을 정했을 때 `sizePrice(\"XL\")`를 호출하면 어떻게 되나요?",
+          "choices": [
+            "정해 둔 값에 없는 `\"XL\"`이라 빨간 줄이 생겨요",
+            "`\"XL\"`이 자동으로 `\"L\"`로 바뀌어요",
+            "글자이기만 하면 모두 통과해요"
+          ],
+          "answer": 0,
+          "explain": "`|`(또는)로 고를 수 있는 값을 정해 두면 정해진 값 밖의 오타나 잘못된 값을 실행 전에 잡아 줘요.",
+          "page": 17
+        },
+        {
+          "id": "i3",
+          "q": "`type`과 `interface`의 차이로 맞는 것은 무엇인가요?",
+          "choices": [
+            "`interface`는 `=`를 꼭 써야 하고 `type`은 `=`를 쓰지 않아요",
+            "객체 모양에 이름 붙이기는 둘 다 되지만, `\"S\" | \"M\" | \"L\"`처럼 고를 값 정하기는 `type`만 돼요",
+            "`interface`만 배열 타입 `Menu[]`에 쓸 수 있어요"
+          ],
+          "answer": 1,
+          "explain": "객체 모양을 정의할 때는 둘 다 쓸 수 있지만, 유니온(`\"S\" | \"M\" | \"L\"`)은 `type`만 가능해요. 한 프로젝트에서는 스타일을 하나로 맞춰 써요.",
+          "page": 18
+        }
+      ]
+    },
+    {
+      "part": "함수에 타입",
+      "questions": [
+        {
+          "id": "fn1",
+          "q": "`function total(price: number, qty: number): number`에서 괄호 뒤 `: number`는 무엇을 뜻하나요?",
+          "choices": [
+            "매개변수의 개수예요",
+            "함수를 호출할 수 있는 횟수예요",
+            "함수가 `return`으로 돌려줄 값의 타입이에요"
+          ],
+          "answer": 2,
+          "explain": "매개변수 뒤의 `: 타입`은 받는 값의 타입, 닫는 괄호 `)` 뒤의 `: 타입`은 돌려줄 값의 타입이에요.",
+          "page": 19
+        },
+        {
+          "id": "fn2",
+          "q": "`const menus: Menu[] = [...];`에서 `menus.filter((m) => !m.soldOut)`처럼 `m`에 타입을 안 적어도 되는 까닭은 무엇인가요?",
+          "choices": [
+            "TypeScript가 `menus`가 `Menu[]`인 것을 보고 `m`이 `Menu`라는 걸 스스로 알아내기 때문이에요",
+            "화살표 함수에는 타입을 적을 수 없기 때문이에요",
+            "`filter`는 타입 검사를 하지 않기 때문이에요"
+          ],
+          "answer": 0,
+          "explain": "`filter`, `map`, `reduce`에 넘긴 콜백의 매개변수는 배열의 타입을 보고 TypeScript가 자동으로 알아내요.",
+          "page": 21
+        }
+      ]
+    },
+    {
+      "part": "오류와 실제 상황",
+      "questions": [
+        {
+          "id": "e1",
+          "q": "`function addShot(price, shot)`처럼 매개변수에 타입을 안 적었더니 `Parameter 'price' implicitly has an 'any' type.` 빨간 줄이 생겼어요. 어떻게 고치나요?",
+          "choices": [
+            "함수 이름을 대문자로 바꿔요",
+            "`price: number, shot: number`처럼 매개변수 뒤에 타입을 적어요",
+            "`return` 줄을 지워요"
+          ],
+          "answer": 1,
+          "explain": "`any`는 아무 값이나 된다는 뜻이라 검사할 게 없어져요. 매개변수에는 꼭 `: number`처럼 타입을 적어요.",
+          "page": 24
+        },
+        {
+          "id": "e2",
+          "q": "`const order: Order = JSON.parse('{ \"menu\": \"라떼\", \"qty\": \"2\" }');`처럼 밖에서 들어온 JSON을 읽었는데 `order.qty + 1`이 `21`이 되었어요. TypeScript가 왜 못 잡았나요?",
+          "choices": [
+            "`Order`에 `qty`가 없기 때문이에요",
+            "TypeScript는 숫자 덧셈을 검사하지 않기 때문이에요",
+            "`JSON.parse`는 실행 중에 밖에서 들어온 문자열을 읽기 때문에, 실행 전 검사 단계에서는 `qty`가 글자인지 모르기 때문이에요"
+          ],
+          "answer": 2,
+          "explain": "타입은 실행할 때 지워지므로 `JSON.parse`처럼 밖에서 들어온 값은 `Number()`로 바꾸거나 직접 확인해야 해요.",
+          "page": 25
+        },
+        {
+          "id": "e3",
+          "q": "React 프로젝트(`my-cafe`)에서 빨간 줄이 있는데도 `npm run dev`가 화면을 띄웠어요. 타입 오류까지 꼭 검사해서 막아 주는 명령은 무엇인가요?",
+          "choices": [
+            "`npm run build`",
+            "`npm run dev`",
+            "`npm install`"
+          ],
+          "answer": 0,
+          "explain": "`npm run dev`는 빠른 개발을 위해 타입 검사를 하지 않아요. `npm run build`는 `tsc -b && vite build`를 실행해서 타입 오류가 있으면 빌드를 멈춰요.",
+          "page": 26
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "v": 1,
+  "kind": "react",
+  "source": "수업 코드 예제(브라우저 React 19 실행)",
+  "cells": [
+    {
+      "id": "r87a",
+      "page": 14,
+      "part": "2 · 배열을 map으로 그려요",
+      "title": "배열을 map으로 카드 그리기",
+      "goal": "menus 배열에 새 메뉴(예: { id: 5, name: \"콜드브루\", price: 5200 })를 한 줄 더하고 실행해 보세요. MenuCard 코드는 건드리지 않아도 카드가 하나 더 그려져요.",
+      "code": "type Menu = {\n  id: number;\n  name: string;\n  price: number;\n};\n\nconst menus: Menu[] = [\n  { id: 1, name: \"아메리카노\", price: 4500 },\n  { id: 2, name: \"라떼\", price: 5000 },\n  { id: 3, name: \"모카\", price: 5500 },\n  { id: 4, name: \"녹차\", price: 4800 },\n];\n\ntype MenuCardProps = {\n  name: string;\n  price: number;\n};\n\nfunction MenuCard({ name, price }: MenuCardProps) {\n  return (\n    <div className=\"rounded-lg border border-gray-200 bg-white p-3 shadow\">\n      <h2 className=\"text-lg font-bold text-gray-900\">{name}</h2>\n      <p className=\"mt-2 text-sm text-gray-600\">{price}원</p>\n    </div>\n  );\n}\n\nfunction App() {\n  return (\n    <section className=\"max-w-md flex flex-col gap-2\">\n      <h1 className=\"text-xl font-bold\">우리 카페 메뉴 ({menus.length}개)</h1>\n      {menus.map((m) => (\n        <MenuCard key={m.id} name={m.name} price={m.price} />\n      ))}\n    </section>\n  );\n}\n"
+    },
+    {
+      "id": "r87b",
+      "page": 18,
+      "part": "3 · key 제대로 쓰기",
+      "title": "key로 index와 id 비교하기",
+      "goal": "라떼 카드 입력 칸에 메모를 적은 뒤 \"맨 앞에 콜드브루 추가\"를 눌러 보세요. index 모드에서는 메모가 엉뚱한 카드에 남고, id 모드로 바꾸면 라떼를 따라가요.",
+      "code": "import { useState } from \"react\";\n\ntype Menu = { id: number; name: string };\n\nconst initialMenus: Menu[] = [\n  { id: 1, name: \"아메리카노\" },\n  { id: 2, name: \"라떼\" },\n  { id: 3, name: \"모카\" },\n];\n\nfunction App() {\n  const [menus, setMenus] = useState<Menu[]>(initialMenus);\n  const [useIndexKey, setUseIndexKey] = useState(true);\n  const [nextId, setNextId] = useState(4);\n\n  function addFront() {\n    setMenus([{ id: nextId, name: `콜드브루 #${nextId}` }, ...menus]);\n    setNextId(nextId + 1);\n  }\n\n  function reset() {\n    setMenus(initialMenus);\n    setNextId(4);\n  }\n\n  return (\n    <div className=\"max-w-md\">\n      <div className=\"flex flex-wrap gap-2 mb-3\">\n        <button\n          className=\"rounded bg-blue-600 px-3 py-1 text-sm text-white cursor-pointer\"\n          onClick={addFront}\n        >\n          맨 앞에 콜드브루 추가\n        </button>\n        <button\n          className=\"rounded border px-3 py-1 text-sm bg-gray-100 cursor-pointer\"\n          onClick={() => {\n            setUseIndexKey(!useIndexKey);\n            reset();\n          }}\n        >\n          현재 key: {useIndexKey ? \"index (함정)\" : \"m.id (권장)\"}\n        </button>\n      </div>\n      <div className=\"flex flex-col gap-2\">\n        {menus.map((m, index) => (\n          <div\n            key={useIndexKey ? index : m.id}\n            className=\"flex items-center justify-between gap-2 rounded border border-gray-200 bg-white p-2\"\n          >\n            <span className=\"font-semibold text-sm\">{m.name}</span>\n            <input\n              className=\"rounded border px-2 py-1 text-sm\"\n              placeholder=\"요청 메모 입력\"\n            />\n          </div>\n        ))}\n      </div>\n    </div>\n  );\n}\n"
+    },
+    {
+      "id": "r87c",
+      "page": 23,
+      "part": "4 · 골라서 그려요",
+      "title": "filter, &&, 삼항으로 품절 표시하기",
+      "goal": "\"품절 메뉴 숨기기\"를 눌러 filter로 라떼가 빠지는지 확인하고, 품절 카드에 && 배지와 삼항 안내 글이 어떻게 갈라지는지 살펴보세요.",
+      "code": "import { useState } from \"react\";\n\ntype Menu = {\n  id: number;\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n\nconst menus: Menu[] = [\n  { id: 1, name: \"아메리카노\", price: 4500, soldOut: false },\n  { id: 2, name: \"라떼\", price: 5000, soldOut: true },\n  { id: 3, name: \"모카\", price: 5500, soldOut: false },\n  { id: 4, name: \"녹차\", price: 4800, soldOut: false },\n];\n\nfunction MenuCard({ name, price, soldOut }: Omit<Menu, \"id\">) {\n  return (\n    <div className=\"rounded-lg border border-gray-200 bg-white p-3 shadow\">\n      <div className=\"flex items-center gap-2\">\n        <h2 className=\"text-base font-bold\">{name}</h2>\n        {soldOut && (\n          <span className=\"rounded-full bg-red-50 px-2 py-1 text-xs font-bold text-red-600\">\n            품절\n          </span>\n        )}\n      </div>\n      <p className=\"mt-2 text-sm text-gray-600\">{price}원</p>\n      {soldOut ? (\n        <p className=\"mt-2 text-sm font-medium text-gray-500\">오늘은 품절이에요</p>\n      ) : (\n        <button\n          className=\"mt-2 rounded bg-blue-600 px-3 py-1 text-sm text-white cursor-pointer\"\n          onClick={() => console.log(`${name} 담기`)}\n        >\n          담기\n        </button>\n      )}\n    </div>\n  );\n}\n\nfunction App() {\n  const [hideSold, setHideSold] = useState(false);\n  const list = hideSold ? menus.filter((m) => !m.soldOut) : menus;\n\n  return (\n    <section className=\"max-w-md flex flex-col gap-2\">\n      <label className=\"flex items-center gap-2 text-sm font-medium cursor-pointer\">\n        <input\n          type=\"checkbox\"\n          checked={hideSold}\n          onChange={(e) => setHideSold(e.target.checked)}\n        />\n        품절 메뉴 숨기기 (filter)\n      </label>\n      {list.map((m) => (\n        <MenuCard\n          key={m.id}\n          name={m.name}\n          price={m.price}\n          soldOut={m.soldOut}\n        />\n      ))}\n    </section>\n  );\n}\n"
+    },
+    {
+      "id": "r87d",
+      "page": 30,
+      "part": "5 · 오류와 함정",
+      "title": "&& 앞의 숫자 0 함정 고치기",
+      "goal": "\"−\" 버튼을 눌러 잔 수를 0으로 만들어 보세요. 왼쪽 칸에는 숫자 0이 그대로 찍히고, count > 0 &&로 쓴 오른쪽 칸은 깔끔하게 비어요.",
+      "code": "import { useState } from \"react\";\n\nfunction App() {\n  const [count, setCount] = useState(1);\n\n  return (\n    <div className=\"max-w-md\">\n      <div className=\"flex items-center gap-2 mb-3\">\n        <button\n          className=\"rounded border px-3 py-1 bg-gray-100 cursor-pointer\"\n          onClick={() => setCount((c) => Math.max(0, c - 1))}\n        >\n          −\n        </button>\n        <span className=\"font-bold\">장바구니: {count}잔</span>\n        <button\n          className=\"rounded border px-3 py-1 bg-gray-100 cursor-pointer\"\n          onClick={() => setCount((c) => c + 1)}\n        >\n          +\n        </button>\n      </div>\n      <div className=\"grid gap-2\">\n        <div className=\"rounded border border-red-300 bg-red-50 p-3\">\n          <p className=\"text-xs font-bold text-red-600 mb-2\">함정: count &amp;&amp; ...</p>\n          {count && <p className=\"text-sm\">담긴 메뉴가 {count}잔 있어요</p>}\n        </div>\n        <div className=\"rounded border border-gray-200 bg-green-50 p-3\">\n          <p className=\"text-xs font-bold text-green-600 mb-2\">해결: count &gt; 0 &amp;&amp; ...</p>\n          {count > 0 && <p className=\"text-sm\">담긴 메뉴가 {count}잔 있어요</p>}\n        </div>\n      </div>\n    </div>\n  );\n}\n"
+    },
+    {
+      "id": "r87e",
+      "page": 33,
+      "part": "6 · 실제 상황",
+      "title": "주문 가능한 메뉴 수 세기와 디저트 목록",
+      "goal": "각 메뉴의 \"품절 전환\"을 눌러 주문 가능한 메뉴 수가 바로 바뀌는지 확인해 보세요. desserts 배열에 디저트를 한 줄 더하면 아래 목록도 바로 늘어나요.",
+      "code": "import { useState } from \"react\";\n\ntype Menu = { id: number; name: string; price: number; soldOut: boolean };\n\nconst desserts = [\n  { id: 101, name: \"치즈케이크\", price: 6500 },\n  { id: 102, name: \"마들렌\", price: 3500 },\n];\n\nfunction App() {\n  const [menus, setMenus] = useState<Menu[]>([\n    { id: 1, name: \"아메리카노\", price: 4500, soldOut: false },\n    { id: 2, name: \"라떼\", price: 5000, soldOut: true },\n    { id: 3, name: \"모카\", price: 5500, soldOut: false },\n    { id: 4, name: \"녹차\", price: 4800, soldOut: false },\n  ]);\n\n  const availableCount = menus.filter((m) => !m.soldOut).length;\n\n  function toggleSoldOut(id: number) {\n    setMenus(menus.map((m) => (m.id === id ? { ...m, soldOut: !m.soldOut } : m)));\n  }\n\n  return (\n    <div className=\"max-w-md flex flex-col gap-3\">\n      <p className=\"rounded bg-amber-50 p-2 text-sm font-bold text-amber-600\">\n        주문 가능한 음료: {availableCount} / {menus.length}개\n      </p>\n      <div className=\"flex flex-col gap-2\">\n        {menus.map((m) => (\n          <div\n            key={m.id}\n            className=\"flex items-center justify-between rounded border border-gray-200 bg-white p-2\"\n          >\n            <span className={m.soldOut ? \"line-through text-gray-500\" : \"font-medium\"}>\n              {m.name} ({m.price}원)\n            </span>\n            <button\n              className=\"rounded border px-2 py-1 text-xs bg-gray-100 cursor-pointer\"\n              onClick={() => toggleSoldOut(m.id)}\n            >\n              {m.soldOut ? \"판매 재개\" : \"품절 전환\"}\n            </button>\n          </div>\n        ))}\n      </div>\n      <div className=\"rounded border border-gray-200 bg-gray-50 p-3\">\n        <h2 className=\"text-sm font-bold mb-2\">디저트 목록</h2>\n        <div className=\"flex flex-col gap-1\">\n          {desserts.map((d) => (\n            <p key={d.id} className=\"text-sm text-gray-700\">\n              {d.name} · {d.price}원\n            </p>\n          ))}\n        </div>\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

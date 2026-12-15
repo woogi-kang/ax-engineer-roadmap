@@ -8,7 +8,7 @@ import { useEffect, useRef, useState } from "react";
 type Props = {
   value: string;
   readOnly?: boolean;
-  lang: "python" | "sql" | "html";
+  lang: "python" | "sql" | "html" | "js" | "tsx";
   label: string;
   onChange: (v: string) => void;
   onRun: () => void;
@@ -20,6 +20,10 @@ async function loadLanguage(lang: Props["lang"]) {
   switch (lang) {
     case "html":
       return (await import("@codemirror/lang-html")).html();
+    case "js":
+      return (await import("@codemirror/lang-javascript")).javascript();
+    case "tsx":
+      return (await import("@codemirror/lang-javascript")).javascript({ jsx: true, typescript: true });
     case "python":
       return (await import("@codemirror/lang-python")).python();
     case "sql": {

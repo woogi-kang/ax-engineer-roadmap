@@ -1,0 +1,126 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "102-next-assets-env 덱의 터미널 화면",
+ "cells": [
+  {
+   "id": "s1-image-optimize",
+   "page": 9,
+   "title": "원본 사진 크기와 /_next/image WebP 응답 비교하기",
+   "part": "2. 이미지",
+   "steps": [
+    {
+     "cmd": "ls -lh public/images/mocha.jpg",
+     "cwd": "~/next-cafe",
+     "out": [
+      "-rw-r--r--  1 haneul  staff   2.0M Dec 14 14:10 public/images/mocha.jpg"
+     ]
+    },
+    {
+     "cmd": "curl -sI -H \"Accept: image/webp\" \"http://localhost:3000/_next/image?url=%2Fimages%2Fmocha.jpg&w=1080&q=75\" | grep -iE \"HTTP|content-type|content-length\"",
+     "cwd": "~/next-cafe",
+     "out": [
+      "HTTP/1.1 200 OK",
+      "content-type: image/webp",
+      "content-length: 6252"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2-remote-patterns",
+   "page": 12,
+   "title": "next.config.ts의 remotePatterns 설정 확인하기",
+   "part": "2. 이미지",
+   "steps": [
+    {
+     "cmd": "cat next.config.ts",
+     "cwd": "~/next-cafe",
+     "out": [
+      "import type { NextConfig } from \"next\";",
+      "",
+      "const nextConfig: NextConfig = {",
+      "  cacheComponents: true,",
+      "  images: {",
+      "    remotePatterns: [",
+      "      {",
+      "        protocol: \"https\",",
+      "        hostname: \"raw.githubusercontent.com\",",
+      "        pathname: \"/woogi-kang/**\",",
+      "      },",
+      "    ],",
+      "  },",
+      "};",
+      "",
+      "export default nextConfig;"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3-font-setup",
+   "page": 14,
+   "title": "next/font/google 적용과 className 확인하기",
+   "part": "3. 글꼴",
+   "steps": [
+    {
+     "cmd": "grep -nE \"next/font|className\" app/page.tsx app/layout.tsx",
+     "cwd": "~/next-cafe",
+     "out": [
+      "app/page.tsx:2:import { Jua } from \"next/font/google\";",
+      "app/page.tsx:12:      <h1 className={`text-4xl font-bold text-amber-900 ${jua.className}`}>",
+      "app/layout.tsx:2:import { Noto_Sans_KR } from \"next/font/google\";",
+      "app/layout.tsx:19:      <body className={`${notoSansKr.className} min-h-full flex flex-col`}>"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s4-env-local",
+   "page": 17,
+   "title": ".env.local과 process.env 사용처 확인하기",
+   "part": "4. 환경 변수",
+   "steps": [
+    {
+     "cmd": "cat .env.local",
+     "cwd": "~/next-cafe",
+     "out": [
+      "MENU_API_URL=http://localhost:8000",
+      "NEXT_PUBLIC_SHOP_PHONE=02-123-4567"
+     ]
+    },
+    {
+     "cmd": "grep -rn \"process.env\" data/ components/",
+     "cwd": "~/next-cafe",
+     "out": [
+      "data/menus.ts:15:  const res = await fetch(`${process.env.MENU_API_URL}/api/menus.json`);",
+      "components/Notice.tsx:8:  const res = await fetch(`${process.env.MENU_API_URL}/api/notice.json`);",
+      "components/CallButton.tsx:6:  const phone = process.env.NEXT_PUBLIC_SHOP_PHONE;"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s5-env-gitignore",
+   "page": 21,
+   "title": ".env.local은 무시하고 .env.example만 Git에 올리기",
+   "part": "4. 환경 변수",
+   "steps": [
+    {
+     "cmd": "git check-ignore -v .env.local",
+     "cwd": "~/next-cafe",
+     "out": [
+      ".gitignore:34:.env*\t.env.local"
+     ]
+    },
+    {
+     "cmd": "git status --short .env*",
+     "cwd": "~/next-cafe",
+     "out": [
+      "?? .env.example"
+     ]
+    }
+   ]
+  }
+ ]
+}

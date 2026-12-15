@@ -1,0 +1,160 @@
+{
+  "v": 1,
+  "kind": "js",
+  "source": "수업 코드 예제(브라우저 자바스크립트 실행)",
+  "cells": [
+    {
+      "id": "p1c1",
+      "chain": "p1c1",
+      "page": 6,
+      "title": "다섯 줄이 세 줄이 됐어요",
+      "part": "1. 왜 필요한가와 큰 그림",
+      "code": "for (let i = 1; i <= 5; i++) {\n  console.log(`${i}번 손님`);\n}",
+      "expect": [
+        "1번 손님",
+        "2번 손님",
+        "3번 손님",
+        "4번 손님",
+        "5번 손님"
+      ]
+    },
+    {
+      "id": "p2c1",
+      "chain": "p2c1",
+      "page": 11,
+      "title": "합계는 반복 앞에서 0으로 만들고 안에서 더해요",
+      "part": "2. for 자세히",
+      "code": "let total = 0;\nfor (let i = 1; i <= 10; i++) {\n  total += i;\n}\nconsole.log(`1부터 10까지 더하면 ${total}`);",
+      "expect": [
+        "1부터 10까지 더하면 55"
+      ]
+    },
+    {
+      "id": "p2c2",
+      "chain": "p2c2",
+      "page": 12,
+      "title": "반복 안에 if를 넣으면 맞는 것만 셀 수 있어요",
+      "part": "2. for 자세히",
+      "code": "let count = 0;\nfor (let n = 1; n <= 30; n++) {\n  if (n % 3 === 0) {\n    count++;\n  }\n}\nconsole.log(`3의 배수는 ${count}개`);",
+      "expect": [
+        "3의 배수는 10개"
+      ]
+    },
+    {
+      "id": "p3c1",
+      "chain": "p3c1",
+      "page": 14,
+      "title": "몇 번 돌지 모를 때 while을 써요",
+      "part": "3. while과 무한 반복",
+      "code": "let money = 10000;\nlet cups = 0;\nwhile (money >= 4500) {\n  money -= 4500;\n  cups++;\n}\nconsole.log(`${cups}잔, 남은 돈 ${money}원`);",
+      "expect": [
+        "2잔, 남은 돈 1000원"
+      ]
+    },
+    {
+      "id": "p3c2",
+      "chain": "p3c2",
+      "page": 15,
+      "title": "while은 먼저 묻고, do...while은 먼저 한 번 해요",
+      "part": "3. while과 무한 반복",
+      "code": "let money = 3000;\nwhile (money >= 4500) {\n  console.log(\"while: 한 잔 샀어요\");\n  money -= 4500;\n}\ndo {\n  console.log(\"do...while: 한 잔 샀어요\");\n  money -= 4500;\n} while (money >= 4500);",
+      "expect": [
+        "do...while: 한 잔 샀어요"
+      ]
+    },
+    {
+      "id": "p4c1",
+      "chain": "p4c1",
+      "page": 19,
+      "title": "break는 반복을 그 자리에서 끝내요",
+      "part": "4. 멈추기, 건너뛰기, 겹치기",
+      "code": "for (let cups = 1; cups <= 10; cups++) {\n  if (cups * 4500 > 20000) {\n    console.log(`${cups}잔이면 2만 원을 넘어요`);\n    break;\n  }\n  console.log(`${cups}잔: ${cups * 4500}원`);\n}",
+      "expect": [
+        "1잔: 4500원",
+        "2잔: 9000원",
+        "3잔: 13500원",
+        "4잔: 18000원",
+        "5잔이면 2만 원을 넘어요"
+      ]
+    },
+    {
+      "id": "p4c2",
+      "chain": "p4c2",
+      "page": 20,
+      "title": "continue는 이번 바퀴만 건너뛰고 다음 바퀴로 가요",
+      "part": "4. 멈추기, 건너뛰기, 겹치기",
+      "code": "for (let table = 1; table <= 6; table++) {\n  if (table === 4) {\n    continue;\n  }\n  console.log(`${table}번 테이블 안내`);\n}",
+      "expect": [
+        "1번 테이블 안내",
+        "2번 테이블 안내",
+        "3번 테이블 안내",
+        "5번 테이블 안내",
+        "6번 테이블 안내"
+      ]
+    },
+    {
+      "id": "p4c3",
+      "chain": "p4c3",
+      "page": 23,
+      "title": "안쪽 반복이 한 바퀴를 다 돌아야 바깥이 한 칸 가요",
+      "part": "4. 멈추기, 건너뛰기, 겹치기",
+      "code": "for (let dan = 2; dan <= 3; dan++) {\n  for (let i = 1; i <= 3; i++) {\n    console.log(`${dan} x ${i} = ${dan * i}`);\n  }\n}",
+      "expect": [
+        "2 x 1 = 2",
+        "2 x 2 = 4",
+        "2 x 3 = 6",
+        "3 x 1 = 3",
+        "3 x 2 = 6",
+        "3 x 3 = 9"
+      ]
+    },
+    {
+      "id": "p5c1",
+      "chain": "p5c1",
+      "page": 27,
+      "title": "for 머리에 const를 쓰면 한 번 돌고 TypeError가 나요",
+      "part": "5. 오류와 함정",
+      "code": "for (const i = 0; i < 3; i++) {\n  console.log(i);\n}",
+      "err": true,
+      "expect": [
+        "0",
+        "TypeError: Assignment to constant variable."
+      ]
+    },
+    {
+      "id": "p6c1",
+      "chain": "p6c1",
+      "page": 30,
+      "title": "예약 시간표: 점심시간은 건너뛰고, 붐비는 시간은 마감으로",
+      "part": "6. 실제 상황",
+      "code": "for (let hour = 9; hour < 18; hour++) {\n  if (hour === 12) {\n    console.log(`${hour}시 점심시간`);\n    continue;\n  }\n  if (hour >= 14 && hour < 16) {\n    console.log(`${hour}시 예약 마감`);\n  } else {\n    console.log(`${hour}시 예약 가능`);\n  }\n}",
+      "expect": [
+        "9시 예약 가능",
+        "10시 예약 가능",
+        "11시 예약 가능",
+        "12시 점심시간",
+        "13시 예약 가능",
+        "14시 예약 마감",
+        "15시 예약 마감",
+        "16시 예약 가능",
+        "17시 예약 가능"
+      ]
+    },
+    {
+      "id": "p6c2",
+      "chain": "p6c2",
+      "page": 31,
+      "title": "잔 수별 가격표: 4잔부터는 10% 할인해요",
+      "part": "6. 실제 상황",
+      "code": "const price = 4500;\nfor (let cups = 1; cups <= 6; cups++) {\n  let total = price * cups;\n  if (cups >= 4) {\n    total = total * 0.9;\n  }\n  console.log(`${cups}잔: ${total}원`);\n}",
+      "expect": [
+        "1잔: 4500원",
+        "2잔: 9000원",
+        "3잔: 13500원",
+        "4잔: 16200원",
+        "5잔: 20250원",
+        "6잔: 24300원"
+      ]
+    }
+  ]
+}

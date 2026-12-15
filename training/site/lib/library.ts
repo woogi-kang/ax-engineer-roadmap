@@ -141,7 +141,7 @@ export function caseDetail(id: string): CaseDetail {
   }
   let dashboard: string | undefined;
   const png = path.join(RM, dir, "artifacts/dashboard.png");
-  if (fs.existsSync(png)) dashboard = `data:image/png;base64,${fs.readFileSync(png).toString("base64")}`;
+  if (fs.existsSync(png)) dashboard = `/img/cases/${id}-dashboard.png`;
 
   const lib = library();
   return {
@@ -270,7 +270,6 @@ export const ORG_NAME: Record<string, string> = { "kr-gov.svg": "대한민국 �
 export const stageTone = (s: string) => (s === "operation" ? "ok" : s === "limited-operation" || s === "pilot" ? "ac" : "");
 /** 성과 검증 배지 색 */
 export const verifyTone = (v: string) => (v === "cross-checked" ? "ok" : v === "self-reported" ? "warn" : "");
-export const isPublicOrg = (org: string) => /위원회|교육부|노동부|Department|Bundesagentur|City|시$/.test(org.replace(/\s*\([^)]*\)\s*/g, ""));
 export type FailCase = {
   id: string;
   region: string;

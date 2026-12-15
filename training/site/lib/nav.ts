@@ -1,4 +1,5 @@
 // 왼쪽 목차와 찾기 창에 넘길 데이터를 만들어요(빌드할 때 한 번).
+import { advanced } from "./ax";
 import { load } from "./content";
 import { roadmap } from "./roadmap";
 import type { LogoKey } from "./logos";
@@ -28,7 +29,7 @@ export function navData(): NavData {
       const list = chapters.filter((c) => c.stageNo === s.no);
       return { no: s.no, title: s.title, logo: s.logo, area: s.areaTitle, areaStart: i === 0 || stages[i - 1].areaId !== s.areaId, chapters: list.map((c) => ({ href: `/chapters/${c.dir}/`, no: c.no, seq: c.seq, t: c.title })) };
     }),
-    tips: extras.length,
+    tips: extras.length + advanced.length,
     library: LIB_GROUP.map((k) => ({ key: k, title: LIB_NAME[k], icon: LIB_IC[k], href: LIB_HREF[k] })),
   };
 }

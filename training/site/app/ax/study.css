@@ -43,40 +43,25 @@
 .ax-check button { display: block; width: 100%; text-align: left; background: var(--card); color: var(--ink); border: 1px solid var(--line2); border-radius: var(--r-m); padding: var(--sp-3) var(--sp-4); margin-top: var(--sp-2); font-size: var(--fs-body); line-height: var(--lh-snug); }
 .ax-check button:hover { border-color: var(--ac); }
 .ax-check button[aria-pressed="true"] { background: var(--ac-s); border-color: var(--ac-line); color: var(--ac); }
+.ax-check button[data-state="correct"] { background: var(--ok-s); border-color: var(--ok); color: var(--ok); font-weight: var(--fw-semibold); }
+.ax-check button[data-state="wrong"] { background: var(--err-s); border-color: var(--err); color: var(--err); font-weight: var(--fw-semibold); }
 .ax-check [role="status"] { color: var(--sub); }
 .ax-check [role="status"] p { margin: var(--sp-3) 0 0; }
 .ax-check strong { color: var(--ink); }
+.ax-check [role="status"][data-state="correct"] strong { color: var(--ok); }
+.ax-check [role="status"][data-state="wrong"] strong { color: var(--err); }
+
+/* 설계 실습(/ax/lab/) 시나리오 버튼과 관찰 순서 */
+.ax-presets { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-3); }
+.ax-presets button { min-height: 36px; padding: var(--sp-1) var(--sp-3); border: 1px solid var(--line2); border-radius: var(--r-full); background: var(--card); color: var(--sub); font-size: var(--fs-ui); font-weight: var(--fw-medium); line-height: var(--lh-snug); }
+.ax-presets button:hover { border-color: var(--ac); color: var(--ink); }
+.ax-presets button[aria-pressed="true"] { background: var(--ac-s); border-color: var(--ac-line); color: var(--ac); font-weight: var(--fw-semibold); }
+.ax-guide { margin-top: var(--sp-8); max-width: var(--w-text); padding: var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-m); background: var(--card); }
+.ax-guide h2 { margin: 0 0 var(--sp-2); font-size: var(--fs-h3); }
+.ax-guide p { margin: 0 0 var(--sp-3); color: var(--sub); font-size: var(--fs-ui); }
+.ax-guide ol { margin: 0; padding-left: var(--sp-5); font-size: var(--fs-ui); line-height: var(--lh-body); }
+.ax-guide li + li { margin-top: var(--sp-2); }
 
 /* 이전·다음(.pn 공통 모양에 제목 줄만 맞춰요) */
 .ax-pager a { min-width: 0; overflow-wrap: anywhere; }
 .ax-pager b { display: block; margin-top: 3px; }
-
-/* ----- 예전 조각: components/AxCourseLinks.tsx(Entry, Sequence, PageLabel)를 쓰는 다른 화면이 아직 써요 ----- */
-.ax-study .course-link, .study-basics a { display: inline-flex; gap: 6px; align-items: center; font-size: var(--fs-ui); line-height: var(--lh-snug); font-weight: var(--fw-semibold); color: var(--ac); text-decoration: none; min-height: 44px; }
-.ax-study .course-link:hover, .study-basics a:hover, .study-sequence a:hover, .ax-study .study-label a:hover { text-decoration: underline; }
-.study-section { margin: var(--sp-14) 0 var(--sp-4); font-size: var(--fs-h2); line-height: var(--lh-tight); font-weight: var(--fw-bold); }
-.ax-study .study-section + p { margin-top: 0; color: var(--sub); }
-.study-list { border-block: 1px solid var(--line2); }
-.study-entry { display: flex; gap: var(--sp-4); padding: var(--sp-4) 2px; text-decoration: none; color: var(--ink); align-items: center; line-height: var(--lh-snug); }
-.study-entry + .study-entry { border-top: 1px solid var(--line); }
-.study-entry:hover strong { color: var(--ac); }
-.study-entry > svg:first-child { color: var(--mute); }
-.study-entry > svg:last-child { margin-left: auto; color: var(--mute); }
-.study-entry:hover > svg:last-child { color: var(--ac); }
-.study-no { font-family: var(--font-mono); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; color: var(--mute); white-space: nowrap; }
-.study-entry strong { font-size: var(--fs-body); font-weight: var(--fw-semibold); }
-.study-info { display: grid; gap: 2px; min-width: 0; }
-.study-info > span { color: var(--sub); line-height: var(--lh-snug); font-size: var(--fs-ui); }
-.study-actions, .study-files, .study-basics { display: flex; flex-wrap: wrap; align-items: center; gap: 6px var(--sp-5); margin-top: var(--sp-4); }
-.study-files { gap: var(--sp-3); }
-.study-label, .study-basics span { display: flex; align-items: center; gap: var(--sp-2); color: var(--mute); font-size: var(--fs-ui); font-weight: var(--fw-medium); }
-.study-label { margin-bottom: var(--sp-3); }
-.study-label a { text-decoration: none; }
-.study-sequence { display: flex; justify-content: space-between; align-items: flex-start; border-top: 1px solid var(--line2); padding-top: var(--sp-4); margin-top: var(--sp-10); gap: var(--sp-4); }
-.study-sequence a { display: flex; align-items: center; font-size: var(--fs-ui); font-weight: var(--fw-semibold); text-decoration: none; line-height: var(--lh-snug); gap: var(--sp-2); min-height: 44px; }
-.study-sequence a:first-child { color: var(--sub); }
-.study-sequence a:last-child { text-align: right; color: var(--ac); }
-@media (max-width: 680px) {
-  .study-entry { gap: var(--sp-3); }
-  .study-basics { column-gap: 14px; }
-}

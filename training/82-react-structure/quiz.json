@@ -1,0 +1,215 @@
+{
+  "parts": [
+    {
+      "part": "화면은 어디서 오나요",
+      "questions": [
+        {
+          "id": "w1",
+          "q": "브라우저에서 `Ctrl+U`(소스 보기)를 열면 `<div id=\"root\"></div>`가 비어 있는데, F12의 Elements에는 화면 내용이 다 있어요. 왜 그런가요?",
+          "choices": [
+            "소스 보기는 서버가 보낸 `index.html` 그대로이고, Elements는 JS(React)가 `#root`를 채운 뒤의 지금 DOM이기 때문이에요",
+            "소스 보기는 `src/App.tsx`의 오류를 숨기기 때문이에요",
+            "Elements는 `public` 폴더의 파일만 보여 주기 때문이에요"
+          ],
+          "answer": 0,
+          "explain": "처음 받은 `index.html`에는 빈 `#root`만 있어요. 그다음 `main.tsx`가 실행되어 `App`을 `#root` 안에 그려 넣은 결과가 Elements에 보여요.",
+          "page": 4
+        },
+        {
+          "id": "w2",
+          "q": "React 프로젝트에서 화면이 만들어지는 파일 순서로 맞는 것은 무엇인가요?",
+          "choices": [
+            "`App.tsx` → `index.html` → `main.tsx`",
+            "`index.html` → `src/main.tsx` → `src/App.tsx`",
+            "`package.json` → `vite.config.ts` → `index.html`"
+          ],
+          "answer": 1,
+          "explain": "`index.html`이 빈 `#root`를 두고 `main.tsx`를 부르면, `main.tsx`가 `#root`를 찾아 `App.tsx`의 `App`을 그려 넣어요.",
+          "page": 5
+        },
+        {
+          "id": "w3",
+          "q": "`my-cafe` 폴더 구조에서 우리가 가장 자주 고치는 코드와 그림이 들어 있는 폴더는 어디인가요?",
+          "choices": [
+            "`node_modules/`",
+            "`public/`",
+            "`src/`"
+          ],
+          "answer": 2,
+          "explain": "화면 코드(`App.tsx`), 스타일(`App.css`, `index.css`), 불러 쓸 그림(`src/assets/`)은 모두 `src/` 안에 있어요.",
+          "page": 6
+        }
+      ]
+    },
+    {
+      "part": "index.html → main.tsx → App.tsx",
+      "questions": [
+        {
+          "id": "f1",
+          "q": "`src/main.tsx`에서 `createRoot(document.getElementById('root')!).render(<App />)`가 하는 일은 74에서 배운 무엇과 비슷한가요?",
+          "choices": [
+            "`querySelector`로 자리를 찾고 `append`로 붙여 넣는 일을 한 번에 해요",
+            "`fetch`로 서버에 데이터를 보내는 일이에요",
+            "`localStorage`에 값을 저장하는 일이에요"
+          ],
+          "answer": 0,
+          "explain": "`getElementById('root')`로 `#root` 자리를 찾고, `render`가 `App`에 적힌 화면 전체를 한 번에 그려 넣어요.",
+          "page": 10
+        },
+        {
+          "id": "f2",
+          "q": "JSX가 HTML과 다른 점으로 바르게 짝지은 것은 무엇인가요?",
+          "choices": [
+            "`class` 대신 `className`을 쓰고, JS 값은 `{ }` 안에 넣어요",
+            "태그를 모두 대문자로 써야 하고, JS 값은 `$( )` 안에 넣어요",
+            "닫는 태그를 쓰지 않고, `style`만 쓸 수 있어요"
+          ],
+          "answer": 0,
+          "explain": "`class`는 자바스크립트에서 이미 쓰는 단어라 JSX에서는 `className`을 써요. 중괄호 `{count}` 안에는 JS 값이 들어가요.",
+          "page": 12
+        },
+        {
+          "id": "f3",
+          "q": "`src/index.css`와 `src/App.css`는 각각 어디에서 `import`해 어떤 범위를 꾸미나요?",
+          "choices": [
+            "둘 다 `index.html`에 `<link>`로 붙어요",
+            "`index.css`는 `main.tsx`에서 불러 페이지 전체를, `App.css`는 `App.tsx`에서 불러 App 안의 모양을 꾸며요",
+            "`App.css`가 페이지 전체를, `index.css`가 버튼 하나만 꾸며요"
+          ],
+          "answer": 1,
+          "explain": "React에서는 CSS도 `import`로 불러요. `main.tsx`가 부르는 `index.css`는 페이지 전체, `App.tsx`가 부르는 `App.css`는 App 화면을 맡아요.",
+          "page": 14
+        }
+      ]
+    },
+    {
+      "part": "나머지 폴더와 설정 파일",
+      "questions": [
+        {
+          "id": "o1",
+          "q": "그림 파일을 `src/assets/`에 둘 때와 `public/`에 둘 때의 차이는 무엇인가요?",
+          "choices": [
+            "`src/assets/`의 그림은 코드에서 `import`해 쓰고 빌드 시 이름 뒤에 글자가 붙지만, `public/`의 파일은 `/favicon.svg`처럼 이름 그대로 복사돼요",
+            "`public/`에 둔 파일은 브라우저에서 열 수 없어요",
+            "`src/assets/`에는 `.svg`만 넣을 수 있어요"
+          ],
+          "answer": 0,
+          "explain": "코드에서 `import heroImg from './assets/hero.png'`로 불러 쓸 그림은 `src/assets/`에, `favicon.svg`처럼 이름 그대로 써야 하는 파일은 `public/`에 둬요.",
+          "page": 15
+        },
+        {
+          "id": "o2",
+          "q": "`npm run build`를 실행하면 어떤 폴더에 배포용 완성본이 만들어지나요?",
+          "choices": [
+            "`node_modules/`",
+            "`public/`",
+            "`dist/`"
+          ],
+          "answer": 2,
+          "explain": "`npm run build`는 `tsc -b && vite build`를 실행해 브라우저가 바로 읽을 수 있는 완성본(HTML, CSS, JS)을 `dist/` 폴더에 만들어요.",
+          "page": 18
+        }
+      ]
+    },
+    {
+      "part": "비교",
+      "questions": [
+        {
+          "id": "cmp1",
+          "q": "74의 `~/js-web`과 82의 `~/my-cafe`를 비교할 때, 화면을 만드는 방법의 차이는 무엇인가요?",
+          "choices": [
+            "`js-web`은 `createElement`와 `append`로 태그를 붙이고, `my-cafe`는 `App`의 JSX를 `render`로 그려요",
+            "`js-web`은 `render`를 쓰고, `my-cafe`는 `index.html`에 메뉴를 직접 적어요",
+            "둘 다 Vite 서버로 5173번 포트에서 열어요"
+          ],
+          "answer": 0,
+          "explain": "하는 일은 같지만, `js-web`은 DOM 메서드로 직접 붙이고 `my-cafe`는 `App.tsx`의 JSX를 `render`로 그려 넣어요.",
+          "page": 19
+        },
+        {
+          "id": "cmp2",
+          "q": "브라우저가 최종적으로 읽는 파일 기준으로 `74 ~/js-web`과 `82 ~/my-cafe`의 차이는 무엇인가요?",
+          "choices": [
+            "`my-cafe`는 브라우저가 `.tsx`를 변환 없이 그대로 읽어요",
+            "`js-web`은 우리가 쓴 파일 그대로 읽고, `my-cafe`는 Vite가 JS로 바꾼 파일을 읽어요",
+            "`js-web`만 CSS 파일을 불러올 수 있어요"
+          ],
+          "answer": 1,
+          "explain": "`js-web`은 순수 HTML/CSS/JS라 Live Preview가 그대로 보내고, `my-cafe`는 Vite가 `.tsx`를 JS로 바꿔서 보내 줘요.",
+          "page": 19
+        }
+      ]
+    },
+    {
+      "part": "오류와 함정",
+      "questions": [
+        {
+          "id": "e1",
+          "q": "`index.html`의 `<div id=\"root\"><h1>오늘의 메뉴</h1></div>`처럼 `#root` 안에 글자를 적었는데 화면에 안 보여요. 왜 그런가요?",
+          "choices": [
+            "`h1` 태그는 `div` 안에 넣을 수 없기 때문이에요",
+            "React가 `#root` 안을 `App.tsx`의 내용으로 덮어쓰기 때문이에요",
+            "`index.html`을 저장하지 않았기 때문이에요"
+          ],
+          "answer": 1,
+          "explain": "오류 메시지도 없이 글자가 사라져요. 화면에 보여 줄 글자는 `index.html`이 아니라 `src/App.tsx`에 적어야 해요.",
+          "page": 20
+        },
+        {
+          "id": "e2",
+          "q": "아래 `App.tsx` 코드를 저장했더니 `Adjacent JSX elements must be wrapped in an enclosing tag.` 오류가 났어요. 어떻게 고치나요?",
+          "code": "function App() {\n  return (\n    <h1>우리 카페</h1>\n    <p>오늘의 메뉴</p>\n  );\n}\nexport default App;",
+          "choices": [
+            "`<h1>`과 `<p>`를 바깥 태그 하나(`<> </>` 등)로 감싸요",
+            "`export default App;`을 지워요",
+            "`return`을 두 번 나눠서 적어요"
+          ],
+          "answer": 0,
+          "explain": "JSX의 `return` 안에는 바깥 태그가 하나만 있어야 해요. `<>`와 `</>`(또는 `<main>`)로 두 태그를 감싸면 해결돼요.",
+          "page": 22
+        },
+        {
+          "id": "e3",
+          "q": "`index.html`을 탐색기에서 더블클릭해 `file://` 주소로 열면 왜 빈 화면이 나오나요?",
+          "choices": [
+            "파일로 연 페이지는 CORS 정책에 막혀 `/src/main.tsx`를 받을 수 없고 Vite 번역도 안 되기 때문이에요",
+            "`index.html`에 `<title>`이 빠졌기 때문이에요",
+            "`node_modules`가 지워졌기 때문이에요"
+          ],
+          "answer": 0,
+          "explain": "React 프로젝트는 파일을 더블클릭하지 말고 `npm run dev`가 알려 준 `http://localhost:5173/`으로 열어야 해요.",
+          "page": 24
+        }
+      ]
+    },
+    {
+      "part": "실제 상황",
+      "questions": [
+        {
+          "id": "r1",
+          "q": "브라우저 탭 이름(`우리 카페`)과 페이지 언어(`lang=\"ko\"`)를 바꾸려면 어느 파일을 고쳐야 하나요?",
+          "choices": [
+            "`src/App.tsx`",
+            "`index.html`",
+            "`package.json`"
+          ],
+          "answer": 1,
+          "explain": "화면 본문은 `src/App.tsx`에서 바꾸지만, 브라우저 탭 이름(`<title>`)과 문서 언어(`<html lang=\"ko\">`)는 `index.html`에서 바꿔요.",
+          "page": 27
+        },
+        {
+          "id": "r2",
+          "q": "Vite 개발 서버 포트를 기본 5173에서 3000으로 바꾸고 싶어요. 어느 파일을 고치나요?",
+          "choices": [
+            "`src/main.tsx`",
+            "`src/index.css`",
+            "`vite.config.ts`"
+          ],
+          "answer": 2,
+          "explain": "`vite.config.ts`에 `server: { port: 3000 }`을 넣으면 개발 서버가 3000번 포트에서 열려요.",
+          "page": 28
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "103-next-deploy 덱의 터미널 화면",
+ "cells": [
+  {
+   "id": "s1-prod-build",
+   "page": 6,
+   "title": "npm run build로 .next와 Route 표 확인하기",
+   "part": "2. 가장 작은 예제",
+   "steps": [
+    {
+     "cmd": "cd ~/next-cafe",
+     "out": []
+    },
+    {
+     "cmd": "npm run build",
+     "cwd": "~/next-cafe",
+     "out": [
+      "▲ Next.js 16.5.1 (Turbopack)",
+      "- Environments: .env.local",
+      "✓ Compiled successfully in 3.1s",
+      "  Finished TypeScript in 2.6s ...",
+      "✓ Generating static pages using 3 workers (15/15) in 555ms",
+      "",
+      "Route (app)                 Revalidate  Expire",
+      "┌ ○ /",
+      "├ ○ /about",
+      "├ ○ /api/menus                      1h      1d",
+      "├ ƒ /api/revalidate/menus",
+      "├ ○ /menu                           1h      1d",
+      "└ ◐ /menu/[id]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2-prod-start",
+   "page": 7,
+   "title": "npm start로 완성본 서버 켜기",
+   "part": "2. 가장 작은 예제",
+   "steps": [
+    {
+     "cmd": "npm start",
+     "cwd": "~/next-cafe",
+     "out": [
+      "▲ Next.js 16.5.1",
+      "- Local:         http://localhost:3000",
+      "- Network:       http://192.0.2.2:3000",
+      "✓ Ready in 77ms"
+     ]
+    },
+    {
+     "cmd": "curl -I http://localhost:3000/menu",
+     "cwd": "~/next-cafe",
+     "out": [
+      "HTTP/1.1 200 OK",
+      "Content-Type: text/html; charset=utf-8",
+      "X-Powered-By: Next.js"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3-git-ignore-check",
+   "page": 12,
+   "title": "GitHub에 올리기 전 무시 파일 확인하기",
+   "part": "4. Vercel에 올리기",
+   "steps": [
+    {
+     "cmd": "git check-ignore -v .env.local .next node_modules",
+     "cwd": "~/next-cafe",
+     "out": [
+      ".gitignore:34:.env*\t.env.local",
+      ".gitignore:17:/.next/\t.next",
+      ".gitignore:4:/node_modules\tnode_modules"
+     ]
+    },
+    {
+     "cmd": "git status --short",
+     "cwd": "~/next-cafe",
+     "out": [
+      "M  .gitignore",
+      "?? .env.example",
+      "?? components/",
+      "?? data/"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s4-push-deploy",
+   "page": 20,
+   "title": "git push로 Production과 Preview 배포 트리거하기",
+   "part": "5. push하면 다시 배포",
+   "steps": [
+    {
+     "cmd": "git add app/page.tsx && git commit -m \"feat: 영업시간을 8시부터 22시까지로\"",
+     "cwd": "~/next-cafe",
+     "out": [
+      "[main 8a4c21f] feat: 영업시간을 8시부터 22시까지로",
+      " 1 file changed, 1 insertion(+), 1 deletion(-)"
+     ]
+    },
+    {
+     "cmd": "git push origin main",
+     "cwd": "~/next-cafe",
+     "out": [
+      "To https://github.com/haneul/next-cafe.git",
+      "   3f1b902..8a4c21f  main -> main"
+     ]
+    },
+    {
+     "cmd": "git checkout -b new-menu && git push origin new-menu",
+     "cwd": "~/next-cafe",
+     "out": [
+      "Switched to a new branch 'new-menu'",
+      "To https://github.com/haneul/next-cafe.git",
+      " * [new branch]      new-menu -> new-menu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s5-prepush-check",
+   "page": 27,
+   "title": "push 전 타입 검사·린트·빌드 한 번에 확인하기",
+   "part": "8. 실제 상황",
+   "steps": [
+    {
+     "cmd": "npx tsc --noEmit",
+     "cwd": "~/next-cafe",
+     "out": []
+    },
+    {
+     "cmd": "npm run lint",
+     "cwd": "~/next-cafe",
+     "out": [
+      "> next-cafe@0.1.0 lint",
+      "> eslint"
+     ]
+    },
+    {
+     "cmd": "npm run build",
+     "cwd": "~/next-cafe",
+     "out": [
+      "▲ Next.js 16.5.1 (Turbopack)",
+      "✓ Compiled successfully in 2.9s",
+      "  Finished TypeScript in 2.4s ...",
+      "✓ Generating static pages using 3 workers (15/15) in 512ms"
+     ]
+    }
+   ]
+  }
+ ]
+}

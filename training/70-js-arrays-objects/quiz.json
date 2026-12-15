@@ -1,0 +1,214 @@
+{
+  "parts": [
+    {
+      "part": "배열 만들고 꺼내기",
+      "questions": [
+        {
+          "id": "a1",
+          "q": "`const menus = [\"아메리카노\", \"라떼\", \"모카\"];`에서 마지막 칸 `\"모카\"`를 꺼내는 방법으로 맞는 것은 무엇인가요?",
+          "choices": [
+            "`menus[menus.length - 1]`",
+            "`menus[menus.length]`",
+            "`menus[-1]`"
+          ],
+          "answer": 0,
+          "explain": "배열 번호는 0부터 시작해서 마지막 번호는 `menus.length - 1`이에요. `menus[3]`이나 `menus[-1]`은 `undefined`가 나와요.",
+          "page": 7
+        },
+        {
+          "id": "a2",
+          "q": "`const menus = [\"아메리카노\", \"라떼\", \"모카\"];` 뒤에 `menus[1] = \"바닐라라떼\";`와 `menus = [\"녹차\"];`를 각각 실행하면 어떻게 되나요?",
+          "choices": [
+            "둘 다 `TypeError`가 나요",
+            "`menus[1]`을 바꾸는 건 되고, `menus = [\"녹차\"]`로 배열 자체를 바꾸면 `TypeError`가 나요",
+            "둘 다 오류 없이 바뀌어요"
+          ],
+          "answer": 1,
+          "explain": "`const`로 만든 배열도 칸 안의 값은 바꿀 수 있지만, 변수 `menus`에 새 배열을 다시 넣는 건 막혀요.",
+          "page": 8
+        },
+        {
+          "id": "a3",
+          "q": "`menus` 배열에서 `\"녹차\"`가 없을 때 `menus.includes(\"녹차\")`와 `menus.indexOf(\"녹차\")`는 각각 무엇을 돌려주나요?",
+          "choices": [
+            "`false`와 `undefined`",
+            "`-1`과 `false`",
+            "`false`와 `-1`"
+          ],
+          "answer": 2,
+          "explain": "`includes()`는 있는지 없는지 `true`/`false`로, `indexOf()`는 위치를 숫자로 알려 주며 없으면 `-1`을 돌려줘요.",
+          "page": 10
+        }
+      ]
+    },
+    {
+      "part": "배열 돌기와 map, filter",
+      "questions": [
+        {
+          "id": "m1",
+          "q": "`const prices = [4500, 5000, 6500, 3000];`에서 모든 가격에 500원을 더한 새 배열을 만드는 코드는 무엇인가요?",
+          "choices": [
+            "`prices.map((p) => p + 500)`",
+            "`prices.filter((p) => p + 500)`",
+            "`prices.forEach((p) => p + 500)`"
+          ],
+          "answer": 0,
+          "explain": "`map`은 칸마다 함수를 실행해 바꾼 값으로 새 배열을 만들어요.",
+          "page": 13
+        },
+        {
+          "id": "m2",
+          "q": "`prices.filter((p) => p >= 5000).map((p) => p + 500)`을 `[4500, 5000, 6500, 3000]`에 실행하면 결과는 무엇인가요?",
+          "choices": [
+            "`[5000, 6500]`",
+            "`[5500, 7000]`",
+            "`[5000, 5500, 7000, 3500]`"
+          ],
+          "answer": 1,
+          "explain": "`filter`로 5000 이상인 `[5000, 6500]`만 먼저 고른 뒤, `map`으로 각 값에 500을 더해 `[5500, 7000]`이 돼요.",
+          "page": 15
+        }
+      ]
+    },
+    {
+      "part": "객체",
+      "questions": [
+        {
+          "id": "o1",
+          "q": "`const latte = { name: \"라떼\", price: 5000 };`과 `const key = \"price\";`가 있을 때 `latte[key]`와 `latte.key`의 결과는 각각 무엇인가요?",
+          "choices": [
+            "`5000`과 `5000`",
+            "`undefined`와 `5000`",
+            "`5000`과 `undefined`"
+          ],
+          "answer": 2,
+          "explain": "키 이름이 변수에 들어 있을 때는 대괄호 `latte[key]`를 써야 해요. `latte.key`는 문자 그대로 `\"key\"`라는 이름의 키를 찾아 `undefined`가 나와요.",
+          "page": 19
+        },
+        {
+          "id": "o2",
+          "q": "객체 `latte`에서 `name` 키를 지우는 문법으로 맞는 것은 무엇인가요?",
+          "choices": [
+            "`delete latte.name;`",
+            "`del latte.name;`",
+            "`latte.pop(\"name\");`"
+          ],
+          "answer": 0,
+          "explain": "파이썬은 `del d[\"name\"]`이지만 자바스크립트는 `delete latte.name;`을 써요.",
+          "page": 20
+        },
+        {
+          "id": "o3",
+          "q": "객체의 키와 값을 함께 돌 때 `for (const [name, price] of ...)`에 넣는 메서드는 무엇인가요?",
+          "choices": [
+            "`Object.keys(menu)`",
+            "`Object.entries(menu)`",
+            "`Object.values(menu)`"
+          ],
+          "answer": 1,
+          "explain": "`Object.entries(menu)`는 `[키, 값]` 짝의 배열을 돌려주므로 `for...of`로 키와 값을 같이 꺼내 쓸 수 있어요.",
+          "page": 22
+        }
+      ]
+    },
+    {
+      "part": "객체가 담긴 배열",
+      "questions": [
+        {
+          "id": "c1",
+          "q": "장바구니 객체 배열 `cart`를 터미널에서 보기 좋은 표 모양으로 출력하는 메서드는 무엇인가요?",
+          "choices": [
+            "`console.log(cart)`",
+            "`console.grid(cart)`",
+            "`console.table(cart)`"
+          ],
+          "answer": 2,
+          "explain": "`console.table(cart)`를 쓰면 객체 배열의 각 키를 열 이름으로 해서 표로 그려 줘요.",
+          "page": 25
+        },
+        {
+          "id": "c2",
+          "q": "`cart` 배열에서 메뉴 이름만 뽑은 배열을 만드는 코드는 무엇인가요?",
+          "choices": [
+            "`cart.map((item) => item.name)`",
+            "`cart.filter((item) => item.name)`",
+            "`cart.name`"
+          ],
+          "answer": 0,
+          "explain": "`cart`의 각 칸이 객체이므로 `map`으로 각 `item`에서 `item.name`을 꺼내 새 배열을 만들어요.",
+          "page": 26
+        }
+      ]
+    },
+    {
+      "part": "오류와 함정",
+      "questions": [
+        {
+          "id": "e1",
+          "q": "`const latte = { name: \"라떼\", price: 5000 };`에서 `latte.nmae`처럼 키 오타를 낸 뒤 `latte.nmae.length`를 읽으면 어떻게 되나요?",
+          "choices": [
+            "`0`이 나와요",
+            "`latte.nmae`가 `undefined`라서 `.length`를 읽는 줄에서 `TypeError`가 나요",
+            "`\"라떼\"`의 길이 `2`가 나와요"
+          ],
+          "answer": 1,
+          "explain": "없는 키는 오류 대신 `undefined`를 돌려주고, 그 `undefined`에 점(`.length`)을 찍는 다음 줄에서 `Cannot read properties of undefined` 오류가 나요.",
+          "page": 28
+        },
+        {
+          "id": "e2",
+          "q": "`prices.map((p) => { p + 500; })`의 결과 배열에는 어떤 값이 들어가나요?",
+          "choices": [
+            "500원씩 더해진 숫자들",
+            "원래 숫자 그대로",
+            "모든 칸이 `undefined`예요"
+          ],
+          "answer": 2,
+          "explain": "`map`의 화살표 함수에 중괄호 `{ }`를 썼으면 `return`을 꼭 적어야 해요. 빼먹으면 칸마다 `undefined`가 돌아와요.",
+          "page": 29
+        },
+        {
+          "id": "e3",
+          "q": "화살표 함수에서 객체 `{ price: p }`를 한 줄로 바로 돌려주려면 어떻게 감싸야 하나요?",
+          "choices": [
+            "`(p) => ({ price: p })`처럼 소괄호 `()`로 감싸요",
+            "`(p) => { price: p }` 그대로 써요",
+            "`(p) => [{ price: p }]`처럼 대괄호로 감싸요"
+          ],
+          "answer": 0,
+          "explain": "소괄호 없이 `{ price: p }`라고 쓰면 자바스크립트가 중괄호를 함수 본문으로 읽어요. 객체를 돌려줄 때는 `({ ... })`로 감싸야 해요.",
+          "page": 30
+        }
+      ]
+    },
+    {
+      "part": "실제 상황",
+      "questions": [
+        {
+          "id": "s1",
+          "q": "메뉴 배열에서 `soldOut`이 `false`인 주문 가능한 메뉴만 고르는 `filter` 조건은 무엇인가요?",
+          "choices": [
+            "`menus.filter((m) => m.soldOut)`",
+            "`menus.filter((m) => !m.soldOut)`",
+            "`menus.filter((m) => m.soldOut = false)`"
+          ],
+          "answer": 1,
+          "explain": "`soldOut`이 `false`일 때 `!m.soldOut`이 `true`가 되어 품절되지 않은 메뉴만 남아요.",
+          "page": 32
+        },
+        {
+          "id": "s2",
+          "q": "주문 목록 배열을 돌며 메뉴별 주문 수를 객체 `counts`에 셀 때 `if (name in counts)`는 무엇을 확인하나요?",
+          "choices": [
+            "그 메뉴 이름이 `counts` 객체에 이미 키로 있는지 확인해요",
+            "주문 수가 10개를 넘었는지 확인해요",
+            "`orders` 배열이 비어 있는지 확인해요"
+          ],
+          "answer": 0,
+          "explain": "이미 있는 키면 `counts[name] + 1`로 늘리고, 처음 나온 키면 `counts[name] = 1`로 새로 넣어요.",
+          "page": 33
+        }
+      ]
+    }
+  ]
+}

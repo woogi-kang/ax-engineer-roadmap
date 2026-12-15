@@ -12,14 +12,6 @@ import "./start.css";
 
 export const metadata: Metadata = { title: "시작하기", description: "AX 엔지니어 지망생, 업무에 AI 자동화를 쓰고 싶은 실무자, 개발자, 취업 준비생이 어디서 시작하면 좋을지 안내해요." };
 
-/** 이 사이트를 쓰는 사람. 각 줄은 그 사람이 먼저 볼 곳으로 이어져요. */
-const FOR = [
-  { href: "/roadmap/", title: "AX 엔지니어를 준비하는 분", sub: "이 직무가 하는 일부터 실무 프로젝트까지 다섯 단계로 따라가요." },
-  { href: "/start/#biz", title: "업무에 AI 자동화를 쓰고 싶은 실무자", sub: "기획, 마케팅, 운영, 고객 응대처럼 직군이 달라도 내 업무를 나누고 자동화할 범위부터 정해요." },
-  { href: "/start/#dev", title: "AI 기능을 맡게 된 개발자", sub: "이미 쓰는 코드 위에 AI 결과 평가, 승인 절차, 에이전트 운영을 더해요." },
-  { href: "/library/jobs/", title: "취업을 준비하는 분", sub: "실습 결과물을 포트폴리오로 쌓고, 회사들이 찾는 기술을 채용 현황에서 확인해요." },
-];
-
 type PathCfg = { start: number; route?: number; case?: string; topics: string[]; chapters: string[]; chaptersWhy?: string };
 const ENTRY = "learning-paths/entry-routes.md";
 
@@ -75,20 +67,11 @@ export default async function StartPage() {
     <div className="start-guide">
       <PageHead
         title="처음 오셨나요"
-        lede="업무에 AI를 붙여 반복되는 일을 자동화하는 법을 배우는 곳이에요. 직무 이해부터 실무 프로젝트까지 순서대로 정리했어요."
+        lede="업무에 AI를 붙여 반복되는 일을 자동화하는 법을 배우는 곳이에요. 지금 경험에 맞는 시작점을 고르면 첫 실습과 이어서 볼 강의를 바로 안내해요."
       />
-      <section className="sec st-for" aria-labelledby="for">
-        <h2 id="for">이런 분을 위해 만들었어요</h2>
-        <ul className="rows">
-          {FOR.map(({ href, title, sub }) => (
-            <Row key={href} href={href} title={title} sub={sub} />
-          ))}
-        </ul>
-      </section>
-
-      <section className="sec" aria-labelledby="where">
+      <section className="sec st-for" aria-labelledby="where">
         <h2 id="where">어디서 시작할까요</h2>
-        <p className="st-who">지금 내 상황에 맞는 항목을 고르면 첫 실습과 이어서 볼 강의를 안내해요.</p>
+        <p className="st-who">지금 내 상황과 가장 가까운 항목을 고르세요. 취업을 준비한다면 실습 결과물을 쌓고 <Link href="/library/jobs/">채용 현황</Link>에서 요구 기술을 함께 확인해요.</p>
         <ul className="rows st-pick" aria-label="시작점 선택">
           {START.map(({ key, href, label, hint }) => (
             <Row key={key} href={href} title={label} sub={hint} />
@@ -97,6 +80,23 @@ export default async function StartPage() {
         <p className="callout st-p1">
           어느 길이든 첫 실습은 같아요. <Link href="/roadmap/01-safe-assistant/">P1 · 안전한 보조 도구 →</Link>
         </p>
+      </section>
+
+      <section className="sec" aria-labelledby="how-connect">
+        <h2 id="how-connect">로드맵과 AX 엔지니어링 수업은 이렇게 이어져요</h2>
+        <p className="st-who">기준 문서를 차례로 확인하려면 로드맵을, 도해와 브라우저 실습으로 먼저 익히려면 AX 엔지니어링 수업을 열어요.</p>
+        <ul className="rows st-pick">
+          <Row
+            href="/roadmap/"
+            title="로드맵 · 5단계 기준 프레임워크"
+            sub="직무 이해, 기술 7영역, 업무 전환 8단계, 실습 프로젝트 5개, 업무 사례 15개와 통과 기준을 순서대로 정리해요."
+          />
+          <Row
+            href="/ax/"
+            title="AX 엔지니어링 · 도해·실습 중심 수업"
+            sub="로드맵 핵심 주제를 10개 도해 강의와 3개 실행 프로젝트, 기업 환경 설계 실습으로 브라우저에서 바로 따라 해요."
+          />
+        </ul>
       </section>
 
       {paths.map(({ key, c, st, s, row, det, detHtml, cs }) => (

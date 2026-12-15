@@ -1,0 +1,202 @@
+{
+  "parts": [
+    {
+      "part": "왜 부모가 갖나요",
+      "questions": [
+        {
+          "id": "w1",
+          "q": "`MenuCard` 안에 `qty` state를 두고 `Header`에서 `{qty}`를 쓰려고 하면 왜 `Cannot find name 'qty'` 오류가 나나요?",
+          "choices": [
+            "`MenuCard` 안의 state는 그 함수 안의 지역 변수라서 부모나 다른 컴포넌트(`Header`)가 볼 수 없기 때문이에요",
+            "`Header`에서는 중괄호 `{ }`를 쓸 수 없기 때문이에요",
+            "`qty`는 예약어이기 때문이에요"
+          ],
+          "answer": 0,
+          "explain": "자식 안에서 만든 state는 그 컴포넌트 밖에서 읽을 수 없어요. 여러 컴포넌트가 함께 보는 값은 공통 부모(`App`)에 둬야 해요.",
+          "page": 4
+        },
+        {
+          "id": "w2",
+          "q": "`App`이 `count`와 `handleAdd`를 갖고 있을 때, 데이터와 부탁(함수 호출)은 어떤 방향으로 흐르나요?",
+          "choices": [
+            "값도 부탁도 모두 자식에서 부모로 올라가요",
+            "값(`count`, `onAdd`)은 부모에서 자식으로 내려가고, 바꿔 달라는 부탁(`onAdd()`)은 자식에서 함수를 불러 위로 올라가요",
+            "`MenuCard`가 `Header`의 state를 직접 바꿔요"
+          ],
+          "answer": 1,
+          "explain": "값은 props로 아래로 내려가고, 자식은 넘겨받은 함수를 불러 부모의 state를 바꾸도록 알려요.",
+          "page": 5
+        },
+        {
+          "id": "w3",
+          "q": "`App`이 `MenuList`에 넘긴 `onAdd` 함수를 `MenuCard`까지 전달하려면 `MenuList`는 무엇을 해야 하나요?",
+          "choices": [
+            "아무것도 안 해도 `MenuCard`가 저절로 받아요",
+            "`MenuList` 안에 `handleAdd`를 똑같이 복사해요",
+            "`MenuList`가 `onAdd`를 props로 받아 `<MenuCard ... onAdd={onAdd} />`로 그대로 건네요"
+          ],
+          "answer": 2,
+          "explain": "가운데 컴포넌트인 `MenuList`도 `onAdd`를 props로 받아서 자식인 `MenuCard`에 `onAdd={onAdd}`로 그대로 넘겨줘야 해요.",
+          "page": 7
+        }
+      ]
+    },
+    {
+      "part": "함수를 props로 넘기기",
+      "questions": [
+        {
+          "id": "f1",
+          "q": "props 타입에 적은 `onAdd: () => void;`의 뜻으로 맞는 것은 무엇인가요?",
+          "choices": [
+            "넘겨받는 값도 없고 돌려주는 값도 없는 함수예요",
+            "숫자 하나를 받아 글자를 돌려주는 함수예요",
+            "빈 배열을 뜻해요"
+          ],
+          "answer": 0,
+          "explain": "`()` 안이 비어 있으면 인자가 없다는 뜻이고, `void`는 돌려주는 값이 없다는 뜻이에요.",
+          "page": 9
+        },
+        {
+          "id": "f2",
+          "q": "`<MenuList onAdd={handleAdd()} />`처럼 괄호를 붙여 넘기면 어떤 일이 생기나요?",
+          "choices": [
+            "버튼을 누를 때 `handleAdd`가 실행돼요",
+            "화면을 그리는 동안 `handleAdd`가 바로 실행되어 `Too many re-renders` 오류가 나요",
+            "아무 일도 안 일어나요"
+          ],
+          "answer": 1,
+          "explain": "함수를 넘길 때는 `onAdd={handleAdd}`처럼 괄호 없이 이름만 적어야 해요. 괄호를 붙이면 그리는 순간 바로 실행돼요.",
+          "page": 11
+        },
+        {
+          "id": "f3",
+          "q": "함수 props의 이름을 짓는 관례로 바르게 짝지은 것은 무엇인가요?",
+          "choices": [
+            "둘 다 반드시 `set~`으로 시작해야 해요",
+            "받는 쪽 props 이름은 `handle~`, 넘기는 부모 함수 이름은 `on~`",
+            "받는 쪽 props 이름은 `on~`(`onAdd`), 넘기는 부모 함수 이름은 `handle~`(`handleAdd`)"
+          ],
+          "answer": 2,
+          "explain": "자식이 받는 props는 `onAdd`, `onRemove`처럼 `on~`으로, 부모에서 만드는 함수는 `handleAdd`, `handleRemove`처럼 `handle~`로 짓는 약속을 써요.",
+          "page": 12
+        }
+      ]
+    },
+    {
+      "part": "값을 들고 부르기",
+      "questions": [
+        {
+          "id": "v1",
+          "q": "담기 버튼을 눌렀을 때 어느 메뉴인지 번호(`id`)를 들고 `onAdd`를 부르려면 버튼에 어떻게 적나요?",
+          "choices": [
+            "`onClick={() => onAdd(id)}`",
+            "`onClick={onAdd(id)}`",
+            "`onClick={onAdd}`"
+          ],
+          "answer": 0,
+          "explain": "`onClick={onAdd(id)}`는 그리는 동안 바로 실행돼요. 화살표 함수 `() => onAdd(id)`로 감싸야 누를 때까지 기다렸다가 `id`를 넣어 불러요.",
+          "page": 15
+        },
+        {
+          "id": "v2",
+          "q": "모카 카드(`id: 3`)의 담기 버튼을 한 번 눌렀을 때 일어나는 순서로 맞는 것은 무엇인가요?",
+          "choices": [
+            "`App`이 먼저 state를 바꾼 뒤 버튼이 눌려요",
+            "`MenuCard`의 `() => onAdd(3)` 실행 → `App`의 `handleAdd(3)` 실행 → state 변경 → React가 새 props로 다시 그리기",
+            "`MenuCard`가 직접 `App`의 `cart` 배열에 `push`해요"
+          ],
+          "answer": 1,
+          "explain": "카드는 받은 함수를 `id`와 함께 부르기만 하고, 실제 state 변경과 다시 그리기는 부모인 `App`에서 일어나요.",
+          "page": 16
+        }
+      ]
+    },
+    {
+      "part": "state는 누가 갖나요",
+      "questions": [
+        {
+          "id": "s1",
+          "q": "작은 카페 앱에서 장바구니(`cart`)는 `App`에 두고 검색어(`keyword`)는 `MenuList`에 그대로 두는 까닭은 무엇인가요?",
+          "choices": [
+            "문자열 state는 `App`에 둘 수 없기 때문이에요",
+            "`App`에는 state를 하나만 둘 수 있기 때문이에요",
+            "`cart`는 `Header`, `MenuList`, `Cart`가 같이 봐서 공통 부모인 `App`에 두고, `keyword`는 `MenuList`와 그 안의 `SearchBox`만 쓰기 때문이에요"
+          ],
+          "answer": 2,
+          "explain": "state는 그 값을 함께 보는 컴포넌트들을 모두 그리는 가장 가까운 부모에 둬요. 그래서 검색어는 `MenuList`에 그대로 둬요.",
+          "page": 19
+        },
+        {
+          "id": "s2",
+          "q": "69의 `setTimeout(sayDone, 2000)`, 75의 `btn.addEventListener(\"click\", addOne)`, 89의 `<MenuList onAdd={handleAdd} />`의 공통점은 무엇인가요?",
+          "choices": [
+            "셋 다 함수를 넘길 때 괄호 없이 이름만 넘겨서, 나중에 필요할 때 받은 쪽이 불러요",
+            "셋 다 React에서만 쓰는 문법이에요",
+            "셋 다 즉시 함수를 실행한 결과를 넘겨요"
+          ],
+          "answer": 0,
+          "explain": "콜백, DOM 이벤트, React 함수 props 모두 \"나중에 불러 줘\"라며 함수 이름만 괄호 없이 넘기는 같은 원리예요.",
+          "page": 20
+        }
+      ]
+    },
+    {
+      "part": "오류와 함정",
+      "questions": [
+        {
+          "id": "e1",
+          "q": "`MenuList`에서 `<MenuCard ... onClick={onAdd} />`처럼 `MenuCard` 태그에 `onClick`을 붙였더니 오류가 났어요. 왜 그런가요?",
+          "choices": [
+            "`MenuCard`에는 함수를 넘길 수 없기 때문이에요",
+            "`MenuCard`는 HTML `<button>`이 아니라 우리가 만든 컴포넌트라서 `MenuCardProps`에 적은 `onAdd` 이름으로 넘겨야 하기 때문이에요",
+            "`onAdd`는 대문자로 시작해야 하기 때문이에요"
+          ],
+          "answer": 1,
+          "explain": "내가 만든 컴포넌트 태그에 `onClick`을 붙여도 안쪽 버튼에 자동으로 전달되지 않아요. 타입에 약속한 이름(`onAdd`)으로 넘겨야 해요.",
+          "page": 23
+        },
+        {
+          "id": "e2",
+          "q": "`MenuCardProps`에 `onAdd: () => void;`라고 적어 둔 채로 `onClick={() => onAdd(id)}`라고 불렀더니 `Expected 0 arguments, but got 1` 오류가 났어요. 어떻게 고치나요?",
+          "choices": [
+            "`void`를 `number`로 바꿔요",
+            "`id`를 빼고 불러요",
+            "`onAdd: (id: number) => void;`로 타입에 매개변수를 적어요"
+          ],
+          "answer": 2,
+          "explain": "호출할 때 숫자 `id`를 넘기므로 props 타입도 `(id: number) => void`로 맞춰 줘야 해요.",
+          "page": 24
+        }
+      ]
+    },
+    {
+      "part": "실제 상황",
+      "questions": [
+        {
+          "id": "r1",
+          "q": "`Cart` 컴포넌트에서 항목 빼기 버튼과 비우기 버튼을 누르면 실제 장바구니 배열(`cart`)은 누가 바꾸나요?",
+          "choices": [
+            "`Cart`는 `onRemove(c.id)`와 `onClear`로 알리기만 하고, 부모인 `App`의 `handleRemove`와 `handleClear`가 `setCart`로 바꿔요",
+            "`Cart`가 직접 `items` 배열을 `splice`로 지워요",
+            "`Header`가 장바구니를 비워요"
+          ],
+          "answer": 0,
+          "explain": "`cart` state를 가진 부모 `App`이 `filter`로 빼거나 `setCart([])`로 비우는 함수를 만들어 `Cart`에 props로 내려 보내요.",
+          "page": 26
+        },
+        {
+          "id": "r2",
+          "q": "`MenuList`에서 `<SearchBox keyword={keyword} onSearch={setKeyword} />`처럼 `handle~` 함수를 따로 만들지 않고 `setKeyword`를 바로 넘겨도 되는 까닭은 무엇인가요?",
+          "choices": [
+            "`SearchBox`는 함수를 실행하지 않기 때문이에요",
+            "`setKeyword`도 `(text: string) => void` 모양의 함수라서 그대로 넘길 수 있기 때문이에요",
+            "`useState`의 set 함수는 `App`에서만 쓸 수 없기 때문이에요"
+          ],
+          "answer": 1,
+          "explain": "추가 계산 없이 새 문자열로 state만 바꾸면 될 때는 `setKeyword` 함수를 그대로 props로 넘겨도 돼요.",
+          "page": 27
+        }
+      ]
+    }
+  ]
+}

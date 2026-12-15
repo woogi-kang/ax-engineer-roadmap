@@ -5,6 +5,30 @@ import { ArrowRight, Cloud, FileText, MessageSquare, RotateCcw, Search, Server, 
 import styles from "./AxDesignLab.module.css";
 
 const initial = { draft: true, budget: 50, daily: 500, seconds: 3, personal: false, api: true, gpu: true };
+type Input = typeof initial;
+
+const presets: { label: string; values: Input }[] = [
+  {
+    label: "보안 우선 사내 문의",
+    values: { draft: true, budget: 50, daily: 500, seconds: 3, personal: true, api: false, gpu: true },
+  },
+  {
+    label: "저예산 파일럿",
+    values: { draft: true, budget: 10, daily: 100, seconds: 3, personal: false, api: true, gpu: false },
+  },
+  {
+    label: "고트래픽 자동화",
+    values: { draft: true, budget: 200, daily: 3000, seconds: 3, personal: false, api: true, gpu: true },
+  },
+  {
+    label: "개인정보 포함 초안",
+    values: { draft: true, budget: 50, daily: 500, seconds: 3, personal: true, api: true, gpu: false },
+  },
+];
+
+const sameInput = (a: Input, b: Input) =>
+  a.draft === b.draft && a.budget === b.budget && a.daily === b.daily &&
+  a.seconds === b.seconds && a.personal === b.personal && a.api === b.api && a.gpu === b.gpu;
 const switches = [
   ["personal", "개인정보 포함"],
   ["api", "외부 API 허용"],
@@ -94,6 +118,18 @@ export default function AxDesignLab() {
         <button className={styles.reset} type="button" onClick={() => setInput(initial)}>
           <RotateCcw size={15} aria-hidden="true" /> 초기화
         </button>
+      </div>
+      <div className="ax-presets" role="group" aria-label="상황 예시">
+        {presets.map((preset) => (
+          <button
+            key={preset.label}
+            type="button"
+            aria-pressed={sameInput(input, preset.values)}
+            onClick={() => setInput(preset.values)}
+          >
+            {preset.label}
+          </button>
+        ))}
       </div>
       <div className={styles.fields}>
         <label>

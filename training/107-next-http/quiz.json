@@ -1,0 +1,272 @@
+{
+  "parts": [
+    {
+      "part": "왜 필요한가",
+      "questions": [
+        {
+          "id": "w1",
+          "q": "106까지의 `next-cafe`에서 `POST /api/menus`와 `POST /api/orders`를 각각 보내면 어떤 상태 코드가 오나요?",
+          "choices": [
+            "둘 다 `200 OK`가 와요",
+            "`/api/menus`는 `GET`만 있어 `405 Method Not Allowed`, `/api/orders`는 `route.ts`가 없어 `404 Not Found`가 와요",
+            "둘 다 `500 Internal Server Error`가 와요"
+          ],
+          "answer": 1,
+          "explain": "파일은 있는데 해당 메서드 함수가 없으면 405, 아예 주소 파일이 없으면 404가 와요.",
+          "page": 3
+        },
+        {
+          "id": "w2",
+          "q": "키오스크나 다른 앱이 부를 쓰기 API를 Server Action 대신 Route Handler로 만드는 까닭은 무엇인가요?",
+          "choices": [
+            "Server Action은 JSON 파일을 쓸 수 없어서예요",
+            "Route Handler는 Zod 검사가 필요 없어서예요",
+            "Server Action은 함수 번호를 Next가 정하고 빌드마다 바뀔 수 있어 우리 앱 전용이지만, Route Handler는 우리가 주소와 메서드를 직접 정해 누구나 부를 수 있어요"
+          ],
+          "answer": 2,
+          "explain": "우리 앱 폼·버튼은 Server Action, 외부 앱이나 다른 화면이 부를 고정 주소는 Route Handler(`route.ts`)로 만들어요.",
+          "page": 4
+        }
+      ]
+    },
+    {
+      "part": "가장 작은 예제",
+      "questions": [
+        {
+          "id": "m1",
+          "q": "`curl`로 `GET /api/orders`를 보낼 때 `-i` 옵션을 붙이는 까닭은 무엇인가요?",
+          "choices": [
+            "JSON 본문뿐 아니라 상태 줄(`HTTP/1.1 200 OK`)과 응답 헤더(`content-type` 등)까지 함께 보기 위해서예요",
+            "POST 메서드로 자동 변환하기 위해서예요",
+            "응답을 파일로 저장하기 위해서예요"
+          ],
+          "answer": 0,
+          "explain": "`-i`를 빼면 본문 `[]`만 보이고, `-i`를 붙이면 상태 줄·헤더·빈 줄·본문을 한눈에 읽을 수 있어요.",
+          "page": 6
+        },
+        {
+          "id": "m2",
+          "q": "브라우저 Console에서 `POST /api/orders`로 아메리카노 2잔(4500원), 모카 1잔(5500원)을 보냈을 때 돌아오는 `res.status`와 `total`은 무엇인가요?",
+          "choices": [
+            "`200`과 `10000`",
+            "`201`과 `14500`",
+            "`204`와 `undefined`"
+          ],
+          "answer": 1,
+          "explain": "새로 만든 응답은 `201 Created`이고, 합계(`4500×2 + 5500 = 14500`)는 서버가 계산해 채워요.",
+          "page": 7
+        }
+      ]
+    },
+    {
+      "part": "하나씩 보기",
+      "questions": [
+        {
+          "id": "d1",
+          "q": "상태 코드의 첫 자리(`2xx`, `4xx`, `5xx`)로 어디를 고쳐야 하는지 판단하는 기준으로 맞는 것은 무엇인가요?",
+          "choices": [
+            "`2xx`는 서버 오류, `4xx`는 성공, `5xx`는 요청 잘못이에요",
+            "`4xx`와 `5xx`는 둘 다 네트워크가 끊긴 거예요",
+            "`2xx`는 성공, `4xx`는 보낸 쪽(요청) 잘못, `5xx`는 서버 코드 오류예요"
+          ],
+          "answer": 2,
+          "explain": "`200/201/204`는 성공, `400/404/405`는 요청 쪽 문제, `500`은 서버 코드 문제예요.",
+          "page": 10
+        },
+        {
+          "id": "d2",
+          "q": "`fetch(\"/api/orders/99\", { method: \"DELETE\" })`로 없는 주문을 지워 `404`가 왔을 때 `fetch`는 어떻게 동작하나요?",
+          "choices": [
+            "멈추지 않고 그대로 응답 객체를 돌려줘요. `res.ok`가 `false`인지 직접 확인해야 해요",
+            "자동으로 예외를 던져 `catch`로 넘어가요",
+            "자동으로 3번 재시도해요"
+          ],
+          "answer": 0,
+          "explain": "`fetch`는 서버에 닿지 못했을 때만 예외를 던지고, 400·404 응답에는 멈추지 않으므로 `if (!res.ok)`로 처리해요.",
+          "page": 13
+        },
+        {
+          "id": "d3",
+          "q": "`curl`에서 `PATCH`나 `DELETE` 요청을 보낼 때 꼭 적어야 하는 옵션은 무엇인가요?",
+          "choices": [
+            "`-d`만 적으면 자동으로 `PATCH`가 돼요",
+            "`-X PATCH`, `-X DELETE`처럼 `-X`로 메서드를 직접 적어요",
+            "`-i`를 적으면 자동으로 `DELETE`가 돼요"
+          ],
+          "answer": 1,
+          "explain": "`curl`은 기본이 `GET`, `-d`가 있으면 `POST`이므로 `PATCH`와 `DELETE`는 `-X`로 꼭 적어야 해요.",
+          "page": 14
+        }
+      ]
+    },
+    {
+      "part": "쓰기 API 만들기",
+      "questions": [
+        {
+          "id": "a1",
+          "q": "`POST /api/orders`에서 `const body = await request.json().catch(() => null);`처럼 `.catch(() => null)`을 붙이는 까닭은 무엇인가요?",
+          "choices": [
+            "응답을 자동으로 캐시하기 위해서예요",
+            "CORS 오류를 없애기 위해서예요",
+            "JSON이 아닌 잘못된 본문이 와도 `request.json()`이 500으로 터지지 않고 `null`이 돼 Zod가 `400`으로 답하게 해요"
+          ],
+          "answer": 2,
+          "explain": "잘못된 요청 본문은 보낸 쪽 실수이므로 500 대신 `400 Bad Request`로 답하는 게 맞아요.",
+          "page": 17
+        },
+        {
+          "id": "a2",
+          "q": "손님이 `POST /api/orders` 본문에 `{\"menuId\":4,\"qty\":1,\"price\":100}`처럼 가격 `100`을 몰래 보내도 주문이 `4800`원으로 저장되는 까닭은 무엇인가요?",
+          "choices": [
+            "Zod `z.object`가 스키마에 없는 `price` 칸을 버리고, 서버의 `addOrder`가 메뉴 데이터에서 진짜 이름과 가격을 채우기 때문이에요",
+            "브라우저가 전송 전에 `price`를 자동으로 지워 주기 때문이에요",
+            "`100`원이 최소 금액 미만이라 자동으로 `4800`원으로 올려 주기 때문이에요"
+          ],
+          "answer": 0,
+          "explain": "가격과 합계는 클라이언트가 보낸 값을 믿지 않고 서버가 메뉴에서 직접 채워야 해요.",
+          "page": 18
+        },
+        {
+          "id": "a3",
+          "q": "`DELETE /api/orders/[id]`에서 주문을 성공적으로 지웠을 때 `Response.json(...)` 대신 `new Response(null, { status: 204 })`를 돌려주는 까닭은 무엇인가요?",
+          "choices": [
+            "`Response.json`은 `DELETE` 함수에서 쓸 수 없기 때문이에요",
+            "`204 No Content`는 성공했고 돌려줄 본문이 없다는 뜻이기 때문이에요",
+            "`204`는 오류 코드라서예요"
+          ],
+          "answer": 1,
+          "explain": "`204`는 본문과 `content-type` 헤더가 없는 성공 응답이에요. 없는 번호라면 `404`를 돌려줘요.",
+          "page": 21
+        }
+      ]
+    },
+    {
+      "part": "Server Action도 POST",
+      "questions": [
+        {
+          "id": "sa1",
+          "q": "관리 화면에서 품절 버튼을 눌렀을 때 브라우저가 보내는 HTTP 요청의 모습으로 맞는 것은 무엇인가요?",
+          "choices": [
+            "`GET /api/toggleSoldOut/3`",
+            "`PATCH /admin`에 JSON 객체를 실어 보내요",
+            "`POST /admin`에 `Next-Action` 헤더(함수 번호)와 본문 `[3]`을 실어 보내요"
+          ],
+          "answer": 2,
+          "explain": "Server Action도 결국 `POST` 요청이에요. 같은 헤더와 본문으로 `curl`을 보내도 서버 입장에서는 똑같은 요청이에요.",
+          "page": 22
+        },
+        {
+          "id": "sa2",
+          "q": "JavaScript를 끄고 `/admin` 메뉴 추가 폼을 보냈을 때 요청의 `Content-Type`과 함수 번호가 실리는 자리는 어디인가요?",
+          "choices": [
+            "`multipart/form-data`와 폼 본문의 `$ACTION_1:0` 숨은 칸",
+            "`application/json`과 `Next-Action` 헤더",
+            "`text/plain`과 URL 쿼리 문자열"
+          ],
+          "answer": 0,
+          "explain": "JS가 없어도 브라우저가 기본 폼처럼 `POST`로 보내고, 응답으로 전체 HTML 페이지를 받아요.",
+          "page": 24
+        }
+      ]
+    },
+    {
+      "part": "비교하기",
+      "questions": [
+        {
+          "id": "c1",
+          "q": "Server Action과 Route Handler의 차이를 바르게 설명한 것은 무엇인가요?",
+          "choices": [
+            "Route Handler는 `GET`만 가능하고, 쓰기는 Server Action만 가능해요",
+            "Server Action은 우리 앱의 폼·컴포넌트용이고 Next가 주소·응답 형식을 정하며, Route Handler는 주소·메서드·JSON 응답을 우리가 정해 누구나 부를 수 있어요",
+            "Server Action은 HTTP 요청을 보내지 않고 함수만 직접 실행해요"
+          ],
+          "answer": 1,
+          "explain": "관리 화면은 Server Action 그대로 두고, 키오스크·주방 화면처럼 다른 곳에서도 부를 주문 기능은 `/api/orders` Route Handler로 만들어요.",
+          "page": 25
+        },
+        {
+          "id": "c2",
+          "q": "`fetch`와 참고로 소개한 `axios`의 가장 큰 차이 두 가지는 무엇인가요?",
+          "choices": [
+            "`axios`는 브라우저에 기본 내장돼 있어 설치가 필요 없어요",
+            "`fetch`는 `POST` 요청을 보낼 수 없어요",
+            "`axios`는 객체를 넘기면 `JSON.stringify`와 `Content-Type`을 대신 처리하고, 400·404 응답이 오면 예외를 던져 `catch`로 가요"
+          ],
+          "answer": 2,
+          "explain": "`fetch`는 설치가 필요 없고 요청 한 통의 구조가 그대로 보이지만 `JSON.stringify`와 `res.ok` 확인을 직접 적어야 해요.",
+          "page": 26
+        }
+      ]
+    },
+    {
+      "part": "오류와 함정",
+      "questions": [
+        {
+          "id": "e1",
+          "q": "`fetch(\"/api/orders\", { method: \"POST\", headers: { \"Content-Type\": \"application/json\" }, body: { customer: \"바다\", ... } })`처럼 `JSON.stringify`를 빠뜨리면 본문에 무엇이 가나요?",
+          "choices": [
+            "`[object Object]`라는 글자가 가서 서버가 `400`을 돌려줘요",
+            "자동으로 JSON 문자열이 가요",
+            "빈 문자열 `\"\"`이 가요"
+          ],
+          "answer": 0,
+          "explain": "`fetch`는 객체를 JSON으로 바꿔 주지 않고 글자로 바꿔 `[object Object]`가 돼요. `JSON.stringify`로 꼭 감싸야 해요.",
+          "page": 27
+        },
+        {
+          "id": "e2",
+          "q": "`DELETE /api/orders/1`의 `204` 응답에 습관처럼 `await res.json()`을 부르면 어떤 오류가 나나요?",
+          "choices": [
+            "`405 Method Not Allowed`",
+            "`SyntaxError: Unexpected end of JSON input` (읽을 본문이 비어 있어서예요)",
+            "`TypeError: GET/HEAD method cannot have body`"
+          ],
+          "answer": 1,
+          "explain": "`204` 응답은 본문이 없으므로 `res.status`나 `res.ok`만 확인하고 `res.json()`은 부르지 않아요.",
+          "page": 29
+        },
+        {
+          "id": "e3",
+          "q": "Route Handler의 `POST` 함수에서 `addOrder(...)` 뒤에 `return` 없이 `Response.json(order, { status: 201 });`만 적으면 어떤 일이 생기나요?",
+          "choices": [
+            "자동으로 `201`이 반환돼요",
+            "주문도 저장되지 않고 아무 일도 안 일어나요",
+            "`500 Internal Server Error`가 나지만, `addOrder`는 이미 실행돼 `orders.json`에는 주문이 저장돼 있어요"
+          ],
+          "answer": 2,
+          "explain": "500이 났다고 저장이 안 된 게 아니에요. 반드시 모든 분기에서 `return Response.json(...)`으로 응답을 돌려줘야 해요.",
+          "page": 30
+        }
+      ]
+    },
+    {
+      "part": "실제 상황",
+      "questions": [
+        {
+          "id": "s1",
+          "q": "`data/menus.json`을 편집기로 직접 열어 녹차의 `soldOut`을 `false`로 고쳤는데 `POST /api/orders`가 여전히 `400 녹차는 지금 품절이에요`를 돌려주는 까닭은 무엇인가요?",
+          "choices": [
+            "`getMenus()`가 1시간 캐시라 파일만 손으로 고친 것을 모르기 때문이에요. 관리 화면 버튼이나 `/api/revalidate/menus`로 캐시를 지워야 해요",
+            "`menus.json`은 서버를 다시 빌드해야만 읽히기 때문이에요",
+            "녹차는 주문 API에서 금지된 메뉴이기 때문이에요"
+          ],
+          "answer": 0,
+          "explain": "관리 화면의 품절 버튼은 `updateTag(\"menus\")`를 불러 바로 반영되지만, 파일을 직접 수정하면 캐시가 그대로 남아요.",
+          "page": 32
+        },
+        {
+          "id": "s2",
+          "q": "`data/orders.json`을 손으로 고치다 마지막 항목 뒤에 쉼표(`,`)를 남겨 `GET /api/orders`가 `500`을 냈을 때 원인을 가장 빨리 찾는 곳은 어디인가요?",
+          "choices": [
+            "브라우저의 Elements 탭",
+            "`npm run dev` 터미널의 `SyntaxError`와 `at getOrders (data/orders.ts:...)` 줄",
+            "`next.config.ts` 파일"
+          ],
+          "answer": 1,
+          "explain": "500은 서버 코드가 터진 것이므로 dev 터미널의 스택 추적(`at ...`)에서 어느 파일 몇째 줄인지 바로 확인해요.",
+          "page": 33
+        }
+      ]
+    }
+  ]
+}
