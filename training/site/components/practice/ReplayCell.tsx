@@ -161,6 +161,7 @@ export default function ReplayCell({ cell }: { cell: ReplayView }) {
                     setText(e.target.value);
                     setMiss(false);
                   }}
+                  placeholder="여기에 명령을 치고 Enter"
                   aria-label={`명령 ${passed + 1} 입력, Enter로 실행`}
                   autoCapitalize="off"
                   autoCorrect="off"

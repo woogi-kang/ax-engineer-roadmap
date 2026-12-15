@@ -68,11 +68,17 @@
   --ide-bg: #1e1e1e;
   --ide-head: #252526;
   --ide-line: #3c3c3c;
+  --ide-code: #2b2d30;
   --ide-mute: #9d9d9d;
+  --ide-gutter: #6e7681;
   --ide-sel: #264f78;
   --ide-now: #2a2d2e;
   --ide-prompt: #4ec9b0;
+  --ide-warn: #e2a64b;
   --ide-err: #f48771;
+  --ide-dot-r: #ff5f56;
+  --ide-dot-y: #ffbd2e;
+  --ide-dot-g: #27c93f;
   --syn-fg: #d4d4d4;
   --syn-kw: #569cd6;
   --syn-ctl: #c586c0;
@@ -84,6 +90,17 @@
   --syn-cm: #6a9955;
   --syn-pn: #d4d4d4;
   --syn-tag: #808080;
+  /* 슬라이드 재생 버튼과 직접 해 보기 그림 색 */
+  --play-bg: #ffffff;
+  --play-ink: #1d2330;
+  --play-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  --play-scrim: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0.3) 60%, rgba(0, 0, 0, 0.38) 100%);
+  --lab-pt: #d66b37;
+  --lab-ink: #1d2330;
+  --lab-margin: #31596a;
+  --lab-pad: #f3c387;
+  --lab-core-fg: #064f42;
+  --lab-core-bg: #c9eee1;
 }
 
 /* ===== 디자인 시스템 v1 (DESIGN.md) =====
