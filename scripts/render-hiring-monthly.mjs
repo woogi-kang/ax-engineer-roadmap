@@ -263,13 +263,18 @@ export function monthFiles() {
 }
 
 export const readmeMarkers = ["<!-- hiring-monthly:start -->", "<!-- hiring-monthly:end -->"];
-const readmes = { ko: "README.md", en: "en/README.md" };
+const readmeTargets = [
+  { language: "ko", file: "README.ko.md", linkPrefix: "" },
+  { language: "en", file: "README.md", linkPrefix: "en/" },
+  { language: "en", file: "en/README.md", linkPrefix: "" },
+];
 
-export function renderReadmeBlock(data, months, language) {
+export function renderReadmeBlock(data, months, language, linkPrefix = "") {
   const ko = language === "ko";
   const l = labels[language];
   const p = data.postings;
-  const base = "research/hiring-monthly";
+  const base = `${linkPrefix}research/hiring-monthly`;
+  const signals = `${linkPrefix}research/hiring-signals.md`;
   const rows = roleTypes.map((role) => {
     const items = p.filter((x) => x.role_type === role);
     return `| ${l.role[role]} | ${items.length} | ${count(items, (x) => x.status === "open")} |`;
@@ -286,7 +291,7 @@ export function renderReadmeBlock(data, months, language) {
         "|---|---|---|",
         ...rows,
         "",
-        `재게시와 프로젝트 공고가 섞여 있어 고유 채용 수는 아닙니다. 목록은 매달 갱신합니다. 공고별 책임과 요건은 [공고로 보는 AX 직무 해설](research/hiring-signals.md)에서 볼 수 있습니다. [${monthName(data.month, "ko")} 전체 목록](${base}/${data.month}.md) · [수집 기준](${base}/README.md)${archive ? ` · 지난 목록: ${archive}` : ""}`,
+        `재게시와 프로젝트 공고가 섞여 있어 고유 채용 수는 아닙니다. 목록은 매달 갱신합니다. 공고별 책임과 요건은 [공고로 보는 AX 직무 해설](${signals})에서 볼 수 있습니다. [${monthName(data.month, "ko")} 전체 목록](${base}/${data.month}.md) · [수집 기준](${base}/README.md)${archive ? ` · 지난 목록: ${archive}` : ""}`,
       ]
     : [
         `**Monthly hiring snapshot (${monthName(data.month, "en")})**: ${p.length} Korean AX, AI Agent, and FDE postings that opened between ${data.window.from} and ${data.window.to}, collected from ${collected}. As of ${data.checked_at}, ${open} were open and ${closed} closed.`,
@@ -295,7 +300,7 @@ export function renderReadmeBlock(data, months, language) {
         "|---|---|---|",
         ...rows,
         "",
-        `Reposts and project postings are mixed in, so these are not unique vacancies. The list is updated monthly. For per-posting responsibilities and requirements, see [AX roles explained through job postings](research/hiring-signals.md). [Full ${monthName(data.month, "en")} list](${base}/${data.month}.md) · [Collection criteria](${base}/README.md)${archive ? ` · Archive: ${archive}` : ""}`,
+        `Reposts and project postings are mixed in, so these are not unique vacancies. The list is updated monthly. For per-posting responsibilities and requirements, see [AX roles explained through job postings](${signals}). [Full ${monthName(data.month, "en")} list](${base}/${data.month}.md) · [Collection criteria](${base}/README.md)${archive ? ` · Archive: ${archive}` : ""}`,
       ];
   return [readmeMarkers[0], ...lines, readmeMarkers[1]].join("\n");
 }
@@ -328,10 +333,10 @@ function run(check) {
   const months = monthFiles().map((name) => name.replace(/\.json$/, ""));
   if (months.length) {
     const latest = JSON.parse(fs.readFileSync(path.join(dataDir, `${months.at(-1)}.json`), "utf8"));
-    for (const [language, file] of Object.entries(readmes)) {
+    for (const { language, file, linkPrefix } of readmeTargets) {
       const target = path.join(root, file);
       const source = fs.readFileSync(target, "utf8");
-      const updated = replaceReadmeBlock(source, renderReadmeBlock(latest, [...months].reverse(), language));
+      const updated = replaceReadmeBlock(source, renderReadmeBlock(latest, [...months].reverse(), language, linkPrefix));
       if (updated === null) failures.push(`${file}: missing ${readmeMarkers.join(" / ")} markers`);
       else if (check && updated !== source) failures.push(`${file} monthly hiring summary is out of date; run npm run generate:hiring-monthly`);
       else if (!check) fs.writeFileSync(target, updated);

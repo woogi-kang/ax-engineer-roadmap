@@ -58,7 +58,7 @@ export function validateReadmeRendering(source, file) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
-  const failures = ["README.md", "en/README.md"].flatMap((file) =>
+  const failures = ["README.md", "README.ko.md", "en/README.md"].flatMap((file) =>
     validateReadmeRendering(fs.readFileSync(path.join(root, file), "utf8"), file),
   );
   if (failures.length) {
