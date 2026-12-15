@@ -38,12 +38,16 @@ export const copyButton = (label = "코드 복사", withText = false) =>
   );
 
 const LANG: Record<string, string> = { bash: "터미널", sh: "터미널", shell: "터미널", console: "터미널", powershell: "PowerShell", ps: "PowerShell", python: "Python", py: "Python", sql: "SQL", yaml: "YAML", yml: "YAML", nginx: "nginx", html: "HTML", markdown: "Markdown", md: "Markdown", "`markdown": "Markdown", json: "JSON", css: "CSS", javascript: "JavaScript", js: "JavaScript", typescript: "TypeScript", ts: "TypeScript", tsx: "React (TSX)", jsx: "React (JSX)", text: "출력" };
-/** 언어 표시가 없는 칸이 무엇인지: 상자 그림 글자가 있으면 그림, 프롬프트가 있으면 터미널 기록, 나머지는 출력이에요. */
-function plainKind(code: Element | undefined): { label: string; cls: string[] } {
+/** 언어 표시가 없는 칸이 무엇인지: 서버·에러 로그, 터미널 기록, 폴더 구조, 흐름도, 출력 순으로 나눠요. */
+function plainKind(code: Element | undefined): { label: string; cls: string[]; copy?: boolean } {
   const text = code ? toString(code) : "";
-  if (/[─│┌┐└┘├┤┬┴┼▶▼◀▲━┃╭╮╰╯]/.test(text)) return { label: "그림", cls: ["cb", "out", "fig"] };
-  if (sessionLang(text)) return { label: "터미널 기록", cls: ["cb", "term"] };
-  return { label: "출력", cls: ["cb", "out"] };
+  if (/(?:^|\n)\s*(?:GET|POST|PUT|PATCH|DELETE|HEAD)\s+\/\S*\s+\d{3}\b|^[⨯✓]\s|\b(?:Error|TypeError|SyntaxError|ReferenceError):|\bat\s+\S+\s+\([^)]+:\d+:\d+\)|digest:\s*['"]|(?:^|\n)\s*└\s*ƒ\s/m.test(text)) {
+    return { label: "터미널 출력", cls: ["cb", "term"], copy: false };
+  }
+  if (sessionLang(text)) return { label: "터미널 기록", cls: ["cb", "term"], copy: true };
+  if (/(?:^|\n)\s*[├└]──\s+\S/.test(text)) return { label: "폴더 구조", cls: ["cb", "out", "fig"], copy: false };
+  if (/[┌┐┘┬┴┼▶▼◀▲━┃╭╮╰╯]|──+/.test(text)) return { label: "흐름도", cls: ["cb", "out", "fig"], copy: false };
+  return { label: "출력", cls: ["cb", "out"], copy: false };
 }
 
 function rows(table: Element) {
@@ -140,14 +144,16 @@ export function rehypeLesson() {
           const cls = (code?.properties?.className as string[] | undefined) ?? [];
           const lang = cls.find((x) => x.startsWith("language-"))?.slice(9) ?? "";
           const shell = ["bash", "sh", "shell", "console", "powershell", "ps"].includes(lang);
-          const kind = !lang || lang === "text" ? plainKind(code) : { label: LANG[lang] ?? lang, cls: shell ? ["cb", "cb-shell"] : ["cb"] };
+          const kind = !lang || lang === "text" ? plainKind(code) : { label: LANG[lang] ?? lang, cls: shell ? ["cb", "cb-shell"] : ["cb"], copy: true };
           const text = code ? toString(code).replace(/\n$/, "") : "";
           const multiLine = text.includes("\n");
           const clsList = [...kind.cls];
           if (multiLine && !clsList.includes("cb-shell") && !clsList.includes("term") && !clsList.includes("out")) clsList.push("cb-lines");
           // 셸 칸과 터미널 기록은 터미널 창처럼 위 띠에 점 세 개를 붙여요
           const dots = clsList.includes("cb-shell") || clsList.includes("term") ? [h("span", "cb-dots", [h("i", null), h("i", null), h("i", null)], { ariaHidden: "true" })] : [];
-          const box = h("div", "cb", [h("div", "cb-h", [...dots, h("span", "cb-l", [t(kind.label)]), copyButton("코드 복사", true)]), c]);
+          const headItems: ElementContent[] = [...dots, h("span", "cb-l", [t(kind.label)])];
+          if (kind.copy !== false) headItems.push(copyButton("코드 복사", true));
+          const box = h("div", "cb", [h("div", "cb-h", headItems), c]);
           box.properties = { ...box.properties, className: clsList };
           (parent.children as ElementContent[])[i] = box;
         } else if (!c.properties?.className || !(c.properties.className as string[]).includes("cb")) wrap(c);
