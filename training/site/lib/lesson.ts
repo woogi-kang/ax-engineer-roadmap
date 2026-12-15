@@ -27,6 +27,78 @@ const svg = (paths: string[], cls: string): Element =>
   );
 const COPY = ["M8 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z", "M4 16V8a2 2 0 0 1 2-2"];
 const CHECK = ["M20 6 9 17l-5-5"];
+const FLOW_ARROW = ["M5 12h14", "m13 6 6 6-6 6"];
+
+function charWidth(ch: string) {
+  const cp = ch.codePointAt(0) ?? 0;
+  return (cp >= 0x1100 && cp <= 0x11ff) || (cp >= 0x3000 && cp <= 0xd7af) || (cp >= 0xff00 && cp <= 0xffef) ? 2 : 1;
+}
+
+function sliceByWidth(line: string, startW: number, endW: number) {
+  let w = 0;
+  let out = "";
+  for (const ch of line) {
+    const cw = charWidth(ch);
+    if (w >= endW) break;
+    if (w + cw > startW) out += ch;
+    w += cw;
+  }
+  return out.trim();
+}
+
+/** 다열 가로 흐름도(예: `단계1 ───── 단계2 ───── 단계3`)를 카드 목록으로 파싱해요. */
+function parseFlowDiagram(text: string): { title: string; body: string[] }[] | null {
+  const lines = text.replace(/\n+$/, "").split("\n");
+  if (lines.length === 0 || lines.length > 10) return null;
+  // 박스 테두리나 세로 분기가 있는 복잡한 도식은 원문 <pre>를 유지해요.
+  if (/[┌┐└┘├┤┬┴┼│┃╭╮╰╯▼▲]/.test(text)) return null;
+
+  // 단일 행 화살표 흐름 (예: A → B → C)
+  if (lines.length === 1 && /\s*(?:──+▶?|→)\s*/.test(lines[0])) {
+    const parts = lines[0].split(/\s*(?:──+▶?|→)\s*/).map((s) => s.trim()).filter(Boolean);
+    if (parts.length >= 2 && parts.length <= 5) return parts.map((title) => ({ title, body: [] }));
+    return null;
+  }
+
+  // 다열 흐름: `───` 또는 `──▶` 연결선이 있는 줄에서 컬럼 경계를 찾아요.
+  const connIdx = lines.findIndex((l) => /─{3,}▶?/.test(l));
+  if (connIdx === -1) return null;
+  const connLine = lines[connIdx];
+  const cuts: [number, number][] = [];
+  let w = 0;
+  let i = 0;
+  const chars = [...connLine];
+  while (i < chars.length) {
+    if (chars[i] === "─") {
+      const startW = w;
+      while (i < chars.length && (chars[i] === "─" || chars[i] === "▶")) {
+        w += charWidth(chars[i]);
+        i++;
+      }
+      if (w - startW >= 3) cuts.push([startW, w]);
+    } else {
+      w += charWidth(chars[i]);
+      i++;
+    }
+  }
+  if (cuts.length < 1 || cuts.length > 4) return null;
+
+  const ranges: [number, number][] = [];
+  let prev = 0;
+  for (const [s, e] of cuts) {
+    ranges.push([prev, s]);
+    prev = e;
+  }
+  ranges.push([prev, Infinity]);
+
+  const cols = ranges.map(([s, e]) =>
+    lines
+      .map((l) => sliceByWidth(l, s, e).replace(/^─+▶?\s*|\s*─+▶?$/g, "").trim())
+      .filter(Boolean),
+  );
+  if (cols.some((c) => c.length === 0)) return null;
+  return cols.map(([title, ...body]) => ({ title, body }));
+}
 export const copyButton = (label = "코드 복사", withText = false) =>
   h(
     "button",
@@ -153,7 +225,24 @@ export function rehypeLesson() {
           const dots = clsList.includes("cb-shell") || clsList.includes("term") ? [h("span", "cb-dots", [h("i", null), h("i", null), h("i", null)], { ariaHidden: "true" })] : [];
           const headItems: ElementContent[] = [...dots, h("span", "cb-l", [t(kind.label)])];
           if (kind.copy !== false) headItems.push(copyButton("코드 복사", true));
-          const box = h("div", "cb", [h("div", "cb-h", headItems), c]);
+          const flowSteps = kind.label === "흐름도" ? parseFlowDiagram(text) : null;
+          const bodyEl: ElementContent = flowSteps
+            ? h(
+                "ol",
+                "cb-flow",
+                flowSteps.flatMap((step, idx) => {
+                  const card = h("li", "cb-fstep", [
+                    h("span", "cb-fno", [t(String(idx + 1))]),
+                    h("strong", "cb-ft", [t(step.title)]),
+                    ...(step.body.length ? [h("div", "cb-fb", step.body.map((line) => h("p", null, [t(line)])))] : []),
+                  ]);
+                  return idx < flowSteps.length - 1
+                    ? [card, h("li", "cb-farr", [svg(FLOW_ARROW, "i-arr")], { ariaHidden: "true" })]
+                    : [card];
+                }),
+              )
+            : c;
+          const box = h("div", "cb", [h("div", "cb-h", headItems), bodyEl]);
           box.properties = { ...box.properties, className: clsList };
           (parent.children as ElementContent[])[i] = box;
         } else if (!c.properties?.className || !(c.properties.className as string[]).includes("cb")) wrap(c);

@@ -25,10 +25,30 @@
 #interactive button:hover:enabled { border-color: var(--ac); }
 #interactive button:disabled { opacity: .55; cursor: default; }
 #interactive button.link { padding-inline: 6px; min-width: 40px; background: none; border: none; }
-#interactive button[data-step] { width: 40px; padding: 0; }
+#interactive button[data-step] { width: auto; padding: 0 11px; }
 #interactive button[aria-pressed=true] { background: var(--ac-s); color: var(--ac); border-color: var(--ac); }
 #interactive button.primary { background: var(--ac); color: var(--ac-ink); border-color: var(--ac); }
+#interactive button.ok { background: var(--ok-s); color: var(--ok); border-color: var(--ok); }
 #interactive button.wrong { background: var(--err-s); color: var(--err); border-color: var(--err); }
+#interactive .exp-kicker { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); margin-bottom: var(--sp-2); }
+#interactive .exp-badge { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: var(--r-full); background: var(--ac-s); color: var(--ac); font-size: var(--fs-xs); font-weight: var(--fw-bold); }
+#interactive .exp-how { margin-top: var(--sp-2); font-size: var(--fs-ui); color: var(--sub); }
+#interactive .exp-step-count { font-size: var(--fs-sm); color: var(--mute); font-variant-numeric: tabular-nums; }
+#interactive .exp-step-tag { display: inline-block; margin-right: 6px; padding: 2px 8px; border-radius: var(--r-s); background: var(--hover); color: var(--sub); font-size: var(--fs-xs); font-weight: var(--fw-bold); vertical-align: 0.1em; }
+#interactive .tile-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+#interactive .tile-diff { font-size: var(--fs-xs); font-weight: var(--fw-bold); padding: 1px 6px; border-radius: var(--r-full); background: var(--ac); color: var(--ac-ink); }
+#interactive .exp-q-label { margin: 0 0 6px; font-size: var(--fs-xs); font-weight: var(--fw-bold); color: var(--ac); }
+#interactive .exp-fb { margin-top: 10px; padding: 10px 12px; border-radius: var(--r-s); border-left: 3px solid var(--line2); font-size: var(--fs-ui); }
+#interactive .exp-fb.ok { background: var(--ok-s); color: var(--ok); border-color: var(--ok); }
+#interactive .exp-fb.wrong { background: var(--err-s); color: var(--err); border-color: var(--err); }
+#interactive .exp-think { margin-top: 16px; border: 1px solid var(--line2); border-radius: var(--r-m); background: var(--card); padding: 12px 14px; }
+#interactive .exp-think summary { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 0; list-style: none; }
+#interactive .exp-think summary::-webkit-details-marker { display: none; }
+#interactive .exp-think-k { font-size: var(--fs-xs); font-weight: var(--fw-bold); color: var(--ac); background: var(--ac-s); padding: 2px 8px; border-radius: var(--r-full); }
+#interactive .exp-think-q { flex: 1 1 220px; color: var(--ink); font-size: var(--fs-ui); }
+#interactive .exp-think-cta { font-size: var(--fs-xs); font-weight: var(--fw-semibold); color: var(--sub); border: 1px solid var(--line2); border-radius: var(--r-s); padding: 3px 9px; }
+#interactive .exp-think[open] .exp-think-cta { background: var(--hover); }
+#interactive .exp-think p { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
 #interactive .scene { margin-top: 20px; padding-block: 16px; border-block: 1px solid var(--line); }
 #interactive .scene h3 { margin-top: 20px; font-size: var(--fs-h3); }
 #interactive .scene p { margin-block: 12px 16px; min-height: 3.4em; }

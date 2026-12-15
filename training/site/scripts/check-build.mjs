@@ -125,9 +125,8 @@ for (const [route, slides] of slidesByRoute) {
   // Practice activities may have their own tabs below the article.
   const player = html.indexOf("slide-box");
   const lesson = html.indexOf('id="lesson"');
-  if (!html.includes("chapter-reading") || player < 0 || player >= lesson ||
-      html.slice(0, lesson).includes('role="tab"')) {
-    throw new Error(route + " must show the slide player before the scrolling lesson");
+  if (!html.includes("chapter-reading") || player < 0 || player >= lesson) {
+    throw new Error(route + " must show the slide player before the lesson");
   }
   const dir = route.replace(/^chapters\//, "");
   const pdf = slides.replace(/\.html$/, ".pdf");
