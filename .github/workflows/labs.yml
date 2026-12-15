@@ -29,7 +29,8 @@ jobs:
           python-version-file: .python-version
 
       - name: Install pytest
-        run: python3 -m pip install --only-binary=:all: "pytest>=8.0,<10.0"
+        run: |
+          python3 -m pip install --only-binary=:all: "pytest>=8.0,<10.0"
 
       - name: Run all 10 AX Desk lab solution suites
         working-directory: labs
