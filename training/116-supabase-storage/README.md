@@ -230,7 +230,7 @@ supabase-storage-slides.pdf    슬라이드 PDF (Git에 올리지 않아요)
 
 - 코드는 next-cafe 저장소의 태그 `s115`에서 시작해 `s116`에서 끝나요. `git diff s115 s116`이 이 챕터의 코드 전부예요. 새로 생긴 파일은 `db/storage.sql`, `app/my-orders/actions.ts`, `Receipts.tsx`, `ReceiptForm.tsx`이고, 고친 파일은 `app/admin/actions.ts`, `components/MenuForm.tsx`, `data/menus.ts`, `next.config.ts`, `app/my-orders/page.tsx`예요.
 - 출력은 Supabase CLI 3.6.0의 로컬 스택, supabase-js 2.120.0, @supabase/ssr 0.12.7, pg 8.23.1, Next.js 16.5.1(Turbopack), React 19.3.1, Node.js v26.14.0에서 받았어요. 주소의 `127.0.0.1:58321`은 클라우드에서 `<프로젝트>.supabase.co`예요. 로컬 스택의 포트는 수업 기본값(54321)과 달라요.
-- 버킷 만들기 화면(6, 7쪽)은 로컬 Studio에서 찍었어요. 클라우드 대시보드 화면은 아직 찍지 않아서 점선 "캡처 대기" 칸이에요. 6쪽 `dash-new-bucket.png`(Storage › Files › New bucket 창, 이름 `menu-images`, Public bucket 켬), 34쪽 `dash-buckets.png`(버킷 목록, `menu-images` PUBLIC, `receipts`)예요.
+- 버킷 만들기 화면(6, 7쪽)은 로컬 Studio에서 찍었어요. 클라우드 대시보드 화면 두 장은 강사 계정에서 2026-12-16에 찍었어요. 6쪽 `dash-new-bucket.png`는 비어 있는 Create file bucket 창이라 이름 `menu-images`와 Public 스위치는 슬라이드 위 표시로 알려 줘요. 34쪽 `dash-buckets.png`는 연습으로 만든 `test` 버킷(PUBLIC)이 보이는 목록이에요. 조직 이름, 프로젝트 이름, 프로필 사진은 모자이크로 가렸어요. 두 장은 1배 해상도라 `Shot(..., dpr=1)`로 넣었어요.
 - 로컬 스택은 주소가 `127.0.0.1`이라 Next 16의 이미지 최적화가 사설 주소라며 거절해요(`hostname resolved to private IP`). `/menu` 화면(18, 32쪽)은 찍는 동안만 `next.config.ts`에 `images.dangerouslyAllowLocalIP: true`를 넣고 찍은 뒤 되돌렸어요. 수강생 코드와 클라우드 프로젝트에는 필요 없어요. `tools/pages/detour/next.config.ts`에는 31쪽 실험을 찍을 당시의 `dangerouslyAllowLocalIP` 줄도 그대로 남아 있어요.
 - 화면을 찍을 때 개발 서버의 N 표시와 오류 창은 가렸어요. 30쪽 1MB 오류만 오류 창을 그대로 찍었어요(`NOHIDE=1`).
 - 테스트 계정은 로컬 스택에만 있는 `a@example.com`, `b@example.com`이에요. 비밀번호는 저장소에 두지 않고 실행할 때 `TEST_PW`로 넘겨요. 사진은 Pillow로 그린 그림이고, 영수증은 Chromium으로 그린 그림이에요.

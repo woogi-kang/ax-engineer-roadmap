@@ -217,7 +217,7 @@ def win(x, y, w, shot, url, y0=0, y1=None, attrs="", tid=None):
 
 
 def cloudframe(x, y, w, h, shot, what, path_text, attrs=""):
-    """A Supabase or Vercel dashboard picture the instructor takes later on a real cloud account."""
+    """A dashboard picture: tools/out/shots/<shot>.png when present (here a redrawn mock from tools/mock/), else a dashed frame."""
     p_ = os.path.join(SHOTS, shot + ".png")
     if os.path.exists(p_):
         return f'<img{attrs} src="{img_uri(p_)}" style="position:absolute;left:{x}px;top:{y}px;width:{w}px;border-radius:12px;box-shadow:0 18px 40px rgba(29,35,48,0.12)">'

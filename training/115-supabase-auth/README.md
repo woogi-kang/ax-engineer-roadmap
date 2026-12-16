@@ -342,9 +342,9 @@ supabase-auth-slides.pdf    슬라이드 PDF (커밋하지 않아요)
 - 토큰이 만료된 뒤 proxy가 새로 고치는 장면은 재현하지 못해서 넣지 않았어요.
 - 메일 한도(한 시간 2통, 팀원 주소만)와 `Email address not authorized.`는 Supabase 문서의 Auth SMTP 안내(supabase.com/docs/guides/auth/auth-smtp)를 2026-12에 읽은 값이에요. 클라우드에서 직접 받아 본 출력은 아니에요.
 - `s115`에서 알아 둘 점: `app/api/orders/route.ts`의 POST는 `addOrder`를 `userId` 없이 불러서 로그인 없이도 주문이 들어가요(`user_id`가 비어요). `/orders`와 `/admin`도 그대로 열려 있어요. 관리자 권한은 이 챕터 범위 밖이에요.
-- 회색 점선 칸 둘은 클라우드에서만 보이는 화면이라 아직 넣지 못한 캡처예요. 강사 계정에서 찍어 `tools/out/shots/`에 같은 이름으로 넣고 `gen.py`를 다시 실행하면 칸이 화면으로 바뀌어요.
-  - `cloud_confirm_email.png` (34쪽): Authentication › Sign In / Providers › Email을 펼친 화면, Confirm email 스위치
-  - `vercel_env_supabase.png` (35쪽): Vercel 프로젝트 Settings › Environment Variables에 두 값을 더한 화면, 값은 가려서
+- 34쪽과 35쪽의 대시보드 화면은 캡처가 아니라 다시 그린 그림이에요. `tools/mock/`의 HTML을 `node ../tools/mockshot.js <html> tools/out/shots/<이름>.png 1000 570`으로 그렸어요. 메뉴 이름, 설명 문장, 단추 모양은 실제 화면과 다를 수 있고, 값(`abcdefghijklmnop.supabase.co`, `sb_publishable_example…`)은 예시예요. 그림 아래에도 다시 그린 화면이라고 적었어요. 실제 화면을 찍으면 같은 이름으로 바꿔 넣고 `gen.py`를 다시 실행해요.
+  - `cloud_confirm_email.png` (34쪽): Authentication › Sign In / Providers의 Email, Confirm email을 끈 모습
+  - `vercel_env_supabase.png` (35쪽): Vercel Settings › Environment Variables에 두 값을 더한 모습
 
 다시 만들기(이 챕터 폴더에서):
 

@@ -13,8 +13,9 @@ Connect window, .env.example, DATABASE_URL on Vercel (the build reads the table)
 Every output comes from tools/capture.sh against a local Supabase stack (Supabase CLI 3.6.0) and the next-cafe project
 at tags s112 and s114 (Next.js 16.5.1, Node.js 26.14.0, npm 11.21.3, pg 8.23.1), saved in tools/out/ with passwords
 masked. The capture stack ran on ports 563xx and the dev server on 3114; the slides show the default local ports
-(54321, 54322) and 3000. Browser pictures are real Chromium captures (tools/shot.js, tools/studio.js). Screens that
-exist only in the cloud dashboard are dashed "캡처 대기" frames named after the file to take.
+(54321, 54322) and 3000. Browser pictures are real Chromium captures (tools/shot.js, tools/studio.js). The one Vercel
+screen (vercel-env.png) is a redrawn picture with example values, rendered from tools/mock/vercel-env.html by
+../tools/mockshot.js, not a capture.
 
 Layout (Stageshow, tools/DESIGN.md): one focal object per slide, labels on the subject, said once, one color per role
 (browser green, Next server blue, Supabase purple, data orange, error red). Highlights from tools/HIGHLIGHT.md.

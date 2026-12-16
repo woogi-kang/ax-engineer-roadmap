@@ -122,11 +122,18 @@ sh = Shot(96, 196, 860, "studio-new-bucket-menu-images", "127.0.0.1:58323/projec
 o.append(sh.html())
 x, y, w_, h_ = sh.rect((426, 280, 388, 46), 6)
 o.append(box(1, x, y, w_, h_, SUPA, 5, 10))
-o.append(pending(1010, 196, 814, 470, "dash-new-bucket.png", "supabase.com/dashboard/project/…/storage/files", "Storage › Files › New bucket 창에서 이름 menu-images, Public bucket 켬", cloud=True))
-o.append(tag(1010, 720, "Public bucket: 주소만 알면 누구나 읽어요", SUPA, 1, 28, lead=False, w=814))
-o.append(note(1010, 790, 814, "왼쪽은 로컬 Studio에서 만든 화면이에요. 수업에서는 클라우드 대시보드에서 같은 창을 열어요.", GRAY, 23))
+cs = Shot(1010, 196, 814, "dash-new-bucket", "supabase.com/dashboard/project/…/storage/files", (122, 108, 578, 214), tid="b1-c", dpr=1)
+o.append(cs.html())
+x, y, w_, h_ = cs.rect((142, 200, 538, 36), 5)
+o.append(box(1, x, y, w_, h_, SUPA, 4, 10))
+o.append(dot(x + w_ - 130, y + h_ / 2, "menu-images", SUPA, fade(1)))
+x, y, w_, h_ = cs.rect((140, 264, 50, 30), 5)
+o.append(box(2, x, y, w_, h_, SUPA, 4, 10))
+o.append(dot(1760, y + h_ / 2, "켜요", SUPA, fade(2)))
+o.append(tag(1010, 610, "Public bucket: 주소만 알면 누구나 읽어요", SUPA, 2, 28, lead=False, w=814))
+o.append(note(1010, 680, 814, "왼쪽은 로컬 Studio, 오른쪽은 클라우드 대시보드의 같은 창이에요. 클라우드 창은 비어 있는 채로 찍어서 이름과 Public은 직접 채워요.", GRAY, 23))
 o.append(why("버킷마다 공개를 정해요. 메뉴 사진은 손님 누구나 봐야 해서 공개예요."))
-W("bucket1", o, "대시보드 왼쪽의 Storage 메뉴에서 New bucket을 눌러 버킷을 만들어요. 이름은 menu-images예요. 이름은 만든 뒤에 바꿀 수 없어요. Public bucket을 켜면 주소만 알면 누구나 파일을 읽을 수 있어요. 메뉴 사진은 가게 앞 메뉴판처럼 손님 누구나 봐야 하니 공개로 만들어요. 왼쪽 화면은 이 덱의 출력을 만든 로컬 Supabase 스택의 Studio에서 같은 창을 연 거예요. 오른쪽 점선 칸에 클라우드 대시보드 화면이 들어가요." + PEND)
+W("bucket1", o, "대시보드 왼쪽의 Storage 메뉴에서 New bucket을 눌러 버킷을 만들어요. 이름은 menu-images예요. 이름은 만든 뒤에 바꿀 수 없어요. Public bucket을 켜면 주소만 알면 누구나 파일을 읽을 수 있어요. 메뉴 사진은 가게 앞 메뉴판처럼 손님 누구나 봐야 하니 공개로 만들어요. 왼쪽 화면은 이 덱의 출력을 만든 로컬 Supabase 스택의 Studio에서 같은 창을 연 거예요. 오른쪽은 클라우드 대시보드의 Create file bucket 창이에요. Bucket name에 menu-images를 넣고 Public bucket 스위치를 켠 뒤 Create를 눌러요.")
 
 o = [sec("bucket2")] + head(P2, "receipts는 Public을 끄고 만들어요")
 sh = Shot(96, 196, 1300, "studio-buckets", "127.0.0.1:58323/project/default/storage/files", (330, 236, 1000, 224), tid="b2-s")
@@ -569,9 +576,10 @@ rows = [["주소", M("127.0.0.1:58321"), M("<프로젝트>.supabase.co")],
         ["next/image", "캡처 때만 dangerouslyAllowLocalIP", "설정 없이 remotePatterns만"],
         ["배포", "-", "Vercel 환경 변수에 NEXT_PUBLIC_SUPABASE_URL"]]
 o.append(grid(96, 200, ["", "이 덱의 출력(로컬)", "수업(클라우드)"], rows, [300, 640, 788], 25, 76, attrs=STAGGER(1)))
-o.append(pending(1040, 700, 784, 330, "dash-buckets.png", "supabase.com/dashboard/…", "Storage › Files의 버킷 목록 (menu-images PUBLIC, receipts)", cloud=True))
+o.append(Shot(1040, 720, 784, "dash-buckets", "supabase.com/dashboard/project/…/storage/files", (445, 293, 610, 104), tid="r3-c", dpr=1).html())
+o.append(note(1040, 935, 784, "강사 계정의 연습 버킷 test예요. 수업에서는 menu-images와 receipts가 보여요.", GRAY, 22))
 o.append(note(96, 740, 900, "next.config.ts가 NEXT_PUBLIC_SUPABASE_URL을 읽어요. 103에서 Vercel에 넣은 값이 있어야 사진 주소를 허락해요.", INK, 26, fade(2)))
-W("rt3", o, "이 덱의 출력은 로컬 Supabase 스택에서 받았어요. 수업의 클라우드 프로젝트에서는 몇 가지가 달라요. 주소는 프로젝트 주소예요. 버킷은 대시보드의 Storage에서 만들고, db/storage.sql은 SQL Editor에서 실행해요. 클라우드의 사진 주소는 공개 주소라 dangerouslyAllowLocalIP는 필요 없어요. next.config.ts가 NEXT_PUBLIC_SUPABASE_URL로 허락할 주소를 만드니, 103에서 Vercel 환경 변수에 넣은 값이 그대로 있어야 해요." + PEND)
+W("rt3", o, "이 덱의 출력은 로컬 Supabase 스택에서 받았어요. 수업의 클라우드 프로젝트에서는 몇 가지가 달라요. 주소는 프로젝트 주소예요. 버킷은 대시보드의 Storage에서 만들고, db/storage.sql은 SQL Editor에서 실행해요. 클라우드의 사진 주소는 공개 주소라 dangerouslyAllowLocalIP는 필요 없어요. next.config.ts가 NEXT_PUBLIC_SUPABASE_URL로 허락할 주소를 만드니, 103에서 Vercel 환경 변수에 넣은 값이 그대로 있어야 해요. 오른쪽 아래는 클라우드 대시보드의 버킷 목록이에요. 강사 계정에서 연습으로 만든 test 버킷이 PUBLIC으로 보여요. 수업에서는 menu-images가 PUBLIC으로, receipts는 표시 없이 보여요.")
 
 # =====================================================================================================================
 # wrap
