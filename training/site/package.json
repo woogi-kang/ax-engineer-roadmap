@@ -12,6 +12,7 @@
     "pdf": "node scripts/course-pdfs.mjs",
     "typecheck": "tsc --noEmit",
     "covers": "node scripts/shoot-covers.mjs",
+    "og": "node scripts/generate-og.mjs",
     "qa": "node scripts/qa.cjs",
     "practice:check": "node scripts/practice-check.mjs",
     "quiz": "node scripts/check-quiz.mjs",
