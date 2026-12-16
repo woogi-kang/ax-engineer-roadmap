@@ -4774,7 +4774,7 @@
     "check": "따옴표가 문장을 중간에 닫아서 syntax error at or near \"s\"(코드 42601)가 나요. 평범한 손님 이름으로도 깨질 수 있어요."
   },
   "115-supabase-auth": {
-    "page": 23,
+    "page": 24,
     "name": "정책 없는 orders를 publishable 키로 부르면 무엇이 올까?",
     "why": "orders 표에는 a와 b의 주문이 있고 RLS는 켜져 있어요. 정책은 하나도 만들지 않았어요. Data API에 publishable 키로 물어보면 어떻게 답할까요.",
     "labels": [

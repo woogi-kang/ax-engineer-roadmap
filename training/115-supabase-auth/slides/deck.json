@@ -26,6 +26,7 @@
     "p3claims",
     "p3sql",
     "p3data",
+    "p3crud",
     "p3cart",
     "p3ab",
     "p3all",

@@ -38,11 +38,11 @@
 | 들어가기 | 1~2 | 표지, 순서 |
 | 1 · 왜 필요한가 | 3~5 | 이름이 같은 두 주문, 프로젝트 안 파일에 쌓이는 `orders.json`, 로그인은 supabase-js이고 주문 표는 pg라는 큰 그림 |
 | 2 · 가장 작은 예제 | 6~14 | 패키지 둘 설치, `.env.local`의 두 값과 `.env.example`, 보여도 되는 키와 숨기는 키, `server.ts`, `lib/supabase/proxy.ts`, 맨 위 `proxy.ts`와 307, Server Action 셋, `LoginForm`의 `formAction`, 첫 가입 |
-| 3 · 하나씩 보기 | 15~24 | `UserMenu`, 쿠키 속 토큰, `getClaims`와 `getSession`, `db/orders.sql`, `data/orders.ts`, `/cart`의 로그인 확인, a와 b의 내 주문, 표 전체와 주문 현황, Data API는 `[]`(예상 문제), 역할 나누기 |
-| 4 · 112와 비교 | 25~27 | 112와 115의 주문, `user_id`를 폼으로 받았을 때, 토큰에서 꺼낼 때 |
-| 5 · 오류와 함정 | 28~31 | 로그인 화면의 영어 메시지, `connection()`을 뺀 `Date.now()` 오류, `app` 안에 둔 `proxy.ts`, 두 값을 빼먹은 500 |
-| 6 · 실제 상황 | 32~34 | 메일 확인을 켠 흐름(로컬 Mailpit), 클라우드의 Confirm email과 메일 한도, Vercel의 두 값 |
-| 정리 | 35~37 | 막힐 때 보는 표, 오늘 배운 것, 한 장 요약 |
+| 3 · 하나씩 보기 | 15~25 | `UserMenu`, 쿠키 속 토큰, `getClaims`와 `getSession`, `db/orders.sql`, `data/orders.ts`의 읽기와 추가, 상태 바꾸기와 지우기, `/cart`의 로그인 확인, a와 b의 내 주문, 표 전체와 주문 현황, Data API는 `[]`(예상 문제), 역할 나누기 |
+| 4 · 112와 비교 | 26~28 | 112와 115의 주문, `user_id`를 폼으로 받았을 때, 토큰에서 꺼낼 때 |
+| 5 · 오류와 함정 | 29~32 | 로그인 화면의 영어 메시지, `connection()`을 뺀 `Date.now()` 오류, `app` 안에 둔 `proxy.ts`, 두 값을 빼먹은 500 |
+| 6 · 실제 상황 | 33~35 | 메일 확인을 켠 흐름(로컬 Mailpit), 클라우드의 Confirm email과 메일 한도, Vercel의 두 값 |
+| 정리 | 36~38 | 막힐 때 보는 표, 오늘 배운 것, 한 장 요약 |
 
 ## 핵심 개념
 
@@ -218,6 +218,30 @@ alter table orders enable row level security;
 
 `data/orders.ts`는 함수 이름(`getOrders`, `addOrder`, `updateOrderStatus`, `deleteOrder`)을 그대로 두고 안만 `pool.query`로 바꿔요. `addOrder`에는 세 번째 인자 `userId`를 더하고, 내 주문을 읽는 `getMyOrders(userId)`를 새로 만들어요. `/orders`와 `/admin`은 그대로 `getOrders`로 모든 주문을 봐요.
 
+주문 상태 바꾸기와 지우기도 같은 파일에서 SQL만 바꿔요. 107에서 만든 `app/api/orders/[id]/route.ts`의 PATCH와 DELETE는 결과가 `undefined`나 `false`면 404를 보내니 route 파일은 고치지 않아요.
+
+```ts
+export async function updateOrderStatus(
+  id: number,
+  status: OrderStatus,
+): Promise<Order | undefined> {
+  const { rows } = await pool.query<OrderRow>(
+    `update orders set status = $2 where id = $1 returning ${COLUMNS}`,
+    [id, status],
+  );
+  return rows[0] ? toOrder(rows[0]) : undefined;
+}
+
+export async function deleteOrder(id: number): Promise<boolean> {
+  const { rowCount } = await pool.query("delete from orders where id = $1", [id]);
+  return (rowCount ?? 0) > 0;
+}
+```
+
+- `update`와 `delete`에는 꼭 `where id = $1`을 붙여요. 빼면 표의 모든 주문이 바뀌거나 지워져요.
+- `returning`을 붙이면 바뀐 줄을 다시 `select`하지 않고 바로 받아요. 없는 번호면 `rows`가 비어요.
+- `rowCount`는 `pg`가 알려 주는 지운 줄 수예요. 0이면 그 번호의 주문이 없었던 거예요.
+
 ### 6. 장바구니와 내 주문
 
 - `app/cart/actions.ts`: 검사를 통과한 뒤 `getClaims`의 `sub`를 꺼내요. 없으면 "로그인하고 주문해 주세요"를 돌려주고, 있으면 `addOrder(customer, items, userId)`를 불러요.
@@ -308,19 +332,19 @@ supabase-auth-slides.pdf    슬라이드 PDF (커밋하지 않아요)
 - 출력은 Node.js v26.14.0, npm 11.21.3, Next.js 16.5.1, React 19.3.1, `@supabase/supabase-js` ^2.120.0, `@supabase/ssr` ^0.12.7, `pg` ^8.23.1, psql 16.15에서 받았어요.
 - 로컬 Supabase 스택은 스택 폴더 `/home/claude/sb115`, API 57321, DB 57322, Studio 57323, Mailpit 57324번 포트예요. `capture.sh`가 처음에 `supabase db reset`을 하고 114의 `db/menus.sql`을 psql로 넣어요.
 - `next dev`는 다른 작업과 겹치지 않게 3115번 포트에서 켰어요. 슬라이드의 주소 칸과 curl 줄은 수업 기준인 3000번으로 그렸어요. 상태 코드와 경로는 같아요.
-- 32쪽의 Mailpit 주소 칸은 로컬 기본값인 54324번으로 그렸어요. 실제 캡처는 57324번에서 받았어요.
-- 화면 캡처에서는 Next 개발 표시기를 숨겼어요. 29쪽만 오류 배지를 보여 주려고 표시기를 그대로 뒀어요(`NOHIDE=1`).
+- 33쪽의 Mailpit 주소 칸은 로컬 기본값인 54324번으로 그렸어요. 실제 캡처는 57324번에서 받았어요.
+- 화면 캡처에서는 Next 개발 표시기를 숨겼어요. 30쪽만 오류 배지를 보여 주려고 표시기를 그대로 뒀어요(`NOHIDE=1`).
 - 키와 비밀번호는 로컬 기본값이라도 슬라이드와 이 문서에 넣지 않아요. `collect.py`가 `sb_publishable_`, `sb_secret_`의 앞 네 글자만 남기고, 연결 문자열의 비밀번호는 `****`로 가려요. 쿠키 속 토큰은 claims만 풀어서 보여 줘요. 예시 계정의 비밀번호는 `capture.sh`와 `shots.js` 안에만 있어요.
-- 26쪽은 `e_form_user_id` 변형으로, a로 로그인한 채 숨은 칸의 값을 b의 id로 바꿔 주문한 실제 결과예요. 이 변형은 수업용 잘못된 예라 `s115`에는 없어요.
-- 23쪽(예상 문제)의 `$TOK`는 a의 비밀번호로 Auth의 token 주소에서 받은 값이에요. 응답 머리글이 길어서 `sed -n '1p;$p'`로 상태 줄과 본문 줄만 남겼어요.
-- 29쪽(`connection()`을 뺀 경우)은 `next dev`에서만 오류가 보여요. 같은 변형으로 `next build`를 돌리면 오류 없이 통과해요(`captures/build-e_no_connection.log`).
-- 32쪽(메일 확인 흐름)은 스택 설정(`supabase/config.jsonc`)의 `auth.email.enable_confirmations`를 `true`로 바꾸고 스택을 다시 띄운 뒤 `CONFIRM=1`로 찍었어요. 이미 가입한 a, b와 섞이지 않게 새 예시 주소 `c@example.com`을 썼어요. 찍은 뒤에는 설정을 `false`로 되돌렸어요.
+- 27쪽은 `e_form_user_id` 변형으로, a로 로그인한 채 숨은 칸의 값을 b의 id로 바꿔 주문한 실제 결과예요. 이 변형은 수업용 잘못된 예라 `s115`에는 없어요.
+- 24쪽(예상 문제)의 `$TOK`는 a의 비밀번호로 Auth의 token 주소에서 받은 값이에요. 응답 머리글이 길어서 `sed -n '1p;$p'`로 상태 줄과 본문 줄만 남겼어요.
+- 30쪽(`connection()`을 뺀 경우)은 `next dev`에서만 오류가 보여요. 같은 변형으로 `next build`를 돌리면 오류 없이 통과해요(`captures/build-e_no_connection.log`).
+- 33쪽(메일 확인 흐름)은 스택 설정(`supabase/config.jsonc`)의 `auth.email.enable_confirmations`를 `true`로 바꾸고 스택을 다시 띄운 뒤 `CONFIRM=1`로 찍었어요. 이미 가입한 a, b와 섞이지 않게 새 예시 주소 `c@example.com`을 썼어요. 찍은 뒤에는 설정을 `false`로 되돌렸어요.
 - 토큰이 만료된 뒤 proxy가 새로 고치는 장면은 재현하지 못해서 넣지 않았어요.
 - 메일 한도(한 시간 2통, 팀원 주소만)와 `Email address not authorized.`는 Supabase 문서의 Auth SMTP 안내(supabase.com/docs/guides/auth/auth-smtp)를 2026-12에 읽은 값이에요. 클라우드에서 직접 받아 본 출력은 아니에요.
 - `s115`에서 알아 둘 점: `app/api/orders/route.ts`의 POST는 `addOrder`를 `userId` 없이 불러서 로그인 없이도 주문이 들어가요(`user_id`가 비어요). `/orders`와 `/admin`도 그대로 열려 있어요. 관리자 권한은 이 챕터 범위 밖이에요.
 - 회색 점선 칸 둘은 클라우드에서만 보이는 화면이라 아직 넣지 못한 캡처예요. 강사 계정에서 찍어 `tools/out/shots/`에 같은 이름으로 넣고 `gen.py`를 다시 실행하면 칸이 화면으로 바뀌어요.
-  - `cloud_confirm_email.png` (33쪽): Authentication › Sign In / Providers › Email을 펼친 화면, Confirm email 스위치
-  - `vercel_env_supabase.png` (34쪽): Vercel 프로젝트 Settings › Environment Variables에 두 값을 더한 화면, 값은 가려서
+  - `cloud_confirm_email.png` (34쪽): Authentication › Sign In / Providers › Email을 펼친 화면, Confirm email 스위치
+  - `vercel_env_supabase.png` (35쪽): Vercel 프로젝트 Settings › Environment Variables에 두 값을 더한 화면, 값은 가려서
 
 다시 만들기(이 챕터 폴더에서):
 
@@ -329,7 +353,7 @@ export PATH=/tmp/n26/node_modules/node/bin:$PATH NEXT_TELEMETRY_DISABLED=1 SUPAB
 export NODE_PATH=/home/claude/ax-engineer-roadmap/training/site/node_modules PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers
 export NEXT_FONT_GOOGLE_MOCKED_RESPONSES=/home/claude/w/fontmock/fontmock.js
 PROJ=/home/claude/w/r115 SB=/home/claude/sb115 CAP=/home/claude/w/r115/captures bash tools/capture.sh
-# 32쪽만: config.jsonc에서 enable_confirmations를 true로 바꾸고 스택을 다시 띄운 뒤
+# 33쪽만: config.jsonc에서 enable_confirmations를 true로 바꾸고 스택을 다시 띄운 뒤
 PROJ=/home/claude/w/r115 SB=/home/claude/sb115 CAP=/home/claude/w/r115/captures CONFIRM=1 bash tools/capture.sh
 python3 tools/collect.py /home/claude/w/r115/captures /home/claude/w/r115
 python3 tools/gen.py slides                   # slides/*.html과 deck.json

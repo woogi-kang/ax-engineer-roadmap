@@ -320,6 +320,20 @@ y = max(da.top + da.h, dc.top + dc.h) + 34
 o.append(caption(y, "getMyOrders는 where user_id = $1로 그 사람 줄만, addOrder는 받은 userId를 user_id 칸에 넣어요", 4, INK, 28))
 W("p3data", o, "data/orders.ts는 112에서 JSON 파일을 읽고 쓰던 곳이에요. 함수 이름은 그대로 두고 안만 114의 pg Pool로 바꿨어요. getOrders는 모든 주문을 읽어서 주문 현황과 관리 화면이 그대로 써요. 새로 생긴 getMyOrders는 where user_id = $1로 한 사람의 주문만 읽어요. $1 자리에 값을 따로 넘기니 114에서 본 것처럼 SQL에 문자열을 이어 붙이지 않아요. 52번째 줄 주석이 핵심이에요. userId는 폼이 아니라 로그인 토큰의 sub에서 꺼낸 값만 넘겨요. addOrder에는 세 번째 인자 userId가 생겼어요. 기본값이 null이라 예전처럼 두 인자로 불러도 돌아가요. 그 값을 insert의 user_id 칸에 넣어요." + PRET)
 
+o = [sec("p3crud")] + head(P3, "주문 상태 바꾸기와 지우기도 함수 이름은 그대로, SQL만 바꿔요", NXS)
+fu = ed("s115", "data/orders.ts", 96, 184, 1120, 22, 89, 104)
+o.append(fu.html())
+o.append(fu.tint(1, li(fu, 95), 1, OR))
+o.append(tag(1250, fu.cy(li(fu, 95)), "where id = $1로 그 주문만 바꾸고, returning으로 바뀐 줄을 돌려받아요", OR, 1, 26, w=574))
+o.append(fu.tint(2, li(fu, 98), 1, GRAY, 0.25))
+o.append(tag(1250, fu.cy(li(fu, 98)), "없는 번호면 rows가 비어서 undefined", GRAY, 2, 26, w=574))
+o.append(fu.tint(3, li(fu, 102), 1, ERRC, 0.18))
+o.append(tag(1250, fu.cy(li(fu, 102)), "delete도 where id = $1로 한 줄만 지워요", ERRC, 3, 26, w=574))
+o.append(fu.tint(4, li(fu, 103), 1, SBC))
+o.append(tag(1250, fu.cy(li(fu, 103)), "rowCount는 지운 줄 수, 0이면 false", SBC, 4, 26, w=574))
+o.append(caption(fu.top + fu.h + 40, "107의 PATCH와 DELETE route는 그대로 두고, 두 함수 안만 pg로 바꿔요", 5, INK, 28))
+W("p3crud", o, "같은 data/orders.ts의 아래쪽이에요. 주문 상태를 바꾸는 updateOrderStatus와 주문을 지우는 deleteOrder도 이름과 인자는 112 그대로 두고 안만 pg로 바꿨어요. updateOrderStatus는 update 문에서 status를 $2로, 고를 주문을 $1로 넘겨요. where id = $1이 없으면 표의 모든 주문이 바뀌니 꼭 붙여요. returning을 붙이면 바뀐 줄을 다시 select하지 않고 바로 돌려받아요. 없는 번호면 rows가 비어서 undefined를 돌려줘요. deleteOrder는 delete 문으로 그 번호의 줄을 지우고, pg가 알려 주는 rowCount로 지운 줄이 있었는지 봐요. 0이면 false예요. 107에서 만든 PATCH와 DELETE route는 이 두 함수의 결과가 undefined나 false일 때 404를 보내니, route 파일은 고치지 않아요. 지금 /admin은 112처럼 누구나 열 수 있어서, 누가 바꾸고 지울 수 있는지는 이 챕터에서 다루지 않아요." + PRET)
+
 o = [sec("p3cart")] + head(P3, "주문할 때 누가 주문하는지는 서버가 꺼내요", NXS)
 fc = ed("s115", "app/cart/actions.ts", 96, 184, 940, 21, 46, 60)
 o.append(fc.html())
@@ -607,7 +621,7 @@ for key, d_, st in [("intro", "들어가기", "cover"), ("p1", "왜 필요한가
                     ("p5", "오류와 함정", "er1"), ("p6", "실제 상황", "rt1"), ("wrap", "정리", "trouble")]:
     SECTIONS[key] = {"description": d_, "start": st}
 want = ["cover", "toc", "why", "why2", "big", "min1", "min2", "min3", "min4", "min5", "min6", "min7", "min8", "min9",
-        "p3menu", "p3cookie", "p3claims", "p3sql", "p3data", "p3cart", "p3ab", "p3all", "p3rls", "p3roles", "cmp1", "cmp2", "cmp3",
+        "p3menu", "p3cookie", "p3claims", "p3sql", "p3data", "p3crud", "p3cart", "p3ab", "p3all", "p3rls", "p3roles", "cmp1", "cmp2", "cmp3",
         "er1", "er2", "er3", "er4", "rt1", "rt2", "rt3", "trouble", "recap", "cheatsheet"]
 if sorted(want) == sorted(ORDER):
     ORDER[:] = want
