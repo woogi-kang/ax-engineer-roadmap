@@ -5,11 +5,17 @@ import { load, news, type NewsItem } from "@/lib/content";
 import { plainInline } from "@/lib/inline";
 import { PageHead, SecHead } from "@/components/ui";
 import FilterChips from "@/components/FilterChips";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd, collectionPageJsonLd, pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+const DESC = "사이트와 커리큘럼의 주요 업데이트 노트와 날짜별 새 강의 공개 내역을 모아 보여 줘요.";
+
+export const metadata: Metadata = pageMeta({
+  path: "/updates/",
   title: "소식",
-  description: "사이트와 커리큘럼의 주요 업데이트 노트와 날짜별 새 강의 공개 내역을 모아 보여 줘요.",
-};
+  description: DESC,
+  keywords: ["AX Engineer Roadmap 업데이트", "릴리스 노트", "새 강의 공개", "커리큘럼 변경 사항"],
+});
 
 export default function UpdatesPage() {
   const items = news();
@@ -42,6 +48,17 @@ export default function UpdatesPage() {
 
   return (
     <>
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([["소식", "/updates/"]]),
+          collectionPageJsonLd({
+            name: "AX Engineer Roadmap 소식 · 업데이트",
+            description: DESC,
+            path: "/updates/",
+            items: updateItems.map((u) => ({ name: plainInline(u.title), path: u.href })),
+          }),
+        ]}
+      />
       <PageHead title="소식" lede="사이트 기능과 커리큘럼 변경 사항, 날짜별 새 강의 공개 내역을 남겨요." />
       <div className="filters">
         <FilterChips

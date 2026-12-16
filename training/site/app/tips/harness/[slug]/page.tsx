@@ -1,13 +1,16 @@
+import type { Metadata } from "next";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight } from "lucide-react";
+import JsonLd from "@/components/JsonLd";
 import LessonTools from "@/components/LessonTools";
 import { PageHead, SecHead } from "@/components/ui";
 import { advanced, axNumber, lessons } from "@/lib/ax";
 import { rehypeLesson } from "@/lib/lesson";
 import { renderMarkdown } from "@/lib/markdown";
+import { articleJsonLd, breadcrumbJsonLd, pageMeta } from "@/lib/seo";
 import "@/components/lesson.css";
 import "../../tips.css";
 
@@ -15,9 +18,16 @@ type Props = { params: Promise<{slug: string}> };
 export const dynamicParams = false;
 export const generateStaticParams = () => advanced.map(({slug}) => ({slug}));
 const find = (slug: string) => advanced.find(h => h.slug === slug) ?? notFound();
-export async function generateMetadata({params}: Props) {
-  const {title, summary} = find((await params).slug);
-  return {title, description: summary};
+export async function generateMetadata({params}: Props): Promise<Metadata> {
+  const {slug, title, summary} = find((await params).slug);
+  return pageMeta({
+    path: `/tips/harness/${slug}/`,
+    title: `${title} · 에이전트 심화`,
+    description: summary,
+    type: "article",
+    section: "에이전트 심화",
+    keywords: [title, "AI 에이전트 하네스", "에이전트 운영", "AX 심화"],
+  });
 }
 export default async function Deep({params}: Props) {
   const lesson = find((await params).slug);
@@ -31,6 +41,23 @@ export default async function Deep({params}: Props) {
   const html = await renderMarkdown(md, (h) => h, [rehypeLesson]);
   return (
     <>
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([
+            ["실전 심화", "/tips/"],
+            ["에이전트 심화", "/tips/#harness"],
+            [lesson.title, `/tips/harness/${lesson.slug}/`],
+          ]),
+          articleJsonLd({
+            type: "TechArticle",
+            headline: lesson.title,
+            description: lesson.summary,
+            path: `/tips/harness/${lesson.slug}/`,
+            section: "에이전트 심화",
+            keywords: [lesson.title, "AI 에이전트", "하네스", "AX 엔지니어링"],
+          }),
+        ]}
+      />
       <PageHead
         crumb={[["실전 심화", "/tips/"], ["에이전트 심화", "/tips/#harness"]]}
         eyebrow={axNumber(i)}

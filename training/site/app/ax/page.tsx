@@ -2,19 +2,37 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BookOpen, ChevronRight, Code2, PlayCircle } from "lucide-react";
 import { PageHead, SecHead } from "@/components/ui";
+import JsonLd from "@/components/JsonLd";
 import { axNumber, lessons, phases, projects } from "@/lib/ax";
 import { axSlides } from "@/lib/ax-slides";
+import { breadcrumbJsonLd, courseJsonLd, pageMeta } from "@/lib/seo";
 import "./study.css";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: "/ax/",
   title: "AX 엔지니어링",
   description: "슬라이드와 도해로 AX 엔지니어링 10개 핵심 이론을 익히고, 브라우저 실무 프로젝트와 코드 랩으로 연습해요.",
-};
+  keywords: ["AX 엔지니어링", "AI 업무 자동화 강의", "RAG 실습", "LLM 평가 Eval", "로컬 LLM", "AI 에이전트 MCP"],
+});
 
 export default function Ax() {
   const projectTitle = new Map(projects.map((p) => [p.slug, p.title]));
   return (
     <div className="ax-study">
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([["AX 엔지니어링", "/ax/"]]),
+          courseJsonLd({
+            name: "AX 엔지니어링 핵심 이론 10강 & 실무 실습",
+            description: "문제 정의, 자동화, LLM·Eval, 로컬 인프라, RAG, 에이전트·MCP, 워크플로우, 보안, 운영을 슬라이드와 브라우저 실습으로 익히는 과정이에요.",
+            path: "/ax/",
+            items: [
+              ...lessons.map((l, i) => ({ name: `${axNumber(i)}강 · ${l.title}`, path: `/ax/${l.slug}/` })),
+              ...projects.map((p) => ({ name: p.title, path: `/ax/projects/${p.slug}/` })),
+            ],
+          }),
+        ]}
+      />
       <PageHead
         title="AX 엔지니어링"
         lede="AX 엔지니어에게 필요한 핵심 이론을 슬라이드와 도해로 익히고, 실무 프로젝트와 코드 랩으로 직접 연습해요."

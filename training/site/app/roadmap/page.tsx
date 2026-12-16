@@ -6,12 +6,16 @@ import { roadmap } from "@/lib/roadmap";
 import { topicChapters, links } from "@/lib/links";
 import { chapterLogo, type LogoKey } from "@/lib/logos";
 import { Diff, Logos, More, PageHead, SecHead } from "@/components/ui";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd, courseJsonLd, pageMeta } from "@/lib/seo";
 import "./roadmap.css";
 
-export const metadata: Metadata = {
-  title: "로드맵",
+export const metadata: Metadata = pageMeta({
+  path: "/roadmap/",
+  title: "AX 엔지니어 5단계 학습 로드맵",
   description: "AX 엔지니어 5단계 로드맵과 상황별 학습 경로를 안내해요. 직무 이해, 기술 7영역, 업무 전환 8단계, 프로젝트 5개, 업무 사례 15개로 이어져요.",
-};
+  keywords: ["AX 엔지니어 로드맵", "AI 엔지니어 로드맵", "AI 엔지니어 커리큘럼", "LLM 학습 순서", "AI 에이전트 로드맵", "업무 전환 8단계"],
+});
 
 const paths = [
   { title: "개발이 처음이에요", goal: "로드맵 1~2단계와 P1 준비 · 주문 파일에서 결제 금액을 계산하는 프로그램을 만들어요.",
@@ -30,6 +34,17 @@ export default function RoadmapPage() {
   const logos = (nos: string[]): LogoKey[] => [...new Set(nos.map((n) => chapterLogo(n, byNo.get(n)!.track)))];
   return (
     <div className="rm">
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([["로드맵", "/roadmap/"]]),
+          courseJsonLd({
+            name: "AX 엔지니어 5단계 학습 로드맵",
+            description: "직무 이해, 기술 7영역, 업무 전환 8단계, 실습 프로젝트 5개, 업무 사례 15개로 이어지는 AX 엔지니어 표준 로드맵이에요.",
+            path: "/roadmap/",
+            items: r.topics.map((t) => ({ name: t.t, path: `/roadmap/${t.slug}/` })),
+          }),
+        ]}
+      />
       <PageHead
         title="학습 로드맵"
         lede="아래 5단계 기준 로드맵을 먼저 훑거나, 내 상황에 맞는 경로로 바로 들어가세요. 도해와 브라우저 실습은 AX 엔지니어링 수업과 이어져요."

@@ -3,9 +3,11 @@ import Link from "next/link";
 import { getChapter, load } from "@/lib/content";
 import { chapterLogos } from "@/lib/logos";
 import { renderInline, plainInline } from "@/lib/inline";
-import { PageHead } from "@/components/ui";
+import { PageHead, coverSrc } from "@/components/ui";
 import ChapterBody from "@/components/ChapterBody";
+import JsonLd from "@/components/JsonLd";
 import TechnologyMark from "@/components/TechnologyMark";
+import { breadcrumbJsonLd, learningResourceJsonLd, pageMeta } from "@/lib/seo";
 import "./chapter.css";
 
 type Params = { params: Promise<{ dir: string }> };
@@ -15,13 +17,49 @@ export function generateStaticParams() {
 }
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const c = getChapter((await params).dir);
-  return { title: `${c.no} · ${c.title}`, description: plainInline(c.goal) };
+  const desc = plainInline(c.goal);
+  const subjectLabel = c.stageTitle === "SQL" || c.dir.includes("-sql-") ? "SQL" : c.track;
+  const hasSubject = c.title.toLowerCase().includes(subjectLabel.toLowerCase());
+  const seoTitle = hasSubject ? `${c.title} · ${c.level} 무료 강의` : `${subjectLabel} ${c.title} · ${c.level} 무료 강의`;
+  return pageMeta({
+    path: `/chapters/${c.dir}/`,
+    title: seoTitle,
+    description: `${subjectLabel} ${c.level} 강의(${c.no}강): ${desc} 브라우저에서 바로 실습할 수 있어요.`,
+    image: coverSrc(c.no),
+    imageAlt: `${c.no}강 ${c.title} 슬라이드 표지`,
+    type: "article",
+    publishedTime: c.added ?? undefined,
+    section: c.stageTitle,
+    tags: [subjectLabel, c.track, c.stageTitle, c.level, ...(c.keyword ? [c.keyword] : [])],
+    keywords: [c.title, subjectLabel, c.track, c.stageTitle, c.groupTitle, `${subjectLabel} 기초`, "무료 개발 강의", "브라우저 실습"],
+  });
 }
 
 export default async function ChapterPage({ params }: Params) {
   const c = getChapter((await params).dir);
   return (
     <>
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([
+            ["개발 기초", "/lectures/"],
+            [c.stageTitle, `/lectures/#stage-${c.stageNo}`],
+            [`${c.no} · ${c.title}`, `/chapters/${c.dir}/`],
+          ]),
+          learningResourceJsonLd({
+            name: `${c.no}강 · ${c.title}`,
+            description: plainInline(c.goal),
+            path: `/chapters/${c.dir}/`,
+            image: coverSrc(c.no),
+            educationalLevel: c.level,
+            datePublished: c.added,
+            teaches: plainInline(c.goal),
+            isPartOfName: `개발 기초 · ${c.stageTitle}`,
+            isPartOfPath: "/lectures/",
+            keywords: [c.track, c.stageTitle, c.groupTitle, c.title],
+          }),
+        ]}
+      />
       <PageHead
         crumb={[["개발 기초", "/lectures/"], [c.stageTitle, `/lectures/#stage-${c.stageNo}`], [c.groupTitle]]}
         icon={<TechnologyMark tools={chapterLogos(c.no, c.track, c.dir)} />}

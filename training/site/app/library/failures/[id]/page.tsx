@@ -4,7 +4,9 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { roadmap, ghBlob } from "@/lib/roadmap";
 import { library, regionKo } from "@/lib/library";
 import { PageHead, SecHead } from "@/components/ui";
+import JsonLd from "@/components/JsonLd";
 import OrgMark from "@/components/OrgMark";
+import { articleJsonLd, breadcrumbJsonLd, pageMeta } from "@/lib/seo";
 import "../../library.css";
 
 type Params = { params: Promise<{ id: string }> };
@@ -14,8 +16,20 @@ export function generateStaticParams() {
 }
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { id } = await params;
-  const f = library().fails.find((x) => x.id === id);
-  return { title: `${f?.org ?? ""} · 실패·중단 사례` };
+  const lib = library();
+  const f = lib.fails.find((x) => x.id === id);
+  const desc = f
+    ? `${f.org}(${f.domain})의 AI 도입 실패·중단 공개 기록이에요. ${f.change} — ${f.happened}`
+    : undefined;
+  return pageMeta({
+    path: `/library/failures/${id}/`,
+    title: `${f?.org ?? ""} · 실패·중단 사례`,
+    description: desc,
+    type: "article",
+    modifiedTime: lib.failMeta.checked,
+    section: "실패·중단 사례",
+    keywords: f ? [f.org, f.domain, "AI 실패 사례", "AX 중단 사례", "리스크 점검"] : undefined,
+  });
 }
 const host = (u: string) => {
   try {
@@ -39,6 +53,24 @@ export default async function FailurePage({ params }: Params) {
 
   return (
     <>
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([
+            ["사례·자료", "/cases/"],
+            ["실패·중단 사례", "/library/failures/"],
+            [f.org, `/library/failures/${f.id}/`],
+          ]),
+          articleJsonLd({
+            type: "Article",
+            headline: `${f.org} · ${f.domain} (실패·중단 사례)`,
+            description: `${f.change} — ${f.happened}`,
+            path: `/library/failures/${f.id}/`,
+            dateModified: lib.failMeta.checked,
+            section: "실패·중단 사례",
+            keywords: [f.org, f.domain, "AI 실패 사례", "AX 리스크"],
+          }),
+        ]}
+      />
       <PageHead
         crumb={[["사례·자료", "/cases/"], ["실패·중단 사례", "/library/failures/"], [f.org]]}
         icon={<OrgMark id={f.id} org={f.org} size="lg" />}

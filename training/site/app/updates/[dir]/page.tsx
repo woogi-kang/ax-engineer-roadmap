@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHead } from "@/components/ui";
+import JsonLd from "@/components/JsonLd";
 import { load } from "@/lib/content";
 import { renderReadme } from "@/lib/markdown";
+import { articleJsonLd, breadcrumbJsonLd, pageMeta } from "@/lib/seo";
 
 type Params = { params: Promise<{ dir: string }> };
 const get = (dir: string) => {
@@ -18,7 +20,15 @@ export const dynamicParams = false;
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const u = get((await params).dir);
-  return { title: u.title, description: u.summary };
+  return pageMeta({
+    path: `/updates/${u.dir}/`,
+    title: `${u.title} · 소식`,
+    description: u.summary,
+    type: "article",
+    publishedTime: u.date,
+    section: "업데이트",
+    keywords: [u.title, "AX Engineer Roadmap 업데이트", "릴리스 노트"],
+  });
 }
 
 export default async function UpdatePage({ params }: Params) {
@@ -31,6 +41,22 @@ export default async function UpdatePage({ params }: Params) {
   const next = all[i + 1];
   return (
     <>
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([
+            ["소식", "/updates/"],
+            [u.title, `/updates/${u.dir}/`],
+          ]),
+          articleJsonLd({
+            type: "BlogPosting",
+            headline: u.title,
+            description: u.summary,
+            path: `/updates/${u.dir}/`,
+            datePublished: u.date,
+            section: "업데이트",
+          }),
+        ]}
+      />
       <PageHead crumb={[["소식", "/updates/"], [u.title]]} eyebrow={<time dateTime={u.date}>{u.date}</time>} title={u.title} lede={u.summary} />
       <article className="prose" dangerouslySetInnerHTML={{ __html: html }} />
       {(prev || next) && (

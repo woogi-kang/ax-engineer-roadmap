@@ -5,12 +5,21 @@ import { ghBlob } from "@/lib/roadmap";
 import { renderRoadmapMd } from "@/lib/markdown";
 import { library, homeOf, regionKo, stageTone, verifyTone, IND_KO } from "@/lib/library";
 import { More, PageHead } from "@/components/ui";
+import JsonLd from "@/components/JsonLd";
 import LibTiles from "@/components/LibTiles";
 import LibFilter from "@/components/LibFilter";
 import OrgMark from "@/components/OrgMark";
+import { breadcrumbJsonLd, collectionPageJsonLd, pageMeta } from "@/lib/seo";
 import "../library.css";
 
-export const metadata: Metadata = { title: "공개 AX 사례" };
+const DESC = "국내외 기업과 공공기관이 직접 공개한 AX(AI 전환) 업무 사례를 산업, 도입 단계, 성과 검증 수준, 원문 출처별로 정리했어요.";
+
+export const metadata: Metadata = pageMeta({
+  path: "/library/public/",
+  title: "공개 AX 사례",
+  description: DESC,
+  keywords: ["공개 AX 사례", "기업 AI 도입 사례", "국내 AI 전환 사례", "해외 AI 에이전트 사례", "AI ROI 근거"],
+});
 
 const count = <T,>(xs: T[], f: (x: T) => string) => {
   const m = new Map<string, number>();
@@ -37,6 +46,20 @@ export default async function PublicPage() {
 
   return (
     <>
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([
+            ["사례·자료", "/cases/"],
+            ["공개 AX 사례", "/library/public/"],
+          ]),
+          collectionPageJsonLd({
+            name: "공개 AX 사례",
+            description: DESC,
+            path: "/library/public/",
+            items: P.map((p) => ({ name: `${p.org}: ${p.w}`, path: `/library/public/${p.id}/` })),
+          }),
+        ]}
+      />
       <PageHead crumb={[["사례·자료", "/cases/"], ["공개 AX 사례"]]} title="공개 AX 사례" lede="회사와 기관이 직접 공개한 AX 업무 사례예요. 사례를 누르면 업무 흐름과 근거를 볼 수 있어요." />
       <LibTiles on="public" />
 
