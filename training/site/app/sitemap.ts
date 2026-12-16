@@ -53,6 +53,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   add("/library/jobs/", { changeFrequency: "weekly", priority: 0.9 });
   add("/updates/", { lastModified: content.updates[0]?.date, changeFrequency: "weekly", priority: 0.75 });
   add("/ax/lab/", { changeFrequency: "monthly", priority: 0.85 });
+  add("/ax/workbench/", { changeFrequency: "monthly", priority: 0.85 });
   add("/legal/", { changeFrequency: "yearly", priority: 0.3 });
 
   // 로드맵 주제
