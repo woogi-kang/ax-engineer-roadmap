@@ -4,7 +4,13 @@ This project follows the intent of [Semantic Versioning](https://semver.org/) to
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-16
+
 ### Added
+
+- Added the 10-stage zero-dependency Python code lab suite (`labs/`, AX Desk `v0.1` → `v1.0`, 80 pytest tests) and the `Validate AX Desk labs` GitHub Actions workflow
+- Integrated the browser-native Next.js + Pyodide/PGlite interactive learning platform (`training/site/`, live at `axroadmap.com`) with a 2-tier curriculum for both non-developer practitioners and junior/senior developers
+- Switched root `README.md` and `labs/README.md` to English-first (preserving `README.ko.md` and `labs/README.ko.md`), declared MIT licensing for `labs/` in `labs/pyproject.toml` and `NOTICE.md`, and added English verification commands to `AGENTS.md`
 
 - Added 12 AX, AI agent, and FDE posting records (J028–J039), bringing the hiring registry to 39, and recorded per-platform access results and held candidates from 2026-10-27
 - Added a monthly title-level list of every Korean AX, AI Agent, and FDE posting (October 2026: 138 JobKorea postings), with collection criteria, procedure, and a generator and check script
@@ -142,7 +148,8 @@ This project follows the intent of [Semantic Versioning](https://semver.org/) to
 - Public contribution rules and GitHub issue and pull-request templates
 - Complete English edition of the roadmap, lifecycle, maturity model, practice path, case, and toolkit
 
-[Unreleased]: https://github.com/woogi-kang/ax-engineer-roadmap/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/woogi-kang/ax-engineer-roadmap/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/woogi-kang/ax-engineer-roadmap/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/woogi-kang/ax-engineer-roadmap/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/woogi-kang/ax-engineer-roadmap/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/woogi-kang/ax-engineer-roadmap/compare/v0.1.0...v0.2.0

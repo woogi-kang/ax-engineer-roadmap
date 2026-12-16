@@ -6,7 +6,9 @@ import { renderRoadmapMd } from "@/lib/markdown";
 import { autonomyLevels, autonomyRange, caseDetail, library, projectStages } from "@/lib/library";
 import { Diff, More, PageHead, SecHead } from "@/components/ui";
 import CopyText from "@/components/CopyText";
+import JsonLd from "@/components/JsonLd";
 import OrgMark from "@/components/OrgMark";
+import { articleJsonLd, breadcrumbJsonLd, pageMeta } from "@/lib/seo";
 import "../../library.css";
 
 type Params = { params: Promise<{ id: string }> };
@@ -17,7 +19,19 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { id } = await params;
   const c = roadmap().cases.find((x) => x.id === id);
-  return { title: `${c?.t ?? ""} · 업무 사례` };
+  const meta = c ? readRmJson<{ verified_at?: string; systems?: string[] }>(`case-studies/${c.id}/case.json`) : null;
+  const desc = c
+    ? `${c.area}(${c.industry}) 분야의 '${c.t}' AX 업무 설계 사례예요. 난이도 ${c.diff}/5, 위험 ${c.risk} 기준으로 자율성 범위, 시스템 구성, 점검 항목을 정리했어요.`
+    : undefined;
+  return pageMeta({
+    path: `/library/cases/${id}/`,
+    title: `${c?.t ?? ""} · 업무 사례`,
+    description: desc,
+    type: "article",
+    modifiedTime: meta?.verified_at,
+    section: "AX 업무 사례",
+    keywords: c ? [c.t, c.area, c.industry, "AX 업무 사례", ...(meta?.systems?.slice(0, 4) ?? [])] : undefined,
+  });
 }
 
 function Cmd({ code }: { code: string }) {
@@ -58,6 +72,24 @@ export default async function CasePage({ params }: Params) {
 
   return (
     <>
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([
+            ["사례·자료", "/cases/"],
+            ["업무 사례", "/library/"],
+            [c.t, `/library/cases/${c.id}/`],
+          ]),
+          articleJsonLd({
+            type: "TechArticle",
+            headline: c.t,
+            description: `${c.area}(${c.industry}) 분야의 '${c.t}' AX 업무 설계 사례예요. 난이도 ${c.diff}/5, 위험 ${c.risk} 기준으로 자율성 범위와 점검 항목을 정리했어요.`,
+            path: `/library/cases/${c.id}/`,
+            dateModified: c.json.verified_at,
+            section: `업무 사례 · ${c.area}`,
+            keywords: [c.t, c.area, c.industry, ...c.json.systems],
+          }),
+        ]}
+      />
       <PageHead
         crumb={[["사례·자료", "/cases/"], ["업무 사례", "/library/"], [c.t]]}
         title={c.t}
@@ -119,10 +151,10 @@ export default async function CasePage({ params }: Params) {
             <div className="lb-res">
               <SecHead title="레포에 올라간 실행 결과" as="h3" right={<span className="cnt lb-num">{c.summary.asOf}</span>} />
               <p className="lb-p">
-                합성 VOC {c.summary.input}개를 넣어 업무 제안 {c.summary.proposals}개를 만들었고,{" "}
+                합성 입력 {c.summary.input}건을 넣어 업무 제안 {c.summary.proposals}건을 만들었고,{" "}
                 {c.summary.passed ? <b className="lb-ok">평가를 통과했어요.</b> : <b className="lb-err">평가를 통과하지 못했어요.</b>}
               </p>
-              <div className="lb-bars" role="img" aria-label={`처리 상태: ${Object.entries(c.summary.status).map(([s, n]) => `${s} ${n}개`).join(", ")}`}>
+              <div className="lb-bars" role="img" aria-label={`처리 상태: ${Object.entries(c.summary.status).map(([s, n]) => `${s} ${n}건`).join(", ")}`}>
                 {Object.entries(c.summary.status)
                   .sort((a, b) => b[1] - a[1])
                   .map(([s, n]) => (
@@ -135,7 +167,7 @@ export default async function CasePage({ params }: Params) {
                     </div>
                   ))}
               </div>
-              <p className="lb-note">레포의 artifacts/run-summary.json 값이에요. 합성 입력이라 실제 회사 VOC의 분포를 뜻하지 않아요.</p>
+              <p className="lb-note">레포의 artifacts/run-summary.json 값이에요. 합성 입력이라 실제 업무 데이터의 분포를 뜻하지 않아요.</p>
               {c.dashboard && (
                 <More label="결과 대시보드 보기">
                   <figure className="lb-fig">

@@ -1,0 +1,157 @@
+{
+  "v": 1,
+  "kind": "js",
+  "source": "수업 코드 예제(브라우저 자바스크립트 실행)",
+  "cells": [
+    {
+      "id": "p1c1",
+      "chain": "p1c1",
+      "page": 6,
+      "title": "조건이 true일 때만 중괄호 안이 실행돼요",
+      "part": "1. 왜 필요한가와 큰 그림",
+      "code": "const qty = 12;\nif (qty >= 10) {\n  console.log(\"단체 주문이에요\");\n}\nconsole.log(\"주문 끝\");",
+      "expect": [
+        "단체 주문이에요",
+        "주문 끝"
+      ]
+    },
+    {
+      "id": "p2c1",
+      "chain": "p2c1",
+      "page": 8,
+      "title": "+= 는 더해서 다시 담고, ++ 는 1을 더해요",
+      "part": "2. 연산과 형 변환",
+      "code": "let stamp = 0;\nstamp += 1;\nconsole.log(stamp);\nstamp++;\nconsole.log(stamp);\nstamp *= 10;\nconsole.log(stamp);\nstamp--;\nconsole.log(stamp);",
+      "expect": [
+        "1",
+        "2",
+        "20",
+        "19"
+      ]
+    },
+    {
+      "id": "p2c2",
+      "chain": "p2c2",
+      "page": 10,
+      "title": "Number()는 숫자로, String()은 글자로 바꿔요",
+      "part": "2. 연산과 형 변환",
+      "code": "console.log(Number(\"3\") + 1);\nconsole.log(String(3) + 1);\nconsole.log(Number(\"3잔\"));\nconsole.log(typeof NaN);\nconsole.log(Number(\"\"));",
+      "expect": [
+        "4",
+        "31",
+        "NaN",
+        "number",
+        "0"
+      ]
+    },
+    {
+      "id": "p3c1",
+      "chain": "p3c1",
+      "page": 12,
+      "title": "== 는 타입을 바꿔서 비교해서 1과 \"1\"도 같다고 해요",
+      "part": "3. 비교와 논리",
+      "code": "console.log(1 === \"1\");\nconsole.log(1 == \"1\");\nconsole.log(0 == \"\");\nconsole.log(0 === \"\");\nconsole.log(null == undefined);",
+      "expect": [
+        "false",
+        "true",
+        "true",
+        "false",
+        "true"
+      ]
+    },
+    {
+      "id": "p3c2",
+      "chain": "p3c2",
+      "page": 13,
+      "title": "&& 는 and, || 는 or, ! 는 not이에요",
+      "part": "3. 비교와 논리",
+      "code": "const qty = 12;\nconst member = true;\nconsole.log(qty >= 10 && member);\nconsole.log(qty >= 20 && member);\nconsole.log(qty >= 20 || member);\nconsole.log(!member);",
+      "expect": [
+        "true",
+        "false",
+        "true",
+        "false"
+      ]
+    },
+    {
+      "id": "p3c3",
+      "chain": "p3c3",
+      "page": 14,
+      "title": "빈 배열 [ ] 는 JS에서 true예요. 파이썬과 반대예요",
+      "part": "3. 비교와 논리",
+      "code": "console.log(Boolean(false), Boolean(0), Boolean(\"\"));\nconsole.log(Boolean(null), Boolean(undefined), Boolean(NaN));\nconsole.log(Boolean(\"0\"), Boolean(\" \"), Boolean([]));",
+      "expect": [
+        "false false false",
+        "false false false",
+        "true true true"
+      ]
+    },
+    {
+      "id": "p4c1",
+      "chain": "p4c1",
+      "page": 16,
+      "title": "위에서부터 처음 true인 블록 하나만 실행돼요",
+      "part": "4. if와 switch",
+      "code": "const stamp = 7;\nif (stamp >= 10) {\n  console.log(\"음료 한 잔 무료\");\n} else if (stamp >= 5) {\n  console.log(\"사이즈 업 무료\");\n} else {\n  console.log(\"도장을 더 모아요\");\n}",
+      "expect": [
+        "사이즈 업 무료"
+      ]
+    },
+    {
+      "id": "p4c2",
+      "chain": "p4c2",
+      "page": 17,
+      "title": "조건 ? 참일 때 값 : 거짓일 때 값",
+      "part": "4. if와 switch",
+      "code": "const member = true;\nconst discount = member ? 500 : 0;\nconsole.log(\"할인\", discount);",
+      "expect": [
+        "할인 500"
+      ]
+    },
+    {
+      "id": "p4c3",
+      "chain": "p4c3",
+      "page": 18,
+      "title": "값 하나를 여러 경우와 견줄 때 switch를 써요",
+      "part": "4. if와 switch",
+      "code": "const size = \"M\";\nswitch (size) {\n  case \"S\":\n    console.log(\"추가 요금 0원\");\n    break;\n  case \"M\":\n    console.log(\"추가 요금 500원\");\n    break;\n  case \"L\":\n    console.log(\"추가 요금 1000원\");\n    break;\n  default:\n    console.log(\"없는 사이즈예요\");\n}",
+      "expect": [
+        "추가 요금 500원"
+      ]
+    },
+    {
+      "id": "p5c1",
+      "chain": "p5c1",
+      "page": 24,
+      "title": "9 <= hour < 18 은 JS에서 늘 true가 돼요",
+      "part": "5. 오류와 함정",
+      "code": "const hour = 20;\nconsole.log(9 <= hour < 18);\nconsole.log(hour >= 9 && hour < 18);",
+      "expect": [
+        "true",
+        "false"
+      ]
+    },
+    {
+      "id": "p6c1",
+      "chain": "p6c1",
+      "page": 28,
+      "title": "주문 금액을 사이즈, 단체 할인, 쿠폰까지 계산해요",
+      "part": "6. 실제 상황",
+      "code": "const price = 4500;\nconst qty = 12;\nconst size = \"L\";\nconst coupon = \"WELCOME\";\nlet total = price * qty;\nswitch (size) {\n  case \"M\":\n    total += 500 * qty;\n    break;\n  case \"L\":\n    total += 1000 * qty;\n    break;\n}\nif (qty >= 10) {\n  total *= 0.9;\n}\nif (coupon) {\n  total -= 1000;\n}\nconsole.log(\"합계\", total);",
+      "expect": [
+        "합계 58400"
+      ]
+    },
+    {
+      "id": "p6c2",
+      "chain": "p6c2",
+      "page": 29,
+      "title": "요일과 시간으로 지금 주문할 수 있는지 알려 줘요",
+      "part": "6. 실제 상황",
+      "code": "const day = \"토\";\nconst hour = 9;\nconst weekend = day === \"토\" || day === \"일\";\nconst open = weekend ? 10 : 8;\nif (hour >= open && hour < 22) {\n  console.log(\"지금 주문할 수 있어요\");\n} else {\n  console.log(\"지금은 문을 닫았어요\", open + \"시에 열어요\");\n}",
+      "expect": [
+        "지금은 문을 닫았어요 10시에 열어요"
+      ]
+    }
+  ]
+}

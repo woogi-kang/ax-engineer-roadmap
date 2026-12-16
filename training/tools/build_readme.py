@@ -45,12 +45,18 @@ def check_pdf_manifest(root, data):
         for need in (html, html.with_name("README.md")):
             if not need.is_file() or not need.resolve().is_relative_to(root.resolve()):
                 raise SystemExit(f"Missing or invalid path: {need}")
-        if (not isinstance(item, dict) or type(item.get("bytes")) is not int or item["bytes"] <= 0
-                or not isinstance(item.get("sha256"), str) or not re.fullmatch(r"[a-f0-9]{64}", item["sha256"])
-                or item.get("htmlSha256") != hashlib.sha256(html.read_bytes()).hexdigest()):
-            raise SystemExit(f"Invalid or outdated pdf-manifest.json entry: {name}")
-        # Clean checkouts omit the PDF. An author's local export must match the published version.
-        if path.exists() or path.is_symlink():
+        # v1 pins the PDF digest. v2 pins only the deck HTML; CI builds and uploads that PDF after merge.
+        v1 = isinstance(item, dict) and "sha256" in item
+        if (not isinstance(item, dict)
+                or item.get("htmlSha256") != hashlib.sha256(html.read_bytes()).hexdigest()
+                or (not v1 and item.keys() != {"htmlSha256"})
+                or (v1 and (type(item.get("bytes")) is not int or item["bytes"] <= 0
+                            or not isinstance(item["sha256"], str)
+                            or not re.fullmatch(r"[a-f0-9]{64}", item["sha256"])))):
+            raise SystemExit(f"Invalid or outdated pdf-manifest.json entry: {name} "
+                             f"(after changing the deck, run: cd training/site && npm run pdf -- index {c['dir']})")
+        # Clean checkouts omit the PDF. An author's local export must match the published v1 version.
+        if v1 and (path.exists() or path.is_symlink()):
             if (not path.is_file() or not path.resolve().is_relative_to(root.resolve())
                     or path.stat().st_size != item["bytes"]
                     or hashlib.sha256(path.read_bytes()).hexdigest() != item["sha256"]):

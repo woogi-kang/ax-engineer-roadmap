@@ -1,0 +1,33 @@
+name: Trigger Cloudflare Pages build
+
+# Cloudflare Pages가 GitHub 앱으로 들어온 push에서 빌드를 시작하지 않는 경우가 있어,
+# main에 push될 때마다 배포 훅을 직접 불러 운영 빌드를 시작한다.
+# 훅 주소는 저장소 시크릿 CF_DEPLOY_HOOK_URL에만 두고 로그에 찍지 않는다.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: cloudflare-deploy-hook
+  cancel-in-progress: false
+
+jobs:
+  deploy-hook:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Call Cloudflare deploy hook
+        env:
+          HOOK: ${{ secrets.CF_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::error::CF_DEPLOY_HOOK_URL secret is missing"
+            exit 1
+          fi
+          code=$(curl -sS -o /dev/null -w '%{http_code}' -X POST "$HOOK")
+          echo "Cloudflare deploy hook answered HTTP $code"
+          case "$code" in 2*) ;; *) exit 1 ;; esac

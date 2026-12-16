@@ -4,7 +4,7 @@
 
 # AX Engineer Roadmap
 
-[한국어](../README.md) · [English](README.md) · [Learning site in Korean](https://axroadmap.com/) · [Build the site](#build-the-learning-site) · [Contribute](CONTRIBUTING.md)
+[English](../README.md) · [한국어](../README.ko.md) · [Learning site in Korean](https://axroadmap.com/) · [Python Labs (10 Labs · 80 Tests)](../labs/README.md) · [Build the site](#build-the-learning-site) · [Contribute](CONTRIBUTING.md)
 
 An **AX Engineer** identifies work AI can help with, integrates it into existing systems and evaluates the results. The engineer and the process owner decide which steps to automate and where people need to make decisions. AX stands for AI Transformation. Titles and responsibilities vary by organization.
 
@@ -282,4 +282,4 @@ Runnable examples, design targets, and outside organizations' reports are distin
 
 [Contribute](CONTRIBUTING.md) · [Questions and support](SUPPORT.md) · [Source policy](research/source-policy.md) · [Governance](GOVERNANCE.md) · [Security](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md)
 
-Latest release: `v0.4.0` · Previous release: `v0.3.0` · [MIT License](../LICENSE)
+Latest release: `v0.5.0` · Previous release: `v0.4.0` · [MIT License](../LICENSE)

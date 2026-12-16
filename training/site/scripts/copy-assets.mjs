@@ -97,6 +97,16 @@ function copyTree(from, to, skip = () => false) {
   }
 }
 copyTree(path.join(SITE, "assets"), path.join(PUB, "img"));
+// 실행 가능한 업무 사례의 결과 대시보드 그림을 정적 파일로 복사해요(HTML에 base64로 넣지 않아요).
+const RM = process.env.ROADMAP_DIR ? path.resolve(process.env.ROADMAP_DIR) : path.resolve(ROOT, "..");
+const caseDir = path.join(RM, "case-studies");
+if (fs.existsSync(caseDir)) {
+  for (const entry of fs.readdirSync(caseDir, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const png = path.join(caseDir, entry.name, "artifacts", "dashboard.png");
+    if (fs.existsSync(png)) copy(png, path.join(PUB, "img", "cases", `${entry.name}-dashboard.png`));
+  }
+}
 // 웹과 React 강의도 같은 크기의 컬러 로고로 표시해요.
 for (const { slug, hex, path: shape } of [siHtml5, siReact, siNextdotjs, siSupabase]) {
   fs.writeFileSync(path.join(PUB, "img", "logos", slug + ".svg"),

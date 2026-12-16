@@ -1,0 +1,5 @@
+<form class="mt-6 flex gap-3" action="" encType="multipart/form-data" method="POST">
+<input type="hidden" name="$ACTION_ID_4054211271cc9fc72055f6c5e07d7be9ce25ad4bf5"/>
+<input placeholder="메뉴 이름" required="" class="rounded-lg border border-amber-300 bg-white px-4 py-2" name="name"/>
+<input type="number" placeholder="가격" required="" class="w-32 rounded-lg border border-amber-300 bg-white px-4 py-2" name="price"/>
+<button class="rounded-lg bg-amber-700 px-4 py-2 font-bold text-white">메뉴 추가</button>

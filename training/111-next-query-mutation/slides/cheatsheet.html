@@ -1,0 +1,24 @@
+<section id="cheatsheet" data-transition="fade" style="background:#FFFFFF;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#3F5873">한 장 요약</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:52px;font-weight:700;line-height:1.2;color:#1D2330">쓰기와 미리 받기에 쓰는 줄</h2>
+<p style="position:absolute;left:96px;top:192px;font-size:32px;font-weight:900;color:#B26A00">브라우저 · OrderAdmin</p>
+<div style="position:absolute;left:96px;top:250px;width:900px;height:248px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:130px;flex:none;font-size:23px;font-weight:700;color:#4A5262">쓰기</p><p style="flex:1;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:20px;line-height:34px;color:#1D2330;white-space:pre">const queryClient = useQueryClient();
+const mutation = useMutation({
+  mutationFn: (id: number) =&gt; patchOrderStatus(id, "완료"),
+  onSuccess: () =&gt;
+    queryClient.invalidateQueries({ queryKey: ["orders"] }),
+});</p></div>
+<div style="position:absolute;left:96px;top:498px;width:900px;height:112px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:130px;flex:none;font-size:23px;font-weight:700;color:#4A5262">버튼</p><p style="flex:1;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:20px;line-height:34px;color:#1D2330;white-space:pre">disabled={mutation.isPending &amp;&amp; mutation.variables === o.id}
+onClick={() =&gt; mutation.mutate(o.id)}</p></div>
+<p style="position:absolute;left:1040px;top:192px;font-size:32px;font-weight:900;color:#5A3BB8">서버 · page.tsx</p>
+<div style="position:absolute;left:1040px;top:250px;width:784px;height:248px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:130px;flex:none;font-size:23px;font-weight:700;color:#4A5262">서버 page</p><p style="flex:1;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:20px;line-height:34px;color:#1D2330;white-space:pre">await connection();
+const queryClient = new QueryClient();
+await queryClient.prefetchQuery({
+  queryKey: ["orders"], queryFn: getOrders,
+});
+&lt;HydrationBoundary state={dehydrate(queryClient)}&gt;</p></div>
+<div style="position:absolute;left:1040px;top:498px;width:784px;height:78px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:130px;flex:none;font-size:23px;font-weight:700;color:#4A5262">확인</p><p style="flex:1;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:20px;line-height:34px;color:#1D2330;white-space:pre">curl -s …/admin/orders | grep -o "완료로 바꾸기" | wc -l</p></div>
+<div style="position:absolute;left:1040px;top:576px;width:784px;height:112px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:130px;flex:none;font-size:23px;font-weight:700;color:#4A5262">하지 않기</p><p style="flex:1;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:20px;line-height:34px;color:#A33131;white-space:pre">onSuccess: () =&gt; { invalidate… }
+서버에서 fetch("/api/orders")</p></div>
+<aside>쓰기와 미리 받기에 쓰는 줄을 한 장에 모았어요. 왼쪽은 브라우저 쪽 OrderAdmin이에요. useMutation과 onSuccess의 invalidateQueries, 누른 줄만 기다리는 버튼이에요. 오른쪽은 서버 page예요. connection, prefetchQuery, HydrationBoundary로 첫 HTML을 채우고, curl로 확인해요. 아래 빨간 두 줄은 오늘 본 함정이에요.</aside>
+</section>

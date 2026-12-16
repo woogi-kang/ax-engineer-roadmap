@@ -1,0 +1,181 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "82-react-structure 덱의 터미널 화면(챕터 도구로 실제 실행한 출력)",
+ "cells": [
+  {
+   "id": "s0-tree",
+   "page": 6,
+   "title": "my-cafe 프로젝트 폴더 구조를 확인해요",
+   "part": "1 · 화면은 어디서 오나요",
+   "steps": [
+    {
+     "cmd": "cd ~/my-cafe",
+     "cwd": "~",
+     "out": []
+    },
+    {
+     "cmd": "ls",
+     "cwd": "~/my-cafe",
+     "out": [
+      "README.md          package-lock.json  src                tsconfig.node.json",
+      "index.html         package.json       tsconfig.app.json  vite.config.ts",
+      "node_modules       public             tsconfig.json"
+     ]
+    },
+    {
+     "cmd": "ls src",
+     "cwd": "~/my-cafe",
+     "out": [
+      "App.css    App.tsx    assets     index.css  main.tsx"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s1-flow",
+   "page": 9,
+   "title": "index.html과 main.tsx의 연결 고리를 읽어요",
+   "part": "2 · index.html → main.tsx → App.tsx",
+   "steps": [
+    {
+     "cmd": "cat index.html",
+     "cwd": "~/my-cafe",
+     "out": [
+      "<!doctype html>",
+      "<html lang=\"en\">",
+      "  <head>",
+      "    <meta charset=\"UTF-8\" />",
+      "    <title>my-cafe</title>",
+      "  </head>",
+      "  <body>",
+      "    <div id=\"root\"></div>",
+      "    <script type=\"module\" src=\"/src/main.tsx\"></script>",
+      "  </body>",
+      "</html>"
+     ]
+    },
+    {
+     "cmd": "cat src/main.tsx",
+     "cwd": "~/my-cafe",
+     "out": [
+      "import { StrictMode } from 'react'",
+      "import { createRoot } from 'react-dom/client'",
+      "import './index.css'",
+      "import App from './App.tsx'",
+      "",
+      "createRoot(document.getElementById('root')!).render(",
+      "  <StrictMode>",
+      "    <App />",
+      "  </StrictMode>,",
+      ")"
+     ],
+     "note": "index.html의 #root 자리에 main.tsx가 App을 그려 넣어요."
+    }
+   ]
+  },
+  {
+   "id": "s2-scripts",
+   "page": 16,
+   "title": "package.json의 scripts를 확인하고 개발 서버를 켜요",
+   "part": "3 · 나머지 폴더와 설정 파일",
+   "steps": [
+    {
+     "cmd": "npm run",
+     "cwd": "~/my-cafe",
+     "out": [
+      "Scripts available in my-cafe@0.0.0 via `npm run-script`:",
+      "  dev",
+      "    vite",
+      "  build",
+      "    tsc -b && vite build",
+      "  lint",
+      "    oxlint",
+      "  preview",
+      "    vite preview"
+     ]
+    },
+    {
+     "cmd": "npm run dev",
+     "cwd": "~/my-cafe",
+     "out": [
+      "",
+      "> my-cafe@0.0.0 dev",
+      "> vite",
+      "",
+      "  VITE v8.4.1  ready in 151 ms",
+      "",
+      "  ➜  Local:   http://localhost:5173/",
+      "  ➜  Network: use --host to expose",
+      "  ➜  press h + enter to show help"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3-build",
+   "page": 18,
+   "title": "npm run build로 배포용 dist 폴더를 만들어요",
+   "part": "3 · 나머지 폴더와 설정 파일",
+   "steps": [
+    {
+     "cmd": "npm run build",
+     "cwd": "~/my-cafe",
+     "out": [
+      "",
+      "> my-cafe@0.0.0 build",
+      "> tsc -b && vite build",
+      "",
+      "vite v8.4.1 building client environment for production...",
+      "✓ 20 modules transformed.",
+      "dist/index.html                  0.45 kB │ gzip:  0.29 kB",
+      "dist/assets/react-CHdo91hT.svg   4.12 kB │ gzip:  2.06 kB",
+      "dist/assets/vite-BF8QNONU.svg    8.70 kB │ gzip:  1.60 kB",
+      "dist/assets/hero-CLDdwZDr.png   13.05 kB",
+      "dist/assets/index-D64VDMd1.css   4.10 kB │ gzip:  1.47 kB",
+      "dist/assets/index-C1aSjDV5.js  221.92 kB │ gzip: 69.16 kB",
+      "✓ built in 152ms"
+     ]
+    },
+    {
+     "cmd": "ls dist",
+     "cwd": "~/my-cafe",
+     "out": [
+      "assets       favicon.svg  icons.svg    index.html"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s4-wrongdir",
+   "page": 25,
+   "title": "프로젝트 밖에서 실행했을 때 오류를 고쳐요",
+   "part": "4 · 오류와 함정",
+   "steps": [
+    {
+     "cmd": "npm run dev",
+     "cwd": "~",
+     "out": [
+      "npm error code ENOENT",
+      "npm error syscall open",
+      "npm error path /Users/haneul/package.json",
+      "npm error Could not read package.json"
+     ]
+    },
+    {
+     "cmd": "cd my-cafe && npm run dev",
+     "cwd": "~",
+     "out": [
+      "",
+      "> my-cafe@0.0.0 dev",
+      "> vite",
+      "",
+      "  VITE v8.4.1  ready in 151 ms",
+      "",
+      "  ➜  Local:   http://localhost:5173/"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,143 @@
+{
+  "v": 1,
+  "kind": "js",
+  "source": "72-js-json 수업 덱의 자바스크립트 예제를 브라우저에서 바로 실행한 출력",
+  "cells": [
+    {
+      "id": "j72a",
+      "chain": "j72a",
+      "page": 4,
+      "part": "1 · 객체를 글자로",
+      "title": "객체를 글자에 붙이면 [object Object]",
+      "code": "const latte = { name: \"라떼\", price: 5000 };\nconsole.log(latte);\nconsole.log(\"주문: \" + latte);\nconsole.log(`주문: ${latte}`);",
+      "expect": [
+        "{ name: '라떼', price: 5000 }",
+        "주문: [object Object]",
+        "주문: [object Object]"
+      ]
+    },
+    {
+      "id": "j72b",
+      "chain": "j72b",
+      "page": 7,
+      "part": "1 · 객체를 글자로",
+      "title": "JSON.stringify로 객체를 글자로",
+      "code": "const latte = { name: \"라떼\", price: 5000, hot: true };\nconst text = JSON.stringify(latte);\nconsole.log(latte);\nconsole.log(text);\nconsole.log(text[0]);\nconsole.log(text.length);",
+      "expect": [
+        "{ name: '라떼', price: 5000, hot: true }",
+        "{\"name\":\"라떼\",\"price\":5000,\"hot\":true}",
+        "{",
+        "37"
+      ]
+    },
+    {
+      "id": "j72c",
+      "chain": "j72c",
+      "page": 9,
+      "part": "2 · stringify 더 보기",
+      "title": "null, 2로 들여 써서 보기 좋게",
+      "code": "const order = {\n  menu: \"라떼\",\n  qty: 2,\n  hot: true,\n  memo: null,\n  options: [\"샷 추가\", \"시럽\"],\n};\nconsole.log(JSON.stringify(order));\nconsole.log(JSON.stringify(order, null, 2));",
+      "expect": [
+        "{\"menu\":\"라떼\",\"qty\":2,\"hot\":true,\"memo\":null,\"options\":[\"샷 추가\",\"시럽\"]}",
+        "{",
+        "  \"menu\": \"라떼\",",
+        "  \"qty\": 2,",
+        "  \"hot\": true,",
+        "  \"memo\": null,",
+        "  \"options\": [",
+        "    \"샷 추가\",",
+        "    \"시럽\"",
+        "  ]",
+        "}"
+      ]
+    },
+    {
+      "id": "j72d",
+      "chain": "j72d",
+      "page": 12,
+      "part": "2 · stringify 더 보기",
+      "title": "JSON에서 빠지거나 null이 되는 값",
+      "code": "const menu = {\n  name: \"라떼\",\n  price: 5000,\n  size: undefined,\n  order: () => \"주문했어요\",\n};\nconsole.log(menu.order());\nconsole.log(JSON.stringify(menu));\nconsole.log(JSON.stringify([1, undefined, NaN]));",
+      "expect": [
+        "주문했어요",
+        "{\"name\":\"라떼\",\"price\":5000}",
+        "[1,null,null]"
+      ]
+    },
+    {
+      "id": "j72e",
+      "chain": "j72e",
+      "page": 14,
+      "part": "3 · parse로 되살리기",
+      "title": "JSON.parse로 글자를 객체로 되살리기",
+      "code": "const text = '{\"name\":\"라떼\",\"price\":5000}';\nconst latte = JSON.parse(text);\nconsole.log(latte);\nconsole.log(typeof latte);\nconsole.log(latte.price + 500);",
+      "expect": [
+        "{ name: '라떼', price: 5000 }",
+        "object",
+        "5500"
+      ]
+    },
+    {
+      "id": "j72f",
+      "chain": "j72f",
+      "page": 15,
+      "part": "3 · parse로 되살리기",
+      "title": "JSON 배열을 되살려 filter와 map",
+      "code": "const text = '[{\"name\":\"아메리카노\",\"price\":4500},{\"name\":\"라떼\",\"price\":5000},{\"name\":\"모카\",\"price\":5500}]';\nconst menus = JSON.parse(text);\nconsole.log(menus.length);\nconsole.log(menus[1].name);\nconst names = menus.filter((m) => m.price >= 5000).map((m) => m.name);\nconsole.log(names);",
+      "expect": [
+        "3",
+        "라떼",
+        "[ '라떼', '모카' ]"
+      ]
+    },
+    {
+      "id": "j72g",
+      "chain": "j72g",
+      "page": 18,
+      "part": "5 · 오류와 함정",
+      "title": "parse를 빼먹으면 undefined와 NaN",
+      "code": "const text = '{\"name\":\"라떼\",\"price\":5000}';\nconsole.log(text.price);\nconsole.log(text.price + 500);\nconsole.log(JSON.parse(text).price + 500);",
+      "expect": [
+        "undefined",
+        "NaN",
+        "5500"
+      ]
+    },
+    {
+      "id": "j72h",
+      "chain": "j72h",
+      "page": 19,
+      "part": "5 · 오류와 함정",
+      "title": "작은따옴표 JSON은 SyntaxError",
+      "err": true,
+      "code": "const text = \"{'name': '라떼'}\";\nconst latte = JSON.parse(text);\nconsole.log(latte);",
+      "expect": [
+        "SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+      ]
+    },
+    {
+      "id": "j72i",
+      "chain": "j72i",
+      "page": 20,
+      "part": "5 · 오류와 함정",
+      "title": "끝 쉼표가 남은 JSON은 SyntaxError",
+      "err": true,
+      "code": "const text = '{\"name\":\"라떼\",\"price\":5000,}';\nconst latte = JSON.parse(text);\nconsole.log(latte);",
+      "expect": [
+        "SyntaxError: Expected double-quoted property name in JSON at position 26 (line 1 column 27)"
+      ]
+    },
+    {
+      "id": "j72j",
+      "chain": "j72j",
+      "page": 21,
+      "part": "5 · 오류와 함정",
+      "title": "이미 객체인 값을 parse하면 SyntaxError",
+      "err": true,
+      "code": "const latte = { name: \"라떼\", price: 5000 };\nconst copy = JSON.parse(latte);\nconsole.log(copy);",
+      "expect": [
+        "SyntaxError: \"[object Object]\" is not valid JSON"
+      ]
+    }
+  ]
+}

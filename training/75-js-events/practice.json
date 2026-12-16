@@ -1,0 +1,55 @@
+{
+  "v": 1,
+  "kind": "dom",
+  "source": "수업 덱의 코드를 브라우저 안에서 바로 누르고 고쳐 보는 칸이에요",
+  "cells": [
+    {
+      "id": "d75a",
+      "page": 8,
+      "part": "1 · 누르면 실행하기",
+      "title": "addEventListener와 실행 순서",
+      "goal": "먼저 아래 콘솔에 \"1. 시작\"과 \"3. 끝\"이 찍힌 것을 보고, 버튼을 여러 번 눌러 보세요. 누를 때마다 \"2. 눌렀어요\"가 뒤에 붙어요.",
+      "code": "<h1>우리 카페</h1>\n<button id=\"add\">라떼 한 잔 추가</button>\n<script>\n  console.log(\"1. 시작\");\n  const button = document.querySelector(\"#add\");\n\n  button.addEventListener(\"click\", () => {\n    console.log(\"2. 눌렀어요\");\n  });\n\n  console.log(\"3. 끝\");\n</script>\n"
+    },
+    {
+      "id": "d75b",
+      "page": 11,
+      "part": "2 · 클릭으로 화면 바꾸기",
+      "title": "더하기와 빼기 잔 수 카운터",
+      "goal": "추가 버튼과 빼기 버튼을 번갈아 눌러 보세요. 0잔 아래로는 내려가지 않는 것을 확인하고, 한 번에 2잔씩 늘어나도록 고쳐 보세요.",
+      "code": "<h1>우리 카페</h1>\n<button id=\"add\">라떼 한 잔 추가</button>\n<button id=\"sub\">한 잔 빼기</button>\n<p id=\"count\">0잔</p>\n<script>\n  const addButton = document.querySelector(\"#add\");\n  const subButton = document.querySelector(\"#sub\");\n  const countText = document.querySelector(\"#count\");\n  let count = 0;\n\n  addButton.addEventListener(\"click\", () => {\n    count++;\n    countText.textContent = `${count}잔`;\n  });\n\n  subButton.addEventListener(\"click\", () => {\n    if (count > 0) {\n      count--;\n    }\n    countText.textContent = `${count}잔`;\n  });\n</script>\n"
+    },
+    {
+      "id": "d75c",
+      "page": 14,
+      "part": "3 · 이벤트 객체와 target",
+      "title": "querySelectorAll과 event.target",
+      "goal": "메뉴 버튼 셋을 차례로 눌러 보세요. 함수 하나로 어느 버튼을 눌렀는지 알아내고, HTML에 녹차 버튼을 하나 더 붙여 테스트해 보세요.",
+      "code": "<h1>우리 카페</h1>\n<button class=\"menu\">아메리카노</button>\n<button class=\"menu\">라떼</button>\n<button class=\"menu\">모카</button>\n<p id=\"picked\">고른 메뉴: 없음</p>\n<script>\n  const buttons = document.querySelectorAll(\".menu\");\n  const picked = document.querySelector(\"#picked\");\n\n  for (const button of buttons) {\n    button.addEventListener(\"click\", (event) => {\n      picked.textContent = `고른 메뉴: ${event.target.textContent}`;\n      console.log(event.target.textContent);\n    });\n  }\n</script>\n"
+    },
+    {
+      "id": "d75d",
+      "page": 15,
+      "part": "4 · 입력과 보내기",
+      "title": "input 이벤트로 실시간 인사말 바꾸기",
+      "goal": "닉네임 칸에 글자를 한 자씩 쳐 보세요. 칠 때마다 아래 문장과 콘솔이 바로 바뀌어요.",
+      "code": "<h1>우리 카페</h1>\n<label for=\"nick\">닉네임</label>\n<input id=\"nick\" />\n<p id=\"hello\">안녕하세요</p>\n<script>\n  const nickInput = document.querySelector(\"#nick\");\n  const hello = document.querySelector(\"#hello\");\n\n  nickInput.addEventListener(\"input\", () => {\n    hello.textContent = `안녕하세요, ${nickInput.value}님`;\n    console.log(nickInput.value);\n  });\n</script>\n"
+    },
+    {
+      "id": "d75e",
+      "page": 17,
+      "part": "4 · 입력과 보내기",
+      "title": "submit과 event.preventDefault()",
+      "goal": "메뉴를 고르고 잔 수를 입력한 뒤 주문하기를 눌러 보세요. 잔 수를 비우고 눌렀을 때 브라우저가 막아 주는 것도 확인해 보세요.",
+      "code": "<h1>우리 카페</h1>\n<form id=\"order\">\n  <label for=\"menu\">메뉴</label>\n  <select id=\"menu\" name=\"menu\">\n    <option value=\"아메리카노\">아메리카노</option>\n    <option value=\"모카\">모카</option>\n    <option value=\"녹차\">녹차</option>\n  </select>\n  <label for=\"qty\">잔 수</label>\n  <input id=\"qty\" name=\"qty\" type=\"number\" min=\"1\" max=\"10\" required />\n  <button>주문하기</button>\n</form>\n<p id=\"result\"></p>\n<script>\n  const form = document.querySelector(\"#order\");\n  const menuSelect = document.querySelector(\"#menu\");\n  const qtyInput = document.querySelector(\"#qty\");\n  const result = document.querySelector(\"#result\");\n\n  form.addEventListener(\"submit\", (event) => {\n    event.preventDefault();\n    result.textContent = `${menuSelect.value} ${qtyInput.value}잔 주문 받았어요`;\n    console.log(menuSelect.value, qtyInput.value);\n  });\n</script>\n"
+    },
+    {
+      "id": "d75f",
+      "page": 29,
+      "part": "7 · 실제 상황",
+      "title": "입력할 때마다 거르는 메뉴 검색",
+      "goal": "검색 칸에 \"라\"나 \"카\"를 쳐 보세요. 글자를 지우면 4개가 다시 나오고, 품절인 라떼는 줄이 그어져 보여요.",
+      "code": "<style>\n  .soldout {\n    color: gray;\n    text-decoration: line-through;\n  }\n</style>\n<h1>우리 카페</h1>\n<label for=\"search\">메뉴 찾기</label>\n<input id=\"search\" placeholder=\"예: 라\" />\n<p id=\"found\">4개</p>\n<ul id=\"menu\"></ul>\n<script>\n  const menus = [\n    { name: \"아메리카노\", price: 4500, soldOut: false },\n    { name: \"라떼\", price: 5000, soldOut: true },\n    { name: \"모카\", price: 5500, soldOut: false },\n    { name: \"녹차\", price: 4800, soldOut: false },\n  ];\n  const searchInput = document.querySelector(\"#search\");\n  const found = document.querySelector(\"#found\");\n  const list = document.querySelector(\"#menu\");\n\n  function show(items) {\n    list.textContent = \"\";\n    for (const m of items) {\n      const li = document.createElement(\"li\");\n      li.textContent = `${m.name} ${m.price}원`;\n      if (m.soldOut) {\n        li.classList.add(\"soldout\");\n      }\n      list.append(li);\n    }\n    found.textContent = `${items.length}개`;\n  }\n\n  searchInput.addEventListener(\"input\", () => {\n    const word = searchInput.value;\n    show(menus.filter((m) => m.name.includes(word)));\n  });\n\n  show(menus);\n</script>\n"
+    }
+  ]
+}

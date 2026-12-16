@@ -1,20 +1,48 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { Cover, extraCoverSrc, PageHead, SecHead } from "@/components/ui";
-import { advanced, axNumber } from "@/lib/ax";
+import JsonLd from "@/components/JsonLd";
+import { advanced, axNumber, projects } from "@/lib/ax";
 import { load } from "@/lib/content";
 import { plainInline } from "@/lib/inline";
+import { breadcrumbJsonLd, collectionPageJsonLd, pageMeta } from "@/lib/seo";
 import "./tips.css";
 
-export const metadata = { title: "실전 심화", description: "개발 기초의 번외 강의와, AI 에이전트를 팀에서 운영하는 에이전트 심화 강의를 한곳에 모았어요." };
+const DESC = "개발 기초의 번외 강의와, AI 에이전트를 팀에서 운영하는 에이전트 심화 강의를 한곳에 모았어요.";
+
+export const metadata: Metadata = pageMeta({
+  path: "/tips/",
+  title: "실전 심화 · AI 에이전트 하네스와 팀 운영",
+  description: DESC,
+  keywords: ["AI 에이전트 운영", "AI 에이전트 하네스", "승인 훅", "스킬 설계", "AX 심화 강의"],
+});
 
 export default function TipsPage() {
   const { extras } = load();
   return (
     <>
-      <PageHead title="실전 심화" lede="개발 기초에 덧붙이는 번외 강의와, AI 에이전트를 팀에서 운영하는 에이전트 심화 강의를 골라요." />
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([["실전 심화", "/tips/"]]),
+          collectionPageJsonLd({
+            name: "실전 심화 · 번외 및 에이전트 운영 강의",
+            description: DESC,
+            path: "/tips/",
+            items: [
+              ...extras.map((e) => ({ name: e.title, path: `/extras/${e.dir}/` })),
+              ...advanced.map((a) => ({ name: a.title, path: `/tips/harness/${a.slug}/` })),
+            ],
+          }),
+        ]}
+      />
+      <PageHead
+        title="실전 심화"
+        lede="개발 기초를 보충하는 번외 강의와, 팀 단위 AI 에이전트 운영 심화 강의를 나눠서 모았어요."
+      />
       <section id="extras">
-        <SecHead title="번외 강의" />
+        <SecHead title="기초 보충 · 번외 강의" />
+        <p className="tips-lede">개발 기초 수업을 들으며 자주 막히는 터미널 환경과 에이전트 하네스 개념을 보충하는 슬라이드 강의예요.</p>
         <div className="tips-extras">
           {extras.map((e) => (
             <Link key={e.dir} className="card" href={`/extras/${e.dir}/`}>
@@ -29,8 +57,8 @@ export default function TipsPage() {
         </div>
       </section>
       <section className="sec" id="harness">
-        <SecHead title="에이전트 심화" />
-        <p className="tips-lede">팀에서 쓰는 AI 에이전트가 무엇을 읽고, 어떤 일을 실행할 수 있을지 정해요.</p>
+        <SecHead title="팀 운영 · 에이전트 심화" />
+        <p className="tips-lede">팀에서 쓰는 AI 에이전트의 규칙·스킬, 승인 훅, 데이터·도구 권한, 오안내 측정과 복구 기준을 순서대로 설계해요.</p>
         <ul className="rows" aria-label="에이전트 심화 강의">
           {advanced.map((lesson, i) => (
             <li key={lesson.slug}>
@@ -46,12 +74,18 @@ export default function TipsPage() {
       <section className="sec" id="data">
         <SecHead title="실습에 쓰는 데이터" />
         <ul className="rows">
-          <li>
-            <Link className="row" href="/ax/projects/support/">
-              <span className="tx"><b>고객 문의 처리 시스템</b><span>반품 문의 20건과 정답표로 분류 결과를 확인해요.</span></span>
-              <ChevronRight className="go" aria-hidden />
-            </Link>
-          </li>
+          {projects.map((p) => (
+            <li key={p.slug}>
+              <Link className="row" href={`/ax/projects/${p.slug}/`}>
+                <span className="tx">
+                  <b>{p.title}</b>
+                  <span>{p.summary}</span>
+                </span>
+                <span className="meta">{p.files.join(" · ")}</span>
+                <ChevronRight className="go" aria-hidden />
+              </Link>
+            </li>
+          ))}
         </ul>
       </section>
     </>

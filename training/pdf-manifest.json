@@ -473,5 +473,56 @@
     "sha256": "88017a2b0a980ba5cc44bc11a05cbb6b434bde23eebf47eb6d00e4e74f7a8bb3",
     "bytes": 2851242,
     "htmlSha256": "18e54ab5c3a0ae297a13199a50cb72f7761a11cf233f8ee71dc212f2661ec0f7"
+  },
+  "100-next-cache/next-cache-slides.pdf": {
+    "htmlSha256": "1fdbc74a9d3c2ed322a3bf2af9ddc406d7ac7f259897c5a250d39d8719819194"
+  },
+  "101-next-metadata/next-metadata-slides.pdf": {
+    "htmlSha256": "0a1d593588c95f5deb3b26ddd1c92075e47ea8ec83ea5ff166195aa22403e4b6"
+  },
+  "102-next-assets-env/next-assets-env-slides.pdf": {
+    "htmlSha256": "f12b7af8e3538ee0b5fe7a96cb43c749a1768b0331e067f7b522acf58835c83a"
+  },
+  "103-next-deploy/next-deploy-slides.pdf": {
+    "htmlSha256": "de2c9d9a495d85e2f383a8189a3c9aafe9c0af894871229ad3768dce3ec795f2"
+  },
+  "104-next-server-actions/next-server-actions-slides.pdf": {
+    "htmlSha256": "6730b9d7a5641b8431648d4d614f572070f075ff4e03ed2a87d87907ba6753bf"
+  },
+  "105-next-action-state/next-action-state-slides.pdf": {
+    "htmlSha256": "4bdc4536979d62013b112ed6c620ead6eeba47364bd6520c85eb2be8b88ae765"
+  },
+  "106-next-optimistic/next-optimistic-slides.pdf": {
+    "htmlSha256": "c98a9b70585d6c640dd7c09e25e703f554bc6d4a49d954d3ef5b847a75a93dc1"
+  },
+  "107-next-http/next-http-slides.pdf": {
+    "htmlSha256": "d578b8cfdf331fb64e591c5312da4fbd9fa88e4c1ef58448e2613bccc99c3a4b"
+  },
+  "108-next-url-state/next-url-state-slides.pdf": {
+    "htmlSha256": "6e6c67ae98a80c02327b0628df25102ce1e2db01b6b2ce27afc59b71768b5437"
+  },
+  "109-next-zustand/next-zustand-slides.pdf": {
+    "htmlSha256": "6322b971e2a3760cb89ea98a2fc7755254a5a6f91141d32f5d950aa7ec57fc23"
+  },
+  "110-next-tanstack-query/next-tanstack-query-slides.pdf": {
+    "htmlSha256": "f61ed57736ab445e253617ae43e3fb7030eda10711379534721369f70c530d60"
+  },
+  "111-next-query-mutation/next-query-mutation-slides.pdf": {
+    "htmlSha256": "7548ce6aa7bf469dab834280c7fbc339252742d812cb5aa508d0bec4468ea369"
+  },
+  "112-next-cafe-order/next-cafe-order-slides.pdf": {
+    "htmlSha256": "5760c8ec14c035492048527d57667d18ef0d14e31428fe48b1746c6119f64845"
+  },
+  "113-supabase-intro/supabase-intro-slides.pdf": {
+    "htmlSha256": "b14f347bd0a3e6618894356bb4840c7584b087d7e48db09f1945a6523f6095c8"
+  },
+  "114-supabase-database/supabase-database-slides.pdf": {
+    "htmlSha256": "e18e4e757593eb193509300de4abb2dba02a0ddb8f0fca73c115ccf496f3711d"
+  },
+  "115-supabase-auth/supabase-auth-slides.pdf": {
+    "htmlSha256": "f146e1dfb477a181bcee36a7f8c7891a3239ec33318b02e88c7cf38368ac7cd5"
+  },
+  "116-supabase-storage/supabase-storage-slides.pdf": {
+    "htmlSha256": "cc67018099d54bdfb00f0d7b251087790ee6d206c631584c2f35d1575813b8e9"
   }
 }

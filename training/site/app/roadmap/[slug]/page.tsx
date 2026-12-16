@@ -9,7 +9,9 @@ import { stageShort } from "@/lib/site";
 import { topicSections, findSec, listOf, firstPara, secHtml, firstFlow, flowMarkup, templateLinks, docCards, type Sec } from "@/lib/topic";
 import { ChevronRight } from "lucide-react";
 import { Logo, More, PageHead, SecHead } from "@/components/ui";
+import JsonLd from "@/components/JsonLd";
 import LecCard from "@/components/LecCard";
+import { articleJsonLd, breadcrumbJsonLd, pageMeta } from "@/lib/seo";
 import OpenOnHash from "./OpenOnHash";
 import "./topic.css";
 
@@ -20,7 +22,16 @@ export function generateStaticParams() {
 }
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const t = topicBySlug((await params).slug);
-  return { title: `${t.t} · 로드맵`, description: t.q };
+  const stage = roadmap().stages[t.stage - 1];
+  const fallbackDesc = `AX 엔지니어 로드맵 ${t.stage}단계(${stage.title})의 '${t.t}' 주제 기준 문서, 산출물과 통과 기준을 정리해요.`;
+  return pageMeta({
+    path: `/roadmap/${t.slug}/`,
+    title: `${t.t} · 로드맵`,
+    description: t.q || fallbackDesc,
+    type: "article",
+    section: `로드맵 ${t.stage}단계`,
+    keywords: [t.t, "AX 엔지니어 로드맵", stage.title, "AI 업무 전환"],
+  });
 }
 
 const code = (t: Topic) => `${t.stage}.${t.n}`;
@@ -170,6 +181,24 @@ export default async function TopicPage({ params }: Params) {
 
   return (
     <div className="tpc">
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([
+            ["로드맵", "/roadmap/"],
+            [`${t.stage}. ${stageShort(stage.title)}`, `/roadmap/#stage-${t.stage}`],
+            [t.t, `/roadmap/${t.slug}/`],
+          ]),
+          articleJsonLd({
+            type: "TechArticle",
+            headline: t.t,
+            description: ask || `AX 엔지니어 로드맵 ${t.stage}단계(${stage.title})의 '${t.t}' 기준 문서예요.`,
+            path: `/roadmap/${t.slug}/`,
+            dateModified: r.date || undefined,
+            section: `${t.stage}단계 · ${stage.title}`,
+            keywords: [t.t, stage.title, "AX 엔지니어 로드맵"],
+          }),
+        ]}
+      />
       <PageHead crumb={[["로드맵", "/roadmap/"], [`${t.stage}. ${stageShort(stage.title)}`, `/roadmap/#stage-${t.stage}`], [t.t]]} title={t.t} lede={ask || undefined} />
       {lead && (
         <More label={lead.label}>

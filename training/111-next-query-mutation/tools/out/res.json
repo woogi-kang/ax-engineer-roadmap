@@ -1,0 +1,2652 @@
+{
+ "scenes": {
+  "plain": {
+   "reqs": [
+    "PATCH /api/orders/1"
+   ],
+   "dev": "⚠ [next]/internal/font/google/5f3153aef0a670cf-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:31111/fake.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/5f3153aef0a670cf-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n⚠ [next]/internal/font/google/5f3153aef0a670cf-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:31111/fake.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/5f3153aef0a670cf-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n PATCH /api/orders/1 200 in 21ms (next.js: 13ms, application-code: 9ms)\n",
+   "server": [
+    "1번 완료",
+    "2번 준비 중",
+    "3번 준비 중"
+   ],
+   "log": [
+    [
+     111,
+     "dom",
+     []
+    ],
+    [
+     217,
+     "dom",
+     [
+      {
+       "id": "1번",
+       "text": "완료로 바꾸기",
+       "button": true,
+       "disabled": false
+      },
+      {
+       "id": "2번",
+       "text": "완료로 바꾸기",
+       "button": true,
+       "disabled": false
+      },
+      {
+       "id": "3번",
+       "text": "완료로 바꾸기",
+       "button": true,
+       "disabled": false
+      }
+     ]
+    ],
+    [
+     2639,
+     "click",
+     ""
+    ],
+    [
+     2639,
+     "send",
+     "PATCH /api/orders/1"
+    ],
+    [
+     2670,
+     "recv",
+     "PATCH /api/orders/1 200"
+    ]
+   ]
+  },
+  "noinv": {
+   "held": "PATCH 1500ms",
+   "reqs": [
+    "PATCH /api/orders/1"
+   ],
+   "server": [
+    "1번 완료",
+    "2번 준비 중",
+    "3번 준비 중"
+   ]
+  },
+  "fixed": {
+   "held": "PATCH 1500ms",
+   "reqs": [
+    "PATCH /api/orders/1",
+    "GET /api/orders"
+   ],
+   "server": [
+    "1번 완료",
+    "2번 준비 중",
+    "3번 준비 중"
+   ]
+  },
+  "navOrders": {
+   "reqs": [],
+   "url": "/orders"
+  },
+  "gap_block": {
+   "held": "GET 1500ms",
+   "log": [
+    [
+     0,
+     "click",
+     ""
+    ],
+    [
+     1,
+     "send",
+     "PATCH /api/orders/1"
+    ],
+    [
+     13,
+     "dom",
+     [
+      {
+       "id": "1번",
+       "text": "바꾸는 중",
+       "button": true,
+       "disabled": true
+      },
+      {
+       "id": "2번",
+       "text": "완료로 바꾸기",
+       "button": true,
+       "disabled": false
+      },
+      {
+       "id": "3번",
+       "text": "완료로 바꾸기",
+       "button": true,
+       "disabled": false
+      }
+     ]
+    ],
+    [
+     36,
+     "recv",
+     "PATCH /api/orders/1 200"
+    ],
+    [
+     38,
+     "send",
+     "GET /api/orders"
+    ],
+    [
+     41,
+     "dom",
+     [
+      {
+       "id": "1번",
+       "text": "완료로 바꾸기",
+       "button": true,
+       "disabled": false
+      },
+      {
+       "id": "2번",
+       "text": "완료로 바꾸기",
+       "button": true,
+       "disabled": false
+      },
+      {
+       "id": "3번",
+       "text": "완료로 바꾸기",
+       "button": true,
+       "disabled": false
+      }
+     ]
+    ],
+    [
+     1553,
+     "recv",
+     "GET /api/orders 200"
+    ],
+    [
+     1557,
+     "dom",
+     [
+      {
+       "id": "1번",
+       "text": "완료",
+       "button": false,
+       "disabled": null
+      },
+      {
+       "id": "2번",
+       "text": "완료로 바꾸기",
+       "button": true,
+       "disabled": false
+      },
+      {
+       "id": "3번",
+       "text": "완료로 바꾸기",
+       "button": true,
+       "disabled": false
+      }
+     ]
+    ]
+   ]
+  },
+  "gap_start": {
+   "held": "GET 1500ms",
+   "log": [
+    [
+     0,
+     "click",
+     ""
+    ],
+    [
+     1,
+     "send",
+     "PATCH /api/orders/1"
+    ],
+    [
+     13,
+     "dom",
+     [
+      {
+       "id": "1번",
+       "text": "바꾸는 중",
+       "button": true,
+       "disabled": true
+      },
+      {
+       "id": "2번",
+       "text": "완료로 바꾸기",
+       "button": true,
+       "disabled": false
+      },
+      {
+       "id": "3번",
+       "text": "완료로 바꾸기",
+       "button": true,
+       "disabled": false
+      }
+     ]
+    ],
+    [
+     30,
+     "recv",
+     "PATCH /api/orders/1 200"
+    ],
+    [
+     35,
+     "send",
+     "GET /api/orders"
+    ],
+    [
+     1563,
+     "recv",
+     "GET /api/orders 200"
+    ],
+    [
+     1568,
+     "dom",
+     [
+      {
+       "id": "1번",
+       "text": "완료",
+       "button": false,
+       "disabled": null
+      },
+      {
+       "id": "2번",
+       "text": "완료로 바꾸기",
+       "button": true,
+       "disabled": false
+      },
+      {
+       "id": "3번",
+       "text": "완료로 바꾸기",
+       "button": true,
+       "disabled": false
+      }
+     ]
+    ]
+   ]
+  },
+  "iserror": {
+   "del": 204,
+   "dev": "⚠ [next]/internal/font/google/5f3153aef0a670cf-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:31111/fake.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/5f3153aef0a670cf-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n⚠ [next]/internal/font/google/5f3153aef0a670cf-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:31111/fake.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/5f3153aef0a670cf-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n PATCH /api/orders/2 404 in 9ms (next.js: 1.4ms, application-code: 8ms)\n",
+   "log": [
+    [
+     49,
+     "dom",
+     []
+    ],
+    [
+     165,
+     "dom",
+     [
+      {
+       "id": "1번",
+       "text": "완료로 바꾸기",
+       "button": true,
+       "disabled": false
+      },
+      {
+       "id": "2번",
+       "text": "완료로 바꾸기",
+       "button": true,
+       "disabled": false
+      },
+      {
+       "id": "3번",
+       "text": "완료로 바꾸기",
+       "button": true,
+       "disabled": false
+      }
+     ]
+    ],
+    [
+     2385,
+     "click",
+     ""
+    ],
+    [
+     2387,
+     "send",
+     "PATCH /api/orders/2"
+    ],
+    [
+     2402,
+     "dom",
+     [
+      {
+       "id": "1번",
+       "text": "완료로 바꾸기",
+       "button": true,
+       "disabled": false
+      },
+      {
+       "id": "2번",
+       "text": "바꾸는 중",
+       "button": true,
+       "disabled": true
+      },
+      {
+       "id": "3번",
+       "text": "완료로 바꾸기",
+       "button": true,
+       "disabled": false
+      }
+     ]
+    ],
+    [
+     2413,
+     "recv",
+     "PATCH /api/orders/2 404"
+    ],
+    [
+     2421,
+     "dom",
+     [
+      {
+       "text": "2번 주문을 바꾸지 못했어요. 새로고침해 보세요",
+       "button": false,
+       "disabled": null
+      },
+      {
+       "id": "1번",
+       "text": "완료로 바꾸기",
+       "button": true,
+       "disabled": false
+      },
+      {
+       "id": "2번",
+       "text": "완료로 바꾸기",
+       "button": true,
+       "disabled": false
+      },
+      {
+       "id": "3번",
+       "text": "완료로 바꾸기",
+       "button": true,
+       "disabled": false
+      }
+     ]
+    ]
+   ]
+  },
+  "load_start": {
+   "reqs": []
+  },
+  "load_stale0": {
+   "reqs": [
+    "GET /api/orders"
+   ]
+  },
+  "load_noprefetch": {
+   "reqs": [
+    "GET /api/orders"
+   ]
+  },
+  "first_start": {
+   "held": "GET 3000ms",
+   "reqs": []
+  },
+  "first_noprefetch": {
+   "held": "GET 3000ms",
+   "reqs": [
+    "GET /api/orders"
+   ]
+  },
+  "first_fetchorders": {
+   "held": "GET 3000ms",
+   "reqs": [
+    "GET /api/orders"
+   ]
+  },
+  "first_keymismatch": {
+   "held": "GET 3000ms",
+   "reqs": [
+    "GET /api/orders"
+   ]
+  },
+  "tablets": {
+   "counterMs": 3078
+  }
+ },
+ "timelines": {
+  "start": [
+   {
+    "log": [
+     [
+      0,
+      "click",
+      ""
+     ],
+     [
+      0.9,
+      "send",
+      "PATCH /api/orders/1"
+     ],
+     [
+      14.7,
+      "dom",
+      [
+       {
+        "id": "1번",
+        "text": "바꾸는 중",
+        "button": true,
+        "disabled": true
+       },
+       {
+        "id": "2번",
+        "text": "완료로 바꾸기",
+        "button": true,
+        "disabled": false
+       },
+       {
+        "id": "3번",
+        "text": "완료로 바꾸기",
+        "button": true,
+        "disabled": false
+       }
+      ]
+     ],
+     [
+      23.4,
+      "recv",
+      "PATCH /api/orders/1 200"
+     ],
+     [
+      25.4,
+      "send",
+      "GET /api/orders"
+     ],
+     [
+      33.6,
+      "recv",
+      "GET /api/orders 200"
+     ],
+     [
+      39.6,
+      "dom",
+      [
+       {
+        "id": "1번",
+        "text": "완료",
+        "button": false,
+        "disabled": null
+       },
+       {
+        "id": "2번",
+        "text": "완료로 바꾸기",
+        "button": true,
+        "disabled": false
+       },
+       {
+        "id": "3번",
+        "text": "완료로 바꾸기",
+        "button": true,
+        "disabled": false
+       }
+      ]
+     ]
+    ],
+    "dev": "⚠ [next]/internal/font/google/5f3153aef0a670cf-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:31111/fake.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/5f3153aef0a670cf-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n⚠ [next]/internal/font/google/5f3153aef0a670cf-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:31111/fake.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/5f3153aef0a670cf-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n PATCH /api/orders/1 200 in 19ms (next.js: 12ms, application-code: 7ms)\n⚠ [next]/internal/font/google/5f3153aef0a670cf-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:31111/fake.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/5f3153aef0a670cf-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n⚠ [next]/internal/font/google/5f3153aef0a670cf-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:31111/fake.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/5f3153aef0a670cf-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n GET /api/orders 200 in 6ms (next.js: 1.1ms, application-code: 5ms)\n",
+    "server": [
+     "1번 완료",
+     "2번 준비 중",
+     "3번 준비 중"
+    ]
+   },
+   {
+    "log": [
+     [
+      0,
+      "click",
+      ""
+     ],
+     [
+      0.8,
+      "send",
+      "PATCH /api/orders/1"
+     ],
+     [
+      13.4,
+      "dom",
+      [
+       {
+        "id": "1번",
+        "text": "바꾸는 중",
+        "button": true,
+        "disabled": true
+       },
+       {
+        "id": "2번",
+        "text": "완료로 바꾸기",
+        "button": true,
+        "disabled": false
+       },
+       {
+        "id": "3번",
+        "text": "완료로 바꾸기",
+        "button": true,
+        "disabled": false
+       }
+      ]
+     ],
+     [
+      22.6,
+      "recv",
+      "PATCH /api/orders/1 200"
+     ],
+     [
+      23.8,
+      "send",
+      "GET /api/orders"
+     ],
+     [
+      31.9,
+      "recv",
+      "GET /api/orders 200"
+     ],
+     [
+      36.3,
+      "dom",
+      [
+       {
+        "id": "1번",
+        "text": "완료",
+        "button": false,
+        "disabled": null
+       },
+       {
+        "id": "2번",
+        "text": "완료로 바꾸기",
+        "button": true,
+        "disabled": false
+       },
+       {
+        "id": "3번",
+        "text": "완료로 바꾸기",
+        "button": true,
+        "disabled": false
+       }
+      ]
+     ]
+    ],
+    "dev": "⚠ [next]/internal/font/google/5f3153aef0a670cf-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:31111/fake.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/5f3153aef0a670cf-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n⚠ [next]/internal/font/google/5f3153aef0a670cf-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:31111/fake.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/5f3153aef0a670cf-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n PATCH /api/orders/1 200 in 16ms (next.js: 11ms, application-code: 5ms)\n⚠ [next]/internal/font/google/5f3153aef0a670cf-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:31111/fake.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/5f3153aef0a670cf-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n⚠ [next]/internal/font/google/5f3153aef0a670cf-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:31111/fake.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/5f3153aef0a670cf-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n GET /api/orders 200 in 5ms (next.js: 1.0ms, application-code: 4ms)\n",
+    "server": [
+     "1번 완료",
+     "2번 준비 중",
+     "3번 준비 중"
+    ]
+   },
+   {
+    "log": [
+     [
+      0,
+      "click",
+      ""
+     ],
+     [
+      1,
+      "send",
+      "PATCH /api/orders/1"
+     ],
+     [
+      11.7,
+      "dom",
+      [
+       {
+        "id": "1번",
+        "text": "바꾸는 중",
+        "button": true,
+        "disabled": true
+       },
+       {
+        "id": "2번",
+        "text": "완료로 바꾸기",
+        "button": true,
+        "disabled": false
+       },
+       {
+        "id": "3번",
+        "text": "완료로 바꾸기",
+        "button": true,
+        "disabled": false
+       }
+      ]
+     ],
+     [
+      61.6,
+      "recv",
+      "PATCH /api/orders/1 200"
+     ],
+     [
+      66,
+      "send",
+      "GET /api/orders"
+     ],
+     [
+      118.2,
+      "recv",
+      "GET /api/orders 200"
+     ],
+     [
+      137.2,
+      "dom",
+      [
+       {
+        "id": "1번",
+        "text": "완료",
+        "button": false,
+        "disabled": null
+       },
+       {
+        "id": "2번",
+        "text": "완료로 바꾸기",
+        "button": true,
+        "disabled": false
+       },
+       {
+        "id": "3번",
+        "text": "완료로 바꾸기",
+        "button": true,
+        "disabled": false
+       }
+      ]
+     ]
+    ],
+    "dev": "⚠ [next]/internal/font/google/5f3153aef0a670cf-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:31111/fake.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/5f3153aef0a670cf-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n⚠ [next]/internal/font/google/5f3153aef0a670cf-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:31111/fake.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/5f3153aef0a670cf-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n PATCH /api/orders/1 200 in 34ms (next.js: 17ms, application-code: 16ms)\n⚠ [next]/internal/font/google/5f3153aef0a670cf-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:31111/fake.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/5f3153aef0a670cf-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n⚠ [next]/internal/font/google/5f3153aef0a670cf-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:31111/fake.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/5f3153aef0a670cf-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n GET /api/orders 200 in 31ms (next.js: 1.4ms, application-code: 30ms)\n",
+    "server": [
+     "1번 완료",
+     "2번 준비 중",
+     "3번 준비 중"
+    ]
+   }
+  ],
+  "block": [
+   {
+    "log": [
+     [
+      0,
+      "click",
+      ""
+     ],
+     [
+      0.8,
+      "send",
+      "PATCH /api/orders/1"
+     ],
+     [
+      20.4,
+      "dom",
+      [
+       {
+        "id": "1번",
+        "text": "바꾸는 중",
+        "button": true,
+        "disabled": true
+       },
+       {
+        "id": "2번",
+        "text": "완료로 바꾸기",
+        "button": true,
+        "disabled": false
+       },
+       {
+        "id": "3번",
+        "text": "완료로 바꾸기",
+        "button": true,
+        "disabled": false
+       }
+      ]
+     ],
+     [
+      28.9,
+      "recv",
+      "PATCH /api/orders/1 200"
+     ],
+     [
+      31.5,
+      "send",
+      "GET /api/orders"
+     ],
+     [
+      33.5,
+      "dom",
+      [
+       {
+        "id": "1번",
+        "text": "완료로 바꾸기",
+        "button": true,
+        "disabled": false
+       },
+       {
+        "id": "2번",
+        "text": "완료로 바꾸기",
+        "button": true,
+        "disabled": false
+       },
+       {
+        "id": "3번",
+        "text": "완료로 바꾸기",
+        "button": true,
+        "disabled": false
+       }
+      ]
+     ],
+     [
+      44,
+      "recv",
+      "GET /api/orders 200"
+     ],
+     [
+      49.6,
+      "dom",
+      [
+       {
+        "id": "1번",
+        "text": "완료",
+        "button": false,
+        "disabled": null
+       },
+       {
+        "id": "2번",
+        "text": "완료로 바꾸기",
+        "button": true,
+        "disabled": false
+       },
+       {
+        "id": "3번",
+        "text": "완료로 바꾸기",
+        "button": true,
+        "disabled": false
+       }
+      ]
+     ]
+    ],
+    "dev": "⚠ [next]/internal/font/google/5f3153aef0a670cf-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:31111/fake.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/5f3153aef0a670cf-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n⚠ [next]/internal/font/google/5f3153aef0a670cf-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:31111/fake.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/5f3153aef0a670cf-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n PATCH /api/orders/1 200 in 18ms (next.js: 12ms, application-code: 6ms)\n⚠ [next]/internal/font/google/5f3153aef0a670cf-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:31111/fake.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/5f3153aef0a670cf-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n⚠ [next]/internal/font/google/5f3153aef0a670cf-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:31111/fake.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/5f3153aef0a670cf-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n GET /api/orders 200 in 8ms (next.js: 1.9ms, application-code: 6ms)\n",
+    "server": [
+     "1번 완료",
+     "2번 준비 중",
+     "3번 준비 중"
+    ]
+   },
+   {
+    "log": [
+     [
+      0,
+      "click",
+      ""
+     ],
+     [
+      1,
+      "send",
+      "PATCH /api/orders/1"
+     ],
+     [
+      9.5,
+      "dom",
+      [
+       {
+        "id": "1번",
+        "text": "바꾸는 중",
+        "button": true,
+        "disabled": true
+       },
+       {
+        "id": "2번",
+        "text": "완료로 바꾸기",
+        "button": true,
+        "disabled": false
+       },
+       {
+        "id": "3번",
+        "text": "완료로 바꾸기",
+        "button": true,
+        "disabled": false
+       }
+      ]
+     ],
+     [
+      60.9,
+      "recv",
+      "PATCH /api/orders/1 200"
+     ],
+     [
+      85,
+      "send",
+      "GET /api/orders"
+     ],
+     [
+      89.5,
+      "dom",
+      [
+       {
+        "id": "1번",
+        "text": "완료로 바꾸기",
+        "button": true,
+        "disabled": false
+       },
+       {
+        "id": "2번",
+        "text": "완료로 바꾸기",
+        "button": true,
+        "disabled": false
+       },
+       {
+        "id": "3번",
+        "text": "완료로 바꾸기",
+        "button": true,
+        "disabled": false
+       }
+      ]
+     ],
+     [
+      104.1,
+      "recv",
+      "GET /api/orders 200"
+     ],
+     [
+      112.6,
+      "dom",
+      [
+       {
+        "id": "1번",
+        "text": "완료",
+        "button": false,
+        "disabled": null
+       },
+       {
+        "id": "2번",
+        "text": "완료로 바꾸기",
+        "button": true,
+        "disabled": false
+       },
+       {
+        "id": "3번",
+        "text": "완료로 바꾸기",
+        "button": true,
+        "disabled": false
+       }
+      ]
+     ]
+    ],
+    "dev": "⚠ [next]/internal/font/google/5f3153aef0a670cf-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:31111/fake.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/5f3153aef0a670cf-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n⚠ [next]/internal/font/google/5f3153aef0a670cf-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:31111/fake.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/5f3153aef0a670cf-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n PATCH /api/orders/1 200 in 72ms (next.js: 16ms, application-code: 56ms)\n⚠ [next]/internal/font/google/5f3153aef0a670cf-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:31111/fake.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/5f3153aef0a670cf-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n⚠ [next]/internal/font/google/5f3153aef0a670cf-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:31111/fake.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/5f3153aef0a670cf-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n GET /api/orders 200 in 9ms (next.js: 1.4ms, application-code: 8ms)\n",
+    "server": [
+     "1번 완료",
+     "2번 준비 중",
+     "3번 준비 중"
+    ]
+   },
+   {
+    "log": [
+     [
+      0,
+      "click",
+      ""
+     ],
+     [
+      0.8,
+      "send",
+      "PATCH /api/orders/1"
+     ],
+     [
+      10.1,
+      "dom",
+      [
+       {
+        "id": "1번",
+        "text": "바꾸는 중",
+        "button": true,
+        "disabled": true
+       },
+       {
+        "id": "2번",
+        "text": "완료로 바꾸기",
+        "button": true,
+        "disabled": false
+       },
+       {
+        "id": "3번",
+        "text": "완료로 바꾸기",
+        "button": true,
+        "disabled": false
+       }
+      ]
+     ],
+     [
+      28.3,
+      "recv",
+      "PATCH /api/orders/1 200"
+     ],
+     [
+      29.8,
+      "send",
+      "GET /api/orders"
+     ],
+     [
+      32.8,
+      "dom",
+      [
+       {
+        "id": "1번",
+        "text": "완료로 바꾸기",
+        "button": true,
+        "disabled": false
+       },
+       {
+        "id": "2번",
+        "text": "완료로 바꾸기",
+        "button": true,
+        "disabled": false
+       },
+       {
+        "id": "3번",
+        "text": "완료로 바꾸기",
+        "button": true,
+        "disabled": false
+       }
+      ]
+     ],
+     [
+      46.1,
+      "recv",
+      "GET /api/orders 200"
+     ],
+     [
+      53.3,
+      "dom",
+      [
+       {
+        "id": "1번",
+        "text": "완료",
+        "button": false,
+        "disabled": null
+       },
+       {
+        "id": "2번",
+        "text": "완료로 바꾸기",
+        "button": true,
+        "disabled": false
+       },
+       {
+        "id": "3번",
+        "text": "완료로 바꾸기",
+        "button": true,
+        "disabled": false
+       }
+      ]
+     ]
+    ],
+    "dev": "⚠ [next]/internal/font/google/5f3153aef0a670cf-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:31111/fake.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/5f3153aef0a670cf-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n⚠ [next]/internal/font/google/5f3153aef0a670cf-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:31111/fake.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/5f3153aef0a670cf-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n PATCH /api/orders/1 200 in 19ms (next.js: 12ms, application-code: 7ms)\n⚠ [next]/internal/font/google/5f3153aef0a670cf-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:31111/fake.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/5f3153aef0a670cf-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n⚠ [next]/internal/font/google/5f3153aef0a670cf-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:31111/fake.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/5f3153aef0a670cf-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n GET /api/orders 200 in 12ms (next.js: 1.2ms, application-code: 10ms)\n",
+    "server": [
+     "1번 완료",
+     "2번 준비 중",
+     "3번 준비 중"
+    ]
+   }
+  ],
+  "wrongkey": [
+   {
+    "log": [
+     [
+      0,
+      "click",
+      ""
+     ],
+     [
+      0.9,
+      "send",
+      "PATCH /api/orders/1"
+     ],
+     [
+      18.2,
+      "dom",
+      [
+       {
+        "id": "1번",
+        "text": "바꾸는 중",
+        "button": true,
+        "disabled": true
+       },
+       {
+        "id": "2번",
+        "text": "완료로 바꾸기",
+        "button": true,
+        "disabled": false
+       },
+       {
+        "id": "3번",
+        "text": "완료로 바꾸기",
+        "button": true,
+        "disabled": false
+       }
+      ]
+     ],
+     [
+      44.1,
+      "recv",
+      "PATCH /api/orders/1 200"
+     ],
+     [
+      54.1,
+      "dom",
+      [
+       {
+        "id": "1번",
+        "text": "완료로 바꾸기",
+        "button": true,
+        "disabled": false
+       },
+       {
+        "id": "2번",
+        "text": "완료로 바꾸기",
+        "button": true,
+        "disabled": false
+       },
+       {
+        "id": "3번",
+        "text": "완료로 바꾸기",
+        "button": true,
+        "disabled": false
+       }
+      ]
+     ]
+    ],
+    "dev": "⚠ [next]/internal/font/google/5f3153aef0a670cf-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:31111/fake.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/5f3153aef0a670cf-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n⚠ [next]/internal/font/google/5f3153aef0a670cf-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:31111/fake.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/5f3153aef0a670cf-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n PATCH /api/orders/1 200 in 33ms (next.js: 19ms, application-code: 14ms)\n",
+    "server": [
+     "1번 완료",
+     "2번 준비 중",
+     "3번 준비 중"
+    ]
+   }
+  ]
+ },
+ "html": {
+  "start": {
+   "bytes": 20889,
+   "done": 3,
+   "haneul": 2,
+   "adminKey": 0,
+   "spans": [
+    "<span class=\"flex-1\">하늘<!-- --> 님 · <!-- -->9000<!-- -->원<",
+    "<span class=\"flex-1\">바다<!-- --> 님 · <!-- -->10300<!-- -->원<",
+    "<span class=\"flex-1\">구름<!-- --> 님 · <!-- -->4500<!-- -->원<"
+   ],
+   "ul": "<ul class=\"mt-6 space-y-3\">",
+   "order": [
+    "주문을 불러오는 중이에요",
+    "주문을 불러오는 중이에요",
+    "완료로 바꾸기",
+    "완료로 바꾸기",
+    "완료로 바꾸기"
+   ],
+   "dev": "⚠ [next]/internal/font/google/5f3153aef0a670cf-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:31111/fake.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/5f3153aef0a670cf-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n GET /admin/orders 200 in 30ms (next.js: 2ms, application-code: 28ms)\n",
+   "curl": [
+    {
+     "cmd": "curl -s http://localhost:3000/admin/orders | grep -o \"완료로 바꾸기\" | wc -l",
+     "out": "3\n"
+    },
+    {
+     "cmd": "curl -s http://localhost:3000/admin/orders | grep -o \"하늘\" | wc -l",
+     "out": "2\n"
+    },
+    {
+     "cmd": "curl -s http://localhost:3000/admin/orders | grep -o \"<span class=\\\"flex-1\\\">[^/]*\"",
+     "out": "<span class=\"flex-1\">하늘<!-- --> 님 · <!-- -->9000<!-- -->원<\n<span class=\"flex-1\">바다<!-- --> 님 · <!-- -->10300<!-- -->원<\n<span class=\"flex-1\">구름<!-- --> 님 · <!-- -->4500<!-- -->원<\n"
+    },
+    {
+     "cmd": "curl -s http://localhost:3000/admin/orders | grep -o '<ul class=\"mt-6 space-y-3\"></ul>'",
+     "out": ""
+    },
+    {
+     "cmd": "curl -s http://localhost:3000/admin/orders | grep -o \"admin-orders\" | wc -l",
+     "out": "0\n"
+    },
+    {
+     "cmd": "curl -s http://localhost:3000/admin/orders | grep -o \"주문을 불러오는 중이에요\\|완료로 바꾸기\"",
+     "out": "주문을 불러오는 중이에요\n주문을 불러오는 중이에요\n완료로 바꾸기\n완료로 바꾸기\n완료로 바꾸기\n"
+    }
+   ]
+  },
+  "noprefetch": {
+   "bytes": 17001,
+   "done": 0,
+   "haneul": 0,
+   "adminKey": 0,
+   "spans": [],
+   "ul": "<ul class=\"mt-6 space-y-3\"></ul>",
+   "order": [
+    "주문을 불러오는 중이에요"
+   ],
+   "dev": "⚠ [next]/internal/font/google/5f3153aef0a670cf-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:31111/fake.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/5f3153aef0a670cf-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n GET /admin/orders 200 in 26ms (next.js: 1.8ms, application-code: 24ms)\n",
+   "curl": [
+    {
+     "cmd": "curl -s http://localhost:3000/admin/orders | grep -o \"완료로 바꾸기\" | wc -l",
+     "out": "0\n"
+    },
+    {
+     "cmd": "curl -s http://localhost:3000/admin/orders | grep -o \"하늘\" | wc -l",
+     "out": "0\n"
+    },
+    {
+     "cmd": "curl -s http://localhost:3000/admin/orders | grep -o \"<span class=\\\"flex-1\\\">[^/]*\"",
+     "out": ""
+    },
+    {
+     "cmd": "curl -s http://localhost:3000/admin/orders | grep -o '<ul class=\"mt-6 space-y-3\"></ul>'",
+     "out": "<ul class=\"mt-6 space-y-3\"></ul>\n"
+    },
+    {
+     "cmd": "curl -s http://localhost:3000/admin/orders | grep -o \"admin-orders\" | wc -l",
+     "out": "0\n"
+    },
+    {
+     "cmd": "curl -s http://localhost:3000/admin/orders | grep -o \"주문을 불러오는 중이에요\\|완료로 바꾸기\"",
+     "out": "주문을 불러오는 중이에요\n"
+    }
+   ]
+  },
+  "fetchorders": {
+   "bytes": 18793,
+   "done": 0,
+   "haneul": 0,
+   "adminKey": 0,
+   "spans": [],
+   "ul": "<ul class=\"mt-6 space-y-3\"></ul>",
+   "order": [
+    "주문을 불러오는 중이에요",
+    "주문을 불러오는 중이에요"
+   ],
+   "dev": "⚠ [next]/internal/font/google/5f3153aef0a670cf-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:31111/fake.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/5f3153aef0a670cf-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n GET /admin/orders 200 in 42ms (next.js: 1.7ms, application-code: 40ms)\n",
+   "curl": [
+    {
+     "cmd": "curl -s http://localhost:3000/admin/orders | grep -o \"완료로 바꾸기\" | wc -l",
+     "out": "0\n"
+    },
+    {
+     "cmd": "curl -s http://localhost:3000/admin/orders | grep -o \"하늘\" | wc -l",
+     "out": "0\n"
+    },
+    {
+     "cmd": "curl -s http://localhost:3000/admin/orders | grep -o \"<span class=\\\"flex-1\\\">[^/]*\"",
+     "out": ""
+    },
+    {
+     "cmd": "curl -s http://localhost:3000/admin/orders | grep -o '<ul class=\"mt-6 space-y-3\"></ul>'",
+     "out": "<ul class=\"mt-6 space-y-3\"></ul>\n"
+    },
+    {
+     "cmd": "curl -s http://localhost:3000/admin/orders | grep -o \"admin-orders\" | wc -l",
+     "out": "0\n"
+    },
+    {
+     "cmd": "curl -s http://localhost:3000/admin/orders | grep -o \"주문을 불러오는 중이에요\\|완료로 바꾸기\"",
+     "out": "주문을 불러오는 중이에요\n주문을 불러오는 중이에요\n"
+    }
+   ]
+  },
+  "keymismatch": {
+   "bytes": 19829,
+   "done": 0,
+   "haneul": 1,
+   "adminKey": 2,
+   "spans": [],
+   "ul": "<ul class=\"mt-6 space-y-3\"></ul>",
+   "order": [
+    "주문을 불러오는 중이에요",
+    "주문을 불러오는 중이에요"
+   ],
+   "dev": "⚠ [next]/internal/font/google/5f3153aef0a670cf-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:31111/fake.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/5f3153aef0a670cf-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n GET /admin/orders 200 in 29ms (next.js: 1.3ms, application-code: 27ms)\n",
+   "curl": [
+    {
+     "cmd": "curl -s http://localhost:3000/admin/orders | grep -o \"완료로 바꾸기\" | wc -l",
+     "out": "0\n"
+    },
+    {
+     "cmd": "curl -s http://localhost:3000/admin/orders | grep -o \"하늘\" | wc -l",
+     "out": "1\n"
+    },
+    {
+     "cmd": "curl -s http://localhost:3000/admin/orders | grep -o \"<span class=\\\"flex-1\\\">[^/]*\"",
+     "out": ""
+    },
+    {
+     "cmd": "curl -s http://localhost:3000/admin/orders | grep -o '<ul class=\"mt-6 space-y-3\"></ul>'",
+     "out": "<ul class=\"mt-6 space-y-3\"></ul>\n"
+    },
+    {
+     "cmd": "curl -s http://localhost:3000/admin/orders | grep -o \"admin-orders\" | wc -l",
+     "out": "2\n"
+    },
+    {
+     "cmd": "curl -s http://localhost:3000/admin/orders | grep -o \"주문을 불러오는 중이에요\\|완료로 바꾸기\"",
+     "out": "주문을 불러오는 중이에요\n주문을 불러오는 중이에요\n"
+    }
+   ]
+  },
+  "noloading": {
+   "bytes": 18892,
+   "done": 3,
+   "haneul": 2,
+   "adminKey": 0,
+   "spans": [
+    "<span class=\"flex-1\">하늘<!-- --> 님 · <!-- -->9000<!-- -->원<",
+    "<span class=\"flex-1\">바다<!-- --> 님 · <!-- -->10300<!-- -->원<",
+    "<span class=\"flex-1\">구름<!-- --> 님 · <!-- -->4500<!-- -->원<"
+   ],
+   "ul": "<ul class=\"mt-6 space-y-3\">",
+   "order": [
+    "완료로 바꾸기",
+    "완료로 바꾸기",
+    "완료로 바꾸기"
+   ],
+   "dev": "⚠ [next]/internal/font/google/5f3153aef0a670cf-s.woff2\nWarning: Error while requesting resource\nThere was an issue establishing a connection while requesting http://127.0.0.1:31111/fake.woff2\n\nImport trace:\n  Client Component Browser:\n    [next]/internal/font/google/5f3153aef0a670cf-s.woff2\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Client Component Browser]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.module.css [Server Component]\n    [next]/internal/font/google/noto_sans_kr_35c75dee.js [Server Component]\n    ./app/layout.tsx [Server Component]\n\n\n GET /admin/orders 200 in 48ms (next.js: 1.3ms, application-code: 47ms)\nError: Route \"/admin/orders\": Next.js encountered uncached data during prerendering.\n\n`fetch(...)` or `connection()` accessed outside of `<Suspense>` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.\n\nWays to fix this:\n  - [stream] Provide a placeholder with `<Suspense fallback={...}>` around the data access\n  - [cache] Cache the data access with `\"use cache\"` (does not apply to `connection()`)\n  - [block] Set `export const instant = false` to allow a blocking route\n\nLearn more: https://nextjs.org/docs/messages/blocking-prerender-dynamic\n    at AdminOrdersPage (app/admin/orders/page.tsx:19:19)\n  17 |\n  18 | export default async function AdminOrdersPage() {\n> 19 |   await connection();\n     |                   ^\n  20 |   const queryClient = new QueryClient();\n  21 |   await queryClient.prefetchQuery({\n  22 |     queryKey: [\"orders\"],\n",
+   "curl": [
+    {
+     "cmd": "curl -s http://localhost:3000/admin/orders | grep -o \"완료로 바꾸기\" | wc -l",
+     "out": "3\n"
+    },
+    {
+     "cmd": "curl -s http://localhost:3000/admin/orders | grep -o \"하늘\" | wc -l",
+     "out": "2\n"
+    },
+    {
+     "cmd": "curl -s http://localhost:3000/admin/orders | grep -o \"<span class=\\\"flex-1\\\">[^/]*\"",
+     "out": "<span class=\"flex-1\">하늘<!-- --> 님 · <!-- -->9000<!-- -->원<\n<span class=\"flex-1\">바다<!-- --> 님 · <!-- -->10300<!-- -->원<\n<span class=\"flex-1\">구름<!-- --> 님 · <!-- -->4500<!-- -->원<\n"
+    },
+    {
+     "cmd": "curl -s http://localhost:3000/admin/orders | grep -o '<ul class=\"mt-6 space-y-3\"></ul>'",
+     "out": ""
+    },
+    {
+     "cmd": "curl -s http://localhost:3000/admin/orders | grep -o \"admin-orders\" | wc -l",
+     "out": "0\n"
+    },
+    {
+     "cmd": "curl -s http://localhost:3000/admin/orders | grep -o \"주문을 불러오는 중이에요\\|완료로 바꾸기\"",
+     "out": "완료로 바꾸기\n완료로 바꾸기\n완료로 바꾸기\n"
+    }
+   ]
+  }
+ },
+ "dev": {},
+ "files": {
+  "components/OrderAdmin.tsx": "\"use client\";\n\nimport { useMutation, useQuery, useQueryClient } from \"@tanstack/react-query\";\nimport { fetchOrders, patchOrderStatus } from \"@/lib/order-api\";\n\nexport default function OrderAdmin() {\n  const queryClient = useQueryClient();\n  const { data = [] } = useQuery({\n    queryKey: [\"orders\"],\n    queryFn: fetchOrders,\n  });\n\n  const mutation = useMutation({\n    mutationFn: (id: number) => patchOrderStatus(id, \"완료\"),\n    onSuccess: () => queryClient.invalidateQueries({ queryKey: [\"orders\"] }),\n  });\n\n  return (\n    <ul className=\"mt-6 space-y-3\">\n      {data.map((o) => (\n        <li\n          key={o.id}\n          className=\"flex items-center gap-4 rounded-xl border border-amber-200 bg-white p-4 text-lg text-amber-900\"\n        >\n          <span className=\"text-2xl font-bold\">{o.id}번</span>\n          <span className=\"flex-1\">\n            {o.customer} 님 · {o.total}원\n          </span>\n          {o.status === \"완료\" ? (\n            <span className=\"font-bold text-green-800\">완료</span>\n          ) : (\n            <button\n              disabled={mutation.isPending && mutation.variables === o.id}\n              onClick={() => mutation.mutate(o.id)}\n              className=\"rounded-lg bg-amber-700 px-4 py-2 font-bold text-white disabled:bg-gray-400\"\n            >\n              {mutation.isPending && mutation.variables === o.id\n                ? \"바꾸는 중\"\n                : \"완료로 바꾸기\"}\n            </button>\n          )}\n        </li>\n      ))}\n    </ul>\n  );\n}\n",
+  "app/admin/orders/page.tsx": "import type { Metadata } from \"next\";\nimport { connection } from \"next/server\";\nimport {\n  dehydrate,\n  HydrationBoundary,\n  QueryClient,\n} from \"@tanstack/react-query\";\nimport OrderAdmin from \"@/components/OrderAdmin\";\nimport { getOrders } from \"@/data/orders\";\n\nexport const metadata: Metadata = {\n  title: \"주문 관리\",\n  robots: {\n    index: false,\n  },\n};\n\nexport default async function AdminOrdersPage() {\n  await connection();\n  const queryClient = new QueryClient();\n  await queryClient.prefetchQuery({\n    queryKey: [\"orders\"],\n    queryFn: getOrders,\n  });\n\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">주문 관리</h1>\n      <HydrationBoundary state={dehydrate(queryClient)}>\n        <OrderAdmin />\n      </HydrationBoundary>\n    </main>\n  );\n}\n",
+  "lib/order-api.ts": "import type { Order, OrderStatus } from \"@/data/orders\";\n\nexport async function fetchOrders(): Promise<Order[]> {\n  const res = await fetch(\"/api/orders\");\n  if (!res.ok) {\n    throw new Error(`주문 목록 응답 오류: ${res.status}`);\n  }\n  return res.json();\n}\n\nexport async function patchOrderStatus(\n  id: number,\n  status: OrderStatus,\n): Promise<Order> {\n  const res = await fetch(`/api/orders/${id}`, {\n    method: \"PATCH\",\n    headers: { \"Content-Type\": \"application/json\" },\n    body: JSON.stringify({ status }),\n  });\n  if (!res.ok) {\n    throw new Error(`주문 상태 변경 오류: ${res.status}`);\n  }\n  return res.json();\n}\n",
+  "block:components/OrderAdmin.tsx": "\"use client\";\n\nimport { useMutation, useQuery, useQueryClient } from \"@tanstack/react-query\";\nimport { fetchOrders, patchOrderStatus } from \"@/lib/order-api\";\n\nexport default function OrderAdmin() {\n  const queryClient = useQueryClient();\n  const { data = [] } = useQuery({\n    queryKey: [\"orders\"],\n    queryFn: fetchOrders,\n  });\n\n  const mutation = useMutation({\n    mutationFn: (id: number) => patchOrderStatus(id, \"완료\"),\n    onSuccess: () => {\n      queryClient.invalidateQueries({ queryKey: [\"orders\"] });\n    },\n  });\n\n  return (\n    <ul className=\"mt-6 space-y-3\">\n      {data.map((o) => (\n        <li\n          key={o.id}\n          className=\"flex items-center gap-4 rounded-xl border border-amber-200 bg-white p-4 text-lg text-amber-900\"\n        >\n          <span className=\"text-2xl font-bold\">{o.id}번</span>\n          <span className=\"flex-1\">\n            {o.customer} 님 · {o.total}원\n          </span>\n          {o.status === \"완료\" ? (\n            <span className=\"font-bold text-green-800\">완료</span>\n          ) : (\n            <button\n              disabled={mutation.isPending && mutation.variables === o.id}\n              onClick={() => mutation.mutate(o.id)}\n              className=\"rounded-lg bg-amber-700 px-4 py-2 font-bold text-white disabled:bg-gray-400\"\n            >\n              {mutation.isPending && mutation.variables === o.id\n                ? \"바꾸는 중\"\n                : \"완료로 바꾸기\"}\n            </button>\n          )}\n        </li>\n      ))}\n    </ul>\n  );\n}\n",
+  "fetchorders:app/admin/orders/page.tsx": "import type { Metadata } from \"next\";\nimport { connection } from \"next/server\";\nimport {\n  dehydrate,\n  HydrationBoundary,\n  QueryClient,\n} from \"@tanstack/react-query\";\nimport OrderAdmin from \"@/components/OrderAdmin\";\nimport { fetchOrders } from \"@/lib/order-api\";\n\nexport const metadata: Metadata = {\n  title: \"주문 관리\",\n  robots: {\n    index: false,\n  },\n};\n\nexport default async function AdminOrdersPage() {\n  await connection();\n  const queryClient = new QueryClient();\n  await queryClient.prefetchQuery({\n    queryKey: [\"orders\"],\n    queryFn: fetchOrders,\n  });\n\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">주문 관리</h1>\n      <HydrationBoundary state={dehydrate(queryClient)}>\n        <OrderAdmin />\n      </HydrationBoundary>\n    </main>\n  );\n}\n",
+  "iserror:components/OrderAdmin.tsx": "\"use client\";\n\nimport { useMutation, useQuery, useQueryClient } from \"@tanstack/react-query\";\nimport { fetchOrders, patchOrderStatus } from \"@/lib/order-api\";\n\nexport default function OrderAdmin() {\n  const queryClient = useQueryClient();\n  const { data = [] } = useQuery({\n    queryKey: [\"orders\"],\n    queryFn: fetchOrders,\n  });\n\n  const mutation = useMutation({\n    mutationFn: (id: number) => patchOrderStatus(id, \"완료\"),\n    onSuccess: () => queryClient.invalidateQueries({ queryKey: [\"orders\"] }),\n  });\n\n  return (\n    <ul className=\"mt-6 space-y-3\">\n      {mutation.isError && (\n        <li className=\"text-lg font-bold text-red-700\">\n          {mutation.variables}번 주문을 바꾸지 못했어요. 새로고침해 보세요\n        </li>\n      )}\n      {data.map((o) => (\n        <li\n          key={o.id}\n          className=\"flex items-center gap-4 rounded-xl border border-amber-200 bg-white p-4 text-lg text-amber-900\"\n        >\n          <span className=\"text-2xl font-bold\">{o.id}번</span>\n          <span className=\"flex-1\">\n            {o.customer} 님 · {o.total}원\n          </span>\n          {o.status === \"완료\" ? (\n            <span className=\"font-bold text-green-800\">완료</span>\n          ) : (\n            <button\n              disabled={mutation.isPending && mutation.variables === o.id}\n              onClick={() => mutation.mutate(o.id)}\n              className=\"rounded-lg bg-amber-700 px-4 py-2 font-bold text-white disabled:bg-gray-400\"\n            >\n              {mutation.isPending && mutation.variables === o.id\n                ? \"바꾸는 중\"\n                : \"완료로 바꾸기\"}\n            </button>\n          )}\n        </li>\n      ))}\n    </ul>\n  );\n}\n",
+  "keymismatch:app/admin/orders/page.tsx": "import type { Metadata } from \"next\";\nimport { connection } from \"next/server\";\nimport {\n  dehydrate,\n  HydrationBoundary,\n  QueryClient,\n} from \"@tanstack/react-query\";\nimport OrderAdmin from \"@/components/OrderAdmin\";\nimport { getOrders } from \"@/data/orders\";\n\nexport const metadata: Metadata = {\n  title: \"주문 관리\",\n  robots: {\n    index: false,\n  },\n};\n\nexport default async function AdminOrdersPage() {\n  await connection();\n  const queryClient = new QueryClient();\n  await queryClient.prefetchQuery({\n    queryKey: [\"admin-orders\"],\n    queryFn: getOrders,\n  });\n\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">주문 관리</h1>\n      <HydrationBoundary state={dehydrate(queryClient)}>\n        <OrderAdmin />\n      </HydrationBoundary>\n    </main>\n  );\n}\n",
+  "noinv:components/OrderAdmin.tsx": "\"use client\";\n\nimport { useMutation, useQuery } from \"@tanstack/react-query\";\nimport { fetchOrders, patchOrderStatus } from \"@/lib/order-api\";\n\nexport default function OrderAdmin() {\n  const { data = [] } = useQuery({\n    queryKey: [\"orders\"],\n    queryFn: fetchOrders,\n  });\n\n  const mutation = useMutation({\n    mutationFn: (id: number) => patchOrderStatus(id, \"완료\"),\n  });\n\n  return (\n    <ul className=\"mt-6 space-y-3\">\n      {data.map((o) => (\n        <li\n          key={o.id}\n          className=\"flex items-center gap-4 rounded-xl border border-amber-200 bg-white p-4 text-lg text-amber-900\"\n        >\n          <span className=\"text-2xl font-bold\">{o.id}번</span>\n          <span className=\"flex-1\">\n            {o.customer} 님 · {o.total}원\n          </span>\n          {o.status === \"완료\" ? (\n            <span className=\"font-bold text-green-800\">완료</span>\n          ) : (\n            <button\n              disabled={mutation.isPending && mutation.variables === o.id}\n              onClick={() => mutation.mutate(o.id)}\n              className=\"rounded-lg bg-amber-700 px-4 py-2 font-bold text-white disabled:bg-gray-400\"\n            >\n              {mutation.isPending && mutation.variables === o.id\n                ? \"바꾸는 중\"\n                : \"완료로 바꾸기\"}\n            </button>\n          )}\n        </li>\n      ))}\n    </ul>\n  );\n}\n",
+  "noprefetch:app/admin/orders/page.tsx": "import type { Metadata } from \"next\";\nimport OrderAdmin from \"@/components/OrderAdmin\";\n\nexport const metadata: Metadata = {\n  title: \"주문 관리\",\n  robots: {\n    index: false,\n  },\n};\n\nexport default function AdminOrdersPage() {\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">주문 관리</h1>\n      <OrderAdmin />\n    </main>\n  );\n}\n",
+  "plain:components/OrderAdmin.tsx": "\"use client\";\n\nimport { useQuery } from \"@tanstack/react-query\";\nimport { fetchOrders, patchOrderStatus } from \"@/lib/order-api\";\n\nexport default function OrderAdmin() {\n  const { data = [] } = useQuery({\n    queryKey: [\"orders\"],\n    queryFn: fetchOrders,\n  });\n\n  return (\n    <ul className=\"mt-6 space-y-3\">\n      {data.map((o) => (\n        <li\n          key={o.id}\n          className=\"flex items-center gap-4 rounded-xl border border-amber-200 bg-white p-4 text-lg text-amber-900\"\n        >\n          <span className=\"text-2xl font-bold\">{o.id}번</span>\n          <span className=\"flex-1\">\n            {o.customer} 님 · {o.total}원\n          </span>\n          {o.status === \"완료\" ? (\n            <span className=\"font-bold text-green-800\">완료</span>\n          ) : (\n            <button\n              onClick={() => patchOrderStatus(o.id, \"완료\")}\n              className=\"rounded-lg bg-amber-700 px-4 py-2 font-bold text-white disabled:bg-gray-400\"\n            >\n              완료로 바꾸기\n            </button>\n          )}\n        </li>\n      ))}\n    </ul>\n  );\n}\n",
+  "stale0:app/providers.tsx": "\"use client\";\n\nimport { useState } from \"react\";\nimport { QueryClient, QueryClientProvider } from \"@tanstack/react-query\";\nimport { ReactQueryDevtools } from \"@tanstack/react-query-devtools\";\nimport { CartStoreProvider } from \"@/components/CartStoreProvider\";\n\nexport default function Providers({ children }: { children: React.ReactNode }) {\n  const [queryClient] = useState(\n    () =>\n      new QueryClient({\n        defaultOptions: {\n          queries: {\n            staleTime: 0,\n          },\n        },\n      }),\n  );\n\n  return (\n    <QueryClientProvider client={queryClient}>\n      <CartStoreProvider>{children}</CartStoreProvider>\n      <ReactQueryDevtools />\n    </QueryClientProvider>\n  );\n}\n",
+  "wrongkey:components/OrderAdmin.tsx": "\"use client\";\n\nimport { useMutation, useQuery, useQueryClient } from \"@tanstack/react-query\";\nimport { fetchOrders, patchOrderStatus } from \"@/lib/order-api\";\n\nexport default function OrderAdmin() {\n  const queryClient = useQueryClient();\n  const { data = [] } = useQuery({\n    queryKey: [\"orders\"],\n    queryFn: fetchOrders,\n  });\n\n  const mutation = useMutation({\n    mutationFn: (id: number) => patchOrderStatus(id, \"완료\"),\n    onSuccess: () => queryClient.invalidateQueries({ queryKey: [\"order\"] }),\n  });\n\n  return (\n    <ul className=\"mt-6 space-y-3\">\n      {data.map((o) => (\n        <li\n          key={o.id}\n          className=\"flex items-center gap-4 rounded-xl border border-amber-200 bg-white p-4 text-lg text-amber-900\"\n        >\n          <span className=\"text-2xl font-bold\">{o.id}번</span>\n          <span className=\"flex-1\">\n            {o.customer} 님 · {o.total}원\n          </span>\n          {o.status === \"완료\" ? (\n            <span className=\"font-bold text-green-800\">완료</span>\n          ) : (\n            <button\n              disabled={mutation.isPending && mutation.variables === o.id}\n              onClick={() => mutation.mutate(o.id)}\n              className=\"rounded-lg bg-amber-700 px-4 py-2 font-bold text-white disabled:bg-gray-400\"\n            >\n              {mutation.isPending && mutation.variables === o.id\n                ? \"바꾸는 중\"\n                : \"완료로 바꾸기\"}\n            </button>\n          )}\n        </li>\n      ))}\n    </ul>\n  );\n}\n"
+ },
+ "rects": {
+  "orders_before": {
+   "li": [
+    {
+     "text": "1번하늘 님 · 아메리카노 2잔준비 중",
+     "rect": [
+      40,
+      200,
+      480,
+      66
+     ]
+    },
+    {
+     "text": "2번바다 님 · 모카 1잔, 녹차 1잔준비 중",
+     "rect": [
+      40,
+      278,
+      480,
+      66
+     ]
+    },
+    {
+     "text": "3번구름 님 · 아메리카노 1잔준비 중",
+     "rect": [
+      40,
+      356,
+      480,
+      66
+     ]
+    }
+   ],
+   "button": [],
+   "status": [
+    {
+     "text": "준비 중",
+     "rect": [
+      436.015625,
+      219,
+      66.984375,
+      28
+     ]
+    },
+    {
+     "text": "준비 중",
+     "rect": [
+      436.015625,
+      297,
+      66.984375,
+      28
+     ]
+    },
+    {
+     "text": "준비 중",
+     "rect": [
+      436.015625,
+      375,
+      66.984375,
+      28
+     ]
+    }
+   ],
+   "h1": [
+    {
+     "text": "주문 현황",
+     "rect": [
+      40,
+      100,
+      480,
+      40
+     ]
+    }
+   ],
+   "body": 900
+  },
+  "plain_before": {
+   "li": [
+    {
+     "text": "1번하늘 님 · 9000원완료로 바꾸기",
+     "rect": [
+      40,
+      164,
+      480,
+      78
+     ]
+    },
+    {
+     "text": "2번바다 님 · 10300원완료로 바꾸기",
+     "rect": [
+      40,
+      254,
+      480,
+      78
+     ]
+    },
+    {
+     "text": "3번구름 님 · 4500원완료로 바꾸기",
+     "rect": [
+      40,
+      344,
+      480,
+      78
+     ]
+    }
+   ],
+   "button": [
+    {
+     "text": "완료로 바꾸기",
+     "rect": [
+      364.96875,
+      181,
+      138.03125,
+      44
+     ]
+    },
+    {
+     "text": "완료로 바꾸기",
+     "rect": [
+      364.96875,
+      271,
+      138.03125,
+      44
+     ]
+    },
+    {
+     "text": "완료로 바꾸기",
+     "rect": [
+      364.96875,
+      361,
+      138.03125,
+      44
+     ]
+    }
+   ],
+   "status": [],
+   "h1": [
+    {
+     "text": "주문 관리",
+     "rect": [
+      40,
+      100,
+      480,
+      40
+     ]
+    }
+   ],
+   "body": 900
+  },
+  "plain_after": {
+   "li": [
+    {
+     "text": "1번하늘 님 · 9000원완료로 바꾸기",
+     "rect": [
+      40,
+      164,
+      480,
+      78
+     ]
+    },
+    {
+     "text": "2번바다 님 · 10300원완료로 바꾸기",
+     "rect": [
+      40,
+      254,
+      480,
+      78
+     ]
+    },
+    {
+     "text": "3번구름 님 · 4500원완료로 바꾸기",
+     "rect": [
+      40,
+      344,
+      480,
+      78
+     ]
+    }
+   ],
+   "button": [
+    {
+     "text": "완료로 바꾸기",
+     "rect": [
+      364.96875,
+      181,
+      138.03125,
+      44
+     ]
+    },
+    {
+     "text": "완료로 바꾸기",
+     "rect": [
+      364.96875,
+      271,
+      138.03125,
+      44
+     ]
+    },
+    {
+     "text": "완료로 바꾸기",
+     "rect": [
+      364.96875,
+      361,
+      138.03125,
+      44
+     ]
+    }
+   ],
+   "status": [],
+   "h1": [
+    {
+     "text": "주문 관리",
+     "rect": [
+      40,
+      100,
+      480,
+      40
+     ]
+    }
+   ],
+   "body": 900
+  },
+  "noinv_pending": {
+   "li": [
+    {
+     "text": "1번하늘 님 · 9000원바꾸는 중",
+     "rect": [
+      40,
+      164,
+      480,
+      78
+     ]
+    },
+    {
+     "text": "2번바다 님 · 10300원완료로 바꾸기",
+     "rect": [
+      40,
+      254,
+      480,
+      78
+     ]
+    },
+    {
+     "text": "3번구름 님 · 4500원완료로 바꾸기",
+     "rect": [
+      40,
+      344,
+      480,
+      78
+     ]
+    }
+   ],
+   "button": [
+    {
+     "text": "바꾸는 중",
+     "rect": [
+      398.8125,
+      181,
+      104.1875,
+      44
+     ]
+    },
+    {
+     "text": "완료로 바꾸기",
+     "rect": [
+      364.96875,
+      271,
+      138.03125,
+      44
+     ]
+    },
+    {
+     "text": "완료로 바꾸기",
+     "rect": [
+      364.96875,
+      361,
+      138.03125,
+      44
+     ]
+    }
+   ],
+   "status": [],
+   "h1": [
+    {
+     "text": "주문 관리",
+     "rect": [
+      40,
+      100,
+      480,
+      40
+     ]
+    }
+   ],
+   "body": 900
+  },
+  "noinv_after": {
+   "li": [
+    {
+     "text": "1번하늘 님 · 9000원완료로 바꾸기",
+     "rect": [
+      40,
+      164,
+      480,
+      78
+     ]
+    },
+    {
+     "text": "2번바다 님 · 10300원완료로 바꾸기",
+     "rect": [
+      40,
+      254,
+      480,
+      78
+     ]
+    },
+    {
+     "text": "3번구름 님 · 4500원완료로 바꾸기",
+     "rect": [
+      40,
+      344,
+      480,
+      78
+     ]
+    }
+   ],
+   "button": [
+    {
+     "text": "완료로 바꾸기",
+     "rect": [
+      364.96875,
+      181,
+      138.03125,
+      44
+     ]
+    },
+    {
+     "text": "완료로 바꾸기",
+     "rect": [
+      364.96875,
+      271,
+      138.03125,
+      44
+     ]
+    },
+    {
+     "text": "완료로 바꾸기",
+     "rect": [
+      364.96875,
+      361,
+      138.03125,
+      44
+     ]
+    }
+   ],
+   "status": [],
+   "h1": [
+    {
+     "text": "주문 관리",
+     "rect": [
+      40,
+      100,
+      480,
+      40
+     ]
+    }
+   ],
+   "body": 900
+  },
+  "admin_start": {
+   "li": [
+    {
+     "text": "1번하늘 님 · 9000원완료로 바꾸기",
+     "rect": [
+      40,
+      164,
+      480,
+      78
+     ]
+    },
+    {
+     "text": "2번바다 님 · 10300원완료로 바꾸기",
+     "rect": [
+      40,
+      254,
+      480,
+      78
+     ]
+    },
+    {
+     "text": "3번구름 님 · 4500원완료로 바꾸기",
+     "rect": [
+      40,
+      344,
+      480,
+      78
+     ]
+    }
+   ],
+   "button": [
+    {
+     "text": "완료로 바꾸기",
+     "rect": [
+      364.96875,
+      181,
+      138.03125,
+      44
+     ]
+    },
+    {
+     "text": "완료로 바꾸기",
+     "rect": [
+      364.96875,
+      271,
+      138.03125,
+      44
+     ]
+    },
+    {
+     "text": "완료로 바꾸기",
+     "rect": [
+      364.96875,
+      361,
+      138.03125,
+      44
+     ]
+    }
+   ],
+   "status": [],
+   "h1": [
+    {
+     "text": "주문 관리",
+     "rect": [
+      40,
+      100,
+      480,
+      40
+     ]
+    }
+   ],
+   "body": 900
+  },
+  "fixed_pending": {
+   "li": [
+    {
+     "text": "1번하늘 님 · 9000원바꾸는 중",
+     "rect": [
+      40,
+      164,
+      480,
+      78
+     ]
+    },
+    {
+     "text": "2번바다 님 · 10300원완료로 바꾸기",
+     "rect": [
+      40,
+      254,
+      480,
+      78
+     ]
+    },
+    {
+     "text": "3번구름 님 · 4500원완료로 바꾸기",
+     "rect": [
+      40,
+      344,
+      480,
+      78
+     ]
+    }
+   ],
+   "button": [
+    {
+     "text": "바꾸는 중",
+     "rect": [
+      398.8125,
+      181,
+      104.1875,
+      44
+     ]
+    },
+    {
+     "text": "완료로 바꾸기",
+     "rect": [
+      364.96875,
+      271,
+      138.03125,
+      44
+     ]
+    },
+    {
+     "text": "완료로 바꾸기",
+     "rect": [
+      364.96875,
+      361,
+      138.03125,
+      44
+     ]
+    }
+   ],
+   "status": [],
+   "h1": [
+    {
+     "text": "주문 관리",
+     "rect": [
+      40,
+      100,
+      480,
+      40
+     ]
+    }
+   ],
+   "body": 900
+  },
+  "fixed_after": {
+   "li": [
+    {
+     "text": "1번하늘 님 · 9000원완료",
+     "rect": [
+      40,
+      164,
+      480,
+      66
+     ]
+    },
+    {
+     "text": "2번바다 님 · 10300원완료로 바꾸기",
+     "rect": [
+      40,
+      242,
+      480,
+      78
+     ]
+    },
+    {
+     "text": "3번구름 님 · 4500원완료로 바꾸기",
+     "rect": [
+      40,
+      332,
+      480,
+      78
+     ]
+    }
+   ],
+   "button": [
+    {
+     "text": "완료로 바꾸기",
+     "rect": [
+      364.96875,
+      259,
+      138.03125,
+      44
+     ]
+    },
+    {
+     "text": "완료로 바꾸기",
+     "rect": [
+      364.96875,
+      349,
+      138.03125,
+      44
+     ]
+    }
+   ],
+   "status": [
+    {
+     "text": "완료",
+     "rect": [
+      469.15625,
+      183,
+      33.84375,
+      28
+     ]
+    }
+   ],
+   "h1": [
+    {
+     "text": "주문 관리",
+     "rect": [
+      40,
+      100,
+      480,
+      40
+     ]
+    }
+   ],
+   "body": 900
+  },
+  "orders_after": {
+   "li": [
+    {
+     "text": "1번하늘 님 · 아메리카노 2잔완료",
+     "rect": [
+      40,
+      200,
+      480,
+      66
+     ]
+    },
+    {
+     "text": "2번바다 님 · 모카 1잔, 녹차 1잔준비 중",
+     "rect": [
+      40,
+      278,
+      480,
+      66
+     ]
+    },
+    {
+     "text": "3번구름 님 · 아메리카노 1잔준비 중",
+     "rect": [
+      40,
+      356,
+      480,
+      66
+     ]
+    },
+    {
+     "text": "1번하늘 님 · 9000원완료",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "text": "2번바다 님 · 10300원완료로 바꾸기",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "text": "3번구름 님 · 4500원완료로 바꾸기",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "button": [
+    {
+     "text": "완료로 바꾸기",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "text": "완료로 바꾸기",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "status": [
+    {
+     "text": "완료",
+     "rect": [
+      452.671875,
+      219,
+      50.328125,
+      28
+     ]
+    },
+    {
+     "text": "준비 중",
+     "rect": [
+      436.015625,
+      297,
+      66.984375,
+      28
+     ]
+    },
+    {
+     "text": "준비 중",
+     "rect": [
+      436.015625,
+      375,
+      66.984375,
+      28
+     ]
+    },
+    {
+     "text": "완료",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "h1": [
+    {
+     "text": "주문 현황",
+     "rect": [
+      40,
+      100,
+      480,
+      40
+     ]
+    },
+    {
+     "text": "주문 관리",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "body": 900
+  },
+  "gap_block": {
+   "li": [
+    {
+     "text": "1번하늘 님 · 9000원완료로 바꾸기",
+     "rect": [
+      40,
+      164,
+      480,
+      78
+     ]
+    },
+    {
+     "text": "2번바다 님 · 10300원완료로 바꾸기",
+     "rect": [
+      40,
+      254,
+      480,
+      78
+     ]
+    },
+    {
+     "text": "3번구름 님 · 4500원완료로 바꾸기",
+     "rect": [
+      40,
+      344,
+      480,
+      78
+     ]
+    }
+   ],
+   "button": [
+    {
+     "text": "완료로 바꾸기",
+     "rect": [
+      364.96875,
+      181,
+      138.03125,
+      44
+     ]
+    },
+    {
+     "text": "완료로 바꾸기",
+     "rect": [
+      364.96875,
+      271,
+      138.03125,
+      44
+     ]
+    },
+    {
+     "text": "완료로 바꾸기",
+     "rect": [
+      364.96875,
+      361,
+      138.03125,
+      44
+     ]
+    }
+   ],
+   "status": [],
+   "h1": [
+    {
+     "text": "주문 관리",
+     "rect": [
+      40,
+      100,
+      480,
+      40
+     ]
+    }
+   ],
+   "body": 900
+  },
+  "gap_start": {
+   "li": [
+    {
+     "text": "1번하늘 님 · 9000원바꾸는 중",
+     "rect": [
+      40,
+      164,
+      480,
+      78
+     ]
+    },
+    {
+     "text": "2번바다 님 · 10300원완료로 바꾸기",
+     "rect": [
+      40,
+      254,
+      480,
+      78
+     ]
+    },
+    {
+     "text": "3번구름 님 · 4500원완료로 바꾸기",
+     "rect": [
+      40,
+      344,
+      480,
+      78
+     ]
+    }
+   ],
+   "button": [
+    {
+     "text": "바꾸는 중",
+     "rect": [
+      398.8125,
+      181,
+      104.1875,
+      44
+     ]
+    },
+    {
+     "text": "완료로 바꾸기",
+     "rect": [
+      364.96875,
+      271,
+      138.03125,
+      44
+     ]
+    },
+    {
+     "text": "완료로 바꾸기",
+     "rect": [
+      364.96875,
+      361,
+      138.03125,
+      44
+     ]
+    }
+   ],
+   "status": [],
+   "h1": [
+    {
+     "text": "주문 관리",
+     "rect": [
+      40,
+      100,
+      480,
+      40
+     ]
+    }
+   ],
+   "body": 900
+  },
+  "wrongkey_after": {
+   "li": [
+    {
+     "text": "1번하늘 님 · 9000원완료로 바꾸기",
+     "rect": [
+      40,
+      164,
+      480,
+      78
+     ]
+    },
+    {
+     "text": "2번바다 님 · 10300원완료로 바꾸기",
+     "rect": [
+      40,
+      254,
+      480,
+      78
+     ]
+    },
+    {
+     "text": "3번구름 님 · 4500원완료로 바꾸기",
+     "rect": [
+      40,
+      344,
+      480,
+      78
+     ]
+    }
+   ],
+   "button": [
+    {
+     "text": "완료로 바꾸기",
+     "rect": [
+      364.96875,
+      181,
+      138.03125,
+      44
+     ]
+    },
+    {
+     "text": "완료로 바꾸기",
+     "rect": [
+      364.96875,
+      271,
+      138.03125,
+      44
+     ]
+    },
+    {
+     "text": "완료로 바꾸기",
+     "rect": [
+      364.96875,
+      361,
+      138.03125,
+      44
+     ]
+    }
+   ],
+   "status": [],
+   "h1": [
+    {
+     "text": "주문 관리",
+     "rect": [
+      40,
+      100,
+      480,
+      40
+     ]
+    }
+   ],
+   "body": 900
+  },
+  "iserror_after": {
+   "li": [
+    {
+     "text": "2번 주문을 바꾸지 못했어요. 새로고침해 보세요",
+     "rect": [
+      40,
+      164,
+      480,
+      28
+     ]
+    },
+    {
+     "text": "1번하늘 님 · 9000원완료로 바꾸기",
+     "rect": [
+      40,
+      204,
+      480,
+      78
+     ]
+    },
+    {
+     "text": "2번바다 님 · 10300원완료로 바꾸기",
+     "rect": [
+      40,
+      294,
+      480,
+      78
+     ]
+    },
+    {
+     "text": "3번구름 님 · 4500원완료로 바꾸기",
+     "rect": [
+      40,
+      384,
+      480,
+      78
+     ]
+    }
+   ],
+   "button": [
+    {
+     "text": "완료로 바꾸기",
+     "rect": [
+      364.96875,
+      221,
+      138.03125,
+      44
+     ]
+    },
+    {
+     "text": "완료로 바꾸기",
+     "rect": [
+      364.96875,
+      311,
+      138.03125,
+      44
+     ]
+    },
+    {
+     "text": "완료로 바꾸기",
+     "rect": [
+      364.96875,
+      401,
+      138.03125,
+      44
+     ]
+    }
+   ],
+   "status": [],
+   "h1": [
+    {
+     "text": "주문 관리",
+     "rect": [
+      40,
+      100,
+      480,
+      40
+     ]
+    }
+   ],
+   "body": 900
+  },
+  "first_start": {
+   "li": [
+    {
+     "text": "1번하늘 님 · 9000원완료로 바꾸기",
+     "rect": [
+      40,
+      164,
+      480,
+      78
+     ]
+    },
+    {
+     "text": "2번바다 님 · 10300원완료로 바꾸기",
+     "rect": [
+      40,
+      254,
+      480,
+      78
+     ]
+    },
+    {
+     "text": "3번구름 님 · 4500원완료로 바꾸기",
+     "rect": [
+      40,
+      344,
+      480,
+      78
+     ]
+    }
+   ],
+   "button": [
+    {
+     "text": "완료로 바꾸기",
+     "rect": [
+      364.96875,
+      181,
+      138.03125,
+      44
+     ]
+    },
+    {
+     "text": "완료로 바꾸기",
+     "rect": [
+      364.96875,
+      271,
+      138.03125,
+      44
+     ]
+    },
+    {
+     "text": "완료로 바꾸기",
+     "rect": [
+      364.96875,
+      361,
+      138.03125,
+      44
+     ]
+    }
+   ],
+   "status": [],
+   "h1": [
+    {
+     "text": "주문 관리",
+     "rect": [
+      40,
+      100,
+      480,
+      40
+     ]
+    }
+   ],
+   "body": 900
+  },
+  "first_noprefetch": {
+   "li": [],
+   "button": [],
+   "status": [],
+   "h1": [
+    {
+     "text": "주문 관리",
+     "rect": [
+      40,
+      100,
+      480,
+      40
+     ]
+    }
+   ],
+   "body": 900
+  },
+  "first_fetchorders": {
+   "li": [],
+   "button": [],
+   "status": [],
+   "h1": [
+    {
+     "text": "주문 관리",
+     "rect": [
+      40,
+      100,
+      480,
+      40
+     ]
+    }
+   ],
+   "body": 900
+  },
+  "first_keymismatch": {
+   "li": [],
+   "button": [],
+   "status": [],
+   "h1": [
+    {
+     "text": "주문 관리",
+     "rect": [
+      40,
+      100,
+      480,
+      40
+     ]
+    }
+   ],
+   "body": 900
+  },
+  "counter_before": {
+   "li": [
+    {
+     "text": "1번하늘 님 · 아메리카노 2잔준비 중",
+     "rect": [
+      40,
+      200,
+      480,
+      66
+     ]
+    },
+    {
+     "text": "2번바다 님 · 모카 1잔, 녹차 1잔준비 중",
+     "rect": [
+      40,
+      278,
+      480,
+      66
+     ]
+    },
+    {
+     "text": "3번구름 님 · 아메리카노 1잔준비 중",
+     "rect": [
+      40,
+      356,
+      480,
+      66
+     ]
+    }
+   ],
+   "button": [],
+   "status": [
+    {
+     "text": "준비 중",
+     "rect": [
+      436.015625,
+      219,
+      66.984375,
+      28
+     ]
+    },
+    {
+     "text": "준비 중",
+     "rect": [
+      436.015625,
+      297,
+      66.984375,
+      28
+     ]
+    },
+    {
+     "text": "준비 중",
+     "rect": [
+      436.015625,
+      375,
+      66.984375,
+      28
+     ]
+    }
+   ],
+   "h1": [
+    {
+     "text": "주문 현황",
+     "rect": [
+      40,
+      100,
+      480,
+      40
+     ]
+    }
+   ],
+   "body": 900
+  },
+  "kitchen_after": {
+   "li": [
+    {
+     "text": "1번하늘 님 · 9000원완료",
+     "rect": [
+      40,
+      164,
+      480,
+      66
+     ]
+    },
+    {
+     "text": "2번바다 님 · 10300원완료로 바꾸기",
+     "rect": [
+      40,
+      242,
+      480,
+      78
+     ]
+    },
+    {
+     "text": "3번구름 님 · 4500원완료로 바꾸기",
+     "rect": [
+      40,
+      332,
+      480,
+      78
+     ]
+    }
+   ],
+   "button": [
+    {
+     "text": "완료로 바꾸기",
+     "rect": [
+      364.96875,
+      259,
+      138.03125,
+      44
+     ]
+    },
+    {
+     "text": "완료로 바꾸기",
+     "rect": [
+      364.96875,
+      349,
+      138.03125,
+      44
+     ]
+    }
+   ],
+   "status": [
+    {
+     "text": "완료",
+     "rect": [
+      469.15625,
+      183,
+      33.84375,
+      28
+     ]
+    }
+   ],
+   "h1": [
+    {
+     "text": "주문 관리",
+     "rect": [
+      40,
+      100,
+      480,
+      40
+     ]
+    }
+   ],
+   "body": 900
+  },
+  "counter_after": {
+   "li": [
+    {
+     "text": "1번하늘 님 · 아메리카노 2잔완료",
+     "rect": [
+      40,
+      200,
+      480,
+      66
+     ]
+    },
+    {
+     "text": "2번바다 님 · 모카 1잔, 녹차 1잔준비 중",
+     "rect": [
+      40,
+      278,
+      480,
+      66
+     ]
+    },
+    {
+     "text": "3번구름 님 · 아메리카노 1잔준비 중",
+     "rect": [
+      40,
+      356,
+      480,
+      66
+     ]
+    }
+   ],
+   "button": [],
+   "status": [
+    {
+     "text": "완료",
+     "rect": [
+      452.671875,
+      219,
+      50.328125,
+      28
+     ]
+    },
+    {
+     "text": "준비 중",
+     "rect": [
+      436.015625,
+      297,
+      66.984375,
+      28
+     ]
+    },
+    {
+     "text": "준비 중",
+     "rect": [
+      436.015625,
+      375,
+      66.984375,
+      28
+     ]
+    }
+   ],
+   "h1": [
+    {
+     "text": "주문 현황",
+     "rect": [
+      40,
+      100,
+      480,
+      40
+     ]
+    }
+   ],
+   "body": 900
+  }
+ }
+}

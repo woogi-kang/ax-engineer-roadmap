@@ -9,8 +9,21 @@ import { loadQuiz } from "./data";
 import QuizBox, { type ViewPart } from "./QuizBox";
 import "./quiz.css";
 
-/** 문제 코드의 언어를 모를 때 챕터 번호로 정해요: 파이썬 12~28·44~46, SQL 32~43, 나머지는 터미널 */
-const langOfChapter = (no: number) => ((no >= 12 && no <= 28) || no >= 44 ? "python" : no >= 32 && no <= 43 ? "sql" : "bash");
+/** 문제 코드의 언어를 모를 때 챕터 번호로 정해요: 파이썬 12~28·44~53, SQL 32~34·36~43, 웹(HTML/CSS/JS) 54~78, React/Next 80~, 나머지는 터미널 */
+const langOfChapter = (no: number) =>
+  (no >= 12 && no <= 28) || (no >= 44 && no <= 53)
+    ? "python"
+    : (no >= 32 && no <= 34) || (no >= 36 && no <= 43)
+      ? "sql"
+      : no >= 54 && no <= 58
+        ? "html"
+        : no >= 59 && no <= 64
+          ? "css"
+          : no >= 65 && no <= 78
+            ? "javascript"
+            : no >= 80
+              ? "tsx"
+              : "bash";
 
 export default async function ChapterQuiz({ dir, no, parts }: { dir: string; no: string; parts: Part[] }) {
   const quiz = loadQuiz(dir);

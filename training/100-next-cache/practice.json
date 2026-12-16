@@ -1,0 +1,131 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "100-next-cache 덱의 터미널 화면",
+ "cells": [
+  {
+   "id": "s1-cache-timing",
+   "page": 5,
+   "title": "'use cache' 적용 후 첫 손님과 다음 손님 응답 시간 비교",
+   "part": "2. 가장 작은 예제",
+   "steps": [
+    {
+     "cmd": "curl -s -o /dev/null -w \"손님1: %{time_total}s\\n\" http://localhost:3000/menu",
+     "cwd": "~/next-cafe",
+     "out": [
+      "손님1: 3.184s"
+     ]
+    },
+    {
+     "cmd": "curl -s -o /dev/null -w \"손님2: %{time_total}s\\n\" http://localhost:3000/menu",
+     "cwd": "~/next-cafe",
+     "out": [
+      "손님2: 0.162s"
+     ]
+    },
+    {
+     "cmd": "curl -s -o /dev/null -w \"손님3: %{time_total}s\\n\" http://localhost:3000/menu",
+     "cwd": "~/next-cafe",
+     "out": [
+      "손님3: 0.094s"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2-cache-directives",
+   "page": 10,
+   "title": "data/menus.ts의 use cache·cacheLife·cacheTag 확인하기",
+   "part": "3. 하나씩 보기",
+   "steps": [
+    {
+     "cmd": "grep -nE \"use cache|cacheLife|cacheTag\" data/menus.ts",
+     "cwd": "~/next-cafe",
+     "out": [
+      "1:import { cacheLife, cacheTag } from \"next/cache\";",
+      "11:  \"use cache\";",
+      "12:  cacheLife(\"hours\");",
+      "13:  cacheTag(\"menus\");"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3-revalidate-menus",
+   "page": 12,
+   "title": "revalidateTag로 메뉴 캐시 바로 비우기",
+   "part": "3. 하나씩 보기",
+   "steps": [
+    {
+     "cmd": "grep -n \"revalidateTag\" app/api/revalidate/menus/route.ts",
+     "cwd": "~/next-cafe",
+     "out": [
+      "1:import { revalidateTag } from \"next/cache\";",
+      "4:  revalidateTag(\"menus\", { expire: 0 });"
+     ]
+    },
+    {
+     "cmd": "curl -s http://localhost:3000/api/revalidate/menus",
+     "cwd": "~/next-cafe",
+     "out": [
+      "{\"revalidated\":true}"
+     ]
+    },
+    {
+     "cmd": "curl -s http://localhost:3000/menu | grep -o \"4300원\"",
+     "cwd": "~/next-cafe",
+     "out": [
+      "4300원"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s4-revalidate-notice",
+   "page": 24,
+   "title": "공지 캐시를 'max' 방식으로 갱신하기",
+   "part": "6. 실제 상황",
+   "steps": [
+    {
+     "cmd": "grep -n \"revalidateTag\" app/api/revalidate/notice/route.ts",
+     "cwd": "~/next-cafe",
+     "out": [
+      "1:import { revalidateTag } from \"next/cache\";",
+      "4:  revalidateTag(\"notice\", \"max\");"
+     ]
+    },
+    {
+     "cmd": "curl -s http://localhost:3000/api/revalidate/notice",
+     "cwd": "~/next-cafe",
+     "out": [
+      "{\"revalidated\":true}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s5-build-cache-table",
+   "page": 25,
+   "title": "npm run build Route 표에서 Revalidate·Expire 확인하기",
+   "part": "6. 실제 상황",
+   "steps": [
+    {
+     "cmd": "npm run build",
+     "cwd": "~/next-cafe",
+     "out": [
+      "▲ Next.js 16.5.1 (Turbopack)",
+      "✓ Compiled successfully in 3.0s",
+      "Route (app)                 Revalidate  Expire",
+      "┌ ○ /",
+      "├ ○ /about",
+      "├ ○ /api/menus                      1h      1d",
+      "├ ƒ /api/revalidate/menus",
+      "├ ƒ /api/revalidate/notice",
+      "├ ○ /menu                           1h      1d",
+      "└ ◐ /menu/[id]"
+     ]
+    }
+   ]
+  }
+ ]
+}

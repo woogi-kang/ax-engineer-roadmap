@@ -1,214 +1,233 @@
 <p align="center">
-  <img src="assets/banners/readme/operating-console.png" alt="AX Engineer Roadmap: 맥락, 실행, 근거" width="100%">
+  <img src="assets/banners/readme/operating-console.png" alt="AX Engineer Roadmap: context, action, evidence" width="100%">
 </p>
 
 # AX Engineer Roadmap
 
-[한국어](README.md) · [English](en/README.md) · [학습 사이트](https://axroadmap.com/) · [사이트 실행](#학습-사이트-실행하기) · [기여 안내](CONTRIBUTING.md)
+[![Validate](https://github.com/woogi-kang/ax-engineer-roadmap/actions/workflows/validate.yml/badge.svg)](https://github.com/woogi-kang/ax-engineer-roadmap/actions/workflows/validate.yml)
+[![Labs](https://github.com/woogi-kang/ax-engineer-roadmap/actions/workflows/labs.yml/badge.svg)](https://github.com/woogi-kang/ax-engineer-roadmap/actions/workflows/labs.yml)
+[![CodeQL](https://github.com/woogi-kang/ax-engineer-roadmap/actions/workflows/codeql.yml/badge.svg)](https://github.com/woogi-kang/ax-engineer-roadmap/actions/workflows/codeql.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Live Site](https://img.shields.io/badge/Live%20Site-axroadmap.com-111827.svg)](https://axroadmap.com/)
 
-**AX 엔지니어**는 업무에서 AI가 도울 부분을 찾아 기존 시스템에 연결하고 결과를 평가합니다. 업무 책임자와 함께 어디까지 자동화하고 어디서 사람이 판단할지 정한 뒤 운영을 맡습니다. AX는 AI Transformation을 뜻하며 회사마다 직함과 책임 범위가 다릅니다.
+[English](README.md) · [한국어](README.ko.md) · [Interactive Site (KO)](https://axroadmap.com/) · [Python Labs (10 Labs · 80 Tests)](labs/README.md) · [Build the site](#build-the-learning-site) · [Contribute](en/CONTRIBUTING.md)
 
-이 저장소에는 학습 사이트 코드와 개발 기초 강의, 한국어와 영어로 쓴 엔지니어 로드맵이 있습니다.
+An **AX Engineer** identifies work AI can help with, integrates it into existing systems, and evaluates the results. The engineer and the process owner decide which steps to automate and where people need to make decisions. AX stands for AI Transformation. Titles and responsibilities vary by organization.
 
-| 궁금한 점 | 시작할 곳 |
-| --- | --- |
-| 설치 없이 코드를 실행할 수 있나요? | [파이썬 기초](https://axroadmap.com/chapters/12-python-basics/#practice)의 **바로 쳐 보기**에서 카페 주문 예제의 `americano` 값을 바꿔 보세요. 합계와 잔돈이 얼마가 됐나요? |
-| 무엇부터 공부할까요? | [교안 목록](training/README.md)에서 슬라이드와 PDF를 찾거나 [온라인 강의](https://axroadmap.com/lectures/)를 순서대로 따라가세요. |
-| 회사 업무에 AI를 어떻게 적용할까요? | [AX 엔지니어의 역할](training/site/content/ax/role.md)을 읽고 [고객 문의 처리 실습](training/site/public/ax/support/lesson.md)에서 자동으로 답할 범위를 정해 보세요. |
-| 사람에게 어떤 판단을 맡겨야 할까요? | 아래 [고객 문의 분류 실습](#고객-문의-분류-실습)에서 담당자가 검토할 문의를 찾아보세요. |
-| 내 수업에도 실습 엔진을 쓸 수 있나요? | [독립 실행 검사](#학습-사이트-실행하기)와 [이용 조건](NOTICE.md)을 확인하세요. |
+This open-source repository serves **two audiences working together on AI Transformation**:
+- **Junior & Senior Developers** moving into AX Engineering — with a 5-step engineering roadmap, **10 runnable Python code labs (`labs/`, 80 tests, zero external runtime dependencies)**, and P1–P5 verification criteria.
+- **Business Practitioners & Non-Developers** driving AX inside their organizations — with a zero-install browser learning platform ([axroadmap.com](https://axroadmap.com/) powered by Pyodide & PGlite), workflow redesign templates, approval/governance frameworks, and 56 documented public & failure cases.
 
-## 고객 문의 분류 실습
+## Choose Your Track
 
-고객이 제품의 펌프가 눌리지 않는다고 합니다. 포장 문제로 분류했다면 바로 처리해도 될까요? 저장소 루트에서 다음 명령으로 가상 고객 문의 16건을 처리해 보세요. Python 표준 라이브러리만 쓰므로 API 키는 필요 없습니다.
+| Who you are | Where to start | What you get |
+| --- | --- | --- |
+| **Junior / Senior Developer** (building AX systems) | [AX Desk Python Labs (v0.1 → v1.0)](labs/README.md) · [AX Engineer path](en/tracks/ax-builder.md) | 10 runnable labs (80 tests): Discovery, State Machine, Idempotent Pipeline, LLM Eval Gate, Local LLM Sizing, Hybrid RAG + ACL, MCP Server + Tool Guard, Durable HITL, AI Gateway Security, OTel LLMOps |
+| **Non-Developer / Business Practitioner** (driving AX at work) | [Business practitioner guide](en/tracks/business-practitioner.md) · [Working templates](#working-templates) · [Interactive site (KO)](https://axroadmap.com/) | Zero-setup browser exercises, workflow discovery & execution-contract worksheets, approval boundary checklists, non-developer glossary |
+| **Want to run code in the browser without setup?** | [Python basics (KO)](https://axroadmap.com/chapters/12-python-basics/#practice) | In-browser Pyodide & PGlite practice engine with instant output checks |
+| **Want to reuse the practice engine in your own course?** | [Standalone smoke test](#build-the-learning-site) · [Licensing terms](NOTICE.md) | MIT-licensed practice engine (`training/site/engines/`) and lab suite (`labs/`) |
+
+## 60-Second Quickstart (No API Keys Required)
+
+Run all 10 Python engineering labs (80 tests), the synthetic VOC classification pipeline, or the standalone browser-engine smoke test right from the repository root:
 
 ```bash
+# 1) Run all 10 AX Desk Python labs (80 tests, Python 3.11+ stdlib + pytest only)
+cd labs && pytest && cd ..
+
+# 2) Reproduce the synthetic customer-feedback (VOC) pipeline (16 messages, stdlib only)
 python3 case-studies/beauty-d2c-voc/pipeline/run_pipeline.py --verify-committed
+
+# 3) Run the standalone practice-engine smoke test (Node.js 26)
+node --test training/site/engines/smoke.test.mjs
 ```
 
-[검토 목록](case-studies/beauty-d2c-voc/artifacts/review-queue.json)에서 `voc-006`을 찾아보세요. 규칙에 따라 포장 문제로 분류했지만 제품 ID가 빠져서 담당자가 확인해야 합니다. 입력값을 바꾸는 방법은 [실행 안내](case-studies/beauty-d2c-voc/RUNBOOK.md)에 있습니다.
+### Classify customer feedback
 
-## 목차
+A customer reports that the pump on a product will not work. Is a packaging label enough to route the case automatically? After running command #2 above, look for `voc-006` in the [review queue](case-studies/beauty-d2c-voc/artifacts/review-queue.json). The rules identify a packaging issue, but the missing product ID sends it to a person. The [runbook](en/case-studies/beauty-d2c-voc/RUNBOOK.md) explains how to change the inputs.
 
-- [이 저장소가 쌓는 세 가지](#이-저장소가-쌓는-세-가지)
-- [AX 엔지니어는 어떤 일을 하나요?](#ax-엔지니어는-어떤-일을-하나요)
-- [나에게 맞는 시작점](#나에게-맞는-시작점)
-- [로드맵 한눈에 보기](#로드맵-한눈에-보기)
-  - [1단계. 직무 이해하기](#1단계-직무-이해하기)
-  - [2단계. 기술 기초 익히기](#2단계-기술-기초-익히기)
-  - [3단계. 업무를 바꾸는 순서 익히기](#3단계-업무를-바꾸는-순서-익히기)
-  - [4단계. 프로젝트로 결과물 만들기](#4단계-프로젝트로-결과물-만들기)
-  - [5단계. 사례로 적용 범위 넓히기](#5단계-사례로-적용-범위-넓히기)
-- [실무 템플릿](#실무-템플릿)
-- [자주 묻는 질문](#자주-묻는-질문)
-- [자료 원칙과 참여 방법](#자료-원칙과-참여-방법)
+## Contents
 
-## 이 저장소가 쌓는 세 가지
+- [What this repository is building](#what-this-repository-is-building)
+- [What does an AX Engineer do?](#what-does-an-ax-engineer-do)
+- [Find your starting point](#find-your-starting-point)
+- [Roadmap at a glance](#roadmap-at-a-glance)
+  - [Step 1. Understand the role](#step-1-understand-the-role)
+  - [Step 2. Learn the technical foundations](#step-2-learn-the-technical-foundations)
+  - [Step 3. Learn the sequence for changing a workflow](#step-3-learn-the-sequence-for-changing-a-workflow)
+  - [Step 4. Build artifacts through projects](#step-4-build-artifacts-through-projects)
+  - [Step 5. Broaden your range with cases](#step-5-broaden-your-range-with-cases)
+- [Build the learning site](#build-the-learning-site)
+- [Working templates](#working-templates)
+- [Frequently asked questions](#frequently-asked-questions)
+- [Source principles and participation](#source-principles-and-participation)
 
-이 저장소는 AX 엔지니어를 준비하는 사람이 **시장이 실제로 요구하는 것을 자료로 확인하고, 그에 맞는 결과물을 직접 만들어, 근거와 함께 보여 줄 수 있게** 돕습니다. 지금 쌓고 있는 것은 세 가지입니다. 아직 없는 것도 함께 적습니다.
+## What this repository is building
 
-| 축 | 지금 있는 것 | 아직 없는 것 |
+This repository helps developers preparing for AX engineering and practitioners leading AX at work **check what the market actually asks for with data, build work that matches it, and show that work with evidence**. It is building three things. The table also lists what does not exist yet.
+
+| Pillar | Available now | Not yet available |
 |---|---|---|
-| 시장 관측 | [공고로 보는 AX 직무 해설](research/hiring-signals.md) · [월간 채용 현황](research/hiring-monthly/README.md) · [공개 사례](research/public-ax-cases.md) · [실패·중단 사례](research/ax-failure-cases.md) | 공고의 경력·기술·역량 요건을 집계할 수 있게 정리한 데이터 |
-| 역량 지도 | [역할 모델](roadmap/role-model.md) · [역량 체계](roadmap/competency-map.md) · [기술 기초 7영역](technical-foundations/README.md) | 공고 데이터로 확인한 역량별 비중, 영역별 학습 자료의 전체 대응표 |
-| 실습 키트 | [P1~P5 통과 기준](projects/README.md) · [업무별 사례](case-studies/README.md) · [합성 VOC 실행 예제](case-studies/beauty-d2c-voc/README.md) | 복제해서 바로 실행하는 P1~P3 시작 코드와 참조 구현 |
+| Market observation | [AX roles explained through job postings](en/research/hiring-signals.md) · [Monthly hiring snapshot](en/research/hiring-monthly/README.md) · [Public cases](en/research/public-ax-cases.md) · [Failure and stop cases](en/research/ax-failure-cases.md) | Data organized so that experience, technology, and competency requirements in postings can be counted |
+| Competency map | [Role model](en/roadmap/role-model.md) · [Competency framework](en/roadmap/competency-map.md) · [Seven technical foundations](en/technical-foundations/README.md) | Competency weights confirmed with posting data, and learning resources for each area |
+| Practice kit | [AX Desk 10-stage Python labs (80 tests)](labs/README.md) · [P1–P5 exit criteria](en/projects/README.md) · [Workflow cases](en/case-studies/README.md) · [Runnable synthetic VOC example](en/case-studies/beauty-d2c-voc/README.md) | Standalone repository starter templates for individual P1–P5 projects |
 
-아래 로드맵 5단계에서는 이 세 가지를 학습 순서대로 따라갑니다.
+The five roadmap steps below follow these three in learning order.
 
-## AX 엔지니어는 어떤 일을 하나요?
+## What does an AX Engineer do?
 
-AX 엔지니어의 일은 프로토타입이 동작할 때 끝나지 않습니다. 업무 결과를 확인할 사람과 운영을 맡을 사람이 정해지고, 그들이 안전하게 이어받을 수 있어야 한 업무의 전환이 마무리됩니다.
+The work does not end when a prototype runs. A workflow transition is complete only when the people who will check outcomes and run operations are named and can safely take over.
 
 ```mermaid
 flowchart LR
-    D["업무 파악<br/>병목·사용자·제약"] --> R["재설계<br/>없앨 단계와 AI 적용 범위"]
-    R --> B["구현<br/>작은 범위를 끝까지"]
-    B --> O["운영<br/>배포·평가·복구"]
-    O --> A["적용<br/>현업 사용·인수인계"]
-    A --> S["표준화<br/>다음 업무에서 재사용"]
-    S -->|"운영에서 얻은 학습"| D
+    D["Discover<br/>bottlenecks, users, constraints"] --> R["Redesign<br/>what to remove and where AI fits"]
+    R --> B["Build<br/>a small scope, end to end"]
+    B --> O["Operate<br/>deploy, evaluate, recover"]
+    O --> A["Adopt<br/>business use and handoff"]
+    A --> S["Standardize<br/>reuse in the next workflow"]
+    S -->|"Lessons from operations"| D
 ```
 
-| 하는 일 | 혼자 결정하지 않는 일 |
+| What the role does | What it does not decide alone |
 |---|---|
-| 업무 병목을 찾고 기술 범위를 정한다 | 전사 AI 전략과 성과 목표 확정 |
-| 데이터·시스템을 연결하고 직접 구현·배포한다 | 데이터 소유자 대신 원본 기준 결정 |
-| 평가·보안·관측·복구를 만든다 | 보안·법무 담당자 대신 위험 예외 승인 |
-| 현업 적용과 운영 인수인계를 설계한다 | 사용자의 수동 업무를 영구적으로 대신하기 |
+| Finds workflow bottlenecks and sets technical scope | Company-wide AI strategy and outcome targets |
+| Connects data and systems, then builds and deploys directly | Source-of-truth definitions in place of data owners |
+| Builds evaluation, security, observability, and recovery | Risk exceptions in place of security and legal owners |
+| Designs business adoption and operational handoff | Permanently taking over users' manual work |
 
-[역할 모델 자세히 보기](roadmap/role-model.md) · [공고에서 확인한 역할](research/ax-engineer-role-review.md) · [공고로 보는 직무 해설](research/hiring-signals.md) · [월간 채용 현황](research/hiring-monthly/README.md)
+[Read the role model](en/roadmap/role-model.md) · [Roles observed in job material](en/research/ax-engineer-role-review.md) · [Roles explained through postings](en/research/hiring-signals.md) · [Monthly hiring snapshot](en/research/hiring-monthly/README.md)
 
-## 나에게 맞는 시작점
+## Find your starting point
 
-어느 경로든 첫 실습은 P1입니다. 기존 경력이 있어도 단계별 통과 기준은 그대로 적용합니다.
+Every route begins with P1. Prior experience does not waive the exit criteria for any stage.
 
-| 지금 나는 | 먼저 볼 문서 | 첫 결과물 예시 |
+| Where I am now | Read first | Example first artifact |
 |---|---|---|
-| 개발 경력이 짧거나 처음 구현한다 | [경험별 진입 경로 1](learning-paths/entry-routes.md#1-개발-경력이-짧거나-처음-구현하는-사람) → [P1](projects/01-safe-assistant.md) | 공개 매뉴얼에 출처를 붙여 답하거나 답을 거절하는 보조 기능 |
-| 웹·백엔드·데이터 개발 경험이 있다 | [경험별 진입 경로 2](learning-paths/entry-routes.md#2-기존-개발-경험으로-ax-업무를-맡으려는-사람) → [AX 엔지니어 실행 경로](tracks/ax-builder.md) | 합성 요청 분류 서비스와 평가 기록 |
-| 업무 도메인은 잘 알지만 개발 경험이 적다 | [경험별 진입 경로 3](learning-paths/entry-routes.md#3-도메인-경험을-가진-사람) → [현업 실무자 협업 안내](tracks/business-practitioner.md) | 합성 정산 요청의 누락 증빙·검토 근거표 |
-| API, RAG, MCP 같은 용어부터 낯설다 | [비개발자를 위한 용어 안내](start-here/non-developer-glossary.md) | API·RAG·MCP가 업무에서 어떤 장면인지 이해하기 |
-| 일단 코드를 돌려 보고 싶다 | [합성 VOC 실행 안내](case-studies/beauty-d2c-voc/RUNBOOK.md) | 공개된 실행 결과 재현(외부 계정·API 불필요) |
+| Little or no development experience | [Entry route 1](en/learning-paths/entry-routes.md#1-little-or-no-development-experience) → [P1](en/projects/01-safe-assistant.md) | An assistant that answers from a public manual with sources, or declines to answer |
+| Web, backend, or data development experience | [Entry route 2](en/learning-paths/entry-routes.md#2-existing-developers-moving-into-ax-work) → [AX Engineer path](en/tracks/ax-builder.md) · [AX Desk Labs](labs/README.md) | A synthetic request-classification service with evaluation, approval, and security tests |
+| Strong domain knowledge, limited development experience | [Entry route 3](en/learning-paths/entry-routes.md#3-people-with-domain-expertise) → [Business practitioner guide](en/tracks/business-practitioner.md) | A review table of missing evidence for synthetic expense requests |
+| Terms such as API, RAG, and MCP are unfamiliar | [Non-developer glossary](en/start-here/non-developer-glossary.md) | Understanding what API, RAG, and MCP look like in daily work |
+| I want to run code first | [AX Desk 10-stage Labs](labs/README.md) · [Synthetic VOC runbook](en/case-studies/beauty-d2c-voc/RUNBOOK.md) | 80 passing lab tests and reproduced VOC output (no external account or API needed) |
 
-직함보다 실제로 맡을 결정이 무엇인지 헷갈린다면 [역할 선택 안내](start-here/persona-selector.md)를 먼저 확인하세요.
+If you are unsure which decisions you will actually own, regardless of title, start with the [persona selector](en/start-here/persona-selector.md).
 
-## 로드맵 한눈에 보기
+## Roadmap at a glance
 
 ```mermaid
 flowchart LR
-    S1["1단계<br/>직무 이해"] --> S2["2단계<br/>기술 기초 7영역"]
-    S2 --> S3["3단계<br/>업무 전환 8단계"]
-    S3 --> S4["4단계<br/>프로젝트 P1~P5"]
-    S4 --> S5["5단계<br/>사례로 적용 범위 넓히기"]
+    S1["Step 1<br/>Understand the role"] --> S2["Step 2<br/>Seven technical foundations"]
+    S2 --> S3["Step 3<br/>Eight-stage workflow transformation"]
+    S3 --> S4["Step 4<br/>Projects P1-P5"]
+    S4 --> S5["Step 5<br/>Broaden your range with cases"]
 ```
 
-각 단계에는 읽을 문서와 스스로 점검할 항목이 있습니다. 점검 항목은 다음 단계로 넘어가기 전에 확인할 질문이며, 숙련도 인증을 뜻하지 않습니다.
+Each step lists documents to read and items to check yourself. The checks are questions to answer before moving on; they do not certify proficiency.
 
-### 1단계. 직무 이해하기
+### Step 1. Understand the role
 
-AX 엔지니어가 맡는 책임과 회사마다 다른 역할 범위를 파악합니다. 공고는 확인일이 있는 조사 기록이므로 현재 모집 상태는 원문에서 다시 확인하세요.
+Learn the responsibilities of an AX Engineer and how role scope differs between companies. Job material is a dated research record, so check the original posting for current availability.
 
-| 문서 | 여기서 얻는 것 |
+| Document | What you get |
 |---|---|
-| [역할 모델](roadmap/role-model.md) | 책임의 범위, 세 가지 운영 모델, 역할 경계 |
-| [공개 역할 검토](research/ax-engineer-role-review.md) | 공고에서 업무 발굴·구현·운영·현업 지원이 나뉘는 방식 |
-| [역량 체계](roadmap/competency-map.md) | 사업성·업무·데이터·통합·AI·운영·적용·조직 학습 8영역 |
-| [숙련도 기준](roadmap/proficiency-levels.md) | Foundation → Builder → Operator → Lead 판단 기준 |
+| [Role model](en/roadmap/role-model.md) | Scope of responsibility, three operating models, and role boundaries |
+| [Public role review](en/research/ax-engineer-role-review.md) | How postings divide discovery, implementation, operations, and business support |
+| [Competency framework](en/roadmap/competency-map.md) | Eight areas: business value, workflow, data, integration, AI, operations, adoption, organizational learning |
+| [Proficiency criteria](en/roadmap/proficiency-levels.md) | How Foundation → Builder → Operator → Lead are judged |
 
-- [ ] AX 엔지니어가 하는 일과 혼자 결정하지 않는 일을 구분해 설명할 수 있다.
-- [ ] 관심 있는 공고 하나를 골라 업무 발굴·구현·운영·지원 중 어디에 무게가 있는지 말할 수 있다.
+- [ ] I can explain what an AX Engineer does and what the role does not decide alone.
+- [ ] I can take one posting and say whether it leans toward discovery, implementation, operations, or support.
 
 <!-- hiring-monthly:start -->
-**월간 채용 현황(2026년 11월)**: 2026-10-28~2026-11-27에 접수가 시작된 국내 AX·AI Agent·FDE 공고 156건을 잡코리아에서 모았습니다. 2026-11-27 확인 기준으로 모집 중 156건, 마감 0건입니다.
+**Monthly hiring snapshot (November 2026)**: 156 Korean AX, AI Agent, and FDE postings that opened between 2026-10-28 and 2026-11-27, collected from JobKorea. As of 2026-11-27, 156 were open and 0 closed.
 
-| 유형 | 공고 | 모집 중 |
+| Type | Postings | Open |
 |---|---|---|
 | AX | 82 | 82 |
 | AI Agent | 54 | 54 |
 | FDE | 20 | 20 |
 
-재게시와 프로젝트 공고가 섞여 있어 고유 채용 수는 아닙니다. 목록은 매달 갱신합니다. 공고별 책임과 요건은 [공고로 보는 AX 직무 해설](research/hiring-signals.md)에서 볼 수 있습니다. [2026년 11월 전체 목록](research/hiring-monthly/2026-11.md) · [수집 기준](research/hiring-monthly/README.md) · 지난 목록: [2026년 10월](research/hiring-monthly/2026-10.md)
+Reposts and project postings are mixed in, so these are not unique vacancies. The list is updated monthly. For per-posting responsibilities and requirements, see [AX roles explained through job postings](en/research/hiring-signals.md). [Full November 2026 list](en/research/hiring-monthly/2026-11.md) · [Collection criteria](en/research/hiring-monthly/README.md) · Archive: [October 2026](en/research/hiring-monthly/2026-10.md)
 <!-- hiring-monthly:end -->
 
-[국내외 채용공고 추가 수집분](research/hiring-additions.json)에는 2026-11-27부터 2026-12-14까지 확인한 85건을 담았습니다. 접수 시작일을 모르는 공고와 해외 공고도 있어 월간 통계와 따로 집계합니다.
+The [supplemental hiring records](research/hiring-additions.json) cover 85 postings checked from 2026-11-27 through 2026-12-14. Some are overseas or lack an application start date, so the monthly counts stay separate.
 
-### 2단계. 기술 기초 익히기
+### Step 2. Learn the technical foundations
 
-제품 이름을 외우기보다 **어떤 조건에서 무엇을 선택하고 무엇을 시험할지** 판단하는 힘을 기릅니다. 더 단순한 방식이 성공 기준을 충족하면 그 방식을 유지합니다.
+Rather than memorizing product names, build the judgment to decide **when to choose an approach and what to test**. If a simpler approach meets the success criteria, keep it.
 
-| 영역 | 핵심 질문 |
+| Area | Key question |
 |---|---|
-| [소프트웨어와 API](technical-foundations/software-and-api.md) | 상태·권한·실패를 보존하며 기존 시스템을 연결할 수 있는가? |
-| [LLM 기초](technical-foundations/llm-foundations.md) | 모델의 비결정성, 컨텍스트, 비용, 한계를 업무 조건으로 바꿀 수 있는가? |
-| [에이전트 시스템](technical-foundations/agent-systems.md) | 반복 판단이 필요한 조건과 중단·메모리 경계를 설명할 수 있는가? |
-| [도구 호출과 MCP](technical-foundations/tools-and-mcp.md) | 모델 제안과 실제 실행 사이에 검증·권한·승인을 둘 수 있는가? |
-| [평가와 테스트](technical-foundations/evaluation-and-testing.md) | 정상·경계·실패 사례로 변경 전후를 판정할 수 있는가? |
-| [운영과 관측성](technical-foundations/production-operations.md) | 품질·비용·지연·장애를 발견하고 중단·복구할 수 있는가? |
-| [보안과 개인정보](technical-foundations/security-and-privacy.md) | 데이터의 수집·보관·삭제와 실행 권한을 단계마다 통제할 수 있는가? |
+| [Software and APIs](en/technical-foundations/software-and-api.md) | Can existing systems be connected without losing state, permissions, and failure handling? |
+| [LLM foundations](en/technical-foundations/llm-foundations.md) | Can model nondeterminism, context, cost, and limits be translated into workflow conditions? |
+| [Agent systems](en/technical-foundations/agent-systems.md) | Can you justify iterative reasoning and define stop and memory boundaries? |
+| [Tool calling and MCP](en/technical-foundations/tools-and-mcp.md) | Can validation, policy, permission, and approval sit between model output and action? |
+| [Evaluation and testing](en/technical-foundations/evaluation-and-testing.md) | Can normal, edge, and failure cases judge changes consistently? |
+| [Production operations](en/technical-foundations/production-operations.md) | Can quality, cost, latency, and failure be detected, stopped, and recovered? |
+| [Security and privacy](en/technical-foundations/security-and-privacy.md) | Can data and action authority be controlled across the lifecycle? |
 
-- [ ] 규칙 기반 처리, 검색·분류, 초안 제안, 승인 후 실행, 에이전트 중 무엇이 필요한지 근거를 들어 고를 수 있다.
-- [ ] 정상·경계·실패 입력으로 평가 세트를 만들고 같은 평가를 다시 실행할 수 있다.
+- [ ] I can justify choosing among rules, search and classification, drafting, execution after approval, or an agent.
+- [ ] I can build an evaluation set from normal, edge, and failure inputs and rerun the same evaluation.
 
-[기술 기초 7영역 전체 보기](technical-foundations/README.md)
+[All seven technical foundations](en/technical-foundations/README.md)
 
-### 3단계. 업무를 바꾸는 순서 익히기
+### Step 3. Learn the sequence for changing a workflow
 
-한 업무를 고르는 시점부터 운영과 재사용까지 여덟 단계로 진행합니다. 운영 중 새 제약이 발견되면 앞 단계로 돌아갑니다.
+Work through eight stages, from choosing a workflow to operating and reusing it. When operations reveal a new constraint, return to an earlier stage.
 
-1. [목표와 경계](delivery-lifecycle/01-outcomes-and-boundaries.md)
-2. [현재 업무 파악](delivery-lifecycle/02-workflow-discovery.md)
-3. [업무 흐름 재설계](delivery-lifecycle/03-process-redesign.md)
-4. [데이터와 업무 맥락](delivery-lifecycle/04-data-and-context.md)
-5. [실행 규칙과 통제](delivery-lifecycle/05-execution-contracts.md)
-6. [배포와 운영](delivery-lifecycle/06-production-deployment.md)
-7. [현업 적용과 역할 전환](delivery-lifecycle/07-adoption-and-change.md)
-8. [표준화와 확장](delivery-lifecycle/08-standardization-and-scale.md)
+1. [Goals and boundaries](en/delivery-lifecycle/01-outcomes-and-boundaries.md)
+2. [Understand the current workflow](en/delivery-lifecycle/02-workflow-discovery.md)
+3. [Redesign the workflow](en/delivery-lifecycle/03-process-redesign.md)
+4. [Data and context](en/delivery-lifecycle/04-data-and-context.md)
+5. [Execution rules and controls](en/delivery-lifecycle/05-execution-contracts.md)
+6. [Production deployment](en/delivery-lifecycle/06-production-deployment.md)
+7. [Workflow transition and role change](en/delivery-lifecycle/07-adoption-and-change.md)
+8. [Standardization and scale](en/delivery-lifecycle/08-standardization-and-scale.md)
 
-- [ ] 고른 업무의 현재 흐름, 대기, 예외, 인수인계를 그릴 수 있다.
-- [ ] 없앨 단계, 사람이 판단할 단계, AI가 도울 단계를 나눌 수 있다.
+- [ ] I can map the current flow, waits, exceptions, and handoffs of the workflow I chose.
+- [ ] I can separate steps to remove, steps people judge, and steps where AI helps.
 
-[업무 전환 8단계 개요](delivery-lifecycle/README.md) · [조직 준비도 진단](start-here/organization-readiness.md) · [한국 조직 적용 조건](research/roadmap-benchmark-review.md)
+[Eight-stage overview](en/delivery-lifecycle/README.md) · [Organization readiness](en/start-here/organization-readiness.md) · [Korean organizational conditions](en/research/roadmap-benchmark-review.md)
 
-### 4단계. 프로젝트로 결과물 만들기
+### Step 4. Build artifacts through projects
 
-P1부터 차례로 범위를 넓힙니다. 조직에 접근할 수 있다면 실전 트랙을, 그렇지 않다면 공개 시뮬레이션을 선택합니다. 코드뿐 아니라 **평가·승인·실패·복구 기록**까지 남기는 것이 목표입니다.
+Expand scope in order, starting from P1. Use the organization track when you have access, or the public-simulation track when you do not. The goal is to retain **evaluation, approval, failure, and recovery records**, not only code.
 
-| 실습 | 목표 결과물 | 다음 단계로 가기 전에 필요한 근거 |
+| Practice | Target artifact | Evidence needed before the next stage |
 |---|---|---|
-| [P1 · 안전한 보조 도구](projects/01-safe-assistant.md) | 출처·거절 조건과 평가가 있는 보조 기능 | 정상·경계·실패 평가와 독립 검수, 외부 실행 없음 |
-| [P2 · 담당자 승인](projects/02-human-approved-workflow.md) | 승인·거절·취소를 기록하는 모의 처리 | 승인 대상과 버전, 승인 권한, 승인 우회 차단 |
-| [P3 · 샌드박스 통합](projects/03-sandbox-integration.md) | 격리된 시스템 연동과 중복·실패 시험 기록 | 중복·부분 성공 처리, 중단·복구·수동 대체 실행 기록 |
-| [P4 · 운영 파일럿](projects/04-production-pilot.md) | 제한 운영 또는 실행한 시뮬레이션의 검수·복구 기록 | 운영·비용·업무 지표, 장애 대응과 인수인계 |
-| [P5 · 두 번째 업무 재사용](projects/05-second-workflow-reuse.md) | 재사용한 부분과 유지·수정·폐기 판단 | 두 번째 업무에서 재사용한 결과 |
+| [P1 · Safe assistant](en/projects/01-safe-assistant.md) | Assistance with sources, refusal conditions, and evaluation | Normal, edge, and failure evaluation with independent review; no external actions |
+| [P2 · Accountable approval](en/projects/02-human-approved-workflow.md) | Simulated execution recording approval, rejection, and cancellation | Approval target and version, approver authority, blocked approval bypass |
+| [P3 · Sandbox integration](en/projects/03-sandbox-integration.md) | Isolated integration with duplicate and failure-test records | Duplicate and partial-success handling; executed stop, recovery, and manual-fallback records |
+| [P4 · Operating pilot](en/projects/04-production-pilot.md) | Acceptance and recovery records from limited operations or an executed simulation | Operational, cost, and workflow measures; incident response and handoff |
+| [P5 · Reuse in a second workflow](en/projects/05-second-workflow-reuse.md) | What was reused and decisions to retain, revise, or retire it | Results of reuse in a second workflow |
 
-표는 학습 목표입니다. 시뮬레이션 결과를 실제 조직의 운영 경험으로 표시하지 않습니다.
+These are learning targets. Do not present simulations as organizational operating experience.
 
-[실습과 통과 기준](projects/README.md) · [12주 실습 경로](learning-paths/12-week-practice.md)
+[Practice and exit criteria](en/projects/README.md) · [12-week practice path](en/learning-paths/12-week-practice.md) · [AX Desk 10-stage Python Labs](labs/README.md)
 
-### 5단계. 사례로 적용 범위 넓히기
+### Step 5. Broaden your range with cases
 
-VOC 분석, 회의 후속 업무, 입퇴사 권한 관리, 법인카드 정산, 재고 예외 등 15개 업무 사례에서 원본 시스템, 승인 지점과 실패 대응을 비교합니다. 첫 과제를 고르거나 내 업무와 다른 조건을 찾을 때 씁니다.
+Compare systems of record, approval points, and failure handling across 15 workflow cases, including VOC analysis, meeting follow-ups, employee access, card expenses, and inventory exceptions. Use them to choose a first task or find conditions that differ from your own workflow.
 
-실행 예제 **1개** · 설계 문서 **14개** · [업무별 사례와 구현 범위](case-studies/README.md)
+Runnable example: **1** · Design documents: **14** · [Workflow cases and implementation scope](en/case-studies/README.md)
 
-실행 예제는 합성 데이터와 규칙 기반 코드로 P1의 일부 기능을 구현했습니다. 구현 범위와 아직 입증하지 않은 부분은 [예제 설명](case-studies/beauty-d2c-voc/README.md#현재-공개-결과와-근거)에 적었습니다. 별도의 [국내외 공개 사례 40개](research/public-ax-cases.md)에서는 외부 조직이 발표한 업무 흐름과 성과의 근거·한계를 살펴볼 수 있습니다. [공개 실패·중단 사례 16개](research/ax-failure-cases.md)에는 무엇을 바꾸려다 왜 멈췄는지와 캡스톤 설계 점검표를 정리했습니다. 캡스톤 업무를 고르기 전에 함께 봅니다. 각 사례 문서의 `실패 사례 점검`에 연결한 실패 사례와 확인할 항목을 적었습니다.
+The runnable example uses synthetic data and rule-based code to implement partial P1 functionality. Its implemented scope and what remains unproven are described in the [example overview](en/case-studies/beauty-d2c-voc/README.md#current-execution-evidence). The separate [catalog of 40 Korean and international public cases](en/research/public-ax-cases.md) examines workflows and reported outcomes from outside organizations, with evidence and limitations. The [16 public failure and stop cases](en/research/ax-failure-cases.md) record what each organization tried to change and why it stopped, with a capstone design checklist. Read them before choosing a capstone workflow. Each case document lists its linked failure cases and the items to check under `Failure-case check`.
 
 <details>
-<summary>실행 예제 한 장면: 분류한 뒤에도 확인할 정보가 남는 이유</summary>
+<summary>One runnable example: why a classification can still need more information</summary>
 
-> “펌프가 눌리지 않아 내용물을 꺼낼 수 없습니다.”
+> “The pump will not press, so I cannot get the contents out.”
 
-합성 VOC `voc-006`은 포장 문제(`packaging`)로 분류되지만 제품 ID가 없어 추가 확인 필요(`review_required`)로 표시됩니다. 무엇을 분류했고 어떤 정보가 더 필요한지 설명하는 일도 AX 엔지니어의 몫입니다.
+This is a translation of synthetic VOC `voc-006`. It is classified as a packaging issue (`packaging`), but the missing product ID flags it for further review (`review_required`). Explaining what was classified and what information is still needed is part of AX engineering.
 
-위 문의에 추가 확인이 필요한 이유와 담당자가 확인할 정보를 한 줄씩 적어 보세요. [실행 안내](case-studies/beauty-d2c-voc/RUNBOOK.md)에서 직접 재현할 수 있습니다.
+Write one line for why this inquiry needs further review and one for what the reviewer should confirm. You can reproduce it yourself with the [runbook](en/case-studies/beauty-d2c-voc/RUNBOOK.md).
 
 </details>
 
-## 학습 사이트 실행하기
+## Build the learning site
 
-Node.js 26으로 저장소 루트에서 `node --test training/site/engines/smoke.test.mjs`를 실행하면 교안이나 외부 패키지 없이도 실습 셀 순서와 출력 비교 방식을 확인할 수 있습니다.
+With Node.js 26, run `node --test training/site/engines/smoke.test.mjs` from the repository root to check cell order and output formatting without course data or third-party packages.
 
-[전체 사이트](training/site/README.md)를 실행하려면 Node.js 26과 npm, Python 3.11을 준비하세요. 빌드할 때 같은 저장소의 로드맵을 읽고 Pyodide와 PGlite로 실습 결과를 검증합니다. 첫 빌드에는 인터넷 연결이 필요합니다. macOS나 Linux에서 저장소 루트로 이동한 뒤 다음 명령을 실행하세요.
+For the [full site](training/site/README.md), use Node.js 26, npm, and Python 3.11. The build reads the roadmap from this checkout and verifies exercises using Pyodide and PGlite. The first build downloads dependencies. On macOS or Linux, run these commands from the repository root.
 
 ```bash
 cd training/site
@@ -221,65 +240,65 @@ npm run build
 python3 -m http.server 8766 --bind 127.0.0.1 --directory out
 ```
 
-브라우저에서 `http://127.0.0.1:8766/`을 여세요. 실습이 예상과 다르게 동작하면 [이슈](https://github.com/woogi-kang/ax-engineer-roadmap/issues)에 챕터 주소와 재현 순서, 예상한 결과와 실제 출력을 적어 주세요.
+Open `http://127.0.0.1:8766/`. If an exercise fails, report the chapter URL, steps, expected result, and actual output in an [issue](https://github.com/woogi-kang/ax-engineer-roadmap/issues).
 
-로드맵과 자체 개발한 플랫폼 코드는 [MIT 라이선스](LICENSE)를 따릅니다. 교안과 슬라이드, 퀴즈, PDF에는 [별도 이용 조건](NOTICE.md)이 있습니다.
+The [MIT License](LICENSE) covers the original roadmap, the `labs/` Python suite, and the platform code. Course materials in `training/`, including slides, quizzes, and PDFs, have [separate terms](NOTICE.md).
 
-## 실무 템플릿
+## Working templates
 
-업무를 바꿀 때 빠뜨리기 쉬운 판단과 책임, 검증 결과를 정리하는 양식입니다. 업무 위험과 규모에 맞게 줄여 쓰세요.
+These forms capture decisions, responsibilities, and verification results that are easy to miss when changing a workflow. Trim them to the workflow's risk and size.
 
-| 언제 쓰나요 | 템플릿 |
+| When to use | Template |
 |---|---|
-| 바꿀 업무 후보를 찾을 때 | [업무 발굴 카드](toolkit/workflow-discovery-card.md) · [업무 후보 평가표](toolkit/use-case-scorecard.md) |
-| 목표·권한·승인·중단 기준을 합의할 때 | [업무 실행 규칙](toolkit/execution-contract.md) |
-| 작게 시험하고 결과를 남길 때 | [실험 카드](toolkit/experiment-card.md) · [근거 기록](toolkit/evidence-ledger.md) |
-| 결과물을 사례로 정리할 때 | [사례 작성 템플릿](toolkit/case-study-template.md) |
-| 두 번째 업무에서 재사용할 때 | [Skills 재사용 카드](toolkit/reusable-skill-card.md) · [UI 통합 점검표](toolkit/ui-integration-checklist.md) |
+| Finding candidate workflows | [Workflow discovery card](en/toolkit/workflow-discovery-card.md) · [Use-case scorecard](en/toolkit/use-case-scorecard.md) |
+| Agreeing on goals, permissions, approvals, and stop criteria | [Workflow execution rules](en/toolkit/execution-contract.md) |
+| Testing small and recording results | [Experiment card](en/toolkit/experiment-card.md) · [Evidence ledger](en/toolkit/evidence-ledger.md) |
+| Writing up results as a case | [Case-study template](en/toolkit/case-study-template.md) |
+| Reusing work in a second workflow | [Reusable skill card](en/toolkit/reusable-skill-card.md) · [UI integration checklist](en/toolkit/ui-integration-checklist.md) |
 
-현업·리더·데이터·보안·운영 담당자와 책임을 나누는 방법은 [협업 역할 안내](tracks/README.md)에서 다룹니다.
+How to share responsibilities with business, leadership, data, security, and operations partners is covered in [Collaboration roles](en/tracks/README.md).
 
-## 자주 묻는 질문
+## Frequently asked questions
 
 <details>
-<summary>개발자가 아니어도 AX 엔지니어가 될 수 있나요?</summary>
+<summary>Can I become an AX Engineer without a development background?</summary>
 
-도메인 전문가는 먼저 업무 기준과 검수를 맡는 협업자로 참여할 수 있습니다. 엔지니어로 전환하려면 코드 실행, 오류 수정, 테스트 재현을 별도로 준비하고 P1 구현부터 시작합니다. [경험별 진입 경로](learning-paths/entry-routes.md#3-도메인-경험을-가진-사람)에서 두 선택지를 비교할 수 있습니다.
+Domain experts can first join as collaborators who own workflow criteria and acceptance review. To move into engineering, prepare separately for running code, fixing errors, and reproducing tests, then start by implementing P1. The [entry routes](en/learning-paths/entry-routes.md#3-people-with-domain-expertise) compare both options.
 
 </details>
 
 <details>
-<summary>회사 데이터나 운영 권한이 없어도 실습할 수 있나요?</summary>
+<summary>Can I practice without company data or operational access?</summary>
 
-네. 첫 P1 실습은 공개·합성 데이터만 쓰고 외부 업무 시스템을 바꾸지 않습니다. 조직 조건이 없으면 P4도 공개 시뮬레이션으로 진행할 수 있습니다. 다만 시뮬레이션 결과를 실제 사용자 도입이나 조직 성과로 주장하지 않습니다.
-
-</details>
-
-<details>
-<summary>얼마나 걸리나요? 끝내면 취업할 수 있나요?</summary>
-
-[12주 실습 경로](learning-paths/12-week-practice.md)는 과제를 정리하는 일정 예시입니다. 숙련도에 도달하는 시점이나 채용을 보장하지 않습니다. 숙련도는 기간이나 도구 개수가 아니라 맡은 책임과 검증한 결과로 판단합니다.
+Yes. The first P1 exercise uses only public or synthetic data and does not change external business systems. Without organizational conditions, P4 can also run as a public simulation. Do not present simulation results as real user adoption or organizational outcomes.
 
 </details>
 
 <details>
-<summary>AI 코딩 도구를 써도 되나요?</summary>
+<summary>How long does it take? Will it get me a job?</summary>
 
-써도 됩니다. 다만 입력, 출력과 실패 이유를 본인이 설명하고 같은 평가를 다시 실행할 수 있어야 합니다.
+The [12-week practice path](en/learning-paths/12-week-practice.md) is an example schedule for organizing assignments. It does not guarantee proficiency by a certain time or employment. Proficiency is judged by responsibilities taken on and results verified, not by time spent or number of tools.
 
 </details>
 
 <details>
-<summary>혼자 실습하면 통과 여부는 누가 판단하나요?</summary>
+<summary>Can I use AI coding tools?</summary>
 
-구현에 참여하지 않은 검토자가 새 입력으로 결과를 확인해야 합니다. 검토자를 구하지 못하면 자기 점검 결과만 남기고 통과 판정은 보류합니다.
+Yes. You still need to explain the inputs, outputs, and reasons for failure yourself, and be able to rerun the same evaluation.
 
 </details>
 
-## 자료 원칙과 참여 방법
+<details>
+<summary>If I practice alone, who decides whether I pass?</summary>
 
-실행 예제, 설계 목표, 외부 조직의 발표는 서로 구분합니다. 출처별 확인일과 한계는 [조사 자료](research/README.md)에, 달라진 내용은 [변경 기록](CHANGELOG.md)에 기록합니다. 빠진 내용이나 틀린 정보를 발견했다면 이슈나 PR로 알려 주세요.
+A reviewer who did not take part in implementation should check the results with new inputs. If you cannot find a reviewer, keep only your self-check results and hold the pass decision.
 
-[기여 안내](CONTRIBUTING.md) · [질문과 지원](SUPPORT.md) · [출처 정책](research/source-policy.md) · [프로젝트 운영](GOVERNANCE.md) · [보안](SECURITY.md) · [행동강령](CODE_OF_CONDUCT.md)
+</details>
 
-최신 릴리스: `v0.4.0` · 이전 릴리스: `v0.3.0` · [MIT License](LICENSE)
+## Source principles and participation
+
+Runnable examples, design targets, and outside organizations' reports are distinguished. Source verification dates and limitations are recorded in the [research documents](en/research/README.md), and changes appear in the [changelog](en/CHANGELOG.md). If you find something missing or wrong, let us know through an issue or pull request.
+
+[Contribute](en/CONTRIBUTING.md) · [Questions and support](en/SUPPORT.md) · [Source policy](en/research/source-policy.md) · [Governance](en/GOVERNANCE.md) · [Security](en/SECURITY.md) · [Code of conduct](en/CODE_OF_CONDUCT.md)
+
+Latest release: `v0.5.0` · Previous release: `v0.4.0` · [MIT License](LICENSE)

@@ -4,7 +4,13 @@
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-16
+
 ### Added
+
+- 외부 런타임 의존성 없이 실행되는 10단계 Python 코드 랩(`labs/`, AX Desk `v0.1` → `v1.0`, `pytest` 80 tests)과 `Validate AX Desk labs` CI 워크플로 추가
+- 브라우저에서 설치 없이 실행하는 Next.js + Pyodide/PGlite 학습 플랫폼(`training/site/`, `axroadmap.com`)과 2-Tier(실무자·개발자) 커리큘럼 통합
+- 영문 루트 `README.md` 및 `labs/README.md` 전환(`README.ko.md`, `labs/README.ko.md` 병행 유지), `labs/pyproject.toml`·`NOTICE.md` MIT 라이선스 명시, `AGENTS.md` 영문 검증 명령 추가
 
 - 채용 공고 기록에 AX·AI Agent·FDE 공고 12개(J028–J039)를 추가해 39개로 확장하고, 2026-10-27 플랫폼별 접근 결과와 보류 후보를 기록
 - 최근 한 달 국내 AX·AI Agent·FDE 공고를 제목 수준에서 전부 모은 월간 목록(2026년 10월, 잡코리아 138건)과 수집 기준·절차, 목록 생성·검사 스크립트
@@ -142,7 +148,8 @@
 - 공개 기여 규칙과 GitHub Issue·PR 템플릿
 - 로드맵·업무 전환 8단계·성숙도·실습·사례·템플릿 전체 영어판
 
-[Unreleased]: https://github.com/woogi-kang/ax-engineer-roadmap/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/woogi-kang/ax-engineer-roadmap/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/woogi-kang/ax-engineer-roadmap/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/woogi-kang/ax-engineer-roadmap/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/woogi-kang/ax-engineer-roadmap/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/woogi-kang/ax-engineer-roadmap/compare/v0.1.0...v0.2.0

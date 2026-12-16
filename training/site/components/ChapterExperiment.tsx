@@ -36,14 +36,20 @@ export default async function ChapterExperiment({ dir }: { dir: string }) {
   const data = scenarios[dir];
   return (
     <section id="interactive" aria-labelledby="experiment-title">
-      <div className="split">
-        <h2 id="experiment-title">{data.name}</h2>
+      <div className="exp-kicker">
+        <span className="exp-badge">단계별 상태 변화 시뮬레이션</span>
         <a href={`#slide-${data.page}`}>슬라이드 {data.page}쪽</a>
       </div>
+      <h2 id="experiment-title">{data.name}</h2>
       <p>{data.why}</p>
+      <p className="exp-how">아래 1단계부터 차례로 눌러 어떤 값이 바뀌는지 확인한 뒤, 확인 질문에 답해 보세요.</p>
       <Prediction key={dir} data={data} />
-      <details>
-        <summary>{data.try}</summary>
+      <details className="exp-think">
+        <summary>
+          <span className="exp-think-k">한 번 더 생각해 보기</span>
+          <span className="exp-think-q">{data.try}</span>
+          <span className="exp-think-cta">답 보기</span>
+        </summary>
         <p>{data.check}</p>
       </details>
     </section>

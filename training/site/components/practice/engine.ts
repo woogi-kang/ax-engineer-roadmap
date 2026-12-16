@@ -3,7 +3,7 @@
 // 엔진 파일은 같은 사이트의 /engines/ 에 있어요(scripts/copy-engines.mjs가 빌드 때 복사).
 import { jobOf, type PracticeData } from "../../engines/practice.mjs";
 
-export type Kind = "python" | "sql";
+export type Kind = "python" | "sql" | "js";
 export type Result = { out: string[]; status: "ok" | "err" | "long" | "stopped" | "fail"; ms?: number; rest?: string; text?: string };
 type Listener = (s: Status) => void;
 export type Status = "idle" | "loading" | "packages" | "ready" | "running";
@@ -32,7 +32,7 @@ class Engine {
   }
   private ensure() {
     if (this.worker) return this.worker;
-    const url = this.kind === "python" ? "/engines/py-worker.mjs" : "/engines/sql-worker.mjs";
+    const url = this.kind === "python" ? "/engines/py-worker.mjs" : this.kind === "sql" ? "/engines/sql-worker.mjs" : "/engines/js-worker.mjs";
     const w = new Worker(url, { type: "module" });
     w.onmessage = (e) => {
       if (this.worker !== w) return;

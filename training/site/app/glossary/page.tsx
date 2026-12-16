@@ -9,10 +9,19 @@ import { renderMarkdown } from "@/lib/markdown";
 import { chapterLogo } from "@/lib/logos";
 import { ChevronRight } from "lucide-react";
 import { Logo, PageHead, SecHead } from "@/components/ui";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd, definedTermSetJsonLd, pageMeta } from "@/lib/seo";
 import GlossaryTools from "./GlossaryTools";
 import "./glossary.css";
 
-export const metadata: Metadata = { title: "용어 사전", description: "AX 용어가 업무에서 뜻하는 것과 꼭 물을 질문, 이어서 볼 로드맵 주제와 강의예요." };
+const DESC = "AX 용어가 업무에서 뜻하는 것과 꼭 물을 질문, 이어서 볼 로드맵 주제와 강의를 한눈에 정리한 비개발자·실무자용 AX 용어 사전이에요.";
+
+export const metadata: Metadata = pageMeta({
+  path: "/glossary/",
+  title: "AX 용어 사전",
+  description: DESC,
+  keywords: ["AX 용어 사전", "AI 용어 정리", "RAG 뜻", "MCP 뜻", "Eval 뜻", "LLM 용어", "에이전트 뜻"],
+});
 
 type GLinks = { terms: Record<string, { topics?: string[]; chapters?: string[] }>; codes: Record<string, { href?: string; repo?: string }> };
 const SRC = "start-here/non-developer-glossary.md";
@@ -59,6 +68,21 @@ export default async function GlossaryPage() {
 
   return (
     <div className="glossary-guide">
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([["용어 사전", "/glossary/"]]),
+          definedTermSetJsonLd({
+            name: "AX Engineer Roadmap 용어 사전",
+            description: DESC,
+            path: "/glossary/",
+            terms: rows.map((x) => ({
+              id: x.id,
+              name: x.plain,
+              description: strip(x.mean),
+            })),
+          }),
+        ]}
+      />
       <PageHead title="용어 사전" lede="기술 용어를 외우기보다 어떤 결정과 위험을 가리키는지 봐요." />
       <GlossaryTools total={rows.length} />
       <dl className="gl-list" id="glo">

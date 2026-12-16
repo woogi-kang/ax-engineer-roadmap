@@ -1,0 +1,252 @@
+{
+  "parts": [
+    {
+      "part": "왜 필요한가",
+      "questions": [
+        {
+          "id": "w1",
+          "q": "93의 React 앱에서 기다림과 실패 화면을 만들던 방식과 Next.js 특수 파일 방식의 차이는 무엇인가요?",
+          "choices": [
+            "Next.js는 `loading.tsx`, `error.tsx`처럼 파일 이름으로 나눠 맡아 페이지마다 `loading`/`error` state와 `try`/`catch`를 적지 않아요",
+            "Next.js에서는 로딩 화면과 오류 화면을 아예 만들지 않아요",
+            "Next.js에서도 모든 `page.tsx`마다 `useState(true)`를 직접 적어야 해요"
+          ],
+          "answer": 0,
+          "explain": "이름만 맞춰 폴더에 두면 Next.js가 기다리는 동안과 실패했을 때 알맞은 파일을 꺼내 써요.",
+          "page": 4
+        },
+        {
+          "id": "w2",
+          "q": "특수 파일 다섯 개 중, 찾는 메뉴가 없을 때 보여 주는 파일 이름은 무엇인가요?",
+          "choices": [
+            "`error.tsx`",
+            "`not-found.tsx`",
+            "`loading.tsx`"
+          ],
+          "answer": 1,
+          "explain": "기다리는 동안은 `loading.tsx`, 실패했을 때는 `error.tsx`, 찾는 것이 없을 때는 `not-found.tsx`예요.",
+          "page": 5
+        },
+        {
+          "id": "w3",
+          "q": "Next.js가 한 폴더의 특수 파일 다섯 개를 바깥에서 안쪽으로 감싸는 순서는 무엇인가요?",
+          "choices": [
+            "`page` → `layout` → `loading` → `error` → `not-found`",
+            "`error` → `layout` → `page` → `loading` → `not-found`",
+            "`layout` → `error` → `loading` → `not-found` → `page`"
+          ],
+          "answer": 2,
+          "explain": "`layout`이 가장 바깥에 있어서 `page`가 기다리거나 오류가 나도 메뉴 줄은 그대로 남아요.",
+          "page": 6
+        }
+      ]
+    },
+    {
+      "part": "page와 layout",
+      "questions": [
+        {
+          "id": "pl1",
+          "q": "`app/order/page.tsx`에서 `export default function Order()`의 함수 이름을 `Page`로 바꿔도 `/order`가 열리나요?",
+          "choices": [
+            "네, Next.js는 함수 이름이 아니라 파일 이름 `page.tsx`와 `export default`를 봐요",
+            "아니요, 폴더 이름과 같게 `Order`여야만 열려요",
+            "아니요, 무조건 `Home`이어야 해요"
+          ],
+          "answer": 0,
+          "explain": "함수 이름은 아무거나 돼요. 파일 이름이 `page.tsx`이고 컴포넌트를 `export default`로 내보내면 주소가 열려요.",
+          "page": 7
+        },
+        {
+          "id": "pl2",
+          "q": "메뉴 줄 검색 칸에 `'라떼'`를 친 뒤 `<Link href=\"/menu\">`로 페이지를 옮겨도 `'라떼'`가 그대로 남아 있는 까닭은 무엇인가요?",
+          "choices": [
+            "`layout.tsx`가 자동으로 `localStorage`에 저장해요",
+            "Next.js가 페이지를 옮길 때 바뀐 `page`만 새로 그리고 `layout`은 다시 그리지 않아요",
+            "`page.tsx`가 `layout.tsx`를 감싸고 있어서 그래요"
+          ],
+          "answer": 1,
+          "explain": "이동할 때 `layout`은 상태를 지키고 다시 그려지지 않아 메뉴 줄이 깜빡이지 않고 입력한 글자도 남아요.",
+          "page": 10
+        },
+        {
+          "id": "pl3",
+          "q": "`app/menu/layout.tsx`를 새로 만들면 어느 페이지에 메뉴판 띠가 붙나요?",
+          "choices": [
+            "홈(`/`)과 소개(`/about`)를 포함한 모든 페이지",
+            "`/menu`에만 붙고 `/menu/3`에는 안 붙어요",
+            "`/menu`와 `/menu/3`처럼 `menu` 폴더 아래의 페이지에만 붙어요"
+          ],
+          "answer": 2,
+          "explain": "폴더마다 둔 `layout.tsx`는 그 폴더와 아래 폴더의 페이지에만 적용돼요. `menu` 밖인 `/about`에는 붙지 않아요.",
+          "page": 11
+        }
+      ]
+    },
+    {
+      "part": "loading",
+      "questions": [
+        {
+          "id": "ld1",
+          "q": "`app/menu/page.tsx`가 `await getMenus()`로 2초를 기다릴 때 `loading.tsx`가 없으면 어떤 일이 생기나요?",
+          "choices": [
+            "2초 동안 이전 화면 그대로 멈춘 것처럼 보이고, 개발 서버에 `1 Issue`가 떠요",
+            "Next.js가 기본 스피너를 자동으로 그려 줘요",
+            "404 페이지가 바로 떠요"
+          ],
+          "answer": 0,
+          "explain": "기다리는 동안 보여 줄 화면이 없어 2초 동안 홈 그대로 보이고, 개발 서버는 `Suspense`로 감싸라고 `1 Issue`로 알려요.",
+          "page": 13
+        },
+        {
+          "id": "ld2",
+          "q": "`app/menu/loading.tsx`를 만들면 `page.tsx`가 데이터를 기다리는 동안 Next.js는 내부에서 무엇으로 `page`를 감싸나요?",
+          "choices": [
+            "`try / catch`",
+            "React의 `Suspense`",
+            "`useEffect`"
+          ],
+          "answer": 1,
+          "explain": "`loading.tsx`는 같은 폴더의 `page`를 React `Suspense`로 감싸서 기다리는 동안 안내 화면을 먼저 보여 줘요. `layout`은 바깥이라 늘 보여요.",
+          "page": 15
+        },
+        {
+          "id": "ld3",
+          "q": "93에서 손으로 쓰던 `finally { setLoading(false) }`에 해당하는 일을 `loading.tsx`에서는 누가 언제 하나요?",
+          "choices": [
+            "개발자가 `loading.tsx` 안에서 직접 꺼요",
+            "사용자가 새로고침할 때 꺼져요",
+            "Next.js가 `page`를 다 그렸을 때 알아서 `loading.tsx`를 `page`로 바꿔 줘요"
+          ],
+          "answer": 2,
+          "explain": "Next.js가 `page`를 기다리기 시작하면 `loading.tsx`를 보여 주고, 다 그려지면 알아서 치워 줘요.",
+          "page": 16
+        }
+      ]
+    },
+    {
+      "part": "error",
+      "questions": [
+        {
+          "id": "er1",
+          "q": "`app/menu/error.tsx` 파일 맨 첫 줄에 꼭 적어야 하는 한 줄은 무엇인가요?",
+          "choices": [
+            "`\"use client\";`",
+            "`\"use server\";`",
+            "`\"use error\";`"
+          ],
+          "answer": 0,
+          "explain": "다시 시도 버튼을 누르는 일은 브라우저에서 일어나므로 `error.tsx`는 Client Component여야 해요. 빠뜨리면 Build Error가 나요.",
+          "page": 18
+        },
+        {
+          "id": "er2",
+          "q": "`error.tsx`에서 다시 시도 버튼을 눌렀을 때 `page`를 다시 그리게 하려면 Next.js가 넘겨주는 어떤 함수를 부르나요?",
+          "code": "export default function Error({ retry }: { retry: () => void }) {\n  return <button onClick={() => retry()}>다시 시도</button>;\n}",
+          "choices": [
+            "`reload()`",
+            "`retry()`",
+            "`notFound()`"
+          ],
+          "answer": 1,
+          "explain": "Next.js가 넘겨주는 `retry()`를 부르면 `page`를 다시 그려 `getMenus`를 한 번 더 시도해요.",
+          "page": 20
+        },
+        {
+          "id": "er3",
+          "q": "`app/menu/error.tsx`가 맡는 범위와 맡지 않는 범위가 바르게 짝지어진 것은 무엇인가요?",
+          "choices": [
+            "`/about`까지 모든 페이지의 오류를 받아요",
+            "`/menu`만 받고 `/menu/3`은 받지 않아요",
+            "`/menu`와 `/menu/3`의 오류는 받고, `menu` 밖인 `/about`과 같은 폴더의 `layout`은 받지 않아요"
+          ],
+          "answer": 2,
+          "explain": "`error.tsx`는 자기 폴더와 아래 폴더의 오류를 받아요. 같은 폴더의 `layout`은 `error`보다 바깥이라 실패해도 메뉴 줄은 남아요.",
+          "page": 21
+        }
+      ]
+    },
+    {
+      "part": "not-found",
+      "questions": [
+        {
+          "id": "nf1",
+          "q": "`app/menu/[id]/page.tsx`에서 없는 메뉴를 만났을 때 `notFound()`를 부르면 어떻게 되나요?",
+          "code": "if (!menu) {\n  notFound();\n}\nconst next = menus.find((m) => m.id === menu.id + 1);",
+          "choices": [
+            "`throw`처럼 아래 줄은 실행되지 않고, 가장 가까운 `not-found.tsx`(또는 기본 404)를 보여 줘요",
+            "아래 줄까지 계속 실행돼 `TypeError`가 나요",
+            "`error.tsx`의 `메뉴를 불러오지 못했어요`가 떠요"
+          ],
+          "answer": 0,
+          "explain": "`notFound()`를 부르는 순간 함수가 끝나 아래 줄이 실행되지 않아요. 그래서 TypeScript도 아래에서 `menu`가 있다고 판단해요.",
+          "page": 23
+        },
+        {
+          "id": "nf2",
+          "q": "`app/menu/[id]/not-found.tsx`를 만들었을 때, `/menu/99`와 `/nothing`을 각각 열면 어떻게 되나요?",
+          "choices": [
+            "둘 다 `[id]/not-found.tsx`가 나와요",
+            "`/menu/99`는 `[id]/not-found.tsx`가 나오고, 아무 폴더에도 맞지 않는 `/nothing`은 `app/not-found.tsx`(없으면 기본 404)가 받아요",
+            "둘 다 기본 영어 404가 나와요"
+          ],
+          "answer": 1,
+          "explain": "`notFound()`를 부른 곳은 가장 가까운 `not-found.tsx`가, 아예 없는 주소는 맨 위 `app/not-found.tsx`가 받아요.",
+          "page": 25
+        },
+        {
+          "id": "nf3",
+          "q": "메뉴 상세에서 `if (!menu)` 검사를 빠뜨려 `menu.id`에서 `TypeError`가 나면 어느 파일이 화면을 받나요?",
+          "choices": [
+            "`not-found.tsx`",
+            "`loading.tsx`",
+            "`error.tsx`"
+          ],
+          "answer": 2,
+          "explain": "`TypeError`는 실행 오류라서 `error.tsx`가 받아 서버 실패처럼 보여요. 없는 메뉴는 `notFound()`로 구분해 알려야 해요.",
+          "page": 22
+        }
+      ]
+    },
+    {
+      "part": "함정과 실제 상황",
+      "questions": [
+        {
+          "id": "tr1",
+          "q": "`app/menu/Loading.tsx`처럼 첫 글자를 대문자로 만들면 리눅스 환경에서 어떤 일이 생기나요?",
+          "choices": [
+            "오류는 없지만 Next.js가 특수 파일로 못 알아봐서 무시돼요",
+            "자동으로 소문자로 바꿔 실행해요",
+            "Build Error가 나며 멈춰요"
+          ],
+          "answer": 0,
+          "explain": "특수 파일 이름은 모두 소문자 그대로 적어야 해요. 이름이 다르면 무시돼서 2초 동안 멈춘 화면이 그대로 나와요.",
+          "page": 26
+        },
+        {
+          "id": "tr2",
+          "q": "맨 위 `app/layout.tsx`(루트 레이아웃)에만 있는 특별한 규칙 두 가지는 무엇인가요?",
+          "choices": [
+            "`\"use client\"`를 붙여야 하고 `retry`를 받아야 해요",
+            "지울 수 없고, `<html>`과 `<body>` 태그를 꼭 그려야 해요",
+            "파일 이름을 `root.tsx`로 바꿔야 해요"
+          ],
+          "answer": 1,
+          "explain": "루트 레이아웃은 페이지 전체 틀이라 `<html>`과 `<body>`가 꼭 필요하고 지울 수 없어요. 안쪽 `app/menu/layout.tsx`는 `html`·`body` 없이 `{children}`만 감싸요.",
+          "page": 27
+        },
+        {
+          "id": "tr3",
+          "q": "모든 페이지 맨 아래에 가게 전화번호를 넣고 싶을 때 수정해야 하는 파일은 무엇인가요?",
+          "choices": [
+            "`app/page.tsx`",
+            "`app/menu/layout.tsx`",
+            "`app/layout.tsx`"
+          ],
+          "answer": 2,
+          "explain": "폴더가 범위를 정하므로 모든 페이지에 같이 보일 내용은 맨 위 `app/layout.tsx`에 적어요.",
+          "page": 29
+        }
+      ]
+    }
+  ]
+}

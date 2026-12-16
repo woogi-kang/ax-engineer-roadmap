@@ -1,0 +1,43 @@
+▲ Next.js 16.5.1 (Turbopack)
+- Environments: .env.local
+✓ Running next.config.ts took 38ms
+- Cache Components enabled
+- Partial Prefetching enabled
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 3.5s
+  Running TypeScript ...
+  Finished TypeScript in 3.5s ...
+  Collecting page data using 3 workers ...
+  Generating static pages using 3 workers (0/16) ...
+menus.json에서 메뉴를 읽어요
+menus.json에서 메뉴를 읽어요
+  Generating static pages using 3 workers (4/16) 
+  Generating static pages using 3 workers (8/16) 
+파이썬 서버에 공지를 물어요
+  Generating static pages using 3 workers (12/16) 
+✓ Generating static pages using 3 workers (16/16) in 836ms
+  Finalizing page optimization ...
+
+Route (app)                 Revalidate  Expire
+┌ ○ /
+├ ○ /_not-found
+├ ○ /about
+├ ○ /about/map
+├ ○ /admin                          1h      1d
+├ ○ /api/menus                      1h      1d
+├ ƒ /api/revalidate/menus
+├ ƒ /api/revalidate/notice
+├ ○ /icon.png
+├ ○ /kiosk
+├ ○ /menu                           1h      1d
+├   /menu/[id]
+│ └ ◐ /menu/[id]
+├ ○ /opengraph-image.png
+├ ○ /robots.txt
+└ ○ /sitemap.xml                    1h      1d
+
+
+○  (Static)             prerendered as static content
+◐  (Partial Prerender)  prerendered as static HTML with dynamic server-streamed content
+ƒ  (Dynamic)            server-rendered on demand

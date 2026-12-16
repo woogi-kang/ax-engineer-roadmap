@@ -1,0 +1,161 @@
+{
+  "v": 1,
+  "kind": "js",
+  "source": "수업 코드 예제(브라우저 자바스크립트 실행)",
+  "cells": [
+    {
+      "id": "p2c1",
+      "chain": "p2c1",
+      "page": 10,
+      "title": "console.log에 값을 쉼표로 여러 개 넣으면 한 칸씩 띄워 찍어요",
+      "part": "2. 실행해 보기",
+      "code": "const menu = \"아메리카노\";\nconsole.log(\"메뉴:\", menu);\nconsole.log(menu, 4500, true);",
+      "expect": [
+        "메뉴: 아메리카노",
+        "아메리카노 4500 true"
+      ]
+    },
+    {
+      "id": "p2c2",
+      "chain": "p2c2",
+      "page": 11,
+      "title": "주석은 // 한 줄, /* */ 여러 줄이에요. 파이썬의 #이에요",
+      "part": "2. 실행해 보기",
+      "code": "// 한 줄 주석: 이 줄은 실행되지 않아요\nconsole.log(\"주문 시작\"); // 줄 끝에도 쓸 수 있어요\n\n/*\n  여러 줄 주석\n  console.log(\"이 줄도 실행되지 않아요\");\n*/\nconsole.log(\"주문 끝\");",
+      "expect": [
+        "주문 시작",
+        "주문 끝"
+      ]
+    },
+    {
+      "id": "p3c1",
+      "chain": "p3c1",
+      "page": 13,
+      "title": "let으로 이름 붙은 칸을 만들고, 값을 바꿀 때는 let 없이 넣어요",
+      "part": "3. 변수",
+      "code": "let price = 4500;\nconsole.log(price);\n\nprice = 5000;\nconsole.log(price);",
+      "expect": [
+        "4500",
+        "5000"
+      ]
+    },
+    {
+      "id": "p3c2",
+      "chain": "p3c2",
+      "page": 14,
+      "title": "const로 만든 칸은 값을 바꿀 수 없어요",
+      "part": "3. 변수",
+      "code": "const shop = \"우리 카페\";\nconsole.log(shop);\n\nshop = \"남의 카페\";\nconsole.log(\"여기까지 오지 못해요\");",
+      "err": true,
+      "expect": [
+        "우리 카페",
+        "TypeError: Assignment to constant variable."
+      ]
+    },
+    {
+      "id": "p4c1",
+      "chain": "p4c1",
+      "page": 20,
+      "title": "undefined는 아직 안 넣은 칸, null은 일부러 비운 칸이에요",
+      "part": "4. 값의 종류",
+      "code": "let memo;\nconsole.log(memo);\n\nconst phone = null;\nconsole.log(phone);",
+      "expect": [
+        "undefined",
+        "null"
+      ]
+    },
+    {
+      "id": "p4c2",
+      "chain": "p4c2",
+      "page": 21,
+      "title": "typeof를 앞에 붙이면 값의 종류를 글자로 알려 줘요",
+      "part": "4. 값의 종류",
+      "code": "console.log(typeof 4500);\nconsole.log(typeof \"라떼\");\nconsole.log(typeof true);\nconsole.log(typeof undefined);\nconsole.log(typeof null);",
+      "expect": [
+        "number",
+        "string",
+        "boolean",
+        "undefined",
+        "object"
+      ]
+    },
+    {
+      "id": "p5c1",
+      "chain": "p5c1",
+      "page": 22,
+      "title": "백틱 안에 ${변수}를 쓰면 값이 그 자리에 들어가요",
+      "part": "5. 문자열 다루기",
+      "code": "const menu = \"라떼\";\nconst size = \"L\";\nconsole.log(`메뉴는 ${menu} ${size}예요`);",
+      "expect": [
+        "메뉴는 라떼 L예요"
+      ]
+    },
+    {
+      "id": "p5c2",
+      "chain": "p5c2",
+      "page": 24,
+      "title": "한 글자는 menu[0]으로 꺼내요. 맨 끝은 at(-1)이에요",
+      "part": "5. 문자열 다루기",
+      "code": "const menu = \"아메리카노\";\nconsole.log(menu[0]);\nconsole.log(menu[4]);\nconsole.log(menu[-1]);\nconsole.log(menu.at(-1));",
+      "expect": [
+        "아",
+        "노",
+        "undefined",
+        "노"
+      ]
+    },
+    {
+      "id": "p5c3",
+      "chain": "p5c3",
+      "page": 25,
+      "title": "toUpperCase()는 대문자로 바꾼 새 글자를 돌려줘요",
+      "part": "5. 문자열 다루기",
+      "code": "const size = \"l\";\nconsole.log(size.toUpperCase());\nconsole.log(\"LATTE\".toLowerCase());\nconsole.log(size);",
+      "expect": [
+        "L",
+        "latte",
+        "l"
+      ]
+    },
+    {
+      "id": "p6c1",
+      "chain": "p6c1",
+      "page": 29,
+      "title": "없는 이름을 쓰면 ReferenceError: ... is not defined예요",
+      "part": "6. 오류와 실제 상황",
+      "code": "const price = 4500;\nconsole.log(prise);",
+      "err": true,
+      "expect": [
+        "ReferenceError: prise is not defined"
+      ]
+    },
+    {
+      "id": "p6c2",
+      "chain": "p6c2",
+      "page": 34,
+      "title": "주문 영수증 세 줄을 템플릿 문자열로 찍어요",
+      "part": "6. 오류와 실제 상황",
+      "code": "const shop = \"우리 카페\";\nconst menu = \"아메리카노\";\nconst size = \"L\";\nconst price = 4500;\n\nconsole.log(`[${shop}] 주문 영수증`);\nconsole.log(`${menu} ${size} 한 잔`);\nconsole.log(`가격: ${price}원`);",
+      "expect": [
+        "[우리 카페] 주문 영수증",
+        "아메리카노 L 한 잔",
+        "가격: 4500원"
+      ]
+    },
+    {
+      "id": "p6c3",
+      "chain": "p6c3",
+      "page": 35,
+      "title": "주문 메모를 살피고 주문 코드를 대문자로 맞춰요",
+      "part": "6. 오류와 실제 상황",
+      "code": "const memo = \"얼음 적게, 시럽 추가\";\nconst code = \"ame-l\";\n\nconsole.log(`메모 글자 수: ${memo.length}`);\nconsole.log(`얼음 이야기가 있나요? ${memo.includes(\"얼음\")}`);\nconsole.log(`우유 이야기가 있나요? ${memo.includes(\"우유\")}`);\n\nconst upper = code.toUpperCase();\nconsole.log(upper);\nconsole.log(upper.split(\"-\"));",
+      "expect": [
+        "메모 글자 수: 12",
+        "얼음 이야기가 있나요? true",
+        "우유 이야기가 있나요? false",
+        "AME-L",
+        "[ 'AME', 'L' ]"
+      ]
+    }
+  ]
+}

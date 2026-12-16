@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/113-supabase-intro/supabase-intro-slides.html) · [PDF 받기](https://axroadmap.com/decks/113-supabase-intro/supabase-intro-slides.pdf) | [99 · Next.js 6: 서버에서 데이터 받기](../99-next-fetch) | [114 · Supabase 2: 데이터베이스](../114-supabase-database) |
+| [브라우저로 열기](https://axroadmap.com/decks/113-supabase-intro/supabase-intro-slides.html) · [PDF 받기](https://axroadmap.com/decks/113-supabase-intro/supabase-intro-slides.pdf) | [112 · Next.js 19: 미니 프로젝트, 카페 주문 앱](../112-next-cafe-order) | [114 · Supabase 2: 데이터베이스](../114-supabase-database) |
 
 <!-- /curriculum:top -->
 
@@ -338,6 +338,6 @@ node ../tools/playshots.js supabase-intro-slides.html /home/claude/review/113/pl
 
 <!-- curriculum:nav -->
 
-[← 이전: 99 · Next.js 6: 서버에서 데이터 받기](../99-next-fetch) · [커리큘럼](../README.md) · [다음: 114 · Supabase 2: 데이터베이스 →](../114-supabase-database)
+[← 이전: 112 · Next.js 19: 미니 프로젝트, 카페 주문 앱](../112-next-cafe-order) · [커리큘럼](../README.md) · [다음: 114 · Supabase 2: 데이터베이스 →](../114-supabase-database)
 
 <!-- /curriculum:nav -->

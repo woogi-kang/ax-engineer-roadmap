@@ -18,9 +18,9 @@ export default function SearchDialog() {
   const list = useRef<HTMLDivElement>(null);
   const router = useRouter();
 
-  const show = useCallback(() => {
+  const show = useCallback((initialQuery = "") => {
     setOpen(true);
-    setQ("");
+    setQ(initialQuery);
     setOn(0);
     if (!items)
       fetch("/search.json")
@@ -28,6 +28,12 @@ export default function SearchDialog() {
         .then(setItems)
         .catch(() => setItems([]));
   }, [items]);
+
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const initial = params.get("q")?.trim();
+    if (initial) show(initial);
+  }, [show]);
 
   useEffect(() => {
     const click = (e: MouseEvent) => {

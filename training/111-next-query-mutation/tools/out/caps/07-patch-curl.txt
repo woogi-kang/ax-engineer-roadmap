@@ -1,0 +1,8 @@
+$ curl -X PATCH http://localhost:3000/api/orders/1 -H "Content-Type: application/json" -d '{"status":"완료"}'
+{"id":1,"customer":"하늘","items":[{"menuId":1,"name":"아메리카노","price":4500,"qty":2}],"total":9000,"status":"완료","createdAt":"2026-12-15T04:11:00.044Z"}
+$ curl -X PATCH http://localhost:3000/api/orders/99 -H "Content-Type: application/json" -d '{"status":"완료"}'
+{"error":"없는 주문이에요"}
+(HTTP 404)
+$ curl -X PATCH http://localhost:3000/api/orders/1 -H "Content-Type: application/json" -d '{"status":"done"}'
+{"error":"status는 '준비 중'이나 '완료'여야 해요"}
+(HTTP 400)

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { readFile } from "node:fs/promises";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -6,8 +7,10 @@ import { PageHead, SecHead } from "@/components/ui";
 import AxReportLab from "@/components/AxReportLab";
 import AxSupportLab from "@/components/AxSupportLab";
 import AxIntranetLab from "@/components/AxIntranetLab";
+import JsonLd from "@/components/JsonLd";
 import { projects, lessons, axNumber } from "@/lib/ax";
 import { getChapter } from "@/lib/content";
+import { breadcrumbJsonLd, learningResourceJsonLd, pageMeta } from "@/lib/seo";
 import { projectText } from "@/lib/study";
 import "../../study.css";
 
@@ -15,9 +18,16 @@ type Props = { params: Promise<{slug: string}> };
 export const dynamicParams = false;
 export const generateStaticParams = () => projects.map(({slug}) => ({slug}));
 const find = (slug: string) => projects.find(p => p.slug === slug) ?? notFound();
-export async function generateMetadata({params}: Props) {
-  const {title, summary} = find((await params).slug);
-  return {title, description: summary};
+export async function generateMetadata({params}: Props): Promise<Metadata> {
+  const {slug, title, summary} = find((await params).slug);
+  return pageMeta({
+    path: `/ax/projects/${slug}/`,
+    title: `${title} · AX 실습 프로젝트`,
+    description: summary,
+    type: "article",
+    section: "AX 실무 실습",
+    keywords: [title, "AX 실습 프로젝트", "브라우저 AI 실습", "업무 자동화 예제"],
+  });
 }
 
 async function experiment(slug: string) {
@@ -40,6 +50,22 @@ export default async function Project({params}: Props) {
   const next = i < projects.length - 1 ? {label: "다음 프로젝트", ...to(i + 1)} : {label: "다음", href: "/cases/", title: "다른 업무에 적용하기"};
   return (
     <div className="ax-study">
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([
+            ["AX 엔지니어링", "/ax/"],
+            [title, `/ax/projects/${slug}/`],
+          ]),
+          learningResourceJsonLd({
+            name: title,
+            description: summary,
+            path: `/ax/projects/${slug}/`,
+            isPartOfName: "AX 엔지니어링 실무 실습",
+            isPartOfPath: "/ax/#projects",
+            keywords: [title, "AX 실습 프로젝트", "브라우저 실습"],
+          }),
+        ]}
+      />
       <PageHead crumb={[["AX 엔지니어링", "/ax/#projects"], [`프로젝트 ${axNumber(i)}`]]} title={title} lede={summary}
         acts={<a className="btn pri" href="#files"><Download aria-hidden />실습 파일 받기</a>} />
       <article className="ax-project">

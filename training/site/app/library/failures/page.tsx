@@ -5,12 +5,22 @@ import { ghBlob } from "@/lib/roadmap";
 import { renderRoadmapMd } from "@/lib/markdown";
 import { library, homeOf, regionKo } from "@/lib/library";
 import { More, PageHead, SecHead } from "@/components/ui";
+import CopyText from "@/components/CopyText";
+import JsonLd from "@/components/JsonLd";
 import LibTiles from "@/components/LibTiles";
 import LibFilter from "@/components/LibFilter";
 import OrgMark from "@/components/OrgMark";
+import { breadcrumbJsonLd, collectionPageJsonLd, pageMeta } from "@/lib/seo";
 import "../library.css";
 
-export const metadata: Metadata = { title: "실패·중단 사례" };
+const DESC = "AI를 도입했다가 멈추거나 되돌린 국내외 공개 실패·중단 사례와 반복되는 원인, 캡스톤 설계 점검표 8개 질문을 정리했어요.";
+
+export const metadata: Metadata = pageMeta({
+  path: "/library/failures/",
+  title: "AI 도입 실패·중단 사례와 리스크 점검표",
+  description: DESC,
+  keywords: ["AI 도입 실패 사례", "AX 중단 사례", "AI 프로젝트 리스크", "AI 사고 사례", "캡스톤 설계 점검표"],
+});
 
 export default async function FailuresPage() {
   const lib = library();
@@ -20,9 +30,28 @@ export default async function FailuresPage() {
   const max = Math.max(...lib.causes.map((c) => c.n));
   const causeKo = (c: string) => lib.causes.find((x) => x.code === c)?.ko ?? c;
   const patternsHtml = await renderRoadmapMd(src, lib.failMeta.patterns);
+  const checklistMd = [
+    "# 캡스톤 설계 점검표",
+    "",
+    ...lib.capstone.map((c, n) => `- [ ] ${n + 1}. ${c.q}${c.ids.length ? ` (${c.ids.join(", ")})` : ""}`),
+  ].join("\n");
 
   return (
     <>
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([
+            ["사례·자료", "/cases/"],
+            ["실패·중단 사례", "/library/failures/"],
+          ]),
+          collectionPageJsonLd({
+            name: "AI/AX 실패·중단 사례",
+            description: DESC,
+            path: "/library/failures/",
+            items: F.map((f) => ({ name: `${f.org} · ${f.domain}`, path: `/library/failures/${f.id}/` })),
+          }),
+        ]}
+      />
       <PageHead crumb={[["사례·자료", "/cases/"], ["실패·중단 사례"]]} title="실패·중단 사례" lede="AI를 도입했다가 멈추거나 되돌린 공개 기록이에요. 사례를 누르면 무슨 일이 있었고 무엇을 점검할지 볼 수 있어요." />
       <LibTiles on="failures" />
 
@@ -68,8 +97,11 @@ export default async function FailuresPage() {
         <p className="lb-note lb-lead">한 사례에 원인을 여럿 붙였어요. 원인을 누르면 그 원인의 사례만 보여요.</p>
         <div className="lb-bars lb-causes">
           {lib.causes.map((c) => (
-            <a key={c.code} className="lb-bar" href={`?cause=${c.code}#fail-list`} title={c.mean}>
-              <span className="lb-bl">{c.ko}</span>
+            <a key={c.code} className="lb-bar" href={`?cause=${c.code}#fail-list`} data-filter-key="cause" data-filter-value={c.code}>
+              <span className="lb-bl">
+                {c.ko}
+                {c.mean && <span className="sr-only"> — {c.mean}</span>}
+              </span>
               <span className="lb-track">
                 <i style={{ width: `${(c.n / max) * 100}%` }} />
               </span>
@@ -77,6 +109,16 @@ export default async function FailuresPage() {
             </a>
           ))}
         </div>
+        <More label="원인별 설명 보기">
+          <dl className="lb-sum">
+            {lib.causes.map((c) => (
+              <div key={c.code}>
+                <dt>{c.ko}</dt>
+                <dd>{c.mean}</dd>
+              </div>
+            ))}
+          </dl>
+        </More>
         <More label="세 가지 흐름이 반복돼요">
           <div className="prose" dangerouslySetInnerHTML={{ __html: patternsHtml }} />
         </More>
@@ -96,6 +138,9 @@ export default async function FailuresPage() {
           </Link>
           에 옮겨요. 질문 아래 번호는 근거가 된 사례예요.
         </p>
+        <div className="acts" style={{ marginBottom: "var(--sp-4)" }}>
+          <CopyText text={checklistMd} label="점검표 마크다운 복사" done="복사했어요" />
+        </div>
         <ol className="rows lb-qs">
           {lib.capstone.map((c, n) => (
             <li key={n} className="row">

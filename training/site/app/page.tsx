@@ -1,11 +1,21 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { SecHead } from "@/components/ui";
+import JsonLd from "@/components/JsonLd";
 import { projects } from "@/lib/ax";
-import { news } from "@/lib/content";
+import { load, news } from "@/lib/content";
+import { libCounts } from "@/lib/home";
 import { roadmap } from "@/lib/roadmap";
+import { CORE_KEYWORDS, courseJsonLd, pageMeta } from "@/lib/seo";
 import { stageShort } from "@/lib/site";
 import "./pathways.css";
+
+export const metadata: Metadata = pageMeta({
+  path: "/",
+  description: "AI/AX 엔지니어 5단계 로드맵, 개발 기초 강의, AX 엔지니어링 실습, 업무 사례와 공개 자료를 로그인 없이 무료로 브라우저에서 바로 학습할 수 있어요.",
+  keywords: CORE_KEYWORDS,
+});
 
 const paths = [
   { href: "/lectures/", title: "개발 기초", text: "파이썬과 SQL로 데이터를 다루고 React로 웹 앱을 만들어요." },
@@ -14,15 +24,44 @@ const paths = [
 ];
 
 export default function Home() {
+  const { chapters } = load();
+  const counts = libCounts();
+  const caseTotal = counts.cases + counts.public + counts.failures;
+  const allNews = news();
+  const latestUpdates = allNews.filter((n) => n.kind === "update").slice(0, 2);
+  const latestChapter = allNews.find((n) => n.kind === "chapter");
+  const featuredNews = [
+    ...(latestChapter ? [latestChapter] : []),
+    ...latestUpdates,
+  ].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.kind === b.kind ? 0 : a.kind === "update" ? -1 : 1));
+
   return (
     <div className="home">
+      <JsonLd
+        data={courseJsonLd({
+          name: "AI/AX 엔지니어 5단계 무료 로드맵",
+          description: `개발 기초 ${chapters.length}강, AX 실습 프로젝트 ${projects.length}개, 업무·공개·실패 사례 ${caseTotal}건을 5단계 로드맵으로 엮은 무료 공개 커리큘럼이에요.`,
+          path: "/",
+          items: [
+            { name: "5단계 학습 로드맵", path: "/roadmap/" },
+            { name: "개발 기초 강의", path: "/lectures/" },
+            { name: "AX 엔지니어링 10강", path: "/ax/" },
+            { name: "실전 심화", path: "/tips/" },
+            { name: "사례·자료", path: "/cases/" },
+          ],
+        })}
+      />
       <header className="home-hero" id="start">
         <h1>AI/AX 엔지니어가 되기 위한 무료 로드맵</h1>
+        <p className="lede">
+          로그인 없이 무료로 브라우저에서 바로 실행해요. 개발 기초 {chapters.length}강, AX 실습 프로젝트 {projects.length}개,
+          업무·공개·실패 사례 {caseTotal}건을 5단계 로드맵으로 엮었어요.
+        </p>
         <Link className="home-start" href="/roadmap/">
-          내 경험에 맞는 시작점 찾기 <ChevronRight aria-hidden />
+          5단계 로드맵 전체 보기 <ChevronRight aria-hidden />
         </Link>
         <nav className="home-more" aria-label="함께 볼 곳">
-          <Link href="/start/">처음이라면</Link>
+          <Link href="/start/">경험별 시작점 안내</Link>
           <Link href="/glossary/">용어 사전</Link>
           <Link href="/cases/">사례·자료</Link>
           <Link href="/library/jobs/">채용 현황</Link>
@@ -81,21 +120,22 @@ export default function Home() {
           }
         />
         <ul className="rows">
-          {news()
-            .slice(0, 3)
-            .map((n) => (
-              <li key={n.href}>
-                <Link className="row" href={n.href}>
-                  <time className="no" dateTime={n.date}>
-                    {n.date}
-                  </time>
-                  <span className="tx">
-                    <b>{n.title}</b>
-                  </span>
-                  <ChevronRight className="go" aria-hidden />
-                </Link>
-              </li>
-            ))}
+          {featuredNews.map((n) => (
+            <li key={n.href}>
+              <Link className="row" href={n.href}>
+                <time className="no" dateTime={n.date}>
+                  {n.date}
+                </time>
+                <span className="tx">
+                  <b>{n.title}</b>
+                </span>
+                <span className="meta">
+                  <span className="badge">{n.tag}</span>
+                </span>
+                <ChevronRight className="go" aria-hidden />
+              </Link>
+            </li>
+          ))}
         </ul>
       </section>
     </div>

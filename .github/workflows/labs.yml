@@ -1,0 +1,60 @@
+name: Validate AX Desk labs
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: labs-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  labs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: .python-version
+
+      - name: Install pytest
+        run: |
+          python3 -m pip install --only-binary=:all: "pytest>=8.0,<10.0"
+
+      - name: Run all 10 AX Desk lab solution suites
+        working-directory: labs
+        run: pytest
+
+      - name: Verify starter skeletons import cleanly and fail only on TODOs
+        working-directory: labs
+        run: |
+          set +e
+          AX_LAB_TARGET=starter pytest -q --tb=no
+          code=$?
+          set -e
+          if [ "$code" -ne 1 ]; then
+            echo "::error::Expected pytest exit code 1 (test failures on NotImplementedError), got $code"
+            exit 1
+          fi
+
+      - name: Run lab CLI demos and eval reports
+        working-directory: labs
+        run: |
+          python3 01-discovery/solution/run_discovery.py
+          python3 02-process-redesign/solution/run_redesign.py
+          python3 03-reliable-automation/solution/run_settlement.py
+          python3 04-llm-engineering-eval/solution/run_eval.py
+          python3 05-local-llm-serving/solution/run_benchmark.py
+          python3 06-enterprise-rag/solution/run_rag_demo.py
+          python3 07-agents-and-mcp/solution/run_agent_demo.py

@@ -1,0 +1,47 @@
+{
+ "v": 1,
+ "kind": "react",
+ "source": "86-react-props 덱의 props 실습 코드",
+ "cells": [
+  {
+   "id": "s0-send-receive",
+   "page": 8,
+   "title": "props로 메뉴 이름과 가격 넘겨 받기",
+   "part": "2 · 넘기고 받기",
+   "goal": "부모에서 글자는 큰따옴표, 숫자는 중괄호로 넘기고 자식이 props 객체로 받아 그려 봐요.",
+   "code": "type MenuCardProps = {\n  name: string;\n  price: number;\n};\n\nfunction MenuCard(props: MenuCardProps) {\n  console.log(props);\n  return (\n    <div className=\"bg-white p-4 rounded-lg border border-gray-200 shadow\">\n      <h2 className=\"text-lg font-bold text-gray-900\">{props.name}</h2>\n      <p className=\"mt-2 text-base text-amber-600\">{props.price}원</p>\n    </div>\n  );\n}\n\nfunction App() {\n  return (\n    <main className=\"bg-amber-50 p-6 rounded-lg max-w-md flex flex-col gap-3\">\n      <MenuCard name=\"아메리카노\" price={4500} />\n      <MenuCard name=\"라떼\" price={5000} />\n      <MenuCard name=\"모카\" price={5500} />\n    </main>\n  );\n}\n"
+  },
+  {
+   "id": "s1-type-destr",
+   "page": 11,
+   "title": "type MenuCardProps와 구조 분해로 깔끔하게 받기",
+   "part": "2 · 넘기고 받기",
+   "goal": "{ name, price }로 구조 분해해 받아 props. 없이 바로 화면에 넣어 봐요.",
+   "code": "type MenuCardProps = {\n  name: string;\n  price: number;\n};\n\nfunction OrderButton() {\n  return (\n    <button className=\"mt-3 rounded-full bg-green-600 px-3 py-1 text-xs font-bold text-white cursor-pointer\">\n      담기\n    </button>\n  );\n}\n\nfunction MenuCard({ name, price }: MenuCardProps) {\n  return (\n    <div className=\"bg-white p-4 rounded-lg border border-gray-200 shadow\">\n      <h2 className=\"text-lg font-bold text-gray-900\">{name}</h2>\n      <p className=\"mt-2 text-base text-amber-600\">{price}원</p>\n      <OrderButton />\n    </div>\n  );\n}\n\nfunction App() {\n  return (\n    <main className=\"bg-amber-50 p-6 rounded-lg max-w-md flex flex-col gap-3\">\n      <MenuCard name=\"아메리카노\" price={4500} />\n      <MenuCard name=\"라떼\" price={5000} />\n      <MenuCard name=\"모카\" price={5500} />\n    </main>\n  );\n}\n"
+  },
+  {
+   "id": "s2-default-size",
+   "page": 12,
+   "title": "선택 props(size?)와 기본값(\"M\") 정하기",
+   "part": "3 · 기본값, children, 읽기 전용",
+   "goal": "size를 안 넘긴 카드는 기본값 M, 넘긴 카드는 해당 사이즈가 표시되게 만들어 봐요.",
+   "code": "type MenuCardProps = {\n  name: string;\n  price: number;\n  size?: string;\n};\n\nfunction MenuCard({ name, price, size = \"M\" }: MenuCardProps) {\n  return (\n    <div className=\"bg-white p-4 rounded-lg border border-gray-200 shadow flex items-center justify-between\">\n      <div>\n        <h2 className=\"text-lg font-bold text-gray-900\">{name}</h2>\n        <p className=\"text-sm text-amber-600\">{price}원</p>\n      </div>\n      <span className=\"rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold text-gray-700\">\n        {size} 사이즈\n      </span>\n    </div>\n  );\n}\n\nfunction App() {\n  return (\n    <main className=\"bg-amber-50 p-6 rounded-lg max-w-md flex flex-col gap-3\">\n      <MenuCard name=\"아메리카노\" price={4500} />\n      <MenuCard name=\"라떼\" price={5000} size=\"L\" />\n      <MenuCard name=\"모카\" price={5500} />\n    </main>\n  );\n}\n"
+  },
+  {
+   "id": "s3-children",
+   "page": 13,
+   "title": "children으로 MenuSection 구역 감싸기",
+   "part": "3 · 기본값, children, 읽기 전용",
+   "goal": "MenuSection이 태그 사이에 들어온 카드들을 children으로 받아 제목 아래에 그려 봐요.",
+   "code": "import type { ReactNode } from \"react\";\n\ntype MenuCardProps = {\n  name: string;\n  price: number;\n};\n\nfunction MenuCard({ name, price }: MenuCardProps) {\n  return (\n    <div className=\"bg-white p-4 rounded-lg border border-gray-200 shadow\">\n      <h3 className=\"text-base font-bold text-gray-900\">{name}</h3>\n      <p className=\"text-sm text-amber-600\">{price}원</p>\n    </div>\n  );\n}\n\ntype MenuSectionProps = {\n  title: string;\n  children: ReactNode;\n};\n\nfunction MenuSection({ title, children }: MenuSectionProps) {\n  return (\n    <section className=\"mb-4\">\n      <h2 className=\"text-xl font-bold text-amber-600 mb-3\">{title}</h2>\n      <div className=\"flex flex-col gap-2\">{children}</div>\n    </section>\n  );\n}\n\nfunction App() {\n  return (\n    <main className=\"bg-amber-50 p-6 rounded-lg max-w-md\">\n      <MenuSection title=\"커피\">\n        <MenuCard name=\"아메리카노\" price={4500} />\n        <MenuCard name=\"라떼\" price={5000} />\n      </MenuSection>\n      <MenuSection title=\"디저트\">\n        <MenuCard name=\"치즈케이크\" price={6000} />\n      </MenuSection>\n    </main>\n  );\n}\n"
+  },
+  {
+   "id": "s4-sale-price",
+   "page": 24,
+   "title": "받은 props는 그대로 두고 새 변수로 할인가 계산하기",
+   "part": "5 · 실제 상황",
+   "goal": "props를 직접 고치지 않고 const salePrice에 새 값을 계산해 할인 가격을 표시해 봐요.",
+   "code": "type SaleCardProps = {\n  name: string;\n  price: number;\n  discount?: number;\n};\n\nfunction SaleCard({ name, price, discount = 0 }: SaleCardProps) {\n  const salePrice = price - discount;\n  return (\n    <div className=\"bg-white p-4 rounded-lg border border-gray-200 shadow\">\n      <h2 className=\"text-lg font-bold text-gray-900\">{name}</h2>\n      <div className=\"mt-2 flex items-center gap-2\">\n        {discount > 0 && (\n          <span className=\"text-sm text-gray-500 line-through\">{price}원</span>\n        )}\n        <span className=\"text-base font-bold text-red-600\">{salePrice}원</span>\n      </div>\n    </div>\n  );\n}\n\nfunction App() {\n  return (\n    <main className=\"bg-amber-50 p-6 rounded-lg max-w-md flex flex-col gap-3\">\n      <SaleCard name=\"아메리카노\" price={4500} discount={500} />\n      <SaleCard name=\"라떼\" price={5000} discount={500} />\n      <SaleCard name=\"치즈케이크\" price={6000} />\n    </main>\n  );\n}\n"
+  }
+ ]
+}

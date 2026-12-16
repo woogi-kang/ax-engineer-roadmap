@@ -21,3 +21,10 @@ Apply the skill's change-rate limits between the completed substantive draft and
 Distinguish publication date, observation period, and verification date. Do not present inaccessible sources, self-reported outcomes, or historical job listings as currently verified facts. Adding practice instructions is different from implementing runnable code; do not raise a case's implementation stage or outcome grade without evidence.
 
 Run the documentation, case, and practice checks relevant to the change. Automation does not establish bilingual semantic parity or factual accuracy, so review the prose separately. Report observed results and remaining limitations.
+
+### Verification commands
+
+- Docs, links, research registries, case boundaries, README rendering, and VOC Python tests: `npm run validate`
+- 10-stage AX Desk Python labs (80 tests): `cd labs && pytest`
+- Browser practice engine smoke test (Node.js 26): `node --test training/site/engines/smoke.test.mjs`
+- Learning site TypeScript check: `cd training/site && npm run typecheck`
