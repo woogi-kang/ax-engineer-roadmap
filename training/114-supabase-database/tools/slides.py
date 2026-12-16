@@ -288,7 +288,7 @@ W("p3toggle", o, "112의 toggleMenuSoldOut은 파일을 읽고, find로 메뉴�
 
 o = [sec("p3pages")] + head(P3, "바뀐 파일은 데이터 쪽뿐이고 페이지는 하나도 그대로예요")
 DS = [l[:60] for l in rd("diff-stat.txt").rstrip("\n").split("\n")]
-TL = [("cmd", "git diff --stat s112 s114")] + [("out", l) for l in DS]
+TL = [("cmd", "git diff --stat s112 s114-move")] + [("out", l) for l in DS]
 th, tth, tcy = term(96, 196, 1000, TL, 24, title="터미널 · next-cafe")
 o.append(th)
 for k, l in enumerate(DS):
@@ -304,6 +304,26 @@ o.append(f'<div{rise(3)}>{xh}</div>')
 o.append(note(1160, 196 + xhh + 30, 664, f'모두 {mono("getMenus", NXS)}, {mono("addMenu", NXS)}, {mono("toggleMenuSoldOut", NXS)}를 이름 그대로 불러요.', INK, 26, rise(3)))
 o.append(caption(196 + tth + 40, "함수 이름과 돌려주는 Menu 모양을 지켰더니, 저장하는 곳이 바뀐 것을 부르는 쪽은 몰라요", 4, INK, 30, 96, 1000))
 W("p3pages", o, "112와 114를 git diff --stat으로 비교했어요. 바뀐 파일은 .env.example, data/menus.ts, 새로 만든 db/menus.sql과 lib/db.ts, 그리고 설치 때문에 바뀐 package.json과 package-lock.json이에요. data/menus.json은 이제 쓰지 않아서 지웠어요. app 아래 파일은 목록에 하나도 없어요. /menu 페이지, 메뉴 상세, /admin 화면과 서버 액션, /api/menus Route Handler, 키오스크 화면 모두 getMenus, addMenu, toggleMenuSoldOut을 예전 이름 그대로 불러요. 함수 이름과 돌려주는 Menu 모양을 지켰기 때문에, 데이터가 파일에서 데이터베이스로 옮겨 간 것을 부르는 쪽은 알 필요가 없어요. 데이터를 다루는 코드를 data 폴더에 모아 둔 덕분이에요. 주문은 이번 강의에서 그대로 JSON 파일에 둬요." + TERM + " package-lock.json 줄의 + 표시는 길어서 잘라 옮겼어요.")
+
+o = [sec("p3del")] + head(P3, "메뉴 지우기: deleteMenu는 delete 한 문장, 버튼은 form 하나예요")
+E = ed(code("s114_data_menus.ts", 61, 69), 96, 196, 1000, 22, "menus.ts", path="next-cafe › data › menus.ts", start=62)
+o.append(E.html())
+o.append(E.boxw(1, 1, "where id = $1", ERRC))
+o.append(E.boxw(2, 1, "rowCount", NXS))
+o.append(E.lsp(2, 4, 3))
+o.append(lspot_off(3))
+A = ed(code("s114_app_admin_actions.ts", 54, 58), 96, 196 + E.h + 24, 1000, 22, "actions.ts", path="next-cafe › app › admin › actions.ts", start=55)
+o.append(f'<div{rise(3)}>{A.html()}</div>')
+o.append(A.tint(3, 1, 2, DATC))
+P = ed(code("s114_app_admin_page.tsx", 35, 38), 96, A.top + A.h + 24, 1000, 22, "page.tsx", path="next-cafe › app › admin › page.tsx", start=36)
+o.append(f'<div{rise(3)}>{P.html()}</div>')
+o.append(P.boxw(3, 0, "removeMenu.bind(null, m.id)", NXS))
+h_, bh, pt = bshot(1130, 196, 694, "final-admin-del-after.png", (0, 282, 560, 266), URL_ADMIN, attrs=rise(4))
+o.append(h_)
+r_, rh_ = results(1130, 196 + bh + 24, 694, rd("psql-after-delete.txt"), 20, order=4, rowh=36, title="select id, name, price, sold_out from menus order by id")
+o.append(r_)
+o.append(why("where가 지울 줄을 하나로 좁히고, rowCount로 정말 지웠는지 확인해요"))
+W("p3del", o, "옮기기를 마쳤으니 112에 없던 일을 하나 더해 봐요. 메뉴 지우기예요. data/menus.ts에 deleteMenu를 더하고 delete from menus where id = $1 한 문장을 보내요. where id = $1이 지울 줄을 하나로 좁혀요. where를 빠뜨리면 표의 메뉴가 모두 지워지니 이 부분을 꼭 확인해요. delete는 돌려받을 줄이 없어서 rowCount를 봐요. rowCount는 지운 줄 수예요. 0이면 그런 id가 없다는 뜻이라 toggleMenuSoldOut처럼 없는 메뉴예요 오류를 던져요. 서버 액션 removeMenu는 deleteMenu를 부른 뒤 updateTag로 메뉴 캐시를 버려요. /admin에서는 메뉴 줄마다 form을 두고 action에 removeMenu.bind(null, m.id)를 넣었어요. bind는 그 줄의 id를 첫 인자로 미리 묶어 둬요. 서버 컴포넌트 안의 폼이라 클라이언트 컴포넌트를 새로 만들지 않아도 돼요. 바닐라라떼의 삭제를 눌렀더니 목록에서 사라졌고, 표에도 네 줄만 남았어요. 앞 장의 git diff는 옮기기만 한 s114-move 태그와 비교한 것이고, 이 삭제 코드는 그 뒤에 더했어요." + CODE + SHOT + DRAWN)
 
 o = [sec("p3global")] + head(P3, "globalThis에 두면 파일을 저장해도 Pool이 늘지 않아요")
 NG = rd("dev-noglobal.log").rstrip("\n").split("\n")

@@ -58,3 +58,12 @@ export async function toggleMenuSoldOut(id: number): Promise<Menu> {
   }
   return toMenu(rows[0]);
 }
+
+export async function deleteMenu(id: number): Promise<void> {
+  const { rowCount } = await pool.query("delete from menus where id = $1", [
+    id,
+  ]);
+  if (rowCount === 0) {
+    throw new Error(`없는 메뉴예요: ${id}`);
+  }
+}

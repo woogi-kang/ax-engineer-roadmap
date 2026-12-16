@@ -278,7 +278,7 @@ for key, desc, start in [("intro", "들어가기", "cover"), ("p1", "왜 필요�
                          ("p4", "비교", "cmp1"), ("p5", "오류와 함정", "er1"), ("p6", "실제 상황", "rt1"), ("wrap", "정리", "trouble")]:
     SECTIONS[key] = {"description": desc, "start": start}
 want = ["cover", "toc", "why", "why2", "big", "min1", "min2", "min3", "min4", "min5", "min6", "min7", "min8",
-        "p3add", "p3toggle", "p3pages", "p3global", "p3rls", "cmp1", "cmp2", "er1", "er2", "er3", "er4", "er5", "er6",
+        "p3add", "p3toggle", "p3pages", "p3del", "p3global", "p3rls", "cmp1", "cmp2", "er1", "er2", "er3", "er4", "er5", "er6",
         "rt1", "rt2", "rt3", "rt4", "rt5", "trouble", "recap", "cheatsheet"]
 if sorted(want) == sorted(ORDER):
     ORDER[:] = want

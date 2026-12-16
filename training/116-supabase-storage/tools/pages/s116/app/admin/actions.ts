@@ -2,7 +2,7 @@
 
 import { updateTag } from "next/cache";
 import { z } from "zod";
-import { addMenu, toggleMenuSoldOut } from "@/data/menus";
+import { addMenu, deleteMenu, toggleMenuSoldOut } from "@/data/menus";
 import { createClient } from "@/lib/supabase/server";
 
 const MenuSchema = z.object({
@@ -68,5 +68,10 @@ export async function createMenu(
 
 export async function toggleSoldOut(id: number) {
   await toggleMenuSoldOut(id);
+  updateTag("menus");
+}
+
+export async function removeMenu(id: number) {
+  await deleteMenu(id);
   updateTag("menus");
 }

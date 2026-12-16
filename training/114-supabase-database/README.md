@@ -18,6 +18,7 @@
 - 연결 문자열을 `.env.local`의 `DATABASE_URL`에 넣고, `NEXT_PUBLIC_`을 붙이면 안 되는 까닭을 설명할 수 있어요.
 - `lib/db.ts`에서 `server-only`와 `Pool`로 서버 전용 연결 묶음을 하나만 만들고, 왜 `globalThis`에 걸어 두는지 말할 수 있어요.
 - `data/menus.ts`의 `getMenus`, `addMenu`, `toggleMenuSoldOut`을 SQL로 바꾸고, 값은 `$1`, `$2` 자리로 따로 보낼 수 있어요.
+- `deleteMenu`로 메뉴를 지우고, `rowCount`로 정말 지웠는지 확인할 수 있어요.
 - DB의 `sold_out`과 앱의 `soldOut`을 `toMenu` 한 곳에서 옮겨 담을 수 있어요.
 - 클라우드에 배포할 때 Connect 창의 Transaction pooler 문자열을 쓰고, Vercel 환경 변수에도 `DATABASE_URL`을 넣어야 한다는 것을 알아요.
 
@@ -36,11 +37,11 @@
 | 들어가기 | 1~2 | 표지, 순서 |
 | 1 · 왜 필요한가 | 3~5 | 112의 `/admin`이 바꾸는 것은 내 컴퓨터의 `data/menus.json`, 배포하면 서버마다 파일이 따로, 오늘 만들 길(브라우저, Next 서버, `DATABASE_URL`, Postgres, 쓰지 않는 Data API) |
 | 2 · 가장 작은 예제 | 6~13 | SQL Editor에서 `db/menus.sql`, Table Editor와 RLS 확인, 패키지 설치, `.env.local`의 `DATABASE_URL`과 `Reload env`, `try.mjs`로 먼저 읽기, `lib/db.ts`, 품절인 라떼에 주문 버튼이 보이는 첫 `getMenus`, `toMenu` |
-| 3 · 하나씩 보기 | 14~18 | `addMenu`의 `$1, $2`, `toggleMenuSoldOut`의 `update`, 바뀐 파일과 그대로인 페이지, `globalThis`가 있을 때와 없을 때 Pool 개수, Data API는 `[]`이고 pg는 4줄 |
-| 4 · 비교 | 19~20 | 112의 파일 저장과 114의 Postgres 저장, 서버의 pg와 Data API |
-| 5 · 오류와 함정 | 21~26 | `DATABASE_URL` 없음, 틀린 비밀번호 `28P01`, 클라이언트 컴포넌트의 `lib/db`, `NEXT_PUBLIC_DATABASE_URL`이 `.next/static`에 새는 것, 값을 SQL에 이어 붙이기, `--env-file`을 빠뜨린 `node` |
-| 6 · 실제 상황 | 27~31 | Connect 창의 Transaction pooler 문자열, 세 가지 연결 방식, `.env.example`에 자리 적기, Vercel 환경 변수와 빌드, prepared statement |
-| 마무리 | 32~34 | 막힐 때, 정리, 한 장 요약 |
+| 3 · 하나씩 보기 | 14~19 | `addMenu`의 `$1, $2`, `toggleMenuSoldOut`의 `update`, 바뀐 파일과 그대로인 페이지, `deleteMenu`의 `delete`와 `/admin`의 삭제 버튼, `globalThis`가 있을 때와 없을 때 Pool 개수, Data API는 `[]`이고 pg는 4줄 |
+| 4 · 비교 | 20~21 | 112의 파일 저장과 114의 Postgres 저장, 서버의 pg와 Data API |
+| 5 · 오류와 함정 | 22~27 | `DATABASE_URL` 없음, 틀린 비밀번호 `28P01`, 클라이언트 컴포넌트의 `lib/db`, `NEXT_PUBLIC_DATABASE_URL`이 `.next/static`에 새는 것, 값을 SQL에 이어 붙이기, `--env-file`을 빠뜨린 `node` |
+| 6 · 실제 상황 | 28~32 | Connect 창의 Transaction pooler 문자열, 세 가지 연결 방식, `.env.example`에 자리 적기, Vercel 환경 변수와 빌드, prepared statement |
+| 마무리 | 33~35 | 막힐 때, 정리, 한 장 요약 |
 
 ## 핵심 개념
 
@@ -90,6 +91,7 @@ if (process.env.NODE_ENV !== "production") {
 | `getMenus` | `readFile` 후 `JSON.parse` | `select … order by id` 후 `toMenu` |
 | `addMenu` | 전체를 읽고 `Math.max`로 id를 정해 파일을 다시 써요 | `insert … values ($1, $2)`, id는 DB가 매겨요 |
 | `toggleMenuSoldOut` | `find`로 찾아 뒤집고 파일을 다시 써요 | `update … where id = $1` 한 문장 |
+| `deleteMenu` | 없었어요 | `delete … where id = $1`, 지운 줄 수는 `rowCount` |
 | 서버가 여러 대 | 서버마다 파일이 따로예요 | 모두 같은 표를 봐요 |
 | 품절 이름 | `soldOut` 하나 | DB는 `sold_out`, 앱은 `soldOut` |
 
@@ -329,7 +331,54 @@ curl -s -w '\nHTTP %{http_code}\n' "http://127.0.0.1:54321/rest/v1/menus?select=
 HTTP 200
 ```
 
-### 7. 클라우드 값과 배포 (따라 치지 않아도 돼요)
+### 7. 메뉴 지우기 더하기
+
+112에는 없던 메뉴 삭제를 더해요. `data/menus.ts` 맨 아래에 `deleteMenu`를 붙여요.
+
+```ts
+export async function deleteMenu(id: number): Promise<void> {
+  const { rowCount } = await pool.query("delete from menus where id = $1", [
+    id,
+  ]);
+  if (rowCount === 0) {
+    throw new Error(`없는 메뉴예요: ${id}`);
+  }
+}
+```
+
+- `where id = $1`이 지울 줄을 하나로 좁혀요. `where`를 빠뜨리면 표의 메뉴가 모두 지워져요.
+- `delete`는 돌려받을 줄이 없어서 `rowCount`(지운 줄 수)를 봐요. 0이면 그런 메뉴가 없으니 `toggleMenuSoldOut`처럼 오류를 던져요.
+
+`app/admin/actions.ts`의 import에 `deleteMenu`를 더하고, 맨 아래에 서버 액션을 붙여요.
+
+```ts
+export async function removeMenu(id: number) {
+  await deleteMenu(id);
+  updateTag("menus");
+}
+```
+
+`app/admin/page.tsx`에서 `import { removeMenu } from "./actions";`를 더하고, 메뉴 줄의 `SoldOutToggle` 옆에 폼을 둬요. `bind(null, m.id)`가 그 줄의 id를 첫 인자로 미리 묶어 둬요. 서버 컴포넌트 안의 폼이라 클라이언트 컴포넌트를 새로 만들지 않아도 돼요.
+
+```tsx
+<form action={removeMenu.bind(null, m.id)}>
+  <button className="text-sm text-red-700 underline">삭제</button>
+</form>
+```
+
+`/admin`에서 바닐라라떼의 삭제를 누르면 목록에서 사라지고, 표에는 네 줄이 남아요.
+
+```text
+ id |    name    | price | sold_out
+----+------------+-------+----------
+  1 | 아메리카노 |  4500 | f
+  2 | 라떼       |  5000 | t
+  3 | 모카       |  5500 | t
+  4 | 녹차       |  4800 | f
+(4 rows)
+```
+
+### 8. 클라우드 값과 배포 (따라 치지 않아도 돼요)
 
 Supabase 대시보드에서 프로젝트를 열고 위쪽의 Connect를 눌러 Transaction pooler 문자열을 복사해요. 모양은 이래요.
 
@@ -408,18 +457,18 @@ supabase-database-slides.html   배포용 HTML
 supabase-database-slides.pdf    슬라이드 PDF (커밋하지 않아요)
 ```
 
-- 코드는 next-cafe 태그 `s112`에서 시작해 `s114`에서 끝나요. 이 챕터의 코드 전부는 `git diff s112 s114`예요. 바뀐 파일은 `.env.example`, `data/menus.ts`, `db/menus.sql`(새 파일), `lib/db.ts`(새 파일), `package.json`, `package-lock.json`이고 `data/menus.json`을 지웠어요.
+- 코드는 next-cafe 태그 `s112`에서 시작해 `s114`에서 끝나요. 이 챕터의 코드 전부는 `git diff s112 s114`예요. 저장하는 곳만 옮긴 상태는 태그 `s114-move`이고, 16쪽의 `git diff --stat`은 `s112`와 `s114-move`를 비교했어요. `s114`는 그 위에 메뉴 삭제(`data/menus.ts`의 `deleteMenu`, `app/admin/actions.ts`의 `removeMenu`, `app/admin/page.tsx`의 삭제 폼)를 더했어요. 옮기기에서 바뀐 파일은 `.env.example`, `data/menus.ts`, `db/menus.sql`(새 파일), `lib/db.ts`(새 파일), `package.json`, `package-lock.json`이고 `data/menus.json`을 지웠어요.
 - 출력은 Node.js v26.14.0, npm 11.21.3, Next.js 16.5.1(Turbopack), pg 8.23.1, @types/pg 8.23.1, server-only 0.0.1, Supabase CLI 3.6.0으로 받았어요.
 - Supabase는 수강생의 클라우드 프로젝트 대신 로컬 스택(`/home/claude/sb114`, API 56321, DB 56322, Studio 56323, Mailpit 56324)을 썼고, dev 서버는 3114번 포트에서 켰어요. 슬라이드에는 기본값 54321, 54322, 54323, 3000으로 바꿔 적었어요(`gen.py`의 `loc()`).
 - SQL Editor와 Table Editor 화면(6~7쪽)은 로컬 Studio예요. 프로젝트 이름 자리와 왼쪽 메뉴 일부가 클라우드 대시보드와 달라요.
 - 데이터베이스 비밀번호와 키는 로컬 기본값이어도 앞부분만 남기고 가렸어요(`pos•••••`, `sb_publishable_…`). `capture.sh` 10단계의 sed가 `tools/out/`으로 옮기면서 가려요. 비밀번호는 `DBPW` 환경 변수로 넘겨요.
 - 터미널 장면은 실제 출력에서 필요한 줄만 옮겼어요. `npm install`의 `npm warn` 줄, 긴 오류의 나머지 줄, `git diff --stat`의 `package-lock.json` 줄의 `+` 표시는 잘랐고, `NEXT_PUBLIC_` 장면의 grep 결과는 한 줄을 두 줄로 나눠 옮겼어요.
-- 16쪽의 Pool 개수는 `lib/db.ts`에 `console.log("새 Pool을 만들어요")`를 잠깐 넣고, dev를 켠 채 파일을 네 번 저장하며 `/admin`의 품절 버튼을 누른 로그예요(없을 때 10번, 있을 때 2번). `console.log`를 넣은 자리는 기록하지 않았어요. 있을 때도 0이 아니라 2번인 까닭은 확인하지 않았어요.
-- 22쪽의 틀린 비밀번호는 dev를 켠 채 값만 바꾸면 옛 Pool이 남아 그대로 저장돼서, dev를 다시 켠 뒤의 로그와 화면을 썼어요.
-- 로컬 Data API는 키를 검사하지 않아서 키 없이 물어도 `[]`가 와요. 18쪽은 publishable 키를 붙인 요청만 보여 줘요.
-- 27쪽의 Connect 창은 강사 계정에서 2026-12-15에 찍었어요. 프로젝트 ID는 모자이크로 가렸어요.
+- 18쪽의 Pool 개수는 `lib/db.ts`에 `console.log("새 Pool을 만들어요")`를 잠깐 넣고, dev를 켠 채 파일을 네 번 저장하며 `/admin`의 품절 버튼을 누른 로그예요(없을 때 10번, 있을 때 2번). `console.log`를 넣은 자리는 기록하지 않았어요. 있을 때도 0이 아니라 2번인 까닭은 확인하지 않았어요.
+- 23쪽의 틀린 비밀번호는 dev를 켠 채 값만 바꾸면 옛 Pool이 남아 그대로 저장돼서, dev를 다시 켠 뒤의 로그와 화면을 썼어요.
+- 로컬 Data API는 키를 검사하지 않아서 키 없이 물어도 `[]`가 와요. 19쪽은 publishable 키를 붙인 요청만 보여 줘요.
+- 28쪽의 Connect 창은 강사 계정에서 2026-12-15에 찍었어요. 프로젝트 ID는 모자이크로 가렸어요.
 - 회색 점선 칸 하나는 클라우드에서만 보이는 화면이라 아직 넣지 못한 캡처예요. 강사 계정에서 찍어 `tools/out/shots/`에 같은 이름으로 넣고 `gen.py`를 다시 실행하면 칸이 화면으로 바뀌어요.
-  - `vercel-env.png` (30쪽): Vercel 프로젝트 Settings의 Environment Variables
+  - `vercel-env.png` (31쪽): Vercel 프로젝트 Settings의 Environment Variables
 - 연결 문자열 세 가지의 주소, 포트, IPv4와 IPv6, 사용자 이름 모양과 prepared statement 내용은 Supabase 문서(Connect to your database)를 옮겼어요. 클라우드 Transaction pooler에서 next-cafe를 직접 실행해 보지는 않았어요.
 
 다시 만들기(이 챕터 폴더에서):

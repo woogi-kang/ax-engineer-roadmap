@@ -2,7 +2,7 @@
 
 import { updateTag } from "next/cache";
 import { z } from "zod";
-import { addMenu, toggleMenuSoldOut } from "@/data/menus";
+import { addMenu, deleteMenu, toggleMenuSoldOut } from "@/data/menus";
 
 const MenuSchema = z.object({
   name: z.string().trim().min(1, "메뉴 이름을 적어 주세요"),
@@ -49,5 +49,10 @@ export async function createMenu(
 
 export async function toggleSoldOut(id: number) {
   await toggleMenuSoldOut(id);
+  updateTag("menus");
+}
+
+export async function removeMenu(id: number) {
+  await deleteMenu(id);
   updateTag("menus");
 }

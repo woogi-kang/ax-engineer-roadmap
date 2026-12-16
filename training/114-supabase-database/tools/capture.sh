@@ -71,5 +71,15 @@ cp "$HERE/variants/KioskBoard-bad.tsx" "$PROJ/components/KioskBoard.tsx"; b buil
 cp "$HERE/variants/KioskBoard-leak.tsx" "$PROJ/components/KioskBoard.tsx"; echo "NEXT_PUBLIC_DATABASE_URL=$DBURL" >> "$PROJ/.env.local"; b build-leak.log
 (cd "$PROJ" && grep -o 'postgresql://[^"]*' .next/static/chunks/*.js > "$CAP/leak-cmd.txt"; git checkout components/KioskBoard.tsx); cp /tmp/env114.good "$PROJ/.env.local"
 
+# 9-1. 메뉴 삭제(s114, s114-move 위에 더한 커밋): 바닐라라떼를 다시 넣고 /admin의 삭제를 눌러요.
+#      글꼴은 NEXT_FONT_GOOGLE_MOCKED_RESPONSES=/home/claude/w/fontmock/fontmock.js와 127.0.0.1:3912의 mock.woff2로 받아요.
+/home/claude/w/use.sh s114 "$PROJ"
+psqlq -q -c "delete from menus where id > 4; alter table menus alter column id restart with 5; update menus set sold_out = (id in (2,3));"
+dev dev-del.log
+shot http://localhost:3114/admin "$CAP/shots/final-admin-del-before.png" '[{"fill":"input[name=name]","value":"바닐라라떼"},{"fill":"input[name=price]","value":"6000"},{"click":"text=메뉴 추가"},{"text":"바닐라라떼 메뉴를 추가했어요"}]'
+shot http://localhost:3114/admin "$CAP/shots/final-admin-del-after.png" '[{"click":"li:has-text(\"바닐라라떼\") button:has-text(\"삭제\")"},{"wait":2500}]'
+psqlq -c "select id, name, price, sold_out from menus order by id" > "$CAP/psql-after-delete.txt"
+devoff
+
 # 10. tools/out으로 옮기면서 색 코드를 지우고 비밀번호를 가려요
 # for f in *.txt *.log *.json; do sed -E "s/\x1b\[[0-9;]*[A-Za-z]//g; s/\r//g; s/postgres:$DBPW@/postgres:pos●●●●●@/g; s/postgres:wrongpass@/postgres:wro●●●●●@/g" $f > $HERE/out/$f; done
