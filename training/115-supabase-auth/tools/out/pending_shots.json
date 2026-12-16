@@ -1,0 +1,10 @@
+[
+ {
+  "shot": "cloud_confirm_email",
+  "what": "Authentication의 Sign In / Providers에서 Email을 펼친 화면. Confirm email 스위치가 보이게 찍어요."
+ },
+ {
+  "shot": "vercel_env_supabase",
+  "what": "Settings의 Environment Variables에 NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY를 더한 화면. 값은 가려서 찍어요."
+ }
+]

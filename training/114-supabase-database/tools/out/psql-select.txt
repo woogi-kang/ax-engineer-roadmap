@@ -1,0 +1,8 @@
+ id |    name    | price | sold_out |         image         
+----+------------+-------+----------+-----------------------
+  1 | 아메리카노 |  4500 | f        | /images/americano.jpg
+  2 | 라떼       |  5000 | t        | /images/latte.jpg
+  3 | 모카       |  5500 | f        | /images/mocha.jpg
+  4 | 녹차       |  4800 | f        | /images/greentea.jpg
+(4 rows)
+

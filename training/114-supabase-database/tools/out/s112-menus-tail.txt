@@ -1,0 +1,8 @@
+  {
+    "id": 5,
+    "name": "바닐라라떼",
+    "price": 6000,
+    "soldOut": false,
+    "image": "/images/new.jpg"
+  }
+]

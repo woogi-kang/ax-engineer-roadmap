@@ -1,0 +1,81 @@
+{
+ "steps": {
+  "status_before": {
+   "cmd": "git status",
+   "out": "On branch main\nnothing to commit, working tree clean",
+   "code": 0
+  },
+  "status_order": {
+   "cmd": "git status",
+   "out": "On branch main\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tmodified:   data/orders.json\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")",
+   "code": 0
+  },
+  "cat_orders": {
+   "cmd": "cat data/orders.json",
+   "out": "[\n  {\n    \"id\": 1,\n    \"customer\": \"하늘\",\n    \"items\": [\n      {\n        \"menuId\": 1,\n        \"name\": \"아메리카노\",\n        \"price\": 4500,\n        \"qty\": 2\n      }\n    ],\n    \"total\": 9000,\n    \"status\": \"준비 중\",\n    \"createdAt\": \"2026-12-15T05:28:32.655Z\"\n  }\n]",
+   "code": 0
+  },
+  "grep_newjpg": {
+   "cmd": "grep -n \"new.jpg\" data/menus.ts",
+   "out": "31:  const menu = { id, name, price, soldOut: false, image: \"/images/new.jpg\" };",
+   "code": 0
+  },
+  "curl_menus": {
+   "cmd": "curl -s \"$URL/rest/v1/menus\" -H \"apikey: $KEY\"",
+   "out": "{\"code\":\"PGRST205\",\"details\":null,\"hint\":null,\"message\":\"Could not find the table 'public.menus' in the schema cache\"}",
+   "code": 0
+  },
+  "curl_auth": {
+   "cmd": "curl -s \"$URL/auth/v1/health\" -H \"apikey: $KEY\"",
+   "out": "{\"version\":\"v2.199.0\",\"name\":\"GoTrue\",\"description\":\"GoTrue is a user registration and authentication API\"}",
+   "code": 0
+  },
+  "psql_menus": {
+   "cmd": "psql 'postgresql://postgres:••••••••@127.0.0.1:55322/postgres' -f /home/claude/w/r113/captures/menus-s114.sql",
+   "out": "CREATE TABLE\nALTER TABLE\nINSERT 0 4",
+   "code": 0
+  },
+  "curl_pub": {
+   "cmd": "curl -s \"$URL/rest/v1/menus?select=id,name,price\" -H \"apikey: $KEY\"",
+   "out": "[]",
+   "code": 0
+  },
+  "curl_secret": {
+   "cmd": "curl -s \"$URL/rest/v1/menus?select=id,name,price\" -H \"apikey: $SECRET\"",
+   "out": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500}, \n {\"id\":2,\"name\":\"라떼\",\"price\":5000}, \n {\"id\":3,\"name\":\"모카\",\"price\":5500}, \n {\"id\":4,\"name\":\"녹차\",\"price\":4800}]",
+   "code": 0
+  },
+  "psql_select": {
+   "cmd": "psql 'postgresql://postgres:••••••••@127.0.0.1:55322/postgres' -c 'select id, name, price from menus'",
+   "out": " id |    name    | price \n----+------------+-------\n  1 | 아메리카노 |  4500\n  2 | 라떼       |  5000\n  3 | 모카       |  5500\n  4 | 녹차       |  4800\n(4 rows)",
+   "code": 0
+  },
+  "url_at": {
+   "cmd": "psql \"postgresql://postgres:ab@cd@127.0.0.1:55322/postgres\" -c \"select 1\"",
+   "out": "psql: error: could not translate host name \"cd@127.0.0.1\" to address: Name or service not known",
+   "code": 2
+  },
+  "url_enc": {
+   "cmd": "psql \"postgresql://postgres:ab%40cd@127.0.0.1:55322/postgres\" -c \"select 1\"",
+   "out": "psql: error: connection to server at \"127.0.0.1\", port 55322 failed: FATAL:  password authentication failed for user \"postgres\"",
+   "code": 2
+  },
+  "url_placeholder": {
+   "cmd": "psql \"postgresql://postgres:[YOUR-DATABASE-PASSWORD]@127.0.0.1:55322/postgres\" -c \"select 1\"",
+   "out": "psql: error: connection to server at \"127.0.0.1\", port 55322 failed: FATAL:  password authentication failed for user \"postgres\"",
+   "code": 2
+  },
+  "db_reset": {
+   "cmd": "/home/claude/sb/node_modules/.bin/supabase db reset",
+   "out": "{\"version\":\"\",\"message\":\"Reset local database.\",\"target\":{\"kind\":\"local\",\"host\":\"127.0.0.1\",\"port\":55322}}\nTarget: local stack (127.0.0.1:55322)\nResetting local database...\nRecreating database...\nInitialising schema...\nSeeding globals from roles.sql...\nno files matched pattern: supabase/seed.sql\nRestarting containers...\nFinished supabase db reset.",
+   "code": 0
+  }
+ },
+ "versions": {
+  "node": "v26.14.0",
+  "next": "16.5.1",
+  "git": "git version 2.43.0",
+  "supabase_cli": "3.6.0",
+  "postgres": "17.12"
+ }
+}

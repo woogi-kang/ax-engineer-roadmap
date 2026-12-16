@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/112-next-cafe-order/next-cafe-order-slides.html) · [PDF 받기](https://axroadmap.com/decks/112-next-cafe-order/next-cafe-order-slides.pdf) | [111 · Next.js 18: TanStack Query 2, 쓰기와 서버에서 미리 받기](../111-next-query-mutation) | 준비 중 |
+| [브라우저로 열기](https://axroadmap.com/decks/112-next-cafe-order/next-cafe-order-slides.html) · [PDF 받기](https://axroadmap.com/decks/112-next-cafe-order/next-cafe-order-slides.pdf) | [111 · Next.js 18: TanStack Query 2, 쓰기와 서버에서 미리 받기](../111-next-query-mutation) | [113 · Supabase 1: 왜 Supabase인가](../113-supabase-intro) |
 
 <!-- /curriculum:top -->
 
@@ -423,6 +423,6 @@ node ../tools/export.js slides next-cafe-order-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 111 · Next.js 18: TanStack Query 2, 쓰기와 서버에서 미리 받기](../111-next-query-mutation) · [커리큘럼](../README.md)
+[← 이전: 111 · Next.js 18: TanStack Query 2, 쓰기와 서버에서 미리 받기](../111-next-query-mutation) · [커리큘럼](../README.md) · [다음: 113 · Supabase 1: 왜 Supabase인가 →](../113-supabase-intro)
 
 <!-- /curriculum:nav -->

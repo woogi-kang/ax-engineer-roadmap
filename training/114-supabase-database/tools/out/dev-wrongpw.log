@@ -1,0 +1,83 @@
+▲ Next.js 16.5.1 (Turbopack)
+- Local:         http://localhost:3114
+- Network:       http://192.0.2.2:3114
+- Environments: .env.local
+✓ Ready in 299ms
+✓ Running next.config.ts took 43ms
+- Cache Components enabled
+- Partial Prefetching enabled
+
+○ Compiling /menu ...
+DB에서 메뉴를 읽어요
+ Cache  DB에서 메뉴를 읽어요
+⨯ error: password authentication failed for user "postgres"
+    at getMenus (data/menus.ts:37:20)
+  35 |   cacheTag("menus");
+  36 |   console.log("DB에서 메뉴를 읽어요");
+> 37 |   const { rows } = await pool.query<MenuRow>(
+     |                    ^
+  38 |     "select id, name, price, sold_out, image from menus order by id",
+  39 |   );
+  40 |   return rows.map(toMenu); {
+  environmentName: 'Cache',
+  digest: '2267283073'
+}
+ GET /menu 200 in 649ms (next.js: 173ms, application-code: 476ms)
+⨯ error: password authentication failed for user "postgres"
+    at async getMenus (data/menus.ts:37:20)
+  35 |   cacheTag("menus");
+  36 |   console.log("DB에서 메뉴를 읽어요");
+> 37 |   const { rows } = await pool.query<MenuRow>(
+     |                    ^
+  38 |     "select id, name, price, sold_out, image from menus order by id",
+  39 |   );
+  40 |   return rows.map(toMenu); {
+  length: 104,
+  severity: 'FATAL',
+  code: '28P01',
+  detail: undefined,
+  hint: undefined,
+  position: undefined,
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: 'auth.c',
+  line: '329',
+  routine: 'auth_failed',
+  digest: '2267283073'
+}
+⨯ error: password authentication failed for user "postgres"
+    at async getMenus (data/menus.ts:37:20)
+  35 |   cacheTag("menus");
+  36 |   console.log("DB에서 메뉴를 읽어요");
+> 37 |   const { rows } = await pool.query<MenuRow>(
+     |                    ^
+  38 |     "select id, name, price, sold_out, image from menus order by id",
+  39 |   );
+  40 |   return rows.map(toMenu); {
+  length: 104,
+  severity: 'FATAL',
+  code: '28P01',
+  detail: undefined,
+  hint: undefined,
+  position: undefined,
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: 'auth.c',
+  line: '329',
+  routine: 'auth_failed',
+  digest: '2267283073'
+}
+  Reload env: .env.local
+[?25h

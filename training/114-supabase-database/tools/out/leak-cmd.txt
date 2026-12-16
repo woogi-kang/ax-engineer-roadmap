@@ -1,0 +1,1 @@
+.next/static/chunks/2pc2-jr6-yb35.js:postgresql://postgres:pos●●●●●@127.0.0.1:56322/postgres

@@ -1,0 +1,64 @@
+▲ Next.js 16.5.1 (Turbopack)
+- Local:         http://localhost:3114
+- Network:       http://192.0.2.2:3114
+- Environments: .env.local
+✓ Ready in 272ms
+✓ Running next.config.ts took 43ms
+- Cache Components enabled
+- Partial Prefetching enabled
+
+⨯ Error: DATABASE_URL이 없어요. .env.local을 확인하세요.
+    at <unknown> (lib/db.ts:7:9)
+   5 |
+   6 | if (!connectionString) {
+>  7 |   throw new Error("DATABASE_URL이 없어요. .env.local을 확인하세요.");
+     |         ^
+   8 | }
+   9 |
+  10 | // dev 서버는 파일을 고칠 때마다 이 파일을 다시 읽어요.
+⨯ Error: DATABASE_URL이 없어요. .env.local을 확인하세요.
+    at <unknown> (lib/db.ts:7:9)
+   5 |
+   6 | if (!connectionString) {
+>  7 |   throw new Error("DATABASE_URL이 없어요. .env.local을 확인하세요.");
+     |         ^
+   8 | }
+   9 |
+  10 | // dev 서버는 파일을 고칠 때마다 이 파일을 다시 읽어요. {
+  page: '/menu'
+}
+ GET /menu 500 in 1204ms (next.js: 1104ms, application-code: 100ms)
+[browser] Uncaught Error: DATABASE_URL이 없어요. .env.local을 확인하세요.
+    at <unknown> (lib/db.ts:7:9)
+   5 |
+   6 | if (!connectionString) {
+>  7 |   throw new Error("DATABASE_URL이 없어요. .env.local을 확인하세요.");
+     |         ^
+   8 | }
+   9 |
+  10 | // dev 서버는 파일을 고칠 때마다 이 파일을 다시 읽어요.
+  Reload env: .env.local
+DB에서 메뉴를 읽어요
+ Cache  DB에서 메뉴를 읽어요
+파이썬 서버에 공지를 물어요
+ Cache  파이썬 서버에 공지를 물어요
+ GET /menu 200 in 382ms (next.js: 19ms, application-code: 362ms)
+ Cache  DB에서 메뉴를 읽어요
+ Cache  파이썬 서버에 공지를 물어요
+ Cache  DB에서 메뉴를 읽어요
+ Cache  파이썬 서버에 공지를 물어요
+[browser] Image with src "/images/latte.jpg" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading
+[browser] Image with src "/images/americano.jpg" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading
+  Reload env: .env.local
+ Cache  DB에서 메뉴를 읽어요
+ GET /admin 200 in 200ms (next.js: 72ms, application-code: 128ms)
+ GET /api/orders 200 in 127ms (next.js: 78ms, application-code: 48ms)
+ Cache  DB에서 메뉴를 읽어요
+ GET /admin 200 in 55ms (next.js: 1.9ms, application-code: 53ms)
+DB에서 메뉴를 읽어요
+ Cache  DB에서 메뉴를 읽어요
+ POST /admin 200 in 86ms (next.js: 1.6ms, application-code: 84ms)
+  └─ ƒ toggleSoldOut(3) in 19ms app/admin/actions.ts
+[?25h
