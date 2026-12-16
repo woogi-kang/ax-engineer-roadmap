@@ -1,34 +1,31 @@
 // 정적 빌드 결과(out/)를 기반으로 기술 SEO 점수와 키워드별 검색 노출 준비도(0~100점)를 계산해요.
 import fs from "node:fs";
 import path from "node:path";
+import { parse } from "parse5";
 
 const SITE = path.resolve(import.meta.dirname, "..");
 const OUT = path.join(SITE, "out");
 const ORIGIN = "https://axroadmap.com";
-const SKIP_DIRS = new Set(["404", "_not-found", "decks", "tips/harness"]);
 
-function stripHtml(html) {
-  return html
-    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ")
-    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ")
-    .replace(/<[^>]+>/g, " ")
-    .replace(/&nbsp;/g, " ")
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/\s+/g, " ")
-    .trim();
+function attr(node, name) {
+  return node.attrs?.find((a) => a.name === name)?.value ?? "";
 }
 
-function decodeEntities(s) {
-  return (s ?? "")
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&#x27;/g, "'")
-    .replace(/&#39;/g, "'");
+function collectText(node, skipTags = new Set(["script", "style"])) {
+  if (!node) return "";
+  if (node.nodeName === "#text") return node.value ?? "";
+  if (node.tagName && skipTags.has(node.tagName)) return "";
+  let out = "";
+  for (const child of node.childNodes ?? []) {
+    const part = collectText(child, skipTags);
+    if (part) out += (out ? " " : "") + part;
+  }
+  return out;
+}
+
+function walk(node, visit) {
+  visit(node);
+  for (const child of node.childNodes ?? []) walk(child, visit);
 }
 
 function loadPages() {
@@ -44,28 +41,56 @@ function loadPages() {
     const route = rel === "index.html" ? "/" : `/${rel.replace(/\/index\.html$/, "/")}`;
     if (route === "/tips/harness/") continue;
 
-    const raw = fs.readFileSync(path.join(OUT, rel), "utf8");
-    const title = decodeEntities(/<title>([^<]*)<\/title>/i.exec(raw)?.[1] ?? "");
-    const description = decodeEntities(/<meta\s+name="description"\s+content="([^"]*)"/i.exec(raw)?.[1] ?? "");
-    const keywords = decodeEntities(/<meta\s+name="keywords"\s+content="([^"]*)"/i.exec(raw)?.[1] ?? "");
-    const canonical = /<link\s+rel="canonical"\s+href="([^"]*)"/i.exec(raw)?.[1] ?? "";
-    const ogTitle = /<meta\s+property="og:title"\s+content="([^"]*)"/i.exec(raw)?.[1] ?? "";
-    const ogImage = /<meta\s+property="og:image"\s+content="([^"]*)"/i.exec(raw)?.[1] ?? "";
-    const twitterCard = /<meta\s+name="twitter:card"\s+content="([^"]*)"/i.exec(raw)?.[1] ?? "";
-    const mainHtml = /<main\b[^>]*>([\s\S]*?)<\/main>/i.exec(raw)?.[1] ?? "";
-    const h1 = stripHtml(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i.exec(mainHtml)?.[1] ?? "");
-    const body = stripHtml(mainHtml);
+    const doc = parse(fs.readFileSync(path.join(OUT, rel), "utf8"));
+    let title = "";
+    let description = "";
+    let keywords = "";
+    let canonical = "";
+    let ogTitle = "";
+    let ogImage = "";
+    let twitterCard = "";
+    let mainNode = null;
     const jsonLdTypes = [];
-    for (const [, block] of raw.matchAll(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/gi)) {
-      try {
-        const parsed = JSON.parse(block);
-        if (Array.isArray(parsed["@graph"])) {
-          for (const node of parsed["@graph"]) if (node["@type"]) jsonLdTypes.push(node["@type"]);
-        } else if (parsed["@type"]) {
-          jsonLdTypes.push(parsed["@type"]);
+
+    walk(doc, (node) => {
+      if (node.tagName === "title" && !title) {
+        title = collectText(node, new Set()).trim();
+      } else if (node.tagName === "meta") {
+        const name = attr(node, "name").toLowerCase();
+        const prop = attr(node, "property").toLowerCase();
+        const content = attr(node, "content");
+        if (name === "description") description = content;
+        else if (name === "keywords") keywords = content;
+        else if (name === "twitter:card") twitterCard = content;
+        else if (prop === "og:title") ogTitle = content;
+        else if (prop === "og:image") ogImage = content;
+      } else if (node.tagName === "link" && attr(node, "rel").toLowerCase() === "canonical") {
+        canonical = attr(node, "href");
+      } else if (node.tagName === "main" && !mainNode) {
+        mainNode = node;
+      } else if (node.tagName === "script" && attr(node, "type").toLowerCase() === "application/ld+json") {
+        const raw = collectText(node, new Set());
+        try {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed["@graph"])) {
+            for (const item of parsed["@graph"]) if (item["@type"]) jsonLdTypes.push(item["@type"]);
+          } else if (parsed["@type"]) {
+            jsonLdTypes.push(parsed["@type"]);
+          }
+        } catch {}
+      }
+    });
+
+    let h1 = "";
+    if (mainNode) {
+      walk(mainNode, (node) => {
+        if (node.tagName === "h1" && !h1) {
+          h1 = collectText(node).replace(/\s+/g, " ").trim();
         }
-      } catch {}
+      });
     }
+    const body = mainNode ? collectText(mainNode).replace(/\s+/g, " ").trim() : "";
+
     pages.push({
       route,
       title,
@@ -128,7 +153,6 @@ function tokenMatchRatio(text, tokens) {
 const pages = loadPages();
 const byRoute = new Map(pages.map((p) => [p.route, p]));
 
-// 1. 기술 SEO 종합 점수 (100점 만점)
 const hasSitemap = fs.existsSync(path.join(OUT, "sitemap.xml"));
 const hasFeed = fs.existsSync(path.join(OUT, "feed.xml"));
 const hasHeaders = fs.existsSync(path.join(OUT, "_headers"));
@@ -159,7 +183,6 @@ for (const b of techBreakdown) {
 }
 console.log(`총점: ${techTotal} / 100 (대상 페이지 ${pages.length}개, 고유 title ${uniqueTitles}개, 고유 description ${uniqueDescs}개)\n`);
 
-// 2. 키워드별 검색 노출 준비도 점수 (100점 만점)
 console.log("=== 2. 키워드별 검색 노출 준비도 (0~100점) ===");
 const results = [];
 for (const kw of KEYWORDS) {
