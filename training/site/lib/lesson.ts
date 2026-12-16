@@ -28,6 +28,8 @@ const svg = (paths: string[], cls: string): Element =>
 const COPY = ["M8 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z", "M4 16V8a2 2 0 0 1 2-2"];
 const CHECK = ["M20 6 9 17l-5-5"];
 const FLOW_ARROW = ["M5 12h14", "m13 6 6 6-6 6"];
+const FLOW_ARROW_DOWN = ["M12 5v14", "m6 13 6 6 6-6"];
+const FLOW_ARROW_UP = ["M12 19V5", "m6 11 6-6 6 6"];
 
 function charWidth(ch: string) {
   const cp = ch.codePointAt(0) ?? 0;
@@ -46,22 +48,158 @@ function sliceByWidth(line: string, startW: number, endW: number) {
   return out.trim();
 }
 
-/** 다열 가로 흐름도(예: `단계1 ───── 단계2 ───── 단계3`)를 카드 목록으로 파싱해요. */
-function parseFlowDiagram(text: string): { title: string; body: string[] }[] | null {
+type FlowStep = {
+  title: string;
+  body: string[];
+  edgeLabel?: string;
+  dir?: "next" | "up";
+  muted?: boolean;
+};
+
+type ParsedFlow = {
+  layout: "row" | "col";
+  steps: FlowStep[];
+};
+
+const H_ARROW_RE = /\s*(?:─+([^─▶\n]*?)─+▶|─+▶|→)\s*/g;
+
+function splitHorizontalLine(line: string): FlowStep[] | null {
+  const matches = [...line.matchAll(H_ARROW_RE)];
+  if (matches.length < 1 || matches.length > 5) return null;
+  const steps: FlowStep[] = [];
+  let cursor = 0;
+  let pendingEdge = "";
+  for (const m of matches) {
+    const idx = m.index ?? 0;
+    const part = line.slice(cursor, idx).trim();
+    if (!part) return null;
+    steps.push({ title: part, body: [], ...(pendingEdge ? { edgeLabel: pendingEdge } : {}) });
+    pendingEdge = (m[1] ?? "").trim();
+    cursor = idx + m[0].length;
+  }
+  const tail = line.slice(cursor).trim();
+  if (!tail) return null;
+  steps.push({ title: tail, body: [], ...(pendingEdge ? { edgeLabel: pendingEdge } : {}) });
+  return steps;
+}
+
+/** 세로 흐름도(│, ▼, ▲로 이어진 단계)를 세로 카드 흐름으로 파싱해요. */
+function parseVerticalFlow(lines: string[]): ParsedFlow | null {
+  if (!lines.some((l) => /^\s*▼(?:\s|$)/.test(l))) return null;
+  if (lines.some((l) => /[┌┐└┘┬┴┼╭╮╰╯]/.test(l))) return null;
+
+  const steps: FlowStep[] = [];
+  let currentLines: string[] = [];
+  let pendingEdge: string[] = [];
+  let nextDir: "next" | "up" = "next";
+
+  const flushCurrent = () => {
+    const cleaned = currentLines.map((l) => l.trim()).filter(Boolean);
+    if (!cleaned.length) {
+      currentLines = [];
+      return;
+    }
+    const first = cleaned[0];
+    const rest = cleaned.slice(1);
+    const edgeText = pendingEdge.join(" · ").trim();
+    // 첫 줄이 `A ──라벨──▶ B` 형태면 A와 B를 순서대로 분리해 연결해요.
+    const hSteps = splitHorizontalLine(first);
+    if (hSteps && hSteps.length === 2 && !first.includes("··")) {
+      steps.push({
+        title: hSteps[0].title,
+        body: [],
+        ...(edgeText ? { edgeLabel: edgeText } : {}),
+        dir: nextDir,
+      });
+      steps.push({
+        title: hSteps[1].title,
+        body: rest,
+        ...(hSteps[1].edgeLabel ? { edgeLabel: hSteps[1].edgeLabel } : {}),
+        dir: "next",
+      });
+    } else {
+      const isMuted = first.includes("··") || first.includes("쓰지 않아요") || first.includes("막아서");
+      const normalizedTitle = first.replace(/\s*·{2,}\s*/g, " · ").replace(/\s{2,}/g, " — ");
+      steps.push({
+        title: normalizedTitle,
+        body: rest.map((r) => r.replace(/\s{2,}/g, " — ")),
+        ...(edgeText ? { edgeLabel: edgeText } : {}),
+        dir: nextDir,
+        muted: isMuted,
+      });
+    }
+    currentLines = [];
+    pendingEdge = [];
+    nextDir = "next";
+  };
+
+  for (const raw of lines) {
+    const trimmed = raw.trim();
+    if (!trimmed) continue;
+    const pipeOnly = trimmed.match(/^│\s*(.*)$/);
+    if (pipeOnly) {
+      flushCurrent();
+      if (pipeOnly[1]) pendingEdge.push(pipeOnly[1].trim());
+      continue;
+    }
+    const downOnly = trimmed.match(/^▼\s*(.*)$/);
+    if (downOnly) {
+      flushCurrent();
+      if (downOnly[1]) pendingEdge.push(downOnly[1].trim());
+      nextDir = "next";
+      continue;
+    }
+    const upOnly = trimmed.match(/^▲\s*(.*)$/);
+    if (upOnly) {
+      flushCurrent();
+      if (upOnly[1]) pendingEdge.push(upOnly[1].trim());
+      nextDir = "up";
+      continue;
+    }
+    currentLines.push(raw);
+  }
+  flushCurrent();
+
+  if (steps.length < 2 || steps.length > 7) return null;
+  return { layout: "col", steps };
+}
+
+/** 다열 가로 흐름도, 단일 행 화살표 흐름, 트리 부착 가로 흐름, 세로 흐름도를 카드 목록으로 파싱해요. */
+function parseFlowDiagram(text: string): ParsedFlow | null {
   const lines = text.replace(/\n+$/, "").split("\n");
-  if (lines.length === 0 || lines.length > 10) return null;
-  // 박스 테두리나 세로 분기가 있는 복잡한 도식은 원문 <pre>를 유지해요.
+  if (lines.length === 0 || lines.length > 14) return null;
+
+  // 1) 세로 흐름도 (│, ▼, ▲ 기반 — 29-docker-basics, 72-js-json, 87-react-lists, 114-supabase-database 등)
+  const vFlow = parseVerticalFlow(lines);
+  if (vFlow) return vFlow;
+
+  // 2) 첫 줄이 가로 흐름이고 아래에 트리 항목(├─ / └─)이 붙는 구조 (예: 113-supabase-intro)
+  if (
+    lines.length >= 2 &&
+    lines.slice(1).every((l) => /^\s*[├└]─\s+/.test(l))
+  ) {
+    const firstSteps = splitHorizontalLine(lines[0]);
+    if (firstSteps && firstSteps.length >= 2) {
+      const subItems = lines
+        .slice(1)
+        .map((l) => l.replace(/^\s*[├└]─\s+/, "").replace(/\s{2,}/g, " — ").trim());
+      firstSteps[firstSteps.length - 1].body.push(...subItems);
+      return { layout: "row", steps: firstSteps };
+    }
+  }
+
+  // 박스 테두리나 세로 분기가 있는 복잡한 2D 도식은 원문 <pre>를 유지해요.
   if (/[┌┐└┘├┤┬┴┼│┃╭╮╰╯▼▲]/.test(text)) return null;
 
-  // 단일 행 화살표 흐름 (예: A → B → C)
-  if (lines.length === 1 && /\s*(?:──+▶?|→)\s*/.test(lines[0])) {
-    const parts = lines[0].split(/\s*(?:──+▶?|→)\s*/).map((s) => s.trim()).filter(Boolean);
-    if (parts.length >= 2 && parts.length <= 5) return parts.map((title) => ({ title, body: [] }));
+  // 3) 단일 행 화살표 흐름 (예: A ──라벨──▶ B ──▶ C 또는 A ─▶ B ─▶ C)
+  if (lines.length === 1) {
+    const single = splitHorizontalLine(lines[0]);
+    if (single) return { layout: "row", steps: single };
     return null;
   }
 
-  // 다열 흐름: `───` 또는 `──▶` 연결선이 있는 줄에서 컬럼 경계를 찾아요.
-  const connIdx = lines.findIndex((l) => /─{3,}▶?/.test(l));
+  // 4) 다열 가로 흐름: `───` 또는 `──▶` 연결선이 있는 줄에서 컬럼 경계를 찾아요.
+  const connIdx = lines.findIndex((l) => /─{2,}▶?|─▶/.test(l));
   if (connIdx === -1) return null;
   const connLine = lines[connIdx];
   const cuts: [number, number][] = [];
@@ -75,7 +213,7 @@ function parseFlowDiagram(text: string): { title: string; body: string[] }[] | n
         w += charWidth(chars[i]);
         i++;
       }
-      if (w - startW >= 3) cuts.push([startW, w]);
+      if (w - startW >= 2) cuts.push([startW, w]);
     } else {
       w += charWidth(chars[i]);
       i++;
@@ -97,7 +235,10 @@ function parseFlowDiagram(text: string): { title: string; body: string[] }[] | n
       .filter(Boolean),
   );
   if (cols.some((c) => c.length === 0)) return null;
-  return cols.map(([title, ...body]) => ({ title, body }));
+  return {
+    layout: "row",
+    steps: cols.map(([title, ...body]) => ({ title, body })),
+  };
 }
 export const copyButton = (label = "코드 복사", withText = false) =>
   h(
@@ -113,7 +254,7 @@ const LANG: Record<string, string> = { bash: "터미널", sh: "터미널", shell
 /** 언어 표시가 없는 칸이 무엇인지: 서버·에러 로그, 터미널 기록, 폴더 구조, 흐름도, 출력 순으로 나눠요. */
 function plainKind(code: Element | undefined): { label: string; cls: string[]; copy?: boolean } {
   const text = code ? toString(code) : "";
-  if (/(?:^|\n)\s*(?:GET|POST|PUT|PATCH|DELETE|HEAD)\s+\/\S*\s+\d{3}\b|^[⨯✓]\s|\b(?:Error|TypeError|SyntaxError|ReferenceError):|\bat\s+\S+\s+\([^)]+:\d+:\d+\)|digest:\s*['"]|(?:^|\n)\s*└\s*ƒ\s/m.test(text)) {
+  if (/(?:^|\n)\s*(?:GET|POST|PUT|PATCH|DELETE|HEAD)\s+\/\S*\s+\d{3}\b|^[⨯✓]\s|\b(?:Error|TypeError|SyntaxError|ReferenceError):|\bat\s+\S+\s+\([^)]+:\d+:\d+\)|digest:\s*['"]|(?:^|\n)\s*└\s*ƒ\s|(?:^|\n)\s*▲\s+Next\.js\b|(?:^|\n)\s*Route\s+\(app\)|(?:^|\n)>\s+\S+@\S+\s+\w+|(?:^|\n)\s*⚠\s+eslint\(|╭─\[[^\]]+:\d+:\d+\]/m.test(text)) {
     return { label: "터미널 출력", cls: ["cb", "term"], copy: false };
   }
   if (sessionLang(text)) return { label: "터미널 기록", cls: ["cb", "term"], copy: true };
@@ -225,20 +366,38 @@ export function rehypeLesson() {
           const dots = clsList.includes("cb-shell") || clsList.includes("term") ? [h("span", "cb-dots", [h("i", null), h("i", null), h("i", null)], { ariaHidden: "true" })] : [];
           const headItems: ElementContent[] = [...dots, h("span", "cb-l", [t(kind.label)])];
           if (kind.copy !== false) headItems.push(copyButton("코드 복사", true));
-          const flowSteps = kind.label === "흐름도" ? parseFlowDiagram(text) : null;
-          const bodyEl: ElementContent = flowSteps
+          const parsedFlow = kind.label === "흐름도" ? parseFlowDiagram(text) : null;
+          const bodyEl: ElementContent = parsedFlow
             ? h(
                 "ol",
-                "cb-flow",
-                flowSteps.flatMap((step, idx) => {
-                  const card = h("li", "cb-fstep", [
-                    h("span", "cb-fno", [t(String(idx + 1))]),
+                parsedFlow.layout === "col" ? ["cb-flow", "cb-flow-v"] : "cb-flow",
+                parsedFlow.steps.flatMap((step, idx) => {
+                  const isCol = parsedFlow.layout === "col";
+                  const arrowSvg = !isCol
+                    ? FLOW_ARROW
+                    : step.dir === "up"
+                      ? FLOW_ARROW_UP
+                      : FLOW_ARROW_DOWN;
+                  const conn =
+                    idx > 0
+                      ? [
+                          h(
+                            "li",
+                            step.dir === "up" ? ["cb-farr", "cb-farr-up"] : "cb-farr",
+                            [
+                              svg(arrowSvg, "i-arr"),
+                              ...(step.edgeLabel ? [h("span", "cb-flbl", [t(step.edgeLabel)])] : []),
+                            ],
+                            { ariaHidden: step.edgeLabel ? undefined : "true" },
+                          ),
+                        ]
+                      : [];
+                  const card = h("li", step.muted ? ["cb-fstep", "cb-fstep-muted"] : "cb-fstep", [
+                    h("span", "cb-fno", [t(step.muted ? "×" : String(idx + 1))]),
                     h("strong", "cb-ft", [t(step.title)]),
                     ...(step.body.length ? [h("div", "cb-fb", step.body.map((line) => h("p", null, [t(line)])))] : []),
                   ]);
-                  return idx < flowSteps.length - 1
-                    ? [card, h("li", "cb-farr", [svg(FLOW_ARROW, "i-arr")], { ariaHidden: "true" })]
-                    : [card];
+                  return [...conn, card];
                 }),
               )
             : c;

@@ -74,6 +74,17 @@
           "logo": "nextjs"
         }
       ]
+    },
+    {
+      "id": "backend",
+      "title": "백엔드",
+      "summary": "데이터 저장, 로그인, 파일 보관을 서버 없이 붙여요.",
+      "courses": [
+        {
+          "stage": 11,
+          "logo": "supabase"
+        }
+      ]
     }
   ],
   "stages": [
@@ -277,6 +288,10 @@
     "109-next-zustand": "메뉴 줄과 카드가 장바구니 하나를 같이 써요",
     "110-next-tanstack-query": "주문 현황을 새로 고침 없이 최신으로 보여 줘요",
     "111-next-query-mutation": "주문을 완료로 바꾸고 첫 화면부터 채워요",
-    "112-next-cafe-order": "검색부터 주문 완료까지 카페 앱을 이어 봐요"
+    "112-next-cafe-order": "검색부터 주문 완료까지 카페 앱을 이어 봐요",
+    "113-supabase-intro": "next-cafe 프로젝트를 만들고 연결 값을 정리해요",
+    "114-supabase-database": "메뉴를 Postgres 표로 옮기고 pg로 읽고 써요",
+    "115-supabase-auth": "로그인한 손님이 자기 주문만 보게 해요",
+    "116-supabase-storage": "메뉴 사진과 영수증을 Storage 버킷에 올리고 열어요"
   }
 }

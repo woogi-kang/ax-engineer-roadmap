@@ -1,0 +1,273 @@
+# 116 · Supabase 4: Storage
+
+> 112에서 `/admin`으로 추가한 메뉴는 사진이 늘 `/images/new.jpg`였어요. `public` 폴더에 사진을 더 넣어도 켜 둔 서버는 그 파일을 모르고, 배포한 사이트라면 사진 한 장마다 다시 배포해야 해요. 이번에는 사진과 영수증 같은 파일을 Supabase Storage의 버킷에 두고, 표에는 그 주소만 적어요. 역할은 115까지와 같아요. 표 읽기와 쓰기는 서버에서 pg로 하고, 파일은 supabase-js의 Storage로 로그인 세션을 실어 올려요. 그래서 `storage.objects`의 정책이 실제로 열고 막아요. 실습은 115에서 이어 쓰는 `~/next-cafe`와 로컬 Supabase(`npx supabase start`)로 해요.
+
+<!-- curriculum:top -->
+
+| 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
+| --- | --- | --- |
+| [브라우저로 열기](https://axroadmap.com/decks/116-supabase-storage/supabase-storage-slides.html) · [PDF 받기](https://axroadmap.com/decks/116-supabase-storage/supabase-storage-slides.pdf) | [115 · Supabase 3: 로그인과 내 주문](../115-supabase-auth) | 준비 중 |
+
+<!-- /curriculum:top -->
+
+## 학습 목표
+
+- `public` 폴더에 사진을 더 넣는 방법이 왜 사장님 화면에서 쓸 수 없는지 설명할 수 있어요.
+- 공개 버킷(`menu-images`)과 비공개 버킷(`receipts`)을 만들고 차이를 말할 수 있어요.
+- `db/storage.sql`의 정책 세 개가 각각 무엇을 누구에게 여는지 읽을 수 있어요.
+- `/admin` 폼에서 고른 사진을 `upload`로 올리고, `getPublicUrl`로 받은 주소를 `addMenu`의 세 번째 인자로 넘겨 pg로 `menus.image`에 적을 수 있어요.
+- `next.config.ts`의 `images.remotePatterns`에 Storage 주소를 허락할 수 있어요.
+- 영수증을 첫 폴더가 내 아이디인 경로로 올리고, `createSignedUrl(경로, 60)`으로 60초 동안만 열리는 주소를 만들 수 있어요.
+- 표는 서버 코드가 지키고 파일은 Storage 정책이 지킨다는 역할 나누기를 실제 요청으로 보여 줄 수 있어요.
+- `new row violates row-level security policy`, `Invalid key`, `The resource already exists`, `Body exceeded 1 MB limit.`을 읽고 고칠 수 있어요.
+
+## 시작하기 전에
+
+- 115의 끝 상태를 써요. `~/next-cafe`의 `data/menus.ts`와 `data/orders.ts`는 `lib/db.ts`의 pg로 표를 읽고 써요. `lib/supabase/server.ts`, 맨 위 `proxy.ts`, `/login`, `/my-orders`가 있고, 테스트 계정 `a@example.com`, `b@example.com`이 있어요.
+- `.env.local`의 `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `DATABASE_URL`은 102에서 배운 대로 둬요. 배포한 사이트는 103에서 넣은 Vercel 환경 변수를 그대로 써요.
+- 폼은 104의 Server Action과 105의 `useActionState`를 그대로 써요.
+- 올릴 사진을 하나 준비해요. 1MB보다 작은 사진으로 시작하고, 큰 사진은 5파트에서 따로 해 봐요.
+- 다루지 않아요: 사진 크기 바꾸기(Image Transformations), 큰 파일 나눠 올리기, 브라우저에서 바로 올리기, 지운 메뉴의 사진 정리, `/admin` 화면의 로그인 확인.
+
+## 구성
+
+| 파트 | 쪽 | 내용 |
+| --- | --- | --- |
+| 들어가기 | 1~2 | 표지, 순서 |
+| 1 · 왜 필요한가 | 3~5 | 112의 메뉴 추가는 사진이 늘 `new.jpg`, 켜 둔 서버에 넣은 `public` 사진은 404, 표는 pg로 쓰고 파일은 supabase-js로 Storage에 올리는 큰 그림 |
+| 2 · 가장 작은 예제 | 6~12 | `menu-images`를 Public으로, `receipts`는 Public을 끄고 만들기, `/admin` 폼의 사진 칸, `createMenu`의 `upload`, 정책이 없을 때 막히는 장면, `db/storage.sql`의 첫 정책, 다시 올려서 생긴 `storage.objects` 한 줄 |
+| 3 · 하나씩 보기 | 13~24 | 로그아웃하고 올리면(예측 문제), 코드가 짓는 파일 이름, `getPublicUrl`은 주소 글자만, `addMenu`의 세 번째 인자, `remotePatterns`, `/menu`의 새 사진, 영수증 정책과 `uploadReceipt`, 60초 서명 주소, 60초 뒤 닫히는 주소, b 계정이 못 여는 a의 영수증 |
+| 4 · 비교 | 25~26 | 공개 버킷과 비공개 버킷, 표는 서버 코드가 지키고 파일은 Storage 정책이 지켜요 |
+| 5 · 오류와 함정 | 27~31 | 한글 파일 이름의 `Invalid key`, 같은 이름의 `already exists`, 확장자 없는 한글 이름, 1MB 넘는 사진, `bodySizeLimit` |
+| 6 · 실제 상황 | 32~34 | 사장님이 사진과 함께 메뉴 올리기, 손님이 영수증을 올리고 1분 안에 열기, 클라우드 프로젝트에서 달라지는 것 |
+| 정리 | 35~37 | 막혔을 때 보는 표, 언제 쓰는지, 한 장 요약 |
+
+## 핵심 개념
+
+```
+브라우저 ──사진 파일──▶ Next 서버 (createMenu)
+                          │
+                          ├── supabase-js · upload ──▶ Storage 버킷 menu-images
+                          │                              (storage.objects 정책이 열고 막아요)
+                          └── pg · insert ───────────▶ menus 표의 image 칸 (주소 글자)
+
+/menu ── next/image ──▶ menus.image의 공개 주소로 Storage에서 사진을 받아요
+```
+
+- 버킷은 파일을 담는 곳이에요. 공개 버킷의 파일은 주소만 알면 누구나 열어요. 비공개 버킷의 파일은 정책이 허락한 사람이 만든 서명 주소로만 열려요.
+- 올린 파일 하나하나는 `storage.objects` 표의 한 줄이고, 이 표에는 RLS가 켜져 있어요. 버킷만 만들고 정책이 없으면 로그인해도 올리기가 막혀요.
+- `menus`와 `orders` 표에는 정책을 만들지 않아요. 서버가 pg(`postgres` 역할)로 쓰니 권한은 서버 코드가 확인해요. Storage는 supabase-js가 로그인 세션으로 요청하니 정책이 실제로 지켜요.
+
+```ts
+// app/admin/actions.ts (createMenu 가운데)
+const photo = formData.get("photo");
+if (photo instanceof File && photo.size > 0) {
+  const supabase = await createClient();
+  // 파일 이름은 코드가 정해요. 올린 시각 + 원래 확장자.
+  const ext = photo.name.split(".").pop();
+  const path = `${Date.now()}.${ext}`;
+  const { error } = await supabase.storage
+    .from("menu-images")
+    .upload(path, photo);
+  if (error) {
+    return { message: `사진을 못 올렸어요: ${error.message}`, values };
+  }
+  image = supabase.storage.from("menu-images").getPublicUrl(path).data
+    .publicUrl;
+}
+
+const menu = await addMenu(result.data.name, result.data.price, image);
+```
+
+- `getPublicUrl`에는 `await`가 없어요. 서버에 묻지 않고 프로젝트 주소, `storage/v1/object/public`, 버킷 이름, 경로를 이어 붙인 글자예요. 없는 파일 이름을 줘도 주소가 나와요.
+- `addMenu(name, price, image = "/images/new.jpg")`는 112부터 쓰던 함수예요. 사진을 고르지 않으면 기본값이 들어가고, 고르면 Storage 주소가 `insert into menus (name, price, image)`로 들어가요.
+
+```ts
+// next.config.ts (images 부분)
+images: {
+  remotePatterns: [
+    { protocol: "https", hostname: "raw.githubusercontent.com", pathname: "/woogi-kang/**" },
+    // Supabase Storage 공개 버킷의 사진
+    new URL(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/**`),
+  ],
+},
+```
+
+```sql
+-- db/storage.sql
+create policy "로그인하면 메뉴 사진을 올려요"
+on storage.objects for insert to authenticated
+with check (bucket_id = 'menu-images');
+
+create policy "내 폴더에만 영수증을 올려요"
+on storage.objects for insert to authenticated
+with check (
+  bucket_id = 'receipts'
+  and (storage.foldername(name))[1] = (select auth.uid())::text
+);
+create policy "내 폴더 영수증만 봐요"
+on storage.objects for select to authenticated
+using (
+  bucket_id = 'receipts'
+  and (storage.foldername(name))[1] = (select auth.uid())::text
+);
+```
+
+- 영수증 경로는 `<내 아이디>/<올린 시각>.<확장자>`예요. `uploadReceipt`는 아이디를 폼이 아니라 `getClaims()`의 `sub`에서 꺼내요. `storage.foldername(name)`은 경로를 폴더 이름의 배열로 나누고, PostgreSQL 배열은 1부터 세서 `[1]`이 첫 폴더예요.
+- `Receipts`는 `list(userId)`로 내 폴더의 파일을 읽고, 파일마다 `createSignedUrl(경로, 60)`으로 주소를 만들어요. 주소 끝의 `token`에는 `url`, `scope`, `iat`, `exp`가 들어 있고 `exp`와 `iat`의 차이가 60초예요.
+
+## 실습
+
+1. 대시보드 Storage에서 New bucket을 눌러 `menu-images`를 만들고 Public bucket을 켜요. 같은 방법으로 `receipts`를 만들되 Public bucket은 꺼 둬요. 로컬 스택에서는 Studio(`http://127.0.0.1:54323`, 포트는 `npx supabase status`로 확인)의 같은 화면에서 만들어요.
+
+```
+     id      |    name     | public
+-------------+-------------+--------
+ menu-images | menu-images | t
+ receipts    | receipts    | f
+```
+
+2. `/admin` 폼에 사진 칸(`components/MenuForm.tsx`)과 `createMenu`의 올리기 코드를 넣고, 로그인한 채로 바닐라 라떼와 사진을 골라 메뉴 추가를 눌러요. 정책이 없어서 이렇게 막혀요. 메뉴 줄도 들어가지 않아요.
+
+```
+사진을 못 올렸어요: new row violates row-level security policy
+```
+
+3. `db/storage.sql`을 SQL Editor에 붙여 넣고 Run을 눌러요. `CREATE POLICY`가 세 번 나와요. 다시 올리면 "바닐라 라떼 메뉴를 추가했어요"가 나오고 `storage.objects`에 한 줄이 생겨요.
+
+```
+  bucket_id  |       name        |               owner_id
+-------------+-------------------+--------------------------------------
+ menu-images | 1797311946943.jpg | c9c2b1e7-ab3c-4453-9655-e463384b1ce4
+```
+
+4. 로그아웃하고 `/admin`에서 같은 사진을 올려 봐요. 화면은 열리지만 Storage가 2번과 같은 문장으로 막아요. 로그인 쿠키가 없으면 supabase-js는 `anon` 역할로 요청하고, 정책은 `authenticated`에게만 열려 있어요.
+5. 공개 주소를 로그인 없이 열어 봐요.
+
+```bash
+curl -s -o /dev/null -w "%{http_code} %{content_type} %{size_download}\n" "<menus.image의 주소>"
+```
+
+```
+200 image/jpeg 29594
+```
+
+6. `next.config.ts`에 `remotePatterns` 줄을 더하고 `/menu`를 열어요. 저장하면 개발 서버가 스스로 다시 켜져요. 이 줄이 없으면 "메뉴를 불러오지 못했어요" 화면과 함께 개발 서버에 이 문장이 찍혀요.
+
+```
+Invalid src prop (…/storage/v1/object/public/menu-images/1797311946943.jpg) on `next/image`, hostname "127.0.0.1" is not configured under images in your `next.config.js`
+```
+
+7. `/my-orders`에 영수증 칸(`ReceiptForm`, `Receipts`, `uploadReceipt`)을 넣고 a로 로그인해서 영수증을 올려요. 링크를 눌러 열고, 1분이 지난 뒤 같은 링크를 다시 열어 봐요.
+
+```
+200 image/png 22897
+```
+
+```
+{"statusCode":"400","error":"InvalidJWT","message":"\"exp\" claim timestamp check failed","code":"InvalidJWT"}
+```
+
+8. `/my-orders`를 새로고침하면 새 주소가 만들어져서 다시 열려요. b로 로그인하면 영수증 목록이 비어 있어요. b가 a의 경로로 주소를 만들거나 올리려 하면 정책이 막아요.
+
+```
+createSignedUrl: error Object not found
+list: []
+upload: error new row violates row-level security policy
+```
+
+## 명령어 요약
+
+| 명령 | 하는 일 |
+| --- | --- |
+| `supabase.storage.from("menu-images").upload(path, photo)` | 버킷에 파일을 올려요 |
+| `supabase.storage.from("menu-images").getPublicUrl(path).data.publicUrl` | 공개 버킷 파일의 주소 글자를 만들어요 |
+| `addMenu(name, price, image)` | 사진 주소를 pg로 `menus.image`에 적어요 |
+| `supabase.storage.from("receipts").list(userId)` | 내 폴더의 파일 목록을 받아요 |
+| `supabase.storage.from("receipts").createSignedUrl(path, 60)` | 60초 동안 열리는 주소를 만들어요 |
+| `create policy … on storage.objects for insert to authenticated` | 로그인한 사람에게 올리기를 열어요 |
+| `(storage.foldername(name))[1] = (select auth.uid())::text` | 첫 폴더가 내 아이디인 파일만 허락해요 |
+| `new URL(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/**`)` | `next/image`에 공개 버킷 주소를 허락해요 |
+| `experimental: { serverActions: { bodySizeLimit: "5mb" } }` | Server Action이 받는 폼 크기 한도를 올려요 |
+
+## 문제 해결
+
+| 메시지 | 원인 | 해결 |
+| --- | --- | --- |
+| `사진을 못 올렸어요: new row violates row-level security policy` | `storage.objects`에 정책이 없거나, 로그아웃 상태예요 | `db/storage.sql`을 실행하고 로그인해서 올려요 |
+| `upload: error new row violates row-level security policy` (영수증) | 경로의 첫 폴더가 내 아이디가 아니에요 | 경로를 `getClaims()`의 `sub`로 시작해요 |
+| `Invalid key: 라떼 사진.jpg` | 경로에 한글이 있어요. 빈칸만 있는 이름(`my photo.jpg`)은 올라가요 | 이름은 코드가 지어요(`Date.now()`와 확장자) |
+| `Invalid key: 1797312109079.바닐라` | 확장자 없는 한글 이름이라 `split(".").pop()`이 이름 전체를 돌려줘요 | 확장자가 있는 파일을 골라요 |
+| `The resource already exists` | 같은 경로의 파일이 이미 있어요 | 올릴 때마다 새 이름을 써요 |
+| `Error: Body exceeded 1 MB limit.`, `POST /admin 500` | Server Action은 기본 1MB까지 받아요. 사진은 Storage에 닿지도 못해요 | 사진을 줄이거나 `bodySizeLimit`을 올려요 |
+| `hostname "…" is not configured under images` | `remotePatterns`에 Storage 주소가 없거나, 배포한 곳에 `NEXT_PUBLIC_SUPABASE_URL`이 없어요 | `next.config.ts`와 환경 변수를 확인해요 |
+| `"exp" claim timestamp check failed` | 서명 주소의 60초가 지났어요 | `/my-orders`를 새로고침해 새 주소를 받아요 |
+| `Object not found` | 경로가 틀렸거나, 남의 폴더라 select 정책이 막았어요 | 내 폴더의 파일인지 확인해요 |
+| `Bucket not found` (HTTP 400) | 비공개 버킷 파일을 공개 주소로 열었어요 | `createSignedUrl`을 써요 |
+
+## 강사용
+
+<details>
+<summary>파일 구조와 다시 만드는 법</summary>
+
+```
+slides/
+  deck.json          장 순서와 파트 구분
+  *.html             한 장에 한 파일 (1920x1080, 발표자 노트는 <aside>)
+tools/
+  pages/s115/        115 끝 모양의 파일 (git show s115:<파일>)
+  pages/s116/        116 끝 모양의 파일 (git show s116:<파일>)
+  pages/detour/      잠깐 바꿔 본 파일: 고른 이름 그대로 쓰는 actions.ts, bodySizeLimit을 넣은 next.config.ts
+  capture/           실제 출력과 화면을 받은 스크립트 (Playwright, supabase-js, Pillow)
+  collect.py         작업 폴더의 captures/를 out/res.json과 out/shots/로 옮겨요 (token과 키는 가려요)
+  out/res.json       슬라이드에 넣은 실제 출력
+  out/shots/         슬라이드에 넣은 실제 화면
+  base.py, gen.py    편집기, 브라우저, 터미널, psql 그림
+  slides.py          장 내용
+supabase-storage-slides.html   배포용 HTML
+supabase-storage-slides.pdf    슬라이드 PDF (Git에 올리지 않아요)
+```
+
+- 코드는 next-cafe 저장소의 태그 `s115`에서 시작해 `s116`에서 끝나요. `git diff s115 s116`이 이 챕터의 코드 전부예요. 새로 생긴 파일은 `db/storage.sql`, `app/my-orders/actions.ts`, `Receipts.tsx`, `ReceiptForm.tsx`이고, 고친 파일은 `app/admin/actions.ts`, `components/MenuForm.tsx`, `data/menus.ts`, `next.config.ts`, `app/my-orders/page.tsx`예요.
+- 출력은 Supabase CLI 3.6.0의 로컬 스택, supabase-js 2.120.0, @supabase/ssr 0.12.7, pg 8.23.1, Next.js 16.5.1(Turbopack), React 19.3.1, Node.js v26.14.0에서 받았어요. 주소의 `127.0.0.1:58321`은 클라우드에서 `<프로젝트>.supabase.co`예요. 로컬 스택의 포트는 수업 기본값(54321)과 달라요.
+- 버킷 만들기 화면(6, 7쪽)은 로컬 Studio에서 찍었어요. 클라우드 대시보드 화면은 아직 찍지 않아서 점선 "캡처 대기" 칸이에요. 6쪽 `dash-new-bucket.png`(Storage › Files › New bucket 창, 이름 `menu-images`, Public bucket 켬), 34쪽 `dash-buckets.png`(버킷 목록, `menu-images` PUBLIC, `receipts`)예요.
+- 로컬 스택은 주소가 `127.0.0.1`이라 Next 16의 이미지 최적화가 사설 주소라며 거절해요(`hostname resolved to private IP`). `/menu` 화면(18, 32쪽)은 찍는 동안만 `next.config.ts`에 `images.dangerouslyAllowLocalIP: true`를 넣고 찍은 뒤 되돌렸어요. 수강생 코드와 클라우드 프로젝트에는 필요 없어요. `tools/pages/detour/next.config.ts`에는 31쪽 실험을 찍을 당시의 `dangerouslyAllowLocalIP` 줄도 그대로 남아 있어요.
+- 화면을 찍을 때 개발 서버의 N 표시와 오류 창은 가렸어요. 30쪽 1MB 오류만 오류 창을 그대로 찍었어요(`NOHIDE=1`).
+- 테스트 계정은 로컬 스택에만 있는 `a@example.com`, `b@example.com`이에요. 비밀번호는 저장소에 두지 않고 실행할 때 `TEST_PW`로 넘겨요. 사진은 Pillow로 그린 그림이고, 영수증은 Chromium으로 그린 그림이에요.
+- 서명 주소의 `token`과 publishable key는 덱과 README에서 앞 글자만 남기고 가렸어요.
+- 23쪽의 +8초, +85초, +96초는 같은 주소를 연 시각에서 `iat`를 뺀 값이에요.
+
+```bash
+# 1. 작업 폴더를 s115로 맞추고 로컬 스택에 표와 계정을 만들어요
+/home/claude/w/use.sh s115 /home/claude/w/r116
+psql "$DATABASE_URL" -f db/menus.sql && psql "$DATABASE_URL" -f db/orders.sql
+TEST_PW=… node tools/signup.mjs
+# 2. 115 끝 화면을 찍고, s116으로 바꿔 버킷을 만들고 정책 전후를 찍어요
+/home/claude/w/use.sh s116 /home/claude/w/r116
+node tools/studio.cjs create
+TEST_PW=… node tools/cap.cjs upload a@example.com "바닐라 라떼" 6000 vanilla.jpg s116-nopolicy-login
+psql "$DATABASE_URL" -f db/storage.sql
+TEST_PW=… node tools/cap.cjs upload - "바닐라 라떼" 6000 vanilla.jpg s116-policy-logout
+TEST_PW=… node tools/cap.cjs upload a@example.com "바닐라 라떼" 6000 vanilla.jpg s116-policy-login
+TEST_PW=… node tools/cap.cjs receipt a@example.com receipt.png s116-receipt-a
+# 3. 장 만들기와 검사 (챕터 폴더에서)
+python3 tools/collect.py /home/claude/w/r116/captures
+python3 tools/gen.py slides
+node ../tools/build_player.js slides supabase-storage-slides.html
+node ../tools/export.js slides supabase-storage-slides.pdf
+node ../tools/check.js slides /home/claude/review/116/raw
+node ../tools/boxcheck.js slides
+node ../tools/playshots.js supabase-storage-slides.html /home/claude/review/116/played
+```
+
+- `tools/capture/` 스크립트는 작업 폴더의 `tools/`에 복사해서 실행해요. `../.env.local`과 `../captures/`를 기준으로 써요. `srv.sh dev <로그>`와 `srv.sh stop`은 이 작업 폴더의 Next 서버(포트 3116)만 켜고 꺼요.
+
+</details>
+
+---
+
+<!-- curriculum:nav -->
+
+[← 이전: 115 · Supabase 3: 로그인과 내 주문](../115-supabase-auth) · [커리큘럼](../README.md)
+
+<!-- /curriculum:nav -->

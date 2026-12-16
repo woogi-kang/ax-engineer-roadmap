@@ -22,9 +22,18 @@ Distinguish publication date, observation period, and verification date. Do not 
 
 Run the documentation, case, and practice checks relevant to the change. Automation does not establish bilingual semantic parity or factual accuracy, so review the prose separately. Report observed results and remaining limitations.
 
+## Branching and staging workflow
+
+Do not merge web (`training/site/`) or service changes directly into `main` without staging verification.
+
+1. Work on a feature branch (`feat/*`, `fix/*`, etc.) and open a PR into `dev` first.
+2. After merging into `dev`, verify the live UI and behavior on `dev.axroadmap.com`. Non-production domains must keep `X-Robots-Tag: noindex, nofollow` via `training/site/functions/_middleware.js`.
+3. Only after staging verification passes, open a `dev` → `main` PR to release to production (`axroadmap.com`). Commit, push, and merge only with user approval.
+
 ### Verification commands
 
 - Docs, links, research registries, case boundaries, README rendering, and VOC Python tests: `npm run validate`
 - 10-stage AX Desk Python labs (80 tests): `cd labs && pytest`
+- Korean AX skills & capstone workbench tests: `pytest skills/tests capstone/tests`
 - Browser practice engine smoke test (Node.js 26): `node --test training/site/engines/smoke.test.mjs`
 - Learning site TypeScript check: `cd training/site && npm run typecheck`

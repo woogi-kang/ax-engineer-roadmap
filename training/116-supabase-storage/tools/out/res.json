@@ -1,0 +1,39 @@
+{
+ "b-try": "createSignedUrl: error Object not found\nlist: [] \nupload: error new row violates row-level security policy\ngetPublicUrl 주소를 열면: 400 {\"statusCode\":\"404\",\"error\":\"Bucket not found\",\"message\":\"Bucket not found\",\"code\":\"NoSuchBucket\"}",
+ "buckets": "     id      |    name     | public \n-------------+-------------+--------\n menu-images | menu-images | t\n receipts    | receipts    | f\n(2 rows)",
+ "curl-public": "$ curl -s -o /dev/null -w \"%{http_code} %{content_type} %{size_download}\\n\" http://127.0.0.1:58321/storage/v1/object/public/menu-images/1797311946943.jpg\n200 image/jpeg 29594",
+ "dataapi-menus": "$ curl -s \"$NEXT_PUBLIC_SUPABASE_URL/rest/v1/menus?select=name,image\" -H \"apikey: $NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY\"\n[]",
+ "dev-1mb": "⨯ Error: Body exceeded 1 MB limit.\nTo configure the body size limit for Server Actions, see: https://nextjs.org/docs/app/api-reference/next-config-js/serverActions#bodysizelimit\n    at ignore-listed frames {\n  statusCode: 413,",
+ "dev-config-restart": "  27 |         {menus.map((m) => (\n  28 |           <li\n⚠ Found a change in next.config.ts. Restarting the server to apply the changes...\n▲ Next.js 16.5.1 (Turbopack)\n- Local:         http://localhost:3116\n- Network:       http://192.0.2.2:3116\n- Environments: .env.local\n✓ Ready in 433ms\n✓ Running next.config.ts took 123ms\n- Cache Components enabled\n- Partial Prefetching enabled\n- Experiments (use with caution):\n  · serverActions",
+ "foldername": "               foldername               \n----------------------------------------\n {c9c2b1e7-ab3c-4453-9655-e463384b1ce4}\n(1 row)",
+ "getpublicurl-nofile": "http://127.0.0.1:58321/storage/v1/object/public/menu-images/no-such-file.jpg\n400 {\"statusCode\":\"404\",\"error\":\"not_found\",\"message\":\"Object not found\",\"code\":\"NoSuchKey\"}",
+ "key-test": "\"my photo.jpg\" -> ok: my photo.jpg\n\"라떼.jpg\" -> error: Invalid key: 라떼.jpg\n\"test-1797312118653.jpg\" -> ok: test-1797312118653.jpg",
+ "localip-warn": "⨯ upstream image http://127.0.0.1:58321/storage/v1/object/public/menu-images/1797311946943.jpg hostname resolved to private IP [\"127.0.0.1\"] If this is expected and you understand SSRF risk, use images.dangerouslyAllowLocalIP = true to continue.",
+ "objects-size": "       name        |  size   |  mimetype  \n-------------------+---------+------------\n 1797311946943.jpg | 29594   | image/jpeg\n 1797312051945.jpg | 1869264 | image/jpeg\n(2 rows)",
+ "public-after-start": "$ curl -s -o /dev/null -w \"%{http_code}\\n\" http://localhost:3116/images/new.jpg\n200\n$ cp vanilla.jpg public/images/\n$ curl -s -o /dev/null -w \"%{http_code}\\n\" http://localhost:3116/images/vanilla.jpg\n404\n(npm run start를 껐다 다시 켰어요)\n$ curl -s -o /dev/null -w \"%{http_code}\\n\" http://localhost:3116/images/vanilla.jpg\n200\n(npm run build 뒤 npm run start)\n$ curl -s -o /dev/null -w \"%{http_code}\\n\" http://localhost:3116/images/vanilla.jpg\n200",
+ "receipts-objects": " bucket_id |                          name                          \n-----------+--------------------------------------------------------\n receipts  | c9c2b1e7-ab3c-4453-9655-e463384b1ce4/1797312128668.png\n(1 row)",
+ "s115-menus": " id |    name     | price |         image         \n----+-------------+-------+-----------------------\n  1 | 아메리카노  |  4500 | /images/americano.jpg\n  2 | 라떼        |  5000 | /images/latte.jpg\n  3 | 모카        |  5500 | /images/mocha.jpg\n  4 | 녹차        |  4800 | /images/greentea.jpg\n  5 | 바닐라 라떼 |  6000 | /images/new.jpg\n(5 rows)",
+ "s116-menus": " id |    name     | price |                                     image                                     \n----+-------------+-------+-------------------------------------------------------------------------------\n  1 | 아메리카노  |  4500 | /images/americano.jpg\n  2 | 라떼        |  5000 | /images/latte.jpg\n  3 | 모카        |  5500 | /images/mocha.jpg\n  4 | 녹차        |  4800 | /images/greentea.jpg\n  6 | 바닐라 라떼 |  6000 | http://127.0.0.1:58321/storage/v1/object/public/menu-images/1797311946943.jpg\n(5 rows)",
+ "s116-objects": "  bucket_id  |       name        |               owner_id               \n-------------+-------------------+--------------------------------------\n menu-images | 1797311946943.jpg | c9c2b1e7-ab3c-4453-9655-e463384b1ce4\n(1 row)",
+ "setup-menus": "CREATE TABLE\nALTER TABLE\nINSERT 0 4",
+ "setup-orders": "CREATE TABLE\nALTER TABLE",
+ "signed-200": "200 image/png 22897",
+ "signed-expired": "(올린 뒤 70초 지나서 같은 주소)\n{\"statusCode\":\"400\",\"error\":\"InvalidJWT\",\"message\":\"\\\"exp\\\" claim timestamp check failed\",\"code\":\"InvalidJWT\"}\nHTTP 400",
+ "signed-reload": "200 image/png",
+ "signed-url": "http://127.0.0.1:58321/storage/v1/object/sign/receipts/c9c2b1e7-ab3c-4453-9655-e463384b1ce4/1797312128668.png?token=eyJhbGciOi…",
+ "signup": "a@example.com c9c2b1e7-ab3c-4453-9655-e463384b1ce4 ok\nb@example.com fdf3cf08-2c62-4ba6-824e-063fbd292c72 ok",
+ "storage-sql": "CREATE POLICY\nCREATE POLICY\nCREATE POLICY",
+ "dev-1mb-post": "POST /admin 500 in 1429ms (next.js: 28ms, proxy.ts: 47ms, application-code: 1354ms)",
+ "s116-err-host": "Invalid src prop (http://127.0.0.1:58321/storage/v1/object/public/menu-images/1797311946943.jpg) on `next/image`, hostname \"127.0.0.1\" is not configured under images in your `next.config.js`",
+ "token-payload": {
+  "url": "receipts/c9c2b1e7-ab3c-4453-9655-e463384b1ce4/1797312128668.png",
+  "scope": "download",
+  "iat": 1797312128,
+  "exp": 1797312188
+ },
+ "signed-times": {
+  "signed-200": 8,
+  "signed-expired": 85,
+  "signed-reload": 96
+ }
+}

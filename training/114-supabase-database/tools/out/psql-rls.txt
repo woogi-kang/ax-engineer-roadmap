@@ -1,0 +1,10 @@
+ relname | relrowsecurity 
+---------+----------------
+ menus   | t
+(1 row)
+
+ count 
+-------
+     0
+(1 row)
+

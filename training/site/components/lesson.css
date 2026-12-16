@@ -37,16 +37,23 @@
 .lesson .cb.out .cb-h .copy:hover { color: var(--ink); background: var(--hover); }
 .lesson .cb.out .cb-h .copy.done { color: var(--ok); }
 .lesson .cb.out pre { background: none; color: var(--ink); }
-.lesson .cb.fig pre { line-height: 1.45; }
-/* 가로 흐름도 카드 다이어그램 */
+.lesson .cb.fig pre { line-height: 1.5; white-space: pre; overflow-x: auto; letter-spacing: 0; }
+/* 가로·세로 흐름도 카드 다이어그램 */
 .lesson .cb-flow { list-style: none; margin: 0; padding: var(--sp-4); display: flex; align-items: stretch; gap: var(--sp-2); overflow-x: auto; }
+.lesson .cb-flow.cb-flow-v { flex-direction: column; align-items: stretch; gap: var(--sp-2); }
 .lesson .cb-fstep { flex: 1 1 0; min-width: 170px; display: flex; flex-direction: column; gap: var(--sp-2); padding: var(--sp-3) var(--sp-4); background: var(--card); border: 1px solid var(--line2); border-radius: var(--r-m); }
+.lesson .cb-flow.cb-flow-v .cb-fstep { flex: none; min-width: 0; }
+.lesson .cb-fstep.cb-fstep-muted { border-style: dashed; border-color: var(--err); background: var(--err-s); }
+.lesson .cb-fstep.cb-fstep-muted .cb-fno { background: var(--card); color: var(--err); }
 .lesson .cb-fno { width: 22px; height: 22px; border-radius: var(--r-full); background: var(--ac-s); color: var(--ac); display: inline-flex; align-items: center; justify-content: center; font-size: var(--fs-xs); font-weight: var(--fw-bold); font-variant-numeric: tabular-nums; }
 .lesson .cb-ft { font-size: var(--fs-ui); font-weight: var(--fw-bold); color: var(--ink); line-height: 1.4; }
 .lesson .cb-fb { display: flex; flex-direction: column; gap: 4px; }
 .lesson .cb-fb p { margin: 0; font-size: var(--fs-sm); color: var(--sub); line-height: 1.5; }
-.lesson .cb-farr { flex: none; display: flex; align-items: center; justify-content: center; color: var(--ac); }
-.lesson .cb-farr svg { width: 18px; height: 18px; }
+.lesson .cb-farr { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: var(--ac); padding: 2px 4px; }
+.lesson .cb-flow.cb-flow-v .cb-farr { flex-direction: row; justify-content: flex-start; padding: 0 var(--sp-3); }
+.lesson .cb-farr.cb-farr-up { color: var(--err); }
+.lesson .cb-farr svg { width: 18px; height: 18px; flex: none; }
+.lesson .cb-flbl { font-size: var(--fs-xs); font-family: var(--font-mono); color: var(--sub); background: var(--card); border: 1px solid var(--line); border-radius: var(--r-s); padding: 1px 7px; white-space: nowrap; }
 /* 셸 칸과 터미널 기록: 실제 터미널 창처럼. 위 띠에 점 세 개, 명령 줄 앞에 프롬프트(복사에는 안 들어가요) */
 .lesson .cb-dots { display: inline-flex; gap: 6px; margin-right: 10px; }
 .lesson .cb-dots i { width: 10px; height: 10px; border-radius: var(--r-full); background: var(--ide-line); opacity: 0.85; }
