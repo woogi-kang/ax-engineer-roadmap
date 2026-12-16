@@ -22,15 +22,25 @@
 
 변경에 맞는 문서·사례·실습 검사를 실행한다. 자동 검사는 한영 문장의 의미나 사실 정확성을 보장하지 않으므로 본문을 별도로 검토한다. 완료 보고에는 실제 검사 결과와 남은 한계를 적는다.
 
+## 브랜치와 스테이징 배포 흐름
+
+웹페이지(`training/site/`)나 서비스 변경은 바로 `main`에 합치지 않고 스테이징을 거쳐 확인한다.
+
+1. 작업은 피처 브랜치(`feat/*`, `fix/*` 등)에서 진행하고, 먼저 `dev` 브랜치로 PR을 열어 머지한다.
+2. `dev` 브랜치에 반영되면 스테이징 환경(`dev.axroadmap.com`)에서 실화면과 동작을 확인한다. 스테이징 도메인에는 `training/site/functions/_middleware.js`를 통해 `X-Robots-Tag: noindex, nofollow`가 유지되어야 한다.
+3. 스테이징 확인이 끝난 뒤에만 `dev` → `main` PR을 열어 운영(`axroadmap.com`)에 반영한다. 커밋·푸시·머지는 사용자 승인이 있을 때 실행한다.
+
 ## English Summary (for Codex and International Contributors)
 
 Full English instructions live in [en/AGENTS.md](en/AGENTS.md). Key rules for agents working in this repository:
 
 - **Scope & safety**: Work strictly within the user's request. Preserve uncommitted changes and research evidence. Never commit, push, or deploy unless explicitly asked.
+- **Branching & staging**: Merge feature branches (`feat/*`, `fix/*`) into `dev` first, verify the live UI on `dev.axroadmap.com` (kept `noindex, nofollow` via `training/site/functions/_middleware.js`), and only then promote `dev` → `main` with user approval.
 - **Evidence boundaries**: Distinguish publication dates, observation periods, and verification dates. Never upgrade a case's implementation stage or claim verified outcomes without evidence.
 - **Bilingual parity**: Keep Korean (`README.ko.md`, root roadmap docs) and English (`README.md`, `en/`) editions aligned on scope, responsibilities, exit criteria, and limitations.
 - **Verification commands**:
   - Docs, links, research registries, case boundaries, README rendering, and VOC Python tests: `npm run validate`
   - 10-stage AX Desk Python labs (80 tests): `cd labs && pytest`
+  - Korean AX skills & capstone workbench tests: `pytest skills/tests capstone/tests`
   - Browser practice engine smoke test (Node.js 26): `node --test training/site/engines/smoke.test.mjs`
   - Learning site TypeScript check: `cd training/site && npm run typecheck`

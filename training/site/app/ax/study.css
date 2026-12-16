@@ -41,7 +41,7 @@
 .ax-code-labs-head { display: grid; gap: 6px; }
 .ax-code-labs-head h3 { margin: 0; font-size: var(--fs-h3); color: var(--ink); }
 .ax-code-labs-head p { margin: 0; font-size: var(--fs-ui); color: var(--sub); line-height: var(--lh-body); max-width: var(--w-text); }
-.ax-code-cmd { margin: 0; padding: var(--sp-3) var(--sp-4); border-radius: var(--r-m); background: #0f172a; color: #e2e8f0; font-size: 13px; overflow-x: auto; }
+.ax-code-cmd { margin: 0; padding: var(--sp-3) var(--sp-4); border-radius: var(--r-m); background: var(--ide-bg); color: var(--syn-fg); font-size: var(--fs-sm); line-height: 1.65; overflow-x: auto; }
 
 /* 개별 강의 상단 인터랙티브 슬라이드 덱 (AxSlideDeck) */
 .ax-deck { margin: var(--sp-5) 0 var(--sp-6); outline: none; }
