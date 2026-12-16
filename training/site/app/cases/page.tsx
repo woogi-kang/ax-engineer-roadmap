@@ -5,12 +5,18 @@ import { projects } from "@/lib/ax";
 import { libCounts } from "@/lib/home";
 import { LIB_GROUP, LIB_HREF, LIB_NAME } from "@/lib/site";
 import { PageHead, SecHead } from "@/components/ui";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd, collectionPageJsonLd, pageMeta } from "@/lib/seo";
 import "./cases.css";
 
-export const metadata: Metadata = {
+const DESC = "업무 설계 사례, 공개 AX 사례, 실패·중단 사례, 실무 템플릿과 AX 엔지니어링 실습 데이터를 한곳에 모았어요.";
+
+export const metadata: Metadata = pageMeta({
+  path: "/cases/",
   title: "사례·자료",
-  description: "업무 설계 사례, 공개 AX 사례, 실패·중단 사례, 실무 템플릿과 AX 엔지니어링 실습 데이터를 한곳에 모았어요.",
-};
+  description: DESC,
+  keywords: ["AX 도입 사례", "AI 업무 자동화 사례", "AI 실패 사례", "AX 실무 템플릿", "엔터프라이즈 AI 사례"],
+});
 
 /** 묶음마다 한 줄 설명. 각 화면 머리 설명과 같은 내용이에요. */
 const GROUP_DESC: Record<(typeof LIB_GROUP)[number], string> = {
@@ -24,6 +30,17 @@ export default function Cases() {
   const counts = libCounts();
   return (
     <>
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([["사례·자료", "/cases/"]]),
+          collectionPageJsonLd({
+            name: "AX 사례·자료실",
+            description: DESC,
+            path: "/cases/",
+            items: LIB_GROUP.map((k) => ({ name: LIB_NAME[k], path: LIB_HREF[k] })),
+          }),
+        ]}
+      />
       <PageHead
         title="사례·자료"
         lede="업무 설계 사례, 공개 기록, 실패·중단 사례, 실무 양식을 모았어요. 읽고 기준을 확인하는 자료실이에요."

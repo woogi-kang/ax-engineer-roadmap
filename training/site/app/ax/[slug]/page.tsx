@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight } from "lucide-react";
@@ -5,9 +6,11 @@ import { PageHead, SecHead } from "@/components/ui";
 import AxQuiz from "@/components/AxQuiz";
 import AxSlideDeck from "@/components/AxSlideDeck";
 import ChapterTabs, { type ChapterTab } from "@/components/ChapterTabs";
+import JsonLd from "@/components/JsonLd";
 import MermaidRenderer from "@/components/MermaidRenderer";
 import { advanced, axNumber, lessons, projects } from "@/lib/ax";
 import { axSlides } from "@/lib/ax-slides";
+import { breadcrumbJsonLd, learningResourceJsonLd, pageMeta } from "@/lib/seo";
 import { lessonText } from "@/lib/study";
 import LessonGraphic from "@/components/visuals/LessonGraphic";
 import "@/components/lesson.css";
@@ -17,9 +20,32 @@ type Props = { params: Promise<{slug: string}> };
 export const dynamicParams = false;
 export const generateStaticParams = () => lessons.map(({slug}) => ({slug}));
 const find = (slug: string) => lessons.find(l => l.slug === slug) ?? notFound();
-export async function generateMetadata({params}: Props) {
-  const {title, summary} = find((await params).slug);
-  return {title, description: summary};
+const AX_SEO: Record<string, { title: string; keywords: string[] }> = {
+  role: { title: "AX 엔지니어의 역할과 직무 범위", keywords: ["AX 엔지니어 역할", "AI 전환 직무", "AX 엔지니어링"] },
+  analysis: { title: "업무 분석과 AI 도입 타당성 기준", keywords: ["업무 분석", "AI 도입 기준", "유스케이스 스코어카드", "AX 엔지니어링"] },
+  automation: { title: "AI 업무 자동화 설계와 단계별 적용", keywords: ["AI 업무 자동화", "반복 업무 자동화", "AX 자동화", "AX 엔지니어링"] },
+  models: { title: "LLM 모델 선택과 평가(Eval) 기준", keywords: ["LLM 평가", "Eval", "LLM 모델 비교", "프롬프트 평가", "AX 엔지니어링"] },
+  local: { title: "로컬 LLM과 기업 사내 AI 인프라 도입", keywords: ["로컬 LLM", "온프레미스 AI", "기업 LLM 도입", "사내 GPU", "AX 엔지니어링"] },
+  knowledge: { title: "사내 지식 검색과 RAG 아키텍처", keywords: ["사내 지식 검색", "RAG", "RAG 실습", "검색 증강 생성", "AX 엔지니어링"] },
+  agents: { title: "AI 에이전트와 MCP 도구 연결", keywords: ["AI 에이전트", "MCP", "도구 호출", "에이전트 설계", "AX 엔지니어링"] },
+  workflow: { title: "AI 워크플로우와 승인·예외 처리", keywords: ["AI 워크플로우", "휴먼 인 더 루프", "승인 절차", "AX 엔지니어링"] },
+  enterprise: { title: "기업 환경 AI 보안과 개인정보 보호", keywords: ["기업 AI 보안", "개인정보 비식별", "사내 AI 거버넌스", "AX 엔지니어링"] },
+  operations: { title: "AI 시스템 운영 검증과 장애 복구", keywords: ["AI 운영", "LLMOps", "모니터링", "장애 복구", "AX 엔지니어링"] },
+};
+
+export async function generateMetadata({params}: Props): Promise<Metadata> {
+  const lesson = find((await params).slug);
+  const seo = AX_SEO[lesson.slug];
+  return pageMeta({
+    path: `/ax/${lesson.slug}/`,
+    title: `${seo?.title ?? lesson.title} · AX 엔지니어링`,
+    description: `${lesson.summary} ${lesson.adds}`,
+    image: `/ax/covers/${lesson.slug}.jpg`,
+    imageAlt: `${lesson.title} 커버 일러스트`,
+    type: "article",
+    section: "AX 엔지니어링",
+    keywords: seo?.keywords ?? [lesson.title, "AX 엔지니어링", "AI 업무 자동화", "AX 로드맵"],
+  });
 }
 
 export default async function Lesson({params}: Props) {
@@ -47,6 +73,24 @@ export default async function Lesson({params}: Props) {
 
   return (
     <div className="ax-study">
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([
+            ["AX 엔지니어링", "/ax/"],
+            [`${no}강 · ${lesson.title}`, `/ax/${lesson.slug}/`],
+          ]),
+          learningResourceJsonLd({
+            name: `AX 엔지니어링 ${no}강 · ${lesson.title}`,
+            description: lesson.summary,
+            path: `/ax/${lesson.slug}/`,
+            image: `/ax/covers/${lesson.slug}.jpg`,
+            teaches: lesson.adds,
+            isPartOfName: "AX 엔지니어링 핵심 이론 10강",
+            isPartOfPath: "/ax/",
+            keywords: [lesson.title, "AX 엔지니어링", "AI 실무"],
+          }),
+        ]}
+      />
       <PageHead
         crumb={[["AX 엔지니어링", "/ax/#lessons"], [`${no}강`]]}
         title={lesson.title}

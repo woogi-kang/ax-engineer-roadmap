@@ -5,10 +5,19 @@ import { ghBlob } from "@/lib/roadmap";
 import { renderRoadmapMd } from "@/lib/markdown";
 import { library } from "@/lib/library";
 import { PageHead } from "@/components/ui";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd, collectionPageJsonLd, pageMeta } from "@/lib/seo";
 import Jobs from "./Jobs";
 import "../library.css";
 
-export const metadata: Metadata = { title: "채용 현황" };
+const DESC = "국내외 AX 엔지니어·AI 엔지니어·AI 자동화 직무 채용 공고를 확인일순으로 정리하고 직무별 요구 기술과 동향을 분석해요.";
+
+export const metadata: Metadata = pageMeta({
+  path: "/library/jobs/",
+  title: "AX 엔지니어 채용 현황 · 국내외 공고 분석",
+  description: DESC,
+  keywords: ["AX 엔지니어 채용 현황", "AI 엔지니어 채용 공고", "AI 전환 직무", "AX 직무 요구 기술", "채용 동향"],
+});
 
 export default async function JobsPage() {
   const { hiring, hiringTotal, supplement, hiringMd, ROLE_KO, TAG_KO } = library();
@@ -25,6 +34,16 @@ export default async function JobsPage() {
   }));
   return (
     <>
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([["채용 현황", "/library/jobs/"]]),
+          collectionPageJsonLd({
+            name: "AX/AI 엔지니어 채용 현황",
+            description: DESC,
+            path: "/library/jobs/",
+          }),
+        ]}
+      />
       <PageHead title="채용 현황" lede="국내외 공고를 확인일순으로 모았어요. 추가 수집분과 국내 월별 공고를 따로 볼 수 있어요." />
       {hiringTotal > 0 ? (
         <Jobs months={months} supplement={supplement} additionsSource={ghBlob("research/hiring-additions.json")}

@@ -1,7 +1,12 @@
 {
   "name": "AX Engineer Roadmap",
   "short_name": "AX Roadmap",
+  "description": "AI/AX 엔지니어 5단계 무료 로드맵, 개발 기초 강의, AX 엔지니어링 실습, 업무 사례와 공개 자료",
   "lang": "ko",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f5f1",
+  "theme_color": "#2459c9",
   "icons": [
     { "src": "/brand/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "/brand/icon-512.png", "sizes": "512x512", "type": "image/png" }

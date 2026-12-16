@@ -12,20 +12,80 @@ import NavToggle from "@/components/NavToggle";
 import SideToggle from "@/components/SideToggle";
 import SearchDialog from "@/components/SearchDialog";
 import Footer from "@/components/Footer";
-import { NAME } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
+import { COPYRIGHT, NAME } from "@/lib/site";
+import { CORE_KEYWORDS, DEFAULT_DESCRIPTION, DEFAULT_OG_IMAGE, SITE_ALT_NAME, SITE_URL, absUrl, siteGraphJsonLd } from "@/lib/seo";
+
+const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
+const naverVerification = process.env.NEXT_PUBLIC_NAVER_SITE_VERIFICATION;
+const bingVerification = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION;
+
+const verificationOther: Record<string, string> = {
+  ...(naverVerification ? { "naver-site-verification": naverVerification } : {}),
+  ...(bingVerification ? { "msvalidate.01": bingVerification } : {}),
+};
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://axroadmap.com"),
+  metadataBase: new URL(SITE_URL),
+  applicationName: NAME,
   manifest: "/site.webmanifest",
   icons: { icon: [{ url: "/favicon.ico" }, { url: "/favicon.svg", type: "image/svg+xml" }], apple: "/apple-touch-icon.png" },
-  title: { default: NAME, template: `%s · ${NAME}` },
-  description: "AX 엔지니어가 되는 길(로드맵)과 그 길에 필요한 기초 강의, 업무 사례를 한곳에 모은 공개 자료예요.",
+  title: { default: `${NAME} · AI/AX 엔지니어 무료 로드맵`, template: `%s · ${NAME}` },
+  description: DEFAULT_DESCRIPTION,
+  keywords: CORE_KEYWORDS,
+  authors: [{ name: COPYRIGHT, url: SITE_URL }],
+  creator: COPYRIGHT,
+  publisher: COPYRIGHT,
+  category: "technology",
+  formatDetection: { telephone: false, email: false, address: false },
+  alternates: {
+    types: {
+      "application/rss+xml": [{ url: "/feed.xml", title: `${NAME} 새 소식 RSS` }],
+    },
+  },
+  openGraph: {
+    type: "website",
+    locale: "ko_KR",
+    url: `${SITE_URL}/`,
+    siteName: NAME,
+    title: `${NAME} · AI/AX 엔지니어 무료 로드맵`,
+    description: DEFAULT_DESCRIPTION,
+    images: [{ url: absUrl(DEFAULT_OG_IMAGE), width: 1200, height: 630, alt: NAME }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${NAME} · AI/AX 엔지니어 무료 로드맵`,
+    description: DEFAULT_DESCRIPTION,
+    images: [absUrl(DEFAULT_OG_IMAGE)],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  ...(googleVerification || Object.keys(verificationOther).length
+    ? {
+        verification: {
+          ...(googleVerification ? { google: googleVerification } : {}),
+          ...(Object.keys(verificationOther).length ? { other: verificationOther } : {}),
+        },
+      }
+    : {}),
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: [{ color: "#FFFFFF" }],
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f6f5f1" },
+    { media: "(prefers-color-scheme: dark)", color: "#15181e" },
+  ],
 };
 
 // 처음에는 밝은 화면이에요. 오른쪽 위 버튼으로 고른 화면은 이 브라우저에 남겨 둬요.
@@ -36,6 +96,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="ko" data-theme="light" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: boot }} />
+        <JsonLd data={siteGraphJsonLd()} />
       </head>
       <body>
         <a className="skip-link" href="#main">

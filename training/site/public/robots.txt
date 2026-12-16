@@ -48,3 +48,5 @@ User-agent: Applebot
 User-agent: Daum
 User-agent: *
 Allow: /
+
+Sitemap: https://axroadmap.com/sitemap.xml

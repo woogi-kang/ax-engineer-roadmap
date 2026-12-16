@@ -5,7 +5,7 @@
   "scripts": {
     "prebuild": "python3 ../tools/build_readme.py --check && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-try.mjs && node --test scripts/pdf-route.test.mjs scripts/course-pdfs.test.mjs && node scripts/copy-assets.mjs && node scripts/copy-engines.mjs",
     "build": "next build",
-    "postbuild": "node scripts/check-build.mjs && node scripts/check-quiz.mjs && node scripts/practice-check.mjs && node scripts/check-ax.mjs",
+    "postbuild": "node scripts/check-build.mjs && node scripts/check-quiz.mjs && node scripts/practice-check.mjs && node scripts/check-ax.mjs && node scripts/check-seo.mjs",
     "predev": "node scripts/copy-assets.mjs && node scripts/copy-engines.mjs",
     "dev": "next dev",
     "preview": "python3 scripts/preview.py",
@@ -15,7 +15,8 @@
     "qa": "node scripts/qa.cjs",
     "practice:check": "node scripts/practice-check.mjs",
     "quiz": "node scripts/check-quiz.mjs",
-    "qa:click": "node scripts/qa-interact.cjs"
+    "qa:click": "node scripts/qa-interact.cjs",
+    "seo:audit": "node scripts/audit-seo.mjs"
   },
   "engines": {
     "node": ">=26"

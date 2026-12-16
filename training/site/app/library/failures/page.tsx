@@ -6,12 +6,21 @@ import { renderRoadmapMd } from "@/lib/markdown";
 import { library, homeOf, regionKo } from "@/lib/library";
 import { More, PageHead, SecHead } from "@/components/ui";
 import CopyText from "@/components/CopyText";
+import JsonLd from "@/components/JsonLd";
 import LibTiles from "@/components/LibTiles";
 import LibFilter from "@/components/LibFilter";
 import OrgMark from "@/components/OrgMark";
+import { breadcrumbJsonLd, collectionPageJsonLd, pageMeta } from "@/lib/seo";
 import "../library.css";
 
-export const metadata: Metadata = { title: "실패·중단 사례" };
+const DESC = "AI를 도입했다가 멈추거나 되돌린 국내외 공개 실패·중단 사례와 반복되는 원인, 캡스톤 설계 점검표 8개 질문을 정리했어요.";
+
+export const metadata: Metadata = pageMeta({
+  path: "/library/failures/",
+  title: "AI 도입 실패·중단 사례와 리스크 점검표",
+  description: DESC,
+  keywords: ["AI 도입 실패 사례", "AX 중단 사례", "AI 프로젝트 리스크", "AI 사고 사례", "캡스톤 설계 점검표"],
+});
 
 export default async function FailuresPage() {
   const lib = library();
@@ -29,6 +38,20 @@ export default async function FailuresPage() {
 
   return (
     <>
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([
+            ["사례·자료", "/cases/"],
+            ["실패·중단 사례", "/library/failures/"],
+          ]),
+          collectionPageJsonLd({
+            name: "AI/AX 실패·중단 사례",
+            description: DESC,
+            path: "/library/failures/",
+            items: F.map((f) => ({ name: `${f.org} · ${f.domain}`, path: `/library/failures/${f.id}/` })),
+          }),
+        ]}
+      />
       <PageHead crumb={[["사례·자료", "/cases/"], ["실패·중단 사례"]]} title="실패·중단 사례" lede="AI를 도입했다가 멈추거나 되돌린 공개 기록이에요. 사례를 누르면 무슨 일이 있었고 무엇을 점검할지 볼 수 있어요." />
       <LibTiles on="failures" />
 

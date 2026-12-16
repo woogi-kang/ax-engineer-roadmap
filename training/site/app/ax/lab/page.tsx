@@ -1,14 +1,34 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import AxDesignLab from "@/components/AxDesignLab";
+import JsonLd from "@/components/JsonLd";
 import { PageHead } from "@/components/ui";
+import { breadcrumbJsonLd, pageMeta, webAppJsonLd } from "@/lib/seo";
 import "../study.css";
 
-export const metadata = {
-  title: "우리 회사에 맞는 AI 설계하기",
-  description: "월 예산, 하루 요청 수, 개인정보와 사내 GPU 보유 여부에 따라 사내 검색·외부 API·사내 모델 중 가능한 구조를 비교해요.",
-};
+const DESC = "월 예산, 하루 요청 수, 개인정보와 사내 GPU 보유 여부에 따라 사내 검색·외부 API·사내 모델 중 가능한 구조를 비교해요.";
+
+export const metadata: Metadata = pageMeta({
+  path: "/ax/lab/",
+  title: "기업 AI 아키텍처 설계 · GPU·예산·보안 시뮬레이터",
+  description: DESC,
+  keywords: ["기업 AI 아키텍처 설계", "로컬 LLM vs 외부 API", "사내 RAG 설계", "AI 인프라 비용 시뮬레이터"],
+});
 export default function Lab() {
   return <div className="ax-study">
+    <JsonLd
+      data={[
+        breadcrumbJsonLd([
+          ["AX 엔지니어링", "/ax/"],
+          ["우리 회사에 맞는 AI 설계하기", "/ax/lab/"],
+        ]),
+        webAppJsonLd({
+          name: "우리 회사에 맞는 AI 설계하기",
+          description: DESC,
+          path: "/ax/lab/",
+        }),
+      ]}
+    />
     <PageHead crumb={[["AX 엔지니어링", "/ax/"], ["설계 실습"]]} title="우리 회사에 맞는 AI 설계하기"
       lede="사내 규정 검색 서비스를 만들어 보세요. 외부 API를 끄고, 사내 GPU가 없을 때도 답변 초안을 만들 수 있는지 확인해 보세요." />
     <AxDesignLab />

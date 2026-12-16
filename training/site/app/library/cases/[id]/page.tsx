@@ -6,7 +6,9 @@ import { renderRoadmapMd } from "@/lib/markdown";
 import { autonomyLevels, autonomyRange, caseDetail, library, projectStages } from "@/lib/library";
 import { Diff, More, PageHead, SecHead } from "@/components/ui";
 import CopyText from "@/components/CopyText";
+import JsonLd from "@/components/JsonLd";
 import OrgMark from "@/components/OrgMark";
+import { articleJsonLd, breadcrumbJsonLd, pageMeta } from "@/lib/seo";
 import "../../library.css";
 
 type Params = { params: Promise<{ id: string }> };
@@ -17,7 +19,19 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { id } = await params;
   const c = roadmap().cases.find((x) => x.id === id);
-  return { title: `${c?.t ?? ""} · 업무 사례` };
+  const meta = c ? readRmJson<{ verified_at?: string; systems?: string[] }>(`case-studies/${c.id}/case.json`) : null;
+  const desc = c
+    ? `${c.area}(${c.industry}) 분야의 '${c.t}' AX 업무 설계 사례예요. 난이도 ${c.diff}/5, 위험 ${c.risk} 기준으로 자율성 범위, 시스템 구성, 점검 항목을 정리했어요.`
+    : undefined;
+  return pageMeta({
+    path: `/library/cases/${id}/`,
+    title: `${c?.t ?? ""} · 업무 사례`,
+    description: desc,
+    type: "article",
+    modifiedTime: meta?.verified_at,
+    section: "AX 업무 사례",
+    keywords: c ? [c.t, c.area, c.industry, "AX 업무 사례", ...(meta?.systems?.slice(0, 4) ?? [])] : undefined,
+  });
 }
 
 function Cmd({ code }: { code: string }) {
@@ -58,6 +72,24 @@ export default async function CasePage({ params }: Params) {
 
   return (
     <>
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([
+            ["사례·자료", "/cases/"],
+            ["업무 사례", "/library/"],
+            [c.t, `/library/cases/${c.id}/`],
+          ]),
+          articleJsonLd({
+            type: "TechArticle",
+            headline: c.t,
+            description: `${c.area}(${c.industry}) 분야의 '${c.t}' AX 업무 설계 사례예요. 난이도 ${c.diff}/5, 위험 ${c.risk} 기준으로 자율성 범위와 점검 항목을 정리했어요.`,
+            path: `/library/cases/${c.id}/`,
+            dateModified: c.json.verified_at,
+            section: `업무 사례 · ${c.area}`,
+            keywords: [c.t, c.area, c.industry, ...c.json.systems],
+          }),
+        ]}
+      />
       <PageHead
         crumb={[["사례·자료", "/cases/"], ["업무 사례", "/library/"], [c.t]]}
         title={c.t}

@@ -5,7 +5,9 @@ import { roadmap, ghBlob } from "@/lib/roadmap";
 import { renderRoadmapMd } from "@/lib/markdown";
 import { library, regionKo, stageTone, verifyTone, IND_KO } from "@/lib/library";
 import { More, PageHead, SecHead } from "@/components/ui";
+import JsonLd from "@/components/JsonLd";
 import OrgMark from "@/components/OrgMark";
+import { articleJsonLd, breadcrumbJsonLd, pageMeta } from "@/lib/seo";
 import "../../library.css";
 
 type Params = { params: Promise<{ id: string }> };
@@ -15,8 +17,21 @@ export function generateStaticParams() {
 }
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { id } = await params;
-  const p = library().pub.find((x) => x.id === id);
-  return { title: `${p?.org ?? ""}: ${p?.w ?? ""} · 공개 AX 사례` };
+  const lib = library();
+  const p = lib.pub.find((x) => x.id === id);
+  const ind = p ? IND_KO[p.ind] ?? p.ind : "";
+  const desc = p
+    ? `${p.org}의 '${p.w}' 공개 AX 사례 분석이에요. ${regionKo(p.region)} ${ind} 분야, 도입 단계(${lib.stageKo(p.stage)})와 근거·한계를 원문 출처와 함께 정리했어요.`
+    : undefined;
+  return pageMeta({
+    path: `/library/public/${id}/`,
+    title: `${p?.org ?? ""}: ${p?.w ?? ""} · 공개 AX 사례`,
+    description: desc,
+    type: "article",
+    modifiedTime: p?.checked,
+    section: "공개 AX 사례",
+    keywords: p ? [p.org, p.w, ind, "공개 AX 사례", "기업 AI 도입 사례"] : undefined,
+  });
 }
 
 const RESULT = ["공개 결과", "이후 확인된 변화"];
@@ -50,6 +65,24 @@ export default async function PublicCasePage({ params }: Params) {
 
   return (
     <>
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([
+            ["사례·자료", "/cases/"],
+            ["공개 AX 사례", "/library/public/"],
+            [p.org, `/library/public/${p.id}/`],
+          ]),
+          articleJsonLd({
+            type: "Article",
+            headline: `${p.org}: ${p.w}`,
+            description: `${p.org}의 '${p.w}' 공개 AX 사례예요. ${regionKo(p.region)} ${IND_KO[p.ind] ?? p.ind} 분야, ${lib.stageKo(p.stage)} 단계의 업무 흐름과 근거·한계를 정리했어요.`,
+            path: `/library/public/${p.id}/`,
+            dateModified: p.checked,
+            section: "공개 AX 사례",
+            keywords: [p.org, p.w, IND_KO[p.ind] ?? p.ind, "AX 사례"],
+          }),
+        ]}
+      />
       <PageHead crumb={[["사례·자료", "/cases/"], ["공개 AX 사례", "/library/public/"], [p.org]]} icon={<OrgMark id={p.id} org={p.org} size="lg" />} title={p.org} lede={p.w} />
 
       <dl className="lb-sum">

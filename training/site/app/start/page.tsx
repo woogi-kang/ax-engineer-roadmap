@@ -8,9 +8,16 @@ import { roadmap, readRm, strip, sections, mapRoadmapLink, ghBlob, topicBySlug }
 import { renderRoadmapMd } from "@/lib/markdown";
 import { START } from "@/lib/home";
 import { More, PageHead, SecHead } from "@/components/ui";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd, pageMeta } from "@/lib/seo";
 import "./start.css";
 
-export const metadata: Metadata = { title: "시작하기", description: "AX 엔지니어 지망생, 업무에 AI 자동화를 쓰고 싶은 실무자, 개발자, 취업 준비생이 어디서 시작하면 좋을지 안내해요." };
+export const metadata: Metadata = pageMeta({
+  path: "/start/",
+  title: "AX 엔지니어 시작하기 · 경험별 학습 경로",
+  description: "AX 엔지니어 지망생, 업무에 AI 자동화를 쓰고 싶은 실무자, 개발자, 취업 준비생이 어디서 시작하면 좋을지 안내해요.",
+  keywords: ["AX 엔지니어 시작하기", "AI 자동화 입문", "비전공자 AI 로드맵", "개발자 AX 전환", "AX 취업 준비"],
+});
 
 type PathCfg = { start: number; route?: number; case?: string; topics: string[]; chapters: string[]; chaptersWhy?: string };
 const ENTRY = "learning-paths/entry-routes.md";
@@ -65,6 +72,7 @@ export default async function StartPage() {
   );
   return (
     <div className="start-guide">
+      <JsonLd data={breadcrumbJsonLd([["시작하기", "/start/"]])} />
       <PageHead
         title="처음 오셨나요"
         lede="업무에 AI를 붙여 반복되는 일을 자동화하는 법을 배우는 곳이에요. 지금 경험에 맞는 시작점을 고르면 첫 실습과 이어서 볼 강의를 바로 안내해요."

@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import { CONTACT, COPYRIGHT as OWNER } from "@/lib/site";
 import { PageHead } from "@/components/ui";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd, pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: "/legal/",
   title: "이용 안내와 저작권",
   description: "AX Engineer Roadmap 사이트의 무료 이용 범위, 저작권, 오픈 소스 라이선스, 상표 안내예요.",
-};
+});
 
 const OSS = [
   ["Pretendard, Noto Sans KR", "본문과 슬라이드 글꼴", "SIL OFL 1.1"],
@@ -29,6 +32,7 @@ const OSS = [
 export default function LegalPage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([["이용 안내와 저작권", "/legal/"]])} />
       <PageHead title="이용 안내와 저작권" lede={<>모든 강의는 무료예요. 아래 이용 조건은 {OWNER}의 교안, 그림, 슬라이드, PDF, 문제와 예제에 적용돼요.</>} />
       <div className="prose">
         <p>

@@ -1,17 +1,41 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { Cover, extraCoverSrc, PageHead, SecHead } from "@/components/ui";
+import JsonLd from "@/components/JsonLd";
 import { advanced, axNumber, projects } from "@/lib/ax";
 import { load } from "@/lib/content";
 import { plainInline } from "@/lib/inline";
+import { breadcrumbJsonLd, collectionPageJsonLd, pageMeta } from "@/lib/seo";
 import "./tips.css";
 
-export const metadata = { title: "실전 심화", description: "개발 기초의 번외 강의와, AI 에이전트를 팀에서 운영하는 에이전트 심화 강의를 한곳에 모았어요." };
+const DESC = "개발 기초의 번외 강의와, AI 에이전트를 팀에서 운영하는 에이전트 심화 강의를 한곳에 모았어요.";
+
+export const metadata: Metadata = pageMeta({
+  path: "/tips/",
+  title: "실전 심화 · AI 에이전트 하네스와 팀 운영",
+  description: DESC,
+  keywords: ["AI 에이전트 운영", "AI 에이전트 하네스", "승인 훅", "스킬 설계", "AX 심화 강의"],
+});
 
 export default function TipsPage() {
   const { extras } = load();
   return (
     <>
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([["실전 심화", "/tips/"]]),
+          collectionPageJsonLd({
+            name: "실전 심화 · 번외 및 에이전트 운영 강의",
+            description: DESC,
+            path: "/tips/",
+            items: [
+              ...extras.map((e) => ({ name: e.title, path: `/extras/${e.dir}/` })),
+              ...advanced.map((a) => ({ name: a.title, path: `/tips/harness/${a.slug}/` })),
+            ],
+          }),
+        ]}
+      />
       <PageHead
         title="실전 심화"
         lede="개발 기초를 보충하는 번외 강의와, 팀 단위 AI 에이전트 운영 심화 강의를 나눠서 모았어요."

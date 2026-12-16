@@ -5,6 +5,8 @@ import { roadmap, readRm, ghBlob, sections } from "@/lib/roadmap";
 import { renderRoadmapMd } from "@/lib/markdown";
 import { PageHead, SecHead } from "@/components/ui";
 import CopyText from "@/components/CopyText";
+import JsonLd from "@/components/JsonLd";
+import { articleJsonLd, breadcrumbJsonLd, pageMeta } from "@/lib/seo";
 import { TEMPLATE_DESC } from "../desc";
 import "../../library.css";
 
@@ -19,7 +21,16 @@ export function generateStaticParams() {
   return roadmap().templates.map((t) => ({ slug: t.slug }));
 }
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  return { title: `${get((await params).slug).t} · 실무 템플릿` };
+  const t = get((await params).slug);
+  const desc = TEMPLATE_DESC[t.slug] || `AX 프로젝트 실무에서 바로 복사해 쓸 수 있는 '${t.t}' 마크다운 양식이에요.`;
+  return pageMeta({
+    path: `/library/templates/${t.slug}/`,
+    title: `${t.t} · 실무 템플릿`,
+    description: desc,
+    type: "article",
+    section: "실무 템플릿",
+    keywords: [t.t, "AX 실무 템플릿", "마크다운 양식", "AI 업무 설계"],
+  });
 }
 
 export default async function TemplatePage({ params }: Params) {
@@ -41,6 +52,23 @@ export default async function TemplatePage({ params }: Params) {
   const same = all.filter((x) => x.when === t.when && x.slug !== t.slug);
   return (
     <>
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([
+            ["사례·자료", "/cases/"],
+            ["실무 템플릿", "/library/templates/"],
+            [t.t, `/library/templates/${t.slug}/`],
+          ]),
+          articleJsonLd({
+            type: "TechArticle",
+            headline: t.t,
+            description: TEMPLATE_DESC[t.slug] || `AX 실무용 '${t.t}' 양식이에요.`,
+            path: `/library/templates/${t.slug}/`,
+            section: "실무 템플릿",
+            keywords: [t.t, "AX 템플릿", "실무 양식"],
+          }),
+        ]}
+      />
       <PageHead
         crumb={[["사례·자료", "/cases/"], ["실무 템플릿", "/library/templates/"], [t.t]]}
         title={t.t}
