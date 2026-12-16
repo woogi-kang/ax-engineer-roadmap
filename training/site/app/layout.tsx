@@ -19,6 +19,7 @@ import { CORE_KEYWORDS, DEFAULT_DESCRIPTION, DEFAULT_OG_IMAGE, SITE_ALT_NAME, SI
 const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
 const naverVerification = process.env.NEXT_PUBLIC_NAVER_SITE_VERIFICATION;
 const bingVerification = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION;
+const cfAnalyticsToken = process.env.NEXT_PUBLIC_CF_ANALYTICS_TOKEN?.trim();
 
 const verificationOther: Record<string, string> = {
   ...(naverVerification ? { "naver-site-verification": naverVerification } : {}),
@@ -130,6 +131,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </div>
         </div>
         <SearchDialog />
+        {cfAnalyticsToken ? (
+          <script
+            defer
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            data-cf-beacon={JSON.stringify({ token: cfAnalyticsToken })}
+          />
+        ) : null}
       </body>
     </html>
   );
