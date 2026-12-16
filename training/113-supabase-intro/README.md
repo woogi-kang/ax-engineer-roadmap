@@ -274,7 +274,7 @@ psql: error: could not translate host name "cd@127.0.0.1" to address: Name or se
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |
 | 새 프로젝트가 안 만들어져요 | 무료 프로젝트 2개를 다 썼어요 | 안 쓰는 연습 프로젝트를 지워요 |
-| 프로젝트가 멈춰 있어요 | 무료 프로젝트를 1주일 동안 안 썼어요 | 프로젝트 화면에서 Restore를 눌러요 |
+| 프로젝트가 멈춰 있어요 | 무료 프로젝트를 1주일 동안 안 썼어요 | 멈춘 화면에서 Resume project를 눌러요 |
 | `PGRST205` `Could not find the table` | 아직 그 표가 없어요 | 114에서 표를 만들어요 |
 | publishable 키로 물었더니 `[]` | RLS를 켜고 정책이 없어요 | 정상이에요. 표는 서버가 `pg`로 읽어요 |
 | `password authentication failed` | 비밀번호 자리를 안 바꿨거나 틀렸어요 | 적어 둔 비밀번호를 넣어요. 잊었다면 데이터베이스 설정에서 새로 만들어요 |
@@ -312,9 +312,9 @@ supabase-intro-slides.pdf    슬라이드 PDF (커밋하지 않아요)
 - 연결 문자열 표의 주소, 포트, IPv4와 IPv6, 사용자 이름 모양은 Supabase 문서(Connect to your database, 2026-12-14)를 옮겼어요. Transaction pooler는 prepared statement를 지원하지 않아요. `pg`는 쿼리에 이름을 붙이지 않으면 prepared statement를 만들지 않는다고 설명했지만, 클라우드 Transaction pooler에서 next-cafe를 직접 실행해 확인하지는 않았어요.
 - 요금과 한도는 supabase.com/pricing을 2026-12-14에 읽은 값이에요.
 - 6쪽과 18쪽의 클라우드 화면은 강사 계정에서 2026-12-15에 찍었어요. 조직 이름과 프로젝트 ID는 모자이크로 가렸어요. 18쪽은 Connect 창의 Connection Method 칸만 잘라 썼어요.
-- 회색 점선 칸 하나는 아직 넣지 못한 캡처예요. 강사 계정에서 찍어 `tools/out/shots/`에 같은 이름으로 넣고 `gen.py`를 다시 실행하면 칸이 화면으로 바뀌어요.
-  - `cloud-paused.png` (21쪽): 일시 중지된 프로젝트와 Restore 단추
-- 클라우드 화면의 이름은 New project의 Region, Connect 창의 Direct connection, Transaction pooler, Session pooler로 확인했어요. Restore 단추 이름은 아직 확인하지 못했어요.
+- 21쪽의 클라우드 화면 두 장도 강사 계정에서 2026-12-16에 찍었어요. 위는 일시 중지된 프로젝트 화면(`cloud-paused.png`, 안내 칸만 잘라 씀), 아래는 Settings > General의 Project availability(`cloud-pause-settings.png`)예요. 조직 이름, 프로젝트 이름, 멤버 이메일은 모자이크로 가렸어요. 1주일 쉬어 저절로 멈춘 프로젝트도 같은 화면인지는 확인하지 못했어요.
+- 이제 회색 점선 칸은 없어요. 다른 캡처를 바꿀 때는 `tools/out/shots/`에 같은 이름으로 넣고 `gen.py`를 다시 실행해요.
+- 클라우드 화면의 이름은 New project의 Region, Connect 창의 Direct connection, Transaction pooler, Session pooler, 멈춘 프로젝트의 Resume project, Settings의 Pause project로 확인했어요.
 
 다시 만들기(이 챕터 폴더에서):
 

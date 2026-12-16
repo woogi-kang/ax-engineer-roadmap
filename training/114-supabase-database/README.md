@@ -467,8 +467,7 @@ supabase-database-slides.pdf    슬라이드 PDF (커밋하지 않아요)
 - 23쪽의 틀린 비밀번호는 dev를 켠 채 값만 바꾸면 옛 Pool이 남아 그대로 저장돼서, dev를 다시 켠 뒤의 로그와 화면을 썼어요.
 - 로컬 Data API는 키를 검사하지 않아서 키 없이 물어도 `[]`가 와요. 19쪽은 publishable 키를 붙인 요청만 보여 줘요.
 - 28쪽의 Connect 창은 강사 계정에서 2026-12-15에 찍었어요. 프로젝트 ID는 모자이크로 가렸어요.
-- 회색 점선 칸 하나는 클라우드에서만 보이는 화면이라 아직 넣지 못한 캡처예요. 강사 계정에서 찍어 `tools/out/shots/`에 같은 이름으로 넣고 `gen.py`를 다시 실행하면 칸이 화면으로 바뀌어요.
-  - `vercel-env.png` (31쪽): Vercel 프로젝트 Settings의 Environment Variables
+- 31쪽의 Vercel Environment Variables 화면(`vercel-env.png`)은 캡처가 아니라 다시 그린 그림이에요. 실제 화면을 찍지 않고 `tools/mock/vercel-env.html`을 `node ../tools/mockshot.js tools/mock/vercel-env.html tools/out/shots/vercel-env.png 820 560`으로 그렸어요. 메뉴와 단추 모양은 실제 Vercel과 다를 수 있고, 값(`postgres.abcdefghijklmnop:example-password@…`)은 예시예요. 그림 아래에도 다시 그린 화면이라고 적었어요. 실제 화면을 찍으면 같은 이름으로 바꿔 넣고 `gen.py`를 다시 실행해요.
 - 연결 문자열 세 가지의 주소, 포트, IPv4와 IPv6, 사용자 이름 모양과 prepared statement 내용은 Supabase 문서(Connect to your database)를 옮겼어요. 클라우드 Transaction pooler에서 next-cafe를 직접 실행해 보지는 않았어요.
 
 다시 만들기(이 챕터 폴더에서):

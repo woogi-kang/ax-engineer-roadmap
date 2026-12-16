@@ -514,15 +514,15 @@
     "htmlSha256": "5760c8ec14c035492048527d57667d18ef0d14e31428fe48b1746c6119f64845"
   },
   "113-supabase-intro/supabase-intro-slides.pdf": {
-    "htmlSha256": "b14f347bd0a3e6618894356bb4840c7584b087d7e48db09f1945a6523f6095c8"
+    "htmlSha256": "fca0c0a2105fca37fd5036435c496a3d567f5b648e961d9c328b9a9f27df901d"
   },
   "114-supabase-database/supabase-database-slides.pdf": {
-    "htmlSha256": "eb42ec66112346f318b2ab1edcc2a54021b78b79e4de7d772c47d8bef086be72"
+    "htmlSha256": "caff8b5731be77277232cb92d9c697dab02a5907a43a8bd0f030335d964071ef"
   },
   "115-supabase-auth/supabase-auth-slides.pdf": {
-    "htmlSha256": "f146e1dfb477a181bcee36a7f8c7891a3239ec33318b02e88c7cf38368ac7cd5"
+    "htmlSha256": "98194028bd894268fcd2fa9e7f57eacc1c189aed73f16e7cb077b542f6d7e6a7"
   },
   "116-supabase-storage/supabase-storage-slides.pdf": {
-    "htmlSha256": "cc67018099d54bdfb00f0d7b251087790ee6d206c631584c2f35d1575813b8e9"
+    "htmlSha256": "2ade5127338c18c780cc9c0d6139ffd3b465769ebb0ac6436f0212fa6c40daa9"
   }
 }

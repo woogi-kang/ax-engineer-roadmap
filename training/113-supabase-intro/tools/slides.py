@@ -375,24 +375,27 @@ for k, (a_, b_, c_) in enumerate(FP):
                  + p(f"flex:1;font-size:25px;color:{SUB}", e(c_)) + '</div>')
 o.append(f'<div{WIPE(1)} style="position:absolute;left:96px;top:190px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
 o.append(tint(2, 96, 190 + 60 + 84, 1728, 168, ERRC, 0.10, 8))
-o.append(caption(940, "연습 프로젝트는 2개까지예요. 1주일 넘게 쉬면 Restore로 다시 켜요", 2, size=28))
+o.append(caption(940, "연습 프로젝트는 2개까지예요. 1주일 넘게 쉬면 Resume project로 다시 켜요", 2, size=28))
 W("cmp4", o, "supabase.com/pricing의 Free와 Pro를 나란히 놓았어요. Free는 돈이 들지 않고, 한 달 사용자 5만 명, 데이터베이스 500MB, 파일 1GB까지 써요. next-cafe 같은 연습 앱이나 사이드 프로젝트에는 넉넉해요. 기억할 것은 빨간 두 줄이에요. 무료 프로젝트는 2개까지만 만들 수 있고, 1주일 동안 요청이 없으면 일시 중지돼요. 멈춘 프로젝트는 대시보드에서 다시 켤 수 있어요. 무료 플랜에는 자동 백업이 없어서 중요한 데이터는 SQL로 내려받아 두는 습관이 좋아요. 이 표에 없는 Edge Functions 호출 50만 번, Realtime 동시 접속 200개, 로그 1일 보관도 무료 한도예요." + PRICE)
 
 # =====================================================================================================================
 # Part 5: errors and traps
 # =====================================================================================================================
 o = [sec("er1")] + head(P5, "무료 프로젝트는 1주일 쉬면 멈춰요")
-h_, hh = shot(96, 200, 1000, 620, "cloud-paused", "일시 중지된 프로젝트 화면과 다시 켜는 Restore 단추", "cloud")
+h_, hh = shot(96, 196, 860, 400, "cloud-paused", "일시 중지된 프로젝트 화면과 다시 켜는 Resume project 단추", "cloud", crop=(178, 144, 818, 440))
 o.append(h_)
+h2_, hh2 = shot(96, 196 + hh + 24, 860, 260, "cloud-pause-settings", "Settings > General의 Project availability: Restart project와 Pause project", "cloud",
+                fade(1), crop=(637, 214, 1366, 451))
+o.append(h2_)
 RX = 1160
 ER3 = [("멈춘 프로젝트", "1주일 동안 요청이 없으면 일시 중지돼요. 데이터는 남아 있어요", ERRC),
-       ("다시 켜기", "프로젝트 화면의 Restore를 누르고 기다려요", BRW),
+       ("다시 켜기", "멈춘 화면의 Resume project를 누르고 기다려요. 화면에 적힌 날짜가 지나면 다시 켤 수 없고 백업만 내려받아요", BRW),
        ("새 프로젝트가 안 만들어지면", "무료는 2개까지예요. 안 쓰는 연습 프로젝트를 지워요", DATA),
        ("백업 습관", "무료 플랜은 백업이 없어요. 중요한 표는 SQL로 내려받아 둬요", SUPA)]
 for k, (a_, b_, c) in enumerate(ER3):
     o.append(p(f"position:absolute;left:{RX}px;top:{206 + k * 170}px;font-size:29px;font-weight:900;color:{c}", e(a_), fade(k + 1) if k else ""))
     o.append(note(RX, 252 + k * 170, 664, e(b_), SUB, 25, fade(k + 1) if k else ""))
-W("er1", o, "무료 프로젝트는 1주일 동안 요청이 하나도 없으면 일시 중지돼요. 지워지는 것은 아니고 데이터는 그대로 있어요. 113을 듣고 114까지 1주일 넘게 쉬었다면 next-cafe가 데이터베이스에 붙지 않을 수 있어요. 그럴 때는 먼저 대시보드를 열어 봐요. 프로젝트 화면의 Restore를 누르고 잠시 기다리면 다시 켜져요. 무료 계정은 프로젝트를 2개까지 만들 수 있어요. 새 프로젝트가 안 만들어지면 안 쓰는 연습 프로젝트를 지워 자리를 비워요. 무료 플랜에는 자동 백업이 없어서 중요한 표는 SQL로 내려받아 두는 습관을 들여요." + PRICE + PEND)
+W("er1", o, "무료 프로젝트는 1주일 동안 요청이 하나도 없으면 일시 중지돼요. 지워지는 것은 아니고 데이터는 그대로 있어요. 113을 듣고 114까지 1주일 넘게 쉬었다면 next-cafe가 데이터베이스에 붙지 않을 수 있어요. 그럴 때는 먼저 대시보드를 열어 봐요. 위 화면처럼 프로젝트가 멈췄다고 나오면 Resume project를 누르고 잠시 기다려요. 화면에 적힌 날짜까지는 언제든 다시 켤 수 있고, 그 날짜가 지나면 다시 켤 수 없고 백업만 내려받을 수 있어요. 아래 화면은 Settings의 General이에요. Pause project로 안 쓰는 프로젝트를 직접 멈출 수도 있어요. 무료 계정은 프로젝트를 2개까지 만들 수 있어요. 새 프로젝트가 안 만들어지면 안 쓰는 연습 프로젝트를 지워 자리를 비워요. 무료 플랜에는 자동 백업이 없어서 중요한 표는 SQL로 내려받아 두는 습관을 들여요." + PRICE)
 
 o = [sec("er2")] + head(P5, "비밀번호 자리를 그대로 두거나 특수문자를 그냥 넣으면")
 R = T("url_placeholder") + [("out", "")] + T("url_at") + [("out", "")] + T("url_enc")
@@ -476,7 +479,7 @@ CK = [("next-cafe 프로젝트를 만들었어요", "무료 계정은 2개까지
       ("데이터베이스 비밀번호를 따로 적어 두었어요", "DATABASE_URL의 비밀번호 자리에 넣어요", ERRC),
       ("Connect 창에서 Transaction pooler 문자열을 찾았어요", "포트가 6543인 문자열", DATA),
       ("SQL Editor에서 select 한 줄을 돌려 봤어요", "Role postgres로 돌아요", BL),
-      ("1주일 넘게 쉬었다면 Restore로 다시 켰어요", "무료 프로젝트는 쉬면 멈춰요", GRAY)]
+      ("1주일 넘게 쉬었다면 Resume project로 다시 켰어요", "무료 프로젝트는 쉬면 멈춰요", GRAY)]
 rows_ = []
 for t, d, c in CK:
     rows_.append(f'<div style="height:128px;display:flex;flex-direction:row;align-items:center;gap:28px;border-top:2px solid {LINE}">'
@@ -484,14 +487,14 @@ for t, d, c in CK:
                  + p(f"width:1000px;font-size:32px;font-weight:700;color:{INK}", e(t))
                  + p(f"flex:1;font-size:25px;color:{SUB}", e(d)) + '</div>')
 o.append(f'<div{STAGGER(1, 110)} style="position:absolute;left:96px;top:200px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
-W("rt3", o, "114를 시작하기 전에 다섯 가지를 확인해요. next-cafe 프로젝트가 있고, 데이터베이스 비밀번호를 적어 두었고, Connect 창에서 포트가 6543인 Transaction pooler 문자열을 찾을 수 있으면 돼요. SQL Editor에서 select 한 줄을 돌려 보면 프로젝트가 살아 있는지도 같이 확인돼요. 1주일 넘게 쉬었다면 프로젝트가 멈췄을 수 있으니 Restore로 다시 켜 두어요. 연결 문자열은 비밀번호가 들어 있으니 메신저나 GitHub에 올리지 않아요.")
+W("rt3", o, "114를 시작하기 전에 다섯 가지를 확인해요. next-cafe 프로젝트가 있고, 데이터베이스 비밀번호를 적어 두었고, Connect 창에서 포트가 6543인 Transaction pooler 문자열을 찾을 수 있으면 돼요. SQL Editor에서 select 한 줄을 돌려 보면 프로젝트가 살아 있는지도 같이 확인돼요. 1주일 넘게 쉬었다면 프로젝트가 멈췄을 수 있으니 Resume project로 다시 켜 두어요. 연결 문자열은 비밀번호가 들어 있으니 메신저나 GitHub에 올리지 않아요.")
 
 # =====================================================================================================================
 # wrap up
 # =====================================================================================================================
 o = [sec("trouble")] + head("막힐 때", "이런 장면이 보이면 여기를 봐요")
 TR = [("새 프로젝트가 만들어지지 않아요", "무료 프로젝트 2개를 다 썼어요", "안 쓰는 프로젝트를 지워요"),
-      ("프로젝트가 멈춰 있어요", "무료 프로젝트를 1주일 안 썼어요", "프로젝트 화면에서 Restore"),
+      ("프로젝트가 멈춰 있어요", "무료 프로젝트를 1주일 안 썼어요", "멈춘 화면에서 Resume project"),
       ("PGRST205 Could not find the table", "아직 그 표가 없어요", "114에서 표를 만들어요"),
       ("publishable 키로 물었더니 []", "RLS를 켜고 정책이 없어요", "정상이에요. 표는 pg로 읽어요"),
       ("password authentication failed", "비밀번호 자리를 안 바꿨거나 틀렸어요", "적어 둔 비밀번호를 넣어요"),
@@ -512,7 +515,7 @@ RCP = [("같이 보는 저장소, 로그인, 사진이 필요해요", "Supabase 
        ("next-cafe 서버가 DB에 붙어요", "Transaction pooler", "DATABASE_URL · 6543 · 114", DATA),
        ("로그인과 사진을 붙여요", "프로젝트 주소 + publishable 키", "NEXT_PUBLIC_SUPABASE_… · 115", NXS),
        ("모든 규칙을 건너뛰는 키", "secret 키", "이 과정에서는 쓰지 않아요", ERRC),
-       ("오랜만에 왔더니 안 붙어요", "Restore", "1주일 쉬면 멈춰요", GRAY)]
+       ("오랜만에 왔더니 안 붙어요", "Resume project", "1주일 쉬면 멈춰요", GRAY)]
 rows_ = []
 for k, (when, what, code_, c) in enumerate(RCP):
     rows_.append(f'<div style="height:116px;box-sizing:border-box;padding:0 12px;display:flex;flex-direction:row;align-items:center;border-top:2px solid {LINE}">'
@@ -520,7 +523,7 @@ for k, (when, what, code_, c) in enumerate(RCP):
                  + p(f"width:500px;font-size:28px;font-weight:700;color:{c}", e(what))
                  + p(f"flex:1;font-family:{MONO};font-size:22px;color:{SUB};white-space:pre", e(code_)) + '</div>')
 o.append(f'<div{STAGGER(1, 70)} style="position:absolute;left:96px;top:200px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
-W("recap", o, "오늘 배운 것을 언제 쓰는지로 정리해요. 여럿이 같이 보는 저장소, 로그인, 사진이 필요하면 Supabase 프로젝트를 만들어요. SQL은 SQL Editor에서 돌려요. next-cafe 서버가 데이터베이스에 붙을 때는 Transaction pooler 문자열을 DATABASE_URL에 넣고, 로그인과 사진은 프로젝트 주소와 publishable 키로 다뤄요. secret 키는 이 과정에서 쓰지 않아요. 오랜만에 왔더니 붙지 않으면 프로젝트가 멈췄는지 보고 Restore를 눌러요. 다음 114에서는 menus 표를 만들고 next-cafe가 표에서 메뉴를 읽게 해요.")
+W("recap", o, "오늘 배운 것을 언제 쓰는지로 정리해요. 여럿이 같이 보는 저장소, 로그인, 사진이 필요하면 Supabase 프로젝트를 만들어요. SQL은 SQL Editor에서 돌려요. next-cafe 서버가 데이터베이스에 붙을 때는 Transaction pooler 문자열을 DATABASE_URL에 넣고, 로그인과 사진은 프로젝트 주소와 publishable 키로 다뤄요. secret 키는 이 과정에서 쓰지 않아요. 오랜만에 왔더니 붙지 않으면 프로젝트가 멈췄는지 보고 Resume project를 눌러요. 다음 114에서는 menus 표를 만들고 next-cafe가 표에서 메뉴를 읽게 해요.")
 
 o = [sec("cheatsheet", bg="#FFFFFF")] + head("한 장 요약", "Supabase 프로젝트에서 챙길 것")
 CA = [("DATABASE_URL", "postgresql://postgres.[PROJECT-REF]:\n  [YOUR-DATABASE-PASSWORD]@\n  aws-[INDEX]-[REGION].pooler.supabase.com\n  :6543/postgres"),
