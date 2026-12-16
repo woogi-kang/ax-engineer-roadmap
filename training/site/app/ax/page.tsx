@@ -109,6 +109,12 @@ export default function Ax() {
             <span className="meta"><span className="badge">설계 시뮬레이터</span></span>
             <ChevronRight className="go" aria-hidden />
           </Link>
+          <Link className="row" href="/ax/workbench/" id="workbench">
+            <span className="no">05</span>
+            <span className="tx"><strong>한국형 AX 문서·공공 API 워크벤치</strong><span>HWPX 최신본·열람 권한(ACL), PMS/ERP, 공공 API 4종 교차 검토와 HITL 승인을 체험해 보세요.</span></span>
+            <span className="meta"><span className="badge">준서비스 캡스톤</span></span>
+            <ChevronRight className="go" aria-hidden />
+          </Link>
         </nav>
 
         <div className="ax-code-labs" id="code-labs">
