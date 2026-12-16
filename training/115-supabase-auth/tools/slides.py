@@ -541,7 +541,7 @@ for k, (a_, b_) in enumerate([("기본 메일 발송", "한 시간에 2통까지
     o.append(say(1140, y + 40, 684, e(b_), ERRC if k == 2 else INK, 30, k + 1))
 o.append(say(1140, 700, 684, "Supabase 문서 · Auth의 SMTP 안내", GRAY, 20, 4, 400))
 o.append(caption(790, "수업에서는 Confirm email을 끄고 a@example.com, b@example.com으로 가입해요. 실제 서비스는 메일 서비스를 따로 연결해요", 4, INK, 28))
-W("rt2", o, "클라우드 프로젝트에서는 Confirm email이 켜진 채로 시작해요. 로컬과 다른 점이에요. 켜진 채로 수업을 하면 막혀요. Supabase가 기본으로 보내 주는 메일은 한 시간에 2통까지이고, 프로젝트 팀원으로 등록된 주소에만 보내요. 그 밖의 주소로 가입하면 Email address not authorized. 오류가 나요. 숫자는 요금제와 상관없이 같고, 예고 없이 바뀔 수 있다고 문서에 적혀 있어요. 그래서 수업에서는 Authentication 메뉴에서 Confirm email을 끄고, 예시 주소로 가입해요. 그러면 우리 코드처럼 가입하자마자 로그인돼요. 실제 서비스에서는 메일 발송 서비스를 따로 연결하고 다시 켜요. 왼쪽 대시보드 화면은 강사가 클라우드 계정에서 찍어 넣을 자리예요. 문서 내용은 supabase.com/docs/guides/auth/auth-smtp를 2026년 12월에 본 기준이에요." + CLOUD)
+W("rt2", o, "클라우드 프로젝트에서는 Confirm email이 켜진 채로 시작해요. 로컬과 다른 점이에요. 켜진 채로 수업을 하면 막혀요. Supabase가 기본으로 보내 주는 메일은 한 시간에 2통까지이고, 프로젝트 팀원으로 등록된 주소에만 보내요. 그 밖의 주소로 가입하면 Email address not authorized. 오류가 나요. 숫자는 요금제와 상관없이 같고, 예고 없이 바뀔 수 있다고 문서에 적혀 있어요. 그래서 수업에서는 Authentication 메뉴에서 Confirm email을 끄고, 예시 주소로 가입해요. 그러면 우리 코드처럼 가입하자마자 로그인돼요. 실제 서비스에서는 메일 발송 서비스를 따로 연결하고 다시 켜요. 왼쪽은 대시보드 화면을 다시 그린 그림이에요. Confirm email 스위치를 끈 모습이에요. 문서 내용은 supabase.com/docs/guides/auth/auth-smtp를 2026년 12월에 본 기준이에요.")
 
 o = [sec("rt3")] + head(P6, "Vercel에도 두 값을 넣어요", GR)
 o.append(cloudframe(96, 184, 1000, 560, "vercel_env_supabase", "Settings의 Environment Variables에 NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY를 더한 화면. 값은 가려서 찍어요.", "Vercel › 프로젝트 › Settings › Environment Variables"))
@@ -550,7 +550,7 @@ for k, (t_, c) in enumerate([("NEXT_PUBLIC_SUPABASE_URL", AUTH), ("NEXT_PUBLIC_S
     o.append(chip(1140, 200 + k * 96, t_, c, fade(k + 1), 21))
 o.append(say(1140, 600, 684, "NEXT_PUBLIC_ 값은 빌드할 때 들어가요. 넣은 뒤 Redeploy해요", INK, 26, 5))
 o.append(caption(790, "배포한 주소에서 가입하고 /my-orders가 열리면 끝이에요", 6, INK, 30))
-W("rt3", o, "배포한 앱도 같은 두 값이 필요해요. 103에서 한 것처럼 Vercel 프로젝트의 Settings, Environment Variables에 NEXT_PUBLIC_SUPABASE_URL과 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY를 더해요. DATABASE_URL은 114에서 이미 넣었어요. secret 키는 어디에도 넣지 않아요. NEXT_PUBLIC_으로 시작하는 값은 빌드할 때 코드에 들어가니, 값을 넣은 뒤에는 Redeploy를 눌러 다시 빌드해요. 빼먹으면 5파트에서 본 것처럼 모든 페이지가 500이에요. 배포한 주소에서 가입하고 내 주문이 열리면 끝이에요. Confirm email을 켜서 쓴다면 Authentication의 URL Configuration에서 Site URL도 배포 주소로 바꿔야 메일 링크가 그 주소로 와요." + CLOUD)
+W("rt3", o, "배포한 앱도 같은 두 값이 필요해요. 103에서 한 것처럼 Vercel 프로젝트의 Settings, Environment Variables에 NEXT_PUBLIC_SUPABASE_URL과 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY를 더해요. DATABASE_URL은 114에서 이미 넣었어요. secret 키는 어디에도 넣지 않아요. NEXT_PUBLIC_으로 시작하는 값은 빌드할 때 코드에 들어가니, 값을 넣은 뒤에는 Redeploy를 눌러 다시 빌드해요. 빼먹으면 5파트에서 본 것처럼 모든 페이지가 500이에요. 배포한 주소에서 가입하고 내 주문이 열리면 끝이에요. Confirm email을 켜서 쓴다면 Authentication의 URL Configuration에서 Site URL도 배포 주소로 바꿔야 메일 링크가 그 주소로 와요. 왼쪽은 Vercel 화면을 다시 그린 그림이고 값은 예시예요.")
 
 # =====================================================================================================================
 # wrap-up

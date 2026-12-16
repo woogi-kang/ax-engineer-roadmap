@@ -18,7 +18,7 @@ Real outputs only. Every string comes from tools/out/res.json and tools/out/shot
 capture run (tools/capture/CAPTURE.md): next-cafe at tag s116 with `npm run dev` (Next.js 16.5.1, React 19.3.1,
 Node.js 26.14.0, @supabase/supabase-js 2.120.0, pg 8.23.1) against a local Supabase stack (CLI 3.6.0), so hosts read
 127.0.0.1:58321 where the class sees <project>.supabase.co. Screens are Chromium screenshots (1000 css px, 2x).
-Dashboard screens of the cloud project are dashed "캡처 대기" frames that name their file. Signed-URL tokens and API
+Two cloud dashboard screens (dash-new-bucket, dash-buckets) are 1x captures from the instructor account, masked. Signed-URL tokens and API
 keys are cut to their first characters by collect.py.
 
 Layout rules (Stageshow skill, github.com/benjitaylor/skills, as summarised in ../tools/DESIGN.md):
@@ -163,10 +163,11 @@ def label(x, y, text, color, order=None, size=26, mono=True, attrs="", bg="#F6F5
 
 
 class Shot:
-    """A browser window showing part of a real screenshot. crop = (x, y, w, h) in css px of the page; the png is 2x.
+    """A browser window showing part of a real screenshot. crop = (x, y, w, h) in css px of the page; the png is dpr x (2 for
+    our captures, 1 for the dashboard screenshots the instructor sent).
     pt(x, y) maps a page point (css px) onto the slide."""
-    def __init__(self, left, top, w, shot, url, crop, tid=None, attrs="", img_attrs="", bar=True):
-        self.left, self.top, self.w, self.shot, self.url, self.crop = left, top, w, shot, url, crop
+    def __init__(self, left, top, w, shot, url, crop, tid=None, attrs="", img_attrs="", bar=True, dpr=2):
+        self.left, self.top, self.w, self.shot, self.url, self.crop, self.dpr = left, top, w, shot, url, crop, dpr
         self.s = w / crop[2]
         self.bar = BAR if bar else 0
         self.h = int(self.bar + crop[3] * self.s)
@@ -181,7 +182,7 @@ class Shot:
 
     def html(self, extra=""):
         x, y, w, h = self.crop
-        uri = img_uri(os.path.join(SHOTS, self.shot + ".png"), (int(x * 2), int(y * 2), int((x + w) * 2), int((y + h) * 2)))
+        uri = img_uri(os.path.join(SHOTS, self.shot + ".png"), (int(x * self.dpr), int(y * self.dpr), int((x + w) * self.dpr), int((y + h) * self.dpr)))
         idt = f' id="{self.tid}"' if self.tid else ""
         bar = ""
         if self.bar:

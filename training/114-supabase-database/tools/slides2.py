@@ -179,8 +179,8 @@ o.append(note(96, 196 + tth + 140, 1728, f'{mono("cp .env.example .env.local", I
 W("rt3", o, "102에서 .env*는 .gitignore로 막고 .env.example만 올리기로 했어요. 오늘 DATABASE_URL을 새로 썼으니 .env.example에도 같은 이름을 적어요. 값은 Transaction pooler 모양 그대로 두고 프로젝트 ID, 비밀번호, 풀러 주소는 대괄호 자리 표시로 남겨요. 주석에 서버에서만 읽고 NEXT_PUBLIC_을 붙이지 않는다고 적어 두면 다음 사람이 실수하지 않아요. 새로 합류한 팀원은 이 파일을 .env.local로 복사하고 자리만 채우면 돼요. git diff로 보면 .env.example에 네 줄만 늘었어요." + TERM)
 
 o = [sec("rt4")] + head(P6, "Vercel에도 DATABASE_URL을 넣어요. 빌드도 표를 읽어요")
-o.append(pending(96, 196, 820, 560, "vercel-env.png", "Vercel 프로젝트 Settings의 Environment Variables (103에서 본 화면)",
-                 ["Key에 DATABASE_URL", "Value에 Transaction pooler 문자열", "저장한 뒤 다시 배포해요"]))
+o.append(f'<img src="{img_uri(os.path.join(SHOTS, "vercel-env.png"))}" style="position:absolute;left:96px;top:196px;width:820px;height:560px;border-radius:12px;'
+         'box-shadow:0 2px 0 #D9D6CE, 0 18px 40px rgba(29,35,48,0.12)">')
 BN = rd("build-nourl.log").rstrip("\n").split("\n")
 TL = [("cmd", "npm run build  (DATABASE_URL 없이)"), ("err", next(l for l in BN if l.startswith("Error: Failed to collect configuration"))),
       ("err", next(l for l in BN if "[cause]" in l).strip()), ("err", "> Build error occurred"), ("err", next(l for l in BN if l.startswith("Error: Failed to collect page data")))]
@@ -193,7 +193,7 @@ th2, tth2, tcy2 = term(960, 196 + tth + 26, 864, TL2, 17, title="터미널 · ne
 o.append(f'<div{rise(2)}>{th2}</div>')
 o.append(tint(2, 960 + 20, tcy2(2) - 13, 300, 52, GR, 0.25))
 o.append(caption(800, "getMenus는 빌드할 때 미리 페이지를 만들면서 DB를 읽어요. 그래서 빌드 환경에도 값이 있어야 해요", 3, INK, 28, 96, 820))
-W("rt4", o, "103에서 Vercel에 배포할 때 Environment Variables 화면을 봤어요. 같은 곳에 DATABASE_URL을 넣고 값에는 Transaction pooler 문자열을 넣어요. 저장한 값은 다음 배포부터 쓰이니 저장한 뒤 다시 배포해요. 이 값이 실행할 때만 필요한 게 아니에요. 오른쪽 위는 DATABASE_URL 없이 npm run build를 한 결과예요. 페이지 정보를 모으는 단계에서 lib/db.ts의 오류로 빌드가 멈춰요. 아래는 값이 있을 때예요. 정적 페이지를 만드는 동안 DB에서 메뉴를 읽어요가 두 번 찍혀요. getMenus에 use cache를 붙여서 빌드 때 메뉴를 미리 읽어 /admin과 /api/menus를 만들어 두고, 1시간마다 다시 만들어요. 그래서 Vercel에서는 빌드 환경에서도 DATABASE_URL을 읽을 수 있어야 해요." + PEND + TERM)
+W("rt4", o, "103에서 Vercel에 배포할 때 Environment Variables 화면을 봤어요. 같은 곳에 DATABASE_URL을 넣고 값에는 Transaction pooler 문자열을 넣어요. 왼쪽은 그 화면을 다시 그린 그림이고 값은 예시예요. 저장한 값은 다음 배포부터 쓰이니 저장한 뒤 다시 배포해요. 이 값이 실행할 때만 필요한 게 아니에요. 오른쪽 위는 DATABASE_URL 없이 npm run build를 한 결과예요. 페이지 정보를 모으는 단계에서 lib/db.ts의 오류로 빌드가 멈춰요. 아래는 값이 있을 때예요. 정적 페이지를 만드는 동안 DB에서 메뉴를 읽어요가 두 번 찍혀요. getMenus에 use cache를 붙여서 빌드 때 메뉴를 미리 읽어 /admin과 /api/menus를 만들어 두고, 1시간마다 다시 만들어요. 그래서 Vercel에서는 빌드 환경에서도 DATABASE_URL을 읽을 수 있어야 해요." + TERM)
 
 o = [sec("rt5")] + head(P6, "Transaction 풀러에서는 이름 붙인 prepared statement를 피해요")
 EX = ["// 이 과정의 코드: 이름 없이 보내요", 'await pool.query("select * from menus where id = $1", [id]);', "",

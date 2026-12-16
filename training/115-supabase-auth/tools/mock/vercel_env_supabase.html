@@ -1,0 +1,56 @@
+<!doctype html><meta charset="utf-8"><style>@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,'Noto Sans KR',Arial,sans-serif;background:#fff;color:#171717;font-size:13px;width:100vw;height:100vh;overflow:hidden;display:flex;flex-direction:column}
+.top{height:44px;border-bottom:1px solid #eaeaea;display:flex;align-items:center;gap:8px;padding:0 18px;font-weight:500}
+.top .sep{color:#c7c7c7}.top .dim{color:#666}
+.av{width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#a1a1a1,#d4d4d4)}
+.tabs{height:40px;border-bottom:1px solid #eaeaea;display:flex;align-items:flex-end;gap:20px;padding:0 18px;color:#666}
+.tabs span{padding-bottom:10px}.tabs .on{color:#171717;border-bottom:2px solid #171717}
+.main{flex:1;display:flex;min-height:0}
+.nav{width:178px;padding:18px 10px;display:flex;flex-direction:column;gap:2px;color:#666;border-right:1px solid #f2f2f2}
+.nav span{padding:6px 10px;border-radius:6px}.nav .on{background:#f2f2f2;color:#171717;font-weight:500}
+.body{flex:1;padding:20px 24px;display:flex;flex-direction:column;gap:12px;min-width:0}
+h1{font-size:20px;font-weight:600}
+.sub{color:#666;line-height:1.5}
+.card{border:1px solid #eaeaea;border-radius:8px;overflow:hidden}
+.ch{padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.lbl{font-size:12px;color:#666;margin-bottom:4px}
+.row{display:flex;gap:10px}
+.in{border:1px solid #d9d9d9;border-radius:6px;padding:7px 10px;font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#fff}
+.k{flex:0 0 40%;min-width:0}.v{flex:1;min-width:0}
+.cf{background:#fafafa;border-top:1px solid #eaeaea;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;color:#666}
+.btn{background:#171717;color:#fff;border-radius:6px;padding:7px 14px;font-weight:500}
+.sel{border:1px solid #d9d9d9;border-radius:6px;padding:6px 10px;display:inline-flex;gap:6px;align-items:center;background:#fff;color:#171717}
+.chk{display:inline-flex;align-items:center;gap:6px;margin-right:14px;color:#171717}
+.box{width:14px;height:14px;border-radius:3px;background:#171717;color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center}
+.list .it{display:flex;align-items:center;gap:12px;padding:10px 14px;border-top:1px solid #eaeaea}
+.list .it:first-child{border-top:0}
+.mono{font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-size:12px;font-weight:600}
+.dots{color:#8f8f8f;letter-spacing:2px;flex:1}
+.pill{font-size:11px;color:#666;border:1px solid #eaeaea;border-radius:999px;padding:2px 8px}
+.new{background:#f0f7ff}
+.foot{height:30px;background:#f4f2ec;border-top:1px solid #e3ded3;color:#8a8478;font-size:14px;display:flex;align-items:center;padding:0 14px;font-family:'Noto Sans KR',Inter,sans-serif}</style>
+<div class="top"><div class="av"></div><span>my-team</span><span class="sep">/</span><span>next-cafe</span></div>
+<div class="tabs"><span>Overview</span><span>Deployments</span><span>Logs</span><span>Storage</span><span class="on">Settings</span></div>
+<div class="main">
+ <div class="nav"><span>General</span><span>Build and Deployment</span><span>Domains</span><span class="on">Environment Variables</span><span>Git</span><span>Functions</span></div>
+ <div class="body">
+  <h1>Environment Variables</h1>
+  <div class="card">
+   <div class="ch">
+    <div><div class="lbl">Environments</div><span class="chk"><span class="box">✓</span>Production</span><span class="chk"><span class="box">✓</span>Preview</span><span class="chk"><span class="box">✓</span>Development</span></div>
+    <div class="row"><div class="k"><div class="lbl">Key</div><div class="in">NEXT_PUBLIC_SUPABASE_URL</div></div>
+    <div class="v"><div class="lbl">Value</div><div class="in">https://abcdefghijklmnop.supabase.co</div></div></div>
+    <div class="row"><div class="k"><div class="in">NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY</div></div>
+    <div class="v"><div class="in">sb_publishable_example0000000000000000</div></div></div>
+   </div>
+   <div class="cf"><span>+ Add Another</span><span class="btn">Save</span></div>
+  </div>
+  <div class="card list">
+   <div class="it new"><span class="mono">NEXT_PUBLIC_SUPABASE_URL</span><span class="dots">••••••••••••</span><span class="pill">All Environments</span></div>
+   <div class="it new"><span class="mono">NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY</span><span class="dots">••••••••</span><span class="pill">All Environments</span></div>
+   <div class="it"><span class="mono">DATABASE_URL</span><span class="dots">••••••••••••</span><span class="pill">All Environments</span></div>
+  </div>
+ </div>
+</div>
+<div class="foot">다시 그린 화면 · 실제 Vercel 화면과 모양이 조금 달라요 · 값은 예시예요</div>

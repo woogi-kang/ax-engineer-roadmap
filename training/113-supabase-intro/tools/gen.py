@@ -16,8 +16,8 @@ side project, what to have ready for 114. No code changes in 113 (113's end is t
 Terminal lines and app screens come from tools/terminal.py (it runs tools/demo.js): next-cafe at tag s112 of the
 course repo, Node.js 26.14.0, git 2.43.0; Supabase answers come from a local stack (CLI 3.6.0, Postgres 17.12) that
 stands in for the cloud project, and the Studio screens are that stack's local Studio. Cloud-only screens (New
-project, the Connect sheet with the pooler choices, a paused project) show a "캡처 대기" frame until the file is in
-tools/out/shots/; the list is printed at the end.
+project, the Connect sheet with the pooler choices, a paused project and Settings > General) are hand-taken files in
+tools/out/shots/; a missing one shows a "캡처 대기" frame, and the list is printed at the end.
 
 Layout rules (Stageshow skill, github.com/benjitaylor/skills: SKILL.md and references craft, framing, teaching,
 annotations, review read for this deck):

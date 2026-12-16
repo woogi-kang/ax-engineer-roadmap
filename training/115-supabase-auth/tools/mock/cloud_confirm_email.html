@@ -1,0 +1,48 @@
+<!doctype html><meta charset="utf-8"><style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,'Noto Sans KR',Arial,sans-serif;background:#121212;color:#ededed;font-size:13px;width:100vw;height:100vh;overflow:hidden;display:flex;flex-direction:column}
+.top{height:44px;border-bottom:1px solid #2e2e2e;display:flex;align-items:center;gap:10px;padding:0 16px;color:#ededed}
+.top .sep{color:#555}.blur{width:70px;height:10px;border-radius:3px;background:#3a3a3a}
+.badge{font-size:10px;border:1px solid #4a4a4a;border-radius:999px;padding:1px 6px;color:#a0a0a0}
+.main{flex:1;display:flex;min-height:0}
+.rail{width:44px;border-right:1px solid #2e2e2e;display:flex;flex-direction:column;align-items:center;gap:16px;padding-top:14px}
+.rail i{width:16px;height:16px;border:1.5px solid #6b6b6b;border-radius:4px;display:block}.rail i.on{border-color:#ededed}
+.nav{width:200px;border-right:1px solid #2e2e2e;padding:14px 12px;display:flex;flex-direction:column;gap:2px;color:#a0a0a0}
+.nav .h{font-size:14px;color:#ededed;padding:0 8px 10px}
+.nav .g{font-family:'DejaVu Sans Mono',monospace;font-size:11px;letter-spacing:1px;color:#707070;padding:12px 8px 6px}
+.nav span{padding:5px 8px;border-radius:6px}.nav .on{background:#2a2a2a;color:#ededed}
+.body{flex:1;padding:20px 26px;display:flex;flex-direction:column;gap:12px;min-width:0}
+h1{font-size:19px;font-weight:500}
+.sub{color:#a0a0a0}
+.card{border:1px solid #2e2e2e;border-radius:8px;background:#171717;overflow:hidden}
+.prov{display:flex;align-items:center;gap:10px;padding:11px 14px;border-top:1px solid #2e2e2e}
+.prov:first-child{border-top:0}.prov .st{margin-left:auto;font-size:11px;color:#3ecf8e}
+.opt{display:flex;align-items:flex-start;gap:12px;padding:10px 14px 10px 36px;border-top:1px solid #262626}
+.opt div{flex:1}.opt b{font-weight:500;color:#ededed;display:block;margin-bottom:2px}.opt small{color:#8f8f8f;font-size:12px}
+.sw{width:30px;height:17px;border-radius:999px;background:#3a3a3a;position:relative;flex:none;margin-top:2px}
+.sw:after{content:"";position:absolute;left:2px;top:2px;width:13px;height:13px;border-radius:50%;background:#bdbdbd}
+.sw.on{background:#3ecf8e}.sw.on:after{left:15px;background:#fff}
+.ft{display:flex;justify-content:flex-end;gap:8px;padding:10px 14px;border-top:1px solid #2e2e2e}
+.b{border:1px solid #3a3a3a;border-radius:6px;padding:5px 12px}.b.g{background:#006239;border-color:#3ecf8e}
+.foot{height:30px;background:#1d1d1d;border-top:1px solid #2e2e2e;color:#8a8a8a;font-size:14px;display:flex;align-items:center;padding:0 14px;font-family:'Noto Sans KR',Inter,sans-serif}
+</style>
+<div class="top"><span class="blur"></span><span class="badge">FREE</span><span class="sep">/</span><span class="blur"></span><span class="sep">/</span><span>main</span></div>
+<div class="main">
+ <div class="rail"><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i></div>
+ <div class="nav"><div class="h">Authentication</div><div class="g">MANAGE</div><span>Users</span>
+  <div class="g">CONFIGURATION</div><span class="on">Sign In / Providers</span><span>Email</span><span>Policies</span><span>Sessions</span><span>Rate Limits</span><span>URL Configuration</span></div>
+ <div class="body">
+  <h1>Sign In / Providers</h1>
+  <div class="sub">Configure how users sign in to your app.</div>
+  <div class="card">
+   <div class="prov"><b>Email</b><span class="st">Enabled</span></div>
+   <div class="opt"><div><b>Enable Email provider</b><small>Allow users to sign up and sign in with email and password.</small></div><span class="sw on"></span></div>
+   <div class="opt"><div><b>Secure email change</b><small>Users confirm a change on both the old and the new address.</small></div><span class="sw on"></span></div>
+   <div class="opt"><div><b>Confirm email</b><small>Users need to confirm their email address before signing in for the first time.</small></div><span class="sw"></span></div>
+   <div class="ft"><span class="b">Cancel</span><span class="b g">Save</span></div>
+   <div class="prov"><b>Phone</b><span class="st" style="color:#8f8f8f">Disabled</span></div>
+  </div>
+ </div>
+</div>
+<div class="foot">다시 그린 화면 · 실제 Supabase 화면과 모양이 조금 달라요 · Confirm email을 끈 상태예요</div>
