@@ -15,6 +15,8 @@ pre, code, kbd, .mono { font-family: var(--font-mono); }
 code { font-size: 0.9em; background: var(--code); padding: 0.1em 0.38em; border-radius: var(--r-s); }
 /* 글 속 코드: 색과 테두리로 본문과 또렷하게 갈라요 */
 :not(pre) > code { background: var(--inline-code-bg); border: 1px solid var(--inline-code-line); color: var(--inline-code-ink); font-weight: 500; line-height: 1.35; vertical-align: 0.02em; padding: 0.08em 0.4em; }
+/* 코드 블록 안의 code는 부모 pre의 바탕·글자색을 그대로 써요 */
+pre > code { background: none; padding: 0; border: 0; border-radius: 0; font-size: inherit; color: inherit; }
 .i { width: 18px; height: 18px; flex: none; }
 :focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; border-radius: var(--r-s); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
