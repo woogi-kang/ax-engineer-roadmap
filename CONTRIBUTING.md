@@ -39,8 +39,9 @@ npm run verify
 
 `verify`는 README 렌더링 검사에 필요한 의존성을 설치한 뒤 내부 링크, 한국어·영어 문서, 사례 메타데이터, 공개 사례·실패 사례·채용 기록 JSON, 버전이 서로 맞는지 검사한다. 이어 README 렌더링, 출처 기록 검사의 회귀 테스트, Beauty/D2C Python 테스트와 커밋 산출물 재현, npm 보안 감사를 확인한다. 외부 링크 전체 상태 검사는 네트워크에 의존하므로 `npm run check:external`과 GitHub Actions의 주간 검사에서 따로 실행한다.
 
-## 웹사이트와 실습 엔진
+## 웹사이트와 실습 엔진·Python 코드 랩
 
+- 10단계 AX Desk 코드 랩을 확인하려면 `cd labs && pytest`를 실행한다. 한국형 AX 스킬과 캡스톤 서비스는 저장소 루트에서 `pytest skills/tests capstone/tests`로 검사한다.
 - 실습 엔진만 확인하려면 저장소 루트에서 Node.js 26으로 `node --test training/site/engines/smoke.test.mjs`를 실행한다. 별도 설치나 수업 데이터가 필요 없다.
 - 사이트를 고쳤다면 [실행 안내](training/site/README.md)에 따라 타입 검사와 정적 빌드를 실행한다. AX 프로젝트의 예제는 `python3 training/site/scripts/test_ax_projects.py`로 확인한다.
 - 교안 목록이나 이동 링크를 고쳤다면 `training/`에서 `python3 tools/build_readme.py --check`를 실행한다. 학생이 쓰는 기존 주소는 유지한다.

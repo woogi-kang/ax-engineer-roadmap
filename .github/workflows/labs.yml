@@ -58,3 +58,24 @@ jobs:
           python3 05-local-llm-serving/solution/run_benchmark.py
           python3 06-enterprise-rag/solution/run_rag_demo.py
           python3 07-agents-and-mcp/solution/run_agent_demo.py
+
+  skills-and-capstone:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: .python-version
+
+      - name: Install skills and capstone test dependencies
+        run: |
+          python3 -m pip install --only-binary=:all: "pytest>=8.0,<10.0" "fastapi>=0.110,<1.0" "uvicorn>=0.29,<1.0" "httpx>=0.27,<1.0"
+
+      - name: Run Korean AX skills and capstone tests
+        run: pytest -v skills/tests capstone/tests

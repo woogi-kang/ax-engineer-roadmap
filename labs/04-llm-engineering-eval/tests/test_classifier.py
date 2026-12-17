@@ -3,14 +3,23 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 import os
 from pathlib import Path
 from types import ModuleType
+from unittest.mock import patch
 
 import pytest
 
 from shared.eval_runner import ReleaseGate, Ticket, load_tickets, run_eval
-from shared.providers import MockProvider, ProviderResponse
+from shared.providers import (
+    AnthropicProvider,
+    GeminiProvider,
+    MockProvider,
+    OpenAICompatibleProvider,
+    ProviderResponse,
+    build_provider,
+)
 
 LAB_DIR = Path(__file__).resolve().parents[1]
 DATASET_PATH = LAB_DIR.parent / "shared" / "datasets" / "ax_desk_tickets.jsonl"
@@ -140,3 +149,86 @@ def test_release_gate_rejects_aggressive_model_with_mixed_intent_failures() -> N
     assert passed is False
     assert report.false_auto_guide > 0
     assert any("false_auto_guide" in r for r in reasons)
+
+
+class _FakeHTTPResponse:
+    def __init__(self, payload: dict[str, object]) -> None:
+        self._raw = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+
+    def read(self) -> bytes:
+        return self._raw
+
+    def __enter__(self) -> _FakeHTTPResponse:
+        return self
+
+    def __exit__(self, *args: object) -> None:
+        return None
+
+
+def test_providers_support_anthropic_gemini_ollama_and_empty_choices(monkeypatch: pytest.MonkeyPatch) -> None:
+    ticket = load_tickets(DATASET_PATH, split="golden")[0]
+    expected_payload = {"label": "안내", "evidence": ticket.message[:10], "confidence": 0.95}
+
+    # 1. OpenAI-compatible empty choices must not raise IndexError
+    with patch("urllib.request.urlopen", return_value=_FakeHTTPResponse({"choices": [], "usage": {}})):
+        openai_provider = OpenAICompatibleProvider(
+            name="openai",
+            model="gpt-4.1-mini",
+            base_url="https://api.openai.com/v1",
+            api_key="sk-test",
+        )
+        out = classifier.classify_ticket(ticket, openai_provider)
+        assert out.predicted_label == "검토"
+        assert out.fallback_reason == "invalid_json"
+
+    # 2. Ollama must NOT send OpenAI-only strict json_schema envelope
+    captured_bodies: list[dict[str, object]] = []
+
+    def _capture_ollama(req: object, timeout: float = 15.0) -> _FakeHTTPResponse:
+        body = json.loads(req.data.decode("utf-8"))  # type: ignore[attr-defined]
+        captured_bodies.append(body)
+        return _FakeHTTPResponse(
+            {
+                "choices": [{"message": {"content": json.dumps(expected_payload, ensure_ascii=False)}}],
+                "usage": {"prompt_tokens": 50, "completion_tokens": 20},
+            }
+        )
+
+    with patch("urllib.request.urlopen", side_effect=_capture_ollama):
+        ollama_provider = build_provider("ollama", "qwen2.5:7b")
+        out_ollama = classifier.classify_ticket(ticket, ollama_provider)
+        assert out_ollama.predicted_label == "안내"
+        assert captured_bodies[0]["response_format"] == {"type": "json_object"}
+        assert "strict" not in json.dumps(captured_bodies[0])
+
+    # 3. Anthropic provider via build_provider
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-ant-test")
+    anth = build_provider("anthropic", "claude-sonnet-4-5")
+    assert isinstance(anth, AnthropicProvider)
+    anth_raw = {
+        "content": [{"type": "tool_use", "name": "ax_desk_classification", "input": expected_payload}],
+        "stop_reason": "tool_use",
+        "usage": {"input_tokens": 60, "output_tokens": 25},
+    }
+    with patch("urllib.request.urlopen", return_value=_FakeHTTPResponse(anth_raw)):
+        out_anth = classifier.classify_ticket(ticket, anth)
+        assert out_anth.predicted_label == "안내"
+        assert out_anth.cost_usd > 0
+
+    # 4. Gemini provider via build_provider
+    monkeypatch.setenv("GEMINI_API_KEY", "gem-test")
+    gem = build_provider("gemini", "gemini-2.5-flash")
+    assert isinstance(gem, GeminiProvider)
+    gem_raw = {
+        "candidates": [
+            {
+                "content": {"parts": [{"text": json.dumps(expected_payload, ensure_ascii=False)}]},
+                "finishReason": "STOP",
+            }
+        ],
+        "usageMetadata": {"promptTokenCount": 55, "candidatesTokenCount": 20},
+    }
+    with patch("urllib.request.urlopen", return_value=_FakeHTTPResponse(gem_raw)):
+        out_gem = classifier.classify_ticket(ticket, gem)
+        assert out_gem.predicted_label == "안내"
+        assert out_gem.cost_usd > 0

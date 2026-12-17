@@ -113,6 +113,7 @@ class AgentController:
              without calling the MCP server.
            - Send JSON-RPC 2.0 "tools/call" to self.server.handle_request(..., caller_customer_id=customer_id).
            - Increment steps_used and total_cost_usd. On server error, record "server_error" and handoff.
-           - On success, add canonical_key to seen_calls and append "ok" audit entry.
+           - On success, add canonical_key to seen_calls, extract `structuredContent` (or parse the
+             MCP `content` text block JSON), and append an "ok" ToolCallAudit entry.
         """
         raise NotImplementedError("Lab 07 starter TODO: implement AgentController.run()")

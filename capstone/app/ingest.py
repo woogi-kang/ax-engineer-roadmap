@@ -2,12 +2,38 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable
 
 from .db import WorkbenchDB
 from .skill_bridge import get_hwpx_tool
+
+_UNSAFE_STORAGE_CHAR_RE = re.compile(r"[^A-Za-z0-9._-]")
+
+
+def _sanitize_component(value: str, fallback: str) -> str:
+    cleaned = _UNSAFE_STORAGE_CHAR_RE.sub("_", value)
+    while ".." in cleaned:
+        cleaned = cleaned.replace("..", "_")
+    cleaned = cleaned.strip("._-")
+    return cleaned or fallback
+
+
+def _sanitize_filename(filename: str) -> str:
+    base = filename.replace("\\", "/").rsplit("/", 1)[-1]
+    path = Path(base)
+    stem = _sanitize_component(path.stem, "upload")
+    ext_clean = re.sub(r"[^A-Za-z0-9]", "", path.suffix.lstrip("."))
+    return f"{stem}.{ext_clean.lower()}" if ext_clean else stem
+
+
+def _validate_identifier(field_name: str, value: str) -> None:
+    if ".." in value or "/" in value or "\\" in value or "\x00" in value:
+        raise ValueError(
+            f"유효하지 않은 {field_name} 값입니다(경로 구분자 또는 '..'는 허용되지 않습니다)."
+        )
 
 
 @dataclass
@@ -67,7 +93,7 @@ def _convert_plain_text(raw_bytes: bytes, filename: str) -> ConvertedDocument:
 def _convert_binary_adapter_placeholder(raw_bytes: bytes, filename: str) -> ConvertedDocument:
     """Adapter boundary for legacy .hwp, scanned PDFs, and CAD/blueprint images.
 
-    In production, register an OCR/VLM or LibreOffice/Upstage Document Parse adapter here.
+    In production, register an OCR/VLM or HWP→HWPX conversion adapter (e.g., Upstage Document Parse) here.
     """
     ext = Path(filename).suffix.lstrip(".").lower() or "binary"
     note = (
@@ -132,12 +158,21 @@ def ingest_document(
     converter_registry: DocumentConverterRegistry = DEFAULT_CONVERTER_REGISTRY,
 ) -> dict[str, Any]:
     """Convert, version-manage, store, and audit-log an uploaded internal document."""
-    converted = converter_registry.convert(raw_bytes, filename)
+    _validate_identifier("doc_family_id", doc_family_id)
+    _validate_identifier("version", version)
+
+    safe_file = _sanitize_filename(filename)
+    converted = converter_registry.convert(raw_bytes, safe_file)
     raw_path = ""
     if storage_dir is not None:
-        storage_dir.mkdir(parents=True, exist_ok=True)
-        safe_name = f"{doc_family_id}_{version}_{Path(filename).name}"
-        target = storage_dir / safe_name
+        resolved_storage = storage_dir.resolve()
+        resolved_storage.mkdir(parents=True, exist_ok=True)
+        safe_family = _sanitize_component(doc_family_id, "doc")
+        safe_version = _sanitize_component(version, "v0")
+        safe_name = f"{safe_family}_{safe_version}_{safe_file}"
+        target = (resolved_storage / safe_name).resolve()
+        if not target.is_relative_to(resolved_storage) or target == resolved_storage:
+            raise ValueError("유효하지 않은 저장 경로입니다.")
         target.write_bytes(raw_bytes)
         raw_path = safe_name
 

@@ -2,16 +2,23 @@
 
 from __future__ import annotations
 
-import json
 import os
 import urllib.parse
 import urllib.request
 from typing import Any
 
 if __package__ in (None, ""):
-    from base import BasePublicAPIConnector, PublicAPIRecord  # type: ignore
+    from base import (  # type: ignore
+        BasePublicAPIConnector,
+        PublicAPIRecord,
+        fetch_json_response,
+    )
 else:
-    from .base import BasePublicAPIConnector, PublicAPIRecord
+    from .base import (
+        BasePublicAPIConnector,
+        PublicAPIRecord,
+        fetch_json_response,
+    )
 
 REPLAY_BIZINFO_PROGRAMS: list[dict[str, Any]] = [
     {
@@ -79,30 +86,29 @@ class KrBizinfoConnector(BasePublicAPIConnector):
 
     def replay_search(self, query: str, limit: int = 5) -> list[PublicAPIRecord]:
         tokens = [t.lower() for t in query.strip().split() if t.strip()]
+        if not tokens:
+            return [self._normalize(item) for item in REPLAY_BIZINFO_PROGRAMS[:limit]]
+
         scored: list[tuple[int, dict[str, Any]]] = []
         for item in REPLAY_BIZINFO_PROGRAMS:
+            keywords = item.get("keywords", [])
             haystack = " ".join(
                 [
                     str(item["pblancNm"]),
                     str(item["jrsdInsttNm"]),
                     str(item["bsnsSumryCn"]),
-                    " ".join(item.get("keywords", [])),
+                    " ".join(keywords),
                 ]
             ).lower()
-            score = (
-                sum(
-                    1
-                    for tok in tokens
-                    if tok in haystack
-                    or any(kw.lower() in tok for kw in item.get("keywords", []))
-                )
-                if tokens
-                else 1
+            score = sum(
+                1
+                for tok in tokens
+                if tok in haystack or any(kw.lower() in tok for kw in keywords)
             )
             if score > 0:
                 scored.append((score, item))
         if not scored:
-            scored = [(1, item) for item in REPLAY_BIZINFO_PROGRAMS]
+            return []
         scored.sort(key=lambda pair: pair[0], reverse=True)
         return [self._normalize(item) for _, item in scored[:limit]]
 
@@ -115,15 +121,22 @@ class KrBizinfoConnector(BasePublicAPIConnector):
         }
         url = f"{self.official_endpoint}?{urllib.parse.urlencode(params)}"
         req = urllib.request.Request(url, headers={"Accept": "application/json"})
-        with urllib.request.urlopen(req, timeout=10) as resp:
-            payload = json.loads(resp.read().decode("utf-8"))
+        payload = fetch_json_response(req, provider_name=self.provider_name, timeout=10)
+        if not isinstance(payload, dict):
+            raise RuntimeError(
+                f"{self.provider_name} Open API 응답 형식이 올바르지 않습니다(JSON 객체 필요)."
+            )
 
-        items = payload.get("jsonArray", [])
-        if isinstance(items, dict):
-            items = [items]
+        raw_items = payload.get("jsonArray", [])
+        if isinstance(raw_items, dict):
+            raw_items = [raw_items]
+        if not isinstance(raw_items, list):
+            return []
+        items = [it for it in raw_items if isinstance(it, dict)]
+
         q_tokens = [t.lower() for t in query.strip().split() if t.strip()]
         if q_tokens:
-            filtered = [
+            items = [
                 it
                 for it in items
                 if any(
@@ -131,6 +144,4 @@ class KrBizinfoConnector(BasePublicAPIConnector):
                     for tok in q_tokens
                 )
             ]
-            if filtered:
-                items = filtered
         return [self._normalize(item) for item in items[:limit]]

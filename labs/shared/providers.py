@@ -262,6 +262,24 @@ class MockProvider:
         )
 
 
+def _strip_unsupported_gemini_schema_keys(schema: dict[str, Any]) -> dict[str, Any]:
+    """Return a copy of a JSON schema without keys rejected by Gemini responseSchema."""
+    cleaned: dict[str, Any] = {}
+    for key, value in schema.items():
+        if key == "additionalProperties":
+            continue
+        if isinstance(value, dict):
+            cleaned[key] = _strip_unsupported_gemini_schema_keys(value)
+        elif isinstance(value, list):
+            cleaned[key] = [
+                _strip_unsupported_gemini_schema_keys(item) if isinstance(item, dict) else item
+                for item in value
+            ]
+        else:
+            cleaned[key] = value
+    return cleaned
+
+
 class OpenAICompatibleProvider:
     """Supports OpenAI API and local Ollama OpenAI-compatible endpoints."""
 
@@ -288,14 +306,19 @@ class OpenAICompatibleProvider:
             ],
         }
         if json_schema is not None:
-            body["response_format"] = {
-                "type": "json_schema",
-                "json_schema": {
-                    "name": "ax_desk_classification",
-                    "strict": True,
-                    "schema": json_schema,
-                },
-            }
+            if self.name == "ollama":
+                # Ollama's OpenAI-compatible endpoint supports json_object mode without
+                # OpenAI-only strict json_schema envelopes that trigger errors on older releases.
+                body["response_format"] = {"type": "json_object"}
+            else:
+                body["response_format"] = {
+                    "type": "json_schema",
+                    "json_schema": {
+                        "name": "ax_desk_classification",
+                        "strict": True,
+                        "schema": json_schema,
+                    },
+                }
 
         req = urllib.request.Request(
             f"{self.base_url}/chat/completions",
@@ -310,7 +333,7 @@ class OpenAICompatibleProvider:
         try:
             with urllib.request.urlopen(req, timeout=timeout_s) as resp:
                 raw = json.loads(resp.read().decode("utf-8"))
-        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, OSError) as exc:
             return ProviderResponse(
                 content="",
                 model=self.model,
@@ -323,11 +346,14 @@ class OpenAICompatibleProvider:
             )
 
         latency_ms = (time.perf_counter() - t0) * 1000.0
-        choice = raw.get("choices", [{}])[0]
-        message = choice.get("message", {})
+        choices = raw.get("choices") or [{}]
+        choice = choices[0] if isinstance(choices, list) and choices and isinstance(choices[0], dict) else {}
+        message = choice.get("message") or {}
+        if not isinstance(message, dict):
+            message = {}
         refusal = message.get("refusal")
         content = message.get("content") or ""
-        usage = raw.get("usage", {})
+        usage = raw.get("usage") or {}
         in_tok = int(usage.get("prompt_tokens", 0))
         out_tok = int(usage.get("completion_tokens", 0))
         return ProviderResponse(
@@ -339,6 +365,200 @@ class OpenAICompatibleProvider:
             output_tokens=out_tok,
             cost_usd=0.0 if self.name == "ollama" else estimate_cost(self.model, in_tok, out_tok),
             refused=bool(refusal),
+        )
+
+
+class AnthropicProvider:
+    """Anthropic Messages API provider using Python stdlib ``urllib.request``."""
+
+    name = "anthropic"
+
+    def __init__(
+        self,
+        *,
+        model: str,
+        api_key: str,
+        base_url: str = "https://api.anthropic.com/v1",
+        api_version: str = "2023-06-01",
+        max_tokens: int = 1024,
+    ) -> None:
+        self.model = model
+        self.api_key = api_key
+        self.base_url = base_url.rstrip("/")
+        self.api_version = api_version
+        self.max_tokens = max_tokens
+
+    def complete(
+        self,
+        *,
+        system_prompt: str,
+        user_prompt: str,
+        json_schema: dict[str, Any] | None = None,
+        timeout_s: float = 15.0,
+    ) -> ProviderResponse:
+        body: dict[str, Any] = {
+            "model": self.model,
+            "max_tokens": self.max_tokens,
+            "temperature": 0,
+            "system": system_prompt,
+            "messages": [{"role": "user", "content": user_prompt}],
+        }
+        if json_schema is not None:
+            body["tools"] = [
+                {
+                    "name": "ax_desk_classification",
+                    "description": "Emit the structured AX Desk classification payload.",
+                    "input_schema": json_schema,
+                }
+            ]
+            body["tool_choice"] = {"type": "tool", "name": "ax_desk_classification"}
+
+        req = urllib.request.Request(
+            f"{self.base_url}/messages",
+            data=json.dumps(body).encode("utf-8"),
+            headers={
+                "Content-Type": "application/json",
+                "x-api-key": self.api_key,
+                "anthropic-version": self.api_version,
+            },
+            method="POST",
+        )
+        t0 = time.perf_counter()
+        try:
+            with urllib.request.urlopen(req, timeout=timeout_s) as resp:
+                raw = json.loads(resp.read().decode("utf-8"))
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, OSError) as exc:
+            return ProviderResponse(
+                content="",
+                model=self.model,
+                provider=self.name,
+                latency_ms=(time.perf_counter() - t0) * 1000.0,
+                input_tokens=0,
+                output_tokens=0,
+                cost_usd=0.0,
+                error=f"{type(exc).__name__}: {exc}",
+            )
+
+        latency_ms = (time.perf_counter() - t0) * 1000.0
+        blocks = raw.get("content") or []
+        content = ""
+        if isinstance(blocks, list):
+            tool_block = next(
+                (b for b in blocks if isinstance(b, dict) and b.get("type") == "tool_use"),
+                None,
+            )
+            if tool_block is not None:
+                content = json.dumps(tool_block.get("input", {}), ensure_ascii=False)
+            else:
+                content = "".join(
+                    str(b.get("text", ""))
+                    for b in blocks
+                    if isinstance(b, dict) and b.get("type") == "text"
+                )
+        stop_reason = raw.get("stop_reason")
+        usage = raw.get("usage") or {}
+        in_tok = int(usage.get("input_tokens", 0))
+        out_tok = int(usage.get("output_tokens", 0))
+        return ProviderResponse(
+            content=content,
+            model=self.model,
+            provider=self.name,
+            latency_ms=latency_ms,
+            input_tokens=in_tok,
+            output_tokens=out_tok,
+            cost_usd=estimate_cost(self.model, in_tok, out_tok),
+            refused=(stop_reason == "refusal"),
+        )
+
+
+class GeminiProvider:
+    """Google AI Gemini ``generateContent`` provider using Python stdlib ``urllib.request``."""
+
+    name = "gemini"
+
+    def __init__(
+        self,
+        *,
+        model: str,
+        api_key: str,
+        base_url: str = "https://generativelanguage.googleapis.com/v1beta",
+    ) -> None:
+        self.model = model
+        self.api_key = api_key
+        self.base_url = base_url.rstrip("/")
+
+    def complete(
+        self,
+        *,
+        system_prompt: str,
+        user_prompt: str,
+        json_schema: dict[str, Any] | None = None,
+        timeout_s: float = 15.0,
+    ) -> ProviderResponse:
+        generation_config: dict[str, Any] = {"temperature": 0}
+        if json_schema is not None:
+            generation_config["responseMimeType"] = "application/json"
+            generation_config["responseSchema"] = _strip_unsupported_gemini_schema_keys(json_schema)
+
+        body: dict[str, Any] = {
+            "systemInstruction": {"parts": [{"text": system_prompt}]},
+            "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
+            "generationConfig": generation_config,
+        }
+        req = urllib.request.Request(
+            f"{self.base_url}/models/{self.model}:generateContent",
+            data=json.dumps(body).encode("utf-8"),
+            headers={
+                "Content-Type": "application/json",
+                "x-goog-api-key": self.api_key,
+            },
+            method="POST",
+        )
+        t0 = time.perf_counter()
+        try:
+            with urllib.request.urlopen(req, timeout=timeout_s) as resp:
+                raw = json.loads(resp.read().decode("utf-8"))
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, OSError) as exc:
+            return ProviderResponse(
+                content="",
+                model=self.model,
+                provider=self.name,
+                latency_ms=(time.perf_counter() - t0) * 1000.0,
+                input_tokens=0,
+                output_tokens=0,
+                cost_usd=0.0,
+                error=f"{type(exc).__name__}: {exc}",
+            )
+
+        latency_ms = (time.perf_counter() - t0) * 1000.0
+        prompt_feedback = raw.get("promptFeedback") or {}
+        candidates = raw.get("candidates") or []
+        candidate = candidates[0] if isinstance(candidates, list) and candidates and isinstance(candidates[0], dict) else {}
+        finish_reason = str(candidate.get("finishReason") or "")
+        refused = bool(prompt_feedback.get("blockReason")) or finish_reason in {
+            "SAFETY",
+            "RECITATION",
+            "BLOCKLIST",
+            "PROHIBITED_CONTENT",
+            "SPII",
+        }
+        cand_content = candidate.get("content") or {}
+        parts = cand_content.get("parts") or [] if isinstance(cand_content, dict) else []
+        content = "".join(
+            str(p.get("text", "")) for p in parts if isinstance(p, dict) and "text" in p
+        )
+        usage = raw.get("usageMetadata") or {}
+        in_tok = int(usage.get("promptTokenCount", 0))
+        out_tok = int(usage.get("candidatesTokenCount", 0))
+        return ProviderResponse(
+            content=content,
+            model=self.model,
+            provider=self.name,
+            latency_ms=latency_ms,
+            input_tokens=in_tok,
+            output_tokens=out_tok,
+            cost_usd=estimate_cost(self.model, in_tok, out_tok),
+            refused=refused,
         )
 
 
@@ -368,4 +588,25 @@ def build_provider(
             base_url=os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1"),
             api_key=api_key,
         )
-    raise ValueError(f"Unsupported provider: {selected!r} (expected: mock, ollama, openai)")
+    if selected == "anthropic":
+        api_key = os.getenv("ANTHROPIC_API_KEY", "")
+        if not api_key:
+            raise RuntimeError("ANTHROPIC_API_KEY is required when AX_PROVIDER=anthropic")
+        return AnthropicProvider(
+            model=model or os.getenv("AX_MODEL", "claude-sonnet-4-5"),
+            api_key=api_key,
+            base_url=os.getenv("ANTHROPIC_BASE_URL", "https://api.anthropic.com/v1"),
+            api_version=os.getenv("ANTHROPIC_VERSION", "2023-06-01"),
+        )
+    if selected == "gemini":
+        api_key = os.getenv("GEMINI_API_KEY", "") or os.getenv("GOOGLE_API_KEY", "")
+        if not api_key:
+            raise RuntimeError("GEMINI_API_KEY (or GOOGLE_API_KEY) is required when AX_PROVIDER=gemini")
+        return GeminiProvider(
+            model=model or os.getenv("AX_MODEL", "gemini-2.5-flash"),
+            api_key=api_key,
+            base_url=os.getenv("GEMINI_BASE_URL", "https://generativelanguage.googleapis.com/v1beta"),
+        )
+    raise ValueError(
+        f"Unsupported provider: {selected!r} (expected: mock, ollama, openai, anthropic, gemini)"
+    )

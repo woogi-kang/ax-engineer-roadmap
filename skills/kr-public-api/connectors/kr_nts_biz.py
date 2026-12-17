@@ -10,9 +10,19 @@ import urllib.request
 from typing import Any
 
 if __package__ in (None, ""):
-    from base import BasePublicAPIConnector, PublicAPIRecord  # type: ignore
+    from base import (  # type: ignore
+        BasePublicAPIConnector,
+        PublicAPIRecord,
+        fetch_json_response,
+        normalize_service_key,
+    )
 else:
-    from .base import BasePublicAPIConnector, PublicAPIRecord
+    from .base import (
+        BasePublicAPIConnector,
+        PublicAPIRecord,
+        fetch_json_response,
+        normalize_service_key,
+    )
 
 REPLAY_NTS_STATUS: dict[str, dict[str, Any]] = {
     "2118812345": {
@@ -89,23 +99,29 @@ class KrNtsBizConnector(BasePublicAPIConnector):
         )
 
     def replay_search(self, query: str, limit: int = 5) -> list[PublicAPIRecord]:
-        digits = _clean_biz_no(query)
+        q_stripped = query.strip()
+        if not q_stripped:
+            return [
+                self._normalize(item)
+                for item in list(REPLAY_NTS_STATUS.values())[:limit]
+            ]
+
+        digits = _clean_biz_no(q_stripped)
         if digits and digits in REPLAY_NTS_STATUS:
             return [self._normalize(REPLAY_NTS_STATUS[digits])]
 
-        q_lower = query.strip().lower()
+        q_lower = q_stripped.lower()
         matches = [
             item
             for item in REPLAY_NTS_STATUS.values()
-            if not q_lower
-            or q_lower in item.get("company_name", "").lower()
+            if q_lower in item.get("company_name", "").lower()
             or q_lower in item.get("b_stt", "").lower()
             or (digits and digits in item["b_no"])
         ]
         if matches:
             return [self._normalize(item) for item in matches[:limit]]
 
-        # Unknown 10-digit number in replay mode
+        # Unknown 10-digit number in replay mode mirrors live NTS unregistered response
         if len(digits) == 10:
             return [
                 self._normalize(
@@ -118,13 +134,13 @@ class KrNtsBizConnector(BasePublicAPIConnector):
                     }
                 )
             ]
-        return [self._normalize(item) for item in list(REPLAY_NTS_STATUS.values())[:limit]]
+        return []
 
     def live_search(self, query: str, limit: int = 5) -> list[PublicAPIRecord]:
         digits = _clean_biz_no(query)
         if len(digits) != 10:
             raise ValueError("국세청 Live 조회는 10자리 사업자등록번호가 필요합니다.")
-        service_key = os.getenv(self.env_key, "").strip()
+        service_key = normalize_service_key(os.getenv(self.env_key, ""))
         url = f"{self.official_endpoint}?{urllib.parse.urlencode({'serviceKey': service_key})}"
         body = json.dumps({"b_no": [digits]}).encode("utf-8")
         req = urllib.request.Request(
@@ -136,7 +152,18 @@ class KrNtsBizConnector(BasePublicAPIConnector):
                 "Accept": "application/json",
             },
         )
-        with urllib.request.urlopen(req, timeout=10) as resp:
-            payload = json.loads(resp.read().decode("utf-8"))
-        items = payload.get("data", [])
-        return [self._normalize(item) for item in items[:limit]]
+        payload = fetch_json_response(req, provider_name=self.provider_name, timeout=10)
+        if not isinstance(payload, dict):
+            raise RuntimeError(
+                f"{self.provider_name} Open API 응답 형식이 올바르지 않습니다(JSON 객체 필요)."
+            )
+        raw_items = payload.get("data", [])
+        if isinstance(raw_items, dict):
+            raw_items = [raw_items]
+        if not isinstance(raw_items, list):
+            return []
+        return [
+            self._normalize(item)
+            for item in raw_items[:limit]
+            if isinstance(item, dict)
+        ]

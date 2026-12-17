@@ -7,6 +7,7 @@ training/extras/*/slides/** linguist-generated=true
 # Generated lecture screenshots and tool outputs
 training/*/shots/** linguist-generated=true
 training/*/tools/out/** linguist-generated=true
+training/*/tools/*.log linguist-generated=true
 training/updates/*/img/** linguist-generated=true
 
 # Generated case-study pipeline artifacts

@@ -39,8 +39,9 @@ npm run verify
 
 `verify` installs the dependency used for README rendering checks, then checks internal links, bilingual mirrors, case metadata, the public-case, failure-case, and hiring registries, version synchronization, README rendering, source-record validation regression tests, the Beauty/D2C Python tests and committed-artifact reproduction, and npm security audit. Full external-link health depends on the network and therefore runs separately through `npm run check:external` and the weekly workflow.
 
-## Website and practice engines
+## Website, practice engines, and Python suites
 
+- Run `cd labs && pytest` to verify the 10-stage AX Desk Python labs, and run `pytest skills/tests capstone/tests` from the repository root to verify the Korean AX skills pack and DocOps capstone service.
 - From the repository root, run `node --test training/site/engines/smoke.test.mjs` with Node.js 26. These engine tests require no packages or course data.
 - For site changes, follow the [site guide](../training/site/README.md) to run the type check and static build. Run `python3 training/site/scripts/test_ax_projects.py` from the repository root to verify the AX examples.
 - For course index or navigation changes, run `python3 tools/build_readme.py --check` from `training/`. Preserve existing student URLs.

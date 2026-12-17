@@ -238,3 +238,46 @@ def test_audit_trail_is_append_only_and_contains_zero_raw_pii() -> None:
     serialized = repr(rec)
     assert "010-1111-2222" not in serialized
     assert "110-999-888777" not in serialized
+
+
+def test_egress_blocks_url_prefix_and_userinfo_bypass_attempts() -> None:
+    bypass_urls = [
+        "http://localhost.evil.com/v1/chat",
+        "http://127.0.0.1.attacker.com/steal",
+        "https://intranet.internal.evil.com/api",
+        "http://localhost@evil.com/v1",
+        "https://intranet.internal@evil.com/v1",
+        "http://intranet.internal/api",  # non-HTTPS intranet
+        "https://.intranet.internal/api",
+        "internal://",
+        "http://localhost\\evil.com",
+    ]
+    for url in bypass_urls:
+        assert sec.check_egress_allowed(url, allow_external_egress=False) is False, f"Bypass not blocked: {url}"
+
+    allowed_urls = [
+        "internal://llm-gateway",
+        "internal://audit-sink",
+        "http://localhost:11434/v1",
+        "http://127.0.0.1:8000/v1",
+        "http://[::1]:8000/v1",
+        "https://intranet.internal/api",
+        "https://llm.intranet.internal/v1",
+    ]
+    for url in allowed_urls:
+        assert sec.check_egress_allowed(url, allow_external_egress=False) is True, f"Valid internal URL blocked: {url}"
+
+
+def test_pii_redactor_catches_foreign_rrn_and_preserves_order_ids() -> None:
+    raw = (
+        "주문번호 ORD-2026-0001 및 ORD-2026-07-0001 (일자 2026-07-01) 건, "
+        "외국인등록번호 920515-5234567 / 010320-8123456 확인 부탁드립니다."
+    )
+    res = sec.redact_korean_pii(raw)
+    assert res.field_counts == {"RRN": 2}
+    assert res.redaction_count == 2
+    assert "920515-5234567" not in res.redacted_text
+    assert "010320-8123456" not in res.redacted_text
+    assert "ORD-2026-0001" in res.redacted_text
+    assert "ORD-2026-07-0001" in res.redacted_text
+    assert "2026-07-01" in res.redacted_text

@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from enum import Enum
+import re
 
 
 class TicketState(str, Enum):
@@ -27,7 +28,67 @@ ALLOWED_TRANSITIONS: dict[TicketState, frozenset[TicketState]] = {
     TicketState.COMPLETED: frozenset(),
 }
 
-NON_HUMAN_ACTORS: frozenset[str] = frozenset({"", "system", "ai_bot", "bot", "llm"})
+_HUMAN_ACTOR_ID_RE = re.compile(r"^[A-Za-z가-힣][A-Za-z0-9가-힣._:@-]{1,63}$")
+_AUTOMATED_ACTOR_TOKENS: frozenset[str] = frozenset(
+    {
+        "system",
+        "bot",
+        "ai",
+        "llm",
+        "agent",
+        "auto",
+        "model",
+        "gpt",
+        "claude",
+        "gemini",
+        "copilot",
+        "assistant",
+        "machine",
+        "worker",
+        "service",
+        "daemon",
+        "cron",
+        "script",
+        "pipeline",
+        "webhook",
+    }
+)
+_AUTOMATED_ACTOR_PREFIXES: tuple[str, ...] = (
+    "ai_",
+    "ai-",
+    "gpt",
+    "claude",
+    "gemini",
+    "llm",
+    "bot",
+    "auto",
+    "model",
+    "system",
+)
+
+
+def is_valid_human_actor(actor: str) -> bool:
+    """Validate that an actor identifier represents an explicit human approver.
+
+    Requires a well-formed identifier starting with a letter and rejects automated,
+    system, model, or agent identifiers (e.g. ``system``, ``bot``, ``ai_*``,
+    ``*agent*``, ``llm``, ``gpt*``, ``claude*``, ``gemini*``, ``auto*``, ``model*``).
+    """
+    clean = actor.strip()
+    if not clean or not _HUMAN_ACTOR_ID_RE.fullmatch(clean):
+        return False
+
+    lower = clean.lower()
+    if "agent" in lower:
+        return False
+    if lower.startswith(_AUTOMATED_ACTOR_PREFIXES):
+        return False
+
+    tokens = [tok for tok in re.split(r"[-_.:@/]+", lower) if tok]
+    for tok in tokens:
+        if tok in _AUTOMATED_ACTOR_TOKENS or tok.startswith(_AUTOMATED_ACTOR_PREFIXES):
+            return False
+    return True
 
 
 class IllegalStateTransitionError(ValueError):
@@ -76,7 +137,7 @@ class TicketStateMachine:
         clean_reason = reason.strip()
 
         if to_state in {TicketState.APPROVED, TicketState.REJECTED}:
-            if clean_actor.lower() in NON_HUMAN_ACTORS:
+            if not is_valid_human_actor(clean_actor):
                 raise ApprovalBoundaryError(
                     f"Actor {actor!r} cannot perform HITL decision {to_state.value}"
                 )
@@ -96,6 +157,9 @@ class TicketStateMachine:
         return record
 
 
+VALID_STEP_OWNERS: frozenset[str] = frozenset({"human", "system", "approver"})
+
+
 @dataclass(frozen=True)
 class ProcessStep:
     name: str
@@ -110,6 +174,7 @@ class ProcessSummary:
     operator_active_min: float
     system_active_min: float
     approval_wait_min: float
+    approver_active_min: float = 0.0
 
 
 @dataclass(frozen=True)
@@ -127,20 +192,28 @@ class ProcessComparisonReport:
 
 
 def analyze_process(steps: list[ProcessStep]) -> ProcessSummary:
-    """Separate elapsed lead time, operator active time, system time, and approval wait time."""
+    """Separate elapsed lead time, operator/approver active time, system time, and wait time."""
     total_elapsed = 0.0
     operator_active = 0.0
     system_active = 0.0
+    approver_active = 0.0
     approval_wait = 0.0
 
     for step in steps:
         if step.active_work_min < 0 or step.wait_min < 0:
             raise ValueError(f"Step durations must be non-negative: {step.name}")
+        if step.owner not in VALID_STEP_OWNERS:
+            raise ValueError(
+                f"Unsupported step owner {step.owner!r} for {step.name} "
+                f"(expected one of {sorted(VALID_STEP_OWNERS)})"
+            )
         total_elapsed += step.active_work_min + step.wait_min
         if step.owner == "human":
             operator_active += step.active_work_min
         elif step.owner == "system":
             system_active += step.active_work_min
+        elif step.owner == "approver":
+            approver_active += step.active_work_min
         approval_wait += step.wait_min
 
     return ProcessSummary(
@@ -148,6 +221,7 @@ def analyze_process(steps: list[ProcessStep]) -> ProcessSummary:
         operator_active_min=round(operator_active, 2),
         system_active_min=round(system_active, 2),
         approval_wait_min=round(approval_wait, 2),
+        approver_active_min=round(approver_active, 2),
     )
 
 
@@ -166,7 +240,9 @@ def compare_as_is_to_be(
     to_be = analyze_process(to_be_steps)
 
     elapsed_saved = round(as_is.total_elapsed_min - to_be.total_elapsed_min, 2)
-    active_saved = round(as_is.operator_active_min - to_be.operator_active_min, 2)
+    as_is_human_active = as_is.operator_active_min + as_is.approver_active_min
+    to_be_human_active = to_be.operator_active_min + to_be.approver_active_min
+    active_saved = round(as_is_human_active - to_be_human_active, 2)
     gross_monthly_saved = round(active_saved * working_days_per_month, 2)
     net_monthly_saved = round(gross_monthly_saved - monthly_maintenance_min, 2)
 

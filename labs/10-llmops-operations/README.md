@@ -10,7 +10,7 @@ AX Desk `v1.0` 프로덕션 운영을 위한 **관측성(Observability)·분모 
 
 1. **OpenTelemetry 호환 Trace/Span 기록 (`TraceRecorder`)**
    - `trace_id`(32-hex), `span_id`(16-hex), `operation`, `model_version`, `latency_ms`, `cost_usd`, `outcome`(`auto_guide` | `human_review` | `error`), `fallback_reason`을 기록한다.
-   - `export_otlp_dict()`로 OTLP 스타일의 구조화 딕셔너리 목록을 내보낸다.
+   - `export_otlp_dict()`로 OpenTelemetry OTLP/JSON 구조(`resourceSpans[].scopeSpans[].spans[]`, `startTimeUnixNano`/`endTimeUnixNano`, 타입별 `attributes`)를 내보낸다.
 2. **분모 명시형 SLI/SLO 계산기 (`calculate_slo`)**
    - **오안내율(FAGR)**은 전체 문의 건수가 아니라 **자동 안내 건수(`auto_guide_count`)를 분모**로 계산한다(`false_auto_guide_count / auto_guide_count`).
    - 전체 대비 오안내 비율(`overall_false_auto_guide_rate`), 전체 정확도(`accuracy`), 오류율(`error_rate`), `p95_latency_ms`, 1천 건당 비용(`cost_per_1k_usd`), 그리고 복합 SLO 통과 여부(`slo_passed`, `breached_checks`)를 함께 산출한다.

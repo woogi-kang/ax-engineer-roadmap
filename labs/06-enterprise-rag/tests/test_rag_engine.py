@@ -136,3 +136,78 @@ def test_citation_quote_is_verbatim_from_source_policy(policies) -> None:
     assert res.citations[0].doc_id == "RET-04"
     source_doc = next(d for d in policies if d.doc_id == "RET-04")
     assert res.citations[0].quote == source_doc.text
+
+
+def test_complementary_clauses_of_same_policy_version_do_not_false_positive_as_conflict() -> None:
+    complementary_docs = [
+        rag.PolicyDoc(
+            doc_id="RET-10A",
+            policy_group="return_guide",
+            policy_version="v2026.1",
+            mutually_exclusive=False,
+            title="반품 신청 기한 조항",
+            text="단순 변심 반품은 수령일로부터 7일 이내에 마이페이지에서 신청합니다.",
+            readers=("staff", "support"),
+            effective_from="2026-01-01",
+            effective_until=None,
+            keywords=("반품", "신청", "기한", "7일"),
+        ),
+        rag.PolicyDoc(
+            doc_id="RET-10B",
+            policy_group="return_guide",
+            policy_version="v2026.1",
+            mutually_exclusive=False,
+            title="반품 포장 및 영수증 조항",
+            text="반품 신청 시 상품 택을 유지하고 주문 영수증을 동봉해 주세요.",
+            readers=("staff", "support"),
+            effective_from="2026-01-01",
+            effective_until=None,
+            keywords=("반품", "신청", "포장", "영수증"),
+        ),
+    ]
+    res = rag.answer_query(
+        "반품 신청 기한과 포장 방법 알려줘",
+        complementary_docs,
+        user_role="support",
+        as_of_date="2026-07-01",
+    )
+    assert len(res.retrieved_doc_ids) == 2
+    assert res.status == "answered"
+    assert res.abstain_reason is None
+    assert len(res.citations) == 1
+
+
+def test_overlapping_effective_dates_in_same_policy_group_trigger_conflict() -> None:
+    overlapping_docs = [
+        rag.PolicyDoc(
+            doc_id="MEAL-OLD",
+            policy_group="meal_allowance",
+            policy_version="v1",
+            title="식비 한도 구판",
+            text="식비 한도는 하루 2만 원입니다.",
+            readers=("staff",),
+            effective_from="2026-01-01",
+            effective_until=None,
+            keywords=("식비", "한도"),
+        ),
+        rag.PolicyDoc(
+            doc_id="MEAL-NEW",
+            policy_group="meal_allowance",
+            policy_version="v2",
+            title="식비 한도 신판",
+            text="식비 한도는 하루 3만 원입니다.",
+            readers=("staff",),
+            effective_from="2026-06-01",
+            effective_until=None,
+            keywords=("식비", "한도"),
+        ),
+    ]
+    res = rag.answer_query(
+        "식비 한도 얼마인가요?",
+        overlapping_docs,
+        user_role="staff",
+        as_of_date="2026-07-01",
+    )
+    assert res.status == "abstain"
+    assert res.abstain_reason == "conflicting_policies"
+    assert {c.doc_id for c in res.citations} == {"MEAL-OLD", "MEAL-NEW"}

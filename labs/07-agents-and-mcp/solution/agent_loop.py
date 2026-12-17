@@ -277,14 +277,31 @@ class AgentController:
                 )
 
             seen_calls.add(self.guard.canonical_key(decision))
-            content = rpc_resp["result"]["content"]
+            rpc_result = rpc_resp["result"]
+            if "structuredContent" in rpc_result:
+                tool_payload: Any = rpc_result["structuredContent"]
+            else:
+                blocks = rpc_result.get("content", [])
+                if (
+                    isinstance(blocks, list)
+                    and blocks
+                    and isinstance(blocks[0], dict)
+                    and blocks[0].get("type") == "text"
+                    and isinstance(blocks[0].get("text"), str)
+                ):
+                    try:
+                        tool_payload = json.loads(blocks[0]["text"])
+                    except json.JSONDecodeError:
+                        tool_payload = blocks[0]["text"]
+                else:
+                    tool_payload = blocks
             audit_log.append(
                 ToolCallAudit(
                     step=steps_used,
                     name=decision.name,
                     arguments=decision.arguments,
                     status="ok",
-                    result=content,
+                    result=tool_payload,
                     cost_usd=cost_per_step_usd,
                 )
             )

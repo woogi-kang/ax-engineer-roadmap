@@ -8,6 +8,8 @@ from typing import Any
 from .db import WorkbenchDB
 from .skill_bridge import get_hwpx_tool
 
+APPROVER_ROLES = ("legal", "exec", "admin")
+
 
 def _render_report_hwpx(
     *,
@@ -108,9 +110,9 @@ def decide_report(
     report = db.get_report(report_id)
     if not report:
         raise KeyError(f"보고서를 찾을 수 없습니다: {report_id}")
-    if approver_role not in ("legal", "exec"):
+    if approver_role not in APPROVER_ROLES:
         raise PermissionError(
-            "보고서 최종 승인/반려는 'legal' 또는 'exec' 권한만 수행할 수 있습니다."
+            "보고서 최종 승인/반려는 'legal', 'exec' 또는 'admin' 권한만 수행할 수 있습니다."
         )
     normalized = decision.upper()
     if normalized not in ("APPROVED", "REJECTED"):

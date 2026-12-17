@@ -227,3 +227,74 @@ def test_idempotency_key_conflict_with_different_ticket_raises() -> None:
     with pytest.raises(ValueError, match="conflict"):
         engine.submit_action("K1", "R99", {"item": "다른주문"}, requires_approval=True)
     engine.close()
+
+
+def test_crash_recovery_reconciles_in_progress_actions_to_completed_compensated_or_retryable(
+    tmp_path: Path,
+) -> None:
+    db_file = tmp_path / "crash_recovery.db"
+
+    def crashing_create(action_key: str, ticket_id: str, payload: dict[str, object]) -> str:
+        raise RuntimeError("worker SIGKILL mid-request")
+
+    # 1. Worker crashes while K-OK is IN_PROGRESS; reconciliation finds downstream succeeded with B-901
+    with wf.DurableWorkflowEngine(db_file, create_return_fn=crashing_create) as crashed_engine:
+        crashed_engine.submit_action("K-OK", "R10", {"item": "키보드"}, requires_approval=True)
+        crashed_engine.record_decision("K-OK", decision="approve", reviewer_id="agent-kim")
+        with pytest.raises(RuntimeError, match="SIGKILL"):
+            crashed_engine.resume_action("K-OK")
+        stuck = crashed_engine.lookup_action("K-OK")
+        assert stuck is not None and stuck.state == "IN_PROGRESS"
+
+    with wf.DurableWorkflowEngine(db_file) as recovered_engine:
+        done = recovered_engine.recover_in_progress_action(
+            "K-OK",
+            downstream_succeeded=True,
+            external_ref="B-901",
+        )
+        assert done.state == "COMPLETED"
+        assert done.receipt_id == "B-901"
+        assert done.replayed is False
+        # Idempotent replay on subsequent recovery call
+        replay = recovered_engine.recover_in_progress_action(
+            "K-OK",
+            downstream_succeeded=True,
+            external_ref="B-901",
+        )
+        assert replay.replayed is True
+
+    # 2. Worker crashes after partial downstream side effect; recovery compensates to COMPENSATED
+    with wf.DurableWorkflowEngine(db_file, create_return_fn=crashing_create) as crashed_engine:
+        crashed_engine.submit_action("K-COMP", "R11", {"item": "마우스"}, requires_approval=True)
+        crashed_engine.record_decision("K-COMP", decision="approve", reviewer_id="agent-kim")
+        with pytest.raises(RuntimeError, match="SIGKILL"):
+            crashed_engine.resume_action("K-COMP")
+
+    with wf.DurableWorkflowEngine(db_file) as recovered_engine:
+        comp = recovered_engine.recover_in_progress_action(
+            "K-COMP",
+            downstream_succeeded=False,
+            external_ref="B-902",
+            auto_compensate=True,
+        )
+        assert comp.state == "COMPENSATED"
+        assert comp.receipt_id == "B-902"
+        assert comp.compensation_id == "COMP-B-902"
+
+    # 3. Worker crashes before downstream call; recovery resets to APPROVED so resume succeeds
+    with wf.DurableWorkflowEngine(db_file, create_return_fn=crashing_create) as crashed_engine:
+        crashed_engine.submit_action("K-RETRY", "R12", {"item": "모니터"}, requires_approval=True)
+        crashed_engine.record_decision("K-RETRY", decision="approve", reviewer_id="agent-kim")
+        with pytest.raises(RuntimeError, match="SIGKILL"):
+            crashed_engine.resume_action("K-RETRY")
+
+    with wf.DurableWorkflowEngine(db_file) as recovered_engine:
+        requeued = recovered_engine.recover_in_progress_action(
+            "K-RETRY",
+            downstream_succeeded=False,
+            external_ref=None,
+        )
+        assert requeued.state == "APPROVED"
+        retried = recovered_engine.resume_action("K-RETRY")
+        assert retried.state == "COMPLETED"
+        assert retried.receipt_id == "B-R12-K-RETRY"

@@ -20,12 +20,16 @@ class PolicyDoc:
     effective_from: str
     effective_until: str | None
     keywords: tuple[str, ...] = ()
+    policy_version: str = ""
+    mutually_exclusive: bool = False
 
 
 @dataclass(frozen=True)
 class RetrievalHit:
     doc: PolicyDoc
     bm25_score: float
+    # Sparse TF-IDF cosine similarity in this stdlib-only reference implementation.
+    # In production, swap the sparse scorer in hybrid_search() with dense embedding cosine similarity.
     vector_score: float
     rrf_score: float
 
@@ -61,6 +65,8 @@ def load_policies(path: Path) -> list[PolicyDoc]:
             effective_from=item["effective_from"],
             effective_until=item["effective_until"],
             keywords=tuple(item.get("keywords", ())),
+            policy_version=str(item.get("policy_version", "")),
+            mutually_exclusive=bool(item.get("mutually_exclusive", False)),
         )
         for item in raw
     ]
@@ -109,7 +115,14 @@ def hybrid_search(
     top_k: int = 3,
     rrf_k: int = 60,
 ) -> list[RetrievalHit]:
-    """Run BM25 + TF-IDF Cosine Similarity and fuse rankings with RRF."""
+    """Run BM25 + stdlib sparse TF-IDF cosine similarity and fuse rankings with RRF.
+
+    To keep the lab zero-dependency and offline-deterministic, the second retriever uses
+    sparse sublinear TF-IDF cosine similarity (stored in ``RetrievalHit.vector_score``).
+    In production, replace the sparse TF-IDF scorer with dense embedding cosine similarity
+    (e.g. an embedding API or local sentence-transformer index) while keeping the same RRF
+    fusion and pre-retrieval ACL pipeline intact.
+    """
     query_tokens = tokenize(query)
     if not docs or not query_tokens:
         return []
@@ -198,6 +211,26 @@ def hybrid_search(
     return hits[:top_k]
 
 
+def _has_policy_conflict(same_group: list[RetrievalHit]) -> bool:
+    """Return True only when active hits in the same policy_group actually conflict.
+
+    Conflicts require at least one of:
+    - Different ``effective_from`` dates (overlapping active revisions),
+    - Different ``policy_version`` values, or
+    - Explicit ``mutually_exclusive=True`` rule flags.
+
+    Complementary clauses belonging to the same ``policy_group``, ``policy_version``,
+    and ``effective_from`` date (with ``mutually_exclusive=False``) are not conflicts.
+    """
+    if len(same_group) <= 1:
+        return False
+    if len({h.doc.effective_from for h in same_group}) > 1:
+        return True
+    if len({h.doc.policy_version for h in same_group}) > 1:
+        return True
+    return any(h.doc.mutually_exclusive for h in same_group)
+
+
 def answer_query(
     query: str,
     docs: list[PolicyDoc],
@@ -219,7 +252,7 @@ def answer_query(
             retrieved_doc_ids=[],
         )
 
-    # 2. Hybrid search (BM25 + Cosine + RRF) on authorized/active pool only
+    # 2. Hybrid search (BM25 + sparse TF-IDF cosine + RRF) on authorized/active pool only
     hits = hybrid_search(query, accessible, top_k=top_k)
     retrieved_ids = [h.doc.doc_id for h in hits]
     if not hits:
@@ -243,7 +276,7 @@ def answer_query(
 
     # 3. Conflict detection among active hits sharing the same policy_group
     same_group = [h for h in hits if h.doc.policy_group == top.doc.policy_group]
-    if len(same_group) > 1:
+    if _has_policy_conflict(same_group):
         conflict_citations = [
             Citation(
                 doc_id=h.doc.doc_id,

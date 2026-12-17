@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from typing import Any
 
 TOOL_DEFINITIONS: list[dict[str, Any]] = [
@@ -44,6 +45,20 @@ def _rpc_ok(req_id: Any, result: dict[str, Any]) -> dict[str, Any]:
 
 def _rpc_error(req_id: Any, code: int, message: str) -> dict[str, Any]:
     return {"jsonrpc": "2.0", "id": req_id, "error": {"code": code, "message": message}}
+
+
+def _tool_result(payload: Any) -> dict[str, Any]:
+    """Format a tools/call result following the MCP CallToolResult specification."""
+    return {
+        "content": [
+            {
+                "type": "text",
+                "text": json.dumps(payload, ensure_ascii=False),
+            }
+        ],
+        "structuredContent": payload,
+        "isError": False,
+    }
 
 
 class MCPServer:
@@ -144,10 +159,10 @@ class MCPServer:
                 return _rpc_error(req_id, -32602, "Invalid params: order_id required")
             order = self._orders.get(order_id)
             if order is None:
-                return _rpc_ok(req_id, {"content": [], "isError": False})
+                return _rpc_ok(req_id, _tool_result([]))
             if order["customer_id"] != caller_customer_id:
                 return _rpc_error(req_id, -32003, "forbidden: customer does not own order")
-            return _rpc_ok(req_id, {"content": list(order["returns"]), "isError": False})
+            return _rpc_ok(req_id, _tool_result(list(order["returns"])))
 
         if tool_name == "get_pickup_status":
             return_id = arguments.get("return_id")
@@ -159,7 +174,7 @@ class MCPServer:
             if pickup["customer_id"] != caller_customer_id:
                 return _rpc_error(req_id, -32003, "forbidden: customer does not own return")
             payload = {k: v for k, v in pickup.items() if k != "customer_id"}
-            return _rpc_ok(req_id, {"content": payload, "isError": False})
+            return _rpc_ok(req_id, _tool_result(payload))
 
         if tool_name == "get_policy_summary":
             topic = arguments.get("topic")
@@ -168,6 +183,6 @@ class MCPServer:
             summary = self._policies.get(topic)
             if summary is None:
                 return _rpc_error(req_id, -32004, f"unknown policy topic: {topic}")
-            return _rpc_ok(req_id, {"content": {"topic": topic, "summary": summary}, "isError": False})
+            return _rpc_ok(req_id, _tool_result({"topic": topic, "summary": summary}))
 
         return _rpc_error(req_id, -32602, f"Unknown tool: {tool_name}")

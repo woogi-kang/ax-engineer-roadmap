@@ -9,8 +9,8 @@ from .ingest import ingest_document
 from .skill_bridge import get_hwpx_tool
 
 
-def ensure_sample_hwpx_files(sample_dir: Path) -> dict[str, Path]:
-    """Create valid OWPML .hwpx sample documents and a review report template if missing."""
+def ensure_sample_hwpx_files(sample_dir: Path, *, force: bool = False) -> dict[str, Path]:
+    """Create valid OWPML .hwpx sample documents and a review report template if missing (or force=True)."""
     sample_dir.mkdir(parents=True, exist_ok=True)
     hwpx_tool = get_hwpx_tool()
 
@@ -21,7 +21,7 @@ def ensure_sample_hwpx_files(sample_dir: Path) -> dict[str, Path]:
         "report_template": sample_dir / "review_report_template.hwpx",
     }
 
-    if not paths["spec_v1"].exists():
+    if force or not paths["spec_v1"].exists():
         hwpx_tool.create_hwpx(
             paths["spec_v1"],
             title="공공 AX 문서 포털 구축 시방서 (구버전)",
@@ -37,7 +37,7 @@ def ensure_sample_hwpx_files(sample_dir: Path) -> dict[str, Path]:
             ],
         )
 
-    if not paths["spec_v2"].exists():
+    if force or not paths["spec_v2"].exists():
         hwpx_tool.create_hwpx(
             paths["spec_v2"],
             title="공공 AX 문서 포털 구축 시방서",
@@ -56,7 +56,7 @@ def ensure_sample_hwpx_files(sample_dir: Path) -> dict[str, Path]:
             ],
         )
 
-    if not paths["policy_legal"].exists():
+    if force or not paths["policy_legal"].exists():
         hwpx_tool.create_hwpx(
             paths["policy_legal"],
             title="사내 공공입찰 계약 리스크 검토 기준 (법무·임원 전용)",
@@ -74,7 +74,7 @@ def ensure_sample_hwpx_files(sample_dir: Path) -> dict[str, Path]:
             ],
         )
 
-    if not paths["report_template"].exists():
+    if force or not paths["report_template"].exists():
         hwpx_tool.create_hwpx(
             paths["report_template"],
             title="{{report_title}} [{{approval_status}}]",
