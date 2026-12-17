@@ -1,0 +1,24 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 손님 한마디: 누구나 읽고, 100자까지 쓸 수 있어요
+    match /reviews/{id} {
+      allow read: if true;
+      allow create: if request.resource.data.text is string
+                    && request.resource.data.text.size() > 0
+                    && request.resource.data.text.size() <= 100;
+    }
+    // 메뉴: 브라우저에서는 읽기만. 쓰기는 서버(Admin SDK)만 해요
+    match /menus/{id} {
+      allow read: if true;
+      allow write: if false;
+    }
+    // 주문: 손님은 자기 주문만, 관리자는 모든 주문을 읽어요. 쓰기는 서버만 해요
+    match /orders/{id} {
+      allow read: if request.auth != null
+                  && (request.auth.uid == resource.data.userId
+                      || request.auth.token.admin == true);
+      allow write: if false;
+    }
+  }
+}

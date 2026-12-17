@@ -1,0 +1,90 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-17T06:00:00Z"
+  },
+  "lists": "js",
+  "title": "Firebase 2: Firestore",
+  "order": [
+    "cover",
+    "toc",
+    "why",
+    "why2",
+    "big",
+    "min1",
+    "min2",
+    "min3",
+    "min4",
+    "min5",
+    "min6",
+    "min7",
+    "min8",
+    "p3add",
+    "p3race",
+    "p3toggle",
+    "p3del",
+    "p3cache",
+    "p3rules",
+    "p3diff",
+    "cmp1",
+    "cmp2",
+    "er1",
+    "er2",
+    "er3",
+    "er4",
+    "er5",
+    "er6",
+    "rt1",
+    "rt2",
+    "rt3",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "p1": {
+      "description": "왜 필요한가",
+      "start": "why"
+    },
+    "p2": {
+      "description": "가장 작은 예제",
+      "start": "min1"
+    },
+    "p3": {
+      "description": "하나씩 보기",
+      "start": "p3add"
+    },
+    "p4": {
+      "description": "비교",
+      "start": "cmp1"
+    },
+    "p5": {
+      "description": "오류와 함정",
+      "start": "er1"
+    },
+    "p6": {
+      "description": "실제 상황",
+      "start": "rt1"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

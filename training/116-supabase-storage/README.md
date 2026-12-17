@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/116-supabase-storage/supabase-storage-slides.html) · [PDF 받기](https://axroadmap.com/decks/116-supabase-storage/supabase-storage-slides.pdf) | [115 · Supabase 3: 로그인과 내 주문](../115-supabase-auth) | 준비 중 |
+| [브라우저로 열기](https://axroadmap.com/decks/116-supabase-storage/supabase-storage-slides.html) · [PDF 받기](https://axroadmap.com/decks/116-supabase-storage/supabase-storage-slides.pdf) | [115 · Supabase 3: 로그인과 내 주문](../115-supabase-auth) | [117 · Firebase 1: 소개와 무료 플랜](../117-firebase-intro) |
 
 <!-- /curriculum:top -->
 
@@ -268,6 +268,6 @@ node ../tools/playshots.js supabase-storage-slides.html /home/claude/review/116/
 
 <!-- curriculum:nav -->
 
-[← 이전: 115 · Supabase 3: 로그인과 내 주문](../115-supabase-auth) · [커리큘럼](../README.md)
+[← 이전: 115 · Supabase 3: 로그인과 내 주문](../115-supabase-auth) · [커리큘럼](../README.md) · [다음: 117 · Firebase 1: 소개와 무료 플랜 →](../117-firebase-intro)
 
 <!-- /curriculum:nav -->

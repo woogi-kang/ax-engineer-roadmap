@@ -1,0 +1,399 @@
+{
+ "files": {
+  "f112": {
+   "app/about/page.tsx": "import type { Metadata } from \"next\";\nimport Image from \"next/image\";\n\nconst LATTE =\n  \"https://raw.githubusercontent.com/woogi-kang/fullstack-ax-ai-engineer/main/56-html-links-images/example/cafe-site/images/latte.png\";\n\nexport const metadata: Metadata = {\n  title: \"가게 소개\",\n  description: \"작은 동네 카페예요. 원두는 매일 아침 볶아요\",\n};\n\nexport default function About() {\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">가게 소개</h1>\n      <p className=\"mt-4 text-lg text-amber-700\">\n        작은 동네 카페예요. 원두는 매일 아침 볶아요\n      </p>\n      <Image\n        src={LATTE}\n        alt=\"우리 카페 라떼\"\n        width={480}\n        height={360}\n        className=\"mt-6 rounded-xl\"\n      />\n    </main>\n  );\n}\n",
+   "data/orders.json": "[]\n",
+   ".env.example": "# 메뉴 서버 주소 (서버에서만 읽어요)\nMENU_API_URL=http://localhost:8000\n\n# 가게 전화번호 (브라우저에도 보여요)\nNEXT_PUBLIC_SHOP_PHONE=02-123-4567\n"
+  },
+  "f117": {
+   "package.json": "{\n  \"name\": \"next-cafe\",\n  \"version\": \"0.1.0\",\n  \"private\": true,\n  \"scripts\": {\n    \"dev\": \"next dev\",\n    \"build\": \"next build\",\n    \"start\": \"next start\",\n    \"lint\": \"eslint\"\n  },\n  \"dependencies\": {\n    \"@tanstack/react-query\": \"^5.108.7\",\n    \"@tanstack/react-query-devtools\": \"^5.108.7\",\n    \"firebase\": \"^13.5.1\",\n    \"next\": \"16.5.1\",\n    \"react\": \"19.3.1\",\n    \"react-dom\": \"19.3.1\",\n    \"zod\": \"^4.6.7\",\n    \"zustand\": \"^5.1.0\"\n  },\n  \"devDependencies\": {\n    \"@tailwindcss/turbopack\": \"4.3.3\",\n    \"@types/node\": \"^20\",\n    \"@types/react\": \"^19\",\n    \"@types/react-dom\": \"^19\",\n    \"eslint\": \"^10\",\n    \"eslint-config-next\": \"16.5.1\",\n    \"firebase-tools\": \"^16.0.0\",\n    \"tailwindcss\": \"4.3.3\",\n    \"typescript\": \"^5\"\n  }\n}\n",
+   ".env.example": "# 메뉴 서버 주소 (서버에서만 읽어요)\nMENU_API_URL=http://localhost:8000\n\n# 가게 전화번호 (브라우저에도 보여요)\nNEXT_PUBLIC_SHOP_PHONE=02-123-4567\n\n# Firebase 콘솔 > 프로젝트 설정 > 내 앱에서 복사해요\nNEXT_PUBLIC_FIREBASE_API_KEY=\nNEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=\nNEXT_PUBLIC_FIREBASE_PROJECT_ID=\nNEXT_PUBLIC_FIREBASE_APP_ID=\n# 에뮬레이터로 연습할 때만 1\nNEXT_PUBLIC_FIREBASE_EMULATOR=\n",
+   ".gitignore": "# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.\n\n# dependencies\n/node_modules\n/.pnp\n.pnp.*\n.yarn/*\n!.yarn/patches\n!.yarn/plugins\n!.yarn/releases\n!.yarn/versions\n\n# testing\n/coverage\n\n# next.js\n/.next/\n/out/\n\n# production\n/build\n\n# misc\n.DS_Store\n*.pem\n\n# debug\nnpm-debug.log*\nyarn-debug.log*\nyarn-error.log*\n.pnpm-debug.log*\n\n# env files (can opt-in for committing if needed)\n.env*\n!.env.example\n\n# vercel\n.vercel\n\n# typescript\n*.tsbuildinfo\nnext-env.d.ts\n\n# firebase\nfirebase-debug.log\nfirestore-debug.log\nui-debug.log\n.firebase/\n",
+   "firebase.json": "{\n  \"firestore\": {\n    \"rules\": \"firestore.rules\"\n  },\n  \"emulators\": {\n    \"auth\": { \"port\": 9099 },\n    \"firestore\": { \"port\": 8080 },\n    \"ui\": { \"enabled\": true, \"port\": 4000 },\n    \"singleProjectMode\": true\n  }\n}\n",
+   "firestore.rules": "rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    // 손님 한마디: 누구나 읽고, 100자까지 쓸 수 있어요\n    match /reviews/{id} {\n      allow read: if true;\n      allow create: if request.resource.data.text is string\n                    && request.resource.data.text.size() > 0\n                    && request.resource.data.text.size() <= 100;\n    }\n  }\n}\n",
+   "lib/firebase/client.ts": "import { initializeApp, getApps, getApp } from \"firebase/app\";\nimport { getFirestore, connectFirestoreEmulator } from \"firebase/firestore\";\n\n// 브라우저에 그대로 보이는 값이에요. 비밀이 아니라 \"어느 프로젝트인지\" 알려 주는 주소예요.\nconst firebaseConfig = {\n  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,\n  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,\n  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,\n  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,\n};\n\n// 개발 서버가 파일을 다시 읽어도 앱은 한 번만 만들어요.\nexport const app = getApps().length ? getApp() : initializeApp(firebaseConfig);\nexport const db = getFirestore(app);\n\n// 에뮬레이터로 연습할 때만 켜요. 한 번만 연결해야 해요.\nconst g = globalThis as { __emulatorConnected?: boolean };\nif (process.env.NEXT_PUBLIC_FIREBASE_EMULATOR === \"1\" && !g.__emulatorConnected) {\n  connectFirestoreEmulator(db, \"127.0.0.1\", 8080);\n  g.__emulatorConnected = true;\n}\n",
+   "components/Reviews.tsx": "\"use client\";\n\nimport { useEffect, useState } from \"react\";\nimport {\n  addDoc,\n  collection,\n  getDocs,\n  limit,\n  orderBy,\n  query,\n  serverTimestamp,\n} from \"firebase/firestore\";\nimport { db } from \"@/lib/firebase/client\";\n\ntype Review = { id: string; text: string };\n\nexport default function Reviews() {\n  const [reviews, setReviews] = useState<Review[]>([]);\n  const [text, setText] = useState(\"\");\n  const [error, setError] = useState(\"\");\n\n  async function load() {\n    const q = query(collection(db, \"reviews\"), orderBy(\"createdAt\", \"desc\"), limit(5));\n    const snap = await getDocs(q);\n    setReviews(snap.docs.map((d) => ({ id: d.id, text: d.data().text })));\n  }\n\n  useEffect(() => {\n    load().catch((e) => setError(e.message));\n  }, []);\n\n  async function submit(e: React.FormEvent) {\n    e.preventDefault();\n    setError(\"\");\n    try {\n      await addDoc(collection(db, \"reviews\"), {\n        text,\n        createdAt: serverTimestamp(),\n      });\n      setText(\"\");\n      await load();\n    } catch (err) {\n      setError((err as Error).message);\n    }\n  }\n\n  return (\n    <section className=\"mt-10\">\n      <h2 className=\"text-2xl font-bold text-amber-900\">손님 한마디</h2>\n      <form onSubmit={submit} className=\"mt-4 flex gap-2\">\n        <input\n          value={text}\n          onChange={(e) => setText(e.target.value)}\n          placeholder=\"한마디 남겨 주세요\"\n          className=\"flex-1 rounded border px-3 py-2\"\n        />\n        <button className=\"rounded bg-amber-700 px-4 py-2 text-white\">남기기</button>\n      </form>\n      {error && <p className=\"mt-2 text-red-600\">{error}</p>}\n      <ul className=\"mt-4 space-y-2\">\n        {reviews.map((r) => (\n          <li key={r.id} className=\"rounded bg-amber-50 px-3 py-2\">\n            {r.text}\n          </li>\n        ))}\n      </ul>\n    </section>\n  );\n}\n",
+   "app/about/page.tsx": "import type { Metadata } from \"next\";\nimport Image from \"next/image\";\nimport Reviews from \"@/components/Reviews\";\n\nconst LATTE =\n  \"https://raw.githubusercontent.com/woogi-kang/fullstack-ax-ai-engineer/main/56-html-links-images/example/cafe-site/images/latte.png\";\n\nexport const metadata: Metadata = {\n  title: \"가게 소개\",\n  description: \"작은 동네 카페예요. 원두는 매일 아침 볶아요\",\n};\n\nexport default function About() {\n  return (\n    <main className=\"p-10\">\n      <h1 className=\"text-4xl font-bold text-amber-900\">가게 소개</h1>\n      <p className=\"mt-4 text-lg text-amber-700\">\n        작은 동네 카페예요. 원두는 매일 아침 볶아요\n      </p>\n      <Image\n        src={LATTE}\n        alt=\"우리 카페 라떼\"\n        width={480}\n        height={360}\n        className=\"mt-6 rounded-xl\"\n      />\n      <Reviews />\n    </main>\n  );\n}\n",
+   "scripts/hello-firestore.mjs": "// 웹 SDK를 터미널에서 한 번 써 봐요. 에뮬레이터에 붙어요.\nimport { initializeApp } from \"firebase/app\";\nimport {\n  getFirestore, connectFirestoreEmulator,\n  addDoc, collection, getDocs, serverTimestamp,\n} from \"firebase/firestore\";\n\nconst app = initializeApp({ projectId: \"demo-next-cafe\", apiKey: \"demo-key\" });\nconst db = getFirestore(app);\nconnectFirestoreEmulator(db, \"127.0.0.1\", 8080);\n\nconst ref = await addDoc(collection(db, \"reviews\"), {\n  text: process.argv[2] ?? \"라떼가 고소해요\",\n  createdAt: serverTimestamp(),\n});\nconsole.log(\"새 문서 ID:\", ref.id);\n\nconst snap = await getDocs(collection(db, \"reviews\"));\nfor (const doc of snap.docs) console.log(doc.id, doc.data().text);\nprocess.exit(0);\n"
+  }
+ },
+ "variants": {
+  "e_test_expired": {
+   "firestore.rules": "rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    // 테스트 모드: 이 날짜 전까지 누구나 모든 문서를 읽고 써요\n    match /{document=**} {\n      allow read, write: if request.time < timestamp.date(2026, 12, 1);\n    }\n  }\n}\n"
+  },
+  "e_test_open": {
+   "firestore.rules": "rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    // 테스트 모드: 이 날짜 전까지 누구나 모든 문서를 읽고 써요\n    match /{document=**} {\n      allow read, write: if request.time < timestamp.date(2027, 1, 16);\n    }\n  }\n}\n"
+  },
+  "e_twice": {
+   "scripts/hello-twice.mjs": "// 다른 파일에서 에뮬레이터를 한 번 더 연결한 경우를 흉내 내요. 이번에는 주소를 localhost로 적었어요.\nimport { initializeApp } from \"firebase/app\";\nimport {\n  getFirestore, connectFirestoreEmulator,\n  addDoc, collection, serverTimestamp,\n} from \"firebase/firestore\";\n\nconst app = initializeApp({ projectId: \"demo-next-cafe\", apiKey: \"demo-key\" });\nconst db = getFirestore(app);\nconnectFirestoreEmulator(db, \"127.0.0.1\", 8080);\n\nconst ref = await addDoc(collection(db, \"reviews\"), {\n  text: \"두 번째 연결 전\",\n  createdAt: serverTimestamp(),\n});\nconsole.log(\"새 문서 ID:\", ref.id);\n\nconnectFirestoreEmulator(db, \"127.0.0.1\", 8080);\nconsole.log(\"같은 주소로 한 번 더 연결: 지나갔어요\");\n\nconnectFirestoreEmulator(db, \"localhost\", 8080);\nconsole.log(\"다른 주소로 한 번 더 연결: 지나갔어요\");\nprocess.exit(0);\n"
+  }
+ },
+ "t": {
+  "emu-help": "Usage: firebase emulators:start [options]\n\nstart the local Firebase emulators\n\nOptions:\n  --only <emulators>           only specific emulators. This is a comma\n                               separated list of emulator names. Valid options\n                               are:\n                               [\"apphosting\",\"auth\",\"functions\",\"firestore\",\"database\",\"hosting\",\"pubsub\",\"storage\",\"eventarc\",\"dataconnect\",\"tasks\"]\n  --inspect-functions [port]   emulate Cloud Functions in debug mode with the\n                               node inspector on the given port (9229 if not\n                               specified)\n  --import [dir]               import emulator data from a previous export (see\n                               emulators:export)\n  --export-on-exit [dir]       automatically export emulator data\n                               (emulators:export) when the emulators make a\n                               clean exit (SIGINT), when no dir is provided the\n                               location of --import [dir] is used\n  --log-verbosity <verbosity>  One of: DEBUG, INFO, QUIET, SILENT.\n  -h, --help                   display help for command\n",
+  "fb-version": "16.0.0\n",
+  "hello-1": "새 문서 ID: WhgWVZrQLdj4gRgo3ESU\nWhgWVZrQLdj4gRgo3ESU 라떼가 고소해요\n",
+  "hello-101-open": "새 문서 ID: ofyFnAJMUDJfbLvypQbl\n4zYQxiYpgNO45WnzUR0q 아메리카노가 진해요\nWhgWVZrQLdj4gRgo3ESU 라떼가 고소해요\nofyFnAJMUDJfbLvypQbl 가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가\ntZ58yfSQWtpYCHvanUI9 창가 자리가 따뜻해요\n",
+  "hello-101": "[2026-12-17T06:38:03.113Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x19d4e772 error. Code: 7 Message: 7 PERMISSION_DENIED: \nfalse for 'create' @ L7\nnode:internal/modules/run_main:111\n    triggerUncaughtException(\n    ^\n\n[FirebaseError: 7 PERMISSION_DENIED: \nfalse for 'create' @ L7] {\n  code: 'permission-denied',\n  customData: undefined,\n  toString: [Function (anonymous)]\n}\n\nNode.js v26.14.0\n[exit 1]\n",
+  "hello-2": "새 문서 ID: 4zYQxiYpgNO45WnzUR0q\n4zYQxiYpgNO45WnzUR0q 아메리카노가 진해요\nWhgWVZrQLdj4gRgo3ESU 라떼가 고소해요\n",
+  "hello-again": "새 문서 ID: pVlwXgoVbuhMn7hgo13t\npVlwXgoVbuhMn7hgo13t 라떼가 고소해요\n",
+  "hello-expired": "[2026-12-17T06:38:15.709Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x8ec44289 error. Code: 7 Message: 7 PERMISSION_DENIED: \nfalse for 'create' @ L6\nnode:internal/modules/run_main:111\n    triggerUncaughtException(\n    ^\n\n[FirebaseError: 7 PERMISSION_DENIED: \nfalse for 'create' @ L6] {\n  code: 'permission-denied',\n  customData: undefined,\n  toString: [Function (anonymous)]\n}\n\nNode.js v26.14.0\n[exit 1]\n",
+  "hello-keep1": "새 문서 ID: yzWNklnFSkI5YN6TQwkQ\nyzWNklnFSkI5YN6TQwkQ 라떼가 고소해요\n",
+  "hello-keep2": "새 문서 ID: 9sv63275CsEjUD7O9htA\n9sv63275CsEjUD7O9htA 아메리카노가 진해요\n",
+  "hello-noemu": "[2026-12-17T06:38:36.989Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x380bf9c7 error. Code: 14 Message: 14 UNAVAILABLE: No connection established. Last error: Error: connect ECONNREFUSED 127.0.0.1:8080. Resolution note: \n[2026-12-17T06:38:36.992Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x380bf9c8 error. Code: 14 Message: 14 UNAVAILABLE: No connection established. Last error: Error: connect ECONNREFUSED 127.0.0.1:8080. Resolution note: \n[2026-12-17T06:38:38.428Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x380bf9c9 error. Code: 14 Message: 14 UNAVAILABLE: No connection established. Last error: Error: connect ECONNREFUSED 127.0.0.1:8080. Resolution note: \n[2026-12-17T06:38:39.559Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x380bf9ca error. Code: 14 Message: 14 UNAVAILABLE: No connection established. Last error: Error: connect ECONNREFUSED 127.0.0.1:8080. Resolution note: \n[2026-12-17T06:38:42.419Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x380bf9cb error. Code: 14 Message: 14 UNAVAILABLE: No connection established. Last error: Error: connect ECONNREFUSED 127.0.0.1:8080. Resolution note: \n[2026-12-17T06:38:47.149Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x380bf9cc error. Code: 14 Message: 14 UNAVAILABLE: No connection established. Last error: Error: connect ECONNREFUSED 127.0.0.1:8080. Resolution note: \n[2026-12-17T06:38:51.118Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x380bf9cd error. Code: 14 Message: 14 UNAVAILABLE: No connection established. Last error: Error: connect ECONNREFUSED 127.0.0.1:8080. Resolution note: \n[2026-12-17T06:38:55.635Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x380bf9ce error. Code: 14 Message: 14 UNAVAILABLE: No connection established. Last error: Error: connect ECONNREFUSED 127.0.0.1:8080. Resolution note: \n[exit 124]\n",
+  "java-version": "openjdk version \"25.0.5.1\" 2026-11-17\n",
+  "java21-version": "openjdk version \"21.0.13.1\" 2026-11-17\n",
+  "java21": "i  emulators: Shutting down emulators.\n\nError: firebase-tools no longer supports Java version before 25. Please install a JDK at version 25 or above to get a compatible runtime.\n[exit 1]\n",
+  "keep-ls": "/home/claude/w/r117/emulator-data:\nauth_export\nfirebase-export-metadata.json\nfirestore_export\n\n/home/claude/w/r117/emulator-data/auth_export:\naccounts.json\nconfig.json\n\n/home/claude/w/r117/emulator-data/firestore_export:\nall_namespaces\nfirestore_export.overall_export_metadata\n\n/home/claude/w/r117/emulator-data/firestore_export/all_namespaces:\nall_kinds\n\n/home/claude/w/r117/emulator-data/firestore_export/all_namespaces/all_kinds:\nall_namespaces_all_kinds.export_metadata\noutput-0\n",
+  "keep-status": "?? emulator-data/\n",
+  "npm-ls": "next-cafe@0.1.0 /home/claude/w/r117\n+-- firebase-tools@16.0.0\n`-- firebase@13.5.1\n\n",
+  "twice": "새 문서 ID: GONnfY9h3qptL3CGqxYv\n같은 주소로 한 번 더 연결: 지나갔어요\n[2026-12-17T06:38:19.132Z]  @firebase/firestore: Firestore (13.5.0): Host has been set in both settings() and connectFirestoreEmulator(), emulator host will be used.\nnode:internal/modules/run_main:111\n    triggerUncaughtException(\n    ^\n\n[FirebaseError: Firestore has already been started and its settings can no longer be changed. You can only modify settings before calling any other methods on a Firestore object.] {\n  code: 'failed-precondition',\n  customData: undefined,\n  toString: [Function (anonymous)]\n}\n\nNode.js v26.14.0\n[exit 1]\n",
+  "why-status": " M data/orders.json\n"
+ },
+ "emu": {
+  "again": [
+   "i  emulators: Starting emulators: auth, firestore",
+   "i  emulators: Detected demo project ID \"demo-next-cafe\", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.",
+   "i  firestore: Firestore Emulator logging to firestore-debug.log",
+   "✔  firestore: Firestore Emulator was started in standard edition.",
+   "✔  firestore: Firestore Emulator UI websocket is running on 9150.",
+   "┌─────────────────────────────────────────────────────────────┐",
+   "│ ✔  All emulators ready! It is now safe to connect your app. │",
+   "│ i  View Emulator UI at http://127.0.0.1:4000/               │",
+   "└─────────────────────────────────────────────────────────────┘",
+   "┌────────────────┬────────────────┬─────────────────────────────────┐",
+   "│ Emulator       │ Host:Port      │ View in Emulator UI             │",
+   "├────────────────┼────────────────┼─────────────────────────────────┤",
+   "│ Authentication │ 127.0.0.1:9099 │ http://127.0.0.1:4000/auth      │",
+   "├────────────────┼────────────────┼─────────────────────────────────┤",
+   "│ Firestore      │ 127.0.0.1:8080 │ http://127.0.0.1:4000/firestore │",
+   "└────────────────┴────────────────┴─────────────────────────────────┘",
+   "  Emulator Hub host: 127.0.0.1 port: 4400",
+   "  Other reserved ports: 4500, 9150",
+   "Issues? Report them at https://github.com/firebase/firebase-tools/issues and attach the *-debug.log files.",
+   "i  emulators: Received SIGINT (Ctrl-C) for the first time. Starting a clean shutdown.",
+   "i  emulators: Please wait for a clean shutdown or send the SIGINT (Ctrl-C) signal again to stop right now.",
+   "i  emulators: Shutting down emulators.",
+   "i  ui: Stopping Emulator UI",
+   "i  firestore: Stopping Firestore Emulator",
+   "i  auth: Stopping Authentication Emulator",
+   "i  hub: Stopping emulator hub",
+   "i  logging: Stopping Logging Emulator"
+  ],
+  "keep1": [
+   "i  emulators: Starting emulators: auth, firestore",
+   "i  emulators: Detected demo project ID \"demo-next-cafe\", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.",
+   "i  firestore: Firestore Emulator logging to firestore-debug.log",
+   "✔  firestore: Firestore Emulator was started in standard edition.",
+   "✔  firestore: Firestore Emulator UI websocket is running on 9150.",
+   "┌─────────────────────────────────────────────────────────────┐",
+   "│ ✔  All emulators ready! It is now safe to connect your app. │",
+   "│ i  View Emulator UI at http://127.0.0.1:4000/               │",
+   "└─────────────────────────────────────────────────────────────┘",
+   "┌────────────────┬────────────────┬─────────────────────────────────┐",
+   "│ Emulator       │ Host:Port      │ View in Emulator UI             │",
+   "├────────────────┼────────────────┼─────────────────────────────────┤",
+   "│ Authentication │ 127.0.0.1:9099 │ http://127.0.0.1:4000/auth      │",
+   "├────────────────┼────────────────┼─────────────────────────────────┤",
+   "│ Firestore      │ 127.0.0.1:8080 │ http://127.0.0.1:4000/firestore │",
+   "└────────────────┴────────────────┴─────────────────────────────────┘",
+   "  Emulator Hub host: 127.0.0.1 port: 4400",
+   "  Other reserved ports: 4500, 9150",
+   "Issues? Report them at https://github.com/firebase/firebase-tools/issues and attach the *-debug.log files.",
+   "i  emulators: Received SIGINT (Ctrl-C) for the first time. Starting a clean shutdown.",
+   "i  emulators: Please wait for a clean shutdown or send the SIGINT (Ctrl-C) signal again to stop right now.",
+   "i  Automatically exporting data using --export-on-exit \"./emulator-data\" please wait for the export to finish...",
+   "i  Found running emulator hub for project demo-next-cafe at http://127.0.0.1:4420",
+   "i  Creating export directory /home/claude/w/r117/emulator-data",
+   "i  Exporting data to: /home/claude/w/r117/emulator-data",
+   "✔  Export complete",
+   "i  emulators: Shutting down emulators.",
+   "i  ui: Stopping Emulator UI",
+   "i  firestore: Stopping Firestore Emulator",
+   "i  auth: Stopping Authentication Emulator",
+   "i  hub: Stopping emulator hub",
+   "i  logging: Stopping Logging Emulator"
+  ],
+  "keep2": [
+   "i  emulators: Starting emulators: auth, firestore",
+   "i  emulators: Detected demo project ID \"demo-next-cafe\", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.",
+   "i  firestore: Importing data from /home/claude/w/r117/emulator-data/firestore_export/firestore_export.overall_export_metadata",
+   "i  firestore: Firestore Emulator logging to firestore-debug.log",
+   "✔  firestore: Firestore Emulator was started in standard edition.",
+   "✔  firestore: Firestore Emulator UI websocket is running on 9150.",
+   "i  auth: Importing config from /home/claude/w/r117/emulator-data/auth_export/config.json",
+   "i  auth: Importing accounts from /home/claude/w/r117/emulator-data/auth_export/accounts.json",
+   "┌─────────────────────────────────────────────────────────────┐",
+   "│ ✔  All emulators ready! It is now safe to connect your app. │",
+   "│ i  View Emulator UI at http://127.0.0.1:4000/               │",
+   "└─────────────────────────────────────────────────────────────┘",
+   "┌────────────────┬────────────────┬─────────────────────────────────┐",
+   "│ Emulator       │ Host:Port      │ View in Emulator UI             │",
+   "├────────────────┼────────────────┼─────────────────────────────────┤",
+   "│ Authentication │ 127.0.0.1:9099 │ http://127.0.0.1:4000/auth      │",
+   "├────────────────┼────────────────┼─────────────────────────────────┤",
+   "│ Firestore      │ 127.0.0.1:8080 │ http://127.0.0.1:4000/firestore │",
+   "└────────────────┴────────────────┴─────────────────────────────────┘",
+   "  Emulator Hub host: 127.0.0.1 port: 4400",
+   "  Other reserved ports: 4500, 9150",
+   "Issues? Report them at https://github.com/firebase/firebase-tools/issues and attach the *-debug.log files.",
+   "i  emulators: Received SIGINT (Ctrl-C) for the first time. Starting a clean shutdown.",
+   "i  emulators: Please wait for a clean shutdown or send the SIGINT (Ctrl-C) signal again to stop right now.",
+   "i  Automatically exporting data using --export-on-exit \"./emulator-data\" please wait for the export to finish...",
+   "i  Found running emulator hub for project demo-next-cafe at http://127.0.0.1:4420",
+   "i  Exporting data to: /home/claude/w/r117/emulator-data",
+   "✔  Export complete",
+   "i  emulators: Shutting down emulators.",
+   "i  ui: Stopping Emulator UI",
+   "i  firestore: Stopping Firestore Emulator",
+   "i  auth: Stopping Authentication Emulator",
+   "i  hub: Stopping emulator hub",
+   "i  logging: Stopping Logging Emulator"
+  ],
+  "rules": [
+   "i  emulators: Starting emulators: auth, firestore",
+   "i  emulators: Detected demo project ID \"demo-next-cafe\", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.",
+   "i  firestore: Firestore Emulator logging to firestore-debug.log",
+   "✔  firestore: Firestore Emulator was started in standard edition.",
+   "✔  firestore: Firestore Emulator UI websocket is running on 9150.",
+   "┌─────────────────────────────────────────────────────────────┐",
+   "│ ✔  All emulators ready! It is now safe to connect your app. │",
+   "│ i  View Emulator UI at http://127.0.0.1:4000/               │",
+   "└─────────────────────────────────────────────────────────────┘",
+   "┌────────────────┬────────────────┬─────────────────────────────────┐",
+   "│ Emulator       │ Host:Port      │ View in Emulator UI             │",
+   "├────────────────┼────────────────┼─────────────────────────────────┤",
+   "│ Authentication │ 127.0.0.1:9099 │ http://127.0.0.1:4000/auth      │",
+   "├────────────────┼────────────────┼─────────────────────────────────┤",
+   "│ Firestore      │ 127.0.0.1:8080 │ http://127.0.0.1:4000/firestore │",
+   "└────────────────┴────────────────┴─────────────────────────────────┘",
+   "  Emulator Hub host: 127.0.0.1 port: 4400",
+   "  Other reserved ports: 4500, 9150",
+   "Issues? Report them at https://github.com/firebase/firebase-tools/issues and attach the *-debug.log files.",
+   "i  firestore: Change detected, updating rules...",
+   "✔  firestore: Rules updated.",
+   "i  firestore: Change detected, updating rules...",
+   "✔  firestore: Rules updated.",
+   "i  firestore: Change detected, updating rules...",
+   "✔  firestore: Rules updated."
+  ],
+  "start": [
+   "i  emulators: Starting emulators: auth, firestore",
+   "i  emulators: Detected demo project ID \"demo-next-cafe\", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.",
+   "i  firestore: Firestore Emulator logging to firestore-debug.log",
+   "✔  firestore: Firestore Emulator was started in standard edition.",
+   "✔  firestore: Firestore Emulator UI websocket is running on 9150.",
+   "┌─────────────────────────────────────────────────────────────┐",
+   "│ ✔  All emulators ready! It is now safe to connect your app. │",
+   "│ i  View Emulator UI at http://127.0.0.1:4000/               │",
+   "└─────────────────────────────────────────────────────────────┘",
+   "┌────────────────┬────────────────┬─────────────────────────────────┐",
+   "│ Emulator       │ Host:Port      │ View in Emulator UI             │",
+   "├────────────────┼────────────────┼─────────────────────────────────┤",
+   "│ Authentication │ 127.0.0.1:9099 │ http://127.0.0.1:4000/auth      │",
+   "├────────────────┼────────────────┼─────────────────────────────────┤",
+   "│ Firestore      │ 127.0.0.1:8080 │ http://127.0.0.1:4000/firestore │",
+   "└────────────────┴────────────────┴─────────────────────────────────┘",
+   "  Emulator Hub host: 127.0.0.1 port: 4400",
+   "  Other reserved ports: 4500, 9150",
+   "Issues? Report them at https://github.com/firebase/firebase-tools/issues and attach the *-debug.log files.",
+   "i  firestore: Change detected, updating rules...",
+   "✔  firestore: Rules updated.",
+   "i  firestore: Change detected, updating rules...",
+   "✔  firestore: Rules updated.",
+   "i  firestore: Change detected, updating rules...",
+   "✔  firestore: Rules updated.",
+   "i  emulators: Received SIGINT (Ctrl-C) for the first time. Starting a clean shutdown.",
+   "i  emulators: Please wait for a clean shutdown or send the SIGINT (Ctrl-C) signal again to stop right now.",
+   "i  emulators: Shutting down emulators.",
+   "i  ui: Stopping Emulator UI",
+   "i  firestore: Stopping Firestore Emulator",
+   "i  auth: Stopping Authentication Emulator",
+   "i  hub: Stopping emulator hub",
+   "i  logging: Stopping Logging Emulator"
+  ],
+  "stopped": [
+   "i  emulators: Starting emulators: auth, firestore",
+   "i  emulators: Detected demo project ID \"demo-next-cafe\", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.",
+   "i  firestore: Firestore Emulator logging to firestore-debug.log",
+   "✔  firestore: Firestore Emulator was started in standard edition.",
+   "✔  firestore: Firestore Emulator UI websocket is running on 9150.",
+   "┌─────────────────────────────────────────────────────────────┐",
+   "│ ✔  All emulators ready! It is now safe to connect your app. │",
+   "│ i  View Emulator UI at http://127.0.0.1:4000/               │",
+   "└─────────────────────────────────────────────────────────────┘",
+   "┌────────────────┬────────────────┬─────────────────────────────────┐",
+   "│ Emulator       │ Host:Port      │ View in Emulator UI             │",
+   "├────────────────┼────────────────┼─────────────────────────────────┤",
+   "│ Authentication │ 127.0.0.1:9099 │ http://127.0.0.1:4000/auth      │",
+   "├────────────────┼────────────────┼─────────────────────────────────┤",
+   "│ Firestore      │ 127.0.0.1:8080 │ http://127.0.0.1:4000/firestore │",
+   "└────────────────┴────────────────┴─────────────────────────────────┘",
+   "  Emulator Hub host: 127.0.0.1 port: 4400",
+   "  Other reserved ports: 4500, 9150",
+   "Issues? Report them at https://github.com/firebase/firebase-tools/issues and attach the *-debug.log files.",
+   "i  firestore: Change detected, updating rules...",
+   "✔  firestore: Rules updated.",
+   "i  firestore: Change detected, updating rules...",
+   "✔  firestore: Rules updated.",
+   "i  firestore: Change detected, updating rules...",
+   "✔  firestore: Rules updated.",
+   "i  emulators: Received SIGINT (Ctrl-C) for the first time. Starting a clean shutdown.",
+   "i  emulators: Please wait for a clean shutdown or send the SIGINT (Ctrl-C) signal again to stop right now.",
+   "i  emulators: Shutting down emulators.",
+   "i  ui: Stopping Emulator UI",
+   "i  firestore: Stopping Firestore Emulator",
+   "i  auth: Stopping Authentication Emulator",
+   "i  hub: Stopping emulator hub",
+   "i  logging: Stopping Logging Emulator"
+  ]
+ },
+ "logs": {
+  "dev-f112": [
+   "▲ Next.js 16.5.1 (Turbopack)",
+   "- Local:         http://localhost:3000",
+   "- Environments: .env.local",
+   "✓ Ready in 320ms",
+   "✓ Running next.config.ts took 66ms",
+   "- Cache Components enabled",
+   "- Partial Prefetching enabled",
+   " GET / 200 in 257ms (next.js: 101ms, application-code: 156ms)",
+   "menus.json에서 메뉴를 읽어요",
+   " Cache  menus.json에서 메뉴를 읽어요",
+   "파이썬 서버에 공지를 물어요",
+   " Cache  파이썬 서버에 공지를 물어요",
+   " GET /menu 200 in 191ms (next.js: 21ms, application-code: 170ms)",
+   " Cache  menus.json에서 메뉴를 읽어요",
+   " Cache  파이썬 서버에 공지를 물어요",
+   " Cache  menus.json에서 메뉴를 읽어요",
+   " Cache  파이썬 서버에 공지를 물어요",
+   "[browser] Image with src \"/images/americano.jpg\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.",
+   "Read more: https://nextjs.org/docs/app/api-reference/components/image#loading",
+   " GET /cart 200 in 100ms (next.js: 55ms, application-code: 45ms)",
+   " Cache  menus.json에서 메뉴를 읽어요",
+   " POST /cart 200 in 34ms (next.js: 1.2ms, application-code: 33ms)",
+   "  └─ ƒ placeOrder({\"message\":\"\"}, {}) in 8ms app/cart/actions.ts",
+   " GET /orders 200 in 45ms (next.js: 5ms, application-code: 40ms)",
+   " GET /api/orders 200 in 107ms (next.js: 69ms, application-code: 37ms)",
+   " GET /about 200 in 54ms (next.js: 6ms, application-code: 48ms)",
+   "[browser] Image with src \"https://raw.githubusercontent.com/woogi-kang/fullstack-ax-ai-engineer/main/56-html-links-images/example/cafe-site/images/latte.png\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.",
+   "Read more: https://nextjs.org/docs/app/api-reference/components/image#loading"
+  ],
+  "dev-f117": [
+   "▲ Next.js 16.5.1 (Turbopack)",
+   "- Local:         http://localhost:3000",
+   "- Environments: .env.local",
+   "✓ Ready in 264ms",
+   "✓ Running next.config.ts took 45ms",
+   "- Cache Components enabled",
+   "- Partial Prefetching enabled",
+   " GET / 200 in 278ms (next.js: 125ms, application-code: 153ms)",
+   " GET /about 200 in 133ms (next.js: 8ms, application-code: 125ms)",
+   "[browser] Image with src \"https://raw.githubusercontent.com/woogi-kang/fullstack-ax-ai-engineer/main/56-html-links-images/example/cafe-site/images/latte.png\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.",
+   "Read more: https://nextjs.org/docs/app/api-reference/components/image#loading",
+   " GET /about 200 in 76ms (next.js: 1.5ms, application-code: 75ms)",
+   "[browser] Image with src \"https://raw.githubusercontent.com/woogi-kang/fullstack-ax-ai-engineer/main/56-html-links-images/example/cafe-site/images/latte.png\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.",
+   "Read more: https://nextjs.org/docs/app/api-reference/components/image#loading",
+   " GET /about 200 in 51ms (next.js: 1.7ms, application-code: 49ms)",
+   "[browser] Image with src \"https://raw.githubusercontent.com/woogi-kang/fullstack-ax-ai-engineer/main/56-html-links-images/example/cafe-site/images/latte.png\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.",
+   "Read more: https://nextjs.org/docs/app/api-reference/components/image#loading",
+   "[browser] [2026-12-17T06:38:21.171Z]  @firebase/firestore: Firestore (13.5.0): WebChannelConnection RPC 'Listen' stream 0x482b6702 transport errored. Name: undefined Message: undefined",
+   "[browser] [2026-12-17T06:38:21.172Z]  @firebase/firestore: Firestore (13.5.0): Could not reach Cloud Firestore backend. Connection failed 1 times. Most recent error: FirebaseError: [code=unavailable]: The operation could not be completed",
+   "This typically indicates that your device does not have a healthy Internet connection at the moment. The client will operate in offline mode until it is able to successfully connect to the backend."
+  ]
+ },
+ "rest_reviews": {
+  "documents": [
+   {
+    "name": "projects/demo-next-cafe/databases/(default)/documents/reviews/4zYQxiYpgNO45WnzUR0q",
+    "fields": {
+     "text": {
+      "stringValue": "아메리카노가 진해요"
+     },
+     "createdAt": {
+      "timestampValue": "2026-12-17T06:37:38.533Z"
+     }
+    },
+    "createTime": "2026-12-17T06:37:38.544209Z",
+    "updateTime": "2026-12-17T06:37:38.544209Z"
+   },
+   {
+    "name": "projects/demo-next-cafe/databases/(default)/documents/reviews/WhgWVZrQLdj4gRgo3ESU",
+    "fields": {
+     "text": {
+      "stringValue": "라떼가 고소해요"
+     },
+     "createdAt": {
+      "timestampValue": "2026-12-17T06:37:37.786Z"
+     }
+    },
+    "createTime": "2026-12-17T06:37:38.137831Z",
+    "updateTime": "2026-12-17T06:37:38.137831Z"
+   }
+  ]
+ },
+ "texts": {
+  "why-orders": {
+   "url": "/orders",
+   "main": "홈\n메뉴\n소개\n주문 현황\n관리\n장바구니 0잔\n주문 현황\n\n오후 3:37:23에 받아 왔어요\n\n1번\n민수 님 · 아메리카노 2잔\n준비 중"
+  },
+  "why-about": {
+   "url": "/about",
+   "main": "홈\n메뉴\n소개\n주문 현황\n관리\n장바구니 0잔\n가게 소개\n\n작은 동네 카페예요. 원두는 매일 아침 볶아요"
+  },
+  "console_reviews": [
+   "info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+   "log: [HMR] connected",
+   "warning: Image with src \"https://raw.githubusercontent.com/woogi-kang/fullstack-ax-ai-engineer/main/56-html-links-images/example/cafe-site/images/latte.png\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.\nRead more: https://nextjs.org/docs/app/api-reference/components/image#loading"
+  ],
+  "about-before": {
+   "url": "/about",
+   "main": "홈\n메뉴\n소개\n주문 현황\n관리\n장바구니 0잔\n가게 소개\n\n작은 동네 카페예요. 원두는 매일 아침 볶아요\n\n손님 한마디\n남기기\n아메리카노가 진해요\n라떼가 고소해요"
+  },
+  "about-added": {
+   "url": "/about",
+   "main": "홈\n메뉴\n소개\n주문 현황\n관리\n장바구니 0잔\n가게 소개\n\n작은 동네 카페예요. 원두는 매일 아침 볶아요\n\n손님 한마디\n남기기\n창가 자리가 따뜻해요\n아메리카노가 진해요\n라떼가 고소해요"
+  },
+  "long_len": 101,
+  "about-101": {
+   "url": "/about",
+   "main": "홈\n메뉴\n소개\n주문 현황\n관리\n장바구니 0잔\n가게 소개\n\n작은 동네 카페예요. 원두는 매일 아침 볶아요\n\n손님 한마디\n남기기\n\nPERMISSION_DENIED: false for 'create' @ L7\n\n창가 자리가 따뜻해요\n아메리카노가 진해요\n라떼가 고소해요"
+  },
+  "ui-home": {
+   "url": "UI/",
+   "main": "Firebase Emulator Suite\nOverview\nAuthentication\nExtensions\nFirestore\nRealtime Database\nStorage\nLogs\nFireAlerts\ninfo\nRemember this is a local environment. Visit the production version of demo-next-cafe in the console.\nView project\nDismiss\nEmulator overview\nAuthentication emulator\nStatus\nOn\ncheck_circle\nPort number\n9099\nGo to auth emulator\nFirestore emulator\nStatus\nOn\ncheck_circle\nPort number\n8080\nGo to firestore emulator\nRealtime Database emulator\nStatus\nOff\nblock\nPort number\nN/A\nGo to database emulator\nFunctions emulator\nStatus\nOff\nblock\nPort number\nN/A\nGo to the logs page\nStorage emulator\nStatus\nOff\nblock\nPort number\nN/A\nGo to storage emulator\nHosting emulator\nStatus\nOff\nblock\nPort number\nN/A\nPubSub emulator\nStatus\nOff\nblock\nPort number\nN/A\nExtensions emulator\nStatus\nOff\nblock\nPort number\nN/A\nGo to extensions emulator"
+  },
+  "ui-reviews": {
+   "url": "UI/firestore/default/data/reviews/4zYQxiYpgNO45WnzUR0q",
+   "main": "Firebase Emulator Suite\nOverview\nAuthentication\nExtensions\nFirestore\nRealtime Database\nStorage\nLogs\nFireAlerts\ninfo\nThe Emulator Suite UI supports multiple DBs by editing the database name in the URL.\nLearn more\nopen_in_new\nData\nRequests\nClear all data\nhome\nreviews\n4zYQxiYpgNO45WnzUR0q\nedit\nRoot\nadd\nStart collection\nreviews\ncollections_bookmark\nreviews\ncontent_copyfilter_listmore_vert\nadd\nAdd document\n4zYQxiYpgNO45WnzUR0q\nWhgWVZrQLdj4gRgo3ESU\ntZ58yfSQWtpYCHvanUI9\ninsert_drive_file\n4zYQxiYpgNO45WnzUR0q\ncontent_copy\nmore_vert\nadd\nStart collection\nadd\nAdd field\ncreatedAt\nThu Dec 17 2026 15:37:38 GMT+0900 (한국 표준시)\n(timestamp)\nedit\ndelete\ntext\n\"아메리카노가 진해요\"\n(string)\nedit\ndelete"
+  },
+  "console_about-expired": [
+   "info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+   "log: [HMR] connected",
+   "warning: Image with src \"https://raw.githubusercontent.com/woogi-kang/fullstack-ax-ai-engineer/main/56-html-links-images/example/cafe-site/images/latte.png\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.\nRead more: https://nextjs.org/docs/app/api-reference/components/image#loading"
+  ],
+  "about-expired": {
+   "url": "/about",
+   "main": "홈\n메뉴\n소개\n주문 현황\n관리\n장바구니 0잔\n가게 소개\n\n작은 동네 카페예요. 원두는 매일 아침 볶아요\n\n손님 한마디\n남기기\n\nfalse for 'list' @ L6"
+  },
+  "console_about-noemu": [
+   "info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+   "log: [HMR] connected",
+   "warning: Image with src \"https://raw.githubusercontent.com/woogi-kang/fullstack-ax-ai-engineer/main/56-html-links-images/example/cafe-site/images/latte.png\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.\nRead more: https://nextjs.org/docs/app/api-reference/components/image#loading",
+   "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "warning: [2026-12-17T06:38:21.171Z]  @firebase/firestore: Firestore (13.5.0): WebChannelConnection RPC 'Listen' stream 0x482b6702 transport errored. Name: undefined Message: undefined",
+   "error: [2026-12-17T06:38:21.172Z]  @firebase/firestore: Firestore (13.5.0): Could not reach Cloud Firestore backend. Connection failed 1 times. Most recent error: FirebaseError: [code=unavailable]: The operation could not be completed\nThis typically indicates that your device does not have a healthy Internet connection at the moment. The client will operate in offline mode until it is able to successfully connect to the backend.",
+   "error: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "about-noemu": {
+   "url": "/about",
+   "main": "홈\n메뉴\n소개\n주문 현황\n관리\n장바구니 0잔\n가게 소개\n\n작은 동네 카페예요. 원두는 매일 아침 볶아요\n\n손님 한마디\n남기기"
+  }
+ },
+ "env_local_public": [
+  "NEXT_PUBLIC_FIREBASE_API_KEY=demo-key",
+  "NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=demo-next-cafe.firebaseapp.com",
+  "NEXT_PUBLIC_FIREBASE_PROJECT_ID=demo-next-cafe",
+  "NEXT_PUBLIC_FIREBASE_APP_ID=demo-app",
+  "NEXT_PUBLIC_FIREBASE_EMULATOR=1"
+ ]
+}

@@ -1,0 +1,14 @@
+[
+ {
+  "slide": 6,
+  "shot": "console_signin_method.png",
+  "what": "Sign-in method에서 이메일/비밀번호와 Google을 켠 화면",
+  "where": "Firebase 콘솔 › 보안 › Authentication › Sign-in method 탭. 이메일/비밀번호와 Google이 사용 설정됨으로 보이게 찍어요"
+ },
+ {
+  "slide": 28,
+  "shot": "console_google_popup.png",
+  "what": "구글로 로그인을 누르면 뜨는 계정 선택 팝업",
+  "where": "클라우드 프로젝트에 배포한 /login에서 구글로 로그인을 눌러 뜬 Google 계정 선택 창을 찍어요. 계정 이메일은 가려요"
+ }
+]
