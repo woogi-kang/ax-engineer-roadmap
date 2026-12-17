@@ -334,5 +334,17 @@
   },
   "116-supabase-storage/supabase-storage-slides.pdf": {
     "htmlSha256": "ec001542550e69aec1b439c6fc703fc63f0f7f8ba8c9ac2358375bb17dabd8c7"
+  },
+  "117-firebase-intro/firebase-intro-slides.pdf": {
+    "htmlSha256": "7e7fff8c0c7b716377d951084a13591e7e0fb1914c0e1087b7c00850dd48bd82"
+  },
+  "118-firebase-firestore/firebase-firestore-slides.pdf": {
+    "htmlSha256": "0ad9bf4b2790365af7df25ed5ce7abf679b1c5ad1acd836a95846d667c60679e"
+  },
+  "119-firebase-auth/firebase-auth-slides.pdf": {
+    "htmlSha256": "55ef01906697bc4e28bd805fed8d976f3b1eeda977ab5652b1c28f77c3f7eac6"
+  },
+  "120-firebase-realtime/firebase-realtime-slides.pdf": {
+    "htmlSha256": "22097e4559ba553fdc0190b9c9d28e637beb0236b0aaaa18e88105f4cbf7ce35"
   }
 }

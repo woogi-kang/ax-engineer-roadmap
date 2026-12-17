@@ -386,11 +386,11 @@ W("get", o, "110부터 주문 목록은 GET /api/orders로 받았어요. 119에�
 
 o = [sec("storage")] + head(P3, "메뉴 사진은 Storage 대신 public/images에 둬요")
 o.append(pending(96, 196, 1000, 640, "console-storage-blaze.png", "console.firebase.google.com/project/…/storage", "Spark 프로젝트에서 빌드 > Storage를 눌렀을 때 Blaze로 업그레이드하라는 화면"))
-o.append(tag(1150, 240, "Cloud Storage for Firebase는 2024년 9월부터 Blaze 요금제가 필요해요(117).", FIRE, 1, 30, lead=False, w=674))
+o.append(tag(1150, 240, "Cloud Storage for Firebase는 이제 Blaze 요금제가 필요해요(117).", FIRE, 1, 30, lead=False, w=674))
 o.append(note(1150, 400, 674, "Blaze는 쓴 만큼 내는 요금제라 결제 카드를 등록해야 해요. 이 과정은 무료 Spark로 끝까지 가요.", SUB, 28, fade(2)))
 o.append(note(1150, 590, 674, "사진은 가게 주인이 미리 준비한 몇 장이에요. public/images에 두고, Firestore에는 경로만 적어요.", INK, 28, fade(3)))
 o.append(why("116 Supabase는 무료 플랜에서 Storage를 썼어요. Firebase는 요금제가 달라요."))
-W("storage", o, "112부터 새 메뉴의 사진은 늘 new.jpg였어요. 116 Supabase에서는 Storage 버킷에 사진을 올렸는데, Firebase에서는 그렇게 하지 않아요. 117에서 봤듯이 Cloud Storage for Firebase는 2024년 9월부터 기본 버킷도 Blaze 요금제에서만 쓸 수 있어요. Blaze는 쓴 만큼 내는 요금제라 결제 카드를 등록해야 해요. 이 과정은 무료 Spark 요금제로 끝까지 가요. 그래서 사진은 public/images에 미리 둔 다섯 장 가운데 고르고, Firestore의 메뉴 문서에는 /images/latte.jpg 같은 경로만 적어요. 점선 칸은 Spark 프로젝트에서 Storage를 눌렀을 때 나오는 업그레이드 화면 자리예요." + PEND)
+W("storage", o, "112부터 새 메뉴의 사진은 늘 new.jpg였어요. 116 Supabase에서는 Storage 버킷에 사진을 올렸는데, Firebase에서는 그렇게 하지 않아요. 117에서 봤듯이 Cloud Storage for Firebase는 2024년 9월에 발표된 변경으로 이제 기본 버킷도 Blaze 요금제에서만 쓸 수 있어요. Blaze는 쓴 만큼 내는 요금제라 결제 카드를 등록해야 해요. 이 과정은 무료 Spark 요금제로 끝까지 가요. 그래서 사진은 public/images에 미리 둔 다섯 장 가운데 고르고, Firestore의 메뉴 문서에는 /images/latte.jpg 같은 경로만 적어요. 점선 칸은 Spark 프로젝트에서 Storage를 눌렀을 때 나오는 업그레이드 화면 자리예요." + PEND)
 
 o = [sec("images")] + head(P3, "고를 수 있는 사진을 MENU_IMAGES 한 곳에 적어요")
 ea = ed("f120", "data/menus.ts", left=96, top=196, w=900, fs=24, a=12, b=20)

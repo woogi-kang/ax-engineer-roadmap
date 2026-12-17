@@ -128,7 +128,7 @@ export async function requireAdmin(): Promise<SessionUser> {
 }
 ```
 
-- 메뉴 사진은 Storage에 올리지 않아요. Cloud Storage for Firebase는 2024년 9월부터 Blaze 요금제에서만 쓸 수 있고, 이 과정은 무료 Spark 요금제로 끝까지 가요. `data/menus.ts`의 `MENU_IMAGES` 다섯 경로 가운데 하나를 고르고, 메뉴 문서에는 `/images/latte.jpg` 같은 경로만 적어요.
+- 메뉴 사진은 Storage에 올리지 않아요. Cloud Storage for Firebase는 2024년 9월에 발표된 변경으로 이제 Blaze 요금제에서만 쓸 수 있고(117), 이 과정은 무료 Spark 요금제로 끝까지 가요. `data/menus.ts`의 `MENU_IMAGES` 다섯 경로 가운데 하나를 고르고, 메뉴 문서에는 `/images/latte.jpg` 같은 경로만 적어요.
 
 ## 실습
 

@@ -145,8 +145,8 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <svg data-build-in="fade order 3" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none"><g fill="none" stroke="#5FC6CF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M1500,320 L1500,420"></path><path d="M1491,402 L1500,420 L1509,402"></path></g></svg>
 <svg data-build-in="fade order 4" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none"><g fill="none" stroke="#5FC6CF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M1500,580 L1500,680"></path><path d="M1491,662 L1500,680 L1509,662"></path></g></svg>
 <aside>오늘은 카페 앱에 Firebase Authentication으로 로그인을 붙이고, 로그인한 손님이 자기 주문만 보게 만들어요. 118에서 메뉴를 Firestore로 옮겼고, 서버는 Admin SDK로, 브라우저는 웹 SDK로 Firestore를 불렀어요. 오늘도 그 나눔을 그대로 써요. 로그인은 브라우저의 웹 SDK가 하고, 서버는 세션 쿠키로 누가 왔는지 확인해요. 주문은 orders 컬렉션에 서버가 쓰고, 내 주문은 브라우저가 읽는데 보안 규칙이 내 것만 허락해요. 115에서 Supabase로 만든 내 주문과 같은 기능이라 끝에서 둘을 비교해요. 이 덱은 수업 내용을 복습하도록 정리했어요. 화면과 출력은 모두 Firebase 에뮬레이터에 붙여 실제로 돌린 결과예요.</aside>
-<p class="cp-cover" style="left: 128px; color: rgba(246, 245, 241, 0.55);">© 2026 메모리즈(강태욱). 개인 학습 목적에 한해 볼 수 있어요.
-복제, 재배포, 상업적 이용, AI 학습용 수집은 허락이 필요해요.</p></section>
+<p class="cp-cover" style="left: 128px; color: rgba(246, 245, 241, 0.55);">© 2026 Woogi Kang (AX Engineer Roadmap) · MIT License
+저작권·라이선스 표시를 유지하면 자유롭게 복제·수정·배포·활용할 수 있어요.</p></section>
 <section id="toc" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
 <h2 style="position:absolute;left:96px;top:72px;font-size:64px;font-weight:700;line-height:1.15;color:#1D2330">오늘의 순서</h2>
 <div data-build-in="rise order 1" data-delay="0" style="position:absolute;left:96px;top:230px;width:844px;height:160px;display:flex;flex-direction:row;align-items:center;gap:28px;border-bottom:2px solid #E1DED6"><p style="width:70px;font-size:72px;font-weight:900;color:#A33131">1</p><x-icon name="Lightbulb" style="width:52px;height:52px;color:#A33131"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -614,7 +614,7 @@ where <span style="font-family:'Noto Sans KR', Arial, sans-serif;font-size:19px"
 <span style="font-family:'Noto Sans KR', Arial, sans-serif;font-size:19px">에뮬레이터</span> env<span style="font-family:'Noto Sans KR', Arial, sans-serif;font-size:19px">를 배포에 넣기</span></p></div>
 <aside>오늘 쓴 줄을 한 장에 모았어요. 왼쪽은 로그인과 세션이에요. 브라우저에서 로그인하고, ID 토큰을 서버에 보내고, 서버가 세션 쿠키를 만들고, 요청마다 확인해요. 오른쪽은 내 주문 쪽이에요. 보안 규칙, 같은 조건의 쿼리, 연습용 env, 그리고 하지 말아야 할 세 가지예요. 실습하다 모양이 기억나지 않으면 이 장을 열어 봐요.</aside>
 </section>
-<p id="pl-cp">© 2026 메모리즈(강태욱) · 개인 학습용 · 무단 복제·배포 금지</p>
+<p id="pl-cp">© 2026 Woogi Kang · AX Engineer Roadmap · MIT License</p>
 </div>
 <button id="pl-hl" class="hint" aria-label="이전 쪽"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15,5 8,12 15,19"/></svg></button><button id="pl-hr" class="hint" aria-label="다음 쪽"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9,5 16,12 9,19"/></svg></button>
 <button id="pl-copy" data-tip="복사" aria-label="복사"><svg class="cp" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/></svg><svg class="ok" viewBox="0 0 24 24"><polyline points="5,12.5 10,17.5 19,7"/></svg></button>
