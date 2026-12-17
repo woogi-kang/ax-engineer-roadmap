@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ax-kr-skills"
+version = "0.2.0"
+description = "Pure-Python Korean AX practical skills and connector pack: OWPML (.hwpx, KS X 6101) toolkit and Korean public Open API connectors (G2B, NTS, National Law, Bizinfo)"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+keywords = ["hwpx", "owpml", "ks-x-6101", "korea", "public-api", "g2b", "nts", "ax"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://axroadmap.com/"
+Repository = "https://github.com/woogi-kang/ax-engineer-roadmap"
+Issues = "https://github.com/woogi-kang/ax-engineer-roadmap/issues"
+
+[project.scripts]
+ax-hwpx = "ax_kr_skills.hwpx_kit.hwpx_tool:_cli"
+ax-kr-api = "ax_kr_skills.kr_public_api.registry:_cli"
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+]
+
+[tool.setuptools]
+packages = [
+  "ax_kr_skills",
+  "ax_kr_skills.hwpx_kit",
+  "ax_kr_skills.kr_public_api",
+]
+
+[tool.setuptools.package-dir]
+"ax_kr_skills" = "ax_kr_skills"
+"ax_kr_skills.hwpx_kit" = "hwpx-kit/scripts"
+"ax_kr_skills.kr_public_api" = "kr-public-api/connectors"

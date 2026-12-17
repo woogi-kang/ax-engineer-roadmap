@@ -104,11 +104,20 @@ def test_trace_recorder_generates_otel_compatible_spans_and_exports() -> None:
     assert len(rec.get_spans("v1.0-stable")) == 1
 
     otlp = rec.export_otlp_dict()
-    assert len(otlp) == 1
-    assert otlp[0]["traceId"] == s1.trace_id
-    assert otlp[0]["spanId"] == s1.span_id
-    assert otlp[0]["attributes"]["gen_ai.request.model"] == "v1.0-stable"
-    assert otlp[0]["attributes"]["ax_desk.outcome"] == "auto_guide"
+    assert "resourceSpans" in otlp and len(otlp["resourceSpans"]) == 1
+    scope_spans = otlp["resourceSpans"][0]["scopeSpans"]
+    assert len(scope_spans) == 1
+    spans = scope_spans[0]["spans"]
+    assert len(spans) == 1
+    exported = spans[0]
+    assert exported["traceId"] == s1.trace_id
+    assert exported["spanId"] == s1.span_id
+    assert exported["name"] == "ax_desk.classify"
+    assert int(exported["endTimeUnixNano"]) > int(exported["startTimeUnixNano"])
+    attrs = {a["key"]: a["value"] for a in exported["attributes"]}
+    assert attrs["gen_ai.request.model"] == {"stringValue": "v1.0-stable"}
+    assert attrs["ax_desk.outcome"] == {"stringValue": "auto_guide"}
+    assert attrs["ax_desk.latency_ms"] == {"doubleValue": 85.5}
 
 
 def test_slo_calculator_distinguishes_auto_guide_denominator_from_total() -> None:
@@ -220,6 +229,7 @@ def test_circuit_breaker_trips_on_error_rate_spike_and_requires_validated_resume
 
     assert memo is not None
     assert "error_rate" in memo.trigger_reason
+    assert memo.affected_count == 2
     assert mgr.kill_switch_open is True
     assert mgr.active_version == "v1.0-stable"
 
@@ -232,3 +242,12 @@ def test_circuit_breaker_trips_on_error_rate_spike_and_requires_validated_resume
     assert mgr.kill_switch_open is False
     assert mgr.route_traffic("T-200") == "auto_guide_pipeline"
     assert mgr.incidents[-1].resume_approver == "ops-lead"
+
+
+def test_calculate_slo_reports_mixed_when_spans_contain_multiple_model_versions() -> None:
+    rec = ops.TraceRecorder()
+    spans = _make_spans(rec, model_version="v1.0-stable", auto_ok=2, auto_false=0, review_ok=1)
+    spans += _make_spans(rec, model_version="v1.1-canary", auto_ok=2, auto_false=0, review_ok=1)
+    report = ops.calculate_slo(spans)
+    assert report.model_version == "mixed"
+    assert report.total_count == 6

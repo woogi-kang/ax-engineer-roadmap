@@ -13,6 +13,9 @@ export const markers = {
 
 const evidenceCodes = { "official-record": "RECORD", "self-acknowledged": "ADMITTED", "press-reported": "PRESS" };
 
+const organizationName = (item, language) => (language === "en" ? (item.organization_en ?? item.organization) : item.organization);
+const publisherName = (source, language) => (language === "en" ? (source.publisher_en ?? source.publisher) : source.publisher);
+
 const labels = {
   ko: {
     indexHeader: "| ID | 지역 | 조직 | 업무 | 주요 원인 | 결과 | 근거 |",
@@ -54,7 +57,7 @@ const labels = {
     indexHeader: "| ID | Region | Organization | Workflow | Main causes | Outcome | Evidence |",
     korea: "Korean cases",
     international: "International cases",
-    heading: (item, domain) => `#### ${item.id}. ${item.organization} — ${domain}`,
+    heading: (item, domain) => `#### ${item.id}. ${organizationName(item, "en")} — ${domain}`,
     attempted: "What they tried to change",
     metric: "Deciding metric",
     happened: "What happened",
@@ -105,7 +108,7 @@ export function renderIndex(registry, language) {
     lines.push(`| ${[
       item.id,
       item.region,
-      cell(item.organization),
+      cell(organizationName(item, language)),
       cell(item.domain[language]),
       causeNames(item, l),
       item.outcome.join(" · "),
@@ -136,7 +139,7 @@ function renderCase(item, language) {
   for (const source of item.sources) {
     const details = [label(l.sourceType, source.source_type, item.id), l.sourceDates(source.published_at ?? l.unknownDate, source.checked_at)];
     if (source.access_status !== "read") details.push(l.unavailable);
-    lines.push(`  - [${source.publisher}](${source.url}) (${details.join(", ")}): ${source.supports[language]}`);
+    lines.push(`  - [${publisherName(source, language)}](${source.url}) (${details.join(", ")}): ${source.supports[language]}`);
   }
   return lines.join("\n");
 }

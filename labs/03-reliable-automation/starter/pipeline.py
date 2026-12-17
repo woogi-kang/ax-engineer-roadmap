@@ -85,7 +85,10 @@ class SettlementPipeline:
 
         TODO:
         1. If not batch.cutoff_closed -> return DEFERRED (reason="cutoff_not_closed"), do NOT write to published_reports.
-        2. Check settlement_runs by batch.idempotency_key where status="PUBLISHED".
+        2. Wrap the idempotency lookup, validation, and insert inside a single SQLite
+           `BEGIN IMMEDIATE` transaction (and close connections with `contextlib.closing`)
+           to prevent TOCTOU races between concurrent triggers.
+           Check settlement_runs by batch.idempotency_key where status="PUBLISHED".
            If found -> return cached SettlementReport with published=False, from_cache=True, reason="idempotent_cache_hit".
         3. Filter orders to o.business_date == batch.report_date.
            If len(date_orders) != batch.expected_row_count -> write DLQ ("row_count_mismatch") and return FAILED_DLQ.

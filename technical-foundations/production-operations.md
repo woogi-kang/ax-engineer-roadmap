@@ -19,22 +19,58 @@
 
 ### 무엇을 기록할까
 
-대화 전문보다 원인 추적에 필요한 구조화 필드를 먼저 정한다.
+대화 전문보다 원인 추적과 대사에 필요한 구조화 스팬(span)을 **OpenTelemetry GenAI Semantic Conventions(`gen_ai.*`)** 기준으로 기록한다.
 
-```text
-실행·업무 식별자
-사용자·서비스 역할
-입력 참조와 데이터 버전
-모델·API·SDK·프롬프트·도구·harness·컨텍스트 정책 버전
-정책 판정과 승인
-외부 실행 결과
-오류·재시도·중단·복구
-비용·지연
+| 표준·업무 속성 | 예시 값 | 용도 |
+|---|---|---|
+| `gen_ai.operation.name` | `chat`, `execute_tool`, `embeddings` | 모델 호출·도구 실행·임베딩 단계 구분 |
+| `gen_ai.provider.name` | `anthropic`, `openai`, `vllm` | 공급자·로컬 서빙별 지연·오류 분리 |
+| `gen_ai.request.model` | `claude-sonnet-4-6`, `qwen2.5-7b-q4` | 모델·양자화 버전 회귀 추적 |
+| `gen_ai.usage.input_tokens` / `output_tokens` | `1840` / `215` | 토큰 비용 및 캐시 적중률 산출 |
+| `gen_ai.tool.name` | `list_returns` | 도구별 성공·차단·지연 분해 |
+| `error.type` | `timeout`, `policy_blocked`, `400` | 일시 장애와 계약·권한 오류 구분 |
+| `ax.workflow_id` / `ax.external_job_id` / `ax.harness_version` | `T-2026-041` / `B-71` / `v0.9.2` | 업무·하위 에이전트·원본 결과 상관 추적 |
+
+아래는 기본 메타데이터 중심(metadata-only)으로 수집하는 OTLP `resourceSpans` JSON 예시다.
+
+```json
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          { "key": "service.name", "value": { "stringValue": "ax-desk-worker" } },
+          { "key": "ax.harness_version", "value": { "stringValue": "v1.0.3" } }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "spans": [
+            {
+              "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+              "spanId": "00f067aa0ba902b7",
+              "name": "chat ax-desk-triage",
+              "attributes": [
+                { "key": "gen_ai.operation.name", "value": { "stringValue": "chat" } },
+                { "key": "gen_ai.provider.name", "value": { "stringValue": "anthropic" } },
+                { "key": "gen_ai.request.model", "value": { "stringValue": "claude-sonnet-4-6" } },
+                { "key": "gen_ai.usage.input_tokens", "value": { "intValue": "1840" } },
+                { "key": "gen_ai.usage.output_tokens", "value": { "intValue": "215" } },
+                { "key": "ax.workflow_id", "value": { "stringValue": "T-2026-041" } },
+                { "key": "ax.policy_version", "value": { "stringValue": "policy-v3" } }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
 ```
 
 개인정보·기밀은 최소화하고 보유 기간을 정하며 접근 권한을 제한한다.
 
-업무 ID에서 상위 실행, 하위 에이전트, 도구 호출, 외부 작업 ID까지 연결한다. 재전송된 기록을 중복 집계하지 않고 누락된 연결을 표시한다. Claude의 OpenTelemetry export는 2026-10-14에 beta로 공개됐으며 기본 수집 범위는 metadata only다. 기능의 공개 상태와 선택한 공급자의 수집·보유 조건은 따로 확인한다. [공식 안내](https://platform.claude.com/docs/en/manage-claude/opentelemetry), [발표 기록](https://platform.claude.com/docs/en/release-notes/overview) (확인일 2026-10-26).
+업무 ID에서 상위 실행, 하위 에이전트, 도구 호출, 외부 작업 ID까지 연결한다. 재전송된 기록을 중복 집계하지 않고 누락된 연결을 표시한다. Claude의 OpenTelemetry export는 2026-10-14에 beta로 공개됐으며 기본 수집 범위는 metadata only다. 기능의 공개 상태와 선택한 공급자의 수집·보유 조건은 따로 확인한다. [공식 안내](https://platform.claude.com/docs/en/manage-claude/opentelemetry), [발표 기록](https://platform.claude.com/docs/en/release-notes/overview) (재확인일 2026-12-17).
 
 ### 완료 업무당 총비용
 
@@ -59,6 +95,24 @@
 
 금지 행동, 권한 이상, 품질 급락, 비용·반복 한도 초과가 발생하거나 실행 상태와 원본 시스템이 불일치하면 자동 범위를 줄이거나 즉시 중단한다. 중단 권한과 사용자 안내를 배포 전에 정한다.
 
+### 정량 SLO·비용 통제와 자동 롤백
+
+운영 기준선은 "빠르고 저렴하게" 같은 추상 문구가 아니라 정량 SLI/SLO와 경보·롤백 조건으로 고정한다(아래 수치는 대화형·티켓 분류 AX 서비스의 예시 기준이며 업무 특성에 맞춰 조정한다).
+
+| SLI | 예시 SLO 목표 | 측정 분모 | 위반 시 자동 조치 |
+|---|---|---|---|
+| **p95 TTFT** | `<= 1.5s` | 정상 응답 요청 | 프롬프트 캐시 적중률 점검, 저지연 라우팅 전환 |
+| **p95 종단 간 지연** | `<= 8.0s` | 전체 완료 실행(도구 포함) | 도구 타임아웃 단축, 비동기 큐 전환 |
+| **시스템 오류율** | `< 1.0%` | 전체 실행 | 카나리 승격 차단, 이전 안정 버전 자동 롤백 |
+| **자동 안내 오판율 (FAGR)** | `0.0%` (표본 검수 기준) | 자동 안내 실행 건수 | 즉시 자동 안내 기능 플래그 차단 + `IncidentMemo` 발행 |
+| **프롬프트 캐시 적중률** | `>= 60%` | 캐시 대상 정적 접두사 요청 | 접두사 변동 원인(타임스탬프·동적 키) 경보 |
+| **건당·월간 비용 한도** | 예: 1,000건당 `$5.00` 이하 | 검수 통과 완료 업무 | 스텝·달러 서킷브레이커 작동, 초과 시 수동 큐 전환 |
+
+비용과 안정성을 함께 통제하는 세 가지 운영 패턴:
+- **계층형 모델 라우팅(Tiered Routing)**: 결정론적 규칙 → 경량 분류·추출 모델 → 저신뢰·복잡 예외만 고성능 모델로 단계적 라우팅해 토큰 단가를 낮춘다.
+- **프롬프트 캐시 적중률 감시**: 배포 직후 캐시 적중률이 급락하면 정적 접두사가 깨졌다는 신호이므로 즉시 회귀를 점검한다.
+- **카나리 비교와 서킷브레이커 자동 롤백**: 카나리 버전이 안정 버전 대비 `FAGR`, 오류율, `p95` 지연, 비용 중 하나라도 위반하면 승격을 차단하고 이전 버전으로 자동 롤백한다. 재가동은 원인·영향 건수·복구 상태를 적은 장애 메모(`IncidentMemo`)와 승인자 확인 뒤에만 허용한다.
+
 ## 직접 해볼 것
 
 1. 한 실행을 서비스 경계 전체에서 추적한다.
@@ -70,6 +124,9 @@
 7. 구현자의 도움 없이도 운영자가 같은 절차를 수행한다.
 8. 승인 대기·재접속·취소 요청·늦은 도구 결과를 재현하고 외부 상태를 대사한다.
 9. 같은 업무를 기준으로 검수 통과 완료 업무당 총비용을 계산한다. 중복 기록과 실패 비용이 집계에 미친 영향도 확인한다.
+
+실행 가능한 코드 랩:
+- OTel 호환 트레이싱, 분모 명시 SLI/SLO, 카나리 비교, 서킷브레이커·자동 롤백·장애 메모(`IncidentMemo`): [`labs/10-llmops-operations/`](../labs/10-llmops-operations/README.md)
 
 ## 확인할 결과
 
@@ -99,6 +156,7 @@
 
 ## 출처
 
-- [`PRIMARY_OFFICIAL` OpenTelemetry concepts](https://opentelemetry.io/docs/concepts/) — 2026-07-26 확인
-- [`PRIMARY_OFFICIAL` OpenTelemetry signals](https://opentelemetry.io/docs/concepts/signals/) — 2026-07-26 확인
+- [`PRIMARY_OFFICIAL` OpenTelemetry Semantic Conventions for Generative AI](https://github.com/open-telemetry/semantic-conventions-genai) (2026-12-17 확인)
+- [`PRIMARY_OFFICIAL` OpenTelemetry concepts](https://opentelemetry.io/docs/concepts/) — 2026-12-17 재확인
+- [`PRIMARY_OFFICIAL` OpenTelemetry signals](https://opentelemetry.io/docs/concepts/signals/) — 2026-12-17 재확인
 - [`PRIMARY_REPOSITORY` AI Agents content: structured logging and tracing](https://github.com/nilbuild/developer-roadmap/tree/master/roadmaps/ai-agents/content)

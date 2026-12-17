@@ -7,7 +7,7 @@
     },
     {
       "path": "artifacts/dashboard.html",
-      "sha256": "6df8991a4d4d1c8eac7b51c872bba9f7f1a8d331fb1b393c2e0e0eafd8f8096d"
+      "sha256": "dfe6f6e2f782ddb197c69325f053a131a22d22a412f2df21e89942f14dcd0bbc"
     },
     {
       "path": "artifacts/evaluation-report.md",
@@ -23,11 +23,11 @@
     },
     {
       "path": "artifacts/run-summary.json",
-      "sha256": "a15dd4d38a8dbe8e494e8444054a2727c846d0b1b1ebd1a80731b3fd6602a1df"
+      "sha256": "0304a52bf44fbbb534c2b1553d96c973a27bf7ddb311112e274af870290e7b35"
     },
     {
       "path": "artifacts/workflow-proposals.json",
-      "sha256": "50458dc93f93c0f3edffbd71f7be226ebe3c10f4d725edb2fbfea84d4251dba3"
+      "sha256": "4752449eddf1f570c9c48065c3e35e5438e4a3e1963e5248021d13c0c789da85"
     }
   ],
   "presentation_assets": [
@@ -36,7 +36,7 @@
       "path": "artifacts/dashboard.png",
       "sha256": "f2ef917e7cb9a5a9b15de0ad2d8afdb822f4dd262e1caee56c053b7f72d6cde7",
       "source": "artifacts/dashboard.html",
-      "source_sha256": "6df8991a4d4d1c8eac7b51c872bba9f7f1a8d331fb1b393c2e0e0eafd8f8096d"
+      "source_sha256": "dfe6f6e2f782ddb197c69325f053a131a22d22a412f2df21e89942f14dcd0bbc"
     }
   ],
   "schema": "beauty-d2c-voc-run-manifest-v2",
@@ -55,7 +55,7 @@
     },
     {
       "path": "pipeline/run_pipeline.py",
-      "sha256": "1e94deeb84dcf37987e47990972a6e43ffa6f7527c507cc3eb23628ebb94c5ff"
+      "sha256": "102433f385a96b9fdad902af8c8412b524cdac9c9d9ba794acc3110d3ffcb1e8"
     }
   ]
 }

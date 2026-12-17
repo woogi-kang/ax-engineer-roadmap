@@ -33,19 +33,75 @@ Agent Loop를 사용하기 전에 묻는다.
 
 하위 에이전트마다 입력, 결과 형식, 도구 범위, 시간·비용 한도를 정한다. 상위 에이전트는 누락·충돌·실패 결과를 모아 검수하고 최종 결과를 책임진다. 위임 뒤에도 사람에게 받은 승인 범위를 넓히지 않는다.
 
+다중 에이전트(A2A 위임 포함)에서는 아래 실패 모드를 구조화 핸드오프 계약으로 막는다.
+
+| 실패 모드 | 발생 원인 | 설계 통제 |
+|---|---|---|
+| **홉(hop)당 컨텍스트·비용 증폭** | 에이전트 간 전체 대화 전문을 반복 전달해 토큰·지연이 제곱으로 증가 | 전문 대신 `verified_facts`·`open_questions`·원본 참조 ID만 전달, `budget_remaining_usd` 차감 위임 |
+| **연쇄 장애 (OWASP `ASI08`)** | 앞 단계의 환각·오염 결과가 검증 없이 다음 에이전트의 쓰기 도구 입력으로 전파 | 홉마다 스키마·근거 검증 게이트 배치, 고위험 쓰기 전 원본 상태 재조회 |
+| **순환·교착(Cycle / Deadlock)** | 에이전트 A↔B가 서로 작업을 재위임하거나 응답 대기 중 무기한 정지 | `max_hops`(예: 3), `visited_agents` 순환 차단, 단계별 lease 타임아웃 후 사람 인계 |
+| **권한·신원 일탈 (`ASI03`·`ASI07`)** | 하위 에이전트가 상위 승인 범위를 넘는 도구를 호출하거나 위임자 신원 변조 | 단조 축소(monotonic narrowing) 권한 토큰과 `parent_run_id` 상관 ID 강제 |
+
+```json
+{
+  "handoff_id": "ho-20261217-04",
+  "parent_run_id": "run-9f31a",
+  "from_agent": "triage-planner",
+  "to_agent": "return-policy-checker",
+  "hop_depth": 1,
+  "max_hops": 3,
+  "allowed_tools": ["list_returns", "get_policy_summary"],
+  "budget_remaining_usd": 0.08,
+  "verified_facts": ["order_id=O-17", "return_ids=[A,B]"],
+  "open_questions": ["수거 일정 충돌 여부 확인 필요"]
+}
+```
+
 ### 오래 걸리는 작업과 재개
 
-작업 식별자, 현재 상태, 마지막으로 확인한 외부 결과를 저장한다. 아래는 실습용 상태표다. 선택한 API의 실제 상태값과 연결해서 사용한다.
+작업 식별자, 현재 상태, 마지막으로 확인한 외부 결과를 저장한다. 아래 상태 머신과 실습용 상태표를 선택한 API·저장소(SQLite, Durable Workflow 등)의 실제 상태값과 연결해 사용한다.
+
+```mermaid
+stateDiagram-v2
+    [*] --> SUBMITTED
+    SUBMITTED --> WORKING : "워커 할당 · 실행 시작"
+    WORKING --> INPUT_REQUIRED : "추가 입력 또는 담당자 승인 대기"
+    INPUT_REQUIRED --> WORKING : "승인·입력 수신 (버전·만료 재검증 통과)"
+    INPUT_REQUIRED --> CANCELLED : "승인 거절 · TTL 만료 · 취소 확인"
+    WORKING --> COMPLETED : "원본 최종 상태 대사 완료"
+    WORKING --> FAILED : "예산·루프 초과 또는 복구 불가 오류"
+    WORKING --> CANCELLED : "취소 요청 후 실제 중단 확인"
+    COMPLETED --> [*]
+    FAILED --> [*]
+    CANCELLED --> [*]
+```
 
 | 상태 | 저장하거나 확인할 내용 |
 |---|---|
-| 진행 중 | 실행 단계, 외부 작업 ID, 남은 시간·비용 |
-| 추가 입력 필요 | 질문이나 승인 대상, 응답 기한, 재개 조건 |
-| 완료 | 원본 시스템의 최종 상태와 검수 결과 |
-| 실패 | 성공한 부분, 실패 원인, 재시도·수동 처리 범위 |
-| 취소됨 | 실제 중단 확인과 이미 발생한 외부 변경 |
+| 진행 중 (`WORKING`) | 실행 단계, 외부 작업 ID, 남은 시간·비용 |
+| 추가 입력 필요 (`INPUT_REQUIRED`) | 질문이나 승인 대상, 응답 기한, 재개 조건 |
+| 완료 (`COMPLETED`) | 원본 시스템의 최종 상태와 검수 결과 |
+| 실패 (`FAILED`) | 성공한 부분, 실패 원인, 재시도·수동 처리 범위 |
+| 취소됨 (`CANCELLED`) | 실제 중단 확인과 이미 발생한 외부 변경 |
 
-취소 요청은 별도 기록한다. 요청을 접수했다는 응답만으로 작업을 취소됨으로 바꾸지 않는다. MCP Tasks도 취소를 협력적으로 처리하며 작업이 반드시 멈춘다고 보장하지 않는다. [Tasks](https://modelcontextprotocol.io/extensions/tasks/overview) (2026-07-28에 공식 확장으로 이동, 확인일 2026-10-26).
+반복 폭주와 비용 폭등을 막으려면 모델 프롬프트가 아니라 컨트롤러 코드에서 스텝·비용 서킷브레이커 설정을 강제한다.
+
+```json
+{
+  "controller_limits": {
+    "max_steps": 6,
+    "max_wall_clock_sec": 45,
+    "max_run_cost_usd": 0.25,
+    "max_consecutive_tool_errors": 2,
+    "block_duplicate_tool_call": true,
+    "approval_ttl_sec": 900,
+    "on_trip": "handoff_with_summary",
+    "handoff_required_fields": ["verified_facts", "open_questions", "actions_taken", "stop_reason"]
+  }
+}
+```
+
+취소 요청은 별도 기록한다. 요청을 접수했다는 응답만으로 작업을 취소됨으로 바꾸지 않는다. MCP Tasks도 취소를 협력적으로 처리하며 작업이 반드시 멈춘다고 보장하지 않는다. [Tasks](https://modelcontextprotocol.io/extensions/tasks/overview) (2026-07-28에 공식 확장으로 이동, 재확인일 2026-12-17).
 
 재접속하면 저장한 작업 ID로 상태를 조회한다. 승인 뒤 대상이나 데이터가 바뀌었거나 승인이 만료됐으면 다시 검토한다. 결과가 불명확한 쓰기는 원본과 대사하기 전까지 재실행하지 않는다.
 
@@ -75,6 +131,10 @@ Agent Skills의 출시와 표준 공개는 각각 2025년 10월과 12월이며 A
 8. 취소 요청 뒤 실제 중단 여부와 외부 변경을 확인한다. 하위 에이전트 실패·결과 충돌·권한 초과도 주입한다.
 9. 재사용할 Skill이 있다면 정상 요청과 비적용 요청을 비교하고 승인·검수 조건이 유지되는지 확인한다.
 
+실행 가능한 코드 랩:
+- Tool Guard(Allowlist·중복 루프·스텝/비용 예산)와 구조화 핸드오프 컨트롤러: [`labs/07-agents-and-mcp/`](../labs/07-agents-and-mcp/README.md)
+- SQLite Durable HITL 엔진, 멱등 키(`K1→B-71`) 복구, 낙관적 버전 승인, 보상 트랜잭션: [`labs/08-hitl-workflows/`](../labs/08-hitl-workflows/README.md)
+
 ## 확인할 결과
 
 - 에이전트 사용 결정과 더 단순한 대안 비교
@@ -101,5 +161,7 @@ Agent Skills의 출시와 표준 공개는 각각 2025년 10월과 12월이며 A
 
 ## 출처
 
+- [`PRIMARY_OFFICIAL` Model Context Protocol Tasks Extension](https://modelcontextprotocol.io/extensions/tasks/overview) (2026-12-17 재확인)
+- [`PRIMARY_OFFICIAL` OWASP GenAI Security Project (Agentic Applications Top 10)](https://genai.owasp.org/) (2026-12-17 확인)
 - [`PRIMARY_REPOSITORY` AI Agents content: Agent Loop and architectures](https://github.com/nilbuild/developer-roadmap/tree/master/roadmaps/ai-agents/content)
 - [`PRIMARY_OFFICIAL` NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework)

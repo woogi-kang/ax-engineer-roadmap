@@ -269,3 +269,25 @@ def test_newer_valid_revision_updates_published_report(tmp_path: Path) -> None:
     assert latest is not None
     assert latest.revision == 2
     assert latest.total_amount == 100_000
+
+
+def test_concurrent_duplicate_triggers_serialize_without_toctou_race(tmp_path: Path) -> None:
+    from concurrent.futures import ThreadPoolExecutor
+
+    pipe = SettlementPipeline(tmp_path / "settlement.db")
+    batch = SettlementBatch(
+        report_date="2026-12-01",
+        revision=1,
+        cutoff_closed=True,
+        expected_row_count=6,
+        orders=_sample_orders(),
+        expected_ledger_total=80_000,
+    )
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        results = list(pool.map(lambda _: pipe.process_batch(batch), range(4)))
+
+    assert all(r.status == "PUBLISHED" for r in results)
+    assert sum(1 for r in results if r.published) == 1
+    assert sum(1 for r in results if r.from_cache) == 3
+    assert all(r.report is not None and r.report.total_amount == 80_000 for r in results)

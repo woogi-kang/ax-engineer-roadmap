@@ -118,3 +118,16 @@ description: 업무 요청에서 필요한 정보와 담당자 확인 항목을 
 채택 판단에는 적용·비적용 조건, 업무별 권한·검수, 출처·의존성·라이선스를 기록한다. 채택해 실행을 시험했다면 실패·회귀·롤백 결과로 실행 검증을 판단한다. 설계만 마쳤다면 그 범위와 미실행 시험을 남긴다.
 
 설치 전에 비채택했다면 대안 비교와 판단 근거를 남기고 해당 실행 시험은 `해당 없음`으로 표시한다. 실행을 검증했다고 쓰지 않는다. 유지 부담이 재사용 이익보다 크면 비채택도 유효한 결과지만 P5의 나머지 통과 기준을 면제하지는 않는다.
+
+## 작성 예시 (저장소 실구현 스킬 `hwpx-kit` · `kr-public-api` 기준)
+
+아래 예시는 이 저장소에 실제로 구현된 [`skills/hwpx-kit/SKILL.md`](../skills/hwpx-kit/SKILL.md)와 [`skills/kr-public-api/SKILL.md`](../skills/kr-public-api/SKILL.md)를 두 업무(업무 A: 공공 입찰 시방서 검토, 업무 B: 사내 규정 개정 검토)에 재사용할 때의 검수 요약이다. 현재 검증 상태는 **샌드박스·로컬 단위 테스트 확인(`pytest skills/tests capstone/tests`) / 실제 운영 미확인**이다.
+
+| 검수 항목 | `hwpx-kit` | `kr-public-api` |
+|---|---|---|
+| 검수 대상·라이선스 | [`skills/hwpx-kit/SKILL.md`](../skills/hwpx-kit/SKILL.md) · MIT License (저장소 내부) | [`skills/kr-public-api/SKILL.md`](../skills/kr-public-api/SKILL.md) · MIT License (공식 Open API 규격만 호출) |
+| 적용 요청 | 표준 `.hwpx`(KS X 6101) 문단·표·조항 파싱 및 사내 양식 템플릿 채우기 | 나라장터(`kr_g2b`)·국세청(`kr_nts_biz`)·법제처(`kr_law`)·기업마당(`kr_bizinfo`) 공식 API 조회 |
+| 비적용·인계 조건 | 구형 바이너리 `.hwp`(OLE2), 스캔 PDF, 도면 이미지는 변환 어댑터(`DocumentConverterRegistry`) 또는 수동 변환으로 인계 | 로그인 우회·CAPTCHA·비공식 스크래핑 금지; 서비스 키 미설정 시 `replay` 모드로 제한하고 실데이터로 오인 금지 |
+| 업무 A / B 분리 지점 | 파싱·치환 모듈은 공통; 입찰 리스크 체크리스트(A)와 사내 규정 승인자 `legal`/`exec`(B)는 업무별 유지 | 커넥터 레지스트리·`citation` 포맷은 공통; 호출 커넥터 조합(A: `kr_g2b`+`kr_nts_biz`, B: `kr_law`)과 승인 조건은 업무별 유지 |
+| 시험·롤백 근거 | `pytest skills/tests` 통과(파싱·템플릿 치환·권한 경계); [`capstone/`](../capstone/README.md)에서 라이브러리로 직접 import 검증 | Replay/Live 이중 모드 및 `citation` 필드 단위 테스트 통과; Live 운영 한도·장애 복구는 실제 키 발급 환경에서 별도 시험 필요 |
+| 현재 판단 | **공통 Skill로 유지 (샌드박스 검증 완료 / 운영 적용 전 업무 B 독립 검수 필요)** | **공통 Skill로 유지 (Replay 검증 완료 / Live 운영 승인 별도)** |

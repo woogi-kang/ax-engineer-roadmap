@@ -83,6 +83,17 @@ def _percentile(values: Sequence[float], pct: float) -> float:
     return float(ordered[idx])
 
 
+def _otlp_attribute(key: str, value: str | int | float | bool) -> dict[str, Any]:
+    """Encode an attribute into OpenTelemetry OTLP/JSON KeyValue format."""
+    if isinstance(value, bool):
+        return {"key": key, "value": {"boolValue": value}}
+    if isinstance(value, int):
+        return {"key": key, "value": {"intValue": str(value)}}
+    if isinstance(value, float):
+        return {"key": key, "value": {"doubleValue": value}}
+    return {"key": key, "value": {"stringValue": value}}
+
+
 class TraceRecorder:
     """OpenTelemetry-compatible in-memory trace/span recorder."""
 
@@ -124,26 +135,54 @@ class TraceRecorder:
             return list(self._spans)
         return [s for s in self._spans if s.model_version == model_version]
 
-    def export_otlp_dict(self) -> list[dict[str, Any]]:
-        exported: list[dict[str, Any]] = []
+    def export_otlp_dict(self) -> dict[str, Any]:
+        """Export recorded spans as an OpenTelemetry OTLP/JSON ExportTraceServiceRequest."""
+        otlp_spans: list[dict[str, Any]] = []
         for s in self._spans:
-            exported.append(
+            dt = datetime.fromisoformat(s.timestamp) if s.timestamp else datetime.now(timezone.utc)
+            start_ns = int(dt.timestamp() * 1_000_000_000)
+            end_ns = start_ns + max(0, int(round(s.latency_ms * 1_000_000)))
+            otlp_spans.append(
                 {
                     "traceId": s.trace_id,
                     "spanId": s.span_id,
                     "name": s.operation,
-                    "startTimeUnixIso": s.timestamp,
-                    "attributes": {
-                        "gen_ai.system": "ax_desk",
-                        "gen_ai.request.model": s.model_version,
-                        "ax_desk.outcome": s.outcome,
-                        "ax_desk.fallback_reason": s.fallback_reason or "",
-                        "ax_desk.latency_ms": s.latency_ms,
-                        "ax_desk.cost_usd": s.cost_usd,
+                    "kind": 1,  # SPAN_KIND_INTERNAL
+                    "startTimeUnixNano": str(start_ns),
+                    "endTimeUnixNano": str(end_ns),
+                    "attributes": [
+                        _otlp_attribute("gen_ai.system", "ax_desk"),
+                        _otlp_attribute("gen_ai.request.model", s.model_version),
+                        _otlp_attribute("ax_desk.outcome", s.outcome),
+                        _otlp_attribute("ax_desk.fallback_reason", s.fallback_reason or ""),
+                        _otlp_attribute("ax_desk.latency_ms", s.latency_ms),
+                        _otlp_attribute("ax_desk.cost_usd", s.cost_usd),
+                    ],
+                    "status": {
+                        "code": 2 if s.outcome == "error" else 1,
                     },
                 }
             )
-        return exported
+        return {
+            "resourceSpans": [
+                {
+                    "resource": {
+                        "attributes": [
+                            _otlp_attribute("service.name", "ax-desk"),
+                        ]
+                    },
+                    "scopeSpans": [
+                        {
+                            "scope": {
+                                "name": "ax_desk.llmops",
+                                "version": "1.0.0",
+                            },
+                            "spans": otlp_spans,
+                        }
+                    ],
+                }
+            ]
+        }
 
 
 def calculate_slo(
@@ -154,7 +193,8 @@ def calculate_slo(
     if not spans:
         raise ValueError("spans must not be empty")
 
-    model_version = spans[0].model_version
+    distinct_versions = {s.model_version for s in spans}
+    model_version = next(iter(distinct_versions)) if len(distinct_versions) == 1 else "mixed"
     total_count = len(spans)
     auto_guide_count = sum(1 for s in spans if s.outcome == "auto_guide")
     false_auto_guide_count = sum(
@@ -284,14 +324,24 @@ class CircuitBreakerRollbackManager:
         error_count = sum(1 for s in spans if s.outcome == "error")
         error_rate = error_count / len(spans)
 
+        fagr_tripped = false_auto_guides > max_false_auto_guide
+        error_tripped = error_rate > max_error_rate
+
         reasons: list[str] = []
-        if false_auto_guides > max_false_auto_guide:
+        if fagr_tripped:
             reasons.append(f"false_auto_guide={false_auto_guides} > {max_false_auto_guide}")
-        if error_rate > max_error_rate:
+        if error_tripped:
             reasons.append(f"error_rate={error_rate:.2%} > {max_error_rate:.2%}")
 
         if not reasons:
             return None
+
+        affected_count = sum(
+            1
+            for s in spans
+            if (fagr_tripped and s.outcome == "auto_guide")
+            or (error_tripped and s.outcome == "error")
+        )
 
         affected_version = self.active_version
         self.kill_switch_open = True
@@ -304,7 +354,7 @@ class CircuitBreakerRollbackManager:
             trigger_reason="; ".join(reasons),
             affected_version=affected_version,
             rolled_back_to=self.last_known_good_version,
-            affected_count=sum(1 for s in spans if s.outcome == "auto_guide"),
+            affected_count=affected_count,
             remediation_status="미확인",
             resume_approver="미확인",
         )

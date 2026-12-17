@@ -10,7 +10,7 @@ import JsonLd from "@/components/JsonLd";
 import MermaidRenderer from "@/components/MermaidRenderer";
 import { advanced, axNumber, lessons, projects } from "@/lib/ax";
 import { axSlides } from "@/lib/ax-slides";
-import { breadcrumbJsonLd, learningResourceJsonLd, pageMeta } from "@/lib/seo";
+import { REPO_URL, breadcrumbJsonLd, learningResourceJsonLd, pageMeta } from "@/lib/seo";
 import { lessonText } from "@/lib/study";
 import LessonGraphic from "@/components/visuals/LessonGraphic";
 import "@/components/lesson.css";
@@ -121,6 +121,13 @@ export default async function Lesson({params}: Props) {
                 <ChevronRight className="go" aria-hidden />
               </Link>
             ))}
+            <a className="row" href={`${REPO_URL}/tree/main/labs/${lesson.lab}`} target="_blank" rel="noopener">
+              <span className="tx">
+                <strong>GitHub Python 코드 랩 · <code>labs/{lesson.lab}</code></strong>
+                <span>로컬 실행 · <code>cd labs &amp;&amp; pytest {lesson.lab}/tests</code></span>
+              </span>
+              <ChevronRight className="go" aria-hidden />
+            </a>
           </nav>
           {practiceHtml && (
             <div className="prose ax-practice-prose" dangerouslySetInnerHTML={{ __html: practiceHtml }} />

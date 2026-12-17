@@ -68,3 +68,20 @@ test("fails on a cause that has no label and replaces only the marked block", ()
   assert.equal(replaceBlock(source, markers.index, "새 표"), `앞\n${markers.index[0]}\n새 표\n${markers.index[1]}\n뒤\n`);
   assert.equal(replaceBlock("표시 없음", markers.index, "새 표"), null);
 });
+
+test("uses organization_en and publisher_en in English while preserving Korean names in Korean", () => {
+  const data = fixture();
+  data.cases[0].organization_en = "Example Agency";
+  data.cases[0].sources[0].publisher = "예시 신문";
+  data.cases[0].sources[0].publisher_en = "Example Daily";
+  const koIndex = renderIndex(data, "ko");
+  const enIndex = renderIndex(data, "en");
+  assert.match(koIndex, /\| FK01 \| KR \| 예시 기관 \|/);
+  assert.match(enIndex, /\| FK01 \| KR \| Example Agency \|/);
+  const koRecords = renderRecords(data, "ko");
+  const enRecords = renderRecords(data, "en");
+  assert.match(koRecords, /#### FK01\. 예시 기관: 민원 상담/);
+  assert.match(koRecords, /  - \[예시 신문\]\(https:\/\/example\.com\/a\)/);
+  assert.match(enRecords, /#### FK01\. Example Agency — Public inquiries/);
+  assert.match(enRecords, /  - \[Example Daily\]\(https:\/\/example\.com\/a\)/);
+});

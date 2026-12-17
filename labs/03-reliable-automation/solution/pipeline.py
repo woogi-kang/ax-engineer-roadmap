@@ -5,6 +5,8 @@ from __future__ import annotations
 import json
 import sqlite3
 from collections import defaultdict
+from collections.abc import Iterator
+from contextlib import closing, contextmanager
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 from pathlib import Path
@@ -66,12 +68,24 @@ class SettlementPipeline:
         self._init_db()
 
     def _connect(self) -> sqlite3.Connection:
-        conn = sqlite3.connect(self.db_path)
+        conn = sqlite3.connect(self.db_path, timeout=30.0, isolation_level=None)
         conn.row_factory = sqlite3.Row
         return conn
 
+    @contextmanager
+    def _transaction(self, *, immediate: bool = False) -> Iterator[sqlite3.Connection]:
+        with closing(self._connect()) as conn:
+            conn.execute("BEGIN IMMEDIATE" if immediate else "BEGIN")
+            try:
+                yield conn
+                conn.execute("COMMIT")
+            except BaseException:
+                if conn.in_transaction:
+                    conn.execute("ROLLBACK")
+                raise
+
     def _init_db(self) -> None:
-        with self._connect() as conn:
+        with closing(self._connect()) as conn:
             conn.executescript(
                 """
                 CREATE TABLE IF NOT EXISTS settlement_runs (
@@ -109,23 +123,26 @@ class SettlementPipeline:
         *,
         reason: str,
         details: dict[str, object],
+        conn: sqlite3.Connection | None = None,
     ) -> PipelineResult:
-        with self._connect() as conn:
-            conn.execute(
-                """
-                INSERT INTO dlq_events (
-                    idempotency_key, report_date, revision, reason, details_json, created_at
-                ) VALUES (?, ?, ?, ?, ?, ?)
-                """,
-                (
-                    batch.idempotency_key,
-                    batch.report_date,
-                    batch.revision,
-                    reason,
-                    json.dumps(details, ensure_ascii=False),
-                    _utc_now(),
-                ),
-            )
+        params = (
+            batch.idempotency_key,
+            batch.report_date,
+            batch.revision,
+            reason,
+            json.dumps(details, ensure_ascii=False),
+            _utc_now(),
+        )
+        sql = """
+            INSERT INTO dlq_events (
+                idempotency_key, report_date, revision, reason, details_json, created_at
+            ) VALUES (?, ?, ?, ?, ?, ?)
+        """
+        if conn is not None:
+            conn.execute(sql, params)
+        else:
+            with self._transaction(immediate=True) as own_conn:
+                own_conn.execute(sql, params)
         return PipelineResult(
             status="FAILED_DLQ",
             published=False,
@@ -146,8 +163,10 @@ class SettlementPipeline:
                 report=None,
             )
 
-        # 2. Idempotency check (schedule + webhook duplicate triggers return cached report)
-        with self._connect() as conn:
+        # Single BEGIN IMMEDIATE transaction eliminates TOCTOU race between
+        # idempotency lookup and atomic insert of settlement_runs/published_reports.
+        with self._transaction(immediate=True) as conn:
+            # 2. Idempotency check (schedule + webhook duplicate triggers return cached report)
             row = conn.execute(
                 """
                 SELECT payload_json FROM settlement_runs
@@ -165,81 +184,83 @@ class SettlementPipeline:
                     report=cached,
                 )
 
-        # 3. Business-date filtering and expected row count validation
-        date_orders = [o for o in batch.orders if o.business_date == batch.report_date]
-        if len(date_orders) != batch.expected_row_count:
-            return self._record_dlq(
-                batch,
-                reason="row_count_mismatch",
-                details={
-                    "expected_row_count": batch.expected_row_count,
-                    "actual_row_count": len(date_orders),
-                },
-            )
-
-        # 4. Deduplicate exact duplicates and halt on conflicting duplicate order IDs
-        grouped: dict[str, list[OrderRecord]] = defaultdict(list)
-        for order in date_orders:
-            grouped[order.order_id].append(order)
-
-        deduped: list[OrderRecord] = []
-        exact_duplicates_removed = 0
-        conflicts: list[dict[str, object]] = []
-
-        for order_id, records in grouped.items():
-            signatures = {(r.amount, r.status) for r in records}
-            if len(signatures) > 1:
-                conflicts.append(
-                    {
-                        "order_id": order_id,
-                        "variants": [asdict(r) for r in records],
-                    }
+            # 3. Business-date filtering and expected row count validation
+            date_orders = [o for o in batch.orders if o.business_date == batch.report_date]
+            if len(date_orders) != batch.expected_row_count:
+                return self._record_dlq(
+                    batch,
+                    reason="row_count_mismatch",
+                    details={
+                        "expected_row_count": batch.expected_row_count,
+                        "actual_row_count": len(date_orders),
+                    },
+                    conn=conn,
                 )
-            else:
-                deduped.append(records[0])
-                exact_duplicates_removed += len(records) - 1
 
-        if conflicts:
-            return self._record_dlq(
-                batch,
-                reason="conflicting_duplicate_order",
-                details={"conflicts": conflicts},
+            # 4. Deduplicate exact duplicates and halt on conflicting duplicate order IDs
+            grouped: dict[str, list[OrderRecord]] = defaultdict(list)
+            for order in date_orders:
+                grouped[order.order_id].append(order)
+
+            deduped: list[OrderRecord] = []
+            exact_duplicates_removed = 0
+            conflicts: list[dict[str, object]] = []
+
+            for order_id, records in grouped.items():
+                signatures = {(r.amount, r.status) for r in records}
+                if len(signatures) > 1:
+                    conflicts.append(
+                        {
+                            "order_id": order_id,
+                            "variants": [asdict(r) for r in records],
+                        }
+                    )
+                else:
+                    deduped.append(records[0])
+                    exact_duplicates_removed += len(records) - 1
+
+            if conflicts:
+                return self._record_dlq(
+                    batch,
+                    reason="conflicting_duplicate_order",
+                    details={"conflicts": conflicts},
+                    conn=conn,
+                )
+
+            # 5. Exclude cancelled orders and aggregate
+            paid_orders = [o for o in deduped if o.status == "paid"]
+            cancelled_count = sum(1 for o in deduped if o.status == "cancelled")
+            total_amount = sum(o.amount for o in paid_orders)
+
+            # 6. Source reconciliation check against expected ledger total
+            if (
+                batch.expected_ledger_total is not None
+                and total_amount != batch.expected_ledger_total
+            ):
+                return self._record_dlq(
+                    batch,
+                    reason="reconciliation_mismatch",
+                    details={
+                        "expected_ledger_total": batch.expected_ledger_total,
+                        "computed_total": total_amount,
+                    },
+                    conn=conn,
+                )
+
+            # 7. Atomic publish inside the same BEGIN IMMEDIATE SQLite transaction
+            report = SettlementReport(
+                report_date=batch.report_date,
+                revision=batch.revision,
+                idempotency_key=batch.idempotency_key,
+                paid_order_count=len(paid_orders),
+                cancelled_order_count=cancelled_count,
+                exact_duplicates_removed=exact_duplicates_removed,
+                total_amount=total_amount,
+                order_ids=sorted(o.order_id for o in paid_orders),
             )
+            payload_json = json.dumps(asdict(report), ensure_ascii=False)
+            now = _utc_now()
 
-        # 5. Exclude cancelled orders and aggregate
-        paid_orders = [o for o in deduped if o.status == "paid"]
-        cancelled_count = sum(1 for o in deduped if o.status == "cancelled")
-        total_amount = sum(o.amount for o in paid_orders)
-
-        # 6. Source reconciliation check against expected ledger total
-        if (
-            batch.expected_ledger_total is not None
-            and total_amount != batch.expected_ledger_total
-        ):
-            return self._record_dlq(
-                batch,
-                reason="reconciliation_mismatch",
-                details={
-                    "expected_ledger_total": batch.expected_ledger_total,
-                    "computed_total": total_amount,
-                },
-            )
-
-        # 7. Atomic publish inside SQLite transaction
-        report = SettlementReport(
-            report_date=batch.report_date,
-            revision=batch.revision,
-            idempotency_key=batch.idempotency_key,
-            paid_order_count=len(paid_orders),
-            cancelled_order_count=cancelled_count,
-            exact_duplicates_removed=exact_duplicates_removed,
-            total_amount=total_amount,
-            order_ids=sorted(o.order_id for o in paid_orders),
-        )
-        payload_json = json.dumps(asdict(report), ensure_ascii=False)
-        now = _utc_now()
-
-        with self._connect() as conn:
             conn.execute(
                 """
                 INSERT INTO settlement_runs (
@@ -273,7 +294,7 @@ class SettlementPipeline:
 
     def get_published_report(self, report_date: str) -> SettlementReport | None:
         """Fetch the latest verified published report for report_date."""
-        with self._connect() as conn:
+        with closing(self._connect()) as conn:
             row = conn.execute(
                 "SELECT payload_json FROM published_reports WHERE report_date = ?",
                 (report_date,),
@@ -284,7 +305,7 @@ class SettlementPipeline:
 
     def list_dlq_events(self, report_date: str | None = None) -> list[dict[str, object]]:
         """List DLQ events, optionally filtered by report_date."""
-        with self._connect() as conn:
+        with closing(self._connect()) as conn:
             if report_date is None:
                 rows = conn.execute(
                     "SELECT * FROM dlq_events ORDER BY id ASC"

@@ -45,6 +45,11 @@ The case uses synthetic transactions and receipts. It does not post entries to a
 
 ## 3. Target flow
 
+### Current baseline workflow and bottlenecks
+
+- **Baseline workflow**: Collect card CSVs and receipt photos right before monthly close → spenders manually enter purpose and attendees in spreadsheets or chat → after team approval, finance checks amounts, duplicates, and policy exceptions by hand → manual journal entry in ERP.
+- **Core bottlenecks**: Missing receipts, amount mismatches, and late cancellations cluster right before close, creating heavy finance rework, duplicate submissions, and broken audit trails when outdated policy versions are applied.
+
 ```text
 Collect card transactions and expense requests
 → match receipts to candidate transactions
@@ -66,6 +71,18 @@ Collect card transactions and expense requests
 | Company policy | Approved policy document | Version, effective date, exception approver |
 | Entry state | Accounting sandbox | Separate draft, approved, and posted states |
 
+### Field-level input/output data contract
+
+| Direction | Field | Type / example | Validation and control rule |
+|---|---|---|---|
+| Input | `expense_request_id` · `card_txn_id` | String | Blocks linking one card charge to multiple journal drafts |
+| Input | `receipt_source_hash` | `sha256:...` | Detects duplicate receipt uploads and binds original evidence |
+| Input | `policy_version` | `expense-policy-2026.1` | Pins policy rules effective on the transaction date |
+| Input | `currency_code` · `gross_amount` · `tax_amount` | `KRW\|USD` · Number | Halts auto-completion on FX conversion, partial cancel, or mismatch |
+| Output | `cost_center_id` · `duplicate_group_id` | String\|`null` | Proposes cost allocation and groups duplicate candidates |
+| Output | `approver_id` · `decision_status` | String · `draft\|clarify\|approved\|rejected` | Blocks sandbox draft confirmation before team and finance approval |
+| Output | `idempotency_key` | `exp:{card_txn_id}:v{n}` | Prevents duplicate drafts when retrying failed sandbox writes |
+
 ## 5. Control boundary
 
 - AI extracts fields, proposes matches, and flags missing evidence and policy exceptions.
@@ -81,6 +98,14 @@ Collect card transactions and expense requests
 | P1 | Extract fields and match synthetic receipts | Pass missing, duplicate, cancellation, and foreign-currency tests |
 | P2 | Run spender clarification and team and finance approval | Measure correction effort and approval reasons |
 | P3 | Create accounting-sandbox drafts | Preserve provenance and test duplicate prevention and recovery |
+
+### Quantitative evaluation targets and operating cost check
+
+The figures below are **design acceptance gates** for implementation, not verified operating results.
+
+- **Minimum synthetic evaluation set**: At least 30 synthetic card/receipt cases (≥6 missing receipts, ≥6 amount mismatches or partial cancellations, ≥6 duplicate submissions, and ≥6 foreign-currency or policy-exception cases).
+- **False-auto and accuracy thresholds**: `0` auto-confirmed mismatched or missing-evidence charges, `100%` duplicate receipt/transaction detection, `≤2%` false-auto policy pass rate on out-of-policy expenses, and `100%` separation of original evidence, extracted values, human edits, and final approved values.
+- **Operating unit cost check**: Calculate `(OCR/model extraction cost + spender clarification and team/finance review labor + rework cost) / (finance-confirmed journal drafts created cleanly in sandbox, excluding duplicates)` per [production operations](../../technical-foundations/production-operations.md). Report `N/A` and defer efficiency judgment when confirmed drafts equal `0`.
 
 ## 7. Failure injection and recovery
 
@@ -98,6 +123,22 @@ Planned deliverables are synthetic transactions and receipts, extraction and mat
 
 Expense policy and accounting and tax treatment differ by organization. The case does not prescribe a correct account or deduction rule and makes no claim about close time or expense leakage.
 
+### Operational handoff and runbook criteria
+
+- **Manual fallback**: On OCR/matching failure or policy-update lag, immediately revert to standard manual expense spreadsheets and finance review procedures.
+- **Stop triggers**: Pause automated draft generation and notify the finance owner on any duplicate draft creation, outdated policy application, or sudden jump in finance edit rates.
+- **Late cancellation and retry recovery**: Cancel pre-posting late cancellations automatically and route post-posting cancellations to finance review; always check `idempotency_key` state before retrying failed sandbox writes.
+- **Handoff readiness**: Finance operations staff must update policy versions, resolve duplicate groups, and verify sandbox retry state from the runbook without the builder.
+
 ## 9. Reuse decision
 
 Evidence provenance, duplicate prevention, policy versioning, and approval correction history are reuse candidates for tax invoice and vendor onboarding workflows. Share only contracts actually reused in a second finance workflow.
+
+### Related runnable code in this repository
+
+No case-specific expense pipeline is published yet (`simulation-design`), but learners can practice the underlying controls with these shared runnable labs:
+
+- [`labs/01-discovery`](../../../labs/01-discovery/README.md): workflow profiling against a rule baseline and Execution Contract validation
+- [`labs/03-reliable-automation`](../../../labs/03-reliable-automation/README.md): SQLite idempotent settlement, conflicting duplicate DLQ isolation, and source reconciliation
+- [`labs/04-llm-engineering-eval`](../../../labs/04-llm-engineering-eval/README.md): structured field extraction, source-grounding verification, and Golden/Holdout release gates
+- [`labs/08-hitl-workflows`](../../../labs/08-hitl-workflows/README.md): multi-step spender/team/finance approval queue and idempotency-key recovery

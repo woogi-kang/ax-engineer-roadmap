@@ -6,14 +6,15 @@ LLM은 확률적으로 결과를 생성한다. 입력 형식과 모델 이름만
 
 ## 알아야 할 것
 
-- 토큰화와 입력·출력 길이
-- 컨텍스트 창과 정보 배치
+- 토큰화와 입력·출력 길이, 프롬프트·KV 캐시 접두사(prefix) 안정성
+- 컨텍스트 창, 정보 배치와 슬롯별 토큰 예산
 - 생성 제어와 비결정성
-- 구조화 출력과 스키마 검증
-- 모델별 기능·지연·비용·데이터 처리 조건
+- 구조화 출력(`strict` 제약 디코딩)과 사후 스키마 검증·결정론적 복구 루프
+- 모델별 기능·지연(TTFT·TPOT)·비용·데이터 처리 조건
 - 프롬프트, 검색, 미세조정의 역할 차이
-- 임베딩과 의미 기반 검색
-- RAG의 검색·생성 단계와 출처
+- 임베딩, BM25, 하이브리드 검색(RRF)과 사전 권한·시행일 필터
+- RAG의 검색·생성 단계, 근거 검증과 거절(abstention)
+- 로컬·온프레미스·VPC 서빙의 양자화(FP16·Q8·Q4), VRAM·KV 캐시 용량 산정과 TCO
 - 모델 버전 변경과 회귀 위험
 
 ## 선택할 조건
@@ -41,6 +42,78 @@ LLM은 확률적으로 결과를 생성한다. 입력 형식과 모델 이름만
 
 품질 문제의 원인이 누락된 데이터, 모호한 지시, 잘못된 검색, 불분명한 판정 기준이면 모델 크기를 바꾸기 전에 그 원인을 고친다. 모델 변경은 같은 평가 세트로 비용·지연·품질을 비교한다.
 
+### 컨텍스트 예산과 프롬프트 캐시 배치
+
+긴 컨텍스트를 그대로 이어 붙이면 입력 토큰 비용과 첫 토큰 지연(TTFT)이 함께 늘어난다. 프롬프트 캐시(KV 캐시 재사용)를 쓰려면 정적인 블록을 앞쪽에 고정하고 요청마다 바뀌는 값을 뒤쪽에 둔다.
+
+| 순서 | 슬롯 | 예시 예산 (8k~16k 기준) | 캐시 성격 | 관리 기준 |
+|---|---|---:|---|---|
+| 1 | 시스템 지시 + 도구 스키마 | 800~1,500 토큰 | 정적(고정) | 버전 고정, 요청별 타임스탬프·임의 ID 삽입 금지 |
+| 2 | 공통 규정·업무 용어집 | 1,000~2,500 토큰 | 준정적 | 개정 시점에만 갱신, 캐시 적중률 추적 |
+| 3 | 검색 근거 청크(출처·시행일 포함) | 1,500~4,000 토큰 | 동적 | 상위 k개 제한, 예산 초과 시 순위 하위부터 절단 |
+| 4 | 현재 작업 상태 + 최근 턴 | 500~2,000 토큰 | 동적 | 승인 범위·금지 행동·미완료 ID는 압축 대상에서 제외 |
+| 5 | 출력 + 추론(reasoning) 예비량 | 800~2,000 토큰 | 예약 | `max_output_tokens` 명시, 초과 시 보류·재시도 분기 |
+
+### 구조화 출력과 결정론적 검증 루프
+
+업무 시스템에 넘길 값은 자유 문장이 아니라 JSON Schema로 계약한다. 공급자가 `strict` 제약 디코딩(constrained decoding)을 지원하면 문법 오류를 생성 단계에서 줄일 수 있지만, **스키마 일치만으로 사실 정확성과 근거성이 보장되지는 않는다.** 따라서 스키마 검증 뒤에 원문 근거 확인과 제한된 복구 루프(최대 1~2회 재시도 후 담당자 검토로 폴백)를 둔다.
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ax-desk-triage-v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["predicted_label", "evidence_quote", "policy_id", "confidence"],
+  "properties": {
+    "predicted_label": { "type": "string", "enum": ["안내", "검토"] },
+    "evidence_quote": { "type": "string", "minLength": 5, "maxLength": 240 },
+    "policy_id": { "type": "string", "pattern": "^POL-[0-9]{3}$" },
+    "confidence": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+  }
+}
+```
+
+- **제약 디코딩 (`strict: true`)**: 필수 키 누락, 타입 불일치, enum 이탈을 원천 차단할 때 우선 선택한다.
+- **사후 검증 + 결정론적 복구**: `evidence_quote`가 실제 입력·검색 문서의 부분 문자열인지 코드로 대조한다. 불일치하거나 JSON 파싱이 반복 실패하면 자동 안내 대신 `검토`로 안전하게 내린다(`fallback_reason` 기록).
+
+### 하이브리드 RAG와 사전 권한·시행일 필터
+
+사내 규정·계약·CS 문서 검색은 의미 유사도(벡터 검색)만 쓰면 조항 번호, 상품 코드, 고유명사 검색이 약해진다. 키워드(BM25)와 벡터 검색을 결합해 RRF(`score = Σ 1 / (k + rank)`, 보통 `k = 60`)로 재정렬하되, **점수 계산 이전(Pre-Retrieval)에 사용자 권한(ACL)과 최신본·시행일 필터를 반드시 적용한다.**
+
+```mermaid
+flowchart LR
+    Q["사용자 질의 + 역할(role) + 기준일(as_of)"] --> F["사전 필터(Pre-Retrieval)<br/>ACL 권한 · is_latest=1 · 시행일 유효"]
+    F --> B["BM25 키워드 검색"]
+    F --> V["Dense 벡터 검색"]
+    B --> R["RRF 결합·재정렬"]
+    V --> R
+    R --> G{"근거 충분성 검사<br/>(상위 청크 임계치·충돌 여부)"}
+    G -->|"충분"| GEN["출처·시행일 포함 초안 생성"]
+    G -->|"부족·충돌"| ABS["거절(Abstention) 또는 담당자 인계"]
+```
+
+### 로컬·온프레미스·VPC LLM 서빙 용량 산정
+
+망분리, 개인정보 통제, 대량 호출 비용 때문에 자체 서빙(vLLM, SGLang, Ollama 등)을 검토할 때는 모델 크기보다 **VRAM 예산, 동시성별 KV 캐시 증가량, 지연 SLA(TTFT·TPOT), 손익분기 트래픽(TCO)**을 숫자로 계산한다.
+
+```text
+모델 가중치 VRAM (GB) ≈ 파라미터 수(B) × (양자화 비트 / 8) × 1.10 (엔진 오버헤드)
+KV 캐시 VRAM (GB)     = (2 × 레이어 수 × KV 헤드 수 × 헤드 차원 × 시퀀스 길이 × 동시성 × KV 바이트) / 10^9
+필요 총 VRAM (GB)     = 모델 가중치 + KV 캐시 + 활성화 여유분(약 1.5 GB)
+```
+
+예를 들어 8B급 GQA 모델(32 layers, 8 KV heads, head_dim 128, FP16 KV 2바이트, `seq_len = 4,096`)을 24 GB GPU 1장에 올릴 때의 개략 비교는 다음과 같다(예시 계산, 실제 엔진별 페이징·배치 오버헤드는 벤치마크로 재측정).
+
+| 구성 | 가중치 VRAM | 동시성 8 KV 캐시 | 동시성 32 KV 캐시 | 총 필요(동시성 8 / 32) | 24 GB GPU 판정 |
+|---|---:|---:|---:|---:|---|
+| 8B · FP16 (16-bit) | 약 17.6 GB | 약 4.3 GB | 약 17.2 GB | 23.4 GB / 36.3 GB | 동시성 8 빠듯 / 32 OOM |
+| 8B · Q4 (4-bit) | 약 4.4 GB | 약 4.3 GB | 약 17.2 GB | 10.2 GB / 23.1 GB | 동시성 8 여유 / 32 빠듯 |
+
+- **TTFT (Time To First Token)**: 입력 프롬프트 Prefill 단계로 GPU 연산량(TFLOPS)의 영향을 크게 받는다. 대화형 보조는 보통 `p95 TTFT <= 1.5s`를 기준으로 잡는다.
+- **TPOT (Time Per Output Token)**: 출력 토큰 Decode 단계로 GPU 메모리 대역폭(GB/s)이 병목이 된다. 읽기 쾌적 기준은 보통 `TPOT <= 50 ms/token` (초당 20토큰 이상)이다.
+- **Build vs Buy(TCO)**: 상시 GPU 임대·운영 인건비(고정비)가 크므로, 일일 요청량이 손익분기점 이하이거나 보안 규정이 허용하는 비민감 업무는 외부 API가 유리하다. 반대로 외부 전송 불가 데이터나 고정 트래픽이 손익분기점을 넘으면 양자화·배칭 검증 후 자체 서빙을 택한다.
+
 ## 직접 해볼 것
 
 1. 실제 또는 공개 사례에서 정상·경계·실패 입력을 모은다.
@@ -51,15 +124,21 @@ LLM은 확률적으로 결과를 생성한다. 입력 형식과 모델 이름만
 6. 토큰, 지연, 비용 한도를 넘는 입력을 시험한다.
 7. 긴 대화를 압축한 전후에 같은 요청을 실행해 승인 범위·금지 행동·미완료 작업이 유지되는지 비교한다.
 8. API·SDK가 바뀌어도 입력 형식, 도구 호출, 오류 처리가 같은 기준을 지키는지 확인한다.
+9. 8B·70B 모델의 FP16/Q4 양자화, 시퀀스 길이, 동시성별 VRAM·TTFT/TPOT·월간 TCO를 계산해 서빙 한계를 확인한다.
+
+실행 가능한 코드 랩:
+- 구조화 출력, 원문 근거 검증, Golden/Holdout 게이트: [`labs/04-llm-engineering-eval/`](../labs/04-llm-engineering-eval/README.md)
+- VRAM·KV 캐시 용량 산정, TTFT/TPOT SLA 추정, Build-vs-Buy TCO: [`labs/05-local-llm-serving/`](../labs/05-local-llm-serving/README.md)
+- BM25+Vector+RRF 하이브리드 검색, Pre-Retrieval ACL·시행일 필터, 거절(Abstention): [`labs/06-enterprise-rag/`](../labs/06-enterprise-rag/README.md)
 
 ## 확인할 결과
 
-- 모델 선택 근거와 대안
-- 프롬프트·검색·모델 버전
-- 평가 세트와 결과
-- 토큰·지연과 [검수 통과 완료 업무당 총비용](production-operations.md#완료-업무당-총비용) 측정
-- 컨텍스트 선택·압축·삭제 정책과 제약 보존 시험
-- 출처·거절·인계 규칙
+- 모델 선택 근거, 서빙 방식(API vs VPC/로컬)과 TCO·VRAM 용량 산정표
+- 프롬프트·검색·모델·JSON Schema 버전과 캐시 적중률 기록
+- 평가 세트와 결과(검색 단계·생성 단계 분리)
+- 토큰·지연(TTFT·TPOT)과 [검수 통과 완료 업무당 총비용](production-operations.md#완료-업무당-총비용) 측정
+- 컨텍스트 선택·예산·압축·삭제 정책과 제약 보존 시험
+- 사전 권한·시행일 필터와 출처·거절·인계 규칙
 - 모델 변경 승인과 회귀 기록
 
 ## 실패 패턴
@@ -79,5 +158,6 @@ LLM은 확률적으로 결과를 생성한다. 입력 형식과 모델 이름만
 
 ## 출처
 
-- [`PRIMARY_OFFICIAL` roadmap.sh, AI Agents Roadmap](https://roadmap.sh/ai-agents)
+- [`PRIMARY_OFFICIAL` Anthropic, Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) (발행일 2025-09-29, 2026-12-17 재확인)
+- [`PRIMARY_OFFICIAL` roadmap.sh, AI Agents Roadmap](https://roadmap.sh/ai-agents) (2026-12-17 재확인)
 - [`PRIMARY_REPOSITORY` AI Agents content: tokens, context, RAG, model controls](https://github.com/nilbuild/developer-roadmap/tree/master/roadmaps/ai-agents/content)

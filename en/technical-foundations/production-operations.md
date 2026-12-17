@@ -19,22 +19,58 @@ A prototype demonstrates successful runs. Operations must detect failed runs, id
 
 ### What to record
 
-Prefer structured diagnostic fields over complete conversation storage:
+Prefer structured spans aligned with **OpenTelemetry GenAI Semantic Conventions (`gen_ai.*`)** over complete conversation storage:
 
-```text
-Workflow and run identifier
-User and service role
-Input reference and data version
-Model, API, SDK, prompt, tool, harness, and context-policy versions
-Policy decision and approval
-External action result
-Error, retry, stop, and recovery
-Cost and latency
+| Standard / AX attribute | Example value | Purpose |
+|---|---|---|
+| `gen_ai.operation.name` | `chat`, `execute_tool`, `embeddings` | Separate inference, tool execution, and embedding spans |
+| `gen_ai.provider.name` | `anthropic`, `openai`, `vllm` | Isolate latency and errors by provider or local runtime |
+| `gen_ai.request.model` | `claude-sonnet-4-6`, `qwen2.5-7b-q4` | Track regressions by model and quantization revision |
+| `gen_ai.usage.input_tokens` / `output_tokens` | `1840` / `215` | Measure token spend and prompt-cache hit rate |
+| `gen_ai.tool.name` | `list_returns` | Break down tool success, blocks, and latency |
+| `error.type` | `timeout`, `policy_blocked`, `400` | Separate transient failures from contract or policy denials |
+| `ax.workflow_id` / `ax.external_job_id` / `ax.harness_version` | `T-2026-041` / `B-71` / `v0.9.2` | Correlate workflow, subagent, and source-system outcomes |
+
+Example metadata-only OTLP `resourceSpans` JSON payload:
+
+```json
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          { "key": "service.name", "value": { "stringValue": "ax-desk-worker" } },
+          { "key": "ax.harness_version", "value": { "stringValue": "v1.0.3" } }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "spans": [
+            {
+              "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+              "spanId": "00f067aa0ba902b7",
+              "name": "chat ax-desk-triage",
+              "attributes": [
+                { "key": "gen_ai.operation.name", "value": { "stringValue": "chat" } },
+                { "key": "gen_ai.provider.name", "value": { "stringValue": "anthropic" } },
+                { "key": "gen_ai.request.model", "value": { "stringValue": "claude-sonnet-4-6" } },
+                { "key": "gen_ai.usage.input_tokens", "value": { "intValue": "1840" } },
+                { "key": "gen_ai.usage.output_tokens", "value": { "intValue": "215" } },
+                { "key": "ax.workflow_id", "value": { "stringValue": "T-2026-041" } },
+                { "key": "ax.policy_version", "value": { "stringValue": "policy-v3" } }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
 ```
 
 Minimize personal and confidential data and define retention and access.
 
-Connect the workflow ID to parent runs, subagents, tool calls, and external job IDs. Deduplicate redelivered records and flag missing links. Claude's OpenTelemetry export entered beta on 2026-10-14 and defaults to metadata-only collection. Check release status and the chosen provider's collection and retention terms separately. [Official guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry), [release record](https://platform.claude.com/docs/en/release-notes/overview) (checked 2026-10-26).
+Connect the workflow ID to parent runs, subagents, tool calls, and external job IDs. Deduplicate redelivered records and flag missing links. Claude's OpenTelemetry export entered beta on 2026-10-14 and defaults to metadata-only collection. Check release status and the chosen provider's collection and retention terms separately. [Official guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry), [release record](https://platform.claude.com/docs/en/release-notes/overview) (rechecked 2026-12-17).
 
 ### Total cost per completed workflow
 
@@ -59,6 +95,24 @@ Retry automatically only when failure is transient and side-effect-free or dedup
 
 Reduce or stop automation on prohibited outcomes, permission anomalies, quality degradation, cost-limit breaches, and source-system inconsistency. Define stop authority and user communication before deployment.
 
+### Quantitative SLOs, cost controls, and automatic rollback
+
+Define operating baselines with explicit SLI/SLO targets, denominators, and automated rollback triggers rather than vague goals (illustrative targets for an interactive/triage AX service; tune per workflow):
+
+| SLI | Illustrative SLO target | Denominator | Automated action on breach |
+|---|---|---|---|
+| **p95 TTFT** | `<= 1.5s` | Successful responses | Inspect prompt-cache hit rate; route to lower-latency tier |
+| **p95 end-to-end latency** | `<= 8.0s` | Completed runs (including tools) | Tighten tool timeouts; move slow paths to async queue |
+| **System error rate** | `< 1.0%` | All runs | Block canary promotion; auto-rollback to prior stable version |
+| **False auto-guide rate (FAGR)** | `0.0%` (audited sample) | Auto-guided runs only | Disable auto-guide feature flag immediately + emit `IncidentMemo` |
+| **Prompt-cache hit rate** | `>= 60%` | Cache-eligible static-prefix requests | Alert on prefix instability (timestamps/dynamic IDs) |
+| **Unit and period cost cap** | e.g., `<= $5.00` per 1,000 tickets | Accepted completed workflows | Trip step/dollar circuit-breaker; route overflow to manual queue |
+
+Three operational levers that keep quality and spend aligned:
+- **Tiered model routing**: Route deterministic rules first, then small/fast classifiers, escalating to frontier models only on low-confidence or complex exceptions.
+- **Prompt-cache hit-rate monitoring**: A sudden hit-rate drop after deployment indicates prefix churn and immediately spikes both TTFT and input token spend.
+- **Canary comparison and circuit-breaker auto-rollback**: Block promotion and revert automatically whenever a canary breaches `FAGR`, error rate, `p95` latency, or cost limits relative to stable. Require an `IncidentMemo` (cause, affected count, remediation status) and named approver sign-off before re-enabling.
+
 ## Practice
 
 1. Trace one run across service boundaries.
@@ -70,6 +124,9 @@ Reduce or stop automation on prohibited outcomes, permission anomalies, quality 
 7. Have an operator perform the procedure without the implementer.
 8. Reproduce approval waits, reconnection, cancellation requests, and late tool results, then reconcile external state.
 9. Calculate total cost per accepted completed workflow for the same scope. Check the effect of duplicate records and failed attempts on the calculation.
+
+Runnable repository code lab:
+- OTel-compatible tracing, explicit-denominator SLI/SLO, canary comparison, circuit breaker, automatic rollback, and `IncidentMemo`: [`labs/10-llmops-operations/`](../../labs/10-llmops-operations/README.md)
 
 ## Evidence
 
@@ -99,6 +156,7 @@ Reduce or stop automation on prohibited outcomes, permission anomalies, quality 
 
 ## Sources
 
-- [`PRIMARY_OFFICIAL` OpenTelemetry concepts](https://opentelemetry.io/docs/concepts/) — verified 2026-07-26
-- [`PRIMARY_OFFICIAL` OpenTelemetry signals](https://opentelemetry.io/docs/concepts/signals/) — verified 2026-07-26
+- [`PRIMARY_OFFICIAL` OpenTelemetry Semantic Conventions for Generative AI](https://github.com/open-telemetry/semantic-conventions-genai) (verified 2026-12-17)
+- [`PRIMARY_OFFICIAL` OpenTelemetry concepts](https://opentelemetry.io/docs/concepts/) — rechecked 2026-12-17
+- [`PRIMARY_OFFICIAL` OpenTelemetry signals](https://opentelemetry.io/docs/concepts/signals/) — rechecked 2026-12-17
 - [`PRIMARY_REPOSITORY` AI Agents logging and tracing content](https://github.com/nilbuild/developer-roadmap/tree/master/roadmaps/ai-agents/content)

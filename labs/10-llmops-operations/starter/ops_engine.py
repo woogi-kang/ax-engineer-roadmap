@@ -95,7 +95,14 @@ class TraceRecorder:
     def get_spans(self, model_version: str | None = None) -> list[TraceSpan]:
         raise NotImplementedError("Lab 10 starter TODO: implement TraceRecorder.get_spans()")
 
-    def export_otlp_dict(self) -> list[dict[str, Any]]:
+    def export_otlp_dict(self) -> dict[str, Any]:
+        """Export recorded spans in OpenTelemetry OTLP/JSON format.
+
+        TODO:
+        Return {"resourceSpans": [{"resource": ..., "scopeSpans": [{"scope": ..., "spans": [...]}]}]}
+        where each span has traceId, spanId, name, startTimeUnixNano, endTimeUnixNano,
+        and typed attributes: [{"key": ..., "value": {"stringValue" | "doubleValue": ...}}].
+        """
         raise NotImplementedError("Lab 10 starter TODO: implement TraceRecorder.export_otlp_dict()")
 
 
@@ -106,6 +113,7 @@ def calculate_slo(
     """Calculate denominator-explicit SLI/SLO report from recorded spans.
 
     TODO:
+    - Report model_version as "mixed" if spans contain multiple distinct model_version values.
     - FAGR denominator MUST be `auto_guide_count` (NOT total_count).
     - Compute overall_false_auto_guide_rate, accuracy, error_rate, nearest-rank p95 latency,
       and cost_per_1k_usd.

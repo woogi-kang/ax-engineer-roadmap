@@ -145,8 +145,8 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <svg data-build-in="fade order 3" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none"><g fill="none" stroke="#E79A2C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M1520,320 L1520,420"></path><path d="M1511,402 L1520,420 L1529,402"></path></g></svg>
 <svg data-build-in="fade order 4" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none"><g fill="none" stroke="#E79A2C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M1520,580 L1520,680"></path><path d="M1511,662 L1520,680 L1529,662"></path></g></svg>
 <aside>106까지 next-cafe는 Server Action으로만 데이터를 바꿨어요. 오늘은 키오스크나 주방 화면, 다른 앱도 부를 수 있는 주문 API를 만들어요. 31과 92에서 본 HTTP 요청을 다시 꺼내 메서드, 상태 코드, Content-Type과 JSON 본문을 정리하고, app/api/orders에 주문을 넣고 바꾸고 지우는 Route Handler를 만들어요. 요청은 브라우저 Console의 fetch와 터미널의 curl로 보내요. 끝에는 Server Action도 결국 POST 요청이라는 것을 확인해요. 사용한 버전은 Next.js 16.5.1, React 19.3.1, zod 4.6.7, Node.js 26.14.0이에요.</aside>
-<p class="cp-cover" style="left: 128px; color: rgba(246, 245, 241, 0.55);">© 2026 메모리즈(강태욱). 개인 학습 목적에 한해 볼 수 있어요.
-복제, 재배포, 상업적 이용, AI 학습용 수집은 허락이 필요해요.</p></section>
+<p class="cp-cover" style="left: 128px; color: rgba(246, 245, 241, 0.55);">© 2026 Woogi Kang (AX Engineer Roadmap) · MIT License
+저작권·라이선스 표시를 유지하면 자유롭게 복제·수정·배포·활용할 수 있어요.</p></section>
 <section id="toc" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
 <h2 style="position:absolute;left:96px;top:72px;font-size:64px;font-weight:700;line-height:1.15;color:#1D2330">오늘의 순서</h2>
 <div data-build-in="rise order 1" data-delay="0" style="position:absolute;left:96px;top:210px;width:844px;height:140px;display:flex;flex-direction:row;align-items:center;gap:28px;border-bottom:2px solid #E1DED6"><p style="width:70px;font-size:64px;font-weight:900;color:#A33131">1</p><x-icon name="Lightbulb" style="width:48px;height:48px;color:#A33131"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -622,7 +622,7 @@ return 빠뜨리기
 가격을 손님 값으로</p></div>
 <aside>보내는 쪽과 받는 쪽에 쓰는 줄을 한 장에 모았어요. 왼쪽은 fetch와 curl이에요. method, headers, body 세 칸을 채우고, 결과는 res.status와 res.ok로 봐요. 오른쪽은 Route Handler예요. 메서드 이름으로 함수를 내보내고, request.json()에 .catch를 붙여 읽고, Response.json에 상태 코드를 적어 돌려줘요. 아래는 오늘 본 세 가지 실수예요.</aside>
 </section>
-<p id="pl-cp">© 2026 메모리즈(강태욱) · 개인 학습용 · 무단 복제·배포 금지</p>
+<p id="pl-cp">© 2026 Woogi Kang · AX Engineer Roadmap · MIT License</p>
 </div>
 <button id="pl-hl" class="hint" aria-label="이전 쪽"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15,5 8,12 15,19"/></svg></button><button id="pl-hr" class="hint" aria-label="다음 쪽"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9,5 16,12 9,19"/></svg></button>
 <button id="pl-copy" data-tip="복사" aria-label="복사"><svg class="cp" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/></svg><svg class="ok" viewBox="0 0 24 24"><polyline points="5,12.5 10,17.5 19,7"/></svg></button>

@@ -57,3 +57,17 @@ Count unique completions confirmed by the source system and reviewer. Include fa
 | Initial scope |  |
 | Non-goals |  |
 | Revisit condition |  |
+
+## Worked example (Comparing three AX Desk candidates — synthetic baseline)
+
+This worked example scores three synthetic candidates grounded in [`labs/01-discovery/`](../../labs/01-discovery/README.md) and [`capstone/`](../../capstone/README.md) (illustrative baseline, not live organizational results).
+
+| Candidate | Value(×3) | Freq(×2) | Evidence(×3) | Data(×3) | Eval(×3) | Recovery(×3) | Integ(×2) | Adoption(×3) | Reuse(×1) | Weighted total (/115) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **A. Returns & shipping triage with cited draft** (`A1→A3`) | 4 | 5 | 4 | 4 | 5 | 5 | 4 | 4 | 4 | **100** |
+| **B. Instant automated refund payout** (`A4`) | 5 | 4 | 4 | 3 | 4 | 1 | 2 | 2 | 2 | **71 (Hold)** |
+| **C. Internal `.hwpx` spec & policy review assist** (`A2→A3`) | 4 | 3 | 3 | 4 | 4 | 5 | 4 | 4 | 5 | **91** |
+
+- **Selected candidate**: **A (Returns & shipping triage)** — starts safely with read/propose scope, allows a repeatable P1 evaluation set within 2–4 weeks, and reverts immediately to the manual queue on error.
+- **Hold reason (Candidate B)**: Despite high business value, immediate money movement fails the mandatory **recoverability gate (1 point)** and is excluded from initial automation.
+- **Second-workflow candidate (Candidate C)**: Strong P5 reuse target ([`capstone/`](../../capstone/README.md)) to test whether pre-retrieval ACL, citation checks, and HITL approval queues transfer cleanly across domains.

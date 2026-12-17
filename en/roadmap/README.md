@@ -11,7 +11,7 @@ The numbers and stages are not one score or a single linear sequence. They ask d
 | Transformation lifecycle | How far has the workflow progressed? | Eight stages from goals and current flow through redesign, data, controls, deployment, production use, and scale |
 | Competency framework | What must the team be able to do? | Eight areas across value, workflow, data, integration, AI, operations, production use, and organizational learning |
 | Project `P1–P5` | What level of execution evidence exists? | Assistance → approval → sandbox → limited operation → second-workflow reuse |
-| Autonomy `A0–A4` | How much action authority does AI receive? | Human execution → recommendation → bounded multi-step work → post-approval action → bounded automatic action |
+| Autonomy `A0–A4` | How much action authority does AI receive? | Human execution → search, summary, and drafting → options with evidence → post-approval action → bounded automatic action |
 | Evidence stage | What evidence can be published? | Design document → public simulation → anonymized practice → small production trial → production records |
 | Individual proficiency | What responsibility can one person own? | Foundation → Builder → Operator → Lead |
 | Organization maturity `M0–M4` | Can the organization repeat the capability across workflows? | Individual experiment → bounded repetition → operable workflow → shared capability → continuous improvement |

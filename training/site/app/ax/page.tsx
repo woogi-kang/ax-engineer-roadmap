@@ -5,7 +5,7 @@ import { PageHead, SecHead } from "@/components/ui";
 import JsonLd from "@/components/JsonLd";
 import { axNumber, lessons, phases, projects } from "@/lib/ax";
 import { axSlides } from "@/lib/ax-slides";
-import { breadcrumbJsonLd, courseJsonLd, pageMeta } from "@/lib/seo";
+import { REPO_URL, breadcrumbJsonLd, courseJsonLd, pageMeta } from "@/lib/seo";
 import "./study.css";
 
 export const metadata: Metadata = pageMeta({
@@ -47,7 +47,7 @@ export default function Ax() {
         <a className="ax-pillar-card" href="#projects">
           <span className="ax-pillar-tag"><PlayCircle aria-hidden />PART 2 · 실무 · 실습</span>
           <strong>브라우저 실습 &amp; 코드 랩</strong>
-          <p>이론에서 배운 개념을 코드 없이 브라우저 시뮬레이터로 연습하고, 개발자는 GitHub 코드 랩(<code>labs/</code> · 80 tests)으로 직접 구현해요.</p>
+          <p>이론에서 배운 개념을 코드 없이 브라우저 시뮬레이터로 연습하고, 개발자는 GitHub 코드 랩(<code>labs/</code> · 105 tests)과 <code>skills/</code>·<code>capstone/</code>(33 tests)로 직접 구현해요.</p>
         </a>
       </div>
 
@@ -93,7 +93,7 @@ export default function Ax() {
 
       <section className="sec" id="projects">
         <SecHead title="PART 2 · 실무 · 실습 (이론 적용 연습)" />
-        <p className="ax-note">코드 설치 없이 브라우저에서 바로 실습하는 3개 업무 프로젝트와 아키텍처 설계 시뮬레이터예요.</p>
+        <p className="ax-note">코드 설치 없이 브라우저에서 바로 실습하는 3개 업무 프로젝트, 아키텍처 설계 시뮬레이터, 한국형 AX 문서·공공 API 워크벤치 체험이에요.</p>
         <nav className="rows" aria-label="AX 프로젝트">
           {projects.map((p, i) => (
             <Link className="row" key={p.slug} href={`/ax/projects/${p.slug}/`}>
@@ -120,15 +120,21 @@ export default function Ax() {
         <div className="ax-code-labs" id="code-labs">
           <div className="ax-code-labs-head">
             <span className="ax-pillar-tag"><Code2 aria-hidden />개발자용 코드 구현 실습</span>
-            <h3>GitHub 코드 랩 (<code>labs/01</code> ~ <code>labs/10</code>)</h3>
+            <h3>
+              GitHub 코드 랩 (
+              <a href={`${REPO_URL}/tree/main/labs`} target="_blank" rel="noopener"><code>labs/01</code> ~ <code>labs/10</code></a>
+              ) ·{" "}
+              <a href={`${REPO_URL}/tree/main/skills`} target="_blank" rel="noopener"><code>skills/</code></a> ·{" "}
+              <a href={`${REPO_URL}/tree/main/capstone`} target="_blank" rel="noopener"><code>capstone/</code></a>
+            </h3>
             <p>
-              10개 이론 강의를 Python 표준 라이브러리와 <code>pytest</code>(80개 테스트)로 직접 구현해 볼 수 있어요.
+              10개 이론 강의를 Python 표준 라이브러리와 <code>pytest</code>로 직접 구현하고, 한국형 AX 스킬 팩과 FastAPI DocOps 캡스톤 서비스까지 로컬에서 검증해 볼 수 있어요.
               기본 <code>mock</code> 모드를 제공해 API 키나 GPU 없이도 모든 테스트와 Eval 게이트를 통과시켜 볼 수 있습니다.
             </p>
           </div>
-          <pre className="ax-code-cmd"><code>{`cd labs
-pytest                          # 10개 랩 레퍼런스 구현 검증 (80 passed)
-AX_LAB_TARGET=starter pytest    # 직접 TODO 구현하며 테스트 통과하기`}</code></pre>
+          <pre className="ax-code-cmd"><code>{`cd labs && pytest                  # 10개 랩 레퍼런스 구현 검증
+AX_LAB_TARGET=starter pytest       # 직접 TODO 구현하며 테스트 통과하기
+cd .. && pytest skills/tests capstone/tests`}</code></pre>
         </div>
       </section>
     </div>

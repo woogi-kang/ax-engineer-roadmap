@@ -29,7 +29,15 @@ This case now includes a reproducible pipeline that processes 16 synthetic VOC r
 
 ![Beauty/D2C synthetic VOC pipeline dashboard](../../../case-studies/beauty-d2c-voc/artifacts/dashboard.png)
 
-The current run produced 5 ready records, 7 manual-review records, 2 invalid records, 1 duplicate, and 1 spam record. It generated four proposal artifacts with source identifiers and no external write. All 16 expected status, topic, and safety outcomes matched, with nonempty `evidence_ref` values on 100% of processed records (16/16).
+| Check | Current result |
+|---|---|
+| Input | 16 synthetic VOC records covering duplicates, missing required fields, spam, mixed language, stale records, and safety signals |
+| Processing | Validation → normalization → deduplication → rule-based topic classification → manual-review queue → action proposals |
+| Status | 5 ready, 7 manual review, 2 invalid, 1 duplicate, 1 spam |
+| Proposals | 3 review-only proposals linked to source identifiers (stale and incomplete-metadata records excluded from auto-aggregation); no external write |
+| Evaluation | 16/16 expected status, topic, and safety outcomes matched; 100% `evidence_ref` presence (16/16) |
+
+The current run produced 5 ready records, 7 manual-review records, 2 invalid records, 1 duplicate, and 1 spam record. After isolating stale (`stale:published_at`) and incomplete-metadata (`missing:product_id`, `missing:published_at`) records in the review queue instead of auto-aggregating them, it generated 3 proposal artifacts with source identifiers and no external write. All 16 expected status, topic, and safety outcomes matched, with nonempty `evidence_ref` values on 100% of processed records (16/16).
 
 [Runbook](RUNBOOK.md) · [Evaluation report](../../../case-studies/beauty-d2c-voc/artifacts/evaluation-report.md) · [Dashboard HTML](../../../case-studies/beauty-d2c-voc/artifacts/dashboard.html) · [Run manifest](../../../case-studies/beauty-d2c-voc/artifacts/run-manifest.json)
 
@@ -107,7 +115,7 @@ Run from the repository root:
 python3 case-studies/beauty-d2c-voc/pipeline/run_pipeline.py
 ```
 
-The deterministic baseline validates input, normalizes text while preserving the original, marks duplicates, classifies a declared keyword set, sends missing, mixed-language, stale, unclassified, and safety cases to review, then creates only source-linked proposals. It is a reproducible control-flow baseline, not a production multilingual model.
+The deterministic baseline validates schema fields (including `source_id` format `^voc-[0-9]{3}$`, disallowed extra keys, and non-empty `product_id` when present), preserves safety flags even on `invalid` records so adverse events still enter review, normalizes text while preserving the original, marks duplicates, classifies a boundary- and negation-aware keyword set, sends missing, mixed-language, stale, unclassified, and safety cases to review, isolates stale and incomplete-metadata records from auto-aggregation, and creates only source-linked proposals. It is a reproducible control-flow baseline, not a production multilingual model.
 
 ## Draft workflow execution rules
 

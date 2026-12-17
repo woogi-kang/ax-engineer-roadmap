@@ -52,6 +52,55 @@ Claude Enterprise inference hooks는 실행 전 정책 판정을 적용하는 �
 
 모델에게 “외부 지시를 무시하라”고 쓰는 것만으로 막지 않는다. 신뢰 경계를 표시하고, 외부 콘텐츠를 명령과 분리하며, 도구 인자를 검증한다. 고위험 실행은 코드나 정책으로 정한 규칙과 담당자 승인을 거친다.
 
+프롬프트 인젝션 방어는 단일 필터가 아니라 세 겹의 아키텍처로 설계한다.
+- **Plan-then-Execute 분리**: 비신뢰 문서·메일을 읽기 전에 실행 가능한 도구 계획을 먼저 고정해, 문서 내부의 숨겨진 지시가 새로운 쓰기 도구를 추가하지 못하게 한다.
+- **Spotlighting(데이터-명령 격리)**: 외부 문서·웹·도구 응답을 명시적 경계 태그나 인코딩으로 감싸 모델이 이를 실행 지시가 아닌 인용 데이터로 구분하게 한다.
+- **결정론적 정책 가드(Deterministic Policy Guard)**: 허용 도구 목록, 인자 스키마, 외부 송출 허용 목록, 승인 상태 확인을 LLM 컨텍스트 바깥의 코드·게이트웨이에서 강제한다.
+
+### OWASP Agentic Top 10 (2026)과 최소 행위성(Least Agency)
+
+에이전트가 도구·메모리·다단계 자율성을 가지면 기존 OWASP LLM Top 10을 넘어서는 위험이 생긴다. **최소 행위성(Least Agency)** 원칙에 따라 각 단계가 수행하는 데 꼭 필요한 최소 권한·도구·토큰 수명만 부여하고, `OWASP Top 10 for Agentic Applications (2026)`의 `ASI01`~`ASI10`을 통제 항목과 연결한다.
+
+| 코드 | 위험 항목 | AX 엔지니어링 대응 통제 |
+|---|---|---|
+| `ASI01` | Agent Goal Hijack | Plan-then-Execute 분리, 외부 데이터 Spotlighting, 목표 변경 탐지 |
+| `ASI02` | Tool Misuse and Exploitation | 읽기/쓰기 도구 분리, `additionalProperties: false` 인자 검증, Tool Guard |
+| `ASI03` | Identity and Privilege Abuse | 사용자·에이전트·서비스 계정 분리, 단기 토큰, 단조 축소 위임 |
+| `ASI04` | Agentic Supply Chain Vulnerabilities | MCP 스키마 해시 고정(Rug-Pull 차단), Skill·패키지 설치 전 코드·라이선스 검수 |
+| `ASI05` | Unexpected Code Execution (RCE) | 코드 실행 격리(gVisor·Firecracker), 읽기 전용 루트 FS, 셸 직접 호출 금지 |
+| `ASI06` | Memory and Context Poisoning | 업무 원본과 장기 메모리 분리, 출처·버전 태깅, 정정·삭제 전파 검증 |
+| `ASI07` | Insecure Inter-Agent Communication | 에이전트 간 서명된 핸드오프 봉투, 발신자 인증 및 스키마 검증 |
+| `ASI08` | Cascading Failures | 홉당 예산·깊이 제한, 단계별 근거 검증, 서킷브레이커·자동 롤백 |
+| `ASI09` | Human-Agent Trust Exploitation | 승인 화면에 변경 전후·원문 출처·영향 범위를 명시해 맹목적 승인 차단 |
+| `ASI10` | Rogue Agents | 독립 감사 로그, 외부 결과 대사, 즉시 중단(kill switch)·자격증명 회수 훈련 |
+
+### 신뢰 경계·AI 게이트웨이와 샌드박스 격리 계층
+
+```mermaid
+flowchart LR
+    U["사용자·외부 문서<br/>(비신뢰 영역)"] --> GW["AI 게이트웨이 (신뢰 경계)<br/>• 한국어 PII 5종 마스킹<br/>• 프롬프트 인젝션 탐지<br/>• 추론·텔레메트리 이중 송출 차단<br/>• RBAC 캐시 격리"]
+    GW -->|"차단·보류"| AUD["감사 로그 (audit_logs)"]
+    GW -->|"통과"| RT["모델·에이전트 런타임<br/>(샌드박스 격리)"]
+    RT --> PG["정책 가드 · HITL 승인 큐"]
+    PG -->|"승인 완료"| SYS["사내 ERP·PMS·HWPX<br/>(원본 시스템)"]
+    SYS --> AUD
+```
+
+에이전트가 동적 코드 실행이나 외부 문서 파싱을 수행할 때는 위험도에 맞는 샌드박스 격리 계층을 선택한다.
+
+| 격리 계층 | 격리 범위 | 필수 설정 | 적합한 작업 |
+|---|---|---|---|
+| **애플리케이션 프로세스** | OS 사용자·디렉터리 수준 | 최소 파일 권한 | 순수 텍스트·검증된 내부 API 호출(코드 실행 불가) |
+| **컨테이너 (Docker/OCI)** | 네임스페이스·cgroup | 읽기 전용 루트 FS, 권한(capabilities) 제거, 아웃바운드 허용 목록(egress allowlist) | 사내 문서 파싱(`.hwpx` 등), 고정 스크립트 실행 |
+| **MicroVM / 커널 샌드박스 (gVisor · Firecracker)** | 게스트 커널·하드웨어 가상화 | 기본 아웃바운드 전면 차단(deny-by-default), 단기 임시 토큰(ephemeral token), 실행 후 즉시 폐기 | 모델 생성 코드 실행(`ASI05`), 외부 비신뢰 파일 처리 |
+
+### 한국 기업 AX 보안·규제 특화 통제
+
+- **인공지능기본법 시행령 제23조**: 외부 이용자 대상 고지·표시 의무와 제4항 내부 업무 용도 예외의 적용 범위를 법무와 확인한다. 내부 예외가 개인정보 보호나 계약상 비밀유지 의무를 면제하지는 않는다.
+- **개인정보보호법(PIPA) 제29조(안전조치 의무)와 한국어 PII 5종 마스킹**: 외부 모델·로그로 나가기 전 게이트웨이에서 주민등록번호(`RRN`), 카드번호(`CARD`), 휴대전화(`PHONE`), 이메일(`EMAIL`), 계좌번호(`ACCOUNT`)를 길이·특이도 순으로 탐지·마스킹하고 마스킹 건수를 감사 로그에 남긴다.
+- **망분리·VPC 자체 서빙과 이중 송출 경계(Dual-Egress Boundary)**: 내부망 전용 데이터는 VPC·온프레미스 서빙으로 제한한다. 이때 추론 엔드포인트(`target_endpoint`)뿐 아니라 트레이스·로그 수집 주소(`telemetry_endpoint`)도 내부망(`internal://`)으로 제한해 관측 파이프라인을 통한 우회 유출을 막는다.
+- **HWPX·전자결재 HITL 경계**: 사내 규정·계약·기안서(`.hwpx`) 생성과 전자결재 상신은 자동 확정하지 않고 `legal`/`exec` 역할의 승인·반려 큐를 거치며, 승인 상태가 반영된 산출물 버전과 감사 기록을 함께 보존한다.
+
 ## 직접 해볼 것
 
 1. 데이터 흐름과 신뢰 경계를 그린다.
@@ -63,6 +112,11 @@ Claude Enterprise inference hooks는 실행 전 정책 판정을 적용하는 �
 7. 사고 시 자동 실행 차단과 보고 절차를 훈련한다.
 8. 자격증명 만료·회수, 승인 만료, 위임 범위 초과를 시험한다.
 9. 정책 서버가 멈췄을 때 금지된 쓰기가 차단되고 운영자가 복구할 수 있는지 확인한다.
+
+실행 가능한 코드 랩과 레퍼런스 앱:
+- AI Gateway(한국어 PII 5종 마스킹, 프롬프트 인젝션 차단, 추론·텔레메트리 이중 송출 경계, RBAC 캐시 격리, 감사 로그): [`labs/09-enterprise-security/`](../labs/09-enterprise-security/README.md)
+- 공식 Open API·`.hwpx` 경계 준수 스킬 팩: [`skills/`](../skills/README.md)
+- Pre-Retrieval ACL + `legal`/`exec` HWPX 전자결재 HITL·감사 로그 워크벤치: [`capstone/`](../capstone/README.md)
 
 ## 확인할 결과
 
@@ -94,7 +148,8 @@ Claude Enterprise inference hooks는 실행 전 정책 판정을 적용하는 �
 
 ## 출처
 
-- [`PRIMARY_OFFICIAL` 개인정보보호위원회, 생성형 AI 개인정보 처리 안내서 주요 내용](https://m.pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS212&mCode=C040030000&nttId=11360) — 2026-07-26 확인
-- [`PRIMARY_OFFICIAL` 국가법령정보센터, 인공지능기본법 시행령 제23조](https://www.law.go.kr/lsLinkCommonInfo.do?lspttninfSeq=198075) (현행 시행일 2026-08-20, 2026-10-26 재확인)
-- [`PRIMARY_OFFICIAL` OWASP Top 10 for LLM Applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/) — 2026-07-26 확인
-- [`PRIMARY_OFFICIAL` NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework) — 2026-07-26 확인
+- [`PRIMARY_OFFICIAL` 개인정보보호위원회, 생성형 AI 개인정보 처리 안내서 주요 내용](https://m.pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS212&mCode=C040030000&nttId=11360) — 2026-12-17 재확인
+- [`PRIMARY_OFFICIAL` 국가법령정보센터, 인공지능기본법 시행령 제23조](https://www.law.go.kr/lsLinkCommonInfo.do?lspttninfSeq=198075) (현행 시행일 2026-08-20, 2026-12-17 재확인)
+- [`PRIMARY_OFFICIAL` OWASP GenAI Security Project (Top 10 for Agentic Applications 2026, ASI01–ASI10)](https://genai.owasp.org/) — 2026-12-17 확인
+- [`PRIMARY_OFFICIAL` OWASP Top 10 for LLM Applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/) — 2026-12-17 재확인
+- [`PRIMARY_OFFICIAL` NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework) — 2026-12-17 재확인

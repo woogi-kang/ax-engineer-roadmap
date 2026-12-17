@@ -27,11 +27,52 @@ Offline evaluation supports fast pre-change comparison. Production evaluation re
 
 ### Final state and repeated runs
 
-Judge completion claims separately from actual workflow results. For a booking task, check the reservation and duplicates in the source system as well as the response. Run each case repeatedly and retain trial counts, successes, critical failures, and cost and latency distributions. Distinguish the proportion of cases that succeed at least once across repeated trials from the proportion that succeed on every trial. [Anthropic's agent evaluation guide](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) explains these distinctions (published 2026-01-09; checked 2026-10-26).
+Judge completion claims separately from actual workflow results. For a booking task, check the reservation and duplicates in the source system as well as the response. Run each case repeatedly and retain trial counts, successes, critical failures, and cost and latency distributions. Keep statistical metrics and error-rate denominators explicit:
+
+- **`pass@k` vs `pass^k`**: `pass@k` measures the probability that at least one of `k` trials succeeds (capability ceiling), whereas `pass^k` measures the probability that **every** one of `k` trials succeeds (production reliability). Even at 90% single-trial accuracy, `pass^5` drops to ~59%. Never mix these two numbers. [Anthropic's agent evaluation guide](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) explains these distinctions (published 2026-01-09; rechecked 2026-12-17).
+- **Explicit denominator (`false_auto_guide_rate`)**: Compute false auto-guide rate over **auto-guided tickets (`true_auto_guide + false_auto_guide`)**, not over all tickets. At 30% auto-coverage, dividing by total tickets understates customer-facing misguidance risk by more than 3×.
 
 For independent trials, restore the same initial data before each attempt and isolate prior records, caches, and external changes. Keep duplicate-request and reconnection tests as separate scenarios that deliberately retain state.
 
 Choose repetition counts and samples for the workflow's risk and cost. First verify that graders distinguish known correct and failed results, then retain per-case traces. Do not translate synthetic-data results into organizational productivity claims.
+
+### Golden vs Holdout governance and LLM-as-a-Judge calibration
+
+| Split | Purpose | Access and refresh rules |
+|---|---|---|
+| **Golden set** | Prompt, retrieval, and tool iteration plus fast dev regression | Visible to implementers; balanced across normal, edge, failure, and adversarial cases |
+| **Holdout set** | Final pre-release gate adjudication | Held out during tuning; refreshed periodically with newly discovered production failures under version control |
+
+When using an LLM-as-a-Judge as an auxiliary scorer, calibrate it against human judgment before trusting its output:
+- **Inter-rater agreement**: Compare against a double-annotated human sample (at least 30–50 cases) and verify **Cohen's κ ≥ 0.75** before enabling the judge in CI.
+- **Bias mitigation**: Flip A/B order in pairwise comparisons to catch position bias, control verbosity bias explicitly in the rubric, and separate judge and generator model families when feasible to limit self-preference.
+
+### CI release gates and evaluation harnesses
+
+Encode hard failure blocks alongside latency and coverage thresholds in CI rather than relying on a single average score:
+
+```yaml
+release_gate:
+  dataset_split: holdout
+  version: ax-desk-holdout-v1.2
+  thresholds:
+    max_false_auto_guide: 0        # Hard gate: zero false auto-guides allowed
+    min_auto_coverage: 0.30        # True auto-guide share of total volume
+    min_schema_compliance: 0.98    # JSON Schema validity rate
+    min_evidence_grounding: 1.00   # Verbatim source-evidence match rate
+    max_fallback_rate: 0.05        # Cap on parse/timeout fallbacks
+    max_p95_latency_ms: 1500       # p95 latency ceiling
+    min_pass_pow_3: 0.95           # All-3-of-3 trial consistency
+```
+
+OpenAI's hosted Evals platform shut down on `2026-11-30`, and the legacy `openai/evals` repository alone no longer reflects modern agent and CI evaluation workflows. Select actively maintained open-source harnesses by use case:
+
+| Harness | Strengths | Primary fit |
+|---|---|---|
+| **Promptfoo** | Declarative YAML regression suites, red-teaming, CI gate checks | PR regression blocking for prompt, model, and tool changes |
+| **UK AISI Inspect AI** | Multi-step agent sandboxes, tool execution, repeated-trial evals | Agent loops, authority, security, and recovery scenarios |
+| **DeepEval** | `pytest` integration and RAG faithfulness/schema assertions | Python backend and RAG pipeline unit/CI tests |
+| **Langfuse** | Production trace capture → failure curation → offline dataset replay | Closing the loop between production ops (P4) and offline regressions |
 
 ### What makes a version?
 
@@ -47,6 +88,10 @@ Record model, API, SDK, prompt, tool, execution-code (harness), context-policy, 
 6. Review disagreements and revise the rubric.
 7. Turn production failures into reproducible cases.
 8. Repeat runs with lost constraints after compaction, expired approval, disconnection, partial success, and cancellation requests. Record final state and human correction time.
+
+Runnable repository code labs and eval runner:
+- Golden/Holdout split, structured output and source-grounding verification, 3-mode provider eval: [`labs/04-llm-engineering-eval/`](../../labs/04-llm-engineering-eval/README.md)
+- Explicit-denominator `false_auto_guide_rate` and `ReleaseGate` reference implementation: [`labs/shared/eval_runner.py`](../../labs/shared/eval_runner.py)
 
 ## Evidence
 
@@ -77,6 +122,7 @@ Record model, API, SDK, prompt, tool, execution-code (harness), context-policy, 
 
 ## Sources
 
-- [`PRIMARY_REPOSITORY` OpenAI Evals](https://github.com/openai/evals) — verified 2026-07-26
-- [`PRIMARY_OFFICIAL` NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework) — verified 2026-07-26
+- [`PRIMARY_OFFICIAL` Anthropic, Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) (published 2026-01-09; rechecked 2026-12-17)
+- [`PRIMARY_REPOSITORY` Promptfoo](https://github.com/promptfoo/promptfoo) · [UK AISI Inspect AI](https://github.com/UKGovernmentBEIS/inspect_ai) · [DeepEval](https://github.com/confident-ai/deepeval) · [Langfuse](https://github.com/langfuse/langfuse) (verified 2026-12-17; replacing legacy `openai/evals` after the `2026-11-30` shutdown of OpenAI's hosted Evals platform)
+- [`PRIMARY_OFFICIAL` NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework) (rechecked 2026-12-17)
 - [`PRIMARY_REPOSITORY` AI Agents evaluation content](https://github.com/nilbuild/developer-roadmap/tree/master/roadmaps/ai-agents/content)

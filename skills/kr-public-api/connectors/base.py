@@ -1,12 +1,99 @@
-"""Base abstractions for Korean public Open API connectors."""
+"""Base abstractions and HTTP diagnostics for Korean public Open API connectors."""
 
 from __future__ import annotations
 
+import json
 import os
+import re
+import urllib.error
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
 from abc import ABC, abstractmethod
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 from typing import Any
+
+_PERCENT_ENCODED_RE = re.compile(r"%[0-9A-Fa-f]{2}")
+
+
+def normalize_service_key(raw_key: str) -> str:
+    """Decode a percent-encoded data.go.kr service key once so urlencode never double-encodes it."""
+    cleaned = raw_key.strip()
+    if _PERCENT_ENCODED_RE.search(cleaned):
+        return urllib.parse.unquote(cleaned)
+    return cleaned
+
+
+def extract_xml_error_detail(body: str) -> str | None:
+    """Return a concise diagnostic string if an API response body is XML instead of JSON."""
+    stripped = body.lstrip()
+    if not stripped.startswith("<"):
+        return None
+    try:
+        root = ET.fromstring(stripped)
+    except ET.ParseError:
+        return stripped[:240]
+
+    interest = (
+        "returnAuthMsg",
+        "errMsg",
+        "returnReasonCode",
+        "resultMsg",
+        "resultCode",
+        "message",
+    )
+    found: dict[str, str] = {}
+    for elem in root.iter():
+        local = elem.tag.rsplit("}", 1)[1] if "}" in elem.tag else elem.tag
+        if local in interest and elem.text and elem.text.strip():
+            found.setdefault(local, elem.text.strip())
+    if found:
+        return " / ".join(f"{k}={v}" for k, v in found.items())
+    root_name = root.tag.rsplit("}", 1)[1] if "}" in root.tag else root.tag
+    return f"XML response <{root_name}>"
+
+
+def fetch_json_response(
+    req: urllib.request.Request,
+    *,
+    provider_name: str,
+    timeout: int = 10,
+) -> Any:
+    """Execute a live Open API HTTP request and decode JSON with clear RuntimeError diagnostics."""
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            raw_bytes = resp.read()
+    except urllib.error.HTTPError as exc:
+        err_body = ""
+        try:
+            err_body = exc.read().decode("utf-8", errors="replace")[:400]
+        except Exception:
+            err_body = ""
+        xml_detail = extract_xml_error_detail(err_body)
+        detail = xml_detail or err_body.strip() or str(exc.reason)
+        raise RuntimeError(
+            f"{provider_name} Open API HTTP {exc.code} 오류: {detail}"
+        ) from exc
+    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        raise RuntimeError(
+            f"{provider_name} Open API 네트워크 호출 실패: {exc}"
+        ) from exc
+
+    text = raw_bytes.decode("utf-8", errors="replace")
+    xml_detail = extract_xml_error_detail(text)
+    if xml_detail is not None:
+        raise RuntimeError(
+            f"{provider_name} Open API XML 오류 응답: {xml_detail}"
+        )
+
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError as exc:
+        snippet = text.strip()[:200]
+        raise RuntimeError(
+            f"{provider_name} Open API JSON 응답 파싱 실패: {exc} (응답 일부: {snippet})"
+        ) from exc
 
 
 @dataclass

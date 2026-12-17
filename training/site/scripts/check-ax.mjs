@@ -2,10 +2,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
+import { parse, serialize } from "parse5";
 
 const { lessons, projects, advanced } = createRequire(import.meta.url)("../lib/ax.ts");
 const out = path.resolve(import.meta.dirname, "../out");
-const pages = new Set(["/cases/", "/roadmap/", "/tips/", "/ax/", "/ax/lab/"]);
+const pages = new Set(["/cases/", "/roadmap/", "/tips/", "/ax/", "/ax/lab/", "/ax/workbench/"]);
 const errors = new Set();
 const origin = "https://site.invalid";
 let links = 0;
@@ -43,8 +44,19 @@ function target(urlPath) {
 
 // Next의 직렬화 데이터에 같은 문자열이 있어도 화면에 실제로 그린 요소만 확인해요.
 const cache = new Map();
+function stripNonRendered(node) {
+  if (!node.childNodes) return;
+  node.childNodes = node.childNodes.filter(
+    (child) => child.nodeName !== "script" && child.nodeName !== "#comment"
+  );
+  for (const child of node.childNodes) stripNonRendered(child);
+}
 function html(file) {
-  if (!cache.has(file)) cache.set(file, fs.readFileSync(file, "utf8").replace(/<script\b[^>]*>[\s\S]*?<\/script>|<!--[\s\S]*?-->/gi, ""));
+  if (!cache.has(file)) {
+    const doc = parse(fs.readFileSync(file, "utf8"));
+    stripNonRendered(doc);
+    cache.set(file, serialize(doc));
+  }
   return cache.get(file);
 }
 

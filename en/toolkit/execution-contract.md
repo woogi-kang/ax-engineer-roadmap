@@ -157,3 +157,19 @@ Mark whether failed-attempt and retry costs are included in model, tool, and inf
 | Improve |  |
 | Maintain |  |
 | Stop |  |
+
+## Worked example (AX Desk returns and exchanges simulation)
+
+This condensed example is filled in for the repository's [`labs/`](../../labs/README.md) (`AX Desk v0.1`→`v1.0`, 60 synthetic tickets, local SQLite). It illustrates sandbox-level specification only and does not claim production approval or business impact.
+
+| Section | Filled content (verification state: sandbox-tested) |
+|---|---|
+| Document & owners | `ax-desk-return-assist-v0.8` (Process owner: CS Ops Lead; Technical operator: AX Engineer; Approver: CS Team Lead) |
+| Inputs & source requery | Ticket text + order ID (e.g., `O-17`); requery live order and pickup state in SQLite before any write; mask 5 Korean PII types (`RRN`, `CARD`, `PHONE`, `EMAIL`, `ACCOUNT`) at the gateway |
+| Outputs & completion | JSON Schema `ax-desk-triage-v1` (`auto_guide`/`human_review`, verbatim `evidence_quote`, `policy_id`); return creation counts as complete only when receipt ID (`B-71`) is persisted |
+| Evaluation gate | On Holdout split: `false_auto_guide = 0`, `auto_coverage >= 30%`, `schema_compliance >= 98%`, `evidence_grounding = 100%`, `fallback_rate <= 5%` ([`eval_runner.py`](../../labs/shared/eval_runner.py)) |
+| Permissions & autonomy | Initial `A3` (read-only MCP `list_returns`/`get_pickup_status` + human approval queue before return creation); instant refund payouts are `prohibited` |
+| Approval, TTL & outage | Bind approval to `action_key` + `request_version`, 15-minute TTL; require re-approval on payload change; fail-closed on policy/gateway outages |
+| Records & recovery | OTel spans (`gen_ai.*` + `ax.workflow_id`), idempotency key (`K1→B-71`) prevents duplicate returns, compensating transaction (`COMP-...`) and `IncidentMemo` on downstream failure |
+| Unit cost (estimate) | Synthetic 1,000-ticket estimate: `$3.80` model/infra (including retries) + human review/rework minutes tracked separately; actual labor rate marked `UNKNOWN` until organizational pilot |
+| Operating decision | **Maintain**: `FAGR = 0%`, `p95 <= 1.5s`, error rate `< 1%` / **Stop**: disable feature flag and roll back immediately on any `FAGR > 0%`, privilege violation, or ledger mismatch |

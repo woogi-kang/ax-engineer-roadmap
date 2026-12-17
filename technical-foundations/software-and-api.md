@@ -44,9 +44,74 @@ MCP 연결이 있어도 필요한 업무 기능이나 권한을 제공하는지�
 
 ### API·SDK 변경
 
-모델 이름이 같아도 API 버전, SDK, 도구 스키마가 달라지면 요청이나 인증 처리에 영향을 줄 수 있다. 예를 들어 Claude API `2026-10-21`은 sampling 인자를 제거했고 해당 SDK 주요 버전은 인증 헤더와 일부 컨텍스트 압축 방식도 바꿨다. 이 예시는 모든 공급자의 공통 규칙이 아니다. [공식 이전 가이드](https://platform.claude.com/docs/en/api/migration-2026-10-21) (API 버전일 2026-10-21, 확인일 2026-10-26).
+모델 이름이 같아도 API 버전, SDK, 도구 스키마가 달라지면 요청이나 인증 처리가 즉시 깨질 수 있다. 예를 들어 Claude API `2026-10-21`과 대응하는 주요 SDK 버전에서는 다음 두 가지 호환성 파괴(breaking change)가 발생한다.
 
-사용 중인 모델·API·SDK·도구 버전을 고정해 기준선을 남긴다. 변경 뒤에는 정상 응답뿐 아니라 인증 거부, 입력 오류, 타임아웃, 부분 성공도 비교한다. 공급자별 파라미터를 지원 여부 확인 없이 공통 요청에 넣지 않는다.
+- **Sampling 파라미터 제거 (`HTTP 400 Bad Request`)**: `temperature`, `top_p`, `top_k`를 기본값(예: `temperature: 1.0`)으로라도 요청 본문에 포함하면 Messages API, 토큰 카운팅, Message Batches 모두 `400 Bad Request`를 반환한다. 요청 페이로드에서 해당 필드를 완전히 제거해야 한다.
+- **인증 헤더 전환 (`X-Api-Key` → `Authorization: Bearer`)**: 주요 SDK(Python v2+, TypeScript v1+) 기본 인증 헤더가 `Authorization: Bearer <key>`로 바뀌었다. 공급자 엔드포인트가 양쪽을 허용하더라도 `X-Api-Key`만 기대하는 사내 API 게이트웨이, 프록시, 로그 마스커가 요청을 차단하거나 키를 마스킹하지 못할 수 있다.
+
+이 예시는 특정 공급자의 변경이며 모든 공급자의 공통 규칙이 아니다. [공식 이전 가이드](https://platform.claude.com/docs/en/api/migration-2026-10-21) (API 버전일 2026-10-21, 재확인일 2026-12-17).
+
+사용 중인 모델·API·SDK·도구 버전을 고정해 기준선을 남긴다. 변경 뒤에는 정상 응답뿐 아니라 인증 거부, 입력 오류(`400`), 타임아웃, 부분 성공, 게이트웨이 마스킹까지 함께 비교한다. 공급자별 파라미터를 지원 여부 확인 없이 공통 요청에 넣지 않는다.
+
+### 멱등 쓰기 계약과 재시도·DLQ 아키텍처
+
+스케줄러와 웹훅이 동시에 같은 업무를 트리거하거나 네트워크 타임아웃 뒤 재시도할 때, 멱등성(idempotency)과 버전 가드가 없으면 중복 정산·중복 발송·역행 덮어쓰기가 발생한다.
+
+```mermaid
+sequenceDiagram
+    participant T as 트리거 (스케줄/웹훅)
+    participant P as 파이프라인
+    participant DB as 상태 저장소 (SQLite/RDB)
+    participant DLQ as 격리 큐 (dlq_events)
+
+    T->>P: 배치 요청 (idempotency_key, revision)
+    P->>DB: settlement_runs 조회 (idempotency_key)
+    alt 이미 PUBLISHED
+        DB-->>P: 캐시된 결과 반환
+        P-->>T: from_cache=true (외부 쓰기 생략)
+    else 신규 요청
+        P->>P: 마감 여부·건수·충돌 중복·원장 총액 대조
+        alt 충돌 중복 또는 원장 불일치
+            P->>DLQ: 실패 원인·상세 기록 후 중단
+            P-->>T: FAILED_DLQ (운영자 검토)
+        else 검증 통과
+            P->>DB: 원자적 트랜잭션 (settlement_runs + ON CONFLICT revision 가드)
+            DB-->>P: 반영 완료
+            P-->>T: PUBLISHED
+        end
+    end
+```
+
+외부 쓰기 요청에는 최소한 아래 형태의 멱등 봉투(envelope)를 부여한다.
+
+```json
+{
+  "idempotency_key": "2026-12-17:rev2",
+  "workflow_id": "ax-desk-settlement",
+  "target_date": "2026-12-17",
+  "revision": 2,
+  "approved_version": 2,
+  "payload_sha256": "e3b0c44298fc1c149afbf4c8996fb924",
+  "attempt": 1
+}
+```
+
+늦게 도착한 이전 버전(`rev1`)이 최신 버전(`rev2`)을 덮어쓰지 못하도록 저장소 수준에서 버전 가드(`WHERE excluded.revision >= ...`)를 강제한다.
+
+```sql
+INSERT INTO published_reports (
+    report_date, revision, idempotency_key, payload_json, updated_at
+) VALUES (?, ?, ?, ?, ?)
+ON CONFLICT(report_date) DO UPDATE SET
+    revision = excluded.revision,
+    idempotency_key = excluded.idempotency_key,
+    payload_json = excluded.payload_json,
+    updated_at = excluded.updated_at
+WHERE excluded.revision >= published_reports.revision;
+```
+
+- **재시도 허용**: 일시적 네트워크 타임아웃(`503`, `429`), 읽기 조회, 또는 동일 `idempotency_key`로 부작용 중복이 차단된 쓰기만 지수 백오프(exponential backoff + jitter)로 재시도한다.
+- **즉시 격리(DLQ)**: 동일 주문 ID에 금액·상태가 서로 다른 충돌 중복, 원장 합계 불일치, `400/403` 계약 오류는 재시도해도 해결되지 않으므로 즉시 `dlq_events`에 격리하고 담당자에게 넘긴다.
 
 ### 직접 구축과 기존 SaaS
 
@@ -64,6 +129,10 @@ MCP 연결이 있어도 필요한 업무 기능이나 권한을 제공하는지�
 8. 화면 자동화를 택했다면 로그인 만료·UI 변경·잘못된 대상 선택·중복 제출을 시험한다.
 
 선택한 연결 방식의 동작과 실패를 검증한다. API·MCP·화면 조작을 모두 구현할 필요는 없다. 사용하지 않는 방식의 전용 항목은 선택 근거와 함께 `해당 없음`으로 남기되 권한·승인·결과 확인·복구 기준은 그대로 적용한다.
+
+실행 가능한 코드 랩과 레퍼런스 앱:
+- SQLite 멱등 정산 파이프라인, 마감 보류, 충돌 중복 DLQ 격리, 원장 대조: [`labs/03-reliable-automation/`](../labs/03-reliable-automation/README.md)
+- FastAPI + SQLite + HWPX 변환 어댑터·감사 로그 통합 레퍼런스: [`capstone/`](../capstone/README.md)
 
 ## 확인할 결과
 
@@ -92,4 +161,5 @@ MCP 연결이 있어도 필요한 업무 기능이나 권한을 제공하는지�
 ## 출처
 
 - [`PRIMARY_OFFICIAL` MDN, HTTP overview](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview)
+- [`PRIMARY_OFFICIAL` Claude API, Migration guide 2026-10-21](https://platform.claude.com/docs/en/api/migration-2026-10-21) (API 버전일 2026-10-21, 2026-12-17 재확인)
 - [`PRIMARY_REPOSITORY` roadmap.sh AI Agents, backend·REST API prerequisites](https://github.com/nilbuild/developer-roadmap/tree/master/roadmaps/ai-agents/content)

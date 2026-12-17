@@ -1,24 +1,23 @@
-# 이용 조건과 라이선스 / Licensing
+# 라이선스와 제3자 고지 / Licensing and Third-Party Notices
 
-이 저장소의 파일은 용도에 따라 이용 조건이 다릅니다. [웹사이트](https://axroadmap.com/)에서 강의를 무료로 볼 수 있습니다.
+이 저장소의 자체 제작 코드, 문서, 연구 자료, 실습 랩, 스킬, 캡스톤 서비스, 웹사이트, 강의 교안·슬라이드·PDF·퀴즈·예제·실습 데이터는 모두 [MIT 라이선스](LICENSE)로 공개합니다.
 
-| 범위 | 적용 조건 |
+| 범위 | 적용 라이선스 |
 | --- | --- |
-| 기존 AX Engineer Roadmap 문서, 연구 자료와 자체 개발 코드 | [MIT](LICENSE) |
+| AX Engineer Roadmap 문서, 연구 자료, 사례(`case-studies/`, `research/`, `en/` 등) | [MIT](LICENSE) |
 | `labs/`의 AX Desk 10단계 Python 코드 랩과 테스트 | [MIT](LICENSE) |
-| `training/site/`의 자체 개발 웹앱, 실습 엔진, 빌드와 검사 코드 | [MIT](LICENSE) |
-| `training/tools/`의 자체 개발 슬라이드 플레이어, 변환 및 검사 코드 | [MIT](LICENSE) |
-| `training/`의 교안, 슬라이드 원본과 결과물, PDF, 그림, 예제, 실습 데이터, 퀴즈 및 사이트에 포함된 수업 본문 | [교안 이용 조건](training/NOTICE.md) |
-| 외부 출처의 글꼴, 로고, 상표, 데이터, 라이브러리 | 각 권리자의 조건 |
+| `skills/`의 한국형 AX 스킬 팩과 `capstone/`의 AX DocOps 워크벤치 | [MIT](LICENSE) |
+| `training/site/`의 웹앱, 실습 엔진, 사이트 본문·퀴즈·빌드 및 검사 코드 | [MIT](LICENSE) |
+| `training/tools/`의 슬라이드 플레이어, PDF 변환 및 검사 도구 | [MIT](LICENSE) |
+| `training/`의 교안, 슬라이드 원본과 결과물(HTML·PDF), 자체 제작 그림, 예제, 실습 데이터, 퀴즈 | [MIT](LICENSE) |
+| 외부 출처의 글꼴, 아이콘, 로고, 상표, 데이터, 오픈 소스 라이브러리 | 각 권리자의 라이선스·약관 |
 
-사이트의 수업 본문과 예제는 `training/site/content/`와 `training/site/public/ax/`에 있어요. `training/site/lib/ax.ts`에 담긴 퀴즈와 해설에도 교안 이용 조건이 적용됩니다.
-
-직접 만든 수업에 실습 엔진을 쓰거나 고쳐서 배포할 수 있습니다. 이때 MIT 저작권 표시와 허가문을 함께 두세요. 엔진과 함께 제공하는 교안을 다시 배포하거나 상업적으로 이용하려면 별도 허락이 필요합니다. 파일 안에 별도 고지가 있으면 해당 고지를 따르세요.
+MIT 저작권 표시와 허가문을 유지하면 개인 학습, 수정, 번역, 재배포, 사내 교육, 상업적 이용, 자동화·AI 활용을 포함해 자유롭게 사용할 수 있습니다. 외부 출처 자산과 서드파티 라이브러리의 조건은 [training/NOTICE.md](training/NOTICE.md)와 [웹사이트 이용 안내](https://axroadmap.com/legal/#oss)를 확인하세요.
 
 ## English
 
-The [MIT license](LICENSE) covers the original roadmap and research, the `labs/` Python code labs and tests, the site's first-party application code and practice engines in `training/site/`, and the shared player, build and validation code in `training/tools/`. Keep the MIT copyright and permission notice with copies or substantial portions.
+All first-party software, documentation, research, and teaching materials in this repository are licensed under the [MIT License](LICENSE). This includes the bilingual roadmap and research docs, `case-studies/`, `labs/`, `skills/`, `capstone/`, the web platform and practice engines in `training/site/`, the slide player and build tools in `training/tools/`, and all first-party course materials in `training/` (slides, HTML/PDF exports, diagrams, worked examples, practice data, quizzes, and lesson text).
 
-[Course terms](training/NOTICE.md) apply to the teaching materials in `training/`, including lesson text embedded in the site, slide sources and exports, PDFs, artwork, worked examples, practice data, and quizzes. This includes lessons and examples in `training/site/content/` and `training/site/public/ax/`, and the quiz text in `training/site/lib/ax.ts`. Personal study is permitted. Redistribution or commercial use of these materials requires permission. You may use the MIT engines with your own lessons. Third-party assets, data, trademarks, dependencies and fonts retain their own terms.
+You may use, copy, modify, translate, redistribute, teach with, or build upon these materials—including for commercial and automated/AI workflows—provided you retain the MIT copyright and permission notice. Third-party fonts, icons, logos, trademarks, datasets, and dependencies retain their own licenses and terms (see [training/NOTICE.md](training/NOTICE.md) and [axroadmap.com/legal/#oss](https://axroadmap.com/legal/#oss)).
 
-Questions about course materials / 교안 이용 문의: [woogi@memoriz.net](mailto:woogi@memoriz.net)
+Contact / 문의: [woogi@memoriz.net](mailto:woogi@memoriz.net)

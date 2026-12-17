@@ -162,3 +162,55 @@ def test_bottleneck_analyzer_flags_maintenance_erasing_savings() -> None:
     assert rep.monthly_net_benefit_krw < 0
     assert rep.payback_months is None
     assert rep.bottleneck_warning == "maintenance_erases_savings"
+
+
+@pytest.mark.parametrize(
+    "bad_actor",
+    [
+        "",
+        "   ",
+        "system",
+        "bot",
+        "ai_bot",
+        "ai_reviewer",
+        "agent",
+        "support-agent",
+        "llm",
+        "gpt-4",
+        "claude-sonnet-4-5",
+        "gemini-2.5-flash",
+        "auto_approver",
+        "model-v2",
+        "12345",
+    ],
+)
+def test_state_machine_blocks_automated_and_model_actors_from_hitl(bad_actor: str) -> None:
+    sm = redesign.TicketStateMachine("T-HITL-DENY")
+    sm.transition(TicketState.TRIAGED, actor="system")
+    sm.transition(TicketState.PENDING_APPROVAL, actor="system")
+
+    with pytest.raises(redesign.ApprovalBoundaryError):
+        sm.transition(TicketState.APPROVED, actor=bad_actor, reason="attempt_bypass")
+    assert sm.state == TicketState.PENDING_APPROVAL
+
+
+def test_analyze_process_counts_approver_active_time_and_rejects_unknown_owner() -> None:
+    steps = [
+        ProcessStep("자동 집계", active_work_min=2.0, owner="system"),
+        ProcessStep("원본 대조", active_work_min=8.0, owner="human"),
+        ProcessStep("팀장 검토 및 승인", active_work_min=5.0, wait_min=10.0, owner="approver"),
+    ]
+    summary = redesign.analyze_process(steps)
+    assert summary.system_active_min == 2.0
+    assert summary.operator_active_min == 8.0
+    assert summary.approver_active_min == 5.0
+    assert summary.approval_wait_min == 10.0
+    assert summary.total_elapsed_min == 25.0
+
+    # Active approver review time must count toward human active effort in comparison
+    as_is = [ProcessStep("수동 집계", active_work_min=20.0, owner="human")]
+    rep = redesign.compare_as_is_to_be(as_is, steps)
+    assert rep.active_saved_min_per_run == 7.0  # 20 - (8 + 5)
+
+    with pytest.raises(ValueError, match="owner"):
+        redesign.analyze_process([ProcessStep("미확인 단계", active_work_min=3.0, owner="contractor")])

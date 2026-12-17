@@ -9,7 +9,7 @@
     "Keyword rules are a deterministic baseline, not a production multilingual classifier.",
     "Proposals are review artifacts and do not create or modify external work."
   ],
-  "proposal_count": 4,
+  "proposal_count": 3,
   "status_counts": {
     "duplicate": 1,
     "invalid": 2,

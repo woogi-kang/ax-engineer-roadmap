@@ -4,7 +4,7 @@
 
 # AX Engineer Roadmap
 
-[English](../README.md) · [한국어](../README.ko.md) · [Learning site in Korean](https://axroadmap.com/) · [Python Labs (10 Labs · 80 Tests)](../labs/README.md) · [Build the site](#build-the-learning-site) · [Contribute](CONTRIBUTING.md)
+[English](../README.md) · [한국어](../README.ko.md) · [Learning site in Korean](https://axroadmap.com/) · [Python Labs (`labs/`)](../labs/README.md) · [Korean AX Skills (`skills/`)](skills/README.md) · [DocOps Capstone (`capstone/`)](capstone/README.md) · [Build the site](#build-the-learning-site) · [Contribute](CONTRIBUTING.md)
 
 An **AX Engineer** identifies work AI can help with, integrates it into existing systems and evaluates the results. The engineer and the process owner decide which steps to automate and where people need to make decisions. AX stands for AI Transformation. Titles and responsibilities vary by organization.
 
@@ -16,7 +16,7 @@ This repository contains the learning platform, introductory programming lessons
 | What should I study next? | Browse the [course index](../training/README.md) or [explore the lessons online](https://axroadmap.com/lectures/). |
 | How do I apply AI at work? | Read [the role of an AX engineer](../training/site/content/ax/role.md) and decide which replies to automate in the [support exercise](../training/site/public/ax/support/lesson.md). Both are in Korean. |
 | Which decisions should stay with a person? | Follow the [customer feedback exercise](#classify-customer-feedback) below. |
-| Can I use the practice engine with my own lessons? | See the [standalone test](#build-the-learning-site) and [licensing terms](../NOTICE.md). |
+| Can I reuse the practice engine or lessons? | See the [standalone test](#build-the-learning-site), [MIT License](../LICENSE), and [third-party notices](../NOTICE.md). |
 
 ## Classify customer feedback
 
@@ -127,7 +127,7 @@ Learn the responsibilities of an AX Engineer and how role scope differs between 
 | AI Agent | 54 | 54 |
 | FDE | 20 | 20 |
 
-Reposts and project postings are mixed in, so these are not unique vacancies. The list is updated monthly. For per-posting responsibilities and requirements, see [AX roles explained through job postings](research/hiring-signals.md). [Full November 2026 list](research/hiring-monthly/2026-11.md) · [Collection criteria](research/hiring-monthly/README.md) · Archive: [October 2026](research/hiring-monthly/2026-10.md)
+Reposts and project postings are mixed in, so these are not unique vacancies; counts reflect the 2026-11-27 snapshot and individual deadlines close afterward. The list is updated monthly. For per-posting responsibilities and requirements, see [AX roles explained through job postings](research/hiring-signals.md). [Full November 2026 list](research/hiring-monthly/2026-11.md) · [Collection criteria](research/hiring-monthly/README.md) · Archive: [October 2026](research/hiring-monthly/2026-10.md)
 <!-- hiring-monthly:end -->
 
 The [supplemental hiring records](../research/hiring-additions.json) cover 85 postings checked from 2026-11-27 through 2026-12-14. Some are overseas or lack an application start date, so the monthly counts stay separate.
@@ -206,7 +206,7 @@ Write one line for why this inquiry needs further review and one for what the re
 
 ## Build the learning site
 
-With Node.js 26, run `node --test training/site/engines/smoke.test.mjs` from the repository root to check cell order and output formatting without course data or third-party packages.
+With Node.js 22+, run `node --test training/site/engines/smoke.test.mjs` from the repository root to verify the standalone MIT [`@axroadmap/browser-practice-engines`](../training/site/engines/README.md) suite (Pyodide/PGlite/JS cores, cell chains, and `psql` formatting) without course data or third-party packages.
 
 For the [full site](../training/site/README.md), use Node.js 26, npm and Python 3.11. The build reads the roadmap from this checkout and verifies exercises using Pyodide and PGlite. The first build downloads dependencies. On macOS or Linux, run these commands from the repository root.
 
@@ -223,7 +223,7 @@ python3 -m http.server 8766 --bind 127.0.0.1 --directory out
 
 Open `http://127.0.0.1:8766/`. If an exercise fails, report the chapter URL, steps, expected result and actual output in an [issue](https://github.com/woogi-kang/ax-engineer-roadmap/issues).
 
-The [MIT License](../LICENSE) covers the original roadmap and platform code. Course materials, including slides, quizzes and PDFs, have [separate terms](../NOTICE.md).
+All first-party content and software in this repository—the roadmap, research, `labs/`, `skills/`, `capstone/`, platform code, and all course materials in `training/` (slides, quizzes, examples, and PDFs)—are distributed under the [MIT License](../LICENSE). Third-party fonts, icons, logos, and dependencies retain their own terms as listed in [NOTICE.md](../NOTICE.md).
 
 ## Working templates
 

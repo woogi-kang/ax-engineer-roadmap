@@ -5,13 +5,13 @@
 ## 목록
 
 - [업무 발굴 카드](workflow-discovery-card.md)
-- [업무 후보 평가표](use-case-scorecard.md)
-- [업무 실행 규칙](execution-contract.md)
-- [실험 카드](experiment-card.md)
+- [업무 후보 평가표](use-case-scorecard.md) (AX Desk 후보 3종 작성 예시 포함)
+- [업무 실행 규칙](execution-contract.md) (AX Desk 시뮬레이션 작성 예시 포함)
+- [실험 카드](experiment-card.md) (AX Desk v0.4 Holdout 평가 작성 예시 포함)
 - [근거 기록](evidence-ledger.md)
 - [사례 작성 템플릿](case-study-template.md)
-- [Skills 재사용 카드](reusable-skill-card.md)
-- [UI 통합 점검표](ui-integration-checklist.md)
+- [Skill 재사용 검수 카드](reusable-skill-card.md) (`hwpx-kit`·`kr-public-api` 작성 예시 포함)
+- [화면 연동 실습 점검표](ui-integration-checklist.md)
 - [업무별 적용 사례 카탈로그](../case-studies/README.md)
 - [캡스톤 설계 점검표](../research/ax-failure-cases.md#캡스톤-설계에-쓰는-점검표): 공개 실패·중단 사례에서 뽑은 질문. 답은 업무 실행 규칙과 실험 카드에 옮긴다.
 

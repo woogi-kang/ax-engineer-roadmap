@@ -51,6 +51,19 @@ Use [entry routes by prior experience](entry-routes.md) to identify demonstrated
 
 Use an existing authorized test system for UI practice. Without that environment, report only design and simulated-review scope. Continue with supported approaches instead of waiting for proposals; record proposal status separately in the [review list](../research/standards-watchlist.md).
 
+## Weekly code lab and reference mapping
+
+Pair each week's design, evaluation, and control work with the runnable [`labs/`](../../labs/README.md) (10 stages, 80 tests) plus [`skills/`](../../skills/README.md) and [`capstone/`](../../capstone/README.md). Passing local code labs verifies engineering mechanics and does not replace weekly independent review or track-specific completion criteria.
+
+| Weeks | Cycle focus | Matching code labs and references |
+|---|---|---|
+| Week 1 | Workflow selection and baseline | [`labs/01-discovery`](../../labs/01-discovery/README.md) (ticket profiling, rule baseline, ROI) |
+| Week 2 | Process redesign and data contract | [`labs/02-process-redesign`](../../labs/02-process-redesign/README.md) (state machine and approval gates) |
+| Weeks 3–4 | Assistive build and P1 eval gate | [`labs/04-llm-engineering-eval`](../../labs/04-llm-engineering-eval/README.md), [`labs/05-local-llm-serving`](../../labs/05-local-llm-serving/README.md), [`labs/06-enterprise-rag`](../../labs/06-enterprise-rag/README.md) |
+| Weeks 5–6 | Execution rules, sandbox integration, and security | [`labs/03-reliable-automation`](../../labs/03-reliable-automation/README.md), [`labs/07-agents-and-mcp`](../../labs/07-agents-and-mcp/README.md), [`labs/08-hitl-workflows`](../../labs/08-hitl-workflows/README.md), [`labs/09-enterprise-security`](../../labs/09-enterprise-security/README.md) |
+| Weeks 7–8 | Deployment, observability, rollback, and handoff | [`labs/10-llmops-operations`](../../labs/10-llmops-operations/README.md) (OTel, canary, circuit breaker, incident memo) |
+| Weeks 9–12 | Second-workflow reuse and standardization | [`skills/hwpx-kit`](../../skills/hwpx-kit/SKILL.md), [`skills/kr-public-api`](../../skills/kr-public-api/SKILL.md), [`capstone/`](../../capstone/README.md) |
+
 ## Cycle 1. Validate the problem and solution
 
 ### Week 1: Select a workflow and establish a baseline

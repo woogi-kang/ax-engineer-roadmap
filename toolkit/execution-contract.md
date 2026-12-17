@@ -157,3 +157,19 @@ AI가 업무에 참여할 때 지켜야 할 입력·출력·평가·권한·승�
 | 개선 |  |
 | 유지 |  |
 | 중단 |  |
+
+## 작성 예시 (AX Desk 반품·교환 안내 시뮬레이션 기준)
+
+아래 예시는 저장소의 [`labs/`](../labs/README.ko.md) (AX Desk `v0.1`→`v1.0`, 합성 티켓 60건·로컬 SQLite) 시뮬레이션 환경을 기준으로 핵심 항목만 채운 참고 예시다. 실제 운영 성과나 조직 승인을 뜻하지 않는다.
+
+| 영역 | 작성 내용 (검증 상태: 샌드박스 시험) |
+|---|---|
+| 문서 이름·버전 | `ax-desk-return-assist-v0.8` (업무 책임자: CS 운영 리드, 기술 운영자: AX 엔지니어, 승인자: CS 파트장) |
+| 입력·원본 재조회 | 티켓 텍스트 + 주문 ID (`O-17` 등); 쓰기 직전 주문·수거 상태를 원본 SQLite에서 재조회, PII 5종(`RRN`·`CARD`·`PHONE`·`EMAIL`·`ACCOUNT`) 게이트웨이 마스킹 |
+| 출력·완료 기준 | JSON Schema `ax-desk-triage-v1`(`안내`/`검토`, 원문 `evidence_quote`, `policy_id`); 외부 반품 접수는 영수증 ID(`B-71`) 저장으로 완료 판정 |
+| 평가 게이트 | Holdout 세트 기준 `false_auto_guide = 0`, `auto_coverage >= 30%`, `schema_compliance >= 98%`, `evidence_grounding = 100%`, `fallback_rate <= 5%` ([`eval_runner.py`](../labs/shared/eval_runner.py)) |
+| 권한·자율성 | 초기 `A3` (조회 MCP `list_returns`/`get_pickup_status` 읽기 전용 + 반품 생성은 승인 큐 통과 뒤 실행); 환불 즉시 송금은 `금지` |
+| 승인·만료·정책 장애 | 승인 대상(`action_key`, `request_version`) 고정, 승인 TTL 15분; 요청 버전 변경 시 재승인; 정책 서버·게이트웨이 오류 시 쓰기 전면 차단(fail-closed) |
+| 기록·복구 | OTel 스팬(`gen_ai.*` + `ax.workflow_id`), 멱등 키(`K1→B-71`)로 중복 생성 방지, 후속 알림 실패 시 보상 트랜잭션(`COMP-...`) 및 `IncidentMemo` 발행 |
+| 완료 업무당 총비용 (추정) | 합성 1,000건 기준 모델·인프라 `$3.80` + 실패·재시도 포함 + 담당자 검토·재작업 시간 별도 기록; 실제 인건비 단가는 조직 실전 전환 시 실측 반영 (`UNKNOWN`) |
+| 운영 결정 기준 | **유지**: `FAGR = 0%`, `p95 <= 1.5s`, 오류율 `< 1%` / **중단**: `FAGR > 0%`, 권한 일탈, 원장 불일치 발생 시 즉시 기능 플래그 차단 후 이전 버전 롤백 |

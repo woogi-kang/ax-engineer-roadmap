@@ -18,19 +18,21 @@ td,th{padding:0.35em 0.6em;text-align:left;border-bottom:1px solid #ccc;vertical
 aside{display:none}
 .cp-cover{position:absolute;bottom:52px;font:400 20px/1.5 'Noto Sans KR',Arial,sans-serif;letter-spacing:0;white-space:pre;pointer-events:none}`;
 
-// Copyright lines. The cover (first slide) carries COVER_LINE at its bottom; the player puts PLAYER_LINE in the
+// License lines. The cover (first slide) carries COVER_LINE at its bottom; the player puts PLAYER_LINE in the
 // bottom-right corner of the other slides, and export.js prints PDF_LINE in a strip under every PDF page.
-const OWNER = '© 2026 메모리즈(강태욱)';
-const COVER_LINE = OWNER + '. 개인 학습 목적에 한해 볼 수 있어요.\n복제, 재배포, 상업적 이용, AI 학습용 수집은 허락이 필요해요.';
-const PLAYER_LINE = OWNER + ' · 개인 학습용 · 무단 복제·배포 금지';
-const PDF_LINE = OWNER + '. All rights reserved. 개인 학습 목적에 한해 볼 수 있어요. 복제, 재배포, 상업적 이용, AI 학습용 수집은 허락이 필요해요.';
+const OWNER = '© 2026 Woogi Kang (AX Engineer Roadmap)';
+const COVER_LINE = OWNER + ' · MIT License\n저작권·라이선스 표시를 유지하면 자유롭게 복제·수정·배포·활용할 수 있어요.';
+const PLAYER_LINE = '© 2026 Woogi Kang · AX Engineer Roadmap · MIT License';
+const PDF_LINE = OWNER + ' · MIT License · https://axroadmap.com · 저작권·라이선스 표시를 유지하면 자유롭게 복제·수정·배포할 수 있어요.';
 
 function loadIcons() {
   const dir = path.join(__dirname, 'icons');
   const icons = {};
   for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.svg'))) {
-    icons[f.replace('.svg', '')] = fs.readFileSync(path.join(dir, f), 'utf8')
-      .replace(/<!--.*?-->/s, '')
+    const raw = fs.readFileSync(path.join(dir, f), 'utf8');
+    const svgStart = raw.indexOf('<svg');
+    const svgOnly = svgStart >= 0 ? raw.slice(svgStart) : raw;
+    icons[f.replace('.svg', '')] = svgOnly
       // Only the root <svg> loses its size and class; inner shapes like <rect width="18"> keep theirs.
       .replace(/<svg\b[^>]*>/, tag => tag.replace(/\s(width|height|class)="[^"]*"/g, '')).trim();
   }

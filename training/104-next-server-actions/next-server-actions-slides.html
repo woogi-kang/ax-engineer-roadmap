@@ -145,8 +145,8 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <svg data-build-in="fade order 3" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none"><g fill="none" stroke="#E79A2C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M1480,320 L1480,420"></path><path d="M1471,402 L1480,420 L1489,402"></path></g></svg>
 <svg data-build-in="fade order 4" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none"><g fill="none" stroke="#E79A2C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M1480,580 L1480,680"></path><path d="M1471,662 L1480,680 L1489,662"></path></g></svg>
 <aside>오늘은 next-cafe에 가게 관리 페이지(/admin)를 만들어요. 지금까지 next-cafe는 메뉴를 읽기만 했어요. 58에서 배운 HTML 폼의 action에 주소 대신 서버에서 도는 함수를 넣고, 그 함수가 data/menus.json에 새 메뉴를 써요. 저장한 뒤에는 100에서 붙인 menus 태그로 화면을 새로 고쳐요. JavaScript를 꺼도 폼이 되는 것과, 이 함수가 누구나 부를 수 있는 주소라는 것도 직접 확인해요. 사용한 버전은 Next.js 16.5.1, React 19.3.1, Node.js 26.14.0이에요.</aside>
-<p class="cp-cover" style="left: 128px; color: rgba(246, 245, 241, 0.55);">© 2026 메모리즈(강태욱). 개인 학습 목적에 한해 볼 수 있어요.
-복제, 재배포, 상업적 이용, AI 학습용 수집은 허락이 필요해요.</p></section>
+<p class="cp-cover" style="left: 128px; color: rgba(246, 245, 241, 0.55);">© 2026 Woogi Kang (AX Engineer Roadmap) · MIT License
+저작권·라이선스 표시를 유지하면 자유롭게 복제·수정·배포·활용할 수 있어요.</p></section>
 <section id="toc" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
 <h2 style="position:absolute;left:96px;top:72px;font-size:64px;font-weight:700;line-height:1.15;color:#1D2330">오늘의 순서</h2>
 <div data-build-in="rise order 1" data-delay="0" style="position:absolute;left:96px;top:210px;width:560px;height:180px;box-sizing:border-box;padding:0 6px;display:flex;flex-direction:column;justify-content:center;gap:12px;border-bottom:2px solid #E1DED6"><div style="display:flex;flex-direction:row;align-items:center;gap:20px"><p style="font-size:56px;font-weight:900;color:#A33131">1</p><x-icon name="Lightbulb" style="width:44px;height:44px;color:#A33131"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -660,7 +660,7 @@ redirect 아래에 updateTag
 값 검사 없이 저장</p></div>
 <aside>오늘 만든 두 파일을 한 장에 모았어요. 왼쪽 actions.ts는 맨 위 "use server", async 함수, formData.get과 Number, addMenu로 저장, updateTag로 메모 버리기 순서예요. 다른 페이지로 보내고 싶을 때만 맨 끝에 redirect를 적어요. 오른쪽 page.tsx의 폼은 action에 함수를 넣고, input의 name을 get의 이름과 맞춰요. 아래는 확인할 때 쓰는 줄과 하지 말아야 할 세 가지예요.</aside>
 </section>
-<p id="pl-cp">© 2026 메모리즈(강태욱) · 개인 학습용 · 무단 복제·배포 금지</p>
+<p id="pl-cp">© 2026 Woogi Kang · AX Engineer Roadmap · MIT License</p>
 </div>
 <button id="pl-hl" class="hint" aria-label="이전 쪽"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15,5 8,12 15,19"/></svg></button><button id="pl-hr" class="hint" aria-label="다음 쪽"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9,5 16,12 9,19"/></svg></button>
 <button id="pl-copy" data-tip="복사" aria-label="복사"><svg class="cp" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/></svg><svg class="ok" viewBox="0 0 24 24"><polyline points="5,12.5 10,17.5 19,7"/></svg></button>

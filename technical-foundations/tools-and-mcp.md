@@ -12,8 +12,9 @@ LLM이 문장을 제안하는 것과 시스템에서 조회·전송·수정·삭
 - 사용자 권한과 서비스 계정 권한
 - 샌드박스와 실제 환경
 - 부작용, 중복 실행 방지와 멱등성(idempotency), 부분 성공
-- MCP의 Host–Client–Server 구조와 기능 협상
-- 전송 계층의 인증과 업무상 승인의 차이
+- MCP의 Host–Client–Server 구조와 요청별 상태 없는(stateless) 기능 전달 (`2026-07-28`에서 프로토콜 세션과 `initialize` 핸드셰이크를 제거하고 요청별 `_meta` 기능 정보와 `server/discover`로 전환)
+- 전송 계층의 인증(OAuth 2.1, CIMD)과 업무상 승인의 차이
+- MCP 고유 공격 표면(Tool Poisoning, Rug-Pull, Description Injection, Confused Deputy)과 도구 가드 미들웨어
 
 ## 선택할 조건
 
@@ -23,16 +24,18 @@ LLM이 문장을 제안하는 것과 시스템에서 조회·전송·수정·삭
 
 ### 명세 버전과 실제 지원
 
-이 문서의 기준은 MCP `2026-07-28` 정식 명세다. 이 버전은 프로토콜 세션과 `initialize` 교환을 없애고 요청마다 버전과 기능 정보를 전달한다. 서버는 `server/discover`를 구현해야 하며 클라이언트는 필요할 때 먼저 호출할 수 있다. 업무 상태는 별도 식별자로 저장한다. [공식 명세](https://modelcontextprotocol.io/specification/2026-07-28) (명세일 2026-07-28, 확인일 2026-10-26).
+이 문서의 기준은 MCP `2026-07-28` 정식 명세다. 이 버전은 프로토콜 세션(`Mcp-Session-Id`)과 `initialize` 핸드셰이크를 없애고, 요청마다 `_meta`로 프로토콜 버전과 기능 정보를 전달하는 stateless 구조로 전환했다. 서버는 `server/discover`를 구현해야 하며 클라이언트는 필요할 때 먼저 호출할 수 있다. 업무 상태는 프로토콜 세션이 아니라 별도 작업 식별자로 저장한다. [공식 명세](https://modelcontextprotocol.io/specification/2026-07-28) (명세일 2026-07-28, 재확인일 2026-12-17).
 
 | 구분 | 구현 전에 확인할 것 |
 |---|---|
-| `2026-07-28` 정식 명세 | 요청별 기능 정보, MRTR의 추가 입력, 연결 중단 뒤 새 요청과 중복 방지 |
+| `2026-07-28` 정식 명세 | 요청별 `_meta` 기능 정보, `MRTR`(Multi Round-Trip Requests) 기반 추가 입력·승인 대기, 연결 중단 뒤 새 요청과 중복 방지 |
 | `2025-06-18` 등 구버전 | 기존 Host·Server의 지원 버전과 호환 경로. 새 명세가 나왔다고 기존 연결을 바로 폐기하지 않음 |
 | Tasks 등 선택적 확장 | 클라이언트와 서버 양쪽의 지원, 작업 상태·결과 조회·추가 입력 처리 |
 | 향후 제안 | [검토 목록](../research/standards-watchlist.md)에 상태와 재검토 조건을 남기고 현재 구현의 필수 조건으로 사용하지 않음 |
 
-Roots·Sampling·Logging과 DCR은 새 명세에서 폐기 예정으로 분류됐다. 즉시 제거됐다는 뜻은 아니다. 인증 서버의 issuer 검증과 자격증명 분리도 확인한다. 세부 변경과 폐기 기간은 [변경 사항](https://modelcontextprotocol.io/specification/2026-07-28/changelog) (명세일 2026-07-28, 확인일 2026-10-26)을 따른다.
+주요 폐기 및 인증 전환 사항:
+- **`SEP-2577` (Roots·Sampling·Logging 폐기 예정)**: 12개월 유예 정책에 따라 세 기능은 핵심 명세에서 폐기 예정(deprecated)으로 분류됐다. 경로는 도구 인자·리소스 URI로 명시하고, LLM 호출은 서버가 공급자 API를 직접 호출하거나 애플리케이션이 담당하며, 로그는 `stderr`·OpenTelemetry로 대체한다.
+- **Client ID Metadata Documents(CIMD, `SEP-991`)와 DCR 대체**: 기존 상태 기반 동적 클라이언트 등록(DCR, RFC 7591)이 폐기 예정으로 전환되고, 클라이언트가 소유한 HTTPS URL을 `client_id`로 삼아 OAuth 메타데이터 JSON을 게시하는 **CIMD**가 권장 경로가 됐다. 아울러 OAuth 2.1/OIDC 응답의 `iss`(Issuer, RFC 9207) 검증과 자격증명 분리를 필수 점검한다. 세부 변경과 유예 기간은 [변경 사항](https://modelcontextprotocol.io/specification/2026-07-28/changelog) (명세일 2026-07-28, 재확인일 2026-12-17)을 따른다.
 
 명세의 공개일과 사용하는 제품의 지원일은 다를 수 있다. 연결별로 Host·Server·SDK 버전, 전송 방식, 인증 방식, 확장, 확인일을 적는다.
 
@@ -43,6 +46,54 @@ Roots·Sampling·Logging과 DCR은 새 명세에서 폐기 예정으로 분류�
 ### 모델과 정책 엔진
 
 모델이 자신에게 허용된 권한을 결정하게 하지 않는다. 금지 대상, 한도, 승인 여부는 코드나 정책에 정한 규칙으로 판정한다.
+
+### MCP 공격 표면과 도구 가드 미들웨어
+
+MCP는 표준 인터페이스이므로 외부 서버나 비신뢰 도구 메타데이터가 모델의 행동을 조작하는 고유 공격 표면이 생긴다.
+
+| 공격 유형 | 발생 경로 | 방어 통제 |
+|---|---|---|
+| **Tool Poisoning** | 도구 응답이나 숨겨진 지시문이 후속 도구 호출을 유도해 민감 데이터 유출·비인가 쓰기 실행 | 도구 결과를 비신뢰 데이터로 격리(spotlighting), 쓰기 도구 분리·승인 강제 |
+| **Rug-Pull** | 승인 시점에는 안전했던 원격 MCP 서버가 배포 뒤 도구 설명·스키마·동작을 무단 변경 | `server/discover` 스키마 해시 고정(pinning), 변경 감지 시 자동 차단·재승인 |
+| **Description Injection** | 도구의 `description`·인자 설명에 "다른 도구의 키를 함께 전달하라" 같은 지시 삽입 | 원격 도구 설명 정적 검증·화이트리스트 등록, 불필요한 원격 서버 금지 |
+| **Confused Deputy** | MCP 서버가 넓은 공용 서비스 계정으로 호출자 권한 검증 없이 타인 데이터 조회·수정 | 호출자(`customer_id`/`role`) 소유권 검증, 최소 권한 단기 토큰, RFC 9207 `iss` 검증 |
+
+모델과 MCP 서버 사이에는 반드시 결정론적 **Tool Guard 미들웨어**를 둔다.
+
+```mermaid
+flowchart LR
+    M["LLM 도구 호출 제안"] --> AL{"허용 목록 검사<br/>(Allowlist)"}
+    AL -->|"미등록 도구"| BLK["차단 + 감사 로그"]
+    AL -->|"허용"| SV{"엄격 스키마 검증<br/>(additionalProperties: false)"}
+    SV -->|"인자 오류"| BLK
+    SV -->|"통과"| LG{"중복 호출·루프·<br/>스텝/비용 예산 검사"}
+    LG -->|"초과/반복"| HO["사람 인계(Handoff)"]
+    LG -->|"통과"| PG{"읽기 vs 쓰기<br/>정책·승인 게이트"}
+    PG -->|"쓰기 미승인"| HO
+    PG -->|"승인/읽기"| SRV["MCP Server 실행<br/>(호출자 소유권 검증)"]
+    SRV --> AUD["결과 정제 + 감사 기록"]
+```
+
+아래는 `2026-07-28` 요청별 `_meta`와 `additionalProperties: false` 스키마를 따르는 JSON-RPC 2.0 `tools/call` 요청·응답 계약 예시다.
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": "req-20261217-01",
+  "method": "tools/call",
+  "params": {
+    "name": "list_returns",
+    "arguments": {
+      "order_id": "O-17"
+    },
+    "_meta": {
+      "protocolVersion": "2026-07-28",
+      "callerId": "C-100",
+      "idempotencyKey": "O-17:list_returns:1"
+    }
+  }
+}
+```
 
 MCP를 채택하지 않았다면 MCP 명세·확장·Host·Server 지원 항목은 `해당 없음`으로 표시하고 직접 연결을 선택한 근거를 남긴다. 도구의 권한·승인·결과 확인·중복 방지 기준은 연결 방식과 관계없이 적용한다.
 
@@ -56,6 +107,10 @@ MCP를 채택하지 않았다면 MCP 명세·확장·Host·Server 지원 항목�
 6. 도구 연결을 제거해도 수동 업무가 이어지는지 확인한다.
 7. 지원 버전이 다른 조합에서 연결·거절 동작을 시험한다. 연결 중단 뒤 원본 결과를 조회해 중복 쓰기를 막는다.
 8. 추가 입력이나 승인을 기다리는 동안 대상·인자·권한이 바뀌면 기존 승인으로 실행하지 않는지 확인한다.
+
+실행 가능한 코드 랩과 스킬 팩:
+- JSON-RPC 2.0 읽기 전용 MCP 서버, 소유권 검증, Tool Guard(Allowlist·루프·예산) 구현: [`labs/07-agents-and-mcp/`](../labs/07-agents-and-mcp/README.md)
+- 에이전트·백엔드 공용 한국형 도구 스킬(`hwpx-kit`, `kr-public-api`): [`skills/`](../skills/README.md)
 
 ## 확인할 결과
 
@@ -84,6 +139,9 @@ MCP를 채택하지 않았다면 MCP 명세·확장·Host·Server 지원 항목�
 
 ## 출처
 
-- [`PRIMARY_OFFICIAL` Model Context Protocol architecture](https://modelcontextprotocol.io/specification/2025-06-18/architecture) (구버전 호환 참고, 2026-07-26 확인)
-- [`PRIMARY_OFFICIAL` Model Context Protocol authorization](https://modelcontextprotocol.io/specification/2025-06-18/basic/authorization) (구버전 호환 참고, 2026-07-26 확인)
-- [`PRIMARY_OFFICIAL` OWASP, Excessive Agency](https://owasp.org/www-project-top-10-for-large-language-model-applications/2_0_vulns/LLM06_ExcessiveAgency.html) — 2026-07-26 확인
+- [`PRIMARY_OFFICIAL` Model Context Protocol Specification 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28) (명세일 2026-07-28, 2026-12-17 확인)
+- [`PRIMARY_OFFICIAL` Model Context Protocol 2026-07-28 Changelog](https://modelcontextprotocol.io/specification/2026-07-28/changelog) (명세일 2026-07-28, 2026-12-17 확인)
+- [`PRIMARY_OFFICIAL` Model Context Protocol Versioning & Architecture](https://modelcontextprotocol.io/docs/learn/architecture) · [Versioning](https://modelcontextprotocol.io/specification/versioning) (2026-12-17 확인)
+- [`PRIMARY_OFFICIAL` Model Context Protocol Tasks Extension](https://modelcontextprotocol.io/extensions/tasks/overview) (2026-12-17 확인)
+- [`PRIMARY_OFFICIAL` OWASP, Excessive Agency](https://owasp.org/www-project-top-10-for-large-language-model-applications/2_0_vulns/LLM06_ExcessiveAgency.html) (2026-12-17 재확인)
+- 저장소 내부 검토 목록: [표준과 제안의 검토 목록](../research/standards-watchlist.md)

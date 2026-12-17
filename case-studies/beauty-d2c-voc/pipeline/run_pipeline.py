@@ -41,9 +41,22 @@ REQUIRED_FIELDS = (
     "language",
     "text_original",
 )
+OPTIONAL_FIELDS = (
+    "published_at",
+    "product_id",
+)
+ALLOWED_FIELDS = frozenset(REQUIRED_FIELDS) | frozenset(OPTIONAL_FIELDS)
+SOURCE_ID_RE = re.compile(r"^voc-[0-9]{3}$")
 ALLOWED_MARKETS = {"KR", "US", "JP"}
 ALLOWED_CHANNELS = {"review", "support"}
 ALLOWED_LANGUAGES = {"ko", "en", "ja", "mixed"}
+PROPOSAL_EXCLUDED_WARNINGS = frozenset(
+    {
+        "stale:published_at",
+        "missing:product_id",
+        "missing:published_at",
+    }
+)
 
 TOPIC_RULES = {
     "irritation": (
@@ -103,6 +116,39 @@ SAFETY_TERMS = (
     "눈에",
 )
 
+_SCENT_KO_RE = re.compile(
+    r"(?<![가-힣a-z0-9])향(?=$|\s|(?:기|료|수)|(?:이|은|는|도|가|을|를|의|만|에|으로|부터|까지)(?=$|\s))"
+)
+NEGATED_SAFETY_PATTERNS = (
+    re.compile(
+        r"(?<![a-z0-9])(?:no|without|not\s+any|never\s+(?:had|caused|experienced)|zero"
+        r"|didn\s*t\s+cause(?:\s+any)?|did\s+not\s+cause(?:\s+any)?)"
+        r"\s+(?:skin\s+)?(?:rash|burning|irritation)"
+        r"(?:\s+(?:or|and)\s+(?:rash|burning|irritation))*"
+        r"(?![a-z0-9])"
+    ),
+    re.compile(r"눈에\s*(?:들어가도|닿아도)?\s*(?:따갑지\s*않|자극\s*없|시리지\s*않)"),
+    re.compile(r"(?:발진|자극|붉어짐|붉어지|따가움|따갑)(?:[이은는도가도]|\w{0,2})?\s*(?:없|지\s*않)"),
+    re.compile(r"(?:안|않)\s*(?:따갑|붉어|따가)"),
+)
+
+
+def _compile_term_pattern(term: str) -> re.Pattern[str]:
+    if term == "향":
+        return _SCENT_KO_RE
+    if term.isascii():
+        return re.compile(rf"(?<![a-z0-9]){re.escape(term)}(?![a-z0-9])")
+    return re.compile(re.escape(term))
+
+
+TOPIC_PATTERNS: dict[str, tuple[re.Pattern[str], ...]] = {
+    topic: tuple(_compile_term_pattern(term) for term in terms)
+    for topic, terms in TOPIC_RULES.items()
+}
+SAFETY_PATTERNS: tuple[re.Pattern[str], ...] = tuple(
+    _compile_term_pattern(term) for term in SAFETY_TERMS
+)
+
 
 def read_jsonl(path: Path) -> list[dict[str, Any]]:
     records: list[dict[str, Any]] = []
@@ -148,6 +194,11 @@ def validate_record(record: dict[str, Any]) -> list[str]:
         for field in REQUIRED_FIELDS
         if field not in record or not isinstance(record[field], str) or not record[field].strip()
     ]
+    for field in sorted(set(record.keys()) - ALLOWED_FIELDS):
+        errors.append(f"unknown_field:{field}")
+    source_id = record.get("source_id")
+    if isinstance(source_id, str) and source_id.strip() and not SOURCE_ID_RE.fullmatch(source_id):
+        errors.append("invalid:source_id")
     if record.get("source_type") != "synthetic":
         errors.append("unsupported:source_type")
     if record.get("market") not in ALLOWED_MARKETS:
@@ -162,9 +213,14 @@ def validate_record(record: dict[str, Any]) -> list[str]:
     captured_at = record.get("captured_at")
     if isinstance(captured_at, str) and captured_at and parse_datetime(captured_at) is None:
         errors.append("invalid:captured_at")
-    published_at = record.get("published_at")
-    if published_at is not None and parse_datetime(published_at) is None:
-        errors.append("invalid:published_at")
+    if "published_at" in record:
+        published_at = record["published_at"]
+        if not isinstance(published_at, str) or parse_datetime(published_at) is None:
+            errors.append("invalid:published_at")
+    if "product_id" in record:
+        product_id = record["product_id"]
+        if not isinstance(product_id, str) or not product_id.strip():
+            errors.append("invalid:product_id")
     return sorted(set(errors))
 
 
@@ -172,6 +228,20 @@ def normalize_text(value: str) -> str:
     normalized = unicodedata.normalize("NFKC", value).casefold()
     normalized = re.sub(r"[^\w\s가-힣ぁ-んァ-ン一-龥]", " ", normalized)
     return re.sub(r"\s+", " ", normalized).strip()
+
+
+def strip_negated_safety_mentions(normalized_text: str) -> str:
+    cleaned = normalized_text
+    for pattern in NEGATED_SAFETY_PATTERNS:
+        cleaned = pattern.sub(" ", cleaned)
+    return re.sub(r"\s+", " ", cleaned).strip()
+
+
+def detect_safety_signal(normalized_text: str) -> bool:
+    if not normalized_text:
+        return False
+    effective_text = strip_negated_safety_mentions(normalized_text)
+    return any(pattern.search(effective_text) for pattern in SAFETY_PATTERNS)
 
 
 def duplicate_key(record: dict[str, Any], normalized_text: str) -> str:
@@ -187,9 +257,16 @@ def duplicate_key(record: dict[str, Any], normalized_text: str) -> str:
 
 
 def classify_topic(normalized_text: str) -> str:
+    safety_checked_text = strip_negated_safety_mentions(normalized_text)
     scores = {
-        topic: sum(1 for term in terms if term in normalized_text)
-        for topic, terms in TOPIC_RULES.items()
+        topic: sum(
+            1
+            for pattern in patterns
+            if pattern.search(
+                safety_checked_text if topic == "irritation" else normalized_text
+            )
+        )
+        for topic, patterns in TOPIC_PATTERNS.items()
     }
     highest = max(scores.values(), default=0)
     if highest == 0:
@@ -212,17 +289,21 @@ def process_records(records: list[dict[str, Any]]) -> list[dict[str, Any]]:
     for record in records:
         source_id = record.get("source_id", "unknown")
         errors = validate_record(record)
-        normalized_text = normalize_text(record.get("text_original", ""))
+        raw_text = record.get("text_original")
+        normalized_text = normalize_text(raw_text) if isinstance(raw_text, str) else ""
+        # Always evaluate safety signals even when metadata validation fails so
+        # adverse-event reports are never silently dropped from triage.
+        safety_flag = detect_safety_signal(normalized_text)
         base = {
             **record,
             "evidence_ref": source_id,
             "normalization_version": "rules-v1",
             "text_normalized": normalized_text,
             "validation_errors": errors,
-            "warnings": [],
+            "warnings": ["safety_review_required"] if (errors and safety_flag) else [],
             "duplicate_of": None,
             "topic": None,
-            "safety_flag": False,
+            "safety_flag": safety_flag,
             "status": "invalid" if errors else "pending",
         }
         if errors:
@@ -233,17 +314,18 @@ def process_records(records: list[dict[str, Any]]) -> list[dict[str, Any]]:
         if key in seen_duplicates:
             base["status"] = "duplicate"
             base["duplicate_of"] = seen_duplicates[key]
+            base["safety_flag"] = False
             processed.append(base)
             continue
         seen_duplicates[key] = source_id
 
         if any(term in normalized_text for term in SPAM_TERMS):
             base["status"] = "spam"
+            base["safety_flag"] = False
             processed.append(base)
             continue
 
         topic = classify_topic(normalized_text)
-        safety_flag = any(term in normalized_text for term in SAFETY_TERMS)
         warnings: list[str] = []
         if not record.get("product_id"):
             warnings.append("missing:product_id")
@@ -272,6 +354,14 @@ def build_review_queue(processed: list[dict[str, Any]]) -> list[dict[str, Any]]:
     for record in processed:
         if record["status"] not in {"review_required", "invalid"}:
             continue
+        if record["status"] == "invalid":
+            next_action = (
+                "safety_review_and_correct_input"
+                if record["safety_flag"]
+                else "correct_or_exclude_input"
+            )
+        else:
+            next_action = "human_review"
         queue.append(
             {
                 "source_id": record.get("source_id"),
@@ -281,11 +371,7 @@ def build_review_queue(processed: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 "validation_errors": record["validation_errors"],
                 "warnings": record["warnings"],
                 "evidence_ref": record["evidence_ref"],
-                "next_action": (
-                    "correct_or_exclude_input"
-                    if record["status"] == "invalid"
-                    else "human_review"
-                ),
+                "next_action": next_action,
             }
         )
     return queue
@@ -294,8 +380,13 @@ def build_review_queue(processed: list[dict[str, Any]]) -> list[dict[str, Any]]:
 def build_proposals(processed: list[dict[str, Any]]) -> list[dict[str, Any]]:
     grouped: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for record in processed:
-        if record["status"] in {"ready", "review_required"} and record.get("topic"):
-            grouped[record["topic"]].append(record)
+        if record["status"] not in {"ready", "review_required"} or not record.get("topic"):
+            continue
+        # Isolate stale and incomplete-metadata records in the manual review queue
+        # so they cannot auto-aggregate into active workflow proposals.
+        if PROPOSAL_EXCLUDED_WARNINGS.intersection(record.get("warnings", ())):
+            continue
+        grouped[record["topic"]].append(record)
 
     proposals = []
     for topic in TOPIC_RULES:

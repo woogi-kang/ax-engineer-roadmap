@@ -209,42 +209,42 @@ Additional check `K10-pilot-plan-correction` (published 2025-12-12; checked 2026
 ### K11. HSAD: consumer research
 
 - **Reported workflow**: Adaptive questions support research. The company reports research time falling from more than four weeks to about two and research/analysis costs falling by roughly 70%. Project count and included costs are undisclosed.
-- **Practice questions**: Test comparability after branching, consent, source retention, and analysis review.
+- **Practice questions**: Fix an analysis schema that keeps answers comparable across adaptive question branches, and gate release on respondent-consent scope, raw-transcript retention, quote-to-summary verification, and sample-bias review.
 - **Evidence limits**: Research quality, representativeness, consent procedures, and final approval controls were not established. `ORG · LIVE · SELF`. [Source 2026-09-30](https://lg.co.kr/media/release/30615)
 - **Claim records**: `K11-initial-review`. Checked 2026-10-26; dates, samples, and methods are recorded in JSON.
 
 ### K12. Hyundai Motor Group: app-review replies
 
 - **Reported workflow**: Classify reviews, draft from source knowledge, then obtain staff review before delivery. The reported average handling-time change from 35 to five minutes is a company comparison with an undisclosed sample and calculation.
-- **Practice questions**: Compare approval, correction, and send records when evidence changes or replies are wrong.
+- **Practice questions**: Link knowledge-base version, staff edits, and final send records in one audit trail, and test stale-policy draft blocking alongside mandatory human review for refund, safety, or dispute reviews.
 - **Evidence limits**: 85% is coverage; September automation was planned. `ORG · LIVE · SELF`. [Source 2026-08-12](https://www.hyundaimotorgroup.com/ko/news/hyundai-motor-group-dx-ax-ai-innovation)
 - **Claim records**: `K12-initial-review`. Checked 2026-10-26; dates, samples, and methods are recorded in JSON.
 
 ### K13. Hyundai Motor Group: maintenance assistance
 
 - **Reported workflow**: Technicians retrieve manuals and maintenance records and verify official evidence. The reported response-time reduction of roughly 42% is a company comparison with undisclosed task definitions and evaluation sample.
-- **Practice questions**: Test rejection of wrong-model or obsolete evidence and human escalation for hazardous work.
+- **Practice questions**: Require vehicle model, year, and manual revision as an input contract, and test rejection of mismatched or obsolete documents, clause-level citation accuracy, and immediate human escalation for safety-critical repairs.
 - **Evidence limits**: Not evidence of diagnostic accuracy or autonomous repair. `ORG · LIVE · SELF`. [Source 2026-08-12](https://www.hyundaimotorgroup.com/ko/news/hyundai-motor-group-dx-ax-ai-innovation) [Source 2026-10-22](https://hyundaimotorgroup.co.kr/ko/news/hyundai-motor-group-softeer-tech-talk-off-day)
 - **Claim records**: `K13-initial-review` · `K13-manual-evidence-review`. Checked 2026-10-26; dates, samples, and methods are recorded in JSON.
 
 ### K14. Hyundai Motor Group: VIN checks
 
 - **Reported workflow**: VIN recognition checks production sequence; 73 processes describes deployment scope.
-- **Practice questions**: Test unreadable identifiers, stale records, and manual-restart authority separately.
+- **Practice questions**: Test unreadable or damaged VINs and false mismatches from delayed production-record updates as separate failure modes, and verify stop, override, and manual-restart authority with operator approval logs.
 - **Evidence limits**: Action authority is undisclosed; process and location counts are not comparable. `ORG · LIVE · NONE`. [Source 2026-10-22](https://hyundaimotorgroup.co.kr/ko/news/hyundai-motor-group-softeer-tech-talk-off-day)
 - **Claim records**: `K14-initial-review`. Checked 2026-10-26; dates, samples, and methods are recorded in JSON.
 
 ### K15. Dongwon Group: global collaboration
 
 - **Reported workflow**: A vendor account describes translation, minutes, schedules, and internal lookup.
-- **Practice questions**: Check speaker, decision, and proposal translation errors and sharing permissions.
+- **Practice questions**: Evaluate speaker attribution, separation of confirmed decisions from proposals, and translation errors on dates or numbers, while testing cross-entity access controls for internal lookup and human approval before sharing minutes.
 - **Evidence limits**: User coverage and send approvals are undisclosed; this does not establish use of Cowork, shown at the same event. `VENDOR · LIMITED · NONE`. [Source 2026-09-08](https://www.samsungsds.com/kr/news/sds20260908.html)
 - **Claim records**: `K15-initial-review`. Checked 2026-10-26; dates, samples, and methods are recorded in JSON.
 
 ### K16. LG Electronics: sheet-metal analysis
 
 - **Reported workflow**: A government account describes linking manufacturing data to analyze defects and conditions.
-- **Practice questions**: Compare predictions with inspections after material or equipment changes and check change approval.
+- **Practice questions**: Compare defect predictions against actual inspection results across drift windows after material or equipment changes, and require engineer approval and rollback logs before applying recommended production-condition changes.
 - **Evidence limits**: Individual outcomes and approval authority are undisclosed; aggregated results across about 170 sites are not LG’s effect. This differs from K07. `GOV · LIMITED · NONE`. [Source 2026-09-11](https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172187/view)
 - **Claim records**: `K16-initial-review`. Checked 2026-10-26; dates, samples, and methods are recorded in JSON.
 
@@ -438,50 +438,66 @@ Review `G15-source-confirmation-20261026` (checked 2026-10-26): Initial service 
 
 Review `G15-operating-adjustment-confirmation` (checked 2026-10-26): AP reports additional human support for complex cases. Only the operating direction is cross-checked, not the initial metrics. [Source 1](https://apnews.com/article/artificial-intelligence-chatbot-customer-service-call-center-ca87ae77d7c6797ebb2628bd1b532929)
 
-### G16. Virgin Atlantic
+### G16. Virgin Atlantic: customer-journey research and product planning
 
-- **Workflow and judgment**: Teams assemble journey evidence; product staff review findings and choose actions.
-- **Evidence and limits**: `G16-initial-review`, published 2026-08-10, checked 2026-10-26. Firmwide ROI and customer outcomes were not validated. [Source 1](https://openai.com/index/virgin-atlantic/chatgpt-work/)
+- **Reported workflow**: Teams gather and consolidate competitor customer-journey material for comparison, and product staff revise and select findings for planning. An interview cites a weeks-to-hours reduction, but observation dates, comparison group, and workflow count are unreported.
+- **Practice questions**: Fix source-date and provenance metadata contracts for consolidated material, measure product-team edit and adoption rates alongside blocking of stale or uncited competitor claims, and test role-scoped data access.
+- **Evidence limits**: Vendor customer story based on staff interviews; firmwide ROI and customer outcomes were not validated. `VENDOR · LIVE · SELF`. [Source 2026-08-10](https://openai.com/index/virgin-atlantic/chatgpt-work/)
+- **Claim records**: `G16-initial-review`. Checked 2026-10-26; dates, samples, and methods are recorded in JSON.
 
-### G17. Zapier
+### G17. Zapier: lead checks and campaign reporting
 
-- **Workflow and judgment**: Lead checks, campaign preparation, and reporting are connected, with team review.
-- **Evidence and limits**: `G17-initial-review`, published 2026-08-10, checked 2026-10-26. Seven-figure pipeline value is not realized revenue; a persistent shared-context system remains a plan. [Source 1](https://openai.com/index/zapier/)
+- **Reported workflow**: Connects lead-quality checks, campaign preparation, and recurring reporting with team review. Manager interviews report thousands of monthly leads and an internally estimated seven-figure pipeline value, without exact operating dates, measurement dates, or denominators.
+- **Practice questions**: Compare false-positive and miss rates on missing-field or duplicate-lead checks against a baseline, separate pipeline estimates from realized revenue, and test human approval boundaries and schema-drift stop rules before CRM writes or campaign sends.
+- **Evidence limits**: Seven-figure pipeline value is not realized revenue, and a persistent shared-context system remains a plan. `VENDOR · LIVE · SELF`. [Source 2026-08-10](https://openai.com/index/zapier/)
+- **Claim records**: `G17-initial-review`. Checked 2026-10-26; dates, samples, and methods are recorded in JSON.
 
-### G18. Bundesagentur für Arbeit
+### G18. Bundesagentur für Arbeit: telephone intake and human handoff
 
-- **Workflow and judgment**: Routine calls are assisted; complex cases and legally binding decisions remain with staff.
-- **Evidence and limits**: `G18-initial-review`, published 2026-09-23, checked 2026-10-26. AI throughput and time savings are unreported; personal-record use is a later plan. [Source 1](https://www.arbeitsagentur.de/en/press/2026-36-more-service-and-shorter-waiting-times-federal-employment-agency-starts-test-phase-with-ai-voice-assistance)
+- **Reported workflow**: Began a national telephone-intake and regional routine-answer pilot on 2026-09-22. Voice AI assists with routine inquiries while complex cases and legally binding decisions remain with staff. The 18 million annual calls figure is total inbound volume, not AI throughput.
+- **Practice questions**: Verify the handoff data contract so call context, summary, and unresolved items reach staff intact; test hard blocking of legally binding answers, immediate caller opt-out to a human, and post-handoff repeat-contact rates.
+- **Evidence limits**: Official staged-pilot announcement; AI throughput and time savings are unreported, and personal-record use is a later plan. `ORG · PILOT · NONE`. [Source 2026-09-23](https://www.arbeitsagentur.de/en/press/2026-36-more-service-and-shorter-waiting-times-federal-employment-agency-starts-test-phase-with-ai-voice-assistance)
+- **Claim records**: `G18-initial-review`. Checked 2026-10-26; dates, samples, and methods are recorded in JSON.
 
-### G19. Deaconess Health
+### G19. Deaconess Health: contextual clinical-evidence lookup
 
-- **Workflow and judgment**: Evidence lookup uses the conversation and chart; the clinician decides.
-- **Evidence and limits**: `G19-initial-review`, published 2026-09-29, checked 2026-10-26. Not a diagnostic or clinical-outcome study; 300 systems is not the evaluation sample. [Source 1](https://www.abridge.com/blog/deaconess-olivia-taylor-abridge-assistant)
+- **Reported workflow**: Retrieves clinical evidence contextualized to the patient conversation and chart while the clinician decides. Based on a vendor-edited interview with one clinician, with usage and evaluation dates unreported.
+- **Practice questions**: Require extracted patient-context fields and guideline source/revision metadata in the output contract, and test abstention when evidence is missing or conflicting alongside blocking diagnosis or treatment orders without clinician review.
+- **Evidence limits**: Not a diagnostic or clinical-outcome study, and 300 systems is not the evaluation sample. `VENDOR · LIMITED · SELF`. [Source 2026-09-29](https://www.abridge.com/blog/deaconess-olivia-taylor-abridge-assistant)
+- **Claim records**: `G19-initial-review`. Checked 2026-10-26; dates, samples, and methods are recorded in JSON.
 
-### G20. DXC Technology
+### G20. DXC Technology: insurance document routing and audit
 
-- **Workflow and judgment**: Insurance documents are structured and routed to people for consequential decisions with audit records.
-- **Evidence and limits**: `G20-initial-review`, published 2026-10-15, checked 2026-10-26. The 80% first draft is not overall accuracy; 1,100 customers and total policy volume are not Claude usage denominators. [Source 1](https://dxc.com/insights/customer-stories/dxc-claude-insurance-backbone)
+- **Reported workflow**: Classifies and structures incoming insurance documents, routes consequential decisions to people, and preserves decision audit records. Mentions a separate 10-case instruction-following demo and an 80% first-calculation draft, with operating dates and denominator unreported.
+- **Practice questions**: Define human-routing rules by document-classification confidence and monetary or coverage thresholds, and test field-level source spans, exception/rejection reason codes, and full reproducibility of reviewer overrides in the audit log.
+- **Evidence limits**: The 80% first draft is not overall accuracy, and 1,100 customers and total policy volume are not Claude usage denominators. `ORG · LIVE · SELF`. [Source 2026-10-15](https://dxc.com/insights/customer-stories/dxc-claude-insurance-backbone)
+- **Claim records**: `G20-initial-review`. Checked 2026-10-26; dates, samples, and methods are recorded in JSON.
 
-### G21. Carvana
+### G21. Carvana: incident investigation and PR review
 
-- **Workflow and judgment**: Slack alerts lead to investigated PRs for human review.
-- **Evidence and limits**: `G21-initial-review`, publication unknown, checked 2026-10-26. The two-week/five-case investigation test is separate. Samples and measurement periods for 56% fewer alerts and 65% faster answers are unreported. [Source](https://claude.com/customers/carvana)
+- **Reported workflow**: Investigates Slack operational alerts to propose pull requests for human review and post-release checks. The vendor story pairs a separate two-week, five-case investigation test with other teams' self-reports of 56% fewer alerts and 65% faster answers, without samples or measurement periods for those metrics.
+- **Practice questions**: Scope the incident agent's tool permissions to read-only inspection and PR creation so it cannot merge or deploy, and test log-evidence attachment, misdiagnosed-PR rate, post-release change-failure rate, and rollback procedures per team boundary.
+- **Evidence limits**: The two-week, five-case investigation test is separate; 56% fewer alerts and 65% faster answers are different teams' self-reports with unreported samples, measurement periods, and publication date. `VENDOR · LIVE · SELF`. [Source (undated)](https://claude.com/customers/carvana)
+- **Claim records**: `G21-initial-review`. Checked 2026-10-26; dates, samples, and methods are recorded in JSON.
 
-### G22. Pictet
+### G22. Pictet: policy comparison and role-scoped tooling
 
-- **Workflow and judgment**: Internal policy comparison and tooling are supported within risk-reviewed use and data boundaries.
-- **Evidence and limits**: `G22-initial-review`, published unknown, checked 2026-10-26. Body publication date and full quality evaluation unreported; access and training are not outcomes. [Source 1](https://claude.com/customers/pictet)
+- **Reported workflow**: Rolled out from early 2026 to support internal policy comparison and role-scoped workflow tooling within risk-reviewed use and data boundaries. About 700 describes access, and a single policy-comparison case compares an estimated three-person, two-week effort against hours of work, without individual evaluation dates or full quality checks.
+- **Practice questions**: Enforce role-scoped data permissions and approved use boundaries in the runtime layer, evaluate clause-level citations and missed-rule rates in policy comparisons, and track access or training counts separately from workflow quality metrics.
+- **Evidence limits**: Body publication date and full quality evaluation are unreported; access and training counts are not workflow outcomes. `VENDOR · LIMITED · SELF`. [Source (undated)](https://claude.com/customers/pictet)
+- **Claim records**: `G22-initial-review`. Checked 2026-10-26; dates, samples, and methods are recorded in JSON.
 
-### G23. GE Appliances
+### G23. GE Appliances: supplier inquiries and parts operations
 
-- **Workflow and judgment**: Supplier order-status inquiries are automated within the parts team’s workflow.
-- **Evidence and limits**: `G23-initial-review`, published 2026-04-22, checked 2026-10-26. Formula, controls, and detailed approval procedures unreported; pre-baseline evidence. [Source 1](https://pressroom.geappliances.com/news/ge-appliances-reinvents-manufacturing-operations-at-scale-with-google-clouds-gemini-enterprise)
+- **Reported workflow**: A supplier agent introduced in 2025 automates order-status inquiries across more than 600 parts suppliers within the parts team's workflow. The company reports a 25% backorder reduction, while evaluation volume, measurement period, formula, and controls remain unreported.
+- **Practice questions**: Include source-system timestamps and sync-lag checks in the order-status response contract, require staff approval for state-changing actions such as schedule or order edits, and validate backorder metrics alongside observation periods, seasonality, and supplier-reply error rates.
+- **Evidence limits**: Formula, controls, and detailed approval procedures are unreported, and the 2026-04-22 release is pre-baseline evidence. The 2026-09-10 vendor recap repeats the April release rather than adding a new observation or independent validation, so do not double-count the figures. `ORG · LIVE · SELF`. [Source 2026-04-22](https://pressroom.geappliances.com/news/ge-appliances-reinvents-manufacturing-operations-at-scale-with-google-clouds-gemini-enterprise) [Vendor recap 2026-09-10](https://cloud.google.com/transform/agentic-factory-manufacturing-new-age-of-autonomy-industrial-ai)
+- **Claim records**: `G23-initial-review` · `G23-later-recap`. Checked 2026-10-26; dates, samples, and methods are recorded in JSON.
 
-`G23-later-recap`: The September vendor article repeats outcomes in the April company release. Not a new observation or independent validation; do not double-count the figures. [Source 1](https://cloud.google.com/transform/agentic-factory-manufacturing-new-age-of-autonomy-industrial-ai)
+### G24. MING Labs: agent-role retirement and accountability redesign
 
-### G24. MING Labs
-
-- **Workflow and judgment**: MING retired coordination agent Major Tom and redesigned workflow ownership.
-- **Evidence and limits**: `G24-initial-review`, published 2026-04-02, checked 2026-10-26. Self-report of one role retired after 13 days, not other agents’ outcomes or companywide AI withdrawal. [Source 1](https://www.minglabs.com/insights/articles/we-fired-an-ai-agent) · [Source 2](https://www.minglabs.com/insights/articles/we-fired-an-ai-agent.json)
+- **Reported workflow**: After auditing 764 internal messages from 2026-03-17 to 2026-03-30, MING retired coordination agent Major Tom after 13 days and redesigned workflow ownership. A company retrospective and machine-readable audit summary are public, while raw logs remain private.
+- **Practice questions**: Specify an accountable owner, review date, and stop criteria in the execution contract for every agent role, and test whether message volume is separated from completed decisions, rework reduction, and coordination overhead to catch redundant agent layers.
+- **Evidence limits**: Pre-baseline self-report of retiring one coordination role after 13 days; do not combine it with other agents' outcomes or treat it as a companywide AI withdrawal. `ORG · ADJUSTED · SELF`. [Source 2026-04-02](https://www.minglabs.com/insights/articles/we-fired-an-ai-agent) [Audit JSON 2026-04-02](https://www.minglabs.com/insights/articles/we-fired-an-ai-agent.json)
+- **Claim records**: `G24-initial-review`. Checked 2026-10-26; dates, samples, and methods are recorded in JSON.
 <!-- public-case-records:end -->

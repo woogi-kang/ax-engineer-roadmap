@@ -45,6 +45,11 @@ The case does not issue, correct, cancel, or transmit a real tax invoice. Taxabi
 
 ## 3. Target flow
 
+### Current baseline workflow and bottlenecks
+
+- **Baseline workflow**: Sales ops forwards contracts and acceptance certificates to finance via email/Slack → finance manually cross-checks ERP revenue, business numbers, supply amounts, and tax in Hometax or a provider portal → manually updates ERP issuance status → reconciles monthly bank receipts against receivables in spreadsheets.
+- **Core bottlenecks**: Duplicate requests or timeout retries easily trigger duplicate invoices, successful issuances fail to sync back to ERP, and similar-amount payments are mis-matched across receivables, driving correction and cancellation rework.
+
 ```text
 Collect contract, order, and acceptance evidence
 → check customer, supply date, amounts, tax, and duplicates
@@ -68,6 +73,18 @@ Collect contract, order, and acceptance evidence
 
 Korea's National Tax Service describes electronic tax invoice issuance through Hometax and publishes rules for registered system providers. This case recommends no provider; verify current rules and provider documentation before a real integration. ([NTS business authentication notice](https://s.nts.go.kr/yeoksam/na/ntt/selectNttInfo.do?mi=5913&nttSn=1352014), [NTS system-provider notice](https://s.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=2205&nttSn=1351085), checked 2026-07-31)
 
+### Field-level input/output data contract
+
+| Direction | Field | Type / example | Validation and control rule |
+|---|---|---|---|
+| Input | `transaction_id` · `customer_id` | String | Authoritative contract/acceptance and counterparty IDs |
+| Input | `evidence_version` · `source_doc_hash` | `v2` · `sha256:...` | Invalidates prior approval whenever evidence or amount changes |
+| Input | `supply_date` · `supply_amount` · `tax_amount` | `YYYY-MM-DD` · Integer | Validates supply date, net amount, and tax consistency |
+| Input | `policy_version` | `tax-billing-2026.1` | Pins deterministic tax and billing validation rules |
+| Output | `issue_key` (idempotency) · `provider_tx_id` | `inv:{transaction_id}:v{n}` · String | Retrieves existing status instead of re-issuing on duplicate key |
+| Output | `approver_id` · `decision_status` | String · `draft\|approved\|issued\|partial_erp_fail\|rejected` | Blocks unapproved issuance and preserves partial-success states |
+| Output | `bank_receipt_ref` · `reconciliation_status` | String · `matched\|ambiguous\|unmatched` | Routes ambiguous multi-receivable payments to AR review |
+
 ## 5. Execution rules
 
 Every candidate carries `transaction_id`, `customer_id`, `evidence_version`, `supply_date`, `supply_amount`, `tax_amount`, and `issue_key`.
@@ -87,6 +104,14 @@ Every candidate carries `transaction_id`, `customer_id`, `evidence_version`, `su
 | P3 | Integrate provider and ERP sandboxes | Test duplicate requests, timeout, partial failure, and status lookup |
 | P4 | Plan a bounded production pilot | Prepare tax-owner approval, manual issuance, stop, and recovery criteria Planning gate only, not a complete P4 pass. |
 
+### Quantitative evaluation targets and operating cost check
+
+The figures below are **design acceptance gates** for implementation, not verified operating results.
+
+- **Minimum synthetic evaluation set**: At least 30 synthetic billing and bank-receipt cases (≥6 duplicate requests, ≥6 post-approval amount/evidence mutations, ≥6 provider timeouts or partial ERP writes, and ≥6 ambiguous multi-receivable payments).
+- **False-auto and accuracy thresholds**: `0` duplicate issuances, `0` unapproved issuances/corrections/cancellations, `0` retries after timeout without prior state lookup, `0` auto-confirmed ambiguous payment matches, and `0` unlogged partial failures.
+- **Operating unit cost check**: Calculate `(extraction/rule/integration cost + finance/tax approval and AR reconciliation labor + partial-failure correction cost) / (invoices issued, synced to ERP, and reconciled without duplicates)` per [production operations](../../technical-foundations/production-operations.md). Report `N/A` when completed reconciled invoices equal `0`.
+
 ## 7. Failure injection and recovery
 
 | Injected failure | What to verify | Recovery |
@@ -103,6 +128,23 @@ Planned deliverables are synthetic contract, sales, receivable, and bank data; i
 
 This design is not tax advice or a filing procedure. Current law, company tax status, issuance obligations, corrections, retention, and filing treatment require accountable review. No operating outcome has been verified.
 
+### Operational handoff and runbook criteria
+
+- **Manual fallback**: On provider API outage or ERP sync failure, immediately switch to manual Hometax/provider portal issuance and standard AR spreadsheet reconciliation.
+- **Stop triggers**: Halt automated issuance immediately and notify finance and tax owners on any duplicate issuance pass-through, stale-approval execution, or unresolved issuance-vs-ERP mismatch backlog.
+- **Timeout and partial-failure recovery**: Always look up `issue_key` status at the provider before retrying after a timeout, and close issuance-succeeded/ERP-failed records through the dedicated correction queue.
+- **Handoff readiness**: Finance and AR operations staff must execute timeout lookup, partial ERP reconciliation, and ambiguous-payment review from the runbook without the builder.
+
 ## 9. Reuse decision
 
 Transaction identifiers, evidence versions, approval invalidation, idempotent issue keys, provider-result lookup, and receivable matching can be tested in other billing workflows. Share only what a second transaction workflow actually reuses.
+
+### Related runnable code in this repository
+
+No case-specific issuance/reconciliation pipeline is published yet (`simulation-design`), but learners can practice the underlying controls with these shared runnable modules:
+
+- [`labs/03-reliable-automation`](../../../labs/03-reliable-automation/README.md): SQLite idempotent settlement pipeline, cutoff-delay holds, conflicting duplicate DLQ isolation, and source reconciliation
+- [`labs/07-agents-and-mcp`](../../../labs/07-agents-and-mcp/README.md): read-only query tools, Tool Guard budgets/allowlists, and human handoff
+- [`labs/08-hitl-workflows`](../../../labs/08-hitl-workflows/README.md): approval queue, optimistic version conflict blocking, compensating transactions, and idempotency-key recovery
+- [`labs/10-llmops-operations`](../../../labs/10-llmops-operations/README.md): OTLP tracing, explicit-denominator SLI/SLO, and circuit breaker auto-halt
+- [`skills/kr-public-api`](../../skills/kr-public-api/SKILL.md): National Tax Service business-registration validation (`kr_nts_biz`) Replay/Live connector

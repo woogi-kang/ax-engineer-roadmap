@@ -60,6 +60,18 @@ After a repair, rerun the affected failure and the existing evaluation set. Add 
 
 P1–P5 describe a practice path. A listed feature or added assessment requirement does not imply implementation. Verify each case's current implementation stage and evidence level against its `case.json` and execution records.
 
+## Runnable reference codebase (`labs/`, `skills/`, `capstone/`)
+
+This repository ships runnable reference implementations for practicing the core engineering controls behind P1–P5 locally. Passing these automated suites verifies technical mechanics and does not waive P1–P5 exit criteria such as independent unseen-scenario review or production approval.
+
+| Project stage | Reference code labs (`labs/`) | Reusable skills and capstone |
+|---|---|---|
+| P1. Safe Assistant | [`01-discovery`](../../labs/01-discovery/README.md), [`04-llm-engineering-eval`](../../labs/04-llm-engineering-eval/README.md), [`06-enterprise-rag`](../../labs/06-enterprise-rag/README.md) | [`capstone/`](../../capstone/README.md) (latest-version indexing & citations) |
+| P2. Human-Approved Workflow | [`02-process-redesign`](../../labs/02-process-redesign/README.md), [`08-hitl-workflows`](../../labs/08-hitl-workflows/README.md) | [`capstone/`](../../capstone/README.md) (`legal`/`exec` approval queue) |
+| P3. Sandbox Integration | [`03-reliable-automation`](../../labs/03-reliable-automation/README.md), [`07-agents-and-mcp`](../../labs/07-agents-and-mcp/README.md), [`09-enterprise-security`](../../labs/09-enterprise-security/README.md) | [`skills/kr-public-api`](../../skills/kr-public-api/SKILL.md) (Replay/Live dual mode) |
+| P4. Production Pilot / Simulation | [`05-local-llm-serving`](../../labs/05-local-llm-serving/README.md), [`10-llmops-operations`](../../labs/10-llmops-operations/README.md) | [`labs/README.md`](../../labs/README.md) (`pytest` 80 tests) |
+| P5. Second-Workflow Reuse | [`labs/shared/eval_runner.py`](../../labs/shared/eval_runner.py) | [`skills/hwpx-kit`](../../skills/hwpx-kit/SKILL.md), [`skills/kr-public-api`](../../skills/kr-public-api/SKILL.md), [`capstone/`](../../capstone/README.md) |
+
 ## Common submission package
 
 - Problem, user, and baseline
@@ -76,6 +88,7 @@ Templates:
 - [Experiment Card](../toolkit/experiment-card.md)
 - [Workflow Execution Rules](../toolkit/execution-contract.md)
 - [Evidence Ledger](../toolkit/evidence-ledger.md)
+- [Case Study Template](../toolkit/case-study-template.md)
 - [Capstone design checklist](../research/ax-failure-cases.md#checklist-for-capstone-design): eight questions drawn from 16 public failure and stop cases. Answer them right after choosing the workflow and carry the answers into the execution rules and experiment card.
 
 ## Exit rule
