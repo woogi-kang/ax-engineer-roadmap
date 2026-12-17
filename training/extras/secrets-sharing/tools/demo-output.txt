@@ -1,0 +1,149 @@
+# git 2.43.0, made by tools/demo.sh in a temporary folder (prompt ~/practice/cafe-app)
+
+##### kim
+
+=== leak: .gitignore 없이 git add .
+$ git status --short
+?? .env.local
+?? app/
+?? package.json
+$ git add .
+$ git commit -m "feat: 메뉴 화면 첫 버전"
+[main (root-commit) bdbb8a4] feat: 메뉴 화면 첫 버전
+ 3 files changed, 9 insertions(+)
+ create mode 100644 .env.local
+ create mode 100644 app/page.tsx
+ create mode 100644 package.json
+$ git show --stat --oneline HEAD
+bdbb8a4 feat: 메뉴 화면 첫 버전
+ .env.local   | 3 +++
+ app/page.tsx | 3 +++
+ package.json | 3 +++
+ 3 files changed, 9 insertions(+)
+$ git push origin main
+To https://github.com/kim/cafe-app.git
+ * [new branch]      main -> main
+
+=== teammate: lee가 clone하면 .env.local이 같이 와요
+
+##### lee
+$ ls -a
+.
+..
+.env.local
+.git
+app
+package.json
+$ cat .env.local
+MENU_API_URL=http://localhost:8000
+NEXT_PUBLIC_SHOP_PHONE=02-123-4567
+DATABASE_URL=postgresql://postgres.abcd:old-pass-1111@pooler.example.com:6543/postgres
+
+=== rotate: 새 비밀번호를 .env.local에 (kim)
+
+##### kim
+$ git status --short
+ M .env.local
+
+=== untrack: 기록 대상에서 빼고 .gitignore
+$ git rm --cached .env.local
+rm '.env.local'
+$ git status --short
+D  .env.local
+?? .env.example
+?? .gitignore
+$ git check-ignore -v .env.local
+.gitignore:1:.env*	.env.local
+$ git add .gitignore .env.example
+$ git commit -m "chore: .env.local을 기록에서 빼고 .env.example 추가"
+[main ca8f04e] chore: .env.local을 기록에서 빼고 .env.example 추가
+ 3 files changed, 6 insertions(+), 3 deletions(-)
+ create mode 100644 .env.example
+ delete mode 100644 .env.local
+ create mode 100644 .gitignore
+$ git push origin main
+To https://github.com/kim/cafe-app.git
+   bdbb8a4..ca8f04e  main -> main
+$ ls -a
+.
+..
+.env.example
+.env.local
+.git
+.gitignore
+app
+package.json
+
+=== history: 지난 커밋에는 옛 값이 남아요
+$ git log --oneline -- .env.local
+ca8f04e chore: .env.local을 기록에서 빼고 .env.example 추가
+bdbb8a4 feat: 메뉴 화면 첫 버전
+$ git show HEAD~1:.env.local
+MENU_API_URL=http://localhost:8000
+NEXT_PUBLIC_SHOP_PHONE=02-123-4567
+DATABASE_URL=postgresql://postgres.abcd:old-pass-1111@pooler.example.com:6543/postgres
+
+=== lee pull: 파일이 지워져요
+
+##### lee
+$ git pull origin main
+From https://github.com/kim/cafe-app
+ * branch            main       -> FETCH_HEAD
+   bdbb8a4..ca8f04e  main       -> origin/main
+Updating bdbb8a4..ca8f04e
+Fast-forward
+ .env.example | 4 ++++
+ .env.local   | 3 ---
+ .gitignore   | 2 ++
+ 3 files changed, 6 insertions(+), 3 deletions(-)
+ create mode 100644 .env.example
+ delete mode 100644 .env.local
+ create mode 100644 .gitignore
+$ ls -a
+.
+..
+.env.example
+.git
+.gitignore
+app
+package.json
+
+=== newcomer: park이 처음 받을 때
+
+##### park
+$ ls -a
+.
+..
+.env.example
+.git
+.gitignore
+app
+package.json
+$ cat .env.example
+# 우리 카페 앱에 필요한 환경 변수 이름이에요. 값은 팀 볼트에서 받아요.
+MENU_API_URL=http://localhost:8000
+NEXT_PUBLIC_SHOP_PHONE=02-123-4567
+DATABASE_URL=postgresql://postgres.[PROJECT-REF]:[YOUR-PASSWORD]@[POOLER-HOST]:6543/postgres
+$ cp .env.example .env.local
+$ git status --short
+
+=== after: 정리를 마친 kim의 폴더
+
+##### kim
+$ git check-ignore -v .env.local
+.gitignore:1:.env*	.env.local
+$ git status --short
+$ git rm --cached .env.local
+fatal: pathspec '.env.local' did not match any files
+
+=== modified: .env.local을 고친 채로 pull하면 (lee의 다른 폴더, kim이 빼기 전 커밋)
+$ git status --short
+ M .env.local
+$ git pull origin main
+From https://github.com/kim/cafe-app
+ * branch            main       -> FETCH_HEAD
+error: Your local changes to the following files would be overwritten by merge:
+	.env.local
+Please commit your changes or stash them before you merge.
+Aborting
+Updating bdbb8a4..ca8f04e

@@ -1,0 +1,448 @@
+== why: park's PR merged without a review
+
+$ [park ~/practice/team-intro] gh pr create --title "docs: park 소개와 팀원 링크 추가" --body "park.md를 만들고 README에 링크를 달았어요"
+https://github.com/kim/team-intro/pull/3
+[rc=0]
+
+$ [kim ~/practice/team-intro] gh pr merge 3 --merge
+✓ Merged pull request kim/team-intro#3 (docs: park 소개와 팀원 링크 추가)
+[rc=0]
+
+$ [kim ~/practice/team-intro] git pull origin main
+remote: Enumerating objects: 7, done.
+remote: Counting objects: 100% (7/7), done.
+remote: Compressing objects: 100% (4/4), done.
+remote: Total 5 (delta 0), reused 0 (delta 0), pack-reused 0
+Unpacking objects: 100% (5/5), 734 bytes | 734.00 KiB/s, done.
+From https://github.com/kim/team-intro
+ * branch            main       -> FETCH_HEAD
+   6d5c7b6..e67a8e0  main       -> origin/main
+Updating 6d5c7b6..e67a8e0
+Fast-forward
+ README.md | 6 ++++++
+ park.md   | 1 +
+ 2 files changed, 7 insertions(+)
+ create mode 100644 park.md
+[rc=0]
+
+$ [kim ~/practice/team-intro] grep -n "park" README.md
+9:- [park](prak.md)
+[rc=0]
+
+$ [lee ~/practice/team-intro] git pull origin main
+remote: Enumerating objects: 7, done.
+remote: Counting objects: 100% (7/7), done.
+remote: Compressing objects: 100% (4/4), done.
+remote: Total 5 (delta 0), reused 0 (delta 0), pack-reused 0
+Unpacking objects: 100% (5/5), 734 bytes | 734.00 KiB/s, done.
+From https://github.com/kim/team-intro
+ * branch            main       -> FETCH_HEAD
+   6d5c7b6..e67a8e0  main       -> origin/main
+Updating 6d5c7b6..e67a8e0
+Fast-forward
+ README.md | 6 ++++++
+ park.md   | 1 +
+ 2 files changed, 7 insertions(+)
+ create mode 100644 park.md
+[rc=0]
+
+$ [lee ~/practice/team-intro] sed -i 's/prak.md/park.md/' README.md && git add README.md && git commit -m 'fix: park 링크 주소 고치기'
+[main e59512e] fix: park 링크 주소 고치기
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[rc=0]
+
+$ [lee ~/practice/team-intro] git push origin main
+Enumerating objects: 5, done.
+Counting objects: 100% (5/5), done.
+Delta compression using up to 4 threads
+Compressing objects: 100% (3/3), done.
+Writing objects: 100% (3/3), 392 bytes | 392.00 KiB/s, done.
+Total 3 (delta 1), reused 0 (delta 0), pack-reused 0
+To https://github.com/kim/team-intro.git
+   e67a8e0..e59512e  main -> main
+[rc=0]
+
+$ [kim ~/practice/team-intro] git pull origin main
+remote: Enumerating objects: 5, done.
+remote: Counting objects: 100% (5/5), done.
+remote: Compressing objects: 100% (3/3), done.
+remote: Total 3 (delta 1), reused 0 (delta 0), pack-reused 0
+Unpacking objects: 100% (3/3), 372 bytes | 372.00 KiB/s, done.
+From https://github.com/kim/team-intro
+ * branch            main       -> FETCH_HEAD
+   e67a8e0..e59512e  main       -> origin/main
+Updating e67a8e0..e59512e
+Fast-forward
+ README.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[rc=0]
+
+$ [kim ~/practice/team-intro] git log --oneline
+e59512e (HEAD -> main, origin/main) fix: park 링크 주소 고치기
+e67a8e0 Merge pull request #3 from kim/feature/park-intro
+1231620 docs: park 소개와 팀원 링크 추가
+6d5c7b6 feat: lee 소개 추가
+bf473fc Merge pull request #2 from kim/feature/kim-hobby
+f300d9c feat: kim 취미 추가
+6f19ec7 feat: kim 소개 추가
+17765fc docs: README 추가
+[rc=0]
+== part 1: kim opens a PR and asks lee
+
+$ [kim ~/practice/team-intro] git checkout -b feature/meeting-rules
+Switched to a new branch 'feature/meeting-rules'
+[rc=0]
+
+$ [kim ~/practice/team-intro] git diff
+diff --git a/README.md b/README.md
+index a29fa56..a693ef0 100644
+--- a/README.md
++++ b/README.md
+@@ -7,3 +7,9 @@
+ - [kim](kim.md)
+ - [lee](lee.md)
+ - [park](park.md)
++
++## 모임 규칙
++
++- 모임은 매주 화요일 저녁 8시예요.
++- 늦으면 단톡방에 먼져 알려요.
++- 회의록은 돌아가며 써요.
+[rc=0]
+
+$ [kim ~/practice/team-intro] git add README.md && git commit -m 'docs: 모임 규칙 추가'
+[feature/meeting-rules 0082bbb] docs: 모임 규칙 추가
+ 1 file changed, 6 insertions(+)
+[rc=0]
+
+$ [kim ~/practice/team-intro] git push origin feature/meeting-rules
+Enumerating objects: 5, done.
+Counting objects: 100% (5/5), done.
+Delta compression using up to 4 threads
+Compressing objects: 100% (3/3), done.
+Writing objects: 100% (3/3), 564 bytes | 564.00 KiB/s, done.
+Total 3 (delta 0), reused 0 (delta 0), pack-reused 0
+To https://github.com/kim/team-intro.git
+ * [new branch]      feature/meeting-rules -> feature/meeting-rules
+[rc=0]
+
+$ [kim ~/practice/team-intro] gh pr create --title "docs: 모임 규칙 추가" --body "README에 모임 규칙 세 줄을 적었어요" --reviewer lee
+https://github.com/kim/team-intro/pull/4
+[rc=0]
+
+$ [kim ~/practice/team-intro] gh pr view 4
+docs: 모임 규칙 추가 kim/team-intro#4
+Open • kim (kim) wants to merge 1 commit into main from feature/meeting-rules • about 1 minute ago
++6 -0 • No checks
+Reviewers: lee (lee) (Requested)
+
+
+  README에 모임 규칙 세 줄을 적었어요
+
+
+View this pull request on GitHub: https://github.com/kim/team-intro/pull/4
+[rc=0]
+== part 2: lee reviews
+
+$ [lee ~/practice/team-intro] gh pr status
+
+Relevant pull requests in kim/team-intro
+
+Current branch
+  There is no pull request associated with [main]
+
+Created by you
+  You have no open pull requests
+
+Requesting a code review from you
+  #4  docs: 모임 규칙 추가 [feature/meeting-rules] ✓ No merge conflicts
+[rc=0]
+
+$ [lee ~/practice/team-intro] gh pr checkout 4
+remote: Enumerating objects: 5, done.
+remote: Counting objects: 100% (5/5), done.
+remote: Compressing objects: 100% (3/3), done.
+remote: Total 3 (delta 0), reused 0 (delta 0), pack-reused 0
+Unpacking objects: 100% (3/3), 544 bytes | 544.00 KiB/s, done.
+From https://github.com/kim/team-intro
+ * [new branch]      feature/meeting-rules -> origin/feature/meeting-rules
+branch 'feature/meeting-rules' set up to track 'origin/feature/meeting-rules'.
+Switched to a new branch 'feature/meeting-rules'
+[rc=0]
+
+$ [lee ~/practice/team-intro] git branch
+* feature/meeting-rules
+  main
+[rc=0]
+
+$ [lee ~/practice/team-intro] tail -4 README.md
+
+- 모임은 매주 화요일 저녁 8시예요.
+- 늦으면 단톡방에 먼져 알려요.
+- 회의록은 돌아가며 써요.
+[rc=0]
+
+$ [lee ~/practice/team-intro] gh pr review 4 --request-changes -b "오타 하나와 장소 한 줄을 댓글로 남겼어요"
++ Requested changes to pull request kim/team-intro#4
+[rc=0]
+
+$ [kim ~/practice/team-intro] gh pr view 4
+docs: 모임 규칙 추가 kim/team-intro#4
+Open • kim (kim) wants to merge 1 commit into main from feature/meeting-rules • about 1 minute ago
++6 -0 • No checks
+Reviewers: lee (Changes requested)
+
+
+  README에 모임 규칙 세 줄을 적었어요
+
+
+lee requested changes (Collaborator) • 1m • Newest comment
+
+  오타 하나와 장소 한 줄을 댓글로 남겼어요
+
+
+View this pull request on GitHub: https://github.com/kim/team-intro/pull/4
+[rc=0]
+== part 3: kim applies the suggestion on the web, then fixes the rest
+
+$ [kim ~/practice/trap/team-intro] git add README.md && git commit -m 'docs: 모임 장소 추가'
+[feature/meeting-rules abc2941] docs: 모임 장소 추가
+ 1 file changed, 1 insertion(+)
+[rc=0]
+
+$ [kim ~/practice/trap/team-intro] git push origin feature/meeting-rules
+To https://github.com/kim/team-intro.git
+ ! [rejected]        feature/meeting-rules -> feature/meeting-rules (fetch first)
+error: failed to push some refs to 'https://github.com/kim/team-intro.git'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+[rc=1]
+
+$ [kim ~/practice/trap/team-intro] git pull origin feature/meeting-rules
+remote: Enumerating objects: 5, done.
+remote: Counting objects: 100% (5/5), done.
+remote: Compressing objects: 100% (3/3), done.
+remote: Total 3 (delta 1), reused 0 (delta 0), pack-reused 0
+Unpacking objects: 100% (3/3), 411 bytes | 411.00 KiB/s, done.
+From https://github.com/kim/team-intro
+ * branch            feature/meeting-rules -> FETCH_HEAD
+   0082bbb..3235215  feature/meeting-rules -> origin/feature/meeting-rules
+Auto-merging README.md
+Merge made by the 'ort' strategy.
+ README.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[rc=0]
+
+$ [kim ~/practice/trap/team-intro] git log --oneline -4
+b640afd (HEAD -> feature/meeting-rules) Merge branch 'feature/meeting-rules' of https://github.com/kim/team-intro into feature/meeting-rules
+abc2941 docs: 모임 장소 추가
+3235215 (origin/feature/meeting-rules) fix: 먼져를 먼저로 고치기
+0082bbb docs: 모임 규칙 추가
+[rc=0]
+
+$ [kim ~/practice/team-intro] git pull origin feature/meeting-rules
+remote: Enumerating objects: 5, done.
+remote: Counting objects: 100% (5/5), done.
+remote: Compressing objects: 100% (3/3), done.
+remote: Total 3 (delta 1), reused 0 (delta 0), pack-reused 0
+Unpacking objects: 100% (3/3), 411 bytes | 411.00 KiB/s, done.
+From https://github.com/kim/team-intro
+ * branch            feature/meeting-rules -> FETCH_HEAD
+   0082bbb..3235215  feature/meeting-rules -> origin/feature/meeting-rules
+Updating 0082bbb..3235215
+Fast-forward
+ README.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[rc=0]
+
+$ [kim ~/practice/team-intro] git log --oneline -3
+3235215 (HEAD -> feature/meeting-rules, origin/feature/meeting-rules) fix: 먼져를 먼저로 고치기
+0082bbb docs: 모임 규칙 추가
+e59512e (origin/main, main) fix: park 링크 주소 고치기
+[rc=0]
+
+$ [kim ~/practice/team-intro] git diff
+diff --git a/README.md b/README.md
+index 49005cc..66f699d 100644
+--- a/README.md
++++ b/README.md
+@@ -13,3 +13,4 @@
+ - 모임은 매주 화요일 저녁 8시예요.
+ - 늦으면 단톡방에 먼저 알려요.
+ - 회의록은 돌아가며 써요.
++- 장소는 온라인 회의방이에요.
+[rc=0]
+
+$ [kim ~/practice/team-intro] git add README.md && git commit -m 'docs: 모임 장소 추가'
+[feature/meeting-rules ef69508] docs: 모임 장소 추가
+ 1 file changed, 1 insertion(+)
+[rc=0]
+
+$ [kim ~/practice/team-intro] git push origin feature/meeting-rules
+Enumerating objects: 5, done.
+Counting objects: 100% (5/5), done.
+Delta compression using up to 4 threads
+Compressing objects: 100% (3/3), done.
+Writing objects: 100% (3/3), 425 bytes | 425.00 KiB/s, done.
+Total 3 (delta 1), reused 0 (delta 0), pack-reused 0
+To https://github.com/kim/team-intro.git
+   3235215..ef69508  feature/meeting-rules -> feature/meeting-rules
+[rc=0]
+
+$ [kim ~/practice/team-intro] git log --oneline -4
+ef69508 (HEAD -> feature/meeting-rules, origin/feature/meeting-rules) docs: 모임 장소 추가
+3235215 fix: 먼져를 먼저로 고치기
+0082bbb docs: 모임 규칙 추가
+e59512e (origin/main, main) fix: park 링크 주소 고치기
+[rc=0]
+== part 3b: lee approves, kim merges
+
+$ [lee ~/practice/team-intro] git pull origin feature/meeting-rules
+remote: Enumerating objects: 8, done.
+remote: Counting objects: 100% (8/8), done.
+remote: Compressing objects: 100% (6/6), done.
+remote: Total 6 (delta 2), reused 0 (delta 0), pack-reused 0
+Unpacking objects: 100% (6/6), 786 bytes | 786.00 KiB/s, done.
+From https://github.com/kim/team-intro
+ * branch            feature/meeting-rules -> FETCH_HEAD
+   0082bbb..ef69508  feature/meeting-rules -> origin/feature/meeting-rules
+Updating 0082bbb..ef69508
+Fast-forward
+ README.md | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+[rc=0]
+
+$ [lee ~/practice/team-intro] gh pr review 4 --approve
+✓ Approved pull request kim/team-intro#4
+[rc=0]
+
+$ [kim ~/practice/team-intro] gh pr view 4
+docs: 모임 규칙 추가 kim/team-intro#4
+Open • kim (kim) wants to merge 3 commits into main from feature/meeting-rules • about 1 minute ago
++7 -0 • No checks
+Reviewers: lee (Approved)
+
+
+  README에 모임 규칙 세 줄을 적었어요
+
+
+———————— Not showing 1 comment ————————
+
+
+lee approved (Collaborator) • 1m • Newest comment
+
+  No body provided
+
+
+Use --comments to view the full conversation
+View this pull request on GitHub: https://github.com/kim/team-intro/pull/4
+[rc=0]
+
+$ [kim ~/practice/team-intro] gh pr merge 4 --merge
+✓ Merged pull request kim/team-intro#4 (docs: 모임 규칙 추가)
+[rc=0]
+
+$ [kim ~/practice/team-intro] git checkout main
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+[rc=0]
+
+$ [kim ~/practice/team-intro] git pull origin main
+remote: Enumerating objects: 1, done.
+remote: Counting objects: 100% (1/1), done.
+remote: Total 1 (delta 0), reused 0 (delta 0), pack-reused 0
+Unpacking objects: 100% (1/1), 276 bytes | 276.00 KiB/s, done.
+From https://github.com/kim/team-intro
+ * branch            main       -> FETCH_HEAD
+   e59512e..85b6d41  main       -> origin/main
+Updating e59512e..85b6d41
+Fast-forward
+ README.md | 7 +++++++
+ 1 file changed, 7 insertions(+)
+[rc=0]
+
+$ [kim ~/practice/team-intro] git log --oneline -5
+85b6d41 (HEAD -> main, origin/main) Merge pull request #4 from kim/feature/meeting-rules
+ef69508 (origin/feature/meeting-rules, feature/meeting-rules) docs: 모임 장소 추가
+3235215 fix: 먼져를 먼저로 고치기
+0082bbb docs: 모임 규칙 추가
+e59512e fix: park 링크 주소 고치기
+[rc=0]
+== part 4: draft PR, then a protected main
+
+$ [kim ~/practice/team-intro] git checkout -b feature/kim-photo
+Switched to a new branch 'feature/kim-photo'
+[rc=0]
+
+$ [kim ~/practice/team-intro] git add kim.md && git commit -m 'docs: kim 사진 자리 추가'
+[feature/kim-photo c6a37d4] docs: kim 사진 자리 추가
+ 1 file changed, 1 insertion(+)
+[rc=0]
+
+$ [kim ~/practice/team-intro] git push origin feature/kim-photo
+Enumerating objects: 5, done.
+Counting objects: 100% (5/5), done.
+Delta compression using up to 4 threads
+Compressing objects: 100% (2/2), done.
+Writing objects: 100% (3/3), 395 bytes | 395.00 KiB/s, done.
+Total 3 (delta 0), reused 0 (delta 0), pack-reused 0
+To https://github.com/kim/team-intro.git
+ * [new branch]      feature/kim-photo -> feature/kim-photo
+[rc=0]
+
+$ [kim ~/practice/team-intro] gh pr create --draft --title "docs: kim 사진 자리 추가" --body "사진은 다음 주에 넣을게요"
+https://github.com/kim/team-intro/pull/5
+[rc=0]
+
+$ [kim ~/practice/team-intro] gh pr view 5
+docs: kim 사진 자리 추가 kim/team-intro#5
+Draft • kim (kim) wants to merge 1 commit into main from feature/kim-photo • about 1 minute ago
++1 -0 • No checks
+
+
+  사진은 다음 주에 넣을게요
+
+
+View this pull request on GitHub: https://github.com/kim/team-intro/pull/5
+[rc=0]
+
+$ [kim ~/practice/team-intro] gh pr ready 5
+✓ Pull request kim/team-intro#5 is marked as "ready for review"
+[rc=0]
+
+$ [kim ~/practice/team-intro] gh pr edit 5 --add-reviewer lee
+https://github.com/kim/team-intro/pull/5
+[rc=0]
+
+$ [kim ~/practice/team-intro] gh pr merge 5 --merge
+X Pull request kim/team-intro#5 is not mergeable: the base branch policy prohibits the merge.
+To have the pull request merged after all the requirements have been met, add the `--auto` flag.
+To use administrator privileges to immediately merge the pull request, add the `--admin` flag.
+[rc=1]
+
+$ [kim ~/practice/team-intro] gh pr status
+
+Relevant pull requests in kim/team-intro
+
+Current branch
+  #5  docs: kim 사진 자리 추가 [feature/kim-photo]
+  - Review required ✓ No merge conflicts
+
+Created by you
+  #5  docs: kim 사진 자리 추가 [feature/kim-photo]
+  - Review required ✓ No merge conflicts
+
+Requesting a code review from you
+  You have no pull requests to review
+[rc=0]
+
+$ [lee ~/practice/team-intro] gh pr review 5 --approve
+✓ Approved pull request kim/team-intro#5
+[rc=0]
+
+$ [kim ~/practice/team-intro] gh pr merge 5 --merge
+✓ Merged pull request kim/team-intro#5 (docs: kim 사진 자리 추가)
+[rc=0]
