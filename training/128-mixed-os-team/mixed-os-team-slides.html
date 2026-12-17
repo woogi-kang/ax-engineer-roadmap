@@ -1,0 +1,956 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Windows와 Mac이 섞인 팀</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>section{position:relative;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+[data-pdf="hide"]{visibility:hidden}
+section *{box-sizing:border-box}
+p,h1,h2,h3,ul,ol{margin:0}
+h1{font-size:96px;font-weight:600;line-height:1.1} h2{font-size:64px;font-weight:600;line-height:1.15} h3{font-size:44px;font-weight:600;line-height:1.2} p{font-size:32px;line-height:1.4}
+x-icon,x-shape{display:block;flex:none}
+x-icon svg,x-shape svg{display:block;width:100%;height:100%}
+x-shape[kind=ellipse]{border-radius:50%}
+table{border-collapse:collapse;width:100%}
+td,th{padding:0.35em 0.6em;text-align:left;border-bottom:1px solid #ccc;vertical-align:top}
+aside{display:none}
+.cp-cover{position:absolute;bottom:52px;font:400 20px/1.5 'Noto Sans KR',Arial,sans-serif;letter-spacing:0;white-space:pre;pointer-events:none}
+html,body{margin:0;height:100%;background:#E9E7E1;transition:background .3s;overflow:hidden;font-family:'Noto Sans KR',Arial,sans-serif}
+#pl-stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;overflow:hidden;background:#F6F5F1}
+#pl-stage>section{position:absolute;left:0;top:0;visibility:hidden}
+#pl-stage>section.on{visibility:visible}
+#pl-cp{position:absolute;right:28px;bottom:16px;z-index:40;margin:0;font:400 15px/1.4 'Noto Sans KR',Arial,sans-serif;white-space:nowrap;pointer-events:none;color:rgba(29,35,48,.5)}
+#pl-cp.dark{color:rgba(246,245,241,.5)}
+#pl-cp.off{display:none}
+#pl-cp.chip{padding:2px 10px;border-radius:7px;background:var(--cpbg);right:18px;bottom:14px}
+[data-build-in]{transition:opacity .45s ease,transform .45s ease}
+.pending{opacity:0!important}
+.pending.rise{transform:translateY(40px)!important}
+.pending.pop{transform:scale(.85)!important}
+.hint{position:fixed;top:50%;width:56px;height:56px;margin-top:-28px;padding:0;border:0;border-radius:50%;background:rgba(14,17,23,.6);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;transition:opacity .2s,background .2s}
+.hint svg{display:block;width:24px;height:24px}
+#pl-hl{left:20px}
+#pl-hr{right:20px}
+body.ui .hint{opacity:.7}
+body.ui .hint:hover{opacity:1;background:rgba(14,17,23,.85)}
+#pl-rotate{display:none;position:fixed;left:16px;right:16px;top:16px;padding:12px 16px;border-radius:12px;background:rgba(14,17,23,.88);color:#FFFFFF;font-size:15px;line-height:1.5;text-align:center}
+@media (orientation:portrait) and (max-width:900px){#pl-rotate{display:block}.hint{display:none}}
+#pl-copy{position:fixed;display:none;width:34px;height:34px;padding:0;align-items:center;justify-content:center;border:1px solid #C9CED8;border-radius:8px;background:rgba(255,255,255,.94);color:#4A5263;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);transition:background .15s,color .15s,border-color .15s}
+#pl-copy:hover{background:#FFFFFF;color:#1D2330;border-color:#8C94A4}
+#pl-copy svg{display:block;width:var(--ic,18px);height:var(--ic,18px);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#pl-copy .ok{display:none}
+#pl-copy.done{background:#1F8A4C;border-color:#1F8A4C;color:#FFFFFF}
+#pl-copy.done .cp{display:none}
+#pl-copy.done .ok{display:block}
+#pl-copy[data-tip]:hover::after{content:attr(data-tip);position:absolute;right:0;top:calc(100% + 8px);white-space:nowrap;padding:6px 10px;border-radius:8px;background:#FFFFFF;color:#1D2330;font:500 14px 'Noto Sans KR',Arial,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.25);pointer-events:none}
+#pl-toast{position:fixed;left:50%;top:24px;transform:translateX(-50%);padding:10px 20px;border-radius:10px;background:rgba(14,17,23,.9);color:#FFFFFF;font-size:18px;opacity:0;transition:opacity .2s;pointer-events:none}
+#pl-toast.show{opacity:1}
+#pl-bar{position:fixed;z-index:100;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:2px;padding:6px;border-radius:14px;color:#E6E9EF;font-size:15px;background:rgba(14,17,23,.88);box-shadow:0 4px 18px rgba(0,0,0,.25);opacity:0;transition:opacity .2s}
+body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
+#pl-bar button{position:relative;height:40px;min-width:40px;display:flex;align-items:center;justify-content:center;background:transparent;color:#E6E9EF;border:0;border-radius:10px;padding:0 8px;font:inherit;cursor:pointer}
+#pl-bar button:hover{background:#2C3340}
+#pl-bar button.on{background:#5A3BB8}
+#pl-bar svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#pl-bar .sep{width:1px;height:24px;margin:0 6px;background:#3A4250}
+#pl-count{font-variant-numeric:tabular-nums;white-space:nowrap;padding:0 10px!important}
+#pl-go{display:none;width:64px;height:32px;margin:0 4px;background:#252B36;color:#E6E9EF;border:1px solid #5A6475;border-radius:8px;padding:0 8px;font:inherit;text-align:center}
+#pl-bar.jump #pl-go{display:block}
+#pl-bar.jump #pl-count{display:none}
+#pl-anim .slash{display:none}
+#pl-anim.on .slash{display:inline}
+#pl-bar button[data-tip]:hover::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);white-space:nowrap;padding:6px 10px;border-radius:8px;background:#FFFFFF;color:#1D2330;font-size:14px;font-weight:500;box-shadow:0 2px 8px rgba(0,0,0,.25);pointer-events:none}
+#pl-help{position:fixed;z-index:100;left:50%;bottom:76px;transform:translateX(-50%);display:none;padding:16px 20px;border-radius:12px;background:#FFFFFF;color:#1D2330;font-size:16px;line-height:1.5;box-shadow:0 6px 24px rgba(0,0,0,.3)}
+#pl-help.show{display:block}
+#pl-help table{border-collapse:collapse}
+#pl-help td{padding:4px 10px;border:0}
+#pl-help td:first-child{text-align:right;white-space:nowrap}
+#pl-help kbd{display:inline-block;min-width:26px;padding:1px 7px;border:1px solid #C9CED8;border-bottom-width:2px;border-radius:6px;background:#F6F5F1;font:500 14px 'JetBrains Mono',monospace;text-align:center}
+#pl-help p{margin:10px 0 0;font-size:14px;color:#6A7180}
+#pl-notes{position:fixed;z-index:100;right:92px;bottom:80px;max-height:calc(100vh - 96px);width:min(460px,calc(100vw - 184px));display:none;flex-direction:column;border-radius:14px;background:#FFFFFF;color:#1D2330;box-shadow:0 8px 30px rgba(0,0,0,.3);overflow:hidden}
+#pl-notes.show{display:flex}
+#pl-notes .nin{flex:1;min-height:0;display:flex;flex-direction:column}
+#pl-notes .nh{display:flex;align-items:flex-start;gap:10px;padding:16px 18px 14px;border-bottom:1px solid #ECEAE4;cursor:grab;touch-action:none;user-select:none}
+#pl-notes .grip{flex:none;width:12px;height:20px;margin:1px -2px 0 -6px;fill:#B8BDC7}
+#pl-notes .nh:hover .grip{fill:#6A7180}
+#pl-notes.moving,#pl-notes.moving *{cursor:grabbing!important;user-select:none}
+#pl-notes.moving{box-shadow:0 14px 44px rgba(0,0,0,.38)}
+#pl-notes .rz{position:absolute;z-index:2;touch-action:none}
+#pl-notes .rz[data-d=n]{left:14px;right:14px;top:0;height:7px;cursor:ns-resize}
+#pl-notes .rz[data-d=s]{left:14px;right:14px;bottom:0;height:7px;cursor:ns-resize}
+#pl-notes .rz[data-d=e]{top:14px;bottom:14px;right:0;width:7px;cursor:ew-resize}
+#pl-notes .rz[data-d=w]{top:14px;bottom:14px;left:0;width:7px;cursor:ew-resize}
+#pl-notes .rz[data-d=nw]{left:0;top:0;width:16px;height:16px;cursor:nwse-resize}
+#pl-notes .rz[data-d=ne]{right:0;top:0;width:16px;height:16px;cursor:nesw-resize}
+#pl-notes .rz[data-d=sw]{left:0;bottom:0;width:16px;height:16px;cursor:nesw-resize}
+#pl-notes .rz[data-d=se]{right:0;bottom:0;width:22px;height:22px;cursor:nwse-resize;--g:#B8BDC7;background:linear-gradient(135deg,transparent 40%,var(--g) 40%,var(--g) 47%,transparent 47%,transparent 60%,var(--g) 60%,var(--g) 67%,transparent 67%) 0 0/16px 16px no-repeat}
+#pl-notes .rz[data-d=se]:hover,#pl-notes.moving .rz[data-d=se]{--g:#6A7180}
+#pl-notes .nh-t{flex:1;min-width:0}
+#pl-notes .nh-k{font-size:13px;font-weight:500;color:#6A7180;letter-spacing:.02em}
+#pl-notes .nh-h{margin-top:2px;font-size:19px;font-weight:700;line-height:1.35}
+#pl-notes .nx{flex:none;width:32px;height:32px;border:0;border-radius:8px;background:transparent;color:#6A7180;font-size:22px;line-height:1;cursor:pointer}
+#pl-notes .nx:hover{background:#F0EEE8;color:#1D2330}
+#pl-notes .nb{flex:1;overflow:auto;padding:16px 18px 18px}
+#pl-notes .lead{margin:0 0 14px;padding-left:12px;border-left:4px solid #5A3BB8;font-size:19px;font-weight:700;line-height:1.55;text-wrap:pretty}
+#pl-notes ul{margin:0;padding:0;list-style:none}
+#pl-notes li{position:relative;margin:0 0 10px;padding-left:18px;font-size:17px;line-height:1.65;text-wrap:pretty}
+#pl-notes li::before{content:'';position:absolute;left:3px;top:.72em;width:6px;height:6px;border-radius:50%;background:#B8BDC7}
+#pl-notes code{padding:1px 6px;border-radius:5px;background:#F1EEF9;color:#3F2A8C;font:500 .9em 'JetBrains Mono',monospace;white-space:nowrap}
+#pl-notes .ch{padding:0 6px;border-radius:999px;background:#E8EEFB;color:#2459C9;font-weight:700}
+#pl-notes .meta{margin-top:14px;padding-top:12px;border-top:1px dashed #E1DED6;font-size:14px;line-height:1.6;color:#6A7180}
+#pl-notes .none{font-size:16px;color:#6A7180}
+#pl-notes .nf{display:flex;gap:12px;justify-content:space-between;padding:10px 36px 10px 18px;border-top:1px solid #ECEAE4;background:#FAF9F6;font-size:13px;color:#6A7180}
+#pl-notes .nf b{font-weight:500;color:#1D2330}
+#pl-notes .nf span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pl-notes .nf span:first-child{flex:none;white-space:nowrap}
+@media (max-width:640px){#pl-notes{left:12px;right:12px;width:auto}#pl-notes .rz,#pl-notes .grip{display:none}#pl-notes .nh{cursor:default}#pl-bar button{min-width:34px;padding:0 5px}#pl-bar .sep{margin:0 2px}}
+[data-build-in^="spot"],[data-build-in^="cursor"],[data-build-in^="click"]{visibility:hidden}
+[data-build-in^="draw"]{stroke-dasharray:1;transition:opacity .45s ease,stroke-dashoffset .7s cubic-bezier(.6,0,.3,1)}
+.pending.draw{opacity:1!important;stroke-dashoffset:1}
+.pl-spot{position:absolute;z-index:40;pointer-events:none;border-radius:18px;opacity:0;box-shadow:0 0 0 4px rgba(255,255,255,.92),0 0 0 4000px rgba(10,12,18,.62);transition:left .6s cubic-bezier(.65,0,.35,1),top .6s cubic-bezier(.65,0,.35,1),width .6s cubic-bezier(.65,0,.35,1),height .6s cubic-bezier(.65,0,.35,1),opacity .4s ease}
+.pl-spot.on{opacity:1}
+.pl-cur{position:absolute;z-index:45;width:40px;height:56px;margin:-4px 0 0 -6px;pointer-events:none;opacity:0;transition:left .8s cubic-bezier(.65,0,.35,1),top .8s cubic-bezier(.65,0,.35,1),opacity .3s ease}
+.pl-cur.on{opacity:1}
+.pl-rip{position:absolute;z-index:44;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:5px solid #2459C9;opacity:0;pointer-events:none}
+.pl-rip.go{animation:pl-rip .6s ease-out}
+@keyframes pl-rip{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(3)}}
+#pl-stage [data-pdf="hide"]{visibility:inherit}
+[data-build-in^="lspot"],[data-build-in^="run"],[data-build-in^="zoom"],[data-build-in^="blur"],[data-build-in^="text"],[data-build-in^="pan"],[data-build-in^="kenburns"],[data-build-in^="pulse"],[data-build-in^="grow"],[data-build-in^="shine"],[data-build-in^="shake"]{visibility:hidden}
+[data-build-in^="wipe"]{clip-path:inset(0 0 0 0);transition:opacity .2s ease,clip-path .6s cubic-bezier(.65,0,.35,1)}
+.pending.wipe{opacity:1!important;clip-path:inset(0 100% 0 0)}
+[data-build-in^="slam"]{transition:opacity .25s ease,transform .5s cubic-bezier(.34,1.45,.64,1)}
+.pending.slam{transform:scale(2.2)!important}
+[data-build-in^="slide"]{transition:opacity .3s ease,transform .6s cubic-bezier(.16,1,.3,1)}
+.pending.slide{transform:translate(var(--dx,0px),var(--dy,60px))!important}
+.pending.stagger{opacity:1!important}
+[data-build-in^="stagger"]>*{transition:opacity .35s ease,transform .4s cubic-bezier(.2,.7,.2,1)}
+.pending.stagger>*{opacity:0;transform:translateY(18px)}
+[data-build-in^="mark"]{transition:background-color .45s ease,color .45s ease,text-decoration-color .45s ease,box-shadow .45s ease}
+.pending.mark{opacity:1!important;background-color:transparent!important;color:inherit!important;text-decoration-color:transparent!important;box-shadow:none!important}
+[data-dimgroup]{transition:opacity .45s ease,transform .45s ease,filter .4s ease}
+.pl-dim{filter:grayscale(1) opacity(.38)}
+.pl-blurs>*{transition:opacity .45s ease,transform .45s ease,filter .5s ease}
+.pl-bl{filter:blur(6px) opacity(.5)}
+.pl-veil{position:absolute;z-index:30;pointer-events:none;opacity:.8;transition:left .45s cubic-bezier(.65,0,.35,1),top .45s cubic-bezier(.65,0,.35,1),width .45s cubic-bezier(.65,0,.35,1),height .45s cubic-bezier(.65,0,.35,1),opacity .35s ease}
+.pl-lbar{position:absolute;z-index:31;width:7px;border-radius:4px;background:#2459C9;pointer-events:none;transition:top .45s cubic-bezier(.65,0,.35,1),height .45s cubic-bezier(.65,0,.35,1),left .45s,opacity .35s ease}
+.pl-run{position:absolute;z-index:29;pointer-events:none;border-radius:8px;background:rgba(31,138,76,.17);box-shadow:inset 7px 0 0 #1F8A4C;transition:left .4s cubic-bezier(.65,0,.35,1),top .4s cubic-bezier(.65,0,.35,1),width .4s,height .4s,opacity .3s ease}
+.pl-off{opacity:0!important}</style></head>
+<body>
+<div id="pl-stage">
+<section id="cover" data-transition="fade" style="background:#1D2330;color:#F6F5F1;font-family:'Noto Sans KR', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px;overflow:hidden">
+<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 128</p>
+<h1 data-build-in="slam order 1" style="font-size:100px;font-weight:900;line-height:1.15;color:#F6F5F1">Windows와 Mac이<br>섞인 팀</h1>
+<p style="font-size:40px;line-height:1.4;color:#BFC6D4">줄 끝 문자, 파일 이름 대소문자,<br>실행 권한을 팀 전체가 맞춰요</p>
+<div id="cov-term" style="position:absolute;left:1032px;top:300px;width:760px;height:252px;box-sizing:border-box;background:#1B2029;border-radius:18px;padding:24px 32px;display:flex;flex-direction:column;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;overflow:hidden;background:#262D3A"><div style="height:44px;flex:none;display:flex;flex-direction:row;gap:10px;align-items:flex-start"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div><p style="margin:-4px 0 0 14px;font-family:'Noto Sans KR', Arial, sans-serif;font-size:20px;font-weight:700;line-height:1.2;color:#8A93A3;white-space:nowrap">lee · Windows</p></div><p style="height:40px;font-size:27px;line-height:40px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/team-intro $</span> git add lee.md</p><p style="height:40px;font-size:27px;line-height:40px;white-space:pre;color:#FF9C94">warning: in the working copy of 'lee.md',</p><p style="height:40px;font-size:27px;line-height:40px;white-space:pre;color:#FF9C94">LF will be replaced by CRLF</p><p style="height:40px;font-size:27px;line-height:40px;white-space:pre;color:#FF9C94">the next time Git touches it</p></div>
+<div data-build-in="shine order 2" data-target="cov-term" style="position:absolute;left:0px;top:0px;width:1px;height:1px"></div>
+<aside>Windows와 Mac을 같이 쓰는 팀에서 자주 만나는 문제 세 가지를 모은 챕터예요. 줄 끝 문자(LF와 CRLF), 파일 이름 대소문자, 스크립트 실행 권한이에요. 01 터미널, 02 Git 기본 흐름, 06 팀 레포를 마친 뒤에 봐요. 06에서 만든 team-intro 레포를 kim은 Mac에서, lee는 Windows Git Bash에서 같이 써요. 오른쪽 경고는 이 자료를 만들 때 실제로 실행한 결과이고, 한 줄이 길어서 세 줄로 나눠 적었어요.</aside>
+<p class="cp-cover" style="left: 128px; color: rgba(246, 245, 241, 0.55);">© 2026 Woogi Kang (AX Engineer Roadmap) · MIT License
+저작권·라이선스 표시를 유지하면 자유롭게 복제·수정·배포·활용할 수 있어요.</p></section>
+<section id="toc" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;word-break:keep-all;padding:96px;display:flex;flex-direction:column">
+<h2 style="position:absolute;left:96px;top:80px;font-size:64px;font-weight:700;line-height:1.15;color:#1D2330">오늘의 순서</h2>
+<div style="position:absolute;left:96px;top:230px;width:1728px;height:2px;background:#DCD8CE"></div>
+<p style="position:absolute;left:96px;top:260px;white-space:nowrap;font-size:72px;font-weight:900;line-height:1.35;color:#2459C9;text-align:left;">1</p>
+<p style="position:absolute;left:226px;top:260px;white-space:nowrap;font-size:40px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">줄 끝 문자 LF와 CRLF</p>
+<p style="position:absolute;left:226px;top:322px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">숨은 CR, core.autocrlf, 경고 읽기, VS Code</p>
+<p style="position:absolute;left:1524px;top:280px;width:300px;font-size:32px;font-weight:700;line-height:1.35;color:#6A7180;text-align:right;">4–7쪽</p>
+<div style="position:absolute;left:96px;top:390px;width:1728px;height:2px;background:#DCD8CE"></div>
+<p style="position:absolute;left:96px;top:420px;white-space:nowrap;font-size:72px;font-weight:900;line-height:1.35;color:#1F8A4C;text-align:left;">2</p>
+<p style="position:absolute;left:226px;top:420px;white-space:nowrap;font-size:40px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">레포에서 줄 끝 맞추기</p>
+<p style="position:absolute;left:226px;top:482px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">.gitattributes, git add --renormalize .</p>
+<p style="position:absolute;left:1524px;top:440px;width:300px;font-size:32px;font-weight:700;line-height:1.35;color:#6A7180;text-align:right;">8–10쪽</p>
+<div style="position:absolute;left:96px;top:550px;width:1728px;height:2px;background:#DCD8CE"></div>
+<p style="position:absolute;left:96px;top:580px;white-space:nowrap;font-size:72px;font-weight:900;line-height:1.35;color:#0F7C8C;text-align:left;">3</p>
+<p style="position:absolute;left:226px;top:580px;white-space:nowrap;font-size:40px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">파일 이름 대소문자</p>
+<p style="position:absolute;left:226px;top:642px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">core.ignorecase, Linux 빌드 오류, git mv</p>
+<p style="position:absolute;left:1524px;top:600px;width:300px;font-size:32px;font-weight:700;line-height:1.35;color:#6A7180;text-align:right;">11–13쪽</p>
+<div style="position:absolute;left:96px;top:710px;width:1728px;height:2px;background:#DCD8CE"></div>
+<p style="position:absolute;left:96px;top:740px;white-space:nowrap;font-size:72px;font-weight:900;line-height:1.35;color:#B26A00;text-align:left;">4</p>
+<p style="position:absolute;left:226px;top:740px;white-space:nowrap;font-size:40px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">경로와 실행 권한</p>
+<p style="position:absolute;left:226px;top:802px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">/와 \, 못 쓰는 글자, git update-index --chmod=+x</p>
+<p style="position:absolute;left:1524px;top:760px;width:300px;font-size:32px;font-weight:700;line-height:1.35;color:#6A7180;text-align:right;">14–15쪽</p>
+<div style="position:absolute;left:96px;top:870px;width:1728px;height:2px;background:#DCD8CE"></div>
+<p style="position:absolute;left:96px;top:920px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">3쪽은 들어가기, 16쪽은 팀 점검표예요.</p>
+<aside>팀 협업 실전 묶음이라 필요한 파트부터 골라 봐도 돼요. 한 줄만 고쳤는데 파일 전체가 바뀌면 1, 2파트를, 배포에서 파일을 못 찾으면 3파트를, 스크립트가 실행되지 않으면 4파트를 봐요. 팀원 한 명이 레포 규칙을 맞추면 나머지는 pull만 하면 돼요.</aside>
+</section>
+<section id="why" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:44px;width:900px;font-size:26px;font-weight:700;color:#1D2330">들어가기</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:54px;font-weight:700;line-height:1.2;color:#1D2330">lee는 한 줄을 고쳤는데 git은 다섯 줄이 바뀌었대요</h2>
+<div id="t-why" style="position:absolute;left:96px;top:200px;width:889px;height:692px;box-sizing:border-box;background:#1B2029;border-radius:18px;padding:24px 32px;display:flex;flex-direction:column;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;overflow:hidden;"><div style="height:44px;flex:none;display:flex;flex-direction:row;gap:10px;align-items:flex-start"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div><p style="margin:-4px 0 0 14px;font-family:'Noto Sans KR', Arial, sans-serif;font-size:20px;font-weight:700;line-height:1.2;color:#8A93A3;white-space:nowrap">lee · Windows (Git Bash)</p></div><p style="height:40px;font-size:27px;line-height:40px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/team-intro $</span> git diff --stat</p><p style="height:40px;font-size:27px;line-height:40px;white-space:pre;color:#D8DEE9"> README.md | 10 +++++-----</p><p style="height:40px;font-size:27px;line-height:40px;white-space:pre;color:#D8DEE9"> 1 file changed, 5 insertions(+), 5 deletions(-)</p><p style="height:40px;font-size:27px;line-height:40px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/team-intro $</span> git diff</p><p style="height:40px;font-size:27px;line-height:40px;white-space:pre;color:#8A93A3">@@ -1,5 +1,5 @@</p><p style="height:40px;font-size:27px;line-height:40px;white-space:pre;color:#FF9C94">-# team-intro</p><p style="height:40px;font-size:27px;line-height:40px;white-space:pre;color:#FF9C94">-</p><p style="height:40px;font-size:27px;line-height:40px;white-space:pre;color:#FF9C94">-- kim: 메뉴 화면</p><p style="height:40px;font-size:27px;line-height:40px;white-space:pre;color:#FF9C94">-- lee: 주문 화면</p><p style="height:40px;font-size:27px;line-height:40px;white-space:pre;color:#FF9C94">-- park: 결제 화면</p><p style="height:40px;font-size:27px;line-height:40px;white-space:pre;color:#7FD18B">+# team-intro</p><p style="height:40px;font-size:27px;line-height:40px;white-space:pre;color:#7FD18B">+</p><p style="height:40px;font-size:27px;line-height:40px;white-space:pre;color:#7FD18B">+- kim: 메뉴 화면</p><p style="height:40px;font-size:27px;line-height:40px;white-space:pre;color:#7FD18B">+- lee: 주문 화면, 영수증</p><p style="height:40px;font-size:27px;line-height:40px;white-space:pre;color:#7FD18B">+- park: 결제 화면</p></div>
+<svg data-build-in="draw order 1" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#A33131" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M400,355 C489,341 875,342 964,366 C970,386 726,395 548,392 C355,388 346,363 459,348"></path></g></svg>
+<p data-build-in="fade order 1" data-delay="200" style="position:absolute;left:1035px;top:346px;white-space:nowrap;font-size:32px;font-weight:700;line-height:1.35;color:#A33131;text-align:left;">+ 다섯 줄, - 다섯 줄</p>
+<div data-build-in="lspot order 2" data-ly="788" data-lh="40" data-bg="#1B2029" data-bar="#1F8A4C" style="position:absolute;left:96px;top:200px;width:889px;height:692px"></div>
+<svg data-build-in="draw order 2" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#1F8A4C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M1025,808 L579,808"></path></g></svg><svg data-build-in="fade order 2" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><circle cx="579" cy="808" r="7" fill="#1F8A4C"></circle></svg>
+<p data-build-in="fade order 2" data-delay="250" style="position:absolute;left:1035px;top:786px;white-space:nowrap;font-size:32px;font-weight:700;line-height:1.35;color:#1F8A4C;text-align:left;">실제로 고친 줄은 이 한 줄이에요</p>
+<div data-build-in="lspot-off order 3" style="position:absolute;left:0px;top:0px;width:1px;height:1px"></div>
+<p data-build-in="fade order 3" style="position:absolute;left:1035px;top:444px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">새 파일을 add하면 이런 경고도 떠요</p>
+<div id="t-warn" data-build-in="slide order 3" data-dx="0" data-dy="60" style="position:absolute;left:1035px;top:490px;width:789px;height:257px;box-sizing:border-box;background:#1B2029;border-radius:18px;padding:24px 32px;display:flex;flex-direction:column;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;overflow:hidden;box-shadow:0 14px 36px rgba(29,35,48,.32);"><div style="height:44px;flex:none;display:flex;flex-direction:row;gap:10px;align-items:flex-start"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div><p style="margin:-4px 0 0 14px;font-family:'Noto Sans KR', Arial, sans-serif;font-size:20px;font-weight:700;line-height:1.2;color:#8A93A3;white-space:nowrap">lee · Windows</p></div><p style="height:33px;font-size:22px;line-height:33px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/team-intro $</span> git add lee.md</p><p style="height:33px;font-size:22px;line-height:33px;white-space:pre;color:#FF9C94">warning: in the working copy</p><p style="height:33px;font-size:22px;line-height:33px;white-space:pre;color:#FF9C94">of 'lee.md', LF will be replaced</p><p style="height:33px;font-size:22px;line-height:33px;white-space:pre;color:#FF9C94">by CRLF the next time Git</p><p style="height:33px;font-size:22px;line-height:33px;white-space:pre;color:#FF9C94">touches it</p></div>
+<p id="caption" data-build-in="rise order 4" style="position:absolute;left:96px;top:956px;width:1728px;font-size:32px;font-weight:700;line-height:1.4;color:#1D2330">두 장면 모두 줄 끝에 숨은 글자 하나 때문이에요.</p>
+<aside>lee는 README.md에서 자기 줄 하나만 고쳤는데 git diff는 다섯 줄을 지우고 다섯 줄을 새로 쓴 것으로 보여 줘요. 위아래 줄을 나란히 보면 글자는 똑같아 보여요. 눈에 안 보이는 줄 끝 글자가 바뀌었기 때문이에요. 이대로 commit하면 기록에 lee가 파일 전체를 고친 것으로 남아요. 06처럼 kim도 같은 파일을 고치고 있었다면 pull할 때 고치지 않은 줄까지 충돌할 수 있어요. 오른쪽 아래 경고는 lee가 Git Bash에서 echo로 만든 파일을 add할 때 떠요. 1파트에서 둘 다 풀어요. 출력은 tools/demo.sh에서 git 2.43으로 실제로 실행한 결과이고, Windows 편집기가 저장한 CRLF는 printf로 똑같이 만들었고, 경고는 화면 폭 때문에 나눠 적었어요.</aside>
+</section>
+<section id="picture" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:44px;width:900px;font-size:26px;font-weight:700;color:#2459C9">1. 줄 끝 문자 LF와 CRLF</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:54px;font-weight:700;line-height:1.2;color:#1D2330">줄 끝에는 보이지 않는 글자가 숨어 있어요</h2>
+<div id="progress" style="position:absolute;right:96px;top:42px;display:flex;flex-direction:row;gap:28px;font-size:22px;font-weight:700;line-height:30px;white-space:nowrap"><span style="display:flex;align-items:center;gap:8px;color:#2459C9"><span style="width:30px;height:30px;border-radius:50%;background:#2459C9;color:#FFFFFF;font-size:18px;font-weight:900;line-height:30px;text-align:center">1</span>줄 끝 문자</span><span style="display:flex;align-items:center;gap:8px;color:#B4B0A6"><span style="width:30px;height:30px;border-radius:50%;background:#E4E0D6;color:#8E8A80;font-size:18px;font-weight:900;line-height:30px;text-align:center">2</span>레포 규칙</span><span style="display:flex;align-items:center;gap:8px;color:#B4B0A6"><span style="width:30px;height:30px;border-radius:50%;background:#E4E0D6;color:#8E8A80;font-size:18px;font-weight:900;line-height:30px;text-align:center">3</span>대소문자</span><span style="display:flex;align-items:center;gap:8px;color:#B4B0A6"><span style="width:30px;height:30px;border-radius:50%;background:#E4E0D6;color:#8E8A80;font-size:18px;font-weight:900;line-height:30px;text-align:center">4</span>경로와 권한</span></div>
+<div data-build-in="rise order 1" style="position:absolute;left:96px;top:232px;width:1100px;height:84px"><p style="position:absolute;left:0;top:18px;width:260px;font-size:34px;font-weight:700;line-height:1.35;color:#2459C9">Mac · Linux</p><p style="position:absolute;left:280px;top:8px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:46px;font-weight:700;line-height:1.35;color:#1D2330;white-space:nowrap"># team-intro</p><div id="g00" style="position:absolute;left:660px;top:0px;width:112px;height:84px;border-radius:14px;background:#2459C9;display:flex;flex-direction:column;align-items:center;justify-content:center"><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;font-weight:700;line-height:1.3;color:#FFFFFF">LF</p><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:20px;font-weight:700;line-height:1.3;color:rgba(255,255,255,0.8)">\n</p></div></div>
+<div data-build-in="rise order 2" style="position:absolute;left:96px;top:392px;width:1100px;height:84px"><p style="position:absolute;left:0;top:18px;width:260px;font-size:34px;font-weight:700;line-height:1.35;color:#1F8A4C">Windows</p><p style="position:absolute;left:280px;top:8px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:46px;font-weight:700;line-height:1.35;color:#1D2330;white-space:nowrap"># team-intro</p><div id="g10" style="position:absolute;left:660px;top:0px;width:112px;height:84px;border-radius:14px;background:#B26A00;display:flex;flex-direction:column;align-items:center;justify-content:center"><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;font-weight:700;line-height:1.3;color:#FFFFFF">CR</p><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:20px;font-weight:700;line-height:1.3;color:rgba(255,255,255,0.8)">\r</p></div><div id="g11" style="position:absolute;left:790px;top:0px;width:112px;height:84px;border-radius:14px;background:#2459C9;display:flex;flex-direction:column;align-items:center;justify-content:center"><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;font-weight:700;line-height:1.3;color:#FFFFFF">LF</p><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:20px;font-weight:700;line-height:1.3;color:rgba(255,255,255,0.8)">\n</p></div></div>
+<svg data-build-in="draw order 3" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#2459C9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M1180,274 L882,274"></path></g></svg><svg data-build-in="fade order 3" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><circle cx="882" cy="274" r="7" fill="#2459C9"></circle></svg>
+<p data-build-in="fade order 3" data-delay="200" style="position:absolute;left:1196px;top:253px;white-space:nowrap;font-size:30px;font-weight:700;line-height:1.35;color:#2459C9;text-align:left;">LF · 다음 줄로 (Line Feed)</p>
+<svg data-build-in="draw order 3" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#B26A00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M812,486 L812,514 L838,514"></path></g></svg><svg data-build-in="fade order 3" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><circle cx="812" cy="486" r="7" fill="#B26A00"></circle></svg>
+<p data-build-in="fade order 3" data-delay="200" style="position:absolute;left:850px;top:493px;white-space:nowrap;font-size:30px;font-weight:700;line-height:1.35;color:#B26A00;text-align:left;">CR · 줄 맨 앞으로 (Carriage Return)</p>
+<div id="t-cat" style="position:absolute;left:96px;top:556px;width:1176px;height:344px;box-sizing:border-box;background:#1B2029;border-radius:18px;padding:24px 32px;display:flex;flex-direction:column;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;overflow:hidden;"><div style="height:44px;flex:none;display:flex;flex-direction:row;gap:10px;align-items:flex-start"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div><p style="margin:-4px 0 0 14px;font-family:'Noto Sans KR', Arial, sans-serif;font-size:20px;font-weight:700;line-height:1.2;color:#8A93A3;white-space:nowrap">lee · Windows (Git Bash)</p></div><p style="height:42px;font-size:28px;line-height:42px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/team-intro $</span> file README.md</p><p style="height:42px;font-size:28px;line-height:42px;white-space:pre;color:#D8DEE9">README.md: Unicode text, UTF-8 text, with CRLF line terminators</p><p style="height:42px;font-size:28px;line-height:42px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/team-intro $</span> cat -A README.md</p><p style="height:42px;font-size:28px;line-height:42px;white-space:pre;color:#D8DEE9"># team-intro^M$</p><p style="height:42px;font-size:28px;line-height:42px;white-space:pre;color:#D8DEE9">^M$</p><p style="height:42px;font-size:28px;line-height:42px;white-space:pre;color:#8A93A3">…</p></div>
+<svg data-build-in="draw order 4" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#B26A00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M765,703 L829,706 893,701 957,706 1020,701 1084,706 1148,701 1212,706"></path></g></svg>
+<svg data-build-in="draw order 5" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#B26A00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M324,757 C333,743 372,744 381,768 C382,790 357,799 339,796 C320,792 319,766 330,750"></path></g></svg>
+<p data-build-in="fade order 4" style="position:absolute;left:1322px;top:665px;white-space:nowrap;font-size:30px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">file이 줄 끝 종류를 알려 줘요</p>
+<p data-build-in="fade order 5" style="position:absolute;left:1322px;top:749px;width:502px;font-size:30px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">cat -A에서 ^M이 CR,<br>$가 줄의 끝이에요</p>
+<div id="why" data-build-in="rise order 5" style="position:absolute;left:96px;top:976px;max-width:1480px;height:60px;box-sizing:border-box;display:flex;flex-direction:row;align-items:center;gap:18px;padding:0 26px;border-radius:12px;background:#EAF2FB;border:2px solid #B7CDEB"><p style="flex:none;font-size:24px;font-weight:900;color:#2459C9;white-space:nowrap">왜 이렇게 쓰나요?</p><p style="font-size:24px;line-height:1.3;color:#1D2330;white-space:nowrap">Windows 편집기는 줄마다 CR을 하나 더 넣어서, Mac에서 보면 줄마다 다른 글자예요.</p></div>
+<aside>엔터를 치면 파일에는 줄을 바꾸라는 글자가 들어가요. 화면에는 안 보여요. Mac과 Linux는 LF 하나, Windows는 CR과 LF 두 개를 넣어요. 타자기에서 종이를 맨 앞으로 돌리고(CR) 한 줄 올리던(LF) 동작에서 온 이름이에요. 그래서 lee의 Windows 편집기가 저장한 README.md는 모든 줄 끝에 CR이 붙었고, git은 다섯 줄이 다 바뀌었다고 본 거예요. file 명령은 Git Bash와 Mac 터미널에 모두 있어요. cat -A는 Git Bash 명령이고, Mac에서는 cat -e로 같은 ^M과 $를 봐요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요. cat -A는 한글 줄을 기호로 바꿔 보여서 앞 두 줄만 남기고 그 부분은 빼고 옮겼어요.</aside>
+</section>
+<section id="autocrlf" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:44px;width:900px;font-size:26px;font-weight:700;color:#2459C9">1. 줄 끝 문자 LF와 CRLF</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:54px;font-weight:700;line-height:1.2;color:#1D2330">Windows는 true, Mac은 input으로 맞춰요</h2>
+<p style="position:absolute;left:96px;top:268px;white-space:nowrap;font-size:32px;font-weight:700;line-height:1.35;color:#1F8A4C;text-align:left;">lee · Windows</p>
+<div style="position:absolute;left:396px;top:222px;width:380px;height:140px;border-radius:16px;background:#FFFFFF;box-shadow:0 24px 60px rgba(29,35,48,.14);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px"><p style="font-size:26px;font-weight:700;color:#4A5262">작업 폴더</p><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:40px;font-weight:700;color:#1F8A4C">CRLF</p></div>
+<div style="position:absolute;left:1260px;top:222px;width:380px;height:140px;border-radius:16px;background:#FFFFFF;box-shadow:0 24px 60px rgba(29,35,48,.14);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px"><p style="font-size:26px;font-weight:700;color:#4A5262">저장소 (.git)</p><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:40px;font-weight:700;color:#5A3BB8">LF</p></div>
+<svg data-build-in="draw order 1" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><defs><marker id="ah64945" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F8A4C"></path></marker></defs><path d="M800,272 L1236,272" fill="none" stroke="#1F8A4C" stroke-width="5" stroke-linecap="round" marker-end="url(#ah64945)"></path></svg>
+<p data-build-in="fade order 1" data-delay="300" style="position:absolute;left:808px;top:228px;white-space:nowrap;font-size:24px;font-weight:700;line-height:1.35;color:#1F8A4C;text-align:left;">add · CRLF → LF</p>
+<svg data-build-in="draw order 1" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><defs><marker id="ah17841" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F8A4C"></path></marker></defs><path d="M1236,314 L800,314" fill="none" stroke="#1F8A4C" stroke-width="5" stroke-linecap="round" marker-end="url(#ah17841)"></path></svg>
+<p data-build-in="fade order 1" data-delay="400" style="position:absolute;left:808px;top:324px;white-space:nowrap;font-size:24px;font-weight:700;line-height:1.35;color:#1F8A4C;text-align:left;">checkout · pull · LF → CRLF</p>
+<p style="position:absolute;left:96px;top:464px;white-space:nowrap;font-size:32px;font-weight:700;line-height:1.35;color:#2459C9;text-align:left;">kim · Mac</p>
+<div style="position:absolute;left:396px;top:418px;width:380px;height:140px;border-radius:16px;background:#FFFFFF;box-shadow:0 24px 60px rgba(29,35,48,.14);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px"><p style="font-size:26px;font-weight:700;color:#4A5262">작업 폴더</p><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:40px;font-weight:700;color:#2459C9">LF</p></div>
+<div style="position:absolute;left:1260px;top:418px;width:380px;height:140px;border-radius:16px;background:#FFFFFF;box-shadow:0 24px 60px rgba(29,35,48,.14);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px"><p style="font-size:26px;font-weight:700;color:#4A5262">저장소 (.git)</p><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:40px;font-weight:700;color:#5A3BB8">LF</p></div>
+<svg data-build-in="draw order 2" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><defs><marker id="ah21229" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2459C9"></path></marker></defs><path d="M800,468 L1236,468" fill="none" stroke="#2459C9" stroke-width="5" stroke-linecap="round" marker-end="url(#ah21229)"></path></svg>
+<p data-build-in="fade order 2" data-delay="300" style="position:absolute;left:808px;top:424px;white-space:nowrap;font-size:24px;font-weight:700;line-height:1.35;color:#2459C9;text-align:left;">add</p>
+<svg data-build-in="draw order 2" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><defs><marker id="ah81979" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6A7180"></path></marker></defs><path d="M1236,510 L800,510" fill="none" stroke="#6A7180" stroke-width="5" stroke-linecap="round" marker-end="url(#ah81979)"></path></svg>
+<p data-build-in="fade order 2" data-delay="400" style="position:absolute;left:808px;top:520px;white-space:nowrap;font-size:24px;font-weight:700;line-height:1.35;color:#6A7180;text-align:left;">checkout · pull · 바꾸지 않아요</p>
+<div id="t-lee" data-build-in="rise order 3" style="position:absolute;left:96px;top:640px;width:827px;height:248px;box-sizing:border-box;background:#1B2029;border-radius:18px;padding:24px 32px;display:flex;flex-direction:column;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;overflow:hidden;"><div style="height:44px;flex:none;display:flex;flex-direction:row;gap:10px;align-items:flex-start"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div><p style="margin:-4px 0 0 14px;font-family:'Noto Sans KR', Arial, sans-serif;font-size:20px;font-weight:700;line-height:1.2;color:#8A93A3;white-space:nowrap">lee · Windows (Git Bash)</p></div><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~ $</span> git config --global core.autocrlf true</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/team-intro $</span> git diff --stat</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9"> README.md | 2 +-</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9"> 1 file changed, 1 insertion(+), 1 deletion(-)</p></div>
+<div id="t-kim" data-build-in="rise order 3" style="position:absolute;left:963px;top:640px;width:861px;height:131px;box-sizing:border-box;background:#1B2029;border-radius:18px;padding:24px 32px;display:flex;flex-direction:column;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;overflow:hidden;"><div style="height:44px;flex:none;display:flex;flex-direction:row;gap:10px;align-items:flex-start"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div><p style="margin:-4px 0 0 14px;font-family:'Noto Sans KR', Arial, sans-serif;font-size:20px;font-weight:700;line-height:1.2;color:#8A93A3;white-space:nowrap">kim · Mac 터미널</p></div><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~ $</span> git config --global core.autocrlf input</p></div>
+<svg data-build-in="draw order 4" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#1F8A4C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M326,793 C340,779 400,780 414,803 C415,823 377,832 349,829 C319,825 317,801 335,786"></path></g></svg>
+<p data-build-in="fade order 4" style="position:absolute;left:963px;top:801px;width:861px;font-size:30px;font-weight:700;line-height:1.35;color:#1F8A4C;text-align:left;">3쪽의 10 +++++-----가<br>고친 한 줄, 2 +-로 줄었어요</p>
+<div id="why" data-build-in="rise order 3" style="position:absolute;left:96px;top:976px;max-width:1480px;height:60px;box-sizing:border-box;display:flex;flex-direction:row;align-items:center;gap:18px;padding:0 26px;border-radius:12px;background:#EAF2FB;border:2px solid #B7CDEB"><p style="flex:none;font-size:24px;font-weight:900;color:#2459C9;white-space:nowrap">왜 이렇게 쓰나요?</p><p style="font-size:24px;line-height:1.3;color:#1D2330;white-space:nowrap">core.autocrlf는 add할 때 CR을 떼어 주는 내 컴퓨터 설정이에요. 처음 한 번만 쳐요.</p></div>
+<aside>core.autocrlf는 git이 줄 끝을 바꿔 주는 설정이에요. 저장소에는 늘 LF로 넣는 게 목표예요. Windows는 true예요. add할 때 CRLF를 LF로 바꾸고, checkout이나 pull로 꺼낼 때 다시 CRLF로 바꿔요. Windows 편집기는 CRLF를 편하게 다뤄서 그래요. Mac은 input이에요. add할 때만 CRLF를 LF로 바꾸고 꺼낼 때는 그대로 둬요. GitHub 문서도 Windows는 true, Mac과 Linux는 input을 권해요. Git for Windows 설치 화면의 기본 선택(Checkout Windows-style, commit Unix-style)도 true라서, lee는 이미 true일 수 있어요. lee가 true로 바꾸고 같은 git diff --stat을 다시 치면 고친 한 줄만 나와요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.</aside>
+</section>
+<section id="warn" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:44px;width:900px;font-size:26px;font-weight:700;color:#2459C9">1. 줄 끝 문자 LF와 CRLF</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:54px;font-weight:700;line-height:1.2;color:#1D2330">경고는 다음에 줄 끝을 바꾸겠다는 알림이에요</h2>
+<p style="position:absolute;left:96px;top:200px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#1F8A4C;text-align:left;">lee · Windows · autocrlf true · Git Bash의 echo는 LF로 저장해요</p>
+<div id="t-w1" style="position:absolute;left:96px;top:250px;width:1728px;height:209px;box-sizing:border-box;background:#1B2029;border-radius:18px;padding:24px 32px;display:flex;flex-direction:column;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;overflow:hidden;"><div style="height:44px;flex:none;display:flex;flex-direction:row;gap:10px;align-items:flex-start"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div></div><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/team-intro $</span> echo "안녕하세요, lee예요" &gt; lee.md</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/team-intro $</span> git add lee.md</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#F2C46D">warning: in the working copy of 'lee.md', LF will be replaced by CRLF the next time Git touches it</p></div>
+<p style="position:absolute;left:96px;top:540px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#2459C9;text-align:left;">kim · Mac · autocrlf input · 메신저로 받은 menu.txt는 CRLF예요</p>
+<div id="t-w2" style="position:absolute;left:96px;top:590px;width:1728px;height:248px;box-sizing:border-box;background:#1B2029;border-radius:18px;padding:24px 32px;display:flex;flex-direction:column;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;overflow:hidden;"><div style="height:44px;flex:none;display:flex;flex-direction:row;gap:10px;align-items:flex-start"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div></div><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/team-intro $</span> file menu.txt</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9">menu.txt: Unicode text, UTF-8 text, with CRLF line terminators</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/team-intro $</span> git add menu.txt</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#F2C46D">warning: in the working copy of 'menu.txt', CRLF will be replaced by LF the next time Git touches it</p></div>
+<svg data-build-in="draw order 1" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#1F8A4C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M799,430 L861,433 922,428 984,433 1046,428 1108,433 1169,428 1231,433"></path></g></svg>
+<svg data-build-in="draw order 2" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#2459C9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M831,809 L893,812 954,807 1016,812 1078,807 1140,812 1201,807 1263,812"></path></g></svg>
+<svg data-build-in="draw order 3" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#B26A00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M1247,430 L1311,433 1375,428 1439,433 1503,428 1567,433 1631,428 1695,433"></path></g></svg>
+<svg data-build-in="draw order 3" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#B26A00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M1279,809 L1343,812 1407,807 1471,812 1535,807 1599,812 1663,807 1727,812"></path></g></svg>
+<p id="caption" data-build-in="rise order 4" style="position:absolute;left:96px;top:880px;width:1728px;font-size:32px;font-weight:700;line-height:1.4;color:#1D2330">오류가 아니에요. add는 끝났고 저장소에는 LF로 들어가요.</p>
+<p data-build-in="fade order 4" style="position:absolute;left:96px;top:936px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">the next time Git touches it = 다음에 git이 이 파일을 꺼낼 때(checkout, pull)</p>
+<aside>이 경고는 오류가 아니라 알림이에요. add는 정상으로 끝났어요. 위는 lee예요. autocrlf가 true라서, 지금 LF인 lee.md를 다음에 꺼낼 때 CRLF로 바꿔 두겠다는 뜻이에요. Git Bash의 echo는 LF로 저장하거든요. 아래는 kim이에요. autocrlf가 input이라서, CRLF로 된 menu.txt를 저장소에는 LF로 넣겠다는 뜻이에요. 두 경고 모두 저장소에는 LF가 들어가요. 그래서 걱정할 일은 없어요. 경고 자체를 없애려면 2파트의 .gitattributes로 팀 규칙을 정해요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.</aside>
+</section>
+<section id="vscode" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:44px;width:900px;font-size:26px;font-weight:700;color:#2459C9">1. 줄 끝 문자 LF와 CRLF</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:54px;font-weight:700;line-height:1.2;color:#1D2330">VS Code 오른쪽 아래에서 줄 끝을 보고 바꿔요</h2>
+<div id="vsc" style="position:absolute;left:96px;top:196px;width:1728px;height:680px;border-radius:16px;overflow:hidden;background:#FFFFFF;box-shadow:0 24px 60px rgba(29,35,48,.14)"><div style="position:absolute;left:0;top:0;width:1728px;height:54px;background:#E8E6E1;display:flex;align-items:center;gap:10px;padding:0 18px"><div style="width:14px;height:14px;border-radius:7px;background:#C9CED8"></div><div style="width:14px;height:14px;border-radius:7px;background:#C9CED8"></div><div style="width:14px;height:14px;border-radius:7px;background:#C9CED8"></div><p style="position:absolute;left:0;top:0;width:1728px;height:54px;line-height:54px;text-align:center;font-size:20px;font-weight:500;color:#4A5262">README.md - team-intro - Visual Studio Code</p></div><div style="position:absolute;left:0;top:54px;width:64px;height:572px;background:#F0EEE9"></div><div style="position:absolute;left:64px;top:54px;width:260px;height:52px;background:#FFFFFF;border-bottom:3px solid #2459C9;display:flex;align-items:center;padding-left:22px;box-sizing:border-box"><p style="font-size:22px;font-weight:700;color:#1D2330">README.md</p></div><p style="position:absolute;left:96px;top:134px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;line-height:1.6;color:#6A7180">1</p><p style="position:absolute;left:160px;top:134px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;line-height:1.6;color:#1D2330;white-space:pre"># team-intro</p><p style="position:absolute;left:96px;top:184px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;line-height:1.6;color:#6A7180">2</p><p style="position:absolute;left:160px;top:184px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;line-height:1.6;color:#1D2330;white-space:pre"></p><p style="position:absolute;left:96px;top:234px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;line-height:1.6;color:#6A7180">3</p><p style="position:absolute;left:160px;top:234px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;line-height:1.6;color:#1D2330;white-space:pre">- kim: 메뉴 화면</p><p style="position:absolute;left:96px;top:284px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;line-height:1.6;color:#6A7180">4</p><p style="position:absolute;left:160px;top:284px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;line-height:1.6;color:#1D2330;white-space:pre">- lee: 주문 화면, 영수증</p><p style="position:absolute;left:96px;top:334px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;line-height:1.6;color:#6A7180">5</p><p style="position:absolute;left:160px;top:334px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;line-height:1.6;color:#1D2330;white-space:pre">- park: 결제 화면</p><div style="position:absolute;left:0;top:626px;width:1728px;height:54px;background:#2459C9;display:flex;align-items:center;justify-content:flex-end;gap:34px;padding-right:30px;box-sizing:border-box"><p style="font-size:22px;font-weight:500;color:#FFFFFF;white-space:nowrap">줄 4, 열 18</p><p style="font-size:22px;font-weight:500;color:#FFFFFF;white-space:nowrap">공백: 2</p><p style="font-size:22px;font-weight:500;color:#FFFFFF;white-space:nowrap">UTF-8</p><p id="sb-eol" data-start="CRLF" style="font-size:22px;font-weight:700;color:#FFFFFF;white-space:nowrap;background:rgba(255,255,255,.18);border-radius:6px;padding:2px 10px">LF</p><p style="font-size:22px;font-weight:500;color:#FFFFFF;white-space:nowrap">Markdown</p></div></div>
+<div id="qp" data-build-in="rise order 3" data-delay="1000" style="position:absolute;left:560px;top:264px;width:800px;border-radius:12px;background:#FFFFFF;box-shadow:0 14px 36px rgba(29,35,48,.32);padding:14px;box-sizing:border-box"><div style="height:52px;border:2px solid #2459C9;border-radius:8px;display:flex;align-items:center;padding-left:16px;box-sizing:border-box"><p style="font-size:24px;color:#6A7180">Select End of Line Sequence</p></div><div id="qp-lf" style="height:56px;margin-top:8px;border-radius:8px;background:rgba(36,89,201,0.12);display:flex;align-items:center;padding-left:16px"><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;font-weight:700;color:#1D2330">LF</p></div><div id="qp-crlf" style="height:56px;border-radius:8px;display:flex;align-items:center;padding-left:16px"><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;font-weight:700;color:#1D2330">CRLF</p></div></div>
+<div data-build-in="zoom order 1" data-pad="50" data-max="2.2" style="position:absolute;left:1064px;top:792px;width:760px;height:94px"></div>
+<div data-build-in="zoom-off order 2" style="position:absolute;left:0px;top:0px;width:1px;height:1px"></div>
+<div data-build-in="click order 3" data-target="sb-eol" style="position:absolute;left:-1px;top:-1px;width:2px;height:2px"></div>
+<div data-build-in="click order 4" data-target="qp-lf" style="position:absolute;left:-1px;top:-1px;width:2px;height:2px"></div>
+<div data-build-in="text order 4" data-target="sb-eol" data-text="LF" style="position:absolute;left:0px;top:0px;width:1px;height:1px"></div>
+<div data-build-in="cursor-off order 5" style="position:absolute;left:0px;top:0px;width:1px;height:1px"></div>
+<p id="caption" data-build-in="rise order 5" style="position:absolute;left:96px;top:920px;width:1728px;font-size:30px;font-weight:700;line-height:1.4;color:#1D2330">새 파일의 줄 끝은 VS Code 설정 files.eol이 정해요. 기본값 auto는 Windows에서 CRLF예요.</p>
+<aside>VS Code는 열린 파일의 줄 끝을 맨 아래 상태 막대 오른쪽에 CRLF나 LF로 보여 줘요. lee 화면에 CRLF가 보이면 그 글자를 눌러요. 위에 Select End of Line Sequence 창이 뜨고 LF를 고른 뒤 저장하면 그 파일이 LF가 돼요. 새로 만드는 파일은 설정의 files.eol이 정해요. 기본값 auto는 운영체제를 따라서 Windows는 CRLF, Mac은 LF로 만들어요. 팀 전체에 LF를 쓰고 싶다면 설정에서 files.eol을 \n으로 바꿀 수 있어요. 다만 이건 각자 해야 해서, 다음 파트의 레포 규칙이 더 확실해요. 이 장에 실제로 실행한 결과는 없고, VS Code 화면은 실제 화면을 단순하게 다시 그린 그림이고, 상태 막대 문구와 files.eol 기본값은 VS Code 소스(files.contribution.ts)로 확인했어요.</aside>
+</section>
+<section id="attrs" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:44px;width:900px;font-size:26px;font-weight:700;color:#1F8A4C">2. 레포에서 줄 끝 맞추기</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:54px;font-weight:700;line-height:1.2;color:#1D2330">레포에 .gitattributes를 두면 모두 같은 규칙을 따라요</h2>
+<div id="progress" style="position:absolute;right:96px;top:42px;display:flex;flex-direction:row;gap:28px;font-size:22px;font-weight:700;line-height:30px;white-space:nowrap"><span style="display:flex;align-items:center;gap:8px;color:#B4B0A6"><span style="width:30px;height:30px;border-radius:50%;background:#E4E0D6;color:#8E8A80;font-size:18px;font-weight:900;line-height:30px;text-align:center">1</span>줄 끝 문자</span><span style="display:flex;align-items:center;gap:8px;color:#1F8A4C"><span style="width:30px;height:30px;border-radius:50%;background:#1F8A4C;color:#FFFFFF;font-size:18px;font-weight:900;line-height:30px;text-align:center">2</span>레포 규칙</span><span style="display:flex;align-items:center;gap:8px;color:#B4B0A6"><span style="width:30px;height:30px;border-radius:50%;background:#E4E0D6;color:#8E8A80;font-size:18px;font-weight:900;line-height:30px;text-align:center">3</span>대소문자</span><span style="display:flex;align-items:center;gap:8px;color:#B4B0A6"><span style="width:30px;height:30px;border-radius:50%;background:#E4E0D6;color:#8E8A80;font-size:18px;font-weight:900;line-height:30px;text-align:center">4</span>경로와 권한</span></div>
+<p style="position:absolute;left:96px;top:214px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#6A7180;text-align:left;">각자 설정에만 맡기면</p>
+<div style="position:absolute;left:96px;top:262px;width:880px;height:2px;background:#DCD8CE"></div>
+<p style="position:absolute;left:96px;top:262px;width:260px;height:108px;display:flex;align-items:center;font-size:30px;font-weight:700"><span><span style="color:#2459C9">kim · Mac</span></span></p>
+<p style="position:absolute;left:386px;top:262px;width:320px;height:108px;display:flex;align-items:center;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;font-weight:700;color:#4A5262"><span>autocrlf input</span></p>
+<p style="position:absolute;left:726px;top:262px;width:250px;height:108px;display:flex;align-items:center;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;font-weight:700"><span><span style="color:#1F8A4C">LF로 올라감</span></span></p>
+<div style="position:absolute;left:96px;top:370px;width:880px;height:2px;background:#DCD8CE"></div>
+<p style="position:absolute;left:96px;top:370px;width:260px;height:108px;display:flex;align-items:center;font-size:30px;font-weight:700"><span><span style="color:#1F8A4C">lee · Windows</span></span></p>
+<p style="position:absolute;left:386px;top:370px;width:320px;height:108px;display:flex;align-items:center;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;font-weight:700;color:#4A5262"><span>autocrlf true</span></p>
+<p style="position:absolute;left:726px;top:370px;width:250px;height:108px;display:flex;align-items:center;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;font-weight:700"><span><span style="color:#1F8A4C">LF로 올라감</span></span></p>
+<div style="position:absolute;left:96px;top:478px;width:880px;height:2px;background:#DCD8CE"></div>
+<p style="position:absolute;left:96px;top:478px;width:260px;height:108px;display:flex;align-items:center;font-size:30px;font-weight:700"><span><span style="color:#B26A00">park · Windows</span></span></p>
+<p style="position:absolute;left:386px;top:478px;width:320px;height:108px;display:flex;align-items:center;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;font-weight:700;color:#4A5262"><span>설정 안 함</span></p>
+<p style="position:absolute;left:726px;top:478px;width:250px;height:108px;display:flex;align-items:center;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;font-weight:700"><span><span style="color:#A33131">CRLF로 올라감</span></span></p>
+<div style="position:absolute;left:96px;top:586px;width:880px;height:2px;background:#DCD8CE"></div>
+<svg data-build-in="draw order 1" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#A33131" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="84" y="486" width="904" height="92" rx="8"></rect></g></svg>
+<p data-build-in="fade order 1" style="position:absolute;left:96px;top:620px;width:860px;font-size:32px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">한 명만 빠져도 저장소에 CRLF가 섞여요.<br>새 팀원이 올 때마다 설정을 챙겨야 해요.</p>
+<div id="attr-card" style="position:absolute;left:1020px;top:214px;width:804px;height:560px;border-radius:18px;background:#FFFFFF;box-shadow:0 24px 60px rgba(29,35,48,.14);overflow:hidden"><div style="height:56px;background:#ECEAE3;display:flex;align-items:center;padding-left:28px"><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:24px;font-weight:700;color:#4A5262">team-intro/.gitattributes</p></div></div>
+<p id="al0" style="position:absolute;left:1060px;top:310px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:38px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">* text=auto eol=lf</p>
+<p data-build-in="fade order 2" style="position:absolute;left:1060px;top:368px;width:724px;font-size:26px;font-weight:700;line-height:1.35;color:#1F8A4C;text-align:left;">모든 텍스트 파일을 저장소와<br>작업 폴더 모두 LF로</p>
+<div data-build-in="spot order 2" data-pad="6" data-r="12px" data-dim="0.35" style="position:absolute;left:1048px;top:302px;width:748px;height:140px"></div>
+<p id="al1" style="position:absolute;left:1060px;top:464px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:38px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">*.bat text eol=crlf</p>
+<p data-build-in="fade order 3" style="position:absolute;left:1060px;top:522px;width:724px;font-size:26px;font-weight:700;line-height:1.35;color:#1F8A4C;text-align:left;">Windows 배치 파일 .bat만<br>작업 폴더에서 CRLF로</p>
+<div data-build-in="spot order 3" data-pad="6" data-r="12px" data-dim="0.35" style="position:absolute;left:1048px;top:456px;width:748px;height:140px"></div>
+<p id="al2" style="position:absolute;left:1060px;top:618px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:38px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">*.png binary</p>
+<p data-build-in="fade order 4" style="position:absolute;left:1060px;top:676px;width:724px;font-size:26px;font-weight:700;line-height:1.35;color:#1F8A4C;text-align:left;">그림은 텍스트가 아니라서<br>줄 끝을 건드리지 않아요</p>
+<div data-build-in="spot order 4" data-pad="6" data-r="12px" data-dim="0.35" style="position:absolute;left:1048px;top:610px;width:748px;height:140px"></div>
+<div data-build-in="spot-off order 5" style="position:absolute;left:0px;top:0px;width:1px;height:1px"></div>
+<div id="why" data-build-in="rise order 5" style="position:absolute;left:96px;top:976px;max-width:1480px;height:60px;box-sizing:border-box;display:flex;flex-direction:row;align-items:center;gap:18px;padding:0 26px;border-radius:12px;background:#EAF2FB;border:2px solid #B7CDEB"><p style="flex:none;font-size:24px;font-weight:900;color:#2459C9;white-space:nowrap">왜 이렇게 쓰나요?</p><p style="font-size:24px;line-height:1.3;color:#1D2330;white-space:nowrap">.gitattributes는 커밋되는 파일이라서 clone한 사람 모두 같은 규칙을 받아요.</p></div>
+<aside>core.autocrlf는 각자 컴퓨터의 설정이에요. 그래서 park처럼 한 명만 설정을 안 해도 CRLF가 저장소에 들어가요. 레포 맨 위에 .gitattributes 파일을 두면 git이 그 파일의 규칙을 각자 설정보다 먼저 따라요. 커밋해서 올리니 새 팀원도 clone만 하면 같은 규칙을 받아요. 첫 줄의 별표는 모든 파일이에요. text=auto는 git이 텍스트인지 알아서 가리라는 뜻이고, eol=lf는 작업 폴더에서도 LF로 두라는 뜻이에요. Windows에서만 도는 .bat은 CRLF가 필요해서 따로 적어요. binary는 그림처럼 줄 끝을 바꾸면 깨지는 파일에 붙여요. GitHub 문서의 예시는 첫 줄이 * text=auto이고 eol은 적지 않아요. 이 자료는 Windows에서도 LF로 쓰도록 eol=lf까지 적었어요. 파일 내용은 tools/demo.sh에서 cat으로 실제로 실행한 결과예요.</aside>
+</section>
+<section id="renorm" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:44px;width:900px;font-size:26px;font-weight:700;color:#1F8A4C">2. 레포에서 줄 끝 맞추기</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:54px;font-weight:700;line-height:1.2;color:#1D2330">이미 올라간 파일은 git add --renormalize .로 고쳐요</h2>
+<div id="t-renorm" style="position:absolute;left:96px;top:196px;width:1052px;height:662px;box-sizing:border-box;background:#1B2029;border-radius:18px;padding:24px 32px;display:flex;flex-direction:column;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;overflow:hidden;"><div style="height:44px;flex:none;display:flex;flex-direction:row;gap:10px;align-items:flex-start"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div><p style="margin:-4px 0 0 14px;font-family:'Noto Sans KR', Arial, sans-serif;font-size:20px;font-weight:700;line-height:1.2;color:#8A93A3;white-space:nowrap">kim · Mac 터미널</p></div><p style="height:38px;font-size:25px;line-height:38px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/team-intro $</span> git ls-files --eol</p><p style="height:38px;font-size:25px;line-height:38px;white-space:pre;color:#D8DEE9">i/crlf  w/crlf  attr/                     README.md</p><p style="height:38px;font-size:25px;line-height:38px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/team-intro $</span> git add .gitattributes</p><p style="height:38px;font-size:25px;line-height:38px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/team-intro $</span> git add --renormalize .</p><p style="height:38px;font-size:25px;line-height:38px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/team-intro $</span> git status</p><p style="height:38px;font-size:25px;line-height:38px;white-space:pre;color:#8A93A3">…</p><p style="height:38px;font-size:25px;line-height:38px;white-space:pre;color:#D8DEE9">Changes to be committed:</p><p style="height:38px;font-size:25px;line-height:38px;white-space:pre;color:#D8DEE9">    new file:   .gitattributes</p><p style="height:38px;font-size:25px;line-height:38px;white-space:pre;color:#D8DEE9">    modified:   README.md</p><p style="height:38px;font-size:25px;line-height:38px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/team-intro $</span> git commit -m "chore: 줄 끝을 LF로 맞추기"</p><p style="height:38px;font-size:25px;line-height:38px;white-space:pre;color:#D8DEE9">[main 722e686] chore: 줄 끝을 LF로 맞추기</p><p style="height:38px;font-size:25px;line-height:38px;white-space:pre;color:#8A93A3">…</p><p style="height:38px;font-size:25px;line-height:38px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/team-intro $</span> git ls-files --eol</p><p style="height:38px;font-size:25px;line-height:38px;white-space:pre;color:#D8DEE9">i/lf    w/lf    attr/text=auto eol=lf     .gitattributes</p><p style="height:38px;font-size:25px;line-height:38px;white-space:pre;color:#D8DEE9">i/lf    w/crlf  attr/text=auto eol=lf     README.md</p></div>
+<div data-build-in="run order 1" style="position:absolute;left:108px;top:264px;width:1028px;height:76px"></div>
+<p data-build-in="fade order 1" data-dimgroup="rn" style="position:absolute;left:1192px;top:283px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">규칙 전에는 저장소에 CRLF(i/crlf)가 있어요</p>
+<div data-build-in="run order 2" style="position:absolute;left:108px;top:340px;width:1028px;height:76px"></div>
+<p data-build-in="fade order 2" data-dimgroup="rn" style="position:absolute;left:1192px;top:359px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">규칙을 올리고 있던 파일을 다시 add해요</p>
+<div data-build-in="run order 3" style="position:absolute;left:108px;top:416px;width:1028px;height:190px"></div>
+<p data-build-in="fade order 3" data-dimgroup="rn" style="position:absolute;left:1192px;top:492px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">README.md가 바뀐 파일로 잡혀요</p>
+<div data-build-in="run order 4" style="position:absolute;left:108px;top:606px;width:1028px;height:114px"></div>
+<p data-build-in="fade order 4" data-dimgroup="rn" style="position:absolute;left:1192px;top:644px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">줄 끝만 바꾼 커밋을 따로 만들어요</p>
+<div data-build-in="run order 5" style="position:absolute;left:108px;top:720px;width:1028px;height:114px"></div>
+<p data-build-in="fade order 5" data-dimgroup="rn" style="position:absolute;left:1192px;top:758px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">저장소가 i/lf가 됐어요</p>
+<div data-build-in="run-off order 6" style="position:absolute;left:0px;top:0px;width:1px;height:1px"></div>
+<p data-build-in="fade order 6" style="position:absolute;left:96px;top:886px;width:1728px;font-size:28px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">i/는 저장소, w/는 내 작업 폴더예요. kim의 w/crlf는 다음에 파일을 꺼낼 때 LF가 돼요.</p>
+<div id="why" data-build-in="rise order 2" style="position:absolute;left:96px;top:976px;max-width:1480px;height:60px;box-sizing:border-box;display:flex;flex-direction:row;align-items:center;gap:18px;padding:0 26px;border-radius:12px;background:#EAF2FB;border:2px solid #B7CDEB"><p style="flex:none;font-size:24px;font-weight:900;color:#2459C9;white-space:nowrap">왜 이렇게 쓰나요?</p><p style="font-size:24px;line-height:1.3;color:#1D2330;white-space:nowrap">규칙 파일만 커밋하면 이미 올라간 파일은 그대로라서, 한 번 다시 add해요.</p></div>
+<aside>.gitattributes를 커밋해도 이미 저장소에 CRLF로 들어간 파일은 그대로예요. git add --renormalize .가 모든 파일을 새 규칙으로 다시 add해요. git ls-files --eol은 파일마다 줄 끝을 보여 줘요. i/는 저장소에 든 것, w/는 내 작업 폴더, attr/는 적용된 규칙이에요. lee가 autocrlf 없이 올린 README.md가 i/crlf로 보여요. kim이 규칙을 넣고 renormalize하자 README.md가 바뀐 파일로 잡혔어요. renormalize는 이미 git이 아는 파일만 다시 add해요. 새 파일 .gitattributes는 따로 add해요. 커밋한 뒤 i/lf가 됐어요. kim 폴더의 README.md는 아직 w/crlf인데, 다음 checkout이나 pull 때 LF로 꺼내져요. 이 커밋은 줄 끝만 바꾼 커밋이라 다른 작업과 섞지 않고 따로 만들어요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요. git status의 안내 줄과 커밋의 요약 줄은 그 부분은 빼고 옮겼어요.</aside>
+</section>
+<section id="lee-after" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:44px;width:900px;font-size:26px;font-weight:700;color:#1F8A4C">2. 레포에서 줄 끝 맞추기</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:54px;font-weight:700;line-height:1.2;color:#1D2330">팀원은 pull만 하면 줄 끝이 맞춰져요</h2>
+<div id="t-lee" style="position:absolute;left:96px;top:220px;width:1019px;height:599px;box-sizing:border-box;background:#1B2029;border-radius:18px;padding:24px 32px;display:flex;flex-direction:column;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;overflow:hidden;"><div style="height:44px;flex:none;display:flex;flex-direction:row;gap:10px;align-items:flex-start"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div><p style="margin:-4px 0 0 14px;font-family:'Noto Sans KR', Arial, sans-serif;font-size:20px;font-weight:700;line-height:1.2;color:#8A93A3;white-space:nowrap">lee · Windows (Git Bash)</p></div><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/team-intro $</span> git pull origin main</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#8A93A3">…</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9">Fast-forward</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9"> .gitattributes |  3 +++</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9"> README.md      | 10 +++++-----</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/team-intro $</span> git ls-files --eol</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9">i/lf    w/lf    attr/text=auto eol=lf     .gitattributes</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9">i/lf    w/lf    attr/text=auto eol=lf     README.md</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/team-intro $</span> git diff --stat</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#F2C46D">warning: in the working copy of 'README.md',</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#F2C46D">  CRLF will be replaced by LF the next time Git touches it</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9"> README.md | 2 +-</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9"> 1 file changed, 1 insertion(+), 1 deletion(-)</p></div>
+<div data-build-in="spot order 1" data-pad="6" data-r="10px" data-dim="0.45" style="position:absolute;left:116px;top:518px;width:979px;height:86px"></div>
+<svg data-build-in="draw order 1" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#1F8A4C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M1159,561 L1091,561"></path></g></svg><svg data-build-in="fade order 1" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><circle cx="1091" cy="561" r="7" fill="#1F8A4C"></circle></svg>
+<p data-build-in="fade order 1" data-delay="200" style="position:absolute;left:1171px;top:541px;white-space:nowrap;font-size:30px;font-weight:700;line-height:1.35;color:#1F8A4C;text-align:left;">w/lf · lee 폴더도 LF가 됐어요</p>
+<div data-build-in="spot-off order 2" style="position:absolute;left:0px;top:0px;width:1px;height:1px"></div>
+<p data-build-in="fade order 2" style="position:absolute;left:1171px;top:604px;width:653px;font-size:28px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">park 줄 끝에 쿠폰을 더하고<br>Windows 편집기로 CRLF 저장했어요</p>
+<svg data-build-in="draw order 3" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#1F8A4C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M326,724 C340,710 400,711 414,734 C415,754 377,763 349,760 C319,756 317,732 335,717"></path></g></svg>
+<p data-build-in="fade order 3" style="position:absolute;left:1171px;top:713px;width:653px;font-size:30px;font-weight:700;line-height:1.35;color:#1F8A4C;text-align:left;">고친 한 줄만 나와요</p>
+<p id="caption" data-build-in="rise order 4" style="position:absolute;left:96px;top:956px;width:1728px;font-size:32px;font-weight:700;line-height:1.4;color:#1D2330">lee의 autocrlf는 아직 true지만, git은 레포 규칙 eol=lf를 먼저 따라요.</p>
+<aside>lee는 따로 할 일 없이 pull만 했어요. 규칙 파일이 같이 내려와서 lee 폴더의 README.md도 LF(w/lf)로 바뀌었어요. 그 뒤 lee가 Windows 편집기로 한 줄을 고쳐 CRLF로 저장해도, git diff --stat은 고친 한 줄만 보여 줘요. 맨 위 경고는 앞에서 본 것과 같은 알림이에요. add하면 저장소에는 LF로 들어가요. lee의 core.autocrlf는 아직 true예요. .gitattributes의 eol 규칙이 있으면 git은 그 규칙을 먼저 따라요(git 공식 문서 gitattributes의 eol 항목). 출력은 tools/demo.sh에서 실제로 실행한 결과이고, CRLF 저장은 printf로 똑같이 만들었어요. pull 출력의 앞부분과 요약 줄은 그 부분은 빼고 옮겼고, 긴 경고는 두 줄로 나눠 적었어요.</aside>
+</section>
+<section id="case" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:44px;width:900px;font-size:26px;font-weight:700;color:#0F7C8C">3. 파일 이름 대소문자</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:54px;font-weight:700;line-height:1.2;color:#1D2330">Mac과 Windows는 Menu.tsx와 menu.tsx를 같은 파일로 봐요</h2>
+<div id="progress" style="position:absolute;right:96px;top:42px;display:flex;flex-direction:row;gap:28px;font-size:22px;font-weight:700;line-height:30px;white-space:nowrap"><span style="display:flex;align-items:center;gap:8px;color:#B4B0A6"><span style="width:30px;height:30px;border-radius:50%;background:#E4E0D6;color:#8E8A80;font-size:18px;font-weight:900;line-height:30px;text-align:center">1</span>줄 끝 문자</span><span style="display:flex;align-items:center;gap:8px;color:#B4B0A6"><span style="width:30px;height:30px;border-radius:50%;background:#E4E0D6;color:#8E8A80;font-size:18px;font-weight:900;line-height:30px;text-align:center">2</span>레포 규칙</span><span style="display:flex;align-items:center;gap:8px;color:#0F7C8C"><span style="width:30px;height:30px;border-radius:50%;background:#0F7C8C;color:#FFFFFF;font-size:18px;font-weight:900;line-height:30px;text-align:center">3</span>대소문자</span><span style="display:flex;align-items:center;gap:8px;color:#B4B0A6"><span style="width:30px;height:30px;border-radius:50%;background:#E4E0D6;color:#8E8A80;font-size:18px;font-weight:900;line-height:30px;text-align:center">4</span>경로와 권한</span></div>
+<div style="position:absolute;left:96px;top:214px;display:flex;flex-direction:row;align-items:center;gap:22px"><span style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;color:#1D2330;background:#ECEAE3;border-radius:8px;padding:2px 12px;white-space:nowrap">components/Menu.tsx</span><p style="font-size:36px;font-weight:700;color:#6A7180">→</p><span style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;color:#1D2330;background:#ECEAE3;border-radius:8px;padding:2px 12px;white-space:nowrap">components/<span data-build-in="mark order 1" style="color:#0F7C8C;background:rgba(15,124,140,0.16);border-radius:4px">m</span>enu.tsx</span><p style="font-size:26px;font-weight:700;color:#4A5262;margin-left:10px">Finder에서 이름을 바꾸고 import도 menu로 고쳤어요</p></div>
+<div id="t-case" style="position:absolute;left:96px;top:310px;width:977px;height:497px;box-sizing:border-box;background:#1B2029;border-radius:18px;padding:24px 32px;display:flex;flex-direction:column;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;overflow:hidden;"><div style="height:44px;flex:none;display:flex;flex-direction:row;gap:10px;align-items:flex-start"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div><p style="margin:-4px 0 0 14px;font-family:'Noto Sans KR', Arial, sans-serif;font-size:20px;font-weight:700;line-height:1.2;color:#8A93A3;white-space:nowrap">kim · Mac 터미널</p></div><p style="height:45px;font-size:30px;line-height:45px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/cafe-app $</span> git config core.ignorecase</p><p style="height:45px;font-size:30px;line-height:45px;white-space:pre;color:#D8DEE9">true</p><p style="height:45px;font-size:30px;line-height:45px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/cafe-app $</span> git status</p><p style="height:45px;font-size:30px;line-height:45px;white-space:pre;color:#8A93A3">…</p><p style="height:45px;font-size:30px;line-height:45px;white-space:pre;color:#D8DEE9">Changes not staged for commit:</p><p style="height:45px;font-size:30px;line-height:45px;white-space:pre;color:#D8DEE9">    modified:   app/page.tsx</p><p style="height:45px;font-size:30px;line-height:45px;white-space:pre;color:#8A93A3">…</p><p style="height:45px;font-size:30px;line-height:45px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/cafe-app $</span> git ls-files components</p><p style="height:45px;font-size:30px;line-height:45px;white-space:pre;color:#D8DEE9">components/Menu.tsx</p></div>
+<svg data-build-in="draw order 2" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#A33131" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M412,611 C453,596 627,597 667,623 C670,645 560,655 479,652 C392,648 388,620 439,603"></path></g></svg>
+<p data-build-in="fade order 2" style="position:absolute;left:1121px;top:558px;width:703px;font-size:32px;font-weight:700;line-height:1.35;color:#A33131;text-align:left;">바꾼 Menu.tsx는<br>목록에 없어요</p>
+<svg data-build-in="draw order 3" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#0F7C8C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M128,778 L186,781 245,776 303,781 361,776 420,781 478,776"></path></g></svg>
+<p data-build-in="fade order 3" style="position:absolute;left:1121px;top:718px;width:703px;font-size:32px;font-weight:700;line-height:1.35;color:#0F7C8C;text-align:left;">git과 GitHub은 아직<br>대문자 M으로 알아요</p>
+<div id="why" data-build-in="rise order 1" style="position:absolute;left:96px;top:976px;max-width:1480px;height:60px;box-sizing:border-box;display:flex;flex-direction:row;align-items:center;gap:18px;padding:0 26px;border-radius:12px;background:#EAF2FB;border:2px solid #B7CDEB"><p style="flex:none;font-size:24px;font-weight:900;color:#2459C9;white-space:nowrap">왜 이렇게 쓰나요?</p><p style="font-size:24px;line-height:1.3;color:#1D2330;white-space:nowrap">Mac과 Windows 디스크는 대소문자를 안 가려서, git clone이 core.ignorecase를 true로 켜 둬요.</p></div>
+<aside>kim이 Mac의 Finder에서 Menu.tsx를 menu.tsx로 바꾸고 import 줄도 menu로 고쳤어요. 그런데 git status에는 app/page.tsx만 나와요. Mac의 기본 디스크(APFS)와 Windows의 NTFS는 대소문자를 가리지 않아서 Menu.tsx와 menu.tsx가 같은 파일이에요. git clone은 이런 디스크를 알아보고 core.ignorecase를 true로 켜요. 이 값은 직접 바꾸지 않아요. git ls-files는 git이 기억하는 파일 이름을 보여 줘요. 여기에 아직 Menu.tsx가 남아 있어요. kim이 push하면 GitHub에도 Menu.tsx 그대로 올라가요. React 컴포넌트는 85, Next.js는 94부터 배워요. 지금은 파일 이름 한 글자가 어떻게 되는지만 봐요. 이 환경은 Linux라서 대소문자를 가리는 디스크라, core.ignorecase true와 하드 링크(두 이름이 한 파일을 가리키게)로 Mac 디스크를 흉내 내고 git을 돌렸고, 출력은 그렇게 실제로 실행한 결과예요. git status의 안내 줄은 그 부분은 빼고 옮겼어요.</aside>
+</section>
+<section id="deploy-fail" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:44px;width:900px;font-size:26px;font-weight:700;color:#0F7C8C">3. 파일 이름 대소문자</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:54px;font-weight:700;line-height:1.2;color:#1D2330">Linux 배포 서버에서는 대문자 하나 때문에 빌드가 멈춰요</h2>
+<div id="t-deploy" style="position:absolute;left:96px;top:214px;width:1162px;height:452px;box-sizing:border-box;background:#1B2029;border-radius:18px;padding:24px 32px;display:flex;flex-direction:column;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;overflow:hidden;"><div style="height:44px;flex:none;display:flex;flex-direction:row;gap:10px;align-items:flex-start"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div><p style="margin:-4px 0 0 14px;font-family:'Noto Sans KR', Arial, sans-serif;font-size:20px;font-weight:700;line-height:1.2;color:#8A93A3;white-space:nowrap">배포 서버 · Linux</p></div><p style="height:45px;font-size:30px;line-height:45px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/cafe-app $</span> npm run build</p><p style="height:45px;font-size:30px;line-height:45px;white-space:pre;color:#D8DEE9">▲ Next.js 16.4.6 (Turbopack)</p><p style="height:45px;font-size:30px;line-height:45px;white-space:pre;color:#8A93A3">…</p><p style="height:45px;font-size:30px;line-height:45px;white-space:pre;color:#FF9C94">&gt; Build error occurred</p><p style="height:45px;font-size:30px;line-height:45px;white-space:pre;color:#FF9C94">Error: Turbopack build failed with 1 error:</p><p style="height:45px;font-size:30px;line-height:45px;white-space:pre;color:#FF9C94">./app/page.tsx:1:1</p><p style="height:45px;font-size:30px;line-height:45px;white-space:pre;color:#FF9C94">Error: Module not found: Can't resolve '@/components/menu'</p><p style="height:45px;font-size:30px;line-height:45px;white-space:pre;color:#FF9C94">&gt; 1 | import Menu from "@/components/menu";</p></div>
+<div data-build-in="shake order 1" data-target="t-deploy" style="position:absolute;left:0px;top:0px;width:1px;height:1px"></div>
+<svg data-build-in="draw order 2" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#B26A00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M589,592 L650,595 711,590 772,595 833,590 894,595 954,590 1015,595 1076,590 1137,595 1198,590"></path></g></svg>
+<p data-build-in="fade order 3" style="position:absolute;left:96px;top:716px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#2459C9;text-align:left;">Mac · Windows 디스크</p>
+<p data-build-in="fade order 3" data-delay="150" style="position:absolute;left:96px;top:762px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:40px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">Menu.tsx = menu.tsx</p>
+<p data-build-in="fade order 3" data-delay="250" style="position:absolute;left:96px;top:824px;white-space:nowrap;font-size:26px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">같은 파일로 찾아서 통과</p>
+<p data-build-in="fade order 3" style="position:absolute;left:976px;top:716px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">Linux 디스크</p>
+<p data-build-in="fade order 3" data-delay="150" style="position:absolute;left:976px;top:762px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:40px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">Menu.tsx ≠ menu.tsx</p>
+<p data-build-in="fade order 3" data-delay="250" style="position:absolute;left:976px;top:824px;white-space:nowrap;font-size:26px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">다른 이름이라 못 찾음</p>
+<p data-build-in="fade order 2" style="position:absolute;left:1298px;top:254px;white-space:nowrap;font-size:26px;font-weight:700;line-height:1.35;color:#6A7180;text-align:left;">레포에 있는 이름</p>
+<p data-build-in="fade order 2" style="position:absolute;left:1298px;top:296px;width:526px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;font-weight:700;line-height:1.35;color:#0F7C8C;text-align:left;">components/<br>Menu.tsx</p>
+<aside>kim의 Mac에서는 잘 돌았는데 배포 서버에서 빌드가 멈췄어요. Vercel 같은 배포 서버는 Linux에서 빌드해요. 레포에는 components/Menu.tsx가 있는데 코드는 @/components/menu를 찾아요. Linux 디스크는 대소문자를 가려서 둘이 다른 이름이라 Module not found가 나요. Mac에서는 디스크가 같은 파일로 찾아 주니까 kim은 이 문제를 못 봐요. 그래서 운영체제가 섞인 팀은 배포에서 처음 알게 되는 일이 많아요. 85에서 만날 Vite의 Failed to resolve import도 같은 종류의 오류예요. 배포 자체는 103에서 해요. 출력은 GitHub 대신 쓴 임시 레포를 Linux에 새로 clone해서 Next.js 16.4.6(Turbopack)으로 실제로 실행한 결과이고, 수업의 Next.js는 16.5.1이에요. 빌드 로그 가운데 줄과 코드 미리보기 뒷줄은 그 부분은 빼고 옮겼어요. 임시 폴더 경로는 프로젝트 기준 ./app으로 줄였고, Mac에서 통과하는 장면은 이 환경에서 실제로 실행한 결과가 아니라 git 문서의 core.ignorecase 설명을 기준으로 적었어요.</aside>
+</section>
+<section id="case-fix" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:44px;width:900px;font-size:26px;font-weight:700;color:#0F7C8C">3. 파일 이름 대소문자</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:54px;font-weight:700;line-height:1.2;color:#1D2330">git mv로 바꿔야 git도 이름이 바뀐 걸 알아요</h2>
+<div id="t-fix" style="position:absolute;left:96px;top:200px;width:1161px;height:452px;box-sizing:border-box;background:#1B2029;border-radius:18px;padding:24px 32px;display:flex;flex-direction:column;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;overflow:hidden;"><div style="height:44px;flex:none;display:flex;flex-direction:row;gap:10px;align-items:flex-start"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div><p style="margin:-4px 0 0 14px;font-family:'Noto Sans KR', Arial, sans-serif;font-size:20px;font-weight:700;line-height:1.2;color:#8A93A3;white-space:nowrap">kim · Mac 터미널</p></div><p style="height:36px;font-size:24px;line-height:36px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/cafe-app $</span> git mv components/Menu.tsx components/menu.tsx</p><p style="height:36px;font-size:24px;line-height:36px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/cafe-app $</span> git status</p><p style="height:36px;font-size:24px;line-height:36px;white-space:pre;color:#8A93A3">…</p><p style="height:36px;font-size:24px;line-height:36px;white-space:pre;color:#7FD18B">    renamed:    components/Menu.tsx -&gt; components/menu.tsx</p><p style="height:36px;font-size:24px;line-height:36px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/cafe-app $</span> git commit -m "fix: Menu.tsx 이름을 menu.tsx로 바꾸기"</p><p style="height:36px;font-size:24px;line-height:36px;white-space:pre;color:#D8DEE9">[main 4415f97] fix: Menu.tsx 이름을 menu.tsx로 바꾸기</p><p style="height:36px;font-size:24px;line-height:36px;white-space:pre;color:#D8DEE9"> 1 file changed, 0 insertions(+), 0 deletions(-)</p><p style="height:36px;font-size:24px;line-height:36px;white-space:pre;color:#D8DEE9"> rename components/{Menu.tsx =&gt; menu.tsx} (100%)</p><p style="height:36px;font-size:24px;line-height:36px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/cafe-app $</span> git ls-files components</p><p style="height:36px;font-size:24px;line-height:36px;white-space:pre;color:#D8DEE9">components/menu.tsx</p></div>
+<svg data-build-in="draw order 1" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#1F8A4C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M187,407 L248,410 310,405 371,410 432,405 494,410 555,405 616,410 677,405 739,410 800,405 861,410 923,405 984,410"></path></g></svg>
+<div data-build-in="lspot order 2" data-ly="520" data-lh="36" data-bg="#1B2029" data-bar="#1F8A4C" style="position:absolute;left:96px;top:200px;width:1161px;height:452px"></div>
+<div data-build-in="lspot-off order 3" style="position:absolute;left:0px;top:0px;width:1px;height:1px"></div>
+<p data-build-in="fade order 3" style="position:absolute;left:1297px;top:411px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">push한 뒤 배포 서버에서 다시 빌드하면</p>
+<div id="t-ok" data-build-in="slide order 3" data-dx="0" data-dy="60" style="position:absolute;left:1297px;top:461px;width:527px;height:191px;box-sizing:border-box;background:#1B2029;border-radius:18px;padding:24px 32px;display:flex;flex-direction:column;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;overflow:hidden;box-shadow:0 14px 36px rgba(29,35,48,.32);"><div style="height:44px;flex:none;display:flex;flex-direction:row;gap:10px;align-items:flex-start"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div><p style="margin:-4px 0 0 14px;font-family:'Noto Sans KR', Arial, sans-serif;font-size:20px;font-weight:700;line-height:1.2;color:#8A93A3;white-space:nowrap">배포 서버 · Linux</p></div><p style="height:33px;font-size:22px;line-height:33px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/cafe-app $</span> npm run build</p><p style="height:33px;font-size:22px;line-height:33px;white-space:pre;color:#D8DEE9">▲ Next.js 16.4.6 (Turbopack)</p><p style="height:33px;font-size:22px;line-height:33px;white-space:pre;color:#7FD18B">✓ Compiled successfully in 3.9s</p></div>
+<p id="caption" data-build-in="rise order 4" style="position:absolute;left:96px;top:712px;width:1728px;font-size:32px;font-weight:700;line-height:1.4;color:#1D2330">Finder의 이름 바꾸기는 디스크만 바꾸고, git mv는 git이 기억하는 이름까지 바꿔요.</p>
+<div id="why" data-build-in="rise order 1" style="position:absolute;left:96px;top:976px;max-width:1480px;height:60px;box-sizing:border-box;display:flex;flex-direction:row;align-items:center;gap:18px;padding:0 26px;border-radius:12px;background:#EAF2FB;border:2px solid #B7CDEB"><p style="flex:none;font-size:24px;font-weight:900;color:#2459C9;white-space:nowrap">왜 이렇게 쓰나요?</p><p style="font-size:24px;line-height:1.3;color:#1D2330;white-space:nowrap">git mv는 파일 이름과 git이 기억하는 이름을 한 번에 바꿔요. 대소문자만 달라도 renamed로 잡혀요.</p></div>
+<aside>파일 이름의 대소문자를 바꿀 때는 Finder나 탐색기 말고 터미널에서 git mv로 바꿔요. git mv 뒤 git status에 renamed가 나오면 git이 바뀐 이름을 알아챈 거예요. 커밋 요약에도 rename 줄이 생겨요. git ls-files에 소문자 menu.tsx가 보이면 push하고, 배포 서버에서 다시 빌드하면 통과해요. 이미 Finder로 바꿔 버렸다면 이름을 원래대로 돌린 뒤 git mv로 다시 바꿔요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요. 빌드 출력은 Next.js 16.4.6으로 Linux에서 실행했고 가운데 줄은 그 부분은 빼고 옮겼어요.</aside>
+</section>
+<section id="path" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:44px;width:900px;font-size:26px;font-weight:700;color:#B26A00">4. 경로와 실행 권한</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:54px;font-weight:700;line-height:1.2;color:#1D2330">경로는 /로 적고, 파일 이름에 특수 문자를 피해요</h2>
+<div id="progress" style="position:absolute;right:96px;top:42px;display:flex;flex-direction:row;gap:28px;font-size:22px;font-weight:700;line-height:30px;white-space:nowrap"><span style="display:flex;align-items:center;gap:8px;color:#B4B0A6"><span style="width:30px;height:30px;border-radius:50%;background:#E4E0D6;color:#8E8A80;font-size:18px;font-weight:900;line-height:30px;text-align:center">1</span>줄 끝 문자</span><span style="display:flex;align-items:center;gap:8px;color:#B4B0A6"><span style="width:30px;height:30px;border-radius:50%;background:#E4E0D6;color:#8E8A80;font-size:18px;font-weight:900;line-height:30px;text-align:center">2</span>레포 규칙</span><span style="display:flex;align-items:center;gap:8px;color:#B4B0A6"><span style="width:30px;height:30px;border-radius:50%;background:#E4E0D6;color:#8E8A80;font-size:18px;font-weight:900;line-height:30px;text-align:center">3</span>대소문자</span><span style="display:flex;align-items:center;gap:8px;color:#B26A00"><span style="width:30px;height:30px;border-radius:50%;background:#B26A00;color:#FFFFFF;font-size:18px;font-weight:900;line-height:30px;text-align:center">4</span>경로와 권한</span></div>
+<p style="position:absolute;left:96px;top:214px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#6A7180;text-align:left;">같은 practice 폴더를 적는 법 (01에서 본 홈 폴더)</p>
+<div style="position:absolute;left:96px;top:262px;width:1728px;height:2px;background:#DCD8CE"></div>
+<p style="position:absolute;left:96px;top:262px;width:420px;height:92px;display:flex;align-items:center;font-size:30px;font-weight:700"><span><span style="color:#1F8A4C">Windows 탐색기</span></span></p>
+<p style="position:absolute;left:536px;top:262px;width:1288px;height:92px;display:flex;align-items:center;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:34px;font-weight:700;color:#1D2330"><span>C:<span data-build-in="mark order 1" style="color:#A33131">\</span>Users<span data-build-in="mark order 1" style="color:#A33131">\</span>kim<span data-build-in="mark order 1" style="color:#A33131">\</span>practice</span></p>
+<div style="position:absolute;left:96px;top:354px;width:1728px;height:2px;background:#DCD8CE"></div>
+<p style="position:absolute;left:96px;top:354px;width:420px;height:92px;display:flex;align-items:center;font-size:30px;font-weight:700"><span><span style="color:#1F8A4C">Windows Git Bash</span></span></p>
+<p style="position:absolute;left:536px;top:354px;width:1288px;height:92px;display:flex;align-items:center;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:34px;font-weight:700;color:#1D2330"><span><span data-build-in="mark order 1" style="color:#1F8A4C">/</span>c<span data-build-in="mark order 1" style="color:#1F8A4C">/</span>Users<span data-build-in="mark order 1" style="color:#1F8A4C">/</span>kim<span data-build-in="mark order 1" style="color:#1F8A4C">/</span>practice</span></p>
+<div style="position:absolute;left:96px;top:446px;width:1728px;height:2px;background:#DCD8CE"></div>
+<p style="position:absolute;left:96px;top:446px;width:420px;height:92px;display:flex;align-items:center;font-size:30px;font-weight:700"><span><span style="color:#2459C9">Mac 터미널</span></span></p>
+<p style="position:absolute;left:536px;top:446px;width:1288px;height:92px;display:flex;align-items:center;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:34px;font-weight:700;color:#1D2330"><span><span data-build-in="mark order 1" style="color:#1F8A4C">/</span>Users<span data-build-in="mark order 1" style="color:#1F8A4C">/</span>kim<span data-build-in="mark order 1" style="color:#1F8A4C">/</span>practice</span></p>
+<div style="position:absolute;left:96px;top:538px;width:1728px;height:2px;background:#DCD8CE"></div>
+<p data-build-in="fade order 1" style="position:absolute;left:96px;top:562px;white-space:nowrap;font-size:30px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">코드와 명령에는 /만 써요. import "@/components/menu"도 /예요.</p>
+<div style="position:absolute;left:96px;top:640px;width:1728px;height:2px;background:#DCD8CE"></div>
+<p data-build-in="fade order 2" style="position:absolute;left:96px;top:670px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#6A7180;text-align:left;">Windows가 파일 이름에 못 쓰는 글자</p>
+<div data-build-in="stagger order 2" data-gap="60" style="position:absolute;left:96px;top:722px;display:flex;flex-direction:row;gap:18px"><p style="width:84px;height:84px;border-radius:14px;background:rgba(163,49,49,0.1);border:2px solid rgba(163,49,49,0.35);font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:44px;font-weight:700;line-height:80px;text-align:center;color:#A33131">\</p><p style="width:84px;height:84px;border-radius:14px;background:rgba(163,49,49,0.1);border:2px solid rgba(163,49,49,0.35);font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:44px;font-weight:700;line-height:80px;text-align:center;color:#A33131">/</p><p style="width:84px;height:84px;border-radius:14px;background:rgba(163,49,49,0.1);border:2px solid rgba(163,49,49,0.35);font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:44px;font-weight:700;line-height:80px;text-align:center;color:#A33131">:</p><p style="width:84px;height:84px;border-radius:14px;background:rgba(163,49,49,0.1);border:2px solid rgba(163,49,49,0.35);font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:44px;font-weight:700;line-height:80px;text-align:center;color:#A33131">*</p><p style="width:84px;height:84px;border-radius:14px;background:rgba(163,49,49,0.1);border:2px solid rgba(163,49,49,0.35);font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:44px;font-weight:700;line-height:80px;text-align:center;color:#A33131">?</p><p style="width:84px;height:84px;border-radius:14px;background:rgba(163,49,49,0.1);border:2px solid rgba(163,49,49,0.35);font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:44px;font-weight:700;line-height:80px;text-align:center;color:#A33131">"</p><p style="width:84px;height:84px;border-radius:14px;background:rgba(163,49,49,0.1);border:2px solid rgba(163,49,49,0.35);font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:44px;font-weight:700;line-height:80px;text-align:center;color:#A33131">&lt;</p><p style="width:84px;height:84px;border-radius:14px;background:rgba(163,49,49,0.1);border:2px solid rgba(163,49,49,0.35);font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:44px;font-weight:700;line-height:80px;text-align:center;color:#A33131">&gt;</p><p style="width:84px;height:84px;border-radius:14px;background:rgba(163,49,49,0.1);border:2px solid rgba(163,49,49,0.35);font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:44px;font-weight:700;line-height:80px;text-align:center;color:#A33131">|</p></div>
+<p data-build-in="fade order 3" style="position:absolute;left:1080px;top:730px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">회의:12-17.md  →  회의-12-17.md</p>
+<p data-build-in="fade order 3" style="position:absolute;left:1080px;top:784px;width:744px;font-size:28px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">Mac에서는 만들어져도 Windows 팀원은<br>그 파일을 못 받아요</p>
+<aside>경로를 적는 법은 운영체제마다 달라요. Windows 탐색기는 역슬래시, Git Bash와 Mac은 슬래시를 써요. 코드의 import 경로, 설정 파일, README의 명령에는 슬래시만 적어요. Windows의 Node.js와 git도 슬래시를 알아들어요. 파일 이름에는 아래 아홉 글자를 쓰지 않아요. Mac과 Linux에서는 콜론이 든 이름도 만들 수 있지만, Windows 팀원이 clone하면 그 파일을 만들지 못해요. 글자는 Microsoft 문서 Naming Files, Paths, and Namespaces의 예약 문자 목록이에요. 이 장에 실제로 실행한 결과는 없고, Windows에서 clone이 막히는 장면은 이 환경(Linux)에서 재현하지 못해서 출력을 넣지 않았어요.</aside>
+</section>
+<section id="chmod" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:44px;width:900px;font-size:26px;font-weight:700;color:#B26A00">4. 경로와 실행 권한</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:54px;font-weight:700;line-height:1.2;color:#1D2330">Windows에서 올린 스크립트는 실행 권한이 빠져요</h2>
+<p style="position:absolute;left:96px;top:206px;white-space:nowrap;font-size:26px;font-weight:700;line-height:1.35;color:#1F8A4C;text-align:left;">lee · Windows · core.filemode false</p>
+<div id="t-c1" style="position:absolute;left:96px;top:252px;width:991px;height:257px;box-sizing:border-box;background:#1B2029;border-radius:18px;padding:24px 32px;display:flex;flex-direction:column;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;overflow:hidden;"><div style="height:44px;flex:none;display:flex;flex-direction:row;gap:10px;align-items:flex-start"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div></div><p style="height:33px;font-size:22px;line-height:33px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/team-intro $</span> git add setup.sh</p><p style="height:33px;font-size:22px;line-height:33px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/team-intro $</span> git commit -m "chore: 준비 스크립트 추가"</p><p style="height:33px;font-size:22px;line-height:33px;white-space:pre;color:#D8DEE9">[main 1e6fc49] chore: 준비 스크립트 추가</p><p style="height:33px;font-size:22px;line-height:33px;white-space:pre;color:#D8DEE9"> 1 file changed, 2 insertions(+)</p><p style="height:33px;font-size:22px;line-height:33px;white-space:pre;color:#D8DEE9"> create mode 100644 setup.sh</p></div>
+<p style="position:absolute;left:1127px;top:206px;white-space:nowrap;font-size:26px;font-weight:700;line-height:1.35;color:#2459C9;text-align:left;">kim · Mac</p>
+<div id="t-c2" style="position:absolute;left:1127px;top:252px;width:697px;height:257px;box-sizing:border-box;background:#1B2029;border-radius:18px;padding:24px 32px;display:flex;flex-direction:column;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;overflow:hidden;"><div style="height:44px;flex:none;display:flex;flex-direction:row;gap:10px;align-items:flex-start"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div></div><p style="height:33px;font-size:22px;line-height:33px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/team-intro $</span> git pull origin main</p><p style="height:33px;font-size:22px;line-height:33px;white-space:pre;color:#8A93A3">…</p><p style="height:33px;font-size:22px;line-height:33px;white-space:pre;color:#D8DEE9"> create mode 100644 setup.sh</p><p style="height:33px;font-size:22px;line-height:33px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/team-intro $</span> ./setup.sh</p><p style="height:33px;font-size:22px;line-height:33px;white-space:pre;color:#FF9C94">bash: ./setup.sh: Permission denied</p></div>
+<svg data-build-in="draw order 1" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#B26A00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M294,457 C310,446 383,446 400,466 C401,484 355,491 322,489 C285,486 284,464 305,451"></path></g></svg>
+<svg data-build-in="draw order 2" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#A33131" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M1402,480 L1460,483 1517,478 1574,483 1632,478"></path></g></svg>
+<p data-build-in="fade order 3" style="position:absolute;left:96px;top:559px;white-space:nowrap;font-size:26px;font-weight:700;line-height:1.35;color:#1F8A4C;text-align:left;">lee가 git에 직접 +x를 적어요</p>
+<div id="t-c3" data-build-in="rise order 3" style="position:absolute;left:96px;top:605px;width:991px;height:257px;box-sizing:border-box;background:#1B2029;border-radius:18px;padding:24px 32px;display:flex;flex-direction:column;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;overflow:hidden;"><div style="height:44px;flex:none;display:flex;flex-direction:row;gap:10px;align-items:flex-start"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div></div><p style="height:33px;font-size:22px;line-height:33px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/team-intro $</span> git update-index --chmod=+x setup.sh</p><p style="height:33px;font-size:22px;line-height:33px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/team-intro $</span> git commit -m "fix: setup.sh에 실행 권한 주기"</p><p style="height:33px;font-size:22px;line-height:33px;white-space:pre;color:#D8DEE9">[main c043d97] fix: setup.sh에 실행 권한 주기</p><p style="height:33px;font-size:22px;line-height:33px;white-space:pre;color:#D8DEE9"> 1 file changed, 0 insertions(+), 0 deletions(-)</p><p style="height:33px;font-size:22px;line-height:33px;white-space:pre;color:#D8DEE9"> mode change 100644 =&gt; 100755 setup.sh</p></div>
+<p data-build-in="fade order 3" style="position:absolute;left:1127px;top:559px;white-space:nowrap;font-size:26px;font-weight:700;line-height:1.35;color:#2459C9;text-align:left;">kim이 pull하면</p>
+<div id="t-c4" data-build-in="rise order 3" style="position:absolute;left:1127px;top:605px;width:697px;height:257px;box-sizing:border-box;background:#1B2029;border-radius:18px;padding:24px 32px;display:flex;flex-direction:column;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;overflow:hidden;"><div style="height:44px;flex:none;display:flex;flex-direction:row;gap:10px;align-items:flex-start"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div></div><p style="height:33px;font-size:22px;line-height:33px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/team-intro $</span> git pull origin main</p><p style="height:33px;font-size:22px;line-height:33px;white-space:pre;color:#8A93A3">…</p><p style="height:33px;font-size:22px;line-height:33px;white-space:pre;color:#D8DEE9"> mode change 100644 =&gt; 100755 setup.sh</p><p style="height:33px;font-size:22px;line-height:33px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/team-intro $</span> ./setup.sh</p><p style="height:33px;font-size:22px;line-height:33px;white-space:pre;color:#7FD18B">준비 끝</p></div>
+<svg data-build-in="draw order 4" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#1F8A4C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M141,833 L204,836 266,831 329,836 392,831 454,836 517,831 579,836 642,831"></path></g></svg>
+<div id="why" data-build-in="rise order 3" style="position:absolute;left:96px;top:976px;max-width:1480px;height:60px;box-sizing:border-box;display:flex;flex-direction:row;align-items:center;gap:18px;padding:0 26px;border-radius:12px;background:#EAF2FB;border:2px solid #B7CDEB"><p style="flex:none;font-size:24px;font-weight:900;color:#2459C9;white-space:nowrap">왜 이렇게 쓰나요?</p><p style="font-size:24px;line-height:1.3;color:#1D2330;white-space:nowrap">Windows 디스크에는 실행 권한 칸이 없어서, git에 직접 +x를 적어 줘요.</p></div>
+<aside>lee가 Windows에서 만든 setup.sh를 kim이 Mac에서 ./setup.sh로 실행하자 Permission denied가 났어요. Windows 디스크에는 실행 권한이라는 칸이 없어서 git clone이 core.filemode를 false로 켜요. 그래서 lee가 올린 파일은 늘 100644(실행 안 됨)로 들어가요. 100755가 실행할 수 있는 파일이에요. 01의 ls -al에서 본 맨 앞 글자들(rwx)과 같은 정보예요. lee가 git update-index --chmod=+x로 git에 직접 실행 권한을 적고 커밋하면 mode change 100644 =&gt; 100755가 나와요. kim은 pull만 하면 바로 실행돼요. 급할 때 kim은 bash setup.sh처럼 bash를 앞에 붙여서 실행할 수 있어요. 레포에는 그래도 +x를 올려 둬요. Mac 기본 셸 zsh는 같은 오류를 permission denied로 조금 다르게 적어요. 출력은 tools/demo.sh에서 core.filemode false로 Windows를 흉내 내 실제로 실행한 결과예요. Permission denied 줄은 대화형 bash로 실행한 결과이고, pull 출력의 앞부분은 그 부분은 빼고 옮겼어요.</aside>
+</section>
+<section id="checklist" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">
+<h2 style="position:absolute;left:96px;top:80px;font-size:64px;font-weight:700;line-height:1.15;color:#1D2330">팀 점검표</h2>
+<p style="position:absolute;left:536px;top:104px;white-space:nowrap;font-size:30px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">한 줄씩 확인하고 안 된 것부터 맞춰요</p>
+<div data-build-in="stagger order 1" data-gap="90" style="position:absolute;left:96px;top:220px;width:1728px;height:644px">
+<div style="position:absolute;left:0;top:0px;width:1728px;height:92px;border-top:2px solid #DCD8CE"><div style="position:absolute;left:0;top:26px;width:40px;height:40px;box-sizing:border-box;border:4px solid #2459C9;border-radius:8px"></div><p style="position:absolute;left:72px;top:0;width:980px;height:92px;display:flex;align-items:center;font-size:32px;font-weight:700;color:#1D2330"><span>Windows는 core.autocrlf true, Mac은 input이에요</span></p><p style="position:absolute;left:1080px;top:0;width:648px;height:92px;display:flex;align-items:center;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;font-weight:700;color:#2459C9;white-space:nowrap"><span>git config --global core.autocrlf</span></p></div>
+<div style="position:absolute;left:0;top:92px;width:1728px;height:92px;border-top:2px solid #DCD8CE"><div style="position:absolute;left:0;top:26px;width:40px;height:40px;box-sizing:border-box;border:4px solid #1F8A4C;border-radius:8px"></div><p style="position:absolute;left:72px;top:0;width:980px;height:92px;display:flex;align-items:center;font-size:32px;font-weight:700;color:#1D2330"><span>레포 맨 위에 .gitattributes가 있어요</span></p><p style="position:absolute;left:1080px;top:0;width:648px;height:92px;display:flex;align-items:center;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;font-weight:700;color:#1F8A4C;white-space:nowrap"><span>* text=auto eol=lf</span></p></div>
+<div style="position:absolute;left:0;top:184px;width:1728px;height:92px;border-top:2px solid #DCD8CE"><div style="position:absolute;left:0;top:26px;width:40px;height:40px;box-sizing:border-box;border:4px solid #1F8A4C;border-radius:8px"></div><p style="position:absolute;left:72px;top:0;width:980px;height:92px;display:flex;align-items:center;font-size:32px;font-weight:700;color:#1D2330"><span>저장소에 CRLF가 없어요 (i/crlf가 안 보여요)</span></p><p style="position:absolute;left:1080px;top:0;width:648px;height:92px;display:flex;align-items:center;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;font-weight:700;color:#1F8A4C;white-space:nowrap"><span>git ls-files --eol</span></p></div>
+<div style="position:absolute;left:0;top:276px;width:1728px;height:92px;border-top:2px solid #DCD8CE"><div style="position:absolute;left:0;top:26px;width:40px;height:40px;box-sizing:border-box;border:4px solid #0F7C8C;border-radius:8px"></div><p style="position:absolute;left:72px;top:0;width:980px;height:92px;display:flex;align-items:center;font-size:32px;font-weight:700;color:#1D2330"><span>파일 이름 대소문자는 git mv로 바꿔요</span></p><p style="position:absolute;left:1080px;top:0;width:648px;height:92px;display:flex;align-items:center;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;font-weight:700;color:#0F7C8C;white-space:nowrap"><span>git mv 옛이름 새이름</span></p></div>
+<div style="position:absolute;left:0;top:368px;width:1728px;height:92px;border-top:2px solid #DCD8CE"><div style="position:absolute;left:0;top:26px;width:40px;height:40px;box-sizing:border-box;border:4px solid #0F7C8C;border-radius:8px"></div><p style="position:absolute;left:72px;top:0;width:980px;height:92px;display:flex;align-items:center;font-size:32px;font-weight:700;color:#1D2330"><span>git이 아는 이름과 import 이름이 같아요</span></p><p style="position:absolute;left:1080px;top:0;width:648px;height:92px;display:flex;align-items:center;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;font-weight:700;color:#0F7C8C;white-space:nowrap"><span>git ls-files</span></p></div>
+<div style="position:absolute;left:0;top:460px;width:1728px;height:92px;border-top:2px solid #DCD8CE"><div style="position:absolute;left:0;top:26px;width:40px;height:40px;box-sizing:border-box;border:4px solid #B26A00;border-radius:8px"></div><p style="position:absolute;left:72px;top:0;width:980px;height:92px;display:flex;align-items:center;font-size:32px;font-weight:700;color:#1D2330"><span>스크립트는 실행 권한이 있어요 (100755)</span></p><p style="position:absolute;left:1080px;top:0;width:648px;height:92px;display:flex;align-items:center;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;font-weight:700;color:#B26A00;white-space:nowrap"><span>git ls-files -s 파일</span></p></div>
+<div style="position:absolute;left:0;top:552px;width:1728px;height:92px;border-top:2px solid #DCD8CE"><div style="position:absolute;left:0;top:26px;width:40px;height:40px;box-sizing:border-box;border:4px solid #B26A00;border-radius:8px"></div><p style="position:absolute;left:72px;top:0;width:980px;height:92px;display:flex;align-items:center;font-size:32px;font-weight:700;color:#1D2330"><span>경로는 /, 파일 이름에 \ : * ? " &lt; &gt; | 가 없어요</span></p></div>
+</div>
+<div style="position:absolute;left:96px;top:864px;width:1728px;height:2px;background:#DCD8CE"></div>
+<p style="position:absolute;left:96px;top:900px;width:1728px;font-size:28px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">새 팀 레포라면 첫 커밋에 .gitattributes를 같이 넣어요. 레포를 처음 만드는 순서는 121 '팀 레포 첫 세팅'에 있어요.</p>
+<aside>팀에 Windows와 Mac이 섞여 있으면 이 일곱 줄을 한 번씩 확인해요. 위 셋은 줄 끝 문자예요. 각자 autocrlf를 맞추고, 레포에 .gitattributes를 두고, git ls-files --eol로 저장소에 CRLF가 남았는지 봐요. 가운데 둘은 대소문자예요. 이름은 git mv로 바꾸고, git ls-files의 이름과 import 이름을 맞춰요. 아래 둘은 실행 권한과 경로예요. pull 받은 뒤 프로젝트가 안 돌아가면 124 'pull 받은 뒤 프로젝트가 안 돌아갈 때'도 같이 봐요.</aside>
+</section>
+<p id="pl-cp">© 2026 Woogi Kang · AX Engineer Roadmap · MIT License</p>
+</div>
+<button id="pl-hl" class="hint" aria-label="이전 쪽"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15,5 8,12 15,19"/></svg></button><button id="pl-hr" class="hint" aria-label="다음 쪽"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9,5 16,12 9,19"/></svg></button>
+<button id="pl-copy" data-tip="복사" aria-label="복사"><svg class="cp" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/></svg><svg class="ok" viewBox="0 0 24 24"><polyline points="5,12.5 10,17.5 19,7"/></svg></button>
+<div id="pl-toast"></div>
+<div id="pl-rotate">휴대폰을 가로로 돌리면 슬라이드가 크게 보여요</div>
+<div id="pl-notes"><div class="nin"></div><i class="rz" data-d="n"></i><i class="rz" data-d="s"></i><i class="rz" data-d="e"></i><i class="rz" data-d="w"></i><i class="rz" data-d="nw"></i><i class="rz" data-d="ne"></i><i class="rz" data-d="sw"></i><i class="rz" data-d="se"></i></div>
+<div id="pl-bar"><button id="pl-prev" data-tip="이전 (←)" aria-label="이전"><svg viewBox="0 0 24 24"><polyline points="15,5 8,12 15,19"/></svg></button><button id="pl-count" data-tip="눌러서 쪽 번호로 가기" aria-label="쪽 번호로 가기"></button><input id="pl-go" inputmode="numeric" placeholder="쪽" aria-label="쪽 번호"><button id="pl-next" data-tip="다음 (→)" aria-label="다음"><svg viewBox="0 0 24 24"><polyline points="9,5 16,12 9,19"/></svg></button><span class="sep"></span><button id="pl-replay" data-tip="다시 보기 (R)" aria-label="다시 보기"><svg viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><polyline points="3.5,3.5 3.5,8.5 8.5,8.5"/></svg></button><button id="pl-anim" data-tip="애니메이션 끄기 (A)" aria-label="애니메이션 끄기"><svg viewBox="0 0 24 24"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1-5.1-1.9 5.1-1.9z"/><path d="M18.5 16v4M16.5 18h4"/><line class="slash" x1="4" y1="4" x2="20" y2="20"/></svg></button><button id="pl-nb" data-tip="발표자 노트 (N)" aria-label="발표자 노트"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8.5h6M9 12h6M9 15.5h4"/></svg></button><button id="pl-fs" data-tip="전체 화면 (F)" aria-label="전체 화면"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button id="pl-pdf" data-tip="PDF 받기" aria-label="PDF 받기"><svg viewBox="0 0 24 24"><path d="M12 4v11"/><polyline points="7,10.5 12,15.5 17,10.5"/><path d="M5 19.5h14"/></svg></button><button id="pl-help-btn" data-tip="단축키 (?)" aria-label="단축키"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4"/><line x1="12" y1="17" x2="12" y2="17.1"/></svg></button></div>
+<div id="pl-help"><table><tr><td><kbd>→</kbd> <kbd>Space</kbd></td><td>다음 (애니메이션을 하나씩)</td></tr><tr><td><kbd>←</kbd></td><td>이전</td></tr><tr><td>숫자 뒤 <kbd>Enter</kbd></td><td>그 장으로 가기</td></tr><tr><td><kbd>R</kbd></td><td>지금 장 애니메이션 다시 보기</td></tr><tr><td><kbd>A</kbd></td><td>애니메이션 끄고 켜기</td></tr><tr><td><kbd>N</kbd></td><td>발표자 노트</td></tr><tr><td><kbd>F</kbd></td><td>전체 화면</td></tr><tr><td><kbd>?</kbd></td><td>이 안내 열고 닫기</td></tr></table><p>화면 양옆 화살표 버튼은 남은 애니메이션을 건너뛰고 바로 넘겨요.<br>노트 카드는 위쪽을 끌면 옮겨지고, 가장자리를 끌면 크기가 바뀌어요.</p></div>
+<script>const PDF_NAME="mixed-os-team-slides.pdf";
+
+const stage=document.getElementById('pl-stage');
+const slides=[...stage.children].filter(el=>el.tagName==="SECTION");
+const $=id=>document.getElementById(id);
+let cur=0, step=0;
+const HL_KINDS=['draw','type','spot','spot-off','cursor','click','cursor-off','wipe','slam','slide','stagger','count','mark','path','morph','lspot','lspot-off','run','run-off','zoom','zoom-off','blur','blur-off','text','pan','kenburns','pulse','grow','shine','shake'];
+const steps=slides.map(s=>{
+  const els=[...s.querySelectorAll('[data-build-in]')];
+  const groups=[];let auto=0;
+  for(const el of els){
+    const spec=el.getAttribute('data-build-in');
+    const m=spec.match(/order\s+(\d+)/)||spec.match(/\s(\d+)$/);
+    const k=m?+m[1]:++auto;
+    (groups[k]=groups[k]||[]).push(el);
+    const kind=spec.trim().split(/\s+/)[0];
+    el.dataset.fx=HL_KINDS.includes(kind)?kind:/rise/.test(spec)?'rise':/pop/.test(spec)?'pop':/fly/.test(spec)?'fly':'fade';
+    if(kind==='slide'){el.style.setProperty('--dx',(el.dataset.dx||0)+'px');el.style.setProperty('--dy',(el.dataset.dy||60)+'px');}
+    if(kind==='draw')[el,...el.querySelectorAll('path,rect,circle,ellipse,line,polyline,polygon')].forEach(x=>x.setAttribute('pathLength','1'));
+  }
+  return groups.filter(Boolean);
+});
+// seen[i]: how far slide i has been built, so coming back to it does not replay what was already shown
+const seen=slides.map(()=>0);
+let animOn=true;try{animOn=localStorage.getItem('slides-anim')!=='off';}catch(e){}
+// The 1920x1080 stage is scaled to the window. A window that is not 16:9 gets bands on two sides:
+// when a band has room, the side arrows or the bottom bar move into it so they do not cover the slide.
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage._s=s;stage.style.transform='translate(-50%,-50%) scale('+s+')';
+  const bx=(innerWidth-1920*s)/2,by=(innerHeight-1080*s)/2,side=bx>=80?Math.round((bx-56)/2)+'px':'20px';
+  $('pl-hl').style.left=side;$('pl-hr').style.right=side;$('pl-bar').style.bottom=by>=60?Math.round((by-52)/2)+'px':'16px';}
+fit();
+
+function setBuild(i,n,animate){
+  steps[i].forEach((g,gi)=>g.forEach(el=>{
+    const was=el.classList.contains('pending');
+    const fly=animate&&was&&gi<n&&el.dataset.fx==='fly'&&el.dataset.from&&slides[i].querySelector('#'+el.dataset.from);
+    if(!animate||fly)el.style.transition='none';
+    el.classList.toggle('pending',gi>=n);el.classList.toggle(el.dataset.fx,gi>=n);
+    if(fly)flyIn(el,slides[i].querySelector('#'+el.dataset.from));
+    if(!animate||fly){void el.offsetWidth;el.style.transition='';}
+    entryFx(el,animate&&was&&gi<n,gi<n,i);
+    if(el.dataset.delay)el.style.transitionDelay=animate&&was&&gi<n?el.dataset.delay+'ms':'';
+  }));
+  hlState(i,n,animate);
+  fxState(i,n,animate);
+  const fx=slides[i]._fx;if(fx&&fx.step)try{fx.step(n,animate);}catch(e){console.error(e);}
+}
+// moves el from the centre of src to its own place, so a value looks like it travels there
+function flyIn(el,src){
+  const a=rectIn(src),b=rectIn(el);
+  const dx=a.x+a.w/2-(b.x+b.w/2),dy=a.y+a.h/2-(b.y+b.h/2);
+  const z=el.style.zIndex;el.style.zIndex=50;
+  const k=Math.max(.12,Math.min(1,Math.max(a.w/b.w,a.h/b.h))),m=(1+k)/2;
+  el.animate([{transformOrigin:'50% 50%',transform:'translate('+dx+'px,'+dy+'px) scale('+k+')',opacity:.3},{transformOrigin:'50% 50%',transform:'translate('+dx*.45+'px,'+(dy*.45-50)+'px) scale('+m+')',opacity:1,offset:.5},{transformOrigin:'50% 50%',transform:'none',opacity:1}],{duration:900,easing:'cubic-bezier(.4,0,.2,1)'}).onfinish=()=>{el.style.zIndex=z;};
+}
+// ---- highlights: typing, spotlight hole, mouse pointer (tools/HIGHLIGHT.md) ----
+function textNodes(el){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),a=[];while(w.nextNode())a.push(w.currentNode);return a;}
+const CUR_SVG='<svg viewBox="0 0 22 30" width="40" height="56"><path d="M2,2 L2,24 L8,18 L12,28 L16,26 L12,16 L20,16 Z" fill="#1D2330" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>';
+function hlParts(s){
+  if(!s._spot){
+    s._spot=document.createElement('div');s._spot.className='pl-spot';
+    s._cur=document.createElement('div');s._cur.className='pl-cur';s._cur.innerHTML=CUR_SVG;
+    s._rip=document.createElement('div');s._rip.className='pl-rip';
+    s.append(s._spot,s._rip,s._cur);
+  }
+  return s;
+}
+function hlState(i,n,animate){
+  const s=slides[i];let spot=null,cur=null,curNew=false;
+  steps[i].forEach((g,gi)=>{if(gi>=n)return;g.forEach(el=>{const f=el.dataset.fx;
+    if(f==='spot')spot=el;else if(f==='spot-off')spot=null;
+    else if(f==='cursor'||f==='click'){cur=el;curNew=gi===n-1;}else if(f==='cursor-off')cur=null;});});
+  if(!spot&&!cur&&!s._spot)return;
+  hlParts(s);
+  const sp=s._spot,cu=s._cur;
+  const box=el=>(el.dataset.target&&s.querySelector('#'+el.dataset.target))||el;
+  const still=x=>{x.style.transition='none';};
+  const free=x=>{void x.offsetWidth;x.style.transition='';};
+  if(spot){
+    const r=rectIn(box(spot)),pad=+(spot.dataset.pad||12),rad=spot.dataset.r||'18px';
+    sp.style.boxShadow='0 0 0 4px rgba(255,255,255,.92),0 0 0 4000px rgba(10,12,18,'+(spot.dataset.dim||.62)+')';
+    const wasOn=sp.classList.contains('on');
+    if(!animate||!wasOn)still(sp);
+    Object.assign(sp.style,{left:(r.x-pad)+'px',top:(r.y-pad)+'px',width:(r.w+2*pad)+'px',height:(r.h+2*pad)+'px',borderRadius:rad});
+    if(!animate||!wasOn)free(sp);
+    if(!animate)still(sp);sp.classList.add('on');if(!animate)free(sp);
+  }else{if(!animate)still(sp);sp.classList.remove('on');if(!animate)free(sp);}
+  if(cur){
+    const r=rectIn(box(cur)),x=r.x+r.w/2,y=r.y+r.h/2,wasOn=cu.classList.contains('on');
+    if(animate&&!wasOn){still(cu);cu.style.left=(x+220)+'px';cu.style.top=(y+160)+'px';free(cu);}
+    if(!animate)still(cu);
+    cu.style.left=x+'px';cu.style.top=y+'px';cu.classList.add('on');
+    if(!animate)free(cu);
+    if(animate&&curNew&&cur.dataset.fx==='click'){clearTimeout(s._ripT);s._ripT=setTimeout(()=>{const rp=s._rip;rp.style.left=x+'px';rp.style.top=y+'px';rp.classList.remove('go');void rp.offsetWidth;rp.classList.add('go');},820);}
+  }else{if(!animate)still(cu);cu.classList.remove('on');if(!animate)free(cu);}
+}
+// ---- more highlights (tools/HIGHLIGHT.md): entry kinds that need script, then marker states ----
+function entryFx(el,fresh,shown,i){
+  const f=el.dataset.fx,s=slides[i];
+  if(f==='stagger'){const gap=+(el.dataset.gap||70);[...el.children].forEach((c,k)=>{if(fresh){c.style.transitionDelay=(k*gap)+'ms';}else{c.style.transition='none';c.style.transitionDelay='';void c.offsetWidth;c.style.transition='';}});}
+  else if(f==='count'){countFx(el,fresh,shown);}
+  else if(f==='path'&&fresh){const p=s.querySelector('#'+el.dataset.path);if(p)pathFx(el,p);}
+  else if(f==='morph'){const a=s.querySelector('#'+el.dataset.from);if(a){if(fresh)morphFx(a,el);a.style.visibility=shown?'hidden':'';}}
+}
+function countFx(el,fresh,shown){
+  if(el._cnt===undefined){const tn=textNodes(el).find(t=>/\d/.test(t.nodeValue));el._cntNode=tn;el._cnt=tn?tn.nodeValue:'';}
+  const tn=el._cntNode;if(!tn)return;cancelAnimationFrame(el._raf);
+  if(!fresh){tn.nodeValue=el._cnt;return;}
+  const m=el._cnt.match(/[\d,]*\d(\.\d+)?/);if(!m){tn.nodeValue=el._cnt;return;}
+  const to=parseFloat(m[0].replace(/,/g,'')),dec=(m[1]||'').length-1>0?(m[1].length-1):0,comma=m[0].includes(','),t0=performance.now(),ms=+(el.dataset.ms||1200);
+  const fmt=v=>{let t=v.toFixed(dec);if(comma)t=Number(t).toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});return el._cnt.slice(0,m.index)+t+el._cnt.slice(m.index+m[0].length);};
+  const tick=now=>{const k=Math.min(1,(now-t0)/ms);tn.nodeValue=fmt(to*(1-Math.pow(1-k,3)));if(k<1)el._raf=requestAnimationFrame(tick);else tn.nodeValue=el._cnt;};
+  tn.nodeValue=fmt(0);el._raf=requestAnimationFrame(tick);
+}
+function pathFx(el,p){
+  const b=rectIn(el),cx=b.x+b.w/2,cy=b.y+b.h/2,L=p.getTotalLength(),S=stage.getBoundingClientRect(),k=stage._s,M=p.getScreenCTM(),fr=[];
+  for(let j=0;j<=24;j++){const q=p.getPointAtLength(L*j/24),x=((M.a*q.x+M.c*q.y+M.e)-S.left)/k,y=((M.b*q.x+M.d*q.y+M.f)-S.top)/k;fr.push({transform:'translate('+(x-cx)+'px,'+(y-cy)+'px)',opacity:j?1:0});}
+  fr[fr.length-1].transform='none';
+  el.animate(fr,{duration:+(el.dataset.ms||1400),easing:'cubic-bezier(.45,0,.25,1)'});
+}
+function morphFx(a,b){
+  [a,b].forEach(x=>x.querySelectorAll('[data-m]').forEach(t=>{if(getComputedStyle(t).display==='inline')t.style.display='inline-block';}));
+  const from={};a.querySelectorAll('[data-m]').forEach(t=>from[t.dataset.m]=rectIn(t));
+  a.style.visibility='hidden';
+  b.style.transition='none';b.classList.remove('pending','morph');void b.offsetWidth;b.style.transition='';
+  b.querySelectorAll('[data-m]').forEach(t=>{const p=from[t.dataset.m],q=rectIn(t);
+    if(p)t.animate([{transform:'translate('+(p.x-q.x)+'px,'+(p.y-q.y)+'px)'},{transform:'none'}],{duration:850,easing:'cubic-bezier(.65,0,.35,1)'});
+    else t.animate([{opacity:0},{opacity:0,offset:.55},{opacity:1}],{duration:850,easing:'ease'});});
+  const g=a.cloneNode(true);g.removeAttribute('id');g.style.visibility='inherit';g.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));
+  g.querySelectorAll('[data-m]').forEach(t=>{if(b.querySelector('[data-m="'+t.dataset.m+'"]'))t.style.visibility='hidden';});
+  a.parentNode.insertBefore(g,a);g.animate([{opacity:1},{opacity:0}],{duration:450,easing:'ease'}).onfinish=()=>g.remove();
+}
+function fxParts(s){
+  if(!s._veil){
+    s._veil=[0,1].map(()=>{const d=document.createElement('div');d.className='pl-veil pl-off';return d;});
+    s._lbar=document.createElement('div');s._lbar.className='pl-lbar pl-off';
+    s._run=document.createElement('div');s._run.className='pl-run pl-off';
+    s.append(s._run,...s._veil,s._lbar);
+  }
+  return s;
+}
+function mbox(el){return{x:parseFloat(el.style.left)||0,y:parseFloat(el.style.top)||0,w:parseFloat(el.style.width)||0,h:parseFloat(el.style.height)||0};}
+function fxState(i,n,animate){
+  const s=slides[i];let ls=null,rn=null,zm=null,bl=null,last=null;const txt=new Map(),pan=new Map(),kb=new Map(),dims={};
+  steps[i].forEach((g,gi)=>g.forEach(el=>{const f=el.dataset.fx,shown=gi<n;
+    if(el.dataset.dimgroup&&shown){const d=dims[el.dataset.dimgroup]=dims[el.dataset.dimgroup]||{max:-1,els:[]};d.max=Math.max(d.max,gi);d.els.push([el,gi]);}
+    if(el.dataset.dimgroup&&!shown)el.classList.remove('pl-dim');
+    if(!shown)return;
+    if(f==='lspot')ls=el;else if(f==='lspot-off')ls=null;
+    else if(f==='run')rn=el;else if(f==='run-off')rn=null;
+    else if(f==='zoom')zm=el;else if(f==='zoom-off')zm=null;
+    else if(f==='blur')bl=el;else if(f==='blur-off')bl=null;
+    else if(f==='text')txt.set(el.dataset.target,el);
+    else if(f==='pan')pan.set(el.dataset.target,el);
+    else if(f==='kenburns')kb.set(el.dataset.target,el);
+    if(animate&&gi===n-1&&/^(pulse|grow|shine|shake|text)$/.test(f))(last=last||[]).push(el);
+  }));
+  Object.values(dims).forEach(d=>d.els.forEach(([el,gi])=>el.classList.toggle('pl-dim',gi<d.max)));
+  const instant=(el,fn)=>{if(!animate){el.style.transition='none';fn();void el.offsetWidth;el.style.transition='';}else fn();};
+  const any=ls||rn||s._veil;
+  if(any){fxParts(s);
+    if(ls){const b=mbox(ls),ly=+ls.dataset.ly,lh=+ls.dataset.lh,bg=ls.dataset.bg||'#FFFFFF',[v1,v2]=s._veil,wasOn=!v1.classList.contains('pl-off');
+      const put=()=>{Object.assign(v1.style,{left:b.x+'px',top:b.y+'px',width:b.w+'px',height:Math.max(0,ly-b.y)+'px',background:bg});
+        Object.assign(v2.style,{left:b.x+'px',top:(ly+lh)+'px',width:b.w+'px',height:Math.max(0,b.y+b.h-ly-lh)+'px',background:bg});
+        Object.assign(s._lbar.style,{left:(b.x+8)+'px',top:(ly+6)+'px',height:Math.max(0,lh-12)+'px',background:ls.dataset.bar||'#2459C9'});};
+      [v1,v2,s._lbar].forEach(x=>instant(x,()=>{}));
+      if(!animate||!wasOn){[v1,v2,s._lbar].forEach(x=>{x.style.transition='none';});put();[v1,v2,s._lbar].forEach(x=>{void x.offsetWidth;x.style.transition='';});}else put();
+      [v1,v2,s._lbar].forEach(x=>instant(x,()=>x.classList.remove('pl-off')));
+    }else [...s._veil,s._lbar].forEach(x=>instant(x,()=>x.classList.add('pl-off')));
+    if(rn){const b=mbox(rn),wasOn=!s._run.classList.contains('pl-off');
+      const put=()=>Object.assign(s._run.style,{left:b.x+'px',top:b.y+'px',width:b.w+'px',height:b.h+'px'});
+      if(!animate||!wasOn){s._run.style.transition='none';put();void s._run.offsetWidth;s._run.style.transition='';}else put();
+      instant(s._run,()=>s._run.classList.remove('pl-off'));
+    }else instant(s._run,()=>s._run.classList.add('pl-off'));
+  }
+  // blur everything on the slide except the part that holds the target
+  if(bl||s.classList.contains('pl-blurs')){s.classList.add('pl-blurs');
+    const t=bl&&s.querySelector('#'+bl.dataset.target);
+    [...s.children].forEach(c=>{if(c.tagName==='ASIDE'||/^pl-(?!bl\b|dim\b)/.test(c.className)||c.hasAttribute('data-build-in')&&/^(lspot|run|zoom|blur|text|pan|kenburns|pulse|grow|shine|shake|spot|cursor|click)/.test(c.getAttribute('data-build-in')))return;
+      instant(c,()=>c.classList.toggle('pl-bl',!!t&&!c.contains(t)&&c!==t));});
+    if(!bl&&!animate)s.classList.remove('pl-blurs');
+  }
+  // text values: the element keeps its last text in the HTML (for the PDF); data-start is what shows before any text step
+  s.querySelectorAll('[data-start]').forEach(t=>{if(t._final===undefined)t._final=t.textContent;const m=txt.get(t.id);t.textContent=m?m.dataset.text:t.dataset.start;});
+  pan.forEach((m,id)=>{const t=s.querySelector('#'+id);if(t){t.style.transition=animate?'transform '+(m.dataset.ms||2000)+'ms cubic-bezier(.65,0,.35,1)':'none';t.style.transform='translateY('+(m.dataset.y||0)+'px)';}});
+  s.querySelectorAll('[data-panned]').forEach(t=>{if(!pan.has(t.id)){t.style.transition='none';t.style.transform='';}});
+  pan.forEach((m,id)=>{const t=s.querySelector('#'+id);if(t)t.dataset.panned=1;});
+  kb.forEach((m,id)=>{const t=s.querySelector('#'+id);if(t){t.style.transformOrigin=m.dataset.origin||'50% 50%';t.style.transition=animate?'transform '+(m.dataset.ms||6000)+'ms linear':'none';t.style.transform='scale('+(m.dataset.scale||1.12)+')';t.dataset.kb=1;}});
+  s.querySelectorAll('[data-kb]').forEach(t=>{if(!kb.has(t.id)){t.style.transition='none';t.style.transform='';}});
+  // camera: zoom the whole slide into the marker's box
+  if(zm){const b=mbox(zm),pad=+(zm.dataset.pad||40),k=Math.min(1920/(b.w+2*pad),1080/(b.h+2*pad),+(zm.dataset.max||3));
+    s.style.transformOrigin='0 0';s.style.transition=animate?'transform .9s cubic-bezier(.65,0,.35,1)':'none';
+    s.style.transform='translate('+(960-(b.x+b.w/2)*k)+'px,'+(540-(b.y+b.h/2)*k)+'px) scale('+k+')';}
+  else if(s.style.transform){s.style.transition=animate?'transform .9s cubic-bezier(.65,0,.35,1)':'none';s.style.transform='';}
+  (last||[]).forEach(m=>{const t=s.querySelector('#'+m.dataset.target);if(!t)return;const f=m.dataset.fx;
+    if(f==='pulse')t.animate([{transform:'scale(1)'},{transform:'scale(1.07)'},{transform:'scale(1)'},{transform:'scale(1.07)'},{transform:'scale(1)'}],{duration:900,easing:'ease-in-out'});
+    else if(f==='grow')t.animate([{transform:'scale(1)'},{transform:'scale(1.2)',offset:.4},{transform:'scale(1)'}],{duration:800,easing:'cubic-bezier(.2,.7,.2,1)'});
+    else if(f==='shake')t.animate([0,-14,14,-10,10,-5,0].map(x=>({transform:'translateX('+x+'px)'})),{duration:480,easing:'ease-out'});
+    else if(f==='text')t.animate([{backgroundColor:'rgba(255,214,64,.6)'},{backgroundColor:'rgba(255,214,64,0)'}],{duration:900,easing:'ease-out'});
+    else if(f==='shine'){const r=rectIn(t),g=document.createElement('div');Object.assign(g.style,{position:'absolute',left:r.x+'px',top:r.y+'px',width:r.w+'px',height:r.h+'px',overflow:'hidden',pointerEvents:'none',zIndex:35,borderRadius:getComputedStyle(t).borderRadius});
+      g.innerHTML='<div style="position:absolute;top:0;left:-40%;width:30%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg)"></div>';s.appendChild(g);
+      g.firstChild.animate([{left:'-40%'},{left:'120%'}],{duration:800,easing:'ease-in-out'}).onfinish=()=>g.remove();}
+  });
+}
+function rectIn(el){const r=el.getBoundingClientRect(),S=stage.getBoundingClientRect(),k=stage._s;return{x:(r.left-S.left)/k,y:(r.top-S.top)/k,w:r.width/k,h:r.height/k};}
+function topIds(sec){return [...sec.querySelectorAll('[id]')].filter(el=>!el.parentElement.closest('section [id]'));}
+function show(n,dir){
+  if(n<0||n>=slides.length)return;
+  const a=slides[cur],b=slides[n];
+  if(a._fx&&a._fx.leave&&n!==cur)try{a._fx.leave();}catch(e){console.error(e);}
+  const target=(!animOn||dir<0)?steps[n].length:seen[n];
+  setBuild(n,target,false);
+  const magic=b.getAttribute('data-transition')==='magic'&&Math.abs(n-cur)===1&&n!==cur;
+  if(magic){
+    const before={};
+    for(const el of topIds(a))before[el.id]={r:rectIn(el),o:getComputedStyle(el).opacity};
+    a.classList.remove('on');b.classList.add('on');
+    const moved=[];
+    for(const el of topIds(b)){
+      const p=before[el.id];
+      if(!p){el.animate([{opacity:0},{opacity:getComputedStyle(el).opacity}],{duration:450,easing:'ease'});continue;}
+      const q=rectIn(el);
+      const dx=p.r.x-q.x,dy=p.r.y-q.y,sx=q.w?p.r.w/q.w:1,sy=q.h?p.r.h/q.h:1;
+      if(Math.abs(dx)<1&&Math.abs(dy)<1&&Math.abs(sx-1)<.01&&Math.abs(sy-1)<.01&&p.o===getComputedStyle(el).opacity)continue;
+      el.animate([{transformOrigin:'0 0',transform:'translate('+dx+'px,'+dy+'px) scale('+sx+','+sy+')',opacity:p.o},{transformOrigin:'0 0',transform:'none',opacity:getComputedStyle(el).opacity}],{duration:700,easing:'cubic-bezier(.4,0,.2,1)'});
+    }
+  }else{
+    a.classList.remove('on');b.classList.add('on');
+    if(n!==cur)b.animate([{opacity:0},{opacity:1}],{duration:400,easing:'ease'});
+  }
+  cur=n;step=target;seen[n]=Math.max(seen[n],step);
+  if(b._fx&&b._fx.enter)try{b._fx.enter();}catch(e){console.error(e);}
+  hideCopy();update();
+}
+function next(){if(animOn&&step<steps[cur].length){step++;seen[cur]=Math.max(seen[cur],step);setBuild(cur,step,true);update();}else show(cur+1,1);}
+function prev(){show(cur-1,-1);}
+// the on-screen arrows turn the page at once, without stepping through the builds left on this slide
+function nextPage(){show(cur+1,1);}
+// R or the bar button: put this slide back to its first screen, so its builds can be watched again with → or Space
+function replay(){
+  if(!steps[cur].length){toast('이 장은 애니메이션이 없어요');return;}
+  if(!animOn){toast('애니메이션이 꺼져 있어요. A로 켜면 다시 볼 수 있어요',2600);return;}
+  step=0;seen[cur]=0;setBuild(cur,0,false);
+  slides[cur].animate([{opacity:.4},{opacity:1}],{duration:300,easing:'ease'});
+  hideCopy();toast('처음 화면으로 돌렸어요. → 키를 누르면 다시 나와요',2400);update();
+}
+function go(n){n=Math.max(0,Math.min(slides.length-1,n));if(n!==cur)show(n,n<cur?-1:1);}
+// ---- presenter notes: the aside's plain text laid out as a card ----
+// first sentence = the point of the slide, the rest one sentence per line, notes about how outputs were made go to the bottom
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const META=/실제로 실행한 결과|셀 번호가|그 부분은 빼고 옮겼어요/;
+function slideTitle(s){const h=s.querySelector('h1,h2,h3');return h?h.textContent.trim():'';}
+function markNote(t){
+  // code-like words (names with _ . ( ) =, ...Error, a lowercase word standing alone, not inside an English phrase such as New repository) become code chips, chapter numbers before 에서/의 become pills
+  let out='',last=0;
+  t.replace(/[A-Za-z_]\w*(?:\.\w+)*(?:\([^()\s]*\))?|\[[^\]\s]*\]/g,(w,i)=>{
+    const alone=!/[A-Za-z]\s*$/.test(t.slice(0,i))&&!/^\s*[A-Za-z]/.test(t.slice(i+w.length));
+    const code=/[_().=\[\]]/.test(w)||/Error$/.test(w)||(alone&&/^[a-z][a-z0-9]+$/.test(w));
+    out+=esc(t.slice(last,i))+(code?'<code>'+esc(w)+'</code>':esc(w));last=i+w.length;return w;});
+  out+=esc(t.slice(last));
+  return out.replace(/(^|[^\w>])(0[1-9]|[12][0-9])(?=(에서|의|챕터)[\s,.])/g,'$1<span class="ch">$2</span>');
+}
+function renderNotes(text){
+  const t=text.replace(/\s+/g,' ').trim();
+  const ss=t?t.split(/(?<=[.?!])\s+(?=\S)/):[];
+  const main=ss.filter(x=>!META.test(x)),meta=ss.filter(x=>META.test(x));
+  const n=steps[cur].length,title=slideTitle(slides[cur]),nt=cur+1<slides.length?slideTitle(slides[cur+1]):'';
+  const body=main.length?'<p class="lead">'+markNote(main[0])+'</p><ul>'+main.slice(1).map(x=>'<li>'+markNote(x)+'</li>').join('')+'</ul>'+(meta.length?'<div class="meta">'+meta.map(markNote).join(' ')+'</div>':'')
+    :'<p class="none">이 장은 노트가 없어요.</p>';
+  $('pl-notes').querySelector('.nin').innerHTML='<div class="nh" title="끌어서 옮기기, 두 번 누르면 처음 자리"><svg class="grip" viewBox="0 0 12 20"><circle cx="3" cy="4" r="1.6"/><circle cx="9" cy="4" r="1.6"/><circle cx="3" cy="10" r="1.6"/><circle cx="9" cy="10" r="1.6"/><circle cx="3" cy="16" r="1.6"/><circle cx="9" cy="16" r="1.6"/></svg><div class="nh-t"><div class="nh-k">발표자 노트 · '+(cur+1)+' / '+slides.length+'</div><div class="nh-h">'+esc(title)+'</div></div><button class="nx" aria-label="노트 닫기">×</button></div>'
+    +'<div class="nb">'+body+'</div>'
+    +'<div class="nf"><span>'+(n?'애니메이션 <b>'+step+' / '+n+'</b>':'애니메이션 없음')+'</span><span>'+(nt?'다음 장 <b>'+esc(nt)+'</b>':'마지막 장')+'</span></div>';
+  $('pl-notes').querySelector('.nx').onclick=()=>notes(false);
+}
+function notes(show){const el=$('pl-notes');el.classList.toggle('show',show===undefined?!el.classList.contains('show'):show);$('pl-nb').classList.toggle('on',el.classList.contains('show'));placeNotes();}
+// The notes card works like a window: drag the top strip to move it, drag an edge or corner to resize it,
+// double-click the top strip to put it back. Position and size are kept in localStorage (slides-notes-box).
+// On phone width the card keeps its fixed layout.
+const NBOX='slides-notes-box',NMIN_W=300,NMIN_H=180,NGAP=8;
+let nbox=null;try{nbox=JSON.parse(localStorage.getItem(NBOX));}catch(e){}
+const nwin=()=>innerWidth>640;
+function placeNotes(){
+  const el=$('pl-notes');
+  if(!nbox||!nwin()){el.style.cssText='';return;}
+  const vw=innerWidth,vh=innerHeight;
+  const w=Math.max(NMIN_W,Math.min(nbox.w,vw-2*NGAP));
+  const h=nbox.h?Math.max(NMIN_H,Math.min(nbox.h,vh-2*NGAP)):0;
+  el.style.right=el.style.bottom='auto';el.style.width=w+'px';el.style.height=h?h+'px':'';
+  const left=Math.max(NGAP,Math.min(nbox.x,vw-w-NGAP));
+  el.style.left=left+'px';
+  const oh=h||Math.min(el.offsetHeight||NMIN_H,vh-2*NGAP);
+  const top=Math.max(NGAP,Math.min(nbox.y,vh-Math.min(oh,vh-2*NGAP)-NGAP));
+  el.style.top=top+'px';el.style.maxHeight=h?'none':(vh-top-NGAP)+'px';
+}
+function saveNotes(){try{nbox?localStorage.setItem(NBOX,JSON.stringify(nbox)):localStorage.removeItem(NBOX);}catch(e){}}
+let ndrag=null,nlast=0;
+$('pl-notes').addEventListener('pointerdown',e=>{
+  if(!nwin()||e.button!==0||e.target.closest('.nx'))return;
+  const rz=e.target.closest('.rz'),el=$('pl-notes');
+  if(!rz&&!e.target.closest('.nh'))return;
+  e.preventDefault();
+  const r=el.getBoundingClientRect();
+  // double-click on the top strip puts the card back where it started
+  const now=Date.now();
+  if(!rz&&now-nlast<350){nlast=0;nbox=null;saveNotes();placeNotes();toast('노트 창을 처음 자리로 돌렸어요');return;}
+  nlast=rz?0:now;
+  ndrag={d:rz?rz.dataset.d:'move',x:e.clientX,y:e.clientY,r,h:nbox&&nbox.h?r.height:0};
+  el.setPointerCapture(e.pointerId);el.classList.add('moving');
+});
+$('pl-notes').addEventListener('pointermove',e=>{
+  if(!ndrag)return;
+  const d=ndrag.d,dx=e.clientX-ndrag.x,dy=e.clientY-ndrag.y,r=ndrag.r;
+  let x=r.left,y=r.top,w=r.width,h=ndrag.h;
+  if(d==='move'){x+=dx;y+=dy;}
+  else{
+    if(d.includes('e'))w=Math.max(NMIN_W,r.width+dx);
+    if(d.includes('w')){w=Math.max(NMIN_W,r.width-dx);x=r.right-w;}
+    if(d.includes('s'))h=Math.max(NMIN_H,r.height+dy);
+    if(d.includes('n')){h=Math.max(NMIN_H,r.height-dy);y=r.bottom-h;}
+  }
+  nbox={x,y,w,h};placeNotes();
+  const el=$('pl-notes');nbox.x=parseFloat(el.style.left);nbox.y=parseFloat(el.style.top);nbox.w=el.offsetWidth;
+});
+function endDrag(){if(!ndrag)return;ndrag=null;$('pl-notes').classList.remove('moving');saveNotes();}
+$('pl-notes').addEventListener('pointerup',endDrag);
+$('pl-notes').addEventListener('pointercancel',endDrag);
+function update(){
+  $('pl-count').textContent=(cur+1)+' / '+slides.length;
+  const aside=slides[cur].querySelector('aside');
+  renderNotes(aside?aside.textContent:'');
+  bandColor();
+  // A sandboxed preview (about:srcdoc) blocks replaceState; the page number just stays out of the address there.
+  try{history.replaceState(null,'','#'+(cur+1));}catch(e){}
+}
+let toastT;
+function toast(msg,ms){const t=$('pl-toast');clearTimeout(toastT);if(!msg){t.classList.remove('show');return;}t.textContent=msg;t.classList.add('show');toastT=setTimeout(()=>t.classList.remove('show'),ms||1800);}
+function setAnim(on){
+  animOn=on;try{localStorage.setItem('slides-anim',on?'on':'off');}catch(e){}
+  animBtn();
+  if(!on){step=steps[cur].length;seen[cur]=step;setBuild(cur,step,true);}
+  toast(on?'애니메이션을 켰어요':'애니메이션을 껐어요. 모든 장을 다 펼쳐서 보여 줘요');update();
+}
+function animBtn(){const b=$('pl-anim');b.classList.toggle('on',!animOn);b.dataset.tip=animOn?'애니메이션 끄기 (A)':'애니메이션 켜기 (A)';b.setAttribute('aria-label',b.dataset.tip);}
+function help(show){const h=$('pl-help');h.classList.toggle('show',show===undefined?!h.classList.contains('show'):show);$('pl-bar').classList.toggle('keep',h.classList.contains('show'));}
+function fullscreen(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
+// Page jump: type the page number, then Enter
+let jump='',jumpT;
+function setJump(v){jump=v;clearTimeout(jumpT);if(jump){toast(jump+'쪽으로 가려면 Enter',4000);jumpT=setTimeout(()=>{jump='';},4000);}else toast('');}
+addEventListener('keydown',e=>{
+  if(e.target.closest&&e.target.closest('input'))return;
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  if(/^[0-9]$/.test(e.key)){setJump((jump+e.key).slice(0,3));return;}
+  if(jump&&e.key==='Enter'){e.preventDefault();const n=+jump;setJump('');if(n>0)go(n-1);return;}
+  if(jump&&e.key==='Backspace'){e.preventDefault();setJump(jump.slice(0,-1));return;}
+  if(e.key==='Escape'){setJump('');help(false);return;}
+  if(e.key==='?'){help();return;}
+  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();next();}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev();}
+  else if(e.key==='Home')go(0);
+  else if(e.key==='End')go(slides.length-1);
+  else if(e.key==='n'||e.key==='N')notes();
+  else if(e.key==='a'||e.key==='A')setAnim(!animOn);
+  else if(e.key==='r'||e.key==='R')replay();
+  else if(e.key==='f'||e.key==='F')fullscreen();
+});
+// Mouse: only the left and right arrow buttons turn the page. Clicks on the slide itself do nothing,
+// so text can be selected and copied anywhere.
+$('pl-hl').onclick=prev;$('pl-hr').onclick=nextPage;
+// Copy button on code blocks: boxes whose text lines are all monospace.
+// Terminal blocks copy only the commands after "$ ", other blocks copy every line.
+const isMono=el=>/JetBrains/.test(getComputedStyle(el).fontFamily);
+function isBox(el){const cs=getComputedStyle(el),c=cs.backgroundColor.match(/[\d.]+/g);return (c&&(c[3]===undefined||+c[3]>.5))||parseFloat(cs.borderTopWidth)>0;}
+function lines(el){return [...el.querySelectorAll('p')].filter(p=>getComputedStyle(p).position!=='absolute');}
+const boxes=[...stage.querySelectorAll('section div')].filter(el=>{
+  if(!isBox(el))return false;
+  const ps=lines(el);
+  if(!ps.length||!ps.every(isMono)||el.textContent.trim().length<3)return false;
+  // skip small labels such as folder boxes and key caps: keep commands, several lines, or a wide box
+  return ps.length>1||/\$\s/.test(el.textContent)||el.getBoundingClientRect().width/stage._s>=360;
+});
+const codes=boxes.filter(b=>!boxes.some(o=>o!==b&&o.contains(b)));
+codes.forEach(el=>{if(codeText(el).text.trim())el.dataset.code='';});
+function brText(n){return [...n.childNodes].map(c=>c.nodeType===3?c.nodeValue:c.nodeName==='BR'?'\n':brText(c)).join('');}
+function codeText(el){
+  const ls=lines(el).flatMap(p=>brText(p).split('\n')).map(l=>l.replace(/\u00a0/g,' ').replace(/\s+$/,''));
+  const cmds=ls.map(l=>l.match(/^\s*(?:\S*\s)?\$\s+(.+)$/)).filter(Boolean).map(m=>m[1]);
+  return cmds.length?{text:cmds.join('\n'),label:'명령 복사'}:{text:ls.join('\n').replace(/^\n+|\n+$/g,''),label:'복사'};
+}
+let hovered=null,copyT=0;
+const copyBtn=$('pl-copy');
+function setCopyTip(t){copyBtn.dataset.tip=t;copyBtn.setAttribute('aria-label',t);}
+function copySize(){return Math.round(Math.max(24,Math.min(34,34*stage._s*1.3)));}
+function hideCopy(){hovered=null;copyBtn.style.display='none';}
+// The button goes in the box's top-right corner. If text of the slide sits there (a short one-line box,
+// a small label such as "Python"), it tries the bottom-right corner, then just outside the box or on its corner.
+function textRects(){
+  const out=[],w=document.createTreeWalker(slides[cur],NodeFilter.SHOW_TEXT);
+  while(w.nextNode()){const t=w.currentNode;if(!t.nodeValue.trim()||t.parentElement.closest('aside,.pending'))continue;
+    const rg=document.createRange();rg.selectNodeContents(t);for(const c of rg.getClientRects())if(c.width&&c.height)out.push(c);}
+  return out;
+}
+function placeCopy(r,w){
+  // the side arrows and the bottom bar show while the mouse moves, so the button keeps off them too
+  const h=w,g=Math.round(w*.24),txt=textRects().concat(['pl-hl','pl-hr','pl-bar','pl-cp'].map(id=>$(id).getBoundingClientRect()));
+  const spots=[[r.right-g-w,r.top+g],[r.right-g-w,r.bottom-g-h],[r.right+g,r.top],[r.right-w/2,r.top-h/2],[r.right-w,r.top-g-h],[r.right-w,r.bottom+g],[r.right-w/2,r.bottom-h/2],[r.left-g-w,r.top],[r.left-w/2,r.top-h/2]];
+  const inView=([x,y])=>x>=4&&y>=4&&x+w<=innerWidth-4&&y+h<=innerHeight-4;
+  const hits=([x,y])=>txt.filter(c=>c.right>x-3&&c.left<x+w+3&&c.bottom>y-3&&c.top<y+h+3).length;
+  const ok=spots.filter(inView),free=ok.find(s=>!hits(s));
+  if(free)return [...free,0];
+  const best=ok.sort((a,b)=>hits(a)-hits(b))[0]||spots[0];
+  return [...best,hits(best)];
+}
+function showCopy(el){
+  if(hovered===el)return;
+  hovered=el;const q=el.getBoundingClientRect();
+  // a cover box may run off the edge of the screen: use the part that is on screen
+  const r={left:Math.max(q.left,0),top:Math.max(q.top,0),right:Math.min(q.right,innerWidth),bottom:Math.min(q.bottom,innerHeight)};
+  // on a small screen the slide shrinks, so the button shrinks with it (34px at full size, 24px at the smallest);
+  // when no spot is free of slide text, a 22px button tries again
+  let z=copySize(),[x,y,hit]=placeCopy(r,z);
+  if(hit&&z>22){const t=placeCopy(r,22);if(t[2]<hit){[x,y]=t;z=22;}}
+  setCopyTip(codeText(el).label);clearTimeout(copyT);copyBtn.classList.remove('done');
+  copyBtn.style.width=copyBtn.style.height=z+'px';copyBtn.style.setProperty('--ic',Math.round(z*.53)+'px');copyBtn.style.left=x+'px';copyBtn.style.top=y+'px';copyBtn.style.display='flex';
+}
+// while the mouse travels from the box to a button placed outside it, keep the button
+function nearCopy(x,y){
+  if(!hovered||copyBtn.style.display==='none')return false;
+  const a=hovered.getBoundingClientRect(),b=copyBtn.getBoundingClientRect();
+  return x>=Math.min(a.left,b.left)&&x<=Math.max(a.right,b.right)&&y>=Math.min(a.top,b.top)&&y<=Math.max(a.bottom,b.bottom)&&(x>=b.left-12&&x<=b.right+12||y>=b.top-12&&y<=b.bottom+12);
+}
+addEventListener('mousemove',e=>{
+  const t=e.target;
+  const onUi=t.closest&&t.closest('#pl-bar,#pl-notes,#pl-help,#pl-copy,.hint');
+  if(t===copyBtn||copyBtn.contains(t)||nearCopy(e.clientX,e.clientY))return;
+  // find the box by position, because drawings placed over a box can be the event target
+  let c=null,area=Infinity;
+  if(!onUi)for(const el of slides[cur].querySelectorAll('[data-code]')){
+    if(el.closest('.pending'))continue;
+    const r=el.getBoundingClientRect();
+    if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom&&r.width*r.height<area){c=el;area=r.width*r.height;}
+  }
+  if(c)showCopy(c);else hideCopy();
+});
+async function writeClip(text){
+  try{await navigator.clipboard.writeText(text);return true;}catch(e){}
+  const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+  let ok=false;try{ok=document.execCommand('copy');}catch(e){}
+  ta.remove();return ok;
+}
+copyBtn.onclick=async()=>{
+  if(!hovered)return;
+  const ok=await writeClip(codeText(hovered).text);
+  clearTimeout(copyT);
+  if(!ok){toast('복사가 안 돼요. 드래그해서 선택해 주세요',2600);return;}
+  const label=codeText(hovered).label;
+  copyBtn.classList.add('done');setCopyTip('복사했어요');
+  copyT=setTimeout(()=>{copyBtn.classList.remove('done');setCopyTip(label);},1500);
+};
+$('pl-prev').onclick=prev;$('pl-next').onclick=next;
+// a clicked button keeps focus, and Space or Enter would press it again on top of the key's own action
+for(const btn of document.querySelectorAll('button'))btn.addEventListener('click',()=>btn.blur());
+addEventListener('hashchange',()=>{const n=parseInt(location.hash.slice(1));if(n>0)go(n-1);});
+addEventListener('resize',()=>{hideCopy();placeNotes();});
+$('pl-nb').onclick=()=>notes();
+$('pl-fs').onclick=fullscreen;
+$('pl-anim').onclick=()=>setAnim(!animOn);
+$('pl-replay').onclick=replay;
+$('pl-help-btn').onclick=()=>help();
+// the PDF of this deck sits next to the HTML with the same name (주제-slides.pdf)
+$('pl-pdf').onclick=()=>{const a=document.createElement('a');a.href=PDF_NAME;a.download=PDF_NAME;document.body.appendChild(a);a.click();a.remove();};
+// the page counter turns into a page-number box when clicked
+$('pl-count').onclick=()=>{$('pl-bar').classList.add('jump');$('pl-go').focus();};
+$('pl-go').addEventListener('blur',()=>{$('pl-go').value='';$('pl-bar').classList.remove('jump');});
+$('pl-go').addEventListener('keydown',e=>{
+  if(e.key==='Enter'){const n=parseInt(e.target.value);e.target.blur();if(n>0)go(n-1);}
+  else if(e.key==='Escape'){e.target.blur();}
+});
+let tx=null;addEventListener('touchstart',e=>{tx=e.target.closest&&e.target.closest('#pl-notes')?null:e.touches[0].clientX;});addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)(d<0?next:prev)();tx=null;});
+// slide scripts: see the note at the top of build_player.js
+slides.forEach(s=>{
+  const js=s.querySelector('script[type="text/slide-js"]');
+  if(!js)return;
+  try{s._fx=new Function('sec','api',js.textContent)(s,{animOn:()=>animOn,rectIn})||{};}catch(e){console.error(e);}
+});
+const start=Math.max(0,Math.min(slides.length-1,(parseInt(location.hash.slice(1))||1)-1));
+slides.forEach((s,i)=>setBuild(i,0,false));
+cur=start;step=animOn?0:steps[cur].length;seen[cur]=step;setBuild(cur,step,false);
+animBtn();
+slides[cur].classList.add('on');update();
+// The bands around the stage take a slightly darker shade of the slide's own background.
+function bandColor(){
+  const c=(getComputedStyle(slides[cur]).backgroundColor.match(/[\d.]+/g)||[]).map(Number);
+  const [r,g,b]=c.length>=3&&c[3]!==0?c:[246,245,241],f=(.3*r+.59*g+.11*b)>128?.95:.7;
+  document.body.style.background='rgb('+[r,g,b].map(v=>Math.round(v*f)).join(',')+')';
+  // the copyright line in the bottom-right corner follows the slide's shade; the cover has its own line
+  // where a box of the slide (a window drawn to the slide's edge) runs under it, it sits on a chip of the slide's colour
+  const cp=$('pl-cp');cp.classList.toggle('dark',f<.9);cp.classList.toggle('off',cur===0);
+  cp.style.setProperty('--cpbg','rgb('+[r,g,b].join(',')+')');cp.classList.toggle('chip',cur>0&&cpUnder(slides[cur]));
+}
+function cpUnder(sec){
+  if(sec._cpu!==undefined)return sec._cpu;
+  const k=stage._s,S=sec.getBoundingClientRect(),cp=$('pl-cp'),w=cp.offsetWidth+16,h=cp.offsetHeight+8;
+  const z={l:1920-28-w+8,t:1080-16-h+4,r:1920-20,b:1080-12};
+  return sec._cpu=[...sec.querySelectorAll('*')].some(el=>{
+    if(el.closest('aside'))return false;const cs=getComputedStyle(el);
+    if(cs.backgroundColor==='rgba(0, 0, 0, 0)'&&cs.borderTopWidth==='0px'&&!/^(IMG|svg)$/i.test(el.tagName))return false;
+    const q=el.getBoundingClientRect(),x=(q.left-S.left)/k,y=(q.top-S.top)/k,qw=q.width/k,qh=q.height/k;
+    if(!qw||!qh||(qw>=1900&&qh>=1000))return false;
+    return x<z.r&&x+qw>z.l&&y<z.b&&y+qh>z.t;});
+}
+bandColor();
+// The arrows and the bottom bar show while the mouse moves and hide 2 seconds after it stops,
+// so they do not sit on top of the slide on a small screen. They stay while the mouse is on them.
+let uiT=0;
+function showUi(ms){document.body.classList.add('ui');clearTimeout(uiT);uiT=setTimeout(()=>document.body.classList.remove('ui'),ms);}
+addEventListener('mousemove',e=>{const on=e.target.closest&&e.target.closest('#pl-bar,#pl-help,.hint');if(on){document.body.classList.add('ui');clearTimeout(uiT);}else showUi(2000);});
+document.documentElement.addEventListener('mouseleave',()=>{clearTimeout(uiT);document.body.classList.remove('ui');});
+addEventListener('touchstart',()=>showUi(3000),{passive:true});
+addEventListener('resize',fit);
+// In a small window the whole slide gets small: suggest full screen once per visit (not on a touch screen).
+try{if(stage._s<.7&&!document.fullscreenElement&&!matchMedia('(pointer:coarse)').matches&&!sessionStorage.getItem('slides-fs-tip')){sessionStorage.setItem('slides-fs-tip','1');setTimeout(()=>toast('전체 화면(F)으로 보면 글자가 커져요',4000),600);}}catch(e){}
+if(slides[cur]._fx&&slides[cur]._fx.enter)try{slides[cur]._fx.enter();}catch(e){console.error(e);}
+</script>
+</body></html>
