@@ -31,7 +31,18 @@ ALLOWED_TRANSITIONS: dict[TicketState, frozenset[TicketState]] = {
     TicketState.COMPLETED: frozenset(),
 }
 
-NON_HUMAN_ACTORS: frozenset[str] = frozenset({"", "system", "ai_bot", "bot", "llm"})
+VALID_STEP_OWNERS: frozenset[str] = frozenset({"human", "system", "approver"})
+
+
+def is_valid_human_actor(actor: str) -> bool:
+    """Validate that an actor identifier represents an explicit human approver.
+
+    TODO:
+    - Require a well-formed non-empty identifier starting with a letter.
+    - Reject automated/non-human identifiers: empty, ``system``, ``bot``, ``ai_*``,
+      ``*agent*``, ``llm``, ``gpt*``, ``claude*``, ``gemini*``, ``auto*``, ``model*``, etc.
+    """
+    raise NotImplementedError("Lab 02 starter TODO: implement is_valid_human_actor()")
 
 
 class IllegalStateTransitionError(ValueError):
@@ -75,7 +86,7 @@ class TicketStateMachine:
         1. Check ALLOWED_TRANSITIONS[self._state]; if to_state is not allowed,
            raise IllegalStateTransitionError.
         2. If to_state in {TicketState.APPROVED, TicketState.REJECTED}:
-           - Reject if actor.strip().lower() in NON_HUMAN_ACTORS (raise ApprovalBoundaryError).
+           - Reject if not is_valid_human_actor(actor) (raise ApprovalBoundaryError).
            - Reject if not reason.strip() (raise ValueError).
         3. Update self._state and append a TransitionRecord with UTC ISO timestamp.
         4. Return the created TransitionRecord.
@@ -97,6 +108,7 @@ class ProcessSummary:
     operator_active_min: float
     system_active_min: float
     approval_wait_min: float
+    approver_active_min: float = 0.0
 
 
 @dataclass(frozen=True)
@@ -114,13 +126,14 @@ class ProcessComparisonReport:
 
 
 def analyze_process(steps: list[ProcessStep]) -> ProcessSummary:
-    """Separate elapsed lead time, operator active time, system time, and approval wait time.
+    """Separate elapsed lead time, operator/approver active time, system time, and wait time.
 
     TODO:
-    - Validate that active_work_min >= 0 and wait_min >= 0 for each step.
+    - Validate that active_work_min >= 0, wait_min >= 0, and owner in VALID_STEP_OWNERS.
     - total_elapsed_min = sum(s.active_work_min + s.wait_min for s in steps)
     - operator_active_min = sum(s.active_work_min for s in steps if s.owner == "human")
     - system_active_min = sum(s.active_work_min for s in steps if s.owner == "system")
+    - approver_active_min = sum(s.active_work_min for s in steps if s.owner == "approver")
     - approval_wait_min = sum(s.wait_min for s in steps)
     """
     raise NotImplementedError("Lab 02 starter TODO: implement analyze_process()")

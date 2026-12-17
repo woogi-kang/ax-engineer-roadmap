@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 import os
 import sys
 from pathlib import Path
@@ -196,3 +197,31 @@ def test_agent_produces_structured_handoff_for_ambiguous_o17_black_shirts() -> N
     assert res.handoff.stop_reason == "ambiguous_duplicate_returns"
     assert any("O-17" in f for f in res.handoff.verified_facts)
     assert any("A와 B" in q for q in res.handoff.open_questions)
+
+
+def test_mcp_tools_call_returns_spec_compliant_content_blocks_and_structured_content() -> None:
+    server = mcp_mod.MCPServer()
+    for req_id, tool_name, arguments in [
+        (10, "list_returns", {"order_id": "O-22"}),
+        (11, "get_pickup_status", {"return_id": "C"}),
+        (12, "get_policy_summary", {"topic": "return_window"}),
+        (13, "list_returns", {"order_id": "O-UNKNOWN"}),
+    ]:
+        resp = server.handle_request(
+            {
+                "jsonrpc": "2.0",
+                "id": req_id,
+                "method": "tools/call",
+                "params": {"name": tool_name, "arguments": arguments},
+            },
+            caller_customer_id="C-100",
+        )
+        assert "result" in resp
+        result = resp["result"]
+        assert result["isError"] is False
+        assert "structuredContent" in result
+        content = result["content"]
+        assert isinstance(content, list) and len(content) == 1
+        assert content[0]["type"] == "text"
+        assert isinstance(content[0]["text"], str)
+        assert json.loads(content[0]["text"]) == result["structuredContent"]

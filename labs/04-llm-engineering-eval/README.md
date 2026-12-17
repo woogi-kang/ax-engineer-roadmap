@@ -41,6 +41,6 @@ AX_LAB_TARGET=starter pytest 04-llm-engineering-eval/tests
 # 3) 모델 후보군 비교 리포트 + Release Gate 실행 (Mock 모드)
 python3 04-llm-engineering-eval/solution/run_eval.py
 
-# 4) 로컬 Ollama 또는 OpenAI API로 실제 비교 실행
+# 4) 로컬 Ollama 또는 상용 API(openai / anthropic / gemini)로 실제 비교 실행
 AX_PROVIDER=ollama AX_MODEL=qwen2.5:7b python3 04-llm-engineering-eval/solution/run_eval.py
 ```

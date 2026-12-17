@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Define the input, output, evaluation, permission, approval, record, and recovery rules for an AI-enabled workflow in one place. This repository calls the resulting document an `execution contract`.
+Define the input, output, evaluation, permission, approval, record, and recovery rules for an AI-enabled workflow in one place. This repository calls the resulting document `Workflow Execution Rules` (also referred to as an `execution contract`).
 
 ## Minimum execution rules
 
@@ -42,7 +42,7 @@ Distinguish receipt of a cancellation request from actual stopping. Reconcile ex
 
 ## Key activities
 
-1. Complete the [workflow execution rules template](../toolkit/execution-contract.md).
+1. Complete the [Workflow Execution Rules template](../toolkit/execution-contract.md).
 2. Assign evaluation criteria to each normal, edge, and failure case.
 3. Define role-based permissions and approval expiry.
 4. Record execution and outcome under the same identifier.
@@ -53,7 +53,7 @@ Distinguish receipt of a cancellation request from actual stopping. Reconcile ex
 
 ## Deliverables
 
-- Execution contract
+- Workflow Execution Rules (execution contract)
 - Evaluation data and adjudication criteria
 - Role-based permission and approval matrix
 - Audit-event schema
@@ -74,7 +74,7 @@ Distinguish receipt of a cancellation request from actual stopping. Reconcile ex
 
 ## Stop signals
 
-- A prompt substitutes for the workflow contract.
+- A prompt substitutes for the Workflow Execution Rules (execution contract).
 - Approval is recorded without the basis for approval.
 - The system can execute but cannot stop or reverse.
 - Model, API, SDK, tool, harness, or context-policy changes reach production without evaluation.

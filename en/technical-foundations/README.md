@@ -29,6 +29,20 @@ Keep the simpler design if it meets success criteria. Model, framework, and clou
 | [Production Operations](production-operations.md) | Can quality, cost, latency, and failure be detected, stopped, and recovered? |
 | [Security and Privacy](security-and-privacy.md) | Can data and action authority be controlled across the lifecycle? |
 
+## Runnable codebase crosswalk (`labs/`, `skills/`, `capstone/`)
+
+Each technical foundation maps directly to runnable Python code labs (`cd labs && pytest`, 80 tests) and the reusable skills and capstone workbench (`pytest skills/tests capstone/tests`). Passing local code labs verifies engineering mechanics and does not replace production sign-off for P1–P5.
+
+| Foundation area | Matching code labs (`labs/`) | Skills and capstone references |
+|---|---|---|
+| [Software and APIs](software-and-api.md) | [`01-discovery`](../../labs/01-discovery/README.md), [`02-process-redesign`](../../labs/02-process-redesign/README.md), [`03-reliable-automation`](../../labs/03-reliable-automation/README.md) | [`capstone/`](../../capstone/README.md) (FastAPI + SQLite + converter adapter) |
+| [LLM Foundations](llm-foundations.md) | [`04-llm-engineering-eval`](../../labs/04-llm-engineering-eval/README.md), [`05-local-llm-serving`](../../labs/05-local-llm-serving/README.md), [`06-enterprise-rag`](../../labs/06-enterprise-rag/README.md) | [`capstone/`](../../capstone/README.md) (latest-version indexing & pre-retrieval ACL) |
+| [Agent Systems](agent-systems.md) | [`07-agents-and-mcp`](../../labs/07-agents-and-mcp/README.md), [`08-hitl-workflows`](../../labs/08-hitl-workflows/README.md) | [`skills/`](../../skills/README.md) (`SKILL.md` procedure packaging) |
+| [Tool Calling and MCP](tools-and-mcp.md) | [`07-agents-and-mcp`](../../labs/07-agents-and-mcp/README.md) | [`skills/hwpx-kit`](../../skills/hwpx-kit/SKILL.md), [`skills/kr-public-api`](../../skills/kr-public-api/SKILL.md) |
+| [Evaluation and Testing](evaluation-and-testing.md) | [`04-llm-engineering-eval`](../../labs/04-llm-engineering-eval/README.md), [`shared/eval_runner.py`](../../labs/shared/eval_runner.py) | [`labs/README.md`](../../labs/README.md) (all 80 tests) |
+| [Production Operations](production-operations.md) | [`10-llmops-operations`](../../labs/10-llmops-operations/README.md) | [`capstone/`](../../capstone/README.md) (`audit_logs`) |
+| [Security and Privacy](security-and-privacy.md) | [`09-enterprise-security`](../../labs/09-enterprise-security/README.md) | [`skills/`](../../skills/README.md), [`capstone/`](../../capstone/README.md) |
+
 ## Shared practice criteria
 
 These documents define implementation exercises and exit criteria. Updating a document does not establish that an integration or operating result has been verified.

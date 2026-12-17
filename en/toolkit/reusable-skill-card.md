@@ -118,3 +118,16 @@ Verify restoration of files separately from recovery of external workflow result
 For the adoption decision, record applicable and inapplicable conditions, workflow authority and review, provenance, dependencies, and license. If adopted and execution is tested, judge execution validation from failure, regression, and rollback results. If only design is complete, retain that scope and identify unperformed tests.
 
 If rejected before installation, record alternatives and the rationale, marking those execution tests as `not applicable`. Do not claim execution validation. Non-adoption is valid when maintenance outweighs reuse benefits, but does not waive the remaining P5 exit criteria.
+
+## Worked example (Repository skills `hwpx-kit` and `kr-public-api`)
+
+This worked example reviews the repository's actual [`skills/hwpx-kit/SKILL.md`](../../skills/hwpx-kit/SKILL.md) and [`skills/kr-public-api/SKILL.md`](../../skills/kr-public-api/SKILL.md) across two workflows (Workflow A: public tender specification review; Workflow B: internal policy revision review). Current verification status: **sandbox/unit-tested locally (`pytest skills/tests capstone/tests`) / not verified in live production**.
+
+| Review item | `hwpx-kit` | `kr-public-api` |
+|---|---|---|
+| Target & license | [`skills/hwpx-kit/SKILL.md`](../../skills/hwpx-kit/SKILL.md) · MIT License (in-repo) | [`skills/kr-public-api/SKILL.md`](../../skills/kr-public-api/SKILL.md) · MIT License (official Open APIs only) |
+| Applicable requests | Parsing paragraphs, tables, and clauses from standard `.hwpx` (KS X 6101) and filling `.hwpx` report templates | Querying official Korean Open APIs (`kr_g2b`, `kr_nts_biz`, `kr_law`, `kr_bizinfo`) with `citation` metadata |
+| Inapplicable / handoff | Legacy binary `.hwp` (OLE2), scanned PDFs, and CAD drawings route to `DocumentConverterRegistry` adapters or manual conversion | No login bypass, CAPTCHA bypass, or scraping; default to `replay` mode when live API keys are absent and label `source_mode` explicitly |
+| Workflow A vs B split | Shared parser and template filler; tender risk checklist (A) and `legal`/`exec` policy approvers (B) stay workflow-specific | Shared connector registry and citation contract; connector selection (A: `kr_g2b`+`kr_nts_biz`; B: `kr_law`) and approvals stay workflow-specific |
+| Tests & rollback | `pytest skills/tests` passes; verified as direct Python import inside [`capstone/`](../../capstone/README.md) | Replay/Live dual-mode and citation unit tests pass; live rate limits and outage recovery require separate verification with issued keys |
+| Current decision | **Share the Skill (sandbox-verified / independent Workflow B review required before production)** | **Share the Skill (Replay-verified / Live production approval separate)** |

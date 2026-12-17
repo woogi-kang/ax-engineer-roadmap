@@ -40,6 +40,9 @@ jobs:
       - name: Install site dependencies
         working-directory: training/site
         run: npm ci --no-fund --no-audit
+      - name: Audit site npm dependencies
+        working-directory: training/site
+        run: npm audit --audit-level=high
       - name: Check TypeScript
         working-directory: training/site
         run: npm run typecheck

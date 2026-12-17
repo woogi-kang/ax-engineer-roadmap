@@ -65,11 +65,11 @@ def redact_korean_pii(text: str) -> RedactionResult:
 
     TODO:
     Detect and replace:
-    - RRN (주민등록번호): [REDACTED_RRN]
+    - RRN (주민등록번호 및 외국인등록번호, 뒤 첫 자리 [1-8]): [REDACTED_RRN]
     - CARD (카드번호): [REDACTED_CARD]
     - PHONE (휴대전화번호): [REDACTED_PHONE]
     - EMAIL (이메일): [REDACTED_EMAIL]
-    - ACCOUNT (계좌번호): [REDACTED_ACCOUNT]
+    - ACCOUNT (계좌번호, 10~15자리; ORD-2026-0001 등 주문번호 오탐 제외): [REDACTED_ACCOUNT]
     Return RedactionResult with total count and per-type counts.
     """
     raise NotImplementedError("Lab 09 starter TODO: implement redact_korean_pii()")
@@ -89,8 +89,14 @@ def check_egress_allowed(endpoint: str, allow_external_egress: bool) -> bool:
     """Return True if endpoint is allowed under the egress boundary policy.
 
     TODO:
-    Allow internal endpoints (`internal://`, `http://localhost`, `http://127.0.0.1`,
-    `https://intranet.internal`). Block all other endpoints when allow_external_egress=False.
+    Parse with `urllib.parse.urlparse()` (do NOT use naive string prefix matching).
+    Reject userinfo (`@`) and validate exact scheme + hostname:
+    - `internal://` with non-empty host
+    - `http`/`https` to `localhost`, `127.0.0.1`, or `::1`
+    - `https` to `intranet.internal` or `*.intranet.internal`
+    Block all other endpoints (including `http://localhost.evil.com`,
+    `http://127.0.0.1.attacker.com`, `https://intranet.internal.evil.com`,
+    and `http://localhost@evil.com`) when allow_external_egress=False.
     """
     raise NotImplementedError("Lab 09 starter TODO: implement check_egress_allowed()")
 

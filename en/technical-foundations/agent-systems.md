@@ -33,19 +33,75 @@ Use them only when separation clarifies ownership and evaluation. Avoid assignin
 
 Define each subagent's input, result format, tools, time, and cost limit. The parent reviews missing, conflicting, and failed results and remains accountable for the final outcome. Delegation does not widen human-approved authority.
 
+In multi-agent graphs (including A2A delegation), guard against four recurring failure modes with a typed handoff contract:
+
+| Failure mode | Mechanism | Control |
+|---|---|---|
+| **Context and cost amplification across hops** | Forwarding full transcripts across hops causes quadratic token and latency growth | Pass structured `verified_facts`, `open_questions`, and source IDs instead of raw history; decrement `budget_remaining_usd` per hop |
+| **Cascading failures (OWASP `ASI08`)** | An upstream hallucination or poisoned tool payload flows unchecked into downstream writes | Place schema and evidence gates between hops; requery source systems before high-impact writes |
+| **Cycle and deadlock** | Agents A and B repeatedly re-delegate to each other or stall waiting for replies | Enforce `max_hops` (e.g., 3), `visited_agents` cycle guard, and per-hop lease timeouts with human handoff |
+| **Authority and identity drift (`ASI03` / `ASI07`)** | A subagent invokes tools beyond parent approval or spoofs delegator identity | Enforce monotonic scope narrowing and signed `parent_run_id` delegation envelopes |
+
+```json
+{
+  "handoff_id": "ho-20261217-04",
+  "parent_run_id": "run-9f31a",
+  "from_agent": "triage-planner",
+  "to_agent": "return-policy-checker",
+  "hop_depth": 1,
+  "max_hops": 3,
+  "allowed_tools": ["list_returns", "get_policy_summary"],
+  "budget_remaining_usd": 0.08,
+  "verified_facts": ["order_id=O-17", "return_ids=[A,B]"],
+  "open_questions": ["Confirm whether courier pickup windows conflict"]
+}
+```
+
 ### Long-running work and resumption
 
-Persist the task identifier, current state, and last verified external result. Map this practice-state table to the actual states of the chosen API.
+Persist the task identifier, current state, and last verified external result. Map this durable lifecycle state machine and practice table to the actual states of the chosen API or workflow store (SQLite, durable workflow engine, etc.).
+
+```mermaid
+stateDiagram-v2
+    [*] --> SUBMITTED
+    SUBMITTED --> WORKING : "Worker assigned · run started"
+    WORKING --> INPUT_REQUIRED : "Awaiting user input or human approval"
+    INPUT_REQUIRED --> WORKING : "Input/approval received (version & TTL rechecked)"
+    INPUT_REQUIRED --> CANCELLED : "Rejected · TTL expired · stop confirmed"
+    WORKING --> COMPLETED : "Final source-system state reconciled"
+    WORKING --> FAILED : "Budget/loop exceeded or unrecoverable error"
+    WORKING --> CANCELLED : "Cancellation requested and actual stop confirmed"
+    COMPLETED --> [*]
+    FAILED --> [*]
+    CANCELLED --> [*]
+```
 
 | State | What to persist or verify |
 |---|---|
-| Working | Execution step, external job ID, remaining time and cost |
-| Input required | Question or approval target, response deadline, resumption conditions |
-| Completed | Final source-system state and acceptance result |
-| Failed | Successful partial work, cause, retry and manual scope |
-| Cancelled | Confirmed stop and external changes already made |
+| Working (`WORKING`) | Execution step, external job ID, remaining time and cost |
+| Input required (`INPUT_REQUIRED`) | Question or approval target, response deadline, resumption conditions |
+| Completed (`COMPLETED`) | Final source-system state and acceptance result |
+| Failed (`FAILED`) | Successful partial work, cause, retry and manual scope |
+| Cancelled (`CANCELLED`) | Confirmed stop and external changes already made |
 
-Record cancellation requests separately. An acknowledgment alone does not establish a cancelled task. MCP Tasks also uses cooperative cancellation and does not guarantee that work stops. [Tasks](https://modelcontextprotocol.io/extensions/tasks/overview) (moved to an official extension on 2026-07-28; checked 2026-10-26).
+Enforce step, time, and cost circuit-breakers in controller code rather than prompts:
+
+```json
+{
+  "controller_limits": {
+    "max_steps": 6,
+    "max_wall_clock_sec": 45,
+    "max_run_cost_usd": 0.25,
+    "max_consecutive_tool_errors": 2,
+    "block_duplicate_tool_call": true,
+    "approval_ttl_sec": 900,
+    "on_trip": "handoff_with_summary",
+    "handoff_required_fields": ["verified_facts", "open_questions", "actions_taken", "stop_reason"]
+  }
+}
+```
+
+Record cancellation requests separately. An acknowledgment alone does not establish a cancelled task. MCP Tasks also uses cooperative cancellation and does not guarantee that work stops. [Tasks](https://modelcontextprotocol.io/extensions/tasks/overview) (moved to an official extension on 2026-07-28; rechecked 2026-12-17).
 
 After reconnection, query status using the persisted task ID. Recheck approval if the target or data changed or approval expired. Reconcile an uncertain write with the source system before retrying it.
 
@@ -75,6 +131,10 @@ Use [P5's Skill reuse exercise](../projects/05-second-workflow-reuse.md#if-skill
 8. After cancellation, verify actual stopping and external changes. Inject subagent failures, conflicting results, and excess authority.
 9. For any reusable Skill, compare applicable and inapplicable requests and verify preservation of approval and acceptance conditions.
 
+Runnable repository code labs:
+- Tool Guard (allowlist, duplicate-loop detection, step/cost budgets) and structured handoff controller: [`labs/07-agents-and-mcp/`](../../labs/07-agents-and-mcp/README.md)
+- SQLite Durable HITL engine, idempotency-key (`K1→B-71`) recovery, optimistic version approval, and compensating transactions: [`labs/08-hitl-workflows/`](../../labs/08-hitl-workflows/README.md)
+
 ## Evidence
 
 - Agent decision and simpler alternative comparison
@@ -101,5 +161,7 @@ Use [P5's Skill reuse exercise](../projects/05-second-workflow-reuse.md#if-skill
 
 ## Sources
 
+- [`PRIMARY_OFFICIAL` Model Context Protocol Tasks Extension](https://modelcontextprotocol.io/extensions/tasks/overview) (rechecked 2026-12-17)
+- [`PRIMARY_OFFICIAL` OWASP GenAI Security Project (Agentic Applications Top 10)](https://genai.owasp.org/) (verified 2026-12-17)
 - [`PRIMARY_REPOSITORY` AI Agents content: loop and architectures](https://github.com/nilbuild/developer-roadmap/tree/master/roadmaps/ai-agents/content)
 - [`PRIMARY_OFFICIAL` NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework)

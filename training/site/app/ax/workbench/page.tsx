@@ -4,7 +4,7 @@ import { Code2 } from "lucide-react";
 import AxDocOpsWorkbench from "@/components/AxDocOpsWorkbench";
 import JsonLd from "@/components/JsonLd";
 import { PageHead } from "@/components/ui";
-import { breadcrumbJsonLd, pageMeta, webAppJsonLd } from "@/lib/seo";
+import { REPO_URL, breadcrumbJsonLd, pageMeta, webAppJsonLd } from "@/lib/seo";
 import "../study.css";
 
 const DESC =
@@ -47,13 +47,14 @@ export default function WorkbenchPage() {
           ["준서비스 캡스톤"],
         ]}
         title="한국형 AX 문서·공공 API 워크벤치"
-        lede="시방서·계약서(HWPX)의 최신본 관리와 열람 권한(ACL)을 반영해 사내 PMS와 공공 Open API 4종을 교차 검토하는 흐름을 확인해 보세요."
+        lede="시방서·계약서(HWPX)의 최신본 관리와 열람 권한(ACL)을 반영해 사내 PMS와 공공 Open API 4종을 교차 검토하는 흐름을 브라우저 시뮬레이션으로 체험하고, 로컬 FastAPI 서버로 직접 실행해 보세요."
       />
 
       <AxDocOpsWorkbench />
 
       <section className="ax-guide" aria-labelledby="wb-guide">
         <h2 id="wb-guide">확인해 볼 순서</h2>
+        <p className="ax-note">위 인터랙티브 화면은 설치 없이 흐름을 체험할 수 있는 정적 시뮬레이션이며, 실제 파일 파싱·DB·HWPX 생성은 아래 로컬 FastAPI 서버(<code>capstone/</code>)와 스킬(<code>skills/</code>)에서 실행해요.</p>
         <ol>
           <li>
             <strong>일반 담당자</strong>에서 <strong>법무팀</strong>으로 역할을 바꾸면 ACL로 차단됐던 사내 계약 기준이 열리며 지체상금률 충돌(<code>0.15% &gt; 0.10%</code>)이 탐지돼요.
@@ -73,10 +74,13 @@ export default function WorkbenchPage() {
             <Code2 aria-hidden />로컬 FastAPI 준서비스 &amp; 재사용 스킬
           </span>
           <h3>
-            실제 <code>.hwpx</code> 생성·다운로드 (<code>skills/</code> · <code>capstone/</code>)
+            실제 OWPML(KS X 6101) <code>.hwpx</code> 생성·다운로드 (
+            <a href={`${REPO_URL}/tree/main/skills`} target="_blank" rel="noopener"><code>skills/</code></a> ·{" "}
+            <a href={`${REPO_URL}/tree/main/capstone`} target="_blank" rel="noopener"><code>capstone/</code></a>
+            )
           </h3>
           <p>
-            로컬에서 실행하면 순수 Python으로 실제 한글/리브레오피스에서 열리는 <code>.hwpx</code> 검토 보고서를 생성·다운로드할 수 있어요.
+            로컬에서 실행하면 Python 표준 라이브러리 기반 <code>hwpx-kit</code>과 FastAPI 워크벤치로 OWPML(KS X 6101) 규격의 <code>.hwpx</code> 검토 보고서를 생성·다운로드하고, 오프라인 리플레이 또는 공공 Open API 실연동으로 검토할 수 있어요.
           </p>
         </div>
         <pre className="ax-code-cmd">

@@ -5,6 +5,7 @@ export const SITE_URL = "https://axroadmap.com";
 export const SITE_NAME = NAME;
 export const SITE_ALT_NAME = "풀스택 AI/AX 엔지니어";
 export const REPO_URL = "https://github.com/woogi-kang/ax-engineer-roadmap";
+export const LICENSE_URL = "https://opensource.org/licenses/MIT";
 export const DEFAULT_OG_IMAGE = "/og-default.png";
 export const DEFAULT_DESCRIPTION =
   "AI/AX 엔지니어 5단계 로드맵, 개발 기초 강의, AX 엔지니어링 실습, 업무 사례와 공개 자료를 로그인 없이 무료로 브라우저에서 바로 학습할 수 있어요.";
@@ -219,6 +220,7 @@ export function courseJsonLd(opts: {
     url: absUrl(opts.path),
     inLanguage: "ko",
     isAccessibleForFree: true,
+    license: LICENSE_URL,
     provider: providerRef,
     ...(opts.educationalLevel ? { educationalLevel: opts.educationalLevel } : {}),
     ...(opts.items?.length
@@ -254,6 +256,7 @@ export function learningResourceJsonLd(opts: {
     url: absUrl(opts.path),
     inLanguage: "ko",
     isAccessibleForFree: true,
+    license: LICENSE_URL,
     provider: providerRef,
     author: providerRef,
     image: absUrl(opts.image ?? DEFAULT_OG_IMAGE),
@@ -294,6 +297,7 @@ export function articleJsonLd(opts: {
     mainEntityOfPage: { "@type": "WebPage", "@id": absUrl(opts.path) },
     inLanguage: "ko",
     isAccessibleForFree: true,
+    license: LICENSE_URL,
     author: providerRef,
     publisher: providerRef,
     image: absUrl(opts.image ?? DEFAULT_OG_IMAGE),
@@ -374,6 +378,7 @@ export function webAppJsonLd(opts: {
     operatingSystem: "Web Browser",
     inLanguage: "ko",
     isAccessibleForFree: true,
+    license: LICENSE_URL,
     offers: {
       "@type": "Offer",
       price: "0",

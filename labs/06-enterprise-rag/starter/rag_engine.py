@@ -22,12 +22,15 @@ class PolicyDoc:
     effective_from: str
     effective_until: str | None
     keywords: tuple[str, ...] = ()
+    policy_version: str = ""
+    mutually_exclusive: bool = False
 
 
 @dataclass(frozen=True)
 class RetrievalHit:
     doc: PolicyDoc
     bm25_score: float
+    # Sparse TF-IDF cosine similarity in this stdlib-only lab (plug in dense embeddings in production).
     vector_score: float
     rrf_score: float
 
@@ -63,6 +66,8 @@ def load_policies(path: Path) -> list[PolicyDoc]:
             effective_from=item["effective_from"],
             effective_until=item["effective_until"],
             keywords=tuple(item.get("keywords", ())),
+            policy_version=str(item.get("policy_version", "")),
+            mutually_exclusive=bool(item.get("mutually_exclusive", False)),
         )
         for item in raw
     ]
@@ -103,12 +108,15 @@ def hybrid_search(
     top_k: int = 3,
     rrf_k: int = 60,
 ) -> list[RetrievalHit]:
-    """Run BM25 + TF-IDF Cosine Similarity and fuse rankings with RRF.
+    """Run BM25 + stdlib sparse TF-IDF cosine similarity and fuse rankings with RRF.
+
+    In production, replace the sparse TF-IDF scorer with dense embedding cosine similarity
+    while keeping pre-retrieval ACL and RRF fusion unchanged.
 
     TODO:
     1. Return [] if docs is empty or tokenize(query) is empty.
     2. Build document token lists from doc_id, title, text, and keywords.
-    3. Compute Okapi BM25 (k1=1.5, b=0.75) and TF-IDF cosine similarity for each doc.
+    3. Compute Okapi BM25 (k1=1.5, b=0.75) and sparse TF-IDF cosine similarity for each doc.
     4. Rank docs with bm25_score > 0 and docs with vector_score > 0 separately, then compute:
        rrf_score = (1 / (rrf_k + bm25_rank) if bm25_rank else 0)
                  + (1 / (rrf_k + vec_rank) if vec_rank else 0)
@@ -134,8 +142,10 @@ def answer_query(
     2. Retrieve candidates using hybrid_search(query, accessible, top_k=top_k).
     3. Abstain if no hits ("no_authorized_policy") or top hit is below relevance threshold
        (vector_score < min_vector_score -> "low_relevance").
-    4. Detect active policy conflicts: if multiple retrieved hits share the top hit's policy_group,
-       return status="abstain", abstain_reason="conflicting_policies", with citations for all conflicting docs.
+    4. Detect active policy conflicts: only flag "conflicting_policies" when multiple retrieved
+       hits in the top hit's policy_group have different effective_from dates, different
+       policy_version values, or mutually_exclusive=True (do NOT flag complementary clauses
+       of the same policy_version and effective_from date).
     5. Otherwise return status="answered" with verbatim Citation(doc_id, effective_from, quote=doc.text).
     """
     raise NotImplementedError("Lab 06 starter TODO: implement answer_query()")

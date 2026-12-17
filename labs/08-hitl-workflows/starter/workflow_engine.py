@@ -72,7 +72,13 @@ class DurableWorkflowEngine:
          `simulate_response_drop=True`, raise `ConnectionError` AFTER commit.
        - If `notify_or_refund_fn` raises an exception, mark `COMPENSATION_REQUIRED`
          and run idempotent compensation when `auto_compensate=True`.
-    6. Implement `compensate(...)`, `lookup_action(...)`, and `get_state_history(...)`.
+    6. Implement `recover_in_progress_action(...)`:
+       - Reconcile rows left stuck in `IN_PROGRESS` after a mid-execution crash to
+         `COMPLETED` (when `downstream_succeeded=True`), `COMPENSATION_REQUIRED` / `COMPENSATED`
+         (when a receipt exists and `downstream_succeeded=False`), or back to `APPROVED`
+         (when no external receipt was created yet).
+    7. Implement `compensate(...)`, `lookup_action(...)`, and `get_state_history(...)`,
+       explicitly closing file-backed SQLite connections (e.g., via `contextlib.closing`).
     """
 
     def __init__(
@@ -88,6 +94,12 @@ class DurableWorkflowEngine:
         self._notify_or_refund_fn = notify_or_refund_fn
         self._compensate_fn = compensate_fn or _default_compensate
         raise NotImplementedError("Lab 08 starter TODO: implement DurableWorkflowEngine.__init__()")
+
+    def __enter__(self) -> DurableWorkflowEngine:
+        return self
+
+    def __exit__(self, *args: object) -> None:
+        self.close()
 
     def close(self) -> None:
         raise NotImplementedError("Lab 08 starter TODO: implement close()")
@@ -130,6 +142,17 @@ class DurableWorkflowEngine:
         auto_compensate: bool = False,
     ) -> ActionResult:
         raise NotImplementedError("Lab 08 starter TODO: implement resume_action()")
+
+    def recover_in_progress_action(
+        self,
+        action_key: str,
+        *,
+        downstream_succeeded: bool,
+        external_ref: str | None = None,
+        reason: str = "crash_recovery",
+        auto_compensate: bool = True,
+    ) -> ActionResult:
+        raise NotImplementedError("Lab 08 starter TODO: implement recover_in_progress_action()")
 
     def compensate(self, action_key: str) -> ActionResult:
         raise NotImplementedError("Lab 08 starter TODO: implement compensate()")

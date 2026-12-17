@@ -31,10 +31,10 @@ This repository did not investigate these organizations or independently determi
 <!-- failure-case-index:start -->
 | ID | Region | Organization | Workflow | Main causes | Outcome | Evidence |
 |---|---|---|---|---|---|---|
-| FK01 | KR | 스캐터랩 (이루다) | Conversational chatbot service | Data consent, Unsafe output | STOPPED · SANCTIONED | RECORD |
-| FK02 | KR | 교육부 (AI 디지털교과서) | Public-school classroom tools | Premature scale, Stakeholder trust, Metric gap | SCALED_BACK | RECORD |
-| FK03 | KR | 삼성전자 | Internal generative AI use policy | Data leak, No permission boundary | PAUSED · SCALED_BACK | PRESS |
-| FK04 | KR | 고용노동부 (구직급여 상담 챗봇) | Public-service inquiries | Escalation gap, Metric gap, Stakeholder trust | UNPROVEN | RECORD |
+| FK01 | KR | ScatterLab (Lee Luda) | Conversational chatbot service | Data consent, Unsafe output | STOPPED · SANCTIONED | RECORD |
+| FK02 | KR | Ministry of Education (AI Digital Textbook) | Public-school classroom tools | Premature scale, Stakeholder trust, Metric gap | SCALED_BACK | RECORD |
+| FK03 | KR | Samsung Electronics | Internal generative AI use policy | Data leak, No permission boundary | PAUSED · SCALED_BACK | PRESS |
+| FK04 | KR | Ministry of Employment and Labor (Unemployment Benefit Chatbot) | Public-service inquiries | Escalation gap, Metric gap, Stakeholder trust | UNPROVEN | RECORD |
 | FG01 | US | McDonald's · IBM | Drive-thru voice ordering | Accuracy shortfall | STOPPED | ADMITTED |
 | FG02 | CA | Air Canada | Customer-service chatbot | Ungrounded answer | SANCTIONED | RECORD |
 | FG03 | US | New York City (MyCity) | Public chatbot for business rules | Ungrounded answer, Weak review | STOPPED | ADMITTED |
@@ -96,7 +96,7 @@ After choosing a capstone workflow, answer the questions below and carry the ans
 <!-- failure-case-records:start -->
 ### Korean cases
 
-#### FK01. 스캐터랩 (이루다) — Conversational chatbot service
+#### FK01. ScatterLab (Lee Luda) — Conversational chatbot service
 
 - **What they tried to change**: Trained a conversational chatbot and built its reply database from KakaoTalk chats collected by the company's dating-advice apps.
 - **Deciding metric**: The public signal was growth: about 750,000 users within two weeks. No pre-launch pass criteria for discriminatory output or lawful data use were published.
@@ -106,10 +106,10 @@ After choosing a capstone workflow, answer the questions below and carry the ans
 - **Links**: Related practice: [care-conversation-record](../case-studies/care-conversation-record/README.md)
 - **Limitations**: Read press coverage of the decision, not the regulator's original release. The later relaunched service is out of scope.
 - **Sources**:
-  - [뉴시스](https://www.newsis.com/view/NISX20210111_0001301555) (press, published 2021-01-12, checked 2026-10-27): Launch date, two-week user count, suspension date and company statement.
-  - [바이라인네트워크](https://byline.network/2021/04/29-101) (press, published 2021-04-28, checked 2026-10-27): PIPC penalty amount, eight violations and the data scope of about 600,000 users and 9.4 billion sentences.
+  - [Newsis](https://www.newsis.com/view/NISX20210111_0001301555) (press, published 2021-01-12, checked 2026-10-27): Launch date, two-week user count, suspension date and company statement.
+  - [Byline Network](https://byline.network/2021/04/29-101) (press, published 2021-04-28, checked 2026-10-27): PIPC penalty amount, eight violations and the data scope of about 600,000 users and 9.4 billion sentences.
 
-#### FK02. 교육부 (AI 디지털교과서) — Public-school classroom tools
+#### FK02. Ministry of Education (AI Digital Textbook) — Public-school classroom tools
 
 - **What they tried to change**: Introduced AI digital textbooks with legal textbook status for selected subjects in grades 3-4, middle-school year 1 and high-school year 1.
 - **Deciding metric**: The debated indicators were school adoption (about 30-33%), actual log-in rate (below 10% according to a lawmaker) and spending (at least KRW 533.3 billion). The sources read did not report learning-outcome metrics.
@@ -119,11 +119,11 @@ After choosing a capstone workflow, answer the questions below and carry the ans
 - **Links**: Related practice: [file-csv-to-ax-hub](../case-studies/file-csv-to-ax-hub/README.md)
 - **Limitations**: Read press coverage, not the bill text or ministry releases. The Herald timestamp is the U.S. edition. No study of learning outcomes was reviewed.
 - **Sources**:
-  - [경향신문](https://www.khan.co.kr/article/202508041631001) (press, published 2025-08-04, checked 2026-10-27): Plenary passage, reclassification, about 33% adoption, a claim of under 10% actual log-ins, and the halted 2026 review.
-  - [헤럴드경제](https://www.heraldk.com/article/2025080323300795569) (press, published 2025-08-03, checked 2026-10-27): About 30% of schools using it in the first semester, at least KRW 533.3 billion spent, roughly KRW 5,000 per student per month.
-  - [이투데이](https://www.etoday.co.kr/news/view/2493911) (press, published 2025-08-04, checked 2026-10-27): The ministry's plan, on the day of the vote, to support schools that still want the tools and to amend its regulation.
+  - [Kyunghyang Shinmun](https://www.khan.co.kr/article/202508041631001) (press, published 2025-08-04, checked 2026-10-27): Plenary passage, reclassification, about 33% adoption, a claim of under 10% actual log-ins, and the halted 2026 review.
+  - [Herald Economy](https://www.heraldk.com/article/2025080323300795569) (press, published 2025-08-03, checked 2026-10-27): About 30% of schools using it in the first semester, at least KRW 533.3 billion spent, roughly KRW 5,000 per student per month.
+  - [EToday](https://www.etoday.co.kr/news/view/2493911) (press, published 2025-08-04, checked 2026-10-27): The ministry's plan, on the day of the vote, to support schools that still want the tools and to amend its regulation.
 
-#### FK03. 삼성전자 — Internal generative AI use policy
+#### FK03. Samsung Electronics — Internal generative AI use policy
 
 - **What they tried to change**: Tried to bring employees' use of external generative AI for translation, summarizing and code under company policy.
 - **Deciding metric**: In a 2023 internal survey, 65% of respondents saw a security risk. Two equipment-information leaks and one meeting-content leak were reported.
@@ -134,9 +134,9 @@ After choosing a capstone workflow, answer the questions below and carry the ans
 - **Limitations**: Relies on press reports, not the internal notice. 2023 reports describe the leaks differently, so this record does not call it a source-code leak. Operation after June was not checked.
 - **Sources**:
   - [SBS Biz](https://biz.sbs.co.kr/amp/article/20000116190) (press, published 2023-05-02, checked 2026-10-27): 2023 DX restriction, three leaks, the 65% survey result and in-house tool plans.
-  - [디지털타임스 (다음 전재)](https://v.daum.net/v/20260526185738672) (press, published 2026-05-26, checked 2026-10-27): June 2026 DX rollout of external AI, the 2,500-person PoC, the security-training condition and continued DS restrictions.
+  - [Digital Times (via Daum)](https://v.daum.net/v/20260526185738672) (press, published 2026-05-26, checked 2026-10-27): June 2026 DX rollout of external AI, the 2,500-person PoC, the security-training condition and continued DS restrictions.
 
-#### FK04. 고용노동부 (구직급여 상담 챗봇) — Public-service inquiries
+#### FK04. Ministry of Employment and Labor (Unemployment Benefit Chatbot) — Public-service inquiries
 
 - **What they tried to change**: Used a chatbot to handle part of the unemployment-benefit inquiries and reduce call-center load.
 - **Deciding metric**: Daily and annual chatbot consultations and call-center inbound volume, from data submitted to the National Assembly.
@@ -146,7 +146,7 @@ After choosing a capstone workflow, answer the questions below and carry the ans
 - **Links**: Related practice: [public-service-petition-response](../case-studies/public-service-petition-response/README.md) · Public cases to compare: G15, G18
 - **Limitations**: Read the press report, not the submitted data. No separate causal analysis exists. The union survey in the same article (706 people) covers AI customer service broadly and is not used as this case's metric.
 - **Sources**:
-  - [세계일보 (다음 전재)](https://v.daum.net/v/20260426210237574) (press, published 2026-04-26, checked 2026-10-27): Year-by-year chatbot and call-center figures from data submitted to the National Assembly, the ministry's explanation and a union survey.
+  - [Segye Ilbo (via Daum)](https://v.daum.net/v/20260426210237574) (press, published 2026-04-26, checked 2026-10-27): Year-by-year chatbot and call-center figures from data submitted to the National Assembly, the ministry's explanation and a union survey.
 
 ### International cases
 
@@ -247,7 +247,7 @@ After choosing a capstone workflow, answer the questions below and carry the ans
 - **Links**: Related practice: [beauty-d2c-voc](../case-studies/beauty-d2c-voc/README.md) · Public cases to compare: G07
 - **Limitations**: Other outlets report 41 corrected stories, but the sources read give no exact count, so it is not recorded. A syndicated copy was read instead of the CNET URL.
 - **Sources**:
-  - [CNET (Yahoo 전재)](https://tech.yahoo.com/ai/chatgpt/articles/cnet-testing-ai-engine-heres-162300931.html) (organization, published 2023-01-25, checked 2026-10-27): Editor-in-chief's account, audit result, byline and disclosure changes and the pause.
+  - [CNET (via Yahoo)](https://tech.yahoo.com/ai/chatgpt/articles/cnet-testing-ai-engine-heres-162300931.html) (organization, published 2023-01-25, checked 2026-10-27): Editor-in-chief's account, audit result, byline and disclosure changes and the pause.
   - [CNN](https://edition.cnn.com/2023/01/25/tech/cnet-ai-tool-news-stories) (press, published 2023-01-25, checked 2026-10-27): Coverage of the 77 stories and the pause.
 
 #### FG09. National Eating Disorders Association — Mental-health support chatbot
@@ -296,7 +296,7 @@ After choosing a capstone workflow, answer the questions below and carry the ans
 - **Links**: Related practice: [employee-lifecycle-access](../case-studies/employee-lifecycle-access/README.md)
 - **Limitations**: An exclusive based on anonymous sources; the claim that recruiters never relied solely on rankings is also anonymous.
 - **Sources**:
-  - [Reuters (Euronews 전재)](https://www.euronews.com/2018/10/10/amazon-scraps-secret-ai-recruiting-tool-that-showed-bias-against-women) (press, published 2018-10-10, checked 2026-10-27): Project start, training data, the bias found and the team's disbanding.
+  - [Reuters (via Euronews)](https://www.euronews.com/2018/10/10/amazon-scraps-secret-ai-recruiting-tool-that-showed-bias-against-women) (press, published 2018-10-10, checked 2026-10-27): Project start, training data, the bias found and the team's disbanding.
 <!-- failure-case-records:end -->
 
 ## Relation to the existing catalog

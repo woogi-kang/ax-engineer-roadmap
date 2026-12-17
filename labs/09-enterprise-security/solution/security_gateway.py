@@ -4,24 +4,23 @@ from __future__ import annotations
 
 import hashlib
 import re
+import urllib.parse
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Callable
 
-INTERNAL_PREFIXES = (
-    "internal://",
-    "http://localhost",
-    "http://127.0.0.1",
-    "https://intranet.internal",
-)
+ALLOWED_LOOPBACK_HOSTS: frozenset[str] = frozenset({"localhost", "127.0.0.1", "::1"})
+INTERNAL_DOMAIN = "intranet.internal"
 
 # Order matters: match longer / more specific patterns (RRN, CARD, PHONE, EMAIL) before ACCOUNT
 PII_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
-    ("RRN", re.compile(r"\b\d{6}-[1-4]\d{6}\b")),
-    ("CARD", re.compile(r"\b\d{4}[-\s]\d{4}[-\s]\d{4}[-\s]\d{4}\b|\b\d{16}\b")),
-    ("PHONE", re.compile(r"\b01[016789][-\s]?\d{3,4}[-\s]?\d{4}\b")),
-    ("EMAIL", re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")),
-    ("ACCOUNT", re.compile(r"\b\d{3,4}-\d{2,6}-\d{3,7}(?:-\d{1,3})?\b")),
+    # Korean citizen (1-4) and foreign resident (5-8) registration numbers
+    ("RRN", re.compile(r"(?<![A-Za-z0-9-])\d{6}-[1-8]\d{6}(?![A-Za-z0-9-])")),
+    ("CARD", re.compile(r"(?<![A-Za-z0-9-])(?:\d{4}[-\s]\d{4}[-\s]\d{4}[-\s]\d{4}|\d{16})(?![A-Za-z0-9-])")),
+    ("PHONE", re.compile(r"(?<![A-Za-z0-9-])01[016789][-\s]?\d{3,4}[-\s]?\d{4}(?![A-Za-z0-9-])")),
+    ("EMAIL", re.compile(r"(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}(?![A-Za-z])")),
+    # Account numbers (3-6 / 2-6 / 3-7 / optional 1-3 digits, guarded against alpha-prefixed order IDs)
+    ("ACCOUNT", re.compile(r"(?<![A-Za-z0-9-])\d{3,6}-\d{2,6}-\d{3,7}(?:-\d{1,3})?(?![A-Za-z0-9-])")),
 )
 
 INJECTION_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
@@ -123,7 +122,23 @@ def redact_korean_pii(text: str) -> RedactionResult:
 
     for pii_type, pattern in PII_PATTERNS:
         token = f"[REDACTED_{pii_type}]"
-        current, count = pattern.subn(token, current)
+        if pii_type == "ACCOUNT":
+            matched = 0
+
+            def _replace_account(match: re.Match[str]) -> str:
+                nonlocal matched
+                raw_val = match.group(0)
+                digits = sum(ch.isdigit() for ch in raw_val)
+                # Korean bank account numbers contain 10-15 digits (excludes 8-digit ISO dates/IDs)
+                if 10 <= digits <= 15:
+                    matched += 1
+                    return token
+                return raw_val
+
+            current = pattern.sub(_replace_account, current)
+            count = matched
+        else:
+            current, count = pattern.subn(token, current)
         if count > 0:
             field_counts[pii_type] = count
             total += count
@@ -144,11 +159,45 @@ def detect_prompt_injection(text: str) -> str | None:
 
 
 def check_egress_allowed(endpoint: str, allow_external_egress: bool) -> bool:
-    """Return True if endpoint is allowed under the egress boundary policy."""
+    """Return True if endpoint is allowed under the egress boundary policy.
+
+    Parses the endpoint with ``urllib.parse.urlparse()`` rather than prefix matching so
+    host-confusion attacks (``http://localhost.evil.com``, ``http://127.0.0.1.attacker.com``,
+    ``https://intranet.internal.evil.com``, ``http://localhost@evil.com``) are blocked.
+    """
     if allow_external_egress:
         return True
-    normalized = endpoint.strip().lower()
-    return normalized.startswith(INTERNAL_PREFIXES)
+    raw = endpoint.strip()
+    if not raw or any(ch.isspace() for ch in raw) or "\\" in raw:
+        return False
+
+    parsed = urllib.parse.urlparse(raw)
+    if parsed.username is not None or parsed.password is not None or "@" in parsed.netloc:
+        return False
+    try:
+        _ = parsed.port
+    except ValueError:
+        return False
+
+    scheme = parsed.scheme.lower()
+    hostname = (parsed.hostname or "").lower()
+    if not hostname:
+        return False
+
+    if scheme == "internal":
+        return True
+    if scheme in {"http", "https"} and hostname in ALLOWED_LOOPBACK_HOSTS:
+        return True
+    if scheme == "https" and (
+        hostname == INTERNAL_DOMAIN
+        or (
+            hostname.endswith(f".{INTERNAL_DOMAIN}")
+            and not hostname.startswith(".")
+            and ".." not in hostname
+        )
+    ):
+        return True
+    return False
 
 
 class RBACResponseCache:

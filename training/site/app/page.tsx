@@ -93,6 +93,15 @@ export default function Home() {
               </Link>
             </li>
           ))}
+          <li>
+            <Link className="row" href="/ax/workbench/">
+              <span className="tx">
+                <b>한국형 AX 문서·공공 API 워크벤치</b>
+                <span>HWPX 최신본·열람 권한(ACL), PMS/ERP, 공공 API 교차 검토와 HITL 승인을 체험해요.</span>
+              </span>
+              <ChevronRight className="go" aria-hidden />
+            </Link>
+          </li>
         </ul>
       </section>
 

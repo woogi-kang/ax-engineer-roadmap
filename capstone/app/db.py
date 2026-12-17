@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import json
 import sqlite3
+from collections.abc import Iterator
+from contextlib import closing, contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -21,10 +23,12 @@ class WorkbenchDB:
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
         self._init_schema()
 
-    def _connect(self) -> sqlite3.Connection:
-        conn = sqlite3.connect(self.db_path)
-        conn.row_factory = sqlite3.Row
-        return conn
+    @contextmanager
+    def _connect(self) -> Iterator[sqlite3.Connection]:
+        with closing(sqlite3.connect(self.db_path)) as conn:
+            conn.row_factory = sqlite3.Row
+            with conn:
+                yield conn
 
     def _init_schema(self) -> None:
         with self._connect() as conn:
@@ -92,6 +96,23 @@ class WorkbenchDB:
                 );
                 """
             )
+
+    @staticmethod
+    def _row_to_report(r: sqlite3.Row) -> dict[str, Any]:
+        return {
+            "id": r["id"],
+            "title": r["title"],
+            "question": r["question"],
+            "reviewer_role": r["reviewer_role"],
+            "status": r["status"],
+            "summary": r["summary"],
+            "findings": json.loads(r["findings_json"]),
+            "citations": json.loads(r["citations_json"]),
+            "hwpx_path": r["hwpx_path"],
+            "approved_by": r["approved_by"],
+            "created_at": r["created_at"],
+            "updated_at": r["updated_at"],
+        }
 
     def add_audit_log(
         self,
@@ -349,27 +370,20 @@ class WorkbenchDB:
             ).fetchone()
         if not r:
             return None
-        return {
-            "id": r["id"],
-            "title": r["title"],
-            "question": r["question"],
-            "reviewer_role": r["reviewer_role"],
-            "status": r["status"],
-            "summary": r["summary"],
-            "findings": json.loads(r["findings_json"]),
-            "citations": json.loads(r["citations_json"]),
-            "hwpx_path": r["hwpx_path"],
-            "approved_by": r["approved_by"],
-            "created_at": r["created_at"],
-            "updated_at": r["updated_at"],
-        }
+        return self._row_to_report(r)
 
-    def list_reports(self) -> list[dict[str, Any]]:
+    def list_reports(self, *, role: str | None = None) -> list[dict[str, Any]]:
         with self._connect() as conn:
-            rows = conn.execute(
-                "SELECT id FROM review_reports ORDER BY id DESC"
-            ).fetchall()
-        return [r for row in rows if (r := self.get_report(int(row["id"]))) is not None]
+            if role is not None and role not in ("legal", "exec", "admin"):
+                rows = conn.execute(
+                    "SELECT * FROM review_reports WHERE reviewer_role = ? ORDER BY id DESC",
+                    (role,),
+                ).fetchall()
+            else:
+                rows = conn.execute(
+                    "SELECT * FROM review_reports ORDER BY id DESC"
+                ).fetchall()
+        return [self._row_to_report(r) for r in rows]
 
     def update_report_status(
         self, report_id: int, status: str, approved_by: str, hwpx_path: str

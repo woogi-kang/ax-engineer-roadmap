@@ -28,7 +28,7 @@
     }
     header h1 { margin: 0; font-size: 18px; }
     header p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
-    .role-bar { display: flex; align-items: center; gap: 8px; }
+    .role-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .role-btn {
       padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border);
       background: var(--panel); color: var(--text); cursor: pointer; font-size: 13px;
@@ -87,7 +87,7 @@
       <p>HWPX 파싱·생성 · 최신본 버전 관리 · Pre-Retrieval ACL · PMS/ERP + 공공 API(나라장터·국세청·법제처·기업마당) 교차 검토</p>
     </div>
     <div class="role-bar">
-      <span class="muted">현재 열람 역할:</span>
+      <span class="muted">로컬 데모 RBAC 역할 (SSO/JWT 대체 불가):</span>
       <button class="role-btn active" data-role="staff" onclick="setRole('staff')">일반 담당자 (staff)</button>
       <button class="role-btn" data-role="legal" onclick="setRole('legal')">법무팀 (legal)</button>
       <button class="role-btn" data-role="exec" onclick="setRole('exec')">임원 (exec)</button>
@@ -134,7 +134,7 @@
 
     <section>
       <div class="card">
-        <h2>교차 검토 Q&A (사내 문서 + PMS + 공공 API)</h2>
+        <h2>교차 검토 Q&amp;A (사내 문서 + PMS + 공공 API)</h2>
         <label>검토 질문</label>
         <textarea id="q-input" rows="2">이번 시방서의 지체상금률과 열람 권한 요구사항을 사내 기준 및 협력사 상태와 교차 검토해줘</textarea>
         <div class="row">
@@ -150,7 +150,7 @@
             <label>공공 API 모드</label>
             <select id="api-mode">
               <option value="replay">Replay (샘플 스키마 · 키 불필요)</option>
-              <option value="live">Live (DATA_GO_KR_SERVICE_KEY 필요)</option>
+              <option value="live">Live (서비스 키 환경 변수 필요)</option>
             </select>
           </div>
         </div>
@@ -163,12 +163,12 @@
       </div>
 
       <div class="card">
-        <h2>HWPX 검토 보고서 & HITL 승인</h2>
+        <h2>HWPX 검토 보고서 &amp; HITL 승인</h2>
         <div id="report-list">아직 생성된 보고서가 없습니다.</div>
       </div>
 
       <div class="card">
-        <h2>감사 로그 (Audit Trail)</h2>
+        <h2>감사 로그 (Audit Trail · legal/exec 전용)</h2>
         <div id="audit-list" class="muted">불러오는 중...</div>
       </div>
     </section>
@@ -176,6 +176,24 @@
 
   <script>
     let currentRole = "staff";
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function safeSeverityClass(severity) {
+      const allowed = ["HIGH", "MEDIUM", "LOW", "INFO"];
+      return allowed.includes(severity) ? severity : "INFO";
+    }
+
+    function roleHeaders(extra = {}) {
+      return { ...extra, "X-AX-Role": currentRole };
+    }
 
     async function setRole(role) {
       currentRole = role;
@@ -190,29 +208,35 @@
     }
 
     async function loadDocs() {
-      const res = await fetch(`/api/documents?role=${currentRole}&include_superseded=true`);
+      const res = await fetch(
+        `/api/documents?role=${encodeURIComponent(currentRole)}&include_superseded=true`,
+        { headers: roleHeaders() }
+      );
       const docs = await res.json();
       document.getElementById("doc-count").textContent = `${docs.length}건 열람 가능`;
       document.getElementById("doc-list").innerHTML = docs.map(d => `
         <div class="item">
           <div>
             <span class="badge ${d.is_latest ? 'latest' : 'old'}">${d.is_latest ? '최신본' : '구버전(검색 제외)'}</span>
-            <span class="badge">${d.source_format.toUpperCase()}</span>
-            <strong>${d.title} ${d.version}</strong>
+            <span class="badge">${escapeHtml(String(d.source_format || "").toUpperCase())}</span>
+            <strong>${escapeHtml(d.title)} ${escapeHtml(d.version)}</strong>
           </div>
-          <div class="muted" style="margin-top:4px;">패밀리: ${d.doc_family_id} · 권한: ${d.acl_roles.join(", ")}</div>
+          <div class="muted" style="margin-top:4px;">패밀리: ${escapeHtml(d.doc_family_id)} · 권한: ${escapeHtml((d.acl_roles || []).join(", "))}</div>
         </div>
       `).join("") || "<div class='muted'>열람 가능한 문서가 없습니다.</div>";
     }
 
     async function loadPms() {
-      const res = await fetch(`/api/pms/projects?role=${currentRole}`);
+      const res = await fetch(
+        `/api/pms/projects?role=${encodeURIComponent(currentRole)}`,
+        { headers: roleHeaders() }
+      );
       const items = await res.json();
       document.getElementById("pms-list").innerHTML = items.map(p => `
         <div class="item">
-          <strong>${p.project_code} · ${p.project_name}</strong>
-          <div class="muted">${p.vendor_name} (${p.vendor_biz_no}) · ${p.status}</div>
-          <div style="margin-top:4px;">${p.risk_notes}</div>
+          <strong>${escapeHtml(p.project_code)} · ${escapeHtml(p.project_name)}</strong>
+          <div class="muted">${escapeHtml(p.vendor_name)} (${escapeHtml(p.vendor_biz_no)}) · ${escapeHtml(p.status)}</div>
+          <div style="margin-top:4px;">${escapeHtml(p.risk_notes)}</div>
         </div>
       `).join("") || "<div class='muted'>열람 가능한 PMS 이력이 없습니다.</div>";
     }
@@ -226,31 +250,32 @@
       };
       const res = await fetch("/api/review", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: roleHeaders({ "Content-Type": "application/json" }),
         body: JSON.stringify(body),
       });
       const data = await res.json();
       if (!res.ok) {
-        document.getElementById("review-output").innerHTML = `<div class="summary-box">${data.detail}</div>`;
+        document.getElementById("review-output").innerHTML =
+          `<div class="summary-box">${escapeHtml(data.detail || "검토 실행 중 오류가 발생했습니다.")}</div>`;
         return;
       }
-      const gov = data.governance;
+      const gov = data.governance || {};
       document.getElementById("review-output").innerHTML = `
         <div class="summary-box">
-          <div><strong>요약:</strong> ${data.summary}</div>
+          <div><strong>요약:</strong> ${escapeHtml(data.summary)}</div>
           <div style="margin-top:6px;">
             <span class="badge latest">최신본 전용</span>
-            <span class="badge">구버전 제외: ${gov.excluded_superseded_chunks}건</span>
-            <span class="badge">ACL 차단: ${gov.excluded_acl_chunks}건</span>
-            <span class="badge">공공 API: ${gov.public_api_mode}</span>
+            <span class="badge">구버전 제외: ${Number(gov.excluded_superseded_chunks || 0)}건</span>
+            <span class="badge">ACL 차단: ${Number(gov.excluded_acl_chunks || 0)}건</span>
+            <span class="badge">공공 API: ${escapeHtml(gov.public_api_mode)}</span>
           </div>
         </div>
-        ${data.findings.map(f => `
+        ${(data.findings || []).map(f => `
           <div class="item">
-            <span class="badge ${f.severity}">${f.severity}</span>
-            <strong>${f.category}</strong>
-            <div style="margin-top:4px;">${f.detail}</div>
-            <div class="muted" style="margin-top:4px;">출처: ${f.citation}</div>
+            <span class="badge ${safeSeverityClass(f.severity)}">${escapeHtml(f.severity)}</span>
+            <strong>${escapeHtml(f.category)}</strong>
+            <div style="margin-top:4px;">${escapeHtml(f.detail)}</div>
+            <div class="muted" style="margin-top:4px;">출처: ${escapeHtml(f.citation)}</div>
           </div>
         `).join("")}
       `;
@@ -265,18 +290,24 @@
         public_api_mode: document.getElementById("api-mode").value,
         vendor_biz_no: document.getElementById("biz-select").value,
       };
-      await fetch("/api/reports", {
+      const res = await fetch("/api/reports", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: roleHeaders({ "Content-Type": "application/json" }),
         body: JSON.stringify(body),
       });
+      if (!res.ok) {
+        const err = await res.json();
+        document.getElementById("review-output").innerHTML =
+          `<div class="summary-box">${escapeHtml(err.detail || "보고서 생성 중 오류가 발생했습니다.")}</div>`;
+        return;
+      }
       await Promise.all([loadReports(), loadAudit()]);
     }
 
     async function decideReport(id, decision) {
-      const res = await fetch(`/api/reports/${id}/decision`, {
+      const res = await fetch(`/api/reports/${encodeURIComponent(id)}/decision`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: roleHeaders({ "Content-Type": "application/json" }),
         body: JSON.stringify({
           decision,
           approver_name: currentRole === "exec" ? "박임원" : "이법무",
@@ -285,39 +316,61 @@
       });
       if (!res.ok) {
         const err = await res.json();
-        alert(err.detail);
+        alert(err.detail || "승인 처리에 실패했습니다.");
         return;
       }
       await Promise.all([loadReports(), loadAudit()]);
     }
 
     async function loadReports() {
-      const res = await fetch("/api/reports");
+      const res = await fetch(
+        `/api/reports?role=${encodeURIComponent(currentRole)}`,
+        { headers: roleHeaders() }
+      );
+      if (!res.ok) {
+        const err = await res.json();
+        document.getElementById("report-list").innerHTML =
+          `<div class='muted'>${escapeHtml(err.detail || "보고서 목록을 불러올 수 없습니다.")}</div>`;
+        return;
+      }
       const items = await res.json();
-      document.getElementById("report-list").innerHTML = items.map(r => `
-        <div class="item">
-          <div class="row" style="justify-content:space-between;">
-            <div>
-              <span class="badge ${r.status === 'APPROVED' ? 'latest' : (r.status === 'REJECTED' ? 'HIGH' : 'MEDIUM')}">${r.status}</span>
-              <strong>#${r.id} ${r.title}</strong>
+      document.getElementById("report-list").innerHTML = items.map(r => {
+        const safeId = Number(r.id);
+        const badgeCls = r.status === "APPROVED" ? "latest" : (r.status === "REJECTED" ? "HIGH" : "MEDIUM");
+        return `
+          <div class="item">
+            <div class="row" style="justify-content:space-between;">
+              <div>
+                <span class="badge ${badgeCls}">${escapeHtml(r.status)}</span>
+                <strong>#${safeId} ${escapeHtml(r.title)}</strong>
+              </div>
+              <a class="dl" href="/api/reports/${safeId}/download?role=${encodeURIComponent(currentRole)}">⬇ HWPX 다운로드</a>
             </div>
-            <a class="dl" href="/api/reports/${r.id}/download">⬇ HWPX 다운로드</a>
+            <div class="muted" style="margin-top:4px;">작성 역할: ${escapeHtml(r.reviewer_role)} · 승인자: ${escapeHtml(r.approved_by || "승인 대기")}</div>
+            <div style="margin-top:6px;">
+              <button class="secondary" onclick="decideReport(${safeId}, 'APPROVED')">승인 (legal/exec)</button>
+              <button class="secondary" onclick="decideReport(${safeId}, 'REJECTED')">반려 (legal/exec)</button>
+            </div>
           </div>
-          <div class="muted" style="margin-top:4px;">작성 역할: ${r.reviewer_role} · 승인자: ${r.approved_by || '승인 대기'}</div>
-          <div style="margin-top:6px;">
-            <button class="secondary" onclick="decideReport(${r.id}, 'APPROVED')">승인 (legal/exec)</button>
-            <button class="secondary" onclick="decideReport(${r.id}, 'REJECTED')">반려 (legal/exec)</button>
-          </div>
-        </div>
-      `).join("") || "<div class='muted'>아직 생성된 보고서가 없습니다. 위에서 'HWPX 검토 보고서 초안 생성'을 눌러보세요.</div>";
+        `;
+      }).join("") || "<div class='muted'>아직 생성된 보고서가 없습니다. 위에서 'HWPX 검토 보고서 초안 생성'을 눌러보세요.</div>";
     }
 
     async function loadAudit() {
-      const res = await fetch("/api/audit-logs?limit=8");
+      const res = await fetch(
+        `/api/audit-logs?limit=8&role=${encodeURIComponent(currentRole)}`,
+        { headers: roleHeaders() }
+      );
+      if (!res.ok) {
+        const err = await res.json();
+        document.getElementById("audit-list").innerHTML =
+          `<div class="muted">${escapeHtml(err.detail || "감사 로그 열람 권한이 없습니다.")}</div>`;
+        return;
+      }
       const logs = await res.json();
       document.getElementById("audit-list").innerHTML = logs.map(l => `
         <div style="padding:4px 0; border-bottom:1px solid #33415555;">
-          <code>[${l.actor_role}]</code> <strong>${l.action}</strong> (${l.target_type}:${l.target_id})
+          <code>[${escapeHtml(l.actor_role)}]</code> <strong>${escapeHtml(l.action)}</strong> (${escapeHtml(l.target_type)}:${escapeHtml(l.target_id)})
         </div>
       `).join("");
     }
@@ -337,7 +390,7 @@
 
       const res = await fetch("/api/documents/upload", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: roleHeaders({ "Content-Type": "application/json" }),
         body: JSON.stringify({
           doc_family_id: document.getElementById("up-family").value,
           title: document.getElementById("up-title").value,

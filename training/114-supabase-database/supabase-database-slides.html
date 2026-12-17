@@ -146,8 +146,8 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <svg data-build-in="fade order 4" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none"><g fill="none" stroke="#E79A2C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M1500,580 L1500,680"></path><path d="M1491,662 L1500,680 L1509,662"></path></g></svg>
 <p data-build-in="fade order 4" style="position:absolute;left:1530px;top:610px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:24px;font-weight:700;color:#E79A2C">DATABASE_URL</p>
 <aside>오늘은 112까지 menus.json 파일에 적던 메뉴를 Supabase의 Postgres 표로 옮겨요. Next 서버가 pg라는 패키지로 데이터베이스에 직접 붙어서 메뉴를 읽고, 추가하고, 품절을 바꿔요. 연결 정보는 DATABASE_URL이라는 이름으로 .env.local에 넣어요. 페이지 코드는 하나도 바꾸지 않고 data/menus.ts의 속만 바꾸는 것이 오늘의 목표예요. 이 덱은 수업 내용을 복습하도록 정리했어요.</aside>
-<p class="cp-cover" style="left: 128px; color: rgba(246, 245, 241, 0.55);">© 2026 메모리즈(강태욱). 개인 학습 목적에 한해 볼 수 있어요.
-복제, 재배포, 상업적 이용, AI 학습용 수집은 허락이 필요해요.</p></section>
+<p class="cp-cover" style="left: 128px; color: rgba(246, 245, 241, 0.55);">© 2026 Woogi Kang (AX Engineer Roadmap) · MIT License
+저작권·라이선스 표시를 유지하면 자유롭게 복제·수정·배포·활용할 수 있어요.</p></section>
 <section id="toc" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
 <h2 style="position:absolute;left:96px;top:72px;font-size:64px;font-weight:700;line-height:1.15;color:#1D2330">오늘의 순서</h2>
 <div data-build-in="rise order 1" data-delay="0" style="position:absolute;left:96px;top:230px;width:844px;height:160px;display:flex;flex-direction:row;align-items:center;gap:28px;border-bottom:2px solid #E1DED6"><p style="width:70px;font-size:72px;font-weight:900;color:#A33131">1</p><x-icon name="Lightbulb" style="width:52px;height:52px;color:#A33131"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -617,7 +617,7 @@ Data API는 [ ], pg는 다 읽어요</p></div>
 Transaction 풀러에서 name 붙인 문장</p></div>
 <aside>오늘 쓴 것을 한 장에 모았어요. 왼쪽은 설치 명령, .env.local 한 줄, lib/db.ts의 핵심 두 줄, 세 함수의 SQL, 스크립트 실행법이에요. 오른쪽은 배포할 때의 연결 문자열 모양, RLS를 켜고 정책을 두지 않은 효과, 하지 않을 네 가지예요. 실습하다 모양이 기억나지 않으면 이 장을 열어 봐요.</aside>
 </section>
-<p id="pl-cp">© 2026 메모리즈(강태욱) · 개인 학습용 · 무단 복제·배포 금지</p>
+<p id="pl-cp">© 2026 Woogi Kang · AX Engineer Roadmap · MIT License</p>
 </div>
 <button id="pl-hl" class="hint" aria-label="이전 쪽"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15,5 8,12 15,19"/></svg></button><button id="pl-hr" class="hint" aria-label="다음 쪽"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9,5 16,12 9,19"/></svg></button>
 <button id="pl-copy" data-tip="복사" aria-label="복사"><svg class="cp" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/></svg><svg class="ok" viewBox="0 0 24 24"><polyline points="5,12.5 10,17.5 19,7"/></svg></button>

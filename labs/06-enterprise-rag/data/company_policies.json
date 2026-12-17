@@ -42,6 +42,8 @@
   {
     "doc_id": "TR-05",
     "policy_group": "taxi_deadline",
+    "policy_version": "ga-2026.06",
+    "mutually_exclusive": true,
     "title": "야근 및 출장 택시비 정산 마감일 (총무 공지)",
     "text": "출장 및 야근 택시비 영수증은 매월 20일까지 경비 시스템에 등록해야 당월 정산됩니다.",
     "readers": ["staff", "support", "finance"],
@@ -52,6 +54,8 @@
   {
     "doc_id": "TR-06",
     "policy_group": "taxi_deadline",
+    "policy_version": "fin-2026.06",
+    "mutually_exclusive": true,
     "title": "야근 및 출장 택시비 정산 마감일 (재무 안내)",
     "text": "출장 및 야근 택시비 영수증은 매월 25일까지 경비 시스템에 등록해야 당월 정산됩니다.",
     "readers": ["staff", "support", "finance"],

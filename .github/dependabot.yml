@@ -9,6 +9,24 @@ updates:
       timezone: Asia/Seoul
     open-pull-requests-limit: 5
 
+  - package-ecosystem: npm
+    directory: /training/site
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:15"
+      timezone: Asia/Seoul
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: pip
+    directory: /capstone
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:20"
+      timezone: Asia/Seoul
+    open-pull-requests-limit: 5
+
   - package-ecosystem: github-actions
     directory: /
     schedule:

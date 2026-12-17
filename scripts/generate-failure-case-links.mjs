@@ -14,6 +14,7 @@ const registry = JSON.parse(
 
 const escape = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const pattern = new RegExp(`${escape(startMarker)}[\\s\\S]*?${escape(endMarker)}`);
+const organizationName = (item, language) => (language === "en" ? (item.organization_en ?? item.organization) : item.organization);
 
 function relatedFailures(caseId) {
   return registry.cases.filter((item) => item.related_case_studies.includes(caseId));
@@ -39,7 +40,7 @@ function caseBlock(caseId, language) {
     );
     for (const item of related) {
       lines.push(
-        `> - ${item.id} ${item.organization} (\`${item.outcome.join(" · ")}\`): ${item.capstone_check[language]}`,
+        `> - ${item.id} ${organizationName(item, language)} (\`${item.outcome.join(" · ")}\`): ${item.capstone_check[language]}`,
       );
     }
   }
@@ -57,7 +58,7 @@ function indexBlock(caseIds, titles, language) {
   for (const caseId of caseIds) {
     const related = relatedFailures(caseId);
     const value = related.length
-      ? related.map((item) => `${item.id} ${item.organization}`).join(", ")
+      ? related.map((item) => `${item.id} ${organizationName(item, language)}`).join(", ")
       : ko
         ? "없음. 공통 점검표 사용"
         : "None yet; use the common checklist";

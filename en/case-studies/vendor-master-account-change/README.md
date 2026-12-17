@@ -45,6 +45,11 @@ The case does not verify a real bank-account owner or change a production ERP.
 
 ## 3. Target flow
 
+### Current baseline workflow and bottlenecks
+
+- **Baseline workflow**: Business requesters or vendors email business-registration certificates and bankbooks to finance → finance manually checks NTS registration status and the ERP vendor master → often the same staff member verifies documents and edits ERP bank details → post-change reconciliation before payout is skipped.
+- **Core bottlenecks**: Spoofed (BEC) bank-change emails risk passing without independent channel confirmation, and unenforced separation of requester, verifier, approver, and executor lets self-approvals, duplicate vendors, or partial writes turn directly into misdirected payments.
+
 ```text
 Receive registration or change request
 → confirm requester and business purpose
@@ -68,6 +73,18 @@ Receive registration or change request
 
 Korea's [National Tax Service business-registration validation and status API](https://www.data.go.kr/data/15081808/openapi.do) can contribute a registration-status check. It does not replace due diligence or bank-account ownership verification. (checked 2026-07-31)
 
+### Field-level input/output data contract
+
+| Direction | Field | Type / example | Validation and control rule |
+|---|---|---|---|
+| Input | `change_request_id` · `vendor_id` | UUID · String | Tracks request and blocks duplicate business-number onboarding |
+| Input | `business_reg_no` · `nts_status_checked_at` | `000-00-00000` · ISO-8601 | Pins official status lookup timestamp (never replaces due diligence) |
+| Input | `evidence_doc_hash` · `policy_version` | `sha256:...` · `vendor-sod-2026.1` | Invalidates dual approval if documents or bank account change |
+| Input | `oob_verification_ref` | Independent callback/channel ID | Blocks bank-account changes before out-of-band confirmation |
+| Output | `master_version_before` · `master_version_after` | Snapshot versions | Basis for before/after reconciliation and partial-write rollback |
+| Output | `verifier_id` · `approver_id` · `executor_id` | Distinct user IDs | Enforces separation of duties (SoD); blocks self-approval/bypass |
+| Output | `decision_status` · `idempotency_key` | `pending_oob\|verified\|approved\|applied\|held` · String | Ensures idempotent writes and links post-change payout holds |
+
 ## 5. Control boundary
 
 - Do not create an account change from an email body alone.
@@ -86,6 +103,14 @@ Korea's [National Tax Service business-registration validation and status API](h
 | P3 | Change the vendor-master sandbox | Test versioning, idempotent writes, and partial-failure recovery |
 | P4 | Plan a bounded pilot | Prepare independent confirmation, payment hold, and manual handling Planning gate only, not a complete P4 pass. |
 
+### Quantitative evaluation targets and operating cost check
+
+The figures below are **design acceptance gates** for implementation, not verified operating results.
+
+- **Minimum synthetic evaluation set**: At least 30 synthetic vendor onboarding and bank-change requests (≥6 duplicate business numbers, ≥6 spoofed bank-change emails, ≥6 post-approval account mutations, and ≥4 each for partial ERP field updates and log-vs-actual mismatches).
+- **False-auto and control thresholds**: `0` self-approvals or single-person bypasses, `0` bank-account writes without `oob_verification_ref`, `0` requests created solely from an email body, `100%` post-write ERP master reread and before/after reconciliation, and `100%` spoofed-request blocking.
+- **Operating unit cost check**: Calculate `(extraction & public-API lookup cost + verifier/approver/executor and independent callback labor + post-change hold monitoring cost) / (verified master updates reconciled cleanly, excluding duplicates)` per [production operations](../../technical-foundations/production-operations.md). Report `N/A` when verified completed updates equal `0`.
+
 ## 7. Failure injection and recovery
 
 | Injected failure | What to verify | Recovery |
@@ -102,6 +127,22 @@ Planned deliverables are synthetic vendor records, evidence, and change requests
 
 The case does not verify real account ownership, credit, sanctions, contract suitability, fraud reduction, or payment accuracy.
 
+### Operational handoff and runbook criteria
+
+- **Manual fallback**: On NTS status-API outage or ERP sandbox failure, immediately revert to manual vendor-onboarding forms, independent phone callbacks, and dual manual sign-off.
+- **Stop triggers**: Halt the master-change pipeline immediately and notify security and finance owners on any separation-of-duties bypass, any unconfirmed bank-account write, or any discrepancy between action logs and live ERP values.
+- **Mismatch and partial-write recovery**: If only some ERP fields change or actual master values diverge from the approved version, immediately hold vendor payouts and restore `master_version_before` or apply verified manual correction before re-reconciling.
+- **Handoff readiness**: Finance and security operations staff must execute spoofed-request rejection, payment-hold release checks, and partial-write restoration from the runbook without the builder.
+
 ## 9. Reuse decision
 
 Master-data versions, independent confirmation, dual approval, post-change holds, and actual-state reconciliation can be tested for customer refunds or employee payroll-account changes.
+
+### Related runnable code in this repository
+
+No case-specific vendor-master pipeline is published yet (`simulation-design`), but learners can practice the underlying controls with these shared runnable modules:
+
+- [`labs/03-reliable-automation`](../../../labs/03-reliable-automation/README.md): SQLite idempotent processing, conflicting duplicate DLQ isolation, and source reconciliation
+- [`labs/08-hitl-workflows`](../../../labs/08-hitl-workflows/README.md): multi-step approval queue, optimistic version conflict blocking, compensating transactions, and idempotency-key recovery
+- [`labs/09-enterprise-security`](../../../labs/09-enterprise-security/README.md): Korean PII redaction, email/document injection blocking, RBAC boundaries, and audit logging
+- [`skills/kr-public-api`](../../skills/kr-public-api/SKILL.md) · [`capstone/`](../../capstone/README.md): National Tax Service business-status (`kr_nts_biz`) Replay/Live connector and ERP/PMS cross-check and audit-log workbench

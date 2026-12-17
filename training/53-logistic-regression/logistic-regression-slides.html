@@ -143,8 +143,8 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <p style="position:absolute;left:1060px;top:770px;width:740px;font-size:26px;line-height:1.5;color:#BFC6D4">채점용 학생 세 명의 합격 확률을 S자 곡선 위에 찍었어요.</p>
 <div data-build-in="shine order 2" data-target="cov-h1" style="position:absolute;left:0px;top:0px;width:1px;height:1px"></div>
 <aside>50과 51에서는 학생의 점수를 숫자로 맞혔어요. 오늘은 점수 대신 60점을 넘어 합격할지, 못 넘어 불합격할지를 맞혀요. 정답이 두 보기 중 하나인 문제예요. 로지스틱 회귀는 답만 말하지 않고, 합격할 확률이 몇 퍼센트인지까지 알려 줘요. 오른쪽 그림의 S자 곡선이 그 확률을 만드는 곡선이에요. 수업 노트북 05의 내용이에요.</aside>
-<p class="cp-cover" style="left: 128px; color: rgba(246, 245, 241, 0.55);">© 2026 메모리즈(강태욱). 개인 학습 목적에 한해 볼 수 있어요.
-복제, 재배포, 상업적 이용, AI 학습용 수집은 허락이 필요해요.</p></section>
+<p class="cp-cover" style="left: 128px; color: rgba(246, 245, 241, 0.55);">© 2026 Woogi Kang (AX Engineer Roadmap) · MIT License
+저작권·라이선스 표시를 유지하면 자유롭게 복제·수정·배포·활용할 수 있어요.</p></section>
 <section id="toc" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
 <h2 style="position:absolute;left:96px;top:72px;font-size:64px;font-weight:700;line-height:1.15;color:#1D2330">오늘의 순서</h2>
 <div style="position:absolute;left:96px;top:230px;width:844px;height:160px;display:flex;flex-direction:row;align-items:center;gap:28px;border-bottom:2px solid #E1DED6"><p style="width:70px;font-size:72px;font-weight:900;color:#1E5FA8">1</p><x-icon name="Lightbulb" style="width:52px;height:52px;color:#1E5FA8"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1165,7 +1165,7 @@ model.predict_proba(new_scaled)[0, 1]        # 0.4837</p></div>
 <p style="position:absolute;left:96px;top:890px;width:1728px;font-size:30px;font-weight:700;line-height:1.5;color:#1D2330">predict_proba의 두 칸은 classes_ 순서예요. 1번 칸이 합격 확률이에요.</p>
 <aside>오늘 쓴 코드를 한 장에 모았어요. 정답을 True와 False로 만들고, 비율을 맞춰 나누고, 크기를 맞추고, 학습하고, 확률과 답을 꺼내고, 채점해요. 새 학생도 늘 scaler.transform을 거쳐요.</aside>
 </section>
-<p id="pl-cp">© 2026 메모리즈(강태욱) · 개인 학습용 · 무단 복제·배포 금지</p>
+<p id="pl-cp">© 2026 Woogi Kang · AX Engineer Roadmap · MIT License</p>
 </div>
 <button id="pl-hl" class="hint" aria-label="이전 쪽"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15,5 8,12 15,19"/></svg></button><button id="pl-hr" class="hint" aria-label="다음 쪽"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9,5 16,12 9,19"/></svg></button>
 <button id="pl-copy" data-tip="복사" aria-label="복사"><svg class="cp" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/></svg><svg class="ok" viewBox="0 0 24 24"><polyline points="5,12.5 10,17.5 19,7"/></svg></button>

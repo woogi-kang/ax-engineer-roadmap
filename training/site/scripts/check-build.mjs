@@ -167,7 +167,7 @@ console.log(`check-build: 챕터 ${cur.chapters.length}개, 번외 ${cur.extras.
 
 // 배포 파일만 집계해요. Git 이력과 빌드 캐시는 포함하지 않아요.
 const files = fs.readdirSync(OUT, { recursive: true, withFileTypes: true }).filter(file => file.isFile());
-const pdfBytes = Object.values(pdfs).reduce((sum, item) => sum + item.bytes, 0);
+const pdfBytes = Object.values(pdfs).reduce((sum, item) => sum + (item.bytes ?? 0), 0);
 let total = 0, largest = 0, largestPath = "";
 for (const file of files) {
   const fullPath = path.join(file.parentPath, file.name);

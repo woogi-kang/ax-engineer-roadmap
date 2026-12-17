@@ -8,6 +8,13 @@ from typing import Any
 from .db import WorkbenchDB
 from .skill_bridge import get_hwpx_tool
 
+APPROVER_ROLES = ("legal", "exec", "admin")
+REPORT_STATUS_SUFFIX: dict[str, str] = {
+    "DRAFT": "draft",
+    "APPROVED": "approved",
+    "REJECTED": "rejected",
+}
+
 
 def _render_report_hwpx(
     *,
@@ -71,7 +78,10 @@ def create_draft_report(
         hwpx_path=str(temp_path),
     )
 
-    final_path = output_dir / f"review_report_{report_id}_draft.hwpx"
+    final_path = (
+        output_dir.resolve()
+        / f"review_report_{int(report_id)}_{REPORT_STATUS_SUFFIX['DRAFT']}.hwpx"
+    )
     _render_report_hwpx(
         template_path=template_path,
         output_path=final_path,
@@ -108,17 +118,17 @@ def decide_report(
     report = db.get_report(report_id)
     if not report:
         raise KeyError(f"보고서를 찾을 수 없습니다: {report_id}")
-    if approver_role not in ("legal", "exec"):
+    if approver_role not in APPROVER_ROLES:
         raise PermissionError(
-            "보고서 최종 승인/반려는 'legal' 또는 'exec' 권한만 수행할 수 있습니다."
+            "보고서 최종 승인/반려는 'legal', 'exec' 또는 'admin' 권한만 수행할 수 있습니다."
         )
     normalized = decision.upper()
     if normalized not in ("APPROVED", "REJECTED"):
         raise ValueError("decision은 APPROVED 또는 REJECTED여야 합니다.")
 
     status_label = "승인 완료(최종본)" if normalized == "APPROVED" else "반려(재검토 필요)"
-    suffix = "approved" if normalized == "APPROVED" else "rejected"
-    out_path = output_dir / f"review_report_{report_id}_{suffix}.hwpx"
+    suffix = REPORT_STATUS_SUFFIX[normalized]
+    out_path = output_dir.resolve() / f"review_report_{int(report['id'])}_{suffix}.hwpx"
     _render_report_hwpx(
         template_path=template_path,
         output_path=out_path,
