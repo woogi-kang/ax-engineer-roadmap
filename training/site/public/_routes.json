@@ -1,5 +1,18 @@
 {
   "version": 1,
-  "include": ["/decks/*"],
-  "exclude": ["/decks/fonts/*"]
+  "include": ["/*"],
+  "exclude": [
+    "/_next/*",
+    "/img/*",
+    "/brand/*",
+    "/ax/covers/*",
+    "/decks/fonts/*",
+    "/engines/*",
+    "/practice/*",
+    "/apple-touch-icon.png",
+    "/favicon.ico",
+    "/favicon.svg",
+    "/og-default.png",
+    "/site.webmanifest"
+  ]
 }
