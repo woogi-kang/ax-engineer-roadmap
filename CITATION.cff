@@ -9,8 +9,8 @@ authors:
     alias: "woogi-kang"
 repository-code: "https://github.com/woogi-kang/ax-engineer-roadmap"
 url: "https://github.com/woogi-kang/ax-engineer-roadmap"
-version: "0.5.0"
-date-released: "2026-12-16"
+version: "0.6.0"
+date-released: "2026-12-17"
 license: MIT
 keywords:
   - "AI transformation"

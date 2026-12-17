@@ -40,6 +40,43 @@ function flowHtml(f: Flow) {
   const li = f.steps.map((lines, n) => `<li><span class="fl-n">${n + 1}</span><span class="fl-t">${lines.map((l, k) => (k ? `<small>${esc(l)}</small>` : `<b>${esc(l)}</b>`)).join("")}</span></li>`).join("");
   return `<div class="flowbox"><ol class="flow">${li}</ol>${f.loop ? `<p class="loop">↻ ${esc(f.loop)}</p>` : ""}</div>`;
 }
+function splitMermaidLine(plain: string): string[] {
+  const toks: string[] = [];
+  let i = 0;
+  let curStart = 0;
+  while (i < plain.length) {
+    let matchEnd = -1;
+    if (plain.startsWith("-->", i)) {
+      matchEnd = i + 3;
+      if (plain.startsWith('|"', matchEnd)) {
+        const close = plain.indexOf('"|', matchEnd + 2);
+        if (close !== -1) matchEnd = close + 2;
+      }
+    } else if (plain.startsWith("-.", i)) {
+      const q1 = plain.indexOf('"', i + 2);
+      if (q1 !== -1 && plain.slice(i + 2, q1).trim() === "") {
+        const q2 = plain.indexOf('"', q1 + 1);
+        if (q2 !== -1) {
+          let after = q2 + 1;
+          while (after < plain.length && /\s/.test(plain[after])) after++;
+          if (plain.startsWith(".->", after)) matchEnd = after + 3;
+        }
+      }
+    }
+    if (matchEnd !== -1) {
+      toks.push(plain.slice(curStart, i).trim());
+      toks.push(plain.slice(i, matchEnd));
+      i = matchEnd;
+      while (i < plain.length && /\s/.test(plain[i])) i++;
+      curStart = i;
+    } else {
+      i++;
+    }
+  }
+  toks.push(plain.slice(curStart).trim());
+  return toks;
+}
+
 /** 한 줄로 이어지는 mermaid flowchart만 그림으로 바꿔요. 갈래가 있으면 null */
 export function parseMermaid(src: string): Flow | null {
   const label: Record<string, string> = {};
@@ -49,7 +86,7 @@ export function parseMermaid(src: string): Flow | null {
     if (!line) continue;
     for (const m of line.matchAll(/(\w+)\["([^"]+)"\]/g)) label[m[1]] = m[2];
     const plain = line.replace(/\["[^"]+"\]/g, "");
-    const toks = plain.split(/\s*(-->(?:\|"[^"]*"\|)?|-\.\s*"[^"]*"\s*\.->)\s*/);
+    const toks = splitMermaidLine(plain);
     for (let k = 1; k + 1 < toks.length; k += 2) {
       const lbl = /"([^"]*)"/.exec(toks[k])?.[1];
       edges.push([toks[k - 1].trim(), toks[k + 1].trim(), lbl]);

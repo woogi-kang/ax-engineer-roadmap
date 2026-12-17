@@ -115,7 +115,7 @@ function apply(sc) {
   res.term.build = { cmd: 'npm run build', out: run('npm run build', PROJ) };
   const dist = path.join(PROJ, 'dist/assets');
   const css = fs.readFileSync(path.join(dist, fs.readdirSync(dist).find(f => f.endsWith('.css'))), 'utf8');
-  res.css = { bytes: css.length, has: Object.fromEntries(['.p-6', '.p-7', '.bg-amber-50', '.bg-amber-300', '.text-amber-900', '.text-red-600', '.hover\\:bg-amber-100'].map(c => [c.replace('\\', ''), css.includes(c + '{') || css.includes(c + ' {') || css.includes(c + ':')])) };
+  res.css = { bytes: css.length, has: Object.fromEntries(['.p-6', '.p-7', '.bg-amber-50', '.bg-amber-300', '.text-amber-900', '.text-red-600', '.hover\\:bg-amber-100'].map(c => [c.replaceAll('\\', ''), css.includes(c + '{') || css.includes(c + ' {') || css.includes(c + ':')])) };
   fs.writeFileSync(path.join(OUT, 'res.json'), JSON.stringify(res, null, 1));
   console.log('done');
 })();

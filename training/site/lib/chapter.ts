@@ -1,7 +1,20 @@
 // 챕터 README에서 학습 목표, 구성(파트와 쪽), 절을 꺼내요.
 import fs from "node:fs";
 import path from "node:path";
+import { parseFragment } from "parse5";
 import { ROOT } from "./content";
+
+function htmlText(fragment: string): string {
+  const out: string[] = [];
+  const walk = (node: { value?: string; childNodes?: unknown[] }) => {
+    if (typeof node.value === "string") out.push(node.value);
+    if (Array.isArray(node.childNodes)) {
+      for (const child of node.childNodes) walk(child as { value?: string; childNodes?: unknown[] });
+    }
+  };
+  walk(parseFragment(fragment) as { childNodes?: unknown[] });
+  return out.join("");
+}
 
 export type Part = { name: string; from: number; to: number; desc: string };
 
@@ -39,7 +52,7 @@ export function splitSections(html: string) {
   marks.forEach((m, n) => {
     const start = (m.index ?? 0) + m[0].length;
     const end = n + 1 < marks.length ? marks[n + 1].index : html.length;
-    out.push({ id: m[1], title: m[2].replace(/<[^>]+>/g, ""), html: html.slice(start, end) });
+    out.push({ id: m[1], title: htmlText(m[2]), html: html.slice(start, end) });
   });
   return out;
 }

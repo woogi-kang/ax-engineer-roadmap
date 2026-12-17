@@ -26,8 +26,10 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=
 let root = WWW;
 const srv = http.createServer((req, res) => {
   const p = decodeURIComponent(req.url.split('?')[0]);
-  const f = path.join(root, p === '/' ? 'index.html' : p);
-  if (!fs.existsSync(f)) { res.writeHead(404, 'Not Found', { 'Content-Type': 'text/plain' }); res.end('File not found'); return; }
+  const base = path.resolve(root);
+  const f = path.resolve(base, (p === '/' ? 'index.html' : p).replace(/^\/+/, ''));
+  if (!f.startsWith(base + path.sep)) { res.writeHead(403, 'Forbidden', { 'Content-Type': 'text/plain' }); res.end('Forbidden'); return; }
+  if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404, 'Not Found', { 'Content-Type': 'text/plain' }); res.end('File not found'); return; }
   res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream', 'Cache-Control': 'no-store' });
   res.end(fs.readFileSync(f));
 });

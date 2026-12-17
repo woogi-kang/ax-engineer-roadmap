@@ -1,6 +1,6 @@
 {
   "name": "@axroadmap/browser-practice-engines",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Zero-install browser and CLI practice engines for Python (Pyodide), PostgreSQL (PGlite with East-Asian psql formatting), and async JavaScript cells.",
   "license": "MIT",
   "type": "module",
