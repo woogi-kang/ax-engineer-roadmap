@@ -42,12 +42,32 @@ def now():
 
 
 # ---------- keep only the fields a query asks for (gh's GraphQL client refuses extra fields) ----------
-# A string with no closing quote runs to the end, so findall never rescans it (keeps this linear).
-TOK = re.compile(r'"(?:\\.|[^"\\])*(?:"|\\?\Z)|\.\.\.|[{}():,!=\[\]@]|\$?[A-Za-z_][A-Za-z0-9_]*|-?\d+(?:\.\d+)?', re.S)
+TOK = re.compile(r'\.\.\.|[{}():,!=\[\]@]|\$?[A-Za-z_][A-Za-z0-9_]*|-?\d+(?:\.\d+)?')
+
+
+def tokens(text):
+    """Split a GraphQL query. Strings are read by hand so a long or unclosed string stays linear."""
+    out, i, n = [], 0, len(text)
+    while i < n:
+        if text[i] == '"':
+            j = i + 1
+            while j < n and text[j] != '"':
+                j += 2 if text[j] == "\\" else 1
+            j = min(j + 1, n)
+            out.append(text[i:j])
+            i = j
+            continue
+        m = TOK.match(text, i)
+        if m:
+            out.append(m.group())
+            i = m.end()
+        else:
+            i += 1
+    return out
 
 
 def parse_query(text):
-    toks = TOK.findall(text)
+    toks = tokens(text)
     pos = [0]
 
     def peek():
