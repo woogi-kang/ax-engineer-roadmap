@@ -1,0 +1,18 @@
+<section id="cost" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#3F5873">4. 비교</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:52px;font-weight:700;line-height:1.2;color:#1D2330">지켜보기는 바뀐 문서만 읽기로 세요</h2>
+<p style="position:absolute;left:96px;top:210px;width:1728px;white-space:normal;word-break:keep-all;font-family:'Noto Sans KR', Arial, sans-serif;font-size:28px;font-weight:700;line-height:1.45;color:#5A3BB8">Firebase 요금 문서: 결과에 문서가 추가되거나 바뀔 때마다 읽기 1번</p>
+<p style="position:absolute;left:96px;top:270px;width:1728px;white-space:normal;word-break:keep-all;font-family:'Noto Sans KR', Arial, sans-serif;font-size:28px;font-weight:700;line-height:1.45;color:#5A3BB8">Spark 무료 한도: 하루 읽기 5만 번</p>
+<p data-build-in="fade order 1" style="position:absolute;left:96px;top:400px;font-size:34px;font-weight:900;color:#A33131">5초마다 받기</p>
+<p data-build-in="fade order 1" style="position:absolute;left:96px;top:456px;font-size:28px;color:#4A5262">12번 × 60분 × 10시간 × 주문 30개</p>
+<p data-build-in="count order 1" data-ms="1200" style="position:absolute;left:1100px;top:406px;width:560px;text-align:right;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:80px;font-weight:900;color:#A33131">216,000</p>
+<p data-build-in="fade order 1" style="position:absolute;left:1680px;top:444px;font-size:28px;font-weight:700;color:#4A5262">번/일</p>
+<p data-build-in="fade order 2" style="position:absolute;left:96px;top:600px;font-size:34px;font-weight:900;color:#1F8A4C">onSnapshot</p>
+<p data-build-in="fade order 2" style="position:absolute;left:96px;top:656px;font-size:28px;color:#4A5262">처음 30개 + 새 주문 30 + 완료 30</p>
+<p data-build-in="count order 2" data-ms="1200" style="position:absolute;left:1100px;top:606px;width:560px;text-align:right;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:80px;font-weight:900;color:#1F8A4C">90</p>
+<p data-build-in="fade order 2" style="position:absolute;left:1680px;top:644px;font-size:28px;font-weight:700;color:#4A5262">번/일</p>
+<div data-build-in="fade order 2" style="position:absolute;left:96px;top:580px;width:1728px;height:2px;background:#E1DED6"></div>
+<p data-build-in="fade order 3" style="position:absolute;left:96px;top:840px;width:1728px;font-size:26px;line-height:1.5;color:#4A5262;word-break:keep-all">관리자 화면 하나를 10시간 열어 둔 하루를 어림한 계산이에요. 리스너가 30분 넘게 끊겼다 다시 붙으면 새 쿼리로 다시 세요.</p>
+<div id="why" style="position:absolute;left:96px;top:976px;max-width:1480px;height:60px;box-sizing:border-box;display:flex;flex-direction:row;align-items:center;gap:18px;padding:0 26px;border-radius:12px;background:#EAF6FA;border:2px solid #A9D7E6"><p style="flex:none;font-size:24px;font-weight:900;color:#3F5873;white-space:nowrap">왜 이렇게 쓰나요?</p><p style="font-size:24px;line-height:1.3;color:#1D2330;white-space:nowrap">읽기 횟수는 Firestore 사용량에서 봐요. 6파트에서 콘솔 자리를 봐요.</p></div>
+<aside>요금도 봐요. Firebase 요금 문서에 따르면 리스너는 결과에 문서가 추가되거나 바뀔 때마다 읽기 1번으로 세요. 처음 붙을 때는 결과의 문서 수만큼 세요. Spark 요금제의 무료 한도는 하루 읽기 5만 번이에요. 관리자 화면 하나를 10시간 열어 두고 주문이 30개인 하루를 어림해 봤어요. 5초마다 받으면 요청마다 서버가 주문 30개를 모두 읽으니 1분에 12번, 10시간이면 21만 6천 번이에요. 무료 한도의 4배가 넘어요. onSnapshot은 처음 30개, 새 주문 30번, 완료로 바꾸기 30번을 합쳐 90번이에요. 이 숫자는 재 본 값이 아니라 요금 문서의 규칙으로 한 계산이에요. 오프라인 저장을 켠 리스너가 30분 넘게 끊겼다 다시 붙으면 새 쿼리로 처음부터 다시 센다는 것도 문서에 있어요.</aside>
+</section>

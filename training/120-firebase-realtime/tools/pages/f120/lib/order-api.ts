@@ -1,0 +1,16 @@
+import type { Order, OrderStatus } from "@/data/orders";
+
+export async function patchOrderStatus(
+  id: number,
+  status: OrderStatus,
+): Promise<Order> {
+  const res = await fetch(`/api/orders/${id}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ status }),
+  });
+  if (!res.ok) {
+    throw new Error(`주문 상태 변경 오류: ${res.status}`);
+  }
+  return res.json();
+}
