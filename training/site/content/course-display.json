@@ -83,6 +83,10 @@
         {
           "stage": 11,
           "logo": "supabase"
+        },
+        {
+          "stage": 12,
+          "logo": "firebase"
         }
       ]
     }
@@ -292,6 +296,10 @@
     "113-supabase-intro": "next-cafe 프로젝트를 만들고 연결 값을 정리해요",
     "114-supabase-database": "메뉴를 Postgres 표로 옮기고 pg로 읽고 써요",
     "115-supabase-auth": "로그인한 손님이 자기 주문만 보게 해요",
-    "116-supabase-storage": "메뉴 사진과 영수증을 Storage 버킷에 올리고 열어요"
+    "116-supabase-storage": "메뉴 사진과 영수증을 Storage 버킷에 올리고 열어요",
+    "117-firebase-intro": "에뮬레이터로 Firestore에 첫 문서를 쓰고 규칙으로 지켜요",
+    "118-firebase-firestore": "메뉴를 Firestore로 옮기고 서버의 Admin SDK로 읽고 써요",
+    "119-firebase-auth": "로그인한 손님이 자기 주문만 읽게 보안 규칙으로 막아요",
+    "120-firebase-realtime": "주문 현황을 onSnapshot으로 실시간으로 바꾸고 관리자 표시를 붙여요"
   }
 }

@@ -1,0 +1,260 @@
+{
+ "claim-token": "# 1. 가입한 직원 계정 staff@example.com\n토큰의 admin: undefined\n내 주문만(where userId): 주문 0개를 받았어요\n모든 주문(orderBy id): 오류 콜백: permission-denied · \nProperty userId is undefined on object. for 'list' @ L18\n# 2. make-admin.mjs staff@example.com\nstaff@example.com 계정을 관리자로 표시했어요 (uid: 07asE95wtRTAlv0kiCenC9jn6p6h)\n다시 로그인해야 새 표시가 토큰에 들어가요\n토큰의 admin: undefined\n모든 주문(orderBy id): 오류 콜백: permission-denied · \nProperty userId is undefined on object. for 'list' @ L18\n# 3. getIdToken(true)로 토큰을 새로 받은 뒤\n토큰의 admin: true\n모든 주문(orderBy id): 주문 2개를 받았어요",
+ "count-count": {
+  "before": 6,
+  "after": 1,
+  "touch": "2번 주문을 완료(으)로 바꿨어요",
+  "msgs": [
+   336,
+   2227,
+   3872,
+   5506,
+   7106,
+   8718,
+   11493
+  ]
+ },
+ "count-leak": {
+  "before": 12,
+  "after": 12,
+  "touch": "2번 주문을 준비 중(으)로 바꿨어요",
+  "msgs": [
+   329,
+   329,
+   2085,
+   2085,
+   3727,
+   3727,
+   5360,
+   5360,
+   6935,
+   6935,
+   8519,
+   8519,
+   11368,
+   11368,
+   11372,
+   11374,
+   11374,
+   11374,
+   11374,
+   11374,
+   11374,
+   11374,
+   11374,
+   11374
+  ]
+ },
+ "curl119": "$ curl -s -o /dev/null -w '%{http_code}\\n' localhost:3000/api/orders\n200\n$ curl -s localhost:3000/api/orders | jq -c '.[] | {id, customer, total, status}'\n{\"id\":1,\"customer\":\"a@example.com\",\"total\":9000,\"status\":\"완료\"}\n{\"id\":2,\"customer\":\"a@example.com\",\"total\":5500,\"status\":\"준비 중\"}",
+ "curl120": "$ curl -s -o /dev/null -w '%{http_code}\\n' localhost:3000/api/orders\n405",
+ "f119-get-orders": "200\n[{\"id\":1,\"userId\":\"69gwWZUU9fTBoOkW2zaZzMY2RxGF\",\"customer\":\"a@example.com\",\"items\":[{\"menuId\":1,\"name\":\"아메리카노\",\"price\":4500,\"qty\":2}],\"total\":9000,\"createdAt\":\"2026-12-17T06:29:46.325Z\",\"status\":\"완료\"},{\"id\":2,\"userId\":\"69gwWZUU9fTBoOkW2zaZzMY2RxGF\",\"customer\":\"a@example.com\",\"items\":[{\"menuId\":3,\"name\":\"모카\",\"price\":5500,\"qty\":1}],\"total\":5500,\"status\":\"준비 중\",\"createdAt\":\"2026-12-17T06:30:07.039Z\"}]",
+ "f120": {
+  "before": {
+   "status": 403,
+   "text": "관리자만 볼 수 있어요"
+  },
+  "makeAdmin": {
+   "out": "owner@example.com 계정을 관리자로 표시했어요 (uid: 2SxvVtaCaSmqwrVTHFyuZAtYfCbL)\n다시 로그인해야 새 표시가 토큰에 들어가요",
+   "err": ""
+  },
+  "again": {
+   "status": 403,
+   "text": "관리자만 볼 수 있어요"
+  },
+  "relogin": {
+   "status": 200
+  },
+  "o1": {
+   "id": 1,
+   "msg": "1번 주문을 받았어요",
+   "t": 1797489173177,
+   "tDone": 1797489173646,
+   "adminSeenMs": 27
+  },
+  "o2": {
+   "id": 2,
+   "msg": "2번 주문을 받았어요",
+   "t": 1797489175826,
+   "tDone": 1797489176196,
+   "adminSeenMs": 13
+  },
+  "done": {
+   "adminMs": 2183,
+   "customerMs": 2188
+  },
+  "myRows": [
+   "2번 모카 1잔 · 5500원 · 준비 중",
+   "1번 아메리카노 2잔 · 9000원 · 완료"
+  ],
+  "adminRows": [
+   "2번\na@example.com 님 · 5500원\n완료로 바꾸기",
+   "1번\na@example.com 님 · 9000원\n완료"
+  ],
+  "aAdmin": {
+   "status": 403,
+   "text": "관리자만 볼 수 있어요"
+  },
+  "aPatch": {
+   "status": 403,
+   "body": "{\"error\":\"관리자만 할 수 있어요\"}"
+  },
+  "anonPatch": {
+   "status": 403,
+   "body": "{\"error\":\"관리자만 할 수 있어요\"}"
+  },
+  "get": {
+   "status": 405,
+   "body": ""
+  },
+  "anonAdmin": {
+   "status": 307,
+   "location": "/login"
+  },
+  "options": [
+   [
+    "/images/americano.jpg",
+    "아메리카노 사진"
+   ],
+   [
+    "/images/latte.jpg",
+    "라떼 사진"
+   ],
+   [
+    "/images/mocha.jpg",
+    "모카 사진"
+   ],
+   [
+    "/images/greentea.jpg",
+    "녹차 사진"
+   ],
+   [
+    "/images/new.jpg",
+    "새 메뉴 사진"
+   ]
+  ],
+  "added": [
+   "바닐라 라떼 메뉴를 추가했어요"
+  ],
+  "bad": [
+   "사진을 골라 주세요",
+   "입력한 내용을 확인해 주세요"
+  ]
+ },
+ "mini": {
+  "lines": [
+   {
+    "at": 270,
+    "l": "1번째 알림: 아메리카노 4500원"
+   },
+   {
+    "at": 2331,
+    "l": "2번째 알림: 아메리카노 4800원"
+   },
+   {
+    "at": 5223,
+    "l": "3번째 알림: 아메리카노 5000원"
+   },
+   {
+    "at": 5223,
+    "l": "구독을 끊었어요"
+   }
+  ],
+  "changes": [
+   {
+    "start": 1809,
+    "end": 2346,
+    "price": 4800,
+    "out": "1번 메뉴를 4800원으로 바꿨어요",
+    "err": "The `credentials` option is deprecated. Please use the `auth` object constructor instead. For more details, see https://cloud.google.com/docs/authentication/external/externally-sourced-credentials."
+   },
+   {
+    "start": 4846,
+    "end": 5236,
+    "price": 5000,
+    "out": "1번 메뉴를 5000원으로 바꿨어요",
+    "err": "The `credentials` option is deprecated. Please use the `auth` object constructor instead. For more details, see https://cloud.google.com/docs/authentication/external/externally-sourced-credentials."
+   },
+   {
+    "start": 7738,
+    "end": 8064,
+    "price": 5200,
+    "out": "1번 메뉴를 5200원으로 바꿨어요",
+    "err": "The `credentials` option is deprecated. Please use the `auth` object constructor instead. For more details, see https://cloud.google.com/docs/authentication/external/externally-sourced-credentials."
+   }
+  ]
+ },
+ "nofilter": "Property userId is undefined on object. for 'list' @ L18",
+ "poll119": {
+  "reqs": [
+   4305,
+   10245,
+   15310,
+   20352,
+   25396,
+   30499,
+   35563,
+   40642,
+   45735,
+   50769,
+   55821,
+   60861,
+   65930,
+   71299,
+   76367,
+   81479,
+   86560
+  ],
+  "inMinute": 11,
+  "delays": [
+   {
+    "id": 3,
+    "ms": 4370
+   },
+   {
+    "id": 4,
+    "ms": 4535
+   },
+   {
+    "id": 5,
+    "ms": 969
+   }
+  ]
+ },
+ "why119": {
+  "o1": {
+   "id": 1,
+   "msg": "1번 주문을 받았어요",
+   "t": 1797488985869,
+   "tDone": 1797488986824
+  },
+  "o2": {
+   "id": 2,
+   "msg": "2번 주문을 받았어요",
+   "t": 1797489006770,
+   "tDone": 1797489007151
+  },
+  "adminMs": 2138,
+  "still": "1번 아메리카노 2잔 · 9000원 · 준비 중",
+  "after": "1번 아메리카노 2잔 · 9000원 · 완료",
+  "adminRows": [
+   "1번\na@example.com 님 · 9000원\n완료"
+  ],
+  "adminRows2": [
+   "1번\na@example.com 님 · 9000원\n완료",
+   "2번\na@example.com 님 · 5500원\n완료로 바꾸기"
+  ]
+ },
+ "poll119-gets": [
+  "GET /api/orders 200 in 85ms (next.js: 50ms, application-code: 35ms)",
+  "GET /api/orders 200 in 50ms (next.js: 4ms, application-code: 47ms)",
+  "GET /api/orders 200 in 32ms (next.js: 2.0ms, application-code: 30ms)",
+  "GET /api/orders 200 in 32ms (next.js: 2ms, application-code: 29ms)",
+  "GET /api/orders 200 in 65ms (next.js: 3ms, application-code: 62ms)",
+  "GET /api/orders 200 in 54ms (next.js: 10ms, application-code: 45ms)",
+  "GET /api/orders 200 in 56ms (next.js: 6ms, application-code: 50ms)",
+  "GET /api/orders 200 in 72ms (next.js: 3ms, application-code: 69ms)",
+  "GET /api/orders 200 in 22ms (next.js: 2ms, application-code: 20ms)",
+  "GET /api/orders 200 in 37ms (next.js: 3ms, application-code: 34ms)",
+  "GET /api/orders 200 in 28ms (next.js: 1.9ms, application-code: 26ms)"
+ ]
+}
