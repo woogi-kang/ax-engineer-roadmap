@@ -291,7 +291,7 @@ export function renderReadmeBlock(data, months, language, linkPrefix = "") {
         "|---|---|---|",
         ...rows,
         "",
-        `재게시와 프로젝트 공고가 섞여 있어 고유 채용 수는 아닙니다. 목록은 매달 갱신합니다. 공고별 책임과 요건은 [공고로 보는 AX 직무 해설](${signals})에서 볼 수 있습니다. [${monthName(data.month, "ko")} 전체 목록](${base}/${data.month}.md) · [수집 기준](${base}/README.md)${archive ? ` · 지난 목록: ${archive}` : ""}`,
+        `재게시와 프로젝트 공고가 섞여 있어 고유 채용 수는 아니며, 수집일(${data.checked_at}) 기준 스냅샷이므로 이후 마감된 공고가 포함될 수 있습니다. 목록은 매달 갱신합니다. 공고별 책임과 요건은 [공고로 보는 AX 직무 해설](${signals})에서 볼 수 있습니다. [${monthName(data.month, "ko")} 전체 목록](${base}/${data.month}.md) · [수집 기준](${base}/README.md)${archive ? ` · 지난 목록: ${archive}` : ""}`,
       ]
     : [
         `**Monthly hiring snapshot (${monthName(data.month, "en")})**: ${p.length} Korean AX, AI Agent, and FDE postings that opened between ${data.window.from} and ${data.window.to}, collected from ${collected}. As of ${data.checked_at}, ${open} were open and ${closed} closed.`,
@@ -300,7 +300,7 @@ export function renderReadmeBlock(data, months, language, linkPrefix = "") {
         "|---|---|---|",
         ...rows,
         "",
-        `Reposts and project postings are mixed in, so these are not unique vacancies. The list is updated monthly. For per-posting responsibilities and requirements, see [AX roles explained through job postings](${signals}). [Full ${monthName(data.month, "en")} list](${base}/${data.month}.md) · [Collection criteria](${base}/README.md)${archive ? ` · Archive: ${archive}` : ""}`,
+        `Reposts and project postings are mixed in, so these are not unique vacancies; counts reflect the ${data.checked_at} snapshot and individual deadlines close afterward. The list is updated monthly. For per-posting responsibilities and requirements, see [AX roles explained through job postings](${signals}). [Full ${monthName(data.month, "en")} list](${base}/${data.month}.md) · [Collection criteria](${base}/README.md)${archive ? ` · Archive: ${archive}` : ""}`,
       ];
   return [readmeMarkers[0], ...lines, readmeMarkers[1]].join("\n");
 }

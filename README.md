@@ -15,7 +15,7 @@
 An **AX Engineer** identifies work AI can help with, integrates it into existing systems, and evaluates the results. The engineer and the process owner decide which steps to automate and where people need to make decisions. AX stands for AI Transformation. Titles and responsibilities vary by organization.
 
 This open-source repository serves **two audiences working together on AI Transformation**:
-- **Junior & Senior Developers** moving into AX Engineering — with a 5-step engineering roadmap, **10 runnable Python code labs (`labs/`, 105 tests, zero external runtime dependencies)**, **Korean AX skills & DocOps capstone (`skills/`, `capstone/`, 29 tests)**, and P1–P5 verification criteria.
+- **Junior & Senior Developers** moving into AX Engineering — with a 5-step engineering roadmap, **10 runnable Python code labs (`labs/`, 105 tests, zero external runtime dependencies)**, **Korean AX skills & DocOps capstone (`skills/`, `capstone/`, 33 tests)**, and P1–P5 verification criteria.
 - **Business Practitioners & Non-Developers** driving AX inside their organizations — with a zero-install browser learning platform ([axroadmap.com](https://axroadmap.com/) powered by Pyodide & PGlite), workflow redesign templates, approval/governance frameworks, and 56 documented public & failure cases.
 
 ## Choose Your Track
@@ -29,7 +29,7 @@ This open-source repository serves **two audiences working together on AI Transf
 
 ## 60-Second Quickstart (No API Keys Required)
 
-Run all 10 Python engineering labs (105 tests), the Korean AX skills and DocOps capstone suite (29 tests), the synthetic VOC classification pipeline, or the standalone browser-engine smoke test right from the repository root:
+Run all 10 Python engineering labs (105 tests), the Korean AX skills and DocOps capstone suite (33 tests), the synthetic VOC classification pipeline, or the standalone browser-engine test suite right from the repository root:
 
 ```bash
 # 1) Run all 10 AX Desk Python labs (Python 3.11+ stdlib + pytest only)
@@ -41,9 +41,18 @@ pytest skills/tests capstone/tests
 # 3) Reproduce the synthetic customer-feedback (VOC) pipeline (16 messages, stdlib only)
 python3 case-studies/beauty-d2c-voc/pipeline/run_pipeline.py --verify-committed
 
-# 4) Run the standalone practice-engine smoke test (Node.js 26)
+# 4) Run the standalone practice-engine test suite (Node.js 22+, 9 tests)
 node --test training/site/engines/smoke.test.mjs
 ```
+
+### Open-Source Software Modules (All MIT)
+
+| Module | Location | What it provides | Verification |
+| --- | --- | --- | --- |
+| **`@axroadmap/browser-practice-engines`** | [training/site/engines/](training/site/engines/README.md) | Reusable Web Worker + Node.js runners for Python (Pyodide), PostgreSQL (PGlite with Korean-aligned `psql` output), and async JS cells | `node --test training/site/engines/smoke.test.mjs` |
+| **`ax-desk-labs`** | [labs/](labs/README.md) | 10 zero-dependency Python AX engineering labs (`v0.1`→`v1.0`: Eval Gate, Hybrid RAG + ACL, MCP Tool Guard, Durable HITL, AI Gateway, OTLP LLMOps) | `cd labs && pytest` |
+| **`ax-kr-skills`** | [skills/](en/skills/README.md) | Reusable OWPML/HWPX parser & generator (`hwpx-kit`) + Korean public Open API connectors (`kr-public-api`: G2B, NTS, Law, Bizinfo) | `pytest skills/tests` |
+| **`ax-docops-workbench`** | [capstone/](en/capstone/README.md) | FastAPI reference AX DocOps service with BM25/TF-IDF pre-retrieval ACL, multi-clause policy review, HITL HWPX reports, and `Dockerfile` | `pytest capstone/tests` |
 
 ### Classify customer feedback
 
@@ -73,7 +82,7 @@ This repository helps developers preparing for AX engineering and practitioners 
 |---|---|---|
 | Market observation | [AX roles explained through job postings](en/research/hiring-signals.md) · [Monthly hiring snapshot](en/research/hiring-monthly/README.md) · [Public cases](en/research/public-ax-cases.md) · [Failure and stop cases](en/research/ax-failure-cases.md) | Data organized so that experience, technology, and competency requirements in postings can be counted |
 | Competency map | [Role model](en/roadmap/role-model.md) · [Competency framework](en/roadmap/competency-map.md) · [Seven technical foundations](en/technical-foundations/README.md) | Competency weights confirmed with posting data, and learning resources for each area |
-| Practice kit | [AX Desk 10-stage Python labs (105 tests)](labs/README.md) · [Korean AX Skills & DocOps Capstone (29 tests)](en/capstone/README.md) · [P1–P5 exit criteria](en/projects/README.md) · [Workflow cases](en/case-studies/README.md) · [Runnable synthetic VOC example](en/case-studies/beauty-d2c-voc/README.md) | Standalone repository starter templates for individual P1–P5 projects |
+| Practice kit | [AX Desk 10-stage Python labs (105 tests)](labs/README.md) · [Korean AX Skills & DocOps Capstone (33 tests)](en/capstone/README.md) · [P1–P5 exit criteria](en/projects/README.md) · [Workflow cases](en/case-studies/README.md) · [Runnable synthetic VOC example](en/case-studies/beauty-d2c-voc/README.md) | Standalone repository starter templates for individual P1–P5 projects |
 
 The five roadmap steps below follow these three in learning order.
 
@@ -110,7 +119,7 @@ Every route begins with P1. Prior experience does not waive the exit criteria fo
 | Web, backend, or data development experience | [Entry route 2](en/learning-paths/entry-routes.md#2-existing-developers-moving-into-ax-work) → [AX Engineer path](en/tracks/ax-builder.md) · [AX Desk Labs](labs/README.md) | A synthetic request-classification service with evaluation, approval, and security tests |
 | Strong domain knowledge, limited development experience | [Entry route 3](en/learning-paths/entry-routes.md#3-people-with-domain-expertise) → [Business practitioner guide](en/tracks/business-practitioner.md) | A review table of missing evidence for synthetic expense requests |
 | Terms such as API, RAG, and MCP are unfamiliar | [Non-developer glossary](en/start-here/non-developer-glossary.md) | Understanding what API, RAG, and MCP look like in daily work |
-| I want to run code first | [AX Desk 10-stage Labs](labs/README.md) · [Synthetic VOC runbook](en/case-studies/beauty-d2c-voc/RUNBOOK.md) | 105 passing lab tests, 29 skills/capstone tests, and reproduced VOC output (no external account or API needed) |
+| I want to run code first | [AX Desk 10-stage Labs](labs/README.md) · [Synthetic VOC runbook](en/case-studies/beauty-d2c-voc/RUNBOOK.md) | 105 passing lab tests, 33 skills/capstone tests, and reproduced VOC output (no external account or API needed) |
 
 If you are unsure which decisions you will actually own, regardless of title, start with the [persona selector](en/start-here/persona-selector.md).
 
@@ -149,7 +158,7 @@ Learn the responsibilities of an AX Engineer and how role scope differs between 
 | AI Agent | 54 | 54 |
 | FDE | 20 | 20 |
 
-Reposts and project postings are mixed in, so these are not unique vacancies. The list is updated monthly. For per-posting responsibilities and requirements, see [AX roles explained through job postings](en/research/hiring-signals.md). [Full November 2026 list](en/research/hiring-monthly/2026-11.md) · [Collection criteria](en/research/hiring-monthly/README.md) · Archive: [October 2026](en/research/hiring-monthly/2026-10.md)
+Reposts and project postings are mixed in, so these are not unique vacancies; counts reflect the 2026-11-27 snapshot and individual deadlines close afterward. The list is updated monthly. For per-posting responsibilities and requirements, see [AX roles explained through job postings](en/research/hiring-signals.md). [Full November 2026 list](en/research/hiring-monthly/2026-11.md) · [Collection criteria](en/research/hiring-monthly/README.md) · Archive: [October 2026](en/research/hiring-monthly/2026-10.md)
 <!-- hiring-monthly:end -->
 
 The [supplemental hiring records](research/hiring-additions.json) cover 85 postings checked from 2026-11-27 through 2026-12-14. Some are overseas or lack an application start date, so the monthly counts stay separate.

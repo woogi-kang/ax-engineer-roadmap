@@ -1,10 +1,13 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
+import { validateSchemaValue } from "./check-public-cases.mjs";
 
 const research = new URL("../research/", import.meta.url);
 const read = (name) => JSON.parse(fs.readFileSync(new URL(name, research), "utf8"));
-const { as_of, postings, held, excluded, annotations } = read("hiring-additions.json");
+const additionsDoc = read("hiring-additions.json");
+const additionsSchema = read("hiring-additions.schema.json");
+const { as_of, postings, held, excluded, annotations } = additionsDoc;
 const additions = [...postings, ...held, ...excluded];
 const monthly = fs.readdirSync(new URL("hiring-monthly/", research))
   .filter((file) => /^\d{4}-\d{2}\.json$/.test(file))
@@ -12,6 +15,10 @@ const monthly = fs.readdirSync(new URL("hiring-monthly/", research))
 const signals = read("hiring-signals.json").postings;
 const key = (p) => `${p.platform}:${p.platform_id}`;
 const followUps = Object.values(annotations).map((a) => a.follow_up).filter(Boolean);
+
+test("hiring-additions.json conforms to hiring-additions.schema.json", () => {
+  assert.deepEqual(validateSchemaValue(additionsDoc, additionsSchema, "hiring-additions"), []);
+});
 
 test("each monthly and signal overlap has one matching alias", () => {
   const known = new Set([...monthly, ...signals].map((p) => p.id));

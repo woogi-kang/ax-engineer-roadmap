@@ -41,6 +41,6 @@ Full English instructions live in [en/AGENTS.md](en/AGENTS.md). Key rules for ag
 - **Verification commands**:
   - Docs, links, research registries, case boundaries, README rendering, and VOC Python tests: `npm run validate`
   - 10-stage AX Desk Python labs (105 tests): `cd labs && pytest`
-  - Korean AX skills & capstone workbench tests (29 tests): `pytest skills/tests capstone/tests`
+  - Korean AX skills & capstone workbench tests (33 tests): `pytest skills/tests capstone/tests`
   - Browser practice engine smoke test (Node.js 26): `node --test training/site/engines/smoke.test.mjs`
   - Learning site TypeScript check: `cd training/site && npm run typecheck`

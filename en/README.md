@@ -127,7 +127,7 @@ Learn the responsibilities of an AX Engineer and how role scope differs between 
 | AI Agent | 54 | 54 |
 | FDE | 20 | 20 |
 
-Reposts and project postings are mixed in, so these are not unique vacancies. The list is updated monthly. For per-posting responsibilities and requirements, see [AX roles explained through job postings](research/hiring-signals.md). [Full November 2026 list](research/hiring-monthly/2026-11.md) · [Collection criteria](research/hiring-monthly/README.md) · Archive: [October 2026](research/hiring-monthly/2026-10.md)
+Reposts and project postings are mixed in, so these are not unique vacancies; counts reflect the 2026-11-27 snapshot and individual deadlines close afterward. The list is updated monthly. For per-posting responsibilities and requirements, see [AX roles explained through job postings](research/hiring-signals.md). [Full November 2026 list](research/hiring-monthly/2026-11.md) · [Collection criteria](research/hiring-monthly/README.md) · Archive: [October 2026](research/hiring-monthly/2026-10.md)
 <!-- hiring-monthly:end -->
 
 The [supplemental hiring records](../research/hiring-additions.json) cover 85 postings checked from 2026-11-27 through 2026-12-14. Some are overseas or lack an application start date, so the monthly counts stay separate.
@@ -206,7 +206,7 @@ Write one line for why this inquiry needs further review and one for what the re
 
 ## Build the learning site
 
-With Node.js 26, run `node --test training/site/engines/smoke.test.mjs` from the repository root to check cell order and output formatting without course data or third-party packages.
+With Node.js 22+, run `node --test training/site/engines/smoke.test.mjs` from the repository root to verify the standalone MIT [`@axroadmap/browser-practice-engines`](../training/site/engines/README.md) suite (Pyodide/PGlite/JS cores, cell chains, and `psql` formatting) without course data or third-party packages.
 
 For the [full site](../training/site/README.md), use Node.js 26, npm and Python 3.11. The build reads the roadmap from this checkout and verifies exercises using Pyodide and PGlite. The first build downloads dependencies. On macOS or Linux, run these commands from the repository root.
 

@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Supplemental AX Hiring Additions Registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["source", "as_of", "postings", "held", "excluded", "annotations"],
+  "properties": {
+    "source": { "type": "string", "minLength": 1 },
+    "as_of": { "type": "string", "format": "date" },
+    "postings": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/posting" }
+    },
+    "held": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/heldRecord" }
+    },
+    "excluded": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/excludedRecord" }
+    },
+    "annotations": {
+      "type": "object"
+    }
+  },
+  "$defs": {
+    "posting": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "company", "checked_at", "status", "role_type"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^\\S+:\\S+$" },
+        "organization_id": { "type": "string", "minLength": 1 },
+        "company": { "type": "string", "minLength": 1 },
+        "title_original": { "type": "string", "minLength": 1 },
+        "location": { "type": "string" },
+        "employment": { "type": "string" },
+        "experience": { "type": "string" },
+        "level": { "type": "string" },
+        "family": { "type": "string" },
+        "relevance": { "type": "string" },
+        "deadline": { "type": "string" },
+        "published_at": { "type": "string", "format": "date" },
+        "checked_at": { "type": "string", "format": "date" },
+        "evidence": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "format": "uri" },
+        "cross_sources": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "note": { "type": "string" },
+        "status": { "type": "string", "enum": ["application", "unknown", "closed"] },
+        "role_type": { "type": "string", "enum": ["ax", "ai-agent", "fde", "other"] }
+      }
+    },
+    "heldRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "company", "checked_at", "note"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^\\S+:\\S+$" },
+        "organization_id": { "type": "string", "minLength": 1 },
+        "company": { "type": "string", "minLength": 1 },
+        "title_original": { "type": "string", "minLength": 1 },
+        "location": { "type": "string" },
+        "employment": { "type": "string" },
+        "experience": { "type": "string" },
+        "level": { "type": "string" },
+        "family": { "type": "string" },
+        "relevance": { "type": "string" },
+        "deadline": { "type": "string" },
+        "published_at": { "type": "string", "format": "date" },
+        "checked_at": { "type": "string", "format": "date" },
+        "evidence": { "type": "string" },
+        "url": { "type": "string", "format": "uri" },
+        "cross_sources": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "note": { "type": "string", "minLength": 1 }
+      }
+    },
+    "excludedRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "company", "checked_at", "note"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^\\S+:\\S+$" },
+        "company": { "type": "string", "minLength": 1 },
+        "checked_at": { "type": "string", "format": "date" },
+        "evidence": { "type": "string" },
+        "url": { "type": "string", "format": "uri" },
+        "note": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

@@ -47,7 +47,7 @@ export default function Ax() {
         <a className="ax-pillar-card" href="#projects">
           <span className="ax-pillar-tag"><PlayCircle aria-hidden />PART 2 · 실무 · 실습</span>
           <strong>브라우저 실습 &amp; 코드 랩</strong>
-          <p>이론에서 배운 개념을 코드 없이 브라우저 시뮬레이터로 연습하고, 개발자는 GitHub 코드 랩(<code>labs/</code> · 105 tests)과 <code>skills/</code>·<code>capstone/</code>(29 tests)로 직접 구현해요.</p>
+          <p>이론에서 배운 개념을 코드 없이 브라우저 시뮬레이터로 연습하고, 개발자는 GitHub 코드 랩(<code>labs/</code> · 105 tests)과 <code>skills/</code>·<code>capstone/</code>(33 tests)로 직접 구현해요.</p>
         </a>
       </div>
 
