@@ -5,7 +5,7 @@
     "at": "2026-11-12T00:00:00Z"
   },
   "lists": "css",
-  "title": "nginx 기초 (웹 서버와 리버스 프록시)",
+  "title": "웹 서버와 리버스 프록시 (nginx)",
   "order": [
     "cover",
     "toc",

@@ -1,12 +1,12 @@
-# 102 · Next.js 9: 이미지, 폰트, 환경 변수
+# Next.js 9강 · 이미지, 폰트, 환경 변수
 
-> 56에서는 `img` 태그로 사진을 넣었고, 60에서는 `link`와 `font-family`로 글꼴을 입혔어요. 92와 99에서는 파이썬 서버 주소 `http://localhost:8000`을 코드에 바로 적었어요. Next.js에서 그대로 쓰면 큰 사진이 늦게 와서 글자를 밀어내고, 손님 브라우저가 구글에 글꼴을 물으러 가고, 컴퓨터마다 주소를 코드에서 고쳐야 해요. 이 챕터는 `next/image`의 `Image`로 사진 자리를 미리 잡고 줄여 보내기, `next/font`로 글꼴을 우리 서버에서 주기, `.env.local`에 주소를 두고 `process.env`로 읽기를 차례로 봐요. 실습은 95에서 만든 `~/next-cafe`와 92의 `~/cafe-server`를 같이 켜고 해요.
+> HTML과 CSS 3강에서는 `img` 태그로 사진을 넣었고, HTML과 CSS 7강에서는 `link`와 `font-family`로 글꼴을 입혔어요. React 13강과 Next.js 6강에서는 파이썬 서버 주소 `http://localhost:8000`을 코드에 바로 적었어요. Next.js에서 그대로 쓰면 큰 사진이 늦게 와서 글자를 밀어내고, 손님 브라우저가 구글에 글꼴을 물으러 가고, 컴퓨터마다 주소를 코드에서 고쳐야 해요. 이 챕터는 `next/image`의 `Image`로 사진 자리를 미리 잡고 줄여 보내기, `next/font`로 글꼴을 우리 서버에서 주기, `.env.local`에 주소를 두고 `process.env`로 읽기를 차례로 봐요. 실습은 2강에서 만든 `~/next-cafe`와 React 13강의 `~/cafe-server`를 같이 켜고 해요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/102-next-assets-env/next-assets-env-slides.html) · [PDF 받기](https://axroadmap.com/decks/102-next-assets-env/next-assets-env-slides.pdf) | [101 · Next.js 8: 메타데이터와 SEO](../101-next-metadata) | [103 · Next.js 10: 빌드와 배포](../103-next-deploy) |
+| [브라우저로 열기](https://axroadmap.com/decks/102-next-assets-env/next-assets-env-slides.html) · [PDF 받기](https://axroadmap.com/decks/102-next-assets-env/next-assets-env-slides.pdf) | [Next.js 8강 · 메타데이터와 SEO](../101-next-metadata) | [Next.js 10강 · 빌드와 배포](../103-next-deploy) |
 
 <!-- /curriculum:top -->
 
@@ -23,12 +23,12 @@
 
 ## 시작하기 전에
 
-- 95의 `~/next-cafe`(`npx create-next-app@latest next-cafe`에서 "Yes, use recommended defaults")를 써요. VS Code에서 `next-cafe` 폴더를 열고 `npm run dev`를 켜 둔 채 `http://localhost:3000`을 봐요.
-- 99에서 만든 `data/menus.ts`의 `getMenus`와 `components/Notice.tsx`(파이썬 서버에 묻는 코드), 100의 캐시 설정, 101의 `layout.tsx` `metadata`를 이어서 고쳐요.
-- 92의 `~/cafe-server`와 파이썬 서버(`uv run python -m http.server 8000`)를 다시 써요.
-- 56의 `img`, 60의 `link`와 `font-family`, 98의 `'use client'`, 99의 `fetch`를 배운 것으로 써요.
+- 2강의 `~/next-cafe`(`npx create-next-app@latest next-cafe`에서 "Yes, use recommended defaults")를 써요. VS Code에서 `next-cafe` 폴더를 열고 `npm run dev`를 켜 둔 채 `http://localhost:3000`을 봐요.
+- 6강에서 만든 `data/menus.ts`의 `getMenus`와 `components/Notice.tsx`(파이썬 서버에 묻는 코드), 7강의 캐시 설정, 8강의 `layout.tsx` `metadata`를 이어서 고쳐요.
+- React 13강의 `~/cafe-server`와 파이썬 서버(`uv run python -m http.server 8000`)를 다시 써요.
+- HTML과 CSS 3강의 `img`, HTML과 CSS 7강의 `link`와 `font-family`, 5강의 `'use client'`, 6강의 `fetch`를 배운 것으로 써요.
 - 저장할 때 Prettier가 정리해요(큰따옴표와 세미콜론).
-- 다루지 않아요: `Image`의 `fill`과 `sizes`, `loader` 설정, 로컬 글꼴 파일(`next/font/local`), 글꼴 변수(`variable`)와 Tailwind 연결, 배포 서버의 환경 변수(103), `.env.production` 같은 다른 파일.
+- 다루지 않아요: `Image`의 `fill`과 `sizes`, `loader` 설정, 로컬 글꼴 파일(`next/font/local`), 글꼴 변수(`variable`)와 Tailwind 연결, 배포 서버의 환경 변수(10강), `.env.production` 같은 다른 파일.
 
 ## 구성
 
@@ -39,7 +39,7 @@
 | 2 · 이미지 | 7~12 | `Image`와 `height`, 자리를 미리 잡아 CLS 0, `/_next/image`의 WebP 6KB, 브라우저가 받은 `img`의 `lazy`와 `srcset`, 다른 사이트 사진이 막히는 오류, `remotePatterns` |
 | 3 · 글꼴 | 13~16 | `next/font/google`의 `Jua`와 `className`, 구글에 가는 요청 0개, 대신 쓰는 글꼴(`Jua Fallback`)의 폭, `layout.tsx`의 `body`에 사이트 전체 글꼴 |
 | 4 · 환경 변수 | 17~21 | `.env.local`과 `process.env`, 친구 컴퓨터에서는 값만 바꾸기, `'use client'`에서는 `undefined`, `NEXT_PUBLIC_`이 JS 파일에 박히는 것, `.gitignore`의 `.env*` |
-| 5 · 56, 60, 99와 비교 | 22 | 앞에서 배운 방법과 오늘 방법을 한 표로 |
+| 5 · HTML과 CSS 3강, 7강, Next.js 6강과 비교 | 22 | 앞에서 배운 방법과 오늘 방법을 한 표로 |
 | 6 · 오류와 함정 | 23~27 | `width` 빠짐, 글꼴 `weight` 빠짐, `localhost` 사진, `.env.local`이 없을 때, 서버 전용 값을 `'use client'`에서 그린 Hydration 오류 |
 | 7 · 실제 상황 | 28~30 | 메뉴 카드마다 사진 붙이기, 상세 page 큰 사진의 `preload`, `.env.example`로 친구에게 알려 주기 |
 | 정리 | 31~33 | 막혔을 때 보는 표, 이럴 때 이렇게 해요, 한 장 요약 |
@@ -126,11 +126,11 @@ cd ~/next-cafe
 npm run dev
 ```
 
-1. `public/images/mocha.jpg`에 사진 한 장을 두고, `app/page.tsx`에 56처럼 `<img src="/images/mocha.jpg" width="480" />`를 넣어요. F12 Network 탭에서 크기를 봐요.
+1. `public/images/mocha.jpg`에 사진 한 장을 두고, `app/page.tsx`에 HTML과 CSS 3강처럼 `<img src="/images/mocha.jpg" width="480" />`를 넣어요. F12 Network 탭에서 크기를 봐요.
 2. `img`를 `import Image from "next/image";`의 `Image`로 바꾸고 `height={360}`을 더해요. Network 탭에서 `/_next/image` 요청의 종류(webp)와 크기를 원본과 비교해요.
 3. Elements 탭에서 `img`를 골라 `loading="lazy"`와 `srcset`을 찾아봐요.
 4. `app/page.tsx`에 `import { Jua } from "next/font/google";`를 넣고 제목 `className`에 `${jua.className}`을 더해요. Network 탭에서 `fonts.googleapis.com` 요청이 없는지 봐요.
-5. `app/layout.tsx`의 `Geist`를 `Noto_Sans_KR`로 바꾸고 `body`의 `className`에 `notoSansKr.className`을 더해요. 101의 `metadata`는 그대로 둬요.
+5. `app/layout.tsx`의 `Geist`를 `Noto_Sans_KR`로 바꾸고 `body`의 `className`에 `notoSansKr.className`을 더해요. 8강의 `metadata`는 그대로 둬요.
 6. `next-cafe` 맨 위 폴더에 `.env.local`을 만들고 `MENU_API_URL=http://localhost:8000`을 적어요. `data/menus.ts`와 `components/Notice.tsx`의 주소 앞부분을 `${process.env.MENU_API_URL}`로 바꾸고 `npm run dev`를 다시 켜요.
 7. 파이썬 서버를 `uv run python -m http.server 8001`로 다시 켜고, `.env.local`의 8000만 8001로 바꿔요. 메뉴가 그대로 나오는지 봐요. 확인하면 8000으로 되돌려요.
 8. `components/CallButton.tsx`(`'use client'`)에서 `process.env.SHOP_PHONE`을 찍어 보고, 이름을 `NEXT_PUBLIC_SHOP_PHONE`으로 바꿔 다시 봐요. 이름을 바꾼 뒤에는 `npm run dev`를 다시 켜요.
@@ -193,12 +193,12 @@ slides/
   deck.json        슬라이드 순서와 파트 구분
   *.html           한 장에 한 파일 (1920×1080, 발표자 노트는 <aside>)
 tools/
-  start/              100의 끝 모양 (이 덱의 시작 파일)
+  start/              7강의 끝 모양 (이 덱의 시작 파일)
   make_images.py      메뉴 사진 4장(4032×3024 JPEG, 약 2MB)을 그려요
   pages.py            start/에서 출발해 단계마다 next-cafe 파일을 만들어요 (tools/pages/)
   slow_server.py      답을 늦게 돌려주는 연습용 파이썬 서버 (밀리는 화면 찍기용)
   demo.js             파이썬 서버와 Next 개발 서버, Chromium으로 단계마다 화면, Network, Console, 터미널, 글꼴 폭을 찍어 tools/out/에 저장해요
-  layout_with_101.tsx 101의 metadata와 합친 layout.tsx (16쪽에 보여 줘요)
+  layout_with_101.tsx 8강의 metadata와 합친 layout.tsx (16쪽에 보여 줘요)
   base.py             편집기, 브라우저, 터미널 그림
   gen.py              장 생성 (slides.py, slides2.py를 차례로 실행)
 next-assets-env-slides.html   배포용 HTML
@@ -209,9 +209,9 @@ next-assets-env-slides.pdf    슬라이드 PDF
 - 메뉴 사진은 실제 사진이 아니라 `make_images.py`로 그린 그림이에요. 휴대폰 사진처럼 2MB가 되도록 작은 알갱이를 넣었어요.
 - 밀리는 화면(0.9초, 4초)은 `slow_server.py`로 답을 늦게 보내서 찍었어요. CLS(0.021과 0)는 같은 화면에서 브라우저의 `layout-shift` 값을 더한 거예요.
 - 글꼴 폭(154px, 153px, 126px)은 같은 page에서 제목의 `font-family`만 바꿔 가며 잰 값이에요.
-- 16쪽의 `layout.tsx`는 101의 끝 모양(`metadataBase`, title template, description, `data/site.ts`)과 합친 파일이에요. 합친 파일은 `tsc --noEmit`과 Prettier로 확인했어요. 화면은 101을 합치기 전에 찍었고, 탭 제목 말고는 같아요.
+- 16쪽의 `layout.tsx`는 8강의 끝 모양(`metadataBase`, title template, description, `data/site.ts`)과 합친 파일이에요. 합친 파일은 `tsc --noEmit`과 Prettier로 확인했어요. 화면은 8강을 합치기 전에 찍었고, 탭 제목 말고는 같아요.
 - `priority`가 `preload`로 바뀐 것, `remotePatterns`, `dangerouslyAllowLocalIP`, `NEXT_PUBLIC_`이 빌드할 때 바뀌어 들어가는 것은 Next.js 16.5.1 공식 문서(`node_modules/next/dist/docs`와 nextjs.org/docs)로 확인했어요.
-- 이 덱은 99의 `getMenus`와 `Notice`, 100의 캐시 설정을 이어 써요. 앞 덱의 코드가 바뀌면 `tools/start/`를 다시 복사하고 `pages.py`와 `demo.js`를 다시 돌려요.
+- 이 덱은 6강의 `getMenus`와 `Notice`, 7강의 캐시 설정을 이어 써요. 앞 덱의 코드가 바뀌면 `tools/start/`를 다시 복사하고 `pages.py`와 `demo.js`를 다시 돌려요.
 
 ```bash
 python3 tools/pages.py
@@ -229,6 +229,6 @@ node ../tools/export.js slides next-assets-env-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 101 · Next.js 8: 메타데이터와 SEO](../101-next-metadata) · [커리큘럼](../README.md) · [다음: 103 · Next.js 10: 빌드와 배포 →](../103-next-deploy)
+[← 이전: Next.js 8강 · 메타데이터와 SEO](../101-next-metadata) · [커리큘럼](../README.md) · [다음: Next.js 10강 · 빌드와 배포 →](../103-next-deploy)
 
 <!-- /curriculum:nav -->

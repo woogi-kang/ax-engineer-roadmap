@@ -40,7 +40,7 @@ def route(out):
     return [l for l in ls if l.strip()]
 
 
-for k, (b, title, sym, col) in enumerate([(RES["build107"]["out"], "107 · npm run build", "○", GRAY), (RES["build108"]["out"], "108 · npm run build", "◐", OR)]):
+for k, (b, title, sym, col) in enumerate([(RES["build107"]["out"], "14강 · npm run build", "○", GRAY), (RES["build108"]["out"], "15강 · npm run build", "◐", OR)]):
     rr = rows_of(route(b))
     x = 96 + k * 884
     t_, th_, tl_ = term(x, 196, 844, rr, 19, title, rise(1 + k) if k else "")
@@ -51,7 +51,7 @@ for k, (b, title, sym, col) in enumerate([(RES["build107"]["out"], "107 · npm r
 LEG = [l for l in RES["build108"]["out"].split("\n") if l.startswith("◐  ")][0]
 o.append(p(f"position:absolute;left:96px;top:880px;width:1728px;font-family:{MONO};font-size:22px;color:{OR}", e(LEG), fade(3)))
 o.append(why("손님마다 주소 뒤쪽이 달라서 메뉴 목록을 미리 하나로 만들 수 없어요", 4))
-W("table", o, "npm run build로 비교해 봐요. 107에서는 /menu 앞이 동그라미였고 오른쪽에 1h, 1d가 붙어 있었어요. 메뉴까지 다 든 HTML을 build 때 만들어 두고 한 시간마다 새로 만들었죠. 108에서 page가 searchParams를 읽으니 반쯤 찬 동그라미가 됐어요. Partial Prerender예요. 주소 뒤쪽은 손님마다 달라서 메뉴 목록을 미리 하나로 만들 수 없어요. 그래서 바뀌지 않는 틀만 build 때 만들고, 메뉴 목록은 요청이 올 때 만들어 이어 보내요. 103에서 /menu/[id]가 이 모양이었어요." + TERM + " 표의 빈 줄과 아래 설명 줄은 줄였어요.")
+W("table", o, "npm run build로 비교해 봐요. 14강에서는 /menu 앞이 동그라미였고 오른쪽에 1h, 1d가 붙어 있었어요. 메뉴까지 다 든 HTML을 build 때 만들어 두고 한 시간마다 새로 만들었죠. 15강에서 page가 searchParams를 읽으니 반쯤 찬 동그라미가 됐어요. Partial Prerender예요. 주소 뒤쪽은 손님마다 달라서 메뉴 목록을 미리 하나로 만들 수 없어요. 그래서 바뀌지 않는 틀만 build 때 만들고, 메뉴 목록은 요청이 올 때 만들어 이어 보내요. 10강에서 /menu/[id]가 이 모양이었어요." + TERM + " 표의 빈 줄과 아래 설명 줄은 줄였어요.")
 
 o = [sec("stream")] + head(P5, "틀과 loading.tsx 문구가 먼저 가고, 메뉴는 뒤따라 와요")
 LD = outl(RES["start"]["loading"])[:3]
@@ -70,7 +70,7 @@ o.append(arrow(1408, FL + 115, 1494, FL + 115, GRAY, 5, 5, 18))
 o.append(nbox(1504, FL + 50, 320, 130, "문구 자리에", GR, "메뉴로 바꿔 끼워요", 5, fs=30))
 HD = [l for l in outl(RES["start"]["headers"]) if "Cache-Control" in l or "postponed" in l]
 o.append(p(f"position:absolute;left:96px;top:{FL + 210}px;width:1728px;font-family:{MONO};font-size:21px;line-height:1.6;color:{SUB}", "<br>".join(e(l) for l in HD), fade(6)))
-W("stream", o, "npm run build 뒤 npm start로 띄우고 /menu?q=라를 받았어요. HTML을 위에서부터 보면 먼저 97에서 만든 loading.tsx의 문구 메뉴를 불러오는 중이에요…가 있어요. build 때 만들어 둔 틀이에요. 그 뒤에 숨긴 칸 <div hidden id=\"S:0\">이 오고, 그 안에 서버가 요청 때 만든 메뉴 라떼가 들어 있어요. 브라우저는 틀을 먼저 그리고, 메뉴가 도착하면 문구 자리에 바꿔 끼워요. 응답 머리글에도 x-nextjs-postponed: 1과 저장하지 말라는 Cache-Control이 붙어요. 미리 만든 홈(/)은 x-nextjs-cache: HIT예요." + TERM + " grep 패턴은 길어서 …로 줄였어요. 실제 패턴은 문구, S:0, 메뉴 링크 세 가지를 찾아요.")
+W("stream", o, "npm run build 뒤 npm start로 띄우고 /menu?q=라를 받았어요. HTML을 위에서부터 보면 먼저 4강에서 만든 loading.tsx의 문구 메뉴를 불러오는 중이에요…가 있어요. build 때 만들어 둔 틀이에요. 그 뒤에 숨긴 칸 <div hidden id=\"S:0\">이 오고, 그 안에 서버가 요청 때 만든 메뉴 라떼가 들어 있어요. 브라우저는 틀을 먼저 그리고, 메뉴가 도착하면 문구 자리에 바꿔 끼워요. 응답 머리글에도 x-nextjs-postponed: 1과 저장하지 말라는 Cache-Control이 붙어요. 미리 만든 홈(/)은 x-nextjs-cache: HIT예요." + TERM + " grep 패턴은 길어서 …로 줄였어요. 실제 패턴은 문구, S:0, 메뉴 링크 세 가지를 찾아요.")
 
 o = [sec("cache")] + head(P5, "page는 요청마다 다시 실행되지만 getMenus()는 캐시에서 꺼내요")
 DL = D["log"].split("\n")
@@ -83,10 +83,10 @@ o.append(tag(1230, tcl(1), "처음 한 번만 파일을 읽어요", ERRC, 1, 26)
 for i, (_, l) in enumerate([("", "")] + [("out", x) for x in CL]):
     if l.startswith(" Cache"):
         o.append(tint(2, 112, tcl(i) - 16, 1068, 33, "#5FD4DE", 0.16))
-o.append(tag(1230, tcl(6), "Cache: 100의 use cache에서 꺼냈어요", CCH, 2, 26))
+o.append(tag(1230, tcl(6), "Cache: 7강의 use cache에서 꺼냈어요", CCH, 2, 26))
 o.append(code_card(96, 196 + tch + 36, 1100, [S("var", "\"use cache\"") + ";", S("fn", "cacheLife") + "(" + S("str", "\"hours\"") + ");"], 26, rise(3), "menus.ts", "TS", "next-cafe › data › menus.ts · getMenus 안")[0])
 o.append(tag(1230, 196 + tch + 100, "searchParams는 page에서만 읽고, getMenus는 주소를 몰라요", SRV, 3, 26, w=594))
-W("cache", o, "page가 요청마다 다시 실행되면 메뉴 파일도 매번 읽을까요? dev 터미널을 보면 처음 한 번만 menus.json에서 메뉴를 읽어요가 그냥 찍히고, 그다음부터는 앞에 Cache가 붙어요. 100에서 getMenus에 use cache와 cacheLife hours를 붙였죠. getMenus는 주소를 모르고 늘 같은 메뉴 넷을 돌려주니 캐시에 둘 수 있어요. 주소에 따라 거르고 정렬하는 일만 page가 요청마다 해요. 그래서 searchParams는 page에서 읽고, 캐시할 함수에는 넘기지 않아요." + TERM + " 줄 끝의 (next.js: …) 부분은 줄였어요.")
+W("cache", o, "page가 요청마다 다시 실행되면 메뉴 파일도 매번 읽을까요? dev 터미널을 보면 처음 한 번만 menus.json에서 메뉴를 읽어요가 그냥 찍히고, 그다음부터는 앞에 Cache가 붙어요. 7강에서 getMenus에 use cache와 cacheLife hours를 붙였죠. getMenus는 주소를 모르고 늘 같은 메뉴 넷을 돌려주니 캐시에 둘 수 있어요. 주소에 따라 거르고 정렬하는 일만 page가 요청마다 해요. 그래서 searchParams는 page에서 읽고, 캐시할 함수에는 넘기지 않아요." + TERM + " 줄 끝의 (next.js: …) 부분은 줄였어요.")
 
 # =====================================================================================================================
 # Part 6: compare
@@ -97,10 +97,10 @@ C1 = [("새로 고치면", "사라져요", "남아요", "남아요"),
       ("친구에게 보내면", "없어요", "없어요", "같은 결과"),
       ("뒤로 가기", "몰라요", "몰라요", "push면 한 칸씩"),
       ("어디에 어울려요", "잠깐 여는 창, 입력 중인 글", "장바구니", "검색어, 정렬, 고른 분류")]
-o.append(table(96, 200, 1728, ["", "useState (90)", "localStorage (91)", "주소 (108)"], C1, [360, 440, 460, 468], 116, 28, 1,
+o.append(table(96, 200, 1728, ["", "useState (React 11강)", "localStorage (React 12강)", "주소 (15강)"], C1, [360, 440, 460, 468], 116, 28, 1,
                [SUB, MEM, GRAY, URLC], [SUB, MEM, GRAY, URLC]))
 o.append(caption(900, "남들에게 보여도 되는 것만 주소에 둬요. 비밀번호나 개인 정보는 넣지 않아요", 2, ERRC, 28))
-W("cmp1", o, "상태를 둘 곳을 셋 비교해요. useState는 이 탭의 메모리라 새로 고치면 사라져요. 91의 localStorage는 같은 브라우저에서는 남지만 친구에게 보낼 수는 없어요. 주소는 새로 고침, 새 탭, 친구에게 보내기에서 모두 같은 결과를 내고 뒤로 가기와도 이어져요. 그래서 검색어, 정렬, 고른 분류처럼 다른 사람에게 그대로 보여 주고 싶은 상태가 주소에 어울려요. 거꾸로 주소는 다 보이고 기록에도 남으니 비밀번호나 개인 정보는 넣지 않아요.")
+W("cmp1", o, "상태를 둘 곳을 셋 비교해요. useState는 이 탭의 메모리라 새로 고치면 사라져요. React 12강의 localStorage는 같은 브라우저에서는 남지만 친구에게 보낼 수는 없어요. 주소는 새로 고침, 새 탭, 친구에게 보내기에서 모두 같은 결과를 내고 뒤로 가기와도 이어져요. 그래서 검색어, 정렬, 고른 분류처럼 다른 사람에게 그대로 보여 주고 싶은 상태가 주소에 어울려요. 거꾸로 주소는 다 보이고 기록에도 남으니 비밀번호나 개인 정보는 넣지 않아요.")
 
 o = [sec("cmp2")] + head(P6, "서버에서는 searchParams, 브라우저에서는 useSearchParams예요")
 C2 = [("어디서", "app/menu/page.tsx (서버)", "MenuFilter (\"use client\")"),
@@ -149,7 +149,7 @@ for l in BE:
 t3, t3h, _ = term(96, 196 + er_.h + 90, 1728, BR, 21, "npm run build", rise(2))
 o.append(t3)
 o.append(why("typeof q === \"string\" ? q : \"\"는 글자일 때만 남겨서 includes에 넣을 수 있어요", 3))
-W("er2", o, "검색어가 없을 때를 생각해서 77의 ??로 q ?? \"\"라고 쓰기 쉬워요. 그런데 ??는 null과 undefined만 바꿔요. ?q=라&q=모처럼 배열이 오면 그대로 지나가서 keyword의 타입이 string | string[]이 돼요. includes는 글자를 받으니 npm run build가 TS2345로 멈춰요. 3파트처럼 typeof q === \"string\"으로 글자일 때만 남기면 타입도 string 하나가 돼요." + TERM + TSC)
+W("er2", o, "검색어가 없을 때를 생각해서 자바스크립트 11강의 ??로 q ?? \"\"라고 쓰기 쉬워요. 그런데 ??는 null과 undefined만 바꿔요. ?q=라&q=모처럼 배열이 오면 그대로 지나가서 keyword의 타입이 string | string[]이 돼요. includes는 글자를 받으니 npm run build가 TS2345로 멈춰요. 3파트처럼 typeof q === \"string\"으로 글자일 때만 남기면 타입도 string 하나가 돼요." + TERM + TSC)
 
 o = [sec("er3")] + head(P7, "\"use client\"가 빠지면 hook을 서버 컴포넌트에서 부른다고 멈춰요")
 NU = F(E["nouseclient"]["files"], "components/MenuFilter.tsx")
@@ -162,8 +162,8 @@ j1 = next(i for i, l in enumerate(BO) if l.startswith("Error: You're importing")
 BR = [("cmd", "npm run build"), ("dim", "…")] + [("err", BO[j0]), ("out", BO[j0 + 1])] + wrap_rows(BO[j1], 1728, 20) + [("dim", "… (useRouter, useSearchParams도 같은 오류)")]
 t4, t4h, _ = term(96, 196 + eu2.h + 36, 1728, BR, 20, "npm run build", rise(2))
 o.append(t4)
-o.append(why("hook을 쓰는 컴포넌트는 첫 줄에 \"use client\";를 적어요 (98)", 3))
-W("er3", o, "MenuFilter.tsx 맨 위의 \"use client\";를 지우면 이 파일은 서버 컴포넌트가 돼요. npm run build를 치면 usePathname, useRouter, useSearchParams 셋 다 서버 컴포넌트에서는 못 쓴다는 오류가 나요. 메시지 끝에 해결 방법도 적혀 있어요. 파일 맨 위에 \"use client\" 지시어를 붙이라고요. 98에서 useState를 쓸 때와 같은 규칙이에요." + TERM + TSC + " 같은 모양의 오류 셋 중 첫 번째만 보여 주고 코드 조각 줄은 줄였어요.")
+o.append(why("hook을 쓰는 컴포넌트는 첫 줄에 \"use client\";를 적어요 (5강)", 3))
+W("er3", o, "MenuFilter.tsx 맨 위의 \"use client\";를 지우면 이 파일은 서버 컴포넌트가 돼요. npm run build를 치면 usePathname, useRouter, useSearchParams 셋 다 서버 컴포넌트에서는 못 쓴다는 오류가 나요. 메시지 끝에 해결 방법도 적혀 있어요. 파일 맨 위에 \"use client\" 지시어를 붙이라고요. 5강에서 useState를 쓸 때와 같은 규칙이에요." + TERM + TSC + " 같은 모양의 오류 셋 중 첫 번째만 보여 주고 코드 조각 줄은 줄였어요.")
 
 o = [sec("er4")] + head(P7, "loading.tsx를 지우면 build가 /menu에서 멈춰요")
 BO = E["noloading"]["build"]["out"].split("\n")
@@ -177,7 +177,7 @@ t5, t5h, t5l = term(96, 196, 1728, BR, 20, "npm run build")
 o.append(t5)
 o.append(tint(1, 112, t5l(next(i for i, (_, l) in enumerate(BR) if "[stream]" in l)) - 15, 1696, 30, "#7EE787", 0.18))
 o.append(why("loading.tsx는 page를 <Suspense>로 감싸요. 그 안에서 기다릴 곳이 생겨요", 2))
-W("er4", o, "5파트에서 본 틀과 메뉴의 나눔은 loading.tsx가 있어서 가능했어요. app/menu/loading.tsx를 지우고 build하면 /menu에서 멈춰요. searchParams 같은 요청 때 값을 <Suspense> 밖에서 읽어서 페이지를 미리 만들 수 없다는 뜻이에요. 고치는 방법 첫째가 [stream], 즉 <Suspense fallback>을 두라는 거예요. 97의 loading.tsx가 바로 page를 <Suspense>로 감싸 주는 파일이에요. 다시 만들어 두면 build가 지나가요." + TERM + " 긴 줄은 창 폭에 맞춰 나눠 보여 주고, at 줄과 디버그 안내 줄은 줄였어요.")
+W("er4", o, "5파트에서 본 틀과 메뉴의 나눔은 loading.tsx가 있어서 가능했어요. app/menu/loading.tsx를 지우고 build하면 /menu에서 멈춰요. searchParams 같은 요청 때 값을 <Suspense> 밖에서 읽어서 페이지를 미리 만들 수 없다는 뜻이에요. 고치는 방법 첫째가 [stream], 즉 <Suspense fallback>을 두라는 거예요. 4강의 loading.tsx가 바로 page를 <Suspense>로 감싸 주는 파일이에요. 다시 만들어 두면 build가 지나가요." + TERM + " 긴 줄은 창 폭에 맞춰 나눠 보여 주고, at 줄과 디버그 안내 줄은 줄였어요.")
 
 o = [sec("er5")] + head(P7, "글자마다 주소가 바뀌어요. 300ms 기다렸다 한 번만 바꿔요")
 IM = [("out", disp(re.sub(r" \(next\.js.*\)$", "", l.strip()))) for l in D["ime"]["log"]]
@@ -193,7 +193,7 @@ idb = next(i for i, l in enumerate(DBF) if "onChange={(e) => {" in l)
 eb = ed(["let timer = 0; // import 아래, 함수 밖", ""] + [l[6:] for l in DBF[idb:idb + 5]], "components/MenuFilter.tsx", left=96, top=250 + ti1h + 90, w=1728, fs=22, path="next-cafe › components › MenuFilter.tsx · 바뀐 곳만")
 o.append(f'<div{rise(2)}>' + eb.html() + '</div>')
 o.append(eb.under(4, 4, "window.clearTimeout(timer);", CLI))
-W("er5", o, "한글은 글자를 조합하는 동안에도 onChange가 불려요. 아메를 치면 ㅇ, 아, 암, 아메가 차례로 들어와요. 바로 바꾸면 그때마다 주소가 바뀌고 서버에 한 번씩 물어서 dev 터미널에 GET이 네 줄 찍혀요. 88에서 clearInterval로 멈춘 것처럼, setTimeout으로 300ms 뒤에 바꾸도록 예약하고 다음 글자가 오면 clearTimeout으로 앞의 예약을 지워요. 그러면 마지막 아메 한 번만 주소를 바꿔요. 정렬 상자는 한 번 고르면 끝나니 바로 바꿔도 돼요." + TERM + TYPED + " 왼쪽과 오른쪽은 같은 값을 100ms 간격으로 넣고 각각 dev 터미널에서 받은 줄이에요. 줄 끝의 (next.js: …)는 줄였어요.")
+W("er5", o, "한글은 글자를 조합하는 동안에도 onChange가 불려요. 아메를 치면 ㅇ, 아, 암, 아메가 차례로 들어와요. 바로 바꾸면 그때마다 주소가 바뀌고 서버에 한 번씩 물어서 dev 터미널에 GET이 네 줄 찍혀요. React 9강에서 clearInterval로 멈춘 것처럼, setTimeout으로 300ms 뒤에 바꾸도록 예약하고 다음 글자가 오면 clearTimeout으로 앞의 예약을 지워요. 그러면 마지막 아메 한 번만 주소를 바꿔요. 정렬 상자는 한 번 고르면 끝나니 바로 바꿔도 돼요." + TERM + TYPED + " 왼쪽과 오른쪽은 같은 값을 100ms 간격으로 넣고 각각 dev 터미널에서 받은 줄이에요. 줄 끝의 (next.js: …)는 줄였어요.")
 
 # =====================================================================================================================
 # Part 8: real situations
@@ -321,8 +321,8 @@ for i, (ic, c, h, a_, b_) in enumerate(PARTS):
              f'<p style="flex:1;font-size:38px;font-weight:700;color:{INK}">{e(h)}</p><p style="font-size:28px;color:{GRAY}">{rng}</p></div>')
 t.append(f'<p style="position:absolute;left:96px;top:900px;font-size:30px;color:{SUB}">{page.get("trouble", 0)}~{page.get("cheatsheet", 0)}쪽은 막힐 때, 정리, 한 장 요약이에요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
-    f.write("\n".join(t) + "\n<aside>" + e("1파트는 useState 검색어가 사라지는 장면, 107이 주소 뒤쪽을 모른 척하는 장면, 큰 그림이에요. 2파트는 page에서 searchParams로 거르는 가장 작은 예제예요. 3파트는 값의 세 가지 모양, Promise, 정렬, 두 값 같이 쓰기, 받은 HTML이에요. 4파트는 MenuFilter로 입력칸이 주소를 바꾸게 해요. 5파트는 build 표의 ◐와 loading.tsx, 캐시예요. 6파트는 비교, 7파트는 자주 나는 오류 다섯, 8파트는 새 탭과 curl의 한글이에요.") + "</aside>\n</section>\n")
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-15T09:00:00Z"}, "lists": "js", "title": "Next.js 15: URL에 상태 두기, 검색과 searchParams", "order": ORDER, "sections": SECTIONS,
+    f.write("\n".join(t) + "\n<aside>" + e("1파트는 useState 검색어가 사라지는 장면, 14강이 주소 뒤쪽을 모른 척하는 장면, 큰 그림이에요. 2파트는 page에서 searchParams로 거르는 가장 작은 예제예요. 3파트는 값의 세 가지 모양, Promise, 정렬, 두 값 같이 쓰기, 받은 HTML이에요. 4파트는 MenuFilter로 입력칸이 주소를 바꾸게 해요. 5파트는 build 표의 ◐와 loading.tsx, 캐시예요. 6파트는 비교, 7파트는 자주 나는 오류 다섯, 8파트는 새 탭과 curl의 한글이에요.") + "</aside>\n</section>\n")
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-15T09:00:00Z"}, "lists": "js", "title": "URL로 검색 상태 관리하기", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},
         "designSystems": []}

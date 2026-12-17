@@ -60,14 +60,14 @@ o.append(thtml)
 vi = next(i for i, l in enumerate(dv) if l.strip() == "> vite")
 o.append(box(4, 1060 + 24 - 6, 190 + 46 + 12 + (vi + 1) * 31.5 - 2, tw("> vite", 21) + 12, 35, MAINC, 4, 8))
 o.append(tag(1060, 190 + th + 40, "터미널 첫 줄에 실제로 실행한 명령이 찍혀요", MAINC, 4, 24, lead=False, w=764))
-W("package", o, "80에서 본 package.json이에요. 오늘은 scripts 칸만 자세히 봐요. npm run 뒤에 적는 이름이 여기 있어요. npm run dev를 치면 dev 칸에 적힌 vite가 실행돼요. 오른쪽 터미널 둘째 줄 > vite가 그 증거예요. build는 타입 검사(tsc -b)를 한 뒤 vite build로 완성본을 만들고, lint는 oxlint로 코드를 검사하고, preview는 만든 완성본을 미리 띄워요. 아래 dependencies는 화면에 실제로 쓰는 react와 react-dom이고, devDependencies는 만드는 동안만 쓰는 도구예요. Vite, TypeScript, oxlint가 여기 있어요." + TPL + TERMN)
+W("package", o, "1강에서 본 package.json이에요. 오늘은 scripts 칸만 자세히 봐요. npm run 뒤에 적는 이름이 여기 있어요. npm run dev를 치면 dev 칸에 적힌 vite가 실행돼요. 오른쪽 터미널 둘째 줄 > vite가 그 증거예요. build는 타입 검사(tsc -b)를 한 뒤 vite build로 완성본을 만들고, lint는 oxlint로 코드를 검사하고, preview는 만든 완성본을 미리 띄워요. 아래 dependencies는 화면에 실제로 쓰는 react와 react-dom이고, devDependencies는 만드는 동안만 쓰는 도구예요. Vite, TypeScript, oxlint가 여기 있어요." + TPL + TERMN)
 
 # config files table
 o = [sec("config")] + head(P3, "설정 파일은 각자 읽는 도구가 있고, 처음엔 그대로 둬요", CFG)
 CFGS = [("vite.config.ts", "Vite", "개발 서버와 build 설정 (React 플러그인)", "포트를 바꿀 때 (5파트)"),
-        ("tsconfig.json  .app  .node", "TypeScript", "타입 검사 규칙, 세 파일이 나눠 맡아요", "거의 안 고쳐요 (83)"),
+        ("tsconfig.json  .app  .node", "TypeScript", "타입 검사 규칙, 세 파일이 나눠 맡아요", "거의 안 고쳐요 (4강)"),
         (".oxlintrc.json", "oxlint", "npm run lint의 코드 검사 규칙", "ESLint를 고르면 eslint.config.js"),
-        (".gitignore", "Git", "node_modules, dist는 GitHub에 안 올려요", "02에서 배운 그 파일"),
+        (".gitignore", "Git", "node_modules, dist는 GitHub에 안 올려요", "터미널과 Git 2강에서 배운 그 파일"),
         ("package-lock.json", "npm", "설치한 패키지의 정확한 버전 기록", "npm install이 고쳐요"),
         ("README.md", "사람", "프로젝트 설명서", "내 설명으로 바꿔도 돼요")]
 HY = 196
@@ -84,7 +84,7 @@ for k, (f, tool, job, when) in enumerate(CFGS):
                      + p(f"position:absolute;left:1410px;top:18px;width:320px;font-size:25px;line-height:1.4;color:{SUB};word-break:keep-all", e(when)) + '</div>')
 o.append(f'<div{STAGGER(1)}>' + "".join(rows_html) + '</div>')
 o.append(caption("이름에 config, rc가 붙은 파일은 도구의 설정 파일이에요.", 960, 2))
-W("config", o, "남은 파일은 모두 어떤 도구가 읽는 설정 파일이에요. vite.config.ts는 Vite가 읽어요. 개발 서버와 build 설정이 있고, 지금은 React를 쓴다는 플러그인 한 줄이 전부예요. tsconfig 세 파일은 TypeScript가 읽는 검사 규칙이에요. tsconfig.json이 나머지 둘을 묶고, app은 src의 코드, node는 vite.config.ts를 맡아요. .oxlintrc.json은 npm run lint가 읽는 코드 검사 규칙이에요. 81의 선택 화면에서 ESLint를 골랐다면 이 자리에 eslint.config.js가 있어요. .gitignore는 Git이 읽어요. node_modules와 dist를 GitHub에 올리지 않게 막아 둬요. package-lock.json은 npm install이 설치한 정확한 버전을 적어 두는 파일이라 손으로 고치지 않아요. README.md는 사람이 읽는 설명서예요. 처음에는 모두 그대로 두고, 고칠 일이 생기면 그 도구의 문서를 찾아봐요." + TPL)
+W("config", o, "남은 파일은 모두 어떤 도구가 읽는 설정 파일이에요. vite.config.ts는 Vite가 읽어요. 개발 서버와 build 설정이 있고, 지금은 React를 쓴다는 플러그인 한 줄이 전부예요. tsconfig 세 파일은 TypeScript가 읽는 검사 규칙이에요. tsconfig.json이 나머지 둘을 묶고, app은 src의 코드, node는 vite.config.ts를 맡아요. .oxlintrc.json은 npm run lint가 읽는 코드 검사 규칙이에요. 2강의 선택 화면에서 ESLint를 골랐다면 이 자리에 eslint.config.js가 있어요. .gitignore는 Git이 읽어요. node_modules와 dist를 GitHub에 올리지 않게 막아 둬요. package-lock.json은 npm install이 설치한 정확한 버전을 적어 두는 파일이라 손으로 고치지 않아요. README.md는 사람이 읽는 설명서예요. 처음에는 모두 그대로 두고, 고칠 일이 생기면 그 도구의 문서를 찾아봐요." + TPL)
 
 # build
 o = [sec("build")] + head(P3, "npm run build는 올릴 완성본을 dist 폴더에 만들어요", VITE)
@@ -106,7 +106,7 @@ o.append(note(1240, ed_.top + ed_.h + 100, 584, "만든 완성본은 <b>npm run 
 W("build", o, "npm run dev는 만드는 동안 쓰는 서버예요. 다 만든 페이지를 다른 곳에 올릴 때는 npm run build로 완성본을 만들어요. 먼저 tsc -b로 타입을 검사하고, vite build가 .tsx를 JS로 바꿔 한 파일로 묶어요. 결과는 dist 폴더에 생겨요. dist/assets의 index-로 시작하는 js 파일 하나에 React와 우리 코드가 모두 들어 있어요. dist/index.html을 열어 보면 main.tsx 대신 이 js 파일을 불러요. 이제 브라우저가 바로 읽을 수 있어서 Vite 없이도 떠요. 만든 결과는 npm run preview로 미리 볼 수 있어요. dist는 언제든 다시 만들 수 있어서 .gitignore로 GitHub에 올리지 않아요. 실제로 어디에 올리는지는 배포를 다룰 때 배워요." + TERMN + " 이름 뒤의 글자는 build할 때마다 달라질 수 있어요.")
 
 # vs 74
-o = [sec("vs")] + head("비교", "74의 js-web과 my-cafe를 나란히 놓아 봐요", GRAY)
+o = [sec("vs")] + head("비교", "자바스크립트 8강의 js-web과 my-cafe를 나란히 놓아 봐요", GRAY)
 VS = [("첫 페이지", "index.html, 목록을 적어 둠", "index.html, 빈 #root만"), ("동작", "main.js 한 파일", "main.tsx와 App.tsx"),
       ("화면 만들기", "createElement, append", "App의 JSX를 render"), ("모양", "style.css를 link로", "index.css, App.css를 import"),
       ("그림", "images/ 폴더, 경로로", "src/assets에서 import, public"), ("띄우기", "Live Preview (3000)", "npm run dev (5173)"),
@@ -121,7 +121,7 @@ for k, (a_, b_, c_) in enumerate(VS):
               + p(f"font-size:29px;font-weight:700;color:{APPC}", e(c_)) + '</div>')
 o.append(f'<div{STAGGER(1)}>' + "".join(rr) + '</div>')
 o.append(caption("하는 일은 같고, 파일을 나눈 방법과 띄우는 도구가 달라요.", 960, 2))
-W("vs", o, "74에서 만든 js-web과 오늘의 my-cafe를 나란히 놓았어요. 첫 페이지는 둘 다 index.html이지만, my-cafe는 빈 자리만 두어요. 동작은 main.js 한 파일에서 main.tsx와 App.tsx 둘로 나뉘었어요. 화면은 createElement와 append 대신 App의 JSX를 render로 그려 넣어요. CSS는 link 대신 import로 붙이고, 그림은 import하거나 public에 둬요. 띄우는 도구도 Live Preview에서 npm run dev로 바뀌었어요. 가장 큰 차이는 마지막 줄이에요. js-web은 우리가 쓴 파일을 브라우저가 그대로 읽었고, my-cafe는 Vite가 바꾼 JS를 읽어요. 그래서 개발 서버가 꼭 켜져 있어야 해요.")
+W("vs", o, "자바스크립트 8강에서 만든 js-web과 오늘의 my-cafe를 나란히 놓았어요. 첫 페이지는 둘 다 index.html이지만, my-cafe는 빈 자리만 두어요. 동작은 main.js 한 파일에서 main.tsx와 App.tsx 둘로 나뉘었어요. 화면은 createElement와 append 대신 App의 JSX를 render로 그려 넣어요. CSS는 link 대신 import로 붙이고, 그림은 import하거나 public에 둬요. 띄우는 도구도 Live Preview에서 npm run dev로 바뀌었어요. 가장 큰 차이는 마지막 줄이에요. js-web은 우리가 쓴 파일을 브라우저가 그대로 읽었고, my-cafe는 Vite가 바꾼 JS를 읽어요. 그래서 개발 서버가 꼭 켜져 있어야 해요.")
 
 # =====================================================================================================================
 # Part 4: errors and traps
@@ -142,7 +142,7 @@ o.append(sat_label(1050, b2.top - 36, "render가 끝난 뒤", RED, rise(2)))
 o.append(b2.html())
 o.append(arrow(1437, b1.top + b1.h + 14, 1437, b2.top - 44, RED, 2, 5))
 o.append(tag(96, eir.top + eir.h + 50, "오류 없이 사라져요. 화면 글자는 App.tsx에 적어요", RED, 3, 28, lead=False))
-W("einroot", o, "첫 번째는 오류 메시지가 없는 함정이에요. 54부터 하던 대로 index.html의 #root 안에 h1을 적었어요. JS를 끈 브라우저에서는 오늘의 메뉴가 보여요. 그런데 JS가 켜지면 main.tsx의 render가 #root 안을 App의 내용으로 통째로 바꿔요. 그래서 우리가 적은 h1은 오류 없이 사라지고 템플릿 화면만 남아요. #root는 React가 맡은 자리라서 안을 비워 두고, 화면에 나올 글자는 App.tsx에 적어요." + SHOT + " 위 그림은 JS를 끈 Chromium, 아래 그림은 켠 Chromium의 캡처예요.")
+W("einroot", o, "첫 번째는 오류 메시지가 없는 함정이에요. HTML과 CSS 1강부터 하던 대로 index.html의 #root 안에 h1을 적었어요. JS를 끈 브라우저에서는 오늘의 메뉴가 보여요. 그런데 JS가 켜지면 main.tsx의 render가 #root 안을 App의 내용으로 통째로 바꿔요. 그래서 우리가 적은 h1은 오류 없이 사라지고 템플릿 화면만 남아요. #root는 React가 맡은 자리라서 안을 비워 두고, 화면에 나올 글자는 App.tsx에 적어요." + SHOT + " 위 그림은 JS를 끈 Chromium, 아래 그림은 켠 Chromium의 캡처예요.")
 
 # no export default
 o = [sec("enoexport")] + head(P4, "export default를 지우면 빈 화면과 SyntaxError가 나요", RED)
@@ -201,7 +201,7 @@ o.append(mfix.html())
 gi2 = "createRoot(document.getElementById('root')!).render("
 o.append(mfix.ringw(3, 0, gi2[:gi2.index("'root'")], "'root'", MAINC, 4))
 o.append(tag(1050, 196 + ch + 50, "두 파일의 이름을 같게 맞추면 돌아와요", GR, 4, 26, lead=False, w=774))
-W("eroot", o, "index.html의 id를 root에서 app으로 바꿔 봐요. 화면이 비고 Console에 Uncaught Error: Target container is not a DOM element.가 나와요. 그림을 그려 넣을 그릇이 DOM 요소가 아니라는 뜻이에요. main.tsx 6줄은 여전히 getElementById('root')로 찾고 있어요. 그런 id가 없으니 null을 받았고, render할 자리가 없어서 멈췄어요. 74에서 querySelector가 못 찾으면 null이 오던 것과 같아요. 두 파일의 이름을 같게 맞추면 돌아와요. 이름을 바꿀 일은 없으니 둘 다 root로 두면 돼요." + SHOT + " Console 줄은 그때 Chromium이 알린 오류 문구를 그대로 옮긴 그림이에요.")
+W("eroot", o, "index.html의 id를 root에서 app으로 바꿔 봐요. 화면이 비고 Console에 Uncaught Error: Target container is not a DOM element.가 나와요. 그림을 그려 넣을 그릇이 DOM 요소가 아니라는 뜻이에요. main.tsx 6줄은 여전히 getElementById('root')로 찾고 있어요. 그런 id가 없으니 null을 받았고, render할 자리가 없어서 멈췄어요. 자바스크립트 8강에서 querySelector가 못 찾으면 null이 오던 것과 같아요. 두 파일의 이름을 같게 맞추면 돌아와요. 이름을 바꿀 일은 없으니 둘 다 root로 두면 돼요." + SHOT + " Console 줄은 그때 Chromium이 알린 오류 문구를 그대로 옮긴 그림이에요.")
 
 # file://
 o = [sec("efile")] + head(P4, "index.html을 더블클릭해서 열면 빈 화면이에요", RED)
@@ -216,7 +216,7 @@ db = Browser(1050, 196, 774, SC["base"]["shot"], "localhost:5173", h_css=420, y0
 o.append(sat_label(1050, 160, "고치기: npm run dev가 알려 준 주소로 열어요", GR, rise(3)))
 o.append(db.html())
 o.append(box(3, 1050 - 4, 196 + 8, 774 + 8, BAR - 16, GR, 4, 18))
-W("efile", o, "54에서 HTML 파일을 더블클릭하면 브라우저에서 열렸어요. my-cafe의 index.html을 그렇게 열면 하얀 화면만 나와요. 주소가 file://로 시작하고, Console에는 main.tsx를 가져오다 막혔다는 CORS 오류가 찍혀요. 파일로 연 페이지는 type=\"module\" 스크립트를 받을 수 없어요. 게다가 main.tsx는 Vite가 JS로 바꿔 줘야 브라우저가 읽을 수 있어요. 그래서 이 프로젝트는 꼭 npm run dev를 켜고, 터미널이 알려 준 localhost:5173 주소로 열어요." + SHOT + " Console 줄은 그때 Chromium이 알린 오류 문구를 그대로 옮긴 그림이에요.")
+W("efile", o, "HTML과 CSS 1강에서 HTML 파일을 더블클릭하면 브라우저에서 열렸어요. my-cafe의 index.html을 그렇게 열면 하얀 화면만 나와요. 주소가 file://로 시작하고, Console에는 main.tsx를 가져오다 막혔다는 CORS 오류가 찍혀요. 파일로 연 페이지는 type=\"module\" 스크립트를 받을 수 없어요. 게다가 main.tsx는 Vite가 JS로 바꿔 줘야 브라우저가 읽을 수 있어요. 그래서 이 프로젝트는 꼭 npm run dev를 켜고, 터미널이 알려 준 localhost:5173 주소로 열어요." + SHOT + " Console 줄은 그때 Chromium이 알린 오류 문구를 그대로 옮긴 그림이에요.")
 
 # npm run dev in the wrong folder
 o = [sec("ewrongdir")] + head(P4, "프로젝트 밖에서 npm run dev를 치면 package.json을 못 찾아요", RED)
@@ -231,7 +231,7 @@ fl2 = ["cd my-cafe", "npm run dev"]
 o.append(p(f"position:absolute;left:96px;top:{196 + th + 70}px;font-size:28px;font-weight:700;color:{GR}", "고치기: 프로젝트 폴더로 들어가서 다시 쳐요", rise(3)))
 o.append(p(f"position:absolute;left:96px;top:{196 + th + 124}px;padding:18px 28px;border-radius:12px;background:#181818;font-family:{MONO};font-size:28px;line-height:1.6;white-space:pre;color:#FFFFFF",
            "<br>".join(f'<span style="color:#CCCCCC">{pr}</span>&#160;{e(c)}' for pr, c in [("haneul %", fl2[0]), ("my-cafe %", fl2[1])]), rise(3)))
-W("ewrongdir", o, "VS Code 터미널을 새로 열면 홈 폴더에서 시작할 때가 있어요. 거기서 npm run dev를 치면 npm error가 여러 줄 나와요. 먼저 읽을 줄은 Could not read package.json이에요. path 줄을 보면 /Users/haneul/package.json을 찾았어요. 홈 폴더에는 package.json이 없으니 실행할 dev 칸도 없어요. 01에서 배운 cd로 my-cafe에 들어가서 다시 치면 돼요. 프롬프트에 my-cafe가 보이는지 먼저 확인하는 습관을 들여요. Windows나 다른 폴더에서는 path 줄의 경로가 달라요." + TERMN)
+W("ewrongdir", o, "VS Code 터미널을 새로 열면 홈 폴더에서 시작할 때가 있어요. 거기서 npm run dev를 치면 npm error가 여러 줄 나와요. 먼저 읽을 줄은 Could not read package.json이에요. path 줄을 보면 /Users/haneul/package.json을 찾았어요. 홈 폴더에는 package.json이 없으니 실행할 dev 칸도 없어요. 터미널과 Git 1강에서 배운 cd로 my-cafe에 들어가서 다시 치면 돼요. 프롬프트에 my-cafe가 보이는지 먼저 확인하는 습관을 들여요. Windows나 다른 폴더에서는 path 줄의 경로가 달라요." + TERMN)
 
 # =====================================================================================================================
 # Part 5: real situations
@@ -269,7 +269,7 @@ tb = Browser(1050, 196, 774, SC["cafe"]["shot"], "localhost:5173", h_css=300, ta
 o.append(tb.html())
 o.append(box(2, 1050 + 110 - 4, 196 + 4, 308, 40, GR, 4, 10))
 o.append(note(96, ex.top + ex.h + 40, 900, "index.html에서 고치는 곳은 head 안의 이런 줄이에요. body의 #root는 그대로 둬요.", SUB, 26, rise(3)))
-W("xtitle", o, "브라우저 탭에는 아직 my-cafe라고 나와요. 탭 이름은 App.tsx가 아니라 index.html의 title에 있어요. title을 우리 카페로 바꾸고, html의 lang도 en에서 ko로 바꿔요. 55에서 본 것처럼 lang은 이 페이지가 한국어라고 알려 주는 속성이에요. 저장하면 탭 이름이 바로 바뀌어요. index.html에서 고치는 곳은 이렇게 head 안의 줄이에요. body의 #root와 script 줄은 그대로 둬요." + SHOT + " 탭 그림의 글자는 그때 Chromium이 알려 준 document.title 값으로 그렸어요.")
+W("xtitle", o, "브라우저 탭에는 아직 my-cafe라고 나와요. 탭 이름은 App.tsx가 아니라 index.html의 title에 있어요. title을 우리 카페로 바꾸고, html의 lang도 en에서 ko로 바꿔요. HTML과 CSS 2강에서 본 것처럼 lang은 이 페이지가 한국어라고 알려 주는 속성이에요. 저장하면 탭 이름이 바로 바뀌어요. index.html에서 고치는 곳은 이렇게 head 안의 줄이에요. body의 #root와 script 줄은 그대로 둬요." + SHOT + " 탭 그림의 글자는 그때 Chromium이 알려 준 document.title 값으로 그렸어요.")
 
 # which file
 o = [sec("xwhich")] + head(P5, "무엇을 바꾸고 싶은지 보면 고칠 파일이 정해져요", GR)
@@ -351,10 +351,10 @@ for i, (ic, c, h, a_, b_) in enumerate(PARTS):
     t.append(f'<div{rise(1)}{DELAY(i * 70)} style="position:absolute;left:{x}px;top:{y}px;width:844px;height:160px;display:flex;flex-direction:row;align-items:center;gap:28px;border-bottom:2px solid {LINE}">'
              f'<p style="width:70px;font-size:72px;font-weight:900;color:{c}">{i + 1}</p><x-icon name="{ic}" style="width:52px;height:52px;color:{c}"></x-icon>'
              f'<p style="flex:1;font-size:36px;font-weight:700;color:{INK};word-break:keep-all">{e(h)}</p><p style="font-size:28px;color:{GRAY};white-space:nowrap">{rng}</p></div>')
-t.append(f'<p style="position:absolute;left:96px;top:880px;font-size:30px;color:{SUB}">{page.get("vs", 0)}쪽은 74와 비교, {page.get("recap", 0)}–{page.get("cheatsheet", 0)}쪽은 정리와 한 장 요약이에요.</p>')
+t.append(f'<p style="position:absolute;left:96px;top:880px;font-size:30px;color:{SUB}">{page.get("vs", 0)}쪽은 자바스크립트 8강과 비교, {page.get("recap", 0)}–{page.get("cheatsheet", 0)}쪽은 정리와 한 장 요약이에요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
     f.write("\n".join(t) + "\n<aside>" + e("1파트는 index.html이 거의 비어 있는데 화면이 어디서 오는지부터 풀어요. 2파트는 화면이 만들어지는 길인 index.html, main.tsx, App.tsx를 차례로 읽어요. 3파트는 그림 폴더, package.json, 설정 파일, build로 나머지 폴더를 정리해요. 4파트는 자주 나는 오류와 오류 없이 화면만 이상한 함정, 5파트는 우리 카페 첫 화면 만들기, 탭 이름 바꾸기, 고칠 파일 고르기예요.") + "</aside>\n</section>\n")
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-07T06:00:00Z"}, "lists": "react", "title": "React 3: 프로젝트 구조 읽기", "order": ORDER, "sections": SECTIONS,
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-07T06:00:00Z"}, "lists": "react", "title": "프로젝트 구조 이해하기", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},
         "designSystems": []}

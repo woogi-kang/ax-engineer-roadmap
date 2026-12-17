@@ -1,4 +1,4 @@
-"""Generates every slide of the extra deck "Windows와 Mac이 섞인 팀" and slides/deck.json.
+"""Generates every slide of the deck "Windows·Mac 혼합 팀 설정" and slides/deck.json.
 
 Story: kim works on a Mac, lee on Windows (Git Bash), in the team repo team-intro from 06.
 lee changes one line of README.md in a Windows editor and git reports five; git add warns about
@@ -320,16 +320,16 @@ def cmdlines(prompt, block, cmd, n=0, keep=None, kind="o"):
 # =====================================================================================
 WARN_LF = out("warn-lf", "git add lee.md")[0]          # warning: in the working copy of 'lee.md', LF will be ...
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px;overflow:hidden">',
-       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 128</p>',
-       f'<h1{SLAM(1)} style="font-size:100px;font-weight:900;line-height:1.15;color:#F6F5F1">Windows와 Mac이<br>섞인 팀</h1>',
+       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 터미널과 Git 19강</p>',
+       f'<h1{SLAM(1)} style="font-size:100px;font-weight:900;line-height:1.15;color:#F6F5F1">Windows·Mac<br>혼합 팀 설정</h1>',
        '<p style="font-size:40px;line-height:1.4;color:#BFC6D4">줄 끝 문자, 파일 이름 대소문자,<br>실행 권한을 팀 전체가 맞춰요</p>']
 cl = [("$", "~/practice/team-intro", "git add lee.md"), ("e", "warning: in the working copy of 'lee.md',"), ("e", "LF will be replaced by CRLF"), ("e", "the next time Git touches it")]
 cov.append(term(cl, 1032, 300, 760, size=27, tid="cov-term", extra="background:#262D3A", title="lee · Windows"))
 cov.append(shine(2, "cov-term"))
 W("cover", cov, "Windows와 Mac을 같이 쓰는 팀에서 자주 만나는 문제 세 가지를 모은 챕터예요. "
   "줄 끝 문자(LF와 CRLF), 파일 이름 대소문자, 스크립트 실행 권한이에요. "
-  "01 터미널, 02 Git 기본 흐름, 06 팀 레포를 마친 뒤에 봐요. "
-  "06에서 만든 team-intro 레포를 kim은 Mac에서, lee는 Windows Git Bash에서 같이 써요. "
+  "1강, 2강, 6강을 마친 뒤에 봐요. "
+  "6강에서 만든 team-intro 레포를 kim은 Mac에서, lee는 Windows Git Bash에서 같이 써요. "
   "오른쪽 경고는 이 자료를 만들 때 실제로 실행한 결과이고, 한 줄이 길어서 세 줄로 나눠 적었어요.", ("intro", "들어가기"))
 
 ORDER.append("toc")   # written last, after page numbers are known
@@ -361,7 +361,7 @@ o.append(term(sat, SX, 490, SAT_W, size=22, tid="t-warn", attrs=SLIDE(3, 0, 60),
 o.append(caption("두 장면 모두 줄 끝에 숨은 글자 하나 때문이에요.", 956, order=4))
 W("why", o, "lee는 README.md에서 자기 줄 하나만 고쳤는데 git diff는 다섯 줄을 지우고 다섯 줄을 새로 쓴 것으로 보여 줘요. "
   "위아래 줄을 나란히 보면 글자는 똑같아 보여요. 눈에 안 보이는 줄 끝 글자가 바뀌었기 때문이에요. "
-  "이대로 commit하면 기록에 lee가 파일 전체를 고친 것으로 남아요. 06처럼 kim도 같은 파일을 고치고 있었다면 pull할 때 고치지 않은 줄까지 충돌할 수 있어요. "
+  "이대로 commit하면 기록에 lee가 파일 전체를 고친 것으로 남아요. 6강처럼 kim도 같은 파일을 고치고 있었다면 pull할 때 고치지 않은 줄까지 충돌할 수 있어요. "
   "오른쪽 아래 경고는 lee가 Git Bash에서 echo로 만든 파일을 add할 때 떠요. 1파트에서 둘 다 풀어요. "
   "출력은 tools/demo.sh에서 git 2.43으로 실제로 실행한 결과이고, Windows 편집기가 저장한 CRLF는 printf로 똑같이 만들었고, 경고는 화면 폭 때문에 나눠 적었어요.")
 
@@ -635,7 +635,7 @@ W("case", o, "kim이 Mac의 Finder에서 Menu.tsx를 menu.tsx로 바꾸고 impor
   "Mac의 기본 디스크(APFS)와 Windows의 NTFS는 대소문자를 가리지 않아서 Menu.tsx와 menu.tsx가 같은 파일이에요. "
   "git clone은 이런 디스크를 알아보고 core.ignorecase를 true로 켜요. 이 값은 직접 바꾸지 않아요. "
   "git ls-files는 git이 기억하는 파일 이름을 보여 줘요. 여기에 아직 Menu.tsx가 남아 있어요. kim이 push하면 GitHub에도 Menu.tsx 그대로 올라가요. "
-  "React 컴포넌트는 85, Next.js는 94부터 배워요. 지금은 파일 이름 한 글자가 어떻게 되는지만 봐요. "
+  "React 컴포넌트는 React 6강, Next.js는 Next.js 1강부터 배워요. 지금은 파일 이름 한 글자가 어떻게 되는지만 봐요. "
   "이 환경은 Linux라서 대소문자를 가리는 디스크라, core.ignorecase true와 하드 링크(두 이름이 한 파일을 가리키게)로 Mac 디스크를 흉내 내고 git을 돌렸고, 출력은 그렇게 실제로 실행한 결과예요. "
   "git status의 안내 줄은 그 부분은 빼고 옮겼어요.", ("case", "파일 이름 대소문자"))
 
@@ -665,7 +665,7 @@ o.append(lab(L + DW + 40, DY + 82, e(repo_name.replace("components/", "component
 W("deploy-fail", o, "kim의 Mac에서는 잘 돌았는데 배포 서버에서 빌드가 멈췄어요. Vercel 같은 배포 서버는 Linux에서 빌드해요. "
   "레포에는 components/Menu.tsx가 있는데 코드는 @/components/menu를 찾아요. Linux 디스크는 대소문자를 가려서 둘이 다른 이름이라 Module not found가 나요. "
   "Mac에서는 디스크가 같은 파일로 찾아 주니까 kim은 이 문제를 못 봐요. 그래서 운영체제가 섞인 팀은 배포에서 처음 알게 되는 일이 많아요. "
-  "85에서 만날 Vite의 Failed to resolve import도 같은 종류의 오류예요. 배포 자체는 103에서 해요. "
+  "React 6강에서 만날 Vite의 Failed to resolve import도 같은 종류의 오류예요. 배포 자체는 Next.js 10강에서 해요. "
   "출력은 GitHub 대신 쓴 임시 레포를 Linux에 새로 clone해서 Next.js 16.4.6(Turbopack)으로 실제로 실행한 결과이고, 수업의 Next.js는 16.5.1이에요. "
   "빌드 로그 가운데 줄과 코드 미리보기 뒷줄은 그 부분은 빼고 옮겼어요. 임시 폴더 경로는 프로젝트 기준 ./app으로 줄였고, Mac에서 통과하는 장면은 이 환경에서 실제로 실행한 결과가 아니라 git 문서의 core.ignorecase 설명을 기준으로 적었어요.")
 
@@ -705,7 +705,7 @@ W("case-fix", o, "파일 이름의 대소문자를 바꿀 때는 Finder나 탐�
 EB4 = "4. 경로와 실행 권한"
 o = [sec("path")] + head(EB4, "경로는 /로 적고, 파일 이름에 특수 문자를 피해요", OR)
 o.append(progress(4))
-o.append(lab(L, 214, "같은 practice 폴더를 적는 법 (01에서 본 홈 폴더)", GRAY, 28))
+o.append(lab(L, 214, "같은 practice 폴더를 적는 법 (1강에서 본 홈 폴더)", GRAY, 28))
 cols = [(0, 420, "font-size:30px;font-weight:700"), (440, 1288, f"font-family:{MONO};font-size:34px;font-weight:700;color:{INK}")]
 SEP = lambda s: re.sub(r"[\\/]", lambda m: f'<span{MARK(1)} style="color:{RED if m.group(0) == chr(92) else GR}">{m.group(0)}</span>', s)
 data = [[f'<span style="color:{LEE}">Windows 탐색기</span>', SEP("C:\\Users\\kim\\practice")],
@@ -756,7 +756,7 @@ o.append(under(4, L, T2, XS, 4, TL2[4][1], TL2[4][1].strip(), GR))
 o.append(why("Windows 디스크에는 실행 권한 칸이 없어서, git에 직접 +x를 적어 줘요.", order=3))
 W("chmod", o, "lee가 Windows에서 만든 setup.sh를 kim이 Mac에서 ./setup.sh로 실행하자 Permission denied가 났어요. "
   "Windows 디스크에는 실행 권한이라는 칸이 없어서 git clone이 core.filemode를 false로 켜요. 그래서 lee가 올린 파일은 늘 100644(실행 안 됨)로 들어가요. "
-  "100755가 실행할 수 있는 파일이에요. 01의 ls -al에서 본 맨 앞 글자들(rwx)과 같은 정보예요. "
+  "100755가 실행할 수 있는 파일이에요. 1강의 ls -al에서 본 맨 앞 글자들(rwx)과 같은 정보예요. "
   "lee가 git update-index --chmod=+x로 git에 직접 실행 권한을 적고 커밋하면 mode change 100644 => 100755가 나와요. kim은 pull만 하면 바로 실행돼요. "
   "급할 때 kim은 bash setup.sh처럼 bash를 앞에 붙여서 실행할 수 있어요. 레포에는 그래도 +x를 올려 둬요. "
   "Mac 기본 셸 zsh는 같은 오류를 permission denied로 조금 다르게 적어요. "
@@ -786,12 +786,12 @@ for i, (c, t, cmd_) in enumerate(CHK):
              + '</div>')
 o.append('</div>')
 o.append(hair(L, 220 + RH2 * len(CHK), 1728))
-o.append(lab(L, 900, "새 팀 레포라면 첫 커밋에 .gitattributes를 같이 넣어요. 레포를 처음 만드는 순서는 121 '팀 레포 첫 세팅'에 있어요.", SUB, 28, w=1728))
+o.append(lab(L, 900, "새 팀 레포라면 첫 커밋에 .gitattributes를 같이 넣어요. 레포를 처음 만드는 순서는 12강 '팀 저장소 처음 설정하기'에 있어요.", SUB, 28, w=1728))
 W("checklist", o, "팀에 Windows와 Mac이 섞여 있으면 이 일곱 줄을 한 번씩 확인해요. "
   "위 셋은 줄 끝 문자예요. 각자 autocrlf를 맞추고, 레포에 .gitattributes를 두고, git ls-files --eol로 저장소에 CRLF가 남았는지 봐요. "
   "가운데 둘은 대소문자예요. 이름은 git mv로 바꾸고, git ls-files의 이름과 import 이름을 맞춰요. "
   "아래 둘은 실행 권한과 경로예요. "
-  "pull 받은 뒤 프로젝트가 안 돌아가면 124 'pull 받은 뒤 프로젝트가 안 돌아갈 때'도 같이 봐요.")
+  "pull 받은 뒤 프로젝트가 안 돌아가면 15강 'pull 후 실행 오류 해결하기'도 같이 봐요.")
 
 # ---------- toc (page numbers from ORDER) ----------
 page = {sid: i + 1 for i, sid in enumerate(ORDER)}
@@ -818,7 +818,7 @@ SECTIONS.update({"eol": {"description": "줄 끝 문자 LF와 CRLF", "start": "p
                  "repo": {"description": "레포에서 줄 끝 맞추기", "start": "attrs"},
                  "wrap": {"description": "정리", "start": "checklist"}})
 SECTIONS = dict(sorted(SECTIONS.items(), key=lambda kv: ORDER.index(kv[1]["start"])))
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-17T09:00:00Z"}, "lists": "css", "title": "Windows와 Mac이 섞인 팀", "order": ORDER,
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-17T09:00:00Z"}, "lists": "css", "title": "Windows·Mac 혼합 팀 설정", "order": ORDER,
         "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},

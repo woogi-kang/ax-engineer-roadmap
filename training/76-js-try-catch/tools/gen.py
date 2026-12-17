@@ -637,8 +637,8 @@ def flowbox(x, y, w, h, text, color, attrs="", mono=True, fs=28, bg="#FFFFFF", i
 # cover
 # =====================================================================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#F2C94C;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 76</p>',
-       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">오류가 나도<br>멈추지 않게<br>예외 처리</h1>',
+       '<p style="font-size:28px;font-weight:700;color:#F2C94C;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 자바스크립트 10강</p>',
+       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">예외 처리</h1>',
        '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">try와 catch로 오류를 잡아 프로그램을 이어 가고<br>throw로 잘못된 값을 직접 막아요</p>']
 CX = 1110
 cov.append(f'<div{rise(2)} style="position:absolute;left:{CX}px;top:150px;width:620px;height:330px;box-sizing:border-box;border-radius:18px;border:3px solid #5B82D6;background:#232A39"></div>')
@@ -660,7 +660,7 @@ ORDER.append("toc")
 # =====================================================================================================================
 # setup
 # =====================================================================================================================
-o = [sec("setup")] + head("들어가기", "66에서 만든 js-basics 폴더의 main.js를 node로 실행해요", WEB)
+o = [sec("setup")] + head("들어가기", "1강에서 만든 js-basics 폴더의 main.js를 node로 실행해요", WEB)
 TREE = [("js-basics/", INK, 0, True, None), ("main.js", JSC, 1, False, "예제마다 바꿔 저장할 파일"), ("config.json", OR, 1, False, "1파트와 5파트에서 일부러 깨 둘 설정 파일"), ("cart.json", OR, 1, False, "5파트 코드가 만들 파일")]
 for i, (n_, c_, d, folder, t_) in enumerate(TREE):
     y = 230 + i * 76
@@ -670,7 +670,7 @@ for i, (n_, c_, d, folder, t_) in enumerate(TREE):
         o.append(tag(96 + d * 56 + tw(s_, 34) + 30, y + 32, t_, c_, 1, 26))
 st = Term(96, 580, 820, [("out", [NODE_V])], 28, cmd="node -v", attrs=rise(1))
 o.append(st.html())
-o.append(tag(96, st.top + st.h + 40, "66에서 설치한 Node.js 버전이 나오면 준비 끝이에요", GRAY, 1, 26, lead=False))
+o.append(tag(96, st.top + st.h + 40, "1강에서 설치한 Node.js 버전이 나오면 준비 끝이에요", GRAY, 1, 26, lead=False))
 STEPS = [("VS Code에서 js-basics 폴더 열기", "File > Open Folder"), ("터미널 열기", "Terminal > New Terminal · Windows Ctrl+` · Mac control+`"),
          ("node main.js 치기", "결과는 그 터미널에 바로 나와요"), ("main.js를 고치고 저장한 뒤 다시 실행", "↑ 키를 누르면 앞 명령이 다시 나와요")]
 for i, (t_, s2) in enumerate(STEPS):
@@ -678,7 +678,7 @@ for i, (t_, s2) in enumerate(STEPS):
     o.append(f'<div{rise(2 + i)} style="position:absolute;left:1010px;top:{y}px;width:810px;display:flex;flex-direction:row;align-items:center;gap:26px">'
              + num(i + 1, JSC, 40) + '<div style="display:flex;flex-direction:column;gap:4px">' + p(f"font-size:32px;font-weight:700;color:{INK};word-break:keep-all", e(t_)) + p(f"font-size:24px;color:{GRAY}", e(s2)) + '</div></div>')
 o.append(caption("오늘은 일부러 오류를 내요. 빨간 글자가 나오면 맨 위 줄부터 읽어 봐요.", 940, 6))
-W("setup", o, "66에서 만든 js-basics 폴더를 그대로 써요. VS Code에서 폴더를 열고 Terminal 메뉴의 New Terminal로 터미널을 열어요. node -v를 쳐서 버전이 나오면 준비가 끝났어요. 예제마다 main.js 내용을 바꿔 저장하고 node main.js를 쳐요. 1파트와 5파트에서는 config.json을 일부러 깨 두고 실행해요. 오늘은 오류를 일부러 내는 날이라 빨간 글자가 자주 나와요. 66에서 배운 대로 맨 위 줄부터 읽으면 돼요." + " node -v 줄은 이 덱을 만든 Node.js로 실제로 친 결과예요.")
+W("setup", o, "1강에서 만든 js-basics 폴더를 그대로 써요. VS Code에서 폴더를 열고 Terminal 메뉴의 New Terminal로 터미널을 열어요. node -v를 쳐서 버전이 나오면 준비가 끝났어요. 예제마다 main.js 내용을 바꿔 저장하고 node main.js를 쳐요. 1파트와 5파트에서는 config.json을 일부러 깨 두고 실행해요. 오늘은 오류를 일부러 내는 날이라 빨간 글자가 자주 나와요. 1강에서 배운 대로 맨 위 줄부터 읽으면 돼요." + " node -v 줄은 이 덱을 만든 Node.js로 실제로 친 결과예요.")
 
 # =====================================================================================================================
 # Part 1: a crash stops everything
@@ -690,7 +690,7 @@ o.append(ed.html())
 cj = fed("why", "config.json", 1286, 196, 538, 26, after=False)
 o.append(cj.html())
 o.append(cj.ringw(1, 3, '  "closeHour": 21', ",", RED, 4))
-o.append(tag(1286, cj.top + cj.h + 34, "손으로 고치다 끝 쉼표를 남겼어요 (72)", RED, 1, 24, lead=False, w=538))
+o.append(tag(1286, cj.top + cj.h + 34, "손으로 고치다 끝 쉼표를 남겼어요 (7강)", RED, 1, 24, lead=False, w=538))
 con = Term(96, ed.top + ed.h + 22, 1150, term_rows("why"), 20, lh=1.38)
 o.append(con.html())
 ER = len(con.rows) - 1
@@ -701,7 +701,7 @@ o.append(tline(con, 2, ER, 6, 1, RED, ttw(plain(con.rows[ER][1][6]), 20) + 16))
 o.append(paint(ed, 3, 4, GRAY, 0.55, 2))
 o.append(tag(1286, 640, "4번 줄에서 오류가 나서 5, 6번 줄은 실행되지 않았어요", GRAY, 3, 28, lead=False, w=538))
 o.append(tag(1286, 790, "주문도 못 받고 프로그램이 끝났어요", RED, 3, 30, lead=False, w=538))
-W("why", o, "우리 카페 프로그램이 켜질 때 config.json에서 영업 시간을 읽어요. 그런데 누가 파일을 손으로 고치다 맨 끝에 쉼표를 남겼어요. 72에서 본 것처럼 JSON은 끝 쉼표를 받지 않아서 4번 줄 JSON.parse가 SyntaxError를 내요. 터미널을 보면 첫 줄은 찍혔지만 영업 시간도, 주문을 받아요도 안 나왔어요. 오류가 한 번 나면 node는 그 자리에서 프로그램을 끝내요. 설정 파일 한 줄 때문에 가게 전체가 문을 닫은 셈이에요. 오늘은 이런 오류를 잡아서 프로그램을 이어 가는 법을 배워요." + REAL + PRET + FOLD, ("p1", "오류가 나면 멈춰요"))
+W("why", o, "우리 카페 프로그램이 켜질 때 config.json에서 영업 시간을 읽어요. 그런데 누가 파일을 손으로 고치다 맨 끝에 쉼표를 남겼어요. 7강에서 본 것처럼 JSON은 끝 쉼표를 받지 않아서 4번 줄 JSON.parse가 SyntaxError를 내요. 터미널을 보면 첫 줄은 찍혔지만 영업 시간도, 주문을 받아요도 안 나왔어요. 오류가 한 번 나면 node는 그 자리에서 프로그램을 끝내요. 설정 파일 한 줄 때문에 가게 전체가 문을 닫은 셈이에요. 오늘은 이런 오류를 잡아서 프로그램을 이어 가는 법을 배워요." + REAL + PRET + FOLD, ("p1", "오류가 나면 멈춰요"))
 
 o = [sec("ifcheck")] + head(P1, "파일이 있는지는 미리 물을 수 있어도, JSON이 맞는지는 해 봐야 알아요")
 ed = eds("ifcheck", 96, 196, 1140, 28)
@@ -720,7 +720,7 @@ o.append(trow(con, 1, 0, GR, ttw("파일이 있나요? true", 19) + 30))
 o.append(trow(con, 2, 1, GR, ttw("글자가 몇 개? 59", 19) + 30))
 o.append(tline(con, 3, ER, 4, 1, RED, ttw(plain(con.rows[ER][1][4]), 19) + 16))
 o.append(note(QX, 760, 534, "그래서 이렇게 해요. 일단 parse해 보고, 실패하면 다른 길로 가요. 이것이 try와 catch예요.", INK, 30, rise(4)))
-W("ifcheck", o, "67에서 배운 if로 미리 막으면 되지 않을까요? 파일이 있는지는 72의 fs.existsSync로 물을 수 있어요. 글자가 들어 있는지도 length로 알 수 있어요. 둘 다 통과했는데도 5번 줄 parse에서 멈췄어요. JSON 안이 규칙에 맞는지는 미리 물어보는 함수가 없어요. parse해 봐야 알아요. 서버에서 받은 글자, 사람이 고친 파일처럼 내 코드 밖에서 온 값은 늘 이래요. 그래서 일단 해 보고, 실패하면 다른 길로 가는 방법이 필요해요. 그게 try와 catch예요." + REAL + PRET + FOLD)
+W("ifcheck", o, "2강에서 배운 if로 미리 막으면 되지 않을까요? 파일이 있는지는 7강의 fs.existsSync로 물을 수 있어요. 글자가 들어 있는지도 length로 알 수 있어요. 둘 다 통과했는데도 5번 줄 parse에서 멈췄어요. JSON 안이 규칙에 맞는지는 미리 물어보는 함수가 없어요. parse해 봐야 알아요. 서버에서 받은 글자, 사람이 고친 파일처럼 내 코드 밖에서 온 값은 늘 이래요. 그래서 일단 해 보고, 실패하면 다른 길로 가는 방법이 필요해요. 그게 try와 catch예요." + REAL + PRET + FOLD)
 
 # big picture
 o = [sec("big")] + head(P1, "try에서 오류가 나면 catch로 건너가고, 프로그램은 이어서 돌아요")
@@ -800,7 +800,7 @@ o.append(ed.html())
 OX = 1140
 o.append(p(f"position:absolute;left:{OX}px;top:196px;font-family:{MONO};font-size:28px;font-weight:700;color:{OBJ}", "error", rise(1)))
 o.append(objbox(OX, 244, 684, [("name", '"SyntaxError"'), ("message", '"Expected property…"')], 28, rise(1), keyw=210))
-o.append(why(OX, 430, 684, "오류도 70에서 배운 객체라서, 점을 찍어 error.name과 error.message로 꺼내요.", 3))
+o.append(why(OX, 430, 684, "오류도 5강에서 배운 객체라서, 점을 찍어 error.name과 error.message로 꺼내요.", 3))
 con = Term(96, ed.top + ed.h + 22, 1728, term_rows("errobj"), 19, lh=1.3)
 o.append(con.html())
 o.append(ed.lsp(1, 3, bar=OBJ))
@@ -812,7 +812,7 @@ o.append(ed.lsp(3, 6, bar=GRAY))
 o.append(trow(con, 3, 3, GRAY))
 o.append(lspot_off(4))
 o.append(tag(con.left + 1000, con.ly(3, 2) + con.lh / 2, "통째로 찍으면 at 줄까지 길게 나와요", LIGHT[GRAY], 4, 24))
-W("errobj", o, "catch 옆 괄호 안의 error에는 무슨 오류가 났는지 담긴 값이 들어와요. typeof로 물어보면 object, 70에서 배운 객체예요. name에는 오류 종류 SyntaxError가, message에는 무엇이 틀렸는지 설명이 들어 있어요. 1번 글자에서 큰따옴표 키를 기대했는데 작은따옴표가 나왔다는 72의 그 메시지예요. error를 통째로 찍으면 오류 이름과 설명에 at 줄까지 길게 나와요. 사람에게 보여 줄 안내에는 보통 error.message만 써요." + REAL + PRET + FOLD)
+W("errobj", o, "catch 옆 괄호 안의 error에는 무슨 오류가 났는지 담긴 값이 들어와요. typeof로 물어보면 object, 5강에서 배운 객체예요. name에는 오류 종류 SyntaxError가, message에는 무엇이 틀렸는지 설명이 들어 있어요. 1번 글자에서 큰따옴표 키를 기대했는데 작은따옴표가 나왔다는 7강의 그 메시지예요. error를 통째로 찍으면 오류 이름과 설명에 at 줄까지 길게 나와요. 사람에게 보여 줄 안내에는 보통 error.message만 써요." + REAL + PRET + FOLD)
 
 # three kinds
 o = [sec("kinds")] + head(P2, "어떤 오류든 catch가 잡아요. error.name으로 종류를 알아요")
@@ -827,7 +827,7 @@ for k, (li, ri, nm, ds, ch) in enumerate(KD):
     o.append(f'<div{rise(k + 1)} style="position:absolute;left:1140px;top:{y - 6:.0f}px;width:684px;display:flex;flex-direction:column;gap:6px">'
              + p(f"font-family:{MONO};font-size:32px;font-weight:700;color:{RED}", nm) + p(f"font-size:26px;line-height:1.4;color:{INK};word-break:keep-all", e(ds) + f' <span style="color:{GRAY}">({ch}에서 봤어요)</span>') + '</div>')
     o.append(trow(con, k + 1, ri, RED, ttw(plain(con.rows[ri][1][0]), 22) + 30))
-W("kinds", o, "지금까지 만난 오류 세 가지를 try 상자 세 개에 하나씩 넣었어요. 빈 글자를 parse하면 72에서 본 SyntaxError, 없는 칸 size에서 length를 꺼내면 70에서 본 TypeError, 만든 적 없는 price를 쓰면 66에서 본 ReferenceError예요. 셋 다 catch가 잡아서 프로그램이 끝까지 돌았어요. catch는 오류 종류를 가리지 않고 잡아요. 무슨 오류인지는 error.name과 error.message를 찍어 보면 알아요." + REAL + PRET)
+W("kinds", o, "지금까지 만난 오류 세 가지를 try 상자 세 개에 하나씩 넣었어요. 빈 글자를 parse하면 7강에서 본 SyntaxError, 없는 칸 size에서 length를 꺼내면 5강에서 본 TypeError, 만든 적 없는 price를 쓰면 1강에서 본 ReferenceError예요. 셋 다 catch가 잡아서 프로그램이 끝까지 돌았어요. catch는 오류 종류를 가리지 않고 잡아요. 무슨 오류인지는 error.name과 error.message를 찍어 보면 알아요." + REAL + PRET)
 
 # finally
 o = [sec("finally")] + head(P2, "finally { }는 성공해도 실패해도 마지막에 꼭 실행돼요")
@@ -864,7 +864,7 @@ o.append(trow(con, 3, 1, GR, ttw("라떼", 30) + 30))
 o.append(lspot_off(4))
 o.append(note(1180, con.top + con.h + 40, 644, "return이 함수를 끝내기 직전에 finally가 끼어들어요. 그래서 읽기 끝이 라떼보다 먼저 찍혀요.", INK, 28, fade(4)))
 o.append(note(1180, con.top + con.h + 210, 644, "try 다음 줄에 적었다면 return 때문에 한 번도 실행되지 않아요.", GRAY, 26, fade(4)))
-W("finret", o, "try 다음 줄에 적으면 되지 왜 finally가 따로 있을까요? 이 함수는 try와 catch 안에서 return으로 값을 돌려줘요. 69에서 배운 대로 return을 만나면 함수가 바로 끝나서 그 아래 줄은 실행되지 않아요. finally는 달라요. return이 함수를 끝내기 직전에 finally 안의 줄을 먼저 실행해요. 그래서 터미널에 읽기 끝이 먼저, 돌려받은 라떼가 다음에 찍혀요. 실패한 두 번째 호출도 읽기 끝 다음에 기본 메뉴가 찍혀요. 함수가 어떻게 끝나든 꼭 실행돼야 하는 줄이 finally 자리예요." + REAL + PRET)
+W("finret", o, "try 다음 줄에 적으면 되지 왜 finally가 따로 있을까요? 이 함수는 try와 catch 안에서 return으로 값을 돌려줘요. 4강에서 배운 대로 return을 만나면 함수가 바로 끝나서 그 아래 줄은 실행되지 않아요. finally는 달라요. return이 함수를 끝내기 직전에 finally 안의 줄을 먼저 실행해요. 그래서 터미널에 읽기 끝이 먼저, 돌려받은 라떼가 다음에 찍혀요. 실패한 두 번째 호출도 읽기 끝 다음에 기본 메뉴가 찍혀요. 함수가 어떻게 끝나든 꼭 실행돼야 하는 줄이 finally 자리예요." + REAL + PRET)
 
 # try inside or outside a loop
 o = [sec("loop")] + head(P2, "반복 안에 try를 두면 하나가 실패해도 다음 칸으로 넘어가요")
@@ -985,7 +985,7 @@ W("vsreturn", o, "오류를 내지 말고 -1 같은 표시 값을 돌려주면 �
 
 o = [sec("vsif")] + head(P3, "미리 물을 수 있으면 if, 해 봐야 알면 try예요")
 IFR = [("수량이 1보다 작나요?", "if로 묻고 throw", "직접 확인할 수 있어요 (67의 if, 오늘의 throw)"),
-       ("파일이 있나요?", "if (fs.existsSync(…)) 또는 try", "72에서는 if로 물었어요. try로 잡아도 돼요"),
+       ("파일이 있나요?", "if (fs.existsSync(…)) 또는 try", "7강에서는 if로 물었어요. try로 잡아도 돼요"),
        ("JSON 안이 규칙에 맞나요?", "try와 catch", "묻는 함수가 없어서 parse해 봐야 알아요"),
        ("부른 함수가 throw하나요?", "try와 catch", "함수 안에서 던진 오류는 부른 곳에서 잡아요")]
 o.append(table(96, 200, 1728, ["이럴 때", "쓰는 것", "까닭"], [[e(a), e(b), e(c)] for a, b, c in IFR], [560, 560, 608], 30, 104,
@@ -995,7 +995,7 @@ o.append(f'<div{rise(2)} style="position:absolute;left:{FX}px;top:760px;width:17
          + p(f"font-family:{MONO};font-size:34px;font-weight:700;color:{THR};white-space:nowrap", "throw") + p(f"font-size:30px;color:{INK}", "오류를 내는 쪽")
          + p(f"font-size:40px;font-weight:700;color:{GRAY}", "→")
          + p(f"font-family:{MONO};font-size:34px;font-weight:700;color:{TRY};white-space:nowrap", "try") + p(f"font-family:{MONO};font-size:34px;font-weight:700;color:{CAT};white-space:nowrap", "catch") + p(f"font-size:30px;color:{INK}", "오류를 받는 쪽") + '</div>')
-W("vsif", o, "if와 try는 언제 쓸까요? 수량처럼 내 코드가 직접 확인할 수 있으면 67의 if로 묻고, 안 되는 값이면 throw로 오류를 내요. 파일이 있는지는 72처럼 existsSync로 물어도 되고 try로 잡아도 돼요. JSON 안이 맞는지처럼 해 봐야 아는 것, 남이 만든 함수가 throw할 수 있는 것은 try와 catch로 받아요. throw는 오류를 내는 쪽, try와 catch는 받는 쪽이라고 기억해요.")
+W("vsif", o, "if와 try는 언제 쓸까요? 수량처럼 내 코드가 직접 확인할 수 있으면 2강의 if로 묻고, 안 되는 값이면 throw로 오류를 내요. 파일이 있는지는 7강처럼 existsSync로 물어도 되고 try로 잡아도 돼요. JSON 안이 맞는지처럼 해 봐야 아는 것, 남이 만든 함수가 throw할 수 있는 것은 try와 catch로 받아요. throw는 오류를 내는 쪽, try와 catch는 받는 쪽이라고 기억해요.")
 
 # =====================================================================================================================
 # Part 4: errors and traps
@@ -1023,7 +1023,7 @@ fc = Term(FX, fx.top + fx.h + 20, CW, term_rows("escopefix"), 22, attrs=rise(3))
 o.append(fc.html())
 o.append(trow(fc, 3, 1, GR, ttw("0", 22) + 30))
 o.append(note(FX, fc.top + fc.h + 26, CW, "try 앞에서 let으로 만들고, try 안에서는 값만 넣어요.", GR, 26, rise(3)))
-W("e-scope", o, "try 안에서 const로 만든 cart를 try 밖 8번 줄에서 쓰면 ReferenceError가 나요. 69에서 배운 대로 중괄호 안에서 만든 let과 const는 그 중괄호 밖에서 보이지 않아요. try의 중괄호도 똑같아요. 고칠 때는 try 앞에서 let으로 cart를 먼저 만들어 빈 배열을 넣어 두고, try 안에서는 등호로 값만 바꿔 넣어요. 파일이 없으면 빈 배열 그대로 남아서 0이 찍혀요. 바꿔 넣어야 하니 const가 아니라 let이에요." + REAL + PRET + FOLD, ("p4", "오류와 함정"))
+W("e-scope", o, "try 안에서 const로 만든 cart를 try 밖 8번 줄에서 쓰면 ReferenceError가 나요. 4강에서 배운 대로 중괄호 안에서 만든 let과 const는 그 중괄호 밖에서 보이지 않아요. try의 중괄호도 똑같아요. 고칠 때는 try 앞에서 let으로 cart를 먼저 만들어 빈 배열을 넣어 두고, try 안에서는 등호로 값만 바꿔 넣어요. 파일이 없으면 빈 배열 그대로 남아서 0이 찍혀요. 바꿔 넣어야 하니 const가 아니라 let이에요." + REAL + PRET + FOLD, ("p4", "오류와 함정"))
 
 o = [sec("e-swallow")] + head(P4, "catch에서 오류 내용을 안 찍으면 엉뚱한 까닭을 믿게 돼요", RED)
 for k, (name, lab, col) in enumerate([("eswallow", "안내만 찍을 때", RED), ("eswallowfix", "error.message도 찍을 때", GR)]):
@@ -1042,7 +1042,7 @@ for k, (name, lab, col) in enumerate([("eswallow", "안내만 찍을 때", RED),
         o.append(trow(con, 2, 0, GR, ttw("못 읽었어요: JSON.prase is not a function", 25) + 30))
         o.append(tag(x, con.top + con.h + 40, "진짜 까닭: parse를 prase로 잘못 쳤어요 (TypeError)", GR, 3, 28, lead=False, w=CW))
 o.append(caption("catch에는 적어도 error.message를 같이 찍어요. 오류를 숨기면 고칠 곳을 못 찾아요.", 960, 4))
-W("e-swallow", o, "왼쪽 catch는 어떤 오류가 나도 설정 파일이 깨졌어요만 찍어요. 그런데 1번 줄 JSON은 멀쩡해요. 진짜 까닭은 3번 줄에서 parse를 prase로 잘못 친 거예요. catch는 오류 종류를 가리지 않고 잡아서 이런 오타 오류까지 삼켜 버려요. 오른쪽처럼 error.message를 같이 찍으면 JSON.prase is not a function, 66에서 본 메서드 철자 오류라는 게 바로 보여요. catch를 쓸 때는 적어도 error.message를 같이 찍어 두는 습관을 들여요." + REAL + PRET)
+W("e-swallow", o, "왼쪽 catch는 어떤 오류가 나도 설정 파일이 깨졌어요만 찍어요. 그런데 1번 줄 JSON은 멀쩡해요. 진짜 까닭은 3번 줄에서 parse를 prase로 잘못 친 거예요. catch는 오류 종류를 가리지 않고 잡아서 이런 오타 오류까지 삼켜 버려요. 오른쪽처럼 error.message를 같이 찍으면 JSON.prase is not a function, 1강에서 본 메서드 철자 오류라는 게 바로 보여요. catch를 쓸 때는 적어도 error.message를 같이 찍어 두는 습관을 들여요." + REAL + PRET)
 
 o = [sec("e-throwstr")] + head(P4, "throw에 글자만 던지면 error.message가 undefined예요", RED)
 ed = eds("ethrowstr", 96, 196, 1040, 30)
@@ -1052,13 +1052,13 @@ o.append(ed.under(2, 9, '  console.log("주문 실패:", ', "error.message", RED
 con = Term(1180, 196, 644, term_rows("ethrowstr"), 30)
 o.append(con.html())
 o.append(trow(con, 2, 0, RED, ttw("주문 실패: undefined", 30) + 30))
-o.append(note(1180, con.top + con.h + 30, 644, "글자에는 message라는 칸이 없어요. 70에서 본 대로 없는 칸은 undefined예요.", RED, 28, fade(2)))
+o.append(note(1180, con.top + con.h + 30, 644, "글자에는 message라는 칸이 없어요. 5강에서 본 대로 없는 칸은 undefined예요.", RED, 28, fade(2)))
 FY = ed.top + ed.h + 50
 o.append(p(f"position:absolute;left:96px;top:{FY}px;font-size:28px;font-weight:700;color:{GR}", "고치기", rise(3)))
 o.append(f'<div{rise(3)} style="position:absolute;left:96px;top:{FY + 46}px;width:1728px;height:84px;box-sizing:border-box;border-radius:12px;background:{ED_BG};display:flex;align-items:center;padding:0 28px">'
          + p(f"font-family:{MONO};font-size:30px;white-space:pre;color:{JS['punc']}", jsyn("    throw ") + f'<span{MARK(3)} style="background:#1F8A4C66;border-radius:4px">' + jsyn("new Error(") + '</span>' + jsyn('"수량은 1 이상이어야 해요"') + f'<span{MARK(3)} style="background:#1F8A4C66;border-radius:4px">' + jsyn(")") + '</span>' + jsyn(";")) + '</div>')
 o.append(tag(96, FY + 180, "→ 주문 실패: 수량은 1 이상이어야 해요 (17쪽과 같은 출력)", GR, 3, 28, lead=False))
-W("e-throwstr", o, "throw 뒤에는 글자도 던질 수 있어서 오류 없이 실행돼요. 그런데 catch에서 error.message를 찍으면 undefined가 나와요. 던진 것이 오류 객체가 아니라 그냥 글자라서 message라는 칸이 없거든요. 70에서 배운 대로 없는 칸을 꺼내면 undefined예요. 고칠 때는 글자를 new Error 괄호 안에 넣어서 던져요. 그러면 3파트에서 본 것처럼 주문 실패 뒤에 설명이 제대로 나와요. throw 뒤에는 늘 new Error를 붙여요." + REAL + PRET)
+W("e-throwstr", o, "throw 뒤에는 글자도 던질 수 있어서 오류 없이 실행돼요. 그런데 catch에서 error.message를 찍으면 undefined가 나와요. 던진 것이 오류 객체가 아니라 그냥 글자라서 message라는 칸이 없거든요. 5강에서 배운 대로 없는 칸을 꺼내면 undefined예요. 고칠 때는 글자를 new Error 괄호 안에 넣어서 던져요. 그러면 3파트에서 본 것처럼 주문 실패 뒤에 설명이 제대로 나와요. throw 뒤에는 늘 new Error를 붙여요." + REAL + PRET)
 
 o = [sec("e-syntax")] + head(P4, "코드의 문법 오류는 try가 못 잡아요. 파일이 아예 실행되지 않아요", RED)
 ed = eds("esyntax", 96, 196, 1100, 30)
@@ -1068,14 +1068,14 @@ con = Term(96, ed.top + ed.h + 22, 1100, term_rows("esyntax"), 22, lh=1.38)
 o.append(con.html())
 ER = len(con.rows) - 1
 o.append(tline(con, 1, ER, 4, 1, RED, ttw(plain(con.rows[ER][1][4]), 22) + 16))
-o.append(note(1240, 196, 584, "1번 줄 \"프로그램을 켜요\"도 안 찍혔어요. node가 실행하기 전에 파일 전체를 읽다가 멈췄어요 (66).", RED, 28, fade(2)))
+o.append(note(1240, 196, 584, "1번 줄 \"프로그램을 켜요\"도 안 찍혔어요. node가 실행하기 전에 파일 전체를 읽다가 멈췄어요 (1강).", RED, 28, fade(2)))
 PE = NODE["snippets"]["esyntax"]["prettierError"].split("\n")[0].replace("[error] tools/out/esyntax.js: ", "")
 o.append(note(1240, 460, 584, f"저장할 때 Prettier도 정리하지 못하고 알려 줘요: <span style=\"font-family:{MONO};font-size:22px\">{e(PE)}</span>", GRAY, 26, fade(3)))
 o.append(p(f"position:absolute;left:1240px;top:700px;font-size:28px;font-weight:700;color:{GR}", "고치기", rise(4)))
 o.append(f'<div{rise(4)} style="position:absolute;left:1240px;top:746px;width:584px;height:84px;box-sizing:border-box;border-radius:12px;background:{ED_BG};display:flex;align-items:center;padding:0 24px">'
          + p(f"font-family:{MONO};font-size:30px;white-space:pre;color:{JS['punc']}", f'<span{MARK(4)} style="background:#1F8A4C66;border-radius:4px">' + jsyn("}") + '</span>' + jsyn(" catch (error) {")) + '</div>')
 o.append(tag(1240, 880, "try의 중괄호를 닫고 catch를 붙여요", GR, 4, 26, lead=False, w=584))
-W("e-syntax", o, "try가 모든 오류를 잡는 건 아니에요. 4번 줄 끝에서 try의 중괄호를 닫지 않고 catch를 적었어요. 이런 코드 자체의 문법 오류는 node가 실행을 시작하기 전에 파일 전체를 읽다가 찾아내요. 그래서 1번 줄 프로그램을 켜요도 찍히지 않고 SyntaxError: Unexpected token catch로 멈춰요. 66에서 같은 이름을 두 번 만들었을 때 파일 전체가 실행되지 않았던 것과 같아요. try는 실행하다가 생기는 오류만 잡아요. 저장할 때 Prettier도 정리하지 못하고 오류를 알려 주니, 저장했는데 모양이 안 바뀌면 문법부터 봐요." + REAL + " 코드는 Prettier가 정리하지 못해서 친 모양 그대로예요." + FOLD)
+W("e-syntax", o, "try가 모든 오류를 잡는 건 아니에요. 4번 줄 끝에서 try의 중괄호를 닫지 않고 catch를 적었어요. 이런 코드 자체의 문법 오류는 node가 실행을 시작하기 전에 파일 전체를 읽다가 찾아내요. 그래서 1번 줄 프로그램을 켜요도 찍히지 않고 SyntaxError: Unexpected token catch로 멈춰요. 1강에서 같은 이름을 두 번 만들었을 때 파일 전체가 실행되지 않았던 것과 같아요. try는 실행하다가 생기는 오류만 잡아요. 저장할 때 Prettier도 정리하지 못하고 오류를 알려 주니, 저장했는데 모양이 안 바뀌면 문법부터 봐요." + REAL + " 코드는 Prettier가 정리하지 못해서 친 모양 그대로예요." + FOLD)
 
 # =====================================================================================================================
 # Part 5: real situations
@@ -1117,8 +1117,8 @@ o.append(trow(con, 1, 1, CAT, ttw(plain(con.rows[1][1][0]), 20) + 30))
 o.append(trow(con, 3, 4, TRY, ttw("장바구니를 이어서 써요", 20) + 30))
 o.append(explorer(1266, 196, 558, ["main.js", "cart.json"], new={"cart.json": rise(2)}))
 o.append(tag(1266, 470, "첫 실행이 cart.json을 만들고, 두 번째 실행이 그 파일을 읽었어요", GRAY, 2, 26, lead=False, w=558))
-o.append(note(1266, 640, 558, "72에서는 fs.existsSync로 먼저 물었어요. try로 잡으면 파일이 없을 때도, 깨져 있을 때도 빈 장바구니로 시작해요.", INK, 28, rise(3)))
-W("x-cart", o, "72에서 만든 껐다 켜도 남는 장바구니를 try로 바꿨어요. 처음 실행할 때는 cart.json이 없어서 readFileSync가 72에서 본 ENOENT 오류를 내요. catch가 받아서 새 장바구니로 시작한다고 알리고, cart는 2번 줄의 빈 배열 그대로예요. 라떼를 넣고 파일에 저장해요. 두 번째 실행에서는 파일이 있어서 try가 끝까지 돌고 이어서 써요가 찍혀요. 72에서는 existsSync로 파일이 있는지 먼저 물었어요. try로 잡으면 파일이 없을 때뿐 아니라 내용이 깨져 있을 때도 빈 장바구니로 시작할 수 있어요." + REAL + PRET + " 파일 목록은 실행 뒤 폴더에 남은 파일로 그린 그림이에요.")
+o.append(note(1266, 640, 558, "7강에서는 fs.existsSync로 먼저 물었어요. try로 잡으면 파일이 없을 때도, 깨져 있을 때도 빈 장바구니로 시작해요.", INK, 28, rise(3)))
+W("x-cart", o, "7강에서 만든 껐다 켜도 남는 장바구니를 try로 바꿨어요. 처음 실행할 때는 cart.json이 없어서 readFileSync가 7강에서 본 ENOENT 오류를 내요. catch가 받아서 새 장바구니로 시작한다고 알리고, cart는 2번 줄의 빈 배열 그대로예요. 라떼를 넣고 파일에 저장해요. 두 번째 실행에서는 파일이 있어서 try가 끝까지 돌고 이어서 써요가 찍혀요. 7강에서는 existsSync로 파일이 있는지 먼저 물었어요. try로 잡으면 파일이 없을 때뿐 아니라 내용이 깨져 있을 때도 빈 장바구니로 시작할 수 있어요." + REAL + PRET + " 파일 목록은 실행 뒤 폴더에 남은 파일로 그린 그림이에요.")
 
 o = [sec("x-order")] + head(P5, "잘못된 주문은 throw로 막고, 나머지 주문은 계속 받아요", GR)
 ed = eds("xorder", 96, 186, 1060, 21, lh=1.36)
@@ -1138,7 +1138,7 @@ o.append(lspot_off(4))
 o.append(p(f"position:absolute;left:1196px;top:{con.top + con.h + 50}px;font-size:28px;font-weight:700;color:{GRAY}", "받은 주문 합계"))
 o.append(p(f"position:absolute;left:1196px;top:{con.top + con.h + 90}px;font-family:{MONO};font-size:96px;font-weight:700;color:{GR}", "23500", ' id="sum2"' + COUNT(4)))
 o.append(tag(1196, con.top + con.h + 250, "라떼 2잔 10000 + 아메리카노 3잔 13500", GRAY, 4, 26, lead=False, mono=False, w=628))
-W("x-order", o, "주문 네 건 중 두 건이 잘못됐어요. 모카는 메뉴에 없고, 라떼 0잔은 수량이 틀렸어요. orderPrice는 메뉴에 없는 이름이면 4번 줄에서, 수량이 1보다 작으면 7번 줄에서 각각 다른 설명으로 오류를 던져요. 70에서 배운 in으로 메뉴에 있는지 묻고, 71에서 배운 구조 분해로 주문을 이름과 수량으로 나눠 담았어요. 반복 안의 try가 오류를 받아서 못 받은 까닭을 찍고 다음 주문으로 넘어가요. 그래서 맞는 두 건만 합계 23500원에 들어가요. 2파트에서 본 반복 안의 try, 3파트의 throw를 같이 쓴 모양이에요." + REAL + PRET)
+W("x-order", o, "주문 네 건 중 두 건이 잘못됐어요. 모카는 메뉴에 없고, 라떼 0잔은 수량이 틀렸어요. orderPrice는 메뉴에 없는 이름이면 4번 줄에서, 수량이 1보다 작으면 7번 줄에서 각각 다른 설명으로 오류를 던져요. 5강에서 배운 in으로 메뉴에 있는지 묻고, 6강에서 배운 구조 분해로 주문을 이름과 수량으로 나눠 담았어요. 반복 안의 try가 오류를 받아서 못 받은 까닭을 찍고 다음 주문으로 넘어가요. 그래서 맞는 두 건만 합계 23500원에 들어가요. 2파트에서 본 반복 안의 try, 3파트의 throw를 같이 쓴 모양이에요." + REAL + PRET)
 
 # =====================================================================================================================
 # end: trouble, recap, cheatsheet
@@ -1238,7 +1238,7 @@ for i, (ic, c, h, a, b) in enumerate(PARTS):
 t.append(f'<p style="position:absolute;left:96px;top:880px;font-size:30px;color:{SUB}">{page.get("setup", 0)}쪽은 준비, {page.get("trouble", 0)}–{page.get("cheatsheet", 0)}쪽은 막힐 때와 정리, 한 장 요약이에요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
     f.write("\n".join(t) + "\n<aside>" + e("1파트는 오류 한 번에 프로그램이 멈추는 장면과 try, catch의 큰 그림이에요. 2파트는 어느 줄이 실행되고 건너뛰는지, error에 든 이름과 설명, finally, 반복 안의 try를 하나씩 봐요. 3파트는 수량 0 같은 잘못된 값을 throw new Error로 직접 막고, return -1이나 if와 비교해요. 4파트는 try 안의 const, 오류를 숨기는 catch, 글자만 던지는 throw, try가 못 잡는 문법 오류예요. 5파트는 깨진 설정 파일, 없는 장바구니 파일, 잘못된 주문을 실제로 처리해요.") + "</aside>\n</section>\n")
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-04T05:00:00Z"}, "lists": "js", "title": "JS 11: 예외 처리 (try, catch, finally, throw)", "order": ORDER, "sections": SECTIONS,
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-04T05:00:00Z"}, "lists": "js", "title": "예외 처리", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},
         "designSystems": []}

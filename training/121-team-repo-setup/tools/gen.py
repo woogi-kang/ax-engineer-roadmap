@@ -1,4 +1,4 @@
-"""Generates every slide of the extra deck "팀 레포 첫 세팅" and slides/deck.json.
+"""Generates every slide of the deck "팀 저장소 처음 설정하기" and slides/deck.json.
 
 Story: kim makes the team repo cafe-app (우리 카페, Next.js). First the accident (no .gitignore: lee clones
 and gets .env.local with the DB password) and the mess (everyone pushes to main). Then the right order:
@@ -437,14 +437,14 @@ HOW_GH = "GitHub 화면은 docs.github.com의 메뉴 이름에 맞춰 다시 그
 # ============================== cover ==============================
 CUR[0] = "cover"
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px;overflow:hidden">',
-       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 121</p>',
-       f'<h1{SLAM(1)} style="font-size:100px;font-weight:900;line-height:1.15;color:#F6F5F1">팀 레포<br>첫 세팅</h1>',
+       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 터미널과 Git 12강</p>',
+       f'<h1{SLAM(1)} style="font-size:100px;font-weight:900;line-height:1.15;color:#F6F5F1">팀 저장소<br>처음 설정하기</h1>',
        '<p style="font-size:40px;line-height:1.4;color:#BFC6D4">비밀 값은 레포 밖에 두고<br>main은 PR로만 바꿔요</p>']
 cl = T("gitignore-ours", "git status --short")
 h_, cw_, chh = term(cl, RIGHT - round(tneed(cl, 28)) - 8, 300, size=28, tid="cov-term", extra="background:#262D3A")
 cov.append(h_)
 cov.append(shine(2, "cov-term"))
-W("cover", cov, "팀 프로젝트 레포를 처음 만드는 분을 위한 챕터예요. 레포를 만든 사람이 첫 커밋 전에 한 번 해 두면 팀원 모두가 편해지는 세팅을 순서대로 모았어요. 06에서 팀 레포를 같이 써 봤고, 102에서 .env.local을 만들어 봤다면 바로 따라올 수 있어요. 예제는 Next.js로 만든 우리 카페 앱 cafe-app이에요. 오른쪽 화면은 세팅을 마친 뒤의 git status예요. 올라갈 파일만 남아 있어요. " + HOW, ("intro", "들어가기"))
+W("cover", cov, "팀 프로젝트 레포를 처음 만드는 분을 위한 챕터예요. 레포를 만든 사람이 첫 커밋 전에 한 번 해 두면 팀원 모두가 편해지는 세팅을 순서대로 모았어요. 6강에서 팀 레포를 같이 써 봤고, Next.js 9강에서 .env.local을 만들어 봤다면 바로 따라올 수 있어요. 예제는 Next.js로 만든 우리 카페 앱 cafe-app이에요. 오른쪽 화면은 세팅을 마친 뒤의 git status예요. 올라갈 파일만 남아 있어요. " + HOW, ("intro", "들어가기"))
 
 ORDER.append("toc")
 
@@ -489,7 +489,7 @@ ph, pw, phh = term(pl, PX, PY, size=24, tid="t-park", title="park의 터미널",
 o.append(ph)
 o.append(lab(L, PY + 30, "park의 \"fix: 급하게 고침\"은<br>pull부터 하라며 거절됐어요", PARK, 30, order=3, at=DELAY(300)))
 o.append(caption("규칙이 없으면 서로 기다리지 않고 main에 바로 올려요.", 956))
-W("why-main", o, "두 번째 장면이에요. 규칙 없이 셋이 main에 바로 push했어요. park이 wip라는 커밋을 먼저 올렸고, lee는 push가 거절되자 git pull origin main으로 합친 뒤 다시 올렸어요. 이때 Merge branch 'main' of ... 커밋이 생겼어요. 그 사이 park의 급한 수정은 fetch first로 거절돼 아직 못 올라갔어요. 누가 무엇을 바꿨는지 보려면 커밋을 하나씩 열어 봐야 해요. 이번 자료의 뒷부분에서 main을 PR로만 바꾸게 막아서 이 장면을 없애요. 합치기 커밋이 왜 생기는지는 06과 08에서 봤어요. " + HOW)
+W("why-main", o, "두 번째 장면이에요. 규칙 없이 셋이 main에 바로 push했어요. park이 wip라는 커밋을 먼저 올렸고, lee는 push가 거절되자 git pull origin main으로 합친 뒤 다시 올렸어요. 이때 Merge branch 'main' of ... 커밋이 생겼어요. 그 사이 park의 급한 수정은 fetch first로 거절돼 아직 못 올라갔어요. 누가 무엇을 바꿨는지 보려면 커밋을 하나씩 열어 봐야 해요. 이번 자료의 뒷부분에서 main을 PR로만 바꾸게 막아서 이 장면을 없애요. 합치기 커밋이 왜 생기는지는 6강과 8강에서 봤어요. " + HOW)
 
 # ============================== map ==============================
 o = [sec("map")] + head("들어가기", "첫 세팅은 레포를 만든 사람이 한 번에 해요", INK)
@@ -570,7 +570,7 @@ o.append(flist(PL, 1044, "pl", 2))
 o.append(path_svg(f"M600,{ZY + 110 + 3 * 58 + 19} C800,{ZY + 110 + 3 * 58 + 19} 850,{ZY + 129} 1016,{ZY + 129}", OR, order=3, dashed=True))
 o.append(lab(1044, ZY + 400, "cp .env.example .env.local 뒤<br>값을 채워요", OR, 26, order=3, at=DELAY(300)))
 o.append(caption("이름은 레포에 올리고, 값과 다시 생기는 폴더는 각자 컴퓨터에 둬요.", 920))
-W("public-rule", o, "공개 레포의 규칙은 하나예요. GitHub에는 코드와 값의 이름만 올리고, 값은 각자 컴퓨터에 둬요. 왼쪽은 레포에 올라가서 팀원 누구나 받는 파일이에요. 오른쪽은 각자 컴퓨터에만 있는 것들이에요. .env.local과 인증서는 비밀 값이라서, node_modules와 .next는 명령 한 번이면 다시 생기고 크기만 커서 올리지 않아요. 둘을 잇는 것이 .env.example이에요. 팀원은 이 파일을 복사해 .env.local을 만들고 값을 채워요. 값은 어떻게 주고받나요? 125 비밀 값 나누기에서 따로 봐요.")
+W("public-rule", o, "공개 레포의 규칙은 하나예요. GitHub에는 코드와 값의 이름만 올리고, 값은 각자 컴퓨터에 둬요. 왼쪽은 레포에 올라가서 팀원 누구나 받는 파일이에요. 오른쪽은 각자 컴퓨터에만 있는 것들이에요. .env.local과 인증서는 비밀 값이라서, node_modules와 .next는 명령 한 번이면 다시 생기고 크기만 커서 올리지 않아요. 둘을 잇는 것이 .env.example이에요. 팀원은 이 파일을 복사해 .env.local을 만들고 값을 채워요. 값은 어떻게 주고받나요? 16강(API 키와 환경 변수 관리)에서 따로 봐요.")
 
 # ============================== part 2: status-before ==============================
 EB2 = "2. 올리지 않을 파일 고르기"
@@ -608,7 +608,7 @@ ei = next(i for i, l in enumerate(cl) if l[1].endswith(".env.example"))
 o.append(pen_box(2, L + 18, ty(TY, ei, S) + 2, tw(cl[ei][1].expandtabs(8), S) + 30, lh(S) - 4, OR, 4))
 o.append(lab(LX, ty(TY, ei, S) - 60, ".env.example까지<br>숨었어요. 팀원이 받을<br>이름 목록이에요", OR, 28, order=2, at=DELAY(200)))
 o.append(caption("34번째 줄 .env*는 .env로 시작하는 파일을 다 숨기고, certs/는 목록에 없어요.", TY + th_ + 60))
-W("next-default", o, "create-next-app이 만들어 준 .gitignore만으로는 두 군데가 모자라요. 이 .gitignore는 102에서 본 Next.js 16.5.1 기본 파일 그대로예요. 34번째 줄 .env*가 .env.local을 숨겨 줘서 반은 맞아요. 그런데 첫째, certs/는 목록에 없어서 인증서가 ??로 남아요. *.pem은 있지만 우리 인증서는 .cert로 끝나요. 둘째, .env*가 이름만 적은 .env.example까지 숨겨요. git status에 .env.example이 안 보이는 것이 그 때문이에요. check-ignore -v는 어느 파일이 몇 번째 줄 규칙에 걸렸는지 알려 줘요. certs/x.cert는 어떤 규칙에도 걸리지 않아서 출력에 없어요. " + HOW)
+W("next-default", o, "create-next-app이 만들어 준 .gitignore만으로는 두 군데가 모자라요. 이 .gitignore는 Next.js 9강에서 본 Next.js 16.5.1 기본 파일 그대로예요. 34번째 줄 .env*가 .env.local을 숨겨 줘서 반은 맞아요. 그런데 첫째, certs/는 목록에 없어서 인증서가 ??로 남아요. *.pem은 있지만 우리 인증서는 .cert로 끝나요. 둘째, .env*가 이름만 적은 .env.example까지 숨겨요. git status에 .env.example이 안 보이는 것이 그 때문이에요. check-ignore -v는 어느 파일이 몇 번째 줄 규칙에 걸렸는지 알려 줘요. certs/x.cert는 어떤 규칙에도 걸리지 않아서 출력에 없어요. " + HOW)
 
 # ============================== gitignore ==============================
 o = [sec("gitignore")] + head(EB2, "우리 팀 .gitignore는 네 묶음이에요", RED)
@@ -623,7 +623,7 @@ for i, t in enumerate(GI):
         groups.append(cur_)
     elif t and cur_:
         cur_[1] = i
-GT = [("비밀 값", ".env.local, 인증서. 102의 .env*에<br>!.env.example과 certs/를 더했어요", RED),
+GT = [("비밀 값", ".env.local, 인증서. Next.js 9강의 .env*에<br>!.env.example과 certs/를 더했어요", RED),
       ("설치하면 다시 생겨요", "npm install이 만드는 node_modules", GRAY),
       ("빌드하면 다시 생겨요", "npm run dev, build가 만드는 .next 등", GRAY),
       ("각자 컴퓨터에만 있어요", "Vercel 연결 정보, Mac의 .DS_Store, 로그", GRAY)]
@@ -662,7 +662,7 @@ o.append(underline(4, tx(TX, 0, S), tx(TX, len(cl[si][1]), S), ty(250, si, S) + 
 o.append(lab(L, 640, "check-ignore -v는 마지막으로 맞은 규칙을 보여 줘요.<br>3번째 줄 느낌표 규칙이 맞았으니 숨지 않아요.", INK, 28, order=3, w=TX - L - 40))
 o.append(lab(L, 780, "그래서 git status에 ?? .env.example이 다시 나와요.", GR, 28, order=4, w=TX - L - 40))
 o.append(why("느낌표가 없으면 .env*가 .env.example까지 숨겨서 팀원이 받을 이름 목록이 사라져요."))
-W("negate", o, ".env* 아래에 !.env.example 한 줄을 더하면 .env.example만 다시 올라가요. 느낌표는 위에서 숨긴 것 가운데 이 파일은 빼 달라는 뜻이에요. 102에서 한 번 본 줄이에요. 순서가 중요해요. 느낌표 줄이 .env*보다 위에 있으면 아래 .env*가 다시 숨겨요. 오른쪽 check-ignore -v 결과에서 .env.example 줄은 숨겨진 것처럼 보이지만, 걸린 규칙이 느낌표로 시작해서 실제로는 숨지 않아요. 아래 git status에 ?? .env.example이 나오는 것으로 확인해요. " + HOW)
+W("negate", o, ".env* 아래에 !.env.example 한 줄을 더하면 .env.example만 다시 올라가요. 느낌표는 위에서 숨긴 것 가운데 이 파일은 빼 달라는 뜻이에요. Next.js 9강에서 한 번 본 줄이에요. 순서가 중요해요. 느낌표 줄이 .env*보다 위에 있으면 아래 .env*가 다시 숨겨요. 오른쪽 check-ignore -v 결과에서 .env.example 줄은 숨겨진 것처럼 보이지만, 걸린 규칙이 느낌표로 시작해서 실제로는 숨지 않아요. 아래 git status에 ?? .env.example이 나오는 것으로 확인해요. " + HOW)
 
 # ============================== status-after ==============================
 o = [sec("status-after")] + head(EB2, "이제 올라갈 파일만 ??로 남아요", RED)
@@ -721,7 +721,7 @@ px0 = L + 2 + 28 + mx(len("DATABASE_URL=postgresql://"), ES)
 o.append(lab(px0 + mx(len("cafe_user:cafe1234@db.example.com:5432/cafe"), ES) + 48, fy2(0) + 2, "비밀번호는 여기에만", RED, 26, order=2))
 o.append(caption("새 값이 생기면 .env.example에 이름부터 적어요. 서버에서만 읽는 값에는 NEXT_PUBLIC_을 붙이지 않아요.", LOY + fhh2 + 36))
 o.append(why(".env.example이 있으면 팀원이 어떤 값을 채워야 하는지 묻지 않고 알아요."))
-W("env-example", o, ".env.example과 .env.local은 이름이 같고 값만 달라요. 첫 클릭에 두 파일의 같은 이름을 같은 색으로 짝지어요. .env.example은 레포에 올라가니까 값은 비우고, 주석으로 무엇인지 적어 둬요. 인증서 경로 certs/x.cert처럼 비밀이 아니고 모두 같은 값은 그대로 적어도 돼요. .env.local에는 실제 값이 들어가요. 둘째 클릭에 비밀번호를 짚어요. 이 줄은 레포에 절대 올라가지 않아요. 102에서 본 것처럼 NEXT_PUBLIC_이 붙은 값은 브라우저로 가는 JS 파일에 그대로 박혀요. 데이터베이스 주소처럼 서버에서만 쓰는 값에는 붙이지 않아요. 비밀번호와 주소는 연습용으로 지어낸 값이에요.", ("share", "같이 쓸 파일 만들기"))
+W("env-example", o, ".env.example과 .env.local은 이름이 같고 값만 달라요. 첫 클릭에 두 파일의 같은 이름을 같은 색으로 짝지어요. .env.example은 레포에 올라가니까 값은 비우고, 주석으로 무엇인지 적어 둬요. 인증서 경로 certs/x.cert처럼 비밀이 아니고 모두 같은 값은 그대로 적어도 돼요. .env.local에는 실제 값이 들어가요. 둘째 클릭에 비밀번호를 짚어요. 이 줄은 레포에 절대 올라가지 않아요. Next.js 9강에서 본 것처럼 NEXT_PUBLIC_이 붙은 값은 브라우저로 가는 JS 파일에 그대로 박혀요. 데이터베이스 주소처럼 서버에서만 쓰는 값에는 붙이지 않아요. 비밀번호와 주소는 연습용으로 지어낸 값이에요.", ("share", "같이 쓸 파일 만들기"))
 
 # ============================== readme ==============================
 o = [sec("readme")] + head(EB3, "README에는 받은 사람이 칠 명령 세 줄을 적어요", BL)
@@ -785,13 +785,13 @@ cols = [(0, 430, f"font-size:30px;font-weight:700;color:{INK}"), (450, 560, f"fo
 o.append(lab(L, 222, "어디서", GRAY, 26))
 o.append(lab(L + 450, 222, "무엇을 숨겼나", GRAY, 26))
 o.append(lab(L + 1030, 222, "누가, 언제", GRAY, 26))
-data = [[e("04 · Git diff"), f'{code(".env", size=26)} 한 줄', "나 혼자, 연습 저장소에서"],
-        [e("102 · Next.js 9"), f'{code(".env*", size=26)} 아래 {code("!.env.example", size=26)}', "나 혼자, 환경 변수를 처음 쓸 때"],
+data = [[e("4강 · diff"), f'{code(".env", size=26)} 한 줄', "나 혼자, 연습 저장소에서"],
+        [e("Next.js 9강"), f'{code(".env*", size=26)} 아래 {code("!.env.example", size=26)}', "나 혼자, 환경 변수를 처음 쓸 때"],
         [f'<span style="color:{BL}">이번 자료</span>', f'{code(".env*", size=26)} {code("!.env.example", size=26)} {code("certs/", size=26)}<br>README, PR 템플릿까지',
          "레포를 만든 사람이 팀 모두를 위해, 첫 커밋 전에"]]
 o += rows(L, 270, 1728, data, cols, 150, order_of=lambda i: i + 1, kind="rise", dim="cmp")
 o.append(lab(L, 760, "다른 점은 시점이에요. 첫 커밋 전에 넣으면 git rm --cached로 되돌릴 일이 없어요.", INK, 32, order=3, at=DELAY(300)))
-W("compare", o, "앞 챕터의 .gitignore와 비교해 봐요. 04에서는 연습 저장소에 .env 한 줄을 적어 Git에서 빼는 법을 봤어요. 102에서는 create-next-app이 만든 .env*에 !.env.example을 더했어요. 둘 다 나 혼자 쓰는 저장소였어요. 이번에는 레포를 만든 사람이 팀 모두가 받을 규칙을 첫 커밋 전에 넣어요. 무엇을 숨기는지는 같고, 넣는 시점과 받는 사람이 달라요. 이미 커밋한 뒤에 숨기려면 04에서 본 git rm --cached가 필요해요. 그 장면은 5파트에서 다시 봐요.")
+W("compare", o, "앞 챕터의 .gitignore와 비교해 봐요. 4강에서는 연습 저장소에 .env 한 줄을 적어 Git에서 빼는 법을 봤어요. Next.js 9강에서는 create-next-app이 만든 .env*에 !.env.example을 더했어요. 둘 다 나 혼자 쓰는 저장소였어요. 이번에는 레포를 만든 사람이 팀 모두가 받을 규칙을 첫 커밋 전에 넣어요. 무엇을 숨기는지는 같고, 넣는 시점과 받는 사람이 달라요. 이미 커밋한 뒤에 숨기려면 4강에서 본 git rm --cached가 필요해요. 그 장면은 5파트에서 다시 봐요.")
 
 # ============================== part 4: new-repo ==============================
 EB4 = "4. GitHub 설정"
@@ -819,8 +819,8 @@ RLX = BX + BW + 60
 o.append(lab(RLX, BY + 52 + 214, "Public을 골라요", GR, 30, order=1, at=DELAY(400)))
 o.append(pen_box(2, BX + CX - 14, BY + 52 + 388, 470, 166, OR, 4))
 o.append(lab(RLX, BY + 52 + 400, "셋 다 비워 둬요.<br>여기서 README를 만들면<br>첫 push가 거절돼요", OR, 28, order=2, w=RIGHT - RLX, at=DELAY(200)))
-o.append(lab(L, 930, "터미널로는 11의 " + code("gh repo create cafe-app --public --source=. --remote=origin", size=24) + " 이에요.", SUB, 26))
-W("new-repo", o, "GitHub에서 New repository를 눌러 레포를 만들어요. 이름은 cafe-app, 공개 범위는 Public이에요. README, .gitignore, License는 모두 비워 둬요. 이미 내 컴퓨터에 프로젝트가 있으니까 GitHub 쪽은 커밋 없이 빈 레포여야 해요. 여기서 README를 만들면 GitHub에 내 컴퓨터에 없는 커밋이 하나 생겨서 첫 git push origin main이 fetch first로 거절돼요. 이 경우는 정리 표에서 다시 봐요. GitHub Docs도 기존 저장소를 가져올 때는 이 항목들을 고르지 말라고 적어 두었어요. 11에서 배운 gh로 만들 때는 --push를 붙이지 않고 다음 장처럼 push를 따로 쳐요. 실제 화면에서는 공개 범위가 드롭다운으로 나올 수 있어요. " + HOW_GH, ("github", "GitHub 설정"))
+o.append(lab(L, 930, "터미널로는 11강의 " + code("gh repo create cafe-app --public --source=. --remote=origin", size=24) + " 이에요.", SUB, 26))
+W("new-repo", o, "GitHub에서 New repository를 눌러 레포를 만들어요. 이름은 cafe-app, 공개 범위는 Public이에요. README, .gitignore, License는 모두 비워 둬요. 이미 내 컴퓨터에 프로젝트가 있으니까 GitHub 쪽은 커밋 없이 빈 레포여야 해요. 여기서 README를 만들면 GitHub에 내 컴퓨터에 없는 커밋이 하나 생겨서 첫 git push origin main이 fetch first로 거절돼요. 이 경우는 정리 표에서 다시 봐요. GitHub Docs도 기존 저장소를 가져올 때는 이 항목들을 고르지 말라고 적어 두었어요. 11강에서 배운 gh로 만들 때는 --push를 붙이지 않고 다음 장처럼 push를 따로 쳐요. 실제 화면에서는 공개 범위가 드롭다운으로 나올 수 있어요. " + HOW_GH, ("github", "GitHub 설정"))
 
 # ============================== first-push ==============================
 o = [sec("first-push")] + head(EB4, "첫 커밋을 만들고 git push origin main으로 올려요", GR)
@@ -836,7 +836,7 @@ o.append(lab(LX, ty(TY, ci + 3, S), "여덟 파일 가운데<br>.env.local, cert
 o.append(run(2, L + 12, ty(TY, pi, S), tw_ - 24, lh(S)))
 o.append(lab(LX, ty(TY, pi, S) + 4, "GitHub에 main이<br>생겼어요", GR, 28, order=2, w=RIGHT - LX, at=DELAY(250)))
 o.append(run_off(3))
-W("first-push", o, "확인을 마쳤으니 첫 커밋을 만들어요. git add .으로 올리고 Conventional Commits 형식으로 chore: 팀 프로젝트 첫 세팅이라고 적어요. 커밋 결과에 create mode로 나온 여덟 파일이 레포에 들어간 전부예요. .env.local, certs, node_modules, .next는 없어요. 그다음 git remote add origin으로 GitHub 주소를 이어 주고 git push origin main으로 올려요. 처음 올리는 거라 [new branch]로 나와요. 첫 클릭에 commit, 둘째 클릭에 push 줄을 짚어요. 실제 GitHub는 처음 push할 때 브라우저 로그인 창이 뜰 수 있어요. 11에서 gh auth login을 했다면 그대로 넘어가요. " + HOW + " GitHub 자리는 내 컴퓨터의 작은 서버가 대신했어요.")
+W("first-push", o, "확인을 마쳤으니 첫 커밋을 만들어요. git add .으로 올리고 Conventional Commits 형식으로 chore: 팀 프로젝트 첫 세팅이라고 적어요. 커밋 결과에 create mode로 나온 여덟 파일이 레포에 들어간 전부예요. .env.local, certs, node_modules, .next는 없어요. 그다음 git remote add origin으로 GitHub 주소를 이어 주고 git push origin main으로 올려요. 처음 올리는 거라 [new branch]로 나와요. 첫 클릭에 commit, 둘째 클릭에 push 줄을 짚어요. 실제 GitHub는 처음 push할 때 브라우저 로그인 창이 뜰 수 있어요. 11강에서 gh auth login을 했다면 그대로 넘어가요. " + HOW + " GitHub 자리는 내 컴퓨터의 작은 서버가 대신했어요.")
 
 # ============================== invite ==============================
 o = [sec("invite")] + head(EB4, "팀원은 Settings › Collaborators에서 초대해요", GR)
@@ -859,8 +859,8 @@ o.append(cursor_off(2))
 RLX = BX + BW + 50
 o.append(lab(RLX, BY + 120, "GitHub 아이디로<br>찾아서 초대해요", GR, 28, order=1, w=RIGHT - RLX, at=DELAY(400)))
 o.append(lab(RLX, BY + 300, "팀원은 메일이나<br>레포 주소 뒤 /invitations<br>페이지에서 수락해요", INK, 26, w=RIGHT - RLX))
-o.append(caption("초대와 수락 순서는 06에서 해 봤어요. 수락해야 push할 수 있어요.", 900))
-W("invite", o, "팀원 초대는 06에서 해 본 그대로예요. Settings의 Collaborators에서 Add people을 누르고 팀원의 GitHub 아이디를 찾아 초대해요. 팀원이 메일이나 레포 주소 뒤에 /invitations를 붙인 페이지에서 수락하기 전까지는 Pending invite로 남아 있고 push도 못 해요. 초대된 사람은 쓰기(Write) 권한을 받아요. 레포를 만든 사람은 관리자(Admin)예요. 이 차이가 5파트의 관리자 함정과 이어져요. " + HOW_GH)
+o.append(caption("초대와 수락 순서는 6강에서 해 봤어요. 수락해야 push할 수 있어요.", 900))
+W("invite", o, "팀원 초대는 6강에서 해 본 그대로예요. Settings의 Collaborators에서 Add people을 누르고 팀원의 GitHub 아이디를 찾아 초대해요. 팀원이 메일이나 레포 주소 뒤에 /invitations를 붙인 페이지에서 수락하기 전까지는 Pending invite로 남아 있고 push도 못 해요. 초대된 사람은 쓰기(Write) 권한을 받아요. 레포를 만든 사람은 관리자(Admin)예요. 이 차이가 5파트의 관리자 함정과 이어져요. " + HOW_GH)
 
 # ============================== protect ==============================
 o = [sec("protect")] + head(EB4, "main은 PR과 승인 1명을 거쳐야 바뀌게 막아요", GR)
@@ -929,9 +929,9 @@ o.append(f'<div style="position:absolute;left:30px;top:130px;width:{PW - 60}px;h
          + p(f"font-size:20px;font-weight:700;color:{INK};margin-top:12px", "Merging is blocked") + '</div>')
 o.append(at(30, 384, gh_button("Merge pull request", color="#94A3B8")))
 o.append('</div></div>')
-o.append(lab(PX, 760, "승인과 Approve 버튼은<br>122 PR 리뷰에서 봐요", INK, 26, order=3, w=PW, at=DELAY(300)))
+o.append(lab(PX, 760, "승인과 Approve 버튼은<br>13강 코드 리뷰에서 봐요", INK, 26, order=3, w=PW, at=DELAY(300)))
 o.append(caption("처음부터 이름표에서 일하면 이 장면은 생기지 않아요.", 956))
-W("via-branch", o, "거절된 커밋은 06의 사례 8과 같은 순서로 이름표에 옮겨요. 첫 클릭에 앞 세 줄을 밝혀요. git branch feature/lee-menu로 지금 커밋에 이름표를 붙이고, git reset --hard HEAD~1로 main을 한 칸 되돌려요. 둘째 클릭에 뒤 네 줄을 밝혀요. git checkout으로 이름표로 옮겨 가서 git push origin feature/lee-menu로 이름표를 올려요. 셋째 클릭에 오른쪽 PR 화면이 들어와요. PR을 열면 승인 1명이 있을 때까지 Merge 버튼이 막혀 있어요. 승인하는 법은 122 PR 리뷰에서 봐요. 처음부터 이름표에서 일했다면 이 장은 필요 없어요. " + HOW + " 실제 GitHub는 이름표를 처음 올릴 때 remote: Create a pull request for 'feature/lee-menu' 같은 안내 줄을 더 보내요. 대신한 서버는 그 줄을 보내지 않아서 빠졌어요. PR 화면은 다시 그렸어요.")
+W("via-branch", o, "거절된 커밋은 6강의 사례 8과 같은 순서로 이름표에 옮겨요. 첫 클릭에 앞 세 줄을 밝혀요. git branch feature/lee-menu로 지금 커밋에 이름표를 붙이고, git reset --hard HEAD~1로 main을 한 칸 되돌려요. 둘째 클릭에 뒤 네 줄을 밝혀요. git checkout으로 이름표로 옮겨 가서 git push origin feature/lee-menu로 이름표를 올려요. 셋째 클릭에 오른쪽 PR 화면이 들어와요. PR을 열면 승인 1명이 있을 때까지 Merge 버튼이 막혀 있어요. 승인하는 법은 13강(코드 리뷰와 PR 병합)에서 봐요. 처음부터 이름표에서 일했다면 이 장은 필요 없어요. " + HOW + " 실제 GitHub는 이름표를 처음 올릴 때 remote: Create a pull request for 'feature/lee-menu' 같은 안내 줄을 더 보내요. 대신한 서버는 그 줄을 보내지 않아서 빠졌어요. PR 화면은 다시 그렸어요.")
 
 # ============================== merge-settings ==============================
 o = [sec("merge-settings")] + head(EB4, "합치기 버튼은 하나만 켜고, 합친 이름표는 자동으로 지워요", GR)
@@ -953,10 +953,10 @@ o.append(zoom(1, ZX, ZY_, 560, 210, pad=60, max_scale=2.2))
 o.append(zoom_off(2))
 o.append(pen_box(3, BX + MX - 16, BY + 52 + 504, 700, 90, OR, 4))
 RLX = BX + BW + 50
-o.append(lab(RLX, BY + 52 + 140, "하나만 켜요.<br>예시는 Squash예요.<br>무엇을 켤지는<br>팀이 정해요 (08)", GR, 26, order=1, w=RIGHT - RLX, at=DELAY(400)))
+o.append(lab(RLX, BY + 52 + 140, "하나만 켜요.<br>예시는 Squash예요.<br>무엇을 켤지는<br>팀이 정해요 (8강)", GR, 26, order=1, w=RIGHT - RLX, at=DELAY(400)))
 o.append(lab(RLX, BY + 52 + 504, "합친 뒤 GitHub의<br>이름표를 지워요", OR, 26, order=3, w=RIGHT - RLX, at=DELAY(200)))
 o.append(why("버튼이 하나뿐이면 PR마다 합치는 방식이 섞이지 않아서 main 기록이 한 모양으로 쌓여요."))
-W("merge-settings", o, "합치기 방식과 이름표 정리는 Settings의 General에 있는 Pull Requests 칸에서 정해요. Allow merge commits, Allow squash merging, Allow rebase merging 가운데 하나만 켜면 PR의 Merge 버튼에 그 방식 하나만 나와요. 세 방식의 차이는 08에서 봤어요. 여기서는 예시로 Squash만 켰지만 어느 것을 켤지는 팀이 정해요. 첫 클릭에 세 칸을 확대하고 둘째 클릭에 돌아와요. 셋째 클릭에 Automatically delete head branches를 짚어요. 켜 두면 PR을 합친 뒤 GitHub에 남은 feature 이름표를 자동으로 지워요. 지운 이름표는 PR 화면에서 되살릴 수 있어요. 내 컴퓨터의 이름표는 그대로라서 08에서 본 git branch -D로 따로 지워요. 이 설정들은 관리자만 바꿀 수 있어요. " + HOW_GH)
+W("merge-settings", o, "합치기 방식과 이름표 정리는 Settings의 General에 있는 Pull Requests 칸에서 정해요. Allow merge commits, Allow squash merging, Allow rebase merging 가운데 하나만 켜면 PR의 Merge 버튼에 그 방식 하나만 나와요. 세 방식의 차이는 8강에서 봤어요. 여기서는 예시로 Squash만 켰지만 어느 것을 켤지는 팀이 정해요. 첫 클릭에 세 칸을 확대하고 둘째 클릭에 돌아와요. 셋째 클릭에 Automatically delete head branches를 짚어요. 켜 두면 PR을 합친 뒤 GitHub에 남은 feature 이름표를 자동으로 지워요. 지운 이름표는 PR 화면에서 되살릴 수 있어요. 내 컴퓨터의 이름표는 그대로라서 8강에서 본 git branch -D로 따로 지워요. 이 설정들은 관리자만 바꿀 수 있어요. " + HOW_GH)
 
 # ============================== part 5: clone-check ==============================
 EB5 = "5. 팀원 컴퓨터에서 확인하고 정리하기"
@@ -980,7 +980,7 @@ DX, DY = RIGHT - round(dn) - 8, 720
 h_, dw, dh = term(DV, DX, DY, size=24, tid="t-dev", title="npm install 뒤", shadow=SH_SAT, attrs=SLIDE(3, 300, 0))
 o.append(h_)
 o.append(lab(L, TY + th_ + 40, "Environments에 .env.local이 보이면<br>Next.js가 값을 읽은 거예요", INK, 32, order=3, w=DX - L - 60, at=DELAY(300)))
-W("clone-check", o, "세팅이 맞았는지는 팀원 컴퓨터에서 확인해요. lee가 clone한 폴더에는 README.md와 .env.example, .gitignore, .github가 있고 .env.local과 certs는 없어요. 첫 클릭에 ls 결과를 밝혀요. README대로 cp .env.example .env.local을 치면 새 파일이 생기지만 git status는 깨끗해요. .gitignore가 숨겨 줬어요. 둘째 클릭에 cp와 git status 줄을 밝혀요. 값을 채우고 인증서를 certs 폴더에 넣은 뒤 npm install, npm run dev를 쳐요. 셋째 클릭에 오른쪽 화면이 들어와요. Environments: .env.local 줄이 보이면 Next.js가 값을 읽은 거예요. git 출력은 tools/demo.sh에서 실제로 실행한 결과예요. 오른쪽 npm run dev 화면은 104 챕터에서 Next.js 16.5.1로 실제로 실행한 결과를 옮겼고 Network 줄은 빼고 옮겼어요. 이 자료의 연습 폴더는 작은 파일만 넣어서 npm을 돌리지 않았어요.", ("check", "팀원 컴퓨터에서 확인하고 정리하기"))
+W("clone-check", o, "세팅이 맞았는지는 팀원 컴퓨터에서 확인해요. lee가 clone한 폴더에는 README.md와 .env.example, .gitignore, .github가 있고 .env.local과 certs는 없어요. 첫 클릭에 ls 결과를 밝혀요. README대로 cp .env.example .env.local을 치면 새 파일이 생기지만 git status는 깨끗해요. .gitignore가 숨겨 줬어요. 둘째 클릭에 cp와 git status 줄을 밝혀요. 값을 채우고 인증서를 certs 폴더에 넣은 뒤 npm install, npm run dev를 쳐요. 셋째 클릭에 오른쪽 화면이 들어와요. Environments: .env.local 줄이 보이면 Next.js가 값을 읽은 거예요. git 출력은 tools/demo.sh에서 실제로 실행한 결과예요. 오른쪽 npm run dev 화면은 Next.js 11강에서 Next.js 16.5.1로 실제로 실행한 결과를 옮겼고 Network 줄은 빼고 옮겼어요. 이 자료의 연습 폴더는 작은 파일만 넣어서 npm을 돌리지 않았어요.", ("check", "팀원 컴퓨터에서 확인하고 정리하기"))
 
 # ============================== trap-tracked ==============================
 o = [sec("trap-tracked")] + head(EB5, "이미 올린 .env.local은 .gitignore에 적어도 계속 따라와요", OR)
@@ -1001,9 +1001,9 @@ ci1 = next(i for i, l in enumerate(cl) if l[0] == "$" and "check-ignore" in l[2]
 o.append(lab(LX, ty(TY, ci1, S) - 6, "출력 없음: 기록되는 파일은<br>.gitignore를 보지 않아요", RED, 26, order=1, w=RIGHT - LX, at=DELAY(400) + DIM("tt")))
 di = next(i for i, l in enumerate(cl) if l[1] == "D  .env.local")
 o.append(underline(2, tx(L, 0, S), tx(L, 13, S), ty(TY, di, S) + lh(S) - 4, GR))
-o.append(lab(LX, ty(TY, di, S) - 6, "기록에서만 빼요.<br>내 파일은 남아요 (04)", GR, 28, order=2, w=RIGHT - LX, at=DELAY(200) + DIM("tt")))
+o.append(lab(LX, ty(TY, di, S) - 6, "기록에서만 빼요.<br>내 파일은 남아요 (4강)", GR, 28, order=2, w=RIGHT - LX, at=DELAY(200) + DIM("tt")))
 o.append(caption("이미 push한 값은 기록에 남아요. 비밀번호부터 바꿔요.", 956, order=3))
-W("trap-tracked", o, "첫 장면처럼 .env.local을 이미 올렸다면 .gitignore에 적어도 소용이 없어요. 첫 클릭에 git status의 M을 짚어요. Git이 이미 기록하는 파일이라서 고칠 때마다 바뀜(M)으로 나와요. check-ignore -v도 아무것도 찍지 않아요. 기록되는 파일에는 .gitignore가 통하지 않기 때문이에요. 04에서 본 git rm --cached .env.local로 기록에서만 빼요. 둘째 클릭에 D 줄을 짚어요. 내 폴더의 파일은 그대로 있어요. 이걸 커밋하고 push하면 다음부터는 안 올라가요. 그래도 이전 커밋에는 비밀번호가 남아 있어서 누구나 볼 수 있어요. 그래서 데이터베이스 비밀번호를 새로 바꾸는 것이 먼저예요. 새 값을 나누는 법은 125 비밀 값 나누기에서 봐요. " + HOW)
+W("trap-tracked", o, "첫 장면처럼 .env.local을 이미 올렸다면 .gitignore에 적어도 소용이 없어요. 첫 클릭에 git status의 M을 짚어요. Git이 이미 기록하는 파일이라서 고칠 때마다 바뀜(M)으로 나와요. check-ignore -v도 아무것도 찍지 않아요. 기록되는 파일에는 .gitignore가 통하지 않기 때문이에요. 4강에서 본 git rm --cached .env.local로 기록에서만 빼요. 둘째 클릭에 D 줄을 짚어요. 내 폴더의 파일은 그대로 있어요. 이걸 커밋하고 push하면 다음부터는 안 올라가요. 그래도 이전 커밋에는 비밀번호가 남아 있어서 누구나 볼 수 있어요. 그래서 데이터베이스 비밀번호를 새로 바꾸는 것이 먼저예요. 새 값을 나누는 법은 16강(API 키와 환경 변수 관리)에서 봐요. " + HOW)
 
 # ============================== trap-admin ==============================
 o = [sec("trap-admin")] + head(EB5, "관리자(Admin)는 기본으로 보호 규칙을 건너뛰어요", OR)
@@ -1046,7 +1046,7 @@ LX = L + tw_ + 60
 o.append(lab(LX, ty(TY, pls[0], S) - 20, "이름과 주석만 더했어요.<br>값은 팀 채널로 보내요", GR, 28, order=1, w=RIGHT - LX, at=DELAY(500)))
 o.append(lab(LX, ty(TY, len(cl) - 2, S) - 30, "리뷰하는 사람은 이 줄을 보고<br>자기 .env.local에도 더해요", INK, 26, order=3, w=RIGHT - LX))
 o.append(caption("코드가 새 값을 읽기 시작한 PR에 .env.example도 같이 넣어요.", 956))
-W("new-env", o, "실제 상황 하나예요. park이 102에서 본 메뉴 서버 주소 MENU_API_URL을 쓰는 코드를 만들었어요. 코드만 올리면 다른 팀원은 pull한 뒤 값이 없어서 화면이 깨져요. 그래서 같은 PR에 .env.example 두 줄을 같이 넣어요. git diff의 + 줄이 바로 그 두 줄이에요. 첫 클릭에 + 줄을 확대하고 둘째 클릭에 돌아와요. 값은 레포가 아니라 팀 채널로 따로 보내요. PR 템플릿에 넣어 둔 .env.example 체크 칸이 이걸 떠올리게 해 줘요. 이름표는 git checkout -b feature/park-menu-api로 만들었어요. " + HOW)
+W("new-env", o, "실제 상황 하나예요. park이 Next.js 9강에서 본 메뉴 서버 주소 MENU_API_URL을 쓰는 코드를 만들었어요. 코드만 올리면 다른 팀원은 pull한 뒤 값이 없어서 화면이 깨져요. 그래서 같은 PR에 .env.example 두 줄을 같이 넣어요. git diff의 + 줄이 바로 그 두 줄이에요. 첫 클릭에 + 줄을 확대하고 둘째 클릭에 돌아와요. 값은 레포가 아니라 팀 채널로 따로 보내요. PR 템플릿에 넣어 둔 .env.example 체크 칸이 이걸 떠올리게 해 줘요. 이름표는 git checkout -b feature/park-menu-api로 만들었어요. " + HOW)
 
 # ============================== trouble ==============================
 o = [sec("trouble")] + head(EB5, "막히면 이 표를 봐요", OR)
@@ -1055,7 +1055,7 @@ def kc(t):
     return f'<span style="font-family:{MONO};font-size:21px;font-weight:700">{e(t)}</span>'
 
 
-TRB = [("GH006: Protected branch update failed", "main은 PR로만 바뀌어요", "이름표로 옮겨 push한 뒤 PR (06 사례 8)"),
+TRB = [("GH006: Protected branch update failed", "main은 PR로만 바뀌어요", "이름표로 옮겨 push한 뒤 PR (6강 사례 8)"),
        ("! [rejected] main -> main (fetch first)", "GitHub에 내 컴퓨터에 없는 커밋이 있어요", kc("git pull origin main")),
        ("fatal: refusing to merge unrelated histories", "GitHub에서 README를 만들어 기록이 둘이에요", kc("git pull origin main") + "<br>" + kc("--allow-unrelated-histories")),
        ("git status에 .env.example이 없어요", ".env*가 숨겼어요", ".gitignore에 " + kc("!.env.example")),
@@ -1094,7 +1094,7 @@ for i, (t, c, items) in enumerate(CK):
     o.append(f'<div{STAGGER(i + 1, 80)} style="position:absolute;left:{x}px;top:300px;display:flex;flex-direction:column;gap:30px">' + "".join(inner) + '</div>')
 o.append(hair(L, 870, 1728))
 o.append(lab(L, 900, "첫 커밋 전에 git status를 한 번 더 읽어요. 그게 가장 확실한 확인이에요.", INK, 32))
-W("checklist", o, "첫 세팅을 세 묶음으로 모았어요. 클릭할 때마다 한 묶음씩 나와요. 레포를 만든 사람은 왼쪽과 가운데를 첫날 한 번에 끝내요. 오른쪽은 팀원 모두가 처음 한 번, 그리고 새 값이 생길 때마다 해요. 가운데 세 번째 줄은 앞에서 본 관리자 함정이에요. 끄든 켜든 팀이 알고 정하면 돼요. PR을 리뷰하고 Approve하는 법은 122 PR 리뷰, 값을 안전하게 주고받는 법은 125 비밀 값 나누기에서 이어서 봐요.")
+W("checklist", o, "첫 세팅을 세 묶음으로 모았어요. 클릭할 때마다 한 묶음씩 나와요. 레포를 만든 사람은 왼쪽과 가운데를 첫날 한 번에 끝내요. 오른쪽은 팀원 모두가 처음 한 번, 그리고 새 값이 생길 때마다 해요. 가운데 세 번째 줄은 앞에서 본 관리자 함정이에요. 끄든 켜든 팀이 알고 정하면 돼요. PR을 리뷰하고 Approve하는 법은 13강(코드 리뷰와 PR 병합), 값을 안전하게 주고받는 법은 16강(API 키와 환경 변수 관리)에서 이어서 봐요.")
 
 # ============================== toc ==============================
 page = {sid: i + 1 for i, sid in enumerate(ORDER)}
@@ -1118,7 +1118,7 @@ t.append(lab(L, 900, f"{page['why-env']}–{page['map']}쪽은 왜 필요한지�
 with open(os.path.join(OUT, "toc.html"), "w") as f:
     f.write("\n".join(t) + f"\n<aside>{e('첫 세팅은 순서가 중요해서 1파트부터 차례로 봐요. 이미 레포를 만들었다면 5파트의 함정 두 장과 막힐 때 표부터 봐도 돼요. 2, 3파트는 내 컴퓨터에서, 4파트는 GitHub 설정 화면에서 해요.')}</aside>\n</section>\n")
 
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-17T09:00:00Z"}, "lists": "css", "title": "팀 레포 첫 세팅", "order": ORDER,
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-17T09:00:00Z"}, "lists": "css", "title": "팀 저장소 처음 설정하기", "order": ORDER,
         "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},

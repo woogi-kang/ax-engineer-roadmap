@@ -87,7 +87,7 @@ o.append(ep.lsp(4, 14, 7))
 o.append(tag(1370, ep.cy(19), "useStore(store, selector)로 골라요", STO, 4, 25))
 o.append(lspot_off(5))
 o.append(card(1370, 600, 454, 240, p(f"font-size:24px;font-weight:700;line-height:1.5;color:{INK};word-break:keep-all", "store는 바뀌지 않으니 Context 때문에 다시 그리지 않아요") + p(f"margin-top:10px;font-size:22px;line-height:1.5;color:{SUB};word-break:keep-all", "CartCount와 QtyButton은 import 줄만 ./CartStoreProvider로 바꿔요"), 5, CTX))
-W("provider", o, "components/CartStoreProvider.tsx를 만들어요. 'use client' 파일이고, 맨 위에서 createContext로 store를 담을 Context를 만들어 둬요. Provider는 useState(() => createCartStore())로 처음 그릴 때 한 번만 store를 만들어요. 91에서 본 처음 값 함수라서 다시 그려도 새로 만들지 않아요. 서버에서는 요청마다, 브라우저에서는 탭마다 하나씩 생겨요. useEffect의 rehydrate는 26쪽에서 봐요. Context에는 items가 아니라 store 자체를 넣어요. store는 바뀌지 않으니 Context 때문에 다시 그리는 일은 없고, 다시 그리기는 useStore(store, selector)가 고른 값으로 정해요. 그래서 3파트의 selector 효과가 그대로예요. 컴포넌트는 import 줄만 바꾸면 되고, layout은 메뉴 줄과 children을 CartStoreProvider로 감싸요." + " 맨 위 import 줄과 Context를 만드는 줄은 빼고 보여 줘요." + PRET)
+W("provider", o, "components/CartStoreProvider.tsx를 만들어요. 'use client' 파일이고, 맨 위에서 createContext로 store를 담을 Context를 만들어 둬요. Provider는 useState(() => createCartStore())로 처음 그릴 때 한 번만 store를 만들어요. React 12강에서 본 처음 값 함수라서 다시 그려도 새로 만들지 않아요. 서버에서는 요청마다, 브라우저에서는 탭마다 하나씩 생겨요. useEffect의 rehydrate는 26쪽에서 봐요. Context에는 items가 아니라 store 자체를 넣어요. store는 바뀌지 않으니 Context 때문에 다시 그리는 일은 없고, 다시 그리기는 useStore(store, selector)가 고른 값으로 정해요. 그래서 3파트의 selector 효과가 그대로예요. 컴포넌트는 import 줄만 바꾸면 되고, layout은 메뉴 줄과 children을 CartStoreProvider로 감싸요." + " 맨 위 import 줄과 Context를 만드는 줄은 빼고 보여 줘요." + PRET)
 
 o = [sec("perreq")] + head(P5, "이제 요청마다 store를 새로 만들어요")
 GL_ = CAP["G-start.log"].rstrip("\n").split("\n")
@@ -112,7 +112,7 @@ o.append(ts_)
 o.append(box(1, 96 + 24 + 4 * 20.5 + tw(" <!-- -->", 22) - 5, tsl_(1) - 17, tw("0", 22) + 10, 34, ERRC, 4, 6))
 o.append(tag(1370, tsl_(1), "서버가 보낸 HTML은 0잔", SRV, 1, 28))
 Y2 = 196 + tsh_ + 50
-o.append(p(f"position:absolute;left:96px;top:{Y2}px;font-size:28px;font-weight:900;color:{CTX}", "91처럼 그리는 중에 localStorage를 읽으면? (Context 버전)", fade(2)))
+o.append(p(f"position:absolute;left:96px;top:{Y2}px;font-size:28px;font-weight:900;color:{CTX}", "React 12강처럼 그리는 중에 localStorage를 읽으면? (Context 버전)", fade(2)))
 L91 = """const [items, setItems] = useState<CartItem[]>(() => {
   const saved = localStorage.getItem("cart");
   return saved ? JSON.parse(saved) : [];
@@ -127,7 +127,7 @@ KR = [("err", kt), ("dim", kat), ("dim", kw_)]
 tk, tkh, tkl = term(1000, Y2 + 56, 824, trunc(KR, 824, 18), 18, "npm run dev", rise(3))
 o.append(tk)
 o.append(tag(1000, Y2 + 56 + tkh + 34, "서버에서 그릴 때 먼저 멈춰요", ERRC, 3, 26, lead=False))
-W("serverhtml", o, "이제 저장한 장바구니를 어떻게 불러오는지 봐요. 브라우저의 localStorage에 3잔이 있어도, curl로 받은 서버 HTML의 메뉴 줄은 0잔이에요. 서버에는 손님의 localStorage가 없으니 늘 처음 값으로 그려요. <!-- --> 표시는 React가 글자 조각 사이에 넣는 표시예요. 그럼 91처럼 그리는 중에 localStorage를 읽으면 어떨까요? Context 버전의 useState 처음 값에서 localStorage.getItem을 부르면 서버에서 먼저 멈춰요. 서버에서는 localStorage가 undefined라서 getItem을 읽을 수 없다는 TypeError예요. 아래 줄은 Node.js가 서버에는 localStorage가 없다고 알려 주는 경고예요." + " 위 출력은 이 덱을 만들며 개발 서버에 실제로 curl을 보내 받은 줄이에요(3109번 포트로 띄워 3000으로 적었어요)." + TERM + " TypeError 출력은 첫 줄, CartProvider 줄, 경고 줄만 옮겼어요.")
+W("serverhtml", o, "이제 저장한 장바구니를 어떻게 불러오는지 봐요. 브라우저의 localStorage에 3잔이 있어도, curl로 받은 서버 HTML의 메뉴 줄은 0잔이에요. 서버에는 손님의 localStorage가 없으니 늘 처음 값으로 그려요. <!-- --> 표시는 React가 글자 조각 사이에 넣는 표시예요. 그럼 React 12강처럼 그리는 중에 localStorage를 읽으면 어떨까요? Context 버전의 useState 처음 값에서 localStorage.getItem을 부르면 서버에서 먼저 멈춰요. 서버에서는 localStorage가 undefined라서 getItem을 읽을 수 없다는 TypeError예요. 아래 줄은 Node.js가 서버에는 localStorage가 없다고 알려 주는 경고예요." + " 위 출력은 이 덱을 만들며 개발 서버에 실제로 curl을 보내 받은 줄이에요(3109번 포트로 띄워 3000으로 적었어요)." + TERM + " TypeError 출력은 첫 줄, CartProvider 줄, 경고 줄만 옮겼어요.")
 
 o = [sec("hydration")] + head(P5, "서버 HTML은 0, 브라우저는 3이라 hydration 오류가 나요")
 G91 = """const [items, setItems] = useState<CartItem[]>(() => {
@@ -174,18 +174,18 @@ o.append(cf)
 o.append(tint(5, 1200, cfl(2) - 27, 624, 108, LSC, 0.18, 0))
 o.append(tag(1200, 470 + cfh + 40, "F5, localStorage에 3잔", SUB, 4, 24, lead=False))
 o.append(why("store를 만들 때 저장소를 읽지 않고, 그린 뒤 useEffect에서 불러와요", 6))
-W("skiphyd", o, "Zustand 버전은 persist 옵션에 skipHydration: true를 넣었어요. 이러면 store를 만들 때 localStorage를 읽지 않아요. 그래서 브라우저도 처음에는 서버처럼 0잔으로 그리고, HTML과 같으니 오류가 없어요. 그린 뒤 Provider의 useEffect에서 store.persist.rehydrate()를 불러 저장한 3잔을 불러와요. 88에서 배운 대로 useEffect는 그린 뒤에 실행되고 서버에서는 실행되지 않아요. CartCount에 잔 수를 찍는 console.log를 넣고 3잔을 저장한 채 F5를 누르면 0잔, 0잔, 3잔, 3잔이 찍혀요. 이 Zustand 5.1.0에서는 skipHydration을 빼도 오류가 나지 않았어요. useStore가 hydration 때 처음 값을 읽기 때문이에요. 그래도 그리는 중에 만드는 store가 저장소를 읽지 않도록 켜 둬요." + CONS)
+W("skiphyd", o, "Zustand 버전은 persist 옵션에 skipHydration: true를 넣었어요. 이러면 store를 만들 때 localStorage를 읽지 않아요. 그래서 브라우저도 처음에는 서버처럼 0잔으로 그리고, HTML과 같으니 오류가 없어요. 그린 뒤 Provider의 useEffect에서 store.persist.rehydrate()를 불러 저장한 3잔을 불러와요. React 9강에서 배운 대로 useEffect는 그린 뒤에 실행되고 서버에서는 실행되지 않아요. CartCount에 잔 수를 찍는 console.log를 넣고 3잔을 저장한 채 F5를 누르면 0잔, 0잔, 3잔, 3잔이 찍혀요. 이 Zustand 5.1.0에서는 skipHydration을 빼도 오류가 나지 않았어요. useStore가 hydration 때 처음 값을 읽기 때문이에요. 그래도 그리는 중에 만드는 store가 저장소를 읽지 않도록 켜 둬요." + CONS)
 
 # =====================================================================================================================
 # Part 6: compare
 # =====================================================================================================================
 o = [sec("cmp1")] + head(P6, "props, Context, Zustand를 같은 장바구니로 비교해요")
-CM = [("", "props (89)", "Context", "Zustand + Provider"),
+CM = [("", "props (React 10강)", "Context", "Zustand + Provider"),
       ("값이 사는 곳", "가장 가까운 부모 state", "Provider의 state", "store (요청마다 하나)"),
       ("layout과 page 사이", "못 넘겨요", "돼요", "돼요"),
       ("바꾸는 함수", "props로 넘겨요", "Provider 값에 넣어요", "store 안에 있어요"),
       ("한 잔 담으면 다시 그리기", "부모 아래 모두", "useCart()를 부른 곳 모두", "고른 값이 바뀐 곳만"),
-      ("새로고침 뒤", "직접 저장 (91)", "직접 저장 (91)", "persist")]
+      ("새로고침 뒤", "직접 저장 (React 12강)", "직접 저장 (React 12강)", "persist")]
 rows_ = []
 for k, r_ in enumerate(CM):
     hd = k == 0
@@ -196,9 +196,9 @@ for k, r_ in enumerate(CM):
 o.append(f'<div{STAGGER(1, 80)} style="position:absolute;left:96px;top:200px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
 o.append(outline(2, 96 + 420 + 860 - 14, 196, 462, 84 + 5 * 110 + 8, STO, 4, 12))
 o.append(caption(880, "작은 화면 하나면 props, 여러 곳이 같이 보는 값이면 store예요", 3, INK, 30))
-W("cmp1", o, "같은 장바구니를 세 가지로 만들어 봤어요. 89의 props는 가장 가까운 부모의 state를 아래로 넘겨요. 부모 하나 안에서 끝나는 작은 화면에는 이게 가장 간단해요. 다만 layout과 page 사이에서는 못 써요. Context는 Provider로 감싸 어디서든 꺼내지만, 값이 바뀌면 꺼낸 곳이 모두 다시 그려요. 테마나 로그인한 사람처럼 자주 안 바뀌는 값에 잘 맞아요. Zustand는 store를 밖에 두고 필요한 값만 골라 읽어서 고른 값이 바뀐 곳만 다시 그리고, 저장도 persist로 해요. Next.js에서는 Provider로 요청마다 하나씩 만들어요.")
+W("cmp1", o, "같은 장바구니를 세 가지로 만들어 봤어요. React 10강의 props는 가장 가까운 부모의 state를 아래로 넘겨요. 부모 하나 안에서 끝나는 작은 화면에는 이게 가장 간단해요. 다만 layout과 page 사이에서는 못 써요. Context는 Provider로 감싸 어디서든 꺼내지만, 값이 바뀌면 꺼낸 곳이 모두 다시 그려요. 테마나 로그인한 사람처럼 자주 안 바뀌는 값에 잘 맞아요. Zustand는 store를 밖에 두고 필요한 값만 골라 읽어서 고른 값이 바뀐 곳만 다시 그리고, 저장도 persist로 해요. Next.js에서는 Provider로 요청마다 하나씩 만들어요.")
 
-o = [sec("cmp2")] + head(P6, "91의 localStorage 코드와 persist를 나란히 봐요")
+o = [sec("cmp2")] + head(P6, "React 12강의 localStorage 코드와 persist를 나란히 봐요")
 C91 = """// 저장: 바뀔 때마다
 useEffect(() => {
   localStorage.setItem("cart", JSON.stringify(cart));
@@ -213,8 +213,8 @@ const [cart, setCart] = useState<CartItem[]>(() => {
     return [];
   }
 });"""
-a91, a91h, _ = tsx_card(96, 236, 900, C91, 20, title="App.tsx (91)", path="")
-o.append(p(f"position:absolute;left:96px;top:190px;font-size:26px;font-weight:900;color:{PROPS}", "91 · 직접 썼어요"))
+a91, a91h, _ = tsx_card(96, 236, 900, C91, 20, title="App.tsx (React 12강)", path="")
+o.append(p(f"position:absolute;left:96px;top:190px;font-size:26px;font-weight:900;color:{PROPS}", "React 12강 · 직접 썼어요"))
 o.append(a91)
 CPZ = """persist(
   (set) => ({ … }),
@@ -222,7 +222,7 @@ CPZ = """persist(
 )
 // + Provider의 useEffect에서
 store.persist.rehydrate();"""
-o.append(p(f"position:absolute;left:1060px;top:190px;font-size:26px;font-weight:900;color:{STO}", "109 · persist", fade(1)))
+o.append(p(f"position:absolute;left:1060px;top:190px;font-size:26px;font-weight:900;color:{STO}", "16강 · persist", fade(1)))
 bz, bzh, _ = tsx_card(1060, 236, 764, CPZ, 22, rise(1), title="cart-store.ts", lang="TS", path="")
 o.append(bz)
 CT = [("JSON 글자로 바꾸기", "직접", "persist가"), ("깨진 값 막기", "try catch", "persist가"), ("서버에서 그릴 때", "생각해야 해요", "skipHydration")]
@@ -231,7 +231,7 @@ for k, (a_, b_, c_) in enumerate(CT):
     o.append(f'<div{rise(2)} style="position:absolute;left:1060px;top:{y}px;width:764px;height:64px;display:flex;flex-direction:row;align-items:center;border-top:2px solid {LINE}">'
              + p(f"width:300px;font-size:24px;color:{SUB}", e(a_)) + p(f"width:230px;font-size:24px;font-weight:700;color:{PROPS}", e(b_)) + p(f"flex:1;font-size:24px;font-weight:700;color:{STO}", e(c_)) + '</div>')
 o.append(caption(236 + a91h + 40, "하는 일은 같아요. 저장하는 이름 cart도 같아요", 3, INK, 28, w=900))
-W("cmp2", o, "91에서 직접 쓴 코드와 비교해요. 91은 cart가 바뀔 때마다 JSON.stringify로 저장하는 effect와, 처음 값 함수에서 꺼내 JSON.parse하는 코드를 직접 썼고, 깨진 값은 try catch로 막았어요. persist는 이 일을 대신해요. 글자로 바꾸고 되돌리는 일, 읽다 실패하면 처음 값으로 두는 일까지 해요. 저장하는 이름 cart도 같아요. Next.js에서는 서버에서도 그린다는 점만 더 생각해서 skipHydration과 rehydrate()를 짝으로 써요." + " 91 코드는 91 README의 실습 2와 4를 한 칸에 모았어요.")
+W("cmp2", o, "React 12강에서 직접 쓴 코드와 비교해요. React 12강은 cart가 바뀔 때마다 JSON.stringify로 저장하는 effect와, 처음 값 함수에서 꺼내 JSON.parse하는 코드를 직접 썼고, 깨진 값은 try catch로 막았어요. persist는 이 일을 대신해요. 글자로 바꾸고 되돌리는 일, 읽다 실패하면 처음 값으로 두는 일까지 해요. 저장하는 이름 cart도 같아요. Next.js에서는 서버에서도 그린다는 점만 더 생각해서 skipHydration과 rehydrate()를 짝으로 써요." + " React 12강 코드는 그 강의 README의 실습 2와 4를 한 칸에 모았어요.")
 
 # =====================================================================================================================
 # Part 7: errors
@@ -275,7 +275,7 @@ FIX = """useCartStore(
 fx, fxh, _ = tsx_card(96, 196 + obh + 30 + ceh + 30, 1040, FIX, 22, rise(4), title="고치기", path="zustand/react/shallow")
 o.append(fx)
 o.append(note(1200, 196 + och + 100, 624, "값마다 따로 고르거나(13쪽), 객체로 고르고 싶으면 useShallow로 감싸요", INK, 26, fade(4)))
-W("er2", o, "세 값을 한 번에 고르려고 selector가 { qty, add, remove } 객체를 돌려주게 하면 어떨까요? 객체 리터럴은 부를 때마다 새 객체라서, 값이 같아도 ===로 비교하면 늘 달라요. React는 고른 값이 또 바뀌었다고 보고 다시 그리고, 다시 그리면 또 새 객체가 나와요. Console에 The result of getServerSnapshot should be cached to avoid an infinite loop와 Maximum update depth exceeded가 찍히고, 메뉴 page는 108의 error.tsx 화면이 돼요. 13쪽처럼 값마다 따로 고르거나, zustand/react/shallow의 useShallow로 감싸면 객체 안의 칸을 하나씩 비교해서 멈춰요. useShallow로 고친 버전은 +를 누르면 1잔이 돼요." + CONS + " 두 번째 메시지는 첫 문장만 옮겼어요." + SHOT)
+W("er2", o, "세 값을 한 번에 고르려고 selector가 { qty, add, remove } 객체를 돌려주게 하면 어떨까요? 객체 리터럴은 부를 때마다 새 객체라서, 값이 같아도 ===로 비교하면 늘 달라요. React는 고른 값이 또 바뀌었다고 보고 다시 그리고, 다시 그리면 또 새 객체가 나와요. Console에 The result of getServerSnapshot should be cached to avoid an infinite loop와 Maximum update depth exceeded가 찍히고, 메뉴 page는 15강의 error.tsx 화면이 돼요. 13쪽처럼 값마다 따로 고르거나, zustand/react/shallow의 useShallow로 감싸면 객체 안의 칸을 하나씩 비교해서 멈춰요. useShallow로 고친 버전은 +를 누르면 1잔이 돼요." + CONS + " 두 번째 메시지는 첫 문장만 옮겼어요." + SHOT)
 
 o = [sec("er3")] + head(P7, "rehydrate()를 빼먹으면 F5 뒤 0잔이고, 담으면 저장한 3잔이 덮여요")
 NR = """const [store] = useState(() => createCartStore());
@@ -331,7 +331,7 @@ o.append(cursor_off(4))
 o.append(b2.html())
 o.append(p(f"position:absolute;left:960px;top:{196 + b1.h + 14}px;font-size:24px;font-weight:700;color:{SUB}", "비우기를 누르면", fade(4)))
 o.append(p(f"position:absolute;left:960px;top:{196 + b1.h + 60 + b2.h + 18}px;font-family:{MONO};font-size:22px;color:{LSC}", "cart: " + e(SP["cart_cleared"]["ls"]), fade(5)))
-W("cart", o, "장바구니 페이지를 만들어요. components/CartList.tsx는 'use client' 파일이에요. items와 clear를 골라서 목록, 합계, 비우기 버튼을 그려요. 합계는 70에서 배운 reduce로 가격 곱하기 잔 수를 더해요. app/cart/page.tsx는 서버 컴포넌트 그대로 CartList만 둬요. 아메리카노 3잔, 모카 1잔을 담고 /cart를 열면 두 줄 아래에 합계 19000원이 보여요. 메뉴 줄은 장바구니 4잔이에요. 비우기를 누르면 메뉴 줄은 0잔, 목록 자리는 장바구니가 비어 있어요가 되고, localStorage의 cart도 빈 items로 바뀌어요." + " CartList 코드는 className을 빼고 줄여 보여 줘요." + SHOT)
+W("cart", o, "장바구니 페이지를 만들어요. components/CartList.tsx는 'use client' 파일이에요. items와 clear를 골라서 목록, 합계, 비우기 버튼을 그려요. 합계는 자바스크립트 5강에서 배운 reduce로 가격 곱하기 잔 수를 더해요. app/cart/page.tsx는 서버 컴포넌트 그대로 CartList만 둬요. 아메리카노 3잔, 모카 1잔을 담고 /cart를 열면 두 줄 아래에 합계 19000원이 보여요. 메뉴 줄은 장바구니 4잔이에요. 비우기를 누르면 메뉴 줄은 0잔, 목록 자리는 장바구니가 비어 있어요가 되고, localStorage의 cart도 빈 items로 바뀌어요." + " CartList 코드는 className을 빼고 줄여 보여 줘요." + SHOT)
 
 o = [sec("navcart")] + head(P8, "메뉴 줄을 눌러 /cart로 가도 장바구니는 그대로예요")
 cm = menu_cut(96, 196, 640, "nav_menu2")
@@ -354,7 +354,7 @@ CH = json.loads(CAP["final-cart-html.txt"].split("\n")[0].replace("'", '"'))
 CH2 = json.loads(CAP["final-cart-html.txt"].split("\n")[1].replace("'", '"'))
 o.append(card(1040, 640, 784, 230, p(f"font-size:25px;font-weight:700;color:{SRV}", "build가 만든 cart.html 안의 글자") + p(f"margin-top:12px;font-family:{MONO};font-size:24px;line-height:1.6;color:{INK}", e(CH[4] + " " + "".join(CH[5:])) + "<br>" + e(" ".join(CH2[1:])))
               + p(f"margin-top:8px;font-size:22px;color:{SUB}", "담은 잔은 브라우저가 그린 뒤 채워요"), 5, SRV))
-W("navcart", o, "메뉴에서 아메리카노를 2잔 담고 메뉴 줄의 장바구니 2잔을 눌러요. 새로고침 없이 /cart로 가고 아메리카노 2잔 9000원이 보여요. 96에서 본 Link 이동이라 layout과 그 안의 CartStoreProvider는 그대로 있고, store도 그대로예요. npm run build의 Route 표에서 /cart는 동그라미, Static이에요. build 때 미리 만든 cart.html에는 장바구니 0잔과 장바구니가 비어 있어요가 들어 있어요. 손님마다 다른 장바구니는 브라우저가 그린 뒤 localStorage에서 불러와 채워요." + SHOT + TERM + " Route 표는 /cart 줄만 남겼어요.")
+W("navcart", o, "메뉴에서 아메리카노를 2잔 담고 메뉴 줄의 장바구니 2잔을 눌러요. 새로고침 없이 /cart로 가고 아메리카노 2잔 9000원이 보여요. 3강에서 본 Link 이동이라 layout과 그 안의 CartStoreProvider는 그대로 있고, store도 그대로예요. npm run build의 Route 표에서 /cart는 동그라미, Static이에요. build 때 미리 만든 cart.html에는 장바구니 0잔과 장바구니가 비어 있어요가 들어 있어요. 손님마다 다른 장바구니는 브라우저가 그린 뒤 localStorage에서 불러와 채워요." + SHOT + TERM + " Route 표는 /cart 줄만 남겼어요.")
 
 # =====================================================================================================================
 # wrap up
@@ -444,8 +444,8 @@ for i, (ic, c_, h, a_, b_) in enumerate(PARTS):
              f'<p style="flex:1;font-size:36px;font-weight:700;color:{INK};white-space:nowrap">{e(h)}</p><p style="font-size:28px;color:{GRAY}">{rng}</p></div>')
 t.append(f'<p style="position:absolute;left:96px;top:900px;font-size:30px;color:{SUB}">{page.get("trouble", 0)}~{page.get("cheatsheet", 0)}쪽은 막힐 때, 정리, 한 장 요약이에요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
-    f.write("\n".join(t) + "\n<aside>" + e("1파트는 메뉴 줄이 카드의 잔 수를 모르는 장면, 89의 방법이 Next.js에서 막히는 까닭, Context로 풀고 한계를 보는 장면, 큰 그림이에요. 2파트는 Zustand를 설치하고 store를 만들어요. 3파트는 set, selector, 다시 그리기 로그 둘이에요. 4파트는 persist로 저장해요. 5파트는 서버가 여러 사람을 받는 Next.js에 맞게 요청마다 store를 만들고, 저장한 값을 그린 뒤에 불러와요. 6파트는 비교, 7파트는 자주 나는 오류 셋, 8파트는 /cart 페이지예요.") + "</aside>\n</section>\n")
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-15T09:00:00Z"}, "lists": "js", "title": "Next.js 16: Context에서 Zustand로", "order": ORDER, "sections": SECTIONS,
+    f.write("\n".join(t) + "\n<aside>" + e("1파트는 메뉴 줄이 카드의 잔 수를 모르는 장면, React 10강의 방법이 Next.js에서 막히는 까닭, Context로 풀고 한계를 보는 장면, 큰 그림이에요. 2파트는 Zustand를 설치하고 store를 만들어요. 3파트는 set, selector, 다시 그리기 로그 둘이에요. 4파트는 persist로 저장해요. 5파트는 서버가 여러 사람을 받는 Next.js에 맞게 요청마다 store를 만들고, 저장한 값을 그린 뒤에 불러와요. 6파트는 비교, 7파트는 자주 나는 오류 셋, 8파트는 /cart 페이지예요.") + "</aside>\n</section>\n")
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-15T09:00:00Z"}, "lists": "js", "title": "전역 상태 관리 (Context, Zustand)", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},
         "designSystems": []}

@@ -5,7 +5,7 @@
     "at": "2026-12-02T09:00:00Z"
   },
   "lists": "js",
-  "title": "JS 3: 반복문 (for, while, break, continue)",
+  "title": "반복문",
   "order": [
     "cover",
     "toc",

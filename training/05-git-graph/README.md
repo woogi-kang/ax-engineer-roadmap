@@ -1,4 +1,4 @@
-# 05 · VS Code Git Graph로 기록 보기
+# 터미널과 Git 5강 · 커밋 기록 한눈에 보기
 
 > VS Code 확장 Git Graph를 설치해서 터미널로 만든 커밋과 브랜치를 그림으로 봐요. 명령은 지금처럼 터미널에서 치고, 친 결과를 Git Graph로 확인해요.
 
@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/05-git-graph/git-graph-slides.html) · [PDF 받기](https://axroadmap.com/decks/05-git-graph/git-graph-slides.pdf) | [04 · Git diff로 확인하기](../04-git-diff) | [06 · 팀 레포에서 같이 작업하고 충돌 풀기](../06-team-repo) |
+| [브라우저로 열기](https://axroadmap.com/decks/05-git-graph/git-graph-slides.html) · [PDF 받기](https://axroadmap.com/decks/05-git-graph/git-graph-slides.pdf) | [터미널과 Git 4강 · 변경 내용 비교하기 (diff)](../04-git-diff) | [터미널과 Git 6강 · 함께 작업하고 충돌 해결하기](../06-team-repo) |
 
 <!-- /curriculum:top -->
 
@@ -86,7 +86,7 @@ git branch -d feature/login     # 이름표만 사라지고 점과 선은 남아
 
 `git merge`에서 vim이 열리면 Esc를 누른 뒤 `:wq`와 Enter를 쳐요. 팀원이 없으면 `git fetch origin`과 `git pull origin main`은 새로 받을 게 없어서 그림이 그대로예요.
 
-커밋 줄을 한 번 누르면 아래에 상세 정보와 바뀐 파일이 펼쳐져요. 파일 이름을 누르면 04에서 본 diff 화면이 열려요.
+커밋 줄을 한 번 누르면 아래에 상세 정보와 바뀐 파일이 펼쳐져요. 파일 이름을 누르면 4강에서 본 diff 화면이 열려요.
 
 ## 쓸 때 주의
 
@@ -143,6 +143,6 @@ node ../tools/export.js slides git-graph-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 04 · Git diff로 확인하기](../04-git-diff) · [커리큘럼](../README.md) · [다음: 06 · 팀 레포에서 같이 작업하고 충돌 풀기 →](../06-team-repo)
+[← 이전: 터미널과 Git 4강 · 변경 내용 비교하기 (diff)](../04-git-diff) · [커리큘럼](../README.md) · [다음: 터미널과 Git 6강 · 함께 작업하고 충돌 해결하기 →](../06-team-repo)
 
 <!-- /curriculum:nav -->

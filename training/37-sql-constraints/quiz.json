@@ -189,7 +189,7 @@
             "겹친 이메일이 NULL로 바뀌어요"
           ],
           "answer": 1,
-          "explain": "규칙은 지금 들어 있는 행까지 검사해요. 36의 UPDATE로 겹친 이메일부터 고친 뒤 다시 치면 `ALTER TABLE`이 나와요.",
+          "explain": "규칙은 지금 들어 있는 행까지 검사해요. 1강의 UPDATE로 겹친 이메일부터 고친 뒤 다시 치면 `ALTER TABLE`이 나와요.",
           "page": 28
         },
         {
@@ -233,7 +233,7 @@
             "product 표에 같은 상품을 하나 더 넣어요"
           ],
           "answer": 1,
-          "explain": "같은 쌍을 또 넣으면 `cart_item_pkey`에 걸려요. 28의 `get(product, 0) + qty`처럼 이미 있는 줄의 qty를 UPDATE로 늘려요.",
+          "explain": "같은 쌍을 또 넣으면 `cart_item_pkey`에 걸려요. 파이썬 프로그래밍 17강의 `get(product, 0) + qty`처럼 이미 있는 줄의 qty를 UPDATE로 늘려요.",
           "page": 36
         },
         {

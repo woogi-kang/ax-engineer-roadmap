@@ -1,12 +1,12 @@
-# 100 · Next.js 7: 캐싱과 다시 불러오기
+# Next.js 7강 · 캐싱과 재검증
 
-> 99에서는 page가 열릴 때마다 Next 서버가 파이썬 서버에 메뉴를 물었어요. 파이썬 서버가 3초 걸리면 손님마다 3초를 기다려요. 메뉴는 하루에 몇 번밖에 안 바뀌는데도요. 이번에는 받은 메뉴를 Next 서버에 적어 두는 `"use cache"`를 붙이고, `cacheLife`로 얼마 동안 쓸지 정하고, 메뉴가 바뀌었을 때만 `revalidateTag`로 버려서 새로 받아요. 실습은 99까지 만든 `~/next-cafe`와 `~/cafe-server`를 같이 켜고 해요.
+> 6강에서는 page가 열릴 때마다 Next 서버가 파이썬 서버에 메뉴를 물었어요. 파이썬 서버가 3초 걸리면 손님마다 3초를 기다려요. 메뉴는 하루에 몇 번밖에 안 바뀌는데도요. 이번에는 받은 메뉴를 Next 서버에 적어 두는 `"use cache"`를 붙이고, `cacheLife`로 얼마 동안 쓸지 정하고, 메뉴가 바뀌었을 때만 `revalidateTag`로 버려서 새로 받아요. 실습은 6강까지 만든 `~/next-cafe`와 `~/cafe-server`를 같이 켜고 해요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/100-next-cache/next-cache-slides.html) · [PDF 받기](https://axroadmap.com/decks/100-next-cache/next-cache-slides.pdf) | [99 · Next.js 6: 서버에서 데이터 받기](../99-next-fetch) | [101 · Next.js 8: 메타데이터와 SEO](../101-next-metadata) |
+| [브라우저로 열기](https://axroadmap.com/decks/100-next-cache/next-cache-slides.html) · [PDF 받기](https://axroadmap.com/decks/100-next-cache/next-cache-slides.pdf) | [Next.js 6강 · 서버에서 데이터 가져오기](../99-next-fetch) | [Next.js 8강 · 메타데이터와 SEO](../101-next-metadata) |
 
 <!-- /curriculum:top -->
 
@@ -22,21 +22,21 @@
 
 ## 시작하기 전에
 
-- 99의 끝 모양을 써요. `~/next-cafe`(Next.js 16.5.1, 95에서 "Yes, use recommended defaults"로 만들어서 `next.config.ts`에 `cacheComponents: true`가 있어요)의 `data/menus.ts`에 진짜 `fetch`를 하는 `getMenus`, `app/menu`(page, `loading.tsx`, `error.tsx`, `[id]`), 98의 `Notice`와 `MenuCard`, 99의 `app/api/menus/route.ts`와 `/kiosk`가 있어요.
-- 92의 `~/cafe-server/api/menus.json`과 파이썬 서버(`uv run python -m http.server 8000`)를 다시 켜요. 공지는 `~/cafe-server/api/notice.json`(`{ "text": "..." }`)을 새로 만들어 받아요.
-- 99의 `await fetch`와 Route Handler, 98의 서버 컴포넌트, 91의 `localStorage`를 배운 것으로 써요.
+- 6강의 끝 모양을 써요. `~/next-cafe`(Next.js 16.5.1, 2강에서 "Yes, use recommended defaults"로 만들어서 `next.config.ts`에 `cacheComponents: true`가 있어요)의 `data/menus.ts`에 진짜 `fetch`를 하는 `getMenus`, `app/menu`(page, `loading.tsx`, `error.tsx`, `[id]`), 5강의 `Notice`와 `MenuCard`, 6강의 `app/api/menus/route.ts`와 `/kiosk`가 있어요.
+- React 13강의 `~/cafe-server/api/menus.json`과 파이썬 서버(`uv run python -m http.server 8000`)를 다시 켜요. 공지는 `~/cafe-server/api/notice.json`(`{ "text": "..." }`)을 새로 만들어 받아요.
+- 6강의 `await fetch`와 Route Handler, 5강의 서버 컴포넌트, React 12강의 `localStorage`를 배운 것으로 써요.
 - 저장할 때 Prettier가 정리해요(큰따옴표와 세미콜론).
-- 다루지 않아요: `"use cache: private"`와 `"use cache: remote"`, `cacheLife`에 숫자를 직접 적기, `updateTag`와 Server Actions, `refresh()`, 버리는 주소를 비밀 값으로 지키기, 여러 서버에 나눠 둔 캐시, 배포(103).
+- 다루지 않아요: `"use cache: private"`와 `"use cache: remote"`, `cacheLife`에 숫자를 직접 적기, `updateTag`와 Server Actions, `refresh()`, 버리는 주소를 비밀 값으로 지키기, 여러 서버에 나눠 둔 캐시, 배포(10강).
 
 ## 구성
 
 | 파트 | 쪽 | 내용 |
 | --- | --- | --- |
 | 들어가기 | 1~2 | 표지, 순서 |
-| 1 · 왜 필요한가 | 3~4 | 99 방식으로 손님 세 명이 모두 3초씩 기다리고 파이썬 서버에 세 번 묻는 장면, 처음 받은 메뉴를 Next 서버에 적어 두는 큰 그림 |
+| 1 · 왜 필요한가 | 3~4 | 6강 방식으로 손님 세 명이 모두 3초씩 기다리고 파이썬 서버에 세 번 묻는 장면, 처음 받은 메뉴를 Next 서버에 적어 두는 큰 그림 |
 | 2 · 가장 작은 예제 | 5~8 | `getMenus` 맨 첫 줄에 `"use cache";`, 손님 2와 3은 0.2초, 터미널의 회색 `Cache` 표시, 가격을 바꿔도 옛 가격이 남는 장면 |
 | 3 · 하나씩 보기 | 9~15 | 함수와 컴포넌트에 붙이기, `cacheLife` 이름 표, 1분 기다려 보기, `cacheTag`와 `revalidateTag`, `"max"`와 `{ expire: 0 }`, `revalidatePath`, 캐시를 안 쓰는 데이터 |
-| 4 · 99, 91과 비교 | 16~17 | 99의 그냥 `fetch`, `"use cache"`, 태그까지 단 모양 비교, 91의 `localStorage`와 비교 |
+| 4 · 6강, React 12강과 비교 | 16~17 | 6강의 그냥 `fetch`, `"use cache"`, 태그까지 단 모양 비교, React 12강의 `localStorage`와 비교 |
 | 5 · 오류와 함정 | 18~22 | `"use cache"` 없는 `cacheLife`, 다른 줄 아래의 `"use cache"`, 다른 태그 이름과 빠진 두 번째 칸, page 안의 `revalidateTag`, 개발자 도구의 Disable cache |
 | 6 · 실제 상황 | 23~25 | 모카 품절을 세 화면에 바로, 공지는 하루 동안 적어 두고 고치면 `"max"`, 우리 카페 캐시 지도와 `npm run build` 결과 |
 | 정리 | 26~28 | 막혔을 때 보는 표, 이럴 때 이렇게 해요, 한 장 요약 |
@@ -92,8 +92,8 @@ export async function GET() {
 | 데이터 | 이렇게 해요 |
 | --- | --- |
 | 메뉴, 공지 (하루에 몇 번 바뀌고 모두 같음) | `"use cache"` + 태그로 버리기 |
-| 주문 대기 번호 (몇 초마다 바뀜) | 적지 않고 99처럼 매번 `fetch` |
-| 장바구니 (손님마다 다름) | 브라우저에 (88 state, 91 `localStorage`) |
+| 주문 대기 번호 (몇 초마다 바뀜) | 적지 않고 6강처럼 매번 `fetch` |
+| 장바구니 (손님마다 다름) | 브라우저에 (React 9강 state, React 12강 `localStorage`) |
 
 ## 실습
 
@@ -114,7 +114,7 @@ npm run dev
 3. `~/cafe-server/api/menus.json`의 아메리카노 값을 4300으로 바꾸고 새로고침해요. 메모가 남아 있어서 4500원 그대로예요.
 4. `import { cacheLife, cacheTag } from "next/cache";`를 더하고 `"use cache";` 아래에 `cacheLife("hours");`와 `cacheTag("menus");`를 적어요.
 5. `app/api/revalidate/menus/route.ts`를 위 코드대로 만들고 `http://localhost:3000/api/revalidate/menus`를 열어요. `{"revalidated":true}`가 나오면 `/menu`를 새로고침해요. 4300원이 보이고 파이썬 서버에 새 요청 줄이 하나 생겨요.
-6. `~/cafe-server/api/notice.json`을 만들고 98의 `Notice`를 `fetch`로 바꾼 뒤 `"use cache";`, `cacheLife("days");`, `cacheTag("notice");`를 붙여요. `app/api/revalidate/notice/route.ts`는 `revalidateTag("notice", "max");`로 만들어요.
+6. `~/cafe-server/api/notice.json`을 만들고 5강의 `Notice`를 `fetch`로 바꾼 뒤 `"use cache";`, `cacheLife("days");`, `cacheTag("notice");`를 붙여요. `app/api/revalidate/notice/route.ts`는 `revalidateTag("notice", "max");`로 만들어요.
 7. 공지 글을 고치고 버리는 주소를 연 뒤 두 번 새로고침해요. 첫 번째는 옛 공지, 두 번째는 새 공지예요.
 8. `npm run build`를 쳐서 Route 표의 `/menu` 줄에 `1h`와 `1d`가 붙은 것을 봐요.
 
@@ -161,12 +161,12 @@ slides/
   deck.json        슬라이드 순서와 파트 구분
   *.html           한 장에 한 파일 (1920×1080, 발표자 노트는 <aside>)
 tools/
-  start/           99의 끝 모양 (이 덱의 시작 파일)
+  start/           6강의 끝 모양 (이 덱의 시작 파일)
   cafe-server/     menus.json, notice.json
   pages.py         start/에서 출발해 단계마다 next-cafe의 app, components, data 파일을 만들어요 (tools/pages/)
   slow_server.py   요청마다 3초 늦게 답하는 파이썬 서버 (손님이 기다리는 시간 재기용)
   demo.js          파이썬 서버와 Next 개발 서버를 켜고 단계마다 손님 요청 시간, 화면, 두 터미널, 오류 화면, npm run build 결과를 tools/out/에 저장해요
-  base.py          편집기, 브라우저, 터미널 그림 (99 덱과 같은 도구)
+  base.py          편집기, 브라우저, 터미널 그림 (6강 덱과 같은 도구)
   gen.py           장 생성 (slides.py, slides2.py를 차례로 실행)
 next-cache-slides.html   배포용 HTML
 next-cache-slides.pdf    슬라이드 PDF
@@ -176,8 +176,8 @@ next-cache-slides.pdf    슬라이드 PDF
 - 기다린 시간은 `tools/slow_server.py`가 3초 늦게 답하게 해서 쟀어요. 실행할 때마다 0.1초 안팎으로 달라요.
 - 1분 기다려 보기 장은 `cacheLife("minutes")`로 실제로 70초 넘게 기다리며 잰 값이에요. 개발자 도구 칸은 그림이에요.
 - `"use cache"`의 자리, `cacheLife` 이름별 기간, `revalidateTag`의 두 번째 칸과 `"max"` 권장, Route Handler와 Server Action에서만 부른다는 것은 Next.js 16.5.1 공식 문서(`node_modules/next/dist/docs`와 nextjs.org/docs)로 확인했어요.
-- 1장은 "옛 가격" 장면이 아니라 "손님마다 3초 기다리기"로 시작해요. 99에서 Next 16의 `fetch`는 저장하지 않는다고 배웠으니, 옛 가격은 캐시를 붙인 뒤에야 생겨요. 그래서 2파트 끝(8쪽)에서 보여 주고 3파트로 이어요.
-- 103이 이 덱의 끝 모양 위에 이어서 만들어요. 앞 덱의 코드가 바뀌면 `tools/pages.py`의 시작 단계를 같이 고쳐요.
+- 1장은 "옛 가격" 장면이 아니라 "손님마다 3초 기다리기"로 시작해요. 6강에서 Next 16의 `fetch`는 저장하지 않는다고 배웠으니, 옛 가격은 캐시를 붙인 뒤에야 생겨요. 그래서 2파트 끝(8쪽)에서 보여 주고 3파트로 이어요.
+- 10강이 이 덱의 끝 모양 위에 이어서 만들어요. 앞 덱의 코드가 바뀌면 `tools/pages.py`의 시작 단계를 같이 고쳐요.
 
 ```bash
 python3 tools/pages.py
@@ -195,6 +195,6 @@ node ../tools/export.js slides next-cache-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 99 · Next.js 6: 서버에서 데이터 받기](../99-next-fetch) · [커리큘럼](../README.md) · [다음: 101 · Next.js 8: 메타데이터와 SEO →](../101-next-metadata)
+[← 이전: Next.js 6강 · 서버에서 데이터 가져오기](../99-next-fetch) · [커리큘럼](../README.md) · [다음: Next.js 8강 · 메타데이터와 SEO →](../101-next-metadata)
 
 <!-- /curriculum:nav -->

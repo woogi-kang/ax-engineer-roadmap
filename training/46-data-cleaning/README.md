@@ -1,12 +1,12 @@
-# 46 · 데이터 정리하기 (타이타닉 전처리)
+# 데이터 분석 2강 · 데이터 전처리 (타이타닉)
 
-> 머신러닝 기초 수업에서 한 실습을 한 챕터로 정리했어요. seaborn에 들어 있는 타이타닉 승객 891명의 표에서 빈칸을 찾아 채우고, 튀는 값과 겹친 행을 찾고, 나이 그래프로 확인해요. 45의 `ml-basics` 프로젝트와 pandas, 13의 문자열 인덱스, 17의 `if`, 36~39의 SQL을 이어서 써요.
+> 머신러닝 기초 수업에서 한 실습을 한 챕터로 정리했어요. seaborn에 들어 있는 타이타닉 승객 891명의 표에서 빈칸을 찾아 채우고, 튀는 값과 겹친 행을 찾고, 나이 그래프로 확인해요. 1강의 `ml-basics` 프로젝트와 pandas, 파이썬 프로그래밍 2강의 문자열 인덱스, 6강의 `if`, SQL 1~4강을 이어서 써요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/46-data-cleaning/data-cleaning-slides.html) · [PDF 받기](https://axroadmap.com/decks/46-data-cleaning/data-cleaning-slides.pdf) | [45 · NumPy와 pandas 맛보기](../45-numpy-pandas) | [47 · 그래프 그리기와 연습 데이터 만들기](../47-plot-data) |
+| [브라우저로 열기](https://axroadmap.com/decks/46-data-cleaning/data-cleaning-slides.html) · [PDF 받기](https://axroadmap.com/decks/46-data-cleaning/data-cleaning-slides.pdf) | [데이터 분석 1강 · NumPy와 pandas 시작하기](../45-numpy-pandas) | [데이터 분석 3강 · 데이터 시각화와 연습 데이터 만들기](../47-plot-data) |
 
 <!-- /curriculum:top -->
 
@@ -24,14 +24,14 @@
 
 | 할 일 | 챕터 |
 | --- | :---: |
-| `uv add`, `uv add --dev` | 09 |
-| VS Code 노트북, 커널 고르기 | 10 |
-| 문자열 인덱스 `s[0]`, 슬라이싱 `[:]` | 13 |
-| `if`, `elif` | 17 |
-| `x, y = 함수()` | 19 |
-| `import 모듈 as 별명` | 28 |
-| `IS NULL`, `UPDATE`, `DELETE`, `GROUP BY` (비교용) | 36~39 |
-| `ml-basics` 프로젝트, DataFrame, `df[조건]`, `&`, `loc`, `value_counts` | 45 |
+| `uv add`, `uv add --dev` | 터미널과 Git 9강 |
+| VS Code 노트북, 커널 고르기 | 터미널과 Git 10강 |
+| 문자열 인덱스 `s[0]`, 슬라이싱 `[:]` | 파이썬 프로그래밍 2강 |
+| `if`, `elif` | 파이썬 프로그래밍 6강 |
+| `x, y = 함수()` | 파이썬 프로그래밍 8강 |
+| `import 모듈 as 별명` | 파이썬 프로그래밍 17강 |
+| `IS NULL`, `UPDATE`, `DELETE`, `GROUP BY` (비교용) | SQL 1~4강 |
+| `ml-basics` 프로젝트, DataFrame, `df[조건]`, `&`, `loc`, `value_counts` | 1강 |
 
 ## 구성
 
@@ -67,7 +67,7 @@ describe()   fillna()        IQR × 1.5
 
 ### 1. 패키지 더하기
 
-45의 `ml-basics` 폴더에서 쳐요.
+1강의 `ml-basics` 폴더에서 쳐요.
 
 ```bash
 cd ml-basics
@@ -87,7 +87,7 @@ Installed 8 packages in 7ms
  + seaborn==0.13.2
 ```
 
-45를 안 했다면 먼저 `uv init ml-basics`, `cd ml-basics`, `uv add numpy pandas`, `uv add --dev ipykernel`을 쳐요. 시간과 버전 숫자는 컴퓨터마다 달라요. VS Code로 `ml-basics` 폴더를 열고 `titanic.ipynb`를 만든 뒤, 오른쪽 위 커널에서 `.venv`를 골라요(10).
+1강을 안 했다면 먼저 `uv init ml-basics`, `cd ml-basics`, `uv add numpy pandas`, `uv add --dev ipykernel`을 쳐요. 시간과 버전 숫자는 컴퓨터마다 달라요. VS Code로 `ml-basics` 폴더를 열고 `titanic.ipynb`를 만든 뒤, 오른쪽 위 커널에서 `.venv`를 골라요(터미널과 Git 10강).
 
 ### 2. 불러와서 훑어보기
 
@@ -293,6 +293,6 @@ node ../tools/export.js slides data-cleaning-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 45 · NumPy와 pandas 맛보기](../45-numpy-pandas) · [커리큘럼](../README.md) · [다음: 47 · 그래프 그리기와 연습 데이터 만들기 →](../47-plot-data)
+[← 이전: 데이터 분석 1강 · NumPy와 pandas 시작하기](../45-numpy-pandas) · [커리큘럼](../README.md) · [다음: 데이터 분석 3강 · 데이터 시각화와 연습 데이터 만들기 →](../47-plot-data)
 
 <!-- /curriculum:nav -->

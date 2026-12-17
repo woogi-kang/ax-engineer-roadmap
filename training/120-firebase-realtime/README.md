@@ -1,18 +1,18 @@
-# 120 · Firebase 4: 실시간 주문 현황
+# Firebase 4강 · 실시간 주문 현황 만들기
 
-> 119까지 만든 카페는 관리자가 주문을 완료로 바꿔도 손님의 `/my-orders`가 새로 고치기 전까지 그대로예요. 110처럼 5초마다 다시 받으면 늦게 보이고, 바뀐 게 없어도 계속 물어봐요. 이번에는 Firestore의 `onSnapshot`으로 주문 문서를 지켜봐서, 문서가 바뀌면 열려 있는 관리자 화면과 손님 화면이 같이 바뀌게 해요. 관리자 화면은 브라우저가 모든 주문을 읽으니, 계정에 `admin` 표시(커스텀 클레임)를 붙이고 보안 규칙과 서버 코드가 그 표시를 확인하게 해요. 메뉴 사진은 Storage 대신 `public/images`에서 골라요. 실습은 119에서 이어 쓰는 `~/next-cafe`와 Firebase 에뮬레이터로 해요.
+> 3강까지 만든 카페는 관리자가 주문을 완료로 바꿔도 손님의 `/my-orders`가 새로 고치기 전까지 그대로예요. Next.js 17강처럼 5초마다 다시 받으면 늦게 보이고, 바뀐 게 없어도 계속 물어봐요. 이번에는 Firestore의 `onSnapshot`으로 주문 문서를 지켜봐서, 문서가 바뀌면 열려 있는 관리자 화면과 손님 화면이 같이 바뀌게 해요. 관리자 화면은 브라우저가 모든 주문을 읽으니, 계정에 `admin` 표시(커스텀 클레임)를 붙이고 보안 규칙과 서버 코드가 그 표시를 확인하게 해요. 메뉴 사진은 Storage 대신 `public/images`에서 골라요. 실습은 3강에서 이어 쓰는 `~/next-cafe`와 Firebase 에뮬레이터로 해요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/120-firebase-realtime/firebase-realtime-slides.html) · [PDF 받기](https://axroadmap.com/decks/120-firebase-realtime/firebase-realtime-slides.pdf) | [119 · Firebase 3: Auth](../119-firebase-auth) | [121 · 팀 레포 첫 세팅](../121-team-repo-setup) |
+| [브라우저로 열기](https://axroadmap.com/decks/120-firebase-realtime/firebase-realtime-slides.html) · [PDF 받기](https://axroadmap.com/decks/120-firebase-realtime/firebase-realtime-slides.pdf) | [Firebase 3강 · 로그인 (Auth)](../119-firebase-auth) | 준비 중 |
 
 <!-- /curriculum:top -->
 
 ## 학습 목표
 
-- 5초마다 다시 받기(110의 `refetchInterval`)가 왜 늦고 요청을 낭비하는지 숫자로 설명할 수 있어요.
+- 5초마다 다시 받기(Next.js 17강의 `refetchInterval`)가 왜 늦고 요청을 낭비하는지 숫자로 설명할 수 있어요.
 - `onSnapshot(대상, 성공 함수, 오류 함수)`로 문서나 쿼리를 지켜보고, 돌려받은 함수로 구독을 끊을 수 있어요.
 - `MyOrders`의 `getDocs`를 `onSnapshot`으로 바꾸고, `useEffect`의 정리 함수에서 로그인 구독과 주문 구독을 모두 끊을 수 있어요.
 - `OrderAdmin`이 `orderBy("id", "desc")`로 모든 주문을 지켜보고, 상태 바꾸기는 그대로 PATCH와 Admin SDK로 하는 까닭을 말할 수 있어요.
@@ -22,11 +22,11 @@
 
 ## 시작하기 전에
 
-- 119의 끝 상태를 써요. `~/next-cafe`에 `/login`, `/api/session`의 `__session` 쿠키(5일), `lib/auth.ts`의 `getUser()`, `/my-orders`와 `components/MyOrders.tsx`(`getDocs`), Firestore `orders` 컬렉션이 있어요.
-- `.env.local`에는 118의 서비스 계정 값(`FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`, `FIREBASE_PRIVATE_KEY`)과 에뮬레이터 주소(`FIRESTORE_EMULATOR_HOST`, `FIREBASE_AUTH_EMULATOR_HOST`), 117의 `NEXT_PUBLIC_FIREBASE_*` 값이 있어요.
-- 에뮬레이터는 117에서 배운 대로 `npx firebase emulators:start --project demo-next-cafe`로 켜요. Firestore 8080, Auth 9099, Emulator UI 4000이에요.
+- 3강의 끝 상태를 써요. `~/next-cafe`에 `/login`, `/api/session`의 `__session` 쿠키(5일), `lib/auth.ts`의 `getUser()`, `/my-orders`와 `components/MyOrders.tsx`(`getDocs`), Firestore `orders` 컬렉션이 있어요.
+- `.env.local`에는 2강의 서비스 계정 값(`FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`, `FIREBASE_PRIVATE_KEY`)과 에뮬레이터 주소(`FIRESTORE_EMULATOR_HOST`, `FIREBASE_AUTH_EMULATOR_HOST`), 1강의 `NEXT_PUBLIC_FIREBASE_*` 값이 있어요.
+- 에뮬레이터는 1강에서 배운 대로 `npx firebase emulators:start --project demo-next-cafe`로 켜요. Firestore 8080, Auth 9099, Emulator UI 4000이에요.
 - 테스트 계정은 사장님 `owner@example.com`, 손님 `a@example.com`, 직원 `staff@example.com`이에요. 셋 다 `/login`에서 가입해요.
-- 110의 `refetchInterval`과 111의 `useMutation`, `invalidateQueries`를 기억하면 비교가 쉬워요.
+- Next.js 17강의 `refetchInterval`과 Next.js 18강의 `useMutation`, `invalidateQueries`를 기억하면 비교가 쉬워요.
 - 다루지 않아요: Cloud Storage(Blaze 요금제가 필요해요), Cloud Functions, 푸시 알림(FCM), 오프라인 저장 켜기, `admin` 표시를 빼는 스크립트, Realtime Database.
 
 ## 구성
@@ -34,13 +34,13 @@
 | 파트 | 쪽 | 내용 |
 | --- | --- | --- |
 | 들어가기 | 1~2 | 표지, 순서 |
-| 1 · 왜 필요한가 | 3~5 | 119에서 완료로 바꿔도 10초 뒤 손님 화면은 준비 중, 5초마다 받으면 60초에 요청 11번과 1.0~4.5초 늦음, Firestore가 바뀐 문서를 지켜보는 화면에 보내는 큰 그림 |
+| 1 · 왜 필요한가 | 3~5 | 3강에서 완료로 바꿔도 10초 뒤 손님 화면은 준비 중, 5초마다 받으면 60초에 요청 11번과 1.0~4.5초 늦음, Firestore가 바뀐 문서를 지켜보는 화면에 보내는 큰 그림 |
 | 2 · 가장 작은 예제 | 6~9 | 메뉴 문서 하나를 지켜보는 `listen-menu.mjs`, 다른 터미널에서 값을 바꾸면 오는 알림과 `stop()` 뒤의 침묵, `MyOrders`의 `onSnapshot`, 구독 두 개를 끊는 정리 함수 |
 | 3 · 하나씩 보기 | 10~22 | `OrderAdmin`의 `orderBy("id", "desc")`, 관리자와 손님 화면이 같이 바뀌는 장면(2.18초, 2.19초), 새 주문 27ms, 규칙의 `token.admin`, `make-admin.mjs`, 403 → 403 → 200, 세션 쿠키가 옛 표시를 가진 까닭, `proxy.ts`, `requireAdmin()`과 API 403, 지운 GET `/api/orders`(405), Storage 대신 `public/images`, `MENU_IMAGES`와 `z.enum`, 사진 고르기 |
 | 4 · 비교 | 23~24 | 5초마다 받기와 지켜보기 표, 리스너가 읽기를 세는 법과 하루 어림 계산 |
 | 5 · 오류와 함정 | 25~27 | 정리 함수를 빠뜨리면 알림 1번이 12번, 표시를 붙여도 지금 토큰으로는 `permission-denied`, `where`를 빼면 통째로 막히는 쿼리 |
 | 6 · 실제 상황 | 28~30 | 점심시간 주문 관리 화면, 새 직원에게 관리자 화면 열어 주기, 클라우드 프로젝트에서 규칙 배포와 사용량 보기 |
-| 정리 | 31~34 | 막혔을 때 보는 표, 117~120 정리, Supabase와 Firebase 비교, 한 장 요약 |
+| 정리 | 31~34 | 막혔을 때 보는 표, 1강~4강 정리, Supabase와 Firebase 비교, 한 장 요약 |
 
 ## 핵심 개념
 
@@ -54,7 +54,7 @@
 ```
 
 - `onSnapshot`은 지켜보기를 시작하는 함수예요. 첫 알림은 지금 내용으로 바로 오고, 그 뒤로는 내용이 바뀔 때마다 한 번씩 와요. 돌려받은 함수를 부르면 지켜보기가 끝나요.
-- 읽기는 화면이 보안 규칙을 거쳐 직접 지켜보고, 쓰기는 118, 119처럼 Next 서버가 Admin SDK로 해요. 그래서 완료로 바꾸기 뒤에 `invalidateQueries`가 필요 없어요. 문서가 바뀌면 지켜보는 화면에 바뀐 내용이 와요.
+- 읽기는 화면이 보안 규칙을 거쳐 직접 지켜보고, 쓰기는 2강, 3강처럼 Next 서버가 Admin SDK로 해요. 그래서 완료로 바꾸기 뒤에 `invalidateQueries`가 필요 없어요. 문서가 바뀌면 지켜보는 화면에 바뀐 내용이 와요.
 
 ```tsx
 // components/MyOrders.tsx (useEffect 부분)
@@ -113,7 +113,7 @@ match /orders/{id} {
 ```
 
 - `request.auth.token`은 로그인한 사람의 ID 토큰에 든 값이에요. `admin`은 Firebase가 미리 정한 칸이 아니라 우리가 계정에 붙이는 표시이고, 이런 표시를 커스텀 클레임이라고 불러요.
-- 표시는 `scripts/make-admin.mjs`가 Admin SDK의 `setCustomUserClaims`로 붙여요. 표시는 다음에 새 ID 토큰이 나올 때 실리고, 119의 `__session` 쿠키는 로그인할 때의 표시를 그대로 가져요. 그래서 표시를 붙인 뒤에는 다시 로그인해요.
+- 표시는 `scripts/make-admin.mjs`가 Admin SDK의 `setCustomUserClaims`로 붙여요. 표시는 다음에 새 ID 토큰이 나올 때 실리고, 3강의 `__session` 쿠키는 로그인할 때의 표시를 그대로 가져요. 그래서 표시를 붙인 뒤에는 다시 로그인해요.
 - 관리자 확인은 세 군데에서 해요. 화면은 `proxy.ts`가 403 "관리자만 볼 수 있어요"로 막고, Server Action 셋(메뉴 추가, 품절, 삭제)은 첫 줄의 `requireAdmin()`이, 주문 PATCH와 DELETE는 403 JSON으로 막아요. 브라우저가 직접 읽는 주문은 규칙이 지켜요.
 
 ```ts
@@ -128,17 +128,17 @@ export async function requireAdmin(): Promise<SessionUser> {
 }
 ```
 
-- 메뉴 사진은 Storage에 올리지 않아요. Cloud Storage for Firebase는 2024년 9월에 발표된 변경으로 이제 Blaze 요금제에서만 쓸 수 있고(117), 이 과정은 무료 Spark 요금제로 끝까지 가요. `data/menus.ts`의 `MENU_IMAGES` 다섯 경로 가운데 하나를 고르고, 메뉴 문서에는 `/images/latte.jpg` 같은 경로만 적어요.
+- 메뉴 사진은 Storage에 올리지 않아요. Cloud Storage for Firebase는 2024년 9월에 발표된 변경으로 이제 Blaze 요금제에서만 쓸 수 있고(1강), 이 과정은 무료 Spark 요금제로 끝까지 가요. `data/menus.ts`의 `MENU_IMAGES` 다섯 경로 가운데 하나를 고르고, 메뉴 문서에는 `/images/latte.jpg` 같은 경로만 적어요.
 
 ## 실습
 
-1. 가장 작은 예제부터 해요. 이 폴더의 `tools/practice/listen-menu.mjs`와 `change-price.mjs`를 `~/next-cafe/scripts/`에 복사해요. 에뮬레이터를 켜고 118의 `seed-menus.mjs`로 메뉴를 넣어 둔 상태에서, 터미널 1에서 지켜보기를 켜요.
+1. 가장 작은 예제부터 해요. 이 폴더의 `tools/practice/listen-menu.mjs`와 `change-price.mjs`를 `~/next-cafe/scripts/`에 복사해요. 에뮬레이터를 켜고 2강의 `seed-menus.mjs`로 메뉴를 넣어 둔 상태에서, 터미널 1에서 지켜보기를 켜요.
 
 ```bash
 node scripts/listen-menu.mjs
 ```
 
-2. 터미널 2에서 1번 메뉴의 가격을 세 번 바꿔요. 118에서 본 `credentials` 경고 한 줄이 같이 찍혀도 괜찮아요.
+2. 터미널 2에서 1번 메뉴의 가격을 세 번 바꿔요. 2강에서 본 `credentials` 경고 한 줄이 같이 찍혀도 괜찮아요.
 
 ```bash
 node --env-file=.env.local scripts/change-price.mjs 1 4800
@@ -176,7 +176,7 @@ owner@example.com 계정을 관리자로 표시했어요 (uid: 2SxvVtaCaSmqwrVTH
 
 6. `lib/auth.ts`에 `admin`과 `requireAdmin()`을 더하고, `proxy.ts`가 `verifySessionCookie`로 쿠키를 확인해 `/admin`에서 `admin`이 없으면 403을 돌려주게 해요. matcher는 `["/my-orders", "/admin/:path*"]`예요. 사장님으로 `/admin/orders`를 열면 "관리자만 볼 수 있어요"(403)가 나와요. 5번 뒤에 새로 고쳐도 403이에요. 로그아웃하고 다시 로그인하면 200이 되고 주문 관리 화면이 나와요.
 7. 창 두 개를 나란히 열어요. 왼쪽은 사장님의 `/admin/orders`, 오른쪽은 손님 a의 `/my-orders`예요. 왼쪽에서 완료로 바꾸기를 누르면 두 화면이 새로 고치지 않고 같이 완료로 바뀌어요. 손님 a가 새로 주문하면 왼쪽 맨 위에 새 줄이 생겨요.
-8. `app/api/orders/route.ts`에서 GET과 `lib/order-api.ts`의 `fetchOrders`를 지워요. 119에서는 로그인 없이도 모든 주문이 나왔어요.
+8. `app/api/orders/route.ts`에서 GET과 `lib/order-api.ts`의 `fetchOrders`를 지워요. 3강에서는 로그인 없이도 모든 주문이 나왔어요.
 
 ```bash
 curl -s -o /dev/null -w '%{http_code}\n' localhost:3000/api/orders
@@ -238,7 +238,7 @@ console.log(r.status, await r.text());
 | `permission-denied` · `Property userId is undefined on object. for 'list' @ L18` (모든 주문) | 토큰에 `admin`이 없어요. 또는 규칙에 `token.admin` 줄이 없어요 | 다시 로그인하거나 `getIdToken(true)`, 규칙을 확인해요 |
 | `Property userId is undefined on object. for 'list' @ L18` (내 주문) | 쿼리에 `where("userId", ...)`가 없어요. 규칙은 거르개가 아니에요 | 쿼리에 규칙과 같은 조건을 넣어요 |
 | `{"error":"관리자만 할 수 있어요"}` (PATCH 403) | 관리자가 아닌 세션이에요 | 관리자 계정으로 로그인해요 |
-| `405` (GET `/api/orders`) | 120에서 GET을 지웠어요 | 주문 목록은 `onSnapshot`으로 읽어요 |
+| `405` (GET `/api/orders`) | 4강에서 GET을 지웠어요 | 주문 목록은 `onSnapshot`으로 읽어요 |
 | `사진을 골라 주세요` | `MENU_IMAGES`에 없는 경로예요 | 목록과 `public/images`의 파일 이름을 맞춰요 |
 
 에뮬레이터는 `Property userId is undefined on object. for 'list' @ L18`처럼 규칙의 몇째 줄에서 막혔는지 알려 줘요. 클라우드 프로젝트의 오류 글은 이보다 짧아요.
@@ -269,17 +269,17 @@ slides/
   deck.json          장 순서와 파트 구분
   *.html             한 장에 한 파일 (1920x1080, 발표자 노트는 <aside>)
 tools/
-  pages/f119/        119 끝 모양의 파일 (git show f119:<파일>)
-  pages/f120/        120 끝 모양의 파일 (git show f120:<파일>)
+  pages/f119/        3강 끝 모양의 파일 (git show f119:<파일>)
+  pages/f120/        4강 끝 모양의 파일 (git show f120:<파일>)
   pages/poll|count|leak|nofilter/   variants를 덮어쓴 파일 (슬라이드에 보여 주는 용도)
   variants/          실험용으로 태그 위에 덮어쓰는 파일
-    poll/            119 OrderAdmin에 refetchInterval: 5000
-    count/           120 MyOrders 알림 함수에 console.log("주문 알림", …)
+    poll/            3강 OrderAdmin에 refetchInterval: 5000
+    count/           4강 MyOrders 알림 함수에 console.log("주문 알림", …)
     leak/            count에서 정리 함수를 뺀 것
-    nofilter/        120 MyOrders 쿼리에서 where를 뺀 것
+    nofilter/        4강 MyOrders 쿼리에서 where를 뺀 것
   practice/          listen-menu.mjs, change-price.mjs (2파트 실습 파일)
   capture/
-    use.sh           클론을 태그로 맞추고 포트를 120용으로 바꾼 뒤 variants를 덮어써요
+    use.sh           클론을 태그로 맞추고 포트를 4강용으로 바꾼 뒤 variants를 덮어써요
     srv.sh           next dev(3120)와 에뮬레이터를 켜고 꺼요
     cap.mjs          Playwright로 두 브라우저를 열어 화면, 시간, 상태 코드를 받아요
     curl.sh          GET /api/orders의 curl 명령과 출력을 그대로 적어요
@@ -305,8 +305,8 @@ firebase-realtime-slides.pdf    슬라이드 PDF (Git에 올리지 않아요)
 - 25쪽의 1번과 12번은 `count`, `leak` 변형에서 손님 a로 메뉴와 내 주문을 다섯 번 오간 뒤 `touch-order.mjs`로 주문 하나를 바꾸고, 그 뒤에 찍힌 "주문 알림" 줄을 센 값이에요. 개발 모드(StrictMode)라 정리 함수가 없으면 들어올 때마다 구독이 2개씩 남아요.
 - 테스트 계정은 에뮬레이터에만 있는 `owner@example.com`, `a@example.com`, `staff@example.com`이에요. 비밀번호는 저장소에 두지 않고 실행할 때 `TEST_PW`로 넘겨요. 화면의 uid는 에뮬레이터가 만든 값이에요.
 - `.env.local`의 비공개 키는 덱과 README에 넣지 않았어요. `collect.py`가 출력에 키나 토큰이 섞이면 `-----BEGIN PRIVATE KEY-----\nMIIE…`처럼 가려요.
-- `make-admin.mjs`는 표시를 붙이기만 해요. 빼는 스크립트는 태그에 없어요. 표시를 빼도 이미 만든 세션 쿠키는 만료될 때까지(119는 5일) 옛 표시를 가져요.
-- 이 환경은 Google Fonts에 닿지 않아 next dev는 111의 `fontmock.js`를 `NEXT_FONT_GOOGLE_MOCKED_RESPONSES`로 넘겨 글꼴 응답만 흉내 냈어요.
+- `make-admin.mjs`는 표시를 붙이기만 해요. 빼는 스크립트는 태그에 없어요. 표시를 빼도 이미 만든 세션 쿠키는 만료될 때까지(3강에서 만든 쿠키는 5일) 옛 표시를 가져요.
+- 이 환경은 Google Fonts에 닿지 않아 next dev는 Next.js 18강의 `fontmock.js`를 `NEXT_FONT_GOOGLE_MOCKED_RESPONSES`로 넘겨 글꼴 응답만 흉내 냈어요.
 
 ```bash
 # 1. 출력과 화면을 처음부터 다시 받아요 (챕터 폴더에서, 클론은 /home/claude/w/r120)
@@ -330,6 +330,6 @@ node ../tools/playshots.js firebase-realtime-slides.html /home/claude/review/120
 
 <!-- curriculum:nav -->
 
-[← 이전: 119 · Firebase 3: Auth](../119-firebase-auth) · [커리큘럼](../README.md) · [다음: 121 · 팀 레포 첫 세팅 →](../121-team-repo-setup)
+[← 이전: Firebase 3강 · 로그인 (Auth)](../119-firebase-auth) · [커리큘럼](../README.md)
 
 <!-- /curriculum:nav -->

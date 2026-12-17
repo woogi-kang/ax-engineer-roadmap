@@ -120,7 +120,7 @@
             "`git config --global --unset pull.ff`"
           ],
           "answer": 0,
-          "explain": "힌트 세 줄은 merge, rebase, fast-forward only 중에서 고르라는 뜻이에요. 수업은 06에서 `pull.rebase false`(merge로 합치기)를 골랐어요.",
+          "explain": "힌트 세 줄은 merge, rebase, fast-forward only 중에서 고르라는 뜻이에요. 수업은 6강에서 `pull.rebase false`(merge로 합치기)를 골랐어요.",
           "page": 20
         },
         {

@@ -73,7 +73,7 @@ o.append(nconsole(1160, 196 + cch + 30, 664, [("info", "브라우저에서 읽�
 ts_, tsh_, _ = term(1160, 196 + cch + 160, 664, [("out", "서버에서 읽은 값: 02-123-4567"), ("out", " GET / 200 in 36ms")], 20, "npm run dev · page.tsx의 console.log", rise(4))
 o.append(ts_)
 o.append(tag(1160, 196 + cch + 160 + tsh_ + 34, "같은 값을 서버(page.tsx)에서는 읽어요", NXS, 4, 23, lead=False, w=664))
-W("env3", o, "가게 전화번호도 .env.local에 SHOP_PHONE으로 적고, 전화번호 보기 버튼으로 보여 주려고 했어요. 버튼은 누르는 일이라 98에서 배운 'use client' 컴포넌트예요. 버튼을 누르면 전화: 뒤가 비어 있고, 브라우저 Console에는 undefined가 찍혀요. 같은 값을 page.tsx에서 console.log로 찍으면 npm run dev 터미널에 02-123-4567이 나와요. 서버에서는 읽히고 브라우저에서는 안 읽히는 거예요. .env.local의 값은 기본으로 서버에서만 쓰여요. 브라우저로 가는 코드에는 들어가지 않아서, 비밀 키를 넣어도 손님 화면으로 새어 나가지 않아요." + PRET + SHOT + CONS + TERM)
+W("env3", o, "가게 전화번호도 .env.local에 SHOP_PHONE으로 적고, 전화번호 보기 버튼으로 보여 주려고 했어요. 버튼은 누르는 일이라 5강에서 배운 'use client' 컴포넌트예요. 버튼을 누르면 전화: 뒤가 비어 있고, 브라우저 Console에는 undefined가 찍혀요. 같은 값을 page.tsx에서 console.log로 찍으면 npm run dev 터미널에 02-123-4567이 나와요. 서버에서는 읽히고 브라우저에서는 안 읽히는 거예요. .env.local의 값은 기본으로 서버에서만 쓰여요. 브라우저로 가는 코드에는 들어가지 않아서, 비밀 키를 넣어도 손님 화면으로 새어 나가지 않아요." + PRET + SHOT + CONS + TERM)
 
 o = [sec("env4")] + head(P4, "브라우저에서도 쓸 값은 이름 앞에 NEXT_PUBLIC_을 붙여요")
 eq = ed("e_public", ".env.local", left=96, top=196, w=1000, fs=22, path="next-cafe › .env.local")
@@ -122,11 +122,11 @@ W("env5", o, ".env.local은 내 컴퓨터에만 두는 파일이에요. create-n
 # Part 5: compare
 # =====================================================================================================================
 o = [sec("cmp")] + head(P5, "앞에서 배운 방법과 오늘 방법을 나란히 놓아요")
-CM = [("사진", "56 · <img src width>", "<Image src width height>", "자리를 미리 잡고, 줄인 WebP를 화면 크기별로"),
-      ("다른 사이트 사진", "56 · 주소 그대로", "next.config의 remotePatterns", "허락한 곳만 서버가 받아 줄여요"),
-      ("글꼴", "60 · link + font-family", "next/font/google + className", "구글에 묻지 않고 우리 서버에서"),
-      ("사이트 전체 글꼴", "60 · body { font-family }", "layout.tsx의 body className", "모든 page에 한 번에"),
-      ("서버 주소", "92, 99 · 코드에 직접", ".env.local + process.env", "값만 바꾸고 코드는 그대로"),
+CM = [("사진", "HTML과 CSS 3강 · <img src width>", "<Image src width height>", "자리를 미리 잡고, 줄인 WebP를 화면 크기별로"),
+      ("다른 사이트 사진", "HTML과 CSS 3강 · 주소 그대로", "next.config의 remotePatterns", "허락한 곳만 서버가 받아 줄여요"),
+      ("글꼴", "HTML과 CSS 7강 · link + font-family", "next/font/google + className", "구글에 묻지 않고 우리 서버에서"),
+      ("사이트 전체 글꼴", "HTML과 CSS 7강 · body { font-family }", "layout.tsx의 body className", "모든 page에 한 번에"),
+      ("서버 주소", "React 13강, Next.js 6강 · 코드에 직접", ".env.local + process.env", "값만 바꾸고 코드는 그대로"),
       ("브라우저에서 쓸 값", "코드에 직접", "NEXT_PUBLIC_ 이름", "공개해도 되는 값만")]
 hdr = f'<div style="height:70px;display:flex;flex-direction:row;align-items:center">' + "".join(p(f"width:{w_}px;flex:none;font-size:24px;font-weight:700;color:{c}", t_) for w_, t_, c in ((300, "", SUB), (420, "앞에서", GRAY), (520, "오늘", NXS), (488, "달라진 점", SUB))) + '</div>'
 rows_ = [hdr]
@@ -138,7 +138,7 @@ for k, (a_, b_, c_, d_) in enumerate(CM):
                  + p(f"width:520px;flex:none;font-family:{MONO};font-size:22px;font-weight:700;color:{INK}", e(c_))
                  + p(f"flex:1;font-size:24px;color:{SUB};word-break:keep-all", e(d_)) + '</div>')
 o.append(f'<div{STAGGER(1, 80)} style="position:absolute;left:96px;top:196px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
-W("cmp", o, "앞 챕터에서 배운 방법과 오늘 방법을 한 표로 모았어요. 56의 img는 Image로 바꾸고 height를 더해요. 다른 사이트 사진은 next.config에 허락한 곳만 써요. 60의 link와 font-family는 next/font와 className으로 바꿔요. 사이트 전체 글꼴은 layout.tsx의 body에 한 번 입혀요. 92와 99에서 코드에 적었던 서버 주소는 .env.local로 옮기고 process.env로 읽어요. 브라우저에서도 써야 하는 공개 값은 NEXT_PUBLIC_을 붙여요. 56과 60의 방법도 Next에서 돌아가지만, 오늘 방법을 쓰면 Next가 크기와 요청과 값을 대신 챙겨 줘요.")
+W("cmp", o, "앞 챕터에서 배운 방법과 오늘 방법을 한 표로 모았어요. HTML과 CSS 3강의 img는 Image로 바꾸고 height를 더해요. 다른 사이트 사진은 next.config에 허락한 곳만 써요. HTML과 CSS 7강의 link와 font-family는 next/font와 className으로 바꿔요. 사이트 전체 글꼴은 layout.tsx의 body에 한 번 입혀요. React 13강과 Next.js 6강에서 코드에 적었던 서버 주소는 .env.local로 옮기고 process.env로 읽어요. 브라우저에서도 써야 하는 공개 값은 NEXT_PUBLIC_을 붙여요. HTML과 CSS 3강과 7강의 방법도 Next에서 돌아가지만, 오늘 방법을 쓰면 Next가 크기와 요청과 값을 대신 챙겨 줘요.")
 
 # =====================================================================================================================
 # Part 6: errors
@@ -184,10 +184,10 @@ o.append(oh)
 o.append(box(1, 110, 352, 740, 56, ERRC, 4, 10))
 cn_, cnh_ = crop_css(1180, 196, 644, "t_noenv", 0, 200, rise(2))
 o.append(cn_)
-o.append(tag(1180, 196 + cnh_ + 34, "error.tsx가 대신 떠요 (97)", ERRC, 2, 23, lead=False))
+o.append(tag(1180, 196 + cnh_ + 34, "error.tsx가 대신 떠요 (4강)", ERRC, 2, 23, lead=False))
 o.append(card(1180, 196 + cnh_ + 110, 644, 200, p(f"font-size:26px;font-weight:700;line-height:1.55;color:{INK}", "1. .env.local이 맨 위 폴더에 있나요?<br>2. 이름 철자가 코드와 같나요?<br>3. 파일을 만든 뒤 npm run dev를 다시 켰나요?"), 3, ENVC))
 o.append(note(96, 196 + ohh + 40, 980, "undefined/api/menus.json: process.env.MENU_API_URL이 비어 있어서 앞에 undefined가 붙었어요.", SUB, 25, fade(4)))
-W("er4", o, "git clone으로 받은 친구 컴퓨터에는 .env.local이 없어요. GitHub에 올라가지 않았으니까요. 그대로 npm run dev를 켜고 메뉴를 열면 Failed to parse URL from undefined/api/menus.json 오류가 나고, 화면에는 97에서 만든 error.tsx가 떠요. process.env.MENU_API_URL에 값이 없어서 undefined라는 글자가 주소 앞에 붙은 거예요. .env.local이 맨 위 폴더에 있는지, 이름 철자가 코드와 같은지 확인해요. 새로 만든 파일은 개발 서버를 다시 켜야 확실히 읽혀요. 친구가 무엇을 적어야 하는지 알려 주는 방법은 7파트에서 봐요." + OVL + SHOT)
+W("er4", o, "git clone으로 받은 친구 컴퓨터에는 .env.local이 없어요. GitHub에 올라가지 않았으니까요. 그대로 npm run dev를 켜고 메뉴를 열면 Failed to parse URL from undefined/api/menus.json 오류가 나고, 화면에는 4강에서 만든 error.tsx가 떠요. process.env.MENU_API_URL에 값이 없어서 undefined라는 글자가 주소 앞에 붙은 거예요. .env.local이 맨 위 폴더에 있는지, 이름 철자가 코드와 같은지 확인해요. 새로 만든 파일은 개발 서버를 다시 켜야 확실히 읽혀요. 친구가 무엇을 적어야 하는지 알려 주는 방법은 7파트에서 봐요." + OVL + SHOT)
 
 o = [sec("er5")] + head(P6, "서버 전용 값을 'use client'로 그리면 화면이 어긋나요")
 eh_ = ed("t_hydra", "components/CallButton.tsx", left=96, top=196, w=880, fs=21, a=8, b=20)
@@ -199,7 +199,7 @@ DF = ['<CallButton>', '  <p className="mt-2 text-...">', '-   02-123-4567']
 o.append(card(1040, 196 + ohh + 30, 784, 170, "".join(p(f"font-family:{MONO};font-size:22px;line-height:1.6;white-space:pre;color:{ERRC if l.lstrip().startswith('-') else INK}", e(l)) for l in DF), 3, ERRC))
 o.append(tag(1040, 196 + ohh + 236, "React가 찍은 차이: - 줄은 서버 HTML에만 있어요", ERRC, 3, 23, lead=False, w=784))
 o.append(card(96, 196 + eh_.h + 40, 880, 200, p(f"font-size:26px;font-weight:700;line-height:1.5;color:{INK}", "서버가 그린 HTML: 전화: 02-123-4567<br>브라우저가 다시 그린 화면: 전화:<br>" + f'<span style="color:{ENVC}">고치기: NEXT_PUBLIC_SHOP_PHONE</span>'), 4, ERRC))
-W("er5", o, "env3에서 버튼을 눌러야 보이던 전화번호를 처음부터 보이게 바꾸면 다른 오류가 나요. 'use client' 컴포넌트도 98에서 본 것처럼 첫 HTML은 서버가 그려요. 서버에서는 SHOP_PHONE이 읽혀서 HTML에 번호가 들어가요. 그런데 브라우저에서 다시 그릴 때는 값이 비어 있어요. 두 결과가 달라서 Hydration failed 오류가 나요. 오류 창 아래의 diff에 서버 쪽에만 02-123-4567이 있다고 보여 줘요. 브라우저에서도 보여야 하는 값이면 NEXT_PUBLIC_을 붙여요." + PRET + OVL)
+W("er5", o, "env3에서 버튼을 눌러야 보이던 전화번호를 처음부터 보이게 바꾸면 다른 오류가 나요. 'use client' 컴포넌트도 5강에서 본 것처럼 첫 HTML은 서버가 그려요. 서버에서는 SHOP_PHONE이 읽혀서 HTML에 번호가 들어가요. 그런데 브라우저에서 다시 그릴 때는 값이 비어 있어요. 두 결과가 달라서 Hydration failed 오류가 나요. 오류 창 아래의 diff에 서버 쪽에만 02-123-4567이 있다고 보여 줘요. 브라우저에서도 보여야 하는 값이면 NEXT_PUBLIC_을 붙여요." + PRET + OVL)
 
 # =====================================================================================================================
 # Part 7: real situations
@@ -250,7 +250,7 @@ o.append(t2)
 o.append(tag(1060, 196 + t1h + t2h + 80, "?? = 올릴 수 있는 새 파일, !! = 무시하는 파일", SUB, 4, 22, lead=False, w=764))
 t3, t3h, _ = term(1060, 196 + t1h + t2h + 140, 764, [("dim", "# 친구 컴퓨터에서"), ("cmd", "cp .env.example .env.local")], 21, "~/next-cafe", rise(5))
 o.append(t3)
-W("rt3", o, "친구가 git clone으로 받으면 .env.local이 없어서 er4의 오류가 나요. 그래서 적어야 할 이름과 예시 값을 .env.example 파일로 올려 둬요. 진짜 비밀 키는 적지 않고 설명과 예시만 적어요. 그런데 .gitignore의 .env* 줄은 .env.example도 무시해요. git status --ignored로 보면 두 파일 모두 !! 표시, 무시하는 파일이에요. .env* 아래에 !.env.example 한 줄을 더하면 이 파일만 빼고 무시해요. 이제 .env.example은 ?? 표시, 올릴 수 있는 새 파일이 돼요. 친구는 받은 뒤 cp .env.example .env.local로 복사해서 자기 값을 적어요. 103에서 배포할 때도 이 이름들을 배포 서버에 적어 줘요." + TERM)
+W("rt3", o, "친구가 git clone으로 받으면 .env.local이 없어서 er4의 오류가 나요. 그래서 적어야 할 이름과 예시 값을 .env.example 파일로 올려 둬요. 진짜 비밀 키는 적지 않고 설명과 예시만 적어요. 그런데 .gitignore의 .env* 줄은 .env.example도 무시해요. git status --ignored로 보면 두 파일 모두 !! 표시, 무시하는 파일이에요. .env* 아래에 !.env.example 한 줄을 더하면 이 파일만 빼고 무시해요. 이제 .env.example은 ?? 표시, 올릴 수 있는 새 파일이 돼요. 친구는 받은 뒤 cp .env.example .env.local로 복사해서 자기 값을 적어요. 10강에서 배포할 때도 이 이름들을 배포 서버에 적어 줘요." + TERM)
 
 # =====================================================================================================================
 # wrap up
@@ -286,7 +286,7 @@ for k, (when, what, code_, c) in enumerate(RCP):
                  + p(f"width:460px;flex:none;font-size:27px;font-weight:700;color:{c}", e(what))
                  + p(f"flex:1;font-family:{MONO};font-size:21px;color:{SUB};white-space:pre", light(code_)) + '</div>')
 o.append(f'<div{STAGGER(1, 70)} style="position:absolute;left:96px;top:200px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
-W("recap", o, "오늘 배운 것을 언제 쓰는지로 정리해요. 사진은 Image로 넣고 width와 height를 적어요. 다른 사이트 사진은 next.config에 허락한 곳만 써요. page 맨 위 큰 사진에는 preload를 붙여요. 글꼴은 next/font/google에서 불러 className으로 입혀요. 컴퓨터마다 다른 값은 .env.local에 두고 process.env로 읽어요. 브라우저에서도 써야 하는 공개 값만 NEXT_PUBLIC_을 붙여요. 다음 103에서는 오늘 정리한 프로젝트를 빌드해서 인터넷에 올려요.")
+W("recap", o, "오늘 배운 것을 언제 쓰는지로 정리해요. 사진은 Image로 넣고 width와 height를 적어요. 다른 사이트 사진은 next.config에 허락한 곳만 써요. page 맨 위 큰 사진에는 preload를 붙여요. 글꼴은 next/font/google에서 불러 className으로 입혀요. 컴퓨터마다 다른 값은 .env.local에 두고 process.env로 읽어요. 브라우저에서도 써야 하는 공개 값만 NEXT_PUBLIC_을 붙여요. 다음 10강에서는 오늘 정리한 프로젝트를 빌드해서 인터넷에 올려요.")
 
 o = [sec("cheatsheet", bg="#FFFFFF")] + head("한 장 요약", "사진, 글꼴, 환경 변수를 쓸 때 적는 줄")
 CA = [("page.tsx", 'import Image from "next/image";\nimport { Jua } from "next/font/google";\n\nconst jua = Jua({ weight: "400", subsets: ["latin"] });\n\n<h1 className={jua.className}>우리 카페</h1>\n<Image src="/images/mocha.jpg" alt="모카"\n  width={480} height={360} />'),
@@ -315,9 +315,9 @@ W("cheatsheet", o, "오늘 쓴 줄을 한 장에 모았어요. 왼쪽은 page.ts
 
 # ---------- order and toc ----------
 PARTS = [("Lightbulb", ERRC, "왜 필요한가", "why", "big"), ("Globe", IMGC, "이미지", "img1", "img6"), ("Code", FONTC, "글꼴", "font1", "font4"),
-         ("Key", ENVC, "환경 변수", "env1", "env5"), ("Search", NXS, "56, 60, 99와 비교", "cmp", "cmp"), ("Warning", RED, "오류와 함정", "er1", "er5"), ("Star", BRW, "실제 상황", "rt1", "rt3")]
+         ("Key", ENVC, "환경 변수", "env1", "env5"), ("Search", NXS, "HTML과 CSS 3강, 7강, Next.js 6강과 비교", "cmp", "cmp"), ("Warning", RED, "오류와 함정", "er1", "er5"), ("Star", BRW, "실제 상황", "rt1", "rt3")]
 for k_, (d_, s_) in {"intro": ("들어가기", "cover"), "p1": ("왜 필요한가", "why"), "p2": ("이미지", "img1"), "p3": ("글꼴", "font1"), "p4": ("환경 변수", "env1"),
-                     "p5": ("56, 60, 99와 비교", "cmp"), "p6": ("오류와 함정", "er1"), "p7": ("실제 상황", "rt1"), "wrap": ("정리", "trouble")}.items():
+                     "p5": ("HTML과 CSS 3강, 7강, Next.js 6강과 비교", "cmp"), "p6": ("오류와 함정", "er1"), "p7": ("실제 상황", "rt1"), "wrap": ("정리", "trouble")}.items():
     SECTIONS[k_] = {"description": d_, "start": s_}
 want = ["cover", "toc", "why", "why2", "why3", "big", "img1", "img2", "img3", "img4", "img5", "img6", "font1", "font2", "font3", "font4",
         "env1", "env2", "env3", "env4", "env5", "cmp", "er1", "er2", "er3", "er4", "er5", "rt1", "rt2", "rt3", "trouble", "recap", "cheatsheet"]
@@ -336,8 +336,8 @@ for i, (ic, c, h, a_, b_) in enumerate(PARTS):
              f'<p style="flex:1;font-size:38px;font-weight:700;color:{INK}">{e(h)}</p><p style="font-size:28px;color:{GRAY}">{rng}</p></div>')
 t.append(f'<p style="position:absolute;left:{96 + 884}px;top:{220 + 3 * 160 + 50}px;font-size:28px;color:{SUB}">{page.get("trouble", 0)}–{page.get("cheatsheet", 0)}쪽은 막힐 때, 정리, 한 장 요약이에요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
-    f.write("\n".join(t) + "\n<aside>" + e("1파트는 지금 아는 방법으로 사진, 글꼴, 서버 주소를 다룰 때 생기는 문제와 큰 그림이에요. 2파트는 next/image, 3파트는 next/font, 4파트는 .env.local과 NEXT_PUBLIC_이에요. 5파트는 56, 60, 92, 99와 비교하고, 6파트는 자주 나는 오류 다섯 가지예요. 7파트는 메뉴 사진, 상세 page의 preload, .env.example이에요. 끝에는 막힐 때 보는 표와 정리를 모았어요.") + "</aside>\n</section>\n")
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-14T09:00:00Z"}, "lists": "js", "title": "Next.js 9: 이미지, 폰트, 환경 변수", "order": ORDER, "sections": SECTIONS,
+    f.write("\n".join(t) + "\n<aside>" + e("1파트는 지금 아는 방법으로 사진, 글꼴, 서버 주소를 다룰 때 생기는 문제와 큰 그림이에요. 2파트는 next/image, 3파트는 next/font, 4파트는 .env.local과 NEXT_PUBLIC_이에요. 5파트는 HTML과 CSS 3강, 7강, React 13강, Next.js 6강과 비교하고, 6파트는 자주 나는 오류 다섯 가지예요. 7파트는 메뉴 사진, 상세 page의 preload, .env.example이에요. 끝에는 막힐 때 보는 표와 정리를 모았어요.") + "</aside>\n</section>\n")
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-14T09:00:00Z"}, "lists": "js", "title": "이미지, 폰트, 환경 변수", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},
         "designSystems": []}

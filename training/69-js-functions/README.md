@@ -1,12 +1,12 @@
-# 69 · JS 4: 함수
+# 자바스크립트 4강 · 함수
 
-> 같은 계산을 여러 번 적지 않도록 함수로 묶어요. 66에서 만든 `~/js-basics`의 `main.js`를 이어서 쓰고, 결과는 VS Code 터미널에서 `node main.js`로 봐요. 함수 선언, 함수 표현식, 화살표 함수 세 모양과 매개변수, 기본값, `return`, 호이스팅, 변수가 보이는 범위, 함수를 값으로 넘기기까지 파이썬 19~21과 나란히 놓고 봐요.
+> 같은 계산을 여러 번 적지 않도록 함수로 묶어요. 1강에서 만든 `~/js-basics`의 `main.js`를 이어서 쓰고, 결과는 VS Code 터미널에서 `node main.js`로 봐요. 함수 선언, 함수 표현식, 화살표 함수 세 모양과 매개변수, 기본값, `return`, 호이스팅, 변수가 보이는 범위, 함수를 값으로 넘기기까지 파이썬 프로그래밍 8강~10강과 나란히 놓고 봐요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/69-js-functions/js-functions-slides.html) · [PDF 받기](https://axroadmap.com/decks/69-js-functions/js-functions-slides.pdf) | [68 · JS 3: 반복문 (for, while, break, continue)](../68-js-loops) | [70 · JS 5: 배열과 객체로 값 묶어 쓰기](../70-js-arrays-objects) |
+| [브라우저로 열기](https://axroadmap.com/decks/69-js-functions/js-functions-slides.html) · [PDF 받기](https://axroadmap.com/decks/69-js-functions/js-functions-slides.pdf) | [자바스크립트 3강 · 반복문](../68-js-loops) | [자바스크립트 5강 · 배열과 객체](../70-js-arrays-objects) |
 
 <!-- /curriculum:top -->
 
@@ -23,10 +23,10 @@
 
 ## 시작하기 전에
 
-- 66에서 설치한 Node.js 22와 `~/js-basics/main.js`, VS Code 터미널(Terminal > New Terminal)을 그대로 써요. `node -v`로 버전이 나오는지 먼저 봐요.
-- 66의 `let` `const`, 템플릿 문자열(`` `${menu} ${qty}잔` ``), 67의 연산과 `if`, 68의 `for` 반복을 이어서 써요.
-- 파이썬 19~20(함수, 기본값, 지역 변수), 21(`lambda`, 함수를 값처럼 넘기기)과 비교해요. 파이썬 코드는 읽기만 해요.
-- 배열과 객체, `map` `filter`는 다음 70에서 배워요. 69 예제에는 넣지 않았어요.
+- 1강에서 설치한 Node.js 22와 `~/js-basics/main.js`, VS Code 터미널(Terminal > New Terminal)을 그대로 써요. `node -v`로 버전이 나오는지 먼저 봐요.
+- 1강의 `let` `const`, 템플릿 문자열(`` `${menu} ${qty}잔` ``), 2강의 연산과 `if`, 3강의 `for` 반복을 이어서 써요.
+- 파이썬 프로그래밍 8강~9강(함수, 기본값, 지역 변수), 10강(`lambda`, 함수를 값처럼 넘기기)과 비교해요. 파이썬 코드는 읽기만 해요.
+- 배열과 객체, `map` `filter`는 다음 5강에서 배워요. 이 강의 예제에는 넣지 않았어요.
 
 ## 구성
 
@@ -323,7 +323,7 @@ js-functions-slides.pdf    슬라이드 PDF
 - 터미널 출력은 실제 Node.js 22(v22.23.5)에서 `node main.js`로 실행한 값이에요(`FORCE_COLOR=1`로 터미널 색까지 옮겨요). 터미널 창 모양은 VS Code를 본떠 그렸어요. 오류 아래의 `at` 줄과 마지막 `Node.js` 버전 줄은 장에서 줄였어요. 경로는 Mac 예시(`/Users/haneul/js-basics`)라서 `demo.js`를 돌리려면 그 폴더가 있어야 해요.
 - 파이썬 오류(`TypeError ... missing 1 required positional argument`, `NameError`, `UnboundLocalError`)는 `samples/py/`를 실제로 실행한 결과예요.
 - 호이스팅 4장은 `samples/hoist-*.js`를 실행한 출력이에요. `var`는 옛 코드를 읽는 법으로만 보여 줘요.
-- 블록 범위와 `ReferenceError`는 69에서 처음 다뤄요. 68은 `let i`를 "반복 안에서만 쓰는 이름"이라고만 적었어요.
+- 블록 범위와 `ReferenceError`는 4강에서 처음 다뤄요. 3강은 `let i`를 "반복 안에서만 쓰는 이름"이라고만 적었어요.
 
 검사, HTML, PDF를 만드는 공용 도구(`check.js`, `build_player.js`, `export.js`)는 맨 위 [tools/](../tools)에 한 벌만 있어요. 명령은 이 폴더에서 쳐요.
 
@@ -341,6 +341,6 @@ node ../tools/export.js slides js-functions-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 68 · JS 3: 반복문 (for, while, break, continue)](../68-js-loops) · [커리큘럼](../README.md) · [다음: 70 · JS 5: 배열과 객체로 값 묶어 쓰기 →](../70-js-arrays-objects)
+[← 이전: 자바스크립트 3강 · 반복문](../68-js-loops) · [커리큘럼](../README.md) · [다음: 자바스크립트 5강 · 배열과 객체 →](../70-js-arrays-objects)
 
 <!-- /curriculum:nav -->

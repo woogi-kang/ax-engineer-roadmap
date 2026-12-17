@@ -1,4 +1,4 @@
-"""Generates every slide of the deck "Firebase 4: 실시간 주문 현황" (120) and slides/deck.json.
+"""Generates every slide of the deck "실시간 주문 현황 만들기" (Firebase 4강) and slides/deck.json.
 
 Story: 119 left next-cafe (tag f119) with Firebase Auth, the __session cookie, orders in Firestore and /my-orders read
 once with getDocs. Part 1 starts from what that leaves: the owner presses 완료 and the customer's screen still says

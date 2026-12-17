@@ -1,16 +1,16 @@
-# 122 · PR 리뷰하고 합치기
+# 터미널과 Git 13강 · 코드 리뷰와 PR 병합
 
-> 11에서는 PR을 열자마자 `gh pr merge`로 합쳤어요. 이번에는 합치기 전에 다른 사람이 한 번 읽고 댓글, 제안, 승인을 남기는 흐름을 봐요.
+> 11강에서는 PR을 열자마자 `gh pr merge`로 합쳤어요. 이번에는 합치기 전에 다른 사람이 한 번 읽고 댓글, 제안, 승인을 남기는 흐름을 봐요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/122-pr-review/pr-review-slides.html) · [PDF 받기](https://axroadmap.com/decks/122-pr-review/pr-review-slides.pdf) | [121 · 팀 레포 첫 세팅](../121-team-repo-setup) | [123 · 이슈로 일 나누기](../123-issue-planning) |
+| [브라우저로 열기](https://axroadmap.com/decks/122-pr-review/pr-review-slides.html) · [PDF 받기](https://axroadmap.com/decks/122-pr-review/pr-review-slides.pdf) | [터미널과 Git 12강 · 팀 저장소 처음 설정하기](../121-team-repo-setup) | [터미널과 Git 14강 · 이슈로 업무 나누기](../123-issue-planning) |
 
 <!-- /curriculum:top -->
 
-06과 11을 마친 뒤에 봐요. 06에서 만든 `kim/team-intro` 레포를 그대로 쓰고, PR을 여는 사람은 kim, 리뷰하는 사람은 lee예요.
+6강과 11강을 마친 뒤에 봐요. 6강에서 만든 `kim/team-intro` 레포를 그대로 쓰고, PR을 여는 사람은 kim, 리뷰하는 사람은 lee예요.
 
 ## 이런 분께 맞아요
 
@@ -43,7 +43,7 @@ PR 열기(kim) → 리뷰어 지정 → 리뷰 남기기(lee)
 승인(lee, Approve) → 합치기(kim, gh pr merge)
 ```
 
-고칠 게 남아 있으면 가운데 고리를 몇 번이든 돌아요. 11에서는 PR을 열고 바로 합치기로 갔어요.
+고칠 게 남아 있으면 가운데 고리를 몇 번이든 돌아요. 11강에서는 PR을 열고 바로 합치기로 갔어요.
 
 ### 리뷰를 남기는 세 가지 방법
 
@@ -76,7 +76,7 @@ PR은 "이 이름표를 main에 합쳐 달라"는 요청이에요. 같은 이름
 
 ## 실습
 
-두 사람이 짝을 지어 06의 `~/practice/team-intro`에서 해요. A가 kim, B가 lee 역할이에요. B는 06에서 협업자로 초대받아 있어야 해요. `#` 뒤는 설명이라 치지 않아도 돼요.
+두 사람이 짝을 지어 6강의 `~/practice/team-intro`에서 해요. A가 kim, B가 lee 역할이에요. B는 6강에서 협업자로 초대받아 있어야 해요. `#` 뒤는 설명이라 치지 않아도 돼요.
 
 ### 1. A: PR 열고 리뷰 요청하기
 
@@ -146,7 +146,7 @@ gh pr ready 번호                              # 리뷰 받을 준비 끝
 gh pr edit 번호 --add-reviewer B의아이디
 ```
 
-> **주의** 3번에서 Commit suggestion을 누른 뒤 `git pull` 없이 push하면 거절돼요. 거절되면 `git pull origin feature/meeting-rules`로 받아 합친 뒤 다시 push해요. vim이 열리면 06처럼 Esc, `:wq`, Enter예요.
+> **주의** 3번에서 Commit suggestion을 누른 뒤 `git pull` 없이 push하면 거절돼요. 거절되면 `git pull origin feature/meeting-rules`로 받아 합친 뒤 다시 push해요. vim이 열리면 6강처럼 Esc, `:wq`, Enter예요.
 
 ## 명령어 요약
 
@@ -208,9 +208,9 @@ node ../tools/build_player.js slides pr-review-slides.html
 node ../tools/export.js slides pr-review-slides.pdf
 ```
 
-터미널 출력은 gh 2.89.0과 git 2.43.0을 그대로 실행한 결과예요. 스크립트로는 진짜 github.com에 세 사람으로 로그인할 수 없어서 11처럼 `tools/mock_github.py`가 github.com과 api.github.com 자리에서 답해요. gh가 보내는 GraphQL 질의와 git의 HTTPS push, pull은 그대로 오가고, 답만 연습용 서버가 해요. `demo.sh`는 `unshare --net --mount`로 따로 떼어 낸 네트워크와 빈 `/home`에서 돌아서 이 컴퓨터의 `/etc/hosts`와 다른 작업을 건드리지 않아요. 커밋 날짜를 고정해서 커밋 번호(해시)는 다시 돌려도 같아요. 웹 화면(Files changed, Reviewers 칸, 제안, Review changes 창, Commit suggestion 창, Conversation 탭, 초안 PR의 Ready for review)은 실제 화면을 단순하게 다시 그린 그림이에요. Commit suggestion 커밋은 데모에서 따로 만든 clone에서 같은 모양(작성자 kim, 커미터 GitHub, `Co-authored-by: lee`)으로 push했어요.
+터미널 출력은 gh 2.89.0과 git 2.43.0을 그대로 실행한 결과예요. 스크립트로는 진짜 github.com에 세 사람으로 로그인할 수 없어서 11강처럼 `tools/mock_github.py`가 github.com과 api.github.com 자리에서 답해요. gh가 보내는 GraphQL 질의와 git의 HTTPS push, pull은 그대로 오가고, 답만 연습용 서버가 해요. `demo.sh`는 `unshare --net --mount`로 따로 떼어 낸 네트워크와 빈 `/home`에서 돌아서 이 컴퓨터의 `/etc/hosts`와 다른 작업을 건드리지 않아요. 커밋 날짜를 고정해서 커밋 번호(해시)는 다시 돌려도 같아요. 웹 화면(Files changed, Reviewers 칸, 제안, Review changes 창, Commit suggestion 창, Conversation 탭, 초안 PR의 Ready for review)은 실제 화면을 단순하게 다시 그린 그림이에요. Commit suggestion 커밋은 데모에서 따로 만든 clone에서 같은 모양(작성자 kim, 커미터 GitHub, `Co-authored-by: lee`)으로 push했어요.
 
-이 자료를 처음 계획할 때는 `gh pr checkout 2`를 예로 들었지만, 2번은 11에서 이미 합친 PR이라 이 자료는 #3(park, 리뷰 없이 합친 PR), #4(리뷰를 거친 PR), #5(초안과 승인 규칙)을 써요.
+이 자료를 처음 계획할 때는 `gh pr checkout 2`를 예로 들었지만, 2번은 11강에서 이미 합친 PR이라 이 자료는 #3(park, 리뷰 없이 합친 PR), #4(리뷰를 거친 PR), #5(초안과 승인 규칙)을 써요.
 
 확인한 GitHub 문서 (2026-12-17):
 
@@ -223,7 +223,7 @@ node ../tools/export.js slides pr-review-slides.pdf
 - 초안과 Ready for review 바꾸기: https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/changing-the-stage-of-a-pull-request
 - `gh pr review`: https://cli.github.com/manual/gh_pr_review (gh 2.89.0의 `gh pr review --help`와 같이 확인)
 
-웹 합치기 칸에 승인이 모자랄 때 뜨는 정확한 문구는 문서에서 확인하지 못해서 슬라이드에 그리지 않았어요. 승인 규칙을 켜는 화면은 [121 · 팀 레포 첫 세팅](../121-team-repo-setup)에서 다뤄요.
+웹 합치기 칸에 승인이 모자랄 때 뜨는 정확한 문구는 문서에서 확인하지 못해서 슬라이드에 그리지 않았어요. 승인 규칙을 켜는 화면은 [터미널과 Git 12강 · 팀 저장소 처음 설정하기](../121-team-repo-setup)에서 다뤄요.
 
 </details>
 
@@ -231,6 +231,6 @@ node ../tools/export.js slides pr-review-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 121 · 팀 레포 첫 세팅](../121-team-repo-setup) · [커리큘럼](../README.md) · [다음: 123 · 이슈로 일 나누기 →](../123-issue-planning)
+[← 이전: 터미널과 Git 12강 · 팀 저장소 처음 설정하기](../121-team-repo-setup) · [커리큘럼](../README.md) · [다음: 터미널과 Git 14강 · 이슈로 업무 나누기 →](../123-issue-planning)
 
 <!-- /curriculum:nav -->

@@ -1,12 +1,12 @@
-# 20 · 함수 2 (기본값, 지역 변수와 전역 변수)
+# 파이썬 프로그래밍 9강 · 기본값 매개변수와 변수 범위
 
-> 19의 함수를 카페에서 써 보면 두 군데서 막혀요. 거의 늘 같은 값(사이즈 M)을 매번 적어야 하고, 함수 안에서 만든 값이 밖에서 안 보여요. 이번에는 기본값과 키워드 인자로 부르기 편한 함수를 만들고, 함수 안(지역)과 밖(전역)의 변수가 어디까지 보이는지 봐요. 바깥 값을 바꾸는 `global`과 `return`을 비교하고, 리스트와 딕셔너리를 넘겼을 때 원본이 바뀌는 경우를 봐요.
+> 8강의 함수를 카페에서 써 보면 두 군데서 막혀요. 거의 늘 같은 값(사이즈 M)을 매번 적어야 하고, 함수 안에서 만든 값이 밖에서 안 보여요. 이번에는 기본값과 키워드 인자로 부르기 편한 함수를 만들고, 함수 안(지역)과 밖(전역)의 변수가 어디까지 보이는지 봐요. 바깥 값을 바꾸는 `global`과 `return`을 비교하고, 리스트와 딕셔너리를 넘겼을 때 원본이 바뀌는 경우를 봐요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/20-python-scope/python-scope-slides.html) · [PDF 받기](https://axroadmap.com/decks/20-python-scope/python-scope-slides.pdf) | [19 · 함수 1 (정의, 매개변수, return)](../19-python-functions) | [21 · 함수 3 (lambda, map, filter)](../21-python-lambda) |
+| [브라우저로 열기](https://axroadmap.com/decks/20-python-scope/python-scope-slides.html) · [PDF 받기](https://axroadmap.com/decks/20-python-scope/python-scope-slides.pdf) | [파이썬 프로그래밍 8강 · 함수 정의와 반환값](../19-python-functions) | [파이썬 프로그래밍 10강 · 람다와 map, filter](../21-python-lambda) |
 
 <!-- /curriculum:top -->
 
@@ -24,16 +24,16 @@
 
 ## 시작하기 전에
 
-12~19에서 쓰던 `hello-uv`의 `basics.ipynb`와 그때 배운 내용을 그대로 써요.
+1~8강에서 쓰던 `hello-uv`의 `basics.ipynb`와 그때 배운 내용을 그대로 써요.
 
 | 할 일 | 슬라이드 |
 | --- | :---: |
-| VS Code에 Python, Jupyter 확장 설치, `uv add --dev ipykernel`, 커널로 `.venv` 고르기 | 09 · 25–27쪽 |
-| `print`의 `sep` `end`, `copy()`, `append` | 13 |
-| 딕셔너리 `get(키, 기본값)`, `items()` | 15 |
-| `sorted(..., reverse=True)` | 16 |
-| `if`, `for` | 17, 18 |
-| `def`, 매개변수, `return`, `None` | 19 |
+| VS Code에 Python, Jupyter 확장 설치, `uv add --dev ipykernel`, 커널로 `.venv` 고르기 | 터미널과 Git 9강 · 25–27쪽 |
+| `print`의 `sep` `end`, `copy()`, `append` | 2강 |
+| 딕셔너리 `get(키, 기본값)`, `items()` | 4강 |
+| `sorted(..., reverse=True)` | 5강 |
+| `if`, `for` | 6, 7강 |
+| `def`, 매개변수, `return`, `None` | 8강 |
 
 ## 구성
 
@@ -274,6 +274,6 @@ node ../tools/export.js slides python-scope-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 19 · 함수 1 (정의, 매개변수, return)](../19-python-functions) · [커리큘럼](../README.md) · [다음: 21 · 함수 3 (lambda, map, filter) →](../21-python-lambda)
+[← 이전: 파이썬 프로그래밍 8강 · 함수 정의와 반환값](../19-python-functions) · [커리큘럼](../README.md) · [다음: 파이썬 프로그래밍 10강 · 람다와 map, filter →](../21-python-lambda)
 
 <!-- /curriculum:nav -->

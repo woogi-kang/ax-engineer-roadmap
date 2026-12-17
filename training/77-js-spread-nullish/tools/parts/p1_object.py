@@ -24,11 +24,11 @@ o.append(ob)
 o.append(f'<p{fade(2)} style="position:absolute;left:{XO + 3 + 193}px;top:{rt(1) + 2}px;height:56px;width:200px;background:#FDECEC;font-family:{MONO};font-size:26px;font-weight:700;line-height:56px;color:{RED}">"L"</p>')
 o.append(tag(XO + 500, YN + 70, "= 는 객체를 복사하지 않아요", RED, 2, 28))
 o.append(tag(XO + 500, YN + 130, "같은 객체에 이름이 하나 더 붙어요", INK, 2, 28, lead=False))
-o.append(caption("71에서 본 배열의 b = a와 같은 일이에요. 객체도 따로 복사해야 해요.", 940, 4))
-W("why-copy", o, "카페에서 친구가 라떼 M을 시켰어요. 나도 같은 걸로 하되 사이즈만 L로 바꾸려고 myOrder = base로 복사한 다음 size를 L로 바꿨어요. 그런데 base를 찍어 보니 친구 주문도 L이 됐어요. 등호는 객체를 복사하지 않고, 같은 객체에 myOrder라는 이름을 하나 더 붙여요. 71에서 배열의 b = a로 본 것과 같은 일이에요. 객체를 따로 하나 더 만드는 방법이 이번 파트의 객체 펼치기예요." + REAL + PRET, ("p1", "객체 펼치기"))
+o.append(caption("6강에서 본 배열의 b = a와 같은 일이에요. 객체도 따로 복사해야 해요.", 940, 4))
+W("why-copy", o, "카페에서 친구가 라떼 M을 시켰어요. 나도 같은 걸로 하되 사이즈만 L로 바꾸려고 myOrder = base로 복사한 다음 size를 L로 바꿨어요. 그런데 base를 찍어 보니 친구 주문도 L이 됐어요. 등호는 객체를 복사하지 않고, 같은 객체에 myOrder라는 이름을 하나 더 붙여요. 6강에서 배열의 b = a로 본 것과 같은 일이에요. 객체를 따로 하나 더 만드는 방법이 이번 파트의 객체 펼치기예요." + REAL + PRET, ("p1", "객체 펼치기"))
 
 # ---- recap of 71
-o = [sec("recap71")] + head(P1, "71에서 배운 배열 펼치기 세 가지를 다시 봐요")
+o = [sec("recap71")] + head(P1, "6강에서 배운 배열 펼치기 세 가지를 다시 봐요")
 ed, con = pair("recap", 980, 28, 26, top=200)
 o.append(ed.html())
 o.append(con.html())
@@ -47,7 +47,7 @@ for k, (a_, b_, c_) in enumerate(RW):
              + p(f"width:260px;font-size:30px;font-weight:700;color:{INK}", e(b_))
              + p(f"font-size:28px;color:{SUB}", e(c_)) + '</div>')
 o.append(caption("오늘은 같은 점 세 개를 객체 { } 안과 함수의 괄호 안에서 써요.", 940, 4))
-W("recap71", o, "71에서 배운 배열 펼치기를 짧게 다시 봐요. 대괄호 안에서 점 세 개를 붙이면 배열의 칸이 하나씩 펼쳐져서 두 배열을 이어 붙이거나 복사할 수 있었어요. 함수를 부르는 괄호 안에서 펼치면 칸을 하나씩 따로 넘겨서 Math.max가 가장 큰 값을 찾았어요. 오늘은 같은 점 세 개를 객체의 중괄호 안에서 쓰고, 함수를 만드는 괄호 안에서도 써요." + REAL + PRET)
+W("recap71", o, "6강에서 배운 배열 펼치기를 짧게 다시 봐요. 대괄호 안에서 점 세 개를 붙이면 배열의 칸이 하나씩 펼쳐져서 두 배열을 이어 붙이거나 복사할 수 있었어요. 함수를 부르는 괄호 안에서 펼치면 칸을 하나씩 따로 넘겨서 Math.max가 가장 큰 값을 찾았어요. 오늘은 같은 점 세 개를 객체의 중괄호 안에서 쓰고, 함수를 만드는 괄호 안에서도 써요." + REAL + PRET)
 
 # ---- obj1: { ...base }
 o = [sec("obj1")] + head(P1, "{ ...base }는 키를 모두 펼쳐 담은 새 객체를 만들어요")
@@ -71,7 +71,7 @@ o.append(p(f"position:absolute;left:580px;top:{YB + 150}px;width:160px;text-alig
 o.append(tag(1210, YB + 22, "키를 하나씩 꺼내 새 객체에 담아요", SPR, 2, 28))
 o.append(tag(1210, rm(1) + 29, "바꿔도 새 객체만 바뀌어요", OR, 3, 28))
 o.append(why("= 로는 이름만 하나 더 붙어서, 한쪽을 고치면 다른 쪽 주문도 같이 바뀌어요.", 5, SPR))
-W("obj1", o, "중괄호 안에 점 세 개와 객체 이름을 적으면 그 객체의 키와 값을 모두 꺼내서 새 객체에 담아요. 71의 [...hot]이 배열을 복사했던 것처럼, { ...base }는 객체를 복사해요. 이제 myOrder는 base와 다른 객체라서 size를 L로 바꿔도 base는 M 그대로예요. 앞 장에서 = 를 쓰면 이름만 하나 더 붙어서 두 주문이 같이 바뀌었던 문제가 이렇게 풀려요." + REAL + PRET)
+W("obj1", o, "중괄호 안에 점 세 개와 객체 이름을 적으면 그 객체의 키와 값을 모두 꺼내서 새 객체에 담아요. 6강의 [...hot]이 배열을 복사했던 것처럼, { ...base }는 객체를 복사해요. 이제 myOrder는 base와 다른 객체라서 size를 L로 바꿔도 base는 M 그대로예요. 앞 장에서 = 를 쓰면 이름만 하나 더 붙어서 두 주문이 같이 바뀌었던 문제가 이렇게 풀려요." + REAL + PRET)
 
 # ---- obj2: overwrite, later wins
 o = [sec("obj2")] + head(P1, "펼친 뒤에 같은 키를 또 적으면, 뒤에 적은 값이 이겨요")

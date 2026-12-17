@@ -24,7 +24,7 @@
   {
    "id": "main-1",
    "page": 3,
-   "title": "48의 ml-basics에 새 노트북 gd.ipynb를 만들어요",
+   "title": "1강의 ml-basics에 새 노트북 gd.ipynb를 만들어요",
    "part": "들어가기",
    "steps": [
     {
@@ -40,7 +40,7 @@
   {
    "id": "main-2",
    "page": 4,
-   "title": "48처럼 LinearRegression은 w 10, b 35를 한 번에 계산해요",
+   "title": "1강처럼 LinearRegression은 w 10, b 35를 한 번에 계산해요",
    "part": "1 · 왜 필요한가",
    "steps": [
     {
@@ -605,7 +605,7 @@
   {
    "id": "x-office",
    "page": 33,
-   "title": "47 오피스텔에 SGD",
+   "title": "데이터 분석 3강 오피스텔에 SGD",
    "part": "6 · 실제 상황",
    "steps": [
     {

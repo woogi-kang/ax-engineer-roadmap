@@ -24,9 +24,9 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return pageMeta({
     path: `/chapters/${c.dir}/`,
     title: seoTitle,
-    description: `${subjectLabel} ${c.level} 강의(${c.no}강): ${desc} 브라우저에서 바로 실습할 수 있어요.`,
+    description: `${subjectLabel} ${c.level} 강의(${c.label}): ${desc} 브라우저에서 바로 실습할 수 있어요.`,
     image: coverSrc(c.no),
-    imageAlt: `${c.no}강 ${c.title} 슬라이드 표지`,
+    imageAlt: `${c.label} ${c.title} 슬라이드 표지`,
     type: "article",
     publishedTime: c.added ?? undefined,
     section: c.stageTitle,
@@ -44,10 +44,10 @@ export default async function ChapterPage({ params }: Params) {
           breadcrumbJsonLd([
             ["개발 기초", "/lectures/"],
             [c.stageTitle, `/lectures/#stage-${c.stageNo}`],
-            [`${c.no} · ${c.title}`, `/chapters/${c.dir}/`],
+            [`${c.seq} · ${c.title}`, `/chapters/${c.dir}/`],
           ]),
           learningResourceJsonLd({
-            name: `${c.no}강 · ${c.title}`,
+            name: `${c.label} · ${c.title}`,
             description: plainInline(c.goal),
             path: `/chapters/${c.dir}/`,
             image: coverSrc(c.no),
@@ -63,7 +63,7 @@ export default async function ChapterPage({ params }: Params) {
       <PageHead
         crumb={[["개발 기초", "/lectures/"], [c.stageTitle, `/lectures/#stage-${c.stageNo}`], [c.groupTitle]]}
         icon={<TechnologyMark tools={chapterLogos(c.no, c.track, c.dir)} />}
-        eyebrow={`${c.no}강 · ${c.level}`}
+        eyebrow={`${c.label} · ${c.level}`}
         title={c.title}
         lede={<span dangerouslySetInnerHTML={{ __html: renderInline(c.goal) }} />}
       />
@@ -71,12 +71,12 @@ export default async function ChapterPage({ params }: Params) {
       <nav className="pn chapter-pager" aria-label="이전, 다음 강의">
         {c.prev ? (
           <Link href={`/chapters/${c.prev.dir}/`}>
-            <span><small>이전</small><b>{c.prev.no} · {c.prev.title}</b></span>
+            <span><small>이전</small><b>{c.prev.label} · {c.prev.title}</b></span>
           </Link>
         ) : <span className="empty" />}
         {c.next && (
           <Link className="r" href={`/chapters/${c.next.dir}/`}>
-            <span><small>다음</small><b>{c.next.no} · {c.next.title}</b></span>
+            <span><small>다음</small><b>{c.next.label} · {c.next.title}</b></span>
           </Link>
         )}
       </nav>

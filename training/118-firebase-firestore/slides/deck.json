@@ -5,7 +5,7 @@
     "at": "2026-12-17T06:00:00Z"
   },
   "lists": "js",
-  "title": "Firebase 2: Firestore",
+  "title": "Firestore 데이터베이스",
   "order": [
     "cover",
     "toc",

@@ -1,12 +1,12 @@
-# 78 · JS 13: 동기와 비동기, 기다리는 일을 순서대로
+# 자바스크립트 12강 · 동기와 비동기
 
-> 69에서 `setTimeout`에 함수를 넘기면 기다리는 동안 아래 줄이 먼저 실행된다는 것을 봤어요. 그런데 커피가 나오기도 전에 "받아 가세요"가 찍히거나, 순서를 맞추려고 콜백을 겹겹이 넣으면 코드가 오른쪽으로 깊어져요. 이번에는 기다리는 일을 진동벨처럼 돌려주는 `Promise`, 결과를 받는 `then` `catch` `finally`, 그리고 위에서 아래로 읽히게 쓰는 `async`와 `await`를 배워요. 실습은 66에서 만든 `~/js-basics` 폴더의 `main.js`를 이어서 고쳐요.
+> 4강에서 `setTimeout`에 함수를 넘기면 기다리는 동안 아래 줄이 먼저 실행된다는 것을 봤어요. 그런데 커피가 나오기도 전에 "받아 가세요"가 찍히거나, 순서를 맞추려고 콜백을 겹겹이 넣으면 코드가 오른쪽으로 깊어져요. 이번에는 기다리는 일을 진동벨처럼 돌려주는 `Promise`, 결과를 받는 `then` `catch` `finally`, 그리고 위에서 아래로 읽히게 쓰는 `async`와 `await`를 배워요. 실습은 1강에서 만든 `~/js-basics` 폴더의 `main.js`를 이어서 고쳐요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/78-js-async/js-async-slides.html) · [PDF 받기](https://axroadmap.com/decks/78-js-async/js-async-slides.pdf) | [77 · JS 12: 펼치기 2와 값이 없을 때 (?., ??)](../77-js-spread-nullish) | [80 · React 1: nvm과 npm, Node 버전 고르고 패키지 받기](../80-nvm-npm) |
+| [브라우저로 열기](https://axroadmap.com/decks/78-js-async/js-async-slides.html) · [PDF 받기](https://axroadmap.com/decks/78-js-async/js-async-slides.pdf) | [자바스크립트 11강 · 전개 구문과 옵셔널 체이닝](../77-js-spread-nullish) | [React 1강 · Node.js와 npm 설치](../80-nvm-npm) |
 
 <!-- /curriculum:top -->
 
@@ -22,9 +22,9 @@
 
 ## 시작하기 전에
 
-- 66의 `~/js-basics` 폴더와 Node.js를 그대로 써요. VS Code에서 폴더를 열고 Terminal 메뉴의 New Terminal로 터미널을 연 뒤, `main.js`를 고쳐 저장하고 `node main.js`를 쳐요.
+- 1강의 `~/js-basics` 폴더와 Node.js를 그대로 써요. VS Code에서 폴더를 열고 Terminal 메뉴의 New Terminal로 터미널을 연 뒤, `main.js`를 고쳐 저장하고 `node main.js`를 쳐요.
 - 이번 예제는 몇 초씩 기다려요. 출력이 바로 다 나오지 않고 한 줄씩 늦게 찍히니, `$`가 다시 나올 때까지 기다려요.
-- 69의 화살표 함수, 콜백, `setTimeout`, 70의 객체 배열과 `for...of`, 71의 구조 분해 `const [a, b] = ...`, 72의 템플릿 문자열을 이어서 써요.
+- 4강의 화살표 함수, 콜백, `setTimeout`, 5강의 객체 배열과 `for...of`, 6강의 구조 분해 `const [a, b] = ...`, 7강의 템플릿 문자열을 이어서 써요.
 - `try` `catch` `finally`와 `throw new Error()`는 76(예외 처리)에서 자세히 다뤄요. 이 챕터는 그 모양을 `await`와 같이 써요.
 
 ## 구성
@@ -372,7 +372,7 @@ js-async-slides.pdf    슬라이드 PDF
 - 앞 장에서 본 `makeCoffee` 함수는 VS Code처럼 접어 둔 모양(`function makeCoffee(menu) {⋯}`)으로 보여 주고, 긴 터미널 줄은 창 폭에서 접어 보여 줘요.
 - 서버에서 데이터 받기(`fetch`)는 백엔드 수업에서 다뤄요. 이 챕터는 `setTimeout`으로 기다리는 일을 흉내 내요.
 - `try` `catch` `finally`의 자세한 설명은 76(예외 처리)에 있어요. 이 챕터는 `await`와 같이 쓰는 모양만 보여 줘요.
-- 66~72의 약속을 따라요. 큰따옴표와 세미콜론(Prettier), `let`과 `const`만, `alert` `prompt`는 쓰지 않아요.
+- 1강~7강의 약속을 따라요. 큰따옴표와 세미콜론(Prettier), `let`과 `const`만, `alert` `prompt`는 쓰지 않아요.
 
 검사, HTML, PDF를 만드는 공용 도구(`check.js`, `build_player.js`, `export.js`)는 맨 위 [tools/](../tools)에 한 벌만 있어요. 명령은 이 폴더에서 쳐요.
 
@@ -390,6 +390,6 @@ node ../tools/export.js slides js-async-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 77 · JS 12: 펼치기 2와 값이 없을 때 (?., ??)](../77-js-spread-nullish) · [커리큘럼](../README.md) · [다음: 80 · React 1: nvm과 npm, Node 버전 고르고 패키지 받기 →](../80-nvm-npm)
+[← 이전: 자바스크립트 11강 · 전개 구문과 옵셔널 체이닝](../77-js-spread-nullish) · [커리큘럼](../README.md) · [다음: React 1강 · Node.js와 npm 설치 →](../80-nvm-npm)
 
 <!-- /curriculum:nav -->

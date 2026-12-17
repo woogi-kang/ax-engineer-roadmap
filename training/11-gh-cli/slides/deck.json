@@ -5,7 +5,7 @@
     "at": "2026-11-02T02:00:00Z"
   },
   "lists": "css",
-  "title": "터미널에서 GitHub 다루기",
+  "title": "GitHub CLI 사용하기",
   "order": [
     "cover",
     "toc",

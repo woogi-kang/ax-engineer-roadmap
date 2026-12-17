@@ -5,7 +5,7 @@
     "at": "2026-11-05T06:00:00Z"
   },
   "lists": "css",
-  "title": "클래스 2 (__str__과 __repr__)",
+  "title": "객체를 글자로 보여 주기 (__str__, __repr__)",
   "order": [
     "cover",
     "toc",

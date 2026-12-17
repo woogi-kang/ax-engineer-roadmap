@@ -46,7 +46,7 @@
       "questions": [
         {
           "id": "f1",
-          "q": "`src/main.tsx`에서 `createRoot(document.getElementById('root')!).render(<App />)`가 하는 일은 74에서 배운 무엇과 비슷한가요?",
+          "q": "`src/main.tsx`에서 `createRoot(document.getElementById('root')!).render(<App />)`가 하는 일은 자바스크립트 8강에서 배운 무엇과 비슷한가요?",
           "choices": [
             "`querySelector`로 자리를 찾고 `append`로 붙여 넣는 일을 한 번에 해요",
             "`fetch`로 서버에 데이터를 보내는 일이에요",
@@ -116,7 +116,7 @@
       "questions": [
         {
           "id": "cmp1",
-          "q": "74의 `~/js-web`과 82의 `~/my-cafe`를 비교할 때, 화면을 만드는 방법의 차이는 무엇인가요?",
+          "q": "자바스크립트 8강의 `~/js-web`과 3강의 `~/my-cafe`를 비교할 때, 화면을 만드는 방법의 차이는 무엇인가요?",
           "choices": [
             "`js-web`은 `createElement`와 `append`로 태그를 붙이고, `my-cafe`는 `App`의 JSX를 `render`로 그려요",
             "`js-web`은 `render`를 쓰고, `my-cafe`는 `index.html`에 메뉴를 직접 적어요",

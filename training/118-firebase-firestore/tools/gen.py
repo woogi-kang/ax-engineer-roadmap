@@ -1,4 +1,4 @@
-"""Generates every slide of the deck "Firebase 2: Firestore" (118) and slides/deck.json.
+"""Generates every slide of the deck "Firestore 데이터베이스" (Firebase 2강) and slides/deck.json.
 
 Story: 117 ended with the web SDK writing guest notes (reviews) from the browser, while the menus still live in
 data/menus.json. 118 moves the menus to the Firestore collection menus. The Next server reads and writes them with the

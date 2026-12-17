@@ -1,12 +1,12 @@
-# 31 · nginx 기초 (웹 서버와 리버스 프록시)
+# Docker와 데이터베이스 3강 · 웹 서버와 리버스 프록시 (nginx)
 
-> 29, 30에서는 컨테이너마다 `-p`로 포트를 하나씩 열었어요. 앱이 늘면 손님이 외울 주소의 포트 번호도 같이 늘어요. 이번에는 nginx를 문 앞에 두고, 폴더 속 파일은 nginx가 바로 주고 앱 여러 개는 80번 포트 하나로 묶어요. 30의 `~/cafe` 폴더와 `compose.yaml`을 이어서 써요.
+> 1강, 2강에서는 컨테이너마다 `-p`로 포트를 하나씩 열었어요. 앱이 늘면 손님이 외울 주소의 포트 번호도 같이 늘어요. 이번에는 nginx를 문 앞에 두고, 폴더 속 파일은 nginx가 바로 주고 앱 여러 개는 80번 포트 하나로 묶어요. 2강의 `~/cafe` 폴더와 `compose.yaml`을 이어서 써요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/31-nginx-basics/nginx-basics-slides.html) · [PDF 받기](https://axroadmap.com/decks/31-nginx-basics/nginx-basics-slides.pdf) | [30 · Docker 2 (컨테이너 안에 들어가기, 볼륨, compose)](../30-docker-image) | [32 · 데이터베이스 기초 (표, 타입, 기본 키, SQL 맛보기)](../32-database-basics) |
+| [브라우저로 열기](https://axroadmap.com/decks/31-nginx-basics/nginx-basics-slides.html) · [PDF 받기](https://axroadmap.com/decks/31-nginx-basics/nginx-basics-slides.pdf) | [Docker와 데이터베이스 2강 · 볼륨과 Docker Compose](../30-docker-image) | [Docker와 데이터베이스 4강 · 데이터베이스 기초](../32-database-basics) |
 
 <!-- /curriculum:top -->
 
@@ -23,15 +23,15 @@
 
 ## 시작하기 전에
 
-| 할 일 | 챕터 |
+| 할 일 | 강의 |
 | --- | :---: |
-| Docker Desktop, `docker run -d --name -p`, `ps`, `stop`, `rm`, `logs`, 포트 겹침 오류 | 29 |
-| `docker exec -it`, `-v ./폴더:경로`, `compose.yaml`, `docker compose up -d`, `ps`, `down` | 30 |
-| 들여쓰기를 상자 안의 상자로 읽기 | 28 |
+| Docker Desktop, `docker run -d --name -p`, `ps`, `stop`, `rm`, `logs`, 포트 겹침 오류 | 1강 |
+| `docker exec -it`, `-v ./폴더:경로`, `compose.yaml`, `docker compose up -d`, `ps`, `down` | 2강 |
+| 들여쓰기를 상자 안의 상자로 읽기 | 파이썬 프로그래밍 17강 |
 
 Docker Desktop을 켜 두고 따라 쳐요. 터미널은 macOS 터미널이나 Windows Git Bash를 써요. `curl`은 두 곳 모두에 들어 있어요.
 
-Windows Git Bash에서는 30처럼 새 창마다 `export MSYS_NO_PATHCONV=1`을 먼저 쳐요.
+Windows Git Bash에서는 2강처럼 새 창마다 `export MSYS_NO_PATHCONV=1`을 먼저 쳐요.
 
 ## 구성
 
@@ -100,7 +100,7 @@ server {
 
 ### 1. 준비하기
 
-30에서 만든 `~/cafe` 폴더로 가요. 30의 web이 켜져 있으면 먼저 꺼요.
+2강에서 만든 `~/cafe` 폴더로 가요. 2강의 web이 켜져 있으면 먼저 꺼요.
 
 ```bash
 cd ~/cafe
@@ -196,7 +196,7 @@ Host: localhost:8001
 
 `conf/default.conf`에 `/menu/` 상자를 더해서 위 "설정 파일 읽기"와 같게 만들어요. 위의 `location /` 상자는 그대로 둬요.
 
-30의 `compose.yaml`을 서비스 셋으로 바꿔요.
+2강의 `compose.yaml`을 서비스 셋으로 바꿔요.
 
 ```yaml
 services:
@@ -395,6 +395,6 @@ node ../tools/export.js slides nginx-basics-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 30 · Docker 2 (컨테이너 안에 들어가기, 볼륨, compose)](../30-docker-image) · [커리큘럼](../README.md) · [다음: 32 · 데이터베이스 기초 (표, 타입, 기본 키, SQL 맛보기) →](../32-database-basics)
+[← 이전: Docker와 데이터베이스 2강 · 볼륨과 Docker Compose](../30-docker-image) · [커리큘럼](../README.md) · [다음: Docker와 데이터베이스 4강 · 데이터베이스 기초 →](../32-database-basics)
 
 <!-- /curriculum:nav -->

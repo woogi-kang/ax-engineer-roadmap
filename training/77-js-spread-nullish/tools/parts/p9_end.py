@@ -29,8 +29,8 @@ for i, (ic, c, h, a, b) in enumerate(PARTS):
              f'<p style="flex:1;font-size:40px;font-weight:700;color:{INK}">{e(h)}</p><p style="font-size:28px;color:{GRAY}">{rng}</p></div>')
 t.append(f'<p style="position:absolute;left:96px;top:880px;font-size:30px;color:{SUB}">{page.get("setup", 0)}쪽은 준비, {page.get("trouble", 0)}–{page.get("cheatsheet", 0)}쪽은 막힐 때와 정리, 한 장 요약이에요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
-    f.write("\n".join(t) + "\n<aside>" + e("1파트는 71의 배열 펼치기를 다시 보고 같은 점 세 개로 객체를 복사하고 합쳐요. 2파트는 인자를 몇 개든 배열로 모으는 나머지 매개변수예요. 3파트는 값이 없을 때 멈추는 프로그램을 ?.로 살리고, 4파트는 ?? 로 기본값을 채우면서 || 와 무엇이 다른지 봐요. 5파트는 자주 나는 오류 네 가지, 6파트는 주문서, 회원 명단, 쿠폰 계산으로 연습해요.") + "</aside>\n</section>\n")
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-04T05:00:00Z"}, "lists": "js", "title": "JS 12: 펼치기 2와 값이 없을 때 (?., ??)", "order": ORDER, "sections": SECTIONS,
+    f.write("\n".join(t) + "\n<aside>" + e("1파트는 6강의 배열 펼치기를 다시 보고 같은 점 세 개로 객체를 복사하고 합쳐요. 2파트는 인자를 몇 개든 배열로 모으는 나머지 매개변수예요. 3파트는 값이 없을 때 멈추는 프로그램을 ?.로 살리고, 4파트는 ?? 로 기본값을 채우면서 || 와 무엇이 다른지 봐요. 5파트는 자주 나는 오류 네 가지, 6파트는 주문서, 회원 명단, 쿠폰 계산으로 연습해요.") + "</aside>\n</section>\n")
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-04T05:00:00Z"}, "lists": "js", "title": "전개 구문과 옵셔널 체이닝", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},
         "designSystems": []}

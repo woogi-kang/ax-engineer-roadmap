@@ -5,7 +5,7 @@
     "at": "2026-12-15T09:00:00Z"
   },
   "lists": "js",
-  "title": "Next.js 16: Context에서 Zustand로",
+  "title": "전역 상태 관리 (Context, Zustand)",
   "order": [
     "cover",
     "toc",

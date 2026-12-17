@@ -1,4 +1,4 @@
-"""Generates every slide of the deck "Next.js 3: 폴더로 만드는 페이지 주소" (96) and slides/deck.json.
+"""Generates every slide of the deck "파일 기반 라우팅" (Next.js 3강) and slides/deck.json.
 
 Story: React alone (Vite, 81-93) shows three screens at one address: the menu screen has no address of its own, and F5 goes
 back to the home screen (part 1). In Next.js App Router the folders under app/ are the address and page.tsx is the screen:

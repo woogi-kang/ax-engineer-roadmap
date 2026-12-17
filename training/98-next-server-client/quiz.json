@@ -5,7 +5,7 @@
       "questions": [
         {
           "id": "w1",
-          "q": "88에서 만든 `MenuCard.tsx`를 Next.js 프로젝트로 그대로 옮겼을 때 빨간 Build Error 창이 뜨는 까닭은 무엇인가요?",
+          "q": "React 9강에서 만든 `MenuCard.tsx`를 Next.js 프로젝트로 그대로 옮겼을 때 빨간 Build Error 창이 뜨는 까닭은 무엇인가요?",
           "choices": [
             "Next.js에서는 `useState` 대신 다른 함수 이름을 써야 해요",
             "Next.js App Router의 컴포넌트는 기본이 서버 컴포넌트인데, `useState`는 Client Component에서만 쓸 수 있어요",
@@ -211,7 +211,7 @@
         },
         {
           "id": "s2",
-          "q": "97에서 만든 `app/menu/error.tsx`에 `\"use client\"`가 꼭 필요한 까닭은 무엇인가요?",
+          "q": "4강에서 만든 `app/menu/error.tsx`에 `\"use client\"`가 꼭 필요한 까닭은 무엇인가요?",
           "choices": [
             "`error.tsx`는 파일 이름이 특수 파일이라서 모든 특수 파일에 붙여야 해요",
             "오류 화면에는 브라우저에서 눌러야 하는 다시 시도 버튼(`onClick`)이 있기 때문이에요",

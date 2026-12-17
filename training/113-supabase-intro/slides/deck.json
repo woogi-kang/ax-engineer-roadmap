@@ -5,7 +5,7 @@
     "at": "2026-12-15T05:00:00Z"
   },
   "lists": "js",
-  "title": "Supabase 1: 왜 Supabase인가",
+  "title": "Supabase 소개",
   "order": [
     "cover",
     "toc",

@@ -819,16 +819,16 @@ def leader_h(x1, x2, y, color, order=None, attrs=""):
 # cover
 # =====================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px">',
-       p("position:absolute;left:128px;top:300px;font-size:28px;font-weight:700;color:#9DC1E6", "풀스택 AI/AX 엔지니어 · 41"),
-       f'<h1{SLAM(1)} style="position:absolute;left:128px;top:350px;padding-bottom:14px;font-size:100px;font-weight:900;line-height:1.3;color:#F6F5F1">SQL 6</h1>',
-       p("position:absolute;left:128px;top:500px;font-size:52px;font-weight:700;line-height:1.3;color:#F6F5F1", "쿼리 안에 쿼리 넣기<br>(서브쿼리)"),
-       p("position:absolute;left:128px;top:680px;width:700px;font-size:30px;line-height:1.5;color:#BFC6D4", "괄호 안 SELECT가 먼저 값이 되고,<br>바깥 SELECT가 그 값을 써요")]
+       p("position:absolute;left:128px;top:300px;font-size:28px;font-weight:700;color:#9DC1E6", "풀스택 AI/AX 엔지니어 · SQL 6강"),
+       f'<h1{SLAM(1)} style="position:absolute;left:128px;top:350px;padding-bottom:14px;font-size:100px;font-weight:900;line-height:1.3;color:#F6F5F1">서브쿼리</h1>',
+       p("position:absolute;left:128px;top:500px;font-size:52px;font-weight:700;line-height:1.3;color:#F6F5F1", "쿼리 안에 쿼리 넣기"),
+       p("position:absolute;left:128px;top:600px;width:700px;font-size:30px;line-height:1.5;color:#BFC6D4", "괄호 안 SELECT가 먼저 값이 되고,<br>바깥 SELECT가 그 값을 써요")]
 L = P("min")
 t = PT(L, 960, 300, size=20, w=864, tid="cov-term", lh=1.5, maxb=900)
 t.band(li(t, "SELECT AVG"), None, None, BAND_IN)
 cov.append(t.html())
 cov.append(shine(2, "cov-term"))
-W("cover", cov, "41 챕터는 SQL 6, 쿼리 안에 쿼리를 넣는 서브쿼리예요. 39에서 AVG, SUM 같은 집계와 GROUP BY를, 40에서 JOIN을 배웠어요. 오늘은 SELECT 문을 괄호로 감싸서 다른 SELECT 안에 넣어요. 오른쪽 화면에서 색칠한 줄이 안쪽 쿼리예요. 안쪽에서 강좌 평균 수강료를 먼저 구하고, 바깥 쿼리가 그 평균보다 비싼 강좌만 골라요. 예제는 38부터 쓰는 스포츠 센터 수업 데이터예요." + REAL, ("intro", "들어가기"))
+W("cover", cov, "이번 강의는 SQL 6강, 쿼리 안에 쿼리를 넣는 서브쿼리예요. 4강에서 AVG, SUM 같은 집계와 GROUP BY를, 5강에서 JOIN을 배웠어요. 오늘은 SELECT 문을 괄호로 감싸서 다른 SELECT 안에 넣어요. 오른쪽 화면에서 색칠한 줄이 안쪽 쿼리예요. 안쪽에서 강좌 평균 수강료를 먼저 구하고, 바깥 쿼리가 그 평균보다 비싼 강좌만 골라요. 예제는 3강부터 쓰는 스포츠 센터 수업 데이터예요." + REAL, ("intro", "들어가기"))
 
 ORDER.append("toc")   # written last, after page numbers are known
 
@@ -1046,9 +1046,9 @@ o.append(p(f"position:absolute;left:96px;top:{py_}px;font-family:{MONO};font-siz
 o.append(p(f"position:absolute;left:96px;top:{py_ + 72}px;font-size:27px;color:{SUB}", "= 는 값 하나와만 비교해요. 11이랑 같은지, 25랑 같은지 정할 수 없어요.", bi("rise", 4)))
 o.append(p(f"position:absolute;left:1000px;top:{py_}px;font-family:{MONO};font-size:40px;font-weight:700;color:{INK};white-space:pre",
            f'member_id <span style="color:{TEAL}">IN</span> (<span style="color:{IN_C}">11, 25</span>)', bi("rise", 5)))
-o.append(p(f"position:absolute;left:1000px;top:{py_ + 60}px;width:824px;font-size:25px;color:{SUB}", "IN은 목록 중 하나와 같은지 물어요. 36에서 배웠어요.", bi("rise", 5)))
+o.append(p(f"position:absolute;left:1000px;top:{py_ + 60}px;width:824px;font-size:25px;color:{SUB}", "IN은 목록 중 하나와 같은지 물어요. 1강에서 배웠어요.", bi("rise", 5)))
 o.append(caption("목록이 나오는 서브쿼리는 = 대신 IN 괄호 안에 넣어요.", py_ + 170, 6, size=30))
-W("i-err", o, "결과가 여러 줄인 서브쿼리는 등호 뒤에 못 둬요. 11월에 필라테스 기구 초급, 13번 강좌를 신청한 회원 번호를 안쪽만 따로 쳐 보면 11과 25, 두 줄이 나와요. 이걸 member_id = 뒤에 넣으면 ERROR가 나요. 오류 문장은 식으로 쓰인 서브쿼리가 한 줄보다 많이 돌려줬다는 뜻이에요. 등호는 값 하나와만 비교하니까 11과 같은지 25와 같은지 정할 수 없어요. 이럴 때는 36에서 배운 IN을 써요. IN은 괄호 안 목록 중 하나와 같은지 물어요. 다음 장에서 IN 괄호 안에 서브쿼리를 넣어요." + REAL, ("p2", "목록과 IN"))
+W("i-err", o, "결과가 여러 줄인 서브쿼리는 등호 뒤에 못 둬요. 11월에 필라테스 기구 초급, 13번 강좌를 신청한 회원 번호를 안쪽만 따로 쳐 보면 11과 25, 두 줄이 나와요. 이걸 member_id = 뒤에 넣으면 ERROR가 나요. 오류 문장은 식으로 쓰인 서브쿼리가 한 줄보다 많이 돌려줬다는 뜻이에요. 등호는 값 하나와만 비교하니까 11과 같은지 25와 같은지 정할 수 없어요. 이럴 때는 1강에서 배운 IN을 써요. IN은 괄호 안 목록 중 하나와 같은지 물어요. 다음 장에서 IN 괄호 안에 서브쿼리를 넣어요." + REAL, ("p2", "목록과 IN"))
 
 # ---------- i-in: IN (11, 25) becomes IN (subquery) ----------
 o = frame("i-in", EB2, "IN 괄호 안에 서브쿼리를 넣으면 목록이 들어가요", C2)
@@ -1121,7 +1121,7 @@ tb, _ = table(96, ty_, ["이럴 때", "IN 서브쿼리", "JOIN"],
                ["두 표의 열을 같이 보여 줘요 (신청월과 이름)", "못 해요", "JOIN으로 해요"]],
               [900, 414, 414], "ij-tb", size=25, rh=58, order=1, bold_first=False)
 o += tb
-W("i-join", o, "같은 질문을 40에서 배운 JOIN으로도 풀 수 있어요. 왼쪽은 IN 서브쿼리, 오른쪽은 신청 표와 회원 표를 JOIN한 쿼리예요. 둘 다 한수아, 손현우 두 사람이 나와요. 보여 줄 열이 회원 표에만 있으면 IN 서브쿼리가 읽기 쉬워요. 회원 표에서 고르는데, 조건은 신청 표에서 가져온다고 바로 읽혀요. 신청월이나 강좌 이름처럼 두 표의 열을 같이 보여 줘야 하면 JOIN을 써요. IN 서브쿼리의 안쪽 열은 바깥에서 꺼낼 수 없어요. 한 회원이 같은 달에 두 번 신청했다면 JOIN은 그 회원을 두 줄로 보여 주고, IN은 한 줄로 보여 줘요." + REAL)
+W("i-join", o, "같은 질문을 5강에서 배운 JOIN으로도 풀 수 있어요. 왼쪽은 IN 서브쿼리, 오른쪽은 신청 표와 회원 표를 JOIN한 쿼리예요. 둘 다 한수아, 손현우 두 사람이 나와요. 보여 줄 열이 회원 표에만 있으면 IN 서브쿼리가 읽기 쉬워요. 회원 표에서 고르는데, 조건은 신청 표에서 가져온다고 바로 읽혀요. 신청월이나 강좌 이름처럼 두 표의 열을 같이 보여 줘야 하면 JOIN을 써요. IN 서브쿼리의 안쪽 열은 바깥에서 꺼낼 수 없어요. 한 회원이 같은 달에 두 번 신청했다면 JOIN은 그 회원을 두 줄로 보여 주고, IN은 한 줄로 보여 줘요." + REAL)
 
 
 # =====================================================================
@@ -1149,7 +1149,7 @@ for k, (a_, b_, c) in enumerate(steps):
         o.append(svg(arrow_path(f"M{sx + w_ + 10},{sy0 + 60} L{sx + w_ + 42},{sy0 + 60}", GRAY, 4) + head_at(sx + w_ + 44, sy0 + 60, 0, GRAY, 14), 3))
     sx += w_ + 57
 o.append(caption("WHERE가 일할 때는 아직 합계가 없어요. 합계로 거르려면 HAVING(39)이나 FROM 서브쿼리를 써요.", sy0 + 160, 4, size=29))
-W("f-err", o, "합계가 60만 원 이상인 회원을 고르려고 WHERE에 SUM을 적으면 ERROR가 나요. 오류 문장은 WHERE에서는 집계 함수를 쓸 수 없다는 뜻이에요. 아래 그림이 PostgreSQL이 일하는 순서예요. 표를 꺼내고, WHERE로 한 줄씩 거르고, 그다음에 GROUP BY로 회원별로 묶어서 SUM으로 더해요. WHERE가 일하는 순간에는 아직 합계가 없어요. 그래서 합계로 거르는 방법은 두 가지예요. 39에서 배운 HAVING을 쓰거나, 합계를 먼저 구한 결과를 표 하나로 만들어 그 표에 WHERE를 거는 거예요. 이번 파트는 두 번째 방법이에요. 수업 코드는 40만 원 기준이었는데, 이 데이터에서는 6명이 나오도록 60만 원으로 바꿨어요." + REAL, ("p3", "FROM에 넣는 임시 표"))
+W("f-err", o, "합계가 60만 원 이상인 회원을 고르려고 WHERE에 SUM을 적으면 ERROR가 나요. 오류 문장은 WHERE에서는 집계 함수를 쓸 수 없다는 뜻이에요. 아래 그림이 PostgreSQL이 일하는 순서예요. 표를 꺼내고, WHERE로 한 줄씩 거르고, 그다음에 GROUP BY로 회원별로 묶어서 SUM으로 더해요. WHERE가 일하는 순간에는 아직 합계가 없어요. 그래서 합계로 거르는 방법은 두 가지예요. 4강에서 배운 HAVING을 쓰거나, 합계를 먼저 구한 결과를 표 하나로 만들어 그 표에 WHERE를 거는 거예요. 이번 파트는 두 번째 방법이에요. 수업 코드는 40만 원 기준이었는데, 이 데이터에서는 6명이 나오도록 60만 원으로 바꿨어요." + REAL, ("p3", "FROM에 넣는 임시 표"))
 
 # ---------- f-inner: the sums as one table ----------
 o = frame("f-inner", EB3, "회원별 합계를 먼저 구하면 표 하나가 나와요", C3)
@@ -1165,7 +1165,7 @@ o.append(gr)
 o.append(p(f"position:absolute;left:{GX}px;top:{300 - 52}px;height:46px;padding:0 18px;border-radius:10px 10px 0 0;background:{IN_C};font-family:{MONO};font-size:26px;font-weight:700;line-height:46px;color:#FFFFFF;white-space:nowrap", "paid", bi("pop", 3) + ' id="fi-name"'))
 o.append(p(f"position:absolute;left:{GX}px;top:{gy_ + gh_ + 20}px;width:724px;font-size:25px;line-height:1.55;color:{SUB}", "⋮ 39줄", bi("rise", 2)))
 o.append(p(f"position:absolute;left:{GX}px;top:{gy_ + gh_ + 80}px;width:724px;font-size:28px;font-weight:700;line-height:1.5;color:{INK}", "이 결과에 paid라는 이름을 붙이면<br>표처럼 FROM에 둘 수 있어요.", bi("rise", 3)))
-W("f-inner", o, "먼저 회원별 합계만 구해 봐요. 39에서 배운 GROUP BY와 SUM이에요. 회원 39명마다 한 줄씩, member_id와 total_paid 두 칸짜리 결과가 나와요. 화면에는 앞의 여섯 줄만 남기고 가운데를 줄였어요. 이 결과는 생긴 게 표와 똑같아요. 줄이 있고 열 이름이 있어요. 그래서 오른쪽처럼 이 결과에 paid라는 이름을 붙이면 courses나 members처럼 FROM 뒤에 둘 수 있어요. 저장되는 표는 아니고, 쿼리가 도는 동안만 있는 임시 표예요." + REAL)
+W("f-inner", o, "먼저 회원별 합계만 구해 봐요. 4강에서 배운 GROUP BY와 SUM이에요. 회원 39명마다 한 줄씩, member_id와 total_paid 두 칸짜리 결과가 나와요. 화면에는 앞의 여섯 줄만 남기고 가운데를 줄였어요. 이 결과는 생긴 게 표와 똑같아요. 줄이 있고 열 이름이 있어요. 그래서 오른쪽처럼 이 결과에 paid라는 이름을 붙이면 courses나 members처럼 FROM 뒤에 둘 수 있어요. 저장되는 표는 아니고, 쿼리가 도는 동안만 있는 임시 표예요." + REAL)
 
 # ---------- f-wrap ----------
 o = frame("f-wrap", EB3, "괄호로 감싸고 AS paid를 붙이면 FROM에 표처럼 들어가요", C3)
@@ -1221,7 +1221,7 @@ gr_, _ = grid(PX0, 260 + 52 * 3 + 120, ["회원번호", "회원명", "매출액"
 o.append(gr_)
 o.append(p(f"position:absolute;left:{PX0}px;top:{260 + 52 * 3 + 120 + 52 * 3 + 24}px;width:584px;font-size:24px;line-height:1.55;color:{SUB}", "임시 표도 이름이 있으니 진짜 표처럼 JOIN, WHERE, ORDER BY를 다 붙일 수 있어요.", bi("rise", 3)))
 o += tag(t, li(t, "(6 rows)"), "이름이 붙은 6명", GR, 3, gap=40)
-W("f-join", o, "오늘 수업에서 친 FROM 서브쿼리예요. 기준만 60만 원으로 바꿨어요. 괄호 안에서 회원별 합계를 만들고 paid라고 이름을 붙였어요. paid에는 회원 번호와 합계만 있고 이름이 없어요. 그래서 40에서 배운 LEFT JOIN으로 회원 표 members를 붙였어요. ON paid.member_id = m.member_id로 같은 회원끼리 이어요. 오른쪽 그림처럼 paid의 한 줄에 회원 표의 이름이 붙어요. SELECT에서는 AS로 회원번호, 회원명, 매출액이라는 한글 열 이름을 붙였어요. 임시 표도 이름이 있으니 진짜 표처럼 JOIN, WHERE, ORDER BY를 다 붙일 수 있어요." + REAL)
+W("f-join", o, "오늘 수업에서 친 FROM 서브쿼리예요. 기준만 60만 원으로 바꿨어요. 괄호 안에서 회원별 합계를 만들고 paid라고 이름을 붙였어요. paid에는 회원 번호와 합계만 있고 이름이 없어요. 그래서 5강에서 배운 LEFT JOIN으로 회원 표 members를 붙였어요. ON paid.member_id = m.member_id로 같은 회원끼리 이어요. 오른쪽 그림처럼 paid의 한 줄에 회원 표의 이름이 붙어요. SELECT에서는 AS로 회원번호, 회원명, 매출액이라는 한글 열 이름을 붙였어요. 임시 표도 이름이 있으니 진짜 표처럼 JOIN, WHERE, ORDER BY를 다 붙일 수 있어요." + REAL)
 
 # ---------- f-having: same result ----------
 o = frame("f-having", EB3, "이 예제는 HAVING으로 써도 같은 6명이 나와요", C3)
@@ -1240,7 +1240,7 @@ tb, _ = table(96, by_, ["이럴 때", "쓰는 것"],
                ["묶은 결과로 또 계산하거나 다른 표와 JOIN해요", "FROM 서브쿼리"]],
               [1100, 628], "fh-tb", size=26, rh=60, order=2, bold_first=False)
 o += tb
-W("f-having", o, "앞 장의 FROM 서브쿼리는 39에서 배운 HAVING으로도 쓸 수 있어요. 오른쪽이 HAVING SUM(pay_amount) >= 600000으로 쓴 쿼리예요. 결과는 같은 6명이에요. 묶은 결과를 한 번 거르기만 할 때는 HAVING이 짧고 읽기 쉬워요. FROM 서브쿼리는 묶은 결과로 또 계산하거나, 앞 장처럼 다른 표와 JOIN할 때 써요. 다음 장에서 HAVING으로는 안 되고 FROM 서브쿼리로만 되는 예를 봐요." + REAL)
+W("f-having", o, "앞 장의 FROM 서브쿼리는 4강에서 배운 HAVING으로도 쓸 수 있어요. 오른쪽이 HAVING SUM(pay_amount) >= 600000으로 쓴 쿼리예요. 결과는 같은 6명이에요. 묶은 결과를 한 번 거르기만 할 때는 HAVING이 짧고 읽기 쉬워요. FROM 서브쿼리는 묶은 결과로 또 계산하거나, 앞 장처럼 다른 표와 JOIN할 때 써요. 다음 장에서 HAVING으로는 안 되고 FROM 서브쿼리로만 되는 예를 봐요." + REAL)
 
 # ---------- f-avg: an average of sums ----------
 o = frame("f-avg", EB3, "합계의 평균은 FROM 서브쿼리로 구해요", C3)
@@ -1326,7 +1326,7 @@ W("s-err", o, "SELECT 칸에 넣은 서브쿼리가 열 두 개를 돌려주면 
 o = frame("c-python", EB5, "파이썬에서는 두 줄로 나눠 쓰던 일을 SQL은 한 문장에 담아요", C5)
 PY = [l.rstrip("\n") for l in open(os.path.join(HERE, "fees.py"))]
 pyl = [e(PY[0][:44]) + " …", f'<span style="color:{IN_C}">{e(PY[1])}</span>', e(PY[2]), e(PY[3])]
-cc, cg = code("cp-py", 96, 214, 860, pyl, fs=25, title="fees.py (23 컴프리헨션)", tcolor=GR)
+cc, cg = code("cp-py", 96, 214, 860, pyl, fs=25, title="fees.py (파이썬 프로그래밍 12강 컴프리헨션)", tcolor=GR)
 o.append(cc)
 outp = D["py"][0]["out"]
 o.append(f'<div style="position:absolute;left:96px;top:{cg["y"] + cg["h"] + 20}px;width:860px;height:{round(2 * 25 * 1.5 + 48)}px;background:{T_BG};border-radius:16px;padding:24px 28px">'
@@ -1340,7 +1340,7 @@ tb, _ = table(1000, sg["y"] + sg["h"] + 40, ["", "파이썬", "SQL"],
               [["평균", "변수 avg에 담아 둬요", "괄호 안 SELECT"], ["거르기", "if f > avg", "WHERE fee > (...)"], ["줄 수", "두 줄", "한 문장"]],
               [150, 337, 337], "cp-tb", size=24, rh=58, order=2)
 o += tb
-W("c-python", o, "23에서 배운 컴프리헨션으로 같은 일을 해 봐요. 파이썬에서는 수강료 목록의 평균을 먼저 구해서 변수 avg에 담고, 다음 줄에서 avg보다 큰 값만 골랐어요. 결과는 SQL과 같은 여섯 개 수강료예요. 파이썬은 평균을 변수에 담아 두고 다음 줄에서 써요. SQL에는 변수가 없으니, 평균을 구하는 SELECT를 쓸 자리에 괄호로 바로 넣어요. 두 줄이 한 문장이 된 거예요. 색칠한 부분끼리 같은 일을 해요." + " 파이썬 출력은 fees.py를 실제로 실행한 결과예요.", ("p5", "비교하고 속 들여다보기"))
+W("c-python", o, "파이썬 프로그래밍 12강에서 배운 컴프리헨션으로 같은 일을 해 봐요. 파이썬에서는 수강료 목록의 평균을 먼저 구해서 변수 avg에 담고, 다음 줄에서 avg보다 큰 값만 골랐어요. 결과는 SQL과 같은 여섯 개 수강료예요. 파이썬은 평균을 변수에 담아 두고 다음 줄에서 써요. SQL에는 변수가 없으니, 평균을 구하는 SELECT를 쓸 자리에 괄호로 바로 넣어요. 두 줄이 한 문장이 된 거예요. 색칠한 부분끼리 같은 일을 해요." + " 파이썬 출력은 fees.py를 실제로 실행한 결과예요.", ("p5", "비교하고 속 들여다보기"))
 
 o = frame("cmp", EB5, "서브쿼리를 넣는 자리는 네 곳이에요", C5)
 rows_ = [[kw("WHERE 열 > (…)", C1), "값 하나", kw("fee > (SELECT AVG(fee) …)"), "없어요"],
@@ -1474,7 +1474,7 @@ for k, (nm, ph) in enumerate(names):
     o.append(p(f"position:absolute;left:{MX + 26}px;top:{y + 18}px;font-family:{MONO};font-size:24px;font-weight:700;color:{INK};white-space:nowrap", e(ph.strip()), bi("rise", 3) + DELAY(k * 90)))
     o.append(p(f"position:absolute;left:{MX + 26}px;top:{y + 62}px;width:460px;font-size:23px;color:{SUB};white-space:nowrap", f"{e(nm.strip())} 회원님, 12월 강좌 신청이 열렸어요", bi("rise", 3) + DELAY(k * 90)))
 o.append(caption("8명 중 전화번호가 있는 3명만 남았어요. NOT IN 목록에는 빈 값이 없는 member_id를 썼어요.", t.y + t.h + 34, 4, size=26, width=1160))
-W("r-sms", o, "세 번째 실제 상황이에요. 11월에 아무 강좌도 신청하지 않은 회원에게 12월 강좌 안내 문자를 보내려고 해요. 괄호 안이 11월 신청자 목록이고, NOT IN으로 그 목록에 없는 회원을 골라요. 2파트에서 본 8명이에요. 문자를 보내려면 전화번호가 있어야 하니 AND phone IS NOT NULL을 붙였어요. 36에서 배운 IS NOT NULL이에요. 8명 중 전화번호가 있는 3명이 남았어요. 오른쪽은 이 결과로 만든 문자 예시예요." + REAL)
+W("r-sms", o, "세 번째 실제 상황이에요. 11월에 아무 강좌도 신청하지 않은 회원에게 12월 강좌 안내 문자를 보내려고 해요. 괄호 안이 11월 신청자 목록이고, NOT IN으로 그 목록에 없는 회원을 골라요. 2파트에서 본 8명이에요. 문자를 보내려면 전화번호가 있어야 하니 AND phone IS NOT NULL을 붙였어요. 1강에서 배운 IS NOT NULL이에요. 8명 중 전화번호가 있는 3명이 남았어요. 오른쪽은 이 결과로 만든 문자 예시예요." + REAL)
 
 # =====================================================================
 # wrap-up
@@ -1540,12 +1540,12 @@ for i, (c, h, s_, a, b) in enumerate(PL):
     o.append(p(f"position:absolute;left:190px;top:{y + 70}px;font-size:22px;color:{SUB};white-space:nowrap", e(s_)))
     o.append(p(f"position:absolute;left:1524px;top:{y + 40}px;width:300px;text-align:right;font-size:28px;font-weight:700;color:{GRAY}", f"{page[a]}–{page[b]}쪽"))
 o.append(f'<div style="position:absolute;left:96px;top:{214 + len(PL) * 112}px;width:1728px;height:2px;background:{LINE}"></div>')
-o.append(p(f"position:absolute;left:96px;top:{214 + len(PL) * 112 + 34}px;font-size:26px;color:{SUB}", f"{page['why']}–{page['min']}쪽은 들어가기, {page['sum']}–{page['cheat']}쪽은 정리예요. 예제는 38부터 쓰는 스포츠 센터 수업 데이터예요."))
+o.append(p(f"position:absolute;left:96px;top:{214 + len(PL) * 112 + 34}px;font-size:26px;color:{SUB}", f"{page['why']}–{page['min']}쪽은 들어가기, {page['sum']}–{page['cheat']}쪽은 정리예요. 예제는 3강부터 쓰는 스포츠 센터 수업 데이터예요."))
 o = [x for x in o if 'id="eyebrow"' not in x]
 with open(os.path.join(OUT, "toc.html"), "w") as f:
     f.write("\n".join(o) + f"\n<aside>{e('여섯 파트로 나눴어요. 1파트는 값 하나가 나오는 서브쿼리를 WHERE에서 비교해요. 2파트는 목록이 나오는 서브쿼리를 IN에 넣어요. 3파트는 표가 나오는 서브쿼리를 FROM에 두고 이름을 붙여요. 4파트는 SELECT 칸에 값을 넣어요. 5파트는 파이썬과 비교하고, EXPLAIN ANALYZE로 실행 순서를 읽어 봐요. 6파트는 오류와 실제 상황 예제예요.')}</aside>\n</section>\n")
 
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-18T00:00:00Z"}, "lists": "css", "title": "SQL 6 (서브쿼리)", "order": ORDER,
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-18T00:00:00Z"}, "lists": "css", "title": "서브쿼리", "order": ORDER,
         "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},

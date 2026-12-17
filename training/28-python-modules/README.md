@@ -1,12 +1,12 @@
-# 28 · 미니 프로젝트: 장바구니 (들여쓰기, items, 모듈)
+# 파이썬 프로그래밍 17강 · 미니 프로젝트: 장바구니 만들기
 
-> 수업에서 만든 장바구니 프로젝트(`product.py`, `cart.py`, `main.py`)를 다시 읽으면서 자주 막히는 세 가지를 풀어요. 들여쓰기가 어느 상자 소속인지 정하는 규칙, `for p, q in self.items.items()`에 무엇이 담기는지, 파일을 나누고 `import`하는 이유예요. 13의 꺼내 담기, 15의 `items()`, 17의 들여쓰기, 24~26의 클래스를 그대로 이어서 써요.
+> 수업에서 만든 장바구니 프로젝트(`product.py`, `cart.py`, `main.py`)를 다시 읽으면서 자주 막히는 세 가지를 풀어요. 들여쓰기가 어느 상자 소속인지 정하는 규칙, `for p, q in self.items.items()`에 무엇이 담기는지, 파일을 나누고 `import`하는 이유예요. 2강의 꺼내 담기, 4강의 `items()`, 6강의 들여쓰기, 13~15강의 클래스를 그대로 이어서 써요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/28-python-modules/python-modules-slides.html) · [PDF 받기](https://axroadmap.com/decks/28-python-modules/python-modules-slides.pdf) | [27 · 클래스 4 (캡슐화)](../27-python-encapsulation) | [29 · Docker 1 (컨테이너 실행하기)](../29-docker-basics) |
+| [브라우저로 열기](https://axroadmap.com/decks/28-python-modules/python-modules-slides.html) · [PDF 받기](https://axroadmap.com/decks/28-python-modules/python-modules-slides.pdf) | [파이썬 프로그래밍 16강 · 캡슐화와 property](../27-python-encapsulation) | [Docker와 데이터베이스 1강 · 컨테이너 실행하기](../29-docker-basics) |
 
 <!-- /curriculum:top -->
 
@@ -26,12 +26,12 @@
 
 | 할 일 | 챕터 |
 | --- | :---: |
-| `a, b, c = 튜플`로 꺼내 담기 | 13 |
-| 딕셔너리 `items()`, `for k, v in d.items():`, `get()` | 15 |
-| `if`와 4칸 들여쓰기, 한 줄 `if else` | 17 |
-| `def`, `return` | 19 |
-| `class`, `__init__`, 메서드, `__str__` | 24, 25 |
-| 클래스 변수 | 26 |
+| `a, b, c = 튜플`로 꺼내 담기 | 2강 |
+| 딕셔너리 `items()`, `for k, v in d.items():`, `get()` | 4강 |
+| `if`와 4칸 들여쓰기, 한 줄 `if else` | 6강 |
+| `def`, `return` | 8강 |
+| `class`, `__init__`, 메서드, `__str__` | 13, 14강 |
+| 클래스 변수 | 15강 |
 
 수업에서 만든 `shopping-cart` 폴더를 VS Code로 열고 터미널에서 따라 쳐요. 코드는 수업 때 만든 장바구니 예제와 같아요.
 
@@ -277,6 +277,6 @@ node ../tools/export.js slides python-modules-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 27 · 클래스 4 (캡슐화)](../27-python-encapsulation) · [커리큘럼](../README.md) · [다음: 29 · Docker 1 (컨테이너 실행하기) →](../29-docker-basics)
+[← 이전: 파이썬 프로그래밍 16강 · 캡슐화와 property](../27-python-encapsulation) · [커리큘럼](../README.md) · [다음: Docker와 데이터베이스 1강 · 컨테이너 실행하기 →](../29-docker-basics)
 
 <!-- /curriculum:nav -->

@@ -26,7 +26,7 @@
             "계속 돌아요"
           ],
           "answer": 3,
-          "explain": "29의 `docker run -it ... bash`는 새 컨테이너를 만들면서 들어가서 `exit`하면 컨테이너가 꺼졌어요. `exec`는 켜 둔 컨테이너에 들어가는 명령이라 나와도 nginx는 계속 돌아요.",
+          "explain": "1강의 `docker run -it ... bash`는 새 컨테이너를 만들면서 들어가서 `exit`하면 컨테이너가 꺼졌어요. `exec`는 켜 둔 컨테이너에 들어가는 명령이라 나와도 nginx는 계속 돌아요.",
           "page": 7
         },
         {

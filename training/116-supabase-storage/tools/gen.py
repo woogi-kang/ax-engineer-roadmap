@@ -1,4 +1,4 @@
-"""Generates every slide of the deck "Supabase 4: Storage" (116) and slides/deck.json.
+"""Generates every slide of the deck "파일 저장소 (Storage)" (Supabase 4강) and slides/deck.json.
 
 Story: 115 left next-cafe (tag s115) with tables read and written on the server through pg (lib/db.ts), sign-in with
 supabase-js (Auth), /my-orders for the signed-in user and /admin with 112's MenuForm. Part 1 starts from two problems

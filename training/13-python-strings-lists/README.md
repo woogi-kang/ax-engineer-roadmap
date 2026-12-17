@@ -1,12 +1,12 @@
-# 13 · 파이썬 기초 2 (문자열, 리스트, for)
+# 파이썬 프로그래밍 2강 · 문자열과 리스트, for 반복문
 
-> 12에서 변수, 타입, 계산, 비교를 봤어요. 이번에는 문자열을 자르고, 변수 값을 문장 안에 끼워 넣어 보기 좋게 출력해요. 그다음 주문 데이터를 리스트와 튜플에 담아 영수증 모양으로 찍고, `for`로 되풀이를 줄여요. 모든 예제는 12에서 쓰던 노트북에 이어서 적고 실행해요.
+> 1강에서 변수, 타입, 계산, 비교를 봤어요. 이번에는 문자열을 자르고, 변수 값을 문장 안에 끼워 넣어 보기 좋게 출력해요. 그다음 주문 데이터를 리스트와 튜플에 담아 영수증 모양으로 찍고, `for`로 되풀이를 줄여요. 모든 예제는 1강에서 쓰던 노트북에 이어서 적고 실행해요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/13-python-strings-lists/python-strings-lists-slides.html) · [PDF 받기](https://axroadmap.com/decks/13-python-strings-lists/python-strings-lists-slides.pdf) | [12 · 파이썬 기초 1 (변수, 타입, 연산)](../12-python-basics) | [14 · 파이썬 기초 3 (in, 2차원 리스트)](../14-python-2d-lists) |
+| [브라우저로 열기](https://axroadmap.com/decks/13-python-strings-lists/python-strings-lists-slides.html) · [PDF 받기](https://axroadmap.com/decks/13-python-strings-lists/python-strings-lists-slides.pdf) | [파이썬 프로그래밍 1강 · 변수와 자료형, 연산자](../12-python-basics) | [파이썬 프로그래밍 3강 · 2차원 리스트와 in 연산자](../14-python-2d-lists) |
 
 <!-- /curriculum:top -->
 
@@ -28,19 +28,19 @@
 
 ## 시작하기 전에
 
-12에서 쓰던 `hello-uv`의 `basics.ipynb`와 12에서 배운 내용을 그대로 써요.
+1강에서 쓰던 `hello-uv`의 `basics.ipynb`와 1강에서 배운 내용을 그대로 써요.
 
 | 할 일 | 슬라이드 |
 | --- | :---: |
-| VS Code에 Python, Jupyter 확장 설치, `uv add --dev ipykernel`, 커널로 `.venv` 고르기 | 09 · 25–27쪽 |
-| 변수 할당, `print("설명", 값)`, 타입과 `type()`, `int()` `str()` | 12 · 1–2파트 |
-| 사칙연산과 `+=`, 글자의 `+`와 `*`, 비교와 `True`·`False` | 12 · 3–4파트 |
+| VS Code에 Python, Jupyter 확장 설치, `uv add --dev ipykernel`, 커널로 `.venv` 고르기 | 터미널과 Git 9강 · 25–27쪽 |
+| 변수 할당, `print("설명", 값)`, 타입과 `type()`, `int()` `str()` | 1강 · 1–2파트 |
+| 사칙연산과 `+=`, 글자의 `+`와 `*`, 비교와 `True`·`False` | 1강 · 3–4파트 |
 
 ## 구성
 
 | 파트 | 쪽 | 내용 |
 | --- | :---: | --- |
-| 들어가기 | 1–4 | 표지, 오늘의 순서와 준비, 12에서 배운 것만으로 찍은 주문 세 줄, 이번 챕터의 큰 그림 |
+| 들어가기 | 1–4 | 표지, 오늘의 순서와 준비, 1강에서 배운 것만으로 찍은 주문 세 줄, 이번 챕터의 큰 그림 |
 | 1. 문자열과 출력 | 5–17 | 따옴표와 `len()`, 인덱스와 `IndexError`, 슬라이싱, `print()`의 `sep` `end`와 `\n` `\t`, 끼워 넣는 세 방식, `%s` `%d`와 f-string, `format()`의 `{0}` `{1}` `{2}`, 칸 수, 소수점, 천 단위 콤마, 표처럼 맞추기, 세 방식 한눈에, 포맷팅 오류 |
 | 2. 리스트, 튜플, for | 18–35 | `[ ]`로 담기, 꺼내기와 자르기, 값 바꾸기와 `sum` `max` `min`, 넣고 빼는 메서드, 찾고 세고 정렬하는 메서드, `[시작:끝:간격]`, 안쪽 리스트, `+` `*` `extend` `sorted` `reverse` `copy` `clear`, `split`과 `join`, 문자열과 리스트 비교, 튜플, 주문 데이터 `orders`, 꺼내 담기와 `a, b = b, a`, `for`로 하나씩 꺼내기, `for`로 합계 쌓기, 리스트 오류, 콜론과 들여쓰기 오류 |
 | 3. 영수증 만들기 | 36–38 | 주문 한 줄 칸 맞추기와 한글 머리글, `for`로 영수증 한 장, 주문 메모 정리하기 |
@@ -134,7 +134,7 @@ f-string에서 글자는 기본이 왼쪽 맞춤이에요. `f"[{'kim':5}]"`는 `
 
 ## 실습
 
-VS Code에서 `hello-uv` 폴더를 열고 12에서 쓰던 `basics.ipynb`를 열어요. 오른쪽 위 커널이 `.venv`인지 본 뒤, 아래 코드를 셀 하나에 한 덩어리씩 적고 `Shift+Enter`로 실행해요. 주석(`#` 뒤)은 실제 출력이에요.
+VS Code에서 `hello-uv` 폴더를 열고 1강에서 쓰던 `basics.ipynb`를 열어요. 오른쪽 위 커널이 `.venv`인지 본 뒤, 아래 코드를 셀 하나에 한 덩어리씩 적고 `Shift+Enter`로 실행해요. 주석(`#` 뒤)은 실제 출력이에요.
 
 ### 1. 문자열과 출력
 
@@ -337,6 +337,6 @@ node ../tools/export.js slides python-strings-lists-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 12 · 파이썬 기초 1 (변수, 타입, 연산)](../12-python-basics) · [커리큘럼](../README.md) · [다음: 14 · 파이썬 기초 3 (in, 2차원 리스트) →](../14-python-2d-lists)
+[← 이전: 파이썬 프로그래밍 1강 · 변수와 자료형, 연산자](../12-python-basics) · [커리큘럼](../README.md) · [다음: 파이썬 프로그래밍 3강 · 2차원 리스트와 in 연산자 →](../14-python-2d-lists)
 
 <!-- /curriculum:nav -->

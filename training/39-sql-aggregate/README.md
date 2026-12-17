@@ -1,12 +1,12 @@
-# 39 · SQL 4 (집계 함수와 GROUP BY)
+# SQL 4강 · 집계 함수와 GROUP BY
 
-> 36에서는 표에서 필요한 줄을 골라 봤어요. 이번에는 여러 줄을 값 하나로 접는 집계 함수(`COUNT`, `MIN`, `MAX`, `SUM`, `AVG`)와, 같은 값끼리 묶어서 묶음마다 접는 `GROUP BY`를 배워요. 묶은 결과를 고르는 `HAVING`과, `WHERE`와 무엇이 다른지도 실행 순서 그림으로 봐요. 표는 38에서 넣은 스포츠 센터 데이터베이스(`sports`, `instructors`, `courses`, `members`, `enrollments`)예요.
+> 1강에서는 표에서 필요한 줄을 골라 봤어요. 이번에는 여러 줄을 값 하나로 접는 집계 함수(`COUNT`, `MIN`, `MAX`, `SUM`, `AVG`)와, 같은 값끼리 묶어서 묶음마다 접는 `GROUP BY`를 배워요. 묶은 결과를 고르는 `HAVING`과, `WHERE`와 무엇이 다른지도 실행 순서 그림으로 봐요. 표는 3강에서 넣은 스포츠 센터 데이터베이스(`sports`, `instructors`, `courses`, `members`, `enrollments`)예요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/39-sql-aggregate/sql-aggregate-slides.html) · [PDF 받기](https://axroadmap.com/decks/39-sql-aggregate/sql-aggregate-slides.pdf) | [38 · SQL 3 (조건 조합과 CASE)](../38-sql-case) | [40 · SQL 5 (UNION과 JOIN으로 결과 합치기)](../40-sql-union-join) |
+| [브라우저로 열기](https://axroadmap.com/decks/39-sql-aggregate/sql-aggregate-slides.html) · [PDF 받기](https://axroadmap.com/decks/39-sql-aggregate/sql-aggregate-slides.pdf) | [SQL 3강 · 조건식과 CASE](../38-sql-case) | [SQL 5강 · UNION과 JOIN](../40-sql-union-join) |
 
 <!-- /curriculum:top -->
 
@@ -21,14 +21,14 @@
 
 ## 시작하기 전에
 
-| 할 일 | 챕터 |
+| 할 일 | 강의 |
 | --- | :---: |
-| 컨테이너 `my-pg`, 데이터베이스 `shop_demo`, `docker cp`, `psql -f` | 35 |
-| `SELECT`, `WHERE`, `AS`, `DISTINCT`, `COUNT(*)`로 줄 수 세기, `ORDER BY`, `LIMIT` | 36 |
-| 스포츠 센터 데이터베이스 넣기 | 38 |
-| 딕셔너리로 개수 세기(`counts.get(r, 0) + 1`) | 15 |
+| 컨테이너 `my-pg`, 데이터베이스 `shop_demo`, `docker cp`, `psql -f` | Docker와 데이터베이스 7강 |
+| `SELECT`, `WHERE`, `AS`, `DISTINCT`, `COUNT(*)`로 줄 수 세기, `ORDER BY`, `LIMIT` | 1강 |
+| 스포츠 센터 데이터베이스 넣기 | 3강 |
+| 딕셔너리로 개수 세기(`counts.get(r, 0) + 1`) | 파이썬 프로그래밍 4강 |
 
-38에서 스포츠 센터 표를 넣었으면 다시 안 해도 돼요. 처음이면 이 폴더의 `sports.sql`을 받아서 넣어요. 같은 이름의 표가 있으면 지우고 다시 만들어요.
+3강에서 스포츠 센터 표를 넣었으면 다시 안 해도 돼요. 처음이면 이 폴더의 `sports.sql`을 받아서 넣어요. 같은 이름의 표가 있으면 지우고 다시 만들어요.
 
 ```bash
 docker cp sports.sql my-pg:/tmp/sports.sql
@@ -52,7 +52,7 @@ docker exec -it my-pg psql -U postgres -d shop_demo
 | 2. COUNT 세 가지와 NULL | 11–15 | `COUNT(열)`은 NULL을 빼고 세기, `COUNT(DISTINCT 열)`, 네 가지 비교, 0원도 평균에 들어가는 함정, 고른 줄이 없을 때 |
 | 3. GROUP BY로 묶기 | 16–22 | `WHERE`를 세 번 바꿔 치는 불편, 바구니 그림, 달마다 매출, 난이도별 평균, 열 두 개로 묶기, 묶지 않은 열 오류와 고치기 |
 | 4. HAVING으로 묶음 고르기 | 23–29 | `WHERE`에 `COUNT`를 넣는 오류, `HAVING` 막대 그림, 10명 넘는 구, `WHERE`와 `HAVING` 같이 쓰기, 실행 순서, `HAVING`에 AS 이름을 쓰는 오류 |
-| 5. 앞에서 배운 것과 비교 | 30–31 | 36의 `DISTINCT`와 `GROUP BY`, 15의 딕셔너리로 세기와 `GROUP BY` |
+| 5. 앞에서 배운 것과 비교 | 30–31 | 1강의 `DISTINCT`와 `GROUP BY`, 파이썬 프로그래밍 4강의 딕셔너리로 세기와 `GROUP BY` |
 | 6. 오류와 실제 상황 | 32–37 | 오류 네 가지, 글자 열과 집계 함수, 월별 매출 보고서, 인기 강좌 세 개, 단골 회원, 종목별 현황 |
 | 정리 | 38–39 | 언제 무엇을 쓰는지, 치트시트 |
 
@@ -297,7 +297,7 @@ sql-aggregate-slides.html  배포용 HTML
 sql-aggregate-slides.pdf   슬라이드 PDF
 ```
 
-출력은 `docker run -d --name my-pg -e POSTGRES_PASSWORD=cafe1234 postgres:18`로 켠 컨테이너에서 `uv run --with pyte python tools/demo.py`로 만들었어요. 장면 하나만 다시 만들려면 장면 이름을 뒤에 적어요(예: `tools/demo.py g-month`). 15 비교 장의 파이썬 출력은 `uv run count.py`로 실제로 실행한 결과예요.
+출력은 `docker run -d --name my-pg -e POSTGRES_PASSWORD=cafe1234 postgres:18`로 켠 컨테이너에서 `uv run --with pyte python tools/demo.py`로 만들었어요. 장면 하나만 다시 만들려면 장면 이름을 뒤에 적어요(예: `tools/demo.py g-month`). 파이썬 프로그래밍 4강 비교 장의 파이썬 출력은 `uv run count.py`로 실제로 실행한 결과예요.
 
 검사, HTML, PDF를 만드는 공용 도구는 맨 위 [tools/](../tools)에 한 벌만 있어요. 명령은 이 폴더에서 쳐요.
 
@@ -315,6 +315,6 @@ node ../tools/export.js slides sql-aggregate-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 38 · SQL 3 (조건 조합과 CASE)](../38-sql-case) · [커리큘럼](../README.md) · [다음: 40 · SQL 5 (UNION과 JOIN으로 결과 합치기) →](../40-sql-union-join)
+[← 이전: SQL 3강 · 조건식과 CASE](../38-sql-case) · [커리큘럼](../README.md) · [다음: SQL 5강 · UNION과 JOIN →](../40-sql-union-join)
 
 <!-- /curriculum:nav -->

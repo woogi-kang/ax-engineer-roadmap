@@ -1,12 +1,12 @@
-# 108 · Next.js 15: URL에 상태 두기, 검색과 searchParams
+# Next.js 15강 · URL로 검색 상태 관리하기
 
-> 90에서 `useState`로 만든 검색은 새로 고치면 검색어가 사라지고, 주소를 친구에게 보내도 친구는 메뉴 전체를 봐요. 검색어가 브라우저 메모리에만 있어서예요. 이 챕터에서는 검색어와 정렬을 주소 뒤쪽(`/menu?q=라&sort=price-asc`)에 둬요. 서버의 `app/menu/page.tsx`는 `searchParams`를 받아 메뉴를 거르고 정렬해서 HTML로 보내고, 브라우저의 `MenuFilter`는 입력칸과 정렬 상자가 바뀔 때 `router.replace`로 주소만 바꿔요. 주소가 곧 상태라서 새로 고쳐도, 새 탭에서 열어도, 친구에게 보내도 같은 결과가 나와요. 107까지 만든 `~/next-cafe`(`data/menus.json`을 읽는 `getMenus`, `app/menu/loading.tsx`)를 이어서 고쳐요.
+> React 11강에서 `useState`로 만든 검색은 새로 고치면 검색어가 사라지고, 주소를 친구에게 보내도 친구는 메뉴 전체를 봐요. 검색어가 브라우저 메모리에만 있어서예요. 이 챕터에서는 검색어와 정렬을 주소 뒤쪽(`/menu?q=라&sort=price-asc`)에 둬요. 서버의 `app/menu/page.tsx`는 `searchParams`를 받아 메뉴를 거르고 정렬해서 HTML로 보내고, 브라우저의 `MenuFilter`는 입력칸과 정렬 상자가 바뀔 때 `router.replace`로 주소만 바꿔요. 주소가 곧 상태라서 새로 고쳐도, 새 탭에서 열어도, 친구에게 보내도 같은 결과가 나와요. 14강까지 만든 `~/next-cafe`(`data/menus.json`을 읽는 `getMenus`, `app/menu/loading.tsx`)를 이어서 고쳐요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/108-next-url-state/next-url-state-slides.html) · [PDF 받기](https://axroadmap.com/decks/108-next-url-state/next-url-state-slides.pdf) | [107 · Next.js 14: HTTP 요청 다시 보기와 쓰기 API](../107-next-http) | [109 · Next.js 16: Context에서 Zustand로](../109-next-zustand) |
+| [브라우저로 열기](https://axroadmap.com/decks/108-next-url-state/next-url-state-slides.html) · [PDF 받기](https://axroadmap.com/decks/108-next-url-state/next-url-state-slides.pdf) | [Next.js 14강 · HTTP 요청과 API 만들기](../107-next-http) | [Next.js 16강 · 전역 상태 관리 (Context, Zustand)](../109-next-zustand) |
 
 <!-- /curriculum:top -->
 
@@ -23,9 +23,9 @@
 
 ## 시작하기 전에
 
-- 95의 `~/next-cafe`(Next.js 16.5.1, 추천 기본값이라 Cache Components가 켜져 있어요)에 107까지 고친 모양을 써요. `/menu`는 `getMenus()`(100의 `use cache`, 104부터 `data/menus.json`을 읽어요)로 메뉴 넷(아메리카노 4500원, 라떼 5000원 품절, 모카 5500원, 녹차 4800원)을 그리고, 97의 `app/menu/loading.tsx`가 있어요.
-- 92의 `~/cafe-server` 파이썬 서버(`uv run python -m http.server 8000`)를 켜 둬요. `/menu`의 공지(`Notice`)가 물어요.
-- 58의 주소 뒤 `?이름=값`과 `&`(폼을 보내면 주소에 실리는 그것), 71의 `sort`와 `(a, b) => a.price - b.price`, 88의 `useState`와 검색칸, 90의 `filter`와 `includes`, 96의 `Link`, 98의 `'use client'`, 99의 `async` page, 103의 build 표(○ ◐ ƒ)를 배운 것으로 써요.
+- 2강의 `~/next-cafe`(Next.js 16.5.1, 추천 기본값이라 Cache Components가 켜져 있어요)에 14강까지 고친 모양을 써요. `/menu`는 `getMenus()`(7강의 `use cache`, 11강부터 `data/menus.json`을 읽어요)로 메뉴 넷(아메리카노 4500원, 라떼 5000원 품절, 모카 5500원, 녹차 4800원)을 그리고, 4강의 `app/menu/loading.tsx`가 있어요.
+- React 13강의 `~/cafe-server` 파이썬 서버(`uv run python -m http.server 8000`)를 켜 둬요. `/menu`의 공지(`Notice`)가 물어요.
+- HTML과 CSS 5강의 주소 뒤 `?이름=값`과 `&`(폼을 보내면 주소에 실리는 그것), 자바스크립트 6강의 `sort`와 `(a, b) => a.price - b.price`, React 9강의 `useState`와 검색칸, React 11강의 `filter`와 `includes`, 3강의 `Link`, 5강의 `'use client'`, 6강의 `async` page, 10강의 build 표(○ ◐ ƒ)를 배운 것으로 써요.
 - 실습의 확인은 브라우저 주소창과 curl로 해요. curl로 한글 검색어를 보낼 때는 `-G`와 `--data-urlencode`를 써요(까닭은 실제 상황에서 봐요).
 - 다루지 않아요: 서버에 검색만 하는 API 따로 만들기, 페이지 나누기(`?page=2`), nuqs 같은 주소 상태 라이브러리, `useTransition`으로 기다리는 표시 꾸미기.
 
@@ -58,7 +58,7 @@
 - 브라우저 컴포넌트는 `useSearchParams`로 주소를 읽고 `router.replace`로 주소를 바꿔요. 걸러서 그리는 일은 서버 page가 해요.
 - `searchParams`를 읽는 페이지는 미리 만들 수 없어서 요청마다 만들어져요. build 표에서 ◐가 되고, 그동안 `loading.tsx`가 먼저 보여요.
 
-| | `useState`(90) | localStorage(91) | 주소(108) |
+| | `useState`(React 11강) | localStorage(React 12강) | 주소(15강) |
 | --- | --- | --- | --- |
 | 새로 고치면 | 사라져요 | 남아요 | 남아요 |
 | 새 탭에서 열면 | 없어요 | 같은 브라우저면 남아요 | 남아요 |
@@ -68,7 +68,7 @@
 
 ## 실습
 
-### 1. 107의 /menu는 주소 뒤쪽을 모른 척해요
+### 1. 14강의 /menu는 주소 뒤쪽을 모른 척해요
 
 파이썬 서버를 켜고 `~/next-cafe`에서 `npm run dev`를 켠 뒤, 다른 터미널에서 검색어가 든 주소를 받아 봐요. 받은 HTML에서 메뉴 이름 링크만 골라 봐요.
 
@@ -83,7 +83,7 @@ curl -s -G http://localhost:3000/menu --data-urlencode "q=라" | grep -o '<a hre
 <a href="/menu/4">녹차</a>
 ```
 
-주소에 `q=라`가 있어도 넷이 다 나와요. 107의 page는 주소 뒤쪽을 읽지 않아요.
+주소에 `q=라`가 있어도 넷이 다 나와요. 14강의 page는 주소 뒤쪽을 읽지 않아요.
 
 ### 2. page에서 searchParams로 거르고 정렬하기
 
@@ -142,7 +142,7 @@ export default async function MenuPage({ searchParams }: PageProps<"/menu">) {
 ```
 
 - `PageProps<"/menu">`는 Next.js가 주소마다 만들어 주는 타입이라 import하지 않아요. `searchParams`는 `{ q: "라", sort: "price-asc" }` 같은 객체를 담은 Promise예요. 값은 `"라"` 같은 글자, `?q=라&q=모`처럼 두 번 오면 `["라", "모"]` 배열, 없으면 `undefined`예요. 그래서 글자일 때만 검색어로 써요. `?q=라&q=모`로 열면 검색어가 빈 글자가 되어 넷이 다 나와요.
-- `sort`는 71에서 본 것처럼 원본을 바꿔요. `filter`가 만든 새 배열 `list`를 정렬하니 `getMenus()`가 준 `menus`는 그대로예요. 문구의 큰따옴표는 JSX에서 `&quot;`로 적어요.
+- `sort`는 자바스크립트 6강에서 본 것처럼 원본을 바꿔요. `filter`가 만든 새 배열 `list`를 정렬하니 `getMenus()`가 준 `menus`는 그대로예요. 문구의 큰따옴표는 JSX에서 `&quot;`로 적어요.
 
 ### 3. 입력칸과 정렬 상자가 주소를 바꾸게
 
@@ -220,7 +220,7 @@ sort=price-asc
 null
 ```
 
-`toString()`은 58에서 본 것처럼 한글을 `%`로 바꿔요. 브라우저 주소창은 다시 한글로 보여 줘요.
+`toString()`은 HTML과 CSS 5강에서 본 것처럼 한글을 `%`로 바꿔요. 브라우저 주소창은 다시 한글로 보여 줘요.
 
 두 값을 다 지운 뒤 `router.replace`에 넘기는 주소를 Node로 비교해 봐요. 가운데 줄은 `query`를 보지 않고 `${pathname}?${params.toString()}`로 붙인 경우예요.
 
@@ -292,7 +292,7 @@ curl -s -G http://localhost:3000/menu --data-urlencode "q=라" --data-urlencode 
 
 ### 5. Link로 주소 만들기
 
-다른 페이지에서 검색 결과로 바로 보내려면 96의 `Link`에 주소를 적어요. 객체로 적으면 한글을 알아서 바꿔 줘요.
+다른 페이지에서 검색 결과로 바로 보내려면 3강의 `Link`에 주소를 적어요. 객체로 적으면 한글을 알아서 바꿔 줘요.
 
 ```tsx
 // app/page.tsx 안, 오늘의 추천 아래 (className은 줄여 적었어요)
@@ -307,7 +307,7 @@ curl -s -G http://localhost:3000/menu --data-urlencode "q=라" --data-urlencode 
 
 ### 6. build 표에서 바뀐 /menu 보기
 
-`npm run build`를 쳐요. 107에서 ○ `/menu`(Revalidate `1h`, Expire `1d`)였던 줄이 ◐로 바뀌어요.
+`npm run build`를 쳐요. 14강에서 ○ `/menu`(Revalidate `1h`, Expire `1d`)였던 줄이 ◐로 바뀌어요.
 
 ```
 Route (app)                 Revalidate  Expire
@@ -320,7 +320,7 @@ Route (app)                 Revalidate  Expire
 ◐  (Partial Prerender)  prerendered as static HTML with dynamic server-streamed content
 ```
 
-손님마다 주소 뒤쪽이 다르니 메뉴 목록을 미리 만들 수 없어요. 위쪽 메뉴 막대와 `loading.tsx` 문구까지는 build 때 만들어 두고, 메뉴 목록은 요청이 올 때 만들어 이어 보내요. `npm start`로 띄워 받은 HTML에도 `메뉴를 불러오는 중이에요…`가 먼저 있고, 그 뒤 `<div hidden id="S:0">` 안에 메뉴가 와요. page는 요청마다 다시 실행되지만 `getMenus()`는 100의 `use cache`라서 파일을 다시 읽지 않아요. dev 로그에 `Cache  menus.json에서 메뉴를 읽어요`처럼 Cache 표시가 붙어요.
+손님마다 주소 뒤쪽이 다르니 메뉴 목록을 미리 만들 수 없어요. 위쪽 메뉴 막대와 `loading.tsx` 문구까지는 build 때 만들어 두고, 메뉴 목록은 요청이 올 때 만들어 이어 보내요. `npm start`로 띄워 받은 HTML에도 `메뉴를 불러오는 중이에요…`가 먼저 있고, 그 뒤 `<div hidden id="S:0">` 안에 메뉴가 와요. page는 요청마다 다시 실행되지만 `getMenus()`는 7강의 `use cache`라서 파일을 다시 읽지 않아요. dev 로그에 `Cache  menus.json에서 메뉴를 읽어요`처럼 Cache 표시가 붙어요.
 
 ### 7. 변형: 300ms 기다렸다 주소 바꾸기
 
@@ -333,7 +333,7 @@ Route (app)                 Revalidate  Expire
  GET /menu?q=%EC%95%84%EB%A9%94 200 in 42ms (next.js: 1.4ms, application-code: 41ms)
 ```
 
-입력칸만 바꿔 300ms 동안 다음 글자가 없을 때만 주소를 바꿔요. 88에서 `clearInterval`로 멈춘 것처럼 `clearTimeout`으로 앞의 예약을 지워요.
+입력칸만 바꿔 300ms 동안 다음 글자가 없을 때만 주소를 바꿔요. React 9강에서 `clearInterval`로 멈춘 것처럼 `clearTimeout`으로 앞의 예약을 지워요.
 
 ```tsx
 // components/MenuFilter.tsx 바뀐 곳만
@@ -403,26 +403,26 @@ onChange={(e) => {
 
 ```
 tools/
-  start/             108 끝 모양 next-cafe (app, components, data)
+  start/             15강 끝 모양 next-cafe (app, components, data)
                      바뀐 곳: app/menu/page.tsx(searchParams로 거르고 정렬), components/MenuFilter.tsx(새 파일)
-  root/              next.config.ts, .env.example, .gitignore (102, 103과 같아요)
+  root/              next.config.ts, .env.example, .gitignore (9강, 10강과 같아요)
   cafe-server/api/   notice.json
-  make_images.py     102의 메뉴 그림을 그려요
-  demo.js            next-cafe를 107, 108, 오류 모양으로 바꿔 가며 dev, build, start, curl, 브라우저 캡처를 받아 out/res.json, out/shots에 담아요
+  make_images.py     9강의 메뉴 그림을 그려요
+  demo.js            next-cafe를 14강, 15강, 오류 모양으로 바꿔 가며 dev, build, start, curl, 브라우저 캡처를 받아 out/res.json, out/shots에 담아요
   node/              params.mjs, emptyq.mjs, debounce.mjs (덱과 README의 Node 출력)
   gen.py             out/의 결과로 slides/를 만들어요 (base.py, slides.py, slides2.py를 써요)
 ```
 
-출력은 실제 Next.js 16.5.1, React 19.3.1, TypeScript 5.9.3, Tailwind 4.3.3을 Node.js v26.14.0에서 실행해 옮겼고, 경로는 `~/next-cafe`, 포트는 `3000`으로 바꿔 적었어요. 107 모양과 108 모양을 각각 `npm run build`, `npm start`, `npm run dev`로 띄우고 curl로 받은 HTML에서 골라 옮겼어요. 오류 메시지는 같은 프로젝트에서 `await`를 빼고, `q ?? ""`로 바꾸고, `"use client"`를 지우고, `app/menu/loading.tsx`를 지운 뒤 build와 dev로 받았어요. 타자 장면의 dev 로그는 dev 서버에 실제 Chromium을 붙여 입력칸 값을 `ㅇ`, `아`, `암`, `아메`로 100ms 간격으로 바꿔 받은 것이고, debounce 시간표는 같은 `setTimeout`, `clearTimeout` 계산을 Node로 돌린 출력이에요. 덱의 브라우저 화면(입력칸과 주소, 새 탭, 뒤로 가기 기록)도 같은 방법으로 찍은 캡처예요. 글꼴은 리눅스에 있는 나눔고딕 같은 대체 글꼴이라 수강생 화면과 조금 달라요. Google 글꼴은 build 환경에서 받을 수 없어 `NEXT_FONT_GOOGLE_MOCKED_RESPONSES`로 대신 넣었고, 화면 글자 모양 말고는 결과에 영향이 없어요.
+출력은 실제 Next.js 16.5.1, React 19.3.1, TypeScript 5.9.3, Tailwind 4.3.3을 Node.js v26.14.0에서 실행해 옮겼고, 경로는 `~/next-cafe`, 포트는 `3000`으로 바꿔 적었어요. 14강 모양과 15강 모양을 각각 `npm run build`, `npm start`, `npm run dev`로 띄우고 curl로 받은 HTML에서 골라 옮겼어요. 오류 메시지는 같은 프로젝트에서 `await`를 빼고, `q ?? ""`로 바꾸고, `"use client"`를 지우고, `app/menu/loading.tsx`를 지운 뒤 build와 dev로 받았어요. 타자 장면의 dev 로그는 dev 서버에 실제 Chromium을 붙여 입력칸 값을 `ㅇ`, `아`, `암`, `아메`로 100ms 간격으로 바꿔 받은 것이고, debounce 시간표는 같은 `setTimeout`, `clearTimeout` 계산을 Node로 돌린 출력이에요. 덱의 브라우저 화면(입력칸과 주소, 새 탭, 뒤로 가기 기록)도 같은 방법으로 찍은 캡처예요. 글꼴은 리눅스에 있는 나눔고딕 같은 대체 글꼴이라 수강생 화면과 조금 달라요. Google 글꼴은 build 환경에서 받을 수 없어 `NEXT_FONT_GOOGLE_MOCKED_RESPONSES`로 대신 넣었고, 화면 글자 모양 말고는 결과에 영향이 없어요.
 
 ```bash
-# 95의 next-cafe에 107 모양을 넣어 build, start, curl로 확인하고, 108 모양으로 바꿔 다시 해요
+# 2강의 next-cafe에 14강 모양을 넣어 build, start, curl로 확인하고, 15강 모양으로 바꿔 다시 해요
 cp -r ../107-next-http/tools/start/{app,components,data} ~/next-cafe/
 cp -r tools/start/{app,components,data} ~/next-cafe/
 cd ~/next-cafe && npm run build && npm start
 curl -s -G http://localhost:3000/menu --data-urlencode "q=라" | grep -o '<a href="/menu/[0-9]*">[^<]*</a>'
 
-# 덱 다시 만들기: demo.js는 PROJ의 app, components, data를 바꿔 가며 돌리고 끝에 108 모양으로 되돌려요
+# 덱 다시 만들기: demo.js는 PROJ의 app, components, data를 바꿔 가며 돌리고 끝에 15강 모양으로 되돌려요
 # 공지 서버(8000)를 먼저 띄우고, 다른 next-cafe 복사본과 포트로 돌려도 돼요
 PROJ=~/next-cafe PORT=3000 node tools/demo.js
 python3 tools/gen.py slides
@@ -435,6 +435,6 @@ node ../tools/build_player.js slides next-url-state-slides.html
 
 <!-- curriculum:nav -->
 
-[← 이전: 107 · Next.js 14: HTTP 요청 다시 보기와 쓰기 API](../107-next-http) · [커리큘럼](../README.md) · [다음: 109 · Next.js 16: Context에서 Zustand로 →](../109-next-zustand)
+[← 이전: Next.js 14강 · HTTP 요청과 API 만들기](../107-next-http) · [커리큘럼](../README.md) · [다음: Next.js 16강 · 전역 상태 관리 (Context, Zustand) →](../109-next-zustand)
 
 <!-- /curriculum:nav -->

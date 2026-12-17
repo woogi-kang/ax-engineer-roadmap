@@ -1,12 +1,12 @@
-# 84 · React 5: Tailwind CSS로 꾸미기
+# React 5강 · Tailwind CSS로 스타일링
 
-> 60, 61에서는 `style.css`에 규칙을 적고 HTML에 class 이름을 붙였어요. 이번에는 81에서 만든 `~/my-cafe` 프로젝트에 Tailwind CSS를 넣고, 이미 만들어 둔 클래스 이름(`p-6`, `rounded-2xl`, `text-amber-900`)을 `className`에 붙여서 모양을 내요. 이름은 외우지 않고 공식 문서, 치트시트, Tailwind Play에서 찾아 써요. 마지막에는 `App.tsx` 한 파일 안에서 우리 카페 메뉴 카드 세 장을 꾸며요.
+> HTML과 CSS 7강, 8강에서는 `style.css`에 규칙을 적고 HTML에 class 이름을 붙였어요. 이번에는 2강에서 만든 `~/my-cafe` 프로젝트에 Tailwind CSS를 넣고, 이미 만들어 둔 클래스 이름(`p-6`, `rounded-2xl`, `text-amber-900`)을 `className`에 붙여서 모양을 내요. 이름은 외우지 않고 공식 문서, 치트시트, Tailwind Play에서 찾아 써요. 마지막에는 `App.tsx` 한 파일 안에서 우리 카페 메뉴 카드 세 장을 꾸며요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/84-tailwind-css/tailwind-css-slides.html) · [PDF 받기](https://axroadmap.com/decks/84-tailwind-css/tailwind-css-slides.pdf) | [83 · React 4: TypeScript 기초, 실행하기 전에 오류 잡기](../83-ts-basics) | [85 · React 6: 컴포넌트 만들고 나누기](../85-react-components) |
+| [브라우저로 열기](https://axroadmap.com/decks/84-tailwind-css/tailwind-css-slides.html) · [PDF 받기](https://axroadmap.com/decks/84-tailwind-css/tailwind-css-slides.pdf) | [React 4강 · TypeScript 기초](../83-ts-basics) | [React 6강 · 컴포넌트 만들기](../85-react-components) |
 
 <!-- /curriculum:top -->
 
@@ -22,9 +22,9 @@
 
 ## 시작하기 전에
 
-- 81에서 만든 `~/my-cafe` 프로젝트(Vite, React, TypeScript)를 그대로 써요. VS Code로 폴더를 열고 터미널에서 `npm run dev`로 개발 서버를 켜요.
-- 82에서 본 `vite.config.ts`, `src/main.tsx`, `src/index.css`, `src/App.tsx`를 고쳐요.
-- 60의 CSS 속성(`color`, `font-size`, `font-weight`, `background-color`, `text-decoration`)과 61의 박스 모델(`padding`, `margin`, `border`, `border-radius`, `max-width`, `margin: 0 auto`)을 알면 이름이 훨씬 빨리 읽혀요.
+- 2강에서 만든 `~/my-cafe` 프로젝트(Vite, React, TypeScript)를 그대로 써요. VS Code로 폴더를 열고 터미널에서 `npm run dev`로 개발 서버를 켜요.
+- 3강에서 본 `vite.config.ts`, `src/main.tsx`, `src/index.css`, `src/App.tsx`를 고쳐요.
+- HTML과 CSS 7강의 CSS 속성(`color`, `font-size`, `font-weight`, `background-color`, `text-decoration`)과 HTML과 CSS 8강의 박스 모델(`padding`, `margin`, `border`, `border-radius`, `max-width`, `margin: 0 auto`)을 알면 이름이 훨씬 빨리 읽혀요.
 - 문서와 Play를 열 브라우저가 있으면 돼요. 공식 문서 https://tailwindcss.com/docs, 치트시트 https://tailwindcomponents.com/cheatsheet/, Tailwind Play https://play.tailwindcss.com/
 
 ## 구성
@@ -68,7 +68,7 @@ className="p-6"   →    파일 글자를 훑어 이름을 찾아요   →   .p-
 
 ### 1. Tailwind 넣기
 
-81에서 만든 `my-cafe` 폴더의 터미널에서 쳐요. 개발 서버가 켜져 있으면 `Ctrl+C`로 끄고 쳐요.
+2강에서 만든 `my-cafe` 폴더의 터미널에서 쳐요. 개발 서버가 켜져 있으면 `Ctrl+C`로 끄고 쳐요.
 
 ```bash
 npm install tailwindcss @tailwindcss/vite
@@ -152,7 +152,7 @@ export default App;
 
 ### 3. 메뉴판 완성
 
-`h1` 제목(`text-center text-4xl font-bold text-amber-900`) 아래에 위 카드를 세 번 복사하고 메뉴 이름과 가격만 아메리카노 4500원, 라떼 5000원, 모카 5500원으로 바꿔요. 긴 `className`이 세 번 반복되는 것을 확인해 두세요. 85에서 이 카드를 컴포넌트로 나눠요.
+`h1` 제목(`text-center text-4xl font-bold text-amber-900`) 아래에 위 카드를 세 번 복사하고 메뉴 이름과 가격만 아메리카노 4500원, 라떼 5000원, 모카 5500원으로 바꿔요. 긴 `className`이 세 번 반복되는 것을 확인해 두세요. 6강에서 이 카드를 컴포넌트로 나눠요.
 
 품절 카드는 `border-gray-200 bg-gray-100`으로 흐리게 하고, 위에 `<span className="rounded-full bg-red-600 px-3 py-1 text-sm font-bold text-white">품절</span>`을 붙이고, 메뉴 이름에 `text-gray-400 line-through`를 붙여요.
 
@@ -191,7 +191,7 @@ slides/
   *.html                    한 장에 한 파일 (1920×1080, 발표자 노트는 <aside>)
 tools/
   gen.py                    상수와 그리기 도구, slides.py와 tail.py를 실행
-  base.py                   편집기, 글자 칠하기 같은 공용 조각(74에서 가져옴)
+  base.py                   편집기, 글자 칠하기 같은 공용 조각(자바스크립트 8강에서 가져옴)
   slides.py                 장마다 내용
   tail.py                   목차와 deck.json
   scenes.js                 장마다 쓰는 App.tsx, index.css, vite.config.ts
@@ -223,6 +223,6 @@ node ../tools/export.js slides tailwind-css-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 83 · React 4: TypeScript 기초, 실행하기 전에 오류 잡기](../83-ts-basics) · [커리큘럼](../README.md) · [다음: 85 · React 6: 컴포넌트 만들고 나누기 →](../85-react-components)
+[← 이전: React 4강 · TypeScript 기초](../83-ts-basics) · [커리큘럼](../README.md) · [다음: React 6강 · 컴포넌트 만들기 →](../85-react-components)
 
 <!-- /curriculum:nav -->

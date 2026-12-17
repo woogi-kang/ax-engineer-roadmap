@@ -96,7 +96,7 @@ W("vsreturn", o, "오류를 내지 말고 -1 같은 표시 값을 돌려주면 �
 
 o = [sec("vsif")] + head(P3, "미리 물을 수 있으면 if, 해 봐야 알면 try예요")
 IFR = [("수량이 1보다 작나요?", "if로 묻고 throw", "직접 확인할 수 있어요 (67의 if, 오늘의 throw)"),
-       ("파일이 있나요?", "if (fs.existsSync(…)) 또는 try", "72에서는 if로 물었어요. try로 잡아도 돼요"),
+       ("파일이 있나요?", "if (fs.existsSync(…)) 또는 try", "7강에서는 if로 물었어요. try로 잡아도 돼요"),
        ("JSON 안이 규칙에 맞나요?", "try와 catch", "묻는 함수가 없어서 parse해 봐야 알아요"),
        ("부른 함수가 throw하나요?", "try와 catch", "함수 안에서 던진 오류는 부른 곳에서 잡아요")]
 o.append(table(96, 200, 1728, ["이럴 때", "쓰는 것", "까닭"], [[e(a), e(b), e(c)] for a, b, c in IFR], [560, 560, 608], 30, 104,
@@ -106,4 +106,4 @@ o.append(f'<div{rise(2)} style="position:absolute;left:{FX}px;top:760px;width:17
          + p(f"font-family:{MONO};font-size:34px;font-weight:700;color:{THR};white-space:nowrap", "throw") + p(f"font-size:30px;color:{INK}", "오류를 내는 쪽")
          + p(f"font-size:40px;font-weight:700;color:{GRAY}", "→")
          + p(f"font-family:{MONO};font-size:34px;font-weight:700;color:{TRY};white-space:nowrap", "try") + p(f"font-family:{MONO};font-size:34px;font-weight:700;color:{CAT};white-space:nowrap", "catch") + p(f"font-size:30px;color:{INK}", "오류를 받는 쪽") + '</div>')
-W("vsif", o, "if와 try는 언제 쓸까요? 수량처럼 내 코드가 직접 확인할 수 있으면 67의 if로 묻고, 안 되는 값이면 throw로 오류를 내요. 파일이 있는지는 72처럼 existsSync로 물어도 되고 try로 잡아도 돼요. JSON 안이 맞는지처럼 해 봐야 아는 것, 남이 만든 함수가 throw할 수 있는 것은 try와 catch로 받아요. throw는 오류를 내는 쪽, try와 catch는 받는 쪽이라고 기억해요.")
+W("vsif", o, "if와 try는 언제 쓸까요? 수량처럼 내 코드가 직접 확인할 수 있으면 2강의 if로 묻고, 안 되는 값이면 throw로 오류를 내요. 파일이 있는지는 7강처럼 existsSync로 물어도 되고 try로 잡아도 돼요. JSON 안이 맞는지처럼 해 봐야 아는 것, 남이 만든 함수가 throw할 수 있는 것은 try와 catch로 받아요. throw는 오류를 내는 쪽, try와 catch는 받는 쪽이라고 기억해요.")

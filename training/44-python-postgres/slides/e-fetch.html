@@ -11,5 +11,5 @@
 <p data-build-in="pop order 4" style="position:absolute;left:461px;top:740.5px;height:50px;padding:0 14px;border-radius:10px;background:#E4F3EA;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;font-weight:700;line-height:50px;color:#1F8A4C;white-space:nowrap">.fetchone()</p>
 <p data-build-in="rise order 4" style="position:absolute;left:698px;top:746.5px;font-size:24px;color:#4A5262;white-space:nowrap">괄호를 붙여야 실행돼요</p>
 <p data-build-in="rise order 5" style="position:absolute;left:96px;top:900px;width:1728px;font-size:28px;font-weight:700;line-height:1.45;color:#1D2330">오류 없이 이상한 글자가 찍혀서 더 찾기 어려워요. bound method가 보이면 괄호부터 봐요.</p>
-<aside>수업 코드에서 실제로 있었던 실수예요. fetchone 뒤에 괄호를 빼먹었어요. 괄호가 없으면 fetchone을 실행하지 않고, fetchone이라는 메서드 자체를 row에 담아요. 19에서 함수 이름만 적고 괄호를 안 붙였을 때와 같아요. 그래서 오류 없이 bound method Cursor.fetchone이라는 글자가 찍혀요. 결과 튜플이 아니라 메서드를 찍은 거예요. 오류가 안 나서 오히려 찾기 어려워요. 출력에 bound method가 보이면 괄호부터 확인해요. 실행 화면은 tools/demo.py로 실제 PostgreSQL 18과 psycopg 3을 실행해서 옮긴 결과예요.</aside>
+<aside>수업 코드에서 실제로 있었던 실수예요. fetchone 뒤에 괄호를 빼먹었어요. 괄호가 없으면 fetchone을 실행하지 않고, fetchone이라는 메서드 자체를 row에 담아요. 파이썬 프로그래밍 8강에서 함수 이름만 적고 괄호를 안 붙였을 때와 같아요. 그래서 오류 없이 bound method Cursor.fetchone이라는 글자가 찍혀요. 결과 튜플이 아니라 메서드를 찍은 거예요. 오류가 안 나서 오히려 찾기 어려워요. 출력에 bound method가 보이면 괄호부터 확인해요. 실행 화면은 tools/demo.py로 실제 PostgreSQL 18과 psycopg 3을 실행해서 옮긴 결과예요.</aside>
 </section>

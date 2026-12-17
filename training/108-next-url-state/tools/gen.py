@@ -1,4 +1,4 @@
-"""Generates every slide of the deck "Next.js 15: URL에 상태 두기, 검색과 searchParams" (108) and slides/deck.json.
+"""Generates every slide of the deck "URL로 검색 상태 관리하기" (Next.js 15강) and slides/deck.json.
 
 Story: 90's useState search forgets the word on reload, and the address 107 hands a friend (/menu?q=라) shows all four
 menus because the page never reads it. The big picture: the address carries the state; the server page reads it with

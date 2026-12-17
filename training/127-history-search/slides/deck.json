@@ -5,7 +5,7 @@
     "at": "2026-12-17T09:00:00Z"
   },
   "lists": "css",
-  "title": "기록 거슬러 보기",
+  "title": "변경 이력 추적하기 (log, blame)",
   "order": [
     "cover",
     "why",

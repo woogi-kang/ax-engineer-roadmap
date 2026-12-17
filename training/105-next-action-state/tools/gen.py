@@ -1,4 +1,4 @@
-"""Generates every slide of the deck "Next.js 12: useActionState로 결과와 오류 보여 주기" (105) and slides/deck.json.
+"""Generates every slide of the deck "폼 결과와 오류 표시 (useActionState)" (Next.js 12강) and slides/deck.json.
 
 Story: 104's /admin form adds a menu, then says nothing: the button gives no answer and the only sign is a new row at
 the bottom of the list. Worse, curl posts an empty name, -500 and abc past the browser's required, and they are saved.

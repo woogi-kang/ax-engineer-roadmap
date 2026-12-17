@@ -17,7 +17,7 @@
         },
         {
           "id": "w2",
-          "q": "111에서 읽기(`useQuery`), 쓰기(`useMutation`), 서버 미리 받기(`prefetchQuery`) 세 조각이 만나는 공통 지점은 무엇인가요?",
+          "q": "18강에서 읽기(`useQuery`), 쓰기(`useMutation`), 서버 미리 받기(`prefetchQuery`) 세 조각이 만나는 공통 지점은 무엇인가요?",
           "choices": [
             "같은 캐시 칸 키 `[\"orders\"]`",
             "`localStorage`의 `cart` 키",
@@ -147,7 +147,7 @@
       "questions": [
         {
           "id": "c1",
-          "q": "106의 `useOptimistic`과 TanStack Query의 `onMutate` 낙관적 업데이트를 비교할 때 가장 큰 차이는 무엇인가요?",
+          "q": "13강의 `useOptimistic`과 TanStack Query의 `onMutate` 낙관적 업데이트를 비교할 때 가장 큰 차이는 무엇인가요?",
           "choices": [
             "`useOptimistic`은 실패 시 React가 원래 `props`로 저절로 되돌리지만, `onMutate`는 `before` 값을 챙겨 두었다가 `onError`에서 `setQueryData`로 직접 되돌려요",
             "`useOptimistic`은 `PATCH` API에만 쓰고 `onMutate`는 Server Action에만 써요",

@@ -27,7 +27,7 @@ o.append(steprow(SX, 630, SW, 3, IDX, "slice(0, 3)으로 앞 세 칸만 가져�
 o.append(steprow(SX, 710, SW, 4, TEAL, "map으로 글자로 바꿔요", 4))
 o.append(tag(SX, 830, "원본 orders[0]은 그대로 라떼예요", GRAY, 5, 28, lead=False))
 o.append(caption("복사, 정렬, 자르기, 바꾸기를 점 하나로 이어 쓰면 새 배열 하나가 나와요.", 960, 5))
-W("x-top3", o, "주문 다섯 건 가운데 많이 팔린 세 메뉴를 뽑아요. 1단계는 [...orders]로 복사해요. sort가 원본을 바꾸니까 복사본에 해요. 2단계는 sort로 count가 큰 순서로 세워요. b.count - a.count라서 큰 수가 앞에 와요. 3단계는 slice(0, 3)으로 앞 세 칸만 가져오고, 4단계는 map으로 이름과 잔 수를 글자로 바꿔요. 마지막 줄에서 orders[0].name을 찍으면 원본 첫 칸은 그대로 라떼예요. 70의 map, filter 이어 쓰기에 이번 장의 sort, slice, 펼치기를 더한 모양이에요." + REAL + PRET, ("p6", "실제 상황"))
+W("x-top3", o, "주문 다섯 건 가운데 많이 팔린 세 메뉴를 뽑아요. 1단계는 [...orders]로 복사해요. sort가 원본을 바꾸니까 복사본에 해요. 2단계는 sort로 count가 큰 순서로 세워요. b.count - a.count라서 큰 수가 앞에 와요. 3단계는 slice(0, 3)으로 앞 세 칸만 가져오고, 4단계는 map으로 이름과 잔 수를 글자로 바꿔요. 마지막 줄에서 orders[0].name을 찍으면 원본 첫 칸은 그대로 라떼예요. 5강의 map, filter 이어 쓰기에 이번 장의 sort, slice, 펼치기를 더한 모양이에요." + REAL + PRET, ("p6", "실제 상황"))
 
 # ---- x-total
 o = [sec("x-total")] + head(P6, "장바구니 합계와 가장 비싼 메뉴를 구해요", GR)

@@ -1,4 +1,4 @@
-"""Generates every slide of the deck "Next.js 13: useOptimistic와 useTransition" (106) and slides/deck.json.
+"""Generates every slide of the deck "낙관적 업데이트 (useOptimistic)" (Next.js 13강) and slides/deck.json.
 
 Story: 105 left the admin list with a 품절 word nobody can press. Part 1 makes it a button that calls a Server Action in
 onClick; the action is slowed to 2 s on purpose, so the button sits still for 2.4 s, and a second click (because nothing

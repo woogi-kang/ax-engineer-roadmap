@@ -27,7 +27,7 @@
             "GitHub.com, HTTPS, No, Paste an authentication token"
           ],
           "answer": 1,
-          "explain": "github.com을 쓰니 GitHub.com, 02부터 써 온 https 주소라 HTTPS예요. git도 gh 로그인을 쓰게 Yes를 고르고, 로그인은 브라우저로 해요. SSH와 토큰 붙여 넣기는 쓰지 않아요.",
+          "explain": "github.com을 쓰니 GitHub.com, 2강부터 써 온 https 주소라 HTTPS예요. git도 gh 로그인을 쓰게 Yes를 고르고, 로그인은 브라우저로 해요. SSH와 토큰 붙여 넣기는 쓰지 않아요.",
           "page": 11
         },
         {
@@ -51,7 +51,7 @@
       "questions": [
         {
           "id": "c1",
-          "q": "06의 `git clone https://github.com/kim/team-intro.git`과 같은 일을 하는 gh 명령은 무엇인가요?",
+          "q": "6강의 `git clone https://github.com/kim/team-intro.git`과 같은 일을 하는 gh 명령은 무엇인가요?",
           "choices": [
             "`gh repo clone https://github.com/kim/team-intro.git`",
             "`gh clone team-intro`",

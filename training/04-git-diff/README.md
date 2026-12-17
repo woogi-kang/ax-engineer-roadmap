@@ -1,12 +1,12 @@
-# 04 · Git diff로 확인하기
+# 터미널과 Git 4강 · 변경 내용 비교하기 (diff)
 
-> 02의 네 칸 그림에서 diff가 어느 두 칸을 비교하는지 봐요. add 전, commit 전, merge 전에 무엇이 바뀌는지 확인하는 습관을 만들어요. 03에서 쓰던 `hello-git` 저장소와 `login.md`를 그대로 써요.
+> 2강의 네 칸 그림에서 diff가 어느 두 칸을 비교하는지 봐요. add 전, commit 전, merge 전에 무엇이 바뀌는지 확인하는 습관을 만들어요. 3강에서 쓰던 `hello-git` 저장소와 `login.md`를 그대로 써요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/04-git-diff/git-diff-slides.html) · [PDF 받기](https://axroadmap.com/decks/04-git-diff/git-diff-slides.pdf) | [03 · Git 브랜치와 협업](../03-git-branch) | [05 · VS Code Git Graph로 기록 보기](../05-git-graph) |
+| [브라우저로 열기](https://axroadmap.com/decks/04-git-diff/git-diff-slides.html) · [PDF 받기](https://axroadmap.com/decks/04-git-diff/git-diff-slides.pdf) | [터미널과 Git 3강 · 브랜치 만들고 합치기](../03-git-branch) | [터미널과 Git 5강 · 커밋 기록 한눈에 보기](../05-git-graph) |
 
 <!-- /curriculum:top -->
 
@@ -194,6 +194,6 @@ node ../tools/export.js slides git-diff-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 03 · Git 브랜치와 협업](../03-git-branch) · [커리큘럼](../README.md) · [다음: 05 · VS Code Git Graph로 기록 보기 →](../05-git-graph)
+[← 이전: 터미널과 Git 3강 · 브랜치 만들고 합치기](../03-git-branch) · [커리큘럼](../README.md) · [다음: 터미널과 Git 5강 · 커밋 기록 한눈에 보기 →](../05-git-graph)
 
 <!-- /curriculum:nav -->

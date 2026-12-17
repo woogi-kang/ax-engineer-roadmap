@@ -1,12 +1,12 @@
-# 74 · JS 9: DOM으로 화면 바꾸기
+# 자바스크립트 8강 · DOM 조작
 
-> 66부터 72까지는 `node main.js`로 터미널에 값을 찍었어요. 이번에는 같은 JS를 브라우저에서 HTML과 같이 돌려서, 태그를 찾아 글자와 모양을 바꾸고 새 태그를 만들어 붙여요. 54~59의 HTML, 60의 `style.css`, 70의 메뉴 배열을 이어서 써서 우리 카페 메뉴판 페이지를 완성해요.
+> 1강부터 7강까지는 `node main.js`로 터미널에 값을 찍었어요. 이번에는 같은 JS를 브라우저에서 HTML과 같이 돌려서, 태그를 찾아 글자와 모양을 바꾸고 새 태그를 만들어 붙여요. HTML과 CSS 1강~6강의 HTML, HTML과 CSS 7강의 `style.css`, 5강의 메뉴 배열을 이어서 써서 우리 카페 메뉴판 페이지를 완성해요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/74-js-dom/js-dom-slides.html) · [PDF 받기](https://axroadmap.com/decks/74-js-dom/js-dom-slides.pdf) | [72 · JS 7: JSON으로 데이터 저장하고 주고받기](../72-js-json) | [75 · JS 10: 이벤트로 버튼에 반응하기](../75-js-events) |
+| [브라우저로 열기](https://axroadmap.com/decks/74-js-dom/js-dom-slides.html) · [PDF 받기](https://axroadmap.com/decks/74-js-dom/js-dom-slides.pdf) | [자바스크립트 7강 · JSON 다루기](../72-js-json) | [자바스크립트 9강 · 이벤트 처리](../75-js-events) |
 
 <!-- /curriculum:top -->
 
@@ -18,14 +18,14 @@
 - `textContent`로 태그 안의 글자를 읽고 바꿀 수 있어요.
 - `classList.add`, `classList.remove`로 CSS class를 붙이고 뗄 수 있어요.
 - `document.createElement`로 새 태그를 만들고 `append`로 붙일 수 있어요.
-- 70의 메뉴 배열을 `for...of`로 돌며 메뉴판 목록을 그릴 수 있어요.
+- 5강의 메뉴 배열을 `for...of`로 돌며 메뉴판 목록을 그릴 수 있어요.
 - F12 개발자 도구의 Console과 Elements 탭으로 결과와 오류를 확인할 수 있어요.
 
 ## 시작하기 전에
 
-- 54의 VS Code 확장 Live Preview와 Prettier, 저장할 때 정리 설정을 그대로 써요. 54에서 만든 `launch.json`(F5로 Chrome 창 열기)도 필요할 때 써요.
-- 실습 폴더는 새로 만드는 `~/js-web`이에요. 66의 `~/js-basics`와 따로 둬요.
-- 60의 CSS 선택자(태그, `.class`, `#id`), 67의 `if`, 68의 `for`, 70의 객체와 배열, `filter`를 이어서 써요.
+- HTML과 CSS 1강의 VS Code 확장 Live Preview와 Prettier, 저장할 때 정리 설정을 그대로 써요. HTML과 CSS 1강에서 만든 `launch.json`(F5로 Chrome 창 열기)도 필요할 때 써요.
+- 실습 폴더는 새로 만드는 `~/js-web`이에요. 1강의 `~/js-basics`와 따로 둬요.
+- HTML과 CSS 7강의 CSS 선택자(태그, `.class`, `#id`), 2강의 `if`, 3강의 `for`, 5강의 객체와 배열, `filter`를 이어서 써요.
 - 개발자 도구는 F12(Mac `Cmd+Option+I`)로 열어요.
 
 ## 구성
@@ -50,10 +50,10 @@ main.js    ──찾고, 바꾸고, 붙여요──▶ DOM
 ```
 
 - 브라우저는 `index.html`을 위에서부터 읽어서 태그마다 칸(요소)을 만들고 나무 모양으로 이어 둬요. 이 나무가 DOM이고, JS에서는 `document`로 꺼내요.
-- DOM은 Document Object Model의 줄임말이에요. 태그 하나하나를 70의 객체처럼 점(`.`)으로 다뤄요.
+- DOM은 Document Object Model의 줄임말이에요. 태그 하나하나를 5강의 객체처럼 점(`.`)으로 다뤄요.
 - `node`로 돌리면 화면도 HTML도 없어서 `document`가 없어요. DOM을 바꾸는 코드는 브라우저에서 돌려요.
 - JS가 바꾸는 것은 브라우저 안의 DOM이에요. `index.html` 파일은 그대로라서 새로고침하면 처음부터 다시 돌아요.
-- `querySelector`에는 60의 CSS 선택자를 그대로 넣어요. 태그는 이름만, class는 점, id는 `#`이에요. 여럿이면 첫 번째 하나, 없으면 `null`이에요.
+- `querySelector`에는 HTML과 CSS 7강의 CSS 선택자를 그대로 넣어요. 태그는 이름만, class는 점, id는 `#`이에요. 여럿이면 첫 번째 하나, 없으면 `null`이에요.
 - `script` 태그는 `body` 맨 끝에 둬요. 위의 태그를 브라우저가 다 읽은 뒤에 JS가 돌아요.
 
 ## 실습
@@ -97,7 +97,7 @@ body {
 }
 ```
 
-3. `index.html`을 열고 Show Preview를 눌러요. 개발자 도구가 필요하면 미리보기 메뉴의 Open in Browser나 54의 F5로 브라우저를 열고 F12를 눌러요.
+3. `index.html`을 열고 Show Preview를 눌러요. 개발자 도구가 필요하면 미리보기 메뉴의 Open in Browser나 HTML과 CSS 1강의 F5로 브라우저를 열고 F12를 눌러요.
 
 4. `main.js`에 메뉴판 코드를 적고 저장해요. Live Preview가 페이지를 다시 불러요.
 
@@ -197,7 +197,7 @@ js-dom-slides.pdf  슬라이드 PDF
 
 - 브라우저 화면은 Playwright Chromium(한국어 설정)으로 실제로 찍었고, Console과 Elements 칸은 DevTools 프로토콜로 받은 실제 값을 그렸어요. 리눅스 글꼴이라 수강생 화면과 모양이 조금 다를 수 있어요.
 - `document is not defined` 출력은 Node.js v22.23.5로 `node main.js`를 실제로 실행해서 옮겼어요.
-- querySelectorAll, innerHTML, style, value, `classList.toggle`, `addEventListener`(75)는 74에서 다루지 않아요.
+- querySelectorAll, innerHTML, style, value, `classList.toggle`, `addEventListener`(9강)는 이 강의에서 다루지 않아요.
 
 ```bash
 python3 tools/pages.py && node tools/demo.js
@@ -214,6 +214,6 @@ node ../tools/export.js slides js-dom-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 72 · JS 7: JSON으로 데이터 저장하고 주고받기](../72-js-json) · [커리큘럼](../README.md) · [다음: 75 · JS 10: 이벤트로 버튼에 반응하기 →](../75-js-events)
+[← 이전: 자바스크립트 7강 · JSON 다루기](../72-js-json) · [커리큘럼](../README.md) · [다음: 자바스크립트 9강 · 이벤트 처리 →](../75-js-events)
 
 <!-- /curriculum:nav -->

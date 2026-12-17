@@ -5,7 +5,7 @@
     "at": "2026-11-04T03:00:00Z"
   },
   "lists": "css",
-  "title": "정렬과 sorted, max, min 제대로 쓰기",
+  "title": "정렬 (sorted, max, min)",
   "order": [
     "cover",
     "toc",

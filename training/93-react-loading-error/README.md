@@ -1,12 +1,12 @@
-# 93 · React 14: 서버 데이터의 loading과 error 다루기
+# React 14강 · 로딩과 오류 상태 처리
 
-> 92에서는 `useEffect` 안에서 `fetch`와 `async`/`await`로 파이썬 서버의 `api/menus.json`을 받아 왔어요. 서버가 빠르고 멀쩡할 때만 잘 돌아가요. 서버가 느리면 메뉴가 올 때까지 "찾는 메뉴가 없어요"가 뜨고, 서버가 꺼져 있으면 아무 안내 없이 같은 화면이 남아요. 이번에는 `loading`과 `error` state를 더하고, 76에서 배운 `try` `catch` `finally`를 `fetch`에 붙여 불러오는 중, 실패, 성공 세 화면을 나눠 보여 줘요. 수업에서 `try`와 `catch`를 `async` 함수 밖에 두었더니 오류가 잡히지 않았던 일도 시간 순서로 풀어요. 실습은 81에서 만든 `~/my-cafe`를 이어서 고쳐요.
+> 13강에서는 `useEffect` 안에서 `fetch`와 `async`/`await`로 파이썬 서버의 `api/menus.json`을 받아 왔어요. 서버가 빠르고 멀쩡할 때만 잘 돌아가요. 서버가 느리면 메뉴가 올 때까지 "찾는 메뉴가 없어요"가 뜨고, 서버가 꺼져 있으면 아무 안내 없이 같은 화면이 남아요. 이번에는 `loading`과 `error` state를 더하고, 자바스크립트 10강에서 배운 `try` `catch` `finally`를 `fetch`에 붙여 불러오는 중, 실패, 성공 세 화면을 나눠 보여 줘요. 수업에서 `try`와 `catch`를 `async` 함수 밖에 두었더니 오류가 잡히지 않았던 일도 시간 순서로 풀어요. 실습은 2강에서 만든 `~/my-cafe`를 이어서 고쳐요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/93-react-loading-error/react-loading-error-slides.html) · [PDF 받기](https://axroadmap.com/decks/93-react-loading-error/react-loading-error-slides.pdf) | [92 · React 13: 서버에서 메뉴 불러오기](../92-react-fetch) | [94 · Next.js 1: 왜 Next.js인가](../94-why-nextjs) |
+| [브라우저로 열기](https://axroadmap.com/decks/93-react-loading-error/react-loading-error-slides.html) · [PDF 받기](https://axroadmap.com/decks/93-react-loading-error/react-loading-error-slides.pdf) | [React 13강 · 서버에서 데이터 불러오기](../92-react-fetch) | [Next.js 1강 · Next.js 소개](../94-why-nextjs) |
 
 <!-- /curriculum:top -->
 
@@ -23,10 +23,10 @@
 
 ## 시작하기 전에
 
-- 81의 `~/my-cafe`(Vite, React, TypeScript)와 84의 Tailwind 설정을 그대로 써요. VS Code에서 `my-cafe` 폴더를 열고 `npm run dev`를 켜 둔 채 `http://localhost:5173`을 봐요.
-- 92에서 만든 파이썬 서버(`python3 -m http.server 8000`)와 `api/menus.json`, Vite의 `server.proxy`(`/api`를 `http://localhost:8000`으로)가 있어야 해요. 서버를 껐다 켜는 장면이 나와요.
-- 88의 `useState` `useEffect`, 92의 `fetch`와 `async`/`await`, 76의 `try` `catch` `finally`, 70의 `filter`, 77의 펼치기를 배운 것으로 써요.
-- 이 챕터는 92 다음이에요. 92의 `MenuList`가 `useEffect` 안에서 `loadMenus` 함수를 만들어 부르는 모양에서 시작해요.
+- 2강의 `~/my-cafe`(Vite, React, TypeScript)와 5강의 Tailwind 설정을 그대로 써요. VS Code에서 `my-cafe` 폴더를 열고 `npm run dev`를 켜 둔 채 `http://localhost:5173`을 봐요.
+- 13강에서 만든 파이썬 서버(`python3 -m http.server 8000`)와 `api/menus.json`, Vite의 `server.proxy`(`/api`를 `http://localhost:8000`으로)가 있어야 해요. 서버를 껐다 켜는 장면이 나와요.
+- 9강의 `useState` `useEffect`, 13강의 `fetch`와 `async`/`await`, 자바스크립트 10강의 `try` `catch` `finally`, 자바스크립트 5강의 `filter`, 자바스크립트 11강의 펼치기를 배운 것으로 써요.
+- 이 챕터는 13강 다음이에요. 13강의 `MenuList`가 `useEffect` 안에서 `loadMenus` 함수를 만들어 부르는 모양에서 시작해요.
 - 파일은 저장할 때 Prettier가 정리해요(큰따옴표와 세미콜론).
 - 다루지 않아요: axios, React Query, 백엔드 쪽 CORS 설정, debounce.
 
@@ -37,7 +37,7 @@
 | 들어가기 | 1~2 | 표지, 순서 |
 | 1 · 왜 필요한가 | 3~5 | 서버가 느리면 3초 동안 "찾는 메뉴가 없어요", 서버가 꺼지면 같은 화면이 계속, 요청 하나의 세 상태 |
 | 2 · loading state | 6~8 | `loading`을 `true`로 시작해 안내 글 그리기, 답을 받은 뒤 `setLoading(false)`, 서버가 꺼지면 계속 불러오는 중 |
-| 3 · try / catch / finally | 9~14 | 76의 모양 다시 보기, `loadMenus` 안에 세 블록, 성공과 실패가 갈라지는 길, `res.ok` 확인 뒤 `throw`, `error` 글 그리기, `finally`에 `loading` 끄기 |
+| 3 · try / catch / finally | 9~14 | 자바스크립트 10강의 모양 다시 보기, `loadMenus` 안에 세 블록, 성공과 실패가 갈라지는 길, `res.ok` 확인 뒤 `throw`, `error` 글 그리기, `finally`에 `loading` 끄기 |
 | 4 · 수업에서 막혔던 곳 | 15~21 | `try`가 `loadMenus();`만 부르면 `catch`가 안 불리는 것, Console 번호로 순서 보기, 시간 순서 그림 두 장(옮기기 전과 뒤), `await`가 있어야 `try`가 열려 있는 것, 함수 안으로 옮기기, `useEffect(async ...)` |
 | 5 · 오류와 함정 | 22~23 | `catch`에서 `setError`를 빼면 "없어요"로 보이는 것, 다시 시도 때 `error`를 안 비운 것 |
 | 6 · 실제 상황 | 24~27 | `tryCount`로 다시 시도 버튼, 서버를 끄고 켜며 세 화면 확인, `loading`과 `error` 값에 따른 화면, 서버 끄기와 주소 틀리기와 느린 서버로 직접 확인하기 |
@@ -77,7 +77,7 @@ useEffect(() => {
 
 ## 실습
 
-92의 `MenuList.tsx`를 이어서 고쳐요. 파이썬 서버를 켠 터미널과 `npm run dev`를 켠 터미널을 따로 둬요.
+13강의 `MenuList.tsx`를 이어서 고쳐요. 파이썬 서버를 켠 터미널과 `npm run dev`를 켠 터미널을 따로 둬요.
 
 ```bash
 cd ~/cafe-server
@@ -138,7 +138,7 @@ react-loading-error-slides.pdf    슬라이드 PDF
 
 - 화면 캡처, Console, VS Code 빨간 밑줄 메시지는 `demo.js`가 실제로 실행한 값이에요. Node.js v26.14.0, Vite 8.4.2, React 19.3.1, TypeScript 7.0.2, Tailwind CSS 4.3.5, Prettier 3.8.1, 리눅스의 Chromium을 썼어요. 글꼴이 수강생 화면과 다를 수 있어요.
 - 서버가 느린 화면은 서버 대신 Playwright가 요청을 3초 늦춰 찍었어요. 개발 중 `StrictMode`가 effect를 두 번 실행해서 Console 줄이 두 번씩 찍히지만, 슬라이드에는 한 번씩만 옮겼어요.
-- 이 덱은 92의 끝 모양(`useEffect` 안의 `async function loadMenus`와 `/api/menus.json`, Vite proxy)을 이어 써요. 92의 코드가 바뀌면 `tools/pages.py`의 `base92` 단계를 같이 고쳐요.
+- 이 덱은 13강의 끝 모양(`useEffect` 안의 `async function loadMenus`와 `/api/menus.json`, Vite proxy)을 이어 써요. 13강의 코드가 바뀌면 `tools/pages.py`의 `base92` 단계를 같이 고쳐요.
 
 ```bash
 python3 tools/pages.py
@@ -156,6 +156,6 @@ node ../tools/export.js slides react-loading-error-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 92 · React 13: 서버에서 메뉴 불러오기](../92-react-fetch) · [커리큘럼](../README.md) · [다음: 94 · Next.js 1: 왜 Next.js인가 →](../94-why-nextjs)
+[← 이전: React 13강 · 서버에서 데이터 불러오기](../92-react-fetch) · [커리큘럼](../README.md) · [다음: Next.js 1강 · Next.js 소개 →](../94-why-nextjs)
 
 <!-- /curriculum:nav -->

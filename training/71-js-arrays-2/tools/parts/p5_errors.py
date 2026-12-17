@@ -83,7 +83,7 @@ o.append(note(RX, con.ly(ER, 0) - 6, 504, "4번 줄: undefined에서 price를 �
 o.append(f'<div{rise(3)} style="position:absolute;left:{RX}px;top:{con.ly(ER, 5):.0f}px;width:504px">'
          + p(f"font-size:28px;font-weight:700;color:{INK}", "고치기")
          + p(f"font-family:{MONO};font-size:26px;font-weight:700;color:{GR};margin-top:8px;white-space:pre", "if (hit) {\n  console.log(hit.price);\n}") + '</div>')
-W("e-find", o, "find는 조건에 맞는 칸을 못 찾으면 오류 대신 undefined를 돌려줘요. 그걸 모르고 바로 hit.price처럼 꺼내면 undefined에서 price를 읽을 수 없다는 TypeError가 나요. 67에서 배운 것처럼 undefined는 거짓으로 보니, if 안에서 hit을 먼저 물어보면 찾았을 때만 꺼내요. 70에서 본 없는 키 오류와 같은 모양이에요. 터미널 아래쪽 회색 줄은 Node 안쪽 이야기라서 한 줄만 남기고 접었어요." + REAL + PRET)
+W("e-find", o, "find는 조건에 맞는 칸을 못 찾으면 오류 대신 undefined를 돌려줘요. 그걸 모르고 바로 hit.price처럼 꺼내면 undefined에서 price를 읽을 수 없다는 TypeError가 나요. 2강에서 배운 것처럼 undefined는 거짓으로 보니, if 안에서 hit을 먼저 물어보면 찾았을 때만 꺼내요. 5강에서 본 없는 키 오류와 같은 모양이에요. 터미널 아래쪽 회색 줄은 Node 안쪽 이야기라서 한 줄만 남기고 접었어요." + REAL + PRET)
 
 # ---- e-sortfn
 o = [sec("e-sortfn")] + head(P5, "sort에 중괄호를 쓰면 return을 꼭 적어요", RED)
@@ -101,4 +101,4 @@ o.append(p(f"position:absolute;left:1000px;top:{ed.top + ed.h + 160}px;font-size
 fx = Ed(1000, ed.top + ed.h + 210, 824, ["prices.sort((a, b) => a - b);"], fs=30, attrs=rise(4), h=54 + 36 + 30 * 1.5 + 20)
 o.append(fx.html())
 o.append(fx.under(5, 0, "prices.sort((a, b) => ", "a - b", GR, 6))
-W("e-sortfn", o, "sort의 비교 함수도 map처럼 중괄호를 열면 return을 직접 적어야 해요. 2번 줄은 a - b를 계산만 하고 아무것도 돌려주지 않아서, sort는 모든 비교를 같다고 봐요. 그래서 순서가 하나도 안 바뀌고 오류도 안 나요. 70에서 본 map의 return 빼먹기와 같아요. 한 줄로 쓰면 return이 저절로 붙으니 비교 함수는 한 줄로 쓰는 게 안전해요." + REAL + PRET)
+W("e-sortfn", o, "sort의 비교 함수도 map처럼 중괄호를 열면 return을 직접 적어야 해요. 2번 줄은 a - b를 계산만 하고 아무것도 돌려주지 않아서, sort는 모든 비교를 같다고 봐요. 그래서 순서가 하나도 안 바뀌고 오류도 안 나요. 5강에서 본 map의 return 빼먹기와 같아요. 한 줄로 쓰면 return이 저절로 붙으니 비교 함수는 한 줄로 쓰는 게 안전해요." + REAL + PRET)

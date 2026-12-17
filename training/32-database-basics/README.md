@@ -1,12 +1,12 @@
-# 32 · 데이터베이스 기초 (표, 타입, 기본 키, SQL 맛보기)
+# Docker와 데이터베이스 4강 · 데이터베이스 기초
 
-> 지금까지 주문은 파이썬 리스트와 딕셔너리에 담았어요. 프로그램을 끄면 그 값도 같이 사라져요. 이번에는 데이터를 오래 담아 두는 데이터베이스를 보고, 표, 행, 열, 타입, 기본 키 같은 낱말을 익혀요. 그다음 SQL 네 문장으로 표를 만들고 넣고 꺼내는 화면을 MySQL과 PostgreSQL에서 나란히 읽어요. 서버를 직접 켜고 쳐 보는 건 33(MySQL)과 34(PostgreSQL)에서 해요.
+> 지금까지 주문은 파이썬 리스트와 딕셔너리에 담았어요. 프로그램을 끄면 그 값도 같이 사라져요. 이번에는 데이터를 오래 담아 두는 데이터베이스를 보고, 표, 행, 열, 타입, 기본 키 같은 낱말을 익혀요. 그다음 SQL 네 문장으로 표를 만들고 넣고 꺼내는 화면을 MySQL과 PostgreSQL에서 나란히 읽어요. 서버를 직접 켜고 쳐 보는 건 5강(MySQL)과 6강(PostgreSQL)에서 해요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/32-database-basics/database-basics-slides.html) · [PDF 받기](https://axroadmap.com/decks/32-database-basics/database-basics-slides.pdf) | [31 · nginx 기초 (웹 서버와 리버스 프록시)](../31-nginx-basics) | [33 · Docker 3 (MySQL 컨테이너)](../33-docker-mysql) |
+| [브라우저로 열기](https://axroadmap.com/decks/32-database-basics/database-basics-slides.html) · [PDF 받기](https://axroadmap.com/decks/32-database-basics/database-basics-slides.pdf) | [Docker와 데이터베이스 3강 · 웹 서버와 리버스 프록시 (nginx)](../31-nginx-basics) | [Docker와 데이터베이스 5강 · MySQL 컨테이너 실행하기](../33-docker-mysql) |
 
 <!-- /curriculum:top -->
 
@@ -23,12 +23,12 @@
 
 ## 시작하기 전에
 
-| 할 일 | 챕터 |
+| 할 일 | 강의 |
 | --- | :---: |
-| 리스트에 `append`로 담고 `print`로 보기 | 13 |
-| 딕셔너리와 딕셔너리 리스트 | 15 |
-| `if`로 고르기, 리스트 컴프리헨션 | 17, 23 |
-| Docker로 서버 프로그램(nginx)을 켜 본 경험 | 29~31 |
+| 리스트에 `append`로 담고 `print`로 보기 | 파이썬 프로그래밍 2강 |
+| 딕셔너리와 딕셔너리 리스트 | 파이썬 프로그래밍 4강 |
+| `if`로 고르기, 리스트 컴프리헨션 | 파이썬 프로그래밍 6강, 12강 |
+| Docker로 서버 프로그램(nginx)을 켜 본 경험 | 1강~3강 |
 
 이 챕터는 설치하거나 칠 것이 없어요. 슬라이드의 터미널 화면을 읽으면서 따라가요.
 
@@ -73,7 +73,7 @@
 - 타입: 열마다 담을 값의 종류를 미리 정해요. `INT`는 정수(파이썬 `int`), `VARCHAR(20)`은 20자까지의 글자(파이썬 `str`)예요.
 - 기본 키(Primary Key): 행마다 겹치지 않는 번호예요. 다른 행과 겹치면 안 되고, 비워 둘 수 없어요. 카페 진동벨 번호와 같아요.
 
-15의 딕셔너리 리스트와 같은 모양이에요. 딕셔너리 하나가 행이고, 키가 열이에요. 다른 점은 표의 모든 행이 같은 열을 가진다는 것이에요.
+파이썬 프로그래밍 4강의 딕셔너리 리스트와 같은 모양이에요. 딕셔너리 하나가 행이고, 키가 열이에요. 다른 점은 표의 모든 행이 같은 열을 가진다는 것이에요.
 
 ### 서버 안의 구조
 
@@ -134,7 +134,7 @@ SELECT * FROM orders WHERE id = 2;
 
 ## 실습
 
-이 챕터는 종이와 연필로 해요. 서버를 켜고 직접 치는 실습은 33(MySQL)과 34(PostgreSQL)에서 해요.
+이 챕터는 종이와 연필로 해요. 서버를 켜고 직접 치는 실습은 5강(MySQL)과 6강(PostgreSQL)에서 해요.
 
 1. 카페 회원을 담을 `members` 표를 설계해요. 회원 번호, 이름, 적립 도장 수를 담아요. 열 이름, 타입, 기본 키를 정해서 아래 빈칸을 채워요.
 
@@ -233,7 +233,7 @@ node ../tools/export.js slides database-basics-slides.pdf
 
 출력은 Docker 29.9.2에서 `mysql:8.4`(MySQL 8.4.13)와 `postgres:18`(PostgreSQL 18.6) 이미지로 실행한 결과예요. 실행 시간(`0.01 sec`)은 수강생 화면과 조금 다를 수 있어요. 3쪽의 `uv run main.py` 출력도 실제로 두 번 실행해서 옮겼어요.
 
-범위: 데이터베이스와 DBMS, 관계형과 표, 행과 열, `INT`와 `VARCHAR`, 기본 키, 서버 안의 데이터베이스와 표, SQL 네 문장(`CREATE DATABASE`, `CREATE TABLE`, `INSERT`, `SELECT`)과 `WHERE`, MySQL과 PostgreSQL의 차이를 다뤄요. 화면은 읽기만 하고, 서버 켜기와 접속은 33(MySQL), 34(PostgreSQL)에서 해요. `JOIN`, 인덱스, 트랜잭션, `UPDATE`와 `DELETE`, `AUTO_INCREMENT`와 `SERIAL` 실습, 날짜와 소수 타입, 파이썬에서 데이터베이스 연결하기는 다루지 않아요.
+범위: 데이터베이스와 DBMS, 관계형과 표, 행과 열, `INT`와 `VARCHAR`, 기본 키, 서버 안의 데이터베이스와 표, SQL 네 문장(`CREATE DATABASE`, `CREATE TABLE`, `INSERT`, `SELECT`)과 `WHERE`, MySQL과 PostgreSQL의 차이를 다뤄요. 화면은 읽기만 하고, 서버 켜기와 접속은 5강(MySQL), 6강(PostgreSQL)에서 해요. `JOIN`, 인덱스, 트랜잭션, `UPDATE`와 `DELETE`, `AUTO_INCREMENT`와 `SERIAL` 실습, 날짜와 소수 타입, 파이썬에서 데이터베이스 연결하기는 다루지 않아요.
 
 </details>
 
@@ -241,6 +241,6 @@ node ../tools/export.js slides database-basics-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 31 · nginx 기초 (웹 서버와 리버스 프록시)](../31-nginx-basics) · [커리큘럼](../README.md) · [다음: 33 · Docker 3 (MySQL 컨테이너) →](../33-docker-mysql)
+[← 이전: Docker와 데이터베이스 3강 · 웹 서버와 리버스 프록시 (nginx)](../31-nginx-basics) · [커리큘럼](../README.md) · [다음: Docker와 데이터베이스 5강 · MySQL 컨테이너 실행하기 →](../33-docker-mysql)
 
 <!-- /curriculum:nav -->

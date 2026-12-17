@@ -1,12 +1,12 @@
-# 119 · Firebase 3: Auth
+# Firebase 3강 · 로그인 (Auth)
 
-> 118까지 `/cart`는 이름 칸 하나로 주문을 받아서, 두 사람이 둘 다 민수라고 적으면 누구 주문인지 가릴 수 없어요. 주문 현황 `/orders`는 아무나 열 수 있어서 남의 주문도 다 보여요. 이번에는 Firebase Authentication으로 이메일 가입과 로그인을 붙이고, 주문을 Firestore의 `orders` 컬렉션으로 옮겨요. 로그인은 브라우저의 웹 SDK가 하고, 서버는 세션 쿠키로 누가 왔는지 확인해요. `/my-orders`는 브라우저가 웹 SDK로 읽는데, 보안 규칙이 로그인한 사람의 주문만 허락해요. 115에서 Supabase로 만든 기능을 Firebase로 다시 만들고 둘을 비교해요.
+> 2강까지 `/cart`는 이름 칸 하나로 주문을 받아서, 두 사람이 둘 다 민수라고 적으면 누구 주문인지 가릴 수 없어요. 주문 현황 `/orders`는 아무나 열 수 있어서 남의 주문도 다 보여요. 이번에는 Firebase Authentication으로 이메일 가입과 로그인을 붙이고, 주문을 Firestore의 `orders` 컬렉션으로 옮겨요. 로그인은 브라우저의 웹 SDK가 하고, 서버는 세션 쿠키로 누가 왔는지 확인해요. `/my-orders`는 브라우저가 웹 SDK로 읽는데, 보안 규칙이 로그인한 사람의 주문만 허락해요. Supabase 3강에서 Supabase로 만든 기능을 Firebase로 다시 만들고 둘을 비교해요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/119-firebase-auth/firebase-auth-slides.html) · [PDF 받기](https://axroadmap.com/decks/119-firebase-auth/firebase-auth-slides.pdf) | [118 · Firebase 2: Firestore](../118-firebase-firestore) | [120 · Firebase 4: 실시간 주문 현황](../120-firebase-realtime) |
+| [브라우저로 열기](https://axroadmap.com/decks/119-firebase-auth/firebase-auth-slides.html) · [PDF 받기](https://axroadmap.com/decks/119-firebase-auth/firebase-auth-slides.pdf) | [Firebase 2강 · Firestore 데이터베이스](../118-firebase-firestore) | [Firebase 4강 · 실시간 주문 현황 만들기](../120-firebase-realtime) |
 
 <!-- /curriculum:top -->
 
@@ -17,17 +17,17 @@
 - `signInWithEmailAndPassword`, `createUserWithEmailAndPassword`, `signInWithPopup`이 끝나면 ID 토큰을 `/api/session`에 보내고, 서버가 `createSessionCookie`로 `__session` 쿠키를 만드는 흐름을 설명할 수 있어요.
 - 서버 코드가 `getUser()`의 `verifySessionCookie(value, true)` 하나로 사람을 확인하고, 주문의 `userId`를 폼이 아니라 세션에서 꺼내는 까닭을 말할 수 있어요.
 - `orders` 규칙의 `request.auth.uid == resource.data.userId`와 쿼리의 `where("userId", "==", user.uid)`를 짝지어 쓰고, `where`를 빼면 `permission-denied`가 나는 까닭을 설명할 수 있어요.
-- 115의 `getClaims`와 서버 쪽 `where user_id = $1`, 119의 세션 쿠키와 보안 규칙을 나란히 놓고 비교할 수 있어요.
+- Supabase 3강의 `getClaims`와 서버 쪽 `where user_id = $1`, 3강의 세션 쿠키와 보안 규칙을 나란히 놓고 비교할 수 있어요.
 
 ## 시작하기 전에
 
-- 118의 끝 상태를 써요. `~/next-cafe`에 웹 SDK(`firebase`), Admin SDK(`firebase-admin`), `lib/firebase/client.ts`, `lib/firebase/admin.ts`, `menus` 컬렉션, `firestore.rules`, `firebase.json`이 있어요. 주문은 아직 `data/orders.json`에 있어요.
+- 2강의 끝 상태를 써요. `~/next-cafe`에 웹 SDK(`firebase`), Admin SDK(`firebase-admin`), `lib/firebase/client.ts`, `lib/firebase/admin.ts`, `menus` 컬렉션, `firestore.rules`, `firebase.json`이 있어요. 주문은 아직 `data/orders.json`에 있어요.
 - 새로 설치할 패키지는 없어요. 로그인은 이미 설치한 `firebase`의 `firebase/auth`, 서버 쪽은 `firebase-admin`의 `firebase-admin/auth`를 써요.
-- Firebase Emulator Suite를 117, 118처럼 켜요. 프로젝트 ID는 `demo-next-cafe`예요. 에뮬레이터를 새로 켰으면 118의 `scripts/seed-menus.mjs`로 메뉴를 다시 넣어요.
-- 104의 Server Action, 105의 useActionState, 107의 `/api/orders`와 Route Handler, 115의 `proxy.ts`와 내 주문을 배운 것으로 써요.
+- Firebase Emulator Suite를 1강, 2강처럼 켜요. 프로젝트 ID는 `demo-next-cafe`예요. 에뮬레이터를 새로 켰으면 2강의 `scripts/seed-menus.mjs`로 메뉴를 다시 넣어요.
+- Next.js 11강의 Server Action, Next.js 12강의 useActionState, Next.js 14강의 `/api/orders`와 Route Handler, Supabase 3강의 `proxy.ts`와 내 주문을 배운 것으로 써요.
 - 예시 계정은 `a@example.com`과 `b@example.com`이에요. 비밀번호는 6자 이상 아무 값이나 넣어요.
 - 슬라이드의 출력과 화면은 모두 에뮬레이터에 붙인 앱에서 받았어요. 실제 Google 계정이 있어야 찍을 수 있는 콘솔 화면 두 장은 자리만 두었어요.
-- 다루지 않아요: 이메일 인증 메일, 비밀번호 재설정, `/admin`과 `/admin/orders`의 관리자 권한, 커스텀 클레임, App Check, 실시간 주문 현황(120).
+- 다루지 않아요: 이메일 인증 메일, 비밀번호 재설정, `/admin`과 `/admin/orders`의 관리자 권한, 커스텀 클레임, App Check, 실시간 주문 현황(4강).
 
 ## 구성
 
@@ -37,7 +37,7 @@
 | 1 · 왜 필요한가 | 3~5 | 이름 칸 하나로 받은 주문(둘 다 민수), 로그인 흐름 큰 그림(웹 SDK, Next 서버, Firebase Auth), 로그인 상태가 두 곳(IndexedDB와 `__session` 쿠키) |
 | 2 · 가장 작은 예제 | 6~12 | 콘솔 Sign-in method와 Auth 에뮬레이터, `client.ts`·`admin.ts`·`.env.example`, `LoginForm`의 세 버튼, `finish`와 `/api/session`, `lib/auth.ts`의 `getUser`, `proxy.ts`, a로 가입하고 에뮬레이터 UI에서 보기 |
 | 3 · 하나씩 보기 | 13~20 | `__session` 쿠키와 claims, `AuthNav`와 로그아웃, 주문 폼에서 이름 칸 지우기, `placeOrder`의 `getUser`, `data/orders.ts`와 Firestore의 1번 주문, `orders` 규칙, `MyOrders`의 쿼리, a와 b로 확인 |
-| 4 · 115와 비교 | 21~22 | Supabase와 Firebase 한 표, Firestore 규칙과 RLS 정책 |
+| 4 · Supabase 3강과 비교 | 21~22 | Supabase와 Firebase 한 표, Firestore 규칙과 RLS 정책 |
 | 5 · 오류와 함정 | 23~27 | `where`를 빼면 `permission-denied`, uid를 폼으로 받으면 남의 이름으로 주문, `POST /api/orders`도 쿠키 확인, `document.cookie`는 빈 글자, 에뮬레이터와 클라우드의 오류 코드 차이 |
 | 6 · 실제 상황 | 28~30 | 구글 로그인 준비(콘솔, 승인된 도메인), `revokeRefreshTokens`로 세션 끊기, 쿠키만 사라졌을 때 |
 | 정리 | 31~33 | 막힐 때 보는 표, 오늘 배운 것, 한 장 요약 |
@@ -95,7 +95,7 @@ export async function getUser(): Promise<SessionUser | null> {
 - `verifySessionCookie`의 두 번째 인자 `true`는 끊긴 세션인지도 확인하라는 뜻이에요. Firebase 문서에 따르면 요청이 한 번 더 들어가지만, `revokeRefreshTokens`로 끊은 세션과 지우거나 막은 계정을 바로 알아봐요(6파트).
 - 쿠키가 없거나, 가짜거나, 기간이 지났으면 `null`이에요. Server Action과 Route Handler는 모두 이 함수로 사람을 확인해요.
 
-115와 짝지으면 이래요.
+Supabase 3강과 짝지으면 이래요.
 
 | | 115 Supabase | 119 Firebase |
 | --- | --- | --- |
@@ -107,13 +107,13 @@ export async function getUser(): Promise<SessionUser | null> {
 
 ## 실습
 
-### 1. 118의 주문이 누구 것인지 보기
+### 1. 2강의 주문이 누구 것인지 보기
 
-118 상태에서 두 브라우저로 각자 주문하면서 이름에 둘 다 민수를 적어요. `/orders`를 열면 1번도 민수, 2번도 민수예요. 이 페이지는 아무나 열 수 있어요. 119에서는 `/orders`와 `OrderBoard`를 지우고 `/my-orders`를 만들어요.
+2강 상태에서 두 브라우저로 각자 주문하면서 이름에 둘 다 민수를 적어요. `/orders`를 열면 1번도 민수, 2번도 민수예요. 이 페이지는 아무나 열 수 있어요. 3강에서는 `/orders`와 `OrderBoard`를 지우고 `/my-orders`를 만들어요.
 
 ### 2. 로그인 방법 켜기와 에뮬레이터
 
-클라우드 프로젝트라면 Firebase 콘솔 › 보안 › Authentication › Sign-in method 탭에서 이메일/비밀번호와 Google을 각각 사용 설정하고 저장해요. 연습은 에뮬레이터로 해요. `firebase.json`의 `emulators`에는 117부터 `auth` 9099번이 있어요.
+클라우드 프로젝트라면 Firebase 콘솔 › 보안 › Authentication › Sign-in method 탭에서 이메일/비밀번호와 Google을 각각 사용 설정하고 저장해요. 연습은 에뮬레이터로 해요. `firebase.json`의 `emulators`에는 1강부터 `auth` 9099번이 있어요.
 
 ```bash
 npx firebase emulators:start --project demo-next-cafe
@@ -251,7 +251,7 @@ export async function DELETE() {
 
 ### 5. `getUser`와 `proxy.ts`
 
-`lib/auth.ts`는 핵심 개념의 코드예요. `proxy.ts`는 115처럼 프로젝트 맨 위에 둬요.
+`lib/auth.ts`는 핵심 개념의 코드예요. `proxy.ts`는 Supabase 3강처럼 프로젝트 맨 위에 둬요.
 
 ```ts
 import { NextResponse, type NextRequest } from "next/server";
@@ -353,9 +353,9 @@ export async function placeOrder(
 }
 ```
 
-로그인하지 않고 주문하기를 누르면 "로그인하고 주문해 주세요"와 "로그인하러 가기" 링크가 나와요. 107의 `POST /api/orders`에도 같은 `getUser()` 확인을 넣어요(5파트).
+로그인하지 않고 주문하기를 누르면 "로그인하고 주문해 주세요"와 "로그인하러 가기" 링크가 나와요. Next.js 14강의 `POST /api/orders`에도 같은 `getUser()` 확인을 넣어요(5파트).
 
-`data/orders.ts`는 118의 메뉴처럼 Firestore의 `orders` 컬렉션으로 옮겨요. `data/orders.json`은 지워요. 예전 주문은 옮기지 않아요. 주인이 없는 주문이라서요.
+`data/orders.ts`는 2강의 메뉴처럼 Firestore의 `orders` 컬렉션으로 옮겨요. `data/orders.json`은 지워요. 예전 주문은 옮기지 않아요. 주인이 없는 주문이라서요.
 
 ```ts
 // 메뉴처럼 문서 ID는 주문 번호를 글자로 바꾼 값이에요
@@ -450,10 +450,10 @@ HTTP/1.1 201 Created
 | 명령 | 하는 일 |
 | --- | --- |
 | `npx firebase emulators:start --project demo-next-cafe` | Firestore와 Authentication 에뮬레이터를 켜요. 규칙을 고친 뒤에도 다시 켜요 |
-| `node --env-file=.env.local scripts/seed-menus.mjs` | 에뮬레이터를 새로 켰을 때 메뉴 네 개를 다시 넣어요(118) |
+| `node --env-file=.env.local scripts/seed-menus.mjs` | 에뮬레이터를 새로 켰을 때 메뉴 네 개를 다시 넣어요(2강) |
 | `npm run dev` | `/login`에서 가입하고, `/cart`에서 주문하고, `/my-orders`에서 내 주문을 봐요 |
 | `curl -sI localhost:3000/my-orders` | 쿠키 없이 부르면 `307`과 `location: /login`이 와요 |
-| `git diff --stat f118 f119` | 118에서 바뀐 파일을 봐요 |
+| `git diff --stat f118 f119` | 2강에서 바뀐 파일을 봐요 |
 
 ## 문제 해결
 
@@ -469,7 +469,7 @@ HTTP/1.1 201 Created
 | `{"error":"로그인이 필요해요"}` (401) | `POST /api/orders`에 쿠키가 없어요 | 로그인한 브라우저에서 보내요 |
 | 로그아웃했는데 위쪽 메뉴가 로그아웃 그대로예요 | 쿠키만 지워지고 웹 SDK 로그인은 IndexedDB에 남았어요 | 로그아웃 버튼은 `signOut`과 `DELETE /api/session`을 둘 다 해요. 쿠키 기간이 지났다면 다시 로그인해요 |
 | 규칙을 고쳤는데 그대로예요 | 에뮬레이터가 켤 때 읽은 규칙을 써요 | 에뮬레이터를 껐다 켜요 |
-| ``The `credentials` option is deprecated.`` | 118과 같은 경고예요 | 그대로 둬요 |
+| ``The `credentials` option is deprecated.`` | 2강과 같은 경고예요 | 그대로 둬요 |
 
 ## 자료
 
@@ -515,9 +515,9 @@ firebase-auth-slides.pdf    슬라이드 PDF (커밋하지 않아요)
   - `e_raw_message`: `MESSAGES` 표를 빼서 Firebase의 원래 메시지를 봐요. 덱에는 쓰지 않았어요
 - 출력은 Node.js v26.14.0, Next.js 16.5.1, React 19.3.1, `firebase` ^13.5.1, `firebase-admin` ^14.7.0, `firebase-tools` 16.0.0, Java 25(에뮬레이터)에서 받았어요.
 - 다른 작업과 겹치지 않게 포트를 옮겨서 찍었어요. dev 3119, Firestore 8280, websocket 9170, Auth 9299, UI 4200, hub 4420, logging 4520이에요. `capture.sh`의 `use`가 작업 폴더의 `firebase.json`과 `client.ts`만 이 포트로 바꾸고(커밋하지 않아요), `collect.py`가 출력 글자의 포트를 수업 기준인 3000, 8080, 9150, 9099, 4000, 4400, 4500으로 바꿔 적었어요. 상태 코드와 경로는 같아요.
-- 에뮬레이터 프로젝트는 `demo-next-cafe`예요. 서비스 계정 키는 118의 연습용 키예요. 슬라이드와 이 문서에는 `-----BEGIN PRIVATE KEY-----\nMIIE…`까지만 남기고 가렸어요. 쿠키와 ID 토큰 값(`eyJ…`)은 싣지 않고 claims만 풀어서 보여 줘요. 예시 계정의 비밀번호는 `shots.js` 안에만 있고, 에뮬레이터 계정 목록에서는 `localId`와 `email`만 남겼어요.
+- 에뮬레이터 프로젝트는 `demo-next-cafe`예요. 서비스 계정 키는 2강의 연습용 키예요. 슬라이드와 이 문서에는 `-----BEGIN PRIVATE KEY-----\nMIIE…`까지만 남기고 가렸어요. 쿠키와 ID 토큰 값(`eyJ…`)은 싣지 않고 claims만 풀어서 보여 줘요. 예시 계정의 비밀번호는 `shots.js` 안에만 있고, 에뮬레이터 계정 목록에서는 `localId`와 `email`만 남겼어요.
 - 에뮬레이터는 `git checkout`으로 바뀐 규칙 파일을 놓칠 때가 있었어요. 그래서 `capture.sh`는 태그를 바꿀 때마다 에뮬레이터를 다시 켜고, 계정과 문서를 비운 뒤 메뉴를 다시 넣어요.
-- 같은 기계에서 117 작업이 `emulators:export`를 했을 때 그 요청이 이 에뮬레이터에도 닿았어요(`Received export request. Exporting data to …/r117/emulator-data`). 같은 프로젝트 ID `demo-next-cafe`라서 생긴 일로 보여요. 수업 화면에는 영향이 없었어요.
+- 같은 기계에서 1강 작업이 `emulators:export`를 했을 때 그 요청이 이 에뮬레이터에도 닿았어요(`Received export request. Exporting data to …/r117/emulator-data`). 같은 프로젝트 ID `demo-next-cafe`라서 생긴 일로 보여요. 수업 화면에는 영향이 없었어요.
 - 화면 캡처에서는 Next 개발 표시기를 숨겼어요. 이 환경은 Google Fonts에 닿지 않아 dev 로그에 글꼴 요청 실패가 찍혀요. 화면에는 영향이 없어요.
 - 23쪽 메시지(`Property userId is undefined on object. for 'list' @ L18`)는 에뮬레이터의 것이에요. 클라우드의 메시지는 확인하지 않았고, 코드 `permission-denied`만 같다고 봤어요.
 - 27쪽의 `auth/wrong-password`, `auth/user-not-found`는 에뮬레이터가 준 실제 화면이에요. 클라우드 쪽 `auth/invalid-credential`은 문서와 패키지 코드로 적었어요.
@@ -549,7 +549,7 @@ node ../tools/boxcheck.js slides
 node ../tools/playshots.js firebase-auth-slides.html /home/claude/review/119/played
 ```
 
-`capture.sh`를 돌리기 전에 112의 공지 서버(127.0.0.1:8000)가 켜져 있어야 해요. `capture.sh`는 끝나면 dev 서버와 에뮬레이터를 꺼요. 원본 출력은 `/home/claude/w/r119/captures/`에 있어요.
+`capture.sh`를 돌리기 전에 Next.js 19강의 공지 서버(127.0.0.1:8000)가 켜져 있어야 해요. `capture.sh`는 끝나면 dev 서버와 에뮬레이터를 꺼요. 원본 출력은 `/home/claude/w/r119/captures/`에 있어요.
 
 </details>
 
@@ -557,6 +557,6 @@ node ../tools/playshots.js firebase-auth-slides.html /home/claude/review/119/pla
 
 <!-- curriculum:nav -->
 
-[← 이전: 118 · Firebase 2: Firestore](../118-firebase-firestore) · [커리큘럼](../README.md) · [다음: 120 · Firebase 4: 실시간 주문 현황 →](../120-firebase-realtime)
+[← 이전: Firebase 2강 · Firestore 데이터베이스](../118-firebase-firestore) · [커리큘럼](../README.md) · [다음: Firebase 4강 · 실시간 주문 현황 만들기 →](../120-firebase-realtime)
 
 <!-- /curriculum:nav -->

@@ -1,12 +1,12 @@
-# 47 · 그래프 그리기와 연습 데이터 만들기
+# 데이터 분석 3강 · 데이터 시각화와 연습 데이터 만들기
 
-> 머신러닝 기초 수업의 두 번째 노트북 앞부분을 한 챕터로 정리했어요. matplotlib으로 선 그래프와 산점도를 그려 데이터를 눈으로 보고, NumPy 난수로 정답 규칙을 아는 오피스텔 시세 200건을 만들어 파일로 저장해요. 45, 46의 `ml-basics` 프로젝트와 pandas를 이어서 쓰고, 여기서 만든 `office.csv`로 다음 챕터에서 첫 머신러닝 모델을 만들어요.
+> 머신러닝 기초 수업의 두 번째 노트북 앞부분을 한 챕터로 정리했어요. matplotlib으로 선 그래프와 산점도를 그려 데이터를 눈으로 보고, NumPy 난수로 정답 규칙을 아는 오피스텔 시세 200건을 만들어 파일로 저장해요. 1강, 2강의 `ml-basics` 프로젝트와 pandas를 이어서 쓰고, 여기서 만든 `office.csv`로 다음 챕터에서 첫 머신러닝 모델을 만들어요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/47-plot-data/plot-data-slides.html) · [PDF 받기](https://axroadmap.com/decks/47-plot-data/plot-data-slides.pdf) | [46 · 데이터 정리하기 (타이타닉 전처리)](../46-data-cleaning) | [48 · 첫 머신러닝 모델 (선형 회귀)](../48-linear-regression) |
+| [브라우저로 열기](https://axroadmap.com/decks/47-plot-data/plot-data-slides.html) · [PDF 받기](https://axroadmap.com/decks/47-plot-data/plot-data-slides.pdf) | [데이터 분석 2강 · 데이터 전처리 (타이타닉)](../46-data-cleaning) | [머신러닝 기초 1강 · 선형 회귀](../48-linear-regression) |
 
 <!-- /curriculum:top -->
 
@@ -25,15 +25,15 @@
 
 | 할 일 | 챕터 |
 | --- | :---: |
-| `uv add`, `uv add --dev` | 09 |
-| VS Code 노트북, 커널 고르기 | 10 |
-| 리스트, `len()`, `for` | 13 |
-| `if`, `elif` | 17 |
-| `+=`로 더해서 다시 담기 | 18 |
-| `x, y = 함수()` | 19 |
-| `import 모듈 as 별명` | 28 |
-| `ml-basics` 프로젝트, 배열 계산, DataFrame, `df[(조건1) & (조건2)]` | 45 |
-| `describe()`, 한글 글꼴 셀, `ax.hist` | 46 |
+| `uv add`, `uv add --dev` | 터미널과 Git 9강 |
+| VS Code 노트북, 커널 고르기 | 터미널과 Git 10강 |
+| 리스트, `len()`, `for` | 파이썬 프로그래밍 2강 |
+| `if`, `elif` | 파이썬 프로그래밍 6강 |
+| `+=`로 더해서 다시 담기 | 파이썬 프로그래밍 7강 |
+| `x, y = 함수()` | 파이썬 프로그래밍 8강 |
+| `import 모듈 as 별명` | 파이썬 프로그래밍 17강 |
+| `ml-basics` 프로젝트, 배열 계산, DataFrame, `df[(조건1) & (조건2)]` | 1강 |
+| `describe()`, 한글 글꼴 셀, `ax.hist` | 2강 |
 
 ## 구성
 
@@ -69,7 +69,7 @@ df["a"].corr(df["b"])           special = rng.choice(200, 5, ...)
 
 ### 1. 데이터 폴더 준비
 
-45, 46의 `ml-basics` 폴더에서 쳐요. 수업에서 받은 `usa_housing.csv`를 `datasets` 폴더에 넣어요. 파일은 이 챕터의 [datasets](datasets) 폴더에도 있어요.
+1강, 2강의 `ml-basics` 폴더에서 쳐요. 수업에서 받은 `usa_housing.csv`를 `datasets` 폴더에 넣어요. 파일은 이 챕터의 [datasets](datasets) 폴더에도 있어요.
 
 ```bash
 cd ml-basics
@@ -84,7 +84,7 @@ ml-basics/
 └── pyproject.toml
 ```
 
-45, 46을 안 했다면 먼저 `uv init ml-basics`, `cd ml-basics`, `uv add numpy pandas`, `uv add --dev ipykernel`, `uv add seaborn matplotlib`을 쳐요. VS Code로 `ml-basics` 폴더를 열고 `house.ipynb`를 만든 뒤, 오른쪽 위 커널에서 `.venv`를 골라요(10).
+1강, 2강을 안 했다면 먼저 `uv init ml-basics`, `cd ml-basics`, `uv add numpy pandas`, `uv add --dev ipykernel`, `uv add seaborn matplotlib`을 쳐요. VS Code로 `ml-basics` 폴더를 열고 `house.ipynb`를 만든 뒤, 오른쪽 위 커널에서 `.venv`를 골라요(터미널과 Git 10강).
 
 ### 2. 첫 두 셀
 
@@ -298,6 +298,6 @@ node ../tools/export.js slides plot-data-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 46 · 데이터 정리하기 (타이타닉 전처리)](../46-data-cleaning) · [커리큘럼](../README.md) · [다음: 48 · 첫 머신러닝 모델 (선형 회귀) →](../48-linear-regression)
+[← 이전: 데이터 분석 2강 · 데이터 전처리 (타이타닉)](../46-data-cleaning) · [커리큘럼](../README.md) · [다음: 머신러닝 기초 1강 · 선형 회귀 →](../48-linear-regression)
 
 <!-- /curriculum:nav -->

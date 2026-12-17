@@ -64,14 +64,34 @@ def check_pdf_manifest(root, data):
     return manifest
 
 
+def number_chapters(data):
+    """과목(stages) 안에서 1부터 세는 번호를 붙이고, 학습 순서대로 늘어놓아요. 사이트(lib/content.ts)와 같은 규칙이에요."""
+    ordered = []
+    for stage in data["stages"]:
+        seq = 0
+        for g in stage["groups"]:
+            for c in data["chapters"]:
+                if int(g["from"]) <= int(c["dir"].split("-")[0]) <= int(g["to"]):
+                    if "subject" in c:
+                        raise SystemExit(f"{c['dir']}: 묶음 두 곳에 들어 있어요")
+                    seq += 1
+                    c["subject"], c["seq"] = stage["title"], seq
+                    ordered.append(c)
+    loose = [c["dir"] for c in data["chapters"] if "subject" not in c]
+    if loose:
+        raise SystemExit(f"과목 묶음에 없는 챕터: {', '.join(loose)}")
+    return ordered
+
+
 def label(ch):
-    return f"{ch['dir'].split('-')[0]} · {ch['title']}"
+    return f"{ch['subject']} {ch['seq']}강 · {ch['title']}"
 
 
 def main():
     check = "--check" in sys.argv
     data = json.loads((ROOT / "curriculum.json").read_text(encoding="utf-8"))
-    pages, chapters, extras = data["pages"], data["chapters"], data["extras"]
+    pages, extras = data["pages"], data["extras"]
+    chapters = number_chapters(data)
     updates = data.get("updates", [])
     by_dir = {c["dir"]: c for c in chapters}
     out = {}

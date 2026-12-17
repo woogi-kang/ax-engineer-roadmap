@@ -4,7 +4,7 @@ tools/run_nb.py runs them with the hello-uv kernel and writes tools/outputs.json
 ORDERS = 'orders = [("coffee", 4500, 2), ("latte", 5000, 1), ("cake", 6500, 3)]'
 
 PARTS = {
-    # 들어가기: 12에서 배운 것만으로 주문 세 건을 찍어 봐요.
+    # 들어가기: 1강에서 배운 것만으로 주문 세 건을 찍어 봐요.
     "intro": [
         ("why", 'print("coffee", 4500, 2, 4500 * 2)\nprint("latte", 5000, 1, 5000 * 1)\nprint("cake", 6500, 3, 6500 * 3)\nprint("합계", 4500 * 2 + 5000 * 1 + 6500 * 3)'),
     ],

@@ -255,7 +255,7 @@ lr7 = LinearRegression().fit(X7, y7)
 print("정답  w =", round(lr7.coef_[0], 2), "| b =", round(lr7.intercept_, 2))''',
      'print(sgd.predict(pd.DataFrame({"hours": [8]})).round(1), lr7.predict(pd.DataFrame({"hours": [8]})).round(1))'], "xnew")
 
-print("=== x-office: 47 오피스텔에 SGD", flush=True)
+print("=== x-office: 데이터 분석 3강 오피스텔에 SGD", flush=True)
 run([IMPORTS, '''from sklearn.metrics import r2_score
 
 office = pd.read_csv("datasets/office.csv")

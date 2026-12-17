@@ -6,7 +6,7 @@
   {
    "id": "run-web",
    "page": 6,
-   "title": "29처럼 nginx 컨테이너를 하나 띄워요",
+   "title": "1강처럼 nginx 컨테이너를 하나 띄워요",
    "part": "1. 컨테이너 안에 들어가기",
    "steps": [
     {
@@ -34,7 +34,7 @@
   {
    "id": "port-busy",
    "page": 6,
-   "title": "29처럼 nginx 컨테이너를 하나 띄워요",
+   "title": "1강처럼 nginx 컨테이너를 하나 띄워요",
    "part": "1. 컨테이너 안에 들어가기",
    "steps": [
     {

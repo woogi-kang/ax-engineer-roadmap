@@ -1,12 +1,12 @@
-# 37 · SQL 2 (제약 조건으로 표 설계하기)
+# SQL 2강 · 제약 조건으로 테이블 설계하기
 
-> 36에서는 규칙 없는 표를 만들고 데이터를 넣고 고치고 지웠어요. 규칙이 없으면 겹친 번호, 빈 이름, 음수 가격도 그대로 들어가요. 이번에는 표에 제약 조건(규칙)을 붙여서 잘못된 행이 들어오는 순간 PostgreSQL이 막게 해요. 마지막에 28의 장바구니를 회원, 상품, 장바구니 표 세 개로 옮겨요.
+> 1강에서는 규칙 없는 표를 만들고 데이터를 넣고 고치고 지웠어요. 규칙이 없으면 겹친 번호, 빈 이름, 음수 가격도 그대로 들어가요. 이번에는 표에 제약 조건(규칙)을 붙여서 잘못된 행이 들어오는 순간 PostgreSQL이 막게 해요. 마지막에 파이썬 프로그래밍 17강의 장바구니를 회원, 상품, 장바구니 표 세 개로 옮겨요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/37-sql-constraints/sql-constraints-slides.html) · [PDF 받기](https://axroadmap.com/decks/37-sql-constraints/sql-constraints-slides.pdf) | [36 · SQL 1 (골라 보기, 고치기, 자료형)](../36-sql-basics) | [38 · SQL 3 (조건 조합과 CASE)](../38-sql-case) |
+| [브라우저로 열기](https://axroadmap.com/decks/37-sql-constraints/sql-constraints-slides.html) · [PDF 받기](https://axroadmap.com/decks/37-sql-constraints/sql-constraints-slides.pdf) | [SQL 1강 · 데이터 조회와 수정 (SELECT, UPDATE)](../36-sql-basics) | [SQL 3강 · 조건식과 CASE](../38-sql-case) |
 
 <!-- /curriculum:top -->
 
@@ -23,15 +23,15 @@
 
 ## 시작하기 전에
 
-| 할 일 | 챕터 |
+| 할 일 | 강의 |
 | --- | :---: |
-| 데이터베이스, 표, 행과 열, 기본 키 읽기 | 32 |
-| `postgres:18` 컨테이너 켜기, `psql`로 들어가기, `\d` `\dt` `\q` | 34 |
-| 컨테이너 `my-pg`, 데이터베이스 `shop_demo` | 35 |
-| 자료형, `INSERT`, `SELECT`, `WHERE`, `UPDATE`, `DELETE`, `DROP TABLE` | 36 |
-| 장바구니 미니 프로젝트(`product.py`, `cart.py`) | 28 |
+| 데이터베이스, 표, 행과 열, 기본 키 읽기 | Docker와 데이터베이스 4강 |
+| `postgres:18` 컨테이너 켜기, `psql`로 들어가기, `\d` `\dt` `\q` | Docker와 데이터베이스 6강 |
+| 컨테이너 `my-pg`, 데이터베이스 `shop_demo` | Docker와 데이터베이스 7강 |
+| 자료형, `INSERT`, `SELECT`, `WHERE`, `UPDATE`, `DELETE`, `DROP TABLE` | 1강 |
+| 장바구니 미니 프로젝트(`product.py`, `cart.py`) | 파이썬 프로그래밍 17강 |
 
-35에서 켠 `my-pg` 컨테이너로 들어가 따라 쳐요. 컨테이너가 없으면 먼저 켜요.
+Docker와 데이터베이스 7강에서 켠 `my-pg` 컨테이너로 들어가 따라 쳐요. 컨테이너가 없으면 먼저 켜요.
 
 ```bash
 docker run -d --name my-pg -e POSTGRES_PASSWORD=cafe1234 -p 5432:5432 postgres:18
@@ -51,7 +51,7 @@ docker exec -it my-pg psql -U postgres -d shop_demo
 | 3. 기본 키와 자동 번호 | 13–19 | `PRIMARY KEY`, `SERIAL`과 번호표 기계, 직접 넣은 번호의 함정, `GENERATED ALWAYS AS IDENTITY`, 세 방법 비교, 복합 기본 키, 복합 `UNIQUE` |
 | 4. 표끼리 잇기 | 20–27 | 부모 표와 자식 표, `REFERENCES`, 부모 행 지우기, `ON DELETE CASCADE`, `RESTRICT`와 `SET NULL`, 만들고 지우는 순서, `TRUNCATE ... RESTART IDENTITY`, 이어진 표 같이 비우기 |
 | 5. 나중에 규칙 바꾸기 | 28–30 | `ADD CONSTRAINT`, `ALTER COLUMN ... SET NOT NULL`, `ADD PRIMARY KEY`, `DROP CONSTRAINT` |
-| 6. 오류와 실제 상황 | 31–37 | 오류 읽기 표, NULL이 지나가는 함정과 막는 법, 28 장바구니를 표 세 개로 |
+| 6. 오류와 실제 상황 | 31–37 | 오류 읽기 표, NULL이 지나가는 함정과 막는 법, 파이썬 프로그래밍 17강 장바구니를 표 세 개로 |
 | 정리 | 38–39 | 규칙별로 언제 쓰는지, 치트시트 |
 
 ## 핵심 개념
@@ -294,7 +294,7 @@ ERROR:  could not create unique index "member_email_key"
 DETAIL:  Key (email)=(kim@mail.com) is duplicated.
 ```
 
-### 6. 28 장바구니를 표로
+### 6. 파이썬 프로그래밍 17강 장바구니를 표로
 
 ```sql
 CREATE TABLE member (
@@ -330,7 +330,7 @@ SELECT * FROM cart_item;
 (2 rows)
 ```
 
-같은 상품을 `INSERT`로 또 담으면 `cart_item_pkey`에 걸려요. 28의 `self.items.get(product, 0) + qty`처럼 `UPDATE`로 수량을 늘려요. psql 표의 줄이 맞도록 상품 이름은 영어로 적었어요.
+같은 상품을 `INSERT`로 또 담으면 `cart_item_pkey`에 걸려요. 파이썬 프로그래밍 17강의 `self.items.get(product, 0) + qty`처럼 `UPDATE`로 수량을 늘려요. psql 표의 줄이 맞도록 상품 이름은 영어로 적었어요.
 
 ## 명령어 요약
 
@@ -390,7 +390,7 @@ sql-constraints-slides.pdf   슬라이드 PDF
 ```
 
 - 장면마다 빈 `shop_demo`에서 시작해요. 장면에 필요한 앞 단계는 `demo.py`가 기록하지 않고 먼저 실행해요.
-- 상품 이름은 28의 `product.py`를 영어로 옮겼어요. psql은 한글을 두 칸으로 세어 줄을 맞추는데 슬라이드 글꼴은 한글을 그보다 좁게 그려서 표가 어긋나요.
+- 상품 이름은 파이썬 프로그래밍 17강의 `product.py`를 영어로 옮겼어요. psql은 한글을 두 칸으로 세어 줄을 맞추는데 슬라이드 글꼴은 한글을 그보다 좁게 그려서 표가 어긋나요.
 - 시각은 컨테이너의 시간대(UTC) 그대로예요.
 
 ```bash
@@ -410,6 +410,6 @@ node ../tools/export.js slides sql-constraints-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 36 · SQL 1 (골라 보기, 고치기, 자료형)](../36-sql-basics) · [커리큘럼](../README.md) · [다음: 38 · SQL 3 (조건 조합과 CASE) →](../38-sql-case)
+[← 이전: SQL 1강 · 데이터 조회와 수정 (SELECT, UPDATE)](../36-sql-basics) · [커리큘럼](../README.md) · [다음: SQL 3강 · 조건식과 CASE →](../38-sql-case)
 
 <!-- /curriculum:nav -->

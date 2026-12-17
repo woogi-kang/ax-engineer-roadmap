@@ -1,12 +1,12 @@
-# 09 · uv로 파이썬 시작하기
+# 터미널과 Git 9강 · 파이썬 개발 환경 만들기 (uv)
 
-> 파이썬 프로젝트를 uv 하나로 만들고 실행해요. 먼저 받은 프로젝트가 왜 남의 컴퓨터에서 안 돌아가는지 봐요. 그다음 `uv init`, `uv run`, `uv add`, `uv remove`, `uv sync`를 직접 쳐요. 예제 패키지는 웹 서버를 만드는 fastapi예요. uv가 만든 가상환경을 Mac과 Windows에서 직접 켜는 방법도 봐요. 머신러닝 수업에서 쓸 Jupyter 노트북을 VS Code에서 여는 준비도 해요. 마지막에 튜토리얼, 노트북, 팀 작업에서 자주 만나는 상황 세 가지를 풀어요. 터미널 명령은 01, GitHub에 올리고 받는 명령은 02, 06과 같아요.
+> 파이썬 프로젝트를 uv 하나로 만들고 실행해요. 먼저 받은 프로젝트가 왜 남의 컴퓨터에서 안 돌아가는지 봐요. 그다음 `uv init`, `uv run`, `uv add`, `uv remove`, `uv sync`를 직접 쳐요. 예제 패키지는 웹 서버를 만드는 fastapi예요. uv가 만든 가상환경을 Mac과 Windows에서 직접 켜는 방법도 봐요. 머신러닝 수업에서 쓸 Jupyter 노트북을 VS Code에서 여는 준비도 해요. 마지막에 튜토리얼, 노트북, 팀 작업에서 자주 만나는 상황 세 가지를 풀어요. 터미널 명령은 1강, GitHub에 올리고 받는 명령은 2강, 6강과 같아요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/09-python-uv/python-uv-slides.html) · [PDF 받기](https://axroadmap.com/decks/09-python-uv/python-uv-slides.pdf) | [08 · 갈라진 기록 합치는 방법 비교하기](../08-git-merge-ways) | [10 · VS Code에서 Jupyter 노트북 쓰기](../10-vscode-jupyter) |
+| [브라우저로 열기](https://axroadmap.com/decks/09-python-uv/python-uv-slides.html) · [PDF 받기](https://axroadmap.com/decks/09-python-uv/python-uv-slides.pdf) | [터미널과 Git 8강 · merge와 rebase 비교](../08-git-merge-ways) | [터미널과 Git 10강 · Jupyter 노트북 사용하기](../10-vscode-jupyter) |
 
 <!-- /curriculum:top -->
 
@@ -155,7 +155,7 @@ uv run main.py            # fastapi 버전: 0.162.2
 
 ### 3. GitHub에 올리고 다른 컴퓨터에서 받기
 
-GitHub에서 빈 저장소 `hello-uv`를 만든 뒤 02처럼 연결하고 올려요. `kim` 자리에 내 GitHub 아이디를 넣어요.
+GitHub에서 빈 저장소 `hello-uv`를 만든 뒤 2강처럼 연결하고 올려요. `kim` 자리에 내 GitHub 아이디를 넣어요.
 
 ```bash
 git status --short    # .venv가 목록에 없어요
@@ -311,7 +311,7 @@ node ../tools/build_player.js slides python-uv-slides.html
 node ../tools/export.js slides python-uv-slides.pdf
 ```
 
-터미널 출력은 `tools/demo.sh`로 uv 0.11.32, Python 3.14.6에서 실제로 실행해 옮겼어요. uv 캐시와 파이썬 설치 폴더를 실습 폴더 안에 새로 만들어서, 파이썬이 없는 컴퓨터처럼 첫 실행에 파이썬을 받아요. lee 컴퓨터는 캐시와 파이썬 폴더를 따로 둬서 처음 받는 모습을 재현했어요. 예전 방식은 uv가 받은 Python 3.14.6을 `python3`로 써서 실행했어요. 예전 방식의 `pip uninstall fastapi` 뒤 남은 10개는 `pip freeze | wc -l`로 셌어요. 노트북 셀 출력은 `tools/run_nb.py`가 hello-uv 복사본의 커널(ipykernel)로 셀을 실행한 결과예요. 33쪽은 `tools/run_nb2.py`가 같은 커널에서 셀을 실행하고, `uv add requests`를 친 뒤, 같은 셀을 다시 실행한 결과예요. 3쪽과 34쪽의 lee 컴퓨터, 31쪽의 pull fatal 메시지도 demo.sh에서 실제 git으로 만들었어요. 출력은 2026-11-08에 다시 실행해서 옮겼어요. VS Code 화면(확장, 커널 고르기)은 이 환경에서 띄울 수 없어서 단순하게 그렸어요. GitHub 자리는 내 컴퓨터의 빈 저장소로 대신하고 주소만 `https://github.com/kim/hello-uv.git`으로 보이게 했어요. 출력의 폴더 주소는 01처럼 `/home/kim`으로 바꿨어요. `brew install uv`, `winget install` 출력은 이 환경에서 칠 수 없고 버전마다 달라서 옮기지 않았어요. 화면 폭 때문에 뺀 줄은 발표자 노트에 적어 두었어요. 패키지 버전과 걸린 시간(ms)은 실행한 날에 따라 달라요.
+터미널 출력은 `tools/demo.sh`로 uv 0.11.32, Python 3.14.6에서 실제로 실행해 옮겼어요. uv 캐시와 파이썬 설치 폴더를 실습 폴더 안에 새로 만들어서, 파이썬이 없는 컴퓨터처럼 첫 실행에 파이썬을 받아요. lee 컴퓨터는 캐시와 파이썬 폴더를 따로 둬서 처음 받는 모습을 재현했어요. 예전 방식은 uv가 받은 Python 3.14.6을 `python3`로 써서 실행했어요. 예전 방식의 `pip uninstall fastapi` 뒤 남은 10개는 `pip freeze | wc -l`로 셌어요. 노트북 셀 출력은 `tools/run_nb.py`가 hello-uv 복사본의 커널(ipykernel)로 셀을 실행한 결과예요. 33쪽은 `tools/run_nb2.py`가 같은 커널에서 셀을 실행하고, `uv add requests`를 친 뒤, 같은 셀을 다시 실행한 결과예요. 3쪽과 34쪽의 lee 컴퓨터, 31쪽의 pull fatal 메시지도 demo.sh에서 실제 git으로 만들었어요. 출력은 2026-11-08에 다시 실행해서 옮겼어요. VS Code 화면(확장, 커널 고르기)은 이 환경에서 띄울 수 없어서 단순하게 그렸어요. GitHub 자리는 내 컴퓨터의 빈 저장소로 대신하고 주소만 `https://github.com/kim/hello-uv.git`으로 보이게 했어요. 출력의 폴더 주소는 1강처럼 `/home/kim`으로 바꿨어요. `brew install uv`, `winget install` 출력은 이 환경에서 칠 수 없고 버전마다 달라서 옮기지 않았어요. 화면 폭 때문에 뺀 줄은 발표자 노트에 적어 두었어요. 패키지 버전과 걸린 시간(ms)은 실행한 날에 따라 달라요.
 
 </details>
 
@@ -319,6 +319,6 @@ node ../tools/export.js slides python-uv-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 08 · 갈라진 기록 합치는 방법 비교하기](../08-git-merge-ways) · [커리큘럼](../README.md) · [다음: 10 · VS Code에서 Jupyter 노트북 쓰기 →](../10-vscode-jupyter)
+[← 이전: 터미널과 Git 8강 · merge와 rebase 비교](../08-git-merge-ways) · [커리큘럼](../README.md) · [다음: 터미널과 Git 10강 · Jupyter 노트북 사용하기 →](../10-vscode-jupyter)
 
 <!-- /curriculum:nav -->

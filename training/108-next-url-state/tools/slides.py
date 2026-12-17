@@ -24,8 +24,8 @@ def addr(x, y, parts, fs=40, order=None, attrs=""):
 # cover
 # =====================================================================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#7DD3F0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 108</p>',
-       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.3;color:#F6F5F1">URL에 상태 두기</h1>',
+       '<p style="font-size:28px;font-weight:700;color:#7DD3F0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · Next.js 15강</p>',
+       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.3;color:#F6F5F1">URL로 검색 상태<br>관리하기</h1>',
        '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">검색어와 정렬을 주소에 두면<br>새로 고쳐도, 친구에게 보내도 같아요</p>']
 CX = 1180
 cov.append(p(f"position:absolute;left:{CX}px;top:200px;padding:16px 30px;border-radius:40px;background:#252C3A;border:3px solid #B9A6F2;font-family:{MONO};font-size:34px;font-weight:700;color:#F6F5F1;white-space:nowrap",
@@ -34,7 +34,7 @@ for k, (t, c, sub_) in enumerate([("app/menu/page.tsx", "#7FA6F2", "await search
     cov.append(nbox(CX, 400 + k * 260, 600, 150, t, c, sub_, 3 + k, fs=36, fill="#252C3A", subc="#C9D2E3"))
 cov.append(arrow(CX + 300, 300, CX + 300, 390, "#B9A6F2", 3, 5, 20))
 cov.append(arrow(CX + 300, 660, CX + 300, 560, "#8FD3A8", 4, 5, 20))
-W("cover", cov, "오늘은 메뉴판의 검색어와 정렬을 주소 뒤쪽에 둬요. 90에서 useState로 만든 검색은 새로 고치면 사라졌어요. 주소에 두면 서버의 page가 searchParams로 읽어 걸러서 그리고, 브라우저의 MenuFilter는 router.replace로 주소만 바꿔요. 107까지 만든 next-cafe를 이어서 고쳐요. 이 덱은 수업 내용을 복습하도록 정리했어요. 사용한 버전은 Next.js 16.5.1, React 19.3.1, Node.js 26.14.0이에요.")
+W("cover", cov, "오늘은 메뉴판의 검색어와 정렬을 주소 뒤쪽에 둬요. React 11강에서 useState로 만든 검색은 새로 고치면 사라졌어요. 주소에 두면 서버의 page가 searchParams로 읽어 걸러서 그리고, 브라우저의 MenuFilter는 router.replace로 주소만 바꿔요. 14강까지 만든 next-cafe를 이어서 고쳐요. 이 덱은 수업 내용을 복습하도록 정리했어요. 사용한 버전은 Next.js 16.5.1, React 19.3.1, Node.js 26.14.0이에요.")
 ORDER.append("toc")
 
 # =====================================================================================================================
@@ -52,22 +52,22 @@ o.append(p(f"position:absolute;left:1184px;top:190px;font-size:26px;font-weight:
 o.append(b2.html())
 o.append(box(3, *b2.rect(SP["vus_reload"]["dom"]["input"][0]["rect"], 6), ERRC, 5, 10))
 o.append(tag(96, 236 + b1.h + 44, "주소창은 둘 다 /menu예요. 검색어는 브라우저 메모리(useState)에만 있었어요", MEM, 3, 28, lead=False))
-W("why", o, "98에서 만든 MenuSearch(useState 검색)를 /menu에 붙여 봤어요. 입력칸에 라를 치면 라떼만 남아요. 그런데 새로 고치면 입력칸은 비고 메뉴 넷이 다시 나와요. 검색어는 useState, 즉 이 탭의 메모리에만 있었고, 새로 고치면 페이지가 처음부터 다시 그려지면서 처음 값인 빈 글자로 돌아가요. 주소창은 두 화면 모두 /menu라서 주소만 보고는 무엇을 검색했는지 알 수 없어요." + SHOT + TYPED)
+W("why", o, "5강에서 만든 MenuSearch(useState 검색)를 /menu에 붙여 봤어요. 입력칸에 라를 치면 라떼만 남아요. 그런데 새로 고치면 입력칸은 비고 메뉴 넷이 다시 나와요. 검색어는 useState, 즉 이 탭의 메모리에만 있었고, 새로 고치면 페이지가 처음부터 다시 그려지면서 처음 값인 빈 글자로 돌아가요. 주소창은 두 화면 모두 /menu라서 주소만 보고는 무엇을 검색했는지 알 수 없어요." + SHOT + TYPED)
 
-o = [sec("send")] + head(P1, "친구에게 /menu?q=라를 보내도, 107의 메뉴판은 넷을 다 보여 줘요")
+o = [sec("send")] + head(P1, "친구에게 /menu?q=라를 보내도, 14강의 메뉴판은 넷을 다 보여 줘요")
 o.append(p(f"position:absolute;left:96px;top:236px;width:520px;padding:24px 30px;border-radius:24px 24px 24px 6px;background:#FFE94A;font-size:30px;line-height:1.5;color:{INK};box-shadow:0 6px 18px rgba(29,35,48,.12)",
            f'라떼 여기 있어요<br><span style="font-family:{MONO};font-size:26px;color:{URLC};text-decoration:underline">{LH}/menu?q=라</span>', rise(1)))
 bs = Browser(760, 196, 560, "v107_ra", url=LH + "/menu?q=라", h_css=650, attrs=rise(2))
 o.append(bs.html())
 cmd, lines = cout(V["s107"]["curl"]["ra"])
-tt, tth, ttl = term(96, 520, 600, trunc(rows_of(lines, "curl … --data-urlencode \"q=라\" | grep …"), 600, 22), 22, "107 모양 · 받은 메뉴 이름", rise(3))
+tt, tth, ttl = term(96, 520, 600, trunc(rows_of(lines, "curl … --data-urlencode \"q=라\" | grep …"), 600, 22), 22, "14강 모양 · 받은 메뉴 이름", rise(3))
 o.append(tt)
 for i in range(4):
     o.append(tint(4, 112, ttl(i + 1) - 16, 568, 32, "#FF7B72", 0.16))
 o.append(tag(96, 520 + tth + 44, "q=라를 받고도 넷 다 그려요", ERRC, 4, 28, lead=False))
 o.append(strip(1400, 236, 424, "v107_ra", fade(5), "아래로 내리면", SUB)[0])
-o.append(caption(950, "107의 page는 주소 뒤쪽(?q=라)을 읽지 않아요", 5, ERRC, 30, x=760, w=1064))
-W("send", o, "이번에는 주소를 써 봐요. 107 모양 그대로 주소 뒤에 ?q=라를 붙여 친구에게 보냈어요. 친구가 열면 메뉴 넷이 다 나와요. curl로 받은 HTML에서 메뉴 이름만 골라도 아메리카노, 라떼, 모카, 녹차 넷이에요. 58에서 본 것처럼 주소 뒤 ?이름=값은 서버까지 가요. 그런데 107의 page는 그 값을 읽는 코드가 없어요. 받기는 했는데 모른 척한 거예요. 오늘은 page가 이 값을 읽게 해요." + SHOT + STRIP + TERM + " curl 명령은 길어서 가운데를 …로 줄였어요. 전체 명령은 30쪽에 있어요.")
+o.append(caption(950, "14강의 page는 주소 뒤쪽(?q=라)을 읽지 않아요", 5, ERRC, 30, x=760, w=1064))
+W("send", o, "이번에는 주소를 써 봐요. 14강 모양 그대로 주소 뒤에 ?q=라를 붙여 친구에게 보냈어요. 친구가 열면 메뉴 넷이 다 나와요. curl로 받은 HTML에서 메뉴 이름만 골라도 아메리카노, 라떼, 모카, 녹차 넷이에요. HTML과 CSS 5강에서 본 것처럼 주소 뒤 ?이름=값은 서버까지 가요. 그런데 14강의 page는 그 값을 읽는 코드가 없어요. 받기는 했는데 모른 척한 거예요. 오늘은 page가 이 값을 읽게 해요." + SHOT + STRIP + TERM + " curl 명령은 길어서 가운데를 …로 줄였어요. 전체 명령은 30쪽에 있어요.")
 
 # big picture
 o = [sec("big")] + head(P1, "주소가 상태를 들어요. 바꾸는 건 브라우저, 그리는 건 서버예요")
@@ -108,14 +108,14 @@ o.append(lspot_off(5))
 o.append(tag(1180, em.top + em.h + 46, "3  이름에 검색어가 든 것만", SRV, 4, 28, lead=False))
 o.append(em.tint(5, len(em.lines) - 1, 1, SRV, 0.18))
 o.append(why("PageProps<\"/menu\">는 Next.js가 주소마다 만들어 주는 타입이라 import하지 않아요", 6))
-W("min1", o, "app/menu/page.tsx를 고쳐요. 함수의 매개변수 자리에서 searchParams를 받아요. 99에서 page를 async로 만든 것과 같은 자리예요. searchParams는 바로 쓸 수 없고 await로 꺼내요. 꺼낸 q가 글자일 때만 검색어로 쓰고, 아니면 빈 글자로 둬요. 그다음 90에서 배운 filter와 includes로 이름에 검색어가 든 메뉴만 남겨요. 빈 글자는 모든 이름에 들어 있어서 검색어가 없으면 넷이 다 남아요. 타입 PageProps<\"/menu\">는 Next.js가 폴더 구조를 보고 만들어 주는 타입이라 import하지 않아도 돼요." + " 코드는 tools/start의 실제 파일이에요.")
+W("min1", o, "app/menu/page.tsx를 고쳐요. 함수의 매개변수 자리에서 searchParams를 받아요. 6강에서 page를 async로 만든 것과 같은 자리예요. searchParams는 바로 쓸 수 없고 await로 꺼내요. 꺼낸 q가 글자일 때만 검색어로 쓰고, 아니면 빈 글자로 둬요. 그다음 React 11강에서 배운 filter와 includes로 이름에 검색어가 든 메뉴만 남겨요. 빈 글자는 모든 이름에 들어 있어서 검색어가 없으면 넷이 다 남아요. 타입 PageProps<\"/menu\">는 Next.js가 폴더 구조를 보고 만들어 주는 타입이라 import하지 않아도 돼요." + " 코드는 tools/start의 실제 파일이에요.")
 
 o = [sec("min2")] + head(P2, "같은 /menu?q=라를 받으면 이제 라떼 하나만 와요")
 cmd, lines = cout(D["curl"]["ra"])
 tm, tmh, tml = term(96, 236, 1040, trunc(rows_of(lines, "curl -s -G http://localhost:3000/menu --data-urlencode \"q=라\" | grep …"), 1040, 22), 22, "next-cafe · curl")
 o.append(tm)
 o.append(tint(1, 112, tml(1) - 16, 1008, 33, "#7EE787", 0.18))
-o.append(tag(96, 236 + tmh + 44, "107에서는 이 자리에 넷이 왔어요", GRAY, 1, 26, lead=False))
+o.append(tag(96, 236 + tmh + 44, "14강에서는 이 자리에 넷이 왔어요", GRAY, 1, 26, lead=False))
 bb = Browser(1290, 196, 534, "d_ra", url=LH + "/menu?q=라", h_css=770, attrs=rise(2))
 o.append(bb.html())
 o.append(ring(3, *bb.rect(domr("d_ra", "h2", "라떼"), 10), SRV, 6))
@@ -137,7 +137,7 @@ o.append(bn.html())
 o.append(box(4, *bn.rect(domr("d_bingsu", "p", "\"빙수\""), 8), SRV, 5, 10))
 o.append(tag(1200, 196 + bn.h + 44, "화면에는 \"빙수\"에 맞는 메뉴가 없어요", SRV, 4, 26, lead=False))
 o.append(why("JSX 안의 큰따옴표는 &amp;quot;로 적어요. 그냥 쓰면 ESLint가 경고해요", 5))
-W("min3", o, "검색어에 맞는 메뉴가 하나도 없으면 아무것도 안 보여서 고장 난 것처럼 보여요. 그래서 list.length가 0일 때 문구를 그려요. 93에서 본 빈 상태 처리와 같아요. 빙수로 받아 보면 HTML에 문구가 들어 있어요. &quot;는 큰따옴표이고, <!-- -->는 React가 글자 조각 사이에 넣는 표시예요. 화면에는 큰따옴표로 감싼 빙수와 문구가 한 줄로 보여요." + TERM + SHOT + " curl 명령의 grep 부분은 …로 줄였어요.")
+W("min3", o, "검색어에 맞는 메뉴가 하나도 없으면 아무것도 안 보여서 고장 난 것처럼 보여요. 그래서 list.length가 0일 때 문구를 그려요. React 14강에서 본 빈 상태 처리와 같아요. 빙수로 받아 보면 HTML에 문구가 들어 있어요. &quot;는 큰따옴표이고, <!-- -->는 React가 글자 조각 사이에 넣는 표시예요. 화면에는 큰따옴표로 감싼 빙수와 문구가 한 줄로 보여요." + TERM + SHOT + " curl 명령의 grep 부분은 …로 줄였어요.")
 
 # =====================================================================================================================
 # Part 3: piece by piece
@@ -179,9 +179,9 @@ o.append(label(600, PY + 60, "await", SRV, 3, 30))
 o.append(nbox(700, PY, 560, 200, "{ q: \"라\", sort: \"price-asc\" }", SRV, "꺼낸 값", 3, fs=30))
 o.append(arrow(1270, PY + 100, 1400, PY + 100, SRV, 4, 6, 20))
 o.append(nbox(1410, PY, 414, 200, "q, sort", SRV, "이제 쓸 수 있어요", 4, fs=34))
-o.append(caption(800, "Next.js가 주소를 읽는 일을 뒤로 미룰 수 있게 Promise로 줘요. 99의 fetch처럼 await로 기다려요", 5, INK, 30))
+o.append(caption(800, "Next.js가 주소를 읽는 일을 뒤로 미룰 수 있게 Promise로 줘요. 6강의 fetch처럼 await로 기다려요", 5, INK, 30))
 o.append(why("await 없이 꺼내면 dev는 조용히 메뉴를 다 보여 주고, build는 멈춰요 (25쪽)", 6))
-W("promise", o, "Next.js 15부터 page가 받는 searchParams는 값이 아니라 Promise예요. 99에서 fetch가 돌려준 Promise를 await로 기다렸죠. 같은 방법으로 await searchParams를 해야 안의 객체가 나와요. Next.js가 주소 뒤쪽을 읽는 일을 꼭 필요할 때까지 미루려고 이렇게 만들었어요. 5파트에서 보는 것처럼 이 덕분에 페이지의 틀은 미리 만들어 두고, 주소를 읽는 부분만 요청이 올 때 만들 수 있어요. await를 빼면 어떻게 되는지는 25쪽에서 봐요.")
+W("promise", o, "Next.js 15부터 page가 받는 searchParams는 값이 아니라 Promise예요. 6강에서 fetch가 돌려준 Promise를 await로 기다렸죠. 같은 방법으로 await searchParams를 해야 안의 객체가 나와요. Next.js가 주소 뒤쪽을 읽는 일을 꼭 필요할 때까지 미루려고 이렇게 만들었어요. 5파트에서 보는 것처럼 이 덕분에 페이지의 틀은 미리 만들어 두고, 주소를 읽는 부분만 요청이 올 때 만들 수 있어요. await를 빼면 어떻게 되는지는 25쪽에서 봐요.")
 
 o = [sec("sort")] + head(P3, "sort도 주소에서 꺼내 정렬해요. filter가 만든 새 배열이라 원본은 그대로예요")
 i3 = next(i for i, l in enumerate(PAGE) if "menus.filter" in l)
@@ -189,20 +189,20 @@ es = ed(PAGE[i3:i3 + 6], "app/menu/page.tsx", left=96, top=196, w=1000, fs=26, s
 o.append(es.html())
 o.append(es.boxw(1, 1, '"price-asc"', SRV))
 o.append(es.boxw(2, 3, '"price-desc"', SRV))
-o.append(tag(96, 196 + es.h + 46, "a.price - b.price는 싼 것부터 (71)", SRV, 1, 26, lead=False))
+o.append(tag(96, 196 + es.h + 46, "a.price - b.price는 싼 것부터 (자바스크립트 6강)", SRV, 1, 26, lead=False))
 o.append(tag(96, 196 + es.h + 92, "b.price - a.price는 비싼 것부터", SRV, 2, 26, lead=False))
 s1, sh1 = strip(1180, 250, 300, "d_type0", fade(3), "/menu", GRAY)
 s2, sh2 = strip(1524, 250, 300, "d_asc", fade(4), "?sort=price-asc", URLC)
 o += [s1, s2]
 o.append(tag(1180, 250 + max(sh1, sh2) + 40, "data/menus.json 순서 → 낮은 가격순", SUB, 4, 24, lead=False))
 o.append(why("sort는 배열 자체를 바꿔요. filter가 만든 list를 정렬하니 getMenus()가 준 menus는 그대로예요", 5))
-W("sort", o, "정렬도 같은 방식이에요. sort가 price-asc면 71에서 배운 (a, b) => a.price - b.price로 싼 것부터, price-desc면 거꾸로 비싼 것부터 정렬해요. 둘 다 아니면 data/menus.json에 적힌 순서 그대로예요. 오른쪽은 /menu와 /menu?sort=price-asc를 실제로 열어 메뉴 이름과 가격 줄만 잘라 붙인 거예요. 4500, 4800, 5000, 5500원 순으로 바뀌었어요. sort는 배열 자체를 바꾸는 메서드인데, filter가 만든 새 배열 list를 정렬하니 getMenus()가 준 menus는 건드리지 않아요." + SHOT + STRIP)
+W("sort", o, "정렬도 같은 방식이에요. sort가 price-asc면 자바스크립트 6강에서 배운 (a, b) => a.price - b.price로 싼 것부터, price-desc면 거꾸로 비싼 것부터 정렬해요. 둘 다 아니면 data/menus.json에 적힌 순서 그대로예요. 오른쪽은 /menu와 /menu?sort=price-asc를 실제로 열어 메뉴 이름과 가격 줄만 잘라 붙인 거예요. 4500, 4800, 5000, 5500원 순으로 바뀌었어요. sort는 배열 자체를 바꾸는 메서드인데, filter가 만든 새 배열 list를 정렬하니 getMenus()가 준 menus는 건드리지 않아요." + SHOT + STRIP)
 
 o = [sec("both")] + head(P3, "q와 sort는 &로 이어 한 주소에 같이 실어요")
 o.append(addr(96, 200, [("/menu", INK), ("?", GRAY), ("q=카", URLC), ("&", GRAY), ("sort=price-desc", SRV)], 46, None, ' id="addr2"'))
 o.append(label(96 + 30 + tw("/menu?", 46) + tw("q=카", 46) / 2, 330, "검색어", URLC, 1, 26, mono=False))
 o.append(label(96 + 30 + tw("/menu?q=카&", 46) + tw("sort=price-desc", 46) / 2, 330, "정렬", SRV, 1, 26, mono=False))
-o.append(label(96 + 30 + tw("/menu?q=카", 46) + tw("&", 46) / 2, 380, "& 로 잇기 (58)", GRAY, 1, 24, mono=False))
+o.append(label(96 + 30 + tw("/menu?q=카", 46) + tw("&", 46) / 2, 380, "& 로 잇기 (HTML과 CSS 5강)", GRAY, 1, 24, mono=False))
 cmd, lines = cout(D["curl"]["ka"])
 tk, tkh, tkl = term(96, 450, 1040, trunc(rows_of(lines, cmd), 1040, 20), 20, "next-cafe · curl", rise(2))
 o.append(tk)
@@ -210,7 +210,7 @@ o.append(tag(96, 450 + tkh + 44, "카가 든 모카(5500)와 아메리카노(450
 sk, skh = strip(1240, 450, 400, "d_ka_desc", fade(3), "브라우저 화면", SUB)
 o.append(sk)
 o.append(why("순서는 상관없어요. ?sort=price-desc&q=카도 같은 결과예요", 4))
-W("both", o, "검색어와 정렬을 같이 쓰려면 58에서 본 것처럼 &로 이어요. q=카는 이름에 카가 든 메뉴만, sort=price-desc는 비싼 것부터예요. 받아 보면 모카 5500원, 아메리카노 4500원 둘이 이 순서로 와요. page는 filter로 먼저 거르고 sort로 정렬했으니 두 값이 다 반영됐어요. 이름과 값 쌍은 순서를 바꿔 적어도 같아요." + TERM + SHOT + STRIP)
+W("both", o, "검색어와 정렬을 같이 쓰려면 HTML과 CSS 5강에서 본 것처럼 &로 이어요. q=카는 이름에 카가 든 메뉴만, sort=price-desc는 비싼 것부터예요. 받아 보면 모카 5500원, 아메리카노 4500원 둘이 이 순서로 와요. page는 filter로 먼저 거르고 sort로 정렬했으니 두 값이 다 반영됐어요. 이름과 값 쌍은 순서를 바꿔 적어도 같아요." + TERM + SHOT + STRIP)
 
 o = [sec("html")] + head(P3, "받은 HTML에 결과와 입력칸의 value=\"라\"가 이미 들어 있어요")
 cmd, lines = cout(D["curl"]["input"])
@@ -231,7 +231,7 @@ o = [sec("filter")] + head(P4, "MenuFilter는 세 hook으로 주소를 읽고 �
 ef = ed(FILT[:19], "components/MenuFilter.tsx", left=96, top=196, w=1100, fs=25)
 o.append(ef.html())
 o.append(ef.boxw(1, 0, '"use client";', CLI))
-o.append(tag(1230, ef.cy(0), "브라우저에서 도는 컴포넌트 (98)", CLI, 1, 26))
+o.append(tag(1230, ef.cy(0), "브라우저에서 도는 컴포넌트 (5강)", CLI, 1, 26))
 for k, (needle, word, t) in enumerate([("useSearchParams()", "useSearchParams()", "지금 주소의 ? 뒤쪽 (읽기만)"), ("usePathname()", "usePathname()", "/menu"), ("useRouter()", "useRouter()", "주소를 바꾸는 도구")]):
     li = ef.find(needle)
     o.append(ef.under(2 + k, li, word, CLI))
@@ -239,7 +239,7 @@ for k, (needle, word, t) in enumerate([("useSearchParams()", "useSearchParams()"
 li = ef.find("new URLSearchParams")
 o.append(ef.tint(5, li, 1, URLC, 0.22))
 o.append(tag(1230, ef.cy(li), "고칠 수 있는 복사본", URLC, 5, 26))
-W("filter", o, "components/MenuFilter.tsx를 새로 만들어요. 입력칸과 정렬 상자는 손님의 입력에 반응해야 하니 98에서 배운 'use client'를 맨 위에 적어요. next/navigation에서 hook 셋을 불러요. useSearchParams는 지금 주소의 ? 뒤쪽을, usePathname은 /menu를, useRouter는 주소를 바꾸는 router를 줘요. 셋 다 브라우저 컴포넌트에서만 쓸 수 있어요. useSearchParams가 준 값은 읽기만 돼서, update 함수에서 new URLSearchParams로 복사본을 만들어 고쳐요." + " 코드는 tools/start의 실제 파일이에요.")
+W("filter", o, "components/MenuFilter.tsx를 새로 만들어요. 입력칸과 정렬 상자는 손님의 입력에 반응해야 하니 5강에서 배운 'use client'를 맨 위에 적어요. next/navigation에서 hook 셋을 불러요. useSearchParams는 지금 주소의 ? 뒤쪽을, usePathname은 /menu를, useRouter는 주소를 바꾸는 router를 줘요. 셋 다 브라우저 컴포넌트에서만 쓸 수 있어요. useSearchParams가 준 값은 읽기만 돼서, update 함수에서 new URLSearchParams로 복사본을 만들어 고쳐요." + " 코드는 tools/start의 실제 파일이에요.")
 
 o = [sec("params")] + head(P4, "URLSearchParams의 set은 넣거나 바꾸고, delete는 이름째 지워요")
 NP = RES["node"]["params.mjs"]
@@ -253,9 +253,9 @@ logs = [i for i, l in enumerate(src) if l.startswith("console.log")]
 cols = [GRAY, URLC, URLC, URLC, GRAY]
 for k, (li, c) in enumerate(zip(logs, cols)):
     o.append(link(2 + (k // 2), 96 + 900, en.cy(li), 1060, tnl(k + 1), c, 3))
-o.append(tag(96, 196 + max(en.h, tnh) + 46, "한글은 %EB%9D%BC처럼 바뀌어요. 주소창은 다시 라로 보여 줘요 (58)", SUB, 4, 26, lead=False))
+o.append(tag(96, 196 + max(en.h, tnh) + 46, "한글은 %EB%9D%BC처럼 바뀌어요. 주소창은 다시 라로 보여 줘요 (HTML과 CSS 5강)", SUB, 4, 26, lead=False))
 o.append(why("빈 값을 delete하면 ?q= 같은 빈 칸이 주소에 남지 않아요", 5))
-W("params", o, "update 함수가 쓰는 URLSearchParams를 Node에서 따로 돌려 봐요. get은 값을 꺼내고, 없으면 null이에요. set은 없으면 넣고 있으면 바꿔요. sort를 넣은 뒤 q를 모카로 바꾸면 q만 바뀌고 sort는 남아요. delete는 이름까지 지워서 sort=price-asc만 남아요. toString은 주소 뒤에 붙일 글자를 만들어 주는데, 58에서 본 것처럼 한글은 %로 바꿔요. 입력칸을 비우면 update가 delete를 불러서 ?q= 같은 빈 칸이 남지 않아요." + " 출력은 Node.js 26.14.0에서 실제로 실행한 결과예요.")
+W("params", o, "update 함수가 쓰는 URLSearchParams를 Node에서 따로 돌려 봐요. get은 값을 꺼내고, 없으면 null이에요. set은 없으면 넣고 있으면 바꿔요. sort를 넣은 뒤 q를 모카로 바꾸면 q만 바뀌고 sort는 남아요. delete는 이름까지 지워서 sort=price-asc만 남아요. toString은 주소 뒤에 붙일 글자를 만들어 주는데, HTML과 CSS 5강에서 본 것처럼 한글은 %로 바꿔요. 입력칸을 비우면 update가 delete를 불러서 ?q= 같은 빈 칸이 남지 않아요." + " 출력은 Node.js 26.14.0에서 실제로 실행한 결과예요.")
 
 o = [sec("replace")] + head(P4, "router.replace로 주소를 바꾸면 서버 page가 다시 실행돼요")
 iu = next(i for i, l in enumerate(FILT) if "function update" in l)
@@ -320,7 +320,7 @@ o.append(box(4, *bd.rect(SP["d_newtab"]["dom"]["input"][0]["rect"], 6), URLC, 5,
 o.append(box(4, *bd.rect(SP["d_newtab"]["dom"]["select"][0]["rect"], 6), URLC, 5, 10))
 o.append(tag(1180, 196 + bd.h + 44, "새 탭에 주소만 붙여 넣었어요", URLC, 3, 26, lead=False))
 o.append(why("value를 쓰면 useState도 같이 만들어야 해요. 처음 값만 넣을 때는 defaultValue예요", 5))
-W("default", o, "주소를 새 탭에 붙여 넣으면 입력칸과 정렬 상자에도 그 값이 들어 있어야 해요. 그래서 defaultValue에 searchParams.get(\"q\")를 넣어요. 값이 없으면 get이 null을 주니 77에서 배운 ?? \"\"로 빈 글자를 넣어요. 정렬 상자도 같아요. 88에서 입력칸에 value와 onChange를 짝으로 쓰면 useState가 있어야 했죠. 여기서는 처음 값만 넣고 그다음은 손님이 치는 대로 두면 되니 defaultValue예요. 오른쪽은 새 탭에서 /menu?q=라&sort=price-asc를 연 화면이에요." + SHOT)
+W("default", o, "주소를 새 탭에 붙여 넣으면 입력칸과 정렬 상자에도 그 값이 들어 있어야 해요. 그래서 defaultValue에 searchParams.get(\"q\")를 넣어요. 값이 없으면 get이 null을 주니 자바스크립트 11강에서 배운 ?? \"\"로 빈 글자를 넣어요. 정렬 상자도 같아요. React 9강에서 입력칸에 value와 onChange를 짝으로 쓰면 useState가 있어야 했죠. 여기서는 처음 값만 넣고 그다음은 손님이 치는 대로 두면 되니 defaultValue예요. 오른쪽은 새 탭에서 /menu?q=라&sort=price-asc를 연 화면이에요." + SHOT)
 
 o = [sec("link")] + head(P4, "Link에 주소를 적으면 검색 결과로 바로 보내요")
 LA = [tsx_lines(['<Link href={{ pathname: "/menu", query: { q: "모카" } }}>'])[0], "&#160;&#160;" + tsx_lines(["모카 보러 가기"])[0], tsx_lines(["</Link>"])[0],
@@ -336,4 +336,4 @@ bl = Browser(1260, 196, 564, "vlink_home", url=LH, h_css=680, attrs=rise(3))
 o.append(bl.html())
 o.append(box(4, *bl.rect(domr("vlink_home", "a", "모카 보러"), 6), URLC, 5, 8))
 o.append(tag(1260, 196 + bl.h + 40, f"누르면 {U(SP['vlink_moka']['url'])}, 모카 하나", URLC, 4, 24, lead=False))
-W("link", o, "다른 페이지에서 검색 결과로 바로 보내려면 96의 Link에 주소를 적어요. 홈의 오늘의 추천 아래에 둘을 붙였어요. href에 객체로 pathname과 query를 적으면 Next.js가 한글을 %로 바꿔 주소를 만들어 줘요. 글자로 직접 적어도 돼요. 받은 HTML의 a 태그를 보면 /menu?q=%EB%AA%A8%EC%B9%B4와 /menu?sort=price-asc가 들어 있어요. 모카 보러 가기를 누르면 /menu?q=모카로 가서 모카 카드 하나만 나와요." + TERM + SHOT + " 코드 칸은 className을 빼고 줄여 보여 줘요.")
+W("link", o, "다른 페이지에서 검색 결과로 바로 보내려면 3강의 Link에 주소를 적어요. 홈의 오늘의 추천 아래에 둘을 붙였어요. href에 객체로 pathname과 query를 적으면 Next.js가 한글을 %로 바꿔 주소를 만들어 줘요. 글자로 직접 적어도 돼요. 받은 HTML의 a 태그를 보면 /menu?q=%EB%AA%A8%EC%B9%B4와 /menu?sort=price-asc가 들어 있어요. 모카 보러 가기를 누르면 /menu?q=모카로 가서 모카 카드 하나만 나와요." + TERM + SHOT + " 코드 칸은 className을 빼고 줄여 보여 줘요.")

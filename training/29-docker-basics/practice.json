@@ -6,7 +6,7 @@
   {
    "id": "daemon-off",
    "page": 1,
-   "title": "Docker 1 컨테이너 실행하기",
+   "title": "컨테이너 실행하기",
    "part": "",
    "steps": [
     {

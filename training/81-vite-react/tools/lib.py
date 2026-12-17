@@ -1,4 +1,4 @@
-"""Generates every slide of deck 81 (Vite로 React 프로젝트 만들기) and slides/deck.json.
+"""Generates every slide of deck 81 (Vite로 프로젝트 만들기) and slides/deck.json.
 
 Story: React code (TypeScript and JSX in App.tsx) put into an index.html the way 74 loaded main.js stops at its
 first line, because the browser only reads JavaScript. One command (npm create vite) makes the whole project, three

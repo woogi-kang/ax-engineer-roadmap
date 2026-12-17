@@ -5,7 +5,7 @@
     "at": "2026-11-12T00:00:00Z"
   },
   "lists": "css",
-  "title": "Docker 4 (PostgreSQL 컨테이너로 데이터베이스 쓰기)",
+  "title": "PostgreSQL 컨테이너 사용하기",
   "order": [
     "cover",
     "toc",

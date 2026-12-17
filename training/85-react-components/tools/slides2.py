@@ -13,13 +13,13 @@ fi = eu.find("<footer")
 o.append(eu.tint(2, fi, 3, FTR, 0.30))
 PROB = [("1", "같은 버튼 코드가 세 군데", "고칠 때 하나를 빠뜨려요 (4쪽)", BTN, 1),
         ("2", "꼬리말을 고치려면 끝까지 내려가요", "메뉴가 늘수록 더 멀어져요", FTR, 2),
-        ("3", "두 사람이 같은 파일을 고쳐요", "06에서 본 충돌이 자주 나요", RED, 3)]
+        ("3", "두 사람이 같은 파일을 고쳐요", "터미널과 Git 6강에서 본 충돌이 자주 나요", RED, 3)]
 for k, (n_, a_, b_, c, od) in enumerate(PROB):
     y = 230 + k * 220
     o.append(f'<div{rise(od)} data-dimgroup="under" style="position:absolute;left:1340px;top:{y}px;width:484px;display:flex;flex-direction:row;gap:22px">'
              + p(f"width:56px;height:56px;flex:none;border-radius:50%;background:{c};color:#FFFFFF;font-size:30px;font-weight:900;line-height:56px;text-align:center", n_)
              + '<div>' + p(f"font-size:30px;font-weight:700;line-height:1.35;color:{INK};word-break:keep-all", e(a_)) + p(f"margin-top:8px;font-size:25px;line-height:1.4;color:{SUB};word-break:keep-all", e(b_)) + '</div></div>')
-W("under", o, f"먼저 하나도 안 나눈 경우예요. 머리말, 카드 세 장, 꼬리말이 App.tsx 한 파일에 다 들어 있어요. 지금은 {len(eu.lines)}줄이지만 메뉴가 열 개, 스무 개가 되면 몇백 줄이 돼요. 첫째, 같은 버튼 코드가 여러 군데라서 고칠 때 하나를 빠뜨리기 쉬워요. 둘째, 꼬리말 한 줄을 고치려 해도 파일 끝까지 내려가서 찾아야 해요. 셋째, 팀에서 두 사람이 같은 App.tsx를 고치면 06 팀 레포에서 본 충돌이 자주 나요. 화면을 나눠 파일로 두면 각자 자기 파일을 고치니 부딪힐 일이 줄어요." + PRET)
+W("under", o, f"먼저 하나도 안 나눈 경우예요. 머리말, 카드 세 장, 꼬리말이 App.tsx 한 파일에 다 들어 있어요. 지금은 {len(eu.lines)}줄이지만 메뉴가 열 개, 스무 개가 되면 몇백 줄이 돼요. 첫째, 같은 버튼 코드가 여러 군데라서 고칠 때 하나를 빠뜨리기 쉬워요. 둘째, 꼬리말 한 줄을 고치려 해도 파일 끝까지 내려가서 찾아야 해요. 셋째, 팀에서 두 사람이 같은 App.tsx를 고치면 터미널과 Git 6강의 팀 레포에서 본 충돌이 자주 나요. 화면을 나눠 파일로 두면 각자 자기 파일을 고치니 부딪힐 일이 줄어요." + PRET)
 
 o = [sec("over")] + head(P4, "너무 잘게 나누면 담기 두 글자를 보려고 파일 다섯 개를 열어요")
 OVER = sorted(f.split("/")[1] for f in ST["over"]["files"] if f.startswith("components/"))
@@ -194,7 +194,7 @@ h1r = dom("split")["header"][0]["rect"]
 o.append(box(2, *bnr.rect([h1r[0], h1r[1], h1r[2], 22], 2), RED, 4, 10))
 o.append(tag(1150, 196 + bnr.h + 34, "머리말 자리가 비었어요. Console도 조용해요", RED, 2, 26, lead=False))
 o.append(fixline(1150, 196 + bnr.h + 90, 674, "return (\n  <header> … </header>\n);", 4, fs=22))
-W("enoreturn", o, "Header 함수에서 return을 빠뜨렸어요. 함수는 돌아가지만 아무것도 돌려주지 않아요. 그래서 머리말 자리만 비고, 빨간 화면도 Console 오류도 없어요. 이런 실수는 VS Code 빨간 밑줄로 찾아요. App.tsx의 <Header /> 아래에 밑줄이 생기고, 돌려주는 값이 void, 곧 없음이라서 컴포넌트로 쓸 수 없다고 알려 줘요. 69에서 return이 없는 함수는 undefined를 돌려준다고 배웠어요. 컴포넌트도 똑같아요. return 뒤 괄호 안에 화면 조각을 적어요." + SHOT + TSC)
+W("enoreturn", o, "Header 함수에서 return을 빠뜨렸어요. 함수는 돌아가지만 아무것도 돌려주지 않아요. 그래서 머리말 자리만 비고, 빨간 화면도 Console 오류도 없어요. 이런 실수는 VS Code 빨간 밑줄로 찾아요. App.tsx의 <Header /> 아래에 밑줄이 생기고, 돌려주는 값이 void, 곧 없음이라서 컴포넌트로 쓸 수 없다고 알려 줘요. 자바스크립트 4강에서 return이 없는 함수는 undefined를 돌려준다고 배웠어요. 컴포넌트도 똑같아요. return 뒤 괄호 안에 화면 조각을 적어요." + SHOT + TSC)
 
 # =====================================================================================================================
 # Part 6: real situations
@@ -344,7 +344,7 @@ for i, (ic, c, h, a_, b_) in enumerate(PARTS):
 t.append(f'<p style="position:absolute;left:96px;top:880px;font-size:30px;color:{SUB}">{page.get("trouble", 0)}–{page.get("cheatsheet", 0)}쪽은 막힐 때, 정리, 한 장 요약이에요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
     f.write("\n".join(t) + "\n<aside>" + e("1파트는 같은 코드를 세 번 붙였다가 한 곳을 빠뜨리는 장면에서 시작해서 가장 작은 컴포넌트를 만들어요. 2파트는 컴포넌트를 자기 파일로 옮기고 export default와 import로 이어요. 3파트는 이름 붙여 내보내기와 중괄호, 앞 챕터와의 비교예요. 4파트는 얼마나 나눌지를 안 나눈 경우, 너무 잘게 나눈 경우와 비교해 기준을 세워요. 5파트는 자주 나는 오류, 6파트는 추천 띠, 디저트 목록, 버튼 바꾸기예요.") + "</aside>\n</section>\n")
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-07T15:00:00Z"}, "lists": "js", "title": "React 6: 컴포넌트 만들고 나누기", "order": ORDER, "sections": SECTIONS,
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-07T15:00:00Z"}, "lists": "js", "title": "컴포넌트 만들기", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},
         "designSystems": []}

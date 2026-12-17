@@ -59,8 +59,8 @@ def flowbox(x, y, w, h, text, color, attrs="", mono=True, fs=28, bg="#FFFFFF", i
 # cover
 # =====================================================================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#F2C94C;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 76</p>',
-       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">오류가 나도<br>멈추지 않게<br>예외 처리</h1>',
+       '<p style="font-size:28px;font-weight:700;color:#F2C94C;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 자바스크립트 10강</p>',
+       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">예외 처리</h1>',
        '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">try와 catch로 오류를 잡아 프로그램을 이어 가고<br>throw로 잘못된 값을 직접 막아요</p>']
 CX = 1110
 cov.append(f'<div{rise(2)} style="position:absolute;left:{CX}px;top:150px;width:620px;height:330px;box-sizing:border-box;border-radius:18px;border:3px solid #5B82D6;background:#232A39"></div>')
@@ -82,7 +82,7 @@ ORDER.append("toc")
 # =====================================================================================================================
 # setup
 # =====================================================================================================================
-o = [sec("setup")] + head("들어가기", "66에서 만든 js-basics 폴더의 main.js를 node로 실행해요", WEB)
+o = [sec("setup")] + head("들어가기", "1강에서 만든 js-basics 폴더의 main.js를 node로 실행해요", WEB)
 TREE = [("js-basics/", INK, 0, True, None), ("main.js", JSC, 1, False, "예제마다 바꿔 저장할 파일"), ("config.json", OR, 1, False, "1파트와 5파트에서 일부러 깨 둘 설정 파일"), ("cart.json", OR, 1, False, "5파트 코드가 만들 파일")]
 for i, (n_, c_, d, folder, t_) in enumerate(TREE):
     y = 230 + i * 76
@@ -92,7 +92,7 @@ for i, (n_, c_, d, folder, t_) in enumerate(TREE):
         o.append(tag(96 + d * 56 + tw(s_, 34) + 30, y + 32, t_, c_, 1, 26))
 st = Term(96, 580, 820, [("out", [NODE_V])], 28, cmd="node -v", attrs=rise(1))
 o.append(st.html())
-o.append(tag(96, st.top + st.h + 40, "66에서 설치한 Node.js 버전이 나오면 준비 끝이에요", GRAY, 1, 26, lead=False))
+o.append(tag(96, st.top + st.h + 40, "1강에서 설치한 Node.js 버전이 나오면 준비 끝이에요", GRAY, 1, 26, lead=False))
 STEPS = [("VS Code에서 js-basics 폴더 열기", "File > Open Folder"), ("터미널 열기", "Terminal > New Terminal · Windows Ctrl+` · Mac control+`"),
          ("node main.js 치기", "결과는 그 터미널에 바로 나와요"), ("main.js를 고치고 저장한 뒤 다시 실행", "↑ 키를 누르면 앞 명령이 다시 나와요")]
 for i, (t_, s2) in enumerate(STEPS):
@@ -100,7 +100,7 @@ for i, (t_, s2) in enumerate(STEPS):
     o.append(f'<div{rise(2 + i)} style="position:absolute;left:1010px;top:{y}px;width:810px;display:flex;flex-direction:row;align-items:center;gap:26px">'
              + num(i + 1, JSC, 40) + '<div style="display:flex;flex-direction:column;gap:4px">' + p(f"font-size:32px;font-weight:700;color:{INK};word-break:keep-all", e(t_)) + p(f"font-size:24px;color:{GRAY}", e(s2)) + '</div></div>')
 o.append(caption("오늘은 일부러 오류를 내요. 빨간 글자가 나오면 맨 위 줄부터 읽어 봐요.", 940, 6))
-W("setup", o, "66에서 만든 js-basics 폴더를 그대로 써요. VS Code에서 폴더를 열고 Terminal 메뉴의 New Terminal로 터미널을 열어요. node -v를 쳐서 버전이 나오면 준비가 끝났어요. 예제마다 main.js 내용을 바꿔 저장하고 node main.js를 쳐요. 1파트와 5파트에서는 config.json을 일부러 깨 두고 실행해요. 오늘은 오류를 일부러 내는 날이라 빨간 글자가 자주 나와요. 66에서 배운 대로 맨 위 줄부터 읽으면 돼요." + " node -v 줄은 이 덱을 만든 Node.js로 실제로 친 결과예요.")
+W("setup", o, "1강에서 만든 js-basics 폴더를 그대로 써요. VS Code에서 폴더를 열고 Terminal 메뉴의 New Terminal로 터미널을 열어요. node -v를 쳐서 버전이 나오면 준비가 끝났어요. 예제마다 main.js 내용을 바꿔 저장하고 node main.js를 쳐요. 1파트와 5파트에서는 config.json을 일부러 깨 두고 실행해요. 오늘은 오류를 일부러 내는 날이라 빨간 글자가 자주 나와요. 1강에서 배운 대로 맨 위 줄부터 읽으면 돼요." + " node -v 줄은 이 덱을 만든 Node.js로 실제로 친 결과예요.")
 
 # =====================================================================================================================
 # Part 1: a crash stops everything
@@ -112,7 +112,7 @@ o.append(ed.html())
 cj = fed("why", "config.json", 1286, 196, 538, 26, after=False)
 o.append(cj.html())
 o.append(cj.ringw(1, 3, '  "closeHour": 21', ",", RED, 4))
-o.append(tag(1286, cj.top + cj.h + 34, "손으로 고치다 끝 쉼표를 남겼어요 (72)", RED, 1, 24, lead=False, w=538))
+o.append(tag(1286, cj.top + cj.h + 34, "손으로 고치다 끝 쉼표를 남겼어요 (7강)", RED, 1, 24, lead=False, w=538))
 con = Term(96, ed.top + ed.h + 22, 1150, term_rows("why"), 20, lh=1.38)
 o.append(con.html())
 ER = len(con.rows) - 1
@@ -123,7 +123,7 @@ o.append(tline(con, 2, ER, 6, 1, RED, ttw(plain(con.rows[ER][1][6]), 20) + 16))
 o.append(paint(ed, 3, 4, GRAY, 0.55, 2))
 o.append(tag(1286, 640, "4번 줄에서 오류가 나서 5, 6번 줄은 실행되지 않았어요", GRAY, 3, 28, lead=False, w=538))
 o.append(tag(1286, 790, "주문도 못 받고 프로그램이 끝났어요", RED, 3, 30, lead=False, w=538))
-W("why", o, "우리 카페 프로그램이 켜질 때 config.json에서 영업 시간을 읽어요. 그런데 누가 파일을 손으로 고치다 맨 끝에 쉼표를 남겼어요. 72에서 본 것처럼 JSON은 끝 쉼표를 받지 않아서 4번 줄 JSON.parse가 SyntaxError를 내요. 터미널을 보면 첫 줄은 찍혔지만 영업 시간도, 주문을 받아요도 안 나왔어요. 오류가 한 번 나면 node는 그 자리에서 프로그램을 끝내요. 설정 파일 한 줄 때문에 가게 전체가 문을 닫은 셈이에요. 오늘은 이런 오류를 잡아서 프로그램을 이어 가는 법을 배워요." + REAL + PRET + FOLD, ("p1", "오류가 나면 멈춰요"))
+W("why", o, "우리 카페 프로그램이 켜질 때 config.json에서 영업 시간을 읽어요. 그런데 누가 파일을 손으로 고치다 맨 끝에 쉼표를 남겼어요. 7강에서 본 것처럼 JSON은 끝 쉼표를 받지 않아서 4번 줄 JSON.parse가 SyntaxError를 내요. 터미널을 보면 첫 줄은 찍혔지만 영업 시간도, 주문을 받아요도 안 나왔어요. 오류가 한 번 나면 node는 그 자리에서 프로그램을 끝내요. 설정 파일 한 줄 때문에 가게 전체가 문을 닫은 셈이에요. 오늘은 이런 오류를 잡아서 프로그램을 이어 가는 법을 배워요." + REAL + PRET + FOLD, ("p1", "오류가 나면 멈춰요"))
 
 o = [sec("ifcheck")] + head(P1, "파일이 있는지는 미리 물을 수 있어도, JSON이 맞는지는 해 봐야 알아요")
 ed = eds("ifcheck", 96, 196, 1140, 28)
@@ -142,7 +142,7 @@ o.append(trow(con, 1, 0, GR, ttw("파일이 있나요? true", 19) + 30))
 o.append(trow(con, 2, 1, GR, ttw("글자가 몇 개? 59", 19) + 30))
 o.append(tline(con, 3, ER, 4, 1, RED, ttw(plain(con.rows[ER][1][4]), 19) + 16))
 o.append(note(QX, 760, 534, "그래서 이렇게 해요. 일단 parse해 보고, 실패하면 다른 길로 가요. 이것이 try와 catch예요.", INK, 30, rise(4)))
-W("ifcheck", o, "67에서 배운 if로 미리 막으면 되지 않을까요? 파일이 있는지는 72의 fs.existsSync로 물을 수 있어요. 글자가 들어 있는지도 length로 알 수 있어요. 둘 다 통과했는데도 5번 줄 parse에서 멈췄어요. JSON 안이 규칙에 맞는지는 미리 물어보는 함수가 없어요. parse해 봐야 알아요. 서버에서 받은 글자, 사람이 고친 파일처럼 내 코드 밖에서 온 값은 늘 이래요. 그래서 일단 해 보고, 실패하면 다른 길로 가는 방법이 필요해요. 그게 try와 catch예요." + REAL + PRET + FOLD)
+W("ifcheck", o, "2강에서 배운 if로 미리 막으면 되지 않을까요? 파일이 있는지는 7강의 fs.existsSync로 물을 수 있어요. 글자가 들어 있는지도 length로 알 수 있어요. 둘 다 통과했는데도 5번 줄 parse에서 멈췄어요. JSON 안이 규칙에 맞는지는 미리 물어보는 함수가 없어요. parse해 봐야 알아요. 서버에서 받은 글자, 사람이 고친 파일처럼 내 코드 밖에서 온 값은 늘 이래요. 그래서 일단 해 보고, 실패하면 다른 길로 가는 방법이 필요해요. 그게 try와 catch예요." + REAL + PRET + FOLD)
 
 # big picture
 o = [sec("big")] + head(P1, "try에서 오류가 나면 catch로 건너가고, 프로그램은 이어서 돌아요")

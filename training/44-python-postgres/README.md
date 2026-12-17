@@ -1,12 +1,12 @@
-# 44 · 파이썬에서 PostgreSQL 쓰기 (psycopg)
+# SQL 9강 · 파이썬에서 PostgreSQL 사용하기
 
-> 지금까지 psql 창에 직접 치던 SQL을 파이썬 프로그램이 보내게 해요. psycopg로 `my-pg`의 `shop_demo`에 접속해서 강좌 목록을 받아 찍고, 수강 신청을 한 줄 넣어요. 9의 uv, 13~25의 파이썬, 35의 컨테이너, 38부터 쓰는 스포츠 센터 데이터를 이어서 써요.
+> 지금까지 psql 창에 직접 치던 SQL을 파이썬 프로그램이 보내게 해요. psycopg로 `my-pg`의 `shop_demo`에 접속해서 강좌 목록을 받아 찍고, 수강 신청을 한 줄 넣어요. 터미널과 Git 9강의 uv, 파이썬 프로그래밍 2~14강의 파이썬, Docker와 데이터베이스 7강의 컨테이너, 3강부터 쓰는 스포츠 센터 데이터를 이어서 써요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/44-python-postgres/python-postgres-slides.html) · [PDF 받기](https://axroadmap.com/decks/44-python-postgres/python-postgres-slides.pdf) | [43 · SQL 8 (트랜잭션)](../43-sql-transaction) | [45 · NumPy와 pandas 맛보기](../45-numpy-pandas) |
+| [브라우저로 열기](https://axroadmap.com/decks/44-python-postgres/python-postgres-slides.html) · [PDF 받기](https://axroadmap.com/decks/44-python-postgres/python-postgres-slides.pdf) | [SQL 8강 · 트랜잭션](../43-sql-transaction) | [데이터 분석 1강 · NumPy와 pandas 시작하기](../45-numpy-pandas) |
 
 <!-- /curriculum:top -->
 
@@ -21,17 +21,17 @@
 
 ## 시작하기 전에
 
-| 할 일 | 챕터 |
+| 할 일 | 강의 |
 | --- | :---: |
-| `uv init`, `uv add`, `uv run main.py` | 09 |
-| 튜플과 리스트, `for`, f-string 포맷(`:>2`, `:,`) | 13 |
-| 딕셔너리(`c["fee"]`) | 15 |
-| `if`, 함수(`def`, `return`) | 17, 19 |
-| 컨테이너 `my-pg`(비밀번호 `cafe1234`, `-p 5432:5432`), 데이터베이스 `shop_demo` | 35 |
-| `JOIN`, `LEFT JOIN`, `COUNT`, 서브쿼리 | 39~41 |
-| `BEGIN`, `COMMIT`, `ROLLBACK` | 43 |
+| `uv init`, `uv add`, `uv run main.py` | 터미널과 Git 9강 |
+| 튜플과 리스트, `for`, f-string 포맷(`:>2`, `:,`) | 파이썬 프로그래밍 2강 |
+| 딕셔너리(`c["fee"]`) | 파이썬 프로그래밍 4강 |
+| `if`, 함수(`def`, `return`) | 파이썬 프로그래밍 6강, 8강 |
+| 컨테이너 `my-pg`(비밀번호 `cafe1234`, `-p 5432:5432`), 데이터베이스 `shop_demo` | Docker와 데이터베이스 7강 |
+| `JOIN`, `LEFT JOIN`, `COUNT`, 서브쿼리 | 4강~6강 |
+| `BEGIN`, `COMMIT`, `ROLLBACK` | 8강 |
 
-`my-pg` 컨테이너를 켜고, 스포츠 센터 데이터 [sports.sql](./sports.sql)을 받은 폴더에서 `shop_demo`에 넣어요. 38에서 이미 넣었다면 건너뛰어도 돼요.
+`my-pg` 컨테이너를 켜고, 스포츠 센터 데이터 [sports.sql](./sports.sql)을 받은 폴더에서 `shop_demo`에 넣어요. 3강에서 이미 넣었다면 건너뛰어도 돼요.
 
 ```bash
 docker start my-pg
@@ -60,7 +60,7 @@ main.py ◀─튜플의 리스트── psycopg ◀──결과 표────�
 
 - psql과 같은 서버, 같은 SQL이에요. 사람 대신 프로그램이 묻는 것만 달라요.
 - 결과 줄 하나가 튜플 하나, 여러 줄은 리스트 하나예요. `dict_row`를 붙이면 줄 하나가 딕셔너리가 돼요.
-- DSN은 `host=localhost port=5432 dbname=shop_demo user=postgres password=cafe1234`처럼 `이름=값`을 띄어 쓴 접속 주소예요. 35에서 컨테이너를 켠 명령과 짝이 맞아요.
+- DSN은 `host=localhost port=5432 dbname=shop_demo user=postgres password=cafe1234`처럼 `이름=값`을 띄어 쓴 접속 주소예요. Docker와 데이터베이스 7강에서 컨테이너를 켠 명령과 짝이 맞아요.
 - 바뀌는 값은 SQL에 직접 붙이지 않고 `%s` 자리에 튜플로 넘겨요. 값이 하나면 `(값,)`처럼 쉼표를 붙여요.
 - psql은 문장마다 바로 저장해요. psycopg는 `with` 블록이 끝날 때 한 번에 저장(commit)하고, 블록 안에서 오류가 나면 모두 취소(rollback)해요.
 
@@ -147,7 +147,7 @@ with psycopg.connect(DSN, row_factory=dict_row) as conn:
 14 | 필라테스 | 160,000원 | 필라테스 중급
 ```
 
-수업 코드는 표의 열 이름(`sports_id`)과 쿼리의 열 이름(`sport_id`)이 서로 달랐어요. 여기서는 38부터 쓰는 데이터에 맞춰 양쪽 다 `sport_id`예요. 결과에 쓰이지 않던 `LEFT JOIN`과 `DISTINCT`도 뺐어요.
+수업 코드는 표의 열 이름(`sports_id`)과 쿼리의 열 이름(`sport_id`)이 서로 달랐어요. 여기서는 3강부터 쓰는 데이터에 맞춰 양쪽 다 `sport_id`예요. 결과에 쓰이지 않던 `LEFT JOIN`과 `DISTINCT`도 뺐어요.
 
 ### 4. 수강 신청 넣기 (수업 TODO)
 
@@ -201,7 +201,7 @@ shop_demo=# SELECT * FROM enrollments ORDER BY enrollment_id DESC LIMIT 2;
 (2 rows)
 ```
 
-`enrollments` 표는 번호를 직접 적어야 해서 41의 서브쿼리로 가장 큰 번호 더하기 1을 넣었어요. `input()`은 아직 배우지 않아서 입력 로직 TODO는 맨 위 `MEMBER_ID`와 `COURSE_ID`에 값을 적어 두는 방식으로 남겨요. 실습을 처음부터 다시 하려면 `sports.sql`을 다시 넣어요.
+`enrollments` 표는 번호를 직접 적어야 해서 6강의 서브쿼리로 가장 큰 번호 더하기 1을 넣었어요. `input()`은 아직 배우지 않아서 입력 로직 TODO는 맨 위 `MEMBER_ID`와 `COURSE_ID`에 값을 적어 두는 방식으로 남겨요. 실습을 처음부터 다시 하려면 `sports.sql`을 다시 넣어요.
 
 ## 명령어 요약
 
@@ -253,7 +253,7 @@ python-postgres-slides.pdf    슬라이드 PDF
 
 출력을 다시 만들려면 Docker를 켠 상태에서 `uv run --with pyte python tools/demo.py`를 쳐요. 장면 이름을 붙이면(`... demo.py enroll`) 그 장면만 다시 실행해요. 장면마다 `shop_demo`를 새로 만들고 `sports.sql`을 넣어서 시작해요. `no pq wrapper` 장면은 libpq가 없는 깨끗한 `python:3.13-slim` 컨테이너에서 같은 uv로 실행했어요.
 
-수업 코드와 달라진 곳: `sport_id`와 `sports_id`가 어긋난 것을 맞췄고, 쓰이지 않던 `LEFT JOIN`과 `DISTINCT`를 뺐고, `fetchone` 괄호를 붙였어요. DSN의 포트는 35처럼 5432로 적었어요. 상태 값은 38 데이터에 맞춰 `'신청'`이에요.
+수업 코드와 달라진 곳: `sport_id`와 `sports_id`가 어긋난 것을 맞췄고, 쓰이지 않던 `LEFT JOIN`과 `DISTINCT`를 뺐고, `fetchone` 괄호를 붙였어요. DSN의 포트는 Docker와 데이터베이스 7강처럼 5432로 적었어요. 상태 값은 3강 데이터에 맞춰 `'신청'`이에요.
 
 검사, HTML, PDF를 만드는 공용 도구(`check.js`, `build_player.js`, `export.js`)는 맨 위 [tools/](../tools)에 한 벌만 있어요. 명령은 이 폴더에서 쳐요.
 
@@ -271,6 +271,6 @@ node ../tools/export.js slides python-postgres-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 43 · SQL 8 (트랜잭션)](../43-sql-transaction) · [커리큘럼](../README.md) · [다음: 45 · NumPy와 pandas 맛보기 →](../45-numpy-pandas)
+[← 이전: SQL 8강 · 트랜잭션](../43-sql-transaction) · [커리큘럼](../README.md) · [다음: 데이터 분석 1강 · NumPy와 pandas 시작하기 →](../45-numpy-pandas)
 
 <!-- /curriculum:nav -->

@@ -637,7 +637,7 @@ def W(name, parts, notes):
 # ---------- 1. cover ----------
 c = [sec("cover", bg="#1D2330")]
 c.append(p("position:absolute;left:120px;top:176px;width:1680px;font-size:30px;font-weight:700;color:#8FB4FF", "풀스택 AI/AX 엔지니어 · 보충 학습 자료"))
-c.append(f'<h1 style="position:absolute;left:120px;top:236px;width:1680px;font-size:128px;font-weight:900;line-height:1.12;color:#FFFFFF">Git 기본 흐름,<br><span{SLAM(1)} style="display:inline-block">눈으로 보기</span></h1>')
+c.append(f'<h1 style="position:absolute;left:120px;top:236px;width:1680px;font-size:128px;font-weight:900;line-height:1.12;color:#FFFFFF">Git<br><span{SLAM(1)} style="display:inline-block">시작하기</span></h1>')
 c.append(p("position:absolute;left:120px;top:548px;width:1680px;font-size:42px;line-height:1.5;color:#C9D1DE", "add, commit, push, pull 할 때<br>내 파일은 어디로 갈까요?"))
 c.append('<div style="position:absolute;left:120px;top:800px;width:1680px;display:flex;flex-direction:row;align-items:center;gap:22px">')
 for i, (k, t, ic) in enumerate([("wd", "작업 폴더", "Code"), ("st", "대기실", "CheckCircle"), ("lr", "내 저장소", "Database"), ("rm", "원격 저장소 (GitHub)", "Cloud")]):
@@ -744,7 +744,7 @@ W("terms", tm, "Untracked와 Modified는 둘 다 빨간색이지만 달라요. U
 # ---------- 7. terms2 ----------
 t2 = [sec("terms2")] + head("용어 ② 저장소와 이름표", "origin은 명령어가 아니라 주소의 별명이에요")
 T2 = [("Repository", "커밋 기록 보관함 (.git, GitHub)"), ("Index", "대기실의 정식 이름"), ("Commit, 해시", "저장된 한 시점과 그 고유 번호"),
-      ("branch (브랜치)", "커밋에 붙이는 이름표. 03에서 자세히 봐요"), ("main", "기본 브랜치. 최신 커밋에 붙은 이름표"), ("HEAD", "내가 지금 서 있는 곳"),
+      ("branch (브랜치)", "커밋에 붙이는 이름표. 3강에서 자세히 봐요"), ("main", "기본 브랜치. 최신 커밋에 붙은 이름표"), ("HEAD", "내가 지금 서 있는 곳"),
       ("origin", "GitHub 주소의 별명"), ("origin/main", "내 컴퓨터가 기억하는 GitHub main 위치")]
 t2 += table(96, 220, [480, 1248], ["용어", "한 줄 뜻"],
             [[(e(a), f"font-family:{MONO};font-size:30px;font-weight:700"), e(b)] for a, b in T2], row_h=88, head_h=60, size=32, rid="t2-r")
@@ -876,7 +876,7 @@ for i, (x1, x2, num, cmd, sub, col) in enumerate([(536, 740, "①", "git fetch o
               + p(f"font-family:{MONO};font-size:32px;font-weight:700;color:{col}", f"{num} {cmd}") + p(f"font-size:30px;color:{SUB}", sub) + '</div>')
 pc.append(f'<div{bi("rise", 3)} style="position:absolute;left:96px;top:760px;width:1728px;height:168px;background:#1D2330;border-radius:22px;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:36px">'
           + mono("git pull origin main", 48, "#F2C46D") + p("font-size:44px;color:#9AA3B5", "=") + p("font-size:44px;font-weight:700;color:#FFFFFF", "① + ② 한 번에") + '</div>')
-W("pull-concept", pc, "pull을 두 단계로 나눠 보여주세요. fetch는 GitHub 소식을 받아 origin/main만 옮기고 내 파일은 건드리지 않아요. merge가 그걸 내 main과 작업 폴더에 합쳐요. 여기서는 \"받아서 합친다\"까지만 기억하면 돼요. merge가 어떻게 합치는지, 충돌(CONFLICT)이 나면 어떻게 푸는지는 03 브랜치 자료에서 봐요.")
+W("pull-concept", pc, "pull을 두 단계로 나눠 보여주세요. fetch는 GitHub 소식을 받아 origin/main만 옮기고 내 파일은 건드리지 않아요. merge가 그걸 내 main과 작업 폴더에 합쳐요. 여기서는 \"받아서 합친다\"까지만 기억하면 돼요. merge가 어떻게 합치는지, 충돌(CONFLICT)이 나면 어떻게 푸는지는 3강(브랜치 만들고 합치기)에서 봐요.")
 
 # ---------- 28. clone-vs-init ----------
 ci = [sec("clone-vs-init", bg=BG2)] + head("init과 clone", "GitHub에 저장소가 있으면 clone, 없으면 init")
@@ -1126,10 +1126,10 @@ EXL = [("$", "git pull origin main"), ("o", "From https://github.com/kim/hello-g
        ("$", "git push origin main"), ("o", "   dac2ff4..71f86b2  main -> main")]
 ex += term(EXL, 96, 220, 1728, 744, size=26, lh=60, build=None, pad=(36, 40))
 ex.append(box(1, 96 + 40 - 10, 220 + 36 + 4 * 60 + 6, round(len(EXL[4][1]) * 15.6 + 20), 48, RED, width=4))
-for ln, txt, order in [(5, "처음 한 번만 쳐요 (03에서 다시 봐요)", 2), (7, "vim이 열리면 :wq 치고 Enter", 3)]:
+for ln, txt, order in [(5, "처음 한 번만 쳐요 (3강에서 다시 봐요)", 2), (7, "vim이 열리면 :wq 치고 Enter", 3)]:
     y = 220 + 36 + ln * 60
     ex.append(p(f"position:absolute;left:1236px;top:{y + 5}px;width:560px;height:50px;line-height:50px;font-size:27px;font-weight:700;color:#C9D1DE", "← " + txt, bi("fade", order)))
-W("err-rejected-fix", ex, "pull.rebase 설정이 없으면 내 main과 GitHub main이 갈라졌을 때 Git이 어떻게 합칠지 물으면서 fatal로 멈춰요. 멈춘 pull은 커밋도 파일도 바꾸지 않아요. hint 첫 줄에 나온 pull.rebase false가 우리가 고르는 merge예요. --global을 붙여 한 번 설정하고 같은 pull을 다시 치면 두 커밋이 합쳐진 merge 커밋이 생겨요. 이때 커밋 메시지를 적는 vim이 열리면 그대로 :wq, Enter로 닫아요. 합친 뒤에는 push가 돼요. merge 커밋 모양은 03에서 자세히 봐요. hint 줄은 앞부분만 옮겼고, 해시는 사람마다 달라요.")
+W("err-rejected-fix", ex, "pull.rebase 설정이 없으면 내 main과 GitHub main이 갈라졌을 때 Git이 어떻게 합칠지 물으면서 fatal로 멈춰요. 멈춘 pull은 커밋도 파일도 바꾸지 않아요. hint 첫 줄에 나온 pull.rebase false가 우리가 고르는 merge예요. --global을 붙여 한 번 설정하고 같은 pull을 다시 치면 두 커밋이 합쳐진 merge 커밋이 생겨요. 이때 커밋 메시지를 적는 vim이 열리면 그대로 :wq, Enter로 닫아요. 합친 뒤에는 push가 돼요. merge 커밋 모양은 3강에서 자세히 봐요. hint 줄은 앞부분만 옮겼고, 해시는 사람마다 달라요.")
 
 # ---------- 44. cheatsheet ----------
 cs = [sec("cheatsheet")] + head("", "한 장 요약")

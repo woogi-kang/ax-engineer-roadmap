@@ -34,7 +34,7 @@ for k, (q, a_, c) in enumerate(QS):
              + p(f"font-size:30px;color:{GRAY}", "예 →")
              + p(f"padding:8px 22px;border-radius:12px;border:3px solid {c};font-size:32px;font-weight:900;color:{c};white-space:nowrap", e(a_)) + '</div>')
 o.append(caption(920, "아니오면 다음 질문으로 내려가요. 다섯 번 다 아니면 컴포넌트 안의 useState로 충분해요", 6, SUB, 28))
-W("where", o, "새 상태가 생기면 이 질문을 위에서부터 차례로 해 봐요. 처음 예가 나오는 곳에 둬요. 서버에 저장해야 하는 값이면 서버 컴포넌트에서 읽어요. 주소로 공유해야 하면 URL, 이 손님 브라우저에서만 쓰고 페이지를 옮겨도 남아야 하면 Zustand예요. 폼을 보내고 결과만 보여 주면 Server Action과 useActionState, 서버 목록을 계속 새로 받아야 하면 TanStack Query예요. 다섯 번 다 아니면, 예를 들어 열고 닫는 메뉴 하나처럼 그 컴포넌트에서만 쓰는 값이면 88에서 배운 useState로 충분해요.")
+W("where", o, "새 상태가 생기면 이 질문을 위에서부터 차례로 해 봐요. 처음 예가 나오는 곳에 둬요. 서버에 저장해야 하는 값이면 서버 컴포넌트에서 읽어요. 주소로 공유해야 하면 URL, 이 손님 브라우저에서만 쓰고 페이지를 옮겨도 남아야 하면 Zustand예요. 폼을 보내고 결과만 보여 주면 Server Action과 useActionState, 서버 목록을 계속 새로 받아야 하면 TanStack Query예요. 다섯 번 다 아니면, 예를 들어 열고 닫는 메뉴 하나처럼 그 컴포넌트에서만 쓰는 값이면 React 9강에서 배운 useState로 충분해요.")
 
 # =====================================================================================================================
 # Part 6: compare
@@ -42,11 +42,11 @@ W("where", o, "새 상태가 생기면 이 질문을 위에서부터 차례로 �
 o = [sec("cmp1")] + head(P6, "placeOrder와 POST /api/orders는 같은 addOrder로 저장해요")
 LX, RX, CW = 96, 1004, 820
 o.append(p(f"position:absolute;left:{LX}px;top:196px;font-size:30px;font-weight:900;color:{ACT}", "placeOrder (Server Action)"))
-o.append(p(f"position:absolute;left:{RX}px;top:196px;font-size:30px;font-weight:900;color:{SRV}", "POST /api/orders (107 Route Handler)"))
+o.append(p(f"position:absolute;left:{RX}px;top:196px;font-size:30px;font-weight:900;color:{SRV}", "POST /api/orders (14강 Route Handler)"))
 o.append(card(LX, 250, CW, 120, p(f"font-family:{MONO};font-size:24px;color:{INK}", "&lt;form action={formAction}&gt;") + p(f"margin-top:8px;font-size:22px;color:{SUB}", "우리 앱의 폼만 불러요 · FormData")))
 pc = 'curl -i -X POST localhost:3000/api/orders -H "Content-Type: application/json" -d \'{"customer":"바다","items":[{"menuId":4,"qty":1}]}\''
 o.append(card(RX, 250, CW, 120, p(f"font-family:{MONO};font-size:17px;line-height:1.45;color:{INK};word-break:break-all", e(pc)) + p(f"margin-top:6px;font-size:22px;color:{SUB}", "fetch, curl, 다른 앱 누구나 · JSON 본문"), 1))
-o.append(nbox(560, 420, 800, 110, "같은 모양의 zod → addOrder", SRV, "data/orders.ts (107)", 2, fs=32))
+o.append(nbox(560, 420, 800, 110, "같은 모양의 zod → addOrder", SRV, "data/orders.ts (14강)", 2, fs=32))
 o.append(arrow(LX + CW / 2, 378, 760, 412, ACT, 2, 4, 16))
 o.append(arrow(RX + CW / 2, 378, 1160, 412, SRV, 2, 4, 16))
 ok_ = RES["actions"]["post_ok"]["out"].replace("\r", "").split("\n")
@@ -55,7 +55,7 @@ okb = next(l for l in ok_ if l.startswith("{"))
 badb = next(l for l in bad_ if l.startswith("{"))
 o.append(jcard(LX, 590, CW, "돌려받는 것: state", e(cart_post(1)) + "<br>" + e(cart_post(0)), ACT, rise(3), 20, sub="실패도 200 응답의 값이에요. pending은 useActionState가 줘요"))
 o.append(jcard(RX, 590, CW, "돌려받는 것: 응답", f'<b style="color:{OKC}">{e(ok_[0])}</b><br>{e(okb)}<br><b style="color:{ERRC}">{e(bad_[0])}</b><br>{e(badb)}', SRV, rise(3), 18, sub="상태 코드로 성공과 실패를 나눠요. 기다리는 표시는 직접 만들어요"))
-W("cmp1", o, "107에서 만든 POST /api/orders도 주문을 받아요. 둘 다 같은 모양의 zod로 검사하고 같은 addOrder로 저장해요. 다른 점은 부르는 쪽과 돌려받는 모양이에요. placeOrder는 우리 앱의 form만 부를 수 있고, FormData를 받아 결과를 state로 돌려줘요. 실패해도 응답은 200이고 값 안의 message와 errors로 알려요. POST /api/orders는 주소가 있어서 fetch, curl, 다른 앱 누구나 JSON으로 부를 수 있고, 201과 400 같은 상태 코드로 성공과 실패를 나눠요. 우리 앱의 주문 폼에는 placeOrder가, 다른 앱이나 키오스크가 주문할 때는 API가 맞아요. 왼쪽 두 값은 4파트에서 브라우저가 실제로 받은 응답이고, 오른쪽 두 응답은 그 curl 명령으로 받은 실제 응답의 첫 줄과 본문이에요(실패 쪽은 items를 []로 보냈어요). 머리글 줄은 뺐어요.")
+W("cmp1", o, "14강에서 만든 POST /api/orders도 주문을 받아요. 둘 다 같은 모양의 zod로 검사하고 같은 addOrder로 저장해요. 다른 점은 부르는 쪽과 돌려받는 모양이에요. placeOrder는 우리 앱의 form만 부를 수 있고, FormData를 받아 결과를 state로 돌려줘요. 실패해도 응답은 200이고 값 안의 message와 errors로 알려요. POST /api/orders는 주소가 있어서 fetch, curl, 다른 앱 누구나 JSON으로 부를 수 있고, 201과 400 같은 상태 코드로 성공과 실패를 나눠요. 우리 앱의 주문 폼에는 placeOrder가, 다른 앱이나 키오스크가 주문할 때는 API가 맞아요. 왼쪽 두 값은 4파트에서 브라우저가 실제로 받은 응답이고, 오른쪽 두 응답은 그 curl 명령으로 받은 실제 응답의 첫 줄과 본문이에요(실패 쪽은 items를 []로 보냈어요). 머리글 줄은 뺐어요.")
 
 o = [sec("cmp2")] + head(P6, "useActionState는 폼 결과를, useMutation은 버튼의 요청을 맡아요")
 e1 = edn("components/OrderForm.tsx", [(13, 13), None, (36, 36), None, (57, 57)], 96, 196, 1728, 22, tid="e1")
@@ -70,7 +70,7 @@ CT = [("보내는 것", "form의 FormData → placeOrder", "mutate(id) → fetch
       ("끝난 뒤", "돌려준 값이 state가 돼요", "onSuccess에서 invalidateQueries")]
 ty = e2.top + e2.h + 30
 o.append(f'<div{rise(3)} style="position:absolute;left:96px;top:{ty}px;width:1728px;height:44px;display:flex;flex-direction:row;align-items:center">'
-         + p("width:240px", "") + p(f"width:744px;font-size:26px;font-weight:900;color:{ACT}", "OrderForm (112)") + p(f"flex:1;font-size:26px;font-weight:900;color:{QRY}", "OrderAdmin (111)") + '</div>')
+         + p("width:240px", "") + p(f"width:744px;font-size:26px;font-weight:900;color:{ACT}", "OrderForm (19강)") + p(f"flex:1;font-size:26px;font-weight:900;color:{QRY}", "OrderAdmin (18강)") + '</div>')
 for k, (a_, b_, c_) in enumerate(CT):
     o.append(f'<div{rise(3)}{DELAY(k * 70)} style="position:absolute;left:96px;top:{ty + 50 + k * 76}px;width:1728px;height:76px;display:flex;flex-direction:row;align-items:center;border-top:2px solid {LINE}">'
              + p(f"width:240px;font-size:26px;font-weight:700;color:{GRAY}", e(a_))
@@ -149,7 +149,7 @@ W("er3", o, "숨은 칸 value에 배열을 그대로 넣으면 npm run build의 
 # =====================================================================================================================
 o = [sec("rt1")] + head(P8, "담아 둔 사이에 모카가 품절되면 주문이 거절되고 장바구니는 남아요")
 am, amh = shot_img(96, 250, 760, "admin_mocha", (0, 640, 1120, 1080))
-o.append(p(f"position:absolute;left:96px;top:196px;font-size:26px;font-weight:700;color:{SRV}", "가게: /admin에서 모카를 품절로(106)"))
+o.append(p(f"position:absolute;left:96px;top:196px;font-size:26px;font-weight:700;color:{SRV}", "가게: /admin에서 모카를 품절로(13강)"))
 o.append(am)
 rmo = R("admin_mocha", "button", "품절", 1)
 s_ = 760 / 1120
@@ -167,7 +167,7 @@ o.append(ring(4, x_, y_, w_, h_, CART, 5))
 o.append(tag(96, 250 + amh + 50, "장바구니는 브라우저에 있어서 품절을 몰라요", CART, 4, 26, lead=False))
 o.append(tag(96, 250 + amh + 100, "addOrder가 새로 읽은 메뉴에서 품절을 봐요", SRV, 4, 26, lead=False))
 o.append(tag(96, 250 + amh + 150, "orderId가 없으니 1잔이 남아요. 빼고 다시 주문해요", ERRC, 4, 26, lead=False))
-W("rt1", o, "하늘이 모카 1잔을 담아 두었어요. 그 사이에 가게가 /admin에서 모카를 품절로 바꿨어요(106의 toggleSoldOut과 updateTag(\"menus\")). 장바구니는 하늘 브라우저에 있으니 모카가 그대로 남아 있어요. 그대로 주문하면 addOrder가 getMenus()로 새로 읽은 메뉴에서 품절을 보고 OrderError를 던지고, placeOrder가 모카는 지금 품절이에요를 돌려줘요. orderId가 없으니 장바구니는 비지 않아요. 하늘은 모카만 빼고 다시 주문하면 돼요. 품절 검사를 브라우저의 카드에만 맡겼다면 이 주문이 그대로 들어갔을 거예요." + SHOT)
+W("rt1", o, "하늘이 모카 1잔을 담아 두었어요. 그 사이에 가게가 /admin에서 모카를 품절로 바꿨어요(13강의 toggleSoldOut과 updateTag(\"menus\")). 장바구니는 하늘 브라우저에 있으니 모카가 그대로 남아 있어요. 그대로 주문하면 addOrder가 getMenus()로 새로 읽은 메뉴에서 품절을 보고 OrderError를 던지고, placeOrder가 모카는 지금 품절이에요를 돌려줘요. orderId가 없으니 장바구니는 비지 않아요. 하늘은 모카만 빼고 다시 주문하면 돼요. 품절 검사를 브라우저의 카드에만 맡겼다면 이 주문이 그대로 들어갔을 거예요." + SHOT)
 
 o = [sec("rt2")] + head(P8, "숨은 칸의 가격을 100원으로 고쳐 보내도 4500원으로 저장돼요")
 tb = json.loads(RES["tamperBefore"])
@@ -193,7 +193,7 @@ W("rt2", o, "바다가 아메리카노 2잔을 담고 개발자 도구의 Elemen
 
 o = [sec("rt3")] + head(P8, "Vercel에서는 data/orders.json에 주문을 쓸 수 없어요")
 o.append(nbox(96, 220, 820, 170, "내 컴퓨터 · npm run dev", OR, "data/orders.json 읽고 쓰기", None, fs=34, sfs=24))
-o.append(nbox(1004, 220, 820, 170, "Vercel (103)", PUR, "배포한 파일은 고쳐 쓸 수 없어요", 1, fs=34, sfs=24, subc=ERRC))
+o.append(nbox(1004, 220, 820, 170, "Vercel (10강)", PUR, "배포한 파일은 고쳐 쓸 수 없어요", 1, fs=34, sfs=24, subc=ERRC))
 o.append(arrow(924, 305, 994, 305, GRAY, 1, 4, 16))
 ORF = [l for l in F("data/orders.ts") if l.startswith("export ")]
 MNF = [l for l in F("data/menus.ts") if l.startswith("export async")]
@@ -204,7 +204,7 @@ for k, n in enumerate(fn):
     o.append(chip(96 + (k % 4) * 430, 510 + (k // 4) * 80, n + "()", SRV, rise(2) + DELAY(k * 50), 28))
 o.append(p(f"position:absolute;left:96px;top:700px;font-size:30px;font-weight:900;color:{ACT}", "그대로 쓰는 것: placeOrder, OrderForm, /api/orders", fade(3)))
 o.append(p(f"position:absolute;left:96px;top:770px;width:1728px;font-size:28px;line-height:1.5;color:{SUB};word-break:keep-all", "함수 안쪽만 파일 읽기에서 Supabase 데이터베이스 묻기로 바꿔요. 부르는 쪽은 이름만 알면 돼요", fade(3)))
-W("rt3", o, "지금 주문은 data/orders.json 파일에 적혀요. 103처럼 Vercel에 올리면 메뉴는 열리지만 주문은 저장되지 않아요. Vercel 서버에서는 배포한 프로젝트의 파일을 고쳐 쓸 수 없기 때문이에요. 품절 바꾸기와 메뉴 추가도 같은 까닭으로 저장되지 않아요. 다음 챕터에서는 Supabase 데이터베이스로 옮겨요. 이때 data/orders.ts와 data/menus.ts의 함수 이름은 그대로 두고 함수 안쪽만 바꿔요. placeOrder, OrderForm, /api/orders는 이름만 알고 부르니 고치지 않아도 돼요. 아래 이름은 지금 두 파일이 export하는 실제 함수 이름이에요.")
+W("rt3", o, "지금 주문은 data/orders.json 파일에 적혀요. 10강처럼 Vercel에 올리면 메뉴는 열리지만 주문은 저장되지 않아요. Vercel 서버에서는 배포한 프로젝트의 파일을 고쳐 쓸 수 없기 때문이에요. 품절 바꾸기와 메뉴 추가도 같은 까닭으로 저장되지 않아요. 다음 챕터에서는 Supabase 데이터베이스로 옮겨요. 이때 data/orders.ts와 data/menus.ts의 함수 이름은 그대로 두고 함수 안쪽만 바꿔요. placeOrder, OrderForm, /api/orders는 이름만 알고 부르니 고치지 않아도 돼요. 아래 이름은 지금 두 파일이 export하는 실제 함수 이름이에요.")
 
 # =====================================================================================================================
 # wrap up
@@ -290,8 +290,8 @@ for i, (ic, c, h, a_, b_) in enumerate(PARTS):
              f'<p style="flex:1;font-size:38px;font-weight:700;color:{INK}">{e(h)}</p><p style="font-size:28px;color:{GRAY}">{rng}</p></div>')
 t.append(f'<p style="position:absolute;left:96px;top:900px;font-size:30px;color:{SUB}">{page.get("trouble", 0)}~{page.get("cheatsheet", 0)}쪽은 막힐 때, 정리, 한 장 요약이에요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
-    f.write("\n".join(t) + "\n<aside>" + e("1파트는 104~111에서 만든 조각과 주문 버튼이 없는 장바구니, 큰 그림이에요. 2파트는 새 파일 두 개를 쓰고 첫 주문을 넣어요. 3파트는 숨은 칸, JSON.parse와 zod, addOrder, 서버가 가격을 다시 채우는 까닭, 품절 문구, 장바구니 비우기를 하나씩 봐요. 4파트는 손님이 되어 검색부터 가게의 완료까지 브라우저로 따라가요. 5파트는 상태 다섯 가지를 어디에 두었는지 정리하고, 6파트는 Route Handler와 useMutation과 비교해요. 7파트는 자주 나는 오류 셋, 8파트는 품절, 가격을 고친 주문, Vercel에 올릴 때의 문제예요.") + "</aside>\n</section>\n")
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-15T05:00:00Z"}, "lists": "js", "title": "Next.js 19: 미니 프로젝트, 카페 주문 앱", "order": ORDER, "sections": SECTIONS,
+    f.write("\n".join(t) + "\n<aside>" + e("1파트는 11~18강에서 만든 조각과 주문 버튼이 없는 장바구니, 큰 그림이에요. 2파트는 새 파일 두 개를 쓰고 첫 주문을 넣어요. 3파트는 숨은 칸, JSON.parse와 zod, addOrder, 서버가 가격을 다시 채우는 까닭, 품절 문구, 장바구니 비우기를 하나씩 봐요. 4파트는 손님이 되어 검색부터 가게의 완료까지 브라우저로 따라가요. 5파트는 상태 다섯 가지를 어디에 두었는지 정리하고, 6파트는 Route Handler와 useMutation과 비교해요. 7파트는 자주 나는 오류 셋, 8파트는 품절, 가격을 고친 주문, Vercel에 올릴 때의 문제예요.") + "</aside>\n</section>\n")
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-15T05:00:00Z"}, "lists": "js", "title": "미니 프로젝트: 카페 주문 앱", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},
         "designSystems": []}

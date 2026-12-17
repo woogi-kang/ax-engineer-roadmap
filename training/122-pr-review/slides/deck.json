@@ -5,7 +5,7 @@
     "at": "2026-12-17T09:00:00Z"
   },
   "lists": "css",
-  "title": "PR 리뷰하고 합치기",
+  "title": "코드 리뷰와 PR 병합",
   "order": [
     "cover",
     "toc",

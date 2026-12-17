@@ -5,7 +5,7 @@
     "at": "2026-12-15T14:00:00Z"
   },
   "lists": "js",
-  "title": "Next.js 17: TanStack Query 1, 읽기와 캐시",
+  "title": "TanStack Query: 조회와 캐시",
   "order": [
     "cover",
     "toc",
