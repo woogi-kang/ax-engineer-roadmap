@@ -60,6 +60,15 @@ P1~P3의 통과 근거와 [P4 실전 통과 또는 시뮬레이션 검증](04-pr
 
 형식과 `allowed-tools`의 한계는 [에이전트 시스템](../technical-foundations/agent-systems.md#업무-절차를-skills로-재사용할-때)을 따른다. 이 실습 안내와 카드 작성만으로 설치·실행·운영 재사용이 검증됐다고 표시하지 않는다.
 
+### 저장소 내 재사용 레퍼런스 구현
+
+실제 `SKILL.md` 패키징과 공용 백엔드·평가 하네스 분리 예시는 다음 저장소 코드에서 확인할 수 있다. 이 레퍼런스 코드는 구조 참고용이며, 두 번째 업무의 독립 검수·회귀 평가·운영 인수인계 통과 기준을 대체하지 않는다.
+
+- [`skills/hwpx-kit/SKILL.md`](../skills/hwpx-kit/SKILL.md): 순수 Python `.hwpx`(OWPML) 파싱·템플릿 채우기 스킬. CLI(에이전트 호출)와 라이브러리(`capstone/` 직접 import) 공용 구조.
+- [`skills/kr-public-api/SKILL.md`](../skills/kr-public-api/SKILL.md): 나라장터(`kr_g2b`)·국세청(`kr_nts_biz`)·법제처(`kr_law`)·기업마당(`kr_bizinfo`) 공식 Open API 커넥터 팩(Replay/Live 이중 모드, `citation` 반환).
+- [`capstone/README.md`](../capstone/README.md): 위 두 스킬을 하나의 FastAPI 워크벤치(최신본 관리·Pre-Retrieval ACL·HITL 승인)로 조합한 레퍼런스 앱.
+- [`labs/README.ko.md`](../labs/README.ko.md) 및 [`labs/shared/eval_runner.py`](../labs/shared/eval_runner.py): 공통 평가 러너·릴리스 게이트 분리 예시.
+
 ## 공통 하네스 후보
 
 - 업무·실행 식별자

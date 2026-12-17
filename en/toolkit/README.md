@@ -5,13 +5,13 @@ These templates help AX Engineers and their collaborators check decisions, owner
 ## Templates
 
 - [Workflow discovery card](workflow-discovery-card.md)
-- [Use-case scorecard](use-case-scorecard.md)
-- [Workflow execution rules](execution-contract.md)
-- [Experiment card](experiment-card.md)
+- [Use-case scorecard](use-case-scorecard.md) (includes AX Desk 3-candidate worked example)
+- [Workflow execution rules](execution-contract.md) (includes AX Desk simulation worked example)
+- [Experiment card](experiment-card.md) (includes AX Desk v0.4 Holdout eval worked example)
 - [Evidence ledger](evidence-ledger.md)
 - [Case-study template](case-study-template.md)
-- [Reusable skill card](reusable-skill-card.md)
-- [UI integration checklist](ui-integration-checklist.md)
+- [Reusable Skill Review Card](reusable-skill-card.md) (includes `hwpx-kit` and `kr-public-api` worked example)
+- [UI Integration Practice Checklist](ui-integration-checklist.md)
 - [Applied AX case catalog](../case-studies/README.md)
 - [Capstone design checklist](../research/ax-failure-cases.md#checklist-for-capstone-design): questions drawn from public failure and stop cases. Carry the answers into the workflow execution rules and experiment card.
 

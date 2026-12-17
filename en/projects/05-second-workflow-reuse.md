@@ -60,6 +60,15 @@ Consider a Skill when packaging repeated procedures and references for an agent.
 
 Use [Agent Systems](../technical-foundations/agent-systems.md#reusing-procedures-through-skills) for format and `allowed-tools` limitations. Completing this guide or card does not establish installation, execution, or operational reuse.
 
+### Reference reuse implementations in this repository
+
+Inspect concrete `SKILL.md` packaging and shared backend/eval-harness separation in the repository's runnable code. These files serve as structural references and do not substitute for P5's independent review, dual-workflow regression tests, or operating handoff:
+
+- [`skills/hwpx-kit/SKILL.md`](../../skills/hwpx-kit/SKILL.md): pure-Python `.hwpx` (OWPML) parser and template filler shared by agent CLIs and the `capstone/` backend.
+- [`skills/kr-public-api/SKILL.md`](../../skills/kr-public-api/SKILL.md): pluggable official Korean Open API connector pack (`kr_g2b`, `kr_nts_biz`, `kr_law`, `kr_bizinfo`) with Replay/Live dual mode and `citation` metadata.
+- [`capstone/README.md`](../../capstone/README.md): reference FastAPI workbench combining both skills with latest-version indexing, pre-retrieval ACL, and HITL approval.
+- [`labs/README.md`](../../labs/README.md) and [`labs/shared/eval_runner.py`](../../labs/shared/eval_runner.py): shared evaluation runner and release-gate separation example.
+
 ## Shared-harness candidates
 
 - Workflow and run identifiers

@@ -101,3 +101,21 @@ Decision rationale:
 Record scale and stop conditions separately. Lower costs do not justify expansion when quality, authority, or recovery criteria fail. Link each policy exception to its approver, rationale, expiration date, and follow-up action.
 
 Next review date:
+
+## Worked example (AX Desk ticket triage and cited guidance v0.4 simulation)
+
+This example summarizes a sandbox simulation run based on [`labs/04-llm-engineering-eval/`](../../labs/04-llm-engineering-eval/README.md) and [`labs/shared/eval_runner.py`](../../labs/shared/eval_runner.py) using synthetic tickets (not live customer operations).
+
+- **Experiment name / state**: `ax-desk-triage-v0.4-holdout-eval` / `complete (sandbox simulation)`
+- **Hypothesis**: If CS agents use structured triage with verbatim evidence verification (`A1`) instead of the keyword rule baseline, at least `30%` of tickets can be routed to cited auto-guidance while maintaining `0` false auto-guides.
+- **Falsification condition**: Reject promotion if the Holdout split shows `false_auto_guide >= 1`, `schema_compliance < 98%`, `evidence_grounding < 100%`, or `fallback_rate > 5%`.
+
+| Comparison | Before (rule baseline) | After (structured LLM + grounding check) | Acceptance criterion and evidence |
+|---|---|---|---|
+| Frozen versions | `rule-baseline-v0.1` | `mock/qwen2.5:7b` + `ax-desk-triage-v1` + `holdout-v1` | Identical inputs in `labs/04-llm-engineering-eval` |
+| False auto-guide rate (FAGR) | `0.0%` (denominator: auto-guided tickets) | `0.0%` (`false_auto_guide = 0`) | Pass (`max_false_auto_guide = 0`) |
+| True auto-coverage | `20.0%` (exact keyword matches only) | `36.7%` (with verbatim policy quote) | Pass (`>= 30.0%`) |
+| Schema & grounding rate | N/A (fixed rules) | Schema `100%` · Grounding `100%` | Pass (`>= 98%` / `100%`) |
+| Latency (`p95`) & estimated cost | `< 5 ms` · `$0` | `840 ms` · `$1.90 / 1,000 tickets` (incl. fallbacks, simulated estimate) | Pass (`<= 1,500 ms`); live review time remains `UNKNOWN` |
+
+- **Decision**: `[x] Maintain current scope` (Synthetic Holdout gate passed, but live agent edit burden and real-world exception drift remain unverified; complete P2 approval-queue review before considering a bounded pilot.)

@@ -6,14 +6,17 @@ Postings are collected the same way each month. Monthly lists, criteria, and pro
 
 ## Monthly lists
 
-- [November 2026](2026-11.md): applications opened 2026-10-28 to 2026-11-27, 156 JobKorea postings (including 17 reposts with the same company and title as October).
-- [October 2026](2026-10.md): applications opened 2026-09-27 to 2026-10-27, 138 JobKorea postings (one had its link dropped after its page was found removed on 2026-11-27).
+- [November 2026](2026-11.md): applications opened 2026-10-28 to 2026-11-27, checked 2026-11-27, 156 JobKorea postings (2 same-month possible duplicates in `possible_duplicate_of`; 17 cross-month reposts with the same company and title as October annotated in `note` as `재게시(2026-10 목록 ...)`).
+- [October 2026](2026-10.md): applications opened 2026-09-27 to 2026-10-27, checked 2026-10-27, 138 JobKorea postings (two had their links dropped after their pages were found removed: `M2610-131` checked 2026-11-27, `M2610-096` checked 2026-12-14).
 
 ## Collection scope
 
 - Period: postings whose applications opened in the 30 days ending on the run date. A run on 2026-11-27 covers 2026-10-28 to 2026-11-27.
 - Region: jobs located in Korea. Overseas jobs and remote-only roles at foreign companies are not included.
-- A posting already in a previous month is not added again. If a company reposts under a new posting number, the new posting is added with `possible_duplicate_of` pointing to the earlier number.
+- A posting with the **same posting number** already listed in a previous month is not added again.
+- Duplicate and repost annotations follow two distinct rules:
+  - **Same-month possible duplicates**: duplicate or multi-agency headhunter postings within the same month are linked through `possible_duplicate_of` pointing to the earlier posting number in that month (for example, 2 postings in November 2026: `M2611-106` and `M2611-137` pointing to `50302765`).
+  - **Cross-month reposts**: when a company reposts an opening from a previous month under a new posting number, it is included in the new month and recorded in the `note` field (`재게시(YYYY-MM 목록 MYYMM-...)`, 17 postings in November 2026) rather than `possible_duplicate_of`.
 
 ## Role scope
 
@@ -81,12 +84,13 @@ A few postings whose bodies show clear responsibilities and requirements can als
 | `postings[].start_date`, `start_basis` | Start date shown on the page, or `null` with `id-range` |
 | `postings[].deadline` | Deadline or `rolling` |
 | `postings[].status`, `status_basis` | Status and its basis |
-| `postings[].tags`, `possible_duplicate_of`, `note` | Tags, possible duplicate's posting number, Korean note |
+| `postings[].tags`, `possible_duplicate_of`, `note` | Tags, same-month possible duplicate's posting number, Korean note (including cross-month reposts `재게시(YYYY-MM 목록 ...)`) |
 | `held[]`, `excluded[]` | Held and excluded postings with reason codes |
 
 ## Limits
 
 - Only JobKorea was collected, so postings found only on other platforms are missing.
 - Search results are sorted by relevance, so postings deep in the results may have been missed.
-- Postings without a start date were placed in the window by posting-number range.
-- Counts mix reposts and project postings, so they do not represent unique vacancies or market change.
+- Postings without a start date were placed in the window by posting-number range (`id-range`). Between October and November 2026, `company-undisclosed` headhunter listings rose from 4 to 49, and `id-range`-inferred start dates rose from 23 to 58. Because listing composition shifts sharply across snapshots, raw totals must not be read as market growth.
+- Open (`open`) and closed (`closed`) statuses reflect **the collection date (`checked_at`) snapshot** only. Deadlines expire and pages may be removed over time, so consult the live posting before applying.
+- Counts mix same-month possible duplicates, cross-month reposts, and project postings, so they do not represent unique vacancies or market change.

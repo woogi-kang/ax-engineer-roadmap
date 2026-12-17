@@ -51,6 +51,19 @@ flowchart LR
 
 UI 실습에는 기존의 허용된 테스트 시스템을 사용한다. 사용할 환경이 없으면 설계와 모의 검토 범위만 표시한다. 새 표준 제안을 기다리지 않고 현재 지원되는 방식으로 진행하며, 제안 상태는 [검토 목록](../research/standards-watchlist.md)에 따로 기록한다.
 
+## 주차별 실행 코드 랩 연계
+
+각 주차의 설계·평가·통제 기준은 저장소의 실행 가능한 [`labs/`](../labs/README.ko.md) (10단계, 80 tests)와 [`skills/`](../skills/README.md)·[`capstone/`](../capstone/README.md)으로 함께 연습할 수 있다. 코드 랩 통과는 기술 원리 확인이며 주차별 독립 검수·트랙별 완료 조건을 대신하지 않는다.
+
+| 주차 | 사이클 목표 | 대응 코드 랩 · 레퍼런스 |
+|---|---|---|
+| 1주차 | 업무 선택과 기준선 | [`labs/01-discovery`](../labs/01-discovery/README.md) (티켓 프로파일링·Rule Baseline·ROI) |
+| 2주차 | 업무 흐름 재설계와 데이터 계약 | [`labs/02-process-redesign`](../labs/02-process-redesign/README.md) (상태 머신·승인 경계) |
+| 3~4주차 | 보조 기능 구현과 P1 평가 게이트 | [`labs/04-llm-engineering-eval`](../labs/04-llm-engineering-eval/README.md), [`labs/05-local-llm-serving`](../labs/05-local-llm-serving/README.md), [`labs/06-enterprise-rag`](../labs/06-enterprise-rag/README.md) |
+| 5~6주차 | 실행 규칙·샌드박스 통합·보안 통제 | [`labs/03-reliable-automation`](../labs/03-reliable-automation/README.md), [`labs/07-agents-and-mcp`](../labs/07-agents-and-mcp/README.md), [`labs/08-hitl-workflows`](../labs/08-hitl-workflows/README.md), [`labs/09-enterprise-security`](../labs/09-enterprise-security/README.md) |
+| 7~8주차 | 배포·관측·롤백과 인수인계 | [`labs/10-llmops-operations`](../labs/10-llmops-operations/README.md) (OTel·카나리·서킷브레이커·장애 메모) |
+| 9~12주차 | 두 번째 업무 재사용과 표준화 | [`skills/hwpx-kit`](../skills/hwpx-kit/SKILL.md), [`skills/kr-public-api`](../skills/kr-public-api/SKILL.md), [`capstone/`](../capstone/README.md) |
+
 ## 사이클 1. 문제와 해법 검증
 
 ### 1주차: 업무 선택과 기준선

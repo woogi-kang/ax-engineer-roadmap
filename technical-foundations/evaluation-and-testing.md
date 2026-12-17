@@ -27,11 +27,52 @@ LLM 시스템은 입력, 검색, 모델, 프롬프트, 도구, 정책, 외부 �
 
 ### 최종 상태와 반복 실행
 
-완료했다는 답변과 실제 업무 결과를 따로 판정한다. 예약 업무라면 완료 문구뿐 아니라 원본 시스템의 예약 상태와 중복 여부를 확인한다. 같은 사례를 여러 번 실행하고 시도 수, 성공 수, 치명적 실패, 비용·지연 분포를 남긴다. 반복 시도 중 한 번 이상 성공한 사례의 비율과 모든 반복에서 성공한 사례의 비율을 섞지 않는다. 이런 구분은 [Anthropic의 에이전트 평가 안내](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)에 설명돼 있다 (발행일 2026-01-09, 확인일 2026-10-26).
+완료했다는 답변과 실제 업무 결과를 따로 판정한다. 예약 업무라면 완료 문구뿐 아니라 원본 시스템의 예약 상태와 중복 여부를 확인한다. 같은 사례를 여러 번 실행하고 시도 수, 성공 수, 치명적 실패, 비용·지연 분포를 남긴다. 반복 실행 지표와 오류율의 분모는 명확히 분리한다.
+
+- **`pass@k` vs `pass^k`**: `pass@k`는 `k`번 시도 중 한 번 이상 성공한 비율(잠재 능력), `pass^k`는 `k`번 모두 성공한 비율(운영 일관성)이다. 단일 성공률이 90%라도 5회 연속 성공률(`pass^5`)은 약 59%로 떨어진다. 두 지표를 섞어 보고하지 않는다. 이 구분은 [Anthropic의 에이전트 평가 안내](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)에 설명돼 있다 (발행일 2026-01-09, 재확인일 2026-12-17).
+- **분모 명시 오류율 (`false_auto_guide_rate`)**: 자동 안내 오판율은 전체 티켓이 아니라 **자동 안내로 판정된 티켓 수(`true_auto_guide + false_auto_guide`)**를 분모로 계산한다. 자동 처리 비율이 30%일 때 전체 티켓으로 나누면 오판 위험이 3배 이상 과소평가된다.
 
 독립 반복 평가에서는 매 시도 전에 같은 초기 데이터를 복원하고 이전 실행의 기록·캐시·외부 변경을 격리한다. 중복 요청과 재접속 시험은 의도적으로 상태를 유지하는 별도 시나리오로 둔다.
 
 반복 횟수와 표본은 업무 위험과 비용에 맞게 정한다. 평가기가 알려진 정답과 실패를 제대로 구분하는지 먼저 확인하고 사례별 실행 기록을 보존한다. 합성 데이터 결과를 실제 조직의 생산성으로 환산하지 않는다.
+
+### Golden·Holdout 데이터 거버넌스와 LLM-as-a-Judge 보정
+
+| 구분 | 용도 | 접근·갱신 규칙 |
+|---|---|---|
+| **Golden 세트** | 프롬프트·검색·도구 설계 반복 개선, 개발 중 회귀 확인 | 구현자가 열람·디버깅 가능, 정상·경계·실패·공격 유형 균형 유지 |
+| **Holdout 세트** | 배포 전 릴리스 게이트 최종 판정 | 개발·튜닝 중 미열람 유지, 운영에서 새로 발견된 실패를 정기 편입·버전 고정 |
+
+LLM-as-a-Judge를 보조 평가기로 쓸 때는 모델 점수를 그대로 믿지 않고 사람 판정으로 보정(calibration)한다.
+- **판정자 일치도**: 도메인 담당자 2명 이상의 합의 표본(최소 30~50건)과 비교해 **Cohen's κ(카파) ≥ 0.75** 수준을 확인한 뒤 보조 지표로 사용한다.
+- **편향 차단**: 쌍대 비교(pairwise)에서는 A/B 순서를 뒤집어 위치 편향(position bias)을 점검하고, 긴 답변에 가점을 주는 장황함 편향(verbosity bias)을 루브릭에 명시해 통제하며, 가능하면 생성 모델과 다른 계열의 모델을 판정기로 분리한다.
+
+### CI 릴리스 게이트와 평가 하네스 선택
+
+릴리스 게이트는 평균 점수가 아니라 치명적 실패 차단(hard gate)과 비용·지연 한도를 코드로 선언해 CI에서 자동 판정한다.
+
+```yaml
+release_gate:
+  dataset_split: holdout
+  version: ax-desk-holdout-v1.2
+  thresholds:
+    max_false_auto_guide: 0        # 자동 안내 오판 0건(치명적 실패 hard gate)
+    min_auto_coverage: 0.30        # 전체 대비 정상 자동 안내 비중
+    min_schema_compliance: 0.98    # JSON Schema 준수율
+    min_evidence_grounding: 1.00   # 원문 근거 일치율
+    max_fallback_rate: 0.05        # 파싱·타임아웃 폴백 상한
+    max_p95_latency_ms: 1500       # p95 지연 상한
+    min_pass_pow_3: 0.95           # 3회 독립 반복 모두 성공 비율
+```
+
+OpenAI 호스팅 Evals 플랫폼은 `2026-11-30`에 종료됐고 레거시 `openai/evals` 저장소만으로는 최신 에이전트·CI 평가를 다루기 어렵다. 운영 환경에서는 유지보수가 활발한 오픈소스 평가 하네스를 목적에 맞게 고른다.
+
+| 하네스 | 강점 | 주 적용 지점 |
+|---|---|---|
+| **Promptfoo** | 선언형 YAML 회귀·레드팀·CI 게이트 통합 | 프롬프트·모델·도구 변경 PR 회귀 차단 |
+| **UK AISI Inspect AI** | 다단계 에이전트 샌드박스·도구 실행·반복 시행 평가 | 에이전트 루프, 권한·보안·복구 시나리오 |
+| **DeepEval** | `pytest` 통합, RAG 근거성·충실도·스키마 단위 단언 | Python 백엔드·RAG 파이프라인 CI 단위 테스트 |
+| **Langfuse** | 운영 트레이스 수집 → 실패 표본 데이터셋화 → 오프라인 재평가 연결 | 운영 관측성(P4)과 오프라인 회귀 루프 연결 |
 
 ### 무엇을 한 버전으로 볼까
 
@@ -47,6 +88,10 @@ LLM 시스템은 입력, 검색, 모델, 프롬프트, 도구, 정책, 외부 �
 6. 담당자마다 판정이 다른 사례를 모아 기준을 수정한다.
 7. 운영 중 새로운 실패를 발견하면 재현 사례를 추가한다.
 8. 압축 뒤 제약 누락, 만료된 승인, 연결 중단, 부분 성공, 취소 요청을 포함해 반복 실행한다. 최종 상태와 사람이 고친 시간까지 기록한다.
+
+실행 가능한 코드 랩과 평가 러너:
+- Golden/Holdout 분할, 구조화 출력·원문 근거 검증, 3-Mode Provider 평가: [`labs/04-llm-engineering-eval/`](../labs/04-llm-engineering-eval/README.md)
+- 분모 명시 `false_auto_guide_rate`와 `ReleaseGate` 구현체: [`labs/shared/eval_runner.py`](../labs/shared/eval_runner.py)
 
 ## 확인할 결과
 
@@ -77,6 +122,7 @@ LLM 시스템은 입력, 검색, 모델, 프롬프트, 도구, 정책, 외부 �
 
 ## 출처
 
-- [`PRIMARY_REPOSITORY` OpenAI Evals](https://github.com/openai/evals) — 2026-07-26 확인
-- [`PRIMARY_OFFICIAL` NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) — 2026-07-26 확인
+- [`PRIMARY_OFFICIAL` Anthropic, Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) (발행일 2026-01-09, 2026-12-17 재확인)
+- [`PRIMARY_REPOSITORY` Promptfoo](https://github.com/promptfoo/promptfoo) · [UK AISI Inspect AI](https://github.com/UKGovernmentBEIS/inspect_ai) · [DeepEval](https://github.com/confident-ai/deepeval) · [Langfuse](https://github.com/langfuse/langfuse) (2026-12-17 확인; OpenAI 호스팅 Evals 플랫폼 `2026-11-30` 종료 및 레거시 `openai/evals` 대체)
+- [`PRIMARY_OFFICIAL` NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) (2026-12-17 재확인)
 - [`PRIMARY_REPOSITORY` AI Agents content: unit, integration, human-in-the-loop evaluation](https://github.com/nilbuild/developer-roadmap/tree/master/roadmaps/ai-agents/content)

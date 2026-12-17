@@ -94,6 +94,19 @@ Connecting AI to existing SaaS is a reusable implementation pattern, not a stand
 
 When an organization environment is unavailable, use public or synthetic data and a sandbox. Do not claim live adoption, official process change, or organizational outcomes.
 
+## Mapping cases to runnable code (`labs/`, `skills/`, `capstone/`)
+
+Only `beauty-d2c-voc` currently ships a case-specific public simulation; the other 14 cases remain `simulation-design` documents. To practice the underlying engineering controls—idempotency, approval queues, ACL/effective-date RAG, AI Gateway guardrails, OTLP tracing, and Korean HWPX/public API connectors—use the shared runnable modules in [`labs/`](../../labs/README.md), [`skills/`](../skills/README.md), and [`capstone/`](../capstone/README.md).
+
+| Runnable module | Core engineering patterns | Related applied cases |
+|---|---|---|
+| [`labs/01-discovery`](../../labs/01-discovery/README.md) · [`02-process-redesign`](../../labs/02-process-redesign/README.md) | Rule baseline, Execution Contract, explicit state machine blocking illegal transitions | Corporate-card expense, employee lifecycle, equipment anomaly, AX Hub |
+| [`labs/03-reliable-automation`](../../labs/03-reliable-automation/README.md) | SQLite idempotent pipelines, cutoff holds, conflicting duplicate DLQ isolation, reconciliation | Electronic tax invoice, corporate-card expense, inventory exceptions, vendor account change |
+| [`labs/04-llm-engineering-eval`](../../labs/04-llm-engineering-eval/README.md) · [`06-enterprise-rag`](../../labs/06-enterprise-rag/README.md) | Structured output & grounding checks, pre-retrieval ACL/effective-date filters, abstention | Public petitions, regulated evidence document, credit underwriting, care conversations, Beauty/D2C VOC |
+| [`labs/07-agents-and-mcp`](../../labs/07-agents-and-mcp/README.md) · [`08-hitl-workflows`](../../labs/08-hitl-workflows/README.md) | Read-only MCP & Tool Guard, durable HITL approval queue, optimistic versioning, compensation | Employee lifecycle, electronic tax invoice, vendor account change, inventory exceptions, equipment anomaly, shared mail assist |
+| [`labs/09-enterprise-security`](../../labs/09-enterprise-security/README.md) · [`10-llmops-operations`](../../labs/10-llmops-operations/README.md) | Korean PII redaction, injection blocking, RBAC isolation, OTLP tracing, SLI/SLO & circuit breakers | Care conversations, employee lifecycle, public petitions, regulated documents, vendor account change, shared agent operations |
+| [`skills/hwpx-kit`](../skills/hwpx-kit/SKILL.md) · [`skills/kr-public-api`](../skills/kr-public-api/SKILL.md) · [`capstone/`](../capstone/README.md) | `.hwpx` parsing/template generation, NTS (`kr_nts_biz`) & Law (`kr_law`) Open APIs, latest-version/ACL workbench | Public petitions, regulated evidence document, vendor onboarding & account change, electronic tax invoice |
+
 ## Case metadata
 
 Each case stores the following machine-readable information in `case.json`.

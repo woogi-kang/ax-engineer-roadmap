@@ -65,6 +65,11 @@ Receive a confirmed lifecycle event
 
 A canceled hire, role change, or revised departure date does not overwrite the earlier request. The workflow keeps the relationship between versions and prepares compensation or revocation for work that already ran.
 
+### Core bottlenecks in the baseline flow
+
+- Manual chat handoffs across HRIS, IdP, work SaaS, and ITSM regularly cause duplicate-identity collisions and executions based on stale approvals after a role change.
+- Canceled hires and offboardings frequently leave orphaned SaaS licenses or active tokens behind, creating security exposure and audit gaps.
+
 ## 4. Authoritative information by system
 
 | System | Authoritative information | Decision it does not own |
@@ -75,6 +80,18 @@ A canceled hire, role change, or revised departure date does not overwrite the e
 | ITSM and MDM | Device and support-request state | Access approval |
 | Slack or email | Approval requests and notifications | Employee source record |
 | Audit store | Request, approval, action, and revocation events | Replacement for source systems |
+
+### Field-level input/output data contract
+
+| Direction | Field | Type / example | Validation and control rule |
+|---|---|---|---|
+| Input | `request_id` · `employee_id` | UUID · `EMP-1042` | Blocks duplicate execution and unresolved identity collisions |
+| Input | `lifecycle_event` · `effective_at` | `hire\|transfer\|leave\|cancel\|offboard` · ISO-8601 | Links to prior request instead of overwriting history |
+| Input | `role_version` · `policy_version` | `v4` · `access-matrix-2026.2` | Invalidates pending approval if role or access matrix changes |
+| Output | `target_system_grants[]` | System + role + sensitivity array | Prohibits automatic privileged administrator grants |
+| Output | `manager_approver_id` · `security_approver_id` | String | Separates manager work-access approval from security/data-owner approval |
+| Output | `idempotency_key` · `decision_status` | `emp:{employee_id}:{event}:v{role_version}` · Status | Records per-system partial success and pending retries explicitly |
+| Output | `revocation_token_ref` | Session/token revocation ID | Tracks IdP session kill and manual revocation for cancels/offboarding |
 
 ## 5. Execution rules
 
@@ -96,6 +113,14 @@ Every request carries `employee_id`, `lifecycle_event`, `effective_at`, `role_ve
 | P4 | Design a bounded low-privilege pilot | Prepare manual fallback, stop, and handoff criteria Planning gate only, not a complete P4 pass. |
 | P5 | Reuse rules in a second access workflow | Separate reused contracts from new exceptions |
 
+### Quantitative evaluation targets and operating cost check
+
+The figures below are **design acceptance gates** for implementation, not verified operating results.
+
+- **Minimum synthetic evaluation set**: At least 30 synthetic lifecycle events (≥3 each for hires, transfers, leaves/returns, offboardings, canceled hires, identity collisions, mid-approval role changes, and partial SaaS failures).
+- **False-auto and security thresholds**: `0` unapproved privileged or sensitive grants, `0` residual high-risk sessions/access after offboarding or canceled-hire drills, `0` stale-approval executions after role changes, `0` auto-merged identity collisions, and `0` hidden partial failures.
+- **Operating unit cost check**: Calculate `(workflow/sandbox execution cost + manager, security, and IT review labor + manual revocation/compensation cost) / (lifecycle requests reconciled cleanly against source systems, excluding duplicates)` per [production operations](../../technical-foundations/production-operations.md). Report `N/A` when completed reconciled requests equal `0`.
+
 ## 7. Evaluation and recovery
 
 | Injected failure | What to verify | Recovery |
@@ -114,6 +139,22 @@ Planned deliverables are synthetic lifecycle events, a role-access matrix, appro
 
 The case has not connected to a live organization's accounts or devices. Roles, approvers, account structures, licenses, labor processes, and security controls must be confirmed locally.
 
+### Operational handoff and runbook criteria
+
+- **Manual fallback**: On HRIS sync lag or IdP/SaaS API outage, immediately revert to IT and security's manual provisioning and revocation checklists.
+- **Stop triggers**: Pause automated provisioning immediately and alert security and People Ops on any residual offboarded access, any stale-approval grant, or any unapproved privileged-access attempt.
+- **Revocation and compensation**: On offboarding failure, kill IdP sessions and tokens first before following the manual revocation runbook; on canceled hires, trace every account and device request tied to the prior `request_id` for compensation.
+- **Handoff readiness**: IT and security operations staff must run canceled-hire compensation, partial SaaS retry, and emergency offboarding session revocation from the runbook without the builder.
+
 ## 9. Reuse decision
 
 Employee-event schemas, approval matrices, idempotency keys, partial-failure states, and revocation procedures are reuse candidates. Promote them only after a second access workflow uses them successfully.
+
+### Related runnable code in this repository
+
+No case-specific lifecycle pipeline is published yet (`simulation-design`), but learners can practice the underlying controls with these shared runnable labs:
+
+- [`labs/02-process-redesign`](../../../labs/02-process-redesign/README.md): explicit state machine blocking illegal transitions and enforcing approval boundaries
+- [`labs/08-hitl-workflows`](../../../labs/08-hitl-workflows/README.md): SQLite durable approval queue, optimistic version conflict blocking, compensating transactions, and idempotency-key recovery
+- [`labs/09-enterprise-security`](../../../labs/09-enterprise-security/README.md): AI Gateway, RBAC access boundaries/cache isolation, and audit logging
+- [`labs/10-llmops-operations`](../../../labs/10-llmops-operations/README.md): correlation-ID tracing, circuit breaker auto-halt, and incident memos

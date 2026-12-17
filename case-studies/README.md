@@ -94,6 +94,19 @@ Beauty/D2C VOC의 16건은 기존 데모를 재현하는 합성 평가 세트다
 
 조직 환경이 없다면 공개·합성 데이터와 샌드박스로 진행하고 실제 사용, 공식 절차 변경, 조직 성과를 주장하지 않는다.
 
+## 실행 가능한 코드(`labs/`, `skills/`, `capstone/`)와의 연결
+
+현재 개별 사례 전용 실행 예제가 공개된 사례는 `beauty-d2c-voc` 1개이며 나머지 14개는 `simulation-design` 단계다. 다만 설계 문서에서 요구하는 멱등성·승인 큐·권한/시행일 RAG·보안 게이트웨이·관측성·한글/공공 API 패턴은 이 저장소의 공용 실행 코드([`labs/`](../labs/README.ko.md), [`skills/`](../skills/README.md), [`capstone/`](../capstone/README.md))로 바로 실행하고 테스트할 수 있다.
+
+| 실행 모듈 | 핵심 엔지니어링 패턴 | 연결되는 주요 업무 사례 |
+|---|---|---|
+| [`labs/01-discovery`](../labs/01-discovery/README.md) · [`02-process-redesign`](../labs/02-process-redesign/README.md) | Rule Baseline, Execution Contract, 명시적 상태 머신·불법 전이 차단 | 법인카드·경비, 입사·이동·퇴사, 설비 이상 정비, AX Hub |
+| [`labs/03-reliable-automation`](../labs/03-reliable-automation/README.md) | SQLite 멱등 처리, 지연 보류, 충돌 중복 DLQ 격리, 원본 대조 | 전자세금계산서·입금 대사, 법인카드·경비, 재고 예외·발주, 거래처 계좌 변경 |
+| [`labs/04-llm-engineering-eval`](../labs/04-llm-engineering-eval/README.md) · [`06-enterprise-rag`](../labs/06-enterprise-rag/README.md) | 구조화 출력·원문 근거 검증, Pre-Retrieval ACL·시행일 필터, Abstention | 공공 민원 답변, 규제 문서 초안, 여신·인수심사, 상담·진료 기록, Beauty/D2C VOC |
+| [`labs/07-agents-and-mcp`](../labs/07-agents-and-mcp/README.md) · [`08-hitl-workflows`](../labs/08-hitl-workflows/README.md) | 읽기 전용 MCP·Tool Guard, Durable 승인 큐, 낙관적 버전 충돌·보상 트랜잭션 | 입사·이동·퇴사, 전자세금계산서, 거래처 계좌 변경, 재고 예외, 설비 이상, 공통 메일 보조 |
+| [`labs/09-enterprise-security`](../labs/09-enterprise-security/README.md) · [`10-llmops-operations`](../labs/10-llmops-operations/README.md) | 한국어 PII 마스킹, 인젝션 차단, RBAC 격리, OTLP 트레이싱, SLI/SLO·Circuit Breaker | 상담·진료 기록, 입사·이동·퇴사, 공공 민원, 규제 문서, 거래처 계좌 변경, 에이전트 운영 기반 |
+| [`skills/hwpx-kit`](../skills/hwpx-kit/SKILL.md) · [`skills/kr-public-api`](../skills/kr-public-api/SKILL.md) · [`capstone/`](../capstone/README.md) | `.hwpx` 파싱·양식 보고서 생성, 국세청(`kr_nts_biz`)·법제처(`kr_law`) 등 공공 Open API, 최신본·ACL 워크벤치 | 공공 민원 답변, 규제 문서 초안, 거래처 등록·계좌 변경, 전자세금계산서 |
+
 ## 사례 메타데이터
 
 각 사례의 `case.json`은 다음 정보를 기계가 읽을 수 있는 형식으로 기록한다.
