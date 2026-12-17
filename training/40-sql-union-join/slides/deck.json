@@ -5,7 +5,7 @@
     "at": "2026-11-18T00:00:00Z"
   },
   "lists": "css",
-  "title": "SQL 5 (UNION과 JOIN으로 결과 합치기)",
+  "title": "UNION과 JOIN",
   "order": [
     "cover",
     "toc",

@@ -56,7 +56,7 @@ W("e-port", o, "my-cafe 서버를 켜 둔 채로 다른 프로젝트에서 npm r
 o = [sec("x-friend")] + head(PART6, "친구 프로젝트를 받으면 npm install부터 쳐요", RCT)
 tx = TT(96, 214, 1040, [cmd("~", "git clone /Users/haneul/my-cafe friend-cafe")] + lines(LN("clone")) + [cmd("~", "cd friend-cafe"), cmd("friend-cafe", "npm install")] + lines(LN("install_friend")) + [cmd("friend-cafe", "npm run dev")], 26, prompt=False)
 o.append(tx.html())
-o.append(tag(tx.left + 30, tx.top + tx.h + 36, "수업에서는 GitHub 주소로 받아요 (02, 06)", GRAY, 1, 24, lead=False))
+o.append(tag(tx.left + 30, tx.top + tx.h + 36, "수업에서는 GitHub 주소로 받아요 (터미널과 Git 2강, 6강)", GRAY, 1, 24, lead=False))
 o.append(tx.boxw(2, tx.find("added"), ltext(LN("install_friend")[0]).split(",")[0], NPMC))
 TF = [n_ for n_ in R["tree_friend"] if n_ != ".git"]
 for i, n_ in enumerate(TF):
@@ -114,10 +114,10 @@ RC = [("npm create vite@latest 이름 -- --template react-ts", "새 프로젝트
       ("Ctrl+C", "서버를 끌 때", "매일"),
       ("npm run lint", "올리기 전에 실수를 찾을 때", "커밋 전에")]
 o.append(table(96, 210, 1728, ["명령", "언제", "얼마나 자주"], [(e(a), e(b), e(c)) for a, b, c in RC], [880, 560, 288], fs=27, rowh=104, attrs=STAGGER(1), mono=[0], colors={0: RCT}))
-o.append(caption("다음 82에서는 index.html, main.tsx, App.tsx가 어떻게 이어져 화면이 뜨는지 읽어요.", order=2))
-W("recap", o, "오늘 명령을 언제 치는지로 정리해요. 프로젝트를 만들 때 npm create vite를 한 번 쳐요. 질문 셋은 Oxlint, No, No예요. 부품은 npm install로 받는데, 처음과 받은 직후, 부품이 바뀌었을 때만 쳐요. 작업할 때마다 npm run dev로 켜고 Ctrl+C로 꺼요. 커밋하기 전에는 npm run lint로 실수를 찾아요. 다음 82에서는 오늘 만든 폴더의 파일을 열어 index.html에서 App.tsx까지 어떻게 이어지는지 읽어요.")
+o.append(caption("다음 3강에서는 index.html, main.tsx, App.tsx가 어떻게 이어져 화면이 뜨는지 읽어요.", order=2))
+W("recap", o, "오늘 명령을 언제 치는지로 정리해요. 프로젝트를 만들 때 npm create vite를 한 번 쳐요. 질문 셋은 Oxlint, No, No예요. 부품은 npm install로 받는데, 처음과 받은 직후, 부품이 바뀌었을 때만 쳐요. 작업할 때마다 npm run dev로 켜고 Ctrl+C로 꺼요. 커밋하기 전에는 npm run lint로 실수를 찾아요. 다음 3강에서는 오늘 만든 폴더의 파일을 열어 index.html에서 App.tsx까지 어떻게 이어지는지 읽어요.")
 
-o = [sec("cheatsheet")] + head("한 장 요약", "Vite로 React 프로젝트 만들기", RCT)
+o = [sec("cheatsheet")] + head("한 장 요약", "Vite로 프로젝트 만들기", RCT)
 o.append(p(f"position:absolute;left:96px;top:220px;font-family:{MONO};font-size:34px;font-weight:700;line-height:60px;white-space:nowrap",
            f'<span style="color:{NPMC}">npm create</span> <span style="color:{PKG}">vite@latest</span> <span style="color:{DIRC}">my-cafe</span> <span style="color:{DD}">--</span> <span style="color:{TPL}">--template react-ts</span>'))
 for col, (t_, c_) in zip([0, 11, 23, 31, 34], [("만드는 도구 실행", NPMC), ("create-vite 새 판", PKG), ("폴더 이름", DIRC), ("도구에게 넘기기", DD), ("React + TS", TPL)]):
@@ -161,7 +161,7 @@ for i, (ic, c, h, a, b_) in enumerate(PARTS):
 t.append(f'<p style="position:absolute;left:96px;top:880px;font-size:30px;color:{SUB}">{page.get("setup", 0)}쪽은 준비, {page.get("trouble", 0)}–{page.get("cheatsheet", 0)}쪽은 막힐 때와 정리, 한 장 요약이에요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
     f.write("\n".join(t) + "\n<aside>" + e("1파트에서 React 코드를 브라우저에 그냥 넣으면 왜 안 되는지 보고, Vite가 맡는 자리를 그림으로 봐요. 2파트는 만들기 명령 한 줄과 질문 세 개예요. 3파트는 npm install과 npm run dev로 부품을 받고 서버를 켜요. 4파트는 린터 Oxlint와 ESLint를 같은 실수로 비교해요. 5파트는 자주 나는 오류 네 가지, 6파트는 친구 프로젝트 받기, 한 번에 만들기, 다음 날 다시 켜기예요.") + "</aside>\n</section>\n")
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-07T15:00:00Z"}, "lists": "js", "title": "React 2: Vite로 React 프로젝트 만들기", "order": ORDER, "sections": SECTIONS,
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-07T15:00:00Z"}, "lists": "js", "title": "Vite로 프로젝트 만들기", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},
         "designSystems": []}

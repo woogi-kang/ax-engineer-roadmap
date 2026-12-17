@@ -603,15 +603,15 @@ def errline(x, y, text, order, size=26, w=1728):
 
 # ---------- cover ----------
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 52</p>',
-       f'<h1{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">사진으로<br>사람 맞히기</h1>',
+       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 머신러닝 기초 5강</p>',
+       f'<h1{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">KNN 분류<br>(얼굴 데이터)</h1>',
        '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">얼굴 사진을 숫자로 읽고,<br>가장 가까운 사진 K장에게 물어봐요</p>']
 cov.append(f'<div id="cov-card" style="position:absolute;left:1000px;top:250px;width:800px;height:460px;background:#FFFFFF;border-radius:24px;overflow:hidden">'
            + f'<img id="cov-img" src="data:image/png;base64,{png_b64("pic-5.png")}" style="position:absolute;left:20px;top:20px;width:760px">'
            + '</div>')
 cov.append(p(f"position:absolute;left:1000px;top:740px;width:800px;font-size:26px;line-height:1.5;color:#BFC6D4", "40명이 10장씩 찍은 얼굴 사진 400장으로 연습해요."))
 cov.append(kenburns(2, "cov-img", 1.08, 6000, "40% 40%"))
-W("cover", cov, "48부터 51까지는 점수나 집값처럼 숫자를 맞혔어요. 오늘은 사진 한 장을 보고 이 사람이 누구인지 맞혀요. 컴퓨터는 사진을 어떻게 읽는지, 두 사진이 얼마나 닮았는지를 어떻게 재는지부터 천천히 봐요. 그다음 가장 가까운 사진 몇 장에게 물어보는 KNN으로 사람을 맞히고 채점해요. 수업 노트북 04를 정리했어요." + IMGN, ("intro", "들어가기"))
+W("cover", cov, "1강부터 4강까지는 점수나 집값처럼 숫자를 맞혔어요. 오늘은 사진 한 장을 보고 이 사람이 누구인지 맞혀요. 컴퓨터는 사진을 어떻게 읽는지, 두 사진이 얼마나 닮았는지를 어떻게 재는지부터 천천히 봐요. 그다음 가장 가까운 사진 몇 장에게 물어보는 KNN으로 사람을 맞히고 채점해요. 수업 노트북 04를 정리했어요." + IMGN, ("intro", "들어가기"))
 ORDER.append("toc")
 
 # ---------- setup ----------
@@ -621,7 +621,7 @@ TL = [("$", "cd ml-basics"), ("$", "cat pyproject.toml"), ("o", "dependencies = 
 o.append(term(96, 214, 900, TL, 28, tid="t-setup"))
 LHt = 28 * 1.55
 o.append(box(1, 96 + 34 - 10, 214 + 26 + 6 * LHt - 4, 28 * 0.6 * 26 + 24, LHt + 8, "#F2C46D", 4, 10))
-o.append(tag(96 + 34 + 28 * 0.6 * 26 + 40, 214 + 26 + 6.5 * LHt, "48에서 넣었어요", OR, 1, 26))
+o.append(tag(96 + 34 + 28 * 0.6 * 26 + 40, 214 + 26 + 6.5 * LHt, "1강에서 넣었어요", OR, 1, 26))
 o.append(note(96, 214 + 52 + len(TL) * LHt + 30, 900, "새로 설치할 건 없어요. 버전 숫자는 받는 날에 따라 달라요.", SUB, 26, fade(1)))
 TX = 1080
 tree = [("ml-basics/", INK, 0, True), (".venv/", GRAY, 1, True), ("datasets/", GRAY, 1, True), ("olivetti_py3.pkz", JP, 2, False), ("split.ipynb", GRAY, 1, False), (NB, JP, 1, False), ("pyproject.toml", GRAY, 1, False)]
@@ -631,23 +631,23 @@ for i, (n_, c_, d, folder) in enumerate(tree):
     at = rise(2) + DELAY(i * 60) if i else ""
     o.append(p(f"position:absolute;left:{TX + d * 56}px;top:{y}px;font-family:{MONO};font-size:32px;font-weight:700;line-height:64px;color:{c_};white-space:nowrap", ("▸ " if folder else "") + e(n_), at))
 o.append(tag(TX + 112 + 32 * 0.6 * 16 + 30, 290 + 3 * 76 + 32, "처음 실행할 때 받아요", JP, 3, 26))
-o.append(tag(TX + 56 + 32 * 0.6 * 11 + 40, 290 + 4 * 76 + 32, "51 노트북", GRAY, 2, 26))
+o.append(tag(TX + 56 + 32 * 0.6 * 11 + 40, 290 + 4 * 76 + 32, "4강 노트북", GRAY, 2, 26))
 o.append(tag(TX + 56 + 32 * 0.6 * 10 + 40, 290 + 5 * 76 + 32, "오늘 노트북", JP, 2, 26))
 o.append(caption("사진 데이터는 처음 한 번만 인터넷에서 받아요. 그 뒤로는 datasets 폴더에서 읽어요.", 930, 4))
-W("setup", o, "45부터 쓰는 ml-basics 프로젝트를 그대로 써요. 오늘 쓰는 KNN과 얼굴 사진 데이터는 48에서 넣은 scikit-learn 안에 들어 있어요. 그래서 새로 설치할 건 없어요. VS Code에서 face.ipynb를 새로 만들고 커널은 .venv로 골라요. 얼굴 사진 파일은 처음 실행할 때 인터넷에서 받아서 datasets 폴더에 olivetti_py3.pkz로 저장돼요. 그래서 처음 한 번은 인터넷이 연결되어 있어야 해요." + REAL)
+W("setup", o, "데이터 분석 1강부터 쓰는 ml-basics 프로젝트를 그대로 써요. 오늘 쓰는 KNN과 얼굴 사진 데이터는 1강에서 넣은 scikit-learn 안에 들어 있어요. 그래서 새로 설치할 건 없어요. VS Code에서 face.ipynb를 새로 만들고 커널은 .venv로 골라요. 얼굴 사진 파일은 처음 실행할 때 인터넷에서 받아서 datasets 폴더에 olivetti_py3.pkz로 저장돼요. 그래서 처음 한 번은 인터넷이 연결되어 있어야 해요." + REAL)
 
 # ---------- start ----------
 o = [sec("start")] + head("들어가기", "맨 위 셀에서 불러오고, 사진 400장을 받아요", JP)
 CFS[0] = 30
 IMPORTS = ["import numpy as np", "import matplotlib.pyplot as plt", "from sklearn.datasets import fetch_olivetti_faces"]
 o += cell({"id": "c-imp", "lines": IMPORTS, "n": 1}, 96, 196, 1220, sel="c-imp")
-o.append(tag(cx(96, IMPORTS[0]) + 30, ly(196, 0), "45", GRAY, 1, 26))
-o.append(tag(cx(96, IMPORTS[1]) + 30, ly(196, 1), "47", GRAY, 1, 26))
+o.append(tag(cx(96, IMPORTS[0]) + 30, ly(196, 0), "데이터 분석 1강", GRAY, 1, 26))
+o.append(tag(cx(96, IMPORTS[1]) + 30, ly(196, 1), "데이터 분석 3강", GRAY, 1, 26))
 o.append(tint(1, cx(96, "from ") - 2, ly(196, 2) - LH() / 2, tw("sklearn.datasets") + 4, LH(), K1))
 o.append(tint(1, cx(96, "from sklearn.datasets import ") - 2, ly(196, 2) - LH() / 2, tw("fetch_olivetti_faces") + 4, LH(), OR))
 o.append(tag(1360, ly(196, 2) - 20, "datasets 서랍: 연습용 데이터를 받아 오는 함수가 모여 있어요", K1, 1, 26, lead=False, w=480))
 FT = 196 + chight(3) + 24
-o.append(p(f"position:absolute;left:{96 + 87}px;top:{FT}px;font-family:{MONO};font-size:22px;color:{GRAY}", "[2]  글꼴 셀: 51과 같아요 (46의 셀 + axes.unicode_minus)"))
+o.append(p(f"position:absolute;left:{96 + 87}px;top:{FT}px;font-family:{MONO};font-size:22px;color:{GRAY}", "[2]  글꼴 셀: 4강과 같아요 (데이터 분석 2강의 셀 + axes.unicode_minus)"))
 LT = FT + 60
 LOAD = ['faces = fetch_olivetti_faces(data_home="./datasets")']
 CFS[0] = 26
@@ -659,11 +659,11 @@ L2 = LT + chight(1, 1) + 120
 o += cell({"id": "c-load2", "lines": LOAD, "n": 4}, 96, L2, 1728, attrs=rise(4))
 o.append(tag(cx(96, LOAD[0]) + 30, ly(L2, 0), "다시 실행: 출력 없이 폴더에서 바로 읽어요", GR, 4, 26))
 o.append(caption("받는 건 처음 한 번뿐이에요. 인터넷이 없으면 첫 실행에서 오류가 나요.", 950, 5))
-W("start", o, "새 노트북 맨 위 셀이에요. numpy는 45, matplotlib은 47에서 쓴 라이브러리예요. 셋째 줄은 scikit-learn의 datasets 서랍에서 fetch_olivetti_faces 함수를 불러와요. fetch는 가져온다는 뜻이고, Olivetti는 이 사진을 찍은 연구소 이름이에요. 둘째 셀은 51과 같은 글꼴 셀이라 줄여 적었어요. 셋째 셀에서 함수를 부르면 사진 파일을 인터넷에서 받아요. data_home은 받은 파일을 둘 폴더예요. 47에서 만든 datasets 폴더를 적었어요. 같은 셀을 다시 실행하면 폴더에 있는 파일을 읽어서 받는다는 줄이 안 나와요." + REAL)
+W("start", o, "새 노트북 맨 위 셀이에요. numpy는 데이터 분석 1강, matplotlib은 3강에서 쓴 라이브러리예요. 셋째 줄은 scikit-learn의 datasets 서랍에서 fetch_olivetti_faces 함수를 불러와요. fetch는 가져온다는 뜻이고, Olivetti는 이 사진을 찍은 연구소 이름이에요. 둘째 셀은 4강과 같은 글꼴 셀이라 줄여 적었어요. 셋째 셀에서 함수를 부르면 사진 파일을 인터넷에서 받아요. data_home은 받은 파일을 둘 폴더예요. 데이터 분석 3강에서 만든 datasets 폴더를 적었어요. 같은 셀을 다시 실행하면 폴더에 있는 파일을 읽어서 받는다는 줄이 안 나와요." + REAL)
 
 # ---------- part 1 ----------
 o = [sec("why")] + head(EB1, "지금까지는 숫자를 맞혔고, 오늘은 누구인지 맞혀요", K1)
-o.append(label(96, 220, "48~51: 숫자 맞히기 (회귀)", K1, 34))
+o.append(label(96, 220, "1~4강: 숫자 맞히기 (회귀)", K1, 34))
 o.append(stu(7, 120, 320, K3, K3BG, 110))
 o.append(note(96, 450, 300, "공부 4시간\n수면 7시간\n문제 30개".replace("\n", "<br>"), SUB, 26))
 o.append(arrow(80, "#9AA0AB", "", "position:absolute;left:300px;top:360px"))
@@ -678,7 +678,7 @@ o.append(f'<div style="position:absolute;left:{120 + 77.73 * 6.8 - 12:.0f}px;top
 o.append(note(96, 700, 820, "정답이 숫자 줄 위 어디든 될 수 있어요. 77.73점처럼 소수도 돼요.", INK, 30))
 o.append(f'<div style="position:absolute;left:940px;top:220px;width:3px;height:680px;background:{LINE}"></div>')
 R0 = 1010
-o.append(label(R0, 220, "52: 누구인지 맞히기 (분류)", K4, 34, rise(1)))
+o.append(label(R0, 220, "오늘: 누구인지 맞히기 (분류)", K4, 34, rise(1)))
 o.append(face(R0, 300, 230, "f229.png", rise(1)))
 o.append(arrow(80, "#9AA0AB", rise(1), f"position:absolute;left:{R0 + 260}px;top:400px"))
 o.append(bigval(R0 + 370, 370, "22번", K4, 96, rise(1) + ' id="ans22"'))
@@ -688,7 +688,7 @@ for k in range(40):
     o.append(p(f"position:absolute;left:{x_}px;top:{y_}px;width:66px;height:48px;border-radius:10px;border:3px solid {K4 if hi else LINE};background:{K4BG if hi else CARD};font-family:{MONO};font-size:24px;font-weight:700;line-height:42px;text-align:center;color:{INK}", str(k), rise(2) + DELAY(k * 15)))
 o.append(note(R0, 820, 800, "정답이 정해진 40개 번호 중 하나예요. 22.5번 사람은 없어요.", INK, 30, fade(2)))
 o.append(caption("정답이 정해진 몇 가지 중 하나일 때, 고르는 일을 분류라고 해요.", 950, 3))
-W("why", o, "48부터 51까지 모델이 맞힌 정답은 점수나 집값 같은 숫자였어요. 51의 새 학생은 77.73점이 나왔죠. 정답이 숫자 줄 위 어디에나 있을 수 있는 문제를 회귀라고 해요. 오늘은 얼굴 사진을 보고 이 사람이 몇 번 사람인지 맞혀요. 이 데이터에는 0번부터 39번까지 40명이 있어서, 정답은 이 40개 중 하나예요. 22.5번 사람은 없어요. 이렇게 정해진 몇 가지 중 하나를 고르는 문제를 분류라고 해요. 메일이 스팸인지 아닌지, 사진이 고양이인지 개인지도 분류예요.", ("p1", "왜 필요한가"))
+W("why", o, "1강부터 4강까지 모델이 맞힌 정답은 점수나 집값 같은 숫자였어요. 4강의 새 학생은 77.73점이 나왔죠. 정답이 숫자 줄 위 어디에나 있을 수 있는 문제를 회귀라고 해요. 오늘은 얼굴 사진을 보고 이 사람이 몇 번 사람인지 맞혀요. 이 데이터에는 0번부터 39번까지 40명이 있어서, 정답은 이 40개 중 하나예요. 22.5번 사람은 없어요. 이렇게 정해진 몇 가지 중 하나를 고르는 문제를 분류라고 해요. 메일이 스팸인지 아닌지, 사진이 고양이인지 개인지도 분류예요.", ("p1", "왜 필요한가"))
 
 o = [sec("big")] + head(EB1, "KNN은 가장 닮은 사진 몇 장에게 물어봐요", K1)
 BX = [96, 446, 796, 1146, 1496]
@@ -730,7 +730,7 @@ for k, (nm, a_, b_, c_, bg, od) in enumerate(TILES):
     o.append(f'<div{rise(od)} style="position:absolute;left:{x_}px;top:{TY}px;width:560px;height:270px;border-top:6px solid {c_};background:{bg};border-radius:4px 4px 14px 14px;padding:22px 28px;display:flex;flex-direction:column;gap:10px">'
              + p(f"font-family:{MONO};font-size:36px;font-weight:700;color:{c_}", e(nm)) + p(f"font-size:36px;font-weight:700;color:{INK}", e(a_)) + p(f"font-size:28px;line-height:1.4;color:{SUB}", e(b_)) + '</div>')
 o.append(caption("40명이 10장씩 찍어서 400장이에요. 사람 번호가 바로 맞힐 정답이에요.", 950, 5))
-W("bundle", o, "fetch_olivetti_faces가 돌려준 faces는 여러 값을 담은 꾸러미예요. 점 뒤에 이름을 붙여 하나씩 꺼내요. faces.images는 사진 묶음이에요. shape이 400, 64, 64라서 사진이 400장이고, 한 장은 세로 64칸, 가로 64칸 표예요. faces.target은 정답 묶음이에요. 사진마다 그 사진이 몇 번 사람인지 적혀 있어요. np.unique는 겹치는 값을 하나만 남겨 줘요. 16의 set처럼요. 0번부터 39번까지 40명이에요. 400장을 40명으로 나누면 한 사람에 10장씩이에요. faces.data는 같은 사진을 한 줄로 편 것인데 3파트에서 써요." + REAL)
+W("bundle", o, "fetch_olivetti_faces가 돌려준 faces는 여러 값을 담은 꾸러미예요. 점 뒤에 이름을 붙여 하나씩 꺼내요. faces.images는 사진 묶음이에요. shape이 400, 64, 64라서 사진이 400장이고, 한 장은 세로 64칸, 가로 64칸 표예요. faces.target은 정답 묶음이에요. 사진마다 그 사진이 몇 번 사람인지 적혀 있어요. np.unique는 겹치는 값을 하나만 남겨 줘요. 파이썬 프로그래밍 5강의 set처럼요. 0번부터 39번까지 40명이에요. 400장을 40명으로 나누면 한 사람에 10장씩이에요. faces.data는 같은 사진을 한 줄로 편 것인데 3파트에서 써요." + REAL)
 
 o = [sec("pixel")] + head(EB2, "사진 한 칸은 0(검정)부터 1(흰색) 사이 숫자예요", K2)
 o.append(img(96, 196, 690, "pic-3.png", tid="i-corner"))
@@ -749,9 +749,9 @@ RW = ['print("첫 사진 맨 윗줄 앞 5칸:", faces.images[0][0][:5].round(2))
 RT = 560
 o += cell({"id": "c-row", "lines": RW, "n": 5, "out": ["첫 사진 맨 윗줄 앞 5칸: [0.31 0.37 0.42 0.44 0.53]", "가장 어두운 값: 0.0", "가장 밝은 값: 1.0"]}, PX - 100, RT, 1024, sel="c-row", attrs=rise(3))
 o.append(tint(4, cx(PX - 100, 'print("첫 사진 맨 윗줄 앞 5칸:", faces.images') - 2, ly(RT, 0) - LH() / 2, tw("[0][0][:5]") + 4, LH(), OR))
-o.append(lead_down(4, cx(PX - 100, 'print("첫 사진 맨 윗줄 앞 5칸:", faces.images') + tw("[0][0][:5]") / 2, ly(RT, 0) + LH() / 2, oy(RT, 3, 2) + 40, OR, "0번 사진, 0번 줄, 앞 5칸 (14의 2차원 리스트)", 24, w=600, anchor="right"))
+o.append(lead_down(4, cx(PX - 100, 'print("첫 사진 맨 윗줄 앞 5칸:", faces.images') + tw("[0][0][:5]") / 2, ly(RT, 0) + LH() / 2, oy(RT, 3, 2) + 40, OR, "0번 사진, 0번 줄, 앞 5칸 (파이썬 프로그래밍 3강의 2차원 리스트)", 24, w=600, anchor="right"))
 o.append(caption("컴퓨터에게 사진은 64 × 64칸짜리 숫자 표예요.", 950, 5))
-W("pixel", o, "사진을 아주 크게 키우면 작은 네모 칸이 보여요. 이 칸 하나를 픽셀이라고 해요. 이 데이터에서는 픽셀 하나가 0부터 1 사이 숫자 하나예요. 0은 검정, 1은 흰색이고, 그 사이는 회색이에요. 왼쪽 그림은 0번 사진의 이마와 눈 근처 8칸 × 8칸을 크게 그리고 칸마다 값을 적은 거예요. 0.6, 0.7 같은 밝은 회색이 많죠. 아래 셀에서 faces.images[0][0][:5]는 0번 사진의 0번 줄에서 앞 5칸이에요. 14에서 배운 scores[1][2]처럼 번호를 두 번 써서 꺼내요. 전체에서 가장 어두운 값은 0.0, 가장 밝은 값은 1.0이에요. 값을 적어 넣는 그림 셀은 이해를 도우려고 더했어요." + REAL + IMGN)
+W("pixel", o, "사진을 아주 크게 키우면 작은 네모 칸이 보여요. 이 칸 하나를 픽셀이라고 해요. 이 데이터에서는 픽셀 하나가 0부터 1 사이 숫자 하나예요. 0은 검정, 1은 흰색이고, 그 사이는 회색이에요. 왼쪽 그림은 0번 사진의 이마와 눈 근처 8칸 × 8칸을 크게 그리고 칸마다 값을 적은 거예요. 0.6, 0.7 같은 밝은 회색이 많죠. 아래 셀에서 faces.images[0][0][:5]는 0번 사진의 0번 줄에서 앞 5칸이에요. 파이썬 프로그래밍 3강에서 배운 scores[1][2]처럼 번호를 두 번 써서 꺼내요. 전체에서 가장 어두운 값은 0.0, 가장 밝은 값은 1.0이에요. 값을 적어 넣는 그림 셀은 이해를 도우려고 더했어요." + REAL + IMGN)
 
 o = [sec("imshow")] + head(EB2, "imshow는 숫자 표를 받아서 칸마다 색을 칠해요", K2)
 CFS[0] = 28
@@ -763,11 +763,11 @@ o.append(tint(3, cx(96, 'plt.imshow(faces.images[0], cmap="gray", ') - 2, ly(196
 o.append(tint(3, cx(96, 'plt.imshow(faces.images[0], cmap="gray", vmin=0, ') - 2, ly(196, 1) - LH() / 2, tw("vmax=1") + 4, LH(), GR))
 LB = 196 + chight(5) + 50
 o += legend(96 + 87, LB, [("faces.images[0]", K2, "칠할 숫자 표 (64 × 64)", 1), ('cmap="gray"', K1, "색 이름: 회색으로 칠해요", 2), ("vmin=0, vmax=1", GR, "0을 검정, 1을 흰색으로 정해요", 3)], gap=90, fs=30)
-o.append(tag(cx(96, ON[2]) + 30, ly(196, 2), "그림 위 제목 (13의 f-string)", SUB, 4, 24))
+o.append(tag(cx(96, ON[2]) + 30, ly(196, 2), "그림 위 제목 (f-string)", SUB, 4, 24))
 o.append(tag(cx(96, ON[3]) + 30, ly(196, 3), "눈금 숨기기", SUB, 4, 24))
 o.append(img(1330, 196, 494, "pic-1.png", rise(5)))
 o.append(caption("cmap을 안 적으면 보라와 노랑으로 칠해요. 사진은 늘 cmap=\"gray\", vmin=0, vmax=1로 그려요.", 950, 6))
-W("imshow", o, "사진을 화면에 그리는 셀이에요. figsize는 47처럼 그림판 크기예요. imshow는 image show의 줄임말이에요. 첫 칸에 숫자 표를 넣으면 칸마다 색을 칠해요. cmap은 color map, 숫자를 어떤 색으로 바꿀지 정하는 이름이에요. gray를 적으면 회색으로 칠해요. vmin과 vmax는 가장 어두운 색과 가장 밝은 색에 맞출 숫자예요. 0을 검정, 1을 흰색으로 정했어요. title은 그림 위 제목이에요. faces.target[0]이 0이라서 Person 0이 나와요. axis off는 가장자리 눈금을 숨겨요. 수업 코드는 grey와 gray를 섞어 썼는데, 둘 다 되지만 gray로 맞췄어요." + IMGN)
+W("imshow", o, "사진을 화면에 그리는 셀이에요. figsize는 데이터 분석 3강처럼 그림판 크기예요. imshow는 image show의 줄임말이에요. 첫 칸에 숫자 표를 넣으면 칸마다 색을 칠해요. cmap은 color map, 숫자를 어떤 색으로 바꿀지 정하는 이름이에요. gray를 적으면 회색으로 칠해요. vmin과 vmax는 가장 어두운 색과 가장 밝은 색에 맞출 숫자예요. 0을 검정, 1을 흰색으로 정했어요. title은 그림 위 제목이에요. faces.target[0]이 0이라서 Person 0이 나와요. axis off는 가장자리 눈금을 숨겨요. 수업 코드는 grey와 gray를 섞어 썼는데, 둘 다 되지만 gray로 맞췄어요." + IMGN)
 
 o = [sec("cmap")] + head(EB2, "같은 숫자 표라도 cmap에 따라 색이 달라져요", K2)
 o.append(img(96, 200, 1180, "pic-2.png", tid="i-cmp"))
@@ -779,7 +779,7 @@ o.append(mono(1320, 220, ["axes[0]  왼쪽 칸", "axes[1]  오른쪽 칸"], 26, 
 o.append(note(1320, 340, 504, "오른쪽은 cmap을 안 적어서 matplotlib 기본 색(viridis)으로 칠했어요. 어두운 곳은 보라, 밝은 곳은 노랑이에요.", INK, 30, fade(1)))
 o.append(note(1320, 580, 504, "vmin, vmax를 안 적으면 그 사진의 가장 작은 값과 큰 값에 맞춰요. 사진마다 기준이 달라져요.", INK, 30, fade(2)))
 o.append(caption("숫자는 그대로예요. 색을 칠하는 규칙만 바뀌었어요.", 950, 3))
-W("cmap", o, "같은 0번 사진을 두 칸에 그렸어요. 50의 plt.subplots(1, 2)처럼 그림판을 두 칸으로 나눴어요. 왼쪽은 cmap gray와 vmin, vmax를 적었고, 오른쪽은 아무것도 안 적었어요. 오른쪽은 matplotlib의 기본 색표인 viridis로 칠해서 보라와 노랑이 나와요. 숫자 표는 똑같고 색을 칠하는 규칙만 달라요. vmin과 vmax를 안 적으면 사진마다 그 사진의 가장 작은 값을 가장 어둡게, 가장 큰 값을 가장 밝게 칠해요. 사진끼리 밝기를 비교하려면 0과 1로 기준을 고정하는 게 좋아요." + IMGN)
+W("cmap", o, "같은 0번 사진을 두 칸에 그렸어요. 3강의 plt.subplots(1, 2)처럼 그림판을 두 칸으로 나눴어요. 왼쪽은 cmap gray와 vmin, vmax를 적었고, 오른쪽은 아무것도 안 적었어요. 오른쪽은 matplotlib의 기본 색표인 viridis로 칠해서 보라와 노랑이 나와요. 숫자 표는 똑같고 색을 칠하는 규칙만 달라요. vmin과 vmax를 안 적으면 사진마다 그 사진의 가장 작은 값을 가장 어둡게, 가장 큰 값을 가장 밝게 칠해요. 사진끼리 밝기를 비교하려면 0과 1로 기준을 고정하는 게 좋아요." + IMGN)
 
 o = [sec("person")] + head(EB2, "한 사람의 사진 10장만 골라서 그려요", K2)
 CFS[0] = 28
@@ -787,12 +787,12 @@ PS = ["def show_person(person):", "    pics = faces.images[faces.target == perso
       '        axes[i].imshow(pics[i], cmap="gray", vmin=0, vmax=1)', '        axes[i].axis("off")', "    plt.show()", "", "show_person(39)"]
 o += cell({"id": "c-ps", "lines": PS, "n": 7}, 96, 196, 1728, sel="c-ps")
 o.append(tint(1, cx(96, "    pics = faces.images[") - 2, ly(196, 1) - LH() / 2, tw("faces.target == person") + 4, LH(), K1))
-o.append(tag(cx(96, PS[1]) + 30, ly(196, 1), "그 사람 사진만 (45의 arr[조건])", K1, 1, 26))
-o.append(tag(cx(96, PS[3]) + 30, ly(196, 3), "칸 10개를 차례로 (18의 range)", SUB, 2, 26))
+o.append(tag(cx(96, PS[1]) + 30, ly(196, 1), "그 사람 사진만 (데이터 분석 1강의 arr[조건])", K1, 1, 26))
+o.append(tag(cx(96, PS[3]) + 30, ly(196, 3), "칸 10개를 차례로 (파이썬 프로그래밍 7강의 range)", SUB, 2, 26))
 o.append(hl(96, 196, 1728, 8, 1, "run", 3))
 o.append(img(96, 196 + chight(9) + 40, 1728, "pic-4.png", rise(3)))
 o.append(caption("39번 사람 10장이에요. 고개 방향과 표정이 조금씩 달라요.", 950, 4))
-W("person", o, "한 사람의 사진만 골라 그리는 함수를 만들어요. faces.target == person은 45에서 배운 배열 비교예요. 400개 칸마다 True나 False가 나와요. 그걸 대괄호에 넣으면 True인 사진만 남아요. 한 사람에 10장씩이라 pics에는 사진 10장이 담겨요. 그다음 그림판을 가로 10칸으로 나누고, range(10)으로 칸 번호 0부터 9까지 돌면서 사진을 한 장씩 그려요. show_person(39)를 부르면 39번 사람 10장이 나와요. 수업 코드는 zip으로 두 묶음을 같이 돌았는데, zip은 아직 안 배워서 range로 바꿨어요. axex라는 오타도 고쳤어요." + IMGN)
+W("person", o, "한 사람의 사진만 골라 그리는 함수를 만들어요. faces.target == person은 데이터 분석 1강에서 배운 배열 비교예요. 400개 칸마다 True나 False가 나와요. 그걸 대괄호에 넣으면 True인 사진만 남아요. 한 사람에 10장씩이라 pics에는 사진 10장이 담겨요. 그다음 그림판을 가로 10칸으로 나누고, range(10)으로 칸 번호 0부터 9까지 돌면서 사진을 한 장씩 그려요. show_person(39)를 부르면 39번 사람 10장이 나와요. 수업 코드는 zip으로 두 묶음을 같이 돌았는데, zip은 아직 안 배워서 range로 바꿨어요. axex라는 오타도 고쳤어요." + IMGN)
 
 o = [sec("grid")] + head(EB2, "40명의 첫 사진을 4줄 × 10칸에 그려요", K2)
 CFS[0] = 24
@@ -801,10 +801,10 @@ GD = ["fig, axes = plt.subplots(4, 10, figsize=(15, 8))", "", "for person, ax in
 o += cell({"id": "c-gd", "lines": GD, "n": 8}, 96, 196, 880, sel="c-gd")
 o.append(tint(1, cx(96, "for person, ax in enumerate(") - 2, ly(196, 2) - LH() / 2, tw("axes.flat") + 4, LH(), K1))
 o.append(tint(2, cx(96, "for person, ax in ") - 2, ly(196, 2) - LH() / 2, tw("enumerate") + 4, LH(), OR))
-o += legend(96 + 87, 196 + chight(9) + 40, [("axes.flat", K1, "4줄 × 10칸을 한 줄로 펴서 칸 40개", 1), ("enumerate", OR, "칸 번호도 같이: 0번 칸에 0번 사람 (18)", 2)], gap=80, fs=28)
+o += legend(96 + 87, 196 + chight(9) + 40, [("axes.flat", K1, "4줄 × 10칸을 한 줄로 펴서 칸 40개", 1), ("enumerate", OR, "칸 번호도 같이: 0번 칸에 0번 사람 (파이썬 프로그래밍 7강)", 2)], gap=80, fs=28)
 o.append(img(1010, 196, 814, "pic-5.png", rise(3)))
 o.append(caption("사람마다 얼굴, 안경, 머리 모양이 달라요. 이 차이를 숫자로 재는 게 3파트예요.", 950, 4))
-W("grid", o, "40명을 한눈에 보는 셀이에요. subplots(4, 10)은 4줄 10칸, 모두 40칸이에요. axes는 4줄 10칸짜리 2차원 묶음이라 for에 그대로 넣기 어려워요. axes.flat은 이걸 한 줄로 펴서 칸 40개를 차례로 꺼내 줘요. 18의 enumerate로 번호도 같이 받아서, 0번 칸에는 0번 사람, 1번 칸에는 1번 사람을 그려요. faces.target == person으로 그 사람 사진만 고르고 [0]으로 첫 장을 꺼내요. set_title에 사람 번호를 적었어요." + IMGN)
+W("grid", o, "40명을 한눈에 보는 셀이에요. subplots(4, 10)은 4줄 10칸, 모두 40칸이에요. axes는 4줄 10칸짜리 2차원 묶음이라 for에 그대로 넣기 어려워요. axes.flat은 이걸 한 줄로 펴서 칸 40개를 차례로 꺼내 줘요. 파이썬 프로그래밍 7강의 enumerate로 번호도 같이 받아서, 0번 칸에는 0번 사람, 1번 칸에는 1번 사람을 그려요. faces.target == person으로 그 사람 사진만 고르고 [0]으로 첫 장을 꺼내요. set_title에 사람 번호를 적었어요." + IMGN)
 
 # ---------- part 3 ----------
 o = [sec("tiny")] + head(EB3, "칸 3개짜리 사진으로 거리를 손으로 재 봐요", K3)
@@ -828,7 +828,7 @@ for k, (h_, a_, b_) in enumerate(RWS):
 o.append(box(6, TX0 - 12, 280 + 3 * 120 + 42, 104, 52, P22, 4))
 o.append(note(TX0, 790, 1100, "빼기만 하면 -0.1과 0.2가 서로 지워져요. 제곱하면 모두 0 이상이 돼요.", SUB, 26, fade(2)))
 o.append(caption("거리가 작을수록 닮은 사진이에요. new는 a와 더 닮았어요.", 950, 6))
-W("tiny", o, "64 × 64는 너무 크니까 칸이 3개뿐인 사진으로 연습해요. new, a, b 세 사진이 있고 칸마다 0과 1 사이 숫자가 있어요. 두 사진이 얼마나 다른지는 네 단계로 재요. 첫째, 같은 자리 칸끼리 빼요. 둘째, 뺀 값을 제곱해요. 빼기만 하고 더하면 마이너스와 플러스가 서로 지워지니까, 제곱해서 모두 0 이상으로 만들어요. 셋째, 모두 더해요. 넷째, 루트를 씌워요. 루트는 제곱하기 전 크기로 되돌려 줘요. new와 a는 0.22, new와 b는 0.99예요. 거리가 작은 a가 new와 더 닮았어요. 이 거리를 유클리드 거리라고 해요. 48의 MSE처럼 빼고 제곱하고 더하는 계산이에요." + REAL)
+W("tiny", o, "64 × 64는 너무 크니까 칸이 3개뿐인 사진으로 연습해요. new, a, b 세 사진이 있고 칸마다 0과 1 사이 숫자가 있어요. 두 사진이 얼마나 다른지는 네 단계로 재요. 첫째, 같은 자리 칸끼리 빼요. 둘째, 뺀 값을 제곱해요. 빼기만 하고 더하면 마이너스와 플러스가 서로 지워지니까, 제곱해서 모두 0 이상으로 만들어요. 셋째, 모두 더해요. 넷째, 루트를 씌워요. 루트는 제곱하기 전 크기로 되돌려 줘요. new와 a는 0.22, new와 b는 0.99예요. 거리가 작은 a가 new와 더 닮았어요. 이 거리를 유클리드 거리라고 해요. 1강의 MSE처럼 빼고 제곱하고 더하는 계산이에요." + REAL)
 
 o = [sec("tinycode")] + head(EB3, "NumPy 배열이면 네 단계가 한 줄씩이에요", K3)
 CFS[0] = 28
@@ -836,13 +836,13 @@ TC = ["new = np.array([0.2, 0.8, 0.5])", "a = np.array([0.3, 0.6, 0.5])", "b = n
       'print("더하기:", ((new - a) ** 2).sum().round(2))', 'print("거리 a:", np.sqrt(((new - a) ** 2).sum()).round(2))', 'print("거리 b:", np.sqrt(((new - b) ** 2).sum()).round(2))']
 TCO = ["new - a: [-0.1  0.2  0. ]", "제곱: [0.01 0.04 0.  ]", "더하기: 0.05", "거리 a: 0.22", "거리 b: 0.99"]
 o += cell({"id": "c-tc", "lines": TC, "n": 9, "out": TCO}, 96, 196, 1320, sel="c-tc")
-for k, (tok_, lab_) in enumerate([("(new - a)", "칸끼리 빼기 (45의 배열 계산)"), ("** 2", "제곱"), (".sum()", "모두 더하기"), ("np.sqrt", "루트")]):
+for k, (tok_, lab_) in enumerate([("(new - a)", "칸끼리 빼기 (데이터 분석 1강)"), ("** 2", "제곱"), (".sum()", "모두 더하기"), ("np.sqrt", "루트")]):
     line_ = TC[4 + k]
     st = line_.find(tok_)
     o.append(tint(k + 1, cx(96, line_[:st]) - 2, ly(196, 4 + k) - LH() / 2, tw(tok_) + 4, LH(), [K1, OR, GR, PUR][k]))
     o.append(tag(1440, ly(196, 4 + k), lab_, [K1, OR, GR, PUR][k], k + 1, 26))
 o.append(caption("손으로 잰 0.22, 0.99와 같아요. 사진이 커져도 이 한 줄이 그대로예요.", 950, 5))
-W("tinycode", o, "같은 계산을 NumPy로 해요. 45에서 배운 것처럼 배열끼리 빼면 같은 자리 칸끼리 빼요. ** 2는 칸마다 제곱이에요. sum은 모두 더하고, np.sqrt는 루트를 씌워요. round(2)는 소수 둘째 자리까지 보여 줘요. 0.과 0.처럼 점만 찍힌 칸은 0.0이라는 뜻이에요. 결과는 손으로 잰 값과 같아요. 칸이 3개든 4096개든 이 한 줄은 그대로라서, 다음 장에서 진짜 사진 거리도 이렇게 재요." + REAL)
+W("tinycode", o, "같은 계산을 NumPy로 해요. 데이터 분석 1강에서 배운 것처럼 배열끼리 빼면 같은 자리 칸끼리 빼요. ** 2는 칸마다 제곱이에요. sum은 모두 더하고, np.sqrt는 루트를 씌워요. round(2)는 소수 둘째 자리까지 보여 줘요. 0.과 0.처럼 점만 찍힌 칸은 0.0이라는 뜻이에요. 결과는 손으로 잰 값과 같아요. 칸이 3개든 4096개든 이 한 줄은 그대로라서, 다음 장에서 진짜 사진 거리도 이렇게 재요." + REAL)
 
 o = [sec("flat")] + head(EB3, "64 × 64 표를 한 줄로 펴면 숫자 4096개예요", K3)
 RC = [K1, OR, GR, PUR]
@@ -864,8 +864,8 @@ o.append(tag(cx(96, FL[0]) + 30, ly(FLY0, 0), "사진 400장, 한 장이 4096칸
 o.append(tag(cx(96, FL[1]) + 30, ly(FLY0, 1), "정답 400개", GR, 3, 26))
 o.append(tint(4, cx(96, 'print("같은 사진인가요?", np.array_equal(X[0]') - 2, ly(FLY0, 5) - LH() / 2, tw(".reshape(64, 64)") + 4, LH(), OR))
 o.append(tag(cx(96, "같은 사진인가요? True", True) + 30, oy(FLY0, 6, 2), "reshape(64, 64)로 다시 접으면 원래 사진과 같아요", OR, 4, 26))
-o.append(caption("모델에는 사진 한 장을 숫자 한 줄로 넣어요. 51의 학생 한 명이 한 줄이었던 것처럼요.", 950, 5))
-W("flat", o, "모델에 넣으려면 사진 한 장이 한 줄이어야 해요. 51의 표에서 학생 한 명이 한 줄이었던 것과 같아요. 그래서 64 × 64 표의 줄을 차례로 이어 붙여 숫자 4096개짜리 한 줄로 펴요. faces.data에는 이렇게 편 사진이 이미 들어 있어요. 그래서 X는 400줄, 4096칸이에요. 51처럼 문제는 대문자 X, 정답은 소문자 y로 담아요. reshape(64, 64)는 한 줄을 다시 64줄로 접어요. np.array_equal은 두 배열이 칸마다 모두 같은지 물어서, True가 나왔으니 faces.data는 faces.images를 편 것과 같아요." + REAL)
+o.append(caption("모델에는 사진 한 장을 숫자 한 줄로 넣어요. 4강의 학생 한 명이 한 줄이었던 것처럼요.", 950, 5))
+W("flat", o, "모델에 넣으려면 사진 한 장이 한 줄이어야 해요. 4강의 표에서 학생 한 명이 한 줄이었던 것과 같아요. 그래서 64 × 64 표의 줄을 차례로 이어 붙여 숫자 4096개짜리 한 줄로 펴요. faces.data에는 이렇게 편 사진이 이미 들어 있어요. 그래서 X는 400줄, 4096칸이에요. 4강처럼 문제는 대문자 X, 정답은 소문자 y로 담아요. reshape(64, 64)는 한 줄을 다시 64줄로 접어요. np.array_equal은 두 배열이 칸마다 모두 같은지 물어서, True가 나왔으니 faces.data는 faces.images를 편 것과 같아요." + REAL)
 
 o = [sec("realdist")] + head(EB3, "같은 사람 사진이 다른 사람 사진보다 가까워요", K3)
 CFS[0] = 22
@@ -927,9 +927,9 @@ for k, (en, ko, d_, c_) in enumerate(PARTS):
     o.append(p(f"position:absolute;left:{cxk - 200:.0f}px;top:520px;width:400px;text-align:center;font-size:44px;font-weight:700;color:{c_}", e(ko), fade(2 + k) + DELAY(120)))
     o.append(p(f"position:absolute;left:{cxk - 200:.0f}px;top:590px;width:400px;text-align:center;font-size:28px;line-height:1.4;color:{SUB};word-break:keep-all", e(d_), fade(2 + k) + DELAY(200)))
     x_ += w_ + 110
-o.append(note(96, 780, 1728, "48의 LinearRegression은 Regression(회귀)으로 끝나서 숫자를 맞혀요. 이름 끝을 보면 회귀 모델인지 분류 모델인지 알 수 있어요.", INK, 30, fade(5)))
+o.append(note(96, 780, 1728, "1강의 LinearRegression은 Regression(회귀)으로 끝나서 숫자를 맞혀요. 이름 끝을 보면 회귀 모델인지 분류 모델인지 알 수 있어요.", INK, 30, fade(5)))
 o.append(caption("이웃 K장에게 물어서 고르는 분류기, 줄여서 KNN이에요.", 950, 6))
-W("knnname", o, "KNN 모델을 불러와요. scikit-learn의 neighbors 서랍에 있어요. 이름을 쪼개 읽으면 하는 일이 보여요. K는 몇 장에게 물을지 정하는 숫자, Neighbors는 이웃, Classifier는 분류기예요. 대문자로 시작하니 28에서 배운 클래스이고, 48의 LinearRegression처럼 괄호를 붙여 모델을 만들어요. LinearRegression은 끝이 Regression이라 숫자를 맞히는 회귀 모델이고, 이 모델은 끝이 Classifier라 번호를 고르는 분류 모델이에요.")
+W("knnname", o, "KNN 모델을 불러와요. scikit-learn의 neighbors 서랍에 있어요. 이름을 쪼개 읽으면 하는 일이 보여요. K는 몇 장에게 물을지 정하는 숫자, Neighbors는 이웃, Classifier는 분류기예요. 대문자로 시작하니 파이썬 프로그래밍 17강에서 배운 클래스이고, 1강의 LinearRegression처럼 괄호를 붙여 모델을 만들어요. LinearRegression은 끝이 Regression이라 숫자를 맞히는 회귀 모델이고, 이 모델은 끝이 Classifier라 번호를 고르는 분류 모델이에요.")
 
 o = [sec("known")] + head(EB4, "229번 사진을 빼 두고, 나머지 399장만 보여 줘요", K4)
 CFS[0] = 26
@@ -948,7 +948,7 @@ o.append(label(1540, BY - 180, "new_photo", INK, 28, fade(4), mono=True))
 o.append(f'<div{fade(4)} style="position:absolute;left:{96 + 4 * 140}px;top:{BY}px;width:124px;height:80px;border-radius:12px;border:3px dashed #C9CED8;background:#F6F5F1"></div>')
 o.append(label(96, BY + 100, "… 모두 400장, 229번 자리만 비워요", SUB, 26, fade(4)))
 o.append(caption("시험 문제를 미리 보여 주면 안 되니까, 새 사진은 학습에서 빼요.", 960, 5))
-W("known", o, "모델이 처음 보는 사진으로 맞히는지 보려고, 229번 사진 한 장을 따로 빼 둬요. new_photo가 누구인지 모르는 척할 사진이에요. np.arange(400)은 0부터 399까지 번호 배열이에요. 18의 range와 같은 일을 배열로 해요. != new_index로 비교하면 229번만 False, 나머지는 True예요. 출력은 227번부터 231번까지 다섯 칸만 보여 준 거예요. 이 True/False 배열을 X와 y에 넣으면 229번만 빠진 399장이 남아요. 51의 채점용을 떼어 두는 것과 같은 생각이에요. 수업 코드 주석에는 339장이라고 적혀 있었는데, 399장이 맞아요." + REAL)
+W("known", o, "모델이 처음 보는 사진으로 맞히는지 보려고, 229번 사진 한 장을 따로 빼 둬요. new_photo가 누구인지 모르는 척할 사진이에요. np.arange(400)은 0부터 399까지 번호 배열이에요. 파이썬 프로그래밍 7강의 range와 같은 일을 배열로 해요. != new_index로 비교하면 229번만 False, 나머지는 True예요. 출력은 227번부터 231번까지 다섯 칸만 보여 준 거예요. 이 True/False 배열을 X와 y에 넣으면 229번만 빠진 399장이 남아요. 4강의 채점용을 떼어 두는 것과 같은 생각이에요. 수업 코드 주석에는 339장이라고 적혀 있었는데, 399장이 맞아요." + REAL)
 
 o = [sec("fit")] + head(EB4, "KNN의 fit은 계산 없이 399장을 외워 두기만 해요", K4)
 CFS[0] = 30
@@ -956,18 +956,18 @@ MD = ["K = 3", "", "model = KNeighborsClassifier(n_neighbors=K)", "model.fit(X_k
 o += cell({"id": "c-md", "lines": MD, "n": 14, "out": ["KNeighborsClassifier(n_neighbors=3)"]}, 96, 196, 1200, sel="c-md")
 o.append(tint(1, cx(96, "model = KNeighborsClassifier(") - 2, ly(196, 2) - LH() / 2, tw("n_neighbors=K") + 4, LH(), K2))
 o += legend(96 + 87, 196 + chight(4, 1) + 30, [("n_neighbors=K", K2, "물어볼 이웃 수 K. 안 적으면 5예요", 1)], fs=28)
-o.append(tag(cx(96, MD[3]) + 30, ly(196, 3), "문제 먼저, 정답 나중 (48)", SUB, 2, 26))
+o.append(tag(cx(96, MD[3]) + 30, ly(196, 3), "문제 먼저, 정답 나중 (1강)", SUB, 2, 26))
 CY_ = 660
-o.append(label(96, CY_, "48 LinearRegression의 fit", SUB, 28, fade(3)))
+o.append(label(96, CY_, "1강 LinearRegression의 fit", SUB, 28, fade(3)))
 o.append(p(f"position:absolute;left:96px;top:{CY_ + 50}px;font-family:{MONO};font-size:36px;font-weight:700;color:{INK}", "w = 10, b = 35 계산", fade(3)))
 o.append(note(96, CY_ + 120, 800, "다 배우면 데이터 없이 직선만 있으면 돼요.", SUB, 26, fade(3)))
-o.append(label(1000, CY_, "52 KNeighborsClassifier의 fit", K4, 28, fade(4)))
+o.append(label(1000, CY_, "오늘 KNeighborsClassifier의 fit", K4, 28, fade(4)))
 for k in range(6):
     o.append(p(f"position:absolute;left:{1000 + k * 92}px;top:{CY_ + 50}px;width:80px;height:80px;border-radius:8px;border:2px solid #C9CED8;background:#E9EAEE", "", rise(4) + DELAY(k * 60)))
 o.append(label(1000 + 6 * 92, CY_ + 66, "… 399장", INK, 30, rise(4)))
 o.append(note(1000, CY_ + 150, 820, "물어볼 때마다 399장과 거리를 다시 재요.", SUB, 26, fade(4)))
 o.append(caption("그래서 KNN은 fit이 빠르고, 맞힐 때(predict) 시간이 걸려요.", 950, 5))
-W("fit", o, "모델을 만들 때 n_neighbors에 K를 넣어요. 몇 장에게 물을지 정하는 값이에요. 안 적으면 기본값 5예요. 출력은 25에서 본 __repr__이에요. fit에는 48처럼 문제 X_known을 먼저, 정답 y_known을 나중에 넣어요. 48의 LinearRegression은 fit에서 기울기와 절편을 계산했어요. 다 배우고 나면 데이터 없이 직선만으로 예측해요. KNN의 fit은 계산하지 않고 399장을 그대로 외워 둬요. 새 사진이 오면 그때 399장과 거리를 재요. 그래서 fit은 빠르고 predict가 오래 걸려요." + REAL)
+W("fit", o, "모델을 만들 때 n_neighbors에 K를 넣어요. 몇 장에게 물을지 정하는 값이에요. 안 적으면 기본값 5예요. 출력은 파이썬 프로그래밍 14강에서 본 __repr__이에요. fit에는 1강처럼 문제 X_known을 먼저, 정답 y_known을 나중에 넣어요. 1강의 LinearRegression은 fit에서 기울기와 절편을 계산했어요. 다 배우고 나면 데이터 없이 직선만으로 예측해요. KNN의 fit은 계산하지 않고 399장을 그대로 외워 둬요. 새 사진이 오면 그때 399장과 거리를 재요. 그래서 fit은 빠르고 predict가 오래 걸려요." + REAL)
 
 o = [sec("neigh")] + head(EB4, "kneighbors로 가장 가까운 이웃 3장을 직접 봐요", K4)
 CFS[0] = 26
@@ -977,7 +977,7 @@ o += cell({"id": "c-ng", "lines": NG, "n": 15, "out": NGO}, 96, 196, 1500, sel="
 o.append(tint(1, cx(96, "dist, idx = model.kneighbors(") - 2, ly(196, 0) - LH() / 2, tw("[new_photo]") + 4, LH(), OR))
 o += legend(96 + 87, 196 + chight(4, 3) + 30, [("[new_photo]", OR, "대괄호 한 겹 더: 사진 여러 장 자리에 1장", 1)], fs=28)
 o.append(tint(2, cx(96, "") - 2, ly(196, 0) - LH() / 2, tw("dist, idx") + 4, LH(), K1))
-o.append(tag(cx(96, NG[0]) + 30, ly(196, 0), "거리와 번호를 한 번에 (19)", K1, 2, 24))
+o.append(tag(cx(96, NG[0]) + 30, ly(196, 0), "거리와 번호를 한 번에 (파이썬 프로그래밍 8강)", K1, 2, 24))
 o.append(tint(3, cx(96, "idx: [[", True) - 2, oy(196, 4, 0) - LH() / 2, tw("179 228 225") + 4, LH(), GRAY))
 o.append(tag(cx(96, NGO[0], True) + 30, oy(196, 4, 0), "X_known에서 몇 번째 사진인지", GRAY, 3, 24))
 o.append(tint(4, cx(96, "가장 가까운 이웃: [", True) - 2, oy(196, 4, 1) - LH() / 2, tw("17 22 22") + 4, LH(), P22))
@@ -988,7 +988,7 @@ for k, (nm, n_, d_) in enumerate([("f17.png", 17, "6.07"), ("f228.png", 22, "6.2
     o.append(face(x_, FY2, 250, nm, rise(5) + DELAY(k * 80), color=PC[n_][0]))
     o.append(label(x_, FY2 + 262, f"{n_}번 · {d_}", PC[n_][0], 28, rise(5) + DELAY(k * 80)))
 o.append(caption("idx는 줄 번호, 사람 번호는 y_known[idx[0]]으로 꺼내요.", 950, 6))
-W("neigh", o, "predict 전에 모델이 고른 이웃을 직접 봐요. kneighbors는 가장 가까운 사진들의 거리와 번호를 돌려줘요. 19의 return a, b처럼 dist와 idx로 나눠 받아요. 모델은 사진 여러 장을 한꺼번에 받게 만들어져 있어서, 한 장이라도 대괄호로 한 겹 더 감싸 넣어요. 48에서 predict에 표를 넣은 것과 같은 이유예요. 그래서 결과도 두 겹이고, idx[0]으로 첫 사진의 결과를 꺼내요. idx의 179, 228, 225는 X_known 안에서 몇 번째 사진인지예요. 사람 번호가 아니에요. y_known[idx[0]]으로 바꾸면 17, 22, 22번 사람이에요. 거리는 6.07, 6.26, 6.44예요." + REAL + IMGN)
+W("neigh", o, "predict 전에 모델이 고른 이웃을 직접 봐요. kneighbors는 가장 가까운 사진들의 거리와 번호를 돌려줘요. 파이썬 프로그래밍 8강의 return a, b처럼 dist와 idx로 나눠 받아요. 모델은 사진 여러 장을 한꺼번에 받게 만들어져 있어서, 한 장이라도 대괄호로 한 겹 더 감싸 넣어요. 1강에서 predict에 표를 넣은 것과 같은 이유예요. 그래서 결과도 두 겹이고, idx[0]으로 첫 사진의 결과를 꺼내요. idx의 179, 228, 225는 X_known 안에서 몇 번째 사진인지예요. 사람 번호가 아니에요. y_known[idx[0]]으로 바꾸면 17, 22, 22번 사람이에요. 거리는 6.07, 6.26, 6.44예요." + REAL + IMGN)
 
 o = [sec("pred")] + head(EB4, "predict는 이웃 3장의 다수결을 돌려줘요", K4)
 CFS[0] = 28
@@ -1029,19 +1029,19 @@ o.append(box(5, 90, TT + 3 * 64 - 4, 1512, 64, RED, 4))
 o.append(caption("K는 직접 정하는 값이에요. 어떤 K가 좋은지는 6파트에서 채점해서 골라요.", 950, 6))
 W("kchange", o, "K를 1, 3, 5, 7로 바꿔 가며 같은 229번 사진을 맞혔어요. K가 1이면 가장 가까운 17번 한 장만 보고 틀려요. K가 3과 5면 22번이 더 많아서 맞아요. K가 7이면 22번 3장, 17번 3장, 3번 1장으로 22번과 17번이 동점이에요. scikit-learn은 동점이면 번호가 작은 쪽을 골라서 17번으로 틀려요. 이렇게 K는 모델이 배우는 값이 아니라 우리가 정하는 값이에요. 수업 코드에 남아 있던 옛 이웃 번호 주석은 실제 결과와 달라서 뺐어요." + REAL)
 
-o = [sec("split")] + head(EB4, "51처럼 나누고, 사람마다 같은 비율로 채점용을 떼요", K4)
+o = [sec("split")] + head(EB4, "4강처럼 나누고, 사람마다 같은 비율로 채점용을 떼요", K4)
 CFS[0] = 26
 SP = ["from sklearn.model_selection import train_test_split", "", "X_train, X_test, y_train, y_test = train_test_split(", "    faces.data,", "    faces.target,", "    test_size=0.25,",
       "    random_state=42,", "    stratify=faces.target", ")", "", 'print("학습용:", X_train.shape, " 채점용:", X_test.shape)', 'print("사람마다 채점용 장수:", np.bincount(y_test))']
 SPO = ["학습용: (300, 4096)  채점용: (100, 4096)", "사람마다 채점용 장수: [2 3 3 3 2 3 2 3 2 2 3 3 2 2 3 2 2 2 3 2 3 3 3 3 2 2 2 2 3 3 3 2 3 2 2 3 3", " 2 3 2]"]
 o += cell({"id": "c-sp", "lines": SP, "n": 18, "out": SPO}, 96, 196, 1728, sel="c-sp")
 LX = 700
-for k, (i_, t_, c_) in enumerate([(3, "문제 X: 사진 400장", K1), (4, "정답 y: 사람 번호 400개", GR), (5, "4분의 1 = 100장을 채점용으로", TE), (6, "51처럼 매번 같게 나눠요", SUB), (7, "사람마다 같은 비율로 (다음 장)", OR)]):
+for k, (i_, t_, c_) in enumerate([(3, "문제 X: 사진 400장", K1), (4, "정답 y: 사람 번호 400개", GR), (5, "4분의 1 = 100장을 채점용으로", TE), (6, "4강처럼 매번 같게 나눠요", SUB), (7, "사람마다 같은 비율로 (다음 장)", OR)]):
     o.append(tag(LX, ly(196, i_), t_, c_, k + 1, 26))
 o.append(tint(6, cx(96, "    ") - 2, ly(196, 7) - LH() / 2, tw("stratify=faces.target") + 4, LH(), OR))
 o.append(tag(cx(96, SPO[0], True) + 30, oy(196, 12, 0), "300장으로 배우고 100장으로 채점", TE, 6, 24))
 o.append(caption("한 사람 10장 중 2~3장이 채점용, 7~8장이 학습용이에요.", 950, 7))
-W("split", o, "51에서 배운 train_test_split으로 나눠요. 문제는 faces.data, 정답은 faces.target이에요. test_size 0.25는 4분의 1을 채점용으로 떼라는 뜻이라 400장 중 100장이에요. random_state 42는 51처럼 실행할 때마다 같은 사진이 채점용이 되게 해요. 새로 나온 칸은 stratify예요. 정답 열을 넣으면 사람마다 같은 비율로 채점용을 떼요. 한 사람에 10장이니 2장이나 3장씩 떼어져요. np.bincount는 0번부터 번호마다 몇 개 있는지 세요. 15에서 딕셔너리로 세던 일을 한 줄로 해요." + REAL, ("p4b", "나눠서 채점하기"))
+W("split", o, "4강에서 배운 train_test_split으로 나눠요. 문제는 faces.data, 정답은 faces.target이에요. test_size 0.25는 4분의 1을 채점용으로 떼라는 뜻이라 400장 중 100장이에요. random_state 42는 4강처럼 실행할 때마다 같은 사진이 채점용이 되게 해요. 새로 나온 칸은 stratify예요. 정답 열을 넣으면 사람마다 같은 비율로 채점용을 떼요. 한 사람에 10장이니 2장이나 3장씩 떼어져요. np.bincount는 0번부터 번호마다 몇 개 있는지 세요. 파이썬 프로그래밍 4강에서 딕셔너리로 세던 일을 한 줄로 해요." + REAL, ("p4b", "나눠서 채점하기"))
 
 o = [sec("strat")] + head(EB4, "stratify가 없으면 채점용이 0장인 사람이 생겨요", K4)
 SX, SWb = 120, 42
@@ -1078,9 +1078,9 @@ o.append(tint(3, cx(96, 'print(f"예측 정확도: {accuracy') - 2, ly(196, 5) -
 o.append(lead_down(3, cx(96, 'print(f"예측 정확도: {accuracy') + tw(":.2%") / 2, ly(196, 5) + LH() / 2, oy(196, 6, 0) + 50, OR, "0.87을 100 곱하고 % 붙여 소수 둘째 자리까지", 26, w=620, anchor="right"))
 o.append(label(1270, 300, "정확도 (accuracy)", SUB, 34, fade(4)))
 o.append(bigval(1260, 370, "87.00%", TE, 140, fade(4) + COUNT(4)))
-o.append(note(1270, 560, 560, "회귀의 R²(48) 대신, 분류는 맞힌 비율로 채점해요.", INK, 30, fade(4)))
+o.append(note(1270, 560, 560, "회귀의 R²(1강) 대신, 분류는 맞힌 비율로 채점해요.", INK, 30, fade(4)))
 o.append(caption("처음 보는 사진 100장 중 87장의 사람을 맞혔어요.", 950, 5))
-W("score", o, "이번에는 K를 5로 정하고 학습용 300장으로 fit해요. score에 채점용 사진과 정답을 넣으면 100장을 모두 predict해서 정답과 비교하고, 맞힌 비율을 돌려줘요. 이 비율을 정확도, accuracy라고 해요. 48의 회귀 모델 score는 R제곱이었는데, 분류 모델 score는 정확도예요. f-string의 :.2%는 13의 :.2f처럼 소수 자리를 정하는데, 100을 곱하고 % 기호를 붙여 줘요. 0.87이 87.00%가 돼요." + REAL)
+W("score", o, "이번에는 K를 5로 정하고 학습용 300장으로 fit해요. score에 채점용 사진과 정답을 넣으면 100장을 모두 predict해서 정답과 비교하고, 맞힌 비율을 돌려줘요. 이 비율을 정확도, accuracy라고 해요. 1강의 회귀 모델 score는 R제곱이었는데, 분류 모델 score는 정확도예요. f-string의 :.2%는 파이썬 프로그래밍 2강의 :.2f처럼 소수 자리를 정하는데, 100을 곱하고 % 기호를 붙여 줘요. 0.87이 87.00%가 돼요." + REAL)
 
 o = [sec("byhand")] + head(EB4, "87.00%는 맞힌 장수를 세서 나눈 값이에요", K4)
 CFS[0] = 28
@@ -1098,12 +1098,12 @@ o.append(tag(cx(96, BHO[4], True) + 30, oy(196, 6, 4), "mean: 87 ÷ 100", GR, 4,
 o.append(caption("score 한 줄이 이 계산을 대신해요.", 950, 5))
 W("byhand", o, "score가 하는 일을 직접 따라가요. predict로 채점용 100장을 모두 맞히고, 앞 8장만 정답과 나란히 찍었어요. 셋째와 여섯째 사진은 15번 사람인데 0번으로 틀렸어요. pred == y_test는 칸마다 같은지 물어서 True, False 100개를 만들어요. 파이썬은 True를 1, False를 0으로 세서 sum은 맞힌 장수 87이 되고, mean은 87을 100으로 나눈 0.87이 돼요. score가 돌려준 87.00%와 같아요." + REAL)
 
-o = [sec("vs")] + head(EB4, "48~51의 회귀와 52의 분류를 나란히 봐요", K4)
+o = [sec("vs")] + head(EB4, "1~4강의 회귀와 오늘의 분류를 나란히 봐요", K4)
 VR = [("맞히는 것", "점수, 집값 같은 숫자", "몇 번 사람 같은 종류"), ("모델", "LinearRegression, SGDRegressor", "KNeighborsClassifier"), ("fit이 하는 일", "기울기 w, 절편 b 계산", "학습용 사진 외워 두기"),
-      ("predict가 하는 일", "w × x + b", "가까운 K장의 다수결"), ("score", "R² (48)", "정확도 (맞힌 비율)"), ("직접 정하는 값", "eta0 (49)", "n_neighbors (K)")]
-o += plain_rows(96, 210, 1728, VR, [380, 640, 640], 1, 100, ("", "회귀 (48~51)", "분류 (52)"), 30)
+      ("predict가 하는 일", "w × x + b", "가까운 K장의 다수결"), ("score", "R² (1강)", "정확도 (맞힌 비율)"), ("직접 정하는 값", "eta0 (2강)", "n_neighbors (K)")]
+o += plain_rows(96, 210, 1728, VR, [380, 640, 640], 1, 100, ("", "회귀 (1~4강)", "분류 (오늘)"), 30)
 o.append(caption("나누기(train_test_split), fit, predict, score 순서는 그대로예요.", 950, 8))
-W("vs", o, "51까지 배운 회귀와 오늘 배운 분류를 나란히 놓았어요. 회귀는 숫자를, 분류는 정해진 종류 중 하나를 맞혀요. 모델 이름 끝이 Regressor, Regression이면 회귀, Classifier면 분류예요. fit이 하는 일은 많이 달라요. 회귀는 기울기와 절편을 계산하고, KNN은 사진을 외워 두기만 해요. score는 회귀가 R제곱, 분류가 정확도예요. 직접 정하는 값으로 49는 학습률 eta0, 오늘은 K가 있었어요. 그래도 나누고, fit하고, predict하고, score로 채점하는 순서는 같아요. 51의 스케일링은 오늘 하지 않았어요. 사진은 모든 칸이 0과 1 사이라 이미 크기가 같아요.")
+W("vs", o, "4강까지 배운 회귀와 오늘 배운 분류를 나란히 놓았어요. 회귀는 숫자를, 분류는 정해진 종류 중 하나를 맞혀요. 모델 이름 끝이 Regressor, Regression이면 회귀, Classifier면 분류예요. fit이 하는 일은 많이 달라요. 회귀는 기울기와 절편을 계산하고, KNN은 사진을 외워 두기만 해요. score는 회귀가 R제곱, 분류가 정확도예요. 직접 정하는 값으로 2강은 학습률 eta0, 오늘은 K가 있었어요. 그래도 나누고, fit하고, predict하고, score로 채점하는 순서는 같아요. 4강의 스케일링은 오늘 하지 않았어요. 사진은 모든 칸이 0과 1 사이라 이미 크기가 같아요.")
 
 # ---------- part 5 ----------
 o = [sec("e-1d")] + head(EB5, "사진 한 장을 대괄호 없이 넣으면 2D를 달라고 해요", K5)
@@ -1122,7 +1122,7 @@ for k, (lab_, two) in enumerate([("new_photo  (1D, 한 겹)", False), ("[new_pho
         row = f'<div style="padding:8px 12px;border:3px solid {GR};border-radius:12px;display:flex">{row}</div>'
     o.append(f'<div{fade(4)} style="position:absolute;left:{x0}px;top:810px;display:flex">{row}</div>')
 o.append(caption("오류 아래 HINT의 reshape(1, -1)도 같은 일을 해요. 수업에서는 대괄호로 써요.", 950, 5))
-W("e-1d", o, "가장 자주 나는 오류예요. 사진 한 장 new_photo는 숫자 4096개짜리 한 겹 배열이에요. 모델은 사진 여러 장, 곧 두 겹을 받게 만들어져 있어서 Expected 2D array, got 1D array라고 해요. 48에서 predict(33)을 넣었을 때와 같은 오류예요. 대괄호로 한 겹 더 감싸서 사진 1장짜리 묶음으로 넣으면 돼요. 오류 메시지가 알려 주는 reshape(1, -1)도 같은 일을 하지만, 수업에서는 대괄호로 써요." + REAL, ("p5", "오류와 함정"))
+W("e-1d", o, "가장 자주 나는 오류예요. 사진 한 장 new_photo는 숫자 4096개짜리 한 겹 배열이에요. 모델은 사진 여러 장, 곧 두 겹을 받게 만들어져 있어서 Expected 2D array, got 1D array라고 해요. 1강에서 predict(33)을 넣었을 때와 같은 오류예요. 대괄호로 한 겹 더 감싸서 사진 1장짜리 묶음으로 넣으면 돼요. 오류 메시지가 알려 주는 reshape(1, -1)도 같은 일을 하지만, 수업에서는 대괄호로 써요." + REAL, ("p5", "오류와 함정"))
 
 o = [sec("e-title")] + head(EB5, "그림 제목이 모두 Person 22면 제목 코드를 봐요", K5)
 o.append(label(96, 200, "수업 코드", RED, 30))
@@ -1196,7 +1196,7 @@ for k, (kk, v_) in enumerate(KV):
 o.append(label(1160, 850, "막대는 50%부터 그렸어요", SUB, 22))
 o.append(note(96, 196 + chight(4, 5) + 40, 1000, "한 사람의 학습용 사진이 7~8장뿐이라, K가 커질수록 다른 사람 사진이 투표에 섞여요.", INK, 30, fade(2)))
 o.append(caption("이 데이터에서는 K=1이 가장 잘 맞혔어요. 데이터마다 다르니 꼭 채점해서 골라요.", 950, 3))
-W("x-k", o, "어떤 K가 좋은지는 채점해서 정해요. K를 1, 3, 5, 7, 9로 바꿔 가며 같은 학습용으로 fit하고 채점용으로 채점했어요. 이 데이터에서는 K=1이 95%로 가장 높고 K가 커질수록 떨어져요. 한 사람의 학습용 사진이 7장이나 8장뿐이라, K가 커지면 다른 사람 사진이 투표에 섞이기 때문이에요. 229번 사진 한 장에서는 K=1이 틀렸지만, 100장을 채점하면 K=1이 가장 잘 맞아요. 한 장만 보고 K를 정하면 안 되는 이유예요. 51에서 본 것처럼 채점용이 100장뿐이라 나누는 방법에 따라 순위가 조금 바뀔 수 있어요. 이 셀은 이해를 도우려고 더했어요." + REAL, ("p6", "실제 상황"))
+W("x-k", o, "어떤 K가 좋은지는 채점해서 정해요. K를 1, 3, 5, 7, 9로 바꿔 가며 같은 학습용으로 fit하고 채점용으로 채점했어요. 이 데이터에서는 K=1이 95%로 가장 높고 K가 커질수록 떨어져요. 한 사람의 학습용 사진이 7장이나 8장뿐이라, K가 커지면 다른 사람 사진이 투표에 섞이기 때문이에요. 229번 사진 한 장에서는 K=1이 틀렸지만, 100장을 채점하면 K=1이 가장 잘 맞아요. 한 장만 보고 K를 정하면 안 되는 이유예요. 4강에서 본 것처럼 채점용이 100장뿐이라 나누는 방법에 따라 순위가 조금 바뀔 수 있어요. 이 셀은 이해를 도우려고 더했어요." + REAL, ("p6", "실제 상황"))
 
 o = [sec("x-wrong")] + head(EB6, "틀린 13장을 모아 보면 헷갈린 사람이 보여요", K6)
 CFS[0] = 24
@@ -1245,7 +1245,7 @@ for i, (h_, code, d, c_) in enumerate(STEPS):
              + p(f"width:380px;flex:none;font-size:26px;color:{SUB}", e(d)) + '</div>')
 o.append(note(96, 830, 1728, "거리는 칸끼리 빼고, 제곱하고, 더하고, 루트를 씌운 값이에요. 작을수록 닮았어요.", INK, 30, fade(5)))
 o.append(caption("다음에 배울 것: 합격, 불합격처럼 둘 중 하나를 확률로 맞히는 로지스틱 회귀", 950, 6))
-W("recap", o, "오늘 배운 순서를 정리해요. 먼저 사진을 숫자 4096개짜리 한 줄로 읽어요. 그다음 51처럼 학습용과 채점용으로 나누는데, 분류에서는 stratify로 사람마다 같은 비율로 떼요. KNN의 fit은 학습용 사진을 외워 두기만 해요. predict는 새 사진과 가장 가까운 K장을 찾아 다수결로 답하고, score는 맞힌 비율을 돌려줘요. K는 우리가 정하는 값이라 채점해서 골라요. 다음 챕터에서는 합격과 불합격처럼 둘 중 하나를 고르면서 그 확률까지 알려 주는 로지스틱 회귀를 배워요.", ("recap", "정리"))
+W("recap", o, "오늘 배운 순서를 정리해요. 먼저 사진을 숫자 4096개짜리 한 줄로 읽어요. 그다음 4강처럼 학습용과 채점용으로 나누는데, 분류에서는 stratify로 사람마다 같은 비율로 떼요. KNN의 fit은 학습용 사진을 외워 두기만 해요. predict는 새 사진과 가장 가까운 K장을 찾아 다수결로 답하고, score는 맞힌 비율을 돌려줘요. K는 우리가 정하는 값이라 채점해서 골라요. 다음 챕터에서는 합격과 불합격처럼 둘 중 하나를 고르면서 그 확률까지 알려 주는 로지스틱 회귀를 배워요.", ("recap", "정리"))
 
 o = [f'<section id="cheatsheet" data-transition="fade" style="background:#F6F5F1;color:{INK};font-family:{SANS};font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">',
      f'<h2 style="position:absolute;left:96px;top:72px;font-size:64px;font-weight:700;line-height:1.15;color:{INK}">한 장으로 보는 오늘의 코드</h2>']
@@ -1285,7 +1285,7 @@ for i, (ic, c, h, a, b) in enumerate(parts_):
 t.append(f'<p style="position:absolute;left:96px;top:880px;font-size:30px;color:{SUB}">{page["setup"]}–{page["start"]}쪽은 노트북 준비, {page["trouble"]}–{page["cheatsheet"]}쪽은 막힐 때와 정리, 한 장 요약이에요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
     f.write("\n".join(t) + "\n<aside>" + e("1파트에서 회귀와 분류의 차이와 KNN의 큰 그림을 보고, 2파트에서 사진이 숫자 표라는 걸 확인해요. 3파트는 두 사진의 거리를 손으로 재 보고 이웃의 다수결을 봐요. 4파트에서 KNeighborsClassifier로 맞히고 채점해요. 수업 노트북 04가 여기까지예요. 5파트는 자주 나는 오류와 함정, 6파트는 K 고르기와 틀린 사진 살펴보기예요.") + "</aside>\n</section>\n")
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-27T09:00:00Z"}, "lists": "css", "title": "사진으로 사람 맞히기 (얼굴 데이터와 KNN)", "order": ORDER, "sections": SECTIONS,
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-27T09:00:00Z"}, "lists": "css", "title": "KNN 분류 (얼굴 데이터)", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},
         "designSystems": []}

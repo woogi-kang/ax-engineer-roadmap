@@ -5,7 +5,7 @@
     "at": "2026-12-17T09:00:00Z"
   },
   "lists": "css",
-  "title": "pull 받은 뒤 프로젝트가 안 돌아갈 때",
+  "title": "pull 후 실행 오류 해결하기",
   "order": [
     "cover",
     "toc",

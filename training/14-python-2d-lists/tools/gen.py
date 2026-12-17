@@ -326,7 +326,7 @@ SUBJ = ["kor", "eng", "math"]
 # ---------- cover ----------
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
        '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 보충 학습 자료</p>',
-       f'<h1{SLAM(1)} style="font-size:92px;font-weight:900;line-height:1.1;color:#F6F5F1">파이썬 기초 3<br>in과<br>2차원 리스트</h1>',
+       f'<h1{SLAM(1)} style="font-size:92px;font-weight:900;line-height:1.1;color:#F6F5F1">2차원 리스트와<br>in 연산자</h1>',
        '<p style="font-size:40px;line-height:1.4;color:#BFC6D4">들어 있는지 묻고,<br>표 모양 데이터 다루기</p>']
 g = Grid(SC0, 1150, 250, 180, 124, 54, "cov", color="#8A93A6", lbl=28, dark=True, hi={(1, 2)}, hi_color="#E6A3C8", hi_bg="#4A2D3E")
 cov.append(g.html())
@@ -334,13 +334,13 @@ cov.append(shine(2, "cov-1-2"))
 cov.append(f'<div style="position:absolute;left:{g.x(0):.0f}px;top:{g.bottom + 56:.0f}px;display:flex;flex-direction:row;align-items:center;gap:28px">'
            + p(f"font-family:{MONO};font-size:44px;font-weight:700;color:#E6A3C8;white-space:pre", "scores[1][2]") + arrow(56, "#5A6172", 32)
            + p(f"font-family:{MONO};font-size:44px;font-weight:700;color:#E6E9EF", "88") + '</div>')
-W("cover", cov, "이번 챕터는 리스트를 두 가지로 더 써 봐요. 1파트는 in과 not in으로 값이 들어 있는지 True, False로 묻는 법이에요. 2파트는 리스트 안에 리스트를 넣은 2차원 리스트로 성적표 같은 표 모양 데이터를 다뤄요. 3파트에서 둘을 섞어 성적표, 좌석표, 카페 판매표를 만들어요. 모든 예제는 12, 13에서 쓰던 노트북에 이어서 적고 실행해요.", ("intro", "들어가기"))
+W("cover", cov, "이번 챕터는 리스트를 두 가지로 더 써 봐요. 1파트는 in과 not in으로 값이 들어 있는지 True, False로 묻는 법이에요. 2파트는 리스트 안에 리스트를 넣은 2차원 리스트로 성적표 같은 표 모양 데이터를 다뤄요. 3파트에서 둘을 섞어 성적표, 좌석표, 카페 판매표를 만들어요. 모든 예제는 1, 2강에서 쓰던 노트북에 이어서 적고 실행해요.", ("intro", "들어가기"))
 
 ORDER.append("toc")   # written last, after page numbers are known
 
 # ---------- ready ----------
-o = [sec("ready")] + head("들어가기", "13에서 이어서 해요", JP)
-done = [("hello-uv 노트북, 커널 .venv", "09"), ("비교와 and, or, not", "12"), ("리스트, 튜플, count, index", "13"), ("for 문, += 로 합계 쌓기", "13"), ("f-string 칸 수 맞추기", "13")]
+o = [sec("ready")] + head("들어가기", "2강에서 이어서 해요", JP)
+done = [("hello-uv 노트북, 커널 .venv", "터미널과 Git 9강"), ("비교와 and, or, not", "1강"), ("리스트, 튜플, count, index", "2강"), ("for 문, += 로 합계 쌓기", "2강"), ("f-string 칸 수 맞추기", "2강")]
 for i, (a_, b_) in enumerate(done):
     o.append(f'<div{bi("rise", 1)}{DELAY(i * 90)} style="position:absolute;left:96px;top:{236 + i * 120}px;width:760px;height:104px;display:flex;flex-direction:row;gap:24px;align-items:center;border-bottom:2px solid {LINE}">'
              + f'<x-icon name="CheckCircle" style="width:48px;height:48px;flex:none;color:{GR}"></x-icon>'
@@ -355,7 +355,7 @@ for i, inner in enumerate(steps_):
     o.append(f'<div{bi("rise", 2)}{DELAY(90 + i * 90)} style="position:absolute;left:1000px;top:{356 + i * 120}px;width:824px;height:104px;display:flex;flex-direction:row;gap:20px;align-items:center;border-bottom:2px solid {LINE}">'
              + num(i + 1, JP, 40) + inner + '</div>')
 o.append(caption("기억이 안 나면 줄 끝에 적힌 챕터를 먼저 다시 봐요.", 3, 900))
-W("ready", o, "09에서 만든 hello-uv 폴더를 열고 12, 13에서 쓰던 basics.ipynb에 이어서 적어요. 12의 비교와 and, or, not, 13의 리스트, 튜플, for, f-string을 그대로 써요. 셀 번호는 파트마다 [1]부터 다시 셌어요. 슬라이드의 출력은 tools/demo.sh가 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요.")
+W("ready", o, "터미널과 Git 9강에서 만든 hello-uv 폴더를 열고 1, 2강에서 쓰던 basics.ipynb에 이어서 적어요. 1강의 비교와 and, or, not, 2강의 리스트, 튜플, for, f-string을 그대로 써요. 셀 번호는 파트마다 [1]부터 다시 셌어요. 슬라이드의 출력은 tools/demo.sh가 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요.")
 
 # ---------- part 1: in / not in ----------
 o = [sec("in-why")] + head(EB1, "count나 index로 있는지 물으면 한 번 더 따져야 해요", T1)
@@ -373,7 +373,7 @@ o.append(tag(cx(96) + EW + 40, oy(T, 3, 1), "없으면 오류로 멈춰요", RED
 o.append(p(f"position:absolute;left:96px;top:660px;font-size:32px;font-weight:700;color:{T1}", "있는지만 묻고 싶을 때는 이렇게 써요", bi("fade", 3)))
 o.append(f'<div{bi("rise", 3)} style="position:absolute;left:96px;top:726px;display:flex;flex-direction:row;align-items:center;gap:36px">'
          + mono('"juice" in menu', 64, INK) + arrow(80, "#C9CED8", 40) + tf("False", 64) + '</div>')
-W("in-why", o, "13에서 배운 count와 index로도 값이 있는지 알 수는 있어요. count는 개수를 세니까 0이 나오면 없다는 뜻이에요. 다만 0이라는 숫자를 보고 없다고 한 번 더 바꿔 생각해야 해요. index는 없는 값을 찾으면 ValueError로 멈춰요. 있는지만 묻고 싶을 때는 in을 써요. 답이 바로 True나 False로 나와요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("in", "in과 not in"))
+W("in-why", o, "2강에서 배운 count와 index로도 값이 있는지 알 수는 있어요. count는 개수를 세니까 0이 나오면 없다는 뜻이에요. 다만 0이라는 숫자를 보고 없다고 한 번 더 바꿔 생각해야 해요. index는 없는 값을 찾으면 ValueError로 멈춰요. 있는지만 묻고 싶을 때는 in을 써요. 답이 바로 True나 False로 나와요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("in", "in과 not in"))
 
 o = [sec("in-list")] + head(EB1, "in은 들어 있으면 True, 없으면 False예요", T1)
 F[0] = 38
@@ -393,7 +393,7 @@ o.append(f'<p{bi("rise", 2)} style="position:absolute;left:{SLX}px;top:490px;wid
 o.append(tag(SLX + SLW + 24, 545, "menu 안에 없어요", RED, 2))
 o += rule_rows(1100, 680, 724, [[("in", "code", T1), ("들어 있으면 True", "sans", INK)], [("not in", "code", T1), ("없으면 True", "sans", INK)]], [190, 480], rh=96, fs=36, orders=[5, 5])
 F[0] = 30
-W("in-list", o, "in은 왼쪽 값이 오른쪽 리스트 안에 들어 있는지 물어요. 답은 12에서 본 비교처럼 True나 False예요. latte는 menu에 있어서 True, juice는 없어서 False예요. not in은 반대로 없는지 물어요. 그래서 juice not in menu는 True, latte not in menu는 False예요. 13의 찾기 장(count, index)에서 95 in scores를 잠깐 봤는데, 여기서 in과 not in을 한곳에 모아 정리해요." + REAL)
+W("in-list", o, "in은 왼쪽 값이 오른쪽 리스트 안에 들어 있는지 물어요. 답은 1강에서 본 비교처럼 True나 False예요. latte는 menu에 있어서 True, juice는 없어서 False예요. not in은 반대로 없는지 물어요. 그래서 juice not in menu는 True, latte not in menu는 False예요. 2강의 찾기 장(count, index)에서 95 in scores를 잠깐 봤는데, 여기서 in과 not in을 한곳에 모아 정리해요." + REAL)
 
 o = [sec("in-tuple-str")] + head(EB1, "튜플과 문자열에도 in을 써요", T1)
 TA, TB, Wd = 236, 556, 1000
@@ -418,7 +418,7 @@ o.append(lit(1190 + 2 * 104 - 4, TB + 86, 2 * 96 + 8 + 8, 104, 2, GR, HL["run"])
 o.append(underline(3, 1190 + 14, 1190 + 82, TB + 210, RED))
 o.append(underline(3, 1190 + 2 * 104 + 14, 1190 + 2 * 104 + 82, TB + 210, RED))
 o.append(tag(1190, TB + 262, "p와 t 사이에 y가 있어요", RED, 3, size=28, lead=False))
-W("in-tuple-str", o, "in은 튜플에도 그대로 써요. 4500은 order 안에 있어서 True예요. 따옴표로 감싼 \"4500\"은 글자라서 숫자 4500과 다른 값이고, 그래서 False예요. 12에서 본 타입 차이가 여기서도 나와요. 문자열에 in을 쓰면 글자 조각이 붙어 있는지 찾아요. th는 python 안에 붙어 있어서 True예요. p와 t는 사이에 y가 있어서 pt는 False예요. 대문자 P도 python에 없어서 False예요. 문자열에 숫자 3을 물으면 TypeError가 나는데, 정리 장에서 봐요." + REAL)
+W("in-tuple-str", o, "in은 튜플에도 그대로 써요. 4500은 order 안에 있어서 True예요. 따옴표로 감싼 \"4500\"은 글자라서 숫자 4500과 다른 값이고, 그래서 False예요. 1강에서 본 타입 차이가 여기서도 나와요. 문자열에 in을 쓰면 글자 조각이 붙어 있는지 찾아요. th는 python 안에 붙어 있어서 True예요. p와 t는 사이에 y가 있어서 pt는 False예요. 대문자 P도 python에 없어서 False예요. 문자열에 숫자 3을 물으면 TypeError가 나는데, 정리 장에서 봐요." + REAL)
 
 o = [sec("in-logic")] + head(EB1, "in의 답은 and, or, not과 섞어 써요", T1)
 T, Wd = 236, 1100
@@ -446,7 +446,7 @@ o.append(p(f"position:absolute;left:{X2}px;top:{CY + 96}px;font-size:26px;font-w
 o.append(tag(TXo, oy(T, 4, 0), "둘 다 있어서 True", GR, 3))
 o.append(tag(TXo, oy(T, 4, 1), "juice도 tea도 없어서 False", RED, 4))
 o.append(tag(TXo, oy(T, 4, 2), '"juice" not in menu와 같아요. not in 쪽이 읽기 쉬워요', T1, 5))
-W("in-logic", o, "in의 답은 True나 False라서 12에서 배운 and, or, not과 섞어 쓸 수 있어요. 파이썬은 in 두 개를 먼저 계산해서 True and True를 만들고, 그다음 and를 계산해요. 결과를 has_both처럼 변수에 담아 둘 수도 있어요. or는 하나만 있어도 True인데, juice도 tea도 없어서 False예요. not \"juice\" in menu는 in을 먼저 계산한 뒤 not으로 뒤집어요. 결과는 \"juice\" not in menu와 같고, not in으로 붙여 쓰는 쪽이 읽기 쉬워요. 나중에 배울 if 문은 이 True, False로 할 일을 골라요." + REAL)
+W("in-logic", o, "in의 답은 True나 False라서 1강에서 배운 and, or, not과 섞어 쓸 수 있어요. 파이썬은 in 두 개를 먼저 계산해서 True and True를 만들고, 그다음 and를 계산해요. 결과를 has_both처럼 변수에 담아 둘 수도 있어요. or는 하나만 있어도 True인데, juice도 tea도 없어서 False예요. not \"juice\" in menu는 in을 먼저 계산한 뒤 not으로 뒤집어요. 결과는 \"juice\" not in menu와 같고, not in으로 붙여 쓰는 쪽이 읽기 쉬워요. 나중에 배울 if 문은 이 True, False로 할 일을 골라요." + REAL)
 
 o = [sec("in-orders")] + head(EB1, "in은 바깥 한 겹만 들여다봐요", T1)
 T, Wd = 236, 1460
@@ -472,7 +472,7 @@ o.append(spot(3, target="io-n2", pad=10, dim=0.5))
 o.append(tag(TXo, oy(T, 4, 2), "orders[2]로 한 겹 꺼내면 안에 있어요", GR, 3))
 o.append(spot_off(4))
 o.append(caption("안쪽까지 보려면 번호로 한 겹 꺼낸 뒤 in을 써요.", 4))
-W("in-orders", o, "13의 orders는 리스트 안에 튜플을 넣은 모양이에요. in은 바깥 리스트에 든 값 하나하나와 통째로 비교해요. 그래서 튜플 (\"cake\", 6500, 3)은 찾지만, 글자 \"cake\"는 바깥에 없어서 False예요. 튜플 안까지 보려면 orders[2]로 한 겹 꺼낸 뒤 in을 써요. 다음 파트의 2차원 리스트에서도 같은 일이 생겨요." + REAL)
+W("in-orders", o, "2강의 orders는 리스트 안에 튜플을 넣은 모양이에요. in은 바깥 리스트에 든 값 하나하나와 통째로 비교해요. 그래서 튜플 (\"cake\", 6500, 3)은 찾지만, 글자 \"cake\"는 바깥에 없어서 False예요. 튜플 안까지 보려면 orders[2]로 한 겹 꺼낸 뒤 in을 써요. 다음 파트의 2차원 리스트에서도 같은 일이 생겨요." + REAL)
 
 # ---------- part 2: 2D lists ----------
 o = [sec("m-why")] + head(EB2, "학생마다 변수를 따로 두면 학생 수만큼 코드가 늘어요", T6)
@@ -492,7 +492,7 @@ for i, name in enumerate(["kim", "lee", "park"]):
     o.append(tag(g.right + 30, g.y(i) + g.ch / 2, name, GRAY, 3, size=28))
 o.append(p(f"position:absolute;left:{g.right + 260:.0f}px;top:{g.y(0) + 10:.0f}px;width:{1824 - g.right - 260:.0f}px;font-size:34px;font-weight:700;line-height:1.5;color:{INK}",
            "세 줄을 리스트 하나에 담으면<br>for로 한 번에 돌 수 있어요", bi("fade", 4)))
-W("m-why", o, "학생 세 명의 점수를 지금까지 배운 방법으로 담으면 학생마다 리스트 변수를 하나씩 만들어요. 세 명 합계를 내려면 sum을 세 번 적어요. 학생이 서른 명이면 변수도 서른 개, sum도 서른 번이에요. 세 리스트를 리스트 하나에 넣으면 표 하나가 되고, 13에서 배운 for로 한 번에 돌 수 있어요. 이 모양을 2차원 리스트라고 불러요. 이 파트도 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("matrix", "2차원 리스트"))
+W("m-why", o, "학생 세 명의 점수를 지금까지 배운 방법으로 담으면 학생마다 리스트 변수를 하나씩 만들어요. 세 명 합계를 내려면 sum을 세 번 적어요. 학생이 서른 명이면 변수도 서른 개, sum도 서른 번이에요. 세 리스트를 리스트 하나에 넣으면 표 하나가 되고, 2강에서 배운 for로 한 번에 돌 수 있어요. 이 모양을 2차원 리스트라고 불러요. 이 파트도 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("matrix", "2차원 리스트"))
 
 o = [sec("m-make")] + head(EB2, "리스트 안에 리스트를 넣으면 표가 돼요", T6)
 T, Wd = 236, 860
@@ -513,7 +513,7 @@ o.append(pulse(3, "c-mm-o1"))
 o.append(pulse(4, "c-mm-o2"))
 o.append(tag(TXo, oy(T, 6, 2), "len(scores[0]): 0행 안의 칸 수가 열 수", BL, 4))
 o.append(caption("대괄호가 닫히기 전에는 줄을 바꿔 적어도 돼요. 그래서 표처럼 적어요.", 5))
-W("m-make", o, "13에서 리스트 안의 리스트를 table[1][2]처럼 번호 두 번으로 꺼냈어요. 이번에는 그 모양을 표로 써요. scores는 학생 세 명의 국어, 영어, 수학 점수예요. 안쪽 리스트 하나가 학생 한 명, 표의 가로 한 줄이에요. 가로 줄을 행, 세로 줄을 열이라고 불러요. len(scores)는 바깥 리스트에 든 개수라서 행 수예요. len(scores[0])은 0행 안에 든 개수라서 열 수예요. 대괄호가 닫히기 전에는 줄을 바꿔도 되니까 표처럼 줄을 맞춰 적으면 읽기 쉬워요." + REAL)
+W("m-make", o, "2강에서 리스트 안의 리스트를 table[1][2]처럼 번호 두 번으로 꺼냈어요. 이번에는 그 모양을 표로 써요. scores는 학생 세 명의 국어, 영어, 수학 점수예요. 안쪽 리스트 하나가 학생 한 명, 표의 가로 한 줄이에요. 가로 줄을 행, 세로 줄을 열이라고 불러요. len(scores)는 바깥 리스트에 든 개수라서 행 수예요. len(scores[0])은 0행 안에 든 개수라서 열 수예요. 대괄호가 닫히기 전에는 줄을 바꿔도 되니까 표처럼 줄을 맞춰 적으면 읽기 쉬워요." + REAL)
 
 o = [sec("m-index")] + head(EB2, "[행][열] 순서로 칸 하나를 꺼내요", T6)
 F[0] = 38
@@ -530,7 +530,7 @@ for k, ((x_, y_, w_, h_), t_, line) in enumerate(steps):
 o.append(spot_off(5))
 o.append(caption("앞 번호가 행, 뒤 번호가 열이에요. 둘 다 0부터 세요.", 5))
 F[0] = 30
-W("m-index", o, "2차원 리스트도 13에서 orders[1][0]으로 꺼낸 것처럼 번호 두 개로 꺼내요. 번호 하나만 쓰면 행 하나가 리스트로 통째로 나와요. scores[1]은 1행 [70, 95, 88]이에요. 거기에 번호를 하나 더 붙이면 그 행 안의 칸이에요. scores[1][2]는 1행의 2열이라 88이에요. 번호는 행도 열도 0부터 세요. -1은 맨 뒤라서 scores[-1][-1]은 마지막 행의 마지막 열 99예요." + REAL)
+W("m-index", o, "2차원 리스트도 2강에서 orders[1][0]으로 꺼낸 것처럼 번호 두 개로 꺼내요. 번호 하나만 쓰면 행 하나가 리스트로 통째로 나와요. scores[1]은 1행 [70, 95, 88]이에요. 거기에 번호를 하나 더 붙이면 그 행 안의 칸이에요. scores[1][2]는 1행의 2열이라 88이에요. 번호는 행도 열도 0부터 세요. -1은 맨 뒤라서 scores[-1][-1]은 마지막 행의 마지막 열 99예요." + REAL)
 
 o = [sec("m-change")] + head(EB2, "번호 두 개면 칸 하나, 번호 하나면 행 하나를 바꿔요", T6)
 F[0] = 34
@@ -551,7 +551,7 @@ x_, y_, w_, h_ = g.row_rect(2)
 o.append(lit(x_, y_, w_, h_, 2, T6, None, r=12, width=5))
 o.append(caption("다음 장부터는 이렇게 바뀐 scores를 써요.", 3))
 F[0] = 30
-W("m-change", o, "리스트는 바꿀 수 있어서 2차원 리스트도 칸을 바꿀 수 있어요. 13에서 xs[1] = 값으로 바꾼 것과 같은 모양이에요. 번호 두 개를 쓰면 칸 하나, 번호 하나를 쓰면 행 하나를 통째로 바꿔요. 0행 1열 85가 100으로, 2행 전체가 [65, 80, 90]으로 바뀌었어요. 다음 장부터는 이렇게 바뀐 scores를 계속 써요." + REAL)
+W("m-change", o, "리스트는 바꿀 수 있어서 2차원 리스트도 칸을 바꿀 수 있어요. 2강에서 xs[1] = 값으로 바꾼 것과 같은 모양이에요. 번호 두 개를 쓰면 칸 하나, 번호 하나를 쓰면 행 하나를 통째로 바꿔요. 0행 1열 85가 100으로, 2행 전체가 [65, 80, 90]으로 바뀌었어요. 다음 장부터는 이렇게 바뀐 scores를 계속 써요." + REAL)
 
 o = [sec("m-for")] + head(EB2, "for로 한 행씩 꺼내면 row에는 리스트가 들어가요", T6)
 T, Wd = 236, 1300
@@ -573,8 +573,8 @@ CBx, CBy, CBw, _ = CB(96, T, Wd, 2)
 for i in range(3):
     o.append(run(i + 1, CBx, T + 10 + LH(), CBw, LH()))
 o.append(run_off(4))
-o.append(caption("row가 리스트라서 13에서 배운 sum, max를 바로 써요.", 4))
-W("m-for", o, "13에서 for로 리스트 값을 하나씩 꺼냈어요. 2차원 리스트에 for를 쓰면 꺼내는 값 하나가 행 하나예요. 그래서 row에는 [90, 100, 77] 같은 리스트가 통째로 들어가요. row가 리스트니까 13에서 배운 sum, max를 바로 쓸 수 있어요. 학생마다 합계와 최고 점수가 한 줄씩 나와요." + REAL)
+o.append(caption("row가 리스트라서 2강에서 배운 sum, max를 바로 써요.", 4))
+W("m-for", o, "2강에서 for로 리스트 값을 하나씩 꺼냈어요. 2차원 리스트에 for를 쓰면 꺼내는 값 하나가 행 하나예요. 그래서 row에는 [90, 100, 77] 같은 리스트가 통째로 들어가요. row가 리스트니까 2강에서 배운 sum, max를 바로 쓸 수 있어요. 학생마다 합계와 최고 점수가 한 줄씩 나와요." + REAL)
 
 o = [sec("m-col")] + head(EB2, "열 하나는 행마다 같은 번호의 칸을 모아요", T6)
 T, Wd = 236, 820
@@ -613,13 +613,13 @@ o.append(f'<div{bi("rise", 5)} style="position:absolute;left:1000px;top:690px;wi
          + mono("755 / 9 = 83.888...", 40, INK) + p(f"font-size:30px;font-weight:700;color:{T6}", ":.1f 로 소수점 한 자리만 보여 줘요 (13)") + '</div>')
 o.append(caption("total과 count는 for 앞에서 0으로 한 번만 시작해요.", 6))
 o = [re.sub(r'<p( id="c-mt-o0")', lambda m: "<p" + m.group(1) + COUNT(5), x) for x in o]
-W("m-total", o, "13의 for 합계 장처럼 for 앞에서 total을 0으로 시작해요. 이번에는 행마다 sum(row)를 더해서 표 전체의 합계를 쌓아요. count에는 len(row)를 더해서 칸 수를 세요. 세 행을 돌고 나면 total은 755, count는 9예요. 평균은 755 나누기 9라 83.888...인데, 13에서 배운 .1f로 소수점 한 자리만 보여 줘요. total = 0을 for 안에 넣으면 행마다 0으로 돌아가서 합계가 쌓이지 않아요." + REAL)
+W("m-total", o, "2강의 for 합계 장처럼 for 앞에서 total을 0으로 시작해요. 이번에는 행마다 sum(row)를 더해서 표 전체의 합계를 쌓아요. count에는 len(row)를 더해서 칸 수를 세요. 세 행을 돌고 나면 total은 755, count는 9예요. 평균은 755 나누기 9라 83.888...인데, 2강에서 배운 .1f로 소수점 한 자리만 보여 줘요. total = 0을 for 안에 넣으면 행마다 0으로 돌아가서 합계가 쌓이지 않아요." + REAL)
 
 o = [sec("m-slice")] + head(EB2, "자르기도 앞 번호는 행, 뒤 번호는 열에 써요", T6)
 T, Wd = 236, 900
 c = {"id": "c-ms", "lines": ["print(scores[:2])", "print(scores[1][:2])", "print(scores[0][::-1])"], "n": 8, "out": ["[[90, 100, 77], [70, 95, 88]]", "[70, 95]", "[77, 100, 90]"]}
 o += cell(c, 96, T, Wd)
-o.append(p(f"position:absolute;left:1080px;top:{T + 14}px;width:744px;font-size:30px;line-height:1.5;color:{SUB}", "[시작:끝:간격]은 13에서 배운 그대로예요.<br>어느 리스트를 자르는지만 봐요."))
+o.append(p(f"position:absolute;left:1080px;top:{T + 14}px;width:744px;font-size:30px;line-height:1.5;color:{SUB}", "[시작:끝:간격]은 2강에서 배운 그대로예요.<br>어느 리스트를 자르는지만 봐요."))
 ms = [("scores[:2]", "바깥을 잘라서 행 두 개", [(i, j) for i in range(2) for j in range(3)]), ("scores[1][:2]", "1행을 꺼낸 뒤 칸 두 개", [(1, 0), (1, 1)]), ("scores[0][::-1]", "0행을 거꾸로", [(0, 0), (0, 1), (0, 2)])]
 for k, (code, d, hi) in enumerate(ms):
     x0 = 96 + k * 600
@@ -628,7 +628,7 @@ for k, (code, d, hi) in enumerate(ms):
              + p(f"position:absolute;left:{x0}px;top:636px;font-size:26px;font-weight:700;color:{SUB}", d)
              + Grid(SC1, x0, 690, 140, 62, 30, f"ms{k}", head=False, side=False, hi=hi, hi_bg=T6BG).html() + '</div>')
 o.append(caption("열 하나를 통째로 자르는 문법은 없어요. 앞 장처럼 for로 모아요.", 4))
-W("m-slice", o, "13에서 배운 [시작:끝:간격] 자르기를 2차원 리스트에도 써요. scores[:2]는 바깥 리스트를 자르니까 행 두 개가 리스트로 나와요. scores[1][:2]는 1행을 먼저 꺼내고, 그 행의 0열과 1열을 잘라요. [::-1]은 거꾸로라서 0행이 [77, 100, 90]이 돼요. 열 하나를 통째로 자르는 문법은 없어서 앞 장처럼 for와 append로 모아요." + REAL)
+W("m-slice", o, "2강에서 배운 [시작:끝:간격] 자르기를 2차원 리스트에도 써요. scores[:2]는 바깥 리스트를 자르니까 행 두 개가 리스트로 나와요. scores[1][:2]는 1행을 먼저 꺼내고, 그 행의 0열과 1열을 잘라요. [::-1]은 거꾸로라서 0행이 [77, 100, 90]이 돼요. 열 하나를 통째로 자르는 문법은 없어서 앞 장처럼 for와 append로 모아요." + REAL)
 
 o = [sec("m-in")] + head(EB2, "2차원 리스트에서 in은 바깥의 행만 봐요", T6)
 T, Wd = 236, 860
@@ -671,7 +671,7 @@ o.append(tag(g.left, g.bottom + 120, "새 열은 행 네 개에 하나씩", BL, 
 o.append(caption("row는 scores 안의 행 그 자체라서, row에 붙이면 scores도 바뀌어요.", 3))
 W("m-add", o, "새 학생을 더하는 건 바깥 리스트에 행 하나를 append하는 거예요. 행 수가 4가 됐어요. 새 과목처럼 열을 더하려면 모든 행 끝에 하나씩 붙여야 해요. 그래서 for로 행을 꺼내 row.append(0)을 해요. row는 scores 안의 행 그 자체라서 row에 붙이면 scores도 바뀌어요. 이제 scores는 4행 4열이에요." + REAL)
 
-o = [sec("m-compare")] + head(EB2, "번호가 하나 늘었을 뿐, 13의 리스트와 쓰는 법이 같아요", T6)
+o = [sec("m-compare")] + head(EB2, "번호가 하나 늘었을 뿐, 2강의 리스트와 쓰는 법이 같아요", T6)
 
 
 def two(a, b=None):
@@ -688,7 +688,7 @@ cmp_rows = [["만들기", (two("[90, 85, 77]"), "code"), (two("[[90, 85, 77], ..
             ["자르기", (two("xs[:2]"), "code"), (two("scores[:2]  scores[1]", "[:2]"), "code")]]
 o += rule_rows(96, 236, 1728, cmp_rows, [220, 560, 860], rh=88, head_=["", "리스트 (13)", "2차원 리스트 (14)"], fs=30, orders=[1] * 7, delay=80)
 o.append(caption("안쪽까지 가려면 번호를 하나 더 붙여요.", 3))
-W("m-compare", o, "13에서 배운 리스트와 이번 2차원 리스트를 나란히 놓았어요. 만들기, 꺼내기, len, for, append, in, 자르기를 모두 같은 문법으로 써요. 다른 점은 안쪽까지 가려면 번호를 하나 더 붙인다는 것뿐이에요. 색이 다른 부분이 그 번호예요. len(scores)와 for row in scores는 바깥 리스트, 행 단위로 움직인다는 것도 같이 기억해요.")
+W("m-compare", o, "2강에서 배운 리스트와 이번 2차원 리스트를 나란히 놓았어요. 만들기, 꺼내기, len, for, append, in, 자르기를 모두 같은 문법으로 써요. 다른 점은 안쪽까지 가려면 번호를 하나 더 붙인다는 것뿐이에요. 색이 다른 부분이 그 번호예요. len(scores)와 for row in scores는 바깥 리스트, 행 단위로 움직인다는 것도 같이 기억해요.")
 
 o = [sec("m-trap")] + head(EB2, "[[0] * 3] * 3은 같은 행 하나를 세 번 담아요", T6)
 TA, TB, Wd = 236, 540, 900
@@ -723,7 +723,7 @@ o.append(share_pic(TA + 60, [("[9, 0, 0]", True)], RED, bi("rise", 1)))
 o.append(p(f"position:absolute;left:1120px;top:{TB + 4}px;font-size:28px;font-weight:700;color:{GR}", "행이 세 개 따로 있어요", bi("fade", 2)))
 o.append(share_pic(TB + 70, [("[9, 0, 0]", True), ("[0, 0, 0]", False), ("[0, 0, 0]", False)], GR, bi("rise", 2)))
 o.append(caption("빈 표는 행을 하나씩 직접 적어서 만들어요.", 3))
-W("m-trap", o, "13에서 a * 2처럼 리스트에 곱하기를 하면 값이 되풀이된다고 했어요. 그래서 [[0] * 3] * 3으로 0이 가득 찬 3행 3열 표를 만들고 싶어져요. 그런데 이렇게 만들면 행 리스트 하나를 세 번 담은 거라서, 세 행이 사실 같은 리스트예요. 0행 0열만 9로 바꿨는데 모든 행이 바뀌어요. 오류는 안 나지만 결과가 틀려요. 빈 표는 행을 하나씩 직접 적어서 만들면 행마다 따로 있어서 괜찮아요." + REAL)
+W("m-trap", o, "2강에서 a * 2처럼 리스트에 곱하기를 하면 값이 되풀이된다고 했어요. 그래서 [[0] * 3] * 3으로 0이 가득 찬 3행 3열 표를 만들고 싶어져요. 그런데 이렇게 만들면 행 리스트 하나를 세 번 담은 거라서, 세 행이 사실 같은 리스트예요. 0행 0열만 9로 바꿨는데 모든 행이 바뀌어요. 오류는 안 나지만 결과가 틀려요. 빈 표는 행을 하나씩 직접 적어서 만들면 행마다 따로 있어서 괜찮아요." + REAL)
 
 o = [sec("m-err")] + head(EB2, "번호가 넘치면 IndexError, 개수가 다르면 ValueError예요", T6)
 errs = [("scores[5][0]", "IndexError: list index out of range", "행은 0~3번, 네 개뿐이에요", 13, "out of range"),
@@ -760,7 +760,7 @@ o.append(tag(TXc, ly(T, 6), ":>5 는 오른쪽 맞춤 다섯 칸 (13)", T3, 3))
 o.append(link(4, cx(96, '    print(f"{name:<6}{kor:>5}{eng:>5}{math:>5}")') + 50, ly(T, 6), cx(96, "park     60   75   99") + 16, oy(T, 7, 4), T3))
 o.append(tag(tx(96, ["park     60   75   99"]) + 40, oy(T, 7, 4), "학생이 늘어도 for 두 줄은 그대로예요", T3, 4, lead=False))
 o.append(caption("for 뒤 변수 개수가 행의 값 개수와 같아야 해요. 다르면 ValueError예요.", 5))
-W("x-report", o, "첫 번째 예제는 성적표예요. 행마다 맨 앞에 이름을 넣었어요. 한 리스트 안에 글자와 숫자를 섞어도 된다는 건 13에서 봤어요. for 뒤에 변수를 네 개 적으면 행 하나의 값 네 개가 차례로 나뉘어 담겨요. 13의 영수증에서 쓴 for menu, price, qty in orders:와 같은 모양이에요. 머리글과 칸 맞추기는 13의 f-string이에요. 영어 머리글이라 한글 폭 문제가 없어요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("real", "실제로 써 보기"))
+W("x-report", o, "첫 번째 예제는 성적표예요. 행마다 맨 앞에 이름을 넣었어요. 한 리스트 안에 글자와 숫자를 섞어도 된다는 건 2강에서 봤어요. for 뒤에 변수를 네 개 적으면 행 하나의 값 네 개가 차례로 나뉘어 담겨요. 2강의 영수증에서 쓴 for menu, price, qty in orders:와 같은 모양이에요. 머리글과 칸 맞추기는 2강의 f-string이에요. 영어 머리글이라 한글 폭 문제가 없어요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("real", "실제로 써 보기"))
 
 o = [sec("x-seats")] + head(EB3, "좌석표도 행과 열이 있는 2차원 리스트예요", T3)
 T, Wd = 236, 820
@@ -781,7 +781,7 @@ x_, y_, w_, h_ = g.row_rect(2)
 o.append(lit(x_ - 8, y_ - 8, w_ + 16, h_ + 16, 3, T3, None, r=16))
 o.append(tag(tx(96, ["O X X O"]), oy(T, 8, 3), "2행의 찬 자리 2개", T3, 3))
 o.append(tag(tx(96, ["O X X O"]), oy(T, 8, 4), "3행 × 4열 = 전체 12석", T3, 4))
-W("x-seats", o, "두 번째 예제는 극장 좌석표예요. O는 빈자리, X는 찬 자리로 적었어요. seats[0][1] = \"X\"는 0행 1열 자리를 예약한 거예요. 13에서 배운 join으로 행마다 한 줄씩 찍으면 좌석표 모양이 나와요. count는 한 행 안의 X 개수를 세요. 행 수와 열 수를 곱하면 전체 좌석 수예요. 성적표, 좌석표, 달력, 엑셀 시트처럼 행과 열이 있는 데이터는 모두 이 모양으로 담아요." + REAL)
+W("x-seats", o, "두 번째 예제는 극장 좌석표예요. O는 빈자리, X는 찬 자리로 적었어요. seats[0][1] = \"X\"는 0행 1열 자리를 예약한 거예요. 2강에서 배운 join으로 행마다 한 줄씩 찍으면 좌석표 모양이 나와요. count는 한 행 안의 X 개수를 세요. 행 수와 열 수를 곱하면 전체 좌석 수예요. 성적표, 좌석표, 달력, 엑셀 시트처럼 행과 열이 있는 데이터는 모두 이 모양으로 담아요." + REAL)
 
 o = [sec("x-cafe")] + head(EB3, "카페 판매표에서 하루 합계와 메뉴 합계를 구해요", T3)
 F[0] = 28
@@ -805,7 +805,7 @@ o.append(lit(x_ - 8, y_ - 8, w_ + 16, h_ + 16, 3, T3, None, r=16))
 o.append(pulse(4, "c-xc-o3"))
 o.append(tag(g.x(0) - 60, g.bottom + 70, "latte 열을 모으면 [8, 9, 11], 합계 28", T3, 3, lead=False))
 F[0] = 30
-W("x-cafe", o, "세 번째 예제는 카페의 사흘 판매표예요. 행은 월, 화, 수요일이고 열은 coffee, latte, cake예요. for로 행마다 sum을 구하면 하루 합계가 나와요. 메뉴 합계는 열 하나를 모으는 일이에요. latte가 몇 번째 열인지는 13에서 배운 index로 menu에서 찾아요. 그 번호로 행마다 칸을 모으면 [8, 9, 11]이고 합계는 28이에요. menu 리스트의 순서와 sales 열의 순서를 맞춰 두면 이렇게 이름으로 열을 찾을 수 있어요." + REAL)
+W("x-cafe", o, "세 번째 예제는 카페의 사흘 판매표예요. 행은 월, 화, 수요일이고 열은 coffee, latte, cake예요. for로 행마다 sum을 구하면 하루 합계가 나와요. 메뉴 합계는 열 하나를 모으는 일이에요. latte가 몇 번째 열인지는 2강에서 배운 index로 menu에서 찾아요. 그 번호로 행마다 칸을 모으면 [8, 9, 11]이고 합계는 28이에요. menu 리스트의 순서와 sales 열의 순서를 맞춰 두면 이렇게 이름으로 열을 찾을 수 있어요." + REAL)
 
 # ---------- summary ----------
 o = [sec("trouble")] + head("정리", "막히면 오류의 마지막 줄을 봐요", RED)
@@ -834,16 +834,16 @@ o += rule_rows(994, 250, 830, [[(e(a), "code", T6), (e(b), "sans", INK)] for a, 
 o.append(p(f"position:absolute;left:96px;top:720px;width:1728px;font-size:34px;font-weight:700;line-height:1.6;color:{INK}",
            'in은 바깥 한 겹만 봐요. 안쪽은 번호로 꺼낸 뒤 물어요.<br>'
            f'<span style="font-family:{MONO};color:{T6}">[행][열]</span> 순서예요. 행 수는 len(scores), 열 수는 len(scores[0])예요.'))
-o.append(p(f"position:absolute;left:96px;top:900px;font-size:30px;font-weight:700;color:{GRAY}", "다음 챕터 15에서는 번호 대신 키로 값을 꺼내는 딕셔너리를 배워요."))
-W("cheatsheet", o, "이번 챕터에서 쓴 코드를 한 장에 모았어요. in과 not in은 True, False로 답하고, 바깥 한 겹만 본다는 것을 기억해요. 2차원 리스트는 앞 번호가 행, 뒤 번호가 열이에요. 노트북에 이 장의 내용을 마크다운 셀로 정리해 두면 복습할 때 같이 봐요. 15에서는 번호 대신 이름으로 값을 꺼내는 딕셔너리를 배우고, 17에서 배울 if 문은 in이 만든 True, False로 할 일을 골라요.")
+o.append(p(f"position:absolute;left:96px;top:900px;font-size:30px;font-weight:700;color:{GRAY}", "다음 4강에서는 번호 대신 키로 값을 꺼내는 딕셔너리를 배워요."))
+W("cheatsheet", o, "이번 챕터에서 쓴 코드를 한 장에 모았어요. in과 not in은 True, False로 답하고, 바깥 한 겹만 본다는 것을 기억해요. 2차원 리스트는 앞 번호가 행, 뒤 번호가 열이에요. 노트북에 이 장의 내용을 마크다운 셀로 정리해 두면 복습할 때 같이 봐요. 4강에서는 번호 대신 이름으로 값을 꺼내는 딕셔너리를 배우고, 6강에서 배울 if 문은 in이 만든 True, False로 할 일을 골라요.")
 
 # ---------- toc ----------
 page = {sid: i + 1 for i, sid in enumerate(ORDER)}
 parts = [(T1, "in과 not in", "리스트, 튜플, 문자열에서 들어 있는지 묻기, and와 or로 섞기, 한 겹만 보는 in", "in-why", "in-orders"),
-         (T6, "2차원 리스트", "[행][열]로 꺼내기, 행 수와 열 수, for로 행과 열 다루기, 13의 리스트와 비교, 함정과 오류", "m-why", "m-err"),
+         (T6, "2차원 리스트", "[행][열]로 꺼내기, 행 수와 열 수, for로 행과 열 다루기, 2강의 리스트와 비교, 함정과 오류", "m-why", "m-err"),
          (T3, "실제로 써 보기", "성적표, 좌석표, 카페 판매표", "x-report", "x-cafe")]
 TOC_NOTE = "세 파트는 앞 파트를 그대로 이어서 써요. 1파트는 in과 not in으로 값이 들어 있는지 묻는 법이에요. 2파트는 리스트 안에 리스트를 넣은 2차원 리스트로 표 모양 데이터를 다뤄요. 3파트는 둘을 섞어 실제 데이터 세 가지를 다뤄요. 셀은 위에서부터 차례로 실행해요."
-DECK_TITLE = "파이썬 기초 3 (in, 2차원 리스트)"
+DECK_TITLE = "2차원 리스트와 in 연산자"
 t = [sec("toc"), f'<h2 style="position:absolute;left:96px;top:72px;font-size:64px;font-weight:700;line-height:1.15;color:{INK}">오늘의 순서</h2>']
 for i, (c_, h, s, a, b) in enumerate(parts, 1):
     y = 236 + (i - 1) * 200

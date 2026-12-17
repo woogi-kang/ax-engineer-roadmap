@@ -5,9 +5,9 @@
       "questions": [
         {
           "id": "w1",
-          "q": "111까지 만든 카페 앱에서 장바구니에 3잔을 담았는데 서버가 이 장바구니 내용을 모르는 까닭은 무엇인가요?",
+          "q": "18강까지 만든 카페 앱에서 장바구니에 3잔을 담았는데 서버가 이 장바구니 내용을 모르는 까닭은 무엇인가요?",
           "choices": [
-            "장바구니는 109에서 만든 Zustand 저장소로 손님 브라우저 메모리와 `localStorage`에만 있기 때문이에요",
+            "장바구니는 16강에서 만든 Zustand 저장소로 손님 브라우저 메모리와 `localStorage`에만 있기 때문이에요",
             "`data/orders.json`이 읽기 전용이기 때문이에요",
             "Next.js가 `/cart` 페이지를 캐시했기 때문이에요"
           ],
@@ -17,14 +17,14 @@
         },
         {
           "id": "w2",
-          "q": "104~111의 조각들을 손님 한 명의 주문 흐름으로 잇기 위해 112에서 새로 작성하는 핵심 파일 두 개는 무엇인가요?",
+          "q": "11~18강의 조각들을 손님 한 명의 주문 흐름으로 잇기 위해 19강에서 새로 작성하는 핵심 파일 두 개는 무엇인가요?",
           "choices": [
             "`app/api/orders/route.ts`와 `stores/cart-store.ts`",
             "`app/cart/actions.ts`(`placeOrder`)와 `components/OrderForm.tsx`",
             "`app/menu/page.tsx`와 `components/OrderBoard.tsx`"
           ],
           "answer": 1,
-          "explain": "기존의 검색(108), 장바구니(109), 주문 API·`addOrder`(107), 현황(110), 완료(111) 사이에 `placeOrder`와 `OrderForm` 두 파일만 끼워 넣어요.",
+          "explain": "기존의 검색(15강), 장바구니(16강), 주문 API·`addOrder`(14강), 현황(17강), 완료(18강) 사이에 `placeOrder`와 `OrderForm` 두 파일만 끼워 넣어요.",
           "page": 5
         }
       ]

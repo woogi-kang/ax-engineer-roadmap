@@ -1,12 +1,12 @@
-# 58 · HTML 5 (입력 폼)
+# HTML과 CSS 5강 · 입력 폼
 
-> 54~57에서 만든 프로필 페이지는 읽기만 할 수 있었어요. 이번에는 방문자가 이름과 메시지를 적어 보내는 메시지 보내기 페이지(`contact.html`)를 더해요. 칸을 만드는 태그와 속성을 하나씩 배우고, 보내기를 누르면 적은 값이 주소 뒤에 `?이름=값` 짝으로 실리는 것을 실제 Chrome 화면으로 확인해요.
+> 1~4강에서 만든 프로필 페이지는 읽기만 할 수 있었어요. 이번에는 방문자가 이름과 메시지를 적어 보내는 메시지 보내기 페이지(`contact.html`)를 더해요. 칸을 만드는 태그와 속성을 하나씩 배우고, 보내기를 누르면 적은 값이 주소 뒤에 `?이름=값` 짝으로 실리는 것을 실제 Chrome 화면으로 확인해요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/58-html-forms/html-forms-slides.html) · [PDF 받기](https://axroadmap.com/decks/58-html-forms/html-forms-slides.pdf) | [57 · HTML 4: 목록과 표](../57-html-lists-tables) | [59 · HTML 6: 의미 있는 태그로 페이지 완성하기](../59-html-semantic) |
+| [브라우저로 열기](https://axroadmap.com/decks/58-html-forms/html-forms-slides.html) · [PDF 받기](https://axroadmap.com/decks/58-html-forms/html-forms-slides.pdf) | [HTML과 CSS 4강 · 목록과 표](../57-html-lists-tables) | [HTML과 CSS 6강 · 시맨틱 태그로 페이지 구성하기](../59-html-semantic) |
 
 <!-- /curriculum:top -->
 
@@ -24,12 +24,12 @@
 
 | 할 일 | 챕터 |
 | --- | :---: |
-| 딕셔너리 `{"menu": "latte"}`(이름과 값의 짝) | 15 |
-| 웹 서버와 앱 서버 | 31 |
-| `DATE` 값 `'2026-12-05'` | 36 |
-| `INSERT`의 `%s` 자리 | 44 |
-| VS Code, Live Preview, Prettier, `~/profile` 폴더 | 54 |
-| `a href`로 메뉴 줄 만들기, `about.html` | 56 |
+| 딕셔너리 `{"menu": "latte"}`(이름과 값의 짝) | 파이썬 프로그래밍 4강 |
+| 웹 서버와 앱 서버 | Docker와 데이터베이스 3강 |
+| `DATE` 값 `'2026-12-05'` | SQL 1강 |
+| `INSERT`의 `%s` 자리 | SQL 9강 |
+| VS Code, Live Preview, Prettier, `~/profile` 폴더 | 1강 |
+| `a href`로 메뉴 줄 만들기, `about.html` | 3강 |
 
 새로 설치할 것은 없어요. VS Code로 `~/profile` 폴더를 열고 Live Preview로 봐요.
 
@@ -70,7 +70,7 @@ contact.html                      보내기를 누르면                  thanks
 
 ## 실습
 
-`~/profile` 폴더를 VS Code로 열고 아래 파일을 만들어요. 저장(`Ctrl+S`, Mac `cmd+S`)하면 Prettier가 줄을 정리해요(54). Live Preview로 `contact.html`을 열어요.
+`~/profile` 폴더를 VS Code로 열고 아래 파일을 만들어요. 저장(`Ctrl+S`, Mac `cmd+S`)하면 Prettier가 줄을 정리해요(1강). Live Preview로 `contact.html`을 열어요.
 
 ### 1. 받을 페이지 만들기 (`thanks.html`)
 
@@ -164,7 +164,7 @@ http://127.0.0.1:3000/thanks.html?nickname=haneul&reply=email
 
 ### 6. 메시지 보내기 페이지 완성하기
 
-`contact.html` 전체예요. 56에서 만든 `index.html`, `about.html`의 메뉴 줄에도 `| <a href="contact.html">메시지 보내기</a>`를 더해요.
+`contact.html` 전체예요. 3강에서 만든 `index.html`, `about.html`의 메뉴 줄에도 `| <a href="contact.html">메시지 보내기</a>`를 더해요.
 
 ```html
 <!doctype html>
@@ -312,7 +312,7 @@ http://127.0.0.1:3000/thanks.html?menu=latte&size=large&add=shot&qty=2&day=2026-
 - 실습 페이지는 `tools/pages.py`가 만들고 Prettier 3.8로 정리했어요. 덱의 코드는 정리한 뒤의 파일을 그대로 옮겼어요.
 - post는 서버 프로그램이 있어야 받을 수 있어서 그림으로만 보여 줘요(24쪽). Live Preview에서 post를 보내는 장면은 넣지 않았어요.
 - 6파트의 방문자 이름(박지수)과 메시지는 예시로 넣은 값이에요.
-- 큰 그림의 서버 프로그램과 데이터베이스는 "백엔드 수업에서 만들어요"로만 적고, 44의 `INSERT`와 이어 보기 표(25쪽)에서만 이름을 꺼내요.
+- 큰 그림의 서버 프로그램과 데이터베이스는 "백엔드 수업에서 만들어요"로만 적고, SQL 9강의 `INSERT`와 이어 보기 표(25쪽)에서만 이름을 꺼내요.
 
 </details>
 
@@ -351,6 +351,6 @@ node ../tools/export.js slides html-forms-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 57 · HTML 4: 목록과 표](../57-html-lists-tables) · [커리큘럼](../README.md) · [다음: 59 · HTML 6: 의미 있는 태그로 페이지 완성하기 →](../59-html-semantic)
+[← 이전: HTML과 CSS 4강 · 목록과 표](../57-html-lists-tables) · [커리큘럼](../README.md) · [다음: HTML과 CSS 6강 · 시맨틱 태그로 페이지 구성하기 →](../59-html-semantic)
 
 <!-- /curriculum:nav -->

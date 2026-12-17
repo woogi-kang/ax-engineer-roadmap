@@ -1,12 +1,12 @@
-# 60 · CSS 1: 글자와 색
+# HTML과 CSS 7강 · CSS 기초: 글꼴과 색상
 
-> 59까지 만든 프로필 페이지(김하늘)에 `style.css` 파일 하나를 붙여서 글자 크기, 굵기, 글꼴, 정렬, 색을 바꿔요. 태그, `.class`, `#id` 세 가지 선택자와 색을 적는 세 방법(이름, `#hex`, `rgb()`), 규칙이 겹칠 때 누가 이기는지, F12 Styles 탭 읽는 법까지 봐요. 박스 모델과 배치는 61에서 다뤄요.
+> 6강까지 만든 프로필 페이지(김하늘)에 `style.css` 파일 하나를 붙여서 글자 크기, 굵기, 글꼴, 정렬, 색을 바꿔요. 태그, `.class`, `#id` 세 가지 선택자와 색을 적는 세 방법(이름, `#hex`, `rgb()`), 규칙이 겹칠 때 누가 이기는지, F12 Styles 탭 읽는 법까지 봐요. 박스 모델과 배치는 8강에서 다뤄요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/60-css-basics/css-basics-slides.html) · [PDF 받기](https://axroadmap.com/decks/60-css-basics/css-basics-slides.pdf) | [59 · HTML 6: 의미 있는 태그로 페이지 완성하기](../59-html-semantic) | [61 · CSS 2: 박스 모델로 여백과 테두리 주기](../61-css-box-model) |
+| [브라우저로 열기](https://axroadmap.com/decks/60-css-basics/css-basics-slides.html) · [PDF 받기](https://axroadmap.com/decks/60-css-basics/css-basics-slides.pdf) | [HTML과 CSS 6강 · 시맨틱 태그로 페이지 구성하기](../59-html-semantic) | [HTML과 CSS 8강 · 박스 모델: 여백과 테두리](../61-css-box-model) |
 
 <!-- /curriculum:top -->
 
@@ -22,8 +22,8 @@
 
 ## 시작하기 전에
 
-- 54의 `~/profile` 폴더, Live Preview, Prettier(저장할 때 정리)를 그대로 써요.
-- 시작 파일은 59의 `index.html`이에요. 59까지 따라 한 내 파일을 그대로 써요.
+- 1강의 `~/profile` 폴더, Live Preview, Prettier(저장할 때 정리)를 그대로 써요.
+- 시작 파일은 6강의 `index.html`이에요. 6강까지 따라 한 내 파일을 그대로 써요.
 - 새로 설치할 것은 없어요.
 
 ## 구성
@@ -57,7 +57,7 @@
 
 ## 실습
 
-과제: 59까지 만든 `~/profile`에 `style.css`를 더해서 프로필을 꾸며요.
+과제: 6강까지 만든 `~/profile`에 `style.css`를 더해서 프로필을 꾸며요.
 
 1. `~/profile`에 `style.css` 파일을 만들어요.
 2. `index.html`의 `<head>` 안에 `<link rel="stylesheet" href="style.css" />`를 적어요.
@@ -127,7 +127,7 @@ h1 {
 
 ```
 examples/
-  profile/      59의 프로필에 style.css를 더한 완성 모양
+  profile/      6강의 프로필에 style.css를 더한 완성 모양
   cafe-site/    카페 하루 첫 페이지와 style.css
 slides/
   deck.json     슬라이드 순서와 파트 구분
@@ -160,6 +160,6 @@ node ../tools/export.js slides css-basics-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 59 · HTML 6: 의미 있는 태그로 페이지 완성하기](../59-html-semantic) · [커리큘럼](../README.md) · [다음: 61 · CSS 2: 박스 모델로 여백과 테두리 주기 →](../61-css-box-model)
+[← 이전: HTML과 CSS 6강 · 시맨틱 태그로 페이지 구성하기](../59-html-semantic) · [커리큘럼](../README.md) · [다음: HTML과 CSS 8강 · 박스 모델: 여백과 테두리 →](../61-css-box-model)
 
 <!-- /curriculum:nav -->

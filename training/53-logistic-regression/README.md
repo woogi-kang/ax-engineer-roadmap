@@ -1,12 +1,12 @@
-# 53 · 합격할 확률 구하기 (로지스틱 회귀)
+# 머신러닝 기초 6강 · 로지스틱 회귀
 
-> 머신러닝 기초 수업 노트북(`05_ml.ipynb`)을 한 챕터로 정리했어요. 50, 51에서는 점수(숫자)를 맞혔어요. 이번에는 같은 학생 10명으로 "60점을 넘었나(합격, 불합격)"를 맞히고, 합격할 확률이 몇 %인지 구해요. 분류와 회귀의 차이, 확률, S자 곡선이 0과 1 사이에 머무는 이유, 0.5 기준을 그림과 실제 숫자로 먼저 풀어요.
+> 머신러닝 기초 수업 노트북(`05_ml.ipynb`)을 한 챕터로 정리했어요. 3강, 4강에서는 점수(숫자)를 맞혔어요. 이번에는 같은 학생 10명으로 "60점을 넘었나(합격, 불합격)"를 맞히고, 합격할 확률이 몇 %인지 구해요. 분류와 회귀의 차이, 확률, S자 곡선이 0과 1 사이에 머무는 이유, 0.5 기준을 그림과 실제 숫자로 먼저 풀어요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/53-logistic-regression/logistic-regression-slides.html) · [PDF 받기](https://axroadmap.com/decks/53-logistic-regression/logistic-regression-slides.pdf) | [52 · 사진으로 사람 맞히기 (얼굴 데이터와 KNN)](../52-face-knn) | [54 · 웹 페이지의 뼈대 (HTML 1)](../54-html-basics) |
+| [브라우저로 열기](https://axroadmap.com/decks/53-logistic-regression/logistic-regression-slides.html) · [PDF 받기](https://axroadmap.com/decks/53-logistic-regression/logistic-regression-slides.pdf) | [머신러닝 기초 5강 · KNN 분류 (얼굴 데이터)](../52-face-knn) | [HTML과 CSS 1강 · HTML 문서 구조](../54-html-basics) |
 
 <!-- /curriculum:top -->
 
@@ -25,17 +25,17 @@
 
 | 할 일 | 챕터 |
 | --- | :---: |
-| VS Code 노트북과 커널 고르기 | 10 |
-| f-string 소수점 `:.2f`와 `:.2%`, `for` | 13 |
-| 한 줄 `값1 if 조건 else 값2` | 17 |
-| `range()` | 18 |
-| `from 모듈 import 이름` | 28 |
-| `ml-basics` 프로젝트, DataFrame, 열 비교의 True/False | 45 |
-| `loc[이름표, 열 이름]` | 46 |
-| `LinearRegression`, `fit`, `predict`, `coef_`, `intercept_` | 48 |
-| 반복해서 조금씩 고치기(경사 하강법) | 49 |
-| 학생 10명 표와 세 열 `X` | 50 |
-| `train_test_split`, `StandardScaler`, `fit_transform`과 `transform` | 51 |
+| VS Code 노트북과 커널 고르기 | 터미널과 Git 10강 |
+| f-string 소수점 `:.2f`와 `:.2%`, `for` | 파이썬 프로그래밍 2강 |
+| 한 줄 `값1 if 조건 else 값2` | 파이썬 프로그래밍 6강 |
+| `range()` | 파이썬 프로그래밍 7강 |
+| `from 모듈 import 이름` | 파이썬 프로그래밍 17강 |
+| `ml-basics` 프로젝트, DataFrame, 열 비교의 True/False | 데이터 분석 1강 |
+| `loc[이름표, 열 이름]` | 데이터 분석 2강 |
+| `LinearRegression`, `fit`, `predict`, `coef_`, `intercept_` | 1강 |
+| 반복해서 조금씩 고치기(경사 하강법) | 2강 |
+| 학생 10명 표와 세 열 `X` | 3강 |
+| `train_test_split`, `StandardScaler`, `fit_transform`과 `transform` | 4강 |
 
 ## 구성
 
@@ -43,7 +43,7 @@
 | --- | :---: | --- |
 | 들어가기 | 3~4 | 새 노트북 `logistic.ipynb`, 수업 셀 1(학생 10명과 `score >= 60`) |
 | 1 · 왜 필요한가 | 5~8 | 직선으로 합격을 맞히면 -0.16과 1.19, 회귀와 분류, 확률은 0과 1 사이, 큰 그림(세 열, 합계, S자 곡선, 확률, 0.5 기준) |
-| 2 · 정답 만들고 나누기 | 9~15 | `score >= 60`, `assign(passed=y)`, 51 다시 보기, `stratify=y`, 있을 때와 없을 때, `iloc`와 `loc`, 표준화 값 1.21 |
+| 2 · 정답 만들고 나누기 | 9~15 | `score >= 60`, `assign(passed=y)`, 4강 다시 보기, `stratify=y`, 있을 때와 없을 때, `iloc`와 `loc`, 표준화 값 1.21 |
 | 3 · 모델 만들기 | 16~19 | `LogisticRegression` 불러오기, 수업 셀 4와 `max_iter`, `classes_`, `coef_`와 `intercept_`, 가중치 부호 |
 | 4 · 확률 구하기 | 20~28 | 수업 셀 6의 새 학생, 합계 -0.065 손 계산, S자 곡선, 0과 1 사이에 머무는 이유, `predict`, `predict_proba` 두 칸, 0.5 기준, `score`, 회귀와 KNN과 비교 |
 | 5 · 오류와 함정 | 29~33 | 점수를 그대로 y에, `[0]`만 적기, `transform` 빼먹기, 너무 작은 `test_size`, 수면 가중치 -0.37 읽기 |
@@ -69,7 +69,7 @@ X (세 열) ──▶ 표준화 ──▶ 가중치를 곱해 더한 합계 z �
 
 ### 1. 노트북 열기
 
-48의 `ml-basics` 폴더를 그대로 써요. `LogisticRegression`은 48에서 넣은 scikit-learn 안에 있어서 새로 넣을 패키지는 없어요. VS Code에서 `logistic.ipynb`를 만들고 커널은 `.venv`를 골라요(10).
+1강의 `ml-basics` 폴더를 그대로 써요. `LogisticRegression`은 1강에서 넣은 scikit-learn 안에 있어서 새로 넣을 패키지는 없어요. VS Code에서 `logistic.ipynb`를 만들고 커널은 `.venv`를 골라요(터미널과 Git 10강).
 
 ### 2. 데이터와 정답 (수업 셀 1)
 
@@ -250,7 +250,7 @@ students.sort_values("pass_proba", ascending=False)
 <summary>수업 코드와 다르게 보여 준 곳</summary>
 
 - 수업 셀 2의 `print(f"표준화 값: {X_train_scaled[0, 0]:.2f} 시간")`은 표준화 값이 시간이 아니라 "표준편차 몇 개"라서 "시간"을 뺐어요(15쪽).
-- 수업 주석의 "테스트용"은 51부터 쓰는 말에 맞춰 "채점용"으로 바꿨어요.
+- 수업 주석의 "테스트용"은 4강부터 쓰는 말에 맞춰 "채점용"으로 바꿨어요.
 - 비어 있던 수업 셀 7은 학생 다섯 명의 합격 확률 표로 채우고 "수업 노트북 다음 단계"로 표시했어요(34쪽).
 - 1파트의 직선으로 맞히기, 회귀와 분류, 확률, 2파트의 `stratify` 비교와 `loc` 비교, 3파트의 `n_iter_`와 기본값 100 비교, 4파트의 합계 손 계산, S자 곡선 숫자 표, 두 칸 더하기, `score`, 5파트, 6파트는 이해를 도우려고 더한 셀이에요.
 - 강사 요청으로 기초 개념 장(6쪽 회귀와 분류, 7쪽 확률, 23쪽 S자 곡선이 0과 1 사이에 머무는 이유, 26쪽 0.5 기준, 19쪽 가중치 부호)을 더했어요. 시그모이드 식은 "참고, 읽기만"으로 한 줄만 보여 줘요.
@@ -292,6 +292,6 @@ node ../tools/export.js slides logistic-regression-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 52 · 사진으로 사람 맞히기 (얼굴 데이터와 KNN)](../52-face-knn) · [커리큘럼](../README.md) · [다음: 54 · 웹 페이지의 뼈대 (HTML 1) →](../54-html-basics)
+[← 이전: 머신러닝 기초 5강 · KNN 분류 (얼굴 데이터)](../52-face-knn) · [커리큘럼](../README.md) · [다음: HTML과 CSS 1강 · HTML 문서 구조 →](../54-html-basics)
 
 <!-- /curriculum:nav -->

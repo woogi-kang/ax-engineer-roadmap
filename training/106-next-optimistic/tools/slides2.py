@@ -79,11 +79,11 @@ W("fail3", o, "throw를 넣은 채로 끝 모양 버튼의 라떼를 눌렀어�
 # =====================================================================================================================
 # Part 6: compare
 # =====================================================================================================================
-o = [sec("cmp1")] + head(P6, "105의 메뉴 추가 폼과 106의 품절 버튼")
+o = [sec("cmp1")] + head(P6, "12강의 메뉴 추가 폼과 13강의 품절 버튼")
 MF = F("components/MenuForm.tsx")
 SB = F("components/SubmitButton.tsx")
-o.append(p(f"position:absolute;left:96px;top:190px;font-size:30px;font-weight:900;color:{FORMC}", "105 · 메뉴 추가 폼"))
-o.append(p(f"position:absolute;left:984px;top:190px;font-size:30px;font-weight:900;color:{OPT}", "106 · 품절 버튼"))
+o.append(p(f"position:absolute;left:96px;top:190px;font-size:30px;font-weight:900;color:{FORMC}", "12강 · 메뉴 추가 폼"))
+o.append(p(f"position:absolute;left:984px;top:190px;font-size:30px;font-weight:900;color:{OPT}", "13강 · 품절 버튼"))
 m0 = idx(MF, "export default function MenuForm")
 e1 = ed("components/MenuForm.tsx", MF[m0:m0 + 5], m0 + 1, 96, 250, 840, 20)
 o.append(e1.html())
@@ -108,7 +108,7 @@ for k, (a_, b_, c_) in enumerate(RW):
              + p(f"width:200px;font-size:24px;color:{SUB}", e(a_)) + p(f"flex:1;font-size:24px;font-weight:700;color:{FORMC}", e(b_)) + '</div>')
     o.append(f'<div{rise(4)}{DELAY(k * 70)} style="position:absolute;left:984px;top:{max(yy, e3.top + e3.h + 40 + k * 60)}px;width:840px;height:54px;display:flex;flex-direction:row;align-items:center;border-top:2px solid {LINE}">'
              + p(f"width:200px;font-size:24px;color:{SUB}", e(a_)) + p(f"flex:1;font-size:24px;font-weight:700;color:{OPT}", e(c_)) + '</div>')
-W("cmp1", o, "105에서 만든 메뉴 추가 폼과 오늘 만든 품절 버튼을 나란히 봐요. 폼은 useActionState가 준 formAction을 form의 action에 넘기고, 입력 칸 전체가 FormData로 가요. 기다리는 표시는 폼 안의 자식 버튼이 useFormStatus로 읽고, 결과는 state로 받아 메시지와 오류를 그려요. 품절 버튼은 폼이 없어서 onClick에서 메뉴 번호 하나만 넘겨 Server Action을 불러요. 기다리는 표시는 useTransition의 isPending이고, 결과는 서버를 기다리지 않고 useOptimistic으로 먼저 그려요. 실패는 catch에서 다뤄요." + EDIT)
+W("cmp1", o, "12강에서 만든 메뉴 추가 폼과 오늘 만든 품절 버튼을 나란히 봐요. 폼은 useActionState가 준 formAction을 form의 action에 넘기고, 입력 칸 전체가 FormData로 가요. 기다리는 표시는 폼 안의 자식 버튼이 useFormStatus로 읽고, 결과는 state로 받아 메시지와 오류를 그려요. 품절 버튼은 폼이 없어서 onClick에서 메뉴 번호 하나만 넘겨 Server Action을 불러요. 기다리는 표시는 useTransition의 isPending이고, 결과는 서버를 기다리지 않고 useOptimistic으로 먼저 그려요. 실패는 catch에서 다뤄요." + EDIT)
 
 # cmp2: the HTML before JavaScript runs
 o = [sec("cmp2")] + head(P6, "폼에는 숨은 칸이 있고, 품절 버튼은 그냥 버튼이에요")
@@ -130,19 +130,19 @@ s2, sh2 = srcview(1150, 196, 674, SRC2, "view-source:" + ADMIN, rise(3), 21, mar
 o.append(s2)
 o.append(tag(1150, 196 + sh2 + 44, "onClick이 HTML에 없어요", OPT, 4, 26, lead=False, w=674))
 o.append(note(1150, 196 + sh2 + 100, 674, "JS가 붙어야 누를 수 있어요. 관리 화면 버튼이니 괜찮아요.", SUB, 24, rise(5)))
-W("cmp2", o, "서버가 보낸 /admin의 HTML을 봤어요. 메뉴 추가 폼에는 Next.js가 넣은 숨은 칸 " + f"{len(hid)}개({', '.join(hid)})가 있어요. 그 안에 createMenu를 가리키는 번호가 들어 있어서, 자바스크립트가 아직 오지 않았어도 폼을 POST로 보낼 수 있어요. 품절 버튼은 그냥 <button>이에요. onClick은 자바스크립트가 붙어야 생기니, 페이지가 다 뜨기 전에는 눌러도 아무 일이 없어요. 사장님만 쓰는 관리 화면 버튼이라 괜찮지만, 손님이 쓰는 입력은 105처럼 폼으로 만드는 편이 좋아요. 긴 class와 value는 슬라이드에서만 …로 줄였어요.")
+W("cmp2", o, "서버가 보낸 /admin의 HTML을 봤어요. 메뉴 추가 폼에는 Next.js가 넣은 숨은 칸 " + f"{len(hid)}개({', '.join(hid)})가 있어요. 그 안에 createMenu를 가리키는 번호가 들어 있어서, 자바스크립트가 아직 오지 않았어도 폼을 POST로 보낼 수 있어요. 품절 버튼은 그냥 <button>이에요. onClick은 자바스크립트가 붙어야 생기니, 페이지가 다 뜨기 전에는 눌러도 아무 일이 없어요. 사장님만 쓰는 관리 화면 버튼이라 괜찮지만, 손님이 쓰는 입력은 12강처럼 폼으로 만드는 편이 좋아요. 긴 class와 value는 슬라이드에서만 …로 줄였어요.")
 
 # cmp3: the four hooks
 o = [sec("cmp3")] + head(P6, "기다리는 동안 쓰는 훅 넷, 어디에 무엇을 쓸까요")
-HR = [(f'<span style="color:{FORMC};font-family:{MONO};font-weight:700">useActionState</span>', "폼의 action", "[state, formAction]", "메뉴 추가 결과 문장 (105)"),
-      (f'<span style="color:{FORMC};font-family:{MONO};font-weight:700">useFormStatus</span>', "폼 안의 자식", "{ pending }", "추가하는 중... 버튼 (105)"),
-      (f'<span style="color:{PEND};font-family:{MONO};font-weight:700">useTransition</span>', "아무 함수나", "[isPending, startTransition]", "저장하는 중 (106)"),
-      (f'<span style="color:{OPT};font-family:{MONO};font-weight:700">useOptimistic</span>', "transition 안", "[보여 줄 값, 바꾸는 함수]", "누른 순간 바뀌는 버튼 (106)")]
+HR = [(f'<span style="color:{FORMC};font-family:{MONO};font-weight:700">useActionState</span>', "폼의 action", "[state, formAction]", "메뉴 추가 결과 문장 (12강)"),
+      (f'<span style="color:{FORMC};font-family:{MONO};font-weight:700">useFormStatus</span>', "폼 안의 자식", "{ pending }", "추가하는 중... 버튼 (12강)"),
+      (f'<span style="color:{PEND};font-family:{MONO};font-weight:700">useTransition</span>', "아무 함수나", "[isPending, startTransition]", "저장하는 중 (13강)"),
+      (f'<span style="color:{OPT};font-family:{MONO};font-weight:700">useOptimistic</span>', "transition 안", "[보여 줄 값, 바꾸는 함수]", "누른 순간 바뀌는 버튼 (13강)")]
 o.append(table(96, 210, 1728, [("훅", 400), ("쓰는 곳", 300), ("돌려주는 값", 560), ("next-cafe에서", 468)],
                [[a, e(b), f'<span style="font-family:{MONO};font-size:24px">{e(c)}</span>', e(d)] for a, b, c, d in HR], 1, 110, 74, 27))
-o.append(caption(210 + 74 + 4 * 110 + 60, "폼이면 105의 둘, 폼이 아닌 버튼이면 106의 둘을 써요", 2, INK, 32))
+o.append(caption(210 + 74 + 4 * 110 + 60, "폼이면 12강의 둘, 폼이 아닌 버튼이면 13강의 둘을 써요", 2, INK, 32))
 o.append(note(96, 210 + 74 + 4 * 110 + 130, 1728, "useOptimistic은 혼자 쓰지 않아요. startTransition 안이나 폼의 action 안에서 set해요.", SUB, 26, rise(3)))
-W("cmp3", o, "기다리는 동안 쓰는 훅 넷을 한 표에 모았어요. useActionState와 useFormStatus는 폼에 붙어요. 폼의 action으로 결과를 받고, 폼 안의 자식 버튼이 보내는 중인지 읽어요. useTransition은 폼이 없어도 아무 함수를 감싸 isPending을 줘요. useOptimistic은 보여 줄 값을 먼저 바꾸는 훅이라, 그 값을 바꾸는 일은 startTransition 안이나 폼의 action 안에서 해요. 그래서 폼이면 105의 둘, 폼이 아닌 버튼이면 106의 둘을 함께 쓰는 경우가 많아요.")
+W("cmp3", o, "기다리는 동안 쓰는 훅 넷을 한 표에 모았어요. useActionState와 useFormStatus는 폼에 붙어요. 폼의 action으로 결과를 받고, 폼 안의 자식 버튼이 보내는 중인지 읽어요. useTransition은 폼이 없어도 아무 함수를 감싸 isPending을 줘요. useOptimistic은 보여 줄 값을 먼저 바꾸는 훅이라, 그 값을 바꾸는 일은 startTransition 안이나 폼의 action 안에서 해요. 그래서 폼이면 12강의 둘, 폼이 아닌 버튼이면 13강의 둘을 함께 쓰는 경우가 많아요.")
 
 # =====================================================================================================================
 # Part 7: errors
@@ -254,7 +254,7 @@ bm += f'<img src="{img_uri(os.path.join(SHOTS, "mocha_menu.png"))}" style="posit
 o.append(bm)
 o.append(tag(1144, 210 + BAR + mh + 44, "새로고침하면 품절과 오늘은 품절이에요", FILEC, 4, 26, lead=False, w=680))
 o.append(why("updateTag(\"menus\")가 getMenus()의 캐시를 지워서 /menu도 새로 읽어요", 5))
-W("rt2", o, "실습 확인이 끝나면 throw 줄, 지연 줄, console.log 두 줄을 지워 처음 모양으로 돌려요. 그다음 모카를 눌러 봤어요. " + f"{sec_(M0)}에 품절로 바뀌고 {sec_(M1)}에 저장하는 중이 사라졌어요. 터미널에는 POST /admin 200 in 61ms가 찍혀요. 손님용 /menu를 새로고침하면 모카 카드에도 품절과 오늘은 품절이에요가 보여요. toggleSoldOut의 updateTag(\"menus\")가 getMenus()의 캐시를 지웠기 때문이에요(100, 104). 오른쪽은 그때 /menu에서 모카 카드만 찍은 화면이에요." + SHOT + TERM)
+W("rt2", o, "실습 확인이 끝나면 throw 줄, 지연 줄, console.log 두 줄을 지워 처음 모양으로 돌려요. 그다음 모카를 눌러 봤어요. " + f"{sec_(M0)}에 품절로 바뀌고 {sec_(M1)}에 저장하는 중이 사라졌어요. 터미널에는 POST /admin 200 in 61ms가 찍혀요. 손님용 /menu를 새로고침하면 모카 카드에도 품절과 오늘은 품절이에요가 보여요. toggleSoldOut의 updateTag(\"menus\")가 getMenus()의 캐시를 지웠기 때문이에요(7강, 11강). 오른쪽은 그때 /menu에서 모카 카드만 찍은 화면이에요." + SHOT + TERM)
 
 # rt3: why bother at 61 ms
 o = [sec("rt3")] + head(P8, "지연을 빼면 61ms인데, 그래도 먼저 보여 주는 까닭")
@@ -300,7 +300,7 @@ RCP = [("폼 없이 버튼에서 저장해요", "onClick에서 Server Action", "
        ("누른 결과를 먼저 보여요", "useOptimistic", "transition 안에서 set", OPT),
        ("두 번 누를 때도 맞게", "보이는 값을 뒤집기", "!optimisticSoldOut", OPT),
        ("실패를 알려요", "try와 catch", "우리가 정한 안내 문장", ERRC),
-       ("입력 칸이 있는 폼이면", "105의 useActionState", "useFormStatus와 함께", FORMC)]
+       ("입력 칸이 있는 폼이면", "12강의 useActionState", "useFormStatus와 함께", FORMC)]
 rows_ = []
 for when, what, code_, c in RCP:
     rows_.append(f'<div style="height:116px;display:flex;flex-direction:row;align-items:center;border-top:2px solid {LINE}">'
@@ -308,7 +308,7 @@ for when, what, code_, c in RCP:
                  + p(f"width:560px;font-size:28px;font-weight:700;color:{c}", e(what))
                  + p(f"flex:1;font-family:{MONO};font-size:24px;color:{SUB}", e(code_)) + '</div>')
 o.append(f'<div{STAGGER(1, 70)} style="position:absolute;left:96px;top:200px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
-W("recap", o, "오늘 배운 것을 언제 쓰는지로 정리해요. 폼이 없는 버튼에서는 onClick에서 Server Action을 함수처럼 불러요. 기다리는 중이라는 표시는 useTransition의 isPending으로, 누른 결과는 useOptimistic으로 먼저 보여 줘요. 두 번 누를 때는 지금 보이는 값을 뒤집어야 누른 대로 보여요. 실패하면 버튼은 저절로 돌아오니, catch에서 안내 문장만 넣어요. 입력 칸이 있는 폼이면 105의 useActionState와 useFormStatus를 써요. TanStack Query의 낙관적 업데이트는 111에서 배워요.")
+W("recap", o, "오늘 배운 것을 언제 쓰는지로 정리해요. 폼이 없는 버튼에서는 onClick에서 Server Action을 함수처럼 불러요. 기다리는 중이라는 표시는 useTransition의 isPending으로, 누른 결과는 useOptimistic으로 먼저 보여 줘요. 두 번 누를 때는 지금 보이는 값을 뒤집어야 누른 대로 보여요. 실패하면 버튼은 저절로 돌아오니, catch에서 안내 문장만 넣어요. 입력 칸이 있는 폼이면 12강의 useActionState와 useFormStatus를 써요. TanStack Query의 낙관적 업데이트는 18강에서 배워요.")
 
 o = [sec("cheatsheet", bg="#FFFFFF")] + head("한 장 요약", "품절 버튼 끝 모양의 뼈대")
 SKEL = ['"use client";',
@@ -366,8 +366,8 @@ for i, (ic, c, h, a_, b_) in enumerate(PARTS):
              f'<p style="flex:1;font-size:34px;font-weight:700;color:{INK}">{e(h)}</p><p style="font-size:28px;color:{GRAY}">{rng}</p></div>')
 t.append(f'<p style="position:absolute;left:96px;top:900px;font-size:30px;color:{SUB}">{page.get("trouble", 0)}~{page.get("cheatsheet", 0)}쪽은 막힐 때, 정리, 한 장 요약이에요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
-    f.write("\n".join(t) + "\n<aside>" + e("1파트는 105의 품절 글자를 버튼으로 바꾸면 생기는 답답함과 큰 그림이에요. 2파트는 onClick에서 Server Action을 부르는 가장 작은 버튼과 서버 로그, 응답을 봐요. 3파트는 useTransition으로 저장하는 중을 띄우고, 4파트는 useOptimistic으로 누른 결과를 먼저 보여 줘요. 5파트는 일부러 실패를 만들어 버튼이 돌아오는 것을 봐요. 6파트는 105의 폼과 비교하고, 7파트는 자주 나는 오류 셋, 8파트는 지워진 메뉴, 손님 화면, 빠른 서버에서도 쓰는 까닭이에요.") + "</aside>\n</section>\n")
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-15T05:00:00Z"}, "lists": "js", "title": "Next.js 13: useOptimistic와 useTransition", "order": ORDER, "sections": SECTIONS,
+    f.write("\n".join(t) + "\n<aside>" + e("1파트는 12강의 품절 글자를 버튼으로 바꾸면 생기는 답답함과 큰 그림이에요. 2파트는 onClick에서 Server Action을 부르는 가장 작은 버튼과 서버 로그, 응답을 봐요. 3파트는 useTransition으로 저장하는 중을 띄우고, 4파트는 useOptimistic으로 누른 결과를 먼저 보여 줘요. 5파트는 일부러 실패를 만들어 버튼이 돌아오는 것을 봐요. 6파트는 12강의 폼과 비교하고, 7파트는 자주 나는 오류 셋, 8파트는 지워진 메뉴, 손님 화면, 빠른 서버에서도 쓰는 까닭이에요.") + "</aside>\n</section>\n")
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-15T05:00:00Z"}, "lists": "js", "title": "낙관적 업데이트 (useOptimistic)", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},
         "designSystems": []}

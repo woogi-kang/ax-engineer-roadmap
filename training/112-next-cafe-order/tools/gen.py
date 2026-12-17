@@ -1,4 +1,4 @@
-"""Generates every slide of the deck "Next.js 19: 미니 프로젝트, 카페 주문 앱" (112) and slides/deck.json.
+"""Generates every slide of the deck "미니 프로젝트: 카페 주문 앱" (Next.js 19강) and slides/deck.json.
 
 Story: 104 to 111 built the pieces one by one (menus added and sold out by the shop, an order API, a search kept in the
 URL, a cart in Zustand, the order board polled by TanStack Query and marked done with useMutation). Part 1 puts them in a
@@ -217,7 +217,7 @@ def trunc(rows, w, fs):
     return out
 
 
-PARTSTRIP = [("검색", URLC, "108"), ("담기", CART, "109"), ("주문", ACT, "112"), ("완료 화면", ACT, "112"), ("주문 현황", QRY, "110"), ("가게가 완료", QRY, "111")]
+PARTSTRIP = [("검색", URLC, "15강"), ("담기", CART, "16강"), ("주문", ACT, "19강"), ("완료 화면", ACT, "19강"), ("주문 현황", QRY, "17강"), ("가게가 완료", QRY, "18강")]
 
 
 def strip_(now):

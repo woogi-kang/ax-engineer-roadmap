@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Git diff, 눈으로 보기</title>
+<title>변경 내용 비교하기 (diff)</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap">
 <style>section{position:relative;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
 [data-pdf="hide"]{visibility:hidden}
@@ -136,8 +136,8 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <body>
 <div id="pl-stage">
 <section id="cover" data-transition="fade" style="background:#1D2330;color:#F6F5F1;font-family:'Noto Sans KR', Arial, sans-serif">
-<p style="position:absolute;left:128px;top:300px;width:900px;font-size:28px;font-weight:700;color:#8FB3FF">풀스택 AI/AX 엔지니어 · 04</p>
-<h1 data-build-in="slam order 1" style="position:absolute;left:128px;top:356px;width:900px;font-size:108px;font-weight:900;line-height:1.1;color:#F6F5F1">Git diff,<br>눈으로 보기</h1>
+<p style="position:absolute;left:128px;top:300px;width:900px;font-size:28px;font-weight:700;color:#8FB3FF">풀스택 AI/AX 엔지니어 · 터미널과 Git 4강</p>
+<h1 data-build-in="slam order 1" style="position:absolute;left:128px;top:356px;width:900px;font-size:108px;font-weight:900;line-height:1.1;color:#F6F5F1">변경 내용<br>비교하기 (diff)</h1>
 <p style="position:absolute;left:128px;top:620px;width:900px;font-size:40px;line-height:1.4;color:#BFC6D4">무엇이 바뀌었는지<br>커밋 전에 확인해요</p>
 <div id="cov-code" style="position:absolute;left:1080px;top:300px;width:900px;height:480px;background:#252B36;border-radius:24px 0 0 24px;padding:48px 56px;display:flex;flex-direction:column;gap:12px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace">
 <p style="font-size:38px;line-height:1.4;white-space:pre;font-weight:700;color:#7CC7E8">@@ -1,3 +1,4 @@</p>
@@ -148,7 +148,7 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <p style="font-size:38px;line-height:1.4;white-space:pre;font-weight:700;color:#7FD18B">+로그인 버튼</p>
 </div>
 <div data-build-in="shine order 2" data-target="cov-code" style="position:absolute;left:0px;top:0px;width:1px;height:1px"></div>
-<aside>오늘은 새 명령을 많이 배우기보다 확인하는 습관을 만들어요. 03에서 쓰던 hello-git 저장소와 login.md로 이어서 실습해요. add 전, commit 전, merge 전에 무엇이 바뀌는지 눈으로 보고 넘어가요.</aside>
+<aside>오늘은 새 명령을 많이 배우기보다 확인하는 습관을 만들어요. 3강에서 쓰던 hello-git 저장소와 login.md로 이어서 실습해요. add 전, commit 전, merge 전에 무엇이 바뀌는지 눈으로 보고 넘어가요.</aside>
 <p class="cp-cover" style="left: 128px; color: rgba(246, 245, 241, 0.55);">© 2026 Woogi Kang (AX Engineer Roadmap) · MIT License
 저작권·라이선스 표시를 유지하면 자유롭게 복제·수정·배포·활용할 수 있어요.</p></section>
 <section id="toc" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif">
@@ -163,7 +163,7 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <div style="position:absolute;left:128px;top:788px;width:1664px;height:92px;border-top:2px solid #E1DED6;display:flex;flex-direction:row;align-items:center;gap:32px"><p style="width:56px;font-size:40px;font-weight:900;color:#2459C9">7</p><p style="width:620px;font-family:'Noto Sans KR', Arial, sans-serif;font-size:36px;font-weight:700;color:#1D2330">실제 상황</p><p style="flex:1;font-size:28px;color:#4A5262">충돌 미리 보고 풀기, 빠진 파일 찾기</p><p style="width:120px;font-size:26px;text-align:right;color:#6A7180">23–26쪽</p></div>
 <div style="position:absolute;left:128px;top:880px;width:1664px;height:92px;border-top:2px solid #E1DED6;display:flex;flex-direction:row;align-items:center;gap:32px"><p style="width:56px;font-size:40px;font-weight:900;color:#2459C9">8</p><p style="width:620px;font-family:'Noto Sans KR', Arial, sans-serif;font-size:36px;font-weight:700;color:#1D2330">한 장 요약</p><p style="flex:1;font-size:28px;color:#4A5262"></p><p style="width:120px;font-size:26px;text-align:right;color:#6A7180">27쪽</p></div>
 </div>
-<aside>1~3부는 02에서 본 칸 그림 위에서 진행해요. 4부 브랜치 비교는 03의 그래프를 다시 써요. 6부까지 배운 것을 7부의 실제 상황 두 개에서 섞어서 써 봐요.</aside>
+<aside>1~3부는 2강에서 본 칸 그림 위에서 진행해요. 4부 브랜치 비교는 3강의 그래프를 다시 써요. 6부까지 배운 것을 7부의 실제 상황 두 개에서 섞어서 써 봐요.</aside>
 </section>
 <section id="why" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif">
 <p id="eyebrow" style="position:absolute;left:96px;top:56px;width:1728px;font-size:24px;font-weight:700;color:#2459C9">diff란?</p>
@@ -310,7 +310,7 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <div id="chip" style="position:absolute;left:1438px;top:459px;width:197px;height:48px;border-radius:24px;background:#A33131;display:flex;flex-direction:row;gap:10px;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.18)"><p style="font-size:24px;font-weight:700;color:#FFFFFF">↕</p><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;font-weight:700;color:#FFFFFF">git diff</p></div>
 <svg data-build-in="draw order 1" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#A33131" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="1266" y="412" width="150" height="34" rx="8"></rect></g></svg>
 <p data-build-in="fade order 2" style="position:absolute;left:96px;top:883px;width:1104px;font-size:30px;line-height:1.45;color:#4A5262">기준이 대기실이라서 add 뒤에 고친 줄만 보여요.</p>
-<aside>add한 뒤에 또 고치면 git diff에는 그 뒤에 고친 줄만 나와요. 기준이 대기실이기 때문이에요. 02 실습 6에서 본 같은 파일, 다른 내용 장면을 diff로 다시 보는 거예요.</aside>
+<aside>add한 뒤에 또 고치면 git diff에는 그 뒤에 고친 줄만 나와요. 기준이 대기실이기 때문이에요. 2강 실습 6에서 본 같은 파일, 다른 내용 장면을 diff로 다시 보는 거예요.</aside>
 </section>
 <section id="d4b" data-transition="magic" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif">
 <p id="eyebrow" style="position:absolute;left:96px;top:56px;width:1728px;font-size:24px;font-weight:700;color:#2459C9">실습 4 · add 뒤에 또 고치면</p>
@@ -387,7 +387,7 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <x-shape id="o-arrow" kind="arrow-right" style="position: absolute; left: 1428px; top: 284px; width: 44px; height: 34px; background: none;"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="0,30 60,30 60,0 100,50 60,100 60,70 0,70" fill="rgb(154, 160, 171)"></polygon></svg></x-shape>
 <p id="o-cap" style="position:absolute;left:1100px;top:384px;width:700px;font-size:24px;line-height:1.4;color:#4A5262">main을 feature/login으로 만들려면 무엇을 바꾸나</p>
 <div id="t-br" style="position:absolute;left:96px;top:482px;width:1728px;height:521px;background:#1B2029;border-radius:20px;padding:24px 32px;display:flex;flex-direction:column;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-variant-ligatures:none"><div data-build-in="fade order 1" style="position:absolute;left:12px;top:240px;width:1704px;height:40px;background:rgba(242,139,130,.20);border-radius:8px"></div><div data-build-in="fade order 1"><div style="position:absolute;left:183px;top:260px;width:707px;height:2px;background:#5C6575"></div><div style="position:absolute;left:179px;top:256px;width:10px;height:10px;border-radius:5px;background:#8C95A6"></div><p style="position:absolute;left:904px;top:242px;width:800px;height:36px;display:flex;align-items:center;font-family:'Noto Sans KR', Arial, sans-serif;font-size:26px;line-height:1.3;white-space:nowrap"><span style="font-weight:700;color:#F28B82">main에만 있는 줄</span></p></div><div data-build-in="fade order 1" style="position:absolute;left:12px;top:277px;width:1704px;height:40px;background:rgba(127,209,139,.20);border-radius:8px"></div><div data-build-in="fade order 1"><div style="position:absolute;left:235px;top:296px;width:655px;height:2px;background:#5C6575"></div><div style="position:absolute;left:231px;top:292px;width:10px;height:10px;border-radius:5px;background:#8C95A6"></div><p style="position:absolute;left:904px;top:279px;width:800px;height:36px;display:flex;align-items:center;font-family:'Noto Sans KR', Arial, sans-serif;font-size:26px;line-height:1.3;white-space:nowrap"><span style="font-weight:700;color:#7FD18B">feature/login에만 있는 줄</span></p></div><div data-build-in="fade order 2" style="position:absolute;left:12px;top:459px;width:1704px;height:40px;background:rgba(127,209,139,.20);border-radius:8px"></div><div data-build-in="fade order 2"><div style="position:absolute;left:245px;top:478px;width:645px;height:2px;background:#5C6575"></div><div style="position:absolute;left:241px;top:474px;width:10px;height:10px;border-radius:5px;background:#8C95A6"></div><p style="position:absolute;left:904px;top:461px;width:800px;height:36px;display:flex;align-items:center;font-family:'Noto Sans KR', Arial, sans-serif;font-size:26px;line-height:1.3;white-space:nowrap"><span style="font-weight:700;color:#7FD18B">feature/login에서 새로 생긴 줄</span></p></div><p style="position:relative;font-size:26px;line-height:36.4px;white-space:pre;font-weight:700;color:#F2C46D">$ git diff main feature/login</p><p style="position:relative;font-size:26px;line-height:36.4px;white-space:pre;font-weight:700;color:#FFFFFF">diff --git a/login.md b/login.md</p><p style="position:relative;font-size:26px;line-height:36.4px;white-space:pre;font-weight:700;color:#FFFFFF">index 60a5971..14b3837 100644</p><p style="position:relative;font-size:26px;line-height:36.4px;white-space:pre;font-weight:700;color:#FFFFFF">--- a/login.md</p><p style="position:relative;font-size:26px;line-height:36.4px;white-space:pre;font-weight:700;color:#FFFFFF">+++ b/login.md</p><p style="position:relative;font-size:26px;line-height:36.4px;white-space:pre;color:#7CC7E8">@@ -1,5 +1,6 @@</p><p style="position:relative;font-size:26px;line-height:36.4px;white-space:pre;color:#F28B82">-# 로그인</p><p style="position:relative;font-size:26px;line-height:36.4px;white-space:pre;color:#7FD18B">+# 로그인하기</p><p style="position:relative;font-size:26px;line-height:36.4px;white-space:pre;color:#D8DEE9"> 아이디</p><p style="position:relative;font-size:26px;line-height:36.4px;white-space:pre;color:#D8DEE9"> 비밀번호 (8자 이상)</p><p style="position:relative;font-size:26px;line-height:36.4px;white-space:pre;color:#D8DEE9"> 로그인 버튼</p><p style="position:relative;font-size:26px;line-height:36.4px;white-space:pre;color:#D8DEE9"> 아이디 저장</p><p style="position:relative;font-size:26px;line-height:36.4px;white-space:pre;color:#7FD18B">+비밀번호 찾기</p></div>
-<aside>git diff main feature/login은 merge하면 main에 들어올 변경을 미리 보여 줘요. 03처럼 feature/login에서 제목을 # 로그인하기로 바꾸고 비밀번호 찾기 줄을 더해 커밋한 뒤 git checkout main으로 돌아왔어요. 두 브랜치의 마지막 커밋끼리 비교해요.</aside>
+<aside>git diff main feature/login은 merge하면 main에 들어올 변경을 미리 보여 줘요. 3강처럼 feature/login에서 제목을 # 로그인하기로 바꾸고 비밀번호 찾기 줄을 더해 커밋한 뒤 git checkout main으로 돌아왔어요. 두 브랜치의 마지막 커밋끼리 비교해요.</aside>
 </section>
 <section id="br2" data-transition="magic" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif">
 <p id="eyebrow" style="position:absolute;left:96px;top:56px;width:1728px;font-size:24px;font-weight:700;color:#B26A00">브랜치 비교</p>
@@ -461,7 +461,7 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <p id="fl-4" data-build-in="fly order 1" data-from="pat-4" style="position:absolute;left:1320px;top:652px;width:460px;height:104px;display:flex;align-items:center;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:34px;font-weight:700;color:#D8DEE9">*.log</p>
 <p id="fl-5" data-build-in="fly order 1" data-from="pat-5" style="position:absolute;left:1320px;top:756px;width:460px;height:104px;display:flex;align-items:center;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:34px;font-weight:700;color:#D8DEE9">.DS_Store</p>
 <p data-build-in="fade order 2" style="position:absolute;left:96px;top:900px;width:1728px;font-size:30px;line-height:1.45;color:#4A5262">끝에 / 를 붙이면 폴더, * 는 아무 글자, # 으로 시작하면 메모 줄이에요.</p>
-<aside>프로젝트를 만들 때 처음부터 .gitignore에 이 이름들을 적어 두면 편해요. GitHub에서 새 저장소를 만들 때 Add .gitignore 메뉴로 Python 같은 템플릿을 고를 수도 있어요. .venv는 09에서 uv가 만든 가상환경 폴더예요. 한 줄에 하나, 끝에 /는 폴더, *는 아무 글자, #은 메모라는 것만 알면 돼요.</aside>
+<aside>프로젝트를 만들 때 처음부터 .gitignore에 이 이름들을 적어 두면 편해요. GitHub에서 새 저장소를 만들 때 Add .gitignore 메뉴로 Python 같은 템플릿을 고를 수도 있어요. .venv는 9강에서 uv가 만든 가상환경 폴더예요. 한 줄에 하나, 끝에 /는 폴더, *는 아무 글자, #은 메모라는 것만 알면 돼요.</aside>
 </section>
 <section id="compare" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif">
 <p id="eyebrow" style="position:absolute;left:96px;top:56px;width:1728px;font-size:24px;font-weight:700;color:#2459C9">한눈에 비교</p>
@@ -539,7 +539,7 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <svg data-build-in="draw order 1" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#A33131" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="114" y="321" width="718" height="40" rx="8"></rect></g></svg>
 <div data-build-in="shake order 1" data-target="cf-line" style="position:absolute;left:0px;top:0px;width:1px;height:1px"></div>
 <p data-build-in="fade order 3" style="position:absolute;left:96px;top:943px;width:1728px;font-size:30px;line-height:1.45;color:#1D2330">파일이 여러 개여도 git diff 하나로 충돌 표시가 남은 곳을 모두 찾아요.</p>
-<aside>충돌 중에 git diff를 치면 충돌 난 부분만 diff --cc 모양으로 보여 줘요. 앞에 기호가 두 칸 붙는 건 두 브랜치와 각각 비교해서예요. 지금은 ++ 줄이 충돌 표시이고 그 사이 위아래가 양쪽 내용이라는 것만 기억하면 돼요. 푸는 순서는 03과 같아요.</aside>
+<aside>충돌 중에 git diff를 치면 충돌 난 부분만 diff --cc 모양으로 보여 줘요. 앞에 기호가 두 칸 붙는 건 두 브랜치와 각각 비교해서예요. 지금은 ++ 줄이 충돌 표시이고 그 사이 위아래가 양쪽 내용이라는 것만 기억하면 돼요. 푸는 순서는 3강과 같아요.</aside>
 </section>
 <section id="resolve" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif">
 <p id="eyebrow" style="position:absolute;left:96px;top:56px;width:1728px;font-size:24px;font-weight:700;color:#A33131">실제 상황 1 · merge 전에 충돌 미리 보기</p>
@@ -570,7 +570,7 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <div style="position:absolute;left:96px;top:704px;width:1728px;height:120px;border-top:2px solid #E1DED6;display:flex;flex-direction:row;align-items:center;gap:32px;padding:0 12px"><p style="width:220px;flex:none;font-size:34px;font-weight:700;color:#1D2330">처음부터</p><p style="width:560px;flex:none;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:34px;font-weight:700;color:#5A3BB8">.gitignore</p><p style="flex:1;font-size:28px;color:#4A5262">.env, .venv/, __pycache__/, *.log</p></div>
 </div>
 <div data-build-in="rise order 2" style="position:absolute;left:96px;top:844px;width:1728px;height:96px;background:#1B2029;border-radius:18px;padding:0 40px;display:flex;flex-direction:row;align-items:center;gap:56px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace"><p style="font-size:32px;font-weight:700;color:#F28B82">-<span style="font-family:'Noto Sans KR', Arial, sans-serif;font-weight:400;color:#D8DEE9;margin-left:14px">지운 줄</span></p><p style="font-size:32px;font-weight:700;color:#7FD18B">+<span style="font-family:'Noto Sans KR', Arial, sans-serif;font-weight:400;color:#D8DEE9;margin-left:14px">넣은 줄</span></p><p style="font-size:32px;font-weight:700;color:#7CC7E8">@@<span style="font-family:'Noto Sans KR', Arial, sans-serif;font-weight:400;color:#D8DEE9;margin-left:14px">위치</span></p><p style="font-size:32px;font-weight:700;color:#F2C46D">q<span style="font-family:'Noto Sans KR', Arial, sans-serif;font-weight:400;color:#D8DEE9;margin-left:14px">나가기</span></p></div>
-<p data-build-in="fade order 2" style="position:absolute;left:96px;top:980px;width:1728px;font-size:30px;line-height:1.45;color:#1D2330">다음 05에서는 VS Code Git Graph로 이 기록을 그림으로 봐요.</p>
+<p data-build-in="fade order 2" style="position:absolute;left:96px;top:980px;width:1728px;font-size:30px;line-height:1.45;color:#1D2330">다음 5강에서는 VS Code Git Graph로 이 기록을 그림으로 봐요.</p>
 <aside>add, commit, merge 직전에는 status로 보고 diff로 확인한 다음 넘어가요. 수업 끝에 이 장을 띄워 두고 상황마다 무엇을 칠지 학생이 직접 말해 보게 하세요.</aside>
 </section>
 <p id="pl-cp">© 2026 Woogi Kang · AX Engineer Roadmap · MIT License</p>

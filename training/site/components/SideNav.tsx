@@ -67,9 +67,8 @@ export default function SideNav() {
         >
           {s.chapters.map((c) => (
             <NavLink key={c.href} href={c.href}>
-              <span className="n">{c.seq}</span>
+              <span className="n" title={c.label}>{c.seq}</span>
               {c.t}
-              <span className="dn" title={`수업 자료 ${c.no}`}>{c.no}</span>
             </NavLink>
           ))}
         </NavFold>

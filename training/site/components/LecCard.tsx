@@ -9,7 +9,7 @@ export default function LecCard({ c, sub }: { c: Chapter; sub?: React.ReactNode 
       <Cover src={coverSrc(c.no)} />
       <span className="bd">
         <b>
-          <span className="lc-seq">{c.no}</span> {c.title}
+          <span className="lc-seq">{c.seq}</span> {c.title}
         </b>
         <small>{sub ?? c.stageTitle}</small>
       </span>

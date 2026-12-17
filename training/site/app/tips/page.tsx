@@ -50,7 +50,7 @@ export default function TipsPage() {
               <div className="bd">
                 <b>{e.title}</b>
                 <span className="clamp2">{plainInline(e.summary)}</span>
-                <small>관련 강의 {e.relatedChapters.map((c) => `${c.no}강`).join(", ")}</small>
+                <small>관련 강의 {e.relatedChapters.map((c) => c.label).join(", ")}</small>
               </div>
             </Link>
           ))}

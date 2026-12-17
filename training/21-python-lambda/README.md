@@ -1,4 +1,4 @@
-# 21 · 함수 3 (lambda, map, filter)
+# 파이썬 프로그래밍 10강 · 람다와 map, filter
 
 > 리스트의 모든 가격을 바꾸거나 일부만 고를 때마다 빈 리스트, `for`, `append`를 다시 적었어요. 이번에는 함수도 값이라서 변수에 담고 다른 함수에 넘길 수 있다는 걸 봐요. 한 줄짜리 함수 `lambda`를 만들고, 리스트 전체에 함수를 쓰는 `map`과 골라내는 `filter`에 넘겨요.
 
@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/21-python-lambda/python-lambda-slides.html) · [PDF 받기](https://axroadmap.com/decks/21-python-lambda/python-lambda-slides.pdf) | [20 · 함수 2 (기본값, 지역 변수와 전역 변수)](../20-python-scope) | [22 · 정렬과 sorted, max, min 제대로 쓰기](../22-python-sorting) |
+| [브라우저로 열기](https://axroadmap.com/decks/21-python-lambda/python-lambda-slides.html) · [PDF 받기](https://axroadmap.com/decks/21-python-lambda/python-lambda-slides.pdf) | [파이썬 프로그래밍 9강 · 기본값 매개변수와 변수 범위](../20-python-scope) | [파이썬 프로그래밍 11강 · 정렬 (sorted, max, min)](../22-python-sorting) |
 
 <!-- /curriculum:top -->
 
@@ -23,15 +23,15 @@
 
 ## 시작하기 전에
 
-12~20에서 쓰던 `hello-uv`의 `basics.ipynb`와 그때 배운 내용을 그대로 써요.
+1~9강에서 쓰던 `hello-uv`의 `basics.ipynb`와 그때 배운 내용을 그대로 써요.
 
 | 할 일 | 슬라이드 |
 | --- | :---: |
-| VS Code에 Python, Jupyter 확장 설치, `uv add --dev ipykernel`, 커널로 `.venv` 고르기 | 09 · 25–27쪽 |
-| 리스트, 튜플, `for`, `append`, `join`, f-string | 13 |
-| 딕셔너리 | 15 |
-| `if`, 한 줄 `값1 if 조건 else 값2` | 17 |
-| `def`, 매개변수, `return` | 19, 20 |
+| VS Code에 Python, Jupyter 확장 설치, `uv add --dev ipykernel`, 커널로 `.venv` 고르기 | 터미널과 Git 9강 · 25–27쪽 |
+| 리스트, 튜플, `for`, `append`, `join`, f-string | 2강 |
+| 딕셔너리 | 4강 |
+| `if`, 한 줄 `값1 if 조건 else 값2` | 6강 |
+| `def`, 매개변수, `return` | 8, 9강 |
 
 ## 구성
 
@@ -247,6 +247,6 @@ node ../tools/export.js slides python-lambda-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 20 · 함수 2 (기본값, 지역 변수와 전역 변수)](../20-python-scope) · [커리큘럼](../README.md) · [다음: 22 · 정렬과 sorted, max, min 제대로 쓰기 →](../22-python-sorting)
+[← 이전: 파이썬 프로그래밍 9강 · 기본값 매개변수와 변수 범위](../20-python-scope) · [커리큘럼](../README.md) · [다음: 파이썬 프로그래밍 11강 · 정렬 (sorted, max, min) →](../22-python-sorting)
 
 <!-- /curriculum:nav -->

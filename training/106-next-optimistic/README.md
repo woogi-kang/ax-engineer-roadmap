@@ -1,12 +1,12 @@
-# 106 · Next.js 13: useOptimistic와 useTransition
+# Next.js 13강 · 낙관적 업데이트 (useOptimistic)
 
-> 105까지 만든 `/admin` 관리 화면은 메뉴 목록에 `품절` 글자만 보여 줘요. 이번에는 그 자리를 눌러서 바꾸는 품절 버튼으로 만들어요. 버튼은 폼이 아니라서 `onClick` 안에서 Server Action을 불러요. 그런데 서버 저장이 2초 걸리면 버튼이 2초 동안 그대로라서 답답하고, 안 눌린 줄 알고 한 번 더 누르면 원래대로 돌아가 버려요. `useTransition`으로 "저장하는 중"을 보여 주고, `useOptimistic`으로 서버 답이 오기 전에 버튼을 먼저 바꿔 보여 줘요. 저장에 실패하면 버튼이 원래 값으로 돌아가고 "서버에 저장하지 못해서 되돌렸어요"가 떠요. 마지막에는 105의 `useActionState`(메뉴 추가 폼)와 무엇이 다른지 나란히 비교해요. 104의 Server Action과 `updateTag`, 105의 `useActionState`까지 만든 `~/next-cafe`를 이어서 써요.
+> 12강까지 만든 `/admin` 관리 화면은 메뉴 목록에 `품절` 글자만 보여 줘요. 이번에는 그 자리를 눌러서 바꾸는 품절 버튼으로 만들어요. 버튼은 폼이 아니라서 `onClick` 안에서 Server Action을 불러요. 그런데 서버 저장이 2초 걸리면 버튼이 2초 동안 그대로라서 답답하고, 안 눌린 줄 알고 한 번 더 누르면 원래대로 돌아가 버려요. `useTransition`으로 "저장하는 중"을 보여 주고, `useOptimistic`으로 서버 답이 오기 전에 버튼을 먼저 바꿔 보여 줘요. 저장에 실패하면 버튼이 원래 값으로 돌아가고 "서버에 저장하지 못해서 되돌렸어요"가 떠요. 마지막에는 12강의 `useActionState`(메뉴 추가 폼)와 무엇이 다른지 나란히 비교해요. 11강의 Server Action과 `updateTag`, 12강의 `useActionState`까지 만든 `~/next-cafe`를 이어서 써요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/106-next-optimistic/next-optimistic-slides.html) · [PDF 받기](https://axroadmap.com/decks/106-next-optimistic/next-optimistic-slides.pdf) | [105 · Next.js 12: useActionState로 결과와 오류 보여 주기](../105-next-action-state) | [107 · Next.js 14: HTTP 요청 다시 보기와 쓰기 API](../107-next-http) |
+| [브라우저로 열기](https://axroadmap.com/decks/106-next-optimistic/next-optimistic-slides.html) · [PDF 받기](https://axroadmap.com/decks/106-next-optimistic/next-optimistic-slides.pdf) | [Next.js 12강 · 폼 결과와 오류 표시 (useActionState)](../105-next-action-state) | [Next.js 14강 · HTTP 요청과 API 만들기](../107-next-http) |
 
 <!-- /curriculum:top -->
 
@@ -17,27 +17,27 @@
 - `useTransition`의 `startTransition`으로 Server Action을 감싸고 `isPending`으로 "저장하는 중"을 보여 줄 수 있어요.
 - `useOptimistic`으로 서버 답이 오기 전에 버튼을 먼저 바꿔 보여 주고, 기다리는 동안만 그 값이 쓰인다는 것을 알아요.
 - 저장이 실패하면 버튼이 원래 값으로 돌아가는 까닭을 알고, `try`와 `catch`로 안내 문장을 띄울 수 있어요.
-- 105의 `useActionState`(폼)와 106의 `useTransition` + `useOptimistic`(버튼)을 표로 비교하고 어디에 무엇을 쓸지 고를 수 있어요.
+- 12강의 `useActionState`(폼)와 13강의 `useTransition` + `useOptimistic`(버튼)을 표로 비교하고 어디에 무엇을 쓸지 고를 수 있어요.
 
 ## 시작하기 전에
 
-- 95의 `~/next-cafe`(Next.js 16.5.1, React 19.3.1)에 105까지 고친 모양을 써요. `/admin`에는 메뉴 추가 폼(`components/MenuForm.tsx`의 `useActionState`, `components/SubmitButton.tsx`의 `useFormStatus`)과 메뉴 목록이 있어요. 메뉴는 `data/menus.json` 파일에 있고 `data/menus.ts`의 `getMenus()`(`"use cache"`, `cacheTag("menus")`)로 읽어요.
-- 104의 `"use server"`, Server Action, `updateTag("menus")`와 105의 `useActionState`를 배운 것으로 써요. 98의 `'use client'`, 88의 `useState`, 76의 `try`와 `catch`, 78의 `async`와 `await`도 써요.
-- `npm run dev`(`http://localhost:3000/admin`)를 켜 두고 터미널 로그를 같이 봐요. 공지를 묻는 92의 `~/cafe-server` 파이썬 서버도 켜 둬요.
+- 2강의 `~/next-cafe`(Next.js 16.5.1, React 19.3.1)에 12강까지 고친 모양을 써요. `/admin`에는 메뉴 추가 폼(`components/MenuForm.tsx`의 `useActionState`, `components/SubmitButton.tsx`의 `useFormStatus`)과 메뉴 목록이 있어요. 메뉴는 `data/menus.json` 파일에 있고 `data/menus.ts`의 `getMenus()`(`"use cache"`, `cacheTag("menus")`)로 읽어요.
+- 11강의 `"use server"`, Server Action, `updateTag("menus")`와 12강의 `useActionState`를 배운 것으로 써요. 5강의 `'use client'`, React 9강의 `useState`, 자바스크립트 10강의 `try`와 `catch`, 자바스크립트 12강의 `async`와 `await`도 써요.
+- `npm run dev`(`http://localhost:3000/admin`)를 켜 두고 터미널 로그를 같이 봐요. 공지를 묻는 React 13강의 `~/cafe-server` 파이썬 서버도 켜 둬요.
 - 화면이 바뀌는 순서는 브라우저로 직접 눌러 보고, 이 교안에서는 실제로 누른 화면과 서버 로그 시간으로 같이 설명해요.
-- 다루지 않아요: TanStack Query의 낙관적 업데이트(111), 여러 메뉴를 한꺼번에 바꾸기, 로그인과 관리 화면 막기, `useOptimistic`의 두 번째 인자(바꾸는 함수), error.tsx로 오류 넘기기.
+- 다루지 않아요: TanStack Query의 낙관적 업데이트(18강), 여러 메뉴를 한꺼번에 바꾸기, 로그인과 관리 화면 막기, `useOptimistic`의 두 번째 인자(바꾸는 함수), error.tsx로 오류 넘기기.
 
 ## 구성
 
 | 파트 | 쪽 | 내용 |
 | --- | --- | --- |
 | 들어가기 | 1~2 | 표지, 순서 |
-| 1 · 왜 필요한가 | 3~6 | 글자뿐인 105의 품절 표시, 눌러도 2.4초 동안 그대로인 버튼, 답답해서 두 번 누르면 끝까지 품절, 먼저 보여 주고 나중에 맞추는 큰 그림 |
+| 1 · 왜 필요한가 | 3~6 | 글자뿐인 12강의 품절 표시, 눌러도 2.4초 동안 그대로인 버튼, 답답해서 두 번 누르면 끝까지 품절, 먼저 보여 주고 나중에 맞추는 큰 그림 |
 | 2 · 가장 작은 예제 | 7~9 | 버튼 `onClick`에서 Server Action 부르기, 일부러 2초 늦춘 서버와 로그, 응답 하나에 새 목록이 실려 오는 것 |
 | 3 · 하나씩 보기: useTransition | 10~13 | `startTransition`으로 감싸기, `isPending`과 "저장하는 중", 0.03초에 저장하는 중, 2.32초에 바뀌는 시간표, 액션은 한 번에 하나씩 |
 | 4 · 먼저 보여 주기: useOptimistic | 14~18 | `useOptimistic(soldOut)`의 두 값, `startTransition` 안에서 바꾸기, 0.03초에 바뀌고 2.38초에 저장하는 중만 사라지는 시간표, 두 번 누를 때 `optimisticSoldOut`을 뒤집는 까닭, 끝 모양 `SoldOutToggle` |
 | 5 · 실패하면 되돌리기 | 19~21 | 일부러 `throw`, `POST /admin 500`과 그대로인 `menus.json`, 되돌아가는 원리와 "서버에 저장하지 못해서 되돌렸어요" |
-| 6 · 비교하기 | 22~24 | 105의 폼과 106의 버튼 코드 나란히, 폼의 숨은 칸과 그냥 버튼의 HTML, 네 가지 훅 비교표 |
+| 6 · 비교하기 | 22~24 | 12강의 폼과 13강의 버튼 코드 나란히, 폼의 숨은 칸과 그냥 버튼의 HTML, 네 가지 훅 비교표 |
 | 7 · 오류와 함정 | 25~27 | `"use client"`를 빼먹은 `useOptimistic`, 버튼에서 `data/menus.ts`를 바로 부르기, 서버 오류 글을 그대로 보여 주면 배포 뒤에 사라지는 것 |
 | 8 · 실제 상황 | 28~30 | 그사이 지워진 메뉴(없는 메뉴예요: 99), 손님 `/menu`에도 바로 품절, 지연을 빼면 61ms인데도 먼저 보여 주는 까닭 |
 | 정리 | 31~33 | 막혔을 때 보는 표, 이럴 때 이렇게 해요, 한 장 요약 |
@@ -308,7 +308,7 @@ menus.json에서 메뉴를 읽어요
   └─ ƒ toggleSoldOut(3) in 2ms app/admin/actions.ts
 ```
 
-손님용 `http://localhost:3000/menu`를 새로고침하면 모카에도 `품절`과 `오늘은 품절이에요`가 보여요. `updateTag("menus")`가 `getMenus()`의 캐시를 지웠기 때문이에요(100, 104).
+손님용 `http://localhost:3000/menu`를 새로고침하면 모카에도 `품절`과 `오늘은 품절이에요`가 보여요. `updateTag("menus")`가 `getMenus()`의 캐시를 지웠기 때문이에요(7강, 11강).
 
 ## 명령어 요약
 
@@ -342,8 +342,8 @@ menus.json에서 메뉴를 읽어요
 
 ```
 tools/
-  start/             106 끝 모양 next-cafe (app, components, data)
-                     105에서 바뀐 곳: components/SoldOutToggle.tsx(새 파일),
+  start/             13강 끝 모양 next-cafe (app, components, data)
+                     12강에서 바뀐 곳: components/SoldOutToggle.tsx(새 파일),
                      app/admin/actions.ts의 toggleSoldOut, app/admin/page.tsx,
                      data/menus.ts의 toggleMenuSoldOut
   pages.py           장면마다 바꿔 끼울 파일을 pages/에 써요 (naive, transition,
@@ -361,7 +361,7 @@ next-optimistic-slides.pdf
 출력은 실제 Next.js 16.5.1, React 19.3.1, Python 3 `http.server`를 Node.js v26.14.0에서 실행해 옮겼고 경로는 `~/next-cafe`로 바꿔 적었어요. 앱 화면은 `tools/demo.js`가 Playwright 1.66.0의 Chromium으로 `next dev`(운영 장면은 `next build` 뒤 `next start`)의 `/admin`을 760 x 620으로 열고 버튼을 실제로 눌러 찍었어요. 바뀌는 시각은 페이지 안의 MutationObserver가 누른 순간부터 잰 값이고, POST 요청 시간도 같은 기준이에요. 캡처는 다른 포트에서 띄웠고 주소는 실습과 같은 `localhost:3000`으로 적었어요. 2초 지연은 실습과 같은 줄을 Server Action에 넣은 것이고, 8부 느린 네트워크의 0.6초 지연은 `demo.js`에서 Chrome DevTools Protocol로만 걸었어요(실습 코드에는 없어요). 터미널 줄은 실제로 찍힌 줄이고, VS Code 편집기와 DevTools의 Network 탭은 실제 값을 옮겨 그린 그림이에요. 장면은 `python3 tools/pages.py && PROJ=~/next-cafe node tools/demo.js`로 다시 만들 수 있어요.
 
 ```bash
-# 106 끝 모양을 ~/next-cafe에 넣고 켜기
+# 13강 끝 모양을 ~/next-cafe에 넣고 켜기
 cp -r tools/start/app tools/start/components tools/start/data ~/next-cafe/
 cd ~/cafe-server && python3 -m http.server 8000
 cd ~/next-cafe && npm run dev
@@ -377,6 +377,6 @@ curl -X POST http://localhost:3000/admin -H "Next-Action: <toggleSoldOut ID>" \
 
 <!-- curriculum:nav -->
 
-[← 이전: 105 · Next.js 12: useActionState로 결과와 오류 보여 주기](../105-next-action-state) · [커리큘럼](../README.md) · [다음: 107 · Next.js 14: HTTP 요청 다시 보기와 쓰기 API →](../107-next-http)
+[← 이전: Next.js 12강 · 폼 결과와 오류 표시 (useActionState)](../105-next-action-state) · [커리큘럼](../README.md) · [다음: Next.js 14강 · HTTP 요청과 API 만들기 →](../107-next-http)
 
 <!-- /curriculum:nav -->

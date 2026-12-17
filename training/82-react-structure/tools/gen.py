@@ -1,4 +1,4 @@
-"""Generates every slide of deck 82 (React 프로젝트 구조 읽기) and slides/deck.json.
+"""Generates every slide of deck 82 (프로젝트 구조 이해하기) and slides/deck.json.
 
 Story: 81 made ~/my-cafe with `npm create vite@latest my-cafe -- --template react-ts` and opened it with
 `npm run dev`. A student who knows 54~59 HTML and 74 DOM wants to change the big "Get started" title, opens

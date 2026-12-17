@@ -6,11 +6,11 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 관련 챕터 | 번외 목록 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/extras/agent-harness/agent-harness-slides.html) · [PDF 받기](https://axroadmap.com/decks/extras/agent-harness/agent-harness-slides.pdf) | [09 · uv로 파이썬 시작하기](../../09-python-uv) | [번외 목록](../README.md) |
+| [브라우저로 열기](https://axroadmap.com/decks/extras/agent-harness/agent-harness-slides.html) · [PDF 받기](https://axroadmap.com/decks/extras/agent-harness/agent-harness-slides.pdf) | [터미널과 Git 9강 · 파이썬 개발 환경 만들기 (uv)](../../09-python-uv) | [번외 목록](../README.md) |
 
 <!-- /curriculum:top -->
 
-09에서 uv로 파이썬 프로젝트를 만들어 봤다면 언제 봐도 돼요. 예제는 카페 주문 합계를 내는 `main.py` 하나짜리 프로젝트예요.
+터미널과 Git 9강에서 uv로 파이썬 프로젝트를 만들어 봤다면 언제 봐도 돼요. 예제는 카페 주문 합계를 내는 `main.py` 하나짜리 프로젝트예요.
 
 ## 이런 분께 맞아요
 

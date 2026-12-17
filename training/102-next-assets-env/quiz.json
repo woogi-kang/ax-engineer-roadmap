@@ -153,15 +153,15 @@
       ]
     },
     {
-      "part": "56, 60, 99와 비교",
+      "part": "HTML과 CSS 3강, 7강, Next.js 6강과 비교",
       "questions": [
         {
           "id": "c1",
-          "q": "56·60·99에서 배운 방법과 102의 Next.js 방법을 바르게 짝지은 것은 무엇인가요?",
+          "q": "HTML과 CSS 3강·7강·Next.js 6강에서 배운 방법과 9강의 Next.js 방법을 바르게 짝지은 것은 무엇인가요?",
           "choices": [
             "`<img>` → `next/font`, `<link>` 글꼴 → `remotePatterns`, 서버 주소 → `NEXT_PUBLIC_` 필수",
             "`<img>` → `<Image>`(width, height 필수), `<link>` 글꼴 → `next/font/google`, 코드에 적은 서버 주소 → `.env.local` + `process.env`",
-            "56의 `<img>`와 60의 `<link>`는 Next.js에서 문법 오류가 나므로 아예 실행되지 않아요"
+            "HTML과 CSS 3강의 `<img>`와 HTML과 CSS 7강의 `<link>`는 Next.js에서 문법 오류가 나므로 아예 실행되지 않아요"
           ],
           "answer": 1,
           "explain": "기존 방법도 돌아가지만 Next.js의 `Image`, `next/font`, `.env.local`을 쓰면 크기·요청·비밀 값 관리를 프레임워크가 챙겨 줘요.",
@@ -169,7 +169,7 @@
         },
         {
           "id": "c2",
-          "q": "앞 챕터에서 코드에 직접 적던 값 중, 브라우저에서도 보여야 하는 가게 전화번호를 102 방식으로 옮길 때 붙이는 이름은 무엇인가요?",
+          "q": "앞 챕터에서 코드에 직접 적던 값 중, 브라우저에서도 보여야 하는 가게 전화번호를 9강 방식으로 옮길 때 붙이는 이름은 무엇인가요?",
           "choices": [
             "`SERVER_`로 시작하는 이름",
             "`VITE_`로 시작하는 이름",

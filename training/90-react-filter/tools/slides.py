@@ -73,8 +73,8 @@ def txt_in(shot, kind="p", start=""):
 # cover
 # =====================================================================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#7DD3F0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 90</p>',
-       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">filter로 메뉴를<br>걸러 보여 주기</h1>',
+       '<p style="font-size:28px;font-weight:700;color:#7DD3F0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · React 11강</p>',
+       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">목록 필터링<br>(filter)</h1>',
        '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">원본 목록은 그대로 두고<br>조건에 맞는 것만 골라 그려요</p>']
 RX0, RY0 = 1000, 200
 cov.append(nbox(RX0, RY0, 220, 560, "menus", "#7FA6F2", "원본 8개", 2, fill="#252C3A", fs=30, subc="#C9D2E3"))
@@ -82,7 +82,7 @@ cov.append(f'<svg{fade(3)} viewBox="0 0 1920 1080" style="position:absolute;left
            f'<path d="M{RX0 + 590},{RY0 + 280} L{RX0 + 640},{RY0 + 280}" stroke="#E79A2C" stroke-width="5"/></svg>')
 cov.append(nbox(RX0 + 330, RY0 + 190, 260, 180, "filter", "#E79A2C", "조건", 3, fill="#252C3A", fs=34, subc="#C9D2E3"))
 cov.append(nbox(RX0 + 640, RY0 + 100, 190, 360, "shown", "#4FC3CC", "맞는 것만", 4, fill="#252C3A", fs=28, subc="#C9D2E3"))
-W("cover", cov, "오늘은 메뉴를 조건으로 걸러 보여 주는 방법을 배워요. 88에서는 검색어 하나로 filter를 썼어요. 이번에는 분류 버튼과 품절 빼기, 가격 조건까지 더해요. 원본 menus는 그대로 두고, 그릴 때마다 조건에 맞는 것만 shown으로 만들어요. 이 덱은 수업 내용을 복습하도록 정리했어요.")
+W("cover", cov, "오늘은 메뉴를 조건으로 걸러 보여 주는 방법을 배워요. 9강에서는 검색어 하나로 filter를 썼어요. 이번에는 분류 버튼과 품절 빼기, 가격 조건까지 더해요. 원본 menus는 그대로 두고, 그릴 때마다 조건에 맞는 것만 shown으로 만들어요. 이 덱은 수업 내용을 복습하도록 정리했어요.")
 ORDER.append("toc")
 
 # =====================================================================================================================
@@ -203,7 +203,7 @@ cx, cy = bmr.pt(btr[0] + btr[2] / 2, btr[1] + btr[3] / 2)
 o.append(cursor(1, cx, cy))
 o.append(cursor_off(2))
 o.append(tag(96, FY + 270, "누를 때마다 함수가 맨 위부터 다시 돌아서, shown도 그때마다 새로 만들어져요", INK, 5, 28, lead=False))
-W("rerender", o, "버튼을 누르면 함수 전체가 다시 실행되고, 그때마다 shown을 새로 걸러요. 차 버튼을 누르면 setCategory로 category가 차로 바뀌어요. React는 MenuList 함수를 처음부터 다시 불러요. 이번에는 category가 차라서 filter가 녹차와 유자차 두 개만 남기고, 카드도 두 장만 그려요. 오른쪽 Console에 다시 불릴 때마다 찍은 줄이 보여요. 같은 줄이 두 번씩 찍힌 것은 86에서 본 것처럼 개발 중에 React가 한 번 더 그려 보며 실수를 찾기 때문이에요." + SHOT + PRET + CONS)
+W("rerender", o, "버튼을 누르면 함수 전체가 다시 실행되고, 그때마다 shown을 새로 걸러요. 차 버튼을 누르면 setCategory로 category가 차로 바뀌어요. React는 MenuList 함수를 처음부터 다시 불러요. 이번에는 category가 차라서 filter가 녹차와 유자차 두 개만 남기고, 카드도 두 장만 그려요. 오른쪽 Console에 다시 불릴 때마다 찍은 줄이 보여요. 같은 줄이 두 번씩 찍힌 것은 7강에서 본 것처럼 개발 중에 React가 한 번 더 그려 보며 실수를 찾기 때문이에요." + SHOT + PRET + CONS)
 
 # =====================================================================================================================
 # Part 2
@@ -271,7 +271,7 @@ for k in range(6):
 o.append(why('검색어가 비어 있어도 includes("")가 true라서, 검색칸이 비면 전부 나와요. 따로 if를 쓰지 않아요.', 2))
 W("includes", o, "includes는 글자 안에 그 글자가 들어 있는지 true, false로 알려 줘요. 빈 글자를 찾으면 늘 true예요. 그래서 검색칸이 비어 있으면 모든 메뉴가 통과해서, 검색어가 없을 때 따로 처리하지 않아도 돼요. 반대로 끝에 공백이 하나 붙은 라 는 false가 나와요. trim을 하면 앞뒤 공백이 지워져서 true가 돼요. 영어는 대문자와 소문자를 다르게 봐서, 비교하기 전에 toLowerCase로 맞춰요. 우리 메뉴는 한글이라 trim만 써요." + NODEV + PRET)
 
-o = [sec("search")] + head(P2, "88의 검색도 같은 filter 한 줄이었어요")
+o = [sec("search")] + head(P2, "9강의 검색도 같은 filter 한 줄이었어요")
 es = edm("search", "components/MenuList.tsx", "const [keyword", n=3, top=196, w=1150, fs=26)
 o.append(es.html())
 i_f = es.find("const shown")
@@ -285,7 +285,7 @@ o.append(tag(96, es2_top + 410, "onChange가 친 글자를 keyword state에 담�
 bs, html_ = swap(BX, 196, BW, "search0", "search_ra", 2, 700)
 o.append(html_)
 o.append(tag(BX, 196 + bs.h + 30, "라를 치면 라떼만 남아요", SHOWN, 3, 28, lead=False))
-W("search", o, "88에서 만든 검색이에요. keyword state에 친 글자를 담고, shown은 menus.filter로 이름에 keyword가 들어 있는 것만 걸러요. 처음에는 keyword가 빈 글자라서 includes가 모두 true를 돌려주고, 여덟 장이 다 보여요. 라를 치면 라떼 하나만 남아요. 오늘은 이 filter에 조건을 더해 가요." + SHOT + PRET + CLIP)
+W("search", o, "9강에서 만든 검색이에요. keyword state에 친 글자를 담고, shown은 menus.filter로 이름에 keyword가 들어 있는 것만 걸러요. 처음에는 keyword가 빈 글자라서 includes가 모두 true를 돌려주고, 여덟 장이 다 보여요. 라를 치면 라떼 하나만 남아요. 오늘은 이 filter에 조건을 더해 가요." + SHOT + PRET + CLIP)
 
 # =====================================================================================================================
 # Part 3
@@ -308,7 +308,7 @@ cx, cy = bcb.pt(bt[0] + bt[2] / 2, bt[1] + bt[3] / 2)
 o.append(cursor(3, cx, cy))
 o.append(cursor_off(4))
 o.append(why("버튼을 하나씩 손으로 적으면 분류가 늘 때마다 줄이 늘어요. 배열에 이름만 더하면 돼요.", 4))
-W("cat", o, "분류 버튼은 이름 배열을 map으로 돌려서 만들어요. 87에서 카드를 map으로 그린 것과 같아요. categories 배열에 전체, 커피, 차, 디저트를 적고, 버튼마다 누르면 setCategory로 그 이름을 담아요. 지금 고른 분류와 같은 버튼만 진한 색으로 칠해요. 분류가 하나 늘면 배열에 이름 하나만 더하면 돼요. 차를 누르면 목록이 차 두 장으로 바뀌어요." + SHOT + PRET + CLIP)
+W("cat", o, "분류 버튼은 이름 배열을 map으로 돌려서 만들어요. 8강에서 카드를 map으로 그린 것과 같아요. categories 배열에 전체, 커피, 차, 디저트를 적고, 버튼마다 누르면 setCategory로 그 이름을 담아요. 지금 고른 분류와 같은 버튼만 진한 색으로 칠해요. 분류가 하나 늘면 배열에 이름 하나만 더하면 돼요. 차를 누르면 목록이 차 두 장으로 바뀌어요." + SHOT + PRET + CLIP)
 
 o = [sec("hide")] + head(P3, "품절 빼기는 체크하지 않으면 모두 통과시켜요")
 ah, _ = seg("full", "components/MenuList.tsx", "type=\"checkbox\"")
@@ -436,7 +436,7 @@ inp = next(x["rect"] for x in dom("e_shownstate")["input"])
 o.append(box(3, *bs4.rect(inp, 6), ERRC, 4, 12))
 o.append(box(3, *bs4.rect(card_rect("e_shownstate", 0), 6), ERRC, 4, 18))
 o.append(tag(BX, 196 + bs4.h + 30, "라를 쳤는데 8장이 그대로예요", ERRC, 3, 28, lead=False))
-o.append(tag(96, e4.top + e4.h + 40, "88에서 본 것처럼 set 바로 다음 줄의 값은 아직 옛 값이에요", INK, 3, 30, lead=False))
+o.append(tag(96, e4.top + e4.h + 40, "9강에서 본 것처럼 set 바로 다음 줄의 값은 아직 옛 값이에요", INK, 3, 30, lead=False))
 W("shownstate", o, "걸러 낸 결과를 state에 따로 담으면 한 글자씩 늦어요. 글자를 칠 때 setKeyword로 keyword를 바꾸고, 바로 다음 줄에서 keyword로 filter를 돌렸어요. 그런데 set을 불러도 이 줄의 keyword는 아직 옛 값이에요. 그래서 라를 쳤는데 빈 글자로 걸러서 여덟 장이 그대로 보여요. 한 글자를 더 치면 그제야 라로 걸러서 한 글자 늦게 따라와요. state를 두 개로 나눠 맞추려 하지 말고, 있는 값으로 만들 수 있는 것은 그릴 때 계산해요." + SHOT + PRET + CLIP)
 
 o = [sec("lag")] + head(P4, "화면은 늘 한 번 전의 검색어로 걸러져요")
@@ -528,7 +528,7 @@ o.append(bre.html())
 o.append(shake(3, "re-b"))
 o.append(tag(BX, 196 + bre.h + 20, "카드가 하나도 안 나와요", ERRC, 3, 26, lead=False, w=BW))
 o.append(why("화살표 함수는 중괄호를 열면 return을 직접 써야 해요. 한 줄로 쓰면 return이 저절로 붙어요.", 3))
-W("ereturn", o, "중괄호를 열고 return을 빼면 filter는 모든 칸을 false로 봐요. a는 중괄호 안에 조건만 적고 return이 없어서 undefined가 돌아와요. undefined는 false처럼 읽혀서 0개가 남아요. b는 return을 썼더니 세 개가 남아요. 오류 메시지가 없어서 화면은 그냥 비어 있어요. 고치는 방법은 두 가지예요. return을 쓰거나, 중괄호를 빼고 한 줄로 써요. 87의 map에서 본 것과 같은 함정이에요." + NODEV + SHOT + PRET)
+W("ereturn", o, "중괄호를 열고 return을 빼면 filter는 모든 칸을 false로 봐요. a는 중괄호 안에 조건만 적고 return이 없어서 undefined가 돌아와요. undefined는 false처럼 읽혀서 0개가 남아요. b는 return을 썼더니 세 개가 남아요. 오류 메시지가 없어서 화면은 그냥 비어 있어요. 고치는 방법은 두 가지예요. return을 쓰거나, 중괄호를 빼고 한 줄로 써요. 8강의 map에서 본 것과 같은 함정이에요." + NODEV + SHOT + PRET)
 
 o = [sec("emap")] + head(P5, "filter 결과를 만들고 menus를 그리면 걸러지지 않아요", ERRC)
 e5 = edm("e_mapmenus", "components/MenuList.tsx", "const shown", n=1, top=196, w=1150, fs=28)
@@ -635,7 +635,7 @@ o.append(tag(96, ep_.top + ep_.h + 40, "picks는 품절이 아니고 4500원 이
 iu = ep_.find("picks.map")
 xw, yw, ww, hw = ep_.word(iu, "picks.map((m) => m.name).join(\", \")")
 o.append(box(2, xw - 10, yw + 3, ww + 14, hw - 6, SHOWN, 4, 8))
-o.append(tag(96, ep_.top + ep_.h + 96, '화면에는 70의 map과 join으로 이름만 이어 적어요', SHOWN, 2, 28, lead=False))
+o.append(tag(96, ep_.top + ep_.h + 96, '화면에는 자바스크립트 5강의 map과 join으로 이름만 이어 적어요', SHOWN, 2, 28, lead=False))
 bp, html_ = swap(BX, 196, BW, "picks0", "picks_tea", 3, 560)
 o.append(html_)
 btp = btn_rect("picks0", 2)
@@ -705,7 +705,7 @@ for i, (ic, c, h, a_, b_) in enumerate(PARTS):
 t.append(f'<p style="position:absolute;left:96px;top:880px;font-size:30px;color:{SUB}">{page.get("trouble", 0)}–{page.get("recap", 0)}쪽은 막힐 때와 한 장 요약이에요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
     f.write("\n".join(t) + "\n<aside>" + e("1파트는 복사한 목록이 어긋나는 장면과 조건마다 목록이 늘어나는 장면에서 시작해요. 원본 하나와 조건으로 걸러 그리는 큰 그림을 보고, 버튼을 누르면 함수가 다시 불리는 순서를 Console로 확인해요. 2파트는 filter가 true와 false로 고르는 방법과 새 배열을 돌려주는 성질, includes와 trim을 실제 출력으로 봐요. 3파트는 분류 버튼, 품절 빼기, 조건 셋을 모으는 방법을 메뉴마다 표로 따라가요. 4파트는 걸러 낸 결과를 state에 담으면 화면이 한 칸씩 밀리는 까닭이에요. 5파트는 자주 나는 오류 네 가지, 6파트는 가격 조건과 지우기 버튼, 오늘의 추천을 더한 메뉴판이에요.") + "</aside>\n</section>\n")
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-09T05:00:00Z"}, "lists": "js", "title": "React 11: filter로 메뉴 걸러 보여 주기", "order": ORDER, "sections": SECTIONS,
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-09T05:00:00Z"}, "lists": "js", "title": "목록 필터링 (filter)", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},
         "designSystems": []}

@@ -1,4 +1,4 @@
-# 125 · 비밀 값 나누기와 새어 나갔을 때
+# 터미널과 Git 16강 · API 키와 환경 변수 관리
 
 > DB 주소 같은 비밀 값을 팀원에게 어떻게 건네는지, 단체방에 붙였거나 `.env.local`을 커밋했을 때 무엇부터 하는지 봐요.
 
@@ -6,11 +6,11 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/125-secrets-sharing/secrets-sharing-slides.html) · [PDF 받기](https://axroadmap.com/decks/125-secrets-sharing/secrets-sharing-slides.pdf) | [124 · pull 받은 뒤 프로젝트가 안 돌아갈 때](../124-after-pull) | [126 · push한 뒤 되돌리기](../126-undo-after-push) |
+| [브라우저로 열기](https://axroadmap.com/decks/125-secrets-sharing/secrets-sharing-slides.html) · [PDF 받기](https://axroadmap.com/decks/125-secrets-sharing/secrets-sharing-slides.pdf) | [터미널과 Git 15강 · pull 후 실행 오류 해결하기](../124-after-pull) | [터미널과 Git 17강 · 푸시한 커밋 되돌리기](../126-undo-after-push) |
 
 <!-- /curriculum:top -->
 
-04의 `.gitignore`, 102의 `.env.local`과 `NEXT_PUBLIC_`, 103의 Vercel 환경 변수, 114의 `DATABASE_URL`을 본 뒤에 봐요. 팀 레포 `cafe-app` 하나로 kim, lee, park 세 사람이 작업하는 장면이에요.
+4강의 `.gitignore`, Next.js 9강의 `.env.local`과 `NEXT_PUBLIC_`, Next.js 10강의 Vercel 환경 변수, Supabase 2강의 `DATABASE_URL`을 본 뒤에 봐요. 팀 레포 `cafe-app` 하나로 kim, lee, park 세 사람이 작업하는 장면이에요.
 
 ## 이런 분께 맞아요
 
@@ -112,23 +112,23 @@ git status --short             # 아무것도 안 나오면 .env.local이 무시
 | 명령 | 하는 일 |
 | --- | --- |
 | `git check-ignore -v .env.local` | `.gitignore` 몇째 줄이 이 파일을 막는지 보여 줘요 |
-| `git rm --cached .env.local` | 파일은 두고 git 기록 대상에서만 빼요 (04) |
+| `git rm --cached .env.local` | 파일은 두고 git 기록 대상에서만 빼요 (4강) |
 | `git log --oneline -- 파일` | 그 파일을 건드린 커밋만 보여요 |
 | `git show HEAD~1:파일` | 하나 전 커밋에 있던 그 파일의 내용을 보여요 |
 | `cp .env.example .env.local` | 이름만 적힌 파일을 복사해서 내 값 파일을 만들어요 |
-| `git reset HEAD~1` | push 전의 마지막 커밋을 풀어요. 파일은 그대로 남아요 (02) |
+| `git reset HEAD~1` | push 전의 마지막 커밋을 풀어요. 파일은 그대로 남아요 (2강) |
 
 ## 문제 해결
 
 | 메시지 | 원인과 해결 |
 | --- | --- |
-| `remote: error: GH013: Repository rule violations found for refs/heads/main.`<br>`remote:     - Push cannot contain secrets` | push protection이 커밋 안의 비밀을 찾았어요. GitHub에는 안 올라갔어요. `locations:` 아래 `commit`, `path` 줄에서 위치를 보고 그 커밋들에서 비밀을 빼요. 마지막 커밋 하나라면 `git reset HEAD~1`(02)로 풀고 고쳐서 다시 커밋해요 |
+| `remote: error: GH013: Repository rule violations found for refs/heads/main.`<br>`remote:     - Push cannot contain secrets` | push protection이 커밋 안의 비밀을 찾았어요. GitHub에는 안 올라갔어요. `locations:` 아래 `commit`, `path` 줄에서 위치를 보고 그 커밋들에서 비밀을 빼요. 마지막 커밋 하나라면 `git reset HEAD~1`(2강)으로 풀고 고쳐서 다시 커밋해요 |
 | `! [remote rejected] main -> main (push declined due to repository rule violations)` | 위 GH013과 같이 나오는 줄이에요. push 전체가 거절됐어요 |
 | `error: password authentication failed for user "postgres"` (`code: '28P01'`) | 옛 비밀번호를 쓰고 있어요. 볼트에서 새 값을 받아 `.env.local`을 고치고 `npm run dev`를 다시 켜요. 비밀번호를 바꾼 직후라면 잠깐 뒤 다시 시도해요 |
 | `fatal: pathspec '.env.local' did not match any files` | 이미 기록 대상에서 빠진 파일에 `git rm --cached`를 또 쳤어요. `git status --short`로 확인하면 돼요 |
 | `error: Your local changes to the following files would be overwritten by merge:`<br>`.env.local` | 팀원이 `.env.local`을 기록에서 뺀 커밋을 받는데, 내 `.env.local`을 고친 상태예요. 키를 바꿨다면 옛 파일은 쓸모없으니 다른 이름으로 옮겨 두고 pull한 뒤 `cp .env.example .env.local`로 다시 만들어요 |
 | pull한 뒤 `.env.local`이 사라졌어요 | 팀원이 `.env.local`을 기록에서 뺀 커밋을 받으면 내 파일도 지워져요(슬라이드 17쪽). `cp .env.example .env.local` 뒤 볼트의 새 값을 넣어요 |
-| Vercel에서 값을 바꿨는데 배포된 앱이 옛 값을 써요 | 환경 변수는 새 배포부터 적용돼요. 103에서 본 Redeploy를 눌러요 |
+| Vercel에서 값을 바꿨는데 배포된 앱이 옛 값을 써요 | 환경 변수는 새 배포부터 적용돼요. Next.js 10강에서 본 Redeploy를 눌러요 |
 | `git status`에 `.env.local`이 계속 보여요 | `.gitignore`에 `.env*`가 없거나, 이미 커밋된 파일이에요. 커밋된 파일은 `git rm --cached .env.local`로 먼저 빼요 |
 
 ## 강사용
@@ -166,8 +166,8 @@ node ../tools/export.js slides secrets-sharing-slides.pdf
 
 | 장 | 출처 |
 | --- | --- |
-| 7쪽 `NEXT_PUBLIC_` 빌드 결과 | 114 챕터에서 Next.js 16.5.1로 실제로 실행한 결과(`114-supabase-database/tools/out/leak-cmd.txt`). 비밀번호는 그때 가린 그대로예요 |
-| 15쪽 28P01 오류 | 114 챕터의 실제 실행 결과(`114-supabase-database/tools/out/dev-wrongpw.log`)에서 몇 줄만 골랐어요 |
+| 7쪽 `NEXT_PUBLIC_` 빌드 결과 | Supabase 2강에서 Next.js 16.5.1로 실제로 실행한 결과(`114-supabase-database/tools/out/leak-cmd.txt`). 비밀번호는 그때 가린 그대로예요 |
+| 15쪽 28P01 오류 | Supabase 2강의 실제 실행 결과(`114-supabase-database/tools/out/dev-wrongpw.log`)에서 몇 줄만 골랐어요 |
 | 3쪽 단체방 | 특정 메신저가 아닌 흔한 모양으로 다시 그렸어요 |
 | 10쪽 Vercel 환경 변수 | Vercel 문서를 바탕으로 줄여서 다시 그렸어요. 환경 선택 칸은 뺐어요 |
 | 11쪽 GH013 메시지 | GitHub 문서의 push protection 예시(토큰 종류, `locations`, `commit`, `path`)와 Microsoft TechWorkshop 자료에 실린 실제 출력의 GH013 줄을 합쳐 다시 그렸어요. 커밋 번호 `8728dbe67`은 문서 예시 값이에요. 우회 링크가 있는 줄은 `…`으로 줄였어요 |
@@ -192,6 +192,6 @@ node ../tools/export.js slides secrets-sharing-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 124 · pull 받은 뒤 프로젝트가 안 돌아갈 때](../124-after-pull) · [커리큘럼](../README.md) · [다음: 126 · push한 뒤 되돌리기 →](../126-undo-after-push)
+[← 이전: 터미널과 Git 15강 · pull 후 실행 오류 해결하기](../124-after-pull) · [커리큘럼](../README.md) · [다음: 터미널과 Git 17강 · 푸시한 커밋 되돌리기 →](../126-undo-after-push)
 
 <!-- /curriculum:nav -->

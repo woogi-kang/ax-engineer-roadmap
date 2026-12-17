@@ -1,12 +1,12 @@
-# 91 · React 12: useEffect와 localStorage로 장바구니 지키기
+# React 12강 · localStorage에 데이터 저장하기
 
-> 89의 장바구니는 새로고침하면 비어요. state는 메모리에만 있기 때문이에요. 이번에는 브라우저 서랍인 `localStorage`에 장바구니를 저장하고, 페이지를 다시 열 때 꺼내 와요. 88의 `useEffect`는 짧게만 다시 보고, 저장과 불러오기에 집중해요. 실습은 89에서 완성한 `~/my-cafe`를 이어서 고쳐요.
+> 10강의 장바구니는 새로고침하면 비어요. state는 메모리에만 있기 때문이에요. 이번에는 브라우저 서랍인 `localStorage`에 장바구니를 저장하고, 페이지를 다시 열 때 꺼내 와요. 9강의 `useEffect`는 짧게만 다시 보고, 저장과 불러오기에 집중해요. 실습은 10강에서 완성한 `~/my-cafe`를 이어서 고쳐요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/91-react-localstorage/react-localstorage-slides.html) · [PDF 받기](https://axroadmap.com/decks/91-react-localstorage/react-localstorage-slides.pdf) | [90 · React 11: filter로 메뉴 걸러 보여 주기](../90-react-filter) | [92 · React 13: 서버에서 메뉴 불러오기](../92-react-fetch) |
+| [브라우저로 열기](https://axroadmap.com/decks/91-react-localstorage/react-localstorage-slides.html) · [PDF 받기](https://axroadmap.com/decks/91-react-localstorage/react-localstorage-slides.pdf) | [React 11강 · 목록 필터링 (filter)](../90-react-filter) | [React 13강 · 서버에서 데이터 불러오기](../92-react-fetch) |
 
 <!-- /curriculum:top -->
 
@@ -21,9 +21,9 @@
 
 ## 시작하기 전에
 
-- 81의 `~/my-cafe`와 89에서 완성한 작은 카페 앱(`App`이 `cart` state와 `handleAdd` `handleRemove` `handleClear`를 갖고, `Header` `MenuList` `Cart` `Footer`를 그려요)을 그대로 써요.
-- 88의 `useEffect(할 일, [언제])`, 72의 `JSON.stringify`와 `JSON.parse`, 76의 `try` `catch`, 77의 `??`를 배운 것으로 써요.
-- 서버에서 메뉴를 받는 `fetch`는 92에서 배워요. 이 챕터는 서버 없이 브라우저 안에서만 저장해요.
+- 2강의 `~/my-cafe`와 10강에서 완성한 작은 카페 앱(`App`이 `cart` state와 `handleAdd` `handleRemove` `handleClear`를 갖고, `Header` `MenuList` `Cart` `Footer`를 그려요)을 그대로 써요.
+- 9강의 `useEffect(할 일, [언제])`, 자바스크립트 7강의 `JSON.stringify`와 `JSON.parse`, 자바스크립트 10강의 `try` `catch`, 자바스크립트 11강의 `??`를 배운 것으로 써요.
+- 서버에서 메뉴를 받는 `fetch`는 13강에서 배워요. 이 챕터는 서버 없이 브라우저 안에서만 저장해요.
 - 슬라이드의 화면과 Console은 실제 Vite 개발 서버를 Chromium으로 찍은 거예요. 찍은 환경은 수업과 같은 Node.js 26(v26.14.0)이고, Application 탭은 같은 값을 그림으로 다시 그렸어요.
 
 ## 구성
@@ -142,13 +142,13 @@ Console에서 `localStorage.setItem("cart", "{깨짐")`을 치고 새로고침�
 
 ## 강사용
 
-- 88의 `useEffect`는 길게 다시 설명하지 않고 12~13쪽에서 의존성 세 가지만 짧게 봐요.
+- 9강의 `useEffect`는 길게 다시 설명하지 않고 12~13쪽에서 의존성 세 가지만 짧게 봐요.
 - 15~19쪽이 핵심이에요. 수업에서 한 effect 불러오기를 먼저 보여 주고, 17쪽에서 두 effect를 한 줄씩 따라가며 실제 Console 줄(처음 읽기 3잔, 저장 `[]`, 두 번째 읽기 `[]`)로 덮어쓰는 함정을 보여 줘요. 19쪽은 두 결과를 끌어서 비교하는 장이라 PDF에는 반씩 나눈 화면만 들어가요.
 - 슬라이드의 Console 줄과 화면은 실제 실행 결과예요. Application 탭, 개발자 도구 창 모양은 그림으로 그렸어요.
-- 서버에서 받기(`fetch`)는 92, 로딩과 오류 state는 93에서 다뤄요.
+- 서버에서 받기(`fetch`)는 13강, 로딩과 오류 state는 14강에서 다뤄요.
 
 <!-- curriculum:nav -->
 
-[← 이전: 90 · React 11: filter로 메뉴 걸러 보여 주기](../90-react-filter) · [커리큘럼](../README.md) · [다음: 92 · React 13: 서버에서 메뉴 불러오기 →](../92-react-fetch)
+[← 이전: React 11강 · 목록 필터링 (filter)](../90-react-filter) · [커리큘럼](../README.md) · [다음: React 13강 · 서버에서 데이터 불러오기 →](../92-react-fetch)
 
 <!-- /curriculum:nav -->

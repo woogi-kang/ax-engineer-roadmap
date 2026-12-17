@@ -1,4 +1,4 @@
-# 54 · 웹 페이지의 뼈대 (HTML 1)
+# HTML과 CSS 1강 · HTML 문서 구조
 
 > 오늘부터 웹 페이지를 만들어요. 글자에 태그를 붙여 제목과 문단을 나누고, `<!doctype html>`, `html`, `head`, `body`로 페이지의 뼈대를 세워요. 수업에서 쓰는 VS Code 확장 Live Preview와 Prettier, 수업에서 받은 `.vscode/launch.json`을 왜 쓰는지와 설정하는 법도 같이 봐요. 과제는 HTML 태그만 쓴 프로필 페이지예요.
 
@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/54-html-basics/html-basics-slides.html) · [PDF 받기](https://axroadmap.com/decks/54-html-basics/html-basics-slides.pdf) | [53 · 합격할 확률 구하기 (로지스틱 회귀)](../53-logistic-regression) | [55 · HTML 2: 글자 태그](../55-html-text) |
+| [브라우저로 열기](https://axroadmap.com/decks/54-html-basics/html-basics-slides.html) · [PDF 받기](https://axroadmap.com/decks/54-html-basics/html-basics-slides.pdf) | [머신러닝 기초 6강 · 로지스틱 회귀](../53-logistic-regression) | [HTML과 CSS 2강 · 텍스트 태그](../55-html-text) |
 
 <!-- /curriculum:top -->
 
@@ -23,11 +23,11 @@
 
 | 할 일 | 챕터 |
 | --- | :---: |
-| 터미널에서 `mkdir`, `ls`, `cat` | 01 |
-| VS Code로 폴더 열기, 확장 설치 | 10 |
-| 딕셔너리와 리스트 (JSON과 비교) | 13, 15 |
-| 들여쓰기를 상자 안의 상자로 읽기 | 28 |
-| 웹 서버가 폴더의 파일을 보내는 그림 | 31 |
+| 터미널에서 `mkdir`, `ls`, `cat` | 터미널과 Git 1강 |
+| VS Code로 폴더 열기, 확장 설치 | 터미널과 Git 10강 |
+| 딕셔너리와 리스트 (JSON과 비교) | 파이썬 프로그래밍 2·4강 |
+| 들여쓰기를 상자 안의 상자로 읽기 | 파이썬 프로그래밍 17강 |
+| 웹 서버가 폴더의 파일을 보내는 그림 | Docker와 데이터베이스 3강 |
 
 Chrome이 있어야 F5로 열 수 있어요. 새로 설치할 건 VS Code 확장 두 개뿐이에요.
 
@@ -39,7 +39,7 @@ Chrome이 있어야 F5로 열 수 있어요. 새로 설치할 건 VS Code 확장
 | 1 · 왜 필요한가 | 3~5 | 메모와 태그 붙인 글 비교, 편집기와 Live Preview 서버와 브라우저 큰 그림, 한 줄짜리 HTML |
 | 2 · 도구 준비 | 6~15 | `~/profile` 폴더 열기, 확장 두 개, Show Preview, Prettier 설정 두 개, 저장하면 정리되는 모습, `launch.json`이 필요한 이유, 만들기, 칸마다 뜻, `${relativeFile}`, F5 |
 | 3 · HTML 뼈대 | 16~25 | 태그와 요소, 속성과 빈 요소, `!` + `Tab`, 상자 안의 상자, `head`와 `body`, `meta charset`, 주석, 들여쓰기, 개발자 도구, 소스 보기 |
-| 4 · 앞에서 배운 것과 비교 | 26~28 | 28 파이썬 들여쓰기, 15 딕셔너리와 JSON, 31 nginx와 Live Preview |
+| 4 · 앞에서 배운 것과 비교 | 26~28 | 파이썬 들여쓰기(파이썬 프로그래밍 17강), 딕셔너리와 JSON(파이썬 프로그래밍 4강), nginx(Docker와 데이터베이스 3강)와 Live Preview |
 | 5 · 오류와 함정 | 29~34 | charset 빠짐, 닫는 태그 빠짐, 저장 안 함, 서버 전에 F5, 폴더를 안 열고 F5, 기본 포매터 |
 | 6 · 실제 상황 | 35~36 | 프로필 과제 첫 화면, 카페 하루 소개 페이지 |
 | 정리 | 37~39 | 막힐 때 보는 표, 다섯 가지 정리, 뼈대와 단축키 한 장 |
@@ -145,7 +145,7 @@ VS Code에서 File > Open Folder로 `profile` 폴더를 열고, EXPLORER의 새 
 
 ### 6. 카페 하루 페이지
 
-`~/cafe-site` 폴더를 새로 만들어 열고, `profile`의 `.vscode` 폴더를 통째로 복사해 넣어요. `index.html`을 같은 방법으로 만들면 [examples/cafe-site/index.html](examples/cafe-site/index.html)처럼 돼요. 31의 `~/cafe`와는 다른 폴더예요.
+`~/cafe-site` 폴더를 새로 만들어 열고, `profile`의 `.vscode` 폴더를 통째로 복사해 넣어요. `index.html`을 같은 방법으로 만들면 [examples/cafe-site/index.html](examples/cafe-site/index.html)처럼 돼요. Docker와 데이터베이스 3강의 `~/cafe`와는 다른 폴더예요.
 
 ## 명령어 요약
 
@@ -191,7 +191,7 @@ VS Code에서 File > Open Folder로 `profile` 폴더를 열고, EXPLORER의 새 
 - 수업 예제의 `<!DOCTYPE html>`은 Prettier 3가 저장할 때 `<!doctype html>`로 바꿔서, 덱과 예제 파일은 소문자로 적었어요. 뜻은 같다고 덱에서 밝혀요(10쪽).
 - 구성안의 "위쪽 폴더를 열어 404" 오류는 Live Preview가 연 폴더 전체를 맡아서 그대로는 나지 않아요. 대신 "폴더를 안 열고 F5"(디버거 고르기 목록)를 오류 장에 넣었어요(33쪽).
 - Emmet이 채우는 `viewport` 줄은 반응형이라 이 과정에서 다루지 않고 지우게 했어요(18쪽).
-- 오늘 과제의 프로필 예시 이름은 김하늘, 두 번째 예제는 카페 하루예요. 55~59도 같은 이름을 이어서 써요.
+- 오늘 과제의 프로필 예시 이름은 김하늘, 두 번째 예제는 카페 하루예요. 2~6강도 같은 이름을 이어서 써요.
 
 </details>
 
@@ -242,6 +242,6 @@ node ../tools/export.js slides html-basics-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 53 · 합격할 확률 구하기 (로지스틱 회귀)](../53-logistic-regression) · [커리큘럼](../README.md) · [다음: 55 · HTML 2: 글자 태그 →](../55-html-text)
+[← 이전: 머신러닝 기초 6강 · 로지스틱 회귀](../53-logistic-regression) · [커리큘럼](../README.md) · [다음: HTML과 CSS 2강 · 텍스트 태그 →](../55-html-text)
 
 <!-- /curriculum:nav -->

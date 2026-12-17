@@ -328,7 +328,7 @@ LOG1 = [("$", "git log --oneline"), ("o", f"{C} (HEAD -> main, origin/main) docs
 o = scene("g1-dots", EB1, "점 하나가 커밋 하나예요", LOG1,
           "왼쪽이 먼저 한 커밋, 오른쪽이 최근 커밋이에요.")
 o += graph(base, base_e, [])
-write("g1-dots", o, "02에서 만든 hello-git 저장소를 이어서 써요. git log는 최근 커밋이 위에 나오고, 그래프는 오래된 커밋이 왼쪽이에요. 점 아래 글자는 커밋 해시 앞 7자리예요. 괄호 안 origin/main은 GitHub에 올라간 위치예요. GitHub 파트에서 다시 봐요.")
+write("g1-dots", o, "2강에서 만든 hello-git 저장소를 이어서 써요. git log는 최근 커밋이 위에 나오고, 그래프는 오래된 커밋이 왼쪽이에요. 점 아래 글자는 커밋 해시 앞 7자리예요. 괄호 안 origin/main은 GitHub에 올라간 위치예요. GitHub 파트에서 다시 봐요.")
 
 def log_mark(a, b):
     """Pen underline under characters a..b of the first log line, so the word lines up with the graph."""
@@ -444,7 +444,7 @@ o = scene("r1-oops", EBR, "실수로 커밋했어요, 아직 push 전이에요",
           "이 커밋 하나를 없던 일로 해 볼게요.", eyebrow_color=UC)
 o += graph(nx, ex, [("main", X, "main"), (DU, F, "orange")], head="main", off=3)
 o += zones(0, OOPS)
-write("r1-oops", o, f"merge 직후 main에서 hello.md에 oops 한 줄을 넣고 커밋했어요. 아직 push 전이라 {X}는 내 저장소에만 있어요. 오른쪽 세 칸은 02에서 본 작업 폴더, 대기실, 내 저장소예요. 다음 세 장은 모두 이 상태에서 옵션만 바꿔 실행한 결과예요. 따라 할 땐 한 옵션을 해 본 뒤 다시 커밋하고 다음 옵션을 해요. 출력의 1 file changed 줄은 뺐어요.")
+write("r1-oops", o, f"merge 직후 main에서 hello.md에 oops 한 줄을 넣고 커밋했어요. 아직 push 전이라 {X}는 내 저장소에만 있어요. 오른쪽 세 칸은 2강에서 본 작업 폴더, 대기실, 내 저장소예요. 다음 세 장은 모두 이 상태에서 옵션만 바꿔 실행한 결과예요. 따라 할 땐 한 옵션을 해 본 뒤 다시 커밋하고 다음 옵션을 해요. 출력의 1 file changed 줄은 뺐어요.")
 
 o = scene("r2-soft", EBR, "--soft: 변경이 대기실에 남아요", [("$", "git reset --soft HEAD~1"), ("$", "git status"), ("g", "Changes to be committed:"), ("g", "\tmodified:   hello.md")],
           "main이 한 칸 뒤로 가고, oops 줄은 add된 채로 남아요.", eyebrow_color=UC)
@@ -456,20 +456,20 @@ o = scene("r3-mixed", EBR, "--mixed (기본값): 변경이 작업 폴더에 남�
           "옵션을 안 쓰면 --mixed예요. oops 줄은 파일에 그대로 있어요.", eyebrow_color=UC)
 o += graph(nx_gone, ex, [("main", M, "main"), (DU, F, "orange")], head="main", off=3)
 o += zones(2, OOPS)
-write("r3-mixed", o, "02 되돌리기 파트에서 쓴 git reset HEAD~1과 같은 명령이에요. 대기실은 비우고 고친 내용은 파일에 남겨요. 파일을 더 고친 뒤 add부터 다시 하고 싶을 때 써요.")
+write("r3-mixed", o, "2강 되돌리기 파트에서 쓴 git reset HEAD~1과 같은 명령이에요. 대기실은 비우고 고친 내용은 파일에 남겨요. 파일을 더 고친 뒤 add부터 다시 하고 싶을 때 써요.")
 
 o = scene("r4-hard", EBR, "--hard: 변경까지 지워요", [("$", "git reset --hard HEAD~1"), ("o", f"HEAD is now at {M} Merge branch '{DU}'"), ("$", "git status"), ("g", "nothing to commit, working tree clean")],
           "oops 줄이 파일에서도 사라졌어요. 이 변경은 다른 곳에 남아 있지 않아요.", eyebrow_color="#A33131")
 o += graph(nx_gone, ex, [("main", M, "main"), (DU, F, "orange")], head="main", off=3)
 o += zones(None)
-write("r4-hard", o, f"세 칸 모두 {X} 전 모습으로 돌아갔어요. 일반 커밋은 이 변경을 가진 브랜치가 따로 없어서 --hard로 지우면 파일에서 되찾기 어려워요. 02에서 본 git reflog로 해시를 찾는 방법만 남아요. 작업 폴더에 커밋하지 않은 다른 변경이 있었다면 그것도 같이 사라져요. 그래서 --hard 앞에는 git status를 봐요. git status 출력의 On branch main 줄은 뺐어요.")
+write("r4-hard", o, f"세 칸 모두 {X} 전 모습으로 돌아갔어요. 일반 커밋은 이 변경을 가진 브랜치가 따로 없어서 --hard로 지우면 파일에서 되찾기 어려워요. 2강에서 본 git reflog로 해시를 찾는 방법만 남아요. 작업 폴더에 커밋하지 않은 다른 변경이 있었다면 그것도 같이 사라져요. 그래서 --hard 앞에는 git status를 봐요. git status 출력의 On branch main 줄은 뺐어요.")
 
 o = scene("u1-oops", EBU, "이번엔 merge 커밋을 되돌려요", [("$", "git log --oneline"), ("o", f"{M} (HEAD -> main) Merge branch '{DU}'"),
           ("o", f"{G} feat: 반가움 인사 추가"), ("o", f"{F} ({DU}) docs: README에 로그인 안내 추가")],
           "merge 커밋도 같은 명령으로 한 칸 뒤로 가요.", eyebrow_color=UC)
 o += graph(nu, eu, [("main", M, "main"), (DU, F, "orange")], head="main", off=3)
 o += zones(0, CHG)
-write("u1-oops", o, f"케이스 1을 --hard로 끝내서 다시 merge 직후 모습이에요. 아직 push하지 않았으니 merge 커밋 {M}은 내 저장소에만 있어요. 오른쪽 세 칸은 02에서 본 작업 폴더, 대기실, 내 저장소예요. merge로 들어온 README.md의 로그인 안내 줄이 지금 어느 칸에 있는지 봐요. 다음 세 장은 모두 이 상태에서 옵션만 바꿔 실행한 결과예요. log 출력 아래쪽 줄은 뺐어요.")
+write("u1-oops", o, f"케이스 1을 --hard로 끝내서 다시 merge 직후 모습이에요. 아직 push하지 않았으니 merge 커밋 {M}은 내 저장소에만 있어요. 오른쪽 세 칸은 2강에서 본 작업 폴더, 대기실, 내 저장소예요. merge로 들어온 README.md의 로그인 안내 줄이 지금 어느 칸에 있는지 봐요. 다음 세 장은 모두 이 상태에서 옵션만 바꿔 실행한 결과예요. log 출력 아래쪽 줄은 뺐어요.")
 
 o = scene("u2-soft", EBU, "--soft: 변경이 대기실에 남아요", [("$", "git reset --soft HEAD~1"), ("$", "git status"), ("g", "Changes to be committed:"), ("g", "\tmodified:   README.md")],
           "main은 merge 전 커밋으로 돌아가고, 합쳐 온 변경은 대기실에 있어요.", eyebrow_color=UC)
@@ -481,7 +481,7 @@ o = scene("u3-mixed", EBU, "--mixed (기본값): 변경이 작업 폴더에 남�
           "옵션을 안 쓰면 --mixed예요. 고친 내용은 파일에 그대로 있어요.", eyebrow_color=UC)
 o += graph(nu_gone, eu, [("main", G, "main"), (DU, F, "orange")], head="main", off=3)
 o += zones(2, CHG)
-write("u3-mixed", o, "02 되돌리기 파트에서 쓴 git reset HEAD~1과 같은 명령이에요. main은 똑같이 한 칸 돌아가고, 대기실은 비워요. README.md는 Modified 상태로 작업 폴더에 남아요. 다시 담으려면 git add부터 해요.")
+write("u3-mixed", o, "2강 되돌리기 파트에서 쓴 git reset HEAD~1과 같은 명령이에요. main은 똑같이 한 칸 돌아가고, 대기실은 비워요. README.md는 Modified 상태로 작업 폴더에 남아요. 다시 담으려면 git add부터 해요.")
 
 o = scene("u4-hard", EBU, "--hard: 변경까지 지워요", [("$", "git reset --hard HEAD~1"), ("o", f"HEAD is now at {G} feat: 반가움 인사 추가"), ("$", "git status"), ("g", "nothing to commit, working tree clean")],
           "--hard는 커밋하지 않은 변경까지 지워요. 쓰기 전에 git status가 깨끗한지 봐요.", eyebrow_color="#A33131")
@@ -576,7 +576,7 @@ o = scene("p3-log", EB6, "GitHub 쪽 기록을 먼저 확인해요", [("$", "git
           ("o", f"{P} (origin/{FE}, {FE}) feat: 로그인 버튼 추가"), ("o", f"{RZ} (HEAD -> main) fix: 로그인 제목 충돌 해결")],
           "origin/main이 main보다 위에 있으면 pull할 차례예요.", eyebrow_color=PUR)
 o += graph(n18, e18, [("main", RZ, "main"), ("origin/main", Q, "origin"), (FE, P, "orange"), ("origin/feature/login-button", P, "origin")], head="main", off=5)
-write("p3-log", o, "02에서 배운 비교 방법 그대로예요. git log --oneline origin/main은 GitHub 쪽 main 기록을 보여 줘요. 내 main(HEAD -> main)이 아래에 있으니 받아 올 커밋이 있다는 뜻이에요. 출력 아래쪽 줄은 뺐어요.")
+write("p3-log", o, "2강에서 배운 비교 방법 그대로예요. git log --oneline origin/main은 GitHub 쪽 main 기록을 보여 줘요. 내 main(HEAD -> main)이 아래에 있으니 받아 올 커밋이 있다는 뜻이에요. 출력 아래쪽 줄은 뺐어요.")
 
 n19 = dict(n18); n19[Q] = (10, "main", "main", "merge")
 o = scene("p3-pull", EB6, "pull로 내 main을 맞춰요", [("$", "git pull origin main"), ("o", f"Updating {RZ}..{Q}"), ("g", "Fast-forward")],

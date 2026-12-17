@@ -128,7 +128,7 @@
         },
         {
           "id": "s2",
-          "q": "69의 `setTimeout(sayDone, 2000)`, 75의 `btn.addEventListener(\"click\", addOne)`, 89의 `<MenuList onAdd={handleAdd} />`의 공통점은 무엇인가요?",
+          "q": "자바스크립트 4강의 `setTimeout(sayDone, 2000)`, 자바스크립트 9강의 `btn.addEventListener(\"click\", addOne)`, 10강의 `<MenuList onAdd={handleAdd} />`의 공통점은 무엇인가요?",
           "choices": [
             "셋 다 함수를 넘길 때 괄호 없이 이름만 넘겨서, 나중에 필요할 때 받은 쪽이 불러요",
             "셋 다 React에서만 쓰는 문법이에요",

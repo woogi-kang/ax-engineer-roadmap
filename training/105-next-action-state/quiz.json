@@ -5,7 +5,7 @@
       "questions": [
         {
           "id": "w1",
-          "q": "104의 `/admin` 폼에 `required`와 `type=\"number\"`가 있는데도 서버 액션 안에서 값을 다시 검사해야 하는 까닭은 무엇인가요?",
+          "q": "11강의 `/admin` 폼에 `required`와 `type=\"number\"`가 있는데도 서버 액션 안에서 값을 다시 검사해야 하는 까닭은 무엇인가요?",
           "choices": [
             "Next.js 16은 HTML `required` 속성을 무시하기 때문이에요",
             "브라우저 검사는 영어로만 메시지를 보여 주기 때문이에요",
@@ -34,7 +34,7 @@
       "questions": [
         {
           "id": "m1",
-          "q": "`useActionState`에 넘기기 위해 104의 `createMenu(formData)`를 어떻게 고쳐야 하나요?",
+          "q": "`useActionState`에 넘기기 위해 11강의 `createMenu(formData)`를 어떻게 고쳐야 하나요?",
           "code": "export async function createMenu(\n  prevState: MenuFormState,\n  formData: FormData,\n): Promise<MenuFormState>",
           "choices": [
             "`formData` 하나만 받고 `void`를 돌려줘요",
@@ -175,10 +175,10 @@
       "questions": [
         {
           "id": "c1",
-          "q": "104 폼과 105 폼을 비교할 때 가장 중요한 차이는 무엇인가요?",
+          "q": "11강 폼과 12강 폼을 비교할 때 가장 중요한 차이는 무엇인가요?",
           "choices": [
-            "105에서는 `updateTag`를 더 이상 쓰지 않아요",
-            "105에서는 JS를 끄면 폼이 동작하지 않아요",
+            "12강에서는 `updateTag`를 더 이상 쓰지 않아요",
+            "12강에서는 JS를 끄면 폼이 동작하지 않아요",
             "값 검사가 브라우저 `required`에서 서버의 Zod `safeParse`로 옮겨 가 어떤 경로로 온 요청도 막을 수 있어요"
           ],
           "answer": 2,

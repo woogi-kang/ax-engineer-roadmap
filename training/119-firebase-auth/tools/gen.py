@@ -1,4 +1,4 @@
-"""Generates every slide of the deck "Firebase 3: Auth" (119) and slides/deck.json.
+"""Generates every slide of the deck "로그인 (Auth)" (Firebase 3강) and slides/deck.json.
 
 Story: 118 moved the menus to Firestore (Admin SDK on the server, rules that let the browser read menus only), and the
 cart still takes any name and shows every order on /orders. 119 adds Firebase Authentication: email/password and Google

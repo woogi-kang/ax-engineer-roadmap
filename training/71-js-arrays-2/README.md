@@ -1,12 +1,12 @@
-# 71 · JS 6: 배열 다루기 2 (자르기, 정렬, 합치기, 풀어 쓰기)
+# 자바스크립트 6강 · 배열 메서드
 
-> 70에서는 배열에 값을 넣고, 돌고, `map`과 `filter`로 새 배열을 만들었어요. 이번에는 배열의 일부를 잘라 내고, 줄을 세우고, 조건에 맞는 칸을 찾고, 값 하나로 합치고, 점 세 개와 구조 분해로 배열을 풀어서 써요. 파이썬의 슬라이싱(13), `sorted`(22), `sum`(13), `copy`(20)와 나란히 놓고 봐요. 실습은 66에서 만든 `~/js-basics` 폴더의 `main.js`를 이어서 고쳐요.
+> 5강에서는 배열에 값을 넣고, 돌고, `map`과 `filter`로 새 배열을 만들었어요. 이번에는 배열의 일부를 잘라 내고, 줄을 세우고, 조건에 맞는 칸을 찾고, 값 하나로 합치고, 점 세 개와 구조 분해로 배열을 풀어서 써요. 파이썬의 슬라이싱(파이썬 프로그래밍 2강), `sorted`(파이썬 프로그래밍 11강), `sum`(파이썬 프로그래밍 2강), `copy`(파이썬 프로그래밍 9강)와 나란히 놓고 봐요. 실습은 1강에서 만든 `~/js-basics` 폴더의 `main.js`를 이어서 고쳐요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/71-js-arrays-2/js-arrays-2-slides.html) · [PDF 받기](https://axroadmap.com/decks/71-js-arrays-2/js-arrays-2-slides.pdf) | [70 · JS 5: 배열과 객체로 값 묶어 쓰기](../70-js-arrays-objects) | [72 · JS 7: JSON으로 데이터 저장하고 주고받기](../72-js-json) |
+| [브라우저로 열기](https://axroadmap.com/decks/71-js-arrays-2/js-arrays-2-slides.html) · [PDF 받기](https://axroadmap.com/decks/71-js-arrays-2/js-arrays-2-slides.pdf) | [자바스크립트 5강 · 배열과 객체](../70-js-arrays-objects) | [자바스크립트 7강 · JSON 다루기](../72-js-json) |
 
 <!-- /curriculum:top -->
 
@@ -22,8 +22,8 @@
 
 ## 시작하기 전에
 
-- 66의 `~/js-basics` 폴더와 Node.js를 그대로 써요. VS Code에서 폴더를 열고 Terminal 메뉴의 New Terminal로 터미널을 연 뒤, `main.js`를 고쳐 저장하고 `node main.js`를 쳐요.
-- 70의 배열(`push`, `for...of`, `map`, `filter`)과 객체, 객체가 담긴 배열(장바구니)을 알고 있어야 해요. 69의 화살표 함수와 함수를 값으로 넘기기도 이어서 써요.
+- 1강의 `~/js-basics` 폴더와 Node.js를 그대로 써요. VS Code에서 폴더를 열고 Terminal 메뉴의 New Terminal로 터미널을 연 뒤, `main.js`를 고쳐 저장하고 `node main.js`를 쳐요.
+- 5강의 배열(`push`, `for...of`, `map`, `filter`)과 객체, 객체가 담긴 배열(장바구니)을 알고 있어야 해요. 4강의 화살표 함수와 함수를 값으로 넘기기도 이어서 써요.
 - 파이썬 비교는 13(슬라이싱, `sum`), 20(`copy`), 22(`sorted`, `key`)를 다시 봐요.
 
 ## 구성
@@ -204,6 +204,6 @@ node ../tools/export.js slides js-arrays-2-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 70 · JS 5: 배열과 객체로 값 묶어 쓰기](../70-js-arrays-objects) · [커리큘럼](../README.md) · [다음: 72 · JS 7: JSON으로 데이터 저장하고 주고받기 →](../72-js-json)
+[← 이전: 자바스크립트 5강 · 배열과 객체](../70-js-arrays-objects) · [커리큘럼](../README.md) · [다음: 자바스크립트 7강 · JSON 다루기 →](../72-js-json)
 
 <!-- /curriculum:nav -->

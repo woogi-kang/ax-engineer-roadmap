@@ -285,12 +285,12 @@ for line, c in [(PR4, W_), ("", W_), ("[p + 500 for p in prices]", CF), ("# [500
     cov.append(p(f"font-family:{MONO};font-size:30px;font-weight:700;line-height:1.45;color:{c};white-space:pre", e(line) if line else "&#160;"))
 cov.append('</div>')
 cov.append(shine(2, "cov-code"))
-W("cover", cov, "21에서 map과 filter로 한 일을 대괄호 안의 for 한 줄로 써요. 이 모양을 리스트 컴프리헨션이라고 불러요. lambda 없이 읽혀서 파이썬에서 가장 자주 보는 모양이에요. 딕셔너리와 집합도 같은 모양으로 만들고, 22의 sorted, max와 함께 써요.", ("intro", "들어가기"))
+W("cover", cov, "10강에서 map과 filter로 한 일을 대괄호 안의 for 한 줄로 써요. 이 모양을 리스트 컴프리헨션이라고 불러요. lambda 없이 읽혀서 파이썬에서 가장 자주 보는 모양이에요. 딕셔너리와 집합도 같은 모양으로 만들고, 11강의 sorted, max와 함께 써요.", ("intro", "들어가기"))
 ORDER.append("toc")
 
 # ---------- ready ----------
-o = [sec("ready")] + head("들어가기", "22에서 이어서 해요", JP)
-for i, (a_, b_) in enumerate([("리스트, 튜플, for, append, join", "13"), ("딕셔너리 items(), 집합", "15, 16"), ("if, 한 줄 if else", "17"), ("range()", "18"), ("lambda, map, filter, key=", "21, 22")]):
+o = [sec("ready")] + head("들어가기", "11강에서 이어서 해요", JP)
+for i, (a_, b_) in enumerate([("리스트, 튜플, for, append, join", "2강"), ("딕셔너리 items(), 집합", "4, 5강"), ("if, 한 줄 if else", "6강"), ("range()", "7강"), ("lambda, map, filter, key=", "10, 11강")]):
     o.append(f'<div data-build-in="rise order 1"{DELAY(i * 90)} style="position:absolute;left:96px;top:{220 + i * 120}px;width:800px;height:104px;display:flex;flex-direction:row;gap:24px;align-items:center;border-bottom:2px solid {LINE}">'
              + f'<x-icon name="CheckCircle" style="width:48px;height:48px;color:{GR}"></x-icon>'
              + p(f"flex:1;font-size:34px;font-weight:700;color:{INK}", e(a_))
@@ -303,7 +303,7 @@ steps_ = [p(f"font-size:32px;color:{INK}", "VS Code로 hello-uv 폴더 열기"),
 for i, inner in enumerate(steps_):
     o.append(f'<div data-build-in="rise order 2"{DELAY(90 + i * 90)} style="position:absolute;left:1000px;top:{342 + i * 120}px;width:824px;height:104px;display:flex;flex-direction:row;align-items:center;gap:18px">' + num(i + 1, JP) + inner + '</div>')
 o.append(caption("기억이 안 나면 왼쪽에 적힌 챕터를 먼저 다시 봐요.", 880, 3))
-W("ready", o, "12부터 쓰던 basics.ipynb에 이어서 적어요. 09에서 만든 hello-uv 폴더를 VS Code로 열고 노트북을 열어요. 13의 for와 append, 17의 if와 한 줄 if else, 18의 range를 대괄호 안에 넣어요. 21의 map, filter와 나란히 비교하고, 22의 sorted, max와 함께 써요. 슬라이드의 출력은 tools/demo.sh가 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요. 셀 번호는 파트마다 [1]부터 다시 셌어요.")
+W("ready", o, "1강부터 쓰던 basics.ipynb에 이어서 적어요. 터미널과 Git 9강에서 만든 hello-uv 폴더를 VS Code로 열고 노트북을 열어요. 2강의 for와 append, 6강의 if와 한 줄 if else, 7강의 range를 대괄호 안에 넣어요. 10강의 map, filter와 나란히 비교하고, 11강의 sorted, max와 함께 써요. 슬라이드의 출력은 tools/demo.sh가 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요. 셀 번호는 파트마다 [1]부터 다시 셌어요.")
 
 # ---------- part 1 ----------
 o = [sec("c-why")] + head(EB1, "for는 길고, map은 lambda까지 읽어야 해요", K1)
@@ -315,7 +315,7 @@ o.append(hl(96, T, FW, 1, 3, "mark", 1)); o.append(tag(TX, ly(T, 2), "세 줄을
 o.append(hl(96, T, FW, 5, 1, "skip", 2)); o.append(tag(TX, ly(T, 5), "괄호를 풀어 가며 읽어요", GRAY, 2))
 o.append(strip(96, 720, 1728, 170, [seg([("[", W_), ("p + 500", CV), (" ", W_), ("for p in prices", CF), ("]", W_)], 56)], rise(3), 60))
 o.append(p(f"position:absolute;left:1066px;top:776px;font-size:32px;font-weight:700;line-height:1.8;color:{W_};white-space:nowrap", "← 한 줄인데 for처럼 읽혀요", rise(3)))
-W("c-why", o, "for는 세 줄을 매번 적고, map은 lambda까지 풀어 읽어야 해요. 21의 장면으로 돌아가 모든 가격에 500원을 더해요. for와 append로 쓰면 읽기는 쉬운데 빈 리스트, for, append를 매번 적어요. map과 lambda로 쓰면 한 줄이지만 list 안의 map, map 안의 lambda를 차례로 풀어야 해요. 아래 줄처럼 대괄호 안에 for를 넣으면 한 줄로 쓰면서 for처럼 읽혀요. 이 모양이 리스트 컴프리헨션이에요." + NEWK + REAL, ("p1", "왜 필요한가"))
+W("c-why", o, "for는 세 줄을 매번 적고, map은 lambda까지 풀어 읽어야 해요. 10강의 장면으로 돌아가 모든 가격에 500원을 더해요. for와 append로 쓰면 읽기는 쉬운데 빈 리스트, for, append를 매번 적어요. map과 lambda로 쓰면 한 줄이지만 list 안의 map, map 안의 lambda를 차례로 풀어야 해요. 아래 줄처럼 대괄호 안에 for를 넣으면 한 줄로 쓰면서 for처럼 읽혀요. 이 모양이 리스트 컴프리헨션이에요." + NEWK + REAL, ("p1", "왜 필요한가"))
 
 o = [sec("c-big")] + head(EB1, "for의 세 조각을 대괄호 안으로 옮겨 적어요", K1)
 o.append(label(96, 206, "for로 쓰면", GRAY, 30))
@@ -337,7 +337,7 @@ W("c-big", o, "for 문의 세 조각을 대괄호 안으로 옮기면 컴프리�
 o = [sec("c-min")] + head(EB1, "가장 짧은 컴프리헨션: 값마다 10 더하기", K1)
 T = 210
 o += cell({"id": "c-min1", "lines": ["numbers = [1, 2, 3]", "print([x + 10 for x in numbers])"], "n": 2, "out": ["[11, 12, 13]"]}, 96, T, 1728, sel="c-min1")
-o.append(tag(tx(96, ["[11, 12, 13]"], out=True), oy(T, 2, 0), "21의 list(map(lambda x: x + 10, numbers))와 같아요", GRAY, 5, 28))
+o.append(tag(tx(96, ["[11, 12, 13]"], out=True), oy(T, 2, 0), "10강의 list(map(lambda x: x + 10, numbers))와 같아요", GRAY, 5, 28))
 BY, BW, BH = 540, 210, 190
 o.append(label(96, BY - 56, "numbers", GRAY, 30, "", True))
 o += boxes(["1", "2", "3"], 96, BY, BW, BH, GRAY, "#F1F0EC", True, 72, 20, ids=["cm-a", "cm-b", "cm-c"])
@@ -346,7 +346,7 @@ o.append(arrow(200, LV, fade(1), f"position:absolute;left:860px;top:{BY + 110}px
 o.append(label(1124, BY - 56, "새 리스트", K1, 30))
 o += boxes(["11", "12", "13"], 1124, BY, BW, BH, K1, K1BG, True, 72, 20, ids=["cm-x", "cm-y", "cm-z"], attrs=[fly(2, "cm-a"), fly(3, "cm-b"), fly(4, "cm-c")])
 o.append(caption("[넣을 값 for 이름 in 리스트]는 값마다 계산한 새 리스트예요.", 860, 5))
-W("c-min", o, "[x + 10 for x in numbers]는 numbers의 값마다 10을 더한 새 리스트예요. numbers에서 x를 하나씩 꺼내 x + 10을 계산하고, 그 값을 모아요. 그림처럼 1은 11, 2는 12, 3은 13이 돼요. 결과는 21의 list(map(lambda x: x + 10, numbers))와 같아요. list와 lambda가 없어서 소리 내어 읽는 순서와 거의 같아요." + REAL)
+W("c-min", o, "[x + 10 for x in numbers]는 numbers의 값마다 10을 더한 새 리스트예요. numbers에서 x를 하나씩 꺼내 x + 10을 계산하고, 그 값을 모아요. 그림처럼 1은 11, 2는 12, 3은 13이 돼요. 결과는 10강의 list(map(lambda x: x + 10, numbers))와 같아요. list와 lambda가 없어서 소리 내어 읽는 순서와 거의 같아요." + REAL)
 
 # ---------- part 2 ----------
 o = [sec("b-three")] + head(EB2, "같은 일을 세 가지로 써요", K2)
@@ -356,7 +356,7 @@ B3 = [PR4, "up = []", "for p in prices:", "    up.append(p + 500)", "print(up)",
 o += cell({"id": "c-b1", "lines": B3, "n": 1, "out": ["[5000, 5500, 7000, 3500]"] * 3}, 96, T, FW, sel="c-b1")
 TX = 96 + FW + 30
 CB = (96 + 87, T, FW - 87, 10 + 7 * LH() + 8)   # the code box of the cell
-for k, (i, n, t, c) in enumerate([(1, 3, "13의 for, 네 줄", BL), (5, 1, "21의 map, lambda까지", GRAY), (6, 1, "컴프리헨션, 한 줄", GR)]):
+for k, (i, n, t, c) in enumerate([(1, 3, "2강의 for, 네 줄", BL), (5, 1, "10강의 map, lambda까지", GRAY), (6, 1, "컴프리헨션, 한 줄", GR)]):
     o.append(lspot(k + 1, *CB, T + 10 + i * LH(), n * LH(), bar=c))
     o.append(tag(TX, ly(T, i + (n - 1) / 2), t, c, k + 1))
 o.append(lspot_off(4))
@@ -384,8 +384,8 @@ T, FW = 200, 1180
 BF = ["big = []", "for p in prices:", "    if p >= 5000:", "        big.append(p)", "print(big)", "print(list(filter(lambda p: p >= 5000, prices)))", "print([p for p in prices if p >= 5000])"]
 o += cell({"id": "c-b2", "lines": BF, "n": 2, "out": ["[5000, 6500]"] * 3}, 96, T, FW, sel="c-b2")
 TX = 96 + FW + 30
-o.append(hl(96, T, FW, 0, 4, "mark", 1)); o.append(tag(TX, ly(T, 1.5), "17의 골라 담기", BL, 1))
-o.append(hl(96, T, FW, 5, 1, "skip", 2)); o.append(tag(TX, ly(T, 5), "21의 filter", GRAY, 2))
+o.append(hl(96, T, FW, 0, 4, "mark", 1)); o.append(tag(TX, ly(T, 1.5), "6강의 골라 담기", BL, 1))
+o.append(hl(96, T, FW, 5, 1, "skip", 2)); o.append(tag(TX, ly(T, 5), "10강의 filter", GRAY, 2))
 o.append(hl(96, T, FW, 6, 1, "run", 3)); o.append(tag(TX, ly(T, 6), "if를 뒤에 붙여요", GR, 3))
 FS, X0 = 46, 96 + 56
 cw = FS * 0.6
@@ -393,14 +393,14 @@ o.append(strip(96, 770, 1728, 150, [seg([("[", W_), ("p", CV), (" ", W_), ("for 
 o.append(underline(5, X0 + cw, X0 + 2 * cw, 878, CV, 6))
 o.append(underline(5, X0 + 19 * cw, X0 + 31 * cw, 878, CI, 6))
 o.append(p(f"position:absolute;left:{X0 + 33 * cw + 30:.0f}px;top:810px;font-size:30px;font-weight:700;line-height:1.45;color:{W_};white-space:nowrap", "← p는 그대로, 조건이 True인 p만 모여요", fade(5)))
-W("b-filter", o, "for 뒤에 if를 붙이면 조건이 True인 값만 골라 담아요. 17에서 for 안의 if로 골라 담던 일이고, 21에서는 filter로 썼어요. 이번에는 값을 바꾸지 않고 고르기만 해서 넣을 값 자리에 p를 그대로 적어요. p for p in이 같은 말을 되풀이하는 것 같지만, 앞의 p는 넣을 값이고 뒤의 p는 꺼낸 이름이에요. 세 방법 모두 [5000, 6500]이에요." + REAL)
+W("b-filter", o, "for 뒤에 if를 붙이면 조건이 True인 값만 골라 담아요. 6강에서 for 안의 if로 골라 담던 일이고, 10강에서는 filter로 썼어요. 이번에는 값을 바꾸지 않고 고르기만 해서 넣을 값 자리에 p를 그대로 적어요. p for p in이 같은 말을 되풀이하는 것 같지만, 앞의 p는 넣을 값이고 뒤의 p는 꺼낸 이름이에요. 세 방법 모두 [5000, 6500]이에요." + REAL)
 
 o = [sec("b-both")] + head(EB2, "고르고 바꾸기를 한 번에 해요", K2)
 T = 200
 CFS[0] = 28
 o += cell({"id": "c-b3", "lines": ["print([p * 9 // 10 for p in prices if p >= 5000])", "print(list(map(lambda p: p * 9 // 10, filter(lambda p: p >= 5000, prices))))"], "n": 3, "out": ["[4500, 5850]", "[4500, 5850]"]}, 96, T, 1728, sel="c-b3")
 o.append(hl(96, T, 1728, 0, 1, "run", 1, "컴프리헨션"))
-o.append(hl(96, T, 1728, 1, 1, "skip", 2, "21의 겹쳐 쓰기"))
+o.append(hl(96, T, 1728, 1, 1, "skip", 2, "10강의 겹쳐 쓰기"))
 CFS[0] = 30
 BX, BY, BW = 96, 470, 190
 o += boxes(["4500", "5000", "6500", "3000"], BX, BY, BW, 100, GRAY, "#F1F0EC", True, 34, 14, ids=["bb-0", "bb-1", "bb-2", "bb-3"], attrs=[fade(3)] * 4)
@@ -410,7 +410,7 @@ o.append(arrow(110, LV, fade(5), f"position:absolute;left:{BX + 4 * BW + 42 + 40
 o.append(label(BX + 4 * BW + 42 + 20, BY + 200, "p * 9 // 10", LV, 32, fade(5), True))
 o += boxes(["4500", "5850"], BX + 4 * BW + 42 + 190, BY + 240, 220, 100, LV, GRBG, True, 34, 18, attrs=[fly(5, "bk-1"), fly(6, "bk-2")])
 o.append(caption("if로 남은 값만 앞의 식으로 바꿔서 모아요.", 920, 6))
-W("b-both", o, "앞에 바꿀 식, 뒤에 고를 조건을 적으면 고르고 바꾸기가 한 번에 돼요. 21에서 5000원 이상만 골라 10% 할인할 때는 filter를 map 안에 넣어 괄호가 겹쳤어요. 그림처럼 if가 4500과 3000을 걸러 내고, 남은 5000과 6500만 9를 곱하고 10으로 몫 나누기해요. 결과는 같은데 한 줄이 훨씬 짧고 왼쪽부터 읽혀요." + REAL)
+W("b-both", o, "앞에 바꿀 식, 뒤에 고를 조건을 적으면 고르고 바꾸기가 한 번에 돼요. 10강에서 5000원 이상만 골라 10% 할인할 때는 filter를 map 안에 넣어 괄호가 겹쳤어요. 그림처럼 if가 4500과 3000을 걸러 내고, 남은 5000과 6500만 9를 곱하고 10으로 몫 나누기해요. 결과는 같은데 한 줄이 훨씬 짧고 왼쪽부터 읽혀요." + REAL)
 
 o = [sec("b-ifelse")] + head(EB2, "앞에 한 줄 if else를 넣으면 값을 바꿔 적어요", K2)
 T = 200
@@ -419,14 +419,14 @@ FS, X0 = 44, 96 + 56
 VAL = '"비쌈" if p >= 5000 else "보통"'
 o.append(strip(96, 350, 1728, 140, [seg([("[", W_), (VAL, CV), (" ", W_), ("for p in prices", CF), ("]", W_)], FS)], "", 56))
 o.append(underline(1, X0 + tw("[", FS), X0 + tw("[" + VAL, FS), 460, CV, 6))
-o.append(label(X0 + tw("[", FS), 512, "↑ 17의 한 줄 if else는 값 하나라 넣을 값 자리에 들어가요", LV, 28, fade(1)))
+o.append(label(X0 + tw("[", FS), 512, "↑ 6강의 한 줄 if else는 값 하나라 넣을 값 자리에 들어가요", LV, 28, fade(1)))
 rows_ = [("4500", "False", '"보통"'), ("5000", "True", '"비쌈"'), ("6500", "True", '"비쌈"'), ("3000", "False", '"보통"')]
 pr = plain_rows(96, 590, 1728, rows_, [360, 420, 900], 2, 80, ("p", "p >= 5000", "넣을 값"), 34, (0, 2), ids=["bi-0", "bi-1", "bi-2", "bi-3"])
 o += [x.replace("rise order 3", "rise order 2").replace("rise order 4", "rise order 2").replace("rise order 5", "rise order 2") for x in pr]
 o.append(spot(3, target="bi-0", pad=4, r="10"))
 o.append(spot(4, target="bi-1", pad=4, r="10"))
 o.append(spot_off(5))
-W("b-ifelse", o, "넣을 값 자리에 한 줄 if else를 넣으면 모든 값을 조건에 따라 바꿔 적어요. 17에서 배운 값1 if 조건 else 값2는 값 하나로 계산돼서 넣을 값 자리에 들어가요. 4500은 조건이 False라 보통, 5000은 True라 비쌈이 모여요. 고르지 않으니 개수는 네 개 그대로예요. 21에서 lambda에 한 줄 if else를 넣었던 것과 같은 이유예요." + REAL)
+W("b-ifelse", o, "넣을 값 자리에 한 줄 if else를 넣으면 모든 값을 조건에 따라 바꿔 적어요. 6강에서 배운 값1 if 조건 else 값2는 값 하나로 계산돼서 넣을 값 자리에 들어가요. 4500은 조건이 False라 보통, 5000은 True라 비쌈이 모여요. 고르지 않으니 개수는 네 개 그대로예요. 10강에서 lambda에 한 줄 if else를 넣었던 것과 같은 이유예요." + REAL)
 
 o = [sec("b-pos")] + head(EB2, "if가 뒤에 있으면 고르기, 앞에 있으면 바꾸기", K2)
 T = 206
@@ -450,7 +450,7 @@ CFS[0] = 36
 RS = ['names = ["latte", "tea", "coffee"]', "print([len(m) for m in names])", "print([m[0] for m in names])", "print([n * n for n in range(1, 6)])"]
 o += cell({"id": "c-r1", "lines": RS, "n": 1, "out": ["[5, 3, 6]", "['l', 't', 'c']", "[1, 4, 9, 16, 25]"]}, 96, T, 1040, sel="c-r1")
 TX = 96 + 1040 + 30
-for k, (t, pre, part) in enumerate([("함수도 불러요. 21의 map(len, names)", "print([", "len(m)"), ("13의 글자 꺼내기", "print([", "m[0]"), ("18의 range로 숫자 만들기", "print([n * n for n in ", "range(1, 6)")]):
+for k, (t, pre, part) in enumerate([("함수도 불러요. 10강의 map(len, names)", "print([", "len(m)"), ("2강의 글자 꺼내기", "print([", "m[0]"), ("7강의 range로 숫자 만들기", "print([n * n for n in ", "range(1, 6)")]):
     if k < 2:
         o.append(underline(k + 1, cx(96, pre), cx(96, pre + part), ly(T, k + 1) + LH() / 2 - 4, K3, 5))
     else:
@@ -458,7 +458,7 @@ for k, (t, pre, part) in enumerate([("함수도 불러요. 21의 map(len, names)
     o.append(tag(TX, ly(T, k + 1), t, K3 if k < 2 else OR, k + 1, 30))
 CFS[0] = 30
 o.append(caption("in 뒤에는 for로 돌 수 있는 것이면 다 와요.", 900, 4))
-W("r-str", o, "넣을 값에는 함수 호출도, in 뒤에는 range도 올 수 있어요. len(m)을 적으면 이름마다 길이를 모아요. 21의 map(len, names)와 같은 결과예요. m[0]은 13에서 배운 글자 꺼내기라서 첫 글자만 모여요. in 뒤에는 for에 쓰던 것이면 무엇이든 와요. 18의 range(1, 6)을 넣으면 1부터 5까지 제곱한 리스트가 돼요." + NEWK + REAL, ("p3", "여러 데이터에 쓰기"))
+W("r-str", o, "넣을 값에는 함수 호출도, in 뒤에는 range도 올 수 있어요. len(m)을 적으면 이름마다 길이를 모아요. 10강의 map(len, names)와 같은 결과예요. m[0]은 2강에서 배운 글자 꺼내기라서 첫 글자만 모여요. in 뒤에는 for에 쓰던 것이면 무엇이든 와요. 7강의 range(1, 6)을 넣으면 1부터 5까지 제곱한 리스트가 돼요." + NEWK + REAL, ("p3", "여러 데이터에 쓰기"))
 
 o = [sec("r-tuple")] + head(EB3, "튜플 리스트는 꺼내 담기로 이름을 붙여요", K3)
 T = 200
@@ -475,9 +475,9 @@ NAMES = [("name", GRAY, "#F1F0EC"), ("menu_name", K3, K3BG), ("qty", OR, K2BG)]
 o.append(f'<div style="position:absolute;left:96px;top:{CY}px;display:flex;flex-direction:row;gap:14px">' + "".join(chip(t, c, b, 48, f' id="rt-{i}"') for i, (t, c, b) in enumerate(TUP)) + '</div>')
 o.append(arrow(100, K3, fade(3), f"position:absolute;left:{96 + 760}px;top:{CY + 28}px"))
 o.append(f'<div style="position:absolute;left:1000px;top:{CY}px;display:flex;flex-direction:row;gap:14px">' + "".join(chip(t, c, b, 48, fly(3 + (i > 0) + (i > 1), f"rt-{i}")) for i, (t, c, b) in enumerate(NAMES)) + '</div>')
-o.append(label(1000, CY + 110, "13의 for name, menu_name, qty in과 같아요", K3, 30, fade(5)))
+o.append(label(1000, CY + 110, "2강의 for name, menu_name, qty in과 같아요", K3, 30, fade(5)))
 o.append(caption("qty >= 2처럼 조건도 이름으로 읽혀요.", 900, 6))
-W("r-tuple", o, "튜플 리스트는 for에 이름 세 개를 적어 꺼내 담아요. o[0]처럼 번호로 꺼내도 되지만, 13에서 for name, menu_name, qty in orders:로 꺼내 담았던 것처럼 컴프리헨션의 for에도 이름을 붙일 수 있어요. 그러면 qty >= 2처럼 조건을 이름으로 읽어요. 2잔 이상인 주문만 골라 메뉴 이름만 모았어요. 21에서는 filter와 map 두 번이 필요했던 일이에요." + REAL)
+W("r-tuple", o, "튜플 리스트는 for에 이름 세 개를 적어 꺼내 담아요. o[0]처럼 번호로 꺼내도 되지만, 2강에서 for name, menu_name, qty in orders:로 꺼내 담았던 것처럼 컴프리헨션의 for에도 이름을 붙일 수 있어요. 그러면 qty >= 2처럼 조건을 이름으로 읽어요. 2잔 이상인 주문만 골라 메뉴 이름만 모았어요. 10강에서는 filter와 map 두 번이 필요했던 일이에요." + REAL)
 
 o = [sec("r-dict")] + head(EB3, "중괄호와 키: 값으로 딕셔너리도 만들어요", K3)
 T = 200
@@ -495,7 +495,7 @@ o.append(strip(96, 660, 1728, 150, [seg([("{", W_), ("m", CK), (": ", W_), ("p *
 o.append(underline(5, X0 + cw, X0 + 16 * cw, 770, CK, 6))
 o.append(p(f"position:absolute;left:{X0 + 42 * cw + 40:.0f}px;top:713px;font-size:30px;font-weight:700;line-height:1.45;color:{W_};white-space:nowrap", "← 키: 값을 앞에 적어요", fade(5)))
 o.append(caption("{키: 값 for ...}는 딕셔너리, [값 for ...]는 리스트예요.", 880, 6))
-W("r-dict", o, "중괄호 안 넣을 값 자리에 키: 값을 적으면 딕셔너리가 만들어져요. 딕셔너리 컴프리헨션이라고 해요. 15의 items()로 메뉴 이름 m과 가격 p를 꺼내고, 키는 m 그대로, 값은 10% 올린 가격으로 적었어요. if를 붙이면 재고가 있는 메뉴만 남긴 딕셔너리가 돼요. 21의 filter는 키만 남겼는데, 이번에는 재고 숫자까지 같이 남아요. 키만 필요하면 마지막 줄처럼 리스트로 만들어요." + REAL)
+W("r-dict", o, "중괄호 안 넣을 값 자리에 키: 값을 적으면 딕셔너리가 만들어져요. 딕셔너리 컴프리헨션이라고 해요. 4강의 items()로 메뉴 이름 m과 가격 p를 꺼내고, 키는 m 그대로, 값은 10% 올린 가격으로 적었어요. if를 붙이면 재고가 있는 메뉴만 남긴 딕셔너리가 돼요. 10강의 filter는 키만 남겼는데, 이번에는 재고 숫자까지 같이 남아요. 키만 필요하면 마지막 줄처럼 리스트로 만들어요." + REAL)
 
 o = [sec("r-set")] + head(EB3, "중괄호에 값만 적으면 집합이 돼요", K3)
 T = 200
@@ -513,7 +513,7 @@ o.append(box(2, 96 + 3 * (BW + 14) - 10, BY - 10, BW + 20, 130, RED, 5, 18))
 o.append(shake(2, "rs-3"))
 o.append(label(96 + 3 * (BW + 14) - 10, BY + 140, "↑ kim은 이미 있어서 빠져요", RED, 28, fade(2)))
 o.append(caption("집합을 찍는 순서는 실행할 때마다 달라질 수 있어요.", 900, 3))
-W("r-set", o, "중괄호 안에 키: 값 대신 값 하나만 적으면 집합이 만들어져요. 주문 기록에서 손님 이름만 모았어요. kim이 두 번 주문했지만 16의 집합 규칙대로 한 번만 남아서 3명이에요. 집합을 그대로 찍으면 순서가 실행할 때마다 다를 수 있어서 22의 sorted로 줄 세워 찍었어요. 괄호 모양으로 무엇을 만드는지 구분해요. 대괄호는 리스트, 값만 든 중괄호는 집합, 키: 값이 든 중괄호는 딕셔너리예요. orders는 앞 셀에서 만들었어요." + REAL)
+W("r-set", o, "중괄호 안에 키: 값 대신 값 하나만 적으면 집합이 만들어져요. 주문 기록에서 손님 이름만 모았어요. kim이 두 번 주문했지만 5강의 집합 규칙대로 한 번만 남아서 3명이에요. 집합을 그대로 찍으면 순서가 실행할 때마다 다를 수 있어서 11강의 sorted로 줄 세워 찍었어요. 괄호 모양으로 무엇을 만드는지 구분해요. 대괄호는 리스트, 값만 든 중괄호는 집합, 키: 값이 든 중괄호는 딕셔너리예요. orders는 앞 셀에서 만들었어요." + REAL)
 
 # ---------- part 4 ----------
 o = [sec("w-sum")] + head(EB4, "sum, max에 바로 넘겨요", K4)
@@ -527,7 +527,7 @@ o.append(spot(1, 96 + 80, ly(T, 2) - LH() / 2 - 2, 1180, LH() + 4, pad=2, dim=0.
 o.append(spot(2, 96 + 80, ly(T, 3) - LH() / 2 - 2, 1180, LH() + 4, pad=2, dim=0.5))
 o.append(spot_off(3))
 QY = 640
-o.append(label(96, QY, "19의 calc_total에서는 세 줄", GRAY, 28, fade(3)))
+o.append(label(96, QY, "8강의 calc_total에서는 세 줄", GRAY, 28, fade(3)))
 QS = f"position:absolute;left:96px;top:{QY + 52}px;font-family:{MONO};font-size:30px;font-weight:700;line-height:1.5;color:{GRAY};white-space:pre"
 o.append(p(QS, e("total = 0\nfor m in cart:\n    total += menu[m]"), fade(3)))
 # a copy of the three lines that only the player shows: its tokens travel into the strip on click 4
@@ -536,15 +536,15 @@ o.append(arrow(90, K4, fade(4), f"position:absolute;left:700px;top:{QY + 112}px"
 o.append(strip(830, QY + 40, 994, 150, [p(f"font-family:{MONO};font-size:44px;font-weight:700;line-height:1.5;color:{W_};white-space:pre",
                                           "sum([" + tok("v", "menu[m]", f"color:{CV}") + " " + tok("f", "for m in cart", f"color:{CF}") + "])")], MORPH(4, "ws-a"), 48))
 o.append(caption("계산할 값만 리스트로 모아 sum, max, len에 넘겨요.", 920, 5))
-W("w-sum", o, "컴프리헨션이 만든 리스트는 sum, max에 바로 넘길 수 있어요. 장바구니 cart의 메뉴마다 menu[m]으로 가격을 꺼내 리스트를 만들고, sum이 더해요. 19에서 calc_total 안에 적었던 세 줄이 한 줄이 됐어요. 메뉴 이름 길이를 모아 max에 넘기면 가장 긴 이름의 길이 6이 나와요." + NEWK + REAL, ("p4", "함수와 함께 쓰기"))
+W("w-sum", o, "컴프리헨션이 만든 리스트는 sum, max에 바로 넘길 수 있어요. 장바구니 cart의 메뉴마다 menu[m]으로 가격을 꺼내 리스트를 만들고, sum이 더해요. 8강에서 calc_total 안에 적었던 세 줄이 한 줄이 됐어요. 메뉴 이름 길이를 모아 max에 넘기면 가장 긴 이름의 길이 6이 나와요." + NEWK + REAL, ("p4", "함수와 함께 쓰기"))
 
-o = [sec("w-sorted")] + head(EB4, "고른 다음 22의 sorted, min으로 이어요", K4)
+o = [sec("w-sorted")] + head(EB4, "고른 다음 11강의 sorted, min으로 이어요", K4)
 T, FW = 200, 1180
 WSO = ['stock = {"coffee": 3, "latte": 0, "cake": 2, "tea": 5}', "ok = [m for m in menu if stock[m] > 0]", "print(ok)", "print(sorted(ok, key=menu.get))", "print(min(ok, key=menu.get))"]
 o += cell({"id": "c-w2", "lines": WSO, "n": 2, "out": ["['coffee', 'cake', 'tea']", "['tea', 'coffee', 'cake']", "tea"]}, 96, T, FW, sel="c-w2")
 TX = 96 + FW + 30
 o.append(hl(96, T, FW, 1, 1, "mark", 1)); o.append(tag(TX, ly(T, 1), "품절 아닌 메뉴만 골라요", BL, 1))
-o.append(hl(96, T, FW, 3, 2, "run", 2)); o.append(tag(TX, ly(T, 3.5), "22의 key로 가격순", GR, 2))
+o.append(hl(96, T, FW, 3, 2, "run", 2)); o.append(tag(TX, ly(T, 3.5), "11강의 key로 가격순", GR, 2))
 CY, CW = 760, 250
 OKS = [("coffee", "4500"), ("cake", "6500"), ("tea", "4000")]
 for i, (m, pr_) in enumerate(OKS):
@@ -559,7 +559,7 @@ for j, (m, src, pr_) in enumerate(SO):
     o.append(p(f"position:absolute;left:{SX + j * CW}px;top:{CY + 84}px;width:{CW - 30}px;text-align:center;font-family:{MONO};font-size:28px;font-weight:700;color:{GRAY}", pr_, fade(3)))
 o.append(label(SX, CY - 50, "sorted(ok, key=menu.get)", K2, 28, fade(3), True))
 o.append(label(SX, CY + 136, "↑ 가장 싼 tea가 min이에요", K2, 28, fade(4)))
-W("w-sorted", o, "고르기는 컴프리헨션에, 줄 세우기와 하나 고르기는 sorted, min에 맡겨요. 재고가 있는 메뉴만 골라 ok에 담았어요. 그다음 22에서 배운 sorted와 key=menu.get으로 가격순으로 줄 세웠어요. 그림처럼 4000원인 tea가 맨 앞으로 와요. min에 같은 key를 주면 주문 가능한 메뉴 중 가장 싼 tea가 나와요. 일을 나눠 맡기면 줄마다 짧아져요. menu는 앞 셀에서 만들었어요." + REAL)
+W("w-sorted", o, "고르기는 컴프리헨션에, 줄 세우기와 하나 고르기는 sorted, min에 맡겨요. 재고가 있는 메뉴만 골라 ok에 담았어요. 그다음 11강에서 배운 sorted와 key=menu.get으로 가격순으로 줄 세웠어요. 그림처럼 4000원인 tea가 맨 앞으로 와요. min에 같은 key를 주면 주문 가능한 메뉴 중 가장 싼 tea가 나와요. 일을 나눠 맡기면 줄마다 짧아져요. menu는 앞 셀에서 만들었어요." + REAL)
 
 o = [sec("w-when")] + head(EB4, "이럴 땐 for가 더 읽기 쉬워요", K4)
 rows_ = [("새 리스트 하나를 만들 때", "컴프리헨션"), ("print로 찍기만 할 때", "for"), ("한 번에 여러 줄을 할 때", "for"), ("break로 멈춰야 할 때", "for"), ("조건이 두 개를 넘을 때", "for나 def")]
@@ -577,7 +577,7 @@ o.append(zoom(4, 1160, 320, 684, 440, 30))
 o.append(zoom_off(5))
 CFS[0] = 30
 o.append(caption("한 줄이 길어지면 for로 풀어 써요.", 950, 5))
-W("w-when", o, "컴프리헨션은 새 리스트 하나를 만들 때만 써요. print로 찍기만 하거나, 합계를 쌓으면서 재고도 줄이는 것처럼 한 번에 여러 줄을 할 때는 for가 맞아요. 18의 break로 중간에 멈춰야 할 때도 for예요. 조건이 두 개를 넘으면 if, elif로 나눠 쓰는 편이 읽기 쉬워요. 오른쪽은 참고로 보여 드리는 겹친 컴프리헨션이에요. 14의 2차원 리스트를 한 줄로 펼쳐요. 앞에 적은 for가 바깥 반복이에요. 따라 치지 않아도 되고, 남의 코드에서 만나면 읽을 수 있게만 봐 두세요. 대괄호 안에서는 줄을 나눠 적어도 돼요." + REAL)
+W("w-when", o, "컴프리헨션은 새 리스트 하나를 만들 때만 써요. print로 찍기만 하거나, 합계를 쌓으면서 재고도 줄이는 것처럼 한 번에 여러 줄을 할 때는 for가 맞아요. 7강의 break로 중간에 멈춰야 할 때도 for예요. 조건이 두 개를 넘으면 if, elif로 나눠 쓰는 편이 읽기 쉬워요. 오른쪽은 참고로 보여 드리는 겹친 컴프리헨션이에요. 3강의 2차원 리스트를 한 줄로 펼쳐요. 앞에 적은 for가 바깥 반복이에요. 따라 치지 않아도 되고, 남의 코드에서 만나면 읽을 수 있게만 봐 두세요. 대괄호 안에서는 줄을 나눠 적어도 돼요." + REAL)
 
 # ---------- part 5 ----------
 o = [sec("t-else")] + head(EB5, "뒤의 if에 else를 붙이면 SyntaxError가 나요", K5)
@@ -607,7 +607,7 @@ CFS[0] = 30
 o.append(reading(96, 590, "읽는 법: 컴프리헨션은 값을 모으는 곳이에요. 찍기만 할 때는 for를 써요.", RED, 3))
 o.append(fix(96, 690, '[print(m) for m in ["latte", "tea"]]', 'for m in ["latte", "tea"]:\n    print(m)', 4, 30))
 o.append(caption("셀 마지막 줄이라 [None, None]이 결과로 보였어요.", 920, 5))
-W("t-print", o, "대괄호 안에 print를 넣으면 찍히기는 하지만 None 리스트가 생겨요. latte와 tea는 찍혀요. 그런데 셀 마지막 줄이라 결과로 [None, None]도 보여요. print는 찍고 나서 None을 돌려주고, 컴프리헨션이 그 None을 모았어요. 19에서 print와 return을 비교할 때 본 None이에요. 찍기만 할 때는 for를 써요." + REAL)
+W("t-print", o, "대괄호 안에 print를 넣으면 찍히기는 하지만 None 리스트가 생겨요. latte와 tea는 찍혀요. 그런데 셀 마지막 줄이라 결과로 [None, None]도 보여요. print는 찍고 나서 None을 돌려주고, 컴프리헨션이 그 None을 모았어요. 8강에서 print와 return을 비교할 때 본 None이에요. 찍기만 할 때는 for를 써요." + REAL)
 
 o = [sec("t-paren")] + head(EB5, "소괄호로 감싸면 리스트가 아니에요", K5)
 T = 206
@@ -619,10 +619,10 @@ o.append(underline(1, cx(96, "", True), cx(96, GEN, True), oy(T, 3, 0) + LH() / 
 o.append(tag(tx(96, [GEN], 40, True), oy(T, 3, 0), "튜플이 아니에요", RED, 1))
 o.append(tag(tx(96, ["[5000, 5500, 7000, 3500]"], 40, True), oy(T, 3, 1), "list로 감싸야 보여요", GRAY, 2))
 CFS[0] = 30
-o.append(reading(96, 580, "읽는 법: 소괄호는 달라고 하면 값을 하나씩 꺼내 주는 묶음이에요. 21의 map object와 비슷해요.", RED, 3, 30))
+o.append(reading(96, 580, "읽는 법: 소괄호는 달라고 하면 값을 하나씩 꺼내 주는 묶음이에요. 10강의 map object와 비슷해요.", RED, 3, 30))
 o.append(fix(96, 700, "(p + 500 for p in prices)", "[p + 500 for p in prices]", 4, 38))
 o.append(caption("0x 뒤 숫자는 메모리 위치라서 화면마다 달라요.", 920, 5))
-W("t-paren", o, "컴프리헨션을 소괄호로 감싸면 리스트도 튜플도 아니에요. 찍어 보면 generator object가 나와요. 21의 map object처럼 달라고 하면 값을 하나씩 꺼내 주는 묶음이에요. list로 감싸야 결과가 보여요. 이번 챕터에서는 이 묶음을 따로 다루지 않아요. 리스트가 필요하면 대괄호로 써요. 0x 뒤 숫자는 메모리 위치라서 화면마다 달라요." + REAL)
+W("t-paren", o, "컴프리헨션을 소괄호로 감싸면 리스트도 튜플도 아니에요. 찍어 보면 generator object가 나와요. 10강의 map object처럼 달라고 하면 값을 하나씩 꺼내 주는 묶음이에요. list로 감싸야 결과가 보여요. 이번 챕터에서는 이 묶음을 따로 다루지 않아요. 리스트가 필요하면 대괄호로 써요. 0x 뒤 숫자는 메모리 위치라서 화면마다 달라요." + REAL)
 
 o = [sec("t-name")] + head(EB5, "앞과 뒤의 이름이 다르면 NameError가 나요", K5)
 T = 206
@@ -653,10 +653,10 @@ o.append(hl(96, T, FW, 2, 1, "mark", 1)); o.append(tag(TX, ly(T, 2), "메뉴마�
 o.append(hl(96, T, FW, 4, 1, "run", 2)); o.append(tag(TX, ly(T, 4), "합계는 가격 리스트를 sum", GR, 2))
 RW = tw("coffee  4,500원")
 o.append(box(3, cx(96, "", True) - 16, oy(T, 5, 0) - LH() / 2 - 6, RW + 32, oy(T, 5, 3) - oy(T, 5, 0) + LH() + 12, K6, 5, 12))
-o.append(tag(cx(96, "", True) + RW + 60, oy(T, 5, 1.5), "13의 칸 맞추기 f-string도 넣을 값이에요", K6, 3))
+o.append(tag(cx(96, "", True) + RW + 60, oy(T, 5, 1.5), "2강의 칸 맞추기 f-string도 넣을 값이에요", K6, 3))
 CFS[0] = 30
-o.append(caption("21에서 def와 map으로 한 일을 한 줄로 했어요.", 920, 4))
-W("x-receipt", o, "메뉴마다 영수증 한 줄을 컴프리헨션으로 만들어 join으로 이어 찍어요. 13의 칸 맞추기를 쓴 f-string도 값이라 넣을 값 자리에 쓸 수 있어요. 줄바꿈으로 join해서 한 번에 찍고, 합계는 4파트처럼 가격 리스트를 sum에 넘겼어요. 21에서는 줄 만드는 일을 def로 만들어 map에 넘겼는데, 컴프리헨션으로는 한 줄이에요." + NEWK + REAL, ("p6", "실습"))
+o.append(caption("10강에서 def와 map으로 한 일을 한 줄로 했어요.", 920, 4))
+W("x-receipt", o, "메뉴마다 영수증 한 줄을 컴프리헨션으로 만들어 join으로 이어 찍어요. 2강의 칸 맞추기를 쓴 f-string도 값이라 넣을 값 자리에 쓸 수 있어요. 줄바꿈으로 join해서 한 번에 찍고, 합계는 4파트처럼 가격 리스트를 sum에 넘겼어요. 10강에서는 줄 만드는 일을 def로 만들어 map에 넘겼는데, 컴프리헨션으로는 한 줄이에요." + NEWK + REAL, ("p6", "실습"))
 
 o = [sec("x-stock")] + head(EB6, "품절 목록과 주문 가능 메뉴판을 만들어요", K6)
 T, FW = 200, 1340
@@ -674,7 +674,7 @@ o.append(arrow(100, K6, fade(4), f"position:absolute;left:{96 + 4 * 212 + 30}px;
 o.append(label(1100, LY_ - 50, "board", K6, 28, fade(4), True))
 o.append(lockers([("coffee", "4950"), ("cake", "7150")], 1100, LY_, 230, 160, K6, K6BG, rise(4), 36, 24, 12))
 o.append(label(1100, LY_ + 180, "↑ 재고 있는 것만, 10% 올려서", K6, 28, fade(4)))
-W("x-stock", o, "재고 데이터로 품절 목록과 새 메뉴판을 만들어요. 품절 메뉴는 재고가 0인 키만 골라 리스트로 만들고, 13의 join으로 쉼표를 넣어 이어 찍었어요. 새 메뉴판은 재고가 있는 메뉴만 골라 10% 올린 가격을 담은 딕셔너리예요. 키: 값 자리에 바꿀 식을, 뒤에 고를 조건을 적었어요. 2파트의 고르고 바꾸기를 딕셔너리로 한 거예요." + REAL)
+W("x-stock", o, "재고 데이터로 품절 목록과 새 메뉴판을 만들어요. 품절 메뉴는 재고가 0인 키만 골라 리스트로 만들고, 2강의 join으로 쉼표를 넣어 이어 찍었어요. 새 메뉴판은 재고가 있는 메뉴만 골라 10% 올린 가격을 담은 딕셔너리예요. 키: 값 자리에 바꿀 식을, 뒤에 고를 조건을 적었어요. 2파트의 고르고 바꾸기를 딕셔너리로 한 거예요." + REAL)
 
 o = [sec("x-grades")] + head(EB6, "성적표에서 합격자, 결과표, 평균, 1등을 뽑아요", K6)
 T = 200
@@ -683,13 +683,13 @@ CFS[0] = 28
 FW = 1260
 o += cell({"id": "c-x3", "lines": GR_, "n": 3, "out": ["['kim', 'park']", "['합격', '합격', '합격', '재시험']", "78.5", "kim"]}, 96, T, FW, sel="c-x3")
 TX = 96 + FW + 30
-for k, t in enumerate(["뒤의 if: 80점 이상 고르기", "앞의 if else: 모두에게", "점수만 모아 평균", "22의 key로 1등"]):
+for k, t in enumerate(["뒤의 if: 80점 이상 고르기", "앞의 if else: 모두에게", "점수만 모아 평균", "11강의 key로 1등"]):
     o.append(run(k + 1, 96 + 89, T + 10 + (k + 1) * LH(), FW - 93, LH()))
     o.append(tag(TX, ly(T, k + 1), t, GR, k + 1, 28))
 o.append(run_off(5))
 CFS[0] = 30
 o.append(caption("고르기, 바꾸기, 함수와 함께 쓰기를 한 셀에서 다 썼어요.", 860, 5))
-W("x-grades", o, "14의 성적 2차원 리스트에서 고르기, 바꾸기, 평균, 1등을 한 셀로 뽑아요. 안쪽 리스트 두 칸을 name, score로 꺼내 담아요. 80점 이상은 뒤에 if를 붙여 골랐어요. 합격과 재시험은 앞에 한 줄 if else를 넣어 모두에게 붙였어요. 평균은 점수만 모은 리스트를 sum에 넘기고 사람 수로 나눴어요. 1등은 22에서 배운 max와 key예요." + REAL)
+W("x-grades", o, "3강의 성적 2차원 리스트에서 고르기, 바꾸기, 평균, 1등을 한 셀로 뽑아요. 안쪽 리스트 두 칸을 name, score로 꺼내 담아요. 80점 이상은 뒤에 if를 붙여 골랐어요. 합격과 재시험은 앞에 한 줄 if else를 넣어 모두에게 붙였어요. 평균은 점수만 모은 리스트를 sum에 넘기고 사람 수로 나눴어요. 1등은 11강에서 배운 max와 key예요." + REAL)
 
 # ---------- wrap up ----------
 o = [sec("trouble")] + head("정리", "막히면 오류의 마지막 줄을 봐요", RED)
@@ -715,8 +715,8 @@ for i, (k, d, c) in enumerate(CH):
     x, y = 96 + (i // 4) * 884, 200 + (i % 4) * 150
     o.append(f'<div style="position:absolute;left:{x}px;top:{y}px;width:844px;height:130px;display:flex;flex-direction:column;justify-content:center;gap:6px;border-bottom:2px solid {LINE}">'
              + p(f"font-family:{MONO if k.isascii() else SANS};font-size:36px;font-weight:700;color:{c};white-space:pre", e(k)) + p(f"font-size:30px;color:{SUB}", e(d)) + '</div>')
-o.append(p(f"position:absolute;left:96px;top:840px;width:1728px;font-size:34px;font-weight:700;line-height:1.5;color:{INK}", "뒤의 if는 고르기, 앞의 if else는 바꾸기예요.<br>" + f'<span style="color:{GRAY}">다음: 24에서 클래스로 붕어빵 틀을 직접 만들어요.</span>'))
-W("cheatsheet", o, "대괄호 안에 넣을 값, for, if 순서로 적어요. 뒤의 if는 고르기, 앞의 if else는 바꾸기예요. 튜플은 꺼내 담기로 이름을 붙이고, 중괄호로 딕셔너리와 집합도 만들어요. 만든 리스트는 sum, max, sorted에 바로 넘겨요. 찍기만 하거나 여러 줄을 할 때는 for가 더 좋아요. 24에서는 클래스로 값과 할 일을 한 틀에 묶어요.")
+o.append(p(f"position:absolute;left:96px;top:840px;width:1728px;font-size:34px;font-weight:700;line-height:1.5;color:{INK}", "뒤의 if는 고르기, 앞의 if else는 바꾸기예요.<br>" + f'<span style="color:{GRAY}">다음: 13강에서 클래스로 붕어빵 틀을 직접 만들어요.</span>'))
+W("cheatsheet", o, "대괄호 안에 넣을 값, for, if 순서로 적어요. 뒤의 if는 고르기, 앞의 if else는 바꾸기예요. 튜플은 꺼내 담기로 이름을 붙이고, 중괄호로 딕셔너리와 집합도 만들어요. 만든 리스트는 sum, max, sorted에 바로 넘겨요. 찍기만 하거나 여러 줄을 할 때는 for가 더 좋아요. 13강에서는 클래스로 값과 할 일을 한 틀에 묶어요.")
 
 # ---------- toc ----------
 page = {sid: i + 1 for i, sid in enumerate(ORDER)}

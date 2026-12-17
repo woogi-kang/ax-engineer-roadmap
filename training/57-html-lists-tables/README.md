@@ -1,12 +1,12 @@
-# 57 · HTML 4: 목록과 표
+# HTML과 CSS 4강 · 목록과 표
 
-> 54에서 만든 프로필 페이지에 목록과 표를 넣어요. 할 줄 아는 것은 `ul`과 `li`로, 이번 주 시간표는 `table`, `tr`, `th`, `td`로 담아요. 브라우저 화면은 모두 실제 HTML 파일을 Chromium으로 열어 찍었고, 코드는 54에서 켠 Prettier로 저장한 모양이에요.
+> 1강에서 만든 프로필 페이지에 목록과 표를 넣어요. 할 줄 아는 것은 `ul`과 `li`로, 이번 주 시간표는 `table`, `tr`, `th`, `td`로 담아요. 브라우저 화면은 모두 실제 HTML 파일을 Chromium으로 열어 찍었고, 코드는 1강에서 켠 Prettier로 저장한 모양이에요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/57-html-lists-tables/html-lists-tables-slides.html) · [PDF 받기](https://axroadmap.com/decks/57-html-lists-tables/html-lists-tables-slides.pdf) | [56 · HTML 3: 링크와 이미지](../56-html-links-images) | [58 · HTML 5: 입력 폼](../58-html-forms) |
+| [브라우저로 열기](https://axroadmap.com/decks/57-html-lists-tables/html-lists-tables-slides.html) · [PDF 받기](https://axroadmap.com/decks/57-html-lists-tables/html-lists-tables-slides.pdf) | [HTML과 CSS 3강 · 링크와 이미지](../56-html-links-images) | [HTML과 CSS 5강 · 입력 폼](../58-html-forms) |
 
 <!-- /curriculum:top -->
 
@@ -24,13 +24,13 @@
 
 | 할 일 | 챕터 |
 | --- | :---: |
-| 파이썬 리스트 `[ ]`, 번호로 꺼내기 | 13 |
-| 2차원 리스트 `week[1][2]` | 14 |
-| psql에서 `SELECT`로 본 표 | 36 |
-| DataFrame | 45 |
-| `profile` 폴더, `index.html` 뼈대, Live Preview, Prettier, 개발자 도구(F12) | 54 |
-| 글자 태그(`strong` 등) | 55 |
-| 링크 `a href`와 `\|`로 나눈 메뉴 | 56 |
+| 파이썬 리스트 `[ ]`, 번호로 꺼내기 | 파이썬 프로그래밍 2강 |
+| 2차원 리스트 `week[1][2]` | 파이썬 프로그래밍 3강 |
+| psql에서 `SELECT`로 본 표 | SQL 1강 |
+| DataFrame | 데이터 분석 1강 |
+| `profile` 폴더, `index.html` 뼈대, Live Preview, Prettier, 개발자 도구(F12) | 1강 |
+| 글자 태그(`strong` 등) | 2강 |
+| 링크 `a href`와 `\|`로 나눈 메뉴 | 3강 |
 
 ## 구성
 
@@ -38,10 +38,10 @@
 | --- | :---: | --- |
 | 들어가기 | 3 | `profile` 폴더에 연습 파일 `practice.html` 만들기 |
 | 1 · 왜 필요한가 | 4~6 | `br`로 바꾼 줄, 띄어쓰기가 한 칸으로 줄어드는 시간표, 상자 안의 상자 그림 |
-| 2 · 목록 `ul`, `ol`, `li` | 7~15 | `ul`과 `li`, `ol`, 중간에 넣으면 밀리는 번호, `ul`과 `ol` 고르기, `start`와 `reversed`, `li` 안의 태그, 목록 안의 목록, Prettier 들여쓰기, 13의 리스트와 비교 |
-| 3 · 표 `table`, `tr`, `td` | 16~26 | 가장 작은 표, F12로 칸 보기, 14의 2차원 리스트와 비교, `th`, `caption`, `thead`와 `tbody`, `colspan`, `rowspan`, 칸 수 세기, 36의 psql 표와 비교, 45의 DataFrame과 비교 |
+| 2 · 목록 `ul`, `ol`, `li` | 7~15 | `ul`과 `li`, `ol`, 중간에 넣으면 밀리는 번호, `ul`과 `ol` 고르기, `start`와 `reversed`, `li` 안의 태그, 목록 안의 목록, Prettier 들여쓰기, 파이썬 프로그래밍 2강의 리스트와 비교 |
+| 3 · 표 `table`, `tr`, `td` | 16~26 | 가장 작은 표, F12로 칸 보기, 파이썬 프로그래밍 3강의 2차원 리스트와 비교, `th`, `caption`, `thead`와 `tbody`, `colspan`, `rowspan`, 칸 수 세기, SQL 1강의 psql 표와 비교, 데이터 분석 1강의 DataFrame과 비교 |
 | 4 · 오류와 함정 | 27~31 | `ul` 없는 `li`, `ul` 바로 안의 글자, 줄마다 다른 칸 수, `td` 밖 글자, `rowspan` 아래 줄에 또 적은 칸 |
-| 5 · 실제 상황 | 32~35 | 56의 `\|` 메뉴를 `ul`로, 프로필에 목록과 시간표 넣기, 시간표 코드 읽기, 카페 하루 메뉴판 |
+| 5 · 실제 상황 | 32~35 | 3강의 `\|` 메뉴를 `ul`로, 프로필에 목록과 시간표 넣기, 시간표 코드 읽기, 카페 하루 메뉴판 |
 | 정리 | 36~38 | 막힐 때 보는 표, 태그 고르기, 한 장으로 보는 오늘의 태그 |
 
 ## 핵심 개념
@@ -73,7 +73,7 @@ ul  목록 상자                     table  표 상자
 
 ## 실습
 
-1. VS Code로 54의 `profile` 폴더를 열고, 탐색기에서 새 파일 `practice.html`을 만들어요. 54에서 만든 `index.html`의 뼈대(`<!doctype html>`부터 `<body>`까지)를 복사해 와요.
+1. VS Code로 1강의 `profile` 폴더를 열고, 탐색기에서 새 파일 `practice.html`을 만들어요. 1강에서 만든 `index.html`의 뼈대(`<!doctype html>`부터 `<body>`까지)를 복사해 와요.
 2. `body` 안에 목록을 적고 저장해요. Live Preview(`127.0.0.1:3000/practice.html`)에 점 세 개가 찍히면 돼요.
 
 ```html
@@ -110,7 +110,7 @@ ul  목록 상자                     table  표 상자
 </table>
 ```
 
-5. 과제인 프로필 페이지 `index.html`에 옮겨요. 56의 `|` 메뉴를 `ul`로 바꾸고, 할 줄 아는 것과 이번 주 시간표를 넣어요. 저장하면 Prettier가 아래 모양으로 맞춰요.
+5. 과제인 프로필 페이지 `index.html`에 옮겨요. 3강의 `|` 메뉴를 `ul`로 바꾸고, 할 줄 아는 것과 이번 주 시간표를 넣어요. 저장하면 Prettier가 아래 모양으로 맞춰요.
 
 ```html
 <ul>
@@ -217,8 +217,8 @@ slides/
 tools/
   pages.py         연습 페이지(HTML 파일)를 모두 써요
   shoot.js         Chromium으로 연습 페이지를 열어 화면과 칸 위치(rects.json)를 저장해요
-  frame.py         45 비교 장의 DataFrame과 to_html 출력
-  psql.sh          36 비교 장의 psql 출력 (PostgreSQL 16, 수업의 postgres:18과 표 모양이 같아요)
+  frame.py         데이터 분석 1강 비교 장의 DataFrame과 to_html 출력
+  psql.sh          SQL 1강 비교 장의 psql 출력 (PostgreSQL 16, 수업의 postgres:18과 표 모양이 같아요)
   demo.sh          pages.py, Prettier, shoot.js, frame.py를 차례로 실행해요
   gen.py           이 챕터의 장 생성
 html-lists-tables-slides.html   배포용 HTML
@@ -242,6 +242,6 @@ node ../tools/export.js slides html-lists-tables-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 56 · HTML 3: 링크와 이미지](../56-html-links-images) · [커리큘럼](../README.md) · [다음: 58 · HTML 5: 입력 폼 →](../58-html-forms)
+[← 이전: HTML과 CSS 3강 · 링크와 이미지](../56-html-links-images) · [커리큘럼](../README.md) · [다음: HTML과 CSS 5강 · 입력 폼 →](../58-html-forms)
 
 <!-- /curriculum:nav -->

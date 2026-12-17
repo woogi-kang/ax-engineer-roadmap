@@ -5,7 +5,7 @@
     "at": "2026-12-14T08:00:00Z"
   },
   "lists": "js",
-  "title": "Next.js 7: 캐싱과 다시 불러오기",
+  "title": "캐싱과 재검증",
   "order": [
     "cover",
     "toc",
@@ -54,7 +54,7 @@
       "start": "p3where"
     },
     "p4": {
-      "description": "99, 91과 비교",
+      "description": "6강, React 12강과 비교",
       "start": "cmp1"
     },
     "p5": {

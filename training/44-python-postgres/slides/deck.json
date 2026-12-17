@@ -5,7 +5,7 @@
     "at": "2026-11-19T00:00:00Z"
   },
   "lists": "css",
-  "title": "파이썬에서 PostgreSQL 쓰기 (psycopg)",
+  "title": "파이썬에서 PostgreSQL 사용하기",
   "order": [
     "cover",
     "toc",

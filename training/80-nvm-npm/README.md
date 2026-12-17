@@ -1,12 +1,12 @@
-# 80 · React 1: nvm과 npm, Node 버전 고르고 패키지 받기
+# React 1강 · Node.js와 npm 설치
 
-> 다음 시간부터 만들 React 프로젝트는 Node 20.19 이상에서만 만들어지고, 필요한 코드를 npm으로 받아 와요. 이번에는 Node를 버전별로 깔아 두고 골라 쓰는 nvm과, 프로젝트를 만들고 패키지를 받는 npm을 먼저 손에 익혀요. 66에서 쓴 `main.js`와 `node main.js`, 72의 `require`와 JSON, 09의 uv를 이어서 비교해요.
+> 다음 시간부터 만들 React 프로젝트는 Node 20.19 이상에서만 만들어지고, 필요한 코드를 npm으로 받아 와요. 이번에는 Node를 버전별로 깔아 두고 골라 쓰는 nvm과, 프로젝트를 만들고 패키지를 받는 npm을 먼저 손에 익혀요. 자바스크립트 1강에서 쓴 `main.js`와 `node main.js`, 자바스크립트 7강의 `require`와 JSON, 터미널과 Git 9강의 uv를 이어서 비교해요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/80-nvm-npm/nvm-npm-slides.html) · [PDF 받기](https://axroadmap.com/decks/80-nvm-npm/nvm-npm-slides.pdf) | [78 · JS 13: 동기와 비동기, 기다리는 일을 순서대로](../78-js-async) | [81 · React 2: Vite로 React 프로젝트 만들기](../81-vite-react) |
+| [브라우저로 열기](https://axroadmap.com/decks/80-nvm-npm/nvm-npm-slides.html) · [PDF 받기](https://axroadmap.com/decks/80-nvm-npm/nvm-npm-slides.pdf) | [자바스크립트 12강 · 동기와 비동기](../78-js-async) | [React 2강 · Vite로 프로젝트 만들기](../81-vite-react) |
 
 <!-- /curriculum:top -->
 
@@ -22,9 +22,9 @@
 
 ## 시작하기 전에
 
-- 66에서 brew나 winget으로 Node.js를 깔았어요. Mac은 그대로 두고 nvm을 더 깔아도 돼요. Windows는 nvm-windows를 깔기 전에 66의 Node.js를 먼저 지워요.
+- 자바스크립트 1강에서 brew나 winget으로 Node.js를 깔았어요. Mac은 그대로 두고 nvm을 더 깔아도 돼요. Windows는 nvm-windows를 깔기 전에 자바스크립트 1강의 Node.js를 먼저 지워요.
 - 터미널은 VS Code의 Terminal 메뉴 New Terminal로 열어요. Mac은 zsh, Windows는 관리자 권한으로 연 Git Bash예요.
-- 72의 `require`와 JSON 모양, 09의 uv(`uv init`, `uv add`, `.venv`)를 비교에 써요.
+- 자바스크립트 7강의 `require`와 JSON 모양, 터미널과 Git 9강의 uv(`uv init`, `uv add`, `.venv`)를 비교에 써요.
 - 수업 기준 Node 버전은 26(v26.14.0, npm 11.21.3)이에요.
 
 ## 구성
@@ -35,7 +35,7 @@
 | 1 · 버전이 하나뿐이면 | 3~5 | Node 18에서 멈추는 `npm create vite`, 지우고 다시 깔기를 되풀이하는 장면, nvm과 npm 큰 그림 |
 | 2 · nvm으로 Node 버전 고르기 | 6~12 | nvm 설치, `nvm install`과 `--lts`, `nvm ls`, `nvm use`, `nvm alias default`, `.nvmrc`, Mac과 Windows 비교 |
 | 3 · npm init과 package.json | 13~15 | `npm init` 질문 열 개(npm 11의 `type` 포함), `package.json` 칸마다 읽기, `npm init -y` |
-| 4 · 패키지 받고 실행하기 | 16~22 | `npm install dayjs`, `require`로 불러 쓰기, `scripts`와 `npm start`, `npm run`, `node_modules` 지우고 되살리기, `.gitignore`, 09의 uv와 비교 |
+| 4 · 패키지 받고 실행하기 | 16~22 | `npm install dayjs`, `require`로 불러 쓰기, `scripts`와 `npm start`, `npm run`, `node_modules` 지우고 되살리기, `.gitignore`, 터미널과 Git 9강의 uv와 비교 |
 | 5 · 자주 나는 오류 | 23~27 | `nvm: command not found`, `ENOENT`, `Missing script`, 대문자 이름, `404 Not Found` |
 | 6 · 실제 상황 | 28~29 | 친구 프로젝트를 받아 켜기, Node 26으로 바꾸고 `npm create vite` 다시 치기 |
 | 정리 | 30~32 | 막혔을 때 보는 표, 언제 무엇을 쓰는지, 한 장 요약 |
@@ -58,9 +58,9 @@ nvm (컴퓨터에 하나)                       npm (프로젝트마다)
 - `.nvmrc`는 프로젝트가 쓰는 Node 버전을 적은 파일이에요. 그 폴더에서 `nvm use`만 치면 적힌 버전으로 바뀌어요. GitHub에 같이 올려요.
 - `package.json`은 프로젝트 정보 파일이에요. 이름(소문자, 띄어쓰기 없이), 처음 실행할 파일(`main`), 줄여 부를 명령(`scripts`), 필요한 패키지(`dependencies`)가 적혀요.
 - `npm install 이름`은 받은 코드를 `node_modules`에 넣고 `package.json`과 `package-lock.json`에 적어요. 이름 없이 `npm install`만 치면 적힌 목록대로 다시 받아요.
-- `node_modules`는 언제든 다시 만들 수 있고 커서 `.gitignore`에 적어 두고 올리지 않아요. 09에서 `.venv`를 올리지 않은 것과 같아요.
+- `node_modules`는 언제든 다시 만들 수 있고 커서 `.gitignore`에 적어 두고 올리지 않아요. 터미널과 Git 9강에서 `.venv`를 올리지 않은 것과 같아요.
 
-| 할 일 | 파이썬 uv (09) | Node npm (80) |
+| 할 일 | 파이썬 uv (터미널과 Git 9강) | Node npm (이번 강의) |
 | --- | --- | --- |
 | 프로젝트 만들기 | `uv init` | `npm init` |
 | 목록 파일 | `pyproject.toml` | `package.json` |
@@ -89,7 +89,7 @@ nvm -v
 0.41.0
 ```
 
-Windows는 이름이 같은 다른 프로그램 nvm-windows를 써요. 66에서 깐 Node.js를 먼저 지우고 설치한 뒤, Git Bash를 관리자 권한으로 다시 열어요.
+Windows는 이름이 같은 다른 프로그램 nvm-windows를 써요. 자바스크립트 1강에서 깐 Node.js를 먼저 지우고 설치한 뒤, Git Bash를 관리자 권한으로 다시 열어요.
 
 ```bash
 winget uninstall OpenJS.NodeJS.LTS
@@ -261,6 +261,6 @@ node ../tools/export.js slides nvm-npm-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 78 · JS 13: 동기와 비동기, 기다리는 일을 순서대로](../78-js-async) · [커리큘럼](../README.md) · [다음: 81 · React 2: Vite로 React 프로젝트 만들기 →](../81-vite-react)
+[← 이전: 자바스크립트 12강 · 동기와 비동기](../78-js-async) · [커리큘럼](../README.md) · [다음: React 2강 · Vite로 프로젝트 만들기 →](../81-vite-react)
 
 <!-- /curriculum:nav -->

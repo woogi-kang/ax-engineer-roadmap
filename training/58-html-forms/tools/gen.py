@@ -1,11 +1,11 @@
-"""Generates every slide of the HTML forms deck (58) and slides/deck.json.
+"""Generates every slide of the HTML forms deck (HTML과 CSS 5강) and slides/deck.json.
 
-Story: the profile page homework (~/profile, owner 김하늘, names from 54) gets a contact page. Part 1: a page that only
+Story: the profile page homework (~/profile, owner 김하늘, names from HTML과 CSS 1강) gets a contact page. Part 1: a page that only
 shows words, where a form sits (browser, the address with ?name=value, a server program and a database we meet
 later), the smallest form. Part 2: one input taken apart, name, placeholder and value, password, email, number,
 date, label for/id, Prettier splitting a long input on save. Part 3: checkbox, radio, select and option, textarea.
 Part 4: what the browser does when 보내기 is pressed, required, the address read as name=value pairs (GET) and
-POST as a picture only, a table against chapters 15, 31, 36, 44 and 56. Part 5: radio names that differ, a label
+POST as a picture only, a table against 파이썬 프로그래밍 4강, Docker와 데이터베이스 3강, SQL 1강, SQL 9강 and HTML과 CSS 3강. Part 5: radio names that differ, a label
 whose for misses the id, an input without name, a checkbox without value (on), a button outside the form.
 Part 6: the finished contact page, the 카페 하루 order form (~/cafe-site) and the order read as a table.
 
@@ -373,8 +373,8 @@ def H(part, title):
 # cover
 # ======================================================================
 o = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-     '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 58</p>',
-     f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">HTML 5<br>입력 폼</h1>',
+     '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · HTML과 CSS 5강</p>',
+     f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">입력 폼</h1>',
      '<p style="width:820px;font-size:38px;line-height:1.45;color:#BFC6D4">칸을 만들고, 적은 값을<br>주소에 실어 보내요</p>']
 s_, S = shot("x-cafe-1", 1010, 150, 760, 470, tid="cov-shot")
 o.append(s_)
@@ -388,8 +388,8 @@ ORDER.append("toc")
 # ======================================================================
 o = [sec("setup")] + head("들어가기", "프로필 폴더에 contact.html과 thanks.html을 더해요", K1)
 TX = 96
-tree = [("profile/", INK, 0, True, None), (".vscode/", GRAY, 1, True, "launch.json (54)"), ("blog/", GRAY, 1, True, "first.html (56)"), ("images/", GRAY, 1, True, "me.png (56)"),
-        ("about.html", GRAY, 1, False, "소개 (56)"), ("index.html", GRAY, 1, False, "첫 페이지 (54)"), ("contact.html", K2, 1, False, "오늘: 메시지 보내기"), ("thanks.html", K2, 1, False, "오늘: 잘 받았어요")]
+tree = [("profile/", INK, 0, True, None), (".vscode/", GRAY, 1, True, "launch.json (1강)"), ("blog/", GRAY, 1, True, "first.html (3강)"), ("images/", GRAY, 1, True, "me.png (3강)"),
+        ("about.html", GRAY, 1, False, "소개 (3강)"), ("index.html", GRAY, 1, False, "첫 페이지 (1강)"), ("contact.html", K2, 1, False, "오늘: 메시지 보내기"), ("thanks.html", K2, 1, False, "오늘: 잘 받았어요")]
 for i, (n_, c_, d, folder, t_) in enumerate(tree):
     y = 230 + i * 78
     at = rise(1 if c_ != K2 else 2) + (DELAY(i * 50) if i else "")
@@ -401,9 +401,9 @@ NAV = ['<p>', '  <a href="index.html">홈</a> | <a href="about.html">소개</a> 
 ed, G = editor("ed-nav", "about.html", NAV, 980, 236, 844, 24, start=7)
 o.append(ed)
 o.append(G.mark(3, 3, '<a href="contact.html">메시지 보내기</a>', N1))
-o.append(tag(980, G.y + G.h + 40, "56의 메뉴 줄에 링크 하나를 더해요. index.html도 같게", L1, 3, 26, lead=False))
-o.append(caption("VS Code로 profile 폴더를 열고, contact.html을 Live Preview로 열어요(54).", 960, 4))
-W("setup", o, "54부터 만든 profile 폴더를 그대로 써요. 오늘은 파일 두 개를 더해요. contact.html은 메시지를 적는 페이지, thanks.html은 보낸 다음에 보이는 페이지예요. 56에서 만든 메뉴 줄에는 메시지 보내기 링크를 하나 더해요. index.html과 about.html 두 곳에 같이 더해요. 화면은 54처럼 Live Preview로 열어요. 주소는 127.0.0.1:3000으로 시작해요.")
+o.append(tag(980, G.y + G.h + 40, "3강의 메뉴 줄에 링크 하나를 더해요. index.html도 같게", L1, 3, 26, lead=False))
+o.append(caption("VS Code로 profile 폴더를 열고, contact.html을 Live Preview로 열어요(1강).", 960, 4))
+W("setup", o, "1강부터 만든 profile 폴더를 그대로 써요. 오늘은 파일 두 개를 더해요. contact.html은 메시지를 적는 페이지, thanks.html은 보낸 다음에 보이는 페이지예요. 3강에서 만든 메뉴 줄에는 메시지 보내기 링크를 하나 더해요. index.html과 about.html 두 곳에 같이 더해요. 화면은 1강처럼 Live Preview로 열어요. 주소는 127.0.0.1:3000으로 시작해요.")
 
 # ======================================================================
 # start: what we build
@@ -430,7 +430,7 @@ W("start", o, "오늘 끝에 만들 페이지예요. 이름과 이메일을 적�
 o = [sec("why")] + H(1, "지금까지 만든 페이지는 읽기만 할 수 있어요")
 s_, S = shot("why-about", 96, 210, 860, 330, tid="why-shot")
 o.append(s_)
-o.append(label(96, 210 + S.h + 26, "56까지: 글, 사진, 링크. 방문자는 읽고 누르기만 해요", SUB, 26, fade(1)))
+o.append(label(96, 210 + S.h + 26, "3강까지: 글, 사진, 링크. 방문자는 읽고 누르기만 해요", SUB, 26, fade(1)))
 RX = 1060
 o.append(label(RX, 214, "방문자가 무언가 적어서 보내는 곳", INK, 34, fade(2)))
 rows = [("Search", "검색창", "찾을 낱말"), ("Key", "로그인", "아이디, 비밀번호"), ("Archive", "주문서", "메뉴, 수량, 날짜"), ("Chat", "문의하기", "이름, 이메일, 메시지")]
@@ -440,13 +440,13 @@ for i, (ic, a_, b_) in enumerate(rows):
              f'<x-icon name="{ic}" style="width:48px;height:48px;color:{K1}"></x-icon>'
              + p(f"width:200px;font-size:36px;font-weight:700;color:{INK}", e(a_)) + p(f"font-size:30px;color:{SUB}", e(b_)) + '</div>')
 o.append(caption("이 네 곳은 모두 form 태그로 만들어요. 오늘 배우는 태그예요.", 960, 4))
-W("why", o, "지금까지 만든 프로필 페이지는 글과 사진과 링크뿐이에요. 방문자는 읽고 링크를 누를 수만 있어요. 그런데 웹에서 자주 쓰는 화면은 방문자가 무언가를 적어서 보내요. 검색창, 로그인, 주문서, 문의하기가 그래요. 이런 화면은 모두 form 태그와 그 안의 입력 칸으로 만들어요. 56의 mailto 링크는 메일 앱을 열어 줄 뿐이고, 무엇을 어느 칸에 적을지는 정해 줄 수 없어요." + SHOT, ("p1", "왜 필요한가"))
+W("why", o, "지금까지 만든 프로필 페이지는 글과 사진과 링크뿐이에요. 방문자는 읽고 링크를 누를 수만 있어요. 그런데 웹에서 자주 쓰는 화면은 방문자가 무언가를 적어서 보내요. 검색창, 로그인, 주문서, 문의하기가 그래요. 이런 화면은 모두 form 태그와 그 안의 입력 칸으로 만들어요. 3강의 mailto 링크는 메일 앱을 열어 줄 뿐이고, 무엇을 어느 칸에 적을지는 정해 줄 수 없어요." + SHOT, ("p1", "왜 필요한가"))
 
 # big picture
 o = [sec("big")] + H(1, "폼은 적은 값을 주소에 붙여 다음 페이지로 보내요")
 Y0 = 330
 boxes_ = [(96, "브라우저", "칸에 적고 보내기", K1, K1BG, False), (560, "주소", "thanks.html?nickname=haneul", K2, K2BG, False),
-          (1100, "서버 프로그램", "값을 받아 처리 (31)", GRAY, "#FFFFFF", True), (1500, "데이터베이스", "INSERT (44)", GRAY, "#FFFFFF", True)]
+          (1100, "서버 프로그램", "값을 받아 처리", GRAY, "#FFFFFF", True), (1500, "데이터베이스", "INSERT (SQL 9강)", GRAY, "#FFFFFF", True)]
 WD = {96: 380, 560: 460, 1100: 330, 1500: 324}
 for i, (x, t_, d_, c_, bg, dash) in enumerate(boxes_):
     w = WD[x]
@@ -464,7 +464,7 @@ o.append(label(1100, Y0 - 92, "백엔드 수업에서 만들어요", GRAY, 30, f
 o.append(label(96, Y0 + 290, "보내기를 누르면 칸마다 '이름=적은 값'이 주소 뒤에 붙어요.", INK, 34, rise(5)))
 o.append(label(96, Y0 + 350, "그 주소를 받아서 값을 쓰는 건 서버 프로그램의 일이에요.", SUB, 30, rise(5)))
 o.append(caption("오늘은 왼쪽 두 칸까지 해요. 보낸 값은 주소창에서 확인해요.", 960, 6))
-W("big", o, "폼이 전체 그림에서 어디에 있는지 봐요. 방문자는 브라우저에서 칸에 값을 적고 보내기를 눌러요. 그러면 브라우저가 칸마다 이름과 적은 값을 짝지어 주소 뒤에 붙이고, 그 주소로 이동해요. 이 주소를 받아서 값을 꺼내 쓰는 건 서버에서 도는 프로그램이에요. 31에서 본 앱 서버가 그런 프로그램이고, 받은 값을 44처럼 데이터베이스에 INSERT할 수도 있어요. 서버 프로그램은 뒤에서 배우고, 오늘은 HTML로 폼을 만들어 주소에 값이 실리는 데까지 해요.", None)
+W("big", o, "폼이 전체 그림에서 어디에 있는지 봐요. 방문자는 브라우저에서 칸에 값을 적고 보내기를 눌러요. 그러면 브라우저가 칸마다 이름과 적은 값을 짝지어 주소 뒤에 붙이고, 그 주소로 이동해요. 이 주소를 받아서 값을 꺼내 쓰는 건 서버에서 도는 프로그램이에요. Docker와 데이터베이스 3강에서 본 앱 서버가 그런 프로그램이고, 받은 값을 SQL 9강처럼 데이터베이스에 INSERT할 수도 있어요. 서버 프로그램은 뒤에서 배우고, 오늘은 HTML로 폼을 만들어 주소에 값이 실리는 데까지 해요.", None)
 
 # minimal
 o = [sec("min")] + H(1, "가장 작은 폼: 칸 하나, 버튼 하나")
@@ -500,7 +500,7 @@ o.append(label(96, 640, "type만 바꾸면 다른 칸이 돼요", INK, 32, fade(
 chips = ["text", "password", "email", "number", "date", "checkbox", "radio"]
 o.append(f'<div{STAGGER(5)} style="position:absolute;left:96px;top:706px;width:1728px;display:flex;flex-direction:row;flex-wrap:wrap;gap:18px">'
          + "".join(p(f"font-family:{MONO};font-size:32px;font-weight:700;color:{INK};background:{K2BG};border:3px solid {K2};border-radius:999px;padding:8px 26px", e(c)) for c in chips) + '</div>')
-o.append(caption("속성은 이름=\"값\" 짝이고 순서는 상관없어요. 끝의 /는 Prettier가 붙인 모양이에요(54).", 960, 6))
+o.append(caption("속성은 이름=\"값\" 짝이고 순서는 상관없어요. 끝의 /는 Prettier가 붙인 모양이에요(1강).", 960, 6))
 W("anat", o, "input 한 줄을 뜯어 봐요. input은 입력 칸 하나를 만드는 태그예요. type은 칸의 종류예요. text는 글자를 한 줄 적는 칸이에요. name은 값을 보낼 때 붙는 이름이에요. 앞 장의 주소에 nickname=으로 실렸어요. input은 안에 넣을 글이 없어서 닫는 태그가 따로 없어요. 끝의 빗금은 Prettier가 붙인 모양이고, 없어도 같아요. 속성은 이름=값 짝이라 순서를 바꿔 적어도 돼요. type만 바꾸면 비밀번호, 이메일, 숫자, 날짜, 체크, 하나 고르기 칸이 돼요. 이 칸들을 2, 3파트에서 하나씩 봐요.", ("p2", "글자 칸 만들기"))
 
 # name: two boxes
@@ -515,8 +515,8 @@ o.append(s1)
 o.append(urlstrip(96, 640, 1728, URL["name-2"], {"nickname": N1, "city": N2}, fs=40, attrs=rise(3), tid="name-url", ids=["nm-u1", "nm-u2"]))
 o.append(label(96, 760, "?로 시작하고, 칸이 여럿이면 &로 이어요", INK, 32, rise(4)))
 o.append(label(96, 816, "칸 순서대로 실려요. name이 겹치면 어느 칸 값인지 알 수 없어요", SUB, 28, rise(4)))
-o.append(caption("이름=값 짝은 15의 딕셔너리 {\"nickname\": \"haneul\", \"city\": \"seoul\"}와 같은 모양이에요.", 960, 5))
-W("name", o, "칸이 두 개면 주소에 짝도 두 개가 실려요. 첫 짝은 물음표 뒤에 오고, 다음 짝은 앰퍼샌드로 이어 붙어요. 칸이 놓인 순서대로 실려요. 서버 프로그램은 이 이름으로 값을 찾아요. 그래서 칸마다 name을 다르게 지어요. 이름과 값의 짝은 15에서 배운 딕셔너리의 키와 값과 같은 모양이에요. 이름은 영어 소문자로 짓는 편이 좋아요. 한글 이름은 주소에서 알아보기 힘든 글자로 바뀌어요(4파트)." + SHOT)
+o.append(caption("이름=값 짝은 파이썬 프로그래밍 4강의 딕셔너리 {\"nickname\": \"haneul\", \"city\": \"seoul\"}와 같은 모양이에요.", 960, 5))
+W("name", o, "칸이 두 개면 주소에 짝도 두 개가 실려요. 첫 짝은 물음표 뒤에 오고, 다음 짝은 앰퍼샌드로 이어 붙어요. 칸이 놓인 순서대로 실려요. 서버 프로그램은 이 이름으로 값을 찾아요. 그래서 칸마다 name을 다르게 지어요. 이름과 값의 짝은 파이썬 프로그래밍 4강에서 배운 딕셔너리의 키와 값과 같은 모양이에요. 이름은 영어 소문자로 짓는 편이 좋아요. 한글 이름은 주소에서 알아보기 힘든 글자로 바뀌어요(4파트)." + SHOT)
 
 # placeholder and value
 o = [sec("ph")] + H(2, "placeholder는 흐린 안내 글, value는 미리 채운 값이에요")
@@ -583,7 +583,7 @@ o.append(label(96, 210 + G.h + 40, "Chrome이 띄운 말풍선", RED, 28, fade(2
 o.append(label(96, 210 + G.h + 84, MSG["num-1"], INK, 32, fade(2)))
 o.append(label(96, 210 + G.h + 180, "숫자 말고 다른 글자는 칸에 들어가지 않고, 오른쪽 끝 위아래 화살표로 1씩 바꿔요", SUB, 28, rise(3)))
 o.append(caption("수량, 나이, 인원처럼 숫자만 받을 칸에 써요. value=\"1\"로 처음 값을 넣어 뒀어요.", 960, 4))
-W("num", o, "카페 하루 주문서로 넘어가요. 폴더는 54부터 쓰는 cafe-site예요. type을 number로 바꾸면 숫자만 들어가는 칸이 돼요. min과 max로 고를 수 있는 가장 작은 값과 가장 큰 값을 정해요. 수량을 1에서 10까지로 정해 두고 20을 적어 주문하기를 누르니 말풍선이 떴어요. 칸 오른쪽 끝의 작은 화살표로 1씩 올리고 내릴 수도 있어요. value는 앞에서처럼 처음에 넣어 둘 값이에요." + SHOT)
+W("num", o, "카페 하루 주문서로 넘어가요. 폴더는 1강부터 쓰는 cafe-site예요. type을 number로 바꾸면 숫자만 들어가는 칸이 돼요. min과 max로 고를 수 있는 가장 작은 값과 가장 큰 값을 정해요. 수량을 1에서 10까지로 정해 두고 20을 적어 주문하기를 누르니 말풍선이 떴어요. 칸 오른쪽 끝의 작은 화살표로 1씩 올리고 내릴 수도 있어요. value는 앞에서처럼 처음에 넣어 둘 값이에요." + SHOT)
 
 # date
 o = [sec("date")] + H(2, "date 칸은 달력에서 날을 골라요")
@@ -597,9 +597,9 @@ o.append(label(860, 380, "고른 날은 이렇게 실려요", INK, 32, fade(2)))
 o.append(urlstrip(860, 440, 964, URL["date-2"], {"qty": N2, "day": N1}, fs=34, attrs=rise(2), tid="date-url"))
 o.append(label(860, 600, "화면에는 2026. 12. 05.처럼 보여도", SUB, 30, rise(3)))
 o.append(label(860, 650, "주소에는 늘 연-월-일(2026-12-05)로 실려요", L1, 30, rise(3)))
-o.append(label(860, 730, "36의 DATE 열에 넣는 '2026-12-05'와 같은 모양", SUB, 28, rise(4)))
+o.append(label(860, 730, "SQL 1강의 DATE 열에 넣는 '2026-12-05'와 같은 모양", SUB, 28, rise(4)))
 o.append(caption("달력 모양은 브라우저와 운영체제마다 달라요. 실리는 값의 모양은 같아요.", 960, 5))
-W("date", o, "type을 date로 바꾸면 날짜 칸이 돼요. 칸 오른쪽의 달력 단추를 누르면 달력이 열려서 날을 고를 수 있어요. 화면에는 2026. 12. 05.처럼 우리말 차례로 보이지만, 주소에는 늘 연, 월, 일을 빼기표로 이은 2026-12-05로 실려요. 36에서 DATE 열에 넣던 모양과 같아서 서버가 데이터베이스에 넣기 좋아요. 달력의 생김새는 Chrome, Safari, Windows, Mac마다 달라요." + SHOT)
+W("date", o, "type을 date로 바꾸면 날짜 칸이 돼요. 칸 오른쪽의 달력 단추를 누르면 달력이 열려서 날을 고를 수 있어요. 화면에는 2026. 12. 05.처럼 우리말 차례로 보이지만, 주소에는 늘 연, 월, 일을 빼기표로 이은 2026-12-05로 실려요. SQL 1강에서 DATE 열에 넣던 모양과 같아서 서버가 데이터베이스에 넣기 좋아요. 달력의 생김새는 Chrome, Safari, Windows, Mac마다 달라요." + SHOT)
 
 # label
 o = [sec("label")] + H(2, "label의 for와 input의 id를 맞추면 글자를 눌러도 칸이 골라져요")
@@ -617,10 +617,10 @@ o.append(cursor(3, x + w / 2, y + h / 2))
 o.append(cursor_off(4))
 o.append(label(1050, 210 + S0.h + 12, "'이메일' 글자를 누르면 칸에 커서가 들어가요", GRAY, 26, fade(3)))
 o.append(label(96, 210 + G.h + 40, "for = 어느 칸의 이름표인지 (id를 적어요)", L1, 30, fade(2)))
-o.append(label(96, 210 + G.h + 90, "id = 페이지에서 하나뿐인 이름 (56의 #id)", L1, 30, fade(2)))
+o.append(label(96, 210 + G.h + 90, "id = 페이지에서 하나뿐인 이름 (3강의 #id)", L1, 30, fade(2)))
 o.append(label(96, 210 + G.h + 140, "name = 보낼 때 붙는 이름 (주소에 실려요)", L2, 30, fade(2)))
 o.append(caption("id와 name은 하는 일이 달라요. 같은 글자로 지어도 돼요.", 960, 5))
-W("label", o, "칸 앞의 글자를 label 태그로 감싸고 for에 칸의 id를 적어요. 그러면 글자와 칸이 짝이 돼요. 이메일이라는 글자를 누르면 칸에 커서가 들어가요. 작은 체크 칸을 고를 때 특히 편해요. 화면 낭독기도 이 짝을 읽어서 칸의 이름을 알려 줘요. id는 56에서 #id로 이동할 때 쓴 그 id예요. 페이지에서 하나뿐인 이름이에요. name은 보낼 때 붙는 이름이에요. 둘은 하는 일이 달라서 같은 글자로 지어도 돼요." + SHOT)
+W("label", o, "칸 앞의 글자를 label 태그로 감싸고 for에 칸의 id를 적어요. 그러면 글자와 칸이 짝이 돼요. 이메일이라는 글자를 누르면 칸에 커서가 들어가요. 작은 체크 칸을 고를 때 특히 편해요. 화면 낭독기도 이 짝을 읽어서 칸의 이름을 알려 줘요. id는 3강에서 #id로 이동할 때 쓴 그 id예요. 페이지에서 하나뿐인 이름이에요. name은 보낼 때 붙는 이름이에요. 둘은 하는 일이 달라서 같은 글자로 지어도 돼요." + SHOT)
 
 # prettier
 o = [sec("prettier")] + H(2, "속성이 많아 줄이 길면 Prettier가 저장할 때 한 줄에 하나씩 나눠요")
@@ -635,7 +635,7 @@ o.append(label(1250, 200 + G1.h + 150, "한 줄이 80칸을 넘으면", INK, 30,
 o.append(label(1250, 200 + G1.h + 200, "속성마다 한 줄씩 나눠요", INK, 30, fade(3)))
 o.append(label(1250, 200 + G1.h + 270, "뜻은 그대로예요.", SUB, 28, fade(3)))
 o.append(label(1250, 200 + G1.h + 314, "줄 끝 /> 하나가 칸의 끝이에요", SUB, 28, fade(3)))
-W("prettier", o, "칸에 속성을 여러 개 붙이면 줄이 길어져요. 저장하면 Prettier가 한 줄이 80칸을 넘는 input을 속성마다 한 줄씩 나눠 적어요. 54에서 켠 저장할 때 정리 설정 덕분이에요. 줄만 나뉘었을 뿐 뜻은 같아요. 처음 보면 낯설지만 맨 아래의 빗금과 꺾쇠 하나가 칸의 끝이라고 읽으면 돼요. 아래 장들과 6파트 코드에도 이렇게 나뉜 칸이 나와요. required는 4파트에서 배워요. 저장 후 코드는 Prettier 3.8로 실제로 정리한 결과예요.")
+W("prettier", o, "칸에 속성을 여러 개 붙이면 줄이 길어져요. 저장하면 Prettier가 한 줄이 80칸을 넘는 input을 속성마다 한 줄씩 나눠 적어요. 1강에서 켠 저장할 때 정리 설정 덕분이에요. 줄만 나뉘었을 뿐 뜻은 같아요. 처음 보면 낯설지만 맨 아래의 빗금과 꺾쇠 하나가 칸의 끝이라고 읽으면 돼요. 아래 장들과 6파트 코드에도 이렇게 나뉜 칸이 나와요. required는 4파트에서 배워요. 저장 후 코드는 Prettier 3.8로 실제로 정리한 결과예요.")
 
 # ======================================================================
 # part 3
@@ -692,7 +692,7 @@ o.append(label(x, S1.y + S1.h + 20, "누르면 option이 펼쳐져요", GRAY, 26
 o.append(urlstrip(96, 210 + G.h + 40, 1000, URL["select-3"], {"menu": N1}, fs=36, attrs=rise(4), tid="sl-url"))
 o.append(label(96, 210 + G.h + 150, "카페라테를 골라 보냈어요. 화면 글자가 아니라 value가 실려요", INK, 28, rise(4)))
 o.append(caption("고를 것이 많아 radio로 늘어놓기엔 자리를 많이 차지할 때 써요.", 960, 5))
-W("select", o, "select는 눌러야 펼쳐지는 목록이에요. 그 안에 고를 것을 option으로 하나씩 넣어요. name은 select에 한 번만 붙여요. option 사이의 글자는 화면에 보이는 글자이고, value는 보낼 때 실리는 값이에요. 카페라테를 골라 보냈더니 menu=latte가 실렸어요. 15의 딕셔너리처럼 영어 키로 보내 두면 서버에서 다루기 쉬워요. 아무것도 안 고르면 첫 번째 option이 골라져 있어요." + SHOT)
+W("select", o, "select는 눌러야 펼쳐지는 목록이에요. 그 안에 고를 것을 option으로 하나씩 넣어요. name은 select에 한 번만 붙여요. option 사이의 글자는 화면에 보이는 글자이고, value는 보낼 때 실리는 값이에요. 카페라테를 골라 보냈더니 menu=latte가 실렸어요. 파이썬 프로그래밍 4강의 딕셔너리처럼 영어 키로 보내 두면 서버에서 다루기 쉬워요. 아무것도 안 고르면 첫 번째 option이 골라져 있어요." + SHOT)
 
 # textarea
 o = [sec("textarea")] + H(3, "textarea는 여러 줄을 적는 칸이에요. 여는 태그와 닫는 태그가 있어요")
@@ -771,19 +771,19 @@ for k, (x, t_, c_, bg) in enumerate([(96, 'method="get"', K2, K2BG), (984, 'meth
 rows = [("주소창과 방문 기록", "값이 보이고 남아요", "값이 안 보여요"), ("받는 쪽", "파일만 주는 서버도 주소는 받아요", "값을 꺼낼 서버 프로그램이 꼭 있어야 해요"), ("쓰는 곳", "검색창, 목록 거르기", "로그인, 회원 가입, 주문, 글쓰기")]
 o += plain_rows(96, 664, 1728, rows, [360, 620, 680], order0=3, rh=70, head_=["", "get", "post"], fs=27)
 o.append(caption("post 실습은 서버 프로그램을 배운 뒤에 해요. 오늘은 그림으로만 봐요.", 975, 6))
-W("post", o, "method를 post로 바꾸면 값을 주소가 아니라 요청의 안쪽에 담아 보내요. 그래서 주소창과 방문 기록에 비밀번호가 남지 않아요. 로그인, 회원 가입, 주문처럼 무언가를 저장하거나 숨겨야 하는 값은 post로 보내요. 대신 post로 보낸 값은 받는 쪽에서 꺼내 줄 서버 프로그램이 꼭 있어야 해요. Live Preview는 31의 nginx처럼 있는 파일만 보여 주는 서버라서 post 값을 받아 줄 프로그램이 없어요. 그래서 오늘은 그림으로만 보고, 실습은 서버 프로그램을 배운 뒤에 해요. 이 장은 실행 화면이 아니라 설명 그림이에요.")
+W("post", o, "method를 post로 바꾸면 값을 주소가 아니라 요청의 안쪽에 담아 보내요. 그래서 주소창과 방문 기록에 비밀번호가 남지 않아요. 로그인, 회원 가입, 주문처럼 무언가를 저장하거나 숨겨야 하는 값은 post로 보내요. 대신 post로 보낸 값은 받는 쪽에서 꺼내 줄 서버 프로그램이 꼭 있어야 해요. Live Preview는 Docker와 데이터베이스 3강의 nginx처럼 있는 파일만 보여 주는 서버라서 post 값을 받아 줄 프로그램이 없어요. 그래서 오늘은 그림으로만 보고, 실습은 서버 프로그램을 배운 뒤에 해요. 이 장은 실행 화면이 아니라 설명 그림이에요.")
 
 # vs: earlier chapters
 o = [sec("vs")] + H(4, "앞에서 배운 것과 이어 보면")
-rows = [("name=값 짝", "15 딕셔너리", '{"menu": "latte", "qty": 2}처럼 키와 값의 짝'),
-        ("action으로 다른 페이지로", "56 a href", "링크도 폼도 주소로 이동해요. 폼은 값을 붙여 가요"),
-        ("받는 쪽", "31 웹 서버, 앱 서버", "Live Preview와 nginx는 파일만 줘요. 값을 쓰는 건 앱 서버"),
-        ("보낸 값 저장하기", "44 INSERT ... %s", "서버 프로그램이 받은 값을 %s 자리에 넣어요"),
-        ("날짜 칸의 값", "36 DATE '2026-12-05'", "date 칸도 연-월-일 모양으로 보내요"),
-        ("표 모양으로 읽기", "57 table", "6파트에서 주문 주소를 이름, 값 두 칸 표로 읽어요")]
-o += plain_rows(96, 220, 1728, rows, [400, 420, 860], order0=1, rh=104, head_=["오늘 배운 것", "앞 챕터", "같은 점"], fs=28, colors={(i, 1): K4 for i in range(6)})
+rows = [("name=값 짝", "파이썬 프로그래밍 4강 딕셔너리", '{"menu": "latte", "qty": 2}처럼 키와 값의 짝'),
+        ("action으로 다른 페이지로", "3강 a href", "링크도 폼도 주소로 이동해요. 폼은 값을 붙여 가요"),
+        ("받는 쪽", "Docker와 데이터베이스 3강 웹 서버, 앱 서버", "Live Preview와 nginx는 파일만 줘요. 값을 쓰는 건 앱 서버"),
+        ("보낸 값 저장하기", "SQL 9강 INSERT ... %s", "서버 프로그램이 받은 값을 %s 자리에 넣어요"),
+        ("날짜 칸의 값", "SQL 1강 DATE '2026-12-05'", "date 칸도 연-월-일 모양으로 보내요"),
+        ("표 모양으로 읽기", "4강 table", "6파트에서 주문 주소를 이름, 값 두 칸 표로 읽어요")]
+o += plain_rows(96, 220, 1728, rows, [400, 420, 860], order0=1, rh=104, head_=["오늘 배운 것", "앞 강의", "같은 점"], fs=28, colors={(i, 1): K4 for i in range(6)})
 o.append(caption("폼은 HTML과 서버 사이의 입구예요. 앞에서 배운 조각들이 여기서 만나요.", 960, 7))
-W("vs", o, "오늘 배운 것을 앞 챕터와 이어 봐요. 주소에 실리는 이름=값 짝은 15의 딕셔너리와 같은 모양이에요. action으로 다른 페이지로 가는 건 56의 링크와 같고, 폼은 값을 붙여 간다는 점이 달라요. 받는 쪽은 31에서 본 것처럼 파일만 주는 웹 서버와 코드를 실행하는 앱 서버가 있어요. 앱 서버는 받은 값을 44처럼 INSERT의 %s 자리에 넣어 저장해요. date 칸이 보내는 모양은 36의 DATE 값과 같아요. 6파트에서는 주문 주소를 57에서 배운 표 모양으로 읽어 봐요.")
+W("vs", o, "오늘 배운 것을 앞 챕터와 이어 봐요. 주소에 실리는 이름=값 짝은 파이썬 프로그래밍 4강의 딕셔너리와 같은 모양이에요. action으로 다른 페이지로 가는 건 3강의 링크와 같고, 폼은 값을 붙여 간다는 점이 달라요. 받는 쪽은 Docker와 데이터베이스 3강에서 본 것처럼 파일만 주는 웹 서버와 코드를 실행하는 앱 서버가 있어요. 앱 서버는 받은 값을 SQL 9강처럼 INSERT의 %s 자리에 넣어 저장해요. date 칸이 보내는 모양은 SQL 1강의 DATE 값과 같아요. 6파트에서는 주문 주소를 4강에서 배운 표 모양으로 읽어 봐요.")
 
 # ======================================================================
 # part 5
@@ -839,7 +839,7 @@ for i, (t_, q) in enumerate(used):
     o.append(label(910, y + h / 2 - 18, t_, K6, 26, fade(1) + DELAY(i * 60), mono=False))
 o.append(urlstrip(96, 800, 1728, URL["x-contact-2"], {"name": N1, "email": N2, "topic": N3, "reply": N1, "msg": N2}, fs=24, attrs=rise(2), tid="xc-url"))
 o.append(caption("오늘 배운 칸을 모두 썼어요. 코드는 README의 실습 6에 있어요.", 975, 3))
-W("x-contact", o, "프로필 페이지의 메시지 보내기를 완성했어요. 맨 위는 56의 메뉴 줄이에요. 이름과 이메일은 label과 input으로 만들고 required를 붙였어요. 이메일에는 적는 모양을 placeholder로 보여 줘요. 무엇에 대한 이야기인지는 select로, 답장을 받을지는 radio 둘로 골라요. 하고 싶은 말은 textarea예요. 박지수라는 방문자가 채워서 보내니 주소에 다섯 짝이 순서대로 실렸어요. 전체 코드는 챕터 README의 실습 6에 있어요." + SHOT, ("p6", "실제 상황"))
+W("x-contact", o, "프로필 페이지의 메시지 보내기를 완성했어요. 맨 위는 3강의 메뉴 줄이에요. 이름과 이메일은 label과 input으로 만들고 required를 붙였어요. 이메일에는 적는 모양을 placeholder로 보여 줘요. 무엇에 대한 이야기인지는 select로, 답장을 받을지는 radio 둘로 골라요. 하고 싶은 말은 textarea예요. 박지수라는 방문자가 채워서 보내니 주소에 다섯 짝이 순서대로 실렸어요. 전체 코드는 챕터 README의 실습 6에 있어요." + SHOT, ("p6", "실제 상황"))
 
 o = [sec("x-cafe")] + H(6, "카페 하루 주문서: 날짜를 빼먹으면 막고, 다 채우면 주문이 실려요")
 s0, S0 = shot("x-cafe-req", 96, 196, 820, 450, tid="xf-s0")
@@ -858,10 +858,10 @@ o += plain_rows(96, 370, 760, rows, [260, 440], order0=1, rh=72, head_=["name", 
 o.append(label(960, 380, "실리지 않은 것", INK, 32, fade(2)))
 o.append(label(960, 440, "· 고르지 않은 시럽(add=syrup)", SUB, 28, fade(2)))
 o.append(label(960, 490, "· 고르지 않은 보통(size=regular)", SUB, 28, fade(2)))
-o.append(label(960, 580, "15의 딕셔너리로 적으면", INK, 32, fade(3)))
+o.append(label(960, 580, "파이썬 프로그래밍 4강의 딕셔너리로 적으면", INK, 32, fade(3)))
 o.append(strip(960, 640, 864, 200, [seg([('{"menu": "latte", "size": "large",', W_)], 28), seg([(' "add": "shot", "qty": "2",', W_)], 28), seg([(' "day": "2026-12-05"}', W_)], 28)], attrs=fade(3)))
-o.append(caption("qty도 글자 \"2\"로 와요. 숫자로 바꾸는 일은 서버 프로그램이 해요(12의 int()).", 960, 4))
-W("x-read", o, "주문 주소를 서버 프로그램 입장에서 읽어 봐요. 물음표 뒤를 앰퍼샌드로 자르면 이름과 값의 짝 다섯 개가 나와요. 57에서 배운 표처럼 이름과 값 두 칸으로 적을 수 있어요. 고르지 않은 시럽과, 크게를 골라서 풀린 보통은 아예 실리지 않았어요. 15의 딕셔너리로 적으면 오른쪽과 같아요. 주소로 온 값은 모두 글자라서 수량 2도 글자예요. 서버 프로그램이 12에서 배운 int()처럼 숫자로 바꿔 쓰고, 44처럼 데이터베이스에 INSERT해요. 이 표는 데모 기록의 실제 주소를 나눠 적은 거예요.")
+o.append(caption("qty도 글자 \"2\"로 와요. 숫자로 바꾸는 일은 서버 프로그램이 해요(파이썬 프로그래밍 1강의 int()).", 960, 4))
+W("x-read", o, "주문 주소를 서버 프로그램 입장에서 읽어 봐요. 물음표 뒤를 앰퍼샌드로 자르면 이름과 값의 짝 다섯 개가 나와요. 4강에서 배운 표처럼 이름과 값 두 칸으로 적을 수 있어요. 고르지 않은 시럽과, 크게를 골라서 풀린 보통은 아예 실리지 않았어요. 파이썬 프로그래밍 4강의 딕셔너리로 적으면 오른쪽과 같아요. 주소로 온 값은 모두 글자라서 수량 2도 글자예요. 서버 프로그램이 파이썬 프로그래밍 1강에서 배운 int()처럼 숫자로 바꿔 쓰고, SQL 9강처럼 데이터베이스에 INSERT해요. 이 표는 데모 기록의 실제 주소를 나눠 적은 거예요.")
 
 # ======================================================================
 # closing
@@ -891,7 +891,7 @@ for i, (h_, code, d, c_) in enumerate(STEPS):
              + num(i + 1, c_, 40) + p(f"width:300px;flex:none;font-size:34px;font-weight:700;color:{INK}", e(h_))
              + p(f"flex:1;font-family:{MONO};font-size:28px;font-weight:700;color:{INK};white-space:pre", e(code))
              + p(f"width:470px;flex:none;font-size:26px;color:{SUB}", e(d)) + '</div>')
-o.append(caption("다음 챕터: div와 header, nav, main, footer로 프로필 페이지를 완성해요(59).", 950, 6))
+o.append(caption("다음 6강: div와 header, nav, main, footer로 프로필 페이지를 완성해요.", 950, 6))
 W("recap", o, "오늘 배운 순서를 정리해요. form으로 감싸고 action에 보낼 페이지를 적어요. 칸은 input의 type으로 종류를 고르고, name으로 보낼 이름을 붙여요. 고르는 칸은 checkbox, radio, select, 여러 줄은 textarea이고, 고르는 칸에는 value를 붙여요. label은 for와 id로 칸과 짝을 짓고, required와 min, max로 규칙을 정해요. 보낸 뒤에는 주소를 읽어 칸마다 짝이 있는지 확인해요. 다음 챕터에서는 의미 있는 태그로 프로필 페이지를 완성해요.", ("recap", "정리"))
 
 o = [f'<section id="cheatsheet" data-transition="fade" style="background:#F6F5F1;color:{INK};font-family:{SANS};font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">',
@@ -934,7 +934,7 @@ for i, (ic, c, h, a, b) in enumerate(parts_):
 t.append(f'<p style="position:absolute;left:96px;top:880px;font-size:30px;color:{SUB}">{page["setup"]}–{page["start"]}쪽은 폴더 준비와 오늘 만들 페이지, {page["trouble"]}–{page["cheatsheet"]}쪽은 막힐 때와 정리, 한 장 요약이에요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
     f.write("\n".join(t) + "\n<aside>" + e("1파트에서 왜 폼이 필요한지와 가장 작은 폼을 보고, 2파트에서 글자를 적는 칸을 하나씩 만들어요. 3파트는 고르는 칸, 4파트는 보내기를 누른 뒤 일어나는 일과 주소 읽기예요. 5파트는 오류 메시지 없이 틀리는 함정 다섯 가지, 6파트는 프로필의 메시지 보내기와 카페 주문서예요.") + "</aside>\n</section>\n")
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-30T09:00:00Z"}, "lists": "css", "title": "HTML 5 (입력 폼)", "order": ORDER, "sections": SECTIONS,
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-30T09:00:00Z"}, "lists": "css", "title": "입력 폼", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},
         "designSystems": []}

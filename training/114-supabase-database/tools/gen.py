@@ -1,4 +1,4 @@
-"""Generates every slide of the deck "Supabase 2: 데이터베이스" (114) and slides/deck.json.
+"""Generates every slide of the deck "데이터베이스 사용하기" (Supabase 2강) and slides/deck.json.
 
 Story (starts where 112 ended): the /admin page of 112 writes new menus into data/menus.json on one computer, so a
 deployed copy never shares them. This chapter puts the menus in a Supabase Postgres table (db/menus.sql in the SQL

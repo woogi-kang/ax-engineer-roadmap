@@ -1,12 +1,12 @@
-# 19 · 함수 1 (정의, 매개변수, return)
+# 파이썬 프로그래밍 8강 · 함수 정의와 반환값
 
-> 손님마다 복사하던 장바구니 합계 계산을 함수 하나로 묶어요. `def`로 함수를 만들고, 괄호 안 칸(매개변수)으로 값을 받고, `return`으로 결과를 돌려받아요. 가장 많이 헷갈리는 `print`와 `return`의 차이를 나란히 보고, 15~17에서 만든 카페 코드를 함수로 바꿔요. 기본값과 지역 변수, 전역 변수는 20에서 이어서 배워요.
+> 손님마다 복사하던 장바구니 합계 계산을 함수 하나로 묶어요. `def`로 함수를 만들고, 괄호 안 칸(매개변수)으로 값을 받고, `return`으로 결과를 돌려받아요. 가장 많이 헷갈리는 `print`와 `return`의 차이를 나란히 보고, 4~6강에서 만든 카페 코드를 함수로 바꿔요. 기본값과 지역 변수, 전역 변수는 9강에서 이어서 배워요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/19-python-functions/python-functions-slides.html) · [PDF 받기](https://axroadmap.com/decks/19-python-functions/python-functions-slides.pdf) | [18 · 제어문 2 (반복 제어 while, break)](../18-python-while) | [20 · 함수 2 (기본값, 지역 변수와 전역 변수)](../20-python-scope) |
+| [브라우저로 열기](https://axroadmap.com/decks/19-python-functions/python-functions-slides.html) · [PDF 받기](https://axroadmap.com/decks/19-python-functions/python-functions-slides.pdf) | [파이썬 프로그래밍 7강 · 반복문 (while, break)](../18-python-while) | [파이썬 프로그래밍 9강 · 기본값 매개변수와 변수 범위](../20-python-scope) |
 
 <!-- /curriculum:top -->
 
@@ -24,15 +24,15 @@
 
 ## 시작하기 전에
 
-12~18에서 쓰던 `hello-uv`의 `basics.ipynb`와 그때 배운 내용을 그대로 써요.
+1~7강에서 쓰던 `hello-uv`의 `basics.ipynb`와 그때 배운 내용을 그대로 써요.
 
 | 할 일 | 슬라이드 |
 | --- | :---: |
-| VS Code에 Python, Jupyter 확장 설치, `uv add --dev ipykernel`, 커널로 `.venv` 고르기 | 09 · 25–27쪽 |
-| 변수 이름 규칙, Restart | 10 |
-| f-string과 천 단위 콤마, 리스트, `for`, `len` `sum` `sorted`, 튜플 꺼내 담기 | 13 |
-| 딕셔너리 `menu["latte"]`, `None` | 15 |
-| `if`, `elif`, `else` | 17 |
+| VS Code에 Python, Jupyter 확장 설치, `uv add --dev ipykernel`, 커널로 `.venv` 고르기 | 터미널과 Git 9강 · 25–27쪽 |
+| 변수 이름 규칙, Restart | 터미널과 Git 10강 |
+| f-string과 천 단위 콤마, 리스트, `for`, `len` `sum` `sorted`, 튜플 꺼내 담기 | 2강 |
+| 딕셔너리 `menu["latte"]`, `None` | 4강 |
+| `if`, `elif`, `else` | 6강 |
 
 ## 구성
 
@@ -44,7 +44,7 @@
 | 3. 매개변수와 인자 | 10–12 | 재료 칸 하나 `greet(name)`, 여러 개 `order(menu_name, qty)`, 순서를 바꾸면 값도 바뀌어 들어가기 |
 | 4. return | 13–17 | 부른 자리로 값 돌려주기, `print`와 `return` 나란히, `return`이 없으면 `None`, `return`을 만나면 바로 끝, `return a, b` |
 | 5. 오류와 함정 | 18–22 | 괄호 빼기, 인자 수가 다른 `TypeError`, `return` 아래 줄, 찍기만 하는 함수로 계산하기, 정의 전에 부르는 `NameError` |
-| 6. 실습 | 23–26 | 장바구니 총액, 주문할 수 있는지 True와 False로 돌려주기, 17의 성적 등급, 17의 할인 결제를 함수 두 개로 |
+| 6. 실습 | 23–26 | 장바구니 총액, 주문할 수 있는지 True와 False로 돌려주기, 6강의 성적 등급, 6강의 할인 결제를 함수 두 개로 |
 | 정리 | 27–28 | 막힐 때, 한 장 요약 |
 
 ## 핵심 개념
@@ -57,7 +57,7 @@
 2 ──▶ [ price_of ] ──▶ 9000
 ```
 
-13에서 쓴 `len`, `sum`, `sorted`도 함수예요. 이번에는 이런 상자를 `def`로 직접 만들어요.
+2강에서 쓴 `len`, `sum`, `sorted`도 함수예요. 이번에는 이런 상자를 `def`로 직접 만들어요.
 
 ### 정의와 호출
 
@@ -261,7 +261,7 @@ node ../tools/export.js slides python-functions-slides.pdf
 
 18쪽 `print(hello)`의 `0x` 뒤 숫자는 함수가 저장된 메모리 위치라서 실행할 때마다 달라요. 수강생 화면과 달라도 괜찮다고 알려 줘요.
 
-범위: 기본값, 키워드 인자, 지역 변수와 전역 변수, `global`, 리스트를 넘겼을 때 원본이 바뀌는 일은 20에서 다뤄요. `*args`, `**kwargs`, `lambda`, 재귀, 데코레이터, 타입 힌트, docstring은 다루지 않아요. 6파트에서 `calc_total(cart, menu)`의 `menu` 칸은 바깥 `menu`와 이름이 같지만, 같은 이름이어도 괜찮은 이유는 20에서 설명해요.
+범위: 기본값, 키워드 인자, 지역 변수와 전역 변수, `global`, 리스트를 넘겼을 때 원본이 바뀌는 일은 9강에서 다뤄요. `*args`, `**kwargs`, `lambda`, 재귀, 데코레이터, 타입 힌트, docstring은 다루지 않아요. 6파트에서 `calc_total(cart, menu)`의 `menu` 칸은 바깥 `menu`와 이름이 같지만, 같은 이름이어도 괜찮은 이유는 9강에서 설명해요.
 
 </details>
 
@@ -269,6 +269,6 @@ node ../tools/export.js slides python-functions-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 18 · 제어문 2 (반복 제어 while, break)](../18-python-while) · [커리큘럼](../README.md) · [다음: 20 · 함수 2 (기본값, 지역 변수와 전역 변수) →](../20-python-scope)
+[← 이전: 파이썬 프로그래밍 7강 · 반복문 (while, break)](../18-python-while) · [커리큘럼](../README.md) · [다음: 파이썬 프로그래밍 9강 · 기본값 매개변수와 변수 범위 →](../20-python-scope)
 
 <!-- /curriculum:nav -->

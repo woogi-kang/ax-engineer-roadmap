@@ -1,12 +1,12 @@
-# 45 · NumPy와 pandas 맛보기
+# 데이터 분석 1강 · NumPy와 pandas 시작하기
 
-> 머신러닝 기초 수업 전에 한 실습을 한 챕터로 정리했어요. 한 달 지출 12건을 리스트, NumPy 배열, pandas 표로 차례로 옮기면서 합계, 평균, 고르기, 정렬, 분류별 합계를 구해요. 9의 uv, 10의 VS Code 노트북, 13~23의 파이썬, 36~39의 SQL을 이어서 써요.
+> 머신러닝 기초 수업 전에 한 실습을 한 챕터로 정리했어요. 한 달 지출 12건을 리스트, NumPy 배열, pandas 표로 차례로 옮기면서 합계, 평균, 고르기, 정렬, 분류별 합계를 구해요. 터미널과 Git 9강의 uv, 10강의 VS Code 노트북, 파이썬 프로그래밍 2~12강, SQL 1~4강을 이어서 써요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/45-numpy-pandas/numpy-pandas-slides.html) · [PDF 받기](https://axroadmap.com/decks/45-numpy-pandas/numpy-pandas-slides.pdf) | [44 · 파이썬에서 PostgreSQL 쓰기 (psycopg)](../44-python-postgres) | [46 · 데이터 정리하기 (타이타닉 전처리)](../46-data-cleaning) |
+| [브라우저로 열기](https://axroadmap.com/decks/45-numpy-pandas/numpy-pandas-slides.html) · [PDF 받기](https://axroadmap.com/decks/45-numpy-pandas/numpy-pandas-slides.pdf) | [SQL 9강 · 파이썬에서 PostgreSQL 사용하기](../44-python-postgres) | [데이터 분석 2강 · 데이터 전처리 (타이타닉)](../46-data-cleaning) |
 
 <!-- /curriculum:top -->
 
@@ -24,14 +24,14 @@
 
 | 할 일 | 챕터 |
 | --- | :---: |
-| `uv init`, `uv add`, `uv add --dev` | 09 |
-| VS Code 노트북, 커널 고르기, `Shift+Enter` | 10 |
-| 리스트, `for`, f-string | 13 |
-| 딕셔너리(`{키: 값}`, `d["키"]`) | 15 |
-| `range(len())`, `if` | 17, 18 |
-| `sorted(..., reverse=True)`, 컴프리헨션 | 22, 23 |
-| `import 모듈 as 별명` | 28 |
-| `WHERE`, `ORDER BY`, `GROUP BY` (비교용) | 36~39 |
+| `uv init`, `uv add`, `uv add --dev` | 터미널과 Git 9강 |
+| VS Code 노트북, 커널 고르기, `Shift+Enter` | 터미널과 Git 10강 |
+| 리스트, `for`, f-string | 파이썬 프로그래밍 2강 |
+| 딕셔너리(`{키: 값}`, `d["키"]`) | 파이썬 프로그래밍 4강 |
+| `range(len())`, `if` | 파이썬 프로그래밍 6강, 7강 |
+| `sorted(..., reverse=True)`, 컴프리헨션 | 파이썬 프로그래밍 11강, 12강 |
+| `import 모듈 as 별명` | 파이썬 프로그래밍 17강 |
+| `WHERE`, `ORDER BY`, `GROUP BY` (비교용) | SQL 1~4강 |
 
 ## 구성
 
@@ -84,7 +84,7 @@ Installed 4 packages in 16ms
  + tzdata==2026.6
 ```
 
-`uv add --dev ipykernel`의 출력은 길어서 줄였어요. 경로, 시간, 버전 숫자는 컴퓨터마다 달라요. VS Code로 `ml-basics` 폴더를 열고 `pandas.ipynb`를 만든 뒤, 오른쪽 위 커널에서 `.venv`를 골라요(10).
+`uv add --dev ipykernel`의 출력은 길어서 줄였어요. 경로, 시간, 버전 숫자는 컴퓨터마다 달라요. VS Code로 `ml-basics` 폴더를 열고 `pandas.ipynb`를 만든 뒤, 오른쪽 위 커널에서 `.venv`를 골라요(터미널과 Git 10강).
 
 ### 2. 지출 데이터 넣기
 
@@ -262,6 +262,6 @@ node ../tools/export.js slides numpy-pandas-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 44 · 파이썬에서 PostgreSQL 쓰기 (psycopg)](../44-python-postgres) · [커리큘럼](../README.md) · [다음: 46 · 데이터 정리하기 (타이타닉 전처리) →](../46-data-cleaning)
+[← 이전: SQL 9강 · 파이썬에서 PostgreSQL 사용하기](../44-python-postgres) · [커리큘럼](../README.md) · [다음: 데이터 분석 2강 · 데이터 전처리 (타이타닉) →](../46-data-cleaning)
 
 <!-- /curriculum:nav -->

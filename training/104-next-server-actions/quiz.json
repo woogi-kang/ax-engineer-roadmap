@@ -64,11 +64,11 @@
       "questions": [
         {
           "id": "d1",
-          "q": "104에서 `\"use server\";`를 함수 안이 아니라 `app/admin/actions.ts` 파일 맨 위에 따로 두는 까닭은 무엇인가요?",
+          "q": "11강에서 `\"use server\";`를 함수 안이 아니라 `app/admin/actions.ts` 파일 맨 위에 따로 두는 까닭은 무엇인가요?",
           "choices": [
             "함수 몸통 안에는 `\"use server\"`를 적을 수 없어서예요",
             "`actions.ts`라는 파일 이름에만 `\"use server\"`가 동작해서예요",
-            "105에서 `'use client'` 폼이 같은 `createMenu`를 `import`하려면 맨 위에 `\"use server\"`가 적힌 파일이어야 해요"
+            "12강에서 `'use client'` 폼이 같은 `createMenu`를 `import`하려면 맨 위에 `\"use server\"`가 적힌 파일이어야 해요"
           ],
           "answer": 2,
           "explain": "클라이언트 컴포넌트는 파일 맨 위에 `\"use server\"`가 적힌 파일에서만 Server Action을 가져올 수 있어요.",
@@ -194,7 +194,7 @@
             "`required`와 `type=\"number\"`는 브라우저 화면에서 누를 때만 막고, `curl`은 `Origin`도 마음대로 적어 POST를 보낼 수 있어서 서버 검사가 필요해요"
           ],
           "answer": 2,
-          "explain": "Server Action은 공개 POST 주소라고 보고 들어온 값은 서버에서 다시 검사해야 해요(105에서 Zod로 검사).",
+          "explain": "Server Action은 공개 POST 주소라고 보고 들어온 값은 서버에서 다시 검사해야 해요(12강에서 Zod로 검사).",
           "page": 23
         }
       ]
@@ -257,7 +257,7 @@
         },
         {
           "id": "e3",
-          "q": "100에서 만든 `app/api/revalidate/menus/route.ts`에서 `revalidateTag` 대신 `updateTag(\"menus\")`를 부르면 어떻게 되나요?",
+          "q": "7강에서 만든 `app/api/revalidate/menus/route.ts`에서 `revalidateTag` 대신 `updateTag(\"menus\")`를 부르면 어떻게 되나요?",
           "choices": [
             "`revalidateTag`보다 더 빠르게 동작해요",
             "`500 Error: updateTag can only be called from within a Server Action`이 나요",

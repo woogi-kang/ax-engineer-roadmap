@@ -1,12 +1,12 @@
-# 114 · Supabase 2: 데이터베이스
+# Supabase 2강 · 데이터베이스 사용하기
 
-> 112의 `~/next-cafe`는 메뉴를 `data/menus.json` 파일에 적어요. 내 노트북에서는 잘 되지만, 배포하면 서버마다 파일을 따로 가져서 사장님이 더한 메뉴를 다른 서버의 손님은 못 봐요. 이 챕터에서는 113에서 만든 Supabase 프로젝트의 Postgres에 `menus` 표를 만들고, Next 서버가 `pg`로 그 표에 직접 붙어 읽고 써요. 연결 문자열은 `.env.local`의 `DATABASE_URL`에 두고, `lib/db.ts`가 서버 전용 Pool 하나를 만들어 나눠 써요. `data/menus.ts`의 함수 이름은 그대로 두고 속만 SQL로 바꿔서, `/menu`와 `/admin`은 한 줄도 고치지 않아요.
+> Next.js 19강의 `~/next-cafe`는 메뉴를 `data/menus.json` 파일에 적어요. 내 노트북에서는 잘 되지만, 배포하면 서버마다 파일을 따로 가져서 사장님이 더한 메뉴를 다른 서버의 손님은 못 봐요. 이 챕터에서는 1강에서 만든 Supabase 프로젝트의 Postgres에 `menus` 표를 만들고, Next 서버가 `pg`로 그 표에 직접 붙어 읽고 써요. 연결 문자열은 `.env.local`의 `DATABASE_URL`에 두고, `lib/db.ts`가 서버 전용 Pool 하나를 만들어 나눠 써요. `data/menus.ts`의 함수 이름은 그대로 두고 속만 SQL로 바꿔서, `/menu`와 `/admin`은 한 줄도 고치지 않아요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/114-supabase-database/supabase-database-slides.html) · [PDF 받기](https://axroadmap.com/decks/114-supabase-database/supabase-database-slides.pdf) | [113 · Supabase 1: 왜 Supabase인가](../113-supabase-intro) | [115 · Supabase 3: 로그인과 내 주문](../115-supabase-auth) |
+| [브라우저로 열기](https://axroadmap.com/decks/114-supabase-database/supabase-database-slides.html) · [PDF 받기](https://axroadmap.com/decks/114-supabase-database/supabase-database-slides.pdf) | [Supabase 1강 · Supabase 소개](../113-supabase-intro) | [Supabase 3강 · 로그인과 사용자별 데이터](../115-supabase-auth) |
 
 <!-- /curriculum:top -->
 
@@ -24,21 +24,21 @@
 
 ## 시작하기 전에
 
-- 112에서 끝낸 `~/next-cafe`를 이어서 고쳐요. `/menu`, `/admin`(메뉴 추가와 품절 버튼), `/api/menus`, 키오스크 화면이 있고 102에서 만든 `.env.local`과 `.env.example`이 있어요. 공지 서버(`MENU_API_URL`, 127.0.0.1:8000)도 112처럼 켜 둬요.
-- 113에서 만든 Supabase 프로젝트와, 그때 적어 둔 데이터베이스 비밀번호를 써요.
+- Next.js 19강에서 끝낸 `~/next-cafe`를 이어서 고쳐요. `/menu`, `/admin`(메뉴 추가와 품절 버튼), `/api/menus`, 키오스크 화면이 있고 Next.js 9강에서 만든 `.env.local`과 `.env.example`이 있어요. 공지 서버(`MENU_API_URL`, 127.0.0.1:8000)도 Next.js 19강처럼 켜 둬요.
+- 1강에서 만든 Supabase 프로젝트와, 그때 적어 둔 데이터베이스 비밀번호를 써요.
 - 슬라이드의 연습 화면은 로컬 Supabase(`npx supabase start`로 띄운 스택, DB 54322번 포트, Studio 54323번 포트)로 찍었어요. 로컬 스택을 쓰지 않으면 클라우드 프로젝트의 SQL Editor와 Transaction pooler 문자열로 똑같이 따라 하면 돼요. 클라우드 값을 넣는 법은 6파트와 실습 7에서 봐요.
-- 34의 Postgres와 psql, 36~43의 SQL(`create table`, `select`, `insert`, `update`, `where`), 80의 `npm install`, 102의 `.env.local`과 `NEXT_PUBLIC_`, 103의 Vercel 배포, 112의 서버 액션과 `updateTag`를 배운 것으로 써요.
-- 다루지 않아요: `@supabase/supabase-js`(115 Auth, 116 Storage에서 처음 써요), RLS 정책 만들기, Data API로 표 읽기, 표 사이 관계, 마이그레이션 도구, ORM. 주문(`data/orders.json`)은 이번 챕터에서 그대로 JSON 파일에 둬요.
+- Docker와 데이터베이스 6강의 Postgres와 psql, SQL 1강~8강의 SQL(`create table`, `select`, `insert`, `update`, `where`), React 1강의 `npm install`, Next.js 9강의 `.env.local`과 `NEXT_PUBLIC_`, Next.js 10강의 Vercel 배포, Next.js 19강의 서버 액션과 `updateTag`를 배운 것으로 써요.
+- 다루지 않아요: `@supabase/supabase-js`(3강 Auth, 4강 Storage에서 처음 써요), RLS 정책 만들기, Data API로 표 읽기, 표 사이 관계, 마이그레이션 도구, ORM. 주문(`data/orders.json`)은 이번 챕터에서 그대로 JSON 파일에 둬요.
 
 ## 구성
 
 | 파트 | 쪽 | 내용 |
 | --- | --- | --- |
 | 들어가기 | 1~2 | 표지, 순서 |
-| 1 · 왜 필요한가 | 3~5 | 112의 `/admin`이 바꾸는 것은 내 컴퓨터의 `data/menus.json`, 배포하면 서버마다 파일이 따로, 오늘 만들 길(브라우저, Next 서버, `DATABASE_URL`, Postgres, 쓰지 않는 Data API) |
+| 1 · 왜 필요한가 | 3~5 | Next.js 19강의 `/admin`이 바꾸는 것은 내 컴퓨터의 `data/menus.json`, 배포하면 서버마다 파일이 따로, 오늘 만들 길(브라우저, Next 서버, `DATABASE_URL`, Postgres, 쓰지 않는 Data API) |
 | 2 · 가장 작은 예제 | 6~13 | SQL Editor에서 `db/menus.sql`, Table Editor와 RLS 확인, 패키지 설치, `.env.local`의 `DATABASE_URL`과 `Reload env`, `try.mjs`로 먼저 읽기, `lib/db.ts`, 품절인 라떼에 주문 버튼이 보이는 첫 `getMenus`, `toMenu` |
 | 3 · 하나씩 보기 | 14~19 | `addMenu`의 `$1, $2`, `toggleMenuSoldOut`의 `update`, 바뀐 파일과 그대로인 페이지, `deleteMenu`의 `delete`와 `/admin`의 삭제 버튼, `globalThis`가 있을 때와 없을 때 Pool 개수, Data API는 `[]`이고 pg는 4줄 |
-| 4 · 비교 | 20~21 | 112의 파일 저장과 114의 Postgres 저장, 서버의 pg와 Data API |
+| 4 · 비교 | 20~21 | Next.js 19강의 파일 저장과 2강의 Postgres 저장, 서버의 pg와 Data API |
 | 5 · 오류와 함정 | 22~27 | `DATABASE_URL` 없음, 틀린 비밀번호 `28P01`, 클라이언트 컴포넌트의 `lib/db`, `NEXT_PUBLIC_DATABASE_URL`이 `.next/static`에 새는 것, 값을 SQL에 이어 붙이기, `--env-file`을 빠뜨린 `node` |
 | 6 · 실제 상황 | 28~32 | Connect 창의 Transaction pooler 문자열, 세 가지 연결 방식, `.env.example`에 자리 적기, Vercel 환경 변수와 빌드, prepared statement |
 | 마무리 | 33~35 | 막힐 때, 정리, 한 장 요약 |
@@ -86,7 +86,7 @@ if (process.env.NODE_ENV !== "production") {
 }
 ```
 
-| 할 일 | 112 (`data/menus.json`) | 114 (Supabase Postgres) |
+| 할 일 | Next.js 19강 (`data/menus.json`) | 2강 (Supabase Postgres) |
 | --- | --- | --- |
 | `getMenus` | `readFile` 후 `JSON.parse` | `select … order by id` 후 `toMenu` |
 | `addMenu` | 전체를 읽고 `Math.max`로 id를 정해 파일을 다시 써요 | `insert … values ($1, $2)`, id는 DB가 매겨요 |
@@ -97,7 +97,7 @@ if (process.env.NODE_ENV !== "production") {
 
 ## 실습
 
-### 1. 112의 저장이 어디로 가는지 보기
+### 1. Next.js 19강의 저장이 어디로 가는지 보기
 
 `npm run dev`를 켜고 `/admin`에서 바닐라라떼를 6000원으로 추가한 뒤 터미널에서 확인해요.
 
@@ -111,7 +111,7 @@ git checkout data/menus.json
 
 ### 2. 표 만들기
 
-`db/menus.sql` 파일을 만들어요. SQL Editor에 이 내용을 붙여 넣고 Run을 눌러요(로컬 스택이면 Studio 54323번 포트, 클라우드면 113의 프로젝트 대시보드).
+`db/menus.sql` 파일을 만들어요. SQL Editor에 이 내용을 붙여 넣고 Run을 눌러요(로컬 스택이면 Studio 54323번 포트, 클라우드면 1강의 프로젝트 대시보드).
 
 ```sql
 -- Supabase SQL Editor에 붙여 넣고 Run을 눌러요
@@ -234,7 +234,7 @@ node --env-file=.env.local try.mjs
 ]
 ```
 
-그다음 `lib/db.ts`를 핵심 개념의 코드대로 만들고, `data/menus.ts`를 바꿔요. 함수 이름과 `Menu` 타입은 112 그대로예요.
+그다음 `lib/db.ts`를 핵심 개념의 코드대로 만들고, `data/menus.ts`를 바꿔요. 함수 이름과 `Menu` 타입은 Next.js 19강 그대로예요.
 
 ```ts
 import "server-only";
@@ -333,7 +333,7 @@ HTTP 200
 
 ### 7. 메뉴 지우기 더하기
 
-112에는 없던 메뉴 삭제를 더해요. `data/menus.ts` 맨 아래에 `deleteMenu`를 붙여요.
+Next.js 19강에는 없던 메뉴 삭제를 더해요. `data/menus.ts` 맨 아래에 `deleteMenu`를 붙여요.
 
 ```ts
 export async function deleteMenu(id: number): Promise<void> {
@@ -386,7 +386,7 @@ Supabase 대시보드에서 프로젝트를 열고 위쪽의 Connect를 눌러 T
 postgresql://postgres.[PROJECT-REF]:[YOUR-PASSWORD]@aws-[INDEX]-[REGION].pooler.supabase.com:6543/postgres
 ```
 
-- `[YOUR-PASSWORD]`는 대괄호까지 지우고 113에서 적어 둔 데이터베이스 비밀번호로 바꿔요. 화면에 따라 `[YOUR-DATABASE-PASSWORD]`처럼 보일 수 있어요. 비밀번호에 `@`, `:`, `/`가 있으면 퍼센트 인코딩해요(`@`는 `%40`).
+- `[YOUR-PASSWORD]`는 대괄호까지 지우고 1강에서 적어 둔 데이터베이스 비밀번호로 바꿔요. 화면에 따라 `[YOUR-DATABASE-PASSWORD]`처럼 보일 수 있어요. 비밀번호에 `@`, `:`, `/`가 있으면 퍼센트 인코딩해요(`@`는 `%40`).
 - 무료 플랜의 Direct 문자열(`db.[REF].supabase.co:5432`)은 IPv6로만 붙어요. Connect 창의 "Transaction pooler uses IPv6 by default" 안내는 전용 풀러 이야기이고, 그 아래 "Shared pooler"로 적힌 문자열은 공유 풀러라 IPv4로 붙어요. Vercel 같은 서버리스는 짧은 연결을 많이 열어서 6543번 Transaction pooler를 써요.
 - Transaction pooler는 prepared statement를 지원하지 않아요. `pg`는 쿼리에 `name`을 줄 때만 이름 붙인 문장을 만들어서, 이 과정의 코드처럼 `name` 없이 보내면 돼요.
 
@@ -398,7 +398,7 @@ postgresql://postgres.[PROJECT-REF]:[YOUR-PASSWORD]@aws-[INDEX]-[REGION].pooler.
 DATABASE_URL=postgresql://postgres.[PROJECT-REF]:[YOUR-PASSWORD]@[POOLER-HOST]:6543/postgres
 ```
 
-103에서 본 Vercel 프로젝트의 Settings, Environment Variables에 Key는 `DATABASE_URL`, Value는 Transaction pooler 문자열로 넣고 다시 배포해요. `getMenus`는 빌드할 때 페이지를 미리 만들면서 표를 읽어서 빌드 환경에도 값이 있어야 해요. 값이 없으면 빌드가 이렇게 멈춰요.
+Next.js 10강에서 본 Vercel 프로젝트의 Settings, Environment Variables에 Key는 `DATABASE_URL`, Value는 Transaction pooler 문자열로 넣고 다시 배포해요. `getMenus`는 빌드할 때 페이지를 미리 만들면서 표를 읽어서 빌드 환경에도 값이 있어야 해요. 값이 없으면 빌드가 이렇게 멈춰요.
 
 ```text
 Error: Failed to collect configuration for /api/menus
@@ -485,7 +485,7 @@ node ../tools/boxcheck.js slides
 node ../tools/playshots.js supabase-database-slides.html /home/claude/review/114/played
 ```
 
-`capture.sh`를 돌리기 전에 로컬 Supabase 스택(`/home/claude/sb114`), 112의 공지 서버(127.0.0.1:8000), 글꼴 목업 서버(127.0.0.1:3912)가 켜져 있어야 해요. 코드는 `/home/claude/w/use.sh <태그> /home/claude/w/r114`로 되돌려요. 8단계(Pool 개수)는 파일을 직접 저장하며 받는 장면이라 주석으로만 적었어요.
+`capture.sh`를 돌리기 전에 로컬 Supabase 스택(`/home/claude/sb114`), Next.js 19강의 공지 서버(127.0.0.1:8000), 글꼴 목업 서버(127.0.0.1:3912)가 켜져 있어야 해요. 코드는 `/home/claude/w/use.sh <태그> /home/claude/w/r114`로 되돌려요. 8단계(Pool 개수)는 파일을 직접 저장하며 받는 장면이라 주석으로만 적었어요.
 
 </details>
 
@@ -493,6 +493,6 @@ node ../tools/playshots.js supabase-database-slides.html /home/claude/review/114
 
 <!-- curriculum:nav -->
 
-[← 이전: 113 · Supabase 1: 왜 Supabase인가](../113-supabase-intro) · [커리큘럼](../README.md) · [다음: 115 · Supabase 3: 로그인과 내 주문 →](../115-supabase-auth)
+[← 이전: Supabase 1강 · Supabase 소개](../113-supabase-intro) · [커리큘럼](../README.md) · [다음: Supabase 3강 · 로그인과 사용자별 데이터 →](../115-supabase-auth)
 
 <!-- /curriculum:nav -->

@@ -1,4 +1,4 @@
-# 08 · 갈라진 기록 합치는 방법 비교하기
+# 터미널과 Git 8강 · merge와 rebase 비교
 
 > 같은 예시 하나로 합치는 방법 네 가지를 나란히 놓고 결과 그림을 비교해요. fast-forward, merge(`--no-ff` 포함), rebase, squash예요. 이어서 `git pull`이 이 중 무엇을 하는지, GitHub PR의 Merge 버튼 세 개가 각각 무엇인지 연결해요. 연습용 저장소 `merge-lab`을 새로 만들어 내 컴퓨터에서만 해 봐요.
 
@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/08-git-merge-ways/git-merge-ways-slides.html) · [PDF 받기](https://axroadmap.com/decks/08-git-merge-ways/git-merge-ways-slides.pdf) | [07 · 커밋 전 변경 취소하기와 잠깐 보관하기](../07-git-restore-stash) | [09 · uv로 파이썬 시작하기](../09-python-uv) |
+| [브라우저로 열기](https://axroadmap.com/decks/08-git-merge-ways/git-merge-ways-slides.html) · [PDF 받기](https://axroadmap.com/decks/08-git-merge-ways/git-merge-ways-slides.pdf) | [터미널과 Git 7강 · 변경 취소와 임시 저장 (restore, stash)](../07-git-restore-stash) | [터미널과 Git 9강 · 파이썬 개발 환경 만들기 (uv)](../09-python-uv) |
 
 <!-- /curriculum:top -->
 
@@ -63,9 +63,9 @@ A ── B ── C             main
 | `pull.rebase false` | merge로 합쳐요. 합치기 커밋이 생겨요 | 이 설정 하나만 써요 |
 | `pull.rebase true` | 내 커밋을 받은 커밋 뒤로 rebase해요. 내 커밋 해시가 바뀌어요 | 보기만 해요 |
 | `pull.ff only` | fast-forward만 받아요. 갈라졌으면 `fatal: Not possible to fast-forward, aborting.`로 멈춰요 | 보기만 해요 |
-| 설정 없음 | `fatal: Need to specify how to reconcile divergent branches.`로 멈추고 위 세 줄을 힌트로 보여 줘요 | 06에서 false로 설정 |
+| 설정 없음 | `fatal: Need to specify how to reconcile divergent branches.`로 멈추고 위 세 줄을 힌트로 보여 줘요 | 6강에서 false로 설정 |
 
-수업은 `pull.rebase false`로 통일해요. 기록을 바꾸지 않아서 push한 커밋과 어긋나지 않고, 충돌도 03, 06과 같은 방법으로 풀어요.
+수업은 `pull.rebase false`로 통일해요. 기록을 바꾸지 않아서 push한 커밋과 어긋나지 않고, 충돌도 3강, 6강과 같은 방법으로 풀어요.
 
 ### GitHub PR의 Merge 버튼
 
@@ -165,7 +165,7 @@ git branch -D feature/login-button
 cd ..
 ```
 
-네 폴더를 VS Code Git Graph(05)로 열어 슬라이드 그림과 비교해 봐요.
+네 폴더를 VS Code Git Graph(5강)로 열어 슬라이드 그림과 비교해 봐요.
 
 ### 4. rebase 중 충돌이 나면
 
@@ -235,6 +235,6 @@ node ../tools/export.js slides git-merge-ways-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 07 · 커밋 전 변경 취소하기와 잠깐 보관하기](../07-git-restore-stash) · [커리큘럼](../README.md) · [다음: 09 · uv로 파이썬 시작하기 →](../09-python-uv)
+[← 이전: 터미널과 Git 7강 · 변경 취소와 임시 저장 (restore, stash)](../07-git-restore-stash) · [커리큘럼](../README.md) · [다음: 터미널과 Git 9강 · 파이썬 개발 환경 만들기 (uv) →](../09-python-uv)
 
 <!-- /curriculum:nav -->

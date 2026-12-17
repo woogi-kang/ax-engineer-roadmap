@@ -1,12 +1,12 @@
-# 118 · Firebase 2: Firestore
+# Firebase 2강 · Firestore 데이터베이스
 
-> 117까지 메뉴는 프로젝트 안 `data/menus.json` 파일에 있었어요. `/admin`에서 메뉴를 더하면 소스 코드 폴더의 파일이 바뀌고, 배포한 서버가 여러 대면 서버마다 파일이 따로 놀아요. 이번에는 메뉴를 Firestore의 `menus` 컬렉션으로 옮기고, 읽기, 추가, 품절, 삭제를 모두 Next 서버의 Admin SDK로 해요. 117에서 브라우저가 쓰던 웹 SDK는 메뉴를 읽기만 하고, 쓰기는 보안 규칙으로 막아요.
+> 1강까지 메뉴는 프로젝트 안 `data/menus.json` 파일에 있었어요. `/admin`에서 메뉴를 더하면 소스 코드 폴더의 파일이 바뀌고, 배포한 서버가 여러 대면 서버마다 파일이 따로 놀아요. 이번에는 메뉴를 Firestore의 `menus` 컬렉션으로 옮기고, 읽기, 추가, 품절, 삭제를 모두 Next 서버의 Admin SDK로 해요. 1강에서 브라우저가 쓰던 웹 SDK는 메뉴를 읽기만 하고, 쓰기는 보안 규칙으로 막아요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/118-firebase-firestore/firebase-firestore-slides.html) · [PDF 받기](https://axroadmap.com/decks/118-firebase-firestore/firebase-firestore-slides.pdf) | [117 · Firebase 1: 소개와 무료 플랜](../117-firebase-intro) | [119 · Firebase 3: Auth](../119-firebase-auth) |
+| [브라우저로 열기](https://axroadmap.com/decks/118-firebase-firestore/firebase-firestore-slides.html) · [PDF 받기](https://axroadmap.com/decks/118-firebase-firestore/firebase-firestore-slides.pdf) | [Firebase 1강 · Firebase 소개와 요금제](../117-firebase-intro) | [Firebase 3강 · 로그인 (Auth)](../119-firebase-auth) |
 
 <!-- /curriculum:top -->
 
@@ -18,25 +18,25 @@
 - 다음 메뉴 번호와 품절 바꾸기를 `runTransaction`으로 묶어야 하는 까닭을 실제 출력으로 설명할 수 있어요.
 - `"use cache"`와 `updateTag("menus")` 덕분에 Firestore를 언제 읽는지 dev 로그로 확인할 수 있어요.
 - 보안 규칙에 `menus`를 읽기만 열고, Admin SDK는 그 규칙을 건너뛴다는 것을 설명할 수 있어요.
-- Admin SDK, 웹 SDK, 114의 `pg`, 115의 `supabase-js`를 "어디서 도는지"와 "규칙을 지나는지"로 나눠 말할 수 있어요.
+- Admin SDK, 웹 SDK, Supabase 2강의 `pg`, Supabase 3강의 `supabase-js`를 "어디서 도는지"와 "규칙을 지나는지"로 나눠 말할 수 있어요.
 
 ## 시작하기 전에
 
-- 117의 끝 상태를 써요. `~/next-cafe`에 웹 SDK(`firebase`)와 `lib/firebase/client.ts`, 손님 한마디(`reviews`)용 `firestore.rules`, `firebase.json`이 있어요. 메뉴는 아직 `data/menus.json`에 있어요.
-- Firebase Emulator Suite를 117처럼 켜요. 프로젝트 ID는 `demo-next-cafe`예요. `demo-`로 시작하는 ID는 클라우드에 연결하지 않는 연습용이에요.
-- 100의 `"use cache"`, `cacheLife`, `cacheTag`, `updateTag`, 102의 `.env.local`과 `NEXT_PUBLIC_`, 103의 Vercel 환경 변수, 104의 Server Action, 114의 `server-only`와 `node --env-file`을 배운 것으로 써요.
+- 1강의 끝 상태를 써요. `~/next-cafe`에 웹 SDK(`firebase`)와 `lib/firebase/client.ts`, 손님 한마디(`reviews`)용 `firestore.rules`, `firebase.json`이 있어요. 메뉴는 아직 `data/menus.json`에 있어요.
+- Firebase Emulator Suite를 1강처럼 켜요. 프로젝트 ID는 `demo-next-cafe`예요. `demo-`로 시작하는 ID는 클라우드에 연결하지 않는 연습용이에요.
+- Next.js 7강의 `"use cache"`, `cacheLife`, `cacheTag`, `updateTag`, Next.js 9강의 `.env.local`과 `NEXT_PUBLIC_`, Next.js 10강의 Vercel 환경 변수, Next.js 11강의 Server Action, Supabase 2강의 `server-only`와 `node --env-file`을 배운 것으로 써요.
 - 슬라이드의 출력과 화면은 모두 에뮬레이터에 붙인 앱에서 받았어요. 서비스 계정 키도 연습용으로 만든 가짜 키예요. 클라우드 프로젝트로 할 때는 콘솔에서 받은 진짜 키를 같은 자리에 넣어요.
-- 다루지 않아요: 실시간 구독(`onSnapshot`), 복합 색인, 하위 컬렉션, 로그인(119), 주문 옮기기(119), Cloud Functions.
+- 다루지 않아요: 실시간 구독(`onSnapshot`), 복합 색인, 하위 컬렉션, 로그인(3강), 주문 옮기기(3강), Cloud Functions.
 
 ## 구성
 
 | 파트 | 쪽 | 내용 |
 | --- | --- | --- |
 | 들어가기 | 1~2 | 표지, 순서 |
-| 1 · 왜 필요한가 | 3~5 | `/admin`의 추가가 `data/menus.json`을 바꾸는 장면, 117 규칙으로는 메뉴를 브라우저에 맡길 수 없는 까닭, 두 길(웹 SDK와 Admin SDK) 큰 그림 |
+| 1 · 왜 필요한가 | 3~5 | `/admin`의 추가가 `data/menus.json`을 바꾸는 장면, 1강 규칙으로는 메뉴를 브라우저에 맡길 수 없는 까닭, 두 길(웹 SDK와 Admin SDK) 큰 그림 |
 | 2 · 가장 작은 예제 | 6~13 | 패키지 설치, 서비스 계정 키 파일, `.env.local`의 세 값과 `.env.example`, `lib/firebase/admin.ts`, `seed-menus.mjs`, 에뮬레이터 UI의 `menus`, `getMenus`, `/menu`와 dev 로그 |
-| 3 · 하나씩 보기 | 14~20 | `addMenu`와 트랜잭션, 관리자 둘이 동시에 더하는 실험, `toggleMenuSoldOut`, `deleteMenu`와 삭제 버튼, `updateTag`와 dev 로그, 규칙에 `menus` 더하기, 117에서 바뀐 파일 |
-| 4 · 비교 | 21~22 | 117의 파일과 118의 Firestore, Admin SDK·웹 SDK·`pg`·`supabase-js` |
+| 3 · 하나씩 보기 | 14~20 | `addMenu`와 트랜잭션, 관리자 둘이 동시에 더하는 실험, `toggleMenuSoldOut`, `deleteMenu`와 삭제 버튼, `updateTag`와 dev 로그, 규칙에 `menus` 더하기, 1강에서 바뀐 파일 |
+| 4 · 비교 | 21~22 | 1강의 파일과 2강의 Firestore, Admin SDK·웹 SDK·`pg`·`supabase-js` |
 | 5 · 오류와 함정 | 23~28 | 브라우저에서 쓰면 `PERMISSION_DENIED`, 클라이언트 컴포넌트에서 `admin.ts`, 키에 `NEXT_PUBLIC_`, `Failed to parse private key.`, `credentials` 경고, `--env-file`을 뺀 seed |
 | 6 · 실제 상황 | 29~31 | Vercel의 세 값, `next build`도 Firestore를 읽어요, 읽은 문서 수와 무료 한도 |
 | 정리 | 32~34 | 막힐 때 보는 표, 오늘 배운 것, 한 장 요약 |
@@ -55,12 +55,12 @@
 | 무엇 | 누가 | 쓰는 값 |
 | --- | --- | --- |
 | 메뉴 읽기, 추가, 품절, 삭제 | 서버의 Admin SDK (`firebase-admin`) | `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`, `FIREBASE_PRIVATE_KEY` (서버만, `NEXT_PUBLIC_` 없음) |
-| 손님 한마디 쓰기, 메뉴 읽기 실험 | 브라우저의 웹 SDK (`firebase`, 117) | `NEXT_PUBLIC_FIREBASE_*` (보여도 되는 값) |
+| 손님 한마디 쓰기, 메뉴 읽기 실험 | 브라우저의 웹 SDK (`firebase`, 1강) | `NEXT_PUBLIC_FIREBASE_*` (보여도 되는 값) |
 | 누가 무엇을 할 수 있는지 | `firestore.rules` | 웹 SDK에만 적용돼요 |
 
 - 서비스 계정 키는 프로젝트의 모든 데이터를 읽고 쓰는 열쇠예요. Firebase 문서는 서버용 라이브러리가 보안 규칙을 모두 건너뛴다고 적어요. 그래서 키는 서버에만 두고, 키 파일은 저장소에 올리지 않아요.
 - 웹 SDK 설정값(`NEXT_PUBLIC_FIREBASE_API_KEY` 같은 값)은 브라우저에 보여도 돼요. 이 값으로 들어오면 규칙이 허락한 것만 할 수 있어요.
-- 114·115와 짝지으면 Admin SDK는 `pg`(비밀 값, RLS를 건너뜀), 웹 SDK는 publishable 키를 쓰는 `supabase-js`(공개 값, RLS를 지남)와 같은 자리예요.
+- Supabase 2강·3강과 짝지으면 Admin SDK는 `pg`(비밀 값, RLS를 건너뜀), 웹 SDK는 publishable 키를 쓰는 `supabase-js`(공개 값, RLS를 지남)와 같은 자리예요.
 
 ```ts
 // lib/firebase/admin.ts
@@ -88,9 +88,9 @@ export const adminDb = getFirestore(app);
 - `replace(/\\n/g, "\n")`: 키를 큰따옴표 없이 붙여 넣으면 `\n`이 두 글자로 남아요. 그때 진짜 줄바꿈으로 바꿔 줘요. 큰따옴표로 감싸면 Next가 이미 줄바꿈으로 바꿔 줘서 아무 일도 하지 않아요.
 - `.env.local`에 `FIRESTORE_EMULATOR_HOST`가 있으면 Admin SDK는 클라우드 대신 에뮬레이터로 가요. 연습할 때만 넣어요.
 
-114의 Postgres와 짝지으면 이래요.
+Supabase 2강의 Postgres와 짝지으면 이래요.
 
-| Firestore | 114의 Postgres |
+| Firestore | Supabase 2강의 Postgres |
 | --- | --- |
 | 컬렉션 `menus` | 표 `menus` |
 | 문서 `"2"` | `id`가 2인 줄 |
@@ -100,9 +100,9 @@ export const adminDb = getFirestore(app);
 
 ## 실습
 
-### 1. 117의 저장이 어디로 가는지 보기
+### 1. 1강의 저장이 어디로 가는지 보기
 
-117 상태에서 `/admin`으로 바닐라라떼 6000원을 더한 뒤 확인해요.
+1강 상태에서 `/admin`으로 바닐라라떼 6000원을 더한 뒤 확인해요.
 
 ```bash
 git status --short -- data
@@ -138,7 +138,7 @@ To address all issues (including breaking changes), run:
 Run `npm audit` for details.
 ```
 
-설치 전에 `npm warn ERESOLVE` 경고가 여러 줄 나와요. eslint 쪽 경고라 그대로 둬요. `moderate` 7개는 117에서 설치한 `firebase-tools` 쪽에서 와요. `npm audit fix --force`는 다른 패키지의 큰 버전을 바꿀 수 있어서 수업에서는 치지 않아요.
+설치 전에 `npm warn ERESOLVE` 경고가 여러 줄 나와요. eslint 쪽 경고라 그대로 둬요. `moderate` 7개는 1강에서 설치한 `firebase-tools` 쪽에서 와요. `npm audit fix --force`는 다른 패키지의 큰 버전을 바꿀 수 있어서 수업에서는 치지 않아요.
 
 ### 3. 서비스 계정 키와 `.env.local`
 
@@ -199,7 +199,7 @@ console.log(`메뉴 ${menus.length}개를 옮겼어요`);
 에뮬레이터를 켠 터미널은 그대로 두고, 다른 터미널에서 실행해요.
 
 ```bash
-npx firebase emulators:start --project demo-next-cafe   # 117과 같아요 (터미널 1)
+npx firebase emulators:start --project demo-next-cafe   # 1강과 같아요 (터미널 1)
 node --env-file=.env.local scripts/seed-menus.mjs        # 터미널 2
 ```
 
@@ -260,7 +260,7 @@ export async function deleteMenu(id: number): Promise<void> {
 
 - 트랜잭션 안에서는 읽기(`tx.get`)를 먼저, 쓰기(`tx.create`, `tx.update`)를 나중에 해요. 읽은 문서가 그사이 바뀌면 Firestore가 함수를 처음부터 다시 돌려요.
 - `tx.create`는 같은 ID의 문서가 이미 있으면 실패해요. 남의 메뉴를 덮어쓰지 않아요.
-- `delete()`는 없는 문서를 지워도 오류가 나지 않아요. 114의 `rowCount`처럼 지운 개수를 알려 주지 않아요.
+- `delete()`는 없는 문서를 지워도 오류가 나지 않아요. Supabase 2강의 `rowCount`처럼 지운 개수를 알려 주지 않아요.
 
 `app/admin/actions.ts`에는 `removeMenu`를 더하고, `app/admin/page.tsx`의 줄마다 삭제 버튼을 달아요.
 
@@ -328,10 +328,10 @@ node --env-file=.env.local race.mjs
 | 명령 | 하는 일 |
 | --- | --- |
 | `npm install firebase-admin server-only` | 서버용 Firebase와 서버 전용 표시를 설치해요 |
-| `npx firebase emulators:start --project demo-next-cafe` | 117처럼 에뮬레이터를 켜요. 규칙을 고친 뒤에도 다시 켜요 |
+| `npx firebase emulators:start --project demo-next-cafe` | 1강처럼 에뮬레이터를 켜요. 규칙을 고친 뒤에도 다시 켜요 |
 | `node --env-file=.env.local scripts/seed-menus.mjs` | `data/menus.json`의 메뉴 네 개를 `menus` 컬렉션에 옮겨요 |
 | `npm run dev` | `/menu`, `/admin`을 열고 dev 로그에서 진짜 읽기와 `Cache` 줄을 봐요 |
-| `git diff --stat f117 f118` | 117에서 바뀐 파일을 봐요 |
+| `git diff --stat f117 f118` | 1강에서 바뀐 파일을 봐요 |
 
 ## 문제 해결
 
@@ -418,7 +418,7 @@ node ../tools/boxcheck.js slides
 node ../tools/playshots.js firebase-firestore-slides.html /home/claude/review/118/played
 ```
 
-`capture.sh`를 돌리기 전에 112의 공지 서버(127.0.0.1:8000)가 켜져 있어야 해요. 에뮬레이터와 dev 서버는 `capture.sh`가 켜고 끝나면 꺼요. 원본 출력은 `/home/claude/w/r118/captures/`에 있어요.
+`capture.sh`를 돌리기 전에 Next.js 19강의 공지 서버(127.0.0.1:8000)가 켜져 있어야 해요. 에뮬레이터와 dev 서버는 `capture.sh`가 켜고 끝나면 꺼요. 원본 출력은 `/home/claude/w/r118/captures/`에 있어요.
 
 </details>
 
@@ -426,6 +426,6 @@ node ../tools/playshots.js firebase-firestore-slides.html /home/claude/review/11
 
 <!-- curriculum:nav -->
 
-[← 이전: 117 · Firebase 1: 소개와 무료 플랜](../117-firebase-intro) · [커리큘럼](../README.md) · [다음: 119 · Firebase 3: Auth →](../119-firebase-auth)
+[← 이전: Firebase 1강 · Firebase 소개와 요금제](../117-firebase-intro) · [커리큘럼](../README.md) · [다음: Firebase 3강 · 로그인 (Auth) →](../119-firebase-auth)
 
 <!-- /curriculum:nav -->

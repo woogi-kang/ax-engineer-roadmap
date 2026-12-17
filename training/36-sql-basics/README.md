@@ -1,12 +1,12 @@
-# 36 · SQL 1 (골라 보기, 고치기, 자료형)
+# SQL 1강 · 데이터 조회와 수정 (SELECT, UPDATE)
 
-> 34에서 PostgreSQL을 켜고 표 하나를 만들어 전부 꺼내 봤어요. 이번에는 35 수업의 `my-pg` 컨테이너와 `shop_demo` 데이터베이스를 그대로 써서, 열마다 자료형을 고르고 표에서 필요한 줄만 골라 보고 고치고 지워요. 마지막에 회원 목록으로 실제 상황 예제를 풀어요.
+> Docker와 데이터베이스 6강에서 PostgreSQL을 켜고 표 하나를 만들어 전부 꺼내 봤어요. 이번에는 Docker와 데이터베이스 7강 수업의 `my-pg` 컨테이너와 `shop_demo` 데이터베이스를 그대로 써서, 열마다 자료형을 고르고 표에서 필요한 줄만 골라 보고 고치고 지워요. 마지막에 회원 목록으로 실제 상황 예제를 풀어요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/36-sql-basics/sql-basics-slides.html) · [PDF 받기](https://axroadmap.com/decks/36-sql-basics/sql-basics-slides.pdf) | [35 · Docker 5 (명령어 한눈에 보기)](../35-docker-cli) | [37 · SQL 2 (제약 조건으로 표 설계하기)](../37-sql-constraints) |
+| [브라우저로 열기](https://axroadmap.com/decks/36-sql-basics/sql-basics-slides.html) · [PDF 받기](https://axroadmap.com/decks/36-sql-basics/sql-basics-slides.pdf) | [Docker와 데이터베이스 7강 · Docker 명령어 정리](../35-docker-cli) | [SQL 2강 · 제약 조건으로 테이블 설계하기](../37-sql-constraints) |
 
 <!-- /curriculum:top -->
 
@@ -24,12 +24,12 @@
 
 ## 시작하기 전에
 
-| 할 일 | 챕터 |
+| 할 일 | 강의 |
 | --- | :---: |
-| 표, 행과 열, 기본 키, `CREATE TABLE`, `INSERT`, `SELECT` 읽기 | 32 |
-| `docker exec -it pg psql -U postgres`, `\l`, `\c`, `\dt`, `\d`, `\q` | 34 |
-| `my-pg` 컨테이너, `pgdata` 볼륨, `shop_demo` 데이터베이스 | 35 |
-| 리스트 고르기와 정렬(`sorted`, `key=`, 컴프리헨션)과 비교할 때 | 15, 22, 23 |
+| 표, 행과 열, 기본 키, `CREATE TABLE`, `INSERT`, `SELECT` 읽기 | Docker와 데이터베이스 4강 |
+| `docker exec -it pg psql -U postgres`, `\l`, `\c`, `\dt`, `\d`, `\q` | Docker와 데이터베이스 6강 |
+| `my-pg` 컨테이너, `pgdata` 볼륨, `shop_demo` 데이터베이스 | Docker와 데이터베이스 7강 |
+| 리스트 고르기와 정렬(`sorted`, `key=`, 컴프리헨션)과 비교할 때 | 파이썬 프로그래밍 4강, 11강, 12강 |
 
 Docker Desktop을 켜 두고 macOS 터미널이나 Windows Git Bash에서 따라 쳐요. psql 안에서 치는 SQL은 끝에 `;`를 붙여요.
 
@@ -44,7 +44,7 @@ Docker Desktop을 켜 두고 macOS 터미널이나 Windows Git Bash에서 따라
 | 4. 고치고 지우기 | 24–30 | `UPDATE`, 계산해서 고치기, `DELETE`, `RETURNING`, `WHERE`를 뺀 사고, `DROP ... IF EXISTS`, 파이썬과 비교 |
 | 5. 자주 나는 오류 | 31–33 | 큰따옴표와 닫지 않은 작은따옴표, 열 이름 오타와 빠진 쉼표, 형식이 다른 값 |
 | 6. 실제 상황 예제 | 34–37 | 회원 찾기, `DISTINCT`로 사는 구 보기, 등급 올리기, 탈퇴 처리 |
-| 정리 | 38–40 | 37에서 배울 것, 막힐 때, 한 장 요약 |
+| 정리 | 38–40 | 2강에서 배울 것, 막힐 때, 한 장 요약 |
 
 ## 핵심 개념
 
@@ -72,7 +72,7 @@ Docker Desktop을 켜 두고 macOS 터미널이나 Windows Git Bash에서 따라
 | 예, 아니요 | `BOOLEAN` | psql은 `t`, `f`로 보여 줘요 |
 | 날짜, 시각 | `DATE`, `TIME`, `TIMESTAMP`, `TIMESTAMPTZ` | 컨테이너 시간대는 UTC, `TIMESTAMPTZ`만 시간대를 따라 바뀌어요 |
 
-`UUID`와 `JSON`은 이름만 봐요. 번호를 자동으로 매기는 `SERIAL`과 `IDENTITY`는 37에서 배워요.
+`UUID`와 `JSON`은 이름만 봐요. 번호를 자동으로 매기는 `SERIAL`과 `IDENTITY`는 2강에서 배워요.
 
 ### 작은따옴표와 큰따옴표
 
@@ -82,7 +82,7 @@ Docker Desktop을 켜 두고 macOS 터미널이나 Windows Git Bash에서 따라
 
 ### 1. shop_demo 만들고 들어가기
 
-35에서 켠 `my-pg`가 없으면 먼저 켜요.
+Docker와 데이터베이스 7강에서 켠 `my-pg`가 없으면 먼저 켜요.
 
 ```bash
 docker run -d --name my-pg -e POSTGRES_PASSWORD=cafe1234 -p 5432:5432 -v pgdata:/var/lib/postgresql postgres:18
@@ -348,6 +348,6 @@ node ../tools/export.js slides sql-basics-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 35 · Docker 5 (명령어 한눈에 보기)](../35-docker-cli) · [커리큘럼](../README.md) · [다음: 37 · SQL 2 (제약 조건으로 표 설계하기) →](../37-sql-constraints)
+[← 이전: Docker와 데이터베이스 7강 · Docker 명령어 정리](../35-docker-cli) · [커리큘럼](../README.md) · [다음: SQL 2강 · 제약 조건으로 테이블 설계하기 →](../37-sql-constraints)
 
 <!-- /curriculum:nav -->

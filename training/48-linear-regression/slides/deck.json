@@ -5,7 +5,7 @@
     "at": "2026-11-24T07:00:00Z"
   },
   "lists": "css",
-  "title": "첫 머신러닝 모델 (선형 회귀)",
+  "title": "선형 회귀",
   "order": [
     "cover",
     "toc",
@@ -68,7 +68,7 @@
       "start": "errors"
     },
     "p4": {
-      "description": "특이 매물과 47 비교",
+      "description": "특이 매물과 데이터 분석 3강 비교",
       "start": "mask"
     },
     "p5": {

@@ -1,12 +1,12 @@
-# 116 · Supabase 4: Storage
+# Supabase 4강 · 파일 저장소 (Storage)
 
-> 112에서 `/admin`으로 추가한 메뉴는 사진이 늘 `/images/new.jpg`였어요. `public` 폴더에 사진을 더 넣어도 켜 둔 서버는 그 파일을 모르고, 배포한 사이트라면 사진 한 장마다 다시 배포해야 해요. 이번에는 사진과 영수증 같은 파일을 Supabase Storage의 버킷에 두고, 표에는 그 주소만 적어요. 역할은 115까지와 같아요. 표 읽기와 쓰기는 서버에서 pg로 하고, 파일은 supabase-js의 Storage로 로그인 세션을 실어 올려요. 그래서 `storage.objects`의 정책이 실제로 열고 막아요. 실습은 115에서 이어 쓰는 `~/next-cafe`와 로컬 Supabase(`npx supabase start`)로 해요.
+> Next.js 19강에서 `/admin`으로 추가한 메뉴는 사진이 늘 `/images/new.jpg`였어요. `public` 폴더에 사진을 더 넣어도 켜 둔 서버는 그 파일을 모르고, 배포한 사이트라면 사진 한 장마다 다시 배포해야 해요. 이번에는 사진과 영수증 같은 파일을 Supabase Storage의 버킷에 두고, 표에는 그 주소만 적어요. 역할은 3강까지와 같아요. 표 읽기와 쓰기는 서버에서 pg로 하고, 파일은 supabase-js의 Storage로 로그인 세션을 실어 올려요. 그래서 `storage.objects`의 정책이 실제로 열고 막아요. 실습은 3강에서 이어 쓰는 `~/next-cafe`와 로컬 Supabase(`npx supabase start`)로 해요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/116-supabase-storage/supabase-storage-slides.html) · [PDF 받기](https://axroadmap.com/decks/116-supabase-storage/supabase-storage-slides.pdf) | [115 · Supabase 3: 로그인과 내 주문](../115-supabase-auth) | [117 · Firebase 1: 소개와 무료 플랜](../117-firebase-intro) |
+| [브라우저로 열기](https://axroadmap.com/decks/116-supabase-storage/supabase-storage-slides.html) · [PDF 받기](https://axroadmap.com/decks/116-supabase-storage/supabase-storage-slides.pdf) | [Supabase 3강 · 로그인과 사용자별 데이터](../115-supabase-auth) | [Firebase 1강 · Firebase 소개와 요금제](../117-firebase-intro) |
 
 <!-- /curriculum:top -->
 
@@ -23,9 +23,9 @@
 
 ## 시작하기 전에
 
-- 115의 끝 상태를 써요. `~/next-cafe`의 `data/menus.ts`와 `data/orders.ts`는 `lib/db.ts`의 pg로 표를 읽고 써요. `lib/supabase/server.ts`, 맨 위 `proxy.ts`, `/login`, `/my-orders`가 있고, 테스트 계정 `a@example.com`, `b@example.com`이 있어요.
-- `.env.local`의 `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `DATABASE_URL`은 102에서 배운 대로 둬요. 배포한 사이트는 103에서 넣은 Vercel 환경 변수를 그대로 써요.
-- 폼은 104의 Server Action과 105의 `useActionState`를 그대로 써요.
+- 3강의 끝 상태를 써요. `~/next-cafe`의 `data/menus.ts`와 `data/orders.ts`는 `lib/db.ts`의 pg로 표를 읽고 써요. `lib/supabase/server.ts`, 맨 위 `proxy.ts`, `/login`, `/my-orders`가 있고, 테스트 계정 `a@example.com`, `b@example.com`이 있어요.
+- `.env.local`의 `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `DATABASE_URL`은 Next.js 9강에서 배운 대로 둬요. 배포한 사이트는 Next.js 10강에서 넣은 Vercel 환경 변수를 그대로 써요.
+- 폼은 Next.js 11강의 Server Action과 Next.js 12강의 `useActionState`를 그대로 써요.
 - 올릴 사진을 하나 준비해요. 1MB보다 작은 사진으로 시작하고, 큰 사진은 5파트에서 따로 해 봐요.
 - 다루지 않아요: 사진 크기 바꾸기(Image Transformations), 큰 파일 나눠 올리기, 브라우저에서 바로 올리기, 지운 메뉴의 사진 정리, `/admin` 화면의 로그인 확인.
 
@@ -34,7 +34,7 @@
 | 파트 | 쪽 | 내용 |
 | --- | --- | --- |
 | 들어가기 | 1~2 | 표지, 순서 |
-| 1 · 왜 필요한가 | 3~5 | 112의 메뉴 추가는 사진이 늘 `new.jpg`, 켜 둔 서버에 넣은 `public` 사진은 404, 표는 pg로 쓰고 파일은 supabase-js로 Storage에 올리는 큰 그림 |
+| 1 · 왜 필요한가 | 3~5 | Next.js 19강의 메뉴 추가는 사진이 늘 `new.jpg`, 켜 둔 서버에 넣은 `public` 사진은 404, 표는 pg로 쓰고 파일은 supabase-js로 Storage에 올리는 큰 그림 |
 | 2 · 가장 작은 예제 | 6~12 | `menu-images`를 Public으로, `receipts`는 Public을 끄고 만들기, `/admin` 폼의 사진 칸, `createMenu`의 `upload`, 정책이 없을 때 막히는 장면, `db/storage.sql`의 첫 정책, 다시 올려서 생긴 `storage.objects` 한 줄 |
 | 3 · 하나씩 보기 | 13~24 | 로그아웃하고 올리면(예측 문제), 코드가 짓는 파일 이름, `getPublicUrl`은 주소 글자만, `addMenu`의 세 번째 인자, `remotePatterns`, `/menu`의 새 사진, 영수증 정책과 `uploadReceipt`, 60초 서명 주소, 60초 뒤 닫히는 주소, b 계정이 못 여는 a의 영수증 |
 | 4 · 비교 | 25~26 | 공개 버킷과 비공개 버킷, 표는 서버 코드가 지키고 파일은 Storage 정책이 지켜요 |
@@ -80,7 +80,7 @@ const menu = await addMenu(result.data.name, result.data.price, image);
 ```
 
 - `getPublicUrl`에는 `await`가 없어요. 서버에 묻지 않고 프로젝트 주소, `storage/v1/object/public`, 버킷 이름, 경로를 이어 붙인 글자예요. 없는 파일 이름을 줘도 주소가 나와요.
-- `addMenu(name, price, image = "/images/new.jpg")`는 112부터 쓰던 함수예요. 사진을 고르지 않으면 기본값이 들어가고, 고르면 Storage 주소가 `insert into menus (name, price, image)`로 들어가요.
+- `addMenu(name, price, image = "/images/new.jpg")`는 Next.js 19강부터 쓰던 함수예요. 사진을 고르지 않으면 기본값이 들어가고, 고르면 Storage 주소가 `insert into menus (name, price, image)`로 들어가요.
 
 ```ts
 // next.config.ts (images 부분)
@@ -215,8 +215,8 @@ slides/
   deck.json          장 순서와 파트 구분
   *.html             한 장에 한 파일 (1920x1080, 발표자 노트는 <aside>)
 tools/
-  pages/s115/        115 끝 모양의 파일 (git show s115:<파일>)
-  pages/s116/        116 끝 모양의 파일 (git show s116:<파일>)
+  pages/s115/        3강 끝 모양의 파일 (git show s115:<파일>)
+  pages/s116/        4강 끝 모양의 파일 (git show s116:<파일>)
   pages/detour/      잠깐 바꿔 본 파일: 고른 이름 그대로 쓰는 actions.ts, bodySizeLimit을 넣은 next.config.ts
   capture/           실제 출력과 화면을 받은 스크립트 (Playwright, supabase-js, Pillow)
   collect.py         작업 폴더의 captures/를 out/res.json과 out/shots/로 옮겨요 (token과 키는 가려요)
@@ -242,7 +242,7 @@ supabase-storage-slides.pdf    슬라이드 PDF (Git에 올리지 않아요)
 /home/claude/w/use.sh s115 /home/claude/w/r116
 psql "$DATABASE_URL" -f db/menus.sql && psql "$DATABASE_URL" -f db/orders.sql
 TEST_PW=… node tools/signup.mjs
-# 2. 115 끝 화면을 찍고, s116으로 바꿔 버킷을 만들고 정책 전후를 찍어요
+# 2. 3강 끝 화면을 찍고, s116으로 바꿔 버킷을 만들고 정책 전후를 찍어요
 /home/claude/w/use.sh s116 /home/claude/w/r116
 node tools/studio.cjs create
 TEST_PW=… node tools/cap.cjs upload a@example.com "바닐라 라떼" 6000 vanilla.jpg s116-nopolicy-login
@@ -268,6 +268,6 @@ node ../tools/playshots.js supabase-storage-slides.html /home/claude/review/116/
 
 <!-- curriculum:nav -->
 
-[← 이전: 115 · Supabase 3: 로그인과 내 주문](../115-supabase-auth) · [커리큘럼](../README.md) · [다음: 117 · Firebase 1: 소개와 무료 플랜 →](../117-firebase-intro)
+[← 이전: Supabase 3강 · 로그인과 사용자별 데이터](../115-supabase-auth) · [커리큘럼](../README.md) · [다음: Firebase 1강 · Firebase 소개와 요금제 →](../117-firebase-intro)
 
 <!-- /curriculum:nav -->

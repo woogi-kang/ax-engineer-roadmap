@@ -5,7 +5,7 @@
     "at": "2026-12-09T05:00:00Z"
   },
   "lists": "js",
-  "title": "React 12: 새로고침해도 장바구니 남기기",
+  "title": "localStorage에 데이터 저장하기",
   "order": [
     "cover",
     "toc",

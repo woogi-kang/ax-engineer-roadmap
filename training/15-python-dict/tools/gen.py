@@ -254,8 +254,8 @@ NB = "basics.ipynb"
 # cover
 # =====================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 15</p>',
-       '<h1 style="font-size:92px;font-weight:900;line-height:1.1;color:#F6F5F1">파이썬 기초 4<br><span' + SLAM(1) + ' style="display:inline-block">딕셔너리</span></h1>',
+       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 파이썬 프로그래밍 4강</p>',
+       '<h1 style="font-size:92px;font-weight:900;line-height:1.1;color:#F6F5F1"><span' + SLAM(1) + ' style="display:inline-block">딕셔너리</span></h1>',
        '<p style="font-size:40px;line-height:1.4;color:#BFC6D4">번호 대신 키로<br>값을 찾고 바꾸기</p>']
 cov.append(p(f"position:absolute;left:1010px;top:300px;font-family:{MONO};font-size:44px;font-weight:700;color:#9DBDEB;white-space:pre", e('menu["latte"]')))
 cov.append(p(f"position:absolute;left:1500px;top:300px;font-family:{MONO};font-size:44px;font-weight:700;color:#E6E9EF;white-space:pre", "→ 5000"))
@@ -266,14 +266,14 @@ for i, (k, v) in enumerate(M0):
                + '<div style="flex:1;display:flex;align-items:center;justify-content:center">' + p(f"font-family:{MONO};font-size:52px;font-weight:700;color:{'#FFFFFF' if on else '#8A93A3'}", v) + '</div></div>')
 cov.append(tick(1420, 372, 1420, 412, "#9DBDEB", dot=False))
 cov.append(shine(2, "cv-l1"))
-W("cover", cov, "이번 챕터는 번호 대신 이름(키)으로 값을 찾는 딕셔너리예요. 13에서 리스트와 튜플에 주문을 담고, 14에서 in과 2차원 리스트를 봤어요. 1파트는 만들고 꺼내기, 2파트는 바꾸고 지우기, 3파트는 for로 둘러보기예요. 4파트는 리스트와 섞고, 5파트는 리스트·튜플과 비교한 뒤 카페 예제 세 개로 마무리해요. 모든 예제는 12~14에서 쓰던 노트북 셀에 이어서 적고 실행해요.", ("intro", "들어가기"))
+W("cover", cov, "이번 챕터는 번호 대신 이름(키)으로 값을 찾는 딕셔너리예요. 2강에서 리스트와 튜플에 주문을 담고, 3강에서 in과 2차원 리스트를 봤어요. 1파트는 만들고 꺼내기, 2파트는 바꾸고 지우기, 3파트는 for로 둘러보기예요. 4파트는 리스트와 섞고, 5파트는 리스트·튜플과 비교한 뒤 카페 예제 세 개로 마무리해요. 모든 예제는 1~3강에서 쓰던 노트북 셀에 이어서 적고 실행해요.", ("intro", "들어가기"))
 
 ORDER.append("toc")   # written last, after page numbers are known
 
 # =====================================================================
 # ready: the notebook itself is the picture; the cursor shows what to open, in order
 # =====================================================================
-o = [sec("ready")] + head("들어가기", "14에서 쓰던 노트북에 이어서 적어요", JP)
+o = [sec("ready")] + head("들어가기", "3강에서 쓰던 노트북에 이어서 적어요", JP)
 BX, BY, BW = 96, 230, 1728
 o.append(f'<div style="position:absolute;left:{BX}px;top:{BY}px;width:{BW}px;height:300px;background:#FFFFFF;border:2px solid {LINE};border-radius:22px;overflow:hidden">'
          f'<div style="height:84px;background:#ECEAE3;display:flex;flex-direction:row;align-items:center;padding:0 30px;gap:18px">'
@@ -297,8 +297,8 @@ o.append(keys(4, 1380, 380, "Shift+Enter"))
 o.append(f'<div data-build-in="cursor-off order 5" style="position:absolute;left:0;top:0;width:1px;height:1px"></div>')
 o.append(hair(96, 840, 1728))
 o.append(p(f"position:absolute;left:96px;top:868px;width:1728px;font-size:28px;line-height:1.6;color:{SUB}",
-           "기억이 안 나면 먼저 다시 봐요. &#160;노트북과 커널 <b style='color:" + INK + "'>09 · 25–27쪽</b> &#160;·&#160; f-string, 리스트, for <b style='color:" + INK + "'>13</b> &#160;·&#160; in, 2차원 리스트 <b style='color:" + INK + "'>14</b>"))
-W("ready", o, "09에서 만든 hello-uv 폴더를 열고 12~14에서 쓰던 basics.ipynb에 이어서 적어요. 오른쪽 위 커널이 .venv인지 꼭 봐요. 13의 f-string과 리스트, 튜플, for, 14의 in을 그대로 써요. 셀 번호는 파트마다 [1]부터 다시 셌어요. 슬라이드의 출력은 tools/demo.sh가 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요.")
+           "기억이 안 나면 먼저 다시 봐요. &#160;노트북과 커널 <b style='color:" + INK + "'>터미널과 Git 9강 · 25–27쪽</b> &#160;·&#160; f-string, 리스트, for <b style='color:" + INK + "'>2강</b> &#160;·&#160; in, 2차원 리스트 <b style='color:" + INK + "'>3강</b>"))
+W("ready", o, "터미널과 Git 9강에서 만든 hello-uv 폴더를 열고 1~3강에서 쓰던 basics.ipynb에 이어서 적어요. 오른쪽 위 커널이 .venv인지 꼭 봐요. 2강의 f-string과 리스트, 튜플, for, 3강의 in을 그대로 써요. 셀 번호는 파트마다 [1]부터 다시 셌어요. 슬라이드의 출력은 tools/demo.sh가 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요.")
 
 # =====================================================================
 # part 1: make and read
@@ -317,7 +317,7 @@ o += row_of("w-b", [('"name"', '"kim"'), ('"kor"', "90"), ('"eng"', "85"), ('"ma
 o.append(ring(3, 940 + 2 * 220, 560, 206, 190, K1))
 o.append(tag(940 + 2 * 220 - 40, 800, "읽기만 해도 영어 점수예요", K1, 3, 26, lead=False))
 o.append(caption("문에 적힌 이름이 키(key), 안에 든 것이 값(value)이에요.", 930, 3))
-W("d-why", o, "리스트는 번호로, 딕셔너리는 이름(키)으로 값을 찾아요. 13에서 학생 한 명의 점수를 리스트에 담으면 student[2]처럼 번호로 꺼냈어요. 2번이 영어라는 건 코드를 쓴 사람이 외워 둬야 해요. 딕셔너리는 사물함처럼 칸마다 문에 이름을 붙여 둬요. 문에 적힌 이름을 키, 안에 든 것을 값이라고 불러요. student[\"eng\"]는 읽기만 해도 영어 점수인 걸 알아요. 결과는 둘 다 85예요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요. 출력은 실제로 실행한 결과예요.", ("make", "만들고 꺼내기"))
+W("d-why", o, "리스트는 번호로, 딕셔너리는 이름(키)으로 값을 찾아요. 2강에서 학생 한 명의 점수를 리스트에 담으면 student[2]처럼 번호로 꺼냈어요. 2번이 영어라는 건 코드를 쓴 사람이 외워 둬야 해요. 딕셔너리는 사물함처럼 칸마다 문에 이름을 붙여 둬요. 문에 적힌 이름을 키, 안에 든 것을 값이라고 불러요. student[\"eng\"]는 읽기만 해도 영어 점수인 걸 알아요. 결과는 둘 다 85예요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요. 출력은 실제로 실행한 결과예요.", ("make", "만들고 꺼내기"))
 
 # --- d-big: where dictionaries live (step 2: big picture) ---
 o = [sec("d-big")] + head(EB1, "메뉴판이 바로 딕셔너리 모양이에요", K1)
@@ -405,7 +405,7 @@ o = [sec("d-short")] + head(EB1, "get은 긴 코드를 한 줄로 줄인 거예�
 cs = {"id": "c-s1", "lines": ['print(menu["cakee"] if "cakee" in menu else 5000)', 'print(menu.get("cakee", 5000))', 'print(menu["cake"] if "cake" in menu else 5000)', 'print(menu.get("cake", 5000))'], "n": 7,
       "out": ["5000", "5000", "6500", "6500"], "dim": {0: "#8A93A3", 2: "#8A93A3"}}
 ST = 250
-o.append(p(f"position:absolute;left:201px;top:200px;font-size:24px;font-weight:700;color:{GRAY}", "회색 줄은 참고, 읽기만 해요. if는 17에서 배워요."))
+o.append(p(f"position:absolute;left:201px;top:200px;font-size:24px;font-weight:700;color:{GRAY}", "회색 줄은 참고, 읽기만 해요. if는 6강에서 배워요."))
 o += cell(cs, 96, ST, 1110, sel=True)
 for i, t in [(0, "긴 방법"), (1, "줄인 방법")]:
     pass
@@ -419,7 +419,7 @@ S2 = 690
 o += cell(cs2, 96, S2, 760, attrs=bi("rise", 3))
 o.append(tag(lx(96, "None") + 50, oy(cs2, S2, 0), "cake 키는 있어요. 값 None을 그대로 줘요", RED, 4, 28))
 o.append(tag(lx(96, "None") + 50, oy(cs2, S2, 1), "기본값은 키가 없을 때만 써요", K1, 4, 28))
-W("d-short", o, "get(키, 기본값)은 '키가 있으면 꺼내고, 없으면 기본값'을 한 줄로 줄인 메서드예요. 원래는 키가 menu에 있는지 in으로 묻고, 있으면 대괄호로 꺼내고, 없으면 5000을 쓰는 코드를 써야 해요. if와 else는 17에서 배우니 지금은 이런 뜻이라고 읽기만 해요. cakee는 오타라 키가 없어서 두 줄 모두 5000, cake는 키가 있어서 두 줄 모두 6500이에요. 주의할 점이 하나 있어요. 기본값은 키가 없을 때만 써요. sale처럼 cake 키가 있고 값이 None이면 None이 그대로 나와요. 출력은 실제로 실행한 결과예요.")
+W("d-short", o, "get(키, 기본값)은 '키가 있으면 꺼내고, 없으면 기본값'을 한 줄로 줄인 메서드예요. 원래는 키가 menu에 있는지 in으로 묻고, 있으면 대괄호로 꺼내고, 없으면 5000을 쓰는 코드를 써야 해요. if와 else는 6강에서 배우니 지금은 이런 뜻이라고 읽기만 해요. cakee는 오타라 키가 없어서 두 줄 모두 5000, cake는 키가 있어서 두 줄 모두 6500이에요. 주의할 점이 하나 있어요. 기본값은 키가 없을 때만 써요. sale처럼 cake 키가 있고 값이 None이면 None이 그대로 나와요. 출력은 실제로 실행한 결과예요.")
 
 # =====================================================================
 # part 2: change
@@ -477,8 +477,8 @@ o += row_of("dl", [('"coffee"', "4500"), ('"latte"', "5500"), ('"cake"', "6500")
 o.append(name_label("menu", 96, 630, K2))
 o.append(cross(1, 96 + 3 * 442, DLY, 400, 210))
 o.append(cross(2, 96 + 2 * 442, DLY, 400, 210))
-o.append(caption("13의 리스트 pop은 번호를, 딕셔너리 pop은 키를 넣어요.", 950, 4))
-W("d-del", o, "del 뒤에 menu[키]를 적으면 그 키와 값이 함께 사라져요. pop도 지우는데, 지운 값을 돌려줘서 변수에 담을 수 있어요. cake의 6500이 price에 들어갔어요. 13에서 리스트의 pop은 번호를 넣었어요. 딕셔너리의 pop은 키를 넣어요. 이미 지운 tea를 한 번 더 지우면 KeyError가 나요. 꺼낼 때와 같은 오류예요. 출력은 실제로 실행한 결과예요.")
+o.append(caption("2강의 리스트 pop은 번호를, 딕셔너리 pop은 키를 넣어요.", 950, 4))
+W("d-del", o, "del 뒤에 menu[키]를 적으면 그 키와 값이 함께 사라져요. pop도 지우는데, 지운 값을 돌려줘서 변수에 담을 수 있어요. cake의 6500이 price에 들어갔어요. 2강에서 리스트의 pop은 번호를 넣었어요. 딕셔너리의 pop은 키를 넣어요. 이미 지운 tea를 한 번 더 지우면 KeyError가 나요. 꺼낼 때와 같은 오류예요. 출력은 실제로 실행한 결과예요.")
 
 FS = 34
 o = [sec("d-in")] + head(EB2, "in은 키 쪽만 봐요", K2)
@@ -498,7 +498,7 @@ o.append(hair(1040, 620, 784))
 o.append(p(f"position:absolute;left:1040px;top:650px;font-size:28px;font-weight:700;color:{SUB}", "값에서 찾으려면", bi("rise", 3)))
 o.append(at(1040, 700, mono("5500 in menu.values()", 38, K3), bi("rise", 3)))
 o.append(at(1040, 770, p(f"font-size:26px;font-weight:700;color:{GRAY}", "values()는 3파트에서 봐요"), bi("rise", 3)))
-W("d-in", o, "딕셔너리에 in을 쓰면 키 쪽만 찾아요. 14에서 in은 들어 있는지 True, False로 답한다고 했어요. latte는 키라 True고, tea는 앞 장에서 지워서 False예요. not in도 그대로 써요. 5500은 latte의 값이지만 키가 아니라서 False예요. 값에서 찾고 싶으면 3파트에서 볼 menu.values()에 in을 써요. 17에서 배울 if와 함께 쓰면 키가 있을 때만 꺼내는 코드를 만들어요. 출력은 실제로 실행한 결과예요.")
+W("d-in", o, "딕셔너리에 in을 쓰면 키 쪽만 찾아요. 3강에서 in은 들어 있는지 True, False로 답한다고 했어요. latte는 키라 True고, tea는 앞 장에서 지워서 False예요. not in도 그대로 써요. 5500은 latte의 값이지만 키가 아니라서 False예요. 값에서 찾고 싶으면 3파트에서 볼 menu.values()에 in을 써요. 6강에서 배울 if와 함께 쓰면 키가 있을 때만 꺼내는 코드를 만들어요. 출력은 실제로 실행한 결과예요.")
 FS = 30
 
 # =====================================================================
@@ -519,7 +519,7 @@ for g, (lbl, md) in enumerate([("keys()", "key"), ("values()", "val"), ("items()
     gx = 96 + g * 590
     o.append(name_label(lbl, gx, GY - 50, K3, g + 1))
     o += row_of(f"vw{g}-", M0, gx, GY, 168, 180, 12, K3, K3BG, mode=md, fs=38, kfs=22, attrs=bi("rise", g + 1))
-W("d-views", o, "keys는 키만, values는 값만, items는 (키, 값) 쌍을 모아요. items는 키와 값을 튜플 하나로 묶어서 모아요. 출력의 dict_keys, dict_values, dict_items는 딕셔너리에서 꺼내 보여 주는 모양이라는 뜻이에요. 보통 리스트가 필요하면 13에서 배운 list()로 감싸요. 이 파트도 새 커널이라 menu를 다시 만들어요. 출력은 실제로 실행한 결과예요.", ("browse", "둘러보기"))
+W("d-views", o, "keys는 키만, values는 값만, items는 (키, 값) 쌍을 모아요. items는 키와 값을 튜플 하나로 묶어서 모아요. 출력의 dict_keys, dict_values, dict_items는 딕셔너리에서 꺼내 보여 주는 모양이라는 뜻이에요. 보통 리스트가 필요하면 2강에서 배운 list()로 감싸요. 이 파트도 새 커널이라 menu를 다시 만들어요. 출력은 실제로 실행한 결과예요.", ("browse", "둘러보기"))
 
 o = [sec("d-list")] + head(EB3, "list()로 바꾸면 번호로 꺼낼 수 있어요", K3)
 cn = {"id": "c-n", "lines": ["keys = list(menu.keys())", "print(keys)", "print(keys[0])", "print(list(menu.values())[-1])", "pair = list(menu.items())[1]", "print(pair)", "print(pair[0], pair[1])"], "n": 2,
@@ -538,7 +538,7 @@ N2 = 820
 o += cell(cn2, 96, N2, 1100, attrs=bi("rise", 4))
 o.append(underline(4, lx(96, "TypeError: 'dict_keys' object is "), lx(96, "TypeError: 'dict_keys' object is not subscriptable"), oy(cn2, N2, 0) + 24, RED, 5))
 o.append(tag(1250, oy(cn2, N2, 0), "번호를 못 붙여요. list()로 먼저 바꿔요", RED, 4, 26, lead=False))
-W("d-list", o, "keys, values, items로 모은 것은 list()로 바꿔야 번호로 꺼낼 수 있어요. 13에서 배운 list()로 감싸면 보통 리스트가 돼서 [0], [-1]처럼 번호로 꺼내요. items()를 리스트로 바꾸면 값 하나하나가 (키, 값) 튜플이에요. 그래서 [1]로 꺼낸 pair에 다시 [0], [1]을 붙이면 키와 값이 나와요. menu.keys()[0]처럼 바로 번호를 붙이면 TypeError가 나요. subscriptable은 번호를 붙여 꺼낼 수 있다는 뜻이에요. 첫 번째 메뉴처럼 순서가 필요할 때만 쓰고, 보통은 menu[\"latte\"]처럼 키로 꺼내요. 출력은 실제로 실행한 결과예요.")
+W("d-list", o, "keys, values, items로 모은 것은 list()로 바꿔야 번호로 꺼낼 수 있어요. 2강에서 배운 list()로 감싸면 보통 리스트가 돼서 [0], [-1]처럼 번호로 꺼내요. items()를 리스트로 바꾸면 값 하나하나가 (키, 값) 튜플이에요. 그래서 [1]로 꺼낸 pair에 다시 [0], [1]을 붙이면 키와 값이 나와요. menu.keys()[0]처럼 바로 번호를 붙이면 TypeError가 나요. subscriptable은 번호를 붙여 꺼낼 수 있다는 뜻이에요. 첫 번째 메뉴처럼 순서가 필요할 때만 쓰고, 보통은 menu[\"latte\"]처럼 키로 꺼내요. 출력은 실제로 실행한 결과예요.")
 
 o = [sec("d-for")] + head(EB3, "for로 한 쌍씩 꺼내요", K3)
 cf1 = {"id": "c-f1", "lines": ["for name in menu:", "    print(name)"], "n": 4, "out": ["coffee", "latte", "cake"]}
@@ -558,7 +558,7 @@ for k, (nm, v) in enumerate([("name", '"coffee"'), ("price", "4500")]):
     o.append(f'<div id="f-v{k}" data-build-in="fly order 2" data-from="f-pair" style="position:absolute;left:{bx_}px;top:420px;width:340px;height:180px;background:{CARD};border:3px solid {K3};border-radius:20px;overflow:hidden;display:flex;flex-direction:column">'
              + p(f"height:58px;flex:none;background:{K3};color:#FFFFFF;font-family:{MONO};font-size:28px;font-weight:700;line-height:58px;padding:0 22px", nm)
              + '<div style="flex:1;display:flex;align-items:center;justify-content:center">' + p(f"font-family:{MONO};font-size:44px;font-weight:700;color:{INK}", e(v)) + '</div></div>')
-W("d-for", o, "for 뒤에 변수를 두 개 적고 items()를 넣으면 키와 값을 한 쌍씩 꺼내요. 딕셔너리를 for에 그대로 넣으면 키만 하나씩 나와요. items()의 값 하나는 (키, 값) 튜플이라서 name과 price에 나눠 담겨요. 13에서 for menu, price, qty in orders:로 튜플을 나눠 담은 것과 같은 모양이에요. 출력의 칸 맞추기와 콤마는 13의 1파트 f-string이에요. 출력은 실제로 실행한 결과예요.")
+W("d-for", o, "for 뒤에 변수를 두 개 적고 items()를 넣으면 키와 값을 한 쌍씩 꺼내요. 딕셔너리를 for에 그대로 넣으면 키만 하나씩 나와요. items()의 값 하나는 (키, 값) 튜플이라서 name과 price에 나눠 담겨요. 2강에서 for menu, price, qty in orders:로 튜플을 나눠 담은 것과 같은 모양이에요. 출력의 칸 맞추기와 콤마는 2강의 1파트 f-string이에요. 출력은 실제로 실행한 결과예요.")
 
 o = [sec("d-calc")] + head(EB3, "values()에도 sum, max, in을 써요", K3)
 cc = {"id": "c-c", "lines": ["print(sum(menu.values()))", "print(max(menu.values()))", "print(5000 in menu.values())", "print(sorted(menu))"], "n": 6,
@@ -572,11 +572,11 @@ o.append(name_label("menu.values()", 1210, 210, K3))
 o += row_of("cv", M0, 1210, 260, 196, 180, 14, K3, K3BG, mode="val", fs=40, kfs=24)
 o.append(box(1, 1210, 260 + 54, 616, 126, K3, 4, 12))
 o.append(hair(96, 720, 1728))
-o.append(p(f"position:absolute;left:96px;top:752px;font-size:28px;font-weight:700;color:{SUB}", "13에서 리스트에 쓰던 함수 그대로예요", bi("fade", 5)))
+o.append(p(f"position:absolute;left:96px;top:752px;font-size:28px;font-weight:700;color:{SUB}", "2강에서 리스트에 쓰던 함수 그대로예요", bi("fade", 5)))
 o.append(at(96, 812, mono("sum([4500, 5000, 6500])", 34, GRAY), bi("rise", 5)))
 o.append(at(800, 812, mono("sum(menu.values())", 34, K3), bi("rise", 5)))
 o.append(at(1300, 818, p(f"font-size:30px;font-weight:700;color:{INK}", "둘 다 16000"), bi("rise", 5)))
-W("d-calc", o, "values()로 모은 값에는 13에서 리스트에 쓴 sum, max를 그대로 써요. 메뉴 가격을 모두 더하면 16000, 가장 비싼 값은 6500이에요. 2파트에서 in은 키만 본다고 했어요. 값에서 찾으려면 values()에 in을 써요. sorted에 딕셔너리를 그대로 넣으면 키만 abc 순으로 정렬한 리스트가 나와요. 딕셔너리 자체는 바뀌지 않아요. 출력은 실제로 실행한 결과예요.")
+W("d-calc", o, "values()로 모은 값에는 2강에서 리스트에 쓴 sum, max를 그대로 써요. 메뉴 가격을 모두 더하면 16000, 가장 비싼 값은 6500이에요. 2파트에서 in은 키만 본다고 했어요. 값에서 찾으려면 values()에 in을 써요. sorted에 딕셔너리를 그대로 넣으면 키만 abc 순으로 정렬한 리스트가 나와요. 딕셔너리 자체는 바뀌지 않아요. 출력은 실제로 실행한 결과예요.")
 
 o = [sec("d-getuse")] + head(EB3, "get은 없을 수도 있는 키에 써요", K3)
 cu1 = {"id": "c-u1", "lines": ['settings = {"name": "kim"}', 'print(settings.get("name", "guest"))', 'print(settings.get("lang", "ko"))', 'print(settings.get("theme", "light"))', "print(settings)"], "n": 7,
@@ -618,9 +618,9 @@ cq2 = {"id": "c-q2", "lines": ["votes = {}", 'votes["coffee"] = votes["coffee"] 
 Q2 = 640
 o += cell(cq2, 96, Q2, 1100, attrs=bi("rise", 3))
 o.append(tag(lx(96, "KeyError: 'coffee'") + 40, oy(cq2, Q2, 0), "처음엔 아무 키도 없어요", RED, 3, 26))
-o.append(p(f"position:absolute;left:96px;top:860px;font-size:22px;font-weight:700;color:{GRAY}", "참고, 읽기만 · get이 줄인 원래 코드 (if는 17에서)", bi("fade", 4)))
+o.append(p(f"position:absolute;left:96px;top:860px;font-size:22px;font-weight:700;color:{GRAY}", "참고, 읽기만 · get이 줄인 원래 코드 (if는 6강에서)", bi("fade", 4)))
 o.append(at(96, 898, mono("count[w] = (count[w] if w in count else 0) + 1", 26, "#8A93A3"), bi("rise", 4)))
-W("d-count", o, "count[w] = count.get(w, 0) + 1 한 줄로 몇 번 나왔는지 세요. 빈 딕셔너리 count에서 시작해요. for로 단어를 하나씩 꺼내서 count.get(w, 0) + 1을 다시 그 키에 넣어요. 처음 나온 단어는 키가 없어서 get이 0을 주고, 1이 들어가요. 두 번째부터는 지금까지 센 값에 1을 더해요. 2파트에서 본 것처럼 없는 키면 추가, 있는 키면 수정이라 한 줄로 둘 다 돼요. 대괄호로 꺼내면 처음 나온 키에서 KeyError가 나요. 맨 아래 회색 줄은 get이 줄여 준 원래 코드예요. 키가 있으면 그 값, 없으면 0에 1을 더해요. if는 17에서 배우니 읽기만 해요. 출력은 실제로 실행한 결과예요.")
+W("d-count", o, "count[w] = count.get(w, 0) + 1 한 줄로 몇 번 나왔는지 세요. 빈 딕셔너리 count에서 시작해요. for로 단어를 하나씩 꺼내서 count.get(w, 0) + 1을 다시 그 키에 넣어요. 처음 나온 단어는 키가 없어서 get이 0을 주고, 1이 들어가요. 두 번째부터는 지금까지 센 값에 1을 더해요. 2파트에서 본 것처럼 없는 키면 추가, 있는 키면 수정이라 한 줄로 둘 다 돼요. 대괄호로 꺼내면 처음 나온 키에서 KeyError가 나요. 맨 아래 회색 줄은 get이 줄여 준 원래 코드예요. 키가 있으면 그 값, 없으면 0에 1을 더해요. if는 6강에서 배우니 읽기만 해요. 출력은 실제로 실행한 결과예요.")
 
 # =====================================================================
 # part 4: mix with lists
@@ -639,10 +639,10 @@ o.append(slots("lvs", ["70", "95", "88"], 1150, 520, 160, 110, K4, K4BG, hi=(1,)
 o.append(arrow(1060 + 259 + 123, 420, 1060 + 259 + 123, 500, K4, 1))
 o.append(box(2, 1150 + 170 - 8, 520 + 42 - 8, 176, 126, K4, 4, 18))
 o.append(hair(1060, 720, 764))
-o.append(p(f"position:absolute;left:1060px;top:746px;font-size:26px;font-weight:700;color:{SUB}", "14와 같은 점수를 찾을 때", bi("fade", 4)))
-o.append(at(1060, 796, mono("scores[1][1]", 32, GRAY) + p(f"font-size:24px;font-weight:700;color:{GRAY};margin-top:6px", "14 · 1번 학생이 lee라는 걸 외워요"), bi("rise", 4)))
+o.append(p(f"position:absolute;left:1060px;top:746px;font-size:26px;font-weight:700;color:{SUB}", "3강과 같은 점수를 찾을 때", bi("fade", 4)))
+o.append(at(1060, 796, mono("scores[1][1]", 32, GRAY) + p(f"font-size:24px;font-weight:700;color:{GRAY};margin-top:6px", "3강 · 1번 학생이 lee라는 걸 외워요"), bi("rise", 4)))
 o.append(at(1060, 896, mono('scores["lee"][1]', 32, K4), bi("rise", 4)))
-W("x-listval", o, "값 자리에 리스트를 넣으면 키로 한 겹, 번호로 한 겹 더 꺼내요. 학생 이름을 키로, 세 과목 점수 리스트를 값으로 담았어요. scores[\"lee\"]는 lee의 점수 리스트예요. 거기에 [1]을 붙이면 그 리스트의 1번, 영어 95점이에요. 14의 scores[1][1]과 같은 점수를 이번에는 이름으로 찾았어요. for로 items()를 돌면 s에 리스트가 들어가서 sum, max를 바로 써요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요. 출력은 실제로 실행한 결과예요.", ("mix", "리스트와 섞기"))
+W("x-listval", o, "값 자리에 리스트를 넣으면 키로 한 겹, 번호로 한 겹 더 꺼내요. 학생 이름을 키로, 세 과목 점수 리스트를 값으로 담았어요. scores[\"lee\"]는 lee의 점수 리스트예요. 거기에 [1]을 붙이면 그 리스트의 1번, 영어 95점이에요. 3강의 scores[1][1]과 같은 점수를 이번에는 이름으로 찾았어요. for로 items()를 돌면 s에 리스트가 들어가서 sum, max를 바로 써요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요. 출력은 실제로 실행한 결과예요.", ("mix", "리스트와 섞기"))
 
 
 def order_rows(pre, x, y, rows, w=136, h=96, gap=8, hi_row=None, hi_key=None, order=None, rgap=118, keys=("menu", "price", "qty")):
@@ -673,10 +673,10 @@ o.append(spot(1, 1300, 250 + 124, 522, 104, pad=10, dim=0.45))
 o.append(spot_off(2))
 o.append(box(2, 1360 - 8, 250 + 124 - 8, 162, 120, K4, 4, 18))
 o.append(hair(1300, 680, 524))
-o.append(p(f"position:absolute;left:1300px;top:704px;font-size:26px;font-weight:700;color:{SUB}", "13과 비교해요", bi("fade", 3)))
-o.append(at(1300, 752, mono("orders[1][0]", 32, GRAY) + p(f"font-size:24px;font-weight:700;color:{GRAY};margin-top:4px", "13 · 0번이 메뉴라는 걸 외워요"), bi("rise", 3)))
-o.append(at(1300, 862, mono('orders[1]["menu"]', 32, K4) + p(f"font-size:24px;font-weight:700;color:{K4};margin-top:4px", "15 · 키가 뜻을 말해 줘요"), bi("rise", 3)))
-W("x-dictlist", o, "딕셔너리를 리스트에 담으면 바깥은 번호로, 안쪽은 키로 꺼내요. 13의 orders는 튜플을 담은 리스트라서 orders[1][0]처럼 번호 두 개로 꺼냈어요. 0번이 메뉴, 1번이 가격이라는 건 외워 둬야 했어요. 튜플 대신 딕셔너리를 담으면 orders[1][\"menu\"]처럼 이름으로 꺼내요. 대괄호가 닫히기 전에는 줄을 바꿔 적어도 돼요. 출력은 실제로 실행한 결과예요.")
+o.append(p(f"position:absolute;left:1300px;top:704px;font-size:26px;font-weight:700;color:{SUB}", "2강과 비교해요", bi("fade", 3)))
+o.append(at(1300, 752, mono("orders[1][0]", 32, GRAY) + p(f"font-size:24px;font-weight:700;color:{GRAY};margin-top:4px", "2강 · 0번이 메뉴라는 걸 외워요"), bi("rise", 3)))
+o.append(at(1300, 862, mono('orders[1]["menu"]', 32, K4) + p(f"font-size:24px;font-weight:700;color:{K4};margin-top:4px", "4강 · 키가 뜻을 말해 줘요"), bi("rise", 3)))
+W("x-dictlist", o, "딕셔너리를 리스트에 담으면 바깥은 번호로, 안쪽은 키로 꺼내요. 2강의 orders는 튜플을 담은 리스트라서 orders[1][0]처럼 번호 두 개로 꺼냈어요. 0번이 메뉴, 1번이 가격이라는 건 외워 둬야 했어요. 튜플 대신 딕셔너리를 담으면 orders[1][\"menu\"]처럼 이름으로 꺼내요. 대괄호가 닫히기 전에는 줄을 바꿔 적어도 돼요. 출력은 실제로 실행한 결과예요.")
 
 o = [sec("x-for")] + head(EB4, "for로 주문을 하나씩 꺼내요", K4)
 cr = {"id": "c-r", "lines": ["for order in orders:", '    print(order["menu"], order["price"] * order["qty"])'], "n": 3, "out": ["coffee 9000", "latte 5000", "cake 19500"],
@@ -690,7 +690,7 @@ for i, (m_, pr, q) in enumerate([("coffee", 4500, 2), ("latte", 5000, 1), ("cake
     o.append(f'<div data-build-in="fly order {i + 1}" data-from="fr{i}-0" style="position:absolute;left:96px;top:{y}px;display:flex;flex-direction:row;align-items:center;gap:22px">'
              + mono("order =", 30, K4) + mono(f'{{"menu": "{m_}", "price": {pr}, "qty": {q}}}', 28, INK, K4BG) + '</div>')
 o.append(caption("order에는 주문 딕셔너리 하나가 통째로 들어가요.", 950, 3))
-W("x-for", o, "for로 딕셔너리 리스트를 돌면 order에 주문 딕셔너리 하나가 통째로 들어가요. 14에서 2차원 리스트를 for로 돌면 row에 행 리스트가 통째로 들어갔어요. 딕셔너리 리스트도 같아요. order[\"menu\"], order[\"price\"]처럼 키로 꺼내고, 가격과 수량을 곱하면 주문마다 금액이 나와요. 출력은 실제로 실행한 결과예요.")
+W("x-for", o, "for로 딕셔너리 리스트를 돌면 order에 주문 딕셔너리 하나가 통째로 들어가요. 3강에서 2차원 리스트를 for로 돌면 row에 행 리스트가 통째로 들어갔어요. 딕셔너리 리스트도 같아요. order[\"menu\"], order[\"price\"]처럼 키로 꺼내고, 가격과 수량을 곱하면 주문마다 금액이 나와요. 출력은 실제로 실행한 결과예요.")
 
 # =====================================================================
 # part 5: compare, errors, three cafe examples
@@ -723,7 +723,7 @@ o.append(spot(1, 1280, TY0 - 8, 544, 64 + RH * len(rows_) + 8, pad=6, dim=0.45))
 o.append(spot(2, 96, TY0 + 64 + 5 * RH, 1728, RH, pad=6, dim=0.45))
 o.append(spot_off(3))
 o.append(caption("순서대로 번호로 찾으면 리스트, 이름으로 찾으면 딕셔너리에 담아요.", 950, 3))
-W("x-compare", o, "순서대로 번호로 찾을 값은 리스트, 이름으로 찾을 값은 딕셔너리에 담아요. 13의 리스트와 튜플은 번호로 꺼내고, 딕셔너리는 키로 꺼내요. 튜플은 만든 뒤에 바꾸거나 더하거나 지울 수 없어요. 리스트는 append로 더하지만, 딕셔너리는 새 키에 값을 넣으면 더해져요. in은 리스트와 튜플에서는 값을, 딕셔너리에서는 키를 봐요. 다음 장부터 앞에서 배운 것을 섞어서 써요.", ("use", "실제로 써 보기"))
+W("x-compare", o, "순서대로 번호로 찾을 값은 리스트, 이름으로 찾을 값은 딕셔너리에 담아요. 2강의 리스트와 튜플은 번호로 꺼내고, 딕셔너리는 키로 꺼내요. 튜플은 만든 뒤에 바꾸거나 더하거나 지울 수 없어요. 리스트는 append로 더하지만, 딕셔너리는 새 키에 값을 넣으면 더해져요. in은 리스트와 튜플에서는 값을, 딕셔너리에서는 키를 봐요. 다음 장부터 앞에서 배운 것을 섞어서 써요.", ("use", "실제로 써 보기"))
 
 o = [sec("x-err")] + head(EB5, "딕셔너리에서 자주 나는 오류 세 가지", K5)
 errs = [({"id": "c-e0", "lines": ["scores[0]"], "n": 4, "out": ["KeyError: 0"], "err": True}, 'scores["kim"]', "딕셔너리에는 번호가 없어요"),
@@ -752,12 +752,12 @@ RFS = 20
 o += cell(crc, 96, 210, 1150, sel=True, fs=RFS)
 o.append(lspot(1, 96 + 87, 210, 1150 - 87, len(RECEIPT) * LH(RFS) + 20, ly(210, 8, RFS) - LH(RFS) / 2, LH(RFS) * 5, bar=K4))
 o.append(lspot_off(2))
-o.append(tag(96 + 105, 210 + cell_h(crc, RFS) + 50, '13은 for menu, price, qty in orders:, 이번에는 order["price"]처럼 키로 꺼내요', K4, 1, 26, lead=False))
+o.append(tag(96 + 105, 210 + cell_h(crc, RFS) + 50, '2강은 for menu, price, qty in orders:, 이번에는 order["price"]처럼 키로 꺼내요', K4, 1, 26, lead=False))
 o.append(f'<div data-build-in="rise order 2" style="position:absolute;left:1250px;top:250px;width:560px;padding:34px 30px;background:#FFFFFF;border-radius:10px;box-shadow:0 2px 0 rgba(0,0,0,0.04),0 18px 40px rgba(29,35,48,0.16);display:flex;flex-direction:column">'
          + "".join(p(f"font-family:{MONO};font-size:24px;line-height:1.5;white-space:pre;color:{INK}", WIDE(e(l))) for l in RC_OUT) + '</div>')
 o.append(zoom(3, 1250, 250 + 34 + 6 * 36, 560, 6 * 36, pad=50, max_scale=2.2))
 o.append(zoom_off(4))
-W("x-receipt", o, "13에서 찍은 우리 카페 영수증을 딕셔너리 리스트로 다시 찍어요. 머리글과 구분선은 13과 같고, 바뀐 곳은 for 안쪽이에요. 13에서는 for menu, price, qty in orders:로 튜플을 나눠 담았어요. 이번에는 order 하나에 딕셔너리가 통째로 들어가서 order[\"price\"]처럼 키로 꺼내요. f-string 중괄호 안에서 키를 적을 때는 바깥 큰따옴표와 겹치지 않게 작은따옴표로 적어요. 결과는 13과 같은 영수증이에요. 영수증의 한글은 영어 두 칸 너비로 그렸어요. 출력은 실제로 실행한 결과예요.")
+W("x-receipt", o, "2강에서 찍은 우리 카페 영수증을 딕셔너리 리스트로 다시 찍어요. 머리글과 구분선은 2강과 같고, 바뀐 곳은 for 안쪽이에요. 2강에서는 for menu, price, qty in orders:로 튜플을 나눠 담았어요. 이번에는 order 하나에 딕셔너리가 통째로 들어가서 order[\"price\"]처럼 키로 꺼내요. f-string 중괄호 안에서 키를 적을 때는 바깥 큰따옴표와 겹치지 않게 작은따옴표로 적어요. 결과는 2강과 같은 영수증이에요. 영수증의 한글은 영어 두 칸 너비로 그렸어요. 출력은 실제로 실행한 결과예요.")
 
 o = [sec("x-cart")] + head(EB5, "장바구니에는 수량만, 가격은 메뉴판에서 찾아요", K5)
 ct = {"id": "c-t", "lines": [MENU, 'cart = {"coffee": 2, "cake": 3}', "total = 0", "for name, qty in cart.items():", "    price = menu[name]", '    print(f"{name} {qty}개 {price * qty:,}원")', "    total += price * qty", 'print(f"합계 {total:,}원")'], "n": 8,
@@ -835,9 +835,9 @@ for i, (when, code) in enumerate(cheat):
              + p(f"margin-top:8px;font-family:{MONO};font-size:{30 if len(code) < 28 else 27}px;font-weight:700;color:{INK};white-space:pre", e(code)) + '</div>')
 o.append('</div>')
 o.append(f'<div style="position:absolute;left:96px;top:800px;width:1728px;height:130px;border-radius:20px;background:{INK};display:flex;flex-direction:row;align-items:center;padding:0 44px;gap:36px">'
-         + p("font-size:28px;font-weight:700;color:#F2B27A;white-space:nowrap", "다음 · 16 집합")
+         + p("font-size:28px;font-weight:700;color:#F2B27A;white-space:nowrap", "다음 · 5강 집합")
          + p("font-size:30px;font-weight:700;color:#F6F5F1", "같은 값은 한 번만 담는 그릇이에요. 딕셔너리의 키처럼 겹치지 않아요.") + '</div>')
-W("cheatsheet", o, "딕셔너리는 이름으로 값을 찾을 때 써요. 이 장의 코드를 노트북 마크다운 셀에 옮겨 두면 복습할 때 같이 봐요. 키는 겹치지 않고, 같은 키에 넣으면 값이 바뀐다는 것만 기억해요. 다음 16에서는 같은 값을 한 번만 담는 집합을 배워요. 집합의 값도 딕셔너리의 키처럼 겹치지 않아요.")
+W("cheatsheet", o, "딕셔너리는 이름으로 값을 찾을 때 써요. 이 장의 코드를 노트북 마크다운 셀에 옮겨 두면 복습할 때 같이 봐요. 키는 겹치지 않고, 같은 키에 넣으면 값이 바뀐다는 것만 기억해요. 다음 5강에서는 같은 값을 한 번만 담는 집합을 배워요. 집합의 값도 딕셔너리의 키처럼 겹치지 않아요.")
 
 # ---------- toc ----------
 page = {sid: i + 1 for i, sid in enumerate(ORDER)}
@@ -860,7 +860,7 @@ t.append(p(f"position:absolute;left:96px;top:910px;font-size:26px;color:{SUB}", 
 with open(os.path.join(OUT, "toc.html"), "w") as f:
     f.write("\n".join(t) + f"\n<aside>{e(TOC_NOTE)}</aside>\n</section>\n")
 
-DECK_TITLE = "파이썬 기초 4 (딕셔너리)"
+DECK_TITLE = "딕셔너리"
 deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-03T01:00:00Z"}, "lists": "css", "title": DECK_TITLE, "order": ORDER,
         "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},

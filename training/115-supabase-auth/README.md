@@ -1,12 +1,12 @@
-# 115 · Supabase 3: 로그인과 내 주문
+# Supabase 3강 · 로그인과 사용자별 데이터
 
-> 112의 `/cart`는 이름 칸 하나로 주문을 받아서, 이름이 같으면 누구 주문인지 가릴 수 없어요. 주문은 프로젝트 안 `data/orders.json`에 쌓여서 배포한 뒤에는 서버끼리 나눠 쓰지도 못해요. 이번에는 Supabase Auth로 이메일 가입과 로그인을 붙이고, 주문을 Supabase의 `orders` 표로 옮겨요. 누가 주문했는지는 폼이 아니라 로그인 토큰에서 꺼내고, `/my-orders`에서는 내 주문만 보여요. 로그인은 `@supabase/supabase-js`와 `@supabase/ssr`이 맡고, 표는 114처럼 서버의 `pg`로 읽고 써요.
+> Next.js 19강의 `/cart`는 이름 칸 하나로 주문을 받아서, 이름이 같으면 누구 주문인지 가릴 수 없어요. 주문은 프로젝트 안 `data/orders.json`에 쌓여서 배포한 뒤에는 서버끼리 나눠 쓰지도 못해요. 이번에는 Supabase Auth로 이메일 가입과 로그인을 붙이고, 주문을 Supabase의 `orders` 표로 옮겨요. 누가 주문했는지는 폼이 아니라 로그인 토큰에서 꺼내고, `/my-orders`에서는 내 주문만 보여요. 로그인은 `@supabase/supabase-js`와 `@supabase/ssr`이 맡고, 표는 2강처럼 서버의 `pg`로 읽고 써요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/115-supabase-auth/supabase-auth-slides.html) · [PDF 받기](https://axroadmap.com/decks/115-supabase-auth/supabase-auth-slides.pdf) | [114 · Supabase 2: 데이터베이스](../114-supabase-database) | [116 · Supabase 4: Storage](../116-supabase-storage) |
+| [브라우저로 열기](https://axroadmap.com/decks/115-supabase-auth/supabase-auth-slides.html) · [PDF 받기](https://axroadmap.com/decks/115-supabase-auth/supabase-auth-slides.pdf) | [Supabase 2강 · 데이터베이스 사용하기](../114-supabase-database) | [Supabase 4강 · 파일 저장소 (Storage)](../116-supabase-storage) |
 
 <!-- /curriculum:top -->
 
@@ -15,7 +15,7 @@
 - `@supabase/supabase-js`와 `@supabase/ssr`을 설치하고 `.env.local`에 `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`를 넣을 수 있어요.
 - `DATABASE_URL`(서버만 읽는 비밀 값), publishable 키(브라우저에 보여도 되는 값), secret 키(이번에는 쓰지 않는 값)의 차이를 말할 수 있어요.
 - `lib/supabase/server.ts`, `lib/supabase/proxy.ts`, 프로젝트 맨 위 `proxy.ts`가 각각 무슨 일을 하는지 설명할 수 있어요.
-- 104의 Server Action과 105의 `useActionState`로 가입, 로그인, 로그아웃 폼을 만들 수 있어요.
+- Next.js 11강의 Server Action과 Next.js 12강의 `useActionState`로 가입, 로그인, 로그아웃 폼을 만들 수 있어요.
 - 서버에서 지금 누구인지 알 때 `getSession`이 아니라 `getClaims`를 쓰는 까닭을 말할 수 있어요.
 - `orders` 표를 만들고 `data/orders.ts`를 `pg`로 바꿔서, 로그인한 사람의 주문만 넣고 읽을 수 있어요.
 - `user_id`를 폼으로 받으면 왜 안 되는지 실제 장면으로 설명할 수 있어요.
@@ -23,12 +23,12 @@
 
 ## 시작하기 전에
 
-- 114의 끝 상태를 써요. `~/next-cafe`에 `lib/db.ts`(`pg`의 `Pool`), `data/menus.ts`, `.env.local`의 `DATABASE_URL`이 있고, Supabase에는 `menus` 표(RLS 켬, 정책 없음)가 있어요. 주문은 아직 `data/orders.json`에 있어요.
-- 102의 `.env.local`과 `NEXT_PUBLIC_`, 103의 Vercel 환경 변수, 104의 Server Action, 105의 `useActionState`를 배운 것으로 써요. 바로 앞 번호가 아니어도 104와 105가 꼭 필요해요.
+- 2강의 끝 상태를 써요. `~/next-cafe`에 `lib/db.ts`(`pg`의 `Pool`), `data/menus.ts`, `.env.local`의 `DATABASE_URL`이 있고, Supabase에는 `menus` 표(RLS 켬, 정책 없음)가 있어요. 주문은 아직 `data/orders.json`에 있어요.
+- Next.js 9강의 `.env.local`과 `NEXT_PUBLIC_`, Next.js 10강의 Vercel 환경 변수, Next.js 11강의 Server Action, Next.js 12강의 `useActionState`를 배운 것으로 써요. 바로 앞 강의가 아니어도 Next.js 11강과 12강이 꼭 필요해요.
 - 실습 계정은 예시 주소 `a@example.com`, `b@example.com`으로 만들어요. 진짜 이메일이나 개인 정보는 쓰지 않아요.
 - 클라우드 프로젝트로 할 때는 Authentication의 Sign In / Providers에서 Email을 펼치고 Confirm email을 먼저 꺼요(6파트). 켜 두면 기본 메일 발송 한도에 걸리고, 예시 주소로는 메일을 받을 수 없어요.
 - 슬라이드의 화면과 출력은 로컬 Supabase 스택(`npx supabase start`)으로 찍었어요. 클라우드 프로젝트에서도 같은 순서로 따라 하면 돼요.
-- `/orders`(주문 현황)와 `/admin`(관리)은 112처럼 누구나 열 수 있게 둬요. 관리자 권한은 이번 챕터에서 다루지 않아요.
+- `/orders`(주문 현황)와 `/admin`(관리)은 Next.js 19강처럼 누구나 열 수 있게 둬요. 관리자 권한은 이번 챕터에서 다루지 않아요.
 - 다루지 않아요: 소셜 로그인, 비밀번호 재설정, 매직 링크, 2단계 인증, 관리자 역할, RLS 정책 만들기, 브라우저에서 표를 직접 읽는 코드.
 
 ## 구성
@@ -39,7 +39,7 @@
 | 1 · 왜 필요한가 | 3~5 | 이름이 같은 두 주문, 프로젝트 안 파일에 쌓이는 `orders.json`, 로그인은 supabase-js이고 주문 표는 pg라는 큰 그림 |
 | 2 · 가장 작은 예제 | 6~14 | 패키지 둘 설치, `.env.local`의 두 값과 `.env.example`, 보여도 되는 키와 숨기는 키, `server.ts`, `lib/supabase/proxy.ts`, 맨 위 `proxy.ts`와 307, Server Action 셋, `LoginForm`의 `formAction`, 첫 가입 |
 | 3 · 하나씩 보기 | 15~25 | `UserMenu`, 쿠키 속 토큰, `getClaims`와 `getSession`, `db/orders.sql`, `data/orders.ts`의 읽기와 추가, 상태 바꾸기와 지우기, `/cart`의 로그인 확인, a와 b의 내 주문, 표 전체와 주문 현황, Data API는 `[]`(예상 문제), 역할 나누기 |
-| 4 · 112와 비교 | 26~28 | 112와 115의 주문, `user_id`를 폼으로 받았을 때, 토큰에서 꺼낼 때 |
+| 4 · Next.js 19강과 비교 | 26~28 | Next.js 19강과 3강의 주문, `user_id`를 폼으로 받았을 때, 토큰에서 꺼낼 때 |
 | 5 · 오류와 함정 | 29~32 | 로그인 화면의 영어 메시지, `connection()`을 뺀 `Date.now()` 오류, `app` 안에 둔 `proxy.ts`, 두 값을 빼먹은 500 |
 | 6 · 실제 상황 | 33~35 | 메일 확인을 켠 흐름(로컬 Mailpit), 클라우드의 Confirm email과 메일 한도, Vercel의 두 값 |
 | 정리 | 36~38 | 막힐 때 보는 표, 오늘 배운 것, 한 장 요약 |
@@ -153,7 +153,7 @@ found 0 vulnerabilities
 
 ### 2. `.env.local`과 `.env.example`
 
-Supabase 대시보드의 Connect 창에서 App Frameworks를 고르면 두 값이 보여요. `.env.local`에 114의 `DATABASE_URL` 아래로 더해요.
+Supabase 대시보드의 Connect 창에서 App Frameworks를 고르면 두 값이 보여요. `.env.local`에 2강의 `DATABASE_URL` 아래로 더해요.
 
 ```bash
 NEXT_PUBLIC_SUPABASE_URL=https://[PROJECT-REF].supabase.co
@@ -191,7 +191,7 @@ location: /login
 ### 4. 로그인 화면
 
 - `app/login/actions.ts`: `"use server"` 파일에 `signUp`, `signIn`, `signOut` 세 Action을 둬요. 오류가 나면 `{ message: error.message }`를 돌려주고, 성공하면 `revalidatePath("/", "layout")` 뒤에 `/my-orders`로 보내요. 로그아웃은 `/login`으로 보내요.
-- `components/LoginForm.tsx`: 105처럼 `useActionState`를 두 번 쓰고, 로그인 버튼과 가입하기 버튼에 각각 `formAction`을 달아요. 폼은 하나인데 버튼마다 다른 Action이 불려요.
+- `components/LoginForm.tsx`: Next.js 12강처럼 `useActionState`를 두 번 쓰고, 로그인 버튼과 가입하기 버튼에 각각 `formAction`을 달아요. 폼은 하나인데 버튼마다 다른 Action이 불려요.
 - `app/login/page.tsx`: `LoginForm`을 보여 줘요.
 - `components/UserMenu.tsx`: `getClaims`의 `email`이 있으면 이메일과 로그아웃 버튼을, 없으면 로그인 링크를 보여 줘요. `app/layout.tsx`의 메뉴 줄에 `내 주문` 링크와 `<Suspense fallback={null}><UserMenu /></Suspense>`를 더해요.
 
@@ -218,7 +218,7 @@ alter table orders enable row level security;
 
 `data/orders.ts`는 함수 이름(`getOrders`, `addOrder`, `updateOrderStatus`, `deleteOrder`)을 그대로 두고 안만 `pool.query`로 바꿔요. `addOrder`에는 세 번째 인자 `userId`를 더하고, 내 주문을 읽는 `getMyOrders(userId)`를 새로 만들어요. `/orders`와 `/admin`은 그대로 `getOrders`로 모든 주문을 봐요.
 
-주문 상태 바꾸기와 지우기도 같은 파일에서 SQL만 바꿔요. 107에서 만든 `app/api/orders/[id]/route.ts`의 PATCH와 DELETE는 결과가 `undefined`나 `false`면 404를 보내니 route 파일은 고치지 않아요.
+주문 상태 바꾸기와 지우기도 같은 파일에서 SQL만 바꿔요. Next.js 14강에서 만든 `app/api/orders/[id]/route.ts`의 PATCH와 DELETE는 결과가 `undefined`나 `false`면 404를 보내니 route 파일은 고치지 않아요.
 
 ```ts
 export async function updateOrderStatus(
@@ -330,7 +330,7 @@ supabase-auth-slides.pdf    슬라이드 PDF (커밋하지 않아요)
 
 - 코드는 바꾸지 않아요. 시작은 next-cafe 태그 `s114`, 끝은 `s115`예요. 오류 장면은 `tools/variants/`의 파일을 `s115` 위에 잠깐 덮어써서 재현하고, 끝나면 `s115`로 되돌려요.
 - 출력은 Node.js v26.14.0, npm 11.21.3, Next.js 16.5.1, React 19.3.1, `@supabase/supabase-js` ^2.120.0, `@supabase/ssr` ^0.12.7, `pg` ^8.23.1, psql 16.15에서 받았어요.
-- 로컬 Supabase 스택은 스택 폴더 `/home/claude/sb115`, API 57321, DB 57322, Studio 57323, Mailpit 57324번 포트예요. `capture.sh`가 처음에 `supabase db reset`을 하고 114의 `db/menus.sql`을 psql로 넣어요.
+- 로컬 Supabase 스택은 스택 폴더 `/home/claude/sb115`, API 57321, DB 57322, Studio 57323, Mailpit 57324번 포트예요. `capture.sh`가 처음에 `supabase db reset`을 하고 2강의 `db/menus.sql`을 psql로 넣어요.
 - `next dev`는 다른 작업과 겹치지 않게 3115번 포트에서 켰어요. 슬라이드의 주소 칸과 curl 줄은 수업 기준인 3000번으로 그렸어요. 상태 코드와 경로는 같아요.
 - 33쪽의 Mailpit 주소 칸은 로컬 기본값인 54324번으로 그렸어요. 실제 캡처는 57324번에서 받았어요.
 - 화면 캡처에서는 Next 개발 표시기를 숨겼어요. 30쪽만 오류 배지를 보여 주려고 표시기를 그대로 뒀어요(`NOHIDE=1`).
@@ -364,7 +364,7 @@ node ../tools/boxcheck.js slides
 node ../tools/playshots.js supabase-auth-slides.html /home/claude/review/115/played
 ```
 
-`capture.sh`를 돌리기 전에 로컬 스택(`/home/claude/sb115`), 112의 공지 서버(127.0.0.1:8000), 폰트 대역 서버(127.0.0.1:3912)가 켜져 있어야 해요. 원본 출력은 `/home/claude/w/r115/captures/`에 있어요.
+`capture.sh`를 돌리기 전에 로컬 스택(`/home/claude/sb115`), Next.js 19강의 공지 서버(127.0.0.1:8000), 폰트 대역 서버(127.0.0.1:3912)가 켜져 있어야 해요. 원본 출력은 `/home/claude/w/r115/captures/`에 있어요.
 
 </details>
 
@@ -372,6 +372,6 @@ node ../tools/playshots.js supabase-auth-slides.html /home/claude/review/115/pla
 
 <!-- curriculum:nav -->
 
-[← 이전: 114 · Supabase 2: 데이터베이스](../114-supabase-database) · [커리큘럼](../README.md) · [다음: 116 · Supabase 4: Storage →](../116-supabase-storage)
+[← 이전: Supabase 2강 · 데이터베이스 사용하기](../114-supabase-database) · [커리큘럼](../README.md) · [다음: Supabase 4강 · 파일 저장소 (Storage) →](../116-supabase-storage)
 
 <!-- /curriculum:nav -->

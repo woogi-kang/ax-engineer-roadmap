@@ -1,4 +1,4 @@
-# 123 · 이슈로 일 나누기
+# 터미널과 Git 14강 · 이슈로 업무 나누기
 
 > 팀 프로젝트에서 할 일을 GitHub 이슈로 나누고, 담당자를 정하고, PR을 합치면 이슈가 저절로 닫히게 하는 방법을 봐요.
 
@@ -6,11 +6,11 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/123-issue-planning/issue-planning-slides.html) · [PDF 받기](https://axroadmap.com/decks/123-issue-planning/issue-planning-slides.pdf) | [122 · PR 리뷰하고 합치기](../122-pr-review) | [124 · pull 받은 뒤 프로젝트가 안 돌아갈 때](../124-after-pull) |
+| [브라우저로 열기](https://axroadmap.com/decks/123-issue-planning/issue-planning-slides.html) · [PDF 받기](https://axroadmap.com/decks/123-issue-planning/issue-planning-slides.pdf) | [터미널과 Git 13강 · 코드 리뷰와 PR 병합](../122-pr-review) | [터미널과 Git 15강 · pull 후 실행 오류 해결하기](../124-after-pull) |
 
 <!-- /curriculum:top -->
 
-06에서 팀 레포를 만들고 11에서 `gh issue create`를 한 번 쳐 봤다면 볼 수 있어요. 예제는 kim, lee, park 셋이 만드는 우리 카페 주문 앱(`kim/cafe-app`)이에요. PR 리뷰는 [122 · PR 리뷰하고 합치기](../122-pr-review)에서 다뤄요.
+6강에서 팀 레포를 만들고 11강에서 `gh issue create`를 한 번 쳐 봤다면 볼 수 있어요. 예제는 kim, lee, park 셋이 만드는 우리 카페 주문 앱(`kim/cafe-app`)이에요. PR 리뷰는 [터미널과 Git 13강 · 코드 리뷰와 PR 병합](../122-pr-review)에서 다뤄요.
 
 ## 이런 분께 맞아요
 
@@ -62,7 +62,7 @@ PR이 기본 브랜치(main)를 향할 때만 본문의 낱말이 동작해요. 
 
 ## 실습
 
-06에서 만든 팀 레포나 연습용 레포에서 해요. 아래 `lee`는 팀원의 GitHub 아이디로 바꿔요. `#` 뒤는 설명이라 치지 않아도 돼요.
+6강에서 만든 팀 레포나 연습용 레포에서 해요. 아래 `lee`는 팀원의 GitHub 아이디로 바꿔요. `#` 뒤는 설명이라 치지 않아도 돼요.
 
 ### 1. 본문 파일을 만들고 이슈 만들기
 
@@ -176,6 +176,6 @@ node ../tools/export.js slides issue-planning-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 122 · PR 리뷰하고 합치기](../122-pr-review) · [커리큘럼](../README.md) · [다음: 124 · pull 받은 뒤 프로젝트가 안 돌아갈 때 →](../124-after-pull)
+[← 이전: 터미널과 Git 13강 · 코드 리뷰와 PR 병합](../122-pr-review) · [커리큘럼](../README.md) · [다음: 터미널과 Git 15강 · pull 후 실행 오류 해결하기 →](../124-after-pull)
 
 <!-- /curriculum:nav -->

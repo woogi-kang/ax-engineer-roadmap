@@ -5,7 +5,7 @@
     "at": "2026-12-09T05:00:00Z"
   },
   "lists": "js",
-  "title": "React 14: 서버 데이터의 loading과 error 다루기",
+  "title": "로딩과 오류 상태 처리",
   "order": [
     "cover",
     "toc",

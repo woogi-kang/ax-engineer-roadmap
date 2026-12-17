@@ -155,7 +155,7 @@ export default async function StartPage() {
               <ul className="rows">
                 {c.chapters.map((n) => {
                   const ch = byNo.get(n)!;
-                  return <Row key={n} href={`/chapters/${ch.dir}/`} no={ch.no} title={ch.title} sub={ch.stageTitle} />;
+                  return <Row key={n} href={`/chapters/${ch.dir}/`} no={String(ch.seq)} title={ch.title} sub={ch.stageTitle} />;
                 })}
               </ul>
             </div>

@@ -1,4 +1,4 @@
-"""Generates every slide of the deck "Next.js 4: App Router 특수 파일" (97) and slides/deck.json.
+"""Generates every slide of the deck "App Router 특수 파일" (Next.js 4강) and slides/deck.json.
 
 Story: 96 ended with ~/next-cafe: app/layout.tsx holds a header with three Links, app/menu/page.tsx lists four menus,
 app/menu/[id]/page.tsx shows one menu by its id. 97 makes the menus come from a slow, sometimes failing "server"

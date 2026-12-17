@@ -14,14 +14,14 @@ def cell(*parts):
 # =====================================================================================================================
 # Part 4: compare
 # =====================================================================================================================
-o = [sec("cmp1")] + head(P4, "112의 파일 저장과 114의 Postgres 저장을 함수별로 비교해요")
+o = [sec("cmp1")] + head(P4, "Next.js 19강의 파일 저장과 2강의 Postgres 저장을 함수별로 비교해요")
 ROWS = [[cell("getMenus"), cell(("c", "readFile"), " 후 ", ("c", "JSON.parse")), cell(("c", "select … order by id", DATC), " 후 ", ("c", "toMenu"))],
         [cell("addMenu"), cell("전체를 읽고 ", ("c", "Math.max"), "로 id를 정해 파일을 다시 써요"), cell(("c", "insert … values ($1, $2)", DATC), ", id는 DB가 매겨요")],
         [cell("toggleMenuSoldOut"), cell(("c", "find"), "로 찾아 뒤집고 파일을 다시 써요"), cell(("c", "update … where id = $1", DATC), " 한 문장")],
         [cell("두 사람이 동시에 추가"), cell("늦게 쓴 쪽이 앞의 추가를 덮을 수 있어요"), cell("DB가 한 줄씩 차례로 넣어요")],
         [cell("서버가 여러 대"), cell("서버마다 파일이 따로예요"), cell("모두 같은 표를 봐요")],
         [cell("품절 이름"), cell(("c", "soldOut"), " 하나"), cell("DB는 ", ("c", "sold_out"), ", 앱은 ", ("c", "soldOut"))]]
-o.append(table(96, 200, [("", 400), ("112 · data/menus.json", 620), ("114 · Supabase Postgres", 708)], ROWS, 26, 104, colors={0: INK}))
+o.append(table(96, 200, [("", 400), ("Next.js 19강 · data/menus.json", 620), ("2강 · Supabase Postgres", 708)], ROWS, 26, 104, colors={0: INK}))
 W("cmp1", o, "함수 세 개를 나란히 놓았어요. 이름과 하는 일은 같고 방법만 달라요. getMenus는 파일을 읽어 JSON.parse하던 것을 select로 바꾸고 toMenu로 옮겨 담아요. addMenu는 전체를 읽고 가장 큰 id에 1을 더해 파일을 다시 쓰던 것을 insert 한 문장으로 바꿨고, id는 DB가 매겨요. toggleMenuSoldOut도 update 한 문장이에요. 차이는 아래 세 줄에서 커져요. 파일 방식은 두 사람이 거의 동시에 추가하면 둘 다 같은 파일을 읽고 각자 다시 써서 먼저 쓴 메뉴가 사라질 수 있어요. 데이터베이스는 이런 동시 요청을 차례로 처리해요. 서버가 여러 대여도 모두 같은 표를 봐요. 대신 SQL 이름과 앱 이름이 달라서 toMenu로 옮겨 담는 일이 하나 늘었어요.")
 
 o = [sec("cmp2")] + head(P4, "표에 닿는 길은 두 가지예요. 이 과정은 표를 서버의 pg로만 다뤄요")
@@ -29,10 +29,10 @@ ROWS = [[cell("어디서"), cell("Next 서버 (", ("c", "lib/db.ts"), ")"), cell
         [cell("무엇으로"), cell(("c", "DATABASE_URL", DATC), " (DB 비밀번호가 들어 있어요)"), cell("프로젝트 URL + ", ("c", "publishable", SBC), " 키")],
         [cell("누구로 들어가나"), cell(("c", "postgres"), " 역할"), cell(("c", "anon"), " 역할 (로그인하면 ", ("c", "authenticated"), ")")],
         [cell("RLS"), cell("건너뛰어요. 권한 검사는 서버 코드가 해요"), cell("정책을 따라요. 정책이 없으면 ", ("c", "[]", ERRC))],
-        [cell("이 과정에서"), cell("114부터 표를 읽고 쓰는 일 모두"), cell(("c", "supabase-js", SBC), "로 115 Auth, 116 Storage만")]]
+        [cell("이 과정에서"), cell("2강부터 표를 읽고 쓰는 일 모두"), cell(("c", "supabase-js", SBC), "로 3강 Auth, 4강 Storage만")]]
 o.append(table(96, 200, [("", 330), ("서버의 pg", 680), ("Data API · supabase-js", 718)], ROWS, 26, 108, colors={0: INK}))
-o.append(caption(890, "pg 쪽 열이 오늘 만든 길이에요. 오른쪽 열은 115와 116에서 로그인과 파일에만 써요", 2, SUB, 28))
-W("cmp2", o, "Supabase의 표에 닿는 길은 두 가지예요. 왼쪽은 오늘 만든 길이에요. Next 서버의 lib/db.ts가 DATABASE_URL로 Postgres에 직접 붙어요. 이 문자열에는 데이터베이스 비밀번호가 들어 있어서 서버에만 둬요. 들어가는 사용자는 postgres 역할이고 RLS를 건너뛰어서, 누가 메뉴를 추가하거나 품절을 바꿀 수 있는지는 서버 코드가 정해요. 오른쪽은 Data API 길이에요. 프로젝트 URL과 publishable 키로 HTTP 요청을 보내고, 그 요청은 anon 역할로 들어가 RLS 정책을 따라요. supabase-js는 이 길을 쓰기 쉽게 감싼 라이브러리예요. 이 과정은 표를 읽고 쓰는 일을 모두 pg로 하고, supabase-js는 115의 로그인과 116의 파일 올리기에만 써요. 두 길을 섞으면 권한을 두 군데서 관리해야 해서 하나로 정했어요.")
+o.append(caption(890, "pg 쪽 열이 오늘 만든 길이에요. 오른쪽 열은 3강과 4강에서 로그인과 파일에만 써요", 2, SUB, 28))
+W("cmp2", o, "Supabase의 표에 닿는 길은 두 가지예요. 왼쪽은 오늘 만든 길이에요. Next 서버의 lib/db.ts가 DATABASE_URL로 Postgres에 직접 붙어요. 이 문자열에는 데이터베이스 비밀번호가 들어 있어서 서버에만 둬요. 들어가는 사용자는 postgres 역할이고 RLS를 건너뛰어서, 누가 메뉴를 추가하거나 품절을 바꿀 수 있는지는 서버 코드가 정해요. 오른쪽은 Data API 길이에요. 프로젝트 URL과 publishable 키로 HTTP 요청을 보내고, 그 요청은 anon 역할로 들어가 RLS 정책을 따라요. supabase-js는 이 길을 쓰기 쉽게 감싼 라이브러리예요. 이 과정은 표를 읽고 쓰는 일을 모두 pg로 하고, supabase-js는 3강의 로그인과 4강의 파일 올리기에만 써요. 두 길을 섞으면 권한을 두 군데서 관리해야 해서 하나로 정했어요.")
 
 # =====================================================================================================================
 # Part 5: errors
@@ -103,7 +103,7 @@ o.append(tint(3, 96 + 20, tcy(4) - 15, 950, 60, ERRC, 0.25))
 o.append(note(1140, 220, 684, f'{mono(".next/static", ERRC)} 아래 파일은 브라우저가 내려받는 코드예요.', INK, 30, rise(3)))
 o.append(note(1140, 380, 684, "개발자 도구만 열면 누구나 사용자, 비밀번호, 주소를 읽어요. 빌드 오류도 경고도 없어요.", SUB, 28, rise(3)))
 o.append(note(1140, 620, 684, f'고치기: 이름은 {mono("DATABASE_URL", DATC)} 하나만 쓰고, 이미 올렸다면 DB 비밀번호를 바꿔요.', INK, 28, rise(4)))
-W("er4", o, "102에서 배운 규칙을 데이터베이스로 확인해 봐요. .env.local에 같은 연결 문자열을 NEXT_PUBLIC_DATABASE_URL로 넣고, 클라이언트 컴포넌트에서 console.log로 찍게 했어요. npm run build는 아무 경고 없이 성공해요. 그런데 .next/static/chunks의 자바스크립트 파일에서 postgresql://을 찾으면 사용자, 비밀번호, 주소가 담긴 문자열이 그대로 나와요. NEXT_PUBLIC_이 붙은 값은 빌드할 때 코드 안에 글자로 박히고, .next/static은 브라우저가 내려받는 파일이에요. 배포하면 누구나 개발자 도구로 읽을 수 있어요. 이 문자열이 있으면 RLS를 건너뛰는 postgres 역할로 표를 지우거나 고칠 수 있어요. 연결 문자열에는 NEXT_PUBLIC_을 붙이지 않고, 실수로 올렸다면 Supabase 대시보드에서 데이터베이스 비밀번호를 바꿔요." + TERM + " grep 결과는 한 줄로 나와서 나눠 옮겼고, 비밀번호는 가렸어요. 포트는 기본값 54322로 바꿔 적었어요.")
+W("er4", o, "Next.js 9강에서 배운 규칙을 데이터베이스로 확인해 봐요. .env.local에 같은 연결 문자열을 NEXT_PUBLIC_DATABASE_URL로 넣고, 클라이언트 컴포넌트에서 console.log로 찍게 했어요. npm run build는 아무 경고 없이 성공해요. 그런데 .next/static/chunks의 자바스크립트 파일에서 postgresql://을 찾으면 사용자, 비밀번호, 주소가 담긴 문자열이 그대로 나와요. NEXT_PUBLIC_이 붙은 값은 빌드할 때 코드 안에 글자로 박히고, .next/static은 브라우저가 내려받는 파일이에요. 배포하면 누구나 개발자 도구로 읽을 수 있어요. 이 문자열이 있으면 RLS를 건너뛰는 postgres 역할로 표를 지우거나 고칠 수 있어요. 연결 문자열에는 NEXT_PUBLIC_을 붙이지 않고, 실수로 올렸다면 Supabase 대시보드에서 데이터베이스 비밀번호를 바꿔요." + TERM + " grep 결과는 한 줄로 나와서 나눠 옮겼고, 비밀번호는 가렸어요. 포트는 기본값 54322로 바꿔 적었어요.")
 
 o = [sec("er5")] + head(P5, "값을 SQL에 이어 붙이면 손님이 SQL을 바꿀 수 있어요")
 E = ed(rd("try2.mjs").rstrip("\n").split("\n"), 96, 196, 1000, 21, "try2.mjs")
@@ -135,7 +135,7 @@ o.append(tint(2, 96 + 20, tcy(7) - 18, 60, 36, GR, 0.35))
 o.append(note(1140, 220, 684, f'{mono("DATABASE_URL", DATC)}이 비어 있으면 pg는 기본값인 이 컴퓨터의 5432번으로 붙어요.', INK, 30, rise(1)))
 o.append(note(1140, 420, 684, "로컬 Supabase의 DB는 54322번이라 5432번에는 아무도 없어서 거절돼요.", SUB, 28, rise(1)))
 o.append(note(1140, 600, 684, f'{mono("next dev", NXS)}는 .env.local을 저절로 읽지만, {mono("node", NXS)}는 {mono("--env-file", GR)}을 줘야 읽어요.', INK, 28, rise(2)))
-W("er6", o, "try.mjs를 node try.mjs로만 실행하면 connect ECONNREFUSED 127.0.0.1:5432가 나요. 연결을 거절당했다는 뜻이에요. node는 .env.local을 스스로 읽지 않아서 process.env.DATABASE_URL이 비어 있고, 그러면 pg는 기본값인 이 컴퓨터의 5432번 포트로 붙어요. 로컬 Supabase의 데이터베이스는 54322번이라 5432번에는 받아 줄 서버가 없어요. --env-file=.env.local을 붙이면 다시 4가 나와요. npm run dev와 npm run build는 Next가 .env.local을 읽어 주니 이 문제가 없어요. 34에서 띄운 Postgres가 아직 5432번에 켜져 있다면 거절 대신 비밀번호 오류나 표가 없다는 오류가 날 수 있어요. 어느 쪽이든 먼저 DATABASE_URL이 읽혔는지 봐요." + TERM)
+W("er6", o, "try.mjs를 node try.mjs로만 실행하면 connect ECONNREFUSED 127.0.0.1:5432가 나요. 연결을 거절당했다는 뜻이에요. node는 .env.local을 스스로 읽지 않아서 process.env.DATABASE_URL이 비어 있고, 그러면 pg는 기본값인 이 컴퓨터의 5432번 포트로 붙어요. 로컬 Supabase의 데이터베이스는 54322번이라 5432번에는 받아 줄 서버가 없어요. --env-file=.env.local을 붙이면 다시 4가 나와요. npm run dev와 npm run build는 Next가 .env.local을 읽어 주니 이 문제가 없어요. Docker와 데이터베이스 6강에서 띄운 Postgres가 아직 5432번에 켜져 있다면 거절 대신 비밀번호 오류나 표가 없다는 오류가 날 수 있어요. 어느 쪽이든 먼저 DATABASE_URL이 읽혔는지 봐요." + TERM)
 
 # =====================================================================================================================
 # Part 6: real world
@@ -144,7 +144,7 @@ o = [sec("rt1")] + head(P6, "클라우드 값은 Connect 창의 Transaction pool
 _cp = os.path.join(SHOTS, "cloud-connect-pooler.png")
 o.append(f'<img src="{img_uri(_cp, (0, 280, 835, 925))}" style="position:absolute;left:96px;top:196px;width:760px;height:587px;border-radius:12px;'
          f'box-shadow:0 2px 0 #D9D6CE, 0 18px 40px rgba(29,35,48,0.12)">')
-PARTS_ = [("postgresql://", "연결 문자열의 시작", GRAY), ("postgres.[PROJECT-REF]", "사용자 · postgres. 뒤에 프로젝트 ID", NXS), (":[YOUR-PASSWORD]", "113에서 만든 DB 비밀번호로 바꿔요", ERRC),
+PARTS_ = [("postgresql://", "연결 문자열의 시작", GRAY), ("postgres.[PROJECT-REF]", "사용자 · postgres. 뒤에 프로젝트 ID", NXS), (":[YOUR-PASSWORD]", "1강에서 만든 DB 비밀번호로 바꿔요", ERRC),
           ("@aws-[INDEX]-[REGION].pooler.supabase.com", "풀러 주소 · 지역마다 달라요", SBC), (":6543", "Transaction 모드 포트", DATC), ("/postgres", "데이터베이스 이름", GRAY)]
 for k, (t, lab, c) in enumerate(PARTS_):
     yy = 210 + k * 112
@@ -153,7 +153,7 @@ for k, (t, lab, c) in enumerate(PARTS_):
              + (p(f"font-size:23px;color:{SUB};margin-top:6px;white-space:nowrap", e(lab)) if lab else "") + '</div>')
 o.append(note(96, 870, 1728, "비밀번호의 대괄호까지 지우고 넣어요. @, :, / 같은 글자가 있으면 퍼센트 인코딩해요.", INK, 28, rise(6)))
 o.append(why("Vercel 같은 서버리스는 짧은 연결을 많이 열어서 6543번 풀러를 써요"))
-W("rt1", o, "배포할 때는 클라우드 프로젝트의 연결 문자열을 써요. Supabase 대시보드에서 프로젝트를 열고 위쪽의 Connect를 누르면 연결 방법이 몇 가지 나와요. 이 과정은 Transaction pooler 문자열을 써요. 모양을 나눠 보면 사용자가 postgres 뒤에 점과 프로젝트 ID를 붙인 모양이에요. 풀러가 여러 프로젝트를 함께 받아서 사용자 이름으로 어느 프로젝트인지 구분해요. 비밀번호 자리는 113에서 프로젝트를 만들 때 정한 데이터베이스 비밀번호로 바꾸고, 대괄호도 지워요. 주소는 지역마다 다른 풀러 주소이고 포트는 6543이에요. 서버리스 환경은 요청마다 짧은 연결을 많이 여는데, 풀러가 그 연결들을 적은 수의 진짜 DB 연결에 나눠 태워 줘요. 비밀번호에 주소에 쓰이는 글자가 있으면 퍼센트 인코딩해요. 비밀번호 자리의 이름은 화면에 따라 [YOUR-DATABASE-PASSWORD]처럼 다르게 보일 수 있어요. 왼쪽은 실제 Connect 창이고 프로젝트 ID는 가렸어요. 창 가운데의 Transaction pooler uses IPv6 by default 안내는 전용 풀러 이야기예요. 우리가 쓰는 건 그 아래 Shared pooler라고 적힌 공유 풀러 문자열이고, 공유 풀러는 IPv4로 붙어서 IPv4 애드온 없이 써요.")
+W("rt1", o, "배포할 때는 클라우드 프로젝트의 연결 문자열을 써요. Supabase 대시보드에서 프로젝트를 열고 위쪽의 Connect를 누르면 연결 방법이 몇 가지 나와요. 이 과정은 Transaction pooler 문자열을 써요. 모양을 나눠 보면 사용자가 postgres 뒤에 점과 프로젝트 ID를 붙인 모양이에요. 풀러가 여러 프로젝트를 함께 받아서 사용자 이름으로 어느 프로젝트인지 구분해요. 비밀번호 자리는 1강에서 프로젝트를 만들 때 정한 데이터베이스 비밀번호로 바꾸고, 대괄호도 지워요. 주소는 지역마다 다른 풀러 주소이고 포트는 6543이에요. 서버리스 환경은 요청마다 짧은 연결을 많이 여는데, 풀러가 그 연결들을 적은 수의 진짜 DB 연결에 나눠 태워 줘요. 비밀번호에 주소에 쓰이는 글자가 있으면 퍼센트 인코딩해요. 비밀번호 자리의 이름은 화면에 따라 [YOUR-DATABASE-PASSWORD]처럼 다르게 보일 수 있어요. 왼쪽은 실제 Connect 창이고 프로젝트 ID는 가렸어요. 창 가운데의 Transaction pooler uses IPv6 by default 안내는 전용 풀러 이야기예요. 우리가 쓰는 건 그 아래 Shared pooler라고 적힌 공유 풀러 문자열이고, 공유 풀러는 IPv4로 붙어서 IPv4 애드온 없이 써요.")
 
 o = [sec("rt2")] + head(P6, "Direct, Session, Transaction: 무료 플랜의 Direct는 IPv6만 돼요")
 ROWS = [[cell("주소"), cell(("c", "db.[REF].supabase.co:5432")), cell(("c", "[POOLER-HOST]:5432")), cell(("c", "[POOLER-HOST]:6543", DATC))],
@@ -164,7 +164,7 @@ ROWS = [[cell("주소"), cell(("c", "db.[REF].supabase.co:5432")), cell(("c", "[
 o.append(table(96, 200, [("", 300), ("Direct", 476), ("Session pooler", 476), ("Transaction pooler", 476)], ROWS, 25, 110, colors={0: INK}))
 o.append(tint(2, 96 + 300 + 952 - 10, 200, 486, 60 + 5 * 112, DATC, 0.10, 12))
 o.append(caption(900, "next-cafe는 Vercel에 배포하니 Transaction pooler, 6543번이에요", 2, INK, 30))
-W("rt2", o, "Connect 창의 세 가지 연결을 비교해요. Direct는 데이터베이스에 바로 붙는 길인데 IPv6 주소만 있어요. IPv4 주소는 유료 애드온을 붙여야 생겨서, IPv6가 안 되는 집 공유기나 일부 서버에서는 붙지 않아요. Session pooler와 Transaction pooler는 Supabase의 공유 풀러를 거치는 길이고, 공유 풀러는 IPv4로 붙어요. 그래서 IPv6가 안 되는 곳에서도 써요. Session 모드는 연결 하나가 끝날 때까지 DB 연결 하나를 붙잡고, Transaction 모드는 SQL 한 묶음이 끝나면 DB 연결을 돌려줘요. 그래서 요청마다 잠깐 붙었다 떨어지는 서버리스에 Transaction 모드가 맞아요. next-cafe는 103에서 Vercel에 배포했으니 6543번 Transaction pooler를 써요. 대신 공유 풀러의 Transaction 모드는 prepared statement를 지원하지 않아요. 이건 뒤에서 봐요. 표의 내용은 Supabase 공식 문서의 데이터베이스 연결 안내를 따랐어요.")
+W("rt2", o, "Connect 창의 세 가지 연결을 비교해요. Direct는 데이터베이스에 바로 붙는 길인데 IPv6 주소만 있어요. IPv4 주소는 유료 애드온을 붙여야 생겨서, IPv6가 안 되는 집 공유기나 일부 서버에서는 붙지 않아요. Session pooler와 Transaction pooler는 Supabase의 공유 풀러를 거치는 길이고, 공유 풀러는 IPv4로 붙어요. 그래서 IPv6가 안 되는 곳에서도 써요. Session 모드는 연결 하나가 끝날 때까지 DB 연결 하나를 붙잡고, Transaction 모드는 SQL 한 묶음이 끝나면 DB 연결을 돌려줘요. 그래서 요청마다 잠깐 붙었다 떨어지는 서버리스에 Transaction 모드가 맞아요. next-cafe는 Next.js 10강에서 Vercel에 배포했으니 6543번 Transaction pooler를 써요. 대신 공유 풀러의 Transaction 모드는 prepared statement를 지원하지 않아요. 이건 뒤에서 봐요. 표의 내용은 Supabase 공식 문서의 데이터베이스 연결 안내를 따랐어요.")
 
 o = [sec("rt3")] + head(P6, ".env.example에는 이름과 모양만, 비밀번호는 자리만 적어요")
 DF = rd("env-example-diff.txt").rstrip("\n").split("\n")[5:]
@@ -174,9 +174,9 @@ o.append(th)
 for k, l in enumerate(DF):
     if l.startswith("+") and len(l) > 1:
         o.append(tint(1, 96 + 20, tcy(k + 1) - 16, min(1680, tw(l, 22) + 10), 32, GR, 0.18))
-o.append(note(96, 196 + tth + 40, 1728, f'102에서 정한 대로 {mono(".env.local", DATC)}은 올리지 않고 {mono(".env.example", GR)}만 올려요. 팀원은 이 파일을 복사해 자리만 채워요.', INK, 30, rise(2)))
+o.append(note(96, 196 + tth + 40, 1728, f'Next.js 9강에서 정한 대로 {mono(".env.local", DATC)}은 올리지 않고 {mono(".env.example", GR)}만 올려요. 팀원은 이 파일을 복사해 자리만 채워요.', INK, 30, rise(2)))
 o.append(note(96, 196 + tth + 140, 1728, f'{mono("cp .env.example .env.local", INK)} 뒤에 [PROJECT-REF], [YOUR-PASSWORD], [POOLER-HOST]를 Connect 창 값으로 바꿔요.', SUB, 28, rise(3)))
-W("rt3", o, "102에서 .env*는 .gitignore로 막고 .env.example만 올리기로 했어요. 오늘 DATABASE_URL을 새로 썼으니 .env.example에도 같은 이름을 적어요. 값은 Transaction pooler 모양 그대로 두고 프로젝트 ID, 비밀번호, 풀러 주소는 대괄호 자리 표시로 남겨요. 주석에 서버에서만 읽고 NEXT_PUBLIC_을 붙이지 않는다고 적어 두면 다음 사람이 실수하지 않아요. 새로 합류한 팀원은 이 파일을 .env.local로 복사하고 자리만 채우면 돼요. git diff로 보면 .env.example에 네 줄만 늘었어요." + TERM)
+W("rt3", o, "Next.js 9강에서 .env*는 .gitignore로 막고 .env.example만 올리기로 했어요. 오늘 DATABASE_URL을 새로 썼으니 .env.example에도 같은 이름을 적어요. 값은 Transaction pooler 모양 그대로 두고 프로젝트 ID, 비밀번호, 풀러 주소는 대괄호 자리 표시로 남겨요. 주석에 서버에서만 읽고 NEXT_PUBLIC_을 붙이지 않는다고 적어 두면 다음 사람이 실수하지 않아요. 새로 합류한 팀원은 이 파일을 .env.local로 복사하고 자리만 채우면 돼요. git diff로 보면 .env.example에 네 줄만 늘었어요." + TERM)
 
 o = [sec("rt4")] + head(P6, "Vercel에도 DATABASE_URL을 넣어요. 빌드도 표를 읽어요")
 o.append(f'<img src="{img_uri(os.path.join(SHOTS, "vercel-env.png"))}" style="position:absolute;left:96px;top:196px;width:820px;height:560px;border-radius:12px;'
@@ -193,7 +193,7 @@ th2, tth2, tcy2 = term(960, 196 + tth + 26, 864, TL2, 17, title="터미널 · ne
 o.append(f'<div{rise(2)}>{th2}</div>')
 o.append(tint(2, 960 + 20, tcy2(2) - 13, 300, 52, GR, 0.25))
 o.append(caption(800, "getMenus는 빌드할 때 미리 페이지를 만들면서 DB를 읽어요. 그래서 빌드 환경에도 값이 있어야 해요", 3, INK, 28, 96, 820))
-W("rt4", o, "103에서 Vercel에 배포할 때 Environment Variables 화면을 봤어요. 같은 곳에 DATABASE_URL을 넣고 값에는 Transaction pooler 문자열을 넣어요. 왼쪽은 그 화면을 다시 그린 그림이고 값은 예시예요. 저장한 값은 다음 배포부터 쓰이니 저장한 뒤 다시 배포해요. 이 값이 실행할 때만 필요한 게 아니에요. 오른쪽 위는 DATABASE_URL 없이 npm run build를 한 결과예요. 페이지 정보를 모으는 단계에서 lib/db.ts의 오류로 빌드가 멈춰요. 아래는 값이 있을 때예요. 정적 페이지를 만드는 동안 DB에서 메뉴를 읽어요가 두 번 찍혀요. getMenus에 use cache를 붙여서 빌드 때 메뉴를 미리 읽어 /admin과 /api/menus를 만들어 두고, 1시간마다 다시 만들어요. 그래서 Vercel에서는 빌드 환경에서도 DATABASE_URL을 읽을 수 있어야 해요." + TERM)
+W("rt4", o, "Next.js 10강에서 Vercel에 배포할 때 Environment Variables 화면을 봤어요. 같은 곳에 DATABASE_URL을 넣고 값에는 Transaction pooler 문자열을 넣어요. 왼쪽은 그 화면을 다시 그린 그림이고 값은 예시예요. 저장한 값은 다음 배포부터 쓰이니 저장한 뒤 다시 배포해요. 이 값이 실행할 때만 필요한 게 아니에요. 오른쪽 위는 DATABASE_URL 없이 npm run build를 한 결과예요. 페이지 정보를 모으는 단계에서 lib/db.ts의 오류로 빌드가 멈춰요. 아래는 값이 있을 때예요. 정적 페이지를 만드는 동안 DB에서 메뉴를 읽어요가 두 번 찍혀요. getMenus에 use cache를 붙여서 빌드 때 메뉴를 미리 읽어 /admin과 /api/menus를 만들어 두고, 1시간마다 다시 만들어요. 그래서 Vercel에서는 빌드 환경에서도 DATABASE_URL을 읽을 수 있어야 해요." + TERM)
 
 o = [sec("rt5")] + head(P6, "Transaction 풀러에서는 이름 붙인 prepared statement를 피해요")
 EX = ["// 이 과정의 코드: 이름 없이 보내요", 'await pool.query("select * from menus where id = $1", [id]);', "",
@@ -242,7 +242,7 @@ for when, what, code_, c in RCP:
                  + p(f"width:460px;flex:none;font-size:28px;font-weight:700;color:{c}", e(what))
                  + p(f"flex:1;font-family:{MONO};font-size:23px;color:{SUB};white-space:pre", e(code_)) + '</div>')
 o.append(f'<div{STAGGER(1, 70)} style="position:absolute;left:96px;top:196px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
-W("recap", o, "오늘 배운 것을 언제 쓰는지로 정리해요. 메뉴를 여러 서버가 같이 써야 하면 파일 대신 Postgres 표에 둬요. 표는 db/menus.sql로 만들고 RLS를 켜 둬요. Node에서는 pg로 붙고, 서버 전용 파일에는 server-only를 붙여요. 연결 정보는 .env.local의 DATABASE_URL에 두고 NEXT_PUBLIC_을 붙이지 않아요. lib/db.ts에서 Pool 하나를 만들어 globalThis에 걸어 두고 나눠 써요. 값은 $1, $2 자리로 따로 넘기고, DB 이름과 앱 이름이 다르면 toMenu에서 옮겨 담아요. 배포할 때는 Transaction pooler 문자열을 Vercel에 넣어요. 다음 115에서는 손님이 가입하고 로그인하게 하고, 그때 처음으로 supabase-js를 써요.")
+W("recap", o, "오늘 배운 것을 언제 쓰는지로 정리해요. 메뉴를 여러 서버가 같이 써야 하면 파일 대신 Postgres 표에 둬요. 표는 db/menus.sql로 만들고 RLS를 켜 둬요. Node에서는 pg로 붙고, 서버 전용 파일에는 server-only를 붙여요. 연결 정보는 .env.local의 DATABASE_URL에 두고 NEXT_PUBLIC_을 붙이지 않아요. lib/db.ts에서 Pool 하나를 만들어 globalThis에 걸어 두고 나눠 써요. 값은 $1, $2 자리로 따로 넘기고, DB 이름과 앱 이름이 다르면 toMenu에서 옮겨 담아요. 배포할 때는 Transaction pooler 문자열을 Vercel에 넣어요. 다음 3강에서는 손님이 가입하고 로그인하게 하고, 그때 처음으로 supabase-js를 써요.")
 
 o = [sec("cheatsheet", bg="#FFFFFF")] + head("한 장 요약", "Supabase Postgres를 pg로 붙일 때 쓰는 것")
 CA = [("설치", "npm install pg server-only\nnpm install -D @types/pg"),
@@ -295,8 +295,8 @@ for i, (ic, c, h, a_, b_) in enumerate(PARTS):
              f'<p style="flex:1;font-size:40px;font-weight:700;color:{INK}">{e(h)}</p><p style="font-size:28px;color:{GRAY}">{rng}</p></div>')
 t.append(f'<p style="position:absolute;left:96px;top:880px;font-size:30px;color:{SUB}">{page.get("trouble", 0)}~{page.get("cheatsheet", 0)}쪽은 막힐 때, 정리, 한 장 요약이에요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
-    f.write("\n".join(t) + "\n<aside>" + e("1파트는 112의 menus.json이 왜 배포하면 모자란지와 오늘 만들 길의 큰 그림이에요. 2파트는 SQL Editor로 표를 만들고, pg를 설치하고, DATABASE_URL을 넣고, 작은 스크립트와 lib/db.ts, data/menus.ts의 getMenus까지 가장 짧은 길로 가요. 3파트는 메뉴 추가와 품절, 바뀐 파일, Pool 개수, Data API와 pg의 차이를 하나씩 봐요. 4파트는 파일 저장과 DB 저장, 표에 닿는 두 길을 비교해요. 5파트는 자주 하는 실수 여섯 가지를 직접 내 보고, 6파트는 클라우드 연결 문자열과 Vercel 배포를 봐요. 끝에는 막힐 때 볼 표, 정리, 한 장 요약이 있어요.") + "</aside>\n</section>\n")
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-15T06:00:00Z"}, "lists": "js", "title": "Supabase 2: 데이터베이스", "order": ORDER, "sections": SECTIONS,
+    f.write("\n".join(t) + "\n<aside>" + e("1파트는 Next.js 19강의 menus.json이 왜 배포하면 모자란지와 오늘 만들 길의 큰 그림이에요. 2파트는 SQL Editor로 표를 만들고, pg를 설치하고, DATABASE_URL을 넣고, 작은 스크립트와 lib/db.ts, data/menus.ts의 getMenus까지 가장 짧은 길로 가요. 3파트는 메뉴 추가와 품절, 바뀐 파일, Pool 개수, Data API와 pg의 차이를 하나씩 봐요. 4파트는 파일 저장과 DB 저장, 표에 닿는 두 길을 비교해요. 5파트는 자주 하는 실수 여섯 가지를 직접 내 보고, 6파트는 클라우드 연결 문자열과 Vercel 배포를 봐요. 끝에는 막힐 때 볼 표, 정리, 한 장 요약이 있어요.") + "</aside>\n</section>\n")
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-15T06:00:00Z"}, "lists": "js", "title": "데이터베이스 사용하기", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},
         "designSystems": []}

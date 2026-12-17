@@ -1,4 +1,4 @@
-"""Generates every slide of the deck "Next.js 5: 서버 컴포넌트와 'use client'" (98) and slides/deck.json.
+"""Generates every slide of the deck "서버 컴포넌트와 클라이언트 컴포넌트" (Next.js 5강) and slides/deck.json.
 
 Story: 97 ended with ~/next-cafe's menu page (an async server page that awaits getMenus() and lists the menus). 98 puts
 88's menu card with its − / + buttons into that page and gets a Build Error that says useState only works in a Client

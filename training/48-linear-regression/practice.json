@@ -296,7 +296,7 @@
    "id": "main-5",
    "page": 25,
    "title": "np.ones로 True 200개를 만들고 특이 매물만 False로",
-   "part": "4 · 특이 매물과 47 비교",
+   "part": "4 · 특이 매물과 데이터 분석 3강 비교",
    "steps": [
     {
      "cmd": "special = [17, 134, 178, 172, 122]\n\nnormal = np.ones(len(office), dtype=bool)\nnormal[special] = False\nprint(\"특이 매물:\", special)\nprint(\"정상 매물:\", normal.sum())",
@@ -311,7 +311,7 @@
    "id": "main-17",
    "page": 25,
    "title": "np.ones로 True 200개를 만들고 특이 매물만 False로",
-   "part": "4 · 특이 매물과 47 비교",
+   "part": "4 · 특이 매물과 데이터 분석 3강 비교",
    "steps": [
     {
      "cmd": "print(normal[14:20])",
@@ -325,7 +325,7 @@
    "id": "main-6",
    "page": 26,
    "title": "특이 매물 5건을 빼고 채점하면 R²가 0.80에서 0.92로 올라요",
-   "part": "4 · 특이 매물과 47 비교",
+   "part": "4 · 특이 매물과 데이터 분석 3강 비교",
    "steps": [
     {
      "cmd": "all_rows = np.ones(len(office), dtype=bool)\ncases = [(\"전체 200건\", all_rows), (\"특이 매물 뺀 195건\", normal)]\n\nfor name, mask in cases:\n    y_true = y[mask]\n    y_hat = y_pred[mask]\n    mae = mean_absolute_error(y_true, y_hat)\n    rmse = root_mean_squared_error(y_true, y_hat)\n    r2 = r2_score(y_true, y_hat)\n    print(f\"{name} MAE {mae:,.0f} | RMSE {rmse:,.0f} | R2 {r2:.2f}\")",
@@ -339,8 +339,8 @@
   {
    "id": "main-16",
    "page": 27,
-   "title": "47의 상관계수를 제곱하면 오늘의 R²와 같아요",
-   "part": "4 · 특이 매물과 47 비교",
+   "title": "데이터 분석 3강의 상관계수를 제곱하면 오늘의 R²와 같아요",
+   "part": "4 · 특이 매물과 데이터 분석 3강 비교",
    "steps": [
     {
      "cmd": "print(\"상관계수:\", office[\"area\"].corr(office[\"price\"]))\nprint(\"상관계수 제곱:\", office[\"area\"].corr(office[\"price\"]) ** 2)",
@@ -570,7 +570,7 @@
   {
    "id": "main-18",
    "page": 34,
-   "title": "오차가 1만이 넘는 줄을 고르면 47의 특이 매물 5건이 나와요",
+   "title": "오차가 1만이 넘는 줄을 고르면 데이터 분석 3강의 특이 매물 5건이 나와요",
    "part": "6 · 실제 상황",
    "steps": [
     {

@@ -1,12 +1,12 @@
-# 56 · HTML 3: 링크와 이미지
+# HTML과 CSS 3강 · 링크와 이미지
 
-> 54, 55에서 만든 프로필 페이지(`~/profile/index.html`)에 링크와 사진을 넣어요. `a`의 `href`로 다른 페이지, 다른 사이트, 메일, 전화, 같은 페이지의 자리로 가고, `img`로 그림을 넣어요. 끝에는 홈, 소개, 연락처 메뉴로 두 페이지를 이어서 오늘 과제인 프로필 페이지를 완성해요. 경로는 01의 `cd`, 31의 nginx 주소와 같은 규칙이에요.
+> 1·2강에서 만든 프로필 페이지(`~/profile/index.html`)에 링크와 사진을 넣어요. `a`의 `href`로 다른 페이지, 다른 사이트, 메일, 전화, 같은 페이지의 자리로 가고, `img`로 그림을 넣어요. 끝에는 홈, 소개, 연락처 메뉴로 두 페이지를 이어서 오늘 과제인 프로필 페이지를 완성해요. 경로는 터미널과 Git 1강의 `cd`, Docker와 데이터베이스 3강의 nginx 주소와 같은 규칙이에요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/56-html-links-images/html-links-images-slides.html) · [PDF 받기](https://axroadmap.com/decks/56-html-links-images/html-links-images-slides.pdf) | [55 · HTML 2: 글자 태그](../55-html-text) | [57 · HTML 4: 목록과 표](../57-html-lists-tables) |
+| [브라우저로 열기](https://axroadmap.com/decks/56-html-links-images/html-links-images-slides.html) · [PDF 받기](https://axroadmap.com/decks/56-html-links-images/html-links-images-slides.pdf) | [HTML과 CSS 2강 · 텍스트 태그](../55-html-text) | [HTML과 CSS 4강 · 목록과 표](../57-html-lists-tables) |
 
 <!-- /curriculum:top -->
 
@@ -25,12 +25,12 @@
 
 | 할 일 | 챕터 |
 | --- | :---: |
-| `cd 폴더`, `cd ..`, 지금 폴더 `./` | 01 |
-| nginx가 주소의 `/` 뒤 파일을 폴더에서 찾아 주는 것, 404 | 31 |
-| `~/profile` 폴더, VS Code Live Preview와 Prettier, HTML 뼈대 | 54 |
-| `h1` `h2` `p` `hr` 같은 글자 태그 | 55 |
+| `cd 폴더`, `cd ..`, 지금 폴더 `./` | 터미널과 Git 1강 |
+| nginx가 주소의 `/` 뒤 파일을 폴더에서 찾아 주는 것, 404 | Docker와 데이터베이스 3강 |
+| `~/profile` 폴더, VS Code Live Preview와 Prettier, HTML 뼈대 | 1강 |
+| `h1` `h2` `p` `hr` 같은 글자 태그 | 2강 |
 
-준비물은 54에서 만든 `~/profile` 폴더예요. Live Preview를 켜 두면 주소는 `http://127.0.0.1:3000/index.html`이에요. 얼굴 그림은 이 폴더의 [example/profile/images/me.png](example/profile/images/me.png)를 받아 써도 되고, 내 사진이나 그림을 이름만 `me.png`로 바꿔 넣어도 돼요. 이 그림은 실제 사람 사진이 아니라 덱을 위해 그린 얼굴이에요.
+준비물은 1강에서 만든 `~/profile` 폴더예요. Live Preview를 켜 두면 주소는 `http://127.0.0.1:3000/index.html`이에요. 얼굴 그림은 이 폴더의 [example/profile/images/me.png](example/profile/images/me.png)를 받아 써도 되고, 내 사진이나 그림을 이름만 `me.png`로 바꿔 넣어도 돼요. 이 그림은 실제 사람 사진이 아니라 덱을 위해 그린 얼굴이에요.
 
 ## 구성
 
@@ -40,7 +40,7 @@
 | 1 · 왜 필요한가 | 4~6 | 글자만 있는 페이지와 오늘 끝 모습, 링크를 누르면 브라우저가 서버에 파일을 달라고 하는 그림, `a` 한 줄 |
 | 2 · 링크 걸기 | 7~12 | `a`와 `href` 조각 읽기, 주소 전체와 파일 이름, `./`와 폴더 안, `../`, `target="_blank"`, `mailto:`와 `tel:` |
 | 3 · 이미지 넣기 | 13~16 | `img`와 `src`(닫는 태그 없음), `alt`, `width`와 `height`, `figure`와 `figcaption` |
-| 4 · 메뉴 만들기 | 17~20 | `id`와 `#이름`, 두 페이지에 같은 메뉴, `index.html#contact`, 01 터미널과 31 nginx와 비교 |
+| 4 · 메뉴 만들기 | 17~20 | `id`와 `#이름`, 두 페이지에 같은 메뉴, `index.html#contact`, 터미널(터미널과 Git 1강), nginx(Docker와 데이터베이스 3강)와 비교 |
 | 5 · 오류와 함정 | 21~26 | 폴더 이름이 틀린 깨진 그림(Console), File not found, 대소문자, 띄어 쓴 파일 이름 `%20`, `C:/Users/...` 경로, 빠진 `</a>` |
 | 6 · 실제 상황 | 27~30 | 과제 프로필 페이지 전체, 세 페이지 지도, 카페 하루 세 페이지 메뉴, 오시는 길의 지도와 전화 링크 |
 | 정리 | 31~33 | 막힐 때 보는 표, 언제 무엇을 쓰나, 한 장 요약 |
@@ -68,7 +68,7 @@ profile/
     first.html        "blog/first.html"
 ```
 
-`blog/first.html`에서 출발하면 한 칸 위로 올라가야 해서 `../index.html`, `../images/me.png`로 적어요. 01의 `cd ..`과 같아요.
+`blog/first.html`에서 출발하면 한 칸 위로 올라가야 해서 `../index.html`, `../images/me.png`로 적어요. 터미널과 Git 1강의 `cd ..`과 같아요.
 
 | 쓰고 싶은 곳 | 적는 값 |
 | --- | --- |
@@ -84,7 +84,7 @@ profile/
 
 ## 실습
 
-54의 `~/profile` 폴더를 VS Code로 열고 Live Preview를 켠 채로 따라 해요. 파일은 VS Code 탐색기의 새 파일, 새 폴더 버튼으로 만들어요. 저장(`Ctrl+S`, Mac은 `cmd+S`)하면 Prettier가 모양을 맞추고 Live Preview가 다시 그려요.
+1강의 `~/profile` 폴더를 VS Code로 열고 Live Preview를 켠 채로 따라 해요. 파일은 VS Code 탐색기의 새 파일, 새 폴더 버튼으로 만들어요. 저장(`Ctrl+S`, Mac은 `cmd+S`)하면 Prettier가 모양을 맞추고 Live Preview가 다시 그려요.
 
 ### 1. 소개 페이지와 첫 링크
 
@@ -243,6 +243,6 @@ node ../tools/export.js slides html-links-images-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 55 · HTML 2: 글자 태그](../55-html-text) · [커리큘럼](../README.md) · [다음: 57 · HTML 4: 목록과 표 →](../57-html-lists-tables)
+[← 이전: HTML과 CSS 2강 · 텍스트 태그](../55-html-text) · [커리큘럼](../README.md) · [다음: HTML과 CSS 4강 · 목록과 표 →](../57-html-lists-tables)
 
 <!-- /curriculum:nav -->

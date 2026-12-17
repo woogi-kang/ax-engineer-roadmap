@@ -662,8 +662,8 @@ def down(x, y, h=56, attrs=""):
 
 # ---------- cover ----------
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 53</p>',
-       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">합격할 확률<br>구하기</h1>',
+       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 머신러닝 기초 6강</p>',
+       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">로지스틱 회귀</h1>',
        '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">점수 대신 합격과 불합격을 맞히고,<br>그 확률까지 구해요</p>']
 CP_ = Plot(70, 60, 620, 380, (-5, 5), (0, 1))
 inner = [f'<line x1="{CP_.X(-5):.0f}" y1="{CP_.Y(0.5):.0f}" x2="{CP_.X(5):.0f}" y2="{CP_.Y(0.5):.0f}" stroke="#C9CED8" stroke-width="3" stroke-dasharray="10 8"/>',
@@ -681,7 +681,7 @@ cov.append(f'<div id="cov-card" style="position:absolute;left:1060px;top:220px;w
            + '</div>')
 cov.append(p(f"position:absolute;left:1060px;top:770px;width:740px;font-size:26px;line-height:1.5;color:#BFC6D4", "채점용 학생 세 명의 합격 확률을 S자 곡선 위에 찍었어요."))
 cov.append(shine(2, "cov-h1"))
-W("cover", cov, "50과 51에서는 학생의 점수를 숫자로 맞혔어요. 오늘은 점수 대신 60점을 넘어 합격할지, 못 넘어 불합격할지를 맞혀요. 정답이 두 보기 중 하나인 문제예요. 로지스틱 회귀는 답만 말하지 않고, 합격할 확률이 몇 퍼센트인지까지 알려 줘요. 오른쪽 그림의 S자 곡선이 그 확률을 만드는 곡선이에요. 수업 노트북 05의 내용이에요.", ("intro", "들어가기"))
+W("cover", cov, "3강과 4강에서는 학생의 점수를 숫자로 맞혔어요. 오늘은 점수 대신 60점을 넘어 합격할지, 못 넘어 불합격할지를 맞혀요. 정답이 두 보기 중 하나인 문제예요. 로지스틱 회귀는 답만 말하지 않고, 합격할 확률이 몇 퍼센트인지까지 알려 줘요. 오른쪽 그림의 S자 곡선이 그 확률을 만드는 곡선이에요. 수업 노트북 05의 내용이에요.", ("intro", "들어가기"))
 ORDER.append("toc")
 
 # ---------- setup ----------
@@ -691,11 +691,11 @@ TL = [("$", "cd ml-basics"), ("$", "cat pyproject.toml"), ("o", "dependencies = 
 o.append(term(96, 214, 900, TL, 28, tid="t-setup"))
 LHt = 28 * 1.55
 o.append(box(1, 96 + 34 - 10, 214 + 26 + 6 * LHt - 4, 28 * 0.6 * 26 + 24, LHt + 8, "#F2C46D", 4, 10))
-o.append(tag(96 + 34 + 28 * 0.6 * 26 + 40, 214 + 26 + 6.5 * LHt, "48에서 넣었어요", "#B26A00", 1, 26))
+o.append(tag(96 + 34 + 28 * 0.6 * 26 + 40, 214 + 26 + 6.5 * LHt, "1강에서 넣었어요", "#B26A00", 1, 26))
 o.append(note(96, 214 + 52 + len(TL) * LHt + 30, 900, "dependencies 위아래 줄은 줄여 적었어요. 버전 숫자는 받는 날에 따라 달라요.", SUB, 26, fade(1)))
 TX = 1240
-tree = [("ml-basics/", INK, 0, True, None), (".venv/", GRAY, 1, True, None), ("datasets/", GRAY, 1, True, None), ("multi.ipynb", GRAY, 1, False, "50 노트북"),
-        ("split.ipynb", GRAY, 1, False, "51 노트북"), (NB, JP, 1, False, "오늘 노트북"), ("pyproject.toml", GRAY, 1, False, None)]
+tree = [("ml-basics/", INK, 0, True, None), (".venv/", GRAY, 1, True, None), ("datasets/", GRAY, 1, True, None), ("multi.ipynb", GRAY, 1, False, "3강 노트북"),
+        ("split.ipynb", GRAY, 1, False, "4강 노트북"), (NB, JP, 1, False, "오늘 노트북"), ("pyproject.toml", GRAY, 1, False, None)]
 o.append(label(TX, 214, "폴더 모양", INK, 30))
 for i, (n_, c_, d, folder, t_) in enumerate(tree):
     y = 290 + i * 76
@@ -704,21 +704,21 @@ for i, (n_, c_, d, folder, t_) in enumerate(tree):
     o.append(p(f"position:absolute;left:{TX + d * 56}px;top:{y}px;font-family:{MONO};font-size:32px;font-weight:700;line-height:64px;color:{c_};white-space:nowrap", e(s_), at))
     if t_:
         o.append(tag(TX + d * 56 + tw(s_, 32) + 30, y + 32, t_, JP if c_ == JP else GRAY, 2, 26))
-o.append(caption("scikit-learn이 dependencies에 있으면 준비 끝이에요. 커널은 .venv를 골라요(10).", 930, 3))
-W("setup", o, f"45부터 쓰는 ml-basics 프로젝트를 그대로 써요. 오늘 쓰는 LogisticRegression은 48에서 넣은 scikit-learn 안에 들어 있어요. 51의 train_test_split과 StandardScaler도 같은 패키지예요. 그래서 새로 설치할 건 없어요. pyproject.toml에 scikit-learn이 없으면 uv add scikit-learn으로 넣어요. VS Code에서 {NB}을 새로 만들고 커널은 .venv로 골라요. 오늘은 그래프를 그리지 않아서 글꼴 셀도 필요 없어요." + REAL)
+o.append(caption("scikit-learn이 dependencies에 있으면 준비 끝이에요. 커널은 .venv를 골라요(터미널과 Git 10강).", 930, 3))
+W("setup", o, f"데이터 분석 1강부터 쓰는 ml-basics 프로젝트를 그대로 써요. 오늘 쓰는 LogisticRegression은 1강에서 넣은 scikit-learn 안에 들어 있어요. 4강의 train_test_split과 StandardScaler도 같은 패키지예요. 그래서 새로 설치할 건 없어요. pyproject.toml에 scikit-learn이 없으면 uv add scikit-learn으로 넣어요. VS Code에서 {NB}을 새로 만들고 커널은 .venv로 골라요. 오늘은 그래프를 그리지 않아서 글꼴 셀도 필요 없어요." + REAL)
 
 # ---------- start ----------
-o = [sec("start")] + head("들어가기", "맨 위 셀은 50, 51과 같은 학생 10명이에요. 정답 y만 달라요", JP)
+o = [sec("start")] + head("들어가기", "맨 위 셀은 3강, 4강과 같은 학생 10명이에요. 정답 y만 달라요", JP)
 CFS[0] = 26
 o += cell({"id": "c-data", "lines": DATAC, "n": 1}, 96, 196, 1250, sel="c-data")
 o.append(hl(96, 196, 1250, 3, 4, "skip", 1))
-o.append(tag(1380, ly(196, 4.5) - 0, "50, 51과 같은 학생 10명", GRAY, 1, 28))
+o.append(tag(1380, ly(196, 4.5) - 0, "3강, 4강과 같은 학생 10명", GRAY, 1, 28))
 o.append(tag(1380, ly(196, 9), "문제 X: 열 셋은 그대로", INK, 2, 28))
 o.append(hl(96, 196, 1250, 10, 1, "run", 3))
 o.append(tag(1380, ly(196, 10), "정답 y: 점수 대신 합격, 불합격", PS, 3, 28))
 o.append(tag(1380, ly(196, 12.5), "출력은 2파트에서 읽어요", GRAY, 4, 26))
-o.append(caption("50의 y는 점수였어요. 오늘의 y는 60점을 넘었는지예요.", 930, 5))
-W("start", o, "새 노트북 맨 위 셀은 수업 노트북 05의 셀 1이에요. 덱에서 수업 셀 몇이라고 부르면 수업 노트북의 셀 번호예요. 셀 왼쪽 대괄호 숫자는 이 덱의 셀을 위에서부터 차례로 실행했을 때의 번호예요. 학생 10명의 공부 시간, 수면 시간, 연습 횟수, 점수 표는 50, 51과 똑같아요. 문제 X도 같은 세 열이에요. 달라진 곳은 정답 y 한 줄이에요. 50에서는 y가 점수 그 자체였는데, 오늘은 점수가 60점 이상인지를 담아요. 출력 두 줄은 2파트에서 하나씩 읽어요.")
+o.append(caption("3강의 y는 점수였어요. 오늘의 y는 60점을 넘었는지예요.", 930, 5))
+W("start", o, "새 노트북 맨 위 셀은 수업 노트북 05의 셀 1이에요. 덱에서 수업 셀 몇이라고 부르면 수업 노트북의 셀 번호예요. 셀 왼쪽 대괄호 숫자는 이 덱의 셀을 위에서부터 차례로 실행했을 때의 번호예요. 학생 10명의 공부 시간, 수면 시간, 연습 횟수, 점수 표는 3강, 4강과 똑같아요. 문제 X도 같은 세 열이에요. 달라진 곳은 정답 y 한 줄이에요. 3강에서는 y가 점수 그 자체였는데, 오늘은 점수가 60점 이상인지를 담아요. 출력 두 줄은 2파트에서 하나씩 읽어요.")
 
 # ---------- part 1 ----------
 o = [sec("why")] + head(EB1, "직선으로 합격을 맞히면 0과 1 밖으로 나가요", K1)
@@ -747,7 +747,7 @@ o.append(box(3, NL.X(1.19) - 46, AY + 30, 92, 42, RED, 4, 8))
 o.append(label(NL.X(-0.16) - 60, AY - 136, "0보다 작아요", RED, 24, fade(3)))
 o.append(label(NL.X(1.19) - 50, AY + 84, "1보다 커요", RED, 24, fade(3)))
 o.append(caption("직선은 끝없이 뻗어서 -0.16, 1.19가 나와요. 확률로 읽을 수 없어요.", 950, 4))
-W("why", o, "48에서 배운 LinearRegression으로 먼저 해 봐요. y에 True와 False를 넣으면 True는 1, False는 0으로 보고 직선을 맞춰요. 예측을 찍으면 0.68처럼 합격 확률 같은 숫자가 나오기도 해요. 그런데 9번 학생은 -0.16, 8번 학생은 1.19예요. 확률은 0보다 작거나 1보다 클 수 없어요. 직선은 양쪽으로 끝없이 뻗어서 이런 숫자가 나와요. 그래서 0과 1 사이에만 머무는 곡선이 필요해요. 그림의 원 색은 정답이에요. 초록은 합격, 빨강은 불합격이에요." + EXTRA + REAL, ("p1", "왜 필요한가"))
+W("why", o, "1강에서 배운 LinearRegression으로 먼저 해 봐요. y에 True와 False를 넣으면 True는 1, False는 0으로 보고 직선을 맞춰요. 예측을 찍으면 0.68처럼 합격 확률 같은 숫자가 나오기도 해요. 그런데 9번 학생은 -0.16, 8번 학생은 1.19예요. 확률은 0보다 작거나 1보다 클 수 없어요. 직선은 양쪽으로 끝없이 뻗어서 이런 숫자가 나와요. 그래서 0과 1 사이에만 머무는 곡선이 필요해요. 그림의 원 색은 정답이에요. 초록은 합격, 빨강은 불합격이에요." + EXTRA + REAL, ("p1", "왜 필요한가"))
 
 o = [sec("big")] + head(EB1, "로지스틱 회귀는 합계를 S자 곡선에 넣어 확률로 바꿔요", K1)
 NODES = [("세 열", "4, 7, 5", INK, "#FFFFFF"), ("합계", "-0.065", ZC, ZCB), ("합격 확률", "48.37%", PC, PCB), ("결과", "불합격", FA, FAB)]
@@ -765,15 +765,15 @@ for k, s_ in enumerate(STEPS_):
     o.append(p(f"position:absolute;left:{x - 10}px;top:290px;width:196px;text-align:center;font-size:26px;font-weight:700;line-height:1.35;color:{SUB}", s_, fade(2 * k + 1)))
 o.append(label(96, 236, "새 학생 한 명이 지나가는 길", SUB, 28))
 o.append(label(96, 760, "아래 회색 글씨는 그 값을 꺼내는 이름이에요. 4파트에서 하나씩 써 봐요.", GRAY, 26, fade(8)))
-o.append(caption("앞 두 칸은 50의 다중 회귀와 같고, 뒤 두 칸이 새로 생겼어요.", 930, 9))
-W("big", o, "오늘 배울 모델이 하는 일을 한 그림으로 봐요. 학생의 세 열 값에 열마다 가중치를 곱해 더해요. 여기까지는 50의 다중 회귀가 하던 덧셈과 같아요. 로지스틱 회귀는 이 합계를 S자 모양 곡선에 넣어서 0과 1 사이의 확률로 바꿔요. 마지막으로 확률이 0.5 이상이면 합격, 아니면 불합격이라고 답해요. 아래 숫자는 4파트에서 볼 새 학생의 실제 값이에요. 공부 4시간, 수면 7시간, 연습 5번인 학생은 합계 -0.065, 합격 확률 48.37%, 결과는 불합격이에요.")
+o.append(caption("앞 두 칸은 3강의 다중 회귀와 같고, 뒤 두 칸이 새로 생겼어요.", 930, 9))
+W("big", o, "오늘 배울 모델이 하는 일을 한 그림으로 봐요. 학생의 세 열 값에 열마다 가중치를 곱해 더해요. 여기까지는 3강의 다중 회귀가 하던 덧셈과 같아요. 로지스틱 회귀는 이 합계를 S자 모양 곡선에 넣어서 0과 1 사이의 확률로 바꿔요. 마지막으로 확률이 0.5 이상이면 합격, 아니면 불합격이라고 답해요. 아래 숫자는 4파트에서 볼 새 학생의 실제 값이에요. 공부 4시간, 수면 7시간, 연습 5번인 학생은 합계 -0.065, 합격 확률 48.37%, 결과는 불합격이에요.")
 
 # ---------- part 2 ----------
 o = [sec("target")] + head(EB2, "y = df[\"score\"] >= 60은 학생마다 60점을 넘었는지 물어요", K2)
 TP = [("y", "#B8E8BE"), (" = ", W_), ('df["score"]', "#9CC2F5"), (" >= 60", "#F2C46D")]
 o.append(strip_parts(96, 200, 1728, 120, TP, 46))
 xs, _ = sline(96, 200, TP, 46)
-for k, (i, t_, c_) in enumerate([(2, "점수 열 하나 (45의 Series)", K1), (3, "칸마다 60 이상인지 비교 (12)", OR), (0, "정답 y: True, False 10개", PS)]):
+for k, (i, t_, c_) in enumerate([(2, "점수 열 하나 (데이터 분석 1강의 Series)", K1), (3, "칸마다 60 이상인지 비교 (파이썬 프로그래밍 1강)", OR), (0, "정답 y: True, False 10개", PS)]):
     o.append(lead_down(1 + k, xs[i] + tw(TP[i][0], 46) / 2, 300, 350 + k * 56, c_, t_, 26))
 SX, SG = 96, 172
 for k in range(10):
@@ -784,8 +784,8 @@ for k in range(10):
                "True" if YS[k] else "False", fly(4, f"sc{k}") + DELAY(k * 60)))
 o.append(label(96, 830, "True 6명 (합격)", PS, 30, fade(5)))
 o.append(label(420, 830, "False 4명 (불합격)", FA, 30, fade(5)))
-o.append(caption("정답이 두 보기 중 하나면 분류예요. 50처럼 숫자를 맞히는 건 회귀예요.", 930, 6))
-W("target", o, "y 한 줄을 뜯어 봐요. df 대괄호 score는 45에서 본 열 하나, Series예요. 여기에 >= 60을 붙이면 12에서 배운 비교를 열의 칸마다 한 번씩 해요. 그래서 점수 10개가 True, False 10개로 바뀌어요. 60점인 2번 학생도 이상이라 True예요. 합격이 6명, 불합격이 4명이에요. 이렇게 정답이 정해진 보기 중 하나인 문제를 분류라고 해요. 50, 51처럼 점수 같은 숫자를 맞히는 문제는 회귀라고 해요.")
+o.append(caption("정답이 두 보기 중 하나면 분류예요. 3강처럼 숫자를 맞히는 건 회귀예요.", 930, 6))
+W("target", o, "y 한 줄을 뜯어 봐요. df 대괄호 score는 데이터 분석 1강에서 본 열 하나, Series예요. 여기에 >= 60을 붙이면 파이썬 프로그래밍 1강에서 배운 비교를 열의 칸마다 한 번씩 해요. 그래서 점수 10개가 True, False 10개로 바뀌어요. 60점인 2번 학생도 이상이라 True예요. 합격이 6명, 불합격이 4명이에요. 이렇게 정답이 정해진 보기 중 하나인 문제를 분류라고 해요. 3강, 4강처럼 점수 같은 숫자를 맞히는 문제는 회귀라고 해요.")
 
 o = [sec("assign")] + head(EB2, "셀 1의 출력: 학생 수, 열 수, 그리고 passed 열을 붙인 표", K2)
 OUTF = 34
@@ -804,22 +804,22 @@ o.append(p(f"position:absolute;left:{RX}px;top:270px;font-family:{MONO};font-siz
 AP_ = [("df[[\"score\"]]", "#9CC2F5"), (".assign(passed=y)", "#B8E8BE"), (".head()", "#C7B5F5")]
 o.append(strip_parts(96, 640, 1728, 110, AP_, 40))
 xs, _ = sline(96, 640, AP_, 40)
-for k, (t_, c_) in enumerate([("score 열 하나짜리 표 (두 겹, 45)", K1), ("passed 열을 붙인 새 표 (df는 그대로)", PS), ("앞 5줄", PUR)]):
+for k, (t_, c_) in enumerate([("score 열 하나짜리 표 (두 겹, 데이터 분석 1강)", K1), ("passed 열을 붙인 새 표 (df는 그대로)", PS), ("앞 5줄", PUR)]):
     o.append(lead_down(3 + k, xs[k] + tw(AP_[k][0], 40) / 2, 730, [800, 860, 800][k], c_, t_, 28, w=(420 if k == 0 else None), anchor=("center" if k == 0 else "left")))
-W("assign", o, "셀 1의 출력을 읽어요. 첫 줄은 f-string 안에 넣은 두 값이에요. len(X)는 줄 수라서 10이에요. X.shape는 (10, 3)이고, 대괄호 1은 그 튜플의 1번 칸, 곧 열 수 3이에요. 13에서 배운 튜플 꺼내기와 같아요. 그 아래 표는 점수 열 하나짜리 표에 assign으로 passed 열을 붙인 거예요. assign은 열을 붙인 새 표를 돌려줘요. df에는 passed 열이 생기지 않아요. 정답을 점수 옆에 나란히 놓고 확인만 하려고 쓴 거예요. head()라서 앞 5명만 보여요." + REAL)
+W("assign", o, "셀 1의 출력을 읽어요. 첫 줄은 f-string 안에 넣은 두 값이에요. len(X)는 줄 수라서 10이에요. X.shape는 (10, 3)이고, 대괄호 1은 그 튜플의 1번 칸, 곧 열 수 3이에요. 파이썬 프로그래밍 2강에서 배운 튜플 꺼내기와 같아요. 그 아래 표는 점수 열 하나짜리 표에 assign으로 passed 열을 붙인 거예요. assign은 열을 붙인 새 표를 돌려줘요. df에는 passed 열이 생기지 않아요. 정답을 점수 옆에 나란히 놓고 확인만 하려고 쓴 거예요. head()라서 앞 5명만 보여요." + REAL)
 
-o = [sec("review51")] + head(EB2, "셀 2는 51에서 배운 나누기와 크기 맞추기예요. stratify만 새로 나왔어요", K2)
+o = [sec("review51")] + head(EB2, "셀 2는 4강에서 배운 나누기와 크기 맞추기예요. stratify만 새로 나왔어요", K2)
 CFS[0] = 21
 o += cell({"id": "c-split", "lines": SPLITC, "n": 3, "out": SPLITO}, 96, 190, 1180, sel="c-split")
 o.append(hl(96, 190, 1180, 4, 3, "mark", 1))
-o.append(tag(1320, ly(190, 5), "51: 학습용 7명, 채점용 3명", TR, 1, 26))
+o.append(tag(1320, ly(190, 5), "4강: 학습용 7명, 채점용 3명", TR, 1, 26))
 o.append(tint(2, cx(96, "    X, y, test_size=0.3, random_state=42, ") - 2, ly(190, 5) - LH() / 2, tw("stratify=y") + 4, LH(), OR))
 o.append(tag(1320, ly(190, 6.2), "새로 나왔어요: 다음 장", OR, 2, 26))
 o.append(hl(96, 190, 1180, 9, 3, "run", 3))
-o.append(tag(1320, ly(190, 10), "51: 학습용으로 자를 만들고 같은 자로", TR, 3, 26, w=500))
+o.append(tag(1320, ly(190, 10), "4강: 학습용으로 자를 만들고 같은 자로", TR, 3, 26, w=500))
 o.append(hl(96, 190, 1180, 15, 3, "skip", 4))
 o.append(tag(1320, ly(190, 16), "iloc과 1.21은 이 파트 끝에서", GRAY, 4, 26))
-W("review51", o, "셀 2예요. 위쪽 다섯 줄은 51에서 배운 train_test_split이에요. 학생 10명을 학습용 7명과 채점용 3명으로 나눠요. 괄호 끝의 stratify=y만 새로 나왔어요. 다음 장에서 봐요. 가운데 세 줄은 51의 StandardScaler예요. 학습용으로 fit_transform해서 자를 만들고, 채점용은 같은 자로 transform만 해요. 아래 세 줄의 iloc과 표준화 값 1.21은 이 파트 끝에서 읽어요." + FIXN + REAL)
+W("review51", o, "셀 2예요. 위쪽 다섯 줄은 4강에서 배운 train_test_split이에요. 학생 10명을 학습용 7명과 채점용 3명으로 나눠요. 괄호 끝의 stratify=y만 새로 나왔어요. 다음 장에서 봐요. 가운데 세 줄은 4강의 StandardScaler예요. 학습용으로 fit_transform해서 자를 만들고, 채점용은 같은 자로 transform만 해요. 아래 세 줄의 iloc과 표준화 값 1.21은 이 파트 끝에서 읽어요." + FIXN + REAL)
 
 o = [sec("stratify")] + head(EB2, "stratify=y는 합격과 불합격 비율을 학습용과 채점용에 똑같이 나눠요", K2)
 o.append(label(96, 214, "전체 10명: 합격 6명, 불합격 4명", INK, 30))
@@ -863,7 +863,7 @@ for k, (t_, r_, c_, g) in enumerate(RW):
 o.append(vline(560 + 900 * 0.6, CY0 - 10, CY0 + 5 * 74 + 60, INK, 3, "8 8", fade(2)))
 o.append(ring(4, 1470, CY0 + 4 * 74 + 48 - 8, 110, 50, RED, 5))
 o.append(note(1630, CY0 + 4 * 74 + 48 + 2, 200, "불합격이 더 많아요", RED, 26, fade(4)))
-W("stratify-cmp", o, "같은 random_state 42로 stratify만 빼고 나눴어요. 51과 같은 나누기예요. 이번에는 채점용 3명이 합격 1명, 불합격 2명이에요. 전체는 합격이 60%인데 채점용은 33%예요. 반대로 학습용에는 합격이 71%로 몰렸어요. 한 가지만 바꿨는데 양쪽 비율이 크게 달라졌어요. 학생이 적을수록 이렇게 쏠리기 쉬워요. stratify=y를 붙이면 양쪽 모두 전체 60%에 가깝게 맞춰져요. 점선이 전체 비율 60%예요." + EXTRA + REAL)
+W("stratify-cmp", o, "같은 random_state 42로 stratify만 빼고 나눴어요. 4강과 같은 나누기예요. 이번에는 채점용 3명이 합격 1명, 불합격 2명이에요. 전체는 합격이 60%인데 채점용은 33%예요. 반대로 학습용에는 합격이 71%로 몰렸어요. 한 가지만 바꿨는데 양쪽 비율이 크게 달라졌어요. 학생이 적을수록 이렇게 쏠리기 쉬워요. stratify=y를 붙이면 양쪽 모두 전체 60%에 가깝게 맞춰져요. 점선이 전체 비율 60%예요." + EXTRA + REAL)
 
 o = [sec("iloc")] + head(EB2, "iloc은 몇 번째 줄, loc은 이름표가 몇인 줄이에요", K2)
 CFS[0] = 24
@@ -884,17 +884,17 @@ o.append(link(1, cx(96, "4", True) + 10, oy(196, 3, 1), TL0 - 120, dfy(TT0, RH, 
 o.append(link(2, cx(96, "1", True) + 10, oy(196, 3, 2), TL0 - 120, dfy(TT0, RH, 6) + RH / 2, OR, 4))
 RY = 760
 o.append(p(f"position:absolute;left:96px;top:{RY}px;font-family:{MONO};font-size:32px;font-weight:700;color:{K1};white-space:pre", "iloc[0, 0]", fade(3)))
-o.append(p(f"position:absolute;left:520px;top:{RY}px;font-size:32px;font-weight:700;color:{INK}", "0번째 줄, 0번째 열 (번호는 0부터, 13의 인덱스처럼)", fade(3)))
+o.append(p(f"position:absolute;left:520px;top:{RY}px;font-size:32px;font-weight:700;color:{INK}", "0번째 줄, 0번째 열 (번호는 0부터, 파이썬 프로그래밍 2강의 인덱스처럼)", fade(3)))
 o.append(p(f"position:absolute;left:96px;top:{RY + 80}px;font-family:{MONO};font-size:32px;font-weight:700;color:{OR};white-space:pre", 'loc[0, "study_hours"]', fade(3)))
-o.append(p(f"position:absolute;left:520px;top:{RY + 80}px;font-size:32px;font-weight:700;color:{INK}", "이름표가 0인 줄, 이름이 study_hours인 열 (46)", fade(3)))
+o.append(p(f"position:absolute;left:520px;top:{RY + 80}px;font-size:32px;font-weight:700;color:{INK}", "이름표가 0인 줄, 이름이 study_hours인 열 (데이터 분석 2강)", fade(3)))
 o.append(caption("섞어서 나눈 표는 번호와 이름표가 달라요. 첫 학생은 iloc으로 꺼내요.", 950, 4))
-W("iloc", o, "셀 2의 iloc을 따로 찍어 봤어요. X_train은 섞어서 나눈 표라 왼쪽 이름표가 3, 9, 1처럼 뒤섞여 있어요. iloc은 이름표를 보지 않고 위에서부터 몇 번째 줄인지, 왼쪽부터 몇 번째 열인지를 번호로 받아요. 번호는 13의 리스트 인덱스처럼 0부터예요. 그래서 iloc 0, 0은 맨 위 3번 학생의 공부 시간 4예요. loc은 46에서 배운 대로 이름표와 열 이름을 받아요. loc 0은 이름표가 0인 줄이라 맨 아래 0번 학생의 공부 시간 1이 나와요. 섞인 표에서 맨 앞 학생을 꺼낼 때는 iloc을 써요." + EXTRA + REAL)
+W("iloc", o, "셀 2의 iloc을 따로 찍어 봤어요. X_train은 섞어서 나눈 표라 왼쪽 이름표가 3, 9, 1처럼 뒤섞여 있어요. iloc은 이름표를 보지 않고 위에서부터 몇 번째 줄인지, 왼쪽부터 몇 번째 열인지를 번호로 받아요. 번호는 파이썬 프로그래밍 2강의 리스트 인덱스처럼 0부터예요. 그래서 iloc 0, 0은 맨 위 3번 학생의 공부 시간 4예요. loc은 데이터 분석 2강에서 배운 대로 이름표와 열 이름을 받아요. loc 0은 이름표가 0인 줄이라 맨 아래 0번 학생의 공부 시간 1이 나와요. 섞인 표에서 맨 앞 학생을 꺼낼 때는 iloc을 써요." + EXTRA + REAL)
 
 o = [sec("scaled")] + head(EB2, "표준화 값 1.21은 1.21시간이 아니라 표준편차 1.21개예요", K2)
 CFS[0] = 24
 SCC = ['print("평균:", scaler.mean_[0].round(2))', 'print("표준편차:", scaler.scale_[0].round(2))', "print((4 - 2.57) / 1.18)"]
 o += cell({"id": "c-sc", "lines": SCC, "n": 7, "out": ["평균: 2.57", "표준편차: 1.18", "1.2118644067796611"]}, 96, 196, 900, sel="c-sc")
-o.append(tag(1020, ly(196, 0), "학습용 7명의 공부 시간 평균 (51)", GRAY, None, 24))
+o.append(tag(1020, ly(196, 0), "학습용 7명의 공부 시간 평균 (4강)", GRAY, None, 24))
 HP = Plot(260, 600, 1400, 10, (0, 6), (0, 1))
 HY = 640
 o.append(label(96, HY - 20, "공부 시간", INK, 28))
@@ -921,16 +921,16 @@ for v in [-2, -1, 0, 1, 2]:
         o.append(p(f"position:absolute;left:{x - 40:.0f}px;top:{ZY + 18}px;width:80px;text-align:center;font-family:{MONO};font-size:24px;color:{GRAY}", str(v), fade(3)))
 o.append(disc(3, HP.X(4) - 26, ZY - 66, True, 52, fly(4, "s3"), ring_=TR))
 o.append(label(HP.X(4) + 40, ZY - 58, "1.21", TR, 34, fade(4)))
-W("scaled", o, "셀 2의 마지막 줄이 찍은 1.21을 읽어 봐요. 51에서 배운 표준화는 평균을 빼고 표준편차로 나눠요. 학습용 7명의 공부 시간 평균은 2.57시간, 표준편차는 1.18시간이에요. 첫 학습 학생인 3번은 4시간을 공부했어요. 4에서 2.57을 빼고 1.18로 나누면 1.21이에요. 평균보다 표준편차 1.21개만큼 위에 있다는 뜻이에요. 그래서 단위가 시간이 아니에요. 수업 코드는 이 값 뒤에 '시간'을 붙였는데, 덱에서는 뺐어요. 손 계산은 반올림한 2.57과 1.18로 해서 끝자리가 조금 달라요." + EXTRA + REAL)
+W("scaled", o, "셀 2의 마지막 줄이 찍은 1.21을 읽어 봐요. 4강에서 배운 표준화는 평균을 빼고 표준편차로 나눠요. 학습용 7명의 공부 시간 평균은 2.57시간, 표준편차는 1.18시간이에요. 첫 학습 학생인 3번은 4시간을 공부했어요. 4에서 2.57을 빼고 1.18로 나누면 1.21이에요. 평균보다 표준편차 1.21개만큼 위에 있다는 뜻이에요. 그래서 단위가 시간이 아니에요. 수업 코드는 이 값 뒤에 '시간'을 붙였는데, 덱에서는 뺐어요. 손 계산은 반올림한 2.57과 1.18로 해서 끝자리가 조금 달라요." + EXTRA + REAL)
 
 # ---------- part 3 ----------
 o = [sec("import")] + head(EB3, "LogisticRegression은 이름은 회귀지만 분류 모델이에요", K3)
 IP = [("from ", "#9AA0AB"), ("sklearn", "#9CC2F5"), (".", W_), ("linear_model", "#F2C46D"), (" import ", "#9AA0AB"), ("LogisticRegression", "#B8E8BE")]
 o.append(strip_parts(96, 200, 1728, 130, IP, 46))
 xs, _ = sline(96, 200, IP, 46)
-for k, (i, t_, c_, lv) in enumerate([(1, "패키지 (48)", K1, 0), (3, "모듈: 선형 모델 서랍", OR, 1), (5, "클래스: 대문자로 시작 (51)", GR, 0)]):
+for k, (i, t_, c_, lv) in enumerate([(1, "패키지 (1강)", K1, 0), (3, "모듈: 선형 모델 서랍", OR, 1), (5, "클래스: 대문자로 시작 (4강)", GR, 0)]):
     o.append(lead_down(1 + k, xs[i] + tw(IP[i][0], 46) / 2, 310, 370 + lv * 60, c_, t_, 26))
-DR = [("LinearRegression", "48, 50", "점수 같은 숫자", GRAY, False), ("SGDRegressor", "49, 51", "숫자, 조금씩 고쳐 가며", GRAY, False), ("LogisticRegression", "오늘", "True, False와 그 확률", GR, True)]
+DR = [("LinearRegression", "1강, 3강", "점수 같은 숫자", GRAY, False), ("SGDRegressor", "2강, 4강", "숫자, 조금씩 고쳐 가며", GRAY, False), ("LogisticRegression", "오늘", "True, False와 그 확률", GR, True)]
 o.append(label(96, 520, "linear_model 서랍 안", SUB, 26, fade(4)))
 for i, (m, ch, d, c_, new) in enumerate(DR):
     x = 96 + i * 588
@@ -938,16 +938,16 @@ for i, (m, ch, d, c_, new) in enumerate(DR):
              + p(f"font-family:{MONO};font-size:34px;font-weight:700;color:{INK}", e(m)) + p(f"font-size:28px;color:{SUB}", "맞히는 것: " + e(d))
              + p(f"margin-top:auto;font-size:26px;font-weight:700;color:{c_ if new else GRAY}", e(ch)) + '</div>')
 o.append(caption("세 모델 모두 가중치를 곱해 더해요. 그래서 같은 서랍에 있어요.", 900, 5))
-W("import", o, "오늘 모델은 48에서 LinearRegression을 꺼낸 linear_model 서랍에 함께 들어 있어요. 이름은 LogisticRegression, 로지스틱 회귀예요. Regression, 회귀라는 말이 붙어 있지만 점수 같은 숫자를 맞히지 않아요. True와 False 중 하나를 고르는 분류 모델이에요. 앞의 Logistic은 S자 곡선의 이름인 로지스틱 함수에서 왔어요. 세 모델 모두 열마다 가중치를 곱해 더하는 계산을 해서 같은 서랍에 있어요. 51에서 본 것처럼 대문자로 시작하니 클래스예요. 괄호로 모델 객체를 만들어 써요.", ("p3", "모델 학습하기"))
+W("import", o, "오늘 모델은 1강에서 LinearRegression을 꺼낸 linear_model 서랍에 함께 들어 있어요. 이름은 LogisticRegression, 로지스틱 회귀예요. Regression, 회귀라는 말이 붙어 있지만 점수 같은 숫자를 맞히지 않아요. True와 False 중 하나를 고르는 분류 모델이에요. 앞의 Logistic은 S자 곡선의 이름인 로지스틱 함수에서 왔어요. 세 모델 모두 열마다 가중치를 곱해 더하는 계산을 해서 같은 서랍에 있어요. 4강에서 본 것처럼 대문자로 시작하니 클래스예요. 괄호로 모델 객체를 만들어 써요.", ("p3", "모델 학습하기"))
 
 o = [sec("model")] + head(EB3, "수업 셀 4: 표준화한 학습용 7명과 정답으로 fit해요", K3)
 CFS[0] = 26
 o += cell({"id": "c-model", "lines": MODELC, "n": 8, "out": MODELO}, 96, 196, 1180, sel="c-model")
 o.append(tint(1, cx(96, "model = LogisticRegression(") - 2, ly(196, 3) - LH() / 2, tw("max_iter=1000") + 4, LH(), OR))
-o.append(tag(cx(96, MODELC[3]) + 30, ly(196, 3), "걸음 수 한도 (49의 반복)", OR, 1, 26))
+o.append(tag(cx(96, MODELC[3]) + 30, ly(196, 3), "걸음 수 한도 (2강의 반복)", OR, 1, 26))
 o.append(tint(2, cx(96, "model.fit(") - 2, ly(196, 4) - LH() / 2, tw("X_train_scaled") + 4, LH(), TR))
 o.append(tint(2, cx(96, "model.fit(X_train_scaled, ") - 2, ly(196, 4) - LH() / 2, tw("y_train") + 4, LH(), PS))
-o.append(tag(cx(96, MODELC[4]) + 30, ly(196, 4), "문제 먼저, 정답 나중 (48)", TR, 2, 26))
+o.append(tag(cx(96, MODELC[4]) + 30, ly(196, 4), "문제 먼저, 정답 나중 (1강)", TR, 2, 26))
 M2Y = 196 + chight(8, 2) + 40
 CFS[0] = 24
 M100 = ["m100 = LogisticRegression()", "m100.fit(X_train_scaled, y_train)", 'print("기본값 100:", m100.coef_[0].round(3), m100.n_iter_)']
@@ -956,7 +956,7 @@ o.append(box(4, cx(96, "기본값 100: [ 0.873 -0.37   0.877] ", True) - 8, oy(M
 o.append(label(1400, 610, "실제로 걸은 횟수", SUB, 28, fade(4)))
 o.append(bigval(1400, 680, "6번", INK, 150, fade(4)))
 o.append(note(1400, 880, 420, "한도 1000이든 기본값 100이든 6번에 멈춰서 결과가 같아요.", INK, 26, fade(4)))
-W("model", o, "수업 노트북의 셀 4예요. LogisticRegression 괄호 안의 max_iter는 최대 반복 횟수예요. 49에서 경사 하강법이 조금씩 고쳐 가며 걸었던 걸음 수의 한도예요. 1000이라고 적으면 1000번까지 걸어도 된다는 뜻이에요. fit에는 51처럼 표준화한 학습용 표를 먼저, 정답 y_train을 나중에 넣어요. 아래 셀은 max_iter를 빼고 기본값 100으로 학습한 거예요. n_iter_는 실제로 걸은 횟수인데 6번이에요. 6번 만에 더 고칠 곳이 없어서 멈췄어요. 그래서 가중치가 똑같아요. 학생이 7명뿐이라 금방 끝나요. 데이터가 크면 100번으로 모자랄 때가 있어서 수업처럼 넉넉히 적어 둬요." + REAL)
+W("model", o, "수업 노트북의 셀 4예요. LogisticRegression 괄호 안의 max_iter는 최대 반복 횟수예요. 2강에서 경사 하강법이 조금씩 고쳐 가며 걸었던 걸음 수의 한도예요. 1000이라고 적으면 1000번까지 걸어도 된다는 뜻이에요. fit에는 4강처럼 표준화한 학습용 표를 먼저, 정답 y_train을 나중에 넣어요. 아래 셀은 max_iter를 빼고 기본값 100으로 학습한 거예요. n_iter_는 실제로 걸은 횟수인데 6번이에요. 6번 만에 더 고칠 곳이 없어서 멈췄어요. 그래서 가중치가 똑같아요. 학생이 7명뿐이라 금방 끝나요. 데이터가 크면 100번으로 모자랄 때가 있어서 수업처럼 넉넉히 적어 둬요." + REAL)
 
 o = [sec("classes")] + head(EB3, "classes_는 보기 두 개를 정렬한 순서예요. False가 0번, True가 1번", K3)
 CL_ = [("model.classes_.tolist()", "#9CC2F5"), ("  →  ", "#9AA0AB"), ("[False, True]", "#F2C46D")]
@@ -969,9 +969,9 @@ for k, (v, t_, c_, bg, src) in enumerate([("False", "불합격", FA, FAB, "cf"),
     o.append(p(f"position:absolute;left:{x}px;top:420px;width:520px;text-align:center;font-size:30px;font-weight:700;color:{GRAY}", f"{k}번 칸", fade(1)))
     o.append(f'<div{fly(1, src)} style="position:absolute;left:{x}px;top:470px;width:520px;height:220px;border-radius:22px;border:4px solid {c_};background:{bg};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px">'
              + p(f"font-family:{MONO};font-size:64px;font-weight:700;color:{c_}", v) + p(f"font-size:34px;font-weight:700;color:{INK}", t_) + '</div>')
-o.append(note(300, 740, 1220, "False는 0, True는 1이라서(12) 작은 쪽인 False가 먼저 서요.", INK, 30, fade(2)))
+o.append(note(300, 740, 1220, "False는 0, True는 1이라서(파이썬 프로그래밍 1강) 작은 쪽인 False가 먼저 서요.", INK, 30, fade(2)))
 o.append(caption("4파트의 predict_proba가 이 순서로 두 칸을 줘요. 1번 칸이 합격 확률이에요.", 900, 3))
-W("classes", o, "수업 셀 4의 첫 출력은 classes_예요. 모델이 y_train에서 본 보기를 정렬해서 담아요. 우리 y는 True와 False 두 가지라서 False, True 순서예요. 12에서 True는 1, False는 0으로 계산된다고 배웠죠. 작은 False가 0번 칸, True가 1번 칸이에요. tolist()는 배열을 리스트로 바꿔 찍으려고 붙였어요. 이 순서가 왜 중요한지는 4파트에서 봐요. predict_proba가 확률 두 개를 이 순서대로 줘서, 1번 칸이 합격 확률이 돼요." + REAL)
+W("classes", o, "수업 셀 4의 첫 출력은 classes_예요. 모델이 y_train에서 본 보기를 정렬해서 담아요. 우리 y는 True와 False 두 가지라서 False, True 순서예요. 파이썬 프로그래밍 1강에서 True는 1, False는 0으로 계산된다고 배웠죠. 작은 False가 0번 칸, True가 1번 칸이에요. tolist()는 배열을 리스트로 바꿔 찍으려고 붙였어요. 이 순서가 왜 중요한지는 4파트에서 봐요. predict_proba가 확률 두 개를 이 순서대로 줘서, 1번 칸이 합격 확률이 돼요." + REAL)
 
 o = [sec("coef")] + head(EB3, "coef_는 열마다 가중치, intercept_는 모두에게 더하는 값이에요", K3)
 CFS[0] = 24
@@ -1001,13 +1001,13 @@ for k, (c, w) in enumerate(zip(["공부 시간", "수면 시간", "연습 횟수
         o.append(bar(GX0 + w * GS, y, -w * GS, 52, FA, WIPE(3) + DELAY(k * 120)))
         o.append(label(GX0 + w * GS - 110, y + 8, f"{w}", FA, 30, fade(3) + DELAY(k * 120)))
 o.append(caption("절편 0.447은 세 열을 곱해 더한 뒤 누구에게나 똑같이 더해요.", 930, 4))
-W("coef", o, "가중치를 더 들여다봐요. coef_의 모양은 (1, 3)이에요. 한 줄에 세 칸이 든 2차원 배열이라서, 수업 코드는 coef_ 대괄호 0으로 그 줄을 꺼냈어요. 14의 2차원 리스트에서 첫 줄을 꺼내던 것과 같아요. 세 칸은 X의 열 순서대로 공부 시간, 수면 시간, 연습 횟수의 가중치예요. 플러스면 그 값이 클수록 합격 쪽으로 밀고, 마이너스면 불합격 쪽으로 밀어요. 표준화한 값에 곱하는 가중치라서 1시간마다가 아니라 표준편차 하나마다의 크기예요. intercept_는 50의 절편처럼 모든 학생에게 똑같이 더하는 값 0.447이에요. 수면의 마이너스는 5파트에서 조심해서 읽어요." + EXTRA + REAL)
+W("coef", o, "가중치를 더 들여다봐요. coef_의 모양은 (1, 3)이에요. 한 줄에 세 칸이 든 2차원 배열이라서, 수업 코드는 coef_ 대괄호 0으로 그 줄을 꺼냈어요. 파이썬 프로그래밍 3강의 2차원 리스트에서 첫 줄을 꺼내던 것과 같아요. 세 칸은 X의 열 순서대로 공부 시간, 수면 시간, 연습 횟수의 가중치예요. 플러스면 그 값이 클수록 합격 쪽으로 밀고, 마이너스면 불합격 쪽으로 밀어요. 표준화한 값에 곱하는 가중치라서 1시간마다가 아니라 표준편차 하나마다의 크기예요. intercept_는 3강의 절편처럼 모든 학생에게 똑같이 더하는 값 0.447이에요. 수면의 마이너스는 5파트에서 조심해서 읽어요." + EXTRA + REAL)
 
 
 # ---------- part 1: the basic ideas ----------
 o = [sec("kinds")] + head(EB1, "회귀는 '얼마'를, 분류는 '어느 쪽'을 맞혀요", K1)
-KC = [("회귀", "답이 숫자예요. 사이 값도 다 답이 돼요", K1, K1BG, [("공부 시간으로 점수 맞히기", "76점, 76.5점 …", "50, 51"), ("면적으로 오피스텔 가격 맞히기", "3만 1천, 3만 2천 …", "48")]),
-      ("분류", "답이 정해진 보기 중 하나예요", PS, PSB, [("점수가 60점을 넘을지 맞히기", "합격 또는 불합격", "오늘"), ("사진 속 사람이 누구인지 맞히기", "40명 중 한 명", "52")])]
+KC = [("회귀", "답이 숫자예요. 사이 값도 다 답이 돼요", K1, K1BG, [("공부 시간으로 점수 맞히기", "76점, 76.5점 …", "3강, 4강"), ("면적으로 오피스텔 가격 맞히기", "3만 1천, 3만 2천 …", "1강")]),
+      ("분류", "답이 정해진 보기 중 하나예요", PS, PSB, [("점수가 60점을 넘을지 맞히기", "합격 또는 불합격", "오늘"), ("사진 속 사람이 누구인지 맞히기", "40명 중 한 명", "5강")])]
 for k, (h_, d_, c_, bg, ex) in enumerate(KC):
     x = 96 + k * 884
     o.append(f'<div{rise(1 + 2 * k)} style="position:absolute;left:{x}px;top:210px;width:844px;height:150px;border-radius:22px;background:{bg};border:4px solid {c_};display:flex;flex-direction:column;justify-content:center;padding:0 40px;gap:8px">'
@@ -1026,7 +1026,7 @@ for k, (t_, c_, bg) in enumerate([("False", FA, FAB), ("True", PS, PSB)]):
     o.append(p(f"position:absolute;left:{980 + k * 300}px;top:{NLY + 20}px;width:240px;height:80px;border-radius:16px;background:{bg};border:3px solid {c_};font-family:{MONO};font-size:34px;font-weight:700;line-height:74px;text-align:center;color:{c_}", t_, fade(6)))
 o.append(label(980, NLY - 40, "답은 두 칸 중 하나예요", PS, 26, fade(6)))
 o.append(caption("로지스틱 회귀는 이름에 '회귀'가 있어도 분류를 해요.", 930, 7))
-W("kinds", o, "머신러닝 문제는 정답의 모양에 따라 크게 둘로 나눠요. 정답이 76점, 76.5점처럼 숫자이고 그 사이 값도 모두 답이 될 수 있으면 회귀예요. 50과 51의 점수 맞히기, 48의 오피스텔 가격이 회귀였어요. 정답이 정해진 보기 중 하나이면 분류예요. 오늘의 합격과 불합격이 분류예요. 52에서 사진 속 사람이 누구인지 맞힌 것도 분류예요. 헷갈리면 이렇게 물어봐요. 답을 '얼마'로 물으면 회귀, '어느 쪽'으로 물으면 분류예요. 오늘 배우는 로지스틱 회귀는 이름과 달리 분류 모델이에요.")
+W("kinds", o, "머신러닝 문제는 정답의 모양에 따라 크게 둘로 나눠요. 정답이 76점, 76.5점처럼 숫자이고 그 사이 값도 모두 답이 될 수 있으면 회귀예요. 3강과 4강의 점수 맞히기, 1강의 오피스텔 가격이 회귀였어요. 정답이 정해진 보기 중 하나이면 분류예요. 오늘의 합격과 불합격이 분류예요. 5강에서 사진 속 사람이 누구인지 맞힌 것도 분류예요. 헷갈리면 이렇게 물어봐요. 답을 '얼마'로 물으면 회귀, '어느 쪽'으로 물으면 분류예요. 오늘 배우는 로지스틱 회귀는 이름과 달리 분류 모델이에요.")
 
 o = [sec("prob")] + head(EB1, "확률은 0과 1 사이의 숫자예요. 0.48은 100번 중 48번꼴이에요", K1)
 GX, GY, GC = 96, 220, 52
@@ -1064,19 +1064,19 @@ o.append(p(f"position:absolute;left:{RX}px;top:230px;font-family:{MONO};font-siz
 o.append(label(RX, 330, "바깥 [ ]: 줄들을 담는 리스트", K1, 26, fade(2)))
 o.append(label(RX, 376, "안쪽 [ ]: 학생 한 명 = 한 줄", OR, 26, fade(2)))
 o.append(label(RX, 450, "columns=X.columns: 열 이름 셋을 그대로", SUB, 26, fade(3)))
-o.append(label(RX, 496, "transform: 학습용 자로 바꿔요 (51)", TR, 26, fade(3)))
+o.append(label(RX, 496, "transform: 학습용 자로 바꿔요 (4강)", TR, 26, fade(3)))
 o.append(lspot_off(4))
 o.append(df("t-new", 96, 790, CN3, [(4, 7, 5)], [210, 210, 250], 28, 56, iw=60, attrs=rise(2)))
 o.append(label(96, 740, "new 표 (1줄, 3열)", INK, 26, rise(2)))
 o.append(tag(96 + 60 + 670 + 60, 790 + 56 + 28, "공부 4시간, 수면 7시간, 연습 5번", OR, 2, 28))
-W("new", o, "수업 노트북의 셀 6이에요. 새 학생 한 명을 예측하려면 학습할 때와 같은 모양의 표가 필요해요. 대괄호가 두 겹인 이유가 여기 있어요. 바깥 대괄호는 줄들을 담는 리스트이고, 안쪽 대괄호 하나가 학생 한 명, 표의 한 줄이에요. 한 명뿐이라도 표는 줄의 목록이라서 두 겹으로 적어요. columns=X.columns로 열 이름을 X와 똑같이 붙여요. 50에서 본 것처럼 열 이름과 순서가 달라지면 안 돼요. 그다음 51처럼 학습용으로 만든 자로 transform해요. 아래 세 줄의 predict와 predict_proba는 다음 장부터 하나씩 봐요." + REAL)
+W("new", o, "수업 노트북의 셀 6이에요. 새 학생 한 명을 예측하려면 학습할 때와 같은 모양의 표가 필요해요. 대괄호가 두 겹인 이유가 여기 있어요. 바깥 대괄호는 줄들을 담는 리스트이고, 안쪽 대괄호 하나가 학생 한 명, 표의 한 줄이에요. 한 명뿐이라도 표는 줄의 목록이라서 두 겹으로 적어요. columns=X.columns로 열 이름을 X와 똑같이 붙여요. 3강에서 본 것처럼 열 이름과 순서가 달라지면 안 돼요. 그다음 4강처럼 학습용으로 만든 자로 transform해요. 아래 세 줄의 predict와 predict_proba는 다음 장부터 하나씩 봐요." + REAL)
 
 o = [sec("zsum")] + head(EB4, "합계 -0.065: 표준화한 값에 가중치를 곱해 더하고, 절편을 더해요", K4)
 CFS[0] = 22
 ZSC = ["print(new_scaled.round(2))", "print((model.coef_[0] * new_scaled[0]).round(3))", "z = (model.coef_[0] * new_scaled[0]).sum() + model.intercept_[0]", "print(z.round(3))",
        "print(model.decision_function(new_scaled).round(3))"]
 o += cell({"id": "c-zs", "lines": ZSC, "n": 12, "out": ["[[ 1.21  0.13 -1.74]]", "[ 1.059 -0.047 -1.524]", "-0.065", "[-0.065]"]}, 96, 190, 1300, sel="c-zs")
-o.append(tag(1430, ly(190, 2), "45의 배열 곱하기: 칸끼리", GRAY, 1, 24))
+o.append(tag(1430, ly(190, 2), "데이터 분석 1강의 배열 곱하기: 칸끼리", GRAY, 1, 24))
 o.append(tag(1430, ly(190, 4), "모델이 계산한 합계", ZC, 1, 24))
 TY0, CW_ = 590, [330, 230, 80, 230, 80, 260]
 HDR = ["", "표준화 값", "", "가중치", "", "곱한 값"]
@@ -1092,7 +1092,7 @@ SY_ = TY0 + 52 + 4 * 58 + 14
 o.append(f'<div{rise(6)} style="position:absolute;left:96px;top:{SY_}px;width:1300px;height:76px;display:flex;flex-direction:row;align-items:center;border-top:4px solid {ZC};background:{ZCB}">'
          + p(f"width:{sum(CW_[:5])}px;flex:none;text-align:right;font-size:32px;font-weight:900;color:{ZC}", "합계") + p(f"width:{CW_[5]}px;flex:none;text-align:right;font-family:{MONO};font-size:40px;font-weight:900;color:{ZC}", "-0.065") + '</div>')
 o.append(note(1460, 640, 370, "연습 5번은 학습용 평균보다 훨씬 적어서 -1.74가 됐고, 여기서 합계가 크게 깎였어요.", INK, 26, fade(5)))
-W("zsum", o, "모델 안에서 일어나는 계산을 손으로 따라가 봐요. 새 학생을 표준화하면 1.21, 0.13, -1.74예요. 공부 시간은 평균보다 많고, 연습 5번은 학습용 평균보다 한참 적어서 크게 마이너스예요. 열마다 가중치를 곱하면 1.059, -0.047, -1.524예요. 45에서 배운 것처럼 배열끼리 곱하면 같은 칸끼리 곱해져요. 셋을 더하고 절편 0.447을 더하면 -0.065예요. 50의 predict가 하던 덧셈과 똑같아요. 모델의 decision_function을 부르면 같은 -0.065가 나와요. 차이는 다음이에요. 50은 이 합계를 그대로 답으로 냈지만, 로지스틱 회귀는 합계를 S자 곡선에 넣어요." + EXTRA + REAL)
+W("zsum", o, "모델 안에서 일어나는 계산을 손으로 따라가 봐요. 새 학생을 표준화하면 1.21, 0.13, -1.74예요. 공부 시간은 평균보다 많고, 연습 5번은 학습용 평균보다 한참 적어서 크게 마이너스예요. 열마다 가중치를 곱하면 1.059, -0.047, -1.524예요. 데이터 분석 1강에서 배운 것처럼 배열끼리 곱하면 같은 칸끼리 곱해져요. 셋을 더하고 절편 0.447을 더하면 -0.065예요. 3강의 predict가 하던 덧셈과 똑같아요. 모델의 decision_function을 부르면 같은 -0.065가 나와요. 차이는 다음이에요. 3강은 이 합계를 그대로 답으로 냈지만, 로지스틱 회귀는 합계를 S자 곡선에 넣어요." + EXTRA + REAL)
 
 o = [sec("sigmoid")] + head(EB4, "S자 곡선은 합계를 0과 1 사이의 확률로 바꿔요", K4)
 SP = Plot(200, 240, 700, 550, (-5, 5), (0, 1))
@@ -1151,9 +1151,9 @@ o.append(label(570, CHY + 130, "값 하나", FA, 26, fade(2)))
 o.append(arrow(90, "#9AA0AB", WIPE(3), f"position:absolute;left:894px;top:{CHY + 40}px"))
 o.append(p(f"position:absolute;left:1010px;top:{CHY - 56}px;font-family:{MONO};font-size:28px;font-weight:700;color:{INK};white-space:pre", e('"합격" if predict else "불합격"'), fade(3)))
 o.append(flowbox(1010, CHY, 360, 110, "불합격", FA, FAB, 44, fade(3), mono_=False))
-o.append(label(1010, CHY + 130, "17의 한 줄 if: False라서 else 쪽", SUB, 26, fade(3)))
+o.append(label(1010, CHY + 130, "파이썬 프로그래밍 6강의 한 줄 if: False라서 else 쪽", SUB, 26, fade(3)))
 o.append(caption("모델은 합격 확률 48.37%가 0.5보다 작아서 False라고 답했어요.", 930, 4))
-W("predict", o, "predict는 학생 여러 명을 한꺼번에 받을 수 있어서 답도 배열로 돌려줘요. 오늘은 한 명만 넣었으니 칸이 하나인 배열 [False]가 나와요. 뒤에 대괄호 0을 붙이면 그 칸의 값 False 하나가 꺼내져요. 수업 코드는 이 값을 predict라는 변수에 담고, 17에서 배운 한 줄 if로 글자를 골랐어요. predict가 True면 '합격', 아니면 '불합격'이에요. False라서 불합격이 찍혔어요. 모델이 False라고 답한 이유는 합격 확률 48.37%가 기준 0.5보다 작기 때문이에요. 확률은 다음 장에서 꺼내요." + REAL)
+W("predict", o, "predict는 학생 여러 명을 한꺼번에 받을 수 있어서 답도 배열로 돌려줘요. 오늘은 한 명만 넣었으니 칸이 하나인 배열 [False]가 나와요. 뒤에 대괄호 0을 붙이면 그 칸의 값 False 하나가 꺼내져요. 수업 코드는 이 값을 predict라는 변수에 담고, 파이썬 프로그래밍 6강에서 배운 한 줄 if로 글자를 골랐어요. predict가 True면 '합격', 아니면 '불합격'이에요. False라서 불합격이 찍혔어요. 모델이 False라고 답한 이유는 합격 확률 48.37%가 기준 0.5보다 작기 때문이에요. 확률은 다음 장에서 꺼내요." + REAL)
 
 o = [sec("proba")] + head(EB4, "predict_proba는 두 칸을 줘요. classes_ 순서대로 불합격, 합격", K4)
 CFS[0] = 28
@@ -1174,7 +1174,7 @@ for k, (hd, v, t_, c_, bg) in enumerate([("0번 칸: False", "0.5163", "불합�
 o.append(label(GX0, 500, "classes_가 [False, True]라서 이 순서예요 (3파트)", SUB, 24, fade(2)))
 o.append(box(3, GX0 + 370 - 10, 296, 360, 190, PC, 6, 22))
 o.append(p(f"position:absolute;left:{GX0}px;top:620px;font-family:{MONO};font-size:34px;font-weight:700;color:{INK};white-space:pre", e('f"{pass_proba:.2%}"'), fade(4)))
-o.append(label(GX0, 680, "100을 곱해 소수 둘째 자리까지, 끝에 % (13의 :.2f와 비슷해요)", SUB, 24, fade(4)))
+o.append(label(GX0, 680, "100을 곱해 소수 둘째 자리까지, 끝에 % (파이썬 프로그래밍 2강)", SUB, 24, fade(4)))
 o.append(bigval(GX0, 760, "48.37%", PC, 150, fade(4)))
 o.append(caption("두 칸을 더하면 1이에요. 합격 확률은 1번 칸이라 [0, 1]로 꺼내요.", 950, 5))
 W("proba", o, "predict_proba는 확률을 꺼내요. proba는 probability, 확률의 줄임말이에요. 결과는 대괄호가 두 겹인 표 모양이에요. 학생 한 명이라 줄은 하나, 보기가 둘이라 칸은 둘이에요. 칸 순서는 3파트에서 본 classes_ 순서라서 0번 칸이 False, 곧 불합격 확률 0.5163이고 1번 칸이 True, 합격 확률 0.4837이에요. 대괄호 0만 쓰면 줄 하나가 통째로 나와요. 대괄호 안에 0, 1을 쓰면 0번 줄의 1번 칸, 합격 확률 하나가 나와요. 셀 2의 iloc처럼 줄 번호, 칸 번호 순서예요. 이 값을 f-string에서 :.2%로 찍으면 100을 곱해 소수 둘째 자리까지 퍼센트로 보여 줘서 48.37%가 돼요." + REAL)
@@ -1228,10 +1228,10 @@ o.append(label(1530, 420, "score", SUB, 28, fade(5)))
 o.append(bigval(1530, 490, "1.0", INK, 150, fade(5)))
 o.append(label(1530, 680, "3명 중 3명", SUB, 28, fade(5)))
 o.append(caption("49점 학생은 45.9%로 아슬아슬하게 맞혔어요. 3명뿐이라 점수는 운도 섞여요.", 950, 6))
-W("score", o, "채점용 3명으로 채점해요. 51처럼 predict에 X_test_scaled를 넣어요. 정답은 False, True, True이고 예측도 똑같아요. predict_proba 뒤의 대괄호 :, 1은 모든 줄의 1번 칸이라는 뜻이에요. 46의 loc에서 콜론이 모든 행이었던 것과 같아요. 학생 세 명의 합격 확률만 쏙 뽑혀요. model.score는 분류 모델에서 맞힌 비율을 줘요. 3명 중 3명을 맞혀 1.0이에요. 회귀 모델의 score가 R제곱이었던 것과 달라요. 49점인 5번 학생은 합격 확률이 45.9%라서 0.5에 아주 가까웠어요. 채점용이 3명뿐이라 1.0이 실력의 전부라고 보기는 어려워요. 51에서 본 것처럼 누가 채점용이 되느냐에 따라 점수가 흔들려요." + REAL)
+W("score", o, "채점용 3명으로 채점해요. 4강처럼 predict에 X_test_scaled를 넣어요. 정답은 False, True, True이고 예측도 똑같아요. predict_proba 뒤의 대괄호 :, 1은 모든 줄의 1번 칸이라는 뜻이에요. 데이터 분석 2강의 loc에서 콜론이 모든 행이었던 것과 같아요. 학생 세 명의 합격 확률만 쏙 뽑혀요. model.score는 분류 모델에서 맞힌 비율을 줘요. 3명 중 3명을 맞혀 1.0이에요. 회귀 모델의 score가 R제곱이었던 것과 달라요. 49점인 5번 학생은 합격 확률이 45.9%라서 0.5에 아주 가까웠어요. 채점용이 3명뿐이라 1.0이 실력의 전부라고 보기는 어려워요. 4강에서 본 것처럼 누가 채점용이 되느냐에 따라 점수가 흔들려요." + REAL)
 
-o = [sec("vs")] + head(EB4, "50의 선형 회귀, 52의 KNN과 나란히 보기", K4)
-VH = ["", "50 선형 회귀", "52 KNN", "53 로지스틱 회귀"]
+o = [sec("vs")] + head(EB4, "3강의 선형 회귀, 5강의 KNN과 나란히 보기", K4)
+VH = ["", "3강 선형 회귀", "5강 KNN", "오늘 로지스틱 회귀"]
 VR = [("맞히는 것", "점수 (숫자)", "사진 속 사람 (보기)", "합격, 불합격 (보기)"), ("종류", "회귀", "분류", "분류"),
       ("답을 내는 방법", "곱해 더한 합계", "가까운 이웃의 투표", "합계를 S자 곡선에 넣기"), ("predict", "점수", "보기 하나", "True 또는 False"),
       ("predict_proba", "없어요", "있어요", "있어요"), ("score", "R²", "맞힌 비율", "맞힌 비율")]
@@ -1239,7 +1239,7 @@ WD_ = [330, 440, 440, 440]
 o += plain_rows(96, 210, 1728, VR, WD_, 1, 100, VH, 30)
 o.append(box(len(VR) + 1, 96 + 330 + 440 * 2 + 60 - 10, 200, 440 + 20, 58 + len(VR) * 100 + 14, PS, 5, 14))
 o.append(caption("모델은 달라도 fit, predict, score 쓰는 법은 같아요.", 950, len(VR) + 2))
-W("vs", o, "지금까지 배운 모델과 나란히 놓아 봐요. 50의 선형 회귀는 점수 같은 숫자를 맞히는 회귀였고, 52의 KNN과 오늘의 로지스틱 회귀는 보기 중 하나를 고르는 분류예요. 선형 회귀와 로지스틱 회귀는 둘 다 열마다 가중치를 곱해 더해요. 로지스틱 회귀는 그 합계를 S자 곡선에 넣어 확률로 바꾸는 점이 달라요. KNN은 가중치 없이 가까운 이웃이 어느 쪽이 많은지로 답해요. 분류 모델은 predict_proba로 확률을 꺼낼 수 있고, score는 맞힌 비율이에요. 선형 회귀의 score는 R제곱이에요. 세 모델 모두 fit, predict, score를 같은 방법으로 써요.")
+W("vs", o, "지금까지 배운 모델과 나란히 놓아 봐요. 3강의 선형 회귀는 점수 같은 숫자를 맞히는 회귀였고, 5강의 KNN과 오늘의 로지스틱 회귀는 보기 중 하나를 고르는 분류예요. 선형 회귀와 로지스틱 회귀는 둘 다 열마다 가중치를 곱해 더해요. 로지스틱 회귀는 그 합계를 S자 곡선에 넣어 확률로 바꾸는 점이 달라요. KNN은 가중치 없이 가까운 이웃이 어느 쪽이 많은지로 답해요. 분류 모델은 predict_proba로 확률을 꺼낼 수 있고, score는 맞힌 비율이에요. 선형 회귀의 score는 R제곱이에요. 세 모델 모두 fit, predict, score를 같은 방법으로 써요.")
 
 # ---------- part 5 ----------
 o = [sec("e-cont")] + head(EB5, "점수를 그대로 y에 넣으면 오류 없이 점수 7개 중 하나를 골라요", K5)
@@ -1255,7 +1255,7 @@ E2Y = 190 + chight(9, 1) + 24
 o += cell({"id": "c-ec2", "lines": ["new = pd.DataFrame([[4, 7, 5]], columns=X.columns)", "print(wrong.predict(scaler.transform(new)))"], "n": 20, "out": ["[52]"]}, 96, E2Y, 1100, attrs=rise(3))
 o.append(note(1260, E2Y + 10, 560, "52점은 보기 7개 중 하나일 뿐이에요. 50점이나 65점은 절대 나오지 않아요.", INK, 28, fade(3)))
 o.append(fix(96, 920, 'y_score = df["score"]', 'y = df["score"] >= 60', 4, 32))
-W("e-cont", o, "y에 60 이상 비교를 빼고 점수를 그대로 넣으면 어떻게 될까요. 오류가 나지 않아요. 대신 LogisticRegression은 점수 하나하나를 보기로 여겨요. 학습용 7명의 점수 47, 52, 60, 73, 76, 77, 87이 보기 7개가 됐어요. 새 학생을 넣으면 52처럼 그중 하나를 골라요. 숫자를 맞히는 회귀가 아니라 7개 중 하나를 고르는 분류라서, 학습용에 없던 50점이나 65점은 절대 나오지 않아요. 점수를 맞히고 싶으면 50의 LinearRegression을 쓰고, 합격을 맞히고 싶으면 y를 True와 False로 만들어요. 이 셀은 X_train과 scaler를 덮어써요. 따라 해 봤다면 셀 2부터 다시 실행해요. 비교하려고 stratify 없이 나눴어요." + EXTRA + REAL, ("p5", "오류와 함정"))
+W("e-cont", o, "y에 60 이상 비교를 빼고 점수를 그대로 넣으면 어떻게 될까요. 오류가 나지 않아요. 대신 LogisticRegression은 점수 하나하나를 보기로 여겨요. 학습용 7명의 점수 47, 52, 60, 73, 76, 77, 87이 보기 7개가 됐어요. 새 학생을 넣으면 5강처럼 그중 하나를 골라요. 숫자를 맞히는 회귀가 아니라 7개 중 하나를 고르는 분류라서, 학습용에 없던 50점이나 65점은 절대 나오지 않아요. 점수를 맞히고 싶으면 3강의 LinearRegression을 쓰고, 합격을 맞히고 싶으면 y를 True와 False로 만들어요. 이 셀은 X_train과 scaler를 덮어써요. 따라 해 봤다면 셀 2부터 다시 실행해요. 비교하려고 stratify 없이 나눴어요." + EXTRA + REAL, ("p5", "오류와 함정"))
 
 o = [sec("e-two")] + head(EB5, "[0]만 적으면 두 칸이 남아서 %로 못 찍어요", K5)
 CFS[0] = 24
@@ -1289,7 +1289,7 @@ o.append(bigval(800, 700, "99.68%", RED, 120, fade(3) + ' id="b99"'))
 o.append(shake(4, "b99"))
 o.append(note(1460, 660, 370, "연습 5번을 표준편차 5개로 읽어서 연습을 아주 많이 한 학생이 됐어요.", INK, 26, fade(4)))
 o.append(fix(96, 900, "model.predict_proba(new)", "model.predict_proba(scaler.transform(new))", 5, 30))
-W("e-raw", o, "새 학생 표를 transform하지 않고 바로 넣으면 경고가 나와요. 경고는 빨간 상자로 보이지만 오류와 달리 셀이 멈추지 않아요. 그래서 결과가 그대로 찍혀요. 모델은 표준화한 값으로 배웠으니 4, 7, 5를 표준편차 4개, 7개, 5개로 읽어요. 특히 연습 5번은 원래 평균보다 적은데, 평균보다 표준편차 5개나 많은 학생으로 읽혀요. 그래서 48.37%였던 확률이 99.68%로 뛰고 답도 True로 바뀌어요. 51의 SGD에서 본 것과 같은 실수예요. predict와 predict_proba 앞에는 늘 scaler.transform을 거쳐요. 실제 화면에는 경고 앞에 파일 경로가 길게 붙어요." + EXTRA + REAL)
+W("e-raw", o, "새 학생 표를 transform하지 않고 바로 넣으면 경고가 나와요. 경고는 빨간 상자로 보이지만 오류와 달리 셀이 멈추지 않아요. 그래서 결과가 그대로 찍혀요. 모델은 표준화한 값으로 배웠으니 4, 7, 5를 표준편차 4개, 7개, 5개로 읽어요. 특히 연습 5번은 원래 평균보다 적은데, 평균보다 표준편차 5개나 많은 학생으로 읽혀요. 그래서 48.37%였던 확률이 99.68%로 뛰고 답도 True로 바뀌어요. 4강의 SGD에서 본 것과 같은 실수예요. predict와 predict_proba 앞에는 늘 scaler.transform을 거쳐요. 실제 화면에는 경고 앞에 파일 경로가 길게 붙어요." + EXTRA + REAL)
 
 o = [sec("e-small")] + head(EB5, "10명에서 test_size=0.1과 stratify를 같이 주면 ValueError가 나요", K5)
 CFS[0] = 24
@@ -1324,7 +1324,7 @@ for k, (t_, ks, ok) in enumerate([("불합격 3명", [9, 1, 0], False), ("합격
         o.append(p(f"position:absolute;left:{RX + 170 + j * 80}px;top:{y + 64}px;width:60px;text-align:center;font-family:{MONO};font-size:22px;color:{INK}", f"{ROWS[i][1]}h", fade(3) + DELAY(j * 60)))
 o.append(note(RX, 530, 640, "이 7명 안에서는 불합격 학생이 잠을 더 잤어요(평균 7.3시간과 6.5시간). 모델은 이 7명만 보고 배웠어요.", INK, 28, fade(4)))
 o.append(note(RX, 720, 640, "-0.37은 '이 7명에서, 공부와 연습이 같을 때' 수면이 길수록 확률이 조금 내려갔다는 뜻이에요. 잠이 점수를 떨어뜨린다는 증거는 아니에요.", INK, 28, fade(5)))
-W("e-sleep", o, "수면 가중치가 마이너스라서 잠을 많이 자면 떨어진다고 읽기 쉬워요. 공부 4시간, 연습 20번으로 두고 수면만 바꾸면 실제로 89.54%에서 76.12%로 내려가요. 하지만 10명 전체의 수면과 점수 상관계수는 0.29로 오히려 플러스예요. 모델은 학습용 7명만 보고 배웠는데, 이 7명 안에서는 불합격 3명이 평균 7.3시간, 합격 4명이 평균 6.5시간을 잤어요. 학생이 적으면 이런 우연이 가중치에 그대로 들어가요. 가중치는 다른 열을 그대로 둘 때 그 열이 확률을 어느 쪽으로 미는지일 뿐, 원인을 말해 주지 않아요. 50에서 혼자 배운 기울기와 같이 배운 기울기가 달랐던 것과 같은 이야기예요." + EXTRA + REAL)
+W("e-sleep", o, "수면 가중치가 마이너스라서 잠을 많이 자면 떨어진다고 읽기 쉬워요. 공부 4시간, 연습 20번으로 두고 수면만 바꾸면 실제로 89.54%에서 76.12%로 내려가요. 하지만 10명 전체의 수면과 점수 상관계수는 0.29로 오히려 플러스예요. 모델은 학습용 7명만 보고 배웠는데, 이 7명 안에서는 불합격 3명이 평균 7.3시간, 합격 4명이 평균 6.5시간을 잤어요. 학생이 적으면 이런 우연이 가중치에 그대로 들어가요. 가중치는 다른 열을 그대로 둘 때 그 열이 확률을 어느 쪽으로 미는지일 뿐, 원인을 말해 주지 않아요. 3강에서 혼자 배운 기울기와 같이 배운 기울기가 달랐던 것과 같은 이야기예요." + EXTRA + REAL)
 
 # ---------- part 6 ----------
 o = [sec("x-table"), NEXT()] + head(EB6, "비어 있던 수업 셀 7: 학생 다섯 명의 합격 확률을 표로 만들어요", K6)
@@ -1344,14 +1344,14 @@ o.append(df("t-xt", 96, TT, CN3 + ["pass_proba", "passed"], XT, [190, 190, 230, 
 o.append(box(3, 96 - 6, dfy(TT, 56, 2) - 2, 60 + 910 + 36, 56 + 4, OR, 4, 8))
 o.append(tag(96 + 60 + 910 + 50, dfy(TT, 56, 2) + 28, "0.502: 반반에 가까워요", OR, 3, 26))
 o.append(tag(96 + 60 + 910 + 50, dfy(TT, 56, 3) + 28, "0번은 오늘의 새 학생", GRAY, 3, 24))
-W("x-table", o, "수업 노트북의 마지막 셀은 students = pd.DataFrame( 까지만 적혀 있고 비어 있었어요. 학생 여러 명의 합격 확률을 한 표로 보는 셀로 채웠어요. 세 열로 학생 다섯 명의 표를 만들고, 학습용 자로 transform해요. predict_proba 뒤에 :, 1을 붙여 모든 학생의 합격 확률을 꺼내고 pass_proba 열에 담아요. 45에서 배운 새 열 만들기예요. passed 열에는 predict의 True, False를 담아요. 마지막 줄의 sort_values로 확률이 높은 학생부터 세웠어요. 1번 학생은 0.502로 True지만 거의 반반이에요. 0번 학생은 오늘의 새 학생과 같은 값이에요." + REAL, ("p6", "실제 상황"))
+W("x-table", o, "수업 노트북의 마지막 셀은 students = pd.DataFrame( 까지만 적혀 있고 비어 있었어요. 학생 여러 명의 합격 확률을 한 표로 보는 셀로 채웠어요. 세 열로 학생 다섯 명의 표를 만들고, 학습용 자로 transform해요. predict_proba 뒤에 :, 1을 붙여 모든 학생의 합격 확률을 꺼내고 pass_proba 열에 담아요. 데이터 분석 1강에서 배운 새 열 만들기예요. passed 열에는 predict의 True, False를 담아요. 마지막 줄의 sort_values로 확률이 높은 학생부터 세웠어요. 1번 학생은 0.502로 True지만 거의 반반이에요. 0번 학생은 오늘의 새 학생과 같은 값이에요." + REAL, ("p6", "실제 상황"))
 
 o = [sec("x-practice"), NEXT()] + head(EB6, "연습을 몇 번 더 하면 합격일까요? 6번부터 0.5를 넘어요", K6)
 CFS[0] = 22
 XPC = ["for practice in range(5, 11):", "    one = pd.DataFrame([[4, 7, practice]], columns=X.columns)", "    p = model.predict_proba(scaler.transform(one))[0, 1]", '    print(f"연습 {practice:2}번: {p:.2%}", "합격" if p >= 0.5 else "불합격")']
 XPO = ["연습  5번: 48.37% 불합격", "연습  6번: 50.96% 합격", "연습  7번: 53.54% 합격", "연습  8번: 56.11% 합격", "연습  9번: 58.64% 합격", "연습 10번: 61.13% 합격"]
 o += cell({"id": "c-xp", "lines": XPC, "n": 27, "out": XPO}, 96, 190, 1190, sel="c-xp")
-o.append(tag(cx(96, XPC[0]) + 30, ly(190, 0), "18의 range: 5부터 10까지", GRAY, None, 22))
+o.append(tag(cx(96, XPC[0]) + 30, ly(190, 0), "파이썬 프로그래밍 7강의 range: 5부터 10까지", GRAY, None, 22))
 VALS = [48.37, 50.96, 53.54, 56.11, 58.64, 61.13]
 BX1, BB, BH0 = 1350, 1000, 0
 o.append(label(BX1, 214, "합격 확률 (막대는 40%부터)", SUB, 24))
@@ -1366,7 +1366,7 @@ o.append(hline(BX1 - 20, BX1 + 6 * 76, 760 - 10 * 24, INK, 3, "8 6", fade(2)))
 o.append(label(BX1 + 6 * 76 + 6, 760 - 10 * 24 - 18, "50%", INK, 24, fade(2)))
 o.append(f'<div style="position:absolute;left:{BX1 - 20}px;top:760px;width:{6 * 76 + 20}px;height:3px;background:#9AA0AB"></div>')
 o.append(caption("연습 한 번에 2.5%쯤 올라서, 한 번만 더 하면 0.5를 넘어요.", 930, 3))
-W("x-practice", o, "새 학생은 48.37%로 아슬아슬하게 불합격이었어요. 공부와 수면은 그대로 두고 연습 횟수만 5번부터 10번까지 바꿔 봤어요. 18의 range로 숫자를 만들고, 17의 한 줄 if로 0.5 이상이면 합격이라고 찍었어요. 연습 6번부터 50.96%로 0.5를 넘어서 합격이에요. 한 번에 2.5%쯤씩 올라가요. 이렇게 한 열만 바꿔 보면 무엇을 얼마나 바꿔야 결과가 달라지는지 감을 잡을 수 있어요. 다만 모델은 학생 7명으로 배운 거라, 실제 시험 결과를 약속하지는 않아요. 막대는 40%부터 그렸어요." + EXTRA + REAL)
+W("x-practice", o, "새 학생은 48.37%로 아슬아슬하게 불합격이었어요. 공부와 수면은 그대로 두고 연습 횟수만 5번부터 10번까지 바꿔 봤어요. 파이썬 프로그래밍 7강의 range로 숫자를 만들고, 파이썬 프로그래밍 6강의 한 줄 if로 0.5 이상이면 합격이라고 찍었어요. 연습 6번부터 50.96%로 0.5를 넘어서 합격이에요. 한 번에 2.5%쯤씩 올라가요. 이렇게 한 열만 바꿔 보면 무엇을 얼마나 바꿔야 결과가 달라지는지 감을 잡을 수 있어요. 다만 모델은 학생 7명으로 배운 거라, 실제 시험 결과를 약속하지는 않아요. 막대는 40%부터 그렸어요." + EXTRA + REAL)
 
 o = [sec("x-range"), NEXT()] + head(EB6, "배운 범위 밖의 값은 확률이 1에 가까워져도 믿기 어려워요", K6)
 CFS[0] = 22
@@ -1389,7 +1389,7 @@ for k, (v, pv, inr) in enumerate([(8, "56.11%", True), (32, "93.89%", True), (60
     o.append(p(f"position:absolute;left:{x - 14:.0f}px;top:{NY0 - 12}px;width:28px;height:28px;border-radius:50%;background:{c_};border:3px solid #FFFFFF", "", rise(4) + DELAY(k * 100)))
     o.append(p(f"position:absolute;left:{x - 70:.0f}px;top:{NY0 + (-62 if k % 2 else 32)}px;width:140px;text-align:center;font-family:{MONO};font-size:22px;font-weight:700;color:{c_}", pv, rise(4) + DELAY(k * 100)))
 o.append(note(NX0, 680, 640, "모델은 연습 32번보다 많은 학생을 한 번도 보지 못했어요. 곡선을 그대로 늘린 값일 뿐이에요.", INK, 28, fade(5)))
-W("x-range", o, "연습을 더 늘리면 확률이 어디까지 갈까요. 먼저 describe로 학생 10명의 가장 작은 값과 가장 큰 값을 봤어요. 연습 횟수는 8번부터 32번까지예요. 이 범위 안인 8번과 32번은 56.11%, 93.89%예요. 범위 밖인 60번은 99.64%, 100번은 99.99%로 거의 확실하다고 나와요. 하지만 모델은 연습 32번보다 많이 한 학생을 본 적이 없어요. S자 곡선을 그대로 늘린 값이라, 숫자가 확실해 보여도 믿기 어려워요. 배운 범위 안의 학생에게 쓸 때 가장 믿을 만해요. describe의 loc은 46에서 배운 이름표로 꺼내기예요." + EXTRA + REAL)
+W("x-range", o, "연습을 더 늘리면 확률이 어디까지 갈까요. 먼저 describe로 학생 10명의 가장 작은 값과 가장 큰 값을 봤어요. 연습 횟수는 8번부터 32번까지예요. 이 범위 안인 8번과 32번은 56.11%, 93.89%예요. 범위 밖인 60번은 99.64%, 100번은 99.99%로 거의 확실하다고 나와요. 하지만 모델은 연습 32번보다 많이 한 학생을 본 적이 없어요. S자 곡선을 그대로 늘린 값이라, 숫자가 확실해 보여도 믿기 어려워요. 배운 범위 안의 학생에게 쓸 때 가장 믿을 만해요. describe의 loc은 데이터 분석 2강에서 배운 이름표로 꺼내기예요." + EXTRA + REAL)
 
 # ---------- closing ----------
 o = [sec("trouble")] + head("정리", "막히면 y의 모양, transform, 대괄호 순서부터 봐요", RED)
@@ -1407,7 +1407,7 @@ W("trouble", o, "막히면 출력의 마지막 줄부터 읽어요. 첫째, clas
 
 o = [sec("recap")] + head("정리", "로지스틱 회귀로 합격 확률을 구하는 다섯 단계", K1)
 STEPS = [("정답 만들기", 'y = df["score"] >= 60', "True와 False 두 보기", K2),
-         ("나누고 크기 맞추기", "train_test_split(..., stratify=y)\nscaler.fit_transform(X_train)", "보기 비율을 맞춰서 (51)", TR),
+         ("나누고 크기 맞추기", "train_test_split(..., stratify=y)\nscaler.fit_transform(X_train)", "보기 비율을 맞춰서 (4강)", TR),
          ("학습", "model = LogisticRegression(max_iter=1000)\nmodel.fit(X_train_scaled, y_train)", "가중치 셋과 절편", K3),
          ("확률과 답", "model.predict_proba(new_scaled)[0, 1]\nmodel.predict(new_scaled)[0]", "합계 → S자 곡선 → 0.5 기준", PC),
          ("채점", "model.score(X_test_scaled, y_test)", "맞힌 비율", TE)]
@@ -1418,7 +1418,7 @@ for i, (h_, code, d, c_) in enumerate(STEPS):
              + p(f"flex:1;font-family:{MONO};font-size:24px;font-weight:700;line-height:1.5;color:{INK};white-space:pre", e(code))
              + p(f"width:400px;flex:none;font-size:26px;color:{SUB}", e(d)) + '</div>')
 o.append(caption("다음에 배울 것: 맞힌 비율 말고 '어떻게 틀렸는지' 나눠 보는 채점 방법", 950, 6))
-W("recap", o, "오늘 배운 순서를 정리해요. 정답을 True와 False로 만들고, stratify로 보기 비율을 맞춰 나눈 뒤 51처럼 크기를 맞춰요. LogisticRegression으로 학습하면 가중치 셋과 절편이 생겨요. 새 학생은 가중치를 곱해 더한 합계가 S자 곡선을 지나 확률이 되고, 0.5를 기준으로 답이 정해져요. 채점은 맞힌 비율이에요. 합격을 불합격으로 틀린 것과 불합격을 합격으로 틀린 것을 나눠 보는 채점 방법은 다음에 이어서 배워요.", ("recap", "정리"))
+W("recap", o, "오늘 배운 순서를 정리해요. 정답을 True와 False로 만들고, stratify로 보기 비율을 맞춰 나눈 뒤 4강처럼 크기를 맞춰요. LogisticRegression으로 학습하면 가중치 셋과 절편이 생겨요. 새 학생은 가중치를 곱해 더한 합계가 S자 곡선을 지나 확률이 되고, 0.5를 기준으로 답이 정해져요. 채점은 맞힌 비율이에요. 합격을 불합격으로 틀린 것과 불합격을 합격으로 틀린 것을 나눠 보는 채점 방법은 다음에 이어서 배워요.", ("recap", "정리"))
 
 o = [f'<section id="cheatsheet" data-transition="fade" style="background:#F6F5F1;color:{INK};font-family:{SANS};font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">',
      f'<h2 style="position:absolute;left:96px;top:72px;font-size:64px;font-weight:700;line-height:1.15;color:{INK}">한 장으로 보는 오늘의 코드</h2>']
@@ -1459,7 +1459,7 @@ for i, (ic, c, h, a, b) in enumerate(parts_):
 t.append(f'<p style="position:absolute;left:96px;top:880px;font-size:30px;color:{SUB}">{page["setup"]}–{page["start"]}쪽은 노트북 준비, {page["trouble"]}–{page["cheatsheet"]}쪽은 막힐 때와 정리, 한 장 요약이에요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
     f.write("\n".join(t) + "\n<aside>" + e("1파트에서 직선으로는 합격 확률을 못 구하는 이유와 분류, 확률의 뜻을 보고, 2파트에서 정답을 True와 False로 만들어 비율을 맞춰 나눠요. 3파트는 LogisticRegression으로 학습하고 가중치를 읽어요. 4파트는 새 학생의 합계가 S자 곡선을 지나 확률이 되는 과정을 따라가고 채점해요. 5파트는 자주 나는 오류, 6파트는 비어 있던 수업 셀을 채우는 실제 상황이에요.") + "</aside>\n</section>\n")
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-27T09:00:00Z"}, "lists": "css", "title": "합격할 확률 구하기 (로지스틱 회귀)", "order": ORDER, "sections": SECTIONS,
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-27T09:00:00Z"}, "lists": "css", "title": "로지스틱 회귀", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},
         "designSystems": []}

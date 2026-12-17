@@ -1,12 +1,12 @@
-# 49 · 경사 하강법 (조금씩 고쳐 가며 직선 찾기)
+# 머신러닝 기초 2강 · 경사 하강법
 
-> 머신러닝 기초 수업 노트북(`03_ml.ipynb`)의 경사 하강법 부분을 한 챕터로 정리했어요. 48에서 `LinearRegression`이 한 번에 계산한 직선을, 이번에는 틀린 정도(손실)를 보면서 조금씩 고쳐 가며 찾아요. 2차함수와 미분은 식 없이 그림과 실제 숫자로만 풀어요.
+> 머신러닝 기초 수업 노트북(`03_ml.ipynb`)의 경사 하강법 부분을 한 챕터로 정리했어요. 1강에서 `LinearRegression`이 한 번에 계산한 직선을, 이번에는 틀린 정도(손실)를 보면서 조금씩 고쳐 가며 찾아요. 2차함수와 미분은 식 없이 그림과 실제 숫자로만 풀어요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/49-gradient-descent/gradient-descent-slides.html) · [PDF 받기](https://axroadmap.com/decks/49-gradient-descent/gradient-descent-slides.pdf) | [48 · 첫 머신러닝 모델 (선형 회귀)](../48-linear-regression) | [50 · 다중 선형 회귀와 ML 기초 정리](../50-multiple-regression) |
+| [브라우저로 열기](https://axroadmap.com/decks/49-gradient-descent/gradient-descent-slides.html) · [PDF 받기](https://axroadmap.com/decks/49-gradient-descent/gradient-descent-slides.pdf) | [머신러닝 기초 1강 · 선형 회귀](../48-linear-regression) | [머신러닝 기초 3강 · 다중 선형 회귀](../50-multiple-regression) |
 
 <!-- /curriculum:top -->
 
@@ -23,26 +23,26 @@
 
 | 할 일 | 챕터 |
 | --- | :---: |
-| 반복문 `for`, `range` | 13, 18 |
-| 딕셔너리, 딕셔너리 리스트 | 15 |
-| 함수 `def`와 `return`, 키워드 인자 | 19, 20 |
-| 리스트 컴프리헨션 | 23 |
-| `__repr__`(셀 마지막 줄에 나오는 모양) | 25 |
-| `ml-basics` 프로젝트, DataFrame, 조건으로 고르기 | 45 |
-| `fig, ax = plt.subplots()`, `label`과 `legend`, 시드 | 47 |
-| `LinearRegression`, `fit`, `predict`, MSE, R² | 48 |
+| 반복문 `for`, `range` | 파이썬 프로그래밍 2강, 7강 |
+| 딕셔너리, 딕셔너리 리스트 | 파이썬 프로그래밍 4강 |
+| 함수 `def`와 `return`, 키워드 인자 | 파이썬 프로그래밍 8강, 9강 |
+| 리스트 컴프리헨션 | 파이썬 프로그래밍 12강 |
+| `__repr__`(셀 마지막 줄에 나오는 모양) | 파이썬 프로그래밍 14강 |
+| `ml-basics` 프로젝트, DataFrame, 조건으로 고르기 | 데이터 분석 1강 |
+| `fig, ax = plt.subplots()`, `label`과 `legend`, 시드 | 데이터 분석 3강 |
+| `LinearRegression`, `fit`, `predict`, MSE, R² | 1강 |
 
 ## 구성
 
 | 파트 | 쪽 | 내용 |
 | --- | :---: | --- |
 | 들어가기 | 3 | 새 노트북 `gd.ipynb`, import와 글꼴 셀(마이너스 기호 설정 한 줄 더하기) |
-| 1 · 왜 필요한가 | 4~7 | 48 다시 보기(w 10, b 35, 6시간 95점), MSE 3.2, 안개 낀 산 내려가기, 학습의 네 박자 |
+| 1 · 왜 필요한가 | 4~7 | 1강 다시 보기(w 10, b 35, 6시간 95점), MSE 3.2, 안개 낀 산 내려가기, 학습의 네 박자 |
 | 2 · 손실과 경사 | 8~14 | 손실 함수, w 8~12의 MSE 표, U자 그래프와 2차함수, 두 가지 기울기, 접선과 미분, 한 걸음, 손으로 다섯 걸음 |
 | 3 · 학습률 | 15~17 | 보폭 0.002, 0.01, 0.1 비교, `eta0` 0.001~0.5, 학습률마다 MSE 그래프 |
 | 4 · SGDRegressor로 학습하기 | 18~26 | S, G, D 뜻과 배치 비교, 인자 다섯 개, `partial_fit`과 epoch, 기록 반복문, `isin`, 학습 곡선, w와 b 그래프, 6시간 예측, `LinearRegression` 비교 |
 | 5 · 오류와 함정 | 27~30 | `loss="mse"`, `learning_rate`를 뺀 경우, 반복문 안의 `fit`, 반복 셀을 두 번 실행 |
-| 6 · 실제 상황 | 31~33 | MSE가 3.3 밑으로 내려간 epoch, 학생 두 명 더 이어서 학습하기, 47의 오피스텔 200건 |
+| 6 · 실제 상황 | 31~33 | MSE가 3.3 밑으로 내려간 epoch, 학생 두 명 더 이어서 학습하기, 데이터 분석 3강의 오피스텔 200건 |
 | 정리 | 34~35 | 막힐 때 보는 표, 한 장으로 보는 코드 |
 
 ## 핵심 개념
@@ -55,7 +55,7 @@
 새 w = w - 학습률 × 경사        w 8, 경사 -44, 학습률 0.01  →  8.44
 ```
 
-- 손실 함수는 w와 b를 넣으면 틀린 정도를 숫자 하나로 돌려줘요. 오늘은 48의 MSE를 써요.
+- 손실 함수는 w와 b를 넣으면 틀린 정도를 숫자 하나로 돌려줘요. 오늘은 1강의 MSE를 써요.
 - b를 35로 두고 w만 8, 9, 10, 11, 12로 바꾸면 MSE가 47.2, 14.2, 3.2, 14.2, 47.2예요. 제곱이 들어간 계산이라 그래프가 바닥이 하나인 U자예요. 이런 그래프를 2차함수라고 불러요.
 - "기울기"가 두 번 나와요. 직선의 기울기 w는 공부 1시간에 오르는 점수(`coef_`)예요. 손실의 기울기(경사)는 손실 그래프의 한 점에 자를 댔을 때 얼마나 기울었는지예요.
 - 그 자의 기울기를 구하는 일을 미분이라고 불러요. 컴퓨터는 w를 0.001만 움직여 보고 MSE가 얼마나 바뀌는지로 알 수 있어요. w 8에서 -44, 10에서 0, 12에서 +44예요.
@@ -66,7 +66,7 @@
 
 ### 1. 노트북 만들기
 
-45~48의 `ml-basics` 폴더에서 VS Code로 `gd.ipynb`를 만들고 커널은 `.venv`를 골라요(10). 48에서 `uv add scikit-learn`을 했으면 새로 설치할 것은 없어요.
+데이터 분석 1강부터 쓰는 `ml-basics` 폴더에서 VS Code로 `gd.ipynb`를 만들고 커널은 `.venv`를 골라요(터미널과 Git 10강). 1강에서 `uv add scikit-learn`을 했으면 새로 설치할 것은 없어요.
 
 ```python
 import pandas as pd
@@ -198,7 +198,7 @@ print(f"예측 성적: {prediction[0]:.2f}점")
 예측 성적: 95.52점
 ```
 
-48의 `LinearRegression`은 같은 데이터로 w 10.00, b 35.00, 6시간 95.00점이에요. 반복 셀을 다시 실행하면 이어서 배우니, 처음부터 하려면 `sgd`를 만드는 셀부터 다시 실행해요.
+1강의 `LinearRegression`은 같은 데이터로 w 10.00, b 35.00, 6시간 95.00점이에요. 반복 셀을 다시 실행하면 이어서 배우니, 처음부터 하려면 `sgd`를 만드는 셀부터 다시 실행해요.
 
 ## 명령어 요약
 
@@ -234,7 +234,7 @@ print(f"예측 성적: {prediction[0]:.2f}점")
 - 학습 곡선 셀의 `plt.xlabel("Loss")`는 가로축이 epoch라 `"Epoch"`로, `Traing`은 `Training`으로 고치고 빠진 `plt.legend()`와 제목 줄을 더했어요.
 - `eta0=0.01` 주석 "초기 학습률"은 `constant`라 바뀌지 않아서 "학습률"로 고쳤어요. `partial_fit`에서 쓰이지 않는 `max_iter=1000`은 지웠고, 나머지 주석도 쉬운 말로 바꿨어요.
 - 마크다운 제목의 "시험 적적 예측하기"는 "성적"으로 고쳤어요.
-- 글꼴 셀은 AppleGothic만 적혀 있어서 46, 47처럼 운영체제마다 고르게 하고 `axes.unicode_minus` 한 줄을 더했어요.
+- 글꼴 셀은 AppleGothic만 적혀 있어서 데이터 분석 2강, 3강처럼 운영체제마다 고르게 하고 `axes.unicode_minus` 한 줄을 더했어요.
 - 손실 표, U자 그래프, `def loss(w)`, 경사 계산, 다섯 걸음, 학습률 비교(`train` 함수), 오류 셀, 실제 상황 셀은 이해를 도우려고 더한 셀이에요. 학습률 비교와 오류 셀은 새 노트북에서 import와 데이터 셀 뒤에 실행해서 셀 번호가 다시 시작해요.
 - 그래프 그림은 리눅스에서 만들어서 맑은 고딕 대신 나눔고딕으로 그렸어요.
 
@@ -248,7 +248,7 @@ slides/
   deck.json                      슬라이드 순서와 파트 구분
   *.html                         한 장에 한 파일 (1920×1080, 발표자 노트는 <aside>)
 datasets/
-  office.csv                     47에서 저장하는 연습 데이터 (6파트에서 써요)
+  office.csv                     데이터 분석 3강에서 저장하는 연습 데이터 (6파트에서 써요)
 tools/
   gen.py                         이 챕터의 장 생성
   demo.sh                        uv 프로젝트를 만들고 노트북 셀을 실제로 실행
@@ -275,6 +275,6 @@ node ../tools/export.js slides gradient-descent-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 48 · 첫 머신러닝 모델 (선형 회귀)](../48-linear-regression) · [커리큘럼](../README.md) · [다음: 50 · 다중 선형 회귀와 ML 기초 정리 →](../50-multiple-regression)
+[← 이전: 머신러닝 기초 1강 · 선형 회귀](../48-linear-regression) · [커리큘럼](../README.md) · [다음: 머신러닝 기초 3강 · 다중 선형 회귀 →](../50-multiple-regression)
 
 <!-- /curriculum:nav -->

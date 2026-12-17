@@ -5,7 +5,7 @@
     "at": "2026-12-04T06:00:00Z"
   },
   "lists": "js",
-  "title": "JS 9: DOM으로 화면 바꾸기",
+  "title": "DOM 조작",
   "order": [
     "cover",
     "toc",

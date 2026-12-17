@@ -5,7 +5,7 @@
     "at": "2026-12-17T09:00:00Z"
   },
   "lists": "css",
-  "title": "push한 뒤 되돌리기",
+  "title": "푸시한 커밋 되돌리기",
   "order": [
     "cover",
     "toc",

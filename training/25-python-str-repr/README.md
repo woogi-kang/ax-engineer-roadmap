@@ -1,12 +1,12 @@
-# 25 · 클래스 2 (`__str__`과 `__repr__`)
+# 파이썬 프로그래밍 14강 · 객체를 글자로 보여 주기 (__str__, __repr__)
 
-> 24에서 만든 붕어빵을 통째로 print하면 `<__main__.Bread object at 0x...>`가 나왔어요. 이번 챕터는 파이썬이 정해진 순간에 알아서 부르는 메서드 `__str__`과 `__repr__`으로 그 글자를 바꿔요. 왜 필요한지, 언제 불리는지, 둘이 어떻게 다른지를 차례로 보고, 붕어빵 여러 개를 정렬하고 재고가 줄어드는 노점을 만들어요.
+> 13강에서 만든 붕어빵을 통째로 print하면 `<__main__.Bread object at 0x...>`가 나왔어요. 이번 챕터는 파이썬이 정해진 순간에 알아서 부르는 메서드 `__str__`과 `__repr__`으로 그 글자를 바꿔요. 왜 필요한지, 언제 불리는지, 둘이 어떻게 다른지를 차례로 보고, 붕어빵 여러 개를 정렬하고 재고가 줄어드는 노점을 만들어요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/25-python-str-repr/python-str-repr-slides.html) · [PDF 받기](https://axroadmap.com/decks/25-python-str-repr/python-str-repr-slides.pdf) | [24 · 클래스 1 (붕어빵 틀과 붕어빵)](../24-python-class) | [26 · 클래스 3 (상속과 클래스 변수)](../26-python-inheritance) |
+| [브라우저로 열기](https://axroadmap.com/decks/25-python-str-repr/python-str-repr-slides.html) · [PDF 받기](https://axroadmap.com/decks/25-python-str-repr/python-str-repr-slides.pdf) | [파이썬 프로그래밍 13강 · 클래스와 객체](../24-python-class) | [파이썬 프로그래밍 15강 · 상속과 클래스 변수](../26-python-inheritance) |
 
 <!-- /curriculum:top -->
 
@@ -23,15 +23,15 @@
 
 ## 시작하기 전에
 
-24의 `Bread` 틀과 `basics.ipynb`에서 이어서 해요.
+13강의 `Bread` 틀과 `basics.ipynb`에서 이어서 해요.
 
 | 할 일 | 챕터 |
 | --- | :---: |
-| `class`, `__init__`, `self`, 메서드 | 24 |
-| f-string, 칸 맞추기, 천 단위 콤마 | 13 |
-| `if`와 `return` | 17, 19 |
-| `sorted`, `max`의 `key=lambda` | 22 |
-| 컴프리헨션 | 23 |
+| `class`, `__init__`, `self`, 메서드 | 13강 |
+| f-string, 칸 맞추기, 천 단위 콤마 | 2강 |
+| `if`와 `return` | 6, 8강 |
+| `sorted`, `max`의 `key=lambda` | 11강 |
+| 컴프리헨션 | 12강 |
 
 ## 구성
 
@@ -39,7 +39,7 @@
 | --- | :---: | --- |
 | 들어가기 | 1–3 | 표지, 오늘의 순서, `basics.ipynb` 다시 열기 |
 | 1. 왜 필요한가 | 4–6 | 숫자와 리스트는 보이는데 붕어빵은 안 보이는 장면(왜 필요한가), 파이썬이 정해진 순간에 찾아 부르는 메서드 그림(큰 그림), 가장 짧은 `__str__` |
-| 2. `__str__` | 7–9 | `self`의 값으로 붕어빵마다 다르게, `str()`과 f-string에서도 불리기, 24의 `intro()`와 비교 |
+| 2. `__str__` | 7–9 | `self`의 값으로 붕어빵마다 다르게, `str()`과 f-string에서도 불리기, 13강의 `intro()`와 비교 |
 | 3. `__repr__` | 10–16 | `__str__`이 못 바꾸는 곳(셀 마지막 줄, 리스트 안), `'팥'`과 `팥`, `__repr__` 만들기, 언제 어느 쪽이 불리는지 표, 눌러 보기(누가 불릴까), 하나만 만든다면 `__repr__`, 참고로 읽기만 하는 `len`과 `+` |
 | 4. 붕어빵 여러 개 다루기 | 17–21 | 리스트와 `for`, 컴프리헨션, `key=lambda` 정렬과 `max`, 재고 바꾸는 메서드, `if`로 막기 |
 | 5. 오류와 함정 | 22–25 | `__str__` 안의 print, 숫자 돌려주기, 밑줄 하나, 글자에 붕어빵 더하기 |
@@ -269,7 +269,7 @@ node ../tools/export.js slides python-str-repr-slides.pdf
 
 장 디자인은 `tools/DESIGN.md`(Stageshow 원칙)와 `tools/HIGHLIGHT.md`를 따라요. 장마다 노트북 셀 하나를 크게 두고, 설명은 셀 옆 "← 짧은 글"로 달아요. 긴 설명은 발표자 노트에 둬요. 오류 장은 틀린 줄에 줄을 긋고 고친 줄을 옆에 둬요(22, 23쪽은 틀린 줄이 고친 줄로 바뀌는 코드 모핑이에요). 강조는 장마다 다른 기법을 써요. 표지는 제목 들어오기와 빛 훑기, 7쪽은 같은 색 짝 맞추기, 8쪽은 줄 스포트라이트, 9쪽은 배경 흐리기, 12쪽은 확대, 17쪽은 실행 막대, 18쪽은 숫자 올라가기, 20쪽은 값 바꾸기, 22쪽은 흔들기예요. 14쪽 눌러 보기의 출력은 글자를 하나씩 찍지 않고 한 줄이 한 번에 나타나요.
 
-범위: `__str__`, `__repr__`, `repr()`, 메서드로 상태 바꾸기를 처음 다뤄요. `__len__`, `__add__`는 16쪽에서 읽기만 보여 줘요. 그 밖의 매직 메서드, `__eq__`, `!r` 포맷은 다루지 않아요. `@property`는 27에서 다뤄요.
+범위: `__str__`, `__repr__`, `repr()`, 메서드로 상태 바꾸기를 처음 다뤄요. `__len__`, `__add__`는 16쪽에서 읽기만 보여 줘요. 그 밖의 매직 메서드, `__eq__`, `!r` 포맷은 다루지 않아요. `@property`는 16강에서 다뤄요.
 
 </details>
 
@@ -277,6 +277,6 @@ node ../tools/export.js slides python-str-repr-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 24 · 클래스 1 (붕어빵 틀과 붕어빵)](../24-python-class) · [커리큘럼](../README.md) · [다음: 26 · 클래스 3 (상속과 클래스 변수) →](../26-python-inheritance)
+[← 이전: 파이썬 프로그래밍 13강 · 클래스와 객체](../24-python-class) · [커리큘럼](../README.md) · [다음: 파이썬 프로그래밍 15강 · 상속과 클래스 변수 →](../26-python-inheritance)
 
 <!-- /curriculum:nav -->

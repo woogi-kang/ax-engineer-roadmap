@@ -5,7 +5,7 @@
     "at": "2026-11-17T00:00:00Z"
   },
   "lists": "css",
-  "title": "SQL 1 (PostgreSQL에서 골라 보고 고치기)",
+  "title": "데이터 조회와 수정 (SELECT, UPDATE)",
   "order": [
     "cover",
     "toc",

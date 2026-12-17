@@ -5,7 +5,7 @@
     "at": "2026-12-17T06:00:00Z"
   },
   "lists": "js",
-  "title": "Firebase 3: Auth",
+  "title": "로그인 (Auth)",
   "order": [
     "cover",
     "toc",
@@ -59,7 +59,7 @@
       "start": "p3cookie"
     },
     "p4": {
-      "description": "115와 비교",
+      "description": "Supabase 3강과 비교",
       "start": "cmp1"
     },
     "p5": {

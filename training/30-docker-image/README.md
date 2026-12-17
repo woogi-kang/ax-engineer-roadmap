@@ -1,12 +1,12 @@
-# 30 · Docker 2 (컨테이너 안에 들어가기, 볼륨, compose)
+# Docker와 데이터베이스 2강 · 볼륨과 Docker Compose
 
-> 29에서는 Docker Hub의 공식 이미지(nginx)를 받아서 컨테이너로 띄웠어요. 이번에도 같은 nginx 이미지를 그대로 써요. 켜 둔 컨테이너 안에 들어가 보고, 지워도 남는 볼륨을 붙여요. 마지막에는 긴 `docker run` 명령을 `compose.yaml`에 적어 두고 짧게 켜고 꺼요. 수업에서는 이미지를 새로 만들지 않고 Hub에 있는 공식 이미지만 받아 써요. 이미지는 붕어빵 틀, 컨테이너는 붕어빵이라는 29의 비유를 그대로 써요.
+> 1강에서는 Docker Hub의 공식 이미지(nginx)를 받아서 컨테이너로 띄웠어요. 이번에도 같은 nginx 이미지를 그대로 써요. 켜 둔 컨테이너 안에 들어가 보고, 지워도 남는 볼륨을 붙여요. 마지막에는 긴 `docker run` 명령을 `compose.yaml`에 적어 두고 짧게 켜고 꺼요. 수업에서는 이미지를 새로 만들지 않고 Hub에 있는 공식 이미지만 받아 써요. 이미지는 붕어빵 틀, 컨테이너는 붕어빵이라는 1강의 비유를 그대로 써요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/30-docker-image/docker-image-slides.html) · [PDF 받기](https://axroadmap.com/decks/30-docker-image/docker-image-slides.pdf) | [29 · Docker 1 (컨테이너 실행하기)](../29-docker-basics) | [31 · nginx 기초 (웹 서버와 리버스 프록시)](../31-nginx-basics) |
+| [브라우저로 열기](https://axroadmap.com/decks/30-docker-image/docker-image-slides.html) · [PDF 받기](https://axroadmap.com/decks/30-docker-image/docker-image-slides.pdf) | [Docker와 데이터베이스 1강 · 컨테이너 실행하기](../29-docker-basics) | [Docker와 데이터베이스 3강 · 웹 서버와 리버스 프록시 (nginx)](../31-nginx-basics) |
 
 <!-- /curriculum:top -->
 
@@ -14,7 +14,7 @@
 
 이 챕터를 마치면 다음을 할 수 있어요.
 
-- `docker exec -it 이름 bash`로 켜 둔 컨테이너 안에 들어가고 `exit`로 나와요. 29의 `docker run -it`과 달리 나와도 컨테이너가 계속 돌아요.
+- `docker exec -it 이름 bash`로 켜 둔 컨테이너 안에 들어가고 `exit`로 나와요. 1강의 `docker run -it`과 달리 나와도 컨테이너가 계속 돌아요.
 - 컨테이너를 지우면 안에서 고친 파일도 같이 사라지는 이유를 말해요.
 - `-v 볼륨이름:경로`로 지워도 남는 보관함을 붙이고, `-v ./폴더:경로`로 내 폴더를 연결해요.
 - `docker volume ls`로 볼륨을 보고 `docker volume rm`으로 지워요.
@@ -23,10 +23,10 @@
 
 ## 시작하기 전에
 
-| 할 일 | 챕터 |
+| 할 일 | 강의 |
 | --- | :---: |
-| Docker Desktop 설치, `docker run`, `ps`, `stop`, `rm`, `-d`, `--name`, `-p`, `docker run -it ... bash`와 `exit` | 29 |
-| `git add`, `git commit -m`, `git push origin main` | 02 |
+| Docker Desktop 설치, `docker run`, `ps`, `stop`, `rm`, `-d`, `--name`, `-p`, `docker run -it ... bash`와 `exit` | 1강 |
+| `git add`, `git commit -m`, `git push origin main` | 터미널과 Git 2강 |
 
 Docker Desktop을 켜 두고 따라 쳐요. 터미널은 macOS 터미널이나 Windows Git Bash를 써요.
 
@@ -226,7 +226,7 @@ docker volume ls
 docker volume rm cafe-html site
 ```
 
-컨테이너부터 지우고 볼륨을 지워요. 지운 볼륨의 파일은 되돌릴 수 없어요. `site`는 오류 장에서 `./`를 빼먹어 생긴 볼륨이에요. nginx 이미지는 31에서 다시 쓰니 남겨 둬요.
+컨테이너부터 지우고 볼륨을 지워요. 지운 볼륨의 파일은 되돌릴 수 없어요. `site`는 오류 장에서 `./`를 빼먹어 생긴 볼륨이에요. nginx 이미지는 3강에서 다시 쓰니 남겨 둬요.
 
 ## 명령어 요약
 
@@ -291,6 +291,6 @@ node ../tools/export.js slides docker-image-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 29 · Docker 1 (컨테이너 실행하기)](../29-docker-basics) · [커리큘럼](../README.md) · [다음: 31 · nginx 기초 (웹 서버와 리버스 프록시) →](../31-nginx-basics)
+[← 이전: Docker와 데이터베이스 1강 · 컨테이너 실행하기](../29-docker-basics) · [커리큘럼](../README.md) · [다음: Docker와 데이터베이스 3강 · 웹 서버와 리버스 프록시 (nginx) →](../31-nginx-basics)
 
 <!-- /curriculum:nav -->

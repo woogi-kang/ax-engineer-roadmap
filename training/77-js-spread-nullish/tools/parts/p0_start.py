@@ -2,8 +2,8 @@
 # cover and setup
 # =====================================================================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#F2C94C;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 77</p>',
-       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">펼치기 2와<br>값이 없을 때</h1>',
+       '<p style="font-size:28px;font-weight:700;color:#F2C94C;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 자바스크립트 11강</p>',
+       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">전개 구문과<br>옵셔널 체이닝</h1>',
        '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">객체 펼치기, 나머지 매개변수,<br>?. 옵셔널 체이닝, ?? 기본값</p>']
 CX, CW = 1060, 300
 
@@ -23,10 +23,10 @@ cov.append(cov_card(CX, 470, "order", [("size", '"M"'), ("milk", '"귀리"')], "
 cov.append(p(f"position:absolute;left:{CX}px;top:730px;font-family:{MONO};font-size:30px;font-weight:700;color:#7FD6A0", 'm.phone ?? "미등록"', rise(4)))
 cov.append(p(f"position:absolute;left:{CX}px;top:790px;font-family:{MONO};font-size:34px;font-weight:700;color:#7FD6A0", "→ 미등록", rise(4)))
 cov.append(shine(5, "cov-h1"))
-W("cover", cov, "71에서 배열을 점 세 개로 펼쳐 봤어요. 이번에는 같은 점 세 개로 객체를 펼쳐 기본 주문에 고객 옵션을 덮어쓰고, 함수가 인자를 몇 개 받든 배열로 모으는 나머지 매개변수를 배워요. 뒤 절반은 값이 없을 때예요. 없는 값에서 속성을 꺼내다 멈추는 프로그램을 ?.로 살리고, ??로 \"미등록\" 같은 기본값을 채워요.")
+W("cover", cov, "6강에서 배열을 점 세 개로 펼쳐 봤어요. 이번에는 같은 점 세 개로 객체를 펼쳐 기본 주문에 고객 옵션을 덮어쓰고, 함수가 인자를 몇 개 받든 배열로 모으는 나머지 매개변수를 배워요. 뒤 절반은 값이 없을 때예요. 없는 값에서 속성을 꺼내다 멈추는 프로그램을 ?.로 살리고, ??로 \"미등록\" 같은 기본값을 채워요.")
 ORDER.append("toc")
 
-o = [sec("setup")] + head("들어가기", "66부터 쓰던 js-basics 폴더의 main.js를 그대로 써요", WEB)
+o = [sec("setup")] + head("들어가기", "1강부터 쓰던 js-basics 폴더의 main.js를 그대로 써요", WEB)
 TREE = [("js-basics/", INK, 0, True, None), ("main.js", JSC, 1, False, "오늘도 이 파일 하나를 고쳐요")]
 for i, (n_, c_, d, folder, t_) in enumerate(TREE):
     y = 230 + i * 80
@@ -44,4 +44,4 @@ for i, (t_, s2) in enumerate(STEPS):
     o.append(f'<div{rise(2 + i)} style="position:absolute;left:1010px;top:{y}px;width:810px;display:flex;flex-direction:row;align-items:center;gap:26px">'
              + num(i + 1, JSC, 40) + '<div style="display:flex;flex-direction:column;gap:4px">' + p(f"font-size:32px;font-weight:700;color:{INK};word-break:keep-all", e(t_)) + p(f"font-size:24px;color:{GRAY}", e(s2)) + '</div></div>')
 o.append(caption("예제마다 main.js를 바꿔 저장하고 node main.js로 실행해요. 결과는 터미널에 나와요.", 940, 6))
-W("setup", o, "66에서 만든 js-basics 폴더를 그대로 써요. VS Code에서 폴더를 열고 Terminal 메뉴의 New Terminal로 아래쪽 터미널을 열어요. node -v로 버전이 나오는지 확인해요. 예제마다 main.js 내용을 바꾸고 저장한 뒤 node main.js를 쳐요. 저장하지 않고 실행하면 예전 내용이 실행되니 탭의 흰 점을 확인해요. 같은 명령은 위 화살표 키로 다시 불러요. node -v 줄은 이 덱을 만든 Node.js로 실제로 친 결과예요.")
+W("setup", o, "1강에서 만든 js-basics 폴더를 그대로 써요. VS Code에서 폴더를 열고 Terminal 메뉴의 New Terminal로 아래쪽 터미널을 열어요. node -v로 버전이 나오는지 확인해요. 예제마다 main.js 내용을 바꾸고 저장한 뒤 node main.js를 쳐요. 저장하지 않고 실행하면 예전 내용이 실행되니 탭의 흰 점을 확인해요. 같은 명령은 위 화살표 키로 다시 불러요. node -v 줄은 이 덱을 만든 Node.js로 실제로 친 결과예요.")

@@ -1,12 +1,12 @@
-# 23 · 리스트 컴프리헨션
+# 파이썬 프로그래밍 12강 · 리스트 컴프리헨션
 
-> 21에서 `map`과 `filter`로 리스트 전체를 바꾸고 골랐어요. 한 줄이지만 `list`, `map`, `lambda`를 풀어 가며 읽어야 했어요. 이번에는 같은 일을 대괄호 안에 `for`를 넣어 `[p + 500 for p in prices]`처럼 적어요. 이 모양을 리스트 컴프리헨션이라고 불러요. 같은 모양으로 딕셔너리와 집합도 만들고, 22의 `sorted`, `max`와 함께 써요.
+> 10강에서 `map`과 `filter`로 리스트 전체를 바꾸고 골랐어요. 한 줄이지만 `list`, `map`, `lambda`를 풀어 가며 읽어야 했어요. 이번에는 같은 일을 대괄호 안에 `for`를 넣어 `[p + 500 for p in prices]`처럼 적어요. 이 모양을 리스트 컴프리헨션이라고 불러요. 같은 모양으로 딕셔너리와 집합도 만들고, 11강의 `sorted`, `max`와 함께 써요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/23-python-comprehension/python-comprehension-slides.html) · [PDF 받기](https://axroadmap.com/decks/23-python-comprehension/python-comprehension-slides.pdf) | [22 · 정렬과 sorted, max, min 제대로 쓰기](../22-python-sorting) | [24 · 클래스 1 (붕어빵 틀과 붕어빵)](../24-python-class) |
+| [브라우저로 열기](https://axroadmap.com/decks/23-python-comprehension/python-comprehension-slides.html) · [PDF 받기](https://axroadmap.com/decks/23-python-comprehension/python-comprehension-slides.pdf) | [파이썬 프로그래밍 11강 · 정렬 (sorted, max, min)](../22-python-sorting) | [파이썬 프로그래밍 13강 · 클래스와 객체](../24-python-class) |
 
 <!-- /curriculum:top -->
 
@@ -24,17 +24,17 @@
 
 ## 시작하기 전에
 
-12~22에서 쓰던 `hello-uv`의 `basics.ipynb`와 그때 배운 내용을 그대로 써요.
+1~11강에서 쓰던 `hello-uv`의 `basics.ipynb`와 그때 배운 내용을 그대로 써요.
 
 | 할 일 | 슬라이드 |
 | --- | :---: |
-| VS Code에 Python, Jupyter 확장 설치, `uv add --dev ipykernel`, 커널로 `.venv` 고르기 | 09 · 25–27쪽 |
-| 리스트, 튜플, `for`, `append`, `join`, f-string | 13 |
-| 2차원 리스트 | 14 |
-| 딕셔너리 `items()`, 집합 | 15, 16 |
-| `if`, 한 줄 `값1 if 조건 else 값2` | 17 |
-| `range()` | 18 |
-| `lambda`, `map`, `filter`, `sorted`의 `key` | 21, 22 |
+| VS Code에 Python, Jupyter 확장 설치, `uv add --dev ipykernel`, 커널로 `.venv` 고르기 | 터미널과 Git 9강 · 25–27쪽 |
+| 리스트, 튜플, `for`, `append`, `join`, f-string | 2강 |
+| 2차원 리스트 | 3강 |
+| 딕셔너리 `items()`, 집합 | 4, 5강 |
+| `if`, 한 줄 `값1 if 조건 else 값2` | 6강 |
+| `range()` | 7강 |
+| `lambda`, `map`, `filter`, `sorted`의 `key` | 10, 11강 |
 
 ## 구성
 
@@ -236,6 +236,6 @@ node ../tools/export.js slides python-comprehension-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 22 · 정렬과 sorted, max, min 제대로 쓰기](../22-python-sorting) · [커리큘럼](../README.md) · [다음: 24 · 클래스 1 (붕어빵 틀과 붕어빵) →](../24-python-class)
+[← 이전: 파이썬 프로그래밍 11강 · 정렬 (sorted, max, min)](../22-python-sorting) · [커리큘럼](../README.md) · [다음: 파이썬 프로그래밍 13강 · 클래스와 객체 →](../24-python-class)
 
 <!-- /curriculum:nav -->

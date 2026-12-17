@@ -1,18 +1,18 @@
-# 117 · Firebase 1: 소개와 무료 플랜
+# Firebase 1강 · Firebase 소개와 요금제
 
-> 113부터 116까지는 next-cafe에 Supabase를 붙였어요. 117부터 120까지는 112 끝 모양의 `~/next-cafe`에서 다시 출발해 같은 일을 Firebase로 해요. 이 챕터에서는 Firebase 프로젝트 안에 무엇이 있는지, 무료 Spark 요금제로 어디까지 쓰는지, 왜 Storage는 빼는지 알아봐요. 그다음 `firebase`와 `firebase-tools`를 설치하고, 카드 등록도 Google 로그인도 없이 Emulator Suite를 켜서 Firestore에 첫 문서를 써요. 가게 소개 화면에는 손님 한마디를 붙여요.
+> Supabase 1강부터 4강까지는 next-cafe에 Supabase를 붙였어요. Firebase 1강부터 4강까지는 Next.js 19강 끝 모양의 `~/next-cafe`에서 다시 출발해 같은 일을 Firebase로 해요. 이 챕터에서는 Firebase 프로젝트 안에 무엇이 있는지, 무료 Spark 요금제로 어디까지 쓰는지, 왜 Storage는 빼는지 알아봐요. 그다음 `firebase`와 `firebase-tools`를 설치하고, 카드 등록도 Google 로그인도 없이 Emulator Suite를 켜서 Firestore에 첫 문서를 써요. 가게 소개 화면에는 손님 한마디를 붙여요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/117-firebase-intro/firebase-intro-slides.html) · [PDF 받기](https://axroadmap.com/decks/117-firebase-intro/firebase-intro-slides.pdf) | [116 · Supabase 4: Storage](../116-supabase-storage) | [118 · Firebase 2: Firestore](../118-firebase-firestore) |
+| [브라우저로 열기](https://axroadmap.com/decks/117-firebase-intro/firebase-intro-slides.html) · [PDF 받기](https://axroadmap.com/decks/117-firebase-intro/firebase-intro-slides.pdf) | [Supabase 4강 · 파일 저장소 (Storage)](../116-supabase-storage) | [Firebase 2강 · Firestore 데이터베이스](../118-firebase-firestore) |
 
 <!-- /curriculum:top -->
 
 ## 학습 목표
 
-- 112의 카페 앱에 무엇이 더 필요한지 말하고, 그 일을 맡는 Firebase 제품(Firestore, Authentication)을 짝지을 수 있어요.
+- Next.js 19강의 카페 앱에 무엇이 더 필요한지 말하고, 그 일을 맡는 Firebase 제품(Firestore, Authentication)을 짝지을 수 있어요.
 - Storage, Hosting과 App Hosting, Functions가 무엇인지 이름으로 알고, 그중 Storage, App Hosting, Functions는 Spark에서 쓸 수 없다는 것을 알아요.
 - Spark와 Blaze의 차이와 Spark의 Firestore, Authentication 한도를 말할 수 있어요.
 - `npx firebase emulators:start --project demo-next-cafe`로 에뮬레이터를 켜고, 스크립트로 쓴 문서를 Emulator UI에서 찾을 수 있어요.
@@ -22,11 +22,11 @@
 
 ## 시작하기 전에
 
-- 112 끝 모양의 `~/next-cafe`에서 시작해요. 113~116에서 Supabase를 붙인 폴더가 아니라 112 끝 모양이에요. `npm run dev`로 메뉴, 장바구니, 주문 현황, 가게 소개, 관리 화면이 열려야 해요.
+- Next.js 19강 끝 모양의 `~/next-cafe`에서 시작해요. Supabase 1강~4강에서 Supabase를 붙인 폴더가 아니라 Next.js 19강 끝 모양이에요. `npm run dev`로 메뉴, 장바구니, 주문 현황, 가게 소개, 관리 화면이 열려야 해요.
 - JDK 25 이상이 있어야 해요. 에뮬레이터는 Java로 돌아요. `java -version`으로 먼저 확인해요.
-- 102의 `.env.local`과 `NEXT_PUBLIC_`, 105의 `"use client"`와 `useEffect`를 배운 것으로 써요.
+- Next.js 9강의 `.env.local`과 `NEXT_PUBLIC_`, Next.js 12강의 `"use client"`와 `useEffect`를 배운 것으로 써요.
 - Google 계정과 Firebase 콘솔은 집에서 따라 할 때만 필요해요. 수업은 콘솔 없이 에뮬레이터로 해요. 카드는 등록하지 않아요.
-- 다루지 않아요: 메뉴와 주문을 Firestore로 옮기기와 Admin SDK(118), 가입과 로그인(119), 실시간으로 받기(120), 규칙을 콘솔 프로젝트에 올리기, Storage, Hosting, App Hosting, Functions, Blaze 요금제.
+- 다루지 않아요: 메뉴와 주문을 Firestore로 옮기기와 Admin SDK(2강), 가입과 로그인(3강), 실시간으로 받기(4강), 규칙을 콘솔 프로젝트에 올리기, Storage, Hosting, App Hosting, Functions, Blaze 요금제.
 
 ## 구성
 
@@ -38,7 +38,7 @@
 | 3 · 하나씩 보기 | 10~18 | 이 과정에서 쓰는 제품, 콘솔에서 프로젝트·웹 앱·데이터베이스 만들기, `client.ts` 두 쪽, 손님 한마디 두 쪽, `firestore.rules` |
 | 4 · 비교 | 19~22 | 표 한 줄과 문서 하나, Supabase와 Firebase, Spark와 Blaze, Storage가 Blaze 요금제인 까닭 |
 | 5 · 오류와 함정 | 23~27 | Java 25 미만, 101자 쓰기와 `PERMISSION_DENIED`, 테스트 모드 규칙, 꺼진 에뮬레이터, 다른 주소로 다시 연결 |
-| 6 · 실제 상황 | 28~30 | `.env.local`과 터미널 두 개, 에뮬레이터 데이터 남기기, 117~120 순서 |
+| 6 · 실제 상황 | 28~30 | `.env.local`과 터미널 두 개, 에뮬레이터 데이터 남기기, 1강~4강 순서 |
 | 마무리 | 31~33 | 막힐 때, 정리, 한 장 요약 |
 
 ## 핵심 개념
@@ -47,28 +47,28 @@
 브라우저 (next-cafe 화면, 웹 SDK `firebase`)
    │  addDoc, getDocs …
    ▼
-Firebase 프로젝트 ─┬─ 보안 규칙 firestore.rules ─▶ Firestore      컬렉션과 문서     117~120
-                   ├─ Authentication                                가입과 로그인     119
+Firebase 프로젝트 ─┬─ 보안 규칙 firestore.rules ─▶ Firestore      컬렉션과 문서     1강~4강
+                   ├─ Authentication                                가입과 로그인     3강
                    └─ (이름만) Storage, Hosting, App Hosting, Functions
-Next 서버 ── Admin SDK `firebase-admin` (규칙을 건너뛰어요) ──▶ Firestore            118
+Next 서버 ── Admin SDK `firebase-admin` (규칙을 건너뛰어요) ──▶ Firestore            2강
 ```
 
 - Firebase 콘솔에서 프로젝트를 하나 만들면 그 안에 여러 제품이 같이 있어요. 이 과정은 Firestore와 Authentication만 써요.
-- Supabase 과정(114)에서는 Next 서버가 `pg`로 표를 읽고, 브라우저는 표에 닿지 못하게 막았어요. Firestore는 브라우저의 웹 SDK가 바로 문서를 읽고 써요. 그 대신 `firestore.rules`가 요청마다 허락할지 정해요. 규칙에 적지 않은 일은 모두 막혀요.
-- `firebaseConfig`(apiKey, authDomain, projectId, appId)는 비밀이 아니에요. 어느 프로젝트로 가는지 알려 주는 값이라 `NEXT_PUBLIC_`을 붙여 브라우저에 보내요. 118의 `FIREBASE_PRIVATE_KEY`는 규칙을 건너뛰는 진짜 비밀이라 서버에만 둬요.
+- Supabase 2강에서는 Next 서버가 `pg`로 표를 읽고, 브라우저는 표에 닿지 못하게 막았어요. Firestore는 브라우저의 웹 SDK가 바로 문서를 읽고 써요. 그 대신 `firestore.rules`가 요청마다 허락할지 정해요. 규칙에 적지 않은 일은 모두 막혀요.
+- `firebaseConfig`(apiKey, authDomain, projectId, appId)는 비밀이 아니에요. 어느 프로젝트로 가는지 알려 주는 값이라 `NEXT_PUBLIC_`을 붙여 브라우저에 보내요. 2강의 `FIREBASE_PRIVATE_KEY`는 규칙을 건너뛰는 진짜 비밀이라 서버에만 둬요.
 - Firestore는 컬렉션 안에 문서를 둬요. 컬렉션은 첫 문서를 쓸 때 저절로 생기고, `addDoc`은 20글자 자동 ID를 만들어요. 시각은 `serverTimestamp()`로 Firestore가 적게 해요.
 - 연습은 에뮬레이터로 해요. 프로젝트 ID를 `demo-`로 시작하게 주면 콘솔 프로젝트 없이 켜지고, 에뮬레이터 밖의 진짜 서비스에는 닿지 않아요.
 
 Supabase와 Firestore
 
-| | Supabase (114) | Firestore |
+| | Supabase 2강 | Firestore |
 | --- | --- | --- |
 | 어디에 담나요 | 표 (열을 먼저 정해요) | 컬렉션 (첫 문서를 쓸 때 생겨요) |
 | 하나를 부르는 이름 | 줄 (row) | 문서 (document) |
 | ID | 1, 2, 3 (identity) | 20글자 자동 ID |
 | 시각 | `default now()` | `serverTimestamp()` |
 | 묻는 방법 | SQL | SDK 함수 (`query`, `orderBy`, `limit`) |
-| 누가 데이터에 닿나요 | Next 서버가 `pg`로 | 브라우저가 웹 SDK로, 서버는 Admin SDK로 (118) |
+| 누가 데이터에 닿나요 | Next 서버가 `pg`로 | 브라우저가 웹 SDK로, 서버는 Admin SDK로 (2강) |
 | 무엇이 지키나요 | 서버 코드 (표는 RLS로 닫아 둠) | 보안 규칙 `firestore.rules` |
 
 Spark와 Blaze (firebase.google.com/pricing, 2026-12-17에 읽은 값)
@@ -84,11 +84,11 @@ Spark와 Blaze (firebase.google.com/pricing, 2026-12-17에 읽은 값)
 | Storage · Functions · App Hosting | 쓸 수 없어요 | 쓸 수 있어요 |
 | 새 계정 | | 조건이 맞으면 Google Cloud 크레딧 $300 |
 
-Storage는 2024년 9월에 발표된 변경으로 이제 Blaze 요금제가 있어야 해요. Firebase 문서에 "Cloud Storage for Firebase (even default buckets) now requires projects to be on the pay-as-you-go Blaze pricing plan."이라고 적혀 있어요. Spark 프로젝트는 버킷에 접근할 수 없고 버킷 API가 402나 403 오류를 돌려줘요. 그래서 이 과정은 카드를 등록하지 않고, 메뉴 사진은 `public/images`에 둬요(120). 요금과 한도는 바뀔 수 있으니 수업 전에 한 번 더 확인해요.
+Storage는 2024년 9월에 발표된 변경으로 이제 Blaze 요금제가 있어야 해요. Firebase 문서에 "Cloud Storage for Firebase (even default buckets) now requires projects to be on the pay-as-you-go Blaze pricing plan."이라고 적혀 있어요. Spark 프로젝트는 버킷에 접근할 수 없고 버킷 API가 402나 403 오류를 돌려줘요. 그래서 이 과정은 카드를 등록하지 않고, 메뉴 사진은 `public/images`에 둬요(4강). 요금과 한도는 바뀔 수 있으니 수업 전에 한 번 더 확인해요.
 
 ## 실습
 
-### 1. 112 앱에 무엇이 빠졌는지 보기
+### 1. Next.js 19강 앱에 무엇이 빠졌는지 보기
 
 `npm run dev`로 next-cafe를 켜고 아메리카노 두 잔을 주문해요. 터미널을 하나 더 열어요.
 
@@ -263,7 +263,7 @@ if (process.env.NEXT_PUBLIC_FIREBASE_EMULATOR === "1" && !g.__emulatorConnected)
 
 - `getApps().length ? getApp() : initializeApp(...)`: 이미 만든 앱이 있으면 그 앱을 써요.
 - `NEXT_PUBLIC_FIREBASE_EMULATOR === "1"`일 때만 에뮬레이터로 보내요. 진짜 프로젝트에 붙일 때는 이 값을 비워요.
-- `globalThis`의 표시로 연결은 한 번만 해요. 114에서 `Pool`을 `globalThis`에 하나만 두었던 것과 같은 방법이에요.
+- `globalThis`의 표시로 연결은 한 번만 해요. Supabase 2강에서 `Pool`을 `globalThis`에 하나만 두었던 것과 같은 방법이에요.
 
 ### 7. 손님 한마디 (`components/Reviews.tsx`, `/about`)
 
@@ -396,7 +396,7 @@ firebase-intro-slides.pdf    슬라이드 PDF (커밋하지 않아요)
 - 경로 `/home/claude/w/r117`은 `~/next-cafe`로 바꿔 적었어요. 문서 ID와 시각은 실행할 때마다 달라요.
 - 함정 장면은 `tools/variants`의 파일을 클론 위에 잠깐 덮어 받았어요. 테스트 모드 규칙 두 개는 콘솔의 테스트 모드 규칙과 같은 모양(`request.time < timestamp.date(…)`)으로 쓴 것이고 날짜만 2027-01-16과 2026-12-01로 정했어요. 콘솔이 실제로 넣는 날짜와 주석은 확인하지 못했어요. 다른 주소로 다시 연결하는 장면은 `hello-twice.mjs`로 받았어요. 같은 주소로 다시 연결하면 SDK가 그냥 넘어간다는 것은 firebase 13.5.1의 소스와 실행 결과로 확인했어요.
 - 에뮬레이터가 꺼진 장면의 Console에서는 오류 줄만 옮겼고, 강의 준비 컴퓨터의 네트워크 때문에 사진 한 장을 못 받은 `ERR_TUNNEL_CONNECTION_FAILED` 줄은 뺐어요.
-- `.env.local`은 throwaway 값이라도 Firebase 줄(`NEXT_PUBLIC_FIREBASE_…`)만 옮겼고, 118용 서버 키 줄은 넣지 않았어요.
+- `.env.local`은 throwaway 값이라도 Firebase 줄(`NEXT_PUBLIC_FIREBASE_…`)만 옮겼고, 2강용 서버 키 줄은 넣지 않았어요.
 - 콘솔 화면 세 장(11~13쪽)은 Google 계정이 있어야 해서 회색 점선 칸으로 두었어요. 찍을 화면과 메뉴는 `tools/out/pending_shots.json`에 있어요. `tools/out/shots/`에 같은 이름으로 넣고 `gen.py`를 다시 실행하면 칸 대신 그림이 들어가요.
 - Firebase 문서의 설치 안내에는 JDK 11 이상이라고 적혀 있지만(2026-12-14 갱신본), firebase-tools 16.0.0은 25 미만에서 멈춰요. 23쪽은 실제 오류를 따랐어요.
 - `demo-`로 시작하는 프로젝트 ID 설명은 문서 대신 CLI가 찍는 `Detected demo project ID` 줄을 따랐어요.
@@ -416,7 +416,7 @@ node ../tools/boxcheck.js slides
 node ../tools/playshots.js firebase-intro-slides.html /tmp/review117/played
 ```
 
-`capture.sh`를 돌리기 전에 112의 공지 서버(127.0.0.1:8000)가 켜져 있어야 하고, 8080·9099·4000·3117번 포트가 비어 있어야 해요. 다 받은 뒤에는 개발 서버와 에뮬레이터를 꺼요.
+`capture.sh`를 돌리기 전에 Next.js 19강의 공지 서버(127.0.0.1:8000)가 켜져 있어야 하고, 8080·9099·4000·3117번 포트가 비어 있어야 해요. 다 받은 뒤에는 개발 서버와 에뮬레이터를 꺼요.
 
 </details>
 
@@ -424,6 +424,6 @@ node ../tools/playshots.js firebase-intro-slides.html /tmp/review117/played
 
 <!-- curriculum:nav -->
 
-[← 이전: 116 · Supabase 4: Storage](../116-supabase-storage) · [커리큘럼](../README.md) · [다음: 118 · Firebase 2: Firestore →](../118-firebase-firestore)
+[← 이전: Supabase 4강 · 파일 저장소 (Storage)](../116-supabase-storage) · [커리큘럼](../README.md) · [다음: Firebase 2강 · Firestore 데이터베이스 →](../118-firebase-firestore)
 
 <!-- /curriculum:nav -->

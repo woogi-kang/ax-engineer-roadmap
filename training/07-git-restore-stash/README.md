@@ -1,12 +1,12 @@
-# 07 · 커밋 전 변경 취소하기와 잠깐 보관하기
+# 터미널과 Git 7강 · 변경 취소와 임시 저장 (restore, stash)
 
-> 커밋하기 전의 변경을 다루는 명령 세 가지를 배워요. 고친 걸 버리는 `git restore`, add를 취소하는 `git restore --staged`, 고치던 걸 잠깐 치워 두는 `git stash`예요. 02의 네 칸 그림과 `hello-git` 저장소의 `login.md`를 그대로 써요.
+> 커밋하기 전의 변경을 다루는 명령 세 가지를 배워요. 고친 걸 버리는 `git restore`, add를 취소하는 `git restore --staged`, 고치던 걸 잠깐 치워 두는 `git stash`예요. 2강의 네 칸 그림과 `hello-git` 저장소의 `login.md`를 그대로 써요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/07-git-restore-stash/git-restore-stash-slides.html) · [PDF 받기](https://axroadmap.com/decks/07-git-restore-stash/git-restore-stash-slides.pdf) | [06 · 팀 레포에서 같이 작업하고 충돌 풀기](../06-team-repo) | [08 · 갈라진 기록 합치는 방법 비교하기](../08-git-merge-ways) |
+| [브라우저로 열기](https://axroadmap.com/decks/07-git-restore-stash/git-restore-stash-slides.html) · [PDF 받기](https://axroadmap.com/decks/07-git-restore-stash/git-restore-stash-slides.pdf) | [터미널과 Git 6강 · 함께 작업하고 충돌 해결하기](../06-team-repo) | [터미널과 Git 8강 · merge와 rebase 비교](../08-git-merge-ways) |
 
 <!-- /curriculum:top -->
 
@@ -19,7 +19,7 @@
 - `git restore --staged 파일`로 add를 취소해요.
 - restore는 파일을, reset은 이름표를 옮긴다는 차이를 말해요.
 - pull이나 checkout이 막혔을 때 `git stash`, `git stash list`, `git stash pop`으로 풀어요.
-- pop에서 충돌이 나면 03처럼 풀고 `git stash drop`으로 서랍을 비워요.
+- pop에서 충돌이 나면 3강처럼 풀고 `git stash drop`으로 서랍을 비워요.
 
 ## 구성
 
@@ -43,7 +43,7 @@
 | `git restore 파일` | ① 작업 폴더를 마지막 커밋 모습으로 | 그대로 | 고친 게 필요 없을 때 |
 | `git restore --staged 파일` | ② 대기실에서 내리기. ① 내용은 그대로 | 그대로 | add를 취소할 때 |
 | `git stash` | ① ② 변경을 서랍에 넣고 마지막 커밋 모습으로 | 그대로 | 덜 끝났는데 pull, checkout 해야 할 때 |
-| `git reset HEAD~1` | ③ 이름표를 한 칸 뒤로 (02, 03) | 커밋 취소 | push 전에 커밋을 없앨 때 |
+| `git reset HEAD~1` | ③ 이름표를 한 칸 뒤로 (2강, 3강) | 커밋 취소 | push 전에 커밋을 없앨 때 |
 
 서랍(stash)은 내 컴퓨터에만 있어요. push해도 GitHub에 올라가지 않아요.
 
@@ -154,7 +154,7 @@ git push origin main
 | `stash list`에 여러 줄이 있어요 | pop을 잊고 또 stash 했어요. 맨 위 `stash@{0}`부터 하나씩 `git stash pop` |
 | `CONFLICT ... The stash entry is kept in case you need it again.` | 같은 줄을 둘 다 고쳤어요. 실습 4처럼 풀고 `git stash drop` |
 | `error: pathspec '...' did not match any file(s) known to git` | 파일 이름이 틀렸어요. `git status`로 이름을 확인하고 Tab으로 자동 완성해요 |
-| `fatal: Need to specify how to reconcile divergent branches.` | pull 설정이 없는 컴퓨터에서 내 main과 GitHub main이 갈라졌어요. 06에서 친 `git config --global pull.rebase false`를 한 번 치고 다시 pull 해요 |
+| `fatal: Need to specify how to reconcile divergent branches.` | pull 설정이 없는 컴퓨터에서 내 main과 GitHub main이 갈라졌어요. 6강에서 친 `git config --global pull.rebase false`를 한 번 치고 다시 pull 해요 |
 | restore로 버린 걸 되찾고 싶어요 | 되찾을 수 없어요. 다음엔 `git diff`로 먼저 보고, 남길 게 있으면 커밋부터 해요 |
 
 ## 강사용
@@ -185,7 +185,7 @@ node ../tools/build_player.js slides git-restore-stash-slides.html
 node ../tools/export.js slides git-restore-stash-slides.pdf
 ```
 
-터미널 출력은 `tools/demo.sh`로 git 2.43에서 실제로 실행해 옮겼어요. GitHub 자리는 내 컴퓨터의 빈 저장소로 대신하고 주소만 `https://github.com/kim/hello-git.git`으로 보이게 했어요. 팀원 lee는 같은 저장소를 하나 더 clone해서 흉내 냈어요. 날짜를 고정해서 해시가 매번 같게 나와요(e12ffc2, 15d92cb는 05와 같아요). 화면 폭 때문에 뺀 줄은 발표자 노트에 적어 두었어요.
+터미널 출력은 `tools/demo.sh`로 git 2.43에서 실제로 실행해 옮겼어요. GitHub 자리는 내 컴퓨터의 빈 저장소로 대신하고 주소만 `https://github.com/kim/hello-git.git`으로 보이게 했어요. 팀원 lee는 같은 저장소를 하나 더 clone해서 흉내 냈어요. 날짜를 고정해서 해시가 매번 같게 나와요(e12ffc2, 15d92cb는 5강과 같아요). 화면 폭 때문에 뺀 줄은 발표자 노트에 적어 두었어요.
 
 </details>
 
@@ -193,6 +193,6 @@ node ../tools/export.js slides git-restore-stash-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 06 · 팀 레포에서 같이 작업하고 충돌 풀기](../06-team-repo) · [커리큘럼](../README.md) · [다음: 08 · 갈라진 기록 합치는 방법 비교하기 →](../08-git-merge-ways)
+[← 이전: 터미널과 Git 6강 · 함께 작업하고 충돌 해결하기](../06-team-repo) · [커리큘럼](../README.md) · [다음: 터미널과 Git 8강 · merge와 rebase 비교 →](../08-git-merge-ways)
 
 <!-- /curriculum:nav -->

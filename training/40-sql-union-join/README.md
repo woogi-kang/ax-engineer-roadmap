@@ -1,4 +1,4 @@
-# 40 · SQL 5 (UNION과 JOIN으로 결과 합치기)
+# SQL 5강 · UNION과 JOIN
 
 > 지금까지는 표 하나에서만 골라 봤어요. 신청 표에는 회원 번호만 있어서 이름을 보려면 회원 표에 한 번 더 물어봐야 했어요. 이번에는 두 결과를 하나로 합쳐요. 결과를 위아래로 쌓는 `UNION`과, 두 표를 옆으로 붙이는 `JOIN`이에요. 예제는 수업에서 쓴 체육 센터 표 다섯 개예요.
 
@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/40-sql-union-join/sql-union-join-slides.html) · [PDF 받기](https://axroadmap.com/decks/40-sql-union-join/sql-union-join-slides.pdf) | [39 · SQL 4 (집계 함수와 GROUP BY)](../39-sql-aggregate) | [41 · SQL 6 (서브쿼리)](../41-sql-subquery) |
+| [브라우저로 열기](https://axroadmap.com/decks/40-sql-union-join/sql-union-join-slides.html) · [PDF 받기](https://axroadmap.com/decks/40-sql-union-join/sql-union-join-slides.pdf) | [SQL 4강 · 집계 함수와 GROUP BY](../39-sql-aggregate) | [SQL 6강 · 서브쿼리](../41-sql-subquery) |
 
 <!-- /curriculum:top -->
 
@@ -22,15 +22,15 @@
 
 ## 시작하기 전에
 
-| 할 일 | 챕터 |
+| 할 일 | 강의 |
 | --- | :---: |
-| `postgres:18` 컨테이너 켜기, `psql`로 들어가기, `\dt` `\q` | 34 |
-| 컨테이너 `my-pg`, 데이터베이스 `shop_demo`, `docker cp`, `psql -f` | 35 |
-| `SELECT`, `WHERE`, `AS`, `ORDER BY`, `IS NULL`, `DISTINCT`, `COUNT(*)` | 36 |
-| 기본 키와 외래 키(`REFERENCES`) | 37 |
-| 13의 리스트 더하기, 15의 딕셔너리와 `get()`, 16의 집합 합치기 | 13, 15, 16 |
+| `postgres:18` 컨테이너 켜기, `psql`로 들어가기, `\dt` `\q` | Docker와 데이터베이스 6강 |
+| 컨테이너 `my-pg`, 데이터베이스 `shop_demo`, `docker cp`, `psql -f` | Docker와 데이터베이스 7강 |
+| `SELECT`, `WHERE`, `AS`, `ORDER BY`, `IS NULL`, `DISTINCT`, `COUNT(*)` | 1강 |
+| 기본 키와 외래 키(`REFERENCES`) | 2강 |
+| 리스트 더하기, 딕셔너리와 `get()`, 집합 합치기 | 파이썬 프로그래밍 2강, 4강, 5강 |
 
-35에서 켠 `my-pg` 컨테이너에 수업 표를 넣고 시작해요. 이 폴더의 [sports.sql](sports.sql)을 내 폴더에 받아 두고 그 폴더에서 쳐요. 38~41이 같은 파일을 써요. 이미 넣었으면 다시 넣지 않아도 돼요.
+Docker와 데이터베이스 7강에서 켠 `my-pg` 컨테이너에 수업 표를 넣고 시작해요. 이 폴더의 [sports.sql](sports.sql)을 내 폴더에 받아 두고 그 폴더에서 쳐요. 3강~6강이 같은 파일을 써요. 이미 넣었으면 다시 넣지 않아도 돼요.
 
 ```bash
 docker cp sports.sql my-pg:/tmp/
@@ -77,8 +77,8 @@ docker exec -it my-pg psql -U postgres -d shop_demo
 
 | | 겹친 줄 | 파이썬으로 치면 |
 | --- | --- | --- |
-| `UNION ALL` | 그대로 남겨요 | 13의 리스트 더하기 `[27, 17] + [11, 17]` |
-| `UNION` | 하나만 남겨요 | 16의 집합 합치기 `{27, 17} \| {11, 17}` |
+| `UNION ALL` | 그대로 남겨요 | 파이썬 프로그래밍 2강의 리스트 더하기 `[27, 17] + [11, 17]` |
+| `UNION` | 하나만 남겨요 | 파이썬 프로그래밍 5강의 집합 합치기 `{27, 17} \| {11, 17}` |
 
 겹칠 일이 없거나 건수를 세야 하면 `UNION ALL`을 써요. 열 이름은 첫 SELECT 것을 따르고, `ORDER BY`는 마지막 SELECT 뒤에 한 번만 적어서 합친 결과 전체를 세워요.
 
@@ -266,7 +266,7 @@ WHERE c.course_id IS NULL;
 slides/
   deck.json        슬라이드 순서와 파트 구분
   *.html           한 장에 한 파일 (1920×1080, 발표자 노트는 <aside>)
-sports.sql         수업 표 다섯 개 (38~41 공용)
+sports.sql         수업 표 다섯 개 (3~6강 공용)
 tools/
   gen.py           이 챕터의 장 생성
   demo.py          슬라이드에 넣은 출력을 실제 postgres:18로 실행 (out.json)
@@ -293,6 +293,6 @@ node ../tools/export.js slides sql-union-join-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 39 · SQL 4 (집계 함수와 GROUP BY)](../39-sql-aggregate) · [커리큘럼](../README.md) · [다음: 41 · SQL 6 (서브쿼리) →](../41-sql-subquery)
+[← 이전: SQL 4강 · 집계 함수와 GROUP BY](../39-sql-aggregate) · [커리큘럼](../README.md) · [다음: SQL 6강 · 서브쿼리 →](../41-sql-subquery)
 
 <!-- /curriculum:nav -->

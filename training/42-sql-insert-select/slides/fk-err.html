@@ -15,5 +15,5 @@
 <p data-build-in="rise order 2" style="position:absolute;left:160px;top:654px;font-size:26px;font-weight:700;color:#A23B72;white-space:nowrap">member_id REFERENCES members</p>
 <p data-build-in="rise order 2" style="position:absolute;left:1100px;top:766px;font-size:24px;color:#5B6270">79, 95번 줄도 10번 회원이에요</p>
 <p data-build-in="rise order 3" style="position:absolute;left:96px;top:854px;width:1728px;font-size:28px;font-weight:700;line-height:1.45;color:#1D2330">앞 장의 NOT EXISTS가 신청 기록이 없는 회원만 고른 덕분에 이 오류 없이 지울 수 있었어요.</p>
-<aside>신청 기록이 있는 회원을 지우려고 하면 외래 키가 막아서 ERROR가 나요. 10번 임준서 회원을 지우려고 했어요. DETAIL을 읽으면 member_id 10을 enrollments 표가 아직 가리키고 있다는 뜻이에요. 37에서 배운 외래 키예요. 신청 표의 member_id가 회원 표를 가리키니까, 가리키는 줄이 남아 있는 부모 줄은 지울 수 없어요. 앞 장에서 NOT EXISTS로 신청 기록이 없는 회원만 고른 덕분에 이 오류 없이 지울 수 있었어요. 이 회원을 꼭 지워야 한다면 37에서 본 것처럼 자식 줄인 신청 기록부터 지워요. psql 화면은 tools/demo.py로 실제 Docker와 PostgreSQL 18을 실행한 결과예요.</aside>
+<aside>신청 기록이 있는 회원을 지우려고 하면 외래 키가 막아서 ERROR가 나요. 10번 임준서 회원을 지우려고 했어요. DETAIL을 읽으면 member_id 10을 enrollments 표가 아직 가리키고 있다는 뜻이에요. 2강에서 배운 외래 키예요. 신청 표의 member_id가 회원 표를 가리키니까, 가리키는 줄이 남아 있는 부모 줄은 지울 수 없어요. 앞 장에서 NOT EXISTS로 신청 기록이 없는 회원만 고른 덕분에 이 오류 없이 지울 수 있었어요. 이 회원을 꼭 지워야 한다면 2강에서 본 것처럼 자식 줄인 신청 기록부터 지워요. psql 화면은 tools/demo.py로 실제 Docker와 PostgreSQL 18을 실행한 결과예요.</aside>
 </section>

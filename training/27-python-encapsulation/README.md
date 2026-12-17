@@ -1,12 +1,12 @@
-# 27 · 클래스 4 (캡슐화)
+# 파이썬 프로그래밍 16강 · 캡슐화와 property
 
-> 객체의 칸은 안에 감추고, 밖에서는 메서드라는 문으로만 꺼내고 바꾸게 하는 방법을 배워요. 밑줄 하나 `_`와 밑줄 두 개 `__`가 무엇이 다른지 보고, getter와 setter, `@property`로 값을 넣을 때 검사해요. 24~26의 도장 카드(`Card`)를 그대로 이어서 써요.
+> 객체의 칸은 안에 감추고, 밖에서는 메서드라는 문으로만 꺼내고 바꾸게 하는 방법을 배워요. 밑줄 하나 `_`와 밑줄 두 개 `__`가 무엇이 다른지 보고, getter와 setter, `@property`로 값을 넣을 때 검사해요. 13~15강의 도장 카드(`Card`)를 그대로 이어서 써요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/27-python-encapsulation/python-encapsulation-slides.html) · [PDF 받기](https://axroadmap.com/decks/27-python-encapsulation/python-encapsulation-slides.pdf) | [26 · 클래스 3 (상속과 클래스 변수)](../26-python-inheritance) | [28 · 미니 프로젝트: 장바구니 (들여쓰기, items, 모듈)](../28-python-modules) |
+| [브라우저로 열기](https://axroadmap.com/decks/27-python-encapsulation/python-encapsulation-slides.html) · [PDF 받기](https://axroadmap.com/decks/27-python-encapsulation/python-encapsulation-slides.pdf) | [파이썬 프로그래밍 15강 · 상속과 클래스 변수](../26-python-inheritance) | [파이썬 프로그래밍 17강 · 미니 프로젝트: 장바구니 만들기](../28-python-modules) |
 
 <!-- /curriculum:top -->
 
@@ -25,11 +25,11 @@
 
 | 할 일 | 챕터 |
 | --- | :---: |
-| `class`, `__init__`, `self`, 메서드 | 24 |
-| `__str__`, 메서드로 상태 바꾸기와 `if`로 막기 | 25 |
-| 상속, 클래스 변수 | 26 |
-| 딕셔너리 `{키: 값}` | 15 |
-| `if`, `else`, 범위 `1000 <= new <= 9999` | 17 |
+| `class`, `__init__`, `self`, 메서드 | 13강 |
+| `__str__`, 메서드로 상태 바꾸기와 `if`로 막기 | 14강 |
+| 상속, 클래스 변수 | 15강 |
+| 딕셔너리 `{키: 값}` | 4강 |
+| `if`, `else`, 범위 `1000 <= new <= 9999` | 6강 |
 
 ## 구성
 
@@ -310,6 +310,6 @@ node ../tools/export.js slides python-encapsulation-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 26 · 클래스 3 (상속과 클래스 변수)](../26-python-inheritance) · [커리큘럼](../README.md) · [다음: 28 · 미니 프로젝트: 장바구니 (들여쓰기, items, 모듈) →](../28-python-modules)
+[← 이전: 파이썬 프로그래밍 15강 · 상속과 클래스 변수](../26-python-inheritance) · [커리큘럼](../README.md) · [다음: 파이썬 프로그래밍 17강 · 미니 프로젝트: 장바구니 만들기 →](../28-python-modules)
 
 <!-- /curriculum:nav -->

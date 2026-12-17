@@ -258,14 +258,14 @@ nohash = lambda nodes: {k: v[:5] + ("",) for k, v in nodes.items()}
 
 # ---------- cover ----------
 cov = [sec("cover", "fade", INK).replace(f"color:{INK}", "color:#F6F5F1"),
-       p("position:absolute;left:128px;top:300px;width:900px;font-size:28px;font-weight:700;color:#8FB3FF", "풀스택 AI/AX 엔지니어 · 08"),
-       f'<h1{SLAM(1)} style="position:absolute;left:128px;top:360px;width:900px;font-size:104px;font-weight:900;line-height:1.12;color:#F6F5F1">합치는 방법,<br>눈으로 비교하기</h1>',
+       p("position:absolute;left:128px;top:300px;width:900px;font-size:28px;font-weight:700;color:#8FB3FF", "풀스택 AI/AX 엔지니어 · 터미널과 Git 8강"),
+       f'<h1{SLAM(1)} style="position:absolute;left:128px;top:360px;width:900px;font-size:104px;font-weight:900;line-height:1.12;color:#F6F5F1">merge와 rebase<br>비교</h1>',
        p("position:absolute;left:128px;top:620px;width:900px;font-size:40px;line-height:1.4;color:#BFC6D4", "fast-forward, merge, rebase, squash")]
 CG = dict(x0=1060, step=170, up=420, main=600, r=40, lf=34, hf=0, tf=26, th=42)
 n_cov = dict(nohash(n_split), Q=(4, "main", "gray", "ghost", "?", ""))
 cov += graph(n_cov, e_split + [("C", "Q"), ("E", "Q")], g=CG, pre="cv")
 cov.append(p(f"position:absolute;left:1060px;top:700px;width:680px;font-size:30px;font-weight:700;line-height:1.4;color:#BFC6D4", "갈라진 두 길을 어떻게 이을까요"))
-W("cover", cov, "갈라진 두 길을 잇는 방법은 네 가지예요. 03에서 fast-forward와 merge 커밋 두 가지를 봤어요. 오늘은 같은 예시 하나로 rebase와 squash까지 네 가지를 나란히 놓고 결과 그림을 비교해요. git pull이 이 중 무엇을 하는지, GitHub PR의 Merge 버튼 세 개가 각각 무엇인지도 이어서 봐요.", ("intro", "들어가기"))
+W("cover", cov, "갈라진 두 길을 잇는 방법은 네 가지예요. 3강에서 fast-forward와 merge 커밋 두 가지를 봤어요. 오늘은 같은 예시 하나로 rebase와 squash까지 네 가지를 나란히 놓고 결과 그림을 비교해요. git pull이 이 중 무엇을 하는지, GitHub PR의 Merge 버튼 세 개가 각각 무엇인지도 이어서 봐요.", ("intro", "들어가기"))
 
 # toc is written last, after page numbers are known
 ORDER.append("toc")
@@ -326,14 +326,14 @@ for i, key, num, text, part, (x, y) in MARKS:
              + p(f"width:44px;height:44px;flex:none;border-radius:50%;background:{INK};color:#FFFFFF;font-size:26px;font-weight:700;line-height:44px;text-align:center", str(i))
              + '<div style="display:flex;flex-direction:column;gap:4px">' + p(f"font-size:30px;font-weight:700;line-height:1.35;color:{INK}", text)
              + p(f"font-size:24px;font-weight:700;color:{MUTE}", part) + '</div></div>')
-W("map", o, "합치기는 내 컴퓨터, git pull, GitHub PR 버튼 세 곳에서 일어나요. 첫째는 내 컴퓨터에서 git merge나 git rebase를 직접 치는 경우예요. 1부부터 3부까지 이걸 봐요. 둘째는 git pull이에요. 06에서 pull이 받아 와서 합친다고 했죠. 어떻게 합칠지는 설정이 정하고, 4부에서 봐요. 셋째는 GitHub PR 화면의 Merge 버튼이에요. 버튼마다 합치는 방법이 달라요. 5부에서 봐요.")
+W("map", o, "합치기는 내 컴퓨터, git pull, GitHub PR 버튼 세 곳에서 일어나요. 첫째는 내 컴퓨터에서 git merge나 git rebase를 직접 치는 경우예요. 1부부터 3부까지 이걸 봐요. 둘째는 git pull이에요. 6강에서 pull이 받아 와서 합친다고 했죠. 어떻게 합칠지는 설정이 정하고, 4부에서 봐요. 셋째는 GitHub PR 화면의 Merge 버튼이에요. 버튼마다 합치는 방법이 달라요. 5부에서 봐요.")
 
 # ---------- intro: the example ----------
 EBX = "들어가기 · 오늘의 예시"
 o = scene("story1", EBX, "A, B까지 main에 있어요", [("$", "git log --oneline"), ("o", f"{B} (HEAD -> main) feat: 아이디 입력 추가"), ("o", f"{A} feat: 로그인 화면 추가")], color=SUB, transition="fade")
 o += graph(n_ab, [("A", "B")], [("main", "B", "main")], "main")
 o += note(1, "점 안 글자는 커밋 이름, 아래는 해시", "n:B", "r")
-W("story1", o, "커밋마다 A, B 같은 글자를 붙여서 부르고, 점 아래에 진짜 해시를 적었어요. 오늘은 hello-git 말고 연습용 저장소 merge-lab을 새로 만들어 써요. rebase처럼 기록을 바꾸는 명령도 해 보니까 수업 저장소와 팀 레포는 건드리지 않아요. login.md 하나에 커밋 두 개를 쌓았어요. 그래프는 03처럼 왼쪽이 먼저 한 커밋이에요.")
+W("story1", o, "커밋마다 A, B 같은 글자를 붙여서 부르고, 점 아래에 진짜 해시를 적었어요. 오늘은 hello-git 말고 연습용 저장소 merge-lab을 새로 만들어 써요. rebase처럼 기록을 바꾸는 명령도 해 보니까 수업 저장소와 팀 레포는 건드리지 않아요. login.md 하나에 커밋 두 개를 쌓았어요. 그래프는 3강처럼 왼쪽이 먼저 한 커밋이에요.")
 
 o = scene("story2", EBX, "브랜치에서 D, E를 커밋해요", [("$", f"git checkout -b {FB}"), ("$", 'git commit -m "feat: 로그인 버튼 추가"'), ("o", f"[{FB} {D}] feat: 로그인 버튼 추가"),
           ("$", 'git commit -m "fix: 버튼 글자 고치기"'), ("o", f"[{FB} {E_}] fix: 버튼 글자 고치기")], color=SUB)
@@ -347,7 +347,7 @@ o = scene("ff", EB1, "fast-forward: main 이름표만 앞으로 가요", [("$", 
           color=C_FF, section=("plain", "갈라지지 않았을 때"))
 o += graph(n_de, e_de, [(FB, "E", "green"), ("main", "E", "main")], "main")
 o += note(1, "커밋은 그대로, 이름표만 E로", "t:HEAD", "r")
-W("ff", o, "main 쪽에 새 커밋이 없으면 Git은 main 이름표를 E로 옮기기만 해요. 03에서 본 빨리 감기(Fast-forward)예요. B 뒤로 main에는 커밋이 없었어요. 커밋 해시는 하나도 바뀌지 않고, 합치기 커밋도 생기지 않아요. 파일 목록 줄도 나오는데, 그 부분은 빼고 옮겼어요.")
+W("ff", o, "main 쪽에 새 커밋이 없으면 Git은 main 이름표를 E로 옮기기만 해요. 3강에서 본 빨리 감기(Fast-forward)예요. B 뒤로 main에는 커밋이 없었어요. 커밋 해시는 하나도 바뀌지 않고, 합치기 커밋도 생기지 않아요. 파일 목록 줄도 나오는데, 그 부분은 빼고 옮겼어요.")
 
 n_noff = dict(n_de, NM=(4, "main", "main", "merge", "M", NM))
 o = scene("noff", EB1, "--no-ff: 그래도 합치기 커밋을 만들어요", [("$", f"git merge --no-ff {FB}"), ("o", "Merge made by the 'ort' strategy."), ("$", "git log --oneline"),
@@ -370,7 +370,7 @@ o = scene("merge", EB2, "merge: 두 길을 잇는 합치기 커밋이 생겨요"
           ("o", f"{M} (HEAD -> main) Merge branch '{FB}'")], color=C_MG)
 o += graph(n_merge, e_split + [("C", "M"), ("E", "M")], [("main", "M", "main"), (FB, "E", "green")], "main")
 o += note(1, "부모가 C와 E 둘", "n:M", "r")
-W("merge", o, "merge는 원래 커밋을 건드리지 않고, 둘을 잇는 합치기 커밋 M 하나를 더해요. 03의 갈라진 길 파트와 06의 pull에서 본 합치기 커밋이에요. 흰 점이 합치기 커밋이에요. D, E 해시가 그대로라서 이미 push한 커밋이 있어도 안전해요. log 출력 아래쪽 줄도 나오는데, 그 부분은 빼고 옮겼어요.")
+W("merge", o, "merge는 원래 커밋을 건드리지 않고, 둘을 잇는 합치기 커밋 M 하나를 더해요. 3강의 갈라진 길 파트와 6강의 pull에서 본 합치기 커밋이에요. 흰 점이 합치기 커밋이에요. D, E 해시가 그대로라서 이미 push한 커밋이 있어도 안전해요. log 출력 아래쪽 줄도 나오는데, 그 부분은 빼고 옮겼어요.")
 
 n_rb = dict(n_split, Dx=(2, "up", "gray", "gone", "D", ""), Ex=(3, "up", "gray", "gone", "E", ""),
             D=(3, "main", "green", "n", "D'", D2), E=(4, "main", "green", "n", "E'", E2))
@@ -418,7 +418,7 @@ n_rb2 = {k: v for k, v in n_rb.items() if k not in ("Dx", "Ex")}
 o = scene("rb2", EB2, "main에서 merge하면 fast-forward로 끝나요", [("$", "git checkout main"), ("$", f"git merge {FB}"), ("o", f"Updating {C}..{E2}"), ("g", "Fast-forward")], color=C_RB)
 o += graph(n_rb2, [("A", "B"), ("B", "C"), ("C", "D"), ("D", "E")], [(FB, "E", "green"), ("main", "E", "main")], "main")
 o += note(1, "합치기 커밋 없이 한 줄", "t:main", "l")
-W("rb2", o, "rebase 뒤에는 브랜치가 C 바로 뒤에 붙어 있어서 merge가 fast-forward로 끝나요. 1부의 fast-forward와 같은 모양이에요. rebase는 합치기 전에 브랜치를 최신 main 뒤로 옮기는 일이고, 합치는 건 여전히 merge예요. 옛 D, E는 이제 쓰지 않아서 그림에서 뺐어요. Git Graph(05)에도 보이지 않아요.")
+W("rb2", o, "rebase 뒤에는 브랜치가 C 바로 뒤에 붙어 있어서 merge가 fast-forward로 끝나요. 1부의 fast-forward와 같은 모양이에요. rebase는 합치기 전에 브랜치를 최신 main 뒤로 옮기는 일이고, 합치는 건 여전히 merge예요. 옛 D, E는 이제 쓰지 않아서 그림에서 뺐어요. Git Graph(5강)에도 보이지 않아요.")
 
 n_sq = dict(n_split, S=(3, "main", "teal", "ghost", "S", ""))
 BX = lambda c: BIG["x0"] + c * BIG["step"]
@@ -429,7 +429,7 @@ o.append(sqbox)
 gq = graph(n_sq, e_split + [("C", "S")], [("main", "C", "main"), (FB, "E", "green")], "main")
 o += [x.replace('id="n-S"', 'id="n-S" data-build-in="fly order 1" data-from="sqbox"') for x in gq]
 o += note(1, "아직 커밋 전이에요", "n:S", "r")
-W("sq1", o, "--squash는 브랜치의 변경을 모두 모아 대기실(02의 ② 칸)에 올리고 멈춰요. 다시 9쪽 상태에서 main에 있어요. 커밋은 직접 해요. 출력 첫 줄은 자동 합치기가 잘 됐고 요청대로 커밋 전에 멈췄다는 뜻이에요. 둘째 줄은 HEAD를 옮기지 않았다는 뜻이에요. git status를 치면 Changes to be committed로 보여요.")
+W("sq1", o, "--squash는 브랜치의 변경을 모두 모아 대기실(2강의 ② 칸)에 올리고 멈춰요. 다시 9쪽 상태에서 main에 있어요. 커밋은 직접 해요. 출력 첫 줄은 자동 합치기가 잘 됐고 요청대로 커밋 전에 멈췄다는 뜻이에요. 둘째 줄은 HEAD를 옮기지 않았다는 뜻이에요. git status를 치면 Changes to be committed로 보여요.")
 
 n_sq2 = dict(n_split, S=(3, "main", "teal", "n", "S", S))
 o = scene("sq2", EB2, "커밋하면 S 하나가 생겨요", [("$", 'git commit -m "feat: 로그인 버튼 추가"'), ("o", f"[main {S}] feat: 로그인 버튼 추가")], color=C_SQ)
@@ -462,7 +462,7 @@ for i, (name, c, sub, nodes, edges, res) in enumerate(CARDS):
     g = dict(x0=left + 50, step=140, up=top + 120, main=top + 230, r=30, lf=26, hf=0, tf=20, th=32)
     o += graph(nodes, edges, (), None, g, f"c{i}", f"rise order {i + 1}")
     o.append(p(f"position:absolute;left:{left}px;top:{top + 292}px;width:830px;font-size:30px;font-weight:700;color:{INK}", e(res), ba))
-W("cmp", o, "네 방법은 합치기 커밋이 생기는지, 커밋 해시가 바뀌는지로 갈려요. fast-forward는 C가 생기기 전 모습에서, 나머지 셋은 C가 생긴 뒤 모습에서 출발했어요. 출발점이 같으면 어느 방법으로 합쳐도 파일 내용은 같아요. 다른 건 기록 모양이에요. VS Code Git Graph(05)로 열어 보면 이 그림과 같은 모양으로 보여요.", ("compare", "한눈에 비교"))
+W("cmp", o, "네 방법은 합치기 커밋이 생기는지, 커밋 해시가 바뀌는지로 갈려요. fast-forward는 C가 생기기 전 모습에서, 나머지 셋은 C가 생긴 뒤 모습에서 출발했어요. 출발점이 같으면 어느 방법으로 합쳐도 파일 내용은 같아요. 다른 건 기록 모양이에요. VS Code Git Graph(5강)로 열어 보면 이 그림과 같은 모양으로 보여요.", ("compare", "한눈에 비교"))
 
 rows = [("방법", "명령", "새로 생기는 커밋", "D, E 해시", "main 기록"),
         ("fast-forward", "git merge 브랜치", "없음", "그대로", "한 줄"),
@@ -502,7 +502,7 @@ o = scene("pl0", EB4, "pull도 합치기예요", [("$", "git fetch origin"), ("$
           ("$", "git log --oneline origin/main"), ("o", f"{PC} (origin/main) docs: README 추가")], color=C_PL, section=("pull", "git pull"), transition="fade")
 o += graph(n_pl, e_pl, [("origin/main", "C", "origin"), ("main", "D", "main")], "main")
 o += note(1, "GitHub에만 있는 lee의 C", "n:C", "r")
-W("pl0", o, "git pull은 git fetch로 받아 온 커밋을 내 main과 합쳐요. 이번엔 브랜치 대신 main끼리 갈라졌어요. lee가 README 추가(C)를 먼저 push했고, 나는 main에서 바로 로그인 버튼(D)을 커밋했어요. push는 06에서 본 것처럼 거절돼요. 어떻게 합칠지는 pull 설정이 정해요. 실습 저장소가 달라서 C, D 해시가 2부와 달라요. log 출력 아래쪽 줄도 나오는데, 그 부분은 빼고 옮겼어요.")
+W("pl0", o, "git pull은 git fetch로 받아 온 커밋을 내 main과 합쳐요. 이번엔 브랜치 대신 main끼리 갈라졌어요. lee가 README 추가(C)를 먼저 push했고, 나는 main에서 바로 로그인 버튼(D)을 커밋했어요. push는 6강에서 본 것처럼 거절돼요. 어떻게 합칠지는 pull 설정이 정해요. 실습 저장소가 달라서 C, D 해시가 2부와 달라요. log 출력 아래쪽 줄도 나오는데, 그 부분은 빼고 옮겼어요.")
 
 o = [sec("pl-none")] + head(EB4, "설정이 없으면 pull이 멈추고 셋 중 고르라고 해요", C_PL)
 o += terminal([("$", "git pull origin main"), ("o", "hint: You have divergent branches and need to specify how to reconcile them."),
@@ -517,13 +517,13 @@ for i, t, c in LAB:   # labels in a column right of the terminal, level with eac
     tx = ANCH["term"][0] + ANCH["term"][2] + 40
     o.append(p(f"position:absolute;left:{tx}px;top:{round(y)}px;font-size:26px;font-weight:700;line-height:{round(h)}px;white-space:nowrap;color:{c};border-left:5px solid {c};padding-left:14px",
                e(t), f' data-build-in="rise order 2"{DELAY((i - 4) * 150)}'))
-o.append(p(f"position:absolute;left:96px;top:{round(ANCH['term'][1] + ANCH['term'][3] + 60)}px;width:1728px;font-size:34px;font-weight:700;line-height:1.4;color:{INK}", "06에서 git config --global pull.rebase false로 첫째 줄을 골랐어요.", ' data-build-in="fade order 3"'))
-W("pl-none", o, "힌트 세 줄은 merge, rebase, fast-forward only 중에서 pull 방법을 고르라는 뜻이에요. 06에서 본 그 메시지예요. 그때는 해결만 봤어요. 우리 과정은 06에서 git config --global pull.rebase false로 첫째 줄을 골랐어요. From 줄, 빈 hint 줄, 힌트 아래쪽 줄도 나오는데, 그 부분은 빼고 옮겼어요.")
+o.append(p(f"position:absolute;left:96px;top:{round(ANCH['term'][1] + ANCH['term'][3] + 60)}px;width:1728px;font-size:34px;font-weight:700;line-height:1.4;color:{INK}", "6강에서 git config --global pull.rebase false로 첫째 줄을 골랐어요.", ' data-build-in="fade order 3"'))
+W("pl-none", o, "힌트 세 줄은 merge, rebase, fast-forward only 중에서 pull 방법을 고르라는 뜻이에요. 6강에서 본 그 메시지예요. 그때는 해결만 봤어요. 우리 과정은 6강에서 git config --global pull.rebase false로 첫째 줄을 골랐어요. From 줄, 빈 hint 줄, 힌트 아래쪽 줄도 나오는데, 그 부분은 빼고 옮겼어요.")
 
 n_pl_m = dict(n_pl, C=(2, "main", "purple", "n", "C", PC), PM=(3, "main", "main", "merge", "M", PM))
 o = scene("pl-false", EB4, "pull.rebase false: 합치기 커밋으로 합쳐요", [("$", "git config --global pull.rebase"), ("o", "false"), ("$", "git pull origin main"), ("o", "Merge made by the 'ort' strategy.")], color=C_MG)
 o += graph(n_pl_m, e_pl + [("C", "PM"), ("D", "PM")], [("origin/main", "C", "origin"), ("main", "PM", "main")], "main")
-o += note(1, "D 해시 그대로, 06에서 본 모양", "n:PM", "r")
+o += note(1, "D 해시 그대로, 6강에서 본 모양", "n:PM", "r")
 W("pl-false", o, "pull.rebase false면 pull이 2부의 merge와 같은 일을 해요. git config --global pull.rebase처럼 값 없이 치면 지금 설정을 보여 줘요. false가 나오면 수업 설정이 돼 있는 거예요. 합치기 커밋 메시지는 Merge branch 'main' of https://github.com/kim/merge-lab이에요. 이제 git push origin main을 하면 올라가요. From 줄과 파일 목록 줄도 나오는데, 그 부분은 빼고 옮겼어요.")
 
 n_pl_r = {"A": n_pl["A"], "B": n_pl["B"], "C": (2, "main", "purple", "n", "C", PC), "Dx": (2, "up", "gray", "gone", "D", ""), "D": (3, "main", "main", "n", "D'", PD2)}
@@ -545,8 +545,8 @@ o += terminal([("$", "git config --global pull.rebase false")], top=200, size=(3
 o += graph(n_pl_m, e_pl + [("C", "PM"), ("D", "PM")], [("main", "PM", "main")], None, g=dict(BIG, up=480, main=680))
 o += note(1, "내 커밋 해시가 그대로예요", "n:D", "r", nid="w1")
 o += note(2, "합친 자리가 기록에 남아요", "n:PM", "r", nid="w2")
-o += note(3, "충돌은 03, 06처럼 고치고 add, commit", "t:main", "r", nid="w3")
-W("pl-why", o, "pull.rebase false는 기록을 바꾸지 않아서 처음 배울 때 가장 안전해요. 내가 한 커밋이 사라지거나 해시가 바뀌는 일이 없어요. 합치기 커밋 M이 언제 합쳤는지 보여 줘요. 충돌이 나도 03, 06에서 배운 방법 하나로 풀어요. rebase가 나쁜 방법은 아니에요. push 전 내 커밋에만 쓰는 규칙을 지키면 기록이 깔끔해져요. 06에서 처음 한 번 설정했으면 그대로 둬요.")
+o += note(3, "충돌은 3강, 6강처럼 고치고 add, commit", "t:main", "r", nid="w3")
+W("pl-why", o, "pull.rebase false는 기록을 바꾸지 않아서 처음 배울 때 가장 안전해요. 내가 한 커밋이 사라지거나 해시가 바뀌는 일이 없어요. 합치기 커밋 M이 언제 합쳤는지 보여 줘요. 충돌이 나도 3강, 6강에서 배운 방법 하나로 풀어요. rebase가 나쁜 방법은 아니에요. push 전 내 커밋에만 쓰는 규칙을 지키면 기록이 깔끔해져요. 6강에서 처음 한 번 설정했으면 그대로 둬요.")
 
 # ---------- part 5: GitHub PR buttons ----------
 EB5 = "5. GitHub PR의 Merge 버튼"
@@ -596,7 +596,7 @@ for i, (name, c, nodes, edges, msg) in enumerate(gres):
     g = dict(x0=left + 40, step=114, up=470, main=600, r=30, lf=24, hf=0, tf=20, th=32)
     o += graph(nodes, edges, (), None, g, f"g{i}", f"rise order {i + 1}")
     o.append(p(f"position:absolute;left:{left}px;top:700px;width:530px;font-family:{MONO};font-size:24px;font-weight:700;line-height:1.5;color:{INK};background:#ECEAE4;border-radius:10px;padding:14px 18px", e(msg), ba))
-W("gh-res", o, "그림은 GitHub에서 합친 뒤 GitHub 쪽 main 모양이에요. Create a merge commit 메시지는 03에서 본 Merge pull request #1 from kim/feature/login-button이에요. Squash and merge는 PR 제목 뒤에 (#1)을 붙인 커밋 하나가 생겨요. Rebase and merge는 갈라지지 않았어도 GitHub이 커밋을 새로 만들어서 해시가 바뀌어요. 어느 버튼을 쓸지는 팀이 정해요. 한 팀이 버튼을 섞어 쓰면 기록 모양이 PR마다 달라져서 읽기 어려워요.")
+W("gh-res", o, "그림은 GitHub에서 합친 뒤 GitHub 쪽 main 모양이에요. Create a merge commit 메시지는 3강에서 본 Merge pull request #1 from kim/feature/login-button이에요. Squash and merge는 PR 제목 뒤에 (#1)을 붙인 커밋 하나가 생겨요. Rebase and merge는 갈라지지 않았어도 GitHub이 커밋을 새로 만들어서 해시가 바뀌어요. 어느 버튼을 쓸지는 팀이 정해요. 한 팀이 버튼을 섞어 쓰면 기록 모양이 PR마다 달라져서 읽기 어려워요.")
 
 # ---------- part 6: conflicts and errors ----------
 EB6 = "6. 충돌과 오류"
@@ -616,7 +616,7 @@ for i in (2, 6, 10):
     x, y, w, h = LINES[i]
     o.append(underline(1, round(x), round(x + 8 * 24 * 0.6), round(y + h + 1), RED))
 o.append(p(f"position:absolute;left:96px;top:880px;width:1728px;font-size:34px;font-weight:700;line-height:1.4;color:{INK}", "같은 줄을 다르게 고쳤으면 Git은 방법과 상관없이 물어봐요.", ' data-build-in="fade order 1"'))
-W("cf-all", o, "합치는 방법은 기록 모양만 바꾸고, 충돌이 나는지는 바꾸지 않아요. B에서 갈라진 뒤 main은 첫 줄을 # 로그인 페이지로, 브랜치는 # 로그인하기로 고쳤어요. 03의 충돌 시나리오와 같은 상황이에요. merge, rebase, squash 모두 같은 줄에서 CONFLICT가 나요. 푸는 법도 같아요. 표시 줄을 지우고 남길 내용으로 고친 뒤 git add 해요. 다른 점은 그다음 명령 하나예요(다음 장). 출력의 Auto-merging 줄과 아래 안내 줄도 나오는데, 그 부분은 빼고 옮겼어요.", ("trouble", "충돌과 오류"))
+W("cf-all", o, "합치는 방법은 기록 모양만 바꾸고, 충돌이 나는지는 바꾸지 않아요. B에서 갈라진 뒤 main은 첫 줄을 # 로그인 페이지로, 브랜치는 # 로그인하기로 고쳤어요. 3강의 충돌 시나리오와 같은 상황이에요. merge, rebase, squash 모두 같은 줄에서 CONFLICT가 나요. 푸는 법도 같아요. 표시 줄을 지우고 남길 내용으로 고친 뒤 git add 해요. 다른 점은 그다음 명령 하나예요(다음 장). 출력의 Auto-merging 줄과 아래 안내 줄도 나오는데, 그 부분은 빼고 옮겼어요.", ("trouble", "충돌과 오류"))
 
 o = [sec("cf-rb")] + head(EB6, "rebase 중 충돌은 add 뒤 --continue로 이어 가요", RED)
 o += terminal([("$", "cat login.md"), ("r", "<<<<<<< HEAD"), ("o", "# 로그인 페이지"), ("r", "======="), ("o", "# 로그인하기"), ("r", ">>>>>>> bf59624 (feat: 로그인 제목 바꾸기)"), ("o", "아이디")],
@@ -638,7 +638,7 @@ for i, (n, t, mono) in enumerate(STEPS):
              + p(f"font-size:{34 if mono else 32}px;font-weight:700;color:{INK}" + (f";font-family:{MONO}" if mono else ""), e(t)) + '</div>')
 o.append(f'<div data-build-in="rise order 5" style="position:absolute;left:1240px;top:{sy + 84}px;width:584px;display:flex;flex-direction:column;gap:10px;border-left:4px solid {RED};padding-left:28px">'
          + p(f"font-size:28px;font-weight:700;color:{RED}", "헷갈리면 그만두기") + p(f"font-family:{MONO};font-size:34px;font-weight:700;color:{INK}", "git rebase --abort") + '</div>')
-W("cf-rb", o, "rebase는 커밋을 하나씩 옮기다 멈춘 상태라서 commit 대신 git rebase --continue로 이어 가요. merge 충돌은 고치고 add 뒤 commit으로 끝냈어요(03). rebase는 main 끝으로 가서 내 커밋을 하나씩 얹기 때문에, 내 브랜치에서 쳤어도 HEAD 쪽이 main 내용이에요. 내 커밋은 아래쪽이에요. --continue 뒤 편집기가 열리면 그대로 저장하고 닫아요. 헷갈리면 git rebase --abort로 rebase 전 모습으로 돌아가요. squash 충돌은 merge처럼 고치고 add, commit 해요.")
+W("cf-rb", o, "rebase는 커밋을 하나씩 옮기다 멈춘 상태라서 commit 대신 git rebase --continue로 이어 가요. merge 충돌은 고치고 add 뒤 commit으로 끝냈어요(3강). rebase는 main 끝으로 가서 내 커밋을 하나씩 얹기 때문에, 내 브랜치에서 쳤어도 HEAD 쪽이 main 내용이에요. 내 커밋은 아래쪽이에요. --continue 뒤 편집기가 열리면 그대로 저장하고 닫아요. 헷갈리면 git rebase --abort로 rebase 전 모습으로 돌아가요. squash 충돌은 merge처럼 고치고 add, commit 해요.")
 
 n_sh = {"A": n_split["A"], "B": n_split["B"], "C": n_split["C"], "Dx": (2, "up", "purple", "far", "D", D), "Ex": (3, "up", "purple", "far", "E", E_),
         "D": (3, "main", "green", "n", "D'", D2), "E": (4, "main", "green", "n", "E'", E2)}
@@ -669,7 +669,7 @@ for i, (q, a_, cmd) in enumerate(cases, 1):
         y += 2
     stagger(o, k0, 1, (i - 1) * 110)
     k0 = len(o)
-W("trouble", o, "합치다 막히면 대부분 이 다섯 메시지 중 하나예요. 1번은 06에서 본 메시지예요. 2번은 다른 자료를 보고 pull.ff only를 설정한 컴퓨터에서 나요. 설정을 지우고 06처럼 pull.rebase false만 남겨요. 3번은 squash나 Rebase and merge 뒤에 나요. 4번은 rebase 중 충돌이에요. 5번은 push한 브랜치를 rebase한 경우예요. pull로 풀면 같은 커밋이 두 번 들어가니 멈추고 물어봐요.")
+W("trouble", o, "합치다 막히면 대부분 이 다섯 메시지 중 하나예요. 1번은 6강에서 본 메시지예요. 2번은 다른 자료를 보고 pull.ff only를 설정한 컴퓨터에서 나요. 설정을 지우고 6강처럼 pull.rebase false만 남겨요. 3번은 squash나 Rebase and merge 뒤에 나요. 4번은 rebase 중 충돌이에요. 5번은 push한 브랜치를 rebase한 경우예요. pull로 풀면 같은 커밋이 두 번 들어가니 멈추고 물어봐요.")
 
 # ---------- part 7: worked examples (one pull request from start to finish) ----------
 EB7 = "7. 실제 상황 예제"
@@ -689,7 +689,7 @@ o = scene("ex2", EB7, "PR을 올린 뒤에 main이 또 앞서 갔어요", [("#",
           ("$", f"git push origin {FB}"), ("o", f"   {XE}..{XM}  {FB} -> {FB}")], color=PUR, transition="fade", size=(26, 22))
 o += graph(n_x2, e_x2, [("main", "C", "main"), ("origin/main", "F", "origin"), (FB, "M", "green")], FB, g=EX)
 o += note(1, "rebase 대신 merge", "n:M", "r", run=40)
-W("ex2", o, "이미 push한 브랜치에 최신 main을 받을 때는 rebase 대신 내 브랜치에서 git pull origin main으로 합쳐요. PR을 올리고 리뷰를 기다리는 동안 lee가 비밀번호 안내 커밋(F)을 main에 또 올렸어요. 이번엔 브랜치를 이미 push해서 rebase하면 6부의 거절이 나요. 06에서 본 것처럼 내 브랜치에서 pull하면 pull.rebase false 설정대로 합치기 커밋 M이 생겨요. M은 원래 커밋을 바꾸지 않으니 push가 거절 없이 올라가요. From 줄, 파일 목록 줄, To 줄도 나오는데, 그 부분은 빼고 옮겼어요.")
+W("ex2", o, "이미 push한 브랜치에 최신 main을 받을 때는 rebase 대신 내 브랜치에서 git pull origin main으로 합쳐요. PR을 올리고 리뷰를 기다리는 동안 lee가 비밀번호 안내 커밋(F)을 main에 또 올렸어요. 이번엔 브랜치를 이미 push해서 rebase하면 6부의 거절이 나요. 6강에서 본 것처럼 내 브랜치에서 pull하면 pull.rebase false 설정대로 합치기 커밋 M이 생겨요. M은 원래 커밋을 바꾸지 않으니 push가 거절 없이 올라가요. From 줄, 파일 목록 줄, To 줄도 나오는데, 그 부분은 빼고 옮겼어요.")
 
 n_x3 = {"A": n_x1["A"], "B": n_x1["B"], "C": n_x1["C"], "F": (4, "main", "purple", "n", "F", XF), "S": (5, "main", "teal", "n", "S", XS),
         "D": (3, "up", "gray", "gone", "D'", ""), "E": (4, "up", "gray", "gone", "E'", ""), "M": (5, "up", "gray", "gone", "M", "")}
@@ -700,7 +700,7 @@ o = scene("ex3", EB7, "팀이 Squash and merge로 PR을 합쳤어요", [("$", "g
 o.append(pen(1, 5))
 o += graph(n_x3, e_x3, [("main", "S", "main")], "main", g=EX)
 o += note(1, "PR 하나가 S 하나로", "n:S", "u", (-60, 0), run=40)
-W("ex3", o, "Squash and merge로 합쳐진 PR은 main으로 가서 pull한 뒤 내 브랜치를 -D로 지워요. GitHub이 D', E', M의 변경을 모아 S 하나로 main에 넣었어요. 03에서 배운 PR 뒤 순서(main으로 가서 pull, 브랜치 지우기) 그대로예요. 다만 S는 내 브랜치 커밋과 이어지지 않아서 -d가 거절해요. PR 화면에 보라색 Merged 표시가 있는지 확인하고 -D로 지워요. 다음 작업은 최신 main에서 새 브랜치를 만들어 시작해요. checkout 출력, From 줄, 파일 목록 줄, -d의 두 번째 줄도 나오는데, 그 부분은 빼고 옮겼어요.")
+W("ex3", o, "Squash and merge로 합쳐진 PR은 main으로 가서 pull한 뒤 내 브랜치를 -D로 지워요. GitHub이 D', E', M의 변경을 모아 S 하나로 main에 넣었어요. 3강에서 배운 PR 뒤 순서(main으로 가서 pull, 브랜치 지우기) 그대로예요. 다만 S는 내 브랜치 커밋과 이어지지 않아서 -d가 거절해요. PR 화면에 보라색 Merged 표시가 있는지 확인하고 -D로 지워요. 다음 작업은 최신 main에서 새 브랜치를 만들어 시작해요. checkout 출력, From 줄, 파일 목록 줄, -d의 두 번째 줄도 나오는데, 그 부분은 빼고 옮겼어요.")
 
 # ---------- summary ----------
 o = [sec("cheatsheet")] + head("정리", "언제 무엇으로 합치나요", INK)
@@ -719,7 +719,7 @@ for i, (h, c, cmds, when, cd) in enumerate(SUMC):
     o.append(p(f"position:absolute;left:{left}px;top:620px;width:396px;font-size:30px;font-weight:700;line-height:1.45;color:{SUB}", e(when)))
 o.append(f'<div style="position:absolute;left:96px;top:870px;width:1728px;height:2px;background:{LINE}"></div>')
 o.append(p(f"position:absolute;left:96px;top:900px;width:1728px;font-size:30px;font-weight:700;line-height:1.5;color:{INK}",
-           '헷갈리면 merge를 써요. 다음 챕터 <span style="color:#2459C9">09 uv로 파이썬 시작하기</span>에서는 파이썬 프로젝트를 만들어요.'))
+           '헷갈리면 merge를 써요. 다음 챕터 <span style="color:#2459C9">9강 파이썬 개발 환경 만들기 (uv)</span>에서는 파이썬 프로젝트를 만들어요.'))
 W("cheatsheet", o, "수업에서는 merge를 기본으로 쓰고, 나머지는 기록을 읽을 수 있을 만큼 알아 두면 돼요. 출발점이 같으면 어느 방법으로 합쳐도 파일 내용은 같아요. 다른 건 기록 모양과 해시예요. pull은 pull.rebase false로 merge, PR은 팀이 정한 버튼 하나를 써요. rebase는 push 전 내 브랜치에만 써요. 충돌은 어느 방법이든 같은 줄에서 나요.", ("summary", "정리"))
 
 # ---------- toc (page numbers from ORDER) ----------
@@ -751,7 +751,7 @@ t.append(p(f"position:absolute;left:96px;top:{y + 30}px;width:1728px;font-size:2
 with open(os.path.join(OUT, "toc.html"), "w") as f:
     f.write("\n".join(t) + f"\n<aside>{e('1부와 2부는 같은 예시로 방법을 하나씩 봐요. 3부에서 결과를 나란히 비교해요. 4부와 5부는 그 방법이 git pull과 GitHub 버튼에서 어떻게 쓰이는지 연결해요. 6부는 충돌과 막힐 때, 7부는 PR 하나를 올리고 합치기까지 실제 순서대로 풀어 봐요.')}</aside>\n</section>\n")
 
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-10-29T05:00:00Z"}, "lists": "css", "title": "합치는 방법, 눈으로 비교하기", "order": ORDER,
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-10-29T05:00:00Z"}, "lists": "css", "title": "merge와 rebase 비교", "order": ORDER,
         "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},

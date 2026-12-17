@@ -5,7 +5,7 @@
     "at": "2026-11-18T00:00:00Z"
   },
   "lists": "css",
-  "title": "SQL 4 (집계 함수와 GROUP BY)",
+  "title": "집계 함수와 GROUP BY",
   "order": [
     "cover",
     "toc",

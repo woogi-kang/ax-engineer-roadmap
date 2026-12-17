@@ -1,12 +1,12 @@
-# 88 · React 9: useState와 useEffect
+# React 9강 · useState와 useEffect
 
-> 87에서 메뉴 배열을 `map`으로 그려 카드 네 장을 만들었어요. 이번에는 카드마다 + 버튼을 달아 몇 잔인지 세요. 그냥 변수를 올려서는 화면이 바뀌지 않아서, React가 기억하는 값인 state(`useState`)를 써요. 검색창의 글자도 state에 담아 메뉴를 거르고, 화면을 그린 다음에 할 일(탭 제목, 타이머)은 `useEffect`에 맡겨요. 실습은 81에서 만든 `~/my-cafe`를 이어서 고쳐요.
+> 8강에서 메뉴 배열을 `map`으로 그려 카드 네 장을 만들었어요. 이번에는 카드마다 + 버튼을 달아 몇 잔인지 세요. 그냥 변수를 올려서는 화면이 바뀌지 않아서, React가 기억하는 값인 state(`useState`)를 써요. 검색창의 글자도 state에 담아 메뉴를 거르고, 화면을 그린 다음에 할 일(탭 제목, 타이머)은 `useEffect`에 맡겨요. 실습은 2강에서 만든 `~/my-cafe`를 이어서 고쳐요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/88-react-state-effect/react-state-effect-slides.html) · [PDF 받기](https://axroadmap.com/decks/88-react-state-effect/react-state-effect-slides.pdf) | [87 · React 8: map으로 컴포넌트 여러 개 그리기](../87-react-lists) | [89 · React 10: 부모 함수를 자식에서 부르기](../89-react-function-props) |
+| [브라우저로 열기](https://axroadmap.com/decks/88-react-state-effect/react-state-effect-slides.html) · [PDF 받기](https://axroadmap.com/decks/88-react-state-effect/react-state-effect-slides.pdf) | [React 8강 · 리스트 렌더링 (map)](../87-react-lists) | [React 10강 · 함수를 props로 전달하기](../89-react-function-props) |
 
 <!-- /curriculum:top -->
 
@@ -16,7 +16,7 @@
 - `use`로 시작하는 React 함수를 hook이라고 부르고, 컴포넌트 함수 맨 위에서 부른다는 것을 알아요.
 - `const [qty, setQty] = useState(0);`을 지금 값, 바꾸는 함수, 처음 값으로 나눠 읽을 수 있어요.
 - `setQty(qty + 1)`을 두 번 불러도 1만 오르는 까닭을 알고, `setQty((prev) => prev + 1)`로 이어서 바꿀 수 있어요.
-- 배열과 객체 state는 `push`로 고치지 않고 77의 펼치기(`[...orders, "라떼"]`, `{ ...option, size: "L" }`)로 새로 만들어 넘겨요.
+- 배열과 객체 state는 `push`로 고치지 않고 자바스크립트 11강의 펼치기(`[...orders, "라떼"]`, `{ ...option, size: "L" }`)로 새로 만들어 넘겨요.
 - 빈 배열로 시작하는 state에 `useState<string[]>([])`처럼 타입을 적을 수 있어요.
 - 입력창의 `value`와 `onChange`로 친 글자를 state에 담고, `filter`와 `map`으로 메뉴를 거를 수 있어요.
 - `useEffect`의 대괄호를 비울 때, 값을 적을 때, 아예 뺄 때 언제 실행되는지 구별해요.
@@ -25,11 +25,11 @@
 
 ## 시작하기 전에
 
-- 81에서 만든 `~/my-cafe`(Vite, React, TypeScript)와 84의 Tailwind 설정을 그대로 써요. VS Code에서 `my-cafe` 폴더를 열고 터미널에서 `npm run dev`를 켜 둔 채 `http://localhost:5173`을 브라우저로 봐요.
-- 87의 마지막 코드에서 출발해요. `App.tsx`는 `Header`, `MenuList`, `Footer`를 놓고, `src/components/MenuList.tsx`가 `src/data/menu.ts`의 `menus`를 `map`으로 돌려 `MenuCard`(props `name`, `price`, `soldOut`) 네 장을 그려요. 카드의 버튼 자리는 품절이면 안내 글, 아니면 `OrderButton`(담기)이에요. 오늘은 그 자리에 −, 잔 수, +를 놓아요.
+- 2강에서 만든 `~/my-cafe`(Vite, React, TypeScript)와 5강의 Tailwind 설정을 그대로 써요. VS Code에서 `my-cafe` 폴더를 열고 터미널에서 `npm run dev`를 켜 둔 채 `http://localhost:5173`을 브라우저로 봐요.
+- 8강의 마지막 코드에서 출발해요. `App.tsx`는 `Header`, `MenuList`, `Footer`를 놓고, `src/components/MenuList.tsx`가 `src/data/menu.ts`의 `menus`를 `map`으로 돌려 `MenuCard`(props `name`, `price`, `soldOut`) 네 장을 그려요. 카드의 버튼 자리는 품절이면 안내 글, 아니면 `OrderButton`(담기)이에요. 오늘은 그 자리에 −, 잔 수, +를 놓아요.
 - Console은 브라우저 F12(Mac `Cmd+Option+I`)의 Console 탭에서 봐요.
-- 69의 화살표 함수와 콜백, `setTimeout`, 70의 `filter`와 `push`, 71의 배열 구조 분해, 75의 이벤트와 `input`, 77의 펼치기를 이어서 써요.
-- 버튼에 함수를 넘기는 `onClick` 모양은 오늘 그대로 따라 쓰고, 부모가 만든 함수를 자식에게 넘기는 방법은 89에서 배워요.
+- 자바스크립트 4강의 화살표 함수와 콜백, `setTimeout`, 자바스크립트 5강의 `filter`와 `push`, 자바스크립트 6강의 배열 구조 분해, 자바스크립트 9강의 이벤트와 `input`, 자바스크립트 11강의 펼치기를 이어서 써요.
+- 버튼에 함수를 넘기는 `onClick` 모양은 오늘 그대로 따라 쓰고, 부모가 만든 함수를 자식에게 넘기는 방법은 10강에서 배워요.
 - 서버에서 데이터를 받아 오는 `fetch`는 아직 배우지 않았어요. 4파트에서 이름만 보여 줘요.
 
 ## 구성
@@ -38,12 +38,12 @@
 | --- | --- | --- |
 | 들어가기 | 1~2 | 표지, 순서 |
 | 1 · 왜 state가 필요할까요 | 3~6 | 변수를 올려도 0잔 그대로인 카드, 함수를 다시 불러 그리는 큰 그림, 가장 작은 `useState`, hook이란 |
-| 2 · useState 하나씩 | 7~17 | 두 칸 읽기, 누른 카드만 다시 불리기, 카드마다 따로인 qty, setQty 다음 줄의 옛값, 두 번 불러도 1, `prev`, `push`와 펼치기, `useState<string[]>`, 객체 state, 75와 비교 |
+| 2 · useState 하나씩 | 7~17 | 두 칸 읽기, 누른 카드만 다시 불리기, 카드마다 따로인 qty, setQty 다음 줄의 옛값, 두 번 불러도 1, `prev`, `push`와 펼치기, `useState<string[]>`, 객체 state, 자바스크립트 9강과 비교 |
 | 3 · 입력창과 state | 18~19 | `value`와 `onChange`, 친 글자로 메뉴 거르기 |
 | 4 · useEffect | 20~25 | 그린 다음에 할 일, `useEffect(할 일, [언제])`와 탭 제목, 대괄호 세 가지, StrictMode의 두 번 실행, 정리하지 않은 타이머, 정리 함수 |
 | 5 · 오류와 함정 | 26~30 | -2잔과 `if`, `Too many re-renders`, `Maximum update depth exceeded`, `onChange` 없는 `value`, `useState is not defined` |
 | 6 · 실제 상황 | 31~32 | 수량, 품절, 검색, 탭 제목을 모은 메뉴판, 3초마다 바뀌는 오늘의 추천 |
-| 정리 | 33~35 | 막힐 때, 언제 무엇을 쓰는지와 89 예고, 한 장 요약 |
+| 정리 | 33~35 | 막힐 때, 언제 무엇을 쓰는지와 10강 예고, 한 장 요약 |
 
 ## 핵심 개념
 
@@ -55,7 +55,7 @@
 - React는 컴포넌트 함수를 불러 돌려받은 JSX로 화면을 그려요. `let qty = 0`을 바꿔도 React는 몰라서 다시 그리지 않고, 다시 불러도 첫 줄에서 0으로 돌아가요.
 - `useState(처음 값)`은 `[지금 값, 바꾸는 함수]` 두 칸을 돌려줘요. 바꾸는 함수를 부르면 React가 값을 바꿔 두고 그 컴포넌트를 다시 불러요. state가 바뀐 컴포넌트만 다시 불리고, 카드마다 state 칸이 따로 있어요.
 - `setQty`는 지금 `qty` 변수를 바꾸지 않아요. 바뀐 값은 다음에 그릴 때 받아요. 그래서 바로 다음 줄의 `qty`는 옛값이고, `setQty(qty + 1)`을 두 번 적어도 1만 올라요. 앞의 결과에 이어서 바꿀 때는 `setQty((prev) => prev + 1)`로 적어요.
-- 배열과 객체 state는 원래 것을 고쳐서 넘기면 React가 같은 것으로 보고 다시 그리지 않아요. 77의 펼치기로 새 배열, 새 객체를 만들어 넘겨요.
+- 배열과 객체 state는 원래 것을 고쳐서 넘기면 React가 같은 것으로 보고 다시 그리지 않아요. 자바스크립트 11강의 펼치기로 새 배열, 새 객체를 만들어 넘겨요.
 - 입력창은 `value={keyword}`로 state를 보여 주고, `onChange`에서 `setKeyword(e.target.value)`로 바꿔요. 둘은 늘 같이 적어요.
 - `useEffect(() => { 할 일 }, [값])`은 화면을 그린 다음에 할 일을 맡아요. 대괄호에 적은 값이 바뀌었을 때만 다시 실행해요.
 
@@ -91,7 +91,7 @@ npm run dev
 
 ### 2. 카드에 수량 세기 달기
 
-`src/components/MenuCard.tsx`를 아래처럼 바꿔요. 맨 위에서 `useState`를 가져오고, 함수 첫 줄에서 `qty` state를 만들어요. 87의 삼항에서 `<OrderButton />` 자리를 −, 잔 수, + 줄로 바꾸고, 쓰지 않게 된 `import OrderButton` 줄은 지워요(`OrderButton.tsx` 파일은 그대로 둬도 돼요). − 버튼은 `if`로 0잔 밑으로 안 내려가게 막아요.
+`src/components/MenuCard.tsx`를 아래처럼 바꿔요. 맨 위에서 `useState`를 가져오고, 함수 첫 줄에서 `qty` state를 만들어요. 8강의 삼항에서 `<OrderButton />` 자리를 −, 잔 수, + 줄로 바꾸고, 쓰지 않게 된 `import OrderButton` 줄은 지워요(`OrderButton.tsx` 파일은 그대로 둬도 돼요). − 버튼은 `if`로 0잔 밑으로 안 내려가게 막아요.
 
 ```tsx
 import { useState } from "react";
@@ -152,7 +152,7 @@ export default MenuCard;
 
 ### 3. 검색창과 탭 제목 달기
 
-`src/components/MenuList.tsx`를 아래처럼 바꿔요. `App.tsx`, `Header.tsx`, `Footer.tsx`는 87 그대로 둬요. `keyword` state로 입력창의 글자를 쥐고, `filter`로 거른 `shown`을 `map`으로 그려요. `useEffect`는 `keyword`가 바뀔 때마다 브라우저 탭 제목을 바꿔요.
+`src/components/MenuList.tsx`를 아래처럼 바꿔요. `App.tsx`, `Header.tsx`, `Footer.tsx`는 8강 그대로 둬요. `keyword` state로 입력창의 글자를 쥐고, `filter`로 거른 `shown`을 `map`으로 그려요. `useEffect`는 `keyword`가 바뀔 때마다 브라우저 탭 제목을 바꿔요.
 
 ```tsx
 import { useEffect, useState } from "react";
@@ -296,6 +296,6 @@ node ../tools/export.js slides react-state-effect-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 87 · React 8: map으로 컴포넌트 여러 개 그리기](../87-react-lists) · [커리큘럼](../README.md) · [다음: 89 · React 10: 부모 함수를 자식에서 부르기 →](../89-react-function-props)
+[← 이전: React 8강 · 리스트 렌더링 (map)](../87-react-lists) · [커리큘럼](../README.md) · [다음: React 10강 · 함수를 props로 전달하기 →](../89-react-function-props)
 
 <!-- /curriculum:nav -->

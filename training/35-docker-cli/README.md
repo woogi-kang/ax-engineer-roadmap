@@ -1,12 +1,12 @@
-# 35 · Docker 5 (명령어 한눈에 보기)
+# Docker와 데이터베이스 7강 · Docker 명령어 정리
 
-> 29부터 34까지 docker 명령을 스무 개쯤 배웠어요. 여섯 챕터에 흩어져 있어서 막혔을 때 찾기 어려워요. 이번 챕터는 오늘 수업 예제(`my-pg`, `shop_demo.sql`) 그대로 명령을 묶음별로 다시 실행해 보고, 새로 나온 `docker cp`, `docker exec -i`, YAML과 compose 명령을 더한 뒤 치트시트 두 장으로 모아요.
+> 1강부터 6강까지 docker 명령을 스무 개쯤 배웠어요. 여섯 챕터에 흩어져 있어서 막혔을 때 찾기 어려워요. 이번 챕터는 오늘 수업 예제(`my-pg`, `shop_demo.sql`) 그대로 명령을 묶음별로 다시 실행해 보고, 새로 나온 `docker cp`, `docker exec -i`, YAML과 compose 명령을 더한 뒤 치트시트 두 장으로 모아요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/35-docker-cli/docker-cli-slides.html) · [PDF 받기](https://axroadmap.com/decks/35-docker-cli/docker-cli-slides.pdf) | [34 · Docker 4 (PostgreSQL 컨테이너로 데이터베이스 쓰기)](../34-docker-postgres) | [36 · SQL 1 (골라 보기, 고치기, 자료형)](../36-sql-basics) |
+| [브라우저로 열기](https://axroadmap.com/decks/35-docker-cli/docker-cli-slides.html) · [PDF 받기](https://axroadmap.com/decks/35-docker-cli/docker-cli-slides.pdf) | [Docker와 데이터베이스 6강 · PostgreSQL 컨테이너 사용하기](../34-docker-postgres) | [SQL 1강 · 데이터 조회와 수정 (SELECT, UPDATE)](../36-sql-basics) |
 
 <!-- /curriculum:top -->
 
@@ -22,15 +22,15 @@
 
 ## 시작하기 전에
 
-| 할 일 | 챕터 |
+| 할 일 | 강의 |
 | --- | :---: |
-| `docker pull`, `run -d --name -p`, `ps`, `stop`, `start`, `restart`, `rm`, `rmi`, `logs` | 29 |
-| `docker exec -it`, 볼륨 `-v`, `docker volume ls` `rm`, `compose.yaml`, `docker compose up -d` `down` | 30 |
-| `docker exec 이름 명령`, `docker compose logs` `stop` `start` | 31 |
-| PostgreSQL 컨테이너, `psql -U postgres`, `-d`, `-c`, `\c`, `\dt`, `/var/lib/postgresql` 볼륨 | 34 |
-| 파이썬 들여쓰기를 상자 안의 상자로 읽기 | 28 |
+| `docker pull`, `run -d --name -p`, `ps`, `stop`, `start`, `restart`, `rm`, `rmi`, `logs` | 1강 |
+| `docker exec -it`, 볼륨 `-v`, `docker volume ls` `rm`, `compose.yaml`, `docker compose up -d` `down` | 2강 |
+| `docker exec 이름 명령`, `docker compose logs` `stop` `start` | 3강 |
+| PostgreSQL 컨테이너, `psql -U postgres`, `-d`, `-c`, `\c`, `\dt`, `/var/lib/postgresql` 볼륨 | 6강 |
+| 파이썬 들여쓰기를 상자 안의 상자로 읽기 | 파이썬 프로그래밍 17강 |
 
-Docker Desktop을 켜 두고 따라 쳐요. 터미널은 macOS 터미널이나 Windows Git Bash를 써요. Windows Git Bash에서는 컨테이너 안 경로가 바뀌지 않게 `export MSYS_NO_PATHCONV=1`을 먼저 쳐요. 34의 `pg` 컨테이너가 켜져 있으면 5432번이 겹치니 `docker stop pg`로 먼저 꺼요.
+Docker Desktop을 켜 두고 따라 쳐요. 터미널은 macOS 터미널이나 Windows Git Bash를 써요. Windows Git Bash에서는 컨테이너 안 경로가 바뀌지 않게 `export MSYS_NO_PATHCONV=1`을 먼저 쳐요. 6강의 `pg` 컨테이너가 켜져 있으면 5432번이 겹치니 `docker stop pg`로 먼저 꺼요.
 
 ## 구성
 
@@ -309,6 +309,6 @@ node ../tools/export.js slides docker-cli-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 34 · Docker 4 (PostgreSQL 컨테이너로 데이터베이스 쓰기)](../34-docker-postgres) · [커리큘럼](../README.md) · [다음: 36 · SQL 1 (골라 보기, 고치기, 자료형) →](../36-sql-basics)
+[← 이전: Docker와 데이터베이스 6강 · PostgreSQL 컨테이너 사용하기](../34-docker-postgres) · [커리큘럼](../README.md) · [다음: SQL 1강 · 데이터 조회와 수정 (SELECT, UPDATE) →](../36-sql-basics)
 
 <!-- /curriculum:nav -->

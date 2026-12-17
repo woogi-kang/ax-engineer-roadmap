@@ -1,4 +1,4 @@
-# 124 · pull 받은 뒤 프로젝트가 안 돌아갈 때
+# 터미널과 Git 15강 · pull 후 실행 오류 해결하기
 
 > 팀 프로젝트에서 `git pull origin main`을 받은 뒤 `npm run dev`가 안 될 때, 바뀐 파일을 읽고 무엇을 맞춰야 하는지 순서대로 봐요.
 
@@ -6,11 +6,11 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/124-after-pull/after-pull-slides.html) · [PDF 받기](https://axroadmap.com/decks/124-after-pull/after-pull-slides.pdf) | [123 · 이슈로 일 나누기](../123-issue-planning) | [125 · 비밀 값 나누기와 새어 나갔을 때](../125-secrets-sharing) |
+| [브라우저로 열기](https://axroadmap.com/decks/124-after-pull/after-pull-slides.html) · [PDF 받기](https://axroadmap.com/decks/124-after-pull/after-pull-slides.pdf) | [터미널과 Git 14강 · 이슈로 업무 나누기](../123-issue-planning) | [터미널과 Git 16강 · API 키와 환경 변수 관리](../125-secrets-sharing) |
 
 <!-- /curriculum:top -->
 
-94~103의 Next.js 수업과 06 팀 저장소 수업을 본 뒤에 보면 좋아요. 예제는 수업에서 만든 우리 카페 앱(`cafe-app`)을 kim, lee, park 세 사람이 같이 고치는 상황이에요. 비밀 값을 팀원에게 전하는 방법은 [125 · 비밀 값 나누기와 새어 나갔을 때](../125-secrets-sharing)에서, 충돌 표시를 읽는 기본은 [06](../06-team-repo)에서 다뤄요.
+Next.js 1~10강과 6강 팀 저장소 수업을 본 뒤에 보면 좋아요. 예제는 수업에서 만든 우리 카페 앱(`cafe-app`)을 kim, lee, park 세 사람이 같이 고치는 상황이에요. 비밀 값을 팀원에게 전하는 방법은 [터미널과 Git 16강 · API 키와 환경 변수 관리](../125-secrets-sharing)에서, 충돌 표시를 읽는 기본은 [06](../06-team-repo)에서 다뤄요.
 
 ## 이런 분께 맞아요
 
@@ -65,11 +65,11 @@ pull 뒤에는 보통 `npm install`이면 돼요. `npm ci`는 lock에 적힌 그
 
 ### package-lock.json 충돌
 
-`package.json`은 충돌 표시를 읽고 두 패키지를 다 남겨요. `package-lock.json`은 손으로 고치지 않고, 한쪽을 고른 뒤 `npm install`로 다시 만들어요. `git restore`는 07에서 배웠고, `--theirs`는 충돌 난 파일을 들어온 쪽 내용으로 되돌리는 옵션이에요.
+`package.json`은 충돌 표시를 읽고 두 패키지를 다 남겨요. `package-lock.json`은 손으로 고치지 않고, 한쪽을 고른 뒤 `npm install`로 다시 만들어요. `git restore`는 7강에서 배웠고, `--theirs`는 충돌 난 파일을 들어온 쪽 내용으로 되돌리는 옵션이에요.
 
 ## 실습
 
-103에서 GitHub에 올린 `cafe-app`이 `~/practice/cafe-app`에 있다고 생각하고 적었어요. 같은 저장소를 폴더 하나에 더 clone해서 팀원 역할을 해요. `내아이디`는 내 GitHub 아이디로 바꿔요. `#` 뒤는 설명이라 치지 않아도 돼요.
+Next.js 10강에서 GitHub에 올린 `cafe-app`이 `~/practice/cafe-app`에 있다고 생각하고 적었어요. 같은 저장소를 폴더 하나에 더 clone해서 팀원 역할을 해요. `내아이디`는 내 GitHub 아이디로 바꿔요. `#` 뒤는 설명이라 치지 않아도 돼요.
 
 ### 1. 팀원이 패키지를 넣은 상황 만들기
 
@@ -185,7 +185,7 @@ node ../tools/export.js slides after-pull-slides.pdf
 
 - 레지스트리 최신: next 16.5.3, create-next-app 16.5.3, react·react-dom 19.3.1, zustand 5.1.0, @tanstack/react-query 5.108.7, dayjs 1.11.23. npm 최신은 12.2.3이지만 수업에 맞춰 npm 11.21.3을 임시 폴더에 받아 썼어요.
 - 실행 환경: Node.js 22.23.5, npm 11.21.3, git 2.43.0. 수업의 Node 26은 이 환경에 없어서, Node 22를 팀의 Node 26과 다른 버전으로 두고 `EBADENGINE`을 보여 줬어요.
-- `nvm use` 출력(19쪽)은 80에서 녹화한 실제 출력이고, 폴더 경로만 `cafe-app`으로 바꿨어요.
+- `nvm use` 출력(19쪽)은 React 1강에서 녹화한 실제 출력이고, 폴더 경로만 `cafe-app`으로 바꿨어요.
 - Next.js 16.5.3은 기본으로 Cache Components가 켜져 있어요. 그래서 `data/menus.ts`에 `"use cache"`를 넣었고, 날짜 예제는 고정 날짜를 썼어요. 안 그러면 개발 서버가 prerender 경고를 함께 찍어요.
 
 **공식 문서에서 확인한 것**
@@ -210,6 +210,6 @@ node ../tools/export.js slides after-pull-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 123 · 이슈로 일 나누기](../123-issue-planning) · [커리큘럼](../README.md) · [다음: 125 · 비밀 값 나누기와 새어 나갔을 때 →](../125-secrets-sharing)
+[← 이전: 터미널과 Git 14강 · 이슈로 업무 나누기](../123-issue-planning) · [커리큘럼](../README.md) · [다음: 터미널과 Git 16강 · API 키와 환경 변수 관리 →](../125-secrets-sharing)
 
 <!-- /curriculum:nav -->

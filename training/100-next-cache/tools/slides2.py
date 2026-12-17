@@ -3,8 +3,8 @@
 # =====================================================================================================================
 # Part 4: compare
 # =====================================================================================================================
-o = [sec("cmp1")] + head(P4, "99의 그냥 fetch, \"use cache\", 태그까지 단 모양을 비교해요")
-T1 = [(" ", "99 (그냥 fetch)", "\"use cache\"만", "+ cacheTag, revalidateTag"),
+o = [sec("cmp1")] + head(P4, "6강의 그냥 fetch, \"use cache\", 태그까지 단 모양을 비교해요")
+T1 = [(" ", "6강 (그냥 fetch)", "\"use cache\"만", "+ cacheTag, revalidateTag"),
       ("파이썬에 묻는 때", "손님마다", "처음 한 번, 기간이 지나면", "처음 한 번, 기간이 지나거나 주소를 열면"),
       ("손님 2가 기다린 시간", sec_s(SH["s99_v2"]["firstCard"]), sec_s(SH["min_v2"]["firstCard"]), sec_s(SH["min_v2"]["firstCard"])),
       ("사장님이 가격을 고치면", "다음 새로고침에 새 값", "기간이 지날 때까지 옛 값", "주소를 열면 새 값"),
@@ -21,11 +21,11 @@ for k, row in enumerate(T1):
     rows_.append(f'<div style="height:{80 if hd else 130}px;display:flex;flex-direction:row;align-items:center;border-top:2px solid {LINE};{"background:#EFEDE7;" if hd else ""}">' + cells + '</div>')
 o.append(f'<div{STAGGER(1, 80)} style="position:absolute;left:96px;top:210px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
 o.append(caption(860, "빠르기는 \"use cache\"가, 새 값을 바로 보여 주는 일은 태그가 맡아요", 2, INK, 32))
-W("cmp1", o, "세 모양을 한 표로 비교해요. 99의 그냥 fetch는 손님마다 파이썬 서버에 물어요. 늘 새 값이지만 3초 서버라면 모든 손님이 3초를 기다려요. use cache만 붙이면 처음 한 번만 물어서 손님 2부터 0.2초예요. 대신 가격을 고쳐도 기간이 지날 때까지 옛 값이에요. 태그까지 달면 빠르기는 그대로이고, 사장님이 주소를 열면 바로 새 값이 나와요. 기다린 시간은 2파트에서 실제로 잰 값이에요.")
+W("cmp1", o, "세 모양을 한 표로 비교해요. 6강의 그냥 fetch는 손님마다 파이썬 서버에 물어요. 늘 새 값이지만 3초 서버라면 모든 손님이 3초를 기다려요. use cache만 붙이면 처음 한 번만 물어서 손님 2부터 0.2초예요. 대신 가격을 고쳐도 기간이 지날 때까지 옛 값이에요. 태그까지 달면 빠르기는 그대로이고, 사장님이 주소를 열면 바로 새 값이 나와요. 기다린 시간은 2파트에서 실제로 잰 값이에요.")
 
-o = [sec("cmp2")] + head(P4, "91의 localStorage도 적어 두기예요. 다른 점은 어디에 두고 누가 보느냐예요")
-for k, (ttl, col, items, od) in enumerate([("91 localStorage", BRW, [("어디에", "손님 브라우저의 서랍"), ("누가 보나요", "그 손님만"), ("무엇을", "장바구니"), ("언제 없어지나요", "removeItem, 비우기 버튼"), ("F5를 누르면", "남아요")], None),
-                                          ("100 Next 캐시", CACHEC, [("어디에", "Next 서버"), ("누가 보나요", "모든 손님이 같이"), ("무엇을", "메뉴, 공지"), ("언제 없어지나요", "cacheLife 기간, revalidateTag"), ("F5를 누르면", "남아요 (2파트 끝 장면)")], 1)]):
+o = [sec("cmp2")] + head(P4, "localStorage도 적어 두기예요. 다른 점은 어디에 두고 누가 보느냐예요")
+for k, (ttl, col, items, od) in enumerate([("React 12강 localStorage", BRW, [("어디에", "손님 브라우저의 서랍"), ("누가 보나요", "그 손님만"), ("무엇을", "장바구니"), ("언제 없어지나요", "removeItem, 비우기 버튼"), ("F5를 누르면", "남아요")], None),
+                                          ("7강 Next 캐시", CACHEC, [("어디에", "Next 서버"), ("누가 보나요", "모든 손님이 같이"), ("무엇을", "메뉴, 공지"), ("언제 없어지나요", "cacheLife 기간, revalidateTag"), ("F5를 누르면", "남아요 (2파트 끝 장면)")], 1)]):
     x = 96 + k * 884
     a_ = rise(od) if od else ""
     inner = p(f"font-size:34px;font-weight:900;color:{col}", e(ttl))
@@ -34,7 +34,7 @@ for k, (ttl, col, items, od) in enumerate([("91 localStorage", BRW, [("어디에
                   + p(f"width:250px;flex:none;font-size:26px;color:{SUB}", e(a2)) + p(f"flex:1;font-size:28px;font-weight:700;color:{INK}", e(b2)) + '</div>')
     o.append(f'<div{a_} style="position:absolute;left:{x}px;top:210px;width:844px;height:600px;box-sizing:border-box;padding:32px 40px;border-radius:18px;background:#FFFFFF;border:4px solid {col}">{inner}</div>')
 o.append(caption(860, "손님마다 다른 값은 브라우저에, 모두 같은 값은 Next 서버에 적어 둬요", 2, INK, 32))
-W("cmp2", o, "91에서 장바구니를 localStorage에 넣은 것도 적어 두기예요. 차이는 어디에 두고 누가 보느냐예요. localStorage는 손님 브라우저 안의 서랍이라 그 손님만 봐요. 그래서 장바구니처럼 손님마다 다른 값을 둬요. Next 캐시는 Next 서버에 있어서 모든 손님이 같은 메모를 봐요. 그래서 메뉴와 공지처럼 모두에게 같은 값을 둬요. 둘 다 F5를 눌러도 남아요. 2파트 끝에서 새로고침해도 옛 가격이 남은 까닭이 이거예요.")
+W("cmp2", o, "React 12강에서 장바구니를 localStorage에 넣은 것도 적어 두기예요. 차이는 어디에 두고 누가 보느냐예요. localStorage는 손님 브라우저 안의 서랍이라 그 손님만 봐요. 그래서 장바구니처럼 손님마다 다른 값을 둬요. Next 캐시는 Next 서버에 있어서 모든 손님이 같은 메모를 봐요. 그래서 메뉴와 공지처럼 모두에게 같은 값을 둬요. 둘 다 F5를 눌러도 남아요. 2파트 끝에서 새로고침해도 옛 가격이 남은 까닭이 이거예요.")
 
 # =====================================================================================================================
 # Part 5: errors
@@ -51,7 +51,7 @@ ef = ed("final", "data/menus.ts", left=96, top=196 + e1.h + 240, w=860, fs=21, a
 o.append(at(ef.html(), rise(4)))
 o.append(ef.tint(4, ef.find('"use cache"'), 1, CACHEC, 0.35))
 o.append(tag(96, ef.top + ef.h + 36, "고치기: 맨 첫 줄에 \"use cache\";", CACHEC, 4, 26, lead=False))
-W("er1", o, "use cache를 빠뜨리고 cacheLife와 cacheTag만 적으면 메뉴 페이지에 Runtime Error 창이 떠요. cacheLife는 use cache 함수 안에서만 부를 수 있다는 메시지예요. cacheLife와 cacheTag는 적어 두는 메모에 붙이는 설정이라, 적어 두지 않는 함수에서는 붙일 곳이 없어요. 함수 맨 첫 줄에 use cache를 넣으면 고쳐져요. 오류 창 뒤의 손님 화면에는 97의 error.tsx가 떠 있어요." + PRET + OVL)
+W("er1", o, "use cache를 빠뜨리고 cacheLife와 cacheTag만 적으면 메뉴 페이지에 Runtime Error 창이 떠요. cacheLife는 use cache 함수 안에서만 부를 수 있다는 메시지예요. cacheLife와 cacheTag는 적어 두는 메모에 붙이는 설정이라, 적어 두지 않는 함수에서는 붙일 곳이 없어요. 함수 맨 첫 줄에 use cache를 넣으면 고쳐져요. 오류 창 뒤의 손님 화면에는 4강의 error.tsx가 떠 있어요." + PRET + OVL)
 
 o = [sec("er2")] + head(P5, "\"use cache\"를 다른 줄 아래에 적으면 Prettier가 괄호로 감싸요")
 src_lines = [l.replace('("use cache");', '"use cache";') for l in L("e_first", "data/menus.ts", 9, 13)]
@@ -67,7 +67,7 @@ oh2, ohh2, osc2 = ovl(1060, 196, 764, "e_first-overlay", rise(3))
 o.append(oh2)
 o.append(underline(3, 1060 + 46 * osc2, 1060 + 1000 * osc2, 196 + (MSG_Y - 193 + 84) * osc2, ERRC, 5))
 o.append(card(96, 244 + e2a.h + 78 + e2b.h + 40, 860, 150, p(f"font-size:26px;font-weight:700;line-height:1.5;color:{INK}", "아래에 있으면 지시가 아니라 그냥 글자예요<br>고치기: console.log 위, 맨 첫 줄로 올려요"), 4, ERRC))
-W("er2", o, "use cache를 console.log 아래에 적었어요. 맨 첫 줄이 아니면 지시가 아니라 아무 일도 안 하는 글자 한 줄이 돼요. 저장하면 Prettier가 이런 줄을 괄호로 감싸요. 그러면 Next가 Build Error를 띄워요. use cache 지시는 함수 몸통 맨 위에 있어야 하고 괄호로 감쌀 수 없다는 메시지예요. 괄호를 지우고 맨 첫 줄로 올리면 고쳐져요. 98에서 use client를 import 아래에 적었을 때와 같은 함정이에요. 저장 전 화면은 수강생이 친 모양을 그대로 그린 것이고, 저장 후는 Prettier가 실제로 바꾼 파일이에요." + PRET + OVL)
+W("er2", o, "use cache를 console.log 아래에 적었어요. 맨 첫 줄이 아니면 지시가 아니라 아무 일도 안 하는 글자 한 줄이 돼요. 저장하면 Prettier가 이런 줄을 괄호로 감싸요. 그러면 Next가 Build Error를 띄워요. use cache 지시는 함수 몸통 맨 위에 있어야 하고 괄호로 감쌀 수 없다는 메시지예요. 괄호를 지우고 맨 첫 줄로 올리면 고쳐져요. 5강에서 use client를 import 아래에 적었을 때와 같은 함정이에요. 저장 전 화면은 수강생이 친 모양을 그대로 그린 것이고, 저장 후는 Prettier가 실제로 바꾼 파일이에요." + PRET + OVL)
 
 o = [sec("er3")] + head(P5, "revalidateTag의 함정 둘: 다른 태그 이름, 빠진 두 번째 칸")
 o.append(p(f"position:absolute;left:96px;top:196px;font-size:30px;font-weight:900;color:{ERRC}", "태그 이름이 다르면 조용히 아무 일도 안 해요"))
@@ -178,13 +178,13 @@ for k, (ttl, sub, shot, col, cap) in enumerate(SEQ):
         o.append(arrow(x + 324, SY0 + 115, x + 346, SY0 + 115, GRAY, od, 4, 10))
 o.append(caption(830, "하루 동안은 파이썬 서버에 묻지 않아요. 고쳤을 때 한 명만 옛 공지를 봐요", 5, INK, 30))
 o.append(note(96, 890, 1728, "공지는 조금 늦어도 괜찮아서 \"max\"예요. 안 열어도 하루(days)가 지나면 저절로 새로 받아요.", SUB, 26, fade(5)))
-W("rt2", o, "실제 상황 두 번째, 공지예요. 98에서 파일로 읽던 공지를 파이썬 서버의 notice.json에서 받도록 바꾸고, Notice 컴포넌트에 use cache를 붙였어요. 공지는 자주 안 바뀌니 cacheLife는 days, 태그는 notice예요. 사장님이 공지를 고쳐도 손님은 옛 공지를 봐요. 파이썬 서버에도 묻지 않아요. notice 주소를 열면 max라서 다음 손님은 옛 공지를 바로 받고, 그동안 Next가 뒤에서 새 공지를 받아요. 그다음 손님부터 새 공지가 나와요. 공지는 한 명쯤 늦게 봐도 괜찮아서 max를 썼어요. 주소를 안 열어도 하루가 지나면 저절로 새로 받아요. 공지 글은 실제 화면에서 읽은 값이에요." + PRET + SHOT)
+W("rt2", o, "실제 상황 두 번째, 공지예요. 5강에서 파일로 읽던 공지를 파이썬 서버의 notice.json에서 받도록 바꾸고, Notice 컴포넌트에 use cache를 붙였어요. 공지는 자주 안 바뀌니 cacheLife는 days, 태그는 notice예요. 사장님이 공지를 고쳐도 손님은 옛 공지를 봐요. 파이썬 서버에도 묻지 않아요. notice 주소를 열면 max라서 다음 손님은 옛 공지를 바로 받고, 그동안 Next가 뒤에서 새 공지를 받아요. 그다음 손님부터 새 공지가 나와요. 공지는 한 명쯤 늦게 봐도 괜찮아서 max를 썼어요. 주소를 안 열어도 하루가 지나면 저절로 새로 받아요. 공지 글은 실제 화면에서 읽은 값이에요." + PRET + SHOT)
 
 o = [sec("rt3")] + head(P6, "우리 카페의 캐시 지도와 npm run build 결과")
 TM = [("데이터", "붙인 것", "바뀌면"),
       ("메뉴 (getMenus)", "\"use cache\" · hours · \"menus\"", "/api/revalidate/menus\n{ expire: 0 }"),
       ("공지 (Notice)", "\"use cache\" · days · \"notice\"", "/api/revalidate/notice\n\"max\""),
-      ("장바구니", "붙이지 않아요", "브라우저에 (91)")]
+      ("장바구니", "붙이지 않아요", "브라우저에 (React 12강)")]
 rows_ = []
 for k, row in enumerate(TM):
     hd = k == 0
@@ -203,9 +203,9 @@ o.append(box(3, 1016, btl(ix) - 16, 792, 33, CACHEC, 4, 6))
 iy = next(i for i, (_, l) in enumerate(brows) if "ƒ /api/revalidate/menus" in l)
 o.append(box(3, 1016, btl(iy) - 16, 792, 64, REVC, 4, 6))
 o.append(tag(1000, 196 + bth + 36, "/menu 1h 1d: hours의 1시간과 1일 · ƒ: 열 때마다 실행", INK, 3, 23, lead=False))
-o.append(note(1000, 196 + bth + 80, 824, "이 표를 읽는 법과 배포는 103에서 자세히 봐요.", SUB, 24, fade(3)))
+o.append(note(1000, 196 + bth + 80, 824, "이 표를 읽는 법과 배포는 10강에서 자세히 봐요.", SUB, 24, fade(3)))
 o.append(caption(720, "모든 손님에게 같고 가끔 바뀌는 데이터만 적어 두고, 바뀌는 순간에 태그로 버려요", 4, INK, 28, 96, 860))
-W("rt3", o, "지금까지 만든 우리 카페를 정리해요. 메뉴는 getMenus에 use cache, hours, menus 태그를 달고, 품절이나 가격을 바꾸면 expire 0 주소로 바로 버려요. 공지는 Notice에 use cache, days, notice 태그를 달고 max 주소로 알려요. 장바구니는 손님마다 달라서 적어 두지 않고 91처럼 브라우저에 둬요. 오른쪽은 이 프로젝트에서 실제로 npm run build를 친 결과의 Route 표예요. /menu 줄의 1h와 1d는 hours의 새로 받기 1시간, 다 버리기 1일이에요. 버리는 주소 두 개는 열 때마다 실행되는 페이지라 ƒ 표시가 붙었어요. 이 표를 읽는 법과 배포는 103에서 자세히 봐요." + TERM)
+W("rt3", o, "지금까지 만든 우리 카페를 정리해요. 메뉴는 getMenus에 use cache, hours, menus 태그를 달고, 품절이나 가격을 바꾸면 expire 0 주소로 바로 버려요. 공지는 Notice에 use cache, days, notice 태그를 달고 max 주소로 알려요. 장바구니는 손님마다 달라서 적어 두지 않고 React 12강처럼 브라우저에 둬요. 오른쪽은 이 프로젝트에서 실제로 npm run build를 친 결과의 Route 표예요. /menu 줄의 1h와 1d는 hours의 새로 받기 1시간, 다 버리기 1일이에요. 버리는 주소 두 개는 열 때마다 실행되는 페이지라 ƒ 표시가 붙었어요. 이 표를 읽는 법과 배포는 10강에서 자세히 봐요." + TERM)
 
 # =====================================================================================================================
 # wrap up
@@ -269,12 +269,12 @@ W("cheatsheet", o, "오늘 쓴 줄을 한 장에 모았어요. 왼쪽은 데이�
 
 # ---------- order and toc ----------
 PARTS = [("Lightbulb", ERRC, "왜 필요한가", "why", "big"), ("Play", CACHEC, "가장 작은 예제", "min1", "min4"), ("Search", NXS, "하나씩 보기", "p3where", "p3none"),
-         ("Clock", FETC, "99, 91과 비교", "cmp1", "cmp2"), ("Warning", RED, "오류와 함정", "er1", "er5"), ("Star", BRW, "실제 상황", "rt1", "rt3")]
+         ("Clock", FETC, "6강, React 12강과 비교", "cmp1", "cmp2"), ("Warning", RED, "오류와 함정", "er1", "er5"), ("Star", BRW, "실제 상황", "rt1", "rt3")]
 SECTIONS["intro"] = {"description": "들어가기", "start": "cover"}
 SECTIONS["p1"] = {"description": "왜 필요한가", "start": "why"}
 SECTIONS["p2"] = {"description": "가장 작은 예제", "start": "min1"}
 SECTIONS["p3"] = {"description": "하나씩 보기", "start": "p3where"}
-SECTIONS["p4"] = {"description": "99, 91과 비교", "start": "cmp1"}
+SECTIONS["p4"] = {"description": "6강, React 12강과 비교", "start": "cmp1"}
 SECTIONS["p5"] = {"description": "오류와 함정", "start": "er1"}
 SECTIONS["p6"] = {"description": "실제 상황", "start": "rt1"}
 SECTIONS["wrap"] = {"description": "정리", "start": "trouble"}
@@ -295,8 +295,8 @@ for i, (ic, c, h, a_, b_) in enumerate(PARTS):
              f'<p style="flex:1;font-size:40px;font-weight:700;color:{INK}">{e(h)}</p><p style="font-size:28px;color:{GRAY}">{rng}</p></div>')
 t.append(f'<p style="position:absolute;left:96px;top:880px;font-size:30px;color:{SUB}">{page.get("trouble", 0)}–{page.get("cheatsheet", 0)}쪽은 막힐 때, 정리, 한 장 요약이에요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
-    f.write("\n".join(t) + "\n<aside>" + e("1파트는 손님마다 3초씩 기다리는 장면과 큰 그림이에요. 2파트는 use cache 한 줄로 빨라지는 것과, 가격을 바꿔도 옛 가격이 남는 장면이에요. 3파트는 붙이는 자리, cacheLife, 실제 1분 기록, cacheTag와 revalidateTag, max와 expire 0, revalidatePath, 적어 두지 않을 데이터를 하나씩 봐요. 4파트는 99와 91에 비교하고, 5파트는 자주 나는 오류 다섯 가지예요. 6파트는 품절, 공지, 카페 캐시 지도예요. 끝에는 막힐 때 보는 표와 정리를 모았어요.") + "</aside>\n</section>\n")
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-14T08:00:00Z"}, "lists": "js", "title": "Next.js 7: 캐싱과 다시 불러오기", "order": ORDER, "sections": SECTIONS,
+    f.write("\n".join(t) + "\n<aside>" + e("1파트는 손님마다 3초씩 기다리는 장면과 큰 그림이에요. 2파트는 use cache 한 줄로 빨라지는 것과, 가격을 바꿔도 옛 가격이 남는 장면이에요. 3파트는 붙이는 자리, cacheLife, 실제 1분 기록, cacheTag와 revalidateTag, max와 expire 0, revalidatePath, 적어 두지 않을 데이터를 하나씩 봐요. 4파트는 6강과 React 12강에 비교하고, 5파트는 자주 나는 오류 다섯 가지예요. 6파트는 품절, 공지, 카페 캐시 지도예요. 끝에는 막힐 때 보는 표와 정리를 모았어요.") + "</aside>\n</section>\n")
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-14T08:00:00Z"}, "lists": "js", "title": "캐싱과 재검증", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},
         "designSystems": []}

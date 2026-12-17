@@ -5,7 +5,7 @@
     "at": "2026-12-03T06:00:00Z"
   },
   "lists": "js",
-  "title": "JS 7: JSON으로 데이터 저장하고 주고받기",
+  "title": "JSON 다루기",
   "order": [
     "cover",
     "toc",

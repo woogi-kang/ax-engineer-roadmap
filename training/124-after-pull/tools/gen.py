@@ -1,4 +1,4 @@
-"""Generates every slide of the extra deck "pull 받은 뒤 프로젝트가 안 돌아갈 때" and slides/deck.json.
+"""Generates every slide of the deck "pull 후 실행 오류 해결하기" and slides/deck.json.
 
 Story: kim pulls main in ~/practice/cafe-app (the 우리 카페 Next.js app) and npm run dev stops.
 The files the pull changed decide what to fix, in this order: package.json and package-lock.json
@@ -337,13 +337,13 @@ META_CUT = "출력은 tools/demo.sh로 실제로 실행한 결과이고, 가운�
 # cover
 # =====================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};overflow:hidden">',
-       p("position:absolute;left:128px;top:150px;font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px", "풀스택 AI/AX 엔지니어 · 124"),
-       f'<h1{SLAM(1)} style="position:absolute;left:128px;top:206px;font-size:96px;font-weight:900;line-height:1.15;color:#F6F5F1;white-space:nowrap">pull 받은 뒤<br>프로젝트가 안 돌아갈 때</h1>',
+       p("position:absolute;left:128px;top:150px;font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px", "풀스택 AI/AX 엔지니어 · 터미널과 Git 15강"),
+       f'<h1{SLAM(1)} style="position:absolute;left:128px;top:206px;font-size:96px;font-weight:900;line-height:1.15;color:#F6F5F1;white-space:nowrap">pull 후<br>실행 오류 해결하기</h1>',
        p("position:absolute;left:128px;top:460px;font-size:38px;line-height:1.4;color:#BFC6D4", "바뀐 파일을 읽고, 순서대로 맞추기")]
 cl = [("$", P, "git pull origin main"), ("o", "Fast-forward"), ("$", P, "npm run dev"), ("e", "Error: Module not found: Can't resolve 'zustand'")]
 cov.append(term(cl, 128, 600, 1000, size=28, tid="cov-term", extra="background:#262D3A", where="cover"))
 cov.append(shine(2, "cov-term"))
-W("cover", cov, "팀 프로젝트에서 git pull origin main을 받은 뒤 npm run dev가 안 될 때 보는 챕터예요. 94~103의 Next.js 수업과 06 팀 저장소 수업을 본 분이 대상이에요. 예제는 수업에서 만든 우리 카페 앱(cafe-app)을 kim, lee, park 세 사람이 같이 고치는 상황이에요. 표지 터미널은 뒤에서 하나씩 다시 나와요.", ("intro", "들어가기"))
+W("cover", cov, "팀 프로젝트에서 git pull origin main을 받은 뒤 npm run dev가 안 될 때 보는 챕터예요. Next.js 1~10강과 6강 팀 저장소 수업을 본 분이 대상이에요. 예제는 수업에서 만든 우리 카페 앱(cafe-app)을 kim, lee, park 세 사람이 같이 고치는 상황이에요. 표지 터미널은 뒤에서 하나씩 다시 나와요.", ("intro", "들어가기"))
 
 ORDER.append("toc")
 
@@ -450,7 +450,7 @@ o.append(path_svg(f"M{AX + 120},500 L{AX + 120},606", TEAL, order=3, width=5))
 o.append(lab(AX + 150, 516, "npm install이<br>목록대로 받아요", TEAL, 24, order=3, w=360))
 o.append(why("node_modules는 .gitignore에 있어서 pull로 오지 않아요. 목록만 오고, 받는 건 각자 해요.", order=3))
 o.append(progress(1))
-W("pkg-diff", o, "lee가 장바구니를 만들면서 zustand를 설치했고, 그 결과 package.json에 zustand 한 줄이 늘었어요. 109에서 npm install zustand로 넣은 바로 그 패키지예요. package.json은 받을 패키지 목록이고, 실제 파일은 node_modules 폴더에 있어요. node_modules는 95에서 본 대로 .gitignore에 들어 있어서 GitHub에 안 올라가요. 그래서 pull로는 목록만 오고, kim의 node_modules에는 zustand가 없어요. 첫 클릭에 늘어난 줄과 목록의 zustand가 같은 색으로 칠해져요. 둘째 클릭에 ls 결과로 정말 없다는 걸 확인해요. react-dom 줄은 끝에 쉼표가 붙어서 바뀐 것으로 나와요. diff 앞부분은 …로 줄였고, 출력은 tools/demo.sh로 실제로 실행한 결과예요.", ("pkg", "패키지가 늘었을 때"))
+W("pkg-diff", o, "lee가 장바구니를 만들면서 zustand를 설치했고, 그 결과 package.json에 zustand 한 줄이 늘었어요. Next.js 16강에서 npm install zustand로 넣은 바로 그 패키지예요. package.json은 받을 패키지 목록이고, 실제 파일은 node_modules 폴더에 있어요. node_modules는 Next.js 2강에서 본 대로 .gitignore에 들어 있어서 GitHub에 안 올라가요. 그래서 pull로는 목록만 오고, kim의 node_modules에는 zustand가 없어요. 첫 클릭에 늘어난 줄과 목록의 zustand가 같은 색으로 칠해져요. 둘째 클릭에 ls 결과로 정말 없다는 걸 확인해요. react-dom 줄은 끝에 쉼표가 붙어서 바뀐 것으로 나와요. diff 앞부분은 …로 줄였고, 출력은 tools/demo.sh로 실제로 실행한 결과예요.", ("pkg", "패키지가 늘었을 때"))
 
 # ---------- pkg-error ----------
 o = [sec("pkg-error")] + head(EB1, "Can't resolve 'zustand'는 그 패키지가 없다는 뜻이에요", TEAL)
@@ -557,14 +557,14 @@ GX = 1440
 xg, yg, wg, hg = span_box(GY, L, GS, 7, 0, 59)
 o.append(lab(GX, yg - 24, "pull 방식을 안 정했어요", RED, 30, order=1, w=380))
 o.append(run(2, L + 8, ty(GY, 8, GS), 1284, lh(GS)))
-o.append(lab(GX, ty(GY, 8, GS) + 8, "06의 설정을 한 번만 해요", GR, 30, order=2, w=380))
+o.append(lab(GX, ty(GY, 8, GS) + 8, "6강의 설정을 한 번만 해요", GR, 30, order=2, w=380))
 o.append(run(3, L + 8, ty(GY, 9, GS), 1284, lh(GS)))
 o.append(run_off(4))
 xc, yc, wc, hc = span_box(GY, L, GS, 11, 0, 55)
 o.append(pen_box(4, xc, yc, wc, hc, ROSE))
 o.append(lab(GX, yc - 4, "다음 장에서 풀어요", ROSE, 30, order=4))
 o.append(progress(2))
-W("lock-diverge", o, "kim과 lee가 각자 커밋한 상태에서 pull하면 git이 합치는 방법을 먼저 물어볼 수 있어요. 이 출력은 pull.rebase 설정이 없는 컴퓨터에서 나와요. 06에서 git config --global pull.rebase false를 한 번 해 두었다면 이 장면은 건너뛰어요. 새 컴퓨터나 새 계정이면 다시 나올 수 있어요. 설정 명령은 출력이 없어요. 다시 pull하면 이번에는 merge로 합치려다가 CONFLICT가 나요. kim의 dayjs와 lee의 TanStack Query가 package.json의 같은 자리에 들어갔기 때문이에요. hint 줄 일부는 …로 줄였고, 출력은 tools/demo.sh로 실제로 실행한 결과예요.", ("lock", "package-lock.json 충돌"))
+W("lock-diverge", o, "kim과 lee가 각자 커밋한 상태에서 pull하면 git이 합치는 방법을 먼저 물어볼 수 있어요. 이 출력은 pull.rebase 설정이 없는 컴퓨터에서 나와요. 6강에서 git config --global pull.rebase false를 한 번 해 두었다면 이 장면은 건너뛰어요. 새 컴퓨터나 새 계정이면 다시 나올 수 있어요. 설정 명령은 출력이 없어요. 다시 pull하면 이번에는 merge로 합치려다가 CONFLICT가 나요. kim의 dayjs와 lee의 TanStack Query가 package.json의 같은 자리에 들어갔기 때문이에요. hint 줄 일부는 …로 줄였고, 출력은 tools/demo.sh로 실제로 실행한 결과예요.", ("lock", "package-lock.json 충돌"))
 
 # ---------- lock-conflict ----------
 o = [sec("lock-conflict")] + head(EB2, "package.json과 package-lock.json이 둘 다 충돌했어요", ROSE)
@@ -581,7 +581,7 @@ jl = [("$", P, "npm run dev"), ("e", "npm error code EJSONPARSE"), ("e", "npm er
 JY = KY + theight(len(cl_), KS) + 28
 o.append(term(jl, L, JY, 1260, size=KS, tid="json-term", attrs=bi("rise", 2), where="lock-conflict"))
 o.append(lab(1400, JY + 40, "표시가 남은 package.json은<br>npm이 못 읽어요", RED, 30, order=2, w=420, at=DELAY(200)))
-W("lock-conflict", o, "둘 다 패키지를 넣으면 package.json과 package-lock.json이 같은 자리에서 충돌해요. git status의 Unmerged paths에 두 파일이 both modified로 나와요. lee가 새로 만든 components/QueryProvider.tsx는 충돌 없이 들어와서 Changes to be committed에 있어요. 이 상태로 npm run dev를 치면 npm이 package.json을 JSON으로 못 읽어서 EJSONPARSE가 나요. 충돌을 풀기 전에는 개발 서버도 못 켜요. 06에서 본 대로 git merge --abort로 pull 전으로 돌아갈 수도 있지만, 이번엔 풀어 볼게요. git status의 앞뒤 안내 줄과 EJSONPARSE의 긴 줄은 …로 줄였고, 출력은 tools/demo.sh로 실제로 실행한 결과예요.")
+W("lock-conflict", o, "둘 다 패키지를 넣으면 package.json과 package-lock.json이 같은 자리에서 충돌해요. git status의 Unmerged paths에 두 파일이 both modified로 나와요. lee가 새로 만든 components/QueryProvider.tsx는 충돌 없이 들어와서 Changes to be committed에 있어요. 이 상태로 npm run dev를 치면 npm이 package.json을 JSON으로 못 읽어서 EJSONPARSE가 나요. 충돌을 풀기 전에는 개발 서버도 못 켜요. 6강에서 본 대로 git merge --abort로 pull 전으로 돌아갈 수도 있지만, 이번엔 풀어 볼게요. git status의 앞뒤 안내 줄과 EJSONPARSE의 긴 줄은 …로 줄였고, 출력은 tools/demo.sh로 실제로 실행한 결과예요.")
 
 # ---------- lock-markers ----------
 o = [sec("lock-markers")] + head(EB2, "package.json은 읽고 고치지만, lock은 손으로 안 고쳐요", ROSE)
@@ -609,10 +609,10 @@ html_lk, hlk = editor(lk, 1000, 210, 824, "package-lock.json", size=ES2, tid="ed
 o.append(html_lk)
 o.append(f'<div{bi("rise", 3)} style="position:absolute;left:1040px;top:{210 + hlk + 24}px;width:784px;font-size:28px;font-weight:700;line-height:1.4;color:{RED}">'
          'npm이 만든 파일이에요. 패키지마다 정확한 버전과 위치가 수백 개 들어 있어서 손으로 맞추기 어려워요.</div>')
-o.append(lab(L, 210 + hpj + 30, "06에서 본 표시 그대로예요.", INK, 30, order=1, at=DELAY(300)))
+o.append(lab(L, 210 + hpj + 30, "6강에서 본 표시 그대로예요.", INK, 30, order=1, at=DELAY(300)))
 o.append(lab(L, 210 + hpj + 80, e("<<<<<<< 아래가 내 것, ======= 아래가 들어온 것이에요."), SUB, 28, order=2, w=860))
 o.append(why("lock은 npm이 package.json을 보고 만드는 결과물이라, 원본을 고친 뒤 npm이 다시 쓰게 해요.", order=3))
-W("lock-markers", o, "package.json의 충돌은 사람이 읽고 고칠 수 있지만, package-lock.json은 고치지 않고 npm이 다시 만들게 해요. 왼쪽 package.json은 06에서 본 충돌 표시와 같아요. HEAD 쪽이 kim이 넣은 dayjs, 아래쪽이 lee가 넣은 TanStack Query예요. 둘 다 필요한 패키지라서 두 줄을 다 남기면 돼요. 오른쪽 package-lock.json도 지금은 충돌이 한 곳뿐이라 쉬워 보여요. 하지만 lock에는 패키지마다 정확한 버전, 받을 주소, 검사값이 들어 있고, 손으로 맞추면 어긋나기 쉬워요. 그래서 원본인 package.json만 고치고 lock은 npm install로 다시 만들어요. 두 편집기는 tools/demo.sh로 실제로 실행한 결과에서 sed로 본 줄을 그대로 옮겼어요.")
+W("lock-markers", o, "package.json의 충돌은 사람이 읽고 고칠 수 있지만, package-lock.json은 고치지 않고 npm이 다시 만들게 해요. 왼쪽 package.json은 6강에서 본 충돌 표시와 같아요. HEAD 쪽이 kim이 넣은 dayjs, 아래쪽이 lee가 넣은 TanStack Query예요. 둘 다 필요한 패키지라서 두 줄을 다 남기면 돼요. 오른쪽 package-lock.json도 지금은 충돌이 한 곳뿐이라 쉬워 보여요. 하지만 lock에는 패키지마다 정확한 버전, 받을 주소, 검사값이 들어 있고, 손으로 맞추면 어긋나기 쉬워요. 그래서 원본인 package.json만 고치고 lock은 npm install로 다시 만들어요. 두 편집기는 tools/demo.sh로 실제로 실행한 결과에서 sed로 본 줄을 그대로 옮겼어요.")
 
 # ---------- lock-fix ----------
 o = [sec("lock-fix")] + head(EB2, "package.json은 두 줄 다 남기고, lock은 다시 만들어요", ROSE)
@@ -653,8 +653,8 @@ o.append(lab(1240, ty(FY, 1, FS) + 10, "package.json을 보고<br>kim의 dayjs�
 o.append(run(4, L + 8, ty(FY, 4, FS), 1084, lh(FS) * 6))
 o.append(lab(1240, ty(FY, 5, FS), "두 파일을 같이 올려요", INK, 28, order=4, at=DELAY(200)))
 o.append(run_off(5))
-o.append(why("restore는 07에서 배웠고, --theirs는 충돌 난 파일을 들어온 쪽 내용으로 되돌려요.", order=2))
-W("lock-fix", o, "package.json은 두 줄을 다 남기고, package-lock.json은 한쪽을 고른 뒤 npm install로 다시 만들어요. 첫 클릭에 충돌 표시 세 줄이 빠지고 두 패키지가 남아요. 줄 순서는 npm처럼 알파벳 순서로 맞췄어요. 둘째 클릭의 git restore --theirs는 07에서 배운 restore에 들어온 쪽(theirs)을 고르는 옵션을 붙인 거예요. 이 순간 lock에는 lee의 TanStack Query만 있고 kim의 dayjs는 없어요. 셋째 클릭에 npm install이 package.json을 보고 dayjs를 lock에 다시 채워요. 오른쪽 숫자는 grep -c로 lock 안의 dayjs 항목을 센 실제 값이에요. 고치기 전 편집기의 긴 해시는 앞 7자리만 적었어요. 마지막으로 두 파일을 add하고 06에서 본 fix: 형식으로 커밋한 뒤 push해요. 출력은 tools/demo.sh로 실제로 실행한 결과예요.")
+o.append(why("restore는 7강에서 배웠고, --theirs는 충돌 난 파일을 들어온 쪽 내용으로 되돌려요.", order=2))
+W("lock-fix", o, "package.json은 두 줄을 다 남기고, package-lock.json은 한쪽을 고른 뒤 npm install로 다시 만들어요. 첫 클릭에 충돌 표시 세 줄이 빠지고 두 패키지가 남아요. 줄 순서는 npm처럼 알파벳 순서로 맞췄어요. 둘째 클릭의 git restore --theirs는 7강에서 배운 restore에 들어온 쪽(theirs)을 고르는 옵션을 붙인 거예요. 이 순간 lock에는 lee의 TanStack Query만 있고 kim의 dayjs는 없어요. 셋째 클릭에 npm install이 package.json을 보고 dayjs를 lock에 다시 채워요. 오른쪽 숫자는 grep -c로 lock 안의 dayjs 항목을 센 실제 값이에요. 고치기 전 편집기의 긴 해시는 앞 7자리만 적었어요. 마지막으로 두 파일을 add하고 6강에서 본 fix: 형식으로 커밋한 뒤 push해요. 출력은 tools/demo.sh로 실제로 실행한 결과예요.")
 
 # =====================================================================
 # part 3: .env.example
@@ -682,7 +682,7 @@ o.append(f'<div{bi("rise", 3)} style="position:absolute;left:{NX_}px;top:{210 + 
          + p(f"font-size:24px;font-weight:700;color:{SUB};margin-top:6px", "내 컴퓨터에만 · 진짜 값 · git이 무시해요")
          + p(f"font-size:24px;font-weight:700;color:{RED};margin-top:18px", "아직 없어요") + '</div>')
 o.append(progress(3))
-W("env-pull", o, "pull로 .env.example이 새로 왔거나 줄이 늘었으면, 내 .env.local에도 같은 이름의 값이 있어야 해요. park이 메뉴를 메뉴 서버에서 받도록 바꾸면서 MENU_API_URL을 쓰기 시작했어요. 102에서 본 대로 진짜 값은 .env.local에 두고, GitHub에는 이름과 예시 값만 적은 .env.example을 올려요. .gitignore가 2줄 늘어난 것도 .env.example만 올라가게 하는 !.env.example 줄 때문이에요. 둘째 클릭에 ls -a 결과를 보면 .env.example은 왔지만 .env.local은 없어요. .env.local은 git이 무시해서 pull로 절대 오지 않아요. 진짜 비밀 값을 팀원에게 받는 방법은 125 비밀 값 나누기에서 다뤄요. pull 출력과 ls -a의 일부 줄은 …로 줄였고, 출력은 tools/demo.sh로 실제로 실행한 결과예요.", ("env", "환경 변수가 늘었을 때"))
+W("env-pull", o, "pull로 .env.example이 새로 왔거나 줄이 늘었으면, 내 .env.local에도 같은 이름의 값이 있어야 해요. park이 메뉴를 메뉴 서버에서 받도록 바꾸면서 MENU_API_URL을 쓰기 시작했어요. Next.js 9강에서 본 대로 진짜 값은 .env.local에 두고, GitHub에는 이름과 예시 값만 적은 .env.example을 올려요. .gitignore가 2줄 늘어난 것도 .env.example만 올라가게 하는 !.env.example 줄 때문이에요. 둘째 클릭에 ls -a 결과를 보면 .env.example은 왔지만 .env.local은 없어요. .env.local은 git이 무시해서 pull로 절대 오지 않아요. 진짜 비밀 값을 팀원에게 받는 방법은 16강(API 키와 환경 변수 관리)에서 다뤄요. pull 출력과 ls -a의 일부 줄은 …로 줄였고, 출력은 tools/demo.sh로 실제로 실행한 결과예요.", ("env", "환경 변수가 늘었을 때"))
 
 # ---------- env-error ----------
 o = [sec("env-error")] + head(EB3, "값이 없으면 주소 자리에 undefined가 그대로 들어가요", SLATE)
@@ -709,8 +709,8 @@ ex, ey = int(tx(L, len(nl[8][1]), NS)) + 28, yu + hu // 2
 o.append(path_svg(f"M{um},{uy + 12} L{um},{gy - 16} Q{um},{gy} {um + 16},{gy} L{rx - 16},{gy} Q{rx},{gy} {rx},{gy + 16} "
                   f"L{rx},{ey - 16} Q{rx},{ey} {rx - 16},{ey} L{ex},{ey}", RED_T, order=2, width=4))
 o.append(lab(1320, yu - 46, "값이 없으니<br>undefined가 됐어요", RED, 28, order=2, w=500, at=DELAY(300)))
-o.append(lab(1320, NY + 60, "102에서 본<br>바로 그 에러예요", SUB, 28, order=3, w=500))
-W("env-error", o, "환경 변수 값이 없으면 process.env.MENU_API_URL이 undefined가 되고, 그 글자가 주소 자리에 그대로 들어가요. 위 코드는 park이 올린 data/menus.ts예요. 메뉴 서버 주소 앞부분을 .env.local의 MENU_API_URL에서 읽어요. 첫 클릭에 그 자리를 짚고, 둘째 클릭에 아래 에러의 undefined/api/menus.json과 이어요. 그래서 Failed to parse URL, 주소를 읽을 수 없다는 에러가 나요. 102에서 .env.local을 만들기 전에 본 에러와 같아요. 패키지 에러처럼 개발 서버는 뜨고, 페이지를 열 때 에러가 나요. 코드의 \"use cache\" 줄은 Next.js 16.5.3 기본 설정에서 메뉴 응답을 캐시해 두라는 표시예요. 같은 에러가 되풀이되는 줄과 위치 정보 줄은 …로 줄였어요. 출력은 tools/demo.sh로 실제로 실행한 결과예요.")
+o.append(lab(1320, NY + 60, "Next.js 9강에서 본<br>바로 그 에러예요", SUB, 28, order=3, w=500))
+W("env-error", o, "환경 변수 값이 없으면 process.env.MENU_API_URL이 undefined가 되고, 그 글자가 주소 자리에 그대로 들어가요. 위 코드는 park이 올린 data/menus.ts예요. 메뉴 서버 주소 앞부분을 .env.local의 MENU_API_URL에서 읽어요. 첫 클릭에 그 자리를 짚고, 둘째 클릭에 아래 에러의 undefined/api/menus.json과 이어요. 그래서 Failed to parse URL, 주소를 읽을 수 없다는 에러가 나요. Next.js 9강에서 .env.local을 만들기 전에 본 에러와 같아요. 패키지 에러처럼 개발 서버는 뜨고, 페이지를 열 때 에러가 나요. 코드의 \"use cache\" 줄은 Next.js 16.5.3 기본 설정에서 메뉴 응답을 캐시해 두라는 표시예요. 같은 에러가 되풀이되는 줄과 위치 정보 줄은 …로 줄였어요. 출력은 tools/demo.sh로 실제로 실행한 결과예요.")
 
 # ---------- env-fix ----------
 o = [sec("env-fix")] + head(EB3, ".env.example을 복사해 값을 채우면 메뉴가 다시 나와요", SLATE)
@@ -727,7 +727,7 @@ o.append(zoom(3, L + 20, ty(ZY, 3, ZS) - 6, 520, lh(ZS) + 12, pad=120, max_scale
 o.append(zoom_off(4))
 o.append(lab(1240, ty(ZY, 3, ZS) - 30, "켤 때 읽은 파일이<br>여기 나와요", SLATE, 30, order=3, w=560))
 o.append(why("Next.js는 켤 때 .env 파일을 읽고, 개발 중에는 파일이 바뀌면 다시 읽어요.", order=4))
-W("env-fix", o, "cp .env.example .env.local로 복사한 뒤 내 값으로 채우면 돼요. 이번 값은 수업용 메뉴 서버 주소라 예시 값을 그대로 써도 돼요. 비밀번호나 키처럼 예시 값이 가짜인 경우에는 팀원에게 진짜 값을 받아 바꿔 적어요. 첫 클릭은 켜 둔 개발 서버 창이에요. Next.js 16.5.3은 .env.local이 생긴 것을 알아채고 Reload env를 찍은 뒤 다음 요청부터 200을 줬어요. 그래도 그대로라면 Ctrl+C로 끄고 다시 켜요. 다시 켜면 둘째 클릭처럼 시작 화면에 Environments: .env.local이 나와요. 이 줄이 없으면 파일 이름이나 위치가 틀린 거예요. NEXT_PUBLIC_으로 시작하는 값은 103에서 본 대로 빌드할 때 코드에 박히니, 배포한 사이트는 다시 배포해야 바뀌어요. " + META_CUT)
+W("env-fix", o, "cp .env.example .env.local로 복사한 뒤 내 값으로 채우면 돼요. 이번 값은 수업용 메뉴 서버 주소라 예시 값을 그대로 써도 돼요. 비밀번호나 키처럼 예시 값이 가짜인 경우에는 팀원에게 진짜 값을 받아 바꿔 적어요. 첫 클릭은 켜 둔 개발 서버 창이에요. Next.js 16.5.3은 .env.local이 생긴 것을 알아채고 Reload env를 찍은 뒤 다음 요청부터 200을 줬어요. 그래도 그대로라면 Ctrl+C로 끄고 다시 켜요. 다시 켜면 둘째 클릭처럼 시작 화면에 Environments: .env.local이 나와요. 이 줄이 없으면 파일 이름이나 위치가 틀린 거예요. NEXT_PUBLIC_으로 시작하는 값은 Next.js 10강에서 본 대로 빌드할 때 코드에 박히니, 배포한 사이트는 다시 배포해야 바뀌어요. " + META_CUT)
 
 # =====================================================================
 # part 4: Node version, port, cache
@@ -754,13 +754,13 @@ xe, ye, we, he = span_box(OY, L, OS, 13, 20, 47)
 o.append(lab(1260, ye - 20, "내 Node는 22,<br>팀은 26 이상", RED, 30, order=2, w=564, at=DELAY(250)))
 o.append(why("npm은 engines가 안 맞아도 경고만 하고 설치를 계속해요. 그래서 놓치기 쉬워요.", order=3))
 o.append(progress(4))
-W("node-pull", o, ".nvmrc와 package.json의 engines는 팀이 이 프로젝트에 쓰는 Node 버전을 적어 둔 곳이에요. lee가 팀 Node를 26으로 맞추자며 두 파일을 올렸어요. .nvmrc는 80에서 만든 그 파일이고, engines는 package.json 안의 버전 조건이에요. kim의 node -v는 v22.23.5라서 npm install이 EBADENGINE 경고를 보여 줘요. required가 팀의 조건, current가 내 컴퓨터예요. 경고만 나오고 설치는 끝나서 지나치기 쉬워요. 지금은 개발 서버도 떠요. 하지만 팀이 새 Node에만 있는 기능을 쓰기 시작하면 나만 다른 에러가 나요. 오른쪽 package.json은 sed로 앞 8줄을 본 결과를 옮겼고, ERESOLVE 경고 줄은 …로 줄였어요. 출력은 tools/demo.sh로 실제로 실행한 결과예요.", ("node", "Node 버전과 마지막 점검"))
+W("node-pull", o, ".nvmrc와 package.json의 engines는 팀이 이 프로젝트에 쓰는 Node 버전을 적어 둔 곳이에요. lee가 팀 Node를 26으로 맞추자며 두 파일을 올렸어요. .nvmrc는 React 1강에서 만든 그 파일이고, engines는 package.json 안의 버전 조건이에요. kim의 node -v는 v22.23.5라서 npm install이 EBADENGINE 경고를 보여 줘요. required가 팀의 조건, current가 내 컴퓨터예요. 경고만 나오고 설치는 끝나서 지나치기 쉬워요. 지금은 개발 서버도 떠요. 하지만 팀이 새 Node에만 있는 기능을 쓰기 시작하면 나만 다른 에러가 나요. 오른쪽 package.json은 sed로 앞 8줄을 본 결과를 옮겼고, ERESOLVE 경고 줄은 …로 줄였어요. 출력은 tools/demo.sh로 실제로 실행한 결과예요.", ("node", "Node 버전과 마지막 점검"))
 
 # ---------- node-fix ----------
 o = [sec("node-fix")] + head(EB4, "nvm use로 팀과 같은 Node로 바꿔요", BROWN)
 nv = [("$", P, "nvm use"), ("o", "Found '/Users/kim/practice/cafe-app/.nvmrc' with version <26>"),
       ("S", "Now using node v26.14.0 (npm v11.21.3)", "o", [("Now using node v26.14.0 (npm v11.21.3)", 1, T_OK, "ul")])]
-o.append(term(nv, L, 200, 1100, size=26, tid="nvm-term", title="Mac, Linux · 80에서 배운 nvm", where="node-fix"))
+o.append(term(nv, L, 200, 1100, size=26, tid="nvm-term", title="Mac, Linux · React 1강에서 배운 nvm", where="node-fix"))
 o.append(f'<div{SLIDE(2, 300, 0)} style="position:absolute;left:1260px;top:200px;width:564px;height:{theight(3, 26)}px;box-sizing:border-box;border:2px solid {LINE};border-radius:16px;background:{CARD};padding:26px 30px">'
          + p(f"font-size:26px;font-weight:700;color:{BROWN}", "Windows (nvm-windows)")
          + p(f"font-size:26px;color:{INK};margin-top:12px;line-height:1.45", ".nvmrc를 안 읽어서 버전을 적어요")
@@ -772,7 +772,7 @@ SY2 = 530
 o.append(term(sl2, L, SY2, 1100, size=24, tid="strict-term", attrs=bi("rise", 3), where="node-fix"))
 o.append(pen_box(4, int(tx(L, 0, 24)) - 8, ty(SY2, 4, 24) + 2, int(64 * 24 * CW) + 16, lh(24) * 2 - 4, RED))
 o.append(lab(1260, ty(SY2, 4, 24) - 10, "이때는 nvm use를<br>한 뒤 다시 설치해요", RED, 30, order=4, w=564))
-W("node-fix", o, "nvm use는 .nvmrc에 적힌 버전으로 Node를 바꿔요. 80에서 배운 명령이에요. 그 버전이 아직 없으면 nvm install을 먼저 쳐요. Windows의 nvm-windows는 .nvmrc를 읽지 않아서 nvm use 26처럼 버전을 직접 적어요. 바꾼 뒤에는 npm install을 다시 치고 개발 서버를 다시 켜요. 팀이 .npmrc에 engine-strict=true를 넣어 두었다면 버전이 안 맞을 때 npm install이 경고 대신 에러로 멈춰요. 95에서 본 You are using Node.js 18.20.8 에러도 같은 종류로, Next.js가 직접 Node 버전을 검사한 거예요. nvm use 출력은 80에서 실제로 실행한 결과를 옮기면서 폴더 경로만 cafe-app으로 바꿨어요. engine-strict 출력은 tools/demo.sh로 실제로 실행한 결과이고, 같은 내용이 한 번 더 나오는 줄은 …로 줄였어요.")
+W("node-fix", o, "nvm use는 .nvmrc에 적힌 버전으로 Node를 바꿔요. React 1강에서 배운 명령이에요. 그 버전이 아직 없으면 nvm install을 먼저 쳐요. Windows의 nvm-windows는 .nvmrc를 읽지 않아서 nvm use 26처럼 버전을 직접 적어요. 바꾼 뒤에는 npm install을 다시 치고 개발 서버를 다시 켜요. 팀이 .npmrc에 engine-strict=true를 넣어 두었다면 버전이 안 맞을 때 npm install이 경고 대신 에러로 멈춰요. Next.js 2강에서 본 You are using Node.js 18.20.8 에러도 같은 종류로, Next.js가 직접 Node 버전을 검사한 거예요. nvm use 출력은 React 1강에서 실제로 실행한 결과를 옮기면서 폴더 경로만 cafe-app으로 바꿨어요. engine-strict 출력은 tools/demo.sh로 실제로 실행한 결과이고, 같은 내용이 한 번 더 나오는 줄은 …로 줄였어요.")
 
 # ---------- port ----------
 o = [sec("port")] + head(EB4, "포트 3000이 쓰이는 중이면 주소가 바뀌거나 시작이 안 돼요", BROWN)
@@ -789,7 +789,7 @@ o.append(lab(L, AY - 44, "같은 프로젝트를 다른 터미널에서 또 켠 
 o.append(term(al, L, AY, 1300, size=24, tid="again-term", attrs=bi("rise", 2), where="port"))
 o.append(lab(1440, AY + 30, "이미 켜 둔 터미널을<br>찾아서 꺼요", RED, 30, order=3, w=384))
 o.append(keys(3, 1440, AY + 150, "Ctrl+C"))
-W("port", o, "3000번 포트를 이미 누가 쓰고 있으면 Next.js는 다른 포트로 뜨거나, 같은 프로젝트라면 아예 시작하지 않아요. 위는 다른 프로그램이 3000을 쓰는 경우예요. Next.js가 알아서 3001로 뜨니 브라우저 주소도 3001로 바꿔요. 아래는 같은 cafe-app을 다른 터미널에서 이미 켜 둔 경우예요. 95에서도 본 Another next dev server is already running이 나오고, 켜져 있는 주소와 PID를 알려 줘요. 그 터미널을 찾아 Ctrl+C로 끄거나, 그냥 그 주소로 들어가요. 터미널을 못 찾겠으면 안내대로 kill 뒤에 PID를 적어요. 포트를 직접 정하려면 npm run dev -- -p 3001처럼 -p를 붙여요. 아래 출력은 처음에 3000 대신 3002로 시작하려던 줄을 …로 줄였어요. 출력은 tools/demo.sh로 실제로 실행한 결과예요.")
+W("port", o, "3000번 포트를 이미 누가 쓰고 있으면 Next.js는 다른 포트로 뜨거나, 같은 프로젝트라면 아예 시작하지 않아요. 위는 다른 프로그램이 3000을 쓰는 경우예요. Next.js가 알아서 3001로 뜨니 브라우저 주소도 3001로 바꿔요. 아래는 같은 cafe-app을 다른 터미널에서 이미 켜 둔 경우예요. Next.js 2강에서도 본 Another next dev server is already running이 나오고, 켜져 있는 주소와 PID를 알려 줘요. 그 터미널을 찾아 Ctrl+C로 끄거나, 그냥 그 주소로 들어가요. 터미널을 못 찾겠으면 안내대로 kill 뒤에 PID를 적어요. 포트를 직접 정하려면 npm run dev -- -p 3001처럼 -p를 붙여요. 아래 출력은 처음에 3000 대신 3002로 시작하려던 줄을 …로 줄였어요. 출력은 tools/demo.sh로 실제로 실행한 결과예요.")
 
 # ---------- cache ----------
 o = [sec("cache")] + head(EB4, ".next 지우기는 앞의 네 가지를 다 본 뒤에 해요", BROWN)
@@ -810,7 +810,7 @@ stk.append('</div>')
 o.append("".join(stk))
 o.append(lab(CKX, 560, "다 했는데도 이상하면<br>그때 .next를 지워요", BROWN, 30, order=3, w=564))
 o.append(why(".next는 Next.js가 만든 캐시라 지워도 다시 생기지만, 원인을 가리기 쉬워 맨 끝에 해요.", order=3))
-W("cache", o, ".next 폴더는 Next.js가 개발 서버를 켤 때 만드는 결과물과 캐시라서 지워도 다시 생겨요. 실제로 62M이던 .next를 지우고 다시 켜니 67M로 새로 만들어졌어요. 그래서 마음 편히 지울 수 있지만, 앞의 네 가지를 건너뛰고 이것부터 하면 진짜 원인을 못 찾아요. 패키지가 없는 문제나 .env.local이 없는 문제는 .next를 지워도 그대로예요. .next 지우기는 pull 뒤 화면이 예전 모습으로 남거나 이상한 빌드 에러가 계속될 때 마지막으로 해요. 개발 서버를 끈 뒤에 지워요. 01에서 본 대로 rm -rf는 묻지 않고 지우니 이름을 정확히 적어요. Windows Git Bash에서도 같은 명령을 써요. " + META_CUT)
+W("cache", o, ".next 폴더는 Next.js가 개발 서버를 켤 때 만드는 결과물과 캐시라서 지워도 다시 생겨요. 실제로 62M이던 .next를 지우고 다시 켜니 67M로 새로 만들어졌어요. 그래서 마음 편히 지울 수 있지만, 앞의 네 가지를 건너뛰고 이것부터 하면 진짜 원인을 못 찾아요. 패키지가 없는 문제나 .env.local이 없는 문제는 .next를 지워도 그대로예요. .next 지우기는 pull 뒤 화면이 예전 모습으로 남거나 이상한 빌드 에러가 계속될 때 마지막으로 해요. 개발 서버를 끈 뒤에 지워요. 1강에서 본 대로 rm -rf는 묻지 않고 지우니 이름을 정확히 적어요. Windows Git Bash에서도 같은 명령을 써요. " + META_CUT)
 
 # =====================================================================
 # wrap: real situations
@@ -862,8 +862,8 @@ for i, (t, c, items) in enumerate(cols2):
     for s_, is_code in items:
         if is_code and tw(s_, 22) * 1.08 + 24 > 560:
             WARN.append(f"case-mine: code too wide {s_}")
-o.append(lab(L, 880, ".env.local은 git이 무시해서 add 해도 안 올라가요. 값은 125 비밀 값 나누기의 방법으로 전해요.", SUB, 28, order=3, w=1728))
-W("case-mine", o, "반대로 내가 패키지, 환경 변수, Node 버전을 바꿨다면 팀원이 오늘 자료처럼 막히지 않게 같이 올려요. 패키지는 npm install 패키지이름으로 넣으면 package.json과 lock이 같이 바뀌고, 두 파일을 같이 커밋해요. 환경 변수는 .env.local에만 적으면 나만 돼요. .env.example에 이름과 예시 값을 더해 올리고, PR 설명에 새 이름을 적어요. 진짜 값은 채팅방에 붙여 넣지 말고 125 비밀 값 나누기에서 본 방법으로 전해요. Node 버전을 올렸다면 .nvmrc와 engines를 같이 맞춰요. 커밋 메시지는 06에서 본 대로 feat:이나 chore: 같은 형식을 써요.")
+o.append(lab(L, 880, ".env.local은 git이 무시해서 add 해도 안 올라가요. 값은 16강(API 키와 환경 변수 관리)의 방법으로 전해요.", SUB, 28, order=3, w=1728))
+W("case-mine", o, "반대로 내가 패키지, 환경 변수, Node 버전을 바꿨다면 팀원이 오늘 자료처럼 막히지 않게 같이 올려요. 패키지는 npm install 패키지이름으로 넣으면 package.json과 lock이 같이 바뀌고, 두 파일을 같이 커밋해요. 환경 변수는 .env.local에만 적으면 나만 돼요. .env.example에 이름과 예시 값을 더해 올리고, PR 설명에 새 이름을 적어요. 진짜 값은 채팅방에 붙여 넣지 말고 16강(API 키와 환경 변수 관리)에서 본 방법으로 전해요. Node 버전을 올렸다면 .nvmrc와 engines를 같이 맞춰요. 커밋 메시지는 6강에서 본 대로 feat:이나 chore: 같은 형식을 써요.")
 
 # ---------- trouble ----------
 o = [sec("trouble")] + head("정리", "pull 뒤에 막히면 위에서부터 맞는 줄을 찾아요", INK)
@@ -932,7 +932,7 @@ t.append(lab(L, 920, f"{page['why']}–{page['read-pull']}쪽은 들어가기, {
 with open(os.path.join(OUT, "toc.html"), "w") as f:
     f.write("\n".join(t) + f"\n<aside>{e('팀 협업 실전 묶음이라 필요한 파트부터 골라 봐도 돼요. 처음이라면 들어가기의 큰 그림만 보고, 막혔을 때 해당 파트로 바로 가도 돼요. 파트 순서가 곧 막혔을 때 보는 순서예요. 패키지, lock 충돌, 환경 변수, Node 버전과 캐시 순서로 가요.')}</aside>\n</section>\n")
 
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-17T09:00:00Z"}, "lists": "css", "title": "pull 받은 뒤 프로젝트가 안 돌아갈 때", "order": ORDER,
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-17T09:00:00Z"}, "lists": "css", "title": "pull 후 실행 오류 해결하기", "order": ORDER,
         "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},

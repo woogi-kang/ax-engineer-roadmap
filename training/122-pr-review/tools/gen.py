@@ -1,4 +1,4 @@
-"""Generates every slide of the extra deck "PR 리뷰하고 합치기" and slides/deck.json.
+"""Generates every slide of the deck "코드 리뷰와 PR 병합" and slides/deck.json.
 
 Story: in 11 kim merged a PR with no review. Here park's PR goes into main the same way and brings a
 broken link (prak.md), so lee has to fix main afterwards. Then the same team does it with a review:
@@ -411,8 +411,8 @@ def comment_box(x, y, w, head_, body_lines, buttons, bid="cbox", attrs="", body_
 
 # ---------- cover ----------
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px;overflow:hidden">',
-       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 122</p>',
-       f'<h1{SLAM(1)} style="font-size:104px;font-weight:900;line-height:1.15;color:#F6F5F1">PR 리뷰하고<br>합치기</h1>',
+       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 터미널과 Git 13강</p>',
+       f'<h1{SLAM(1)} style="font-size:104px;font-weight:900;line-height:1.15;color:#F6F5F1">코드 리뷰와<br>PR 병합</h1>',
        '<p style="font-size:40px;line-height:1.45;color:#BFC6D4">합치기 전에 한 사람이 더 봐요.<br>댓글, 제안, 승인, 그리고 merge</p>']
 CV = Term([("$", P_TI, "gh pr review 4 --approve"), ("g", run_out("gh pr review 4 --approve")[0]), ("$", P_TI, "gh pr merge 4 --merge"), ("g", run_out("gh pr merge 4 --merge")[0])],
           860, 330, size=24, tid="cov-term")
@@ -421,7 +421,7 @@ cov.append(CV.html().replace(f"background:{T_BG}", "background:#262D3A", 1))
 cov.append(who_pill(860, 270, "lee", "lee가 승인"))
 cov.append(who_pill(1030, 270, "kim", "kim이 merge"))
 cov.append(shine(2, "cov-term"))
-W("cover", cov, "PR을 합치기 전에 다른 사람이 한 번 읽고 승인하는 흐름을 다루는 챕터예요. 06에서 팀 레포를 만들고 11에서 gh pr merge 2 --merge로 리뷰 없이 바로 합쳤어요. 이번에는 그 사이에 리뷰를 끼워요. 레포는 06의 kim/team-intro, PR을 여는 사람은 kim, 리뷰하는 사람은 lee예요. 오른쪽 터미널 두 줄이 이번 자료의 끝 장면이에요. 터미널 출력은 tools/demo.sh로 실제 gh 2.89.0과 git 2.43을 연습용 GitHub(tools/mock_github.py)에 붙여 실행한 결과예요.", ("intro", "들어가기"))
+W("cover", cov, "PR을 합치기 전에 다른 사람이 한 번 읽고 승인하는 흐름을 다루는 챕터예요. 6강에서 팀 레포를 만들고 11강에서 gh pr merge 2 --merge로 리뷰 없이 바로 합쳤어요. 이번에는 그 사이에 리뷰를 끼워요. 레포는 6강의 kim/team-intro, PR을 여는 사람은 kim, 리뷰하는 사람은 lee예요. 오른쪽 터미널 두 줄이 이번 자료의 끝 장면이에요. 터미널 출력은 tools/demo.sh로 실제 gh 2.89.0과 git 2.43을 연습용 GitHub(tools/mock_github.py)에 붙여 실행한 결과예요.", ("intro", "들어가기"))
 
 ORDER.append("toc")   # written last, after page numbers are known
 
@@ -445,7 +445,7 @@ S.band(1, order=3, color="rgba(255,156,148,.16)")
 o.append(S.html())
 o.append(who_pill(900, 592, "lee", "lee가 main에서 고친 커밋", order=3))
 o.append(caption("PR을 연 park도, 합친 kim도 README를 다시 읽지 않았어요.", 930, order=4, w=840))
-W("why", o, "리뷰 없이 합치면 작은 실수가 그대로 main에 들어가요. park이 README에 팀원 링크를 달면서 park.md를 prak.md로 잘못 적었어요. kim은 11에서처럼 gh pr merge 3 --merge로 바로 합쳤고, git pull 뒤 grep으로 찾아보니 링크가 틀려 있어요. GitHub에서 이 링크를 누르면 없는 파일이라 열리지 않아요. 결국 lee가 main에서 fix 커밋을 하나 더 만들었어요. 학생들에게 물어보세요. 합치기 전에 누가 무엇을 봤으면 막을 수 있었을까요? 터미널 출력은 tools/demo.sh에서 실제로 실행한 결과예요. git pull 출력은 …로 줄였어요.")
+W("why", o, "리뷰 없이 합치면 작은 실수가 그대로 main에 들어가요. park이 README에 팀원 링크를 달면서 park.md를 prak.md로 잘못 적었어요. kim은 11강에서처럼 gh pr merge 3 --merge로 바로 합쳤고, git pull 뒤 grep으로 찾아보니 링크가 틀려 있어요. GitHub에서 이 링크를 누르면 없는 파일이라 열리지 않아요. 결국 lee가 main에서 fix 커밋을 하나 더 만들었어요. 학생들에게 물어보세요. 합치기 전에 누가 무엇을 봤으면 막을 수 있었을까요? 터미널 출력은 tools/demo.sh에서 실제로 실행한 결과예요. git pull 출력은 …로 줄였어요.")
 
 # ---------- map: the review loop ----------
 o = [sec("map")] + head("들어가기", "리뷰가 끼면 PR은 이렇게 한 바퀴 돌아요", INK)
@@ -474,8 +474,8 @@ o.append(path_svg(f"M{1545},{480} L{1545},{636}", GR, width=5, order=2, pid="mv-
 o.append(lab(1570, 528, "Approve 뒤", GR, 26, order=2))
 o.append(f'<div{PATH(2, "mv-ok", 1100)} style="position:absolute;left:{1376 - 15}px;top:{405 - 15}px;width:30px;height:30px;border-radius:50%;background:{GR};border:5px solid #FFFFFF;box-shadow:0 4px 12px rgba(29,35,48,.3)"></div>')
 o.append(f'<div{PATH(1, "mv-fix", 900)} style="position:absolute;left:{1135 - 15}px;top:{636 - 15}px;width:30px;height:30px;border-radius:50%;background:{RED};border:5px solid #FFFFFF;box-shadow:0 4px 12px rgba(29,35,48,.3)"></div>')
-o.append(lab(L, 860, "고칠 게 있으면 빨간 고리를 한 번 더 돌아요. 11에서는 첫 칸에서 바로 합치기로 갔어요.", SUB, 30, w=1500))
-W("map", o, "리뷰가 끼면 PR은 열기, 리뷰어 지정, 리뷰, 승인, 합치기 순서로 가요. 고칠 게 있으면 lee가 Request changes를 누르고, kim은 같은 이름표에 커밋을 더 올린 뒤 다시 리뷰를 요청해요. 이 빨간 고리는 고칠 게 없어질 때까지 몇 번이든 돌 수 있어요. 파란 칸은 kim, 초록 칸은 lee가 하는 일이에요. 11에서는 PR 열기 다음에 바로 합치기였다는 것을 짚어 주세요. 이 자료의 1~3파트가 이 그림의 칸 순서와 같아요.")
+o.append(lab(L, 860, "고칠 게 있으면 빨간 고리를 한 번 더 돌아요. 11강에서는 첫 칸에서 바로 합치기로 갔어요.", SUB, 30, w=1500))
+W("map", o, "리뷰가 끼면 PR은 열기, 리뷰어 지정, 리뷰, 승인, 합치기 순서로 가요. 고칠 게 있으면 lee가 Request changes를 누르고, kim은 같은 이름표에 커밋을 더 올린 뒤 다시 리뷰를 요청해요. 이 빨간 고리는 고칠 게 없어질 때까지 몇 번이든 돌 수 있어요. 파란 칸은 kim, 초록 칸은 lee가 하는 일이에요. 11강에서는 PR 열기 다음에 바로 합치기였다는 것을 짚어 주세요. 이 자료의 1~3파트가 이 그림의 칸 순서와 같아요.")
 
 # ---------- part 1: ask for a review ----------
 EB1 = "1. 리뷰 요청하기"
@@ -495,7 +495,7 @@ o.append(T.lspot(2, 10))
 o += tag(T, 10, "lee에게 요청이 갔어요", GR, order=2)
 wb, wy = whybox(["--reviewer는 PR을 열면서 리뷰어를 지정해요.", "lee의 gh pr status와 GitHub 알림에 이 PR이 떠요."], order=3)
 o.append(wb)
-W("pr-open", o, "PR을 만들 때 --reviewer lee를 붙이면 lee에게 리뷰 요청이 같이 가요. 브랜치(이름표)를 먼저 push하고 PR을 여는 순서는 11과 같아요. gh pr view 4의 Reviewers 줄에 lee (Requested)가 보여요. 아직 아무 의견도 없다는 뜻이에요. 왜 사람을 지정할까요? 지정하지 않으면 누가 봐야 하는지 아무도 몰라서 결국 아무도 안 봐요. 리뷰어는 이 레포에 쓰기 권한이 있는 협업자(06에서 초대)여야 해요. 화면 폭 때문에 gh pr create는 역슬래시(\\)로 세 줄에 나눠 적었어요. 한 줄로 쳐도 같아요. 출력은 tools/demo.sh에서 실제로 실행한 결과이고 push 출력과 gh pr view 가운데 줄은 …로 줄였어요.", ("ask", "1. 리뷰 요청하기"))
+W("pr-open", o, "PR을 만들 때 --reviewer lee를 붙이면 lee에게 리뷰 요청이 같이 가요. 브랜치(이름표)를 먼저 push하고 PR을 여는 순서는 11강과 같아요. gh pr view 4의 Reviewers 줄에 lee (Requested)가 보여요. 아직 아무 의견도 없다는 뜻이에요. 왜 사람을 지정할까요? 지정하지 않으면 누가 봐야 하는지 아무도 몰라서 결국 아무도 안 봐요. 리뷰어는 이 레포에 쓰기 권한이 있는 협업자(6강에서 초대)여야 해요. 화면 폭 때문에 gh pr create는 역슬래시(\\)로 세 줄에 나눠 적었어요. 한 줄로 쳐도 같아요. 출력은 tools/demo.sh에서 실제로 실행한 결과이고 push 출력과 gh pr view 가운데 줄은 …로 줄였어요.", ("ask", "1. 리뷰 요청하기"))
 
 # reviewers on the web + what lee sees
 o = [sec("reviewers")] + head(EB1, "웹에서는 오른쪽 Reviewers 칸에서 골라요", KIM)
@@ -656,7 +656,7 @@ o += tag(T, 12, "kim에게 알림", RED, order=4)
 o.append(run_off(5))
 wb, wy = whybox(["gh pr checkout 4는 PR의 이름표를 내 컴퓨터로 받아 옮겨 가요.", "눈으로만 읽지 않고 내 컴퓨터에서 직접 열어 보고 돌려 봐요."], order=5)
 o.append(wb)
-W("gh-review", o, "lee는 웹 대신 터미널로도 리뷰할 수 있어요. gh pr checkout 4는 PR #4의 이름표(feature/meeting-rules)를 받아 와서 그리로 옮겨 가요. 06의 git fetch로 받아 오고 03의 git checkout으로 옮겨 가는 일을 한 번에 해요. git branch로 지금 이름표를 보고, 파일을 열거나 프로그램을 직접 돌려 봐요. 코드라면 이 단계에서 실행해 보는 게 리뷰의 절반이에요. 리뷰 결과는 gh pr review로 보내요. --request-changes(-r), --approve(-a), --comment(-c) 중 하나를 고르고 -b로 남길 말을 적어요. 줄마다 다는 댓글과 제안은 gh에 없어서 웹에서 달아요. 출력은 tools/demo.sh에서 lee 계정으로 실제로 실행한 결과예요. tail은 실제로는 -4로 쳤고 빈 줄 하나를 뺐어요. checkout 출력은 …로 줄였어요.")
+W("gh-review", o, "lee는 웹 대신 터미널로도 리뷰할 수 있어요. gh pr checkout 4는 PR #4의 이름표(feature/meeting-rules)를 받아 와서 그리로 옮겨 가요. 6강의 git fetch로 받아 오고 3강의 git checkout으로 옮겨 가는 일을 한 번에 해요. git branch로 지금 이름표를 보고, 파일을 열거나 프로그램을 직접 돌려 봐요. 코드라면 이 단계에서 실행해 보는 게 리뷰의 절반이에요. 리뷰 결과는 gh pr review로 보내요. --request-changes(-r), --approve(-a), --comment(-c) 중 하나를 고르고 -b로 남길 말을 적어요. 줄마다 다는 댓글과 제안은 gh에 없어서 웹에서 달아요. 출력은 tools/demo.sh에서 lee 계정으로 실제로 실행한 결과예요. tail은 실제로는 -4로 쳤고 빈 줄 하나를 뺐어요. checkout 출력은 …로 줄였어요.")
 
 # ---------- part 3: apply and merge ----------
 EB3 = "3. 반영하고 합치기"
@@ -732,7 +732,7 @@ for i, (h_, m_, who) in enumerate([(LOGS[2][:7], "docs: 모임 규칙 추가", "
 o.append(browser(1060, 610, 764, 420, "github.com/kim/team-intro/pull/4/commits", "".join(inner), "page", attrs=SLIDE(3, 60, 0), shadow=SH_SAT))
 wb, wy = whybox(["PR은 '이 이름표를 main에 합쳐 달라'는 요청이에요.", "이름표가 앞으로 가면 PR도 같이 가요."], order=4)
 o.append(wb)
-W("push-update", o, "lee가 댓글로 남긴 장소 한 줄은 kim이 직접 고쳐서 같은 이름표에 push해요. 03에서 배운 이름표(브랜치)는 커밋을 올릴 때마다 앞으로 가고, PR은 그 이름표를 가리키니 새 커밋이 PR에 저절로 붙어요. 새 PR을 만들 필요가 없어요. 학생들이 자주 묻는 질문이에요. 고친 걸 PR로 또 올려야 하나요? 아니요, 같은 이름표에 push하면 돼요. 오른쪽 Commits 탭에 커밋 세 개가 쌓였어요. 첫째는 kim, 둘째는 웹에서 받아들인 제안, 셋째가 방금 push한 커밋이에요. 터미널 출력은 tools/demo.sh에서 실제로 실행한 결과이고 push 출력 가운데는 …로 줄였어요. 데모에서는 add와 commit을 &&로 이어 한 번에 쳤어요. Commits 탭은 실제 화면을 단순하게 다시 그린 그림이에요.")
+W("push-update", o, "lee가 댓글로 남긴 장소 한 줄은 kim이 직접 고쳐서 같은 이름표에 push해요. 3강에서 배운 이름표(브랜치)는 커밋을 올릴 때마다 앞으로 가고, PR은 그 이름표를 가리키니 새 커밋이 PR에 저절로 붙어요. 새 PR을 만들 필요가 없어요. 학생들이 자주 묻는 질문이에요. 고친 걸 PR로 또 올려야 하나요? 아니요, 같은 이름표에 push하면 돼요. 오른쪽 Commits 탭에 커밋 세 개가 쌓였어요. 첫째는 kim, 둘째는 웹에서 받아들인 제안, 셋째가 방금 push한 커밋이에요. 터미널 출력은 tools/demo.sh에서 실제로 실행한 결과이고 push 출력 가운데는 …로 줄였어요. 데모에서는 add와 commit을 &&로 이어 한 번에 쳤어요. Commits 탭은 실제 화면을 단순하게 다시 그린 그림이에요.")
 
 # re-request + resolve
 o = [sec("rerequest")] + head(EB3, "고쳤으면 대화를 닫고 다시 리뷰를 요청해요", KIM)
@@ -785,7 +785,7 @@ o.append(lab(L, S.y + S.h + 36, "승인은 이 커밋들까지 봤다는 표시�
 W("approve", o, "lee는 바뀐 커밋을 받아 다시 확인하고 gh pr review 4 --approve로 승인해요. 웹이라면 Review changes에서 Approve를 고르면 돼요. kim이 gh pr view 4를 다시 치면 Reviewers 줄이 Changes requested에서 Approved로 바뀌어 있어요. 승인 뒤에 kim이 커밋을 더 올리면 어떻게 될까요? 보호 규칙에서 오래된 승인을 지우는 설정을 켜면 다시 승인을 받아야 해요(GitHub 문서의 stale review). 출력은 tools/demo.sh에서 실제로 실행한 결과예요. 마지막 장면의 Changes requested는 앞 장 kim-read의 실제 출력이고, 바뀐 글자 Approved는 이 장의 실제 출력이에요. pull 출력은 …로 줄였어요.")
 
 # merge
-o = [sec("merge")] + head(EB3, "승인을 받으면 11처럼 gh pr merge로 합쳐요", KIM)
+o = [sec("merge")] + head(EB3, "승인을 받으면 11강처럼 gh pr merge로 합쳐요", KIM)
 MG = run_out("gh pr merge 4 --merge")
 LG5 = run_out("git log --oneline -5", "kim")
 T = Term([("$", P_TI, "gh pr merge 4 --merge"), ("g", MG[0]), ("$", P_TI, "git checkout main"), ("$", P_TI, "git pull origin main"), ("d", "…"),
@@ -798,8 +798,8 @@ o.append(run_off(3))
 o.append(T.lspot(3, 7, 9, bar=GR))
 o += tag(T, 9, "lee가 본 커밋들", GR, order=3)
 o.append(lspot_off(4))
-o.append(lab(L, T.y + T.h + 40, "11과 명령은 같아요. 다른 건 합치기 전에 한 사람이 더 봤다는 것뿐이에요.", INK, 30, w=1600, order=4))
-W("merge", o, "승인을 받으면 합치는 명령은 11과 같아요. gh pr merge 4 --merge로 합치고, main으로 돌아와 git pull origin main으로 받아요. git log에 Merge pull request #4 아래로 kim의 커밋, lee의 제안을 받아들인 커밋, 장소 커밋이 보여요. 리뷰가 낀 PR도 합치는 방법(merge, squash, rebase)은 08에서 본 것과 같아요. 합친 뒤 이름표 정리는 03에서 본 git branch -d로 해요. 출력은 tools/demo.sh에서 실제로 실행한 결과이고 pull 출력은 …로 줄였어요.")
+o.append(lab(L, T.y + T.h + 40, "11강과 명령은 같아요. 다른 건 합치기 전에 한 사람이 더 봤다는 것뿐이에요.", INK, 30, w=1600, order=4))
+W("merge", o, "승인을 받으면 합치는 명령은 11강과 같아요. gh pr merge 4 --merge로 합치고, main으로 돌아와 git pull origin main으로 받아요. git log에 Merge pull request #4 아래로 kim의 커밋, lee의 제안을 받아들인 커밋, 장소 커밋이 보여요. 리뷰가 낀 PR도 합치는 방법(merge, squash, rebase)은 8강에서 본 것과 같아요. 합친 뒤 이름표 정리는 3강에서 본 git branch -d로 해요. 출력은 tools/demo.sh에서 실제로 실행한 결과이고 pull 출력은 …로 줄였어요.")
 
 # ---------- part 4: traps and rules ----------
 EB4 = "4. 함정과 규칙"
@@ -822,7 +822,7 @@ o.append(T.lspot(2, 7, 9, bar=GR))
 o += tag(T, 9, "웹 커밋을 받아 합쳐요", GR, order=2)
 o.append(lspot_off(3))
 o.append(lab(L, T.y + T.h + 36, "받아 온 뒤에 다시 push해요. 웹에서 무언가 눌렀다면 터미널로 돌아와 pull부터 해요.", INK, 30, w=1600, order=3))
-W("trap-push", o, "웹에서 Commit suggestion을 누른 뒤 pull 없이 push하면 거절돼요. GitHub의 PR 이름표에는 웹에서 만든 커밋이 있는데 kim의 컴퓨터에는 없어서예요. 메시지의 fetch first가 먼저 받아 오라는 뜻이에요. 06에서 본 main의 push 거절과 같은 이유예요. git pull origin feature/meeting-rules로 받아 오면 서로 다른 줄을 고쳤으니 자동으로 합쳐져요. 이때 06처럼 vim이 열리면 Esc, :wq, Enter로 닫아요. 그다음 다시 push하면 돼요. 순서를 바꿔 앞 장처럼 pull부터 했으면 합치기 커밋 없이 깔끔하게 이어져요. 출력은 tools/demo.sh에서 kim 폴더를 복사한 곳에서 실제로 실행한 결과예요. 편집기는 데모에서 GIT_MERGE_AUTOEDIT=no로 건너뛰었어요. push 힌트 줄과 pull 출력 가운데는 …로 줄였어요.", ("traps", "4. 함정과 규칙"))
+W("trap-push", o, "웹에서 Commit suggestion을 누른 뒤 pull 없이 push하면 거절돼요. GitHub의 PR 이름표에는 웹에서 만든 커밋이 있는데 kim의 컴퓨터에는 없어서예요. 메시지의 fetch first가 먼저 받아 오라는 뜻이에요. 6강에서 본 main의 push 거절과 같은 이유예요. git pull origin feature/meeting-rules로 받아 오면 서로 다른 줄을 고쳤으니 자동으로 합쳐져요. 이때 6강처럼 vim이 열리면 Esc, :wq, Enter로 닫아요. 그다음 다시 push하면 돼요. 순서를 바꿔 앞 장처럼 pull부터 했으면 합치기 커밋 없이 깔끔하게 이어져요. 출력은 tools/demo.sh에서 kim 폴더를 복사한 곳에서 실제로 실행한 결과예요. 편집기는 데모에서 GIT_MERGE_AUTOEDIT=no로 건너뛰었어요. push 힌트 줄과 pull 출력 가운데는 …로 줄였어요.", ("traps", "4. 함정과 규칙"))
 
 # protected main: merge blocked until approved
 o = [sec("protect")] + head(EB4, "main에 승인 1개 규칙이 켜져 있으면 승인 전엔 합칠 수 없어요", RED)
@@ -856,8 +856,8 @@ o.append(who_pill(S.x + S.w + 16, 790, "lee", "lee가 승인", order=4))
 S2 = Term([("$", P_TI, "gh pr merge 5 --merge"), ("g", MG5[0])], 700, 892, size=20, tid="t-mg5", shadow=SH_SAT, attrs=SLIDE(4, 0, 60) + DELAY(250), bar=False)
 o.append(S2.html())
 o.append(who_pill(S2.x + S2.w + 16, 912, "kim", "그다음 kim이 합치기", order=4))
-o.append(lab(L, 800, "규칙을 켜는 법은<br>121 '팀 레포 첫 세팅'에서 봐요.", SUB, 28, w=580))
-W("protect", o, "main에 '합치기 전에 승인 1개' 규칙이 켜져 있으면 승인 전에는 합칠 수 없어요. gh pr merge가 the base branch policy prohibits the merge로 멈추고, gh pr status에는 Review required가 보여요. 웹에서는 PR 아래 합치기 칸이 막히고 무엇이 모자란지 알려 줘요. lee가 승인하면 같은 명령이 바로 돼요. 이 규칙은 리뷰를 잊지 않게 해 주는 안전장치예요. 레포를 만든 사람(관리자)은 기본으로 이 규칙을 건너뛸 수 있고, gh도 --admin을 안내해요. 하지만 그러면 규칙을 켠 의미가 없어요. GitHub Free에서는 공개 레포에서만 이 규칙을 쓸 수 있어요. 규칙을 켜는 화면은 121 '팀 레포 첫 세팅'에서 다뤄요. 웹 합치기 칸의 정확한 문구는 GitHub 문서에서 확인하지 못해서 그리지 않았어요. 출력은 tools/demo.sh에서 연습용 GitHub에 규칙을 켠 상태로 실제로 실행한 결과예요. 긴 줄은 화면 폭 때문에 둘로 나눴고, --auto 안내 줄과 gh pr status 앞부분은 …로 줄였어요.")
+o.append(lab(L, 800, "규칙을 켜는 법은<br>12강 '팀 저장소 처음 설정하기'에서 봐요.", SUB, 28, w=580))
+W("protect", o, "main에 '합치기 전에 승인 1개' 규칙이 켜져 있으면 승인 전에는 합칠 수 없어요. gh pr merge가 the base branch policy prohibits the merge로 멈추고, gh pr status에는 Review required가 보여요. 웹에서는 PR 아래 합치기 칸이 막히고 무엇이 모자란지 알려 줘요. lee가 승인하면 같은 명령이 바로 돼요. 이 규칙은 리뷰를 잊지 않게 해 주는 안전장치예요. 레포를 만든 사람(관리자)은 기본으로 이 규칙을 건너뛸 수 있고, gh도 --admin을 안내해요. 하지만 그러면 규칙을 켠 의미가 없어요. GitHub Free에서는 공개 레포에서만 이 규칙을 쓸 수 있어요. 규칙을 켜는 화면은 12강 '팀 저장소 처음 설정하기'에서 다뤄요. 웹 합치기 칸의 정확한 문구는 GitHub 문서에서 확인하지 못해서 그리지 않았어요. 출력은 tools/demo.sh에서 연습용 GitHub에 규칙을 켠 상태로 실제로 실행한 결과예요. 긴 줄은 화면 폭 때문에 둘로 나눴고, --auto 안내 줄과 gh pr status 앞부분은 …로 줄였어요.")
 
 # draft PR
 o = [sec("draft")] + head(EB4, "아직 덜 됐으면 초안(Draft) PR로 열어 둬요", RED)
@@ -959,9 +959,9 @@ for i, (c, h_, s_, a, b) in enumerate(parts_, 1):
 t.append(hair(L, 220 + 4 * 160, 1728))
 t.append(lab(L, 910, f"{page['why']}–{page['map']}쪽은 들어가기, {page['trouble']}–{page['cheatsheet']}쪽은 막힐 때 보는 표와 한 장 요약이에요.", SUB, 28))
 with open(os.path.join(OUT, "toc.html"), "w") as f:
-    f.write("\n".join(t) + f"\n<aside>{e('팀 협업 실전 묶음이라 필요한 파트부터 골라 봐도 돼요. 06과 11을 마친 뒤 조별 프로젝트에서 PR을 처음 주고받기 전에 보면 좋아요. 1~3파트는 PR 한 개가 리뷰를 거쳐 합쳐지기까지를 순서대로 따라가요. 4파트는 수업에서 실제로 자주 막히는 곳이에요.')}</aside>\n</section>\n")
+    f.write("\n".join(t) + f"\n<aside>{e('팀 협업 실전 묶음이라 필요한 파트부터 골라 봐도 돼요. 6강과 11강을 마친 뒤 조별 프로젝트에서 PR을 처음 주고받기 전에 보면 좋아요. 1~3파트는 PR 한 개가 리뷰를 거쳐 합쳐지기까지를 순서대로 따라가요. 4파트는 수업에서 실제로 자주 막히는 곳이에요.')}</aside>\n</section>\n")
 
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-17T09:00:00Z"}, "lists": "css", "title": "PR 리뷰하고 합치기", "order": ORDER,
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-17T09:00:00Z"}, "lists": "css", "title": "코드 리뷰와 PR 병합", "order": ORDER,
         "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},

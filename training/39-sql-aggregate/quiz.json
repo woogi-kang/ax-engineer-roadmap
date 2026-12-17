@@ -194,7 +194,7 @@
         },
         {
           "id": "p2",
-          "q": "15에서 `counts[r] = counts.get(r, 0) + 1`로 구마다 세던 일을 SQL로 하면 무엇인가요?",
+          "q": "파이썬 프로그래밍 4강에서 `counts[r] = counts.get(r, 0) + 1`로 구마다 세던 일을 SQL로 하면 무엇인가요?",
           "choices": [
             "`SELECT COUNT(DISTINCT region) FROM members;`",
             "`SELECT region FROM members ORDER BY region;`",

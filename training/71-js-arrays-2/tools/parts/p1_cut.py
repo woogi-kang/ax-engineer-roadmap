@@ -27,9 +27,9 @@ sh = Ed(96, 650, 1000, ["const top3 = menus.slice(0, 3);"], fs=34, attrs=rise(2)
 o.append(sh.html())
 o.append(sh.under(3, 0, "const top3 = menus.", "slice(0, 3)", GR, 6))
 o.append(tag(sh.left + sh.gut + tw("const top3 = menus.slice(0, 3);", 34) + 30, sh.cy(0), "한 줄", GR, 2, 34))
-o.append(pybox(con.left, 650, 1824 - con.left, ["top3 = menus[:3]"], "파이썬 13의 슬라이싱이에요", 28, None, rise(4)))
+o.append(pybox(con.left, 650, 1824 - con.left, ["top3 = menus[:3]"], "파이썬 프로그래밍 2강의 슬라이싱이에요", 28, None, rise(4)))
 o.append(caption("배열의 일부를 새 배열로 뽑는 메서드가 slice예요. 이번 파트는 slice와 splice예요.", 900, 4))
-W("why", o, "메뉴 네 개 가운데 앞의 세 개만 새 배열에 담고 싶어요. 70에서 배운 것만으로는 빈 배열을 만들고, for로 세 번 돌면서 push해야 해서 네 줄이 필요해요. 배열의 일부를 잘라 새 배열로 뽑는 메서드가 slice예요. 한 줄이면 끝나요. 파이썬 13의 menus[:3]과 같은 일이에요. 이번 파트에서는 일부를 뽑는 slice와, 원래 배열에서 칸을 빼고 끼우는 splice를 봐요." + REAL + PRET, ("p1", "자르고 끼우기"))
+W("why", o, "메뉴 네 개 가운데 앞의 세 개만 새 배열에 담고 싶어요. 5강에서 배운 것만으로는 빈 배열을 만들고, for로 세 번 돌면서 push해야 해서 네 줄이 필요해요. 배열의 일부를 잘라 새 배열로 뽑는 메서드가 slice예요. 한 줄이면 끝나요. 파이썬 프로그래밍 2강의 menus[:3]과 같은 일이에요. 이번 파트에서는 일부를 뽑는 slice와, 원래 배열에서 칸을 빼고 끼우는 splice를 봐요." + REAL + PRET, ("p1", "자르고 끼우기"))
 
 # ---- slice1
 o = [sec("slice1")] + head(P1, "slice(시작, 끝)은 시작 칸부터 끝 칸 앞까지를 새 배열로 뽑아요")
@@ -51,7 +51,7 @@ for k, (nm, src) in enumerate([("라떼", "s1"), ("모카", "s2")]):
 o.append(p(f"position:absolute;left:{PX}px;top:{CY0 - 90}px;font-family:{MONO};font-size:28px;font-weight:700;color:{SL}", "part", fade(3)))
 o.append(pybox(1100, 790, 724, ["part = menus[1:3]"], "파이썬과 같은 규칙이에요", 26, None, rise(4)))
 o.append(caption("원래 배열 menus는 그대로예요. 4번 줄이 네 칸을 모두 보여 줘요.", 900, 5))
-W("slice1", o, "slice는 배열의 일부를 새 배열로 뽑아요. 괄호 안에 시작 번호와 끝 번호를 적어요. 시작 칸은 포함하고 끝 칸은 포함하지 않아요. slice(1, 3)은 1번 칸부터 3번 칸 앞까지니까 1번과 2번 두 칸이에요. 파이썬 13의 menus[1:3]과 같은 규칙이에요. 원래 배열은 그대로 네 칸이 남아 있어요. 뽑아낸 칸은 새 배열에 복사돼요." + REAL + PRET)
+W("slice1", o, "slice는 배열의 일부를 새 배열로 뽑아요. 괄호 안에 시작 번호와 끝 번호를 적어요. 시작 칸은 포함하고 끝 칸은 포함하지 않아요. slice(1, 3)은 1번 칸부터 3번 칸 앞까지니까 1번과 2번 두 칸이에요. 파이썬 프로그래밍 2강의 menus[1:3]과 같은 규칙이에요. 원래 배열은 그대로 네 칸이 남아 있어요. 뽑아낸 칸은 새 배열에 복사돼요." + REAL + PRET)
 
 
 def card_cells(x, y, items, w=200, h=84, fs=24, color=IDX, ids=None, attrs=None, bg="#FFFFFF", idx=True, start=0):
@@ -85,7 +85,7 @@ o.append(lspot_off(5))
 o.append(p(f"position:absolute;left:96px;top:580px;font-size:24px;font-weight:700;color:{JSC}", "JS", rise(1)))
 o.append(p(f"position:absolute;left:1316px;top:580px;font-size:24px;font-weight:700;color:{PYC}", "파이썬", rise(1)))
 o.append(caption("slice는 음수 번호가 돼요. menus[-2]는 undefined였지만 slice(-2)는 뒤에서 두 칸이에요.", 966, 5))
-W("slice2", o, "slice의 끝 번호는 생략할 수 있어요. slice(1)은 1번 칸부터 끝까지예요. 음수를 쓰면 뒤에서부터 세요. slice(-2)는 뒤에서 두 칸이에요. 70에서 menus[-1]은 undefined였지만 slice 안의 음수는 뒤에서 세는 번호로 읽어요. 아무것도 적지 않은 slice()는 처음부터 끝까지 통째로 복사한 새 배열이에요. 오른쪽 열은 파이썬 13의 슬라이싱과 같은 일이에요." + REAL + PRET)
+W("slice2", o, "slice의 끝 번호는 생략할 수 있어요. slice(1)은 1번 칸부터 끝까지예요. 음수를 쓰면 뒤에서부터 세요. slice(-2)는 뒤에서 두 칸이에요. 5강에서 menus[-1]은 undefined였지만 slice 안의 음수는 뒤에서 세는 번호로 읽어요. 아무것도 적지 않은 slice()는 처음부터 끝까지 통째로 복사한 새 배열이에요. 오른쪽 열은 파이썬 프로그래밍 2강의 슬라이싱과 같은 일이에요." + REAL + PRET)
 
 # ---- splice1
 o = [sec("splice1")] + head(P1, "splice(시작, 개수)는 원래 배열에서 칸을 빼내요")

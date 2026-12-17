@@ -1067,14 +1067,14 @@ def chipbox(x, y, text, color, bg, size=26, attrs="", mono_=True, order=None, an
 # cover
 # =====================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px">',
-       p("position:absolute;left:128px;top:290px;font-size:28px;font-weight:700;color:#9DC1E6", "풀스택 AI/AX 엔지니어 · 44"),
-       f'<h1{SLAM(1)} style="position:absolute;left:128px;top:340px;padding-bottom:10px;font-size:84px;font-weight:900;line-height:1.25;color:#F6F5F1">파이썬에서<br>PostgreSQL 쓰기</h1>',
-       p("position:absolute;left:128px;top:578px;font-family:" + MONO + ";font-size:40px;font-weight:700;color:#F2C46D", "psycopg"),
-       p("position:absolute;left:128px;top:670px;width:700px;font-size:30px;line-height:1.5;color:#BFC6D4", "파이썬이 SQL을 보내고,<br>결과 줄을 값으로 받아요")]
+       p("position:absolute;left:128px;top:290px;font-size:28px;font-weight:700;color:#9DC1E6", "풀스택 AI/AX 엔지니어 · SQL 9강"),
+       f'<h1{SLAM(1)} style="position:absolute;left:128px;top:340px;padding-bottom:10px;font-size:84px;font-weight:900;line-height:1.25;color:#F6F5F1">파이썬에서<br>PostgreSQL<br>사용하기</h1>',
+       p("position:absolute;left:128px;top:690px;font-family:" + MONO + ";font-size:40px;font-weight:700;color:#F2C46D", "psycopg"),
+       p("position:absolute;left:128px;top:770px;width:700px;font-size:30px;line-height:1.5;color:#BFC6D4", "파이썬이 SQL을 보내고,<br>결과 줄을 값으로 받아요")]
 t = TT(run_rows("receipt"), 900, 300, size=26, w=924, tid="cov-term", maxb=840)
 cov.append(t.html())
 cov.append(shine(2, "cov-term"))
-W("cover", cov, "44 챕터는 파이썬 프로그램에서 PostgreSQL을 쓰는 방법이에요. 36부터 41까지는 psql 창에 SQL을 직접 쳤어요. 오늘은 파이썬 파일 안에서 SQL을 보내고, 돌아온 결과를 파이썬 값으로 받아서 써요. 이때 쓰는 라이브러리 이름이 psycopg예요. 오른쪽 화면은 오늘 마지막에 만드는 프로그램이에요. 회원 한 명의 11월 신청 내역을 데이터베이스에서 꺼내서 영수증처럼 찍어요. 예제 데이터는 38부터 쓰는 스포츠 센터 수업 데이터예요." + REAL, ("intro", "들어가기"))
+W("cover", cov, "이번 강의는 파이썬 프로그램에서 PostgreSQL을 쓰는 방법이에요. 1강부터 6강까지는 psql 창에 SQL을 직접 쳤어요. 오늘은 파이썬 파일 안에서 SQL을 보내고, 돌아온 결과를 파이썬 값으로 받아서 써요. 이때 쓰는 라이브러리 이름이 psycopg예요. 오른쪽 화면은 오늘 마지막에 만드는 프로그램이에요. 회원 한 명의 11월 신청 내역을 데이터베이스에서 꺼내서 영수증처럼 찍어요. 예제 데이터는 3강부터 쓰는 스포츠 센터 수업 데이터예요." + REAL, ("intro", "들어가기"))
 
 ORDER.append("toc")   # written last, after page numbers are known
 
@@ -1130,7 +1130,7 @@ o.append(dot(426, NY + 104, PYB, 3, "ans"))
 o.append(p(f"position:absolute;left:96px;top:{NY + NH + 34}px;font-family:{MONO};font-size:24px;font-weight:700;color:{PYB};white-space:nowrap", "③ [('수영 초급 아침반', 70000), ('수영 초급 저녁반', 70000), …]", bi("rise", 3) + DELAY(300)))
 o.append(p(f"position:absolute;left:96px;top:{NY + NH + 120}px;width:1728px;font-size:28px;line-height:1.5;color:{SUB}", "① 파이썬이 SQL 문장을 글자로 보내요. ② PostgreSQL이 실행해요. ③ 결과 표가 튜플의 리스트로 돌아와요.", bi("rise", 4)))
 o.append(caption("psql과 같은 서버, 같은 5432번 포트예요. 사람 대신 프로그램이 묻는 것만 달라요.", 920, 5, size=30))
-W("big", o, "큰 그림이에요. 위쪽 회색 줄이 지금까지 쓰던 방법이에요. 사람이 docker exec로 psql을 열고 SQL을 직접 쳤어요. 아래가 오늘 방법이에요. 파이썬 파일 main.py가 psycopg에게 SQL 문장을 글자로 넘겨요. psycopg는 localhost의 5432번 포트로 PostgreSQL에 접속해서 그 문장을 보내요. PostgreSQL이 실행한 결과 표는 다시 psycopg를 거쳐 파이썬 값으로 돌아와요. 줄 하나가 튜플 하나가 되고, 여러 줄은 리스트로 모여요. 13에서 배운 튜플과 리스트예요. 서버도 데이터도 psql 때와 똑같아요. 사람 대신 프로그램이 묻는 것만 달라요.")
+W("big", o, "큰 그림이에요. 위쪽 회색 줄이 지금까지 쓰던 방법이에요. 사람이 docker exec로 psql을 열고 SQL을 직접 쳤어요. 아래가 오늘 방법이에요. 파이썬 파일 main.py가 psycopg에게 SQL 문장을 글자로 넘겨요. psycopg는 localhost의 5432번 포트로 PostgreSQL에 접속해서 그 문장을 보내요. PostgreSQL이 실행한 결과 표는 다시 psycopg를 거쳐 파이썬 값으로 돌아와요. 줄 하나가 튜플 하나가 되고, 여러 줄은 리스트로 모여요. 파이썬 프로그래밍 2강에서 배운 튜플과 리스트예요. 서버도 데이터도 psql 때와 똑같아요. 사람 대신 프로그램이 묻는 것만 달라요.")
 
 # =====================================================================
 # smallest example
@@ -1178,7 +1178,7 @@ pl = [l if "psycopg" not in l else f'<span style="color:{GR};font-weight:700">{e
 html_, gp = editor("e-pyproject", "pyproject.toml", pl, 1230, 360, 594, fs=17, color=GRAY, attrs=bi("rise", 3))
 o.append(html_)
 o += side(1230, 360 + gp["h"] + 30, 594, "[binary]를 꼭 붙여요", "PostgreSQL에 접속하는 부품까지 같이 받아요. 빼면 컴퓨터에 따라 import 줄에서 오류가 나요.", OR, 3, 28, 24)
-W("setup", o, "준비부터 해요. 35에서 만든 my-pg 컨테이너를 켜 두고, 38에서처럼 shop_demo 데이터베이스에 sports.sql을 넣어 둬요. 그다음 9에서 배운 uv로 프로젝트 폴더를 만들어요. uv init sports-app, cd sports-app, 그리고 uv add로 psycopg를 넣어요. 이름 뒤에 대괄호로 binary를 붙이고, 대괄호가 셸에서 다르게 읽히지 않게 전체를 큰따옴표로 감싸요. binary는 PostgreSQL에 접속하는 부품까지 미리 만들어 둔 묶음이에요. 출력에 psycopg와 psycopg-binary 두 개가 설치됐다고 나와요. pyproject.toml의 dependencies에도 한 줄이 생겼어요. binary를 빼면 컴퓨터에 따라 import 줄에서 오류가 나요. 오류 장에서 봐요." + REAL, ("p1", EB[0][3:]))
+W("setup", o, "준비부터 해요. Docker와 데이터베이스 7강에서 만든 my-pg 컨테이너를 켜 두고, 3강에서처럼 shop_demo 데이터베이스에 sports.sql을 넣어 둬요. 그다음 9에서 배운 uv로 프로젝트 폴더를 만들어요. uv init sports-app, cd sports-app, 그리고 uv add로 psycopg를 넣어요. 이름 뒤에 대괄호로 binary를 붙이고, 대괄호가 셸에서 다르게 읽히지 않게 전체를 큰따옴표로 감싸요. binary는 PostgreSQL에 접속하는 부품까지 미리 만들어 둔 묶음이에요. 출력에 psycopg와 psycopg-binary 두 개가 설치됐다고 나와요. pyproject.toml의 dependencies에도 한 줄이 생겼어요. binary를 빼면 컴퓨터에 따라 import 줄에서 오류가 나요. 오류 장에서 봐요." + REAL, ("p1", EB[0][3:]))
 
 # ---------- DSN ----------
 o = frame("dsn", EB[0], "DSN은 어디에, 누구로 접속할지 적은 주소예요", CP[0])
@@ -1187,7 +1187,7 @@ segs = [("host=localhost", BL, "어느 컴퓨터<br>(내 컴퓨터)", "d-host"),
         ("password=cafe1234", GR, "비밀번호", "d-pw")]
 o += parts(96, 250, segs, size=36, order=1, lab=26, drop=40, stagger=True, lw=330)
 o.append(f'<div style="position:absolute;left:96px;top:520px;width:1728px;height:2px;background:{LINE}"></div>')
-o.append(label(96, 556, "35에서 컨테이너를 켠 명령과 맞춰 봐요", GRAY, 26, order=6))
+o.append(label(96, 556, "Docker와 데이터베이스 7강에서 컨테이너를 켠 명령과 맞춰 봐요", GRAY, 26, order=6))
 run35 = f'docker run -d --name my-pg -e POSTGRES_PASSWORD=<span style="color:{GR}"{MARK(6)}>cafe1234</span> -p <span style="color:{OR}"{MARK(6)}>5432</span>:5432 postgres:18'
 o.append(p(f"position:absolute;left:96px;top:610px;font-family:{MONO};font-size:30px;font-weight:700;color:{INK};white-space:nowrap", run35, bi("rise", 6)))
 o.append(p(f"position:absolute;left:96px;top:680px;font-family:{MONO};font-size:30px;font-weight:700;color:{INK};white-space:nowrap",
@@ -1195,7 +1195,7 @@ o.append(p(f"position:absolute;left:96px;top:680px;font-family:{MONO};font-size:
 o.append(p(f"position:absolute;left:96px;top:760px;width:1728px;font-size:27px;line-height:1.55;color:{SUB}",
            f"관리자 계정 이름은 따로 정하지 않으면 {kw('postgres')}예요(34). 포트는 {kw('-p 5432:5432')}의 왼쪽 숫자, 내 컴퓨터 쪽 번호를 적어요.", bi("rise", 7)))
 o.append(caption(f"수업 코드는 {kw('port=5433')}이었어요. 컨테이너를 {kw('-p 5433:5432')}로 켰을 때 맞는 값이에요.", 900, 8, size=29))
-W("dsn", o, "DSN은 접속 정보를 한 줄로 적은 글자예요. 칸마다 이름=값이고, 칸 사이는 띄어쓰기예요. host=localhost는 서버가 내 컴퓨터에 있다는 뜻이에요. port=5432는 문 번호예요. dbname=shop_demo는 들어갈 데이터베이스, user=postgres는 계정, password=cafe1234는 비밀번호예요. 이 값들은 35에서 컨테이너를 켠 명령과 짝이 맞아요. POSTGRES_PASSWORD에 적은 cafe1234가 비밀번호이고, -p 5432:5432의 왼쪽 숫자가 내 컴퓨터 쪽 포트예요. 관리자 이름은 따로 정하지 않아서 postgres예요. 수업 코드에는 port=5433이 적혀 있었어요. 컨테이너를 -p 5433:5432로 켰다면 5433이 맞고, 35처럼 켰다면 5432로 고쳐요. 포트가 틀리면 어떤 오류가 나는지는 오류 장에서 봐요.")
+W("dsn", o, "DSN은 접속 정보를 한 줄로 적은 글자예요. 칸마다 이름=값이고, 칸 사이는 띄어쓰기예요. host=localhost는 서버가 내 컴퓨터에 있다는 뜻이에요. port=5432는 문 번호예요. dbname=shop_demo는 들어갈 데이터베이스, user=postgres는 계정, password=cafe1234는 비밀번호예요. 이 값들은 Docker와 데이터베이스 7강에서 컨테이너를 켠 명령과 짝이 맞아요. POSTGRES_PASSWORD에 적은 cafe1234가 비밀번호이고, -p 5432:5432의 왼쪽 숫자가 내 컴퓨터 쪽 포트예요. 관리자 이름은 따로 정하지 않아서 postgres예요. 수업 코드에는 port=5433이 적혀 있었어요. 컨테이너를 -p 5433:5432로 켰다면 5433이 맞고, Docker와 데이터베이스 7강처럼 켰다면 5432로 고쳐요. 포트가 틀리면 어떤 오류가 나는지는 오류 장에서 봐요.")
 
 # ---------- with ----------
 o = frame("with", EB[0], "with 블록 안에서만 연결이 열려 있어요", CP[0])
@@ -1210,7 +1210,7 @@ t = TT(run_rows("e-closed"), 96, g["top"] + g["h"] + 28, size=24, w=1728, tid="t
 o.append(f'<div{bi("rise", 3)}>' + t.html() + '</div>')
 o.append(rbox(t, li(t, "the connection is closed"), "the connection is closed", 4, "#FF9C94"))
 o += tag(t, li(t, "the connection is closed"), "블록이 끝나면 연결이 닫혀요", RED, 4, gap=40)
-W("with", o, "with는 오늘 처음 보는 문법이에요. with 다음 줄부터 네 칸 들여 쓴 곳이 한 덩어리예요. 17에서 if 아래를 들여 쓴 것과 같은 규칙이에요. 이 덩어리 안에서만 conn으로 데이터베이스에 말을 걸 수 있어요. 들여쓰기가 끝나면 psycopg가 연결을 알아서 닫아요. 아홉째 줄은 블록 밖에서 conn을 다시 썼어요. 실행하면 블록 안의 연결 성공은 찍히고, 아홉째 줄에서 the connection is closed 오류가 나요. 연결이 이미 닫혔다는 뜻이에요. 그래서 SQL을 보내는 코드는 모두 with 블록 안에 둬요. with 블록이 끝날 때 하는 일이 하나 더 있는데, 4파트에서 봐요." + REAL)
+W("with", o, "with는 오늘 처음 보는 문법이에요. with 다음 줄부터 네 칸 들여 쓴 곳이 한 덩어리예요. 파이썬 프로그래밍 6강에서 if 아래를 들여 쓴 것과 같은 규칙이에요. 이 덩어리 안에서만 conn으로 데이터베이스에 말을 걸 수 있어요. 들여쓰기가 끝나면 psycopg가 연결을 알아서 닫아요. 아홉째 줄은 블록 밖에서 conn을 다시 썼어요. 실행하면 블록 안의 연결 성공은 찍히고, 아홉째 줄에서 the connection is closed 오류가 나요. 연결이 이미 닫혔다는 뜻이에요. 그래서 SQL을 보내는 코드는 모두 with 블록 안에 둬요. with 블록이 끝날 때 하는 일이 하나 더 있는데, 4파트에서 봐요." + REAL)
 
 # =====================================================================
 # part 2: getting rows
@@ -1236,7 +1236,7 @@ t = TT(rows, 96, 720, size=24, w=1728, tid="t-fa", maxb=990)
 o.append(f'<div{bi("rise", 2)}>' + t.html() + '</div>')
 o += tag(t, 2, "rows[0]: 첫 줄 튜플", TEAL, 3, gap=40)
 o += tag(t, 3, "rows[0][1]: 첫 줄의 두 번째 칸", TEAL, 3, gap=40)
-W("fetchall", o, "이제 표 결과를 파이썬으로 받아 봐요. conn.execute(SQL) 뒤에 fetchall()을 붙이면 결과를 모두 꺼내요. 오른쪽 위가 psql에서 보던 courses 표 세 줄이에요. 파이썬으로 오면 줄 하나가 튜플 하나가 되고, 세 줄이 리스트 하나로 모여요. 그래서 print(rows)는 대괄호 안에 소괄호 세 개가 찍혀요. 13에서 배운 대로 rows[0]은 첫 줄 튜플이고, rows[0][1]은 그 튜플의 두 번째 칸, 강좌 이름이에요. 열 순서는 SELECT에 적은 순서와 같아요." + REAL, ("p2", EB[1][3:]))
+W("fetchall", o, "이제 표 결과를 파이썬으로 받아 봐요. conn.execute(SQL) 뒤에 fetchall()을 붙이면 결과를 모두 꺼내요. 오른쪽 위가 psql에서 보던 courses 표 세 줄이에요. 파이썬으로 오면 줄 하나가 튜플 하나가 되고, 세 줄이 리스트 하나로 모여요. 그래서 print(rows)는 대괄호 안에 소괄호 세 개가 찍혀요. 파이썬 프로그래밍 2강에서 배운 대로 rows[0]은 첫 줄 튜플이고, rows[0][1]은 그 튜플의 두 번째 칸, 강좌 이름이에요. 열 순서는 SELECT에 적은 순서와 같아요." + REAL, ("p2", EB[1][3:]))
 
 # ---------- for ----------
 o = frame("for", EB[1], "for로 한 줄씩 꺼내고, 번호로 칸을 골라요", CP[1])
@@ -1258,7 +1258,7 @@ rows = rows[:1] + rows[4:]
 t = TT(rows, 96, 600, size=30, w=1728, tid="t-for", maxb=990)
 o.append(f'<div{bi("rise", 3)}>' + t.html() + '</div>')
 o += tag(t, 2, "print(row[1], row[2])가 줄마다 한 번씩", TEAL, 3, gap=60)
-W("for", o, "리스트니까 13에서 배운 for로 한 줄씩 꺼낼 수 있어요. for row in rows를 쓰면 row에 튜플이 하나씩 들어가요. 오른쪽 그림처럼 row[0]은 강좌 번호, row[1]은 이름, row[2]는 수강료예요. print(row[1], row[2])로 이름과 수강료만 찍으면 세 줄이 나와요. 번호로 칸을 고를 때는 SELECT에 적은 열 순서를 기억해야 해요. 열 순서를 바꾸면 번호도 바뀌어요. 이 불편함은 두 장 뒤에서 풀어요." + REAL)
+W("for", o, "리스트니까 파이썬 프로그래밍 2강에서 배운 for로 한 줄씩 꺼낼 수 있어요. for row in rows를 쓰면 row에 튜플이 하나씩 들어가요. 오른쪽 그림처럼 row[0]은 강좌 번호, row[1]은 이름, row[2]는 수강료예요. print(row[1], row[2])로 이름과 수강료만 찍으면 세 줄이 나와요. 번호로 칸을 고를 때는 SELECT에 적은 열 순서를 기억해야 해요. 열 순서를 바꾸면 번호도 바뀌어요. 이 불편함은 두 장 뒤에서 풀어요." + REAL)
 
 # ---------- fetchone ----------
 o = frame("fetchone", EB[1], "fetchone은 첫 줄 하나, 줄이 없으면 None이에요", CP[1])
@@ -1291,12 +1291,12 @@ MX, MY = 1330, 260
 o.append(label(MX, 214, "칸을 고르는 법", GRAY, 22))
 o.append(p(f"position:absolute;left:{MX}px;top:{MY}px;font-family:{MONO};font-size:44px;font-weight:700;color:{INK};white-space:nowrap", tok("v", "row") + tok("o", "[") + tok("k", "2") + tok("c", "]"), ' id="m-a"' + MORPH_FROM()))
 o.append(p(f"position:absolute;left:{MX}px;top:{MY}px;font-family:{MONO};font-size:44px;font-weight:700;color:{INK};white-space:nowrap", tok("v", "c") + tok("o", "[") + tok("k", f'<span style="color:{STR}">"fee"</span>') + tok("c", "]"), MORPH(2, "m-a")))
-o.append(p(f"position:absolute;left:{MX}px;top:{MY + 80}px;width:494px;font-size:24px;line-height:1.5;color:{SUB}", "몇 번째 칸인지 세지 않고, 열 이름을 키로 써요. 15의 딕셔너리예요.", bi("rise", 2)))
+o.append(p(f"position:absolute;left:{MX}px;top:{MY + 80}px;width:494px;font-size:24px;line-height:1.5;color:{SUB}", "몇 번째 칸인지 세지 않고, 열 이름을 키로 써요. 파이썬 프로그래밍 4강의 딕셔너리예요.", bi("rise", 2)))
 rows = run_rows("dictrow")
 t = TT(rows, 96, g["top"] + g["h"] + 28, size=26, w=1728, tid="t-dr", maxb=990)
 o.append(f'<div{bi("rise", 3)}>' + t.html() + '</div>')
 o += tag(t, 1, "줄 하나가 딕셔너리: {열 이름: 값}", TEAL, 3, gap=40)
-W("dictrow", o, "번호로 칸을 고르면 SELECT의 열 순서를 계속 기억해야 해요. 둘째 줄처럼 psycopg.rows에서 dict_row를 불러오고, connect에 row_factory=dict_row를 붙이면 줄 하나가 딕셔너리로 와요. 키는 열 이름이에요. 그래서 row[2] 대신 c[\"fee\"]처럼 15에서 배운 딕셔너리 꺼내기로 써요. 열 순서를 바꿔도 코드를 안 고쳐도 돼요. 출력 첫 줄을 보면 중괄호 안에 열 이름과 값이 짝으로 들어 있어요. 수업 코드도 dict_row를 썼어요. 앞으로는 계속 이 방법으로 써요." + REAL)
+W("dictrow", o, "번호로 칸을 고르면 SELECT의 열 순서를 계속 기억해야 해요. 둘째 줄처럼 psycopg.rows에서 dict_row를 불러오고, connect에 row_factory=dict_row를 붙이면 줄 하나가 딕셔너리로 와요. 키는 열 이름이에요. 그래서 row[2] 대신 c[\"fee\"]처럼 파이썬 프로그래밍 4강에서 배운 딕셔너리 꺼내기로 써요. 열 순서를 바꿔도 코드를 안 고쳐도 돼요. 출력 첫 줄을 보면 중괄호 안에 열 이름과 값이 짝으로 들어 있어요. 수업 코드도 dict_row를 썼어요. 앞으로는 계속 이 방법으로 써요." + REAL)
 
 # ---------- list ----------
 o = frame("list", EB[1], "강좌 목록을 표처럼 찍어요", CP[1])
@@ -1305,13 +1305,13 @@ mk = {8: {"c.sport_id = s.sport_id": f'style="background:#E1F2F3;border-radius:6
 html_, g = ed("e-list", "main.py", L[5:], 96, 206, 1110, fs=20, start=6, marks={k - 5: v for k, v in mk.items()})
 o.append(html_)
 o += etag(g, 0, L[5], "따옴표 세 개: 여러 줄 글자", GRAY, 1, gap=40)
-o += etag(g, 3, L[8], "40의 JOIN, 종목 이름 붙이기", TEAL, 2, gap=40)
+o += etag(g, 3, L[8], "5강의 JOIN, 종목 이름 붙이기", TEAL, 2, gap=40)
 o.append(ed_spot(g, 8, 5, 3))
 o.append(lspot_off(4))
 t = TT(run_rows("list"), 1230, 206, size=22, w=594, tid="t-list", maxb=990)
 o.append(f'<div{bi("rise", 4)}>' + t.html() + '</div>')
 o.append(caption(f"수업 코드에서 고친 두 곳: 열 이름은 표에 맞춰 {kw('sport_id')}, 쓰이지 않던 {kw('LEFT JOIN')}과 {kw('DISTINCT')}는 뺐어요.", 900, 5, size=28))
-W("list", o, "배운 것을 모아 강좌 14개를 표처럼 찍어 봐요. 수업에서 만든 list_courses 함수예요. SQL이 길어서 따옴표 세 개로 감쌌어요. 따옴표 세 개 사이에는 여러 줄 글자를 쓸 수 있어요. 40에서 배운 JOIN으로 종목 이름을 붙였어요. 수업 코드에서는 courses 표의 열이 sports_id인데 쿼리에는 sport_id를 써서 서로 맞지 않았어요. 여기서는 38부터 쓰는 데이터에 맞춰 양쪽 다 sport_id예요. 함수 안에서는 for로 한 줄씩 받아서 13에서 배운 f-string 포맷으로 찍어요. 콜론 오른쪽 2는 두 칸 오른쪽 맞춤, 쉼표는 천 단위 콤마예요. 수업 코드의 LEFT JOIN과 DISTINCT는 결과에 쓰이지 않아서 뺐어요. 신청 수를 세는 버전은 실제 상황 1에서 만들어요." + REAL)
+W("list", o, "배운 것을 모아 강좌 14개를 표처럼 찍어 봐요. 수업에서 만든 list_courses 함수예요. SQL이 길어서 따옴표 세 개로 감쌌어요. 따옴표 세 개 사이에는 여러 줄 글자를 쓸 수 있어요. 5강에서 배운 JOIN으로 종목 이름을 붙였어요. 수업 코드에서는 courses 표의 열이 sports_id인데 쿼리에는 sport_id를 써서 서로 맞지 않았어요. 여기서는 3강부터 쓰는 데이터에 맞춰 양쪽 다 sport_id예요. 함수 안에서는 for로 한 줄씩 받아서 파이썬 프로그래밍 2강에서 배운 f-string 포맷으로 찍어요. 콜론 오른쪽 2는 두 칸 오른쪽 맞춤, 쉼표는 천 단위 콤마예요. 수업 코드의 LEFT JOIN과 DISTINCT는 결과에 쓰이지 않아서 뺐어요. 신청 수를 세는 버전은 실제 상황 1에서 만들어요." + REAL)
 
 
 # =====================================================================
@@ -1361,7 +1361,7 @@ o.append(p(f"position:absolute;left:{BX + 270}px;top:534px;font-size:26px;color:
 o.append(p(f"position:absolute;left:{BX}px;top:596px;font-family:{MONO};font-size:30px;font-weight:700;color:{RED};white-space:nowrap", e('("테니스")'), bi("rise", 4)))
 o.append(p(f"position:absolute;left:{BX + 270}px;top:600px;font-size:26px;color:{SUB};white-space:nowrap", "괄호만 있으면 그냥 글자예요(오류 장)", bi("rise", 4)))
 o.append(caption("%s 개수와 튜플의 값 개수를 똑같이 맞춰요.", 900, 5, size=30))
-W("param2", o, "퍼센트 s는 여러 개 써도 돼요. 36에서 배운 BETWEEN에 최소 수강료와 최대 수강료 두 자리를 비워 뒀어요. 튜플에 60000, 70000을 넘기면 첫 번째 퍼센트 s에 60000, 두 번째에 70000이 순서대로 들어가요. 19에서 함수 인자가 순서대로 들어간 것과 같아요. 결과는 6만 원 이상 7만 원 이하인 강좌 네 개예요. 값이 하나일 때도 튜플로 넘겨요. 13에서 배운 대로 값 하나짜리 튜플은 뒤에 쉼표를 붙여야 해요. 쉼표가 없으면 괄호 안의 글자일 뿐이라 오류가 나요. 오류 장에서 실제 메시지를 봐요. 퍼센트 s 개수와 튜플의 값 개수는 항상 같게 맞춰요." + REAL)
+W("param2", o, "퍼센트 s는 여러 개 써도 돼요. 1강에서 배운 BETWEEN에 최소 수강료와 최대 수강료 두 자리를 비워 뒀어요. 튜플에 60000, 70000을 넘기면 첫 번째 퍼센트 s에 60000, 두 번째에 70000이 순서대로 들어가요. 파이썬 프로그래밍 8강에서 함수 인자가 순서대로 들어간 것과 같아요. 결과는 6만 원 이상 7만 원 이하인 강좌 네 개예요. 값이 하나일 때도 튜플로 넘겨요. 파이썬 프로그래밍 2강에서 배운 대로 값 하나짜리 튜플은 뒤에 쉼표를 붙여야 해요. 쉼표가 없으면 괄호 안의 글자일 뿐이라 오류가 나요. 오류 장에서 실제 메시지를 봐요. 퍼센트 s 개수와 튜플의 값 개수는 항상 같게 맞춰요." + REAL)
 
 # ---------- SQL injection ----------
 K_OR, K_NX, K_11, K_ALL = kw("OR '1'='1'", RED), kw("name = 'x'"), kw("'1'='1'", RED), kw("x' OR '1'='1")
@@ -1386,7 +1386,7 @@ for k_, (scene, srcn, head, col) in enumerate([("inject-bad", "inject_bad", "f-s
         o.append(rbox(t, nl, "0 명", 4, "#7FD49B"))
 o.append(p(f"position:absolute;left:96px;top:{t.y + t.h + 50}px;width:1728px;font-size:28px;line-height:1.55;color:{INK}", f"이름 칸에 따옴표와 {K_OR}를 넣었더니, 조건이 늘어나서 회원 40명이 다 나왔어요. 이런 공격을 SQL 인젝션이라고 해요.", bi("rise", 5)))
 o.append(caption("SQL에 넣는 값은 f-string으로 붙이지 않고 항상 %s로 넘겨요.", t.y + t.h + 150, 6, size=30, color=GR))
-W("inject", o, "이름으로 회원을 찾는 코드를 두 가지로 써 봤어요. 회원이 이름 칸에 x 따옴표 OR 따옴표 1 따옴표 = 따옴표 1처럼 이상한 글자를 넣었다고 해 봐요. 왼쪽은 13에서 배운 f-string으로 이름을 SQL 글자에 바로 붙였어요. 만들어진 SQL을 찍어 보면 따옴표가 중간에 닫히고 OR '1'='1'이라는 조건이 새로 생겼어요. '1'='1'은 언제나 참이라서 회원 40명이 모두 나왔어요. 남의 전화번호가 다 보이는 사고예요. 이렇게 값에 SQL 조각을 섞어 문장을 바꾸는 공격을 SQL 인젝션이라고 해요. 오른쪽은 같은 이름을 퍼센트 s로 넘겼어요. 이상한 글자 전체를 이름 하나로 보고 찾아서 0명이 나왔어요. 그래서 SQL에 넣는 값은 항상 퍼센트 s로 넘겨요." + REAL)
+W("inject", o, "이름으로 회원을 찾는 코드를 두 가지로 써 봤어요. 회원이 이름 칸에 x 따옴표 OR 따옴표 1 따옴표 = 따옴표 1처럼 이상한 글자를 넣었다고 해 봐요. 왼쪽은 파이썬 프로그래밍 2강에서 배운 f-string으로 이름을 SQL 글자에 바로 붙였어요. 만들어진 SQL을 찍어 보면 따옴표가 중간에 닫히고 OR '1'='1'이라는 조건이 새로 생겼어요. '1'='1'은 언제나 참이라서 회원 40명이 모두 나왔어요. 남의 전화번호가 다 보이는 사고예요. 이렇게 값에 SQL 조각을 섞어 문장을 바꾸는 공격을 SQL 인젝션이라고 해요. 오른쪽은 같은 이름을 퍼센트 s로 넘겼어요. 이상한 글자 전체를 이름 하나로 보고 찾아서 0명이 나왔어요. 그래서 SQL에 넣는 값은 항상 퍼센트 s로 넘겨요." + REAL)
 
 # ---------- why %s is safe (picture) ----------
 o = frame("safe", EB[2], "%s는 SQL과 값을 따로 보내서 값이 문장을 못 바꿔요", CP[2])
@@ -1429,14 +1429,14 @@ o.append(ed_spot(g, 18, 1, 3, bar=GR))
 o.append(lspot_off(4))
 NX = 1240
 notes_ = [("① TODO: 수강료 꺼내기", "fetchone()으로 강좌 한 줄을 받고 row[\"fee\"]로 수강료를 꺼내요. 5번 강좌면 60000이에요.", 1),
-          ("② 번호는 SQL이 정해요", "가장 큰 enrollment_id + 1을 41의 서브쿼리로 구해요.", 2),
+          ("② 번호는 SQL이 정해요", "가장 큰 enrollment_id + 1을 6강의 서브쿼리로 구해요.", 2),
           ("③ %s 네 개, 값 네 개", "member_id, course_id, MONTH, fee가 순서대로 들어가요.", 3)]
 yy = 214
 for hd_, body_, od in notes_:
     o += side(NX, yy, 584, hd_, body_, GR, od, 28, 24)
     yy += 190
 o.append(p(f"position:absolute;left:{NX}px;top:{yy + 10}px;width:584px;font-size:23px;line-height:1.55;color:{GRAY}", "수업 코드와 달라진 곳: 상태 값은 이 데이터에 맞춰 '신청', 입력 로직은 input()을 아직 안 배워서 MEMBER_ID와 COURSE_ID에 값을 적어 둬요.", bi("rise", 4)))
-W("enroll", o, "수업 코드의 TODO를 채워 봐요. enroll 함수는 회원 번호와 강좌 번호를 받아서 신청 표에 한 줄을 넣어요. 첫 번째 TODO는 신청한 강좌의 수강료 꺼내기였어요. courses 표에서 그 강좌 번호의 fee를 SELECT하고, fetchone()으로 한 줄을 받아요. dict_row를 썼으니 row[\"fee\"]로 수강료를 꺼내요. 수업 코드는 fee = 0으로 비워 뒀던 자리예요. 두 번째로, 38부터 쓰는 데이터의 enrollments 표는 번호를 직접 적어야 해요. 그래서 VALUES 첫 칸에 41에서 배운 서브쿼리로 가장 큰 번호 더하기 1을 넣었어요. 수업 데이터는 SERIAL이라 번호를 안 적었어요. 세 번째로 INSERT의 퍼센트 s 네 개에 회원 번호, 강좌 번호, 달, 수강료가 순서대로 들어가요. 상태 값은 이 데이터에 맞춰 '신청'으로 적었어요. 입력 로직 TODO는 input()을 아직 배우지 않아서 맨 위 MEMBER_ID와 COURSE_ID에 값을 적어 두는 방식으로 남겨요.")
+W("enroll", o, "수업 코드의 TODO를 채워 봐요. enroll 함수는 회원 번호와 강좌 번호를 받아서 신청 표에 한 줄을 넣어요. 첫 번째 TODO는 신청한 강좌의 수강료 꺼내기였어요. courses 표에서 그 강좌 번호의 fee를 SELECT하고, fetchone()으로 한 줄을 받아요. dict_row를 썼으니 row[\"fee\"]로 수강료를 꺼내요. 수업 코드는 fee = 0으로 비워 뒀던 자리예요. 두 번째로, 3강부터 쓰는 데이터의 enrollments 표는 번호를 직접 적어야 해요. 그래서 VALUES 첫 칸에 6강에서 배운 서브쿼리로 가장 큰 번호 더하기 1을 넣었어요. 수업 데이터는 SERIAL이라 번호를 안 적었어요. 세 번째로 INSERT의 퍼센트 s 네 개에 회원 번호, 강좌 번호, 달, 수강료가 순서대로 들어가요. 상태 값은 이 데이터에 맞춰 '신청'으로 적었어요. 입력 로직 TODO는 input()을 아직 배우지 않아서 맨 위 MEMBER_ID와 COURSE_ID에 값을 적어 두는 방식으로 남겨요.")
 
 # ---------- run and check ----------
 o = frame("check", EB[3], "실행하면 psql에서도 188번 줄이 보여요", CP[3])
@@ -1473,8 +1473,8 @@ for k_, (yy, col, head, endw, endc) in enumerate([(300, GR, "끝까지 성공", 
     ex = TLX + TLW - 300
     o.append(p(f"position:absolute;left:{ex}px;top:{yy - 30}px;height:64px;padding:0 22px;border-radius:14px;background:{endc};font-size:28px;font-weight:700;line-height:64px;color:#FFFFFF;white-space:nowrap", endw, bi("pop", od + 1)))
     o.append(p(f"position:absolute;left:{ex}px;top:{yy + 50}px;width:{1824 - ex}px;font-size:23px;line-height:1.45;color:{SUB}", "블록 안에서 바꾼 것이 모두 남아요" if k_ == 0 else "앞에서 넣은 신청도 같이 사라져요", bi("rise", od + 1)))
-o.append(p(f"position:absolute;left:96px;top:830px;width:1728px;font-size:27px;line-height:1.55;color:{INK}", f"43에서 직접 친 {kw('BEGIN')}, {kw('COMMIT')}, {kw('ROLLBACK')}을 psycopg가 대신 쳐요. 첫 SQL을 보낼 때 시작하고, 블록이 끝나면 저장하거나 취소해요.", bi("rise", 5)))
-W("commit", o, "with 블록이 끝날 때 하는 일이 하나 더 있어요. 저장이에요. psycopg는 블록 안에서 첫 SQL을 보낼 때 트랜잭션을 시작해요. 블록 안의 SQL이 끝까지 성공하면, 블록이 끝나는 순간 COMMIT을 보내서 바꾼 것을 한 번에 저장해요. 위쪽 줄이에요. 중간에 오류가 나서 블록을 빠져나가면 COMMIT 대신 ROLLBACK을 보내요. 아래쪽 줄이에요. 이때는 앞에서 성공한 INSERT까지 모두 취소돼요. 43에서 psql에 직접 친 BEGIN, COMMIT, ROLLBACK을 psycopg가 대신 쳐 주는 거예요. 반쯤만 저장되는 일이 없어요.")
+o.append(p(f"position:absolute;left:96px;top:830px;width:1728px;font-size:27px;line-height:1.55;color:{INK}", f"8강에서 직접 친 {kw('BEGIN')}, {kw('COMMIT')}, {kw('ROLLBACK')}을 psycopg가 대신 쳐요. 첫 SQL을 보낼 때 시작하고, 블록이 끝나면 저장하거나 취소해요.", bi("rise", 5)))
+W("commit", o, "with 블록이 끝날 때 하는 일이 하나 더 있어요. 저장이에요. psycopg는 블록 안에서 첫 SQL을 보낼 때 트랜잭션을 시작해요. 블록 안의 SQL이 끝까지 성공하면, 블록이 끝나는 순간 COMMIT을 보내서 바꾼 것을 한 번에 저장해요. 위쪽 줄이에요. 중간에 오류가 나서 블록을 빠져나가면 COMMIT 대신 ROLLBACK을 보내요. 아래쪽 줄이에요. 이때는 앞에서 성공한 INSERT까지 모두 취소돼요. 8강에서 psql에 직접 친 BEGIN, COMMIT, ROLLBACK을 psycopg가 대신 쳐 주는 거예요. 반쯤만 저장되는 일이 없어요.")
 
 # ---------- rollback demo ----------
 o = frame("rollback", EB[3], "두 번째 신청에서 멈추면 첫 번째 신청도 저장되지 않아요", CP[3])
@@ -1531,7 +1531,7 @@ tb, y0 = table(96, 214, ["", "psql (36~43)", "파이썬 psycopg (44)"], rows_, [
 o += tb
 o.append(f'<div{bi("fade", 5)} style="position:absolute;left:84px;top:{y0 + 4 * 92 + 6}px;width:1752px;height:84px;border:4px solid {OR};border-radius:14px"></div>')
 o.append(caption("SQL 문장은 그대로 같아요. 저장되는 때가 가장 크게 달라요.", 900, 7, size=30))
-W("cmp", o, "psql과 파이썬을 나란히 놓아 봤어요. psql은 docker exec로 들어가서 SQL을 치고 Enter를 눌렀어요. 파이썬은 connect로 접속하고 execute로 보내요. psql은 결과를 화면에 표로 그려 주고, 파이썬은 리스트와 튜플로 받아요. 바뀌는 값은 psql에서는 SQL에 직접 적었지만, 파이썬에서는 퍼센트 s와 튜플로 넘겨요. 가장 큰 차이는 저장되는 때예요. psql은 문장마다 바로 저장해요. psycopg는 with 블록이 끝나거나 commit()을 불러야 저장해요. SQL 문장 자체는 36부터 배운 것과 똑같아요.", ("p5", EB[4][3:]))
+W("cmp", o, "psql과 파이썬을 나란히 놓아 봤어요. psql은 docker exec로 들어가서 SQL을 치고 Enter를 눌렀어요. 파이썬은 connect로 접속하고 execute로 보내요. psql은 결과를 화면에 표로 그려 주고, 파이썬은 리스트와 튜플로 받아요. 바뀌는 값은 psql에서는 SQL에 직접 적었지만, 파이썬에서는 퍼센트 s와 튜플로 넘겨요. 가장 큰 차이는 저장되는 때예요. psql은 문장마다 바로 저장해요. psycopg는 with 블록이 끝나거나 commit()을 불러야 저장해요. SQL 문장 자체는 1강부터 배운 것과 똑같아요.", ("p5", EB[4][3:]))
 
 
 def err_slide(sid, title, items, note, fix_rows, cap=None, sizes=None, top=24):
@@ -1588,7 +1588,7 @@ err_slide("e-install", "설치 오류 두 가지: uv add를 안 했거나 [binar
 err_slide("e-conn", "접속 오류 두 가지: 포트가 다르거나 비밀번호가 틀렸어요",
           [("port=5433 (컨테이너는 5432)", "e-port", None, []),
            ("password=cafe123", "e-pw", None, [])],
-          "접속에서 나는 오류 두 가지예요. 첫째는 Connection refused예요. 5433번 문을 두드렸는데 받는 서버가 없다는 뜻이에요. 수업 코드처럼 port=5433을 적고 컨테이너는 5432로 켰을 때 나요. 컨테이너가 꺼져 있어도 같은 메시지가 나요. docker ps로 my-pg가 켜져 있는지, -p 왼쪽 숫자가 DSN의 port와 같은지 봐요. 둘째는 password authentication failed예요. 서버는 찾았는데 비밀번호가 틀렸어요. 35에서 POSTGRES_PASSWORD에 적은 값과 맞춰요. 컨테이너를 켤 때 쓴 비밀번호는 볼륨이 남아 있는 동안 바뀌지 않는다는 것도 34에서 봤어요." + REAL,
+          "접속에서 나는 오류 두 가지예요. 첫째는 Connection refused예요. 5433번 문을 두드렸는데 받는 서버가 없다는 뜻이에요. 수업 코드처럼 port=5433을 적고 컨테이너는 5432로 켰을 때 나요. 컨테이너가 꺼져 있어도 같은 메시지가 나요. docker ps로 my-pg가 켜져 있는지, -p 왼쪽 숫자가 DSN의 port와 같은지 봐요. 둘째는 password authentication failed예요. 서버는 찾았는데 비밀번호가 틀렸어요. Docker와 데이터베이스 7강에서 POSTGRES_PASSWORD에 적은 값과 맞춰요. 컨테이너를 켤 때 쓴 비밀번호는 볼륨이 남아 있는 동안 바뀌지 않는다는 것도 Docker와 데이터베이스 6강에서 봤어요." + REAL,
           [("port=5433", "port=5432", "docker ps로 켜졌는지도 봐요"), ("password=cafe123", "password=cafe1234", None)])
 
 o = frame("e-fetch", EB[4], "fetchone에 괄호를 빼면 값 대신 메서드가 찍혀요", CP[4])
@@ -1601,7 +1601,7 @@ o.append(f'<div{bi("rise", 2)}>' + t.html() + '</div>')
 o.append(rbox(t, 1, "<bound method Cursor.fetchone", 3, "#FF9C94"))
 o += fixrow(96, t.y + t.h + 40, ".fetchone", ".fetchone()", 4, size=28, note_="괄호를 붙여야 실행돼요")
 o.append(caption("오류 없이 이상한 글자가 찍혀서 더 찾기 어려워요. bound method가 보이면 괄호부터 봐요.", 900, 5, size=28))
-W("e-fetch", o, "수업 코드에서 실제로 있었던 실수예요. fetchone 뒤에 괄호를 빼먹었어요. 괄호가 없으면 fetchone을 실행하지 않고, fetchone이라는 메서드 자체를 row에 담아요. 19에서 함수 이름만 적고 괄호를 안 붙였을 때와 같아요. 그래서 오류 없이 bound method Cursor.fetchone이라는 글자가 찍혀요. 결과 튜플이 아니라 메서드를 찍은 거예요. 오류가 안 나서 오히려 찾기 어려워요. 출력에 bound method가 보이면 괄호부터 확인해요." + REAL)
+W("e-fetch", o, "수업 코드에서 실제로 있었던 실수예요. fetchone 뒤에 괄호를 빼먹었어요. 괄호가 없으면 fetchone을 실행하지 않고, fetchone이라는 메서드 자체를 row에 담아요. 파이썬 프로그래밍 8강에서 함수 이름만 적고 괄호를 안 붙였을 때와 같아요. 그래서 오류 없이 bound method Cursor.fetchone이라는 글자가 찍혀요. 결과 튜플이 아니라 메서드를 찍은 거예요. 오류가 안 나서 오히려 찾기 어려워요. 출력에 bound method가 보이면 괄호부터 확인해요." + REAL)
 
 err_slide("e-params", "값 넘기기 오류 두 가지: 쉼표가 빠졌거나 %s에 따옴표를 붙였어요",
           [("(MONTH): 쉼표가 없어서 튜플이 아니라 글자", "e-tuple", None, [("TypeError", "튜플이 아니라 글자 str이 왔어요", RED)]),
@@ -1631,12 +1631,12 @@ o.append(html_)
 o.append(ed_spot(g, 2, 8, 1, bar=MAG))
 o.append(ed_spot(g, 12, 5, 2, bar=MAG))
 o.append(lspot_off(3))
-o += etag(g, 5, L[9], "39 COUNT, 40 LEFT JOIN", MAG, 1, gap=30)
+o += etag(g, 5, L[9], "4강 COUNT, 5강 LEFT JOIN", MAG, 1, gap=30)
 t = TT(run_rows("seats"), 1340, 206, size=22, w=484, tid="t-seats", maxb=990)
 o.append(f'<div{bi("rise", 3)}>' + t.html() + '</div>')
 o.append(spot_rows(t, li(t, "3자리"), li(t, "3자리"), 4, dim=0.5))
 o.append(spot_off(5))
-W("r-seats", o, "첫 번째 실제 상황이에요. 수강 신청 화면에 강좌마다 11월에 남은 자리를 보여 주고 싶어요. 강좌 표에 신청 표를 40에서 배운 LEFT JOIN으로 붙이고, 39에서 배운 COUNT로 강좌별 신청 수를 세요. 달은 퍼센트 s로 넘기고, 취소한 신청은 빼요. 신청이 없는 강좌도 0으로 나오게 LEFT JOIN을 썼어요. 파이썬에서는 정원에서 신청 수를 빼서 남은 자리를 계산해요. 12번 테니스 고급 레슨이 3자리로 가장 적어요. 수업 코드의 LIST_SQL이 LEFT JOIN으로 신청 표를 붙였던 것도 이런 목록을 만들려던 거예요." + REAL, ("p6", EB[5][3:]))
+W("r-seats", o, "첫 번째 실제 상황이에요. 수강 신청 화면에 강좌마다 11월에 남은 자리를 보여 주고 싶어요. 강좌 표에 신청 표를 5강에서 배운 LEFT JOIN으로 붙이고, 4강에서 배운 COUNT로 강좌별 신청 수를 세요. 달은 퍼센트 s로 넘기고, 취소한 신청은 빼요. 신청이 없는 강좌도 0으로 나오게 LEFT JOIN을 썼어요. 파이썬에서는 정원에서 신청 수를 빼서 남은 자리를 계산해요. 12번 테니스 고급 레슨이 3자리로 가장 적어요. 수업 코드의 LIST_SQL이 LEFT JOIN으로 신청 표를 붙였던 것도 이런 목록을 만들려던 거예요." + REAL, ("p6", EB[5][3:]))
 
 o = frame("r-dup", EB[5], "실제 상황 2 · 없는 강좌와 이미 한 신청을 먼저 막아요", CP[5])
 L = src("dup")
@@ -1652,7 +1652,7 @@ t2 = PT(rewrap(D["dup"][1]["out"], 48), 1220, t.y + t.h + 24, size=21, w=604, ti
 o.append(f'<div{bi("rise", 4)}>' + t2.html() + '</div>')
 o += [p(f"position:absolute;left:1220px;top:{t2.y + t2.h + 20}px;width:604px;font-size:24px;line-height:1.5;color:{SUB}", "188번 한 줄만 들어갔어요.", bi("rise", 4))]
 o.append(caption(f"강좌가 없으면 {kw('if not row')}로, 이미 신청했으면 {kw('fetchone()')} 결과로 먼저 막고 {kw('return')}으로 끝내요.", 900, 5, size=28))
-W("r-dup", o, "두 번째 실제 상황이에요. 4파트에서 없는 강좌를 신청했다가 TypeError가 났어요. 같은 강좌를 두 번 신청하는 것도 막아야 해요. 신청하기 전에 두 가지를 먼저 물어봐요. 수강료를 꺼낸 fetchone() 결과가 None이면 없는 강좌예요. 17에서 배운 대로 None은 False로 읽혀서 if not row로 쓸 수 있어요. 메시지를 찍고 19에서 배운 return으로 함수를 바로 끝내요. 그다음 같은 회원, 같은 강좌, 같은 달의 신청이 있는지 SELECT해요. 한 줄이라도 있으면 막아요. 30번, 5번, 5번 순서로 세 번 불렀더니 없는 강좌, 신청, 이미 신청 순서로 찍혔고, psql에서는 188번 한 줄만 들어갔어요." + REAL)
+W("r-dup", o, "두 번째 실제 상황이에요. 4파트에서 없는 강좌를 신청했다가 TypeError가 났어요. 같은 강좌를 두 번 신청하는 것도 막아야 해요. 신청하기 전에 두 가지를 먼저 물어봐요. 수강료를 꺼낸 fetchone() 결과가 None이면 없는 강좌예요. 파이썬 프로그래밍 6강에서 배운 대로 None은 False로 읽혀서 if not row로 쓸 수 있어요. 메시지를 찍고 파이썬 프로그래밍 8강에서 배운 return으로 함수를 바로 끝내요. 그다음 같은 회원, 같은 강좌, 같은 달의 신청이 있는지 SELECT해요. 한 줄이라도 있으면 막아요. 30번, 5번, 5번 순서로 세 번 불렀더니 없는 강좌, 신청, 이미 신청 순서로 찍혔고, psql에서는 188번 한 줄만 들어갔어요." + REAL)
 
 o = frame("r-receipt", EB[5], "실제 상황 3 · 회원 한 명의 11월 신청 내역을 영수증처럼 찍어요", CP[5])
 L = src("receipt")
@@ -1665,8 +1665,8 @@ o += etag(g, 3, L[9], "JOIN 두 번(40)", MAG, 1, gap=30)
 t = TT(run_rows("receipt"), 1260, 206, size=22, w=564, tid="t-rc", maxb=760)
 o.append(f'<div{bi("rise", 3)}>' + t.html() + '</div>')
 o.append(underline(4, round(t.tx), round(t.tx + t.sw("  405,000원  합계 (4개)")), round(t.top(li(t, "합계")) + t.lp - 2), MAG))
-o.append(p(f"position:absolute;left:1260px;top:{t.y + t.h + 30}px;width:564px;font-size:24px;line-height:1.55;color:{SUB}", "합계는 23의 컴프리헨션과 sum으로 파이썬에서 더했어요. 39의 SUM으로 SQL에서 더해도 같아요.", bi("rise", 4)))
-W("r-receipt", o, "세 번째 실제 상황이에요. 회원 한 명의 11월 신청 내역을 영수증처럼 찍어요. 신청 표에 회원 표와 강좌 표를 JOIN 두 번으로 붙였어요. 40에서 배운 표 세 개 JOIN이에요. 회원 번호와 달은 퍼센트 s 두 개로 넘기고, 취소는 빼요. fetchall()로 받은 리스트에서 첫 줄의 이름으로 제목을 찍고, for로 강좌마다 수강료와 이름을 찍어요. 합계는 23에서 배운 컴프리헨션으로 수강료만 모아 sum으로 더했어요. 39의 SUM으로 SQL에서 더해도 결과는 같아요. 26번 배서진 회원이 네 강좌, 405,000원이에요." + REAL)
+o.append(p(f"position:absolute;left:1260px;top:{t.y + t.h + 30}px;width:564px;font-size:24px;line-height:1.55;color:{SUB}", "합계는 파이썬 프로그래밍 12강의 컴프리헨션과 sum으로 파이썬에서 더했어요. 4강의 SUM으로 SQL에서 더해도 같아요.", bi("rise", 4)))
+W("r-receipt", o, "세 번째 실제 상황이에요. 회원 한 명의 11월 신청 내역을 영수증처럼 찍어요. 신청 표에 회원 표와 강좌 표를 JOIN 두 번으로 붙였어요. 5강에서 배운 표 세 개 JOIN이에요. 회원 번호와 달은 퍼센트 s 두 개로 넘기고, 취소는 빼요. fetchall()로 받은 리스트에서 첫 줄의 이름으로 제목을 찍고, for로 강좌마다 수강료와 이름을 찍어요. 합계는 파이썬 프로그래밍 12강에서 배운 컴프리헨션으로 수강료만 모아 sum으로 더했어요. 4강의 SUM으로 SQL에서 더해도 결과는 같아요. 26번 배서진 회원이 네 강좌, 405,000원이에요." + REAL)
 
 # =====================================================================
 # wrap-up
@@ -1724,12 +1724,12 @@ for i, (c, h, s_, a, b) in enumerate(PL):
     o.append(p(f"position:absolute;left:190px;top:{y + 70}px;font-size:22px;color:{SUB};white-space:nowrap", e(s_)))
     o.append(p(f"position:absolute;left:1524px;top:{y + 40}px;width:300px;text-align:right;font-size:28px;font-weight:700;color:{GRAY}", f"{page[a]}–{page[b]}쪽"))
 o.append(f'<div style="position:absolute;left:96px;top:{214 + len(PL) * 112}px;width:1728px;height:2px;background:{LINE}"></div>')
-o.append(p(f"position:absolute;left:96px;top:{214 + len(PL) * 112 + 34}px;font-size:26px;color:{SUB}", f"{page['why']}–{page['min']}쪽은 들어가기, {page['sum']}–{page['cheat']}쪽은 정리예요. 예제는 38부터 쓰는 스포츠 센터 수업 데이터예요."))
+o.append(p(f"position:absolute;left:96px;top:{214 + len(PL) * 112 + 34}px;font-size:26px;color:{SUB}", f"{page['why']}–{page['min']}쪽은 들어가기, {page['sum']}–{page['cheat']}쪽은 정리예요. 예제는 3강부터 쓰는 스포츠 센터 수업 데이터예요."))
 o = [x for x in o if 'id="eyebrow"' not in x]
 with open(os.path.join(OUT, "toc.html"), "w") as f:
     f.write("\n".join(o) + f"\n<aside>{e('여섯 파트로 나눴어요. 1파트는 프로젝트를 만들고 접속해요. 2파트는 결과를 튜플과 딕셔너리로 꺼내요. 3파트는 퍼센트 s로 값을 넣고, 왜 f-string으로 붙이면 안 되는지 봐요. 4파트는 수업 코드의 TODO를 채우고, 바꾼 것이 언제 저장되는지 봐요. 5파트는 psql과 비교하고 자주 나는 오류를 봐요. 6파트는 실제 상황 예제 세 개예요.')}</aside>\n</section>\n")
 
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-19T00:00:00Z"}, "lists": "css", "title": "파이썬에서 PostgreSQL 쓰기 (psycopg)", "order": ORDER,
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-19T00:00:00Z"}, "lists": "css", "title": "파이썬에서 PostgreSQL 사용하기", "order": ORDER,
         "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},

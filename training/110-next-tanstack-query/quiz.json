@@ -5,7 +5,7 @@
       "questions": [
         {
           "id": "w1",
-          "q": "109의 장바구니와 110의 주문 목록이 근본적으로 다른 점은 무엇인가요?",
+          "q": "16강의 장바구니와 17강의 주문 목록이 근본적으로 다른 점은 무엇인가요?",
           "choices": [
             "주문 목록은 배열이고 장바구니는 객체예요",
             "장바구니는 내 브라우저가 주인이라 내가 담을 때만 바뀌지만, 주문 목록은 서버(`data/orders.json`)가 주인이라 화면에 있는 건 언제든 낡을 수 있는 사본이에요",
@@ -41,7 +41,7 @@
             "`QueryClient`는 `providers.tsx`라는 파일 이름에서만 동작해서예요"
           ],
           "answer": 0,
-          "explain": "109의 `CartStoreProvider`도 `app/providers.tsx` 안으로 함께 모아 `layout.tsx`를 서버 컴포넌트로 유지해요.",
+          "explain": "16강의 `CartStoreProvider`도 `app/providers.tsx` 안으로 함께 모아 `layout.tsx`를 서버 컴포넌트로 유지해요.",
           "page": 7
         },
         {
@@ -70,7 +70,7 @@
             "컴포넌트가 다시 그려질 때마다 새 보관함이 생겨 캐시가 비는 것을 막고, 파일 맨 위에 두어 서버에서 여러 손님이 공유하는 것도 막기 위해서예요"
           ],
           "answer": 2,
-          "explain": "109의 `CartStoreProvider`가 `useState(() => createCartStore())`로 store를 만든 것과 같은 이유예요.",
+          "explain": "16강의 `CartStoreProvider`가 `useState(() => createCartStore())`로 store를 만든 것과 같은 이유예요.",
           "page": 10
         },
         {
@@ -174,7 +174,7 @@
       "questions": [
         {
           "id": "c1",
-          "q": "99의 서버 컴포넌트에서 데이터 받기와 110의 `useQuery`가 각각 더 잘 맞는 화면은 무엇인가요?",
+          "q": "6강의 서버 컴포넌트에서 데이터 받기와 17강의 `useQuery`가 각각 더 잘 맞는 화면은 무엇인가요?",
           "choices": [
             "메뉴판은 `useQuery`, 주문 현황은 서버 컴포넌트",
             "검색에 나와야 하고 열 때 한 번 보면 되는 메뉴판·소개는 서버 컴포넌트, 열어 둔 채 계속 바뀌는 주문 현황·카운터 화면은 `useQuery`",

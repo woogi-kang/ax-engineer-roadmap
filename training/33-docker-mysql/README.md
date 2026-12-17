@@ -1,12 +1,12 @@
-# 33 · Docker 3 (MySQL 컨테이너)
+# Docker와 데이터베이스 5강 · MySQL 컨테이너 실행하기
 
-> 32에서 표, 타입, 기본 키를 그림으로 읽고 SQL을 맛봤어요. 이번에는 MySQL을 컴퓨터에 설치하지 않고 컨테이너로 켜요. 데이터베이스와 표를 직접 만들고, 컨테이너를 지워도 표가 남도록 볼륨에 연결해요. 29의 `docker run`, 30의 볼륨과 compose, 31의 `docker exec 이름 명령`을 이어서 써요.
+> 4강에서 표, 타입, 기본 키를 그림으로 읽고 SQL을 맛봤어요. 이번에는 MySQL을 컴퓨터에 설치하지 않고 컨테이너로 켜요. 데이터베이스와 표를 직접 만들고, 컨테이너를 지워도 표가 남도록 볼륨에 연결해요. 1강의 `docker run`, 2강의 볼륨과 compose, 3강의 `docker exec 이름 명령`을 이어서 써요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/33-docker-mysql/docker-mysql-slides.html) · [PDF 받기](https://axroadmap.com/decks/33-docker-mysql/docker-mysql-slides.pdf) | [32 · 데이터베이스 기초 (표, 타입, 기본 키, SQL 맛보기)](../32-database-basics) | [34 · Docker 4 (PostgreSQL 컨테이너로 데이터베이스 쓰기)](../34-docker-postgres) |
+| [브라우저로 열기](https://axroadmap.com/decks/33-docker-mysql/docker-mysql-slides.html) · [PDF 받기](https://axroadmap.com/decks/33-docker-mysql/docker-mysql-slides.pdf) | [Docker와 데이터베이스 4강 · 데이터베이스 기초](../32-database-basics) | [Docker와 데이터베이스 6강 · PostgreSQL 컨테이너 사용하기](../34-docker-postgres) |
 
 <!-- /curriculum:top -->
 
@@ -22,14 +22,14 @@
 
 ## 시작하기 전에
 
-| 할 일 | 챕터 |
+| 할 일 | 강의 |
 | --- | :---: |
-| 표, 행과 열, 타입, 기본 키, SQL 네 문장 읽기 | 32 |
-| `docker pull` `run -d --name -p` `ps -a` `stop` `rm` `logs`, 포트 겹침 오류 | 29 |
-| `docker exec -it`, 볼륨 `-v 이름:경로`, `docker volume ls` `rm`, `compose.yaml`, `docker compose up -d` `ps` `down` | 30 |
-| `docker exec 이름 명령`으로 명령 하나만 실행하기 | 31 |
+| 표, 행과 열, 타입, 기본 키, SQL 네 문장 읽기 | 4강 |
+| `docker pull` `run -d --name -p` `ps -a` `stop` `rm` `logs`, 포트 겹침 오류 | 1강 |
+| `docker exec -it`, 볼륨 `-v 이름:경로`, `docker volume ls` `rm`, `compose.yaml`, `docker compose up -d` `ps` `down` | 2강 |
+| `docker exec 이름 명령`으로 명령 하나만 실행하기 | 3강 |
 
-Docker Desktop을 켜 두고 따라 쳐요. 터미널은 macOS 터미널이나 Windows Git Bash를 써요. Windows Git Bash에서는 30처럼 새 창마다 `export MSYS_NO_PATHCONV=1`을 먼저 쳐요.
+Docker Desktop을 켜 두고 따라 쳐요. 터미널은 macOS 터미널이나 Windows Git Bash를 써요. Windows Git Bash에서는 2강처럼 새 창마다 `export MSYS_NO_PATHCONV=1`을 먼저 쳐요.
 
 ## 구성
 
@@ -378,7 +378,7 @@ node ../tools/export.js slides docker-mysql-slides.pdf
 
 출력은 Docker 29.9.2, Compose v5.6.1, MySQL 8.4.13에서 `/home/kim`을 두고 실행한 결과예요.
 
-범위: `mysql:8.4`, `-e` 환경 변수 네 개, 처음 준비와 `port: 3306`, `docker exec -it db mysql -u root -p`와 bash, `-e "SQL"`, `-p비밀번호` 경고, root와 앱 계정, `SHOW DATABASES` `CREATE DATABASE` `USE` `SHOW TABLES` `CREATE TABLE` `DESCRIBE` `INSERT` `SELECT` `DROP TABLE` `DROP DATABASE`, `/var/lib/mysql`과 이름 있는 볼륨, 이름 없는 볼륨, `compose.yaml`의 `environment`와 맨 아래 `volumes:`, `docker compose exec`, `down -v`, `/docker-entrypoint-initdb.d`를 다뤄요. `WHERE`는 32에서 읽은 것으로 두고, `UPDATE`, `DELETE`, JOIN, 인덱스, 트랜잭션, `CREATE USER`와 `GRANT`, `mysqldump` 백업, 파이썬에서 접속하기, GUI 도구는 다루지 않아요. PostgreSQL은 34에서 다뤄요.
+범위: `mysql:8.4`, `-e` 환경 변수 네 개, 처음 준비와 `port: 3306`, `docker exec -it db mysql -u root -p`와 bash, `-e "SQL"`, `-p비밀번호` 경고, root와 앱 계정, `SHOW DATABASES` `CREATE DATABASE` `USE` `SHOW TABLES` `CREATE TABLE` `DESCRIBE` `INSERT` `SELECT` `DROP TABLE` `DROP DATABASE`, `/var/lib/mysql`과 이름 있는 볼륨, 이름 없는 볼륨, `compose.yaml`의 `environment`와 맨 아래 `volumes:`, `docker compose exec`, `down -v`, `/docker-entrypoint-initdb.d`를 다뤄요. `WHERE`는 4강에서 읽은 것으로 두고, `UPDATE`, `DELETE`, JOIN, 인덱스, 트랜잭션, `CREATE USER`와 `GRANT`, `mysqldump` 백업, 파이썬에서 접속하기, GUI 도구는 다루지 않아요. PostgreSQL은 6강에서 다뤄요.
 
 </details>
 
@@ -386,6 +386,6 @@ node ../tools/export.js slides docker-mysql-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 32 · 데이터베이스 기초 (표, 타입, 기본 키, SQL 맛보기)](../32-database-basics) · [커리큘럼](../README.md) · [다음: 34 · Docker 4 (PostgreSQL 컨테이너로 데이터베이스 쓰기) →](../34-docker-postgres)
+[← 이전: Docker와 데이터베이스 4강 · 데이터베이스 기초](../32-database-basics) · [커리큘럼](../README.md) · [다음: Docker와 데이터베이스 6강 · PostgreSQL 컨테이너 사용하기 →](../34-docker-postgres)
 
 <!-- /curriculum:nav -->

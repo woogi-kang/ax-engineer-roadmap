@@ -5,7 +5,7 @@
     "at": "2026-12-04T05:00:00Z"
   },
   "lists": "js",
-  "title": "JS 11: 예외 처리 (try, catch, finally, throw)",
+  "title": "예외 처리",
   "order": [
     "cover",
     "toc",

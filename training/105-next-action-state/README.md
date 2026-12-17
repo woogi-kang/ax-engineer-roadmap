@@ -1,12 +1,12 @@
-# 105 · Next.js 12: useActionState로 결과와 오류 보여 주기
+# Next.js 12강 · 폼 결과와 오류 표시 (useActionState)
 
-> 104에서 만든 `/admin`의 메뉴 추가 폼은 일은 하지만 말이 없어요. 눌러도 잘 들어갔는지 화면이 알려 주지 않고, 이름을 비우거나 가격에 `-500`을 넣어도 그대로 `data/menus.json`에 저장돼요. 브라우저의 `required`는 화면에서 누를 때만 막고, Server Action은 누구나 POST를 보낼 수 있는 주소라서 curl로 보내면 그대로 지나가요. 이 챕터에서는 React의 `useActionState`로 액션이 돌려준 값(state)을 화면에 그리고, Zod로 서버에서 이름과 가격을 검사해 칸마다 오류를 보여 줘요. 제출 중에는 `useFormStatus`로 버튼을 막고, 오류가 나도 적은 값이 사라지지 않게 돌려줘요. 104의 `~/next-cafe`(`app/admin/actions.ts`의 `createMenu`, `data/menus.ts`의 `addMenu`, `updateTag("menus")`)를 이어서 고쳐요.
+> 11강에서 만든 `/admin`의 메뉴 추가 폼은 일은 하지만 말이 없어요. 눌러도 잘 들어갔는지 화면이 알려 주지 않고, 이름을 비우거나 가격에 `-500`을 넣어도 그대로 `data/menus.json`에 저장돼요. 브라우저의 `required`는 화면에서 누를 때만 막고, Server Action은 누구나 POST를 보낼 수 있는 주소라서 curl로 보내면 그대로 지나가요. 이 챕터에서는 React의 `useActionState`로 액션이 돌려준 값(state)을 화면에 그리고, Zod로 서버에서 이름과 가격을 검사해 칸마다 오류를 보여 줘요. 제출 중에는 `useFormStatus`로 버튼을 막고, 오류가 나도 적은 값이 사라지지 않게 돌려줘요. 11강의 `~/next-cafe`(`app/admin/actions.ts`의 `createMenu`, `data/menus.ts`의 `addMenu`, `updateTag("menus")`)를 이어서 고쳐요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/105-next-action-state/next-action-state-slides.html) · [PDF 받기](https://axroadmap.com/decks/105-next-action-state/next-action-state-slides.pdf) | [104 · Next.js 11: 폼과 Server Action](../104-next-server-actions) | [106 · Next.js 13: useOptimistic와 useTransition](../106-next-optimistic) |
+| [브라우저로 열기](https://axroadmap.com/decks/105-next-action-state/next-action-state-slides.html) · [PDF 받기](https://axroadmap.com/decks/105-next-action-state/next-action-state-slides.pdf) | [Next.js 11강 · 폼과 Server Action](../104-next-server-actions) | [Next.js 13강 · 낙관적 업데이트 (useOptimistic)](../106-next-optimistic) |
 
 <!-- /curriculum:top -->
 
@@ -23,23 +23,23 @@
 
 ## 시작하기 전에
 
-- 104의 `~/next-cafe`를 이어서 고쳐요. `/admin`(`app/admin/page.tsx`)에는 `<form action={createMenu}>`가 있고, `app/admin/actions.ts`(`"use server"`)의 `createMenu(formData)`가 `addMenu(name, price)`로 `data/menus.json`에 메뉴를 더한 뒤 `updateTag("menus")`를 불러요.
-- `npm run dev`를 켜 두고 `http://localhost:3000/admin`을 봐요. 공지(`Notice`) 때문에 92의 `~/cafe-server` 파이썬 서버(`uv run python -m http.server 8000`)도 켜 두면 좋아요.
-- 58의 `<form>`과 `required`, 83의 TypeScript 타입, 98의 `'use client'`, 104의 Server Action과 JS 없이 보내지는 폼을 배운 것으로 써요.
+- 11강의 `~/next-cafe`를 이어서 고쳐요. `/admin`(`app/admin/page.tsx`)에는 `<form action={createMenu}>`가 있고, `app/admin/actions.ts`(`"use server"`)의 `createMenu(formData)`가 `addMenu(name, price)`로 `data/menus.json`에 메뉴를 더한 뒤 `updateTag("menus")`를 불러요.
+- `npm run dev`를 켜 두고 `http://localhost:3000/admin`을 봐요. 공지(`Notice`) 때문에 React 13강의 `~/cafe-server` 파이썬 서버(`uv run python -m http.server 8000`)도 켜 두면 좋아요.
+- HTML과 CSS 5강의 `<form>`과 `required`, React 4강의 TypeScript 타입, 5강의 `'use client'`, 11강의 Server Action과 JS 없이 보내지는 폼을 배운 것으로 써요.
 - 실습 중에 `data/menus.json`에 이상한 메뉴가 들어가면 그 줄을 지워서 처음 네 개로 되돌려요.
-- 다루지 않아요: `useOptimistic`으로 먼저 보여 주기(106), react-hook-form 같은 브라우저 쪽 검사 라이브러리, 로그인과 권한 확인.
+- 다루지 않아요: `useOptimistic`으로 먼저 보여 주기(13강), react-hook-form 같은 브라우저 쪽 검사 라이브러리, 로그인과 권한 확인.
 
 ## 구성
 
 | 파트 | 쪽 | 내용 |
 | --- | --- | --- |
 | 들어가기 | 1~2 | 표지, 순서 |
-| 1 · 왜 필요한가 | 3~5 | 눌러도 아무 말이 없는 104 폼, curl로 보낸 빈 이름과 `-500`과 `abc`가 그대로 저장되는 장면, 폼과 `useActionState`와 Server Action과 Zod 큰 그림 |
+| 1 · 왜 필요한가 | 3~5 | 눌러도 아무 말이 없는 11강 폼, curl로 보낸 빈 이름과 `-500`과 `abc`가 그대로 저장되는 장면, 폼과 `useActionState`와 Server Action과 Zod 큰 그림 |
 | 2 · 가장 작은 예제 | 6~8 | 액션을 `(prevState, formData)`로 바꾸고 `{ message }` 돌려주기, `'use client'`의 `MenuForm`과 `useActionState`, 결과 메시지가 보이는 응답 |
 | 3 · 하나씩 보기 | 9~12 | `[state, formAction, pending]` 세 값, `initialState`와 `MenuFormState` 타입, `prevState`는 지난번에 돌려준 값, 숨은 칸에 실린 state |
 | 4 · Zod로 서버에서 검사 | 13~18 | `npm install zod`, `z.object` 스키마, `z.string().trim().min`, `z.coerce.number().int().positive`, `safeParse`의 `success`·`data`·`error`, `z.flattenError(...).fieldErrors`로 칸별 오류 |
 | 5 · 제출 중 버튼 막기 | 19~21 | 두 번 보내면 두 번 저장되는 장면, `useFormStatus`의 `SubmitButton`, 버튼이 form 안의 자식이어야 하는 까닭 |
-| 6 · 비교하기 | 22~23 | 104 폼과 105 폼 나란히, 브라우저 검사와 서버 검사, `pending` 두 가지 |
+| 6 · 비교하기 | 22~23 | 11강 폼과 12강 폼 나란히, 브라우저 검사와 서버 검사, `pending` 두 가지 |
 | 7 · 오류와 함정 | 24~28 | 액션 모양을 안 바꾼 `TS2769`와 `formData.get is not a function`, `'use client'`를 빠뜨린 build 오류, `coerce` 없는 `z.number()`와 Zod 3 예제, 오류 뒤 비워지는 입력칸, 같은 컴포넌트의 `useFormStatus` |
 | 8 · 실제 상황 | 29~31 | 빈 이름·음수·문자·소수 검사, 1파트의 curl이 이제 막히는 것, 앞뒤 빈칸을 잘라 저장하기 |
 | 정리 | 32~34 | 막혔을 때 보는 표, 이럴 때 이렇게 해요, 한 장 요약 |
@@ -81,7 +81,7 @@ const MenuSchema = z.object({
 | `사천오백`, `abc`, `4,500` | NaN | 가격은 숫자로 적어 주세요 |
 | 빈칸 | 0 | 가격은 0원보다 커야 해요 |
 
-| | 104 | 105 |
+| | 11강 | 12강 |
 | --- | --- | --- |
 | 폼이 있는 컴포넌트 | `app/admin/page.tsx`(서버) | `components/MenuForm.tsx`(`'use client'`) |
 | 액션 모양 | `createMenu(formData)` | `createMenu(prevState, formData)` |
@@ -92,7 +92,7 @@ const MenuSchema = z.object({
 
 ## 실습
 
-### 1. 104 폼이 막지 못하는 값 보기
+### 1. 11강 폼이 막지 못하는 값 보기
 
 `npm run dev`를 켠 채 다른 터미널에서 `/admin` 페이지의 숨은 칸 이름(액션 ID)을 꺼내요. 숫자는 컴퓨터마다 달라요.
 
@@ -105,7 +105,7 @@ curl -s http://localhost:3000/admin | grep -o '\$ACTION_ID_[0-9a-f]*'
 $ACTION_ID_40f7bb4558702b95b96132d8df25a0434a5c174455
 ```
 
-브라우저를 거치지 않고 빈 이름과 음수 가격, 문자 가격을 보내요. 104에서 본 JS 없이 보내는 폼과 같은 요청이에요.
+브라우저를 거치지 않고 빈 이름과 음수 가격, 문자 가격을 보내요. 11강에서 본 JS 없이 보내는 폼과 같은 요청이에요.
 
 ```bash
 curl -s -o /dev/null -w "%{http_code}\n" -H "Origin: http://localhost:3000" http://localhost:3000/admin \
@@ -175,7 +175,7 @@ export default function MenuForm() {
 
   return (
     <form action={formAction} className="mt-6 space-y-3">
-      {/* 104의 이름 칸, 가격 칸 그대로 */}
+      {/* 11강의 이름 칸, 가격 칸 그대로 */}
       <button disabled={pending}>메뉴 추가</button>
       {state.message && <p aria-live="polite">{state.message}</p>}
     </form>
@@ -368,16 +368,16 @@ text-sm text-red-700">가격은 0원보다 커야 해요
 ```
 slides/              한 장에 한 파일 (1920×1080, 발표자 노트는 <aside>)
 tools/
-  start/             105 끝 모양 next-cafe (app, components, data)
+  start/             12강 끝 모양 next-cafe (app, components, data)
     app/admin/actions.ts         MenuSchema, MenuFormState, createMenu(prevState, formData)
     components/MenuForm.tsx      'use client', useActionState, 칸별 오류, defaultValue
     components/SubmitButton.tsx  useFormStatus로 버튼 막기
-  root/              next.config.ts, .env.example, .gitignore (102)
+  root/              next.config.ts, .env.example, .gitignore (9강)
   cafe-server/api/   notice.json
-  make_images.py     102의 메뉴 그림을 그려요
+  make_images.py     9강의 메뉴 그림을 그려요
   post.py            /admin 폼을 JS 없이 보내요(숨은 칸을 복사해 curl로)
-  zod-demo.cjs       105 스키마에 예시 값을 넣어 safeParse, flattenError 출력을 봐요
-  pages.py           장면별 파일(104 폼, 가장 작은 예제, 끝 모양, 함정 여러 개)을 tools/pages/에 써요
+  zod-demo.cjs       12강 스키마에 예시 값을 넣어 safeParse, flattenError 출력을 봐요
+  pages.py           장면별 파일(11강 폼, 가장 작은 예제, 끝 모양, 함정 여러 개)을 tools/pages/에 써요
   demo.js            dev, curl, build, tsc, zod-demo, Chromium 화면을 실제로 돌려 tools/out/에 남겨요
   gen.py             장 생성 (base.py, slides.py, slides2.py)
 next-action-state-slides.html
@@ -387,11 +387,11 @@ next-action-state-slides.pdf
 출력은 `tools/demo.js`로 실제 Next.js 16.5.1, React 19.3.1, Zod 4.6.7, TypeScript 5.9.3, Tailwind 4.3.3, Python 3 `http.server`, Playwright Chromium을 Node.js v26.14.0에서 실행해 옮겼고 경로는 `~/next-cafe`로 바꿔 적었어요. 작업용 프로젝트는 포트 3105로 띄웠고, README의 명령은 수강생 기본값인 3000으로 적었어요. 액션 ID와 `$ACTION_KEY` 값은 그 실행에서 받은 값이에요. 브라우저 화면(메시지 자리, 칸 아래 오류, 회색 버튼, 비워진 칸)은 Chromium으로 찍은 실제 화면이고, 한글은 리눅스 기본 글꼴로 그려졌어요. 회색 버튼은 2초 기다리기를 넣은 액션이 도는 동안 찍었어요. 오류 뒤 폼이 비워지는 동작은 React 19.3.1 `react-dom-client.development.js`의 `startHostTransition`이 액션을 부르기 전에 `requestFormReset`을 부르는 코드로도 확인했어요. `useFormStatus`를 form을 그리는 컴포넌트에서 부르는 함정은 `tsc`가 오류 없이 지나가고 버튼이 2초 동안 그대로인 것까지 확인했어요. `npm install zod`는 npm 10.9.9에서 받은 출력이고, eslint 관련 `npm warn ERESOLVE` 줄은 빼고 적었어요. 두 번 보내기 장면은 액션 앞에 2초 기다리기를 넣고 같은 요청을 거의 동시에 보낸 결과예요. 두 요청이 파일을 동시에 쓰면 한쪽이 `SyntaxError: Unexpected end of JSON input`으로 500이 될 때도 있어요. Google Fonts는 작업 환경에서 받을 수 없어서 `NEXT_FONT_GOOGLE_MOCKED_RESPONSES`로 가짜 글꼴 주소를 주고, `demo.js`가 그 주소에 몇 바이트짜리 가짜 파일을 돌려주는 작은 서버(포트 31105)를 띄워 build했어요. 로그에 나오는 글꼴 경고 줄은 이 때문이라 장면에서는 뺐어요.
 
 ```bash
-# 104 끝 모양(training/104-next-server-actions/tools/start)을 ~/next-cafe에 두고
+# 11강 끝 모양(training/104-next-server-actions/tools/start)을 ~/next-cafe에 두고
 cd ~/next-cafe
 npm run dev
 python3 -I ../ax-engineer-roadmap/training/105-next-action-state/tools/post.py "" -500
-# 105 끝 모양(tools/start)으로 바꾼 뒤
+# 12강 끝 모양(tools/start)으로 바꾼 뒤
 python3 -I ../ax-engineer-roadmap/training/105-next-action-state/tools/post.py 바닐라라떼 사천오백
 node ../ax-engineer-roadmap/training/105-next-action-state/tools/zod-demo.cjs table
 npm run build
@@ -414,6 +414,6 @@ node ../tools/export.js slides next-action-state-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 104 · Next.js 11: 폼과 Server Action](../104-next-server-actions) · [커리큘럼](../README.md) · [다음: 106 · Next.js 13: useOptimistic와 useTransition →](../106-next-optimistic)
+[← 이전: Next.js 11강 · 폼과 Server Action](../104-next-server-actions) · [커리큘럼](../README.md) · [다음: Next.js 13강 · 낙관적 업데이트 (useOptimistic) →](../106-next-optimistic)
 
 <!-- /curriculum:nav -->

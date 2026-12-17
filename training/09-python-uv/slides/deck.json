@@ -5,7 +5,7 @@
     "at": "2026-10-30T02:00:00Z"
   },
   "lists": "css",
-  "title": "uv로 파이썬 시작하기",
+  "title": "파이썬 개발 환경 만들기 (uv)",
   "order": [
     "cover",
     "toc",

@@ -147,7 +147,7 @@
             "`node_modules`"
           ],
           "answer": 2,
-          "explain": "`node_modules`는 용량이 크고 `npm install`로 언제든 다시 만들 수 있어서 올리지 않아요. 09에서 파이썬의 `.venv`를 올리지 않은 것과 같아요.",
+          "explain": "`node_modules`는 용량이 크고 `npm install`로 언제든 다시 만들 수 있어서 올리지 않아요. 터미널과 Git 9강에서 파이썬의 `.venv`를 올리지 않은 것과 같아요.",
           "page": 21
         }
       ]

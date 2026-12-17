@@ -11,7 +11,7 @@ LX = 96 + 800 + 40
 ix = lambda s_: next(i for i, l in enumerate(PK) if s_ in l)
 i_s, i_d, i_v = ix('"scripts"'), ix('"dependencies"'), ix('"devDependencies"')
 o.append(ep.lsp(1, i_s, 5, bar=PKG))
-o.append(p(f"position:absolute;left:{LX}px;top:{ep.ly(i_s) - 6:.0f}px;width:880px;font-size:30px;font-weight:900;color:{PKG}", "scripts · npm run 이름으로 부르는 명령 (80)", fade(1)))
+o.append(p(f"position:absolute;left:{LX}px;top:{ep.ly(i_s) - 6:.0f}px;width:880px;font-size:30px;font-weight:900;color:{PKG}", "scripts · npm run 이름으로 부르는 명령 (1강)", fade(1)))
 o.append(p(f"position:absolute;left:{LX}px;top:{ep.ly(i_s) + 50:.0f}px;width:880px;font-family:{MONO};font-size:24px;line-height:1.6;color:{INK};white-space:pre",
            e("npm run dev   → vite      개발 서버 켜기\nnpm run lint  → oxlint    코드 검사"), fade(1)))
 o.append(ep.lsp(2, i_d, 4, bar=NPMC))
@@ -22,7 +22,7 @@ o.append(p(f"position:absolute;left:{LX}px;top:{ep.ly(i_v) + 30:.0f}px;width:880
 o.append(p(f"position:absolute;left:{LX}px;top:{ep.ly(i_v) + 84:.0f}px;width:880px;font-size:24px;line-height:1.5;color:{SUB};word-break:keep-all", "번역기 vite와 typescript, 검사기 oxlint, 타입 정보 @types. 사이트를 다 만들면 손님 브라우저에는 가지 않아요", fade(3)))
 o.append(lspot_off(4))
 o.append(p(f"position:absolute;left:{LX}px;top:{ep.ly(i_v) + 230:.0f}px;width:880px;font-size:24px;line-height:1.5;color:{GRAY};word-break:keep-all", "^19.3.1은 19.x 안에서 새 판을 받아도 된다는 표시예요", fade(4)))
-W("pkg", o, "만들어진 package.json을 열어 봐요. 80에서 본 파일과 같은 모양이에요. scripts에는 npm run 뒤에 칠 이름이 있어요. dev를 치면 vite가, lint를 치면 oxlint가 실행돼요. build와 preview는 완성본을 만들 때 쓰고 82에서 봐요. dependencies에는 react와 react-dom이 있어요. 화면을 그리는 부품이라 완성된 사이트에도 같이 들어가요. devDependencies는 만들 때만 쓰는 도구예요. 번역기 vite와 typescript, 검사기 oxlint, 타입 정보를 담은 @types가 있어요. 80에서 npm install -D로 넣는다고 이름만 봤던 칸이에요. 숫자 앞 꺾쇠는 그 큰 번호 안에서 새 판을 받아도 된다는 뜻이에요." + " 파일은 create-vite가 만든 그대로예요.")
+W("pkg", o, "만들어진 package.json을 열어 봐요. 1강에서 본 파일과 같은 모양이에요. scripts에는 npm run 뒤에 칠 이름이 있어요. dev를 치면 vite가, lint를 치면 oxlint가 실행돼요. build와 preview는 완성본을 만들 때 쓰고 3강에서 봐요. dependencies에는 react와 react-dom이 있어요. 화면을 그리는 부품이라 완성된 사이트에도 같이 들어가요. devDependencies는 만들 때만 쓰는 도구예요. 번역기 vite와 typescript, 검사기 oxlint, 타입 정보를 담은 @types가 있어요. 1강에서 npm install -D로 넣는다고 이름만 봤던 칸이에요. 숫자 앞 꺾쇠는 그 큰 번호 안에서 새 판을 받아도 된다는 뜻이에요." + " 파일은 create-vite가 만든 그대로예요.")
 
 # ---- npm install ----
 o = [sec("install")] + head(PART3, "npm install이 목록대로 부품을 받아 node_modules에 넣어요", RCT)
@@ -42,7 +42,7 @@ for i, n_ in enumerate(T1):
     if new:
         o.append(tag(1160 + tw(n_ + "/", 27) + 24, y + 25, "받은 부품" if n_ == "node_modules" else "받은 판 번호 기록", NPMC, 2, 24))
 o.append(whybox("package.json에 적힌 부품을 한 번에 받아서, 하나씩 설치하지 않아도 돼요", 3))
-W("install", o, "cd로 my-cafe에 들어가서 npm install을 쳐요. package.json의 dependencies와 devDependencies를 읽고 모두 내려받아요. 적힌 건 9개인데 added 28 packages라고 나와요. 9개가 쓰는 부품까지 같이 받아서 그래요. 몇 초면 끝나요. 오른쪽 폴더를 보면 node_modules와 package-lock.json이 새로 생겼어요. node_modules에 받은 부품이 들어 있고, package-lock.json에는 실제로 받은 정확한 판 번호가 적혀요. 80에서 봤듯이 node_modules는 .gitignore에 있어서 git에 올라가지 않아요. funding 줄은 후원 안내이고, found 0 vulnerabilities는 알려진 보안 문제가 없다는 뜻이에요. 터미널마다 몇 초 걸렸는지는 다를 수 있어요." + REAL + " 크기는 du -sh node_modules로 잰 값이에요.")
+W("install", o, "cd로 my-cafe에 들어가서 npm install을 쳐요. package.json의 dependencies와 devDependencies를 읽고 모두 내려받아요. 적힌 건 9개인데 added 28 packages라고 나와요. 9개가 쓰는 부품까지 같이 받아서 그래요. 몇 초면 끝나요. 오른쪽 폴더를 보면 node_modules와 package-lock.json이 새로 생겼어요. node_modules에 받은 부품이 들어 있고, package-lock.json에는 실제로 받은 정확한 판 번호가 적혀요. 1강에서 봤듯이 node_modules는 .gitignore에 있어서 git에 올라가지 않아요. funding 줄은 후원 안내이고, found 0 vulnerabilities는 알려진 보안 문제가 없다는 뜻이에요. 터미널마다 몇 초 걸렸는지는 다를 수 있어요." + REAL + " 크기는 du -sh node_modules로 잰 값이에요.")
 
 # ---- npm run dev ----
 o = [sec("dev")] + head(PART3, "npm run dev가 서버를 켜고 주소를 알려 줘요", RCT)
@@ -51,7 +51,7 @@ o.append(p(f"position:absolute;left:96px;top:248px;font-size:22px;line-height:40
 tdv = TT(96, 300, 860, lines(LN("dev")), 30, prompt=False, h=330)
 o.append(tdv.html())
 o.append(tdv.boxw(1, tdv.find("Local"), "http://localhost:5173/", OR))
-o.append(tag(96, tdv.top + tdv.h + 40, "localhost는 내 컴퓨터, 5173은 Vite가 기다리는 번호(31의 포트)", OR, 1, 26, lead=False))
+o.append(tag(96, tdv.top + tdv.h + 40, "localhost는 내 컴퓨터, 5173은 포트(Docker와 데이터베이스 3강)", OR, 1, 26, lead=False))
 o.append(cursor(2, tdv.col(tdv.find("Local"), "http") + 160, tdv.cy(tdv.find("Local"))))
 o.append(tag(96, tdv.top + tdv.h + 92, "Mac Cmd, Windows Ctrl을 누른 채 주소를 클릭하면 브라우저가 열려요", INK, 2, 26, lead=False))
 o.append(cursor_off(3))
@@ -59,7 +59,7 @@ o.append(browser(1000, 214, 824, "localhost:5173", "vite.png", attrs=rise(3)))
 o.append(tdv.boxw(4, tdv.find("press h"), "press h + enter", GRAY))
 o.append(tag(96, tdv.top + tdv.h + 144, "h를 치고 Enter를 누르면 단축키 안내가 나와요", GRAY, 4, 24, lead=False))
 o.append(whybox("서버가 켜져 있는 동안 저장할 때마다 번역과 화면 바꾸기를 대신 해 줘요", 5))
-W("dev", o, "npm run dev를 치면 package.json의 dev 줄, 그러니까 vite가 실행돼요. 터미널이 지워지고 VITE 글자와 함께 ready가 떠요. Local 줄의 주소가 내 컴퓨터에서 이 프로젝트를 여는 주소예요. localhost는 내 컴퓨터라는 뜻이고 5173은 Vite가 기다리는 번호예요. 31에서 본 포트예요. Mac은 Cmd, Windows는 Ctrl을 누른 채 주소를 클릭하면 브라우저가 열려요. 주소창에 직접 쳐도 돼요. 서버가 켜져 있는 동안 터미널은 서버가 쓰고 있어요. 다른 명령을 치려면 터미널을 하나 더 열어요. 54의 Live Preview처럼 내 컴퓨터에서만 보는 서버예요." + REAL + SHOT)
+W("dev", o, "npm run dev를 치면 package.json의 dev 줄, 그러니까 vite가 실행돼요. 터미널이 지워지고 VITE 글자와 함께 ready가 떠요. Local 줄의 주소가 내 컴퓨터에서 이 프로젝트를 여는 주소예요. localhost는 내 컴퓨터라는 뜻이고 5173은 Vite가 기다리는 번호예요. Docker와 데이터베이스 3강에서 본 포트예요. Mac은 Cmd, Windows는 Ctrl을 누른 채 주소를 클릭하면 브라우저가 열려요. 주소창에 직접 쳐도 돼요. 서버가 켜져 있는 동안 터미널은 서버가 쓰고 있어요. 다른 명령을 치려면 터미널을 하나 더 열어요. HTML과 CSS 1강의 Live Preview처럼 내 컴퓨터에서만 보는 서버예요." + REAL + SHOT)
 
 # ---- hmr ----
 o = [sec("hmr")] + head(PART3, "App.tsx를 고쳐 저장하면 새로고침 없이 바로 바뀌어요", RCT)
@@ -79,7 +79,7 @@ o.append(compare("cmp-hmr", 961, 214 + 59, CW - 2, int(CW * 760 / 1200) - 2,
                  f'<img src="{img64("count.png")}" style="display:block;width:{CW - 2}px;height:{int(CW * 760 / 1200) - 2}px">',
                  f'<img src="{img64("hmr.png")}" style="display:block;width:{CW - 2}px;height:{int(CW * 760 / 1200) - 2}px">', start=50))
 o.append(note(960, 214 + 59 + int(CW * 760 / 1200) + 24, CW, "가운데 막대를 끌어 저장 전과 후를 비교해요. 눌러 둔 Count is 3이 그대로라 새로고침이 아니에요.", SUB, 24, rise(3)))
-W("hmr", o, "서버를 켜 둔 채로 App.tsx를 열고 h1의 Get started를 우리 카페로 바꿔 저장해요. 브라우저를 새로고침하지 않아도 제목이 바로 바뀌어요. 터미널에는 hmr update 줄이 찍혀요. HMR은 바뀐 부분만 바꿔 끼운다는 뜻이에요. 오른쪽 화면은 끌어서 비교하는 장이에요. 왼쪽이 저장 전, 오른쪽이 저장 후예요. 저장 전에 Count 버튼을 세 번 눌러 두었는데 저장한 뒤에도 3이에요. 페이지를 새로 연 게 아니라 바뀐 곳만 갈아 끼웠다는 증거예요. 54에서 Live Preview가 저장하면 다시 그려 주던 것과 비슷하지만, Vite는 번역까지 해서 보내요." + REAL + SHOT + " 저장 전과 후 그림은 같은 창 하나에서 찍었고, 그동안 페이지를 새로 연 횟수는 0번이었어요.")
+W("hmr", o, "서버를 켜 둔 채로 App.tsx를 열고 h1의 Get started를 우리 카페로 바꿔 저장해요. 브라우저를 새로고침하지 않아도 제목이 바로 바뀌어요. 터미널에는 hmr update 줄이 찍혀요. HMR은 바뀐 부분만 바꿔 끼운다는 뜻이에요. 오른쪽 화면은 끌어서 비교하는 장이에요. 왼쪽이 저장 전, 오른쪽이 저장 후예요. 저장 전에 Count 버튼을 세 번 눌러 두었는데 저장한 뒤에도 3이에요. 페이지를 새로 연 게 아니라 바뀐 곳만 갈아 끼웠다는 증거예요. HTML과 CSS 1강에서 Live Preview가 저장하면 다시 그려 주던 것과 비슷하지만, Vite는 번역까지 해서 보내요." + REAL + SHOT + " 저장 전과 후 그림은 같은 창 하나에서 찍었고, 그동안 페이지를 새로 연 횟수는 0번이었어요.")
 
 # ---- stop ----
 o = [sec("stop")] + head(PART3, "Ctrl+C로 서버를 끄면 브라우저도 연결이 끊겨요", RCT)
@@ -94,17 +94,17 @@ o.append(f'<div{rise(2)} style="position:absolute;left:1060px;top:450px;width:76
          + p(f"position:absolute;left:56px;top:176px;font-size:24px;color:{SUB}", "<b>localhost</b>에서 연결을 거부했습니다.")
          + p(f"position:absolute;left:56px;top:300px;font-family:{MONO};font-size:20px;color:{GRAY}", "ERR_CONNECTION_REFUSED") + '</div>')
 o.append(tag(1060, 900, "다시 켜려면 npm run dev", GR, 3, 28, lead=False))
-W("stop", o, "서버를 끄는 법이에요. 서버를 켠 터미널을 누르고 Ctrl과 C를 같이 눌러요. Mac도 Cmd가 아니라 control과 C예요. 18과 68에서 무한 반복을 멈출 때와 같은 키예요. 터미널에 ^C가 찍히고 프롬프트가 다시 나오면 꺼진 거예요. h를 눌러 본 단축키 안내에 있던 q 더하기 Enter로도 꺼져요. 서버가 꺼지면 브라우저를 새로고침했을 때 사이트에 연결할 수 없음이 떠요. 5173번에서 기다리는 서버가 없어서예요. 다시 보려면 npm run dev를 쳐요. VS Code를 껐다 켜도 서버는 꺼져 있어요." + REAL + " 브라우저 오류 화면은 그린 그림이고, ERR_CONNECTION_REFUSED는 서버를 끈 뒤 Playwright Chromium으로 접속했을 때 받은 실제 오류 이름이에요.")
+W("stop", o, "서버를 끄는 법이에요. 서버를 켠 터미널을 누르고 Ctrl과 C를 같이 눌러요. Mac도 Cmd가 아니라 control과 C예요. 파이썬 프로그래밍 7강과 자바스크립트 3강에서 무한 반복을 멈출 때와 같은 키예요. 터미널에 ^C가 찍히고 프롬프트가 다시 나오면 꺼진 거예요. h를 눌러 본 단축키 안내에 있던 q 더하기 Enter로도 꺼져요. 서버가 꺼지면 브라우저를 새로고침했을 때 사이트에 연결할 수 없음이 떠요. 5173번에서 기다리는 서버가 없어서예요. 다시 보려면 npm run dev를 쳐요. VS Code를 껐다 켜도 서버는 꺼져 있어요." + REAL + " 브라우저 오류 화면은 그린 그림이고, ERR_CONNECTION_REFUSED는 서버를 끈 뒤 Playwright Chromium으로 접속했을 때 받은 실제 오류 이름이에요.")
 
 # ---- compare with uv (09) ----
-o = [sec("compare-uv")] + head(PART3, "09의 uv와 하는 일이 짝지어져요", RCT)
+o = [sec("compare-uv")] + head(PART3, "터미널과 Git 9강의 uv와 하는 일이 짝지어져요", RCT)
 ROWS_U = [("프로젝트 만들기", "uv init", "npm create vite@latest …"), ("부품 목록", "pyproject.toml", "package.json"),
           ("받은 판 번호 기록", "uv.lock", "package-lock.json"), ("부품이 들어가는 곳 (git에 안 올려요)", "<code>.venv</code>", "node_modules"),
           ("목록대로 받기", "uv sync", "npm install"), ("실행하기", "uv run main.py", "npm run dev")]
 o.append(table(96, 230, 1728, ["하는 일", "파이썬 (09 uv)", "React (오늘 npm)"], [(e(a), f"<code>{e(b)}</code>" if not b.startswith("<") else b, e(c)) for a, b, c in ROWS_U],
                [560, 520, 648], fs=30, rowh=96, attrs=STAGGER(1), mono=[2], colors={2: RCT, ("h", 2): RCT}))
 o.append(caption("이름은 달라도 순서는 같아요. 만들고, 목록대로 받고, 실행해요.", order=2))
-W("compare-uv", o, "09에서 uv로 파이썬 프로젝트를 만든 것과 나란히 놓아 봐요. uv init이 npm create vite예요. 부품 목록 pyproject.toml이 package.json이고, 판 번호 기록 uv.lock이 package-lock.json이에요. 부품이 들어가는 .venv 폴더가 node_modules예요. 둘 다 git에 올리지 않고 받은 사람이 다시 만들어요. uv sync가 npm install이고, uv run이 npm run이에요. 언어는 달라도 만들고, 목록대로 받고, 실행하는 순서는 같아요.")
+W("compare-uv", o, "터미널과 Git 9강에서 uv로 파이썬 프로젝트를 만든 것과 나란히 놓아 봐요. uv init이 npm create vite예요. 부품 목록 pyproject.toml이 package.json이고, 판 번호 기록 uv.lock이 package-lock.json이에요. 부품이 들어가는 .venv 폴더가 node_modules예요. 둘 다 git에 올리지 않고 받은 사람이 다시 만들어요. uv sync가 npm install이고, uv run이 npm run이에요. 언어는 달라도 만들고, 목록대로 받고, 실행하는 순서는 같아요.")
 
 # =====================================================================================================================
 # part 4: Oxlint and ESLint
@@ -163,4 +163,4 @@ o.append(tag(96, eo.top + eo.h + 36, "plugins: react, typescript 규칙을 켜�
 o.append(lspot_off(2))
 o.append(tag(96, eo.top + eo.h + 96, "Oxlint는 JSON, ESLint는 자바스크립트 파일이에요", INK, 2, 26, lead=False))
 o.append(tag(96, eo.top + eo.h + 156, "규칙을 바꿀 일이 생길 때만 열어요", GRAY, 2, 24, lead=False))
-W("lint-config", o, "린터를 고르면 설정 파일도 달라져요. Oxlint는 .oxlintrc.json이라는 JSON 파일이에요. 72에서 배운 JSON 모양이라 읽기 쉬워요. plugins 줄이 React와 TypeScript용 규칙을 켜요. ESLint는 eslint.config.js라는 자바스크립트 파일이에요. 위에서 여러 도구를 불러와서 아래에서 합쳐요. 둘 다 create-vite가 쓸 만하게 만들어 둔 거라, 처음에는 열지 않고 그대로 써요. 규칙을 끄거나 켤 일이 생길 때 여는 파일이에요." + " 두 파일은 create-vite가 만든 그대로예요.")
+W("lint-config", o, "린터를 고르면 설정 파일도 달라져요. Oxlint는 .oxlintrc.json이라는 JSON 파일이에요. 자바스크립트 7강에서 배운 JSON 모양이라 읽기 쉬워요. plugins 줄이 React와 TypeScript용 규칙을 켜요. ESLint는 eslint.config.js라는 자바스크립트 파일이에요. 위에서 여러 도구를 불러와서 아래에서 합쳐요. 둘 다 create-vite가 쓸 만하게 만들어 둔 거라, 처음에는 열지 않고 그대로 써요. 규칙을 끄거나 켤 일이 생길 때 여는 파일이에요." + " 두 파일은 create-vite가 만든 그대로예요.")

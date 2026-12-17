@@ -1,4 +1,4 @@
-"""Generates every slide of the deck "React 10: 부모 함수를 자식에서 부르기" (89) and slides/deck.json.
+"""Generates every slide of the deck "함수를 props로 전달하기" (React 10강) and slides/deck.json.
 
 Story: 88 ended with App = Header, MenuList, Footer; MenuList keeps the search keyword and draws MenuCards, and every
 MenuCard counts its own cups with useState. The deck opens there: Header wants "장바구니 3잔" and writes {qty}, but qty

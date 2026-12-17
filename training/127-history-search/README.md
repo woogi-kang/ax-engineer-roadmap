@@ -1,4 +1,4 @@
-# 127 · 기록 거슬러 보기
+# 터미널과 Git 18강 · 변경 이력 추적하기 (log, blame)
 
 > 팀 레포에서 "이 줄은 언제, 누가, 왜 바꿨지?"가 궁금할 때 `git log`, `git blame`, `git show`로 커밋을 찾고 PR까지 따라가요.
 
@@ -6,11 +6,11 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/127-history-search/history-search-slides.html) · [PDF 받기](https://axroadmap.com/decks/127-history-search/history-search-slides.pdf) | [126 · push한 뒤 되돌리기](../126-undo-after-push) | [128 · Windows와 Mac이 섞인 팀](../128-mixed-os-team) |
+| [브라우저로 열기](https://axroadmap.com/decks/127-history-search/history-search-slides.html) · [PDF 받기](https://axroadmap.com/decks/127-history-search/history-search-slides.pdf) | [터미널과 Git 17강 · 푸시한 커밋 되돌리기](../126-undo-after-push) | [터미널과 Git 19강 · Windows·Mac 혼합 팀 설정](../128-mixed-os-team) |
 
 <!-- /curriculum:top -->
 
-02(log), 04(diff), 05(그래프), 06(팀 레포)을 마친 뒤에 봐요. 예제는 kim, lee, park 세 사람이 같이 고치는 우리 카페 레포 `cafe-app`이고, 메뉴 파일 `menu.json`의 아메리카노 가격이 4500원에서 4300원으로 바뀐 사정을 따라가요.
+2강(log), 4강(diff), 5강(그래프), 6강(팀 레포)을 마친 뒤에 봐요. 예제는 kim, lee, park 세 사람이 같이 고치는 우리 카페 레포 `cafe-app`이고, 메뉴 파일 `menu.json`의 아메리카노 가격이 4500원에서 4300원으로 바뀐 사정을 따라가요.
 
 ## 이런 분께 맞아요
 
@@ -40,7 +40,7 @@
 | 왜 바꿨지? | 커밋 | `git show 해시` |
 | 어디서 이야기했지? | PR | 커밋 위 Merge 줄, GitHub 검색 |
 
-02에서 배운 `git log --oneline`은 레포 전체 기록이에요. 뒤에 `-- 파일`을 붙이면 그 파일을 바꾼 커밋만 남아요. 빼기 두 개(`--`)는 "여기부터는 파일 이름"이라는 표시예요.
+2강에서 배운 `git log --oneline`은 레포 전체 기록이에요. 뒤에 `-- 파일`을 붙이면 그 파일을 바꾼 커밋만 남아요. 빼기 두 개(`--`)는 "여기부터는 파일 이름"이라는 표시예요.
 
 ### `git log -S`와 `git blame`의 차이
 
@@ -50,21 +50,21 @@
 
 ### 해시 자리 수
 
-`git log --oneline`은 7자리, `git blame`과 05의 Git Graph는 8자리로 보여 줘요. 앞부분이 같으면 같은 커밋이고, `git show`에는 어느 쪽을 넣어도 돼요.
+`git log --oneline`은 7자리, `git blame`과 5강의 Git Graph는 8자리로 보여 줘요. 앞부분이 같으면 같은 커밋이고, `git show`에는 어느 쪽을 넣어도 돼요.
 
 ### 커밋에서 PR로
 
-06에서 GitHub의 Merge pull request 버튼으로 합치면 그 커밋 바로 위에 `Merge pull request #15 from ...` 줄이 생겨요. 이 번호가 PR 번호예요. Merge 줄이 안 보이면 GitHub 레포의 Pull requests 검색칸에 커밋 해시를 7자리 이상 넣어요. GitHub에서 파일을 열면 위쪽의 History가 `git log -- 파일`, 파일 칸 위의 Blame이 `git blame 파일`과 같은 기록을 보여 줘요.
+6강에서 GitHub의 Merge pull request 버튼으로 합치면 그 커밋 바로 위에 `Merge pull request #15 from ...` 줄이 생겨요. 이 번호가 PR 번호예요. Merge 줄이 안 보이면 GitHub 레포의 Pull requests 검색칸에 커밋 해시를 7자리 이상 넣어요. GitHub에서 파일을 열면 위쪽의 History가 `git log -- 파일`, 파일 칸 위의 Blame이 `git blame 파일`과 같은 기록을 보여 줘요.
 
 ## 실습
 
-06에서 만든 팀 레포 `~/practice/team-intro`에서 해요. 레포마다 커밋이 달라서 해시와 이름은 내 화면에 나온 값으로 바꿔 쳐요. `#` 뒤는 설명이라 치지 않아도 돼요.
+6강에서 만든 팀 레포 `~/practice/team-intro`에서 해요. 레포마다 커밋이 달라서 해시와 이름은 내 화면에 나온 값으로 바꿔 쳐요. `#` 뒤는 설명이라 치지 않아도 돼요.
 
 ### 1. 파일 하나의 기록
 
 ```bash
 cd ~/practice/team-intro
-git log --oneline                 # 레포 전체 기록 (02)
+git log --oneline                 # 레포 전체 기록 (2강)
 git log --oneline -- README.md    # README.md를 바꾼 커밋만
 git log -p -- README.md           # 바뀐 줄까지. 맨 아래 : 이 보이면 Space로 다음 쪽, q로 나가기
 ```
@@ -148,7 +148,7 @@ node ../tools/build_player.js slides history-search-slides.html
 node ../tools/export.js slides history-search-slides.pdf
 ```
 
-터미널 출력은 git 2.43.0(Python 3.13.18로 생성)에서 실제로 실행했어요. `demo.sh`는 `mktemp -d`로 만든 임시 폴더에서 `git -c user.name=kim ...`처럼 세 사람 이름으로 커밋을 만들고, `GIT_PAGER=cat`으로 pager 없이 실행한 뒤 폴더를 지워요. GitHub 버튼으로 합친 Merge 커밋은 `git merge --no-ff`(08)로 흉내 냈어요. 슬라이드의 pager 맨 아래 `:`, VS Code 창, GitHub 화면은 그림으로 그렸어요.
+터미널 출력은 git 2.43.0(Python 3.13.18로 생성)에서 실제로 실행했어요. `demo.sh`는 `mktemp -d`로 만든 임시 폴더에서 `git -c user.name=kim ...`처럼 세 사람 이름으로 커밋을 만들고, `GIT_PAGER=cat`으로 pager 없이 실행한 뒤 폴더를 지워요. GitHub 버튼으로 합친 Merge 커밋은 `git merge --no-ff`(8강)로 흉내 냈어요. 슬라이드의 pager 맨 아래 `:`, VS Code 창, GitHub 화면은 그림으로 그렸어요.
 
 확인한 문서:
 
@@ -169,6 +169,6 @@ History 버튼 자리는 문서에 적혀 있지 않아서 실제 GitHub 화면 
 
 <!-- curriculum:nav -->
 
-[← 이전: 126 · push한 뒤 되돌리기](../126-undo-after-push) · [커리큘럼](../README.md) · [다음: 128 · Windows와 Mac이 섞인 팀 →](../128-mixed-os-team)
+[← 이전: 터미널과 Git 17강 · 푸시한 커밋 되돌리기](../126-undo-after-push) · [커리큘럼](../README.md) · [다음: 터미널과 Git 19강 · Windows·Mac 혼합 팀 설정 →](../128-mixed-os-team)
 
 <!-- /curriculum:nav -->

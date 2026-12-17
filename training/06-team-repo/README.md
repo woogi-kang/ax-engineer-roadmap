@@ -1,4 +1,4 @@
-# 06 · 팀 레포에서 같이 작업하고 충돌 풀기
+# 터미널과 Git 6강 · 함께 작업하고 충돌 해결하기
 
 > 2~3명이 팀을 짜서 GitHub에 레포 하나를 만들고, 각자 clone해서 커밋, push, pull을 해요. push가 거절되는 장면, pull로 저절로 합쳐지는 장면, 같은 줄을 고쳐 충돌이 나는 장면을 일부러 만들고 풀어요. 마지막 5부에는 브랜치와 Pull Request로 일할 때 자주 만나는 경우 8가지를 모았어요.
 
@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/06-team-repo/team-repo-slides.html) · [PDF 받기](https://axroadmap.com/decks/06-team-repo/team-repo-slides.pdf) | [05 · VS Code Git Graph로 기록 보기](../05-git-graph) | [07 · 커밋 전 변경 취소하기와 잠깐 보관하기](../07-git-restore-stash) |
+| [브라우저로 열기](https://axroadmap.com/decks/06-team-repo/team-repo-slides.html) · [PDF 받기](https://axroadmap.com/decks/06-team-repo/team-repo-slides.pdf) | [터미널과 Git 5강 · 커밋 기록 한눈에 보기](../05-git-graph) | [터미널과 Git 7강 · 변경 취소와 임시 저장 (restore, stash)](../07-git-restore-stash) |
 
 <!-- /curriculum:top -->
 
@@ -157,7 +157,7 @@ cat README.md                    # # 깃벗 팀
 4. push가 거절되면 pull해요. `--force`는 팀원 커밋을 지우니 쓰지 않아요.
 5. 충돌은 혼자 지우지 말고 고친 사람과 같이 보고 정해요.
 
-오늘은 모두 main에 바로 push했어요. 실제 팀은 각자 브랜치에서 일하고 Pull Request로 합쳐요. 그 흐름은 [03 · Git 브랜치와 협업](../03-git-branch)의 7부에 있어요.
+오늘은 모두 main에 바로 push했어요. 실제 팀은 각자 브랜치에서 일하고 Pull Request로 합쳐요. 그 흐름은 [터미널과 Git 3강 · 브랜치 만들고 합치기](../03-git-branch)의 7부에 있어요.
 
 ## 팀 작업 케이스 (5부)
 
@@ -241,6 +241,6 @@ node ../tools/export.js slides team-repo-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 05 · VS Code Git Graph로 기록 보기](../05-git-graph) · [커리큘럼](../README.md) · [다음: 07 · 커밋 전 변경 취소하기와 잠깐 보관하기 →](../07-git-restore-stash)
+[← 이전: 터미널과 Git 5강 · 커밋 기록 한눈에 보기](../05-git-graph) · [커리큘럼](../README.md) · [다음: 터미널과 Git 7강 · 변경 취소와 임시 저장 (restore, stash) →](../07-git-restore-stash)
 
 <!-- /curriculum:nav -->

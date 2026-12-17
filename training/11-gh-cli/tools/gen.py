@@ -329,14 +329,14 @@ MADE = "출력은 tools/demo.sh로 실제 gh를 실행한 결과예요."
 
 # ---------- cover ----------
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px">',
-       p("position:absolute;left:128px;top:300px;font-size:28px;font-weight:700;color:#F2B27A", "풀스택 AI/AX 엔지니어 · 11"),
-       f'<h1{SLAM(1)} style="position:absolute;left:128px;top:360px;font-size:100px;font-weight:900;line-height:1.15;color:#F6F5F1">터미널에서<br>GitHub 다루기</h1>',
+       p("position:absolute;left:128px;top:300px;font-size:28px;font-weight:700;color:#F2B27A", "풀스택 AI/AX 엔지니어 · 터미널과 Git 11강"),
+       f'<h1{SLAM(1)} style="position:absolute;left:128px;top:360px;font-size:100px;font-weight:900;line-height:1.15;color:#F6F5F1">GitHub CLI<br>사용하기</h1>',
        p("position:absolute;left:128px;top:630px;font-size:40px;line-height:1.4;color:#BFC6D4", "gh로 로그인하고<br>레포 만들고 지우기")]
 t = Term([("$", P_HOME, "gh auth login"), ("g", "✓ Logged in as kim"), ("o", ""), ("$", P_PRAC, "gh repo clone kim/team-intro"), ("o", CLONE[0])],
          1060, 330, size=30, w=980, tid="cov-term", bleed=True)
 cov.append(t.html())
 cov.append(shine(2, "cov-term"))
-W("cover", cov, "11 챕터는 GitHub 공식 터미널 도구 gh(GitHub CLI)를 다뤄요. 지금까지 레포 만들기, PR 만들기는 GitHub 웹사이트에서 버튼으로 했어요. 오늘은 같은 일을 터미널에서 해요. 로그인부터 시작해서 레포를 받고, 만들고, 지워요. 지울 때 권한이 모자라서 막히는 장면도 일부러 넣었어요. 마지막에는 이슈와 PR을 다루는 명령을 봐요.", ("intro", "들어가기"))
+W("cover", cov, "이번 챕터는 GitHub 공식 터미널 도구 gh(GitHub CLI)를 다뤄요. 지금까지 레포 만들기, PR 만들기는 GitHub 웹사이트에서 버튼으로 했어요. 오늘은 같은 일을 터미널에서 해요. 로그인부터 시작해서 레포를 받고, 만들고, 지워요. 지울 때 권한이 모자라서 막히는 장면도 일부러 넣었어요. 마지막에는 이슈와 PR을 다루는 명령을 봐요.", ("intro", "들어가기"))
 
 ORDER.append("toc")   # written last, after page numbers are known
 
@@ -365,7 +365,7 @@ mini = Term([("$", P_TI, "gh pr create")], 1180, 214, size=26, w=644, tid="t-gh"
 o.append(mini.html())
 o.append(caption("오늘은 이 버튼도 터미널에서 눌러요.", 214 + mini.h + 20, 2, left=1180, width=644, size=28, color=OR))
 o.append(cursor_off(2))
-W("why", o, "03에서 브랜치를 push한 뒤에는 브라우저로 넘어갔어요. GitHub 레포 화면에 뜬 Compare & pull request 버튼을 눌러서 PR을 열었어요. 레포를 만들 때도, 이슈를 만들 때도 터미널을 두고 브라우저로 갔어요. gh를 쓰면 같은 버튼을 터미널에서 명령으로 눌러요. 브라우저 화면은 버튼 위치만 보이게 단순하게 그렸어요.")
+W("why", o, "3강에서 브랜치를 push한 뒤에는 브라우저로 넘어갔어요. GitHub 레포 화면에 뜬 Compare & pull request 버튼을 눌러서 PR을 열었어요. 레포를 만들 때도, 이슈를 만들 때도 터미널을 두고 브라우저로 갔어요. gh를 쓰면 같은 버튼을 터미널에서 명령으로 눌러요. 브라우저 화면은 버튼 위치만 보이게 단순하게 그렸어요.")
 
 # ---------- big picture ----------
 o = frame("big", "들어가기", "git은 커밋을 주고받고, gh는 웹 버튼을 맡아요", INK)
@@ -379,7 +379,7 @@ o.append(f'<div style="position:absolute;left:96px;top:300px;width:600px;height:
          '<div style="display:flex;flex-direction:row;gap:10px;height:16px">' + "".join(f'<div style="width:16px;height:16px;border-radius:8px;background:{c}"></div>' for c in ("#F28B82", "#F2C46D", "#7FD18B")) + '</div>'
          + p("position:absolute;left:40px;top:64px;font-size:24px;font-weight:700;color:#9AA3B5", "터미널")
          + p(f"position:absolute;left:40px;top:120px;font-family:{MONO};font-size:72px;font-weight:700;line-height:1.2;color:#8FB3FF", "git")
-         + p("position:absolute;left:40px;top:212px;font-size:24px;color:#C9D1DF", "02부터 써 온 기록 도구")
+         + p("position:absolute;left:40px;top:212px;font-size:24px;color:#C9D1DF", "2강부터 써 온 기록 도구")
          + p(f"position:absolute;left:40px;top:268px;font-family:{MONO};font-size:72px;font-weight:700;line-height:1.2;color:#F2C46D", "gh")
          + p("position:absolute;left:40px;top:358px;font-size:24px;color:#C9D1DF", "오늘 배울 GitHub 도구") + '</div>')
 o.append(f'<div style="position:absolute;left:1224px;top:300px;width:600px;height:400px;background:#F0EBFD;border-radius:22px"></div>')
@@ -433,10 +433,10 @@ t = Term([("c", "# Mac"), ("$", P_HOME, "brew install gh"), ("c", ""), ("c", "# 
           ("$", P_HOME, "gh --version"), ("o", VERSION[0]), ("o", VERSION[1])], 96, 214, size=36, w=1728, lh=1.62)
 t.band(7, 8, order=2)
 o.append(t.html())
-o += tag(t, 1, "09에서 uv를 설치한 Homebrew", BL, 1)
+o += tag(t, 1, "9강에서 uv를 설치한 Homebrew", BL, 1)
 o += tag(t, 4, "끝나면 Git Bash를 다시 열어요", BL, 1)
 o += tag(t, 7, "숫자는 설치한 날마다 달라요", GRAY, 2)
-W("install", o, "Mac은 09에서 uv를 설치할 때 쓴 Homebrew로 brew install gh를 쳐요. Windows는 winget으로 설치해요. 대소문자까지 GitHub.cli 그대로 적어요. 설치 직후 Git Bash가 gh를 못 찾으면 창을 닫고 다시 열어요. 마지막으로 gh --version을 쳐서 버전이 나오면 설치가 끝난 거예요. 설치 화면은 이 자료를 만든 환경에서 실행할 수 없어서 옮기지 않았어요. gh --version 출력은 실제로 실행한 결과예요. 버전 숫자는 설치한 날에 따라 달라요.")
+W("install", o, "Mac은 9강에서 uv를 설치할 때 쓴 Homebrew로 brew install gh를 쳐요. Windows는 winget으로 설치해요. 대소문자까지 GitHub.cli 그대로 적어요. 설치 직후 Git Bash가 gh를 못 찾으면 창을 닫고 다시 열어요. 마지막으로 gh --version을 쳐서 버전이 나오면 설치가 끝난 거예요. 설치 화면은 이 자료를 만든 환경에서 실행할 수 없어서 옮기지 않았어요. gh --version 출력은 실제로 실행한 결과예요. 버전 숫자는 설치한 날에 따라 달라요.")
 
 o = frame("status0", EB1, "gh auth status로 로그인했는지 물어봐요", BL)
 t = Term([("$", P_HOME, "gh auth status"), ("o", NOT_LOGGED)], 96, 214, size=32, w=1728)
@@ -452,11 +452,11 @@ QS = [("login1", "질문 1 · 어떤 GitHub을 쓰나요?", "? Where do you use 
        "github.com 웹사이트를 쓰니 고른 그대로 Enter예요. Other는 회사 전용 GitHub일 때 골라요.",
        "gh auth login을 치면 질문이 네 개 나와요. 한 장에 하나씩 볼게요. 첫 질문은 어떤 GitHub을 쓰는지예요. 우리는 github.com을 쓰니 GitHub.com이 골라진 상태에서 Enter를 눌러요. 위아래 화살표로 고르고 Enter로 정해요. 질문 끝의 Use arrows to move가 그 뜻이에요. 아래 칸에 고른 답이 하나씩 쌓여요."),
       ("login2", "질문 2 · git은 어떤 주소로 주고받을까요?", "? What is your preferred protocol for Git operations on this host?  [Use arrows to move, type to filter]", ["> HTTPS", "  SSH"], "HTTPS", "Enter",
-       "02부터 써 온 https:// 주소 방식이에요. SSH는 열쇠 파일을 따로 만들어야 해서 이 과정에서는 쓰지 않아요.",
-       "두 번째 질문은 git이 GitHub과 주고받을 때 어떤 주소를 쓸지예요. 02에서 git remote add origin https://github.com/... 처럼 https 주소를 썼어요. 그래서 HTTPS 그대로 Enter예요. SSH는 내 컴퓨터에 열쇠 파일을 만들어 등록하는 방식이라 이 과정에서는 다루지 않아요."),
+       "2강부터 써 온 https:// 주소 방식이에요. SSH는 열쇠 파일을 따로 만들어야 해서 이 과정에서는 쓰지 않아요.",
+       "두 번째 질문은 git이 GitHub과 주고받을 때 어떤 주소를 쓸지예요. 2강에서 git remote add origin https://github.com/... 처럼 https 주소를 썼어요. 그래서 HTTPS 그대로 Enter예요. SSH는 내 컴퓨터에 열쇠 파일을 만들어 등록하는 방식이라 이 과정에서는 다루지 않아요."),
       ("login3", "질문 3 · git도 같이 로그인할까요?", "? Authenticate Git with your GitHub credentials? (Y/n)", [], "Yes", "Enter",
        "Yes로 하면 git push 할 때도 gh 로그인을 써요. 대문자 Y가 기본값이라 Enter만 눌러도 Yes예요.",
-       "세 번째 질문이 오늘 가장 반가운 질문이에요. git도 gh의 로그인 정보를 쓰게 할지 물어요. (Y/n)에서 대문자 Y가 기본값이라 Enter만 눌러도 Yes예요. 02의 첫 push에서 GitHub 로그인 창이나 토큰 입력 창이 떴던 것 기억나죠? Yes로 하면 그 창이 더는 뜨지 않아요."),
+       "세 번째 질문이 오늘 가장 반가운 질문이에요. git도 gh의 로그인 정보를 쓰게 할지 물어요. (Y/n)에서 대문자 Y가 기본값이라 Enter만 눌러도 Yes예요. 2강의 첫 push에서 GitHub 로그인 창이나 토큰 입력 창이 떴던 것 기억나죠? Yes로 하면 그 창이 더는 뜨지 않아요."),
       ("login4", "질문 4 · 어떻게 로그인할까요?", "? How would you like to authenticate GitHub CLI?  [Use arrows to move, type to filter]", ["> Login with a web browser", "  Paste an authentication token"], "Login with a web browser", "Enter",
        "브라우저로 로그인해요. 토큰을 직접 만들어 붙여 넣는 방법은 쓰지 않아요.",
        "마지막 질문은 로그인 방법이에요. Login with a web browser가 가장 쉬워요. 브라우저에서 GitHub에 이미 로그인돼 있으면 버튼 두 번이면 끝나요. Paste an authentication token은 GitHub 설정에서 토큰을 직접 만들어 붙이는 방법이에요. 이 과정에서는 쓰지 않아요.")]
@@ -548,8 +548,8 @@ for k, (txt, c, mono) in enumerate(nodes):
 for k in range(2):
     x1, x2 = xs[k] + 520 + 10, xs[k + 1] - 12
     o.append(svg(arrow_path(f"M{x1},{fy + 55} L{x2},{fy + 55}", "#9AA3B5", 4) + head_at(x2 + 2, fy + 55, 0, "#9AA3B5", 14), 3 + k))
-o.append(caption("02의 첫 push에서 뜨던 로그인 창이 이제 안 떠요.", 920, 4, size=30, color=SUB))
-W("gitcred", o, "질문 3에서 Yes를 고르면 gh가 git 설정 파일(~/.gitconfig)에 두 줄을 넣어요. credential은 로그인 정보라는 뜻이에요. github.com에 push 할 때 로그인 정보는 gh auth git-credential에게 물어보라는 설정이에요. 그래서 git push origin main을 치면 git이 gh에게 출입증을 받아서 바로 올려요. 위쪽 [pull] rebase = false는 06에서 넣은 pull 설정이에요. helper = 처럼 빈 줄도 gh가 일부러 넣은 거라 지우지 않아요. 파일 내용은 tools/demo.sh에서 실제로 실행한 결과고, 위아래는 …로 줄였어요. Windows는 /usr/local/bin 자리의 설치 경로가 달라요.")
+o.append(caption("2강의 첫 push에서 뜨던 로그인 창이 이제 안 떠요.", 920, 4, size=30, color=SUB))
+W("gitcred", o, "질문 3에서 Yes를 고르면 gh가 git 설정 파일(~/.gitconfig)에 두 줄을 넣어요. credential은 로그인 정보라는 뜻이에요. github.com에 push 할 때 로그인 정보는 gh auth git-credential에게 물어보라는 설정이에요. 그래서 git push origin main을 치면 git이 gh에게 출입증을 받아서 바로 올려요. 위쪽 [pull] rebase = false는 6강에서 넣은 pull 설정이에요. helper = 처럼 빈 줄도 gh가 일부러 넣은 거라 지우지 않아요. 파일 내용은 tools/demo.sh에서 실제로 실행한 결과고, 위아래는 …로 줄였어요. Windows는 /usr/local/bin 자리의 설치 경로가 달라요.")
 
 # ---------- part 2: connect existing repos ----------
 EB2 = "2. 이미 있는 레포 연결하기"
@@ -569,7 +569,7 @@ o.append(p(f"position:absolute;left:96px;top:394px;font-family:{MONO};font-size:
 t = Term([("$", P_PRAC, "gh repo clone kim/team-intro")] + [("o", l) for l in CLONE], 96, 520, size=26, w=1728, attrs=bi("rise", 3))
 o.append(t.html())
 o += tag(t, 1, "git clone과 같은 출력", GR, 3)
-W("clone", o, "06에서 팀 레포 team-intro를 git clone으로 받았어요. gh는 같은 일을 gh repo clone 주인/이름으로 해요. 주소 앞의 https://github.com/와 뒤의 .git을 안 적어도 돼요. 아래 출력의 첫 줄 Cloning into는 git clone과 똑같아요. gh가 속에서 git clone을 부르기 때문이에요. 실습할 땐 kim 자리에 팀장 아이디를 적어요. " + MADE, ("connect", "이미 있는 레포 연결하기"))
+W("clone", o, "6강에서 팀 레포 team-intro를 git clone으로 받았어요. gh는 같은 일을 gh repo clone 주인/이름으로 해요. 주소 앞의 https://github.com/와 뒤의 .git을 안 적어도 돼요. 아래 출력의 첫 줄 Cloning into는 git clone과 똑같아요. gh가 속에서 git clone을 부르기 때문이에요. 실습할 땐 kim 자리에 팀장 아이디를 적어요. " + MADE, ("connect", "이미 있는 레포 연결하기"))
 
 o = frame("clone-check", EB2, "gh로 받은 폴더도 git으로 받은 폴더와 똑같아요", GR)
 t = Term([("$", P_PRAC, "cd team-intro"), ("$", P_TI, "git remote -v")] + [("o", l) for l in REMOTE_TI] + [("o", ""), ("$", P_TI, "git log --oneline")] + [("o", l) for l in LOG_TI],
@@ -578,10 +578,10 @@ t.band(2, 3, order=1)
 t.band(6, 7, order=2)
 o.append(t.html())
 o += tag(t, 2, "origin도 그대로", GR, 1)
-o += tag(t, 6, "06의 커밋 그대로", GR, 2)
+o += tag(t, 6, "6강의 커밋 그대로", GR, 2)
 o.append(caption(f"push, pull도 지금처럼 {cmd('git push origin main')}, {cmd('git pull origin main')}으로 해요.", t.y + t.h + 48, 3, size=30))
 o.append(caption("반대로 git clone으로 받은 폴더에서도 gh를 바로 쓸 수 있어요.", t.y + t.h + 110, 3, size=30, color=SUB))
-W("clone-check", o, "받은 폴더에 들어가서 git remote -v를 쳐요. origin이 https://github.com/kim/team-intro.git으로 등록돼 있어요. git clone으로 받았을 때와 같아요. git log --oneline에도 06에서 만든 커밋이 그대로 있어요. 그래서 push, pull 명령도 그대로예요. 반대로 06에서 git clone으로 받은 폴더에서도 gh 명령을 바로 쓸 수 있어요. 다음 장에서 보는 gh repo view는 origin 주소를 읽고 어느 레포인지 알아내요.")
+W("clone-check", o, "받은 폴더에 들어가서 git remote -v를 쳐요. origin이 https://github.com/kim/team-intro.git으로 등록돼 있어요. git clone으로 받았을 때와 같아요. git log --oneline에도 6강에서 만든 커밋이 그대로 있어요. 그래서 push, pull 명령도 그대로예요. 반대로 6강에서 git clone으로 받은 폴더에서도 gh 명령을 바로 쓸 수 있어요. 다음 장에서 보는 gh repo view는 origin 주소를 읽고 어느 레포인지 알아내요.")
 
 o = frame("view", EB2, "레포 폴더 안에서는 gh repo view, gh browse만 쳐도 돼요", GR)
 t = Term([("$", P_TI, "gh repo view")] + [("o", l) for l in VIEW], 96, 214, size=26, w=1100, lh=1.6)
@@ -601,7 +601,7 @@ o.append(t.html())
 nx = t.tx - 12
 o.append(pen_box(1, round(nx), round(t.top(5) - 4), round(t.sw("kim/team-intro") + 24), round(2 * t.lp + 8), GR))
 o.append(caption("clone, delete에 적을 주인/이름은 이 칸에서 복사해요.", t.y + t.h + 40, 1, color=GR, size=30))
-W("repo-list", o, "gh repo list는 내 계정의 레포 목록을 보여 줘요. 특정 레포 안에서 쓰는 명령이 아니라서 어느 폴더에서 쳐도 결과가 같아요. kim/hello-git은 02에서 만든 레포, kim/team-intro는 06의 팀 레포예요. INFO 칸의 public은 누구나 볼 수 있는 레포라는 뜻이에요. clone이나 delete에 적을 주인/이름이 헷갈리면 NAME 칸에서 확인해요.")
+W("repo-list", o, "gh repo list는 내 계정의 레포 목록을 보여 줘요. 특정 레포 안에서 쓰는 명령이 아니라서 어느 폴더에서 쳐도 결과가 같아요. kim/hello-git은 2강에서 만든 레포, kim/team-intro는 6강의 팀 레포예요. INFO 칸의 public은 누구나 볼 수 있는 레포라는 뜻이에요. clone이나 delete에 적을 주인/이름이 헷갈리면 NAME 칸에서 확인해요.")
 
 # ---------- part 3: create ----------
 EB3 = "3. 새 레포 만들기"
@@ -619,7 +619,7 @@ o.append(svg(arrow_path("M880,290 C930,290 930,290 930,370 L930,640 C930,700 930
 t = Term([("$", P_MN, "gh repo create my-notes"), ("o", "    --public --source=. --remote=origin")], 1000, 420, size=28, w=824, attrs=bi("rise", 5))
 o.append(t.html())
 o.append(caption("만들고 origin에 연결하는 데까지 gh가 해요.<br>push는 지금처럼 git으로 해요.", 760, 5, left=1000, width=824, size=28))
-W("create-why", o, "02에서 레포를 GitHub에 올릴 때 네 단계를 거쳤어요. 웹에서 New를 누르고, 이름을 적고 Create repository를 누르고, 주소를 복사해서 git remote add origin으로 연결했어요. gh repo create는 이 네 단계를 한 줄로 해요. 다만 push는 하지 않아요. push는 지금까지처럼 git push origin main으로 직접 쳐요. 오른쪽 명령은 화면에 맞추려고 두 줄로 나눠 적었어요. 실제로는 한 줄로 쳐요.", ("create", "새 레포 만들기"))
+W("create-why", o, "2강에서 레포를 GitHub에 올릴 때 네 단계를 거쳤어요. 웹에서 New를 누르고, 이름을 적고 Create repository를 누르고, 주소를 복사해서 git remote add origin으로 연결했어요. gh repo create는 이 네 단계를 한 줄로 해요. 다만 push는 하지 않아요. push는 지금까지처럼 git push origin main으로 직접 쳐요. 오른쪽 명령은 화면에 맞추려고 두 줄로 나눠 적었어요. 실제로는 한 줄로 쳐요.", ("create", "새 레포 만들기"))
 
 o = frame("create-prep", EB3, "먼저 내 컴퓨터에 저장소와 커밋 하나를 만들어요", TEAL)
 t = Term([("$", P_PRAC, "mkdir my-notes"), ("$", P_PRAC, "cd my-notes"), ("$", P_MN, "git init"), ("o", INIT),
@@ -628,7 +628,7 @@ t = Term([("$", P_PRAC, "mkdir my-notes"), ("$", P_PRAC, "cd my-notes"), ("$", P
 t.band(6, 9, order=1)
 o.append(t.html())
 o += tag(t, 7, "이 커밋을 GitHub에 올려요", TEAL, 1)
-W("create-prep", o, "새 레포는 내 컴퓨터 폴더에서 시작해요. 01의 mkdir, cd로 my-notes 폴더를 만들고 들어가요. 02에서 한 대로 git init, README.md 만들기, git add, git commit -m까지 쳐요. 커밋이 있어야 다음 장에서 GitHub에 올릴 내용이 생겨요. 출력은 tools/demo.sh에서 실제로 실행한 결과고, 커밋 해시는 칠 때마다 달라요.")
+W("create-prep", o, "새 레포는 내 컴퓨터 폴더에서 시작해요. 1강의 mkdir, cd로 my-notes 폴더를 만들고 들어가요. 2강에서 한 대로 git init, README.md 만들기, git add, git commit -m까지 쳐요. 커밋이 있어야 다음 장에서 GitHub에 올릴 내용이 생겨요. 출력은 tools/demo.sh에서 실제로 실행한 결과고, 커밋 해시는 칠 때마다 달라요.")
 
 o = frame("create", EB3, "gh repo create로 레포를 만들고 origin까지 연결해요", TEAL)
 o += parts(96, 226, [("gh repo create", INK, None, None), ("my-notes", TEAL, "GitHub에 만들<br>레포 이름", None), ("--public", TEAL, "누구나 보기<br>(나만: --private)", None),
@@ -755,8 +755,8 @@ o += tag(t, 6, "my-notes가 없어요", GRAY, 1)
 t2 = Term([("$", P_MN, "git push origin main"), ("e", "fatal: repository"), ("e", "'https://github.com/kim/my-notes.git/'"), ("e", "not found")], 1208, 300, size=21, w=616, tid="t-push", attrs=bi("rise", 2))
 o.append(t2.html())
 o.append(caption("내 폴더는 남아 있어요. GitHub 쪽이 없어서 push하면 not found가 나요.", t2.y + t2.h + 30, 2, left=1208, width=616, size=26))
-o.append(caption(f"폴더도 필요 없으면 01의 {cmd('rm -r')}로 지워요.", t2.y + t2.h + 150, 2, left=1208, width=616, size=26, color=SUB))
-W("del-ok", o, "같은 명령을 다시 쳐요. 이름을 한 번 더 치면 Deleted repository가 나와요. gh repo list에서도 my-notes가 사라졌어요. 내 컴퓨터의 my-notes 폴더는 남아 있어요. 거기서 git push origin main을 치면 GitHub 쪽 레포가 없어서 repository not found가 나요. 폴더가 필요 없으면 01에서 배운 rm -r로 지워요. 레포 지우기는 이름을 다시 치는 확인과 delete_repo 권한 확인, 두 번을 거쳐요. 오른쪽 에러는 화면에 맞추려고 세 줄로 나눴어요. " + MADE)
+o.append(caption(f"폴더도 필요 없으면 1강의 {cmd('rm -r')}로 지워요.", t2.y + t2.h + 150, 2, left=1208, width=616, size=26, color=SUB))
+W("del-ok", o, "같은 명령을 다시 쳐요. 이름을 한 번 더 치면 Deleted repository가 나와요. gh repo list에서도 my-notes가 사라졌어요. 내 컴퓨터의 my-notes 폴더는 남아 있어요. 거기서 git push origin main을 치면 GitHub 쪽 레포가 없어서 repository not found가 나요. 폴더가 필요 없으면 1강에서 배운 rm -r로 지워요. 레포 지우기는 이름을 다시 치는 확인과 delete_repo 권한 확인, 두 번을 거쳐요. 오른쪽 에러는 화면에 맞추려고 세 줄로 나눴어요. " + MADE)
 
 # ---------- part 5: everyday gh ----------
 EB5 = "5. 자주 쓰는 gh 명령"
@@ -780,7 +780,7 @@ t.band(11, 14, order=2)
 o.append(t.html())
 o += tag(t, 7, "먼저 push", BL, 1)
 o += tag(t, 14, "PR 주소", OR, 2)
-W("pr-create", o, "03에서 브랜치를 만들어 push한 뒤 웹에서 Compare & pull request 버튼으로 PR을 열었어요. 위쪽은 03과 같은 순서예요. 브랜치를 만들고, 고치고, 커밋하고, git push origin feature/kim-hobby로 올려요. 아래 gh pr create가 웹 버튼을 대신해요. --title은 PR 제목, --body는 내용이에요. 꼭 push를 먼저 해요. push 전에 gh pr create를 치면 gh가 브랜치를 어디에 push할지 되물어요. push 출력의 가운데는 …로 줄였어요.")
+W("pr-create", o, "3강에서 브랜치를 만들어 push한 뒤 웹에서 Compare & pull request 버튼으로 PR을 열었어요. 위쪽은 3강과 같은 순서예요. 브랜치를 만들고, 고치고, 커밋하고, git push origin feature/kim-hobby로 올려요. 아래 gh pr create가 웹 버튼을 대신해요. --title은 PR 제목, --body는 내용이에요. 꼭 push를 먼저 해요. push 전에 gh pr create를 치면 gh가 브랜치를 어디에 push할지 되물어요. push 출력의 가운데는 …로 줄였어요.")
 
 o = frame("pr-view", EB5, "gh pr list, gh pr view로 PR을 터미널에서 봐요", OR)
 t = Term([("$", P_TI, "gh pr list")] + [("o", l) for l in PR_LIST[1:]] + [("o", ""), ("$", P_TI, "gh pr view 2")] + [("o", l) for l in PR_VIEW], 96, 214, size=26, w=1728, lh=1.45)
@@ -800,8 +800,8 @@ o += tag(t, 1, "합쳤어요", OR, 1)
 t2 = Term([("$", P_TI, "git log --oneline")] + [("o", l[:30] + ("…" if len(l) > 30 else "")) for l in LOG_AFTER], 1280, 214, size=18, w=544, tid="t-log", attrs=SLIDE(2, 300, 0))
 t2.band(1, order=2)
 o.append(t2.html())
-o.append(caption(f"{cmd('--merge')}는 08에서 본 Merge 버튼 세 가지 중 Create a merge commit이에요.", 480, 3, left=1280, width=544, size=26))
-W("pr-merge", o, "리뷰가 끝난 PR은 gh pr merge로 합쳐요. --merge는 08에서 본 PR Merge 버튼 세 가지 중 Create a merge commit과 같아요. --squash, --rebase 옵션도 있으니 팀이 정한 방식을 골라요. 합친 것은 GitHub의 main이라 내 컴퓨터는 아직 그대로예요. git checkout main, git pull origin main으로 받아 와요. pull 출력은 위쪽 받는 과정을 …로 줄였어요. 오른쪽 git log 맨 위에 Merge pull request #2 커밋이 생겼어요. 화면에 맞추려고 커밋 메시지 뒤를 줄였어요.")
+o.append(caption(f"{cmd('--merge')}는 8강에서 본 Merge 버튼 세 가지 중 Create a merge commit이에요.", 480, 3, left=1280, width=544, size=26))
+W("pr-merge", o, "리뷰가 끝난 PR은 gh pr merge로 합쳐요. --merge는 8강에서 본 PR Merge 버튼 세 가지 중 Create a merge commit과 같아요. --squash, --rebase 옵션도 있으니 팀이 정한 방식을 골라요. 합친 것은 GitHub의 main이라 내 컴퓨터는 아직 그대로예요. git checkout main, git pull origin main으로 받아 와요. pull 출력은 위쪽 받는 과정을 …로 줄였어요. 오른쪽 git log 맨 위에 Merge pull request #2 커밋이 생겼어요. 화면에 맞추려고 커밋 메시지 뒤를 줄였어요.")
 
 o = frame("help", EB5, "다른 명령은 gh --help에서 찾아요", OR)
 used = ("auth", "browse", "issue", "pr", "repo")
@@ -877,9 +877,9 @@ o.append(f'<div style="position:absolute;left:96px;top:{220 + 5 * 136}px;width:1
 o.append(p(f"position:absolute;left:96px;top:940px;font-size:26px;color:{SUB}", f"{page['why']}–{page['map']}쪽은 들어가기, {page['trouble']}–{page['cheatsheet']}쪽은 막힐 때와 한 장 요약이에요."))
 o = [x for x in o if 'id="eyebrow"' not in x]
 with open(os.path.join(OUT, "toc.html"), "w") as f:
-    f.write("\n".join(o) + f"\n<aside>{e('다섯 파트로 나눴어요. 1파트에서 한 번 로그인해 두면 나머지는 모두 그 로그인을 써요. 2파트는 06의 team-intro를, 3파트와 4파트는 새로 만드는 연습용 레포 my-notes를 써요. 5파트는 다시 team-intro로 돌아와요.')}</aside>\n</section>\n")
+    f.write("\n".join(o) + f"\n<aside>{e('다섯 파트로 나눴어요. 1파트에서 한 번 로그인해 두면 나머지는 모두 그 로그인을 써요. 2파트는 6강의 team-intro를, 3파트와 4파트는 새로 만드는 연습용 레포 my-notes를 써요. 5파트는 다시 team-intro로 돌아와요.')}</aside>\n</section>\n")
 
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-02T02:00:00Z"}, "lists": "css", "title": "터미널에서 GitHub 다루기", "order": ORDER,
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-02T02:00:00Z"}, "lists": "css", "title": "GitHub CLI 사용하기", "order": ORDER,
         "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},

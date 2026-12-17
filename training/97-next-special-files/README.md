@@ -1,12 +1,12 @@
-# 97 · Next.js 4: App Router 특수 파일
+# Next.js 4강 · App Router 특수 파일
 
-> 96에서 `app` 안의 폴더가 곧 주소가 된다는 것을 봤어요. 이번에는 그 폴더 안에 두는 이름이 정해진 파일 다섯 개(`page.tsx`, `layout.tsx`, `loading.tsx`, `error.tsx`, `not-found.tsx`)를 배워요. 메뉴를 2초 늦게 주고 가끔 실패하는 `getMenus` 함수를 만들고, 파일마다 그 파일이 없으면 손님이 어떤 화면을 만나는지부터 봐요. 93에서 `loading`과 `error` state로 직접 만든 일을 Next.js가 파일 이름으로 나눠 맡는다는 것도 나란히 비교해요. 실습은 95에서 만든 `~/next-cafe`를 이어서 고쳐요.
+> 3강에서 `app` 안의 폴더가 곧 주소가 된다는 것을 봤어요. 이번에는 그 폴더 안에 두는 이름이 정해진 파일 다섯 개(`page.tsx`, `layout.tsx`, `loading.tsx`, `error.tsx`, `not-found.tsx`)를 배워요. 메뉴를 2초 늦게 주고 가끔 실패하는 `getMenus` 함수를 만들고, 파일마다 그 파일이 없으면 손님이 어떤 화면을 만나는지부터 봐요. React 14강에서 `loading`과 `error` state로 직접 만든 일을 Next.js가 파일 이름으로 나눠 맡는다는 것도 나란히 비교해요. 실습은 2강에서 만든 `~/next-cafe`를 이어서 고쳐요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/97-next-special-files/next-special-files-slides.html) · [PDF 받기](https://axroadmap.com/decks/97-next-special-files/next-special-files-slides.pdf) | [96 · Next.js 3: 폴더로 만드는 페이지 주소](../96-next-routing) | [98 · Next.js 5: 서버 컴포넌트와 'use client'](../98-next-server-client) |
+| [브라우저로 열기](https://axroadmap.com/decks/97-next-special-files/next-special-files-slides.html) · [PDF 받기](https://axroadmap.com/decks/97-next-special-files/next-special-files-slides.pdf) | [Next.js 3강 · 파일 기반 라우팅](../96-next-routing) | [Next.js 5강 · 서버 컴포넌트와 클라이언트 컴포넌트](../98-next-server-client) |
 
 <!-- /curriculum:top -->
 
@@ -15,26 +15,26 @@
 - 주소 하나를 여는 동안의 다섯 순간(화면, 틀, 기다림, 실패, 없음)과 그 순간을 맡는 파일 이름을 짝지을 수 있어요.
 - 폴더만 있으면 404이고 `page.tsx`가 있어야 주소가 열린다는 것을 설명할 수 있어요.
 - `layout.tsx`의 `{children}` 자리에 page가 들어오고, 페이지를 옮겨도 layout은 그대로라는 것을 확인할 수 있어요.
-- `loading.tsx`를 두어 기다리는 동안 안내를 보여 주고, 93의 `loading` state와 비교할 수 있어요.
+- `loading.tsx`를 두어 기다리는 동안 안내를 보여 주고, React 14강의 `loading` state와 비교할 수 있어요.
 - `error.tsx`에 `"use client"`를 붙이고 `retry`로 다시 시도 버튼을 만들 수 있어요.
 - 없는 데이터에서 `notFound()`를 부르고 `not-found.tsx`로 안내를 바꿀 수 있어요.
 - 파일 이름을 틀렸을 때와 루트 레이아웃에서 html과 body를 빠뜨렸을 때 나는 일을 알아볼 수 있어요.
 
 ## 시작하기 전에
 
-- 95에서 만든 `~/next-cafe`(create-next-app 16.5.1, 추천 설정)와 96의 페이지(`/`, `/menu`, `/menu/[id]`, `/about`), `/about/map`, `data/menus.ts`, 메뉴 줄(`nav`)이 든 `app/layout.tsx`를 그대로 써요. 상세 페이지는 96에서 없는 번호를 `if`로 "없는 메뉴예요" 한 줄로 막아 둔 모양이에요. VS Code에서 `next-cafe` 폴더를 열고 `npm run dev`를 켜 둔 채 `http://localhost:3000`을 봐요.
-- 78의 `Promise`와 `setTimeout`, 76의 `throw`, 85의 `export default`, 86의 `children`, 93의 `loading`과 `error` state를 배운 것으로 써요.
+- 2강에서 만든 `~/next-cafe`(create-next-app 16.5.1, 추천 설정)와 3강의 페이지(`/`, `/menu`, `/menu/[id]`, `/about`), `/about/map`, `data/menus.ts`, 메뉴 줄(`nav`)이 든 `app/layout.tsx`를 그대로 써요. 상세 페이지는 3강에서 없는 번호를 `if`로 "없는 메뉴예요" 한 줄로 막아 둔 모양이에요. VS Code에서 `next-cafe` 폴더를 열고 `npm run dev`를 켜 둔 채 `http://localhost:3000`을 봐요.
+- 자바스크립트 12강의 `Promise`와 `setTimeout`, 자바스크립트 10강의 `throw`, React 6강의 `export default`, React 7강의 `children`, React 14강의 `loading`과 `error` state를 배운 것으로 써요.
 - 이 덱은 Next.js 16.5.1, React 19.3.1, Node.js 26.14.0에서 실제로 실행해서 만들었어요.
 
 ## 구성
 
 | 파트 | 쪽 | 내용 |
 | --- | --- | --- |
-| 1 · 왜 필요한가 | 3~6 | 96에서 남은 1 Issue, 2초 동안 그대로인 화면, 사라진 페이지와 93의 MenuList, 다섯 순간과 상자 안의 상자 |
-| 2 · page와 layout | 7~11 | `page.tsx`의 `export default`(함수 이름은 상관없음), page가 있는 폴더만 주소, 96에서 메뉴 줄을 넣은 `layout.tsx`의 `{children}`, 옮겨도 그대로인 layout, 폴더 안의 layout |
-| 3 · loading | 12~16 | 2초 기다리는 `getMenus`, 1 Issue, `loading.tsx`, Suspense로 끼우는 그림, 93과 비교 |
-| 4 · error | 17~21 | 영어 안내만 남는 화면, `"use client"`, `retry`로 다시 시도, 93의 try와 catch와 비교 |
-| 5 · not-found | 22~25 | 96의 `if` 한 줄 안내와 빠뜨리면 실패로 보이는 없는 메뉴, `notFound()`, `not-found.tsx`, 가장 가까운 파일 |
+| 1 · 왜 필요한가 | 3~6 | 3강에서 남은 1 Issue, 2초 동안 그대로인 화면, 사라진 페이지와 React 14강의 MenuList, 다섯 순간과 상자 안의 상자 |
+| 2 · page와 layout | 7~11 | `page.tsx`의 `export default`(함수 이름은 상관없음), page가 있는 폴더만 주소, 3강에서 메뉴 줄을 넣은 `layout.tsx`의 `{children}`, 옮겨도 그대로인 layout, 폴더 안의 layout |
+| 3 · loading | 12~16 | 2초 기다리는 `getMenus`, 1 Issue, `loading.tsx`, Suspense로 끼우는 그림, React 14강과 비교 |
+| 4 · error | 17~21 | 영어 안내만 남는 화면, `"use client"`, `retry`로 다시 시도, React 14강의 try와 catch와 비교 |
+| 5 · not-found | 22~25 | 3강의 `if` 한 줄 안내와 빠뜨리면 실패로 보이는 없는 메뉴, `notFound()`, `not-found.tsx`, 가장 가까운 파일 |
 | 6 · 함정과 실제 상황 | 26~29 | 대문자 `Loading.tsx`와 빠진 `export default`, 루트 레이아웃 규칙, 메뉴 상세 폴더, 어느 파일을 만들까 |
 | 정리 | 30 | 다섯 파일 표 |
 
@@ -117,7 +117,7 @@ export default function Error({ retry }: { retry: () => void }) {
 
 `serverOn`을 다시 `true`로 저장하고 다시 시도를 누르면 불러오는 중 안내 뒤에 목록이 나와요.
 
-상세 페이지 `app/menu/[id]/page.tsx`에서 96의 `return <p ...>없는 메뉴예요</p>;` 자리에 `notFound()`를 적고, 맨 위에 `import { notFound } from "next/navigation";`를 더해요.
+상세 페이지 `app/menu/[id]/page.tsx`에서 3강의 `return <p ...>없는 메뉴예요</p>;` 자리에 `notFound()`를 적고, 맨 위에 `import { notFound } from "next/navigation";`를 더해요.
 
 ```tsx
 import { notFound } from "next/navigation";
@@ -180,7 +180,7 @@ export default function NotFound() {
 | `app/폴더/page.tsx` | 그 폴더 주소의 화면을 만들어요 |
 | `{children}` | layout 안에서 page가 들어올 자리예요 |
 | `app/폴더/loading.tsx` | 그 폴더의 page를 기다리는 동안 보여요 |
-| `"use client"` | error.tsx 맨 첫 줄에 붙여요(까닭은 98) |
+| `"use client"` | error.tsx 맨 첫 줄에 붙여요(까닭은 5강) |
 | `retry()` | error.tsx에서 page를 다시 그려요 |
 | `notFound()` | `next/navigation`에서 가져와 가장 가까운 not-found.tsx를 보여요 |
 
@@ -188,7 +188,7 @@ export default function NotFound() {
 
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |
-| `404 This page could not be found.` | 폴더에 `page.tsx`가 없거나 `Page.tsx`처럼 대문자로 적었어요(96) | 소문자 `page.tsx`를 만들어요 |
+| `404 This page could not be found.` | 폴더에 `page.tsx`가 없거나 `Page.tsx`처럼 대문자로 적었어요(3강) | 소문자 `page.tsx`를 만들어요 |
 | `Next.js encountered uncached data during prerendering.` | 기다리는 page에 loading이 없어요 | 같은 폴더에 `loading.tsx`를 둬요 |
 | `app/menu/error.tsx must be a Client Component.` | error.tsx에 `"use client"`가 없어요 | 맨 첫 줄에 `"use client";`를 붙여요 |
 | `The default export is not a React Component in "/menu/loading"` | `export default`를 빠뜨렸어요 | `export default function Loading()`으로 적어요 |
@@ -207,10 +207,10 @@ slides/
   deck.json        슬라이드 순서와 파트 구분
   *.html           한 장에 한 파일 (1920×1080, 발표자 노트는 <aside>)
 tools/
-  pages.py         상태 18개(96 끝 모양에서 시작한 파일 묶음)와 찍을 화면 36장
+  pages.py         상태 18개(3강 끝 모양에서 시작한 파일 묶음)와 찍을 화면 36장
   demo.js          상태마다 파일을 /Users/haneul/next-cafe에 두고 Prettier, tsc, npm run dev, Chromium으로 찍기
   gen.py           장 생성 (base.py, slides.py, slides2.py)
-  ref/             93의 MenuList (비교용)
+  ref/             React 14강의 MenuList (비교용)
 next-special-files-slides.html   배포용 HTML
 next-special-files-slides.pdf    슬라이드 PDF
 ```
@@ -232,6 +232,6 @@ node ../tools/export.js slides next-special-files-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 96 · Next.js 3: 폴더로 만드는 페이지 주소](../96-next-routing) · [커리큘럼](../README.md) · [다음: 98 · Next.js 5: 서버 컴포넌트와 'use client' →](../98-next-server-client)
+[← 이전: Next.js 3강 · 파일 기반 라우팅](../96-next-routing) · [커리큘럼](../README.md) · [다음: Next.js 5강 · 서버 컴포넌트와 클라이언트 컴포넌트 →](../98-next-server-client)
 
 <!-- /curriculum:nav -->

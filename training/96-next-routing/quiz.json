@@ -58,7 +58,7 @@
         },
         {
           "id": "f3",
-          "q": "56의 HTML 페이지 방식과 Next.js App Router의 차이를 바르게 설명한 것은 무엇인가요?",
+          "q": "HTML과 CSS 3강의 HTML 페이지 방식과 Next.js App Router의 차이를 바르게 설명한 것은 무엇인가요?",
           "choices": [
             "HTML은 파일 이름이 주소였고, Next.js는 폴더가 주소이며 `page.tsx`만 열려요",
             "둘 다 폴더 안의 모든 파일이 주소가 돼요",

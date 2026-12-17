@@ -3,20 +3,20 @@
 # =====================================================================================================================
 # Part 4: compare with 94 (Vite)
 # =====================================================================================================================
-o = [sec("cmp1")] + head(P4, "94의 Vite 앱은 어느 주소든 같은 head를 보내요")
+o = [sec("cmp1")] + head(P4, "1강의 Vite 앱은 어느 주소든 같은 head를 보내요")
 VH = [l.strip() for l in VITE.split("\n") if re.search(r"<meta charset|<link rel=\"icon\"|<title>|<div id=\"root\"|</head>|<body>", l)]
-o.append(p(f"position:absolute;left:96px;top:196px;font-size:30px;font-weight:900;color:{GRAY}", "94 my-cafe (Vite) · 어느 주소든"))
+o.append(p(f"position:absolute;left:96px;top:196px;font-size:30px;font-weight:900;color:{GRAY}", "1강 my-cafe (Vite) · 어느 주소든"))
 hv1, hvh1, hcy1 = headview(96, 250, 800, VH, "view-source:localhost:5173/menu/3", 24, {VH.index(next(l for l in VH if "<title>" in l)): (TTL, 1)})
 o.append(hv1)
 o.append(tag(96, 250 + hvh1 + 40, "index.html 하나라 /menu/3도 우리 카페, 설명과 카드 줄은 없어요", GRAY, 1, 24, lead=False))
 NL = hd("final", "/menu/3", keep=lambda t: re.search(r"<title>|description|og:title|og:image\"", t))
-o.append(p(f"position:absolute;left:960px;top:196px;font-size:30px;font-weight:900;color:{TTL}", "101 next-cafe (Next.js) · /menu/3", rise(2)))
+o.append(p(f"position:absolute;left:960px;top:196px;font-size:30px;font-weight:900;color:{TTL}", "8강 next-cafe (Next.js) · /menu/3", rise(2)))
 hv2, hvh2, hcy2 = headview(960, 250, 864, NL, "view-source:localhost:3000/menu/3", 22, {0: (TTL, 3), 1: (DSC, 3), 2: (OGC, 3), 3: (OGC, 3), 4: (OGC, 3)}, rise(2))
 o.append(hv2)
 o.append(tag(960, 250 + hvh2 + 40, "주소마다 서버가 그 페이지의 head를 만들어 보내요", TTL, 3, 24, lead=False))
-o.append(card(96, 780, 1728, 150, p(f"font-size:28px;font-weight:700;line-height:1.5;color:{INK}", "94에서 본 빈 HTML 문제와 같은 이야기예요")
+o.append(card(96, 780, 1728, 150, p(f"font-size:28px;font-weight:700;line-height:1.5;color:{INK}", "1강에서 본 빈 HTML 문제와 같은 이야기예요")
          + p(f"margin-top:8px;font-size:25px;color:{SUB}", "Vite는 JS가 돌아야 내용이 생겨요. JS를 돌리지 않는 메신저 로봇은 모든 링크에서 같은 카드를 봐요"), 4, LAY))
-W("cmp1", o, "94에서 Vite로 만든 my-cafe와 비교해요. Vite 앱은 주소가 /menu/3이어도 서버가 같은 index.html 하나를 보내요. head에는 index.html에 적은 title 우리 카페뿐이고, 설명과 카드 줄은 없어요. 메뉴 이름은 JS가 돌아야 생기는데, 메신저 로봇은 JS를 돌리지 않으니 모든 링크에서 같은 카드를 봐요. 94에서 본 빈 HTML 문제와 같아요. Next.js는 주소마다 서버가 그 페이지의 head를 만들어 보내서 모카 주소에는 모카 제목과 가격이 든 설명, 카드 그림 줄이 들어가요. 왼쪽은 94의 실제 개발 서버 HTML에서 Vite가 넣은 개발용 script 줄을 빼고 옮겼어요." + SRC)
+W("cmp1", o, "1강에서 Vite로 만든 my-cafe와 비교해요. Vite 앱은 주소가 /menu/3이어도 서버가 같은 index.html 하나를 보내요. head에는 index.html에 적은 title 우리 카페뿐이고, 설명과 카드 줄은 없어요. 메뉴 이름은 JS가 돌아야 생기는데, 메신저 로봇은 JS를 돌리지 않으니 모든 링크에서 같은 카드를 봐요. 1강에서 본 빈 HTML 문제와 같아요. Next.js는 주소마다 서버가 그 페이지의 head를 만들어 보내서 모카 주소에는 모카 제목과 가격이 든 설명, 카드 그림 줄이 들어가요. 왼쪽은 1강의 실제 개발 서버 HTML에서 Vite가 넣은 개발용 script 줄을 빼고 옮겼어요." + SRC)
 
 o = [sec("cmp2")] + head(P4, "모카 상세의 title은 받는 쪽에 따라 HTML의 다른 자리에 있어요")
 BW = 1500
@@ -81,10 +81,10 @@ o.append(oc)
 o.append(underline(1, 96 + (172 - 140) * osc, 96 + (1800 - 140) * osc, 196 + (410 - 170) * osc, ERRC, 5))
 o.append(shake(2, "erc"))
 o.append(card(1260, 196, 564, 330, p(f"font-size:28px;font-weight:700;color:{ERRC}", "까닭")
-         + p(f"margin-top:12px;font-size:25px;line-height:1.55;color:{SUB}", "metadata는 페이지를 그리기 전에 서버에서 읽어야 해요. 브라우저로 가는 파일에서는 못 읽어요(98)"), 2, ERRC))
+         + p(f"margin-top:12px;font-size:25px;line-height:1.55;color:{SUB}", "metadata는 페이지를 그리기 전에 서버에서 읽어야 해요. 브라우저로 가는 파일에서는 못 읽어요(5강)"), 2, ERRC))
 o.append(card(1260, 560, 564, 330, p(f"font-size:28px;font-weight:700;color:{PAG}", "고치기")
          + p(f"margin-top:12px;font-size:25px;line-height:1.55;color:{SUB}", "page.tsx에서 'use client'를 지워요. 눌리는 부분은 이미 'use client'인 KioskBoard에 있어요"), 3, PAG))
-W("er3", o, "키오스크 page.tsx 맨 위에 'use client'를 붙인 채로 metadata를 내보내면 Build Error가 떠요. use client로 표시한 컴포넌트에서는 metadata를 내보낼 수 없다는 뜻이에요. metadata는 페이지를 그리기 전에 서버에서 먼저 읽어야 하는데, use client 파일은 브라우저로 가는 쪽이라서 그래요. 98에서 본 서버와 클라이언트의 경계예요. 고치는 법도 98과 같아요. page는 서버 컴포넌트로 두고 눌리는 부분만 따로 떼어 둬요. 키오스크는 99에서 이미 KioskBoard로 나눠 뒀으니 page의 'use client'만 지우면 돼요." + OVL)
+W("er3", o, "키오스크 page.tsx 맨 위에 'use client'를 붙인 채로 metadata를 내보내면 Build Error가 떠요. use client로 표시한 컴포넌트에서는 metadata를 내보낼 수 없다는 뜻이에요. metadata는 페이지를 그리기 전에 서버에서 먼저 읽어야 하는데, use client 파일은 브라우저로 가는 쪽이라서 그래요. 5강에서 본 서버와 클라이언트의 경계예요. 고치는 법도 5강과 같아요. page는 서버 컴포넌트로 두고 눌리는 부분만 따로 떼어 둬요. 키오스크는 6강에서 이미 KioskBoard로 나눠 뒀으니 page의 'use client'만 지우면 돼요." + OVL)
 
 o = [sec("er4")] + head(P5, "둘 다 내보내거나, 이름을 틀리게 적었을 때")
 OVB = (140, 170, 2060, 1090)
@@ -130,7 +130,7 @@ W("rt2", o, "매장 키오스크 화면은 가게 안에서만 쓰니 검색 결
 o = [sec("rt3")] + head(P6, "사이트 주소는 data/site.ts 한 곳에만 적어요")
 es_ = ed("final", "data/site.ts", left=96, top=196, w=760, fs=28)
 o.append(es_.html())
-o.append(tag(880, es_.cy(0), "개발 중 주소, 103에서 진짜 주소로", OGC, 1, 26))
+o.append(tag(880, es_.cy(0), "개발 중 주소, 10강에서 진짜 주소로", OGC, 1, 26))
 USE = [("app/layout.tsx", "metadataBase: new URL(siteUrl),", "og:image 주소 앞부분", 'content="http://localhost:3000/opengraph-image.png?…"'),
        ("app/sitemap.ts", "url: `${siteUrl}/menu/${m.id}`,", "sitemap.xml의 주소", "<loc>http://localhost:3000/menu/3</loc>"),
        ("app/robots.ts", "sitemap: `${siteUrl}/sitemap.xml`,", "robots.txt의 Sitemap 줄", "Sitemap: http://localhost:3000/sitemap.xml")]
@@ -142,7 +142,7 @@ for k, (f_, code_, what, out_) in enumerate(USE):
              + '<div style="flex:1">' + p(f"font-size:22px;font-weight:700;color:{SUB}", e(what))
              + p(f"margin-top:10px;font-family:{MONO};font-size:21px;color:#1A1AA6;white-space:nowrap", e(out_)) + '</div></div>')
 o.append(why("주소를 세 파일에 따로 적으면 배포할 때 한 곳을 빠뜨려 카드 그림이 깨져요", 5))
-W("rt3", o, "카드 그림 주소, 사이트맵, robots.txt에는 http로 시작하는 전체 주소가 들어가요. 개발 중에는 localhost:3000이지만, 103에서 배포하면 진짜 주소가 돼요. 그래서 주소는 data/site.ts의 siteUrl 한 곳에만 적고 세 파일이 불러 써요. layout의 metadataBase는 og:image 같은 주소의 앞부분을 정해요. 적지 않으면 개발 중에는 localhost:3000을 쓰지만, 배포한 곳에서는 진짜 주소를 알려 줘야 해요. 배포할 때는 siteUrl 한 줄만 바꾸면 돼요. 오른쪽은 지금 개발 서버가 실제로 내보낸 값이에요." + PRET)
+W("rt3", o, "카드 그림 주소, 사이트맵, robots.txt에는 http로 시작하는 전체 주소가 들어가요. 개발 중에는 localhost:3000이지만, 10강에서 배포하면 진짜 주소가 돼요. 그래서 주소는 data/site.ts의 siteUrl 한 곳에만 적고 세 파일이 불러 써요. layout의 metadataBase는 og:image 같은 주소의 앞부분을 정해요. 적지 않으면 개발 중에는 localhost:3000을 쓰지만, 배포한 곳에서는 진짜 주소를 알려 줘야 해요. 배포할 때는 siteUrl 한 줄만 바꾸면 돼요. 오른쪽은 지금 개발 서버가 실제로 내보낸 값이에요." + PRET)
 
 # =====================================================================================================================
 # wrap-up
@@ -205,12 +205,12 @@ W("cheatsheet", o, "메타데이터를 적는 자리를 한 장에 모았어요.
 
 # ---------- order and toc ----------
 PARTS = [("Lightbulb", ERRC, "왜 필요한가", "why", "big"), ("Play", PAG, "가장 작은 예제", "min1", "min3"), ("Search", TTL, "하나씩 보기", "p3tpl", "p3robots"),
-         ("Clock", LAY, "94와 비교", "cmp1", "cmp2"), ("Warning", RED, "오류와 함정", "er1", "er4"), ("Star", OGC, "실제 상황", "rt1", "rt3")]
+         ("Clock", LAY, "1강과 비교", "cmp1", "cmp2"), ("Warning", RED, "오류와 함정", "er1", "er4"), ("Star", OGC, "실제 상황", "rt1", "rt3")]
 SECTIONS["intro"] = {"description": "들어가기", "start": "cover"}
 SECTIONS["p1"] = {"description": "왜 필요한가", "start": "why"}
 SECTIONS["p2"] = {"description": "가장 작은 예제", "start": "min1"}
 SECTIONS["p3"] = {"description": "하나씩 보기", "start": "p3tpl"}
-SECTIONS["p4"] = {"description": "94와 비교", "start": "cmp1"}
+SECTIONS["p4"] = {"description": "1강과 비교", "start": "cmp1"}
 SECTIONS["p5"] = {"description": "오류와 함정", "start": "er1"}
 SECTIONS["p6"] = {"description": "실제 상황", "start": "rt1"}
 SECTIONS["wrap"] = {"description": "정리", "start": "trouble"}
@@ -231,8 +231,8 @@ for i, (ic, c, h, a_, b_) in enumerate(PARTS):
              f'<p style="flex:1;font-size:40px;font-weight:700;color:{INK}">{e(h)}</p><p style="font-size:28px;color:{GRAY}">{rng}</p></div>')
 t.append(f'<p style="position:absolute;left:96px;top:880px;font-size:30px;color:{SUB}">{page.get("trouble", 0)}–{page.get("cheatsheet", 0)}쪽은 막힐 때, 정리, 한 장 요약이에요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
-    f.write("\n".join(t) + "\n<aside>" + e("1파트는 탭 이름과 공유 카드가 모두 같은 장면과 큰 그림이에요. 2파트는 가게 소개 page에 metadata를 적어 봐요. 3파트는 template, generateMetadata, 카드 그림, 탭 그림, sitemap, robots를 하나씩 봐요. 4파트는 94의 Vite 앱과 비교하고, 5파트는 자주 나는 오류와 함정 다섯 가지예요. 6파트는 공유 카드, 키오스크 숨기기, 사이트 주소 한 곳에 두기예요. 끝에는 막힐 때 보는 표와 정리를 모았어요.") + "</aside>\n</section>\n")
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-14T14:00:00Z"}, "lists": "js", "title": "Next.js 8: 메타데이터와 SEO", "order": ORDER, "sections": SECTIONS,
+    f.write("\n".join(t) + "\n<aside>" + e("1파트는 탭 이름과 공유 카드가 모두 같은 장면과 큰 그림이에요. 2파트는 가게 소개 page에 metadata를 적어 봐요. 3파트는 template, generateMetadata, 카드 그림, 탭 그림, sitemap, robots를 하나씩 봐요. 4파트는 1강의 Vite 앱과 비교하고, 5파트는 자주 나는 오류와 함정 다섯 가지예요. 6파트는 공유 카드, 키오스크 숨기기, 사이트 주소 한 곳에 두기예요. 끝에는 막힐 때 보는 표와 정리를 모았어요.") + "</aside>\n</section>\n")
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-14T14:00:00Z"}, "lists": "js", "title": "메타데이터와 SEO", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},
         "designSystems": []}
