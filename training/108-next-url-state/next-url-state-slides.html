@@ -145,8 +145,8 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <svg data-build-in="fade order 3" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none"><g fill="none" stroke="#B9A6F2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M1480,300 L1480,390"></path><path d="M1471,372 L1480,390 L1489,372"></path></g></svg>
 <svg data-build-in="fade order 4" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none"><g fill="none" stroke="#8FD3A8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M1480,660 L1480,560"></path><path d="M1489,578 L1480,560 L1471,578"></path></g></svg>
 <aside>오늘은 메뉴판의 검색어와 정렬을 주소 뒤쪽에 둬요. 90에서 useState로 만든 검색은 새로 고치면 사라졌어요. 주소에 두면 서버의 page가 searchParams로 읽어 걸러서 그리고, 브라우저의 MenuFilter는 router.replace로 주소만 바꿔요. 107까지 만든 next-cafe를 이어서 고쳐요. 이 덱은 수업 내용을 복습하도록 정리했어요. 사용한 버전은 Next.js 16.5.1, React 19.3.1, Node.js 26.14.0이에요.</aside>
-<p class="cp-cover" style="left: 128px; color: rgba(246, 245, 241, 0.55);">© 2026 메모리즈(강태욱). 개인 학습 목적에 한해 볼 수 있어요.
-복제, 재배포, 상업적 이용, AI 학습용 수집은 허락이 필요해요.</p></section>
+<p class="cp-cover" style="left: 128px; color: rgba(246, 245, 241, 0.55);">© 2026 Woogi Kang (AX Engineer Roadmap) · MIT License
+저작권·라이선스 표시를 유지하면 자유롭게 복제·수정·배포·활용할 수 있어요.</p></section>
 <section id="toc" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
 <h2 style="position:absolute;left:96px;top:72px;font-size:64px;font-weight:700;line-height:1.15;color:#1D2330">오늘의 순서</h2>
 <div data-build-in="rise order 1" data-delay="0" style="position:absolute;left:96px;top:210px;width:844px;height:140px;display:flex;flex-direction:row;align-items:center;gap:28px;border-bottom:2px solid #E1DED6"><p style="width:70px;font-size:64px;font-weight:900;color:#A33131">1</p><x-icon name="Lightbulb" style="width:48px;height:48px;color:#A33131"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -595,7 +595,7 @@ router.replace(query ? `${pathname}?${query}` : pathname);</p></div>
 <div style="position:absolute;left:916px;top:662px;width:908px;height:86px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:150px;flex:none;font-size:24px;font-weight:700;color:#4A5262">채우기</p><p style="flex:1;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:21px;line-height:34px;color:#1D2330;white-space:pre">defaultValue={searchParams.get("q") ?? ""}</p></div>
 <aside>주소에 상태를 둘 때 쓰는 줄을 한 장에 모았어요. 왼쪽은 서버 page예요. searchParams를 await로 꺼내고 글자인지 확인해요. loading.tsx는 지우지 않아요. 확인은 curl -G --data-urlencode로 해요. 오른쪽은 브라우저의 MenuFilter예요. 'use client', 세 hook, URLSearchParams로 고치고, 값이 다 비면 ? 없이 pathname만 넘겨요. 칸의 처음 값은 defaultValue로 채워요.</aside>
 </section>
-<p id="pl-cp">© 2026 메모리즈(강태욱) · 개인 학습용 · 무단 복제·배포 금지</p>
+<p id="pl-cp">© 2026 Woogi Kang · AX Engineer Roadmap · MIT License</p>
 </div>
 <button id="pl-hl" class="hint" aria-label="이전 쪽"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15,5 8,12 15,19"/></svg></button><button id="pl-hr" class="hint" aria-label="다음 쪽"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9,5 16,12 9,19"/></svg></button>
 <button id="pl-copy" data-tip="복사" aria-label="복사"><svg class="cp" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/></svg><svg class="ok" viewBox="0 0 24 24"><polyline points="5,12.5 10,17.5 19,7"/></svg></button>

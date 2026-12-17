@@ -117,4 +117,4 @@ To claim an outcome measured by the contributor, provide its period, sample, and
 
 ## License
 
-Contributions to the roadmap and platform code are distributed under the [MIT License](../LICENSE). The [course terms](../NOTICE.md) apply to lesson materials, quizzes and exercise data. Do not reproduce another person's documents, tables, or images verbatim.
+All contributions to this repository—including the roadmap, platform code, labs, skills, capstone, lesson materials, quizzes, and exercise data—are distributed under the [MIT License](../LICENSE). See [NOTICE.md](../NOTICE.md) for third-party attributions. Do not reproduce another person's documents, tables, or images verbatim.

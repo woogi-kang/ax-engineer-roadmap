@@ -16,7 +16,7 @@ This repository contains the learning platform, introductory programming lessons
 | What should I study next? | Browse the [course index](../training/README.md) or [explore the lessons online](https://axroadmap.com/lectures/). |
 | How do I apply AI at work? | Read [the role of an AX engineer](../training/site/content/ax/role.md) and decide which replies to automate in the [support exercise](../training/site/public/ax/support/lesson.md). Both are in Korean. |
 | Which decisions should stay with a person? | Follow the [customer feedback exercise](#classify-customer-feedback) below. |
-| Can I use the practice engine with my own lessons? | See the [standalone test](#build-the-learning-site) and [licensing terms](../NOTICE.md). |
+| Can I reuse the practice engine or lessons? | See the [standalone test](#build-the-learning-site), [MIT License](../LICENSE), and [third-party notices](../NOTICE.md). |
 
 ## Classify customer feedback
 
@@ -223,7 +223,7 @@ python3 -m http.server 8766 --bind 127.0.0.1 --directory out
 
 Open `http://127.0.0.1:8766/`. If an exercise fails, report the chapter URL, steps, expected result and actual output in an [issue](https://github.com/woogi-kang/ax-engineer-roadmap/issues).
 
-The [MIT License](../LICENSE) covers the original roadmap and platform code. Course materials, including slides, quizzes and PDFs, have [separate terms](../NOTICE.md).
+All first-party content and software in this repository—the roadmap, research, `labs/`, `skills/`, `capstone/`, platform code, and all course materials in `training/` (slides, quizzes, examples, and PDFs)—are distributed under the [MIT License](../LICENSE). Third-party fonts, icons, logos, and dependencies retain their own terms as listed in [NOTICE.md](../NOTICE.md).
 
 ## Working templates
 

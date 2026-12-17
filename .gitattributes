@@ -1,0 +1,13 @@
+# Generated slide decks and per-slide HTML outputs
+training/*/*-slides.html linguist-generated=true
+training/*/slides/** linguist-generated=true
+training/extras/*/*-slides.html linguist-generated=true
+training/extras/*/slides/** linguist-generated=true
+
+# Generated lecture screenshots and tool outputs
+training/*/shots/** linguist-generated=true
+training/*/tools/out/** linguist-generated=true
+training/updates/*/img/** linguist-generated=true
+
+# Generated case-study pipeline artifacts
+case-studies/*/artifacts/** linguist-generated=true

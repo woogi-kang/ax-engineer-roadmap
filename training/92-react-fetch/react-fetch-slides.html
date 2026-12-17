@@ -147,8 +147,8 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <p data-build-in="path order 4" data-path="cov-up" data-ms="1400" style="position:absolute;left:1230px;top:420px;width:200px;padding:8px 0;border-radius:12px;background:#2AA7A0;text-align:center;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;font-weight:700;color:#1D2330">menus.json</p>
 <p data-build-in="fade order 3" style="position:absolute;left:1180px;top:760px;width:560px;text-align:center;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;color:#8D97AA">fetch("/api/menus.json")</p>
 <aside>오늘은 메뉴를 코드 밖의 파일로 빼고, React 앱이 서버에서 받아 오는 방법을 배워요. 89까지는 메뉴를 menu.ts 안에 적어 뒀어요. 이번에는 파이썬으로 간단한 서버를 켜서 menus.json을 내려 주고, 앱이 fetch로 그 파일을 불러와요. 포트가 달라서 생기는 CORS는 한 장으로만 보고, 자세한 건 백엔드에서 배워요. 느릴 때와 서버가 꺼졌을 때의 화면은 다음 챕터예요.</aside>
-<p class="cp-cover" style="left: 128px; color: rgba(246, 245, 241, 0.55);">© 2026 메모리즈(강태욱). 개인 학습 목적에 한해 볼 수 있어요.
-복제, 재배포, 상업적 이용, AI 학습용 수집은 허락이 필요해요.</p></section>
+<p class="cp-cover" style="left: 128px; color: rgba(246, 245, 241, 0.55);">© 2026 Woogi Kang (AX Engineer Roadmap) · MIT License
+저작권·라이선스 표시를 유지하면 자유롭게 복제·수정·배포·활용할 수 있어요.</p></section>
 <section id="toc" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
 <h2 style="position:absolute;left:96px;top:72px;font-size:64px;font-weight:700;line-height:1.15;color:#1D2330">오늘의 순서</h2>
 <div data-build-in="rise order 1" data-delay="0" style="position:absolute;left:96px;top:230px;width:844px;height:160px;display:flex;flex-direction:row;align-items:center;gap:28px;border-bottom:2px solid #E1DED6"><p style="width:70px;font-size:72px;font-weight:900;color:#2459C9">1</p><x-icon name="Lightbulb" style="width:52px;height:52px;color:#2459C9"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -635,7 +635,7 @@ return {enter(){set(66);}};</script>
 <div style="position:absolute;left:984px;top:690px;width:840px;height:80px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:200px;flex:none;font-size:24px;font-weight:700;color:#4A5262">하지 않기</p><p style="flex:1;font-family:'Noto Sans KR', Arial, sans-serif;font-size:21px;line-height:30px;color:#A33131;white-space:pre">res.json() 앞에 await 빼기</p></div>
 <aside>서버에서 메뉴를 불러올 때 쓰는 줄을 한 장에 모았어요. 왼쪽은 서버 폴더와 켜는 명령, 앱의 state와 불러오기 코드예요. 오른쪽은 vite.config.ts의 proxy와 주소로 먼저 확인하는 방법, 하지 않을 일 세 가지예요. 막히면 앞 장의 오류 표와 함께 봐요.</aside>
 </section>
-<p id="pl-cp">© 2026 메모리즈(강태욱) · 개인 학습용 · 무단 복제·배포 금지</p>
+<p id="pl-cp">© 2026 Woogi Kang · AX Engineer Roadmap · MIT License</p>
 </div>
 <button id="pl-hl" class="hint" aria-label="이전 쪽"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15,5 8,12 15,19"/></svg></button><button id="pl-hr" class="hint" aria-label="다음 쪽"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9,5 16,12 9,19"/></svg></button>
 <button id="pl-copy" data-tip="복사" aria-label="복사"><svg class="cp" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/></svg><svg class="ok" viewBox="0 0 24 24"><polyline points="5,12.5 10,17.5 19,7"/></svg></button>

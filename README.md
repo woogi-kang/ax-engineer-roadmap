@@ -25,7 +25,7 @@ This open-source repository serves **two audiences working together on AI Transf
 | **Junior / Senior Developer** (building AX systems) | [AX Desk Python Labs (v0.1 → v1.0)](labs/README.md) · [AX Engineer path](en/tracks/ax-builder.md) | 10 runnable labs (80 tests): Discovery, State Machine, Idempotent Pipeline, LLM Eval Gate, Local LLM Sizing, Hybrid RAG + ACL, MCP Server + Tool Guard, Durable HITL, AI Gateway Security, OTel LLMOps |
 | **Non-Developer / Business Practitioner** (driving AX at work) | [Business practitioner guide](en/tracks/business-practitioner.md) · [Working templates](#working-templates) · [Interactive site (KO)](https://axroadmap.com/) | Zero-setup browser exercises, workflow discovery & execution-contract worksheets, approval boundary checklists, non-developer glossary |
 | **Want to run code in the browser without setup?** | [Python basics (KO)](https://axroadmap.com/chapters/12-python-basics/#practice) | In-browser Pyodide & PGlite practice engine with instant output checks |
-| **Want to reuse the practice engine in your own course?** | [Standalone smoke test](#build-the-learning-site) · [Licensing terms](NOTICE.md) | MIT-licensed practice engine (`training/site/engines/`) and lab suite (`labs/`) |
+| **Want to reuse the engine, labs, or lessons?** | [Standalone smoke test](#build-the-learning-site) · [MIT License](LICENSE) · [Third-party notices](NOTICE.md) | MIT-licensed practice engine (`training/site/engines/`), lab suite (`labs/`), skills (`skills/`), capstone (`capstone/`), and full course materials (`training/`) |
 
 ## 60-Second Quickstart (No API Keys Required)
 
@@ -242,7 +242,7 @@ python3 -m http.server 8766 --bind 127.0.0.1 --directory out
 
 Open `http://127.0.0.1:8766/`. If an exercise fails, report the chapter URL, steps, expected result, and actual output in an [issue](https://github.com/woogi-kang/ax-engineer-roadmap/issues).
 
-The [MIT License](LICENSE) covers the original roadmap, the `labs/` Python suite, and the platform code. Course materials in `training/`, including slides, quizzes, and PDFs, have [separate terms](NOTICE.md).
+All first-party content and software in this repository—the roadmap, research, `labs/`, `skills/`, `capstone/`, web platform code, practice engines, and all course materials in `training/` (slides, quizzes, examples, and PDFs)—are distributed under the [MIT License](LICENSE). Third-party fonts, icons, logos, and dependencies retain their own licenses as listed in [NOTICE.md](NOTICE.md).
 
 ## Working templates
 

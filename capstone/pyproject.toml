@@ -6,11 +6,18 @@ build-backend = "setuptools.build_meta"
 name = "ax-docops-workbench"
 version = "0.1.0"
 description = "Phase 1 reference AX service: HWPX ingestion, ACL & version governance, PMS/ERP + Korean public Open API review, and HITL HWPX report generation"
+readme = "README.md"
+license = "MIT"
 requires-python = ">=3.11"
 dependencies = [
   "fastapi>=0.110",
   "uvicorn>=0.29",
 ]
+
+[project.urls]
+Homepage = "https://axroadmap.com/"
+Repository = "https://github.com/woogi-kang/ax-engineer-roadmap"
+Issues = "https://github.com/woogi-kang/ax-engineer-roadmap/issues"
 
 [project.optional-dependencies]
 dev = [

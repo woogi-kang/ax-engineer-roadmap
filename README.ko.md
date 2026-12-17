@@ -16,7 +16,7 @@
 | **주니어 · 시니어 개발자** (AX 엔지니어 전환·실전 구현) | [AX Desk 코드 랩 10단계](labs/README.ko.md)(`pytest` 80 tests)를 직접 돌려 보고 [AX 엔지니어 실행 경로](tracks/ax-builder.md)와 [P1~P5 통과 기준](projects/README.md)을 따라가세요. |
 | 설치 없이 코드를 실행할 수 있나요? | [파이썬 기초](https://axroadmap.com/chapters/12-python-basics/#practice)의 **바로 쳐 보기**에서 카페 주문 예제의 `americano` 값을 바꿔 보세요. 합계와 잔돈이 얼마가 됐나요? |
 | 무엇부터 공부할까요? | [교안 목록](training/README.md)에서 슬라이드와 PDF를 찾거나 [온라인 강의](https://axroadmap.com/lectures/)를 순서대로 따라가세요. |
-| 내 수업에도 실습 엔진을 쓸 수 있나요? | [독립 실행 검사](#학습-사이트-실행하기)와 [이용 조건](NOTICE.md)을 확인하세요. |
+| 내 수업에도 실습 엔진이나 교안을 쓸 수 있나요? | [독립 실행 검사](#학습-사이트-실행하기)와 [MIT 라이선스](LICENSE) · [제3자 고지](NOTICE.md)를 확인하세요. |
 
 ## 빠른 실행 (API 키 없이 1분 안에 확인)
 
@@ -232,7 +232,7 @@ python3 -m http.server 8766 --bind 127.0.0.1 --directory out
 
 브라우저에서 `http://127.0.0.1:8766/`을 여세요. 실습이 예상과 다르게 동작하면 [이슈](https://github.com/woogi-kang/ax-engineer-roadmap/issues)에 챕터 주소와 재현 순서, 예상한 결과와 실제 출력을 적어 주세요.
 
-로드맵, `labs/` 코드 랩, 자체 개발한 플랫폼 코드는 [MIT 라이선스](LICENSE)를 따릅니다. 교안과 슬라이드, 퀴즈, PDF에는 [별도 이용 조건](NOTICE.md)이 있습니다.
+로드맵, 연구 자료, `labs/` 코드 랩, `skills/`, `capstone/`, 플랫폼 코드와 `training/`의 교안·슬라이드·퀴즈·예제·PDF까지 이 저장소의 모든 자체 제작 자료는 [MIT 라이선스](LICENSE)를 따릅니다. 외부 글꼴·아이콘·라이브러리 등 제3자 자산의 조건은 [NOTICE.md](NOTICE.md)에 정리했습니다.
 
 ## 실무 템플릿
 

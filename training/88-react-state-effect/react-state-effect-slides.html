@@ -145,8 +145,8 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <div data-build-in="rise order 2" style="position:absolute;left:1180px;top:590px;padding:16px 26px;border-radius:14px;background:#1F1F1F;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:27px;line-height:1.5;color:#D4D4D4;white-space:pre"><span style="color:#569CD6;">const </span>[<span style="color:#7FB2FF;font-weight:700;">qty</span>, <span style="color:#F2B25C;font-weight:700;">setQty</span>] = <span style="color:#DCDCAA;">useState</span>(<span style="color:#5FD3C8;font-weight:700;">0</span>);</div>
 <div data-build-in="rise order 2" style="position:absolute;left:1180px;top:700px;padding:16px 26px;border-radius:14px;background:#1F1F1F;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:27px;line-height:1.5;color:#D4D4D4;white-space:pre"><span style="color:#DCDCAA;">useEffect</span>(() =&gt; { <span style="color:#7EE0A1;font-weight:700;">…</span> }, <span style="color:#F28DC0;font-weight:700;">[qty]</span>);</div>
 <aside>오늘은 버튼을 누르면 바뀌는 화면을 만들어요. 87에서 메뉴 배열을 map으로 그려 카드 네 장을 만들었어요. 오늘은 카드마다 + 버튼을 달아 몇 잔인지 세요. 그냥 변수로는 화면이 안 바뀌어서 useState를 써요. 그리고 화면을 그린 다음에 할 일, 예를 들어 탭 제목 바꾸기나 타이머는 useEffect에 맡겨요. 이 덱은 수업 내용을 복습하도록 정리했어요.</aside>
-<p class="cp-cover" style="left: 128px; color: rgba(246, 245, 241, 0.55);">© 2026 메모리즈(강태욱). 개인 학습 목적에 한해 볼 수 있어요.
-복제, 재배포, 상업적 이용, AI 학습용 수집은 허락이 필요해요.</p></section>
+<p class="cp-cover" style="left: 128px; color: rgba(246, 245, 241, 0.55);">© 2026 Woogi Kang (AX Engineer Roadmap) · MIT License
+저작권·라이선스 표시를 유지하면 자유롭게 복제·수정·배포·활용할 수 있어요.</p></section>
 <section id="toc" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
 <h2 style="position:absolute;left:96px;top:72px;font-size:64px;font-weight:700;line-height:1.15;color:#1D2330">오늘의 순서</h2>
 <div data-build-in="rise order 1" data-delay="0" style="position:absolute;left:96px;top:230px;width:844px;height:160px;display:flex;flex-direction:row;align-items:center;gap:28px;border-bottom:2px solid #E1DED6"><p style="width:70px;font-size:72px;font-weight:900;color:#087EA4">1</p><x-icon name="Lightbulb" style="width:52px;height:52px;color:#087EA4"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -721,7 +721,7 @@ return {enter(){set(260);}};</script>
 <div style="position:absolute;left:984px;top:670px;width:840px;height:84px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:190px;flex:none;font-size:24px;font-weight:700;color:#4A5262">두 번 찍힘</p><p style="flex:1;font-family:'Noto Sans KR', Arial, sans-serif;font-size:24px;line-height:32px;color:#1D2330;white-space:pre">개발 중 StrictMode, 지우지 않아요</p></div>
 <aside>useState와 useEffect를 쓸 때 적는 줄을 한 장에 모았어요. 왼쪽은 state를 만들고 바꾸는 모양, 오른쪽은 useEffect의 대괄호 세 가지와 정리 함수, hook을 적는 자리예요. 실습하다 모양이 기억나지 않으면 이 장을 열어 봐요.</aside>
 </section>
-<p id="pl-cp">© 2026 메모리즈(강태욱) · 개인 학습용 · 무단 복제·배포 금지</p>
+<p id="pl-cp">© 2026 Woogi Kang · AX Engineer Roadmap · MIT License</p>
 </div>
 <button id="pl-hl" class="hint" aria-label="이전 쪽"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15,5 8,12 15,19"/></svg></button><button id="pl-hr" class="hint" aria-label="다음 쪽"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9,5 16,12 9,19"/></svg></button>
 <button id="pl-copy" data-tip="복사" aria-label="복사"><svg class="cp" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/></svg><svg class="ok" viewBox="0 0 24 24"><polyline points="5,12.5 10,17.5 19,7"/></svg></button>
