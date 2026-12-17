@@ -4,6 +4,29 @@ This project follows the intent of [Semantic Versioning](https://semver.org/) to
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-17
+
+### Added
+
+- Added installable Python package `ax-kr-skills` (`skills/pyproject.toml` for `hwpx-kit` and `kr-public-api`), containerized `ax-docops-workbench` (`capstone/Dockerfile`, `.env.example`, demo RBAC, hybrid BM25+TF-IDF retrieval, 4-clause policy review), and the `skills-and-capstone` CI job (33 tests)
+- Packaged `@axroadmap/browser-practice-engines` (`training/site/engines/package.json`, `index.mjs`, `README.md`, 9 smoke tests) as a standalone browser practice runtime
+- Added Firebase chapters 117–120 and 8 tools & collaboration extra lessons (114 chapters + 10 extras = 124 MIT-licensed courses and PDFs)
+- Added `research/hiring-additions.schema.json` validation and `.gitattributes` `linguist-generated` rules so GitHub language stats reflect Python/TypeScript/JavaScript source code
+
+### Changed
+
+- Converted the entire repository—including all 124 course decks, PDFs, quizzes, practice modules, website, labs, skills, and capstone—to pure MIT Open Source and removed AI crawler blocks from `robots.txt`
+- Deepened all 7 `technical-foundations/` guides (KO/EN), 4 `toolkit/` templates, 10 Tier-2 case studies (KO/EN), `research/standards-watchlist.md` (updated 2026-12-17), and public cases `G16–G24` with Mermaid architecture diagrams, schemas, quantitative calculations, and current standards (MCP `2026-07-28`/`SEP-2577`, OWASP Agentic Top 10, OTel GenAI)
+- Hardened all 10 AX Desk Python labs (`labs/`, 105 tests) with real Anthropic/Gemini/Ollama HTTP adapters, single-transaction state guards, MCP `CallToolResult`, crash recovery, URL egress validation, and standard OTLP/JSON export
+- Updated `training/site/` dependencies (`next` 16.5.1, `lucide-react` 1.91.0, `shiki` 4.6.1, `@codemirror/view` 6.44.3, `@fontsource-variable/jetbrains-mono` 5.3.1) and pinned GitHub Actions SHAs
+
+### Fixed
+
+- Fixed path injection, stored XSS, and role-enforcement gaps in `capstone/`, plus OWPML structure, ZIP-bomb guards, service-key encoding, and statutory summary accuracy in `skills/`
+- Fixed stale/incomplete record filtering and safety-flag preservation in `case-studies/beauty-d2c-voc/`
+- Resolved all 18 open repository-wide CodeQL alerts (ReDoS in `sql-core.mjs`, `compare.mjs`, and `gen.py`; HTML/Mermaid parsing in `chapter.ts` and `topic.ts`; path-injection and shell execution in lecture demo tools)
+- Expanded `training/site/public/_routes.json` so non-production staging (`dev.axroadmap.com`) emits `X-Robots-Tag: noindex, nofollow` across all page routes while bypassing static assets
+
 ## [0.5.0] - 2026-12-16
 
 ### Added
@@ -148,7 +171,8 @@ This project follows the intent of [Semantic Versioning](https://semver.org/) to
 - Public contribution rules and GitHub issue and pull-request templates
 - Complete English edition of the roadmap, lifecycle, maturity model, practice path, case, and toolkit
 
-[Unreleased]: https://github.com/woogi-kang/ax-engineer-roadmap/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/woogi-kang/ax-engineer-roadmap/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/woogi-kang/ax-engineer-roadmap/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/woogi-kang/ax-engineer-roadmap/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/woogi-kang/ax-engineer-roadmap/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/woogi-kang/ax-engineer-roadmap/compare/v0.2.0...v0.3.0

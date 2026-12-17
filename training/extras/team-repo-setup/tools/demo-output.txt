@@ -1,0 +1,345 @@
+== why-env: kim makes the repo in a hurry, no .gitignore
+$ [kim ~/practice/cafe-app] git add .
+[rc=0]
+$ [kim ~/practice/cafe-app] git commit -m "feat: 카페 앱 시작"
+[main (root-commit) c0cd047] feat: 카페 앱 시작
+ 8 files changed, 9 insertions(+)
+ create mode 100644 .env.local
+ create mode 100644 .next/cache/build.txt
+ create mode 100644 app/page.tsx
+ create mode 100644 certs/x.cert
+ create mode 100644 next.config.ts
+ create mode 100644 node_modules/next/package.json
+ create mode 100644 package-lock.json
+ create mode 100644 package.json
+[rc=0]
+$ [kim ~/practice/cafe-app] git push origin main
+To https://github.com/kim/cafe-app.git
+ * [new branch]      main -> main
+[rc=0]
+$ [lee ~/practice] git clone https://github.com/kim/cafe-app.git
+Cloning into 'cafe-app'...
+[rc=0]
+$ [lee ~/practice/cafe-app] ls -a
+.	    .git   certs	   package-lock.json
+..	    .next  next.config.ts  package.json
+.env.local  app    node_modules
+[rc=0]
+$ [lee ~/practice/cafe-app] cat .env.local
+DATABASE_URL=postgresql://cafe_user:cafe1234@db.example.com:5432/cafe
+DATABASE_SSL_CERT_PATH=certs/x.cert
+[rc=0]
+== why-main: everyone pushes to main
+$ [park ~/practice/cafe-app] echo 'export const menus = ["라테"];' > app/menus.ts
+[rc=0]
+$ [park ~/practice/cafe-app] git add app/menus.ts
+[rc=0]
+$ [park ~/practice/cafe-app] git commit -m "wip"
+[main 6ee52a4] wip
+ 1 file changed, 1 insertion(+)
+ create mode 100644 app/menus.ts
+[rc=0]
+$ [park ~/practice/cafe-app] git push origin main
+To https://github.com/kim/cafe-app.git
+   c0cd047..6ee52a4  main -> main
+[rc=0]
+$ [lee ~/practice/cafe-app] echo 'export default function Menu() { return null; }' > app/menu.tsx
+[rc=0]
+$ [lee ~/practice/cafe-app] git add app/menu.tsx
+[rc=0]
+$ [lee ~/practice/cafe-app] git commit -m "메뉴 페이지"
+[main fd01192] 메뉴 페이지
+ 1 file changed, 1 insertion(+)
+ create mode 100644 app/menu.tsx
+[rc=0]
+$ [lee ~/practice/cafe-app] git push origin main
+To https://github.com/kim/cafe-app.git
+ ! [rejected]        main -> main (fetch first)
+error: failed to push some refs to 'https://github.com/kim/cafe-app.git'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+[rc=1]
+$ [lee ~/practice/cafe-app] git pull origin main --no-edit
+From https://github.com/kim/cafe-app
+ * branch            main       -> FETCH_HEAD
+   c0cd047..6ee52a4  main       -> origin/main
+Merge made by the 'ort' strategy.
+ app/menus.ts | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 app/menus.ts
+[rc=0]
+$ [lee ~/practice/cafe-app] git push origin main
+To https://github.com/kim/cafe-app.git
+   6ee52a4..60fca72  main -> main
+[rc=0]
+$ [park ~/practice/cafe-app] echo 'export const menus = [];' > app/menus.ts
+[rc=0]
+$ [park ~/practice/cafe-app] git add app/menus.ts
+[rc=0]
+$ [park ~/practice/cafe-app] git commit -m "fix: 급하게 고침"
+[main fcf2120] fix: 급하게 고침
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[rc=0]
+$ [park ~/practice/cafe-app] git push origin main
+To https://github.com/kim/cafe-app.git
+ ! [rejected]        main -> main (fetch first)
+error: failed to push some refs to 'https://github.com/kim/cafe-app.git'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+[rc=1]
+$ [kim ~/practice/cafe-app] git fetch origin
+From https://github.com/kim/cafe-app
+   c0cd047..60fca72  main       -> origin/main
+[rc=0]
+$ [kim ~/practice/cafe-app] git log --oneline origin/main
+60fca72 Merge branch 'main' of https://github.com/kim/cafe-app
+fd01192 메뉴 페이지
+6ee52a4 wip
+c0cd047 feat: 카페 앱 시작
+[rc=0]
+== trap-tracked: .gitignore after the commit
+$ [kim ~/practice/cafe-app] cp /home/claude/ax-engineer-roadmap/training/extras/team-repo-setup/tools/start/gitignore.txt .gitignore
+[rc=0]
+$ [kim ~/practice/cafe-app] echo 'DATABASE_URL=postgresql://cafe_user:new5678@db.example.com:5432/cafe' > .env.local
+[rc=0]
+$ [kim ~/practice/cafe-app] git status --short
+ M .env.local
+?? .gitignore
+[rc=0]
+$ [kim ~/practice/cafe-app] git check-ignore -v .env.local
+[rc=1]
+$ [kim ~/practice/cafe-app] git rm --cached .env.local
+rm '.env.local'
+[rc=0]
+$ [kim ~/practice/cafe-app] git status --short
+D  .env.local
+?? .gitignore
+[rc=0]
+$ [kim ~/practice/cafe-app] git check-ignore -v .env.local
+.gitignore:2:.env*	.env.local
+[rc=0]
+== setup: start again with a fresh repo
+$ [kim ~/practice/cafe-app] ls -a
+.	    .git   certs	   package-lock.json
+..	    .next  next.config.ts  package.json
+.env.local  app    node_modules
+[rc=0]
+$ [kim ~/practice/cafe-app] git status --short
+?? .env.local
+?? .next/
+?? app/
+?? certs/
+?? next.config.ts
+?? node_modules/
+?? package-lock.json
+?? package.json
+[rc=0]
+== gitignore-next: create-next-app's .gitignore
+$ [kim ~/practice/cafe-app] cp /home/claude/ax-engineer-roadmap/training/extras/team-repo-setup/tools/start/next-gitignore.txt .gitignore
+[rc=0]
+$ [kim ~/practice/cafe-app] cp /home/claude/ax-engineer-roadmap/training/extras/team-repo-setup/tools/start/env.example.txt .env.example
+[rc=0]
+$ [kim ~/practice/cafe-app] git status --short
+?? .gitignore
+?? app/
+?? certs/
+?? next.config.ts
+?? package-lock.json
+?? package.json
+[rc=0]
+$ [kim ~/practice/cafe-app] git check-ignore -v .env.local .env.example certs/x.cert
+.gitignore:34:.env*	.env.local
+.gitignore:34:.env*	.env.example
+[rc=0]
+== gitignore-ours
+$ [kim ~/practice/cafe-app] cp /home/claude/ax-engineer-roadmap/training/extras/team-repo-setup/tools/start/gitignore.txt .gitignore
+[rc=0]
+$ [kim ~/practice/cafe-app] git status --short
+?? .env.example
+?? .gitignore
+?? app/
+?? next.config.ts
+?? package-lock.json
+?? package.json
+[rc=0]
+$ [kim ~/practice/cafe-app] git check-ignore -v .env.local .env.example
+.gitignore:2:.env*	.env.local
+.gitignore:3:!.env.example	.env.example
+[rc=0]
+$ [kim ~/practice/cafe-app] git check-ignore -v .env.local .env.example certs/x.cert node_modules .next
+.gitignore:2:.env*	.env.local
+.gitignore:3:!.env.example	.env.example
+.gitignore:4:certs/	certs/x.cert
+.gitignore:8:/node_modules	node_modules
+.gitignore:11:/.next/	.next
+[rc=0]
+== files
+$ [kim ~/practice/cafe-app] cp /home/claude/ax-engineer-roadmap/training/extras/team-repo-setup/tools/start/readme.txt README.md
+[rc=0]
+$ [kim ~/practice/cafe-app] mkdir -p .github && cp /home/claude/ax-engineer-roadmap/training/extras/team-repo-setup/tools/start/pr_template.txt .github/pull_request_template.md
+[rc=0]
+$ [kim ~/practice/cafe-app] git status --short
+?? .env.example
+?? .github/
+?? .gitignore
+?? README.md
+?? app/
+?? next.config.ts
+?? package-lock.json
+?? package.json
+[rc=0]
+$ [kim ~/practice/cafe-app] git status --short -uall
+?? .env.example
+?? .github/pull_request_template.md
+?? .gitignore
+?? README.md
+?? app/page.tsx
+?? next.config.ts
+?? package-lock.json
+?? package.json
+[rc=0]
+== first-push
+$ [kim ~/practice/cafe-app] git add .
+[rc=0]
+$ [kim ~/practice/cafe-app] git commit -m "chore: 팀 프로젝트 첫 세팅"
+[main (root-commit) 9ae01b1] chore: 팀 프로젝트 첫 세팅
+ 8 files changed, 56 insertions(+)
+ create mode 100644 .env.example
+ create mode 100644 .github/pull_request_template.md
+ create mode 100644 .gitignore
+ create mode 100644 README.md
+ create mode 100644 app/page.tsx
+ create mode 100644 next.config.ts
+ create mode 100644 package-lock.json
+ create mode 100644 package.json
+[rc=0]
+$ [kim ~/practice/cafe-app] git remote add origin https://github.com/kim/cafe-app.git
+[rc=0]
+$ [kim ~/practice/cafe-app] git remote -v
+origin	https://github.com/kim/cafe-app.git (fetch)
+origin	https://github.com/kim/cafe-app.git (push)
+[rc=0]
+$ [kim ~/practice/cafe-app] git push origin main
+To https://github.com/kim/cafe-app.git
+ * [new branch]      main -> main
+[rc=0]
+$ [kim ~/practice/cafe-app] git log --oneline origin/main
+9ae01b1 chore: 팀 프로젝트 첫 세팅
+[rc=0]
+== protect: main now needs a pull request with one approval
+$ [lee ~/practice] git clone https://github.com/kim/cafe-app.git
+Cloning into 'cafe-app'...
+[rc=0]
+$ [lee ~/practice/cafe-app] ls -a
+.	      .git	  README.md	  package-lock.json
+..	      .github	  app		  package.json
+.env.example  .gitignore  next.config.ts
+[rc=0]
+$ [lee ~/practice/cafe-app] ls certs
+ls: cannot access 'certs': No such file or directory
+[rc=2]
+$ [lee ~/practice/cafe-app] cp .env.example .env.local
+[rc=0]
+$ [lee ~/practice/cafe-app] git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+[rc=0]
+$ [lee ~/practice/cafe-app] echo 'export default function Menu() { return <h1>메뉴</h1>; }' > app/menu.tsx
+[rc=0]
+$ [lee ~/practice/cafe-app] git add app/menu.tsx
+[rc=0]
+$ [lee ~/practice/cafe-app] git commit -m "feat: 메뉴 페이지 추가"
+[main db0e055] feat: 메뉴 페이지 추가
+ 1 file changed, 1 insertion(+)
+ create mode 100644 app/menu.tsx
+[rc=0]
+$ [lee ~/practice/cafe-app] git push origin main
+remote: error: GH006: Protected branch update failed for refs/heads/main.        
+remote: error: At least 1 approving review is required by reviewers with write access.        
+To https://github.com/kim/cafe-app.git
+ ! [remote rejected] main -> main (protected branch hook declined)
+error: failed to push some refs to 'https://github.com/kim/cafe-app.git'
+[rc=1]
+== to-branch: lee moves the commit to a branch (06 case 8)
+$ [lee ~/practice/cafe-app] git branch feature/lee-menu
+[rc=0]
+$ [lee ~/practice/cafe-app] git reset --hard HEAD~1
+HEAD is now at 9ae01b1 chore: 팀 프로젝트 첫 세팅
+[rc=0]
+$ [lee ~/practice/cafe-app] git checkout feature/lee-menu
+Switched to branch 'feature/lee-menu'
+[rc=0]
+$ [lee ~/practice/cafe-app] git push origin feature/lee-menu
+To https://github.com/kim/cafe-app.git
+ * [new branch]      feature/lee-menu -> feature/lee-menu
+[rc=0]
+$ [lee ~/practice/cafe-app] git log --oneline
+db0e055 feat: 메뉴 페이지 추가
+9ae01b1 chore: 팀 프로젝트 첫 세팅
+[rc=0]
+== new-env: park adds a value the app needs
+$ [park ~/practice/cafe-app] git checkout -b feature/park-menu-api
+Switched to a new branch 'feature/park-menu-api'
+[rc=0]
+$ [park ~/practice/cafe-app] printf '\n# 메뉴 서버 주소\nMENU_API_URL=\n' >> .env.example
+[rc=0]
+$ [park ~/practice/cafe-app] git diff
+diff --git a/.env.example b/.env.example
+index 6dbfc5d..46ac29f 100644
+--- a/.env.example
++++ b/.env.example
+@@ -5,3 +5,6 @@ DATABASE_URL=
+ 
+ # 데이터베이스 인증서 경로 (프로젝트 맨 위 폴더 기준)
+ DATABASE_SSL_CERT_PATH=certs/x.cert
++
++# 메뉴 서버 주소
++MENU_API_URL=
+[rc=0]
+$ [park ~/practice/cafe-app] git add .env.example
+[rc=0]
+$ [park ~/practice/cafe-app] git commit -m "chore: .env.example에 MENU_API_URL 추가"
+[feature/park-menu-api f38d0b2] chore: .env.example에 MENU_API_URL 추가
+ 1 file changed, 3 insertions(+)
+[rc=0]
+== readme-first: the repo was made on GitHub with a README
+$ [kim ~/practice/readme-test] git push origin main
+To https://github.com/kim/cafe-app.git
+ ! [rejected]        main -> main (fetch first)
+error: failed to push some refs to 'https://github.com/kim/cafe-app.git'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+[rc=1]
+$ [kim ~/practice/readme-test] git pull origin main
+warning: no common commits
+From https://github.com/kim/cafe-app
+ * branch            main       -> FETCH_HEAD
+ * [new branch]      main       -> origin/main
+fatal: refusing to merge unrelated histories
+[rc=128]
+$ [kim ~/practice/readme-test] git pull origin main --allow-unrelated-histories --no-edit
+From https://github.com/kim/cafe-app
+ * branch            main       -> FETCH_HEAD
+Merge made by the 'ort' strategy.
+ README.md | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 README.md
+[rc=0]
+$ [kim ~/practice/readme-test] git push origin main
+To https://github.com/kim/cafe-app.git
+   1477213..563a504  main -> main
+[rc=0]
+== versions
+git version 2.43.0
+Python 3.13.18

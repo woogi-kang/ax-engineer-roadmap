@@ -346,5 +346,29 @@
   },
   "120-firebase-realtime/firebase-realtime-slides.pdf": {
     "htmlSha256": "22097e4559ba553fdc0190b9c9d28e637beb0236b0aaaa18e88105f4cbf7ce35"
+  },
+  "extras/team-repo-setup/team-repo-setup-slides.pdf": {
+    "htmlSha256": "5e0e854bddc9220869814a09c550a38b55342e01c102cde24211b29f734eca4b"
+  },
+  "extras/pr-review/pr-review-slides.pdf": {
+    "htmlSha256": "4040214436efe5c9a0935fa624efccd2bedcbefccd94eb9d59051441498ff95b"
+  },
+  "extras/issue-planning/issue-planning-slides.pdf": {
+    "htmlSha256": "8067d0b9324296c7a73f7026965d39ca2c1d8336066d904ebdf6c9279210f538"
+  },
+  "extras/after-pull/after-pull-slides.pdf": {
+    "htmlSha256": "d31a4eadfbc57fa45475154bfcc7f0dbc8d8db6c266c8736ff730f9e23174294"
+  },
+  "extras/secrets-sharing/secrets-sharing-slides.pdf": {
+    "htmlSha256": "8f9b0b80e4115d6453d987d747374c15e4e5cf252ed42257914b61d79af9763d"
+  },
+  "extras/undo-after-push/undo-after-push-slides.pdf": {
+    "htmlSha256": "683234ce261d3d473100054a23eea56fa52cf444b11a43b419cc66be3e84907a"
+  },
+  "extras/history-search/history-search-slides.pdf": {
+    "htmlSha256": "f2236296acef11b9dbd12b3727ea16259eaa393d6509fc69c85e96f3b4af045d"
+  },
+  "extras/mixed-os-team/mixed-os-team-slides.pdf": {
+    "htmlSha256": "6c76764d86dd90a35cd659c1ba9ab0200f6e74de44133205cf834e96038d6487"
   }
 }

@@ -54,7 +54,7 @@ export function formatTable(fields, rows) {
           return " " + head;
         })
         .join(" |")
-        .replace(/\s+$/, "")
+        .trimEnd()
     );
     lines.push(w.map((x) => "-".repeat(x + 2)).join("+"));
     for (const r of cells) {
@@ -67,7 +67,7 @@ export function formatTable(fields, rows) {
             return " " + s;
           })
           .join(" |")
-          .replace(/\s+$/, "")
+          .trimEnd()
       );
     }
   }

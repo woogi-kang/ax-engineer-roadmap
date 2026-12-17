@@ -4,6 +4,29 @@
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-17
+
+### Added
+
+- 설치 가능한 Python 패키지 `ax-kr-skills` (`skills/pyproject.toml`, `hwpx-kit`·`kr-public-api`)와 컨테이너화된 `ax-docops-workbench` (`capstone/Dockerfile`, `.env.example`, RBAC·하이브리드 검색·4조항 정책 검토) 및 `skills-and-capstone` CI 워크플로(33개 테스트) 추가
+- 독립 패키지로 분리된 `@axroadmap/browser-practice-engines` (`training/site/engines/package.json`, `index.mjs`, `README.md`, 9개 스모크 테스트) 추가
+- Firebase 117~120강 4편과 도구·협업 번외 교안 8편 추가(총 114개 정규 챕터·10개 번외, 124개 MIT 강의·PDF)
+- 월간 채용 추가 데이터 JSON Schema(`research/hiring-additions.schema.json`)와 [`.gitattributes`](.gitattributes) `linguist-generated` 규칙 추가
+
+### Changed
+
+- 저장소 전체(124개 강의 슬라이드·PDF·퀴즈·실습·웹사이트·랩·스킬·캡스톤 포함)를 순수 MIT 라이선스로 통일하고 `robots.txt`의 AI 크롤러 차단 규칙을 제거
+- 7개 `technical-foundations/` 문서(한/영), 4개 `toolkit/` 템플릿, 10개 Tier-2 사례(한/영), `research/standards-watchlist.md`(2026-12-17 기준)와 공개 사례 `G16–G24`를 아키텍처 다이어그램·스키마·정량 계산·최신 표준 근거(MCP `2026-07-28`/`SEP-2577`, OWASP Agentic Top 10, OTel GenAI) 중심으로 심화
+- 10단계 AX Desk Python 랩(`labs/`, 105개 테스트)의 실 API 어댑터(Anthropic/Gemini/Ollama), 단일 트랜잭션, MCP `CallToolResult`, 크래시 복구, Egress 검증, 표준 OTLP/JSON 내보내기 보강
+- `training/site/` 의존성 최신화(`next` 16.5.1, `lucide-react` 1.91.0, `shiki` 4.6.1, `@codemirror/view` 6.44.3, `@fontsource-variable/jetbrains-mono` 5.3.1) 및 GitHub Actions 해시 고정 갱신
+
+### Fixed
+
+- `capstone/` 경로 주입·Stored XSS·권한 검증 결함과 `skills/hwpx-kit`·`kr-public-api` OWPML/ZIP 가드/인코딩/법령 요약 오류 수정
+- `case-studies/beauty-d2c-voc/` 파이프라인의 만료·누락 레코드 필터링 및 안전 플래그 보존 수정
+- 저장소 전체 CodeQL 오픈 알림 18건(`sql-core.mjs`·`compare.mjs`·`gen.py` ReDoS, `chapter.ts`·`topic.ts` 파싱, 강의 데모 스크립트 경로 주입·셸 실행) 전면 해소
+- `training/site/public/_routes.json` 라우팅 확장으로 비운영 스테이징(`dev.axroadmap.com`) 전 페이지 경로에 `X-Robots-Tag: noindex, nofollow`가 적용되도록 수정
+
 ## [0.5.0] - 2026-12-16
 
 ### Added
@@ -148,7 +171,8 @@
 - 공개 기여 규칙과 GitHub Issue·PR 템플릿
 - 로드맵·업무 전환 8단계·성숙도·실습·사례·템플릿 전체 영어판
 
-[Unreleased]: https://github.com/woogi-kang/ax-engineer-roadmap/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/woogi-kang/ax-engineer-roadmap/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/woogi-kang/ax-engineer-roadmap/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/woogi-kang/ax-engineer-roadmap/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/woogi-kang/ax-engineer-roadmap/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/woogi-kang/ax-engineer-roadmap/compare/v0.2.0...v0.3.0

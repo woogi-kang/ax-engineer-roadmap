@@ -1,0 +1,20 @@
+# 비밀 값: 레포에 올리지 않아요
+.env*
+!.env.example
+certs/
+*.pem
+
+# 설치하면 다시 생겨요
+/node_modules
+
+# 빌드하면 다시 생겨요
+/.next/
+/out/
+/build
+next-env.d.ts
+*.tsbuildinfo
+
+# 각자 컴퓨터에만 있어요
+.vercel
+.DS_Store
+npm-debug.log*
