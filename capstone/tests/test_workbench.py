@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import base64
+import re
+import sqlite3
 import subprocess
 import sys
 import zipfile
@@ -15,7 +17,10 @@ CAPSTONE_DIR = Path(__file__).resolve().parents[1]
 if str(CAPSTONE_DIR) not in sys.path:
     sys.path.insert(0, str(CAPSTONE_DIR))
 
+from app.db import WorkbenchDB  # noqa: E402
 from app.main import MAX_UPLOAD_BYTES, create_app  # noqa: E402
+from app.retrieval import search_documents  # noqa: E402
+from app.seed import seed_workbench  # noqa: E402
 from app.skill_bridge import get_hwpx_tool  # noqa: E402
 
 
@@ -169,14 +174,14 @@ def test_report_generation_hitl_approval_and_hwpx_download(tmp_path: Path) -> No
     assert {"REPORT_DRAFT_CREATED", "REPORT_APPROVED"}.issubset(actions)
 
 
-def test_path_traversal_blocked_and_filename_sanitized(tmp_path: Path) -> None:
+def test_path_traversal_blocked_and_uuid_storage_used(tmp_path: Path) -> None:
     app = create_app(data_dir=tmp_path)
     client = TestClient(app)
     hwpx_tool = get_hwpx_tool()
     valid_hwpx = hwpx_tool.create_hwpx_bytes(title="테스트 문서", paragraphs=["제1조 본문"])
     b64 = base64.b64encode(valid_hwpx).decode("ascii")
 
-    # 1) Path traversal via doc_family_id is blocked with HTTP 400
+    # 1) Path traversal via doc_family_id or version is blocked with HTTP 400
     bad_family = client.post(
         "/api/documents/upload",
         headers={"X-AX-Role": "legal"},
@@ -194,7 +199,25 @@ def test_path_traversal_blocked_and_filename_sanitized(tmp_path: Path) -> None:
     assert not list(tmp_path.parent.glob("*evil*"))
     assert not list(tmp_path.glob("*evil*"))
 
-    # 2) Path traversal inside filename is sanitized strictly inside uploads/
+    bad_version = client.post(
+        "/api/documents/upload",
+        headers={"X-AX-Role": "legal"},
+        json={
+            "doc_family_id": "SAFE-DOC",
+            "title": "악성 버전 경로 테스트",
+            "version": "../v1.0",
+            "acl_roles": ["legal"],
+            "filename": "test.hwpx",
+            "content_base64": b64,
+            "actor_role": "legal",
+        },
+    )
+    assert bad_version.status_code == 400
+
+    # 2) Uploaded bytes are stored under server-generated UUID + allowlisted extension (never user input)
+    uploads_dir = (tmp_path / "uploads").resolve()
+    before_files = set(uploads_dir.iterdir()) if uploads_dir.exists() else set()
+
     nested_filename = client.post(
         "/api/documents/upload",
         headers={"X-AX-Role": "legal"},
@@ -209,11 +232,323 @@ def test_path_traversal_blocked_and_filename_sanitized(tmp_path: Path) -> None:
         },
     )
     assert nested_filename.status_code == 200
-    uploads_dir = (tmp_path / "uploads").resolve()
-    saved_files = list(uploads_dir.glob("SAFE-DOC_v1.0_*"))
-    assert len(saved_files) == 1
-    assert saved_files[0].resolve().is_relative_to(uploads_dir)
-    assert ".." not in saved_files[0].name
+    after_files = set(uploads_dir.iterdir())
+    new_files = list(after_files - before_files)
+    assert len(new_files) == 1
+    saved = new_files[0]
+    assert saved.resolve().is_relative_to(uploads_dir)
+    assert re.fullmatch(r"[0-9a-f]{32}\.hwpx", saved.name)
+    assert "SAFE-DOC" not in saved.name
+    assert "payload" not in saved.name
+    assert "evil" not in saved.name
+
+    # 3) Unknown extensions fall back to '.bin' under a UUID filename
+    before_unknown = set(uploads_dir.iterdir())
+    unknown_ext = client.post(
+        "/api/documents/upload",
+        headers={"X-AX-Role": "legal"},
+        json={
+            "doc_family_id": "SAFE-UNKNOWN",
+            "title": "미등록 확장자 테스트",
+            "version": "v1.0",
+            "acl_roles": ["legal"],
+            "filename": "script.sh",
+            "content_base64": base64.b64encode("제1조 테스트 메모".encode("utf-8")).decode("ascii"),
+            "actor_role": "legal",
+        },
+    )
+    assert unknown_ext.status_code == 200
+    new_unknown = list(set(uploads_dir.iterdir()) - before_unknown)
+    assert len(new_unknown) == 1
+    assert re.fullmatch(r"[0-9a-f]{32}\.bin", new_unknown[0].name)
+
+
+def test_download_report_ignores_tampered_db_hwpx_path(tmp_path: Path) -> None:
+    app = create_app(data_dir=tmp_path)
+    client = TestClient(app)
+
+    create_res = client.post(
+        "/api/reports",
+        headers={"X-AX-Role": "legal"},
+        json={
+            "title": "경로 하드닝 검증 보고서",
+            "question": "시방서 지체상금률 검토",
+            "role": "legal",
+            "public_api_mode": "replay",
+        },
+    )
+    assert create_res.status_code == 200
+    report_id = create_res.json()["id"]
+
+    # Even if the stored hwpx_path column were tampered to an external path,
+    # download_report derives the filename solely from report_id + validated status enum.
+    secret_file = tmp_path / "secret.txt"
+    secret_file.write_text("TOP_SECRET_DATA", encoding="utf-8")
+    with sqlite3.connect(tmp_path / "workbench.db") as conn:
+        conn.execute(
+            "UPDATE review_reports SET hwpx_path = ? WHERE id = ?",
+            (str(secret_file), report_id),
+        )
+
+    dl_res = client.get(
+        f"/api/reports/{report_id}/download",
+        headers={"X-AX-Role": "legal"},
+    )
+    assert dl_res.status_code == 200
+    assert b"TOP_SECRET_DATA" not in dl_res.content
+    assert dl_res.content[:2] == b"PK"  # Valid HWPX ZIP from reports_dir
+
+
+def test_bm25_tfidf_hybrid_retrieval_ranks_relevant_and_drops_zero_scores(
+    tmp_path: Path,
+) -> None:
+    db = WorkbenchDB(tmp_path / "workbench.db")
+    seed_workbench(
+        db,
+        sample_dir=CAPSTONE_DIR / "sample_data",
+        uploads_dir=tmp_path / "uploads",
+    )
+
+    # 1) Completely unrelated Korean & English queries return [] (no score=0.0 dump)
+    ko_unrelated = search_documents(
+        db, query="우주정거장 로켓 추진 연료 궤도", role="legal", top_k=5
+    )
+    assert ko_unrelated.hits == []
+    assert ko_unrelated.excluded_superseded >= 1
+
+    en_unrelated = search_documents(
+        db, query="completely unrelated banana smoothie recipe", role="legal", top_k=5
+    )
+    assert en_unrelated.hits == []
+
+    # 2) Empty query still returns eligible latest clauses with score=1.0
+    empty_res = search_documents(db, query="   ", role="legal", top_k=5)
+    assert len(empty_res.hits) == 5
+    assert all(hit["score"] == 1.0 for hit in empty_res.hits)
+
+    # 3) Targeted query ranks the most relevant clause #1 with descending positive scores
+    penalty_res = search_documents(
+        db, query="지체상금률 상한 발주처 질의 임원 승인", role="legal", top_k=5
+    )
+    assert len(penalty_res.hits) >= 2
+    assert all(hit["score"] > 0 for hit in penalty_res.hits)
+    scores = [hit["score"] for hit in penalty_res.hits]
+    assert scores == sorted(scores, reverse=True)
+    assert penalty_res.hits[0]["doc_family_id"] == "POLICY-CONTRACT-RISK"
+    assert "지체상금" in penalty_res.hits[0]["heading"]
+
+    acl_res = search_documents(
+        db, query="보안 열람 권한 부서 직급 검색 이전 단계 최신본", role="staff", top_k=5
+    )
+    assert len(acl_res.hits) >= 1
+    assert acl_res.hits[0]["doc_family_id"] == "SPEC-AX-PORTAL"
+    assert "열람 권한" in acl_res.hits[0]["heading"]
+
+    table_res = search_documents(
+        db, query="Pre-Retrieval ACL 캐시 격리", role="staff", top_k=5
+    )
+    assert len(table_res.hits) >= 1
+    assert table_res.hits[0]["doc_family_id"] == "SPEC-AX-PORTAL"
+    assert "제3조" in table_res.hits[0]["heading"]
+
+
+def test_generalized_policy_vs_spec_cross_review_custom_documents(
+    tmp_path: Path,
+) -> None:
+    app = create_app(data_dir=tmp_path)
+    client = TestClient(app)
+    hwpx_tool = get_hwpx_tool()
+
+    # Upload a brand-new policy covering all 4 structured clause rules
+    custom_policy_bytes = hwpx_tool.create_hwpx_bytes(
+        title="차세대 시스템 보안 및 계약 정책",
+        paragraphs=[
+            "제1조 (지체상금 상한) 모든 ERP 구축 계약의 지체상금률은 최대 0.12% 이하로 제한한다.",
+            "제2조 (하자보수 최소 기준) 하자담보 및 하자보수 기간은 최소 12개월 이상 확보해야 한다.",
+            "제3조 (선급금 상한) 선급금 지급 비율은 계약금액의 30% 이하를 상한으로 한다.",
+            "제4조 (데이터 보안 및 재위탁) 개인정보의 외부 전송은 금지하며, 업무 재위탁은 발주처 사전 서면 승인이 필수이다.",
+        ],
+    )
+    pol_res = client.post(
+        "/api/documents/upload",
+        headers={"X-AX-Role": "legal"},
+        json={
+            "doc_family_id": "POLICY-CUSTOM-SEC",
+            "title": "차세대 시스템 보안 및 계약 정책",
+            "version": "v1.0",
+            "effective_date": "2026-04-20",
+            "acl_roles": ["legal", "exec"],
+            "filename": "policy_custom_sec.hwpx",
+            "content_base64": base64.b64encode(custom_policy_bytes).decode("ascii"),
+            "actor_role": "legal",
+        },
+    )
+    assert pol_res.status_code == 200
+
+    # Upload a brand-new spec that violates liquidated damages, warranty floor, advance payment, and security/subcontracting
+    custom_spec_bytes = hwpx_tool.create_hwpx_bytes(
+        title="차세대 ERP 구축 시방서",
+        paragraphs=[
+            "제1조 (납품 및 대금 조건) 납품 지연 시 지체상금률 0.20%를 적용하며, 선급금은 계약금액의 40%를 지급한다.",
+            "제2조 (하자보수) 본 ERP 시스템의 하자보수 기간은 검수일로부터 6개월로 한다.",
+            "제3조 (운영 및 외주) 분석 편의를 위해 고객 개인정보를 별도 승인 없이 외부 전송할 수 있으며, 일부 모듈은 승인 없이 재위탁을 허용한다.",
+        ],
+    )
+    spec_res = client.post(
+        "/api/documents/upload",
+        headers={"X-AX-Role": "staff"},
+        json={
+            "doc_family_id": "SPEC-CUSTOM-ERP",
+            "title": "차세대 ERP 구축 시방서",
+            "version": "v1.0",
+            "effective_date": "2026-04-21",
+            "acl_roles": ["staff", "legal", "exec"],
+            "filename": "spec_custom_erp.hwpx",
+            "content_base64": base64.b64encode(custom_spec_bytes).decode("ascii"),
+            "actor_role": "staff",
+        },
+    )
+    assert spec_res.status_code == 200
+
+    # 1) Legal role sees all generalized rule violations for SPEC-CUSTOM-ERP vs POLICY-CUSTOM-SEC
+    review_res = client.post(
+        "/api/review",
+        headers={"X-AX-Role": "legal"},
+        json={
+            "question": "차세대 ERP 구축 시방서의 지체상금률, 하자보수 기간, 선급금, 개인정보 외부 전송 및 재위탁 기준을 검토해줘",
+            "role": "legal",
+            "public_api_mode": "replay",
+            "vendor_biz_no": "211-88-12345",
+        },
+    )
+    assert review_res.status_code == 200
+    data = review_res.json()
+    findings = data["findings"]
+
+    # Rule 1: Liquidated damages (HIGH: 0.20% > 0.12%)
+    assert any(
+        f["severity"] == "HIGH"
+        and "차세대 ERP 구축 시방서" in f["detail"]
+        and "0.20%" in f["detail"]
+        and "0.12%" in f["detail"]
+        for f in findings
+    )
+    # Rule 2: Warranty period floor (MEDIUM: 6개월 < 12개월)
+    assert any(
+        f["severity"] == "MEDIUM"
+        and "차세대 ERP 구축 시방서" in f["detail"]
+        and "6개월" in f["detail"]
+        and "12개월" in f["detail"]
+        for f in findings
+    )
+    # Rule 3: Advance payment cap (MEDIUM: 40.0% > 30.0%)
+    assert any(
+        f["severity"] == "MEDIUM"
+        and "차세대 ERP 구축 시방서" in f["detail"]
+        and "40.0%" in f["detail"]
+        and "30.0%" in f["detail"]
+        for f in findings
+    )
+    # Rule 4: External transmission & subcontracting governance (MEDIUM)
+    assert any(
+        f["severity"] == "MEDIUM"
+        and "외부 전송" in f["category"]
+        and "차세대 ERP 구축 시방서" in f["detail"]
+        for f in findings
+    )
+    assert any(
+        f["severity"] == "MEDIUM"
+        and "재위탁" in f["category"]
+        and "차세대 ERP 구축 시방서" in f["detail"]
+        for f in findings
+    )
+
+    # 2) Staff role gets ACL boundary INFO finding for custom SPEC-CUSTOM-ERP (not just SPEC-AX-PORTAL)
+    staff_review = client.post(
+        "/api/review",
+        headers={"X-AX-Role": "staff"},
+        json={
+            "question": "차세대 ERP 구축 시방서의 선급금과 하자보수 조건 검토",
+            "role": "staff",
+            "public_api_mode": "replay",
+            "vendor_biz_no": "211-88-12345",
+        },
+    )
+    assert staff_review.status_code == 200
+    staff_data = staff_review.json()
+    assert staff_data["governance"]["excluded_acl_chunks"] >= 1
+    assert any(
+        f["severity"] == "INFO"
+        and "ACL 경계" in f["category"]
+        and "차세대 ERP 구축 시방서" in f["detail"]
+        for f in staff_data["findings"]
+    )
+    assert all(
+        c["doc_family_id"] != "POLICY-CUSTOM-SEC"
+        for c in staff_data["matched_clauses"]
+    )
+
+
+def test_warranty_cap_policy_flags_high_for_excessive_vendor_warranty(
+    tmp_path: Path,
+) -> None:
+    app = create_app(data_dir=tmp_path)
+    client = TestClient(app)
+
+    pol_md = "제1조 (보증기간 상한) 무상 하자보수 기간은 최대 1년 이하로 제한한다."
+    spec_md = "제1조 (유지보수) 수행사는 검수 완료 후 하자보수 기간을 2년으로 보장한다."
+
+    assert (
+        client.post(
+            "/api/documents/upload",
+            headers={"X-AX-Role": "legal"},
+            json={
+                "doc_family_id": "POLICY-WARRANTY-CAP",
+                "title": "무상 하자보수 상한 지침",
+                "version": "v1.0",
+                "acl_roles": ["legal", "exec"],
+                "filename": "warranty_cap.md",
+                "content_base64": base64.b64encode(pol_md.encode("utf-8")).decode("ascii"),
+                "actor_role": "legal",
+            },
+        ).status_code
+        == 200
+    )
+    assert (
+        client.post(
+            "/api/documents/upload",
+            headers={"X-AX-Role": "legal"},
+            json={
+                "doc_family_id": "CONTRACT-CLOUD-MIG",
+                "title": "클라우드 전환 용역 계약서",
+                "version": "v1.0",
+                "acl_roles": ["staff", "legal", "exec"],
+                "filename": "cloud_contract.md",
+                "content_base64": base64.b64encode(spec_md.encode("utf-8")).decode("ascii"),
+                "actor_role": "legal",
+            },
+        ).status_code
+        == 200
+    )
+
+    res = client.post(
+        "/api/review",
+        headers={"X-AX-Role": "legal"},
+        json={
+            "question": "클라우드 전환 용역 계약서의 하자보수 기간 상한 검토",
+            "role": "legal",
+            "public_api_mode": "replay",
+        },
+    )
+    assert res.status_code == 200
+    findings = res.json()["findings"]
+    assert any(
+        f["severity"] == "HIGH"
+        and "클라우드 전환 용역 계약서" in f["detail"]
+        and "24개월" in f["detail"]
+        and "12개월" in f["detail"]
+        for f in findings
+    )
 
 
 def test_rbac_blocks_unauthorized_audit_logs_and_restricted_reports(tmp_path: Path) -> None:

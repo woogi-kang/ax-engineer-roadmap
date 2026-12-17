@@ -362,13 +362,26 @@ def create_app(data_dir: Path | None = None) -> FastAPI:
                 status_code=403,
                 detail="현재 역할은 이 보고서를 다운로드할 권한이 없습니다.",
             )
-        file_path = Path(report["hwpx_path"]).resolve()
-        if not file_path.is_relative_to(reports_dir.resolve()) or not file_path.exists():
-            raise HTTPException(status_code=404, detail="생성된 HWPX 파일을 찾을 수 없습니다.")
+        STATUS_SUFFIX = {
+            "DRAFT": "draft",
+            "APPROVED": "approved",
+            "REJECTED": "rejected",
+        }
+        suffix = STATUS_SUFFIX.get(str(report.get("status", "")).upper())
+        if not suffix:
+            raise HTTPException(
+                status_code=404, detail="생성된 HWPX 파일을 찾을 수 없습니다."
+            )
+        expected_name = f"review_report_{int(report_id)}_{suffix}.hwpx"
+        file_path = reports_dir.resolve() / expected_name
+        if not file_path.exists():
+            raise HTTPException(
+                status_code=404, detail="생성된 HWPX 파일을 찾을 수 없습니다."
+            )
         return FileResponse(
             path=file_path,
             media_type="application/hwp+zip",
-            filename=file_path.name,
+            filename=expected_name,
         )
 
     @app.get("/api/audit-logs")
