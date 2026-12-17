@@ -1,0 +1,685 @@
+
+##### kim
+
+##### kim
+
+##### lee
+
+##### park
+
+##### web
+
+##### kim
+
+##### lee
+
+##### kim
+
+##### lee
+
+##### park
+
+##### kim
+
+=== bad kim: 지우면 안 되는 lee.md를 지우고 push
+$ ls
+README.md
+kim.md
+lee.md
+$ rm lee.md
+$ git add lee.md
+$ git commit -m "chore: 안 쓰는 파일 정리"
+[main 1d726d0] chore: 안 쓰는 파일 정리
+ 1 file changed, 1 deletion(-)
+ delete mode 100644 lee.md
+$ git push origin main
+To https://github.com/kim/team-intro.git
+   d683da1..1d726d0  main -> main
+
+=== why lee: pull 했더니 lee.md가 사라짐
+
+##### lee
+$ git pull origin main
+From https://github.com/kim/team-intro
+ * branch            main       -> FETCH_HEAD
+   d683da1..1d726d0  main       -> origin/main
+Updating d683da1..1d726d0
+Fast-forward
+ lee.md | 1 -
+ 1 file changed, 1 deletion(-)
+ delete mode 100644 lee.md
+$ ls
+README.md
+kim.md
+
+##### park
+
+##### kim
+
+=== find kim: 기록에서 실수한 커밋 찾기
+$ git log --oneline
+1d726d0 (HEAD -> main, origin/main, origin/HEAD) chore: 안 쓰는 파일 정리
+d683da1 docs: 팀 이름 뒤에 인원 적기
+4aab595 docs: 팀 이름을 깃벗으로 정하기
+70876ea docs: lee 자기소개 추가
+ed727ae docs: kim 자기소개 추가
+b860ab0 Initial commit
+$ git show 1d726d0
+commit 1d726d062879fdaabb29a240ee6a5ddaa57819a0 (HEAD -> main, origin/main, origin/HEAD)
+Author: kim <kim@example.com>
+Date:   Tue Dec 1 10:06:00 2026 +0900
+
+    chore: 안 쓰는 파일 정리
+
+diff --git a/lee.md b/lee.md
+deleted file mode 100644
+index 543e577..0000000
+--- a/lee.md
++++ /dev/null
+@@ -1 +0,0 @@
+-안녕하세요, lee예요
+
+=== edit kim: --no-edit 없이 치면 편집기가 열려요 (복사본에서)
+$ git revert 1d726d0
+[main 5ba62c5] Revert "chore: 안 쓰는 파일 정리"
+ 1 file changed, 1 insertion(+)
+ create mode 100644 lee.md
+--- editor
+Revert "chore: 안 쓰는 파일 정리"
+
+This reverts commit 1d726d062879fdaabb29a240ee6a5ddaa57819a0.
+
+# Please enter the commit message for your changes. Lines starting
+# with '#' will be ignored, and an empty message aborts the commit.
+#
+# On branch main
+# Your branch is up to date with 'origin/main'.
+#
+# Changes to be committed:
+#	new file:   lee.md
+#
+--- /editor
+
+=== noedit kim: --no-edit
+$ git revert --no-edit 1d726d0
+[main 5ba62c5] Revert "chore: 안 쓰는 파일 정리"
+ Date: Tue Dec 1 10:07:00 2026 +0900
+ 1 file changed, 1 insertion(+)
+ create mode 100644 lee.md
+$ ls
+README.md
+kim.md
+lee.md
+
+=== record kim: revert 커밋이 남기는 기록
+$ git log --oneline
+5ba62c5 (HEAD -> main) Revert "chore: 안 쓰는 파일 정리"
+1d726d0 (origin/main, origin/HEAD) chore: 안 쓰는 파일 정리
+d683da1 docs: 팀 이름 뒤에 인원 적기
+4aab595 docs: 팀 이름을 깃벗으로 정하기
+70876ea docs: lee 자기소개 추가
+ed727ae docs: kim 자기소개 추가
+b860ab0 Initial commit
+$ git log -1
+commit 5ba62c516846c3cc6da415cba4633035ee6faf2b (HEAD -> main)
+Author: kim <kim@example.com>
+Date:   Tue Dec 1 10:07:00 2026 +0900
+
+    Revert "chore: 안 쓰는 파일 정리"
+    
+    This reverts commit 1d726d062879fdaabb29a240ee6a5ddaa57819a0.
+
+=== push kim: push
+$ git push origin main
+To https://github.com/kim/team-intro.git
+   1d726d0..5ba62c5  main -> main
+
+=== pull lee: pull 하면 lee.md가 돌아와요
+
+##### lee
+$ git pull origin main
+From https://github.com/kim/team-intro
+ * branch            main       -> FETCH_HEAD
+   1d726d0..5ba62c5  main       -> origin/main
+Updating 1d726d0..5ba62c5
+Fast-forward
+ lee.md | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 lee.md
+$ ls
+README.md
+kim.md
+lee.md
+
+=== multi-setup park: 공지 커밋 두 개
+
+##### park
+$ git pull origin main
+From https://github.com/kim/team-intro
+ * branch            main       -> FETCH_HEAD
+   1d726d0..5ba62c5  main       -> origin/main
+Updating 1d726d0..5ba62c5
+Fast-forward
+ lee.md | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 lee.md
+$ echo "공지: 금요일 발표" > notice.md
+$ git add notice.md
+$ git commit -m "feat: 공지 추가"
+[main e062c30] feat: 공지 추가
+ 1 file changed, 1 insertion(+)
+ create mode 100644 notice.md
+$ echo "장소: 3층 회의실" >> notice.md
+$ git add notice.md
+$ git commit -m "docs: 공지에 장소 적기"
+[main 32e9d32] docs: 공지에 장소 적기
+ 1 file changed, 1 insertion(+)
+$ git push origin main
+To https://github.com/kim/team-intro.git
+   5ba62c5..32e9d32  main -> main
+
+=== multi park: 두 커밋을 한 번에 되돌리기 (새 것부터)
+$ git log --oneline
+32e9d32 (HEAD -> main, origin/main, origin/HEAD) docs: 공지에 장소 적기
+e062c30 feat: 공지 추가
+5ba62c5 Revert "chore: 안 쓰는 파일 정리"
+1d726d0 chore: 안 쓰는 파일 정리
+d683da1 docs: 팀 이름 뒤에 인원 적기
+4aab595 docs: 팀 이름을 깃벗으로 정하기
+70876ea docs: lee 자기소개 추가
+ed727ae docs: kim 자기소개 추가
+b860ab0 Initial commit
+$ git revert --no-edit 32e9d32 e062c30
+[main 7163033] Revert "docs: 공지에 장소 적기"
+ Date: Tue Dec 1 10:10:00 2026 +0900
+ 1 file changed, 1 deletion(-)
+[main ee865d8] Revert "feat: 공지 추가"
+ Date: Tue Dec 1 10:10:00 2026 +0900
+ 1 file changed, 1 deletion(-)
+ delete mode 100644 notice.md
+$ git log --oneline
+ee865d8 (HEAD -> main) Revert "feat: 공지 추가"
+7163033 Revert "docs: 공지에 장소 적기"
+32e9d32 (origin/main, origin/HEAD) docs: 공지에 장소 적기
+e062c30 feat: 공지 추가
+5ba62c5 Revert "chore: 안 쓰는 파일 정리"
+1d726d0 chore: 안 쓰는 파일 정리
+d683da1 docs: 팀 이름 뒤에 인원 적기
+4aab595 docs: 팀 이름을 깃벗으로 정하기
+70876ea docs: lee 자기소개 추가
+ed727ae docs: kim 자기소개 추가
+b860ab0 Initial commit
+$ ls
+README.md
+kim.md
+lee.md
+$ git push origin main
+To https://github.com/kim/team-intro.git
+   32e9d32..ee865d8  main -> main
+
+=== conflict kim: 오래된 커밋을 되돌리다 충돌
+
+##### kim
+$ git pull origin main
+From https://github.com/kim/team-intro
+ * branch            main       -> FETCH_HEAD
+   5ba62c5..ee865d8  main       -> origin/main
+Updating 5ba62c5..ee865d8
+Fast-forward
+$ cat README.md
+# 깃벗 팀 (3명)
+$ git log --oneline
+ee865d8 (HEAD -> main, origin/main, origin/HEAD) Revert "feat: 공지 추가"
+7163033 Revert "docs: 공지에 장소 적기"
+32e9d32 docs: 공지에 장소 적기
+e062c30 feat: 공지 추가
+5ba62c5 Revert "chore: 안 쓰는 파일 정리"
+1d726d0 chore: 안 쓰는 파일 정리
+d683da1 docs: 팀 이름 뒤에 인원 적기
+4aab595 docs: 팀 이름을 깃벗으로 정하기
+70876ea docs: lee 자기소개 추가
+ed727ae docs: kim 자기소개 추가
+b860ab0 Initial commit
+$ git revert --no-edit 4aab595
+Auto-merging README.md
+CONFLICT (content): Merge conflict in README.md
+error: could not revert 4aab595... docs: 팀 이름을 깃벗으로 정하기
+hint: After resolving the conflicts, mark them with
+hint: "git add/rm <pathspec>", then run
+hint: "git revert --continue".
+hint: You can instead skip this commit with "git revert --skip".
+hint: To abort and get back to the state before "git revert",
+hint: run "git revert --abort".
+$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+You are currently reverting commit 4aab595.
+  (fix conflicts and run "git revert --continue")
+  (use "git revert --skip" to skip this patch)
+  (use "git revert --abort" to cancel the revert operation)
+
+Unmerged paths:
+  (use "git restore --staged <file>..." to unstage)
+  (use "git add <file>..." to mark resolution)
+	both modified:   README.md
+
+no changes added to commit (use "git add" and/or "git commit -a")
+$ cat README.md
+<<<<<<< HEAD
+# 깃벗 팀 (3명)
+=======
+# team-intro
+>>>>>>> parent of 4aab595 (docs: 팀 이름을 깃벗으로 정하기)
+
+=== abort kim: --abort로 그만두기 (복사본에서 확인)
+$ git revert --abort
+$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+$ cat README.md
+# 깃벗 팀 (3명)
+
+=== resolve kim: 고치고 add, --continue
+$ printf '# team-intro (3명)\n' > README.md
+$ git add README.md
+$ git revert --continue
+[main 97cb7b9] Revert "docs: 팀 이름을 깃벗으로 정하기"
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+--- editor
+Revert "docs: 팀 이름을 깃벗으로 정하기"
+
+This reverts commit 4aab595d5d26069eaeb7567275632ea115b0da75.
+
+# Conflicts:
+#	README.md
+
+# Please enter the commit message for your changes. Lines starting
+# with '#' will be ignored, and an empty message aborts the commit.
+#
+# On branch main
+# Your branch is up to date with 'origin/main'.
+#
+# You are currently reverting commit 4aab595.
+#
+# Changes to be committed:
+#	modified:   README.md
+#
+--- /editor
+$ git log --oneline
+97cb7b9 (HEAD -> main) Revert "docs: 팀 이름을 깃벗으로 정하기"
+ee865d8 (origin/main, origin/HEAD) Revert "feat: 공지 추가"
+7163033 Revert "docs: 공지에 장소 적기"
+32e9d32 docs: 공지에 장소 적기
+e062c30 feat: 공지 추가
+5ba62c5 Revert "chore: 안 쓰는 파일 정리"
+1d726d0 chore: 안 쓰는 파일 정리
+d683da1 docs: 팀 이름 뒤에 인원 적기
+4aab595 docs: 팀 이름을 깃벗으로 정하기
+70876ea docs: lee 자기소개 추가
+ed727ae docs: kim 자기소개 추가
+b860ab0 Initial commit
+$ git push origin main
+To https://github.com/kim/team-intro.git
+   ee865d8..97cb7b9  main -> main
+
+=== pr-setup lee: 브랜치에서 메뉴판 두 커밋, push
+
+##### lee
+$ git pull origin main
+From https://github.com/kim/team-intro
+ * branch            main       -> FETCH_HEAD
+   5ba62c5..97cb7b9  main       -> origin/main
+Updating 5ba62c5..97cb7b9
+Fast-forward
+ README.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+$ git checkout -b feature/menu
+Switched to a new branch 'feature/menu'
+$ echo "# 메뉴판" > menu.md
+$ git add menu.md
+$ git commit -m "feat: 메뉴판 추가"
+[feature/menu d3901b1] feat: 메뉴판 추가
+ 1 file changed, 1 insertion(+)
+ create mode 100644 menu.md
+$ echo "아메리카노 4500" >> menu.md
+$ git add menu.md
+$ git commit -m "feat: 메뉴판에 가격 적기"
+[feature/menu 5404e6d] feat: 메뉴판에 가격 적기
+ 1 file changed, 1 insertion(+)
+$ git push origin feature/menu
+To https://github.com/kim/team-intro.git
+ * [new branch]      feature/menu -> feature/menu
+
+=== pr-merge web: PR #3 Create a merge commit (GitHub이 하는 일)
+
+##### web
+$ git fetch origin
+From https://github.com/kim/team-intro
+ * [new branch]      feature/menu -> origin/feature/menu
+$ git merge --no-ff origin/feature/menu -m "Merge pull request #3 from kim/feature/menu"
+Merge made by the 'ort' strategy.
+ menu.md | 2 ++
+ 1 file changed, 2 insertions(+)
+ create mode 100644 menu.md
+$ git push origin main
+To https://github.com/kim/team-intro.git
+   97cb7b9..4eb1e87  main -> main
+
+=== merge-pull kim: PR이 합쳐진 main 받기
+
+##### kim
+$ git pull origin main
+From https://github.com/kim/team-intro
+ * branch            main       -> FETCH_HEAD
+   97cb7b9..4eb1e87  main       -> origin/main
+Updating 97cb7b9..4eb1e87
+Fast-forward
+ menu.md | 2 ++
+ 1 file changed, 2 insertions(+)
+ create mode 100644 menu.md
+$ git log --oneline
+4eb1e87 (HEAD -> main, origin/main, origin/HEAD) Merge pull request #3 from kim/feature/menu
+5404e6d feat: 메뉴판에 가격 적기
+d3901b1 feat: 메뉴판 추가
+97cb7b9 Revert "docs: 팀 이름을 깃벗으로 정하기"
+ee865d8 Revert "feat: 공지 추가"
+7163033 Revert "docs: 공지에 장소 적기"
+32e9d32 docs: 공지에 장소 적기
+e062c30 feat: 공지 추가
+5ba62c5 Revert "chore: 안 쓰는 파일 정리"
+1d726d0 chore: 안 쓰는 파일 정리
+d683da1 docs: 팀 이름 뒤에 인원 적기
+4aab595 docs: 팀 이름을 깃벗으로 정하기
+70876ea docs: lee 자기소개 추가
+ed727ae docs: kim 자기소개 추가
+b860ab0 Initial commit
+
+=== merge-err kim: merge 커밋을 -m 없이 되돌리면 (복사본)
+$ git revert --no-edit 4eb1e87
+error: commit 4eb1e87ba0be1ccecd5179527529130a4d623cd8 is a merge but no -m option was given.
+fatal: revert failed
+$ git log -1 4eb1e87
+commit 4eb1e87ba0be1ccecd5179527529130a4d623cd8 (HEAD -> main, origin/main, origin/HEAD)
+Merge: 97cb7b9 5404e6d
+Author: kim <kim@example.com>
+Date:   Tue Dec 1 10:14:00 2026 +0900
+
+    Merge pull request #3 from kim/feature/menu
+
+=== merge-m1 kim: -m 1 (복사본)
+$ git revert -m 1 --no-edit 4eb1e87
+[main 30f8e40] Revert "Merge pull request #3 from kim/feature/menu"
+ Date: Tue Dec 1 10:15:00 2026 +0900
+ 1 file changed, 2 deletions(-)
+ delete mode 100644 menu.md
+$ git log -1
+commit 30f8e405a9bf8e9228d8596b2666d78c33c876a7 (HEAD -> main)
+Author: kim <kim@example.com>
+Date:   Tue Dec 1 10:15:00 2026 +0900
+
+    Revert "Merge pull request #3 from kim/feature/menu"
+    
+    This reverts commit 4eb1e87ba0be1ccecd5179527529130a4d623cd8, reversing
+    changes made to 97cb7b90ece193d80bfbeb1cc8dac8622646f961.
+$ ls
+README.md
+kim.md
+lee.md
+
+=== button web: Revert 버튼이 하는 일 (새 브랜치, 되돌리는 커밋, 새 PR #4, Merge)
+
+##### web
+$ git checkout -b revert-3-feature/menu
+Switched to a new branch 'revert-3-feature/menu'
+$ git revert -m 1 --no-edit 4eb1e87
+[revert-3-feature/menu 30f8e40] Revert "Merge pull request #3 from kim/feature/menu"
+ Date: Tue Dec 1 10:15:00 2026 +0900
+ 1 file changed, 2 deletions(-)
+ delete mode 100644 menu.md
+$ git push origin revert-3-feature/menu
+To https://github.com/kim/team-intro.git
+ * [new branch]      revert-3-feature/menu -> revert-3-feature/menu
+$ git checkout main
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+$ git merge --no-ff revert-3-feature/menu -m "Merge pull request #4 from kim/revert-3-feature/menu"
+Merge made by the 'ort' strategy.
+ menu.md | 2 --
+ 1 file changed, 2 deletions(-)
+ delete mode 100644 menu.md
+$ git push origin main
+To https://github.com/kim/team-intro.git
+   4eb1e87..0edcbc2  main -> main
+
+=== button-pull kim: Revert PR이 합쳐진 main 받기
+
+##### kim
+$ git pull origin main
+From https://github.com/kim/team-intro
+ * branch            main       -> FETCH_HEAD
+   4eb1e87..0edcbc2  main       -> origin/main
+Updating 4eb1e87..0edcbc2
+Fast-forward
+ menu.md | 2 --
+ 1 file changed, 2 deletions(-)
+ delete mode 100644 menu.md
+$ git log --oneline
+0edcbc2 (HEAD -> main, origin/main, origin/HEAD) Merge pull request #4 from kim/revert-3-feature/menu
+30f8e40 Revert "Merge pull request #3 from kim/feature/menu"
+4eb1e87 Merge pull request #3 from kim/feature/menu
+5404e6d feat: 메뉴판에 가격 적기
+d3901b1 feat: 메뉴판 추가
+97cb7b9 Revert "docs: 팀 이름을 깃벗으로 정하기"
+ee865d8 Revert "feat: 공지 추가"
+7163033 Revert "docs: 공지에 장소 적기"
+32e9d32 docs: 공지에 장소 적기
+e062c30 feat: 공지 추가
+5ba62c5 Revert "chore: 안 쓰는 파일 정리"
+1d726d0 chore: 안 쓰는 파일 정리
+d683da1 docs: 팀 이름 뒤에 인원 적기
+4aab595 docs: 팀 이름을 깃벗으로 정하기
+70876ea docs: lee 자기소개 추가
+ed727ae docs: kim 자기소개 추가
+b860ab0 Initial commit
+$ ls
+README.md
+kim.md
+lee.md
+
+=== remerge lee: 고친 뒤 브랜치를 다시 합쳐도 안 돌아와요
+
+##### lee
+$ git checkout main
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+$ git pull origin main
+From https://github.com/kim/team-intro
+ * branch            main       -> FETCH_HEAD
+   97cb7b9..0edcbc2  main       -> origin/main
+Updating 97cb7b9..0edcbc2
+Fast-forward
+$ ls
+README.md
+kim.md
+lee.md
+$ git merge feature/menu
+Already up to date.
+$ ls
+README.md
+kim.md
+lee.md
+
+=== rerevert lee: revert 커밋을 다시 revert
+$ git log --oneline
+0edcbc2 (HEAD -> main, origin/main, origin/HEAD) Merge pull request #4 from kim/revert-3-feature/menu
+30f8e40 Revert "Merge pull request #3 from kim/feature/menu"
+4eb1e87 Merge pull request #3 from kim/feature/menu
+5404e6d (origin/feature/menu, feature/menu) feat: 메뉴판에 가격 적기
+d3901b1 feat: 메뉴판 추가
+97cb7b9 Revert "docs: 팀 이름을 깃벗으로 정하기"
+ee865d8 Revert "feat: 공지 추가"
+7163033 Revert "docs: 공지에 장소 적기"
+32e9d32 docs: 공지에 장소 적기
+e062c30 feat: 공지 추가
+5ba62c5 Revert "chore: 안 쓰는 파일 정리"
+1d726d0 chore: 안 쓰는 파일 정리
+d683da1 docs: 팀 이름 뒤에 인원 적기
+4aab595 docs: 팀 이름을 깃벗으로 정하기
+70876ea docs: lee 자기소개 추가
+ed727ae docs: kim 자기소개 추가
+b860ab0 Initial commit
+$ git revert --no-edit 30f8e40
+[main 62552a2] Reapply "Merge pull request #3 from kim/feature/menu"
+ Date: Tue Dec 1 10:17:00 2026 +0900
+ 1 file changed, 2 insertions(+)
+ create mode 100644 menu.md
+$ ls
+README.md
+kim.md
+lee.md
+menu.md
+$ cat menu.md
+# 메뉴판
+아메리카노 4500
+$ git log -1
+commit 62552a22490f28cd2b1246cb08690299107cacbf (HEAD -> main)
+Author: lee <lee@example.com>
+Date:   Tue Dec 1 10:17:00 2026 +0900
+
+    Reapply "Merge pull request #3 from kim/feature/menu"
+    
+    This reverts commit 30f8e405a9bf8e9228d8596b2666d78c33c876a7.
+$ git push origin main
+To https://github.com/kim/team-intro.git
+   0edcbc2..62552a2  main -> main
+
+=== reset kim: push한 커밋을 reset으로 지우고 push
+
+##### kim (side)
+$ git log --oneline
+1d726d0 (HEAD -> main, origin/main, origin/HEAD) chore: 안 쓰는 파일 정리
+d683da1 docs: 팀 이름 뒤에 인원 적기
+4aab595 docs: 팀 이름을 깃벗으로 정하기
+70876ea docs: lee 자기소개 추가
+ed727ae docs: kim 자기소개 추가
+b860ab0 Initial commit
+$ git reset --hard HEAD~1
+HEAD is now at d683da1 docs: 팀 이름 뒤에 인원 적기
+$ git log --oneline
+d683da1 (HEAD -> main) docs: 팀 이름 뒤에 인원 적기
+4aab595 docs: 팀 이름을 깃벗으로 정하기
+70876ea docs: lee 자기소개 추가
+ed727ae docs: kim 자기소개 추가
+b860ab0 Initial commit
+$ git push origin main
+To https://github.com/kim/team-intro.git
+ ! [rejected]        main -> main (non-fast-forward)
+error: failed to push some refs to 'https://github.com/kim/team-intro.git'
+hint: Updates were rejected because the tip of your current branch is behind
+hint: its remote counterpart. If you want to integrate the remote changes,
+hint: use 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+
+=== force-lee lee: 그 사이 lee가 사라진 lee.md를 다시 만들어 push
+
+##### lee (side)
+$ echo "안녕하세요, lee예요" > lee.md
+$ git add lee.md
+$ git commit -m "docs: lee 자기소개 다시 추가"
+[main cbb1b7c] docs: lee 자기소개 다시 추가
+ 1 file changed, 1 insertion(+)
+ create mode 100644 lee.md
+$ git push origin main
+To https://github.com/kim/team-intro.git
+   1d726d0..cbb1b7c  main -> main
+
+=== force kim: git push --force (수업에서 쓰지 않아요)
+
+##### kim (side)
+$ git push --force origin main
+To https://github.com/kim/team-intro.git
+ + cbb1b7c...d683da1 main -> main (forced update)
+
+=== force-after lee: lee가 GitHub을 보면
+
+##### lee (side)
+$ git fetch origin
+From https://github.com/kim/team-intro
+ + cbb1b7c...d683da1 main       -> origin/main  (forced update)
+$ git log --oneline origin/main
+d683da1 (origin/main, origin/HEAD) docs: 팀 이름 뒤에 인원 적기
+4aab595 docs: 팀 이름을 깃벗으로 정하기
+70876ea docs: lee 자기소개 추가
+ed727ae docs: kim 자기소개 추가
+b860ab0 Initial commit
+$ git log --oneline
+cbb1b7c (HEAD -> main) docs: lee 자기소개 다시 추가
+1d726d0 chore: 안 쓰는 파일 정리
+d683da1 (origin/main, origin/HEAD) docs: 팀 이름 뒤에 인원 적기
+4aab595 docs: 팀 이름을 깃벗으로 정하기
+70876ea docs: lee 자기소개 추가
+ed727ae docs: kim 자기소개 추가
+b860ab0 Initial commit
+
+=== secret kim: 비밀 값을 push한 뒤 revert
+
+##### kim
+$ echo "PAYMENT_KEY=sk_test_51Hx9demo0000" > .env
+$ git add .env
+$ git commit -m "feat: 결제 키 설정 추가"
+[main 8dd0ac1] feat: 결제 키 설정 추가
+ 1 file changed, 1 insertion(+)
+ create mode 100644 .env
+$ git push origin main
+To https://github.com/kim/cafe-app.git
+   df3053b..8dd0ac1  main -> main
+$ git revert --no-edit 8dd0ac1
+[main f4320e8] Revert "feat: 결제 키 설정 추가"
+ Date: Tue Dec 1 10:21:00 2026 +0900
+ 1 file changed, 1 deletion(-)
+ delete mode 100644 .env
+$ git push origin main
+To https://github.com/kim/cafe-app.git
+   8dd0ac1..f4320e8  main -> main
+$ ls -a
+.
+..
+.git
+README.md
+$ git show 8dd0ac1
+commit 8dd0ac1f31f57337885e639aaa4027cfbefbd7e7
+Author: kim <kim@example.com>
+Date:   Tue Dec 1 10:20:00 2026 +0900
+
+    feat: 결제 키 설정 추가
+
+diff --git a/.env b/.env
+new file mode 100644
+index 0000000..8ffc3bc
+--- /dev/null
++++ b/.env
+@@ -0,0 +1 @@
++PAYMENT_KEY=sk_test_51Hx9demo0000
+
+=== pushed kim: push 했는지 헷갈릴 때
+$ echo "영업시간: 9시~21시" >> README.md
+$ git add README.md
+$ git commit -m "docs: 영업시간 적기"
+[main 0b7deba] docs: 영업시간 적기
+ 1 file changed, 1 insertion(+)
+$ git fetch origin
+$ git log --oneline
+0b7deba (HEAD -> main) docs: 영업시간 적기
+f4320e8 (origin/main) Revert "feat: 결제 키 설정 추가"
+8dd0ac1 feat: 결제 키 설정 추가
+df3053b docs: README 추가
+$ git log --oneline origin/main
+f4320e8 (origin/main) Revert "feat: 결제 키 설정 추가"
+8dd0ac1 feat: 결제 키 설정 추가
+df3053b docs: README 추가
+
+=== versions
+git version 2.43.0

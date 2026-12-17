@@ -1,0 +1,316 @@
+
+### why
+$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   README.md
+
+no changes added to commit (use "git add" and/or "git commit -a")
+@rc 0
+$ git diff --stat
+ README.md | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+@rc 0
+$ git diff
+diff --git a/README.md b/README.md
+index b5e234e..14bb666 100644
+--- a/README.md
++++ b/README.md
+@@ -1,5 +1,5 @@
+-# team-intro
+-
+-- kim: 메뉴 화면
+-- lee: 주문 화면
+-- park: 결제 화면
++# team-intro
++
++- kim: 메뉴 화면
++- lee: 주문 화면, 영수증
++- park: 결제 화면
+@rc 0
+
+### cat
+$ cat -A README.md
+# team-intro^M$
+^M$
+- kim: M-kM-)M-^TM-kM-^IM-4 M-mM-^YM-^TM-kM-)M-4^M$
+- lee: M-lM-#M-<M-kM-,M-8 M-mM-^YM-^TM-kM-)M-4, M-lM-^XM-^AM-lM-^HM-^XM-lM-&M-^]^M$
+- park: M-jM-2M-0M-lM- M-^\ M-mM-^YM-^TM-kM-)M-4^M$
+@rc 0
+$ file README.md
+README.md: Unicode text, UTF-8 text, with CRLF line terminators
+@rc 0
+
+### autocrlf-true
+$ git config --global core.autocrlf true
+@rc 0
+$ git config --global core.autocrlf
+true
+@rc 0
+$ git diff --stat
+ README.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+@rc 0
+$ git diff
+diff --git a/README.md b/README.md
+index b5e234e..8768ba3 100644
+--- a/README.md
++++ b/README.md
+@@ -1,5 +1,5 @@
+ # team-intro
+ 
+ - kim: 메뉴 화면
+-- lee: 주문 화면
++- lee: 주문 화면, 영수증
+ - park: 결제 화면
+@rc 0
+
+### warn-lf
+$ echo "안녕하세요, lee예요" > lee.md
+@rc 0
+$ git add lee.md
+warning: in the working copy of 'lee.md', LF will be replaced by CRLF the next time Git touches it
+@rc 0
+$ git add README.md
+@rc 0
+
+### warn-crlf
+$ git config --global core.autocrlf input
+@rc 0
+$ file menu.txt
+menu.txt: Unicode text, UTF-8 text, with CRLF line terminators
+@rc 0
+$ git add menu.txt
+warning: in the working copy of 'menu.txt', CRLF will be replaced by LF the next time Git touches it
+@rc 0
+
+### eol-before
+$ git ls-files --eol
+i/crlf  w/crlf  attr/                 	README.md
+@rc 0
+
+### attrs
+$ cat .gitattributes
+* text=auto eol=lf
+*.bat text eol=crlf
+*.png binary
+@rc 0
+$ git add .gitattributes
+@rc 0
+$ git add --renormalize .
+@rc 0
+$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	new file:   .gitattributes
+	modified:   README.md
+
+@rc 0
+$ git commit -m "chore: 줄 끝을 LF로 맞추기"
+[main 722e686] chore: 줄 끝을 LF로 맞추기
+ 2 files changed, 8 insertions(+), 5 deletions(-)
+ create mode 100644 .gitattributes
+@rc 0
+$ git ls-files --eol
+i/lf    w/lf    attr/text=auto eol=lf 	.gitattributes
+i/lf    w/crlf  attr/text=auto eol=lf 	README.md
+@rc 0
+$ git push origin main
+To https://github.com/kim/team-intro.git
+   4dbaff3..722e686  main -> main
+@rc 0
+
+### lee-after
+$ git pull origin main
+From https://github.com/kim/team-intro
+ * branch            main       -> FETCH_HEAD
+   4dbaff3..722e686  main       -> origin/main
+Updating 4dbaff3..722e686
+Fast-forward
+ .gitattributes |  3 +++
+ README.md      | 10 +++++-----
+ 2 files changed, 8 insertions(+), 5 deletions(-)
+ create mode 100644 .gitattributes
+@rc 0
+$ git ls-files --eol
+i/lf    w/lf    attr/text=auto eol=lf 	.gitattributes
+i/lf    w/lf    attr/text=auto eol=lf 	README.md
+@rc 0
+$ cat -A README.md
+# team-intro$
+$
+- kim: M-kM-)M-^TM-kM-^IM-4 M-mM-^YM-^TM-kM-)M-4$
+- lee: M-lM-#M-<M-kM-,M-8 M-mM-^YM-^TM-kM-)M-4, M-lM-^XM-^AM-lM-^HM-^XM-lM-&M-^]$
+- park: M-jM-2M-0M-lM- M-^\ M-mM-^YM-^TM-kM-)M-4$
+@rc 0
+$ git diff --stat
+warning: in the working copy of 'README.md', CRLF will be replaced by LF the next time Git touches it
+ README.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+@rc 0
+
+### case-ignore
+$ git config core.ignorecase
+true
+@rc 0
+$ ls components
+Menu.tsx
+@rc 0
+$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   app/page.tsx
+
+no changes added to commit (use "git add" and/or "git commit -a")
+@rc 0
+$ git ls-files components
+components/Menu.tsx
+@rc 0
+$ git add app/page.tsx
+@rc 0
+$ git commit -m "refactor: 컴포넌트 파일 이름을 소문자로"
+[main fec230e] refactor: 컴포넌트 파일 이름을 소문자로
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+@rc 0
+$ git push origin main
+To https://github.com/kim/cafe-app.git
+   372e55a..fec230e  main -> main
+@rc 0
+
+### case-fix
+$ git mv components/Menu.tsx components/menu.tsx
+@rc 0
+$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	renamed:    components/Menu.tsx -> components/menu.tsx
+
+@rc 0
+$ git commit -m "fix: Menu.tsx 이름을 menu.tsx로 바꾸기"
+[main 4415f97] fix: Menu.tsx 이름을 menu.tsx로 바꾸기
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+ rename components/{Menu.tsx => menu.tsx} (100%)
+@rc 0
+$ git ls-files components
+components/menu.tsx
+@rc 0
+
+### deploy-fail
+# repo: components/Menu.tsx
+$ npm run build
+▲ Next.js 16.4.6 (Turbopack)
+✓ Running next.config.mjs took 21ms
+
+  Creating an optimized production build ...
+
+> Build error occurred
+Error: Turbopack build failed with 1 error:
+./app/page.tsx:1:1
+Error: Module not found: Can't resolve '@/components/menu'
+> 1 | import Menu from "@/components/menu";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  2 |
+  3 | export default function Home() {
+  4 |   return <Menu />;
+
+Import map: aliased to relative './components/menu' inside of [project]
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+@rc 1
+
+### deploy-ok
+$ npm run build
+▲ Next.js 16.4.6 (Turbopack)
+✓ Compiled successfully in 3.9s
+Route (app)
+┌ ○ /
+└ ○ /_not-found
+@rc 0
+
+### chmod-lee
+$ git config core.filemode
+false
+@rc 0
+$ git add setup.sh
+@rc 0
+$ git commit -m "chore: 준비 스크립트 추가"
+[main 1e6fc49] chore: 준비 스크립트 추가
+ 1 file changed, 2 insertions(+)
+ create mode 100644 setup.sh
+@rc 0
+
+### chmod-kim
+$ git pull origin main
+From https://github.com/kim/team-intro
+ * branch            main       -> FETCH_HEAD
+   722e686..1e6fc49  main       -> origin/main
+Updating 722e686..1e6fc49
+Fast-forward
+ setup.sh | 2 ++
+ 1 file changed, 2 insertions(+)
+ create mode 100644 setup.sh
+@rc 0
+$ ./setup.sh
+bash: ./setup.sh: Permission denied
+@rc 126
+$ bash setup.sh
+준비 끝
+@rc 0
+
+### chmod-fix
+$ git update-index --chmod=+x setup.sh
+@rc 0
+$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	modified:   setup.sh
+
+@rc 0
+$ git commit -m "fix: setup.sh에 실행 권한 주기"
+[main c043d97] fix: setup.sh에 실행 권한 주기
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+ mode change 100644 => 100755 setup.sh
+@rc 0
+$ git push origin main
+To https://github.com/kim/team-intro.git
+   1e6fc49..c043d97  main -> main
+@rc 0
+
+### chmod-after
+$ git pull origin main
+From https://github.com/kim/team-intro
+ * branch            main       -> FETCH_HEAD
+   1e6fc49..c043d97  main       -> origin/main
+Updating 1e6fc49..c043d97
+Fast-forward
+ setup.sh | 0
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+ mode change 100644 => 100755 setup.sh
+@rc 0
+$ ./setup.sh
+준비 끝
+@rc 0
+$ git ls-files -s setup.sh
+100755 797a9b71a83d5a658852f9e5be298c8f412983b8 0	setup.sh
+@rc 0
