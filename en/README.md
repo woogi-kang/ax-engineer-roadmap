@@ -4,7 +4,7 @@
 
 # AX Engineer Roadmap
 
-[English](../README.md) · [한국어](../README.ko.md) · [Learning site in Korean](https://axroadmap.com/) · [Python Labs (10 Labs · 80 Tests)](../labs/README.md) · [Build the site](#build-the-learning-site) · [Contribute](CONTRIBUTING.md)
+[English](../README.md) · [한국어](../README.ko.md) · [Learning site in Korean](https://axroadmap.com/) · [Python Labs (`labs/`)](../labs/README.md) · [Korean AX Skills (`skills/`)](skills/README.md) · [DocOps Capstone (`capstone/`)](capstone/README.md) · [Build the site](#build-the-learning-site) · [Contribute](CONTRIBUTING.md)
 
 An **AX Engineer** identifies work AI can help with, integrates it into existing systems and evaluates the results. The engineer and the process owner decide which steps to automate and where people need to make decisions. AX stands for AI Transformation. Titles and responsibilities vary by organization.
 

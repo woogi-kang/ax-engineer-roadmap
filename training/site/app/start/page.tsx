@@ -101,8 +101,8 @@ export default async function StartPage() {
           />
           <Row
             href="/ax/"
-            title="AX 엔지니어링 · 도해·실습 중심 수업"
-            sub="로드맵 핵심 주제를 10개 도해 강의와 3개 실행 프로젝트, 기업 환경 설계 실습으로 브라우저에서 바로 따라 해요."
+            title="AX 엔지니어링 · 도해·실습·코드 랩"
+            sub="로드맵 핵심 주제를 10개 도해 강의, 3개 브라우저 프로젝트, 아키텍처 설계 실습, 한국형 AX 워크벤치, GitHub 코드 랩(labs/·skills/·capstone/)으로 익혀요."
           />
         </ul>
       </section>
@@ -191,7 +191,7 @@ export default async function StartPage() {
       ))}
 
       <p className="note st-src">
-        원본: 로드맵 레포 <a href={ghBlob("README.md")}>README &quot;나에게 맞는 시작점&quot;</a>, <a href={ghBlob(ENTRY)}>{ENTRY}</a>
+        원본: 로드맵 레포 <a href={ghBlob("README.ko.md")}>README.ko.md &quot;나에게 맞는 시작점&quot;</a>, <a href={ghBlob(ENTRY)}>{ENTRY}</a>
       </p>
     </div>
   );

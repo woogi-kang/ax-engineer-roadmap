@@ -10,41 +10,44 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Live Site](https://img.shields.io/badge/Live%20Site-axroadmap.com-111827.svg)](https://axroadmap.com/)
 
-[English](README.md) · [한국어](README.ko.md) · [Interactive Site (KO)](https://axroadmap.com/) · [Python Labs (10 Labs · 80 Tests)](labs/README.md) · [Build the site](#build-the-learning-site) · [Contribute](en/CONTRIBUTING.md)
+[English](README.md) · [한국어](README.ko.md) · [Interactive Site (KO)](https://axroadmap.com/) · [Python Labs (`labs/`)](labs/README.md) · [Korean AX Skills (`skills/`)](en/skills/README.md) · [DocOps Capstone (`capstone/`)](en/capstone/README.md) · [Build the site](#build-the-learning-site) · [Contribute](en/CONTRIBUTING.md)
 
 An **AX Engineer** identifies work AI can help with, integrates it into existing systems, and evaluates the results. The engineer and the process owner decide which steps to automate and where people need to make decisions. AX stands for AI Transformation. Titles and responsibilities vary by organization.
 
 This open-source repository serves **two audiences working together on AI Transformation**:
-- **Junior & Senior Developers** moving into AX Engineering — with a 5-step engineering roadmap, **10 runnable Python code labs (`labs/`, 80 tests, zero external runtime dependencies)**, and P1–P5 verification criteria.
+- **Junior & Senior Developers** moving into AX Engineering — with a 5-step engineering roadmap, **10 runnable Python code labs (`labs/`, 105 tests, zero external runtime dependencies)**, **Korean AX skills & DocOps capstone (`skills/`, `capstone/`, 29 tests)**, and P1–P5 verification criteria.
 - **Business Practitioners & Non-Developers** driving AX inside their organizations — with a zero-install browser learning platform ([axroadmap.com](https://axroadmap.com/) powered by Pyodide & PGlite), workflow redesign templates, approval/governance frameworks, and 56 documented public & failure cases.
 
 ## Choose Your Track
 
 | Who you are | Where to start | What you get |
 | --- | --- | --- |
-| **Junior / Senior Developer** (building AX systems) | [AX Desk Python Labs (v0.1 → v1.0)](labs/README.md) · [AX Engineer path](en/tracks/ax-builder.md) | 10 runnable labs (80 tests): Discovery, State Machine, Idempotent Pipeline, LLM Eval Gate, Local LLM Sizing, Hybrid RAG + ACL, MCP Server + Tool Guard, Durable HITL, AI Gateway Security, OTel LLMOps |
+| **Junior / Senior Developer** (building AX systems) | [AX Desk Python Labs (v0.1 → v1.0)](labs/README.md) · [AX Engineer path](en/tracks/ax-builder.md) | 10 runnable labs (105 tests): Discovery, State Machine, Idempotent Pipeline, LLM Eval Gate, Local LLM Sizing, Hybrid RAG + ACL, MCP Server + Tool Guard, Durable HITL, AI Gateway Security, OTel LLMOps |
 | **Non-Developer / Business Practitioner** (driving AX at work) | [Business practitioner guide](en/tracks/business-practitioner.md) · [Working templates](#working-templates) · [Interactive site (KO)](https://axroadmap.com/) | Zero-setup browser exercises, workflow discovery & execution-contract worksheets, approval boundary checklists, non-developer glossary |
 | **Want to run code in the browser without setup?** | [Python basics (KO)](https://axroadmap.com/chapters/12-python-basics/#practice) | In-browser Pyodide & PGlite practice engine with instant output checks |
 | **Want to reuse the engine, labs, or lessons?** | [Standalone smoke test](#build-the-learning-site) · [MIT License](LICENSE) · [Third-party notices](NOTICE.md) | MIT-licensed practice engine (`training/site/engines/`), lab suite (`labs/`), skills (`skills/`), capstone (`capstone/`), and full course materials (`training/`) |
 
 ## 60-Second Quickstart (No API Keys Required)
 
-Run all 10 Python engineering labs (80 tests), the synthetic VOC classification pipeline, or the standalone browser-engine smoke test right from the repository root:
+Run all 10 Python engineering labs (105 tests), the Korean AX skills and DocOps capstone suite (29 tests), the synthetic VOC classification pipeline, or the standalone browser-engine smoke test right from the repository root:
 
 ```bash
-# 1) Run all 10 AX Desk Python labs (80 tests, Python 3.11+ stdlib + pytest only)
+# 1) Run all 10 AX Desk Python labs (Python 3.11+ stdlib + pytest only)
 cd labs && pytest && cd ..
 
-# 2) Reproduce the synthetic customer-feedback (VOC) pipeline (16 messages, stdlib only)
+# 2) Run the Korean AX skills pack (HWPX + Public API) and DocOps capstone tests
+pytest skills/tests capstone/tests
+
+# 3) Reproduce the synthetic customer-feedback (VOC) pipeline (16 messages, stdlib only)
 python3 case-studies/beauty-d2c-voc/pipeline/run_pipeline.py --verify-committed
 
-# 3) Run the standalone practice-engine smoke test (Node.js 26)
+# 4) Run the standalone practice-engine smoke test (Node.js 26)
 node --test training/site/engines/smoke.test.mjs
 ```
 
 ### Classify customer feedback
 
-A customer reports that the pump on a product will not work. Is a packaging label enough to route the case automatically? After running command #2 above, look for `voc-006` in the [review queue](case-studies/beauty-d2c-voc/artifacts/review-queue.json). The rules identify a packaging issue, but the missing product ID sends it to a person. The [runbook](en/case-studies/beauty-d2c-voc/RUNBOOK.md) explains how to change the inputs.
+A customer reports that the pump on a product will not work. Is a packaging label enough to route the case automatically? After running command #3 above, look for `voc-006` in the [review queue](case-studies/beauty-d2c-voc/artifacts/review-queue.json). The rules identify a packaging issue, but the missing product ID sends it to a person. The [runbook](en/case-studies/beauty-d2c-voc/RUNBOOK.md) explains how to change the inputs.
 
 ## Contents
 
@@ -70,7 +73,7 @@ This repository helps developers preparing for AX engineering and practitioners 
 |---|---|---|
 | Market observation | [AX roles explained through job postings](en/research/hiring-signals.md) · [Monthly hiring snapshot](en/research/hiring-monthly/README.md) · [Public cases](en/research/public-ax-cases.md) · [Failure and stop cases](en/research/ax-failure-cases.md) | Data organized so that experience, technology, and competency requirements in postings can be counted |
 | Competency map | [Role model](en/roadmap/role-model.md) · [Competency framework](en/roadmap/competency-map.md) · [Seven technical foundations](en/technical-foundations/README.md) | Competency weights confirmed with posting data, and learning resources for each area |
-| Practice kit | [AX Desk 10-stage Python labs (80 tests)](labs/README.md) · [P1–P5 exit criteria](en/projects/README.md) · [Workflow cases](en/case-studies/README.md) · [Runnable synthetic VOC example](en/case-studies/beauty-d2c-voc/README.md) | Standalone repository starter templates for individual P1–P5 projects |
+| Practice kit | [AX Desk 10-stage Python labs (105 tests)](labs/README.md) · [Korean AX Skills & DocOps Capstone (29 tests)](en/capstone/README.md) · [P1–P5 exit criteria](en/projects/README.md) · [Workflow cases](en/case-studies/README.md) · [Runnable synthetic VOC example](en/case-studies/beauty-d2c-voc/README.md) | Standalone repository starter templates for individual P1–P5 projects |
 
 The five roadmap steps below follow these three in learning order.
 
@@ -107,7 +110,7 @@ Every route begins with P1. Prior experience does not waive the exit criteria fo
 | Web, backend, or data development experience | [Entry route 2](en/learning-paths/entry-routes.md#2-existing-developers-moving-into-ax-work) → [AX Engineer path](en/tracks/ax-builder.md) · [AX Desk Labs](labs/README.md) | A synthetic request-classification service with evaluation, approval, and security tests |
 | Strong domain knowledge, limited development experience | [Entry route 3](en/learning-paths/entry-routes.md#3-people-with-domain-expertise) → [Business practitioner guide](en/tracks/business-practitioner.md) | A review table of missing evidence for synthetic expense requests |
 | Terms such as API, RAG, and MCP are unfamiliar | [Non-developer glossary](en/start-here/non-developer-glossary.md) | Understanding what API, RAG, and MCP look like in daily work |
-| I want to run code first | [AX Desk 10-stage Labs](labs/README.md) · [Synthetic VOC runbook](en/case-studies/beauty-d2c-voc/RUNBOOK.md) | 80 passing lab tests and reproduced VOC output (no external account or API needed) |
+| I want to run code first | [AX Desk 10-stage Labs](labs/README.md) · [Synthetic VOC runbook](en/case-studies/beauty-d2c-voc/RUNBOOK.md) | 105 passing lab tests, 29 skills/capstone tests, and reproduced VOC output (no external account or API needed) |
 
 If you are unsure which decisions you will actually own, regardless of title, start with the [persona selector](en/start-here/persona-selector.md).
 

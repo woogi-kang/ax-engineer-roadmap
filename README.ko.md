@@ -4,7 +4,7 @@
 
 # AX Engineer Roadmap
 
-[English](README.md) · [한국어](README.ko.md) · [학습 사이트](https://axroadmap.com/) · [Python 코드 랩 (10개 · 80 tests)](labs/README.ko.md) · [사이트 실행](#학습-사이트-실행하기) · [기여 안내](CONTRIBUTING.md)
+[English](README.md) · [한국어](README.ko.md) · [학습 사이트](https://axroadmap.com/) · [Python 코드 랩 (`labs/`)](labs/README.ko.md) · [한국형 AX 스킬 (`skills/`)](skills/README.md) · [DocOps 캡스톤 (`capstone/`)](capstone/README.md) · [사이트 실행](#학습-사이트-실행하기) · [기여 안내](CONTRIBUTING.md)
 
 **AX 엔지니어**는 업무에서 AI가 도울 부분을 찾아 기존 시스템에 연결하고 결과를 평가합니다. 업무 책임자와 함께 어디까지 자동화하고 어디서 사람이 판단할지 정한 뒤 운영을 맡습니다. AX는 AI Transformation을 뜻하며 회사마다 직함과 책임 범위가 다릅니다.
 
@@ -13,29 +13,32 @@
 | 대상 독자 | 시작할 곳 |
 | --- | --- |
 | **비개발자 · 현업 실무자** (사내 AX 추진, 설치 없이 시작) | [학습 사이트](https://axroadmap.com/)에서 바로 실습하거나 [현업 실무자 협업 안내](tracks/business-practitioner.md)와 [실무 템플릿](#실무-템플릿)으로 자동화 범위·승인 경계를 정리하세요. |
-| **주니어 · 시니어 개발자** (AX 엔지니어 전환·실전 구현) | [AX Desk 코드 랩 10단계](labs/README.ko.md)(`pytest` 80 tests)를 직접 돌려 보고 [AX 엔지니어 실행 경로](tracks/ax-builder.md)와 [P1~P5 통과 기준](projects/README.md)을 따라가세요. |
+| **주니어 · 시니어 개발자** (AX 엔지니어 전환·실전 구현) | [AX Desk 코드 랩 10단계](labs/README.ko.md)(`pytest` 105 tests)와 [한국형 AX 스킬·캡스톤](capstone/README.md)(29 tests)을 돌려 보고 [AX 엔지니어 실행 경로](tracks/ax-builder.md)와 [P1~P5 통과 기준](projects/README.md)을 따라가세요. |
 | 설치 없이 코드를 실행할 수 있나요? | [파이썬 기초](https://axroadmap.com/chapters/12-python-basics/#practice)의 **바로 쳐 보기**에서 카페 주문 예제의 `americano` 값을 바꿔 보세요. 합계와 잔돈이 얼마가 됐나요? |
 | 무엇부터 공부할까요? | [교안 목록](training/README.md)에서 슬라이드와 PDF를 찾거나 [온라인 강의](https://axroadmap.com/lectures/)를 순서대로 따라가세요. |
 | 내 수업에도 실습 엔진이나 교안을 쓸 수 있나요? | [독립 실행 검사](#학습-사이트-실행하기)와 [MIT 라이선스](LICENSE) · [제3자 고지](NOTICE.md)를 확인하세요. |
 
 ## 빠른 실행 (API 키 없이 1분 안에 확인)
 
-저장소 루트에서 Python 3.11+와 `pytest`만으로 10단계 AX 엔지니어링 랩(80개 테스트)과 합성 고객 문의 분류 예제를 바로 실행할 수 있습니다.
+저장소 루트에서 Python 3.11+와 `pytest`만으로 10단계 AX 엔지니어링 랩(105개 테스트), 한국형 AX 스킬·캡스톤(29개 테스트), 합성 고객 문의 분류 예제를 바로 실행할 수 있습니다.
 
 ```bash
-# 1) AX Desk 10단계 Python 코드 랩 검증 (80 tests, 외부 런타임 패키지·API 키 불필요)
+# 1) AX Desk 10단계 Python 코드 랩 검증 (외부 런타임 패키지·API 키 불필요)
 cd labs && pytest && cd ..
 
-# 2) 합성 고객 문의(VOC) 16건 분류 파이프라인 재현 (Python 표준 라이브러리)
+# 2) 한국형 AX 스킬(HWPX·공공 API)과 DocOps 캡스톤 서비스 테스트
+pytest skills/tests capstone/tests
+
+# 3) 합성 고객 문의(VOC) 16건 분류 파이프라인 재현 (Python 표준 라이브러리)
 python3 case-studies/beauty-d2c-voc/pipeline/run_pipeline.py --verify-committed
 
-# 3) 브라우저 실습 엔진 독립 스모크 테스트 (Node.js 26)
+# 4) 브라우저 실습 엔진 독립 스모크 테스트 (Node.js 26)
 node --test training/site/engines/smoke.test.mjs
 ```
 
 ### 고객 문의 분류 실습
 
-고객이 제품의 펌프가 눌리지 않는다고 합니다. 포장 문제로 분류했다면 바로 처리해도 될까요? 위 2번 명령을 실행한 뒤 [검토 목록](case-studies/beauty-d2c-voc/artifacts/review-queue.json)에서 `voc-006`을 찾아보세요. 규칙에 따라 포장 문제로 분류했지만 제품 ID가 빠져서 담당자가 확인해야 합니다. 입력값을 바꾸는 방법은 [실행 안내](case-studies/beauty-d2c-voc/RUNBOOK.md)에 있습니다.
+고객이 제품의 펌프가 눌리지 않는다고 합니다. 포장 문제로 분류했다면 바로 처리해도 될까요? 위 3번 명령을 실행한 뒤 [검토 목록](case-studies/beauty-d2c-voc/artifacts/review-queue.json)에서 `voc-006`을 찾아보세요. 규칙에 따라 포장 문제로 분류했지만 제품 ID가 빠져서 담당자가 확인해야 합니다. 입력값을 바꾸는 방법은 [실행 안내](case-studies/beauty-d2c-voc/RUNBOOK.md)에 있습니다.
 
 ## 목차
 
@@ -60,7 +63,7 @@ node --test training/site/engines/smoke.test.mjs
 |---|---|---|
 | 시장 관측 | [공고로 보는 AX 직무 해설](research/hiring-signals.md) · [월간 채용 현황](research/hiring-monthly/README.md) · [공개 사례](research/public-ax-cases.md) · [실패·중단 사례](research/ax-failure-cases.md) | 공고의 경력·기술·역량 요건을 집계할 수 있게 정리한 데이터 |
 | 역량 지도 | [역할 모델](roadmap/role-model.md) · [역량 체계](roadmap/competency-map.md) · [기술 기초 7영역](technical-foundations/README.md) | 공고 데이터로 확인한 역량별 비중, 영역별 학습 자료의 전체 대응표 |
-| 실습 키트 | [AX Desk 10단계 Python 랩 (80 tests)](labs/README.ko.md) · [P1~P5 통과 기준](projects/README.md) · [업무별 사례](case-studies/README.md) · [합성 VOC 실행 예제](case-studies/beauty-d2c-voc/README.md) | P1~P5 개별 프로젝트용 독립 시작 저장소 템플릿 |
+| 실습 키트 | [AX Desk 10단계 Python 랩 (105 tests)](labs/README.ko.md) · [한국형 AX 스킬·캡스톤 (29 tests)](capstone/README.md) · [P1~P5 통과 기준](projects/README.md) · [업무별 사례](case-studies/README.md) · [합성 VOC 실행 예제](case-studies/beauty-d2c-voc/README.md) | P1~P5 개별 프로젝트용 독립 시작 저장소 템플릿 |
 
 아래 로드맵 5단계에서는 이 세 가지를 학습 순서대로 따라갑니다.
 
@@ -97,7 +100,7 @@ flowchart LR
 | 웹·백엔드·데이터 개발 경험이 있다 | [경험별 진입 경로 2](learning-paths/entry-routes.md#2-기존-개발-경험으로-ax-업무를-맡으려는-사람) → [AX 엔지니어 실행 경로](tracks/ax-builder.md) · [AX Desk 코드 랩](labs/README.ko.md) | 합성 요청 분류 서비스와 평가·승인·보안 테스트 |
 | 업무 도메인은 잘 알지만 개발 경험이 적다 | [경험별 진입 경로 3](learning-paths/entry-routes.md#3-도메인-경험을-가진-사람) → [현업 실무자 협업 안내](tracks/business-practitioner.md) | 합성 정산 요청의 누락 증빙·검토 근거표 |
 | API, RAG, MCP 같은 용어부터 낯설다 | [비개발자를 위한 용어 안내](start-here/non-developer-glossary.md) | API·RAG·MCP가 업무에서 어떤 장면인지 이해하기 |
-| 일단 코드를 돌려 보고 싶다 | [AX Desk 10단계 랩](labs/README.ko.md) · [합성 VOC 실행 안내](case-studies/beauty-d2c-voc/RUNBOOK.md) | 80개 테스트와 공개 실행 결과 재현(외부 계정·API 불필요) |
+| 일단 코드를 돌려 보고 싶다 | [AX Desk 10단계 랩](labs/README.ko.md) · [합성 VOC 실행 안내](case-studies/beauty-d2c-voc/RUNBOOK.md) | 105개 랩 테스트, 29개 스킬·캡스톤 테스트, 공개 실행 결과 재현(외부 계정·API 불필요) |
 
 직함보다 실제로 맡을 결정이 무엇인지 헷갈린다면 [역할 선택 안내](start-here/persona-selector.md)를 먼저 확인하세요.
 
