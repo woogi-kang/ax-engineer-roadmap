@@ -8,11 +8,12 @@ const fs = require('fs');
 const path = require('path');
 const out = process.argv[2] || 'tools/out';
 fs.mkdirSync(out, { recursive: true });
-const root = path.join(__dirname, 'pages');
+const root = path.resolve(__dirname, 'pages');
 const TYPES = { '.html': 'text/html; charset=UTF-8', '.css': 'text/css; charset=UTF-8', '.js': 'text/javascript; charset=UTF-8' };
 
 const srv = http.createServer((req, res) => {
   const f = path.resolve(root, decodeURIComponent(req.url.split('?')[0]).replace(/^\/+/, ''));
+  if (!f.startsWith(root + path.sep)) { res.statusCode = 403; res.end('Forbidden'); return; }
   if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.statusCode = 404; res.end('Not Found'); return; }
   res.setHeader('Content-Type', TYPES[path.extname(f)] || 'application/octet-stream');
   res.end(fs.readFileSync(f));

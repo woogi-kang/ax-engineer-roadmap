@@ -1,7 +1,7 @@
 // 내 출력과 수업 출력을 줄마다 견줘요. 줄 끝 빈칸과 맨 끝 빈 줄은 보지 않아요.
 export function norm(lines) {
   // 메모리 주소(at 0x7f…)는 실행할 때마다 달라서 보지 않아요.
-  const a = (lines || []).map((l) => String(l).replace(/\s+$/, "").replace(/ at 0x[0-9a-f]+/g, " at 0x…"));
+  const a = (lines || []).map((l) => String(l).trimEnd().replace(/ at 0x[0-9a-f]+/g, " at 0x…"));
   while (a.length && a[a.length - 1] === "") a.pop();
   return a;
 }

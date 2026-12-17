@@ -167,7 +167,7 @@ def sp(kind, s):
     return f'<span style="color:{C[kind]}">{e(s)}</span>'
 
 
-JS_TOK = re.compile(r'(//.*$|/\*.*?\*/|`(?:\\.|[^`])*`|"(?:\\.|[^"])*"|\'(?:\\.|[^\'])*\'|\d+(?:\.\d+)?|[A-Za-z_$][\w$]*|\s+|.)')
+JS_TOK = re.compile(r'(//.*$|/\*.*?\*/|`(?:\\.|[^`\\])*`|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|\d+(?:\.\d+)?|[A-Za-z_$][\w$]*|\s+|.)')
 
 
 def jsyn(line, in_comment=False):
@@ -207,7 +207,7 @@ def jsyn(line, in_comment=False):
     return "".join(out)
 
 
-PY_TOK = re.compile(r'(#.*$|f"(?:\\.|[^"])*"|"(?:\\.|[^"])*"|\d+(?:\.\d+)?|[A-Za-z_]\w*|\s+|.)')
+PY_TOK = re.compile(r'(#.*$|f"(?:\\.|[^"\\])*"|"(?:\\.|[^"\\])*"|\d+(?:\.\d+)?|[A-Za-z_]\w*|\s+|.)')
 
 
 def pysyn(line):
