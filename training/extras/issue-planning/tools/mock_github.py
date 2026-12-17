@@ -42,7 +42,8 @@ def now():
 
 
 # ---------- keep only the fields a query asks for (gh's GraphQL client refuses extra fields) ----------
-TOK = re.compile(r'"(?:\\.|[^"\\])*"|\.\.\.|[{}():,!=\[\]@]|\$?[A-Za-z_][A-Za-z0-9_]*|-?\d+(?:\.\d+)?')
+# A string with no closing quote runs to the end, so findall never rescans it (keeps this linear).
+TOK = re.compile(r'"(?:\\.|[^"\\])*(?:"|\\?\Z)|\.\.\.|[{}():,!=\[\]@]|\$?[A-Za-z_][A-Za-z0-9_]*|-?\d+(?:\.\d+)?', re.S)
 
 
 def parse_query(text):
