@@ -347,28 +347,28 @@
   "120-firebase-realtime/firebase-realtime-slides.pdf": {
     "htmlSha256": "22097e4559ba553fdc0190b9c9d28e637beb0236b0aaaa18e88105f4cbf7ce35"
   },
-  "extras/team-repo-setup/team-repo-setup-slides.pdf": {
-    "htmlSha256": "5e0e854bddc9220869814a09c550a38b55342e01c102cde24211b29f734eca4b"
+  "121-team-repo-setup/team-repo-setup-slides.pdf": {
+    "htmlSha256": "df6b82328813105f6424a7db325a881dd0e8985ebb785166002051c2084062b8"
   },
-  "extras/pr-review/pr-review-slides.pdf": {
-    "htmlSha256": "4040214436efe5c9a0935fa624efccd2bedcbefccd94eb9d59051441498ff95b"
+  "122-pr-review/pr-review-slides.pdf": {
+    "htmlSha256": "dbd111e2d337eb4462af1ff2b9bc71b75c8854bf2bdb3a7311c0a624a9792fec"
   },
-  "extras/issue-planning/issue-planning-slides.pdf": {
-    "htmlSha256": "8067d0b9324296c7a73f7026965d39ca2c1d8336066d904ebdf6c9279210f538"
+  "123-issue-planning/issue-planning-slides.pdf": {
+    "htmlSha256": "381a0853159cf6b9e4b65822ca4b2e2e91097d64f5297f26413e79da58faeef6"
   },
-  "extras/after-pull/after-pull-slides.pdf": {
-    "htmlSha256": "d31a4eadfbc57fa45475154bfcc7f0dbc8d8db6c266c8736ff730f9e23174294"
+  "124-after-pull/after-pull-slides.pdf": {
+    "htmlSha256": "b8fd78f5ec5149f38e83e5b6cb34c3e1476638e2d93a7a85677ee72c55c5ae15"
   },
-  "extras/secrets-sharing/secrets-sharing-slides.pdf": {
-    "htmlSha256": "8f9b0b80e4115d6453d987d747374c15e4e5cf252ed42257914b61d79af9763d"
+  "125-secrets-sharing/secrets-sharing-slides.pdf": {
+    "htmlSha256": "a386eee41ff46c0beedef6cc4f76cdfdcb712f8d86506cd48c4d19e0ce727f32"
   },
-  "extras/undo-after-push/undo-after-push-slides.pdf": {
-    "htmlSha256": "683234ce261d3d473100054a23eea56fa52cf444b11a43b419cc66be3e84907a"
+  "126-undo-after-push/undo-after-push-slides.pdf": {
+    "htmlSha256": "1a8c0b6ddafe2419bf99370a0b33a087cdba2cc48c9d54b4c7f72053cc5f2dfe"
   },
-  "extras/history-search/history-search-slides.pdf": {
-    "htmlSha256": "f2236296acef11b9dbd12b3727ea16259eaa393d6509fc69c85e96f3b4af045d"
+  "127-history-search/history-search-slides.pdf": {
+    "htmlSha256": "d0e01d223667e0ba72c7df88742e55d9f1f51d171bade6fb6d10659af2c3b697"
   },
-  "extras/mixed-os-team/mixed-os-team-slides.pdf": {
-    "htmlSha256": "6c76764d86dd90a35cd659c1ba9ab0200f6e74de44133205cf834e96038d6487"
+  "128-mixed-os-team/mixed-os-team-slides.pdf": {
+    "htmlSha256": "f531dd52c9fdda4bfed3c838bb8b1e4b96eccfd7551068dcda2ceb744c992f27"
   }
 }
