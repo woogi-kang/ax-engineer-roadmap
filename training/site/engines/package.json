@@ -1,0 +1,52 @@
+{
+  "name": "@axroadmap/browser-practice-engines",
+  "version": "0.5.0",
+  "description": "Zero-install browser and CLI practice engines for Python (Pyodide), PostgreSQL (PGlite with East-Asian psql formatting), and async JavaScript cells.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./index.mjs",
+    "./python": "./python-core.mjs",
+    "./sql": "./sql-core.mjs",
+    "./js": "./js-core.mjs",
+    "./practice": "./practice.mjs",
+    "./compare": "./compare.mjs"
+  },
+  "files": [
+    "index.mjs",
+    "python-core.mjs",
+    "sql-core.mjs",
+    "js-core.mjs",
+    "py-worker.mjs",
+    "sql-worker.mjs",
+    "js-worker.mjs",
+    "react-entry.mjs",
+    "practice.mjs",
+    "practice.d.mts",
+    "compare.mjs",
+    "compare.d.mts",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "keywords": [
+    "pyodide",
+    "pglite",
+    "postgresql",
+    "psql",
+    "browser-ide",
+    "interactive-docs",
+    "web-worker",
+    "education"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/woogi-kang/ax-engineer-roadmap.git",
+    "directory": "training/site/engines"
+  },
+  "homepage": "https://axroadmap.com/",
+  "scripts": {
+    "test": "node --test smoke.test.mjs"
+  }
+}
