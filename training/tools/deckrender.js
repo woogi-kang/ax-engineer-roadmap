@@ -29,8 +29,10 @@ function loadIcons() {
   const dir = path.join(__dirname, 'icons');
   const icons = {};
   for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.svg'))) {
-    icons[f.replace('.svg', '')] = fs.readFileSync(path.join(dir, f), 'utf8')
-      .replace(/<!--.*?-->/s, '')
+    const raw = fs.readFileSync(path.join(dir, f), 'utf8');
+    const svgStart = raw.indexOf('<svg');
+    const svgOnly = svgStart >= 0 ? raw.slice(svgStart) : raw;
+    icons[f.replace('.svg', '')] = svgOnly
       // Only the root <svg> loses its size and class; inner shapes like <rect width="18"> keep theirs.
       .replace(/<svg\b[^>]*>/, tag => tag.replace(/\s(width|height|class)="[^"]*"/g, '')).trim();
   }
