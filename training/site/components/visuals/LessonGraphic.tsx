@@ -1,4 +1,5 @@
 import Role from "./Role";
+import RoleBoundary from "./RoleBoundary";
 import Analysis from "./Analysis";
 import Automation from "./Automation";
 import Models from "./Models";
@@ -11,10 +12,15 @@ import Operations from "./Operations";
 import Orientation from "./Orientation";
 import Setup from "./Setup";
 import Adoption from "./Adoption";
+import Discovery from "./Discovery";
+import Evaluation from "./Evaluation";
+import DataContract from "./DataContract";
+import Integration from "./Integration";
 
 const graphics = {
   orientation: Orientation, setup: Setup, adoption: Adoption,
-  role: Role, analysis: Analysis, automation: Automation, models: Models, local: Local,
+  discovery: Discovery, evaluation: Evaluation, "data-contract": DataContract, integration: Integration,
+  role: RoleBoundary, contract: Role, analysis: Analysis, automation: Automation, models: Models, local: Local,
   knowledge: Knowledge, agents: Agents, workflow: Workflow, enterprise: Enterprise, operations: Operations,
 };
 

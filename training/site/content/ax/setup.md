@@ -57,7 +57,7 @@ pytest skills/tests capstone/tests
 
 | 랩 | 이어지는 강의 | 테스트 수 |
 | :--- | :--- | ---: |
-| `01-discovery` | [AX 엔지니어의 역할](/ax/role/) | 8 |
+| `01-discovery` | [문제 발견과 실행 계약](/ax/contract/) | 8 |
 | `02-process-redesign` | [업무 분석과 재설계](/ax/analysis/) | 24 |
 | `03-reliable-automation` | [업무 자동화](/ax/automation/) | 9 |
 | `04-llm-engineering-eval` | [LLM 엔지니어링](/ax/models/) | 9 |
@@ -89,7 +89,7 @@ pytest skills/tests capstone/tests
 
 1. [고객 문의 처리 실습](/ax/projects/support/#practice)을 열어 처리 방식을 한 번 바꿔 보세요. 화면이 바뀌면 브라우저 실습 준비가 끝난 거예요.
 2. 앞 강의에서 채운 자기 진단표 옆에 ‘이번 과정에서 할 트랙’을 적어요. Tier 1만 할지, 어느 강의부터 Tier 2를 할지 정해요.
-3. 다음 강의 [AX 엔지니어의 역할](/ax/role/)로 넘어가요.
+3. 다음 강의 [AX 엔지니어의 역할과 경계](/ax/role/)로 넘어가요.
 
 ---
 

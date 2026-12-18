@@ -1,0 +1,41 @@
+.demo { container-type: inline-size; line-height: 1.5; font-size: 15px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.prompt { font-weight: 650; display: flex; gap: 8px; align-items: center; }
+.prompt svg { color: var(--ac); }
+.tabs { margin-top: 12px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.tabs button { cursor: pointer; text-align: left; padding: 10px 12px; font-size: 14px; color: var(--sub); background: var(--card); border: 1px solid var(--line2); border-radius: var(--r-m); }
+.tabs button:hover { border-color: var(--ac); }
+.tabs button[aria-pressed=true] { border-color: var(--ac); background: var(--ac-s); color: var(--ink); }
+.tabs strong { color: var(--ac); margin-right: 4px; }
+.note { margin: 10px 0 0; font-size: 13px; color: var(--sub); }
+.criteria { margin-top: 14px; display: grid; gap: 10px; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) auto 2.5em; gap: 10px; align-items: center; }
+.label span { font-weight: 600; }
+.label em { font-style: normal; color: var(--mute); font-weight: 500; margin-left: 2px; }
+.label small { display: block; font-size: 12px; color: var(--mute); }
+.picks { display: flex; gap: 4px; }
+.picks button { cursor: pointer; width: 34px; height: 34px; border-radius: var(--r-s); border: 1px solid var(--line2); background: var(--card); color: var(--sub); font-size: 14px; }
+.picks button:hover { border-color: var(--ac); }
+.picks button[data-low=true] { border-style: dashed; }
+.picks button[aria-pressed=true] { background: var(--ac); border-color: var(--ac); color: var(--ac-ink); font-weight: 650; }
+.picks button[aria-pressed=true][data-low=true] { background: var(--warn); border-color: var(--warn); border-style: solid; }
+.sub { text-align: right; color: var(--sub); font-size: 14px; }
+.table { width: 100%; margin-top: 18px; border-collapse: collapse; font-size: 14px; }
+.table th, .table td { text-align: left; padding: 7px 6px; border-bottom: 1px solid var(--line); }
+.table thead th { font-size: 12px; color: var(--mute); font-weight: 600; }
+.table tbody th { font-weight: 600; }
+.table tr[data-win=true] th, .table tr[data-win=true] td { color: var(--ac); }
+.foot { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; }
+.outcome { margin: 0; font-weight: 600; }
+.reset { cursor: pointer; flex-shrink: 0; display: inline-flex; gap: 5px; align-items: center; padding: 6px 10px; font-size: 13px; color: var(--sub); background: var(--card); border: 1px solid var(--line2); border-radius: var(--r-s); }
+.reset:hover { border-color: var(--ac); color: var(--ink); }
+@media (prefers-reduced-motion: no-preference) {
+  .tabs button, .picks button { transition: background-color var(--t-ui), color var(--t-ui), border-color var(--t-ui); }
+}
+@container (max-width: 520px) {
+  .tabs { grid-template-columns: 1fr; }
+  .row { grid-template-columns: minmax(0, 1fr) 2.5em; }
+  .picks { grid-column: 1 / -1; grid-row: 2; }
+  .picks button { flex: 1; width: auto; height: 38px; }
+  .foot { display: block; }
+  .reset { margin-top: 10px; }
+}

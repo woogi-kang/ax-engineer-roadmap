@@ -23,7 +23,10 @@
   - 강의마다 확인 문제 4문항(계산형, 상황 판단형, 어디서 고칠까형)
   - 슬라이드의 활성화 여유를 본문과 같은 1.5GB로 바로잡음(기존 오류)
   - 커밋 순서: 공용 파일(lib/ax.ts, lib/ax-slides.ts) 때문에 3 → 5 → 4 → 6 → 7 → 8 → 9 순으로 커밋
-- [ ] 6. 새 강의 B, D, E, F (우선순위 상)
+- [x] 6. 새 강의 B, D, E, F (우선순위 상)
+  - `/ax/discovery/`(업무 발견 인터뷰와 기준선 측정), `/ax/evaluation/`(평가 설계 심화), `/ax/data-contract/`(데이터 계약과 업무 용어), `/ax/integration/`(시스템 통합: 인증·권한·시크릿)
+  - 기존 `role`을 둘로 나눔: `/ax/role/`(AX 엔지니어의 역할과 경계, 도해 RoleBoundary)과 `/ax/contract/`(문제 발견과 실행 계약, 랩 01-discovery 연결)
+  - ROI 계산은 `analysis` 강의로 옮김. 가상 인터뷰·가상 예시 수치는 본문에 가상 예시라고 밝힘
 - [ ] 7. 새 강의 G, H, I, J, K, L (중)
 - [ ] 8. 새 강의 M (하)
 - [ ] 9. /ax/ 허브, /ax/lab, /ax/workbench, /tips/ 목록·순서·링크 정리 (lib/ax.ts 포함)
