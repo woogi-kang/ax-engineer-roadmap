@@ -84,8 +84,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f6f5f1" },
-    { media: "(prefers-color-scheme: dark)", color: "#15181e" },
+    { media: "(prefers-color-scheme: light)", color: "#f7f8fa" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0f19" },
   ],
 };
 
@@ -114,6 +114,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="top-tools">
             <button className="icon-btn sf" type="button" data-search aria-label="찾기" title="찾기 (/)">
               <Search aria-hidden="true" />
+              <span className="sf-label">검색</span>
+              <kbd className="sf-kbd" aria-hidden="true">/</kbd>
             </button>
             <ThemeToggle />
             <SideToggle />
