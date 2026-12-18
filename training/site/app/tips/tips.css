@@ -72,9 +72,9 @@
 }
 
 .tips-sec-top h2 {
-  font-size: var(--fs-h3);
-  font-weight: var(--fw-extra);
-  letter-spacing: -0.022em;
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.018em;
   color: var(--ink);
 }
 
@@ -85,7 +85,7 @@
 
 .tips-sec-link {
   font-size: var(--fs-sm);
-  font-weight: var(--fw-bold);
+  font-weight: var(--fw-semibold);
   color: var(--ac);
   white-space: nowrap;
 }
@@ -133,7 +133,7 @@
 
 .tips-idx {
   font-size: var(--fs-xs);
-  font-weight: var(--fw-extra);
+  font-weight: var(--fw-bold);
   color: var(--ac);
   font-variant-numeric: tabular-nums;
 }
@@ -150,8 +150,8 @@
 }
 
 .tips-row-tx strong {
-  font-size: var(--fs-ui);
-  font-weight: var(--fw-extra);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
   color: var(--ink);
   line-height: var(--lh-snug);
 }
@@ -164,7 +164,7 @@
 
 .tips-go {
   font-size: var(--fs-sm);
-  font-weight: var(--fw-bold);
+  font-weight: var(--fw-semibold);
   color: var(--ac);
   white-space: nowrap;
 }
@@ -206,7 +206,7 @@
 .tips-build-card h3 {
   margin-top: var(--sp-2);
   font-size: var(--fs-body);
-  font-weight: var(--fw-extra);
+  font-weight: var(--fw-bold);
   color: var(--ink);
   line-height: var(--lh-snug);
 }
@@ -260,13 +260,13 @@
 
 .tips-gate-code {
   font-size: var(--fs-xs);
-  font-weight: var(--fw-extra);
+  font-weight: var(--fw-bold);
   color: var(--ac);
 }
 
 .tips-gate strong {
   font-size: var(--fs-sm);
-  font-weight: var(--fw-extra);
+  font-weight: var(--fw-semibold);
   color: var(--ink);
   line-height: var(--lh-snug);
 }

@@ -66,7 +66,7 @@
 }
 .months b {
   margin-left: var(--sp-1);
-  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: var(--fs-xs);
   font-weight: var(--fw-semibold);
   opacity: 0.85;
@@ -125,7 +125,7 @@
 }
 .kpiLabel {
   font-size: var(--fs-sm);
-  font-weight: var(--fw-bold);
+  font-weight: var(--fw-semibold);
   color: var(--mute);
 }
 .kpiPrimary .kpiLabel {
@@ -133,9 +133,9 @@
 }
 .kpiVal {
   font-size: var(--fs-h1);
-  font-weight: var(--fw-extra);
-  letter-spacing: -0.03em;
-  line-height: 1.12;
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.024em;
+  line-height: 1.14;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
@@ -144,7 +144,7 @@
 }
 .kpiVal small {
   font-size: var(--fs-ui);
-  font-weight: var(--fw-bold);
+  font-weight: var(--fw-medium);
   color: var(--mute);
   margin-left: 3px;
 }
@@ -183,7 +183,7 @@
 .analyticsHead h2 {
   margin: 0;
   font-size: var(--fs-h3);
-  font-weight: var(--fw-extra);
+  font-weight: var(--fw-bold);
   color: var(--ink);
 }
 .analyticsHead p {
@@ -429,7 +429,7 @@
 .title {
   margin: 0;
   font-size: var(--fs-h3);
-  font-weight: var(--fw-extra);
+  font-weight: var(--fw-bold);
   color: var(--ink);
 }
 .controls {
@@ -472,9 +472,8 @@
   min-width: 0;
 }
 .count {
-  font-family: var(--font-mono);
   font-size: var(--fs-sm);
-  font-weight: var(--fw-bold);
+  font-weight: var(--fw-semibold);
   color: var(--mute);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;

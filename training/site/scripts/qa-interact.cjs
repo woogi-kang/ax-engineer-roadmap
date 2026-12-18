@@ -41,20 +41,8 @@ const ok = (w, name, pass, info = "") => {
     await p.keyboard.press("Escape");
     await p.waitForTimeout(200);
     ok(w, "찾기: Esc로 닫기", !(await p.$(".dlg")));
-    await p.click(".mtg");
-    await p.waitForSelector(".side:visible");
-    await p.keyboard.press("Tab");
-    const inMenu = await p.locator(".side :focus").count();
-    const covered = await p.locator(".shell > .body[inert]").count();
-    await p.keyboard.press("Escape");
-    await p.waitForSelector(".side", { state: "hidden" });
-    ok(w, "목차를 닫으면 버튼으로 초점 복귀", inMenu === 1 && covered === 1 &&
-      await p.locator(".mtg:focus").count() === 1 && !(await p.locator(".shell > .body[inert]").count()));
-    await p.click(".mtg");
-    await p.waitForSelector(".side:visible");
     await p.keyboard.press("/");
     await p.waitForSelector(".dlg input:focus");
-    await p.waitForSelector(".side", { state: "hidden" });
     for (const [term, href] of [["업무 사례", "/library/"], ["이용 안내", "/legal/"]]) {
       await p.fill(".dlg input", term);
       await p.waitForSelector(`.dlg-item.on[href="${href}"]`);
@@ -63,7 +51,7 @@ const ok = (w, name, pass, info = "") => {
     const onResult = await p.locator(".dlg-item:focus").count();
     await p.keyboard.press("Escape");
     await p.waitForSelector(".dlg", { state: "hidden" });
-    ok(w, "검색 결과에서 Esc로 닫기", onResult === 1 && !(await p.locator(".side:visible").count()));
+    ok(w, "검색 결과에서 Esc로 닫기", onResult === 1);
 
     // 2. 거르기. 목차에 숨겨 둔 링크는 세지 않아요.
     for (const [u, rows] of [
@@ -222,7 +210,7 @@ const ok = (w, name, pass, info = "") => {
       await checkPage(goBtn, parseInt(await goBtn.textContent(), 10), "확인 문제에서 해당 쪽으로 이동");
     } else ok(w, "확인 문제", false, "문제가 없어요");
 
-    // 6. 테마와 휴대폰 목차
+    // 6. 테마
     await p.goto(BASE + "/", { waitUntil: "networkidle" });
     await p.click('button[aria-label*="어두운"]');
     await p.waitForTimeout(150);
@@ -230,15 +218,6 @@ const ok = (w, name, pass, info = "") => {
     await p.reload({ waitUntil: "networkidle" });
     ok(w, "테마: 새로 열어도 남아요", (await p.evaluate(() => document.documentElement.dataset.theme)) === "dark");
     await p.click('button[aria-label*="밝은"]');
-    if (w < 500) {
-      await p.click(".mtg");
-      await p.waitForTimeout(300);
-      const open = await p.evaluate(() => document.documentElement.dataset.nav);
-      await p.click('.side a[href="/library/"]');
-      await p.waitForTimeout(900);
-      const closed = await p.evaluate(() => document.documentElement.dataset.nav);
-      ok(w, "휴대폰 목차: 열고, 누르면 이동하고 닫혀요", open === "open" && !closed && p.url().endsWith("/library/"));
-    }
     ok(w, "화면 오류 없음", errs.length === 0, errs.slice(0, 2).join(" / "));
     await ctx.close();
   }

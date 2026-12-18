@@ -44,7 +44,7 @@
   justify-content: space-between;
   gap: var(--sp-2);
   font-size: var(--fs-sm);
-  font-weight: var(--fw-bold);
+  font-weight: var(--fw-semibold);
   color: var(--sub);
   box-shadow: var(--shadow-xs);
   transition: border-color var(--t-fast), color var(--t-fast);
@@ -101,9 +101,9 @@
   background: var(--ide-bg);
   color: var(--syn-fg);
   border: 1px solid var(--ide-line);
-  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: var(--fs-xs);
-  font-weight: var(--fw-bold);
+  font-weight: var(--fw-semibold);
 }
 .ax-evo-body {
   padding: var(--sp-6);
@@ -115,9 +115,9 @@
 }
 .ax-evo-title {
   font-size: var(--fs-h2);
-  font-weight: var(--fw-extra);
+  font-weight: var(--fw-bold);
   color: var(--ink);
-  letter-spacing: -0.025em;
+  letter-spacing: -0.018em;
 }
 .ax-evo-cap {
   margin-top: 4px;
@@ -159,13 +159,13 @@
   font-size: var(--fs-ui);
 }
 .ax-evo-lesson-no {
-  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: var(--fs-xs);
-  font-weight: var(--fw-bold);
+  font-weight: var(--fw-semibold);
   color: var(--mute);
 }
 .ax-evo-lesson-main strong {
-  font-weight: var(--fw-bold);
+  font-weight: var(--fw-semibold);
   color: var(--ink);
 }
 .ax-evo-lesson-link:hover .ax-evo-lesson-main strong {
@@ -188,7 +188,7 @@
 }
 .ax-evo-lesson-go span {
   font-size: var(--fs-sm);
-  font-weight: var(--fw-bold);
+  font-weight: var(--fw-semibold);
   color: var(--ac);
 }
 
@@ -207,7 +207,7 @@
   color: var(--ink);
 }
 .ax-evo-foot a {
-  font-weight: var(--fw-bold);
+  font-weight: var(--fw-semibold);
   color: var(--ac);
   white-space: nowrap;
 }
@@ -239,7 +239,8 @@
 .ax-evo-workbench h3 {
   margin-top: var(--sp-2);
   font-size: var(--fs-h3);
-  font-weight: var(--fw-extra);
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.015em;
   color: var(--ink);
 }
 .ax-evo-workbench p {
