@@ -1,4 +1,4 @@
-"""Generates every slide of the deck "Next.js 18: TanStack Query 2, 쓰기와 서버에서 미리 받기" (111) and slides/deck.json.
+"""Generates every slide of the deck "TanStack Query: 변경과 미리 불러오기" (Next.js 18강) and slides/deck.json.
 
 Story: 110 left a read-only board (/orders) that refetches every 5 s. Part 1: to mark an order done the shop types
 curl; a button that only calls the API changes the file but not the screen (the ["orders"] cache never hears of it);

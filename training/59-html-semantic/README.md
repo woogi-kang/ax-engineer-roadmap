@@ -1,12 +1,12 @@
-# 59 · HTML 6: 의미 있는 태그로 페이지 완성하기
+# HTML과 CSS 6강 · 시맨틱 태그로 페이지 구성하기
 
-> 54부터 58까지 만든 프로필 페이지를 머리, 메뉴, 본문, 덤, 바닥 칸으로 나눠서 수업 과제를 마무리해요. 칸마다 header, nav, main, section, article, aside, footer처럼 뜻이 있는 태그로 감싸요. CSS는 쓰지 않고 HTML 태그만 써요. 블록과 인라인, 속성 id, class, lang, title, W3C 검사기도 같이 봐요.
+> 1강부터 5강까지 만든 프로필 페이지를 머리, 메뉴, 본문, 덤, 바닥 칸으로 나눠서 수업 과제를 마무리해요. 칸마다 header, nav, main, section, article, aside, footer처럼 뜻이 있는 태그로 감싸요. CSS는 쓰지 않고 HTML 태그만 써요. 블록과 인라인, 속성 id, class, lang, title, W3C 검사기도 같이 봐요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/59-html-semantic/html-semantic-slides.html) · [PDF 받기](https://axroadmap.com/decks/59-html-semantic/html-semantic-slides.pdf) | [58 · HTML 5: 입력 폼](../58-html-forms) | [60 · CSS 1: 글자와 색](../60-css-basics) |
+| [브라우저로 열기](https://axroadmap.com/decks/59-html-semantic/html-semantic-slides.html) · [PDF 받기](https://axroadmap.com/decks/59-html-semantic/html-semantic-slides.pdf) | [HTML과 CSS 5강 · 입력 폼](../58-html-forms) | [HTML과 CSS 7강 · CSS 기초: 글꼴과 색상](../60-css-basics) |
 
 <!-- /curriculum:top -->
 
@@ -20,15 +20,15 @@
 
 ## 시작하기 전에
 
-- 54의 `~/profile` 폴더, Live Preview, Prettier(저장할 때 정리)를 그대로 써요.
-- 56의 링크와 `#contact` 이동, 57의 ul과 li 메뉴, 할 줄 아는 것 목록, 시간표를 이어서 써요.
-- 시작 파일은 [examples/profile-start/index.html](examples/profile-start/index.html)이에요. 58까지 따라 한 내 파일이 있으면 그 파일을 써도 돼요.
+- 1강의 `~/profile` 폴더, Live Preview, Prettier(저장할 때 정리)를 그대로 써요.
+- 3강의 링크와 `#contact` 이동, 4강의 ul과 li 메뉴, 할 줄 아는 것 목록, 시간표를 이어서 써요.
+- 시작 파일은 [examples/profile-start/index.html](examples/profile-start/index.html)이에요. 5강까지 따라 한 내 파일이 있으면 그 파일을 써도 돼요.
 
 ## 구성
 
 | 파트 | 쪽 | 내용 |
 | --- | --- | --- |
-| 들어가기 | 1~4 | 표지, 순서, profile 폴더 열기, 58까지 만든 index.html |
+| 들어가기 | 1~4 | 표지, 순서, profile 폴더 열기, 5강까지 만든 index.html |
 | 1 · 왜 필요한가 | 5~7 | div만 쓰면 끝이 모두 `</div>`, 화면 낭독기가 읽는 구조 비교, 페이지 평면도 |
 | 2 · 블록과 인라인 | 8~10 | 한 줄을 차지하는 블록, 글 줄에 끼는 인라인, 뜻 없는 상자 div와 span |
 | 3 · 뜻이 있는 상자 | 11~20 | 가장 작은 페이지, header, nav, main, section, article, aside, footer, 같은 화면 비교(눌러 보기), 태그 고르는 순서 |
@@ -57,7 +57,7 @@
 
 ## 실습
 
-과제: 58까지 만든 `~/profile/index.html`을 칸 태그로 마무리해요.
+과제: 5강까지 만든 `~/profile/index.html`을 칸 태그로 마무리해요.
 
 1. VS Code에서 폴더 열기로 `profile` 폴더를 열고, `index.html`을 Live Preview(`http://127.0.0.1:3000/index.html`)로 띄워요.
 2. 메뉴 `ul`을 `nav`로 감싸고, nav와 이름 h1, 인사말 p를 `header`로 감싸요.
@@ -151,7 +151,7 @@ Document checking completed. No errors found.
 
 ```
 examples/
-  profile-start/   58까지 만든 프로필 페이지 (시작 파일)
+  profile-start/   5강까지 만든 프로필 페이지 (시작 파일)
   profile-div/     div로만 묶은 모양 (1파트)
   profile/         완성한 프로필 페이지 (과제 정답)
   cafe-site/       카페 하루 첫 페이지 (두 번째 예제)
@@ -188,6 +188,6 @@ node ../tools/export.js slides html-semantic-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 58 · HTML 5: 입력 폼](../58-html-forms) · [커리큘럼](../README.md) · [다음: 60 · CSS 1: 글자와 색 →](../60-css-basics)
+[← 이전: HTML과 CSS 5강 · 입력 폼](../58-html-forms) · [커리큘럼](../README.md) · [다음: HTML과 CSS 7강 · CSS 기초: 글꼴과 색상 →](../60-css-basics)
 
 <!-- /curriculum:nav -->

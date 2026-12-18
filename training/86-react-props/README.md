@@ -1,12 +1,12 @@
-# 86 · React 7: props로 값 넘기기
+# React 7강 · props로 데이터 전달하기
 
-> 85에서 화면을 컴포넌트로 나눴지만 메뉴 카드는 컴포넌트로 만들지 않았어요. 카드를 `MenuCard` 하나로 만들면 세 장 모두 아메리카노가 돼요. 이번에는 부모가 태그에 이름과 가격을 적어 넘기고, 자식이 props로 받아 메뉴마다 다른 카드를 그려요. 실습은 85까지 고친 `~/my-cafe` 프로젝트를 이어서 고쳐요.
+> 6강에서 화면을 컴포넌트로 나눴지만 메뉴 카드는 컴포넌트로 만들지 않았어요. 카드를 `MenuCard` 하나로 만들면 세 장 모두 아메리카노가 돼요. 이번에는 부모가 태그에 이름과 가격을 적어 넘기고, 자식이 props로 받아 메뉴마다 다른 카드를 그려요. 실습은 6강까지 고친 `~/my-cafe` 프로젝트를 이어서 고쳐요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/86-react-props/react-props-slides.html) · [PDF 받기](https://axroadmap.com/decks/86-react-props/react-props-slides.pdf) | [85 · React 6: 컴포넌트 만들고 나누기](../85-react-components) | [87 · React 8: map으로 컴포넌트 여러 개 그리기](../87-react-lists) |
+| [브라우저로 열기](https://axroadmap.com/decks/86-react-props/react-props-slides.html) · [PDF 받기](https://axroadmap.com/decks/86-react-props/react-props-slides.pdf) | [React 6강 · 컴포넌트 만들기](../85-react-components) | [React 8강 · 리스트 렌더링 (map)](../87-react-lists) |
 
 <!-- /curriculum:top -->
 
@@ -22,8 +22,8 @@
 
 ## 시작하기 전에
 
-- 85에서 만든 `~/my-cafe`(`src/components`의 `Header`, `MenuList`, `OrderButton`, `Footer`)가 있어야 해요.
-- 54의 HTML 속성, 69의 매개변수와 기본값, 71의 구조 분해, 83의 객체 type을 다시 써요.
+- 6강에서 만든 `~/my-cafe`(`src/components`의 `Header`, `MenuList`, `OrderButton`, `Footer`)가 있어야 해요.
+- HTML과 CSS 1강의 HTML 속성, 자바스크립트 4강의 매개변수와 기본값, 자바스크립트 6강의 구조 분해, 4강의 객체 type을 다시 써요.
 
 ## 구성
 
@@ -57,7 +57,7 @@ npm run dev
 
 ### 2. MenuCard 만들고 props로 받기
 
-`src/components/MenuCard.tsx`를 새로 만들어요. 85의 `MenuList.tsx`에 있던 카드 div 하나를 옮기고, 이름과 가격 자리에 받은 값을 넣어요.
+`src/components/MenuCard.tsx`를 새로 만들어요. 6강의 `MenuList.tsx`에 있던 카드 div 하나를 옮기고, 이름과 가격 자리에 받은 값을 넣어요.
 
 ```tsx
 import OrderButton from "./OrderButton";
@@ -80,7 +80,7 @@ function MenuCard({ name, price }: MenuCardProps) {
 export default MenuCard;
 ```
 
-처음에는 `function MenuCard(props: MenuCardProps)`로 받고 `{props.name}`, `{props.price}`로 꺼내도 돼요. 위 코드는 71의 구조 분해로 꺼내 받은 모양이고, 수업에서도 이 모양을 써요.
+처음에는 `function MenuCard(props: MenuCardProps)`로 받고 `{props.name}`, `{props.price}`로 꺼내도 돼요. 위 코드는 자바스크립트 6강의 구조 분해로 꺼내 받은 모양이고, 수업에서도 이 모양을 써요.
 
 ### 3. MenuList에서 넘기기
 
@@ -227,8 +227,8 @@ react-props-slides.pdf    슬라이드 PDF
 
 - 화면 캡처, Console, Vite 빨간 화면, VS Code 빨간 밑줄 메시지는 모두 `demo.js`가 실제로 실행한 값이에요. Node.js v22.23.5, Vite 8.4.1, React 19.3.1, TypeScript 7.0.2, Tailwind CSS 4.3.5, Prettier 3.8.1, Chromium 158을 썼어요. 수업 기준 Node.js는 26이지만 이 덱이 보여 주는 출력은 Node 버전과 상관없어요.
 - Vite 빨간 화면의 `/tmp/work/my-cafe` 경로는 만들 때 쓴 임시 폴더예요. VS Code 창과 말풍선 모양은 그림으로 그렸어요.
-- 카드 컴포넌트 이름은 87~89와 같게 `MenuCard`(`src/components/MenuCard.tsx`, `{price}원`)로 맞췄어요.
-- 다루지 않은 것: `map`으로 여러 개 그리기(87), `useState`와 `useEffect`(88), 함수를 props로 넘기기(89), `fetch`(이름만), `key`, `interface`, `{...props}`, Context.
+- 카드 컴포넌트 이름은 8~10강과 같게 `MenuCard`(`src/components/MenuCard.tsx`, `{price}원`)로 맞췄어요.
+- 다루지 않은 것: `map`으로 여러 개 그리기(8강), `useState`와 `useEffect`(9강), 함수를 props로 넘기기(10강), `fetch`(이름만), `key`, `interface`, `{...props}`, Context.
 
 ```bash
 python3 tools/pages.py
@@ -245,6 +245,6 @@ node ../tools/export.js slides react-props-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 85 · React 6: 컴포넌트 만들고 나누기](../85-react-components) · [커리큘럼](../README.md) · [다음: 87 · React 8: map으로 컴포넌트 여러 개 그리기 →](../87-react-lists)
+[← 이전: React 6강 · 컴포넌트 만들기](../85-react-components) · [커리큘럼](../README.md) · [다음: React 8강 · 리스트 렌더링 (map) →](../87-react-lists)
 
 <!-- /curriculum:nav -->

@@ -1,4 +1,4 @@
-"""Generates every slide of the deck "Next.js 9: 이미지, 폰트, 환경 변수" (102) and slides/deck.json.
+"""Generates every slide of the deck "이미지, 폰트, 환경 변수" (Next.js 9강) and slides/deck.json.
 
 Story: 100 ended with ~/next-cafe fetching menus and the notice from the Python server of 92 through "use cache"
 functions (data/menus.ts, components/Notice.tsx), both with http://localhost:8000 written in the code. Part 1 shows

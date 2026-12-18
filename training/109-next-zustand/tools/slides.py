@@ -16,8 +16,8 @@ def tsx_card(x, y, w, src, fs=26, attrs="", title="QtyButton.tsx", lang="TSX", p
 # cover
 # =====================================================================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#7DD3F0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 109</p>',
-       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">Context에서<br>Zustand로</h1>',
+       '<p style="font-size:28px;font-weight:700;color:#7DD3F0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · Next.js 16강</p>',
+       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">전역 상태 관리<br>(Context, Zustand)</h1>',
        '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">메뉴 줄과 메뉴 카드가<br>장바구니 하나를 같이 봐요</p>']
 CX = 1180
 cov.append(nbox(CX + 110, 200, 380, 150, "cart store", "#5CC3CC", "items · add · remove", 2, fs=40, fill="#1F3A40", subc="#C9E6E9"))
@@ -26,7 +26,7 @@ cov.append(nbox(CX + 340, 560, 300, 130, "아메리카노 3잔", "#9BD3A8", "카
 cov.append(arrow(CX + 230, 360, CX + 150, 550, "#5CC3CC", 3, 5, 20))
 cov.append(arrow(CX + 370, 360, CX + 490, 550, "#5CC3CC", 3, 5, 20))
 cov.append(p(f"position:absolute;left:{CX}px;top:740px;width:640px;font-family:{MONO};font-size:26px;color:#BFC6D4;text-align:center", "useCartStore((s) =&gt; …)", fade(4)))
-W("cover", cov, "오늘은 108까지 만든 next-cafe의 메뉴 카드에서 담은 잔 수를 위쪽 메뉴 줄에도 보이게 해요. 89에서 배운 부모로 올리기가 Next.js에서는 막히는 장면부터 봐요. Context로 먼저 풀어 보고 그 한계를 Console 로그로 확인한 뒤, Zustand라는 작은 라이브러리로 store 하나를 만들어 메뉴 줄과 카드가 같이 쓰게 해요. 새로고침해도 남게 저장하고, 서버가 여러 사람을 같이 받는 Next.js에 맞게 store를 만드는 법도 봐요. 끝은 /cart 장바구니 페이지예요. 사용한 버전은 Next.js 16.5.1, React 19.3.1, Zustand 5.1.0이에요.")
+W("cover", cov, "오늘은 15강까지 만든 next-cafe의 메뉴 카드에서 담은 잔 수를 위쪽 메뉴 줄에도 보이게 해요. React 10강에서 배운 부모로 올리기가 Next.js에서는 막히는 장면부터 봐요. Context로 먼저 풀어 보고 그 한계를 Console 로그로 확인한 뒤, Zustand라는 작은 라이브러리로 store 하나를 만들어 메뉴 줄과 카드가 같이 쓰게 해요. 새로고침해도 남게 저장하고, 서버가 여러 사람을 같이 받는 Next.js에 맞게 store를 만드는 법도 봐요. 끝은 /cart 장바구니 페이지예요. 사용한 버전은 Next.js 16.5.1, React 19.3.1, Zustand 5.1.0이에요.")
 ORDER.append("toc")
 
 # =====================================================================================================================
@@ -35,7 +35,7 @@ ORDER.append("toc")
 o = [sec("why")] + head(P1, "카드는 2잔인데, 메뉴 줄에는 장바구니가 없어요")
 c = menu_cut(96, 210, 820, "s108_click2")
 o.append(c.html())
-o.append(tag(96, 210 + c.h + 44, "108 끝 모양에서 아메리카노의 +를 두 번 눌렀어요", SUB, None, 26, lead=False))
+o.append(tag(96, 210 + c.h + 44, "15강 끝 모양에서 아메리카노의 +를 두 번 눌렀어요", SUB, None, 26, lead=False))
 o.append(box(1, *c.rect(qtyspan("s108_click2"), 8), BRW, 5, 10))
 nx, ny = c.pt(300, 8)
 o.append(ring(2, nx, ny - 6, 470, c.pt(0, 52)[1] - ny + 12, ERRC, 6))
@@ -45,9 +45,9 @@ o.append(p(f"position:absolute;left:{TX}px;top:470px;font-size:26px;font-weight:
 o.append(tree(TX, 520, [(0, "app/layout.tsx", SRV, "메뉴 줄", SRV), (1, "nav", SRV, "홈 메뉴 소개 관리", SUB), (1, "{children}", SRV, "app/menu/page.tsx", SUB),
                         (2, "MenuCard × 4", SRV), (3, "QtyButton", BRW, "useState: 2", BRW)], 26, 60, rise(3)))
 o.append(caption(900, "잔 수는 카드 안의 useState에만 있어요. 메뉴 줄과 카드가 같이 볼 자리가 없어요", 4, INK, 30))
-W("why", o, "108의 끝 모양에서 /menu를 열고 아메리카노의 +를 두 번 눌렀어요. 카드는 2잔, 9000원이 됐어요. 그런데 위쪽 메뉴 줄에는 홈, 메뉴, 소개, 관리뿐이에요. 장바구니에 몇 잔 담았는지 보여 주고 싶은데 메뉴 줄은 그 숫자를 몰라요. 파일로 보면 메뉴 줄은 app/layout.tsx에 있고, 잔 수는 app/menu/page.tsx가 그린 카드 안의 QtyButton이 useState로 들고 있어요. 98부터 쓴 그 useState는 그 카드 안에서만 보여요. 오늘은 이 두 곳이 같은 장바구니를 보게 만들어요." + SHOT + CUT)
+W("why", o, "15강의 끝 모양에서 /menu를 열고 아메리카노의 +를 두 번 눌렀어요. 카드는 2잔, 9000원이 됐어요. 그런데 위쪽 메뉴 줄에는 홈, 메뉴, 소개, 관리뿐이에요. 장바구니에 몇 잔 담았는지 보여 주고 싶은데 메뉴 줄은 그 숫자를 몰라요. 파일로 보면 메뉴 줄은 app/layout.tsx에 있고, 잔 수는 app/menu/page.tsx가 그린 카드 안의 QtyButton이 useState로 들고 있어요. 5강부터 쓴 그 useState는 그 카드 안에서만 보여요. 오늘은 이 두 곳이 같은 장바구니를 보게 만들어요." + SHOT + CUT)
 
-o = [sec("recap89")] + head(P1, "89에서는 둘을 다 그리는 부모로 state를 올렸어요")
+o = [sec("recap89")] + head(P1, "React 10강에서는 둘을 다 그리는 부모로 state를 올렸어요")
 o.append(nbox(560, 210, 560, 130, "App", PROPS, "count · handleAdd", None, fs=40))
 o.append(nbox(196, 470, 440, 120, "Header", PROPS, "count", 1, fs=34))
 o.append(nbox(1040, 470, 440, 120, "MenuList", PROPS, "onAdd", 2, fs=34))
@@ -61,9 +61,9 @@ o.append(arrow(1330, 712, 1330, 596, BRW, 4, 5, 18, dash=True))
 o.append(tag(1360, 654, "onAdd(id)로 위에 알려요", BRW, 4, 26))
 o.append(card(196, 690, 700, 190, p(f"font-size:28px;font-weight:700;line-height:1.5;color:{INK};word-break:keep-all", "값은 아래로, 부탁은 위로")
               + p(f"margin-top:10px;font-size:25px;line-height:1.5;color:{SUB};word-break:keep-all", "Header와 MenuList를 둘 다 그리는 가장 가까운 부모가 App이라서 가능했어요"), 5, PROPS))
-W("recap89", o, "89에서 같은 문제를 풀었어요. 카드마다 세던 잔 수를 Header에도 보여 주려고, 둘을 다 그리는 가장 가까운 부모 App으로 state를 올렸어요. App이 count와 handleAdd를 만들고, Header에는 count를, MenuList에는 onAdd를 props로 내려 줬어요. 카드는 누를 때 onAdd를 불러 위에 알렸죠. 값은 아래로, 부탁은 위로 갔어요. 이게 가능했던 건 App이라는 클라이언트 컴포넌트 부모가 있었기 때문이에요. Next.js에서도 같은 방법이 될까요?")
+W("recap89", o, "React 10강에서 같은 문제를 풀었어요. 카드마다 세던 잔 수를 Header에도 보여 주려고, 둘을 다 그리는 가장 가까운 부모 App으로 state를 올렸어요. App이 count와 handleAdd를 만들고, Header에는 count를, MenuList에는 onAdd를 props로 내려 줬어요. 카드는 누를 때 onAdd를 불러 위에 알렸죠. 값은 아래로, 부탁은 위로 갔어요. 이게 가능했던 건 App이라는 클라이언트 컴포넌트 부모가 있었기 때문이에요. Next.js에서도 같은 방법이 될까요?")
 
-o = [sec("layout")] + head(P1, "Next.js에서 둘의 부모는 layout이라, 89의 방법이 막혀요")
+o = [sec("layout")] + head(P1, "Next.js에서 둘의 부모는 layout이라, React 10강의 방법이 막혀요")
 o.append(tree(96, 210, [(0, "app/layout.tsx", SRV, "서버 컴포넌트", SRV), (1, "nav", SRV, "메뉴 줄", SUB), (1, "{children}", SRV),
                         (2, "app/menu/page.tsx", SRV, "서버", SUB), (3, "MenuCard × 4", SRV), (4, "QtyButton", BRW, "'use client'", BRW)], 25, 58))
 UE = [l for l in CAP["B-layout-usestate-dev.txt"].split("\n")]
@@ -82,13 +82,13 @@ o.append(p(f"position:absolute;left:820px;top:{196 + tuh + 2}px;font-size:22px;f
 hm = TSE[TSE.index("Property"):]
 o.append(hover(820 + 380, 196 + tuh + 40 + el.h + 6, 620, hm, "ts(2339)", 3))
 o.append(caption(880, "layout은 서버 컴포넌트라 state가 없고, props도 children과 params만 받아요", 4, INK, 30))
-W("layout", o, "Next.js에서 메뉴 줄과 카드를 둘 다 그리는 가장 가까운 부모는 app/layout.tsx예요. 89처럼 여기에 useState를 넣어 보면 개발 서버가 멈춰요. layout은 98에서 배운 서버 컴포넌트라서 useState 같은 hook을 쓸 수 없다는 메시지예요. 그럼 page에서 잔 수를 받아 올리면 될까요? RootLayout의 props에 count를 적으면 VS Code와 npx tsc --noEmit이 TS2339로 막아요. layout은 children과 params만 받고, page가 layout에 값을 올려 보내는 길은 없어요. 그래서 89의 방법이 여기서는 막혀요." + TERM + " 긴 오류 한 줄은 두 줄로 나눠 보여 줘요. 글꼴 경고와 Learn more 줄은 줄였어요." + TSC)
+W("layout", o, "Next.js에서 메뉴 줄과 카드를 둘 다 그리는 가장 가까운 부모는 app/layout.tsx예요. React 10강처럼 여기에 useState를 넣어 보면 개발 서버가 멈춰요. layout은 5강에서 배운 서버 컴포넌트라서 useState 같은 hook을 쓸 수 없다는 메시지예요. 그럼 page에서 잔 수를 받아 올리면 될까요? RootLayout의 props에 count를 적으면 VS Code와 npx tsc --noEmit이 TS2339로 막아요. layout은 children과 params만 받고, page가 layout에 값을 올려 보내는 길은 없어요. 그래서 React 10강의 방법이 여기서는 막혀요." + TERM + " 긴 오류 한 줄은 두 줄로 나눠 보여 줘요. 글꼴 경고와 Learn more 줄은 줄였어요." + TSC)
 
 CTXSRC = """const CartContext = createContext<CartContextValue | undefined>(undefined);
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
-  // add, remove: 89의 handleAdd처럼 setItems로 바꿔요
+  // add, remove: React 10강의 handleAdd처럼 setItems로 바꿔요
   return (
     <CartContext.Provider value={{ items, add, remove }}>
       {children}
@@ -117,7 +117,7 @@ LAY = """<CartProvider>
 lc, lch, _ = tsx_card(1270, 196 + cch - 230, 554, LAY, 22, rise(4), title="layout.tsx", path="")
 o.append(lc)
 o.append(why("Provider로 감싼 안쪽은 props 없이 같은 값을 꺼내요. layout에 state가 없어도 돼요", 5))
-W("ctxcode", o, "React에는 props를 건너뛰고 값을 내려 주는 Context가 있어요. 'use client' 파일인 components/CartContext.tsx에서 createContext로 CartContext를 만들어요. CartProvider가 useState로 items를 들고, 89의 handleAdd처럼 setItems로 바꾸는 add와 remove를 만들어 value로 내려 줘요. 꺼내는 쪽은 useCart() 한 줄이에요. layout은 서버 컴포넌트 그대로 두고, 메뉴 줄과 {children}을 CartProvider로 감싸요. 클라이언트 컴포넌트가 서버 컴포넌트인 page를 children으로 받는 건 98에서 본 모양이에요. 메뉴 줄 끝에는 잔 수를 보여 줄 CartCount를 둬요." + " add와 remove의 몸통, 오류를 던지는 줄은 주석으로 줄였어요." + PRET)
+W("ctxcode", o, "React에는 props를 건너뛰고 값을 내려 주는 Context가 있어요. 'use client' 파일인 components/CartContext.tsx에서 createContext로 CartContext를 만들어요. CartProvider가 useState로 items를 들고, React 10강의 handleAdd처럼 setItems로 바꾸는 add와 remove를 만들어 value로 내려 줘요. 꺼내는 쪽은 useCart() 한 줄이에요. layout은 서버 컴포넌트 그대로 두고, 메뉴 줄과 {children}을 CartProvider로 감싸요. 클라이언트 컴포넌트가 서버 컴포넌트인 page를 children으로 받는 건 5강에서 본 모양이에요. 메뉴 줄 끝에는 잔 수를 보여 줄 CartCount를 둬요." + " add와 remove의 몸통, 오류를 던지는 줄은 주석으로 줄였어요." + PRET)
 
 o = [sec("ctxlimit")] + head(P1, "한 잔 담았는데 모카와 녹차 카드도 다시 그려요")
 c = menu_cut(96, 210, 700, "ctx_click1")
@@ -135,7 +135,7 @@ o.append(box(3, 900 + 6, cnl(4) - 30, 912, cnl(7) - cnl(4) + 60, HOT, 5, 10))
 o.append(tag(900, 196 + cnh + 44, "잔 수가 그대로인 카드도 다시 그렸어요", HOT, 3, 28, lead=False))
 o.append(note(96, 210 + c.h + 40, 700, "CartCount와 QtyButton 맨 위에 console.log를 한 줄씩 넣고 +를 한 번 눌렀어요", SUB, 25, fade(1)))
 o.append(caption(890, "Provider 값이 바뀌면 useCart()를 부른 컴포넌트가 모두 다시 그려요", 4, INK, 30))
-W("ctxlimit", o, "Context 버전으로 아메리카노의 +를 한 번 눌러요. 메뉴 줄이 장바구니 1잔이 되니 문제는 풀렸어요. 그런데 CartCount와 QtyButton에 console.log를 넣어 보면, 잔 수가 그대로인 모카와 녹차 카드도 다시 그렸어요. setItems로 items가 바뀌면 Provider의 value가 새 객체가 되고, useCart()를 부른 컴포넌트는 모두 다시 그려지기 때문이에요. 카드 세 장이면 괜찮지만 메뉴가 늘고 장바구니를 쓰는 곳이 많아지면 한 번 누를 때마다 다 같이 다시 그려요. 줄이 두 번씩 찍히는 건 91에서 본 개발 서버의 StrictMode 때문이에요." + CONS + SHOT + CUT)
+W("ctxlimit", o, "Context 버전으로 아메리카노의 +를 한 번 눌러요. 메뉴 줄이 장바구니 1잔이 되니 문제는 풀렸어요. 그런데 CartCount와 QtyButton에 console.log를 넣어 보면, 잔 수가 그대로인 모카와 녹차 카드도 다시 그렸어요. setItems로 items가 바뀌면 Provider의 value가 새 객체가 되고, useCart()를 부른 컴포넌트는 모두 다시 그려지기 때문이에요. 카드 세 장이면 괜찮지만 메뉴가 늘고 장바구니를 쓰는 곳이 많아지면 한 번 누를 때마다 다 같이 다시 그려요. 줄이 두 번씩 찍히는 건 React 12강에서 본 개발 서버의 StrictMode 때문이에요." + CONS + SHOT + CUT)
 
 o = [sec("big")] + head(P1, "store 하나를 밖에 두고, 컴포넌트는 필요한 값만 골라 읽어요")
 o.append(nbox(660, 196, 600, 170, "cart store", STO, "items · add · remove · clear", 1, fs=42, tid="bstore"))
@@ -222,21 +222,21 @@ W("screen", o, "CartCount는 store에서 잔 합계만 골라요. items를 reduc
 # =====================================================================================================================
 # Part 3: piece by piece
 # =====================================================================================================================
-o = [sec("set")] + head(P3, "set((state) => 새 값)은 88의 setQty((prev) => ...)와 같은 모양이에요")
+o = [sec("set")] + head(P3, "set((state) => 새 값)은 React 9강의 setQty((prev) => ...)와 같아요")
 es = ed("global", "stores/cart-store.ts", left=96, top=196, w=1180, fs=22, a=18, b=35)
 o.append(es.html())
 o.append(es.lsp(1, 1))
 o.append(tag(1310, es.cy(1) - 10, "지금 값 state를 받아요", STO, 1, 26))
 o.append(es.lsp(2, 2))
-o.append(tag(1310, es.cy(2) + 14, "이미 담은 메뉴인지 찾아요 (71의 find)", STO, 2, 26))
+o.append(tag(1310, es.cy(2) + 14, "담은 메뉴인지 찾아요 (자바스크립트 6강의 find)", STO, 2, 26))
 o.append(es.lsp(3, 3, 6))
 o.append(tag(1310, es.cy(5), "있으면 그 메뉴만 qty + 1", STO, 3, 26))
 o.append(es.lsp(4, 10, 6))
 o.append(tag(1310, es.cy(12), "없으면 1잔으로 끝에 더해요", STO, 4, 26))
 o.append(lspot_off(5))
-o.append(p(f"position:absolute;left:1310px;top:{es.top + es.h - 100}px;width:514px;padding:16px 22px;border-radius:12px;background:{TERM_BG};font-family:{MONO};font-size:22px;line-height:1.5;color:#C9D1D9;white-space:pre", e("setQty((prev) => prev + 1)  // 88\nset((state) => ({ items }))"), fade(5)))
+o.append(p(f"position:absolute;left:1310px;top:{es.top + es.h - 100}px;width:514px;padding:16px 22px;border-radius:12px;background:{TERM_BG};font-family:{MONO};font-size:20px;line-height:1.5;color:#C9D1D9;white-space:pre", e("setQty((prev) => prev + 1)  // React 9강\nset((state) => ({ items }))"), fade(5)))
 o.append(why("지금 값을 받아 새 값을 돌려주면, 연달아 눌러도 앞의 결과 위에서 계산해요", 5))
-W("set", o, "add의 몸통을 한 줄씩 읽어요. set에 함수를 넘기면 Zustand가 지금 값 state를 넣어 불러 줘요. 88의 setQty((prev) => prev + 1)과 같은 모양이에요. 먼저 find로 이미 담은 메뉴인지 찾아요. 있으면 map으로 그 메뉴만 qty를 1 올린 새 배열을 만들고, 없으면 펼치기로 기존 items 끝에 1잔짜리를 더해요. 돌려주는 객체에는 바꿀 칸 items만 적어요. set은 이 객체를 지금 store에 합쳐서 add와 remove 같은 다른 칸은 그대로 남겨요. remove도 같은 모양으로 qty를 1 빼고 0잔이 된 메뉴는 filter로 빼요." + PRET)
+W("set", o, "add의 몸통을 한 줄씩 읽어요. set에 함수를 넘기면 Zustand가 지금 값 state를 넣어 불러 줘요. React 9강의 setQty((prev) => prev + 1)과 같은 모양이에요. 먼저 find로 이미 담은 메뉴인지 찾아요. 있으면 map으로 그 메뉴만 qty를 1 올린 새 배열을 만들고, 없으면 펼치기로 기존 items 끝에 1잔짜리를 더해요. 돌려주는 객체에는 바꿀 칸 items만 적어요. set은 이 객체를 지금 store에 합쳐서 add와 remove 같은 다른 칸은 그대로 남겨요. remove도 같은 모양으로 qty를 1 빼고 0잔이 된 메뉴는 filter로 빼요." + PRET)
 
 o = [sec("selector")] + head(P3, "selector는 store 전체에서 필요한 값 하나를 골라요")
 o.append(nbox(96, 230, 600, 300, "", STO, None, None, fs=10, tid="sstate"))
@@ -296,7 +296,7 @@ export const useCartStore = create<CartStore>()(
     { name: "cart" },
   ),
 );"""
-o = [sec("persist")] + head(P4, "91에서 직접 쓴 저장과 불러오기를 persist 한 겹이 해요")
+o = [sec("persist")] + head(P4, "React 12강에서 직접 쓴 저장과 불러오기를 persist 한 겹이 해요")
 pc, pch, pcl = tsx_card(96, 196, 1120, PERA, 26, title="cart-store.ts", lang="TS", path="next-cafe › stores › cart-store.ts")
 o.append(pc)
 o.append(tint(1, 112, pcl(4) - 20, 1088, 40, LSC, 0.30))
@@ -304,9 +304,9 @@ o.append(tint(1, 112, pcl(10) - 20, 1088, 40, LSC, 0.30))
 o.append(tag(1250, pcl(4), "store를 한 겹 감싸요", LSC, 1, 28))
 o.append(tint(2, 112, pcl(9) - 20, 1088, 40, LSC, 0.45))
 o.append(tag(1250, pcl(9), "localStorage에 쓸 이름", LSC, 2, 28))
-o.append(card(1250, 700, 574, 280, p(f"font-size:25px;font-weight:700;color:{SUB}", "91에서는 직접 썼어요") + p(f"margin-top:10px;font-family:{MONO};font-size:20px;line-height:1.6;color:{INK};white-space:pre", e("useEffect(() => {\n  localStorage.setItem(…)\n}, [cart]);\nuseState(() => {\n  localStorage.getItem(…)\n})")), 3, LINE))
+o.append(card(1250, 700, 574, 280, p(f"font-size:25px;font-weight:700;color:{SUB}", "React 12강에서는 직접 썼어요") + p(f"margin-top:10px;font-family:{MONO};font-size:20px;line-height:1.6;color:{INK};white-space:pre", e("useEffect(() => {\n  localStorage.setItem(…)\n}, [cart]);\nuseState(() => {\n  localStorage.getItem(…)\n})")), 3, LINE))
 o.append(why("값이 바뀌면 저장하고, 처음에 불러오는 일을 persist가 맡아요", 4))
-W("persist", o, "91에서는 장바구니가 바뀔 때마다 저장하는 useEffect와, 처음 값 자리에서 localStorage를 읽는 useState(() => ...)를 직접 썼어요. Zustand는 이 일을 persist라는 미들웨어로 해 줘요. zustand/middleware에서 persist를 가져와 store를 만드는 함수를 한 번 감싸고, 두 번째 칸에 localStorage에 쓸 이름 cart를 적어요. add, remove, clear는 하나도 안 바뀌어요. 이제 값이 바뀔 때마다 저장되고, store를 만들 때 저장된 값을 불러와요." + " add, remove, clear는 주석으로 줄였어요." + PRET)
+W("persist", o, "React 12강에서는 장바구니가 바뀔 때마다 저장하는 useEffect와, 처음 값 자리에서 localStorage를 읽는 useState(() => ...)를 직접 썼어요. Zustand는 이 일을 persist라는 미들웨어로 해 줘요. zustand/middleware에서 persist를 가져와 store를 만드는 함수를 한 번 감싸고, 두 번째 칸에 localStorage에 쓸 이름 cart를 적어요. add, remove, clear는 하나도 안 바뀌어요. 이제 값이 바뀔 때마다 저장되고, store를 만들 때 저장된 값을 불러와요." + " add, remove, clear는 주석으로 줄였어요." + PRET)
 
 o = [sec("lsvalue")] + head(P4, "localStorage의 cart에는 store 값이 글자로 들어가요")
 LSV = SP["persist_click3"]["ls"]
@@ -337,7 +337,7 @@ o.append(tag(AX + 680, jcl(3), "store의 값(items)", STO, 3, 26))
 o.append(tint(4, AX + 16, jcl(7) - 19, 640, 38, GRAY, 0.25))
 o.append(tag(AX + 680, jcl(7), "저장 모양 번호", GRAY, 4, 26))
 o.append(note(96, 196 + c.h + 36, 560, "add, remove, clear 같은 함수는 저장하지 않아요. 글자로 바꿀 수 없으니까요", SUB, 25, fade(5)))
-W("lsvalue", o, "아메리카노의 +를 세 번 누르고 F12의 Application 탭에서 Local storage를 열어요. cart라는 이름에 글자 한 줄이 들어 있어요. 줄을 맞춰 보면 state 안에 store의 값 items가 있고, version에 저장 모양 번호 0이 있어요. 91에서 JSON.stringify로 넣던 것과 같은 JSON 글자예요. add, remove, clear 같은 함수는 저장하지 않아요. 나중에 저장 모양을 바꾸면 version으로 옛 값을 알아볼 수 있어요." + " 값은 그때 Chromium의 localStorage에서 읽은 실제 글자이고, Application 탭은 그 값을 옮겨 그린 그림이에요." + SHOT + CUT)
+W("lsvalue", o, "아메리카노의 +를 세 번 누르고 F12의 Application 탭에서 Local storage를 열어요. cart라는 이름에 글자 한 줄이 들어 있어요. 줄을 맞춰 보면 state 안에 store의 값 items가 있고, version에 저장 모양 번호 0이 있어요. React 12강에서 JSON.stringify로 넣던 것과 같은 JSON 글자예요. add, remove, clear 같은 함수는 저장하지 않아요. 나중에 저장 모양을 바꾸면 version으로 옛 값을 알아볼 수 있어요." + " 값은 그때 Chromium의 localStorage에서 읽은 실제 글자이고, Application 탭은 그 값을 옮겨 그린 그림이에요." + SHOT + CUT)
 
 o = [sec("f5")] + head(P4, "F5를 눌러도 메뉴 줄은 3잔, 카드도 3잔이에요")
 c1 = menu_cut(96, 236, 760, "persist_click3")
@@ -350,6 +350,6 @@ o.append(arrow(880, 420, 1040, 420, GRAY, 1, 5, 18))
 o.append(c2.html())
 o.append(box(3, *c2.rect(cartlink("persist_f5"), 6), BRW, 5, 10))
 o.append(box(3, *c2.rect(qtyspan("persist_f5"), 8), BRW, 5, 10))
-o.append(caption(236 + c1.h + 60, "91에서 effect 두 개로 하던 일을 persist가 해요. 개발 서버에서 오류도 없어요", 4, INK, 30))
-o.append(note(96, 236 + c1.h + 130, 1728, "브라우저만 쓰던 82~93의 Vite 앱이라면 여기서 끝이에요. Next.js는 서버도 그리니 5파트에서 한 번 더 손봐요", SUB, 27, fade(5)))
-W("f5", o, "+를 세 번 누른 뒤 F5로 새로고침해요. 메뉴 줄은 장바구니 3잔, 아메리카노 카드는 3잔 그대로예요. persist가 store를 만들 때 localStorage의 cart를 읽어 왔어요. 91에서 effect 두 개와 처음 값 함수로 하던 일이 persist 한 겹으로 끝났어요. 브라우저만 쓰는 Vite 앱이었다면 여기까지면 돼요. Next.js는 같은 컴포넌트를 서버에서도 그리고, 서버 한 대가 여러 손님을 받아요. 그래서 5파트에서 store를 만드는 자리를 한 번 더 손봐요." + SHOT + CUT)
+o.append(caption(236 + c1.h + 60, "React 12강에서 effect 두 개로 하던 일을 persist가 해요. 개발 서버에서 오류도 없어요", 4, INK, 30))
+o.append(note(96, 236 + c1.h + 130, 1728, "브라우저만 쓰던 React 3~14강의 Vite 앱이라면 여기서 끝이에요. Next.js는 서버도 그리니 5파트에서 한 번 더 손봐요", SUB, 27, fade(5)))
+W("f5", o, "+를 세 번 누른 뒤 F5로 새로고침해요. 메뉴 줄은 장바구니 3잔, 아메리카노 카드는 3잔 그대로예요. persist가 store를 만들 때 localStorage의 cart를 읽어 왔어요. React 12강에서 effect 두 개와 처음 값 함수로 하던 일이 persist 한 겹으로 끝났어요. 브라우저만 쓰는 Vite 앱이었다면 여기까지면 돼요. Next.js는 같은 컴포넌트를 서버에서도 그리고, 서버 한 대가 여러 손님을 받아요. 그래서 5파트에서 store를 만드는 자리를 한 번 더 손봐요." + SHOT + CUT)

@@ -11,5 +11,5 @@
 <div data-build-in="lspot order 4" data-ly="898" data-lh="32" data-bg="#1F1F1F" data-bar="#2459C9" style="position:absolute;left:96px;top:250px;width:1240px;height:729px"></div>
 <p data-build-in="fade order 4" style="position:absolute;left:1370px;top:895px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:26px;font-weight:700;line-height:1.45;color:#2459C9">← /my-orders를 다시 그려요</p>
 <div data-build-in="lspot-off order 5" style="position:absolute;left:0px;top:0px;width:1px;height:1px"></div>
-<aside>영수증을 올리는 Server Action은 app/my-orders/actions.ts의 uploadReceipt예요. 115처럼 getClaims로 로그인한 사람의 아이디 sub를 꺼내요. 폼에서 아이디를 받지 않는 게 중요해요. 폼 값은 누구나 바꿔 보낼 수 있으니까요. 경로는 아이디 폴더 아래에 올린 시각과 확장자로 지어요. supabase.storage.from("receipts").upload(path, file)로 올리고, 성공하면 revalidatePath로 /my-orders를 다시 그려요. 104의 useActionState를 쓰는 ReceiptForm이 이 함수를 불러요. 코드는 저장할 때 Prettier가 정리한 모양 그대로예요.</aside>
+<aside>영수증을 올리는 Server Action은 app/my-orders/actions.ts의 uploadReceipt예요. 3강처럼 getClaims로 로그인한 사람의 아이디 sub를 꺼내요. 폼에서 아이디를 받지 않는 게 중요해요. 폼 값은 누구나 바꿔 보낼 수 있으니까요. 경로는 아이디 폴더 아래에 올린 시각과 확장자로 지어요. supabase.storage.from("receipts").upload(path, file)로 올리고, 성공하면 revalidatePath로 /my-orders를 다시 그려요. Next.js 11강의 useActionState를 쓰는 ReceiptForm이 이 함수를 불러요. 코드는 저장할 때 Prettier가 정리한 모양 그대로예요.</aside>
 </section>

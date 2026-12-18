@@ -849,15 +849,14 @@ SMR = [[c.strip() for c in l.split("|")] for l in SM if re.match(r"^\s+\d+ \|", 
 # cover
 # =====================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px">',
-       p("position:absolute;left:128px;top:300px;font-size:28px;font-weight:700;color:#9DC1E6", "풀스택 AI/AX 엔지니어 · 39"),
-       f'<h1{SLAM(1)} style="position:absolute;left:128px;top:350px;padding-bottom:14px;font-size:100px;font-weight:900;line-height:1.3;color:#F6F5F1">SQL 4</h1>',
-       p("position:absolute;left:128px;top:500px;font-size:52px;font-weight:700;line-height:1.3;color:#F6F5F1", "집계 함수와 GROUP BY"),
-       p("position:absolute;left:128px;top:600px;width:640px;font-size:32px;line-height:1.5;color:#BFC6D4", "여러 줄을 묶고 접어서<br>개수, 합계, 평균을 구해요")]
+       p("position:absolute;left:128px;top:300px;font-size:28px;font-weight:700;color:#9DC1E6", "풀스택 AI/AX 엔지니어 · SQL 4강"),
+       f'<h1{SLAM(1)} style="position:absolute;left:128px;top:350px;padding-bottom:14px;font-size:100px;font-weight:900;line-height:1.3;color:#F6F5F1">집계 함수와<br>GROUP BY</h1>',
+       p("position:absolute;left:128px;top:660px;width:640px;font-size:32px;line-height:1.5;color:#BFC6D4", "여러 줄을 묶고 접어서<br>개수, 합계, 평균을 구해요")]
 L = P("g-month")
 t = PT(L, 860, 300, size=24, w=None, tid="cov-term", lh=1.5)
 cov.append(t.html())
 cov.append(shine(2, "cov-term"))
-W("cover", cov, "39 챕터는 SQL 4, 집계 함수와 GROUP BY예요. 36에서는 표에서 필요한 줄을 골라 봤어요. 그런데 이번 달 매출이 얼마인지, 달마다 신청이 몇 건인지는 줄을 골라 보는 것만으로는 알 수 없어요. 여러 줄을 더하고 세야 하니까요. 오늘은 여러 줄을 한 줄로 접는 집계 함수와, 같은 값끼리 묶어서 묶음마다 접는 GROUP BY를 배워요. 오른쪽 화면이 오늘 만들 결과 중 하나예요. 신청 187건을 달마다 묶어서 건수와 매출을 냈어요." + REAL, ("intro", "들어가기"))
+W("cover", cov, "이번 강의는 SQL 4강, 집계 함수와 GROUP BY예요. 1강에서는 표에서 필요한 줄을 골라 봤어요. 그런데 이번 달 매출이 얼마인지, 달마다 신청이 몇 건인지는 줄을 골라 보는 것만으로는 알 수 없어요. 여러 줄을 더하고 세야 하니까요. 오늘은 여러 줄을 한 줄로 접는 집계 함수와, 같은 값끼리 묶어서 묶음마다 접는 GROUP BY를 배워요. 오른쪽 화면이 오늘 만들 결과 중 하나예요. 신청 187건을 달마다 묶어서 건수와 매출을 냈어요." + REAL, ("intro", "들어가기"))
 
 ORDER.append("toc")   # written last, after page numbers are known
 
@@ -880,7 +879,7 @@ o.append(t2.html())
 o.append(term_cell(t2, li(t2, "4950000"), "4950000", 3, GR))
 o.append(note(1040, t2.y + t2.h + 40, 784, f"{kw('SUM(pay_amount)', GR)} 하나가 63줄을 모두 더해 한 줄로 돌려줘요.", INK, 30, 3, 700))
 o.append(note(1040, t2.y + t2.h + 180, 784, "이렇게 여러 줄을 값 하나로 접는 함수를 집계 함수라고 해요.", SUB, 26, 3))
-W("why", o, "11월에 들어온 신청의 결제 금액을 모두 뽑아 봤어요. 36에서 배운 WHERE로 11월만 골랐더니 63줄이 나와요. 화면에는 가운데를 줄여서 실었어요. 이번 달 매출을 알려면 이 63줄을 계산기로 다 더해야 해요. 오른쪽처럼 SUM이라는 함수를 쓰면 PostgreSQL이 대신 더해서 4950000원 한 줄로 돌려줘요. 여러 줄을 값 하나로 접는 함수를 집계 함수라고 해요. 오늘은 이 집계 함수 다섯 개와, 같은 값끼리 묶어서 접는 GROUP BY를 배워요." + REAL)
+W("why", o, "11월에 들어온 신청의 결제 금액을 모두 뽑아 봤어요. 1강에서 배운 WHERE로 11월만 골랐더니 63줄이 나와요. 화면에는 가운데를 줄여서 실었어요. 이번 달 매출을 알려면 이 63줄을 계산기로 다 더해야 해요. 오른쪽처럼 SUM이라는 함수를 쓰면 PostgreSQL이 대신 더해서 4950000원 한 줄로 돌려줘요. 여러 줄을 값 하나로 접는 함수를 집계 함수라고 해요. 오늘은 이 집계 함수 다섯 개와, 같은 값끼리 묶어서 접는 GROUP BY를 배워요." + REAL)
 
 # =====================================================================
 # big picture
@@ -914,7 +913,7 @@ W("big", o, "오늘 배울 두 가지를 그림 한 장으로 먼저 봐요. 왼
 # =====================================================================
 # minimal example
 # =====================================================================
-o = frame("min", "들어가기", "36에서 쓴 COUNT(*)가 첫 집계 함수예요", INK)
+o = frame("min", "들어가기", "1강에서 쓴 COUNT(*)가 첫 집계 함수예요", INK)
 CR = [[c.strip() for c in l.split("|")] for l in P("courses") if re.match(r"^\s+\d+ \|", l)]   # id, name, fee, capacity
 stack = []
 for i, r in enumerate(CR):
@@ -931,7 +930,7 @@ t = PT(L, 1060, 236, size=30, w=764, tid="t-min", lh=1.5)
 o.append(t.html())
 o += tag(t, li(t, "14"), "14줄을 1줄로", C1, 2, gap=40)
 o.append(note(1060, t.y + t.h + 50, 764, "courses 표의 강좌 14줄을 세서 숫자 하나로 돌려줘요. 줄이 몇 개든 결과는 한 줄이에요.", SUB, 26, 2))
-W("min", o, "가장 짧은 예부터 봐요. 36에서 줄 수를 셀 때 COUNT 별표를 썼어요. 이게 오늘 배울 집계 함수 중 하나예요. courses 표에는 강좌가 14개 있어요. COUNT 별표가 14줄을 세서 14라는 숫자 하나로 돌려줘요. 줄이 열 개든 백 개든 결과는 한 줄이에요. 이게 집계 함수의 공통점이에요. 이번 챕터의 표는 38에서 넣은 수업 예제, 스포츠 센터 데이터베이스예요. 강좌 courses, 회원 members, 신청 enrollments 표를 써요." + REAL)
+W("min", o, "가장 짧은 예부터 봐요. 1강에서 줄 수를 셀 때 COUNT 별표를 썼어요. 이게 오늘 배울 집계 함수 중 하나예요. courses 표에는 강좌가 14개 있어요. COUNT 별표가 14줄을 세서 14라는 숫자 하나로 돌려줘요. 줄이 열 개든 백 개든 결과는 한 줄이에요. 이게 집계 함수의 공통점이에요. 이번 챕터의 표는 3강에서 넣은 수업 예제, 스포츠 센터 데이터베이스예요. 강좌 courses, 회원 members, 신청 enrollments 표를 써요." + REAL)
 
 # =====================================================================
 # part 1: five aggregate functions
@@ -1006,7 +1005,7 @@ marks[hdr + 2] = {v: colspan(v, c, od) for nm, v, c, od in PAIRS}
 t = PT(L, 96, 204, size=32, w=1728, tid="t-five", lh=1.5, marks=marks)
 o.append(t.html())
 o.append(note(96, t.y + t.h + 40, 1728, f"{kw('AS 이름', INK)}으로 붙인 이름이 결과 열 이름이 돼요(36). 함수가 몇 개든 결과는 한 줄이에요.", SUB, 28, 5))
-W("p-five", o, "수업에서 친 코드예요. 강좌 수, 최저 수강료, 최고 수강료, 전체 정원, 평균 수강료를 한 번에 구해요. 함수마다 36에서 배운 AS로 한글 이름을 붙였어요. 같은 색끼리 짝이에요. COUNT 별표는 강좌수, MIN은 최저수강료 칸이 돼요. 함수를 다섯 개 적었으니 결과는 다섯 칸이고, 줄은 여전히 한 줄이에요. 쉼표로 함수를 이어 적으면 칸이 늘어나요." + REAL)
+W("p-five", o, "수업에서 친 코드예요. 강좌 수, 최저 수강료, 최고 수강료, 전체 정원, 평균 수강료를 한 번에 구해요. 함수마다 1강에서 배운 AS로 한글 이름을 붙였어요. 같은 색끼리 짝이에요. COUNT 별표는 강좌수, MIN은 최저수강료 칸이 돼요. 함수를 다섯 개 적었으니 결과는 다섯 칸이고, 줄은 여전히 한 줄이에요. 쉼표로 함수를 이어 적으면 칸이 늘어나요." + REAL)
 
 o = frame("p-where", EB1, "WHERE로 먼저 거르고 남은 줄만 접어요", C1)
 FW = [("enrollments", "187줄", 640, GRAY), ("11월만", "63줄", 420, C1), ("집계", "1줄", 200, FOLD)]
@@ -1081,8 +1080,8 @@ o.append(t.html())
 cl = li(t, "40 |")
 o.append(term_cell(t, cl, "40", 2, GRAY))
 o.append(term_cell(t, cl, "4", 2, C2, "last"))
-o.append(note(900, t.y + t.h + 30, 924, f"DISTINCT는 36에서 겹친 줄을 지울 때 썼어요. {kw('COUNT(DISTINCT region)', C2)}은 지우고 남은 개수를 세요.", INK, 24, 2, 700))
-W("q-dist", o, "COUNT 괄호 region은 region 칸이 빈 줄만 빼고 세니까 40이에요. 같은 구가 여러 번 나와도 다 세요. 몇 개 구에 회원이 사는지 알고 싶으면 COUNT 괄호 DISTINCT region이에요. 36에서 DISTINCT로 겹친 줄을 지웠어요. 지우고 남은 구가 4개라서 4예요. 오른쪽 위 SELECT DISTINCT 결과의 줄 수와 같아요. 수업 코드에는 COUNT 괄호 DISTINCT 괄호 region처럼 괄호가 하나 더 있었는데, 결과는 같아요." + REAL)
+o.append(note(900, t.y + t.h + 30, 924, f"DISTINCT는 1강에서 겹친 줄을 지울 때 썼어요. {kw('COUNT(DISTINCT region)', C2)}은 지우고 남은 개수를 세요.", INK, 24, 2, 700))
+W("q-dist", o, "COUNT 괄호 region은 region 칸이 빈 줄만 빼고 세니까 40이에요. 같은 구가 여러 번 나와도 다 세요. 몇 개 구에 회원이 사는지 알고 싶으면 COUNT 괄호 DISTINCT region이에요. 1강에서 DISTINCT로 겹친 줄을 지웠어요. 지우고 남은 구가 4개라서 4예요. 오른쪽 위 SELECT DISTINCT 결과의 줄 수와 같아요. 수업 코드에는 COUNT 괄호 DISTINCT 괄호 region처럼 괄호가 하나 더 있었는데, 결과는 같아요." + REAL)
 
 o = frame("q-four", EB2, "COUNT 네 가지를 한 번에 비교해요", C2)
 L = P("count3")
@@ -1184,7 +1183,7 @@ t = PT(L, 96, 640, size=21, w=680, tid="t-gp", lh=1.4)
 t.attrs = bi("rise", 3)
 o.append(t.html())
 o.append(note(800, 880, 1024, "실제 결과는 2026-11이 먼저 나왔어요. 묶음의 순서는 정해져 있지 않으니 순서가 필요하면 ORDER BY를 붙여요.", INK, 24, 3, 700))
-W("g-pic", o, "GROUP BY가 하는 일을 그림으로 봐요. 강좌 11번의 신청 6줄이 있어요. GROUP BY enroll_month는 enroll_month가 같은 줄끼리 한 바구니에 담아요. 9월 바구니, 10월 바구니, 11월 바구니가 생겨요. 그다음 집계 함수가 바구니마다 따로 접어요. 9월은 2건 110000원, 11월은 2건 220000원이에요. 결과는 바구니 수만큼, 세 줄이에요. 왼쪽 아래 실제 결과를 보면 11월이 먼저 나왔어요. 묶음이 나오는 순서는 정해져 있지 않아요. 순서가 필요하면 36에서 배운 ORDER BY를 붙여요." + REAL)
+W("g-pic", o, "GROUP BY가 하는 일을 그림으로 봐요. 강좌 11번의 신청 6줄이 있어요. GROUP BY enroll_month는 enroll_month가 같은 줄끼리 한 바구니에 담아요. 9월 바구니, 10월 바구니, 11월 바구니가 생겨요. 그다음 집계 함수가 바구니마다 따로 접어요. 9월은 2건 110000원, 11월은 2건 220000원이에요. 결과는 바구니 수만큼, 세 줄이에요. 왼쪽 아래 실제 결과를 보면 11월이 먼저 나왔어요. 묶음이 나오는 순서는 정해져 있지 않아요. 순서가 필요하면 1강에서 배운 ORDER BY를 붙여요." + REAL)
 
 o = frame("g-month", EB3, "신청 187줄을 달마다 묶어 건수와 매출을 내요", C3)
 L = P("g-month")
@@ -1431,12 +1430,12 @@ t1 = PT(L[:i2], 96, 250, size=t2.size, w=852, tid="t-cd1", lh=1.4)
 t3 = PT(L[i3:], 96, max(t1.y + t1.h, t2.y + t2.h) + 40, size=22, w=1728, tid="t-cd3", lh=1.4)
 t3.attrs = bi("rise", 2)
 o += [t1.html(), t2.html(), t3.html()]
-o.append(p(f"position:absolute;left:96px;top:204px;font-size:24px;font-weight:700;color:{GRAY}", "36에서 배운 DISTINCT"))
+o.append(p(f"position:absolute;left:96px;top:204px;font-size:24px;font-weight:700;color:{GRAY}", "1강에서 배운 DISTINCT"))
 o.append(p(f"position:absolute;left:972px;top:204px;font-size:24px;font-weight:700;color:{C3}", "GROUP BY로 같은 목록"))
 o += tag(t3, li(t3, "COUNT(*)"), "GROUP BY만 묶음마다 셀 수 있어요", C5, 2, gap=40)
-W("c-dist", o, "5파트는 앞에서 배운 것과 비교예요. 36에서 DISTINCT로 겹치지 않는 구 목록을 뽑았어요. GROUP BY region만 적어도 같은 목록이 나와요. 둘 다 같은 값끼리 하나로 모으니까요. 차이는 그다음이에요. GROUP BY는 묶음을 기억해서 COUNT 별표로 구마다 몇 명인지 셀 수 있어요. 목록만 필요하면 DISTINCT, 개수나 합계까지 필요하면 GROUP BY를 써요." + REAL, ("p5", EB5[3:]))
+W("c-dist", o, "5파트는 앞에서 배운 것과 비교예요. 1강에서 DISTINCT로 겹치지 않는 구 목록을 뽑았어요. GROUP BY region만 적어도 같은 목록이 나와요. 둘 다 같은 값끼리 하나로 모으니까요. 차이는 그다음이에요. GROUP BY는 묶음을 기억해서 COUNT 별표로 구마다 몇 명인지 셀 수 있어요. 목록만 필요하면 DISTINCT, 개수나 합계까지 필요하면 GROUP BY를 써요." + REAL, ("p5", EB5[3:]))
 
-o = frame("c-py", EB5, "15에서 딕셔너리로 세던 일을 GROUP BY가 한 줄로 해요", C5)
+o = frame("c-py", EB5, "파이썬 프로그래밍 4강에서 딕셔너리로 세던 일을 GROUP BY가 한 줄로 해요", C5)
 PYL = ['regions = ["마포구", "강서구", "마포구", "구로구", "마포구", "강서구"]', "counts = {}", "for r in regions:", "    counts[r] = counts.get(r, 0) + 1", "print(counts)"]
 ed, eg = editor("py-ed", "count.py", PYL, 96, 214, 1040, fs=22, color=BL)
 o.append(ed)
@@ -1448,7 +1447,7 @@ t = PT(L, 1180, 214, size=24, w=644, tid="t-cpy", lh=1.45)
 t.attrs = bi("rise", 2)
 o.append(t.html())
 o.append(note(96, pt.y + pt.h + 40, 1040, "for와 get으로 키마다 1씩 더하던 일을 GROUP BY와 COUNT(*)가 해요.", INK, 24, 2, 700))
-W("c-py", o, "15에서 딕셔너리로 개수를 세는 법을 배웠어요. 왼쪽 코드는 for로 구를 하나씩 꺼내서, counts 딕셔너리에 그 구의 값을 1씩 늘려요. 마포구 3, 강서구 2, 구로구 1이 나와요. 오른쪽 SQL은 같은 일을 GROUP BY region과 COUNT 별표로 해요. 딕셔너리의 키가 묶음이고, 1씩 더한 값이 COUNT 별표예요. 데이터가 데이터베이스에 있으면 파이썬으로 다 가져와서 세지 않고 SQL로 세는 게 빨라요. 파이썬 출력은 uv run으로 실제로 실행한 결과예요." + REAL)
+W("c-py", o, "파이썬 프로그래밍 4강에서 딕셔너리로 개수를 세는 법을 배웠어요. 왼쪽 코드는 for로 구를 하나씩 꺼내서, counts 딕셔너리에 그 구의 값을 1씩 늘려요. 마포구 3, 강서구 2, 구로구 1이 나와요. 오른쪽 SQL은 같은 일을 GROUP BY region과 COUNT 별표로 해요. 딕셔너리의 키가 묶음이고, 1씩 더한 값이 COUNT 별표예요. 데이터가 데이터베이스에 있으면 파이썬으로 다 가져와서 세지 않고 SQL로 세는 게 빨라요. 파이썬 출력은 uv run으로 실제로 실행한 결과예요." + REAL)
 
 # =====================================================================
 # part 6: errors and real situations
@@ -1478,7 +1477,7 @@ o.append(t.html())
 o += tag(t, li(t, "강시우"), "글자 순서로 가장 앞, 가장 뒤", C6 if False else GR, 1, gap=50)
 o.append(under(t, li(t, "ERROR"), "function sum(character varying) does not exist", 2, RED))
 o.append(note(96, t.y + t.h + 40, 1728, "character varying은 VARCHAR예요(36). 이름을 더하는 함수는 없다는 뜻이에요. HINT는 타입을 바꾸라고 하지만, 이름은 더할 값이 아니니 열을 다시 골라요.", INK, 26, 3, 700))
-W("x-text", o, "글자 열에도 집계 함수를 쓸 수 있을까요. COUNT 괄호 name은 이름이 있는 회원 수라서 40이에요. MIN과 MAX는 글자 순서로 비교해서 가장 앞인 강시우, 가장 뒤인 황민서를 돌려줘요. SUM 괄호 name은 오류가 나요. character varying은 36에서 배운 VARCHAR예요. VARCHAR를 더하는 SUM 함수는 없다는 뜻이에요. HINT는 타입을 바꿔 보라고 하지만, 이름은 더할 값이 아니에요. 열을 잘못 골랐는지 확인해요." + REAL)
+W("x-text", o, "글자 열에도 집계 함수를 쓸 수 있을까요. COUNT 괄호 name은 이름이 있는 회원 수라서 40이에요. MIN과 MAX는 글자 순서로 비교해서 가장 앞인 강시우, 가장 뒤인 황민서를 돌려줘요. SUM 괄호 name은 오류가 나요. character varying은 1강에서 배운 VARCHAR예요. VARCHAR를 더하는 SUM 함수는 없다는 뜻이에요. HINT는 타입을 바꿔 보라고 하지만, 이름은 더할 값이 아니에요. 열을 잘못 골랐는지 확인해요." + REAL)
 
 o = frame("e-report", EB6, "실제 상황 1: 취소를 뺀 월별 매출 보고서를 만들어요", C6)
 L = P("ex-report")
@@ -1512,7 +1511,7 @@ t2.attrs = bi("rise", 2)
 o.append(t2.html())
 o.append(term_cell(t2, li(t2, "IN (2, 5, 8)"), "IN (2, 5, 8)", 2, C5))
 o.append(note(1030, t2.y + t2.h + 30, 794, "결과에는 번호만 있어서, courses 표에서 IN으로 강좌 이름을 찾았어요.", INK, 24, 2, 700))
-W("e-top", o, "두 번째 예제예요. 인기 강좌 세 개를 홈페이지에 올리려고 해요. 강좌별로 묶어서 세고, ORDER BY로 많은 순서로 세운 다음, 36에서 배운 LIMIT 3으로 세 줄만 남겼어요. 2번, 5번, 8번 강좌예요. 결과에는 번호만 있어서, 강좌 이름은 courses 표에서 IN으로 다시 찾았어요. 두 표를 한 번에 이어서 읽는 방법은 다음 챕터의 JOIN에서 배워요." + REAL)
+W("e-top", o, "두 번째 예제예요. 인기 강좌 세 개를 홈페이지에 올리려고 해요. 강좌별로 묶어서 세고, ORDER BY로 많은 순서로 세운 다음, 1강에서 배운 LIMIT 3으로 세 줄만 남겼어요. 2번, 5번, 8번 강좌예요. 결과에는 번호만 있어서, 강좌 이름은 courses 표에서 IN으로 다시 찾았어요. 두 표를 한 번에 이어서 읽는 방법은 다음 챕터의 JOIN에서 배워요." + REAL)
 
 o = frame("e-vip", EB6, "실제 상황 3: 60만 원 넘게 결제한 단골 회원을 골라요", C6)
 L = P("ex-vip")
@@ -1600,7 +1599,7 @@ PL = [(C1, EB1[3:], "COUNT, MIN, MAX, SUM, AVG, ROUND, WHERE와 같이 쓰기", 
       (C2, EB2[3:], "COUNT(*), COUNT(열), COUNT(DISTINCT 열), 0과 NULL, 빈 결과", "q-null", "q-empty"),
       (C3, EB3[3:], "GROUP BY 열 하나와 둘, 묶음 순서와 ORDER BY, 묶지 않은 열 오류", "g-why", "g-fix"),
       (C4, EB4[3:], "HAVING, WHERE와 HAVING 비교, 실행 순서, AS 이름", "h-why", "h-alias"),
-      (C5, EB5[3:], "DISTINCT와 GROUP BY, 15의 딕셔너리로 세기", "c-dist", "c-py"),
+      (C5, EB5[3:], "DISTINCT와 GROUP BY, 파이썬 프로그래밍 4강의 딕셔너리로 세기", "c-dist", "c-py"),
       (C6, EB6[3:], "오류 네 가지, 월별 매출, 인기 강좌, 단골 회원, 종목별 현황", "x-err", "e-sport")]
 o = frame("toc", "", "오늘의 순서", INK)
 for i, (c, h, s_, a, b) in enumerate(PL):
@@ -1614,9 +1613,9 @@ o.append(f'<div style="position:absolute;left:96px;top:{214 + len(PL) * 116}px;w
 o.append(p(f"position:absolute;left:96px;top:{214 + len(PL) * 116 + 30}px;font-size:26px;color:{SUB}", f"{page['why']}–{page['min']}쪽은 들어가기, {page['sum']}–{page['cheat']}쪽은 정리와 치트시트예요."))
 o = [x for x in o if 'id="eyebrow"' not in x]
 with open(os.path.join(OUT, "toc.html"), "w") as f:
-    f.write("\n".join(o) + f"\n<aside>{e('여섯 파트로 나눴어요. 1파트는 여러 줄을 한 값으로 접는 집계 함수 다섯 개예요. 2파트에서 COUNT의 세 가지 모양과 NULL, 0을 구별해요. 3파트는 같은 값끼리 묶는 GROUP BY, 4파트는 묶음을 고르는 HAVING이에요. 5파트에서 36의 DISTINCT, 15의 딕셔너리와 비교하고, 6파트에서 오류를 모아 본 다음 실제 상황 예제 네 개를 풀어요.')}</aside>\n</section>\n")
+    f.write("\n".join(o) + f"\n<aside>{e('여섯 파트로 나눴어요. 1파트는 여러 줄을 한 값으로 접는 집계 함수 다섯 개예요. 2파트에서 COUNT의 세 가지 모양과 NULL, 0을 구별해요. 3파트는 같은 값끼리 묶는 GROUP BY, 4파트는 묶음을 고르는 HAVING이에요. 5파트에서 1강의 DISTINCT, 파이썬 프로그래밍 4강의 딕셔너리와 비교하고, 6파트에서 오류를 모아 본 다음 실제 상황 예제 네 개를 풀어요.')}</aside>\n</section>\n")
 
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-18T00:00:00Z"}, "lists": "css", "title": "SQL 4 (집계 함수와 GROUP BY)", "order": ORDER,
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-18T00:00:00Z"}, "lists": "css", "title": "집계 함수와 GROUP BY", "order": ORDER,
         "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},

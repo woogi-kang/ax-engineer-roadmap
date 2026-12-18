@@ -5,7 +5,7 @@
     "at": "2026-11-27T09:00:00Z"
   },
   "lists": "css",
-  "title": "사진으로 사람 맞히기 (얼굴 데이터와 KNN)",
+  "title": "KNN 분류 (얼굴 데이터)",
   "order": [
     "cover",
     "toc",

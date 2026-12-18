@@ -25,7 +25,7 @@ o.append(es.boxw(1, i_m, "useState<Menu[]>([])", BRW))
 o.append(tag(es.end(i_m) + 28, es.cy(i_m), "처음 값은 빈 배열", BRW, 1, 30))
 i_s = es.find("menus.filter")
 o.append(es.under(2, i_s, "menus.filter", FILEC, 5))
-o.append(tag(es.end(i_s) + 28, es.cy(i_s), "아래 코드는 89 그대로", FILEC, 2, 30))
+o.append(tag(es.end(i_s) + 28, es.cy(i_s), "아래 코드는 10강 그대로", FILEC, 2, 30))
 BY = 560
 bw = 700
 h_css = int((940 - BY - BAR) / (bw / 560))
@@ -37,8 +37,8 @@ o.append(arrow(820, BY + bb.h / 2, 1100, BY + bb.h / 2, PYC, 4, 6, 22, wipe=True
 o.append(label(960, BY + bb.h / 2 - 50, "setMenus(data)", PYC, 4, 28))
 o.append(sat_label(1124, BY - 50, "답이 온 뒤  menus = 메뉴 4개", BRW, fade(5), 28))
 o.append(tidy(ba.html(), fade(5)))
-o.append(why("서버 답은 나중에 와요. 먼저 빈 배열로 그려 두고, 답이 오면 state를 바꿔 다시 그려요(88).", 6))
-W("state", o, "서버의 답은 나중에 와요. 그래서 menus를 state로 만들고 처음 값은 빈 배열로 둬요. 처음 그릴 때는 배열이 비어 있어서 카드가 하나도 없고, 88에서 만든 \"찾는 메뉴가 없어요\" 줄이 잠깐 보여요. 답이 오면 setMenus로 채우고, React가 화면을 다시 그려서 카드 네 장이 나와요. 아래의 검색과 map 코드는 89 그대로예요. 89에서 import하던 menus 자리를 이 state가 대신하고, data/menu.ts에는 Menu 타입만 남겨 둬요." + SHOT + " 왼쪽 그림은 파이썬 서버를 끈 채로 찍은 화면이에요. menus가 빈 배열일 때와 모양이 같아요." + PRET)
+o.append(why("서버 답은 나중에 와요. 먼저 빈 배열로 그려 두고, 답이 오면 state를 바꿔 다시 그려요(9강).", 6))
+W("state", o, "서버의 답은 나중에 와요. 그래서 menus를 state로 만들고 처음 값은 빈 배열로 둬요. 처음 그릴 때는 배열이 비어 있어서 카드가 하나도 없고, 9강에서 만든 \"찾는 메뉴가 없어요\" 줄이 잠깐 보여요. 답이 오면 setMenus로 채우고, React가 화면을 다시 그려서 카드 네 장이 나와요. 아래의 검색과 map 코드는 10강 그대로예요. 10강에서 import하던 menus 자리를 이 state가 대신하고, data/menu.ts에는 Menu 타입만 남겨 둬요." + SHOT + " 왼쪽 그림은 파이썬 서버를 끈 채로 찍은 화면이에요. menus가 빈 배열일 때와 모양이 같아요." + PRET)
 
 # effect: run the lines in the order they happen
 o = [sec("effect")] + head(P3, "useEffect 안에 async 함수를 만들고, 바로 불러요")
@@ -54,7 +54,7 @@ last = ee.find("}, []);")
 o.append(ee.boxw(6, last, "[]", BRW))
 o.append(caption(ee.top + ee.h + 40, "대괄호가 비어 있어서 처음 그릴 때 한 번만 실행해요", 6, BRW, 30, w=1150))
 o.append(why("effect 함수 자체에는 async를 붙일 수 없어요(다음 장). 그래서 안에 만들어 바로 불러요.", 7))
-W("effect", o, "useEffect 안에서 서버에 물어요. 실행되는 순서대로 따라가 봐요. 처음 그리고 나면 effect가 실행돼요. effect 안에서는 loadMenus라는 async 함수를 만들기만 하고, 아래 줄에서 바로 불러요. loadMenus 안에서 fetch로 서버의 답을 기다리고, res.json()으로 배열을 읽고, setMenus로 state에 담아요. 담으면 88에서 배운 대로 화면이 다시 그려져요. 대괄호가 빈 배열이라서 처음 그릴 때 한 번만 실행돼요. 아래쪽 useEffect는 88에서 만든 탭 제목 effect예요. effect는 이렇게 여러 개 둘 수 있어요." + PRET)
+W("effect", o, "useEffect 안에서 서버에 물어요. 실행되는 순서대로 따라가 봐요. 처음 그리고 나면 effect가 실행돼요. effect 안에서는 loadMenus라는 async 함수를 만들기만 하고, 아래 줄에서 바로 불러요. loadMenus 안에서 fetch로 서버의 답을 기다리고, res.json()으로 배열을 읽고, setMenus로 state에 담아요. 담으면 9강에서 배운 대로 화면이 다시 그려져요. 대괄호가 빈 배열이라서 처음 그릴 때 한 번만 실행돼요. 아래쪽 useEffect는 9강에서 만든 탭 제목 effect예요. effect는 이렇게 여러 개 둘 수 있어요." + PRET)
 
 # asyncfx: async straight on the effect
 o = [sec("asyncfx")] + head(P3, "useEffect(async () => ...)로 쓰면 화면이 하얗게 비어요")
@@ -90,10 +90,10 @@ for k, (a_, s_, c_, t_, col_) in enumerate(LN):
     o.append(f'<div{rise(1 + k)} style="position:absolute;left:1030px;top:{y}px;width:794px;height:130px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:4px solid {col_};display:flex;flex-direction:row;align-items:center;gap:26px;padding:0 30px">'
              + p(f"font-family:{MONO};font-size:52px;font-weight:900;color:{col_}", c_) + p(f"font-size:30px;font-weight:700;color:{INK};word-break:keep-all", t_) + '</div>')
 o.append(caption(LY + 360, "배포한 앱에서는 한 번만 가요. 두 번 받아도 같은 배열이 담겨서 화면은 그대로예요", 3, SUB, 28))
-W("strict", o, "서버 터미널을 보면 요청 줄이 두 줄이에요. 개발 중에는 88에서 본 StrictMode가 effect를 한 번 더 실행해 봐서 요청이 두 번 가요. 첫 줄 200은 내용을 받았다는 뜻이에요. 둘째 줄 304는 지난번과 같다는 뜻이라 서버가 내용을 다시 보내지 않고, 브라우저가 받아 둔 것을 써요. 같은 메뉴가 두 번 담겨도 화면은 그대로예요. 배포한 앱에서는 한 번만 가요." + SRV)
+W("strict", o, "서버 터미널을 보면 요청 줄이 두 줄이에요. 개발 중에는 9강에서 본 StrictMode가 effect를 한 번 더 실행해 봐서 요청이 두 번 가요. 첫 줄 200은 내용을 받았다는 뜻이에요. 둘째 줄 304는 지난번과 같다는 뜻이라 서버가 내용을 다시 보내지 않고, 브라우저가 받아 둔 것을 써요. 같은 메뉴가 두 번 담겨도 화면은 그대로예요. 배포한 앱에서는 한 번만 가요." + SRV)
 
 # result: fetched menus, 89's onAdd still works
-o = [sec("result")] + head(P3, "받아 온 메뉴로 그려지고, 89의 담기도 그대로 돼요")
+o = [sec("result")] + head(P3, "받아 온 메뉴로 그려지고, 10강의 담기도 그대로 돼요")
 RW = 700
 br = Browser(96, 196, RW, "ok_add", h_css=int((960 - 196 - BAR) / (RW / 560)), y0=110)
 o.append(br.html())
@@ -115,7 +115,7 @@ o.append(caption(ej2.top + ej2.h + 120, "App과 MenuCard, onAdd는 그대로예�
 DY = ej2.top + ej2.h + 230
 o.append(p(f"position:absolute;left:900px;top:{DY}px;width:924px;box-sizing:border-box;padding:16px 24px;border-radius:12px;background:#FBEAEA;font-family:{MONO};font-size:24px;color:{RED};white-space:pre;text-decoration:line-through", '89  import { menus } from "../data/menu";', rise(5)))
 o.append(p(f"position:absolute;left:900px;top:{DY + 84}px;width:924px;box-sizing:border-box;padding:16px 24px;border-radius:12px;background:#E6F4EC;font-family:{MONO};font-size:24px;color:{PYC};white-space:pre", '92  const [menus, setMenus] = useState&lt;Menu[]&gt;([]);', rise(6)))
-W("result", o, "받아 온 메뉴로 화면이 그려져요. 담기 버튼을 두 번 누르면 장바구니가 2잔이 돼요. 89에서 만든 그대로예요. 라떼의 품절 표시는 menus.json의 soldOut 값에서 왔어요. App, MenuList, MenuCard와 onAdd는 한 글자도 고치지 않았어요. 바뀐 것은 menus가 어디서 오는지뿐이에요." + SHOT + " 서버 요청 줄은 파이썬 서버(uv run python -m http.server 8000)를 실제로 켜고 찍힌 그대로예요.")
+W("result", o, "받아 온 메뉴로 화면이 그려져요. 담기 버튼을 두 번 누르면 장바구니가 2잔이 돼요. 10강에서 만든 그대로예요. 라떼의 품절 표시는 menus.json의 soldOut 값에서 왔어요. App, MenuList, MenuCard와 onAdd는 한 글자도 고치지 않았어요. 바뀐 것은 menus가 어디서 오는지뿐이에요." + SHOT + " 서버 요청 줄은 파이썬 서버(uv run python -m http.server 8000)를 실제로 켜고 찍힌 그대로예요.")
 
 # =====================================================================================================================
 # Part 4: CORS and proxy
@@ -239,7 +239,7 @@ o.append(arrow(1538, 655, 1466, 655, GRAY, 5, 5, 20))
 o.append(arrow(1320, 594, 1320, 346, RED, 5, 6, 22, dash=True))
 o.append(label(1320, 470, "또", RED, 5, 30, mono=False))
 o.append(caption(800, "서버 요청처럼 그리기 밖에서 할 일은 useEffect 안에 둬요", 8, INK, 30, x=1180, w=644))
-W("e_loop", o, f"fetch를 useEffect 밖, 컴포넌트 함수 몸통에 바로 쓰면 요청이 끝없이 가요. 그릴 때마다 fetch를 부르고, 답이 오면 setMenus가 다시 그리게 하고, 다시 그리면 또 fetch를 불러요. 고리가 닫히지 않아요. 서버 터미널에 요청 줄이 쉬지 않고 찍혀서, 이 장면을 찍는 몇 초 동안 {NT}줄이 찍혔어요. 화면은 멀쩡해 보여서 터미널을 봐야 알아요. 서버 요청처럼 그리기 밖에서 할 일은 늘 useEffect 안에 둬요. 코드의 then은 78에서 본 Promise의 then이에요." + PRET + SRV)
+W("e_loop", o, f"fetch를 useEffect 밖, 컴포넌트 함수 몸통에 바로 쓰면 요청이 끝없이 가요. 그릴 때마다 fetch를 부르고, 답이 오면 setMenus가 다시 그리게 하고, 다시 그리면 또 fetch를 불러요. 고리가 닫히지 않아요. 서버 터미널에 요청 줄이 쉬지 않고 찍혀서, 이 장면을 찍는 몇 초 동안 {NT}줄이 찍혔어요. 화면은 멀쩡해 보여서 터미널을 봐야 알아요. 서버 요청처럼 그리기 밖에서 할 일은 늘 useEffect 안에 둬요. 코드의 then은 자바스크립트 12강에서 본 Promise의 then이에요." + PRET + SRV)
 
 # e_noawait
 o = [sec("e_noawait")] + head(P5, "res.json() 앞에 await를 빼면 data는 배열이 아니에요")
@@ -362,11 +362,11 @@ o.append(bx2.html())
 cr = bx2.rect(dom("ok_new")["card"][-1]["rect"], 8)
 o.append(f'<div{fly(2, "x-newline")} style="position:absolute;left:{cr[0]:.0f}px;top:{cr[1]:.0f}px;width:{cr[2]:.0f}px;height:{cr[3]:.0f}px;box-sizing:border-box;border:5px solid {PYC};border-radius:18px;background:rgba(31,138,76,.08)"></div>')
 o.append(sat_label(BX, 196 + bx2.h + 20, "새로고침한 화면의 맨 아래", GRAY, "", 24))
-o.append(caption(ex2.top + ex2.h + 130, "이번에도 앱 코드는 그대로예요. key로 쓰는 id(87)만 겹치지 않으면 돼요", 3, INK, 28, w=1000))
-W("x_add", o, "두 번째 실제 상황이에요. 새 메뉴 딸기라떼를 더해요. menus.json에 한 줄을 더하되, 앞 줄 끝에 쉼표를 붙이는 걸 잊지 않아요. 쉼표가 빠지면 JSON이 깨져서 앱이 메뉴를 못 읽어요. id는 87에서 key로 쓴 값이라 겹치지 않게 5번을 붙여요. 새로고침하면 카드가 한 장 늘어요. 이번에도 앱 코드는 그대로예요." + SHOT + " 서버 요청 줄은 파이썬 서버(uv run python -m http.server 8000)를 실제로 켜고 찍힌 그대로예요.")
+o.append(caption(ex2.top + ex2.h + 130, "이번에도 앱 코드는 그대로예요. key로 쓰는 id(8강)만 겹치지 않으면 돼요", 3, INK, 28, w=1000))
+W("x_add", o, "두 번째 실제 상황이에요. 새 메뉴 딸기라떼를 더해요. menus.json에 한 줄을 더하되, 앞 줄 끝에 쉼표를 붙이는 걸 잊지 않아요. 쉼표가 빠지면 JSON이 깨져서 앱이 메뉴를 못 읽어요. id는 8강에서 key로 쓴 값이라 겹치지 않게 5번을 붙여요. 새로고침하면 카드가 한 장 늘어요. 이번에도 앱 코드는 그대로예요." + SHOT + " 서버 요청 줄은 파이썬 서버(uv run python -m http.server 8000)를 실제로 켜고 찍힌 그대로예요.")
 
 # x_search: 88's search on fetched menus
-o = [sec("x_search")] + head(P6, "88의 검색도 받아 온 메뉴에서 그대로 돼요")
+o = [sec("x_search")] + head(P6, "9강의 검색도 받아 온 메뉴에서 그대로 돼요")
 bs = Browser(96, 196, 640, "ok_search", h_css=int((960 - 196 - BAR) / (640 / 560)), y0=204)
 o.append(bs.html())
 inp = dom("ok_search")["input"][0]["rect"]
@@ -379,13 +379,13 @@ o.append(spot(2, r1[0], r1[1], r1[2], r2[1] + r2[3] - r1[1], pad=4, dim=0.45))
 o.append(spot_off(3))
 ey = ed("ok", "components/MenuList.tsx", a=9, b=12, top=196, w=1024, fs=26, left=800)
 o.append(ey.html())
-LEG = [("useState<Menu[]>([])", "menus는 서버에서 받은 배열", FILEC), ('useState("")', "keyword는 입력창 글자 (88)", BRW), ("menus.filter", "shown은 거른 배열 (88)", PYC)]
+LEG = [("useState<Menu[]>([])", "menus는 서버에서 받은 배열", FILEC), ('useState("")', "keyword는 입력창 글자 (9강)", BRW), ("menus.filter", "shown은 거른 배열 (9강)", PYC)]
 for k, (nd, t_, c) in enumerate(LEG):
     ii = ey.find(nd)
     o.append(ey.under(3 + k, ii, nd, c, 5))
     o.append(stepbox(800, ey.top + ey.h + 40 + k * 108, 1024, 90, k + 1, t_, c, rise(3 + k), 28))
 o.append(caption(900, "\"라\"를 치면 라떼와 방금 더한 딸기라떼가 남아요. 검색 코드는 한 줄도 안 고쳤어요", 6, INK, 28, x=800, w=1024))
-W("x_search", o, "세 번째 실제 상황이에요. 88에서 만든 검색이 서버에서 받아 온 메뉴에서도 그대로 돼요. 입력창에 라를 치면 라떼와 방금 JSON에 더한 딸기라떼가 남아요. menus가 어디서 왔든 배열이기만 하면 filter로 거를 수 있기 때문이에요. 검색 코드는 한 줄도 고치지 않았어요." + SHOT + " 서버 요청 줄은 파이썬 서버(uv run python -m http.server 8000)를 실제로 켜고 찍힌 그대로예요.")
+W("x_search", o, "세 번째 실제 상황이에요. 9강에서 만든 검색이 서버에서 받아 온 메뉴에서도 그대로 돼요. 입력창에 라를 치면 라떼와 방금 JSON에 더한 딸기라떼가 남아요. menus가 어디서 왔든 배열이기만 하면 filter로 거를 수 있기 때문이에요. 검색 코드는 한 줄도 고치지 않았어요." + SHOT + " 서버 요청 줄은 파이썬 서버(uv run python -m http.server 8000)를 실제로 켜고 찍힌 그대로예요.")
 
 # =====================================================================================================================
 # wrap-up
@@ -421,8 +421,8 @@ for k, (when, what, code_, c) in enumerate(RCP):
                  + p(f"flex:1;font-family:{MONO};font-size:24px;color:{SUB};white-space:pre", light(code_)) + '</div>')
 o.append(f'<div{STAGGER(1, 70)} style="position:absolute;left:96px;top:200px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
 o.append(f'<div{rise(2)} style="position:absolute;left:96px;top:760px;width:1728px;height:160px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:2px solid {LINE};display:flex;flex-direction:row;align-items:center;gap:28px;padding:0 36px">'
-         + p(f"font-size:28px;font-weight:700;color:{RC};white-space:nowrap", "89~92 한 줄로")
-         + p(f"font-size:28px;line-height:1.45;color:{INK}", "함수를 넘겨 부모의 값을 바꾸던 앱이(89), 메뉴를 코드 밖의 서버에서 받아 와요(92). 느릴 때와 꺼졌을 때의 화면은 다음 챕터예요.") + '</div>')
+         + p(f"font-size:28px;font-weight:700;color:{RC};white-space:nowrap", "10~13강 한 줄로")
+         + p(f"font-size:28px;line-height:1.45;color:{INK}", "함수를 넘겨 부모의 값을 바꾸던 앱이(10강), 메뉴를 코드 밖의 서버에서 받아 와요(13강). 느릴 때와 꺼졌을 때의 화면은 다음 챕터예요.") + '</div>')
 W("recap", o, "오늘 배운 것을 언제 쓰는지로 정리해요. 메뉴를 코드 밖으로 빼고 싶으면 폴더에 menus.json을 두고 파이썬 서버로 열어요. 앱에서는 fetch로 주소를 부르고, res.json()으로 읽어요. 둘 다 await로 기다려요. 부르는 일은 useEffect 안에서 처음 한 번만 하고, 받은 값은 setMenus로 state에 담아요. 포트가 달라서 막히면 Vite의 proxy로 풀어요. 다음 챕터에서는 서버가 느리거나 꺼졌을 때 보여 줄 화면을 만들어요.")
 
 o = [sec("cheatsheet", bg="#FFFFFF")] + head("한 장 요약", "서버에서 메뉴를 불러올 때 쓰는 줄")
@@ -481,7 +481,7 @@ for i, (ic, c, h, a_, b_) in enumerate(PARTS):
 t.append(f'<p style="position:absolute;left:96px;top:880px;font-size:30px;color:{SUB}">{page.get("trouble", 0)}–{page.get("cheatsheet", 0)}쪽은 막힐 때, 정리, 한 장 요약이에요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
     f.write("\n".join(t) + "\n<aside>" + e("1파트는 주문 앱과 키오스크의 가격이 어긋나는 장면에서 시작해서, 메뉴를 파이썬 서버의 menus.json으로 빼는 큰 그림을 보고 서버를 켜요. 2파트는 브라우저 없이 node로 fetch와 async await를 먼저 써 봐요. 3파트는 이 모양을 MenuList의 useEffect에 넣어서 앱이 서버에서 메뉴를 받게 해요. 4파트는 포트가 달라서 막히는 CORS를 한 장으로 보고 Vite proxy로 풀어요. 5파트는 자주 나는 오류 다섯 가지를 읽어요. 6파트는 가격 바꾸기, 메뉴 더하기, 검색으로 마무리해요. 로딩 화면과 오류 화면은 다음 챕터예요.") + "</aside>\n</section>\n")
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-09T05:00:00Z"}, "lists": "js", "title": "React 13: 서버에서 메뉴 불러오기", "order": ORDER, "sections": SECTIONS,
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-09T05:00:00Z"}, "lists": "js", "title": "서버에서 데이터 불러오기", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},
         "designSystems": []}

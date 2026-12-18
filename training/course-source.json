@@ -116,6 +116,14 @@
     "117-firebase-intro": "2026-12-17",
     "118-firebase-firestore": "2026-12-17",
     "119-firebase-auth": "2026-12-17",
-    "120-firebase-realtime": "2026-12-17"
+    "120-firebase-realtime": "2026-12-17",
+    "121-team-repo-setup": "2026-12-17",
+    "122-pr-review": "2026-12-17",
+    "123-issue-planning": "2026-12-17",
+    "124-after-pull": "2026-12-17",
+    "125-secrets-sharing": "2026-12-17",
+    "126-undo-after-push": "2026-12-17",
+    "127-history-search": "2026-12-17",
+    "128-mixed-os-team": "2026-12-17"
   }
 }

@@ -1,7 +1,7 @@
 {
  "v": 1,
  "kind": "replay",
- "source": "01 덱의 터미널 화면(bash 5.2, GNU coreutils 9.4에서 실제로 실행해 확인한 출력, 프롬프트는 위치만 남김)",
+ "source": "1강 덱의 터미널 화면(bash 5.2, GNU coreutils 9.4에서 실제로 실행해 확인한 출력, 프롬프트는 위치만 남김)",
  "cells": [
   {
    "id": "why-1",

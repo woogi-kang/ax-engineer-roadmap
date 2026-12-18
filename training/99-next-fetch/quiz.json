@@ -5,7 +5,7 @@
       "questions": [
         {
           "id": "w1",
-          "q": "93의 `MenuList`(`'use client'` + `useEffect` + `fetch(\"http://localhost:8000/api/menus.json\")`)를 Next.js에 그대로 옮겼을 때 막히는 원인은 무엇인가요?",
+          "q": "React 14강의 `MenuList`(`'use client'` + `useEffect` + `fetch(\"http://localhost:8000/api/menus.json\")`)를 Next.js에 그대로 옮겼을 때 막히는 원인은 무엇인가요?",
           "choices": [
             "Next.js에서는 `fetch` 함수를 쓸 수 없어요",
             "파이썬 서버가 JSON을 보내지 못해요",
@@ -59,7 +59,7 @@
         },
         {
           "id": "m3",
-          "q": "`loading.tsx` 없이 `page.tsx`에서 `fetch`를 실행했을 때 왼쪽 아래에 뜨는 `1 Issue` 안내를 없애는 두 가지 길 중 99에서 바로 쓰는 방법은 무엇인가요?",
+          "q": "`loading.tsx` 없이 `page.tsx`에서 `fetch`를 실행했을 때 왼쪽 아래에 뜨는 `1 Issue` 안내를 없애는 두 가지 길 중 6강에서 바로 쓰는 방법은 무엇인가요?",
           "choices": [
             "`app/menu/loading.tsx`를 두어 기다리는 동안 보여 줄 화면을 줘요",
             "`page.tsx`에 `\"use client\"`를 붙여요",
@@ -113,11 +113,11 @@
       ]
     },
     {
-      "part": "92, 93과 비교",
+      "part": "React 13강, 14강과 비교",
       "questions": [
         {
           "id": "c1",
-          "q": "93에서 한 파일에 몰아 적던 `loading` state, `useEffect` 안 `fetch`, `try/catch`와 `error` state는 Next.js에서 어느 세 파일로 나뉘나요?",
+          "q": "React 14강에서 한 파일에 몰아 적던 `loading` state, `useEffect` 안 `fetch`, `try/catch`와 `error` state는 Next.js에서 어느 세 파일로 나뉘나요?",
           "choices": [
             "`layout.tsx`, `globals.css`, `not-found.tsx`",
             "`loading.tsx`, `page.tsx`, `error.tsx`",
@@ -129,7 +129,7 @@
         },
         {
           "id": "c2",
-          "q": "92·93(Vite + React)과 99(Next.js)를 비교했을 때 바르게 짝지어진 것은 무엇인가요?",
+          "q": "React 13강·14강(Vite + React)과 6강(Next.js)을 비교했을 때 바르게 짝지어진 것은 무엇인가요?",
           "choices": [
             "Vite는 서버에서 `fetch`, Next.js는 브라우저에서 `fetch`",
             "둘 다 처음 받은 HTML에 메뉴가 비어 있어요",

@@ -1,31 +1,31 @@
-# 111 · Next.js 18: TanStack Query 2, 쓰기와 서버에서 미리 받기
+# Next.js 18강 · TanStack Query: 변경과 미리 불러오기
 
-> 110에서는 `useQuery`로 주문 목록을 받아 `/orders` "주문 현황"에 보여 줬어요. 이번에는 가게 쪽 `/admin/orders` "주문 관리"에서 "준비 중" 주문을 "완료로 바꾸기" 버튼으로 바꿔요. 바꾸는 일은 `useMutation`이 맡고, 107에서 만든 `PATCH /api/orders/[id]`를 불러요. 바꾼 뒤에는 `invalidateQueries`로 `["orders"]` 키를 쓰는 화면을 다시 받게 해서 `/orders`까지 같이 바뀌어요. 끝에는 서버 컴포넌트에서 주문을 미리 받아(`prefetchQuery`, `dehydrate`, `HydrationBoundary`) 첫 HTML부터 목록이 차 있게 만들고, curl로 HTML 안에 주문이 들어 있는지 직접 확인해요. 106의 `useOptimistic`, 107의 주문 API와 `lib/order-api.ts`, 110의 `Providers`와 `OrderBoard`를 이어서 써요.
+> 17강에서는 `useQuery`로 주문 목록을 받아 `/orders` "주문 현황"에 보여 줬어요. 이번에는 가게 쪽 `/admin/orders` "주문 관리"에서 "준비 중" 주문을 "완료로 바꾸기" 버튼으로 바꿔요. 바꾸는 일은 `useMutation`이 맡고, 14강에서 만든 `PATCH /api/orders/[id]`를 불러요. 바꾼 뒤에는 `invalidateQueries`로 `["orders"]` 키를 쓰는 화면을 다시 받게 해서 `/orders`까지 같이 바뀌어요. 끝에는 서버 컴포넌트에서 주문을 미리 받아(`prefetchQuery`, `dehydrate`, `HydrationBoundary`) 첫 HTML부터 목록이 차 있게 만들고, curl로 HTML 안에 주문이 들어 있는지 직접 확인해요. 13강의 `useOptimistic`, 14강의 주문 API와 `lib/order-api.ts`, 17강의 `Providers`와 `OrderBoard`를 이어서 써요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/111-next-query-mutation/next-query-mutation-slides.html) · [PDF 받기](https://axroadmap.com/decks/111-next-query-mutation/next-query-mutation-slides.pdf) | [110 · Next.js 17: TanStack Query 1, 읽기와 캐시](../110-next-tanstack-query) | [112 · Next.js 19: 미니 프로젝트, 카페 주문 앱](../112-next-cafe-order) |
+| [브라우저로 열기](https://axroadmap.com/decks/111-next-query-mutation/next-query-mutation-slides.html) · [PDF 받기](https://axroadmap.com/decks/111-next-query-mutation/next-query-mutation-slides.pdf) | [Next.js 17강 · TanStack Query: 조회와 캐시](../110-next-tanstack-query) | [Next.js 19강 · 미니 프로젝트: 카페 주문 앱](../112-next-cafe-order) |
 
 <!-- /curriculum:top -->
 
 ## 학습 목표
 
-- `useMutation`의 `mutationFn`에 107의 `PATCH /api/orders/[id]`를 부르는 함수를 넣고, 버튼에서 `mutation.mutate(o.id)`로 부를 수 있어요.
+- `useMutation`의 `mutationFn`에 14강의 `PATCH /api/orders/[id]`를 부르는 함수를 넣고, 버튼에서 `mutation.mutate(o.id)`로 부를 수 있어요.
 - `isPending`과 `variables`를 같이 봐서 누른 줄에만 "바꾸는 중"을 보여 줄 수 있어요.
-- `onSuccess`에서 `queryClient.invalidateQueries({ queryKey: ["orders"] })`를 부르면 같은 키를 쓰는 화면(110의 `/orders`)까지 다시 받는다는 것을 설명할 수 있어요.
-- 106의 `useOptimistic`과 TanStack Query의 `onMutate` 낙관적 업데이트가 어디서 다른지 코드로 비교할 수 있어요.
+- `onSuccess`에서 `queryClient.invalidateQueries({ queryKey: ["orders"] })`를 부르면 같은 키를 쓰는 화면(17강의 `/orders`)까지 다시 받는다는 것을 설명할 수 있어요.
+- 13강의 `useOptimistic`과 TanStack Query의 `onMutate` 낙관적 업데이트가 어디서 다른지 코드로 비교할 수 있어요.
 - 서버 컴포넌트에서 `prefetchQuery`, `dehydrate`, `HydrationBoundary`로 첫 HTML에 주문을 넣고, curl로 있을 때와 없을 때를 비교할 수 있어요.
 - 서버에서는 `fetch("/api/orders")` 대신 `getOrders()`를 바로 부르는 까닭을 알아요.
 - `await connection()`과 `loading.tsx`가 이 화면을 요청 때 만들게 하고 기다리는 글을 먼저 보낸다는 것을 build의 Route 표(◐)로 확인할 수 있어요.
 
 ## 시작하기 전에
 
-- 110이 끝난 `~/next-cafe`(Next.js 16.5.1, React 19.3.1, `@tanstack/react-query` 5.108.7)를 이어서 고쳐요. `app/providers.tsx`가 `QueryClientProvider`(기본 `staleTime` 60초)와 Devtools를 감싸고, `components/OrderBoard.tsx`가 `useQuery({ queryKey: ["orders"], queryFn: fetchOrders, refetchInterval: 5000 })`로 `/orders`를 그려요.
-- 107의 주문 API를 그대로 써요. `GET`과 `POST /api/orders`, `PATCH`와 `DELETE /api/orders/[id]`(zod로 `status` 검사), 주문은 `data/orders.json`에 쌓이고 서버 코드는 `data/orders.ts`의 `getOrders`, `updateOrderStatus`로 읽고 써요.
-- 106의 `SoldOutToggle`(`useOptimistic`과 `useTransition`)을 비교하는 데 다시 봐요. 104의 Server Action, 98의 `'use client'`, 97의 `loading.tsx`, 100의 Cache Components, 103의 `npm run build` Route 표도 배운 것으로 써요.
-- `npm run dev`(`http://localhost:3000`)와 92의 `~/cafe-server` 파이썬 서버(`uv run python -m http.server 8000`, 공지용)를 켜 둬요.
+- 17강이 끝난 `~/next-cafe`(Next.js 16.5.1, React 19.3.1, `@tanstack/react-query` 5.108.7)를 이어서 고쳐요. `app/providers.tsx`가 `QueryClientProvider`(기본 `staleTime` 60초)와 Devtools를 감싸고, `components/OrderBoard.tsx`가 `useQuery({ queryKey: ["orders"], queryFn: fetchOrders, refetchInterval: 5000 })`로 `/orders`를 그려요.
+- 14강의 주문 API를 그대로 써요. `GET`과 `POST /api/orders`, `PATCH`와 `DELETE /api/orders/[id]`(zod로 `status` 검사), 주문은 `data/orders.json`에 쌓이고 서버 코드는 `data/orders.ts`의 `getOrders`, `updateOrderStatus`로 읽고 써요.
+- 13강의 `SoldOutToggle`(`useOptimistic`과 `useTransition`)을 비교하는 데 다시 봐요. 11강의 Server Action, 5강의 `'use client'`, 4강의 `loading.tsx`, 7강의 Cache Components, 10강의 `npm run build` Route 표도 배운 것으로 써요.
+- `npm run dev`(`http://localhost:3000`)와 React 13강의 `~/cafe-server` 파이썬 서버(`uv run python -m http.server 8000`, 공지용)를 켜 둬요.
 - 다루지 않아요: 무한 쿼리(`useInfiniteQuery`), 오프라인에서 쌓아 두기, 여러 mutation의 순서 맞추기, 로그인과 관리 화면 막기.
 
 ## 구성
@@ -37,7 +37,7 @@
 | 2 · 가장 작은 예제 | 6~8 | `useMutation`과 `mutate`, `onSuccess`의 `invalidateQueries` 한 줄, dev 터미널의 PATCH 뒤 GET |
 | 3 · 하나씩 보기 | 9~13 | `mutationFn`과 `patchOrderStatus`, `isPending`과 `variables`로 누른 줄만, 한 번 누르면 일어나는 순서, 같은 키를 쓰는 `/orders`까지 바뀌는 까닭, `onSuccess`가 Promise를 돌려줘야 버튼이 기다리는 까닭(중괄호로 감싼 모양과 실제로 비교) |
 | 4 · 서버에서 미리 받기 | 14~20 | prefetch 없는 HTML의 빈 `<ul>`, `prefetchQuery`와 `dehydrate`와 `HydrationBoundary`, curl로 본 주문 세 줄, `staleTime`이 있으면 브라우저가 또 받지 않는 것, 서버에서는 `getOrders`를 바로, `await connection()`과 Route 표의 ◐, `loading.tsx` 글이 먼저 오는 HTML |
-| 5 · 비교하기 | 21~23 | 106 `useOptimistic`과 `onMutate`(코드만), Server Action과 `useOptimistic`과 `useMutation`, prefetch 있을 때와 없을 때 |
+| 5 · 비교하기 | 21~23 | 13강 `useOptimistic`과 `onMutate`(코드만), Server Action과 `useOptimistic`과 `useMutation`, prefetch 있을 때와 없을 때 |
 | 6 · 오류와 함정 | 24~27 | 서버 prefetch에 `fetchOrders`를 넣어 조용히 빈 목록, prefetch 키와 useQuery 키가 다를 때, `invalidateQueries` 키 오타, `loading.tsx` 없이 `connection()` |
 | 7 · 실제 상황 | 28~30 | 실패하면 안내 한 줄(404와 `isError`), 계산대와 주방 태블릿, `npm start`에서 새 주문이 새로고침마다 들어오는 것 |
 | 정리 | 31~33 | 막혔을 때 보는 표, 이럴 때 이렇게 해요, 한 장 요약 |
@@ -90,10 +90,10 @@ export default async function AdminOrdersPage() {
 
 서버에는 브라우저 주소창이 없어서 `fetch("/api/orders")`의 짧은 주소를 읽지 못해요. 서버 컴포넌트는 이미 서버 안에 있으니 Route Handler를 거치지 않고 `getOrders()`로 파일을 바로 읽어요.
 
-106의 `useOptimistic`과 TanStack Query의 `onMutate`를 나란히 놓으면 이래요. 둘 다 서버 대답 전에 화면을 먼저 바꿔요.
+13강의 `useOptimistic`과 TanStack Query의 `onMutate`를 나란히 놓으면 이래요. 둘 다 서버 대답 전에 화면을 먼저 바꿔요.
 
 ```tsx
-// 106 SoldOutToggle: 실패하면 React가 원래 props로 되돌려요
+// 13강 SoldOutToggle: 실패하면 React가 원래 props로 되돌려요
 const [optimisticSoldOut, setOptimisticSoldOut] = useOptimistic(soldOut);
 startTransition(async () => {
   setOptimisticSoldOut(!optimisticSoldOut);
@@ -118,7 +118,7 @@ useMutation({
 });
 ```
 
-| | 104·105 Server Action + `updateTag` | 106 `useOptimistic` | 111 `useMutation` + `invalidateQueries` |
+| | 11강·12강 Server Action + `updateTag` | 13강 `useOptimistic` | 18강 `useMutation` + `invalidateQueries` |
 | --- | --- | --- | --- |
 | 서버에 보내는 길 | Server Action 함수 | Server Action 함수 | Route Handler(`PATCH /api/orders/1`) |
 | 화면을 새로 맞추는 쪽 | Next가 페이지를 다시 그려요 | Next가 다시 그리고 그 전까지 임시 값 | TanStack Query가 같은 키를 다시 받아요 |
@@ -128,7 +128,7 @@ useMutation({
 
 ## 실습
 
-먼저 주문을 세 개 넣어요. 107의 `POST /api/orders`예요. 라떼는 품절이라 모카와 녹차를 골랐어요.
+먼저 주문을 세 개 넣어요. 14강의 `POST /api/orders`예요. 라떼는 품절이라 모카와 녹차를 골랐어요.
 
 ```bash
 curl -X POST http://localhost:3000/api/orders -H "Content-Type: application/json" -d '{"customer":"하늘","items":[{"menuId":1,"qty":2}]}'
@@ -142,7 +142,7 @@ curl -X POST http://localhost:3000/api/orders -H "Content-Type: application/json
 {"id":3,"customer":"구름","items":[{"menuId":1,"name":"아메리카노","price":4500,"qty":1}],"total":4500,"status":"준비 중","createdAt":"2026-12-15T04:11:00.074Z"}
 ```
 
-`lib/order-api.ts`에 상태를 바꾸는 함수를 더해요. 110의 `fetchOrders`와 같은 모양이고, 107의 PATCH를 불러요.
+`lib/order-api.ts`에 상태를 바꾸는 함수를 더해요. 17강의 `fetchOrders`와 같은 모양이고, 14강의 PATCH를 불러요.
 
 ```ts
 export async function patchOrderStatus(
@@ -250,7 +250,7 @@ npm run build
 ├ ƒ /api/orders/[id]
 ```
 
-◐는 `loading.tsx` 글만 build 때 미리 만들고, 주문 목록은 요청이 올 때 서버에서 만든다는 뜻이에요(103). `npm start`로 띄우고 주문을 하나 더 넣은 뒤 다시 받으면 새 주문이 바로 들어 있어요.
+◐는 `loading.tsx` 글만 build 때 미리 만들고, 주문 목록은 요청이 올 때 서버에서 만든다는 뜻이에요(10강). `npm start`로 띄우고 주문을 하나 더 넣은 뒤 다시 받으면 새 주문이 바로 들어 있어요.
 
 ```
 <span class="flex-1">하늘<!-- --> 님 · <!-- -->9000<!-- -->원<
@@ -271,7 +271,7 @@ npm run build
 | `<HydrationBoundary state={dehydrate(queryClient)}>` | 미리 받은 데이터를 브라우저의 같은 키 칸에 넣어요 |
 | `await connection()` | 이 화면은 요청이 올 때마다 만들어요 |
 | `curl -s http://localhost:3000/admin/orders \| grep -o "완료로 바꾸기" \| wc -l` | 첫 HTML에 주문 줄이 몇 개 들어 있는지 세요 |
-| `curl -X PATCH http://localhost:3000/api/orders/1 -H "Content-Type: application/json" -d '{"status":"완료"}'` | 버튼 없이 상태 바꾸기(107) |
+| `curl -X PATCH http://localhost:3000/api/orders/1 -H "Content-Type: application/json" -d '{"status":"완료"}'` | 버튼 없이 상태 바꾸기(14강) |
 
 ## 문제 해결
 
@@ -283,7 +283,7 @@ npm run build
 | HTML에 `"queryKey":["admin-orders"]`는 있는데 주문 줄은 0개 | prefetch 키와 `useQuery` 키가 달라요 | 두 곳 모두 `["orders"]`로 맞춰요 |
 | `Route "/admin/orders": Next.js encountered uncached data during prerendering.` | `loading.tsx`(Suspense) 없이 `connection()`이나 파일 읽기를 했어요 | `app/admin/orders/loading.tsx`를 둬요 |
 | `{"error":"없는 주문이에요"}` (HTTP 404) | 없는 주문 번호로 PATCH했어요. `mutation.isError`가 true가 돼요 | `mutation.isError`일 때 안내 글을 보여 줘요 |
-| `{"error":"status는 '준비 중'이나 '완료'여야 해요"}` (HTTP 400) | `status`에 다른 글자를 보냈어요(107의 zod 검사) | `"준비 중"`이나 `"완료"`만 보내요 |
+| `{"error":"status는 '준비 중'이나 '완료'여야 해요"}` (HTTP 400) | `status`에 다른 글자를 보냈어요(14강의 zod 검사) | `"준비 중"`이나 `"완료"`만 보내요 |
 | 버튼이 아주 잠깐 "완료로 바꾸기"로 돌아왔다가 "완료"가 됨 | `onSuccess`를 `{ }`로 감싸 `invalidateQueries`의 Promise를 돌려주지 않았어요. `useMutation`이 PATCH만 기다려요 | 중괄호 없이 `onSuccess: () => queryClient.invalidateQueries({ queryKey: ["orders"] })`로 돌려줘요 |
 | 1번을 눌렀는데 세 버튼이 모두 "바꾸는 중" | `isPending`만 봤어요 | `mutation.isPending && mutation.variables === o.id`로 누른 줄만 봐요 |
 
@@ -294,11 +294,11 @@ npm run build
 
 ```
 tools/
-  start/             111 끝 모양 next-cafe (app, components, data, stores, lib)
+  start/             18강 끝 모양 next-cafe (app, components, data, stores, lib)
     components/OrderAdmin.tsx        useQuery + useMutation, onSuccess가 invalidateQueries를 돌려줘요, 누른 줄만 "바꾸는 중"
     app/admin/orders/page.tsx        connection, prefetchQuery(getOrders), dehydrate, HydrationBoundary
     app/admin/orders/loading.tsx     주문을 불러오는 중이에요…
-    lib/order-api.ts                 fetchOrders(110) + patchOrderStatus
+    lib/order-api.ts                 fetchOrders(17강) + patchOrderStatus
     app/admin/page.tsx               "주문 관리로 가기" 링크
   root/              next.config.ts, .env.example, .gitignore
   cafe-server/api/   notice.json
@@ -319,7 +319,7 @@ tools/
 `await connection()`을 빼도 이 코드에서는 build의 Route 표가 똑같이 ◐ /admin/orders였어요. `readFile`이 비동기라서 Next가 그 자리에서 요청 때로 미뤄 주기 때문이에요. dev에서 `loading.tsx`까지 빼면 오류가 가리키는 줄이 `connection()` 줄에서 `data/orders.ts`의 `readFile` 줄로 바뀌어요. 슬라이드에서는 "이 화면은 요청 때마다 만든다고 맨 위에 분명히 적는 줄"로 설명하고, 동기로 끝나는 저장소(예: better-sqlite3)로 바꾸면 build 때 주문이 굳을 수 있다는 공식 문서 설명을 덧붙여요.
 
 ```bash
-# 110이 끝난 ~/next-cafe에 tools/start와 tools/root를 덮어써요 (data/orders.json은 [])
+# 17강이 끝난 ~/next-cafe에 tools/start와 tools/root를 덮어써요 (data/orders.json은 [])
 # 글꼴 서버에 닿지 않으면 NEXT_FONT_GOOGLE_MOCKED_RESPONSES=<챕터 폴더>/tools/fontmock.js 를 앞에 붙여요
 cd ~/next-cafe && npx next dev -p 3111 > /tmp/dev.log 2>&1 &
 # 챕터 폴더에서: 장면별 상태를 만들고, 브라우저 장면을 다시 찍어요 (Playwright의 Chromium)
@@ -339,6 +339,6 @@ cd ~/next-cafe && npx next build && npx next start -p 3111
 
 <!-- curriculum:nav -->
 
-[← 이전: 110 · Next.js 17: TanStack Query 1, 읽기와 캐시](../110-next-tanstack-query) · [커리큘럼](../README.md) · [다음: 112 · Next.js 19: 미니 프로젝트, 카페 주문 앱 →](../112-next-cafe-order)
+[← 이전: Next.js 17강 · TanStack Query: 조회와 캐시](../110-next-tanstack-query) · [커리큘럼](../README.md) · [다음: Next.js 19강 · 미니 프로젝트: 카페 주문 앱 →](../112-next-cafe-order)
 
 <!-- /curriculum:nav -->

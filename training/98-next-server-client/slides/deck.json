@@ -5,7 +5,7 @@
     "at": "2026-12-14T03:00:00Z"
   },
   "lists": "js",
-  "title": "Next.js 5: 서버 컴포넌트와 'use client'",
+  "title": "서버 컴포넌트와 클라이언트 컴포넌트",
   "order": [
     "cover",
     "toc",

@@ -5,7 +5,7 @@
       "questions": [
         {
           "id": "w1",
-          "q": "93의 React 앱에서 기다림과 실패 화면을 만들던 방식과 Next.js 특수 파일 방식의 차이는 무엇인가요?",
+          "q": "React 14강의 React 앱에서 기다림과 실패 화면을 만들던 방식과 Next.js 특수 파일 방식의 차이는 무엇인가요?",
           "choices": [
             "Next.js는 `loading.tsx`, `error.tsx`처럼 파일 이름으로 나눠 맡아 페이지마다 `loading`/`error` state와 `try`/`catch`를 적지 않아요",
             "Next.js에서는 로딩 화면과 오류 화면을 아예 만들지 않아요",
@@ -111,7 +111,7 @@
         },
         {
           "id": "ld3",
-          "q": "93에서 손으로 쓰던 `finally { setLoading(false) }`에 해당하는 일을 `loading.tsx`에서는 누가 언제 하나요?",
+          "q": "React 14강에서 손으로 쓰던 `finally { setLoading(false) }`에 해당하는 일을 `loading.tsx`에서는 누가 언제 하나요?",
           "choices": [
             "개발자가 `loading.tsx` 안에서 직접 꺼요",
             "사용자가 새로고침할 때 꺼져요",

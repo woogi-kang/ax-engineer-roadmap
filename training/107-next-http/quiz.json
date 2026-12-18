@@ -5,7 +5,7 @@
       "questions": [
         {
           "id": "w1",
-          "q": "106까지의 `next-cafe`에서 `POST /api/menus`와 `POST /api/orders`를 각각 보내면 어떤 상태 코드가 오나요?",
+          "q": "13강까지의 `next-cafe`에서 `POST /api/menus`와 `POST /api/orders`를 각각 보내면 어떤 상태 코드가 오나요?",
           "choices": [
             "둘 다 `200 OK`가 와요",
             "`/api/menus`는 `GET`만 있어 `405 Method Not Allowed`, `/api/orders`는 `route.ts`가 없어 `404 Not Found`가 와요",

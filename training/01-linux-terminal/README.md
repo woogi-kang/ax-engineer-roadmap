@@ -1,4 +1,4 @@
-# 01 · 터미널 기초
+# 터미널과 Git 1강 · 터미널 기본 명령어
 
 > 명령을 칠 때마다 폴더 지도가 어떻게 바뀌는지 보며 터미널을 익혀요. 홈 폴더에 `practice` 폴더를 만들고, 그 안에서 파일을 만들고 옮기고 지우는 데까지 이어서 해요.
 
@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/01-linux-terminal/linux-terminal-slides.html) · [PDF 받기](https://axroadmap.com/decks/01-linux-terminal/linux-terminal-slides.pdf) | 없음 | [02 · Git 기본 흐름](../02-git-basics) |
+| [브라우저로 열기](https://axroadmap.com/decks/01-linux-terminal/linux-terminal-slides.html) · [PDF 받기](https://axroadmap.com/decks/01-linux-terminal/linux-terminal-slides.pdf) | 없음 | [터미널과 Git 2강 · Git 시작하기](../02-git-basics) |
 
 <!-- /curriculum:top -->
 
@@ -199,6 +199,6 @@ node ../tools/export.js slides linux-terminal-slides.pdf
 
 <!-- curriculum:nav -->
 
-[커리큘럼](../README.md) · [다음: 02 · Git 기본 흐름 →](../02-git-basics)
+[커리큘럼](../README.md) · [다음: 터미널과 Git 2강 · Git 시작하기 →](../02-git-basics)
 
 <!-- /curriculum:nav -->

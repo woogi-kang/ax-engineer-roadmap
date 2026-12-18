@@ -291,7 +291,7 @@ def sample(name):
 
 def PyEd(left, top, w, lines, **kw):
     kw.setdefault("fname", "basics.ipynb")
-    kw.setdefault("folder", "파이썬 · 18")
+    kw.setdefault("folder", "파이썬 프로그래밍 7강")
     return Ed(left, top, w, lines, syn=pysyn, icon="Py", icolor="#5E9FD8", **kw)
 
 
@@ -440,8 +440,8 @@ def headline(spans, fs):
 # cover
 # ======================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#F2C94C;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 68</p>',
-       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;padding-bottom:14px;color:#F6F5F1">반복문으로<br>같은 일 여러 번 하기</h1>',
+       '<p style="font-size:28px;font-weight:700;color:#F2C94C;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 자바스크립트 3강</p>',
+       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;padding-bottom:14px;color:#F6F5F1">반복문</h1>',
        '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">for, while, break, continue<br>파이썬에서 배운 반복을 JS로 옮겨요</p>']
 # a loop drawn as four stations on a ring
 CX, CY, R = 1490, 540, 230
@@ -453,13 +453,13 @@ for k, part in enumerate(["start", "cond", "body", "upd"]):
                + p(f"font-size:34px;font-weight:900;color:#FFFFFF;background:{PC[part]}", PK[part]) + '</div>')
 cov.append(p(f"position:absolute;left:{CX - 140}px;top:{CY - 30}px;width:280px;text-align:center;font-family:{MONO};font-size:44px;font-weight:700;color:#F2C94C", "i++", rise(6)))
 cov.append(shine(7, "cov-h1"))
-W("cover", cov, "반복문은 같은 일을 정한 횟수만큼, 또는 조건이 맞는 동안 되풀이해요. 18에서 파이썬의 for, range, while, break, continue를 배웠어요. 오늘은 같은 반복을 자바스크립트로 옮겨요. 반복은 시작, 조건, 실행, 바꾸기 네 단계가 도는 고리예요. 오늘 모든 장에서 이 네 단계를 같은 색으로 칠해요.")
+W("cover", cov, "반복문은 같은 일을 정한 횟수만큼, 또는 조건이 맞는 동안 되풀이해요. 파이썬 프로그래밍 7강에서 for, range, while, break, continue를 배웠어요. 오늘은 같은 반복을 자바스크립트로 옮겨요. 반복은 시작, 조건, 실행, 바꾸기 네 단계가 도는 고리예요. 오늘 모든 장에서 이 네 단계를 같은 색으로 칠해요.")
 ORDER.append("toc")
 
 # ======================================================================
 # setup
 # ======================================================================
-o = [sec("setup")] + head("들어가기", "66에서 만든 js-basics 폴더의 main.js를 node로 실행해요", WEB)
+o = [sec("setup")] + head("들어가기", "1강에서 만든 js-basics 폴더의 main.js를 node로 실행해요", WEB)
 TREE = [("js-basics/", INK, 0, True, None), ("main.js", JSC, 1, False, "오늘 고칠 파일")]
 for i, (n_, c_, d, folder, t_) in enumerate(TREE):
     y = 250 + i * 90
@@ -469,14 +469,14 @@ for i, (n_, c_, d, folder, t_) in enumerate(TREE):
         o.append(tag(96 + d * 56 + tw(s_, 36) + 30, y + 36, t_, c_, 1, 28))
 tv = Con(96, 470, 800, [dict(kind="log", text=NODEV, order=1)], fs=32, rh=58, cmd="node -v", tid="con-v")
 o.append(tv.html())
-o.append(tag(96, int(tv.top + tv.h + 46), "66에서 설치한 Node.js 버전이 나오면 준비 끝이에요", GRAY, 1, 28, lead=False))
+o.append(tag(96, int(tv.top + tv.h + 46), "1강에서 설치한 Node.js 버전이 나오면 준비 끝이에요", GRAY, 1, 28, lead=False))
 STEPS = [("VS Code에서 js-basics 폴더 열기", "File > Open Folder"), ("터미널 열기", "Terminal > New Terminal (Windows Ctrl+`, Mac control+`)"), ("node main.js 치기", "결과가 그 아래에 바로 찍혀요"), ("main.js를 고치면 저장하고 다시 실행", "↑ 키로 방금 친 명령을 다시 불러요")]
 for i, (t_, s2) in enumerate(STEPS):
     y = 240 + i * 160
     o.append(f'<div{rise(2 + i)} style="position:absolute;left:1000px;top:{y}px;width:824px;display:flex;flex-direction:row;align-items:center;gap:26px">'
              + num(i + 1, JSC, 40) + '<div style="display:flex;flex-direction:column;gap:4px">' + p(f"font-size:32px;font-weight:700;color:{INK}", e(t_)) + p(f"font-family:{SANS if re.search('[가-힣]', s2) else MONO};font-size:{24 if re.search('[가-힣]', s2) else 22}px;color:{GRAY}", e(s2)) + '</div></div>')
 o.append(caption("출력은 모두 VS Code 터미널에서 봐요. 저장만 해서는 다시 실행되지 않아요.", 940, 6))
-W("setup", o, "66에서 만든 js-basics 폴더의 main.js 하나로 실습해요. VS Code에서 폴더를 열고 Terminal 메뉴의 New Terminal로 터미널을 열어요. 단축키는 Windows Ctrl+백틱, Mac control+백틱이에요. node -v를 쳐서 버전이 나오면 준비가 끝났어요. 오늘은 예제마다 main.js의 내용을 바꿔 쓰고 저장한 뒤 node main.js를 쳐요. 저장만 해서는 다시 실행되지 않으니 꼭 다시 쳐요. 위쪽 화살표 키를 누르면 방금 친 명령이 다시 나와요. console.log가 찍은 값은 그 터미널에 나와요. 버전 출력은 이 자료를 만든 Node.js 22의 실제 결과예요.")
+W("setup", o, "1강에서 만든 js-basics 폴더의 main.js 하나로 실습해요. VS Code에서 폴더를 열고 Terminal 메뉴의 New Terminal로 터미널을 열어요. 단축키는 Windows Ctrl+백틱, Mac control+백틱이에요. node -v를 쳐서 버전이 나오면 준비가 끝났어요. 오늘은 예제마다 main.js의 내용을 바꿔 쓰고 저장한 뒤 node main.js를 쳐요. 저장만 해서는 다시 실행되지 않으니 꼭 다시 쳐요. 위쪽 화살표 키를 누르면 방금 친 명령이 다시 나와요. console.log가 찍은 값은 그 터미널에 나와요. 버전 출력은 이 자료를 만든 Node.js 22의 실제 결과예요.")
 
 # ======================================================================
 # part 1: why, big picture, smallest, order
@@ -492,9 +492,9 @@ o.append(tag(96, int(ed.top + ed.h + 64), "숫자만 다르고 나머지는 같�
 o.append(tag(96, int(ed.top + ed.h + 140), "손님이 100명이면 100줄을 써야 해요", RED, 2, 34, lead=False))
 pe_ = PyEd(1010, int(con.top + con.h + 46), 814, ["for i in range(1, 6):", '    print(f"{i}번 손님")'], fs=30, attrs=rise(3))
 o.append(pe_.html())
-o.append(tag(1010, int(pe_.top + pe_.h + 44), "18에서는 for와 range로 두 줄에 썼어요", BL, 3, 28, lead=False))
+o.append(tag(1010, int(pe_.top + pe_.h + 44), "파이썬 프로그래밍 7강에서는 for와 range로 두 줄에 썼어요", BL, 3, 28, lead=False))
 o.append(caption("같은 일을 되풀이하는 문법이 반복문이에요. JS에서는 어떻게 쓰는지 봐요.", 940, 4))
-W("why", o, "같은 줄을 손으로 여러 번 쓰는 대신 반복문으로 되풀이해요. 왼쪽 main.js는 손님 번호를 다섯 줄로 찍어요. 숫자만 다르고 나머지는 똑같아요. 손님이 100명이면 100줄을 쓰고, 문구를 바꾸려면 100줄을 다 고쳐야 해요. 18에서는 파이썬의 for와 range로 두 줄에 썼어요. 오늘은 같은 일을 자바스크립트의 for로 써요." + REAL)
+W("why", o, "같은 줄을 손으로 여러 번 쓰는 대신 반복문으로 되풀이해요. 왼쪽 main.js는 손님 번호를 다섯 줄로 찍어요. 숫자만 다르고 나머지는 똑같아요. 손님이 100명이면 100줄을 쓰고, 문구를 바꾸려면 100줄을 다 고쳐야 해요. 파이썬 프로그래밍 7강에서는 for와 range로 두 줄에 썼어요. 오늘은 같은 일을 자바스크립트의 for로 써요." + REAL)
 
 # big picture
 o = [sec("big")] + head(EB1, "반복은 시작, 조건, 실행, 바꾸기 네 단계가 도는 고리예요")
@@ -536,7 +536,7 @@ o.append(tag(96, int(ed.top + ed.h + 150), "중괄호 안: 한 바퀴마다 실�
 o.append(lspot_off(3))
 o.append(tag(96, int(ed.top + ed.h + 230), "100명이면 5를 100으로만 바꿔요", BL, 3, 32, lead=False))
 o.append(caption("for 머리가 몇 번 돌지 정하고, 중괄호 안이 그만큼 실행돼요.", 940, 3))
-W("smallest", o, "for 머리가 몇 번 돌지 정하고, 중괄호 안이 그만큼 실행돼요. 첫 줄은 i를 1에서 시작해 5 이하인 동안 1씩 늘리라는 뜻이에요. 중괄호 안의 console.log가 한 바퀴마다 실행돼서 1번 손님부터 5번 손님까지 다섯 줄이 찍혀요. 백틱 안의 i 자리에는 그때의 i 값이 들어가요. 템플릿 문자열은 66에서 배웠어요. 손님이 100명이면 5를 100으로만 바꾸면 돼요." + REAL + PRET)
+W("smallest", o, "for 머리가 몇 번 돌지 정하고, 중괄호 안이 그만큼 실행돼요. 첫 줄은 i를 1에서 시작해 5 이하인 동안 1씩 늘리라는 뜻이에요. 중괄호 안의 console.log가 한 바퀴마다 실행돼서 1번 손님부터 5번 손님까지 다섯 줄이 찍혀요. 백틱 안의 i 자리에는 그때의 i 값이 들어가요. 템플릿 문자열은 1강에서 배웠어요. 손님이 100명이면 5를 100으로만 바꾸면 돼요." + REAL + PRET)
 
 # order of the head
 o = [sec("order")] + head(EB1, "for는 시작을 한 번 하고, 조건, 실행, 바꾸기를 돌아요")
@@ -569,7 +569,7 @@ for k, (n_, t_) in enumerate(STEPS):
     o.append(p(f"position:absolute;left:96px;top:{int(ed.top + ed.h + 50) + k * 70}px;font-family:{MONO};font-size:28px;font-weight:700;line-height:1.5;color:{SUB};white-space:nowrap",
                f'<span style="color:{JSC}">{n_}바퀴</span>&#160;&#160;' + e(t_).replace("true", f'<span style="color:{GR}">true</span>').replace("false", f'<span style="color:{RED}">false</span>'), rise([2, 3, 4, 5][k])))
 o.append(caption("조건은 실행보다 먼저 물어요. i가 3이 되면 실행하지 않고 끝나요.", 962, 6))
-W("order", o, "for는 시작을 처음 한 번만 하고, 그다음부터는 조건, 실행, 바꾸기를 돌아요. i를 0으로 만들고 0 < 3을 물어요. true라서 0을 찍어요. 한 바퀴가 끝나면 i++로 1이 되고 다시 조건을 물어요. 이렇게 0, 1, 2를 찍어요. i가 3이 되면 3 < 3이 false라서 중괄호 안을 실행하지 않고 반복 밖의 끝을 찍어요. i++는 67에서 배운 1 더하기예요. 중괄호 안은 세 번, 조건은 네 번 물었어요." + REAL)
+W("order", o, "for는 시작을 처음 한 번만 하고, 그다음부터는 조건, 실행, 바꾸기를 돌아요. i를 0으로 만들고 0 < 3을 물어요. true라서 0을 찍어요. 한 바퀴가 끝나면 i++로 1이 되고 다시 조건을 물어요. 이렇게 0, 1, 2를 찍어요. i가 3이 되면 3 < 3이 false라서 중괄호 안을 실행하지 않고 반복 밖의 끝을 찍어요. i++는 2강에서 배운 1 더하기예요. 중괄호 안은 세 번, 조건은 네 번 물었어요." + REAL)
 
 # ======================================================================
 # part 2: for in detail
@@ -594,14 +594,14 @@ for part, x, w_, k_, d_, od in LBL:
     o.append(p(f"position:absolute;left:{cx - 200:.0f}px;top:{Y0 - 180}px;width:400px;text-align:center;font-size:36px;font-weight:900;color:{PC[part]}", k_ + f'<br><span style="font-size:28px;font-weight:700;color:{SUB}">{e(d_)}</span>', fade(od)))
 o.append(tag(X0 + tw("  console.log(i);", fs) + 60, Y0 + LH3 * 1.5, "중괄호 안이 반복할 부분이에요", GR, 4, 32, lead=True))
 o.append(tag(X0 + tw("}", fs) + 80, Y0 + LH3 * 2.5, "칸 사이는 세미콜론이에요", RED, 5, 32, lead=False))
-o.append(caption("let i는 for 안에서만 쓰는 이름이에요. 반복 밖에서 쓰면 어떻게 되는지는 69에서 봐요.", 940, 6))
-W("head3", o, "for 머리는 세미콜론 두 개로 시작, 조건, 바꾸기 세 칸을 나눠요. 첫 칸 let i = 0은 처음 한 번만 실행해요. 둘째 칸 i < 5는 한 바퀴를 돌기 전마다 물어요. 셋째 칸 i++는 중괄호 안을 다 실행한 뒤마다 실행해요. 칸 사이는 세미콜론이에요. 파이썬 range처럼 쉼표를 쓰면 오류가 나요. 그 오류는 5파트에서 봐요. 머리에서 만든 i는 반복 안에서 쓰는 이름이에요. 반복 밖에서 i를 쓰면 어떻게 되는지는 69 함수 챕터에서 다뤄요.")
+o.append(caption("let i는 for 안에서만 쓰는 이름이에요. 반복 밖에서 쓰면 어떻게 되는지는 4강에서 봐요.", 940, 6))
+W("head3", o, "for 머리는 세미콜론 두 개로 시작, 조건, 바꾸기 세 칸을 나눠요. 첫 칸 let i = 0은 처음 한 번만 실행해요. 둘째 칸 i < 5는 한 바퀴를 돌기 전마다 물어요. 셋째 칸 i++는 중괄호 안을 다 실행한 뒤마다 실행해요. 칸 사이는 세미콜론이에요. 파이썬 range처럼 쉼표를 쓰면 오류가 나요. 그 오류는 5파트에서 봐요. 머리에서 만든 i는 반복 안에서 쓰는 이름이에요. 반복 밖에서 i를 쓰면 어떻게 되는지는 4강 함수 강의에서 다뤄요.")
 
 # range table
-o = [sec("range")] + head(EB2, "18의 range를 for 머리로 바꿔 적어요")
+o = [sec("range")] + head(EB2, "파이썬 프로그래밍 7강의 range를 for 머리로 바꿔 적어요")
 RG = [("range(5)", ("let i = 0", "i < 5", "i++"), "range1", PYOUT[0], "0부터, 5는 빠져요"), ("range(1, 6)", ("let i = 1", "i <= 5", "i++"), "range2", PYOUT[1], "끝까지 넣으려면 <="),
       ("range(0, 10, 2)", ("let i = 0", "i < 10", "i += 2"), "range3", PYOUT[2], "2씩 뛰기"), ("range(5, 0, -1)", ("let i = 5", "i > 0", "i--"), "range4", PYOUT[3], "거꾸로 세기")]
-for j, h_ in enumerate(["파이썬 · 18", "자바스크립트 for 머리", "터미널에 찍힌 값"]):
+for j, h_ in enumerate(["파이썬 프로그래밍 7강", "자바스크립트 for 머리", "터미널에 찍힌 값"]):
     o.append(p(f"position:absolute;left:{[96, 560, 1390][j]}px;top:212px;font-size:28px;font-weight:700;color:{GRAY}", h_))
 for k, (py, (a, b, c), nm, pyo, why_) in enumerate(RG):
     y = 270 + k * 168
@@ -616,7 +616,7 @@ for k, (py, (a, b, c), nm, pyo, why_) in enumerate(RG):
     o.append(p(f"position:absolute;left:1390px;top:{y + 84}px;font-size:24px;font-weight:700;color:{OR}", e(why_), at))
 o.append(underline(5, 560 + round(tw("for (let i = 1; i ", 32)) + 16, 560 + round(tw("for (let i = 1; i <=", 32)) + 16, 270 + 168 + 86, RED, 5))
 o.append(caption("range는 끝 숫자가 빠지지만, for는 조건에 적은 대로 돌아요.", 962, 5))
-W("range", o, "18의 range를 for 머리로 바꿔 적으면 시작, 조건, 바꾸기가 보여요. range(5)는 0부터 4까지라서 i < 5예요. range(1, 6)은 1부터 5까지예요. 끝 숫자 6이 빠지는 대신, for에서는 i <= 5처럼 끝까지 넣는다고 적을 수 있어요. 2씩 뛰려면 바꾸기 칸에 i += 2를, 거꾸로 세려면 시작을 크게 두고 i--를 적어요. 터미널에는 한 줄에 하나씩 찍힌 값을 옆으로 모아 적었어요." + REAL + PYREAL)
+W("range", o, "파이썬 프로그래밍 7강의 range를 for 머리로 바꿔 적으면 시작, 조건, 바꾸기가 보여요. range(5)는 0부터 4까지라서 i < 5예요. range(1, 6)은 1부터 5까지예요. 끝 숫자 6이 빠지는 대신, for에서는 i <= 5처럼 끝까지 넣는다고 적을 수 있어요. 2씩 뛰려면 바꾸기 칸에 i += 2를, 거꾸로 세려면 시작을 크게 두고 i--를 적어요. 터미널에는 한 줄에 하나씩 찍힌 값을 옆으로 모아 적었어요." + REAL + PYREAL)
 
 # braces
 o = [sec("braces")] + head(EB2, "반복할 범위는 들여쓰기가 아니라 중괄호가 정해요")
@@ -648,7 +648,7 @@ o.append(ed.html())
 o.append(lspot(1, 96, 200, 940, ed.h, ed.ly(0), 32 * 1.5, ED_BG, BL))
 o.append(tag(96, int(ed.top + ed.h + 50), "let total = 0은 반복 밖, 맨 앞에", BL, 1, 30, lead=False))
 o.append(lspot(2, 96, 200, 940, ed.h, ed.ly(2), 32 * 1.5, ED_BG, GR))
-o.append(tag(96, int(ed.top + ed.h + 114), "total += i: 한 바퀴마다 i를 더해요 (67)", GR, 2, 30, lead=False))
+o.append(tag(96, int(ed.top + ed.h + 114), "total += i: 한 바퀴마다 i를 더해요 (2강)", GR, 2, 30, lead=False))
 o.append(lspot_off(3))
 TT = [(i, i * (i + 1) // 2) for i in range(1, 11)]
 o.append(p(f"position:absolute;left:1060px;top:206px;font-size:28px;font-weight:700;color:{GRAY}", "i"))
@@ -659,8 +659,8 @@ o.append(f'<div{STAGGER(2, 90)} style="position:absolute;left:1060px;top:250px;w
                    + p(f"font-family:{MONO};font-size:30px;font-weight:700;color:{GR}", str(t)) + '</div>' for i, t in TT) + '</div>')
 con = Con(96, 760, 900, [dict(r, order=3, html=f'1부터 10까지 더하면 <span{COUNT(3, 1200)}>55</span>') for r in crows("sum")], fs=30, tid="con-sum")
 o.append(con.html())
-o.append(caption("밖에서 만든 total에 반복 안에서 쌓아요. 18의 파이썬과 같은 모양이에요.", 962, 4))
-W("sum", o, "합계는 반복 앞에서 total을 0으로 만들고, 반복 안에서 한 바퀴마다 더해요. let total = 0은 for보다 위에 있어서 반복이 끝난 뒤에도 쓸 수 있어요. 오른쪽 표처럼 1, 3, 6, 10으로 늘다가 i가 10일 때 55가 돼요. 마지막 줄은 반복이 다 끝난 뒤 한 번만 실행돼서 55를 찍어요. 18에서 파이썬으로 합계를 쌓은 모양과 같아요. total += i는 67에서 배운 복합 대입이에요." + REAL)
+o.append(caption("밖에서 만든 total에 반복 안에서 쌓아요. 파이썬 프로그래밍 7강과 같은 모양이에요.", 962, 4))
+W("sum", o, "합계는 반복 앞에서 total을 0으로 만들고, 반복 안에서 한 바퀴마다 더해요. let total = 0은 for보다 위에 있어서 반복이 끝난 뒤에도 쓸 수 있어요. 오른쪽 표처럼 1, 3, 6, 10으로 늘다가 i가 10일 때 55가 돼요. 마지막 줄은 반복이 다 끝난 뒤 한 번만 실행돼서 55를 찍어요. 파이썬 프로그래밍 7강에서 파이썬으로 합계를 쌓은 모양과 같아요. total += i는 2강에서 배운 복합 대입이에요." + REAL)
 
 # count with if
 o = [sec("count")] + head(EB2, "반복 안에 if를 넣으면 맞는 것만 셀 수 있어요")
@@ -668,7 +668,7 @@ L = sample("count")
 ed = Ed(96, 200, 860, L, fs=34, tid="ed-count")
 o.append(ed.html())
 o.append(box(1, *[round(v) for v in ed.seg(2, "  if (", "n % 3 === 0")], OR, 5, 8))
-o.append(tag(96, int(ed.top + ed.h + 60), "n % 3 === 0: 3으로 나눈 나머지가 0 (67)", OR, 1, 30, lead=False))
+o.append(tag(96, int(ed.top + ed.h + 60), "n % 3 === 0: 3으로 나눈 나머지가 0 (2강)", OR, 1, 30, lead=False))
 o.append(tag(96, int(ed.top + ed.h + 130), "맞을 때만 count++가 실행돼요", GR, 2, 30, lead=False))
 G0x, G0y, cw_, ch_ = 1060, 210, 124, 100
 cells = []
@@ -684,13 +684,13 @@ o.append(f'<div style="position:absolute;left:{G0x}px;top:{G0y}px;width:{6 * cw_
 con = Con(1060, 740, 730, [dict(r, order=3, html=f'3의 배수는 <span{COUNT(3, 1000)}>10</span>개') for r in crows("count")], fs=30, tid="con-count")
 o.append(con.html())
 o.append(caption("for는 1부터 30까지 다 돌고, if가 그중에서 고른 것만 세요.", 962, 4))
-W("count", o, "반복 안에 if를 넣으면 조건에 맞는 것만 골라서 셀 수 있어요. for는 n을 1부터 30까지 30번 돌아요. 한 바퀴마다 if가 n을 3으로 나눈 나머지가 0인지 물어요. 맞을 때만 count++가 실행돼요. 오른쪽 그림에서 초록 칸이 count가 1씩 늘어난 자리예요. 다 돌고 나면 count는 10이에요. 나머지 연산자 %와 ===는 67에서 배웠어요." + REAL)
+W("count", o, "반복 안에 if를 넣으면 조건에 맞는 것만 골라서 셀 수 있어요. for는 n을 1부터 30까지 30번 돌아요. 한 바퀴마다 if가 n을 3으로 나눈 나머지가 0인지 물어요. 맞을 때만 count++가 실행돼요. 오른쪽 그림에서 초록 칸이 count가 1씩 늘어난 자리예요. 다 돌고 나면 count는 10이에요. 나머지 연산자 %와 ===는 2강에서 배웠어요." + REAL)
 
 # ======================================================================
 # part 3: while
 # ======================================================================
 EB3 = "3 · while과 무한 반복"
-o = [sec("while")] + head(EB3, "while은 18의 파이썬 while과 거의 같아요")
+o = [sec("while")] + head(EB3, "while은 파이썬 프로그래밍 7강의 while과 거의 같아요")
 PY = ["count = 1", "while count <= 3:", '    print(f"{count}번째")', "    count += 1", 'print("끝, count는", count)']
 JL = sample("while-basic")
 je = Ed(1000, 200, 824, JL, fs=30, tid="ed-wh")
@@ -711,7 +711,7 @@ o.append(tint(2, *je.band(2), GR, 0.25))
 o.append(tag(round(je.cx(1, "while (count <= 3) {") + 20), je.cy(1), "괄호 ( )와 중괄호 { }", LOR_, 4, 26))
 o.append(tag(round(pe.cx(1, "while count <= 3:") + 20), pe.cy(1), "콜론과 들여쓰기", LBL_, 4, 26))
 o.append(caption("시작, 조건, 바꾸기가 둘 다 있어요. 조건은 괄호로 감싸고 범위는 { }로 정해요.", 962, 4))
-W("while", o, "while은 18에서 배운 파이썬 while과 거의 같아요. 왼쪽 파이썬과 오른쪽 자바스크립트는 같은 일을 해요. 시작 count = 1, 조건 count <= 3, 바꾸기 count에 1 더하기가 둘 다 있어요. 다른 점은 두 가지예요. 조건을 소괄호로 감싸고, 반복할 범위를 콜론과 들여쓰기 대신 중괄호로 정해요. 1 더하기는 67에서 배운 count++로 써요. for는 셋을 머리 한 줄에 모았고, while은 셋을 따로 적어요." + REAL + PYREAL)
+W("while", o, "while은 파이썬 프로그래밍 7강에서 배운 while과 거의 같아요. 왼쪽 파이썬과 오른쪽 자바스크립트는 같은 일을 해요. 시작 count = 1, 조건 count <= 3, 바꾸기 count에 1 더하기가 둘 다 있어요. 다른 점은 두 가지예요. 조건을 소괄호로 감싸고, 반복할 범위를 콜론과 들여쓰기 대신 중괄호로 정해요. 1 더하기는 2강에서 배운 count++로 써요. for는 셋을 머리 한 줄에 모았고, while은 셋을 따로 적어요." + REAL + PYREAL)
 
 # money: unknown number of turns
 o = [sec("money")] + head(EB3, "몇 번 돌지 모를 때 while을 써요")
@@ -732,7 +732,7 @@ con = Con(1060, 640, 764, [dict(r, order=4) for r in crows("while-money")], fs=3
 o.append(con.html())
 o.append(note(96, int(ed.top + ed.h + 40), 900, "1만 원으로 4500원짜리를 몇 잔 살 수 있는지 미리 알 수 없어요. \"4500원 이상 남아 있는 동안\"은 적을 수 있어요.", SUB, 28, fade(1)))
 o.append(caption("횟수가 정해져 있으면 for, \"~인 동안\"만 알면 while이에요.", 962, 5))
-W("money", o, "몇 번 돌지 미리 모를 때는 while을 써요. 1만 원으로 4500원짜리 커피를 몇 잔 살 수 있는지 처음에는 몰라요. 대신 4500원 이상 남아 있는 동안 산다는 조건은 적을 수 있어요. 오른쪽 표처럼 10000일 때와 5500일 때는 true라서 사고, 1000이 되면 false라서 멈춰요. 그래서 두 잔, 남은 돈 1000원이에요. 18에서 파이썬으로 푼 문제를 그대로 옮겼어요." + REAL)
+W("money", o, "몇 번 돌지 미리 모를 때는 while을 써요. 1만 원으로 4500원짜리 커피를 몇 잔 살 수 있는지 처음에는 몰라요. 대신 4500원 이상 남아 있는 동안 산다는 조건은 적을 수 있어요. 오른쪽 표처럼 10000일 때와 5500일 때는 true라서 사고, 1000이 되면 false라서 멈춰요. 그래서 두 잔, 남은 돈 1000원이에요. 파이썬 프로그래밍 7강에서 파이썬으로 푼 문제를 그대로 옮겼어요." + REAL)
 
 # zero turns and do...while
 o = [sec("dowhile")] + head(EB3, "while은 먼저 묻고, do...while은 먼저 한 번 해요")
@@ -775,7 +775,7 @@ def keycap(x, y, t, w):
 o.append(f'<div id="keys" {SLIDE(3, 0, 30)} style="position:absolute;left:96px;top:{ky}px;width:800px;height:82px">' + keycap(0, 0, "Ctrl", 140) + p(f"position:absolute;left:158px;top:14px;font-size:36px;font-weight:700;color:{GRAY}", "+") + keycap(200, 0, "C", 90)
          + p(f"position:absolute;left:330px;top:2px;width:470px;font-size:28px;font-weight:700;line-height:1.4;color:{RED};word-break:keep-all", "터미널을 누르고 Ctrl+C<br>Mac도 control+C예요") + '</div>')
 o.append(caption("그냥 두면 줄이 끝없이 쌓여요. 터미널에서 Ctrl+C로 멈춰요.", 962, 4))
-W("infinite", o, "반복 안에서 조건의 값을 바꾸지 않으면 반복이 끝나지 않아요. 앞에서 본 while에서 count++ 줄을 빼먹었어요. count가 계속 1이라 1 <= 3이 늘 true예요. 이걸 무한 반복이라고 해요. 터미널에 1번째가 끝없이 찍혀요. 실제로 3초 동안 " + f"{n_inf:,}" + "줄이 찍혔어요. 멈추려면 터미널을 한 번 누르고 Ctrl+C를 눌러요. Mac도 Command가 아니라 control+C예요. 터미널에 ^C가 찍히고 프롬프트 $가 다시 나오면 멈춘 거예요. 18에서 노트북의 반복을 Ctrl+C로 멈춘 것과 같아요. 가운데 줄은 줄여서 보여 줬어요." + REAL)
+W("infinite", o, "반복 안에서 조건의 값을 바꾸지 않으면 반복이 끝나지 않아요. 앞에서 본 while에서 count++ 줄을 빼먹었어요. count가 계속 1이라 1 <= 3이 늘 true예요. 이걸 무한 반복이라고 해요. 터미널에 1번째가 끝없이 찍혀요. 실제로 3초 동안 " + f"{n_inf:,}" + "줄이 찍혔어요. 멈추려면 터미널을 한 번 누르고 Ctrl+C를 눌러요. Mac도 Command가 아니라 control+C예요. 터미널에 ^C가 찍히고 프롬프트 $가 다시 나오면 멈춘 거예요. 파이썬 프로그래밍 7강에서 노트북의 반복을 Ctrl+C로 멈춘 것과 같아요. 가운데 줄은 줄여서 보여 줬어요." + REAL)
 
 # how to stop
 o = [sec("stop")] + head(EB3, "Ctrl+C로 멈추고, 고쳐서 저장한 뒤 다시 실행해요")
@@ -786,12 +786,12 @@ for i, (t_, s_, c_) in enumerate(ST):
              + num(i + 1, c_, 52) + '<div style="display:flex;flex-direction:column;gap:6px">' + p(f"font-size:38px;font-weight:700;color:{INK};word-break:keep-all", e(t_))
              + p(f"font-family:{MONO};font-size:28px;color:{c_}", e(s_)) + '</div></div>')
 o.append(f'<div{rise(4)} style="position:absolute;left:1180px;top:230px;width:644px;border-radius:20px;background:#FFFFFF;border:2px solid {LINE};padding:36px 40px;box-sizing:border-box">'
-         + p(f"font-size:30px;font-weight:700;color:{GRAY}", "18의 파이썬과 같아요")
-         + f'<div style="margin-top:30px;display:flex;flex-direction:row;align-items:center;gap:20px">' + p(f"width:64px;height:64px;flex:none;border-radius:12px;background:#ECEDEF;font-size:34px;line-height:64px;text-align:center;color:{INK}", "■") + p(f"font-size:30px;line-height:1.4;color:{INK};word-break:keep-all", "18: ■ 버튼이나 Ctrl+C로 멈췄어요") + '</div>'
+         + p(f"font-size:30px;font-weight:700;color:{GRAY}", "파이썬 프로그래밍 7강과 같아요")
+         + f'<div style="margin-top:30px;display:flex;flex-direction:row;align-items:center;gap:20px">' + p(f"width:64px;height:64px;flex:none;border-radius:12px;background:#ECEDEF;font-size:34px;line-height:64px;text-align:center;color:{INK}", "■") + p(f"font-size:30px;line-height:1.4;color:{INK};word-break:keep-all", "파이썬 프로그래밍 7강: ■ 버튼이나 Ctrl+C로 멈췄어요") + '</div>'
          + f'<div style="margin-top:30px;display:flex;flex-direction:row;align-items:center;gap:20px">' + p(f"width:64px;height:64px;flex:none;border-radius:12px;background:{TM_BG};font-family:{MONO};font-size:28px;line-height:64px;text-align:center;color:{TM_FG}", "^C") + p(f"font-size:30px;line-height:1.4;color:{INK};word-break:keep-all", "터미널에 ^C가 찍히고 $가 다시 나오면 멈춘 거예요") + '</div>'
          + p(f"margin-top:36px;font-size:28px;line-height:1.5;color:{RED};font-weight:700;word-break:keep-all", "고치기 전에 다시 실행하면 또 끝나지 않아요.") + '</div>')
 o.append(caption("while을 쓰면 실행하기 전에 \"조건을 바꾸는 줄이 안에 있나?\"부터 봐요.", 940, 5))
-W("stop", o, "무한 반복에 빠지면 Ctrl+C로 멈추고, 고쳐서 저장한 뒤 다시 실행해요. 줄이 쌓이는 터미널을 한 번 누르고 Ctrl+C를 눌러요. Mac에서도 Command가 아니라 control 키예요. ^C가 찍히고 $가 다시 나오면 반복이 멈춘 거예요. 그다음 main.js에 빠진 count++ 줄을 넣고 저장한 뒤 node main.js를 다시 쳐요. 18의 노트북에서 네모 정지 버튼이나 Ctrl+C로 멈춘 것과 같아요. 고치기 전에 다시 실행하면 같은 코드가 또 돌아서 또 끝나지 않아요.")
+W("stop", o, "무한 반복에 빠지면 Ctrl+C로 멈추고, 고쳐서 저장한 뒤 다시 실행해요. 줄이 쌓이는 터미널을 한 번 누르고 Ctrl+C를 눌러요. Mac에서도 Command가 아니라 control 키예요. ^C가 찍히고 $가 다시 나오면 반복이 멈춘 거예요. 그다음 main.js에 빠진 count++ 줄을 넣고 저장한 뒤 node main.js를 다시 쳐요. 파이썬 프로그래밍 7강의 노트북에서 네모 정지 버튼이나 Ctrl+C로 멈춘 것과 같아요. 고치기 전에 다시 실행하면 같은 코드가 또 돌아서 또 끝나지 않아요.")
 
 # for or while
 o = [sec("forwhile")] + head(EB3, "같은 네 단계를 for는 한 줄에, while은 따로 적어요")
@@ -831,7 +831,7 @@ o.append(con.html())
 o.append(tag(1170, int(con.top + con.h + 46), "6잔부터 10잔은 돌지 않아요", GRAY, 3, 28, lead=False))
 o.append(note(96, int(ed.top + ed.h + 40), 1030, "for 머리는 10잔까지 돌라고 했지만, 5잔에서 2만 원을 넘어서 멈췄어요.", SUB, 28, fade(3)))
 o.append(caption("break는 if 안에 둬요. 찾았으면 더 볼 필요가 없을 때 써요.", 962, 4))
-W("break", o, "break를 만나면 반복을 그 자리에서 끝내고 반복 밖으로 나가요. for 머리는 1잔부터 10잔까지 돌라고 했어요. 한 잔에 4500원이라 4잔까지는 2만 원 안이에요. 5잔은 22500원이라 if가 true가 되고, 문구를 찍은 뒤 break로 나가요. 그래서 6잔부터 10잔은 돌지 않아요. break 아래 console.log도 그 바퀴에서는 실행되지 않아요. 18에서 배운 파이썬 break와 같고, 줄 끝에 세미콜론만 붙어요." + REAL)
+W("break", o, "break를 만나면 반복을 그 자리에서 끝내고 반복 밖으로 나가요. for 머리는 1잔부터 10잔까지 돌라고 했어요. 한 잔에 4500원이라 4잔까지는 2만 원 안이에요. 5잔은 22500원이라 if가 true가 되고, 문구를 찍은 뒤 break로 나가요. 그래서 6잔부터 10잔은 돌지 않아요. break 아래 console.log도 그 바퀴에서는 실행되지 않아요. 파이썬 프로그래밍 7강에서 배운 break와 같고, 줄 끝에 세미콜론만 붙어요." + REAL)
 
 o = [sec("continue")] + head(EB4, "continue는 이번 바퀴만 건너뛰고 다음 바퀴로 가요")
 L = sample("continue")
@@ -883,7 +883,7 @@ o.append(numline(998, 660, [1, 2, 4, 5], 3, 2, BL, "continue"))
 o.append(p(f"position:absolute;left:96px;top:596px;font-family:{MONO};font-size:26px;font-weight:700;color:{RED}", "break → 1, 2", fade(1)))
 o.append(p(f"position:absolute;left:984px;top:596px;font-family:{MONO};font-size:26px;font-weight:700;color:{BL}", "continue → 1, 2, 4, 5", fade(2)))
 o.append(caption("두 코드는 break와 continue 한 단어만 달라요.", 962, 3))
-W("jump", o, "두 코드는 한 단어만 달라요. i가 3일 때 왼쪽은 break, 오른쪽은 continue를 만나요. break는 반복을 끝내서 1과 2만 찍혀요. continue는 3만 건너뛰고 4와 5를 이어서 찍어요. 둘 다 i가 3인 바퀴에서는 console.log까지 가지 않아요. 다른 점은 그다음에 반복을 계속하느냐예요. 18의 파이썬 비교와 같은 숫자로 맞췄어요." + REAL)
+W("jump", o, "두 코드는 한 단어만 달라요. i가 3일 때 왼쪽은 break, 오른쪽은 continue를 만나요. break는 반복을 끝내서 1과 2만 찍혀요. continue는 3만 건너뛰고 4와 5를 이어서 찍어요. 둘 다 i가 3인 바퀴에서는 console.log까지 가지 않아요. 다른 점은 그다음에 반복을 계속하느냐예요. 파이썬 프로그래밍 7강의 비교 예제와 같은 숫자로 맞췄어요." + REAL)
 
 # while (true) + break
 o = [sec("whiletrue")] + head(EB4, "while (true)는 break가 유일한 출구예요")
@@ -906,7 +906,7 @@ for k in range(4):
 con = Con(1060, 680, 764, [dict(r, order=3) for r in crows("while-true")], fs=30, tid="con-wt")
 o.append(con.html())
 o.append(caption("끝나는 조건을 반복 중간에 확인하고 싶을 때 이 모양을 써요.", 962, 4))
-W("whiletrue", o, "while (true)는 조건이 늘 true라서 안쪽의 break가 유일한 출구예요. 하루에 도장을 3개씩 받고, 10개 이상이 되면 break로 나가요. 오른쪽 표처럼 3, 6, 9일 때는 계속 돌고, 넷째 날 12개가 되면 나가요. 반복이 끝난 뒤 마지막 줄이 4일째에 도장 12개를 찍어요. break를 빼먹으면 3파트의 무한 반복이 돼서 Ctrl+C로 멈춰야 해요. 18의 while True와 break를 그대로 옮긴 모양이에요." + REAL)
+W("whiletrue", o, "while (true)는 조건이 늘 true라서 안쪽의 break가 유일한 출구예요. 하루에 도장을 3개씩 받고, 10개 이상이 되면 break로 나가요. 오른쪽 표처럼 3, 6, 9일 때는 계속 돌고, 넷째 날 12개가 되면 나가요. 반복이 끝난 뒤 마지막 줄이 4일째에 도장 12개를 찍어요. break를 빼먹으면 3파트의 무한 반복이 돼서 Ctrl+C로 멈춰야 해요. 파이썬 프로그래밍 7강의 while True와 break를 그대로 옮긴 모양이에요." + REAL)
 
 # nested
 o = [sec("nested")] + head(EB4, "안쪽 반복이 한 바퀴를 다 돌아야 바깥이 한 칸 가요")
@@ -928,7 +928,7 @@ for d in (2, 3):
         o.append(f'<div{rise(3 if d == 2 else 4)}{DELAY(i * 120)} style="position:absolute;left:{GX + (i - 1) * 190}px;top:{GY + (d - 2) * 150}px;width:170px;height:130px;border-radius:16px;background:{PBG["body"]};border:3px solid {GR};display:flex;flex-direction:column;align-items:center;justify-content:center">'
                  + p(f"font-family:{MONO};font-size:24px;color:{SUB}", f"{d} x {i}") + p(f"font-family:{MONO};font-size:44px;font-weight:700;color:{GR}", str(d * i)) + '</div>')
 o.append(caption("바깥 2바퀴 × 안쪽 3바퀴라서 모두 6줄이 찍혀요.", 962, 5))
-W("nested", o, "반복 안에 반복을 넣으면 안쪽 반복이 한 바퀴를 다 돌아야 바깥이 한 칸 가요. 바깥 for는 dan을 2와 3으로 돌아요. dan이 2일 때 안쪽 for가 i를 1, 2, 3으로 다 돌아서 2단 세 줄을 찍어요. 그다음 바깥이 dan을 3으로 바꾸고, 안쪽이 다시 1부터 돌아요. 바깥 2바퀴 곱하기 안쪽 3바퀴라서 6줄이에요. 안쪽 반복은 바깥과 다른 이름을 써야 해요. 18에서 파이썬으로 만든 구구단과 같은 모양이에요." + REAL)
+W("nested", o, "반복 안에 반복을 넣으면 안쪽 반복이 한 바퀴를 다 돌아야 바깥이 한 칸 가요. 바깥 for는 dan을 2와 3으로 돌아요. dan이 2일 때 안쪽 for가 i를 1, 2, 3으로 다 돌아서 2단 세 줄을 찍어요. 그다음 바깥이 dan을 3으로 바꾸고, 안쪽이 다시 1부터 돌아요. 바깥 2바퀴 곱하기 안쪽 3바퀴라서 6줄이에요. 안쪽 반복은 바깥과 다른 이름을 써야 해요. 파이썬 프로그래밍 7강에서 파이썬으로 만든 구구단과 같은 모양이에요." + REAL)
 
 # inner break
 o = [sec("innerbreak")] + head(EB4, "안쪽 반복의 break는 안쪽 반복만 멈춰요")
@@ -946,13 +946,13 @@ con = Con(1160, 420, 664, crows("nested-break", 3), fs=28, rh=56, tid="con-ib")
 o.append(con.html())
 o.append(note(1160, int(con.top + con.h + 36), 664, "바깥 반복은 row 4까지 다 돌았어요. 바깥까지 한 번에 멈추는 법은 수업에서 다루지 않아요.", SUB, 28, fade(4)))
 o.append(caption("break는 자기를 감싼 가장 가까운 반복 하나만 끝내요.", 962, 4))
-W("innerbreak", o, "break는 자기를 감싼 가장 가까운 반복 하나만 끝내요. 바깥 for가 한 바퀴 돌 때마다 line을 빈 글자로 만들어요. 안쪽 for는 i가 row보다 커지면 break해요. 그러면 안쪽 반복만 끝나고, 바깥 반복 안의 다음 줄인 console.log로 가서 그 줄을 찍어요. 바깥 반복은 계속 돌아서 1줄부터 4줄까지 컵이 하나씩 늘어요. line += 은 66에서 배운 글자 잇기와 67의 복합 대입을 같이 쓴 거예요. 18의 파이썬에서도 안쪽 break는 안쪽만 멈췄어요." + REAL)
+W("innerbreak", o, "break는 자기를 감싼 가장 가까운 반복 하나만 끝내요. 바깥 for가 한 바퀴 돌 때마다 line을 빈 글자로 만들어요. 안쪽 for는 i가 row보다 커지면 break해요. 그러면 안쪽 반복만 끝나고, 바깥 반복 안의 다음 줄인 console.log로 가서 그 줄을 찍어요. 바깥 반복은 계속 돌아서 1줄부터 4줄까지 컵이 하나씩 늘어요. line += 은 1강에서 배운 글자 잇기와 2강의 복합 대입을 같이 쓴 거예요. 파이썬 프로그래밍 7강에서도 안쪽 break는 안쪽만 멈췄어요." + REAL)
 
 # python vs js table
 o = [sec("pyjs")] + head(EB4, "파이썬 반복과 JS 반복을 한 표에 모았어요")
 PJ = [("정한 횟수", "for i in range(1, 6):", "for (let i = 1; i <= 5; i++) {"), ("조건이 맞는 동안", "while money >= 4500:", "while (money >= 4500) {"), ("반복할 범위", "콜론과 들여쓰기 4칸", "{ }  (들여쓰기는 Prettier가 2칸)"),
       ("1 더하기", "i += 1", "i++;  또는  i += 1;"), ("멈추기, 건너뛰기", "break / continue", "break; / continue;"), ("먼저 한 번 실행", "없어요", "do { } while (조건);"), ("무한 반복 멈추기", "■ 버튼, Ctrl+C", "터미널에서 Ctrl+C")]
-for j, h_ in enumerate(["", "파이썬 · 18", "자바스크립트 · 68"]):
+for j, h_ in enumerate(["", "파이썬 프로그래밍 7강", "자바스크립트 3강"]):
     o.append(p(f"position:absolute;left:{[96, 480, 1100][j]}px;top:200px;font-size:28px;font-weight:700;color:{[GRAY, BL, JSC][j]}", h_))
 for k, (a, b, c) in enumerate(PJ):
     y = 250 + k * 96
@@ -960,7 +960,7 @@ for k, (a, b, c) in enumerate(PJ):
              + p(f"width:368px;font-size:30px;font-weight:700;color:{INK};word-break:keep-all", e(a))
              + p(f"width:620px;font-family:{MONO if k not in (2, 5) else SANS};font-size:28px;font-weight:700;color:{BL};white-space:nowrap", e(b))
              + p(f"font-family:{MONO};font-size:28px;font-weight:700;color:{JSC};white-space:nowrap", e(c)) + '</div>')
-o.append(caption("반복의 생각은 같고, 적는 모양만 달라요. 18에서 쓴 문제를 그대로 JS로 옮길 수 있어요.", 962, 2))
+o.append(caption("반복의 생각은 같고, 적는 모양만 달라요. 파이썬 프로그래밍 7강에서 쓴 문제를 그대로 JS로 옮길 수 있어요.", 962, 2))
 W("pyjs", o, "파이썬 반복과 자바스크립트 반복을 한 표에 모았어요. 정한 횟수는 파이썬이 range, 자바스크립트가 for 머리 세 칸으로 적어요. 조건 반복은 둘 다 while이고, 자바스크립트는 조건을 괄호로 감싸요. 범위는 들여쓰기 대신 중괄호가 정하고, 들여쓰기는 Prettier가 2칸으로 맞춰요. break와 continue는 이름이 같고 세미콜론만 붙어요. do...while은 자바스크립트에만 있어요. 무한 반복은 둘 다 Ctrl+C로 멈춰요. 실행도 node main.js처럼 터미널에서 해요.")
 
 # ======================================================================
@@ -1006,16 +1006,16 @@ o, ed, con = errslide("e-const", "for 머리에 const를 쓰면 한 번 돌고 T
                       fix=["for (let i = 0; i < 3; i++) {", "  console.log(i);", "}"], fixnote="i는 바뀌는 값이라 let으로 만들어요", con_w=1100)
 TX = con.left + con.w + 30
 o.append(tag(TX, con.rcy(0), "첫 바퀴는 0을 찍었어요", INK, 2, 28))
-o.append(tag(TX, con.rcy(5), "i++에서 const를 바꾸려다 멈췄어요 (66)", RED, 2, 28))
+o.append(tag(TX, con.rcy(5), "i++에서 const를 바꾸려다 멈췄어요 (1강)", RED, 2, 28))
 o.append(caption("반복에서 바뀌는 이름은 let이에요. const는 한 번 넣으면 못 바꿔요.", 962, 4))
-W("e-const", o, "for 머리에 const를 쓰면 0을 한 번 찍고 TypeError가 나요. 첫 바퀴는 i를 0으로 만들고 0을 찍을 때까지 문제가 없어요. 한 바퀴가 끝나고 i++로 i를 바꾸려는 순간 오류가 나요. 66에서 본 const 다시 넣기 오류와 같은 메시지예요. ^는 i++의 자리를 가리키고, at 줄의 main.js:1:27은 1번 줄 27번째 칸이라는 뜻이에요. 반복에서 바뀌는 이름은 let으로 만들어요." + REAL + " at 줄 가운데 node 안쪽 줄은 줄여서 보여 줬어요.")
+W("e-const", o, "for 머리에 const를 쓰면 0을 한 번 찍고 TypeError가 나요. 첫 바퀴는 i를 0으로 만들고 0을 찍을 때까지 문제가 없어요. 한 바퀴가 끝나고 i++로 i를 바꾸려는 순간 오류가 나요. 1강에서 본 const 다시 넣기 오류와 같은 메시지예요. ^는 i++의 자리를 가리키고, at 줄의 main.js:1:27은 1번 줄 27번째 칸이라는 뜻이에요. 반복에서 바뀌는 이름은 let으로 만들어요." + REAL + " at 줄 가운데 node 안쪽 줄은 줄여서 보여 줬어요.")
 
 o, ed, con = errslide("e-off", "< 와 <= 하나 차이로 한 번 덜 돌아요", "e-off", None, "", fs=34,
                       extra=lambda ed: [box(1, round(ed.cx(0, "for (let i = 1; i ")) - 4, round(ed.ly(0)) + 4, round(tw("<", 34)) + 8, 43, LRED_, 4, 6)],
                       con_rows=crows("e-off", 2) + [dict(kind="more", text="5번 손님이 없어요", order=2)],
                       fix=["for (let i = 1; i <= 5; i++) {", "  console.log(`${i}번 손님`);", "}"], fixnote="끝 숫자까지 넣으려면 <= 예요")
 o.append(caption("오류 메시지가 없어요. 첫 값과 마지막 값을 손으로 넣어 조건을 물어봐요.", 962, 4))
-W("e-off", o, "조건의 < 와 <= 하나 차이로 반복 횟수가 하나 달라져요. 1번부터 5번 손님까지 부르려고 했는데 i < 5라서 4번에서 멈췄어요. i가 5일 때 5 < 5가 false이기 때문이에요. 오류 메시지가 없어서 결과를 보고 알아채야 해요. 반복을 쓰면 첫 값과 마지막 값을 조건에 직접 넣어 봐요. 5 <= 5는 true라서 5번 손님까지 나와요. 18의 range(1, 5)가 4에서 멈춘 것과 같은 실수예요." + REAL)
+W("e-off", o, "조건의 < 와 <= 하나 차이로 반복 횟수가 하나 달라져요. 1번부터 5번 손님까지 부르려고 했는데 i < 5라서 4번에서 멈췄어요. i가 5일 때 5 < 5가 false이기 때문이에요. 오류 메시지가 없어서 결과를 보고 알아채야 해요. 반복을 쓰면 첫 값과 마지막 값을 조건에 직접 넣어 봐요. 5 <= 5는 true라서 5번 손님까지 나와요. 파이썬 프로그래밍 7강의 range(1, 5)가 4에서 멈춘 것과 같은 실수예요." + REAL)
 
 def wrong_extra(ed):
     return [tint(1, *ed.seg(0, "for (let i = 5; i > 0; ", "i++"), RED, 0.5)]
@@ -1048,7 +1048,7 @@ for r in rows:
 con = Con(1150, 200, 674, rows, fs=28, rh=56, tid="con-xh")
 o.append(con.html())
 o.append(caption("for로 시간을 돌고, continue와 if로 시간마다 다른 안내를 찍어요.", 962, 4))
-W("x-hours", o, "카페 예약 시간표를 9시부터 17시까지 한 시간씩 찍어요. for의 hour는 9에서 시작해 18보다 작은 동안 1씩 늘어요. 12시는 점심시간이라 그 문구만 찍고 continue로 다음 시간으로 가요. 14시와 15시는 붐비는 시간이라 예약 마감을 찍어요. 조건은 67에서 배운 &&로 두 개를 같이 물었어요. 나머지 시간은 예약 가능이에요. 영업 시간이 바뀌면 for 머리의 숫자만 고치면 돼요." + REAL)
+W("x-hours", o, "카페 예약 시간표를 9시부터 17시까지 한 시간씩 찍어요. for의 hour는 9에서 시작해 18보다 작은 동안 1씩 늘어요. 12시는 점심시간이라 그 문구만 찍고 continue로 다음 시간으로 가요. 14시와 15시는 붐비는 시간이라 예약 마감을 찍어요. 조건은 2강에서 배운 &&로 두 개를 같이 물었어요. 나머지 시간은 예약 가능이에요. 영업 시간이 바뀌면 for 머리의 숫자만 고치면 돼요." + REAL)
 
 o = [sec("x-price")] + head(EB6, "잔 수별 가격표: 4잔부터는 10% 할인해요")
 L = sample("x-price")
@@ -1070,7 +1070,7 @@ L = sample("x-week")
 ed = Ed(96, 200, 1000, L, fs=27, tid="ed-xw")
 o.append(ed.html())
 o.append(tint(1, *ed.seg(1, "  ", "switch (day) {"), MAG, 0.45))
-o.append(tag(round(ed.cx(1, "  switch (day) {") + 30), ed.cy(1), "67의 switch", LMAG_, 1, 24))
+o.append(tag(round(ed.cx(1, "  switch (day) {") + 30), ed.cy(1), "2강의 switch", LMAG_, 1, 24))
 for i_ in (4, 8):
     o.append(tint(2, *ed.seg(i_, "      ", "break;"), RED, 0.5))
 o.append(tag(round(ed.cx(4, "      break;") + 30), ed.cy(4), "switch만 나가요", LRED_, 2, 24))
@@ -1081,7 +1081,7 @@ con = Con(1150, 200, 674, rows, fs=24, rh=50, tid="con-xw")
 o.append(con.html())
 o.append(note(1150, int(con.top + con.h + 30), 674, "break가 for까지 끝냈다면 1일 한 줄만 나왔을 거예요. 7일까지 다 찍혔어요.", SUB, 26, fade(4)))
 o.append(caption("반복 안의 switch에서 break는 그 case만 끝내고, for는 다음 날로 계속 가요.", 962, 5))
-W("x-week", o, "1일이 월요일인 주의 영업 안내를 찍어요. for가 day를 1부터 7까지 돌고, 안쪽 switch가 요일마다 다른 문구를 골라요. 1은 월요일 휴무, 6과 7은 주말이에요. case 6과 case 7을 붙여 쓰면 둘이 같은 줄을 실행해요. 나머지는 default의 평일 안내예요. 여기서 break는 switch만 끝내요. for는 멈추지 않고 다음 날로 가서 7일까지 다 찍어요. 67의 switch와 오늘의 for를 같이 쓴 예제예요." + REAL)
+W("x-week", o, "1일이 월요일인 주의 영업 안내를 찍어요. for가 day를 1부터 7까지 돌고, 안쪽 switch가 요일마다 다른 문구를 골라요. 1은 월요일 휴무, 6과 7은 주말이에요. case 6과 case 7을 붙여 쓰면 둘이 같은 줄을 실행해요. 나머지는 default의 평일 안내예요. 여기서 break는 switch만 끝내요. for는 멈추지 않고 다음 날로 가서 7일까지 다 찍어요. 2강의 switch와 오늘의 for를 같이 쓴 예제예요." + REAL)
 
 # ======================================================================
 # closing
@@ -1112,8 +1112,8 @@ for k, (part, a, b) in enumerate(CH):
              + p(f"width:150px;font-size:32px;font-weight:900;color:#FFFFFF;background:{PC[part]};border-radius:14px;padding:8px 0;text-align:center", a)
              + p(f"font-size:30px;font-weight:700;color:{INK}", e(b)) + '</div>')
 o.append(p(f"position:absolute;left:1060px;top:600px;width:764px;font-size:34px;font-weight:700;line-height:1.5;color:{INK};word-break:keep-all", "횟수를 알면 for, \"~인 동안\"만 알면 while이에요."))
-o.append(p(f"position:absolute;left:1060px;top:720px;width:764px;font-size:30px;line-height:1.5;color:{SUB};word-break:keep-all", "다음 69에서는 반복과 계산을 함수로 묶어 이름을 붙여요."))
-W("cheatsheet", o, "오늘 쓴 반복 모양을 한 장에 모았어요. 반복은 시작, 조건, 실행, 바꾸기 네 단계예요. 횟수를 알면 for, 조건만 알면 while이에요. break는 반복을 끝내고 continue는 이번 바퀴만 넘겨요. while을 쓸 때는 바꾸기 줄이 있는지 먼저 봐요. 다음 69에서는 오늘 만든 반복과 계산을 함수로 묶어 이름을 붙이고 여러 번 불러 써요.")
+o.append(p(f"position:absolute;left:1060px;top:720px;width:764px;font-size:30px;line-height:1.5;color:{SUB};word-break:keep-all", "다음 4강에서는 반복과 계산을 함수로 묶어 이름을 붙여요."))
+W("cheatsheet", o, "오늘 쓴 반복 모양을 한 장에 모았어요. 반복은 시작, 조건, 실행, 바꾸기 네 단계예요. 횟수를 알면 for, 조건만 알면 while이에요. break는 반복을 끝내고 continue는 이번 바퀴만 넘겨요. while을 쓸 때는 바꾸기 줄이 있는지 먼저 봐요. 다음 4강에서는 오늘 만든 반복과 계산을 함수로 묶어 이름을 붙이고 여러 번 불러 써요.")
 
 # ---------- order and toc ----------
 want = ["cover", "toc", "setup", "why", "big", "smallest", "order",
@@ -1140,7 +1140,7 @@ for i, (ic, c, h, a, b) in enumerate(parts_):
 t.append(f'<p style="position:absolute;left:96px;top:880px;font-size:30px;color:{SUB}">{page["setup"]}쪽은 준비, {page["trouble"]}–{page["cheatsheet"]}쪽은 막힐 때와 한 장 요약이에요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
     f.write("\n".join(t) + "\n<aside>" + e("1파트에서 반복이 왜 필요한지와 네 단계 고리를 보고, 2파트에서 for 머리와 range 비교, 합계와 세기를 해요. 3파트는 while과 무한 반복, 4파트는 break와 continue, 반복 안의 반복이에요. 5파트는 자주 나는 오류 네 가지, 6파트는 카페 예약표와 가격표, 일주일 안내예요.") + "</aside>\n</section>\n")
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-02T09:00:00Z"}, "lists": "js", "title": "JS 3: 반복문 (for, while, break, continue)", "order": ORDER, "sections": SECTIONS,
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-02T09:00:00Z"}, "lists": "js", "title": "반복문", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},
         "designSystems": []}

@@ -1,4 +1,4 @@
-"""Generates every slide of the deck "React 11: filter로 메뉴 걸러 보여 주기" (90) and slides/deck.json.
+"""Generates every slide of the deck "목록 필터링 (filter)" (React 11강) and slides/deck.json.
 
 Story: 88/89 end with App = Header, MenuList, Footer; MenuList keeps the search keyword and maps the menus. 88 already
 searched with filter and includes, so 90 widens it. Part 1: a category list copied by hand goes out of step with the

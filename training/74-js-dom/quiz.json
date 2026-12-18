@@ -53,7 +53,7 @@
             "`\"notice\"`와 `\"today\"`"
           ],
           "answer": 0,
-          "explain": "`querySelector`에는 60에서 배운 CSS 선택자를 그대로 넣어요. class는 점(`.`), id는 샵(`#`)을 붙여요.",
+          "explain": "`querySelector`에는 HTML과 CSS 7강에서 배운 CSS 선택자를 그대로 넣어요. class는 점(`.`), id는 샵(`#`)을 붙여요.",
           "page": 11
         },
         {

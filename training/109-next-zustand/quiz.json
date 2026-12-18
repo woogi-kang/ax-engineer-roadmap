@@ -5,7 +5,7 @@
       "questions": [
         {
           "id": "w1",
-          "q": "89에서 쓰던 '가장 가까운 부모로 state 올리기' 방법이 Next.js의 메뉴 줄(`app/layout.tsx`)과 메뉴 카드(`app/menu/page.tsx`) 사이에서 막히는 까닭은 무엇인가요?",
+          "q": "React 10강에서 쓰던 '가장 가까운 부모로 state 올리기' 방법이 Next.js의 메뉴 줄(`app/layout.tsx`)과 메뉴 카드(`app/menu/page.tsx`) 사이에서 막히는 까닭은 무엇인가요?",
           "choices": [
             "`layout.tsx`는 서버 컴포넌트라 `useState`를 못 쓰고, `props`도 `children`과 `params`만 받아 `page`가 값을 올려 보낼 길이 없어요",
             "`QtyButton`에서 `onClick`을 쓸 수 없어서예요",
@@ -82,7 +82,7 @@
             "`set`은 돌려준 객체를 지금 store에 합쳐서(merge) 다른 칸은 그대로 남기기 때문이에요"
           ],
           "answer": 2,
-          "explain": "`set((state) => ({ items }))`는 88의 `setQty((prev) => ...)`처럼 최신 `state`를 받아 바꿀 칸만 합쳐 줘요.",
+          "explain": "`set((state) => ({ items }))`는 React 9강의 `setQty((prev) => ...)`처럼 최신 `state`를 받아 바꿀 칸만 합쳐 줘요.",
           "page": 12
         },
         {
@@ -128,7 +128,7 @@
         },
         {
           "id": "p2",
-          "q": "91에서 직접 썼던 `localStorage.setItem`용 `useEffect`와 초기값 `localStorage.getItem` 코드를 Zustand에서는 무엇으로 대신하나요?",
+          "q": "React 12강에서 직접 썼던 `localStorage.setItem`용 `useEffect`와 초기값 `localStorage.getItem` 코드를 Zustand에서는 무엇으로 대신하나요?",
           "choices": [
             "`zustand/middleware`의 `persist` 한 겹으로 감싸요",
             "`useOptimistic`으로 감싸요",
@@ -186,7 +186,7 @@
       "questions": [
         {
           "id": "c1",
-          "q": "`props`(89), `Context`, `Zustand + Provider` 중 테마나 로그인 사용자처럼 자주 바뀌지 않는 값과 장바구니처럼 여러 곳이 보고 자주 바뀌는 값에 각각 어울리는 것은 무엇인가요?",
+          "q": "`props`(React 10강), `Context`, `Zustand + Provider` 중 테마나 로그인 사용자처럼 자주 바뀌지 않는 값과 장바구니처럼 여러 곳이 보고 자주 바뀌는 값에 각각 어울리는 것은 무엇인가요?",
           "choices": [
             "둘 다 `props`로 `layout`에서 `page`로 내려 줘요",
             "자주 안 바뀌는 값: Context, 여러 곳이 보고 자주 바뀌는 값: Zustand store",
@@ -198,7 +198,7 @@
         },
         {
           "id": "c2",
-          "q": "91의 직접 쓴 `localStorage` 코드와 109의 `persist`를 비교할 때, Next.js 환경에서 추가로 짝지어 써야 하는 두 가지는 무엇인가요?",
+          "q": "React 12강의 직접 쓴 `localStorage` 코드와 16강의 `persist`를 비교할 때, Next.js 환경에서 추가로 짝지어 써야 하는 두 가지는 무엇인가요?",
           "choices": [
             "`\"use server\"`와 `updateTag`",
             "`router.replace`와 `useSearchParams`",
@@ -263,7 +263,7 @@
             "`CartList`가 `menus.json` 파일을 `fs`로 읽어야 하기 때문이에요"
           ],
           "answer": 0,
-          "explain": "98에서 배운 경계 규칙 그대로, store를 읽고 상호작용하는 `CartList`만 `'use client'`로 나눠요.",
+          "explain": "5강에서 배운 경계 규칙 그대로, store를 읽고 상호작용하는 `CartList`만 `'use client'`로 나눠요.",
           "page": 32
         },
         {

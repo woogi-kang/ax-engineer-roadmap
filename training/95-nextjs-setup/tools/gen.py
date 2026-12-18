@@ -1,4 +1,4 @@
-"""Generates every slide of deck 95 (Next.js 2: 설치와 프로젝트 구조) and slides/deck.json.
+"""Generates every slide of deck Next.js 2강 (설치와 프로젝트 구조) and slides/deck.json.
 
 Story: a student who built ~/my-cafe with Vite (81, 82) tries to stand up Next.js by hand: npm install next react
 react-dom, npx next dev, and gets one real error after another (no app directory, no root layout, CommonJS). That

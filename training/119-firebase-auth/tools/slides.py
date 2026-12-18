@@ -88,15 +88,15 @@ def seq_arrow(x1, x2, y, color, text, order, dash=False, above=True, size=24, mo
 # cover
 # =====================================================================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#7DD3F0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 119</p>',
-       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">로그인하고<br>내 주문만</h1>',
+       '<p style="font-size:28px;font-weight:700;color:#7DD3F0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · Firebase 3강</p>',
+       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">로그인 (Auth)</h1>',
        '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">Firebase Auth로 가입하고 로그인해요<br>보안 규칙이 내 주문만 읽게 해요</p>']
 CX = 1240
 for k, (t, c, sub) in enumerate([("브라우저", "#5BC48A", "웹 SDK · 로그인"), ("Next 서버", "#7FA6F2", "__session 쿠키 · Admin SDK"), ("Firebase", "#5FC6CF", "Auth · orders 규칙")]):
     cov.append(nbox(CX, 170 + k * 260, 520, 140, t, c, sub, 2 + k, fs=36, fill="#252C3A", subc="#C9D2E3", submono=False))
 for k in range(2):
     cov.append(arrow(CX + 260, 170 + k * 260 + 150, CX + 260, 170 + (k + 1) * 260 - 10, "#5FC6CF", 3 + k, 5, 20))
-W("cover", cov, "오늘은 카페 앱에 Firebase Authentication으로 로그인을 붙이고, 로그인한 손님이 자기 주문만 보게 만들어요. 118에서 메뉴를 Firestore로 옮겼고, 서버는 Admin SDK로, 브라우저는 웹 SDK로 Firestore를 불렀어요. 오늘도 그 나눔을 그대로 써요. 로그인은 브라우저의 웹 SDK가 하고, 서버는 세션 쿠키로 누가 왔는지 확인해요. 주문은 orders 컬렉션에 서버가 쓰고, 내 주문은 브라우저가 읽는데 보안 규칙이 내 것만 허락해요. 115에서 Supabase로 만든 내 주문과 같은 기능이라 끝에서 둘을 비교해요. 이 덱은 수업 내용을 복습하도록 정리했어요. 화면과 출력은 모두 Firebase 에뮬레이터에 붙여 실제로 돌린 결과예요.")
+W("cover", cov, "오늘은 카페 앱에 Firebase Authentication으로 로그인을 붙이고, 로그인한 손님이 자기 주문만 보게 만들어요. 2강에서 메뉴를 Firestore로 옮겼고, 서버는 Admin SDK로, 브라우저는 웹 SDK로 Firestore를 불렀어요. 오늘도 그 나눔을 그대로 써요. 로그인은 브라우저의 웹 SDK가 하고, 서버는 세션 쿠키로 누가 왔는지 확인해요. 주문은 orders 컬렉션에 서버가 쓰고, 내 주문은 브라우저가 읽는데 보안 규칙이 내 것만 허락해요. Supabase 3강에서 Supabase로 만든 내 주문과 같은 기능이라 끝에서 둘을 비교해요. 이 덱은 수업 내용을 복습하도록 정리했어요. 화면과 출력은 모두 Firebase 에뮬레이터에 붙여 실제로 돌린 결과예요.")
 ORDER.append("toc")
 
 # =====================================================================================================================
@@ -111,7 +111,7 @@ o.append(up(wo.html(), 2))
 o.append(outline(3, *wo.rect(20, 200, 920, 140), ERRC))
 o.append(caption(760, "이름은 누구나 아무렇게나 적어요. 주문 현황은 누구나 모든 주문을 봐요", 4, INK, 30))
 o.append(caption(850, "오늘의 목표: 로그인한 손님이 자기 주문만 보게 해요", 5, AUTH, 30))
-W("why", o, "118까지의 장바구니를 다시 열어 봐요. 주문할 때 받는 건 이름 칸 하나예요. 두 브라우저에서 각자 주문하면서 둘 다 이름에 민수를 적었어요. 오른쪽 주문 현황을 보면 1번도 민수, 2번도 민수예요. 실제로는 다른 두 사람인데 화면만으로는 가릴 수 없어요. 게다가 이 주문 현황은 아무나 열 수 있어서 남의 주문도 다 보여요. 그래서 오늘은 Firebase Authentication으로 로그인을 붙이고, 로그인한 손님이 자기 주문만 보게 만들어요." + SHOT)
+W("why", o, "2강까지의 장바구니를 다시 열어 봐요. 주문할 때 받는 건 이름 칸 하나예요. 두 브라우저에서 각자 주문하면서 둘 다 이름에 민수를 적었어요. 오른쪽 주문 현황을 보면 1번도 민수, 2번도 민수예요. 실제로는 다른 두 사람인데 화면만으로는 가릴 수 없어요. 게다가 이 주문 현황은 아무나 열 수 있어서 남의 주문도 다 보여요. 그래서 오늘은 Firebase Authentication으로 로그인을 붙이고, 로그인한 손님이 자기 주문만 보게 만들어요." + SHOT)
 
 o = [sec("big")] + head(P1, "로그인은 브라우저가, 확인은 서버가 해요")
 XS = [330, 960, 1590]
@@ -162,7 +162,7 @@ th, thh, cy = term(1040, 196 + fj.h + 30, 784, rows, 17, "터미널 · ~/next-ca
 o.append(up(th, 2))
 o.append(tint(3, 1056, cy(1 + next(i for i, l in enumerate(tab) if "Authentication" in l)) - 13, 752, 27, AUTH, 0.35))
 o.append(why("에뮬레이터는 콘솔 설정 없이 이메일 가입을 받아요. 연습은 에뮬레이터로 해요", 4))
-W("min1", o, "Firebase에서 로그인을 쓰려면 먼저 어떤 방법으로 로그인할지 켜야 해요. 클라우드 프로젝트라면 Firebase 콘솔의 보안 아래 Authentication 메뉴, Sign-in method 탭에서 이메일/비밀번호와 Google을 각각 사용 설정하고 저장해요. 왼쪽은 그 화면을 찍어 넣을 자리예요. 실제 Google 계정과 프로젝트가 있어야 찍을 수 있어서 비워 뒀어요. 오늘 실습은 117부터 쓴 에뮬레이터로 해요. firebase.json의 emulators에 auth 9099번이 있어서, emulators:start를 하면 Firestore와 함께 Authentication 에뮬레이터가 떠요. 에뮬레이터는 콘솔 설정 없이 바로 이메일 가입을 받아요. 실제로 그렇게 가입했어요. 콘솔 메뉴 이름은 firebase.google.com/docs/auth/web/password-auth를 2026년 12월에 본 기준이에요." + TERM)
+W("min1", o, "Firebase에서 로그인을 쓰려면 먼저 어떤 방법으로 로그인할지 켜야 해요. 클라우드 프로젝트라면 Firebase 콘솔의 보안 아래 Authentication 메뉴, Sign-in method 탭에서 이메일/비밀번호와 Google을 각각 사용 설정하고 저장해요. 왼쪽은 그 화면을 찍어 넣을 자리예요. 실제 Google 계정과 프로젝트가 있어야 찍을 수 있어서 비워 뒀어요. 오늘 실습은 1강부터 쓴 에뮬레이터로 해요. firebase.json의 emulators에 auth 9099번이 있어서, emulators:start를 하면 Firestore와 함께 Authentication 에뮬레이터가 떠요. 에뮬레이터는 콘솔 설정 없이 바로 이메일 가입을 받아요. 실제로 그렇게 가입했어요. 콘솔 메뉴 이름은 firebase.google.com/docs/auth/web/password-auth를 2026년 12월에 본 기준이에요." + TERM)
 
 o = [sec("min2")] + head(P2, "브라우저와 서버에 Auth를 하나씩 만들어요", BL)
 fc = ed("f119", "lib/firebase/client.ts", 96, 184, 1100, 18, 13, 24)
@@ -181,7 +181,7 @@ o.append(fe.tint(4, li(fe, 22), 1, AUTH, 0.3))
 o.append(tag(1230, fe.cy(li(fe, 22)), "서버의 Admin SDK도 에뮬레이터로", AUTH, 4, 26, w=590))
 o.append(lspot_off(3))
 o.append(why("두 SDK가 같은 프로젝트의 같은 사용자를 봐요. 하는 일만 달라요", 5))
-W("min2", o, "117과 118에서 만든 두 파일에 Auth를 하나씩 더해요. 위는 브라우저용 lib/firebase/client.ts예요. getAuth로 브라우저의 Auth를 만들고, 에뮬레이터로 연습할 때는 connectAuthEmulator로 9099번에 붙여요. 주소는 http까지 써야 해요. disableWarnings는 에뮬레이터를 쓰는 중이라는 띠를 화면에 띄우지 않는 옵션이에요. 가운데는 서버용 lib/firebase/admin.ts의 마지막 두 줄이에요. 같은 서비스 계정 앱으로 adminAuth를 하나 더 만들어요. 아래는 .env.example에 새로 생긴 두 줄이에요. FIREBASE_AUTH_EMULATOR_HOST가 있으면 Admin SDK가 알아서 Auth 에뮬레이터로 가요. 연습할 때는 127.0.0.1:9099를 넣고, 배포에는 넣지 않아요. Firebase 문서는 에뮬레이터가 서명 없는 토큰을 만들기 때문에 이 값을 배포 환경에 두지 말라고 적어 둬요. firebase.google.com/docs/emulator-suite/connect_auth를 2026년 12월에 본 기준이에요." + PRET)
+W("min2", o, "1강과 2강에서 만든 두 파일에 Auth를 하나씩 더해요. 위는 브라우저용 lib/firebase/client.ts예요. getAuth로 브라우저의 Auth를 만들고, 에뮬레이터로 연습할 때는 connectAuthEmulator로 9099번에 붙여요. 주소는 http까지 써야 해요. disableWarnings는 에뮬레이터를 쓰는 중이라는 띠를 화면에 띄우지 않는 옵션이에요. 가운데는 서버용 lib/firebase/admin.ts의 마지막 두 줄이에요. 같은 서비스 계정 앱으로 adminAuth를 하나 더 만들어요. 아래는 .env.example에 새로 생긴 두 줄이에요. FIREBASE_AUTH_EMULATOR_HOST가 있으면 Admin SDK가 알아서 Auth 에뮬레이터로 가요. 연습할 때는 127.0.0.1:9099를 넣고, 배포에는 넣지 않아요. Firebase 문서는 에뮬레이터가 서명 없는 토큰을 만들기 때문에 이 값을 배포 환경에 두지 말라고 적어 둬요. firebase.google.com/docs/emulator-suite/connect_auth를 2026년 12월에 본 기준이에요." + PRET)
 
 o = [sec("min3")] + head(P2, "LoginForm: 버튼마다 다른 로그인 함수를 불러요", BL)
 fl = ed("f119", "components/LoginForm.tsx", 96, 184, 1180, 20, 69, 89, min_fs=20)
@@ -209,7 +209,7 @@ o.append(lspot_off(5))
 o.append(say(96, ff.top + ff.h + 40, 760, "브라우저: getIdToken으로 ID 토큰을 꺼내 /api/session에 보내요", BRW, 26, 2))
 o.append(say(890, fr.top + fr.h + 30, 934, "서버: createSessionCookie로 5일짜리 세션을 만들고 httpOnly 쿠키로 내려 줘요", NXS, 26, 5))
 o.append(why("ID 토큰은 금방 끝나요. 오래 쓸 로그인은 서버가 만든 쿠키로 들고 다녀요", 5))
-W("min4", o, "왼쪽은 LoginForm의 finish 함수예요. 로그인이 끝나면 user.getIdToken으로 ID 토큰을 꺼내고, fetch로 /api/session에 POST해요. 본문은 idToken 하나예요. 오른쪽이 그 요청을 받는 Route Handler예요. 107에서 만든 route.ts 모양과 같아요. idToken이 없으면 400을 돌려줘요. 있으면 adminAuth.createSessionCookie에 넣고 expiresIn으로 5일을 줘요. 이 값은 밀리초라서 1000을 곱해요. Firebase 문서에 따르면 세션 쿠키 기간은 5분부터 2주까지 정할 수 있어요. 만들어진 값을 cookies().set으로 __session 쿠키에 담아요. maxAge는 초 단위 5일, httpOnly, secure, sameSite lax, path는 사이트 전체예요. ID 토큰이 이상하면 createSessionCookie가 실패해서 401을 돌려줘요. 쿠키 이름 __session은 Firebase Hosting이 지우지 않고 넘겨 주는 이름이라 많이 써요. 쿠키 옵션은 firebase.google.com/docs/auth/admin/manage-cookies의 예제와 같아요." + PRET)
+W("min4", o, "왼쪽은 LoginForm의 finish 함수예요. 로그인이 끝나면 user.getIdToken으로 ID 토큰을 꺼내고, fetch로 /api/session에 POST해요. 본문은 idToken 하나예요. 오른쪽이 그 요청을 받는 Route Handler예요. Next.js 14강에서 만든 route.ts 모양과 같아요. idToken이 없으면 400을 돌려줘요. 있으면 adminAuth.createSessionCookie에 넣고 expiresIn으로 5일을 줘요. 이 값은 밀리초라서 1000을 곱해요. Firebase 문서에 따르면 세션 쿠키 기간은 5분부터 2주까지 정할 수 있어요. 만들어진 값을 cookies().set으로 __session 쿠키에 담아요. maxAge는 초 단위 5일, httpOnly, secure, sameSite lax, path는 사이트 전체예요. ID 토큰이 이상하면 createSessionCookie가 실패해서 401을 돌려줘요. 쿠키 이름 __session은 Firebase Hosting이 지우지 않고 넘겨 주는 이름이라 많이 써요. 쿠키 옵션은 firebase.google.com/docs/auth/admin/manage-cookies의 예제와 같아요." + PRET)
 
 o = [sec("min5")] + head(P2, "lib/auth.ts: 쿠키로 누구인지 확인해요", BL)
 fu = ed("f119", "lib/auth.ts", 96, 184, 1100, 22)
@@ -224,7 +224,7 @@ o.append(fu.lsp(4, li(fu, 18), 3, ERRC))
 o.append(tag(1230, fu.cy(li(fu, 20)), "가짜나 만료면 null", ERRC, 4, 26))
 o.append(lspot_off(5))
 o.append(why("서버 코드에서 사람은 getUser() 하나로만 확인해요. 고칠 곳이 한 곳이에요", 5))
-W("min5", o, "서버 코드가 누가 왔는지 물을 때 부르는 함수예요. 115의 getClaims와 같은 자리예요. 첫 줄 server-only로 서버에서만 쓰게 막아요. cookies에서 __session 값을 꺼내고, 없으면 null이에요. 있으면 adminAuth.verifySessionCookie로 확인해요. 두 번째 인자 true는 로그아웃시킨 세션인지도 확인하라는 뜻이에요. Firebase 문서에 따르면 이때 요청이 한 번 더 들어가지만, 비밀번호를 바꾸거나 계정을 막은 사람의 쿠키를 바로 거를 수 있어요. 6파트에서 실제로 해 봐요. 확인되면 uid와 이름을 돌려줘요. 이름이 없으면 이메일을, 그것도 없으면 손님을 써요. 쿠키가 가짜거나 기간이 지났으면 verifySessionCookie가 오류를 던지고, 그때도 null이에요." + PRET)
+W("min5", o, "서버 코드가 누가 왔는지 물을 때 부르는 함수예요. Supabase 3강의 getClaims와 같은 자리예요. 첫 줄 server-only로 서버에서만 쓰게 막아요. cookies에서 __session 값을 꺼내고, 없으면 null이에요. 있으면 adminAuth.verifySessionCookie로 확인해요. 두 번째 인자 true는 로그아웃시킨 세션인지도 확인하라는 뜻이에요. Firebase 문서에 따르면 이때 요청이 한 번 더 들어가지만, 비밀번호를 바꾸거나 계정을 막은 사람의 쿠키를 바로 거를 수 있어요. 6파트에서 실제로 해 봐요. 확인되면 uid와 이름을 돌려줘요. 이름이 없으면 이메일을, 그것도 없으면 손님을 써요. 쿠키가 가짜거나 기간이 지났으면 verifySessionCookie가 오류를 던지고, 그때도 null이에요." + PRET)
 
 o = [sec("min6")] + head(P2, "proxy.ts: 쿠키가 없으면 로그인 화면으로", BL)
 fp = ed("f119", "proxy.ts", 96, 184, 1100, 24)
@@ -238,7 +238,7 @@ o.append(up(th, 3))
 o.append(say(1240, 200, 584, "쿠키가 있는지만 봐요. 진짜인지는 확인하지 않아요", INK, 28, 4))
 o.append(say(1240, 360, 584, "진짜인지는 getUser가 확인해요. 페이지와 주문 코드가 getUser를 다시 불러요", NXS, 26, 4, 400))
 o.append(why("proxy는 모든 요청 앞에서 돌아요. 무거운 확인은 서버 코드에 둬요", 5))
-W("min6", o, "proxy.ts는 115에서 본 것처럼 프로젝트 맨 위, package.json 옆에 둬요. 페이지보다 먼저 돌아요. 오늘 proxy가 하는 일은 하나예요. 요청에 __session 쿠키가 없으면 /login으로 보내요. matcher는 /my-orders 하나예요. 로그인하지 않고 curl로 /my-orders를 부르면 307과 location: /login이 와요. 이 proxy는 쿠키가 있는지만 봐요. 쿠키가 진짜인지, 기간이 남았는지는 보지 않아요. 진짜인지는 앞 장의 getUser가 확인해요. 그래서 주문을 넣는 코드는 proxy를 믿지 않고 getUser를 다시 불러요. 115의 proxy는 요청마다 Supabase에 물어 세션을 새로 고쳤는데, 오늘 proxy는 그 일을 하지 않아요. 수업은 3000번 포트 기준으로 적었어요." + PRET + TERM)
+W("min6", o, "proxy.ts는 Supabase 3강에서 본 것처럼 프로젝트 맨 위, package.json 옆에 둬요. 페이지보다 먼저 돌아요. 오늘 proxy가 하는 일은 하나예요. 요청에 __session 쿠키가 없으면 /login으로 보내요. matcher는 /my-orders 하나예요. 로그인하지 않고 curl로 /my-orders를 부르면 307과 location: /login이 와요. 이 proxy는 쿠키가 있는지만 봐요. 쿠키가 진짜인지, 기간이 남았는지는 보지 않아요. 진짜인지는 앞 장의 getUser가 확인해요. 그래서 주문을 넣는 코드는 proxy를 믿지 않고 getUser를 다시 불러요. Supabase 3강의 proxy는 요청마다 Supabase에 물어 세션을 새로 고쳤는데, 오늘 proxy는 그 일을 하지 않아요. 수업은 3000번 포트 기준으로 적었어요." + PRET + TERM)
 
 o = [sec("min7")] + head(P2, "a@example.com으로 가입해요", BL)
 ws = win(96, 184, 760, "signup-a", HOST + "/my-orders", 0, 200)
@@ -290,17 +290,17 @@ o.append(why("화면의 메뉴는 웹 SDK가 그려요. 서버를 기다리지 �
 W("p3nav", o, "위쪽 메뉴 오른쪽의 로그인 자리예요. 클라이언트 컴포넌트예요. useEffect 안에서 onAuthStateChanged로 웹 SDK의 로그인 상태가 바뀔 때마다 user를 새로 넣어요. 그래서 가입하자마자 로그인 글자가 로그아웃으로 바뀌어요. 로그아웃 버튼은 두 가지를 해요. 웹 SDK의 signOut으로 브라우저의 로그인을 지우고, /api/session에 DELETE를 보내 서버의 쿠키를 지워요. 앞에서 본 두 곳을 모두 지우는 거예요. 오른쪽은 실제로 로그아웃을 누른 뒤의 기록이에요. DELETE /api/session이 204로 끝나고 남은 쿠키는 없어요. 홈으로 가면 메뉴가 다시 로그인이에요." + PRET + SHOT)
 
 o = [sec("p3form")] + head(P3, "주문 폼에서 이름 칸을 지웠어요", NXS)
-fo = ed("f118", "components/OrderForm.tsx", 96, 184, 900, 20, 43, 52, path="components › OrderForm.tsx (118)")
+fo = ed("f118", "components/OrderForm.tsx", 96, 184, 900, 20, 43, 52, path="components › OrderForm.tsx (2강)")
 o.append(fo.html())
 o.append(fo.tint(1, 0, 9, ERRC, 0.22))
-o.append(tag(96, fo.top + fo.h + 36, "119에서 지운 줄이에요. actions.ts의 customer 검사도 지웠어요", ERRC, 1, 26, False, w=900))
-wb = win(1040, 184, 784, "why-cart-before", HOST + "/cart (118)", 250, 400, x1=560)
+o.append(tag(96, fo.top + fo.h + 36, "3강에서 지운 줄이에요. actions.ts의 customer 검사도 지웠어요", ERRC, 1, 26, False, w=900))
+wb = win(1040, 184, 784, "why-cart-before", HOST + "/cart (2강)", 250, 400, x1=560)
 o.append(up(wb.html(), 2))
-wn = win(1040, 184 + wb.h + 40, 784, "cart-anon", HOST + "/cart (119)", 250, 460, x1=560)
+wn = win(1040, 184 + wb.h + 40, 784, "cart-anon", HOST + "/cart (3강)", 250, 460, x1=560)
 o.append(up(wn.html(), 3))
 o.append(outline(4, *wn.rect(40, 390, 180, 55), ERRC))
 o.append(why("누가 주문하는지는 손님이 적는 값이 아니라 로그인에서 와요", 5))
-W("p3form", o, "주문 폼부터 바꿔요. 왼쪽은 118의 OrderForm에서 지운 줄들이에요. 주문하는 분 이름을 받던 customer 칸과 그 오류 표시예요. Server Action의 zod 검사에서도 customer를 뺐어요. 오른쪽 위가 118, 아래가 119의 장바구니예요. 이름 칸이 사라지고 주문하기 버튼만 남았어요. 로그인하지 않고 주문하기를 누르면 로그인하고 주문해 주세요와 로그인하러 가기 링크가 나와요. 이 메시지를 누가 보내는지 다음 장에서 봐요. 주문 현황 페이지 /orders와 OrderBoard 컴포넌트도 지웠어요. 남의 주문을 모두 보여 주던 화면이라서요." + PRET + SHOT)
+W("p3form", o, "주문 폼부터 바꿔요. 왼쪽은 2강의 OrderForm에서 지운 줄들이에요. 주문하는 분 이름을 받던 customer 칸과 그 오류 표시예요. Server Action의 zod 검사에서도 customer를 뺐어요. 오른쪽 위가 2강, 아래가 3강의 장바구니예요. 이름 칸이 사라지고 주문하기 버튼만 남았어요. 로그인하지 않고 주문하기를 누르면 로그인하고 주문해 주세요와 로그인하러 가기 링크가 나와요. 이 메시지를 누가 보내는지 다음 장에서 봐요. 주문 현황 페이지 /orders와 OrderBoard 컴포넌트도 지웠어요. 남의 주문을 모두 보여 주던 화면이라서요." + PRET + SHOT)
 
 o = [sec("p3action")] + head(P3, "placeOrder는 getUser부터 불러요", NXS)
 fx = ed("f119", "app/cart/actions.ts", 96, 184, 1100, 20, 35, 55)
@@ -313,7 +313,7 @@ wca = win(1240, 184, 584, "cart-a", HOST + "/cart", 60, 300, x1=480)
 o.append(up(wca.html(), 4))
 o.append(say(1240, 184 + wca.h + 40, 584, "a로 로그인하고 아메리카노 2잔을 주문했어요", INK, 26, 4))
 o.append(why("폼에는 메뉴와 수량만 있어요. user는 서버가 쿠키로 확인한 값이에요", 5))
-W("p3action", o, "장바구니의 Server Action placeOrder예요. 104에서 만든 모양에 맨 앞 네 줄이 생겼어요. 먼저 getUser로 쿠키를 확인하고, 사람이 없으면 로그인하고 주문해 주세요와 needLogin을 돌려줘요. 앞 장의 메시지와 링크가 여기서 나와요. 사람이 있으면 zod로 장바구니 내용을 검사해요. 이제 검사할 것은 items뿐이에요. 그리고 addOrder에 첫 인자로 user를 넘겨요. 예전에는 폼의 customer를 넘기던 자리예요. user의 uid와 이름은 쿠키를 서버가 확인해서 얻은 값이라 손님이 바꿀 수 없어요. 오른쪽은 a로 로그인해서 아메리카노 2잔을 주문한 실제 화면이에요. 107의 POST /api/orders에도 같은 getUser 확인을 넣었어요." + PRET + SHOT)
+W("p3action", o, "장바구니의 Server Action placeOrder예요. Next.js 11강에서 만든 모양에 맨 앞 네 줄이 생겼어요. 먼저 getUser로 쿠키를 확인하고, 사람이 없으면 로그인하고 주문해 주세요와 needLogin을 돌려줘요. 앞 장의 메시지와 링크가 여기서 나와요. 사람이 있으면 zod로 장바구니 내용을 검사해요. 이제 검사할 것은 items뿐이에요. 그리고 addOrder에 첫 인자로 user를 넘겨요. 예전에는 폼의 customer를 넘기던 자리예요. user의 uid와 이름은 쿠키를 서버가 확인해서 얻은 값이라 손님이 바꿀 수 없어요. 오른쪽은 a로 로그인해서 아메리카노 2잔을 주문한 실제 화면이에요. Next.js 14강의 POST /api/orders에도 같은 getUser 확인을 넣었어요." + PRET + SHOT)
 
 o = [sec("p3data")] + head(P3, "주문은 orders 컬렉션에 uid와 함께 들어가요", NXS)
 fd = ed("f119", "data/orders.ts", 96, 184, 1100, 19, 49, 64)
@@ -327,8 +327,8 @@ rws = [("문서", "orders/" + doc["name"].split("/")[-1]), ("userId", e(short(fl
 o.append(say(1240, 184, 584, "에뮬레이터에 저장된 1번 주문", FSC, 26, 3))
 o.append(f'<div{rise(3)}>' + rows_table(1240, 236, 584, [("", 200), ("", 384)], rws, 23, 62, 20, {(1, 1): AUTH, (2, 1): AUTH}, mono_cols=(0, 1)) + '</div>')
 o.append(say(1240, 600, 584, "userId가 a의 uid예요. customer에는 a의 이메일이 들어가요", INK, 26, 4))
-o.append(why("문서 ID는 118의 메뉴처럼 주문 번호예요. 다음 번호는 트랜잭션으로 정해요", 5))
-W("p3data", o, "data/orders.ts는 112에서 JSON 파일을 읽고 쓰던 곳이에요. 오늘 118의 메뉴처럼 Firestore의 orders 컬렉션으로 옮겼어요. 서버에서 쓰니 Admin SDK예요. addOrder는 트랜잭션 안에서 가장 큰 주문 번호를 읽고 1을 더해 새 번호를 정해요. 54번째 줄 주석이 오늘의 규칙이에요. userId에는 user.uid를, customer에는 user.name을 넣어요. 둘 다 쿠키에서 확인한 값이에요. 이름이 없는 이메일 가입이라 customer에는 이메일이 들어가요. tx.create는 같은 ID의 문서가 이미 있으면 실패해요. 오른쪽은 주문 뒤 에뮬레이터에서 읽은 실제 1번 문서예요. userId가 a의 uid예요. 이 값이 다음 장의 보안 규칙이 비교하는 값이에요. 에뮬레이터의 REST 주소로 읽었고 uid는 앞 여섯 자만 적었어요." + PRET)
+o.append(why("문서 ID는 2강의 메뉴처럼 주문 번호예요. 다음 번호는 트랜잭션으로 정해요", 5))
+W("p3data", o, "data/orders.ts는 Next.js 19강에서 JSON 파일을 읽고 쓰던 곳이에요. 오늘 2강의 메뉴처럼 Firestore의 orders 컬렉션으로 옮겼어요. 서버에서 쓰니 Admin SDK예요. addOrder는 트랜잭션 안에서 가장 큰 주문 번호를 읽고 1을 더해 새 번호를 정해요. 54번째 줄 주석이 오늘의 규칙이에요. userId에는 user.uid를, customer에는 user.name을 넣어요. 둘 다 쿠키에서 확인한 값이에요. 이름이 없는 이메일 가입이라 customer에는 이메일이 들어가요. tx.create는 같은 ID의 문서가 이미 있으면 실패해요. 오른쪽은 주문 뒤 에뮬레이터에서 읽은 실제 1번 문서예요. userId가 a의 uid예요. 이 값이 다음 장의 보안 규칙이 비교하는 값이에요. 에뮬레이터의 REST 주소로 읽었고 uid는 앞 여섯 자만 적었어요." + PRET)
 
 o = [sec("p3rules")] + head(P3, "보안 규칙: 내 주문만 읽게 해요", RUL)
 fz = ed("f119", "firestore.rules", 96, 184, 1200, 25, 10, 23, min_fs=25)
@@ -345,7 +345,7 @@ o.append(say(1340, 470, 484, "읽으려는 주문 문서의 userId 칸", INK, 24
 o.append(say(1340, 620, 484, "write: if false", GRAY, 28, 4))
 o.append(say(1340, 670, 484, "브라우저는 주문을 못 써요. 쓰기는 Admin SDK로 서버만", INK, 24, 4, 400))
 o.append(why("주문 넣기는 서버, 내 주문 읽기는 브라우저예요. 규칙은 브라우저 쪽 문이에요", 5))
-W("p3rules", o, "firestore.rules에 orders 블록을 더했어요. 위의 menus 블록은 118에서 만든 것이에요. 읽기는 두 조건을 모두 만족할 때만 허락해요. 첫째, request.auth가 null이 아니어야 해요. 웹 SDK가 로그인 정보를 실어 보냈다는 뜻이에요. 둘째, 그 사람의 uid가 읽으려는 문서의 userId 칸과 같아야 해요. resource.data는 읽으려는 문서의 내용이에요. 이렇게 해서 a는 userId가 a인 문서만 읽어요. 쓰기는 if false로 막았어요. 주문은 앞 장처럼 서버가 Admin SDK로 넣는데, Admin SDK는 규칙을 건너뛰니 이 줄에 막히지 않아요. 브라우저에서 주문을 고치거나 지우는 길만 닫는 거예요.")
+W("p3rules", o, "firestore.rules에 orders 블록을 더했어요. 위의 menus 블록은 2강에서 만든 것이에요. 읽기는 두 조건을 모두 만족할 때만 허락해요. 첫째, request.auth가 null이 아니어야 해요. 웹 SDK가 로그인 정보를 실어 보냈다는 뜻이에요. 둘째, 그 사람의 uid가 읽으려는 문서의 userId 칸과 같아야 해요. resource.data는 읽으려는 문서의 내용이에요. 이렇게 해서 a는 userId가 a인 문서만 읽어요. 쓰기는 if false로 막았어요. 주문은 앞 장처럼 서버가 Admin SDK로 넣는데, Admin SDK는 규칙을 건너뛰니 이 줄에 막히지 않아요. 브라우저에서 주문을 고치거나 지우는 길만 닫는 거예요.")
 
 o = [sec("p3my")] + head(P3, "MyOrders: 쿼리에도 같은 조건을 넣어요", NXS)
 fm = ed("f119", "components/MyOrders.tsx", 96, 184, 1060, 19, 18, 35)
@@ -371,13 +371,13 @@ o.append(outline(2, *w2.rect(20, 165, 920, 60), AUTH))
 o.append(caption(620, "코드는 하나인데, 로그인한 사람마다 규칙이 허락하는 문서가 달라요", 3, INK, 30))
 o.append(caption(700, "orders 컬렉션에는 1번과 2번이 다 있어요. 각자 userId가 같은 문서만 읽어요", 4, SUB, 28))
 o.append(why("화면에서 숨기는 게 아니라 Firestore가 남의 문서를 내주지 않아요", 5))
-W("p3ab", o, "두 계정으로 확인해요. a로 아메리카노 2잔을 주문하고 로그아웃한 뒤, b@example.com으로 가입해 모카 1잔을 주문했어요. a의 내 주문에는 1번만, b의 내 주문에는 2번만 보여요. 컬렉션에는 두 문서가 다 있어요. 같은 MyOrders 코드가 돌지만 웹 SDK가 실어 보내는 로그인이 다르니, 규칙이 허락하는 문서도 달라요. 115에서는 서버가 where user_id로 골라 줬다면, 오늘은 Firestore가 규칙으로 남의 문서를 내주지 않아요. 1파트의 민수 두 명 문제가 여기서 풀려요." + SHOT)
+W("p3ab", o, "두 계정으로 확인해요. a로 아메리카노 2잔을 주문하고 로그아웃한 뒤, b@example.com으로 가입해 모카 1잔을 주문했어요. a의 내 주문에는 1번만, b의 내 주문에는 2번만 보여요. 컬렉션에는 두 문서가 다 있어요. 같은 MyOrders 코드가 돌지만 웹 SDK가 실어 보내는 로그인이 다르니, 규칙이 허락하는 문서도 달라요. Supabase 3강에서는 서버가 where user_id로 골라 줬다면, 오늘은 Firestore가 규칙으로 남의 문서를 내주지 않아요. 1파트의 민수 두 명 문제가 여기서 풀려요." + SHOT)
 
 # =====================================================================================================================
 # Part 4: compare
 # =====================================================================================================================
-o = [sec("cmp1")] + head(P4, "115의 Supabase와 119의 Firebase", RC)
-cols = [("", 360), ("115 Supabase", 684), ("119 Firebase", 684)]
+o = [sec("cmp1")] + head(P4, "Supabase 3강과 Firebase 3강", RC)
+cols = [("", 360), ("Supabase 3강", 684), ("Firebase 3강", 684)]
 rws = [("로그인 도구", "supabase-js · @supabase/ssr", "웹 SDK firebase/auth"),
        ("서버가 아는 법", "sb-…-auth-token 쿠키 · getClaims", "__session 쿠키 · verifySessionCookie"),
        ("사용자 번호", "claims의 sub", "uid"),
@@ -388,11 +388,11 @@ rws = [("로그인 도구", "supabase-js · @supabase/ssr", "웹 SDK firebase/au
 o.append(rows_table(96, 184, 1728, cols, rws, 24, 84, 24, {**{(k, 1): PUR for k in range(7)}, **{(k, 2): AUTH for k in range(7)}}))
 o.append(tint(1, 96, 184 + 52 + 84 * 4, 1728, 168, RUL, 0.14))
 o.append(why("누가 왔는지는 둘 다 서버가 쿠키로 확인해요. 읽는 쪽이 달라요", 2))
-W("cmp1", o, "115와 한 표로 비교해요. 로그인 도구는 supabase-js와 웹 SDK예요. 둘 다 로그인 정보를 쿠키에 담고 서버가 확인해요. Supabase는 getClaims로 claims의 sub를, Firebase는 verifySessionCookie로 uid를 꺼내요. 주문 저장도 비슷해요. 서버가 관리자 권한으로 넣어요. 115의 pg는 postgres 계정, 오늘의 Admin SDK는 서비스 계정이라 둘 다 RLS나 규칙을 건너뛰어요. 크게 다른 건 칠한 두 줄이에요. 115에서는 내 주문을 서버가 pg로 읽고, where user_id로 고르는 일도 서버 코드가 했어요. 오늘은 브라우저가 웹 SDK로 바로 읽고, 남의 문서를 막는 일은 보안 규칙이 해요. proxy도 달라요. 115는 요청마다 세션을 새로 고쳤고, 오늘은 쿠키가 있는지만 봐요.")
+W("cmp1", o, "Supabase 3강과 한 표로 비교해요. 로그인 도구는 supabase-js와 웹 SDK예요. 둘 다 로그인 정보를 쿠키에 담고 서버가 확인해요. Supabase는 getClaims로 claims의 sub를, Firebase는 verifySessionCookie로 uid를 꺼내요. 주문 저장도 비슷해요. 서버가 관리자 권한으로 넣어요. Supabase 3강의 pg는 postgres 계정, 오늘의 Admin SDK는 서비스 계정이라 둘 다 RLS나 규칙을 건너뛰어요. 크게 다른 건 칠한 두 줄이에요. Supabase 3강에서는 내 주문을 서버가 pg로 읽고, where user_id로 고르는 일도 서버 코드가 했어요. 오늘은 브라우저가 웹 SDK로 바로 읽고, 남의 문서를 막는 일은 보안 규칙이 해요. proxy도 달라요. Supabase 3강은 요청마다 세션을 새로 고쳤고, 오늘은 쿠키가 있는지만 봐요.")
 
 o = [sec("cmp2")] + head(P4, "Firestore 규칙과 Postgres RLS 정책", RC)
 fz2 = ed("f119", "firestore.rules", 96, 236, 900, 20, 16, 21, min_fs=20)
-o.append(flag(96, 184, "119 · firestore.rules", RUL))
+o.append(flag(96, 184, "3강 · firestore.rules", RUL))
 o.append(fz2.html())
 pol = ["create policy \"내 주문만 읽기\"", "on orders for select", "to authenticated", "using ( (select auth.uid()) = user_id );"]
 fs2 = HlEd(1020, 236, 804, pol, fname="orders 정책", fs=20, path="비교용 · 실행하지 않음", hl=sql_lines, lang="SQL", clip=True, min_fs=20)
@@ -406,7 +406,7 @@ y2 = max(fz2.top + fz2.h, fs2.top + fs2.h) + 50
 o.append(say(96, y2, 1728, "생각은 같아요. 로그인한 사람의 번호와 줄(문서)의 주인 칸이 같을 때만 읽기를 허락해요", INK, 30, 4))
 o.append(say(96, y2 + 110, 1728, "다른 점: 정책이 없으면 RLS는 빈 결과를 주고, Firestore는 쿼리 전체를 거절해요", ERRC, 28, 5))
 o.append(why("규칙도 정책도 데이터 쪽에서 막아요. 서버 코드를 거치지 않는 요청도 막혀요"))
-W("cmp2", o, "보안 규칙을 115의 RLS와 나란히 놓아 봐요. 왼쪽이 오늘의 orders 규칙이에요. 오른쪽은 같은 일을 Supabase의 RLS 정책으로 쓰면 이런 모양이라는 비교용이에요. 115에서는 정책 없이 서버 코드로 막았기 때문에 실행하지 않은 코드이고, Supabase 문서의 정책 예제 모양을 따랐어요. 생각은 같아요. 로그인한 사람의 번호인 request.auth.uid나 auth.uid()가, 그 문서나 줄의 주인 칸인 userId나 user_id와 같을 때만 읽기를 허락해요. 다른 점도 있어요. 115에서 본 것처럼 RLS는 허락하지 않은 줄을 빼고 빈 결과를 줘요. Firestore 규칙은 거름망이 아니어서, 허락하지 않은 문서가 섞일 수 있는 쿼리는 통째로 거절해요. 다음 파트 첫 장에서 실제로 봐요.")
+W("cmp2", o, "보안 규칙을 Supabase 3강의 RLS와 나란히 놓아 봐요. 왼쪽이 오늘의 orders 규칙이에요. 오른쪽은 같은 일을 Supabase의 RLS 정책으로 쓰면 이런 모양이라는 비교용이에요. Supabase 3강에서는 정책 없이 서버 코드로 막았기 때문에 실행하지 않은 코드이고, Supabase 문서의 정책 예제 모양을 따랐어요. 생각은 같아요. 로그인한 사람의 번호인 request.auth.uid나 auth.uid()가, 그 문서나 줄의 주인 칸인 userId나 user_id와 같을 때만 읽기를 허락해요. 다른 점도 있어요. Supabase 3강에서 본 것처럼 RLS는 허락하지 않은 줄을 빼고 빈 결과를 줘요. Firestore 규칙은 거름망이 아니어서, 허락하지 않은 문서가 섞일 수 있는 쿼리는 통째로 거절해요. 다음 파트 첫 장에서 실제로 봐요.")
 
 # =====================================================================================================================
 # Part 5: errors and traps
@@ -444,7 +444,7 @@ wf2 = win(1324, 184 + wf1.h + 24, 500, "formuid-b", HOST + "/my-orders (b)", 95,
 o.append(up(wf2.html(), 4))
 o.append(outline(4, *wf2.rect(40, 164, 290, 62), ERRC))
 o.append(why("폼의 값은 손님이 바꿀 수 있어요. uid는 언제나 getUser()에서 꺼내요", 5))
-W("er2", o, "누구의 주문인지를 폼으로 받으면 어떻게 될까요. 일부러 잘못 만든 코드로 실험했어요. 주문 폼에 로그인한 사람의 uid를 숨은 칸으로 넣고, placeOrder는 formData에서 userId를 꺼내 그대로 addOrder에 넘겨요. a로 로그인한 채 DevTools에서 숨은 칸의 값을 b의 uid로 바꾸고 녹차 3잔을 주문했어요. a의 화면에는 5번 주문을 받았어요가 떠요. 그런데 b로 로그인해 내 주문을 열면 b가 하지 않은 5번 녹차 3잔이 있어요. 숨은 칸도 결국 브라우저가 보내는 값이라 손님이 얼마든지 바꿀 수 있어요. 3번과 4번은 다음 실험에서 curl로 넣은 주문이라 화면에 없어요. 그래서 119의 placeOrder는 getUser가 확인한 user만 써요. uid는 앞 여섯 자만 적었어요." + SHOT)
+W("er2", o, "누구의 주문인지를 폼으로 받으면 어떻게 될까요. 일부러 잘못 만든 코드로 실험했어요. 주문 폼에 로그인한 사람의 uid를 숨은 칸으로 넣고, placeOrder는 formData에서 userId를 꺼내 그대로 addOrder에 넘겨요. a로 로그인한 채 DevTools에서 숨은 칸의 값을 b의 uid로 바꾸고 녹차 3잔을 주문했어요. a의 화면에는 5번 주문을 받았어요가 떠요. 그런데 b로 로그인해 내 주문을 열면 b가 하지 않은 5번 녹차 3잔이 있어요. 숨은 칸도 결국 브라우저가 보내는 값이라 손님이 얼마든지 바꿀 수 있어요. 3번과 4번은 다음 실험에서 curl로 넣은 주문이라 화면에 없어요. 그래서 3강의 placeOrder는 getUser가 확인한 user만 써요. uid는 앞 여섯 자만 적었어요." + SHOT)
 
 o = [sec("er3")] + head(P5, "API도 쿠키 없이는 주문을 받지 않아요", ERRC)
 ca = T["curl-api.txt"]
@@ -460,7 +460,7 @@ fo2 = ed("f119", "app/api/orders/route.ts", 96, 184 + thh + 30, 1100, 20, 22, 28
 o.append(up(fo2.html(), 4))
 o.append(say(1240, 184 + thh + 50, 584, "가짜 쿠키도 verifySessionCookie에서 걸려 401이에요", INK, 26, 4))
 o.append(why("화면 말고 다른 길로 들어와도 같은 getUser()를 지나요", 5))
-W("er3", o, "주문은 화면의 폼 말고도 107에서 만든 POST /api/orders로도 들어올 수 있어요. 그래서 이 route에도 getUser 확인을 넣었어요. curl로 확인해요. 쿠키 없이 보내면 401과 로그인이 필요해요가 와요. __session에 아무 글자나 넣어 보내도 401이에요. verifySessionCookie가 가짜 쿠키를 받아 주지 않으니 getUser가 null을 돌려준 거예요. a로 로그인해서 받은 진짜 쿠키를 넣으면 201과 함께 주문이 만들어져요. 본문의 userId가 a의 uid이고 customer는 a의 이메일이에요. 본문에 누구인지 적는 칸은 없어요. 쿠키 값은 화면에 싣지 않았어요." + TERM + PRET)
+W("er3", o, "주문은 화면의 폼 말고도 Next.js 14강에서 만든 POST /api/orders로도 들어올 수 있어요. 그래서 이 route에도 getUser 확인을 넣었어요. curl로 확인해요. 쿠키 없이 보내면 401과 로그인이 필요해요가 와요. __session에 아무 글자나 넣어 보내도 401이에요. verifySessionCookie가 가짜 쿠키를 받아 주지 않으니 getUser가 null을 돌려준 거예요. a로 로그인해서 받은 진짜 쿠키를 넣으면 201과 함께 주문이 만들어져요. 본문의 userId가 a의 uid이고 customer는 a의 이메일이에요. 본문에 누구인지 적는 칸은 없어요. 쿠키 값은 화면에 싣지 않았어요." + TERM + PRET)
 
 o = [sec("er4")] + head(P5, "httpOnly 쿠키는 자바스크립트가 못 읽어요", ERRC)
 rows = [("dim", "> document.cookie"), ("err", json.dumps(TX["doc_cookie"]))]
@@ -566,7 +566,7 @@ for k, (ic, c, t_) in enumerate(items):
     o.append(f'<div{rise(k + 1)} style="position:absolute;left:96px;top:{y}px;width:1728px;height:120px;display:flex;flex-direction:row;align-items:center;gap:34px;border-bottom:2px solid {LINE}">'
              f'<x-icon name="{ic}" style="width:56px;height:56px;flex:none;color:{c}"></x-icon>'
              + p(f"flex:1;font-size:32px;line-height:1.4;color:{INK};word-break:keep-all", e(t_)) + '</div>')
-W("recap", o, "오늘 배운 것을 다섯 줄로 모았어요. 로그인 방법은 콘솔에서 켜고, 연습은 에뮬레이터로 했어요. 로그인은 브라우저의 웹 SDK가 하고, 서버는 ID 토큰을 받아 세션 쿠키로 바꿨어요. 서버 코드는 getUser 하나로 사람을 확인해요. 주문은 서버가 넣고 주인은 세션의 uid예요. 내 주문은 브라우저가 읽고, 보안 규칙이 남의 문서를 막아요. 쿼리에도 같은 조건을 넣어야 해요. 다음 120에서는 주문 현황을 실시간으로 보여 줘요.")
+W("recap", o, "오늘 배운 것을 다섯 줄로 모았어요. 로그인 방법은 콘솔에서 켜고, 연습은 에뮬레이터로 했어요. 로그인은 브라우저의 웹 SDK가 하고, 서버는 ID 토큰을 받아 세션 쿠키로 바꿨어요. 서버 코드는 getUser 하나로 사람을 확인해요. 주문은 서버가 넣고 주인은 세션의 uid예요. 내 주문은 브라우저가 읽고, 보안 규칙이 남의 문서를 막아요. 쿼리에도 같은 조건을 넣어야 해요. 다음 4강에서는 주문 현황을 실시간으로 보여 줘요.")
 
 o = [sec("cheatsheet")] + head("정리", "한 장 요약", RC)
 CA = [("브라우저", "getAuth(app)\nawait signInWithEmailAndPassword(auth, email, pw);\nawait signInWithPopup(auth, new GoogleAuthProvider());"),
@@ -603,8 +603,8 @@ W("cheatsheet", o, "오늘 쓴 줄을 한 장에 모았어요. 왼쪽은 로그�
 
 # ---------- order and toc ----------
 PARTS = [("Lightbulb", ERRC, "왜 필요한가", "why", "big2"), ("Play", BL, "가장 작은 예제", "min1", "min7"), ("Search", NXS, "하나씩 보기", "p3cookie", "p3ab"),
-         ("Clock", RC, "115와 비교", "cmp1", "cmp2"), ("Warning", RED, "오류와 함정", "er1", "er5"), ("Star", GR, "실제 상황", "rt1", "rt3")]
-for key, d_, st in [("intro", "들어가기", "cover"), ("p1", "왜 필요한가", "why"), ("p2", "가장 작은 예제", "min1"), ("p3", "하나씩 보기", "p3cookie"), ("p4", "115와 비교", "cmp1"),
+         ("Clock", RC, "Supabase 3강과 비교", "cmp1", "cmp2"), ("Warning", RED, "오류와 함정", "er1", "er5"), ("Star", GR, "실제 상황", "rt1", "rt3")]
+for key, d_, st in [("intro", "들어가기", "cover"), ("p1", "왜 필요한가", "why"), ("p2", "가장 작은 예제", "min1"), ("p3", "하나씩 보기", "p3cookie"), ("p4", "Supabase 3강과 비교", "cmp1"),
                     ("p5", "오류와 함정", "er1"), ("p6", "실제 상황", "rt1"), ("wrap", "정리", "trouble")]:
     SECTIONS[key] = {"description": d_, "start": st}
 want = ["cover", "toc", "why", "big", "big2", "min1", "min2", "min3", "min4", "min5", "min6", "min7",
@@ -625,8 +625,8 @@ for i, (ic, c, h, a_, b_) in enumerate(PARTS):
              f'<p style="flex:1;font-size:40px;font-weight:700;color:{INK}">{e(h)}</p><p style="font-size:28px;color:{GRAY}">{rng}</p></div>')
 t.append(f'<p style="position:absolute;left:96px;top:880px;font-size:30px;color:{SUB}">{page.get("trouble", 0)}~{page.get("cheatsheet", 0)}쪽은 막힐 때 보는 표, 정리, 한 장 요약이에요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
-    f.write("\n".join(t) + "\n<aside>" + e("1파트는 아무 이름으로 주문하고 누구나 모든 주문을 보던 118에서 출발해 오늘의 흐름을 봐요. 2파트는 로그인 방법 켜기, Auth 만들기, 로그인 화면, 세션 쿠키, getUser, proxy까지 가장 작은 로그인을 만들어요. 3파트는 쿠키 속 값, 위쪽 메뉴, 주문 폼과 Server Action, orders 컬렉션, 보안 규칙, 내 주문을 하나씩 봐요. 4파트는 115의 Supabase와 비교하고, 5파트는 실제로 만난 함정 다섯이에요. 6파트는 구글 로그인, 세션 끊기, 두 로그인이 어긋날 때예요. 끝에는 막힐 때 보는 표와 정리를 모았어요.") + "</aside>\n</section>\n")
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-17T06:00:00Z"}, "lists": "js", "title": "Firebase 3: Auth", "order": ORDER, "sections": SECTIONS,
+    f.write("\n".join(t) + "\n<aside>" + e("1파트는 아무 이름으로 주문하고 누구나 모든 주문을 보던 2강에서 출발해 오늘의 흐름을 봐요. 2파트는 로그인 방법 켜기, Auth 만들기, 로그인 화면, 세션 쿠키, getUser, proxy까지 가장 작은 로그인을 만들어요. 3파트는 쿠키 속 값, 위쪽 메뉴, 주문 폼과 Server Action, orders 컬렉션, 보안 규칙, 내 주문을 하나씩 봐요. 4파트는 Supabase 3강과 비교하고, 5파트는 실제로 만난 함정 다섯이에요. 6파트는 구글 로그인, 세션 끊기, 두 로그인이 어긋날 때예요. 끝에는 막힐 때 보는 표와 정리를 모았어요.") + "</aside>\n</section>\n")
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-17T06:00:00Z"}, "lists": "js", "title": "로그인 (Auth)", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},
         "designSystems": []}

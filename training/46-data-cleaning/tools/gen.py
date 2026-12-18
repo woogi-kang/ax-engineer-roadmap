@@ -389,8 +389,8 @@ def nan_style():
 
 # ---------- cover ----------
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 46</p>',
-       f'<h1{SLAM(1)} style="font-size:96px;font-weight:900;line-height:1.1;color:#F6F5F1">데이터<br>정리하기</h1>',
+       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 데이터 분석 2강</p>',
+       f'<h1{SLAM(1)} style="font-size:96px;font-weight:900;line-height:1.1;color:#F6F5F1">데이터 전처리<br>(타이타닉)</h1>',
        '<p style="font-size:40px;line-height:1.4;color:#BFC6D4">타이타닉 승객 891명의<br>빈칸, 튀는 값, 겹친 행 다듬기</p>']
 cov.append(f'<div id="cov-card" style="position:absolute;left:1010px;top:250px;width:770px;height:580px;background:#FFFFFF;border-radius:24px;padding:44px 48px;display:flex;flex-direction:column;gap:18px">'
            + p(f"font-family:{MONO};font-size:30px;font-weight:700;color:{INK};white-space:pre", "df.isnull().sum()") + '</div>')
@@ -408,7 +408,7 @@ W("cover", cov, "오늘은 머신러닝에 넣기 전에 데이터를 다듬는 
 ORDER.append("toc")
 
 # ---------- setup ----------
-o = [sec("setup")] + head("들어가기", "45의 ml-basics에 seaborn과 matplotlib을 더해요", JP)
+o = [sec("setup")] + head("들어가기", "1강의 ml-basics에 seaborn과 matplotlib을 더해요", JP)
 TL = [("$", "cd ml-basics"), ("$", "uv add seaborn matplotlib"), ("o", "Resolved 44 packages in 15ms"), ("o", "Installed 8 packages in 7ms"),
       ("o", " + contourpy==1.4.0"), ("o", "…"), ("o", " + matplotlib==3.11.2"), ("o", " + pillow==13.0.0"), ("o", " + pyparsing==3.3.3"), ("o", " + seaborn==0.13.2")]
 TT_, TW_, FT = 214, 1000, 29
@@ -419,16 +419,16 @@ o.append(tag(96 + 34 + FT * 0.6 * 19 + 40, TT_ + 26 + 9.5 * LHt, "연습용 데�
 o.append(box(2, 96 + 34 - 10, TT_ + 26 + 6 * LHt - 4, FT * 0.6 * 22 + 20, LHt + 8, "#9FD6F2", 4, 10))
 o.append(tag(96 + 34 + FT * 0.6 * 22 + 40, TT_ + 26 + 6.5 * LHt, "그래프를 그려요", BL, 2, 26))
 o.append(p(f"position:absolute;left:96px;top:{TT_ + 26 + 10 * LHt + 60:.0f}px;width:1000px;font-size:24px;line-height:1.6;color:{GRAY}",
-           "45를 안 했다면 먼저 아래 세 명령을 쳐요.<br>" + f'<span style="font-family:{MONO};font-size:22px">uv init ml-basics, uv add numpy pandas, uv add --dev ipykernel</span>'))
+           "1강을 안 했다면 먼저 아래 세 명령을 쳐요.<br>" + f'<span style="font-family:{MONO};font-size:22px">uv init ml-basics, uv add numpy pandas, uv add --dev ipykernel</span>'))
 steps_ = [p(f"font-size:30px;color:{INK}", "VS Code로 ml-basics 폴더 열기"),
           p(f"font-size:30px;color:{INK}", "새 파일") + p(f"font-family:{MONO};font-size:28px;font-weight:700;color:{JP}", NB) + p(f"font-size:30px;color:{INK}", "만들기"),
           p(f"font-size:30px;color:{INK}", "오른쪽 위 커널에서 .venv 고르기"),
           p(f"font-size:30px;color:{INK}", "첫 셀은 인터넷이 연결된 채로 실행")]
-o.append(p(f"position:absolute;left:1180px;top:226px;font-size:32px;font-weight:700;color:{JP}", "노트북 열기 (10)", rise(3)))
+o.append(p(f"position:absolute;left:1180px;top:226px;font-size:32px;font-weight:700;color:{JP}", "노트북 열기 (터미널과 Git 10강)", rise(3)))
 for i, inner in enumerate(steps_):
     o.append(f'<div data-build-in="rise order 3"{DELAY(90 + i * 90)} style="position:absolute;left:1180px;top:{300 + i * 128}px;width:660px;height:110px;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:14px;border-bottom:2px solid {LINE}">' + num(i + 1, JP, 34) + inner + '</div>')
 o.append(caption("패키지는 늘 uv add로 넣어요. VS Code 알림의 Install 버튼은 누르지 않아요.", 900, 4))
-W("setup", o, "45에서 만든 ml-basics 프로젝트를 그대로 써요. 터미널에서 uv add seaborn matplotlib을 치면 두 패키지와 그림 저장용 pillow 같은 도우미가 같이 들어와요. seaborn은 그래프 도구인데 연습용 데이터를 내려받는 load_dataset도 있어요. matplotlib은 6파트에서 나이 그래프를 그려요. VS Code에서 titanic.ipynb를 만들고 커널은 .venv로 골라요. 첫 셀이 데이터를 인터넷에서 받아 오니 연결된 채로 실행해요. 출력 가운데 줄은 줄였어요. 버전 숫자는 실행한 날에 따라 달라요." + REAL)
+W("setup", o, "1강에서 만든 ml-basics 프로젝트를 그대로 써요. 터미널에서 uv add seaborn matplotlib을 치면 두 패키지와 그림 저장용 pillow 같은 도우미가 같이 들어와요. seaborn은 그래프 도구인데 연습용 데이터를 내려받는 load_dataset도 있어요. matplotlib은 6파트에서 나이 그래프를 그려요. VS Code에서 titanic.ipynb를 만들고 커널은 .venv로 골라요. 첫 셀이 데이터를 인터넷에서 받아 오니 연결된 채로 실행해요. 출력 가운데 줄은 줄였어요. 버전 숫자는 실행한 날에 따라 달라요." + REAL)
 
 # ---------- part 1 ----------
 o = [sec("why")] + head(EB1, "실제 데이터에는 빈칸, 튀는 값, 겹친 행이 섞여 있어요", K1)
@@ -480,10 +480,10 @@ o = [sec("min")] + head(EB1, "가장 짧은 시작: 타이타닉 표를 불러�
 T = 200
 CFS[0] = 32
 o += cell({"id": "c-min", "lines": LOAD, "n": 1, "out": ["(891, 15)"]}, 96, T, 1728, sel="c-min")
-o.append(tag(cx(96, LOAD[1]) + 40, ly(T, 1), "import 모듈 as 별명 (28). 다들 sns로 불러요", GRAY, 1, 26))
+o.append(tag(cx(96, LOAD[1]) + 40, ly(T, 1), "import 모듈 as 별명 (파이썬 프로그래밍 17강). 다들 sns로 불러요", GRAY, 1, 26))
 o.append(underline(2, cx(96, "df = "), cx(96, LOAD[3]), ly(T, 3) + LH() / 2 - 4, BL, 5))
 o.append(tag(cx(96, LOAD[3]) + 40, ly(T, 3), "연습용 데이터를 내려받아 표로 만들어요", BL, 2, 26))
-o.append(tag(cx(96, "(891, 15)", True) + 40, oy(T, 5, 0), "(행, 열). 45의 shape예요", GR, 3, 26))
+o.append(tag(cx(96, "(891, 15)", True) + 40, oy(T, 5, 0), "(행, 열). 1강의 shape예요", GR, 3, 26))
 COLS = [("survived", "살았으면 1"), ("pclass", "객실 등급 1, 2, 3"), ("sex", "성별"), ("age", "나이"), ("sibsp", "형제, 배우자 수"),
         ("parch", "부모, 자식 수"), ("fare", "요금"), ("embarked", "탄 항구 첫 글자"), ("class", "등급 글자"), ("who", "man, woman, child"),
         ("adult_male", "성인 남자인지"), ("deck", "갑판 A~G"), ("embark_town", "탄 항구 이름"), ("alive", "살았는지 글자"), ("alone", "혼자 탔는지")]
@@ -493,7 +493,7 @@ o.append(f'<div{STAGGER(4, 40)} style="position:absolute;left:96px;top:{GY0}px;w
          + "".join(f'<div style="width:330px;height:72px;flex:none;display:flex;flex-direction:row;align-items:center;gap:12px;border-bottom:2px solid {LINE}">'
                    + p(f"font-family:{MONO};font-size:22px;font-weight:700;color:{K1 if c in ('age', 'deck', 'embark_town', 'embarked', 'fare') else INK};white-space:nowrap", e(c))
                    + p(f"font-size:21px;color:{SUB};white-space:nowrap", e(d)) + '</div>' for c, d in COLS) + '</div>')
-W("min", o, "seaborn의 load_dataset에 데이터 이름을 넣으면 인터넷에서 연습용 데이터를 받아 pandas 표로 돌려줘요. 28에서 배운 import 모듈 as 별명으로 seaborn을 sns라고 불러요. 표 이름은 df로 짓는 게 관례예요. DataFrame의 앞 글자예요. shape는 45에서 본 것처럼 (행, 열)이에요. 승객 891명, 열 15개예요. 아래는 열 이름과 뜻이에요. 파랗게 칠한 다섯 열을 오늘 주로 다뤄요." + REAL)
+W("min", o, "seaborn의 load_dataset에 데이터 이름을 넣으면 인터넷에서 연습용 데이터를 받아 pandas 표로 돌려줘요. 파이썬 프로그래밍 17강에서 배운 import 모듈 as 별명으로 seaborn을 sns라고 불러요. 표 이름은 df로 짓는 게 관례예요. DataFrame의 앞 글자예요. shape는 1강에서 본 것처럼 (행, 열)이에요. 승객 891명, 열 15개예요. 아래는 열 이름과 뜻이에요. 파랗게 칠한 다섯 열을 오늘 주로 다뤄요." + REAL)
 
 # ---------- part 2 ----------
 o = [sec("info")] + head(EB2, "info()는 열마다 빈칸이 아닌 칸 수와 타입을 알려 줘요", K2)
@@ -520,7 +520,7 @@ o.append(underline(3, IL + CW * 34, IL + CW * 37, my(IT, 7, IFS, ILH) + IFS * 0.
 o.append(tag(IL + CW * 58 + 20, my(IT, 7, IFS, ILH), "str: 글자 열 (pandas 3부터 이 이름)", BL, 3, 23))
 o.append(underline(4, IL + CW * 34, IL + CW * 42, my(IT, 13, IFS, ILH) + IFS * 0.6, K4, 4))
 o.append(tag(IL + CW * 58 + 20, my(IT, 13, IFS, ILH), "category: 정해진 값 몇 개만 (3파트)", K4, 4, 23))
-W("info", o, "info는 표의 목차예요. 맨 위 RangeIndex는 행이 891개라는 뜻이에요. 열마다 Non-Null Count는 비어 있지 않은 칸 수예요. 891보다 적은 열에 빈칸이 있어요. age는 714라서 177칸이 비었고, deck은 203이라 688칸이 비었어요. Dtype은 칸에 든 값의 종류예요. 45의 int64와 float64 말고 str과 category가 보여요. str은 글자 열이고 pandas 3부터 이 이름으로 나와요. 예전 자료에는 object로 나와요. category는 정해진 값 몇 개만 들어가는 열이고 3파트에서 다시 만나요." + REAL, ("p2", "훑어보고 빈칸 찾기"))
+W("info", o, "info는 표의 목차예요. 맨 위 RangeIndex는 행이 891개라는 뜻이에요. 열마다 Non-Null Count는 비어 있지 않은 칸 수예요. 891보다 적은 열에 빈칸이 있어요. age는 714라서 177칸이 비었고, deck은 203이라 688칸이 비었어요. Dtype은 칸에 든 값의 종류예요. 1강의 int64와 float64 말고 str과 category가 보여요. str은 글자 열이고 pandas 3부터 이 이름으로 나와요. 예전 자료에는 object로 나와요. category는 정해진 값 몇 개만 들어가는 열이고 3파트에서 다시 만나요." + REAL, ("p2", "훑어보고 빈칸 찾기"))
 
 o = [sec("describe")] + head(EB2, "describe()는 숫자 열의 개수, 평균, 사분위수를 보여 줘요", K2)
 T = 196
@@ -585,7 +585,7 @@ for i, v in enumerate(AGEV):
 o.append(p(f"position:absolute;left:{MX}px;top:{280 + 6 * 82}px;width:320px;text-align:center;font-family:{MONO};font-size:28px;color:{GRAY}", "⋮"))
 o.append(label(MX, 330 + 6 * 82, "isnull(): 비었으면 True", GRAY, 26, fade(3)))
 o.append(p(f"position:absolute;left:{MX}px;top:{378 + 6 * 82}px;width:700px;font-size:26px;font-weight:700;line-height:1.4;color:{RED}", "sum(): True를 1로 세서 177", fade(4)))
-W("isnull", o, "isnull은 칸마다 비었으면 True, 아니면 False를 돌려줘요. 45에서 배열에 비교를 하면 칸마다 True, False가 나왔던 것과 같아요. 그 표에 sum을 붙이면 True를 1, False를 0으로 세서 열마다 빈칸 수가 나와요. 오른쪽 그림은 age 열의 앞 여섯 칸이에요. 5번 승객의 나이가 비어서 True예요. 빨간 막대 넷이 오늘 채울 열이에요. deck은 891칸 중 688칸이 비었어요." + REAL)
+W("isnull", o, "isnull은 칸마다 비었으면 True, 아니면 False를 돌려줘요. 1강에서 배열에 비교를 하면 칸마다 True, False가 나왔던 것과 같아요. 그 표에 sum을 붙이면 True를 1, False를 0으로 세서 열마다 빈칸 수가 나와요. 오른쪽 그림은 age 열의 앞 여섯 칸이에요. 5번 승객의 나이가 비어서 True예요. 빨간 막대 넷이 오늘 채울 열이에요. deck은 891칸 중 688칸이 비었어요." + REAL)
 
 o = [sec("loc-null")] + head(EB2, "loc[조건, 열]로 빈칸인 행만 골라 봐요", K2)
 T = 196
@@ -606,7 +606,7 @@ o.append(f'<div{fade(2)} style="position:absolute;left:{96 + 85 + 70}px;top:{LT}
 o.append(tag(96 + 85 + 70 + sum(LW) + 60, LT + 31, "고른 열 세 개", TEAL, 2, 30))
 o.append(tag(96 + 85 + 70 + sum(LW) + 60, LT + 62 * 3.5, "나이가 빈 행만 남았어요. 번호는 원래 번호", BL, 1, 30))
 o.append(caption("빈칸 승객이 3등석에 많아 보여요. 고르기 전에 이렇게 직접 봐요.", 930, 3))
-W("loc-null", o, "빈칸이 어떤 행인지 눈으로 보려면 loc을 써요. 45에서 loc[행 번호, 열 이름]으로 칸 하나를 골랐는데, 행 자리에 True, False Series를 넣으면 True인 행만 골라요. 열 자리에 열 이름 리스트를 넣으면 그 열만 남아요. 파란 칸이 행, 청록 칸이 열이에요. 왼쪽 번호 5, 17, 19는 원래 행 번호를 그대로 들고 와요. head를 붙여서 앞 다섯 줄만 봤어요." + REAL)
+W("loc-null", o, "빈칸이 어떤 행인지 눈으로 보려면 loc을 써요. 1강에서 loc[행 번호, 열 이름]으로 칸 하나를 골랐는데, 행 자리에 True, False Series를 넣으면 True인 행만 골라요. 열 자리에 열 이름 리스트를 넣으면 그 열만 남아요. 파란 칸이 행, 청록 칸이 열이에요. 왼쪽 번호 5, 17, 19는 원래 행 번호를 그대로 들고 와요. head를 붙여서 앞 다섯 줄만 봤어요." + REAL)
 
 # ---------- part 3 ----------
 o = [sec("mean-median")] + head(EB3, "평균은 큰 값에 끌려가고, 중앙값은 가운데 줄 선 값이에요", K3)
@@ -647,7 +647,7 @@ o += cell({"id": "c-fa", "lines": FA, "n": 8, "out": ["np.int64(0)"]}, 96, T, 17
 o.append(underline(1, cx(96, 'df.loc[:, "age"] = '), cx(96, FA[1]), ly(T, 1) + LH() / 2 - 4, K3, 5))
 o.append(tag(cx(96, FA[1]) + 40, ly(T, 1), "새 열을 돌려줘요", K3, 1, 26))
 o.append(underline(2, cx(96, "df.loc["), cx(96, "df.loc[:"), ly(T, 1) + LH() / 2 - 4, BL, 5))
-o.append(label(96 + 105, oy(T, 3, 0) + 44, 'df.loc[:, "age"]의 콜론(:)은 모든 행이에요 (13의 [:])', BL, 26, fade(2)))
+o.append(label(96 + 105, oy(T, 3, 0) + 44, 'df.loc[:, "age"]의 콜론(:)은 모든 행이에요 (파이썬 프로그래밍 2강의 [:])', BL, 26, fade(2)))
 o.append(tag(cx(96, "np.int64(0)", True) + 40, oy(T, 3, 0), "남은 빈칸 0", GR, 4, 26))
 AY = 640
 AV = ["22.0", "38.0", "26.0", "35.0", "35.0", "NaN", "54.0", "2.0", "27.0", "14.0", "4.0", "58.0", "20.0", "39.0", "14.0", "55.0", "2.0", "NaN"]
@@ -663,7 +663,7 @@ for i, v in enumerate(AV):
     else:
         o.append(vbox(x, y, 150, 90, v, "#C9CED8", CARD, 28))
 o.append(caption("df[\"age\"] = df[\"age\"].fillna(mean_age)로 써도 같아요.", 950, 4))
-W("fill-age", o, "fillna는 빈칸인 칸만 골라 괄호 안의 값을 넣은 새 열을 돌려줘요. 원래 열은 그대로라서 왼쪽에 다시 넣어야 바뀌어요. 수업 코드는 df.loc[:, \"age\"]에 넣었어요. 콜론 하나는 13의 슬라이싱 [:]처럼 처음부터 끝까지라는 뜻이라 모든 행의 age 칸이에요. df[\"age\"] =로 써도 결과가 같아요. 마지막 줄로 다시 세어 보면 빈칸이 0이에요. np.int64(0)은 NumPy가 센 정수 0이라는 표시예요." + REAL)
+W("fill-age", o, "fillna는 빈칸인 칸만 골라 괄호 안의 값을 넣은 새 열을 돌려줘요. 원래 열은 그대로라서 왼쪽에 다시 넣어야 바뀌어요. 수업 코드는 df.loc[:, \"age\"]에 넣었어요. 콜론 하나는 파이썬 프로그래밍 2강의 슬라이싱 [:]처럼 처음부터 끝까지라는 뜻이라 모든 행의 age 칸이에요. df[\"age\"] =로 써도 결과가 같아요. 마지막 줄로 다시 세어 보면 빈칸이 0이에요. np.int64(0)은 NumPy가 센 정수 0이라는 표시예요." + REAL)
 
 o = [sec("embark-count")] + head(EB3, "value_counts(dropna=False)로 빈칸까지 같이 세요", K3)
 T = 196
@@ -681,7 +681,7 @@ for k, (n_, v) in enumerate([("Southampton", 644), ("Cherbourg", 168), ("Queenst
     o.append(p(f"position:absolute;left:96px;top:{y}px;width:250px;font-family:{MONO};font-size:30px;font-weight:700;line-height:64px;color:{INK}", n_, rise(3)))
     o.append(bar(360, y + 10, v / 644 * 1100, 44, K3 if k == 0 else "#9CC9CD", WIPE(3) + DELAY(k * 120)))
 o.append(tag(360 + 1100 + 30, VY + 32, "가장 많아요: 최빈값", K3, 4, 28))
-W("embark-count", o, "글자 열은 평균을 낼 수 없어서 가장 많이 나온 값으로 채워요. 먼저 값마다 몇 번 나왔는지 세요. 45의 value_counts는 빈칸을 빼고 세서 왼쪽처럼 NaN이 안 보여요. dropna=False를 넣으면 빈칸도 한 줄로 세어 줘요. dropna는 빈칸을 뺀다는 뜻이고 False로 끄는 거예요. 탑승 항구는 Southampton이 644번으로 가장 많고 빈칸은 2개예요. 가장 많이 나온 값을 최빈값이라고 해요." + REAL)
+W("embark-count", o, "글자 열은 평균을 낼 수 없어서 가장 많이 나온 값으로 채워요. 먼저 값마다 몇 번 나왔는지 세요. 1강의 value_counts는 빈칸을 빼고 세서 왼쪽처럼 NaN이 안 보여요. dropna=False를 넣으면 빈칸도 한 줄로 세어 줘요. dropna는 빈칸을 뺀다는 뜻이고 False로 끄는 거예요. 탑승 항구는 Southampton이 644번으로 가장 많고 빈칸은 2개예요. 가장 많이 나온 값을 최빈값이라고 해요." + REAL)
 
 o = [sec("mode")] + head(EB3, "최빈값은 mode()[0]으로 꺼내서 채워요", K3)
 T = 196
@@ -702,7 +702,7 @@ o.append(arrow(70, K3, fade(2), f"position:absolute;left:{SX0 + 215}px;top:590px
 o.append(label(SX0 + 270, 585, "[0]", K3, 32, fade(2), True))
 o.append(vbox(SX0, 690, 500, 100, "Southampton", K3, "#FFFFFF", 32, fade(2)))
 o.append(p(f"position:absolute;left:{SX0}px;top:806px;width:500px;font-size:26px;line-height:1.4;color:{SUB}", "첫 번째 값 하나만 꺼내요.", fade(2)))
-W("mode", o, "mode는 가장 많이 나온 값을 돌려주는데, 값이 하나뿐이어도 0번 칸에 담긴 Series로 줘요. 같이 1등인 값이 여럿이면 줄이 늘어나기 때문이에요. 그래서 뒤에 [0]을 붙여 첫 번째 값 하나만 꺼내요. 13에서 리스트[0]으로 첫 칸을 꺼내던 것과 같아요. Southampton을 fillna에 넣으면 빈칸 두 개가 채워져서 644가 646이 돼요. [0]을 빠뜨리면 생기는 일은 5파트에서 봐요." + REAL)
+W("mode", o, "mode는 가장 많이 나온 값을 돌려주는데, 값이 하나뿐이어도 0번 칸에 담긴 Series로 줘요. 같이 1등인 값이 여럿이면 줄이 늘어나기 때문이에요. 그래서 뒤에 [0]을 붙여 첫 번째 값 하나만 꺼내요. 파이썬 프로그래밍 2강에서 리스트[0]으로 첫 칸을 꺼내던 것과 같아요. Southampton을 fillna에 넣으면 빈칸 두 개가 채워져서 644가 646이 돼요. [0]을 빠뜨리면 생기는 일은 5파트에서 봐요." + REAL)
 
 o = [sec("embarked")] + head(EB3, "embarked는 embark_town의 첫 글자로 채워요", K3)
 T = 196
@@ -723,7 +723,7 @@ for k, (town, ch) in enumerate([("Southampton", "S"), ("Cherbourg", "C"), ("Quee
     o.append(arrow(60, "#C9CED8", fade(2), f"position:absolute;left:{LX + 300}px;top:{y + 30}px"))
     o.append(vbox(LX + 400, y, 90, 90, ch, K3, K3BG, 38, fly(2, f"ch-{k}", DELAY(k * 120))))
 o.append(label(LX, 500, ".str[0]: 글자마다 0번 칸", K3, 28, rise(2)))
-W("embarked", o, "embarked와 embark_town은 같은 정보를 다르게 적은 열이에요. 위 셀처럼 두 열은 61번과 829번 행이 똑같이 비어 있었어요. embark_town은 앞 장에서 채웠으니 그 첫 글자를 따오면 embarked도 채워져요. .str은 글자 열의 값마다 글자 기능을 쓰게 해 주고, [0]은 13의 문자열 인덱스처럼 0번 글자예요. Southampton은 S, Cherbourg는 C, Queenstown은 Q가 돼요. 다시 세어 보면 두 열 모두 빈칸이 0이에요." + REAL)
+W("embarked", o, "embarked와 embark_town은 같은 정보를 다르게 적은 열이에요. 위 셀처럼 두 열은 61번과 829번 행이 똑같이 비어 있었어요. embark_town은 앞 장에서 채웠으니 그 첫 글자를 따오면 embarked도 채워져요. .str은 글자 열의 값마다 글자 기능을 쓰게 해 주고, [0]은 파이썬 프로그래밍 2강의 문자열 인덱스처럼 0번 글자예요. Southampton은 S, Cherbourg는 C, Queenstown은 Q가 돼요. 다시 세어 보면 두 열 모두 빈칸이 0이에요." + REAL)
 
 o = [sec("deck")] + head(EB3, "category 열은 칸을 먼저 늘리고 채워요", K3)
 T = 196
@@ -822,7 +822,7 @@ CFS[0] = 22
 o += cell({"id": "c-ol2", "lines": ['df[(df["fare"] < lower) & (df["fare"] > upper)].shape'], "n": 20, "out": ["(0, 15)"]}, 880, OT + 66 * 4, 944, attrs=rise(3))
 o.append(tag(cx(880, "(0, 15)", True) + 30, oy(OT + 66 * 4, 1, 0), "&로 바꾸면 0행: 둘 다 맞는 요금은 없어요", RED, 3, 24))
 CFS[0] = 30
-W("outliers", o, "울타리 밖은 아래 기준보다 작거나 위 기준보다 큰 행이에요. 두 조건 중 하나만 맞아도 고르니까 45의 & 대신 |를 써요. |는 또는이라는 뜻이고 조건마다 괄호로 감싸는 것도 &와 같아요. 116명이 걸렸고 앞 다섯 명은 모두 1등석이에요. 오른쪽 아래처럼 &로 바꾸면 65.63보다 크면서 -26.72보다 작은 값은 없어서 0행이 나와요. 오류 없이 조용히 틀리니 조심해요." + REAL)
+W("outliers", o, "울타리 밖은 아래 기준보다 작거나 위 기준보다 큰 행이에요. 두 조건 중 하나만 맞아도 고르니까 1강의 & 대신 |를 써요. |는 또는이라는 뜻이고 조건마다 괄호로 감싸는 것도 &와 같아요. 116명이 걸렸고 앞 다섯 명은 모두 1등석이에요. 오른쪽 아래처럼 &로 바꾸면 65.63보다 크면서 -26.72보다 작은 값은 없어서 0행이 나와요. 오류 없이 조용히 틀리니 조심해요." + REAL)
 
 o = [sec("drop")] + head(EB4, "튀는 값 중 512만 지우고, 표[조건]을 다시 담아요", K4)
 T = 196
@@ -879,7 +879,7 @@ CFS[0] = 24
 o += cell({"id": "c-font", "lines": FONTC, "n": 26}, 96, T, 900, sel="c-font")
 o.append(hl(96, T, 900, 4, 2, "mark", 1, "Windows"))
 o.append(hl(96, T, 900, 6, 2, "run", 2, "Mac"))
-o.append(tag(cx(96, FONTC[3]) + 30, ly(T, 3), "17의 if, elif", GRAY, None, 24))
+o.append(tag(cx(96, FONTC[3]) + 30, ly(T, 3), "파이썬 프로그래밍 6강의 if, elif", GRAY, None, 24))
 IW, IX = 440, 1100
 IH = IW * 787 / 1040
 o.append(img(IX, 200, IW, "broken-1.png", rise(3), "img-broken"))
@@ -889,7 +889,7 @@ o.append(p(f"position:absolute;left:{IX + IW + 30}px;top:{240 + IH * 1.5 - 40:.0
 o.append(mono(96 + 105, 560, ["UserWarning: Glyph 45208 (\\N{HANGUL SYLLABLE NA})", "missing from font(s) DejaVu Sans."], 22, 1.45, RED, rise(3)))
 o.append(p(f"position:absolute;left:{96 + 105}px;top:650px;width:820px;font-size:26px;line-height:1.5;color:{SUB}", "기본 글꼴 DejaVu Sans에 한글이 없어서 네모로 나와요.", rise(3)))
 o.append(caption("Windows는 맑은 고딕, Mac은 AppleGothic을 골라요.", 900, 5))
-W("font", o, "matplotlib의 기본 글꼴에는 한글이 없어서 제목과 축 이름이 네모로 깨져요. 셀 아래에는 글자를 못 찾았다는 UserWarning이 글자마다 나와요. platform.system은 지금 컴퓨터가 Windows인지 Mac인지 이름을 돌려줘요. Mac은 Darwin이라고 나와요. 17의 if와 elif로 Windows면 맑은 고딕, Mac이면 AppleGothic을 rcParams에 정해요. 한 번 실행하면 그 노트북의 그래프에 계속 적용돼요. 오른쪽 그림은 리눅스에서 만들어서 맑은 고딕 대신 나눔고딕으로 그렸어요. 왼쪽은 글꼴을 정하지 않은 같은 그래프예요." + REAL, ("p5", "그래프와 오류"))
+W("font", o, "matplotlib의 기본 글꼴에는 한글이 없어서 제목과 축 이름이 네모로 깨져요. 셀 아래에는 글자를 못 찾았다는 UserWarning이 글자마다 나와요. platform.system은 지금 컴퓨터가 Windows인지 Mac인지 이름을 돌려줘요. Mac은 Darwin이라고 나와요. 파이썬 프로그래밍 6강의 if와 elif로 Windows면 맑은 고딕, Mac이면 AppleGothic을 rcParams에 정해요. 한 번 실행하면 그 노트북의 그래프에 계속 적용돼요. 오른쪽 그림은 리눅스에서 만들어서 맑은 고딕 대신 나눔고딕으로 그렸어요. 왼쪽은 글꼴을 정하지 않은 같은 그래프예요." + REAL, ("p5", "그래프와 오류"))
 
 o = [sec("hist")] + head(EB5, "ax.hist는 값을 구간 20개로 나눠 사람 수를 막대로 그려요", K6)
 T = 196
@@ -907,7 +907,7 @@ o.append(img(1110, 200, 714, "main-1.png", "", "img-hist"))
 o.append(zoom(3, 1110 + 714 * 0.42, 200 + 30, 714 * 0.2, 714 * 0.7, 30, 1.8))
 o.append(zoom_off(4))
 o.append(p(f"position:absolute;left:1110px;top:{200 + 714 * 787 / 1040 + 20:.0f}px;width:714px;font-size:26px;font-weight:700;line-height:1.45;color:{K6}", "30살 근처 막대만 250명이 넘어요. 6파트에서 이유를 봐요.", rise(3)))
-W("hist", o, "히스토그램은 나이를 일정한 구간으로 나눠 구간마다 몇 명인지 막대로 그려요. plt.subplots는 그림판 fig와 그 안의 그래프 칸 ax를 같이 돌려줘요. 19에서 배운 x, y = 함수()처럼 두 개를 받아요. ax.hist에 나이 열을 넣고 bins=20으로 0살부터 80살까지를 20칸으로 나눴어요. 한 칸이 4살쯤이에요. color는 막대 색, edgecolor는 테두리 색이에요. 30살 근처 막대 하나가 유난히 높아요. 6파트에서 이유를 봐요." + REAL)
+W("hist", o, "히스토그램은 나이를 일정한 구간으로 나눠 구간마다 몇 명인지 막대로 그려요. plt.subplots는 그림판 fig와 그 안의 그래프 칸 ax를 같이 돌려줘요. 파이썬 프로그래밍 8강에서 배운 x, y = 함수()처럼 두 개를 받아요. ax.hist에 나이 열을 넣고 bins=20으로 0살부터 80살까지를 20칸으로 나눴어요. 한 칸이 4살쯤이에요. color는 막대 색, edgecolor는 테두리 색이에요. 30살 근처 막대 하나가 유난히 높아요. 6파트에서 이유를 봐요." + REAL)
 
 o = [sec("c-sql")] + head(EB5, "SQL로 하던 정리를 pandas 한 줄로 해요", K6)
 CMP = [("빈칸 세기", 'df["age"].isnull().sum()', "SELECT COUNT(*) FROM t WHERE age IS NULL", "36"),
@@ -916,9 +916,9 @@ CMP = [("빈칸 세기", 'df["age"].isnull().sum()', "SELECT COUNT(*) FROM t WHE
        ("값마다 세기", 'df["town"].value_counts()', "SELECT town, COUNT(*) FROM t GROUP BY town", "39"),
        ("행 지우기", 'df = df[df["fare"] < 512]', "DELETE FROM t WHERE fare >= 512", "36"),
        ("가운데 값", 'df["fare"].quantile(0.5)', "다루지 않았어요", "")]
-o += plain_rows(96, 210, 1728, [(a, b, c) for a, b, c, d in CMP], [230, 690, 760], 1, 104, ["할 일", "pandas (오늘)", "SQL (36~43)"], 26, mono_cols=(1, 2))
+o += plain_rows(96, 210, 1728, [(a, b, c) for a, b, c, d in CMP], [230, 690, 760], 1, 104, ["할 일", "pandas (오늘)", "SQL 1~8강"], 26, mono_cols=(1, 2))
 o.append(caption("SQL은 서버의 표를 바꾸고, pandas는 메모리의 표를 다시 담아요.", 930, 8))
-W("c-sql", o, "오늘 한 정리는 SQL에서도 해 본 일이에요. 빈칸 세기는 36의 IS NULL과 COUNT, 채우기는 36의 UPDATE와 WHERE, 값마다 세기는 39의 GROUP BY, 행 지우기는 36의 DELETE예요. 차이는 결과를 다루는 방식이에요. SQL은 데이터베이스의 표를 바로 바꾸고, pandas는 새 열이나 새 표를 돌려줘서 df에 다시 담아야 바뀌어요. 표에서 t와 town은 줄여 적은 이름이에요.")
+W("c-sql", o, "오늘 한 정리는 SQL에서도 해 본 일이에요. 빈칸 세기는 SQL 1강의 IS NULL과 COUNT, 채우기는 SQL 1강의 UPDATE와 WHERE, 값마다 세기는 SQL 4강의 GROUP BY, 행 지우기는 SQL 1강의 DELETE예요. 차이는 결과를 다루는 방식이에요. SQL은 데이터베이스의 표를 바로 바꾸고, pandas는 새 열이나 새 표를 돌려줘서 df에 다시 담아야 바뀌어요. 표에서 t와 town은 줄여 적은 이름이에요.")
 
 o = [sec("e-cat")] + head(EB5, "category 열에 없는 값을 바로 넣으면 TypeError", K5)
 T = 210
@@ -987,7 +987,7 @@ for k, (c, v, col) in enumerate([("1등석", 104, K4), ("3등석", 7, "#D9B3C7")
     o.append(p(f"position:absolute;left:{260 + v / 104 * 1300 + 20:.0f}px;top:{y}px;font-family:{MONO};font-size:34px;font-weight:700;line-height:80px;color:{INK}", f'<span{COUNT(1) if k == 0 else ""}>{v}</span>명', fade(1)))
 o.append(p(f"position:absolute;left:1080px;top:230px;width:744px;font-size:30px;line-height:1.6;color:{INK}", "4파트의 outliers에서 객실 등급을 세었어요.<br>비싼 1등석 표가 대부분이에요.", rise(2)))
 o.append(caption("튀는 값은 틀린 값이 아닐 수 있어요. 누구인지 보고 지울지 정해요.", 940, 3))
-W("x-fare", o, "4파트에서 고른 튀는 요금 116명을 객실 등급별로 세어 봐요. 45의 value_counts를 outliers 표의 pclass 열에 썼어요. 104명이 1등석이에요. 1등석은 원래 비싸서 요금이 높은 게 자연스러워요. 이 사람들을 다 지우면 1등석 승객이 거의 사라져서 데이터가 한쪽으로 쏠려요. 그래서 수업에서는 혼자 동떨어진 512만 지웠어요. IQR은 살펴볼 후보를 알려 줄 뿐이고, 지울지는 사람이 정해요." + REAL, ("p6", "실제 상황"))
+W("x-fare", o, "4파트에서 고른 튀는 요금 116명을 객실 등급별로 세어 봐요. 1강의 value_counts를 outliers 표의 pclass 열에 썼어요. 104명이 1등석이에요. 1등석은 원래 비싸서 요금이 높은 게 자연스러워요. 이 사람들을 다 지우면 1등석 승객이 거의 사라져서 데이터가 한쪽으로 쏠려요. 그래서 수업에서는 혼자 동떨어진 512만 지웠어요. IQR은 살펴볼 후보를 알려 줄 뿐이고, 지울지는 사람이 정해요." + REAL, ("p6", "실제 상황"))
 
 o = [sec("x-hist")] + head(EB6, "평균으로 채우면 29.7살에 177명이 몰려요", K6)
 T = 196
@@ -1066,7 +1066,7 @@ for i, (ic, c, h, a, b) in enumerate(parts_):
 t.append(f'<p style="position:absolute;left:96px;top:880px;font-size:30px;color:{SUB}">{page["setup"]}쪽은 프로젝트 준비, {page["trouble"]}–{page["cheatsheet"]}쪽은 막힐 때와 한 장 요약이에요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
     f.write("\n".join(t) + "\n<aside>" + e("2파트에서 표를 훑어 빈칸을 찾고, 3파트에서 채우고, 4파트에서 튀는 값과 중복을 다뤄요. 1파트는 왜 정리해야 하는지와 전체 순서예요. 5파트는 그래프를 그리고 SQL과 비교한 뒤 자주 하는 실수를 모았어요. 6파트는 튀는 요금이 누구인지, 평균으로 채우면 그래프가 어떻게 바뀌는지, 정리 전체를 한 셀로 모으는 법이에요.") + "</aside>\n</section>\n")
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-23T10:00:00Z"}, "lists": "css", "title": "데이터 정리하기 (타이타닉 전처리)", "order": ORDER, "sections": SECTIONS,
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-23T10:00:00Z"}, "lists": "css", "title": "데이터 전처리 (타이타닉)", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},
         "designSystems": []}

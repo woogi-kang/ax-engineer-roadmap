@@ -905,8 +905,8 @@ def chip_w(text, size=26):
 # cover
 # =====================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px">',
-       p("position:absolute;left:128px;top:300px;font-size:28px;font-weight:700;color:#9DC1E6", "풀스택 AI/AX 엔지니어 · 43"),
-       f'<h1{SLAM(1)} style="position:absolute;left:128px;top:350px;padding-bottom:14px;font-size:100px;font-weight:900;line-height:1.3;color:#F6F5F1">SQL 8</h1>',
+       p("position:absolute;left:128px;top:300px;font-size:28px;font-weight:700;color:#9DC1E6", "풀스택 AI/AX 엔지니어 · SQL 8강"),
+       f'<h1{SLAM(1)} style="position:absolute;left:128px;top:350px;padding-bottom:14px;font-size:100px;font-weight:900;line-height:1.3;color:#F6F5F1">트랜잭션</h1>',
        p("position:absolute;left:128px;top:500px;font-size:52px;font-weight:700;line-height:1.3;color:#F6F5F1", "트랜잭션으로<br>묶고 되돌리기"),
        p("position:absolute;left:128px;top:680px;width:700px;font-size:30px;line-height:1.5;color:#BFC6D4", "BEGIN으로 묶고, COMMIT으로 확정하고,<br>ROLLBACK으로 한꺼번에 되돌려요")]
 L = P("min")
@@ -914,7 +914,7 @@ t = PT(L, 960, 250, size=21, w=864, tid="cov-term", lh=1.5, maxb=900)
 t.band(li(t, "ROLLBACK;"), None, None, "rgba(242,166,90,.20)")
 cov.append(t.html())
 cov.append(shine(2, "cov-term"))
-W("cover", cov, "43 챕터는 SQL 8, 트랜잭션이에요. 36에서 WHERE를 빼고 UPDATE를 쳐서 모든 줄이 바뀌는 사고를 봤어요. 그때는 되돌릴 방법이 없었어요. 오늘은 BEGIN으로 문장들을 묶고, 마음에 들면 COMMIT으로 확정하고, 실수했으면 ROLLBACK으로 한꺼번에 되돌려요. 오른쪽 화면은 수강료를 모두 0원으로 바꿨다가 ROLLBACK으로 살려 낸 장면이에요. 예제는 38부터 쓰는 스포츠 센터 수업 데이터예요." + REAL, ("intro", "들어가기"))
+W("cover", cov, "이번 강의는 SQL 8강, 트랜잭션이에요. 1강에서 WHERE를 빼고 UPDATE를 쳐서 모든 줄이 바뀌는 사고를 봤어요. 그때는 되돌릴 방법이 없었어요. 오늘은 BEGIN으로 문장들을 묶고, 마음에 들면 COMMIT으로 확정하고, 실수했으면 ROLLBACK으로 한꺼번에 되돌려요. 오른쪽 화면은 수강료를 모두 0원으로 바꿨다가 ROLLBACK으로 살려 낸 장면이에요. 예제는 3강부터 쓰는 스포츠 센터 수업 데이터예요." + REAL, ("intro", "들어가기"))
 
 ORDER.append("toc")   # written last, after page numbers are known
 
@@ -986,8 +986,8 @@ W("min", o, "앞 장과 같은 실수를 이번에는 BEGIN 다음에 해 봤어
 # DDL, DML, TCL
 # =====================================================================
 o = frame("kinds", "들어가기", "SQL 문장은 하는 일에 따라 DDL, DML, TCL로 나눠요", INK)
-COLS = [(96, "DDL", "표의 모양을 정해요", BL, ["CREATE TABLE", "DROP TABLE", "ALTER TABLE", "TRUNCATE"], "32, 37"),
-        (690, "DML", "표 안의 줄을 다뤄요", GR, ["INSERT", "UPDATE", "DELETE", "SELECT"], "36, 38~41"),
+COLS = [(96, "DDL", "표의 모양을 정해요", BL, ["CREATE TABLE", "DROP TABLE", "ALTER TABLE", "TRUNCATE"], "2강, Docker와 데이터베이스 4강"),
+        (690, "DML", "표 안의 줄을 다뤄요", GR, ["INSERT", "UPDATE", "DELETE", "SELECT"], "1강, 3강~6강"),
         (1284, "TCL", "DML 묶음을 확정하거나 취소해요", STAR, ["BEGIN", "COMMIT", "ROLLBACK"], "오늘")]
 for k, (x, nm, sub, c, cmds, ch) in enumerate(COLS):
     od = k + 1
@@ -1030,7 +1030,7 @@ for k, st in enumerate(["UPDATE …;", "SELECT …;"]):
         xx += chip_w(txt, 26) + 16
     xx += 70
 o.append(caption("이것을 자동 커밋(autocommit)이라고 해요. 그래서 치자마자 되돌릴 수 없어요.", GY + 160, 3, size=30))
-W("auto", o, "BEGIN을 치지 않으면 psql은 문장 하나를 치는 순간 바로 저장해요. 이것을 자동 커밋, 오토커밋이라고 해요. 오른쪽 그림처럼 문장마다 앞에 BEGIN, 뒤에 COMMIT을 몰래 붙여서 실행한다고 생각하면 돼요. 그래서 UPDATE 1이 나온 순간 아쿠아로빅 수강료는 이미 65000원으로 확정됐어요. 35부터 41까지 친 문장도 모두 이렇게 바로 저장됐어요. 그동안은 편했지만 실수도 바로 저장돼요." + REAL, ("p1", "BEGIN, COMMIT, ROLLBACK"))
+W("auto", o, "BEGIN을 치지 않으면 psql은 문장 하나를 치는 순간 바로 저장해요. 이것을 자동 커밋, 오토커밋이라고 해요. 오른쪽 그림처럼 문장마다 앞에 BEGIN, 뒤에 COMMIT을 몰래 붙여서 실행한다고 생각하면 돼요. 그래서 UPDATE 1이 나온 순간 아쿠아로빅 수강료는 이미 65000원으로 확정됐어요. Docker와 데이터베이스 7강부터 SQL 6강까지 친 문장도 모두 이렇게 바로 저장됐어요. 그동안은 편했지만 실수도 바로 저장돼요." + REAL, ("p1", "BEGIN, COMMIT, ROLLBACK"))
 
 o = frame("begin", EB1, "BEGIN을 치면 프롬프트에 *가 붙고, COMMIT하면 사라져요", C1)
 L = P("begin")
@@ -1097,7 +1097,7 @@ i30 = li(t2, "      30")
 o.append(rbox(t2, i30, "30", 3, RED))
 o += tag(t2, i30, "25가 아니라 30 그대로", RED, 3, gap=60)
 o.append(caption("고칠 수도 있는 문장 앞에서는 BEGIN부터 쳐요.", t2.y + t2.h + 40, 4, left=975, width=849, size=30))
-W("rb-trap", o, "오늘 수업 코드에서 실제로 있었던 장면이에요. 11월에 5명 이상 신청한 강좌의 정원을 5명씩 늘리는 UPDATE를 쳤어요. 서브쿼리 부분은 42에서 자세히 봐요. RETURNING으로 6개 강좌가 바뀐 것을 보고, 다시 되돌리려고 ROLLBACK을 쳤어요. 그런데 WARNING이 나와요. BEGIN 없이 쳤기 때문에 UPDATE 6이 나온 순간 이미 저장됐어요. 다시 SELECT해 보면 아쿠아로빅 정원이 25명이 아니라 30명 그대로예요. 수업에서는 그다음에 BEGIN을 쳤는데, 순서가 반대예요. 되돌릴 수도 있는 문장을 치기 전에 BEGIN부터 쳐요." + REAL)
+W("rb-trap", o, "오늘 수업 코드에서 실제로 있었던 장면이에요. 11월에 5명 이상 신청한 강좌의 정원을 5명씩 늘리는 UPDATE를 쳤어요. 서브쿼리 부분은 7강에서 자세히 봐요. RETURNING으로 6개 강좌가 바뀐 것을 보고, 다시 되돌리려고 ROLLBACK을 쳤어요. 그런데 WARNING이 나와요. BEGIN 없이 쳤기 때문에 UPDATE 6이 나온 순간 이미 저장됐어요. 다시 SELECT해 보면 아쿠아로빅 정원이 25명이 아니라 30명 그대로예요. 수업에서는 그다음에 BEGIN을 쳤는데, 순서가 반대예요. 되돌릴 수도 있는 문장을 치기 전에 BEGIN부터 쳐요." + REAL)
 
 # =====================================================================
 # part 2: another window
@@ -1231,7 +1231,7 @@ o.append(rbox(t, r0, "ROLLBACK;", 3, GR))
 o += tag(t, r0, "①도 같이 되돌려요", GR, 3, gap=60)
 o.append(spot_rows(t, li(t, "| 신청"), li(t, "| 신청"), 4, x=t.x + 10, w=1100))
 o.append(spot_off(5))
-W("move-err", o, "이번에는 둘째 문장에서 번호를 187로 잘못 적었어요. 187번은 이미 있어서 기본 키 오류가 나요. 37에서 본 duplicate key 오류예요. 그러자 프롬프트가 shop_demo=!#으로 바뀌었어요. 느낌표는 이 트랜잭션이 실패했다는 표시예요. 이 상태에서는 SELECT를 쳐도 current transaction is aborted가 나오고 아무 문장도 실행되지 않아요. 트랜잭션을 끝낼 때까지 무시한다는 뜻이에요. ROLLBACK을 치면 느낌표가 사라지고, 첫째 문장의 취소도 같이 되돌아가요. 184번은 다시 신청, 15만 원이에요. 번호를 고쳐서 처음부터 다시 하면 돼요." + REAL)
+W("move-err", o, "이번에는 둘째 문장에서 번호를 187로 잘못 적었어요. 187번은 이미 있어서 기본 키 오류가 나요. 2강에서 본 duplicate key 오류예요. 그러자 프롬프트가 shop_demo=!#으로 바뀌었어요. 느낌표는 이 트랜잭션이 실패했다는 표시예요. 이 상태에서는 SELECT를 쳐도 current transaction is aborted가 나오고 아무 문장도 실행되지 않아요. 트랜잭션을 끝낼 때까지 무시한다는 뜻이에요. ROLLBACK을 치면 느낌표가 사라지고, 첫째 문장의 취소도 같이 되돌아가요. 184번은 다시 신청, 15만 원이에요. 번호를 고쳐서 처음부터 다시 하면 돼요." + REAL)
 
 o = frame("move-commit", EB3, "오류 뒤에 COMMIT을 쳐도 ROLLBACK이라고 대답해요", C3)
 L = P("move-commit")
@@ -1263,7 +1263,7 @@ o.append(rbox(t2, li(t2, "TRUNCATE enrollments"), "TRUNCATE enrollments;", 3, RE
 o.append(rbox(t2, li(t2, "   187"), "187", 4, GR))
 o += tag(t2, li(t2, "   187"), "187줄 그대로", GR, 4, gap=60)
 o.append(caption("모든 데이터베이스가 그렇지는 않아요. MySQL은 DROP TABLE을 치는 순간 저장돼요.", max(t1.y + t1.h, t2.y + t2.h) + 36, 5, size=29))
-W("ddl", o, "DDL도 트랜잭션 안에서 되돌릴 수 있을까요. BEGIN을 치고 신청 표를 DROP TABLE로 통째로 지웠어요. SELECT하면 그런 표가 없다는 오류가 나고, 프롬프트에 느낌표가 붙어요. ROLLBACK을 치고 다시 세어 보면 187줄이 그대로 있어요. 오른쪽은 37에서 배운 TRUNCATE예요. 표를 비웠다가 ROLLBACK하니 187줄이 돌아왔어요. PostgreSQL은 DROP TABLE과 TRUNCATE도 트랜잭션에 넣어 줘요. 모든 데이터베이스가 그렇지는 않아요. MySQL은 DROP TABLE을 치는 순간 저장돼요. 연습용 표에서 해 보고, 실제 표에서는 DROP을 치지 않아요." + REAL)
+W("ddl", o, "DDL도 트랜잭션 안에서 되돌릴 수 있을까요. BEGIN을 치고 신청 표를 DROP TABLE로 통째로 지웠어요. SELECT하면 그런 표가 없다는 오류가 나고, 프롬프트에 느낌표가 붙어요. ROLLBACK을 치고 다시 세어 보면 187줄이 그대로 있어요. 오른쪽은 2강에서 배운 TRUNCATE예요. 표를 비웠다가 ROLLBACK하니 187줄이 돌아왔어요. PostgreSQL은 DROP TABLE과 TRUNCATE도 트랜잭션에 넣어 줘요. 모든 데이터베이스가 그렇지는 않아요. MySQL은 DROP TABLE을 치는 순간 저장돼요. 연습용 표에서 해 보고, 실제 표에서는 DROP을 치지 않아요." + REAL)
 
 # =====================================================================
 # part 4: delete safely
@@ -1285,7 +1285,7 @@ for k, (i_, h_, c) in enumerate([(s1, "같은 WHERE로 먼저 세요", C4), (s2,
     o.append(p(f"position:absolute;left:{t.x + t.w + 86}px;top:{t.cy(i_) - 18:.0f}px;font-size:25px;font-weight:700;color:{c};white-space:nowrap", e(h_), bi("rise", od)))
 o.append(rbox(t, n6, "6", 1, OR))
 o.append(rbox(t, d6, "DELETE 6", 4, GR))
-W("safe", o, "36에서 지우기 전에 SELECT부터 해 보라고 했어요. 오늘은 여기에 트랜잭션을 더해서 네 단계로 지워요. 11월 취소 신청을 정리하는 장면이에요. 첫째, 지울 때와 같은 WHERE로 COUNT를 세요. 6줄이에요. 둘째, BEGIN으로 저장 지점을 만들어요. 셋째, DELETE에 RETURNING을 붙여 지운 줄을 눈으로 봐요. 넷째, 끝에 나온 DELETE 6이 처음에 센 6과 같은지 맞춰 봐요. 같으면 COMMIT, 다르면 ROLLBACK이에요. 오른쪽 번호가 그 순서예요." + REAL, ("p4", "지우기 전에 확인하기"))
+W("safe", o, "1강에서 지우기 전에 SELECT부터 해 보라고 했어요. 오늘은 여기에 트랜잭션을 더해서 네 단계로 지워요. 11월 취소 신청을 정리하는 장면이에요. 첫째, 지울 때와 같은 WHERE로 COUNT를 세요. 6줄이에요. 둘째, BEGIN으로 저장 지점을 만들어요. 셋째, DELETE에 RETURNING을 붙여 지운 줄을 눈으로 봐요. 넷째, 끝에 나온 DELETE 6이 처음에 센 6과 같은지 맞춰 봐요. 같으면 COMMIT, 다르면 ROLLBACK이에요. 오른쪽 번호가 그 순서예요." + REAL, ("p4", "지우기 전에 확인하기"))
 
 o = frame("oops", EB4, "숫자가 다르면 COMMIT하지 말고 ROLLBACK해요", C4)
 L = P("oops-del")
@@ -1302,7 +1302,7 @@ o += tag(t, dn, "AND를 OR로 잘못 쳤어요", RED, 2, gap=60)
 o.append(rbox(t, li(t, "ROLLBACK;"), "ROLLBACK;", 3, GR))
 o.append(rbox(t, li(t, "   187"), "187", 4, GR))
 o += tag(t, li(t, "   187"), "한 줄도 안 지워졌어요", GR, 4, gap=60)
-W("oops", o, "이번에는 같은 일을 하다가 AND를 OR로 잘못 쳤어요. OR는 둘 중 하나만 맞아도 골라서, 11월 신청 전부와 다른 달 취소까지 지워요. 처음에 센 숫자는 6인데 DELETE 뒤의 숫자는 훨씬 커요. 숫자가 다르면 COMMIT하지 않아요. ROLLBACK을 치고 전체를 세어 보면 187줄이 그대로예요. BEGIN이 없었다면 이 줄들은 그대로 사라졌어요. 38에서 본 AND와 OR의 차이가 이런 사고로 이어져요." + REAL)
+W("oops", o, "이번에는 같은 일을 하다가 AND를 OR로 잘못 쳤어요. OR는 둘 중 하나만 맞아도 골라서, 11월 신청 전부와 다른 달 취소까지 지워요. 처음에 센 숫자는 6인데 DELETE 뒤의 숫자는 훨씬 커요. 숫자가 다르면 COMMIT하지 않아요. ROLLBACK을 치고 전체를 세어 보면 187줄이 그대로예요. BEGIN이 없었다면 이 줄들은 그대로 사라졌어요. 3강에서 본 AND와 OR의 차이가 이런 사고로 이어져요." + REAL)
 
 # =====================================================================
 # part 5: compare and errors
@@ -1316,7 +1316,7 @@ rows_ = [["고치는 중", "파일을 고쳤지만 아직 커밋 전", "BEGIN �
 tb, y0 = table(96, 220, ["", "Git (02, 07)", "SQL 트랜잭션"], rows_, [470, 640, 618], "git-tb", size=30, rh=124, order=1, stagger=True)
 o += tb
 o.append(f'<div{bi("fade", 5)} style="position:absolute;left:84px;top:{y0 + 4 * 124 + 6:.0f}px;width:1752px;height:{124 - 10}px;border:4px solid {RED};border-radius:12px"></div>')
-W("cmp-git", o, "02와 07에서 배운 Git과 나란히 놓아 봐요. 파일을 고쳤지만 커밋하기 전인 상태가 BEGIN 뒤에 UPDATE를 친 상태와 닮았어요. git commit이 COMMIT, git restore로 고친 것을 버리는 것이 ROLLBACK이에요. 다른 점도 있어요. Git은 git push를 해야 다른 사람에게 보이지만, 데이터베이스는 COMMIT하는 순간 다른 창에 보여요. 가장 큰 차이는 마지막 줄이에요. Git은 커밋 기록이 남아서 예전 커밋으로 돌아갈 수 있지만, 데이터베이스는 COMMIT한 뒤에 돌아갈 기록이 없어요. 원래 값을 알아서 다시 UPDATE해야 해요.", ("p5", "비교와 오류"))
+W("cmp-git", o, "터미널과 Git 2강과 7강에서 배운 Git과 나란히 놓아 봐요. 파일을 고쳤지만 커밋하기 전인 상태가 BEGIN 뒤에 UPDATE를 친 상태와 닮았어요. git commit이 COMMIT, git restore로 고친 것을 버리는 것이 ROLLBACK이에요. 다른 점도 있어요. Git은 git push를 해야 다른 사람에게 보이지만, 데이터베이스는 COMMIT하는 순간 다른 창에 보여요. 가장 큰 차이는 마지막 줄이에요. Git은 커밋 기록이 남아서 예전 커밋으로 돌아갈 수 있지만, 데이터베이스는 COMMIT한 뒤에 돌아갈 기록이 없어요. 원래 값을 알아서 다시 UPDATE해야 해요.", ("p5", "비교와 오류"))
 
 o = frame("x-warn", EB5, "BEGIN을 두 번 쳐도, BEGIN 없이 ROLLBACK해도 경고만 나와요", C5)
 L = P("begin2")
@@ -1390,7 +1390,7 @@ ef = li(t, "ERROR")
 o.append(rbox(t, ef, "ERROR:", 1, RED))
 o.append(under(t, li(t, "DETAIL"), "is still referenced from table", 1, RED))
 o.append(rbox(t, li(t, "ROLLBACK;"), "ROLLBACK;", 2, OR))
-o += tag(t, li(t, "ROLLBACK;") + 1, "신청 기록이 남아서 막혔어요 (37 외래 키)", OR, 2, gap=40, at=t.tx + t.sw("shop_demo=!# ROLLBACK;") + 20)
+o += tag(t, li(t, "ROLLBACK;") + 1, "신청 기록이 남아서 막혔어요 (2강 외래 키)", OR, 2, gap=40, at=t.tx + t.sw("shop_demo=!# ROLLBACK;") + 20)
 b2 = [i for i, r in enumerate(t.rows) if r[1].endswith("BEGIN;")][1]
 o.append(rbox(t, b2 + 2, "DELETE FROM enrollments", 3, C6))
 o += tag(t, b2 + 2, "자식 표부터", C6, 3, gap=60)
@@ -1398,7 +1398,7 @@ o.append(rbox(t, li(t, "RETURNING name"), "DELETE FROM members", 4, C6))
 o += tag(t, li(t, "RETURNING name"), "그다음 회원", C6, 4, gap=60)
 o.append(rbox(t, li(t, "COMMIT;"), "COMMIT;", 5, GR))
 o += tag(t, li(t, "COMMIT;"), "둘을 한 번에 확정", GR, 5, gap=60)
-W("r-quit", o, "세 번째 실제 상황이에요. 10번 회원이 탈퇴해서 회원 정보를 지워야 해요. 먼저 회원 표에서 바로 지우려고 했더니 외래 키 오류가 났어요. 37에서 배운 대로 신청 표가 이 회원을 가리키고 있어서 부모 줄을 먼저 지울 수 없어요. 트랜잭션은 실패 상태가 됐으니 ROLLBACK으로 정리해요. 다시 BEGIN을 치고 자식 표인 신청 기록부터 지웠어요. 5줄이에요. 그다음 회원을 지웠어요. 두 DELETE가 모두 성공했으니 COMMIT으로 한꺼번에 확정해요. 둘 중 하나만 지워지는 일이 없어요." + REAL)
+W("r-quit", o, "세 번째 실제 상황이에요. 10번 회원이 탈퇴해서 회원 정보를 지워야 해요. 먼저 회원 표에서 바로 지우려고 했더니 외래 키 오류가 났어요. 2강에서 배운 대로 신청 표가 이 회원을 가리키고 있어서 부모 줄을 먼저 지울 수 없어요. 트랜잭션은 실패 상태가 됐으니 ROLLBACK으로 정리해요. 다시 BEGIN을 치고 자식 표인 신청 기록부터 지웠어요. 5줄이에요. 그다음 회원을 지웠어요. 두 DELETE가 모두 성공했으니 COMMIT으로 한꺼번에 확정해요. 둘 중 하나만 지워지는 일이 없어요." + REAL)
 
 # =====================================================================
 # wrap-up
@@ -1416,7 +1416,7 @@ for k, (pr, d_, c) in enumerate([("shop_demo=#", "자동 저장 중", "#9DC1E6")
     x = 96 + k * 590
     o.append(p(f"position:absolute;left:{x}px;top:{yy + 50}px;height:56px;padding:0 18px;border-radius:12px;background:{T_BG};font-family:{MONO};font-size:26px;font-weight:700;line-height:56px;color:{c};white-space:nowrap", e(pr), bi("rise", 5) + DELAY(k * 80)))
     o.append(p(f"position:absolute;left:{x}px;top:{yy + 122}px;width:540px;font-size:25px;line-height:1.45;color:{INK}", e(d_), bi("rise", 5) + DELAY(k * 80)))
-W("sum", o, "트랜잭션을 언제 쓰는지 정리해요. 여러 줄을 고치거나 지울 때는 BEGIN을 치고, 줄 수를 확인한 뒤 COMMIT해요. 강좌 옮기기나 회원 탈퇴처럼 두 문장이 함께 성공해야 하면 BEGIN과 COMMIT 사이에 묶어요. 결과를 보기만 하고 싶을 때는 BEGIN 뒤에 UPDATE와 RETURNING을 치고 ROLLBACK해요. 오류가 나서 프롬프트가 느낌표로 바뀌면 ROLLBACK하고 고쳐서 처음부터 다시 해요. 지금 상태는 프롬프트에서 읽어요. 아무 표시가 없으면 자동 저장 중, 별표면 확정 전, 느낌표면 실패한 트랜잭션이에요. 44에서는 파이썬에서 PostgreSQL을 쓰면서 같은 COMMIT이 어디서 일어나는지 봐요.", ("outro", "정리"))
+W("sum", o, "트랜잭션을 언제 쓰는지 정리해요. 여러 줄을 고치거나 지울 때는 BEGIN을 치고, 줄 수를 확인한 뒤 COMMIT해요. 강좌 옮기기나 회원 탈퇴처럼 두 문장이 함께 성공해야 하면 BEGIN과 COMMIT 사이에 묶어요. 결과를 보기만 하고 싶을 때는 BEGIN 뒤에 UPDATE와 RETURNING을 치고 ROLLBACK해요. 오류가 나서 프롬프트가 느낌표로 바뀌면 ROLLBACK하고 고쳐서 처음부터 다시 해요. 지금 상태는 프롬프트에서 읽어요. 아무 표시가 없으면 자동 저장 중, 별표면 확정 전, 느낌표면 실패한 트랜잭션이에요. 9강에서는 파이썬에서 PostgreSQL을 쓰면서 같은 COMMIT이 어디서 일어나는지 봐요.", ("outro", "정리"))
 
 o = frame("cheat", "정리", "한 장 요약", INK)
 groups = [("세 명령", C1, [("BEGIN;", "저장 지점, 프롬프트에 *"), ("COMMIT;", "확정, 다른 창에도 보여요"), ("ROLLBACK;", "BEGIN 뒤 문장을 모두 되돌려요")]),
@@ -1463,12 +1463,12 @@ for i, (c, h, s_, a, b) in enumerate(PL):
     o.append(p(f"position:absolute;left:190px;top:{y + 70}px;font-size:22px;color:{SUB};white-space:nowrap", e(s_)))
     o.append(p(f"position:absolute;left:1524px;top:{y + 40}px;width:300px;text-align:right;font-size:28px;font-weight:700;color:{GRAY}", f"{page[a]}–{page[b]}쪽"))
 o.append(f'<div style="position:absolute;left:96px;top:{214 + len(PL) * 112}px;width:1728px;height:2px;background:{LINE}"></div>')
-o.append(p(f"position:absolute;left:96px;top:{214 + len(PL) * 112 + 34}px;font-size:26px;color:{SUB}", f"{page['why']}–{page['kinds']}쪽은 들어가기, {page['sum']}–{page['cheat']}쪽은 정리예요. 예제는 38부터 쓰는 스포츠 센터 수업 데이터예요."))
+o.append(p(f"position:absolute;left:96px;top:{214 + len(PL) * 112 + 34}px;font-size:26px;color:{SUB}", f"{page['why']}–{page['kinds']}쪽은 들어가기, {page['sum']}–{page['cheat']}쪽은 정리예요. 예제는 3강부터 쓰는 스포츠 센터 수업 데이터예요."))
 o = [x for x in o if 'id="eyebrow"' not in x]
 with open(os.path.join(OUT, "toc.html"), "w") as f:
     f.write("\n".join(o) + f"\n<aside>{e('여섯 파트로 나눴어요. 1파트는 BEGIN, COMMIT, ROLLBACK 세 명령과 수업 코드의 함정이에요. 2파트는 창을 두 개 띄워서 확정 전 변경이 다른 사람에게 어떻게 보이는지 봐요. 3파트는 두 문장을 하나로 묶는 이유와 오류가 났을 때예요. 4파트는 지우기 전에 줄 수로 확인하는 순서예요. 5파트는 Git과 비교하고 메시지를 모아요. 6파트는 실제 상황 세 가지예요.')}</aside>\n</section>\n")
 
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-19T00:00:00Z"}, "lists": "css", "title": "SQL 8 (트랜잭션)", "order": ORDER,
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-19T00:00:00Z"}, "lists": "css", "title": "트랜잭션", "order": ORDER,
         "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},

@@ -99,7 +99,7 @@ export default async function Project({params}: Props) {
             const c = getChapter(dir);
             return (
               <Link className="row" key={dir} href={`/chapters/${dir}/`}>
-                <span className="tx"><strong>{c.title}</strong><span>개발 기초 {c.no}강</span></span>
+                <span className="tx"><strong>{c.title}</strong><span>{c.label}</span></span>
                 <ChevronRight className="go" aria-hidden />
               </Link>
             );

@@ -40,7 +40,7 @@ o.append(sh.html())
 o.append(sh.under(3, 0, "console.log(m.name, m.address", "?.", OPT, 6))
 o.append(p(f"position:absolute;left:1116px;top:716px;font-size:26px;font-weight:700;color:{OPT}", "같은 일을 한 줄로", rise(3)))
 o.append(caption("주소, 전화번호, 쿠폰처럼 없을 수 있는 값이 늘수록 if도 늘어나요.", 940, 4))
-W("why-if", o, "67에서 배운 if로 고칠 수 있어요. m.address가 있을 때만 .city를 꺼내고, 없으면 city를 undefined로 둬요. 이제 바다님에서 멈추지 않고 세 명이 모두 찍혀요. 그런데 꺼낼 값 하나에 네 줄이 들었어요. 전화번호, 쿠폰, 배송지처럼 없을 수 있는 값이 늘면 if도 그만큼 늘어나요. 같은 일을 한 줄로 쓰는 문법이 오른쪽 아래의 물음표 점, ?.이에요." + REAL + PRET)
+W("why-if", o, "2강에서 배운 if로 고칠 수 있어요. m.address가 있을 때만 .city를 꺼내고, 없으면 city를 undefined로 둬요. 이제 바다님에서 멈추지 않고 세 명이 모두 찍혀요. 그런데 꺼낼 값 하나에 네 줄이 들었어요. 전화번호, 쿠폰, 배송지처럼 없을 수 있는 값이 늘면 if도 그만큼 늘어나요. 같은 일을 한 줄로 쓰는 문법이 오른쪽 아래의 물음표 점, ?.이에요." + REAL + PRET)
 
 # ---- opt1: ?.
 o = [sec("opt1")] + head(P3, "?.는 앞의 값이 없으면 꺼내지 않고 undefined를 돌려줘요")

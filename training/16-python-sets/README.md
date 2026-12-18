@@ -1,12 +1,12 @@
-# 16 · 파이썬 기초 5 (집합)
+# 파이썬 프로그래밍 5강 · 집합
 
-> 13에서 리스트와 튜플, 15에서 딕셔너리를 배웠어요. 이번에는 같은 값을 하나만 담는 집합을 배워요. 먼저 집합이 어떤 그릇인지 그림으로 잡고, 값을 넣고 빼고 확인해요. 원 두 개로 합집합, 교집합, 차집합을 그려 보고, 자주 나는 오류를 모아 봐요. 마지막으로 하루 주문과 두 반 명단, 15의 메뉴판에 써 봐요. 모든 예제는 12~15에서 쓰던 노트북에 이어서 적고 실행해요.
+> 2강에서 리스트와 튜플, 4강에서 딕셔너리를 배웠어요. 이번에는 같은 값을 하나만 담는 집합을 배워요. 먼저 집합이 어떤 그릇인지 그림으로 잡고, 값을 넣고 빼고 확인해요. 원 두 개로 합집합, 교집합, 차집합을 그려 보고, 자주 나는 오류를 모아 봐요. 마지막으로 하루 주문과 두 반 명단, 4강의 메뉴판에 써 봐요. 모든 예제는 1~4강에서 쓰던 노트북에 이어서 적고 실행해요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/16-python-sets/python-sets-slides.html) · [PDF 받기](https://axroadmap.com/decks/16-python-sets/python-sets-slides.pdf) | [15 · 파이썬 기초 4 (딕셔너리)](../15-python-dict) | [17 · 제어문 1 (조건문 if)](../17-python-if) |
+| [브라우저로 열기](https://axroadmap.com/decks/16-python-sets/python-sets-slides.html) · [PDF 받기](https://axroadmap.com/decks/16-python-sets/python-sets-slides.pdf) | [파이썬 프로그래밍 4강 · 딕셔너리](../15-python-dict) | [파이썬 프로그래밍 6강 · 조건문 (if)](../17-python-if) |
 
 <!-- /curriculum:top -->
 
@@ -26,15 +26,15 @@
 
 ## 시작하기 전에
 
-12~15에서 쓰던 `hello-uv`의 `basics.ipynb`와 그때 배운 내용을 그대로 써요.
+1~4강에서 쓰던 `hello-uv`의 `basics.ipynb`와 그때 배운 내용을 그대로 써요.
 
 | 할 일 | 슬라이드 |
 | --- | :---: |
-| VS Code에 Python, Jupyter 확장 설치, `uv add --dev ipykernel`, 커널로 `.venv` 고르기 | 09 · 25–27쪽 |
-| f-string과 칸 수, 천 단위 콤마 맞추기 | 13 · 1파트 |
-| 리스트와 튜플, `sorted` `count` `list()`, `for` | 13 · 2파트 |
-| `in`과 `not in` | 14 |
-| 딕셔너리, `KeyError`, `sorted(menu)` | 15 |
+| VS Code에 Python, Jupyter 확장 설치, `uv add --dev ipykernel`, 커널로 `.venv` 고르기 | 터미널과 Git 9강 · 25–27쪽 |
+| f-string과 칸 수, 천 단위 콤마 맞추기 | 2강 · 1파트 |
+| 리스트와 튜플, `sorted` `count` `list()`, `for` | 2강 · 2파트 |
+| `in`과 `not in` | 3강 |
+| 딕셔너리, `KeyError`, `sorted(menu)` | 4강 |
 
 ## 구성
 
@@ -308,6 +308,6 @@ node ../tools/export.js slides python-sets-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 15 · 파이썬 기초 4 (딕셔너리)](../15-python-dict) · [커리큘럼](../README.md) · [다음: 17 · 제어문 1 (조건문 if) →](../17-python-if)
+[← 이전: 파이썬 프로그래밍 4강 · 딕셔너리](../15-python-dict) · [커리큘럼](../README.md) · [다음: 파이썬 프로그래밍 6강 · 조건문 (if) →](../17-python-if)
 
 <!-- /curriculum:nav -->

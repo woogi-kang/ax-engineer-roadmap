@@ -6,8 +6,8 @@ NHTML = RES["dev"]["nextHtml"]
 # cover
 # =====================================================================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#8FB3FF;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 94</p>',
-       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:96px;font-weight:900;line-height:1.14;color:#F6F5F1">왜 Next.js인가</h1>',
+       '<p style="font-size:28px;font-weight:700;color:#8FB3FF;letter-spacing:2px">풀스택 AI/AX 엔지니어 · Next.js 1강</p>',
+       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:96px;font-weight:900;line-height:1.14;color:#F6F5F1">Next.js 소개</h1>',
        '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">같은 React 코드를<br>서버에서 HTML로 만들어 보내요</p>']
 cov.append(p(f"position:absolute;left:1150px;top:250px;font-size:24px;font-weight:700;color:#E8A54B", "Vite 앱이 보내는 HTML", fade(2)))
 cov.append(p(f"position:absolute;left:1150px;top:296px;width:640px;box-sizing:border-box;padding:22px 28px;border-radius:14px;background:#252C3A;border:3px solid #E8A54B;font-family:{MONO};font-size:26px;line-height:1.6;color:#D7DCE6;white-space:pre",
@@ -15,7 +15,7 @@ cov.append(p(f"position:absolute;left:1150px;top:296px;width:640px;box-sizing:bo
 cov.append(p(f"position:absolute;left:1150px;top:560px;font-size:24px;font-weight:700;color:#8FB3FF", "Next.js 앱이 보내는 HTML", fade(3)))
 cov.append(p(f"position:absolute;left:1150px;top:606px;width:640px;box-sizing:border-box;padding:22px 28px;border-radius:14px;background:#252C3A;border:3px solid #8FB3FF;font-family:{MONO};font-size:26px;line-height:1.6;color:#D7DCE6;white-space:pre",
              e('<main>\n  <h2>아메리카노</h2>\n  <p>4500원</p>\n</main>'), fade(3)))
-W("cover", cov, "오늘부터 Next.js를 배워요. 첫 시간은 설치보다 먼저, Next.js가 왜 필요한지를 봐요. 80부터 93까지 Vite로 만든 카페 앱은 브라우저가 화면을 다 그렸어요. 그래서 서버가 보내는 HTML은 오른쪽 위처럼 빈 상자 하나예요. Next.js는 같은 React 코드를 서버에서 먼저 실행해서, 오른쪽 아래처럼 메뉴가 들어 있는 HTML을 보내요. 이 차이가 무엇을 바꾸는지 실제로 재 보면서 봐요. 설치와 폴더 구조는 95에서 해요.")
+W("cover", cov, "오늘부터 Next.js를 배워요. 첫 시간은 설치보다 먼저, Next.js가 왜 필요한지를 봐요. React 1강부터 14강까지 Vite로 만든 카페 앱은 브라우저가 화면을 다 그렸어요. 그래서 서버가 보내는 HTML은 오른쪽 위처럼 빈 상자 하나예요. Next.js는 같은 React 코드를 서버에서 먼저 실행해서, 오른쪽 아래처럼 메뉴가 들어 있는 HTML을 보내요. 이 차이가 무엇을 바꾸는지 실제로 재 보면서 봐요. 설치와 폴더 구조는 2강에서 해요.")
 ORDER.append("toc")
 
 # =====================================================================================================================
@@ -40,7 +40,7 @@ si = next(k for k, l in enumerate(src_lines) if "main.tsx" in l)
 o.append(underline(3, 760 + 82 + 19 * 0.6 * 4, 760 + 82 + 19 * 0.6 * len(src_lines[si].strip()) + 19 * 0.6 * 4, svy(si) + 30, VC, 5))
 o.append(tag(760 + 82 + 19 * 0.6 * (len(src_lines[si].strip()) + 4) + 24, svy(si) + 15, "이 JS가 메뉴를 그려요", VC, 3, 26))
 o.append(caption(svy(len(src_lines) - 1) + 80, "보이는 메뉴는 HTML에 없고, JS가 브라우저에서 만든 거예요", 4, x=760, w=1064, size=30))
-W("why_blank", o, "Vite로 만든 앱이 서버에서 받는 HTML에는 메뉴가 없어요. 93까지 만든 my-cafe를 npm run dev로 켜고 화면을 보면 메뉴 네 개가 잘 보여요. 그런데 82에서 배운 소스 보기, Ctrl+U로 열면 body 안에 빈 div id root 하나뿐이에요. 메뉴 글자는 한 줄도 없어요. 아래 줄의 main.tsx가 브라우저에 도착해서 실행되고, 서버에서 menus.json을 받은 다음에야 React가 이 빈 상자 안에 메뉴를 그려요. 맨 위 두 개의 script는 개발 서버가 넣은 줄이에요." + SHOT + " HTML은 Vite 개발 서버가 실제로 보낸 그대로예요.")
+W("why_blank", o, "Vite로 만든 앱이 서버에서 받는 HTML에는 메뉴가 없어요. React 14강까지 만든 my-cafe를 npm run dev로 켜고 화면을 보면 메뉴 네 개가 잘 보여요. 그런데 React 3강에서 배운 소스 보기, Ctrl+U로 열면 body 안에 빈 div id root 하나뿐이에요. 메뉴 글자는 한 줄도 없어요. 아래 줄의 main.tsx가 브라우저에 도착해서 실행되고, 서버에서 menus.json을 받은 다음에야 React가 이 빈 상자 안에 메뉴를 그려요. 맨 위 두 개의 script는 개발 서버가 넣은 줄이에요." + SHOT + " HTML은 Vite 개발 서버가 실제로 보낸 그대로예요.")
 
 # why_nojs: readers that only read HTML
 o = [sec("why_nojs")] + head(P1, "HTML만 읽는 쪽에는 빈 페이지예요", BL)
@@ -100,15 +100,15 @@ for s_ in range(0, 3):
 o.append(f'<div{fade(3)} style="position:absolute;left:{tx(V_SEEN) - 2:.0f}px;top:{RY - 14}px;width:4px;height:{AY - RY + 14}px;background:{RED}"></div>')
 o.append(p(f"position:absolute;left:{tx(V_SEEN) + 14:.0f}px;top:{AY + 6}px;font-size:26px;font-weight:900;color:{RED};white-space:nowrap", f"메뉴까지 {sec_(V_SEEN)}", fade(3)))
 o.append(caption(950, "HTML을 받고, JS를 받고, 실행하고, menus.json을 받고 나서야 그려요", 4, size=28))
-W("why_slow", o, f"Vite 앱은 받을 것을 차례로 다 받은 뒤에야 메뉴를 보여 줘요. my-cafe를 빌드해서 느린 휴대폰처럼 꾸민 크롬으로 열고, 화면이 바뀌는 순간을 찍었어요. 맨 먼저 오는 HTML에는 빈 div뿐이라 처음에는 흰 화면이에요. 그다음 JS를 받는데, React와 우리 코드가 한 파일에 들어 있어서 가장 오래 걸려요. JS가 실행돼야 93에서 만든 불러오는 중 글자가 나오고, 그제야 menus.json을 요청해요. 메뉴는 {sec_(V_SEEN)}에 나왔어요. 요청이 앞의 일이 끝나야 시작되는 이 모양을 폭포처럼 이어진다고 해서 워터폴이라고 불러요." + PERFN + " 막대는 가운데 값이 나온 회차의 크롬 기록이에요.")
+W("why_slow", o, f"Vite 앱은 받을 것을 차례로 다 받은 뒤에야 메뉴를 보여 줘요. my-cafe를 빌드해서 느린 휴대폰처럼 꾸민 크롬으로 열고, 화면이 바뀌는 순간을 찍었어요. 맨 먼저 오는 HTML에는 빈 div뿐이라 처음에는 흰 화면이에요. 그다음 JS를 받는데, React와 우리 코드가 한 파일에 들어 있어서 가장 오래 걸려요. JS가 실행돼야 React 14강에서 만든 불러오는 중 글자가 나오고, 그제야 menus.json을 요청해요. 메뉴는 {sec_(V_SEEN)}에 나왔어요. 요청이 앞의 일이 끝나야 시작되는 이 모양을 폭포처럼 이어진다고 해서 워터폴이라고 불러요." + PERFN + " 막대는 가운데 값이 나온 회차의 크롬 기록이에요.")
 
 # why_parts: pieces glued by hand
 o = [sec("why_parts")] + head(P1, "주소, 서버, 첫 HTML은 하나씩 골라서 직접 붙여야 해요", BL)
 o.append(nbox(96, 300, 520, 420, "my-cafe", VC, "Vite + React", None, fs=40))
 PARTS_ = [("주소를 여러 개로", "/menu, /about을 나누려면 라우터 라이브러리를 골라 설치해요", "아직 안 함"),
-          ("서버", "92에서 파이썬 서버를 따로 켜고 Vite proxy로 이었어요", "92"),
+          ("서버", "React 13강에서 파이썬 서버를 따로 켜고 Vite proxy로 이었어요", "React 13강"),
           ("첫 HTML 채우기", "서버에서 React를 실행해 HTML을 만드는 코드를 직접 짜요", "아직 안 함"),
-          ("로딩과 오류 화면", "loading, error state를 화면마다 직접 만들어요", "93")]
+          ("로딩과 오류 화면", "loading, error state를 화면마다 직접 만들어요", "React 14강")]
 for k, (t1, t2, ch) in enumerate(PARTS_):
     y = 210 + k * 190
     o.append(f'<div{rise(k + 1)} style="position:absolute;left:760px;top:{y}px;width:1064px;height:160px;box-sizing:border-box;border-radius:16px;border:3px dashed {VC};background:#FFFFFF;display:flex;flex-direction:row;align-items:center;gap:30px;padding:0 34px">'
@@ -117,7 +117,7 @@ for k, (t1, t2, ch) in enumerate(PARTS_):
              + p(f"flex:none;padding:6px 14px;border-radius:10px;background:{hexa(VC, 0.12)};font-size:22px;font-weight:700;color:{VC};white-space:nowrap", e(ch)) + '</div>')
     o.append(arrow(752, y + 80, 624, 510 + (k - 1.5) * 40, VC, k + 1, 4, 16, dash=True))
 o.append(caption(960, "조각마다 고를 것이 많고, 서로 맞춰 붙이는 일도 내 몫이에요", 5, size=28))
-W("why_parts", o, "Vite와 React만으로는 실제 서비스에 필요한 조각을 하나씩 골라 붙여야 해요. 지금 my-cafe는 주소가 하나예요. 메뉴 페이지와 가게 정보 페이지를 /menu, /about처럼 나누려면 라우터 라이브러리를 골라 설치하고 설정해야 해요. 서버는 92에서 파이썬 서버를 따로 켜고 Vite proxy로 이었어요. 앞 장의 빈 HTML을 채우려면 서버에서 React를 실행하는 코드를 직접 짜야 하고요. 93의 로딩과 오류 화면도 화면마다 손으로 만들었어요. 조각마다 고를 것이 많고, 서로 맞춰 붙이는 일도 우리가 해야 해요. Next.js는 이 조각들을 한 상자에 넣고 붙이는 방법까지 정해 둔 도구예요.")
+W("why_parts", o, "Vite와 React만으로는 실제 서비스에 필요한 조각을 하나씩 골라 붙여야 해요. 지금 my-cafe는 주소가 하나예요. 메뉴 페이지와 가게 정보 페이지를 /menu, /about처럼 나누려면 라우터 라이브러리를 골라 설치하고 설정해야 해요. 서버는 React 13강에서 파이썬 서버를 따로 켜고 Vite proxy로 이었어요. 앞 장의 빈 HTML을 채우려면 서버에서 React를 실행하는 코드를 직접 짜야 하고요. React 14강의 로딩과 오류 화면도 화면마다 손으로 만들었어요. 조각마다 고를 것이 많고, 서로 맞춰 붙이는 일도 우리가 해야 해요. Next.js는 이 조각들을 한 상자에 넣고 붙이는 방법까지 정해 둔 도구예요.")
 
 # =====================================================================================================================
 # Part 2: big picture
@@ -153,17 +153,17 @@ o = [sec("what_next")] + head(P2, "Next.js는 React 위에 서비스에 필요�
 o.append(f'<div{fade(1)} style="position:absolute;left:96px;top:200px;width:1728px;height:720px;box-sizing:border-box;border-radius:28px;border:4px solid {NC};background:{hexa(NC, 0.04)}"></div>')
 o.append(p(f"position:absolute;left:136px;top:226px;font-size:36px;font-weight:900;color:{NC}", "Next.js", fade(1)))
 o.append(nbox(760, 480, 400, 220, "React", RC, "컴포넌트, props, state", None, fs=44))
-o.append(p(f"position:absolute;left:760px;top:720px;width:400px;text-align:center;font-size:24px;color:{SUB}", "80~93에서 배운 그대로", ""))
-CHIPS = [("설치와 구조", "create-next-app, 폴더", "95", 150, 360), ("폴더가 곧 주소", "app/menu/page.tsx는 /menu", "96", 1250, 360),
-         ("특수 파일", "page, layout, loading, error", "97", 150, 590), ("서버 컴포넌트", "서버에서 도는 컴포넌트", "98", 1250, 590),
-         ("서버에서 데이터", "fetch를 서버에서, app/api", "99", 150, 820), ("빌드와 실행", "next build, next start", "오늘", 1250, 820)]
+o.append(p(f"position:absolute;left:760px;top:720px;width:400px;text-align:center;font-size:24px;color:{SUB}", "React 1~14강에서 배운 그대로", ""))
+CHIPS = [("설치와 구조", "create-next-app, 폴더", "2강", 150, 360), ("폴더가 곧 주소", "app/menu/page.tsx는 /menu", "3강", 1250, 360),
+         ("특수 파일", "page, layout, loading, error", "4강", 150, 590), ("서버 컴포넌트", "서버에서 도는 컴포넌트", "5강", 1250, 590),
+         ("서버에서 데이터", "fetch를 서버에서, app/api", "6강", 150, 820), ("빌드와 실행", "next build, next start", "오늘", 1250, 820)]
 for k, (t1, t2, ch, x, y) in enumerate(CHIPS):
     o.append(f'<div{rise(2)}{DELAY(k * 90)} style="position:absolute;left:{x}px;top:{y - 70}px;width:520px;height:120px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:3px solid {NC};display:flex;flex-direction:row;align-items:center;gap:20px;padding:0 24px">'
              + p(f"width:76px;flex:none;padding:6px 0;border-radius:10px;background:{NC};text-align:center;font-size:24px;font-weight:900;color:#FFFFFF", e(ch))
              + f'<div style="display:flex;flex-direction:column;gap:4px">' + p(f"font-size:30px;font-weight:700;color:{INK};white-space:nowrap", e(t1))
              + p(f"font-family:{MONO};font-size:21px;color:{SUB};white-space:nowrap", e(t2)) + '</div></div>')
 o.append(caption(950, "React는 화면 부품을 만드는 도구이고, Next.js는 그 부품으로 서비스를 짓는 틀이에요", 3, size=28))
-W("what_next", o, "Next.js는 React를 대신하지 않고, React를 품고 있어요. 가운데 React 자리에는 80부터 93까지 배운 컴포넌트, props, state가 그대로 들어가요. Next.js는 그 둘레에 서비스에 필요한 것들을 정해 두었어요. 폴더를 만들면 그대로 주소가 되고, page, layout, loading, error 같은 이름의 파일이 정해진 일을 해요. 서버에서 도는 컴포넌트가 있고, 서버에서 데이터를 받아 HTML에 넣어요. 빌드하고 서버로 켜는 명령도 들어 있어요. 칸마다 적은 번호가 그 내용을 배우는 챕터예요. Next.js는 Vercel이라는 회사가 만들고 관리해요.")
+W("what_next", o, "Next.js는 React를 대신하지 않고, React를 품고 있어요. 가운데 React 자리에는 React 1강부터 14강까지 배운 컴포넌트, props, state가 그대로 들어가요. Next.js는 그 둘레에 서비스에 필요한 것들을 정해 두었어요. 폴더를 만들면 그대로 주소가 되고, page, layout, loading, error 같은 이름의 파일이 정해진 일을 해요. 서버에서 도는 컴포넌트가 있고, 서버에서 데이터를 받아 HTML에 넣어요. 빌드하고 서버로 켜는 명령도 들어 있어요. 칸마다 적은 번호가 그 내용을 배우는 챕터예요. Next.js는 Vercel이라는 회사가 만들고 관리해요.")
 
 # lib_fw: who calls whom
 o = [sec("lib_fw")] + head(P2, "라이브러리는 내가 부르고, 프레임워크는 내 코드를 불러요", BL)
@@ -187,7 +187,7 @@ o.append(nbox(1494, DY, 330, 150, "내 코드", NC, "Home()", 3, fs=32))
 o.append(arrow(1322, DY + 75, 1484, DY + 75, NC, 3, 5, 20))
 o.append(p(f"position:absolute;left:984px;top:{DY + 176}px;width:840px;font-size:28px;font-weight:700;color:{NC}", "Next.js가 정해진 때에 내 함수를 불러요", fade(3)))
 o.append(caption(950, "부르는 방향이 거꾸로예요. 그래서 프레임워크는 파일 이름과 자리를 정해 둬요", 4, size=28))
-W("lib_fw", o, "라이브러리와 프레임워크는 누가 누구를 부르느냐로 나눠요. 왼쪽은 82에서 읽은 my-cafe의 main.tsx예요. 우리가 createRoot를 부르고 render에 App을 넣어서, 우리가 React를 불러 화면을 그렸어요. React처럼 내가 필요할 때 가져다 부르는 도구를 라이브러리라고 해요. 오른쪽은 Next.js 프로젝트의 app/page.tsx예요. Home 함수를 만들어 내보내기만 하고 부르는 줄은 없어요. 손님이 주소 /로 들어오면 Next.js가 이 함수를 찾아서 불러요. 이렇게 틀이 내 코드를 부르는 도구를 프레임워크라고 해요. 내 코드를 찾아서 부르려면 어디에 무엇이 있는지 정해져 있어야 하니까, 프레임워크는 파일 이름과 자리를 정해 둬요." + RUN)
+W("lib_fw", o, "라이브러리와 프레임워크는 누가 누구를 부르느냐로 나눠요. 왼쪽은 React 3강에서 읽은 my-cafe의 main.tsx예요. 우리가 createRoot를 부르고 render에 App을 넣어서, 우리가 React를 불러 화면을 그렸어요. React처럼 내가 필요할 때 가져다 부르는 도구를 라이브러리라고 해요. 오른쪽은 Next.js 프로젝트의 app/page.tsx예요. Home 함수를 만들어 내보내기만 하고 부르는 줄은 없어요. 손님이 주소 /로 들어오면 Next.js가 이 함수를 찾아서 불러요. 이렇게 틀이 내 코드를 부르는 도구를 프레임워크라고 해요. 내 코드를 찾아서 부르려면 어디에 무엇이 있는지 정해져 있어야 하니까, 프레임워크는 파일 이름과 자리를 정해 둬요." + RUN)
 
 # lib_fw2: the files each project starts from
 o = [sec("lib_fw2")] + head(P2, "Next.js 프로젝트에는 index.html도 main.tsx도 없어요", BL)
@@ -204,7 +204,7 @@ o.append(tag(1000 + 520 + 24, ysn[5], "모든 페이지의 틀", NC, 3, 25, w=28
 o.append(tag(1000 + 520 + 24, ysn[6], "주소 /의 화면", NC, 3, 25, w=280))
 o.append(caption(max(210 + hhv, 210 + hhn) + 40, "이름이 정해져 있어서, 처음 보는 Next.js 프로젝트도 page.tsx부터 열면 돼요", 4, size=28))
 o.append(why("파일 이름과 자리를 정해 두면, 프로젝트마다 시작 파일을 찾아 헤매지 않아요.", 5))
-W("lib_fw2", o, "Next.js 프로젝트에는 Vite 앱의 시작점이던 두 파일이 없어요. 왼쪽 my-cafe에는 빈 div가 있는 index.html과, 그 div에 React를 붙이는 main.tsx가 있어요. 오른쪽 next-cafe에는 둘 다 없어요. 대신 app 폴더 안에 layout.tsx와 page.tsx가 있어요. layout.tsx는 모든 페이지를 감싸는 틀이고, html과 body 태그가 여기에 있어요. page.tsx는 주소 /에서 보이는 화면이에요. 이름이 정해져 있으니 처음 보는 Next.js 프로젝트를 열어도 app 폴더의 page.tsx부터 보면 돼요. 폴더 하나하나는 95에서, layout과 page는 97에서 자세히 봐요. 오른쪽 목록은 create-next-app으로 만든 프로젝트에 이 덱의 예제(about, components, data)를 더한 실제 폴더예요.")
+W("lib_fw2", o, "Next.js 프로젝트에는 Vite 앱의 시작점이던 두 파일이 없어요. 왼쪽 my-cafe에는 빈 div가 있는 index.html과, 그 div에 React를 붙이는 main.tsx가 있어요. 오른쪽 next-cafe에는 둘 다 없어요. 대신 app 폴더 안에 layout.tsx와 page.tsx가 있어요. layout.tsx는 모든 페이지를 감싸는 틀이고, html과 body 태그가 여기에 있어요. page.tsx는 주소 /에서 보이는 화면이에요. 이름이 정해져 있으니 처음 보는 Next.js 프로젝트를 열어도 app 폴더의 page.tsx부터 보면 돼요. 폴더 하나하나는 2강에서, layout과 page는 4강에서 자세히 봐요. 오른쪽 목록은 create-next-app으로 만든 프로젝트에 이 덱의 예제(about, components, data)를 더한 실제 폴더예요.")
 
 # react_docs: timeline
 o = [sec("react_docs")] + head(P2, "React 공식 문서도 새 앱은 프레임워크로 시작하라고 해요", BL)
@@ -240,17 +240,17 @@ TX = 96 + 1040 + 40
 i_imp = 0
 o.append(mp.tint(1, 0, 2, NC, 0.22))
 o.append(tag(TX, mp.cy(0) + 4, "MenuCard와 메뉴 데이터 불러오기", NC, 1, 26, w=640))
-o.append(p(f"position:absolute;left:{TX + 34}px;top:{mp.cy(1) - 2:.0f}px;font-size:22px;color:{GRAY};white-space:nowrap", "@/는 프로젝트 맨 위 폴더예요 (95)", fade(1)))
+o.append(p(f"position:absolute;left:{TX + 34}px;top:{mp.cy(1) - 2:.0f}px;font-size:22px;color:{GRAY};white-space:nowrap", "@/는 프로젝트 맨 위 폴더예요 (2강)", fade(1)))
 i_ex = mp.find("export default")
 o.append(mp.lsp(2, i_ex))
 o.append(tag(TX, mp.cy(i_ex), "주소 /로 오면 Next.js가 부를 함수", NC, 2, 26, w=640))
 i_map = mp.find("menus.map")
 o.append(mp.lsp(3, i_map, 8))
-o.append(tag(TX, mp.cy(i_map + 3), "87의 map, 86의 props 그대로", RC, 3, 26, w=640))
+o.append(tag(TX, mp.cy(i_map + 3), "React 8강의 map, React 7강의 props 그대로", RC, 3, 26, w=640))
 o.append(lspot_off(4))
 o.append(p(f"position:absolute;left:{TX}px;top:{mp.top + mp.h - 110:.0f}px;width:640px;font-size:30px;font-weight:700;line-height:1.45;color:{INK};word-break:keep-all", "파일 이름 page.tsx와 자리 app/만 정해진 대로 두면 돼요", fade(4)))
 o.append(why("page.tsx라는 이름이 '이 폴더 주소의 화면'이라는 뜻이라, 주소를 따로 등록하지 않아요.", 5))
-W("min_code", o, "Next.js로 만든 메뉴판 코드는 지금까지 쓴 React와 똑같아요. 이 파일은 next-cafe의 app/page.tsx예요. 맨 위 두 줄은 MenuCard와 메뉴 데이터를 불러와요. @/는 프로젝트 맨 위 폴더를 가리키는 줄임말이고 95에서 봐요. export default로 내보낸 Home 함수가 주소 /의 화면이에요. 손님이 들어오면 Next.js가 이 함수를 불러요. 안쪽의 menus.map과 MenuCard에 props를 넘기는 모양은 86, 87에서 배운 그대로예요. 다른 점은 파일 이름이 page.tsx이고 app 폴더 안에 있다는 것뿐이에요. 메뉴 데이터는 87처럼 data/menu.ts에 적어 뒀어요. 서버에서 받아 오는 방법은 99에서 해요." + RUN)
+W("min_code", o, "Next.js로 만든 메뉴판 코드는 지금까지 쓴 React와 똑같아요. 이 파일은 next-cafe의 app/page.tsx예요. 맨 위 두 줄은 MenuCard와 메뉴 데이터를 불러와요. @/는 프로젝트 맨 위 폴더를 가리키는 줄임말이고 2강에서 봐요. export default로 내보낸 Home 함수가 주소 /의 화면이에요. 손님이 들어오면 Next.js가 이 함수를 불러요. 안쪽의 menus.map과 MenuCard에 props를 넘기는 모양은 React 7강, 8강에서 배운 그대로예요. 다른 점은 파일 이름이 page.tsx이고 app 폴더 안에 있다는 것뿐이에요. 메뉴 데이터는 React 8강처럼 data/menu.ts에 적어 뒀어요. 서버에서 받아 오는 방법은 6강에서 해요." + RUN)
 
 # min_src: view source compared
 o = [sec("min_src")] + head(P3, "소스 보기를 하면 Next.js의 HTML에는 메뉴가 들어 있어요", BL)

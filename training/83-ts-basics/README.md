@@ -1,12 +1,12 @@
-# 83 · React 4: TypeScript 기초, 실행하기 전에 오류 잡기
+# React 4강 · TypeScript 기초
 
-> 66~78에서 쓴 JS는 틀린 값을 넣어도 오류 없이 `5000500`이나 `NaN`을 찍고 지나가요. TypeScript는 변수와 매개변수에 어떤 값이 들어가는지 적어 두는 JS예요. 적어 두면 실행하기 전에 VS Code가 틀린 곳에 빨간 줄을 그어 줘요. 81에서 만든 React 프로젝트의 `App.tsx`도 TypeScript 파일이에요. 이번에는 React 없이 `~/ts-basics` 폴더의 `main.ts` 하나로 기본 문법을 익혀요.
+> 자바스크립트 1~12강에서 쓴 JS는 틀린 값을 넣어도 오류 없이 `5000500`이나 `NaN`을 찍고 지나가요. TypeScript는 변수와 매개변수에 어떤 값이 들어가는지 적어 두는 JS예요. 적어 두면 실행하기 전에 VS Code가 틀린 곳에 빨간 줄을 그어 줘요. 2강에서 만든 React 프로젝트의 `App.tsx`도 TypeScript 파일이에요. 이번에는 React 없이 `~/ts-basics` 폴더의 `main.ts` 하나로 기본 문법을 익혀요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/83-ts-basics/ts-basics-slides.html) · [PDF 받기](https://axroadmap.com/decks/83-ts-basics/ts-basics-slides.pdf) | [82 · React 3: 프로젝트 구조 읽기](../82-react-structure) | [84 · React 5: Tailwind CSS로 꾸미기](../84-tailwind-css) |
+| [브라우저로 열기](https://axroadmap.com/decks/83-ts-basics/ts-basics-slides.html) · [PDF 받기](https://axroadmap.com/decks/83-ts-basics/ts-basics-slides.pdf) | [React 3강 · 프로젝트 구조 이해하기](../82-react-structure) | [React 5강 · Tailwind CSS로 스타일링](../84-tailwind-css) |
 
 <!-- /curriculum:top -->
 
@@ -21,9 +21,9 @@
 
 ## 시작하기 전에
 
-- 80의 `npm init -y`와 Node.js(nvm)를 써요. `node main.ts`로 TypeScript 파일을 바로 실행하려면 Node.js 22.18 이상이 필요해요(수업은 Node.js 26). `node -v`로 확인해요.
-- 66~78의 JS 문법(`let` `const`, 함수, 화살표 함수, 배열 메서드, 객체, `?.` `??`, `JSON.parse`)을 그대로 써요. TypeScript는 그 위에 타입만 더해요.
-- 81에서 만든 `my-cafe` 프로젝트는 26쪽에서 한 번 열어 봐요.
+- 1강의 `npm init -y`와 Node.js(nvm)를 써요. `node main.ts`로 TypeScript 파일을 바로 실행하려면 Node.js 22.18 이상이 필요해요(수업은 Node.js 26). `node -v`로 확인해요.
+- 자바스크립트 1~12강의 JS 문법(`let` `const`, 함수, 화살표 함수, 배열 메서드, 객체, `?.` `??`, `JSON.parse`)을 그대로 써요. TypeScript는 그 위에 타입만 더해요.
+- 2강에서 만든 `my-cafe` 프로젝트는 26쪽에서 한 번 열어 봐요.
 - 클래스는 아직 배우지 않아서 이 챕터에 넣지 않았어요.
 
 ## 구성
@@ -218,7 +218,7 @@ console.log(`합계 ${cartTotal(cart)}원`);
 
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |
-| `node main.ts`가 오류를 내요 | Node.js가 22.18보다 낮아요 | `node -v`를 보고 80의 nvm으로 수업 버전(26)으로 바꿔요 |
+| `node main.ts`가 오류를 내요 | Node.js가 22.18보다 낮아요 | `node -v`를 보고 1강의 nvm으로 수업 버전(26)으로 바꿔요 |
 | `npx tsc`가 TypeScript를 못 찾아요 | 그 폴더에 설치하지 않았어요 | `cd ~/ts-basics` 뒤 `npm install -D typescript` |
 | 빨간 줄이 있는데 실행은 돼요 | `node`와 `npm run dev`는 검사를 안 해요 | 빨간 줄부터 고치고 `npx tsc --noEmit`으로 확인해요 |
 | `Parameter 'price' implicitly has an 'any' type.` | 매개변수에 타입을 안 적었어요 | `price: number`처럼 적어요 |
@@ -271,6 +271,6 @@ node ../tools/export.js slides ts-basics-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 82 · React 3: 프로젝트 구조 읽기](../82-react-structure) · [커리큘럼](../README.md) · [다음: 84 · React 5: Tailwind CSS로 꾸미기 →](../84-tailwind-css)
+[← 이전: React 3강 · 프로젝트 구조 이해하기](../82-react-structure) · [커리큘럼](../README.md) · [다음: React 5강 · Tailwind CSS로 스타일링 →](../84-tailwind-css)
 
 <!-- /curriculum:nav -->

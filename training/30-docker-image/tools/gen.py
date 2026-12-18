@@ -413,23 +413,23 @@ NV = "/usr/share/nginx/html"
 # cover
 # =====================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px">',
-       p("position:absolute;left:128px;top:300px;font-size:28px;font-weight:700;color:#8FB3FF", "풀스택 AI/AX 엔지니어 · 30"),
-       f'<h1{SLAM(1)} style="position:absolute;left:128px;top:360px;font-size:100px;font-weight:900;line-height:1.15;color:#F6F5F1">Docker 2</h1>',
-       p("position:absolute;left:128px;top:500px;font-size:52px;font-weight:700;line-height:1.3;color:#F6F5F1", "컨테이너 안에 들어가고<br>지워도 남기기"),
-       p("position:absolute;left:128px;top:680px;font-size:32px;line-height:1.5;color:#BFC6D4", "exec, 볼륨, compose")]
+       p("position:absolute;left:128px;top:300px;font-size:28px;font-weight:700;color:#8FB3FF", "풀스택 AI/AX 엔지니어 · Docker와 데이터베이스 2강"),
+       f'<h1{SLAM(1)} style="position:absolute;left:128px;top:360px;font-size:100px;font-weight:900;line-height:1.15;color:#F6F5F1">볼륨과<br>Docker Compose</h1>',
+       p("position:absolute;left:128px;top:640px;font-size:52px;font-weight:700;line-height:1.3;color:#F6F5F1", "컨테이너 안에 들어가고<br>지워도 남기기"),
+       p("position:absolute;left:128px;top:810px;font-size:32px;line-height:1.5;color:#BFC6D4", "exec, 볼륨, compose")]
 t = Term([("$", P_CAFE, C("exec")), ("#", HOST + ":/", "cd " + NV), ("#", HOST + ":" + NV, "cat index.html"), ("o", EXEC[9]), ("#", HOST + ":" + NV, "exit"), ("o", ""),
           ("$", P_CAFE, C("vol-ls"))] + [("o", l) for l in R("vol-ls")],
          1000, 300, size=24, w=1000, tid="cov-term", bleed=True)
 cov.append(t.html())
 cov.append(shine(2, "cov-term"))
-W("cover", cov, "30 챕터는 Docker 2예요. 29에서는 Docker Hub에서 받은 공식 이미지로 컨테이너를 돌렸어요. 오늘도 Hub에 있는 nginx 이미지를 그대로 써요. 먼저 돌고 있는 컨테이너 안에 직접 들어가 봐요. 그다음 컨테이너를 지워도 남는 저장 공간인 볼륨을 붙여요. 마지막에 긴 docker run 명령을 파일 한 장에 적어 두는 docker compose를 맛봐요." + REAL, ("intro", "들어가기"))
+W("cover", cov, "이번 강의는 Docker와 데이터베이스 2강, 볼륨과 Docker Compose예요. 1강에서는 Docker Hub에서 받은 공식 이미지로 컨테이너를 돌렸어요. 오늘도 Hub에 있는 nginx 이미지를 그대로 써요. 먼저 돌고 있는 컨테이너 안에 직접 들어가 봐요. 그다음 컨테이너를 지워도 남는 저장 공간인 볼륨을 붙여요. 마지막에 긴 docker run 명령을 파일 한 장에 적어 두는 docker compose를 맛봐요." + REAL, ("intro", "들어가기"))
 
 ORDER.append("toc")   # written last, after page numbers are known
 
 # =====================================================================
 # why
 # =====================================================================
-o = frame("why", "들어가기", "29가 끝날 때 남은 질문이 두 개예요", INK)
+o = frame("why", "들어가기", "1강이 끝날 때 남은 질문이 두 개예요", INK)
 # question 1: the change that disappears
 o.append(p(f"position:absolute;left:96px;top:226px;font-size:30px;font-weight:900;color:{BL}", "1"))
 o.append(p(f"position:absolute;left:140px;top:222px;font-size:34px;font-weight:700;color:{INK}", "컨테이너를 지우면 안에서 바꾼 것도 사라져요"))
@@ -451,7 +451,7 @@ o.append(tl.html())
 lx = tl.sx(0, "-d")
 o.append(underline(3, round(lx), round(tl.end(0)), round(tl.top(0) + tl.lp - 2), MAG))
 o.append(caption("두 질문의 답이 볼륨과 compose예요.", 930, 3, size=32))
-W("why", o, "29 마지막 실습을 떠올려 봐요. web을 지우고 다시 켜면 쌓여 있던 기록(logs)이 사라졌어요. 컨테이너 안에서 고친 파일도 똑같이 사라져요. 그림은 1파트에서 직접 해 볼 장면이에요. 바꾼 것을 남기는 방법이 첫 번째 질문이에요. 두 번째 질문은 명령의 길이예요. 아래 명령은 2파트까지 배우면 치게 되는 명령이에요. 옵션이 붙을수록 길어지고 오타가 나기 쉬워요. 1, 2파트가 첫 질문, 3파트 compose가 두 번째 질문의 답이에요. 오늘도 이미지는 Docker Hub의 공식 nginx 이미지를 그대로 써요." + REAL)
+W("why", o, "1강 마지막 실습을 떠올려 봐요. web을 지우고 다시 켜면 쌓여 있던 기록(logs)이 사라졌어요. 컨테이너 안에서 고친 파일도 똑같이 사라져요. 그림은 1파트에서 직접 해 볼 장면이에요. 바꾼 것을 남기는 방법이 첫 번째 질문이에요. 두 번째 질문은 명령의 길이예요. 아래 명령은 2파트까지 배우면 치게 되는 명령이에요. 옵션이 붙을수록 길어지고 오타가 나기 쉬워요. 1, 2파트가 첫 질문, 3파트 compose가 두 번째 질문의 답이에요. 오늘도 이미지는 Docker Hub의 공식 nginx 이미지를 그대로 써요." + REAL)
 
 # =====================================================================
 # big picture
@@ -479,7 +479,7 @@ o.append(pill(1360, Y0 + 210, "2 지워도 남기기", GR, 3))
 o.append(f'<div{bi("fade", 4)} style="position:absolute;left:700px;top:{Y0 - 46}px;width:1144px;height:390px;border:3px dashed {MAG};border-radius:26px"></div>')
 o.append(pill(1380, Y0 - 66, "3 compose.yaml에 적어 두기", MAG, 4))
 o.append(caption("오늘은 틀을 새로 만들지 않아요. Hub의 공식 이미지를 그대로 받아 써요.", 930, 4, size=28, color=SUB))
-W("big", o, "오늘 나오는 세 가지가 어디에 있는지 한 장에 그렸어요. 29에서 이미지는 붕어빵 틀, 컨테이너는 그 틀로 찍은 붕어빵이라고 했어요. 틀은 29처럼 Docker Hub의 공식 nginx 이미지를 받아서 써요. 1파트의 exec는 내 터미널에서 찍어 둔 붕어빵 안으로 들어가는 명령이에요. 2파트의 볼륨은 붕어빵 밖에 두는 보관함이라 붕어빵을 버려도 남아요. 3파트의 compose는 붕어빵을 찍는 긴 명령을 파일에 적어 두는 방법이에요.")
+W("big", o, "오늘 나오는 세 가지가 어디에 있는지 한 장에 그렸어요. 1강에서 이미지는 붕어빵 틀, 컨테이너는 그 틀로 찍은 붕어빵이라고 했어요. 틀은 1강처럼 Docker Hub의 공식 nginx 이미지를 받아서 써요. 1파트의 exec는 내 터미널에서 찍어 둔 붕어빵 안으로 들어가는 명령이에요. 2파트의 볼륨은 붕어빵 밖에 두는 보관함이라 붕어빵을 버려도 남아요. 3파트의 compose는 붕어빵을 찍는 긴 명령을 파일에 적어 두는 방법이에요.")
 
 # =====================================================================
 # ready
@@ -503,7 +503,7 @@ W("ready", o, "홈 폴더에 cafe 폴더와 그 안의 site 폴더를 만들어�
 # =====================================================================
 # part 1: exec
 # =====================================================================
-o = frame("e-run", EB1, "29처럼 nginx 컨테이너를 하나 띄워요", BL)
+o = frame("e-run", EB1, "1강처럼 nginx 컨테이너를 하나 띄워요", BL)
 lines = [("$", P_CAFE, C("run-web"))] + [("d" if ("Pull" in l or "Download" in l or "Digest" in l) else "o", l) for l in RUN_WEB[:-1]] + [("g", WEB_ID, {WEB_ID[:12]: "run-id"})]
 t = Term(lines, 96, 214, size=22, w=1120, lh=1.5)
 t.band(1, order=1)
@@ -515,7 +515,7 @@ o.append(underline(2, round(t.tx), round(t.tx + t.sw(WEB_ID[:12])), round(t.top(
 o.append(browser(1260, 360, 564, 440, "localhost:8080", page_nginx(0.78), "br-run", attrs=SLIDE(3, 300, 0)))
 o.append(cursor(3, target="br-run"))
 o.append(cursor_off(4))
-W("e-run", o, "29에서 친 명령 그대로 nginx 컨테이너를 web이라는 이름으로 띄워요. 29 실습 뒤 nginx 이미지를 지웠다면 Unable to find image가 나오고 Docker Hub에서 다시 받아요. 이미지가 남아 있으면 이 줄 없이 바로 켜져요. 받는 줄의 숫자와 글자는 받는 날마다 달라요. 마지막 줄의 긴 글자는 컨테이너 ID예요. 앞 12글자를 기억해 두세요. 다음 장에서 다시 나와요. 브라우저로 localhost:8080을 열면 nginx 환영 페이지가 보여요. 브라우저 화면은 단순하게 그린 그림이에요." + REAL, ("p1", "컨테이너 안에 들어가기"))
+W("e-run", o, "1강에서 친 명령 그대로 nginx 컨테이너를 web이라는 이름으로 띄워요. 1강 실습 뒤 nginx 이미지를 지웠다면 Unable to find image가 나오고 Docker Hub에서 다시 받아요. 이미지가 남아 있으면 이 줄 없이 바로 켜져요. 받는 줄의 숫자와 글자는 받는 날마다 달라요. 마지막 줄의 긴 글자는 컨테이너 ID예요. 앞 12글자를 기억해 두세요. 다음 장에서 다시 나와요. 브라우저로 localhost:8080을 열면 nginx 환영 페이지가 보여요. 브라우저 화면은 단순하게 그린 그림이에요." + REAL, ("p1", "컨테이너 안에 들어가기"))
 
 o = frame("e-exec", EB1, "docker exec -it로 실행 중인 컨테이너 안에 들어가요", BL)
 o += parts(96, 230, [("docker", INK, None, None), ("exec", BL, "실행 중인<br>컨테이너에서", None), ("-it", OR, "키보드로<br>주고받기", None),
@@ -526,14 +526,14 @@ hx = t.tx + t.sw("root@")
 o.append(underline(6, round(hx), round(hx + t.sw(HOST.split("@")[1])), round(t.top(1) + t.lp - 4), GR))
 o.append(p(f"position:absolute;left:96px;top:{t.y + t.h + 30}px;width:1100px;font-size:28px;font-weight:700;line-height:1.5;color:{GR}", f"@ 뒤는 앞 장의 컨테이너 ID 앞 12글자예요.", bi("fade", 6)))
 o.append(f'<div{bi("rise", 7)} style="position:absolute;left:1290px;top:230px;width:534px;background:{CARD};border:2px solid {LINE};border-left:8px solid {GRAY};border-radius:16px;padding:20px 26px;display:flex;flex-direction:column;gap:8px">'
-         + p(f"font-size:22px;font-weight:700;color:{GRAY}", "29에서는")
+         + p(f"font-size:22px;font-weight:700;color:{GRAY}", "1강에서는")
          + p(f"font-family:{MONO};font-size:24px;font-weight:700;color:{INK};white-space:nowrap", "docker run -it ... bash")
          + p(f"font-size:22px;line-height:1.45;color:{SUB}", "새 컨테이너를 만들면서 들어갔어요.<br>exec는 켜 둔 컨테이너에 들어가요.") + '</div>')
 # picture: the student inside the 붕어빵
 o.append(container_box(1290, 560, 534, 300, "web", p(f"font-family:{MONO};font-size:26px;font-weight:700;color:{INK};background:#FFFFFF;border-radius:10px;padding:14px 18px;white-space:nowrap", "root@…:/#") + p(f"font-size:24px;line-height:1.45;color:{SUB}", "지금 치는 명령은<br>컨테이너 안의 리눅스에서 돌아요"), bid="ex-box", attrs=bi("rise", 6)))
-W("e-exec", o, "exec는 이미 돌고 있는 컨테이너 안에서 프로그램 하나를 실행하는 명령이에요. 여기서는 bash라는 셸을 열어요. 셸은 01부터 써 온 터미널 안의 그 프로그램이에요. -it는 -i와 -t를 붙여 쓴 것으로, 키보드로 치고 화면으로 받겠다는 뜻이에요. 빼먹으면 셸이 열리자마자 끝나요. 엔터를 치면 프롬프트가 root@로 시작하는 모양으로 바뀌어요. @ 뒤의 글자는 앞 장에서 본 컨테이너 ID 앞 12글자예요. 이제부터 치는 명령은 내 컴퓨터가 아니라 컨테이너 안의 리눅스에서 돌아요. 29에서는 docker run -it ubuntu:24.04 bash로 새 컨테이너를 만들면서 들어갔고, exit하면 컨테이너가 꺼졌어요. exec는 이미 켜 둔 컨테이너에 들어가는 명령이라, exit로 나와도 nginx는 계속 돌아요." + REAL)
+W("e-exec", o, "exec는 이미 돌고 있는 컨테이너 안에서 프로그램 하나를 실행하는 명령이에요. 여기서는 bash라는 셸을 열어요. 셸은 터미널과 Git 1강부터 써 온 터미널 안의 그 프로그램이에요. -it는 -i와 -t를 붙여 쓴 것으로, 키보드로 치고 화면으로 받겠다는 뜻이에요. 빼먹으면 셸이 열리자마자 끝나요. 엔터를 치면 프롬프트가 root@로 시작하는 모양으로 바뀌어요. @ 뒤의 글자는 앞 장에서 본 컨테이너 ID 앞 12글자예요. 이제부터 치는 명령은 내 컴퓨터가 아니라 컨테이너 안의 리눅스에서 돌아요. 1강에서는 docker run -it ubuntu:24.04 bash로 새 컨테이너를 만들면서 들어갔고, exit하면 컨테이너가 꺼졌어요. exec는 이미 켜 둔 컨테이너에 들어가는 명령이라, exit로 나와도 nginx는 계속 돌아요." + REAL)
 
-o = frame("e-inside", EB1, "안에서는 01에서 배운 명령이 그대로 통해요", BL)
+o = frame("e-inside", EB1, "안에서는 터미널과 Git 1강에서 배운 명령이 그대로 통해요", BL)
 ex = []
 for l in EXEC:
     if "# " in l and l.startswith("root@"):
@@ -552,7 +552,7 @@ for k, (a_, b_, ti, txt, c_) in enumerate(steps):
     o += tag(t, ti, txt, c_, k + 1, at=t.x + 760)
 o.append(browser(1290, 600, 534, 300, "localhost:8080", page_cafe(0.9), "br-in", attrs=SLIDE(3, 300, 0)))
 o.append(p(f"position:absolute;left:1290px;top:924px;width:534px;font-size:26px;font-weight:700;line-height:1.45;color:{OR}", "새로 고치면 바뀐 페이지가 보여요.", bi("fade", 3)))
-W("e-inside", o, "들어간 뒤 ls를 치면 리눅스의 맨 위 폴더가 보여요. 내 컴퓨터의 폴더가 아니라 컨테이너 안이에요. nginx는 /usr/share/nginx/html 폴더의 index.html을 웹 페이지로 보여 줘요. 그 폴더로 cd 해서 01에서 배운 echo와 >로 index.html 내용을 My Cafe 한 줄로 바꿔요. cat으로 바뀐 내용을 보고, 브라우저를 새로 고치면 페이지가 바로 바뀌어요. 다 봤으면 exit로 컨테이너 밖, 내 컴퓨터 터미널로 돌아와요. 이때 컨테이너는 멈추지 않고 계속 돌아요." + REAL)
+W("e-inside", o, "들어간 뒤 ls를 치면 리눅스의 맨 위 폴더가 보여요. 내 컴퓨터의 폴더가 아니라 컨테이너 안이에요. nginx는 /usr/share/nginx/html 폴더의 index.html을 웹 페이지로 보여 줘요. 그 폴더로 cd 해서 터미널과 Git 1강에서 배운 echo와 >로 index.html 내용을 My Cafe 한 줄로 바꿔요. cat으로 바뀐 내용을 보고, 브라우저를 새로 고치면 페이지가 바로 바뀌어요. 다 봤으면 exit로 컨테이너 밖, 내 컴퓨터 터미널로 돌아와요. 이때 컨테이너는 멈추지 않고 계속 돌아요." + REAL)
 
 o = frame("e-gone", EB1, "컨테이너를 지우면 안에서 바꾼 것도 같이 사라져요", BL)
 g_ = D["gone"]
@@ -567,7 +567,7 @@ o.append(harrow(820, 1100, t.y + t.h + 210, GRAY, 2))
 o.append(p(f"position:absolute;left:812px;top:{t.y + t.h + 140}px;width:300px;text-align:center;font-size:24px;font-weight:700;color:{GRAY}", "지우고 다시 run", bi("fade", 2)))
 o.append(shake(3, "br-after"))
 o.append(caption("안에서 바꾼 파일은 그 붕어빵에만 있었어요.", t.y + t.h + 410, 3, color=RED, size=30))
-W("e-gone", o, "29에서 배운 대로 stop, rm으로 컨테이너를 지우고 같은 명령으로 다시 만들어요. 이름은 web으로 같지만 ID가 달라요. 같은 틀로 새로 찍은 붕어빵이에요. 브라우저를 새로 고치면 My Cafe가 사라지고 처음 환영 페이지가 다시 나와요. exec로 바꾼 파일은 지운 붕어빵 안에만 있었기 때문이에요. 틀인 nginx 이미지는 한 번도 바뀌지 않았어요. 다음 파트에서 이 문제를 볼륨으로 풀어요." + REAL)
+W("e-gone", o, "1강에서 배운 대로 stop, rm으로 컨테이너를 지우고 같은 명령으로 다시 만들어요. 이름은 web으로 같지만 ID가 달라요. 같은 틀로 새로 찍은 붕어빵이에요. 브라우저를 새로 고치면 My Cafe가 사라지고 처음 환영 페이지가 다시 나와요. exec로 바꾼 파일은 지운 붕어빵 안에만 있었기 때문이에요. 틀인 nginx 이미지는 한 번도 바뀌지 않았어요. 다음 파트에서 이 문제를 볼륨으로 풀어요." + REAL)
 
 # =====================================================================
 # part 2: volumes
@@ -614,7 +614,7 @@ o.append(f'<div{STAGGER(2, 100)} style="position:absolute;left:96px;top:{t.y + t
          + "".join(f'<div style="display:flex;flex-direction:row;align-items:center;gap:40px;height:130px;border-top:2px solid {LINE}">'
                    + p(f"width:640px;font-family:{MONO};font-size:38px;font-weight:700;color:{INK};white-space:nowrap", e(a_)) + p(f"font-size:32px;color:{SUB}", e(b_)) + '</div>' for a_, b_ in rows) + f'<div style="height:2px;background:{LINE}"></div></div>')
 o.append(p(f"position:absolute;left:1180px;top:240px;width:644px;font-size:32px;line-height:1.55;color:{SUB}", "Docker Desktop 왼쪽<br><b style=\"color:" + INK + "\">Volumes</b> 메뉴에서도 보여요.", bi("fade", 3)))
-W("v-ls", o, "docker volume ls는 지금 남아 있는 볼륨 목록이에요. 앞 장에서 -v에 적은 cafe-html이 보여요. DRIVER의 local은 내 컴퓨터 안에 저장한다는 뜻이에요. 컨테이너를 지워도 볼륨은 남으니, 안 쓰는 볼륨은 docker volume rm 이름으로 지워요. 컨테이너가 붙어 있으면 지울 수 없어서 컨테이너부터 지워요. 29처럼 Docker Desktop 화면의 Volumes 메뉴에서도 확인할 수 있어요. 명령은 터미널에서 쳐요." + REAL)
+W("v-ls", o, "docker volume ls는 지금 남아 있는 볼륨 목록이에요. 앞 장에서 -v에 적은 cafe-html이 보여요. DRIVER의 local은 내 컴퓨터 안에 저장한다는 뜻이에요. 컨테이너를 지워도 볼륨은 남으니, 안 쓰는 볼륨은 docker volume rm 이름으로 지워요. 컨테이너가 붙어 있으면 지울 수 없어서 컨테이너부터 지워요. 1강처럼 Docker Desktop 화면의 Volumes 메뉴에서도 확인할 수 있어요. 명령은 터미널에서 쳐요." + REAL)
 
 o = frame("v-bind", EB2, "-v ./폴더:경로는 내 폴더를 컨테이너에 그대로 연결해요", GR)
 bcmd = D["bind"][1]["cmd"]
@@ -631,7 +631,7 @@ o.append(cursor(3, 1200, 410))
 o.append(cursor_off(4))
 o.append(caption("VS Code에서 저장하고 새로 고치기만 하면 돼요.", 870, 3, left=1040, width=784, size=30, color=GR))
 o.append(p(f"position:absolute;left:96px;top:{g['top'] + g['h'] + 40:.0f}px;width:900px;font-size:30px;line-height:1.5;color:{SUB}", "<b style=\"color:" + INK + "\">./</b>로 시작하면 내 폴더, 아니면 볼륨 이름이에요.", bi("fade", 4)))
-W("v-bind", o, "볼륨 이름 대신 ./site처럼 내 폴더를 적으면 그 폴더가 컨테이너 안 경로에 그대로 연결돼요. 앞의 ./는 01에서 배운 지금 폴더라는 뜻이에요. 그래서 ~/cafe 폴더에서 쳐야 해요. VS Code로 site/index.html에 카페라테 한 줄을 더하고 저장해요. 브라우저를 새로 고치면 바로 보여요. 컨테이너 안에 들어가지 않고 내 편집기로 고치는 거예요. ./를 빼고 site만 적으면 site라는 이름의 볼륨이 새로 생겨요. 4파트에서 그 장면을 봐요." + REAL)
+W("v-bind", o, "볼륨 이름 대신 ./site처럼 내 폴더를 적으면 그 폴더가 컨테이너 안 경로에 그대로 연결돼요. 앞의 ./는 터미널과 Git 1강에서 배운 지금 폴더라는 뜻이에요. 그래서 ~/cafe 폴더에서 쳐야 해요. VS Code로 site/index.html에 카페라테 한 줄을 더하고 저장해요. 브라우저를 새로 고치면 바로 보여요. 컨테이너 안에 들어가지 않고 내 편집기로 고치는 거예요. ./를 빼고 site만 적으면 site라는 이름의 볼륨이 새로 생겨요. 4파트에서 그 장면을 봐요." + REAL)
 
 o = frame("v-cmp", EB2, "남길 때는 볼륨, 고치면서 볼 때는 폴더 연결을 써요", GR)
 hd = ["", "볼륨 이름", "내 폴더 연결"]
@@ -676,7 +676,7 @@ for i, (src, c_) in enumerate([("cw-img", DK), ("cw-port", OR), ("cw-vol", GR)])
 o.append(p(f"position:absolute;left:1120px;top:420px;width:704px;font-size:30px;line-height:1.6;color:{SUB}", "<b style=\"color:" + INK + "\">services</b> 아래 <b style=\"color:" + INK + "\">web</b>이 컨테이너 하나예요.<br>들여쓰기는 2칸씩, 목록은 <span style=\"font-family:" + MONO + "\">-</span>로 시작해요.", bi("fade", 5)))
 o.append(p(f"position:absolute;left:1120px;top:600px;width:704px;font-size:30px;line-height:1.6;color:{SUB}", "~/cafe 폴더 맨 위,<br>site 폴더 옆에 둬요.", bi("fade", 5)))
 o.append(caption("한 번 적어 두면 다음부터는 짧은 명령 두 개로 켜고 꺼요.", 940, 5, size=30, color=MAG))
-W("c-why", o, "2파트에서 친 명령은 옵션이 네 개나 붙어서 길어요. 칠 때마다 오타가 나기 쉬워요. docker compose는 이 내용을 compose.yaml 파일에 적어 두고 짧은 명령으로 켜고 끄는 도구예요. Docker Desktop에 같이 들어 있어요. services 아래 web이 컨테이너 하나예요. image는 이미지 이름, ports는 -p, volumes는 -v 자리예요. 이름은 web으로 적은 서비스 이름을 바탕으로 compose가 붙여 줘요. yaml은 들여쓰기로 소속을 정해요. 28에서 본 파이썬 들여쓰기와 같은 생각이고, 2칸씩 들여 써요. 맛보기라서 컨테이너 하나만 적었어요.", ("p3", "docker compose 맛보기"))
+W("c-why", o, "2파트에서 친 명령은 옵션이 네 개나 붙어서 길어요. 칠 때마다 오타가 나기 쉬워요. docker compose는 이 내용을 compose.yaml 파일에 적어 두고 짧은 명령으로 켜고 끄는 도구예요. Docker Desktop에 같이 들어 있어요. services 아래 web이 컨테이너 하나예요. image는 이미지 이름, ports는 -p, volumes는 -v 자리예요. 이름은 web으로 적은 서비스 이름을 바탕으로 compose가 붙여 줘요. yaml은 들여쓰기로 소속을 정해요. 파이썬 프로그래밍 17강에서 본 파이썬 들여쓰기와 같은 생각이고, 2칸씩 들여 써요. 맛보기라서 컨테이너 하나만 적었어요.", ("p3", "docker compose 맛보기"))
 
 o = frame("c-up", EB4, "docker compose up -d로 켜고 down으로 지워요", MAG)
 cu = R("compose-up")
@@ -698,7 +698,7 @@ yb = t.y + t.h + 30
 o.append(pill(96, yb, "이름: 폴더 이름-서비스 이름-번호", MAG, 2))
 o.append(p(f"position:absolute;left:96px;top:{yb + 70}px;width:1100px;font-size:26px;line-height:1.55;color:{SUB}", "Network 줄은 compose가 만든 연결망이에요. 이 챕터에서는 넘어가요.", bi("fade", 4)))
 o.append(browser(1250, yb, 574, 1040 - yb - 10, "localhost:8080", page_menu(False, None, 0.8), "br-cu", attrs=SLIDE(3, 300, 0)))
-W("c-up", o, "compose.yaml이 있는 ~/cafe 폴더에서 docker compose up -d를 쳐요. -d는 29의 docker run -d처럼 뒤에서 돌게 하는 옵션이에요. docker compose ps는 이 폴더의 compose가 띄운 컨테이너만 보여 줘요. 이름 cafe-web-1은 폴더 이름 cafe, 서비스 이름 web, 첫 번째라는 1을 이은 거예요. 브라우저에는 2파트의 메뉴 페이지가 그대로 나와요. 다 쓰면 docker compose down으로 멈추고 지워요. Network 줄은 compose가 컨테이너끼리 이어 주려고 만든 연결망인데, 이 챕터에서는 다루지 않아요." + REAL)
+W("c-up", o, "compose.yaml이 있는 ~/cafe 폴더에서 docker compose up -d를 쳐요. -d는 1강의 docker run -d처럼 뒤에서 돌게 하는 옵션이에요. docker compose ps는 이 폴더의 compose가 띄운 컨테이너만 보여 줘요. 이름 cafe-web-1은 폴더 이름 cafe, 서비스 이름 web, 첫 번째라는 1을 이은 거예요. 브라우저에는 2파트의 메뉴 페이지가 그대로 나와요. 다 쓰면 docker compose down으로 멈추고 지워요. Network 줄은 compose가 컨테이너끼리 이어 주려고 만든 연결망인데, 이 챕터에서는 다루지 않아요." + REAL)
 
 # =====================================================================
 # part 4: errors
@@ -754,7 +754,7 @@ W("r-menu", o, "2파트와 3파트를 합친 예제예요. 카페 메뉴판 페�
 
 o = frame("r-friend", EB6, "예제 2 · 친구는 clone하고 compose up 한 줄이면 돼요", OR)
 o.append(p(f"position:absolute;left:96px;top:222px;font-size:26px;font-weight:700;color:{GRAY}", "내가 할 일"))
-mine = [("compose.yaml, site 폴더 커밋", "git add 파일 뒤 git commit -m"), ("git push origin main", "02에서 배운 그대로")]
+mine = [("compose.yaml, site 폴더 커밋", "git add 파일 뒤 git commit -m"), ("git push origin main", "터미널과 Git 2강에서 배운 그대로")]
 o.append(f'<div{STAGGER(1, 100)} style="position:absolute;left:96px;top:270px;width:1100px;display:flex;flex-direction:column;gap:14px">'
          + "".join(f'<div style="display:flex;flex-direction:column;gap:6px;background:{CARD};border:2px solid {LINE};border-left:8px solid {BL};border-radius:16px;padding:20px 28px">'
                    + p(f"{'font-family:' + MONO + ';' if a_.isascii() else ''}font-size:28px;font-weight:700;color:{INK};white-space:nowrap", e(a_)) + p(f"font-size:22px;color:{SUB}", e(b_)) + '</div>' for a_, b_ in mine) + '</div>')
@@ -773,7 +773,7 @@ o.append(p(f"position:absolute;left:1260px;top:630px;width:564px;font-size:28px;
 o.append(f'<div{STAGGER(5, 100)} style="position:absolute;left:1260px;top:700px;width:564px;display:flex;flex-direction:column;gap:18px">'
          + "".join(f'<div style="display:flex;flex-direction:row;align-items:center;gap:18px">{file_chip(n, c_, bg_, size=26)}' + p(f"font-size:26px;color:{SUB};white-space:nowrap", e(d_)) + '</div>'
                    for n, c_, bg_, d_ in [("Docker Desktop", GR, "#E4F3EA", "이것만 설치해요"), ("nginx", GRAY, "#F0EFEA", "Hub에서 받아 와요"), ("docker run 옵션", GRAY, "#F0EFEA", "yaml에 적혀 있어요")]) + '</div>')
-W("r-friend", o, "compose.yaml과 site 폴더를 코드처럼 커밋해서 GitHub에 올려요. 02에서 배운 대로 git add 파일, git commit -m, git push origin main 순서예요. 친구는 clone하고 폴더에 들어가 docker compose up -d 한 줄만 치면 같은 메뉴판을 봐요. 친구 컴퓨터에 nginx 이미지가 없으면 Image nginx Pulled 줄처럼 Docker Hub에서 먼저 받아요. 친구는 docker run 옵션을 몰라도 돼요. compose.yaml에 다 적혀 있어요. 레포 주소는 예시라 kim 자리에 내 아이디를 적어요. clone 출력은 02와 같아서 뺐어요." + REAL)
+W("r-friend", o, "compose.yaml과 site 폴더를 코드처럼 커밋해서 GitHub에 올려요. 터미널과 Git 2강에서 배운 대로 git add 파일, git commit -m, git push origin main 순서예요. 친구는 clone하고 폴더에 들어가 docker compose up -d 한 줄만 치면 같은 메뉴판을 봐요. 친구 컴퓨터에 nginx 이미지가 없으면 Image nginx Pulled 줄처럼 Docker Hub에서 먼저 받아요. 친구는 docker run 옵션을 몰라도 돼요. compose.yaml에 다 적혀 있어요. 레포 주소는 예시라 kim 자리에 내 아이디를 적어요. clone 출력은 터미널과 Git 2강과 같아서 뺐어요." + REAL)
 
 o = frame("r-clean", EB6, "예제 3 · 다 쓴 컨테이너와 볼륨을 정리해요", OR)
 cl_ = D["clean"]
@@ -790,9 +790,9 @@ t.band(idx[4] + 2, order=3, color="rgba(111,155,245,.16)")
 o.append(t.html())
 o += tag(t, idx[0] + 1, "1 남은 컨테이너가 없어요", BR, 1, at=t.x + 1180)
 o += tag(t, idx[2], "2 볼륨 (보관함) 지우기", GR, 2, at=t.x + 1180)
-o += tag(t, idx[4] + 2, "3 nginx 틀은 31에서 또 써요", BL, 3, at=t.x + 1180)
+o += tag(t, idx[4] + 2, "3 nginx 틀은 3강에서 또 써요", BL, 3, at=t.x + 1180)
 o.append(caption("붕어빵부터 지우고 보관함을 지워요. 볼륨은 지우면 되돌릴 수 없으니 이름을 한 번 더 봐요.", t.y + t.h + 40, 4, size=28))
-W("r-clean", o, "실습이 끝나면 쌓인 것을 정리해요. 먼저 docker ps -a로 남은 컨테이너가 없는지 봐요. 오늘은 compose down과 rm으로 이미 다 지웠어요. 남은 게 있으면 29에서 배운 docker rm 이름으로 지워요. 그다음 docker volume ls로 볼륨을 보고, 2파트의 cafe-html과 4파트에서 잘못 생긴 site를 docker volume rm으로 지워요. 이름은 여러 개를 띄어 쓰면 한 번에 지워져요. 컨테이너가 붙어 있는 볼륨은 지울 수 없으니 붕어빵부터 지워요. 볼륨을 지우면 안의 파일도 같이 사라져서 되돌릴 수 없어요. 내 컴퓨터의 site 폴더는 그대로 남아요. nginx 이미지는 31에서 다시 쓰니 남겨 둬요." + REAL)
+W("r-clean", o, "실습이 끝나면 쌓인 것을 정리해요. 먼저 docker ps -a로 남은 컨테이너가 없는지 봐요. 오늘은 compose down과 rm으로 이미 다 지웠어요. 남은 게 있으면 1강에서 배운 docker rm 이름으로 지워요. 그다음 docker volume ls로 볼륨을 보고, 2파트의 cafe-html과 4파트에서 잘못 생긴 site를 docker volume rm으로 지워요. 이름은 여러 개를 띄어 쓰면 한 번에 지워져요. 컨테이너가 붙어 있는 볼륨은 지울 수 없으니 붕어빵부터 지워요. 볼륨을 지우면 안의 파일도 같이 사라져서 되돌릴 수 없어요. 내 컴퓨터의 site 폴더는 그대로 남아요. nginx 이미지는 3강에서 다시 쓰니 남겨 둬요." + REAL)
 
 # =====================================================================
 # wrap up
@@ -830,8 +830,8 @@ for i, (t_, c, rows) in enumerate(groups):
         o.append(p(f"position:absolute;left:{x}px;top:{y}px;width:560px;font-family:{MONO};font-size:25px;font-weight:700;color:{INK};white-space:nowrap", e(k)))
         o.append(p(f"position:absolute;left:{x}px;top:{y + 42}px;width:540px;font-size:23px;color:{SUB}", e(d)))
 o.append(caption("이미지는 틀, 컨테이너는 붕어빵, 볼륨은 붕어빵 밖 보관함이에요.", 820, None, size=32))
-o.append(caption("다음 31에서는 같은 ~/cafe 폴더와 compose로 nginx를 더 깊이 써요.", 880, None, size=28, color=SUB))
-W("cheatsheet", o, "오늘 쓴 명령을 세 묶음으로 모았어요. 실행 중인 컨테이너에는 exec로 들어가고, exit로 나와도 컨테이너는 계속 돌아요. 지워도 남길 것은 볼륨에, 고치면서 볼 파일은 폴더 연결로 둬요. 긴 run 명령은 compose.yaml에 적어 두고 up과 down으로 켜고 꺼요. 이미지는 오늘처럼 Docker Hub의 공식 이미지를 받아서 써요. 31에서는 같은 ~/cafe 폴더에서 nginx 설정을 바꿔 봐요.")
+o.append(caption("다음 3강에서는 같은 ~/cafe 폴더와 compose로 nginx를 더 깊이 써요.", 880, None, size=28, color=SUB))
+W("cheatsheet", o, "오늘 쓴 명령을 세 묶음으로 모았어요. 실행 중인 컨테이너에는 exec로 들어가고, exit로 나와도 컨테이너는 계속 돌아요. 지워도 남길 것은 볼륨에, 고치면서 볼 파일은 폴더 연결로 둬요. 긴 run 명령은 compose.yaml에 적어 두고 up과 down으로 켜고 꺼요. 이미지는 오늘처럼 Docker Hub의 공식 이미지를 받아서 써요. 3강에서는 같은 ~/cafe 폴더에서 nginx 설정을 바꿔 봐요.")
 
 # =====================================================================
 # toc
@@ -854,9 +854,9 @@ o.append(f'<div style="position:absolute;left:96px;top:{210 + 5 * 130}px;width:1
 o.append(p(f"position:absolute;left:96px;top:944px;font-size:26px;color:{SUB}", f"{page['why']}–{page['ready']}쪽은 들어가기, {page['trouble']}–{page['cheatsheet']}쪽은 막힐 때와 한 장 요약이에요."))
 o = [x for x in o if 'id="eyebrow"' not in x]
 with open(os.path.join(OUT, "toc.html"), "w") as f:
-    f.write("\n".join(o) + f"\n<aside>{e('다섯 파트로 나눴어요. 1, 2파트는 29의 nginx 컨테이너로 안에 들어가 보고 볼륨을 붙여요. 3파트는 긴 docker run 명령을 compose.yaml에 적는 맛보기예요. 4파트에서 자주 나는 오류를 모아 보고, 5파트에서 앞의 것을 섞은 예제 세 개를 풀어요. 이미지는 모두 Docker Hub의 공식 nginx 이미지를 그대로 써요.')}</aside>\n</section>\n")
+    f.write("\n".join(o) + f"\n<aside>{e('다섯 파트로 나눴어요. 1, 2파트는 1강의 nginx 컨테이너로 안에 들어가 보고 볼륨을 붙여요. 3파트는 긴 docker run 명령을 compose.yaml에 적는 맛보기예요. 4파트에서 자주 나는 오류를 모아 보고, 5파트에서 앞의 것을 섞은 예제 세 개를 풀어요. 이미지는 모두 Docker Hub의 공식 nginx 이미지를 그대로 써요.')}</aside>\n</section>\n")
 
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-12T00:00:00Z"}, "lists": "css", "title": "Docker 2 (컨테이너 안에 들어가기, 볼륨, compose)", "order": ORDER,
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-12T00:00:00Z"}, "lists": "css", "title": "볼륨과 Docker Compose", "order": ORDER,
         "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},

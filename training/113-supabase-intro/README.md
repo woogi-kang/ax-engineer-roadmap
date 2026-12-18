@@ -1,18 +1,18 @@
-# 113 · Supabase 1: 왜 Supabase인가
+# Supabase 1강 · Supabase 소개
 
-> 112까지 만든 `~/next-cafe`는 메뉴와 주문을 `data/` 폴더의 JSON 파일에 적어요. 손님 휴대폰, 주방 태블릿, 사장님 노트북이 같은 주문을 보고, 손님과 사장님을 구분하고, 메뉴 사진을 올리려면 모두가 닿는 저장소와 로그인, 파일 저장소가 있어야 해요. 이 챕터에서는 그 서버 쪽을 프로젝트 하나로 빌려주는 Supabase가 무엇인지 알아보고, supabase.com에 `next-cafe` 프로젝트를 만들어 대시보드와 Connect 창을 둘러봐요. 코드는 바꾸지 않고 npm 패키지도 설치하지 않아요. 114부터 이 프로젝트에 next-cafe를 하나씩 이어요.
+> Next.js 19강까지 만든 `~/next-cafe`는 메뉴와 주문을 `data/` 폴더의 JSON 파일에 적어요. 손님 휴대폰, 주방 태블릿, 사장님 노트북이 같은 주문을 보고, 손님과 사장님을 구분하고, 메뉴 사진을 올리려면 모두가 닿는 저장소와 로그인, 파일 저장소가 있어야 해요. 이 챕터에서는 그 서버 쪽을 프로젝트 하나로 빌려주는 Supabase가 무엇인지 알아보고, supabase.com에 `next-cafe` 프로젝트를 만들어 대시보드와 Connect 창을 둘러봐요. 코드는 바꾸지 않고 npm 패키지도 설치하지 않아요. 2강부터 이 프로젝트에 next-cafe를 하나씩 이어요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/113-supabase-intro/supabase-intro-slides.html) · [PDF 받기](https://axroadmap.com/decks/113-supabase-intro/supabase-intro-slides.pdf) | [112 · Next.js 19: 미니 프로젝트, 카페 주문 앱](../112-next-cafe-order) | [114 · Supabase 2: 데이터베이스](../114-supabase-database) |
+| [브라우저로 열기](https://axroadmap.com/decks/113-supabase-intro/supabase-intro-slides.html) · [PDF 받기](https://axroadmap.com/decks/113-supabase-intro/supabase-intro-slides.pdf) | [Next.js 19강 · 미니 프로젝트: 카페 주문 앱](../112-next-cafe-order) | [Supabase 2강 · 데이터베이스 사용하기](../114-supabase-database) |
 
 <!-- /curriculum:top -->
 
 ## 학습 목표
 
-- 112의 카페 앱에 무엇이 더 필요한지(여러 사람이 같이 보는 메뉴와 주문 저장, 로그인, 사진 저장) 말할 수 있어요.
+- Next.js 19강의 카페 앱에 무엇이 더 필요한지(여러 사람이 같이 보는 메뉴와 주문 저장, 로그인, 사진 저장) 말할 수 있어요.
 - Supabase 프로젝트 하나에 Postgres, Data API, Auth, Storage가 같이 있다는 것을 알아요.
 - supabase.com에서 `next-cafe` 프로젝트를 만들고 데이터베이스 비밀번호를 따로 적어 둘 수 있어요.
 - 대시보드의 Table Editor, SQL Editor, Authentication, Storage가 무엇을 보여 주는지 알아요.
@@ -22,11 +22,11 @@
 
 ## 시작하기 전에
 
-- 112 끝 모양의 `~/next-cafe`를 그대로 써요. `npm run dev`로 메뉴, 장바구니, 주문 현황, 관리 화면이 열리고, 102에서 만든 `.env.local`과 `.env.example`이 있는 상태예요. VS Code에서 `next-cafe` 폴더를 열어 둬요.
+- Next.js 19강 끝 모양의 `~/next-cafe`를 그대로 써요. `npm run dev`로 메뉴, 장바구니, 주문 현황, 관리 화면이 열리고, Next.js 9강에서 만든 `.env.local`과 `.env.example`이 있는 상태예요. VS Code에서 `next-cafe` 폴더를 열어 둬요.
 - GitHub 계정이 있어야 해요. Supabase 가입은 GitHub 계정으로 해요.
-- 34의 Postgres, 36~44의 SQL과 psql, 102의 `.env.local`과 `NEXT_PUBLIC_`을 배운 것으로 써요.
-- npm 패키지는 설치하지 않아요. `pg`는 114에서, `@supabase/supabase-js`는 115에서 설치해요.
-- 다루지 않아요: 표 만들기와 RLS(114), 가입과 로그인(115), 사진 올리기(116), Edge Functions, Realtime 같은 나머지 기능, 유료 플랜, 직접 띄우는 Supabase.
+- Docker와 데이터베이스 6강의 Postgres, SQL 1강~9강의 SQL과 psql, Next.js 9강의 `.env.local`과 `NEXT_PUBLIC_`을 배운 것으로 써요.
+- npm 패키지는 설치하지 않아요. `pg`는 2강에서, `@supabase/supabase-js`는 3강에서 설치해요.
+- 다루지 않아요: 표 만들기와 RLS(2강), 가입과 로그인(3강), 사진 올리기(4강), Edge Functions, Realtime 같은 나머지 기능, 유료 플랜, 직접 띄우는 Supabase.
 
 ## 구성
 
@@ -38,7 +38,7 @@
 | 3 · 하나씩 보기 | 9~16 | Table Editor, Authentication, Storage, Data API(`PGRST205`), Connect 창의 탭, 연결 문자열의 다섯 칸, API Keys, 어느 값을 언제 쓰는지 |
 | 4 · 비교 | 17~20 | JSON 파일과 Supabase 표, 연결 문자열 세 가지, 같은 표에 두 키로 물어보기, Free와 Pro |
 | 5 · 오류와 함정 | 21~23 | 1주일 쉬어 멈춘 프로젝트, 비밀번호 자리와 특수문자, IPv6로만 붙는 Direct |
-| 6 · 실제 상황 | 24~26 | 113~116 순서, 사이드 프로젝트에 맞는 까닭, 114 전에 챙길 것 |
+| 6 · 실제 상황 | 24~26 | 1강~4강 순서, 사이드 프로젝트에 맞는 까닭, 2강 전에 챙길 것 |
 | 마무리 | 27~29 | 막힐 때, 정리, 한 장 요약 |
 
 ## 핵심 개념
@@ -52,7 +52,7 @@
 ```
 
 - Supabase 프로젝트 하나에 Postgres 데이터베이스, 표마다 주소가 생기는 Data API, 가입과 로그인을 맡는 Auth, 파일을 두는 Storage가 같이 켜져요. 늘 켜져 있어서 내 노트북을 꺼도 돼요.
-- next-cafe는 셋을 써요. 표는 Next 서버가 `pg`로 Postgres에 바로 붙어 읽고 써요(114). 로그인(115)과 사진(116)은 `supabase-js`가 프로젝트 주소와 publishable 키로 다뤄요.
+- next-cafe는 셋을 써요. 표는 Next 서버가 `pg`로 Postgres에 바로 붙어 읽고 써요(2강). 로그인(3강)과 사진(4강)은 `supabase-js`가 프로젝트 주소와 publishable 키로 다뤄요.
 - 표마다 RLS를 켜고 정책을 두지 않아요. 그래서 publishable 키로 Data API에 물으면 빈 목록 `[]`이 와요. 브라우저가 표를 바로 읽지 못하게 막고, 누가 무엇을 읽을지는 서버 코드가 가려요.
 - publishable 키(`sb_publishable_…`)는 브라우저에 보여도 되는 키예요. secret 키(`sb_secret_…`)는 모든 규칙을 건너뛰는 서버 전용 키라서 이 과정에서는 쓰지 않아요. 예전 프로젝트의 anon 키와 service_role 키가 각각 이 둘의 예전 이름이에요.
 
@@ -62,18 +62,18 @@ Connect 창의 연결 문자열(Supabase 문서, 2026-12-14에 읽은 값)
 | --- | --- | --- | --- | --- |
 | Direct | `postgres@db.[PROJECT-REF].supabase.co` | 5432 | 무료 플랜은 IPv6만 | IPv6가 되는 오래 켜 둔 서버 |
 | Session pooler | `postgres.[PROJECT-REF]@aws-[INDEX]-[REGION].pooler.supabase.com` | 5432 | IPv4 | IPv6가 안 되는 오래 켜 둔 서버 |
-| Transaction pooler | `postgres.[PROJECT-REF]@aws-[INDEX]-[REGION].pooler.supabase.com` | 6543 | IPv4 | Vercel 같은 서버리스, 이 과정의 `DATABASE_URL`(114) |
+| Transaction pooler | `postgres.[PROJECT-REF]@aws-[INDEX]-[REGION].pooler.supabase.com` | 6543 | IPv4 | Vercel 같은 서버리스, 이 과정의 `DATABASE_URL`(2강) |
 
 어느 값을 언제 쓰나요
 
 | 이름 | 어디서 복사해요 | 언제 | 어디에 둬요 |
 | --- | --- | --- | --- |
-| `DATABASE_URL` | Connect > Transaction pooler | 114 | 서버만, `NEXT_PUBLIC_` 없이 |
-| `NEXT_PUBLIC_SUPABASE_URL` | Connect > Framework (Next.js, App Router) | 115 | 브라우저에도 가요 |
-| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Connect > Framework (Next.js, App Router) | 115 | 브라우저에도 가요 |
+| `DATABASE_URL` | Connect > Transaction pooler | 2강 | 서버만, `NEXT_PUBLIC_` 없이 |
+| `NEXT_PUBLIC_SUPABASE_URL` | Connect > Framework (Next.js, App Router) | 3강 | 브라우저에도 가요 |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Connect > Framework (Next.js, App Router) | 3강 | 브라우저에도 가요 |
 | secret 키 | Settings > API Keys | 안 써요 | 어디에도 넣지 않아요 |
 
-값을 넣는 일은 102에서 배운 대로 114와 115에서 `.env.local`과 `.env.example`에 해요. 오늘은 넣지 않아요.
+값을 넣는 일은 Next.js 9강에서 배운 대로 2강과 3강에서 `.env.local`과 `.env.example`에 해요. 오늘은 넣지 않아요.
 
 무료 플랜(supabase.com/pricing, 2026-12-14에 읽은 값)
 
@@ -92,7 +92,7 @@ Free에는 Edge Functions 호출 500,000회, Realtime 동시 접속 200개, 로�
 
 ## 실습
 
-### 1. 112 앱에 무엇이 빠졌는지 보기
+### 1. Next.js 19강 앱에 무엇이 빠졌는지 보기
 
 `npm run dev`로 next-cafe를 켜고 메뉴에서 아메리카노 두 잔을 담아 주문해요. 주문 현황에 1번 주문이 뜨면 터미널을 하나 더 열어요.
 
@@ -146,14 +146,14 @@ grep -n "new.jpg" data/menus.ts
 31:  const menu = { id, name, price, soldOut: false, image: "/images/new.jpg" };
 ```
 
-새 메뉴의 사진은 늘 `/images/new.jpg`예요. 사진을 올릴 곳이 없어서예요. 그래서 더 필요한 것은 같이 보는 저장소(114, 115), 로그인(115), 사진 저장(116) 세 가지예요. 확인한 뒤에는 `git restore data/orders.json`으로 주문 파일을 되돌려요.
+새 메뉴의 사진은 늘 `/images/new.jpg`예요. 사진을 올릴 곳이 없어서예요. 그래서 더 필요한 것은 같이 보는 저장소(2강, 3강), 로그인(3강), 사진 저장(4강) 세 가지예요. 확인한 뒤에는 `git restore data/orders.json`으로 주문 파일을 되돌려요.
 
 ### 2. 프로젝트 만들기 (브라우저)
 
 1. supabase.com에서 Start your project를 누르고 GitHub 계정으로 가입해요.
 2. New project를 누르고 이름은 `next-cafe`로 적어요.
 3. 지역(Region)은 손님과 가까운 서울 근처를 골라요.
-4. Database password는 Generate로 만들고 따로 적어 둬요. 114의 `DATABASE_URL`에 들어가요.
+4. Database password는 Generate로 만들고 따로 적어 둬요. 2강의 `DATABASE_URL`에 들어가요.
 5. Create new project를 누르고 프로젝트 화면이 열릴 때까지 기다려요.
 
 무료 계정은 프로젝트를 2개까지 만들어요.
@@ -162,10 +162,10 @@ grep -n "new.jpg" data/menus.ts
 
 왼쪽 막대는 위에서부터 Home, Table Editor, SQL Editor, Database, Authentication, Storage 순서예요.
 
-- Table Editor: 표를 엑셀처럼 보고 칸을 눌러 고쳐요. 지금은 `No tables or views`예요. 이 과정은 표를 SQL Editor에서 만들어요(114).
-- SQL Editor: SQL을 적고 Run을 눌러요. 위쪽의 Role이 `postgres`예요. 모든 표를 다루는 관리자 역할이고, 114의 `pg`도 이 역할로 붙어요.
-- Authentication: 가입한 사람이 Users에 한 줄씩 쌓여요. 115에서 `a@example.com` 같은 예시 주소로 가입해 봐요.
-- Storage: 파일을 버킷에 담아요. 116에서 공개 버킷 `menu-images`와 비공개 버킷 `receipts`를 만들어요.
+- Table Editor: 표를 엑셀처럼 보고 칸을 눌러 고쳐요. 지금은 `No tables or views`예요. 이 과정은 표를 SQL Editor에서 만들어요(2강).
+- SQL Editor: SQL을 적고 Run을 눌러요. 위쪽의 Role이 `postgres`예요. 모든 표를 다루는 관리자 역할이고, 2강의 `pg`도 이 역할로 붙어요.
+- Authentication: 가입한 사람이 Users에 한 줄씩 쌓여요. 3강에서 `a@example.com` 같은 예시 주소로 가입해 봐요.
+- Storage: 파일을 버킷에 담아요. 4강에서 공개 버킷 `menu-images`와 비공개 버킷 `receipts`를 만들어요.
 
 SQL Editor에 한 줄을 적고 Run을 눌러요.
 
@@ -185,20 +185,20 @@ select current_user, version();
 
 화면 맨 위의 Connect를 누르면 오른쪽에 창이 열리고, 위쪽 탭이 붙이는 방법을 나눠요.
 
-- Framework 탭: Next.js와 App Router를 고르면 두 줄이 나와요. 115에서 써요.
+- Framework 탭: Next.js와 App Router를 고르면 두 줄이 나와요. 3강에서 써요.
 
   ```
   NEXT_PUBLIC_SUPABASE_URL=https://[PROJECT-REF].supabase.co
   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_…
   ```
 
-- Direct 탭: Postgres에 붙는 연결 문자열이에요. 클라우드 프로젝트에서는 Direct, Session pooler, Transaction pooler 가운데 하나를 골라요. 114에서는 Transaction pooler를 골라 `DATABASE_URL`에 넣어요.
+- Direct 탭: Postgres에 붙는 연결 문자열이에요. 클라우드 프로젝트에서는 Direct, Session pooler, Transaction pooler 가운데 하나를 골라요. 2강에서는 Transaction pooler를 골라 `DATABASE_URL`에 넣어요.
 
   ```
   postgresql://postgres.[PROJECT-REF]:[YOUR-DATABASE-PASSWORD]@aws-[INDEX]-[REGION].pooler.supabase.com:6543/postgres
   ```
 
-  `postgresql://` 뒤에 사용자 이름, 비밀번호, 서버 주소, 포트, 데이터베이스 이름 다섯 칸이 있어요. 44의 psycopg DSN과 같은 다섯 칸이에요. 대괄호 자리는 Connect 창에서 그대로 복사하고, 비밀번호 자리만 적어 둔 비밀번호로 바꿔요. 대괄호도 지워요.
+  `postgresql://` 뒤에 사용자 이름, 비밀번호, 서버 주소, 포트, 데이터베이스 이름 다섯 칸이 있어요. SQL 9강의 psycopg DSN과 같은 다섯 칸이에요. 대괄호 자리는 Connect 창에서 그대로 복사하고, 비밀번호 자리만 적어 둔 비밀번호로 바꿔요. 대괄호도 지워요.
 - Server, ORM, MCP 탭은 이 과정에서 쓰지 않아요.
 - 왼쪽 아래 설정의 API Keys에는 publishable 키와 secret 키가 있어요. secret 키는 복사하지 않아요.
 
@@ -226,7 +226,7 @@ curl -s "$URL/auth/v1/health" -H "apikey: $KEY"
 {"version":"v2.199.0","name":"GoTrue","description":"GoTrue is a user registration and authentication API"}
 ```
 
-114에서 `menus` 표를 만들고 RLS를 켠 뒤 정책을 두지 않으면, 같은 주소가 빈 목록을 돌려줘요.
+2강에서 `menus` 표를 만들고 RLS를 켠 뒤 정책을 두지 않으면, 같은 주소가 빈 목록을 돌려줘요.
 
 ```bash
 curl -s "$URL/rest/v1/menus?select=id,name,price" -H "apikey: $KEY"
@@ -275,7 +275,7 @@ psql: error: could not translate host name "cd@127.0.0.1" to address: Name or se
 | --- | --- | --- |
 | 새 프로젝트가 안 만들어져요 | 무료 프로젝트 2개를 다 썼어요 | 안 쓰는 연습 프로젝트를 지워요 |
 | 프로젝트가 멈춰 있어요 | 무료 프로젝트를 1주일 동안 안 썼어요 | 멈춘 화면에서 Resume project를 눌러요 |
-| `PGRST205` `Could not find the table` | 아직 그 표가 없어요 | 114에서 표를 만들어요 |
+| `PGRST205` `Could not find the table` | 아직 그 표가 없어요 | 2강에서 표를 만들어요 |
 | publishable 키로 물었더니 `[]` | RLS를 켜고 정책이 없어요 | 정상이에요. 표는 서버가 `pg`로 읽어요 |
 | `password authentication failed` | 비밀번호 자리를 안 바꿨거나 틀렸어요 | 적어 둔 비밀번호를 넣어요. 잊었다면 데이터베이스 설정에서 새로 만들어요 |
 | `could not translate host name` | 비밀번호의 특수문자를 그대로 넣었어요 | `@`는 `%40`처럼 바꿔요 |
@@ -291,7 +291,7 @@ slides/
   deck.json        슬라이드 순서와 파트 구분
   *.html           한 장에 한 파일 (1920×1080, 발표자 노트는 <aside>)
 tools/
-  terminal.py      112 끝 모양의 next-cafe와 로컬 Supabase에서 명령을 실제로 실행해 tools/out/term.json에 저장해요
+  terminal.py      Next.js 19강 끝 모양의 next-cafe와 로컬 Supabase에서 명령을 실제로 실행해 tools/out/term.json에 저장해요
   demo.js          next-cafe 화면(app)과 로컬 Supabase Studio 화면(studio)을 Chromium으로 찍어 tools/out/shots/에 저장해요
   base.py          편집기, 터미널, 탐색기 그림
   gen.py           장 생성 (도우미를 정의하고 slides.py를 실행)
@@ -301,11 +301,11 @@ supabase-intro-slides.html   배포용 HTML
 supabase-intro-slides.pdf    슬라이드 PDF (커밋하지 않아요)
 ```
 
-- 코드는 바꾸지 않아요. 113의 끝은 next-cafe 태그 `s112`와 같아요.
-- 터미널 줄은 `terminal.py`가 112 끝 모양의 next-cafe(태그 `s112`)에서 Node.js v26.14.0, Next.js 16.5.1, git 2.43.0으로 실행한 출력이에요. 실행하면 작업 폴더를 `s112`로 되돌리고 브랜치를 `main`으로 맞춘 뒤 시작해요.
+- 코드는 바꾸지 않아요. 1강의 끝은 next-cafe 태그 `s112`와 같아요.
+- 터미널 줄은 `terminal.py`가 Next.js 19강 끝 모양의 next-cafe(태그 `s112`)에서 Node.js v26.14.0, Next.js 16.5.1, git 2.43.0으로 실행한 출력이에요. 실행하면 작업 폴더를 `s112`로 되돌리고 브랜치를 `main`으로 맞춘 뒤 시작해요.
 - `npm run dev`는 다른 작업과 겹치지 않게 3113번 포트에서 켰어요. 수업 화면은 3000번 포트예요. 슬라이드 출력에는 포트가 나오지 않아요.
 - Supabase에 보낸 요청(`curl`)과 Studio 화면은 수강생의 클라우드 프로젝트 대신 로컬 Supabase(CLI 3.6.0, Postgres 17.12, 스택 폴더 `/home/claude/sb113`, API 55321, DB 55322, Studio 55323)로 받았어요. Studio 화면의 프로젝트 이름 자리에는 `Supabase Studio (CLI)`가 보여요. 로컬 Connect 창의 탭은 Framework, Server, Direct, ORM, MCP이고 pooler를 고르는 칸이 없어요.
-- 슬라이드 19(같은 표에 두 키로 물어보기)는 114의 `db/menus.sql`(태그 `s114`)을 psql로 넣고 두 키로 물어본 뒤 `supabase db reset`으로 지웠어요. 로컬 Kong은 키를 검사하지 않아서 틀린 키 장면은 넣지 않았어요.
+- 슬라이드 19(같은 표에 두 키로 물어보기)는 2강의 `db/menus.sql`(태그 `s114`)을 psql로 넣고 두 키로 물어본 뒤 `supabase db reset`으로 지웠어요. 로컬 Kong은 키를 검사하지 않아서 틀린 키 장면은 넣지 않았어요.
 - 슬라이드 22의 psql 오류는 로컬 데이터베이스(55322번 포트)에 붙여 재현했어요. 클라우드에서는 주소와 포트가 pooler 값으로 바뀌어요.
 - Studio의 SQL Editor는 `demo.js`를 다시 돌릴 때마다 왼쪽의 저장된 쿼리 목록이 한 줄씩 늘어요. 캡처에 목록이 길게 보이면 Studio에서 지우고 다시 찍어요.
 - 키와 데이터베이스 비밀번호는 로컬 기본값이라도 `term.json`과 화면에 넣지 않아요. `terminal.py`와 `demo.js`가 `sb_publishable_`, `sb_secret_` 앞부분만 남기고 가려요.
@@ -330,7 +330,7 @@ node ../tools/boxcheck.js slides
 node ../tools/playshots.js supabase-intro-slides.html /home/claude/review/113/played
 ```
 
-`terminal.py`를 돌리기 전에 로컬 Supabase 스택(`/home/claude/sb113`)과 112의 공지 서버(127.0.0.1:8000)가 켜져 있어야 해요.
+`terminal.py`를 돌리기 전에 로컬 Supabase 스택(`/home/claude/sb113`)과 Next.js 19강의 공지 서버(127.0.0.1:8000)가 켜져 있어야 해요.
 
 </details>
 
@@ -338,6 +338,6 @@ node ../tools/playshots.js supabase-intro-slides.html /home/claude/review/113/pl
 
 <!-- curriculum:nav -->
 
-[← 이전: 112 · Next.js 19: 미니 프로젝트, 카페 주문 앱](../112-next-cafe-order) · [커리큘럼](../README.md) · [다음: 114 · Supabase 2: 데이터베이스 →](../114-supabase-database)
+[← 이전: Next.js 19강 · 미니 프로젝트: 카페 주문 앱](../112-next-cafe-order) · [커리큘럼](../README.md) · [다음: Supabase 2강 · 데이터베이스 사용하기 →](../114-supabase-database)
 
 <!-- /curriculum:nav -->

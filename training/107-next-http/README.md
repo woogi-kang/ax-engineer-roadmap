@@ -1,12 +1,12 @@
-# 107 · Next.js 14: HTTP 요청 다시 보기와 쓰기 API
+# Next.js 14강 · HTTP 요청과 API 만들기
 
-> 99에서 만든 `/api/menus`는 메뉴를 읽기만 해요. 키오스크에서 주문을 넣고, 주방에서 "완료"로 바꾸고, 잘못 넣은 주문을 지우려면 쓰는 주소가 있어야 해요. 이 챕터에서는 31과 92에서 본 HTTP 요청을 다시 꺼내 메서드(GET, POST, PATCH, DELETE), 상태 코드(200, 201, 204, 400, 404, 500), `Content-Type`과 JSON 본문을 정리하고, Route Handler로 주문을 넣고 바꾸고 지우는 API(`app/api/orders`)를 만들어요. 실습은 브라우저 개발자 도구 Console에서 `fetch`로 요청을 보내고, `curl -i`로 응답의 상태 줄과 헤더를 읽어요. 끝에는 104~106에서 만든 Server Action도 결국 `POST` 요청이라는 것을 dev 서버 로그와 `Next-Action` 헤더로 확인해요. 106까지 만든 `~/next-cafe`를 이어서 써요.
+> 6강에서 만든 `/api/menus`는 메뉴를 읽기만 해요. 키오스크에서 주문을 넣고, 주방에서 "완료"로 바꾸고, 잘못 넣은 주문을 지우려면 쓰는 주소가 있어야 해요. 이 챕터에서는 Docker와 데이터베이스 3강과 React 13강에서 본 HTTP 요청을 다시 꺼내 메서드(GET, POST, PATCH, DELETE), 상태 코드(200, 201, 204, 400, 404, 500), `Content-Type`과 JSON 본문을 정리하고, Route Handler로 주문을 넣고 바꾸고 지우는 API(`app/api/orders`)를 만들어요. 실습은 브라우저 개발자 도구 Console에서 `fetch`로 요청을 보내고, `curl -i`로 응답의 상태 줄과 헤더를 읽어요. 끝에는 11~13강에서 만든 Server Action도 결국 `POST` 요청이라는 것을 dev 서버 로그와 `Next-Action` 헤더로 확인해요. 13강까지 만든 `~/next-cafe`를 이어서 써요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/107-next-http/next-http-slides.html) · [PDF 받기](https://axroadmap.com/decks/107-next-http/next-http-slides.pdf) | [106 · Next.js 13: useOptimistic와 useTransition](../106-next-optimistic) | [108 · Next.js 15: URL에 상태 두기, 검색과 searchParams](../108-next-url-state) |
+| [브라우저로 열기](https://axroadmap.com/decks/107-next-http/next-http-slides.html) · [PDF 받기](https://axroadmap.com/decks/107-next-http/next-http-slides.pdf) | [Next.js 13강 · 낙관적 업데이트 (useOptimistic)](../106-next-optimistic) | [Next.js 15강 · URL로 검색 상태 관리하기](../108-next-url-state) |
 
 <!-- /curriculum:top -->
 
@@ -18,15 +18,15 @@
 - Route Handler 파일에 `GET`, `POST`, `PATCH`, `DELETE` 함수를 만들고 알맞은 상태 코드를 돌려줄 수 있어요.
 - `request.json()`과 zod로 받은 본문을 검사하고, 메뉴 이름과 가격은 서버가 채우는 까닭을 설명할 수 있어요.
 - `curl -i`로 응답의 상태 줄, `content-type`, 본문을 읽을 수 있어요.
-- 104의 Server Action도 `POST` 요청이라는 것을 dev 서버 로그와 `Next-Action` 헤더로 확인할 수 있어요.
+- 11강의 Server Action도 `POST` 요청이라는 것을 dev 서버 로그와 `Next-Action` 헤더로 확인할 수 있어요.
 
 ## 시작하기 전에
 
-- 106까지 만든 `~/next-cafe`(Next.js 16.5.1, 추천 기본값이라 Cache Components가 켜져 있어요)를 `npm run dev`(`http://localhost:3000`)로 켜 두고 이어서 고쳐요. 메뉴는 104부터 `data/menus.json`에 있고, `getMenus()`는 100의 `"use cache"`, `cacheLife("hours")`, `cacheTag("menus")`가 붙어 있어요. `app/admin/actions.ts`에는 104~106의 `createMenu`와 `toggleSoldOut`(둘 다 `updateTag("menus")`)이 있어요.
+- 13강까지 만든 `~/next-cafe`(Next.js 16.5.1, 추천 기본값이라 Cache Components가 켜져 있어요)를 `npm run dev`(`http://localhost:3000`)로 켜 두고 이어서 고쳐요. 메뉴는 11강부터 `data/menus.json`에 있고, `getMenus()`는 7강의 `"use cache"`, `cacheLife("hours")`, `cacheTag("menus")`가 붙어 있어요. `app/admin/actions.ts`에는 11~13강의 `createMenu`와 `toggleSoldOut`(둘 다 `updateTag("menus")`)이 있어요.
 - 이번에 더하는 파일은 네 개예요: `data/orders.json`(처음은 `[]`), `data/orders.ts`, `app/api/orders/route.ts`, `app/api/orders/[id]/route.ts`.
-- 92의 `~/cafe-server`와 파이썬 서버(`uv run python -m http.server 8000`)는 공지 칸 때문에 켜 둬요.
-- 31의 `curl`과 200, 404, 58의 `method="get"`과 `post`, 72의 `JSON.stringify`, 76의 `try`/`catch`와 `throw`, 78의 `async`/`await`, 92의 `fetch`와 `res.status`, 93의 `res.ok`, 96의 `[id]` 폴더와 `params`, 99의 Route Handler와 `Response.json`, 105의 zod(`z.object`, `safeParse`)를 배운 것으로 써요.
-- `curl` 명령은 macOS 터미널과 Windows Git Bash에서 쳐요. Console은 `http://localhost:3000`을 연 탭에서 F12로 열어요(74).
+- React 13강의 `~/cafe-server`와 파이썬 서버(`uv run python -m http.server 8000`)는 공지 칸 때문에 켜 둬요.
+- Docker와 데이터베이스 3강의 `curl`과 200, 404, HTML과 CSS 5강의 `method="get"`과 `post`, 자바스크립트 7강의 `JSON.stringify`, 자바스크립트 10강의 `try`/`catch`와 `throw`, 자바스크립트 12강의 `async`/`await`, React 13강의 `fetch`와 `res.status`, React 14강의 `res.ok`, 3강의 `[id]` 폴더와 `params`, 6강의 Route Handler와 `Response.json`, 12강의 zod(`z.object`, `safeParse`)를 배운 것으로 써요.
+- `curl` 명령은 macOS 터미널과 Windows Git Bash에서 쳐요. Console은 `http://localhost:3000`을 연 탭에서 F12로 열어요(자바스크립트 8강).
 - 다루지 않아요: 인증 헤더와 로그인, CORS 자세히, REST 설계 규칙 전체, axios 인터셉터, 데이터베이스.
 
 ## 구성
@@ -34,7 +34,7 @@
 | 파트 | 쪽 | 내용 |
 | --- | --- | --- |
 | 들어가기 | 1~2 | 표지, 순서 |
-| 1 · 왜 필요한가 | 3~5 | 106까지의 앱에 주문을 보내면 405와 404가 나오는 장면, Server Action은 우리 폼만 부르는 것, 요청 한 통과 응답 한 통의 큰 그림 |
+| 1 · 왜 필요한가 | 3~5 | 13강까지의 앱에 주문을 보내면 405와 404가 나오는 장면, Server Action은 우리 폼만 부르는 것, 요청 한 통과 응답 한 통의 큰 그림 |
 | 2 · 가장 작은 예제 | 6~8 | `curl -i`로 GET 하나(200, `[]`), Console `fetch`로 주문 하나 넣기(201), dev 서버 로그의 `POST /api/orders 201` |
 | 3 · 하나씩 보기 | 9~14 | 메서드 네 개, 상태 코드 여섯 개와 405, `Content-Type`과 JSON 본문, `fetch`의 `method` `headers` `body`, 400과 404에도 멈추지 않는 `fetch`와 `res.ok`, `curl`의 `-X` `-H` `-d` `-i` |
 | 4 · 쓰기 API 만들기 | 15~21 | `route.ts`의 함수 이름이 곧 메서드, `GET`과 `await connection()`, `POST`의 `request.json()`과 zod, 이름과 가격은 서버가 채우기와 `OrderError`, `201`로 돌려주기, `[id]`의 `PATCH`(상태만)와 404, `DELETE`의 204와 없는 메서드 405 |
@@ -59,8 +59,8 @@
 - 손님이 보낸 값은 믿지 않고 서버에서 다시 검사해요. 형식이 틀리면 400, 없는 주문이면 404, 서버 코드가 터지면 500이에요.
 - `fetch`는 응답이 오기만 하면 400이나 404여도 멈추지 않아요. `res.ok`나 `res.status`로 직접 확인해요.
 - `Content-Type: application/json`은 "본문은 JSON 글자예요"라는 표시예요. `body`에는 객체가 아니라 `JSON.stringify`로 바꾼 글자를 넣어요. 이 Route Handler의 `request.json()`은 표시를 보지 않고 읽어서 헤더를 빠뜨려도 201이 나왔지만, 받는 쪽이 이 값을 보고 읽는 법을 정하는 서버도 많아서 늘 적어요. 응답 쪽은 `Response.json`이 `content-type: application/json`을 붙여 줘요.
-- `GET`의 `await connection()`은 "이 GET은 손님 요청이 올 때마다 실행해요"라는 한 줄이에요. `npm run build`의 Route 표에서 `/api/menus`는 `○ 1h 1d`(100의 저장), `/api/orders`는 `ƒ`(요청마다)로 나와요. 지금 코드는 `readFile`만으로도 `ƒ`가 되지만(빼고 build해 봐도 `ƒ`였어요), 주문 목록은 늘 새로 읽는다는 뜻을 코드에 남겨 둬요.
-- 104의 Server Action도 같은 HTTP 위에서 움직여요. 브라우저는 페이지 주소로 `POST`를 보내고, `Next-Action` 헤더에 어느 함수인지 적어요.
+- `GET`의 `await connection()`은 "이 GET은 손님 요청이 올 때마다 실행해요"라는 한 줄이에요. `npm run build`의 Route 표에서 `/api/menus`는 `○ 1h 1d`(7강의 저장), `/api/orders`는 `ƒ`(요청마다)로 나와요. 지금 코드는 `readFile`만으로도 `ƒ`가 되지만(빼고 build해 봐도 `ƒ`였어요), 주문 목록은 늘 새로 읽는다는 뜻을 코드에 남겨 둬요.
+- 11강의 Server Action도 같은 HTTP 위에서 움직여요. 브라우저는 페이지 주소로 `POST`를 보내고, `Next-Action` 헤더에 어느 함수인지 적어요.
 
 | 메서드 | 하는 일 | 본문 | 우리 주소 | 잘되면 |
 | --- | --- | --- | --- | --- |
@@ -78,7 +78,7 @@
 | 404 Not Found | 그런 것이 없어요 | 없는 주문 번호 | 보내는 쪽(번호) |
 | 500 Internal Server Error | 서버 코드가 터졌어요 | `orders.json`이 깨짐, `return` 빠뜨림 | 서버 쪽 |
 
-| | Server Action (104~106) | Route Handler (107) |
+| | Server Action (11~13강) | Route Handler (14강) |
 | --- | --- | --- |
 | 부르는 쪽 | 우리 앱의 폼과 컴포넌트 | 누구나: Console, curl, 다른 앱 |
 | 주소 | 페이지 주소(`POST /admin`) | 내가 정한 주소(`/api/orders`) |
@@ -240,7 +240,7 @@ menus.json에서 메뉴를 읽어요
  POST /api/orders 400 in 40ms (next.js: 15ms, application-code: 25ms)
 ```
 
-첫 줄은 `addOrder`가 `getMenus()`를 부를 때 100에서 넣어 둔 로그예요.
+첫 줄은 `addOrder`가 `getMenus()`를 부를 때 7강에서 넣어 둔 로그예요.
 
 `curl`로 품절인 라떼(2번), 없는 9번 메뉴, 정해지지 않은 상태 값, 없는 주문 99번을 보내 봐요.
 
@@ -297,7 +297,7 @@ content-type: application/json
 HTTP/1.1 405 Method Not Allowed
 ```
 
-마지막으로 106의 품절 버튼이 보내는 요청을 `curl`로 똑같이 보내 봐요. 브라우저가 Server Action을 부를 때처럼 `/admin`에 `POST`하고, `Next-Action` 헤더에 함수 번호를, 본문에 인자 `[3]`(모카)을 담아요. 함수 번호는 프로젝트마다, dev와 build마다 달라서 내 번호는 `.next/dev/server/app/admin/page/server-reference-manifest.json`에서 `toggleSoldOut` 옆의 값을 찾아 넣어요.
+마지막으로 13강의 품절 버튼이 보내는 요청을 `curl`로 똑같이 보내 봐요. 브라우저가 Server Action을 부를 때처럼 `/admin`에 `POST`하고, `Next-Action` 헤더에 함수 번호를, 본문에 인자 `[3]`(모카)을 담아요. 함수 번호는 프로젝트마다, dev와 build마다 달라서 내 번호는 `.next/dev/server/app/admin/page/server-reference-manifest.json`에서 `toggleSoldOut` 옆의 값을 찾아 넣어요.
 
 ```bash
 curl -i -X POST http://localhost:3000/admin -H 'Origin: http://localhost:3000' -H "Next-Action: 406be571c218f12a84db22dce1247201e4cbefabc5" -H "Accept: text/x-component" -H "Content-Type: text/plain;charset=UTF-8" -d '[3]'
@@ -338,7 +338,7 @@ dev 서버 로그에 `POST /admin`과 그 요청이 부른 함수 `toggleSoldOut
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |
 | `405 Method Not Allowed` | 그 주소의 `route.ts`에 그 메서드 함수가 없어요(`POST /api/menus`, `PUT /api/orders`) | 메서드와 주소를 맞추거나 함수를 만들어요 |
-| `404 Not Found`와 HTML 본문 | 주소에 `route.ts`가 없어요(106까지의 `/api/orders`) | 폴더와 파일 이름을 확인해요 |
+| `404 Not Found`와 HTML 본문 | 주소에 `route.ts`가 없어요(13강까지의 `/api/orders`) | 폴더와 파일 이름을 확인해요 |
 | `{"error":"주문 내용을 확인해 주세요"}`(400) | zod 검사에 걸렸어요. `JSON.stringify`를 빠뜨리면 본문이 `[object Object]`가 돼요 | 본문을 `JSON.stringify`로 감싸고 `qty`는 1 이상, `items`는 하나 이상 보내요 |
 | `{"error":"라떼는 지금 품절이에요"}`(400) | 서버가 메뉴에서 품절을 확인했어요 | 다른 메뉴를 고르거나 관리 화면에서 판매 중으로 바꿔요 |
 | `{"error":"없는 주문이에요"}`(404) | 없는 주문 번호예요. 이미 지운 번호일 수도 있어요 | `GET /api/orders`로 번호를 확인해요 |
@@ -347,7 +347,7 @@ dev 서버 로그에 `POST /admin`과 그 요청이 부른 함수 `toggleSoldOut
 | `Error: No response is returned from route handler` | 함수 안에서 `return`을 빠뜨렸어요. 저장은 됐는데 500이 나가요 | `return Response.json(...)`으로 고쳐요 |
 | `SyntaxError: "[object Object]" is not valid JSON`(500) | `request.json()`에 `.catch`가 없어 잘못된 본문이 500이 돼요 | `.catch(() => null)` 뒤 zod로 400을 돌려줘요 |
 | `SyntaxError: Unexpected token ']'`(500, `getOrders`) | `orders.json`을 손으로 고치다 JSON이 깨졌어요 | 마지막 쉼표를 지우거나 `[]`로 되돌려요 |
-| 손으로 품절을 풀었는데 계속 400 | `getMenus()`가 1시간 저장(100)이라 옛 메뉴를 봐요 | 관리 화면 버튼(`updateTag`)을 쓰거나 `/api/revalidate/menus`를 열어요 |
+| 손으로 품절을 풀었는데 계속 400 | `getMenus()`가 1시간 저장(7강)이라 옛 메뉴를 봐요 | 관리 화면 버튼(`updateTag`)을 쓰거나 `/api/revalidate/menus`를 열어요 |
 
 ## 강사용
 
@@ -356,17 +356,17 @@ dev 서버 로그에 `POST /admin`과 그 요청이 부른 함수 `toggleSoldOut
 
 ```
 tools/
-  start/             106에 주문 API를 더한 next-cafe 끝 모양 (app, components, data)
+  start/             13강에 주문 API를 더한 next-cafe 끝 모양 (app, components, data)
     data/orders.json         빈 목록 []
     data/orders.ts           Order 타입, getOrders, addOrder(OrderError), updateOrderStatus, deleteOrder
     app/api/orders/route.ts  GET(await connection()), POST(request.json, zod, 400, 201)
     app/api/orders/[id]/route.ts  PATCH(status만, 400, 404), DELETE(204, 404)
-  root/              next.config.ts, .env.example, .gitignore (102)
+  root/              next.config.ts, .env.example, .gitignore (9강)
   cafe-server/api/   notice.json
-  make_images.py     102의 메뉴 그림을 그려요
+  make_images.py     9강의 메뉴 그림을 그려요
 ```
 
-- 기획의 "수량 바꾸기" 대신 `PATCH`는 `status`만 `"준비 중"`과 `"완료"`로 바꿔요. 110, 111의 주방 화면이 같은 주소를 써요.
+- 기획의 "수량 바꾸기" 대신 `PATCH`는 `status`만 `"준비 중"`과 `"완료"`로 바꿔요. 17강, 18강의 주방 화면이 같은 주소를 써요.
 - 출력은 실제 Next.js 16.5.1, React 19.3.1, zod 4.6.7, curl, axios 1.22.0을 Node.js v26.14.0에서 실행해 옮겼고 경로는 `~/next-cafe`로 바꿔 적었어요. 서버는 3107번 포트로 띄웠고 README에는 수강생 주소 `localhost:3000`으로 적었어요. 응답의 `Date`와 `createdAt`, 걸린 시간, `Next-Action` 함수 번호는 실제 값이에요.
 - Console 출력은 Playwright로 띄운 실제 Chromium 160에서 DevTools 프로토콜(`Runtime.evaluate`)로 같은 코드를 실행해 받은 값이에요. 객체 한 줄 미리 보기와 빨간 `POST … 400` 줄도 Chrome Console이 보여 주는 모양 그대로예요. 실습 중 dev 서버가 다시 빌드하며 찍은 `[Fast Refresh]` 줄은 옮기지 않았어요.
 - 슬라이드의 Network 패널, Console 창, 편집기, 터미널 그림은 위의 실제 요청과 응답 값을 옮겨 그린 것이고, 브라우저 화면(관리 화면, 404 페이지)은 실제 캡처예요. 품절 버튼을 누른 요청의 `next-action` 헤더 값과 본문 `[3]`도 브라우저가 실제로 보낸 값이에요.
@@ -374,7 +374,7 @@ tools/
 - 다시 만들 때는 `tools/demo.js`가 작업용 프로젝트를 3107번 포트로 띄우고 위 장면을 차례로 돌려 `tools/out/res.json`과 캡처를 만들어요. axios 비교는 `tools/axios-run.mjs`(axios 1.22.0)로 받았고, `curl`은 8.5.0이에요.
 - 오류와 함정의 서버 쪽 장면(`return`을 빠뜨린 POST, `.catch` 없는 `request.json()`, 깨진 `orders.json`)은 작업용 프로젝트의 코드와 파일을 잠시 바꿔 dev 서버에서 받은 메시지예요.
 - 실제 상황의 품절 흐름과 손으로 고친 메뉴는 `npm run build` 뒤 `npm start`에서 돌렸어요. 작업 환경이 구글 폰트 서버에 닿지 못해, build 때는 `NEXT_FONT_GOOGLE_MOCKED_RESPONSES`로 폰트 응답을 흉내 냈고 dev 로그의 폰트 받기 경고는 옮기지 않았어요.
-- 106까지의 앱에 주문을 보내는 첫 장면(`POST /api/menus` 405, `POST /api/orders` 404와 HTML 본문)은 106 끝 모양으로 따로 띄워 받았어요.
+- 13강까지의 앱에 주문을 보내는 첫 장면(`POST /api/menus` 405, `POST /api/orders` 404와 HTML 본문)은 13강 끝 모양으로 따로 띄워 받았어요.
 
 ```bash
 cd ~/next-cafe
@@ -391,6 +391,6 @@ npm start
 
 <!-- curriculum:nav -->
 
-[← 이전: 106 · Next.js 13: useOptimistic와 useTransition](../106-next-optimistic) · [커리큘럼](../README.md) · [다음: 108 · Next.js 15: URL에 상태 두기, 검색과 searchParams →](../108-next-url-state)
+[← 이전: Next.js 13강 · 낙관적 업데이트 (useOptimistic)](../106-next-optimistic) · [커리큘럼](../README.md) · [다음: Next.js 15강 · URL로 검색 상태 관리하기 →](../108-next-url-state)
 
 <!-- /curriculum:nav -->

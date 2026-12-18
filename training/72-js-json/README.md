@@ -1,12 +1,12 @@
-# 72 · JS 7: JSON으로 데이터 저장하고 주고받기
+# 자바스크립트 7강 · JSON 다루기
 
-> 70에서 장바구니를 객체 배열에 담았지만, 프로그램이 끝나면 객체는 사라지고 글자에 붙이면 `[object Object]`가 돼요. 이번에는 객체를 JSON 글자로 바꾸는 `JSON.stringify`와 글자를 다시 객체로 되살리는 `JSON.parse`를 배워요. 그 글자를 Node의 `fs`로 파일에 저장하고 읽어서, 껐다 켜도 남는 장바구니를 만들어요. 실습은 66에서 만든 `~/js-basics` 폴더의 `main.js`를 이어서 고쳐요.
+> 5강에서 장바구니를 객체 배열에 담았지만, 프로그램이 끝나면 객체는 사라지고 글자에 붙이면 `[object Object]`가 돼요. 이번에는 객체를 JSON 글자로 바꾸는 `JSON.stringify`와 글자를 다시 객체로 되살리는 `JSON.parse`를 배워요. 그 글자를 Node의 `fs`로 파일에 저장하고 읽어서, 껐다 켜도 남는 장바구니를 만들어요. 실습은 1강에서 만든 `~/js-basics` 폴더의 `main.js`를 이어서 고쳐요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/72-js-json/js-json-slides.html) · [PDF 받기](https://axroadmap.com/decks/72-js-json/js-json-slides.pdf) | [71 · JS 6: 배열 다루기 2 (자르기, 정렬, 합치기, 풀어 쓰기)](../71-js-arrays-2) | [74 · JS 9: DOM으로 화면 바꾸기](../74-js-dom) |
+| [브라우저로 열기](https://axroadmap.com/decks/72-js-json/js-json-slides.html) · [PDF 받기](https://axroadmap.com/decks/72-js-json/js-json-slides.pdf) | [자바스크립트 6강 · 배열 메서드](../71-js-arrays-2) | [자바스크립트 8강 · DOM 조작](../74-js-dom) |
 
 <!-- /curriculum:top -->
 
@@ -16,16 +16,16 @@
 - `JSON.stringify`로 객체와 배열을 JSON 글자로 바꾸고, `null, 2`로 들여 써서 읽기 좋게 만들 수 있어요.
 - JSON에 담기는 값 여섯 가지와 JS 객체보다 엄격한 규칙(큰따옴표, 끝 쉼표, 주석)을 알아요.
 - `undefined`와 함수가 JSON에서 빠지거나 `null`이 되는 것을 알아요.
-- `JSON.parse`로 받은 글자를 객체로 되살리고 70의 `filter`, `map`을 이어서 쓸 수 있어요.
+- `JSON.parse`로 받은 글자를 객체로 되살리고 5강의 `filter`, `map`을 이어서 쓸 수 있어요.
 - `fs.writeFileSync`, `fs.readFileSync`, `fs.existsSync`로 `.json` 파일을 저장하고 읽을 수 있어요.
 - parse를 빼먹은 `undefined`, 따옴표와 끝 쉼표의 `SyntaxError`, `ENOENT`를 읽고 고칠 수 있어요.
 
 ## 시작하기 전에
 
-- 66의 `~/js-basics` 폴더와 Node.js를 그대로 써요. VS Code에서 폴더를 열고 Terminal 메뉴의 New Terminal로 터미널을 연 뒤, `main.js`를 고쳐 저장하고 `node main.js`를 쳐요.
+- 1강의 `~/js-basics` 폴더와 Node.js를 그대로 써요. VS Code에서 폴더를 열고 Terminal 메뉴의 New Terminal로 터미널을 연 뒤, `main.js`를 고쳐 저장하고 `node main.js`를 쳐요.
 - 4파트부터는 코드가 `menu.json`, `cart.json` 같은 파일을 `js-basics` 폴더 안에 만들어요. VS Code 왼쪽 파일 목록에서 눌러 열어 봐요.
-- 66의 `typeof`와 글자 다루기, 67의 `NaN`, 68의 `for...of`, 70의 객체와 배열, `push`, `filter`, `map`을 이어서 써요.
-- 파이썬 비교는 15(딕셔너리), 28(`import`)을 다시 봐요. 54에서 만든 `launch.json`도 JSON 파일이에요.
+- 1강의 `typeof`와 글자 다루기, 2강의 `NaN`, 3강의 `for...of`, 5강의 객체와 배열, `push`, `filter`, `map`을 이어서 써요.
+- 파이썬 비교는 파이썬 프로그래밍 4강(딕셔너리)과 17강(`import`)을 다시 봐요. HTML과 CSS 1강에서 만든 `launch.json`도 JSON 파일이에요.
 
 ## 구성
 
@@ -205,7 +205,7 @@ string
 라떼 5000
 ```
 
-`require("fs")`는 Node에 들어 있는 파일 도구를 불러오는 줄이에요. 28에서 파이썬 모듈을 `import`로 불러온 것과 같은 일이에요.
+`require("fs")`는 Node에 들어 있는 파일 도구를 불러오는 줄이에요. 파이썬 프로그래밍 17강에서 파이썬 모듈을 `import`로 불러온 것과 같은 일이에요.
 
 ### 6. 껐다 켜도 남는 장바구니
 
@@ -284,7 +284,7 @@ js-json-slides.pdf    슬라이드 PDF
 - 오류 아래 Node 안쪽 `at` 줄은 "… Node 안쪽 기록 N줄" 한 줄로 줄였어요.
 - 장바구니(25쪽)는 같은 폴더에서 `node main.js`를 두 번 실행한 결과예요.
 - 서버에서 직접 받기(`fetch`)는 브라우저 수업에서 다뤄요. 23쪽은 서버가 보낸 답을 `orders.json` 파일로 받았다고 치고 읽어요.
-- 66~70의 약속을 따라요. 큰따옴표와 세미콜론(Prettier), `let`과 `const`만, `alert` `prompt`는 쓰지 않아요.
+- 1강~5강의 약속을 따라요. 큰따옴표와 세미콜론(Prettier), `let`과 `const`만, `alert` `prompt`는 쓰지 않아요.
 
 검사, HTML, PDF를 만드는 공용 도구(`check.js`, `build_player.js`, `export.js`)는 맨 위 [tools/](../tools)에 한 벌만 있어요. 명령은 이 폴더에서 쳐요.
 
@@ -302,6 +302,6 @@ node ../tools/export.js slides js-json-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 71 · JS 6: 배열 다루기 2 (자르기, 정렬, 합치기, 풀어 쓰기)](../71-js-arrays-2) · [커리큘럼](../README.md) · [다음: 74 · JS 9: DOM으로 화면 바꾸기 →](../74-js-dom)
+[← 이전: 자바스크립트 6강 · 배열 메서드](../71-js-arrays-2) · [커리큘럼](../README.md) · [다음: 자바스크립트 8강 · DOM 조작 →](../74-js-dom)
 
 <!-- /curriculum:nav -->

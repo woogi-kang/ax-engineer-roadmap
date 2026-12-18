@@ -1,4 +1,4 @@
-# 02 · Git 기본 흐름
+# 터미널과 Git 2강 · Git 시작하기
 
 > 명령을 칠 때마다 파일이 어느 칸으로 가는지 보며 Git을 익혀요. 내 컴퓨터에 저장소를 만들고, GitHub에 올리고, 팀원과 주고받고, 실수를 되돌리는 데까지 이어서 해요.
 
@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/02-git-basics/git-basics-slides.html) · [PDF 받기](https://axroadmap.com/decks/02-git-basics/git-basics-slides.pdf) | [01 · 터미널 기초](../01-linux-terminal) | [03 · Git 브랜치와 협업](../03-git-branch) |
+| [브라우저로 열기](https://axroadmap.com/decks/02-git-basics/git-basics-slides.html) · [PDF 받기](https://axroadmap.com/decks/02-git-basics/git-basics-slides.pdf) | [터미널과 Git 1강 · 터미널 기본 명령어](../01-linux-terminal) | [터미널과 Git 3강 · 브랜치 만들고 합치기](../03-git-branch) |
 
 <!-- /curriculum:top -->
 
@@ -201,6 +201,6 @@ node ../tools/export.js slides git-basics-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 01 · 터미널 기초](../01-linux-terminal) · [커리큘럼](../README.md) · [다음: 03 · Git 브랜치와 협업 →](../03-git-branch)
+[← 이전: 터미널과 Git 1강 · 터미널 기본 명령어](../01-linux-terminal) · [커리큘럼](../README.md) · [다음: 터미널과 Git 3강 · 브랜치 만들고 합치기 →](../03-git-branch)
 
 <!-- /curriculum:nav -->

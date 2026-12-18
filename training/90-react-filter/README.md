@@ -1,12 +1,12 @@
-# 90 · React 11: filter로 메뉴 걸러 보여 주기
+# React 11강 · 목록 필터링 (filter)
 
-> 88에서는 검색어 하나로 `filter`를 썼어요. 이번에는 같은 `filter`에 분류 버튼, 품절 빼기, 가격 조건을 더해 메뉴판을 완성해요. 원본 `menus`는 하나만 두고 고치지 않고, 그릴 때마다 조건에 맞는 것만 `shown`으로 걸러 그려요. 실습은 81에서 만든 `~/my-cafe`를 이어서 고쳐요.
+> 9강에서는 검색어 하나로 `filter`를 썼어요. 이번에는 같은 `filter`에 분류 버튼, 품절 빼기, 가격 조건을 더해 메뉴판을 완성해요. 원본 `menus`는 하나만 두고 고치지 않고, 그릴 때마다 조건에 맞는 것만 `shown`으로 걸러 그려요. 실습은 2강에서 만든 `~/my-cafe`를 이어서 고쳐요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/90-react-filter/react-filter-slides.html) · [PDF 받기](https://axroadmap.com/decks/90-react-filter/react-filter-slides.pdf) | [89 · React 10: 부모 함수를 자식에서 부르기](../89-react-function-props) | [91 · React 12: useEffect와 localStorage로 장바구니 지키기](../91-react-localstorage) |
+| [브라우저로 열기](https://axroadmap.com/decks/90-react-filter/react-filter-slides.html) · [PDF 받기](https://axroadmap.com/decks/90-react-filter/react-filter-slides.pdf) | [React 10강 · 함수를 props로 전달하기](../89-react-function-props) | [React 12강 · localStorage에 데이터 저장하기](../91-react-localstorage) |
 
 <!-- /curriculum:top -->
 
@@ -24,9 +24,9 @@
 
 ## 시작하기 전에
 
-- 81의 `~/my-cafe`(Vite, React, TypeScript)와 84의 Tailwind 설정을 그대로 써요. VS Code에서 `my-cafe` 폴더를 열고 터미널에서 `npm run dev`를 켜 둔 채 `http://localhost:5173`을 봐요.
-- 87의 `menus.map`, 88의 `useState`와 검색칸(`keyword`, `includes`), 70·71의 `filter`와 `map`, 67의 `&&` `||` `!`를 배운 것으로 써요.
-- 90은 87의 메뉴 데이터에 `category`(커피, 차, 디저트) 칸을 더하고 메뉴를 여덟 개로 늘려서 써요. 카드는 `name`, `price`, `soldOut`만 받는 86의 `MenuCard`예요.
+- 2강의 `~/my-cafe`(Vite, React, TypeScript)와 5강의 Tailwind 설정을 그대로 써요. VS Code에서 `my-cafe` 폴더를 열고 터미널에서 `npm run dev`를 켜 둔 채 `http://localhost:5173`을 봐요.
+- 8강의 `menus.map`, 9강의 `useState`와 검색칸(`keyword`, `includes`), 자바스크립트 5강·6강의 `filter`와 `map`, 자바스크립트 2강의 `&&` `||` `!`를 배운 것으로 써요.
+- 이 챕터는 8강의 메뉴 데이터에 `category`(커피, 차, 디저트) 칸을 더하고 메뉴를 여덟 개로 늘려서 써요. 카드는 `name`, `price`, `soldOut`만 받는 7강의 `MenuCard`예요.
 - 파일은 저장할 때 Prettier가 정리해요(큰따옴표와 세미콜론).
 - 서버에서 메뉴를 받아 오는 일은 이 챕터에서 다루지 않아요. 메뉴는 `src/data/menu.ts`의 배열을 써요.
 
@@ -36,7 +36,7 @@
 | --- | --- | --- |
 | 들어가기 | 1~2 | 표지, 순서 |
 | 1 · 왜 필요한가 | 3~7 | 복사해 둔 커피 목록에서 라떼만 어긋나는 장면, 조건마다 목록을 만들면 끝이 없는 장면, 원본 하나와 조건이 `filter`를 지나 `shown`이 되는 큰 그림, 분류 state 하나로 걸러 보기, 버튼을 누르면 함수가 다시 불려 `shown`을 새로 거르는 순서(Console) |
-| 2 · filter 하나씩 | 8~11 | 칸마다 `true`와 `false`, 새 배열을 돌려주고 원본은 그대로, `includes`와 `trim`, 88의 검색 다시 보기 |
+| 2 · filter 하나씩 | 8~11 | 칸마다 `true`와 `false`, 새 배열을 돌려주고 원본은 그대로, `includes`와 `trim`, 9강의 검색 다시 보기 |
 | 3 · 조건 넓히기 | 12~17 | 분류 버튼, 품절 빼기, 조건 셋을 `&&`로 모으기, 메뉴마다 세 조건의 답을 모은 표, `filter`를 이어 쓰기 비교, 개수와 안내 글 |
 | 4 · state가 아니라 계산 | 18~21 | `shown`을 state에 담으면 한 글자 늦는 까닭, 화면이 한 번 전의 검색어로 걸러지는 표, state와 계산 나누기, pandas와 SQL 비교 |
 | 5 · 오류와 함정 | 22~25 | `return`이 없는 `filter`, `menus`를 그리기, 원본 덮어쓰기, 끝의 공백 |
@@ -203,9 +203,9 @@ react-filter-slides.pdf    슬라이드 PDF
 
 - 화면 캡처와 VS Code 밑줄 메시지는 `demo.js`가 실제로 실행한 값이에요. Vite 8.4.2, React 19.3.1, TypeScript 7.0.2, Tailwind CSS 4.3.5, Prettier 3.8.1, Chromium 158을 썼어요. Node.js는 v22.23.5로 돌렸고 수업은 Node.js 26이에요.
 - 프로젝트는 `/Users/haneul/my-cafe`에서 실행했어요. VS Code 창 모양은 그림으로 그렸어요. 코드 칸은 저장할 때 Prettier가 정리한 모양이고, 긴 `className` 문자열은 `"…"`로 줄여 보여 줘요.
-- 88, 89의 끝 코드와 달리 90의 카드는 `qty`, 담기 버튼, `onAdd` 없이 `name`, `price`, `soldOut`만 받는 86의 모양이에요. 89의 `onAdd`와 합칠 때는 `MenuList`에서 `onAdd={onAdd}`를 더하면 돼요.
-- pandas와 SQL 비교 장(21쪽)의 코드는 45, 36에서 배운 모양을 나란히 적은 것이고 실행 결과는 넣지 않았어요.
-- 7쪽 Console 줄이 두 번씩 찍히는 것은 개발 중 `StrictMode` 때문이에요(86에서 설명).
+- 9강, 10강의 끝 코드와 달리 이 챕터의 카드는 `qty`, 담기 버튼, `onAdd` 없이 `name`, `price`, `soldOut`만 받는 7강의 모양이에요. 10강의 `onAdd`와 합칠 때는 `MenuList`에서 `onAdd={onAdd}`를 더하면 돼요.
+- pandas와 SQL 비교 장(21쪽)의 코드는 데이터 분석 1강, SQL 1강에서 배운 모양을 나란히 적은 것이고 실행 결과는 넣지 않았어요.
+- 7쪽 Console 줄이 두 번씩 찍히는 것은 개발 중 `StrictMode` 때문이에요(7강에서 설명).
 - 15쪽 조건 표는 `node_demo.js`의 `truth` 예제를 Node.js로 실행한 출력이에요.
 - 5파트 `return` 빠진 `filter`는 TypeScript가 오류로 알려 주지 않아요. 화면이 비는 것과 Node 출력 `0 3`으로 보여 줘요.
 
@@ -225,6 +225,6 @@ node ../tools/export.js slides react-filter-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 89 · React 10: 부모 함수를 자식에서 부르기](../89-react-function-props) · [커리큘럼](../README.md) · [다음: 91 · React 12: useEffect와 localStorage로 장바구니 지키기 →](../91-react-localstorage)
+[← 이전: React 10강 · 함수를 props로 전달하기](../89-react-function-props) · [커리큘럼](../README.md) · [다음: React 12강 · localStorage에 데이터 저장하기 →](../91-react-localstorage)
 
 <!-- /curriculum:nav -->

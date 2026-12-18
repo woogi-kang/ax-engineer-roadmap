@@ -178,7 +178,7 @@ def ref_box(left, top, w, lines, out, title, attrs="", fs=24):
     res = "".join(p(f"font-family:{MONO};font-size:{fs}px;line-height:1.45;white-space:pre;color:{GRAY}", e(l)) for l in out)
     return (f'<div{attrs} style="position:absolute;left:{left}px;top:{top}px;width:{w}px;border:3px dashed #B4B9C3;border-radius:18px;padding:18px 26px;display:flex;flex-direction:column;gap:10px">'
             + '<div style="display:flex;flex-direction:row;align-items:center;gap:14px">' + p(f"font-size:22px;font-weight:700;color:#FFFFFF;background:{GRAY};border-radius:8px;padding:2px 12px;white-space:nowrap", e(title))
-            + p(f"font-size:22px;color:{GRAY};white-space:nowrap", "if는 17에서 배워요. 읽기만 해요.") + '</div>'
+            + p(f"font-size:22px;color:{GRAY};white-space:nowrap", "if는 6강에서 배워요. 읽기만 해요.") + '</div>'
             + f'<div style="display:flex;flex-direction:column">{code}</div>' + f'<div style="display:flex;flex-direction:column;border-top:2px solid {LINE};padding-top:8px">{res}</div></div>')
 
 
@@ -292,7 +292,7 @@ ORDERS = 'orders = ["coffee", "latte", "coffee", "cake", "latte"]'
 # ---------- cover ----------
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:{BG};font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
        '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 보충 학습 자료</p>',
-       f'<h1{SLAM(1)} style="font-size:92px;font-weight:900;line-height:1.1;color:#F6F5F1">파이썬 기초 5<br>집합</h1>',
+       f'<h1{SLAM(1)} style="font-size:92px;font-weight:900;line-height:1.1;color:#F6F5F1">집합</h1>',
        '<p style="font-size:40px;line-height:1.4;color:#BFC6D4">중복 없이 모으고<br>겹치는 것 찾기</p>']
 # the chapter in one picture: a list with repeats drops into a pouch that keeps one of each
 cov.append(f'<p style="position:absolute;left:1010px;top:250px;font-family:{MONO};font-size:44px;font-weight:700;color:#9AA3B5;white-space:pre">[3, 1, 3, 2, 1]</p>')
@@ -301,12 +301,12 @@ cov.append(f'<div style="position:absolute;left:1240px;top:420px;width:180px;hei
 cov.append(f'<div style="position:absolute;left:1010px;top:452px;width:640px;height:390px;border:6px solid #9DBDEB;border-radius:90px 90px 170px 170px"></div>')
 for x, y, v in [(1150, 560, "3"), (1440, 590, "1"), (1290, 700, "2")]:
     cov.append(p(f"position:absolute;left:{x}px;top:{y}px;width:110px;height:110px;border-radius:50%;border:4px solid #9DBDEB;background:#252B36;font-family:{MONO};font-size:54px;font-weight:700;line-height:102px;text-align:center;color:#E6E9EF", v))
-W("cover", cov, "이번 챕터는 같은 값을 하나만 담는 집합이에요. 13에서 리스트와 튜플, 15에서 딕셔너리를 배웠어요. 1파트에서 집합이 무엇인지 그림으로 잡고, 2파트에서 넣고 빼고 확인해요. 3파트는 합집합, 교집합, 차집합을 원 두 개로 그려요. 4파트에서 무엇에 담을지 고르는 법과 자주 나는 오류를 보고, 5파트에서 주문 목록과 수강생 명단, 15의 메뉴판에 써 봐요. 모든 예제는 12~15에서 쓰던 노트북 셀에 이어서 적고 실행해요.", ("intro", "들어가기"))
+W("cover", cov, "이번 챕터는 같은 값을 하나만 담는 집합이에요. 2강에서 리스트와 튜플, 4강에서 딕셔너리를 배웠어요. 1파트에서 집합이 무엇인지 그림으로 잡고, 2파트에서 넣고 빼고 확인해요. 3파트는 합집합, 교집합, 차집합을 원 두 개로 그려요. 4파트에서 무엇에 담을지 고르는 법과 자주 나는 오류를 보고, 5파트에서 주문 목록과 수강생 명단, 4강의 메뉴판에 써 봐요. 모든 예제는 1~4강에서 쓰던 노트북 셀에 이어서 적고 실행해요.", ("intro", "들어가기"))
 
 ORDER.append("toc")   # written last, after page numbers are known
 
 # ---------- ready: the notebook bar is the one object, the cursor shows what to check ----------
-o = [sec("ready")] + head("들어가기", "15에서 쓰던 노트북에 이어서 적어요", JP)
+o = [sec("ready")] + head("들어가기", "4강에서 쓰던 노트북에 이어서 적어요", JP)
 bx, by, bw = 96, 300, 1728
 o.append(f'<div id="nb-bar" style="position:absolute;left:{bx}px;top:{by}px;width:{bw}px;height:96px;background:#ECEAE3;border-radius:18px;display:flex;flex-direction:row;align-items:center;padding:0 30px;gap:30px">'
          + p(f"font-family:{MONO};font-size:30px;font-weight:700;color:{INK};white-space:nowrap", e(NB), ' id="nb-file"')
@@ -314,7 +314,7 @@ o.append(f'<div id="nb-bar" style="position:absolute;left:{bx}px;top:{by}px;widt
          + p(f"font-size:26px;font-weight:700;color:{GR};background:{GRBG};border-radius:10px;padding:6px 16px;white-space:nowrap", ".venv (Python 3.14.6)", ' id="nb-kernel"') + '</div>')
 o.append(f'<div style="position:absolute;left:{bx}px;top:{by + 120}px;width:{bw}px;height:210px;background:#FFFFFF;border:2px solid {LINE};border-radius:14px;padding:22px 30px;display:flex;flex-direction:column;gap:6px">'
          + "".join(p(f"font-family:{MONO};font-size:28px;line-height:1.45;color:{c};white-space:pre", e(t)) for t, c in
-                   [("# 15 딕셔너리", GRAY), ('menu = {"coffee": 4500, "latte": 5000}', "#B4B9C3"), ("", INK), ("# 16 집합  ← 여기부터 이어서 적어요", JP)]) + '</div>')
+                   [("# 4강 딕셔너리", GRAY), ('menu = {"coffee": 4500, "latte": 5000}', "#B4B9C3"), ("", INK), ("# 5강 집합  ← 여기부터 이어서 적어요", JP)]) + '</div>')
 o.append(p(f"position:absolute;left:{bx + 20}px;top:{by - 64}px;font-size:28px;font-weight:700;color:{JP};white-space:nowrap", "① VS Code로 hello-uv 폴더를 열고 이 파일을 열어요", at("fade", 1)))
 o.append(cursor(1, target="nb-file"))
 o.append(p(f"position:absolute;left:{bx + bw - 520}px;top:{by - 64}px;width:500px;text-align:right;font-size:28px;font-weight:700;color:{GR};white-space:nowrap", "② 커널이 .venv인지 봐요", at("fade", 2)))
@@ -323,10 +323,10 @@ o.append(cursor_off(3))
 o.append(keys(4, bx + bw - 330, by + 230, "Shift+Enter"))
 o.append(p(f"position:absolute;left:{bx + bw - 330}px;top:{by + 186}px;font-size:24px;font-weight:700;color:{GRAY};white-space:nowrap", "셀 실행", at("fade", 4)))
 o.append(p(f"position:absolute;left:96px;top:700px;width:1728px;font-size:26px;font-weight:700;color:{GRAY}", "다시 쓰는 것", ' data-build-in="fade order 3"'))
-o += rows_table(96, 744, [180, 1524], [["13", "리스트와 튜플, <code style=\"font-family:'JetBrains Mono'\">for</code>, <code style=\"font-family:'JetBrains Mono'\">sorted()</code>, <code style=\"font-family:'JetBrains Mono'\">count()</code>, f-string"],
-                                        ["14 · 15", "<code style=\"font-family:'JetBrains Mono'\">in</code>과 <code style=\"font-family:'JetBrains Mono'\">not in</code>, 딕셔너리와 <code style=\"font-family:'JetBrains Mono'\">KeyError</code>"]],
+o += rows_table(96, 744, [180, 1524], [["2강", "리스트와 튜플, <code style=\"font-family:'JetBrains Mono'\">for</code>, <code style=\"font-family:'JetBrains Mono'\">sorted()</code>, <code style=\"font-family:'JetBrains Mono'\">count()</code>, f-string"],
+                                        ["3·4강", "<code style=\"font-family:'JetBrains Mono'\">in</code>과 <code style=\"font-family:'JetBrains Mono'\">not in</code>, 딕셔너리와 <code style=\"font-family:'JetBrains Mono'\">KeyError</code>"]],
                 rh=76, fs=28, order0=3, colors=[JP, INK])
-W("ready", o, "09에서 만든 hello-uv 폴더를 VS Code로 열고, 12~15에서 쓰던 basics.ipynb에 이어서 적어요. 오른쪽 위 커널이 .venv인지 먼저 봐요. 13의 리스트, 튜플, for, sorted, count와 14의 in, 15의 딕셔너리를 그대로 써요. 슬라이드의 출력은 tools/demo.sh가 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요. 셀 번호는 파트마다 [1]부터 다시 셌어요.")
+W("ready", o, "터미널과 Git 9강에서 만든 hello-uv 폴더를 VS Code로 열고, 1~4강에서 쓰던 basics.ipynb에 이어서 적어요. 오른쪽 위 커널이 .venv인지 먼저 봐요. 2강의 리스트, 튜플, for, sorted, count와 3강의 in, 4강의 딕셔너리를 그대로 써요. 슬라이드의 출력은 tools/demo.sh가 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요. 셀 번호는 파트마다 [1]부터 다시 셌어요.")
 
 # ---------- part 1: what is a set ----------
 # why: len() counts cups, not menus
@@ -381,7 +381,7 @@ o.append(f'<div id="set-col" style="position:absolute;left:{PX[3] - 10}px;top:19
 o.append(spot(1, target="set-col", pad=8, r="22", dim=0.45))
 o.append(spot_off(2))
 o.append(caption("집합은 딕셔너리처럼 중괄호를 쓰지만 키 없이 값만 적어요.", 952, 2))
-W("s-four", o, "집합은 리스트, 튜플, 딕셔너리 다음에 배우는 네 번째 그릇이에요. 리스트와 튜플은 순서가 있어서 번호로 꺼내고, 튜플은 만든 뒤 바꿀 수 없어요. 딕셔너리는 15에서 본 것처럼 넣은 순서를 지키고 키로 꺼내요. 집합은 딕셔너리와 같은 중괄호를 쓰지만 키: 값이 아니라 값만 적어요. 순서가 없고 중복이 없어서 번호로도, 키로도 꺼낼 수 없어요. 값을 넣고 빼는 것은 돼요.")
+W("s-four", o, "집합은 리스트, 튜플, 딕셔너리 다음에 배우는 네 번째 그릇이에요. 리스트와 튜플은 순서가 있어서 번호로 꺼내고, 튜플은 만든 뒤 바꿀 수 없어요. 딕셔너리는 4강에서 본 것처럼 넣은 순서를 지키고 키로 꺼내요. 집합은 딕셔너리와 같은 중괄호를 쓰지만 키: 값이 아니라 값만 적어요. 순서가 없고 중복이 없어서 번호로도, 키로도 꺼낼 수 없어요. 값을 넣고 빼는 것은 돼요.")
 
 # smallest example: set(list), the repeats fall away
 o = [sec("s-min")] + head(EB1, "set()에 리스트를 넣으면 같은 값이 하나만 남아요", K1)
@@ -417,7 +417,7 @@ o.append(f'<div{at("rise", 3)} style="position:absolute;left:96px;top:770px;widt
          + mono('{"coffee": 4500}', 36, SUB, "#ECEAE3") + p(f"font-size:30px;font-weight:700;color:{SUB}", "키: 값이 있으면 딕셔너리")
          + '<div style="width:40px"></div>' + mono('{"coffee", "latte"}', 36, K1, K1BG) + p(f"font-size:30px;font-weight:700;color:{K1}", "값만 있으면 집합") + '</div>')
 o.append(bag(["3", "1", "2"], 1200, 250, 624, 420, K1, K1BG, fs=52, name="nums", pos=[(0.28, 0.40), (0.72, 0.38), (0.50, 0.74)], attrs=at("rise", 2)))
-W("s-make", o, "집합은 중괄호 안에 값만 쉼표로 이어서 만들어요. 15의 딕셔너리처럼 키: 값이 아니에요. 3을 두 번 적었지만 출력에는 하나만 남아요. 오류도 나지 않아요. type은 set이라고 알려 줘요. len은 값의 개수라 3이에요. 숫자 집합은 보통 작은 수부터 찍혀 나오지만, 정렬해 준다는 약속은 아니에요." + REAL)
+W("s-make", o, "집합은 중괄호 안에 값만 쉼표로 이어서 만들어요. 4강의 딕셔너리처럼 키: 값이 아니에요. 3을 두 번 적었지만 출력에는 하나만 남아요. 오류도 나지 않아요. type은 set이라고 알려 줘요. len은 값의 개수라 3이에요. 숫자 집합은 보통 작은 수부터 찍혀 나오지만, 정렬해 준다는 약속은 아니에요." + REAL)
 
 # no order
 o = [sec("s-order")] + head(EB1, "집합은 순서를 기억하지 않아요", K1)
@@ -438,8 +438,8 @@ CF[0] = 30
 o.append(p(f"position:absolute;left:96px;top:560px;width:1728px;font-size:34px;font-weight:700;line-height:1.5;color:{RED}", "print(menus)는 실행할 때마다 순서가 바뀔 수 있어요", at("rise", 2)))
 o.append(p(f"position:absolute;left:96px;top:620px;width:1728px;font-size:30px;line-height:1.5;color:{SUB}", "내 화면이 슬라이드와 달라도 틀린 게 아니에요.", at("rise", 2)))
 o.append(p(f"position:absolute;left:96px;top:740px;width:1728px;font-size:34px;font-weight:700;line-height:1.5;color:{GR}", "sorted()에 넣으면 언제나 abc 순서 리스트예요", at("rise", 3)))
-o.append(p(f"position:absolute;left:96px;top:800px;width:1728px;font-size:30px;line-height:1.5;color:{SUB}", "13에서 배운 그 sorted()예요. 결과는 리스트라 대괄호로 나와요.", at("rise", 3)))
-W("s-order", o, "집합은 값을 넣은 순서를 기억하지 않아요. 글자를 담은 집합을 print로 찍으면 적은 순서와 다르게 나와요. 커널을 다시 시작하고 같은 셀을 실행하면 또 다른 순서가 나올 수 있어요. 파이썬이 집합 안에서 값을 빨리 찾으려고 자기 방식대로 놓기 때문이에요. 그래서 수강생 화면의 순서가 슬라이드와 달라도 틀린 게 아니에요. 순서가 필요하면 13에서 배운 sorted()에 넣어요. 결과는 리스트라 대괄호로 나오고, 언제나 abc 순서예요. 슬라이드를 다시 만들 때 같은 출력이 나오도록 demo.sh는 커널마다 PYTHONHASHSEED를 고정했어요." + REAL)
+o.append(p(f"position:absolute;left:96px;top:800px;width:1728px;font-size:30px;line-height:1.5;color:{SUB}", "2강에서 배운 그 sorted()예요. 결과는 리스트라 대괄호로 나와요.", at("rise", 3)))
+W("s-order", o, "집합은 값을 넣은 순서를 기억하지 않아요. 글자를 담은 집합을 print로 찍으면 적은 순서와 다르게 나와요. 커널을 다시 시작하고 같은 셀을 실행하면 또 다른 순서가 나올 수 있어요. 파이썬이 집합 안에서 값을 빨리 찾으려고 자기 방식대로 놓기 때문이에요. 그래서 수강생 화면의 순서가 슬라이드와 달라도 틀린 게 아니에요. 순서가 필요하면 2강에서 배운 sorted()에 넣어요. 결과는 리스트라 대괄호로 나오고, 언제나 abc 순서예요. 슬라이드를 다시 만들 때 같은 출력이 나오도록 demo.sh는 커널마다 PYTHONHASHSEED를 고정했어요." + REAL)
 
 # dedup: back to the orders from s-why
 o = [sec("s-dedup")] + head(EB1, "set(orders)로 메뉴 종류를 뽑아요", K1)
@@ -483,7 +483,7 @@ o.append(bag([], 1180, 240, 644, 600, K1, K1BG, fs=40, name="kinds", empty="", a
 for i, (v, px, py) in enumerate([('"coffee"', 0.50, 0.70), ('"latte"', 0.30, 0.36), ('"cake"', 0.70, 0.40)]):
     o.append(f'<div{at("rise", 3)} style="position:absolute;left:{1180 + px * 644:.0f}px;top:{240 + 30 + py * 570:.0f}px;transform:translate(-50%,-50%)">' + chip(v, K1, K1BG, 40) + '</div>')
 o.append(p(f"position:absolute;left:1180px;top:880px;width:644px;text-align:center;font-size:28px;font-weight:700;color:{GRAY}", "coffee, latte를 또 넣어도 하나씩", at("rise", 3)))
-W("s-long", o, "set(orders) 한 줄은 빈 집합에서 시작해 하나씩 add하는 반복을 줄인 거예요. 빈 집합 kinds에서 시작해 for로 주문을 하나씩 꺼내 add해요. 2파트에서 볼 add는 이미 있는 값이면 아무 일도 하지 않아서, 겹친 주문은 하나만 남아요. 결과는 set(orders)와 같아요. 집합이 없으면 리스트에 담으면서 아직 없을 때만 넣기를 직접 물어야 해요. 그때 쓰는 if는 17에서 배우니 아래 참고 칸은 읽기만 해요. 리스트는 처음 나온 순서를 지켜서 coffee, latte, cake 순서예요. 한 줄짜리 기능의 원래 모양을 알면 결과를 읽기 쉬워요. 왼쪽 셀과 참고 코드 모두 실제로 실행한 결과예요.")
+W("s-long", o, "set(orders) 한 줄은 빈 집합에서 시작해 하나씩 add하는 반복을 줄인 거예요. 빈 집합 kinds에서 시작해 for로 주문을 하나씩 꺼내 add해요. 2파트에서 볼 add는 이미 있는 값이면 아무 일도 하지 않아서, 겹친 주문은 하나만 남아요. 결과는 set(orders)와 같아요. 집합이 없으면 리스트에 담으면서 아직 없을 때만 넣기를 직접 물어야 해요. 그때 쓰는 if는 6강에서 배우니 아래 참고 칸은 읽기만 해요. 리스트는 처음 나온 순서를 지켜서 coffee, latte, cake 순서예요. 한 줄짜리 기능의 원래 모양을 알면 결과를 읽기 쉬워요. 왼쪽 셀과 참고 코드 모두 실제로 실행한 결과예요.")
 
 # empty set
 o = [sec("s-empty")] + head(EB1, "빈 집합은 {}가 아니라 set()이에요", K1)
@@ -491,7 +491,7 @@ c = {"id": "c-e", "lines": ["a = {}", "print(type(a))", "b = set()", "print(type
 CX, CY, CW = 96, 220, 900
 o += cell(c, CX, CY, CW, sel=True)
 ox = tx(CX, ["<class 'dict'>"], out=True)
-o.append(tag(ox, oy(CY, 6, 0), "{}는 15의 빈 딕셔너리예요", RED, 1))
+o.append(tag(ox, oy(CY, 6, 0), "{}는 4강의 빈 딕셔너리예요", RED, 1))
 o.append(tag(ox, oy(CY, 6, 1), "빈 집합은 set()", GR, 2))
 o.append(tag(ox, oy(CY, 6, 2), "찍어도 set()이라고 나와요", GR, 2))
 c2 = {"id": "c-e2", "lines": ["cart = {}", 'cart.add("coffee")'], "n": 8, "out": ["AttributeError: 'dict' object has no attribute 'add'"]}
@@ -516,12 +516,12 @@ y3 = y2 + cell_h(c2) + 40
 o += cell(c3, CX, y3, CW, attrs=at("rise", 3))
 ew = int(tw("TypeError: unhashable type: 'list'"))
 o.append(box(2, CX + 95, int(oy(y2, 1, 0) - 30), ew + 24, 60, RED, 5))
-o.append(tag(CX + 105 + 40, oy(y3, 1, 0) + 64, "15의 딕셔너리 키도 같은 규칙, 같은 오류예요", K1, 3, 28, lead=False))
+o.append(tag(CX + 105 + 40, oy(y3, 1, 0) + 64, "4강의 딕셔너리 키도 같은 규칙, 같은 오류예요", K1, 3, 28, lead=False))
 o.append(bag(["1", '"kim"', "(2, 3)"], 1190, 300, 600, 380, GR, GRBG, fs=36, name="ok", pos=[(0.26, 0.40), (0.70, 0.36), (0.48, 0.74)], attrs=at("rise", 1)))
 o.append(f'<div{at("rise", 2)} style="position:absolute;left:1360px;top:760px;display:flex;flex-direction:row;align-items:center;gap:18px">'
          + chip("[1, 2]", RED, REDBG, 36) + p(f"font-size:30px;font-weight:700;color:{RED};white-space:nowrap", "✕ 못 들어가요") + '</div>')
 o.append(tag(1360, 870, "리스트는 append로 바뀔 수 있어서요", RED, 2, 26, lead=False))
-W("s-hash", o, "집합에는 바뀌지 않는 값만 넣을 수 있어요. 숫자, 문자열, 튜플을 넣을 수 있고 섞어 넣어도 돼요. 리스트를 넣으면 TypeError가 나요. 리스트는 append로 늘어나거나 값이 바뀔 수 있어서, 주머니가 같은 값인지 확인할 수가 없기 때문이에요. 튜플은 만든 뒤 바뀌지 않아서 넣을 수 있어요. 15의 딕셔너리 키도 같은 규칙이라 리스트를 키로 쓰면 같은 오류가 나요. 오류 끝의 unhashable은 집합이나 키 자리에 넣을 수 없는 값이라는 뜻으로 읽으면 돼요." + REAL)
+W("s-hash", o, "집합에는 바뀌지 않는 값만 넣을 수 있어요. 숫자, 문자열, 튜플을 넣을 수 있고 섞어 넣어도 돼요. 리스트를 넣으면 TypeError가 나요. 리스트는 append로 늘어나거나 값이 바뀔 수 있어서, 주머니가 같은 값인지 확인할 수가 없기 때문이에요. 튜플은 만든 뒤 바뀌지 않아서 넣을 수 있어요. 4강의 딕셔너리 키도 같은 규칙이라 리스트를 키로 쓰면 같은 오류가 나요. 오류 끝의 unhashable은 집합이나 키 자리에 넣을 수 없는 값이라는 뜻으로 읽으면 돼요." + REAL)
 
 # ---------- part 2: change and check ----------
 o = [sec("s-add")] + head(EB2, "add로 하나 넣어요. 이미 있으면 그대로예요", K2)
@@ -539,7 +539,7 @@ o.append(bag(['"latte"', '"cake"', '"coffee"', '"tea"'], *PB, K2, K2BG, fs=40, n
              chip_attrs={3: ' data-build-in="fly order 1" data-from="add-src"'}))
 o.append(ring(2, PB[0] + int(0.34 * PB[2]) - 100, PB[1] + 30 + int(0.70 * (PB[3] - 30)) - 32, 200, 64, GRAY, 4))
 o.append(p(f"position:absolute;left:96px;top:760px;width:960px;font-size:30px;font-weight:700;line-height:1.55;color:{SUB}", "리스트는 append로 맨 뒤에 붙이지만,<br>집합은 자리가 없어서 그냥 넣어요.", at("rise", 3)))
-W("s-add", o, "집합에 값을 하나 넣을 때는 add를 써요. tea가 들어가서 네 개가 됐어요. 이미 있는 coffee를 한 번 더 add하면 아무것도 바뀌지 않아요. 오류도 나지 않아요. 13의 리스트는 append로 맨 뒤에 붙였지만, 집합은 순서가 없어서 맨 뒤라는 자리가 없어요. 이 파트는 새 커널이라 menus를 다시 만들고 셀 번호가 [1]부터예요." + REAL, ("change", "바꾸고 확인하기"))
+W("s-add", o, "집합에 값을 하나 넣을 때는 add를 써요. tea가 들어가서 네 개가 됐어요. 이미 있는 coffee를 한 번 더 add하면 아무것도 바뀌지 않아요. 오류도 나지 않아요. 2강의 리스트는 append로 맨 뒤에 붙였지만, 집합은 순서가 없어서 맨 뒤라는 자리가 없어요. 이 파트는 새 커널이라 menus를 다시 만들고 셀 번호가 [1]부터예요." + REAL, ("change", "바꾸고 확인하기"))
 
 o = [sec("s-remove")] + head(EB2, "remove는 없으면 오류, discard는 괜찮아요", K2)
 CX, CW = 96, 1000
@@ -562,13 +562,13 @@ o.append(tag(T, ly(y3, 0), "없으면 그냥 넘어가요", GRAY, 2))
 o.append(hl(CX, y3, CW, 1, 1, "run", 2))
 o.append(tag(T, ly(y3, 1), "있으면 빼요", GR, 2))
 o.append(f'<div{at("rise", 3)} style="position:absolute;left:1150px;top:770px;width:674px;border:3px dashed #B4B9C3;border-radius:18px;padding:16px 24px;display:flex;flex-direction:column;gap:6px">'
-         + p(f"font-size:22px;font-weight:700;color:{GRAY}", "참고 · discard를 길게 쓰면 (if는 17에서 배워요)")
+         + p(f"font-size:22px;font-weight:700;color:{GRAY}", "참고 · discard를 길게 쓰면 (if는 6강에서 배워요)")
          + p(f"font-family:{MONO};font-size:24px;line-height:1.45;white-space:pre;color:{SUB}", e('if "juice" in menus:')) + p(f"font-family:{MONO};font-size:24px;line-height:1.45;white-space:pre;color:{SUB}", e('    menus.remove("juice")')) + '</div>')
 o.append(bag(['"cake"', '"coffee"'], 1180, 220, 644, 420, K2, K2BG, fs=36, name="menus", pos=[(0.32, 0.46), (0.68, 0.62)]))
 for i, (v, k, x_) in enumerate([('"latte"', 0, 1220), ('"tea"', 2, 1500)]):
     o.append(f'<div{at("rise", k) if k else ""} style="position:absolute;left:{x_}px;top:670px">' + chip(v, GRAY, GRAYBG, 32, "border-style:dashed;text-decoration:line-through") + '</div>')
-o.append(caption("15의 menu[키]와 get()처럼, remove와 discard도 짝이에요.", 960, 3))
-W("s-remove", o, "값을 빼는 방법은 두 가지예요. 없는 값을 빼면 remove는 멈추고 discard는 넘어가요. remove는 latte처럼 있는 값을 빼요. 없는 juice를 remove하면 KeyError가 나고 셀이 멈춰요. discard는 있으면 빼고 없으면 아무 일도 하지 않아요. juice는 없어서 그냥 넘어갔고, tea는 있어서 빠졌어요. 15에서 menu[\"tea\"]는 없으면 오류, menu.get(\"tea\")는 오류 없이 넘어갔던 것과 같은 관계예요. 오른쪽 아래 참고 칸은 discard가 줄여 준 원래 코드예요. if는 아직 배우지 않았으니 읽기만 해요." + REAL)
+o.append(caption("4강의 menu[키]와 get()처럼, remove와 discard도 짝이에요.", 960, 3))
+W("s-remove", o, "값을 빼는 방법은 두 가지예요. 없는 값을 빼면 remove는 멈추고 discard는 넘어가요. remove는 latte처럼 있는 값을 빼요. 없는 juice를 remove하면 KeyError가 나고 셀이 멈춰요. discard는 있으면 빼고 없으면 아무 일도 하지 않아요. juice는 없어서 그냥 넘어갔고, tea는 있어서 빠졌어요. 4강에서 menu[\"tea\"]는 없으면 오류, menu.get(\"tea\")는 오류 없이 넘어갔던 것과 같은 관계예요. 오른쪽 아래 참고 칸은 discard가 줄여 준 원래 코드예요. if는 아직 배우지 않았으니 읽기만 해요." + REAL)
 
 o = [sec("s-update")] + head(EB2, "update로 여러 개를 한 번에 넣어요", K2)
 c = {"id": "c-u", "lines": ['menus.update(["juice", "tea", "coffee"])', "print(menus)", "print(len(menus))"], "n": 5, "out": ["{'tea', 'cake', 'coffee', 'juice'}", "4"]}
@@ -579,12 +579,12 @@ o.append(marker("up-j", base, ly(CY, 0) - 20, tw('"juice"'), 40))
 o.append(marker("up-t", base + tw('"juice", '), ly(CY, 0) - 20, tw('"tea"'), 40))
 o.append(hl(CX, CY, CW, 0, 1, "run", 1))
 o.append(tag(CX + 105 + tw("4") + 34, oy(CY, 3, 1), "2개 + 3개인데 4개예요", K2, 2))
-o.append(p(f"position:absolute;left:96px;top:620px;width:960px;font-size:30px;font-weight:700;line-height:1.5;color:{SUB}", "add는 값 하나, update는 리스트 안의 값을 모두 넣어요.<br>13의 리스트 extend와 비슷해요.", at("rise", 3)))
+o.append(p(f"position:absolute;left:96px;top:620px;width:960px;font-size:30px;font-weight:700;line-height:1.5;color:{SUB}", "add는 값 하나, update는 리스트 안의 값을 모두 넣어요.<br>2강의 리스트 extend와 비슷해요.", at("rise", 3)))
 o.append(bag(['"cake"', '"coffee"', '"juice"', '"tea"'], 1150, 260, 680, 460, K2, K2BG, fs=34, name="menus", pos=[(0.28, 0.34), (0.68, 0.30), (0.34, 0.72), (0.74, 0.68)],
              chip_attrs={2: ' data-build-in="fly order 1" data-from="up-j"', 3: ' data-build-in="fly order 1" data-from="up-t"'}))
 o.append(f'<div{at("rise", 2)} style="position:absolute;left:1260px;top:790px;display:flex;flex-direction:row;align-items:center;gap:18px">'
          + chip('"coffee"', GRAY, GRAYBG, 30, "text-decoration:line-through") + p(f"font-size:28px;font-weight:700;color:{GRAY};white-space:nowrap", "이미 있어서 그대로") + '</div>')
-W("s-update", o, "값 여러 개를 한 번에 넣을 때는 update를 써요. 괄호 안에 리스트를 넣으면 리스트의 값이 하나씩 주머니에 들어가요. 앞에서 남은 cake, coffee에 juice와 tea가 들어갔어요. coffee는 이미 있어서 그대로예요. 그래서 개수가 5가 아니라 4예요. 13에서 리스트 두 개를 이은 extend와 비슷하지만, 겹친 값은 하나만 남는다는 점이 달라요." + REAL)
+W("s-update", o, "값 여러 개를 한 번에 넣을 때는 update를 써요. 괄호 안에 리스트를 넣으면 리스트의 값이 하나씩 주머니에 들어가요. 앞에서 남은 cake, coffee에 juice와 tea가 들어갔어요. coffee는 이미 있어서 그대로예요. 그래서 개수가 5가 아니라 4예요. 2강에서 리스트 두 개를 이은 extend와 비슷하지만, 겹친 값은 하나만 남는다는 점이 달라요." + REAL)
 
 o = [sec("s-pop")] + head(EB2, "집합의 pop은 아무거나 하나 빼요", K2)
 CX, CW = 96, 1000
@@ -602,7 +602,7 @@ o.append(bag(['"cake"', '"coffee"', '"juice"'], 1150, 260, 660, 400, K2, K2BG, f
 o.append(f'<div id="pop-one" style="position:absolute;left:1300px;top:740px;width:360px;height:130px;border:3px solid {K2};border-radius:18px;background:{CARD};display:flex;flex-direction:row;align-items:center;gap:20px;padding:0 26px">'
          + p(f"font-family:{MONO};font-size:30px;font-weight:700;color:{K2}", "one") + f'<div{at("fly", 1)} data-from="menus-pop-src">' + chip('"tea"', K2, K2BG, 32) + '</div></div>')
 o.append(marker("menus-pop-src", 1150 + 330 - 50, 260 + 200, 100, 40))
-W("s-pop", o, "집합에도 pop이 있지만, 순서가 없어서 어느 값이 나올지 정해져 있지 않아요. 이번에는 tea가 나왔지만 수강생 화면에서는 다른 값이 나올 수 있어요. 13의 리스트 pop은 맨 뒤 값을 꺼냈어요. 집합에서 원하는 값을 빼려면 앞 장의 remove나 discard를 써요. clear는 값을 모두 비워요. 주머니는 그대로 남아서 set()으로 찍혀요. 출력은 실제로 실행한 결과이고, pop의 결과는 실행할 때마다 다를 수 있어요.")
+W("s-pop", o, "집합에도 pop이 있지만, 순서가 없어서 어느 값이 나올지 정해져 있지 않아요. 이번에는 tea가 나왔지만 수강생 화면에서는 다른 값이 나올 수 있어요. 2강의 리스트 pop은 맨 뒤 값을 꺼냈어요. 집합에서 원하는 값을 빼려면 앞 장의 remove나 discard를 써요. clear는 값을 모두 비워요. 주머니는 그대로 남아서 set()으로 찍혀요. 출력은 실제로 실행한 결과이고, pop의 결과는 실행할 때마다 다를 수 있어요.")
 
 o = [sec("s-in")] + head(EB2, "in으로 들어 있는지 물어요", K2)
 CF[0] = 34
@@ -614,13 +614,13 @@ for j, (t, col, k) in enumerate([("latte가 주머니에 있어요", GR, 1), ("t
     o.append(hlo(CX, CY, CW, 4, j, "run" if col == GR else "err", k, tw("False") + 30))
     o.append(tag(ox, oy(CY, 4, j), t, col, k))
 CF[0] = 30
-o.append(p(f"position:absolute;left:96px;top:720px;width:1000px;font-size:30px;font-weight:700;line-height:1.5;color:{SUB}", "14에서 리스트, 튜플, 문자열에 쓴 in 그대로예요.<br>집합은 꺼내기보다 들어 있는지 묻는 데 써요.", at("rise", 4)))
+o.append(p(f"position:absolute;left:96px;top:720px;width:1000px;font-size:30px;font-weight:700;line-height:1.5;color:{SUB}", "3강에서 리스트, 튜플, 문자열에 쓴 in 그대로예요.<br>집합은 꺼내기보다 들어 있는지 묻는 데 써요.", at("rise", 4)))
 o.append(bag(['"latte"', '"cake"', '"coffee"'], 1150, 260, 660, 420, K2, K2BG, fs=34, name="menus", pos=[(0.28, 0.38), (0.70, 0.34), (0.48, 0.72)], chip_attrs={0: ' id="in-latte"'}))
 o.append(pulse(1, "in-latte"))
 o.append(ring(1, 1150 + int(0.28 * 660) - 85, 260 + 30 + int(0.38 * 390) - 30, 170, 60, GR, 5))
 o.append(f'<div{at("rise", 2)} style="position:absolute;left:1380px;top:760px">' + chip('"tea"', GRAY, GRAYBG, 32, "border-style:dashed") + '</div>')
 o.append(tag(1380 + 150, 790, "밖에 있어요", GRAY, 2, 28))
-W("s-in", o, "in과 not in으로 집합에 값이 들어 있는지 물어요. 14에서 리스트, 튜플, 문자열에 쓴 그대로예요. latte는 들어 있어서 True, tea는 없어서 False예요. not in은 반대로 물어요. 집합은 번호로 꺼낼 수 없어서, 값이 있는지 묻는 게 주로 하는 일이에요. 17에서 배울 if와 함께 쓰면 있는 메뉴만 계산하는 코드를 만들어요. 앞 장에서 clear로 비운 menus를 이 셀에서 다시 만들었어요." + REAL)
+W("s-in", o, "in과 not in으로 집합에 값이 들어 있는지 물어요. 3강에서 리스트, 튜플, 문자열에 쓴 그대로예요. latte는 들어 있어서 True, tea는 없어서 False예요. not in은 반대로 물어요. 집합은 번호로 꺼낼 수 없어서, 값이 있는지 묻는 게 주로 하는 일이에요. 6강에서 배울 if와 함께 쓰면 있는 메뉴만 계산하는 코드를 만들어요. 앞 장에서 clear로 비운 menus를 이 셀에서 다시 만들었어요." + REAL)
 
 o = [sec("s-noindex")] + head(EB2, "번호로 못 꺼내요. 필요하면 sorted()로 바꿔요", K2)
 CX, CW = 96, 1100
@@ -638,8 +638,8 @@ o.append(tag(CX + 105 + tw("['latte', 'cake', 'coffee']") + 40, oy(y2, 3, 2), "l
 MS = f"position:absolute;left:96px;top:850px;font-family:{MONO};font-size:44px;font-weight:700;line-height:1.4;white-space:pre"
 o.append(p(MS + f";color:{RED}", tok("m", "menus") + tok("i", "[0]"), ' id="ni-a"' + at("fade", 3) + MORPH_FROM()))
 o.append(p(MS + f";color:{GR}", "sorted(" + tok("m", "menus") + ")" + tok("i", "[0]"), MORPH(4, "ni-a")))
-o.append(p(f"position:absolute;left:{96 + int(tw('sorted(menus)[0]') * 44 / 30) + 50}px;top:866px;font-size:30px;font-weight:700;color:{SUB};white-space:nowrap", "15의 list(menu.keys())처럼 리스트로 바꿔요", at("fade", 4)))
-W("s-noindex", o, "집합에는 칸 번호가 없어서 menus[0]처럼 꺼내면 TypeError가 나요. subscriptable은 대괄호로 꺼낼 수 있다는 뜻이에요. 꼭 번호로 꺼내야 하면 리스트로 바꿔요. sorted()는 abc 순서로 줄 세운 리스트를 줘서 [0]이 늘 cake예요. list()도 리스트를 주지만 집합이 찍히던 순서를 그대로 따라서 실행할 때마다 다를 수 있어요. 15에서 keys()에 번호를 붙이려고 list()로 바꾼 것과 같은 방법이에요." + REAL)
+o.append(p(f"position:absolute;left:{96 + int(tw('sorted(menus)[0]') * 44 / 30) + 50}px;top:866px;font-size:30px;font-weight:700;color:{SUB};white-space:nowrap", "4강의 list(menu.keys())처럼 리스트로 바꿔요", at("fade", 4)))
+W("s-noindex", o, "집합에는 칸 번호가 없어서 menus[0]처럼 꺼내면 TypeError가 나요. subscriptable은 대괄호로 꺼낼 수 있다는 뜻이에요. 꼭 번호로 꺼내야 하면 리스트로 바꿔요. sorted()는 abc 순서로 줄 세운 리스트를 줘서 [0]이 늘 cake예요. list()도 리스트를 주지만 집합이 찍히던 순서를 그대로 따라서 실행할 때마다 다를 수 있어요. 4강에서 keys()에 번호를 붙이려고 list()로 바꾼 것과 같은 방법이에요." + REAL)
 
 o = [sec("s-sort")] + head(EB2, "집합에는 sort()가 없어요. sorted()를 써요", K2)
 CF[0] = 26
@@ -666,7 +666,7 @@ o.append(zoom(4, 1140, 210, 700, 220, 30))
 o.append(zoom_off(5))
 CF[0] = 30
 o.append(p(f"position:absolute;left:1150px;top:540px;width:674px;font-size:28px;font-weight:700;line-height:1.5;color:{SUB}", "겹친 주문을 없애고<br>abc 순서로 줄 세운 목록이<br>한 줄에 나와요", at("rise", 3)))
-W("s-sort", o, "집합에는 sort()가 없어서 sorted()로 줄 세운 새 리스트를 받아요. 13에서 리스트는 sort()로 제자리 정렬을 했어요. 집합에 sort()를 쓰면 AttributeError가 나요. 집합에는 자리가 없어서 자리를 바꿔 줄 세우는 sort()가 없기 때문이에요. sorted()는 집합을 그대로 두고, 줄 세운 새 리스트를 돌려줘요. 13에서 본 reverse=True를 넣으면 큰 것부터, 글자는 z 쪽부터예요. type으로 보면 결과는 list이고, menus는 여전히 집합이에요. 실제로 가장 많이 쓰는 모양은 sorted(set(orders))예요." + REAL)
+W("s-sort", o, "집합에는 sort()가 없어서 sorted()로 줄 세운 새 리스트를 받아요. 2강에서 리스트는 sort()로 제자리 정렬을 했어요. 집합에 sort()를 쓰면 AttributeError가 나요. 집합에는 자리가 없어서 자리를 바꿔 줄 세우는 sort()가 없기 때문이에요. sorted()는 집합을 그대로 두고, 줄 세운 새 리스트를 돌려줘요. 2강에서 본 reverse=True를 넣으면 큰 것부터, 글자는 z 쪽부터예요. type으로 보면 결과는 list이고, menus는 여전히 집합이에요. 실제로 가장 많이 쓰는 모양은 sorted(set(orders))예요." + REAL)
 
 o = [sec("s-for")] + head(EB2, "for로 하나씩 꺼낼 수 있어요", K2)
 c1 = {"id": "c-f1", "lines": ["for m in menus:", "    print(m)"], "n": 14, "out": ["latte", "cake", "coffee"]}
@@ -679,8 +679,8 @@ o.append(hl(1004, 230, 820, 0, 1, "run", 2))
 o.append(tag(1004 + 105 + tw("coffee") + 40, oy(230, 2, 1), "abc 순서", GR, 2, 28))
 CF[0] = 30
 o.append(f'<div{at("rise", 3)} style="position:absolute;left:96px;top:700px;width:1728px;display:flex;flex-direction:row;align-items:center;gap:26px;border-top:2px solid {LINE};padding-top:40px">'
-         + mono("for 이름 in 집합:", 34, K2, K2BG) + p(f"font-size:30px;font-weight:700;color:{INK}", "13의 리스트 for와 같은 모양이에요. 값마다 한 번씩 돌아요.") + '</div>')
-W("s-for", o, "집합도 13의 리스트처럼 for로 하나씩 꺼낼 수 있어요. 집합을 그대로 넣으면 값마다 한 번씩 돌지만 순서는 정해져 있지 않아요. 왼쪽 결과는 print(menus)가 찍히던 순서와 같아요. 개수 세기나 합계처럼 순서가 상관없는 일에는 그대로 써요. 화면에 찍을 때는 sorted(menus)를 넣어서 언제 실행해도 같은 결과가 나오게 해요. 5파트 실습도 이렇게 해요." + REAL)
+         + mono("for 이름 in 집합:", 34, K2, K2BG) + p(f"font-size:30px;font-weight:700;color:{INK}", "2강의 리스트 for와 같은 모양이에요. 값마다 한 번씩 돌아요.") + '</div>')
+W("s-for", o, "집합도 2강의 리스트처럼 for로 하나씩 꺼낼 수 있어요. 집합을 그대로 넣으면 값마다 한 번씩 돌지만 순서는 정해져 있지 않아요. 왼쪽 결과는 print(menus)가 찍히던 순서와 같아요. 개수 세기나 합계처럼 순서가 상관없는 일에는 그대로 써요. 화면에 찍을 때는 sorted(menus)를 넣어서 언제 실행해도 같은 결과가 나오게 해요. 5파트 실습도 이렇게 해요." + REAL)
 
 # ---------- part 3: set operations ----------
 A_, B_ = "a = {1, 2, 3, 4}", "b = {3, 4, 5, 6}"
@@ -761,7 +761,7 @@ o.append(p(f"position:absolute;left:96px;top:660px;width:960px;font-size:30px;fo
 o.append(ref_box(1150, 200, 674, ["both = set()", "for x in a:", "    if x in b:", "        both.add(x)", "print(both)"], ["{3, 4}"], "참고 · a & b", at("rise", 4), 22))
 o.append(ref_box(1150, 560, 674, ["only_a = set()", "for x in a:", "    if x not in b:", "        only_a.add(x)", "print(only_a)"], ["{1, 2}"], "참고 · a - b", at("rise", 4) + DELAY(300), 22))
 o.append(caption("실제로 쓸 때는 기호 한 줄로 적어요.", 960, 5))
-W("s-long2", o, "연산 기호 하나는 for로 하나씩 담는 반복을 줄인 거예요. 합집합은 a를 그대로 담은 새 집합에 b의 값을 하나씩 add하면 돼요. 이건 지금까지 배운 것만으로 쓸 수 있어서 셀로 실행해요. 교집합과 차집합은 b에 있는지, 없는지 물어서 담을지 정해야 해서 if가 필요해요. if는 17에서 배우니 오른쪽 두 칸은 읽기만 해요. 결과는 각각 {3, 4}, {1, 2}로 & 와 - 결과와 같아요. 긴 코드는 기호가 무슨 일을 하는지 이해하는 데 써요." + REAL)
+W("s-long2", o, "연산 기호 하나는 for로 하나씩 담는 반복을 줄인 거예요. 합집합은 a를 그대로 담은 새 집합에 b의 값을 하나씩 add하면 돼요. 이건 지금까지 배운 것만으로 쓸 수 있어서 셀로 실행해요. 교집합과 차집합은 b에 있는지, 없는지 물어서 담을지 정해야 해서 if가 필요해요. if는 6강에서 배우니 오른쪽 두 칸은 읽기만 해요. 결과는 각각 {3, 4}, {1, 2}로 & 와 - 결과와 같아요. 긴 코드는 기호가 무슨 일을 하는지 이해하는 데 써요." + REAL)
 
 # ---------- part 4: compare and errors ----------
 o = [sec("x-choose")] + head(EB4, "무엇에 담을지 이렇게 골라요", K5)
@@ -790,8 +790,8 @@ o.append(slots(list("banana"), lx, 230, 92, 84, fs=34, ids=[f"bn{i}" for i in ra
 o.append(bag(["'b'", "'a'", "'n'"], lx, 420, 440, 330, RED, REDBG, fs=32, pos=[(0.28, 0.38), (0.72, 0.42), (0.50, 0.74)],
              chip_attrs={0: ' data-build-in="fly order 1" data-from="bn0"', 1: ' data-build-in="fly order 1" data-from="bn1"', 2: ' data-build-in="fly order 1" data-from="bn2"'}))
 o.append(bag(["'banana'"], 1534, 470, 290, 280, GR, GRBG, fs=28, pos=[(0.5, 0.56)], attrs=at("rise", 3)))
-o.append(caption("13에서 문자열도 번호로 한 글자씩 꺼냈어요. 그래서 글자마다 하나씩 들어가요.", 960, 2))
-W("s-str", o, "set() 괄호 안에 문자열을 바로 넣으면 단어 하나가 아니라 글자가 들어가요. 13에서 문자열도 리스트처럼 번호로 한 글자씩 꺼냈던 것과 같은 이유예요. banana에서 a와 n이 겹쳐서 b, a, n 세 글자만 남아요. 오류가 나지 않아서 더 헷갈려요. 단어를 통째로 하나 담고 싶으면 중괄호에 바로 적거나, 리스트로 감싼 뒤 set()에 넣어요. 1파트의 set(orders)는 리스트를 넣어서 단어가 그대로 들어갔어요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL)
+o.append(caption("2강에서 문자열도 번호로 한 글자씩 꺼냈어요. 그래서 글자마다 하나씩 들어가요.", 960, 2))
+W("s-str", o, "set() 괄호 안에 문자열을 바로 넣으면 단어 하나가 아니라 글자가 들어가요. 2강에서 문자열도 리스트처럼 번호로 한 글자씩 꺼냈던 것과 같은 이유예요. banana에서 a와 n이 겹쳐서 b, a, n 세 글자만 남아요. 오류가 나지 않아서 더 헷갈려요. 단어를 통째로 하나 담고 싶으면 중괄호에 바로 적거나, 리스트로 감싼 뒤 set()에 넣어요. 1파트의 set(orders)는 리스트를 넣어서 단어가 그대로 들어갔어요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL)
 
 o = [sec("trouble")] + head(EB4, "막히면 오류의 마지막 줄을 봐요", K5)
 tr = [("AttributeError: 'dict' object has no attribute 'add'", "빈 집합을 {}로 만들었어요", "cart = set()"),
@@ -825,7 +825,7 @@ for k, (i, t) in enumerate([(2, "① 겹친 주문을 하나로"), (3, "② len�
     o.append(tag(T, ly(CY, i), t, K4, k, 28, lead=False))
 o.append(tag(CX + 105 + tw("coffee 3") + 40, oy(CY, 6, 2), "집합은 중복을 없앴으니 셀 수 없어요", SUB, 4, 28))
 CF[0] = 30
-W("x-kinds", o, "종류는 집합으로, 잔 수는 원래 리스트로 세요. 카페의 하루 주문이 리스트 orders에 7잔 쌓였어요. 메뉴가 몇 가지 팔렸는지 알고 싶으면 set으로 바꾸고 len을 세요. 4가지예요. 메뉴별로 몇 잔인지는 집합이 아니라 원래 리스트에서 13의 count로 세요. 집합은 중복을 없앴으니 셀 수가 없어요. for에는 sorted(kinds)를 넣어서 언제 실행해도 abc 순서로 찍히게 했어요. 리스트는 대괄호가 닫히기 전이라 두 줄로 나눠 적었어요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("practice", "실습"))
+W("x-kinds", o, "종류는 집합으로, 잔 수는 원래 리스트로 세요. 카페의 하루 주문이 리스트 orders에 7잔 쌓였어요. 메뉴가 몇 가지 팔렸는지 알고 싶으면 set으로 바꾸고 len을 세요. 4가지예요. 메뉴별로 몇 잔인지는 집합이 아니라 원래 리스트에서 2강의 count로 세요. 집합은 중복을 없앴으니 셀 수가 없어요. for에는 sorted(kinds)를 넣어서 언제 실행해도 abc 순서로 찍히게 했어요. 리스트는 대괄호가 닫히기 전이라 두 줄로 나눠 적었어요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("practice", "실습"))
 
 o = [sec("x-class")] + head(EB5, "두 반을 다 듣는 사람과 한쪽만 듣는 사람", K4)
 CF[0] = 26
@@ -854,8 +854,8 @@ for j, (t, col, k) in enumerate([("딕셔너리를 넣으면 키만 모여요", 
     o.append(tag(CX + 105 + w_ + 40, oy(CY, 5, j), t, col, k, 26))
 CF[0] = 30
 o.append(venn(1120, 280, ["tea", "juice"], ["coffee", "cake"], ["latte"], "set(orders)", "set(menu)", w=720, h=470, fs=30, hi=[("a-b", RED, 2), ("inter", GR, 3)]))
-o.append(p(f"position:absolute;left:96px;top:700px;width:1000px;font-size:30px;font-weight:700;line-height:1.5;color:{SUB}", "15에서 sorted(menu)가 키만 줄 세운 것과 같아요.<br>latte는 메뉴판에만 있고 아무도 안 시켰어요.", at("rise", 4)))
-W("x-menu", o, "두 목록을 비교할 때는 둘 다 집합으로 바꿔서 빼거나 겹쳐 봐요. 15의 메뉴판 딕셔너리 menu와 손님 주문 리스트 orders가 있어요. 주문 중에 메뉴판에 없는 것을 찾고 싶어요. set(menu)는 딕셔너리의 키만 모은 집합이에요. 15에서 sorted(menu)가 키만 줄 세웠던 것과 같아요. 주문을 집합으로 바꾸고 메뉴판 집합을 빼면 juice와 tea가 남아요. 교집합은 메뉴판에 있어서 팔 수 있는 주문이에요. latte는 메뉴판에만 있고 아무도 주문하지 않았어요." + REAL)
+o.append(p(f"position:absolute;left:96px;top:700px;width:1000px;font-size:30px;font-weight:700;line-height:1.5;color:{SUB}", "4강에서 sorted(menu)가 키만 줄 세운 것과 같아요.<br>latte는 메뉴판에만 있고 아무도 안 시켰어요.", at("rise", 4)))
+W("x-menu", o, "두 목록을 비교할 때는 둘 다 집합으로 바꿔서 빼거나 겹쳐 봐요. 4강의 메뉴판 딕셔너리 menu와 손님 주문 리스트 orders가 있어요. 주문 중에 메뉴판에 없는 것을 찾고 싶어요. set(menu)는 딕셔너리의 키만 모은 집합이에요. 4강에서 sorted(menu)가 키만 줄 세웠던 것과 같아요. 주문을 집합으로 바꾸고 메뉴판 집합을 빼면 juice와 tea가 남아요. 교집합은 메뉴판에 있어서 팔 수 있는 주문이에요. latte는 메뉴판에만 있고 아무도 주문하지 않았어요." + REAL)
 
 o = [sec("x-bill")] + head(EB5, "팔 수 있는 주문만 계산해요", K4)
 c = {"id": "c-b", "lines": ["total = 0", "for m in sorted(set(orders) & set(menu)):", "    qty = orders.count(m)", '    print(f"{m:<8}{qty}개 {menu[m] * qty:>7,}원")', "    total += menu[m] * qty", 'print(f"합계 {total:,}원")'], "n": 4,
@@ -864,15 +864,15 @@ CF[0] = 36
 CX, CY, CW = 96, 220, 1728
 o += cell(c, CX, CY, CW, sel=True)
 T = tx(CX, ['    print(f"{m:<8}{qty}개 {menu[m] * qty:>7,}원")'], 40)
-for k, (i, t) in enumerate([(1, "메뉴판에 있는 주문만 돌아요"), (2, "13의 count로 잔 수"), (3, "15처럼 키로 가격을 꺼내요")], 1):
+for k, (i, t) in enumerate([(1, "메뉴판에 있는 주문만 돌아요"), (2, "2강의 count로 잔 수"), (3, "4강처럼 키로 가격을 꺼내요")], 1):
     o.append(hl(CX, CY, CW, i, 1, "mark", k))
     o.append(tag(T - 20 if i == 1 else T, ly(CY, i), t, K4, k, 26))
 o.append(tag(CX + 105 + tw("합계 15,500원") + 80, oy(CY, 6, 2), "tea, juice는 & 에서 빠져서 menu[m]에서 KeyError가 안 나요", GR, 4, 28))
 # the total counts up when its tag comes in
 o = [x.replace("<p style=", "<p" + COUNT(4) + " style=", 1) if "15,500" in x and x.startswith("<p") else x for x in o]
 CF[0] = 30
-o.append(p(f"position:absolute;left:96px;top:900px;width:1728px;font-size:30px;font-weight:700;line-height:1.55;color:{SUB}", "15에서는 menu.get(name, 0)으로 없는 메뉴를 0원 처리했어요. 집합으로 먼저 거르면 그럴 일이 없어요.", at("rise", 5)))
-W("x-bill", o, "교집합으로 먼저 걸러 두면 for 안에서 없는 키를 만나지 않아요. 앞 장의 교집합으로 팔 수 있는 메뉴만 for로 돌아요. 메뉴마다 13의 count로 몇 잔인지 세고, 15처럼 menu[m]으로 가격을 꺼내 곱해요. tea와 juice는 교집합에서 이미 빠져서 menu[m]에서 KeyError가 나지 않아요. 15에서는 get(name, 0)으로 없는 메뉴를 0원 처리했는데, 집합으로 미리 거르는 방법도 있어요. 앞 장의 set(orders) - set(menu)를 찍으면 준비 중인 메뉴를 손님에게 알려 줄 수도 있어요. 칸 맞추기와 콤마는 13의 f-string이에요. 출력의 한글은 영어 두 칸 너비로 그렸어요." + REAL)
+o.append(p(f"position:absolute;left:96px;top:900px;width:1728px;font-size:30px;font-weight:700;line-height:1.55;color:{SUB}", "4강에서는 menu.get(name, 0)으로 없는 메뉴를 0원 처리했어요. 집합으로 먼저 거르면 그럴 일이 없어요.", at("rise", 5)))
+W("x-bill", o, "교집합으로 먼저 걸러 두면 for 안에서 없는 키를 만나지 않아요. 앞 장의 교집합으로 팔 수 있는 메뉴만 for로 돌아요. 메뉴마다 2강의 count로 몇 잔인지 세고, 4강처럼 menu[m]으로 가격을 꺼내 곱해요. tea와 juice는 교집합에서 이미 빠져서 menu[m]에서 KeyError가 나지 않아요. 4강에서는 get(name, 0)으로 없는 메뉴를 0원 처리했는데, 집합으로 미리 거르는 방법도 있어요. 앞 장의 set(orders) - set(menu)를 찍으면 준비 중인 메뉴를 손님에게 알려 줄 수도 있어요. 칸 맞추기와 콤마는 2강의 f-string이에요. 출력의 한글은 영어 두 칸 너비로 그렸어요." + REAL)
 
 # ---------- summary ----------
 o = [f'<section id="cheatsheet" data-transition="fade" style="background:{BG};color:{INK};font-family:{SANS};font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">',
@@ -884,15 +884,15 @@ for i, (k, d, c_) in enumerate(cheat):
     o.append(f'<div style="position:absolute;left:{x}px;top:{y}px;width:844px;height:130px;display:flex;flex-direction:row;align-items:center;gap:24px;border-bottom:2px solid {LINE}">'
              + p(f"width:470px;flex:none;font-family:{MONO};font-size:34px;font-weight:700;color:{c_};white-space:pre", e(k)) + p(f"font-size:32px;font-weight:700;color:{INK}", e(d)) + '</div>')
 o.append(p(f"position:absolute;left:96px;top:800px;width:1728px;font-size:34px;font-weight:700;line-height:1.6;color:{INK}", "집합은 같은 값을 하나만 담는 주머니예요. 순서와 번호가 없어서 화면에 찍을 땐 sorted()를 써요."))
-o.append(p(f"position:absolute;left:96px;top:880px;width:1728px;font-size:30px;line-height:1.6;color:{SUB}", "17에서 if를 배우면 이번 챕터의 '참고' 코드를 직접 쳐 봐요."))
-W("cheatsheet", o, "이번 챕터에서 쓴 코드를 한 장에 모았어요. 집합은 중복이 없고 순서가 없는 주머니라는 것을 기억해요. 노트북에 이 장의 내용을 마크다운 셀로 정리해 두면 복습할 때 같이 봐요. 17에서 if를 배우면 참고 칸의 긴 코드를 직접 쳐 보고, in과 함께 메뉴판에 있는 주문만 계산하는 코드도 다른 방법으로 만들어요.", ("summary", "정리"))
+o.append(p(f"position:absolute;left:96px;top:880px;width:1728px;font-size:30px;line-height:1.6;color:{SUB}", "6강에서 if를 배우면 이번 챕터의 '참고' 코드를 직접 쳐 봐요."))
+W("cheatsheet", o, "이번 챕터에서 쓴 코드를 한 장에 모았어요. 집합은 중복이 없고 순서가 없는 주머니라는 것을 기억해요. 노트북에 이 장의 내용을 마크다운 셀로 정리해 두면 복습할 때 같이 봐요. 6강에서 if를 배우면 참고 칸의 긴 코드를 직접 쳐 보고, in과 함께 메뉴판에 있는 주문만 계산하는 코드도 다른 방법으로 만들어요.", ("summary", "정리"))
 
 # ---------- toc: number, title, pages ----------
 page = {sid: i + 1 for i, sid in enumerate(ORDER)}
 parts = [(K1, "집합이 뭔가요", "s-why", "s-hash"), (K2, "바꾸고 확인하기", "s-add", "s-for"), (K3, "집합 연산", "s-venn", "s-long2"),
          (K5, "비교와 오류", "x-choose", "trouble"), (K4, "실습", "x-kinds", "x-bill")]
 TOC_NOTE = "다섯 파트로 나눴어요. 1파트는 집합이 무엇인지 그림으로 잡고, 2파트는 값을 넣고 빼고 확인해요. 3파트는 원 두 개로 집합 연산을 봐요. 4파트에서 네 그릇을 비교하고 자주 나는 오류를 모아 보고, 5파트는 앞에서 배운 것을 섞어 실제 주문과 명단을 정리해요. 파트마다 새 커널에서 위에서부터 차례로 실행해요."
-DECK_TITLE = "파이썬 기초 5 (집합)"
+DECK_TITLE = "집합"
 t = [f'<section id="toc" data-transition="fade" style="background:{BG};color:{INK};font-family:{SANS};font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">',
      f'<h2 style="position:absolute;left:96px;top:72px;font-size:64px;font-weight:700;line-height:1.15;color:{INK}">오늘의 순서</h2>']
 for i, (c_, h, a, b) in enumerate(parts, 1):

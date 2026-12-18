@@ -29,8 +29,8 @@ for k, (call, slots, extra, res, col, od) in enumerate(ROWS):
     o.append(p(f"position:absolute;left:{XS + 4 * (SW + 20) + 80}px;top:{y + 16}px;font-family:{MONO};font-size:32px;font-weight:700;color:{col}", "→ " + res, rise(od)))
 o.append(tag(1430, 610 + 104 + 38, "c가 비어서 undefined를 더했어요", RED, 2, 26))
 o.append(tag(1430, 610 + 208 + 38, "넷째 값은 받을 칸이 없어 버려졌어요", RED, 3, 26))
-o.append(caption("69에서 본 대로 모자라면 undefined, 남으면 버려져요.", 940, 4))
-W("why-rest", o, "잔 값을 모두 더하는 total 함수를 만들었어요. 매개변수를 a, b, c 세 개로 만들어서 세 잔일 때는 맞아요. 두 잔이면 c가 비어서 undefined를 더하니 NaN이 나와요. 네 잔이면 넷째 값 4800은 받을 칸이 없어서 버려지고, 15000이라고 틀린 합계가 나와요. 69에서 인자가 모자라면 undefined, 남으면 버려진다고 배운 그대로예요. 손님마다 잔 수가 다른데 매개변수 수를 미리 정할 수가 없어요." + REAL + PRET, ("p2", "나머지 매개변수"))
+o.append(caption("4강에서 본 대로 모자라면 undefined, 남으면 버려져요.", 940, 4))
+W("why-rest", o, "잔 값을 모두 더하는 total 함수를 만들었어요. 매개변수를 a, b, c 세 개로 만들어서 세 잔일 때는 맞아요. 두 잔이면 c가 비어서 undefined를 더하니 NaN이 나와요. 네 잔이면 넷째 값 4800은 받을 칸이 없어서 버려지고, 15000이라고 틀린 합계가 나와요. 4강에서 인자가 모자라면 undefined, 남으면 버려진다고 배운 그대로예요. 손님마다 잔 수가 다른데 매개변수 수를 미리 정할 수가 없어요." + REAL + PRET, ("p2", "나머지 매개변수"))
 
 # ---- rest1
 o = [sec("rest1")] + head(P2, "매개변수 앞에 ...를 붙이면 들어온 값을 모두 배열로 모아요")
@@ -50,9 +50,9 @@ for j, v in enumerate(["4500", "5000", "5500", "4800"]):
 o.append(p(f"position:absolute;left:96px;top:{YA + 20}px;font-family:{MONO};font-size:28px;font-weight:700;color:{REST}", "prices", fade(3)))
 o.append(cells(260, YA + 10, ["4500", "5000", "5500", "4800"], w=AW, h=76, fs=26, color=REST, idxfs=22, attrs=[fly(3, f"ra{j}") for j in range(4)]))
 o.append(tag(260 + 4 * AW + 30, YA + 48, "몇 개가 와도 배열 하나에 담겨요", REST, 3, 28))
-o.append(tag(96, YA + 150, "배열이니까 71의 reduce로 더해요. 하나도 안 오면 빈 배열 [ ]이에요", INK, 4, 28, lead=False))
+o.append(tag(96, YA + 150, "배열이니까 6강의 reduce로 더해요. 하나도 안 오면 빈 배열 [ ]이에요", INK, 4, 28, lead=False))
 o.append(why("매개변수를 a, b, c로 정해 두면 잔 수가 바뀔 때마다 함수를 고쳐야 해요.", 6, REST))
-W("rest1", o, "매개변수 이름 앞에 점 세 개를 붙이면, 함수를 부를 때 들어온 인자를 모두 배열 하나에 모아 줘요. 이걸 나머지 매개변수라고 불러요. total(4500, 5000)이면 prices는 두 칸, 네 개를 넘기면 네 칸 배열이에요. 아무것도 안 넘기면 빈 배열이에요. prices가 진짜 배열이라서 71에서 배운 reduce로 바로 합계를 구해요. 이제 잔 수가 달라져도 함수를 고칠 필요가 없어요." + REAL + PRET)
+W("rest1", o, "매개변수 이름 앞에 점 세 개를 붙이면, 함수를 부를 때 들어온 인자를 모두 배열 하나에 모아 줘요. 이걸 나머지 매개변수라고 불러요. total(4500, 5000)이면 prices는 두 칸, 네 개를 넘기면 네 칸 배열이에요. 아무것도 안 넘기면 빈 배열이에요. prices가 진짜 배열이라서 6강에서 배운 reduce로 바로 합계를 구해요. 이제 잔 수가 달라져도 함수를 고칠 필요가 없어요." + REAL + PRET)
 
 # ---- rest2
 o = [sec("rest2")] + head(P2, "앞 매개변수부터 채우고, 남은 값만 ...menus에 모여요")
@@ -111,6 +111,6 @@ for k, (lab, code, col, od, gather) in enumerate([("함수를 만들 때 (매개
         o.append(p(f"position:absolute;left:{x0}px;top:{YP + 220}px;font-size:28px;font-weight:900;color:{col}", "펼쳐요", fade(od)))
 o.append(tag(1300, YP + 40, "펼치지 않고 배열을 넘기면", RED, 3, 28, lead=False))
 o.append(tag(1300, YP + 90, "prices = [ [4500, 5000, 5500] ]", RED, 3, 26, lead=False, mono=True))
-o.append(tag(1300, YP + 140, "0 + 배열이 글자로 붙어요 (67)", RED, 3, 26, lead=False))
-o.append(caption("71의 const [h, ...rest] = xs도 남은 칸을 모으는 쪽이에요.", 940, 4))
-W("restspread", o, "점 세 개는 자리에 따라 하는 일이 반대예요. 함수를 만드는 괄호, 즉 매개변수 자리에서는 흩어진 값을 배열로 모아요. 함수를 부르는 괄호, 즉 값 자리에서는 배열을 값 하나하나로 펼쳐요. 그래서 cart 배열을 total에 넘길 때는 total(...cart)로 펼쳐야 세 값이 따로 들어가 15000이 나와요. 펼치지 않으면 prices에 배열이 통째로 한 칸 들어가요. reduce가 0에 배열을 더하면서 67에서 본 것처럼 글자로 이어 붙여 0과 4500,5000,5500이 붙은 이상한 값이 나와요. 71의 구조 분해에서 ...rest로 남은 칸을 모은 것도 모으는 쪽이에요." + REAL + PRET)
+o.append(tag(1300, YP + 140, "0 + 배열이 글자로 붙어요 (2강)", RED, 3, 26, lead=False))
+o.append(caption("6강의 const [h, ...rest] = xs도 남은 칸을 모으는 쪽이에요.", 940, 4))
+W("restspread", o, "점 세 개는 자리에 따라 하는 일이 반대예요. 함수를 만드는 괄호, 즉 매개변수 자리에서는 흩어진 값을 배열로 모아요. 함수를 부르는 괄호, 즉 값 자리에서는 배열을 값 하나하나로 펼쳐요. 그래서 cart 배열을 total에 넘길 때는 total(...cart)로 펼쳐야 세 값이 따로 들어가 15000이 나와요. 펼치지 않으면 prices에 배열이 통째로 한 칸 들어가요. reduce가 0에 배열을 더하면서 2강에서 본 것처럼 글자로 이어 붙여 0과 4500,5000,5500이 붙은 이상한 값이 나와요. 6강의 구조 분해에서 ...rest로 남은 칸을 모은 것도 모으는 쪽이에요." + REAL + PRET)

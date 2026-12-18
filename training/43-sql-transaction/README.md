@@ -1,12 +1,12 @@
-# 43 · SQL 8 (트랜잭션)
+# SQL 8강 · 트랜잭션
 
-> 문장 여러 개를 `BEGIN`으로 묶고, 마음에 들면 `COMMIT`으로 확정하고, 실수했으면 `ROLLBACK`으로 한꺼번에 되돌려요. 36에서 본 `WHERE` 빠진 `UPDATE` 사고를 이제는 되돌릴 수 있어요. 예제는 38부터 쓰는 스포츠 센터 수업 데이터예요.
+> 문장 여러 개를 `BEGIN`으로 묶고, 마음에 들면 `COMMIT`으로 확정하고, 실수했으면 `ROLLBACK`으로 한꺼번에 되돌려요. 1강에서 본 `WHERE` 빠진 `UPDATE` 사고를 이제는 되돌릴 수 있어요. 예제는 3강부터 쓰는 스포츠 센터 수업 데이터예요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/43-sql-transaction/sql-transaction-slides.html) · [PDF 받기](https://axroadmap.com/decks/43-sql-transaction/sql-transaction-slides.pdf) | [42 · SQL 7 (다른 표를 보고 넣고, 고치고, 지우기)](../42-sql-insert-select) | [44 · 파이썬에서 PostgreSQL 쓰기 (psycopg)](../44-python-postgres) |
+| [브라우저로 열기](https://axroadmap.com/decks/43-sql-transaction/sql-transaction-slides.html) · [PDF 받기](https://axroadmap.com/decks/43-sql-transaction/sql-transaction-slides.pdf) | [SQL 7강 · 다른 테이블 기준으로 추가·수정·삭제](../42-sql-insert-select) | [SQL 9강 · 파이썬에서 PostgreSQL 사용하기](../44-python-postgres) |
 
 <!-- /curriculum:top -->
 
@@ -21,14 +21,14 @@
 
 ## 시작하기 전에
 
-| 할 일 | 챕터 |
+| 할 일 | 강의 |
 | --- | :---: |
-| 컨테이너 `my-pg`, 데이터베이스 `shop_demo`, `docker exec -i ... < 파일` | 35 |
-| `UPDATE`, `DELETE`, `RETURNING`, `WHERE`를 뺀 `UPDATE` 사고 | 36 |
-| 기본 키 오류(`duplicate key`), 외래 키, `TRUNCATE` | 37 |
-| `AND`와 `OR`의 차이 | 38 |
+| 컨테이너 `my-pg`, 데이터베이스 `shop_demo`, `docker exec -i ... < 파일` | Docker와 데이터베이스 7강 |
+| `UPDATE`, `DELETE`, `RETURNING`, `WHERE`를 뺀 `UPDATE` 사고 | 1강 |
+| 기본 키 오류(`duplicate key`), 외래 키, `TRUNCATE` | 2강 |
+| `AND`와 `OR`의 차이 | 3강 |
 
-스포츠 센터 데이터 [sports.sql](./sports.sql)을 받아 터미널에서 그 폴더로 옮긴 뒤 `shop_demo`에 넣어요. 38과 같은 파일이에요. 표 다섯 개를 지우고 새로 만들어서, 앞 챕터에서 바꾼 값도 처음으로 돌아가요.
+스포츠 센터 데이터 [sports.sql](./sports.sql)을 받아 터미널에서 그 폴더로 옮긴 뒤 `shop_demo`에 넣어요. 3강과 같은 파일이에요. 표 다섯 개를 지우고 새로 만들어서, 앞 챕터에서 바꾼 값도 처음으로 돌아가요.
 
 ```bash
 docker exec -i my-pg psql -U postgres -d shop_demo < sports.sql
@@ -252,6 +252,6 @@ node ../tools/export.js slides sql-transaction-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 42 · SQL 7 (다른 표를 보고 넣고, 고치고, 지우기)](../42-sql-insert-select) · [커리큘럼](../README.md) · [다음: 44 · 파이썬에서 PostgreSQL 쓰기 (psycopg) →](../44-python-postgres)
+[← 이전: SQL 7강 · 다른 테이블 기준으로 추가·수정·삭제](../42-sql-insert-select) · [커리큘럼](../README.md) · [다음: SQL 9강 · 파이썬에서 PostgreSQL 사용하기 →](../44-python-postgres)
 
 <!-- /curriculum:nav -->

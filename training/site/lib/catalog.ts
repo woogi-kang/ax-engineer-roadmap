@@ -61,9 +61,9 @@ export function matchesChapter(c: Chapter, subject: Subject, query: string) {
   const tools = chapterLogos(c.no, c.track, c.dir);
   if (!inSubject(c, tools, subject)) return false;
   if (!query) return true;
-  if (/^\d+\s*강?$/.test(query)) return Number(c.no) === parseInt(query, 10);
+  if (/^\d+\s*강?$/.test(query)) return c.seq === parseInt(query, 10);
   return contains(query, [
-    c.no + "강", c.title, c.deckTitle, c.short, c.keyword, c.track, c.stageTitle, c.groupTitle, c.goal, c.shortGoal, c.commands,
+    c.label, c.title, c.deckTitle, c.short, c.keyword, c.track, c.stageTitle, c.groupTitle, c.goal, c.shortGoal, c.commands,
     ...subjects.filter((s) => s.key !== "all" && s.key !== "html" && inSubject(c, tools, s.key)).map((s) => s.name),
     ...tools.flatMap((key) => [LOGOS[key].title, aliases[key]]),
     c.trackKey === "py" ? "python" : "",

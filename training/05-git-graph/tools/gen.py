@@ -305,8 +305,8 @@ def fade_all(parts, order, kind="fade"):
 # 1. cover
 # =====================================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:#1D2330;color:#F6F5F1;font-family:{SANS};padding:128px;display:flex;flex-direction:column;justify-content:center;gap:36px;word-break:keep-all">',
-       '<p style="font-size:28px;font-weight:700;color:#8FB3FF">풀스택 AI/AX 엔지니어 · 05</p>',
-       f'<h1{SLAM(1)} style="font-size:104px;font-weight:900;line-height:1.1;color:#F6F5F1">Git Graph로<br>기록 보기</h1>',
+       '<p style="font-size:28px;font-weight:700;color:#8FB3FF">풀스택 AI/AX 엔지니어 · 터미널과 Git 5강</p>',
+       f'<h1{SLAM(1)} style="font-size:104px;font-weight:900;line-height:1.1;color:#F6F5F1">커밋 기록<br>한눈에 보기</h1>',
        '<p style="font-size:40px;line-height:1.45;color:#BFC6D4">터미널에서 친 결과를<br>VS Code에서 그림으로 확인해요</p>']
 g, _ = gg(ST["sc10"], L=930, T=250, W=1200, s=1.3, cols=(), pre="cv-", pad_top=10, win_h=900)
 cov += g
@@ -320,7 +320,7 @@ PARTS = [("들어가기", "터미널 기록과 Git Graph가 어떻게 다른지"
          ("2. 화면 읽기", "칸, 점, 굵은 이름표, origin/main", "7–10"),
          ("3. 명령 치고 확인하기", "commit부터 merge까지 열 번, 커밋 상세 보기", "11–21"),
          ("4. 막힐 때와 실제 상황", "메뉴 대신 터미널, 안 보일 때, 그림 보고 명령 고르기", "22–26")]
-t = [sec("toc")] + head("05 · Git Graph", "오늘의 순서", BL)
+t = [sec("toc")] + head("5강 · 커밋 기록 한눈에 보기", "오늘의 순서", BL)
 y0, RH = 236, 152
 for i, (h_, s_, pg) in enumerate(PARTS):
     y = y0 + i * RH
@@ -329,7 +329,7 @@ for i, (h_, s_, pg) in enumerate(PARTS):
              + p(f"flex:1;font-size:32px;color:{SUB}", s_)
              + p(f"width:160px;flex:none;font-size:30px;text-align:right;color:{MUTE}", pg + "쪽") + '</div>')
 t.append(f'<div style="position:absolute;left:96px;top:{y0 + 5 * RH}px;width:1728px;height:2px;background:{HAIR}"></div>')
-W("toc", t, "3부가 오늘의 중심이에요. 02, 03에서 배운 명령을 하나씩 치고 Git Graph에서 무엇이 바뀌는지 봐요. 4부 끝에서는 그림만 보고 다음에 칠 명령을 골라 봐요.")
+W("toc", t, "3부가 오늘의 중심이에요. 2강, 3강에서 배운 명령을 하나씩 치고 Git Graph에서 무엇이 바뀌는지 봐요. 4부 끝에서는 그림만 보고 다음에 칠 명령을 골라 봐요.")
 
 # =====================================================================================
 # 3. why: the log hides the fork
@@ -529,7 +529,7 @@ ov.append(spot_off(4))
 W("overview", ov, "표 한 줄이 커밋 하나이고, git log --oneline처럼 맨 위가 가장 최근이에요. 어두운 테마 화면이지만 밝은 테마여도 배치는 같아요. 작성자 칸의 lee는 팀원이 GitHub에 올린 커밋이에요. 맨 위 줄의 Repo는 저장소 이름, Branches: Show All은 모든 브랜치를 보여 준다는 뜻이라 그대로 두면 돼요. 오른쪽 위 아이콘 중에서는 새로고침만 써요.")
 
 # dots: 03 drawing as a small satellite, Git Graph as hero, the dots fly over
-dt = [sec("dots")] + head("화면 읽기", "03의 그림을 세우면 Git Graph가 돼요", BL)
+dt = [sec("dots")] + head("화면 읽기", "3강의 그림을 세우면 Git Graph가 돼요", BL)
 DY = 560
 for i in range(3):
     x = 196 + i * 200
@@ -539,7 +539,7 @@ for i, k in enumerate(["A", "B", "L"]):
     x = 196 + i * 200
     dt.append(f'<div id="o3-{k}" style="position:absolute;left:{x-24}px;top:{DY-24}px;width:48px;height:48px;border-radius:50%;background:{BL}"></div>')
     dt.append(p(f"position:absolute;left:{x-90}px;top:{DY+40}px;width:180px;font-family:{MONO};font-size:26px;font-weight:700;text-align:center;color:{INK}", h7(k)))
-dt.append(label(96, 380, 700, "03 슬라이드", size=30, color=MUTE))
+dt.append(label(96, 380, 700, "3강 슬라이드", size=30, color=MUTE))
 dt.append(label(96, DY + 130, 700, "왼쪽에서 오른쪽으로 쌓여요", size=30, color=SUB, weight=400))
 dt.append(arrow(None, 146, DY + 210, 640, DY + 210, "#B6BCC8"))
 g, geo = gg(ST["sc5"], L=820, T=300, W=1004, s=1.45, tab=False, hdr=True, cols=("commit",), pre="dg-", win_h=900, pad_top=10,
@@ -551,7 +551,7 @@ dt.append(arrow(2, gx0, ys[-1] + 150, gx0, ys[-1] + 60, "#8C95A6"))
 dt.append(label(gx0 + 40, ys[-1] + 96, 640, "Git Graph는 아래에서 위로 쌓여요", 2, size=30, color=VS["txt"], extra=DELAY(250)))
 dt.append(label(96, 900, 760, "커밋 번호는 8자리로 나와요.<br>터미널의 7자리와 앞부분이 같아요.", 3, size=30, color=INK, weight=400))
 dt.append(pulse(3, "dg-commit-A"))
-W("dots", dt, "03에서는 시간이 왼쪽에서 오른쪽으로 흐르게 그렸어요. Git Graph는 git log처럼 새 커밋을 위에 올려요. 03 그림을 세웠다고 생각하면 돼요. 선은 커밋이 어느 커밋 다음에 만들어졌는지 이어 줘요. e12ffc2와 e12ffc2e처럼 Git Graph 쪽이 한 글자 더 길어요.")
+W("dots", dt, "3강에서는 시간이 왼쪽에서 오른쪽으로 흐르게 그렸어요. Git Graph는 git log처럼 새 커밋을 위에 올려요. 3강 그림을 세웠다고 생각하면 돼요. 선은 커밋이 어느 커밋 다음에 만들어졌는지 이어 줘요. e12ffc2와 e12ffc2e처럼 Git Graph 쪽이 한 글자 더 길어요.")
 
 # labels: close-up on one row, three leader notes above it
 lb = [sec("labels")] + head("화면 읽기", "굵은 이름표가 지금 있는 브랜치예요", BL)
@@ -597,7 +597,7 @@ og.append('<svg viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;wi
           f'<path id="og-road" d="M{GX+30},{GY+127} C{GX-60},{GY-60} 1100,{GY-60} 1010,{GY+40}" fill="none" stroke="none"/></svg>')
 og.append(f'<div{PATH(2, "og-road", 1300)} style="position:absolute;left:{1010-15}px;top:{GY+40-15}px;width:30px;height:30px;border-radius:50%;background:{LANE_C[0]};box-shadow:0 0 0 4px #1F1F1F"></div>')
 og.append(label(96, GY + 620, 1728, f'<span style="font-family:{MONO};color:{PUR}">git fetch origin</span>을 쳐야 내 컴퓨터로 받아지고 그림에 나타나요.', 2, size=32, color=SUB, weight=400))
-W("origin", og, "이름표가 main | origin 하나로 붙어 있어도 GitHub과 같다는 보장은 없어요. origin/main은 마지막으로 push하거나 fetch했을 때의 GitHub main 위치예요. 그 뒤에 팀원이 올린 커밋은 git fetch origin을 쳐야 내 컴퓨터로 받아지고 Git Graph에 나타나요. 02에서 git log --oneline과 git log --oneline origin/main을 따로 쳐서 비교했던 걸 Git Graph는 한 화면에 보여 줘요.")
+W("origin", og, "이름표가 main | origin 하나로 붙어 있어도 GitHub과 같다는 보장은 없어요. origin/main은 마지막으로 push하거나 fetch했을 때의 GitHub main 위치예요. 그 뒤에 팀원이 올린 커밋은 git fetch origin을 쳐야 내 컴퓨터로 받아지고 Git Graph에 나타나요. 2강에서 git log --oneline과 git log --oneline origin/main을 따로 쳐서 비교했던 걸 Git Graph는 한 화면에 보여 줘요.")
 
 # =====================================================================================
 # part 3: scenes. Same window geometry on every scene so magic move slides rows up.
@@ -678,19 +678,19 @@ scene("sc6", "실습 6 · git checkout -b feature/login", "같은 점에 이름�
       [("ringid", 1, "ref-L-0", OR)], color=OR)
 scene("sc7", "실습 7 · 브랜치에서 git commit", "feature/login만 위로 올라가요", "sc7",
       [("$", 'echo "비밀번호 찾기" >> login.md'), ("$", "git add login.md"), ("$", 'git commit -m "feat: 비밀번호 찾기 추가"'), ("o", f"[feature/login {h7('C')}] feat: 비밀번호 찾기 추가"), ("o", " 1 file changed, 1 insertion(+)")],
-      "feature/login에서 커밋하면 feature/login 이름표만 새 커밋으로 올라가요. main | origin은 b9f30e50에 남아요. main 쪽에 새 커밋이 없어서 아직 선은 한 줄로 보여요. 03의 fast-forward 장면과 같은 모양이에요.",
+      "feature/login에서 커밋하면 feature/login 이름표만 새 커밋으로 올라가요. main | origin은 b9f30e50에 남아요. main 쪽에 새 커밋이 없어서 아직 선은 한 줄로 보여요. 3강의 fast-forward 장면과 같은 모양이에요.",
       [("rows", 1, (0, 1)), ("off", 2)], color=OR)
 g8 = gg(ST["sc8"], L=SC_L, T=SC_T, W=SC_W, s=SC_S)[1]
 ys8 = g8["ys"]
 scene("sc8", "실습 8 · main으로 돌아가 git commit", "길이 둘로 갈라져요", "sc8",
       [("$", "git checkout main"), ("o", "Switched to branch 'main'"), ("$", 'echo "실행 방법은 준비 중이에요" >> README.md'), ("$", "git add README.md"), ("$", 'git commit -m "docs: README에 실행 방법 추가"'), ("o", f"[main {h7('D')}] docs: README에 실행 방법 추가")],
-      "main으로 돌아와 README.md를 고쳐 커밋했어요. 이제 두 브랜치가 b9f30e50에서 서로 다른 커밋을 가졌어요. Git Graph는 feature/login 쪽을 오른쪽 분홍 선으로 따로 그려요. 03에서 그린 갈라진 길 그림과 같아요. 굵은 글씨와 빈 점이 다시 main으로 왔어요.",
+      "main으로 돌아와 README.md를 고쳐 커밋했어요. 이제 두 브랜치가 b9f30e50에서 서로 다른 커밋을 가졌어요. Git Graph는 feature/login 쪽을 오른쪽 분홍 선으로 따로 그려요. 3강에서 그린 갈라진 길 그림과 같아요. 굵은 글씨와 빈 점이 다시 main으로 왔어요.",
       [("ring", 1, (g8["gx"](0) - 20, ys8[0] - 16, g8["gx"](1) - g8["gx"](0) + 40, ys8[2] - ys8[0] + 32), OR)], color=OR)
 g9 = gg(ST["sc9"], L=SC_L, T=SC_T, W=SC_W, s=SC_S)[1]
 ys9 = g9["ys"]
 scene("sc9", "실습 9 · git merge feature/login", "두 선이 merge 커밋에서 만나요", "sc9",
       [("$", "git merge feature/login"), ("#", "# vim이 열리면 Esc, :wq, Enter"), ("o", "Merge made by the 'ort' strategy."), ("o", " login.md | 1 +"), ("o", " 1 file changed, 1 insertion(+)")],
-      "main에서 git merge feature/login을 치면 merge 커밋 5991c366이 생겨요. 이 점에서 아래로 선이 두 개 나가요. 하나는 main의 ad50d357, 하나는 feature/login의 dd7f15af예요. 03처럼 merge 메시지를 쓰는 vim이 열리면 Esc를 누른 뒤 :wq와 Enter를 쳐요.",
+      "main에서 git merge feature/login을 치면 merge 커밋 5991c366이 생겨요. 이 점에서 아래로 선이 두 개 나가요. 하나는 main의 ad50d357, 하나는 feature/login의 dd7f15af예요. 3강처럼 merge 메시지를 쓰는 vim이 열리면 Esc를 누른 뒤 :wq와 Enter를 쳐요.",
       [("zoom", 1, (0, 2, 900)), ("zoomoff", 2), ("ring", 2, (g9["gx"](0) - 22, ys9[0] - 22, g9["gx"](1) - g9["gx"](0) + 44, ys9[2] - ys9[0] + 34), BL)], color=BL)
 scene("sc10", "실습 10 · 다시 git push origin main", "main | origin이 맨 위에 같이 있어요", "sc10",
       [("$", "git push origin main"), ("o", "To https://github.com/kim/hello-git.git"), ("o", f"   {h7('L')}..{h7('M')}  main -> main")],
@@ -714,7 +714,7 @@ dl.append(f'<div{bi("rise", 2)} style="position:absolute;left:250px;top:{cy+6}px
           + f'<div id="dl-file" style="display:flex;flex-direction:row;gap:10px;align-items:center;padding:4px 10px">'
           + p(f"font-size:24px;color:#E2C08D", "login.md") + p(f"font-size:24px;color:{VS['txt']}", '(<span style="color:#7FD18B">+1</span>|<span style="color:#F28B82">-0</span>)') + '</div></div></div>')
 dl.append(cursor(3, target="dl-file"))
-dl.append(label(1386, cy + 158, 400, "누르면 04에서 본<br>diff 화면이 열려요", 3, size=26, color="#E2C08D", weight=400, extra=DELAY(700)))
+dl.append(label(1386, cy + 158, 400, "누르면 4강에서 본<br>diff 화면이 열려요", 3, size=26, color="#E2C08D", weight=400, extra=DELAY(700)))
 W("detail", dl, "커밋 줄 아무 데나 한 번 누르면 아래에 상세 정보가 펼쳐져요. 왼쪽은 커밋 번호 전체, 부모 커밋, 만든 사람, 날짜, 메시지예요. 오른쪽은 이 커밋에서 바뀐 파일과 더한 줄, 지운 줄 수예요. 파일 이름을 누르면 왼쪽에 예전, 오른쪽에 바뀐 내용이 나란히 보여요. 터미널의 git show와 같은 내용이에요. 다시 누르면 닫혀요. Committer 줄과 시간대 이름은 화면 폭 때문에 그 부분은 빼고 옮겼어요.")
 
 # =====================================================================================
@@ -793,7 +793,7 @@ c2.append(ring(3, geo["gx"](1) - 30, ys[2] - 30, 60, 60, OR))
 gx1 = geo["gx"](1)
 c2.append(leader(3, [(gx1, ys[-1] + 90), (gx1, ys[2] + 36)], OR))
 c2.append(label(gx1 - 30, ys[-1] + 100, 900, "점과 선은 그대로 남아요.<br>main의 기록에 이미 들어가 있어서예요.", 3, size=32, color=VS["txt"], extra=DELAY(250)))
-W("case2", c2, "merge하고 push까지 끝났으면 feature/login 이름표는 더 쓸 일이 없어요. 03에서 배운 git branch -d feature/login으로 지워요. Git Graph에서 이름표만 사라지고 분홍 점과 선은 그대로 있어요. 커밋은 merge 커밋을 통해 main의 기록에 들어가 있기 때문이에요. 이름표는 커밋을 가리키는 표시일 뿐이라는 걸 다시 확인할 수 있어요.")
+W("case2", c2, "merge하고 push까지 끝났으면 feature/login 이름표는 더 쓸 일이 없어요. 3강에서 배운 git branch -d feature/login으로 지워요. Git Graph에서 이름표만 사라지고 분홍 점과 선은 그대로 있어요. 커밋은 merge 커밋을 통해 main의 기록에 들어가 있기 때문이에요. 이름표는 커밋을 가리키는 표시일 뿐이라는 걸 다시 확인할 수 있어요.")
 
 # summary: when to look where
 sm = [sec("summary")] + head("정리", "명령을 칠 때마다 Git Graph에서 한 곳씩 봐요", BL)
@@ -812,6 +812,6 @@ for i, (a, b, c) in enumerate(ROWS):
               + p(f"width:540px;flex:none;font-size:32px;font-weight:700;color:{INK}", a) + p(f"width:660px;flex:none;font-size:30px;color:{SUB}", b)
               + p(f"flex:1;font-family:{MONO};font-size:28px;font-weight:700;color:{INK}", c) + '</div>')
 sm.append(f'<div style="position:absolute;left:96px;top:{SY + 50 + 6 * SH}px;width:1728px;height:2px;background:{HAIR}"></div>')
-sm.append(label(96, 940, 1728, "다음 06에서는 kim, lee, park이 팀 레포에서 같이 작업해요. 서로 올린 커밋을 Git Graph로 확인하면서 충돌을 풀어요.", size=30, color=SUB, weight=400))
-W("summary", sm, "수업 끝에 이 장을 띄워 두고 학생에게 commit, push, checkout, merge 뒤에 Git Graph에서 무엇이 바뀌는지 말로 설명해 보게 하세요. 06에서는 세 사람이 같은 레포에 push하니까 origin/main이 자주 움직여요. 그때 이 표의 세 번째 줄이 가장 많이 쓰여요.")
+sm.append(label(96, 940, 1728, "다음 6강에서는 kim, lee, park이 팀 레포에서 같이 작업해요. 서로 올린 커밋을 Git Graph로 확인하면서 충돌을 풀어요.", size=30, color=SUB, weight=400))
+W("summary", sm, "수업 끝에 이 장을 띄워 두고 학생에게 commit, push, checkout, merge 뒤에 Git Graph에서 무엇이 바뀌는지 말로 설명해 보게 하세요. 6강에서는 세 사람이 같은 레포에 push하니까 origin/main이 자주 움직여요. 그때 이 표의 세 번째 줄이 가장 많이 쓰여요.")
 print("ok")

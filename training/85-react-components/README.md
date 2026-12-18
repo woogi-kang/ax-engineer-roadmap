@@ -1,12 +1,12 @@
-# 85 · React 6: 컴포넌트 만들고 나누기
+# React 6강 · 컴포넌트 만들기
 
-> 84에서 Tailwind로 꾸민 메뉴판은 제목과 카드 세 장이 `App.tsx` 한 파일에 다 들어 있어요. 카드마다 담기 버튼을 붙이면 같은 코드가 세 번 생기고, 버튼 모양을 바꾸다 한 곳을 빠뜨리기 쉬워요. 이번에는 화면을 이름 붙은 조각(컴포넌트)으로 나눠 `components` 폴더의 파일에 담고, `export default`로 내보내 `import`로 다시 모아요. 실습은 81에서 만든 `~/my-cafe` 프로젝트를 이어서 고쳐요.
+> 5강에서 Tailwind로 꾸민 메뉴판은 제목과 카드 세 장이 `App.tsx` 한 파일에 다 들어 있어요. 카드마다 담기 버튼을 붙이면 같은 코드가 세 번 생기고, 버튼 모양을 바꾸다 한 곳을 빠뜨리기 쉬워요. 이번에는 화면을 이름 붙은 조각(컴포넌트)으로 나눠 `components` 폴더의 파일에 담고, `export default`로 내보내 `import`로 다시 모아요. 실습은 2강에서 만든 `~/my-cafe` 프로젝트를 이어서 고쳐요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/85-react-components/react-components-slides.html) · [PDF 받기](https://axroadmap.com/decks/85-react-components/react-components-slides.pdf) | [84 · React 5: Tailwind CSS로 꾸미기](../84-tailwind-css) | [86 · React 7: props로 값 넘기기](../86-react-props) |
+| [브라우저로 열기](https://axroadmap.com/decks/85-react-components/react-components-slides.html) · [PDF 받기](https://axroadmap.com/decks/85-react-components/react-components-slides.pdf) | [React 5강 · Tailwind CSS로 스타일링](../84-tailwind-css) | [React 7강 · props로 데이터 전달하기](../86-react-props) |
 
 <!-- /curriculum:top -->
 
@@ -23,10 +23,10 @@
 
 ## 시작하기 전에
 
-- 81에서 만든 `~/my-cafe`(Vite, React, TypeScript)와 84의 Tailwind 설정을 그대로 써요. VS Code에서 `my-cafe` 폴더를 열고 터미널에서 `npm run dev`를 켜 둔 채 `http://localhost:5173`을 브라우저로 봐요.
-- 84의 마지막 `App.tsx`(제목과 메뉴 카드 세 장)에서 출발해요. 이 챕터는 머리말에 영업시간 한 줄과 아래 가게 정보(꼬리말)를 더해요.
+- 2강에서 만든 `~/my-cafe`(Vite, React, TypeScript)와 5강의 Tailwind 설정을 그대로 써요. VS Code에서 `my-cafe` 폴더를 열고 터미널에서 `npm run dev`를 켜 둔 채 `http://localhost:5173`을 브라우저로 봐요.
+- 5강의 마지막 `App.tsx`(제목과 메뉴 카드 세 장)에서 출발해요. 이 챕터는 머리말에 영업시간 한 줄과 아래 가게 정보(꼬리말)를 더해요.
 - 파일은 저장할 때 Prettier가 정리해요(큰따옴표와 세미콜론).
-- 69의 함수와 `return`, 56의 상대 경로(`./`), 28의 파이썬 모듈과 `import`를 이어서 생각해요.
+- 자바스크립트 4강의 함수와 `return`, HTML과 CSS 3강의 상대 경로(`./`), 파이썬 프로그래밍 17강의 파이썬 모듈과 `import`를 이어서 생각해요.
 - 담기 버튼은 아직 눌러도 아무 일이 없어요. 누르면 일하게 만드는 이벤트와 state, 컴포넌트에 값을 넘기는 props는 다음 챕터에서 배워요.
 
 ## 구성
@@ -36,7 +36,7 @@
 | 들어가기 | 1~2 | 표지, 순서 |
 | 1 · 왜 나누나요 | 3~7 | 담기 버튼을 세 번 복사한 코드, 한 곳을 빠뜨린 버튼, 화면을 이름 붙은 조각으로 보는 큰 그림, 가장 작은 컴포넌트, 한 곳만 고쳐 세 버튼이 바뀌는 장면 |
 | 2 · 파일로 떼어 내기 | 8~13 | `components` 폴더와 `OrderButton.tsx`, `export default`, `import`와 경로, Header MenuList Footer 떼어 내기, `export default`를 함수 앞에 붙이기, 같은 폴더에서 가져오기 |
-| 3 · 두 가지 내보내기 | 14~16 | 이름 붙여 내보내기와 중괄호, 두 방법 비교표, 28 69 59 74와 나란히 보기 |
+| 3 · 두 가지 내보내기 | 14~16 | 이름 붙여 내보내기와 중괄호, 두 방법 비교표, 파이썬 프로그래밍 17강, 자바스크립트 4강, HTML과 CSS 6강, 자바스크립트 8강과 나란히 보기 |
 | 4 · 얼마나 나눌까요 | 17~20 | 하나도 안 나눈 38줄 `App.tsx`, 파일 13개로 너무 잘게 나눈 경우, 알맞게 나눈 5개, 나눌지 묻는 두 질문 |
 | 5 · 오류와 함정 | 21~27 | 틀린 파일 이름, 잘못 출발한 경로, 빠진 `export default`, 중괄호 짝, 소문자 이름, 바깥 태그 둘, 빠진 `return` |
 | 6 · 실제 상황 | 28~30 | 오늘의 추천 띠 끼워 넣기, 디저트 목록에서 담기 버튼 같이 쓰기, 버튼 모양을 파일 하나만 고쳐 바꾸기 |
@@ -273,6 +273,6 @@ node ../tools/export.js slides react-components-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 84 · React 5: Tailwind CSS로 꾸미기](../84-tailwind-css) · [커리큘럼](../README.md) · [다음: 86 · React 7: props로 값 넘기기 →](../86-react-props)
+[← 이전: React 5강 · Tailwind CSS로 스타일링](../84-tailwind-css) · [커리큘럼](../README.md) · [다음: React 7강 · props로 데이터 전달하기 →](../86-react-props)
 
 <!-- /curriculum:nav -->

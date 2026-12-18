@@ -5,7 +5,7 @@
     "at": "2026-12-07T15:00:00Z"
   },
   "lists": "js",
-  "title": "React 6: 컴포넌트 만들고 나누기",
+  "title": "컴포넌트 만들기",
   "order": [
     "cover",
     "toc",

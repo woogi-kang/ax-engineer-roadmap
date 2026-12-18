@@ -1,19 +1,19 @@
-# 103 · Next.js 10: 빌드와 배포
+# Next.js 10강 · 빌드와 배포
 
-> 지금까지 만든 `~/next-cafe`는 `npm run dev`로 띄운 내 컴퓨터에서만 열려요. 친구 휴대폰에서 `localhost:3000`을 열면 그 휴대폰 자신에게 묻기 때문이에요. 이 챕터에서는 `npm run build`로 손님용 결과물(`.next`)을 한 번 만들고, build 끝에 나오는 표에서 페이지마다 언제 만드는지(○ ◐ ƒ)를 읽고, `npm start`로 띄워 dev와 비교해요. 그다음 GitHub에 올린 레포를 Vercel에 연결해 배포하고, `.env.local`에만 있던 환경 변수(102)를 Vercel에 등록해요. 끝은 `git push origin main`만 하면 Vercel이 다시 배포하는 장면이에요. 100(캐싱), 101(메타데이터), 102(이미지, 폰트, 환경 변수)까지 만든 `~/next-cafe`와 92의 `~/cafe-server`를 이어서 써요.
+> 지금까지 만든 `~/next-cafe`는 `npm run dev`로 띄운 내 컴퓨터에서만 열려요. 친구 휴대폰에서 `localhost:3000`을 열면 그 휴대폰 자신에게 묻기 때문이에요. 이 챕터에서는 `npm run build`로 손님용 결과물(`.next`)을 한 번 만들고, build 끝에 나오는 표에서 페이지마다 언제 만드는지(○ ◐ ƒ)를 읽고, `npm start`로 띄워 dev와 비교해요. 그다음 GitHub에 올린 레포를 Vercel에 연결해 배포하고, `.env.local`에만 있던 환경 변수(9강)를 Vercel에 등록해요. 끝은 `git push origin main`만 하면 Vercel이 다시 배포하는 장면이에요. 7강(캐싱), 8강(메타데이터), 9강(이미지, 폰트, 환경 변수)까지 만든 `~/next-cafe`와 React 13강의 `~/cafe-server`를 이어서 써요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/103-next-deploy/next-deploy-slides.html) · [PDF 받기](https://axroadmap.com/decks/103-next-deploy/next-deploy-slides.pdf) | [102 · Next.js 9: 이미지, 폰트, 환경 변수](../102-next-assets-env) | [104 · Next.js 11: 폼과 Server Action](../104-next-server-actions) |
+| [브라우저로 열기](https://axroadmap.com/decks/103-next-deploy/next-deploy-slides.html) · [PDF 받기](https://axroadmap.com/decks/103-next-deploy/next-deploy-slides.pdf) | [Next.js 9강 · 이미지, 폰트, 환경 변수](../102-next-assets-env) | [Next.js 11강 · 폼과 Server Action](../104-next-server-actions) |
 
 <!-- /curriculum:top -->
 
 ## 학습 목표
 
 - `npm run build`가 `.next` 폴더에 손님용 결과물을 만든다는 것을 알고, build 로그에서 타입 검사와 페이지 미리 만들기 단계를 찾을 수 있어요.
-- build 끝의 Route 표에서 ○ Static, ◐ Partial Prerender, ƒ Dynamic과 `1h 1d`(100의 `use cache`)를 읽을 수 있어요.
+- build 끝의 Route 표에서 ○ Static, ◐ Partial Prerender, ƒ Dynamic과 `1h 1d`(7강의 `use cache`)를 읽을 수 있어요.
 - `npm start`로 결과물을 띄우고, 코드를 고치면 다시 build해야 바뀐다는 것을 dev와 비교해 설명할 수 있어요.
 - `.env.local`, `.next`, `node_modules`가 GitHub에 올라가지 않는 까닭을 `git check-ignore -v`로 확인할 수 있어요.
 - GitHub 레포를 Vercel에 Import해 배포하고, 빠진 환경 변수를 Settings의 Environment Variables에 넣은 뒤 Redeploy할 수 있어요.
@@ -22,9 +22,9 @@
 
 ## 시작하기 전에
 
-- 95의 `~/next-cafe`(`npx create-next-app@latest next-cafe`의 추천 기본값, Next.js 16.5.1)에 100~102에서 고친 모양을 써요. 메뉴와 공지는 `${process.env.MENU_API_URL}/api/...json`으로 받아요(`use cache`, `cacheLife("hours")`). `.env.local`에는 `MENU_API_URL`과 `NEXT_PUBLIC_SHOP_PHONE`이 있어요. 사이트 주소는 `data/site.ts`의 `siteUrl` 한 곳에 있어요.
-- 92의 `~/cafe-server`와 파이썬 서버(`uv run python -m http.server 8000`)를 켜 둬요. build할 때 메뉴를 물어요.
-- 02의 `git add`, `git commit -m`, `git push origin main`과 11의 `gh repo create`를 배운 것으로 써요.
+- 2강의 `~/next-cafe`(`npx create-next-app@latest next-cafe`의 추천 기본값, Next.js 16.5.1)에 7~9강에서 고친 모양을 써요. 메뉴와 공지는 `${process.env.MENU_API_URL}/api/...json`으로 받아요(`use cache`, `cacheLife("hours")`). `.env.local`에는 `MENU_API_URL`과 `NEXT_PUBLIC_SHOP_PHONE`이 있어요. 사이트 주소는 `data/site.ts`의 `siteUrl` 한 곳에 있어요.
+- React 13강의 `~/cafe-server`와 파이썬 서버(`uv run python -m http.server 8000`)를 켜 둬요. build할 때 메뉴를 물어요.
+- 터미널과 Git 2강의 `git add`, `git commit -m`, `git push origin main`과 11강의 `gh repo create`를 배운 것으로 써요.
 - Vercel 배포는 vercel.com의 무료 Hobby 요금제와 GitHub 계정이 있어야 해요. 슬라이드의 Vercel 화면은 공식 문서의 순서대로 그린 그림이고, 주소의 `haneul`은 예시 계정 이름이에요.
 - 다루지 않아요: 도메인 연결, Vercel CLI 배포, 다른 호스팅(Netlify, Cloudflare 등), `output: "export"` 정적 내보내기, Docker로 배포, revalidate 주소 막기, 모니터링과 로그 분석.
 
@@ -40,7 +40,7 @@
 | 5 · push하면 다시 배포 | 20~21 | `git push origin main`과 Deployments 목록, 브랜치 push와 Preview 주소 |
 | 6 · 비교하기 | 22~23 | Vite의 `dist`와 Next의 `.next`, dev와 start와 Vercel |
 | 7 · 오류와 함정 | 24~26 | dev는 되는데 build가 멈추는 타입 오류, build 없이 `npm start`, 환경 변수는 새 배포부터 |
-| 8 · 실제 상황 | 27~29 | push 전 확인 네 가지, 가격을 바꿨는데 그대로일 때 revalidate, 101의 `siteUrl`을 배포 주소로 |
+| 8 · 실제 상황 | 27~29 | push 전 확인 네 가지, 가격을 바꿨는데 그대로일 때 revalidate, 8강의 `siteUrl`을 배포 주소로 |
 | 정리 | 30~32 | 막혔을 때 보는 표, 이럴 때 이렇게 해요, 한 장 요약 |
 
 ## 핵심 개념
@@ -51,7 +51,7 @@
 인터넷:     GitHub 레포  →  Vercel (npm install · npm run build · 실행)  →  https://….vercel.app
 ```
 
-- `npm run build`는 코드를 손님용으로 묶고, 타입 검사를 하고, 미리 만들 수 있는 페이지를 HTML로 만들어 `.next`에 둬요. 이때 100의 `use cache`가 붙은 메뉴와 공지를 파이썬 서버에 물어요.
+- `npm run build`는 코드를 손님용으로 묶고, 타입 검사를 하고, 미리 만들 수 있는 페이지를 HTML로 만들어 `.next`에 둬요. 이때 7강의 `use cache`가 붙은 메뉴와 공지를 파이썬 서버에 물어요.
 - `npm start`는 `.next`를 실행해요. 코드를 고쳐도 다시 build하기 전에는 화면이 안 바뀌어요.
 - Vercel은 GitHub 레포를 받아 같은 `npm install`과 `npm run build`를 치고 결과를 인터넷 주소에 올려요. `.env.local`은 GitHub에 안 올라가니 환경 변수는 Vercel의 Settings에 따로 넣어요.
 
@@ -141,7 +141,7 @@ git check-ignore -v .env.local .next node_modules
 .gitignore:4:/node_modules	node_modules
 ```
 
-처음 한 번은 레포를 만들어 올려요. `.env.example`은 102에서 `.gitignore`에 더한 `!.env.example` 줄 덕분에 올라가요.
+처음 한 번은 레포를 만들어 올려요. `.env.example`은 9강에서 `.gitignore`에 더한 `!.env.example` 줄 덕분에 올라가요.
 
 ```bash
 git add .gitignore .env.example next.config.ts app components data public
@@ -187,7 +187,7 @@ git push origin main
 | `error TS2367` 뒤 `Failed to type check.` | dev에서는 지나친 타입 오류를 build가 잡았어요 | 고치고 push 전에 `npm run build`를 쳐 봐요 |
 | `Could not find a production build in the '.next' directory.` | build 없이 `npm start`를 쳤어요 | `npm run build`부터 쳐요 |
 | 고쳤는데 화면이 그대로(`npm start`) | start는 build한 `.next`를 실행해요 | 다시 build하거나 push해요 |
-| 가격을 바꿨는데 그대로(○ 1h) | build 때 받아 둔 메뉴를 1시간 동안 써요(100) | `/api/revalidate/menus`를 열어요 |
+| 가격을 바꿨는데 그대로(○ 1h) | build 때 받아 둔 메뉴를 1시간 동안 써요(7강) | `/api/revalidate/menus`를 열어요 |
 | 환경 변수를 바꿨는데 그대로 | 환경 변수는 새 배포부터 적용돼요 | Redeploy해요 |
 
 ## 강사용
@@ -198,10 +198,10 @@ git push origin main
 ```
 slides/              한 장에 한 파일 (1920×1080, 발표자 노트는 <aside>)
 tools/
-  start/             100, 101, 102를 합친 next-cafe 끝 모양 (app, components, data)
-  root/              next.config.ts, .env.example, .gitignore (102)
+  start/             7강, 8강, 9강을 합친 next-cafe 끝 모양 (app, components, data)
+  root/              next.config.ts, .env.example, .gitignore (9강)
   cafe-server/api/   menus.json, notice.json (배포 장면의 공개 주소로도 써요)
-  make_images.py     102의 메뉴 그림 4장을 그려요
+  make_images.py     9강의 메뉴 그림 4장을 그려요
   pages.py           장면별 파일(start, typeerr)을 tools/pages/에 써요
   demo.js            dev, build, start, vercel build를 실제로 돌려 tools/out/에 남겨요
   gen.py             장 생성 (base.py, slides.py, slides2.py)
@@ -226,6 +226,6 @@ node ../tools/export.js slides next-deploy-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 102 · Next.js 9: 이미지, 폰트, 환경 변수](../102-next-assets-env) · [커리큘럼](../README.md) · [다음: 104 · Next.js 11: 폼과 Server Action →](../104-next-server-actions)
+[← 이전: Next.js 9강 · 이미지, 폰트, 환경 변수](../102-next-assets-env) · [커리큘럼](../README.md) · [다음: Next.js 11강 · 폼과 Server Action →](../104-next-server-actions)
 
 <!-- /curriculum:nav -->

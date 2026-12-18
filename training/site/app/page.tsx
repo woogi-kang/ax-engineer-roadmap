@@ -148,7 +148,7 @@ export default function Home() {
             경험별 시작점 안내
           </Link>
           <Link className="btn btn-ghost" href="/chapters/12-python-basics/">
-            <Play aria-hidden="true" /> 12강 바로 체험
+            <Play aria-hidden="true" /> 파이썬 1강 바로 체험
           </Link>
         </div>
         <nav className="home-more" aria-label="함께 볼 곳">

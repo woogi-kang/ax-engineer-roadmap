@@ -598,7 +598,7 @@ o.append(svg(f'<g{WIPE(1)} fill="none" stroke="#C9CED8" stroke-width="5">{mr}</g
 o.append(f'<div{PATH(2, "mcp1")} style="position:absolute;left:{1410 - 14}px;top:{MY - 75 - 14}px;width:28px;height:28px;border-radius:50%;background:{OR};border:4px solid #FFFFFF"></div>')
 o.append(label(96, 780, "서버 하나를 붙이는 명령", GRAY, 24, rise(3)))
 o.append(term(96, 826, 1728, [("$", "claude mcp add --transport http github https://api.githubcopilot.com/mcp/")], 28, tid="t-mcp", attrs=rise(3)))
-W("mcp", o, "MCP는 에이전트와 외부 서비스를 잇는 공통 규격이에요. 노트북의 USB-C 포트처럼, 서비스가 MCP 서버를 하나 만들어 두면 어떤 에이전트든 같은 방식으로 꽂아 써요. GitHub 서버를 붙이면 이슈와 PR을 읽고 쓰는 도구가 생기고, PostgreSQL 서버를 붙이면 44에서 파이썬으로 하던 조회를 에이전트가 해요. Anthropic이 2024년 11월에 공개했고, 지금은 AGENTS.md와 같은 Agentic AI Foundation이 관리해요. 아래 명령은 Claude Code에 GitHub의 공식 MCP 서버를 붙이는 예예요. 실제로 붙이려면 GitHub 로그인이 더 필요해요.")
+W("mcp", o, "MCP는 에이전트와 외부 서비스를 잇는 공통 규격이에요. 노트북의 USB-C 포트처럼, 서비스가 MCP 서버를 하나 만들어 두면 어떤 에이전트든 같은 방식으로 꽂아 써요. GitHub 서버를 붙이면 이슈와 PR을 읽고 쓰는 도구가 생기고, PostgreSQL 서버를 붙이면 SQL 9강에서 파이썬으로 하던 조회를 에이전트가 해요. Anthropic이 2024년 11월에 공개했고, 지금은 AGENTS.md와 같은 Agentic AI Foundation이 관리해요. 아래 명령은 Claude Code에 GitHub의 공식 MCP 서버를 붙이는 예예요. 실제로 붙이려면 GitHub 로그인이 더 필요해요.")
 
 # permissions
 o = [sec("perm")] + head(EB[3], "권한: 무엇을 묻고 무엇을 바로 할지 정해요", K4)

@@ -31,7 +31,7 @@ for k, m in enumerate(BEF):
 o.append(tag(XA + 4 * CW + 40, Y1 + 38, "원본 menus가 바뀌어요", RED, 2, 28))
 o.append(tag(XA + 4 * CW + 40, Y2 + 38, "한글은 가나다 순으로 나와요", OR, 2, 28))
 o.append(pybox(con.left, con.top + con.h + 30, 1824 - con.left, ["menus.sort()   # 22"], "파이썬 sort()와 같아요", 26, None, rise(3)))
-W("sort1", o, "sort는 배열의 칸을 줄 세워요. 괄호를 비우면 칸을 글자로 보고 글자 코드 순서로 세워요. 한글은 가나다 순으로 나와요. 모카, 라떼, 아메리카노, 녹차가 녹차, 라떼, 모카, 아메리카노로 바뀌었어요. 이때 원래 배열 menus가 바뀌어요. 파이썬 22의 sort()와 같은 일이에요. 숫자 배열에서는 이 방식이 문제가 되는데 다음 장에서 봐요." + REAL + PRET)
+W("sort1", o, "sort는 배열의 칸을 줄 세워요. 괄호를 비우면 칸을 글자로 보고 글자 코드 순서로 세워요. 한글은 가나다 순으로 나와요. 모카, 라떼, 아메리카노, 녹차가 녹차, 라떼, 모카, 아메리카노로 바뀌었어요. 이때 원래 배열 menus가 바뀌어요. 파이썬 프로그래밍 11강의 sort()와 같은 일이에요. 숫자 배열에서는 이 방식이 문제가 되는데 다음 장에서 봐요." + REAL + PRET)
 
 # ---- sort2
 o = [sec("sort2")] + head(P2, "숫자 배열에 sort()만 쓰면 순서가 이상해요", RED)
@@ -52,7 +52,7 @@ for k, sv in enumerate(STR):
         o.append(p(f"position:absolute;left:{XA + k * CW + CW - 26}px;top:{Y1 + 22}px;font-size:40px;font-weight:700;color:{RED}", "&lt;", rise(4) + DELAY(k * 120 + 60)))
 o.append(tag(XA, Y1 + 150, "'1' < '4' < '5' < '9' 순서라서 900이 맨 뒤로 가요", RED, 4, 30, lead=False))
 o.append(pybox(1136, 600, 688, ["sorted([5000, 4500, 10000, 900])"], "파이썬은 숫자를 숫자로 비교해요", 24, ["[900, 4500, 5000, 10000]"], rise(5)))
-W("sort2", o, "숫자 배열에 sort를 괄호 비우고 쓰면 숫자를 글자로 바꿔서 첫 글자부터 비교해요. 10000은 1로 시작해서 맨 앞, 900은 9로 시작해서 맨 뒤예요. 그래서 900, 4500, 5000, 10000이 아니라 10000, 4500, 5000, 900이 나와요. 오류는 안 나요. 67에서 글자 10이 글자 9보다 작다고 본 것과 같은 규칙이에요. 파이썬 22의 sorted는 숫자를 숫자로 비교해서 이런 일이 없었어요." + REAL + PRET)
+W("sort2", o, "숫자 배열에 sort를 괄호 비우고 쓰면 숫자를 글자로 바꿔서 첫 글자부터 비교해요. 10000은 1로 시작해서 맨 앞, 900은 9로 시작해서 맨 뒤예요. 그래서 900, 4500, 5000, 10000이 아니라 10000, 4500, 5000, 900이 나와요. 오류는 안 나요. 2강에서 글자 10이 글자 9보다 작다고 본 것과 같은 규칙이에요. 파이썬 프로그래밍 11강의 sorted는 숫자를 숫자로 비교해서 이런 일이 없었어요." + REAL + PRET)
 
 # ---- sort3
 o = [sec("sort3")] + head(P2, "비교 함수 (a, b) => a - b를 넘기면 숫자 순서로 세워요")
@@ -75,7 +75,7 @@ o.append(f'<div{rise(5)} style="position:absolute;left:96px;top:790px;width:1728
          + p(f"font-family:{MONO};font-size:32px;font-weight:700;color:{INK}", f'a = 5000, b = 4500 → 5000 - 4500 = <span style="color:{OR}">500</span>')
          + p(f"font-size:32px;font-weight:700;color:{OR}", "양수라서 4500이 앞으로 와요") + '</div>')
 o.append(caption("큰 순서로 세우려면 b - a예요. a와 b를 바꾸면 돼요.", 930, 6))
-W("sort3", o, "sort 괄호 안에 비교 함수를 넘기면 숫자 순서로 세울 수 있어요. 69에서 배운 화살표 함수를 그대로 넘겨요. 함수는 두 값 a와 b를 받아서 숫자를 돌려줘요. 음수를 돌려주면 a를 앞에, 양수를 돌려주면 b를 앞에 두고, 0이면 그대로 둬요. a - b는 작은 값이 앞에 오니 오름차순이에요. 예를 들어 5000과 4500을 비교하면 5000 - 4500 = 500으로 양수라서 4500이 앞으로 와요. 큰 순서는 b - a로 쓰면 돼요. 파이썬 22에서는 sorted와 reverse=True로 했던 일이에요." + REAL + PRET)
+W("sort3", o, "sort 괄호 안에 비교 함수를 넘기면 숫자 순서로 세울 수 있어요. 4강에서 배운 화살표 함수를 그대로 넘겨요. 함수는 두 값 a와 b를 받아서 숫자를 돌려줘요. 음수를 돌려주면 a를 앞에, 양수를 돌려주면 b를 앞에 두고, 0이면 그대로 둬요. a - b는 작은 값이 앞에 오니 오름차순이에요. 예를 들어 5000과 4500을 비교하면 5000 - 4500 = 500으로 양수라서 4500이 앞으로 와요. 큰 순서는 b - a로 쓰면 돼요. 파이썬 프로그래밍 11강에서는 sorted와 reverse=True로 했던 일이에요." + REAL + PRET)
 
 # ---- sort4
 o = [sec("sort4")] + head(P2, "객체 배열은 비교할 칸을 꺼내서 빼요")
@@ -94,7 +94,7 @@ for k, (nm, pr) in enumerate([("아메리카노", "4500"), ("라떼", "5000"), (
     o.append(cell1(150 + k * CW, Y2, CW - 20, 84, f"{nm} {pr}", OR, 3, 26, "#FBEBD2"))
 o.append(p(f"position:absolute;left:150px;top:{Y2 - 52}px;font-size:26px;font-weight:700;color:{OR}", "가격이 싼 순서", fade(3)))
 o.append(pybox(1136, 560, 688, ["cart.sort(key=lambda m: m[1])   # 22"], "파이썬은 key= 로 비교할 값을 골랐어요", 22, None, rise(4)))
-W("sort4", o, "객체가 담긴 배열은 객체끼리 빼면 안 되니까, 비교할 칸을 꺼내서 빼요. a.price - b.price는 두 객체의 가격을 꺼내서 빼요. 그러면 가격이 싼 순서로 서요. 결과는 객체 전체를 찍는 대신 map으로 이름만 뽑아서 찍었어요. 아메리카노, 라떼, 모카 순서예요. 파이썬 22에서는 key=lambda로 비교할 값을 골랐는데, JS는 그 값을 직접 빼서 비교해요." + REAL + PRET)
+W("sort4", o, "객체가 담긴 배열은 객체끼리 빼면 안 되니까, 비교할 칸을 꺼내서 빼요. a.price - b.price는 두 객체의 가격을 꺼내서 빼요. 그러면 가격이 싼 순서로 서요. 결과는 객체 전체를 찍는 대신 map으로 이름만 뽑아서 찍었어요. 아메리카노, 라떼, 모카 순서예요. 파이썬 프로그래밍 11강에서는 key=lambda로 비교할 값을 골랐는데, JS는 그 값을 직접 빼서 비교해요." + REAL + PRET)
 
 # ---- sort5
 o = [sec("sort5")] + head(P2, "sort는 원본을 바꿔요. 지키려면 slice()로 복사하고 세워요", RED)
@@ -113,7 +113,7 @@ o.append(f'<div{rise(1)} style="position:absolute;left:96px;top:{Y0}px;width:860
 o.append(f'<div{rise(2)} style="position:absolute;left:984px;top:{Y0}px;width:840px;height:230px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:3px solid {GR};padding:22px 32px">'
          + p(f"font-size:32px;font-weight:700;color:{GR}", "keep.slice().sort(...)")
          + p(f"font-size:28px;color:{INK};margin-top:12px;line-height:1.45;word-break:keep-all", "slice()로 복사한 새 배열을 세워서 keep은 그대로예요. 파이썬 sorted()가 하던 일이에요.") + '</div>')
-W("sort5", o, "sort는 원본 배열을 바꿔요. 그리고 정렬한 배열을 돌려주는데, 그게 새 배열이 아니라 원본 그대로예요. 2번 줄에서 sorted에 받아도 prices와 sorted는 같은 배열이라서 prices를 찍어도 이미 정렬되어 있고, sorted === prices는 true예요. 원본을 지키고 싶으면 앞에서 배운 slice()로 먼저 복사하고 그 복사본을 sort해요. 그러면 keep은 처음 순서 그대로예요. 파이썬 22의 sorted()가 원본을 안 건드리던 것과 달라서 조심해야 해요." + REAL + PRET)
+W("sort5", o, "sort는 원본 배열을 바꿔요. 그리고 정렬한 배열을 돌려주는데, 그게 새 배열이 아니라 원본 그대로예요. 2번 줄에서 sorted에 받아도 prices와 sorted는 같은 배열이라서 prices를 찍어도 이미 정렬되어 있고, sorted === prices는 true예요. 원본을 지키고 싶으면 앞에서 배운 slice()로 먼저 복사하고 그 복사본을 sort해요. 그러면 keep은 처음 순서 그대로예요. 파이썬 프로그래밍 11강의 sorted()가 원본을 안 건드리던 것과 달라서 조심해야 해요." + REAL + PRET)
 
 # ---- find
 o = [sec("find")] + head(P2, "find는 조건에 맞는 첫 칸 하나, filter는 모두예요")

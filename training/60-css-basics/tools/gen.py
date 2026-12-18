@@ -1,10 +1,10 @@
-"""Generates every slide of the CSS 1 deck (60: letters and colors) and slides/deck.json.
+"""Generates every slide of the CSS basics deck (HTML과 CSS 7강: 글꼴과 색상) and slides/deck.json.
 
-Story: the profile page (김하늘, ~/profile) that 54 to 59 built has the right structure but looks like a plain white
+Story: the profile page (김하늘, ~/profile) that HTML과 CSS 1강 to 6강 built has the right structure but looks like a plain white
 page. Part 1: why it looks plain (HTML gives meaning, CSS gives looks), the big picture (index.html + style.css, both
 read by the browser), the smallest rule h1 { color: tomato; } and how to read it. Part 2: <link> and style.css, what
 Prettier does to a CSS file, the other two ways to add CSS. Part 3: selectors (tag, .class, #id, grouping, inside),
-class used for the first time (59 postponed it). Part 4: color, font-size, font-weight, font-family, text-align,
+class used for the first time (HTML과 CSS 6강 postponed it). Part 4: color, font-size, font-weight, font-family, text-align,
 line-height, text-decoration. Part 5: color names, #hex, rgb(), background-color, the DevTools color picker.
 Part 6: which rule wins (later, id > class > tag, inheritance). Part 7: four mistakes that show no error message and
 the real 404, then the real situations (profile, 카페 하루, reading F12 Styles). Then recap and cheat sheet.
@@ -22,7 +22,7 @@ Layout rules (Stageshow skill, github.com/benjitaylor/skills, SKILL.md and craft
 5. values move instead of swapping: the fixed code morphs, the winner of a clash is marked, not redrawn
 6. a comparison changes one thing (teaching.md): the same page without and with one rule
 7. one color per kind everywhere: tag selector blue, .class orange, #id magenta; property orange, value green
-8. real chrome only where it helps: VS Code dark editor (54's look) and a browser bar with the Live Preview address
+8. real chrome only where it helps: VS Code dark editor (HTML과 CSS 1강's look) and a browser bar with the Live Preview address
 Highlights come from tools/HIGHLIGHT.md, as many kinds as fit. No typing effect.
 Usage: python3 tools/build_steps.py && node tools/shots.js tools/out && python3 tools/gen.py slides
 """
@@ -422,18 +422,18 @@ def devtools(x, y, w, h, rules, tid=None, attrs="", fs=24, head_text="Styles", s
 
 # ---------- cover ----------
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 60</p>',
-       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">CSS로 글자와 색을<br>입혀요</h1>',
+       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · HTML과 CSS 7강</p>',
+       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">CSS 기초:<br>글꼴과 색상</h1>',
        '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">흰 바탕의 프로필 페이지를<br>파일 하나(style.css)로 꾸며요</p>',
        f'<p id="cov-code" style="position:absolute;right:128px;top:330px;font-family:{MONO};font-size:46px;font-weight:700;line-height:1.5;color:#E6E6E6;background:#1F1F1F;border-radius:20px;padding:30px 44px;white-space:pre">'
        f'<span style="color:{CSYN["sel"]}">h1</span> <span style="color:{CSYN["punct"]}">{{</span>\n  <span style="color:{CSYN["prop"]}">color</span><span style="color:{CSYN["punct"]}">:</span> <span style="color:#FF6347">tomato</span><span style="color:{CSYN["punct"]}">;</span>\n<span style="color:{CSYN["punct"]}">}}</span></p>']
 cov.insert(-1, "")
 cov = [c for c in cov if c != ""]
-W("cover", cov, "59까지 만든 김하늘 프로필은 구조는 맞는데 흰 바탕에 검은 글자예요. 오늘은 파일 하나, style.css를 더해서 글자 크기와 색, 글꼴, 바탕색을 바꿔요. 오른쪽 세 줄이 오늘 배울 CSS 규칙의 가장 작은 모양이에요. HTML 파일은 한 줄만 더하고 거의 그대로예요. 도구는 54와 같아요. Live Preview와 저장할 때 정리하는 Prettier를 그대로 써요.", ("intro", "들어가기"))
+W("cover", cov, "6강까지 만든 김하늘 프로필은 구조는 맞는데 흰 바탕에 검은 글자예요. 오늘은 파일 하나, style.css를 더해서 글자 크기와 색, 글꼴, 바탕색을 바꿔요. 오른쪽 세 줄이 오늘 배울 CSS 규칙의 가장 작은 모양이에요. HTML 파일은 한 줄만 더하고 거의 그대로예요. 도구는 1강과 같아요. Live Preview와 저장할 때 정리하는 Prettier를 그대로 써요.", ("intro", "들어가기"))
 
 # ---------- part 1: why, big picture, the smallest rule ----------
 NB = B["none"]
-o = [sec("why")] + head("왜 필요한가", "59까지의 프로필은 뼈대만 있어요: 흰 바탕에 검은 글자", K1)
+o = [sec("why")] + head("왜 필요한가", "6강까지의 프로필은 뼈대만 있어요: 흰 바탕에 검은 글자", K1)
 br = Br(96, 196, 900, 724, "none", tid="br-why")
 o.append(br.html())
 WH = [("h1", "제목 크기와 색은 브라우저가 정한 기본값", 1), ("hello", "글꼴도 기본값이에요", 2), ("nava", "링크는 파란색 밑줄이에요", 3)]
@@ -448,8 +448,8 @@ for key, txt, od in WH:
 o.append(f'<div{rise(4)} style="position:absolute;left:1030px;top:640px;width:790px;display:flex;flex-direction:column;gap:18px">'
          + p(f"font-size:34px;font-weight:700;color:{INK}", "HTML은 무엇인지(뜻)를 정해요.")
          + p(f"font-size:34px;font-weight:700;color:{WEB}", "CSS는 어떻게 보이는지(모양)를 정해요.") + '</div>')
-o.append(caption("뜻은 59까지 다 갖췄어요. 오늘부터 모양을 입혀요.", 960, 5))
-W("why", o, "59까지 만든 김하늘 프로필 페이지예요. 칸 이름도, 제목도, 링크도, 표도 다 있는데 화면은 흰 바탕에 검은 글자예요. 제목 크기와 글꼴과 링크 색은 모두 브라우저가 정해 둔 기본값이에요. 55에서 태그는 크기가 아니라 뜻을 알려 준다고 했어요. 그래서 모양은 다른 곳에서 정해요. 그게 CSS예요. HTML은 무엇인지, CSS는 어떻게 보이는지를 맡아요." + REAL, ("p1", "왜 필요한가"))
+o.append(caption("뜻은 6강까지 다 갖췄어요. 오늘부터 모양을 입혀요.", 960, 5))
+W("why", o, "6강까지 만든 김하늘 프로필 페이지예요. 칸 이름도, 제목도, 링크도, 표도 다 있는데 화면은 흰 바탕에 검은 글자예요. 제목 크기와 글꼴과 링크 색은 모두 브라우저가 정해 둔 기본값이에요. 2강에서 태그는 크기가 아니라 뜻을 알려 준다고 했어요. 그래서 모양은 다른 곳에서 정해요. 그게 CSS예요. HTML은 무엇인지, CSS는 어떻게 보이는지를 맡아요." + REAL, ("p1", "왜 필요한가"))
 
 # big picture
 o = [sec("big")] + head("큰 그림", "브라우저는 파일 두 개를 받아서 합쳐 그려요", K1)
@@ -461,7 +461,7 @@ for k, (fn, tx, c, bg) in enumerate(FILES):
     o.append(f'<div{at}{rise(1) + (DELAY(120) if fn == "style.css" else "")} style="position:absolute;left:130px;top:{330 + k * 128}px;width:372px;height:100px;border-radius:14px;background:{bg};display:flex;flex-direction:column;justify-content:center;padding:0 28px;gap:2px">'
              + p(f"font-family:{MONO};font-size:32px;font-weight:700;color:{c}", e(fn)) + p(f"font-size:24px;color:{SUB}", e(tx)) + '</div>')
 o.append(arrow(70, "#C9CED8", rise(1) + DELAY(250), "position:absolute;left:550px;top:490px"))
-o.append(card(640, 330, 340, 360, p(f"font-size:30px;font-weight:700;color:{INK}", "Live Preview 서버") + p(f"font-family:{MONO};font-size:24px;color:{GRAY}", "127.0.0.1:3000") + p(f"font-size:26px;line-height:1.5;color:{SUB};word-break:keep-all", "파일을 달라고 하면 그대로 내줘요 (31, 54)"), rise(1) + DELAY(250), pad=30, gap=14))
+o.append(card(640, 330, 340, 360, p(f"font-size:30px;font-weight:700;color:{INK}", "Live Preview 서버") + p(f"font-family:{MONO};font-size:24px;color:{GRAY}", "127.0.0.1:3000") + p(f"font-size:26px;line-height:1.5;color:{SUB};word-break:keep-all", "파일을 달라고 하면 그대로 내줘요 (1강, Docker와 데이터베이스 3강)"), rise(1) + DELAY(250), pad=30, gap=14))
 o.append(card(1330, 230, 494, 560, "", rise(2), border=LINE))
 o.append(Br(1330, 230, 494, 560, "none", tid="br-big", attrs=rise(2), cw=900, y0=0).html())
 o.append(Br(1330, 230, 494, 560, "x3", tid="br-big2", attrs=rise(4), cw=900, y0=0).html())
@@ -471,7 +471,7 @@ o.append(p(f"position:absolute;left:1010px;top:520px;font-family:{MONO};font-siz
 o.append(arrow(280, OR, rise(3), "position:absolute;left:1010px;top:580px"))
 o.append(note(96, 830, 1728, "HTML 안의 link 줄을 읽다가 style.css가 나오면 한 번 더 달라고 해요. 두 파일이 모이면 그제야 모양이 입혀져요.", INK, 30, rise(4)))
 o.append(caption("파일은 둘이고, 화면은 하나예요.", 960, 5))
-W("big", o, "큰 그림이에요. 폴더 안에 index.html과 style.css가 있어요. 54와 31에서 본 것처럼 Live Preview 서버가 파일을 달라는 요청에 그대로 내줘요. 브라우저는 먼저 index.html을 받아서 읽어요. 그러다 head 안에서 link 줄을 만나면 style.css도 달라고 해요. 두 번째 파일이 도착하면 그제야 모양을 입혀서 그려요. 그래서 style.css가 없거나 이름이 틀리면 HTML만 그려져요. 이건 오류 장에서 실제로 봐요." + REAL)
+W("big", o, "큰 그림이에요. 폴더 안에 index.html과 style.css가 있어요. 1강과 Docker와 데이터베이스 3강에서 본 것처럼 Live Preview 서버가 파일을 달라는 요청에 그대로 내줘요. 브라우저는 먼저 index.html을 받아서 읽어요. 그러다 head 안에서 link 줄을 만나면 style.css도 달라고 해요. 두 번째 파일이 도착하면 그제야 모양을 입혀서 그려요. 그래서 style.css가 없거나 이름이 틀리면 HTML만 그려져요. 이건 오류 장에서 실제로 봐요." + REAL)
 
 # smallest rule: compare slider
 o = [sec("smallest")] + head("가장 작은 규칙", "한 줄이면 제목 색이 바뀌어요", K1)
@@ -497,13 +497,13 @@ for ln, pre, tx, c, od, nm, desc in parts_:
     o.append(tint_x(od, x0, ed.ly(ln) + 4, tw(tx, FS), FS * 1.45 - 8, c, 0.30))
     o.append(f'<div{rise(od)} style="position:absolute;left:1060px;top:{ed.cy(ln) - 40 if od != 3 else ed.cy(ln) + 52}px;width:764px;display:flex;flex-direction:row;align-items:center;gap:20px">'
              + p(f"font-size:34px;font-weight:900;color:{c};white-space:nowrap", "← " + nm) + p(f"font-size:28px;color:{INK};word-break:keep-all", desc) + '</div>')
-CMPX = [("{ }", "28의 상자 안의 상자예요. 중괄호가 규칙의 범위예요", GRAY), (";", "한 줄이 끝났다는 표시예요. 줄마다 꼭 붙여요", OR), ('"color": "tomato"', "15의 딕셔너리처럼 이름과 값이 짝이에요", PUR)]
+CMPX = [("{ }", "상자 안의 상자예요. 중괄호가 규칙의 범위예요", GRAY), (";", "한 줄이 끝났다는 표시예요. 줄마다 꼭 붙여요", OR), ('"color": "tomato"', "파이썬 딕셔너리처럼 이름과 값이 짝이에요", PUR)]
 o.append(f'<div{STAGGER(4)} style="position:absolute;left:96px;top:760px;width:1728px;display:flex;flex-direction:row;gap:30px">'
          + "".join(f'<div style="flex:1;height:150px;border-top:4px solid {c};padding-top:16px;display:flex;flex-direction:column;gap:10px">'
                    + p(f"font-family:{MONO};font-size:34px;font-weight:700;color:{c}", e(code_)) + p(f"font-size:26px;line-height:1.45;color:{INK};word-break:keep-all", e(d)) + '</div>'
                    for code_, d, c in CMPX) + '</div>')
 o.append(caption("한 규칙은 선택자 하나와 속성: 값; 줄 여러 개예요.", 975, 5))
-W("anatomy", o, "규칙을 읽어 봐요. 맨 앞 h1은 선택자예요. 누구를 꾸밀지 정해요. 중괄호 안의 color는 속성이에요. 무엇을 바꿀지 정해요. 콜론 뒤 tomato는 값이에요. 어떻게 바꿀지 정해요. 줄 끝에는 세미콜론을 붙여요. 15에서 본 딕셔너리처럼 이름과 값이 짝이고, 28에서 본 것처럼 중괄호가 범위를 묶어요. 속성과 값 줄은 얼마든지 더할 수 있어요. 세미콜론을 빼먹으면 어떻게 되는지는 오류 장에서 봐요.")
+W("anatomy", o, "규칙을 읽어 봐요. 맨 앞 h1은 선택자예요. 누구를 꾸밀지 정해요. 중괄호 안의 color는 속성이에요. 무엇을 바꿀지 정해요. 콜론 뒤 tomato는 값이에요. 어떻게 바꿀지 정해요. 줄 끝에는 세미콜론을 붙여요. 파이썬 프로그래밍 4강에서 본 딕셔너리처럼 이름과 값이 짝이고, 파이썬 프로그래밍 17강에서 본 것처럼 중괄호가 범위를 묶어요. 속성과 값 줄은 얼마든지 더할 수 있어요. 세미콜론을 빼먹으면 어떻게 되는지는 오류 장에서 봐요.")
 
 # ---------- part 2: attach the file ----------
 o = [sec("link")] + head("CSS 붙이기", "head 안의 link 줄 하나로 style.css를 붙여요", K2)
@@ -512,7 +512,7 @@ ed = Ed(96, 196, 1060, HEADL, fname="index.html", fs=34, tid="ed-link", nums=[3,
 o.append(ed.html())
 o.append(lspot(1, 96, 196, 1060, ed.h, ed.ly(3), 34 * 1.5, bg=ED_BG, bar=OR))
 base = "  <link "
-for k, (txt, c, nm, d, od) in enumerate([('rel="stylesheet"', BL, "rel", "이 파일의 역할이에요. 스타일시트(CSS)라고 알려요", 2), ('href="style.css"', OR, "href", "파일 위치예요. 56의 상대 경로와 같아요. index.html 옆의 style.css", 3)]):
+for k, (txt, c, nm, d, od) in enumerate([('rel="stylesheet"', BL, "rel", "이 파일의 역할이에요. 스타일시트(CSS)라고 알려요", 2), ('href="style.css"', OR, "href", "파일 위치예요. 3강의 상대 경로와 같아요. index.html 옆의 style.css", 3)]):
     y_ = ed.top + ed.h + 50 + k * 100
     o.append(f'<div{rise(od)} style="position:absolute;left:96px;top:{y_}px;width:1728px;display:flex;flex-direction:row;align-items:center;gap:26px">'
              + chip(txt, c, "#FFFFFF", 30) .replace("border-radius:10px", f"border-radius:10px;border:3px solid {c}")
@@ -521,9 +521,9 @@ o.append(card(1230, 196, 594, 345, p(f"font-family:{MONO};font-size:28px;font-we
               + p(f"font-family:{MONO};font-size:30px;color:{BL}", "index.html")
               + p(f"font-family:{MONO};font-size:30px;font-weight:700;color:{OR};background:#F7EEDD;border-radius:10px;padding:4px 14px", "style.css  ← 새 파일")
               + p(f"font-family:{MONO};font-size:30px;color:{GRAY}", "images/"), rise(1), pad=30, gap=22))
-o.append(note(96, ed.top + ed.h + 270, 1728, "link는 빈 태그예요. 닫는 태그가 없어요. 54의 meta, 56의 img와 같아요.", SUB, 28, fade(4)))
+o.append(note(96, ed.top + ed.h + 270, 1728, "link는 빈 태그예요. 닫는 태그가 없어요. 1강의 meta, 3강의 img와 같아요.", SUB, 28, fade(4)))
 o.append(caption("link 한 줄이 두 파일을 이어요. HTML은 이 한 줄만 늘어요.", 960, 5))
-W("link", o, "index.html의 head 안에 link 한 줄을 더해요. rel은 이 파일이 어떤 역할인지 알려요. stylesheet, 곧 CSS 파일이라는 뜻이에요. href는 파일 위치예요. 56에서 배운 상대 경로 그대로예요. index.html과 같은 폴더에 있는 style.css라서 이름만 적어요. 이 줄이 두 파일을 이어요. 폴더가 다르면 images/me.png처럼 앞에 폴더를 적어요. 56의 경로 규칙 그대로예요. link는 meta나 img처럼 닫는 태그가 없는 빈 태그예요. Prettier가 끝에 슬래시를 붙여 줘요.", ("p2", "CSS 붙이기"))
+W("link", o, "index.html의 head 안에 link 한 줄을 더해요. rel은 이 파일이 어떤 역할인지 알려요. stylesheet, 곧 CSS 파일이라는 뜻이에요. href는 파일 위치예요. 3강에서 배운 상대 경로 그대로예요. index.html과 같은 폴더에 있는 style.css라서 이름만 적어요. 이 줄이 두 파일을 이어요. 폴더가 다르면 images/me.png처럼 앞에 폴더를 적어요. 3강의 경로 규칙 그대로예요. link는 meta나 img처럼 닫는 태그가 없는 빈 태그예요. Prettier가 끝에 슬래시를 붙여 줘요.", ("p2", "CSS 붙이기"))
 
 # prettier on a css file: code morph
 o = [sec("style-file")] + head("CSS 붙이기", "style.css를 저장하면 Prettier가 CSS도 정리해요", K2)
@@ -548,9 +548,9 @@ o.append(note(1290, 340, 534, "Mac은 command+S예요.", SUB, 28, fade(1)))
 o.append(f'<div{rise(2)} style="position:absolute;left:1290px;top:430px;width:534px;display:flex;flex-direction:column;gap:18px;word-break:keep-all">'
          + p(f"font-size:30px;font-weight:700;color:{INK}", "띄어쓰기, 줄바꿈, 들여쓰기 두 칸을 맞춰요.") + p(f"font-size:28px;line-height:1.5;color:{SUB}", "뜻은 그대로예요. 줄만 읽기 좋게 바뀌어요.") + '</div>')
 o.append(p(f"position:absolute;left:96px;top:740px;width:1728px;font-family:{MONO};font-size:26px;line-height:1.5;color:{GRAY}", "$ prettier style.css", fade(3)))
-o.append(note(96, 800, 1728, "54에서 정한 Format On Save 설정이 CSS 파일에도 그대로 들어가요. 세미콜론을 빼먹은 파일은 정리가 안 돼요. 그게 문법이 틀렸다는 신호예요.", INK, 30, rise(3)))
+o.append(note(96, 800, 1728, "1강에서 정한 Format On Save 설정이 CSS 파일에도 그대로 들어가요. 세미콜론을 빼먹은 파일은 정리가 안 돼요. 그게 문법이 틀렸다는 신호예요.", INK, 30, rise(3)))
 o.append(caption("저장할 때 모양이 바뀌면 문법이 맞다는 뜻이에요.", 960, 4))
-W("style-file", o, "style.css 파일도 HTML처럼 저장하면 Prettier가 줄을 정리해요. 한 줄로 붙여 쓴 규칙이 저장하는 순간 속성마다 줄이 나뉘고 들여쓰기 두 칸이 생겨요. 위쪽 화면이 저장 전, 정리된 화면이 저장 후예요. 뜻은 그대로예요. 54에서 정한 Format On Save 설정이 CSS 파일에도 그대로 들어가요. 그래서 저장했는데 모양이 안 바뀌면 문법이 틀렸다는 신호예요. 세미콜론을 빼먹은 파일에서는 Prettier가 Missed semicolon이라는 오류를 내고 정리하지 않아요. 이건 오류 장에서 봐요. 출력은 Prettier를 실제로 실행한 결과예요.")
+W("style-file", o, "style.css 파일도 HTML처럼 저장하면 Prettier가 줄을 정리해요. 한 줄로 붙여 쓴 규칙이 저장하는 순간 속성마다 줄이 나뉘고 들여쓰기 두 칸이 생겨요. 위쪽 화면이 저장 전, 정리된 화면이 저장 후예요. 뜻은 그대로예요. 1강에서 정한 Format On Save 설정이 CSS 파일에도 그대로 들어가요. 그래서 저장했는데 모양이 안 바뀌면 문법이 틀렸다는 신호예요. 세미콜론을 빼먹은 파일에서는 Prettier가 Missed semicolon이라는 오류를 내고 정리하지 않아요. 이건 오류 장에서 봐요. 출력은 Prettier를 실제로 실행한 결과예요.")
 
 # three ways
 o = [sec("ways")] + head("CSS 붙이기", "CSS를 붙이는 방법은 세 가지예요. 수업에서는 파일로 써요", K2)
@@ -612,8 +612,8 @@ o.append(f'<div{rise(1)} style="position:absolute;left:840px;top:420px;width:984
 o.append(f'<div{rise(2)} style="position:absolute;left:840px;top:620px;width:984px;display:flex;flex-direction:column;gap:22px;word-break:keep-all">'
          + p(f"font-size:32px;font-weight:700;color:{OR}", "가격만 span으로 감싸고 class라는 속성으로 이름을 붙여요.")
          + p(f"font-size:30px;line-height:1.5;color:{INK}", "이름은 내가 짓고, 영어 소문자로 써요. price, menu-name처럼요.") + '</div>')
-o.append(caption("59에서 미뤄 둔 class를 오늘 처음 써요.", 975, 3))
-W("why-class", o, "카페 하루 페이지예요. p 규칙으로 글자 색을 바꿨더니 가격 뒤의 설명까지 한 문장이 통째로 같은 색이 됐어요. 가격 4500원만 눈에 띄게 하고 싶은데 태그 이름으로는 그 부분만 고를 수 없어요. 이럴 때 가격만 span으로 감싸고 class라는 속성으로 이름을 붙여요. 59에서 class는 다음 챕터 CSS에서 쓴다고 미뤄 뒀어요. 오늘이 그 순서예요. 이름은 내가 짓고 영어 소문자로 써요. 가격은 price, 메뉴 이름은 menu-name처럼 뜻이 보이게 지어요. 코드는 클릭하면 두 번째 모양으로 바뀌어요." + REAL)
+o.append(caption("6강에서 미뤄 둔 class를 오늘 처음 써요.", 975, 3))
+W("why-class", o, "카페 하루 페이지예요. p 규칙으로 글자 색을 바꿨더니 가격 뒤의 설명까지 한 문장이 통째로 같은 색이 됐어요. 가격 4500원만 눈에 띄게 하고 싶은데 태그 이름으로는 그 부분만 고를 수 없어요. 이럴 때 가격만 span으로 감싸고 class라는 속성으로 이름을 붙여요. 6강에서 class는 다음 챕터 CSS에서 쓴다고 미뤄 뒀어요. 오늘이 그 순서예요. 이름은 내가 짓고 영어 소문자로 써요. 가격은 price, 메뉴 이름은 menu-name처럼 뜻이 보이게 지어요. 코드는 클릭하면 두 번째 모양으로 바뀌어요." + REAL)
 
 # class selector, both ends paired by color
 CLS = SELC["class"]
@@ -657,10 +657,10 @@ x_, y_, w_, h_ = br.box(hb, 0)
 o.append(obox(x_ - 4, y_ - 4, 120 * br.s, h_ * br.s + 8, IDC, rise(2), 4, dash=True))
 o.append(f'<div{rise(3)} style="position:absolute;left:1140px;top:500px;width:684px;display:flex;flex-direction:column;gap:26px;word-break:keep-all">'
          + p(f"font-size:34px;font-weight:700;color:{IDC}", "샵(#) = 이 이름은 id예요.")
-         + p(f"font-size:30px;line-height:1.5;color:{INK}", "id는 한 페이지에 하나뿐이에요. 56에서 연락처 링크가 이동하던 바로 그 이름이에요.")
+         + p(f"font-size:30px;line-height:1.5;color:{INK}", "id는 한 페이지에 하나뿐이에요. 3강에서 연락처 링크가 이동하던 바로 그 이름이에요.")
          + p(f"font-size:30px;line-height:1.5;color:{INK}", "여러 곳에 칠하려면 id 말고 class를 써요.") + '</div>')
 o.append(caption("id는 하나뿐인 칸을 콕 집어 고를 때 써요.", 975, 3))
-W("sel-id", o, "id 선택자예요. 56에서 연락처 링크가 index.html샵contact로 이동했어요. 그때 이동한 자리가 id가 contact인 h2예요. 이 id를 CSS에서는 샵을 붙여 샵contact라고 써요. 마젠타색 두 곳이 짝이에요. 59에서 id는 한 페이지에 하나뿐이라고 했어요. 그래서 하나만 콕 집어 고를 때 써요. 여러 곳에 같은 모양을 주려면 class를 써요. 화면에서 연락처 제목만 토마토색으로 바뀐 걸 볼 수 있어요." + REAL)
+W("sel-id", o, "id 선택자예요. 3강에서 연락처 링크가 index.html샵contact로 이동했어요. 그때 이동한 자리가 id가 contact인 h2예요. 이 id를 CSS에서는 샵을 붙여 샵contact라고 써요. 마젠타색 두 곳이 짝이에요. 6강에서 id는 한 페이지에 하나뿐이라고 했어요. 그래서 하나만 콕 집어 고를 때 써요. 여러 곳에 같은 모양을 주려면 class를 써요. 화면에서 연락처 제목만 토마토색으로 바뀐 걸 볼 수 있어요." + REAL)
 
 # grouping and inside
 o = [sec("sel-group")] + head("선택자", "묶어서 고르기와 안쪽 고르기", K3)
@@ -727,7 +727,7 @@ rows = [("font-weight: 400;", dtext("안녕하세요. 김하늘이에요.", "fon
 o.append(f'<div{STAGGER(1, 140)} style="position:absolute;left:96px;top:220px;width:1728px;display:flex;flex-direction:column">' + "".join(drow(c_, d_, 520, 150) for c_, d_ in rows) + '</div>')
 o.append(note(96, 840, 1728, "bold는 700과 같은 말이에요. 제목(h1)이 굵은 건 브라우저가 기본으로 700을 줬기 때문이에요. 굵기 숫자는 글꼴에 따라 구분되지 않을 때도 있어서 400과 700 둘만 써요.", INK, 30, fade(2)))
 o.append(caption("굵게는 700, 보통은 400이에요.", 960, 3))
-W("weight", o, "font-weight는 글자 굵기예요. 400은 보통, 700은 굵게예요. bold라고 써도 700과 같아요. 제목 h1이 굵은 건 55에서 본 것처럼 브라우저가 기본으로 700을 주기 때문이에요. 그 기본값을 바꾸려면 h1 규칙에 font-weight 400을 쓰면 돼요. 마지막 줄을 보세요. 굵은 글자가 보통 글자로 바뀌어요. 숫자는 100부터 900까지 있지만 글꼴에 따라 구분되지 않을 때가 많아서 400과 700 둘만 써요.")
+W("weight", o, "font-weight는 글자 굵기예요. 400은 보통, 700은 굵게예요. bold라고 써도 700과 같아요. 제목 h1이 굵은 건 2강에서 본 것처럼 브라우저가 기본으로 700을 주기 때문이에요. 그 기본값을 바꾸려면 h1 규칙에 font-weight 400을 쓰면 돼요. 마지막 줄을 보세요. 굵은 글자가 보통 글자로 바뀌어요. 숫자는 100부터 900까지 있지만 글꼴에 따라 구분되지 않을 때가 많아서 400과 700 둘만 써요.")
 
 o = [sec("family")] + head("글자 꾸미기", "font-family는 글꼴이에요. 왼쪽부터 찾아서 처음 있는 걸 써요", K4)
 fam = [("font-family: serif;", "serif", "Haneul 안녕하세요"), ("font-family: sans-serif;", "sans-serif", "Haneul 안녕하세요"), ("font-family: monospace;", "monospace", "Haneul 안녕하세요")]
@@ -953,7 +953,7 @@ o = [sec("e-404")] + head("오류와 함정", "화면에 CSS가 하나도 안 �
 ed = Ed(96, 196, 1100, ['<link rel="stylesheet" href="sytle.css" />'], fname="index.html", fs=30, tid="ed-404", nums=[6])
 o.append(ed.html())
 o.append(underline(1, ed.cx(0, '<link rel="stylesheet" href="') + 2, ed.cx(0, '<link rel="stylesheet" href="sytle.css') + 2, ed.ly(0) + 30 * 1.5 - 2, RED, 6))
-o.append(note(1240, 200, 584, "파일 이름은 style.css인데 href에는 sytle.css라고 적었어요. 56에서 본 404와 같은 번호예요.", INK, 28, rise(1)))
+o.append(note(1240, 200, 584, "파일 이름은 style.css인데 href에는 sytle.css라고 적었어요. 3강에서 본 404와 같은 번호예요.", INK, 28, rise(1)))
 o.append(Br(96, 380, 760, 540, "e-404", tid="br-404", cw=900).html())
 # a drawn Console and Network panel with the real message
 panel = (f'<div id="dt-404" style="position:absolute;left:900px;top:380px;width:924px;height:540px;background:#FFFFFF;border:2px solid #C9CED8;border-radius:14px;overflow:hidden;font-family:{MONO};font-size:22px">'
@@ -966,7 +966,7 @@ o.append(panel)
 o.append(zoom(2, 900, 432, 924, 76, pad=30, max_scale=2.2))
 o.append(zoom_off(3))
 o.append(caption("404 Not Found: 파일을 못 찾았어요. 이름과 위치를 맞추면 돼요.", 975, 4))
-W("e-404", o, "세 번째는 가장 큰 함정이에요. link의 파일 이름이 틀렸어요. 파일은 style.css인데 href에는 sytle.css라고 적었어요. 브라우저는 파일을 못 찾고 CSS 없이 HTML만 그려요. 화면 어디에도 오류가 안 나와서 CSS가 하나도 안 먹은 것처럼 보여요. 이럴 때 F12를 열어요. Console에 404 Not Found 메시지가 나오고, Network에서는 sytle.css 줄만 빨갛게 404예요. 56에서 이미지 경로가 틀렸을 때 본 그 404와 같은 번호예요. 이름을 고치면 바로 해결돼요. 화면 속 메시지는 실제로 브라우저가 낸 글이에요." + REAL + " 개발자 도구 모양은 그림으로 그렸어요.")
+W("e-404", o, "세 번째는 가장 큰 함정이에요. link의 파일 이름이 틀렸어요. 파일은 style.css인데 href에는 sytle.css라고 적었어요. 브라우저는 파일을 못 찾고 CSS 없이 HTML만 그려요. 화면 어디에도 오류가 안 나와서 CSS가 하나도 안 먹은 것처럼 보여요. 이럴 때 F12를 열어요. Console에 404 Not Found 메시지가 나오고, Network에서는 sytle.css 줄만 빨갛게 404예요. 3강에서 이미지 경로가 틀렸을 때 본 그 404와 같은 번호예요. 이름을 고치면 바로 해결돼요. 화면 속 메시지는 실제로 브라우저가 낸 글이에요." + REAL + " 개발자 도구 모양은 그림으로 그렸어요.")
 
 o = [sec("trouble")] + head("정리", "막히면 증상부터 맞춰 보세요", K7)
 TBL = [("저장했는데 줄이 안 바뀌어요", "세미콜론이나 중괄호가 빠졌어요", "Prettier 오류의 줄 번호로 가서 ; 붙이기"),
@@ -991,7 +991,7 @@ XR = [("body", "글꼴, 글자색, 줄 간격 1.7", SELC["tag"]), ("header", "�
 o.append(f'<div{STAGGER(1, 110)} style="position:absolute;left:1010px;top:200px;width:814px;display:flex;flex-direction:column">'
          + "".join(f'<div style="height:86px;display:flex;flex-direction:column;justify-content:center;gap:2px;border-bottom:2px solid {LINE}">' + p(f"font-family:{MONO};font-size:30px;font-weight:700;color:{c}", e(s_)) + p(f"font-size:26px;color:{INK}", e(d)) + '</div>' for s_, d, c in XR) + '</div>')
 o.append(caption("HTML은 link 한 줄만 늘었어요. 나머지는 모두 style.css에서 바꿨어요.", 960, 2))
-W("x-profile", o, "실제 상황이에요. 59에서 완성한 프로필 페이지를 style.css 하나로 꾸며요. 가운데 가까운 막대를 끌면 왼쪽은 CSS 없는 페이지, 오른쪽은 style.css를 붙인 페이지예요. 제목이 한 글자씩 달라지는 걸 보세요. 오른쪽 목록이 규칙 여덟 개예요. body에 글꼴과 줄 간격을 줘서 페이지 전체를 바꾸고, header에 바탕색을, h1과 hello에 글자 크기와 색을, nav 안의 링크에서 밑줄을, h2에 크기를, 연락처 제목에 id 규칙으로 주황색을, footer에 가운데 맞춤을 줬어요. HTML은 head에 link 한 줄과 인사말 p에 class 하나만 더했어요. 이 줄들은 바로 다음 장에서 한 줄씩 읽어요. PDF에는 막대가 가운데에 있는 화면이 들어가요." + REAL, ("p8", "실제 상황"))
+W("x-profile", o, "실제 상황이에요. 6강에서 완성한 프로필 페이지를 style.css 하나로 꾸며요. 가운데 가까운 막대를 끌면 왼쪽은 CSS 없는 페이지, 오른쪽은 style.css를 붙인 페이지예요. 제목이 한 글자씩 달라지는 걸 보세요. 오른쪽 목록이 규칙 여덟 개예요. body에 글꼴과 줄 간격을 줘서 페이지 전체를 바꾸고, header에 바탕색을, h1과 hello에 글자 크기와 색을, nav 안의 링크에서 밑줄을, h2에 크기를, 연락처 제목에 id 규칙으로 주황색을, footer에 가운데 맞춤을 줬어요. HTML은 head에 link 한 줄과 인사말 p에 class 하나만 더했어요. 이 줄들은 바로 다음 장에서 한 줄씩 읽어요. PDF에는 막대가 가운데에 있는 화면이 들어가요." + REAL, ("p8", "실제 상황"))
 
 o = [sec("x-profile-css")] + head("실제 상황", "style.css 전체: 태그는 파랑, class는 주황, id는 마젠타", K6)
 FS_, LH_ = 18, 1.4
@@ -1062,7 +1062,7 @@ o.append(f'<div{rise(3)} style="position:absolute;left:1280px;top:200px;width:54
          + p(f"font-size:30px;font-weight:900;color:{K1}", "규칙을 쓰는 순서")
          + "".join(f'<div style="display:flex;flex-direction:row;gap:16px;align-items:center">{num(i + 1, K1, 26)}' + p(f"font-size:28px;line-height:1.4;color:{INK}", e(s_)) + '</div>' for i, s_ in enumerate(["style.css를 만들어요", "head에 link 한 줄을 넣어요", "누구를 꾸밀지 선택자를 정해요", "속성: 값; 줄을 적고 저장해요", "새로 고쳐서 확인해요"]))
          + p(f"font-size:30px;font-weight:900;color:{GR};margin-top:26px", "다음 챕터")
-         + p(f"font-size:28px;line-height:1.45;color:{INK}", "61 박스 모델. 글자 둘레의 여백과 테두리를 CSS로 줘요.") + '</div>')
+         + p(f"font-size:28px;line-height:1.45;color:{INK}", "8강 박스 모델. 글자 둘레의 여백과 테두리를 CSS로 줘요.") + '</div>')
 o.append(caption("오늘 배운 속성은 여덟 개예요. 나머지는 이 틀에 속성만 바꿔 끼우면 돼요.", 975, 4))
 W("recap", o, "오늘 배운 속성 여덟 개를 정리해요. color는 글자 색, background-color는 바탕색, font-size는 크기, font-weight는 굵기, font-family는 글꼴, text-align은 줄 맞춤, line-height는 줄 간격, text-decoration은 밑줄이에요. 규칙을 쓰는 순서는 다섯 단계예요. style.css를 만들고, head에 link를 넣고, 선택자를 정하고, 속성과 값을 적고, 새로 고쳐서 확인해요. 다음 챕터는 박스 모델이에요. 글자 둘레의 여백과 테두리를 CSS로 줘서 페이지가 더 페이지다워져요.", ("recap", "정리"))
 
@@ -1107,8 +1107,8 @@ for i, (ic, c, h, a, b) in enumerate(parts_):
              f'<p style="flex:1;font-size:42px;font-weight:700;color:{INK}">{e(h)}</p><p style="font-size:28px;color:{GRAY}">{page[a]}–{page[b]}쪽</p></div>')
 t.append(f'<p style="position:absolute;left:980px;top:760px;width:844px;font-size:30px;line-height:1.5;color:{SUB}">{page["trouble"]}쪽은 막힐 때, {page["recap"]}–{page["cheatsheet"]}쪽은 정리와 한 장 요약이에요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
-    f.write("\n".join(t) + "\n<aside>" + e("1파트는 59까지의 프로필이 왜 흰 바탕인지, HTML과 CSS의 역할을 보고 규칙 하나를 읽어요. 2파트는 link로 style.css를 붙이고 저장하면 Prettier가 CSS를 정리하는 것까지 봐요. 3파트는 선택자예요. 태그, class, id를 쓰고 묶기와 안쪽 고르기를 해요. 4파트는 글자 속성, 5파트는 색 쓰는 법과 바탕색이에요. 6파트는 규칙이 겹칠 때 누가 이기는지, 7파트는 소리 없이 틀리는 실수와 404예요. 마지막에 프로필과 카페 페이지를 꾸미고 F12로 읽어요.") + "</aside>\n</section>\n")
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-01T09:00:00Z"}, "lists": "css", "title": "CSS로 글자와 색 입히기 (CSS 1)", "order": ORDER, "sections": SECTIONS,
+    f.write("\n".join(t) + "\n<aside>" + e("1파트는 6강까지의 프로필이 왜 흰 바탕인지, HTML과 CSS의 역할을 보고 규칙 하나를 읽어요. 2파트는 link로 style.css를 붙이고 저장하면 Prettier가 CSS를 정리하는 것까지 봐요. 3파트는 선택자예요. 태그, class, id를 쓰고 묶기와 안쪽 고르기를 해요. 4파트는 글자 속성, 5파트는 색 쓰는 법과 바탕색이에요. 6파트는 규칙이 겹칠 때 누가 이기는지, 7파트는 소리 없이 틀리는 실수와 404예요. 마지막에 프로필과 카페 페이지를 꾸미고 F12로 읽어요.") + "</aside>\n</section>\n")
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-01T09:00:00Z"}, "lists": "css", "title": "CSS 기초: 글꼴과 색상", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},
         "designSystems": []}

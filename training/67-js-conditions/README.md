@@ -1,12 +1,12 @@
-# 67 · JS 2: 연산과 조건
+# 자바스크립트 2강 · 연산자와 조건문
 
-> 66에서 만든 `~/js-basics`의 `main.js`로 계산하고 비교해요. 비교 결과(true, false)에 따라 카페 주문마다 다른 금액을 내는 `if`, `else if`, 삼항 연산자, `switch`를 파이썬 17과 나란히 봐요. 결과는 VS Code 터미널에서 `node main.js`로 확인해요.
+> 1강에서 만든 `~/js-basics`의 `main.js`로 계산하고 비교해요. 비교 결과(true, false)에 따라 카페 주문마다 다른 금액을 내는 `if`, `else if`, 삼항 연산자, `switch`를 파이썬 프로그래밍 6강과 나란히 봐요. 결과는 VS Code 터미널에서 `node main.js`로 확인해요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/67-js-conditions/js-conditions-slides.html) · [PDF 받기](https://axroadmap.com/decks/67-js-conditions/js-conditions-slides.pdf) | [66 · JS 1: 자바스크립트 시작과 값](../66-js-values) | [68 · JS 3: 반복문 (for, while, break, continue)](../68-js-loops) |
+| [브라우저로 열기](https://axroadmap.com/decks/67-js-conditions/js-conditions-slides.html) · [PDF 받기](https://axroadmap.com/decks/67-js-conditions/js-conditions-slides.pdf) | [자바스크립트 1강 · 자바스크립트 시작하기](../66-js-values) | [자바스크립트 3강 · 반복문](../68-js-loops) |
 
 <!-- /curriculum:top -->
 
@@ -22,11 +22,11 @@
 
 ## 시작하기 전에
 
-- 66에서 Node.js를 설치하고 만든 `~/js-basics` 폴더를 VS Code로 열어요(File > Open Folder). 고칠 파일은 `main.js` 하나예요.
+- 1강에서 Node.js를 설치하고 만든 `~/js-basics` 폴더를 VS Code로 열어요(File > Open Folder). 고칠 파일은 `main.js` 하나예요.
 - Terminal > New Terminal(Windows `Ctrl+``, Mac `control+``)로 VS Code 아래쪽에 터미널을 열어요.
 - `main.js`를 고쳐 저장한 뒤 터미널에 `node main.js`를 치면 `console.log` 결과가 찍혀요. 고칠 때마다 저장하고 다시 쳐요.
-- `7 + 2` 같은 짧은 식은 터미널에 `node`만 쳐서 `>`가 나오면 바로 쳐요. 나올 때는 `.exit`를 쳐요(66).
-- 파이썬 17(`if` `elif` `else`, 한 줄 `if else`, `and` `or` `not`)과 비교하면서 봐요.
+- `7 + 2` 같은 짧은 식은 터미널에 `node`만 쳐서 `>`가 나오면 바로 쳐요. 나올 때는 `.exit`를 쳐요(1강).
+- 파이썬 프로그래밍 6강(`if` `elif` `else`, 한 줄 `if else`, `and` `or` `not`)과 비교하면서 봐요.
 
 ## 구성
 
@@ -205,7 +205,7 @@ js-conditions-slides.pdf    슬라이드 PDF
 - 터미널 줄은 `tools/demo_node.js`가 `main.js`를 `/Users/haneul/js-basics`에 두고 가상 터미널(`script`)에서 `node main.js`로 실행한 출력이에요. 그래서 숫자와 `true`가 노랗게 찍히는 Node의 색이 그대로예요. `>` 뒤의 식은 Node의 REPL에 하나씩 넣어 받은 결과예요. 실행은 리눅스의 Node.js 22.23.5로 했고, VS Code 창과 터미널 창은 그 출력을 옮겨 그린 그림이에요.
 - Node 오류 아래의 `at ...` 스택 줄(8개)은 슬라이드에서 회색 한 줄로 줄였어요.
 - 파이썬 비교 칸은 python3 3.13으로 실제로 실행한 출력이에요.
-- 이 챕터는 `++`와 `--`를 `count++;`처럼 한 줄에 혼자 쓰는 모양만 보여 줘요. 68 반복문에서 `i++`를 이어서 써요.
+- 이 챕터는 `++`와 `--`를 `count++;`처럼 한 줄에 혼자 쓰는 모양만 보여 줘요. 3강 반복문에서 `i++`를 이어서 써요.
 
 검사, HTML, PDF를 만드는 공용 도구(`check.js`, `boxcheck.js`, `playshots.js`, `build_player.js`, `export.js`)는 맨 위 [tools/](../tools)에 한 벌만 있어요. 명령은 이 폴더에서 쳐요.
 
@@ -224,6 +224,6 @@ node ../tools/export.js slides js-conditions-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 66 · JS 1: 자바스크립트 시작과 값](../66-js-values) · [커리큘럼](../README.md) · [다음: 68 · JS 3: 반복문 (for, while, break, continue) →](../68-js-loops)
+[← 이전: 자바스크립트 1강 · 자바스크립트 시작하기](../66-js-values) · [커리큘럼](../README.md) · [다음: 자바스크립트 3강 · 반복문 →](../68-js-loops)
 
 <!-- /curriculum:nav -->

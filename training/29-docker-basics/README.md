@@ -1,12 +1,12 @@
-# 29 · Docker 1 (컨테이너 실행하기)
+# Docker와 데이터베이스 1강 · 컨테이너 실행하기
 
-> 내 컴퓨터에서는 되는데 친구 컴퓨터에서는 안 되는 문제를 Docker로 풀어요. Windows와 Mac에 Docker Desktop을 설치하고, Docker Hub에서 공식 마크가 붙은 이미지를 받아서 컨테이너를 켜고 끄고 지워요. 명령은 01에서 배운 터미널에서 쳐요.
+> 내 컴퓨터에서는 되는데 친구 컴퓨터에서는 안 되는 문제를 Docker로 풀어요. Windows와 Mac에 Docker Desktop을 설치하고, Docker Hub에서 공식 마크가 붙은 이미지를 받아서 컨테이너를 켜고 끄고 지워요. 명령은 터미널과 Git 1강에서 배운 터미널에서 쳐요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/29-docker-basics/docker-basics-slides.html) · [PDF 받기](https://axroadmap.com/decks/29-docker-basics/docker-basics-slides.pdf) | [28 · 미니 프로젝트: 장바구니 (들여쓰기, items, 모듈)](../28-python-modules) | [30 · Docker 2 (컨테이너 안에 들어가기, 볼륨, compose)](../30-docker-image) |
+| [브라우저로 열기](https://axroadmap.com/decks/29-docker-basics/docker-basics-slides.html) · [PDF 받기](https://axroadmap.com/decks/29-docker-basics/docker-basics-slides.pdf) | [파이썬 프로그래밍 17강 · 미니 프로젝트: 장바구니 만들기](../28-python-modules) | [Docker와 데이터베이스 2강 · 볼륨과 Docker Compose](../30-docker-image) |
 
 <!-- /curriculum:top -->
 
@@ -26,12 +26,12 @@
 
 ## 시작하기 전에
 
-| 할 일 | 챕터 |
+| 할 일 | 강의 |
 | --- | :---: |
-| 터미널 열기, 명령 치기 | 01 |
-| Windows Git Bash 쓰기 | 02 |
-| f-string (6파트 실습 코드) | 13 |
-| 딕셔너리 `menu["latte"]` (6파트 실습 코드) | 15 |
+| 터미널 열기, 명령 치기 | 터미널과 Git 1강 |
+| Windows Git Bash 쓰기 | 터미널과 Git 2강 |
+| f-string (6파트 실습 코드) | 파이썬 프로그래밍 2강 |
+| 딕셔너리 `menu["latte"]` (6파트 실습 코드) | 파이썬 프로그래밍 4강 |
 
 - 설치에 관리자 권한이 필요해요. 회사 노트북이면 먼저 확인해요.
 - Windows는 Windows 10 22H2 또는 Windows 11 23H2 이상, 메모리 8GB 이상이 필요해요.
@@ -187,7 +187,7 @@ docker logs web
 docker run -it --name my-server ubuntu:24.04 bash
 ```
 
-프롬프트가 `root@…:/#`로 바뀌면 컨테이너 안이에요. 01에서 배운 리눅스 명령을 쳐 보고 `exit`로 나와요.
+프롬프트가 `root@…:/#`로 바뀌면 컨테이너 안이에요. 터미널과 Git 1강에서 배운 리눅스 명령을 쳐 보고 `exit`로 나와요.
 
 ```
 root@ab7c906af182:/# cat /etc/os-release | head -2
@@ -199,7 +199,7 @@ root@ab7c906af182:/# exit
 exit
 ```
 
-`exit`로 나오면 bash가 끝나서 컨테이너도 꺼져요. 켜 둔 컨테이너에 다시 들어가는 `docker exec`는 30에서 배워요.
+`exit`로 나오면 bash가 끝나서 컨테이너도 꺼져요. 켜 둔 컨테이너에 다시 들어가는 `docker exec`는 2강에서 배워요.
 
 ### 6. 파이썬 두 버전 비교
 
@@ -304,6 +304,6 @@ node ../tools/export.js slides docker-basics-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 28 · 미니 프로젝트: 장바구니 (들여쓰기, items, 모듈)](../28-python-modules) · [커리큘럼](../README.md) · [다음: 30 · Docker 2 (컨테이너 안에 들어가기, 볼륨, compose) →](../30-docker-image)
+[← 이전: 파이썬 프로그래밍 17강 · 미니 프로젝트: 장바구니 만들기](../28-python-modules) · [커리큘럼](../README.md) · [다음: Docker와 데이터베이스 2강 · 볼륨과 Docker Compose →](../30-docker-image)
 
 <!-- /curriculum:nav -->

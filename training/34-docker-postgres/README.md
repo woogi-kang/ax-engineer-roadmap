@@ -1,12 +1,12 @@
-# 34 · Docker 4 (PostgreSQL 컨테이너로 데이터베이스 쓰기)
+# Docker와 데이터베이스 6강 · PostgreSQL 컨테이너 사용하기
 
-> 33에서는 MySQL을 컨테이너로 켜서 주문을 표에 담았어요. 수업 자료나 회사에 따라 PostgreSQL을 쓰는 곳도 많아요. 이번에는 같은 순서로 PostgreSQL을 켜고, psql로 들어가 데이터베이스와 표를 만들고, 볼륨으로 주문을 지켜요. 마지막에 MySQL과 다른 점을 표 한 장으로 모아요.
+> 5강에서는 MySQL을 컨테이너로 켜서 주문을 표에 담았어요. 수업 자료나 회사에 따라 PostgreSQL을 쓰는 곳도 많아요. 이번에는 같은 순서로 PostgreSQL을 켜고, psql로 들어가 데이터베이스와 표를 만들고, 볼륨으로 주문을 지켜요. 마지막에 MySQL과 다른 점을 표 한 장으로 모아요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/34-docker-postgres/docker-postgres-slides.html) · [PDF 받기](https://axroadmap.com/decks/34-docker-postgres/docker-postgres-slides.pdf) | [33 · Docker 3 (MySQL 컨테이너)](../33-docker-mysql) | [35 · Docker 5 (명령어 한눈에 보기)](../35-docker-cli) |
+| [브라우저로 열기](https://axroadmap.com/decks/34-docker-postgres/docker-postgres-slides.html) · [PDF 받기](https://axroadmap.com/decks/34-docker-postgres/docker-postgres-slides.pdf) | [Docker와 데이터베이스 5강 · MySQL 컨테이너 실행하기](../33-docker-mysql) | [Docker와 데이터베이스 7강 · Docker 명령어 정리](../35-docker-cli) |
 
 <!-- /curriculum:top -->
 
@@ -23,15 +23,15 @@
 
 ## 시작하기 전에
 
-| 할 일 | 챕터 |
+| 할 일 | 강의 |
 | --- | :---: |
-| `docker run -d --name -p`, `ps`, `ps -a`, `stop`, `rm`, `logs`, 포트 겹침 오류 | 29 |
-| `docker exec -it`, 볼륨 `-v 이름:경로`, `-v ./폴더:경로`, `compose.yaml`, `docker compose up -d`, `down` | 30 |
-| `docker exec 이름 명령`으로 명령 하나만 실행 | 31 |
-| 데이터베이스, 표, 행과 열, 기본 키, SQL 문장 읽기 | 32 |
-| MySQL 컨테이너로 같은 순서 해 보기 | 33 |
+| `docker run -d --name -p`, `ps`, `ps -a`, `stop`, `rm`, `logs`, 포트 겹침 오류 | 1강 |
+| `docker exec -it`, 볼륨 `-v 이름:경로`, `-v ./폴더:경로`, `compose.yaml`, `docker compose up -d`, `down` | 2강 |
+| `docker exec 이름 명령`으로 명령 하나만 실행 | 3강 |
+| 데이터베이스, 표, 행과 열, 기본 키, SQL 문장 읽기 | 4강 |
+| MySQL 컨테이너로 같은 순서 해 보기 | 5강 |
 
-Docker Desktop을 켜 두고 따라 쳐요. 터미널은 macOS 터미널이나 Windows Git Bash를 써요. 33의 MySQL 컨테이너가 켜져 있어도 포트가 3306과 5432로 달라서 같이 켤 수 있어요.
+Docker Desktop을 켜 두고 따라 쳐요. 터미널은 macOS 터미널이나 Windows Git Bash를 써요. 5강의 MySQL 컨테이너가 켜져 있어도 포트가 3306과 5432로 달라서 같이 켤 수 있어요.
 
 ## 구성
 
@@ -81,7 +81,7 @@ Docker Desktop을 켜 두고 따라 쳐요. 터미널은 macOS 터미널이나 W
 ### 계정과 비밀번호
 
 - 공식 이미지는 관리자 계정 `postgres`를 만들고, 비밀번호는 `-e POSTGRES_PASSWORD`로 정해요. 이 값이 없으면 켜지지 않아요.
-- `-e POSTGRES_USER=cafe`를 주면 관리자 이름이 `cafe`로 바뀌고 `postgres` 계정은 생기지 않아요. 33의 `MYSQL_USER`는 root 옆에 일반 계정을 하나 더 만드는 것이라 반대예요.
+- `-e POSTGRES_USER=cafe`를 주면 관리자 이름이 `cafe`로 바뀌고 `postgres` 계정은 생기지 않아요. 5강의 `MYSQL_USER`는 root 옆에 일반 계정을 하나 더 만드는 것이라 반대예요.
 - 일반 계정은 `CREATE USER app WITH PASSWORD 'app1234';`로 만들어요. 데이터베이스를 만들 권한이 없어요.
 - 컨테이너 안(`docker exec`)에서 들어오면 비밀번호를 묻지 않아요. 밖에서 5432번으로 붙으면 비밀번호를 물어요. 나중에 파이썬 앱이 붙을 때 이 비밀번호가 필요해요.
 - `POSTGRES_`로 시작하는 `-e`와 init 폴더는 데이터 폴더가 비어 있을 때 처음 한 번만 쓰여요.
@@ -291,9 +291,9 @@ docker compose exec pg psql -U postgres -d cafe -c "SELECT * FROM menu;"
 | `docker compose exec pg psql -U postgres -d cafe` | compose 서비스로 들어가기 |
 | `docker compose down -v` | 볼륨까지 지우기 |
 
-### 33 MySQL과 비교
+### 5강 MySQL과 비교
 
-| | 33 MySQL | 34 PostgreSQL |
+| | 5강 MySQL | 6강 PostgreSQL |
 | --- | --- | --- |
 | 이미지 | `mysql:8.4` | `postgres:18` |
 | 관리자 | `root` | `postgres` |
@@ -360,6 +360,6 @@ node ../tools/export.js slides docker-postgres-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 33 · Docker 3 (MySQL 컨테이너)](../33-docker-mysql) · [커리큘럼](../README.md) · [다음: 35 · Docker 5 (명령어 한눈에 보기) →](../35-docker-cli)
+[← 이전: Docker와 데이터베이스 5강 · MySQL 컨테이너 실행하기](../33-docker-mysql) · [커리큘럼](../README.md) · [다음: Docker와 데이터베이스 7강 · Docker 명령어 정리 →](../35-docker-cli)
 
 <!-- /curriculum:nav -->

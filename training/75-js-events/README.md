@@ -1,12 +1,12 @@
-# 75 · JS 10: 이벤트로 버튼에 반응하기
+# 자바스크립트 9강 · 이벤트 처리
 
-> 74에서 `main.js`로 화면의 글자를 바꿨지만, 그 코드는 페이지를 열 때 한 번만 실행됐어요. 이번에는 버튼을 누를 때, 칸에 글자를 칠 때, 주문서를 보낼 때마다 함수가 실행되도록 `addEventListener`로 맡기는 법을 배워요. 이벤트 객체와 `event.target`, 페이지 이동을 막는 `preventDefault`도 다뤄요. 실습은 74의 `~/js-web` 폴더(`index.html`, `style.css`, `main.js`)를 Live Preview로 열고 F12 Console로 확인해요.
+> 8강에서 `main.js`로 화면의 글자를 바꿨지만, 그 코드는 페이지를 열 때 한 번만 실행됐어요. 이번에는 버튼을 누를 때, 칸에 글자를 칠 때, 주문서를 보낼 때마다 함수가 실행되도록 `addEventListener`로 맡기는 법을 배워요. 이벤트 객체와 `event.target`, 페이지 이동을 막는 `preventDefault`도 다뤄요. 실습은 8강의 `~/js-web` 폴더(`index.html`, `style.css`, `main.js`)를 Live Preview로 열고 F12 Console로 확인해요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/75-js-events/js-events-slides.html) · [PDF 받기](https://axroadmap.com/decks/75-js-events/js-events-slides.pdf) | [74 · JS 9: DOM으로 화면 바꾸기](../74-js-dom) | [76 · JS 11: 예외 처리 (try, catch, finally, throw)](../76-js-try-catch) |
+| [브라우저로 열기](https://axroadmap.com/decks/75-js-events/js-events-slides.html) · [PDF 받기](https://axroadmap.com/decks/75-js-events/js-events-slides.pdf) | [자바스크립트 8강 · DOM 조작](../74-js-dom) | [자바스크립트 10강 · 예외 처리](../76-js-try-catch) |
 
 <!-- /curriculum:top -->
 
@@ -22,10 +22,10 @@
 
 ## 시작하기 전에
 
-- 74의 `~/js-web` 폴더를 그대로 써요. `index.html`은 화면, `style.css`는 모양(74의 `.soldout`), `main.js`는 동작이에요. `script` 태그는 74처럼 `body` 맨 끝에 있어요.
-- VS Code로 폴더를 열고 `index.html`에서 Show Preview를 누르면 Live Preview 서버가 `http://127.0.0.1:3000`에서 켜져요. Console을 보려면 Chrome에서 `http://127.0.0.1:3000/index.html`을 열고 F12(Mac `Cmd+Option+I`)를 눌러 Console 탭을 골라요. 54의 `launch.json`으로 F5를 눌러 열어도 돼요.
+- 8강의 `~/js-web` 폴더를 그대로 써요. `index.html`은 화면, `style.css`는 모양(74의 `.soldout`), `main.js`는 동작이에요. `script` 태그는 8강처럼 `body` 맨 끝에 있어요.
+- VS Code로 폴더를 열고 `index.html`에서 Show Preview를 누르면 Live Preview 서버가 `http://127.0.0.1:3000`에서 켜져요. Console을 보려면 Chrome에서 `http://127.0.0.1:3000/index.html`을 열고 F12(Mac `Cmd+Option+I`)를 눌러 Console 탭을 골라요. HTML과 CSS 1강의 `launch.json`으로 F5를 눌러 열어도 돼요.
 - 예제마다 `index.html`의 `h1` 아래 내용과 `main.js`를 바꿔 저장해요. 화면이 안 바뀌면 새로 고침(`Ctrl+R`, Mac `Cmd+R`)해요.
-- 58의 form, 67의 `if`와 `Number()`, 69의 함수와 `setTimeout`, 70의 객체와 `for...of`, 71의 `find`와 `reduce`, 74의 `querySelector` `textContent` `createElement` `append` `classList`를 이어서 써요.
+- HTML과 CSS 5강의 form, 2강의 `if`와 `Number()`, 4강의 함수와 `setTimeout`, 5강의 객체와 `for...of`, 6강의 `find`와 `reduce`, 8강의 `querySelector` `textContent` `createElement` `append` `classList`를 이어서 써요.
 
 ## 구성
 
@@ -33,7 +33,7 @@
 | --- | --- | --- |
 | 들어가기 | 1~2 | 표지, 순서 |
 | 1 · 누르면 실행하기 | 3~9 | 눌러도 안 늘어나는 카운터, `js-web` 폴더와 Live Preview, F12, 큰 그림, 가장 짧은 `addEventListener`, 세 칸으로 읽기, 실행 순서, 눌러 보기 |
-| 2 · 클릭으로 화면 바꾸기 | 10~12 | 70의 카운터 완성, 빼기 버튼, 이름 붙인 함수 넘기기 |
+| 2 · 클릭으로 화면 바꾸기 | 10~12 | 5강의 카운터 완성, 빼기 버튼, 이름 붙인 함수 넘기기 |
 | 3 · 이벤트 객체와 target | 13~14 | `event`, `event.type`, `event.target`, `querySelectorAll`로 버튼 세 개 |
 | 4 · 입력과 보내기 | 15~19 | `input`과 `value`, 보내면 새로 열리는 주문서, `preventDefault`, form에 거는 이유(`required`, Enter), 세 이벤트 정리 |
 | 5 · 앞에서 배운 것과 비교 | 20~21 | HTML의 `onclick`, 69 `setTimeout`, 58 form, `node main.js` |
@@ -57,7 +57,7 @@ button.addEventListener("click", 함수)   ← 우리가 미리 적어 둔 한 �
 ```
 
 - `main.js`는 페이지를 열 때 위에서 아래로 한 번 실행되고 끝나요. 누를 때마다 실행할 코드는 함수에 담아 `addEventListener`로 브라우저에 맡겨요.
-- 함수를 부르는 건 브라우저예요. 69의 `setTimeout`이 시간이 지나면 불렀다면, `addEventListener`는 그 일이 일어나면 불러요.
+- 함수를 부르는 건 브라우저예요. 4강의 `setTimeout`이 시간이 지나면 불렀다면, `addEventListener`는 그 일이 일어나면 불러요.
 - 이벤트 이름은 브라우저가 정해 둔 소문자 글자예요. 오늘은 `"click"`, `"input"`, `"submit"` 세 가지를 써요. `on`은 붙이지 않아요.
 - 브라우저는 함수를 부를 때 이벤트 객체를 넣어 줘요. `event.type`은 무슨 일, `event.target`은 그 일이 일어난 태그예요.
 - 칸에 친 글자는 `value`에 들어 있고, 숫자 칸이어도 늘 글자예요.
@@ -279,7 +279,7 @@ form.addEventListener("submit", (event) => {
 
 ### 8. 장바구니 합계
 
-담기 버튼 셋(`class="add"`)과 마지막 빼기 버튼으로 만든 장바구니는 슬라이드 27쪽에 전체 코드가 있어요. 누른 버튼의 글자로 71의 `find`를 써서 메뉴를 찾아 `push`하고, 합계는 71의 `reduce`로 구해요. 아메리카노, 모카, 녹차를 담으면 `합계: 14800원`, 마지막 빼기를 누르면 `합계: 10000원`이에요.
+담기 버튼 셋(`class="add"`)과 마지막 빼기 버튼으로 만든 장바구니는 슬라이드 27쪽에 전체 코드가 있어요. 누른 버튼의 글자로 6강의 `find`를 써서 메뉴를 찾아 `push`하고, 합계는 6강의 `reduce`로 구해요. 아메리카노, 모카, 녹차를 담으면 `합계: 14800원`, 마지막 빼기를 누르면 `합계: 10000원`이에요.
 
 ### 9. 메뉴 검색
 
@@ -365,7 +365,7 @@ show(menus);
   js-events-slides.pdf    슬라이드 PDF
   tools/
     samples/         예제마다 index.html과 main.js (저장 전 모양)
-    style.css        74의 style.css (.soldout)
+    style.css        8강의 style.css (.soldout)
     demo.js          Prettier로 저장한 뒤 실제 Chromium에서 누르고 치고 보내며 화면과 Console을 받아요
     bubble.js        required 말풍선을 한국어 Chromium 창째로 찍어요
     out/             만든 화면(png), Prettier 결과, console.json
@@ -375,7 +375,7 @@ show(menus);
 - 브라우저 화면은 `python3 -m http.server`로 Live Preview와 같은 주소(`127.0.0.1:3000`)에 띄운 페이지를 xvfb 위의 실제 Chromium(한국어)에서 누르고 쳐서 찍었어요. 리눅스 글꼴이라 수강생 화면과 글꼴이 다를 수 있어요.
 - Console 칸은 그때 DevTools 프로토콜(`Runtime.consoleAPICalled`, `exceptionThrown`)로 받은 값으로 그린 그림이에요. 같은 줄이 이어지면 Chrome처럼 한 줄로 접고 숫자를 붙였어요.
 - 9쪽은 눌러 보기 장이에요. 슬라이드 안의 진짜 버튼에 `addEventListener`가 붙어 있고, PDF에는 처음 화면만 들어가요.
-- 74의 약속을 따라요. `~/js-web`, `script`는 `body` 맨 끝, 데이터는 74의 `menus` 배열이에요. 품절인 라떼는 장바구니와 주문서 메뉴에서 뺐어요.
+- 8강의 약속을 따라요. `~/js-web`, `script`는 `body` 맨 끝, 데이터는 8강의 `menus` 배열이에요. 품절인 라떼는 장바구니와 주문서 메뉴에서 뺐어요.
 - 다루지 않는 것: `removeEventListener`, `change` `keydown` `mouseover` 같은 다른 이벤트, 이벤트 버블링과 위임, `currentTarget`, `dataset`, `innerHTML`, `form.reset()`, `onclick` 속성으로 만들기(읽기만).
 
 검사, HTML, PDF를 만드는 공용 도구(`check.js`, `build_player.js`, `export.js`)는 맨 위 [tools/](../tools)에 한 벌만 있어요. 명령은 이 폴더에서 쳐요.
@@ -395,6 +395,6 @@ node ../tools/export.js slides js-events-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 74 · JS 9: DOM으로 화면 바꾸기](../74-js-dom) · [커리큘럼](../README.md) · [다음: 76 · JS 11: 예외 처리 (try, catch, finally, throw) →](../76-js-try-catch)
+[← 이전: 자바스크립트 8강 · DOM 조작](../74-js-dom) · [커리큘럼](../README.md) · [다음: 자바스크립트 10강 · 예외 처리 →](../76-js-try-catch)
 
 <!-- /curriculum:nav -->

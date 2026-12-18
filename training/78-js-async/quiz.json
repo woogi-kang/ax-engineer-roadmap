@@ -124,7 +124,7 @@
             "`try { await ... } catch (error) { ... }`로 감싸서 받아요"
           ],
           "answer": 2,
-          "explain": "`await` 줄을 `try`로 감싸면 76에서 배운 `catch (error)`에서 실패 이유를 받을 수 있어요.",
+          "explain": "`await` 줄을 `try`로 감싸면 10강에서 배운 `catch (error)`에서 실패 이유를 받을 수 있어요.",
           "page": 21
         },
         {

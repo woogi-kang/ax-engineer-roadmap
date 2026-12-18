@@ -599,8 +599,8 @@ TIMED = " 오른쪽 초록 칸의 초는 node main.js를 친 뒤 그 줄이 나�
 # cover
 # =====================================================================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#F2C94C;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 78</p>',
-       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">동기와 비동기<br>기다리는 일을<br>순서대로</h1>',
+       '<p style="font-size:28px;font-weight:700;color:#F2C94C;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 자바스크립트 12강</p>',
+       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">동기와 비동기</h1>',
        '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">커피가 나오는 동안 멈추지 않고<br>다 되면 이어서 하는 코드를 써요</p>']
 CL = 1060
 cov.append(p(f"position:absolute;left:{CL}px;top:250px;font-size:26px;font-weight:700;color:#BFC6D4", "바리스타의 4초", rise(2)))
@@ -615,13 +615,13 @@ cov.append(f'<div{rise(3)} style="position:absolute;left:{CL + 190}px;top:580px;
            + p("font-size:26px;font-weight:700;color:#8FB4F5;white-space:nowrap", "2번 손님 주문 접수") + '</div>')
 cov.append(p(f"position:absolute;left:{CL}px;top:720px;font-family:{MONO};font-size:30px;font-weight:700;color:#7FD4C9", "await makeCoffee(\"라떼\");", rise(4)))
 cov.append(shine(5, "cov-h1"))
-W("cover", cov, "기다리는 일을 순서대로 처리하는 법을 배워요. 지금까지 쓴 코드는 위에서 아래로 한 줄씩 바로 끝났어요. 커피를 내리는 3초처럼 기다려야 하는 일이 끼면 이야기가 달라져요. 기다리는 동안 전부 멈추거나, 안 멈추게 했더니 순서가 뒤엉켜요. 오늘은 69에서 배운 setTimeout과 콜백에서 출발해서 Promise, then과 catch, async와 await까지 가요. 마지막에는 76에서 배운 try catch로 제조 실패를 처리해요.")
+W("cover", cov, "기다리는 일을 순서대로 처리하는 법을 배워요. 지금까지 쓴 코드는 위에서 아래로 한 줄씩 바로 끝났어요. 커피를 내리는 3초처럼 기다려야 하는 일이 끼면 이야기가 달라져요. 기다리는 동안 전부 멈추거나, 안 멈추게 했더니 순서가 뒤엉켜요. 오늘은 4강에서 배운 setTimeout과 콜백에서 출발해서 Promise, then과 catch, async와 await까지 가요. 마지막에는 10강에서 배운 try catch로 제조 실패를 처리해요.")
 ORDER.append("toc")
 
 # =====================================================================================================================
 # setup
 # =====================================================================================================================
-o = [sec("setup")] + head("들어가기", "66에서 만든 js-basics 폴더의 main.js를 node로 실행해요", WEB)
+o = [sec("setup")] + head("들어가기", "1강에서 만든 js-basics 폴더의 main.js를 node로 실행해요", WEB)
 TREE = [("js-basics/", INK, 0, True, None), ("main.js", JSC, 1, False, "예제마다 바꿔 저장할 파일")]
 for i, (n_, c_, d, folder, t_) in enumerate(TREE):
     y = 230 + i * 76
@@ -631,7 +631,7 @@ for i, (n_, c_, d, folder, t_) in enumerate(TREE):
         o.append(tag(96 + d * 56 + tw(s_, 34) + 30, y + 32, t_, c_, 1, 26))
 st = Term(96, 420, 820, [("out", [NODE_V])], 28, cmd="node -v", attrs=rise(1))
 o.append(st.html())
-o.append(tag(96, st.top + st.h + 40, "66에서 설치한 Node.js 버전이 나오면 준비 끝이에요", GRAY, 1, 26, lead=False))
+o.append(tag(96, st.top + st.h + 40, "1강에서 설치한 Node.js 버전이 나오면 준비 끝이에요", GRAY, 1, 26, lead=False))
 STEPS = [("VS Code에서 js-basics 폴더 열기", "File > Open Folder"), ("터미널 열기", "Terminal > New Terminal · Windows Ctrl+` · Mac control+`"),
          ("node main.js 치고 기다리기", "오늘 예제는 몇 초 뒤에 줄이 나와요"), ("main.js를 고치고 저장한 뒤 다시 실행", "↑ 키를 누르면 앞 명령이 다시 나와요")]
 for i, (t_, s2) in enumerate(STEPS):
@@ -639,7 +639,7 @@ for i, (t_, s2) in enumerate(STEPS):
     o.append(f'<div{rise(2 + i)} style="position:absolute;left:1010px;top:{y}px;width:810px;display:flex;flex-direction:row;align-items:center;gap:26px">'
              + num(i + 1, JSC, 40) + '<div style="display:flex;flex-direction:column;gap:4px">' + p(f"font-size:32px;font-weight:700;color:{INK};word-break:keep-all", e(t_)) + p(f"font-size:24px;color:{GRAY}", e(s2)) + '</div></div>')
 o.append(caption("오늘은 터미널 줄 옆에 그 줄이 나온 시각(초)을 초록 칸으로 붙여 둬요. 실제 터미널에는 나오지 않아요.", 920, 6))
-W("setup", o, "66에서 만든 js-basics 폴더를 그대로 써요. VS Code에서 폴더를 열고 Terminal 메뉴의 New Terminal로 아래쪽 터미널을 열어요. node -v를 쳐서 버전이 나오면 준비가 끝났어요. 오늘 예제는 node main.js를 치고 나서 몇 초 뒤에 줄이 나와요. 바로 끝나지 않는다고 놀라지 말고 기다려요. 슬라이드의 터미널에는 줄마다 몇 초에 나왔는지 초록 칸으로 붙여 뒀어요. 실제 터미널에는 이 칸이 없어요." + " node -v 줄은 이 덱을 만든 Node.js로 실제로 친 결과예요.")
+W("setup", o, "1강에서 만든 js-basics 폴더를 그대로 써요. VS Code에서 폴더를 열고 Terminal 메뉴의 New Terminal로 아래쪽 터미널을 열어요. node -v를 쳐서 버전이 나오면 준비가 끝났어요. 오늘 예제는 node main.js를 치고 나서 몇 초 뒤에 줄이 나와요. 바로 끝나지 않는다고 놀라지 말고 기다려요. 슬라이드의 터미널에는 줄마다 몇 초에 나왔는지 초록 칸으로 붙여 뒀어요. 실제 터미널에는 이 칸이 없어요." + " node -v 줄은 이 덱을 만든 Node.js로 실제로 친 결과예요.")
 
 # =====================================================================================================================
 # Part 1: why
@@ -667,7 +667,7 @@ o.append(underline(4, T.sx(0), T.sx(3), 922, RED, 5))
 W("why-block", o, "바리스타가 한 명인 카페를 코드로 흉내 냈어요. brew 함수는 커피가 나올 때까지 while 반복으로 그 자리에서 기다려요. 실행해 보면 1번 손님 라떼가 나올 때까지 3초 동안 터미널이 아무것도 안 해요. 2번 손님은 주문만 하려고 3초를 서서 기다렸어요. 코드는 위에서 아래로 한 줄씩, 앞 줄이 끝나야 다음 줄로 가요. 이렇게 앞 일이 끝나야 다음 일을 하는 것을 동기라고 불러요. 바로 끝나는 줄만 있을 때는 문제가 없지만, 기다리는 일이 끼면 그동안 전부 멈춰요. Date.now는 지금 시각을 밀리초로 알려 주는 함수예요. 오늘은 3초를 기다리는 흉내에만 썼고 따로 배우지 않아요." + REAL + PRET + TIMED, ("p1", "기다리는 일이 끼면"))
 
 # tangle
-o = [sec("why-tangle")] + head(P1, "69의 setTimeout으로 안 멈추게 했더니 순서가 뒤엉켜요")
+o = [sec("why-tangle")] + head(P1, "4강의 setTimeout으로 안 멈추게 했더니 순서가 뒤엉켜요")
 ed = eds("tangle", 96, 196, 1010, 29)
 con = tm("tangle", 1146, 196, 678, 24)
 o.append(ed.html())
@@ -684,7 +684,7 @@ o.append(T.dot(840, 0, RED, "라떼 받아 가세요", 4, side="above"))
 o.append(T.dot(840, 3, GR, "라떼 나왔어요", 4, side="above"))
 o.append(T.bar(866, 0, 3, WAIT, "타이머 3초", 4, h=40, fs=20, solid=False))
 o.append(caption("커피가 나오기 3초 전에 받아 가라고 했어요. 기다렸다가 다음 줄을 하게 할 방법이 필요해요.", 690, 5, left=1146, w=678))
-W("why-tangle", o, "69에서 배운 setTimeout을 쓰면 기다리는 동안 멈추지 않아요. setTimeout은 3초 뒤에 할 일을 맡겨 두고 바로 다음 줄로 가요. 그래서 2번 손님 주문도 바로 받았어요. 그런데 받아 가세요 줄도 바로 찍혔어요. 라떼는 3초 뒤에 나왔는데 손님은 이미 빈손으로 받으러 왔어요. 멈추지 않으니까 순서가 뒤엉켰어요. 다 되면 그다음 일을 하게 만드는 방법이 필요해요." + REAL + PRET + TIMED)
+W("why-tangle", o, "4강에서 배운 setTimeout을 쓰면 기다리는 동안 멈추지 않아요. setTimeout은 3초 뒤에 할 일을 맡겨 두고 바로 다음 줄로 가요. 그래서 2번 손님 주문도 바로 받았어요. 그런데 받아 가세요 줄도 바로 찍혔어요. 라떼는 3초 뒤에 나왔는데 손님은 이미 빈손으로 받으러 왔어요. 멈추지 않으니까 순서가 뒤엉켰어요. 다 되면 그다음 일을 하게 만드는 방법이 필요해요." + REAL + PRET + TIMED)
 
 # pyramid
 o = [sec("why-pyramid")] + head(P1, "다 되면 다음 일을 콜백으로 넘기면, 단계마다 안쪽으로 파고들어요")
@@ -696,7 +696,7 @@ for k, (li, n_, col) in enumerate([(7, 7, "#2459C9"), (8, 5, "#1F8A4C"), (9, 3, 
 con = tm("pyramid", 1146, 196, 678, 24)
 o.append(con.html())
 o.append(note(1146, 560, 678, "단계가 하나 늘 때마다 한 칸씩 더 안으로 들어가요. 여기에 실패 처리까지 단계마다 붙이면 읽기 어려워져요. 이런 모양을 콜백 지옥이라고 불러요.", INK, 28, rise(5)))
-W("why-pyramid", o, "다 되면 할 일을 함수로 넘기면 순서는 맞출 수 있어요. 69에서 배운 콜백이에요. step 함수는 시간이 지나면 글자를 찍고 넘겨받은 next를 불러요. 접수가 끝나면 제조, 제조가 끝나면 진동벨, 진동벨 다음 픽업이에요. 터미널을 보면 1초, 3초, 4초에 순서대로 나와요. 그런데 코드는 단계마다 한 칸씩 안으로 파고들어 계단이 생겼어요. 단계가 열 개면 열 칸이에요. 단계마다 실패 처리까지 붙이면 어디가 어디인지 찾기 어려워요. 이런 모양을 콜백 지옥이라고 불러요. 오늘은 이 계단을 한 줄씩 아래로 펴는 방법을 배워요." + REAL + PRET + TIMED)
+W("why-pyramid", o, "다 되면 할 일을 함수로 넘기면 순서는 맞출 수 있어요. 4강에서 배운 콜백이에요. step 함수는 시간이 지나면 글자를 찍고 넘겨받은 next를 불러요. 접수가 끝나면 제조, 제조가 끝나면 진동벨, 진동벨 다음 픽업이에요. 터미널을 보면 1초, 3초, 4초에 순서대로 나와요. 그런데 코드는 단계마다 한 칸씩 안으로 파고들어 계단이 생겼어요. 단계가 열 개면 열 칸이에요. 단계마다 실패 처리까지 붙이면 어디가 어디인지 찾기 어려워요. 이런 모양을 콜백 지옥이라고 불러요. 오늘은 이 계단을 한 줄씩 아래로 펴는 방법을 배워요." + REAL + PRET + TIMED)
 
 # big picture
 o = [sec("big")] + head(P1, "동기는 끝날 때까지 기다리고, 비동기는 맡겨 두고 다음 줄로 가요")
@@ -759,7 +759,7 @@ for k, (bell, sec_, li) in enumerate([(12, 3, 6), (13, 1, 7), (14, 2, 8)]):
     o.append(T.bar(y, 0, sec_, WAIT, f"{sec_}초", 1 + k, h=46, solid=False))
     o.append(T.dot(y + 23, sec_, PRM, "", 1 + k, r=13))
 o.append(box(4, con.left + 10, con.ry(1) + 2, con.w - 20, con.ys[1][1] * 3 - 4, PRM, 4, 8))
-W("timers", o, "69의 진동벨 예제에 하나를 더했어요. 12번은 3초, 13번은 1초, 14번은 2초 뒤에 울리게 맡겼어요. 주문을 다 받았어요 줄이 가장 먼저 찍히고, 진동벨은 13번, 14번, 12번 순서로 울려요. 맡겨 둔 일은 코드에 적은 순서가 아니라 먼저 끝나는 순서로 돌아와요. 실제 카페에서도 늦게 주문한 아메리카노가 먼저 나올 때가 있죠. 그래서 그래서 순서를 지켜야 하는 일은 따로 이어 줘야 해요." + REAL + PRET + TIMED)
+W("timers", o, "4강의 진동벨 예제에 하나를 더했어요. 12번은 3초, 13번은 1초, 14번은 2초 뒤에 울리게 맡겼어요. 주문을 다 받았어요 줄이 가장 먼저 찍히고, 진동벨은 13번, 14번, 12번 순서로 울려요. 맡겨 둔 일은 코드에 적은 순서가 아니라 먼저 끝나는 순서로 돌아와요. 실제 카페에서도 늦게 주문한 아메리카노가 먼저 나올 때가 있죠. 그래서 그래서 순서를 지켜야 하는 일은 따로 이어 줘야 해요." + REAL + PRET + TIMED)
 
 # noreturn
 o = [sec("noreturn")] + head(P2, "setTimeout 안에서 return해도 바깥은 결과를 못 받아요")
@@ -777,7 +777,7 @@ o.append(p(f"position:absolute;left:760px;top:{SY}px;font-size:28px;font-weight:
 o.append(pill(760, SY + 56, '"라떼 완성"', WAIT, 30, rise(4)))
 o.append(tag(1060, SY + 90, "brew는 이미 끝나서 받을 사람이 없어요", WAIT, 4, 28))
 o.append(note(96, 900, 1728, "결과가 나중에 나오는 함수는 값 대신 결과를 나중에 줄 약속을 돌려줘야 해요. 그 약속이 다음 파트의 Promise예요.", INK, 30, rise(5)))
-W("noreturn", o, "기다린 결과를 return으로 돌려받으려고 하면 안 돼요. brew를 부르면 setTimeout으로 일을 맡기고 바로 끝나요. 69에서 본 것처럼 return이 없는 함수는 undefined를 돌려줘요. 그래서 0초에 받은 커피는 undefined예요. 2초 뒤에 화살표 함수 안의 return이 실행되지만, 그 값은 setTimeout에게 돌아갈 뿐 brew를 부른 쪽은 이미 다음 줄로 지나갔어요. 결과가 나중에 나오는 함수는 값 대신 나중에 결과를 줄 약속을 돌려줘야 해요. 그게 다음 파트의 Promise예요." + REAL + PRET + TIMED)
+W("noreturn", o, "기다린 결과를 return으로 돌려받으려고 하면 안 돼요. brew를 부르면 setTimeout으로 일을 맡기고 바로 끝나요. 4강에서 본 것처럼 return이 없는 함수는 undefined를 돌려줘요. 그래서 0초에 받은 커피는 undefined예요. 2초 뒤에 화살표 함수 안의 return이 실행되지만, 그 값은 setTimeout에게 돌아갈 뿐 brew를 부른 쪽은 이미 다음 줄로 지나갔어요. 결과가 나중에 나오는 함수는 값 대신 나중에 결과를 줄 약속을 돌려줘야 해요. 그게 다음 파트의 Promise예요." + REAL + PRET + TIMED)
 
 # =====================================================================================================================
 # Part 3: Promise
@@ -815,9 +815,9 @@ o.append(box(3, con.left + 10, con.ry(0) + 2, con.w - 20, con.ys[0][1] - 4, PRM,
 o.append(box(4, con.left + 10, con.ry(1) + 2, con.w - 20, con.ys[1][1] - 4, OK_, 4, 8))
 o.append(tag(1196, con.top + con.h + 44, "0초: 기다리는 중 (pending)", PRM, 3, 26, lead=False))
 o.append(tag(1196, con.top + con.h + 92, "3초: 결과 '라떼 완성'이 들어 있어요", OK_, 4, 26, lead=False))
-o.append(note(1196, con.top + con.h + 150, 628, "new는 76의 new Error처럼 새 물건을 만들 때 붙여요.", GRAY, 24, rise(4)))
+o.append(note(1196, con.top + con.h + 150, 628, "new는 10강의 new Error처럼 새 물건을 만들 때 붙여요.", GRAY, 24, rise(4)))
 o.append(whybox("결과가 나중에 나와도 함수가 진동벨을 바로 돌려주니, 받는 쪽이 들고 기다릴 수 있어요.", 5))
-W("promise", o, "진동벨을 직접 만들어요. makeCoffee는 new Promise로 진동벨을 만들어 바로 돌려줘요. new Promise 괄호 안에는 함수를 넘겨요. 그 함수는 resolve를 받아요. resolve는 다 됐어요 버튼이에요. 2초 뒤에 resolve에 결과 글자를 넣고 불러요. bell을 바로 찍으면 Node가 Promise { <pending> }을 보여 줘요. 아직 기다리는 중이라는 뜻이에요. 3초 뒤에 다시 찍으면 Promise { '라떼 완성' }이에요. 진동벨 안에 결과가 들어갔어요. new는 76에서 new Error로 오류를 만들 때 본 말이에요. 새 물건을 만들 때 붙여요." + REAL + PRET + TIMED)
+W("promise", o, "진동벨을 직접 만들어요. makeCoffee는 new Promise로 진동벨을 만들어 바로 돌려줘요. new Promise 괄호 안에는 함수를 넘겨요. 그 함수는 resolve를 받아요. resolve는 다 됐어요 버튼이에요. 2초 뒤에 resolve에 결과 글자를 넣고 불러요. bell을 바로 찍으면 Node가 Promise { <pending> }을 보여 줘요. 아직 기다리는 중이라는 뜻이에요. 3초 뒤에 다시 찍으면 Promise { '라떼 완성' }이에요. 진동벨 안에 결과가 들어갔어요. new는 10강에서 new Error로 오류를 만들 때 본 말이에요. 새 물건을 만들 때 붙여요." + REAL + PRET + TIMED)
 
 # then
 o = [sec("then")] + head(P3, ".then(함수)는 진동벨이 울리면 할 일을 맡겨 둬요")
@@ -832,7 +832,7 @@ o.append(box(3, con.left + 10, con.ry(0) + 2, con.w - 20, con.ys[0][1] - 4, BL, 
 o.append(tag(con.left, con.top + con.h + 44, "기다리는 동안 다음 손님부터 받아요", BL, 3, 26, lead=False))
 o.append(note(96, ed.top + ed.h + 40, 1060, "resolve에 넣은 값이 then 함수의 매개변수(coffee)로 들어와요.", INK, 28, rise(4)))
 o.append(whybox("then에 다 되면 할 일을 맡기면, 기다리는 동안 다음 줄을 먼저 실행해요.", 5))
-W("then", o, "진동벨을 받은 쪽은 then으로 울리면 할 일을 맡겨요. then 괄호 안에 함수를 넣으면, 진동벨이 성공으로 울릴 때 그 함수가 불려요. resolve에 넣은 값이 함수의 매개변수 coffee로 들어와요. 69에서 setTimeout에 함수를 넘긴 것과 같은 모양이에요. 터미널을 보면 다음 손님 받을게요가 0초에 먼저 나오고, 2초 뒤에 라떼 완성 받아 가세요가 나와요. 받아 가세요가 이제 커피가 나온 다음에 찍혀요. 1파트에서 뒤엉킨 순서가 풀렸어요." + REAL + PRET + TIMED)
+W("then", o, "진동벨을 받은 쪽은 then으로 울리면 할 일을 맡겨요. then 괄호 안에 함수를 넣으면, 진동벨이 성공으로 울릴 때 그 함수가 불려요. resolve에 넣은 값이 함수의 매개변수 coffee로 들어와요. 4강에서 setTimeout에 함수를 넘긴 것과 같은 모양이에요. 터미널을 보면 다음 손님 받을게요가 0초에 먼저 나오고, 2초 뒤에 라떼 완성 받아 가세요가 나와요. 받아 가세요가 이제 커피가 나온 다음에 찍혀요. 1파트에서 뒤엉킨 순서가 풀렸어요." + REAL + PRET + TIMED)
 
 # catch
 o = [sec("catch")] + head(P3, "실패하면 reject를 부르고, 받는 쪽은 .catch로 받아요")
@@ -846,9 +846,9 @@ o.append(tag(ed.cx(13, "  "), ed.cy(11), "실패하면 then은 건너뛰어요",
 con = tm("catch", 1236, 196, 588, 24)
 o.append(con.html())
 o.append(box(3, con.left + 10, con.ry(0) + 2, con.w - 20, con.ys[0][1] - 4, NG, 4, 8))
-o.append(note(1236, con.top + con.h + 40, 588, "reject에 76처럼 new Error(\"이유\")를 넣으면 catch에서 error.message로 이유를 꺼내요.", INK, 26, rise(4)))
+o.append(note(1236, con.top + con.h + 40, 588, "reject에 10강처럼 new Error(\"이유\")를 넣으면 catch에서 error.message로 이유를 꺼내요.", INK, 26, rise(4)))
 o.append(whybox("성공은 then, 실패는 catch 한 곳에서 받아서 두 코드가 섞이지 않아요.", 5))
-W("catch", o, "이번에는 실패를 넣었어요. makeCoffee가 resolve와 reject를 둘 다 받아요. 딸기라떼면 재료가 떨어졌다고 reject를 불러요. reject에는 76에서 배운 것처럼 new Error로 만든 오류를 넣어요. 진동벨이 실패로 울리면 then은 건너뛰고 catch로 가요. catch 함수가 받은 error에서 message를 꺼내면 오류를 만들 때 넣은 글자가 나와요. 터미널에는 2초 뒤에 실패: 딸기라떼 재료가 떨어졌어요가 찍혀요. 성공했을 때 할 일은 then에, 실패했을 때 할 일은 catch에 따로 적어서 섞이지 않아요." + REAL + PRET + TIMED)
+W("catch", o, "이번에는 실패를 넣었어요. makeCoffee가 resolve와 reject를 둘 다 받아요. 딸기라떼면 재료가 떨어졌다고 reject를 불러요. reject에는 10강에서 배운 것처럼 new Error로 만든 오류를 넣어요. 진동벨이 실패로 울리면 then은 건너뛰고 catch로 가요. catch 함수가 받은 error에서 message를 꺼내면 오류를 만들 때 넣은 글자가 나와요. 터미널에는 2초 뒤에 실패: 딸기라떼 재료가 떨어졌어요가 찍혀요. 성공했을 때 할 일은 then에, 실패했을 때 할 일은 catch에 따로 적어서 섞이지 않아요." + REAL + PRET + TIMED)
 
 # finally
 o = [sec("finally")] + head(P3, ".finally는 성공해도 실패해도 마지막에 한 번 실행돼요")
@@ -866,7 +866,7 @@ o.append(box(3, con.left + 10, con.ry(1) + 2, con.w - 20, con.ys[1][1] - 4, FIN,
 o.append(box(3, con.left + 10, con.ry(3) + 2, con.w - 20, con.ys[3][1] - 4, FIN, 4, 8))
 o.append(note(1236, con.top + con.h + 40, 588, "성공한 12번도, 실패한 13번도 진동벨을 돌려받아요.", INK, 26, rise(4)))
 o.append(whybox("성공과 실패 양쪽에 같은 정리 줄(진동벨 반납)을 두 번 적지 않아요.", 5))
-W("finally", o, "진동벨은 커피를 받든 못 받든 돌려받아야 해요. finally에 맡긴 일은 성공해도 실패해도 마지막에 한 번 실행돼요. 76의 try catch finally에서 finally와 같은 뜻이에요. 라떼는 성공해서 then, 그다음 finally가 실행되고, 딸기라떼는 실패해서 catch, 그다음 finally가 실행돼요. 두 진동벨 모두 2초에 울려서 같은 시각에 찍혔어요. finally가 없으면 진동벨 반납 줄을 then과 catch에 두 번 적어야 해요." + REAL + PRET + FOLDED + TIMED)
+W("finally", o, "진동벨은 커피를 받든 못 받든 돌려받아야 해요. finally에 맡긴 일은 성공해도 실패해도 마지막에 한 번 실행돼요. 10강의 try catch finally에서 finally와 같은 뜻이에요. 라떼는 성공해서 then, 그다음 finally가 실행되고, 딸기라떼는 실패해서 catch, 그다음 finally가 실행돼요. 두 진동벨 모두 2초에 울려서 같은 시각에 찍혔어요. finally가 없으면 진동벨 반납 줄을 then과 catch에 두 번 적어야 해요." + REAL + PRET + FOLDED + TIMED)
 
 # chain
 o = [sec("chain")] + head(P3, "then에서 다음 진동벨을 돌려주면 계단 없이 아래로 이어져요")
@@ -941,19 +941,19 @@ W("awaitflow", o, "1파트의 세 단계를 await로 다시 써요. serve 함수
 
 # compare three
 o = [sec("compare")] + head(P4, "같은 세 단계를 콜백, then, await로 쓰면 이렇게 달라요")
-cols = [("콜백 (69)", "pyramid", 7, RED), ("then 체인", "chain", 9, PRM), ("async await", "awaitflow", 9, AWT)]
+cols = [("콜백 (4강)", "pyramid", 7, RED), ("then 체인", "chain", 9, PRM), ("async await", "awaitflow", 9, AWT)]
 for k, (t_, name, start, col) in enumerate(cols):
     x = 96 + k * 584
     lines = code_lines(name)[start:]
     o.append(p(f"position:absolute;left:{x}px;top:196px;font-size:30px;font-weight:900;color:{col}", t_, rise(1 + k)))
     o.append(Ed(x, 252, 552, lines, fs=17, start=start + 1, attrs=rise(1 + k), folder="", lh=1.6).html())
-CMP = [("모양", "안으로 계단", "아래로 .then", "위에서 아래로"), ("결과 받기", "콜백 매개변수", "then 매개변수", "const 변수"), ("실패 받기", "단계마다 따로", ".catch 한 곳", "try catch (76)")]
+CMP = [("모양", "안으로 계단", "아래로 .then", "위에서 아래로"), ("결과 받기", "콜백 매개변수", "then 매개변수", "const 변수"), ("실패 받기", "단계마다 따로", ".catch 한 곳", "try catch (10강)")]
 o.append(table(96, 650, 1728, ["", "콜백", "then 체인", "async await"], [[e(a), e(b), e(c), e(d)] for a, b, c, d in CMP], [300, 476, 476, 476], 28, 74,
                attrs=STAGGER(4, 80), colors={1: RED, 2: PRM, 3: AWT, ("h", 1): RED, ("h", 2): PRM, ("h", 3): AWT}))
-W("compare", o, "같은 일을 세 가지로 써 봤어요. 셋 다 1초, 3초, 4초에 같은 줄을 찍어요. 콜백은 단계마다 안으로 들어가는 계단이 생기고, 실패 처리도 단계마다 따로 해야 해요. then 체인은 아래로 이어 붙이고 실패는 catch 한 곳에서 받아요. async await는 동기 코드처럼 위에서 아래로 읽고, 결과는 변수에 담고, 실패는 76의 try catch로 받아요. 수업에서는 async await를 기본으로 써요. then과 콜백은 남이 쓴 코드를 읽을 때 알아보면 돼요." + " 위 코드는 앞 장들의 main.js 아랫부분을 그대로 옮겼어요.")
+W("compare", o, "같은 일을 세 가지로 써 봤어요. 셋 다 1초, 3초, 4초에 같은 줄을 찍어요. 콜백은 단계마다 안으로 들어가는 계단이 생기고, 실패 처리도 단계마다 따로 해야 해요. then 체인은 아래로 이어 붙이고 실패는 catch 한 곳에서 받아요. async await는 동기 코드처럼 위에서 아래로 읽고, 결과는 변수에 담고, 실패는 10강의 try catch로 받아요. 수업에서는 async await를 기본으로 써요. then과 콜백은 남이 쓴 코드를 읽을 때 알아보면 돼요." + " 위 코드는 앞 장들의 main.js 아랫부분을 그대로 옮겼어요.")
 
 # try catch
-o = [sec("trycatch")] + head(P4, "await 줄을 try로 감싸면 실패를 76의 catch에서 받아요")
+o = [sec("trycatch")] + head(P4, "await 줄을 try로 감싸면 실패를 10강의 catch에서 받아요")
 ed = edf("trycatch", 96, 196, 1100, 28)
 o.append(ed.html())
 o.append(ed.lsp(1, ed.r(14), bar=AWT))
@@ -964,8 +964,8 @@ o.append(ed.ringw(4, ed.r(15), "    ", "console.log(coffee, \"받아 가세요\"
 con = tm("trycatch", 1236, 196, 588, 24)
 o.append(con.html())
 o.append(note(1236, con.top + con.h + 40, 588, "실패한 진동벨을 await하면 그 자리에서 오류가 던져져요. 그래서 try 다음 줄은 건너뛰고 catch로 가요.", INK, 26, rise(4)))
-o.append(whybox("then과 catch를 따로 달지 않고, 76에서 배운 try catch finally 그대로 실패를 받아요.", 5))
-W("trycatch", o, "await로 기다린 진동벨이 실패로 울리면 그 줄에서 오류가 던져져요. 76에서 throw로 오류를 던진 것과 같아요. 그래서 await 줄을 try로 감싸면 catch에서 받을 수 있어요. 딸기라떼는 실패라서 받아 가세요 줄은 건너뛰고 catch로 가서 실패 이유를 찍어요. finally는 성공해도 실패해도 실행돼서 진동벨을 반납해요. then, catch, finally 세 메서드가 try, catch, finally 세 칸으로 바뀌었어요." + REAL + PRET + FOLDED + TIMED)
+o.append(whybox("then과 catch를 따로 달지 않고, 10강에서 배운 try catch finally 그대로 실패를 받아요.", 5))
+W("trycatch", o, "await로 기다린 진동벨이 실패로 울리면 그 줄에서 오류가 던져져요. 10강에서 throw로 오류를 던진 것과 같아요. 그래서 await 줄을 try로 감싸면 catch에서 받을 수 있어요. 딸기라떼는 실패라서 받아 가세요 줄은 건너뛰고 catch로 가서 실패 이유를 찍어요. finally는 성공해도 실패해도 실행돼서 진동벨을 반납해요. then, catch, finally 세 메서드가 try, catch, finally 세 칸으로 바뀌었어요." + REAL + PRET + FOLDED + TIMED)
 
 # Promise.all
 o = [sec("all")] + head(P4, "서로 기다릴 필요 없는 일은 Promise.all로 같이 기다려요")
@@ -986,7 +986,7 @@ o.append(T.bar(722, 4, 6, AWT, "라떼", 4, h=40, fs=20))
 o.append(T.bar(768, 4, 6, AWT, "아메리카노", 4, h=40, fs=20))
 o.append(tag(con.left, con.top + con.h + 44, "4초에서 6초까지, 두 잔에 2초", AWT, 4, 26, lead=False))
 o.append(whybox("await를 줄줄이 쓰면 앞 잔이 끝나야 다음 잔을 시작해서, 기다리는 시간이 더해져요.", 5))
-W("all", o, "await를 줄마다 붙이면 앞 진동벨이 울려야 다음 일을 시작해요. 라떼와 아메리카노는 서로 기다릴 이유가 없는데 2초 더하기 2초, 4초가 걸렸어요. Promise.all에 진동벨 배열을 넘기면 둘을 같이 시작하고, 모두 울리면 결과를 배열로 돌려줘요. 71에서 배운 구조 분해로 c와 d에 나눠 담았어요. 4초에서 6초까지, 두 잔에 2초가 걸렸어요. 앞 일이 끝나야 하는 일은 await를 줄마다, 순서가 상관없는 일은 Promise.all로 써요. 하나라도 실패하면 Promise.all 전체가 실패로 울려요." + REAL + PRET + FOLDED + TIMED)
+W("all", o, "await를 줄마다 붙이면 앞 진동벨이 울려야 다음 일을 시작해요. 라떼와 아메리카노는 서로 기다릴 이유가 없는데 2초 더하기 2초, 4초가 걸렸어요. Promise.all에 진동벨 배열을 넘기면 둘을 같이 시작하고, 모두 울리면 결과를 배열로 돌려줘요. 6강에서 배운 구조 분해로 c와 d에 나눠 담았어요. 4초에서 6초까지, 두 잔에 2초가 걸렸어요. 앞 일이 끝나야 하는 일은 await를 줄마다, 순서가 상관없는 일은 Promise.all로 써요. 하나라도 실패하면 Promise.all 전체가 실패로 울려요." + REAL + PRET + FOLDED + TIMED)
 
 # =====================================================================================================================
 # Part 5: errors
@@ -1000,12 +1000,12 @@ _sx = (ed.cx(9, "  const coffee =") + ed.cx(9, "  const coffee = ")) / 2  # midd
 o.append(box(1, _sx - 5, ed.ly(9) + 3, 10, ed.fs * ed.lh - 6, RED, 4, 4))
 o.append(tag(ed.end(9) + 24, ed.cy(9), "await가 빠졌어요", RED, 1, 24))
 o.append(box(2, con.left + 10, con.ry(0) + 2, ttw("[object Promise]", 26) + 30, con.ys[0][1] - 4, RED, 4, 8))
-o.append(tag(con.left, con.top + con.h + 44, "72의 [object Object]처럼, 진동벨을 글자에 붙였어요", RED, 2, 26, lead=False, w=con.w))
+o.append(tag(con.left, con.top + con.h + 44, "7강의 [object Object]처럼, 진동벨을 글자에 붙였어요", RED, 2, 26, lead=False, w=con.w))
 fx = Ed(con.left, con.top + con.h + 110, con.w, ['  const coffee = await makeCoffee("라떼");'], fs=22, start=10, folder="고친 줄", attrs=rise(3))
 o.append(fx.html())
 o.append(f'<span{MARK(3)} style="position:absolute;left:{fx.cx(0, "  const coffee = ") - 4:.0f}px;top:{fx.ly(0):.0f}px;width:{tw("await", 22) + 8:.0f}px;height:{fx.fs * fx.lh:.0f}px;border-radius:6px;background:rgba(31,138,76,0.35)"></span>')
 o.append(tag(con.left, fx.top + fx.h + 40, "고치면 '라떼 완성 받아 가세요'가 찍혀요 (4파트 첫 장)", GR, 3, 24, lead=False, w=con.w))
-W("e-nowait", o, "가장 흔한 실수예요. makeCoffee 앞에 await를 빼먹으면 coffee에는 결과가 아니라 진동벨이 담겨요. 진동벨을 템플릿 문자열에 넣으면 [object Promise]가 찍혀요. 72에서 객체를 글자에 붙이면 [object Object]가 나온 것과 같은 일이에요. 오류는 나지 않아서 놓치기 쉬워요. 값 대신 [object Promise]나 Promise { <pending> }이 보이면 await를 빠뜨렸는지 봐요. await를 붙이면 4파트 첫 장처럼 라떼 완성 받아 가세요가 찍혀요." + REAL + PRET + TIMED)
+W("e-nowait", o, "가장 흔한 실수예요. makeCoffee 앞에 await를 빼먹으면 coffee에는 결과가 아니라 진동벨이 담겨요. 진동벨을 템플릿 문자열에 넣으면 [object Promise]가 찍혀요. 7강에서 객체를 글자에 붙이면 [object Object]가 나온 것과 같은 일이에요. 오류는 나지 않아서 놓치기 쉬워요. 값 대신 [object Promise]나 Promise { <pending> }이 보이면 await를 빠뜨렸는지 봐요. await를 붙이면 4파트 첫 장처럼 라떼 완성 받아 가세요가 찍혀요." + REAL + PRET + TIMED)
 
 o = [sec("e-notasync")] + head(P5, "async를 안 붙인 함수 안에서 await를 쓰면 SyntaxError가 나요")
 ed = edf("e-notasync", 96, 196, 960, 29)
@@ -1056,7 +1056,7 @@ o.append(box(2, con.left + 10, con.ry(0) + 2, con.w - 20, con.ys[0][1] - 4, RED,
 o.append(tag(con.left, con.top + con.h + 40, "0초: try가 진동벨만 받고 바로 끝났어요", RED, 2, 24, lead=False))
 o.append(tag(con.left, con.top + con.h + 84, "2초: 실패는 try가 끝난 뒤에 와서 꺼져요", RED, 3, 24, lead=False))
 o.append(note(96, 900, 1728, "고치는 법: await makeCoffee(\"딸기라떼\"); 로 기다리면 4파트처럼 catch가 받아요.", GR, 30, rise(4)))
-W("e-trynoawait", o, "76의 try catch로 감쌌는데도 프로그램이 꺼졌어요. await를 빼먹어서 그래요. makeCoffee는 진동벨을 바로 돌려주고, try는 아무 오류 없이 0초에 끝나요. 그래서 주문 처리 끝이 먼저 찍혀요. 2초 뒤에 진동벨이 실패로 울릴 때 try catch는 이미 지나가서 받을 곳이 없어요. 그래서 앞 장처럼 꺼져요. try catch는 지금 그 자리에서 던져진 오류만 받아요. await를 붙여서 그 자리에서 기다려야 실패도 그 자리로 돌아와요." + REAL + PRET + FOLD + FOLDED + TIMED + " 긴 줄은 VS Code 터미널처럼 창 폭에서 접어 보여 줘요.")
+W("e-trynoawait", o, "10강의 try catch로 감쌌는데도 프로그램이 꺼졌어요. await를 빼먹어서 그래요. makeCoffee는 진동벨을 바로 돌려주고, try는 아무 오류 없이 0초에 끝나요. 그래서 주문 처리 끝이 먼저 찍혀요. 2초 뒤에 진동벨이 실패로 울릴 때 try catch는 이미 지나가서 받을 곳이 없어요. 그래서 앞 장처럼 꺼져요. try catch는 지금 그 자리에서 던져진 오류만 받아요. await를 붙여서 그 자리에서 기다려야 실패도 그 자리로 돌아와요." + REAL + PRET + FOLD + FOLDED + TIMED + " 긴 줄은 VS Code 터미널처럼 창 폭에서 접어 보여 줘요.")
 
 # =====================================================================================================================
 # Part 6: real situations
@@ -1091,7 +1091,7 @@ con = Term(1236, 196, 588, term_rows("x-fail"), 20, times=term_times("x-fail"))
 o.append(con.html())
 o.append(box(2, con.left + 10, con.ry(2) + 2, con.w - 20, con.ys[2][1] - 4, NG, 4, 8))
 o.append(note(1236, con.top + con.h + 40, 588, "for...of 안에서 await를 쓰면 한 잔씩 2초씩 차례로 만들어요. 13번이 실패해도 14번을 만들어요.", INK, 24, rise(4)))
-W("x-fail", o, "오늘 주문 세 개를 차례로 만들어요. 70의 for...of로 주문을 하나씩 꺼내고, 반복 안에서 await로 한 잔씩 기다려요. 반복 안을 try catch finally로 감쌌어요. 13번 딸기라떼가 실패하면 catch에서 다른 메뉴를 골라 달라고 알리고, finally에서 진동벨을 돌려받아요. try catch가 반복 안에 있어서 실패해도 반복이 멈추지 않고 14번 아메리카노를 만들어요. 한 잔에 2초씩, 2초, 4초, 6초에 나와요. try catch를 반복 바깥에 두면 13번에서 반복이 끝나서 14번은 못 만들어요." + REAL + PRET + FOLDED + TIMED + " 긴 줄은 VS Code 터미널처럼 창 폭에서 접어 보여 줘요.")
+W("x-fail", o, "오늘 주문 세 개를 차례로 만들어요. 5강의 for...of로 주문을 하나씩 꺼내고, 반복 안에서 await로 한 잔씩 기다려요. 반복 안을 try catch finally로 감쌌어요. 13번 딸기라떼가 실패하면 catch에서 다른 메뉴를 골라 달라고 알리고, finally에서 진동벨을 돌려받아요. try catch가 반복 안에 있어서 실패해도 반복이 멈추지 않고 14번 아메리카노를 만들어요. 한 잔에 2초씩, 2초, 4초, 6초에 나와요. try catch를 반복 바깥에 두면 13번에서 반복이 끝나서 14번은 못 만들어요." + REAL + PRET + FOLDED + TIMED + " 긴 줄은 VS Code 터미널처럼 창 폭에서 접어 보여 줘요.")
 
 o = [sec("x-group")] + head(P6, "단체 주문은 세 잔을 같이 만들고, 다 되면 한 번에 내보내요")
 ed = edf("x-group", 96, 196, 1080, 23)
@@ -1110,7 +1110,7 @@ o.append(f'<div{rise(3)} style="position:absolute;left:{T.sx(3) - 3:.0f}px;top:7
 o.append(p(f"position:absolute;right:{1920 - T.sx(3) + 16:.0f}px;top:714px;font-size:24px;font-weight:700;color:{AWT};white-space:nowrap", "3초: 한 번에 내보내요", rise(3)))
 o.append(box(3, con.left + 10, con.ry(4) + 2, con.w - 20, con.ys[4][1] - 4, AWT, 4, 8))
 o.append(note(con.left, con.top + con.h + 40, con.w, "결과 배열은 넘긴 순서(라떼, 아메리카노, 바닐라라떼) 그대로예요. 끝난 순서와 상관없어요.", INK, 24, rise(4)))
-W("x-group", o, "단체 손님이 세 잔을 주문했어요. 서로 기다릴 필요가 없으니 Promise.all로 세 잔을 같이 만들어요. 아메리카노가 1초, 바닐라라떼가 2초, 라떼가 3초에 완성돼요. 셋 다 끝나는 3초에 await가 끝나고 한 번에 내보내요. 한 잔씩 만들었다면 1 더하기 2 더하기 3, 6초가 걸렸을 거예요. 받은 cups 배열은 끝난 순서가 아니라 Promise.all에 넘긴 순서 그대로예요. 그래서 라떼, 아메리카노, 바닐라라떼로 찍혀요. 70의 join으로 쉼표를 넣어 이었어요." + REAL + PRET + FOLDED + TIMED)
+W("x-group", o, "단체 손님이 세 잔을 주문했어요. 서로 기다릴 필요가 없으니 Promise.all로 세 잔을 같이 만들어요. 아메리카노가 1초, 바닐라라떼가 2초, 라떼가 3초에 완성돼요. 셋 다 끝나는 3초에 await가 끝나고 한 번에 내보내요. 한 잔씩 만들었다면 1 더하기 2 더하기 3, 6초가 걸렸을 거예요. 받은 cups 배열은 끝난 순서가 아니라 Promise.all에 넘긴 순서 그대로예요. 그래서 라떼, 아메리카노, 바닐라라떼로 찍혀요. 5강의 join으로 쉼표를 넣어 이었어요." + REAL + PRET + FOLDED + TIMED)
 
 # =====================================================================================================================
 # end
@@ -1209,7 +1209,7 @@ for i, (ic, c, h, a, b_) in enumerate(PARTS):
 t.append(f'<p style="position:absolute;left:96px;top:880px;font-size:30px;color:{SUB}">{page.get("setup", 0)}쪽은 준비, {page.get("trouble", 0)}–{page.get("cheatsheet", 0)}쪽은 막힐 때와 정리, 한 장 요약이에요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
     f.write("\n".join(t) + "\n<aside>" + e("1파트에서 기다리는 일이 끼면 생기는 문제 세 가지를 직접 겪어요. 전부 멈추고, 순서가 뒤엉키고, 계단이 생겨요. 2파트는 맡겨 둔 일이 언제 돌아오는지 순서를 읽는 법이에요. 3파트는 결과를 나중에 주는 진동벨 Promise와 then, catch, finally예요. 4파트는 async와 await로 위에서 아래로 읽는 비동기 코드와 try catch, Promise.all이에요. 5파트는 await와 async를 빼먹어서 나는 오류들이고, 6파트는 주문 순서 맞추기, 제조 실패 처리, 단체 주문이에요.") + "</aside>\n</section>\n")
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-04T05:00:00Z"}, "lists": "js", "title": "JS 13: 동기와 비동기, 기다리는 일을 순서대로", "order": ORDER, "sections": SECTIONS,
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-04T05:00:00Z"}, "lists": "js", "title": "동기와 비동기", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},
         "designSystems": []}

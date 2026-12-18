@@ -97,7 +97,7 @@ for i, (ic, c, h, a, b) in enumerate(PARTS):
 t.append(f'<p style="position:absolute;left:96px;top:880px;font-size:30px;color:{SUB}">{page.get("setup", 0)}쪽은 준비, {page.get("trouble", 0)}–{page.get("cheatsheet", 0)}쪽은 막힐 때와 정리, 한 장 요약이에요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
     f.write("\n".join(t) + "\n<aside>" + e("1파트는 오류 한 번에 프로그램이 멈추는 장면과 try, catch의 큰 그림이에요. 2파트는 어느 줄이 실행되고 건너뛰는지, error에 든 이름과 설명, finally, 반복 안의 try를 하나씩 봐요. 3파트는 수량 0 같은 잘못된 값을 throw new Error로 직접 막고, return -1이나 if와 비교해요. 4파트는 try 안의 const, 오류를 숨기는 catch, 글자만 던지는 throw, try가 못 잡는 문법 오류예요. 5파트는 깨진 설정 파일, 없는 장바구니 파일, 잘못된 주문을 실제로 처리해요.") + "</aside>\n</section>\n")
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-04T05:00:00Z"}, "lists": "js", "title": "JS 11: 예외 처리 (try, catch, finally, throw)", "order": ORDER, "sections": SECTIONS,
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-04T05:00:00Z"}, "lists": "js", "title": "예외 처리", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},
         "designSystems": []}

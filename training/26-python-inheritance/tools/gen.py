@@ -330,7 +330,7 @@ def finish(parts, toc_note, title):
 
 def cover(lines, h1, sub, note, accent="#F2B27A", h1size=92):
     cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-           f'<p style="font-size:28px;font-weight:700;color:{accent};letter-spacing:2px">풀스택 AI/AX 엔지니어 · 26</p>',
+           f'<p style="font-size:28px;font-weight:700;color:{accent};letter-spacing:2px">풀스택 AI/AX 엔지니어 · 파이썬 프로그래밍 15강</p>',
            f'<h1{SLAM(1)} style="font-size:{h1size}px;font-weight:900;line-height:1.1;color:#F6F5F1">{h1}</h1>',
            f'<p style="font-size:40px;line-height:1.4;color:#BFC6D4">{sub}</p>']
     cov.append('<div id="cov-code" style="position:absolute;left:880px;top:290px;width:920px;height:500px;background:#252B36;border-radius:24px;padding:44px 52px;display:flex;flex-direction:column;justify-content:center;gap:16px">')
@@ -394,13 +394,13 @@ def mini(left, top, name, order_new=None):
 
 # ---------- cover ----------
 cover([("class Bread:", "#C7B8F2"), ('    shop = "붕어빵 1호점"', "#F2C48D"), ("", W_), ("class Dog(Animal):", "#8FD8DE"), ("    def __init__(self, name, breed):", W_), ("        super().__init__(name)", "#B8E8BE"), ("        self.breed = breed", W_)],
-      "클래스 3<br>상속과<br>클래스 변수", "틀에 새긴 값과<br>물려받는 클래스",
-      "클래스 세 번째 챕터예요. 24에서 붕어빵 틀을 만들고, 25에서 print했을 때 보기 좋게 바꿨어요. 이번에는 두 가지를 배워요. 하나는 붕어빵마다 따로 들지 않고 틀 하나에 새겨서 모두 같이 쓰는 값, 클래스 변수예요. 다른 하나는 동물(Animal) 클래스를 물려받아 개(Dog)와 고양이(Cat) 클래스를 만드는 상속이에요. 같은 코드를 복사하지 않고 다른 점만 적는 방법이에요.", h1size=76)
+      "상속과<br>클래스 변수", "틀에 새긴 값과<br>물려받는 클래스",
+      "클래스 세 번째 챕터예요. 13강에서 붕어빵 틀을 만들고, 14강에서 print했을 때 보기 좋게 바꿨어요. 이번에는 두 가지를 배워요. 하나는 붕어빵마다 따로 들지 않고 틀 하나에 새겨서 모두 같이 쓰는 값, 클래스 변수예요. 다른 하나는 동물(Animal) 클래스를 물려받아 개(Dog)와 고양이(Cat) 클래스를 만드는 상속이에요. 같은 코드를 복사하지 않고 다른 점만 적는 방법이에요.", h1size=76)
 
 # ---------- ready ----------
-o = [sec("ready")] + head("들어가기", "25에서 이어서 해요", JP)
+o = [sec("ready")] + head("들어가기", "14강에서 이어서 해요", JP)
 o.append(f'<div{STAGGER(1)} style="position:absolute;left:0;top:0;width:1920px;height:1080px">')
-for i, (a_, b_) in enumerate([("class, __init__, self", "24"), ("메서드, a.intro()", "24"), ("__str__, __repr__", "25"), ("지역 변수와 전역 변수", "20"), ("for, 컴프리헨션", "13, 23")]):
+for i, (a_, b_) in enumerate([("class, __init__, self", "13강"), ("메서드, a.intro()", "13강"), ("__str__, __repr__", "14강"), ("지역 변수와 전역 변수", "9강"), ("for, 컴프리헨션", "2, 12강")]):
     o.append(f'<div style="position:absolute;left:96px;top:{230 + i * 120}px;width:760px;height:104px;display:flex;flex-direction:row;gap:24px;align-items:center;border-bottom:2px solid {LINE}">'
              + f'<x-icon name="CheckCircle" style="width:48px;height:48px;color:{GR}"></x-icon>'
              + p(f"flex:1;font-family:{MONO if a_.isascii() else SANS};font-size:34px;font-weight:700;color:{INK}", e(a_))
@@ -416,7 +416,7 @@ for i, inner in enumerate(steps_):
     o.append(f'<div style="position:absolute;left:1000px;top:{352 + i * 120}px;width:824px;height:104px;display:flex;flex-direction:row;align-items:center;gap:18px">' + num(i + 1, JP, 40) + inner + '</div>')
 o.append('</div>')
 o.append(caption("기억이 안 나면 왼쪽에 적힌 챕터를 먼저 다시 봐요.", 900, 3))
-W("ready", o, "09에서 만든 hello-uv 폴더를 VS Code로 열고, basics.ipynb를 다시 열어요. 24의 Bread 틀에서 이어서 해요. self와 __init__이 헷갈리면 24의 3파트를, __str__이 헷갈리면 25를 먼저 봐요. 클래스 변수를 볼 때 20의 전역 변수가 떠오를 거예요. 슬라이드의 출력은 tools/demo.sh가 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요.")
+W("ready", o, "터미널과 Git 9강에서 만든 hello-uv 폴더를 VS Code로 열고, basics.ipynb를 다시 열어요. 13강의 Bread 틀에서 이어서 해요. self와 __init__이 헷갈리면 13강의 3파트를, __str__이 헷갈리면 14강을 먼저 봐요. 클래스 변수를 볼 때 9강의 전역 변수가 떠오를 거예요. 슬라이드의 출력은 tools/demo.sh가 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요.")
 
 # ---------- part 1 ----------
 o = [sec("w-why")] + head(EB1, "개와 고양이 클래스를 따로 만들면 같은 코드를 두 번 적어요", K1)
@@ -525,7 +525,7 @@ for k, ln in enumerate([8, 9, 10]):
              + p(f"font-size:28px;font-weight:700;color:{K2};white-space:nowrap", f"+1 → {k + 1}") + '</div>')
 o.append(run_off(5))
 o.append(caption("가게 이름, 전체 개수처럼 틀 전체에 하나만 있으면 되는 값에 써요.", 900, 5))
-W("cv-count", o, "클래스 변수로 지금까지 찍은 붕어빵 수를 세요. count는 틀에 0으로 시작하고, __init__ 안에서 Bread.count에 1을 더해요. 24에서 본 것처럼 __init__은 찍을 때마다 불리니까, 세 번 찍으면 3이 돼요. 붕어빵 하나하나가 아니라 틀 전체에 하나만 있으면 되는 값에 클래스 변수를 써요. 더할 때도 self.count가 아니라 Bread.count로 적은 걸 보세요. 이유는 5파트에서 봐요." + REAL)
+W("cv-count", o, "클래스 변수로 지금까지 찍은 붕어빵 수를 세요. count는 틀에 0으로 시작하고, __init__ 안에서 Bread.count에 1을 더해요. 13강에서 본 것처럼 __init__은 찍을 때마다 불리니까, 세 번 찍으면 3이 돼요. 붕어빵 하나하나가 아니라 틀 전체에 하나만 있으면 되는 값에 클래스 변수를 써요. 더할 때도 self.count가 아니라 Bread.count로 적은 걸 보세요. 이유는 5파트에서 봐요." + REAL)
 
 o = [sec("cv-table")] + head(EB2, "클래스 변수와 인스턴스 변수", K2)
 CWS = [300, 680, 676]
@@ -540,7 +540,7 @@ for i in range(len(TR)):
     o.append(spot(i + 1, 96, T + 52 + i * 96, 1728, 96, pad=6, r=12))
 o.append(spot_off(len(TR) + 1))
 o.append(caption("인스턴스는 객체와 같은 말이에요. 붕어빵마다 다르면 self.이름, 모두 같으면 틀에 적어요.", 880, len(TR) + 1))
-W("cv-table", o, "두 가지 변수를 표로 비교해요. 한 줄씩 비춰 가며 읽어요. 24에서 self.flavor처럼 붕어빵에 붙인 값은 인스턴스 변수예요. 인스턴스는 객체와 같은 말로, 틀로 찍은 붕어빵 하나를 뜻해요. 붕어빵 수만큼 따로 있어요. 틀에 바로 적은 shop은 클래스 변수예요. 틀에 하나만 있고 모두가 같이 봐요. 20의 지역 변수, 전역 변수와 비슷하게 보이지만, 클래스 변수는 틀 안에 묶여 있어요. 붕어빵마다 다른 값이면 self.이름으로, 모두 같은 값이면 틀에 적어요.")
+W("cv-table", o, "두 가지 변수를 표로 비교해요. 한 줄씩 비춰 가며 읽어요. 13강에서 self.flavor처럼 붕어빵에 붙인 값은 인스턴스 변수예요. 인스턴스는 객체와 같은 말로, 틀로 찍은 붕어빵 하나를 뜻해요. 붕어빵 수만큼 따로 있어요. 틀에 바로 적은 shop은 클래스 변수예요. 틀에 하나만 있고 모두가 같이 봐요. 9강의 지역 변수, 전역 변수와 비슷하게 보이지만, 클래스 변수는 틀 안에 묶여 있어요. 붕어빵마다 다른 값이면 self.이름으로, 모두 같은 값이면 틀에 적어요.")
 
 
 # ---------- part 3 ----------
@@ -683,7 +683,7 @@ o.append(obj("self", [("name", '"초코"', MDBG)], RX, T, RW, cls="Dog", color=C
 o.append(obj("self", [("name", '"초코"', MDBG), ("breed", '"푸들"', K1BG)], RX, T, RW, cls="Dog", color=CR, bg=CRBG, rh=72, attrs=' data-build-in="fly order 4" data-from="stp-4"'))
 o.append(obj("d", [("name", '"초코"', MDBG), ("breed", '"푸들"', K1BG)], RX, T, RW, cls="Dog", color=CR, bg=CRBG, rh=72, attrs=' data-build-in="fly order 5" data-from="stp-5"'))
 o.append(tag(RX, T + obj_h(2, 72) + 56, "부모의 __init__에서도 자식의 __init__에서도 같은 self예요", MD, 2, lead=False, w=RW))
-W("in-super2", o, "24의 다섯 단계 그림처럼 이 줄을 나눠 봐요. 만들면 자식의 __init__이 먼저 불려요. 첫 줄에서 super().__init__을 만나 부모의 __init__으로 가요. 부모가 같은 self에 name 칸을 붙이고 돌아오면, 자식이 breed 칸을 붙여요. 오른쪽 그림에서 칸이 늘어나는 걸 보세요. 부모의 __init__과 자식의 __init__에서 self는 같은 객체 하나예요.")
+W("in-super2", o, "13강의 다섯 단계 그림처럼 이 줄을 나눠 봐요. 만들면 자식의 __init__이 먼저 불려요. 첫 줄에서 super().__init__을 만나 부모의 __init__으로 가요. 부모가 같은 self에 name 칸을 붙이고 돌아오면, 자식이 breed 칸을 붙여요. 오른쪽 그림에서 칸이 늘어나는 걸 보세요. 부모의 __init__과 자식의 __init__에서 self는 같은 객체 하나예요.")
 
 o = [sec("in-list")] + head(EB3, "섞어 담아도 동물마다 자기 speak를 불러요", K3)
 L1 = ['animals = [Dog("초코", "푸들"), Cat("나비"), Animal("하마")]', "for x in animals:", "    x.speak()"]
@@ -841,8 +841,8 @@ SY = int(T + cell_h({"lines": L, "out": [ERR]})) + 70
 o.append(slot_row(96, SY, "Dog.__init__의 칸", [("self", "slot"), ("name", "slot"), ("breed", "slot")], 3, lw=400))
 o.append(slot_row(96, SY + 100, "들어온 값", [("self (자동)", "auto"), ('"초코"', "value"), ("없음", "missing")], 3, lw=400))
 o.append(fix(96, SY + 222, 'Dog("초코")', 'Dog("초코", "푸들")', 4, mark=(8, 14, 5)))
-o.append(p(f"position:absolute;left:96px;top:{SY + 316}px;font-size:28px;color:{SUB}", '견종을 자주 안 적으면 20에서 배운 기본값으로 breed="믹스"를 둘 수도 있어요.', at(5)))
-W("t-breed", o, "Animal처럼 이름만 넣어 만들었더니 breed가 모자라다는 TypeError가 나요. Dog에 __init__을 새로 적었으니 만들 때 불리는 건 Dog의 __init__이에요. 아래 그림처럼 breed 칸이 비어요. 자식 __init__의 칸 수에 맞춰 재료를 넣어요. 견종을 자주 안 적는다면 20에서 배운 기본값으로 breed=\"믹스\"를 둘 수도 있어요." + REAL)
+o.append(p(f"position:absolute;left:96px;top:{SY + 316}px;font-size:28px;color:{SUB}", '견종을 자주 안 적으면 9강에서 배운 기본값으로 breed="믹스"를 둘 수도 있어요.', at(5)))
+W("t-breed", o, "Animal처럼 이름만 넣어 만들었더니 breed가 모자라다는 TypeError가 나요. Dog에 __init__을 새로 적었으니 만들 때 불리는 건 Dog의 __init__이에요. 아래 그림처럼 breed 칸이 비어요. 자식 __init__의 칸 수에 맞춰 재료를 넣어요. 견종을 자주 안 적는다면 9강에서 배운 기본값으로 breed=\"믹스\"를 둘 수도 있어요." + REAL)
 
 o = [sec("t-shop")] + head(EB5, "a.shop = 으로 바꾸면 a에만 새 칸이 생겨요", K5)
 TS = ["class Bread:", '    shop = "붕어빵 1호점"', "", "    def __init__(self, flavor, price):", "        self.flavor = flavor", "        self.price = price", "", 'a = Bread("팥", 1000)', 'b = Bread("슈크림", 1200)', 'a.shop = "옆 가게"', "print(a.shop)", "print(b.shop)", "print(Bread.shop)"]
@@ -866,7 +866,7 @@ y1, y2 = out_span(T, 13, 1, 2)
 o.append(bracket(OX - 4, y1, y2, MD, 3))
 o.append(tag(OX + 26, (y1 + y2) / 2, "b와 틀은 그대로", MD, 3, lead=False))
 o.append(fixv(RX, OY + obj_h(2, 56) + 50, RW, 'a.shop = "옆 가게"', 'Bread.shop = "옆 가게"', 4, size=28, label="모두 바꾸려면 틀 이름으로"))
-W("t-shop", o, "클래스 변수를 붕어빵 이름으로 바꿨어요. 오류는 나지 않지만, 틀의 값이 바뀌는 게 아니라 a에만 shop이라는 새 칸이 붙어요. 24의 2파트에서 점으로 칸을 붙인 것과 같아요. 이제 a.shop을 꺼내면 a에 붙은 칸이 먼저 보여서 옆 가게가 나오고, b와 틀은 그대로 1호점이에요. 모두의 값을 바꾸려면 Bread.shop =처럼 틀 이름으로 바꿔요." + REAL)
+W("t-shop", o, "클래스 변수를 붕어빵 이름으로 바꿨어요. 오류는 나지 않지만, 틀의 값이 바뀌는 게 아니라 a에만 shop이라는 새 칸이 붙어요. 13강의 2파트에서 점으로 칸을 붙인 것과 같아요. 이제 a.shop을 꺼내면 a에 붙은 칸이 먼저 보여서 옆 가게가 나오고, b와 틀은 그대로 1호점이에요. 모두의 값을 바꾸려면 Bread.shop =처럼 틀 이름으로 바꿔요." + REAL)
 
 o = [sec("t-count")] + head(EB5, "self.count로 세면 틀의 개수가 안 늘어요", K5)
 TC = ["class Bread:", "    count = 0", "", "    def __init__(self, flavor, price):", "        self.flavor = flavor", "        self.price = price", "        self.count = self.count + 1", "", 'a = Bread("팥", 1000)', 'b = Bread("슈크림", 1200)', "print(a.count, b.count)", "print(Bread.count)"]
@@ -892,7 +892,7 @@ OY = int(MY + mold_h(1, 28, 30)) + 30
 o.append(obj("a", [("flavor", '"팥"'), ("count", "1", K5BG)], RX, OY, 395, rh=52, fs=26, attrs=at(3)))
 o.append(obj("b", [("flavor", '"슈크림"'), ("count", "1", K5BG)], RX + 419, OY, 395, rh=52, fs=26, attrs=at(3)))
 o.append(mfix(96, 906, "cnt-bad", [(None, "self"), ("c1", ".count = "), (None, "self"), ("c2", ".count + 1")], [(None, "Bread"), ("c1", ".count = "), (None, "Bread"), ("c2", ".count + 1")], 4, size=28))
-W("t-count", o, "2파트의 개수 세기를 self.count로 적었어요. 오류는 없는데 Bread.count는 0이고, 붕어빵마다 1이에요. 오른쪽 self.count는 붕어빵에 count 칸이 없으니 틀의 0을 읽어요. 왼쪽 self.count =은 앞 장처럼 붕어빵에 새 칸을 붙여요. 그래서 틀의 값은 한 번도 안 바뀌어요. 20의 전역 변수에서 같은 이름에 넣으면 새 지역 변수가 생기던 것과 비슷해요. 틀의 값을 바꿀 땐 Bread.count처럼 틀 이름으로 적어요." + REAL)
+W("t-count", o, "2파트의 개수 세기를 self.count로 적었어요. 오류는 없는데 Bread.count는 0이고, 붕어빵마다 1이에요. 오른쪽 self.count는 붕어빵에 count 칸이 없으니 틀의 0을 읽어요. 왼쪽 self.count =은 앞 장처럼 붕어빵에 새 칸을 붙여요. 그래서 틀의 값은 한 번도 안 바뀌어요. 9강의 전역 변수에서 같은 이름에 넣으면 새 지역 변수가 생기던 것과 비슷해요. 틀의 값을 바꿀 땐 Bread.count처럼 틀 이름으로 적어요." + REAL)
 
 # ---------- part 6 ----------
 
@@ -913,7 +913,7 @@ for k, (i, n, kind, ti, t_, col) in enumerate([(1, 2, "mark", 1, "모든 카드�
 o.append(lspot_off(4))
 o.append(p(f"position:absolute;left:201px;top:{XT + cell_h({'lines': XC}) + 14:.0f}px;font-size:24px;color:{GRAY}", "출력 없이 틀만 만드는 셀이에요"))
 CFS[0] = 30
-W("x-card", o, "24에서 만든 도장 카드를 이어서 만들어요. 가게 이름과 목표 도장 수는 모든 카드가 같아서 클래스 변수로 틀에 적었어요. __str__은 25에서 배운 대로 남은 도장 수까지 글자로 돌려줘요. VIP 카드는 도장 카드의 한 종류라서 Card를 물려받고, add만 두 개씩 찍도록 덮어썼어요. __init__과 __str__은 그대로 물려받아요. 이 셀은 틀만 만들어서 출력이 없어요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요.", ("p6", "실습"))
+W("x-card", o, "13강에서 만든 도장 카드를 이어서 만들어요. 가게 이름과 목표 도장 수는 모든 카드가 같아서 클래스 변수로 틀에 적었어요. __str__은 14강에서 배운 대로 남은 도장 수까지 글자로 돌려줘요. VIP 카드는 도장 카드의 한 종류라서 Card를 물려받고, add만 두 개씩 찍도록 덮어썼어요. __init__과 __str__은 그대로 물려받아요. 이 셀은 틀만 만들어서 출력이 없어요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요.", ("p6", "실습"))
 
 o = [sec("x-card2")] + head(EB6, "도장 카드 ②: 같은 add인데 카드마다 다르게", K6)
 XC2 = ['kim = Card("kim")', 'lee = VipCard("lee")', "kim.add()", "kim.add()", "lee.add()", "lee.add()", "print(kim)", "print(lee)"]
@@ -963,8 +963,8 @@ o.append(tag(OX, oy(T, 5, 4), "미니도 부모 __init__을 거쳐서 4개", BL,
 o.append(hl(96, T, 1728, 4, 1, "err", 3))
 o.append(tag(OX, oy(T, 5, 5), "isinstance와 컴프리헨션(23)으로 미니만", RED, 3, ex=DELAY(300)))
 CFS[0] = 30
-o.append(caption("24부터 26까지 배운 클래스를 한 셀에서 다 썼어요.", 880, 4))
-W("x-mini2", o, "보통 붕어빵과 미니 붕어빵을 섞어 메뉴판 리스트에 담았어요. for로 print하면 붕어빵마다 자기 틀의 __str__이 불려서 미니는 묶음 가격이 나와요. 찍은 붕어빵은 미니까지 4개로 세졌어요. 미니도 super().__init__으로 부모의 __init__을 거쳤기 때문이에요. 마지막 줄은 23의 컴프리헨션과 isinstance로 미니 붕어빵의 맛만 골랐어요. 24부터 26까지 배운 클래스를 한 셀에서 다 썼어요." + REAL)
+o.append(caption("13강부터 15강까지 배운 클래스를 한 셀에서 다 썼어요.", 880, 4))
+W("x-mini2", o, "보통 붕어빵과 미니 붕어빵을 섞어 메뉴판 리스트에 담았어요. for로 print하면 붕어빵마다 자기 틀의 __str__이 불려서 미니는 묶음 가격이 나와요. 찍은 붕어빵은 미니까지 4개로 세졌어요. 미니도 super().__init__으로 부모의 __init__을 거쳤기 때문이에요. 마지막 줄은 12강의 컴프리헨션과 isinstance로 미니 붕어빵의 맛만 골랐어요. 13강부터 15강까지 배운 클래스를 한 셀에서 다 썼어요." + REAL)
 
 # ---------- wrap up ----------
 o = [sec("trouble")] + head("정리", "막히면 오류의 마지막 줄을 봐요", RED)
@@ -997,8 +997,8 @@ for col, items in enumerate(CH):
                  + p(f"font-size:28px;color:{INK}", e(d)) + '</div>')
 o.append('</div>')
 o.append(p(f"position:absolute;left:96px;top:780px;width:1728px;font-size:36px;font-weight:700;line-height:1.4;color:{INK}", "객체마다 다르면 self.이름, 모두 같으면 클래스에 적어요. 한 종류면 물려받아요.", at(2)))
-o.append(p(f"position:absolute;left:96px;top:860px;width:1728px;font-size:30px;line-height:1.4;color:{SUB}", "다음 27에서는 감춰 둘 칸과 밖에서 쓸 문을 나눠요.", at(2)))
-W("cheatsheet", o, "이번 챕터의 내용을 한 장에 모았어요. 모두 같은 값은 틀에 적는 클래스 변수로, 바꿀 땐 틀 이름으로 바꿔요. 자식 클래스는 괄호에 부모 클래스를 적어 물려받고, 칸을 더할 땐 super().__init__으로 부모에게 맡겨요. 같은 이름의 메서드를 다시 적으면 덮어쓰고, 부모 것도 쓰고 싶으면 super()로 불러요. 상속은 자식이 부모의 한 종류일 때만 써요. 다음 27에서는 칸을 안에 감추고 메서드라는 문으로만 드나드는 캡슐화를 배워요.")
+o.append(p(f"position:absolute;left:96px;top:860px;width:1728px;font-size:30px;line-height:1.4;color:{SUB}", "다음 16강에서는 감춰 둘 칸과 밖에서 쓸 문을 나눠요.", at(2)))
+W("cheatsheet", o, "이번 챕터의 내용을 한 장에 모았어요. 모두 같은 값은 틀에 적는 클래스 변수로, 바꿀 땐 틀 이름으로 바꿔요. 자식 클래스는 괄호에 부모 클래스를 적어 물려받고, 칸을 더할 땐 super().__init__으로 부모에게 맡겨요. 같은 이름의 메서드를 다시 적으면 덮어쓰고, 부모 것도 쓰고 싶으면 super()로 불러요. 상속은 자식이 부모의 한 종류일 때만 써요. 다음 16강에서는 칸을 안에 감추고 메서드라는 문으로만 드나드는 캡슐화를 배워요.")
 
 finish([(K1, "왜 필요한가", "복사해서 만든 Dog와 Cat, 틀에 새긴 값과 물려받는 클래스", "w-why", "w-big"),
         (K2, "클래스 변수", "틀에 적은 값, 한 번에 바꾸기, 개수 세기, 두 변수 비교", "cv-basic", "cv-table"),
@@ -1007,4 +1007,4 @@ finish([(K1, "왜 필요한가", "복사해서 만든 Dog와 Cat, 틀에 새긴 
         (K5, "오류와 함정", "super 빠짐, self 두 번, 재료 수, a.shop, self.count", "t-nosuper", "t-count"),
         (K6, "실습", "도장 카드와 VIP 카드, 붕어빵과 미니 붕어빵 메뉴판", "x-card", "x-mini2")],
        "여섯 파트로 나눴어요. 1파트는 개와 고양이 클래스를 복사로 만들 때의 문제와 큰 그림이에요. 2파트는 틀에 새기는 클래스 변수, 3파트가 중심인 상속이에요. 상속은 Animal, Dog, Cat으로 봐요. 4파트는 복사와 상속을 비교하고 언제 상속하는지 정해요. 5파트는 자주 나는 오류, 6파트는 도장 카드와 붕어빵 메뉴판 실습이에요. 파트마다 새 커널에서 위에서부터 차례로 실행해요.",
-       "클래스 3 (상속과 클래스 변수)")
+       "상속과 클래스 변수")

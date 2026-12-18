@@ -1,4 +1,4 @@
-# 66 · JS 1: 자바스크립트 시작과 값
+# 자바스크립트 1강 · 자바스크립트 시작하기
 
 > HTML은 뼈대, CSS는 모양을 정했어요. 눌렀을 때 무언가 바뀌는 일은 자바스크립트(JS)가 해요. 이 챕터에서는 Node.js를 설치하고, `main.js`에 쓴 값을 VS Code 터미널에서 `node main.js`로 찍어 봐요. `console.log`, 주석, `let`과 `const`, 숫자·글자·참거짓·`null`·`undefined`, `typeof`, 템플릿 문자열, 글자를 다루는 메서드를 파이썬과 나란히 놓고 비교해요.
 
@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/66-js-values/js-values-slides.html) · [PDF 받기](https://axroadmap.com/decks/66-js-values/js-values-slides.pdf) | [61 · CSS 2: 박스 모델로 여백과 테두리 주기](../61-css-box-model) | [67 · JS 2: 연산과 조건](../67-js-conditions) |
+| [브라우저로 열기](https://axroadmap.com/decks/66-js-values/js-values-slides.html) · [PDF 받기](https://axroadmap.com/decks/66-js-values/js-values-slides.pdf) | [HTML과 CSS 8강 · 박스 모델: 여백과 테두리](../61-css-box-model) | [자바스크립트 2강 · 연산자와 조건문](../67-js-conditions) |
 
 <!-- /curriculum:top -->
 
@@ -24,8 +24,8 @@
 
 ## 시작하기 전에
 
-- VS Code와 저장할 때 정리하는 Prettier를 54에서 설치한 그대로 써요.
-- Node.js를 설치해요. 09에서 uv를 설치한 것과 같은 방법이에요. 설치가 끝나면 VS Code를 껐다 켜요.
+- VS Code와 저장할 때 정리하는 Prettier를 HTML과 CSS 1강에서 설치한 그대로 써요.
+- Node.js를 설치해요. 터미널과 Git 9강에서 uv를 설치한 것과 같은 방법이에요. 설치가 끝나면 VS Code를 껐다 켜요.
 
   ```bash
   brew install node
@@ -36,7 +36,7 @@
   ```
 
   위는 Mac 터미널, 아래는 Windows Git Bash예요. `node -v`를 쳐서 `v22` 이상이 나오면 돼요.
-- 연습 폴더는 새로 만드는 `~/js-basics`예요. 67~70도 같은 폴더를 써요.
+- 연습 폴더는 새로 만드는 `~/js-basics`예요. 2강~5강도 같은 폴더를 써요.
 
 ## 구성
 
@@ -64,7 +64,7 @@ size = size.toUpperCase(); // 바꿀 때는 let 없이
 console.log(`[${shop}] ${size}`); // [우리 카페] L
 ```
 
-- JS는 브라우저에서도, 내 컴퓨터의 Node.js에서도 돌아요. 문법은 같아요. 이 챕터부터 69까지는 Node.js로 실행하고, 화면을 바꾸는 일은 70에서 브라우저로 해요.
+- JS는 브라우저에서도, 내 컴퓨터의 Node.js에서도 돌아요. 문법은 같아요. 이 강의부터 4강까지는 Node.js로 실행하고, 화면을 바꾸는 일은 5강에서 브라우저로 해요.
 - 결과는 `node main.js`를 친 터미널 바로 아래에 나와요. 고친 뒤에는 저장하고 `↑` 키, `Enter`로 다시 실행해요.
 - 새 코드는 `const`를 먼저 쓰고, 바꿔야 하는 값만 `let`으로 써요. 같은 이름은 한 번만 만들어요.
 - 자바스크립트가 비워 두면 `undefined`, 내가 비우면 `null`이에요.
@@ -204,7 +204,7 @@ js-values-slides.pdf    슬라이드 PDF
 - 터미널 칸의 글자, 색, 오류 문구, 줄 번호는 Node.js 22로 `main.js`를 가상 터미널에서 실제로 실행한 값이에요. 경로가 수강생 Mac처럼 보이도록 `/Users/haneul/js-basics`에서 실행했어요.
 - 오류 아래 `at ...` 줄은 대부분 장에서 한 줄로 접었어요. 29쪽(없는 이름)에만 전부 보여 줘요.
 - VS Code 터미널 칸 모양은 그림으로 그렸어요. 버튼 장의 브라우저 화면은 리눅스에서 찍어서 나눔고딕으로 보여요.
-- 버튼 장은 70에서 만들 카운터를 미리 보여 주기만 해요. 코드는 설명하지 않아요.
+- 버튼 장은 5강에서 만들 카운터를 미리 보여 주기만 해요. 코드는 설명하지 않아요.
 
 ```bash
 bash tools/demo.sh > tools/demo.log 2>&1
@@ -220,6 +220,6 @@ node ../tools/export.js slides js-values-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 61 · CSS 2: 박스 모델로 여백과 테두리 주기](../61-css-box-model) · [커리큘럼](../README.md) · [다음: 67 · JS 2: 연산과 조건 →](../67-js-conditions)
+[← 이전: HTML과 CSS 8강 · 박스 모델: 여백과 테두리](../61-css-box-model) · [커리큘럼](../README.md) · [다음: 자바스크립트 2강 · 연산자와 조건문 →](../67-js-conditions)
 
 <!-- /curriculum:nav -->

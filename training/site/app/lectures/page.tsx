@@ -25,7 +25,7 @@ export default function LecturesPage() {
             name: "개발 기초 무료 강의 커리큘럼",
             description: "터미널, Git, 파이썬, Docker, 데이터베이스, 데이터 분석, React, Next.js를 슬라이드와 브라우저 실습으로 익히는 무료 강의예요.",
             path: "/lectures/",
-            items: chapters.map((c) => ({ name: `${c.no} · ${c.title}`, path: `/chapters/${c.dir}/` })),
+            items: chapters.map((c) => ({ name: `${c.label} · ${c.title}`, path: `/chapters/${c.dir}/` })),
           }),
         ]}
       />

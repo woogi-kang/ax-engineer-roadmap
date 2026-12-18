@@ -848,16 +848,15 @@ def sp(text, color, bold=True, attrs=""):
 # cover
 # =====================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px">',
-       p("position:absolute;left:128px;top:300px;font-size:28px;font-weight:700;color:#9DC1E6", "풀스택 AI/AX 엔지니어 · 42"),
-       f'<h1{SLAM(1)} style="position:absolute;left:128px;top:350px;padding-bottom:14px;font-size:100px;font-weight:900;line-height:1.3;color:#F6F5F1">SQL 7</h1>',
-       p("position:absolute;left:128px;top:500px;font-size:52px;font-weight:700;line-height:1.3;color:#F6F5F1", "다른 표를 보고<br>넣고, 고치고, 지우기"),
-       p("position:absolute;left:128px;top:680px;width:700px;font-size:30px;line-height:1.5;color:#BFC6D4", "SELECT로 고른 줄을<br>INSERT, UPDATE, DELETE에 바로 써요")]
+       p("position:absolute;left:128px;top:300px;font-size:28px;font-weight:700;color:#9DC1E6", "풀스택 AI/AX 엔지니어 · SQL 7강"),
+       f'<h1{SLAM(1)} style="position:absolute;left:128px;top:350px;padding-bottom:14px;font-size:88px;font-weight:900;line-height:1.25;color:#F6F5F1">다른 테이블<br>기준으로<br>추가·수정·삭제</h1>',
+       p("position:absolute;left:128px;top:720px;width:700px;font-size:30px;line-height:1.5;color:#BFC6D4", "SELECT로 고른 줄을<br>INSERT, UPDATE, DELETE에 바로 써요")]
 L = P("min", None, "SELECT * FROM contact_lists")
 t = PT(L, 900, 330, size=24, w=924, tid="cov-term", lh=1.5, maxb=900)
 t.band(li(t, "SELECT member_id"), li(t, "WHERE email"), None, BAND_SEL)
 cov.append(t.html())
 cov.append(shine(2, "cov-term"))
-W("cover", cov, "42 챕터는 SQL 7, 다른 표를 보고 넣고, 고치고, 지우는 법이에요. 36에서 INSERT, UPDATE, DELETE를 배웠고, 41에서 쿼리 안에 쿼리를 넣었어요. 오늘은 SELECT로 고른 줄을 그대로 INSERT, UPDATE, DELETE에 써요. 오른쪽 화면에서 색칠한 줄이 회원 표에서 줄을 고르는 SELECT예요. 고른 9줄이 다른 표에 한 번에 들어가요. 예제는 38부터 쓰는 스포츠 센터 수업 데이터예요." + REAL, ("intro", "들어가기"))
+W("cover", cov, "이번 강의는 SQL 7강, 다른 표를 보고 넣고, 고치고, 지우는 법이에요. 1강에서 INSERT, UPDATE, DELETE를 배웠고, 6강에서 쿼리 안에 쿼리를 넣었어요. 오늘은 SELECT로 고른 줄을 그대로 INSERT, UPDATE, DELETE에 써요. 오른쪽 화면에서 색칠한 줄이 회원 표에서 줄을 고르는 SELECT예요. 고른 9줄이 다른 표에 한 번에 들어가요. 예제는 3강부터 쓰는 스포츠 센터 수업 데이터예요." + REAL, ("intro", "들어가기"))
 
 ORDER.append("toc")   # written last, after page numbers are known
 
@@ -880,7 +879,7 @@ for (ra_, va_, xv) in ((r3, v3, 1560), (r5, v5, 1620)):
     o.append(svg(arrow_path(f"M{xs},{ys} H{xv - 20} Q{xv},{ys} {xv},{ys + 20} V{ye - 20} Q{xv},{ye} {xv - 20},{ye} H{xe + 2}", LC[OR], 4) + head_at(xe, ye, 180, LC[OR]), 2))
 o += tag(t, li(t, "…"), "② 한 줄씩 보고 VALUES에 옮겨 적어요, 9줄 모두", OR, 2, gap=60)
 o.append(caption("회원이 연락처를 새로 적거나 새 회원이 들어오면, 이 9줄을 다시 보고 다시 쳐야 해요.", t.y + t.h + 30, 3, size=29))
-W("why", o, "SELECT 결과를 보고 INSERT에 손으로 옮겨 적으면 느리고 틀리기 쉬워요. 스포츠 센터에서 이메일이 없는 회원에게 연락해서 받아 두기로 했어요. 그래서 연락할 회원을 따로 모아 둘 명단 표 contact_lists를 만들었어요. 먼저 SELECT로 이메일이 없는 회원 9명을 찾아요. 그다음 36에서 배운 INSERT VALUES로 한 줄씩 옮겨 적어요. 9줄을 다 치면 INSERT 0 9가 나와요. 회원 번호나 이름을 하나 잘못 옮겨도 오류가 나지 않아서 틀린 줄을 찾기 어려워요. 회원이 바뀌면 처음부터 다시 쳐야 해요. 오늘은 이 SELECT를 INSERT에 바로 붙여요." + REAL)
+W("why", o, "SELECT 결과를 보고 INSERT에 손으로 옮겨 적으면 느리고 틀리기 쉬워요. 스포츠 센터에서 이메일이 없는 회원에게 연락해서 받아 두기로 했어요. 그래서 연락할 회원을 따로 모아 둘 명단 표 contact_lists를 만들었어요. 먼저 SELECT로 이메일이 없는 회원 9명을 찾아요. 그다음 1강에서 배운 INSERT VALUES로 한 줄씩 옮겨 적어요. 9줄을 다 치면 INSERT 0 9가 나와요. 회원 번호나 이름을 하나 잘못 옮겨도 오류가 나지 않아서 틀린 줄을 찾기 어려워요. 회원이 바뀌면 처음부터 다시 쳐야 해요. 오늘은 이 SELECT를 INSERT에 바로 붙여요." + REAL)
 
 # =====================================================================
 # big picture
@@ -908,7 +907,7 @@ for k, (c_, d_, col, part) in enumerate(dests):
     o.append(p(f"position:absolute;left:1226px;top:{y + 22}px;height:56px;padding:0 18px;border-radius:12px;background:{col};font-family:{MONO};font-size:22px;font-weight:700;line-height:56px;color:#FFFFFF;white-space:nowrap", e(c_), bi("pop", 3 + k)))
     o.append(p(f"position:absolute;left:1226px;top:{y + 90}px;font-size:26px;font-weight:700;color:{INK};white-space:nowrap", f"{e(d_)} <span style='color:{GRAY};font-weight:400'>· {part}</span>", bi("rise", 3 + k) + DELAY(150)))
 o.append(caption("고르는 일은 SELECT가 맡고, 넣기, 고치기, 지우기는 고른 줄을 받아서 해요.", 860, 5, size=30))
-W("big", o, "오늘 배울 것을 그림 한 장으로 보면 이래요. 왼쪽 회원 표에서 SELECT가 이메일이 빈 줄만 골라요. 고른 줄은 세 군데로 갈 수 있어요. 첫째, INSERT 뒤에 붙여서 다른 표에 넣어요. 1파트예요. 둘째, UPDATE의 WHERE에 넣어서 그 줄만 고쳐요. 41에서 배운 IN 서브쿼리를 그대로 써요. 2파트예요. 셋째, DELETE의 WHERE에 넣어서 그 줄만 지워요. 이때 있는지 없는지만 묻는 EXISTS를 3파트에서 새로 배우고, 4파트에서 지우기에 써요. 고르는 방법은 지금까지 배운 SELECT 그대로예요.")
+W("big", o, "오늘 배울 것을 그림 한 장으로 보면 이래요. 왼쪽 회원 표에서 SELECT가 이메일이 빈 줄만 골라요. 고른 줄은 세 군데로 갈 수 있어요. 첫째, INSERT 뒤에 붙여서 다른 표에 넣어요. 1파트예요. 둘째, UPDATE의 WHERE에 넣어서 그 줄만 고쳐요. 6강에서 배운 IN 서브쿼리를 그대로 써요. 2파트예요. 셋째, DELETE의 WHERE에 넣어서 그 줄만 지워요. 이때 있는지 없는지만 묻는 EXISTS를 3파트에서 새로 배우고, 4파트에서 지우기에 써요. 고르는 방법은 지금까지 배운 SELECT 그대로예요.")
 
 # =====================================================================
 # create the list table
@@ -925,8 +924,8 @@ o.append(rbox(t, li(t, "request_date"), "request_date", 2, "#9DC1E6"))
 o += tag(t, li(t, "request_date"), "요청한 날", BL, 2, gap=40)
 o += tag(t, li(t, "(0 rows)"), "아직 빈 표", GRAY, 3, gap=40)
 o.append(caption("member_id와 name은 members 표에 있어요. reason과 request_date는 members에 없어서 INSERT할 때 직접 적어요.", t.y + t.h + 30, 4, size=28))
-o.append(caption("SERIAL과 NOT NULL은 37에서 배운 규칙이에요.", t.y + t.h + 80, 4, size=26, color=SUB))
-W("create", o, "연락할 회원을 모아 둘 명단 표부터 만들어요. 수업에서 만든 contact_lists 표예요. request_id는 37에서 배운 SERIAL이라서 번호를 안 적어도 1부터 저절로 붙어요. member_id와 name은 회원 표에 이미 있는 열이에요. reason은 왜 연락하는지, request_date는 연락을 요청한 날이에요. 이 두 열은 회원 표에 없어서 넣을 때 직접 적어 줘야 해요. 다섯 열 모두 NOT NULL이라 비워 둘 수 없어요. 아직 아무 줄도 없어서 SELECT하면 0 rows가 나와요." + REAL)
+o.append(caption("SERIAL과 NOT NULL은 2강에서 배운 규칙이에요.", t.y + t.h + 80, 4, size=26, color=SUB))
+W("create", o, "연락할 회원을 모아 둘 명단 표부터 만들어요. 수업에서 만든 contact_lists 표예요. request_id는 2강에서 배운 SERIAL이라서 번호를 안 적어도 1부터 저절로 붙어요. member_id와 name은 회원 표에 이미 있는 열이에요. reason은 왜 연락하는지, request_date는 연락을 요청한 날이에요. 이 두 열은 회원 표에 없어서 넣을 때 직접 적어 줘야 해요. 다섯 열 모두 NOT NULL이라 비워 둘 수 없어요. 아직 아무 줄도 없어서 SELECT하면 0 rows가 나와요." + REAL)
 
 # =====================================================================
 # smallest example
@@ -943,7 +942,7 @@ o.append(rbox(t, li(t, "INSERT 0 9"), "INSERT 0 9", 2, "#7FD18B"))
 o += tag(t, li(t, "INSERT 0 9"), "고른 9줄이 한 번에 들어갔어요", GR, 2, gap=40)
 o.append(spot_rows(t, li(t, "| 박도현"), li(t, "| 진우성"), 3))
 o.append(spot_off(4))
-W("min", o, "INSERT 뒤에 VALUES 대신 SELECT 문을 붙이면 SELECT가 고른 줄이 다 들어가요. 첫 줄은 36처럼 어느 표의 어느 열에 넣을지 적어요. 그 아래 VALUES 자리에 SELECT 문을 그대로 붙였어요. 색칠한 부분이 앞 장에서 친 SELECT와 같은 문장이에요. 이메일 미등록과 날짜는 모든 줄에 같은 글자를 넣었어요. 결과 INSERT 0 9는 9줄이 들어갔다는 뜻이에요. 명단을 SELECT해 보면 request_id가 1부터 9까지 붙어 있어요. 손으로 옮겨 적은 9줄과 같은 결과를 네 줄로 만들었어요." + REAL)
+W("min", o, "INSERT 뒤에 VALUES 대신 SELECT 문을 붙이면 SELECT가 고른 줄이 다 들어가요. 첫 줄은 1강처럼 어느 표의 어느 열에 넣을지 적어요. 그 아래 VALUES 자리에 SELECT 문을 그대로 붙였어요. 색칠한 부분이 앞 장에서 친 SELECT와 같은 문장이에요. 이메일 미등록과 날짜는 모든 줄에 같은 글자를 넣었어요. 결과 INSERT 0 9는 9줄이 들어갔다는 뜻이에요. 명단을 SELECT해 보면 request_id가 1부터 9까지 붙어 있어요. 손으로 옮겨 적은 9줄과 같은 결과를 네 줄로 만들었어요." + REAL)
 
 # =====================================================================
 # part 1: column pairs
@@ -1004,8 +1003,8 @@ xr = t.sx(h0, "reason") - 70
 o.append(spot(1, x=round(xr), y=round(t.top(h0) - 6), w=round(t.sw("   reason      | request_date") + 70), h=round((r1 - h0 + 1) * t.lp + 12), dim=0.5))
 o.append(spot_off(2))
 o += tag(t, h0, "AS로 붙인 이름이 열 이름이 돼요", BL, 2, gap=40)
-o.append(caption("40에서 '강사' AS 구분으로 구분 열을 붙인 것과 같아요. INSERT 전에 SELECT만 먼저 쳐서 들어갈 줄을 확인해요.", t.y + t.h + 30, 3, size=28))
-W("fixed", o, "FROM에 적은 표에 없는 글자를 SELECT하면 모든 줄에 같은 값이 붙어요. 이 SELECT는 INSERT 없이 SELECT 부분만 쳐 본 거예요. reason 칸은 9줄 모두 이메일 미등록이고, request_date도 모두 같은 날짜예요. AS로 열 이름을 붙이면 넣을 열과 이름이 맞아서 읽기 쉬워요. INSERT는 이름이 아니라 순서로 짝을 지으니 AS는 없어도 돼요. 40에서 UNION으로 강사와 회원을 합칠 때 구분 열을 붙인 것과 같은 방법이에요. INSERT 앞에 SELECT만 먼저 쳐 보면 어떤 줄이 들어갈지 미리 볼 수 있어요." + REAL)
+o.append(caption("5강에서 '강사' AS 구분으로 구분 열을 붙인 것과 같아요. INSERT 전에 SELECT만 먼저 쳐서 들어갈 줄을 확인해요.", t.y + t.h + 30, 3, size=28))
+W("fixed", o, "FROM에 적은 표에 없는 글자를 SELECT하면 모든 줄에 같은 값이 붙어요. 이 SELECT는 INSERT 없이 SELECT 부분만 쳐 본 거예요. reason 칸은 9줄 모두 이메일 미등록이고, request_date도 모두 같은 날짜예요. AS로 열 이름을 붙이면 넣을 열과 이름이 맞아서 읽기 쉬워요. INSERT는 이름이 아니라 순서로 짝을 지으니 AS는 없어도 돼요. 5강에서 UNION으로 강사와 회원을 합칠 때 구분 열을 붙인 것과 같은 방법이에요. INSERT 앞에 SELECT만 먼저 쳐 보면 어떤 줄이 들어갈지 미리 볼 수 있어요." + REAL)
 
 # =====================================================================
 # part 1: VALUES vs SELECT (morph)
@@ -1033,7 +1032,7 @@ tb, _ = table(96, 214 + hb + 36, ["", "VALUES", "SELECT"],
                ["어울리는 때", "넣을 값을 이미 알 때", "다른 표에서 골라 올 때"]],
               [440, 640, 648], "vs-tb", size=26, rh=64, order=2, colors=[[None, None, SEL_C]] * 3)
 o += tb
-W("vs", o, "같은 9줄을 넣을 때 VALUES는 열 줄, SELECT는 세 줄이에요. 위 카드는 36에서 배운 VALUES 방식이에요. 한 줄에 회원 한 명씩 손으로 적었어요. 넘기면 VALUES부터 아래가 SELECT 세 줄로 바뀌어요. 첫 줄 INSERT INTO는 그대로 남아요. SELECT는 조건을 한 번 적어 두면 실행하는 날의 회원을 골라 와요. 새 상품 하나를 넣을 때처럼 넣을 값을 이미 알면 VALUES를 써요. 다른 표에 있는 줄을 골라 와야 하면 SELECT를 써요.")
+W("vs", o, "같은 9줄을 넣을 때 VALUES는 열 줄, SELECT는 세 줄이에요. 위 카드는 1강에서 배운 VALUES 방식이에요. 한 줄에 회원 한 명씩 손으로 적었어요. 넘기면 VALUES부터 아래가 SELECT 세 줄로 바뀌어요. 첫 줄 INSERT INTO는 그대로 남아요. SELECT는 조건을 한 번 적어 두면 실행하는 날의 회원을 골라 와요. 새 상품 하나를 넣을 때처럼 넣을 값을 이미 알면 VALUES를 써요. 다른 표에 있는 줄을 골라 와야 하면 SELECT를 써요.")
 
 # =====================================================================
 # part 1: UNION error
@@ -1059,7 +1058,7 @@ for k, (a_, b_, c_) in enumerate(steps_):
         o.append(harrow(x + bw + 40, x + bw + 190, BY + 100, GRAY, 3))
     x += bw + 230
 o.append(caption("SELECT가 하나일 때는 PostgreSQL이 열에 맞춰 DATE로 읽어서 괜찮았어요.", BY + 220, 4, size=28, color=SUB))
-W("union-err", o, "두 조건의 회원을 UNION으로 합쳐서 넣으면 날짜 글자가 text가 돼서 오류가 나요. 이메일이 없는 회원과 전화번호가 없는 회원을 한 번에 명단에 넣으려고 40에서 배운 UNION을 썼어요. 그런데 ERROR가 났어요. request_date 열은 DATE인데 들어오는 값은 text라는 뜻이에요. 따옴표로 감싼 2026-11-19는 아직 자료형이 정해지지 않은 글자예요. SELECT 하나만 INSERT할 때는 PostgreSQL이 넣을 열을 보고 DATE로 읽어 줬어요. UNION은 넣기 전에 두 SELECT를 먼저 합치면서 이 칸을 text로 정해 버려요. 그래서 날짜라고 직접 알려 줘야 해요. HINT도 rewrite or cast, 다시 쓰거나 자료형을 바꾸라고 말해요." + REAL)
+W("union-err", o, "두 조건의 회원을 UNION으로 합쳐서 넣으면 날짜 글자가 text가 돼서 오류가 나요. 이메일이 없는 회원과 전화번호가 없는 회원을 한 번에 명단에 넣으려고 5강에서 배운 UNION을 썼어요. 그런데 ERROR가 났어요. request_date 열은 DATE인데 들어오는 값은 text라는 뜻이에요. 따옴표로 감싼 2026-11-19는 아직 자료형이 정해지지 않은 글자예요. SELECT 하나만 INSERT할 때는 PostgreSQL이 넣을 열을 보고 DATE로 읽어 줬어요. UNION은 넣기 전에 두 SELECT를 먼저 합치면서 이 칸을 text로 정해 버려요. 그래서 날짜라고 직접 알려 줘야 해요. HINT도 rewrite or cast, 다시 쓰거나 자료형을 바꾸라고 말해요." + REAL)
 
 # =====================================================================
 # part 1: CAST and ::
@@ -1099,7 +1098,7 @@ o.append(under(t, li(t, "::DATE"), "'2026-11-19'::DATE", 1, "#7FD18B"))
 o += side(1320, 240, 504, "이메일 9 + 전화번호 7", "UNION 결과 16줄이 그대로 들어갔어요.", INK, 1, hsize=30, bsize=25)
 o += side(1320, 430, 504, "임준서, 황민서는 두 줄", "둘 다 없는 회원이에요. UNION은 완전히 같은 줄만 하나로 합쳐요. reason이 달라서 두 줄이 남아요.", BL, 2, hsize=30, bsize=25)
 o += side(1320, 700, 504, "ORDER BY는 맨 끝에", "회원 번호 순서로 request_id가 붙어요.", GRAY, 3, hsize=30, bsize=25)
-W("union", o, "두 SELECT의 날짜를 DATE로 맞추면 UNION 결과 16줄이 한 번에 들어가요. 수업 코드처럼 첫 SELECT는 CAST, 둘째 SELECT는 콜론 두 개로 바꿨어요. 이메일이 없는 회원 9명과 전화번호가 없는 회원 7명, 모두 16줄이 들어갔어요. RETURNING은 36에서 배운 대로 방금 들어간 줄을 바로 보여 줘요. 임준서와 황민서는 이메일도 전화번호도 없어서 두 번 나와요. UNION은 중복을 지우지만 완전히 같은 줄만 하나로 합쳐요. 두 줄은 reason이 달라서 둘 다 남아요. 40에서 배운 대로 ORDER BY는 맨 끝에 한 번 적어요. 그래서 request_id가 회원 번호 순서로 붙었어요." + REAL)
+W("union", o, "두 SELECT의 날짜를 DATE로 맞추면 UNION 결과 16줄이 한 번에 들어가요. 수업 코드처럼 첫 SELECT는 CAST, 둘째 SELECT는 콜론 두 개로 바꿨어요. 이메일이 없는 회원 9명과 전화번호가 없는 회원 7명, 모두 16줄이 들어갔어요. RETURNING은 1강에서 배운 대로 방금 들어간 줄을 바로 보여 줘요. 임준서와 황민서는 이메일도 전화번호도 없어서 두 번 나와요. UNION은 중복을 지우지만 완전히 같은 줄만 하나로 합쳐요. 두 줄은 reason이 달라서 둘 다 남아요. 5강에서 배운 대로 ORDER BY는 맨 끝에 한 번 적어요. 그래서 request_id가 회원 번호 순서로 붙었어요." + REAL)
 
 # =====================================================================
 # part 2: ALTER TABLE ADD COLUMN
@@ -1123,7 +1122,7 @@ tb, _ = table(96, t.y + t.h + 34, ["더한 열", "있던 14줄에 들어간 값"
                [kw("is_open BOOLEAN NOT NULL DEFAULT true"), "모두 DEFAULT 값 t"]],
               [860, 868], "alter-tb", size=25, rh=56, order=5)
 o += tb
-W("alter", o, "ALTER TABLE 표 ADD COLUMN으로 이미 있는 표에 열을 더해요. 강좌 표에 수업 요일 칸이 없어서 class_days 열을 더했어요. 37에서는 ALTER TABLE로 규칙을 붙였고, 오늘은 열을 붙여요. 이미 있던 강좌 14줄의 새 칸에는 아무것도 안 들어 있어서 NULL이에요. psql은 NULL을 빈칸으로 보여 줘요. 둘째 줄처럼 DEFAULT를 붙여서 열을 더하면 있던 줄에도 기본값이 들어가요. is_open은 모두 t, 참이에요. 새 칸을 채우는 방법은 다음 장의 UPDATE예요." + REAL, ("p2", "여러 열과 계산으로 고치기"))
+W("alter", o, "ALTER TABLE 표 ADD COLUMN으로 이미 있는 표에 열을 더해요. 강좌 표에 수업 요일 칸이 없어서 class_days 열을 더했어요. 2강에서는 ALTER TABLE로 규칙을 붙였고, 오늘은 열을 붙여요. 이미 있던 강좌 14줄의 새 칸에는 아무것도 안 들어 있어서 NULL이에요. psql은 NULL을 빈칸으로 보여 줘요. 둘째 줄처럼 DEFAULT를 붙여서 열을 더하면 있던 줄에도 기본값이 들어가요. is_open은 모두 t, 참이에요. 새 칸을 채우는 방법은 다음 장의 UPDATE예요." + REAL, ("p2", "여러 열과 계산으로 고치기"))
 
 # =====================================================================
 # part 2: several columns at once
@@ -1169,8 +1168,8 @@ o.append(under(t, li(t, "ADD COLUMN supply INTEGER"), "supply INTEGER", 2, "#9DC
 o.append(rbox(t, s1, "63636", 3, "#7FD18B"))
 o.append(rbox(t, s2, "59091", 3, "#7FD18B"))
 o += tag(t, s1, "0.36…은 버리고 0.90…은 올려요", GR, 3, gap=40)
-o.append(caption("36에서 친 fee = fee * 1.05도 fee가 INTEGER라서 같은 규칙으로 저장돼요. 소수까지 남기려면 열을 NUMERIC으로 만들어요.", t.y + t.h + 30, 4, size=28))
-W("round", o, "INTEGER 열에 계산한 값을 넣으면 소수점 아래는 반올림돼서 저장돼요. 수강료에서 부가세 10퍼센트를 뺀 공급가를 구하려고 fee를 1.1로 나눴어요. SELECT로 계산만 해 보면 63636.36과 59090.90처럼 소수가 나와요. 공급가를 담을 supply 열을 INTEGER로 더하고 UPDATE로 계산한 값을 넣었어요. 63636.36은 63636으로, 59090.90은 59091로 들어갔어요. 잘라 버리는 게 아니라 반올림이에요. 36에서 친 fee = fee * 1.05도 fee가 INTEGER라서 소수가 생기면 이렇게 반올림돼요. 원 단위 아래까지 남겨야 하면 36에서 본 NUMERIC으로 열을 만들어요." + REAL)
+o.append(caption("1강에서 친 fee = fee * 1.05도 fee가 INTEGER라서 같은 규칙으로 저장돼요. 소수까지 남기려면 열을 NUMERIC으로 만들어요.", t.y + t.h + 30, 4, size=28))
+W("round", o, "INTEGER 열에 계산한 값을 넣으면 소수점 아래는 반올림돼서 저장돼요. 수강료에서 부가세 10퍼센트를 뺀 공급가를 구하려고 fee를 1.1로 나눴어요. SELECT로 계산만 해 보면 63636.36과 59090.90처럼 소수가 나와요. 공급가를 담을 supply 열을 INTEGER로 더하고 UPDATE로 계산한 값을 넣었어요. 63636.36은 63636으로, 59090.90은 59091로 들어갔어요. 잘라 버리는 게 아니라 반올림이에요. 1강에서 친 fee = fee * 1.05도 fee가 INTEGER라서 소수가 생기면 이렇게 반올림돼요. 원 단위 아래까지 남겨야 하면 1강에서 본 NUMERIC으로 열을 만들어요." + REAL)
 
 # =====================================================================
 # part 2: UPDATE with WHERE IN (subquery)
@@ -1193,8 +1192,8 @@ ra, rb = li(t2, "1 | 수영 초급 아침반"), li(t2, "9 | 요가 중급")
 o.append(rbox(t2, ra, "25", 3, "#7FD18B"))
 o.append(rbox(t2, rb, "23", 3, "#7FD18B"))
 o += tag(t2, li(t2, "UPDATE 6"), "같은 6개만 +5", GR, 3, gap=40)
-o.append(note(96, t1.y + t1.h + 30, 700, "GROUP BY와 HAVING은 39, IN 서브쿼리는 41에서 배웠어요.", SUB, 26, 1))
-W("sub-upd", o, "UPDATE의 WHERE에 서브쿼리를 넣으면 고칠 줄을 다른 표가 정해요. 11월 신청이 5명 이상인 인기 강좌의 정원을 5명씩 늘려요. 신청 수는 enrollments에 있고 정원은 courses에 있어요. 왼쪽처럼 안쪽 쿼리만 먼저 쳐서 강좌 번호 6개를 확인해요. 39에서 배운 GROUP BY와 HAVING이에요. 오른쪽은 그 쿼리를 41에서 배운 IN 괄호 안에 그대로 넣은 UPDATE예요. 정원 20이던 1번 강좌는 25가 됐어요. 왼쪽과 같은 6개 강좌만 바뀌어서 UPDATE 6이 나왔어요. SET capacity = capacity + 5는 36에서 배운 계산해서 고치기예요." + REAL)
+o.append(note(96, t1.y + t1.h + 30, 700, "GROUP BY와 HAVING은 39, IN 서브쿼리는 6강에서 배웠어요.", SUB, 26, 1))
+W("sub-upd", o, "UPDATE의 WHERE에 서브쿼리를 넣으면 고칠 줄을 다른 표가 정해요. 11월 신청이 5명 이상인 인기 강좌의 정원을 5명씩 늘려요. 신청 수는 enrollments에 있고 정원은 courses에 있어요. 왼쪽처럼 안쪽 쿼리만 먼저 쳐서 강좌 번호 6개를 확인해요. 4강에서 배운 GROUP BY와 HAVING이에요. 오른쪽은 그 쿼리를 6강에서 배운 IN 괄호 안에 그대로 넣은 UPDATE예요. 정원 20이던 1번 강좌는 25가 됐어요. 왼쪽과 같은 6개 강좌만 바뀌어서 UPDATE 6이 나왔어요. SET capacity = capacity + 5는 1강에서 배운 계산해서 고치기예요." + REAL)
 
 # =====================================================================
 # part 3: EXISTS, the smallest example
@@ -1223,7 +1222,7 @@ code_l = ["SELECT m.name FROM members m",
 html_l = [e(l).replace("\x00", f'<span id="ex-mid" style="color:{OR};background:{IN_BG};border-radius:8px;padding:0 6px">').replace("\x01", "</span>") for l in code_l]
 cc, ch = card_lines("ex-code", 96, 214, 1000, html_l, fs=28, lh=1.5)
 o.append(cc)
-o.append(p(f"position:absolute;left:1140px;top:250px;width:684px;font-size:26px;line-height:1.55;color:{SUB}", "<b style='color:#B26A00'>m.member_id</b> 자리에 바깥 회원의 번호가 한 명씩 들어가요. 41의 서브쿼리는 안쪽이 한 번만 실행됐지만, 여기서는 회원마다 다시 물어요."))
+o.append(p(f"position:absolute;left:1140px;top:250px;width:684px;font-size:26px;line-height:1.55;color:{SUB}", "<b style='color:#B26A00'>m.member_id</b> 자리에 바깥 회원의 번호가 한 명씩 들어가요. 6강의 서브쿼리는 안쪽이 한 번만 실행됐지만, 여기서는 회원마다 다시 물어요."))
 MY0 = 214 + ch + 60
 mem = [("3", "박도현", "t"), ("11", "한수아", "t"), ("25", "손현우", "t"), ("40", "채윤서", "f")]
 o.append(p(f"position:absolute;left:96px;top:{MY0}px;font-family:{MONO};font-size:26px;font-weight:700;color:{GRAY}", "members m"))
@@ -1254,7 +1253,7 @@ o.append(svg(pth2, 2, "draw"))
 o.append(dot(EX - 14, YE2, RED, 2, "exp-2"))
 o.append(p(f"position:absolute;left:{EX + 16}px;top:{YE2 - 20}px;font-size:26px;font-weight:700;color:{RED}", "40번은 한 줄도 없어요", bi("rise", 2) + DELAY(1300)))
 o.append(caption("EXISTS는 t인 회원만, NOT EXISTS는 f인 회원만 남겨요.", 960, 4, size=29))
-W("ex-idea", o, "EXISTS 안쪽 쿼리는 바깥 회원 한 명마다 이 회원 신청 있어요라고 다시 물어요. 코드의 m.member_id 자리에 바깥 줄의 회원 번호가 들어가요. 첫 번째로 3번 박도현 회원을 들고 신청 표를 찾아요. 3번이 적힌 줄이 있으니 t예요. 40번 채윤서 회원은 신청 표에 한 줄도 없어서 f예요. 나머지 회원도 같은 질문을 받아요. EXISTS는 t인 회원만 남기고, NOT EXISTS는 f인 회원만 남겨요. 41의 서브쿼리는 안쪽이 먼저 한 번 실행돼서 값이 됐어요. EXISTS는 바깥 줄을 하나씩 들고 안쪽에 물어서, 안쪽에 바깥 표의 열이 들어 있어요.")
+W("ex-idea", o, "EXISTS 안쪽 쿼리는 바깥 회원 한 명마다 이 회원 신청 있어요라고 다시 물어요. 코드의 m.member_id 자리에 바깥 줄의 회원 번호가 들어가요. 첫 번째로 3번 박도현 회원을 들고 신청 표를 찾아요. 3번이 적힌 줄이 있으니 t예요. 40번 채윤서 회원은 신청 표에 한 줄도 없어서 f예요. 나머지 회원도 같은 질문을 받아요. EXISTS는 t인 회원만 남기고, NOT EXISTS는 f인 회원만 남겨요. 6강의 서브쿼리는 안쪽이 먼저 한 번 실행돼서 값이 됐어요. EXISTS는 바깥 줄을 하나씩 들고 안쪽에 물어서, 안쪽에 바깥 표의 열이 들어 있어요.")
 
 # =====================================================================
 # part 3: EXISTS and IN give the same people
@@ -1278,7 +1277,7 @@ tb, _ = table(96, yb, ["", "EXISTS", "IN (41)"],
               [400, 700, 628], "ex-tb", size=28, rh=76, order=4)
 o += tb
 o.append(spot_off(4))
-W("exists", o, "11월에 13번 강좌를 신청한 회원은 EXISTS로 찾아도, 41에서 배운 IN으로 찾아도 같은 두 사람이에요. 왼쪽 EXISTS는 안쪽 WHERE에 e.member_id = m.member_id를 적어서 바깥 회원과 이었어요. 이 줄이 있어야 회원마다 질문이 달라져요. 오른쪽 IN은 안쪽이 혼자 실행돼서 회원 번호 목록을 만들고, 바깥이 그 목록에 든 회원을 골라요. 결과는 손현우와 한수아, 같은 두 줄이에요. 이 정도 질문은 어느 쪽으로 써도 돼요. 차이는 목록에 NULL이 섞일 때 드러나요. 다음 두 장에서 봐요." + REAL)
+W("exists", o, "11월에 13번 강좌를 신청한 회원은 EXISTS로 찾아도, 6강에서 배운 IN으로 찾아도 같은 두 사람이에요. 왼쪽 EXISTS는 안쪽 WHERE에 e.member_id = m.member_id를 적어서 바깥 회원과 이었어요. 이 줄이 있어야 회원마다 질문이 달라져요. 오른쪽 IN은 안쪽이 혼자 실행돼서 회원 번호 목록을 만들고, 바깥이 그 목록에 든 회원을 골라요. 결과는 손현우와 한수아, 같은 두 줄이에요. 이 정도 질문은 어느 쪽으로 써도 돼요. 차이는 목록에 NULL이 섞일 때 드러나요. 다음 두 장에서 봐요." + REAL)
 
 # =====================================================================
 # part 3: NOT EXISTS, members with no enrollment
@@ -1309,19 +1308,19 @@ o.append(rbox(t, li(t, "(0 rows)"), "(0 rows)", 2, "#FF9C94"))
 o += tag(t, li(t, "(0 rows)"), "NOT IN: NULL과 비교한 답은 모름이라 아무도 안 나와요", RED, 2, gap=40)
 o.append(rbox(t, li(t, " 윤태호"), "윤태호", 3, "#7FD18B"))
 o += tag(t, li(t, " 윤태호"), "NOT EXISTS: 강좌가 없는 강사 1명", GR, 3, gap=40)
-W("notin-null", o, "NOT IN 목록에 NULL이 하나라도 섞이면 결과가 0줄이 되고, NOT EXISTS는 맞게 나와요. 강좌를 하나도 맡지 않은 강사를 찾아요. 먼저 강좌 표를 보면 5번 아쿠아로빅은 강사 칸이 비어 있어요. NULL이에요. NOT IN으로 물으면 0 rows가 나와요. 8번 윤태호 강사는 어느 강좌에도 없는데도 안 나와요. NOT IN은 목록의 모든 값과 다른지 확인하는데, NULL과 비교하면 36에서 본 것처럼 참도 거짓도 아닌 모름이 돼요. 그래서 어떤 강사도 통과하지 못해요. NOT EXISTS는 줄이 있는지만 물어서 윤태호 강사가 맞게 나와요. 41에서 NOT IN 목록에 NULL을 조심하자고 했던 경우예요. 빈칸이 있을 수 있는 열이면 NOT EXISTS를 써요." + REAL)
+W("notin-null", o, "NOT IN 목록에 NULL이 하나라도 섞이면 결과가 0줄이 되고, NOT EXISTS는 맞게 나와요. 강좌를 하나도 맡지 않은 강사를 찾아요. 먼저 강좌 표를 보면 5번 아쿠아로빅은 강사 칸이 비어 있어요. NULL이에요. NOT IN으로 물으면 0 rows가 나와요. 8번 윤태호 강사는 어느 강좌에도 없는데도 안 나와요. NOT IN은 목록의 모든 값과 다른지 확인하는데, NULL과 비교하면 1강에서 본 것처럼 참도 거짓도 아닌 모름이 돼요. 그래서 어떤 강사도 통과하지 못해요. NOT EXISTS는 줄이 있는지만 물어서 윤태호 강사가 맞게 나와요. 6강에서 NOT IN 목록에 NULL을 조심하자고 했던 경우예요. 빈칸이 있을 수 있는 열이면 NOT EXISTS를 써요." + REAL)
 
 # =====================================================================
 # part 3: IN, EXISTS, JOIN compared
 # =====================================================================
 o = frame("cmp", EB3, "목록이면 IN, 있는지만 물으면 EXISTS, 두 표의 열이 필요하면 JOIN", C3)
-rows_ = [[kw("IN (서브쿼리)", C2) + f" <span style='color:{GRAY};font-size:22px'>41</span>", "안쪽이 목록을 만들어요", "목록에 든 회원", "NULL이 섞이면 NOT IN 0줄"],
-         [kw("EXISTS (서브쿼리)", C3) + f" <span style='color:{GRAY};font-size:22px'>42</span>", "바깥 줄마다 있나요? 물어요", "신청이 있는/없는 회원", "바깥과 잇는 조건 꼭 적기"],
-         [kw("JOIN … ON", C1) + f" <span style='color:{GRAY};font-size:22px'>40</span>", "두 표를 옆으로 붙여요", "회원 이름과 강좌 이름 같이", "한 회원이 여러 줄로 나와요"]]
+rows_ = [[kw("IN (서브쿼리)", C2) + f" <span style='color:{GRAY};font-size:22px'>6강</span>", "안쪽이 목록을 만들어요", "목록에 든 회원", "NULL이 섞이면 NOT IN 0줄"],
+         [kw("EXISTS (서브쿼리)", C3) + f" <span style='color:{GRAY};font-size:22px'>7강</span>", "바깥 줄마다 있나요? 물어요", "신청이 있는/없는 회원", "바깥과 잇는 조건 꼭 적기"],
+         [kw("JOIN … ON", C1) + f" <span style='color:{GRAY};font-size:22px'>5강</span>", "두 표를 옆으로 붙여요", "회원 이름과 강좌 이름 같이", "한 회원이 여러 줄로 나와요"]]
 tb, y0 = table(96, 240, ["쓰는 것", "하는 일", "어울리는 질문", "조심할 것"], rows_, [400, 440, 430, 458], "cmp-tb", size=27, rh=140, order=1, stagger=True)
 o += tb
 o.append(caption("같은 회원을 찾는 질문은 셋 다 쓸 수 있어요. 지울 때와 NULL이 섞일 수 있을 때는 NOT EXISTS가 안전해요.", y0 + 3 * 140 + 60, 4, size=29))
-W("cmp", o, "목록이 필요하면 IN, 있는지만 물으면 EXISTS, 두 표의 열을 같이 봐야 하면 JOIN을 써요. IN은 41에서 배웠어요. 안쪽 쿼리가 먼저 목록을 만들고, 바깥은 그 목록에 들어 있는지 봐요. EXISTS는 오늘 배웠어요. 바깥 줄마다 안쪽에 있는지 물어서 t, f로 답해요. JOIN은 40에서 배웠어요. 두 표를 옆으로 붙여서 회원 이름과 강좌 이름을 한 줄에 같이 보여 줘요. 다만 한 회원이 여러 번 신청했으면 여러 줄로 나와요. 신청 기록이 없는 회원을 지울 때처럼 없는 것을 찾을 때는 NOT EXISTS가 안전해요.")
+W("cmp", o, "목록이 필요하면 IN, 있는지만 물으면 EXISTS, 두 표의 열을 같이 봐야 하면 JOIN을 써요. IN은 6강에서 배웠어요. 안쪽 쿼리가 먼저 목록을 만들고, 바깥은 그 목록에 들어 있는지 봐요. EXISTS는 오늘 배웠어요. 바깥 줄마다 안쪽에 있는지 물어서 t, f로 답해요. JOIN은 5강에서 배웠어요. 두 표를 옆으로 붙여서 회원 이름과 강좌 이름을 한 줄에 같이 보여 줘요. 다만 한 회원이 여러 번 신청했으면 여러 줄로 나와요. 신청 기록이 없는 회원을 지울 때처럼 없는 것을 찾을 때는 NOT EXISTS가 안전해요.")
 
 # =====================================================================
 # part 4: SELECT first, then DELETE with the same WHERE
@@ -1342,7 +1341,7 @@ o += tag(t, li(t, "DELETE FROM"), "② WHERE를 그대로 복사해요", OR, 2, 
 o.append(rbox(t, li(t, "DELETE 1"), "DELETE 1", 3, "#7FD18B"))
 o += tag(t, li(t, "DELETE 1"), "본 것과 같은 1줄만 지워졌어요", GR, 3, gap=40)
 o.append(caption("SELECT 줄 수와 DELETE 뒤의 숫자가 같은지 봐요. 다르면 WHERE가 바뀐 거예요.", t.y + t.h + 26, 4, size=28))
-W("del-check", o, "지우기 전에는 같은 WHERE로 SELECT부터 해 봐요. 먼저 SELECT로 신청 기록이 없는 회원을 찾았어요. 채윤서 회원 한 명이에요. 그다음 이 WHERE를 그대로 복사해서 DELETE FROM members 뒤에 붙였어요. DELETE에도 표 별명 m을 붙일 수 있어요. RETURNING으로 지운 줄을 바로 보여 줬어요. SELECT에서 본 1줄과 DELETE 1의 숫자가 같아요. 지운 줄은 되돌릴 수 없으니 지우기 전에 늘 SELECT로 먼저 봐요. 실행한 뒤에도 취소할 수 있게 묶어 두는 방법은 다음 43 챕터의 트랜잭션에서 배워요." + REAL, ("p4", "지우기와 표 비우기"))
+W("del-check", o, "지우기 전에는 같은 WHERE로 SELECT부터 해 봐요. 먼저 SELECT로 신청 기록이 없는 회원을 찾았어요. 채윤서 회원 한 명이에요. 그다음 이 WHERE를 그대로 복사해서 DELETE FROM members 뒤에 붙였어요. DELETE에도 표 별명 m을 붙일 수 있어요. RETURNING으로 지운 줄을 바로 보여 줬어요. SELECT에서 본 1줄과 DELETE 1의 숫자가 같아요. 지운 줄은 되돌릴 수 없으니 지우기 전에 늘 SELECT로 먼저 봐요. 실행한 뒤에도 취소할 수 있게 묶어 두는 방법은 다음 8강의 트랜잭션에서 배워요." + REAL, ("p4", "지우기와 표 비우기"))
 
 # =====================================================================
 # part 4: a member with enrollments cannot be deleted
@@ -1367,7 +1366,7 @@ for k in range(3):
 o.append(p(f"position:absolute;left:160px;top:{PY + 200}px;font-size:26px;font-weight:700;color:{MAG};white-space:nowrap", "member_id REFERENCES members", bi("rise", 2)))
 o.append(p(f"position:absolute;left:1100px;top:{PY + 312}px;font-size:24px;color:{GRAY}", "79, 95번 줄도 10번 회원이에요", bi("rise", 2)))
 o.append(caption("앞 장의 NOT EXISTS가 신청 기록이 없는 회원만 고른 덕분에 이 오류 없이 지울 수 있었어요.", PY + 400, 3, size=28))
-W("fk-err", o, "신청 기록이 있는 회원을 지우려고 하면 외래 키가 막아서 ERROR가 나요. 10번 임준서 회원을 지우려고 했어요. DETAIL을 읽으면 member_id 10을 enrollments 표가 아직 가리키고 있다는 뜻이에요. 37에서 배운 외래 키예요. 신청 표의 member_id가 회원 표를 가리키니까, 가리키는 줄이 남아 있는 부모 줄은 지울 수 없어요. 앞 장에서 NOT EXISTS로 신청 기록이 없는 회원만 고른 덕분에 이 오류 없이 지울 수 있었어요. 이 회원을 꼭 지워야 한다면 37에서 본 것처럼 자식 줄인 신청 기록부터 지워요." + REAL)
+W("fk-err", o, "신청 기록이 있는 회원을 지우려고 하면 외래 키가 막아서 ERROR가 나요. 10번 임준서 회원을 지우려고 했어요. DETAIL을 읽으면 member_id 10을 enrollments 표가 아직 가리키고 있다는 뜻이에요. 2강에서 배운 외래 키예요. 신청 표의 member_id가 회원 표를 가리키니까, 가리키는 줄이 남아 있는 부모 줄은 지울 수 없어요. 앞 장에서 NOT EXISTS로 신청 기록이 없는 회원만 고른 덕분에 이 오류 없이 지울 수 있었어요. 이 회원을 꼭 지워야 한다면 2강에서 본 것처럼 자식 줄인 신청 기록부터 지워요." + REAL)
 
 # =====================================================================
 # part 4: DELETE, TRUNCATE, DROP (picture)
@@ -1402,7 +1401,7 @@ for k, (c_, h_, s_, n_, keep, col) in enumerate(items):
     o.append(p(f"position:absolute;left:{x}px;top:{TY + RH_ * 5 + 30}px;width:{COLW}px;font-size:30px;font-weight:700;color:{INK}", e(h_), bi("rise", od)))
     o.append(p(f"position:absolute;left:{x}px;top:{TY + RH_ * 5 + 82}px;width:{COLW}px;font-size:25px;line-height:1.5;color:{SUB}", e(s_) + "<br>" + e(n_), bi("rise", od)))
 o.append(caption("세 명령 모두 되돌릴 수 없어요. 무엇을 지우는지 먼저 확인해요.", 900, 4, size=30))
-W("three-pic", o, "DELETE는 고른 줄만, TRUNCATE는 모든 줄을, DROP TABLE은 표까지 없애요. 왼쪽 DELETE는 WHERE에 맞는 줄만 지우고 나머지 줄과 표는 그대로 둬요. WHERE를 빼면 모든 줄을 지워요. 가운데 TRUNCATE는 모든 줄을 한 번에 비워요. 열과 규칙이 있는 빈 표는 남아요. 37에서 본 RESTART IDENTITY를 붙이면 SERIAL 번호도 다시 1부터 세요. 오른쪽 DROP TABLE은 표를 통째로 없애요. 다시 쓰려면 CREATE TABLE부터 해야 해요. 세 명령 모두 실행하면 바로 저장돼서 되돌릴 수 없어요.")
+W("three-pic", o, "DELETE는 고른 줄만, TRUNCATE는 모든 줄을, DROP TABLE은 표까지 없애요. 왼쪽 DELETE는 WHERE에 맞는 줄만 지우고 나머지 줄과 표는 그대로 둬요. WHERE를 빼면 모든 줄을 지워요. 가운데 TRUNCATE는 모든 줄을 한 번에 비워요. 열과 규칙이 있는 빈 표는 남아요. 2강에서 본 RESTART IDENTITY를 붙이면 SERIAL 번호도 다시 1부터 세요. 오른쪽 DROP TABLE은 표를 통째로 없애요. 다시 쓰려면 CREATE TABLE부터 해야 해요. 세 명령 모두 실행하면 바로 저장돼서 되돌릴 수 없어요.")
 
 # =====================================================================
 # part 4: DELETE, TRUNCATE, DROP (real)
@@ -1469,7 +1468,7 @@ o.append(under(t, li(t, "DEFAULT '미정'"), "DEFAULT '미정'", 2, "#7FD18B"))
 o.append(spot_rows(t, li(t, "1 | 미정"), li(t, "3 | 미정"), 3, x=t.x + 10, w=420))
 o.append(spot_off(4))
 o.append(caption("빈 표라면 NOT NULL 열을 그냥 더해도 돼요. 채울 줄이 없어서 비는 칸이 없기 때문이에요.", t.y + t.h + 30, 4, size=28))
-W("err-notnull", o, "줄이 이미 있는 표에 NOT NULL 열만 더하면 ERROR가 나고, DEFAULT를 같이 주면 들어가요. 강좌 표에는 14줄이 있어요. 새 열 class_days를 비울 수 없게 NOT NULL로 더하면, 있던 14줄의 새 칸이 모두 비어서 규칙에 맞지 않아요. ERROR는 class_days 열에 NULL 값이 있다는 뜻이에요. DEFAULT 미정을 같이 적으면 있던 줄에도 미정이 들어가서 NOT NULL을 지킬 수 있어요. 37에서 ALTER TABLE로 규칙을 붙일 때 이미 맞지 않는 줄이 있으면 막혔던 것과 같은 이유예요." + REAL)
+W("err-notnull", o, "줄이 이미 있는 표에 NOT NULL 열만 더하면 ERROR가 나고, DEFAULT를 같이 주면 들어가요. 강좌 표에는 14줄이 있어요. 새 열 class_days를 비울 수 없게 NOT NULL로 더하면, 있던 14줄의 새 칸이 모두 비어서 규칙에 맞지 않아요. ERROR는 class_days 열에 NULL 값이 있다는 뜻이에요. DEFAULT 미정을 같이 적으면 있던 줄에도 미정이 들어가서 NOT NULL을 지킬 수 있어요. 2강에서 ALTER TABLE로 규칙을 붙일 때 이미 맞지 않는 줄이 있으면 막혔던 것과 같은 이유예요." + REAL)
 
 # =====================================================================
 # part 6: real case 1, move cancelled enrollments
@@ -1487,8 +1486,8 @@ o += tag(t, li(t, "INSERT 0 20"), "옮긴 줄", GR, 2, gap=40)
 o += tag(t, li(t, "DELETE 20"), "지운 줄, 같은 20", GR, 2, gap=40)
 o += tag(t, li(t, "   167"), "187 - 20 = 167", GR, 3, gap=40)
 o += side(1320, 250, 504, "넣을 열을 안 적으면", "보관 표의 열 순서 그대로 SELECT 칸을 맞춰요. 네 칸 모두 같은 순서예요.", INK, 1, hsize=30, bsize=25)
-o += side(1320, 520, 504, "둘 중 하나만 되면?", "INSERT 뒤에 컴퓨터가 꺼지면 같은 줄이 두 표에 다 남아요. 둘을 한 묶음으로 처리하는 법은 43 트랜잭션에서 배워요.", RED, 4, hsize=30, bsize=25)
-W("r-move", o, "취소한 신청을 보관 표로 옮겨 볼게요. 옮기기는 같은 WHERE로 넣고 지우는 두 문장이에요. 먼저 보관할 cancelled 표를 만들어요. INSERT 뒤에 넣을 열 괄호를 적지 않으면 표의 모든 열을 만든 순서대로 채워요. 그래서 SELECT 칸도 같은 순서로 네 개를 적었어요. 취소 20줄이 들어갔어요. 그다음 같은 WHERE로 신청 표에서 지웠어요. DELETE 20, 넣은 줄 수와 같아요. 신청 표는 187줄에서 167줄이 됐어요. 그런데 INSERT만 되고 DELETE 전에 문제가 생기면 같은 줄이 두 표에 다 남아요. 두 문장을 한 묶음으로 처리하는 방법은 다음 43 챕터의 트랜잭션에서 배워요." + REAL, ("p6", "실제 상황"))
+o += side(1320, 520, 504, "둘 중 하나만 되면?", "INSERT 뒤에 컴퓨터가 꺼지면 같은 줄이 두 표에 다 남아요. 둘을 한 묶음으로 처리하는 법은 8강 트랜잭션에서 배워요.", RED, 4, hsize=30, bsize=25)
+W("r-move", o, "취소한 신청을 보관 표로 옮겨 볼게요. 옮기기는 같은 WHERE로 넣고 지우는 두 문장이에요. 먼저 보관할 cancelled 표를 만들어요. INSERT 뒤에 넣을 열 괄호를 적지 않으면 표의 모든 열을 만든 순서대로 채워요. 그래서 SELECT 칸도 같은 순서로 네 개를 적었어요. 취소 20줄이 들어갔어요. 그다음 같은 WHERE로 신청 표에서 지웠어요. DELETE 20, 넣은 줄 수와 같아요. 신청 표는 187줄에서 167줄이 됐어요. 그런데 INSERT만 되고 DELETE 전에 문제가 생기면 같은 줄이 두 표에 다 남아요. 두 문장을 한 묶음으로 처리하는 방법은 다음 8강의 트랜잭션에서 배워요." + REAL, ("p6", "실제 상황"))
 
 # =====================================================================
 # part 6: real case 2, give the course with no instructor a teacher
@@ -1509,7 +1508,7 @@ o.append(rbox(t, sl, "(SELECT instructor_id FROM instructors WHERE name = '윤�
 o += tag(t, sl, "값 하나", OR, 3, gap=30)
 o.append(rbox(t, li(t, "5 | 아쿠아로빅  |             8"), "8", 4, "#7FD18B"))
 o += tag(t, li(t, "5 | 아쿠아로빅  |             8"), "번호를 손으로 안 적었어요", GR, 4, gap=40)
-W("r-teacher", o, "강좌가 없는 강사를 강사가 없는 강좌에 맡겨요. 먼저 NOT EXISTS로 맡은 강좌가 하나도 없는 강사를 찾아요. 8번 윤태호 강사예요. 종목 번호 1, 수영 강사예요. 다음으로 강사 칸이 비어 있는 강좌를 찾아요. 5번 아쿠아로빅, 역시 수영 강좌예요. 그래서 UPDATE로 아쿠아로빅의 강사를 정해요. SET의 값 자리에 41에서 배운 값 하나가 나오는 서브쿼리를 넣었어요. 이름이 윤태호인 강사의 번호를 PostgreSQL이 찾아서 넣어 줘요. RETURNING을 보면 강사 번호 8이 들어갔어요." + REAL)
+W("r-teacher", o, "강좌가 없는 강사를 강사가 없는 강좌에 맡겨요. 먼저 NOT EXISTS로 맡은 강좌가 하나도 없는 강사를 찾아요. 8번 윤태호 강사예요. 종목 번호 1, 수영 강사예요. 다음으로 강사 칸이 비어 있는 강좌를 찾아요. 5번 아쿠아로빅, 역시 수영 강좌예요. 그래서 UPDATE로 아쿠아로빅의 강사를 정해요. SET의 값 자리에 6강에서 배운 값 하나가 나오는 서브쿼리를 넣었어요. 이름이 윤태호인 강사의 번호를 PostgreSQL이 찾아서 넣어 줘요. RETURNING을 보면 강사 번호 8이 들어갔어요." + REAL)
 
 # =====================================================================
 # part 6: real case 3, clean the contact list
@@ -1541,8 +1540,8 @@ rows_ = [["다른 표에서 골라 넣어요", kw("INSERT INTO 표 (열, …) SE
 tb, y0 = table(96, 220, ["이럴 때", "이렇게 써요"], rows_, [620, 1108], "sum-tb", size=25, rh=86, order=1, stagger=False, bold_first=False)
 o += tb
 yy = y0 + 6 * 86 + 40
-o.append(p(f"position:absolute;left:96px;top:{yy}px;font-size:28px;font-weight:700;color:{INK}", "다음 43 챕터: 넣고 지우는 여러 문장을 한 묶음으로 처리하고, 잘못 친 UPDATE를 되돌리는 트랜잭션(BEGIN, COMMIT, ROLLBACK)", bi("rise", 2)))
-W("sum", o, "다른 표를 보고 넣고, 고치고, 지울 때 쓰는 모양을 한 표로 모았어요. 다른 표에서 골라 넣을 때는 INSERT 뒤에 SELECT를 붙여요. UNION으로 합친 결과에 날짜 글자가 있으면 CAST나 콜론 두 개로 DATE로 바꿔요. 있는 표에 열을 더할 때는 ALTER TABLE ADD COLUMN이에요. 여러 열은 SET 뒤에 쉼표로 잇고, 다른 표를 보고 고를 때는 WHERE에 서브쿼리를 넣어요. 다른 표에 있는지 없는지만 물을 때는 EXISTS와 NOT EXISTS예요. 지울 때는 DELETE, 모두 비울 때는 TRUNCATE, 표를 없앨 때는 DROP TABLE이에요. 오늘 본 명령은 치는 순간 저장돼요. 다음 43 챕터에서는 여러 문장을 한 묶음으로 처리하고 되돌리는 트랜잭션을 배워요.")
+o.append(p(f"position:absolute;left:96px;top:{yy}px;font-size:28px;font-weight:700;color:{INK}", "다음 43: 넣고 지우는 여러 문장을 한 묶음으로 처리하고, 잘못 친 UPDATE를 되돌리는 트랜잭션(BEGIN, COMMIT, ROLLBACK)", bi("rise", 2)))
+W("sum", o, "다른 표를 보고 넣고, 고치고, 지울 때 쓰는 모양을 한 표로 모았어요. 다른 표에서 골라 넣을 때는 INSERT 뒤에 SELECT를 붙여요. UNION으로 합친 결과에 날짜 글자가 있으면 CAST나 콜론 두 개로 DATE로 바꿔요. 있는 표에 열을 더할 때는 ALTER TABLE ADD COLUMN이에요. 여러 열은 SET 뒤에 쉼표로 잇고, 다른 표를 보고 고를 때는 WHERE에 서브쿼리를 넣어요. 다른 표에 있는지 없는지만 물을 때는 EXISTS와 NOT EXISTS예요. 지울 때는 DELETE, 모두 비울 때는 TRUNCATE, 표를 없앨 때는 DROP TABLE이에요. 오늘 본 명령은 치는 순간 저장돼요. 다음 8강에서는 여러 문장을 한 묶음으로 처리하고 되돌리는 트랜잭션을 배워요.")
 
 o = frame("cheat", "정리", "한 장 요약", INK)
 groups = [("넣기", C1, [("INSERT INTO 표 (열, …) SELECT …", "VALUES 자리에 SELECT"), ("'이메일 미등록' AS reason", "모든 줄에 같은 값"), ("CAST(값 AS DATE), 값::DATE", "UNION 날짜는 꼭 바꿔요")]),
@@ -1590,12 +1589,12 @@ for i, (c, h_, s_, a_, b_) in enumerate(PL):
     o.append(p(f"position:absolute;left:190px;top:{y + 70}px;font-size:22px;color:{SUB};white-space:nowrap", e(s_)))
     o.append(p(f"position:absolute;left:1524px;top:{y + 40}px;width:300px;text-align:right;font-size:28px;font-weight:700;color:{GRAY}", f"{page[a_]}–{page[b_]}쪽"))
 o.append(f'<div style="position:absolute;left:96px;top:{214 + len(PL) * 112}px;width:1728px;height:2px;background:{LINE}"></div>')
-o.append(p(f"position:absolute;left:96px;top:{214 + len(PL) * 112 + 34}px;font-size:26px;color:{SUB}", f"{page['why']}–{page['min']}쪽은 들어가기, {page['sum']}–{page['cheat']}쪽은 정리예요. 예제는 38부터 쓰는 스포츠 센터 수업 데이터예요."))
+o.append(p(f"position:absolute;left:96px;top:{214 + len(PL) * 112 + 34}px;font-size:26px;color:{SUB}", f"{page['why']}–{page['min']}쪽은 들어가기, {page['sum']}–{page['cheat']}쪽은 정리예요. 예제는 3강부터 쓰는 스포츠 센터 수업 데이터예요."))
 o = [x for x in o if 'id="eyebrow"' not in x]
 with open(os.path.join(OUT, "toc.html"), "w") as f:
-    f.write("\n".join(o) + f"\n<aside>{e('여섯 파트로 나눴어요. 1파트는 다른 표에서 고른 줄을 INSERT로 넣어요. 2파트는 열을 더하고, 여러 열을 한 번에, 다른 표를 보고 고쳐요. 3파트는 다른 표에 줄이 있는지만 묻는 EXISTS를 새로 배워요. 4파트는 그 조건으로 지우고, DELETE, TRUNCATE, DROP을 비교해요. 5파트는 자주 나는 오류, 6파트는 실제 상황 세 가지예요. 트랜잭션은 다음 43 챕터에서 다뤄요.')}</aside>\n</section>\n")
+    f.write("\n".join(o) + f"\n<aside>{e('여섯 파트로 나눴어요. 1파트는 다른 표에서 고른 줄을 INSERT로 넣어요. 2파트는 열을 더하고, 여러 열을 한 번에, 다른 표를 보고 고쳐요. 3파트는 다른 표에 줄이 있는지만 묻는 EXISTS를 새로 배워요. 4파트는 그 조건으로 지우고, DELETE, TRUNCATE, DROP을 비교해요. 5파트는 자주 나는 오류, 6파트는 실제 상황 세 가지예요. 트랜잭션은 다음 8강에서 다뤄요.')}</aside>\n</section>\n")
 
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-19T00:00:00Z"}, "lists": "css", "title": "SQL 7 (다른 표를 보고 넣고, 고치고, 지우기)", "order": ORDER,
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-19T00:00:00Z"}, "lists": "css", "title": "다른 테이블 기준으로 추가·수정·삭제", "order": ORDER,
         "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},

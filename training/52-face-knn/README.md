@@ -1,12 +1,12 @@
-# 52 · 사진으로 사람 맞히기 (얼굴 데이터와 KNN)
+# 머신러닝 기초 5강 · KNN 분류 (얼굴 데이터)
 
-> 머신러닝 기초 수업 노트북(`04_ml.ipynb`)을 한 챕터로 정리했어요. 48~51에서는 숫자(집값, 점수)를 맞혔어요. 이번에는 얼굴 사진 400장(40명이 10장씩)을 보고 "몇 번 사람인지"를 맞혀요. 사진이 숫자 표라는 것부터 시작해서, 거리를 손으로 재 보고, 가장 가까운 사진 몇 장의 다수결로 사람을 맞히는 KNN(`KNeighborsClassifier`)까지 하나씩 쌓아요.
+> 머신러닝 기초 수업 노트북(`04_ml.ipynb`)을 한 챕터로 정리했어요. 1~4강에서는 숫자(집값, 점수)를 맞혔어요. 이번에는 얼굴 사진 400장(40명이 10장씩)을 보고 "몇 번 사람인지"를 맞혀요. 사진이 숫자 표라는 것부터 시작해서, 거리를 손으로 재 보고, 가장 가까운 사진 몇 장의 다수결로 사람을 맞히는 KNN(`KNeighborsClassifier`)까지 하나씩 쌓아요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/52-face-knn/face-knn-slides.html) · [PDF 받기](https://axroadmap.com/decks/52-face-knn/face-knn-slides.pdf) | [51 · 처음 보는 데이터로 채점하기 (나누기와 스케일링)](../51-train-test-split) | [53 · 합격할 확률 구하기 (로지스틱 회귀)](../53-logistic-regression) |
+| [브라우저로 열기](https://axroadmap.com/decks/52-face-knn/face-knn-slides.html) · [PDF 받기](https://axroadmap.com/decks/52-face-knn/face-knn-slides.pdf) | [머신러닝 기초 4강 · 학습·테스트 데이터 나누기와 스케일링](../51-train-test-split) | [머신러닝 기초 6강 · 로지스틱 회귀](../53-logistic-regression) |
 
 <!-- /curriculum:top -->
 
@@ -25,23 +25,23 @@
 
 | 할 일 | 챕터 |
 | --- | :---: |
-| VS Code 노트북과 커널 고르기 | 10 |
-| f-string과 소수점, 리스트 번호와 자르기 | 13 |
-| `range`, `enumerate`, `for` 안의 `for` | 18 |
-| `def`로 함수 만들기 | 19 |
-| `from 모듈 import 이름` | 28 |
-| `ml-basics` 프로젝트, 배열 계산, `arr[조건]` | 45 |
-| 한글 글꼴 셀 | 46 |
-| `fig, axes = plt.subplots()`, `axes[0]` | 47, 50 |
-| `fit`, `predict`, 붕어빵 틀로 모델 만들기 | 48 |
-| `train_test_split`, 학습용과 채점용 | 51 |
+| VS Code 노트북과 커널 고르기 | 터미널과 Git 10강 |
+| f-string과 소수점, 리스트 번호와 자르기 | 파이썬 프로그래밍 2강 |
+| `range`, `enumerate`, `for` 안의 `for` | 파이썬 프로그래밍 7강 |
+| `def`로 함수 만들기 | 파이썬 프로그래밍 8강 |
+| `from 모듈 import 이름` | 파이썬 프로그래밍 17강 |
+| `ml-basics` 프로젝트, 배열 계산, `arr[조건]` | 데이터 분석 1강 |
+| 한글 글꼴 셀 | 데이터 분석 2강 |
+| `fig, axes = plt.subplots()`, `axes[0]` | 데이터 분석 3강, 머신러닝 기초 3강 |
+| `fit`, `predict`, 붕어빵 틀로 모델 만들기 | 1강 |
+| `train_test_split`, 학습용과 채점용 | 4강 |
 
 ## 구성
 
 | 파트 | 쪽 | 내용 |
 | --- | :---: | --- |
 | 들어가기 | 3~4 | 새 노트북 `face.ipynb`, 맨 위 셀과 사진 400장 받기 |
-| 1 · 왜 필요한가 | 5~6 | 48~51은 숫자를 맞혔고 이번에는 사람을 맞혀요(분류), KNN 다섯 단계 그림 |
+| 1 · 왜 필요한가 | 5~6 | 1~4강은 숫자를 맞혔고 이번에는 사람을 맞혀요(분류), KNN 다섯 단계 그림 |
 | 2 · 사진은 숫자 표 | 7~12 | 꾸러미(`images`, `data`, `target`), 칸 하나는 0~1 숫자, `imshow`와 `cmap` `vmin` `vmax`, 한 사람의 10장, 40명을 한 그림에 |
 | 3 · 거리와 이웃 | 13~17 | 칸 세 개 사진으로 거리 손 계산, 같은 계산을 NumPy로, 64×64를 4096칸 한 줄로, 실제 얼굴 거리(같은 사람 6.26, 다른 사람 9.76), 가까운 3장의 다수결 |
 | 4 · KNN 학습하고 채점하기 | 18~28 | `KNeighborsClassifier` 이름 풀기, 229번 사진 따로 두기, `fit`은 외우기만, `kneighbors`와 `predict`(대괄호 두 겹), K마다 바뀌는 답, `stratify`로 나누기, 정확도 87.00%와 손으로 세기, 회귀와 분류 비교 |
@@ -70,7 +70,7 @@
 
 ### 1. 노트북 열기
 
-48의 `ml-basics` 폴더를 그대로 써요. 얼굴 데이터를 받는 함수와 KNN은 48에서 넣은 scikit-learn 안에 있어서 새로 넣을 패키지는 없어요. VS Code에서 `face.ipynb`를 만들고 커널은 `.venv`를 골라요(10). 첫 실행에 인터넷에서 사진 파일을 받아요.
+1강의 `ml-basics` 폴더를 그대로 써요. 얼굴 데이터를 받는 함수와 KNN은 1강에서 넣은 scikit-learn 안에 있어서 새로 넣을 패키지는 없어요. VS Code에서 `face.ipynb`를 만들고 커널은 `.venv`를 골라요(터미널과 Git 10강). 첫 실행에 인터넷에서 사진 파일을 받아요.
 
 ### 2. 불러오기와 사진 받기
 
@@ -80,7 +80,7 @@ import matplotlib.pyplot as plt
 from sklearn.datasets import fetch_olivetti_faces
 ```
 
-글꼴 셀은 51과 같아요(46의 셀에 `plt.rcParams["axes.unicode_minus"] = False`를 더한 셀).
+글꼴 셀은 4강과 같아요(데이터 분석 2강의 셀에 `plt.rcParams["axes.unicode_minus"] = False`를 더한 셀).
 
 ```python
 faces = fetch_olivetti_faces(data_home="./datasets")
@@ -277,6 +277,6 @@ node ../tools/export.js slides face-knn-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 51 · 처음 보는 데이터로 채점하기 (나누기와 스케일링)](../51-train-test-split) · [커리큘럼](../README.md) · [다음: 53 · 합격할 확률 구하기 (로지스틱 회귀) →](../53-logistic-regression)
+[← 이전: 머신러닝 기초 4강 · 학습·테스트 데이터 나누기와 스케일링](../51-train-test-split) · [커리큘럼](../README.md) · [다음: 머신러닝 기초 6강 · 로지스틱 회귀 →](../53-logistic-regression)
 
 <!-- /curriculum:nav -->

@@ -1,12 +1,12 @@
-# 48 · 첫 머신러닝 모델 (선형 회귀)
+# 머신러닝 기초 1강 · 선형 회귀
 
-> 머신러닝 기초 수업 노트북(`02_ml.ipynb`)의 뒷부분을 한 챕터로 정리했어요. 47에서 정답(기울기 450, 절편 5000)을 알고 만든 오피스텔 시세 200건으로 scikit-learn의 선형 회귀 모델을 학습하고, 처음 보는 면적의 가격을 예측하고, 점수 넷으로 채점해요. 처음 쓰는 라이브러리라서 함수마다 괄호 안에 왜 그 값이 들어가는지 하나씩 풀어 봐요.
+> 머신러닝 기초 수업 노트북(`02_ml.ipynb`)의 뒷부분을 한 챕터로 정리했어요. 데이터 분석 3강에서 정답(기울기 450, 절편 5000)을 알고 만든 오피스텔 시세 200건으로 scikit-learn의 선형 회귀 모델을 학습하고, 처음 보는 면적의 가격을 예측하고, 점수 넷으로 채점해요. 처음 쓰는 라이브러리라서 함수마다 괄호 안에 왜 그 값이 들어가는지 하나씩 풀어 봐요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/48-linear-regression/linear-regression-slides.html) · [PDF 받기](https://axroadmap.com/decks/48-linear-regression/linear-regression-slides.pdf) | [47 · 그래프 그리기와 연습 데이터 만들기](../47-plot-data) | [49 · 경사 하강법 (조금씩 고쳐 가며 직선 찾기)](../49-gradient-descent) |
+| [브라우저로 열기](https://axroadmap.com/decks/48-linear-regression/linear-regression-slides.html) · [PDF 받기](https://axroadmap.com/decks/48-linear-regression/linear-regression-slides.pdf) | [데이터 분석 3강 · 데이터 시각화와 연습 데이터 만들기](../47-plot-data) | [머신러닝 기초 2강 · 경사 하강법](../49-gradient-descent) |
 
 <!-- /curriculum:top -->
 
@@ -15,7 +15,7 @@
 - scikit-learn이 무엇인지 알고, 설치 이름(`scikit-learn`)과 불러오는 이름(`sklearn`)을 구별해요.
 - `from sklearn.linear_model import LinearRegression`을 패키지, 모듈, 클래스로 나눠 읽어요.
 - `model = LinearRegression()`으로 빈 모델을 만들고 `model.fit(X, y)`로 학습해요. X는 대괄호 두 겹(표), y는 한 겹(한 줄)인 이유를 말할 수 있어요.
-- `coef_`, `intercept_`로 모델이 찾은 기울기와 절편을 꺼내 47의 정답과 비교해요.
+- `coef_`, `intercept_`로 모델이 찾은 기울기와 절편을 꺼내 데이터 분석 3강의 정답과 비교해요.
 - `model.predict(표)`로 새 면적의 가격을 예측하고, 정렬한 면적으로 직선을 그려요.
 - MAE, MSE, RMSE, R²를 `(정답, 예측)` 순서로 구하고 무엇을 뜻하는지 읽어요.
 - True/False 마스크로 특이 매물을 빼고 다시 채점해요.
@@ -24,14 +24,14 @@
 
 | 할 일 | 챕터 |
 | --- | :---: |
-| `uv add`, VS Code 노트북과 커널 고르기 | 09, 10 |
-| f-string 천 단위 쉼표 `:,.0f` | 13 |
-| 위치 인자(순서대로 들어가기) | 19, 20 |
-| 클래스와 객체(붕어빵 틀과 붕어빵), `__repr__` | 24, 25 |
-| `from 모듈 import 이름` | 28 |
-| `ml-basics` 프로젝트, DataFrame, Series, `arr[조건]` | 45 |
-| 튀는 값은 누구인지 보고 지우기 | 46 |
-| 산점도, 상관계수, 정답을 아는 연습 데이터 `office.csv` | 47 |
+| `uv add`, VS Code 노트북과 커널 고르기 | 터미널과 Git 9강, 10강 |
+| f-string 천 단위 쉼표 `:,.0f` | 파이썬 프로그래밍 2강 |
+| 위치 인자(순서대로 들어가기) | 파이썬 프로그래밍 8강, 9강 |
+| 클래스와 객체(붕어빵 틀과 붕어빵), `__repr__` | 파이썬 프로그래밍 13강, 14강 |
+| `from 모듈 import 이름` | 파이썬 프로그래밍 17강 |
+| `ml-basics` 프로젝트, DataFrame, Series, `arr[조건]` | 데이터 분석 1강 |
+| 튀는 값은 누구인지 보고 지우기 | 데이터 분석 2강 |
+| 산점도, 상관계수, 정답을 아는 연습 데이터 `office.csv` | 데이터 분석 3강 |
 
 ## 구성
 
@@ -41,7 +41,7 @@
 | 1 · 왜 필요한가 | 5~9 | 사람마다 다른 직선, 수업 다섯 단계, 기울기와 절편, scikit-learn 서랍, 가장 짧은 학습 셀 |
 | 2 · 학습하고 예측하기 | 10~18 | import 읽기, 빈 모델, X와 y의 대괄호, `fit` 순서, 오차 제곱 합, `coef_`와 `intercept_`, `predict`, 직선 그리기, 예측과 오차 표 |
 | 3 · 채점하기 | 19~24 | 오차 합은 0, MAE, MSE와 RMSE, R², `(정답, 예측)` 순서, 점수 넷 비교표 |
-| 4 · 특이 매물과 47 비교 | 25~27 | `np.ones` 마스크, 특이 매물 뺀 채점, 상관계수 제곱과 R² |
+| 4 · 특이 매물과 데이터 분석 3강 비교 | 25~27 | `np.ones` 마스크, 특이 매물 뺀 채점, 상관계수 제곱과 R² |
 | 5 · 오류와 함정 | 28~32 | 한 겹 X, 숫자만 넣은 `predict`, 다른 열 이름, fit 전 `predict`, `special`을 넣은 수업 셀 |
 | 6 · 실제 상황 | 33~36 | 오피스텔 견적표, 오차로 특이 매물 찾기, 빼고 다시 학습하기, 미국 집값 300채 |
 | 정리 | 37~38 | 막힐 때 보는 표, 한 장으로 보는 코드 |
@@ -55,7 +55,7 @@ office.csv ──▶ X = office[["area"]]   (200, 1) 표
 model = LinearRegression()   빈 모델 (붕어빵 틀로 찍은 붕어빵)
 model.fit(X, y)              오차 제곱 합이 가장 작은 직선 찾기
                     │
-coef_ 465.67  intercept_ 4727.98     (47의 정답 450, 5000)
+coef_ 465.67  intercept_ 4727.98     (데이터 분석 3강의 정답 450, 5000)
                     │
 model.predict(표) ──▶ 예측 ──▶ 채점(정답, 예측): MAE 2,510  RMSE 4,207  R² 0.80
 ```
@@ -72,7 +72,7 @@ model.predict(표) ──▶ 예측 ──▶ 채점(정답, 예측): MAE 2,510 
 
 ### 1. 패키지 더하기
 
-47의 `ml-basics` 폴더에서 쳐요.
+데이터 분석 3강의 `ml-basics` 폴더에서 쳐요.
 
 ```bash
 cd ml-basics
@@ -90,11 +90,11 @@ Installed 6 packages in 17ms
  + threadpoolctl==3.8.0
 ```
 
-시간과 버전 숫자는 컴퓨터마다 달라요. `datasets/office.csv`가 없으면 47의 저장 셀을 실행하거나 이 폴더의 [datasets](datasets)에서 받아 넣어요. VS Code에서 `model.ipynb`를 만들고 커널은 `.venv`를 골라요(10).
+시간과 버전 숫자는 컴퓨터마다 달라요. `datasets/office.csv`가 없으면 데이터 분석 3강의 저장 셀을 실행하거나 이 폴더의 [datasets](datasets)에서 받아 넣어요. VS Code에서 `model.ipynb`를 만들고 커널은 `.venv`를 골라요(터미널과 Git 10강).
 
 ### 2. 불러오기와 학습
 
-맨 위에는 47과 같은 import 셀과 한글 글꼴 셀을 먼저 둬요.
+맨 위에는 데이터 분석 3강과 같은 import 셀과 한글 글꼴 셀을 먼저 둬요.
 
 ```python
 office = pd.read_csv("datasets/office.csv")
@@ -123,7 +123,7 @@ print("절편 b:", model.intercept_, "정답: 5000")
 절편 b: 4727.983834181516 정답: 5000
 ```
 
-정답과 가깝지만 똑같지 않아요. 47에서 가격에 흔들림과 특이 매물을 섞었기 때문이에요.
+정답과 가깝지만 똑같지 않아요. 데이터 분석 3강에서 가격에 흔들림과 특이 매물을 섞었기 때문이에요.
 
 ### 3. 예측하기
 
@@ -231,7 +231,7 @@ for name, mask in cases:
 
 - 수업 노트북 마지막 셀의 `("특이 매물 뺀 195건", special)`은 `normal`이 맞아요. 덱은 고친 셀을 4파트에, 원래 셀과 그 결과(R² -2.55)를 5파트 함정 장에 보여 줘요.
 - 오차 표(`errors`, `table`), 오차 절댓값 평균, 평균만 찍은 R², 상관계수 제곱, 오차 1만 넘는 줄 고르기, 다시 학습하기, 견적표는 이해를 도우려고 더한 셀이에요. 모두 같은 커널에서 실행한 출력이에요.
-- 미국 집값 예제는 47의 `house`, `small`(2015년 이후 건축, 범죄율 45 미만 10채)을 먼저 만들고 실행했어요.
+- 미국 집값 예제는 데이터 분석 3강의 `house`, `small`(2015년 이후 건축, 범죄율 45 미만 10채)을 먼저 만들고 실행했어요.
 - 그래프 그림은 리눅스에서 만들어서 맑은 고딕 대신 나눔고딕으로 그렸어요.
 
 </details>
@@ -244,8 +244,8 @@ slides/
   deck.json                      슬라이드 순서와 파트 구분
   *.html                         한 장에 한 파일 (1920×1080, 발표자 노트는 <aside>)
 datasets/
-  office.csv                     47에서 저장하는 연습 데이터 (수업 파일과 같아요)
-  usa_housing.csv                47에서 쓴 미국 집값 300채
+  office.csv                     데이터 분석 3강에서 저장하는 연습 데이터 (수업 파일과 같아요)
+  usa_housing.csv                데이터 분석 3강에서 쓴 미국 집값 300채
 tools/
   gen.py                         이 챕터의 장 생성
   demo.sh                        uv 프로젝트를 만들고 노트북 셀을 실제로 실행
@@ -272,6 +272,6 @@ node ../tools/export.js slides linear-regression-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 47 · 그래프 그리기와 연습 데이터 만들기](../47-plot-data) · [커리큘럼](../README.md) · [다음: 49 · 경사 하강법 (조금씩 고쳐 가며 직선 찾기) →](../49-gradient-descent)
+[← 이전: 데이터 분석 3강 · 데이터 시각화와 연습 데이터 만들기](../47-plot-data) · [커리큘럼](../README.md) · [다음: 머신러닝 기초 2강 · 경사 하강법 →](../49-gradient-descent)
 
 <!-- /curriculum:nav -->

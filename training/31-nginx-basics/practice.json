@@ -6,7 +6,7 @@
   {
    "id": "p-order0",
    "page": 1,
-   "title": "nginx 기초",
+   "title": "웹 서버와 리버스 프록시 (nginx)",
    "part": "들어가기",
    "steps": [
     {
@@ -27,7 +27,7 @@
   {
    "id": "p-reload",
    "page": 1,
-   "title": "nginx 기초",
+   "title": "웹 서버와 리버스 프록시 (nginx)",
    "part": "들어가기",
    "steps": [
     {

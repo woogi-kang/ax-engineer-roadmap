@@ -29,13 +29,15 @@ type RawUpdate = { dir: string; date: string; title: string; summary: string };
 type RawStage = { title: string; summary: string; groups: { title: string; from: string; to: string }[] };
 type Raw = { pages: string; stages: RawStage[]; chapters: RawChapter[]; extras: RawExtra[]; updates: RawUpdate[] };
 
-export type ChapterRef = { dir: string; no: string; title: string; seq: number; stageNo: number; stageTitle: string };
+export type ChapterRef = { dir: string; no: string; title: string; seq: number; stageNo: number; stageTitle: string; label: string };
 export type Chapter = RawChapter & {
   /** 덱과 README의 원래 제목(title은 사이트 이름 short로 바꿔 둬요) */
   deckTitle: string;
   no: string;
-  /** 단계 안에서 1부터 세는 사이트 번호(no는 덱 원래 번호) */
+  /** 과목 안에서 1부터 세는 강의 번호. no는 폴더 앞 번호라 주소, 표지 파일, 덱 PDF 이름에만 써요 */
   seq: number;
+  /** 화면에 보이는 번호, "터미널과 Git 12강" */
+  label: string;
   trackKey: TrackKey;
   stageNo: number;
   stageTitle: string;
@@ -88,6 +90,7 @@ export function load() {
       no: c.dir.split("-")[0],
       shortGoal: shortGoals[c.dir] ?? c.shortGoal,
       seq: 0,
+      label: "",
       trackKey: TRACKS[c.track],
       stageNo: 0,
       stageTitle: "",
@@ -97,7 +100,7 @@ export function load() {
       next: null,
     };
   });
-  const ref = (c: Chapter): ChapterRef => ({ dir: c.dir, no: c.no, title: c.title, seq: c.seq, stageNo: c.stageNo, stageTitle: c.stageTitle });
+  const ref = (c: Chapter): ChapterRef => ({ dir: c.dir, no: c.no, title: c.title, seq: c.seq, stageNo: c.stageNo, stageTitle: c.stageTitle, label: c.label });
 
   const stages: Stage[] = raw.stages.map((stage, si) => {
     const s = display.stages[si] ?? stage;
@@ -109,6 +112,7 @@ export function load() {
         c.seq = ++seq;
         c.stageNo = si + 1;
         c.stageTitle = s.title;
+        c.label = `${s.title} ${seq}강`;
         c.groupTitle = g.title;
       }
       return { ...g, chapters: list };
@@ -206,7 +210,7 @@ export function news(): NewsItem[] {
       .map((c) => ({
         kind: "chapter" as const,
         date: c.added as string,
-        title: `${c.stageTitle} ${c.seq} · ${c.title}`,
+        title: `${c.label} · ${c.title}`,
         summary: c.goal,
         href: `/chapters/${c.dir}/`,
         tag: "새 챕터",

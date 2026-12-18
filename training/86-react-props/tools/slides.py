@@ -1,7 +1,7 @@
 # Slides of the props deck (86), cover to part 3. Run through gen.py, which defines the helpers.
 
 CARD_CLS = "mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100"
-SHORT = " 카드 div의 긴 className은 …로 줄여 보여 줘요(84에서 만든 그대로예요)."
+SHORT = " 카드 div의 긴 className은 …로 줄여 보여 줘요(5강에서 만든 그대로예요)."
 
 
 def S(state, f, a=None, b=None):
@@ -45,8 +45,8 @@ def codebox(x, y, w, code, color, order, fs=24, label=None, lc=None):
 # cover
 # =====================================================================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#7DD3F0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 86</p>',
-       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">props로<br>값 넘기기</h1>',
+       '<p style="font-size:28px;font-weight:700;color:#7DD3F0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · React 7강</p>',
+       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">props로<br>데이터 전달하기</h1>',
        '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">카드 컴포넌트 하나에 이름과 가격을 넘겨<br>메뉴마다 다른 카드를 그려요</p>']
 AX, AY = 1150, 210
 cov.append(f'<div{rise(2)} style="position:absolute;left:{AX + 150}px;top:{AY}px;width:340px;height:84px;box-sizing:border-box;border-radius:14px;border:3px solid #5BC48A;background:#1D2330;font-family:{MONO};font-size:30px;font-weight:700;color:#5BC48A;line-height:78px;text-align:center">&lt;MenuList /&gt;</div>')
@@ -57,7 +57,7 @@ for k, (nm, pr) in enumerate(COV):
     cov.append(f'<div{rise(3)}{DELAY(k * 120)} style="position:absolute;left:{AX + 250}px;top:{y}px;width:420px;height:150px;box-sizing:border-box;border-radius:16px;border:3px solid #E79A2C;background:#F6F5F1;padding:20px 26px">'
                + p("font-size:34px;font-weight:700;color:#7A3E06", nm) + p("margin-top:6px;font-size:26px;color:#B26A00", f"{pr}원") + '</div>')
     cov.append(p(f"position:absolute;left:{AX + 250}px;top:{y - 44}px;font-family:{MONO};font-size:22px;font-weight:700;color:#7FA6F2;white-space:nowrap", f'name="{nm}" price={{{pr}}}', fade(4) + DELAY(k * 120)))
-W("cover", cov, "오늘은 컴포넌트에 값을 넘기는 방법을 배워요. 85에서 메뉴판을 Header, MenuList, Footer로 나눴어요. 메뉴 카드 세 장은 모양이 같고 이름과 가격만 달라요. 카드를 MenuCard 컴포넌트 하나로 만들고, MenuList가 카드마다 다른 이름과 가격을 넘기게 해요. 이렇게 넘기는 값을 props라고 불러요. 이 덱은 수업 내용을 복습하도록 정리했어요.")
+W("cover", cov, "오늘은 컴포넌트에 값을 넘기는 방법을 배워요. 6강에서 메뉴판을 Header, MenuList, Footer로 나눴어요. 메뉴 카드 세 장은 모양이 같고 이름과 가격만 달라요. 카드를 MenuCard 컴포넌트 하나로 만들고, MenuList가 카드마다 다른 이름과 가격을 넘기게 해요. 이렇게 넘기는 값을 props라고 불러요. 이 덱은 수업 내용을 복습하도록 정리했어요.")
 ORDER.append("toc")
 
 # =====================================================================================================================
@@ -77,7 +77,7 @@ for k in range(3):
 bw = Browser(1330, 196, 494, "base85")
 o.append(bw.html())
 o.append(tag(96, 950, "다섯 줄짜리 카드를 세 번 붙였어요. 메뉴가 열 개면 열 번이에요", INK, 2, 30, lead=False))
-W("why", o, "85에서 만든 MenuList.tsx예요. 카드 하나가 div부터 닫는 div까지 다섯 줄이에요. 이 다섯 줄을 세 번 붙여 넣고 이름과 가격만 바꿨어요. 파란 상자가 다른 곳이고, 회색으로 칠한 나머지는 세 장 모두 똑같아요. 85에서 두 번 이상 쓰는 조각은 컴포넌트로 나누자고 했어요. 카드도 세 번 쓰니 컴포넌트로 만들어 봐요." + SHOT + PRET + SHORT, ("p1", "왜 props가 필요한가요"))
+W("why", o, "6강에서 만든 MenuList.tsx예요. 카드 하나가 div부터 닫는 div까지 다섯 줄이에요. 이 다섯 줄을 세 번 붙여 넣고 이름과 가격만 바꿨어요. 파란 상자가 다른 곳이고, 회색으로 칠한 나머지는 세 장 모두 똑같아요. 6강에서 두 번 이상 쓰는 조각은 컴포넌트로 나누자고 했어요. 카드도 세 번 쓰니 컴포넌트로 만들어 봐요." + SHOT + PRET + SHORT, ("p1", "왜 props가 필요한가요"))
 
 o = [sec("noprop")] + head(P1, "카드를 컴포넌트로 만들었더니 세 장 모두 아메리카노예요")
 ec = eds("noprop", MC, a=2, b=11, top=236, w=1180, fs=22)
@@ -96,7 +96,7 @@ o.append(bn.html())
 o += rings_on(bn, "noprop", "아메리카노", 3, RED)
 o += rings_on(bn, "noprop", "4500원", 3, RED)
 o.append(shake(3, "np-br"))
-W("noprop", o, "카드 다섯 줄을 MenuCard.tsx로 옮기고, MenuList에는 <MenuCard />를 세 줄 적었어요. 85에서 배운 방법 그대로예요. 코드는 짧아졌는데 화면을 보면 세 장 모두 아메리카노 4500원이에요. MenuCard 안에 아메리카노와 4500원을 적어 뒀으니 몇 번을 불러도 같은 카드만 나와요. 85의 담기 버튼은 어디서나 같아도 괜찮았지만, 메뉴 카드는 장마다 이름과 가격이 달라야 해요. 부를 때 이름과 가격을 같이 건네줄 방법이 필요해요." + SHOT + PRET + SHORT)
+W("noprop", o, "카드 다섯 줄을 MenuCard.tsx로 옮기고, MenuList에는 <MenuCard />를 세 줄 적었어요. 6강에서 배운 방법 그대로예요. 코드는 짧아졌는데 화면을 보면 세 장 모두 아메리카노 4500원이에요. MenuCard 안에 아메리카노와 4500원을 적어 뒀으니 몇 번을 불러도 같은 카드만 나와요. 6강의 담기 버튼은 어디서나 같아도 괜찮았지만, 메뉴 카드는 장마다 이름과 가격이 달라야 해요. 부를 때 이름과 가격을 같이 건네줄 방법이 필요해요." + SHOT + PRET + SHORT)
 
 # big picture
 o = [sec("big")] + head(P1, "부모가 값을 넘기고, 자식은 받아서 그려요. 넘기는 값이 props예요")
@@ -154,13 +154,13 @@ o.append(p(f"position:absolute;left:96px;top:{yb}px;width:1180px;font-size:28px;
 o.append(p(f"position:absolute;left:96px;top:{yb + 56}px;width:1180px;font-size:28px;line-height:1.7;color:{INK}",
            f'<span style="font-family:{MONO};color:{PUR};font-weight:700">price={{4500}}</span> 숫자는 중괄호로 (중괄호 안은 JS 값)', rise(2)))
 PXR = 1330
-o.append(sat_label(PXR, 196, "54에서 배운 HTML 속성", GRAY, rise(3)))
+o.append(sat_label(PXR, 196, "HTML과 CSS 1강에서 배운 HTML 속성", GRAY, rise(3)))
 o.append(codebox(PXR, 236, 494, '<img src="me.png" width="200" />', GRAY, 3, 22))
 o.append(sat_label(PXR, 350, "오늘 적은 props", VAL, rise(3)))
 o.append(codebox(PXR, 390, 494, '<MenuCard\n  name="라떼"\n  price={5000}\n/>', VAL, 3, 22))
 o.append(note(PXR, 560, 494, "속성 이름(name, price)은 내가 정해요. 받는 쪽도 같은 이름으로 꺼내요.", SUB, 24, rise(3)))
 o.append(why("속성으로 넘기면 MenuCard 하나로 메뉴마다 다른 카드를 그려요.", 4))
-W("send", o, "넘기는 쪽부터 봐요. MenuList에서 MenuCard를 부를 때 태그 안에 name=\"아메리카노\"처럼 적어요. 54에서 img 태그에 src와 width를 적던 모양과 같아요. 다른 점이 하나 있어요. 글자는 큰따옴표로 감싸고, 숫자는 중괄호로 감싸요. 82에서 JSX 안의 중괄호는 JS 값을 넣는 자리라고 했어요. 그래서 price={4500}은 글자 4500이 아니라 숫자 4500을 넘겨요. 속성 이름 name과 price는 정해진 이름이 아니라 내가 지은 이름이에요. 받는 쪽에서도 같은 이름으로 꺼내요." + PRET)
+W("send", o, "넘기는 쪽부터 봐요. MenuList에서 MenuCard를 부를 때 태그 안에 name=\"아메리카노\"처럼 적어요. HTML과 CSS 1강에서 img 태그에 src와 width를 적던 모양과 같아요. 다른 점이 하나 있어요. 글자는 큰따옴표로 감싸고, 숫자는 중괄호로 감싸요. 3강에서 JSX 안의 중괄호는 JS 값을 넣는 자리라고 했어요. 그래서 price={4500}은 글자 4500이 아니라 숫자 4500을 넘겨요. 속성 이름 name과 price는 정해진 이름이 아니라 내가 지은 이름이에요. 받는 쪽에서도 같은 이름으로 꺼내요." + PRET)
 
 o = [sec("receive")] + head(P2, "자식은 매개변수 props로 받고, 점으로 꺼내요")
 er = eds("props", MC, top=196, w=1180, fs=25)
@@ -181,8 +181,8 @@ for k, (nm, pr) in enumerate(COV):
     o.append(p(f"position:absolute;left:{PXR}px;top:{y + 36}px;width:494px;box-sizing:border-box;padding:14px 20px;border-radius:12px;background:#FFFFFF;border:3px solid {VAL};font-family:{MONO};font-size:24px;line-height:1.5;white-space:pre",
                light(f'{{ name: "{nm}", price: {pr} }}'), rise(3) + DELAY(k * 100)).replace('font-size:24px;line-height:1.5;white-space:pre', 'font-size:21px;line-height:1.5;white-space:pre'))
 o.append(note(PXR, 800, 494, "함수는 하나인데 부를 때마다 props가 달라요", SUB, 26, rise(3)))
-o.append(why("매개변수로 받아야 같은 함수가 부를 때마다 다른 값을 그려요(69의 매개변수).", 4))
-W("receive", o, "받는 쪽이에요. MenuCard 함수의 괄호 안에 props라고 적어요. 부모가 태그에 적은 name과 price는 이 props 하나에 객체로 모여서 들어와요. 70에서 배운 객체예요. 그래서 props.name, props.price처럼 점으로 꺼내요. 꺼낸 값을 화면에 넣을 때는 JSX 안에서 중괄호로 감싸요. 뒤의 : MenuCardProps는 props의 모양을 적은 타입이에요. 조금 뒤에 봐요. 오른쪽은 카드 세 장이 각각 받은 props예요. MenuCard 함수는 하나지만, 69에서 함수에 다른 인자를 넣으면 다른 결과가 나왔듯이 카드도 다르게 그려져요." + PRET + SHORT)
+o.append(why("매개변수로 받아야 같은 함수가 부를 때마다 다른 값을 그려요(자바스크립트 4강의 매개변수).", 4))
+W("receive", o, "받는 쪽이에요. MenuCard 함수의 괄호 안에 props라고 적어요. 부모가 태그에 적은 name과 price는 이 props 하나에 객체로 모여서 들어와요. 자바스크립트 5강에서 배운 객체예요. 그래서 props.name, props.price처럼 점으로 꺼내요. 꺼낸 값을 화면에 넣을 때는 JSX 안에서 중괄호로 감싸요. 뒤의 : MenuCardProps는 props의 모양을 적은 타입이에요. 조금 뒤에 봐요. 오른쪽은 카드 세 장이 각각 받은 props예요. MenuCard 함수는 하나지만, 자바스크립트 4강에서 함수에 다른 인자를 넣으면 다른 결과가 나왔듯이 카드도 다르게 그려져요." + PRET + SHORT)
 
 o = [sec("log")] + head(P2, "console.log(props)로 찍어 보면 객체 하나가 보여요")
 eg = eds("log", MC, a=7, b=11, top=196, w=1180, fs=28)
@@ -220,7 +220,7 @@ o.append(sat_label(96, bad.top - 36, "타입을 빼면", RED, rise(3)))
 o.append(bad.html())
 o.append(hover(1036, bad.top, 788, msg, code, 3, 22))
 o.append(why("type을 적어 두면 가격 자리에 글자를 넘기는 실수를 VS Code가 바로 짚어 줘요.", 4))
-W("type", o, "MenuCard.tsx 위쪽의 type 줄이에요. 83에서 type Menu = { name: string; price: number }처럼 객체 모양에 이름을 붙였어요. 같은 방법으로 MenuCardProps라는 이름을 붙이고, name은 string, price는 number라고 적어요. 함수 괄호 안의 props 뒤에 : MenuCardProps를 붙이면 props가 이 모양이라고 TypeScript에 알려 줘요. 타입을 빼고 props만 적으면 VS Code가 props에 빨간 밑줄을 긋고 implicitly has an 'any' type, 곧 타입을 몰라서 아무 값이나 받는다고 알려 줘요. 83에서 본 메시지와 같아요. 이름은 컴포넌트 이름 뒤에 Props를 붙여 짓는 경우가 많아요." + TSC + PRET)
+W("type", o, "MenuCard.tsx 위쪽의 type 줄이에요. 4강에서 type Menu = { name: string; price: number }처럼 객체 모양에 이름을 붙였어요. 같은 방법으로 MenuCardProps라는 이름을 붙이고, name은 string, price는 number라고 적어요. 함수 괄호 안의 props 뒤에 : MenuCardProps를 붙이면 props가 이 모양이라고 TypeScript에 알려 줘요. 타입을 빼고 props만 적으면 VS Code가 props에 빨간 밑줄을 긋고 implicitly has an 'any' type, 곧 타입을 몰라서 아무 값이나 받는다고 알려 줘요. 4강에서 본 메시지와 같아요. 이름은 컴포넌트 이름 뒤에 Props를 붙여 짓는 경우가 많아요." + TSC + PRET)
 
 o = [sec("destr")] + head(P2, "{ name, price }로 꺼내 받으면 props.를 안 적어도 돼요")
 la = S("props", MC, 7, 12)
@@ -238,10 +238,10 @@ o.append(dA.under(2, 3, "props.name", GRAY, 5))
 o.append(dA.under(2, 4, "props.price", GRAY, 5))
 o.append(dB.under(2, 3, "{name}", VAL, 5))
 o.append(dB.under(2, 4, "{price}", VAL, 5))
-o.append(codebox(1330, 280, 494, "const { name, price } = menu;", GRAY, 3, 26, label="71에서 배운 구조 분해와 같은 모양", lc=GRAY))
+o.append(codebox(1330, 280, 494, "const { name, price } = menu;", GRAY, 3, 26, label="자바스크립트 6강에서 배운 구조 분해와 같은 모양", lc=GRAY))
 o.append(note(1330, 420, 494, "화면은 똑같아요. 받는 값이 많아질수록 꺼내 받는 쪽이 읽기 편해요.", SUB, 28, rise(3)))
 o.append(why("꺼내 받으면 함수 첫 줄만 보고도 이 컴포넌트가 무엇을 받는지 알 수 있어요.", 4))
-W("destr", o, "props를 받는 모양이 하나 더 있어요. 괄호 안에 props 대신 중괄호와 이름 { name, price }를 적어요. 71에서 const { name, price } = menu;처럼 객체에서 값을 꺼내 변수에 담았어요. 같은 일을 매개변수 자리에서 해요. 그러면 함수 안에서 props.name 대신 name, props.price 대신 price로 바로 써요. 화면은 똑같아요. React 코드에서는 이 모양을 훨씬 많이 써요. 함수 첫 줄만 봐도 이 컴포넌트가 name과 price를 받는다는 걸 알 수 있어서예요. 이 덱도 여기서부터 꺼내 받는 모양으로 써요." + PRET + SHORT)
+W("destr", o, "props를 받는 모양이 하나 더 있어요. 괄호 안에 props 대신 중괄호와 이름 { name, price }를 적어요. 자바스크립트 6강에서 const { name, price } = menu;처럼 객체에서 값을 꺼내 변수에 담았어요. 같은 일을 매개변수 자리에서 해요. 그러면 함수 안에서 props.name 대신 name, props.price 대신 price로 바로 써요. 화면은 똑같아요. React 코드에서는 이 모양을 훨씬 많이 써요. 함수 첫 줄만 봐도 이 컴포넌트가 name과 price를 받는다는 걸 알 수 있어서예요. 이 덱도 여기서부터 꺼내 받는 모양으로 써요." + PRET + SHORT)
 
 # =====================================================================================================================
 # Part 3: default, children, read-only
@@ -268,7 +268,7 @@ for x in dom("default")["p"]:
         r_ = x["rect"]
         o.append(box(3 if x["text"].startswith("L") else 2, *bd.rect([r_[0], r_[1], tw(x["text"], r_[3] * 0.75) + 6, r_[3]], 6), TEAL, 4, 8))
 o.append(why('size = "M"처럼 적어 두면 대부분 같은 값일 때 매번 넘기지 않아도 돼요.', 4))
-W("default", o, "사이즈를 카드에 보여 주고 싶어요. 대부분 M이고 라떼만 L이에요. 카드 세 장 모두에 size를 넘기는 대신 기본값을 정해요. type에는 size 뒤에 물음표를 붙여요. 83에서 배운 없어도 되는 키예요. 그리고 꺼내 받는 자리에 size = \"M\"이라고 적어요. 69에서 매개변수에 qty = 1처럼 기본값을 정한 것과 같은 모양이에요. 이제 부모가 size를 넘기지 않으면 M, 라떼처럼 size=\"L\"을 넘기면 L이 들어가요. 오른쪽 화면에서 아메리카노와 모카는 M, 라떼는 L이에요." + SHOT + PRET + SHORT)
+W("default", o, "사이즈를 카드에 보여 주고 싶어요. 대부분 M이고 라떼만 L이에요. 카드 세 장 모두에 size를 넘기는 대신 기본값을 정해요. type에는 size 뒤에 물음표를 붙여요. 4강에서 배운 없어도 되는 키예요. 그리고 꺼내 받는 자리에 size = \"M\"이라고 적어요. 자바스크립트 4강에서 매개변수에 qty = 1처럼 기본값을 정한 것과 같은 모양이에요. 이제 부모가 size를 넘기지 않으면 M, 라떼처럼 size=\"L\"을 넘기면 L이 들어가요. 오른쪽 화면에서 아메리카노와 모카는 M, 라떼는 L이에요." + SHOT + PRET + SHORT)
 
 o = [sec("children")] + head(P3, "태그 사이에 넣은 내용은 children으로 받아요")
 eC = ed("children", ML, a=4, b=11, top=236, w=1150, fs=22)
@@ -328,13 +328,13 @@ b_old = Browser(0, 0, CWB, "props")
 b_new = Browser(0, 0, CWB, "readonly_fix", h_css=b_old.h_css)
 o.append(compare("cmp-sale", 1330, 196, CWB, b_old.h, b_old.html(), b_new.html(), 12))
 o.append(sat_label(1330, 196 + b_old.h + 14, "← 할인 전 | 할인 뒤 →  (막대를 끌어 봐요)", GRAY, rise(3)))
-W("oneway", o, "고친 모양이에요. props는 건드리지 않고 const salePrice = price - 500;으로 새 변수를 만들어 계산해요. 화면에는 {salePrice}를 넣어요. 오른쪽 막대를 끌어 할인 전과 비교해 봐요. 모든 카드가 500원씩 내려갔어요. 값은 부모에서 자식으로 한 방향으로만 흘러요. 자식이 부모의 값을 바꾸지 않으니, 가격이 이상하면 넘긴 곳만 찾아보면 돼요. 할인 금액을 메뉴마다 다르게 하는 방법은 5파트에서 봐요. 버튼을 눌러 화면의 값이 바뀌게 하는 방법은 88의 useState에서 배워요." + SHOT + PRET + SHORT)
+W("oneway", o, "고친 모양이에요. props는 건드리지 않고 const salePrice = price - 500;으로 새 변수를 만들어 계산해요. 화면에는 {salePrice}를 넣어요. 오른쪽 막대를 끌어 할인 전과 비교해 봐요. 모든 카드가 500원씩 내려갔어요. 값은 부모에서 자식으로 한 방향으로만 흘러요. 자식이 부모의 값을 바꾸지 않으니, 가격이 이상하면 넘긴 곳만 찾아보면 돼요. 할인 금액을 메뉴마다 다르게 하는 방법은 5파트에서 봐요. 버튼을 눌러 화면의 값이 바뀌게 하는 방법은 9강의 useState에서 배워요." + SHOT + PRET + SHORT)
 
 o = [sec("vs")] + head(P3, "앞에서 배운 것과 나란히 놓고 봐요")
-VS = [("54 HTML 속성", '<img src="me.png" width="200" />', '<MenuCard name="라떼" price={5000} />', "이름=값으로 적어요. 숫자는 중괄호"),
-      ("69 매개변수와 기본값", "function total(price, qty = 1) { … }", 'function MenuCard({ name, size = "M" }) { … }', "부를 때 넘긴 값을 받아요"),
-      ("71 구조 분해", "const { name, price } = menu;", "({ name, price }: MenuCardProps)", "객체에서 꺼내 이름에 담아요"),
-      ("83 객체 type", "type Menu = { name: string; price: number };", "type MenuCardProps = { name: string; price: number };", "받을 값의 모양을 적어요")]
+VS = [("HTML과 CSS 1강의 HTML 속성", '<img src="me.png" width="200" />', '<MenuCard name="라떼" price={5000} />', "이름=값으로 적어요. 숫자는 중괄호"),
+      ("자바스크립트 4강의 매개변수와 기본값", "function total(price, qty = 1) { … }", 'function MenuCard({ name, size = "M" }) { … }', "부를 때 넘긴 값을 받아요"),
+      ("자바스크립트 6강의 구조 분해", "const { name, price } = menu;", "({ name, price }: MenuCardProps)", "객체에서 꺼내 이름에 담아요"),
+      ("4강의 객체 type", "type Menu = { name: string; price: number };", "type MenuCardProps = { name: string; price: number };", "받을 값의 모양을 적어요")]
 rows_ = [f'<div style="height:66px;display:flex;flex-direction:row;align-items:center">' + p(f"width:300px;font-size:24px;font-weight:700;color:{GRAY}", "앞 챕터") + p(f"width:640px;font-size:24px;font-weight:700;color:{GRAY}", "그때 쓴 코드") + p(f"width:800px;font-size:24px;font-weight:700;color:{RC}", "오늘 코드") + '</div>']
 for k, (a_, b_, c_, d_) in enumerate(VS):
     rows_.append(f'<div style="height:150px;display:flex;flex-direction:row;align-items:center;border-top:2px solid {LINE}">'
@@ -342,4 +342,4 @@ for k, (a_, b_, c_, d_) in enumerate(VS):
                  + p(f"width:640px;flex:none;box-sizing:border-box;padding-right:30px;font-family:{MONO};font-size:22px;line-height:1.5;color:{INK};word-break:break-all", light(b_))
                  + '<div style="flex:1">' + p(f"font-family:{MONO};font-size:22px;line-height:1.5;color:{INK};word-break:break-all", light(c_)) + p(f"margin-top:8px;font-size:24px;color:{SUB}", e(d_)) + '</div></div>')
 o.append(f'<div{STAGGER(1, 90)} style="position:absolute;left:96px;top:200px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
-W("vs", o, "오늘 쓴 코드는 모두 앞에서 배운 것을 이어 붙인 모양이에요. 넘기는 쪽은 54의 HTML 속성처럼 이름=값으로 적고, 숫자는 중괄호로 감싸요. 받는 쪽은 69의 함수 매개변수예요. 기본값을 정하는 방법도 같아요. 꺼내 받는 중괄호는 71의 구조 분해이고, props의 모양은 83에서 객체에 type으로 이름을 붙인 것과 같아요. 새로 배운 것은 이것들이 JSX의 태그와 컴포넌트 함수 사이에서 이어진다는 것 하나예요.")
+W("vs", o, "오늘 쓴 코드는 모두 앞에서 배운 것을 이어 붙인 모양이에요. 넘기는 쪽은 HTML과 CSS 1강의 HTML 속성처럼 이름=값으로 적고, 숫자는 중괄호로 감싸요. 받는 쪽은 자바스크립트 4강의 함수 매개변수예요. 기본값을 정하는 방법도 같아요. 꺼내 받는 중괄호는 자바스크립트 6강의 구조 분해이고, props의 모양은 4강에서 객체에 type으로 이름을 붙인 것과 같아요. 새로 배운 것은 이것들이 JSX의 태그와 컴포넌트 함수 사이에서 이어진다는 것 하나예요.")

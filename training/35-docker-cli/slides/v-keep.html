@@ -9,5 +9,5 @@
 <div data-build-in="spot order 3" data-pad="12" data-r="18px" style="position:absolute;left:106px;top:576px;width:900px;height:236px"></div>
 <div data-build-in="spot-off order 4" style="position:absolute;left:0px;top:0px;width:1px;height:1px"></div>
 <p data-build-in="rise order 4" style="position:absolute;left:96px;top:860px;width:1728px;font-size:28px;font-weight:700;line-height:1.45;color:#1D2330">붕어빵(컨테이너)은 새로 찍었지만 보관함(pgdata)은 그대로라 상품 다섯 개가 다시 보여요.</p>
-<aside>볼륨을 붙이면 컨테이너를 지워도 상품이 남아요. 수업 명령에 -v pgdata:/var/lib/postgresql을 붙여 켰어요. 34에서 본 것처럼 PostgreSQL 18은 데이터를 /var/lib/postgresql에 둬요. 그 자리에 pgdata 볼륨을 붙였어요. 상품 다섯 개를 넣은 뒤 stop과 rm으로 컨테이너를 지웠어요. 같은 -v로 새 컨테이너를 켜고 SELECT를 하면 상품 다섯 개가 그대로 나와요. 붕어빵은 새로 찍었지만 보관함은 그대로 있어서 그래요. 볼륨 없이 지우면 shop_demo 데이터베이스도 같이 사라져요. 터미널 출력은 tools/demo.py로 실제 Docker와 postgres:18 이미지를 실행한 결과예요.</aside>
+<aside>볼륨을 붙이면 컨테이너를 지워도 상품이 남아요. 수업 명령에 -v pgdata:/var/lib/postgresql을 붙여 켰어요. 6강에서 본 것처럼 PostgreSQL 18은 데이터를 /var/lib/postgresql에 둬요. 그 자리에 pgdata 볼륨을 붙였어요. 상품 다섯 개를 넣은 뒤 stop과 rm으로 컨테이너를 지웠어요. 같은 -v로 새 컨테이너를 켜고 SELECT를 하면 상품 다섯 개가 그대로 나와요. 붕어빵은 새로 찍었지만 보관함은 그대로 있어서 그래요. 볼륨 없이 지우면 shop_demo 데이터베이스도 같이 사라져요. 터미널 출력은 tools/demo.py로 실제 Docker와 postgres:18 이미지를 실행한 결과예요.</aside>
 </section>

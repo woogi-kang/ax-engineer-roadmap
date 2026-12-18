@@ -1,12 +1,12 @@
-# 92 · React 13: 서버에서 메뉴 불러오기
+# React 13강 · 서버에서 데이터 불러오기
 
-> 89까지는 메뉴를 `src/data/menu.ts` 안에 적어 뒀어요. 아메리카노 값 하나를 바꾸려 해도 앱 코드를 열어야 했고, 같은 메뉴를 쓰는 앱이 둘이면 둘 다 고쳐야 했어요. 이번에는 메뉴를 앱 밖의 `menus.json` 파일로 빼고, 파이썬으로 켠 서버가 그 파일을 내려 줘요. 앱은 `useEffect` 안에서 `fetch`로 받아 와서 `setMenus`로 채워요. 포트가 달라서 막히는 CORS는 한 장으로만 보고, Vite의 `proxy`로 피해 가요. 실습은 81에서 만든 `~/my-cafe`를 89의 끝 모양에서 이어서 고쳐요. 느릴 때와 서버가 꺼졌을 때 보여 줄 화면(`try`, `catch`, `finally`, loading, error)은 93에서 해요.
+> 10강까지는 메뉴를 `src/data/menu.ts` 안에 적어 뒀어요. 아메리카노 값 하나를 바꾸려 해도 앱 코드를 열어야 했고, 같은 메뉴를 쓰는 앱이 둘이면 둘 다 고쳐야 했어요. 이번에는 메뉴를 앱 밖의 `menus.json` 파일로 빼고, 파이썬으로 켠 서버가 그 파일을 내려 줘요. 앱은 `useEffect` 안에서 `fetch`로 받아 와서 `setMenus`로 채워요. 포트가 달라서 막히는 CORS는 한 장으로만 보고, Vite의 `proxy`로 피해 가요. 실습은 2강에서 만든 `~/my-cafe`를 10강의 끝 모양에서 이어서 고쳐요. 느릴 때와 서버가 꺼졌을 때 보여 줄 화면(`try`, `catch`, `finally`, loading, error)은 14강에서 해요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/92-react-fetch/react-fetch-slides.html) · [PDF 받기](https://axroadmap.com/decks/92-react-fetch/react-fetch-slides.pdf) | [91 · React 12: useEffect와 localStorage로 장바구니 지키기](../91-react-localstorage) | [93 · React 14: 서버 데이터의 loading과 error 다루기](../93-react-loading-error) |
+| [브라우저로 열기](https://axroadmap.com/decks/92-react-fetch/react-fetch-slides.html) · [PDF 받기](https://axroadmap.com/decks/92-react-fetch/react-fetch-slides.pdf) | [React 12강 · localStorage에 데이터 저장하기](../91-react-localstorage) | [React 14강 · 로딩과 오류 상태 처리](../93-react-loading-error) |
 
 <!-- /curriculum:top -->
 
@@ -24,12 +24,12 @@
 
 ## 시작하기 전에
 
-- 81의 `~/my-cafe`(Vite, React, TypeScript), 84의 Tailwind, 86~89의 끝 모양을 그대로 써요. `App`이 `Header`, `MenuList`, `Footer`를 그리고, `MenuList`가 `keyword` state와 카드 목록을 가지고 있는 상태예요.
-- 78의 `async`와 `await`, 72의 JSON, 88의 `useState`와 `useEffect`를 배운 것으로 써요.
-- 서버용 폴더 `~/cafe-server`는 새로 만들어요. 31의 nginx가 폴더 속 파일을 내주던 것과 같은 일이에요.
-- 파이썬 서버는 9의 uv로 켜요. 새로 설치할 것은 없어요.
+- 2강의 `~/my-cafe`(Vite, React, TypeScript), 5강의 Tailwind, 7~10강의 끝 모양을 그대로 써요. `App`이 `Header`, `MenuList`, `Footer`를 그리고, `MenuList`가 `keyword` state와 카드 목록을 가지고 있는 상태예요.
+- 자바스크립트 12강의 `async`와 `await`, 자바스크립트 7강의 JSON, 9강의 `useState`와 `useEffect`를 배운 것으로 써요.
+- 서버용 폴더 `~/cafe-server`는 새로 만들어요. Docker와 데이터베이스 3강의 nginx가 폴더 속 파일을 내주던 것과 같은 일이에요.
+- 파이썬 서버는 터미널과 Git 9강의 uv로 켜요. 새로 설치할 것은 없어요.
 - 터미널이 둘 필요해요. 하나는 `cafe-server`에서 파이썬 서버를, 하나는 `my-cafe`에서 `npm run dev`를 켜 둬요.
-- `try`, `catch`와 loading, error 화면은 93에서 해요. 이 챕터에서는 서버가 잘 켜져 있다는 전제로 가요.
+- `try`, `catch`와 loading, error 화면은 14강에서 해요. 이 챕터에서는 서버가 잘 켜져 있다는 전제로 가요.
 
 ## 구성
 
@@ -37,11 +37,11 @@
 | --- | --- | --- |
 | 들어가기 | 1~2 | 표지, 순서 |
 | 1 · 메뉴를 서버로 | 3~7 | 주문 앱만 고쳐서 키오스크와 가격이 어긋나는 장면, 메뉴를 서버의 파일 하나로 빼는 그림, 브라우저와 Vite와 파이썬 서버와 `menus.json`의 큰 그림, `uv run python -m http.server 8000`, 브라우저로 주소를 열어 본 화면과 서버 터미널의 요청 줄 |
-| 2 · fetch와 async/await | 8~10 | `node main.js`로 `await fetch`와 `res.status` `res.ok`, `res.json()`도 Promise라서 `await`가 필요한 것, 78과 나란히 보기 |
+| 2 · fetch와 async/await | 8~10 | `node main.js`로 `await fetch`와 `res.status` `res.ok`, `res.json()`도 Promise라서 `await`가 필요한 것, 자바스크립트 12강과 나란히 보기 |
 | 3 · React에서 불러오기 | 11~15 | 빈 배열에서 시작하는 state, `useEffect` 안의 async 함수, `useEffect(async () => ...)`가 안 되는 까닭, 개발 중 요청이 두 번 찍히는 것(200과 304), 받아 온 메뉴로 그려진 화면 |
 | 4 · CORS와 proxy | 16~18 | 8000번 주소를 바로 부르면 브라우저가 막는 것, 같은 곳인지 보는 세 가지(프로토콜, 호스트, 포트), `server.proxy`로 Vite가 대신 다녀오기 |
 | 5 · 오류와 함정 | 19~23 | `fetch`를 `useEffect` 밖에 둔 끝없는 요청, `await`를 뺀 `menus.filter is not a function`, 주소 오타의 404와 JSON 오류, `proxy`를 빠뜨린 HTML, 파이썬 서버가 꺼진 502 |
-| 6 · 실제 상황 | 24~26 | 1파트의 가격 부탁을 `menus.json` 한 곳에서 고치기, 메뉴 한 줄 더하기, 88의 검색이 그대로 되는 것 |
+| 6 · 실제 상황 | 24~26 | 1파트의 가격 부탁을 `menus.json` 한 곳에서 고치기, 메뉴 한 줄 더하기, 9강의 검색이 그대로 되는 것 |
 | 정리 | 27~29 | 막힐 때, 이럴 때 이렇게, 한 장 요약 |
 
 ## 핵심 개념
@@ -52,7 +52,7 @@
 ```
 
 - 메뉴는 코드가 아니라 파일에 있어요. 파일만 고치면 앱 코드는 그대로이고, 불러올 때마다 새 메뉴가 와요.
-- `fetch`는 서버에 물어서 Promise를 돌려줘요. 78처럼 `await`로 기다려요. 답의 몸통을 읽는 `res.json()`도 Promise라서 `await`가 한 번 더 필요해요.
+- `fetch`는 서버에 물어서 Promise를 돌려줘요. 자바스크립트 12강처럼 `await`로 기다려요. 답의 몸통을 읽는 `res.json()`도 Promise라서 `await`가 한 번 더 필요해요.
 - 서버의 답은 나중에 와요. 그래서 `menus`는 `useState<Menu[]>([])`로 빈 배열에서 시작하고, 답이 오면 `setMenus(data)`로 채워서 화면을 다시 그려요.
 - 서버에 물어보는 일은 그리는 도중이 아니라 그린 뒤에 해요. `useEffect(() => { ... }, [])` 안에서 처음 한 번만 불러요.
 - effect 함수 자체는 `async`로 못 만들어요. 안에 `async function loadMenus()`를 만들고 바로 불러요.
@@ -62,7 +62,7 @@
 
 ### 1. 서버 폴더 만들고 켜기 (1파트)
 
-`~/cafe-server/api/menus.json`을 만들어요. 파일 내용은 72에서 배운 JSON이에요.
+`~/cafe-server/api/menus.json`을 만들어요. 파일 내용은 자바스크립트 7강에서 배운 JSON이에요.
 
 ```bash
 mkdir -p ~/cafe-server/api
@@ -161,7 +161,7 @@ function MenuList({ onAdd }: MenuListProps) {
     loadMenus();
   }, []);
 
-  // 아래의 탭 제목 effect와 return의 JSX는 88, 89 그대로예요.
+  // 아래의 탭 제목 effect와 return의 JSX는 9강, 10강 그대로예요.
 ```
 
 이 상태에서 저장하면 화면에 카드가 없고 Console에 `Unexpected token '<'` 오류가 나와요. 주소가 `/api/menus.json`인데 Vite는 모르는 주소라서 앱의 `index.html`을 돌려주기 때문이에요. 다음 단계의 `proxy`가 필요해요.
@@ -257,10 +257,10 @@ react-fetch-slides.pdf    슬라이드 PDF
 
 - 화면 캡처, Console, 서버 요청 줄, VS Code 빨간 밑줄 메시지는 모두 `demo.js`가 실제로 실행한 값이에요. Node.js v26.14.0, Vite 8.4.x, React 19.3.1, TypeScript 7.0.2, Tailwind CSS 4.3.5, Prettier 3.8.1, uv 0.11(Python 3.13), Chromium을 썼어요.
 - 프로젝트는 `/Users/haneul/my-cafe`에 두고 실행했어요. VS Code 창 모양은 그림으로 그렸어요. 브라우저 글꼴은 리눅스의 나눔고딕이라 수강생 화면과 조금 달라요.
-- 이 덱은 89의 끝 모양에서 장바구니(`Cart`)를 뺀 상태(`App`이 `count`와 `handleAdd`를 가져요, `MenuList`가 검색어 state를 가져요)에서 시작해요. 89가 바뀌면 `tools/pages.py`의 기본 상태를 같이 고쳐요.
+- 이 덱은 10강의 끝 모양에서 장바구니(`Cart`)를 뺀 상태(`App`이 `count`와 `handleAdd`를 가져요, `MenuList`가 검색어 state를 가져요)에서 시작해요. 89가 바뀌면 `tools/pages.py`의 기본 상태를 같이 고쳐요.
 - `vite.config.ts`를 고치면 Vite 8은 개발 서버를 스스로 다시 켜요. 껐다 켜라는 안내를 넣지 않았어요.
 - 5파트의 "끝없는 요청" 장의 줄 수는 장면을 찍는 몇 초 동안 찍힌 수라서 실행할 때마다 달라요.
-- `try`, `catch`, `finally`, loading, error state, `res.ok` 검사는 93에서 해요. 92에서는 이름만 언급해요.
+- `try`, `catch`, `finally`, loading, error state, `res.ok` 검사는 14강에서 해요. 이 챕터에서는 이름만 언급해요.
 
 ```bash
 python3 tools/pages.py
@@ -278,6 +278,6 @@ node ../tools/export.js slides react-fetch-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 91 · React 12: useEffect와 localStorage로 장바구니 지키기](../91-react-localstorage) · [커리큘럼](../README.md) · [다음: 93 · React 14: 서버 데이터의 loading과 error 다루기 →](../93-react-loading-error)
+[← 이전: React 12강 · localStorage에 데이터 저장하기](../91-react-localstorage) · [커리큘럼](../README.md) · [다음: React 14강 · 로딩과 오류 상태 처리 →](../93-react-loading-error)
 
 <!-- /curriculum:nav -->

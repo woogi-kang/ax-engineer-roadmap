@@ -5,7 +5,7 @@
     "at": "2026-12-07T15:00:00Z"
   },
   "lists": "js",
-  "title": "React 4: TypeScript 기초, 실행하기 전에 오류 잡기",
+  "title": "TypeScript 기초",
   "order": [
     "cover",
     "toc",

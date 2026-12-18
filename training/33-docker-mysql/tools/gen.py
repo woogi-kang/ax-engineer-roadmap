@@ -581,10 +581,9 @@ def session(scene, k=0, keep=None):
 # cover
 # =====================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px">',
-       p("position:absolute;left:128px;top:300px;font-size:28px;font-weight:700;color:#7FD1C8", "풀스택 AI/AX 엔지니어 · 33"),
-       f'<h1{SLAM(1)} style="position:absolute;left:128px;top:360px;font-size:100px;font-weight:900;line-height:1.15;color:#F6F5F1">Docker 3</h1>',
-       p("position:absolute;left:128px;top:500px;font-size:52px;font-weight:700;line-height:1.3;color:#F6F5F1", "MySQL 컨테이너로<br>데이터베이스 쓰기"),
-       p("position:absolute;left:128px;top:680px;font-size:32px;line-height:1.5;color:#BFC6D4", "주문을 표에 담고, 지워도 남게 해요")]
+       p("position:absolute;left:128px;top:300px;font-size:28px;font-weight:700;color:#7FD1C8", "풀스택 AI/AX 엔지니어 · Docker와 데이터베이스 5강"),
+       f'<h1{SLAM(1)} style="position:absolute;left:128px;top:360px;font-size:100px;font-weight:900;line-height:1.15;color:#F6F5F1">MySQL 컨테이너<br>실행하기</h1>',
+       p("position:absolute;left:128px;top:640px;font-size:32px;line-height:1.5;color:#BFC6D4", "주문을 표에 담고, 지워도 남게 해요")]
 ck = session("c-kept")
 sel = ck[ck.index([l for l in ck if l.startswith("mysql> SELECT")][0]):]
 sel = [l for l in sel if not l.startswith("mysql> exit") and l != "Bye"]
@@ -593,7 +592,7 @@ while sel and not sel[-1].strip():
 t = Term(mysql_rows(sel), 1060, 330, size=30, w=760, tid="cov-term", lh=1.45)
 cov.append(t.html())
 cov.append(shine(2, "cov-term"))
-W("cover", cov, "33 챕터는 Docker 3, MySQL 컨테이너로 데이터베이스 쓰기예요. 32에서 표, 타입, 기본 키를 그림으로 읽고 SQL을 맛봤어요. 오늘은 MySQL을 컨테이너로 켜고, 데이터베이스와 표를 직접 만들어 주문을 담아요. 오른쪽 화면처럼 컨테이너를 껐다 켜도 주문이 그대로 남는 게 오늘의 마지막 모습이에요." + REAL, ("intro", "들어가기"))
+W("cover", cov, "이번 강의는 Docker와 데이터베이스 5강, MySQL 컨테이너 실행하기예요. 4강에서 표, 타입, 기본 키를 그림으로 읽고 SQL을 맛봤어요. 오늘은 MySQL을 컨테이너로 켜고, 데이터베이스와 표를 직접 만들어 주문을 담아요. 오른쪽 화면처럼 컨테이너를 껐다 켜도 주문이 그대로 남는 게 오늘의 마지막 모습이에요." + REAL, ("intro", "들어가기"))
 
 ORDER.append("toc")   # written last, after page numbers are known
 
@@ -609,9 +608,9 @@ for k, (h, c, items) in enumerate(cols):
     o.append(f'<div{a_} style="position:absolute;left:{x}px;top:220px;width:844px;height:560px;box-sizing:border-box;background:{CARD if not k else "#EEF3FE"};border:{2 if not k else 3}px solid {LINE if not k else DK};border-radius:20px;padding:36px 40px;display:flex;flex-direction:column;gap:26px">'
              + p(f"font-size:36px;font-weight:700;color:{c}", h)
              + "".join(p(f"font-size:29px;line-height:1.5;color:{INK if k else SUB}", f'<span style="color:{c};font-weight:900">{i + 1}</span>&#160;&#160;' + e(it).replace("docker run", f'<b style="font-family:{MONO}">docker run</b>').replace("docker stop", f'<b style="font-family:{MONO}">docker stop</b>').replace("docker rm", f'<b style="font-family:{MONO}">docker rm</b>').replace("mysql:8.4", f'<b style="font-family:{MONO}">mysql:8.4</b>')) for i, it in enumerate(items)) + '</div>')
-o.append(p(f"position:absolute;left:96px;top:830px;width:1728px;font-size:32px;font-weight:700;line-height:1.5;color:{INK}", "32에서 읽어 본 표와 SQL을 오늘은 컨테이너로 켠 MySQL에서 직접 쳐 봐요.", bi("fade", 2)))
+o.append(p(f"position:absolute;left:96px;top:830px;width:1728px;font-size:32px;font-weight:700;line-height:1.5;color:{INK}", "4강에서 읽어 본 표와 SQL을 오늘은 컨테이너로 켠 MySQL에서 직접 쳐 봐요.", bi("fade", 2)))
 o.append(p(f"position:absolute;left:96px;top:900px;width:1728px;font-size:28px;line-height:1.6;color:{SUB}", "실제 회사에서도 개발할 때는 데이터베이스를 컨테이너로 띄워 쓰는 경우가 많아요.", bi("fade", 2)))
-W("why", o, "MySQL을 컴퓨터에 직접 설치하면 번거로운 일이 많아요. 설치 파일을 받아 마법사를 넘겨야 하고, 설치하고 나면 컴퓨터를 켤 때마다 뒤에서 늘 돌아요. 지울 때도 프로그램과 데이터 폴더를 따로 찾아 지워야 해요. 프로젝트마다 다른 버전이 필요하면 더 곤란해요. 29부터 써 온 Docker로 켜면 docker run 한 줄로 켜고, 쓸 때만 켜고, docker rm으로 깨끗이 지워요. 버전은 mysql:8.4처럼 태그로 골라요. 32에서 표와 SQL을 읽어 봤으니, 오늘은 컨테이너로 켠 MySQL에서 직접 쳐 봐요.")
+W("why", o, "MySQL을 컴퓨터에 직접 설치하면 번거로운 일이 많아요. 설치 파일을 받아 마법사를 넘겨야 하고, 설치하고 나면 컴퓨터를 켤 때마다 뒤에서 늘 돌아요. 지울 때도 프로그램과 데이터 폴더를 따로 찾아 지워야 해요. 프로젝트마다 다른 버전이 필요하면 더 곤란해요. 1강부터 써 온 Docker로 켜면 docker run 한 줄로 켜고, 쓸 때만 켜고, docker rm으로 깨끗이 지워요. 버전은 mysql:8.4처럼 태그로 골라요. 4강에서 표와 SQL을 읽어 봤으니, 오늘은 컨테이너로 켠 MySQL에서 직접 쳐 봐요.")
 
 # =====================================================================
 # big picture
@@ -635,7 +634,7 @@ o.append(f'<div{bi("fade", 4)} style="position:absolute;left:1520px;top:330px;wi
          + p(f"font-size:30px;font-weight:700;color:{GRAY};white-space:nowrap", "파이썬 앱") + p(f"font-size:22px;color:{GRAY};white-space:nowrap", "다음에 이어 붙여요") + '</div>')
 o.append(svg(arrow_path("M1506,415 L1354,415", GRAY, 4, "2 12") + head_at(1352, 415, 180, GRAY), 4))
 o.append(caption("컨테이너를 지워도 표는 볼륨에 남아서, 다시 켜면 그대로예요.", 900, 5, size=32))
-W("big", o, "오늘 만들 모습을 한 장에 그렸어요. 가운데 파란 상자가 mysql:8.4 이미지로 띄운 컨테이너예요. 그 안에서 MySQL 서버가 3306번 포트를 열고 기다려요. 서버 안에는 cafe라는 데이터베이스가 있고, 주문을 담는 orders 표가 들어 있어요. 내 터미널에서는 docker exec로 컨테이너 안의 mysql 프로그램을 열고, SQL이라는 말로 표에 넣고 꺼내요. 표가 실제로 저장되는 /var/lib/mysql 폴더는 30에서 배운 볼륨에 연결해요. 그러면 컨테이너를 지워도 표가 남아요. 나중에 파이썬 앱도 같은 서버에 붙이게 되는데, 그건 다음에 해요.")
+W("big", o, "오늘 만들 모습을 한 장에 그렸어요. 가운데 파란 상자가 mysql:8.4 이미지로 띄운 컨테이너예요. 그 안에서 MySQL 서버가 3306번 포트를 열고 기다려요. 서버 안에는 cafe라는 데이터베이스가 있고, 주문을 담는 orders 표가 들어 있어요. 내 터미널에서는 docker exec로 컨테이너 안의 mysql 프로그램을 열고, SQL이라는 말로 표에 넣고 꺼내요. 표가 실제로 저장되는 /var/lib/mysql 폴더는 2강에서 배운 볼륨에 연결해요. 그러면 컨테이너를 지워도 표가 남아요. 나중에 파이썬 앱도 같은 서버에 붙이게 되는데, 그건 다음에 해요.")
 
 # =====================================================================
 # part 2: run MySQL in a container
@@ -655,21 +654,21 @@ pl = [l if not l.startswith("Digest") else l[:27] + "…" for l in RA("pull")]
 t = Term([("$", P_HOME, "docker pull mysql:8.4")] + [("o", l) for l in pl] + [("o", ""), ("$", P_HOME, "docker images mysql")] + [("o", l) for l in RA("images")], 96, 214, size=26, w=1100, lh=1.6, tid="t-pull")
 t.band(len(t.rows) - 1, order=2, color="rgba(242,196,109,.17)")
 o.append(t.html())
-o += tag(t, 0, "29에서 배운 pull", DK, 1)
+o += tag(t, 0, "1강에서 배운 pull", DK, 1)
 o.append(f'<div{bi("rise", 1)} style="position:absolute;left:1260px;top:214px;width:564px;box-sizing:border-box;background:{CARD};border:2px solid {LINE};border-radius:18px;padding:30px 32px;display:flex;flex-direction:column;gap:14px">'
          + '<div style="display:flex;flex-direction:row;align-items:center;gap:12px"><x-icon name="Verified" style="width:30px;height:30px;flex:none;color:' + GR + '"></x-icon>'
          + p(f"font-size:28px;font-weight:700;color:{GR};white-space:nowrap", "Docker Official Image") + '</div>'
-         + p(f"font-size:25px;line-height:1.6;color:{SUB}", "29에서 본 공식 마크가 붙은 이미지예요. Docker Hub에서 mysql을 검색하면 맨 위에 나와요.") + '</div>')
+         + p(f"font-size:25px;line-height:1.6;color:{SUB}", "1강에서 본 공식 마크가 붙은 이미지예요. Docker Hub에서 mysql을 검색하면 맨 위에 나와요.") + '</div>')
 o.append(f'<div{bi("rise", 2)} style="position:absolute;left:1260px;top:540px;width:564px;box-sizing:border-box;background:{CARD};border:2px solid {LINE};border-radius:18px;padding:30px 32px;display:flex;flex-direction:column;gap:14px">'
          + p(f"font-family:{MONO};font-size:28px;font-weight:700;color:{DK};white-space:nowrap", "태그 8.4")
          + p(f"font-size:25px;line-height:1.6;color:{SUB}", "오래 고쳐 주는 LTS 버전이에요. latest 대신 버전을 적어 두면 다음 달에 받아도 같은 MySQL이 와요.") + '</div>')
 o.append(caption("이미지가 1GB가 넘어서 처음 받을 때는 몇 분 걸릴 수 있어요.", t.y + t.h + 50, 3, size=30, width=1100))
-W("r-pull", o, "Docker Hub의 공식 이미지 mysql:8.4를 받아요. 29에서 배운 docker pull이에요. mysql은 Docker Official Image 마크가 붙은 공식 이미지예요. 태그 8.4는 오래 고쳐 주는 LTS 버전이에요. latest로 받으면 새 버전이 나올 때마다 바뀌니, 수업에서는 8.4로 적어서 모두 같은 MySQL을 써요. docker images mysql로 받은 이미지를 확인해요. 1GB가 넘어서 처음에는 몇 분 걸릴 수 있어요." + REAL, ("p2", "MySQL 컨테이너 켜기"))
+W("r-pull", o, "Docker Hub의 공식 이미지 mysql:8.4를 받아요. 1강에서 배운 docker pull이에요. mysql은 Docker Official Image 마크가 붙은 공식 이미지예요. 태그 8.4는 오래 고쳐 주는 LTS 버전이에요. latest로 받으면 새 버전이 나올 때마다 바뀌니, 수업에서는 8.4로 적어서 모두 같은 MySQL을 써요. docker images mysql로 받은 이미지를 확인해요. 1GB가 넘어서 처음에는 몇 분 걸릴 수 있어요." + REAL, ("p2", "MySQL 컨테이너 켜기"))
 
 o = frame("r-run", EB2, "docker run 한 줄로 MySQL 서버를 켜요", C2)
 t = Term([("$", P_HOME, RUNC)] + [("d", RA("run")[0][:12] + "…")], 96, 214, size=24, w=1728, lh=1.6, tid="t-run")
 o.append(t.html())
-pieces = [("docker run -d --name db", "29에서 배운 대로 뒤에서 켜고 이름은 db", DK, None),
+pieces = [("docker run -d --name db", "1강에서 배운 대로 뒤에서 켜고 이름은 db", DK, None),
           ("-e MYSQL_ROOT_PASSWORD=cafe1234", "관리자(root) 비밀번호 · 꼭 있어야 해요", MAG, "rr-e1"),
           ("-e MYSQL_DATABASE=cafe", "처음 켤 때 cafe 데이터베이스를 만들어요", MAG, "rr-e2"),
           ("-p 3306:3306", "MySQL이 기다리는 3306번 포트를 열어요", DK, None),
@@ -681,7 +680,7 @@ for k, (pc, lab, col, pid) in enumerate(pieces):
     o.append(p(f"position:absolute;left:96px;top:{y}px;font-family:{MONO};font-size:36px;font-weight:700;line-height:1.4;color:{col};white-space:nowrap", e(pc), i_ + bi("rise", 1 if k == 0 or k > 2 else 2) + DELAY(k * 80)))
     o += leader(96 + tw(pc, 36) + 24, y + 25, 1020, col, 1 if k == 0 or k > 2 else 2, e(lab), size=28)
 o.append(caption("-e 두 개만 새로 나왔어요. 다음 장에서 봐요.", y0 + 5 * 92 + 20, 3, size=30, color=MAG))
-W("r-run", o, "docker run 한 줄로 MySQL 서버를 켜요. 길어 보이지만 대부분 29에서 배운 옵션이에요. -d로 뒤에서 켜고, --name으로 이름을 db로 붙이고, -p로 포트를 열어요. MySQL은 3306번 포트에서 접속을 기다려서 3306:3306으로 열어요. 오늘은 컨테이너 안에서 접속해서 -p가 없어도 되지만, 나중에 내 컴퓨터의 파이썬 앱이 붙을 때 필요해서 미리 열어 둬요. 새로 나온 건 -e 두 개예요. MYSQL_ROOT_PASSWORD는 관리자 root의 비밀번호, MYSQL_DATABASE는 처음 켤 때 만들 데이터베이스 이름이에요. 앱이 쓸 계정을 만드는 -e 두 개는 3파트에서 더해요. 터미널에는 긴 컨테이너 ID 한 줄만 나와요." + REAL)
+W("r-run", o, "docker run 한 줄로 MySQL 서버를 켜요. 길어 보이지만 대부분 1강에서 배운 옵션이에요. -d로 뒤에서 켜고, --name으로 이름을 db로 붙이고, -p로 포트를 열어요. MySQL은 3306번 포트에서 접속을 기다려서 3306:3306으로 열어요. 오늘은 컨테이너 안에서 접속해서 -p가 없어도 되지만, 나중에 내 컴퓨터의 파이썬 앱이 붙을 때 필요해서 미리 열어 둬요. 새로 나온 건 -e 두 개예요. MYSQL_ROOT_PASSWORD는 관리자 root의 비밀번호, MYSQL_DATABASE는 처음 켤 때 만들 데이터베이스 이름이에요. 앱이 쓸 계정을 만드는 -e 두 개는 3파트에서 더해요. 터미널에는 긴 컨테이너 ID 한 줄만 나와요." + REAL)
 
 o = frame("r-env", EB2, "-e로 컨테이너에 설정값(환경 변수)을 건네요", C2)
 ev = RA("env")
@@ -696,7 +695,7 @@ o.append(p(f"position:absolute;left:{RX}px;top:360px;width:764px;font-size:28px;
 o.append(f'<div{bi("rise", 3)} style="position:absolute;left:{RX}px;top:640px;width:764px;box-sizing:border-box;padding:24px 30px;background:#FBE9E7;border-left:8px solid {RED};border-radius:14px">'
          + p(f"font-size:27px;font-weight:700;line-height:1.5;color:{RED}", "cafe1234는 연습용이에요")
          + p(f"margin-top:8px;font-size:25px;line-height:1.6;color:{INK}", "실제 서비스는 긴 비밀번호를 쓰고, 비밀번호를 적은 파일은 GitHub에 올리지 않아요.") + '</div>')
-W("r-env", o, "-e로 컨테이너에 설정값을 건네요. 이런 값을 환경 변수라고 불러요. 프로그램이 켜질 때 읽는 이름=값 쪽지라고 생각하면 돼요. 31에서 배운 docker exec 이름 명령으로 env를 실행하면 컨테이너 안의 환경 변수가 나와요. -e로 건넨 두 줄이 그대로 들어 있어요. MySQL 이미지는 처음 켜질 때 이 값을 읽고 root 비밀번호를 정하고 cafe 데이터베이스를 만들어요. 어떤 이름을 쓸 수 있는지는 Docker Hub의 mysql 설명 페이지에 나와 있어요. cafe1234는 연습용이에요. 실제 서비스에서는 긴 비밀번호를 쓰고, 비밀번호를 적은 파일은 GitHub에 올리지 않아요." + REAL)
+W("r-env", o, "-e로 컨테이너에 설정값을 건네요. 이런 값을 환경 변수라고 불러요. 프로그램이 켜질 때 읽는 이름=값 쪽지라고 생각하면 돼요. 3강에서 배운 docker exec 이름 명령으로 env를 실행하면 컨테이너 안의 환경 변수가 나와요. -e로 건넨 두 줄이 그대로 들어 있어요. MySQL 이미지는 처음 켜질 때 이 값을 읽고 root 비밀번호를 정하고 cafe 데이터베이스를 만들어요. 어떤 이름을 쓸 수 있는지는 Docker Hub의 mysql 설명 페이지에 나와 있어요. cafe1234는 연습용이에요. 실제 서비스에서는 긴 비밀번호를 쓰고, 비밀번호를 적은 파일은 GitHub에 올리지 않아요." + REAL)
 
 o = frame("r-logs", EB2, "logs에 port: 3306이 찍히면 다 켜진 거예요", C2)
 lg = RA("logs")
@@ -738,7 +737,7 @@ o += tag(t, 6, "SQL을 칠 차례예요", MY, 3, at=t.x + 360)
 o += tag(t, 8, "내 터미널로 돌아왔어요", DK, 4, at=t.x + 200)
 RX = 1390
 o.append(f'<div{bi("rise", 1)} style="position:absolute;left:{RX}px;top:214px;width:434px;box-sizing:border-box;background:{CARD};border:2px solid {LINE};border-radius:18px;padding:26px 28px;display:flex;flex-direction:column;gap:12px">'
-         + p(f"font-size:24px;font-weight:700;color:{GRAY}", "30에서는")
+         + p(f"font-size:24px;font-weight:700;color:{GRAY}", "2강에서는")
          + p(f"font-family:{MONO};font-size:24px;font-weight:700;color:{INK};white-space:nowrap", "exec -it web <span style=\"color:" + DK + "\">bash</span>")
          + p(f"margin-top:10px;font-size:24px;font-weight:700;color:{GRAY}", "오늘은")
          + p(f"font-family:{MONO};font-size:24px;font-weight:700;color:{INK};white-space:nowrap", "exec -it db <span style=\"color:" + MY + "\">mysql</span>")
@@ -746,7 +745,7 @@ o.append(f'<div{bi("rise", 1)} style="position:absolute;left:{RX}px;top:214px;wi
 o.append(f'<div{bi("rise", 4)} style="position:absolute;left:{RX}px;top:640px;width:434px;box-sizing:border-box;background:{CARD};border:2px solid {LINE};border-radius:18px;padding:26px 28px;display:flex;flex-direction:column;gap:10px">'
          + p(f"font-family:{MONO};font-size:24px;font-weight:700;color:{MAG};white-space:nowrap", "-u root -p")
          + p(f"font-size:23px;line-height:1.6;color:{SUB}", "-u는 사용자 이름, -p는 비밀번호를 물어보라는 뜻이에요.") + '</div>')
-W("r-enter", o, "docker exec -it로 컨테이너 안의 mysql 프로그램에 들어가요. 30에서는 bash를 열었는데, 이번에는 MySQL에 접속하는 프로그램 mysql을 열어요. -u root는 관리자 root로 들어간다는 뜻이고, -p는 비밀번호를 물어보라는 뜻이에요. Enter password:가 나오면 cafe1234를 치고 Enter를 눌러요. 비밀번호는 쳐도 화면에 아무것도 안 보이는 게 정상이에요. 환영 문구가 나오고 mysql> 표시가 보이면 SQL을 칠 차례예요. exit를 치면 Bye가 나오고 내 터미널로 돌아와요. 컨테이너는 계속 돌고 있어요. 환영 문구의 저작권 안내 줄은 …로 줄였어요." + REAL)
+W("r-enter", o, "docker exec -it로 컨테이너 안의 mysql 프로그램에 들어가요. 2강에서는 bash를 열었는데, 이번에는 MySQL에 접속하는 프로그램 mysql을 열어요. -u root는 관리자 root로 들어간다는 뜻이고, -p는 비밀번호를 물어보라는 뜻이에요. Enter password:가 나오면 cafe1234를 치고 Enter를 눌러요. 비밀번호는 쳐도 화면에 아무것도 안 보이는 게 정상이에요. 환영 문구가 나오고 mysql> 표시가 보이면 SQL을 칠 차례예요. exit를 치면 Bye가 나오고 내 터미널로 돌아와요. 컨테이너는 계속 돌고 있어요. 환영 문구의 저작권 안내 줄은 …로 줄였어요." + REAL)
 
 # =====================================================================
 # part 3: four SQL statements
@@ -776,7 +775,7 @@ RX = 1260
 o.append(f'<div{bi("rise", 4)} style="position:absolute;left:{RX}px;top:214px;width:564px;box-sizing:border-box;background:{CARD};border:2px solid {LINE};border-radius:18px;padding:30px 32px;display:flex;flex-direction:column;gap:16px">'
          + p(f"font-size:28px;font-weight:700;color:{MAG}", "SQL 문장 쓰는 법")
          + "".join(p(f"font-size:25px;line-height:1.6;color:{INK}", s_) for s_ in ["끝에 <b style=\"font-family:" + MONO + "\">;</b>를 붙여야 실행돼요", "SQL 낱말은 대문자로 쓰는 게 약속이에요. 소문자도 돼요", "표와 데이터베이스 이름은 소문자로 써요"]) + '</div>')
-W("s-show", o, "SQL 첫 문장이에요. SHOW DATABASES;는 서버 안의 데이터베이스 목록을 보여 줘요. 문장 끝의 세미콜론은 여기서 문장이 끝났다는 표시예요. 세미콜론을 쳐야 MySQL이 실행해요. 결과는 표 모양으로 나와요. cafe는 -e MYSQL_DATABASE로 만든 데이터베이스예요. 나머지 넷은 32에서 본 것처럼 MySQL이 스스로 쓰는 데이터베이스예요. SQL 낱말은 대문자로 쓰는 게 약속이에요. 소문자로 써도 돌아가지만, 대문자로 쓰면 내가 지은 이름과 구별이 잘 돼요." + REAL, ("p3", "데이터베이스와 표 만들기"))
+W("s-show", o, "SQL 첫 문장이에요. SHOW DATABASES;는 서버 안의 데이터베이스 목록을 보여 줘요. 문장 끝의 세미콜론은 여기서 문장이 끝났다는 표시예요. 세미콜론을 쳐야 MySQL이 실행해요. 결과는 표 모양으로 나와요. cafe는 -e MYSQL_DATABASE로 만든 데이터베이스예요. 나머지 넷은 4강에서 본 것처럼 MySQL이 스스로 쓰는 데이터베이스예요. SQL 낱말은 대문자로 쓰는 게 약속이에요. 소문자로 써도 돌아가지만, 대문자로 쓰면 내가 지은 이름과 구별이 잘 돼요." + REAL, ("p3", "데이터베이스와 표 만들기"))
 
 o = frame("s-db", EB3, "CREATE DATABASE로 만들고 USE로 들어가요", C3)
 rows = sess_rows("q-db")[1:]
@@ -804,7 +803,7 @@ for k, (nm, sub, c, bg, od) in enumerate([("cafe", "orders 표를 만들 곳", I
              + p(f"position:absolute;left:28px;top:84px;font-size:25px;color:{SUB}", e(sub)) + '</div>')
 o.append(pill(RX + RW - 340, 300 + 200 + 24, "USE shop · 지금 여기", MAG, order=3))
 o.append(p(f"position:absolute;left:{RX}px;top:750px;width:{RW}px;font-size:27px;line-height:1.6;color:{SUB}", "mysql, sys처럼 MySQL이 스스로 쓰는 데이터베이스는 그림에서 뺐어요.", bi("fade", 4)))
-W("s-db", o, "32에서 읽은 CREATE DATABASE와 USE를 직접 쳐요. 32에서 본 것처럼 서버 안에 데이터베이스가 여러 개 들어가요. root로 들어가서 CREATE DATABASE shop;을 치면 shop이 생겨요. SHOW DATABASES로 다시 보면 목록에 shop이 더해져 있어요. USE shop;은 이제부터 shop 안에서 일하겠다는 뜻이에요. Database changed가 나오면 들어간 거예요. SHOW TABLES;는 지금 데이터베이스 안의 표 목록이에요. 방금 만든 shop은 비어 있어서 Empty set이 나와요. shop은 연습용이라 2파트 끝에서 지워요." + REAL)
+W("s-db", o, "4강에서 읽은 CREATE DATABASE와 USE를 직접 쳐요. 4강에서 본 것처럼 서버 안에 데이터베이스가 여러 개 들어가요. root로 들어가서 CREATE DATABASE shop;을 치면 shop이 생겨요. SHOW DATABASES로 다시 보면 목록에 shop이 더해져 있어요. USE shop;은 이제부터 shop 안에서 일하겠다는 뜻이에요. Database changed가 나오면 들어간 거예요. SHOW TABLES;는 지금 데이터베이스 안의 표 목록이에요. 방금 만든 shop은 비어 있어서 Empty set이 나와요. shop은 연습용이라 2파트 끝에서 지워요." + REAL)
 
 o = frame("s-create", EB3, "CREATE TABLE로 빈 표를 만들어요", C3)
 sq = session("sql")
@@ -824,7 +823,7 @@ html_, g = sheet(1240, yb - 10, COLS, [], "sc-tab", [150, 280, 150], size=32, rh
 o.append(html_)
 o.append(p(f"position:absolute;left:1240px;top:{g['y'] + g['h'] + 30:.0f}px;width:584px;font-size:27px;line-height:1.6;color:{SUB}", "열 이름과 타입만 있고 행은 아직 0개예요.", bi("fade", 3)))
 o.append(caption("한 줄로 쳐도 되고, 여러 줄로 나눠 쳐도 돼요. 쉼표로 열을 나눠요.", 920, 4, size=28, color=SUB))
-W("s-create", o, "CREATE TABLE로 빈 표를 만들어요. 이번에는 mysql -u root -p 뒤에 cafe를 적었어요. 그러면 cafe 데이터베이스 안으로 바로 들어가요. CREATE TABLE 다음에 표 이름 orders를 쓰고, 괄호 안에 열을 쉼표로 나눠 적어요. 열마다 이름과 타입을 써요. 32에서 본 그대로 id는 정수이면서 기본 키, menu는 20자까지의 글자, qty는 정수예요. Query OK, 0 rows affected는 잘 만들었고 바뀐 행은 0개라는 뜻이에요. 표는 생겼지만 아직 행이 없어요. 아래처럼 여러 줄로 나눠 적어도 돼요." + REAL)
+W("s-create", o, "CREATE TABLE로 빈 표를 만들어요. 이번에는 mysql -u root -p 뒤에 cafe를 적었어요. 그러면 cafe 데이터베이스 안으로 바로 들어가요. CREATE TABLE 다음에 표 이름 orders를 쓰고, 괄호 안에 열을 쉼표로 나눠 적어요. 열마다 이름과 타입을 써요. 4강에서 본 그대로 id는 정수이면서 기본 키, menu는 20자까지의 글자, qty는 정수예요. Query OK, 0 rows affected는 잘 만들었고 바뀐 행은 0개라는 뜻이에요. 표는 생겼지만 아직 행이 없어요. 아래처럼 여러 줄로 나눠 적어도 돼요." + REAL)
 
 o = frame("s-desc", EB3, "SHOW TABLES로 표 목록을, DESCRIBE로 열을 봐요", C3)
 qt = session("q-tables")
@@ -850,7 +849,7 @@ t2 = Term(mysql_rows(right), 776, 214, size=24, w=1048, lh=1.5, tid="t-desc")
 o.append(t2.html())
 o.append(svg(f'<rect x="{t2.sx(4, "PRI") - 8:.0f}" y="{t2.top(4) + 2:.0f}" width="{t2.sw("PRI") + 16:.0f}" height="{t2.lp - 4:.0f}" rx="8" fill="none" stroke="{VO}" stroke-width="5"/>', 4))
 yb = t2.y + t2.h + 40
-expl = [("Field", "열 이름", INK), ("Type", "열의 타입 · 32에서 본 INT, VARCHAR", INK), ("Null", "비워 둬도 되는지 · 기본 키는 NO", INK), ("Key", "PRI는 기본 키(PRIMARY KEY)", VO)]
+expl = [("Field", "열 이름", INK), ("Type", "열의 타입 · 4강에서 본 INT, VARCHAR", INK), ("Null", "비워 둬도 되는지 · 기본 키는 NO", INK), ("Key", "PRI는 기본 키(PRIMARY KEY)", VO)]
 o.append(f'<div{STAGGER(3)} style="position:absolute;left:776px;top:{yb}px;width:1048px;display:flex;flex-direction:column;gap:14px">'
          + "".join(f'<div style="display:flex;flex-direction:row;gap:24px;align-items:baseline"><div style="width:120px;flex:none;font-family:{MONO};font-size:28px;font-weight:700;color:{c}">{k}</div><div style="font-size:27px;line-height:1.4;color:{INK}">{e(v)}</div></div>' for k, v, c in expl)
          + '</div>')
@@ -873,7 +872,7 @@ o += tag(t, 1, "1행이 들어갔어요", MAG, 1)
 yb = t.y + t.h + 60
 o.append(p(f"position:absolute;left:96px;top:{yb}px;width:1728px;font-size:32px;font-weight:700;line-height:1.5;color:{INK}", "값은 표를 만들 때 적은 열 순서대로 넣어요. id, menu, qty예요.", bi("fade", 3)))
 o.append(p(f"position:absolute;left:96px;top:{yb + 70}px;width:1728px;font-size:28px;line-height:1.6;color:{SUB}", "글자는 <span style=\"font-family:" + MONO + ";font-weight:700;color:" + INK + "\">'latte'</span>처럼 작은따옴표로 감싸고, 숫자는 그대로 써요.", bi("fade", 3)))
-W("s-insert", o, "INSERT INTO로 행을 한 줄씩 넣어요. INSERT INTO orders VALUES 뒤 괄호에 값을 적어요. 값은 표를 만들 때 적은 열 순서대로예요. id, menu, qty 순서라서 1, 'latte', 2는 1번 주문, 라테, 2잔이에요. 글자는 작은따옴표로 감싸고 숫자는 그대로 써요. Query OK, 1 row affected는 행 하나가 들어갔다는 뜻이에요. 두 번 넣었으니 표에 행이 두 개 생겼어요. 같은 id를 또 넣거나 qty에 글자를 넣으면 막혀요. 32에서 본 오류예요." + REAL)
+W("s-insert", o, "INSERT INTO로 행을 한 줄씩 넣어요. INSERT INTO orders VALUES 뒤 괄호에 값을 적어요. 값은 표를 만들 때 적은 열 순서대로예요. id, menu, qty 순서라서 1, 'latte', 2는 1번 주문, 라테, 2잔이에요. 글자는 작은따옴표로 감싸고 숫자는 그대로 써요. Query OK, 1 row affected는 행 하나가 들어갔다는 뜻이에요. 두 번 넣었으니 표에 행이 두 개 생겼어요. 같은 id를 또 넣거나 qty에 글자를 넣으면 막혀요. 4강에서 본 오류예요." + REAL)
 
 o = frame("s-select", EB3, "SELECT로 표를 꺼내 봐요", C3)
 se = [l for l in sq if l.startswith("mysql> SELECT")][0]
@@ -892,8 +891,8 @@ o.append(spot_off(3))
 o.append(underline(4, round(t2.sx(0, "menu, qty")), round(t2.sx(0, "menu, qty") + t2.sw("menu, qty")), round(t2.top(0) + t2.lp - 4), MAG))
 o.append(pill(t2.x, t2.y + t2.h + 30, "적은 열만 꺼내요", MAG, order=4, size=26))
 o.append(f'<div style="position:absolute;left:96px;top:{t.y + t.h + 130}px;width:1728px;height:1px;background:{LINE}"></div>')
-o.append(p(f"position:absolute;left:96px;top:{t.y + t.h + 160}px;width:1728px;font-size:30px;line-height:1.6;color:{INK}", "FROM 뒤에 어느 표에서 꺼낼지 적어요. 32에서 읽은 WHERE도 같은 모양으로 붙여요. 고치는 UPDATE와 지우는 DELETE는 다음에 배워요.", bi("fade", 5)))
-W("s-select", o, "SELECT로 표를 꺼내 봐요. 왼쪽 SELECT * FROM orders;의 별표는 모든 열이라는 뜻이에요. FROM 뒤에 어느 표에서 꺼낼지 적어요. 넣은 두 행이 표 모양으로 나와요. 아래 줄은 행이 몇 개인지와 걸린 시간이에요. 오른쪽처럼 별표 대신 menu, qty처럼 열 이름을 쉼표로 적으면 그 열만 꺼내요. 32에서 읽은 WHERE도 FROM 뒤에 붙이면 그대로 돼요. 행을 고치는 UPDATE와 지우는 DELETE는 다음에 배워요." + REAL)
+o.append(p(f"position:absolute;left:96px;top:{t.y + t.h + 160}px;width:1728px;font-size:30px;line-height:1.6;color:{INK}", "FROM 뒤에 어느 표에서 꺼낼지 적어요. 4강에서 읽은 WHERE도 같은 모양으로 붙여요. 고치는 UPDATE와 지우는 DELETE는 다음에 배워요.", bi("fade", 5)))
+W("s-select", o, "SELECT로 표를 꺼내 봐요. 왼쪽 SELECT * FROM orders;의 별표는 모든 열이라는 뜻이에요. FROM 뒤에 어느 표에서 꺼낼지 적어요. 넣은 두 행이 표 모양으로 나와요. 아래 줄은 행이 몇 개인지와 걸린 시간이에요. 오른쪽처럼 별표 대신 menu, qty처럼 열 이름을 쉼표로 적으면 그 열만 꺼내요. 4강에서 읽은 WHERE도 FROM 뒤에 붙이면 그대로 돼요. 행을 고치는 UPDATE와 지우는 DELETE는 다음에 배워요." + REAL)
 
 o = frame("s-drop", EB3, "DROP으로 표와 데이터베이스를 지워요", C3)
 qd = session("q-drop")
@@ -1001,7 +1000,7 @@ for k, (h, pr, c, bg, od) in enumerate(lay):
 o.append(pill(RX + RW - 104, 236 + 150 + 22, "exit", GRAY, order=4, size=22))
 o.append(pill(RX + RW - 104, 236 + 380 + 22, "exit", GRAY, order=4, size=22))
 o.append(caption("컨테이너 안의 파일도 같이 볼 때 써요. 나올 때는 exit를 두 번 쳐요.", t.y + t.h + 36, 5, size=28, width=1000))
-W("u-bash", o, "접속하는 방법이 하나 더 있어요. 30에서 배운 docker exec -it db bash로 컨테이너 안에 먼저 들어가요. 표시가 bash-5.1#로 바뀌어요. 그 안에서 mysql -u root -p cafe를 치면 앞에서처럼 mysql>이 나와요. 오른쪽 그림처럼 상자 안에 상자로 들어간 거예요. 그래서 나올 때도 두 번이에요. mysql에서 exit를 치면 bash로, bash에서 exit를 한 번 더 치면 내 터미널로 돌아와요. 컨테이너 안의 파일이나 로그를 같이 살펴볼 때 이 방법을 써요." + REAL)
+W("u-bash", o, "접속하는 방법이 하나 더 있어요. 2강에서 배운 docker exec -it db bash로 컨테이너 안에 먼저 들어가요. 표시가 bash-5.1#로 바뀌어요. 그 안에서 mysql -u root -p cafe를 치면 앞에서처럼 mysql>이 나와요. 오른쪽 그림처럼 상자 안에 상자로 들어간 거예요. 그래서 나올 때도 두 번이에요. mysql에서 exit를 치면 bash로, bash에서 exit를 한 번 더 치면 내 터미널로 돌아와요. 컨테이너 안의 파일이나 로그를 같이 살펴볼 때 이 방법을 써요." + REAL)
 
 o = frame("u-one", EBU, "-e로 SQL 한 문장만 실행하고 바로 나와요", CU)
 one = RA("u-one")
@@ -1012,7 +1011,7 @@ t.band(3, order=2, color="rgba(240,122,114,.18)")
 o.append(t.html())
 o.append(underline(1, round(t.sx(0, '-e "SHOW')), round(t.end(0)), round(t.top(0) + t.lp - 4), MAG))
 o += tag(t, 2, "결과만 받고 끝나요", MAG, 1, at=t.x + 260)
-o.append(p(f"position:absolute;left:96px;top:{t.y + t.h + 24}px;width:1160px;font-size:26px;line-height:1.6;color:{SUB}", "결과를 받기만 하니 키보드로 칠 일이 없어서 -it를 빼요. 31의 docker exec 이름 명령과 같아요.", bi("fade", 1)))
+o.append(p(f"position:absolute;left:96px;top:{t.y + t.h + 24}px;width:1160px;font-size:26px;line-height:1.6;color:{SUB}", "결과를 받기만 하니 키보드로 칠 일이 없어서 -it를 빼요. 3강의 docker exec 이름 명령과 같아요.", bi("fade", 1)))
 t2 = Term([("$", P_HOME, C("u-inline"), {"-pcafe1234": f'style="color:{RED}"'}), ("e", RA("u-inline")[0]), ("d", "…"), ("m", "mysql>", "exit"), ("o", "Bye")], 96, t.y + t.h + 96, size=22, w=1160, lh=1.5, tid="t-inline", attrs=bi("rise", 2))
 t2.band(1, order=3, color="rgba(240,122,114,.18)")
 o.append(t2.html())
@@ -1027,7 +1026,7 @@ o.append(p(f"position:absolute;left:{RX}px;top:214px;font-size:28px;font-weight:
 o.append(f'<div{STAGGER(4)} style="position:absolute;left:{RX}px;top:276px;width:{RW}px;display:flex;flex-direction:column;gap:20px">'
          + "".join(f'<div style="box-sizing:border-box;padding:20px 24px;background:{CARD};border:2px solid {LINE};border-left:8px solid {c};border-radius:14px"><div style="font-family:{MONO};font-size:19px;font-weight:700;color:{INK};white-space:nowrap">{e(k)}</div><div style="margin-top:8px;font-size:23px;line-height:1.5;color:{SUB}">{e(v)}</div></div>' for k, v, c in ways)
          + '</div>')
-W("u-one", o, "SQL 한 문장만 확인하고 싶을 때는 들어가지 않고 바로 실행해요. mysql 뒤에 -e와 따옴표로 감싼 SQL을 적으면, 그 문장만 실행하고 결과를 찍고 끝나요. 결과는 표 테두리 없이 줄만 나와요. 받기만 하니 키보드로 칠 일이 없어서 -it를 뺐어요. 31에서 배운 docker exec 이름 명령과 같은 모양이에요. 이번에는 -p 바로 뒤에 비밀번호를 붙여 썼어요. 그러면 비밀번호를 묻지 않아요. 띄어 쓰면 비밀번호가 아니라 데이터베이스 이름으로 읽혀요. 아래처럼 -it로 들어갈 때도 똑같아요. 비밀번호가 명령 기록에 남아서 Warning이 나와요. 그래서 연습할 때만 쓰고, 평소에는 -p만 적고 물어볼 때 쳐요. 오른쪽은 지금까지 본 세 가지 접속 방법이에요." + REAL)
+W("u-one", o, "SQL 한 문장만 확인하고 싶을 때는 들어가지 않고 바로 실행해요. mysql 뒤에 -e와 따옴표로 감싼 SQL을 적으면, 그 문장만 실행하고 결과를 찍고 끝나요. 결과는 표 테두리 없이 줄만 나와요. 받기만 하니 키보드로 칠 일이 없어서 -it를 뺐어요. 3강에서 배운 docker exec 이름 명령과 같은 모양이에요. 이번에는 -p 바로 뒤에 비밀번호를 붙여 썼어요. 그러면 비밀번호를 묻지 않아요. 띄어 쓰면 비밀번호가 아니라 데이터베이스 이름으로 읽혀요. 아래처럼 -it로 들어갈 때도 똑같아요. 비밀번호가 명령 기록에 남아서 Warning이 나와요. 그래서 연습할 때만 쓰고, 평소에는 -p만 적고 물어볼 때 쳐요. 오른쪽은 지금까지 본 세 가지 접속 방법이에요." + REAL)
 
 # =====================================================================
 # part 4: volume and compose
@@ -1064,7 +1063,7 @@ for k, (head, col) in enumerate([("볼륨 없이", RED), ("볼륨을 붙이면",
                  + p(f"font-family:{MONO};font-size:24px;font-weight:700;color:{VO}", "/var/lib/mysql") + p(f"margin-top:14px;font-size:24px;line-height:1.5;color:{INK}", "cafe 데이터베이스<br>orders 표와 주문") + '</div>')
         o.append(f'<div{bi("fade", 2)} style="position:absolute;left:{x}px;top:280px;width:420px;height:340px;border-radius:20px;background:rgba(246,245,241,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px">'
                  + p(f"font-family:{MONO};font-size:34px;font-weight:700;color:{RED}", "docker rm db") + p(f"font-size:26px;color:{SUB}", "폴더째 같이 지워져요") + '</div>')
-        o.append(p(f"position:absolute;left:{x}px;top:660px;width:820px;font-size:28px;line-height:1.6;color:{INK}", "30에서 본 것처럼, 컨테이너 안에서 만든 파일은 컨테이너를 지울 때 같이 지워져요.", bi("fade", 2)))
+        o.append(p(f"position:absolute;left:{x}px;top:660px;width:820px;font-size:28px;line-height:1.6;color:{INK}", "2강에서 본 것처럼, 컨테이너 안에서 만든 파일은 컨테이너를 지울 때 같이 지워져요.", bi("fade", 2)))
     else:
         o.append(f'<div{bi("rise", od)} style="position:absolute;left:{x + 26}px;top:370px;width:368px;height:220px;box-sizing:border-box;border:3px dashed {VO};border-radius:14px;padding:20px 22px">'
                  + p(f"font-family:{MONO};font-size:24px;font-weight:700;color:{VO}", "/var/lib/mysql") + p(f"margin-top:14px;font-size:24px;line-height:1.5;color:{SUB}", "밖의 보관함과<br>연결된 자리") + '</div>')
@@ -1075,7 +1074,7 @@ for k, (head, col) in enumerate([("볼륨 없이", RED), ("볼륨을 붙이면",
         o.append(p(f"position:absolute;left:{x}px;top:660px;width:828px;font-size:28px;line-height:1.6;color:{INK}", "새 컨테이너에 같은 볼륨을 붙이면 예전 표를 그대로 읽어요.", bi("fade", 4)))
 o.append(f'<div style="position:absolute;left:96px;top:800px;width:1728px;height:1px;background:{LINE}"></div>')
 o.append(p(f"position:absolute;left:96px;top:830px;width:1728px;font-size:27px;line-height:1.6;color:{SUB}", "mysql 이미지는 -v를 안 붙여도 이름 없는 볼륨을 스스로 만들어요. 다만 새 컨테이너는 새 이름 없는 볼륨을 받아서 예전 표를 못 찾아요. docker volume ls에 긴 이름이 쌓이는 게 이 볼륨이에요.", bi("fade", 5)))
-W("v-why", o, "표는 컨테이너 안 /var/lib/mysql 폴더에 저장돼요. MySQL은 데이터베이스와 표를 이 폴더에 파일로 남겨요. 볼륨이 없으면 이 폴더가 컨테이너 안에만 있어서, docker rm으로 컨테이너를 지울 때 폴더째 같이 지워져요. 30에서 nginx 안에서 고친 파일이 사라진 것과 같은 이유예요. 오른쪽처럼 30에서 배운 이름 있는 볼륨 cafe-data를 /var/lib/mysql 자리에 붙이면, 표는 붕어빵 밖 보관함인 볼륨에 저장돼요. 컨테이너를 지워도 볼륨은 남고, 새 컨테이너에 같은 볼륨을 붙이면 예전 표를 그대로 읽어요. 사실 mysql 이미지는 -v를 안 붙여도 이름 없는 볼륨을 만들어요. 하지만 새 컨테이너는 새 볼륨을 받아서 예전 것을 못 찾아요. 그래서 꼭 이름을 붙여요.")
+W("v-why", o, "표는 컨테이너 안 /var/lib/mysql 폴더에 저장돼요. MySQL은 데이터베이스와 표를 이 폴더에 파일로 남겨요. 볼륨이 없으면 이 폴더가 컨테이너 안에만 있어서, docker rm으로 컨테이너를 지울 때 폴더째 같이 지워져요. 2강에서 nginx 안에서 고친 파일이 사라진 것과 같은 이유예요. 오른쪽처럼 2강에서 배운 이름 있는 볼륨 cafe-data를 /var/lib/mysql 자리에 붙이면, 표는 붕어빵 밖 보관함인 볼륨에 저장돼요. 컨테이너를 지워도 볼륨은 남고, 새 컨테이너에 같은 볼륨을 붙이면 예전 표를 그대로 읽어요. 사실 mysql 이미지는 -v를 안 붙여도 이름 없는 볼륨을 만들어요. 하지만 새 컨테이너는 새 볼륨을 받아서 예전 것을 못 찾아요. 그래서 꼭 이름을 붙여요.")
 
 o = frame("v-keep", EB4, "-v cafe-data:/var/lib/mysql을 붙이면 지웠다 켜도 남아요", C4)
 o += parts(96, 214, [("docker run … -p 3306:3306", GRAY, None, None), ("-v cafe-data:/var/lib/mysql", VO, "이름 있는 볼륨을 MySQL 데이터 폴더에", "vk-v"), ("mysql:8.4", GRAY, None, None)], size=40, order=None, lw=620)
@@ -1116,8 +1115,8 @@ for k, (f_, c_, li) in enumerate(flags):
     o.append(link(k + 1, 96 + tw(f_, 28) + 16, y, 890, y, c_, 3))
 o.append(lband(5, g, 11, 2, VO))
 o.append(p(f"position:absolute;left:96px;top:{gtop(g, 11):.0f}px;width:760px;font-size:28px;font-weight:700;line-height:1.5;color:{VO}", "맨 아래 volumes:는 이 파일에서 쓸<br>이름 있는 볼륨을 적는 칸이에요.", bi("fade", 5)))
-o.append(p(f"position:absolute;left:96px;top:{gtop(g, 1):.0f}px;width:760px;font-size:28px;line-height:1.6;color:{SUB}", "30에서 쓴 ports, volumes에 <b style=\"color:" + MAG + "\">environment</b>가 하나 더 생겼어요. -e 자리예요.", bi("fade", 1)))
-W("c-yaml", o, "길어진 docker run을 compose.yaml에 옮겨 적어요. 30에서 배운 compose 그대로예요. 새 폴더 ~/cafe-db를 만들고 그 안에 compose.yaml을 둬요. 서비스 이름은 db, 이미지는 mysql:8.4예요. -e 두 개는 environment 아래에 이름: 값 모양으로 적어요. -p는 ports, -v는 volumes 자리예요. 30과 다른 점은 맨 아래 volumes: 칸이에요. 이름 있는 볼륨을 compose에서 쓰려면 이 칸에 이름을 한 번 적어 둬야 해요. 들여쓰기는 30처럼 2칸씩이에요.")
+o.append(p(f"position:absolute;left:96px;top:{gtop(g, 1):.0f}px;width:760px;font-size:28px;line-height:1.6;color:{SUB}", "2강에서 쓴 ports, volumes에 <b style=\"color:" + MAG + "\">environment</b>가 하나 더 생겼어요. -e 자리예요.", bi("fade", 1)))
+W("c-yaml", o, "길어진 docker run을 compose.yaml에 옮겨 적어요. 2강에서 배운 compose 그대로예요. 새 폴더 ~/cafe-db를 만들고 그 안에 compose.yaml을 둬요. 서비스 이름은 db, 이미지는 mysql:8.4예요. -e 두 개는 environment 아래에 이름: 값 모양으로 적어요. -p는 ports, -v는 volumes 자리예요. 2강과 다른 점은 맨 아래 volumes: 칸이에요. 이름 있는 볼륨을 compose에서 쓰려면 이 칸에 이름을 한 번 적어 둬야 해요. 들여쓰기는 2강처럼 2칸씩이에요.")
 
 o = frame("c-up", EB4, "docker compose up -d로 켜고, 서비스 이름 db로 들어가요", C4)
 cu = RA("c-up")
@@ -1130,10 +1129,10 @@ o.append(t.html())
 o += tag(t, vi, "폴더 이름이 앞에 붙은 볼륨", VO, 1, gap=36)
 ei = [i for i, r in enumerate(t.rows) if "compose exec" in r[1]][0]
 o += tag(t, ei, "컨테이너 이름 대신 서비스 이름", GR, 2, gap=36)
-o.append(caption("<span style=\"font-family:" + MONO + "\">docker compose exec 서비스 명령</span>은 31의 docker exec와 같은 일을 해요.", t.y + t.h + 44, 3, size=30))
-W("c-up", o, "docker compose up -d로 켜고, 서비스 이름 db로 들어가요. ~/cafe-db 폴더에서 up -d를 치면 네트워크, 볼륨, 컨테이너가 차례로 만들어져요. 볼륨 이름이 cafe-db_cafe-data예요. compose는 폴더 이름을 앞에 붙여서 다른 폴더의 볼륨과 겹치지 않게 해요. docker compose ps로 보면 컨테이너 이름은 cafe-db-db-1이에요. 이 긴 이름을 칠 필요 없이 docker compose exec 뒤에 서비스 이름 db를 적으면 돼요. 31에서 docker exec cafe-web-1로 친 것과 같은 일을 더 짧게 하는 거예요. 처음 켤 때는 앞에서처럼 10초쯤 기다렸다가 들어가요." + REAL)
+o.append(caption("<span style=\"font-family:" + MONO + "\">docker compose exec 서비스 명령</span>은 3강의 docker exec와 같은 일을 해요.", t.y + t.h + 44, 3, size=30))
+W("c-up", o, "docker compose up -d로 켜고, 서비스 이름 db로 들어가요. ~/cafe-db 폴더에서 up -d를 치면 네트워크, 볼륨, 컨테이너가 차례로 만들어져요. 볼륨 이름이 cafe-db_cafe-data예요. compose는 폴더 이름을 앞에 붙여서 다른 폴더의 볼륨과 겹치지 않게 해요. docker compose ps로 보면 컨테이너 이름은 cafe-db-db-1이에요. 이 긴 이름을 칠 필요 없이 docker compose exec 뒤에 서비스 이름 db를 적으면 돼요. 3강에서 docker exec cafe-web-1로 친 것과 같은 일을 더 짧게 하는 거예요. 처음 켤 때는 앞에서처럼 10초쯤 기다렸다가 들어가요." + REAL)
 
-o = frame("cmp", EB4, "30, 31에서 쓴 컨테이너와 무엇이 같고 다를까요", C4)
+o = frame("cmp", EB4, "2강, 3강에서 쓴 컨테이너와 무엇이 같고 다를까요", C4)
 hd = ["", "30, 31 · nginx", "33 · MySQL"]
 rws = [("설정 건네기", "설정 파일을 -v ./conf로", "-e 환경 변수로"),
        ("볼륨에 담는 것", "./site의 html 파일 (내가 고쳐요)", "/var/lib/mysql 표 파일 (MySQL만 고쳐요)"),
@@ -1153,7 +1152,7 @@ for i, r in enumerate(rws):
         o.append(p(f"position:absolute;left:{xs[j]}px;top:{y + 38}px;width:{ws[j]}px;{'font-family:' + MONO + ';font-size:25px;' if mono else 'font-size:27px;'}font-weight:{700 if j != 1 else 400};color:{INK if j != 1 else SUB};white-space:nowrap", e(v), a))
 o.append(f'<div style="position:absolute;left:96px;top:{290 + 5 * 126}px;width:1728px;height:1px;background:{LINE}"></div>')
 o.append(caption("run, ps, logs, stop, rm, exec, compose는 그대로예요. 이미지에 따라 옵션만 달라져요.", 950, 2, size=30))
-W("cmp", o, "30, 31에서 쓴 nginx 컨테이너와 비교해 봐요. nginx는 설정 파일을 -v로 연결해서 건넸고, MySQL은 -e 환경 변수로 건네요. 볼륨에 담는 것도 달라요. nginx의 site 폴더는 내가 VS Code로 고치는 파일이었지만, /var/lib/mysql의 표 파일은 MySQL만 고쳐요. 그래서 내 폴더 대신 이름 있는 볼륨을 붙이고 손대지 않아요. 들어갈 때는 bash 대신 mysql을 열고, 켜졌는지는 curl 대신 logs와 SHOW DATABASES로 봐요. 포트는 80 대신 3306이에요. run, ps, logs, stop, rm, exec, compose는 다 그대로예요. 이미지가 달라지면 옵션만 달라져요.")
+W("cmp", o, "2강, 3강에서 쓴 nginx 컨테이너와 비교해 봐요. nginx는 설정 파일을 -v로 연결해서 건넸고, MySQL은 -e 환경 변수로 건네요. 볼륨에 담는 것도 달라요. nginx의 site 폴더는 내가 VS Code로 고치는 파일이었지만, /var/lib/mysql의 표 파일은 MySQL만 고쳐요. 그래서 내 폴더 대신 이름 있는 볼륨을 붙이고 손대지 않아요. 들어갈 때는 bash 대신 mysql을 열고, 켜졌는지는 curl 대신 logs와 SHOW DATABASES로 봐요. 포트는 80 대신 3306이에요. run, ps, logs, stop, rm, exec, compose는 다 그대로예요. 이미지가 달라지면 옵션만 달라져요.")
 
 # =====================================================================
 # part 4: errors
@@ -1171,7 +1170,7 @@ t2 = None
 o.append(pen_box(2, round(t.tx - 8), round(t.top(mi - 1) - 2), round(t.sw("    You need to specify one of the following as an environment variable:") + 28), round(t.lp * 2 + 4), RED))
 yb = t.y + t.h + 44
 o.append(p(f"position:absolute;left:96px;top:{yb}px;width:1728px;font-size:30px;font-weight:700;line-height:1.5;color:{INK}", "<span style=\"font-family:" + MONO + "\">docker rm db</span>로 꺼진 컨테이너를 지우고, -e MYSQL_ROOT_PASSWORD를 붙여 다시 켜요.", bi("fade", 3)))
-W("x-nopw", o, "비밀번호 -e를 빠뜨리면 켜지자마자 꺼져요. docker run은 컨테이너 ID를 찍고 끝나서 잘 켜진 것처럼 보여요. 그런데 docker ps -a로 보면 STATUS가 Exited (1)이에요. 몇 초 만에 꺼진 거예요. docker logs db로 이유를 보면, 데이터베이스를 처음 만드는데 비밀번호 옵션이 없다고 나와요. 아래 세 이름 중 하나를 환경 변수로 달라는 뜻이에요. 우리는 MYSQL_ROOT_PASSWORD를 써요. 꺼진 컨테이너도 이름 db를 차지하고 있어서, 29에서 배운 대로 docker rm db로 먼저 지우고 다시 켜요." + REAL, ("p5", "자주 나는 오류"))
+W("x-nopw", o, "비밀번호 -e를 빠뜨리면 켜지자마자 꺼져요. docker run은 컨테이너 ID를 찍고 끝나서 잘 켜진 것처럼 보여요. 그런데 docker ps -a로 보면 STATUS가 Exited (1)이에요. 몇 초 만에 꺼진 거예요. docker logs db로 이유를 보면, 데이터베이스를 처음 만드는데 비밀번호 옵션이 없다고 나와요. 아래 세 이름 중 하나를 환경 변수로 달라는 뜻이에요. 우리는 MYSQL_ROOT_PASSWORD를 써요. 꺼진 컨테이너도 이름 db를 차지하고 있어서, 1강에서 배운 대로 docker rm db로 먼저 지우고 다시 켜요." + REAL, ("p5", "자주 나는 오류"))
 
 o = frame("x-early", EB5, "켜지자마자 들어가면 아직 준비 중이라 접속이 안 돼요", C5)
 eo = RA("early", wrap=True)
@@ -1221,7 +1220,7 @@ for mx, dy, lab_, c_ in [(m1, 84, "내 컴퓨터 쪽만 바꿔요", GR), (m2, 34
     o.append(f'<div{bi("fade", 3)} style="position:absolute;left:{mx - 1:.0f}px;top:{py_ + 72}px;width:2px;height:{dy}px;background:{c_}"></div>')
     o.append(p(f"position:absolute;left:{mx - 14:.0f}px;top:{py_ + 72 + dy + 8}px;font-size:24px;font-weight:700;line-height:1.35;color:{c_};white-space:nowrap", lab_, bi("pop", 3)))
 o.append(p(f"position:absolute;left:1000px;top:{yb + 120}px;width:824px;font-size:28px;line-height:1.6;color:{SUB}", "먼저 docker ps로 3306번을 쓰는 컨테이너가 있는지 보고, 안 쓰는 것이면 꺼요.", bi("fade", 3)))
-W("x-port", o, "29에서 본 포트 겹침이 3306번에서도 나요. 앞의 db가 3306번을 쓰는 중에 db2를 같은 포트로 켜려고 하니 port is already allocated가 나왔어요. 이미 MySQL을 컴퓨터에 직접 설치해 둔 사람도 같은 오류를 만나요. 설치한 MySQL이 3306번을 쓰고 있어서예요. 먼저 docker ps로 3306번을 쓰는 컨테이너가 있는지 보고 안 쓰는 것이면 꺼요. 둘 다 써야 하면 -p 3307:3306처럼 앞쪽, 내 컴퓨터 쪽 번호만 바꿔요. 컨테이너 안의 MySQL은 그대로 3306에서 기다려요. 긴 오류 줄은 화면 폭에 맞춰 줄만 바꿨어요." + REAL)
+W("x-port", o, "1강에서 본 포트 겹침이 3306번에서도 나요. 앞의 db가 3306번을 쓰는 중에 db2를 같은 포트로 켜려고 하니 port is already allocated가 나왔어요. 이미 MySQL을 컴퓨터에 직접 설치해 둔 사람도 같은 오류를 만나요. 설치한 MySQL이 3306번을 쓰고 있어서예요. 먼저 docker ps로 3306번을 쓰는 컨테이너가 있는지 보고 안 쓰는 것이면 꺼요. 둘 다 써야 하면 -p 3307:3306처럼 앞쪽, 내 컴퓨터 쪽 번호만 바꿔요. 컨테이너 안의 MySQL은 그대로 3306에서 기다려요. 긴 오류 줄은 화면 폭에 맞춰 줄만 바꿨어요." + REAL)
 
 o = frame("x-sql", EB5, "SQL을 칠 때 자주 하는 실수 두 가지예요", C5)
 sm = sess_rows("semi")
@@ -1236,7 +1235,7 @@ ty = sess_rows("typo")
 tb = Term(ty[:1] + [("e", l) for l in rewrap([r[1] for r in ty[1:] if r[0] == "e"], 52)], 980, 290, size=26, w=844, lh=1.6, tid="t-typo", attrs=bi("rise", 2))
 o.append(p(f"position:absolute;left:980px;top:226px;font-size:30px;font-weight:700;color:{RED}", "2  표 이름을 잘못 썼어요", bi("rise", 2)))
 o.append(tb.html())
-W("x-sql", o, "SQL을 직접 칠 때 자주 하는 실수 두 가지예요. 첫째, 32에서 읽은 것처럼 끝의 세미콜론을 빠뜨리면 Enter를 쳐도 실행되지 않고 화살표 표시가 나와요. 아직 문장이 안 끝났으니 더 치라는 뜻이에요. 세미콜론만 치고 Enter를 누르면 실행돼요. 둘째, 표 이름 orders를 order로 잘못 쓰면 ERROR 1064가 나와요. order는 SQL에서 정렬할 때 쓰는 낱말이라 문법이 틀렸다고 해요. near 뒤에 적힌 곳 근처를 보면 돼요. 32에서 본 같은 id 넣기, 수량에 글자 넣기도 이렇게 ERROR 번호와 이유가 나와요." + REAL)
+W("x-sql", o, "SQL을 직접 칠 때 자주 하는 실수 두 가지예요. 첫째, 4강에서 읽은 것처럼 끝의 세미콜론을 빠뜨리면 Enter를 쳐도 실행되지 않고 화살표 표시가 나와요. 아직 문장이 안 끝났으니 더 치라는 뜻이에요. 세미콜론만 치고 Enter를 누르면 실행돼요. 둘째, 표 이름 orders를 order로 잘못 쓰면 ERROR 1064가 나와요. order는 SQL에서 정렬할 때 쓰는 낱말이라 문법이 틀렸다고 해요. near 뒤에 적힌 곳 근처를 보면 돼요. 4강에서 본 같은 id 넣기, 수량에 글자 넣기도 이렇게 ERROR 번호와 이유가 나와요." + REAL)
 
 o = frame("x-trap", EB5, "볼륨이 남아 있으면 바꾼 비밀번호가 적용되지 않아요", C5)
 rows = [("$", P_HOME, C("trap-run"), {"new5678": f'style="color:{OR}"'}), short_id("trap-run"), ("$", P_HOME, "docker exec -it db mysql -u root -p"), ("o", "Enter password:")] + [("e", l) for l in RA("trap", wrap=True) if l.startswith("ERROR")]
@@ -1342,8 +1341,8 @@ for i, (t_, c, rows) in enumerate(groups):
         o.append(p(f"position:absolute;left:{x}px;top:{y}px;width:560px;font-family:{MONO};font-size:{fs}px;font-weight:700;color:{INK};white-space:nowrap", e(k)))
         o.append(p(f"position:absolute;left:{x}px;top:{y + 42}px;width:540px;font-size:23px;color:{SUB}", e(d_)))
 o.append(caption("데이터베이스는 이미지 하나, 환경 변수 몇 개, 볼륨 하나로 켜고 지켜요.", 820, None, size=32))
-o.append(caption("34에서는 같은 순서로 PostgreSQL을 켜고 둘을 비교해요.", 880, None, size=28, color=SUB))
-W("cheatsheet", o, "오늘 쓴 것을 세 묶음으로 모았어요. MySQL 컨테이너는 -e로 비밀번호와 데이터베이스 이름을 건네서 켜고, logs에서 port: 3306을 확인한 뒤 exec로 들어가요. SQL은 CREATE DATABASE와 USE로 데이터베이스를 만들고 들어갔어요. CREATE TABLE로 표를 만들고 SHOW TABLES와 DESCRIBE로 확인했어요. INSERT로 넣고 SELECT로 꺼내고, DROP으로 지웠어요. 앱에는 MYSQL_USER로 만든 계정을 줘요. 데이터를 남기려면 /var/lib/mysql에 이름 있는 볼륨을 붙이고, compose.yaml에 적어 두면 껐다 켜도 이어져요. 34에서는 같은 순서로 PostgreSQL을 켜 봐요.")
+o.append(caption("6강에서는 같은 순서로 PostgreSQL을 켜고 둘을 비교해요.", 880, None, size=28, color=SUB))
+W("cheatsheet", o, "오늘 쓴 것을 세 묶음으로 모았어요. MySQL 컨테이너는 -e로 비밀번호와 데이터베이스 이름을 건네서 켜고, logs에서 port: 3306을 확인한 뒤 exec로 들어가요. SQL은 CREATE DATABASE와 USE로 데이터베이스를 만들고 들어갔어요. CREATE TABLE로 표를 만들고 SHOW TABLES와 DESCRIBE로 확인했어요. INSERT로 넣고 SELECT로 꺼내고, DROP으로 지웠어요. 앱에는 MYSQL_USER로 만든 계정을 줘요. 데이터를 남기려면 /var/lib/mysql에 이름 있는 볼륨을 붙이고, compose.yaml에 적어 두면 껐다 켜도 이어져요. 6강에서는 같은 순서로 PostgreSQL을 켜 봐요.")
 
 # =====================================================================
 # toc
@@ -1369,7 +1368,7 @@ o = [x for x in o if 'id="eyebrow"' not in x]
 with open(os.path.join(OUT, "toc.html"), "w") as f:
     f.write("\n".join(o) + f"\n<aside>{e('여섯 파트로 나눴어요. 1파트에서 MySQL을 컨테이너로 켜고 들어가요. 2파트에서 데이터베이스와 표를 직접 만들고, 넣고, 꺼내고, 지워요. 3파트에서 root와 앱 계정, 여러 접속 방법을 봐요. 4파트에서 컨테이너를 지우면 표가 날아가는 걸 보고 볼륨으로 지켜요. 5파트는 자주 나는 오류, 6파트에서 앞의 것을 섞은 예제 두 개를 풀어요.')}</aside>\n</section>\n")
 
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-12T00:00:00Z"}, "lists": "css", "title": "Docker 3 (MySQL 컨테이너)", "order": ORDER,
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-12T00:00:00Z"}, "lists": "css", "title": "MySQL 컨테이너 실행하기", "order": ORDER,
         "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},

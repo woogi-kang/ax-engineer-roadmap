@@ -1,12 +1,12 @@
-# 89 · React 10: 부모 함수를 자식에서 부르기
+# React 10강 · 함수를 props로 전달하기
 
-> 88에서는 카드마다 `useState`로 잔 수를 따로 셌어요. 그런데 `Header`에 "장바구니 3잔"처럼 모두 합친 숫자를 띄우려니 아는 컴포넌트가 하나도 없어요. 이번에는 장바구니 state를 부모인 `App`에 두고, `App`이 만든 함수를 props로 `MenuList`에 넘겨요. `MenuList`는 받은 함수를 그대로 카드에 건네요. 카드는 담기를 누르면 받은 함수를 불러 알리기만 해요. 끝에는 86의 props, 87의 `map`, 88의 `useState`를 모아 작은 카페 앱을 완성해요. 실습은 81에서 만든 `~/my-cafe`를 이어서 고쳐요.
+> 9강에서는 카드마다 `useState`로 잔 수를 따로 셌어요. 그런데 `Header`에 "장바구니 3잔"처럼 모두 합친 숫자를 띄우려니 아는 컴포넌트가 하나도 없어요. 이번에는 장바구니 state를 부모인 `App`에 두고, `App`이 만든 함수를 props로 `MenuList`에 넘겨요. `MenuList`는 받은 함수를 그대로 카드에 건네요. 카드는 담기를 누르면 받은 함수를 불러 알리기만 해요. 끝에는 7강의 props, 8강의 `map`, 9강의 `useState`를 모아 작은 카페 앱을 완성해요. 실습은 2강에서 만든 `~/my-cafe`를 이어서 고쳐요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/89-react-function-props/react-function-props-slides.html) · [PDF 받기](https://axroadmap.com/decks/89-react-function-props/react-function-props-slides.pdf) | [88 · React 9: useState와 useEffect](../88-react-state-effect) | [90 · React 11: filter로 메뉴 걸러 보여 주기](../90-react-filter) |
+| [브라우저로 열기](https://axroadmap.com/decks/89-react-function-props/react-function-props-slides.html) · [PDF 받기](https://axroadmap.com/decks/89-react-function-props/react-function-props-slides.pdf) | [React 9강 · useState와 useEffect](../88-react-state-effect) | [React 11강 · 목록 필터링 (filter)](../90-react-filter) |
 
 <!-- /curriculum:top -->
 
@@ -23,11 +23,11 @@
 
 ## 시작하기 전에
 
-- 81의 `~/my-cafe`(Vite, React, TypeScript)와 84의 Tailwind 설정을 그대로 써요. VS Code에서 `my-cafe` 폴더를 열고 터미널에서 `npm run dev`를 켜 둔 채 `http://localhost:5173`을 봐요.
-- 86의 props(`MenuCard`에 `name`, `price`, `soldOut` 넘기기), 87의 `src/data/menu.ts`와 `menus.map`, 88의 `useState`와 배열 state(`useState<string[]>([])`처럼 꺾쇠로 타입 적기)를 배운 것으로 써요.
-- 69의 콜백(함수를 괄호 없이 넘기기), 75의 `addEventListener`, 71의 `find` `reduce`, 70의 `filter`, 77의 펼치기 `...`를 이어서 생각해요.
+- 2강의 `~/my-cafe`(Vite, React, TypeScript)와 5강의 Tailwind 설정을 그대로 써요. VS Code에서 `my-cafe` 폴더를 열고 터미널에서 `npm run dev`를 켜 둔 채 `http://localhost:5173`을 봐요.
+- 7강의 props(`MenuCard`에 `name`, `price`, `soldOut` 넘기기), 8강의 `src/data/menu.ts`와 `menus.map`, 9강의 `useState`와 배열 state(`useState<string[]>([])`처럼 꺾쇠로 타입 적기)를 배운 것으로 써요.
+- 자바스크립트 4강의 콜백(함수를 괄호 없이 넘기기), 자바스크립트 9강의 `addEventListener`, 자바스크립트 6강의 `find` `reduce`, 자바스크립트 5강의 `filter`, 자바스크립트 11강의 펼치기 `...`를 이어서 생각해요.
 - 파일은 저장할 때 Prettier가 정리해요(큰따옴표와 세미콜론).
-- 서버에서 메뉴를 받아 오는 `fetch`는 아직 배우지 않았어요. 메뉴는 87처럼 `menu.ts` 파일에 적어 둔 배열을 써요.
+- 서버에서 메뉴를 받아 오는 `fetch`는 아직 배우지 않았어요. 메뉴는 8강처럼 `menu.ts` 파일에 적어 둔 배열을 써요.
 
 ## 구성
 
@@ -35,11 +35,11 @@
 | --- | --- | --- |
 | 들어가기 | 1~2 | 표지, 순서 |
 | 1 · 왜 부모가 갖나요 | 3~8 | 카드마다 따로 센 잔 수, `Header`에서 `qty`를 쓰면 나는 `Cannot find name 'qty'`, 값은 아래로 부탁은 위로 가는 큰 그림, App이 `count`와 `handleAdd`를 만들어 넘기기, `MenuList`가 받은 `onAdd`를 카드에 그대로 건네기, 카드가 `onClick={onAdd}`로 붙이기 |
-| 2 · 함수를 props로 넘기기 | 9~12 | `onAdd: () => void` 읽기, 69 75와 같은 이름만 넘기기, `handleAdd()`로 괄호를 붙이면 나는 `Too many re-renders`, `on~`과 `handle~` 이름 약속 |
+| 2 · 함수를 props로 넘기기 | 9~12 | `onAdd: () => void` 읽기, 자바스크립트 4강, 9강과 같은 이름만 넘기기, `handleAdd()`로 괄호를 붙이면 나는 `Too many re-renders`, `on~`과 `handle~` 이름 약속 |
 | 3 · 값을 들고 부르기 | 13~17 | 세 카드가 같은 줄을 찍는 Console, `() => onAdd(id)`, 그릴 때와 누를 때 비교표, 한 번 누르면 일어나는 다섯 단계, 장바구니 배열과 합계 |
-| 4 · state는 누가 갖나요 | 18~20 | 카드와 장바구니가 같이 보는 값, 어디에 둘지 묻는 두 질문과 88 비교(검색어는 `MenuList`에 그대로), 69 75 89 나란히 보기 |
+| 4 · state는 누가 갖나요 | 18~20 | 카드와 장바구니가 같이 보는 값, 어디에 둘지 묻는 두 질문과 9강 비교(검색어는 `MenuList`에 그대로), 자바스크립트 4강, 9강, 10강 나란히 보기 |
 | 5 · 오류와 함정 | 21~24 | 카드에서 `onClick={onAdd(id)}`, `MenuList`에서 빠뜨린 `onAdd`, `MenuCard`에 붙인 `onClick`, 타입의 빈 괄호 |
-| 6 · 실제 상황 | 25~27 | `Cart` 컴포넌트로 장바구니 목록 보여 주기, 빼기와 비우기, 86~89를 모은 작은 카페 앱 |
+| 6 · 실제 상황 | 25~27 | `Cart` 컴포넌트로 장바구니 목록 보여 주기, 빼기와 비우기, 7~10강을 모은 작은 카페 앱 |
 | 정리 | 28~30 | 막힐 때, 이럴 때 이렇게, 한 장 요약 |
 
 ## 핵심 개념
@@ -53,7 +53,7 @@ App            cart · handleAdd          (state와 바꾸는 함수는 부모�
  └─ Footer
 ```
 
-- 자식 안에서 만든 state는 그 컴포넌트 함수 안의 변수라서 부모가 못 봐요(69의 지역 변수와 같아요). 여러 컴포넌트가 같이 보는 값은 그 컴포넌트들을 모두 그리는 가장 가까운 부모에 둬요.
+- 자식 안에서 만든 state는 그 컴포넌트 함수 안의 변수라서 부모가 못 봐요(자바스크립트 4강의 지역 변수와 같아요). 여러 컴포넌트가 같이 보는 값은 그 컴포넌트들을 모두 그리는 가장 가까운 부모에 둬요.
 - 함수도 값이라서 props로 넘길 수 있어요. 넘길 때는 `onAdd={handleAdd}`처럼 괄호 없이 이름만 적어요. `handleAdd()`라고 적으면 그리는 순간 실행돼요.
 - 가운데 컴포넌트(`MenuList`)는 받은 함수를 `onAdd={onAdd}`로 그대로 아래에 넘겨요. 이 한 줄이 빠지면 카드는 함수를 못 받아요.
 - 받는 쪽 타입에는 함수 모양을 적어요. `() => void`는 넘기는 값도 돌려주는 값도 없는 함수, `(id: number) => void`는 숫자 하나를 받는 함수예요.
@@ -70,7 +70,7 @@ cd ~/my-cafe
 npm run dev
 ```
 
-브라우저에서 `http://localhost:5173`을 열어 두고, 파일을 저장할 때마다 화면이 바뀌는지 봐요. 88을 끝낸 `App.tsx`(`Header`, `MenuList`, `Footer`)에서 시작해요.
+브라우저에서 `http://localhost:5173`을 열어 두고, 파일을 저장할 때마다 화면이 바뀌는지 봐요. 9강을 끝낸 `App.tsx`(`Header`, `MenuList`, `Footer`)에서 시작해요.
 
 ### 2. 함수를 넘기고 부르기 (1~2파트)
 
@@ -139,7 +139,7 @@ const total = cart.reduce((sum, m) => sum + m.price, 0);
 
 ### 4. 작은 카페 앱 완성 (6파트)
 
-`src/components`에 `SearchBox.tsx`, `Cart.tsx`를 만들고, `MenuList`의 검색 칸을 `SearchBox`로 바꿔요. `menu.ts`(87), `Footer.tsx`(85), `Header.tsx`(2번)는 그대로 쓰고, `MenuCard.tsx`는 3번에서 고친 모양이에요. 아래는 실제로 실행한 코드예요.
+`src/components`에 `SearchBox.tsx`, `Cart.tsx`를 만들고, `MenuList`의 검색 칸을 `SearchBox`로 바꿔요. `menu.ts`(8강), `Footer.tsx`(6강), `Header.tsx`(2번)는 그대로 쓰고, `MenuCard.tsx`는 3번에서 고친 모양이에요. 아래는 실제로 실행한 코드예요.
 
 `src/components/SearchBox.tsx`
 
@@ -363,7 +363,7 @@ react-function-props-slides.pdf    슬라이드 PDF
 - 화면 캡처, Console, VS Code 빨간 밑줄 메시지는 모두 `demo.js`가 실제로 실행한 값이에요. Node.js v26.14.0, Vite 8.4.1, React 19.3.1, TypeScript 7.0.2, Tailwind CSS 4.3.5, Prettier 3.8.1, Chromium 158을 썼어요.
 - 프로젝트는 `/Users/haneul/my-cafe`에 두고 실행했어요. VS Code 창 모양은 그림으로 그렸어요.
 - `onClick={onAdd(id)}` 장의 Console 줄 수는 페이지를 연 뒤 2초 남짓 동안 찍힌 수라서 실행할 때마다 달라요.
-- 이 덱은 86 `MenuCard`(name, price, soldOut), 87 `menu.ts`, 88의 끝 코드(`Header`, `MenuList`에 검색어 state, `Footer`, 카드 안 `qty` state)를 그대로 이어 써요. 88의 끝 코드가 바뀌면 `tools/pages.py`의 카드와 MenuList를 같이 고쳐요.
+- 이 덱은 7강 `MenuCard`(name, price, soldOut), 8강 `menu.ts`, 9강의 끝 코드(`Header`, `MenuList`에 검색어 state, `Footer`, 카드 안 `qty` state)를 그대로 이어 써요. 9강의 끝 코드가 바뀌면 `tools/pages.py`의 카드와 MenuList를 같이 고쳐요.
 
 ```bash
 python3 tools/pages.py
@@ -380,6 +380,6 @@ node ../tools/export.js slides react-function-props-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 88 · React 9: useState와 useEffect](../88-react-state-effect) · [커리큘럼](../README.md) · [다음: 90 · React 11: filter로 메뉴 걸러 보여 주기 →](../90-react-filter)
+[← 이전: React 9강 · useState와 useEffect](../88-react-state-effect) · [커리큘럼](../README.md) · [다음: React 11강 · 목록 필터링 (filter) →](../90-react-filter)
 
 <!-- /curriculum:nav -->

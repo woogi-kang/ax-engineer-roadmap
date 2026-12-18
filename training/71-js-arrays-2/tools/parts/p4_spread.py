@@ -29,8 +29,8 @@ o.append(p(f"position:absolute;left:{XM}px;top:{Y2 - 54}px;font-family:{MONO};fo
 for k, (nm, src, col) in enumerate([("아메리카노", "h0", IDX), ("라떼", "h1", IDX)]):
     o.append(one(XM + k * W_, Y2, W_, 76, nm, col, 4, "fly", 22, src))
 o.append(one(XM + 2 * W_, Y2, W_, 76, "모카", GR, 4, "fade", 22, bg="#E3F3E9"))
-o.append(pybox(con.left, con.top + con.h + 30, 1824 - con.left, ["all = hot + cold   # 13"], "파이썬은 + 로 이었어요", 26, None, rise(5)))
-W("spread1", o, "배열 앞에 점 세 개를 붙이면 배열의 칸을 하나씩 펼쳐서 넣어요. 이름은 펼치기 문법이라고 불러요. 대괄호 안에서 hot과 cold를 펼치면 네 칸짜리 새 배열 all이 만들어져요. 파이썬 13에서 두 리스트를 + 로 이었던 일이에요. 펼친 칸 뒤에 다른 값을 적으면 이어서 넣을 수도 있어요. 4번 줄은 hot의 두 칸 뒤에 모카를 붙여 more를 만들었어요. 원래 배열 hot과 cold는 그대로예요." + REAL + PRET, ("p4", "펼치기와 구조 분해"))
+o.append(pybox(con.left, con.top + con.h + 30, 1824 - con.left, ["all = hot + cold   # 파이썬 프로그래밍 2강"], "파이썬은 + 로 이었어요", 26, None, rise(5)))
+W("spread1", o, "배열 앞에 점 세 개를 붙이면 배열의 칸을 하나씩 펼쳐서 넣어요. 이름은 펼치기 문법이라고 불러요. 대괄호 안에서 hot과 cold를 펼치면 네 칸짜리 새 배열 all이 만들어져요. 파이썬 프로그래밍 2강에서 두 리스트를 + 로 이었던 일이에요. 펼친 칸 뒤에 다른 값을 적으면 이어서 넣을 수도 있어요. 4번 줄은 hot의 두 칸 뒤에 모카를 붙여 more를 만들었어요. 원래 배열 hot과 cold는 그대로예요." + REAL + PRET, ("p4", "펼치기와 구조 분해"))
 
 # ---- spread2
 o = [sec("spread2")] + head(P4, "b = a는 복사가 아니에요. 복사는 [...a]예요", RED)
@@ -59,8 +59,8 @@ o.append(link(2, XN + 90, Y2 + 48, XB - 24, Y2 + 38, GR, 4))
 o.append(tag(XB + 3 * WW + 60, Y1 + 38, "a와 b는 같은 배열에 붙은 이름 두 개예요", RED, 1, 28))
 o.append(tag(XB + 3 * WW + 60, Y1 + 90, "b에 push하면 a에서도 보여요", RED, 4, 28))
 o.append(tag(XB + 2 * WW + 60, Y2 + 38, "c는 복사한 다른 배열이라 그대로예요", GR, 2, 28))
-o.append(pybox(1260, 470, 564, ["b = a", "c = a.copy()   # 20"], "파이썬 20과 같은 일이에요", 24, None, rise(5)))
-W("spread2", o, "b = a는 배열을 복사하는 게 아니에요. 같은 배열에 b라는 이름을 하나 더 붙인 거예요. 그래서 b에 녹차를 push하면 같은 배열이 바뀌니 a를 찍어도 녹차가 보여요. 배열을 복사하려면 대괄호 안에 [...a]처럼 펼치기를 써요. 새 배열이 만들어져서 c는 그대로 두 칸이에요. 파이썬 20에서 b = a와 a.copy()로 배운 것과 같은 일이에요. 앞에서 본 slice()도 복사였는데, 점 세 개가 더 짧아서 많이 써요." + REAL + PRET)
+o.append(pybox(1260, 470, 564, ["b = a", "c = a.copy()   # 파이썬 프로그래밍 9강"], "파이썬 프로그래밍 9강과 같은 일이에요", 24, None, rise(5)))
+W("spread2", o, "b = a는 배열을 복사하는 게 아니에요. 같은 배열에 b라는 이름을 하나 더 붙인 거예요. 그래서 b에 녹차를 push하면 같은 배열이 바뀌니 a를 찍어도 녹차가 보여요. 배열을 복사하려면 대괄호 안에 [...a]처럼 펼치기를 써요. 새 배열이 만들어져서 c는 그대로 두 칸이에요. 파이썬 프로그래밍 9강에서 b = a와 a.copy()로 배운 것과 같은 일이에요. 앞에서 본 slice()도 복사였는데, 점 세 개가 더 짧아서 많이 써요." + REAL + PRET)
 
 # ---- spread3
 o = [sec("spread3")] + head(P4, "함수 괄호 안에서 펼치면 값을 하나씩 넘겨요")
@@ -80,8 +80,8 @@ for k, (a_, b_, c_, od) in enumerate(RW):
              + p(f"width:620px;font-family:{MONO};font-size:30px;font-weight:700;color:{c_}", e(a_))
              + p(f"font-size:36px;font-weight:900;color:{GRAY}", "=")
              + p(f"font-family:{MONO if k < 2 else SANS};font-size:{30 if k < 2 else 28}px;font-weight:700;color:{INK if k < 2 else RED}", e(b_)) + '</div>')
-o.append(pybox(96, 900, 900, ["max(prices)   # 13"], "파이썬은 max()에 배열을 그대로 넘겨요", 26, None, rise(4)))
-W("spread3", o, "함수를 부르는 괄호 안에서 펼치기를 쓰면 배열의 칸을 하나씩 따로 넘겨요. console.log(...prices)는 console.log(4500, 5000, 5500)과 같아서 값이 한 줄에 나란히 나와요. Math.max는 숫자를 하나씩 받아서 가장 큰 값을 돌려주는 함수라서, 배열을 펼쳐서 넘기면 5500이 나와요. 펼치지 않고 배열을 그대로 넘기면 숫자로 읽을 수 없어서 오류 없이 NaN이 나와요. 파이썬 13의 max(prices)는 배열을 그대로 받았지만 JS의 Math.max는 값을 하나씩 받아요." + REAL + PRET)
+o.append(pybox(96, 900, 900, ["max(prices)   # 파이썬 프로그래밍 2강"], "파이썬은 max()에 배열을 그대로 넘겨요", 26, None, rise(4)))
+W("spread3", o, "함수를 부르는 괄호 안에서 펼치기를 쓰면 배열의 칸을 하나씩 따로 넘겨요. console.log(...prices)는 console.log(4500, 5000, 5500)과 같아서 값이 한 줄에 나란히 나와요. Math.max는 숫자를 하나씩 받아서 가장 큰 값을 돌려주는 함수라서, 배열을 펼쳐서 넘기면 5500이 나와요. 펼치지 않고 배열을 그대로 넘기면 숫자로 읽을 수 없어서 오류 없이 NaN이 나와요. 파이썬 프로그래밍 2강의 max(prices)는 배열을 그대로 받았지만 JS의 Math.max는 값을 하나씩 받아요." + REAL + PRET)
 
 # ---- destr1
 o = [sec("destr1")] + head(P4, "구조 분해는 배열의 칸을 변수에 한꺼번에 담아요")
@@ -102,8 +102,8 @@ o.append(lspot_off(4))
 RR = [(1, "first = 아메리카노,  second = 라떼", IDX), (2, "앞 두 칸은 쉼표로 건너뛰고  third = 모카", GR), (3, "head = 아메리카노,  나머지는 others = [ 라떼, 모카, 녹차 ]", OR)]
 for k, (od, tx, c_) in enumerate(RR):
     o.append(p(f"position:absolute;left:{X0}px;top:{Y1 + 100 + k * 56}px;font-family:{MONO};font-size:28px;font-weight:700;color:{c_}", e(tx), fade(od)))
-o.append(pybox(1136, 700, 688, ["first, second, third, fourth = menus", "# 13"], "파이썬 13에서 꺼내 담던 것과 같아요", 24, None, rise(4)))
-W("destr1", o, "구조 분해는 배열의 칸을 변수 여러 개에 한꺼번에 담는 문법이에요. const 뒤에 대괄호를 쓰고 이름을 적으면 앞 칸부터 차례로 담겨요. 2번 줄은 first에 아메리카노, second에 라떼가 담겨요. 쉼표만 적으면 그 칸은 건너뛰어서 3번 줄은 앞 두 칸을 건너뛰고 모카를 third에 담아요. 이름 앞에 점 세 개를 붙이면 나머지를 배열로 모아서 담아요. 4번 줄의 others는 라떼, 모카, 녹차가 든 배열이에요. 파이썬 13의 a, b, c = 튜플과 같은 일이에요." + REAL + PRET)
+o.append(pybox(1136, 700, 688, ["first, second, third, fourth = menus", "# 파이썬 프로그래밍 2강"], "파이썬 프로그래밍 2강에서 꺼내 담던 것과 같아요", 24, None, rise(4)))
+W("destr1", o, "구조 분해는 배열의 칸을 변수 여러 개에 한꺼번에 담는 문법이에요. const 뒤에 대괄호를 쓰고 이름을 적으면 앞 칸부터 차례로 담겨요. 2번 줄은 first에 아메리카노, second에 라떼가 담겨요. 쉼표만 적으면 그 칸은 건너뛰어서 3번 줄은 앞 두 칸을 건너뛰고 모카를 third에 담아요. 이름 앞에 점 세 개를 붙이면 나머지를 배열로 모아서 담아요. 4번 줄의 others는 라떼, 모카, 녹차가 든 배열이에요. 파이썬 프로그래밍 2강의 a, b, c = 튜플과 같은 일이에요." + REAL + PRET)
 
 # ---- destr2
 o = [sec("destr2")] + head(P4, "객체는 중괄호로 키 이름을 맞춰 꺼내 담아요")
@@ -138,15 +138,15 @@ L2 = ["for (const item of cart) {", "  console.log(`${item.name} ${item.qty}잔`
 lg = Ed(96, 640, 960, L2, fs=28, attrs=rise(3))
 o.append(lg.html())
 o.append(tag(96, 640 + lg.h + 40, "item. 을 매번 붙이지 않아도 돼요", KEY, 4, 30, lead=False))
-o.append(pybox(1136, 560, 688, ["for name, qty in pairs:", "    print(name, qty)"], "파이썬 13의 for a, b in 튜플리스트와 비슷해요", 24, None, rise(5)))
-W("destr3", o, "객체가 담긴 배열을 for...of로 돌 때, 칸 하나인 객체를 item 변수에 받고 item.name처럼 꺼냈어요. 변수 자리에 구조 분해를 쓰면 객체에서 필요한 키를 바로 꺼내서 name과 qty로 받아요. 템플릿 문자열 안에서 item. 을 매번 붙이지 않아도 돼요. 아래 코드는 같은 일을 구조 분해 없이 쓴 거예요. 70에서 Object.entries와 for...of로 대괄호 두 개를 풀어 쓴 것도 같은 구조 분해예요." + REAL + PRET)
+o.append(pybox(1136, 560, 688, ["for name, qty in pairs:", "    print(name, qty)"], "파이썬 프로그래밍 2강의 for a, b in 튜플리스트와 비슷해요", 24, None, rise(5)))
+W("destr3", o, "객체가 담긴 배열을 for...of로 돌 때, 칸 하나인 객체를 item 변수에 받고 item.name처럼 꺼냈어요. 변수 자리에 구조 분해를 쓰면 객체에서 필요한 키를 바로 꺼내서 name과 qty로 받아요. 템플릿 문자열 안에서 item. 을 매번 붙이지 않아도 돼요. 아래 코드는 같은 일을 구조 분해 없이 쓴 거예요. 5강에서 Object.entries와 for...of로 대괄호 두 개를 풀어 쓴 것도 같은 구조 분해예요." + REAL + PRET)
 
 # ---- py
 o = [sec("py")] + head(P4, "JS와 파이썬을 나란히 놓고 봐요")
-PYR = [("menus.slice(1, 3)", "menus[1:3]", "일부 뽑기 (13)", IDX), ("menus.splice(1, 2)", "del menus[1:3]", "원본에서 빼기 (13)", OR),
-       ("prices.sort((a, b) => a - b)", "prices.sort()", "숫자 정렬 (22)", TEAL), ("cart.find((m) => …)", "(없어요)", "첫 칸 찾기", GR),
-       ("prices.reduce((s, p) => s + p, 0)", "sum(prices)", "합계 (13)", OR), ("[...a, ...b]", "a + b", "이어 붙이기 (13)", DOTS),
-       ("[...a]", "a.copy()", "복사 (20)", DOTS), ("const [x, y] = xs", "x, y = xs", "꺼내 담기 (13)", KEY)]
+PYR = [("menus.slice(1, 3)", "menus[1:3]", "일부 뽑기 (2강)", IDX), ("menus.splice(1, 2)", "del menus[1:3]", "원본에서 빼기 (2강)", OR),
+       ("prices.sort((a, b) => a - b)", "prices.sort()", "숫자 정렬 (11강)", TEAL), ("cart.find((m) => …)", "(없어요)", "첫 칸 찾기", GR),
+       ("prices.reduce((s, p) => s + p, 0)", "sum(prices)", "합계 (2강)", OR), ("[...a, ...b]", "a + b", "이어 붙이기 (2강)", DOTS),
+       ("[...a]", "a.copy()", "복사 (9강)", DOTS), ("const [x, y] = xs", "x, y = xs", "꺼내 담기 (2강)", KEY)]
 o.append(p(f"position:absolute;left:96px;top:190px;width:760px;font-size:26px;font-weight:700;color:{JSC}", "JS"))
 o.append(p(f"position:absolute;left:860px;top:190px;width:520px;font-size:26px;font-weight:700;color:{PYC}", "파이썬"))
 rows_ = []
@@ -156,5 +156,5 @@ for k, (a_, b_, c_, col) in enumerate(PYR):
                  + p(f"width:520px;font-family:{MONO};font-size:28px;color:{PYC};white-space:nowrap", e(b_))
                  + p(f"flex:1;font-size:28px;font-weight:700;color:{col}", e(c_)) + '</div>')
 o.append(f'<div{STAGGER(1, 70)} style="position:absolute;left:96px;top:240px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
-o.append(caption("모양은 달라도 하는 일은 같아요. 괄호 안 숫자는 파이썬 챕터 번호예요.", 990, 2))
-W("py", o, "지금까지 본 것을 파이썬과 나란히 놓았어요. slice는 파이썬의 슬라이싱, splice는 del과 슬라이싱, sort는 22의 sort와 key, reduce의 합계는 sum이에요. find는 파이썬에 딱 맞는 짝이 없어서 비워 뒀어요. 펼치기는 리스트를 더하는 + 와 copy, 구조 분해는 13에서 꺼내 담던 a, b = 튜플과 같은 일이에요. 하는 일은 같고 문법 모양이 다르니, 파이썬에서 하던 걸 떠올리면 JS 문법을 쉽게 찾아요.")
+o.append(caption("모양은 달라도 하는 일은 같아요. 괄호 안은 파이썬 프로그래밍 강의 번호예요.", 990, 2))
+W("py", o, "지금까지 본 것을 파이썬과 나란히 놓았어요. slice는 파이썬의 슬라이싱, splice는 del과 슬라이싱, sort는 파이썬 프로그래밍 11강의 sort와 key, reduce의 합계는 sum이에요. find는 파이썬에 딱 맞는 짝이 없어서 비워 뒀어요. 펼치기는 리스트를 더하는 + 와 copy, 구조 분해는 파이썬 프로그래밍 2강에서 꺼내 담던 a, b = 튜플과 같은 일이에요. 하는 일은 같고 문법 모양이 다르니, 파이썬에서 하던 걸 떠올리면 JS 문법을 쉽게 찾아요.")

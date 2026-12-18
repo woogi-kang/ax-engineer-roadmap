@@ -1,12 +1,12 @@
-# 51 · 처음 보는 데이터로 채점하기 (나누기와 스케일링)
+# 머신러닝 기초 4강 · 학습·테스트 데이터 나누기와 스케일링
 
-> 머신러닝 기초 수업 노트북(`03_ml.ipynb`)의 마지막 부분(셀 48~58)을 한 챕터로 정리했어요. 50에서는 학습한 학생 10명으로 다시 채점해서 R²가 0.99로 후하게 나왔어요. 이번에는 학생을 학습용 7명과 채점용 3명으로 나눠 채점하고, 열마다 다른 숫자 크기를 `StandardScaler`로 맞춘 뒤 49의 경사 하강법(`SGDRegressor`)으로 세 열을 학습해요.
+> 머신러닝 기초 수업 노트북(`03_ml.ipynb`)의 마지막 부분(셀 48~58)을 한 챕터로 정리했어요. 3강에서는 학습한 학생 10명으로 다시 채점해서 R²가 0.99로 후하게 나왔어요. 이번에는 학생을 학습용 7명과 채점용 3명으로 나눠 채점하고, 열마다 다른 숫자 크기를 `StandardScaler`로 맞춘 뒤 2강의 경사 하강법(`SGDRegressor`)으로 세 열을 학습해요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/51-train-test-split/train-test-split-slides.html) · [PDF 받기](https://axroadmap.com/decks/51-train-test-split/train-test-split-slides.pdf) | [50 · 다중 선형 회귀와 ML 기초 정리](../50-multiple-regression) | [52 · 사진으로 사람 맞히기 (얼굴 데이터와 KNN)](../52-face-knn) |
+| [브라우저로 열기](https://axroadmap.com/decks/51-train-test-split/train-test-split-slides.html) · [PDF 받기](https://axroadmap.com/decks/51-train-test-split/train-test-split-slides.pdf) | [머신러닝 기초 3강 · 다중 선형 회귀](../50-multiple-regression) | [머신러닝 기초 5강 · KNN 분류 (얼굴 데이터)](../52-face-knn) |
 
 <!-- /curriculum:top -->
 
@@ -24,28 +24,28 @@
 
 | 할 일 | 챕터 |
 | --- | :---: |
-| VS Code 노트북과 커널 고르기 | 10 |
-| f-string 소수점 `:.4f`, 칸 수 맞추기, `for` | 13 |
-| `return a, b`와 `x, y = 함수()` | 19 |
-| `import 모듈 as 별명`, `from 모듈 import 이름` | 28 |
-| `ml-basics` 프로젝트, DataFrame, index, 배열 `mean` | 45 |
-| `describe()`, 한글 글꼴 셀 | 46 |
-| `fig, ax = plt.subplots()`, `label`과 `legend`, `default_rng(42)` | 47 |
-| `LinearRegression`, `fit`, `predict`, `coef_`, MAE, MSE, R² | 48 |
-| `SGDRegressor`, `eta0`, `partial_fit`, epoch, 학습 곡선 | 49 |
-| 학생 10명 표와 세 열 `X` | 50 |
+| VS Code 노트북과 커널 고르기 | 터미널과 Git 10강 |
+| f-string 소수점 `:.4f`, 칸 수 맞추기, `for` | 파이썬 프로그래밍 2강 |
+| `return a, b`와 `x, y = 함수()` | 파이썬 프로그래밍 8강 |
+| `import 모듈 as 별명`, `from 모듈 import 이름` | 파이썬 프로그래밍 17강 |
+| `ml-basics` 프로젝트, DataFrame, index, 배열 `mean` | 데이터 분석 1강 |
+| `describe()`, 한글 글꼴 셀 | 데이터 분석 2강 |
+| `fig, ax = plt.subplots()`, `label`과 `legend`, `default_rng(42)` | 데이터 분석 3강 |
+| `LinearRegression`, `fit`, `predict`, `coef_`, MAE, MSE, R² | 1강 |
+| `SGDRegressor`, `eta0`, `partial_fit`, epoch, 학습 곡선 | 2강 |
+| 학생 10명 표와 세 열 `X` | 3강 |
 
 ## 구성
 
 | 파트 | 쪽 | 내용 |
 | --- | :---: | --- |
-| 들어가기 | 3~4 | 새 노트북 `split.ipynb`, 50과 같은 데이터와 `features` 리스트 |
-| 1 · 왜 필요한가 | 5~7 | 50의 R² 0.99는 공부한 문제로 본 시험, 기출문제 덮어 두기, 나누기가 들어가는 자리 |
+| 들어가기 | 3~4 | 새 노트북 `split.ipynb`, 3강과 같은 데이터와 `features` 리스트 |
+| 1 · 왜 필요한가 | 5~7 | 3강의 R² 0.99는 공부한 문제로 본 시험, 기출문제 덮어 두기, 나누기가 들어가는 자리 |
 | 2 · 나눠서 채점하기 | 8~14 | `model_selection` 서랍, 네 결과와 순서, `test_size`와 `random_state`, 누가 채점용인지, 7명으로 학습하고 3명으로 채점(R² 0.93), 학습용 0.9992와 비교 |
 | 3 · 열의 크기 맞추기 | 15~20 | 크기를 안 맞춘 SGD가 터지는 장면, `describe()`, 표준화 손 계산, `StandardScaler`, `mean_`과 `scale_`, 평균 0 표준편차 1 확인 |
 | 4 · SGD로 세 열 배우기 | 21~25 | 크기를 맞춘 SGD(R² 0.95, 197 epoch에서 멈춤), `partial_fit` 반복, 기울기 셋 그래프, 가로 막대 비교, `LinearRegression`과 비교표 |
 | 5 · 오류와 함정 | 26~29 | 네 칸 순서를 바꿔 적기, 채점용에 `fit_transform`, 바꾸지 않은 표로 `predict`, 바꾼 열의 기울기 읽기 |
-| 6 · 실제 상황 | 30~32 | 새 학생 예측, `random_state`마다 흔들리는 채점 점수, 47의 오피스텔 200건과 49에서 터진 SGD 살리기 |
+| 6 · 실제 상황 | 30~32 | 새 학생 예측, `random_state`마다 흔들리는 채점 점수, 데이터 분석 3강의 오피스텔 200건과 2강에서 터진 SGD 살리기 |
 | 정리 | 33~35 | 막힐 때 보는 표, 네 단계 정리, 한 장으로 보는 코드 |
 
 ## 핵심 개념
@@ -70,7 +70,7 @@ X, y (학생 10명)
 
 ### 1. 노트북 열기
 
-48의 `ml-basics` 폴더를 그대로 써요. `train_test_split`과 `StandardScaler`는 48에서 넣은 scikit-learn 안에 있어서 새로 넣을 패키지는 없어요. VS Code에서 `split.ipynb`를 만들고 커널은 `.venv`를 골라요(10).
+1강의 `ml-basics` 폴더를 그대로 써요. `train_test_split`과 `StandardScaler`는 1강에서 넣은 scikit-learn 안에 있어서 새로 넣을 패키지는 없어요. VS Code에서 `split.ipynb`를 만들고 커널은 `.venv`를 골라요(터미널과 Git 10강).
 
 ### 2. 불러오기와 데이터
 
@@ -81,7 +81,7 @@ from sklearn.linear_model import LinearRegression, SGDRegressor
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 ```
 
-글꼴 셀은 50과 같아요(46의 셀에 `plt.rcParams["axes.unicode_minus"] = False`를 더한 셀).
+글꼴 셀은 3강과 같아요(데이터 분석 2강의 셀에 `plt.rcParams["axes.unicode_minus"] = False`를 더한 셀).
 
 ```python
 df = pd.DataFrame({
@@ -231,8 +231,8 @@ R2: 0.9456
 - 셀 57의 손실 곡선과 w1 그래프 중 w1 그래프는 셀 58의 세 기울기 그래프에 들어 있어서 손실 곡선만 보여 줘요. 손실 곡선에는 제목과 축 이름을 더했어요.
 - 셀 58의 `axe`는 `ax`로, `plt.legend()`는 `ax.legend()`로 바꾸고 제목과 x축 이름을 더했어요.
 - 24쪽의 가로 막대 두 개는 이해를 도우려고 더한 그래프예요. 오른쪽 그래프는 셀 56의 500 epoch를 마친 `sgd`로 그려서 21쪽(197 epoch)의 기울기와 조금 달라요.
-- 1파트의 50 다시 보기, 누가 채점용인지, `random_state` 비교, 학습용 점수, 3파트의 크기 안 맞춘 SGD와 손 계산, 4파트의 `n_iter_`, 5파트, 6파트는 이해를 도우려고 더한 셀이에요.
-- 6파트 오피스텔에서 학습용 R²(0.784)가 채점용(0.917)보다 낮은 건 47의 특이 매물 5건(122, 134, 17, 172, 178번)이 모두 학습용에 들어갔기 때문이에요. 같은 커널에서 확인했어요.
+- 1파트의 3강 다시 보기, 누가 채점용인지, `random_state` 비교, 학습용 점수, 3파트의 크기 안 맞춘 SGD와 손 계산, 4파트의 `n_iter_`, 5파트, 6파트는 이해를 도우려고 더한 셀이에요.
+- 6파트 오피스텔에서 학습용 R²(0.784)가 채점용(0.917)보다 낮은 건 데이터 분석 3강의 특이 매물 5건(122, 134, 17, 172, 178번)이 모두 학습용에 들어갔기 때문이에요. 같은 커널에서 확인했어요.
 - 모든 출력은 같은 커널에서 실제로 실행했어요. 그래프는 리눅스에서 만들어서 맑은 고딕 대신 나눔고딕으로 그렸어요.
 
 </details>
@@ -250,7 +250,7 @@ tools/
   run_nb.py                      demo.sh가 부르는 셀 실행기 (nbclient)
   demo.log                       슬라이드에 옮긴 실제 출력
   img/                           커널이 그린 그래프 그림
-datasets/office.csv              6파트에서 쓰는 47의 오피스텔 데이터
+datasets/office.csv              6파트에서 쓰는 데이터 분석 3강의 오피스텔 데이터
 train-test-split-slides.html     배포용 HTML
 train-test-split-slides.pdf      슬라이드 PDF
 ```
@@ -271,6 +271,6 @@ node ../tools/export.js slides train-test-split-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 50 · 다중 선형 회귀와 ML 기초 정리](../50-multiple-regression) · [커리큘럼](../README.md) · [다음: 52 · 사진으로 사람 맞히기 (얼굴 데이터와 KNN) →](../52-face-knn)
+[← 이전: 머신러닝 기초 3강 · 다중 선형 회귀](../50-multiple-regression) · [커리큘럼](../README.md) · [다음: 머신러닝 기초 5강 · KNN 분류 (얼굴 데이터) →](../52-face-knn)
 
 <!-- /curriculum:nav -->

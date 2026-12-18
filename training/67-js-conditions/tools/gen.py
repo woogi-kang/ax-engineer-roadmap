@@ -440,8 +440,8 @@ def tf_chip(v, fs=28):
 # cover
 # =====================================================================
 o = [f'<section id="cover" data-transition="fade" style="background:#1D2330;color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-     p(f"font-size:28px;font-weight:700;color:#E8C33F;letter-spacing:2px", "풀스택 AI/AX 엔지니어 · 67"),
-     f'<h1 id="cov-h1" data-build-in="slam order 1" style="font-size:96px;font-weight:900;line-height:1.4;color:#F6F5F1">연산과 조건</h1>',
+     p(f"font-size:28px;font-weight:700;color:#E8C33F;letter-spacing:2px", "풀스택 AI/AX 엔지니어 · 자바스크립트 2강"),
+     f'<h1 id="cov-h1" data-build-in="slam order 1" style="font-size:96px;font-weight:900;line-height:1.4;color:#F6F5F1">연산자와 조건문</h1>',
      p(f"font-size:38px;line-height:1.45;color:#BFC6D4", "값을 계산하고 비교해서<br>주문마다 다른 길로 보내요")]
 CL = ["const qty = 12;", "", "if (qty >= 10) {", "  total *= 0.9;", "} else {", "  total += 0;", "}"]
 ed = Ed(1130, 210, 690, CL, fs=30, tid="cov-ed", attrs=rise(2))
@@ -449,7 +449,7 @@ o.append(ed.html())
 o.append(f'<div{rise(3)} style="position:absolute;left:1130px;top:{ed.top + ed.h + 36}px;display:flex;flex-direction:row;gap:18px">'
          + chip("qty >= 10", "#1D2330", "#F6F5F1", 34) + chip("true", TRUE_C, TRUE_BG, 34) + '</div>')
 o.append(f'<div data-build-in="shine order 4" data-target="cov-h1" style="position:absolute;left:0px;top:0px;width:1px;height:1px"></div>')
-W("cover", o, "조건은 값을 비교해서 true와 false를 얻고, 그 결과로 다음에 실행할 코드를 고르는 일이에요. 66에서 값과 변수를 만들었어요. 오늘은 그 값으로 계산하고 비교해서 카페 주문마다 다른 금액을 내요. 파이썬 17에서 배운 if와 거의 같은데 괄호와 중괄호, 비교 연산자가 달라요.")
+W("cover", o, "조건은 값을 비교해서 true와 false를 얻고, 그 결과로 다음에 실행할 코드를 고르는 일이에요. 1강에서 값과 변수를 만들었어요. 오늘은 그 값으로 계산하고 비교해서 카페 주문마다 다른 금액을 내요. 파이썬 프로그래밍 6강에서 배운 if와 거의 같은데 괄호와 중괄호, 비교 연산자가 달라요.")
 
 # =====================================================================
 # setup
@@ -471,11 +471,11 @@ for i, (a, b) in enumerate(STEPS):
              + p(f"font-size:30px;font-weight:700;color:{INK};word-break:keep-all", e(a)) + p(f"font-size:24px;color:{SUB}", e(b)) + '</div></div>')
 o.append(keys(3, 1182, 650, "Ctrl+`", 26))
 o.append(label(1182 + 210, 660, "Mac은 control+`", SUB, 24, fade(3)))
-o.append(label(1110, 740, "짧은 식은 node만 치고 > 뒤에 쳐요 (66)", SUB, 26, rise(5)))
+o.append(label(1110, 740, "짧은 식은 node만 치고 > 뒤에 쳐요 (1강)", SUB, 26, rise(5)))
 rp = Con(1110, 790, 714, replrows("arith", [0]), fs=26, tid="con-setup-r", repl=True, prompt=False)
 o.append(f'<div{rise(5)}>' + rp.html() + '</div>')
 o.append(caption("고칠 때마다 저장하고 node main.js를 다시 쳐요.", 962, 4))
-W("setup", o, "66에서 만든 js-basics 폴더와 main.js를 그대로 써요. VS Code에서 폴더를 열고 main.js를 고쳐 저장해요. Terminal 메뉴의 New Terminal을 누르면 아래쪽에 터미널이 열려요. 단축키는 Windows가 Ctrl과 백틱, Mac이 control과 백틱이에요. 터미널에 node main.js를 치면 console.log 결과가 그 아래에 찍혀요. 파일을 고치면 저장한 뒤 node main.js를 다시 쳐요. 7 + 2처럼 짧은 식은 터미널에 node만 쳐서 꺾쇠가 나오면 바로 쳐요. 66에서 본 것처럼 .exit를 치면 나와요." + CONN + CONR)
+W("setup", o, "1강에서 만든 js-basics 폴더와 main.js를 그대로 써요. VS Code에서 폴더를 열고 main.js를 고쳐 저장해요. Terminal 메뉴의 New Terminal을 누르면 아래쪽에 터미널이 열려요. 단축키는 Windows가 Ctrl과 백틱, Mac이 control과 백틱이에요. 터미널에 node main.js를 치면 console.log 결과가 그 아래에 찍혀요. 파일을 고치면 저장한 뒤 node main.js를 다시 쳐요. 7 + 2처럼 짧은 식은 터미널에 node만 쳐서 꺾쇠가 나오면 바로 쳐요. 1강에서 본 것처럼 .exit를 치면 나와요." + CONN + CONR)
 
 # =====================================================================
 # why
@@ -524,8 +524,8 @@ o.append(f'<div{rise(4)} style="position:absolute;left:1060px;top:760px;width:48
 o.append(f'<div{rise(4)} style="position:absolute;left:1584px;top:760px;width:240px;height:120px;border-radius:16px;background:{FALSE_BG};display:flex;align-items:center;justify-content:center;flex-direction:column">'
          + p(f"font-size:28px;font-weight:700;color:{FALSE_C}", "false면") + p(f"font-size:28px;font-weight:700;color:{INK}", "그대로") + '</div>')
 o.append(note(96, 680, 880, "2파트에서 값을 계산하고, 3파트에서 두 값을 비교해 true나 false를 얻어요. 4파트의 if와 switch가 그 결과로 실행할 줄을 골라요.", SUB, 30, fade(5)))
-o.append(caption("파이썬 17의 if와 하는 일은 같아요. 적는 모양이 조금 달라요.", 962, 5))
-W("bigpic", o, "오늘 배우는 것은 세 단계로 이어져요. 첫째, 숫자와 글자로 계산해요. 둘째, 두 값을 비교해서 true나 false를 얻어요. 셋째, if나 switch가 그 결과를 보고 어느 줄을 실행할지 골라요. 할인은 비교 결과가 true일 때만 붙어요. 파이썬 17에서 if와 elif를 배웠으니 하는 일은 익숙해요. 괄호, 중괄호, 비교 연산자 모양만 새로 익히면 돼요.", ("p1", "왜 필요한가와 큰 그림"))
+o.append(caption("파이썬 프로그래밍 6강의 if와 하는 일은 같아요. 적는 모양이 조금 달라요.", 962, 5))
+W("bigpic", o, "오늘 배우는 것은 세 단계로 이어져요. 첫째, 숫자와 글자로 계산해요. 둘째, 두 값을 비교해서 true나 false를 얻어요. 셋째, if나 switch가 그 결과를 보고 어느 줄을 실행할지 골라요. 할인은 비교 결과가 true일 때만 붙어요. 파이썬 프로그래밍 6강에서 if와 elif를 배웠으니 하는 일은 익숙해요. 괄호, 중괄호, 비교 연산자 모양만 새로 익히면 돼요.", ("p1", "왜 필요한가와 큰 그림"))
 
 # =====================================================================
 # smallest
@@ -564,7 +564,7 @@ o.append(box(3, c.txi() - 8, c.ry(8) + 6, tw("7 // 2", 30) + 16, c.rh - 12, RED,
 o.append(box(3, c.tx() - 8, c.ry(9) + 6, tw("7", 30) + 16, c.rh - 12, RED, 4))
 o.append(tag(1030, c.rcy(9), "// 뒤는 주석이라 7만 남아요", RED, 3, 28))
 o.append(label(96, c.top + c.h + 20, "빼기 - 와 곱하기 * 도 파이썬과 같아요", SUB, 28, fade(2)))
-o.append(pycell(1440, 210, 384, ["7 // 2  # 몫"], ["3"], title="파이썬 (12)", fs=26, attrs=fade(4)))
+o.append(pycell(1440, 210, 384, ["7 // 2  # 몫"], ["3"], title="파이썬 프로그래밍 1강", fs=26, attrs=fade(4)))
 o.append(note(1440, 430, 384, "JS에는 몫 연산자가 없어요.", SUB, 26, fade(4)))
 o.append(caption("% 나머지는 짝수와 홀수, 10잔마다 한 잔 같은 계산에 써요.", 962, 5))
 W("arith", o, "더하기, 빼기, 곱하기, 나누기, 나머지, 거듭제곱은 파이썬과 기호와 결과가 같아요. 7 나누기 2는 3.5처럼 소수까지 나와요. 7 나머지 2는 1이에요. 다른 점은 몫 연산자가 없다는 거예요. 파이썬 습관대로 7 // 2를 치면 // 뒤가 주석이 돼서 7만 남아요. 오류도 안 나니 조심해요. 몫을 구하는 Math 함수는 이 챕터에서 다루지 않아요." + CONR)
@@ -585,7 +585,7 @@ for k, (li, t) in enumerate(WHAT):
     o.append(label(ed.end(li) + 24, ed.ly(li) + 4, t, [BL, TEAL, PUR, OR][k], 24, fade(k + 1), mono=True))
 o.append(pycell(1180, 560, 644, ["stamp += 1   # 같아요", "stamp++      # 없어요"], ["SyntaxError: invalid syntax"], err=True, title="파이썬", fs=26, attrs=fade(5)))
 o.append(caption("++ 와 -- 는 이 챕터에서 count++ 처럼 한 줄에 혼자 쓰는 모양만 써요.", 962, 5))
-W("assign", o, "변수에 계산한 값을 다시 담는 줄임 표기예요. stamp += 1은 stamp = stamp + 1과 같아요. 빼기, 곱하기, 나누기도 같은 모양이에요. stamp++는 1을 더하고, stamp--는 1을 빼요. 파이썬에도 +=는 있지만 ++는 없어서 쓰면 문법 오류가 나요. 반복문 68에서 i++를 많이 써요. ++를 변수 앞에 붙이는 모양은 다루지 않아요." + CONN + PYN)
+W("assign", o, "변수에 계산한 값을 다시 담는 줄임 표기예요. stamp += 1은 stamp = stamp + 1과 같아요. 빼기, 곱하기, 나누기도 같은 모양이에요. stamp++는 1을 더하고, stamp--는 1을 빼요. 파이썬에도 +=는 있지만 ++는 없어서 쓰면 문법 오류가 나요. 3강 반복문에서 i++를 많이 써요. ++를 변수 앞에 붙이는 모양은 다루지 않아요." + CONN + PYN)
 
 # =====================================================================
 # "1" + 1
@@ -599,7 +599,7 @@ o.append(tag(1030, c.rcy(3), "+ 에 글자가 끼면 이어 붙여요", RED, 1, 
 o.append(tag(1030, (c.rcy(5) + c.rcy(7)) / 2, "- * / 는 글자를 숫자로 바꿔 계산해요", BL, 2, 28))
 o.append(tag(1030, c.rcy(9), "숫자로 못 바꾸면 NaN", PUR, 3, 28))
 o.append(note(1030, c.ry(9) + c.rh + 10, 790, "NaN은 Not a Number, 숫자가 아니라는 표시예요.", SUB, 26, fade(3)))
-o.append(pycell(96, 880 - 0, 900, ['"1" + 1'], ['TypeError: can only concatenate str (not "int") to str'], err=True, title="파이썬 (12)", fs=24, attrs=fade(4), h=0) if False else "")
+o.append(pycell(96, 880 - 0, 900, ['"1" + 1'], ['TypeError: can only concatenate str (not "int") to str'], err=True, title="파이썬 프로그래밍 1강", fs=24, attrs=fade(4), h=0) if False else "")
 o.append(pycell(1030, 210, 794, ['print("1" + 1)'], ['TypeError: can only concatenate str (not "int") to str'], err=True, title="파이썬은 오류로 멈춰요", fs=22, attrs=fade(4)))
 o.append(caption("JS는 오류 없이 알아서 바꿔요. 그래서 글자로 온 숫자는 먼저 숫자로 바꿔야 해요.", 962, 5))
 W("plus", o, "JS는 서로 다른 타입끼리 계산하면 한쪽을 알아서 바꿔요. 이걸 자동 형 변환이라고 해요. 더하기에 글자가 하나라도 끼면 숫자를 글자로 바꿔서 이어 붙여요. 그래서 글자 1 더하기 숫자 1은 글자 11이에요. 빼기, 곱하기, 나누기는 반대로 글자를 숫자로 바꿔서 계산해요. 카페 곱하기 2처럼 숫자로 못 바꾸면 NaN이 나와요. 파이썬은 같은 코드에서 TypeError로 멈춰요. JS는 오류 없이 엉뚱한 값을 내니까 더 조심해야 해요. REPL은 글자를 작은따옴표와 초록색으로, 숫자를 노란색으로 보여 줘요." + CONR + PYN)
@@ -618,7 +618,7 @@ o.append(f'<div{rise(4)} style="position:absolute;left:96px;top:890px;display:fl
          + p(f"font-size:28px;font-weight:700;color:{SUB}", "파이썬과 짝") + chip("Number(x)", BL, "#E5ECFA", 28) + p(f"font-size:28px;color:{SUB}", "≈") + chip("int(x) float(x)", BL, "#E5ECFA", 28)
          + chip("String(x)", RED, FALSE_BG, 28) + p(f"font-size:28px;color:{SUB}", "≈") + chip("str(x)", RED, FALSE_BG, 28) + '</div>')
 o.append(caption("폼이나 주소에서 온 값은 늘 글자예요. 계산하기 전에 Number()로 바꿔요.", 962, 5))
-W("convert", o, "자동 형 변환에 맡기지 말고 직접 바꾸면 결과가 분명해요. Number에 글자 3을 넣으면 숫자 3이 돼서 1을 더하면 4예요. String에 숫자 3을 넣으면 글자가 돼서 1을 붙이면 31이에요. 3잔처럼 숫자가 아닌 글자는 NaN이 돼요. NaN의 typeof는 이상하게도 number예요. 빈 글자는 0이 되니 이건 기억해 둬요. 파이썬의 int, float, str과 같은 일을 해요. 58에서 폼 값이 주소에 글자로 실렸던 것처럼, 화면에서 받은 값은 늘 글자라서 이 변환을 자주 써요." + CONR, ("p2", "연산과 형 변환"))
+W("convert", o, "자동 형 변환에 맡기지 말고 직접 바꾸면 결과가 분명해요. Number에 글자 3을 넣으면 숫자 3이 돼서 1을 더하면 4예요. String에 숫자 3을 넣으면 글자가 돼서 1을 붙이면 31이에요. 3잔처럼 숫자가 아닌 글자는 NaN이 돼요. NaN의 typeof는 이상하게도 number예요. 빈 글자는 0이 되니 이건 기억해 둬요. 파이썬의 int, float, str과 같은 일을 해요. HTML과 CSS 5강에서 폼 값이 주소에 글자로 실렸던 것처럼, 화면에서 받은 값은 늘 글자라서 이 변환을 자주 써요." + CONR, ("p2", "연산과 형 변환"))
 
 # =====================================================================
 # Part 3: comparisons
@@ -696,13 +696,13 @@ for k, v in enumerate(TRUTHY):
     o.append(f'<div{rise(2)}{DELAY(k * 60)} id="tv-{k}" style="position:absolute;left:{x}px;top:478px;width:150px;height:110px;border-radius:14px;background:{TRUE_BG};display:flex;align-items:center;justify-content:center">'
              + p(f"font-family:{MONO};font-size:30px;font-weight:700;color:{TRUE_C}", e(v)) + '</div>')
 o.append(pulse(3, "tv-2"))
-o.append(pycell(96, 640, 1000, ["bool([]), bool(\"\"), bool(0), bool(\"0\")"], ["False False False True"], title="파이썬 (17)에서는 [ ] 가 False", fs=26, attrs=fade(3)))
+o.append(pycell(96, 640, 1000, ["bool([]), bool(\"\"), bool(0), bool(\"0\")"], ["False False False True"], title="파이썬 프로그래밍 6강에서는 [ ] 가 False", fs=26, attrs=fade(3)))
 c = Con(1180, 204, 644, replrows("bool"), fs=26, tid="con-tr", prompt=False, repl=True)
 o.append(c.html())
 L = code("truthy")
 o.append(note(1180, c.top + c.h + 20, 644, "Boolean(값)으로 true인지 false인지 확인해요. 파이썬의 bool()과 같아요.", SUB, 26, fade(1)))
-o.append(caption("배열은 70에서 배워요. 지금은 [ ] 도 true라는 것만 기억해 둬요.", 962, 4))
-W("truthy", o, "if의 괄호 안에는 true, false가 아닌 값도 넣을 수 있어요. 그때 JS는 값을 true나 false로 봐요. false로 보는 값은 false, 0, 빈 글자, null, undefined, NaN 여섯 개예요. 나머지는 모두 true예요. 글자 0이나 띄어쓰기 한 칸도 빈 글자가 아니라서 true예요. 파이썬과 크게 다른 곳은 빈 배열이에요. 파이썬 17에서 빈 리스트는 False였지만 JS의 빈 배열은 true예요. Boolean 함수로 확인할 수 있어요." + CONR + PYN)
+o.append(caption("배열은 5강에서 배워요. 지금은 [ ] 도 true라는 것만 기억해 둬요.", 962, 4))
+W("truthy", o, "if의 괄호 안에는 true, false가 아닌 값도 넣을 수 있어요. 그때 JS는 값을 true나 false로 봐요. false로 보는 값은 false, 0, 빈 글자, null, undefined, NaN 여섯 개예요. 나머지는 모두 true예요. 글자 0이나 띄어쓰기 한 칸도 빈 글자가 아니라서 true예요. 파이썬과 크게 다른 곳은 빈 배열이에요. 파이썬 프로그래밍 6강에서 빈 리스트는 False였지만 JS의 빈 배열은 true예요. Boolean 함수로 확인할 수 있어요." + CONR + PYN)
 
 # =====================================================================
 # Part 4: if else
@@ -717,12 +717,12 @@ o.append(ed.html())
 c = Con(96, ed.top + ed.h + 30, 900, runrows("ifelse"), fs=30, tid="con-ie", prompt=False, cmd="node main.js")
 o.append(c.html())
 PY = ["qty = 3", "if qty >= 10:", '    print("단체 주문이에요")', "else:", '    print("일반 주문이에요")']
-o.append(pycell(1060, 210, 764, PY, ["일반 주문이에요"], title="같은 코드를 파이썬(17)으로", fs=30))
+o.append(pycell(1060, 210, 764, PY, ["일반 주문이에요"], title="같은 코드를 파이썬으로 (파이썬 프로그래밍 6강)", fs=30))
 o.append(label(1060, 640, "괄호 없이 조건, 끝에 콜론", BL, 28, fade(1)))
 o.append(label(1060, 690, "중괄호 대신 4칸 들여쓰기", OR, 28, fade(2)))
 o.append(label(1060, 740, "else 뒤에도 조건은 안 적어요", SUB, 28, fade(3)))
 o.append(caption("JS는 들여쓰기가 아니라 중괄호로 범위를 정해요. 들여쓰기는 읽기 좋으라고 맞춰요.", 962, 4))
-W("ifelse", o, "if 뒤 괄호에 조건을 쓰고, 중괄호 안에 true일 때 실행할 줄을 써요. else 블록은 false일 때 실행돼요. qty가 3이라 else 쪽이 찍혔어요. 파이썬 17과 비교하면 파란 괄호가 콜론 앞의 조건 자리, 주황 중괄호가 들여쓰기 자리예요. JS는 들여쓰기가 틀려도 오류가 나지 않아요. 그래도 Prettier가 저장할 때 두 칸으로 맞춰 줘서 읽기 쉬워요." + CONN + PYN, ("p4", "if와 switch"))
+W("ifelse", o, "if 뒤 괄호에 조건을 쓰고, 중괄호 안에 true일 때 실행할 줄을 써요. else 블록은 false일 때 실행돼요. qty가 3이라 else 쪽이 찍혔어요. 파이썬 프로그래밍 6강과 비교하면 파란 괄호가 콜론 앞의 조건 자리, 주황 중괄호가 들여쓰기 자리예요. JS는 들여쓰기가 틀려도 오류가 나지 않아요. 그래도 Prettier가 저장할 때 두 칸으로 맞춰 줘서 읽기 쉬워요." + CONN + PYN, ("p4", "if와 switch"))
 
 # =====================================================================
 # else if
@@ -743,9 +743,9 @@ o.append(lspot_off(4))
 c = Con(96, ed.top + ed.h + 30, 960, runrows("elseif"), fs=30, tid="con-ei", prompt=False, cmd="node main.js")
 o.append(c.html())
 o.append(f'<div{rise(4)} style="position:absolute;left:1090px;top:{ed.top + ed.h + 30}px;display:flex;flex-direction:row;gap:16px;align-items:center">'
-         + chip("else if", PUR, "#ECE7F8", 32) + p(f"font-size:30px;color:{SUB}", "=") + chip("elif", "#AF00DB", "#F3E5F7", 32) + p(f"font-size:28px;color:{SUB}", "파이썬 17") + '</div>')
+         + chip("else if", PUR, "#ECE7F8", 32) + p(f"font-size:30px;color:{SUB}", "=") + chip("elif", "#AF00DB", "#F3E5F7", 32) + p(f"font-size:28px;color:{SUB}", "파이썬 프로그래밍 6강") + '</div>')
 o.append(caption("좁은 조건부터 위에 써요. stamp >= 5 를 먼저 쓰면 12개여도 사이즈 업에서 멈춰요.", 962, 5))
-W("elseif", o, "조건이 셋 이상이면 else if를 이어 붙여요. 파이썬의 elif와 같아요. 위에서부터 차례로 묻고, 처음 true가 나온 블록 하나만 실행한 뒤 나머지는 모두 건너뛰어요. 도장이 7개면 첫 조건 10개 이상은 false, 둘째 조건 5개 이상은 true라서 사이즈 업 무료가 찍혀요. 그래서 좁은 조건을 위에 둬야 해요. 순서를 바꿔 5개 이상을 먼저 쓰면 도장 12개도 사이즈 업에서 멈춰요. 17에서 본 조건 순서와 같은 이야기예요." + CONN)
+W("elseif", o, "조건이 셋 이상이면 else if를 이어 붙여요. 파이썬의 elif와 같아요. 위에서부터 차례로 묻고, 처음 true가 나온 블록 하나만 실행한 뒤 나머지는 모두 건너뛰어요. 도장이 7개면 첫 조건 10개 이상은 false, 둘째 조건 5개 이상은 true라서 사이즈 업 무료가 찍혀요. 그래서 좁은 조건을 위에 둬야 해요. 순서를 바꿔 5개 이상을 먼저 쓰면 도장 12개도 사이즈 업에서 멈춰요. 파이썬 프로그래밍 6강에서 본 조건 순서와 같은 이야기예요." + CONN)
 
 # =====================================================================
 # ternary
@@ -771,10 +771,10 @@ o.append(f'<div{rise(2)} style="position:absolute;left:96px;top:660px;width:1728
          + p(f"width:190px;font-size:30px;font-weight:700;color:{INK}", "JS")
          + chip("member", BL, "#E5ECFA", 32) + chip("?", OR, "#F7EEDD", 32) + chip("500", GR, TRUE_BG, 32) + chip(":", OR, "#F7EEDD", 32) + chip("0", RED, FALSE_BG, 32) + '</div>')
 o.append(f'<div{rise(3)} style="position:absolute;left:96px;top:790px;width:1728px;height:110px;display:flex;flex-direction:row;align-items:center;gap:26px">'
-         + p(f"width:190px;font-size:30px;font-weight:700;color:{INK}", "파이썬 17")
+         + p(f"width:190px;font-size:30px;font-weight:700;color:{INK}", "파이썬 프로그래밍 6강")
          + chip("500", GR, TRUE_BG, 32) + chip("if", "#AF00DB", "#F3E5F7", 32) + chip("member", BL, "#E5ECFA", 32) + chip("else", "#AF00DB", "#F3E5F7", 32) + chip("0", RED, FALSE_BG, 32) + '</div>')
 o.append(caption("파이썬은 값이 먼저, JS는 조건이 먼저예요. 둘 중 하나를 고를 때만 써요.", 962, 4))
-W("ternary", o, "값 두 개 중 하나를 고를 때는 삼항 연산자로 한 줄에 써요. 조건 뒤에 물음표, 참일 때 값, 쌍점, 거짓일 때 값 순서예요. 회원이면 500, 아니면 0이에요. 왼쪽의 if와 else 여섯 줄과 같은 일을 해요. 파이썬 17의 한 줄 if와 견주면 순서가 달라요. 파이썬은 참일 때 값을 먼저 쓰고 if 뒤에 조건을 써요. JS는 조건부터 써요. 고를 것이 셋 이상이면 삼항을 겹치지 말고 else if를 써요." + CONN)
+W("ternary", o, "값 두 개 중 하나를 고를 때는 삼항 연산자로 한 줄에 써요. 조건 뒤에 물음표, 참일 때 값, 쌍점, 거짓일 때 값 순서예요. 회원이면 500, 아니면 0이에요. 왼쪽의 if와 else 여섯 줄과 같은 일을 해요. 파이썬 프로그래밍 6강의 한 줄 if와 견주면 순서가 달라요. 파이썬은 참일 때 값을 먼저 쓰고 if 뒤에 조건을 써요. JS는 조건부터 써요. 고를 것이 셋 이상이면 삼항을 겹치지 말고 else if를 써요." + CONN)
 
 # =====================================================================
 # switch
@@ -869,7 +869,7 @@ TB = [("참과 거짓", "True  False", "true  false"), ("같다, 다르다", "==
       ("조건과 범위", "if 조건:  + 들여쓰기", "if (조건) { }"), ("그 밖의 조건", "elif", "else if"), ("한 줄로 고르기", "A if 조건 else B", "조건 ? A : B"),
       ("빈 리스트, 빈 배열", "False", "true"), ("값 여러 개 중 하나", "elif 이어 쓰기", "switch  case  break")]
 o.append(f'<div style="position:absolute;left:96px;top:196px;width:1728px;height:56px;display:flex;flex-direction:row;align-items:center;gap:20px;border-bottom:3px solid {INK}">'
-         + p(f"width:460px;font-size:28px;font-weight:700;color:{SUB}", "하는 일") + p(f"width:600px;font-size:28px;font-weight:700;color:#3572A5", "파이썬 (12~28)") + p(f"flex:1;font-size:28px;font-weight:700;color:{JSC}", "JS (67)") + '</div>')
+         + p(f"width:460px;font-size:28px;font-weight:700;color:{SUB}", "하는 일") + p(f"width:600px;font-size:28px;font-weight:700;color:#3572A5", "파이썬 (지금까지)") + p(f"flex:1;font-size:28px;font-weight:700;color:{JSC}", "JS (2강)") + '</div>')
 for k, (a, b, cc) in enumerate(TB):
     y = 258 + k * 84
     o.append(f'<div{rise(1 + k // 3)} style="position:absolute;left:96px;top:{y}px;width:1728px;height:84px;display:flex;flex-direction:row;align-items:center;gap:20px;border-bottom:2px solid {LINE}">'
@@ -918,7 +918,7 @@ o.append(label(536, 616, "true를 숫자로 바꾸면 1", OR, 28, fade(3)))
 o.append(pycell(96, 690, 860, ["hour = 20", "print(9 <= hour < 18)"], ["False"], title="파이썬은 범위로 읽어요", fs=24, attrs=fade(4)))
 o.append(fix(1060, 760, "9 <= hour < 18", "hour >= 9 && hour < 18", 4, 28))
 o.append(caption("범위는 비교 두 개를 && 로 이어요.", 962, 5))
-W("e-chain", o, "파이썬 17에서 9 <= hour < 18로 범위를 썼어요. JS에 그대로 쓰면 오류 없이 엉뚱한 답이 나와요. JS는 앞에서부터 둘씩 계산해요. 9 <= 20은 true이고, true와 18을 비교할 때 true를 숫자 1로 바꿔요. 1 < 18이니 결과는 true예요. 저녁 8시인데 영업 중이라고 나와요. 범위는 hour >= 9 && hour < 18처럼 비교 두 개를 앰퍼샌드 두 개로 이어요." + CONN + PYN)
+W("e-chain", o, "파이썬 프로그래밍 6강에서 9 <= hour < 18로 범위를 썼어요. JS에 그대로 쓰면 오류 없이 엉뚱한 답이 나와요. JS는 앞에서부터 둘씩 계산해요. 9 <= 20은 true이고, true와 18을 비교할 때 true를 숫자 1로 바꿔요. 1 < 18이니 결과는 true예요. 저녁 8시인데 영업 중이라고 나와요. 범위는 hour >= 9 && hour < 18처럼 비교 두 개를 앰퍼샌드 두 개로 이어요." + CONN + PYN)
 
 o = [sec("e-strcmp")] + head("오류와 함정 3", '글자 "10"과 "9"를 비교하면 "10"이 더 작아요')
 rows = replrows("strcmp")
@@ -1032,8 +1032,8 @@ for k, li in ROW_LINE.items():
 c = Con(1040, 656, 784, runrows("xform_plus"), fs=28, tid="con-xf", prompt=False, tabs=False, cmd="node main.js")
 o.append(f'<div{rise(4)}>' + c.html() + '</div>')
 o.append(label(1040, 604, 'qtyText + 1 과 Number(qtyText) + 1', SUB, 26, rise(4), mono=True))
-o.append(caption("58의 폼 값은 글자로 와요. 비었는지 먼저 보고, Number()로 바꾼 뒤 계산해요.", 962, 5))
-W("x-form", o, "58에서 폼을 보내면 값이 주소에 글자로 실렸어요. JS로 그 값을 받아도 글자예요. 그래서 먼저 비었는지 보고, Number로 바꾼 뒤 0보다 큰지 확인해요. 빈 글자는 거짓으로 보니 느낌표를 붙이면 true가 되어 첫 블록이 실행돼요. 3잔은 NaN이 되고, NaN은 어떤 비교도 false라서 마지막 else로 가요. 바꾸지 않고 1을 더하면 31이 되니 계산 전에는 꼭 바꿔요. 폼에서 값을 꺼내는 코드는 이후 DOM 수업에서 배워요." + CONN)
+o.append(caption("HTML과 CSS 5강의 폼 값은 글자로 와요. 비었는지 먼저 보고, Number()로 바꾼 뒤 계산해요.", 962, 5))
+W("x-form", o, "HTML과 CSS 5강에서 폼을 보내면 값이 주소에 글자로 실렸어요. JS로 그 값을 받아도 글자예요. 그래서 먼저 비었는지 보고, Number로 바꾼 뒤 0보다 큰지 확인해요. 빈 글자는 거짓으로 보니 느낌표를 붙이면 true가 되어 첫 블록이 실행돼요. 3잔은 NaN이 되고, NaN은 어떤 비교도 false라서 마지막 else로 가요. 바꾸지 않고 1을 더하면 31이 되니 계산 전에는 꼭 바꿔요. 폼에서 값을 꺼내는 코드는 이후 DOM 수업에서 배워요." + CONN)
 
 # =====================================================================
 # closing
@@ -1062,8 +1062,8 @@ for i, (k, c_, d, ex) in enumerate(RC):
              + p(f"width:400px;font-family:{MONO};font-size:30px;font-weight:700;color:{c_};white-space:pre", e(k))
              + p(f"flex:1;font-size:30px;color:{INK};word-break:keep-all", e(d))
              + p(f"width:500px;font-family:{MONO};font-size:28px;font-weight:700;color:{c_};background:#FFFFFF;border-radius:10px;padding:8px 18px;white-space:nowrap", e(ex)) + '</div>')
-o.append(caption("다음 68에서는 조건이 true인 동안 같은 일을 되풀이하는 반복문을 배워요.", 962, 2))
-W("recap", o, "오늘 쓴 것을 언제 쓰는지 정리해요. 계산은 산술 연산자로 하고, 글자가 끼면 먼저 Number로 바꿔요. 비교하면 true나 false가 나오고, 논리 연산자로 묶어요. 범위나 섞인 조건은 if와 else if, 둘 중 하나는 삼항, 정해진 값 몇 개 중 하나는 switch예요. 68에서는 조건이 true인 동안 되풀이하는 반복문을 배워요.")
+o.append(caption("다음 3강에서는 조건이 true인 동안 같은 일을 되풀이하는 반복문을 배워요.", 962, 2))
+W("recap", o, "오늘 쓴 것을 언제 쓰는지 정리해요. 계산은 산술 연산자로 하고, 글자가 끼면 먼저 Number로 바꿔요. 비교하면 true나 false가 나오고, 논리 연산자로 묶어요. 범위나 섞인 조건은 if와 else if, 둘 중 하나는 삼항, 정해진 값 몇 개 중 하나는 switch예요. 3강에서는 조건이 true인 동안 되풀이하는 반복문을 배워요.")
 
 o = [sec("cheatsheet")] + head("한 장 요약", "조건문 모양 한눈에 보기")
 SA = ["// 비교는 늘 ===", "if (qty >= 10 && member) {", "  total *= 0.9;", "} else if (qty >= 5) {", "  total -= 500;", "} else {", "  total += 0;", "}", "", "// 둘 중 하나", "const fee = member ? 0 : 500;"]
@@ -1076,7 +1076,7 @@ o.append(f'<div style="position:absolute;left:96px;top:{eda.top + eda.h + 36}px;
          + '<div style="display:flex;flex-direction:row;gap:14px;align-items:center">' + p(f"width:200px;font-size:26px;font-weight:700;color:{FALSE_C}", "거짓으로 봐요") + p(f"font-family:{MONO};font-size:26px;font-weight:700;color:{FALSE_C}", e('false 0 "" null undefined NaN')) + '</div>'
          + '<div style="display:flex;flex-direction:row;gap:14px;align-items:center">' + p(f"width:200px;font-size:26px;font-weight:700;color:{SUB}", "글자 → 숫자") + p(f"font-family:{MONO};font-size:26px;font-weight:700;color:{BL}", e('Number("3") → 3')) + '</div>'
          + '<div style="display:flex;flex-direction:row;gap:14px;align-items:center">' + p(f"width:200px;font-size:26px;font-weight:700;color:{SUB}", "실행하기") + p(f"font-family:{MONO};font-size:26px;font-weight:700;color:{INK}", e('node main.js')) + p(f"font-size:26px;color:{SUB}", "짧은 식은 node만 치고 &gt; 뒤에") + '</div></div>')
-W("cheatsheet", o, "오늘 쓴 모양을 한 장에 모았어요. 비교는 늘 등호 세 개, 범위와 섞인 조건은 if와 else if, 둘 중 하나는 삼항, 정해진 값은 switch와 break예요. 아래에는 거짓으로 보는 값 여섯 개, 글자를 숫자로 바꾸는 법, 실행하는 명령을 적었어요. 68에서 반복문을 배워요.")
+W("cheatsheet", o, "오늘 쓴 모양을 한 장에 모았어요. 비교는 늘 등호 세 개, 범위와 섞인 조건은 if와 else if, 둘 중 하나는 삼항, 정해진 값은 switch와 break예요. 아래에는 거짓으로 보는 값 여섯 개, 글자를 숫자로 바꾸는 법, 실행하는 명령을 적었어요. 3강에서 반복문을 배워요.")
 
 # ---------- order and toc ----------
 want = ["cover", "toc", "setup", "why", "bigpic", "smallest",
@@ -1104,7 +1104,7 @@ for i, (ic, c_, h, a, b) in enumerate(parts_):
 t.append(f'<p style="position:absolute;left:96px;top:880px;font-size:30px;color:{SUB}">{page["setup"]}쪽은 준비, {page["trouble"]}–{page["cheatsheet"]}쪽은 막힐 때와 정리, 한 장 요약이에요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
     f.write("\n".join(t) + "\n<aside>" + e("1파트에서 조건이 왜 필요한지 보고 가장 작은 if를 돌려요. 2파트는 산술 연산과 형 변환, 3파트는 비교와 논리, 참 같은 값이에요. 4파트에서 if, else if, 삼항, switch를 파이썬과 견줘요. 5파트는 오류 없이 틀리는 함정과 파이썬 습관, 6파트는 주문 금액, 영업 시간, 폼 값 검사예요.") + "</aside>\n</section>\n")
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-02T09:00:00Z"}, "lists": "js", "title": "JS 2: 연산과 조건", "order": ORDER, "sections": SECTIONS,
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-02T09:00:00Z"}, "lists": "js", "title": "연산자와 조건문", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},
         "designSystems": []}

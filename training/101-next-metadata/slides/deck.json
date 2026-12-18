@@ -5,7 +5,7 @@
     "at": "2026-12-14T14:00:00Z"
   },
   "lists": "js",
-  "title": "Next.js 8: 메타데이터와 SEO",
+  "title": "메타데이터와 SEO",
   "order": [
     "cover",
     "toc",
@@ -54,7 +54,7 @@
       "start": "p3tpl"
     },
     "p4": {
-      "description": "94와 비교",
+      "description": "1강과 비교",
       "start": "cmp1"
     },
     "p5": {

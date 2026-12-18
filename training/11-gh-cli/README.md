@@ -1,4 +1,4 @@
-# 11 · 터미널에서 GitHub 다루기 (gh)
+# 터미널과 Git 11강 · GitHub CLI 사용하기
 
 > GitHub 웹사이트에서 버튼으로 하던 일을 터미널 명령 `gh`(GitHub CLI)로 해요. 브라우저 코드로 로그인하고, 이미 있는 레포를 받고, 새 레포를 만들어요. 레포를 지울 때 권한이 모자라서 막히는 장면과 `gh auth refresh`로 권한을 더하는 법도 봐요. 마지막에 이슈와 PR을 다루는 간단한 명령을 써요. 커밋과 push는 지금까지처럼 git으로 해요.
 
@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/11-gh-cli/gh-cli-slides.html) · [PDF 받기](https://axroadmap.com/decks/11-gh-cli/gh-cli-slides.pdf) | [10 · VS Code에서 Jupyter 노트북 쓰기](../10-vscode-jupyter) | [12 · 파이썬 기초 1 (변수, 타입, 연산)](../12-python-basics) |
+| [브라우저로 열기](https://axroadmap.com/decks/11-gh-cli/gh-cli-slides.html) · [PDF 받기](https://axroadmap.com/decks/11-gh-cli/gh-cli-slides.pdf) | [터미널과 Git 10강 · Jupyter 노트북 사용하기](../10-vscode-jupyter) | [터미널과 Git 12강 · 팀 저장소 처음 설정하기](../121-team-repo-setup) |
 
 <!-- /curriculum:top -->
 
@@ -26,11 +26,11 @@
 
 | 필요한 것 | 배운 곳 |
 | --- | --- |
-| `git add`, `git commit -m`, `git push origin main` | 02 |
-| 브랜치와 Pull Request | 03 |
-| 팀 레포 `team-intro` | 06 |
-| PR Merge 버튼 세 가지 | 08 |
-| Homebrew (Mac) | 09 |
+| `git add`, `git commit -m`, `git push origin main` | 2강 |
+| 브랜치와 Pull Request | 3강 |
+| 팀 레포 `team-intro` | 6강 |
+| PR Merge 버튼 세 가지 | 8강 |
+| Homebrew (Mac) | 9강 |
 
 ## 구성
 
@@ -67,7 +67,7 @@ gh는 git을 대신하지 않아요. 커밋과 push는 계속 git으로 해요.
 
 화살표로 고르고 Enter로 정해요. 질문이 끝나면 터미널에 나온 여덟 글자 코드를 브라우저(`github.com/login/device`)에 넣고 Continue, Authorize github를 눌러요.
 
-세 번째 질문에서 Yes를 고르면 git도 gh 로그인을 써요. 02의 첫 push에서 뜨던 로그인 창이나 토큰 입력 창이 더는 뜨지 않아요.
+세 번째 질문에서 Yes를 고르면 git도 gh 로그인을 써요. 2강의 첫 push에서 뜨던 로그인 창이나 토큰 입력 창이 더는 뜨지 않아요.
 
 ### 토큰과 권한(scope)
 
@@ -117,7 +117,7 @@ gh auth status                        # Logged in to github.com account 내아�
 
 ```bash
 cd ~/practice
-gh repo clone kim/team-intro          # 06에서 받은 폴더가 이미 있으면 건너뛰어요
+gh repo clone kim/team-intro          # 6강에서 받은 폴더가 이미 있으면 건너뛰어요
 cd team-intro
 git remote -v                         # origin  https://github.com/kim/team-intro.git
 gh repo view                          # 레포 이름과 README
@@ -244,6 +244,6 @@ gh는 스크립트로 진짜 github.com에 로그인할 수 없어요. 그래서
 
 <!-- curriculum:nav -->
 
-[← 이전: 10 · VS Code에서 Jupyter 노트북 쓰기](../10-vscode-jupyter) · [커리큘럼](../README.md) · [다음: 12 · 파이썬 기초 1 (변수, 타입, 연산) →](../12-python-basics)
+[← 이전: 터미널과 Git 10강 · Jupyter 노트북 사용하기](../10-vscode-jupyter) · [커리큘럼](../README.md) · [다음: 터미널과 Git 12강 · 팀 저장소 처음 설정하기 →](../121-team-repo-setup)
 
 <!-- /curriculum:nav -->

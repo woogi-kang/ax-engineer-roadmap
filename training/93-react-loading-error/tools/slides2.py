@@ -126,11 +126,11 @@ o.append(EA.html() + EB.html())
 o.append(EA.tint(1, 0, 3, BADC, 0.22))
 o.append(EB.tint(2, 0, 5, OKC, 0.22))
 o.append(p(f"position:absolute;left:96px;top:{EA.top + EA.h + 28}px;width:760px;font-size:30px;font-weight:900;line-height:1.4;color:{BADC}", "try가 열려 있는 시간: 순식간", fade(1)))
-o.append(p(f"position:absolute;left:96px;top:{EA.top + EA.h + 84}px;width:760px;font-size:26px;line-height:1.45;color:{SUB}", "loadMenus()는 Promise만 돌려주고 바로 다음 줄로 가요. 78의 Promise { &lt;pending&gt; }가 바로 이거예요", fade(1)))
+o.append(p(f"position:absolute;left:96px;top:{EA.top + EA.h + 84}px;width:760px;font-size:26px;line-height:1.45;color:{SUB}", "loadMenus()는 Promise만 돌려주고 바로 다음 줄로 가요. 자바스크립트 12강의 Promise { &lt;pending&gt; }가 바로 이거예요", fade(1)))
 o.append(p(f"position:absolute;left:984px;top:{EB.top + EB.h + 28}px;width:840px;font-size:30px;font-weight:900;line-height:1.4;color:{OKC}", "try가 열려 있는 시간: 서버가 답할 때까지", fade(2)))
 o.append(p(f"position:absolute;left:984px;top:{EB.top + EB.h + 84}px;width:840px;font-size:26px;line-height:1.45;color:{SUB}", "await 줄에서 함수가 멈춰 기다려요. 그 사이 오류가 나면 try가 받아요", fade(2)))
 o.append(why("오류가 터지는 줄이 try 안에 있어야 해서, try를 부르는 곳이 아니라 await가 있는 곳에 둬요.", 3))
-W("ob4", o, "왼쪽은 함수를 부르는 곳에 try를 둔 모양이에요. loadMenus 함수를 부르면 함수는 서버를 기다리지 않고 약속, 즉 Promise만 돌려줘요. 78에서 본 Promise 대기 중이 바로 이거예요. try는 그 Promise를 받자마자 다음 줄로 가서 끝나 버려요. 오른쪽은 함수 안에서 await를 쓴 모양이에요. await가 있는 줄에서 함수가 멈춰서 서버의 답을 기다리고, 그동안 try는 열려 있어요. 오류가 나면 그 자리에서 바로 catch로 가요. 오류가 터지는 줄이 try 안에 있느냐가 기준이에요." + PRET)
+W("ob4", o, "왼쪽은 함수를 부르는 곳에 try를 둔 모양이에요. loadMenus 함수를 부르면 함수는 서버를 기다리지 않고 약속, 즉 Promise만 돌려줘요. 자바스크립트 12강에서 본 Promise 대기 중이 바로 이거예요. try는 그 Promise를 받자마자 다음 줄로 가서 끝나 버려요. 오른쪽은 함수 안에서 await를 쓴 모양이에요. await가 있는 줄에서 함수가 멈춰서 서버의 답을 기다리고, 그동안 try는 열려 있어요. 오류가 나면 그 자리에서 바로 catch로 가요. 오류가 터지는 줄이 try 안에 있느냐가 기준이에요." + PRET)
 
 # the fix
 o = [sec("ob5")] + head(P4, "try와 catch를 async 함수 안, await 둘레로 옮겨요")
@@ -238,7 +238,7 @@ o.append(e9b.html())
 o.append(e9b.tint(3, e9b.find("setTryCount"), 1, TRYC, 0.30))
 o.append(tag(1260, e9b.top + e9b.h + 30, "누르면 숫자가 1 올라요", TRYC, 3, 26, lead=False))
 o.append(why("버튼에서 loadMenus를 직접 부르려면 함수를 effect 밖으로 꺼내야 해서, 숫자를 바꿔 effect가 다시 돌게 해요.", 4))
-W("rt1", o, "실패했을 때 손님이 직접 다시 시도할 수 있게 버튼을 달아요. 가장 간단한 방법은 숫자 state 하나예요. tryCount를 0에서 시작하고, useEffect의 의존성 배열에 넣어요. 88에서 배운 대로 배열 안의 값이 바뀌면 effect가 다시 실행돼요. 버튼을 누르면 setTryCount로 숫자를 1 올려요. 그러면 effect가 다시 돌고 loadMenus가 같은 요청을 다시 보내요. 다시 시작할 때는 loading을 true로, error를 null로 되돌려요. 다시 시도 버튼은 error가 있을 때의 안내 상자 안에 넣었어요." + PRET + CLIP)
+W("rt1", o, "실패했을 때 손님이 직접 다시 시도할 수 있게 버튼을 달아요. 가장 간단한 방법은 숫자 state 하나예요. tryCount를 0에서 시작하고, useEffect의 의존성 배열에 넣어요. 9강에서 배운 대로 배열 안의 값이 바뀌면 effect가 다시 실행돼요. 버튼을 누르면 setTryCount로 숫자를 1 올려요. 그러면 effect가 다시 돌고 loadMenus가 같은 요청을 다시 보내요. 다시 시작할 때는 loading을 true로, error를 null로 되돌려요. 다시 시도 버튼은 error가 있을 때의 안내 상자 안에 넣었어요." + PRET + CLIP)
 
 o = [sec("rt2")] + head(P6, "서버를 끄고 켜면서 세 화면을 확인해요")
 BW2 = 560
@@ -322,7 +322,7 @@ for k, (when, what, code_, c) in enumerate(RCP):
                  + p(f"width:340px;font-size:30px;font-weight:700;color:{c}", e(what))
                  + p(f"flex:1;font-family:{MONO};font-size:24px;color:{SUB};white-space:pre", light(code_)) + '</div>')
 o.append(f'<div{STAGGER(1, 70)} style="position:absolute;left:96px;top:200px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
-W("recap", o, "오늘 배운 것을 언제 쓰는지로 정리해요. 서버를 기다리는 동안 안내하려면 loading state를 만들어요. 실패했을 때 안내하려면 error state를 만들어요. 실패할 수 있는 await는 async 함수 안에서 try로 감싸요. 404나 500도 실패로 다루려면 res.ok를 확인하고 throw해요. 성공해도 실패해도 loading은 finally에서 한 번에 꺼요. 다시 시도 버튼은 숫자 state를 의존성 배열에 넣어서 만들어요. 88의 useState와 useEffect, 92의 fetch와 async await에 이어서 붙이는 내용이에요.")
+W("recap", o, "오늘 배운 것을 언제 쓰는지로 정리해요. 서버를 기다리는 동안 안내하려면 loading state를 만들어요. 실패했을 때 안내하려면 error state를 만들어요. 실패할 수 있는 await는 async 함수 안에서 try로 감싸요. 404나 500도 실패로 다루려면 res.ok를 확인하고 throw해요. 성공해도 실패해도 loading은 finally에서 한 번에 꺼요. 다시 시도 버튼은 숫자 state를 의존성 배열에 넣어서 만들어요. 9강의 useState와 useEffect, 13강의 fetch와 async await에 이어서 붙이는 내용이에요.")
 
 o = [sec("cheatsheet", bg="#FFFFFF")] + head("한 장 요약", "서버 데이터 loading과 error를 다룰 때 쓰는 줄")
 CA = [("state 셋", 'const [menus, setMenus] = useState<Menu[]>([]);\nconst [loading, setLoading] = useState(true);\nconst [error, setError] = useState<string | null>(null);'),
@@ -376,7 +376,7 @@ for i, (ic, c, h, a_, b_) in enumerate(PARTS):
 t.append(f'<p style="position:absolute;left:96px;top:880px;font-size:30px;color:{SUB}">{page.get("trouble", 0)}–{page.get("cheatsheet", 0)}쪽은 막힐 때, 정리, 한 장 요약이에요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
     f.write("\n".join(t) + "\n<aside>" + e("1파트는 서버가 느리거나 꺼졌을 때 화면이 어떻게 보이는지, 그리고 요청의 세 상태를 봐요. 2파트는 loading state를 만들고 실패하면 계속 로딩인 것을 확인해요. 3파트는 try, catch, finally와 res.ok, error 화면을 붙여요. 4파트는 수업에서 try와 catch를 async 함수 밖에 두었을 때 오류가 잡히지 않은 일을 시간 순서로 풀어요. 5파트는 자주 나는 실수 둘이고, 6파트는 다시 시도 버튼과 직접 확인하는 방법이에요. 끝에는 막힐 때 보는 표와 정리를 모았어요.") + "</aside>\n</section>\n")
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-09T05:00:00Z"}, "lists": "js", "title": "React 14: 서버 데이터의 loading과 error 다루기", "order": ORDER, "sections": SECTIONS,
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-09T05:00:00Z"}, "lists": "js", "title": "로딩과 오류 상태 처리", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},
         "designSystems": []}

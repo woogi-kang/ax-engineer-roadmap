@@ -23,7 +23,7 @@ for k, (a_, b_, c_) in enumerate(EX):
     o.append(f'<svg{fade(4)} viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px"><path d="M{96 + 2 * 590 - 18},{y + 50} L{96 + 2 * 590 - 60},{y + 50} L{96 + 2 * 590 - 60},445" fill="none" stroke="{FX}" stroke-width="2"/></svg>')
 o.append(note(96, 540, 1040, "컴포넌트 함수는 화면 모양을 돌려주는 곳이에요.<br>탭 제목, 타이머처럼 화면 밖을 건드리는 일은 그린 다음으로 미뤄요.", INK, 30, rise(5)))
 o.append(tag(96, 960, "React 화면 밖의 일을 그리기와 떼어 두는 칸이 useEffect예요", INK, 6, 30, lead=False))
-W("fxwhy", o, "useEffect는 화면을 다 그린 다음에 실행할 일을 맡아요. React가 화면을 그리는 순서를 다시 봐요. 먼저 컴포넌트 함수를 불러 JSX를 받고, 그걸 브라우저 화면에 반영해요. useEffect에 넣은 함수는 그다음에 실행돼요. 어떤 일을 여기에 넣냐면, React가 그리는 화면 밖을 건드리는 일이에요. 브라우저 탭의 제목을 바꾸거나, 1초마다 숫자를 올리는 타이머를 켜거나, 서버에서 메뉴를 받아 오는 일이에요. 서버에서 받아 오는 fetch는 78의 비동기와 이어지는데, 서버를 배우는 백엔드 수업에서 다뤄요. 오늘은 탭 제목과 타이머로 연습해요.", ("p4", "useEffect"))
+W("fxwhy", o, "useEffect는 화면을 다 그린 다음에 실행할 일을 맡아요. React가 화면을 그리는 순서를 다시 봐요. 먼저 컴포넌트 함수를 불러 JSX를 받고, 그걸 브라우저 화면에 반영해요. useEffect에 넣은 함수는 그다음에 실행돼요. 어떤 일을 여기에 넣냐면, React가 그리는 화면 밖을 건드리는 일이에요. 브라우저 탭의 제목을 바꾸거나, 1초마다 숫자를 올리는 타이머를 켜거나, 서버에서 메뉴를 받아 오는 일이에요. 서버에서 받아 오는 fetch는 자바스크립트 12강의 비동기와 이어지는데, 서버를 배우는 백엔드 수업에서 다뤄요. 오늘은 탭 제목과 타이머로 연습해요.", ("p4", "useEffect"))
 
 # shape + title example
 o = [sec("shape")] + head(P4, "useEffect(할 일, [언제]) 두 칸을 넘겨요")
@@ -49,7 +49,7 @@ o.append(f'<div{rise(4)}>' + bt1.html() + '</div>')
 o.append(box(4, BX + 14, 440 + 4, 420, 46, GR, 4, 10))
 o.append(tag(BX, 440 + bt1.h + 50, "모카를 치니 탭 제목이 바뀌어요", GR, 4, 26, lead=False))
 o.append(why("탭 제목은 React가 그리는 JSX 밖에 있어서 그린 다음에 따로 바꿔요", 5))
-W("shape", o, "useEffect에는 두 가지를 넘겨요. 첫째는 그린 다음에 실행할 함수예요. 둘째는 의존성 배열이라고 부르는 대괄호예요. 여기에 적은 값이 바뀐 다음에만 함수를 다시 실행해요. 아래는 검색창에 친 글자를 브라우저 탭 제목에 보여 주는 코드예요. 탭 제목은 document.title로 바꿔요. 74에서 본 document예요. keyword가 바뀔 때만 실행하면 되니 대괄호에 keyword를 적어요. 처음 열면 우리 카페, 모카를 치면 모카 찾는 중 - 우리 카페로 바뀌어요." + SHOT + PRET + " 탭 모양은 브라우저를 따라 그린 그림이고, 탭 글자는 그때 document.title을 읽은 실제 값이에요.")
+W("shape", o, "useEffect에는 두 가지를 넘겨요. 첫째는 그린 다음에 실행할 함수예요. 둘째는 의존성 배열이라고 부르는 대괄호예요. 여기에 적은 값이 바뀐 다음에만 함수를 다시 실행해요. 아래는 검색창에 친 글자를 브라우저 탭 제목에 보여 주는 코드예요. 탭 제목은 document.title로 바꿔요. 자바스크립트 8강에서 본 document예요. keyword가 바뀔 때만 실행하면 되니 대괄호에 keyword를 적어요. 처음 열면 우리 카페, 모카를 치면 모카 찾는 중 - 우리 카페로 바뀌어요." + SHOT + PRET + " 탭 모양은 브라우저를 따라 그린 그림이고, 탭 글자는 그때 document.title을 읽은 실제 값이에요.")
 
 # dependency forms
 o = [sec("deps")] + head(P4, "대괄호를 어떻게 적느냐에 따라 실행되는 때가 달라요")
@@ -90,7 +90,7 @@ em_ = Ed(96, 190, 1000, MAIN_TSX, fname="main.tsx", fs=24, path="my-cafe › src
 o.append(em_.html())
 i_sm = em_.find("<StrictMode>")
 o.append(em_.tint(1, i_sm, 3, RC, 0.22))
-o.append(tag(em_.end(i_sm) + 30, em_.cy(i_sm), "81에서 Vite가 넣어 둔 줄", RC, 1, 24))
+o.append(tag(em_.end(i_sm) + 30, em_.cy(i_sm), "2강에서 Vite가 넣어 둔 줄", RC, 1, 24))
 c0 = logs("effects", "fx0")
 o.append(console(1150, 190, 674, c0, 21, rise(2)))
 yy = 190 + 48 + 52 * 3
@@ -98,7 +98,7 @@ o.append(box(3, 1144, 190 + 48 - 2, 686, 52 * 3 + 4, GRAY, 3, 8))
 o.append(tag(1150, 190 + 48 + 52 * 6 + 40, "그리고, 정리하고, 다시 그려 봐요", RC, 3, 26, lead=False))
 o.append(note(96, em_.top + em_.h + 60, 1000, "StrictMode는 npm run dev로 개발할 때만 이렇게 해요.<br>정리 함수를 빠뜨린 곳이 있으면 이때 드러나요(다음 장).", INK, 28, rise(4)))
 o.append(tag(96, 960, "지우지 말고 두세요. 두 번 찍혀도 잘못된 게 아니에요", INK, 5, 28, lead=False))
-W("strict", o, "처음 열 때 Console에 A, B, C가 두 번씩 찍힌 까닭은 main.tsx의 StrictMode 때문이에요. 81에서 Vite가 프로젝트를 만들 때 App을 StrictMode로 감싸 뒀어요. StrictMode는 개발 중에만 컴포넌트를 한 번 그리고, 지운 셈 치고, 다시 그려 봐요. 그래서 useEffect도 두 번 실행돼요. 2파트에서 그려요 줄이 두 번씩 찍힌 것도 같은 까닭이에요. 왜 이런 일을 하냐면, 뒷정리를 빠뜨린 코드가 있으면 이때 문제가 바로 보이거든요. 다음 장의 타이머가 그 예예요. 수강생이 배포하는 화면에서는 한 번만 실행돼요. StrictMode 줄은 지우지 않아요." + CONS + " main.tsx는 Vite가 만든 그대로라 작은따옴표와 세미콜론 없는 모양이에요.")
+W("strict", o, "처음 열 때 Console에 A, B, C가 두 번씩 찍힌 까닭은 main.tsx의 StrictMode 때문이에요. 2강에서 Vite가 프로젝트를 만들 때 App을 StrictMode로 감싸 뒀어요. StrictMode는 개발 중에만 컴포넌트를 한 번 그리고, 지운 셈 치고, 다시 그려 봐요. 그래서 useEffect도 두 번 실행돼요. 2파트에서 그려요 줄이 두 번씩 찍힌 것도 같은 까닭이에요. 왜 이런 일을 하냐면, 뒷정리를 빠뜨린 코드가 있으면 이때 문제가 바로 보이거든요. 다음 장의 타이머가 그 예예요. 수강생이 배포하는 화면에서는 한 번만 실행돼요. StrictMode 줄은 지우지 않아요." + CONS + " main.tsx는 Vite가 만든 그대로라 작은따옴표와 세미콜론 없는 모양이에요.")
 
 # timer without cleanup
 o = [sec("timerbad")] + head(P4, "타이머를 정리하지 않으면 1초에 2씩 올라가요")
@@ -122,7 +122,7 @@ for k in range(2):
     o.append(f'<div{WIPE(3)}{DELAY(k * 200)} style="position:absolute;left:260px;top:{y + 22}px;width:1000px;height:6px;background:{FX};border-radius:3px"></div>')
     for t in range(4):
         o.append(p(f"position:absolute;left:{300 + t * 250}px;top:{y}px;padding:4px 14px;border-radius:999px;background:#FFFFFF;border:2px solid {FX};font-size:22px;font-weight:700;color:{FX}", "+1", rise(3) + DELAY(200 + t * 100 + k * 50)))
-W("timerbad", o, "주문하고 몇 초 지났는지 보여 주는 WaitTimer를 만들어요. 처음 한 번만 타이머를 켜면 되니 useEffect의 대괄호는 비워요. 69에서 본 setTimeout처럼, setInterval은 함수를 1초마다 되풀이해서 불러요. 그 함수가 setSec로 1씩 올려요. 그런데 열고 4초쯤 지나 보니 숫자가 그 두 배예요. StrictMode가 처음에 useEffect를 두 번 실행해서 타이머가 두 개 켜졌기 때문이에요. 타이머 두 개가 1초마다 1씩 올리니 1초에 2씩 올라가요. StrictMode가 없더라도 이 카드가 화면에서 사라질 때 타이머는 계속 돌아요. 켠 것은 끄는 코드도 같이 적어야 해요." + SHOT + PRET)
+W("timerbad", o, "주문하고 몇 초 지났는지 보여 주는 WaitTimer를 만들어요. 처음 한 번만 타이머를 켜면 되니 useEffect의 대괄호는 비워요. 자바스크립트 4강에서 본 setTimeout처럼, setInterval은 함수를 1초마다 되풀이해서 불러요. 그 함수가 setSec로 1씩 올려요. 그런데 열고 4초쯤 지나 보니 숫자가 그 두 배예요. StrictMode가 처음에 useEffect를 두 번 실행해서 타이머가 두 개 켜졌기 때문이에요. 타이머 두 개가 1초마다 1씩 올리니 1초에 2씩 올라가요. StrictMode가 없더라도 이 카드가 화면에서 사라질 때 타이머는 계속 돌아요. 켠 것은 끄는 코드도 같이 적어야 해요." + SHOT + PRET)
 
 # cleanup
 o = [sec("cleanup")] + head(P4, "useEffect에서 함수를 돌려주면 뒷정리를 맡아요")
@@ -163,7 +163,7 @@ bm2 = Browser(674, 620, 520, "guard", h_css=300)
 o.append(f'<div{rise(3)}>' + bm2.html() + '</div>')
 o.append(box(3, *bm2.rect(qty_span("guard", "guard"), 4), GR, 4, 8))
 o.append(tag(674 + 560, 700, "+ 한 번, − 세 번을 눌러도 0잔에서 멈춰요", GR, 3, 26, lead=False, w=560))
-W("eminus", o, "− 버튼을 달고 setQty(qty - 1)만 적으면 오류 없이 -2잔까지 내려가요. state는 어떤 값이든 받아 주니 말이 안 되는 값은 직접 막아야 해요. minus 함수를 만들어 qty가 0보다 클 때만 setQty를 불러요. 67의 if예요. 버튼에서는 onClick={() => minus()}로 이 함수를 불러요. +를 한 번 누르고 −를 세 번 눌러도 0잔에서 멈춰요." + SHOT + PRET)
+W("eminus", o, "− 버튼을 달고 setQty(qty - 1)만 적으면 오류 없이 -2잔까지 내려가요. state는 어떤 값이든 받아 주니 말이 안 되는 값은 직접 막아야 해요. minus 함수를 만들어 qty가 0보다 클 때만 setQty를 불러요. 자바스크립트 2강의 if예요. 버튼에서는 onClick={() => minus()}로 이 함수를 불러요. +를 한 번 누르고 −를 세 번 눌러도 0잔에서 멈춰요." + SHOT + PRET)
 
 o = [sec("eloop1")] + head(P5, "함수 몸통에서 setQty를 부르면 화면이 하얘져요")
 el1 = edf("loopbody", fs=22, w=1100, top=190, b=next(k for k, l in enumerate(L("loopbody")) if l.strip() == "return (") + 1)
@@ -180,7 +180,7 @@ LP = ["그려요", "setQty", "다시 그려요", "setQty", "…"]
 for k, t_ in enumerate(LP):
     a_ = k * 2 * 3.14159 / 5
 o.append(note(BX, 650, BW, "그리기, setQty, 다시 그리기가 끝없이 돌아서 React가 멈춰요.<br>값은 버튼을 누를 때(onClick) 바꿔요.", INK, 26, rise(3)))
-W("eloop1", o, "setQty를 함수 몸통에 바로 적으면 화면이 하얗게 비어요. F12 Console에는 Too many re-renders, 다시 그리기가 너무 많다는 오류가 있어요. 그릴 때마다 setQty를 부르고, setQty는 다시 그리게 하고, 다시 그리면 또 setQty를 부르니 끝이 없어요. React가 이걸 알아채고 멈춘 거예요. state는 버튼을 누를 때처럼 무슨 일이 생겼을 때 바꿔요. onClick={setQty(qty + 1)}처럼 괄호까지 적어도 그릴 때 바로 불려서 같은 오류가 나요. 그 차이는 89에서 자세히 봐요." + SHOT + PRET + CONS)
+W("eloop1", o, "setQty를 함수 몸통에 바로 적으면 화면이 하얗게 비어요. F12 Console에는 Too many re-renders, 다시 그리기가 너무 많다는 오류가 있어요. 그릴 때마다 setQty를 부르고, setQty는 다시 그리게 하고, 다시 그리면 또 setQty를 부르니 끝이 없어요. React가 이걸 알아채고 멈춘 거예요. state는 버튼을 누를 때처럼 무슨 일이 생겼을 때 바꿔요. onClick={setQty(qty + 1)}처럼 괄호까지 적어도 그릴 때 바로 불려서 같은 오류가 나요. 그 차이는 10강에서 자세히 봐요." + SHOT + PRET + CONS)
 
 o = [sec("eloop2")] + head(P5, "대괄호 없는 useEffect에서 setQty를 부르면 끝없이 돌아요")
 el2 = edf("loopfx", fs=22, w=1100, top=190, b=next(k for k, l in enumerate(L("loopfx")) if l.strip() == "return (") + 1)
@@ -243,7 +243,7 @@ o.append(f'<div{rise(4)}>' + bf2.html() + '</div>')
 d1 = dom("final", "final1")
 LBX = 1330
 labels = [(1, "useState로 카드마다 수량", [s for s in d1["span"] if s["text"].endswith("잔")][0]["rect"], VAL, bf1),
-          (2, "품절이면 버튼 대신 안내 (87의 삼항)", [x for x in d1["p"] if "품절이에요" in x["text"]][0]["rect"], GRAY, bf1),
+          (2, "품절이면 버튼 대신 안내 (8강의 삼항)", [x for x in d1["p"] if "품절이에요" in x["text"]][0]["rect"], GRAY, bf1),
           (3, "if로 0 밑으로 안 내려가요", btn("final", "final1", "−"), GR, bf1)]
 for od, t_, r_, c_, b_ in labels:
     x_, y_, w_, h_ = b_.rect(r_, 6)
@@ -259,7 +259,7 @@ for k, (a_, b_, c_) in enumerate(LST):
              + p(f"margin-top:12px;font-family:{MONO};font-size:24px;font-weight:700;color:{c_}", e(a_))
              + p(f"margin-top:4px;font-size:22px;color:{SUB}", e(b_)) + '</div>')
 o.append(tag(680, 190 + bf2.h + 44, "모를 치니 모카만 남고 1잔도 그대로예요", INK, 4, 24, lead=False, w=560))
-W("xmenu", o, "오늘 배운 것을 모두 모아 메뉴판을 완성해요. 카드마다 qty state가 있어서 아메리카노는 2잔, 모카는 1잔이에요. 라떼는 품절이라 87의 삼항으로 버튼 대신 오늘은 품절이에요를 보여 줘요. − 버튼은 if로 0잔 밑으로 안 내려가요. MenuList에는 검색어 keyword state가 있고, filter와 map으로 찾는 메뉴만 그려요. useEffect는 keyword가 바뀔 때 탭 제목을 바꿔요. 모를 치니 모카만 남았는데 모카 카드는 그대로 화면에 있었으니 1잔이 남아 있어요. 오른쪽 목록은 화면의 어느 부분에 무엇을 썼는지예요. 코드 전문은 챕터 README의 실습에 있어요." + SHOT + " 탭 모양은 브라우저를 따라 그린 그림이고, 탭 글자는 그때 document.title을 읽은 실제 값이에요.", ("p6", "실제 상황"))
+W("xmenu", o, "오늘 배운 것을 모두 모아 메뉴판을 완성해요. 카드마다 qty state가 있어서 아메리카노는 2잔, 모카는 1잔이에요. 라떼는 품절이라 8강의 삼항으로 버튼 대신 오늘은 품절이에요를 보여 줘요. − 버튼은 if로 0잔 밑으로 안 내려가요. MenuList에는 검색어 keyword state가 있고, filter와 map으로 찾는 메뉴만 그려요. useEffect는 keyword가 바뀔 때 탭 제목을 바꿔요. 모를 치니 모카만 남았는데 모카 카드는 그대로 화면에 있었으니 1잔이 남아 있어요. 오른쪽 목록은 화면의 어느 부분에 무엇을 썼는지예요. 코드 전문은 챕터 README의 실습에 있어요." + SHOT + " 탭 모양은 브라우저를 따라 그린 그림이고, 탭 글자는 그때 document.title을 읽은 실제 값이에요.", ("p6", "실제 상황"))
 
 o = [sec("xbanner")] + head(P6, "오늘의 추천: 3초마다 바뀌는 띠")
 ex = edf("banner", "components/TodayPick.tsx", fs=19, w=1060, top=190, a=0, folds=None)
@@ -278,7 +278,7 @@ for k, (sh, lab) in enumerate(SH):
     bb_ = Browser(1200, y, 624, sh, h_css=92, y0=96)
     o.append(f'<div{rise(3 + k)}>' + bb_.html() + '</div>')
     o.append(sat_label(1200, y + bb_.h + 8, lab, GRAY, rise(3 + k), 22))
-W("xbanner", o, "메뉴판 맨 위에 오늘의 추천 띠를 달아요. 추천 메뉴 세 개를 배열에 두고, 몇 번째를 보여 줄지 index state에 담아요. 처음 그린 뒤 한 번만 타이머를 켜면 되니 대괄호는 비워요. 3초마다 setIndex((prev) => (prev + 1) % picks.length)로 다음 번호로 넘어가요. 67의 나머지 %라서 2 다음은 0으로 돌아가요. 지금 값으로 다음 값을 계산하니 prev 모양을 써요. 정리 함수에서 clearInterval로 타이머를 끄니 StrictMode에서도 3초에 한 칸씩만 넘어가요. 오른쪽은 열고 0초, 3초, 6초에 찍은 화면이에요." + SHOT + PRET)
+W("xbanner", o, "메뉴판 맨 위에 오늘의 추천 띠를 달아요. 추천 메뉴 세 개를 배열에 두고, 몇 번째를 보여 줄지 index state에 담아요. 처음 그린 뒤 한 번만 타이머를 켜면 되니 대괄호는 비워요. 3초마다 setIndex((prev) => (prev + 1) % picks.length)로 다음 번호로 넘어가요. 자바스크립트 2강의 나머지 %라서 2 다음은 0으로 돌아가요. 지금 값으로 다음 값을 계산하니 prev 모양을 써요. 정리 함수에서 clearInterval로 타이머를 끄니 StrictMode에서도 3초에 한 칸씩만 넘어가요. 오른쪽은 열고 0초, 3초, 6초에 찍은 화면이에요." + SHOT + PRET)
 
 # =====================================================================================================================
 # wrap-up
@@ -317,8 +317,8 @@ for k, (when, what, code, c) in enumerate(RCP):
 o.append(f'<div{STAGGER(1, 70)} style="position:absolute;left:96px;top:196px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
 o.append(f'<div{rise(2)} style="position:absolute;left:96px;top:760px;width:1728px;height:160px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:2px solid {LINE};display:flex;flex-direction:row;align-items:center;gap:28px;padding:0 36px">'
          + p(f"font-size:28px;font-weight:700;color:{RC};white-space:nowrap", "다음 챕터")
-         + p(f"font-size:28px;line-height:1.45;color:{INK};word-break:keep-all", "카드마다 qty를 따로 세서 부모 컴포넌트는 모두 몇 잔인지 몰라요. 89에서 state를 부모로 옮기고, 자식은 함수를 불러 알리기만 해요.") + '</div>')
-W("recap", o, "오늘 배운 것을 언제 쓰는지로 정리해요. 누르거나 쳐서 바뀌는 값을 화면에 보여 주려면 useState에 담아요. 지금 값에 이어서 바꿀 때는 prev를 받아요. 배열과 객체는 펼치기로 새로 만들어 넘겨요. 입력창은 value와 onChange 짝으로 다뤄요. 그린 다음에 화면 밖의 일을 할 때는 useEffect를 쓰고, 대괄호로 언제 다시 실행할지 정해요. 타이머처럼 켠 것은 정리 함수로 꺼요. 남은 불편이 하나 있어요. qty가 카드 안에 있으니 부모 컴포넌트는 장바구니에 모두 몇 잔인지 몰라요. 89에서는 state를 부모인 App으로 옮기고, 카드는 부모가 넘겨준 함수를 불러서 알리기만 해요.")
+         + p(f"font-size:28px;line-height:1.45;color:{INK};word-break:keep-all", "카드마다 qty를 따로 세서 부모 컴포넌트는 모두 몇 잔인지 몰라요. 10강에서 state를 부모로 옮기고, 자식은 함수를 불러 알리기만 해요.") + '</div>')
+W("recap", o, "오늘 배운 것을 언제 쓰는지로 정리해요. 누르거나 쳐서 바뀌는 값을 화면에 보여 주려면 useState에 담아요. 지금 값에 이어서 바꿀 때는 prev를 받아요. 배열과 객체는 펼치기로 새로 만들어 넘겨요. 입력창은 value와 onChange 짝으로 다뤄요. 그린 다음에 화면 밖의 일을 할 때는 useEffect를 쓰고, 대괄호로 언제 다시 실행할지 정해요. 타이머처럼 켠 것은 정리 함수로 꺼요. 남은 불편이 하나 있어요. qty가 카드 안에 있으니 부모 컴포넌트는 장바구니에 모두 몇 잔인지 몰라요. 10강에서는 state를 부모인 App으로 옮기고, 카드는 부모가 넘겨준 함수를 불러서 알리기만 해요.")
 
 o = [sec("cheatsheet", bg="#FFFFFF")] + head("한 장 요약", "useState와 useEffect를 쓸 때 적는 줄")
 CA = [("가져오기", 'import { useEffect, useState } from "react";'), ("만들기", "const [qty, setQty] = useState(0);"), ("빈 배열", "useState<string[]>([])"),
@@ -372,7 +372,7 @@ for i, (ic, c, h, a_, b_) in enumerate(PARTS):
 t.append(f'<p style="position:absolute;left:96px;top:880px;font-size:30px;color:{SUB}">{page.get("trouble", 0)}–{page.get("cheatsheet", 0)}쪽은 막힐 때, 정리, 한 장 요약이에요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
     f.write("\n".join(t) + "\n<aside>" + e("오늘은 여섯 파트예요. 1파트는 변수로는 화면이 안 바뀌는 장면에서 시작해 useState와 hook을 만나요. 2파트는 useState를 한 줄씩 읽고, 두 번 불러도 1만 오르는 함정과 배열, 객체 state를 봐요. 3파트는 입력창과 검색, 4파트는 useEffect와 정리 함수예요. 5파트는 자주 나는 오류, 6파트는 메뉴판 완성과 오늘의 추천 띠예요.") + "</aside>\n</section>\n")
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-08T05:00:00Z"}, "lists": "js", "title": "React 9: useState와 useEffect", "order": ORDER, "sections": SECTIONS,
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-08T05:00:00Z"}, "lists": "js", "title": "useState와 useEffect", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},
         "designSystems": []}

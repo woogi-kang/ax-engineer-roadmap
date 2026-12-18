@@ -74,8 +74,8 @@ def S(c, t):
 # cover
 # =====================================================================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#7DD3F0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 92</p>',
-       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">서버에서<br>메뉴 불러오기</h1>',
+       '<p style="font-size:28px;font-weight:700;color:#7DD3F0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · React 13강</p>',
+       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">서버에서<br>데이터 불러오기</h1>',
        '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">메뉴는 서버의 파일에 두고<br>앱은 fetch로 받아 와요</p>']
 cov.append(nbox(1180, 190, 560, 130, "React 앱", "#7FA6F2", "localhost:5173", 2, fill="#252C3A", subc="#C9D2E3"))
 cov.append(nbox(1180, 560, 560, 130, "파이썬 서버", "#5BC48A", "localhost:8000", 2, fill="#252C3A", subc="#C9D2E3"))
@@ -84,7 +84,7 @@ cov.append(svgpath("cov-up", "M1330,560 L1330,445"))
 cov.append(arrow(1460, 330, 1460, 556, "#7FA6F2", 3, 5, 20))
 cov.append(p(f"position:absolute;left:1230px;top:420px;width:200px;padding:8px 0;border-radius:12px;background:#2AA7A0;text-align:center;font-family:{MONO};font-size:26px;font-weight:700;color:{INK}", "menus.json", PATH(4, "cov-up", 1400)))
 cov.append(p(f"position:absolute;left:1180px;top:760px;width:560px;text-align:center;font-family:{MONO};font-size:26px;color:#8D97AA", 'fetch("/api/menus.json")', fade(3)))
-W("cover", cov, "오늘은 메뉴를 코드 밖의 파일로 빼고, React 앱이 서버에서 받아 오는 방법을 배워요. 89까지는 메뉴를 menu.ts 안에 적어 뒀어요. 이번에는 파이썬으로 간단한 서버를 켜서 menus.json을 내려 주고, 앱이 fetch로 그 파일을 불러와요. 포트가 달라서 생기는 CORS는 한 장으로만 보고, 자세한 건 백엔드에서 배워요. 느릴 때와 서버가 꺼졌을 때의 화면은 다음 챕터예요.")
+W("cover", cov, "오늘은 메뉴를 코드 밖의 파일로 빼고, React 앱이 서버에서 받아 오는 방법을 배워요. 10강까지는 메뉴를 menu.ts 안에 적어 뒀어요. 이번에는 파이썬으로 간단한 서버를 켜서 menus.json을 내려 주고, 앱이 fetch로 그 파일을 불러와요. 포트가 달라서 생기는 CORS는 한 장으로만 보고, 자세한 건 백엔드에서 배워요. 느릴 때와 서버가 꺼졌을 때의 화면은 다음 챕터예요.")
 ORDER.append("toc")
 
 # =====================================================================================================================
@@ -189,7 +189,7 @@ o.append(p(f"position:absolute;left:1040px;top:{196 + exh + 90}px;font-size:26px
 o.append(keys(5, 1040, 196 + exh + 140, "Ctrl+C", 30))
 o.append(p(f"position:absolute;left:1040px;top:{196 + exh + 240}px;width:780px;font-size:26px;line-height:1.5;color:{SUB}", "서버가 도는 동안 이 터미널은 닫지 않고 둬요", fade(5)))
 o.append(why("파이썬에 들어 있는 http.server로 폴더를 그대로 주소로 열어요. 설치할 것도 코드도 없어요.", 6))
-W("pyserver", o, "파이썬 서버는 한 줄이면 켜져요. cafe-server 폴더 안에 api 폴더를 만들고 그 안에 menus.json을 둬요. 터미널에서 그 폴더로 가서 uv run python -m http.server 8000을 쳐요. Serving HTTP on 0.0.0.0 port 8000이 나오면 켜진 거예요. 8000은 포트라고 부르는 서버의 문 번호예요. 주소창에 localhost:8000만 쳐도 폴더 목록이 보여요. 31의 nginx가 폴더의 파일을 그대로 내주던 것과 같은 일이에요. 이 터미널은 서버가 도는 동안 닫지 않고, 끌 때는 그 터미널에서 Ctrl+C를 눌러요." + PYN + SRV)
+W("pyserver", o, "파이썬 서버는 한 줄이면 켜져요. cafe-server 폴더 안에 api 폴더를 만들고 그 안에 menus.json을 둬요. 터미널에서 그 폴더로 가서 uv run python -m http.server 8000을 쳐요. Serving HTTP on 0.0.0.0 port 8000이 나오면 켜진 거예요. 8000은 포트라고 부르는 서버의 문 번호예요. 주소창에 localhost:8000만 쳐도 폴더 목록이 보여요. Docker와 데이터베이스 3강의 nginx가 폴더의 파일을 그대로 내주던 것과 같은 일이에요. 이 터미널은 서버가 도는 동안 닫지 않고, 끌 때는 그 터미널에서 Ctrl+C를 눌러요." + PYN + SRV)
 
 # the file in the browser
 o = [sec("pyjson")] + head(P1, "브라우저로 주소를 열면 파일 내용이 그대로 와요")
@@ -207,7 +207,7 @@ tm, th, tly = term(96, 520, 1728, [("cmd", "uv run python -m http.server 8000"),
 o.append(tmark(tmark(tm, "GET", 4, BRW, 0), "200 -", 4, PYC, -1))
 o.append(tag(96, tly(2) + 80, "GET은 \"가져갈게요\", 200은 \"잘 보냈어요\"예요. 요청이 올 때마다 한 줄씩 찍혀요", SUB, 4, 26, lead=False))
 o.append(caption(860, "앱도 이 주소로 같은 내용을 받아 와요", 5))
-W("pyjson", o, "서버를 켰으니 브라우저로 먼저 열어 봐요. 주소창에 localhost:8000/api/menus.json을 치면 파일 내용이 그대로 보여요. 왼쪽 파일의 한 줄이 브라우저에도 같은 줄로 와요. menus.json은 72에서 배운 JSON이고, 메뉴 하나가 객체 하나인 배열이에요. 서버를 켠 터미널에는 요청이 올 때마다 한 줄이 찍혀요. GET은 가져가겠다는 요청이고 200은 성공이라는 번호예요. 앱도 이 주소로 같은 내용을 받아 와요." + SRV)
+W("pyjson", o, "서버를 켰으니 브라우저로 먼저 열어 봐요. 주소창에 localhost:8000/api/menus.json을 치면 파일 내용이 그대로 보여요. 왼쪽 파일의 한 줄이 브라우저에도 같은 줄로 와요. menus.json은 자바스크립트 7강에서 배운 JSON이고, 메뉴 하나가 객체 하나인 배열이에요. 서버를 켠 터미널에는 요청이 올 때마다 한 줄이 찍혀요. GET은 가져가겠다는 요청이고 200은 성공이라는 번호예요. 앱도 이 주소로 같은 내용을 받아 와요." + SRV)
 
 # =====================================================================================================================
 # Part 2: fetch and async/await in Node
@@ -228,7 +228,7 @@ tm, th, tly = term(96, en.top + en.h + 40, 1180, [("cmd", "node main.js"), ("ok"
 o.append(tmark(tm, n1["out"], 3, PYC, -1))
 o.append(tag(96 + 24 + tt(n1["out"], 40) + 50, tly(1), "200은 성공, ok는 true", PYC, 3, 32))
 o.append(why("fetch는 브라우저와 Node에 들어 있어서 설치하지 않아요. 답이 오기까지 시간이 걸려서 Promise를 줘요.", 4))
-W("fetch1", o, "fetch는 주소를 불러서 서버의 답을 받는 함수예요. 78에서 배운 대로 답이 올 때까지 시간이 걸려서 Promise를 돌려줘요. 그래서 앞에 await를 붙이고, await를 쓰는 함수는 async로 만들어요. 먼저 브라우저 없이 node main.js로 불러 봐요. res.status는 서버가 준 번호이고, res.ok는 그 번호가 200번대인지를 알려 줘요. 200 true가 나오면 잘 받은 거예요." + NODEN)
+W("fetch1", o, "fetch는 주소를 불러서 서버의 답을 받는 함수예요. 자바스크립트 12강에서 배운 대로 답이 올 때까지 시간이 걸려서 Promise를 돌려줘요. 그래서 앞에 await를 붙이고, await를 쓰는 함수는 async로 만들어요. 먼저 브라우저 없이 node main.js로 불러 봐요. res.status는 서버가 준 번호이고, res.ok는 그 번호가 200번대인지를 알려 줘요. 200 true가 나오면 잘 받은 거예요." + NODEN)
 
 o = [sec("fetch2")] + head(P2, "res.json()도 기다려야 하는 Promise예요")
 for k, (key, x, label_, c) in enumerate([("n2", 96, "await 없이", RED), ("n3", 984, "await로 기다려요", PYC)]):
@@ -250,10 +250,10 @@ for k, (key, x, label_, c) in enumerate([("n2", 96, "await 없이", RED), ("n3",
         o.append(ee.boxw(3, i_j, "await", PYC))
         o.append(tag(984, tly(2) + 66, "메뉴 4개, 첫 메뉴는 아메리카노", PYC, 4, 26, lead=False))
 o.append(caption(910, "답이 온 뒤에 몸통(body)을 JSON으로 읽는 일도 시간이 걸려요", 5, SUB, 28))
-W("fetch2", o, "res.json()도 await가 필요해요. 왼쪽처럼 await 없이 찍으면 Promise { <pending> }, 아직 끝나지 않은 약속이 나와요. 서버의 답은 먼저 도착하지만, 그 몸통을 JSON으로 읽는 일에도 시간이 걸려서 Promise를 돌려주기 때문이에요. 오른쪽처럼 await를 붙이면 메뉴 배열이 나와요. 4개이고 첫 메뉴는 아메리카노예요. 72의 JSON.parse와 같은 일인데, 받은 내용을 읽는 것이라 기다려야 해요." + NODEN)
+W("fetch2", o, "res.json()도 await가 필요해요. 왼쪽처럼 await 없이 찍으면 Promise { <pending> }, 아직 끝나지 않은 약속이 나와요. 서버의 답은 먼저 도착하지만, 그 몸통을 JSON으로 읽는 일에도 시간이 걸려서 Promise를 돌려주기 때문이에요. 오른쪽처럼 await를 붙이면 메뉴 배열이 나와요. 4개이고 첫 메뉴는 아메리카노예요. 자바스크립트 7강의 JSON.parse와 같은 일인데, 받은 내용을 읽는 것이라 기다려야 해요." + NODEN)
 
 # fetch3: 78's await shape morphs into 92's
-o = [sec("fetch3")] + head(P2, "78에서 쓴 await 모양에 주소와 res.json()만 바꿔 넣어요")
+o = [sec("fetch3")] + head(P2, "자바스크립트 12강에서 쓴 await 모양에 주소와 res.json()만 바꿔 넣어요")
 A78 = [tok("af", S("kw", "async") + " " + S("kw", "function")) + " " + tok("fn", S("fn", "order")) + "() {",
        "  " + S("kw", "const") + " " + tok("v1", S("var", "coffee")) + " = " + tok("aw", S("ctl", "await")) + " " + tok("call", S("fn", "makeCoffee") + "(" + S("str", '"라떼"') + ")") + ";",
        "  " + tok("use", S("var", "console") + "." + S("fn", "log") + "(" + S("var", "coffee") + ", " + S("str", '"받아 가세요"') + ")") + ";",
@@ -263,14 +263,14 @@ A92 = [tok("af", S("kw", "async") + " " + S("kw", "function")) + " " + tok("fn",
        f'<span{MARK(3)} style="background:rgba(31,138,76,.35);border-radius:6px">' + "  " + S("kw", "const") + " " + S("var", "data") + " = " + S("ctl", "await") + " " + S("var", "res") + "." + S("fn", "json") + "();</span>",
        "  " + tok("use", S("fn", "setMenus") + "(" + S("var", "data") + ")") + ";",
        "}", "", tok("fn2", S("fn", "loadMenus")) + "();"]
-o.append(p(f"position:absolute;left:96px;top:196px;font-size:30px;font-weight:900;color:{GRAY}", "78 동기와 비동기", ' data-pdf="hide"'))
+o.append(p(f"position:absolute;left:96px;top:196px;font-size:30px;font-weight:900;color:{GRAY}", "자바스크립트 12강 동기와 비동기", ' data-pdf="hide"'))
 c78, h78, cy78 = code_card(96, 250, 1180, A78, 34, ' id="m78"' + MORPH_FROM(), title="main.js", path="78 · 진동벨 기다리기")
 o.append(c78)
 c92, h92, cy92 = code_card(96, 250, 1180, A92, 34, MORPH(1, "m78"), title="MenuList.tsx", lang="TSX", path="92 · 메뉴 기다리기")
 o.append(c92)
-o.append(p(f"position:absolute;left:96px;top:196px;font-size:30px;font-weight:900;color:{FETC};background:{CW};padding-right:20px", "92 서버에서 받기", fade(1)))
+o.append(p(f"position:absolute;left:96px;top:196px;font-size:30px;font-weight:900;color:{FETC};background:{CW};padding-right:20px", "13강 서버에서 받기", fade(1)))
 o.append(tag(1320, cy92(1), "기다리는 대상만 바뀌어요", FETC, 2, 28, w=500))
 o.append(tag(1320, cy92(2), "한 번 더 기다려요 (새로 나온 줄)", PYC, 3, 28, w=500))
 o.append(tag(1320, cy92(0), "async와 await는 그대로", BRW, 4, 28, w=500))
-o.append(caption(250 + h92 + 50, "기다릴 일에는 await, await는 async 함수 안에서. 78과 같은 규칙이에요", 5))
-W("fetch3", o, "fetch는 78에서 배운 것과 같은 모양이에요. 처음에 보이는 코드는 78에서 진동벨을 기다리던 order 함수예요. 한 번 넘기면 오늘의 loadMenus로 바뀌어요. makeCoffee가 진동벨을 주던 자리에 fetch가 서버의 답을 줘요. 기다릴 때 await를 붙이고, await는 async 함수 안에서만 쓰는 것도 같아요. 새로 나온 것은 주소와 res.json() 한 줄이에요. setMenus는 다음 파트에서 React 안으로 옮기면서 써요.")
+o.append(caption(250 + h92 + 50, "기다릴 일에는 await, await는 async 함수 안에서. 자바스크립트 12강과 같은 규칙이에요", 5))
+W("fetch3", o, "fetch는 자바스크립트 12강에서 배운 것과 같은 모양이에요. 처음에 보이는 코드는 자바스크립트 12강에서 진동벨을 기다리던 order 함수예요. 한 번 넘기면 오늘의 loadMenus로 바뀌어요. makeCoffee가 진동벨을 주던 자리에 fetch가 서버의 답을 줘요. 기다릴 때 await를 붙이고, await는 async 함수 안에서만 쓰는 것도 같아요. 새로 나온 것은 주소와 res.json() 한 줄이에요. setMenus는 다음 파트에서 React 안으로 옮기면서 써요.")

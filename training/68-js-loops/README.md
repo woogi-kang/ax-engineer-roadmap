@@ -1,12 +1,12 @@
-# 68 · JS 3: 반복문 (for, while, break, continue)
+# 자바스크립트 3강 · 반복문
 
-> 18에서 파이썬으로 배운 반복을 자바스크립트로 옮겨요. 66에서 만든 `~/js-basics` 폴더의 `main.js`를 고쳐 가며 for, while, break, continue, 반복 안의 반복을 VS Code 터미널에서 `node main.js`로 실행해 확인해요. 67의 `i++`, `+=`, if, switch를 반복 안에서 같이 써요.
+> 파이썬 프로그래밍 7강에서 파이썬으로 배운 반복을 자바스크립트로 옮겨요. 1강에서 만든 `~/js-basics` 폴더의 `main.js`를 고쳐 가며 for, while, break, continue, 반복 안의 반복을 VS Code 터미널에서 `node main.js`로 실행해 확인해요. 2강의 `i++`, `+=`, if, switch를 반복 안에서 같이 써요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/68-js-loops/js-loops-slides.html) · [PDF 받기](https://axroadmap.com/decks/68-js-loops/js-loops-slides.pdf) | [67 · JS 2: 연산과 조건](../67-js-conditions) | [69 · JS 4: 함수](../69-js-functions) |
+| [브라우저로 열기](https://axroadmap.com/decks/68-js-loops/js-loops-slides.html) · [PDF 받기](https://axroadmap.com/decks/68-js-loops/js-loops-slides.pdf) | [자바스크립트 2강 · 연산자와 조건문](../67-js-conditions) | [자바스크립트 4강 · 함수](../69-js-functions) |
 
 <!-- /curriculum:top -->
 
@@ -14,7 +14,7 @@
 
 - 반복을 시작, 조건, 실행, 바꾸기 네 단계로 나눠 읽을 수 있어요.
 - `for (let i = 1; i <= 5; i++) { }`의 세 칸이 언제 실행되는지 순서대로 말할 수 있어요.
-- 18의 `range()`를 for 머리로 바꿔 적을 수 있어요.
+- 파이썬 프로그래밍 7강의 `range()`를 for 머리로 바꿔 적을 수 있어요.
 - 반복 앞에서 만든 변수에 합계와 개수를 쌓을 수 있어요.
 - 몇 번 돌지 모를 때 while을 쓰고, 조건을 바꾸는 줄을 빼먹으면 반복이 끝나지 않고, `Ctrl+C`로 멈춘다는 것을 알아요.
 - break와 continue의 차이를 같은 예제로 설명할 수 있어요.
@@ -22,10 +22,10 @@
 
 ## 시작하기 전에
 
-- 66의 `~/js-basics` 폴더와 `main.js`를 그대로 써요. VS Code에서 폴더를 열고 Terminal > New Terminal(Windows `Ctrl+`\`, Mac `control+`\`)로 터미널을 열어요.
-- `node -v`를 쳐서 버전이 나오면 준비가 끝났어요. 설치는 66에서 했어요.
-- 67의 `i++`, `+=`, `%`, `===`, `&&`, if, switch를 반복 안에서 써요.
-- 18의 파이썬 for, `range()`, while, break, continue와 나란히 보여 줘요. 18을 다시 열어 두면 비교하기 좋아요.
+- 1강의 `~/js-basics` 폴더와 `main.js`를 그대로 써요. VS Code에서 폴더를 열고 Terminal > New Terminal(Windows `Ctrl+`\`, Mac `control+`\`)로 터미널을 열어요.
+- `node -v`를 쳐서 버전이 나오면 준비가 끝났어요. 설치는 1강에서 했어요.
+- 2강의 `i++`, `+=`, `%`, `===`, `&&`, if, switch를 반복 안에서 써요.
+- 파이썬 프로그래밍 7강의 파이썬 for, `range()`, while, break, continue와 나란히 보여 줘요. 파이썬 프로그래밍 7강을 다시 열어 두면 비교하기 좋아요.
 - 예제마다 `main.js` 내용을 통째로 바꿔 쓰고 저장한 뒤 `node main.js`를 쳐요. 저장만 해서는 다시 실행되지 않아요. `↑` 키를 누르면 방금 친 명령이 다시 나와요.
 
 ## 구성
@@ -35,7 +35,7 @@
 | 들어가기 | 1~3 | 표지, 순서, `js-basics` 폴더와 VS Code 터미널 |
 | 1 · 왜 필요한가와 큰 그림 | 4~7 | 같은 줄 다섯 번, 네 단계 고리, 가장 짧은 for, 머리가 실행되는 순서 |
 | 2 · for 자세히 | 8~12 | 세미콜론으로 나눈 세 칸, `range()`와 for 머리, 중괄호가 정하는 범위, 합계, if로 세기 |
-| 3 · while과 무한 반복 | 13~18 | 18의 while과 비교, 몇 번 돌지 모를 때, do...while(이름만), 무한 반복과 `Ctrl+C`로 멈추기, for와 while 고르기 |
+| 3 · while과 무한 반복 | 13~18 | 파이썬 프로그래밍 7강의 while과 비교, 몇 번 돌지 모를 때, do...while(이름만), 무한 반복과 `Ctrl+C`로 멈추기, for와 while 고르기 |
 | 4 · 멈추기, 건너뛰기, 겹치기 | 19~25 | break, continue, 둘을 나란히, `while (true)`와 break, 반복 안의 반복, 안쪽 break, 파이썬과 JS 비교표 |
 | 5 · 오류와 함정 | 26~29 | 머리의 쉼표, 머리의 const, `<`와 `<=`, 거꾸로 세면서 `i++` |
 | 6 · 실제 상황 | 30~32 | 카페 예약 시간표, 잔 수별 가격표, 일주일 영업 안내(switch) |
@@ -58,7 +58,7 @@ for (let i = 1; i <= 5; i++) {     시작: 처음 한 번
 - break는 반복을 끝내고, continue는 이번 바퀴만 건너뛰어요. 둘 다 자기를 감싼 가장 가까운 반복 하나에만 먹어요. switch 안의 break는 switch만 끝내요.
 - 무한 반복이면 터미널을 누르고 `Ctrl+C`(Mac도 `control+C`)로 멈춰요. `^C`가 찍히고 `$`가 다시 나오면 멈춘 거예요. 고쳐서 저장한 뒤 다시 실행해요.
 
-| 파이썬(18) | 자바스크립트(68) |
+| 파이썬(파이썬 프로그래밍 7강) | 자바스크립트(3강) |
 | --- | --- |
 | `for i in range(1, 6):` | `for (let i = 1; i <= 5; i++) {` |
 | `while money >= 4500:` | `while (money >= 4500) {` |
@@ -276,6 +276,6 @@ node ../tools/export.js slides js-loops-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 67 · JS 2: 연산과 조건](../67-js-conditions) · [커리큘럼](../README.md) · [다음: 69 · JS 4: 함수 →](../69-js-functions)
+[← 이전: 자바스크립트 2강 · 연산자와 조건문](../67-js-conditions) · [커리큘럼](../README.md) · [다음: 자바스크립트 4강 · 함수 →](../69-js-functions)
 
 <!-- /curriculum:nav -->

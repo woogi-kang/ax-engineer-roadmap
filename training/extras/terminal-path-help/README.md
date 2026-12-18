@@ -6,11 +6,11 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 관련 챕터 | 번외 목록 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/extras/terminal-path-help/terminal-path-help-slides.html) · [PDF 받기](https://axroadmap.com/decks/extras/terminal-path-help/terminal-path-help-slides.pdf) | [01 · 터미널 기초](../../01-linux-terminal), [02 · Git 기본 흐름](../../02-git-basics), [09 · uv로 파이썬 시작하기](../../09-python-uv) | [번외 목록](../README.md) |
+| [브라우저로 열기](https://axroadmap.com/decks/extras/terminal-path-help/terminal-path-help-slides.html) · [PDF 받기](https://axroadmap.com/decks/extras/terminal-path-help/terminal-path-help-slides.pdf) | [터미널과 Git 1강 · 터미널 기본 명령어](../../01-linux-terminal), [터미널과 Git 2강 · Git 시작하기](../../02-git-basics), [터미널과 Git 9강 · 파이썬 개발 환경 만들기 (uv)](../../09-python-uv) | [번외 목록](../README.md) |
 
 <!-- /curriculum:top -->
 
-01을 본 뒤라면 언제 봐도 돼요. git 장면은 02와 06에서 만든 `team-intro`, uv 장면은 09에서 만든 `hello-uv`를 그대로 써요.
+터미널과 Git 1강을 본 뒤라면 언제 봐도 돼요. git 장면은 2강과 6강에서 만든 `team-intro`, uv 장면은 9강에서 만든 `hello-uv`를 그대로 써요.
 
 ## 이런 분께 맞아요
 
@@ -70,7 +70,7 @@
 
 ## 실습
 
-터미널을 열고 한 줄씩 쳐요. `#` 뒤는 설명이라 치지 않아도 돼요. 09의 `~/practice/hello-uv`, 06의 `~/practice/team-intro`가 있다고 생각하고 적었어요. 폴더가 없으면 1번만 따라 하고 2번부터는 내 프로젝트 폴더로 바꿔 쳐요.
+터미널을 열고 한 줄씩 쳐요. `#` 뒤는 설명이라 치지 않아도 돼요. 9강의 `~/practice/hello-uv`, 6강의 `~/practice/team-intro`가 있다고 생각하고 적었어요. 폴더가 없으면 1번만 따라 하고 2번부터는 내 프로젝트 폴더로 바꿔 쳐요.
 
 ### 1. 탐색기와 같이 움직이기
 

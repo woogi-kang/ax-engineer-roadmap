@@ -1,4 +1,4 @@
-"""Generates every slide of the deck "React 14: 서버 데이터의 loading과 error 다루기" (93) and slides/deck.json.
+"""Generates every slide of the deck "로딩과 오류 상태 처리" (React 14강) and slides/deck.json.
 
 Story: 92 ended with MenuList asking the Python server for /api/menus.json (fetch with await inside an async function in
 useEffect, Vite proxy for /api). It works while the server is up and fast. The deck opens on what the student sees when

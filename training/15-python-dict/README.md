@@ -1,12 +1,12 @@
-# 15 · 파이썬 기초 4 (딕셔너리)
+# 파이썬 프로그래밍 4강 · 딕셔너리
 
-> 13과 14에서는 리스트에 값을 담고 `orders[1][0]`처럼 번호로 꺼냈어요. 이번에는 번호 대신 이름(키)으로 값을 찾는 딕셔너리를 배워요. 만들고 꺼내고, 바꾸고 지우고, `for`로 둘러본 뒤 리스트와 섞어요. 마지막 파트에서는 리스트, 튜플과 비교하고 카페 예제 세 개(영수증, 장바구니, 판매 개수)를 풀어요. 모든 예제는 12~14에서 쓰던 노트북에 이어서 적고 실행해요.
+> 2강과 3강에서는 리스트에 값을 담고 `orders[1][0]`처럼 번호로 꺼냈어요. 이번에는 번호 대신 이름(키)으로 값을 찾는 딕셔너리를 배워요. 만들고 꺼내고, 바꾸고 지우고, `for`로 둘러본 뒤 리스트와 섞어요. 마지막 파트에서는 리스트, 튜플과 비교하고 카페 예제 세 개(영수증, 장바구니, 판매 개수)를 풀어요. 모든 예제는 1~3강에서 쓰던 노트북에 이어서 적고 실행해요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/15-python-dict/python-dict-slides.html) · [PDF 받기](https://axroadmap.com/decks/15-python-dict/python-dict-slides.pdf) | [14 · 파이썬 기초 3 (in, 2차원 리스트)](../14-python-2d-lists) | [16 · 파이썬 기초 5 (집합)](../16-python-sets) |
+| [브라우저로 열기](https://axroadmap.com/decks/15-python-dict/python-dict-slides.html) · [PDF 받기](https://axroadmap.com/decks/15-python-dict/python-dict-slides.pdf) | [파이썬 프로그래밍 3강 · 2차원 리스트와 in 연산자](../14-python-2d-lists) | [파이썬 프로그래밍 5강 · 집합](../16-python-sets) |
 
 <!-- /curriculum:top -->
 
@@ -30,14 +30,14 @@
 
 ## 시작하기 전에
 
-12~14에서 쓰던 `hello-uv`의 `basics.ipynb`와 그때 배운 내용을 그대로 써요.
+1~3강에서 쓰던 `hello-uv`의 `basics.ipynb`와 그때 배운 내용을 그대로 써요.
 
 | 할 일 | 슬라이드 |
 | --- | :---: |
-| VS Code에 Python, Jupyter 확장 설치, `uv add --dev ipykernel`, 커널로 `.venv` 고르기 | 09 · 25–27쪽 |
-| f-string과 칸 수, 천 단위 콤마 맞추기 | 13 · 1파트 |
-| 리스트와 튜플, `pop` `sum` `max` `sorted` `list()`, `for`와 꺼내 담기, 우리 카페 영수증 | 13 · 2파트 |
-| `in`과 `not in`, 2차원 리스트 | 14 |
+| VS Code에 Python, Jupyter 확장 설치, `uv add --dev ipykernel`, 커널로 `.venv` 고르기 | 터미널과 Git 9강 · 25–27쪽 |
+| f-string과 칸 수, 천 단위 콤마 맞추기 | 2강 · 1파트 |
+| 리스트와 튜플, `pop` `sum` `max` `sorted` `list()`, `for`와 꺼내 담기, 우리 카페 영수증 | 2강 · 2파트 |
+| `in`과 `not in`, 2차원 리스트 | 3강 |
 
 ## 구성
 
@@ -221,7 +221,7 @@ print(sold["latte"])          # 4
 print(sum(sold.values()))     # 9
 ```
 
-13의 우리 카페 영수증을 딕셔너리 리스트로 다시 찍는 코드는 슬라이드 25쪽에 있어요. 다 했으면 `Ctrl+S`(Mac `Cmd+S`)로 저장해요.
+2강의 우리 카페 영수증을 딕셔너리 리스트로 다시 찍는 코드는 슬라이드 25쪽에 있어요. 다 했으면 `Ctrl+S`(Mac `Cmd+S`)로 저장해요.
 
 ## 명령어 요약
 
@@ -288,7 +288,7 @@ node ../tools/export.js slides python-dict-slides.pdf
 
 2026-11-09에 새 강조 기법(`tools/HIGHLIGHT.md`)을 더했어요. 표지는 크게 들어오는 제목과 빛 훑기, 목록은 시차, 코드는 줄 스포트라이트, 합계는 숫자 올라가기, 고친 코드는 바뀐 글자만 칠하기예요. 오류 장의 TypeError 한 줄은 흔들고, 영수증 결과 칸은 한 번 확대해요. 막힐 때 장은 클릭이 7번에서 2번, 개수 세기 장은 6번에서 4번으로 줄었어요.
 
-범위는 가볍게 잡았어요. `setdefault`, `zip()`, 딕셔너리 컴프리헨션, JSON, 키에 리스트를 못 쓰는 이유는 다루지 않아요. `if`는 17에서 배워서 get이 줄인 긴 코드만 "참고, 읽기만"으로 보여 줘요. 사물함 그림에서 키를 "이름"이라고도 불렀는데, Git 덱의 브랜치 "이름표"와 섞이지 않게 "이름표"라는 말은 쓰지 않았어요.
+범위는 가볍게 잡았어요. `setdefault`, `zip()`, 딕셔너리 컴프리헨션, JSON, 키에 리스트를 못 쓰는 이유는 다루지 않아요. `if`는 6강에서 배워서 get이 줄인 긴 코드만 "참고, 읽기만"으로 보여 줘요. 사물함 그림에서 키를 "이름"이라고도 불렀는데, Git 덱의 브랜치 "이름표"와 섞이지 않게 "이름표"라는 말은 쓰지 않았어요.
 
 </details>
 
@@ -296,6 +296,6 @@ node ../tools/export.js slides python-dict-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 14 · 파이썬 기초 3 (in, 2차원 리스트)](../14-python-2d-lists) · [커리큘럼](../README.md) · [다음: 16 · 파이썬 기초 5 (집합) →](../16-python-sets)
+[← 이전: 파이썬 프로그래밍 3강 · 2차원 리스트와 in 연산자](../14-python-2d-lists) · [커리큘럼](../README.md) · [다음: 파이썬 프로그래밍 5강 · 집합 →](../16-python-sets)
 
 <!-- /curriculum:nav -->

@@ -7,24 +7,24 @@ POSTS = [l for l in DEVLOG.split("\n") if l.startswith(" POST /cart") or l.start
 # cover
 # =====================================================================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#7DD3F0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 112</p>',
-       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">카페 주문 앱</h1>',
-       '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">104~111에서 만든 조각을<br>손님 한 명의 주문 흐름으로 이어요</p>']
+       '<p style="font-size:28px;font-weight:700;color:#7DD3F0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · Next.js 19강</p>',
+       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">미니 프로젝트:<br>카페 주문 앱</h1>',
+       '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">11~18강에서 만든 조각을<br>손님 한 명의 주문 흐름으로 이어요</p>']
 CV = [("검색", "#7FD3DA", "?q=카"), ("담기", "#F0B860", "Zustand"), ("주문", "#B9A6F2", "placeOrder"), ("현황", "#E59AC0", "5초마다"), ("완료", "#E59AC0", "PATCH")]
 for k, (t, c, sub) in enumerate(CV):
     cov.append(nbox(1290, 150 + k * 160, 420, 120, t, c, sub, 2 + k, fs=34, fill="#252C3A", subc="#C9D2E3"))
 for k in range(4):
     cov.append(arrow(1500, 150 + k * 160 + 126, 1500, 150 + (k + 1) * 160 - 8, "#E79A2C", 3 + k, 4, 14))
-W("cover", cov, "104부터 111까지 기능을 하나씩 만들었어요. 오늘은 새 파일 두 개로 그 조각들을 손님 한 명의 흐름으로 이어요. 손님이 메뉴를 검색하고, 장바구니에 담고, 주문하고, 주문 현황을 보고, 가게가 완료로 바꾸는 데까지예요. 끝에는 메뉴, 검색어, 장바구니, 주문 결과, 주문 목록을 각각 어디에 두었는지 한 표로 정리해요. 이 덱은 수업 내용을 복습하도록 정리했어요. 사용한 버전은 Next.js 16.5.1, React 19.3.1, zod 4.6.7, zustand 5.1.0, @tanstack/react-query 5.108.7, Node.js 26.14.0이에요.")
+W("cover", cov, "11강부터 18강까지 기능을 하나씩 만들었어요. 오늘은 새 파일 두 개로 그 조각들을 손님 한 명의 흐름으로 이어요. 손님이 메뉴를 검색하고, 장바구니에 담고, 주문하고, 주문 현황을 보고, 가게가 완료로 바꾸는 데까지예요. 끝에는 메뉴, 검색어, 장바구니, 주문 결과, 주문 목록을 각각 어디에 두었는지 한 표로 정리해요. 이 덱은 수업 내용을 복습하도록 정리했어요. 사용한 버전은 Next.js 16.5.1, React 19.3.1, zod 4.6.7, zustand 5.1.0, @tanstack/react-query 5.108.7, Node.js 26.14.0이에요.")
 ORDER.append("toc")
 
 # =====================================================================================================================
 # Part 1: why
 # =====================================================================================================================
-o = [sec("pieces")] + head(P1, "104부터 111까지 만든 조각이 주문 버튼 하나 앞에서 끊겨요")
+o = [sec("pieces")] + head(P1, "11강부터 18강까지 만든 조각이 주문 버튼 하나 앞에서 끊겨요")
 o.append(p(f"position:absolute;left:96px;top:200px;font-size:28px;font-weight:900;color:{INK}", "손님 화면"))
-FL = [("검색", "/menu?q=카", "108 · URL", URLC), ("담기", "− 2잔 +", "109 · Zustand", CART), ("주문", "아직 없어요", "", ERRC),
-      ("현황", "/orders", "110 · useQuery", QRY), ("완료", "/admin/orders", "111 · useMutation", QRY)]
+FL = [("검색", "/menu?q=카", "15강 · URL", URLC), ("담기", "− 2잔 +", "16강 · Zustand", CART), ("주문", "아직 없어요", "", ERRC),
+      ("현황", "/orders", "17강 · useQuery", QRY), ("완료", "/admin/orders", "18강 · useMutation", QRY)]
 FX = [96 + k * 352 for k in range(5)]
 for k, (t, s, ch, c) in enumerate(FL):
     gap = k == 2
@@ -33,8 +33,8 @@ for k, (t, s, ch, c) in enumerate(FL):
 for k in range(4):
     o.append(arrow(FX[k] + 318, 335, FX[k + 1] - 8, 335, ERRC if k in (1, 2) else GRAY, None, 4, 16, dash=k in (1, 2)))
 o.append(p(f"position:absolute;left:96px;top:540px;font-size:28px;font-weight:900;color:{INK}", "가게와 서버", fade(1)))
-SH = [("104", "메뉴 추가", "Server Action", ACT, "s104"), ("105", "오류 문구", "useActionState · zod", ACT, "s105"),
-      ("106", "품절 바로 바꾸기", "useOptimistic", ACT, "s106"), ("107", "주문 API", "addOrder · POST", SRV, "s107")]
+SH = [("11강", "메뉴 추가", "Server Action", ACT, "s104"), ("12강", "오류 문구", "useActionState · zod", ACT, "s105"),
+      ("13강", "품절 바로 바꾸기", "useOptimistic", ACT, "s106"), ("14강", "주문 API", "addOrder · POST", SRV, "s107")]
 SX = [96 + k * 440 for k in range(4)]
 for k, (n, t, s, c, tid) in enumerate(SH):
     o.append(f'<div id="{tid}"{rise(1)}{DELAY(k * 80)} style="position:absolute;left:{SX[k]}px;top:590px;width:400px;height:150px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:4px solid {c};padding:18px 26px">'
@@ -44,12 +44,12 @@ for k, (n, t, s, c, tid) in enumerate(SH):
 o.append(pulse(2, "gap"))
 o.append(arrow(SX[1] + 200, 584, FX[2] + 100, 428, ACT, 3, 5, 18, wipe=True))
 o.append(arrow(SX[3] + 120, 584, FX[2] + 212, 428, SRV, 3, 5, 18, wipe=True))
-o.append(caption(800, "주문 칸을 채울 재료는 이미 있어요. 105의 Server Action과 useActionState, 107의 addOrder예요", 3, SUB, 30))
-W("pieces", o, "지금까지 만든 것을 손님의 순서대로 놓아 봐요. 검색은 108에서 URL로, 담기는 109에서 Zustand로, 주문 현황은 110에서 useQuery로, 완료로 바꾸기는 111에서 useMutation으로 만들었어요. 그런데 담기와 현황 사이의 주문 칸이 비어 있어요. 장바구니에 담은 커피를 서버로 보낼 길이 없어요. 아래 줄은 가게와 서버 쪽에서 만든 것이에요. 104와 105에서 폼을 Server Action으로 보내고 useActionState로 결과를 받았고, 107에서 addOrder로 주문을 파일에 저장했어요. 오늘은 이 재료로 빈 칸을 채워요.")
+o.append(caption(800, "주문 칸을 채울 재료는 이미 있어요. 12강의 Server Action과 useActionState, 14강의 addOrder예요", 3, SUB, 30))
+W("pieces", o, "지금까지 만든 것을 손님의 순서대로 놓아 봐요. 검색은 15강에서 URL로, 담기는 16강에서 Zustand로, 주문 현황은 17강에서 useQuery로, 완료로 바꾸기는 18강에서 useMutation으로 만들었어요. 그런데 담기와 현황 사이의 주문 칸이 비어 있어요. 장바구니에 담은 커피를 서버로 보낼 길이 없어요. 아래 줄은 가게와 서버 쪽에서 만든 것이에요. 11강과 12강에서 폼을 Server Action으로 보내고 useActionState로 결과를 받았고, 14강에서 addOrder로 주문을 파일에 저장했어요. 오늘은 이 재료로 빈 칸을 채워요.")
 
 o = [sec("nocart")] + head(P1, "장바구니에 3잔을 담았는데 주문할 버튼이 없어요")
 bc = Browser(96, 240, 700, "cart111", url="localhost:3000/cart", h_css=560)
-o.append(p(f"position:absolute;left:96px;top:196px;font-size:24px;font-weight:700;color:{GRAY}", "111 끝 모양"))
+o.append(p(f"position:absolute;left:96px;top:196px;font-size:24px;font-weight:700;color:{GRAY}", "18강 끝 모양"))
 o.append(bc.html())
 gx, gy = bc.pt(40, 384)
 o.append(outline(1, gx, gy, 480 * bc.s, 120 * bc.s, ERRC, 4, 14, dash=True))
@@ -60,17 +60,17 @@ cj = json.loads(cart_val)
 lsrows = [f'<span style="color:#5F6368">Key</span>  <span style="color:#1F1F1F;font-weight:700">cart</span>',
           '<span style="color:#5F6368">Value</span>'] + [e(json.dumps(i, ensure_ascii=False, separators=(",", ":"))) for i in cj["state"]["items"]]
 o.append(devtools(1000, 310, 824, "Application", lsrows, 19, rise(2)))
-o.append(tag(1000, 640, "손님 브라우저의 localStorage에만 있어요(109)", CART, 3, 26, lead=False))
+o.append(tag(1000, 640, "손님 브라우저의 localStorage에만 있어요(16강)", CART, 3, 26, lead=False))
 o.append(tag(1000, 690, "서버는 이 장바구니를 몰라요", CART, 3, 26, lead=False))
 o.append(caption(880, "서버로 보내려면 폼에 실어야 해요. 그 폼과 받는 함수를 오늘 만들어요", 4, INK, 30, x=1000, w=824))
-W("nocart", o, "111까지 만든 앱에서 아메리카노 2잔과 모카 1잔을 담고 장바구니로 왔어요. 목록과 합계까지 나오고 비우기 버튼으로 끝나요. 주문하기 버튼이 없어요. 장바구니는 109에서 만든 Zustand 저장소예요. 손님 브라우저의 메모리와 localStorage의 cart 칸에 있어서 서버는 이 내용을 몰라요. 그래서 서버로 보내려면 폼에 실어서 보내야 해요. 오늘 그 폼(OrderForm)과 폼을 받는 Server Action(placeOrder)을 만들어요." + SHOT + " 오른쪽 Application 칸은 같은 화면의 localStorage 값(cart)을 옮겨 그린 그림이에요.")
+W("nocart", o, "18강까지 만든 앱에서 아메리카노 2잔과 모카 1잔을 담고 장바구니로 왔어요. 목록과 합계까지 나오고 비우기 버튼으로 끝나요. 주문하기 버튼이 없어요. 장바구니는 16강에서 만든 Zustand 저장소예요. 손님 브라우저의 메모리와 localStorage의 cart 칸에 있어서 서버는 이 내용을 몰라요. 그래서 서버로 보내려면 폼에 실어서 보내야 해요. 오늘 그 폼(OrderForm)과 폼을 받는 Server Action(placeOrder)을 만들어요." + SHOT + " 오른쪽 Application 칸은 같은 화면의 localStorage 값(cart)을 옮겨 그린 그림이에요.")
 
 # big picture
 o = [sec("big")] + head(P1, "손님 한 명의 흐름에 새 파일 두 개를 끼워 넣어요")
 o.append(p(f"position:absolute;left:96px;top:196px;font-size:28px;font-weight:900;color:{INK}", "브라우저"))
 o.append(p(f"position:absolute;left:1180px;top:196px;font-size:28px;font-weight:900;color:{SRV}", "Next 서버"))
-BR = [("/menu?q=카", "검색어는 주소에 · 108", URLC), ("− 2잔 +", "장바구니는 브라우저에만 · 109", CART), ("/cart · OrderForm", "새 파일 · useActionState", ACT),
-      ("/orders", "5초마다 받기 · 110", QRY), ("/admin/orders", "완료로 바꾸기 · 111", QRY)]
+BR = [("/menu?q=카", "검색어는 주소에 · 15강", URLC), ("− 2잔 +", "장바구니는 브라우저에만 · 16강", CART), ("/cart · OrderForm", "새 파일 · useActionState", ACT),
+      ("/orders", "5초마다 받기 · 17강", QRY), ("/admin/orders", "완료로 바꾸기 · 18강", QRY)]
 SV = [("menu/page.tsx", "getMenus()로 읽고 q로 거르기", SRV), None, ("cart/actions.ts · placeOrder", "새 파일 · zod, addOrder → data/orders.json", ACT),
       ("GET /api/orders", "getOrders()", SRV), ("PATCH /api/orders/1", "updateOrderStatus()", SRV)]
 YS = [250, 395, 540, 700, 845]
@@ -91,7 +91,7 @@ o.append(dot(1130, YS[2] + 40, "주문", ACT, PATH(3, "big-p", 1800), 22))
 o.append(outline(5, 80, YS[2] - 14, 632, 146, ACT, 4, 20, dash=True))
 o.append(outline(5, 1164, YS[2] - 14, 676, 146, ACT, 4, 20, dash=True))
 o.append(tag(96, 1000, "보라 점선 두 칸만 새로 써요", ACT, 5, 26, lead=False))
-W("big", o, "오늘의 큰 그림이에요. 왼쪽은 손님 브라우저, 오른쪽은 Next 서버예요. 검색어는 주소의 q에 있고, 서버 컴포넌트가 그 값으로 메뉴를 걸러요. 장바구니는 브라우저에만 있어요. 주문하기를 누르면 OrderForm이 장바구니를 FormData에 실어 placeOrder로 보내고, placeOrder는 검사한 뒤 addOrder로 data/orders.json에 한 줄 더해요. 결과는 message와 orderId로 돌아와요. 주문 현황은 110의 useQuery가 5초마다 받고, 가게는 111의 useMutation으로 완료로 바꿔요. 새로 쓰는 파일은 보라 점선 두 칸, app/cart/actions.ts와 components/OrderForm.tsx뿐이에요. app/cart/page.tsx에는 OrderForm을 불러오는 두 줄만 더해요.")
+W("big", o, "오늘의 큰 그림이에요. 왼쪽은 손님 브라우저, 오른쪽은 Next 서버예요. 검색어는 주소의 q에 있고, 서버 컴포넌트가 그 값으로 메뉴를 걸러요. 장바구니는 브라우저에만 있어요. 주문하기를 누르면 OrderForm이 장바구니를 FormData에 실어 placeOrder로 보내고, placeOrder는 검사한 뒤 addOrder로 data/orders.json에 한 줄 더해요. 결과는 message와 orderId로 돌아와요. 주문 현황은 17강의 useQuery가 5초마다 받고, 가게는 18강의 useMutation으로 완료로 바꿔요. 새로 쓰는 파일은 보라 점선 두 칸, app/cart/actions.ts와 components/OrderForm.tsx뿐이에요. app/cart/page.tsx에는 OrderForm을 불러오는 두 줄만 더해요.")
 
 # =====================================================================================================================
 # Part 2: smallest example
@@ -101,7 +101,7 @@ ea = edn("app/cart/actions.ts", [(1, 1), None, (37, 57), None, (64, 64)], 96, 19
 o.append(ea.html())
 TX = 1310
 o.append(ea.lsp(1, row_of(ea, 1)))
-o.append(tag(TX, ea.cy(row_of(ea, 1)), "이 파일의 함수는 서버에서만 실행돼요(104)", ACT, 1, 24, w=520))
+o.append(tag(TX, ea.cy(row_of(ea, 1)), "이 파일의 함수는 서버에서만 실행돼요(11강)", ACT, 1, 24, w=520))
 o.append(ea.lsp(2, row_of(ea, 41), 5))
 o.append(tag(TX, ea.cy(row_of(ea, 43)), "이름과 장바구니를 꺼내 zod로 검사해요", INK, 2, 24, w=520))
 o.append(ea.lsp(3, row_of(ea, 47), 7))
@@ -109,7 +109,7 @@ o.append(tag(TX, ea.cy(row_of(ea, 50)), "틀리면 문구와 칸별 오류를 �
 o.append(ea.lsp(4, row_of(ea, 55), 3))
 o.append(tag(TX, ea.cy(row_of(ea, 56)), "맞으면 addOrder로 저장하고 주문 번호를 돌려줘요", OKC, 4, 24, w=520))
 o.append(lspot_off(5))
-W("min1", o, "첫 파일은 app/cart/actions.ts예요. 맨 위 \"use server\"가 이 파일의 함수를 서버에서만 실행하게 해요. 104에서 메뉴 추가에 쓴 방법과 같아요. placeOrder는 105의 createMenu처럼 앞의 결과(prevState)와 FormData를 받아요. 먼저 이름(customer)과 장바구니(items)를 꺼내 zod로 검사해요. 틀리면 손님에게 보일 문구와 칸별 오류를 돌려줘요. 맞으면 107에서 만든 addOrder로 저장하고 주문 번호를 돌려줘요. 접어 둔 18~35줄의 zod 모양과 readItems, 58~63줄의 catch는 3파트에서 하나씩 봐요." + FOLD)
+W("min1", o, "첫 파일은 app/cart/actions.ts예요. 맨 위 \"use server\"가 이 파일의 함수를 서버에서만 실행하게 해요. 11강에서 메뉴 추가에 쓴 방법과 같아요. placeOrder는 12강의 createMenu처럼 앞의 결과(prevState)와 FormData를 받아요. 먼저 이름(customer)과 장바구니(items)를 꺼내 zod로 검사해요. 틀리면 손님에게 보일 문구와 칸별 오류를 돌려줘요. 맞으면 14강에서 만든 addOrder로 저장하고 주문 번호를 돌려줘요. 접어 둔 18~35줄의 zod 모양과 readItems, 58~63줄의 catch는 3파트에서 하나씩 봐요." + FOLD)
 
 o = [sec("min2")] + head(P2, "OrderForm.tsx: useActionState로 placeOrder를 폼에 연결해요")
 eo = edn("components/OrderForm.tsx", [(1, 1), None, (10, 13), None, (35, 36), None, (56, 61), None, (65, 67)], 96, 192, 1180, 21, tid="eo")
@@ -130,7 +130,7 @@ o.append(pb)
 o.append(p(f"position:absolute;left:{TX}px;top:{760 + max(pah, pbh) + 12}px;font-size:21px;color:{SUB};white-space:nowrap", "보내는 동안", fade(3)))
 o.append(p(f"position:absolute;left:{TX + 330}px;top:{760 + max(pah, pbh) + 12}px;font-size:21px;color:{SUB};white-space:nowrap", "평소", fade(3)))
 o.append(tag(TX, 700, "보내는 동안 버튼을 막아 두 번 주문을 막아요", OKC, 3, 24, w=520, lead=False))
-W("min2", o, "두 번째 파일은 components/OrderForm.tsx예요. 장바구니를 읽어야 하니 \"use client\" 컴포넌트예요. 105에서 배운 useActionState에 placeOrder와 처음 값을 넘기면 세 가지를 돌려줘요. state는 placeOrder가 돌려준 값, formAction은 form의 action에 넘길 함수, pending은 보내는 중인지예요. 주문하기 버튼은 pending일 때 막히고 글자가 주문하는 중...으로 바뀌어요. 손님이 두 번 눌러도 주문이 두 번 들어가지 않아요. 접어 둔 줄의 숨은 칸, 이름 칸, 오류 문구는 3파트에서 봐요." + FOLD + " 오른쪽 아래 두 버튼은 실제 캡처예요. 보내는 동안의 모습은 요청을 1.5초 늦춰 찍었어요.")
+W("min2", o, "두 번째 파일은 components/OrderForm.tsx예요. 장바구니를 읽어야 하니 \"use client\" 컴포넌트예요. 12강에서 배운 useActionState에 placeOrder와 처음 값을 넘기면 세 가지를 돌려줘요. state는 placeOrder가 돌려준 값, formAction은 form의 action에 넘길 함수, pending은 보내는 중인지예요. 주문하기 버튼은 pending일 때 막히고 글자가 주문하는 중...으로 바뀌어요. 손님이 두 번 눌러도 주문이 두 번 들어가지 않아요. 접어 둔 줄의 숨은 칸, 이름 칸, 오류 문구는 3파트에서 봐요." + FOLD + " 오른쪽 아래 두 버튼은 실제 캡처예요. 보내는 동안의 모습은 요청을 1.5초 늦춰 찍었어요.")
 
 o = [sec("min3")] + head(P2, "하늘로 주문하면 1번 주문이 orders.json에 들어가요")
 bd = Browser(96, 196, 640, "cart_done", url="localhost:3000/cart", h_css=300)
@@ -172,7 +172,7 @@ def keep_marks(o_, order):
     return s
 
 
-o.append(p(f"position:absolute;left:96px;top:{eh.top + eh.h + 24}px;font-size:26px;font-weight:900;color:{CART}", "Zustand 장바구니 items (109)", fade(2)))
+o.append(p(f"position:absolute;left:96px;top:{eh.top + eh.h + 24}px;font-size:26px;font-weight:900;color:{CART}", "Zustand 장바구니 items (16강)", fade(2)))
 o.append(p(f"position:absolute;left:96px;top:{eh.top + eh.h + 70}px;width:1728px;font-family:{MONO};font-size:24px;line-height:1.6;color:{INK}", "[" + ",<br>&#160;".join(keep_marks(i, 2) for i in items) + "]", fade(2)))
 o.append(arrow(400, 690, 400, 764, ACT, 3, 5, 18))
 o.append(label(560, 727, "JSON.stringify", ACT, 3, 22))
@@ -180,7 +180,7 @@ hid = SP["cart3"]["hiddenHtml"]
 hid_chrome = '<input type="hidden" value="' + SP["cart3"]["hidden"] + '" name="items">'
 o.append(devtools(96, 774, 1728, "Elements", [ehtml("<form action=\"\" …>"), "  " + ehtml(hid_chrome)], 23, rise(3)))
 o.append(why("FormData에는 글자만 담겨서 배열은 JSON 글자로 바꿔 실어요", 4))
-W("hidden", o, "장바구니는 브라우저에 있으니 폼에 실어서 보내야 해요. FormData의 값은 글자만 되니 배열을 72에서 배운 JSON.stringify로 글자로 바꿔 숨은 칸(type=\"hidden\") items의 value에 넣어요. 이름과 가격은 빼고 메뉴 번호(menuId)와 잔 수(qty)만 골라 담아요. 이름과 가격은 서버가 메뉴에서 다시 찾을 거라서예요. 개발자 도구의 Elements에서 보면 숨은 칸에 [{\"menuId\":1,\"qty\":2},{\"menuId\":3,\"qty\":1}]이 들어 있어요. 손님이 +나 −를 누르면 items가 바뀌고 이 값도 같이 바뀌어요." + DEVT + " 위의 장바구니 값은 같은 화면의 localStorage(cart)에서 읽은 실제 값이에요.")
+W("hidden", o, "장바구니는 브라우저에 있으니 폼에 실어서 보내야 해요. FormData의 값은 글자만 되니 배열을 자바스크립트 7강에서 배운 JSON.stringify로 글자로 바꿔 숨은 칸(type=\"hidden\") items의 value에 넣어요. 이름과 가격은 빼고 메뉴 번호(menuId)와 잔 수(qty)만 골라 담아요. 이름과 가격은 서버가 메뉴에서 다시 찾을 거라서예요. 개발자 도구의 Elements에서 보면 숨은 칸에 [{\"menuId\":1,\"qty\":2},{\"menuId\":3,\"qty\":1}]이 들어 있어요. 손님이 +나 −를 누르면 items가 바뀌고 이 값도 같이 바뀌어요." + DEVT + " 위의 장바구니 값은 같은 화면의 localStorage(cart)에서 읽은 실제 값이에요.")
 
 o = [sec("parse")] + head(P3, "서버는 JSON.parse로 되돌리고 zod로 검사해요")
 ep = edn("app/cart/actions.ts", [(6, 17), None, (29, 35)], 96, 192, 1010, 22, tid="ep")
@@ -202,13 +202,13 @@ o.append(tag(PX, 950, "띄어쓰기만 적은 이름도 trim() 뒤 빈칸이라 
 o.append(why("JSON.parse의 오류를 null로 바꿔 두면 zod가 손님에게 보일 문구로 알려 줘요", 4))
 W("parse", o, "서버에서는 숨은 칸의 글자를 JSON.parse로 배열로 되돌려요. 그런데 누가 items에 JSON이 아닌 글자를 넣어 보내면 JSON.parse가 오류를 던져요. 그대로 두면 Server Action이 터지고 손님에게 오류 화면이 떠요. 그래서 readItems가 try, catch로 감싸서 JSON이 아니면 null을 돌려줘요. null은 배열이 아니니 zod가 장바구니 내용을 읽지 못했어요를 칸 오류로 알려 줘요. 빈 배열 []은 min(1)에 걸려 장바구니가 비어 있어요, 빈 이름은 trim 뒤 min(1)에 걸려 주문하는 분 이름을 적어 주세요가 돼요. 오른쪽 세 칸은 그렇게 보냈을 때 placeOrder가 돌려준 값의 문구예요." + FOLD + STATE)
 
-o = [sec("addorder")] + head(P3, "저장은 107에서 만든 addOrder가 해요")
+o = [sec("addorder")] + head(P3, "저장은 14강에서 만든 addOrder가 해요")
 es = edn("app/cart/actions.ts", [(55, 57)], 96, 192, 1060, 22, tid="es")
 o.append(es.html())
 eo2 = edn("data/orders.ts", [(36, 42), None, (46, 49), None, (57, 57), None, (61, 63)], 96, 412, 1060, 19, tid="eo2")
 o.append(eo2.html())
 o.append(arrow(es.cx(1, "    const order = await ") + 90, es.top + es.h + 4, es.cx(1, "    const order = await ") + 90, eo2.top - 6, SRV, 1, 4, 16))
-o.append(tag(1190, es.cy(1), "같은 함수를 107의 POST /api/orders도 불러요", SRV, 1, 24, w=630))
+o.append(tag(1190, es.cy(1), "같은 함수를 14강의 POST /api/orders도 불러요", SRV, 1, 24, w=630))
 AX = 1190
 o.append(eo2.lsp(2, row_of(eo2, 40)))
 o.append(tag(AX, eo2.cy(row_of(eo2, 40)), "메뉴를 새로 읽어요", SRV, 2, 24))
@@ -220,7 +220,7 @@ o.append(eo2.lsp(5, row_of(eo2, 57)))
 o.append(tag(AX, eo2.cy(row_of(eo2, 57)), "합계도 서버가 계산해요", SRV, 5, 24))
 o.append(lspot_off(6))
 o.append(tag(AX, eo2.cy(row_of(eo2, 61)), "data/orders.json에 한 줄 더해요", SRV, 6, 24))
-W("addorder", o, "placeOrder가 직접 파일을 쓰지는 않아요. 107에서 만든 data/orders.ts의 addOrder에 이름과 [{ menuId, qty }] 목록을 넘겨요. addOrder는 getMenus()로 메뉴를 새로 읽고, 번호마다 메뉴를 찾아요. 없는 번호면 OrderError, 품절이면 OrderError를 던져요. 이름과 가격은 손님이 보낸 값이 아니라 찾은 메뉴에서 가져오고, 합계도 서버가 계산해요. 마지막으로 orders.json에 주문을 한 줄 더하고 그 주문을 돌려줘요. 107의 POST /api/orders도 같은 addOrder를 불러서, 어느 쪽으로 주문해도 같은 검사와 저장을 거쳐요." + FOLD)
+W("addorder", o, "placeOrder가 직접 파일을 쓰지는 않아요. 14강에서 만든 data/orders.ts의 addOrder에 이름과 [{ menuId, qty }] 목록을 넘겨요. addOrder는 getMenus()로 메뉴를 새로 읽고, 번호마다 메뉴를 찾아요. 없는 번호면 OrderError, 품절이면 OrderError를 던져요. 이름과 가격은 손님이 보낸 값이 아니라 찾은 메뉴에서 가져오고, 합계도 서버가 계산해요. 마지막으로 orders.json에 주문을 한 줄 더하고 그 주문을 돌려줘요. 14강의 POST /api/orders도 같은 addOrder를 불러서, 어느 쪽으로 주문해도 같은 검사와 저장을 거쳐요." + FOLD)
 
 o = [sec("refill")] + head(P3, "숨은 칸은 누구나 고칠 수 있어서 서버가 이름과 가격을 다시 채워요")
 sent = STRIP["sent"]
@@ -250,9 +250,9 @@ o.append(ec.tint(1, row_of(ec, 59), 2, ERRC, 0.25))
 lat = act("latte")
 o.append(p(f"position:absolute;left:1200px;top:430px;width:624px;font-size:24px;color:{SUB};line-height:1.45;word-break:keep-all", "라떼 1잔과 모카 1잔을 바다 이름으로 보냈을 때 (라떼는 처음부터 품절)", fade(2)))
 o.append(jcard(1200, 520, 624, "placeOrder가 돌려준 값", e(lat), ERRC, rise(2), 19))
-o.append(tag(1200, ec.cy(row_of(ec, 62)) + 140, "다른 오류는 다시 던져요(97의 error.tsx)", GRAY, 3, 22, lead=False))
+o.append(tag(1200, ec.cy(row_of(ec, 62)) + 140, "다른 오류는 다시 던져요(4강의 error.tsx)", GRAY, 3, 22, lead=False))
 o.append(ec.tint(3, row_of(ec, 62), 1, GRAY, 0.25))
-W("soldout", o, "addOrder는 품절 메뉴를 만나면 OrderError를 던져요. placeOrder는 그 오류를 catch로 잡아서 error.message를 message로 돌려줘요. 이름도 같이 돌려줘서 이름 칸에 적은 이름이 남아요. OrderError가 아닌 오류, 예를 들어 파일을 못 읽는 오류는 손님이 고칠 수 없으니 다시 던져서 97의 error.tsx가 보여 주게 둬요. 오른쪽은 라떼(품절)와 모카를 바다 이름으로 보냈을 때 placeOrder가 실제로 돌려준 값이에요. orderId가 없으니 장바구니도 그대로예요." + STATE)
+W("soldout", o, "addOrder는 품절 메뉴를 만나면 OrderError를 던져요. placeOrder는 그 오류를 catch로 잡아서 error.message를 message로 돌려줘요. 이름도 같이 돌려줘서 이름 칸에 적은 이름이 남아요. OrderError가 아닌 오류, 예를 들어 파일을 못 읽는 오류는 손님이 고칠 수 없으니 다시 던져서 4강의 error.tsx가 보여 주게 둬요. 오른쪽은 라떼(품절)와 모카를 바다 이름으로 보냈을 때 placeOrder가 실제로 돌려준 값이에요. orderId가 없으니 장바구니도 그대로예요." + STATE)
 
 o = [sec("clear")] + head(P3, "orderId가 오면 useEffect가 장바구니를 비워요")
 ecl = edn("components/OrderForm.tsx", [(12, 12), None, (15, 19), None, (21, 24)], 96, 196, 1040, 20, tid="ecl")
@@ -272,7 +272,7 @@ for k, (st, t, n, c) in enumerate(NV):
         o.append(ring(k + 1, 1190 + rr[0] * s_ - 10, y + 44 + rr[1] * s_ - 8, rr[2] * s_ + 20, rr[3] * s_ + 16, c, 5))
 o.append(tag(1190, 900, "실패하면 orderId가 없어서 그대로 남아요", ERRC, 3, 24, lead=False))
 o.append(why("서버는 손님 브라우저의 장바구니를 못 만지니 결과를 받은 브라우저가 비워요", 3))
-W("clear", o, "주문이 들어가면 장바구니를 비워야 해요. 그런데 장바구니는 브라우저에 있어서 서버의 placeOrder가 비울 수 없어요. 그래서 placeOrder는 성공했을 때만 orderId를 돌려주고, OrderForm의 useEffect가 state.orderId를 보고 있다가 생기면 109의 clear()를 불러요. 이름 빈칸이나 품절로 실패하면 orderId가 없으니 장바구니가 그대로 남아서 손님이 고쳐서 다시 보낼 수 있어요. orderId가 있으면 폼 대신 완료 문구와 주문 현황 링크를 보여 줘요. 오른쪽은 메뉴 막대의 장바구니 수예요." + FOLD + SHOT)
+W("clear", o, "주문이 들어가면 장바구니를 비워야 해요. 그런데 장바구니는 브라우저에 있어서 서버의 placeOrder가 비울 수 없어요. 그래서 placeOrder는 성공했을 때만 orderId를 돌려주고, OrderForm의 useEffect가 state.orderId를 보고 있다가 생기면 16강의 clear()를 불러요. 이름 빈칸이나 품절로 실패하면 orderId가 없으니 장바구니가 그대로 남아서 손님이 고쳐서 다시 보낼 수 있어요. orderId가 있으면 폼 대신 완료 문구와 주문 현황 링크를 보여 줘요. 오른쪽은 메뉴 막대의 장바구니 수예요." + FOLD + SHOT)
 
 # =====================================================================================================================
 # Part 4: one flow, in the browser
@@ -290,9 +290,9 @@ o.append(box(2, bq.left + 124, bq.top + 8, 262, 40, URLC, 4, 10))
 emf = edn("app/menu/page.tsx", [(14, 17)], 900, 300, 924, 21, tid="emf")
 o.append(f'<div{rise(3)}>{emf.html()}</div>')
 o.append(emf.tint(3, row_of(emf, 17), 1, URLC, 0.25))
-o.append(tag(900, emf.top + emf.h + 40, "서버 컴포넌트가 q로 메뉴를 걸러요(108)", URLC, 3, 26, lead=False))
+o.append(tag(900, emf.top + emf.h + 40, "서버 컴포넌트가 q로 메뉴를 걸러요(15강)", URLC, 3, 26, lead=False))
 o.append(tag(900, emf.top + emf.h + 90, "아메리카노와 모카만 남아요. 주소를 보내면 같은 화면이에요", SUB, 3, 24, lead=False))
-W("f1", o, "이제 손님이 되어 처음부터 따라가요. /menu의 검색칸에 카를 적으면 108의 MenuFilter가 router.replace로 주소를 /menu?q=카로 바꿔요. 서버 컴포넌트인 메뉴 페이지가 searchParams의 q를 읽어 이름에 카가 들어간 메뉴만 남겨요. 아메리카노와 모카만 남아요. 검색어가 주소에 있으니 이 주소를 친구에게 보내도 같은 목록이 나와요." + SHOT)
+W("f1", o, "이제 손님이 되어 처음부터 따라가요. /menu의 검색칸에 카를 적으면 15강의 MenuFilter가 router.replace로 주소를 /menu?q=카로 바꿔요. 서버 컴포넌트인 메뉴 페이지가 searchParams의 q를 읽어 이름에 카가 들어간 메뉴만 남겨요. 아메리카노와 모카만 남아요. 검색어가 주소에 있으니 이 주소를 친구에게 보내도 같은 목록이 나와요." + SHOT)
 
 o = [sec("f2", "magic")] + head(P4, "+를 누를 때마다 Zustand 장바구니가 늘고 메뉴 막대 숫자가 따라 바뀌어요") + strip_(1)
 nav, nh = shot_img(96, 300, 1000, "menu_q3", (0, 0, 1120, 108))
@@ -315,8 +315,8 @@ o.append(ring(3, 96 + rn[0] * 2 * 1000 / 1120 - 12, 300 + rn[1] * 2 * 1000 / 112
 cv = json.loads(SP["menu_q3"]["cart"])["state"]["items"]
 o.append(p(f"position:absolute;left:1160px;top:300px;font-size:26px;font-weight:900;color:{CART}", "localStorage의 cart", fade(4)))
 o.append(p(f"position:absolute;left:1160px;top:350px;width:664px;font-family:{MONO};font-size:21px;line-height:1.6;color:{INK}", "<br>".join(e(json.dumps(i, ensure_ascii=False, separators=(",", ":"))) for i in cv), fade(4)))
-o.append(tag(1160, 560, "새로고침하거나 /cart로 가도 남아요(109)", CART, 4, 24, lead=False))
-W("f2", o, "아메리카노의 +를 두 번, 모카의 +를 한 번 눌러요. 109의 QtyButton이 Zustand 장바구니에 담고, 같은 저장소를 읽는 메뉴 막대의 CartCount가 장바구니 3잔으로 바뀌어요. 서버에는 아무 요청도 가지 않아요. 장바구니는 persist로 localStorage의 cart에도 적혀서 새로고침하거나 다른 페이지로 가도 남아요." + SHOT + " 위 막대와 두 카드는 같은 캡처에서 잘라 왔어요.")
+o.append(tag(1160, 560, "새로고침하거나 /cart로 가도 남아요(16강)", CART, 4, 24, lead=False))
+W("f2", o, "아메리카노의 +를 두 번, 모카의 +를 한 번 눌러요. 16강의 QtyButton이 Zustand 장바구니에 담고, 같은 저장소를 읽는 메뉴 막대의 CartCount가 장바구니 3잔으로 바뀌어요. 서버에는 아무 요청도 가지 않아요. 장바구니는 persist로 localStorage의 cart에도 적혀서 새로고침하거나 다른 페이지로 가도 남아요." + SHOT + " 위 막대와 두 카드는 같은 캡처에서 잘라 왔어요.")
 
 o = [sec("f3", "magic")] + head(P4, "이름을 비우면 문구가 나오고, 적어서 보내면 버튼이 잠시 잠겨요") + strip_(2)
 bn = Browser(96, 290, 720, "cart_noname", url="localhost:3000/cart", h_css=530)
@@ -329,7 +329,7 @@ o.append(p(f"position:absolute;left:920px;top:620px;font-size:26px;font-weight:7
 pk, pkh = shot_img(920, 670, 420, "cart_pending", (60, 760, 900, 1040), rise(2))
 o.append(pk)
 o.append(tag(1370, 670 + pkh - 46, "pending 동안 회색, 다시 못 눌러요", OKC, 2, 24, w=440))
-W("f3", o, "장바구니 3잔을 눌러 /cart로 와요. 이름을 비운 채 주문하기를 누르면 placeOrder가 이름 칸 오류를 돌려주고, 칸 아래에 주문하는 분 이름을 적어 주세요가 나와요. 장바구니는 그대로예요. 이름에 하늘을 적고 다시 누르면 응답이 올 때까지 버튼이 회색 주문하는 중...으로 바뀌어요. 105의 useActionState가 준 pending 덕분이에요. 앞의 오류 문구는 새 결과가 올 때까지 남아 있어요." + SHOT + " 오른쪽 아래 캡처는 요청을 1.5초 늦춰서 보내는 중인 순간을 찍었어요." + " 위 state 값은 그때 브라우저가 받은 실제 응답이에요.")
+W("f3", o, "장바구니 3잔을 눌러 /cart로 와요. 이름을 비운 채 주문하기를 누르면 placeOrder가 이름 칸 오류를 돌려주고, 칸 아래에 주문하는 분 이름을 적어 주세요가 나와요. 장바구니는 그대로예요. 이름에 하늘을 적고 다시 누르면 응답이 올 때까지 버튼이 회색 주문하는 중...으로 바뀌어요. 12강의 useActionState가 준 pending 덕분이에요. 앞의 오류 문구는 새 결과가 올 때까지 남아 있어요." + SHOT + " 오른쪽 아래 캡처는 요청을 1.5초 늦춰서 보내는 중인 순간을 찍었어요." + " 위 state 값은 그때 브라우저가 받은 실제 응답이에요.")
 
 o = [sec("f4", "magic")] + head(P4, "1번 주문을 받았어요가 나오고 장바구니는 0잔이 돼요") + strip_(3)
 bdn = Browser(96, 290, 900, "cart_done", url="localhost:3000/cart", h_css=330)
@@ -361,8 +361,8 @@ for b, st, c in ((b1, "orders1", CART), (b2, "orders2", OKC)):
     o.append(underline(1 if st == "orders1" else 2, x_, x_ + 190 * b.s, y_ + h_, QRY, 4))
 fm = RES["followMs"] / 1000
 o.append(p(f"position:absolute;left:984px;top:{300 + b2.h + 40}px;font-size:30px;font-weight:700;color:{QRY}", f'가게가 누르고 <span{COUNT(3)}>{fm:.1f}</span>초 뒤 화면이 바뀌었어요', fade(3)))
-o.append(tag(96, 300 + b1.h + 60, "새로고침하지 않아요. refetchInterval: 5000(110)", QRY, 3, 26, lead=False))
-W("f5", o, "/orders의 OrderBoard는 110에서 만든 useQuery예요. refetchInterval: 5000이라 5초마다 /api/orders를 다시 받아요. 처음에는 1번이 준비 중이에요. 다음 장에서 가게가 완료로 바꾸면, 손님은 아무것도 누르지 않아도 다음 번 받을 때 완료로 바뀌어요. 이번에는 가게가 누르고 " + f"{fm:.1f}초 뒤에 바뀌었어요. 받아 온 시각 줄이 오후 1:58:55에서 1:59:05로 바뀐 것도 보여요. 기다리는 시간은 5초 안에서 그때그때 달라요." + SHOT + " 시각은 한국 시간으로 찍었어요.")
+o.append(tag(96, 300 + b1.h + 60, "새로고침하지 않아요. refetchInterval: 5000(17강)", QRY, 3, 26, lead=False))
+W("f5", o, "/orders의 OrderBoard는 17강에서 만든 useQuery예요. refetchInterval: 5000이라 5초마다 /api/orders를 다시 받아요. 처음에는 1번이 준비 중이에요. 다음 장에서 가게가 완료로 바꾸면, 손님은 아무것도 누르지 않아도 다음 번 받을 때 완료로 바뀌어요. 이번에는 가게가 누르고 " + f"{fm:.1f}초 뒤에 바뀌었어요. 받아 온 시각 줄이 오후 1:58:55에서 1:59:05로 바뀐 것도 보여요. 기다리는 시간은 5초 안에서 그때그때 달라요." + SHOT + " 시각은 한국 시간으로 찍었어요.")
 
 o = [sec("f6", "magic")] + head(P4, "가게는 /admin/orders에서 완료로 바꿔요") + strip_(5)
 a1 = Browser(96, 300, 840, "admin1", url="localhost:3000/admin/orders", h_css=250)
@@ -379,6 +379,6 @@ PL = [l for l in RES["devPatch"].split("\n") if l.strip()]
 tp, tph, tpl = term(96, 764, 1728, [("dim", "npm run dev")] + [("out", l) for l in PL], 21, "터미널 1 · npm run dev")
 o.append(f'<div{rise(3)}>{tp}</div>')
 o.append(tint(3, 96 + 24, tpl(1) - 16, 1000, 32, QRY, 0.30))
-o.append(tag(1190, tpl(1), "useMutation이 보낸 PATCH(111)", QRY, 3, 21))
+o.append(tag(1190, tpl(1), "useMutation이 보낸 PATCH(18강)", QRY, 3, 21))
 o.append(tag(1190, tpl(2), "invalidateQueries로 다시 받기", QRY, 3, 21))
-W("f6", o, "가게 화면 /admin/orders에서 1번의 완료로 바꾸기를 눌러요. 111의 OrderAdmin이 useMutation으로 PATCH /api/orders/1을 보내고, 성공하면 invalidateQueries로 [\"orders\"]를 다시 받아 버튼 자리가 완료로 바뀌어요. dev 터미널에 PATCH 줄과 바로 뒤의 GET 줄이 찍혀요. 손님의 /orders는 앞 장에서 본 것처럼 5초 안에 완료로 따라와요. 검색, 담기, 주문, 현황, 완료까지 한 흐름이 이어졌어요." + SHOT + TERM)
+W("f6", o, "가게 화면 /admin/orders에서 1번의 완료로 바꾸기를 눌러요. 18강의 OrderAdmin이 useMutation으로 PATCH /api/orders/1을 보내고, 성공하면 invalidateQueries로 [\"orders\"]를 다시 받아 버튼 자리가 완료로 바뀌어요. dev 터미널에 PATCH 줄과 바로 뒤의 GET 줄이 찍혀요. 손님의 /orders는 앞 장에서 본 것처럼 5초 안에 완료로 따라와요. 검색, 담기, 주문, 현황, 완료까지 한 흐름이 이어졌어요." + SHOT + TERM)

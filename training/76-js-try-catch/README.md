@@ -1,12 +1,12 @@
-# 76 · JS 11: 예외 처리 (try, catch, finally, throw)
+# 자바스크립트 10강 · 예외 처리
 
-> 72에서 만든 장바구니와 설정 파일은 파일이 깨지거나 없으면 오류 한 번에 프로그램이 통째로 멈춰요. 이번에는 실패할 수 있는 줄을 `try`로 감싸고, 실패하면 `catch`에서 다른 길로 가게 해요. `finally`로 꼭 할 마무리를 한 곳에 적고, 잘못된 값이 들어오면 `throw new Error()`로 직접 오류를 내요. 실습은 66에서 만든 `~/js-basics` 폴더의 `main.js`를 이어서 고쳐요.
+> 7강에서 만든 장바구니와 설정 파일은 파일이 깨지거나 없으면 오류 한 번에 프로그램이 통째로 멈춰요. 이번에는 실패할 수 있는 줄을 `try`로 감싸고, 실패하면 `catch`에서 다른 길로 가게 해요. `finally`로 꼭 할 마무리를 한 곳에 적고, 잘못된 값이 들어오면 `throw new Error()`로 직접 오류를 내요. 실습은 1강에서 만든 `~/js-basics` 폴더의 `main.js`를 이어서 고쳐요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/76-js-try-catch/js-try-catch-slides.html) · [PDF 받기](https://axroadmap.com/decks/76-js-try-catch/js-try-catch-slides.pdf) | [75 · JS 10: 이벤트로 버튼에 반응하기](../75-js-events) | [77 · JS 12: 펼치기 2와 값이 없을 때 (?., ??)](../77-js-spread-nullish) |
+| [브라우저로 열기](https://axroadmap.com/decks/76-js-try-catch/js-try-catch-slides.html) · [PDF 받기](https://axroadmap.com/decks/76-js-try-catch/js-try-catch-slides.pdf) | [자바스크립트 9강 · 이벤트 처리](../75-js-events) | [자바스크립트 11강 · 전개 구문과 옵셔널 체이닝](../77-js-spread-nullish) |
 
 <!-- /curriculum:top -->
 
@@ -22,9 +22,9 @@
 
 ## 시작하기 전에
 
-- 66의 `~/js-basics` 폴더와 Node.js를 그대로 써요. VS Code에서 폴더를 열고 Terminal 메뉴의 New Terminal로 터미널을 연 뒤, `main.js`를 고쳐 저장하고 `node main.js`를 쳐요.
-- 72의 `JSON.parse`, `require("fs")`, `fs.readFileSync`, `fs.writeFileSync`, `fs.existsSync`와 `config.json`, `cart.json`을 이어서 써요.
-- 66의 오류 읽는 순서(맨 위 `파일:줄 번호`, `^` 위치, 오류 종류 줄), 67의 `if`, 69의 함수와 `return`, 블록 범위, 70의 객체와 `in`, 71의 구조 분해를 이어서 써요.
+- 1강의 `~/js-basics` 폴더와 Node.js를 그대로 써요. VS Code에서 폴더를 열고 Terminal 메뉴의 New Terminal로 터미널을 연 뒤, `main.js`를 고쳐 저장하고 `node main.js`를 쳐요.
+- 7강의 `JSON.parse`, `require("fs")`, `fs.readFileSync`, `fs.writeFileSync`, `fs.existsSync`와 `config.json`, `cart.json`을 이어서 써요.
+- 1강의 오류 읽는 순서(맨 위 `파일:줄 번호`, `^` 위치, 오류 종류 줄), 2강의 `if`, 4강의 함수와 `return`, 블록 범위, 5강의 객체와 `in`, 6강의 구조 분해를 이어서 써요.
 - 일부러 깨진 `config.json`이 필요해요. 1파트 첫 장에서 직접 만들어요(아래 실습 1).
 
 ## 구성
@@ -337,6 +337,6 @@ node ../tools/export.js slides js-try-catch-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 75 · JS 10: 이벤트로 버튼에 반응하기](../75-js-events) · [커리큘럼](../README.md) · [다음: 77 · JS 12: 펼치기 2와 값이 없을 때 (?., ??) →](../77-js-spread-nullish)
+[← 이전: 자바스크립트 9강 · 이벤트 처리](../75-js-events) · [커리큘럼](../README.md) · [다음: 자바스크립트 11강 · 전개 구문과 옵셔널 체이닝 →](../77-js-spread-nullish)
 
 <!-- /curriculum:nav -->

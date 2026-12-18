@@ -1,4 +1,4 @@
-"""Generates every slide of the deck "Next.js 11: 폼과 Server Action" (104) and slides/deck.json.
+"""Generates every slide of the deck "폼과 Server Action" (Next.js 11강) and slides/deck.json.
 
 Story: up to 103 next-cafe only read its menus, from the python server's api/menus.json. Part 1 shows the shop owner
 editing that file by hand, then the python http.server answering a POST with 501 (it only hands out files), then the

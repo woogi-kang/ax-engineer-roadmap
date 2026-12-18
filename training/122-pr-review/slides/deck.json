@@ -1,0 +1,71 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-17T09:00:00Z"
+  },
+  "lists": "css",
+  "title": "코드 리뷰와 PR 병합",
+  "order": [
+    "cover",
+    "toc",
+    "why",
+    "map",
+    "pr-open",
+    "reviewers",
+    "files",
+    "multi",
+    "suggestion",
+    "review-submit",
+    "gh-review",
+    "kim-read",
+    "commit-suggestion",
+    "push-update",
+    "rerequest",
+    "approve",
+    "merge",
+    "trap-push",
+    "protect",
+    "draft",
+    "comments",
+    "trouble",
+    "cheatsheet"
+  ],
+  "sections": {
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "ask": {
+      "description": "1. 리뷰 요청하기",
+      "start": "pr-open"
+    },
+    "review": {
+      "description": "2. 리뷰 남기기",
+      "start": "files"
+    },
+    "apply": {
+      "description": "3. 반영하고 합치기",
+      "start": "kim-read"
+    },
+    "traps": {
+      "description": "4. 함정과 규칙",
+      "start": "trap-push"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

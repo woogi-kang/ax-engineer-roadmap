@@ -1,4 +1,4 @@
-"""Generates every slide of the deck "Next.js 16: Context에서 Zustand로" (109) and slides/deck.json.
+"""Generates every slide of the deck "전역 상태 관리 (Context, Zustand)" (Next.js 16강) and slides/deck.json.
 
 Story: at the end of 108 each menu card counts its own cups with useState, so the menu bar in app/layout.tsx cannot
 show the cart. 89 lifted state to the nearest parent; in Next that parent is the layout, a server component (useState

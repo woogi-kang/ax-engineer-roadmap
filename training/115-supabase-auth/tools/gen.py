@@ -1,4 +1,4 @@
-"""Generates every slide of the deck "Supabase 3: 로그인과 내 주문" (115) and slides/deck.json.
+"""Generates every slide of the deck "로그인과 사용자별 데이터" (Supabase 3강) and slides/deck.json.
 
 Story: 112 ended with a cart (/cart) that asks only for a name and writes data/orders.json; 114 moved the menus to
 Supabase Postgres through pg (lib/db.ts, DATABASE_URL). 115 adds the first supabase-js code: sign-up, sign-in and

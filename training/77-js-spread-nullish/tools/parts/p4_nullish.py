@@ -22,7 +22,7 @@ o.append(f'<div{rise(3)} style="position:absolute;left:960px;top:{YC}px;width:78
          + p(f"font-size:36px;font-weight:700;color:{INK}", f'전화: <span style="color:{NUL}">미등록</span>')
          + p(f"font-size:26px;color:{SUB}", "값이 없을 때 넣을 기본값이 필요해요") + '</div>')
 o.append(caption("없는 키는 undefined, 비워 둔 칸은 null이에요. 둘 다 \"미등록\"으로 바꾸고 싶어요.", 940, 4))
-W("why-default", o, "이번에는 회원 전화번호를 찍어요. ?.를 쓰지 않아도 멈추지는 않아요. 없는 키를 꺼내면 undefined가 나오고, 66에서 본 null은 일부러 비워 둔 값이에요. 문제는 이 값이 손님 화면에 그대로 나온다는 거예요. 바다님 카드에 전화: undefined라고 찍히면 무슨 뜻인지 알 수 없어요. 값이 없을 때는 미등록 같은 기본값으로 바꿔서 보여 주고 싶어요." + REAL + PRET, ("p4", "?? 기본값"))
+W("why-default", o, "이번에는 회원 전화번호를 찍어요. ?.를 쓰지 않아도 멈추지는 않아요. 없는 키를 꺼내면 undefined가 나오고, 1강에서 본 null은 일부러 비워 둔 값이에요. 문제는 이 값이 손님 화면에 그대로 나온다는 거예요. 바다님 카드에 전화: undefined라고 찍히면 무슨 뜻인지 알 수 없어요. 값이 없을 때는 미등록 같은 기본값으로 바꿔서 보여 주고 싶어요." + REAL + PRET, ("p4", "?? 기본값"))
 
 # ---- or1: || gives back a value
 o = [sec("or1")] + head(P4, "|| 는 왼쪽이 거짓 같은 값이면 오른쪽 값을 돌려줘요")
@@ -40,9 +40,9 @@ for k, (left_, truthy, res, od) in enumerate([('"010-1234-5678"', True, '"010-12
     o.append(one(96, y, 360, 74, left_ + ' || "미등록"', ORC, od, "rise", 22))
     o.append(p(f"position:absolute;left:480px;top:{y + 14}px;font-size:28px;font-weight:700;color:{GR if truthy else GRAY}", "참 같은 값이라 왼쪽" if truthy else "거짓 같은 값이라 오른쪽", rise(od)))
     o.append(p(f"position:absolute;left:860px;top:{y + 12}px;font-family:{MONO};font-size:30px;font-weight:700;color:{INK}", "→ " + e(res), rise(od)))
-o.append(tag(1300, YR + 120, "67의 truthy, falsy로 골라요", GRAY, 2, 26, w=500))
+o.append(tag(1300, YR + 120, "2강의 truthy, falsy로 골라요", GRAY, 2, 26, w=500))
 o.append(why("값이 있는지 if로 묻고 기본값을 넣는 다섯 줄을 식 하나로 써요.", 4, ORC))
-W("or1", o, "67에서 || 는 조건 두 개 중 하나라도 맞으면 true라고 배웠어요. 사실 || 는 true, false 말고 값을 돌려줘요. 왼쪽 값이 참 같은 값이면 왼쪽 값을, 거짓 같은 값이면 오른쪽 값을 돌려줘요. 67에서 배운 거짓 같은 값은 false, 0, 빈 글자, null, undefined, NaN이었어요. 그래서 m.phone || 미등록은 전화번호가 있으면 번호를, undefined나 null이면 미등록을 돌려줘요. if로 묻고 기본값을 넣는 여러 줄을 식 하나로 써요." + REAL + PRET)
+W("or1", o, "2강에서 || 는 조건 두 개 중 하나라도 맞으면 true라고 배웠어요. 사실 || 는 true, false 말고 값을 돌려줘요. 왼쪽 값이 참 같은 값이면 왼쪽 값을, 거짓 같은 값이면 오른쪽 값을 돌려줘요. 2강에서 배운 거짓 같은 값은 false, 0, 빈 글자, null, undefined, NaN이었어요. 그래서 m.phone || 미등록은 전화번호가 있으면 번호를, undefined나 null이면 미등록을 돌려줘요. if로 묻고 기본값을 넣는 여러 줄을 식 하나로 써요." + REAL + PRET)
 
 # ---- or-trap: 0 is falsy
 o = [sec("or-trap")] + head(P4, "그런데 || 는 0도 없는 값으로 봐요. 수량 0이 1이 됐어요", RED)
@@ -142,15 +142,15 @@ o.append(caption("?.는 멈추지 않게, ??는 빈자리를 채우게 해요. �
 W("combo", o, "?.와 ?? 는 자주 같이 써요. ?.로 꺼내다가 중간에 값이 없으면 undefined가 나오고, ?? 가 그 undefined를 기본값으로 바꿔요. 바다님은 address 자체가 없어서 ?.에서 멈추고 주소 미등록이 나와요. 구름님은 address는 있는데 안에 city가 없어서 .city가 undefined이고 역시 주소 미등록이 나와요. ?.는 프로그램이 멈추지 않게, ?? 는 빈자리를 채우게 해요." + REAL + PRET)
 
 # ---- cmp: 69 default parameters and Python
-o = [sec("cmp")] + head(P4, "69의 기본값 매개변수, 파이썬 15의 get()과 비교해요")
+o = [sec("cmp")] + head(P4, "4강의 기본값 매개변수, 파이썬 프로그래밍 4강의 get()과 비교해요")
 ed, con = pair("defparam", 980, 26, 26, top=200)
 o.append(ed.html())
 o.append(con.html())
 o.append(ed.under(1, 0, "function order(menu, ", "qty = 1", PUR, 5))
 o.append(box(2, con.left + 6, con.ry(2) + 2, con.w - 12, con.ys[2][1] - 4, RED, 4, 8))
 o.append(tag(con.left, con.top + con.h + 40, "기본값은 undefined일 때만, null은 그대로", RED, 2, 26, w=700))
-o.append(pybox(96, 640, 980, ['sea = {"name": "바다", "qty": 0}', 'print(sea.get("phone", "미등록"))', 'print(sea.get("qty", 1))', 'print(sea["qty"] or 1)'], "파이썬 15의 get()과 or", 24,
+o.append(pybox(96, 640, 980, ['sea = {"name": "바다", "qty": 0}', 'print(sea.get("phone", "미등록"))', 'print(sea.get("qty", 1))', 'print(sea["qty"] or 1)'], "파이썬 프로그래밍 4강의 get()과 or", 24,
                ["→ 미등록", "→ 0", "→ 1   # or도 0을 없는 값으로 봐요"], rise(3)))
 o.append(tag(1110, 760, "get(키, 기본값)은 키가 없을 때만, ?? 와 비슷해요", PYC, 3, 26, w=700))
 o.append(tag(1110, 860, "파이썬 or도 || 와 같은 함정이 있어요", PYC, 4, 26, w=700))
-W("cmp", o, "69에서 배운 기본값 매개변수 qty = 1도 값이 없을 때 쓰는 기본값이에요. 다만 인자가 undefined일 때만 기본값을 쓰고, null을 넘기면 null이 그대로 들어가요. null까지 1로 바꾸려면 부르는 쪽에서 null ?? 1처럼 ?? 를 써요. 파이썬 15의 get(키, 기본값)은 키가 없을 때만 기본값을 돌려줘서 ?? 와 비슷해요. 파이썬의 or는 JS의 || 와 같아서 0도 없는 값으로 보고 1을 돌려줘요. 파이썬 출력은 같은 코드를 python3로 실제로 실행한 결과예요." + REAL + PRET)
+W("cmp", o, "4강에서 배운 기본값 매개변수 qty = 1도 값이 없을 때 쓰는 기본값이에요. 다만 인자가 undefined일 때만 기본값을 쓰고, null을 넘기면 null이 그대로 들어가요. null까지 1로 바꾸려면 부르는 쪽에서 null ?? 1처럼 ?? 를 써요. 파이썬 프로그래밍 4강의 get(키, 기본값)은 키가 없을 때만 기본값을 돌려줘서 ?? 와 비슷해요. 파이썬의 or는 JS의 || 와 같아서 0도 없는 값으로 보고 1을 돌려줘요. 파이썬 출력은 같은 코드를 python3로 실제로 실행한 결과예요." + REAL + PRET)

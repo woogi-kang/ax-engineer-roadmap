@@ -1,14 +1,14 @@
-"""Generates every slide of the lists and tables deck (57) and slides/deck.json.
+"""Generates every slide of the lists and tables deck (HTML과 CSS 4강) and slides/deck.json.
 
-Story: 김하늘's profile page (the class homework, chapters 54 to 59). Lines written with br and spaces don't line up,
+Story: 김하늘's profile page (the class homework, HTML과 CSS 1강 to 6강). Lines written with br and spaces don't line up,
 so HTML has boxes for them: ul and ol hold li items, table holds tr rows that hold td cells.
 Part 1: why (br lines against a list, spaces that collapse against a table) and the big picture (box in a box).
 Part 2: ul, ol (numbers count themselves), when to use which, start and reversed, tags inside li, nesting, Prettier
-indenting the nest, a comparison with chapter 13's list. Part 3: the smallest table, F12 on a cell (no lines without CSS),
-rows and cells against chapter 14's 2D list, th, caption, thead and tbody, colspan, rowspan, counting cells per row,
-a comparison with chapter 45's DataFrame (pandas writes the same tags, 참고). Part 4: li outside a list, words straight in
+indenting the nest, a comparison with 파이썬 프로그래밍 2강's list. Part 3: the smallest table, F12 on a cell (no lines without CSS),
+rows and cells against 파이썬 프로그래밍 3강's 2D list, th, caption, thead and tbody, colspan, rowspan, counting cells per row,
+a comparison with 데이터 분석 1강's DataFrame (pandas writes the same tags, 참고). Part 4: li outside a list, words straight in
 ul, rows with too few and too many cells, words straight in table (moved above it), rowspan and one cell too many.
-Part 5: the 56 menu as a list, the profile page (skills and the week's timetable), 카페 하루's price table.
+Part 5: the HTML과 CSS 3강 menu as a list, the profile page (skills and the week's timetable), 카페 하루's price table.
 Then trouble, recap, cheat sheet.
 
 Every page on the slides is a file in tools/pages, formatted by Prettier and drawn by Chromium (tools/demo.sh,
@@ -389,13 +389,13 @@ def devbox(x, y, w, h, tag_, size, order, above=False):
 # cover
 # =====================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 57</p>',
-       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:84px;font-weight:900;line-height:1.16;color:#F6F5F1;width:820px">HTML 4<br>목록과 표</h1>',
+       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · HTML과 CSS 4강</p>',
+       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:84px;font-weight:900;line-height:1.16;color:#F6F5F1;width:820px">목록과 표</h1>',
        '<p style="font-size:36px;line-height:1.5;color:#BFC6D4;width:820px">줄줄이 쓰던 글을<br>목록 상자와 표 칸에 담아요</p>']
 cb = Br("cov-br", "x-profile", 1060, 100, s=1.3, url="127.0.0.1:3000/index.html", cw=330, minw=330)
 cov.append(cb.html)
 cov.append(shine(2, "cov-h1"))
-W("cover", cov, "오늘은 목록과 표를 만들어요. 54부터 만들고 있는 김하늘의 프로필 페이지에 할 줄 아는 것 목록과 이번 주 시간표를 넣어요. 오른쪽이 오늘 끝에 완성할 페이지예요. 아직 CSS를 배우지 않아서 꾸밈 없이 브라우저가 그려 주는 기본 모양 그대로예요." + REAL, ("intro", "들어가기"))
+W("cover", cov, "오늘은 목록과 표를 만들어요. 1강부터 만들고 있는 김하늘의 프로필 페이지에 할 줄 아는 것 목록과 이번 주 시간표를 넣어요. 오른쪽이 오늘 끝에 완성할 페이지예요. 아직 CSS를 배우지 않아서 꾸밈 없이 브라우저가 그려 주는 기본 모양 그대로예요." + REAL, ("intro", "들어가기"))
 ORDER.append("toc")
 
 # =====================================================================
@@ -403,7 +403,7 @@ ORDER.append("toc")
 # =====================================================================
 o = [sec("setup")] + head("들어가기", "profile 폴더에 연습 파일 practice.html을 하나 더 만들어요", K1)
 TX, TY = 96, 240
-tree = [("profile/", INK, 0, "56까지 만든 폴더"), (".vscode/", GRAY, 1, None), ("images/", GRAY, 1, None), ("index.html", GRAY, 1, "프로필 첫 페이지"), ("about.html", GRAY, 1, None), ("practice.html", K1, 1, "오늘 연습 파일")]
+tree = [("profile/", INK, 0, "3강까지 만든 폴더"), (".vscode/", GRAY, 1, None), ("images/", GRAY, 1, None), ("index.html", GRAY, 1, "프로필 첫 페이지"), ("about.html", GRAY, 1, None), ("practice.html", K1, 1, "오늘 연습 파일")]
 o.append(f'<div style="position:absolute;left:{TX}px;top:{TY}px;width:700px;height:520px;background:#FFFFFF;border:1px solid {LINE};border-radius:16px"></div>')
 o.append(label(TX + 36, TY + 30, "VS Code 탐색기", GRAY, 24))
 for i, (n_, c_, d, t_) in enumerate(tree):
@@ -412,14 +412,14 @@ for i, (n_, c_, d, t_) in enumerate(tree):
     o.append(p(f"position:absolute;left:{TX + 40 + d * 44}px;top:{y}px;font-family:{MONO};font-size:30px;font-weight:700;color:{c_};white-space:nowrap", e(n_), at + (' id="t-new"' if n_ == "practice.html" else "")))
     if t_:
         o.append(label(TX + 400, y + 3, t_, K1 if n_ == "practice.html" else GRAY, 24, at))
-STEPS = [("practice.html 만들기", "탐색기에서 새 파일, 이름은 practice.html"), ("54의 뼈대 붙이기", "! 대신 54에서 만든 뼈대를 복사해요"), ("저장하고 Live Preview 열기", "저장하면 Prettier가 줄을 맞춰요")]
+STEPS = [("practice.html 만들기", "탐색기에서 새 파일, 이름은 practice.html"), ("1강의 뼈대 붙이기", "! 대신 1강에서 만든 뼈대를 복사해요"), ("저장하고 Live Preview 열기", "저장하면 Prettier가 줄을 맞춰요")]
 for i, (h_, d_) in enumerate(STEPS):
     y = TY + 10 + i * 170
     o.append(f'<div{rise(1 + i)}{DIM("st")} style="position:absolute;left:880px;top:{y}px;width:944px;height:150px;display:flex;flex-direction:row;align-items:flex-start;gap:28px">'
              + num(i + 1, K1, 40) + '<div style="display:flex;flex-direction:column;gap:8px">' + p(f"font-size:38px;font-weight:700;color:{INK}", e(h_)) + p(f"font-size:28px;color:{SUB}", e(d_)) + '</div></div>')
 o.append(note(880, TY + 520, 944, "주소는 <b>127.0.0.1:3000/practice.html</b>이에요. 오늘 연습 화면은 모두 이 파일에서 찍었어요.", SUB, 28, fade(3)))
 o.append(caption("슬라이드의 코드는 body 안쪽만 보여 줘요. 줄 번호는 실제 파일의 줄 번호예요.", 900, 4))
-W("setup", o, "54에서 만든 profile 폴더를 VS Code로 열어요. index.html은 실제 상황 파트에서 고치고, 그 전까지는 practice.html에서 연습해요. 뼈대는 54에서 만든 index.html의 head까지 그대로 복사해 오면 돼요. 저장하면 Prettier가 들여쓰기를 맞추고, Live Preview가 바로 다시 그려 줘요. 슬라이드의 코드 칸은 body 안쪽만 보여 줘요. 1번부터 7번 줄까지는 54에서 만든 뼈대라서 줄 번호가 8번부터 시작해요.")
+W("setup", o, "1강에서 만든 profile 폴더를 VS Code로 열어요. index.html은 실제 상황 파트에서 고치고, 그 전까지는 practice.html에서 연습해요. 뼈대는 1강에서 만든 index.html의 head까지 그대로 복사해 오면 돼요. 저장하면 Prettier가 들여쓰기를 맞추고, Live Preview가 바로 다시 그려 줘요. 슬라이드의 코드 칸은 body 안쪽만 보여 줘요. 1번부터 7번 줄까지는 1강에서 만든 뼈대라서 줄 번호가 8번부터 시작해요.")
 
 # =====================================================================
 # part 1: why
@@ -439,7 +439,7 @@ l0, l2 = [r for r in RECTS["why-ul"] if r["tag"] == "li"][0::2]
 o.append(label(bb.l + bb.w + 30, bb.Y(l0["y"] + 24) - 20, "점과 들여쓰기가 붙어요", GR, 28, fade(3)))
 o.append(box(3, bb.X(19), bb.Y(l0["y"]) - 6, bb.X(l0["x"]) - bb.X(19) - 6, (l2["y"] + l2["h"] - l0["y"]) * 1.6 + 12, GR, 4, 8))
 o.append(caption("목록이라는 걸 브라우저에게 알려 주는 태그가 ul과 li예요.", 960, 3))
-W("why", o, "55에서 배운 br로 줄을 바꾸면 글이 세 줄로 나뉘기는 해요. 하지만 브라우저는 이 세 줄을 문단 하나로 봐요. 점도 들여쓰기도 없어요. 아래처럼 ul과 li로 쓰면 브라우저가 목록인 줄 알고 줄마다 점을 찍고 안쪽으로 들여 써 줘요. 화면 낭독기 같은 프로그램도 항목이 세 개인 목록이라고 읽어 줘요. 화면 낭독기는 59에서 다시 봐요." + REAL)
+W("why", o, "2강에서 배운 br로 줄을 바꾸면 글이 세 줄로 나뉘기는 해요. 하지만 브라우저는 이 세 줄을 문단 하나로 봐요. 점도 들여쓰기도 없어요. 아래처럼 ul과 li로 쓰면 브라우저가 목록인 줄 알고 줄마다 점을 찍고 안쪽으로 들여 써 줘요. 화면 낭독기 같은 프로그램도 항목이 세 개인 목록이라고 읽어 줘요. 화면 낭독기는 6강에서 다시 봐요." + REAL)
 
 o = [sec("why2")] + head(EB1, "띄어쓰기로 칸을 맞추면 브라우저가 한 칸으로 줄여요", K1)
 RAW = ["<h2>이번 주 시간표</h2>", "<p>요일      1교시      2교시<br>", "월요일    파이썬     SQL<br>", "화요일    Docker     파이썬</p>"]
@@ -455,7 +455,7 @@ o.append(bt.html)
 o.append(label(bt.l, bt.t + bt.h + 24, "table로 쓰면 칸이 줄을 맞춰요", GR, 28, fade(3)))
 o.append(label(96, 860, "위 코드는 저장하기 전 모양이에요. 저장하면 Prettier도 띄어쓰기를 한 칸으로 줄여요.", GRAY, 24))
 o.append(caption("칸을 맞춰야 하는 글은 table로 칸마다 담아요.", 960, 3))
-W("why2", o, "55에서 엔터와 여러 칸 띄어쓰기는 브라우저가 한 칸으로 줄인다고 했어요. 그래서 띄어쓰기로 시간표 칸을 맞추면 화면에서는 칸이 모두 어긋나요. 왼쪽 코드는 저장하기 전 모양이에요. 저장하면 Prettier도 여러 칸 띄어쓰기를 한 칸으로 줄여서, 코드에서도 칸이 사라져요. 오른쪽처럼 table로 칸마다 담으면 같은 줄의 칸은 같은 폭으로 줄을 맞춰 서요. table 안의 tr, th, td는 3파트에서 하나씩 배워요." + REAL)
+W("why2", o, "2강에서 엔터와 여러 칸 띄어쓰기는 브라우저가 한 칸으로 줄인다고 했어요. 그래서 띄어쓰기로 시간표 칸을 맞추면 화면에서는 칸이 모두 어긋나요. 왼쪽 코드는 저장하기 전 모양이에요. 저장하면 Prettier도 여러 칸 띄어쓰기를 한 칸으로 줄여서, 코드에서도 칸이 사라져요. 오른쪽처럼 table로 칸마다 담으면 같은 줄의 칸은 같은 폭으로 줄을 맞춰 서요. table 안의 tr, th, td는 3파트에서 하나씩 배워요." + REAL)
 
 o = [sec("big")] + head(EB1, "목록도 표도 상자 안에 상자를 넣는 모양이에요", K1)
 # list picture
@@ -475,7 +475,7 @@ for r in range(3):
     for c in range(3):
         o.append(p(f"position:absolute;left:{TX0 + 150 + c * 214}px;top:{TY0 + 124 + r * 140}px;width:196px;height:82px;border:3px solid {CCELL};background:#FFFFFF;border-radius:12px;font-family:{MONO};font-size:28px;font-weight:700;line-height:76px;text-align:center;color:{CCELL}", "td", rise(5) + DELAY(r * 120 + c * 60)))
 o.append(caption("ul 안에 li, table 안에 tr, tr 안에 td예요. 바깥 상자부터 열고 안쪽 상자부터 닫아요.", 900, 6))
-W("big", o, "오늘 배울 태그는 모두 상자 안에 상자를 넣는 모양이에요. 목록은 바깥 상자 ul 안에 항목 상자 li를 하나씩 넣어요. 표는 바깥 상자 table 안에 줄 상자 tr을 넣고, 줄 상자 안에 칸 상자 td를 넣어요. 28에서 들여쓰기를 상자 안의 상자로 읽었던 것과 같아요. 그래서 코드도 바깥 상자가 먼저 열리고 안쪽 상자가 먼저 닫혀요. 색은 덱 끝까지 같아요. 바깥 상자는 파랑, 줄은 주황, 항목과 칸은 청록이에요.")
+W("big", o, "오늘 배울 태그는 모두 상자 안에 상자를 넣는 모양이에요. 목록은 바깥 상자 ul 안에 항목 상자 li를 하나씩 넣어요. 표는 바깥 상자 table 안에 줄 상자 tr을 넣고, 줄 상자 안에 칸 상자 td를 넣어요. 파이썬 프로그래밍 17강에서 들여쓰기를 상자 안의 상자로 읽었던 것과 같아요. 그래서 코드도 바깥 상자가 먼저 열리고 안쪽 상자가 먼저 닫혀요. 색은 덱 끝까지 같아요. 바깥 상자는 파랑, 줄은 주황, 항목과 칸은 청록이에요.")
 
 # =====================================================================
 # part 2: lists
@@ -556,9 +556,9 @@ o.append(ed.hint(k2, "3, 2, 1로 세요", DROW, 3))
 o.append(numbox(br, "목록 만들기", "표 만들기", 2))
 o.append(numbox(br, "인사이드 아웃", "업", 4))
 o.append(caption("앞 목록에 이어 번호를 매기거나, 순위를 3위부터 발표할 때 써요.", 960, 5))
-W("ol-attr", o, "ol 여는 태그에 속성을 붙이면 번호 세는 법이 바뀌어요. 56에서 a의 href, img의 src처럼 여는 태그 안에 이름과 값을 적었던 것과 같아요. start는 시작 번호예요. 4주차 할 일이 앞 목록에 이어지면 start에 4를 적어요. reversed는 값 없이 이름만 적고, 번호를 거꾸로 세요. 좋아하는 영화를 3위부터 발표하는 목록이에요." + REAL)
+W("ol-attr", o, "ol 여는 태그에 속성을 붙이면 번호 세는 법이 바뀌어요. 3강에서 a의 href, img의 src처럼 여는 태그 안에 이름과 값을 적었던 것과 같아요. start는 시작 번호예요. 4주차 할 일이 앞 목록에 이어지면 start에 4를 적어요. reversed는 값 없이 이름만 적고, 번호를 거꾸로 세요. 좋아하는 영화를 3위부터 발표하는 목록이에요." + REAL)
 
-o = [sec("li-tags")] + head(EB2, "li 안에는 55, 56에서 배운 태그를 그대로 넣어요", CBOX)
+o = [sec("li-tags")] + head(EB2, "li 안에는 2·3강에서 배운 태그를 그대로 넣어요", CBOX)
 ed = editor_for("li-tags", "ed", 96, 230, 1000, fs=28)
 br = Br("br", "li-tags", 1200, 230, s=1.9, cw=210)
 o += [ed.html, br.html]
@@ -569,9 +569,9 @@ x, y, w, h = br.rect("파이썬", "strong")
 o.append(box(1, x - 6, y - 4, w + 12, h + 8, PUR, 4, 6))
 x, y, w, h = br.rect("더 자세한 소개", "a")
 o.append(box(2, x - 6, y - 4, w + 12, h + 8, BL, 4, 6))
-o.append(label(br.l, br.t + br.h + 30, "굵은 글자(55)와 링크(56)가 항목 안에", INK, 28, fade(2)))
+o.append(label(br.l, br.t + br.h + 30, "굵은 글자(2강)와 링크(3강)가 항목 안에", INK, 28, fade(2)))
 o.append(caption("li는 항목 상자일 뿐이라 안에 무엇이든 담을 수 있어요.", 960, 3))
-W("li-tags", o, "li 안에는 글자만이 아니라 55에서 배운 strong, 56에서 배운 a 링크도 넣을 수 있어요. 첫 두 항목은 과목 이름만 strong으로 굵게 했어요. 셋째 항목은 about.html로 가는 링크예요. 링크를 li에 담는 모양은 실제 상황 파트에서 메뉴를 만들 때 다시 써요." + REAL)
+W("li-tags", o, "li 안에는 글자만이 아니라 2강에서 배운 strong, 3강에서 배운 a 링크도 넣을 수 있어요. 첫 두 항목은 과목 이름만 strong으로 굵게 했어요. 셋째 항목은 about.html로 가는 링크예요. 링크를 li에 담는 모양은 실제 상황 파트에서 메뉴를 만들 때 다시 써요." + REAL)
 
 o = [sec("nested")] + head(EB2, "li 안에 ul을 하나 더 넣으면 목록 안의 목록이에요", CBOX)
 ed = editor_for("nested", "ed", 96, 210, 860, fs=24, maxh=760)
@@ -604,13 +604,13 @@ o.append(keys(1, 560, 760, "Ctrl+S"))
 for (i, n, d, c) in [(0, 10, 0, DBOX), (1, 7, 1, DCELL), (3, 4, 2, DBOX), (4, 1, 3, DCELL), (5, 1, 3, DCELL)]:
     x0 = e2.cx(i, "  " * d) - 10
     o.append(f'<div{fade(3)}{DELAY(d * 120)} style="position:absolute;left:{x0:.0f}px;top:{e2.ltop(i) + 6:.0f}px;width:4px;height:{n * e2.lh - 12:.0f}px;background:{c};border-radius:2px"></div>')
-o.append(caption("들여쓰기만 봐도 어느 상자 안에 있는지 보여요. 28에서 본 상자 안의 상자예요.", 960, 4))
-W("prettier", o, "왼쪽처럼 들여쓰기 없이 쳐도 브라우저 화면은 똑같아요. 하지만 사람이 읽기는 어려워요. 저장하면 54에서 켠 Prettier가 상자 한 단계마다 띄어쓰기 두 칸씩 들여 써 줘요. 파이썬처럼 글자와 안쪽 ul이 같이 있는 li는 글자를 한 줄 아래로 내려요. 오른쪽 세로 선은 같은 상자에 든 줄이에요. 파이썬의 들여쓰기는 문법이라 틀리면 오류가 났지만, HTML의 들여쓰기는 읽기 좋게 하려는 것뿐이에요." + " 오른쪽 코드는 왼쪽 파일에 Prettier를 실제로 돌린 결과예요.")
+o.append(caption("들여쓰기만 봐도 어느 상자 안에 있는지 보여요. 파이썬 프로그래밍 17강에서 본 상자 안의 상자예요.", 960, 4))
+W("prettier", o, "왼쪽처럼 들여쓰기 없이 쳐도 브라우저 화면은 똑같아요. 하지만 사람이 읽기는 어려워요. 저장하면 1강에서 켠 Prettier가 상자 한 단계마다 띄어쓰기 두 칸씩 들여 써 줘요. 파이썬처럼 글자와 안쪽 ul이 같이 있는 li는 글자를 한 줄 아래로 내려요. 오른쪽 세로 선은 같은 상자에 든 줄이에요. 파이썬의 들여쓰기는 문법이라 틀리면 오류가 났지만, HTML의 들여쓰기는 읽기 좋게 하려는 것뿐이에요." + " 오른쪽 코드는 왼쪽 파일에 Prettier를 실제로 돌린 결과예요.")
 
-o = [sec("vs13")] + head(EB2, "13의 리스트와 ul은 담는 방법만 달라요", CBOX)
+o = [sec("vs13")] + head(EB2, "파이썬 리스트와 ul은 담는 방법만 달라요", CBOX)
 PY = [("skills = [", "#D4D4D4"), ('    "파이썬",', S_VAL), ('    "SQL",', S_VAL), ('    "Docker",', S_VAL), ("]", "#D4D4D4")]
 pl = "".join(p(f"font-family:{MONO};font-size:34px;line-height:52px;white-space:pre;color:{c}", e(t)) for t, c in PY)
-o.append(label(96, 210, "파이썬 리스트 (13)", GRAY, 28))
+o.append(label(96, 210, "파이썬 리스트 (파이썬 프로그래밍 2강)", GRAY, 28))
 o.append(f'<div style="position:absolute;left:96px;top:260px;width:780px;height:330px;background:{EBG};border-radius:16px;padding:40px 44px;display:flex;flex-direction:column">{pl}</div>')
 ed = editor_for("ul", "ed", 1000, 260, 824, fs=34)
 o.append(label(1000, 210, "HTML 목록 (오늘)", GRAY, 28))
@@ -622,7 +622,7 @@ for i, (a, b, c) in enumerate(ROWS):
              + p(f"width:300px;flex:none;font-size:28px;font-weight:700;color:{SUB}", e(a))
              + p(f"width:580px;flex:none;font-family:{MONO if b[0] in '[\"s' else SANS};font-size:28px;font-weight:700;color:{INK};white-space:pre", e(b))
              + p(f"flex:1;font-family:{MONO if c.startswith('<') else SANS};font-size:28px;font-weight:700;color:{CCELL};white-space:pre", e(c)) + '</div>')
-W("vs13", o, "13에서 배운 리스트와 비교해 봐요. 대괄호가 ul 상자, 쉼표로 나눈 값 하나가 li 하나예요. 다른 점도 있어요. 파이썬 리스트는 skills[1]처럼 번호로 값을 꺼내 계산에 써요. HTML 목록은 값을 꺼내 쓰지 않고 화면에 그리기만 해요. 그리고 파이썬 리스트는 늘 순서가 있지만, HTML은 순서에 뜻이 있을 때만 ol을 골라요.")
+W("vs13", o, "파이썬 프로그래밍 2강에서 배운 리스트와 비교해 봐요. 대괄호가 ul 상자, 쉼표로 나눈 값 하나가 li 하나예요. 다른 점도 있어요. 파이썬 리스트는 skills[1]처럼 번호로 값을 꺼내 계산에 써요. HTML 목록은 값을 꺼내 쓰지 않고 화면에 그리기만 해요. 그리고 파이썬 리스트는 늘 순서가 있지만, HTML은 순서에 뜻이 있을 때만 ol을 골라요.")
 
 # =====================================================================
 # part 3: tables
@@ -661,13 +661,13 @@ for i, t_ in enumerate(["Live Preview 창을 브라우저로 열고 F12 (Mac은 
     o.append(f'<div{rise(1)}{DELAY(i * 100)} style="position:absolute;left:{RX}px;top:{320 + i * 110}px;width:1000px;display:flex;flex-direction:row;align-items:flex-start;gap:22px">' + num(i + 1, K1, 30) + p(f"font-size:30px;line-height:1.45;color:{INK};word-break:keep-all", e(t_)) + '</div>')
 o.append(note(RX, 680, 1000, "파란 칸이 td 하나예요. 작은 카드의 숫자는 칸의 가로 × 세로(px)예요. 파이썬과 Docker처럼 같은 세로줄의 칸은 폭이 같아요.", SUB, 28, fade(4)))
 o.append(caption("표 모양이 이상할 때 칸이 몇 개인지 F12로 세어 봐요.", 960, 5))
-W("f12", o, "54에서 써 본 개발자 도구로 칸을 확인해요. F12로 열고 왼쪽 위 화살표 아이콘을 누른 뒤 표 글자 위에 마우스를 올려요. 올린 칸이 파랗게 칠해지고, 작은 카드에 td와 칸 크기가 나와요. 선이 없어도 칸은 있어요. 같은 세로줄에 있는 칸은 가장 긴 글자에 맞춰 폭이 같아져요. 그래서 2교시와 SQL과 파이썬이 같은 줄에 서요. 파란 칸과 작은 카드는 Chromium이 잰 실제 칸 크기로 덧그렸어요." + REAL)
+W("f12", o, "1강에서 써 본 개발자 도구로 칸을 확인해요. F12로 열고 왼쪽 위 화살표 아이콘을 누른 뒤 표 글자 위에 마우스를 올려요. 올린 칸이 파랗게 칠해지고, 작은 카드에 td와 칸 크기가 나와요. 선이 없어도 칸은 있어요. 같은 세로줄에 있는 칸은 가장 긴 글자에 맞춰 폭이 같아져요. 그래서 2교시와 SQL과 파이썬이 같은 줄에 서요. 파란 칸과 작은 카드는 Chromium이 잰 실제 칸 크기로 덧그렸어요." + REAL)
 
-o = [sec("vs14")] + head(EB3, "14의 2차원 리스트처럼 줄 번호, 칸 번호로 읽어요", CBOX)
+o = [sec("vs14")] + head(EB3, "파이썬 2차원 리스트처럼 줄 번호, 칸 번호로 읽어요", CBOX)
 PY = ['week = [', '    ["요일", "1교시", "2교시"],', '    ["월요일", "파이썬", "SQL"],', '    ["화요일", "Docker", "파이썬"],', ']', '', 'week[1][2]   # SQL']
 pl = "".join(p(f"font-family:{MONO};font-size:28px;line-height:44px;white-space:pre;color:{S_COM if l.startswith('week[1]') and False else '#D4D4D4'}",
                (e(l).replace("# SQL", f'<span style="color:{S_COM}"># SQL</span>') if l else "&#160;"), ' id="py-q"' if l.startswith("week[1][2]") else "") for l in PY)
-o.append(label(96, 210, "파이썬 2차원 리스트 (14)", GRAY, 28))
+o.append(label(96, 210, "파이썬 2차원 리스트 (파이썬 프로그래밍 3강)", GRAY, 28))
 o.append(f'<div style="position:absolute;left:96px;top:256px;width:820px;height:420px;background:{EBG};border-radius:16px;padding:36px 40px;display:flex;flex-direction:column">{pl}</div>')
 GL, GT = 1060, 256
 cells = [[("요일", 1, 1, "td"), ("1교시", 1, 1, "td"), ("2교시", 1, 1, "td")], [("월요일", 1, 1, "td"), ("파이썬", 1, 1, "td"), ("SQL", 1, 1, "td")], [("화요일", 1, 1, "td"), ("Docker", 1, 1, "td"), ("파이썬", 1, 1, "td")]]
@@ -680,7 +680,7 @@ o.append(label(GL + 2 * 176, GT - 0 + 3 * 80 + 14, "td 2번 칸", CCELL, 26, fad
 o.append(f'<div{fly(3, "py-q")} style="position:absolute;left:{gx(GL, 2) - 6}px;top:{gy(GT, 1) - 6}px;width:182px;height:86px;border:5px solid {OR};border-radius:14px"></div>')
 o.append(note(96, 720, 1728, "week[1]이 tr 1번 줄, 그 안의 [2]가 td 2번 칸이에요. 줄 안에 칸을 넣는 순서가 같아요.", INK, 32, rise(3)))
 o.append(caption("파이썬은 0번부터 세요. HTML 코드에는 번호가 없고, 적은 순서대로 칸이 서요.", 960, 4))
-W("vs14", o, "14의 2차원 리스트와 같은 모양이에요. 바깥 리스트 안에 줄 리스트가 있고, 줄 리스트 안에 값이 있어요. table 안에 tr이 있고 tr 안에 td가 있는 것과 같아요. week[1][2]는 1번 줄의 2번 칸이라 SQL이에요. HTML에는 이런 번호를 적지 않아요. 코드에 적은 순서대로 위에서 아래로 줄이 서고, 왼쪽에서 오른쪽으로 칸이 서요.")
+W("vs14", o, "파이썬 프로그래밍 3강의 2차원 리스트와 같은 모양이에요. 바깥 리스트 안에 줄 리스트가 있고, 줄 리스트 안에 값이 있어요. table 안에 tr이 있고 tr 안에 td가 있는 것과 같아요. week[1][2]는 1번 줄의 2번 칸이라 SQL이에요. HTML에는 이런 번호를 적지 않아요. 코드에 적은 순서대로 위에서 아래로 줄이 서고, 왼쪽에서 오른쪽으로 칸이 서요.")
 
 o = [sec("th")] + head(EB3, "제목 칸은 td 대신 th로 쓰면 굵게, 가운데로 서요", CTH)
 ed = editor_for("table-th", "ed", 96, 210, 820, fs=21, maxh=740)
@@ -724,7 +724,7 @@ o.append(ed.tint(ib, ibe - ib + 1, DGR, 2, prefix="  ", length="      <th>월요
 o.append(ed.hint(ib, "tbody: 본문 줄 구역", DGR, 2))
 o.append(label(1040, b1.t + b1.h + 26, "앞 장(caption)과 화면이 같아요", INK, 30, fade(3)))
 o.append(caption("모양은 그대로이고, 어느 줄이 제목 줄인지 구역 이름을 붙여 둔 거예요.", 960, 4))
-W("thead", o, "thead는 제목 줄을, tbody는 본문 줄을 묶는 구역 상자예요. tr 바깥, table 안쪽에 넣어요. 앞 장의 화면과 비교해 보면 똑같아요. 모양이 아니라 어디가 제목 구역인지 이름을 붙여 둔 거예요. 긴 표를 인쇄하면 쪽마다 thead 줄을 다시 찍어 주고, 화면 낭독기도 이 구역으로 표를 읽어요. 45의 DataFrame도 이 두 구역으로 표를 그려요. 덱 뒤쪽 비교 장에서 봐요." + REAL)
+W("thead", o, "thead는 제목 줄을, tbody는 본문 줄을 묶는 구역 상자예요. tr 바깥, table 안쪽에 넣어요. 앞 장의 화면과 비교해 보면 똑같아요. 모양이 아니라 어디가 제목 구역인지 이름을 붙여 둔 거예요. 긴 표를 인쇄하면 쪽마다 thead 줄을 다시 찍어 주고, 화면 낭독기도 이 구역으로 표를 읽어요. 데이터 분석 1강의 DataFrame도 이 두 구역으로 표를 그려요. 덱 뒤쪽 비교 장에서 봐요." + REAL)
 
 o = [sec("colspan")] + head(EB3, "colspan은 칸을 옆으로 합쳐요. 합친 만큼 td를 적게 써요", CBOX)
 ed = editor_for("colspan", "ed", 96, 196, 820, fs=21, maxh=780)
@@ -774,7 +774,7 @@ o.append(p(f"position:absolute;left:{gx(GL, 1, 200, 8) + 6}px;top:{gy(GT, 2, 110
 o.append(caption("모든 줄이 4칸이면 표가 맞아요. 한 줄이라도 다르면 칸이 비거나 튀어나와요.", 960, 5))
 W("count", o, "rowspan과 colspan이 섞이면 칸을 어떻게 세야 할지 헷갈려요. 줄마다 차지한 칸 수를 세요. 첫 줄은 th가 4개라 4칸이에요. 1교시 줄은 th 하나와 td 셋이라 4칸이에요. 2교시 줄은 태그가 둘뿐이지만, 위에서 HTML과 팀 프로젝트가 내려와 두 칸을 차지했어요. 그래서 1 더하기 1 더하기 2로 4칸이에요. 점심 줄은 colspan 3이라 1 더하기 3으로 4칸이에요. 이 표는 실제 상황 파트의 시간표예요.")
 
-o = [sec("vs36")] + head(EB3, "36에서 psql이 보여 준 표와 같은 모양이에요", CBOX)
+o = [sec("vs36")] + head(EB3, "SQL 1강에서 psql이 보여 준 표와 같은 모양이에요", CBOX)
 plog = open(os.path.join(HERE, "psql.log")).read().split("\n")
 pa = plog.index("shop_demo=# SELECT * FROM week;")
 P_LINES = plog[pa:pa + 6]
@@ -787,7 +787,7 @@ def hw(s):
 
 TL, TT, TLH = 96, 256, 50
 pc = "".join(p(f"font-family:{MONO};font-size:30px;line-height:{TLH}px;white-space:pre;color:{'#9CDCFE' if i == 0 else '#D4D4D4'}", hw(l)) for i, l in enumerate(P_LINES))
-o.append(label(TL, 206, "psql 결과 (36)", GRAY, 28))
+o.append(label(TL, 206, "psql 결과 (SQL 1강)", GRAY, 28))
 o.append(f'<div style="position:absolute;left:{TL}px;top:{TT}px;width:820px;height:{6 * TLH + 64}px;background:{EBG};border-radius:16px;padding:32px 40px;box-sizing:border-box">{pc}</div>')
 br = Br("br", "table-th", 1060, 256, s=2.4, cw=190)
 o.append(label(1060, 206, "HTML 표 (오늘)", GRAY, 28))
@@ -811,9 +811,9 @@ for i, (a, b, c) in enumerate(ROWS):
              + p(f"width:640px;flex:none;font-family:{MONO if b[0] in 'd(' else SANS};font-size:28px;font-weight:700;color:{INK};white-space:pre", e(b))
              + p(f"flex:1;font-size:28px;font-weight:700;color:{CCELL};white-space:pre", e(c)) + '</div>')
 o.append(caption("psql은 데이터베이스의 표를 글자로 찍고, HTML은 같은 모양을 브라우저가 그려요.", 960, 5))
-W("vs36", o, "36에서 psql로 SELECT를 치면 이런 표가 나왔어요. 같은 시간표를 week 표에 넣고 SELECT로 꺼냈어요. 맨 위 열 이름 줄이 HTML의 첫 tr, th 칸이에요. 그 아래 값이 든 줄 하나가 tr 하나, 세로 막대로 나눈 값 하나가 칸 하나예요. 맨 아래 2 rows는 줄이 두 개라는 뜻이고, HTML에서는 tr을 두 번 적은 것과 같아요. psql은 빼기 기호와 세로 막대로 선을 그었지만, 브라우저의 표는 선 없이 칸만 줄을 맞춰요. psql의 열 이름은 영어라서 HTML 쪽 제목과 글자가 달라요. psql 출력은 tools/psql.sh로 PostgreSQL 16에서 실제로 실행한 결과예요. 수업의 postgres:18에서도 SELECT 결과는 같은 모양이에요.")
+W("vs36", o, "SQL 1강에서 psql로 SELECT를 치면 이런 표가 나왔어요. 같은 시간표를 week 표에 넣고 SELECT로 꺼냈어요. 맨 위 열 이름 줄이 HTML의 첫 tr, th 칸이에요. 그 아래 값이 든 줄 하나가 tr 하나, 세로 막대로 나눈 값 하나가 칸 하나예요. 맨 아래 2 rows는 줄이 두 개라는 뜻이고, HTML에서는 tr을 두 번 적은 것과 같아요. psql은 빼기 기호와 세로 막대로 선을 그었지만, 브라우저의 표는 선 없이 칸만 줄을 맞춰요. psql의 열 이름은 영어라서 HTML 쪽 제목과 글자가 달라요. psql 출력은 tools/psql.sh로 PostgreSQL 16에서 실제로 실행한 결과예요. 수업의 postgres:18에서도 SELECT 결과는 같은 모양이에요.")
 
-o = [sec("vs45")] + head(EB3, "45의 DataFrame도 화면에는 table로 그려져요", CBOX)
+o = [sec("vs45")] + head(EB3, "데이터 분석 1강의 DataFrame도 화면에는 table로 그려져요", CBOX)
 log = open(os.path.join(HERE, "demo.log")).read().split("\n")
 a = log.index("$ python3 tools/frame.py") + 1
 df_lines = log[a:a + 3]
@@ -831,7 +831,7 @@ for i, l in enumerate(html_lines):
     if s_.startswith("<th>월요일") or s_.startswith("<th>화요일"):
         o.append(hl_.hint(i, "줄 제목 th", DTH, 3))
 o.append(caption("thead, tbody, th, td까지 오늘 배운 태그 그대로예요. 다른 점은 pandas가 대신 써 준다는 것뿐이에요.", 960, 4))
-W("vs45", o, "45에서 노트북에 DataFrame을 띄우면 줄무늬 표가 나왔어요. 그 표도 사실 HTML table이에요. pandas의 to_html로 같은 시간표를 HTML로 바꿔 봤어요. thead 안에 열 제목 줄, tbody 안에 본문 줄이 있고, 줄 제목인 월요일과 화요일은 th예요. 오늘 배운 모양과 같아요. 맨 위 border 속성과 style은 pandas가 붙인 꾸밈이라 오늘은 쓰지 않아요. to_html은 45에서 배우지 않은 메서드라 읽기만 해요. 출력은 pandas 3.0.5로 실제로 실행한 결과예요.")
+W("vs45", o, "데이터 분석 1강에서 노트북에 DataFrame을 띄우면 줄무늬 표가 나왔어요. 그 표도 사실 HTML table이에요. pandas의 to_html로 같은 시간표를 HTML로 바꿔 봤어요. thead 안에 열 제목 줄, tbody 안에 본문 줄이 있고, 줄 제목인 월요일과 화요일은 th예요. 오늘 배운 모양과 같아요. 맨 위 border 속성과 style은 pandas가 붙인 꾸밈이라 오늘은 쓰지 않아요. to_html은 데이터 분석 1강에서 배우지 않은 메서드라 읽기만 해요. 출력은 pandas 3.0.5로 실제로 실행한 결과예요.")
 
 # =====================================================================
 # part 4: errors
@@ -911,7 +911,7 @@ W("e-rowspan", o, "위 줄에서 rowspan으로 내려온 칸이 있는데, 아�
 # =====================================================================
 # part 5: real situations
 # =====================================================================
-o = [sec("x-menu")] + head(EB5, "56에서 | 로 나눈 메뉴를 ul로 묶어요", K6)
+o = [sec("x-menu")] + head(EB5, "3강에서 | 로 나눈 메뉴를 ul로 묶어요", K6)
 def _h1b(n):
     r_ = [r for r in RECTS[n] if r["tag"] == "h1"][0]
     return r_["y"] + r_["h"] + 14
@@ -920,13 +920,13 @@ en = editor_for("x-menu-new", "e1", 96, 520, 900, fs=20, tab="index.html", lines
 b0 = Br("b0", "x-menu-old", 1080, 210, s=1.6, url="127.0.0.1:3000/index.html", cw=330, ch=_h1b("x-menu-old"))
 b1 = Br("b1", "x-menu-new", 1080, 520, s=1.6, url="127.0.0.1:3000/index.html", cw=330, ch=_h1b("x-menu-new"), attrs=rise(2))
 o += [eo.html, b0.html, en.html, b1.html]
-o.append(label(96, 172, "56 끝 모양", GRAY, 24))
-o.append(label(96, 482, "57에서 고친 모양", K6, 24, rise(2)))
+o.append(label(96, 172, "3강 끝 모양", GRAY, 24))
+o.append(label(96, 482, "오늘 고친 모양", K6, 24, rise(2)))
 for i in range(1, 4):
     o.append(en.tint(i, 1, DCELL, 3, prefix="  ", length=en.lines[i]))
 o.append(label(96, en.t + en.h + 24, "링크 하나를 li 하나에 담아요", TEAL, 28, fade(3)))
 o.append(caption("구분 글자 | 가 없어도 항목이 나뉘어요. 가로로 한 줄에 놓는 건 CSS에서 해요.", 960, 4))
-W("x-menu", o, "56에서 프로필 페이지 맨 위에 메뉴를 만들었어요. 링크 셋을 p 하나에 넣고 세로 막대로 나눴어요. 메뉴는 링크를 모은 목록이라서 ul과 li로 묶는 게 뜻에 맞아요. 링크마다 li에 넣고, 세로 막대는 지워요. 화면은 세로로 점이 붙은 목록이 돼요. 메뉴를 가로로 한 줄에 놓는 건 CSS에서 하고, 59에서는 이 ul을 메뉴라는 뜻의 nav 태그로 한 번 더 감싸요. 순서가 뜻을 갖지 않으니 ol이 아니라 ul이에요." + REAL)
+W("x-menu", o, "3강에서 프로필 페이지 맨 위에 메뉴를 만들었어요. 링크 셋을 p 하나에 넣고 세로 막대로 나눴어요. 메뉴는 링크를 모은 목록이라서 ul과 li로 묶는 게 뜻에 맞아요. 링크마다 li에 넣고, 세로 막대는 지워요. 화면은 세로로 점이 붙은 목록이 돼요. 메뉴를 가로로 한 줄에 놓는 건 CSS에서 하고, 6강에서는 이 ul을 메뉴라는 뜻의 nav 태그로 한 번 더 감싸요. 순서가 뜻을 갖지 않으니 ol이 아니라 ul이에요." + REAL)
 
 o = [sec("x-profile")] + head(EB5, "프로필에 할 줄 아는 것과 이번 주 시간표를 넣어요", K6)
 pl, pst = body("x-profile")
@@ -943,8 +943,8 @@ o.append(spot(1, br.l + 4, yh - 8, br.w - 8, yt - yh, pad=4, dim=0.45))
 o.append(spot(2, br.l + 4, yt - 8, br.w - 8, br.t + br.h - yt + 4, pad=4, dim=0.45))
 o.append(label(96, 200 + ed.h + 30, "시간표 코드는 다음 장에서 봐요", INK, 28, fade(2)))
 o.append(spot_off(3))
-o.append(caption("목록 두 개, 표 하나를 더해 54부터 만든 프로필이 한 페이지가 됐어요.", 960, 3))
-W("x-profile", o, "이제 index.html을 고쳐요. 자기소개 아래에 할 줄 아는 것 목록을 넣었어요. 파이썬 밑에는 중첩 목록으로 pandas와 scikit-learn을 달았어요. 그 아래에는 이번 주 시간표를 표로 넣었어요. 시간표 코드는 길어서 다음 장에서 칸을 세면서 봐요. 사진과 연락처 같은 56의 내용은 화면을 줄이려고 이 캡처에서 뺐어요." + REAL)
+o.append(caption("목록 두 개, 표 하나를 더해 1강부터 만든 프로필이 한 페이지가 됐어요.", 960, 3))
+W("x-profile", o, "이제 index.html을 고쳐요. 자기소개 아래에 할 줄 아는 것 목록을 넣었어요. 파이썬 밑에는 중첩 목록으로 pandas와 scikit-learn을 달았어요. 그 아래에는 이번 주 시간표를 표로 넣었어요. 시간표 코드는 길어서 다음 장에서 칸을 세면서 봐요. 사진과 연락처 같은 3강의 내용은 화면을 줄이려고 이 캡처에서 뺐어요." + REAL)
 
 o = [sec("x-week")] + head(EB5, "시간표 코드: rowspan 두 번, colspan 한 번이에요", K6)
 k2 = pl.index("<table>")
@@ -990,7 +990,7 @@ xo, yo, wo, ho = br.rect("카운터에서 메뉴 고르기", "li")
 o.append(box(3, xo - 30 * br.s, yo - 6, 30 * br.s + tw("벨이 울리면 픽업대에서 받기", 16 * br.s) + 20, 3 * ho + 12, OR, 4, 8))
 o.append(label(96, 196 + ed.h + 24, "caption과 thead는 앞 장 시간표와 같은 모양이라 뺐어요", GRAY, 24))
 o.append(caption("같은 분류의 여러 줄은 rowspan, 차례대로 하는 일은 ol이에요.", 960, 4))
-W("x-cafe", o, "카페 하루의 menu.html에 가격표를 넣었어요. 분류가 같은 메뉴가 두 개씩 있어서, 분류 칸을 th로 쓰고 rowspan 2로 두 줄을 합쳤어요. 둘째 메뉴 줄에는 분류 칸을 적지 않아요. 표 아래 주문하는 방법은 순서대로 해야 하는 일이라 ol로 적었어요. 메뉴 이름과 가격은 15의 딕셔너리 예제와 같은 값이에요." + REAL)
+W("x-cafe", o, "카페 하루의 menu.html에 가격표를 넣었어요. 분류가 같은 메뉴가 두 개씩 있어서, 분류 칸을 th로 쓰고 rowspan 2로 두 줄을 합쳤어요. 둘째 메뉴 줄에는 분류 칸을 적지 않아요. 표 아래 주문하는 방법은 순서대로 해야 하는 일이라 ol로 적었어요. 메뉴 이름과 가격은 파이썬 프로그래밍 4강의 딕셔너리 예제와 같은 값이에요." + REAL)
 
 # =====================================================================
 # closing
@@ -1021,8 +1021,8 @@ for i, (h_, code, d, c_) in enumerate(STEPS):
              + p(f"width:10px;height:60px;flex:none;border-radius:5px;background:{c_}", "") + p(f"width:470px;flex:none;font-size:32px;font-weight:700;color:{INK}", e(h_))
              + p(f"width:640px;flex:none;font-family:{MONO};font-size:28px;font-weight:700;color:{INK};white-space:pre", e(code))
              + p(f"flex:1;font-size:26px;color:{SUB}", e(d)) + '</div>')
-o.append(caption("다음 챕터 58에서는 이름과 연락처를 받는 입력 폼을 만들어요.", 940, 7))
-W("recap", o, "오늘 배운 태그를 무엇을 담는지로 정리해요. 순서가 없는 항목은 ul, 순서가 뜻을 가지면 ol이에요. 세부 항목은 li 안에 목록을 하나 더 넣어요. 줄과 칸을 맞춰야 하면 table, tr, td예요. 제목 칸은 th, 표 이름은 caption, 구역은 thead와 tbody예요. 칸을 합칠 땐 colspan과 rowspan을 쓰고, 줄마다 칸 수를 세어 확인해요. 다음 58에서는 방문자에게 이름과 연락처를 받는 입력 폼을 만들어요.", ("recap", "정리"))
+o.append(caption("다음 5강에서는 이름과 연락처를 받는 입력 폼을 만들어요.", 940, 7))
+W("recap", o, "오늘 배운 태그를 무엇을 담는지로 정리해요. 순서가 없는 항목은 ul, 순서가 뜻을 가지면 ol이에요. 세부 항목은 li 안에 목록을 하나 더 넣어요. 줄과 칸을 맞춰야 하면 table, tr, td예요. 제목 칸은 th, 표 이름은 caption, 구역은 thead와 tbody예요. 칸을 합칠 땐 colspan과 rowspan을 쓰고, 줄마다 칸 수를 세어 확인해요. 다음 5강에서는 방문자에게 이름과 연락처를 받는 입력 폼을 만들어요.", ("recap", "정리"))
 
 o = [f'<section id="cheatsheet" data-transition="fade" style="background:{BG};color:{INK};font-family:{SANS};font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">',
      f'<h2 style="position:absolute;left:96px;top:72px;font-size:60px;font-weight:700;line-height:1.15;color:{INK}">한 장으로 보는 오늘의 태그</h2>']
@@ -1058,7 +1058,7 @@ for i, (ic, c, h, a, b) in enumerate(parts_):
 t.append(f'<p style="position:absolute;left:96px;top:880px;font-size:30px;color:{SUB}">{page["setup"]}쪽은 연습 파일 준비, {page["trouble"]}–{page["cheatsheet"]}쪽은 막힐 때와 정리, 한 장 요약이에요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
     f.write("\n".join(t) + "\n<aside>" + e("1파트에서 br과 띄어쓰기로는 목록과 표가 안 되는 이유를 보고, 2파트에서 ul, ol, li로 목록을 만들어요. 3파트는 table, tr, td로 표를 만들고 th, caption, thead, colspan, rowspan을 하나씩 더해요. 4파트는 오류 없이 이상하게 그려지는 다섯 가지 실수, 5파트는 프로필과 카페 페이지에 목록과 표를 넣는 실제 상황이에요.") + "</aside>\n</section>\n")
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-30T09:00:00Z"}, "lists": "css", "title": "HTML 4: 목록과 표", "order": ORDER, "sections": SECTIONS,
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-30T09:00:00Z"}, "lists": "css", "title": "목록과 표", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},
         "designSystems": []}

@@ -1,4 +1,4 @@
-"""Generates every slide of the deck "Firebase 1: 소개와 무료 플랜" (117) and slides/deck.json.
+"""Generates every slide of the deck "Firebase 소개와 요금제" (Firebase 1강) and slides/deck.json.
 
 Story: 112 ended with next-cafe (Next.js 16.5.1) keeping menus and orders in JSON files under data/. Part 1 shows that
 for real (an order turns up in git status as a change to data/orders.json, /about has nowhere to leave a word) and

@@ -1,0 +1,68 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-17T09:00:00Z"
+  },
+  "lists": "css",
+  "title": "API 키와 환경 변수 관리",
+  "order": [
+    "cover",
+    "toc",
+    "why-chat",
+    "why-commit",
+    "map",
+    "sort",
+    "next-public",
+    "env-example",
+    "ways",
+    "vercel-env",
+    "push-block",
+    "push-limit",
+    "order",
+    "rotate",
+    "new-value",
+    "untrack",
+    "lee-pull",
+    "history",
+    "cases",
+    "checklist"
+  ],
+  "sections": {
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "secret": {
+      "description": "비밀 값 가려내기",
+      "start": "sort"
+    },
+    "share": {
+      "description": "값 나눠 주기",
+      "start": "env-example"
+    },
+    "scan": {
+      "description": "GitHub push protection",
+      "start": "push-block"
+    },
+    "leak": {
+      "description": "새어 나갔을 때",
+      "start": "order"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "cases"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

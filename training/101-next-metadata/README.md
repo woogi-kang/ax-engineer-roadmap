@@ -1,12 +1,12 @@
-# 101 · Next.js 8: 메타데이터와 SEO
+# Next.js 8강 · 메타데이터와 SEO
 
-> 99까지 만든 `next-cafe`는 모든 탭 이름이 "우리 카페"이고, 링크를 메신저로 보내면 카드에 create-next-app의 영어 안내문이 떠요. 이 챕터에서는 화면에는 안 보이지만 HTML의 head에 들어가는 메타데이터를 고쳐요. `layout.tsx`와 `page.tsx`의 `metadata`, 탭 뒤에 가게 이름을 붙이는 `title.template`, 메뉴마다 다른 제목을 만드는 `generateMetadata`, 공유 카드 그림(`opengraph-image.png`), 탭 그림(`icon.png`), 검색 엔진에 주는 `sitemap.ts`와 `robots.ts`를 차례로 더해요. 94에서 본 "Vite 앱은 빈 HTML" 이야기와 이어서, 검색 로봇과 메신저가 실제로 받는 HTML을 소스 보기로 확인해요.
+> 6강까지 만든 `next-cafe`는 모든 탭 이름이 "우리 카페"이고, 링크를 메신저로 보내면 카드에 create-next-app의 영어 안내문이 떠요. 이 챕터에서는 화면에는 안 보이지만 HTML의 head에 들어가는 메타데이터를 고쳐요. `layout.tsx`와 `page.tsx`의 `metadata`, 탭 뒤에 가게 이름을 붙이는 `title.template`, 메뉴마다 다른 제목을 만드는 `generateMetadata`, 공유 카드 그림(`opengraph-image.png`), 탭 그림(`icon.png`), 검색 엔진에 주는 `sitemap.ts`와 `robots.ts`를 차례로 더해요. 1강에서 본 "Vite 앱은 빈 HTML" 이야기와 이어서, 검색 로봇과 메신저가 실제로 받는 HTML을 소스 보기로 확인해요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/101-next-metadata/next-metadata-slides.html) · [PDF 받기](https://axroadmap.com/decks/101-next-metadata/next-metadata-slides.pdf) | [100 · Next.js 7: 캐싱과 다시 불러오기](../100-next-cache) | [102 · Next.js 9: 이미지, 폰트, 환경 변수](../102-next-assets-env) |
+| [브라우저로 열기](https://axroadmap.com/decks/101-next-metadata/next-metadata-slides.html) · [PDF 받기](https://axroadmap.com/decks/101-next-metadata/next-metadata-slides.pdf) | [Next.js 7강 · 캐싱과 재검증](../100-next-cache) | [Next.js 9강 · 이미지, 폰트, 환경 변수](../102-next-assets-env) |
 
 <!-- /curriculum:top -->
 
@@ -23,11 +23,11 @@
 
 ## 시작하기 전에
 
-- 95의 `~/next-cafe`(`npx create-next-app@latest next-cafe`에서 "Yes, use recommended defaults")를 써요. VS Code에서 `next-cafe` 폴더를 열고 `npm run dev`를 켜 둔 채 `http://localhost:3000`을 봐요.
-- 99의 끝 모양을 이어서 고쳐요. `data/menus.ts`의 `getMenus()`는 92의 파이썬 서버에서 메뉴를 받아요. 그래서 `~/cafe-server`에서 `uv run python -m http.server 8000`도 켜 둬요.
-- 95의 `layout.tsx`, 96의 `params`, 97의 `notFound()`, 98의 `'use client'`, 99의 `getMenus`와 Route Handler, 83의 `import type`, 70의 `map`, 77의 펼치기 `...`를 배운 것으로 써요.
+- 2강의 `~/next-cafe`(`npx create-next-app@latest next-cafe`에서 "Yes, use recommended defaults")를 써요. VS Code에서 `next-cafe` 폴더를 열고 `npm run dev`를 켜 둔 채 `http://localhost:3000`을 봐요.
+- 6강의 끝 모양을 이어서 고쳐요. `data/menus.ts`의 `getMenus()`는 React 13강의 파이썬 서버에서 메뉴를 받아요. 그래서 `~/cafe-server`에서 `uv run python -m http.server 8000`도 켜 둬요.
+- 2강의 `layout.tsx`, 3강의 `params`, 4강의 `notFound()`, 5강의 `'use client'`, 6강의 `getMenus`와 Route Handler, React 4강의 `import type`, 자바스크립트 5강의 `map`, 자바스크립트 11강의 펼치기 `...`를 배운 것으로 써요.
 - 저장할 때 Prettier가 정리해요(큰따옴표와 세미콜론).
-- 다루지 않아요: 코드로 그림을 만드는 `opengraph-image.tsx`(`ImageResponse`), `manifest`, 구조화 데이터(JSON-LD), `alternates`와 여러 언어, 검색 순위를 올리는 방법, Search Console 등록, 배포(103).
+- 다루지 않아요: 코드로 그림을 만드는 `opengraph-image.tsx`(`ImageResponse`), `manifest`, 구조화 데이터(JSON-LD), `alternates`와 여러 언어, 검색 순위를 올리는 방법, Search Console 등록, 배포(10강).
 
 ## 구성
 
@@ -37,7 +37,7 @@
 | 1 · 왜 필요한가 | 3~5 | 탭 네 개의 이름이 모두 우리 카페인 장면, 모카 링크 카드에 영어 안내문이 뜨는 장면, metadata가 head의 태그가 되는 큰 그림 |
 | 2 · 가장 작은 예제 | 6~8 | 가게 소개 page에 metadata 다섯 줄, 탭 이름과 head 두 줄이 바뀐 것, layout과 page가 겹치면 page가 이기는 표 |
 | 3 · 하나씩 보기 | 9~16 | `title.template`, `generateMetadata`, 같은 fetch는 한 번만 보내는 것, `opengraph-image.png`, 전후 카드 비교(끌어 보기), `icon.png`, `sitemap.ts`, `robots.ts` |
-| 4 · 94와 비교 | 17~18 | Vite 앱과 Next 앱이 보낸 head 비교, 브라우저와 메신저 로봇이 받은 HTML에서 title의 자리 |
+| 4 · 1강과 비교 | 17~18 | Vite 앱과 Next 앱이 보낸 head 비교, 브라우저와 메신저 로봇이 받은 HTML에서 title의 자리 |
 | 5 · 오류와 함정 | 19~22 | 홈 page에 title을 적으면 template이 안 붙는 것, layout의 `openGraph`가 모든 카드 제목을 덮는 것, `'use client'` page의 metadata, `metadata`와 `generateMetadata`를 같이 내보낸 것과 `discription` 오타 |
 | 6 · 실제 상황 | 23~25 | 메뉴마다 다른 공유 카드, 키오스크 화면을 검색에서 빼기, 사이트 주소를 `data/site.ts` 한 곳에 두기 |
 | 정리 | 26~28 | 막혔을 때 보는 표, 이럴 때 이렇게 해요, 한 장 요약 |
@@ -212,7 +212,7 @@ Disallow: /api/
 Sitemap: http://localhost:3000/sitemap.xml
 ```
 
-9. 99의 키오스크 화면(`app/kiosk/page.tsx`)을 검색에서 빼요.
+9. 6강의 키오스크 화면(`app/kiosk/page.tsx`)을 검색에서 빼요.
 
 ```tsx
 export const metadata: Metadata = {
@@ -259,7 +259,7 @@ slides/
   deck.json        슬라이드 순서와 파트 구분
   *.html           한 장에 한 파일 (1920×1080, 발표자 노트는 <aside>)
 tools/
-  start/           99 끝 모양 next-cafe 파일
+  start/           6강 끝 모양 next-cafe 파일
   make_images.py   opengraph-image.png(1200×630), icon.png(512×512) 그리기
   pages.py         상태 13가지(s0, min, tpl, gen, log, og, icon, final, e_home, e_ogobj, e_client, e_both, e_typo)의 파일 만들기
   demo.js          상태마다 실제 개발 서버를 켜고 탭, 소스, 오버레이, tsc, 파이썬 서버 로그를 out/에 모으기
@@ -292,6 +292,6 @@ node ../tools/export.js slides next-metadata-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 100 · Next.js 7: 캐싱과 다시 불러오기](../100-next-cache) · [커리큘럼](../README.md) · [다음: 102 · Next.js 9: 이미지, 폰트, 환경 변수 →](../102-next-assets-env)
+[← 이전: Next.js 7강 · 캐싱과 재검증](../100-next-cache) · [커리큘럼](../README.md) · [다음: Next.js 9강 · 이미지, 폰트, 환경 변수 →](../102-next-assets-env)
 
 <!-- /curriculum:nav -->

@@ -1,4 +1,4 @@
-"""Generates every slide of the deck "Next.js 10: 빌드와 배포" (103) and slides/deck.json.
+"""Generates every slide of the deck "빌드와 배포" (Next.js 10강) and slides/deck.json.
 
 Story: up to 99 (and 100 to 102) next-cafe only ran under `npm run dev` on the student's own computer. Part 1 sends the
 address to a friend (localhost is the friend's own phone: nothing there), then shows why leaving the dev server on is

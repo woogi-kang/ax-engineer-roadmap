@@ -1,12 +1,12 @@
-# 12 · 파이썬 기초 1 (변수, 타입, 연산)
+# 파이썬 프로그래밍 1강 · 변수와 자료형, 연산자
 
-> 10에서 노트북을 손에 익혔으니 이번에는 파이썬 코드를 직접 적어요. 값에 이름을 붙이는 변수 할당, 값의 종류인 변수 타입과 타입 바꾸기, 숫자를 계산하는 사칙연산, True와 False로 답하는 비교와 논리연산(`and`, `or`, `not`)을 차례로 봐요. 마지막에는 카페 주문 계산을 이 네 가지로 풀어요. 문자열과 리스트는 [13 · 파이썬 기초 2](../13-python-strings-lists)에서 이어서 봐요. 모든 예제는 Jupyter 노트북 셀에 적고 실행해요.
+> 터미널과 Git 10강에서 노트북을 손에 익혔으니 이번에는 파이썬 코드를 직접 적어요. 값에 이름을 붙이는 변수 할당, 값의 종류인 변수 타입과 타입 바꾸기, 숫자를 계산하는 사칙연산, True와 False로 답하는 비교와 논리연산(`and`, `or`, `not`)을 차례로 봐요. 마지막에는 카페 주문 계산을 이 네 가지로 풀어요. 문자열과 리스트는 [파이썬 프로그래밍 2강 · 문자열과 리스트, for 반복문](../13-python-strings-lists)에서 이어서 봐요. 모든 예제는 Jupyter 노트북 셀에 적고 실행해요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/12-python-basics/python-basics-slides.html) · [PDF 받기](https://axroadmap.com/decks/12-python-basics/python-basics-slides.pdf) | [11 · 터미널에서 GitHub 다루기 (gh)](../11-gh-cli) | [13 · 파이썬 기초 2 (문자열, 리스트, for)](../13-python-strings-lists) |
+| [브라우저로 열기](https://axroadmap.com/decks/12-python-basics/python-basics-slides.html) · [PDF 받기](https://axroadmap.com/decks/12-python-basics/python-basics-slides.pdf) | [터미널과 Git 19강 · Windows·Mac 혼합 팀 설정](../128-mixed-os-team) | [파이썬 프로그래밍 2강 · 문자열과 리스트, for 반복문](../13-python-strings-lists) |
 
 <!-- /curriculum:top -->
 
@@ -25,13 +25,13 @@
 
 ## 시작하기 전에
 
-09에서 만든 `hello-uv`와 10에서 배운 내용을 그대로 써요. 11(gh)은 파이썬과 따로 보는 챕터라 이 챕터를 먼저 봐도 돼요.
+터미널과 Git 9강에서 만든 `hello-uv`와 터미널과 Git 10강에서 배운 내용을 그대로 써요. 터미널과 Git 11강(gh)은 파이썬과 따로 보는 챕터라 이 챕터를 먼저 봐도 돼요.
 
 | 할 일 | 슬라이드 |
 | --- | :---: |
-| VS Code에 Python, Jupyter 확장 설치, `uv add --dev ipykernel`, 커널로 `.venv` 고르기 | 09 · 25–27쪽 |
-| 변수 이름 규칙과 스네이크 표기법(`user_name`) | 10 · 24–26쪽 |
-| 자료형 다섯 가지와 `type()` | 10 · 27–28쪽 |
+| VS Code에 Python, Jupyter 확장 설치, `uv add --dev ipykernel`, 커널로 `.venv` 고르기 | 터미널과 Git 9강 · 25–27쪽 |
+| 변수 이름 규칙과 스네이크 표기법(`user_name`) | 터미널과 Git 10강 · 24–26쪽 |
+| 자료형 다섯 가지와 `type()` | 터미널과 Git 10강 · 27–28쪽 |
 
 ## 구성
 
@@ -61,7 +61,7 @@
 
 ### 변수 타입
 
-타입은 값의 종류예요. 10에서 본 자료형과 같은 말이에요.
+타입은 값의 종류예요. 터미널과 Git 10강에서 본 자료형과 같은 말이에요.
 
 | 값 | 타입 | `type()` 출력 | 뜻 |
 | --- | --- | --- | --- |
@@ -341,7 +341,7 @@ node ../tools/build_player.js slides python-basics-slides.html
 node ../tools/export.js slides python-basics-slides.pdf
 ```
 
-셀 출력은 `tools/demo.sh`가 uv 0.11.32로 hello-uv를 만들고 `tools/run_nb.py`로 그 커널에서 실제로 실행한 결과예요. 파트마다 새 커널에서 위에서부터 차례로 실행해서, 슬라이드의 셀 번호가 파트마다 [1]부터 시작해요. 오류는 Traceback 위쪽 줄을 빼고 마지막 줄만 옮겼어요. demo.sh 환경의 커널은 Python 3.13이었고, 이 챕터의 출력과 메시지는 3.14와 같아요. f-string은 13에서 처음 배워서 이 챕터 예제에는 쓰지 않았어요. `input()`과 `if`는 아직 배우지 않아서 쓰지 않았어요.
+셀 출력은 `tools/demo.sh`가 uv 0.11.32로 hello-uv를 만들고 `tools/run_nb.py`로 그 커널에서 실제로 실행한 결과예요. 파트마다 새 커널에서 위에서부터 차례로 실행해서, 슬라이드의 셀 번호가 파트마다 [1]부터 시작해요. 오류는 Traceback 위쪽 줄을 빼고 마지막 줄만 옮겼어요. demo.sh 환경의 커널은 Python 3.13이었고, 이 챕터의 출력과 메시지는 3.14와 같아요. f-string은 2강에서 처음 배워서 이 챕터 예제에는 쓰지 않았어요. `input()`과 `if`는 아직 배우지 않아서 쓰지 않았어요.
 
 </details>
 
@@ -349,6 +349,6 @@ node ../tools/export.js slides python-basics-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 11 · 터미널에서 GitHub 다루기 (gh)](../11-gh-cli) · [커리큘럼](../README.md) · [다음: 13 · 파이썬 기초 2 (문자열, 리스트, for) →](../13-python-strings-lists)
+[← 이전: 터미널과 Git 19강 · Windows·Mac 혼합 팀 설정](../128-mixed-os-team) · [커리큘럼](../README.md) · [다음: 파이썬 프로그래밍 2강 · 문자열과 리스트, for 반복문 →](../13-python-strings-lists)
 
 <!-- /curriculum:nav -->

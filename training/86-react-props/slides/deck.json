@@ -5,7 +5,7 @@
     "at": "2026-12-08T12:00:00Z"
   },
   "lists": "js",
-  "title": "React 7: props로 값 넘기기",
+  "title": "props로 데이터 전달하기",
   "order": [
     "cover",
     "toc",
