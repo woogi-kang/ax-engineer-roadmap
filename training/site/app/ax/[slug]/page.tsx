@@ -32,6 +32,7 @@ const AX_SEO: Record<string, { title: string; keywords: string[] }> = {
   "threat-model": { title: "AI 시스템 위협 모델과 권한 매트릭스", keywords: ["위협 모델링", "권한 매트릭스", "프롬프트 인젝션 방어", "AX 엔지니어링"] },
   "cost-control": { title: "LLM 비용 한도와 사용량 통제", keywords: ["LLM 비용 관리", "사용량 제한", "폴백", "AX 엔지니어링"] },
   reuse: { title: "AI 업무 시스템을 두 번째 업무로 재사용하기", keywords: ["재사용", "공통 기능", "버전 호환성", "AX 엔지니어링"] },
+  "org-model": { title: "AX 조직 운영 모델과 확장 판단", keywords: ["AX 조직", "허브 앤드 스포크", "중앙 AI 팀", "AX 엔지니어 채용", "AX 엔지니어링"] },
   evidence: { title: "AX 캡스톤 증거 패키지 작성", keywords: ["캡스톤", "증거 기반 평가", "포트폴리오", "AX 엔지니어링"] },
   adoption: { title: "AI 도입 후 사용자 정착과 구 프로세스 폐기", keywords: ["사용자 수용 테스트", "변화 관리", "AI 도입 정착", "AX 엔지니어링"] },
   role: { title: "AX 엔지니어의 역할과 책임 경계", keywords: ["AX 엔지니어 역할", "AI 전환 직무", "역할 경계", "AX 엔지니어링"] },
