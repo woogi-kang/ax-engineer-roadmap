@@ -566,6 +566,21 @@
   font-weight: var(--fw-bold);
   color: var(--ink);
 }
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  margin-top: var(--sp-2);
+}
+.skill {
+  font-size: var(--fs-xs);
+  line-height: 1.4;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  color: var(--sub);
+  border: 1px solid var(--line);
+}
 .date {
   text-align: right;
   font-size: var(--fs-sm);
