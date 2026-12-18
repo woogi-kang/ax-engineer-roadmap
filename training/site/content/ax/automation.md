@@ -22,7 +22,7 @@ AX Desk `v0.3`은 **스케줄(정시 조회)과 웹훅(마감 알림)을 함께 
 
 ## 2. 아키텍처와 트레이드오프: 스케줄 + 웹훅 하이브리드 & SQLite 멱등 파이프라인
 
-신뢰할 수 있는 자동화는 트리거 계층(n8n·Cron·Webhook)과 검증·집계 계층(Python + DB)을 분리합니다.
+신뢰할 수 있는 자동화는 트리거 계층(n8n·Cron·Webhook 등)과 검증·집계 계층(Python + DB)을 분리합니다. 이 강의의 실습은 n8n 같은 트리거 도구를 다루지 않고, 트리거가 넘겨준 실행 요청을 받는 검증·집계 계층을 Python 표준 라이브러리(`sqlite3`)로 구현합니다.
 
 ```mermaid
 flowchart TD
@@ -131,7 +131,7 @@ python3 03-reliable-automation/solution/run_settlement.py
 
 ## 공식 문서
 
-- [n8n Schedule Trigger](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.scheduletrigger/)
-- [n8n Webhook](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/)
-- [n8n HTTP Request](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest/)
 - [Python sqlite3 표준 라이브러리 문서](https://docs.python.org/3/library/sqlite3.html)
+- [n8n Schedule Trigger (트리거 계층 참고 · 실습 범위 밖)](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.scheduletrigger/)
+- [n8n Webhook (트리거 계층 참고 · 실습 범위 밖)](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/)
+- [n8n HTTP Request (트리거 계층 참고 · 실습 범위 밖)](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest/)
