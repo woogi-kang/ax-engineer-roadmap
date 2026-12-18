@@ -1,0 +1,79 @@
+Items 1–3 are committed and pushed. Twelve agents are running in the background:
+- three are converting the existing lessons to 해요체 and writing extra quiz questions;
+- two are reviewing the five new lessons already written;
+- seven are writing lessons G–M.
+
+I'll merge their results as they come in.
+
+The batch for workflow, enterprise and operations is done: all three lessons are in 해요체, and each has a four-question quiz file. Its humanizer-kr audit script didn't run, so that check is only partly done. I'm waiting for the other two restyle batches before merging item 5.
+
+I've fixed what the reviewers found in the evaluation and data-contract lessons. An agent is fixing the same kind of problems in the adoption, discovery and integration lessons. Two of the three restyle batches are done. I'm waiting for the role, analysis, automation and models batch before merging the quizzes and committing item 5.
+
+Lesson G, 「프롬프트·컨텍스트 설계 기초」, is written. Its quizzes and slides aren't merged yet. Its visual compares prompt v1 and v2 using made-up results, labelled as a 가상 예시. Its build and typecheck haven't run yet.
+
+The writer found one limit: in the course's lab code, mock mode judges only by keywords in the ticket and never uses the prompt. So comparing prompts needs a real model through Ollama. The lesson's Tier 2 task says this and shows no made-up output.
+
+Still running:
+- the role, analysis, automation and models restyle batch;
+- the fix pass for the adoption, discovery and integration review notes;
+- the agents writing lessons H–M.
+
+Lesson I, 「두 번째 업무로 재사용하기」, is written. Nothing has been built or run yet, so its component types, links and diagram are unchecked. Its exchange-inquiry examples (E01–E03) and the 170-minute total are made up and labelled 가상 예시 in the lesson.
+
+Still running:
+- the role, analysis, automation and models restyle batch;
+- the review fixes for adoption, discovery and integration;
+- lessons H, J, K, L and M.
+
+All 12 new lessons are drafted. For item 5, the ten existing lessons are now in 해요체, each has four quiz questions, and the typecheck passes.
+
+Running now:
+- the item 5 build;
+- a review of the item 5 changes;
+- two reviews covering lessons G–M.
+
+The review fixes for adoption, discovery and integration (C, B, D) are applied, but those three haven't been re-checked yet. I'll commit item 5 once its build and review are clean. After that I'll split the role lesson, merge the new lessons, and commit them item by item.
+
+The build with the item 5 changes passed. The checks ran on 28 lesson pages, 4,603 internal links and 46 quiz questions, and the SEO check found no problems. I'll commit item 5 after its review comes back and any fixes are applied. The two reviews for lessons G–M are also still running.
+
+All nine items are done, and the PR to `dev` is open: https://github.com/woogi-kang/ax-engineer-roadmap/pull/113. The `/ax/` course went from 10 to 25 lectures in six parts (0–5). Typecheck and build passed after every item, but `validate` didn't run because the site has no such script and running it from the repo root was not permitted.
+
+**What changed:**
+- **Existing lectures:** all 10 rewritten in 해요체, with English terms explained at first use and 4 확인 문제 each. I also fixed one wrong number on a `local` slide (활성화 여유 1.5GB).
+- **New lectures:** 15. That includes orientation and setup, plus `role` split into 「AX 엔지니어의 역할과 경계」 and 「문제 발견과 실행 계약」 (`/ax/contract/`). The ROI example moved into the 업무 분석 lecture.
+- **Browser practice:** two new exercises for the agents and workflow lectures, `/ax/projects/tools/` and `/ax/projects/approval/`. Both run in the browser only, with no server or API key.
+- **Hub, lab, workbench, `/tips/`:**
+  - The design simulator now sits after the local LLM lecture, and the workbench just before the last lecture (증거 패키지 작성). Previous/next links on all of them follow that order.
+  - On `/tips/`, the code-lab cards and the P1~P5 grid are replaced by short pointers to setup and orientation. The `#labs` and `#gates` anchors still work.
+  - The harness operations post's 운영 기록 양식 moved into the operations lecture, and the harness security post's 추적 과제 now has a 풀이.
+
+**Process:** each item was reviewed by a subagent for missing plan items, broken links, made-up facts and style. I fixed what it found, then committed and pushed only that item's paths. The untracked scratch files in the repo root were never added. I committed in the order 3 → 5 → 4 → 6 → 7 → 8 → 9 because items share `lib/ax.ts` and `lib/ax-slides.ts`.
+
+**Final build:** 41 pages, 6,770 internal links, 98 quiz questions, 289 indexed pages, all passing.
+
+**Not checked:**
+- The `labs/`, `skills/` and `capstone/` pytest suites weren't run. The 105 and 33 test counts come from counting test files, not running them.
+- The new practice Python files weren't run either, so the lesson pages give no sample output, only what to check.
+- The humanizer-kr URL you gave returned 404. I checked style against the installed copy of `SKILL.md`, and its audit script wasn't run.
+- Scores, costs and times in the new lectures are invented examples. They're labeled as 가상 예시 in the text and slides.
+- Staging (`dev.axroadmap.com`) hasn't been looked at, and the English docs (`en/`, `README.md`) weren't updated.
+
+**Still to do:** the new lectures reuse the existing 10 cover images. Ten of them have no code lab of their own yet; they link to existing browser exercises. Both are listed under 남은 과제 in REPORT.md.
+
+I used `git push -u` because you asked for it, though `training/CLAUDE.md` says not to.
+
+Both sets of review outputs were already merged and pushed, so there's nothing left to merge. The working tree has no uncommitted changes under `training/`, `labs/`, `PROGRESS.md` or `REPORT.md`, and the branch is at `00a5f5ae`.
+
+- **Item 5 review:** its fixes went into `0dae2aac`, before that commit was made. That includes the analysis takeaway, the `local` 1.5GB number, the workflow slide title and quizzes 2 and 4, and wording fixes in automation, analysis and local.
+- **G–L reviews:** the fix agent's changes went into `e5842eaf` (item 7). A follow-up review then found three more problems, which I fixed in the same commit:
+  - The reason given for the 95점 cutoff in `Reuse.tsx` was wrong about R13.
+  - The cost-control lecture didn't say how it counts review plus correction minutes.
+  - The first threat-model quiz used a different setup from the lecture.
+- **M (org-model):** merged in `45d4ebd9` (item 8), with the fixes from the K–M review.
+- **Role/contract split:** merged in `7cf81bab` (item 6), after a review whose findings I fixed.
+
+All of it is in PR #113 to `dev`: https://github.com/woogi-kang/ax-engineer-roadmap/pull/113. What's left is the follow-up listed in REPORT.md:
+- check the pages on staging
+- run the root `npm run validate` and the `labs/`, `skills/` and `capstone/` pytest suites
+- make cover images for the new lectures
+- update the English docs
