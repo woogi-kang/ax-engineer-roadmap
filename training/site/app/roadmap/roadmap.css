@@ -61,9 +61,9 @@
   box-shadow: 0 0 0 1px var(--ac);
 }
 .rm-goal-k {
-  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: var(--fs-xs);
-  font-weight: var(--fw-bold);
+  font-weight: var(--fw-semibold);
   color: var(--mute);
 }
 .rm-goal-btn[aria-pressed="true"] .rm-goal-k {
@@ -71,7 +71,7 @@
 }
 .rm-goal-t {
   font-size: var(--fs-ui);
-  font-weight: var(--fw-extra);
+  font-weight: var(--fw-bold);
   color: var(--ink);
   line-height: var(--lh-snug);
 }
@@ -148,9 +148,9 @@
   border-radius: var(--r-s);
   background: var(--surface-subtle);
   color: var(--sub);
-  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: var(--fs-xs);
-  font-weight: var(--fw-extra);
+  font-weight: var(--fw-bold);
   display: grid;
   place-items: center;
   flex: none;
@@ -172,12 +172,13 @@
 }
 .rm-stage-title {
   font-size: var(--fs-ui);
-  font-weight: var(--fw-extra);
+  font-weight: var(--fw-semibold);
   color: var(--ink);
   line-height: var(--lh-snug);
 }
 .rm-stage-btn[aria-current="step"] .rm-stage-title {
   color: var(--ac);
+  font-weight: var(--fw-bold);
 }
 .rm-stage-sub {
   font-size: var(--fs-xs);
@@ -217,7 +218,7 @@
 }
 .rm-context-link {
   font-size: var(--fs-sm);
-  font-weight: var(--fw-bold);
+  font-weight: var(--fw-semibold);
   color: var(--ac);
   white-space: nowrap;
 }
@@ -275,8 +276,8 @@
 .rm-detail-head h3 {
   margin-top: var(--sp-2);
   font-size: var(--fs-h2);
-  font-weight: var(--fw-extra);
-  letter-spacing: -0.028em;
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.018em;
   color: var(--ink);
 }
 .rm-detail-lede {
@@ -329,9 +330,8 @@
   border-radius: var(--r-s);
   background: var(--surface-subtle);
   color: var(--sub);
-  font-family: var(--font-mono);
   font-size: var(--fs-xs);
-  font-weight: var(--fw-bold);
+  font-weight: var(--fw-semibold);
   display: grid;
   place-items: center;
   font-variant-numeric: tabular-nums;
@@ -346,7 +346,7 @@
 .rm-act-tx b {
   display: block;
   font-size: var(--fs-body);
-  font-weight: var(--fw-bold);
+  font-weight: var(--fw-semibold);
   color: var(--ink);
   line-height: var(--lh-snug);
 }
@@ -370,7 +370,7 @@
 }
 .rm-act-go {
   font-size: var(--fs-sm);
-  font-weight: var(--fw-bold);
+  font-weight: var(--fw-semibold);
   color: var(--ac);
   white-space: nowrap;
 }
@@ -405,7 +405,7 @@
   align-items: center;
   gap: 6px;
   font-size: var(--fs-xs);
-  font-weight: var(--fw-extra);
+  font-weight: var(--fw-bold);
   color: var(--ok);
 }
 .rm-exit-list {

@@ -8,7 +8,6 @@ import "./navigation.css";
 import SideNav from "@/components/SideNav";
 import TopMenu from "@/components/TopMenu";
 import ThemeToggle from "@/components/ThemeToggle";
-import NavToggle from "@/components/NavToggle";
 import SideToggle from "@/components/SideToggle";
 import SearchDialog from "@/components/SearchDialog";
 import Footer from "@/components/Footer";
@@ -119,12 +118,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </button>
             <ThemeToggle />
             <SideToggle />
-            <NavToggle />
           </div>
         </header>
         <div className="shell">
           <SideNav />
-          <div className="scrim" aria-hidden="true" />
           <div className="body">
             <main className="main" id="main">
               {children}

@@ -29,7 +29,7 @@
   flex: none;
 }
 .hero-badge-ver {
-  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: var(--fs-xs);
   color: var(--mute);
   padding-left: var(--sp-2);
@@ -38,9 +38,9 @@
 .home-hero h1 {
   margin: var(--sp-5) auto 0;
   font-size: var(--fs-display);
-  line-height: 1.18;
+  line-height: 1.2;
   font-weight: var(--fw-extra);
-  letter-spacing: -0.04em;
+  letter-spacing: -0.028em;
   max-width: 18ch;
   color: var(--ink);
 }
@@ -131,9 +131,9 @@
 .showcase-side-title {
   margin-top: var(--sp-2);
   font-size: var(--fs-ui);
-  font-weight: var(--fw-extra);
+  font-weight: var(--fw-bold);
   color: var(--ink);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
 }
 .mini-step-list {
   list-style: none;
@@ -149,13 +149,13 @@
   padding: 6px var(--sp-2);
   border-radius: var(--r-s);
   font-size: var(--fs-sm);
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-medium);
   color: var(--sub);
 }
 .mini-step.is-active {
   background: var(--ac-s);
   color: var(--ac);
-  font-weight: var(--fw-bold);
+  font-weight: var(--fw-semibold);
 }
 .mini-step-num {
   width: 22px;
@@ -163,9 +163,9 @@
   border-radius: var(--r-s);
   background: var(--surface-subtle);
   color: var(--mute);
-  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: var(--fs-xs);
-  font-weight: var(--fw-bold);
+  font-weight: var(--fw-semibold);
   display: grid;
   place-items: center;
   flex: none;
@@ -392,16 +392,16 @@
 }
 .hiring-mini-val {
   font-size: var(--fs-h1);
-  font-weight: var(--fw-extra);
-  letter-spacing: -0.03em;
-  line-height: 1.12;
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.024em;
+  line-height: 1.14;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
   margin-top: 2px;
 }
 .hiring-mini-val span {
   font-size: var(--fs-ui);
-  font-weight: var(--fw-bold);
+  font-weight: var(--fw-medium);
   color: var(--mute);
   margin-left: 3px;
 }
@@ -511,7 +511,8 @@
 .track-card h3 {
   margin-top: var(--sp-4);
   font-size: var(--fs-h3);
-  font-weight: var(--fw-extra);
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.015em;
   color: var(--ink);
 }
 .track-card p {
@@ -528,7 +529,7 @@
 }
 .track-tag {
   font-size: var(--fs-xs);
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-medium);
   color: var(--sub);
   background: var(--bg);
   border: 1px solid var(--line);
@@ -542,7 +543,7 @@
   padding-top: var(--sp-4);
   border-top: 1px solid var(--line);
   font-size: var(--fs-ui);
-  font-weight: var(--fw-bold);
+  font-weight: var(--fw-semibold);
   color: var(--ink);
 }
 .track-card.is-featured .track-foot,
@@ -593,7 +594,7 @@
   display: block;
   margin-top: var(--sp-3);
   font-size: var(--fs-body);
-  font-weight: var(--fw-extra);
+  font-weight: var(--fw-bold);
   line-height: var(--lh-snug);
 }
 .step-desc {
@@ -605,7 +606,7 @@
 }
 .step-go {
   font-size: var(--fs-xs);
-  font-weight: var(--fw-bold);
+  font-weight: var(--fw-semibold);
   color: var(--ac);
 }
 
@@ -636,7 +637,8 @@
 .workbench-spotlight h3 {
   margin-top: var(--sp-3);
   font-size: var(--fs-h2);
-  font-weight: var(--fw-extra);
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.018em;
   color: var(--ink);
 }
 .workbench-spotlight p {
@@ -708,7 +710,7 @@
 .practice-mini-tx b {
   display: block;
   font-size: var(--fs-ui);
-  font-weight: var(--fw-bold);
+  font-weight: var(--fw-semibold);
   color: var(--ink);
 }
 .practice-mini-tx span {
@@ -748,14 +750,14 @@
   gap: var(--sp-2);
 }
 .update-card time {
-  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: var(--fs-xs);
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-medium);
   color: var(--mute);
 }
 .update-card b {
   font-size: var(--fs-body);
-  font-weight: var(--fw-bold);
+  font-weight: var(--fw-semibold);
   line-height: var(--lh-snug);
   color: var(--ink);
 }

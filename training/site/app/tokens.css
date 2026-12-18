@@ -152,9 +152,9 @@
   --fs-body: 16px; /* 본문 */
   --fs-lede: 17px; /* 화면 머리 한 줄 설명 */
   --fs-h3: 18px;   /* 항목 제목 */
-  --fs-h2: 24px;   /* 절 제목 */
-  --fs-h1: clamp(28px, 3.2vw, 38px);
-  --fs-display: clamp(32px, 4.4vw, 50px); /* 첫 화면 머리에만 */
+  --fs-h2: clamp(21px, 2.1vw, 24px); /* 절 제목 */
+  --fs-h1: clamp(28px, 3.2vw, 36px);
+  --fs-display: clamp(32px, 4.2vw, 48px); /* 첫 화면 머리에만 */
   --fs-mono: 0.9em;
   /* 굵기 */
   --fw-regular: 400;
@@ -163,9 +163,9 @@
   --fw-bold: 700;
   --fw-extra: 800;
   /* 줄 간격 */
-  --lh-tight: 1.24;
-  --lh-snug: 1.45;
-  --lh-body: 1.65;
+  --lh-tight: 1.26;
+  --lh-snug: 1.48;
+  --lh-body: 1.66;
   /* 간격: 4의 배수 */
   --sp-1: 4px;
   --sp-2: 8px;
