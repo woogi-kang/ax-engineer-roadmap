@@ -90,10 +90,10 @@ cd capstone && uvicorn app.main:app --reload --port 8000`}</code>
       </div>
 
       <nav className="pn ax-pager" aria-label="이전, 다음 학습">
-        <Link href="/ax/lab/">
+        <Link href="/ax/operations/">
           <span>
-            <small>이전 실습</small>
-            <b>우리 회사에 맞는 AI 설계하기</b>
+            <small>이전 강의</small>
+            <b>AX 서비스 운영</b>
           </span>
         </Link>
         <Link className="r" href="/ax/">

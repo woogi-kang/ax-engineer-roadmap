@@ -61,6 +61,8 @@ flowchart TD
 
 아래 수치는 `labs/05-local-llm-serving/solution/run_benchmark.py`를 실행해 얻은 실제 계산 결과입니다(`seq_len=4096`, 활성화 여유 `1.5GB`, `prompt=1024`, `output=256`, `SLA <= 3,000ms`, `efficiency=0.65`).
 
+> **확인일: 2026-12-18** · 모델명(`Llama-3.1-8B`, `Qwen2.5-32B`), GPU 사양, 월 비용(`$450`, `$500`)과 API 단가(`$2.50` / `$10.00` per 1M tokens)는 이 날짜 기준 값입니다. 실제 도입 전에는 공급사의 최신 가격과 모델 라이선스를 다시 확인합니다.
+
 ### 4-1. VRAM 용량 및 동시성 SLA 검증
 
 | 모델 · 양자화 | GPU | 동시 요청 | 가중치(GB) | KV 캐시(GB) | 총 VRAM(GB) | VRAM 판정 | 총 지연(ms) | 사용자당 tok/s | 3초 SLA |

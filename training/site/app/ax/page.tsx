@@ -54,9 +54,9 @@ const PHASE_META: Record<
     coverAlt: "Phase 3 에이전트와 기업 보안 커버 일러스트",
     badge: "v0.7 – v0.9 · PHASE 3",
     practiceLabel: "연계 실습",
-    practiceTitle: "한국형 HWPX·공공 API 워크벤치",
-    practiceHref: "/ax/workbench/",
-    practiceCta: "워크벤치 체험 →",
+    practiceTitle: "우리 회사에 맞는 AI 설계하기 (설계 시뮬레이터)",
+    practiceHref: "/ax/lab/",
+    practiceCta: "설계 실습 →",
   },
   4: {
     short: "4. 프로덕션 운영",
@@ -181,7 +181,7 @@ export default function Ax() {
               <span className="badge ac">준서비스 캡스톤</span>
               <h3>한국형 AX 문서·공공 API 워크벤치</h3>
               <p>
-                HWPX 최신본(v2.1)·역할별 열람 권한(ACL)·PMS/ERP·공공 API 4종 교차 검토와 HITL 승인 게이트를 브라우저에서 체험해요.
+                HWPX 최신본(v2.1)·역할별 열람 권한(ACL)·PMS/ERP·공공 API 4종 교차 검토와 HITL 승인 게이트를 브라우저에서 체험해요. 10강 AX 서비스 운영까지 마친 뒤 과정의 마지막 종합 과제로 진행해요.
               </p>
             </div>
 
