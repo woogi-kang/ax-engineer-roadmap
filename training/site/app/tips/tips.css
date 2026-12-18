@@ -1,9 +1,315 @@
-/* 실전 심화(/tips/): 번외 강의는 표지가 있어 카드로, 에이전트 심화는 줄 목록으로 보여요. */
-.tips-lede { margin: 0 0 var(--sp-4); color: var(--sub); max-width: var(--w-text); }
-.tips-extras { display: grid; gap: var(--sp-5); grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.tips-extras .card .bd .clamp2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--sub); font-size: var(--fs-ui); line-height: var(--lh-snug); }
-@media (width <= 560px) {
-  .tips-extras { grid-template-columns: minmax(0, 1fr); }
+/* 실전 심화(/tips/): 집중형 단일 컬럼 에디토리얼(슬림 3안).
+   팀 에이전트 하네스(01), 로컬 코드 랩·한국형 캡스톤(02), 실전 통과 기준 P1–P5(03)로 구성해요. */
+
+.tips-page {
+  max-width: var(--w-narrow);
+  margin-inline: auto;
+}
+
+.tips-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--sp-5);
+  flex-wrap: wrap;
+  margin-bottom: var(--sp-8);
+}
+
+.tips-head-copy {
+  min-width: 0;
+}
+
+.tips-head h1 {
+  margin-top: var(--sp-1);
+}
+
+.tips-sub {
+  margin-top: var(--sp-2);
+  font-size: var(--fs-ui);
+  line-height: var(--lh-body);
+  color: var(--sub);
+  max-width: var(--w-text);
+  text-wrap: pretty;
+}
+
+.tips-cmd-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-full);
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--sub);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  box-shadow: var(--shadow-xs);
+  white-space: nowrap;
+  transition: border-color var(--t-fast), color var(--t-fast), background-color var(--t-fast);
+}
+
+.tips-cmd-pill:hover {
+  border-color: var(--ac-line);
+  background: var(--ac-s);
+  color: var(--ac);
+}
+
+/* 섹션 공통 */
+.tips-sec {
+  margin-bottom: var(--sp-10);
+}
+
+.tips-sec-last {
+  margin-bottom: 0;
+}
+
+.tips-sec-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+  margin-bottom: var(--sp-3);
+}
+
+.tips-sec-top h2 {
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-extra);
+  letter-spacing: -0.022em;
+  color: var(--ink);
+}
+
+.tips-sec-meta {
+  font-size: var(--fs-xs);
+  color: var(--mute);
+}
+
+.tips-sec-link {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  color: var(--ac);
+  white-space: nowrap;
+}
+
+.tips-sec-link:hover {
+  color: var(--ac-hover);
+}
+
+/* 01 · 팀 에이전트 하네스 단일 리스트 카드 */
+.tips-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-l);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.tips-list li + li {
+  border-top: 1px solid var(--line);
+}
+
+.tips-row {
+  display: grid;
+  grid-template-columns: var(--sp-10) minmax(0, 1fr) auto;
+  gap: var(--sp-3);
+  align-items: center;
+  padding: var(--sp-4) var(--sp-5);
+  transition: background-color var(--t-fast);
+}
+
+.tips-row:hover {
+  background: var(--hover);
+}
+
+.tips-row.is-slide {
+  background: var(--tbl-row);
+}
+
+.tips-row.is-slide:hover {
+  background: var(--hover);
+}
+
+.tips-idx {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-extra);
+  color: var(--ac);
+  font-variant-numeric: tabular-nums;
+}
+
+.tips-idx.is-muted {
+  color: var(--mute);
+}
+
+.tips-row-tx {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  min-width: 0;
+}
+
+.tips-row-tx strong {
+  font-size: var(--fs-ui);
+  font-weight: var(--fw-extra);
+  color: var(--ink);
+  line-height: var(--lh-snug);
+}
+
+.tips-row-tx span {
+  font-size: var(--fs-sm);
+  color: var(--mute);
+  line-height: var(--lh-snug);
+}
+
+.tips-go {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  color: var(--ac);
+  white-space: nowrap;
+}
+
+/* 02 · 로컬 코드 랩 & 한국형 캡스톤 3열 카드 */
+.tips-cards-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-4);
+}
+
+.tips-build-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--sp-5);
+  padding: var(--sp-5);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-l);
+  box-shadow: var(--shadow-card);
+  min-width: 0;
+  transition: border-color var(--t-fast), box-shadow var(--t-fast), transform var(--t-fast);
+}
+
+.tips-build-card:hover {
+  border-color: var(--ac-line);
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-2px);
+}
+
+.tips-kicker {
+  display: inline-block;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  color: var(--ac);
+}
+
+.tips-build-card h3 {
+  margin-top: var(--sp-2);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-extra);
+  color: var(--ink);
+  line-height: var(--lh-snug);
+}
+
+.tips-build-card p {
+  margin-top: var(--sp-2);
+  font-size: var(--fs-sm);
+  color: var(--mute);
+  line-height: var(--lh-snug);
+}
+
+.tips-build-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--sp-2);
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-xs);
+  color: var(--mute);
+}
+
+/* 03 · 실전 통과 기준 P1~P5 스텝 바 */
+.tips-gates {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--sp-3);
+  padding: var(--sp-4) var(--sp-5);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-l);
+  box-shadow: var(--shadow-card);
+}
+
+.tips-gate {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  padding: var(--sp-3);
+  border-radius: var(--r-m);
+  background: var(--bg);
+  border: 1px solid transparent;
+  min-width: 0;
+  transition: border-color var(--t-fast), background-color var(--t-fast);
+}
+
+.tips-gate:hover {
+  border-color: var(--ac-line);
+  background: var(--ac-s);
+}
+
+.tips-gate-code {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-extra);
+  color: var(--ac);
+}
+
+.tips-gate strong {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-extra);
+  color: var(--ink);
+  line-height: var(--lh-snug);
+}
+
+.tips-gate small {
+  font-size: var(--fs-xs);
+  color: var(--mute);
+  line-height: var(--lh-snug);
+}
+
+.tips-footnote {
+  margin-top: var(--sp-3);
+  font-size: var(--fs-xs);
+  color: var(--mute);
+  line-height: var(--lh-snug);
+}
+
+/* 반응형 */
+@media (max-width: 900px) {
+  .tips-cards-3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tips-gates {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .tips-head {
+    margin-bottom: var(--sp-6);
+  }
+  .tips-row {
+    grid-template-columns: var(--sp-8) minmax(0, 1fr);
+    padding: var(--sp-4);
+  }
+  .tips-row .tips-go {
+    grid-column: 2;
+    margin-top: var(--sp-1);
+  }
+  .tips-gates {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--sp-3);
+  }
 }
 
 /* 에이전트 심화 강의 화면(/tips/harness/<주제>/) */
