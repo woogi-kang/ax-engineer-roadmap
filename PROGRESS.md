@@ -27,7 +27,11 @@
   - `/ax/discovery/`(업무 발견 인터뷰와 기준선 측정), `/ax/evaluation/`(평가 설계 심화), `/ax/data-contract/`(데이터 계약과 업무 용어), `/ax/integration/`(시스템 통합: 인증·권한·시크릿)
   - 기존 `role`을 둘로 나눔: `/ax/role/`(AX 엔지니어의 역할과 경계, 도해 RoleBoundary)과 `/ax/contract/`(문제 발견과 실행 계약, 랩 01-discovery 연결)
   - ROI 계산은 `analysis` 강의로 옮김. 가상 인터뷰·가상 예시 수치는 본문에 가상 예시라고 밝힘
-- [ ] 7. 새 강의 G, H, I, J, K, L (중)
+- [x] 7. 새 강의 G, H, I, J, K, L (중)
+  - 파트 2: `/ax/prompting/`(프롬프트·컨텍스트 설계 기초), `/ax/ingestion/`(문서 수집·파싱과 인덱스 갱신)
+  - 파트 4: `/ax/threat-model/`(위협 모델과 권한 매트릭스), `/ax/cost-control/`(비용 한도와 사용량 통제)
+  - 파트 5: `/ax/reuse/`(두 번째 업무로 재사용하기), `/ax/evidence/`(캡스톤 증거 패키지 작성, 오리엔테이션 자기 진단표와 연결)
+  - 랩·캡스톤 코드에 대한 설명은 실제 코드와 대조함. 금액·시간 예시는 가상 예시라고 밝힘
 - [ ] 8. 새 강의 M (하)
 - [ ] 9. /ax/ 허브, /ax/lab, /ax/workbench, /tips/ 목록·순서·링크 정리 (lib/ax.ts 포함)
 
