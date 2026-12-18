@@ -33,7 +33,7 @@ const STAGE_SUMMARIES: Record<number, { desc: string; cta: string }> = {
   1: { desc: "AX 정의와 MLOps·RPA·PM 경계, AI 도입 전 판단 기준", cta: "기준 문서 보기 →" },
   2: { desc: "API·LLM·에이전트·MCP·Eval·운영·보안 핵심 토대", cta: "기초 강의 연결 →" },
   3: { desc: "기준선 측정 → 비AI 우선 자동화 → Eval → 카나리 배포", cta: "전환 절차 보기 →" },
-  4: { desc: "보고서 자동화, 문의 Eval, 권한 RAG, 한국형 DocOps", cta: "실습 5종 실행 →" },
+  4: { desc: "보고서 자동화, 문의 Eval, 권한 RAG, 도구 호출과 승인, 한국형 DocOps", cta: "실습 보기 →" },
   5: { desc: "글로벌 VOC, 공공 민원, 재무 승인, 실패 사례 점검", cta: "근거 아카이브 →" },
 };
 
@@ -41,6 +41,8 @@ const PROJECT_ICONS = {
   report: FileSpreadsheet,
   support: MessageSquareText,
   intranet: SearchCode,
+  tools: Terminal,
+  approval: ShieldCheck,
 } as const;
 
 export default function Home() {
@@ -49,7 +51,7 @@ export default function Home() {
   const counts = libCounts();
   const lib = library();
   const caseTotal = counts.cases + counts.public + counts.failures;
-  const practiceTotal = projects.length + 2; // 3개 프로젝트 + 설계 시뮬레이터(/ax/lab/) + 워크벤치(/ax/workbench/)
+  const practiceTotal = projects.length + 2; // 브라우저 프로젝트 + 설계 시뮬레이터(/ax/lab/) + 워크벤치(/ax/workbench/)
 
   const latestMonth = lib.hiring.at(-1);
   const prevMonth = lib.hiring.at(-2);

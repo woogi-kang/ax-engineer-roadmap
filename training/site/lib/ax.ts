@@ -2,6 +2,8 @@ export const projects = [
   { slug: "report", title: "사내 보고서 자동화", summary: "주문 내역에서 취소와 중복을 걸러 일일 결제 보고서를 만들어요.", files: ["orders.csv", "report.py"], basics: ["09-python-uv", "15-python-dict", "39-sql-aggregate"] },
   { slug: "support", title: "고객 문의 처리 시스템", summary: "반품 문의 20건 중 자동으로 답해도 되는 범위를 정해요.", files: ["tickets.csv", "answers.csv", "evaluate.py"], basics: ["17-python-if", "19-python-functions"] },
   { slug: "intranet", title: "내부망 사내 지식 검색", summary: "직원 권한과 출장 날짜에 맞는 규정만 찾아 근거와 함께 보여 줘요.", files: ["policies.json", "intranet.py"], basics: ["29-docker-basics", "36-sql-basics"] },
+  { slug: "tools", title: "도구 호출을 멈추고 인계하기", summary: "반품 조회 에이전트 앞에 예산·허용 목록·반복 차단·인계 장치를 두고 하나씩 꺼 봐요.", files: ["guard.py"], basics: ["17-python-if", "19-python-functions"] },
+  { slug: "approval", title: "승인과 재시도 안전하게 처리하기", summary: "응답이 끊긴 접수, 승인 뒤 바뀐 요청, 바뀐 초안을 가상 주문 시스템으로 확인해요.", files: ["approval.py"], basics: ["19-python-functions", "43-sql-transaction"] },
 ] as const;
 export const advanced = [
   {slug: "start", title: "팀 지침과 스킬로 반품 초안 만들기", summary: "같은 업무 규칙을 Claude Code, Codex, Gemini 환경에 적용해요."},
@@ -57,9 +59,9 @@ export const lessons: Lesson[] = [
     quizzes: [{question: "모델이 올바른 JSON으로 ‘대신 접수해 주세요’를 ‘안내’로 분류했어요. 어떤 검사에서 잡힐까요?", options: ["정답과 분류 결과 대조", "JSON 문법 검사", "응답 시간 측정"], correct: 0, why: "형식이 정확해도 고객의 의도를 놓칠 수 있어요. 미리 판정한 정답과 비교하면 잘못된 자동 안내를 찾을 수 있어요."}] },
   { slug: "knowledge", version: "v0.6", part: 2, adds: "Hybrid RAG · 검색 전 ACL/시행일 필터", lab: "06-enterprise-rag", title: "사내 지식 시스템", summary: "직원이 열람할 수 있고 해당 날짜에 유효한 근거를 검색해요.", project: "intranet",
     quizzes: [{question: "내년부터 적용할 규정이 검색 1위예요. 올해 출장의 식비 한도는?", options: ["가장 최근 등록 문서를 따른다", "두 금액의 평균을 쓴다", "출장일에 유효하고 열람 가능한 근거를 다시 찾는다"], correct: 2, why: "유사도 순위에는 시행 시점과 열람 권한이 반영되지 않을 수 있어요. 유효한 근거가 없으면 답변을 보류해요."}] },
-  { slug: "agents", version: "v0.7", part: 3, adds: "읽기 전용 MCP 서버 · ToolGuard · 예산 제한", lab: "07-agents-and-mcp", title: "AI 에이전트와 도구 호출", summary: "정해진 절차로 충분한 일과 도구 선택이 필요한 일을 구별해요.", project: "support", extra: "start",
+  { slug: "agents", version: "v0.7", part: 3, adds: "읽기 전용 MCP 서버 · ToolGuard · 예산 제한", lab: "07-agents-and-mcp", title: "AI 에이전트와 도구 호출", summary: "정해진 절차로 충분한 일과 도구 선택이 필요한 일을 구별해요.", project: "tools", extra: "start",
     quizzes: [{question: "반품 방법을 묻는 버튼을 눌렀을 때 필요한 권한은?", options: ["주문 변경", "승인된 도움말 읽기", "고객 파일 내보내기"], correct: 1, why: "안내문을 보여 주는 일에는 주문을 바꿀 이유가 없어요. 정해진 도움말 하나라면 고정된 처리로 충분해요."}] },
-  { slug: "workflow", version: "v0.8", part: 3, adds: "체크포인트/재개 · 멱등 복구 · 보상 트랜잭션", lab: "08-hitl-workflows", title: "워크플로우 설계", summary: "승인을 기다리거나 재시도해도 같은 요청이 두 번 처리되지 않게 해요.", project: "support", extra: "workflow",
+  { slug: "workflow", version: "v0.8", part: 3, adds: "체크포인트/재개 · 멱등 복구 · 보상 트랜잭션", lab: "08-hitl-workflows", title: "워크플로우 설계", summary: "승인을 기다리거나 재시도해도 같은 요청이 두 번 처리되지 않게 해요.", project: "approval", extra: "workflow",
     quizzes: [{question: "접수를 요청한 뒤 응답이 끊겼어요. 다음 행동은?", options: ["기존 요청 번호로 처리 결과를 확인한다", "새 요청 번호를 만들어 즉시 다시 접수한다", "바로 실패로 처리하고 고객에게 알린다"], correct: 0, why: "응답을 받지 못해도 상대 시스템에서는 접수가 끝났을 수 있어요. 결과가 불명확하면 확인 전까지 후속 처리를 멈춰요."}] },
   { slug: "enterprise", version: "v0.9", part: 4, adds: "AI 게이트웨이 · PII 마스킹 · RBAC 캐시 격리", lab: "09-enterprise-security", title: "기업 환경과 보안", summary: "내부망과 외부 API 사이에서 데이터가 이동할 수 있는 범위를 설계해요.", project: "intranet", extra: "security",
     quizzes: [{question: "회사 정책상 원문과 처리 기록의 외부 전송이 금지돼요. 모델만 사내에 두면 충분할까요?", options: ["모델 위치만 확인한다", "로그는 전송해도 된다", "검색·저장·로그의 목적지도 함께 확인한다"], correct: 2, why: "모델에 보내는 입력 외에도 검색어, 오류 메시지, 기록에 원문이 남을 수 있어요. 각 단계에서 경계를 확인해요."}] },
