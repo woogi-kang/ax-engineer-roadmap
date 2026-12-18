@@ -16,10 +16,10 @@ export type PartId = 0 | 1 | 2 | 3 | 4 | 5;
 // 과정은 여섯 파트예요. gates는 파트를 마쳤을 때 근거를 모으기 시작하는 P단계이고, 통과 판정을 뜻하지 않아요.
 export const parts: { id: PartId; title: string; summary: string; deliverable: string; gates: string[]; competencies: number[] }[] = [
   { id: 0, title: "오리엔테이션", summary: "과정 지도와 평가 방식을 확인하고, 코드 랩을 한 번 실행해 실습 환경을 준비해요.", deliverable: "자기 진단표", gates: [], competencies: [] },
-  { id: 1, title: "문제를 정의하고 재설계하기", summary: "AI를 붙이기 전에 업무를 관찰하고, 기준선과 실행 계약을 정한 뒤 흐름을 다시 설계해요.", deliverable: "실행 계약서 · 현재·목표 흐름표", gates: ["P1"], competencies: [1, 2] },
+  { id: 1, title: "문제를 정의하고 재설계하기", summary: "AI를 붙이기 전에 업무를 관찰하고, 기준선과 실행 계약을 정한 뒤 흐름을 다시 설계해요.", deliverable: "업무 발굴 카드 · 실행 계약서 · 현재·목표 흐름표", gates: ["P1"], competencies: [1, 2] },
   { id: 2, title: "LLM을 붙이고 측정하기", summary: "프롬프트를 쓰고, 같은 평가셋으로 모델과 검색 결과를 비교해요.", deliverable: "모델 채택 기준표 · 평가셋", gates: ["P1"], competencies: [5, 3] },
-  { id: 3, title: "데이터·시스템과 연결하기", summary: "데이터 계약과 권한을 정하고, 도구 호출과 승인 흐름을 안전하게 묶어요.", deliverable: "권한 매트릭스 · 에이전트 안전 경계표", gates: ["P2", "P3"], competencies: [3, 4] },
-  { id: 4, title: "경계 안에서 배포하기", summary: "데이터가 나가는 경로, 위협, 인프라와 비용 한도를 정해요.", deliverable: "데이터 경로도 · Build-vs-Buy 결정", gates: ["P3", "P4"], competencies: [6] },
+  { id: 3, title: "데이터·시스템과 연결하기", summary: "데이터 계약과 권한을 정하고, 도구 호출과 승인 흐름을 안전하게 묶어요.", deliverable: "데이터 계약서 · 연결 명세서 · 에이전트 안전 경계표", gates: ["P2", "P3"], competencies: [3, 4] },
+  { id: 4, title: "경계 안에서 배포하기", summary: "데이터가 나가는 경로, 위협, 인프라와 비용 한도를 정해요.", deliverable: "데이터 경로도 · 위협 모델과 권한 매트릭스 · Build-vs-Buy 결정 · 비용 한도 정책서", gates: ["P3", "P4"], competencies: [6] },
   { id: 5, title: "운영하고 정착시키기", summary: "운영 지표와 복구 기준을 세우고, 현업에 넘긴 뒤 두 번째 업무에 재사용해요.", deliverable: "운영 런북 · 인수인계 문서 · 캡스톤 증거 패키지", gates: ["P4", "P5"], competencies: [6, 7, 8] },
 ];
 

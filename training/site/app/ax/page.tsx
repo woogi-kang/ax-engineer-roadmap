@@ -53,10 +53,10 @@ const PART_META: Record<
   3: {
     cover: "/ax/covers/agents.jpg",
     coverAlt: "파트 3 데이터와 시스템 연결 커버 일러스트",
-    practiceLabel: "실전 심화",
-    practiceTitle: "팀 지침과 스킬 · 승인 절차와 훅",
-    practiceHref: "/tips/harness/start/",
-    practiceCta: "심화 보기 →",
+    practiceLabel: "연계 실습",
+    practiceTitle: "도구 호출을 멈추고 인계하기 · 승인과 재시도",
+    practiceHref: "/ax/projects/tools/",
+    practiceCta: "브라우저 실습 →",
   },
   4: {
     cover: "/ax/covers/enterprise.jpg",
@@ -70,7 +70,7 @@ const PART_META: Record<
     cover: "/ax/covers/operations.jpg",
     coverAlt: "파트 5 운영과 정착 커버 일러스트",
     practiceLabel: "캡스톤",
-    practiceTitle: "한국형 AX 문서·공공 API 워크벤치",
+    practiceTitle: "워크벤치 실행과 증거 패키지 작성",
     practiceHref: "/ax/workbench/",
     practiceCta: "캡스톤 시작 →",
   },
@@ -182,14 +182,14 @@ export default function Ax() {
               <span className="badge ac">준서비스 캡스톤</span>
               <h3>한국형 AX 문서·공공 API 워크벤치</h3>
               <p>
-                HWPX 최신본(v2.1)·역할별 열람 권한(ACL)·PMS/ERP·공공 API 4종 교차 검토와 HITL 승인 게이트를 브라우저에서 체험해요. 파트 5까지 마친 뒤 과정의 마지막 종합 과제로 진행해요.
+                HWPX 최신본(v2.1)·역할별 열람 권한(ACL)·PMS/ERP·공공 API 4종 교차 검토와 HITL 승인 게이트를 브라우저에서 체험해요. 파트 5의 운영·정착 강의를 마친 뒤 종합 과제로 진행하고, 실행 기록은 마지막 강의 <Link href="/ax/evidence/">캡스톤 증거 패키지 작성</Link>에서 증거 문서로 묶어요.
               </p>
             </div>
 
             <div className="ax-evo-quick-labs" aria-label="브라우저 실습 목록">
               {projects.map((p, i) => (
                 <Link key={p.slug} href={`/ax/projects/${p.slug}/`} className="ax-quick-lab-item">
-                  <span className="mono">{axNumber(i)}</span>
+                  <span className="mono">실습 {i + 1}</span>
                   <strong>{p.title}</strong>
                   <ChevronRight aria-hidden="true" />
                 </Link>

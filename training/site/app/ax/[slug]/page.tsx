@@ -73,8 +73,17 @@ export default async function Lesson({params}: Props) {
   const part = parts.find(p => p.id === lesson.part)!;
   const extra = advanced.find(h => h.slug === lesson.extra);
   const to = (n: number) => ({href: `/ax/${lessons[n].slug}/`, title: `${axNumber(n)} · ${lessons[n].title}`});
-  const prev = i ? {label: "이전 강의", ...to(i - 1)} : {label: "이전", href: "/ax/", title: "강의 목록"};
-  const next = i + 1 < lessons.length ? {label: "다음 강의", ...to(i + 1)} : {label: "다음 · 캡스톤", href: "/ax/workbench/", title: "한국형 AX 문서·공공 API 워크벤치"};
+  // 강의 사이에 끼는 실습 페이지: local 다음에 설계 시뮬레이터, evidence 앞에 캡스톤 워크벤치
+  const between: Record<string, {href: string; title: string}> = {
+    "local>cost-control": {href: "/ax/lab/", title: "우리 회사에 맞는 AI 설계하기"},
+    "org-model>evidence": {href: "/ax/workbench/", title: "한국형 AX 문서·공공 API 워크벤치"},
+  };
+  const stopBefore = i ? between[`${lessons[i - 1].slug}>${lesson.slug}`] : undefined;
+  const stopAfter = i + 1 < lessons.length ? between[`${lesson.slug}>${lessons[i + 1].slug}`] : undefined;
+  const prev = stopBefore ? {label: "이전 실습", ...stopBefore}
+    : i ? {label: "이전 강의", ...to(i - 1)} : {label: "이전", href: "/ax/", title: "강의 목록"};
+  const next = stopAfter ? {label: "다음 실습", ...stopAfter}
+    : i + 1 < lessons.length ? {label: "다음 강의", ...to(i + 1)} : {label: "다음", href: "/ax/", title: "AX 엔지니어링 허브"};
   const practiceLinks = [
     ...(["local", "enterprise"].includes(lesson.slug) ? [{href: "/ax/lab/", title: "우리 회사에 맞는 AI 설계하기", meta: "설계 시뮬레이터"}] : []),
     ...(project ? [{href: `/ax/projects/${project.slug}/`, title: project.title, meta: "브라우저 실무 실습"}] : []),

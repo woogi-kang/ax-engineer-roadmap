@@ -42,8 +42,8 @@ export default function Lab() {
       </ol>
     </section>
     <nav className="pn ax-pager" aria-label="이전, 다음 학습">
-      <Link href="/ax/enterprise/"><span><small>이전 강의</small><b>기업 환경과 보안</b></span></Link>
-      <Link className="r" href="/ax/projects/intranet/"><span><small>다음 프로젝트</small><b>사내 지식 검색 실습</b></span></Link>
+      <Link href="/ax/local/"><span><small>이전 강의</small><b>로컬 LLM과 인프라</b></span></Link>
+      <Link className="r" href="/ax/cost-control/"><span><small>다음 강의</small><b>비용 한도와 사용량 통제</b></span></Link>
     </nav>
   </div>;
 }
