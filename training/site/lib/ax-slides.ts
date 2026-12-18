@@ -470,7 +470,7 @@ export const axSlides: Record<string, AxSlide[]> = {
       steps: [
         { step: "01", title: "VRAM 상한 계산", desc: "가중치 + KV 캐시(동시성 × 문맥 길이) + 15% 활성화 여유를 합산합니다." },
         { step: "02", title: "목표 부하 SLA 측정", desc: "피크 동시 요청 수에서 TTFT와 TPOT, 초당 토큰 처리량을 측정합니다." },
-        { step: "03", title: "품질 회귀 대조", desc: "양자화 모델로 04강 Eval 게이트(오안내 0건)를 다시 통과시킵니다." },
+        { step: "03", title: "품질 회귀 대조", desc: "양자화 모델로 LLM 엔지니어링 강의의 Eval 게이트(오안내 0건)를 다시 통과시킵니다." },
         { step: "04", title: "TCO · 폴백 경로 확정", desc: "월 고정 운영비를 계산하고 GPU 장애 시 우회 경로를 정합니다." },
       ],
     },

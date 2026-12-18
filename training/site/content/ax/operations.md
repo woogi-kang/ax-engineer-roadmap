@@ -80,7 +80,7 @@ flowchart TD
 
 ## 4. 실제 검증 결과 (`labs/10-llmops-operations`)
 
-AX Desk `v1.0` LLMOps 엔진에서 8개 관측성·카나리·킬스위치 시나리오를 자동 테스트한 결과입니다.
+AX Desk `v1.0` LLMOps 엔진에서 6개 관측성·카나리·킬스위치 시나리오를 자동 테스트한 결과입니다.
 
 | 검증 시나리오 | 주입된 트래픽 조건 | 산출 지표 / 동작 | 검증 결과 |
 | :--- | :--- | :--- | :--- |
@@ -106,7 +106,7 @@ AX Desk `v1.0` LLMOps 엔진에서 8개 관측성·카나리·킬스위치 시�
 
 ## Tier 2 · 엔지니어링 트랙 (GitHub 코드 랩)
 
-개발자는 레포지토리의 `labs/10-llmops-operations/`에서 **AX Desk `v1.0` LLMOps 관측성·카나리·킬스위치 엔진**을 직접 구현하고 8개 자동 테스트를 통과시킵니다.
+개발자는 레포지토리의 `labs/10-llmops-operations/`에서 **AX Desk `v1.0` LLMOps 관측성·카나리·킬스위치 엔진**을 직접 구현하고 9개 자동 테스트를 통과시킵니다.
 
 ### 구현 과제 (`labs/10-llmops-operations/starter/ops_engine.py`)
 
@@ -120,7 +120,7 @@ AX Desk `v1.0` LLMOps 엔진에서 8개 관측성·카나리·킬스위치 시�
 ```bash
 cd labs
 
-# 1) 직접 구현(starter)을 대상으로 8개 관측성·카나리·킬스위치 테스트 실행
+# 1) 직접 구현(starter)을 대상으로 9개 관측성·카나리·킬스위치 테스트 실행
 AX_LAB_TARGET=starter pytest 10-llmops-operations/tests
 
 # 2) 레퍼런스 구현(solution) 검증

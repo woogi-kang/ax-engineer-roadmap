@@ -90,7 +90,7 @@ stateDiagram-v2
 
 ## Tier 2 · 엔지니어링 트랙 (GitHub 코드 랩)
 
-개발자는 레포지토리의 `labs/02-process-redesign/`에서 **AX Desk `v0.2` 티켓 상태 머신과 AS-IS/TO-BE 병목 분석기**를 구현하고 8개 자동 테스트를 통과시킵니다.
+개발자는 레포지토리의 `labs/02-process-redesign/`에서 **AX Desk `v0.2` 티켓 상태 머신과 AS-IS/TO-BE 병목 분석기**를 구현하고 24개 자동 테스트(승인 차단 행위자 15개를 바꿔 넣는 매개변수 테스트 포함)를 통과시킵니다.
 
 ### 구현 과제 (`labs/02-process-redesign/starter/redesign.py`)
 
@@ -103,7 +103,7 @@ stateDiagram-v2
 ```bash
 cd labs
 
-# 1) 직접 구현(starter)을 대상으로 8개 테스트 실행
+# 1) 직접 구현(starter)을 대상으로 24개 테스트 실행
 AX_LAB_TARGET=starter pytest 02-process-redesign/tests
 
 # 2) 레퍼런스 구현(solution) 검증 및 3개 시나리오 비교 출력

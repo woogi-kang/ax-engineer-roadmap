@@ -4,8 +4,11 @@ import { Code2 } from "lucide-react";
 import AxDocOpsWorkbench from "@/components/AxDocOpsWorkbench";
 import JsonLd from "@/components/JsonLd";
 import { PageHead } from "@/components/ui";
+import { lessons } from "@/lib/ax";
 import { REPO_URL, breadcrumbJsonLd, pageMeta, webAppJsonLd } from "@/lib/seo";
 import "../study.css";
+
+const lastLesson = lessons[lessons.length - 1];
 
 const DESC =
   "HWPX 최신본 관리, 열람 권한(ACL), 사내 PMS/ERP, 한국 공공 Open API 4종(나라장터·국세청·법제처·기업마당) 교차 검토와 HITL 보고서 승인을 브라우저에서 체험해요.";
@@ -90,10 +93,10 @@ cd capstone && uvicorn app.main:app --reload --port 8000`}</code>
       </div>
 
       <nav className="pn ax-pager" aria-label="이전, 다음 학습">
-        <Link href="/ax/lab/">
+        <Link href={`/ax/${lastLesson.slug}/`}>
           <span>
-            <small>이전 실습</small>
-            <b>우리 회사에 맞는 AI 설계하기</b>
+            <small>이전 강의</small>
+            <b>{lastLesson.title}</b>
           </span>
         </Link>
         <Link className="r" href="/ax/">

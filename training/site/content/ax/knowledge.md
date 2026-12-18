@@ -103,7 +103,7 @@ flowchart TD
 
 ## Tier 2 · 엔지니어링 트랙 (GitHub 코드 랩)
 
-개발자는 레포지토리의 `labs/06-enterprise-rag/`에서 **AX Desk `v0.6` 엔터프라이즈 RAG 엔진**을 직접 구현하고 8개 자동화 테스트를 통과시킵니다. 외부 벡터 DB나 pip 패키지 없이 Python 3.11+ 표준 라이브러리로 BM25, TF-IDF 코사인, RRF를 모두 구현합니다.
+개발자는 레포지토리의 `labs/06-enterprise-rag/`에서 **AX Desk `v0.6` 엔터프라이즈 RAG 엔진**을 직접 구현하고 10개 자동화 테스트를 통과시킵니다. 외부 벡터 DB나 pip 패키지 없이 Python 3.11+ 표준 라이브러리로 BM25, TF-IDF 코사인, RRF를 모두 구현합니다.
 
 ### 구현 과제 (`labs/06-enterprise-rag/starter/rag_engine.py`)
 
@@ -116,7 +116,7 @@ flowchart TD
 ```bash
 cd labs
 
-# 1) 직접 구현(starter)을 대상으로 8개 ACL·시점·하이브리드·상충 보류 테스트 실행
+# 1) 직접 구현(starter)을 대상으로 10개 ACL·시점·하이브리드·상충 보류 테스트 실행
 AX_LAB_TARGET=starter pytest 06-enterprise-rag/tests
 
 # 2) 레퍼런스 구현(solution) 검증 및 9개 시나리오 평가표 확인

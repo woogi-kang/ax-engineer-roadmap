@@ -83,7 +83,7 @@ RETURNING action_id;
 
 ## 4. 실제 검증 결과 (`labs/08-hitl-workflows`)
 
-AX Desk `v0.8` 레퍼런스 엔진(`SQLite` 영속화)에서 8가지 장애·경합 시나리오를 자동 테스트한 결과입니다.
+AX Desk `v0.8` 레퍼런스 엔진(`SQLite` 영속화)에서 5가지 장애·경합 시나리오를 자동 테스트한 결과입니다.
 
 | 검증 시나리오 | 주입된 조건 | 기대 결과 | 검증 결과 |
 | :--- | :--- | :--- | :--- |
@@ -118,7 +118,7 @@ AX Desk `v0.8` 레퍼런스 엔진(`SQLite` 영속화)에서 8가지 장애·경
 
 ## Tier 2 · 엔지니어링 트랙 (GitHub 코드 랩)
 
-개발자는 레포지토리의 `labs/08-hitl-workflows/`에서 **AX Desk `v0.8` SQLite 내구성 HITL 워크플로우 엔진**을 직접 구현하고 8개 자동 검증 테스트를 통과시킵니다. Python 3.11+ 표준 라이브러리(`sqlite3`)만으로 동작합니다.
+개발자는 레포지토리의 `labs/08-hitl-workflows/`에서 **AX Desk `v0.8` SQLite 내구성 HITL 워크플로우 엔진**을 직접 구현하고 9개 자동 검증 테스트를 통과시킵니다. Python 3.11+ 표준 라이브러리(`sqlite3`)만으로 동작합니다.
 
 ### 구현 과제 (`labs/08-hitl-workflows/starter/workflow_engine.py`)
 
@@ -132,7 +132,7 @@ AX Desk `v0.8` 레퍼런스 엔진(`SQLite` 영속화)에서 8가지 장애·경
 ```bash
 cd labs
 
-# 1) 직접 구현(starter)을 대상으로 8개 내구성·장애 주입 테스트 실행
+# 1) 직접 구현(starter)을 대상으로 9개 내구성·장애 주입 테스트 실행
 AX_LAB_TARGET=starter pytest 08-hitl-workflows/tests
 
 # 2) 레퍼런스 구현(solution) 검증

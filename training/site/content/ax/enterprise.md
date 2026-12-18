@@ -68,7 +68,7 @@ flowchart TD
 
 ## 4. 실제 검증 결과 (`labs/09-enterprise-security`)
 
-AX Desk `v0.9` 보안 게이트웨이 레퍼런스 구현에서 8개 보안 시나리오를 자동 테스트한 결과입니다.
+AX Desk `v0.9` 보안 게이트웨이 레퍼런스 구현에서 6개 보안 시나리오를 자동 테스트한 결과입니다.
 
 | 검증 시나리오 | 입력 / 설정 조건 | 기대 동작 | 검증 결과 |
 | :--- | :--- | :--- | :--- |
@@ -110,7 +110,7 @@ uv run --offline intranet.py staff "정산 예외 처리" --on 2026-07-02
 
 ## Tier 2 · 엔지니어링 트랙 (GitHub 코드 랩)
 
-개발자는 레포지토리의 `labs/09-enterprise-security/`에서 **AX Desk `v0.9` AI Security Gateway**를 직접 구현하고 8개 자동 보안 테스트를 통과시킵니다.
+개발자는 레포지토리의 `labs/09-enterprise-security/`에서 **AX Desk `v0.9` AI Security Gateway**를 직접 구현하고 10개 자동 보안 테스트를 통과시킵니다.
 
 ### 구현 과제 (`labs/09-enterprise-security/starter/security_gateway.py`)
 
@@ -125,7 +125,7 @@ uv run --offline intranet.py staff "정산 예외 처리" --on 2026-07-02
 ```bash
 cd labs
 
-# 1) 직접 구현(starter)을 대상으로 8개 보안·RBAC 캐시 테스트 실행
+# 1) 직접 구현(starter)을 대상으로 10개 보안·RBAC 캐시 테스트 실행
 AX_LAB_TARGET=starter pytest 09-enterprise-security/tests
 
 # 2) 레퍼런스 구현(solution) 검증

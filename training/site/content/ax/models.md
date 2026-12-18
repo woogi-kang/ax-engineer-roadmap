@@ -139,7 +139,7 @@ AX Desk `v0.4`는 **Golden Set(40건)**으로 프롬프트를 다듬고, 한 번
 ```bash
 cd labs
 
-# 1) 직접 구현(starter)을 대상으로 8개 프로덕션·장애 주입 테스트 실행
+# 1) 직접 구현(starter)을 대상으로 9개 프로덕션·장애 주입 테스트 실행
 AX_LAB_TARGET=starter pytest 04-llm-engineering-eval/tests
 
 # 2) 레퍼런스 구현(solution)과 60건 Golden/Holdout 비교표 확인

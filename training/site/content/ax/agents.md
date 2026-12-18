@@ -98,13 +98,13 @@ flowchart TD
    - **예산 상한**: 문의 1건당 최대 도구 호출 횟수(예: 2회)와 최대 비용 상한
    - **중단 조건**: 중복 조회, 결과 모호성(예: 동일 상품 2건), 권한 오류 발생 시 즉시 정지 규칙
    - **인계 양식**: 담당자 화면에 표시할 `확인한 사실` / `남은 질문` 필수 필드
-3. 반복 작업을 안전한 워크플로우와 에이전트 경계로 묶는 실전 패턴은 **[하네스 워크플로우 설계](/tips/harness/workflow/)**와 **[하네스 보안과 권한 분리](/tips/harness/security/)**에서 이어서 확인합니다.
+3. 에이전트가 읽을 팀 공통 지침과 스킬로 도구 사용 범위와 멈출 지점을 고정하는 실전 패턴은 **[팀 지침과 스킬로 반품 초안 만들기](/tips/harness/start/)**에서 이어서 확인합니다.
 
 ---
 
 ## Tier 2 · 엔지니어링 트랙 (GitHub 코드 랩)
 
-개발자는 레포지토리의 `labs/07-agents-and-mcp/`에서 **AX Desk `v0.7` 최소 MCP JSON-RPC 2.0 서버와 Tool Guard 에이전트 루프**를 직접 구현하고 8개 자동화 테스트를 통과시킵니다.
+개발자는 레포지토리의 `labs/07-agents-and-mcp/`에서 **AX Desk `v0.7` 최소 MCP JSON-RPC 2.0 서버와 Tool Guard 에이전트 루프**를 직접 구현하고 9개 자동화 테스트를 통과시킵니다.
 
 ### 구현 과제 (`labs/07-agents-and-mcp/starter/`)
 
@@ -117,7 +117,7 @@ flowchart TD
 ```bash
 cd labs
 
-# 1) 직접 구현(starter)을 대상으로 8개 MCP·Tool Guard·예산·인계 테스트 실행
+# 1) 직접 구현(starter)을 대상으로 9개 MCP·Tool Guard·예산·인계 테스트 실행
 AX_LAB_TARGET=starter pytest 07-agents-and-mcp/tests
 
 # 2) 레퍼런스 구현(solution) 검증 및 6개 시나리오 실행 리포트 확인
