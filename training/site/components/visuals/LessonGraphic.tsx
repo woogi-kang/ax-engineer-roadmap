@@ -10,9 +10,10 @@ import Enterprise from "./Enterprise";
 import Operations from "./Operations";
 import Orientation from "./Orientation";
 import Setup from "./Setup";
+import Adoption from "./Adoption";
 
 const graphics = {
-  orientation: Orientation, setup: Setup,
+  orientation: Orientation, setup: Setup, adoption: Adoption,
   role: Role, analysis: Analysis, automation: Automation, models: Models, local: Local,
   knowledge: Knowledge, agents: Agents, workflow: Workflow, enterprise: Enterprise, operations: Operations,
 };

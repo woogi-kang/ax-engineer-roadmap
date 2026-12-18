@@ -23,6 +23,7 @@ const find = (slug: string) => lessons.find(l => l.slug === slug) ?? notFound();
 const AX_SEO: Record<string, { title: string; keywords: string[] }> = {
   orientation: { title: "AX 엔지니어 과정 지도와 평가 기준", keywords: ["AX 엔지니어 과정", "AX 역량 진단", "P1 P5", "AX 엔지니어링"] },
   setup: { title: "AX 코드 랩 실습 환경 준비", keywords: ["AX 코드 랩", "pytest", "실습 환경", "AX 엔지니어링"] },
+  adoption: { title: "AI 도입 후 사용자 정착과 구 프로세스 폐기", keywords: ["사용자 수용 테스트", "변화 관리", "AI 도입 정착", "AX 엔지니어링"] },
   role: { title: "AX 엔지니어의 역할과 직무 범위", keywords: ["AX 엔지니어 역할", "AI 전환 직무", "AX 엔지니어링"] },
   analysis: { title: "업무 분석과 AI 도입 타당성 기준", keywords: ["업무 분석", "AI 도입 기준", "유스케이스 스코어카드", "AX 엔지니어링"] },
   automation: { title: "AI 업무 자동화 설계와 단계별 적용", keywords: ["AI 업무 자동화", "반복 업무 자동화", "AX 자동화", "AX 엔지니어링"] },
