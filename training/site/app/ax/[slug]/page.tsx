@@ -58,7 +58,7 @@ export default async function Lesson({params}: Props) {
   const extra = advanced.find(h => h.slug === lesson.extra);
   const to = (n: number) => ({href: `/ax/${lessons[n].slug}/`, title: `${axNumber(n)} · ${lessons[n].title}`});
   const prev = i ? {label: "이전 강의", ...to(i - 1)} : {label: "이전", href: "/ax/", title: "강의 목록"};
-  const next = i + 1 < lessons.length ? {label: "다음 강의", ...to(i + 1)} : {label: "다음", href: "/ax/#projects", title: "실무 실습 보기"};
+  const next = i + 1 < lessons.length ? {label: "다음 강의", ...to(i + 1)} : {label: "다음 · 캡스톤", href: "/ax/workbench/", title: "한국형 AX 문서·공공 API 워크벤치"};
   const practiceLinks = [
     ...(["local", "enterprise"].includes(lesson.slug) ? [{href: "/ax/lab/", title: "우리 회사에 맞는 AI 설계하기", meta: "설계 시뮬레이터"}] : []),
     {href: `/ax/projects/${project.slug}/`, title: project.title, meta: "브라우저 실무 실습"},
