@@ -25,6 +25,12 @@ function deltaText(cur: number, prev: number | undefined) {
   return `${pct >= 0 ? "+" : ""}${pct.toFixed(1)}%`;
 }
 
+function topRoundedBarPath(x: number, y: number, w: number, h: number, r = 8) {
+  const rr = Math.min(r, w / 2, h);
+  if (rr <= 0) return `M${x},${y} h${w} v${h} h-${w} Z`;
+  return `M${x},${y + rr} a${rr},${rr} 0 0 1 ${rr},-${rr} h${w - rr * 2} a${rr},${rr} 0 0 1 ${rr},${rr} v${h - rr} h-${w} Z`;
+}
+
 function MonthlyComparisonChart({ latest, prev }: { latest: Month; prev: Month }) {
   const countRole = (m: Month, r: Role) => m.postings.filter((p) => p.role === r).length;
   const groups: { role: Role; label: string; prevN: number; nowN: number; color: string; pillBg: string; pillInk: string }[] = [
@@ -119,12 +125,12 @@ function MonthlyComparisonChart({ latest, prev }: { latest: Month; prev: Month }
           const pillY = Math.max(8, yNow - 40);
           return (
             <g key={g.role}>
-              <rect x={xPrev} y={yPrev} width="44" height={hPrev} rx="8" fill="var(--line2)" />
+              <path d={topRoundedBarPath(xPrev, yPrev, 44, hPrev)} fill="var(--line2)" />
               <text x={xPrev + 22} y={yPrev - 8} textAnchor="middle" fontSize="12" fontWeight="700" fill="var(--mute)">
                 {g.prevN}
               </text>
 
-              <rect x={xNow} y={yNow} width="44" height={hNow} rx="8" fill={g.color} />
+              <path d={topRoundedBarPath(xNow, yNow, 44, hNow)} fill={g.color} />
               <text x={xNow + 22} y={yNow - 8} textAnchor="middle" fontSize="13" fontWeight="800" fill={g.role === "ax" ? "var(--ac)" : "var(--ink)"}>
                 {g.nowN}
               </text>
@@ -268,7 +274,17 @@ function Listing({ job, roles, tags, monthly }: { job: Job; monthly: boolean } &
   const monthlyDeadline = job.deadline === "rolling" ? deadline : `마감일 ${deadline || "미확인"}`;
   const extra = job.follow_up;
   const sources = extra?.cross_sources ?? job.crossSources ?? [];
-  const showDetails = job.family || job.evidence || job.note || extra || sources.length > 0 || job.signal_id;
+  const reqSkills = job.requiredSkills ?? [];
+  const prefSkills = job.preferredSkills ?? [];
+  const showDetails =
+    job.family ||
+    job.evidence ||
+    job.note ||
+    job.responsibilities ||
+    prefSkills.length > 0 ||
+    extra ||
+    sources.length > 0 ||
+    job.signal_id;
   return (
     <li data-id={job.id}>
       <span className={`${styles.role}${job.role === "ax" ? ` ${styles.roleAx}` : ""}`}>{roles[job.role]}</span>
@@ -293,6 +309,16 @@ function Listing({ job, roles, tags, monthly }: { job: Job; monthly: boolean } &
           ))}
         </p>
         {!monthly && deadline && <p>마감 조건 {deadline}</p>}
+        {reqSkills.length > 0 && (
+          <div className={styles.skills} aria-label="확인된 기술 키워드">
+            {reqSkills.slice(0, 6).map((s) => (
+              <span className={styles.skill} key={s}>
+                {s}
+              </span>
+            ))}
+            {reqSkills.length > 6 && <span className={styles.skill}>+{reqSkills.length - 6}</span>}
+          </div>
+        )}
         {!monthly && !showDetails && <small className={styles.id}>{job.id}</small>}
         {showDetails && (
           <details className={styles.evidence}>
@@ -308,6 +334,8 @@ function Listing({ job, roles, tags, monthly }: { job: Job; monthly: boolean } &
               </p>
             )}
             {job.published && <p>게시일 {job.published}</p>}
+            {job.responsibilities && <p>주요 업무: {job.responsibilities}</p>}
+            {prefSkills.length > 0 && <p>우대·기타 기술: {prefSkills.join(", ")}</p>}
             {job.evidence && <p>{job.evidence}</p>}
             {job.note && <p>{job.note.replace(/ *; */g, " · ")}</p>}
             {extra && (
@@ -383,23 +411,34 @@ export default function Jobs({ months, supplement, additionsSource, roles: month
       });
     return [...added, ...historical, ...examples].sort((a, b) => b.checked.localeCompare(a.checked));
   }, [added, months, examples]);
+  const extraMonths = useMemo(() => {
+    const known = new Set(months.map((m) => m.month));
+    const keys = [...new Set(all.map((j) => j.checked.slice(0, 7)).filter((k) => /^\d{4}-\d{2}$/.test(k) && !known.has(k)))].sort((a, b) =>
+      b.localeCompare(a),
+    );
+    return keys.map((key) => ({
+      key,
+      name: `${key.slice(0, 4)}년 ${Number(key.slice(5))}월`,
+      postings: all.filter((j) => j.checked.startsWith(key)),
+    }));
+  }, [all, months]);
   const views = useMemo(
     () => [
       { key: "all", name: "전체", count: all.length },
-      { key: "added", name: "추가 수집", count: added.length },
-      { key: "examples", name: "직무 해설", count: examples.length },
+      ...extraMonths.map((m) => ({ key: m.key, name: m.name, count: m.postings.length })),
       ...months.map((m) => ({
         key: m.month,
         name: `${m.month.slice(0, 4)}년 ${Number(m.month.slice(5))}월`,
         count: m.postings.length,
       })),
-    ],
-    [all.length, added.length, examples.length, months],
+    ].sort((a, b) => (a.key === "all" ? -1 : b.key === "all" ? 1 : b.key.localeCompare(a.key))),
+    [all.length, extraMonths, months],
   );
   const monthIdx = months.findIndex((m) => m.month === view);
   const month = monthIdx >= 0 ? months[monthIdx] : undefined;
   const prevMonth = monthIdx >= 0 ? months[monthIdx + 1] : undefined;
-  const jobs = month ? month.postings : view === "added" ? added : view === "examples" ? examples : all;
+  const extraMonth = extraMonths.find((m) => m.key === view);
+  const jobs = month ? month.postings : extraMonth ? extraMonth.postings : all;
   const roles: Record<string, string> = month ? monthlyRoles : { ...monthlyRoles, other: "기타" };
   const exercise = role === "ax" || role === "ai-agent" || role === "fde" ? practice[role] : undefined;
   const statusCounts = Object.entries(statuses)
@@ -432,6 +471,9 @@ export default function Jobs({ months, supplement, additionsSource, roles: month
       p.signal_id,
       p.organization_id,
       p.follow_up?.id,
+      p.responsibilities,
+      ...(p.requiredSkills ?? []),
+      ...(p.preferredSkills ?? []),
     ]
       .join(" ")
       .toLowerCase();
@@ -452,11 +494,9 @@ export default function Jobs({ months, supplement, additionsSource, roles: month
 
   const scopeLabel = month
     ? `${Number(month.month.slice(5))}월`
-    : view === "added"
-      ? "추가 수집"
-      : view === "examples"
-        ? "직무 해설"
-        : "전체";
+    : extraMonth
+      ? `${Number(extraMonth.key.slice(5))}월`
+      : "전체";
 
   useEffect(() => {
     initialized.current = false;
@@ -649,12 +689,6 @@ export default function Jobs({ months, supplement, additionsSource, roles: month
                 {examples.length}건을 합쳤어요. 같은 공고 번호는 한 번만 셌어요.
               </p>
             )}
-            {view === "examples" && (
-              <p>
-                직무 해설(hiring-signals.json)에서만 다룬 단독 공고 {examples.length}건이에요. 월간 조사와 겹치는 공고는
-                월간 목록에 합쳤어요.
-              </p>
-            )}
             <p>
               추가 수집분은 확인일순으로 정리했어요. 보류 {supplement.held}건과 미채택 {supplement.excluded}건은 목록에서
               뺐어요. 월간 통계는 국내 근무 공고의 접수 시작일을 기준으로 집계해요.
@@ -713,8 +747,8 @@ export default function Jobs({ months, supplement, additionsSource, roles: month
               <Search size={18} aria-hidden="true" />
               <input
                 type="search"
-                placeholder="기업, 공고명, 근무지 검색"
-                aria-label="기업, 공고명, 근무지 검색"
+                placeholder="기업, 공고명, 기술, 근무지 검색"
+                aria-label="기업, 공고명, 기술, 근무지 검색"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
               />

@@ -47,7 +47,13 @@
         "cross_sources": { "type": "array", "items": { "type": "string", "minLength": 1 } },
         "note": { "type": "string" },
         "status": { "type": "string", "enum": ["application", "unknown", "closed"] },
-        "role_type": { "type": "string", "enum": ["ax", "ai-agent", "fde", "other"] }
+        "role_type": { "type": "string", "enum": ["ax", "ai-agent", "fde", "other"] },
+        "role_scope": { "type": "string" },
+        "work_mode": { "type": "string" },
+        "country": { "type": "string" },
+        "required_skills": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "preferred_skills": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "responsibilities_summary": { "type": "string" }
       }
     },
     "heldRecord": {
