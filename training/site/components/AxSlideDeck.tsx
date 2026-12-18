@@ -9,9 +9,10 @@ type Props = {
   no: string;
   title: string;
   slides: AxSlide[];
+  cover?: string;
 };
 
-export default function AxSlideDeck({ slug, no, title, slides }: Props) {
+export default function AxSlideDeck({ slug, no, title, slides, cover }: Props) {
   const [index, setIndex] = useState(0);
   const total = slides.length;
   const current = slides[index] ?? slides[0];
@@ -65,7 +66,7 @@ export default function AxSlideDeck({ slug, no, title, slides }: Props) {
               </div>
               <div className="ax-slide-cover-art">
                 <img
-                  src={`/ax/covers/${slug}.jpg`}
+                  src={cover ?? `/ax/covers/${slug}.jpg`}
                   alt={`${current.title} 개념 일러스트`}
                   loading="eager"
                 />

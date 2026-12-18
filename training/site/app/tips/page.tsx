@@ -207,6 +207,9 @@ export default function TipsPage() {
         </div>
 
         <p className="tips-footnote">
+          과정의 여섯 파트가 어느 P단계 근거로 이어지는지는 <Link href="/ax/orientation/">과정 지도와 증거 기반 평가</Link>에서 표로 확인해요.
+        </p>
+        <p className="tips-footnote">
           ※ 코드 랩·캡스톤 테스트 통과는 기술 연습이며, 개발에 쓰지 않은 입력의 독립 검수와 조직 승인을 대신하지 않아요.
         </p>
       </section>

@@ -1,0 +1,30 @@
+.demo { container-type: inline-size; line-height: 1.55; }
+.prompt { font-weight: 650; display: flex; gap: 8px; align-items: center; }
+.prompt svg { color: var(--ac); flex-shrink: 0; }
+.options { margin-top: 14px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+.options button { cursor: pointer; background: var(--card); text-align: left; display: flex; align-items: flex-start; gap: 9px; padding: 12px 14px; color: var(--sub); font-size: 15px; border: 1px solid var(--line2); border-radius: var(--r-m); }
+.options svg { color: var(--mute); margin-top: 3px; flex-shrink: 0; }
+.options button[aria-pressed=true] { border-color: var(--ac); background: var(--ac-s); color: var(--ink); }
+.options button:hover { border-color: var(--ac); }
+.options [aria-pressed=true] svg { color: var(--ac); }
+.result { margin-top: 18px; padding: 16px 18px; border-radius: var(--r-m); border: 1px solid var(--line2); background: var(--bg); font-size: 15px; }
+.result strong { display: block; font-size: 17px; color: var(--ink); }
+.result[data-tone=ok] { border-color: var(--ac-line); }
+.result[data-tone=ok] strong { color: var(--ac); }
+.result[data-tone=warn] { border-color: var(--err); }
+.result[data-tone=warn] strong { color: var(--err); }
+.result p { margin: 6px 0 0; color: var(--sub); }
+.result dl { margin: 12px 0 0; display: grid; gap: 6px; }
+.result dl div { display: grid; grid-template-columns: minmax(7em, max-content) 1fr; gap: 12px; padding-top: 6px; border-top: 1px solid var(--line); }
+.result dt { color: var(--mute); font-size: 14px; }
+.result dd { margin: 0; color: var(--ink); }
+.foot { display: block; margin-top: 12px; color: var(--mute); font-size: 13px; }
+@media (prefers-reduced-motion: no-preference) {
+  .options button, .result { transition: background-color var(--t-ui), border-color var(--t-ui), color var(--t-ui); }
+}
+@container (max-width: 510px) {
+  .options { grid-template-columns: 1fr; gap: 8px; margin-top: 10px; }
+  .options button { padding: 10px; font-size: 14px; }
+  .result { padding: 12px; font-size: 14px; }
+  .result dl div { grid-template-columns: 1fr; gap: 2px; }
+}

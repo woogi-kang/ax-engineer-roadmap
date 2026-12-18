@@ -8,7 +8,7 @@ import AxSlideDeck from "@/components/AxSlideDeck";
 import ChapterTabs, { type ChapterTab } from "@/components/ChapterTabs";
 import JsonLd from "@/components/JsonLd";
 import MermaidRenderer from "@/components/MermaidRenderer";
-import { advanced, axNumber, lessons, projects } from "@/lib/ax";
+import { advanced, axNumber, coverOf, lessons, parts, projects } from "@/lib/ax";
 import { axSlides } from "@/lib/ax-slides";
 import { REPO_URL, breadcrumbJsonLd, learningResourceJsonLd, pageMeta } from "@/lib/seo";
 import { lessonText } from "@/lib/study";
@@ -21,6 +21,8 @@ export const dynamicParams = false;
 export const generateStaticParams = () => lessons.map(({slug}) => ({slug}));
 const find = (slug: string) => lessons.find(l => l.slug === slug) ?? notFound();
 const AX_SEO: Record<string, { title: string; keywords: string[] }> = {
+  orientation: { title: "AX 엔지니어 과정 지도와 평가 기준", keywords: ["AX 엔지니어 과정", "AX 역량 진단", "P1 P5", "AX 엔지니어링"] },
+  setup: { title: "AX 코드 랩 실습 환경 준비", keywords: ["AX 코드 랩", "pytest", "실습 환경", "AX 엔지니어링"] },
   role: { title: "AX 엔지니어의 역할과 직무 범위", keywords: ["AX 엔지니어 역할", "AI 전환 직무", "AX 엔지니어링"] },
   analysis: { title: "업무 분석과 AI 도입 타당성 기준", keywords: ["업무 분석", "AI 도입 기준", "유스케이스 스코어카드", "AX 엔지니어링"] },
   automation: { title: "AI 업무 자동화 설계와 단계별 적용", keywords: ["AI 업무 자동화", "반복 업무 자동화", "AX 자동화", "AX 엔지니어링"] },
@@ -40,7 +42,7 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
     path: `/ax/${lesson.slug}/`,
     title: `${seo?.title ?? lesson.title} · AX 엔지니어링`,
     description: `${lesson.summary} ${lesson.adds}`,
-    image: `/ax/covers/${lesson.slug}.jpg`,
+    image: coverOf(lesson),
     imageAlt: `${lesson.title} 커버 일러스트`,
     type: "article",
     section: "AX 엔지니어링",
@@ -54,21 +56,22 @@ export default async function Lesson({params}: Props) {
   const no = axNumber(i);
   const [intro, theoryHtml, practiceHtml] = await lessonText(lesson.slug);
   const slides = axSlides[lesson.slug] ?? [];
-  const project = projects.find(p => p.slug === lesson.project)!;
+  const project = projects.find(p => p.slug === lesson.project);
+  const part = parts.find(p => p.id === lesson.part)!;
   const extra = advanced.find(h => h.slug === lesson.extra);
   const to = (n: number) => ({href: `/ax/${lessons[n].slug}/`, title: `${axNumber(n)} · ${lessons[n].title}`});
   const prev = i ? {label: "이전 강의", ...to(i - 1)} : {label: "이전", href: "/ax/", title: "강의 목록"};
-  const next = i + 1 < lessons.length ? {label: "다음 강의", ...to(i + 1)} : {label: "다음", href: "/ax/#projects", title: "실무 실습 보기"};
+  const next = i + 1 < lessons.length ? {label: "다음 강의", ...to(i + 1)} : {label: "다음 · 캡스톤", href: "/ax/workbench/", title: "한국형 AX 문서·공공 API 워크벤치"};
   const practiceLinks = [
     ...(["local", "enterprise"].includes(lesson.slug) ? [{href: "/ax/lab/", title: "우리 회사에 맞는 AI 설계하기", meta: "설계 시뮬레이터"}] : []),
-    {href: `/ax/projects/${project.slug}/`, title: project.title, meta: "브라우저 실무 실습"},
+    ...(project ? [{href: `/ax/projects/${project.slug}/`, title: project.title, meta: "브라우저 실무 실습"}] : []),
     ...(extra ? [{href: `/tips/harness/${extra.slug}/`, title: extra.title, meta: "실전 심화"}] : []),
   ];
 
   const tabs: ChapterTab[] = [
     { id: "theory", label: "이론 정리", hash: "theory", matchHashes: ["theory", "lesson"] },
     { id: "practice", label: "실무 · 실습", hash: "practice", matchHashes: ["practice", "practice-next"] },
-    { id: "quiz", label: "확인 문제", hash: "check", count: 1, matchHashes: ["check", "quiz"] },
+    { id: "quiz", label: "확인 문제", hash: "check", count: lesson.quizzes.length, matchHashes: ["check", "quiz"] },
   ];
 
   return (
@@ -83,22 +86,22 @@ export default async function Lesson({params}: Props) {
             name: `AX 엔지니어링 ${no}강 · ${lesson.title}`,
             description: lesson.summary,
             path: `/ax/${lesson.slug}/`,
-            image: `/ax/covers/${lesson.slug}.jpg`,
+            image: coverOf(lesson),
             teaches: lesson.adds,
-            isPartOfName: "AX 엔지니어링 핵심 이론 10강",
+            isPartOfName: `AX 엔지니어링 ${lessons.length}강`,
             isPartOfPath: "/ax/",
             keywords: [lesson.title, "AX 엔지니어링", "AI 실무"],
           }),
         ]}
       />
       <PageHead
-        crumb={[["AX 엔지니어링", "/ax/#lessons"], [`${no}강`]]}
+        crumb={[["AX 엔지니어링", `/ax/#part-${part.id}`], [`${no}강`]]}
         title={lesson.title}
         lede={lesson.adds}
       />
 
       {slides.length > 0 && (
-        <AxSlideDeck slug={lesson.slug} no={no} title={lesson.title} slides={slides} />
+        <AxSlideDeck slug={lesson.slug} no={no} title={lesson.title} slides={slides} cover={coverOf(lesson)} />
       )}
 
       <ChapterTabs tabs={tabs} />
@@ -114,21 +117,23 @@ export default async function Lesson({params}: Props) {
       <div id="panel-practice" role="tabpanel" aria-labelledby="tab-practice">
         <section className="sec ax-practice-panel" id="practice-next">
           <SecHead title="바로 해 보는 실무 실습" />
-          <nav className="rows" aria-label="이어서 실습하기">
+          {(practiceLinks.length > 0 || lesson.lab) && <nav className="rows" aria-label="이어서 실습하기">
             {practiceLinks.map(p => (
               <Link className="row" key={p.href} href={p.href}>
                 <span className="tx"><strong>{p.title}</strong><span>{p.meta}</span></span>
                 <ChevronRight className="go" aria-hidden />
               </Link>
             ))}
-            <a className="row" href={`${REPO_URL}/tree/main/labs/${lesson.lab}`} target="_blank" rel="noopener">
-              <span className="tx">
-                <strong>GitHub Python 코드 랩 · <code>labs/{lesson.lab}</code></strong>
-                <span>로컬 실행 · <code>cd labs &amp;&amp; pytest {lesson.lab}/tests</code></span>
-              </span>
-              <ChevronRight className="go" aria-hidden />
-            </a>
-          </nav>
+            {lesson.lab && (
+              <a className="row" href={`${REPO_URL}/tree/main/labs/${lesson.lab}`} target="_blank" rel="noopener">
+                <span className="tx">
+                  <strong>GitHub Python 코드 랩 · <code>labs/{lesson.lab}</code></strong>
+                  <span>로컬 실행 · <code>cd labs &amp;&amp; pytest {lesson.lab}/tests</code></span>
+                </span>
+                <ChevronRight className="go" aria-hidden />
+              </a>
+            )}
+          </nav>}
           {practiceHtml && (
             <div className="prose ax-practice-prose" dangerouslySetInnerHTML={{ __html: practiceHtml }} />
           )}
@@ -136,7 +141,7 @@ export default async function Lesson({params}: Props) {
       </div>
 
       <div id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz">
-        <AxQuiz key={lesson.slug} quiz={lesson.quiz}/>
+        <AxQuiz key={lesson.slug} quizzes={lesson.quizzes}/>
       </div>
 
       <MermaidRenderer dep={lesson.slug} />

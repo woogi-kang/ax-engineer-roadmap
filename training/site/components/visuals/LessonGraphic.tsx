@@ -8,8 +8,11 @@ import Agents from "./Agents";
 import Workflow from "./Workflow";
 import Enterprise from "./Enterprise";
 import Operations from "./Operations";
+import Orientation from "./Orientation";
+import Setup from "./Setup";
 
 const graphics = {
+  orientation: Orientation, setup: Setup,
   role: Role, analysis: Analysis, automation: Automation, models: Models, local: Local,
   knowledge: Knowledge, agents: Agents, workflow: Workflow, enterprise: Enterprise, operations: Operations,
 };

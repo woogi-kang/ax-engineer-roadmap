@@ -1,0 +1,21 @@
+# AX 과정 재설계 진행 상황
+
+기준 문서: `plan.md`. 브랜치: `feat/ax-redesign`. 시작일: 2026-12-19.
+
+## 작업 순서
+
+- [x] 1. 오리엔테이션 강의와 P1–P5 프로젝트 연결 (계획 A 포함)
+  - 새 강의 `orientation`(과정 지도와 증거 기반 평가), `setup`(실습 환경 준비)
+  - `lib/ax.ts`에 여섯 파트(`parts`)와 여러 문항 확인 문제(`quizzes`) 구조 도입, 허브를 파트별로 재구성
+- [ ] 2. 링크·표기 불일치: PR 112 반영분 확인, 남은 것만 처리 (knowledge의 FIN-01은 유지)
+- [ ] 3. 07 agents, 08 workflow 강의에 브라우저 전용 실습 분리 (AxAgentLab, AxWorkflowLab)
+- [ ] 4. 새 강의 C: 사용자 정착과 구 프로세스 폐기
+- [ ] 5. 전 강의 퀴즈 보강(3~5문항), 문체 통일(해요체)
+- [ ] 6. 새 강의 B, D, E, F (우선순위 상)
+- [ ] 7. 새 강의 G, H, I, J, K, L (중)
+- [ ] 8. 새 강의 M (하)
+- [ ] 9. /ax/ 허브, /ax/lab, /ax/workbench, /tips/ 목록·순서·링크 정리 (lib/ax.ts 포함)
+
+## 메모
+
+- 검사 명령: `npm run validate`(저장소 루트), `npm --prefix training/site run typecheck`, `npm --prefix training/site run build`

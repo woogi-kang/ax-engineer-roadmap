@@ -120,7 +120,7 @@ export default function Home() {
           items: [
             { name: "5단계 학습 로드맵", path: "/roadmap/" },
             { name: "개발 기초 강의", path: "/lectures/" },
-            { name: "AX 엔지니어링 10강", path: "/ax/" },
+            { name: `AX 엔지니어링 ${lessons.length}강`, path: "/ax/" },
             { name: "실전 심화", path: "/tips/" },
             { name: "사례·자료", path: "/cases/" },
           ],

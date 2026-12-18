@@ -33,6 +33,117 @@ export type AxSlide =
     };
 
 export const axSlides: Record<string, AxSlide[]> = {
+  orientation: [
+    {
+      kind: "cover",
+      title: "과정 지도와 증거 기반 평가",
+      subtitle: "숫자와 단계가 많지만 한 줄 점수가 아니에요. 같은 업무를 서로 다른 질문으로 봐요.",
+      points: ["로드맵 일곱 축", "여섯 파트와 P1–P5", "근거가 있는 단계까지만 표시"],
+    },
+    {
+      kind: "cards",
+      kicker: "일곱 축",
+      title: "숫자마다 답하는 질문이 달라요",
+      items: [
+        { badge: "P1–P5", title: "실행 근거", desc: "보조, 승인, 샌드박스, 제한 운영, 두 번째 업무 재사용 중 어디까지 근거를 만들었나요?" },
+        { badge: "A0–A4", title: "자율성", desc: "AI에 사람 수행부터 제한적 자동 실행까지 어느 권한을 주나요?" },
+        { badge: "F–L", title: "개인 숙련도", desc: "Foundation, Builder, Operator, Lead 중 어떤 책임을 맡을 수 있나요?" },
+        { badge: "M0–M4", title: "조직 성숙도", desc: "여러 업무에서 같은 운영 능력을 반복할 수 있나요?" },
+      ],
+    },
+    {
+      kind: "steps",
+      kicker: "과정 지도",
+      title: "여섯 파트와 근거를 모으는 P단계",
+      steps: [
+        { step: "1", title: "문제 정의·재설계", desc: "실행 계약서와 현재·목표 흐름표로 P1부터 쓰는 공통 제출물을 준비해요." },
+        { step: "2", title: "LLM 측정", desc: "평가셋과 출처, 거절 기준으로 P1 근거를 모아요." },
+        { step: "3–4", title: "연결과 배포 경계", desc: "권한 매트릭스와 데이터 경로도로 P2·P3 근거를 모으고 P4를 준비해요." },
+        { step: "5", title: "운영과 정착", desc: "런북, 인수인계, 재사용 기록으로 P4·P5 근거를 모아요." },
+      ],
+    },
+    {
+      kind: "compare",
+      kicker: "근거의 형태",
+      title: "통과 근거가 되는 기록과 아닌 기록",
+      left: {
+        title: "다른 사람이 확인할 수 있어요",
+        tone: "accent",
+        points: ["개발에 쓰지 않은 입력의 평가", "구현자가 아닌 판정자", "고치기 전 첫 실행 결과", "고친 뒤 재평가 결과"],
+      },
+      right: {
+        title: "그것만으로는 부족해요",
+        tone: "warn",
+        points: ["레퍼런스 테스트 통과", "강의 수료", "좋은 예시 몇 개를 본 인상", "구현자 혼자 내린 완료 판정"],
+      },
+    },
+    {
+      kind: "metrics",
+      kicker: "오늘 할 일",
+      title: "자기 진단표를 채우고 과정 끝에 다시 채워요",
+      stats: [
+        { value: "8", label: "역량 영역", note: "문제 발견부터 표준화와 조직 학습까지" },
+        { value: "5", label: "진단 단계", note: "이해 · 선택 · 적용 · 검증 · 실패 대응" },
+        { value: "6", label: "파트", note: "파트마다 남길 산출물이 하나 이상 있어요" },
+      ],
+      takeaway: "가장 높은 단계가 아니라, 확인할 결과물이 있는 단계까지만 표시해요.",
+    },
+  ],
+  setup: [
+    {
+      kind: "cover",
+      title: "실습 환경 준비",
+      subtitle: "API 키와 GPU 없이 코드 랩을 mock 모드로 한 번 통과시켜요.",
+      points: ["Tier 1과 Tier 2", "pytest 105개", "starter로 직접 구현"],
+    },
+    {
+      kind: "compare",
+      kicker: "두 트랙",
+      title: "브라우저로 할지, 코드로 할지 골라요",
+      left: {
+        title: "Tier 1 · 실무 설계",
+        tone: "accent",
+        points: ["브라우저만 있으면 돼요", "도해와 브라우저 실습", "설계 질문지와 풀이"],
+      },
+      right: {
+        title: "Tier 2 · 엔지니어링",
+        tone: "neutral",
+        points: ["Python 3.11 이상과 pytest", "starter의 TODO 구현", "같은 테스트로 통과 확인"],
+      },
+    },
+    {
+      kind: "steps",
+      kicker: "첫 실행",
+      title: "네 단계로 105개 테스트를 확인해요",
+      steps: [
+        { step: "01", title: "저장소 받기", desc: "git clone으로 받고 labs 폴더로 이동해요." },
+        { step: "02", title: "pytest 설치", desc: "가상 환경을 만들고 그 안에 pytest를 설치해요." },
+        { step: "03", title: "레퍼런스 실행", desc: "pytest를 치고 105 passed를 확인해요." },
+        { step: "04", title: "starter로 바꾸기", desc: "AX_LAB_TARGET=starter를 붙여 실패 목록을 기록해요." },
+      ],
+    },
+    {
+      kind: "metrics",
+      kicker: "테스트 수",
+      title: "랩마다 테스트 수가 달라요",
+      stats: [
+        { value: "105", label: "코드 랩 10개", note: "2026-12-19 저장소 기준" },
+        { value: "24", label: "가장 많은 랩", note: "02 업무 분석 · 승인을 막아야 할 행위자 값 15개 포함" },
+        { value: "33", label: "스킬·캡스톤", note: "FastAPI와 httpx 설치 뒤 실행" },
+      ],
+      takeaway: "mock 모드라 외부 모델을 부르지 않아요. 04 랩에서 Ollama나 상용 API를 고를 때만 로컬 모델이나 키가 필요해요.",
+    },
+    {
+      kind: "cards",
+      kicker: "막혔을 때",
+      title: "자주 만나는 세 가지 오류",
+      items: [
+        { badge: "01", title: "pytest를 찾을 수 없어요", desc: "가상 환경을 켰는지 확인하고 그 안에 pytest를 설치해요." },
+        { badge: "02", title: "문법 오류가 여러 파일에서 나요", desc: "Python 3.11보다 낮은 버전이에요. 버전을 확인해요." },
+        { badge: "03", title: "starter 테스트가 실패해요", desc: "정상이에요. 실패 메시지를 보고 TODO를 하나씩 채워요." },
+      ],
+    },
+  ],
   role: [
     {
       kind: "cover",

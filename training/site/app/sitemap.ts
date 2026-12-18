@@ -61,7 +61,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     add(`/roadmap/${t.slug}/`, { changeFrequency: "monthly", priority: 0.85 });
   }
 
-  // AX 엔지니어링 10강 & 실습 프로젝트 3개
+  // AX 엔지니어링 강의와 실습 프로젝트
   for (const l of lessons) {
     add(`/ax/${l.slug}/`, { changeFrequency: "monthly", priority: 0.85 });
   }
