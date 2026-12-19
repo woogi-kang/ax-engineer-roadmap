@@ -1,0 +1,26 @@
+.lab { margin: var(--sp-5) 0; padding: var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-l); background: var(--card); box-shadow: var(--shadow-card); }
+.lab h3 { margin: 0; font-size: var(--fs-h3); }
+.lab small { display: block; margin-top: var(--sp-3); color: var(--mute); font-size: 13px; }
+.ask { margin: var(--sp-3) 0 0; color: var(--ink); }
+.guards { margin: var(--sp-3) 0 0; padding: var(--sp-3) var(--sp-4); border: 1px solid var(--line2); border-radius: var(--r-m); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2) var(--sp-4); }
+.guards legend { padding: 0 6px; color: var(--sub); font-size: 14px; }
+.guards label { display: flex; gap: 8px; align-items: flex-start; font-size: 15px; color: var(--ink); }
+.guards input { margin-top: 4px; accent-color: var(--ac); }
+.result { margin-top: var(--sp-4); padding: var(--sp-3) var(--sp-4); border: 1px solid var(--ac-line); border-radius: var(--r-m); background: var(--ac-s); display: grid; gap: 4px; }
+.result strong { color: var(--ac); }
+.result[data-bad=true] { border-color: var(--err); background: var(--err-s); }
+.result[data-bad=true] strong { color: var(--err); }
+.result span { color: var(--sub); }
+.log { margin: var(--sp-3) 0 0; padding-left: 1.4em; display: grid; gap: 4px; font-size: 15px; color: var(--sub); }
+.log li[data-bad=true] { color: var(--err); }
+.log code { margin-right: 6px; }
+.sql { margin: var(--sp-3) 0 0; padding: var(--sp-3); border-radius: var(--r-m); background: var(--code); font-size: 14px; overflow-x: auto; white-space: pre; }
+.handoff { margin: var(--sp-3) 0 0; display: grid; gap: 6px; }
+.handoff div { display: grid; grid-template-columns: 7em 1fr; gap: var(--sp-3); padding-top: 6px; border-top: 1px solid var(--line); }
+.handoff dt { color: var(--mute); font-size: 14px; }
+.handoff dd { margin: 0; color: var(--ink); }
+@media (max-width: 560px) {
+  .lab { padding: var(--sp-4); }
+  .guards { grid-template-columns: 1fr; }
+  .handoff div { grid-template-columns: 1fr; gap: 2px; }
+}

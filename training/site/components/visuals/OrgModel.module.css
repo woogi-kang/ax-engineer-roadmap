@@ -1,0 +1,11 @@
+.wrap { container-type: inline-size; }
+.modes { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+.modes button { cursor: pointer; display: flex; align-items: center; gap: 7px; padding: 8px 14px; font-size: 14px; font-weight: 620; color: var(--sub); background: var(--card); border: 1px solid var(--line2); border-radius: 999px; }
+.modes button:hover { border-color: var(--ac); }
+.modes button[aria-pressed=true] { color: var(--ac-ink); background: var(--ac); border-color: var(--ac); }
+@media (prefers-reduced-motion: no-preference) {
+  .modes button { transition: background-color var(--t-ui), border-color var(--t-ui), color var(--t-ui); }
+}
+@container (max-width: 510px) {
+  .modes button { padding: 7px 11px; font-size: 13px; }
+}

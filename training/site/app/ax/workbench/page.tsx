@@ -4,8 +4,14 @@ import { Code2 } from "lucide-react";
 import AxDocOpsWorkbench from "@/components/AxDocOpsWorkbench";
 import JsonLd from "@/components/JsonLd";
 import { PageHead } from "@/components/ui";
+import { lessons } from "@/lib/ax";
 import { REPO_URL, breadcrumbJsonLd, pageMeta, webAppJsonLd } from "@/lib/seo";
 import "../study.css";
+
+// 워크벤치는 캡스톤 실행 단계라 마지막 강의(증거 패키지 작성) 바로 앞에 둬요.
+const evidenceIndex = lessons.findIndex((l) => l.slug === "evidence");
+const lastLesson = lessons[evidenceIndex > 0 ? evidenceIndex - 1 : lessons.length - 1];
+const nextLesson = evidenceIndex >= 0 ? lessons[evidenceIndex] : undefined;
 
 const DESC =
   "HWPX 최신본 관리, 열람 권한(ACL), 사내 PMS/ERP, 한국 공공 Open API 4종(나라장터·국세청·법제처·기업마당) 교차 검토와 HITL 보고서 승인을 브라우저에서 체험해요.";
@@ -54,6 +60,9 @@ export default function WorkbenchPage() {
 
       <section className="ax-guide" aria-labelledby="wb-guide">
         <h2 id="wb-guide">확인해 볼 순서</h2>
+        <p>
+          화면 값과 감사 로그는 동작할 때마다 옮겨 적어요. 적은 기록은 다음 강의 <Link href="/ax/evidence/">캡스톤 증거 패키지 작성</Link>에서 P단계 기준에 맞춘 증거 문서로 묶어요.
+        </p>
         <p className="ax-note">위 인터랙티브 화면은 설치 없이 흐름을 체험할 수 있는 정적 시뮬레이션이며, 실제 파일 파싱·DB·HWPX 생성은 아래 로컬 FastAPI 서버(<code>capstone/</code>)와 스킬(<code>skills/</code>)에서 실행해요.</p>
         <ol>
           <li>
@@ -90,18 +99,27 @@ cd capstone && uvicorn app.main:app --reload --port 8000`}</code>
       </div>
 
       <nav className="pn ax-pager" aria-label="이전, 다음 학습">
-        <Link href="/ax/lab/">
+        <Link href={`/ax/${lastLesson.slug}/`}>
           <span>
-            <small>이전 실습</small>
-            <b>우리 회사에 맞는 AI 설계하기</b>
+            <small>이전 강의</small>
+            <b>{lastLesson.title}</b>
           </span>
         </Link>
-        <Link className="r" href="/ax/">
-          <span>
-            <small>전체 목록</small>
-            <b>AX 엔지니어링 허브</b>
-          </span>
-        </Link>
+        {nextLesson ? (
+          <Link className="r" href={`/ax/${nextLesson.slug}/`}>
+            <span>
+              <small>다음 강의</small>
+              <b>{nextLesson.title}</b>
+            </span>
+          </Link>
+        ) : (
+          <Link className="r" href="/ax/">
+            <span>
+              <small>전체 목록</small>
+              <b>AX 엔지니어링 허브</b>
+            </span>
+          </Link>
+        )}
       </nav>
     </div>
   );

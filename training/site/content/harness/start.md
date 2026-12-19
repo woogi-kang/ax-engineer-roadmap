@@ -10,6 +10,8 @@
 
 테스트용 빈 프로젝트를 하나 만들어요. 아래 세 환경 중 하나를 골라 프로젝트 최상단에 지침 파일을 두세요. 일반 채팅창과 프로젝트 파일을 읽는 개발 도구는 설정 방법이 달라요.
 
+> 확인일: 2026-12-18 · 아래 지침 파일 이름, 스킬 저장 경로, 호출 방법(`/return-draft`, `$`)은 이 날짜 기준이에요. 도구 버전에 따라 달라질 수 있으니 실습 전에 맨 아래 공식 문서를 다시 확인해요.
+
 - **Claude Code**에서는 `CLAUDE.md`를 만들어요. 스킬은 `.claude/skills/return-draft/SKILL.md`에 저장하고 `/return-draft`로 불러요.
 - **GPT를 쓰는 Codex CLI**에서는 `AGENTS.md`를 만들어요. 스킬은 `.agents/skills/return-draft/SKILL.md`에 저장하고 입력창에서 `$`를 눌러 `return-draft`를 골라요.
 - **Gemini를 쓰는 Google Antigravity**에서는 `GEMINI.md`를 쓸 수 있어요. 스킬은 `.agents/skills/return-draft/SKILL.md`에 저장하고 `/return-draft`로 불러요.

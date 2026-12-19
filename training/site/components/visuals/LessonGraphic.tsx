@@ -1,4 +1,5 @@
 import Role from "./Role";
+import RoleBoundary from "./RoleBoundary";
 import Analysis from "./Analysis";
 import Automation from "./Automation";
 import Models from "./Models";
@@ -8,9 +9,26 @@ import Agents from "./Agents";
 import Workflow from "./Workflow";
 import Enterprise from "./Enterprise";
 import Operations from "./Operations";
+import Orientation from "./Orientation";
+import Setup from "./Setup";
+import Adoption from "./Adoption";
+import Discovery from "./Discovery";
+import Evaluation from "./Evaluation";
+import DataContract from "./DataContract";
+import Integration from "./Integration";
+import Prompting from "./Prompting";
+import Ingestion from "./Ingestion";
+import ThreatModel from "./ThreatModel";
+import CostControl from "./CostControl";
+import Reuse from "./Reuse";
+import Evidence from "./Evidence";
+import OrgModel from "./OrgModel";
 
 const graphics = {
-  role: Role, analysis: Analysis, automation: Automation, models: Models, local: Local,
+  orientation: Orientation, setup: Setup, adoption: Adoption,
+  discovery: Discovery, evaluation: Evaluation, "data-contract": DataContract, integration: Integration,
+  prompting: Prompting, ingestion: Ingestion, "threat-model": ThreatModel, "cost-control": CostControl, reuse: Reuse, "org-model": OrgModel, evidence: Evidence,
+  role: RoleBoundary, contract: Role, analysis: Analysis, automation: Automation, models: Models, local: Local,
   knowledge: Knowledge, agents: Agents, workflow: Workflow, enterprise: Enterprise, operations: Operations,
 };
 

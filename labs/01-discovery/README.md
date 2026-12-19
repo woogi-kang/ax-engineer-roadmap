@@ -1,6 +1,6 @@
 # Lab 01 · AX Desk `v0.1` — 문제 발견, Non-AI Baseline, 실행 계약
 
-> 대응 강의: [01강 · AX 엔지니어의 역할과 문제 정의](https://axroadmap.com/ax/role/) (Tier 2 · Engineering Track)
+> 대응 강의: [문제 발견과 실행 계약](https://axroadmap.com/ax/contract/) (Tier 2 · Engineering Track)
 
 ## 목표
 
