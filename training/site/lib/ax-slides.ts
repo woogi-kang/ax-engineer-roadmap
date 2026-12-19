@@ -670,6 +670,17 @@ export const axSlides: Record<string, AxSlide[]> = {
       ],
       takeaway: "검정 셔츠 반품 A·B 중 어느 건을 취소할지는 도구를 10번 불러도 알 수 없어요. 멈추고 묻게 설계하는 게 실력이에요.",
     },
+    {
+      kind: "cards",
+      kicker: "MCP 명세 2026-07-28판",
+      title: "직접 짠 랩 서버 밖에서 알아 둘 것",
+      items: [
+        { badge: "_meta", title: "요청마다 버전 정보", desc: "initialize와 세션 헤더가 없어지고 모든 요청에 프로토콜 버전과 클라이언트 기능을 담아요. 공식 SDK가 채워요." },
+        { badge: "세 기능", title: "도구·리소스·프롬프트", desc: "도구는 모델이, 리소스는 앱이, 프롬프트는 사용자가 쓰기로 정해요." },
+        { badge: "전송", title: "stdio와 Streamable HTTP", desc: "stdio는 표준 출력에 MCP 메시지만. HTTP는 Origin 검사와 localhost 바인딩." },
+        { badge: "주석", title: "readOnlyHint는 힌트", desc: "믿을 수 없는 서버의 주석은 믿지 않아요. 허용 목록은 직접 정해요." },
+      ],
+    },
   ],
 
   workflow: [
@@ -737,6 +748,174 @@ export const axSlides: Record<string, AxSlide[]> = {
     },
   ],
 
+  "tool-calling": [
+    {
+      kind: "cover",
+      title: "도구 호출 API로 직접 짜기",
+      subtitle: "모델은 도구를 실행하지 않아요. 이 도구를 이 인자로 불러 달라는 요청만 내고, 실행과 권한 확인은 앱 코드가 해요.",
+      points: ["tool_use와 function_call이 오가는 루프", "모델이 맞는 도구를 고르게 쓰는 설명", "오류를 모델에 돌려줄지 멈출지"],
+    },
+    {
+      kind: "steps",
+      kicker: "루프 한 바퀴",
+      title: "주문 O-22 반품은 언제 수거해요?",
+      steps: [
+        { step: "01", title: "모델: 도구 요청", desc: "list_returns(order_id=O-22)를 불러 달라는 응답을 내요. Anthropic은 stop_reason이 tool_use예요." },
+        { step: "02", title: "앱: 검사하고 실행", desc: "인자 형식과 권한을 확인하고 서버에서 조회해요. 반품 C가 나와요." },
+        { step: "03", title: "앱: 결과 붙이기", desc: "tool_result(Anthropic)나 function_call_output(OpenAI)을 id로 짝지어 다음 요청에 붙여요." },
+        { step: "04", title: "모델: 다음 도구나 답", desc: "get_pickup_status(C)를 거쳐 7월 4일 오후 1시~4시라고 답해요. 모델 호출 3번이에요." },
+      ],
+    },
+    {
+      kind: "compare",
+      kicker: "공급사별 이름",
+      title: "같은 루프, 다른 필드",
+      left: {
+        title: "Anthropic Messages API",
+        tone: "accent",
+        points: ["정의: name, description, input_schema", "호출: tool_use 블록(id, input 객체)", "결과: tool_result(tool_use_id), 실패면 is_error", "병렬 끄기: disable_parallel_tool_use"],
+      },
+      right: {
+        title: "OpenAI Responses API",
+        tone: "neutral",
+        points: ["정의: type function, name, parameters", "호출: function_call(call_id, arguments 문자열)", "결과: function_call_output(call_id)", "병렬 끄기: parallel_tool_calls false"],
+      },
+    },
+    {
+      kind: "cards",
+      kicker: "도구 정의",
+      title: "모델이 맞는 도구를 고르게",
+      items: [
+        { badge: "설명", title: "길고 구체적으로", desc: "무엇을, 언제 쓰고 언제 쓰지 않는지, 인자 뜻과 한계. Anthropic은 도구 성능의 가장 중요한 요소라고 적어요." },
+        { badge: "개수", title: "20개 미만", desc: "OpenAI가 권하는 기준이에요. 도구 정의도 매 요청에 입력 토큰으로 과금돼요." },
+        { badge: "인자", title: "코드가 아는 값은 빼기", desc: "고객 번호는 모델 인자가 아니라 앱이 인증 정보에서 넣어요." },
+        { badge: "엄격", title: "strict: true", desc: "형식은 맞춰 주지만, 그 주문이 고객 것인지는 서버가 따로 확인해요." },
+      ],
+    },
+    {
+      kind: "metrics",
+      kicker: "오류 나누기",
+      title: "모델에게 돌려줄 오류, 멈출 오류",
+      stats: [
+        { value: "돌려줘요", label: "형식·없는 ID", note: "is_error와 고칠 방법을 담으면 모델이 인자를 고쳐요" },
+        { value: "재시도 횟수", label: "일시 장애", note: "앱이 정한 만큼만 다시 하고 넘으면 멈춰요" },
+        { value: "멈춰요", label: "권한·쓰기 도구", note: "다른 번호로 바꿔 보는 시도를 막고 인계해요" },
+      ],
+      takeaway: "루프 상한, 권한 검사, 인계는 프롬프트가 아니라 코드에 둬요.",
+    },
+  ],
+  "agent-frameworks": [
+    {
+      kind: "cover",
+      title: "에이전트 프레임워크: LangChain·LangGraph·LangSmith",
+      subtitle: "프레임워크는 루프와 상태 저장을 덜어 주지만 업무 규칙과 권한은 덜어 주지 않아요.",
+      points: ["세 도구가 각각 하는 일", "직접 짠 승인 흐름을 LangGraph로 옮기면", "직접 API로 남을 때"],
+    },
+    {
+      kind: "cards",
+      kicker: "세 도구",
+      title: "이름은 비슷해도 하는 일이 달라요",
+      items: [
+        { badge: "LangChain", title: "모델·도구·에이전트", desc: "create_agent와 미들웨어(승인, 요약, 호출 횟수 제한). 에이전트는 LangGraph 위에서 돌아요." },
+        { badge: "LangGraph", title: "상태가 있는 실행 틀", desc: "노드·엣지·체크포인터. interrupt로 멈추고 Command(resume)로 이어 가요. LangChain 없이도 써요." },
+        { badge: "LangSmith", title: "추적과 평가", desc: "트레이스, 데이터셋, 평가자. 어떤 프레임워크와도 쓰고 OpenTelemetry로도 받아요." },
+        { badge: "1.0", title: "PyPI 2025-10-17", desc: "create_agent가 create_react_agent를 대신하고 예전 체인은 langchain-classic으로 옮겨졌어요." },
+      ],
+    },
+    {
+      kind: "compare",
+      kicker: "LangGraph로 옮기면",
+      title: "줄어드는 것과 남는 것",
+      left: {
+        title: "LangGraph가 대신해요",
+        tone: "accent",
+        points: ["승인 대기 저장: interrupt와 체크포인터", "재시작 뒤 복구: 영속 체크포인터와 같은 thread_id", "대화 기록: 스레드별 단기 메모리"],
+      },
+      right: {
+        title: "그래도 직접 짜요",
+        tone: "warn",
+        points: ["멱등성 키 K1과 서버 쪽 중복 검사", "승인 뒤 바뀐 요청의 버전 확인", "보상 처리, 권한 검사, 담당자 화면"],
+      },
+    },
+    {
+      kind: "cards",
+      kicker: "실패 모드",
+      title: "프레임워크를 들일 때 막을 것",
+      items: [
+        { badge: "재개", title: "interrupt 앞 쓰기", desc: "재개하면 노드가 처음부터 다시 돌아 접수가 두 번 나가요." },
+        { badge: "저장", title: "InMemorySaver 운영", desc: "프로세스가 다시 시작되면 승인 대기 상태가 사라져요." },
+        { badge: "메모리", title: "모델 요약을 사실로", desc: "장기 메모리에 검증하지 않은 요약을 두면 규정보다 먼저 답에 쓰여요." },
+        { badge: "추적", title: "원문이 밖으로", desc: "트레이스에 입력이 그대로 담겨요. 보낼 곳과 남기지 않을 값을 먼저 정해요." },
+      ],
+    },
+    {
+      kind: "metrics",
+      kicker: "고르는 기준",
+      title: "필요한 기능을 먼저 적어요",
+      stats: [
+        { value: "직접 API", label: "도구 몇 개, 몇 단계", note: "코드가 짧고 보낸 내용이 다 보여요" },
+        { value: "LangGraph", label: "멈췄다 이어 가기", note: "체크포인터와 interrupt가 맞는 자리예요" },
+        { value: "LangSmith 또는 OTel", label: "추적과 평가", note: "어느 쪽이든 버전·지연·비용·결과를 남겨요" },
+      ],
+      takeaway: "고른 방식과 버전, 대신 짠 기능을 프레임워크 선택 기록에 남겨요.",
+    },
+  ],
+  "multi-agent": [
+    {
+      kind: "cover",
+      title: "멀티 에이전트: 나눌 때와 나누지 않을 때",
+      subtitle: "멀티 에이전트는 기본값이 아니라, 나눌 이유가 있을 때 비용을 알고 고르는 구조예요.",
+      points: ["단일 에이전트 먼저", "패턴 다섯 가지와 고르는 질문", "넘길 때의 계약과 권한 축소"],
+    },
+    {
+      kind: "metrics",
+      kicker: "Anthropic 리서치 시스템 (2025-06-13)",
+      title: "공개된 득과 실",
+      stats: [
+        { value: "90.2%", label: "내부 리서치 평가", note: "단일 에이전트보다 앞선 정도. 넓게 나눠 찾는 질문이에요" },
+        { value: "약 15배", label: "토큰 (일반 채팅 대비)", note: "에이전트 하나는 약 4배예요" },
+        { value: "80%", label: "성능 차이 중 토큰 양으로 설명된 몫", note: "BrowseComp 평가 기준이에요" },
+      ],
+      takeaway: "같은 맥락을 공유해야 하거나 의존이 많은 일은 맞지 않는다고 적어요. 우리 업무는 우리 평가셋으로 재요.",
+    },
+    {
+      kind: "cards",
+      kicker: "패턴",
+      title: "LangChain 문서의 다섯 가지",
+      items: [
+        { badge: "서브에이전트", title: "도구처럼 부르기", desc: "주 에이전트가 최종 답을 책임져요. 하위 작업이 서로 독립일 때." },
+        { badge: "핸드오프", title: "대화 넘기기", desc: "넘겨받은 쪽이 대화를 맡아요. 사용자가 영역별 담당과 이어서 말할 때." },
+        { badge: "스킬", title: "지시를 불러오기", desc: "에이전트를 늘리지 않고 전문 지시만 필요할 때 불러와요." },
+        { badge: "라우터", title: "분류해 보내기", desc: "도구가 많아 고르기를 틀릴 때. 먼저 도구 설명과 겹침을 정리해요." },
+      ],
+    },
+    {
+      kind: "steps",
+      kicker: "실패 모드",
+      title: "나눴을 때 막을 네 가지",
+      steps: [
+        { step: "01", title: "맥락·비용 증폭", desc: "대화 전문 대신 확인한 사실, 남은 질문, 원본 ID만 넘겨요." },
+        { step: "02", title: "실수 전파", desc: "넘길 때마다 스키마와 근거를 검사하고, 쓰기 전에 원본을 다시 조회해요." },
+        { step: "03", title: "순환", desc: "max_hops와 거친 에이전트 목록으로 막고, 넘으면 사람에게 인계해요." },
+        { step: "04", title: "권한 확대", desc: "하위 에이전트의 도구는 넘긴 쪽보다 넓히지 않아요." },
+      ],
+    },
+    {
+      kind: "compare",
+      kicker: "판단",
+      title: "반품 업무 두 가지",
+      left: {
+        title: "경쟁사 다섯 곳 정책 조사",
+        tone: "accent",
+        points: ["회사마다 따로 찾아도 돼요", "서브에이전트로 나란히 돌리고 주 에이전트가 표를 합쳐요", "근거 문장을 출처 페이지와 대조해요"],
+      },
+      right: {
+        title: "주문 O-22 수거 일정 안내",
+        tone: "neutral",
+        points: ["단계마다 같은 맥락이 필요해요", "단일 에이전트와 도구 두 개로 충분해요", "나누면 요약하느라 정보만 빠져요"],
+      },
+    },
+  ],
   enterprise: [
     {
       kind: "cover",
@@ -1477,6 +1656,17 @@ export const axSlides: Record<string, AxSlide[]> = {
         { step: "03", title: "담당자 작성", desc: "담당자가 원문을 읽고 답을 써요. 평가하지 않은 다른 모델로 몰래 바꾸지 않아요." },
         { step: "04", title: "사유 기록", desc: "요청 ID, 폴백 사유, 시각을 남겨 건당 총비용 계산에 써요." },
       ],
+    },
+    {
+      kind: "metrics",
+      kicker: "단가와 기다리는 시간",
+      title: "한도와 별개로 줄이는 방법",
+      stats: [
+        { value: "읽기 0.1배", label: "프롬프트 캐싱 (Anthropic)", note: "쓰기는 1.25배. 고정 앞부분을 앞에 두고 순서를 지켜요" },
+        { value: "50% 할인", label: "배치 API (두 공급사)", note: "24시간 안 처리. 상담원이 기다리는 요청에는 못 써요" },
+        { value: "같은 토큰", label: "스트리밍", note: "첫 글자를 빨리 보여 줄 뿐 과금은 같아요" },
+      ],
+      takeaway: "모델 나눠 쓰기는 경로마다 같은 평가셋을 통과한 뒤에만 해요.",
     },
   ],
   reuse: [

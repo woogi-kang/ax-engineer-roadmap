@@ -141,6 +141,29 @@ flowchart TD
 
 ---
 
+## 5. 단가와 기다리는 시간을 줄이는 네 가지
+
+한도는 손실을 묶어 두는 장치예요. 같은 일을 더 싸고 빠르게 하는 방법은 따로 있어요. 아래 값은 2026-12-19에 Anthropic과 OpenAI 공식 문서에서 확인했어요. 가격과 조건은 자주 바뀌니 적용 전에 다시 확인해요.
+
+| 방법 | 줄이는 것 | 공식 문서에서 확인한 내용 | 먼저 확인할 것 |
+| :--- | :--- | :--- | :--- |
+| 프롬프트 캐싱 | 반복되는 앞부분의 입력 단가와 첫 토큰까지의 시간 | Anthropic은 `cache_control`로 캐시할 지점을 정하고(최대 4개, 자동 모드도 있어요), 기본 5분이고 1시간도 고를 수 있어요. 캐시 쓰기는 기본 입력 단가의 1.25배(1시간은 2배), 읽기는 0.1배예요(일부 최신 모델은 더 낮아요). OpenAI는 지원 모델에서 자동으로 캐싱하고 쓴 양을 `usage.input_tokens_details.cached_tokens`로 알려 줘요 | 캐시가 되는 최소 길이는 모델마다 달라요. 미달이면 오류 없이 캐시만 안 돼요 |
+| 스트리밍 | 사용자가 첫 글자를 보기까지의 시간 | 두 공급사 모두 이벤트로 조금씩 보내 줘요(Anthropic `content_block_delta`, OpenAI `response.output_text.delta`). 과금되는 토큰 수는 같아요 | OpenAI 문서는 완료 이벤트 전까지 글이 확정이 아니고, 부분 출력은 검수를 어렵게 한다고 적어요 |
+| 모델 나눠 쓰기 | 쉬운 요청의 단가 | Anthropic 모델 선택 문서는 좋은 평가셋이 가장 중요한 단계라고 적고, 큰 모델로 먼저 만들어 평가한 뒤 더 싼 모델이나 낮은 추론 수준을 시험하라고 해요. OpenAI 모델 선택 문서도 품질 기준을 넘는 가장 가벼운 설정을 쓰라고 해요 | 경로마다 같은 평가셋을 통과해야 해요 |
+| 배치 처리 | 급하지 않은 대량 요청의 단가 | 두 공급사 모두 배치 API에 50% 할인을 줘요. 24시간 안에 처리하는 조건이에요. Anthropic은 대부분 1시간 안에 끝난다고 적어요 | 상담원이 기다리는 요청에는 못 써요. 야간 재평가, 문서 요약 다시 만들기에 맞아요 |
+
+### 캐시가 맞도록 순서를 고정해요
+
+Anthropic 문서는 캐시 앞부분을 도구 정의, 시스템 지시, 메시지 순서로 보고, 앞 단계가 바뀌면 그 뒤가 모두 무효가 된다고 적어요. 도구 정의를 바꾸면 전부 다시 쓰고, `tool_choice`를 바꾸면 메시지 쪽 캐시가 무효예요. [LLM 기초 문서](/roadmap/llm-foundations/)의 컨텍스트 예산 표처럼 바뀌지 않는 지시와 도구 스키마를 앞에, 검색 근거와 이번 문의를 뒤에 두고, 앞쪽에 요청 시각이나 임의 ID를 넣지 않아요.
+
+캐싱 효과는 계산으로 확인해요. 가상 예시로, 고정 앞부분 4,000토큰을 5분 안에 다시 쓰는 요청이 1,000건이면 캐시 없이 4,000,000토큰을 기본 단가로 내요. 캐시를 쓰면 첫 1건은 쓰기 1.25배, 나머지 999건은 읽기 0.1배라서 4,000 × 1.25 + 999 × 4,000 × 0.1 = 404,600토큰어치를 내요. 앞부분만 보면 약 10분의 1이에요. 요청이 5분보다 드물게 오면 매번 쓰기만 하게 되니, 실제 기록에서 `cache_read_input_tokens`(Anthropic)나 `cached_tokens`(OpenAI)가 늘었는지 봐요.
+
+### 모델 나눠 쓰기는 평가를 통과한 경로끼리만
+
+2절에서 “한도를 넘었다고 더 싼 모델로 몰래 바꾸지 않는다”고 했어요. 모델 나눠 쓰기는 그 반대가 아니에요. 처음부터 문의 유형별로 경로를 정하고, 경로마다 같은 평가셋에서 오안내 0건을 확인한 뒤 배포해요. 예를 들어 포장 안내처럼 정해진 유형은 작은 모델로, 혼합 의도가 의심되는 문의는 큰 모델로 보내는 식이에요. 경로를 고르는 분류기도 평가 대상이에요. 큰 모델로 갈 문의를 작은 모델로 보내면 그 오안내가 비용 절감분을 지워요.
+
+---
+
 ## Tier 1 · 실무 설계 트랙 (코드 설치 없이 진행)
 
 [우리 회사에 맞는 AI 설계하기](/ax/lab/)에서 하루 요청량을 늘려 가며 경로가 바뀌는 지점을 찾고, 건당 비용 표를 만들어요.
@@ -200,3 +223,10 @@ pytest 07-agents-and-mcp/tests 10-llmops-operations/tests
 - [운영: 완료 업무당 총비용과 비용 한도](/roadmap/production-operations/)
 - [에이전트 시스템: 반복·비용·시간 한도](/roadmap/agent-systems/)
 - [OpenTelemetry GenAI Semantic Conventions](https://opentelemetry.io/docs/specs/semconv/gen-ai/)
+- [Anthropic 프롬프트 캐싱](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
+- [OpenAI 프롬프트 캐싱](https://developers.openai.com/api/docs/guides/prompt-caching)
+- [Anthropic 스트리밍](https://platform.claude.com/docs/en/build-with-claude/streaming)
+- [Anthropic 배치 처리](https://platform.claude.com/docs/en/build-with-claude/batch-processing)
+- [OpenAI 배치 API](https://developers.openai.com/api/docs/guides/batch)
+- [Anthropic 모델 고르기](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model)
+- [OpenAI 모델 고르기](https://developers.openai.com/api/docs/guides/model-selection)

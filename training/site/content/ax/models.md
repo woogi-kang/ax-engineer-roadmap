@@ -82,6 +82,21 @@ flowchart TD
 | JSON 파싱·스키마 불일치 | `검토` | `invalid_json` | 스키마 설정·토큰 상한 점검 |
 | 원문에 없는 근거 인용 | `검토` | `ungrounded_evidence` | 환각 발생 기록, 프롬프트·모델 재평가 |
 
+### 공급사별로 스키마를 거는 곳
+
+“엄격 스키마로 강제한다”는 말은 공급사마다 다른 칸에 들어가요. 아래는 2026-12-19에 공식 문서에서 확인한 위치예요. 분류 결과처럼 **답 자체**를 스키마로 받는 경우와, [도구 호출 API로 직접 짜기](/ax/tool-calling/)처럼 **도구 인자**를 스키마로 받는 경우를 나눠요.
+
+| 무엇을 | OpenAI | Anthropic |
+| :--- | :--- | :--- |
+| 답을 스키마로 받기 | Responses API는 `text.format`에 `type: "json_schema"`와 `strict: true`. Chat Completions는 `response_format`에 같은 내용 | `output_config.format`에 `type: "json_schema"`와 스키마. 베타 헤더 없이 써요(예전 `output_format`은 지원 중단 예정) |
+| 도구 인자를 스키마로 받기 | 함수 정의에 `strict: true` | 도구 정의에 `strict: true` |
+| 스키마 작성 조건 | 모든 객체에 `additionalProperties: false`, 모든 필드를 `required`에 넣고 선택값은 `null`을 허용해요 | 문서 예시는 `additionalProperties: false`를 써요. 지원하는 JSON Schema 범위는 별도 문서를 확인해요 |
+| 거절과 중단 | 거절은 별도 필드(Chat Completions `refusal`, Responses는 거절 콘텐츠)로 와요 | `stop_reason`이 `end_turn`일 때만 파싱해요. 거절이나 `max_tokens`로 끝나면 스키마에 안 맞을 수 있어요 |
+
+OpenAI 문서는 JSON 모드(`json_object`)가 올바른 JSON만 보장하고 스키마 준수는 보장하지 않는다고 적어요. 가능하면 구조화 출력을 쓰라고 해요. Anthropic 문서는 같은 스키마의 첫 요청이 문법을 준비하느라 느릴 수 있고, 출력 형식을 바꾸면 프롬프트 캐시가 무효가 된다고 적어요. 어느 쪽이든 위 표의 실패 사유 기록과 원문 근거 검사는 그대로 둬요. 스키마는 형식만 지키게 할 뿐, 근거가 원문에 있는지는 보지 않아요.
+
+LangChain을 쓴다면 모델에는 `with_structured_output()`, 에이전트에는 `create_agent(response_format=...)`로 같은 일을 해요. 공급사가 기본 기능으로 지원하면 그걸 쓰고, 아니면 도구 호출로 흉내 내요. 자세한 비교는 [에이전트 프레임워크](/ax/agent-frameworks/)에서 해요.
+
 ---
 
 ## 4. Eval-Driven Development와 Release Gate
@@ -160,3 +175,4 @@ AX_PROVIDER=ollama AX_MODEL=qwen2.5:7b python3 04-llm-engineering-eval/solution/
 - [OpenAI의 평가(Evals) 설계 가이드](https://developers.openai.com/api/docs/guides/evaluation-best-practices/)
 - [Claude의 JSON 스키마 설정](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
 - [Gemini의 구조화 출력 예제](https://ai.google.dev/gemini-api/docs/structured-output)
+- [LangChain 구조화 출력](https://docs.langchain.com/oss/python/langchain/structured-output)
