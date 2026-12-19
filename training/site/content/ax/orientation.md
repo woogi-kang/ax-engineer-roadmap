@@ -10,7 +10,7 @@
 
 ## 1. 로드맵의 일곱 축은 서로 다른 질문이에요
 
-[직무 로드맵](/roadmap/)은 같은 업무를 일곱 가지 질문으로 봐요.
+[직무 로드맵 문서](https://github.com/woogi-kang/ax-engineer-roadmap/blob/main/roadmap/README.md)는 같은 업무를 일곱 가지 질문으로 봐요.
 
 | 축 | 확인하는 질문 | 범위 |
 | :--- | :--- | :--- |
@@ -107,7 +107,7 @@ P단계마다 통과 기준은 실습 프로젝트 문서에 따로 있어요. [
 
 ## 공식 문서
 
-- [직무 로드맵의 일곱 축](/roadmap/)
+- [직무 로드맵의 일곱 축](https://github.com/woogi-kang/ax-engineer-roadmap/blob/main/roadmap/README.md)
 - [AX Engineer 역량 체계](/roadmap/competency-map/)
 - [숙련도 기준](/roadmap/proficiency-levels/)
 - [P1 안전한 보조 도구](/roadmap/01-safe-assistant/)

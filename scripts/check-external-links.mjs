@@ -94,9 +94,24 @@ function referencesPendingLocalWorkflow(result) {
     return false;
   }
 }
+// 아직 운영 사이트에 배포되지 않은 새 AX 강의 주소(이 브랜치에 강의 파일이 있음)
+function referencesPendingAxLesson(result) {
+  try {
+    const { hostname, pathname } = new URL(result.url);
+    if (hostname !== "axroadmap.com") return false;
+    const match = pathname.match(/^\/ax\/([a-z0-9-]+)\/?$/);
+    return Boolean(
+      match && fs.existsSync(path.join(root, "training", "site", "content", "ax", `${match[1]}.md`)),
+    );
+  } catch {
+    return false;
+  }
+}
 const allowPendingLocalWorkflow =
   process.env.GITHUB_ACTIONS !== "true" || process.env.GITHUB_EVENT_NAME === "pull_request";
-const pending = allowPendingLocalWorkflow ? broken.filter(referencesPendingLocalWorkflow) : [];
+const pending = allowPendingLocalWorkflow
+  ? broken.filter((result) => referencesPendingLocalWorkflow(result) || referencesPendingAxLesson(result))
+  : [];
 const fatalBroken = broken.filter((result) => !pending.includes(result));
 const blocked = results.filter(
   (result) =>
@@ -112,7 +127,7 @@ for (const result of fatalBroken) {
   for (const file of references.get(result.url) ?? []) console.error(`  - ${file}`);
 }
 for (const result of pending) {
-  console.warn(`PENDING ${result.status} ${result.url} (로컬 workflow가 아직 기본 브랜치에 없음)`);
+  console.warn(`PENDING ${result.status} ${result.url} (이 브랜치에만 있는 workflow나 강의라 아직 운영 주소에 없음)`);
 }
 for (const result of blocked) {
   console.warn(
