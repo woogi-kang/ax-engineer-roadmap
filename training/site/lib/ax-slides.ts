@@ -1084,7 +1084,7 @@ export const axSlides: Record<string, AxSlide[]> = {
       title: "같은 12월 1일인데 합계가 달라져요",
       stats: [
         { value: "46,000원", label: "원본 그대로", note: "결제 4건 · 취소 1건 · 중복 1행 제외" },
-        { value: "26,000원", label: "A104가 빠지거나 날짜가 틀림", note: "지금 report.py는 한 줄 누락을 알아채지 못해요" },
+        { value: "26,000원", label: "A104 한 줄이 빠짐", note: "지금 report.py는 한 줄 누락을 알아채지 못해요" },
         { value: "32,000원", label: "A105가 -7000", note: "report.py는 금액 검사로 멈춰요" },
       ],
       takeaway: "오류 없이 나온 숫자가 맞는 숫자는 아니에요. 계약에 적은 규칙만 코드가 지켜요.",
