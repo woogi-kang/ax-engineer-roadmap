@@ -44,7 +44,7 @@ flowchart TD
 | 결과 돌려주기 | 모델 응답을 그대로 붙인 뒤, 다음 `user` 메시지에 `tool_result`(`tool_use_id`, `content`), 실패면 `is_error: true` | 모델이 낸 `function_call` 항목을 다음 입력에 다시 넣고 그 뒤에 `function_call_output`(`call_id`, `output`) |
 | 도구 쓰기 강제 | `tool_choice`: `auto`, `any`, `tool`(이름 지정), `none` | `tool_choice`: `auto`, `required`, 이름 지정, `none` |
 | 병렬 호출 끄기 | `tool_choice` 안에 `disable_parallel_tool_use: true` | `parallel_tool_calls: false` |
-| 인자를 스키마에 맞추기 | 도구 정의에 `strict: true` | 도구 정의에 `strict: true`. 모든 객체에 `additionalProperties: false`, 모든 필드를 `required`에 넣고 선택값은 `null`을 허용해요 |
+| 인자를 스키마에 맞추기 | 도구 정의에 `strict: true` | 도구 정의에 `strict: true`(Responses는 가능하면 기본으로 엄격 모드를 적용해요). 모든 객체에 `additionalProperties: false`, 모든 필드를 `required`에 넣고 선택값은 `null`을 허용해요 |
 
 두 가지를 더 기억해요.
 
@@ -199,6 +199,8 @@ def execute(name: str, args: dict, *, customer_id: str):
         if resp["error"]["code"] == -32003:
             raise PermissionError("forbidden")
         return False, {"error": resp["error"]["message"]}
+    if resp["result"].get("isError"):
+        return False, resp["result"]
     return True, resp["result"]["structuredContent"]
 ```
 

@@ -88,9 +88,9 @@ flowchart TD
 
 | 무엇을 | OpenAI | Anthropic |
 | :--- | :--- | :--- |
-| 답을 스키마로 받기 | Responses API는 `text.format`에 `type: "json_schema"`와 `strict: true`. Chat Completions는 `response_format`에 같은 내용 | `output_config.format`에 `type: "json_schema"`와 스키마. 베타 헤더 없이 써요(예전 `output_format`은 지원 중단 예정) |
+| 답을 스키마로 받기 | Responses API는 `text.format`에 `type: "json_schema"`와 `strict: true`. Chat Completions는 `response_format`에 같은 내용 | `output_config.format`에 `type: "json_schema"`와 스키마. 베타 헤더 없이 써요(예전 `output_format`은 지원이 중단됐고, 쓰려면 베타 헤더가 필요하며 없으면 400 오류) |
 | 도구 인자를 스키마로 받기 | 함수 정의에 `strict: true` | 도구 정의에 `strict: true` |
-| 스키마 작성 조건 | 모든 객체에 `additionalProperties: false`, 모든 필드를 `required`에 넣고 선택값은 `null`을 허용해요 | 문서 예시는 `additionalProperties: false`를 써요. 지원하는 JSON Schema 범위는 별도 문서를 확인해요 |
+| 스키마 작성 조건 | 모든 객체에 `additionalProperties: false`, 모든 필드를 `required`에 넣고 선택값은 `null`을 허용해요 | 모든 객체에 `additionalProperties: false`가 필수예요(아니면 400 오류). 선택 필드는 `required`에서 빼면 되고, 한 요청의 엄격 도구와 JSON 출력을 합쳐 선택 필드는 24개까지예요 |
 | 거절과 중단 | 거절은 별도 필드(Chat Completions `refusal`, Responses는 거절 콘텐츠)로 와요 | `stop_reason`이 `end_turn`일 때만 파싱해요. 거절이나 `max_tokens`로 끝나면 스키마에 안 맞을 수 있어요 |
 
 OpenAI 문서는 JSON 모드(`json_object`)가 올바른 JSON만 보장하고 스키마 준수는 보장하지 않는다고 적어요. 가능하면 구조화 출력을 쓰라고 해요. Anthropic 문서는 같은 스키마의 첫 요청이 문법을 준비하느라 느릴 수 있고, 출력 형식을 바꾸면 프롬프트 캐시가 무효가 된다고 적어요. 어느 쪽이든 위 표의 실패 사유 기록과 원문 근거 검사는 그대로 둬요. 스키마는 형식만 지키게 할 뿐, 근거가 원문에 있는지는 보지 않아요.

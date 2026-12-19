@@ -787,7 +787,7 @@ export const axSlides: Record<string, AxSlide[]> = {
       title: "모델이 맞는 도구를 고르게",
       items: [
         { badge: "설명", title: "길고 구체적으로", desc: "무엇을, 언제 쓰고 언제 쓰지 않는지, 인자 뜻과 한계. Anthropic은 도구 성능의 가장 중요한 요소라고 적어요." },
-        { badge: "개수", title: "20개 미만", desc: "OpenAI가 권하는 기준이에요. 도구 정의도 매 요청에 입력 토큰으로 과금돼요." },
+        { badge: "개수", title: "20개 미만", desc: "OpenAI가 권하는 기준이에요. 엄격한 한도는 아니에요. 도구 정의도 매 요청에 입력 토큰으로 과금돼요." },
         { badge: "인자", title: "코드가 아는 값은 빼기", desc: "고객 번호는 모델 인자가 아니라 앱이 인증 정보에서 넣어요." },
         { badge: "엄격", title: "strict: true", desc: "형식은 맞춰 주지만, 그 주문이 고객 것인지는 서버가 따로 확인해요." },
       ],
@@ -874,7 +874,7 @@ export const axSlides: Record<string, AxSlide[]> = {
       stats: [
         { value: "90.2%", label: "내부 리서치 평가", note: "단일 에이전트보다 앞선 정도. 넓게 나눠 찾는 질문이에요" },
         { value: "약 15배", label: "토큰 (일반 채팅 대비)", note: "에이전트 하나는 약 4배예요" },
-        { value: "80%", label: "성능 차이 중 토큰 양으로 설명된 몫", note: "BrowseComp 평가 기준이에요" },
+        { value: "80%", label: "성능 편차 중 토큰 사용량으로 설명된 몫", note: "BrowseComp 평가 기준. 세 요인을 합치면 95%예요" },
       ],
       takeaway: "같은 맥락을 공유해야 하거나 의존이 많은 일은 맞지 않는다고 적어요. 우리 업무는 우리 평가셋으로 재요.",
     },
