@@ -3,7 +3,7 @@
 import { useState } from "react";
 import styles from "./GraphRag.module.css";
 
-// TR-·RET- 문장은 labs/06-enterprise-rag/data/company_policies.json에서 가져왔어요.
+// TR-·RET- 문장은 labs/06-enterprise-rag/data/company_policies.json의 문장을 줄여 옮겼어요.
 // SYS-01~03은 이 도해를 위해 만든 가상 문서예요.
 const docs: { id: string; text: string }[] = [
   { id: "TR-02", text: "국내 출장 식비는 하루 3만 원까지 지급합니다." },
@@ -184,12 +184,12 @@ export default function GraphRag() {
         <p>
           {note || (missing.length === 0
             ? mode === "local" && qi === 0 ? "답은 나오지만 식비와 철도 문서까지 같이 들어와서, 벡터 검색보다 근거가 길어요." : "이 질문에는 이 방식으로 근거를 다 모을 수 있어요."
-            : mode === "global" ? "커뮤니티 요약은 줄인 글이라 금액이나 연락처 같은 세부 값이 빠질 수 있어요." : "질문과 단어가 겹치지 않는 문서는 관계로 이어져 있어도 가져오지 못했어요.")}
+            : mode === "global" ? "커뮤니티 요약은 줄인 글이라 금액이나 연락처 같은 세부 값이 빠질 수 있어요." : "질문과 겹치는 단어가 없는 문서는 관계로 이어져 있어도 가져오지 못했어요. 실제 임베딩에서도 질문과 뜻이 먼 문서는 같은 이유로 빠져요.")}
         </p>
       </div>
 
       <small className={styles.foot}>
-        벡터 검색 대신 질문 핵심어({q.keys.join(" · ")})가 문서에 몇 개 들어 있는지 세는 단순 계산을 써요. 그래프와 커뮤니티 요약은 LLM이 뽑았다고 가정하고 손으로 적은 예시예요. TR-·RET- 문장은 labs/06-enterprise-rag의 규정 데이터에서, SYS-01~03은 이 도해를 위해 만든 가상 문서예요.
+        벡터 검색 대신 질문 핵심어({q.keys.join(" · ")})가 문서에 몇 개 들어 있는지 세는 단순 계산을 써요. 그래프와 커뮤니티 요약은 LLM이 뽑았다고 가정하고 손으로 적은 예시예요. TR-·RET- 문장은 labs/06-enterprise-rag의 규정 데이터를 줄여 옮겼고, SYS-01~03은 이 도해를 위해 만든 가상 문서예요.
       </small>
     </div>
   );

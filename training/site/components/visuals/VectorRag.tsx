@@ -71,7 +71,9 @@ export default function VectorRag() {
   if (kept.length === 0) {
     message = `${k}건을 요청했는데 한 건도 남지 않았어요. 가까운 후보가 모두 ${roles.find((r) => r.id === role)?.label} 역할이 볼 수 없거나 기간 밖 문서였어요.`;
   } else if (kept.length < k) {
-    message = `${k}건을 요청했는데 ${kept.length}건만 남았어요. 근사 인덱스가 가까운 후보를 먼저 고르고, 필터는 그 뒤에 적용됐어요.`;
+    message = mode === "post"
+      ? `${k}건을 요청했는데 ${kept.length}건만 남았어요. 근사 인덱스가 가까운 후보를 먼저 고르고, 필터는 그 뒤에 적용됐어요.`
+      : `이 역할이 볼 수 있고 기간 안에 있는 문서가 ${kept.length}건뿐이라 ${k}건을 채우지 못했어요.`;
   } else if (near.length < kept.length) {
     message = `${k}건을 채웠지만 ${kept.length - near.length}건은 거리 ${FAR}보다 멀어요. 건수를 채우려고 관련 없는 문서까지 끌어왔어요. 거리 기준으로 한 번 더 걸러요.`;
   } else {
@@ -167,7 +169,7 @@ export default function VectorRag() {
       </div>
 
       <small className={styles.foot}>
-        점 위치는 설명을 위해 손으로 정한 가상의 2차원 좌표이고, 거리는 두 점 사이의 직선 거리예요. 실제 임베딩은 수백~수천 차원이고 거리도 코사인 거리 같은 다른 계산을 써요. 거리 {FAR}은 이 그림에서만 쓰는 가상 기준이에요. 문서 번호, 열람자, 시행 기간은 labs/06-enterprise-rag의 규정 데이터에서 가져왔어요.
+        "고른 뒤 거르기"는 후보 수를 k로 줄여 보여 줘요. 실제 pgvector HNSW는 후보를 hnsw.ef_search개(기본 40) 모은 뒤 걸러요. 점 위치는 설명을 위해 손으로 정한 가상의 2차원 좌표이고, 거리는 두 점 사이의 직선 거리예요. 실제 임베딩은 수백~수천 차원이고 거리도 코사인 거리 같은 다른 계산을 써요. 거리 {FAR}은 이 그림에서만 쓰는 가상 기준이에요. 문서 번호, 열람자, 시행 기간은 labs/06-enterprise-rag의 규정 데이터에서 가져왔어요.
       </small>
     </div>
   );
