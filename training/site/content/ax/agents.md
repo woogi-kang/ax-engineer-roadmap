@@ -47,7 +47,7 @@ flowchart TD
 
 ## 3. 프로덕션 스펙: MCP JSON-RPC 2.0과 Tool Guard 계약
 
-**MCP(Model Context Protocol)**는 호스트(상담 앱), 클라이언트(`tools/list`, `tools/call` 요청), 서버(권한 검증과 실행) 사이의 표준 통신 규약이에요. 상담 앱과 사내 관리 앱이 같은 반품 MCP 서버를 재사용할 수 있어요. 요청은 아래처럼 JSON-RPC 2.0(JSON으로 함수 호출을 주고받는 형식)으로 보내요.
+공급사 API에서 도구 호출이 어떻게 오가는지는 [도구 호출 API로 직접 짜기](/ax/tool-calling/)에서 먼저 봤어요. **MCP(Model Context Protocol)**는 호스트(상담 앱), 클라이언트(`tools/list`, `tools/call` 요청), 서버(권한 검증과 실행) 사이의 표준 통신 규약이에요. 상담 앱과 사내 관리 앱이 같은 반품 MCP 서버를 재사용할 수 있어요. 요청은 아래처럼 JSON-RPC 2.0(JSON으로 함수 호출을 주고받는 형식)으로 보내요.
 
 ```json
 // 클라이언트 → MCP 서버 (JSON-RPC 2.0 tools/call)
@@ -69,6 +69,46 @@ flowchart TD
 > **확인한 사실 (`verified_facts`)**: 주문 `O-17`에 검정 셔츠 반품 `A`와 `B`가 모두 수거 대기 중이에요. 아직 취소한 건은 없어요.
 >
 > **남은 질문 (`open_questions`)**: 고객에게 반품 `A`와 `B` 중 어느 접수를 취소할지 확인해 주세요.
+
+### MCP 명세에서 더 알아 둘 것 (2026-07-28판 기준)
+
+위 요청과 `labs/07-agents-and-mcp`의 서버는 안쪽 동작을 보이려고 JSON-RPC를 손으로 짰어요. 실제로 MCP 서버를 만들거나 붙일 때는 아래를 확인해요. 모두 2026-12-19에 modelcontextprotocol.io의 명세에서 확인한 내용이에요.
+
+**버전과 `_meta`** · 현재 명세는 `2026-07-28`판이고 직전은 `2025-11-25`판이에요. 이번 판은 연결을 시작할 때 주고받던 `initialize` 절차와 세션 헤더(`Mcp-Session-Id`)를 없앴어요. 대신 모든 요청이 `params._meta`에 프로토콜 버전과 클라이언트 기능을 담아야 해요. 명세 예시도 위 요청처럼 짧게 쓰려고 `_meta`를 뺐다고 밝혀요. 직접 짠 랩 서버는 `_meta`를 읽지 않지만, 공식 SDK로 만든 클라이언트와 서버는 이 값을 알아서 채우고 확인해요.
+
+**서버가 내주는 세 가지** · 명세는 서버 기능을 누가 쓰기로 정하는지에 따라 나눠요.
+
+| 종류 | 누가 쓰기로 정하나 | 메서드 | 반품 서버 예 |
+| :--- | :--- | :--- | :--- |
+| 도구(tools) | 모델 | `tools/list`, `tools/call` | `list_returns`, `get_pickup_status` |
+| 리소스(resources) | 앱 | `resources/list`, `resources/read` | 반품 규정 문서 원문 |
+| 프롬프트(prompts) | 사용자(예: 슬래시 명령) | `prompts/list`, `prompts/get` | “반품 문의 답변 초안” 서식 |
+
+규정 원문처럼 모델이 고를 필요 없이 앱이 넣어 주면 되는 내용은 도구보다 리소스로 두는 편이 맞아요. 도구 목록이 줄어 모델이 고를 것도 줄어요.
+
+**연결 방식 두 가지** · 표준 전송은 stdio와 Streamable HTTP예요. stdio는 클라이언트가 서버를 하위 프로세스로 띄우고 표준 입출력으로 메시지를 주고받아요. 명세는 서버가 표준 출력에 MCP 메시지가 아닌 것을 쓰면 안 된다고 적어서, 디버깅용 `print()` 한 줄이 연결을 깨요. 로그는 표준 오류로 보내요. Streamable HTTP는 엔드포인트 하나에 요청마다 POST를 보내요. 명세는 서버가 요청을 보낸 웹 페이지의 출처를 알려 주는 `Origin` 헤더를 검사하고(악성 웹 페이지가 로컬 서버를 부르는 공격을 막아요), 로컬 서버는 `0.0.0.0` 대신 `127.0.0.1`에만 열고, 인증을 붙이라고 해요. HTTP 연결의 인가는 [시스템 통합: 인증·권한·시크릿](/ax/integration/)에서 다뤘어요.
+
+**오류 두 종류** · 명세는 알 수 없는 도구나 잘못된 요청 같은 프로토콜 오류는 JSON-RPC `error`로, API 실패나 입력 검증 실패 같은 도구 실행 오류는 결과 안의 `isError: true`로 돌려준다고 적어요. 도구 실행 오류는 모델이 스스로 고치도록 보여 주는 것이 좋다고(SHOULD) 해요. 랩 서버는 다른 고객 주문 접근을 `-32003` JSON-RPC 오류로 돌려줘요. 랩 컨트롤러는 `-32003`뿐 아니라 없는 ID(`-32004`)나 인자 오류(`-32602`)까지 모든 서버 오류에서 인계로 멈춰요. 모델이 다른 주문 번호로 다시 시도하지 못하게 한 보수적인 선택이에요. [도구 호출 API로 직접 짜기](/ax/tool-calling/)의 표처럼 없는 ID는 모델에게 돌려주고 권한 오류만 멈추려면 오류 코드별로 나눠야 해요. 명세 기준으로는 없는 ID나 잘못된 인자 같은 입력 검증·업무 규칙 오류도 `isError: true` 결과로 돌려주는 도구 실행 오류예요. 또 명세는 `-32000`~`-32019` 범위를 예전 코드로 보고 새 구현에서는 쓰지 말라고(SHOULD NOT) 적어요. 랩의 `-32003`, `-32004`는 오류를 눈에 보이게 하려는 수업용 선택이니, 새 서버를 만들 때는 명세를 따라요.
+
+**도구 주석은 믿지 않아요** · 도구 정의에는 `readOnlyHint`, `destructiveHint` 같은 주석(annotations)을 붙일 수 있어요. 명세는 믿을 수 있는 서버가 아니면 클라이언트가 주석을 믿지 말아야 한다(MUST)고 적어요. 서버가 “읽기 전용”이라고 붙였다고 허용 목록에 넣지 않아요. `ToolGuard`의 허용 목록은 우리가 직접 정해요.
+
+**공식 SDK로 짜면** · Python SDK 2판은 아래처럼 써요(1판의 `FastMCP`는 `MCPServer`로 이름이 바뀌었어요). 이 강의에서 실제로 실행해 보지는 않았어요.
+
+```python
+from mcp.server import MCPServer
+
+mcp = MCPServer("returns")
+
+@mcp.tool()
+def get_policy_summary(topic: str) -> str:
+    """반품 규정 요약을 주제(return_window, packaging, shipping_fee)로 돌려줘요. 읽기 전용이에요."""
+    ...
+
+if __name__ == "__main__":
+    mcp.run(transport="stdio")
+```
+
+MCP는 2025-12-09에 Linux Foundation 산하 Agentic AI Foundation으로 옮겨졌어요. 명세 변경은 지금처럼 관리자와 명세 개선 제안(SEP, Specification Enhancement Proposal) 절차로 정해요.
 
 ---
 
@@ -133,3 +173,8 @@ python3 07-agents-and-mcp/solution/run_agent_demo.py
 - [Anthropic의 워크플로우와 에이전트 선택 기준](https://www.anthropic.com/research/building-effective-agents)
 - [OpenAI의 함수 호출과 결과 전달](https://developers.openai.com/api/docs/guides/function-calling)
 - [MCP의 호스트·클라이언트·서버 구조](https://modelcontextprotocol.io/docs/learn/architecture)
+- [MCP 명세 2026-07-28판 변경 사항](https://modelcontextprotocol.io/specification/2026-07-28/changelog)
+- [MCP 서버 기능: 도구·리소스·프롬프트](https://modelcontextprotocol.io/specification/2026-07-28/server/index)
+- [MCP 도구와 오류 처리](https://modelcontextprotocol.io/specification/2026-07-28/server/tools)
+- [MCP 전송 방식](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports)
+- [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk)

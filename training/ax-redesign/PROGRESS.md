@@ -46,6 +46,12 @@
   - 사내 지식 강의가 이미 키워드·벡터·하이브리드 비교를, 문서 수집 강의가 청킹을 다뤄서 겹치지 않게 벡터 DB 운영(근사 인덱스와 필터 순서, 저장소 고르기)과 그래프 RAG(관계·전체 요약, 색인 비용, 권한)로 나눔
   - 수치는 GraphRAG 논문·Microsoft Research 글·pgvector 등 공식 문서에서 확인한 것만 쓰고, 도구 사용 순위와 GraphRAG 문서 단위 권한 기능은 "확인 필요"로 표시함
   - 파트 2 산출물에 "검색 방식 선택 기록"을 더함
+- [x] 11. 에이전트 개발 실무 강의 추가와 보강 (브랜치 `feat/ax-agent-dev`)
+  - 겹침 확인: 툴 콜링 API 루프·LangChain·LangGraph·LangSmith·멀티 에이전트는 빈 곳, 구조화 출력(models)·MCP(agents, integration)·사람 승인(workflow)·비용(cost-control)은 이미 있음
+  - 새 강의 셋을 파트 3에 둠: `/ax/tool-calling/`(integration 뒤, agents 앞, 도해 ToolCalling), `/ax/agent-frameworks/`(workflow 뒤, 도해 AgentFrameworks), `/ax/multi-agent/`(파트 3 끝, 도해 MultiAgent). 과정은 30강
+  - 보강: agents에 MCP 2026-07-28판(`_meta`, 세 기능, 전송, 오류 두 종류, 주석, Python SDK), models에 공급사별 구조화 출력 위치, cost-control에 프롬프트 캐싱·스트리밍·모델 나눠 쓰기·배치, workflow에서 LangGraph 비교로 연결
+  - 근거는 Anthropic·OpenAI·LangChain·MCP 공식 문서와 PyPI(확인일 2026-12-19). 문서에 모델 이름은 적지 않고 `MODEL` 자리로 둠. 코드 예시는 실행하지 않았다고 본문에 밝힘
+  - 파트 3 산출물에 도구 정의서와 프레임워크 선택 기록을 더함
 
 ## 메모
 

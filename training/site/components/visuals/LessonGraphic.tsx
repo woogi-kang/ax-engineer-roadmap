@@ -25,11 +25,15 @@ import CostControl from "./CostControl";
 import Reuse from "./Reuse";
 import Evidence from "./Evidence";
 import OrgModel from "./OrgModel";
+import ToolCalling from "./ToolCalling";
+import AgentFrameworks from "./AgentFrameworks";
+import MultiAgent from "./MultiAgent";
 
 const graphics = {
   orientation: Orientation, setup: Setup, adoption: Adoption,
   discovery: Discovery, evaluation: Evaluation, "data-contract": DataContract, integration: Integration,
   prompting: Prompting, ingestion: Ingestion, "vector-rag": VectorRag, "graph-rag": GraphRag, "threat-model": ThreatModel, "cost-control": CostControl, reuse: Reuse, "org-model": OrgModel, evidence: Evidence,
+  "tool-calling": ToolCalling, "agent-frameworks": AgentFrameworks, "multi-agent": MultiAgent,
   role: RoleBoundary, contract: Role, analysis: Analysis, automation: Automation, models: Models, local: Local,
   knowledge: Knowledge, agents: Agents, workflow: Workflow, enterprise: Enterprise, operations: Operations,
 };
