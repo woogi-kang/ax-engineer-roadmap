@@ -29,6 +29,8 @@ const AX_SEO: Record<string, { title: string; keywords: string[] }> = {
   integration: { title: "AI 시스템 통합: 인증·권한·시크릿", keywords: ["시스템 통합", "서비스 계정", "MCP 인증", "권한 회수", "AX 엔지니어링"] },
   prompting: { title: "LLM 프롬프트·컨텍스트 설계 기초", keywords: ["프롬프트 설계", "컨텍스트 엔지니어링", "프롬프트 인젝션", "AX 엔지니어링"] },
   ingestion: { title: "사내 문서 수집·파싱과 RAG 인덱스 갱신", keywords: ["문서 파싱", "청킹", "HWPX", "RAG 인덱스", "AX 엔지니어링"] },
+  "vector-rag": { title: "벡터 RAG와 벡터 DB 고르기: 근사 검색과 필터", keywords: ["벡터 DB", "벡터 검색", "pgvector", "HNSW", "RAG", "AX 엔지니어링"] },
+  "graph-rag": { title: "그래프 RAG: 지식 그래프 검색이 필요할 때", keywords: ["GraphRAG", "그래프 RAG", "지식 그래프", "Neo4j", "RAG", "AX 엔지니어링"] },
   "threat-model": { title: "AI 시스템 위협 모델과 권한 매트릭스", keywords: ["위협 모델링", "권한 매트릭스", "프롬프트 인젝션 방어", "AX 엔지니어링"] },
   "cost-control": { title: "LLM 비용 한도와 사용량 통제", keywords: ["LLM 비용 관리", "사용량 제한", "폴백", "AX 엔지니어링"] },
   reuse: { title: "AI 업무 시스템을 두 번째 업무로 재사용하기", keywords: ["재사용", "공통 기능", "버전 호환성", "AX 엔지니어링"] },
