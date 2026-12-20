@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>영단어 퀴즈</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h1>영단어 퀴즈</h1>
+    <p id="status">준비 중</p>
+    <section id="card" class="card"></section>
+    <form id="answer-form">
+      <label for="answer">영어 단어</label>
+      <input id="answer" name="answer" required />
+      <button>확인</button>
+    </form>
+    <p id="result"></p>
+    <button id="next">다음 카드</button>
+    <script src="words.js"></script>
+    <script src="main.js"></script>
+  </body>
+</html>
