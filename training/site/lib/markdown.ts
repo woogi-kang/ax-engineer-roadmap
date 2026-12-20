@@ -40,6 +40,13 @@ export function mapRepoLink(fromDir: string, href: string): string {
   if ((m = rel.match(/^(\d{2,}-[a-z0-9-]+)(\/README\.md)?$/))) return `/chapters/${m[1]}/${h}`;
   if ((m = rel.match(/^extras\/([a-z0-9-]+)(\/README\.md)?$/))) return `/extras/${m[1]}/${h}`;
   if (/^extras(\/README\.md)?$/.test(rel)) return `/tips/${h}`;
+  if ((m = rel.match(/^projects\/([a-z0-9-]+)(\/README\.md)?$/))) return `/lectures/projects/${m[1]}/${h}`;
+  if (/^projects(\/README\.md)?$/.test(rel)) return `/lectures/projects/${h}`;
+  // 미니 프로젝트의 시작 파일과 예시 답안은 빌드 전에 public/projects로 복사해요(scripts/copy-assets.mjs)
+  if (/^projects\/[a-z0-9-]+\/(starter|solution)(\/[^/]+)?$/.test(rel)) {
+    const stat = fs.statSync(path.join(ROOT, rel), { throwIfNoEntry: false });
+    if (stat?.isFile()) return `/${encodeURI(rel)}${h}`;
+  }
   if ((m = rel.match(/^updates\/([^/]+)(\/README\.md)?$/))) return `/updates/${m[1]}/${h}`;
   if (/^updates(\/README\.md)?$/.test(rel)) return `/updates/${h}`;
   if ((m = rel.match(/^updates\/([^/]+)\/img\/(.+)$/))) return `/updates/${m[1]}/img/${m[2]}`;

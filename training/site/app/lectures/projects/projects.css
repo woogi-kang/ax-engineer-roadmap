@@ -1,0 +1,39 @@
+/* 미니 프로젝트 목록과 상세 화면. 색과 간격은 tokens.css의 값만 써요. */
+.proj-list { margin-top: var(--sp-6); }
+.proj-list .no img { display: block; }
+.proj-soon { margin-top: var(--sp-4); color: var(--sub); font-size: var(--fs-ui); }
+
+.proj-meta { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin: var(--sp-6) 0 0; }
+.proj-meta > div { border: 1px solid var(--line); border-radius: var(--r-m); background: var(--card); padding: var(--sp-2) var(--sp-4); }
+.proj-meta dt { font-size: var(--fs-xs); color: var(--sub); }
+.proj-meta dd { margin: 2px 0 0; font-weight: var(--fw-semibold); }
+
+.proj-files { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-4); }
+
+.proj-steps { list-style: none; padding: 0; margin: var(--sp-4) 0 0; display: grid; gap: var(--sp-4); max-width: var(--w-text); }
+.proj-steps > li { border: 1px solid var(--line); border-radius: var(--r-l); background: var(--card); box-shadow: var(--shadow-xs); padding: var(--sp-4) var(--sp-5); scroll-margin-top: 80px; }
+.proj-steps h3 { display: flex; align-items: center; gap: var(--sp-3); margin: 0 0 var(--sp-2); font-size: var(--fs-h3, 1.15rem); }
+.proj-steps h3 .n { display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: var(--r-full); background: var(--ac-s); color: var(--ac); font-size: var(--fs-ui); font-weight: var(--fw-semibold); }
+.proj-steps .prose { max-width: none; }
+.proj-steps details, .proj-answer { border: 1px solid var(--line); border-radius: var(--r-m); background: var(--surface-subtle); margin: var(--sp-3) 0; }
+.proj-steps summary, .proj-answer > summary { cursor: pointer; padding: var(--sp-2) var(--sp-3); font-size: var(--fs-ui); font-weight: var(--fw-semibold); color: var(--sub); }
+.proj-steps details > :not(summary) { padding: 0 var(--sp-3); }
+.proj-steps details[open] { padding-bottom: var(--sp-2); }
+
+.proj-check { max-width: var(--w-text); margin-top: var(--sp-4); }
+.proj-check ul { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--sp-2); }
+.proj-check label { display: flex; gap: var(--sp-3); align-items: flex-start; cursor: pointer; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--card); padding: var(--sp-3) var(--sp-4); line-height: var(--lh-body); }
+.proj-check input { margin-top: 0.3em; width: 18px; height: 18px; flex: none; accent-color: var(--ac); }
+.proj-check label:has(input:checked) span { color: var(--sub); text-decoration: line-through; }
+.proj-check-n { color: var(--sub); font-size: var(--fs-ui); margin-top: var(--sp-3); }
+
+.proj-answer { max-width: var(--w-text); margin-top: var(--sp-4); background: var(--card); }
+.proj-answer > summary { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); align-items: baseline; padding: var(--sp-3) var(--sp-4); color: var(--ac); }
+.proj-answer > summary span { color: var(--sub); font-weight: normal; }
+.proj-answer > .prose, .proj-answer > .proj-files { padding: 0 var(--sp-4); }
+.proj-answer[open] { padding-bottom: var(--sp-4); }
+
+.proj-review { list-style: none; padding: 0; margin: var(--sp-4) 0 0; display: flex; flex-wrap: wrap; gap: var(--sp-2); max-width: var(--w-text); }
+.proj-review a { display: inline-flex; gap: 6px; align-items: center; border: 1px solid var(--line); border-radius: var(--r-full); padding: 4px 12px; font-size: var(--fs-ui); color: var(--ink, inherit); text-decoration: none; background: var(--card); }
+.proj-review a:hover { border-color: var(--ac-line); color: var(--ac); }
+.proj-review .n { color: var(--sub); font-variant-numeric: tabular-nums; }

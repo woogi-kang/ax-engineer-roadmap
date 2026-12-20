@@ -6,6 +6,7 @@ next-env.d.ts
 # 빌드할 때 레포에서 복사해 오는 파일
 public/decks/
 public/updates/
+public/projects/
 public/design/
 public/img/
 public/engines/

@@ -29,7 +29,7 @@ const body = (p: string) =>
     .slice(0, 2500);
 
 export function searchItems(): SearchItem[] {
-  const { chapters, extras, updates } = load();
+  const { chapters, extras, projects: miniProjects, updates } = load();
   const r = roadmap();
   return [
     { t: "사례·자료", s: "실습과 업무 사례", h: "/cases/", k: "프로젝트 양식 템플릿" },
@@ -49,6 +49,8 @@ export function searchItems(): SearchItem[] {
     ...r.topics.map((t) => ({ t: t.t, s: `로드맵 ${t.stage}단계 · ${stageShort(r.stages[t.stage - 1].title)}`, h: `/roadmap/${t.slug}/`, k: `${t.q ?? ""} ${body(t.path)}` })),
     ...chapters.map((c) => ({ t: `${c.seq}. ${c.title}`, s: `강의 · ${c.stageTitle}`, h: `/chapters/${c.dir}/`, k: plain(`${c.label} ${c.deckTitle} ${c.keyword ?? ""} ${c.goal} ${c.commands ?? ""}`) })),
     ...extras.map((e) => ({ t: e.title, s: "번외 강의", h: `/extras/${e.dir}/`, k: plain(e.summary) })),
+    { t: "미니 프로젝트", s: "개발 기초", h: "/lectures/projects/", k: "복습 과제 실습 프로젝트" },
+    ...miniProjects.map((p) => ({ t: p.title, s: `미니 프로젝트 · ${p.stageTitle}`, h: `/lectures/projects/${p.dir}/`, k: plain(`${p.goal} 복습 과제`) })),
     ...r.cases.map((c) => ({ t: c.t, s: `${LIB_NAME.cases} · ${c.area}`, h: `/library/cases/${c.id}/`, k: `${c.industry} ${c.scope} ${body(c.path)}` })),
     ...r.publicCases.map((c) => ({ t: `${c.org}: ${c.w}`, s: LIB_NAME.public, h: `/library/public/${c.id}/`, k: c.ind })),
     ...r.failures.map((c) => ({ t: `${c.org}: ${c.change}`, s: LIB_NAME.failures, h: `/library/failures/${c.id}/`, k: c.domain })),

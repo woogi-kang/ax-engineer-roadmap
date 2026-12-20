@@ -198,6 +198,19 @@ export default function CurriculumList({ areas, extras, fresh }: Props) {
                       </Link>
                     </li>
                   )))}
+                  {s.project && (
+                    <li>
+                      <Link className="row ch-row proj-row" href={`/lectures/projects/${s.project.dir}/`}>
+                        <span className="no" aria-hidden>✦</span>
+                        <span className="tx">
+                          <b>미니 프로젝트 · {s.project.title}</b>
+                          <span dangerouslySetInnerHTML={{ __html: renderInline(s.project.goal) }} />
+                        </span>
+                        <span className="meta"><span className="badge ac">복습 프로젝트</span></span>
+                        <ChevronRight className="go" aria-hidden />
+                      </Link>
+                    </li>
+                  )}
                 </ul>
               </section>
             );
