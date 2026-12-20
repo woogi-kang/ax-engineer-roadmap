@@ -69,12 +69,20 @@ export default async function ChapterPage({ params }: Params) {
       />
       <ChapterBody chapter={c} />
       <nav className="pn chapter-pager" aria-label="이전, 다음 강의">
-        {c.prev ? (
+        {c.prevProject ? (
+          <Link href={`/lectures/projects/${c.prevProject.dir}/`}>
+            <span><small>이전</small><b>{c.prevProject.stageTitle} 미니 프로젝트 · {c.prevProject.title}</b></span>
+          </Link>
+        ) : c.prev ? (
           <Link href={`/chapters/${c.prev.dir}/`}>
             <span><small>이전</small><b>{c.prev.label} · {c.prev.title}</b></span>
           </Link>
         ) : <span className="empty" />}
-        {c.next && (
+        {c.nextProject ? (
+          <Link className="r" href={`/lectures/projects/${c.nextProject.dir}/`}>
+            <span><small>다음</small><b>{c.nextProject.stageTitle} 미니 프로젝트 · {c.nextProject.title}</b></span>
+          </Link>
+        ) : c.next && (
           <Link className="r" href={`/chapters/${c.next.dir}/`}>
             <span><small>다음</small><b>{c.next.label} · {c.next.title}</b></span>
           </Link>

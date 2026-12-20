@@ -68,3 +68,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .stage-tg svg { transition: transform var(--t-ui) ease-out; }
 }
+
+/* 과목 끝의 미니 프로젝트 줄. 강의 줄과 구별되게 옅은 강조 배경을 깔아요. */
+.proj-row { background: var(--ac-s); }
+.proj-row .no { color: var(--ac); }

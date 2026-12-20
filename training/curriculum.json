@@ -347,6 +347,14 @@
      "summary": "Claude Code로 보는 규칙 파일(CLAUDE.md, AGENTS.md), 도구와 MCP, 권한과 훅, 검사, 스킬, 서브에이전트. 프롬프트, 컨텍스트, 루프, 그래프로 넓어진 AI 엔지니어링의 흐름",
      "slides": "agent-harness-slides.html"}
   ],
+  "projects": [
+    {"dir": "git-study-notes", "title": "스터디 노트 레포 둘이서 만들기", "level": "기초", "hours": 3,
+     "goal": "레포 하나를 처음부터 만들어 이슈, 브랜치, PR, 충돌, 되돌리기를 한 번씩 모두 겪어요",
+     "review": [{"from": "01", "to": "11"}, {"from": "121", "to": "128"}]},
+    {"dir": "library-loans", "title": "동네 도서관 대출 관리", "level": "기초", "hours": 3,
+     "goal": "책과 회원을 클래스로 만들어 하루 대출을 처리하고 회원 현황과 인기 순위를 찍어요",
+     "review": [{"from": "12", "to": "28"}]}
+  ],
   "updates": [
     {"dir": "2026-12-15-nextjs-track", "date": "2026-12-15", "title": "Next.js 19강이 완결되고 강의 화면이 다듬어졌어요",
      "summary": "94강부터 112강(카페 주문 앱)까지 Next.js 19강이 모두 올라왔어요. 빠진 강의 PDF를 CI에서 자동으로 만들어 올리고, 챕터 화면의 코드·터미널 표시 오류도 함께 고쳤어요"},

@@ -8,7 +8,7 @@ const ROOT = path.resolve(SITE, "..");
 const PUB = path.join(SITE, "public");
 const cur = JSON.parse(fs.readFileSync(path.join(ROOT, "curriculum.json"), "utf8"));
 
-for (const d of ["decks", "updates", "img"]) fs.rmSync(path.join(PUB, d), { recursive: true, force: true });
+for (const d of ["decks", "updates", "img", "projects"]) fs.rmSync(path.join(PUB, d), { recursive: true, force: true });
 
 // 별도 탭에서 여는 슬라이드에도 사이트 파비콘을 표시해요. 원본 덱은 그대로 둬요.
 const favicon = '<link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg">';
@@ -115,5 +115,17 @@ for (const { slug, hex, path: shape } of [siHtml5, siReact, siNextdotjs, siSupab
 }
 // 새 챕터인데 표지가 없으면 알려 줘요(node scripts/shoot-covers.mjs 폴더)
 for (const c of cur.chapters) if (!fs.existsSync(path.join(SITE, "assets", "covers", `${c.dir.split("-")[0]}.jpg`))) console.warn(`copy-assets: ${c.dir} 표지가 없어요. node scripts/shoot-covers.mjs ${c.dir}`);
+
+
+// 미니 프로젝트의 시작 파일과 예시 답안을 내려받게 해요(README와 제작 메모는 빼요).
+for (const p of cur.projects ?? []) {
+  for (const kind of ["starter", "solution"]) {
+    const from = path.join(ROOT, "projects", p.dir, kind);
+    if (!fs.existsSync(from)) continue;
+    for (const f of fs.readdirSync(from)) {
+      if (fs.statSync(path.join(from, f)).isFile()) copy(path.join(from, f), path.join(PUB, "projects", p.dir, kind, f));
+    }
+  }
+}
 
 console.log(`copy-assets: ${files}개 파일을 public/으로 복사했어요`);
