@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/66-js-values/js-values-slides.html) · [PDF 받기](https://axroadmap.com/decks/66-js-values/js-values-slides.pdf) | [HTML과 CSS 8강 · 박스 모델: 여백과 테두리](../61-css-box-model) | [자바스크립트 2강 · 연산자와 조건문](../67-js-conditions) |
+| [브라우저로 열기](https://axroadmap.com/decks/66-js-values/js-values-slides.html) · [PDF 받기](https://axroadmap.com/decks/66-js-values/js-values-slides.pdf) | [HTML과 CSS 12강 · CSS 정리와 마무리](../65-css-finish) | [자바스크립트 2강 · 연산자와 조건문](../67-js-conditions) |
 
 <!-- /curriculum:top -->
 
@@ -220,6 +220,6 @@ node ../tools/export.js slides js-values-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: HTML과 CSS 8강 · 박스 모델: 여백과 테두리](../61-css-box-model) · [커리큘럼](../README.md) · [다음: 자바스크립트 2강 · 연산자와 조건문 →](../67-js-conditions)
+[← 이전: HTML과 CSS 12강 · CSS 정리와 마무리](../65-css-finish) · [커리큘럼](../README.md) · [다음: 자바스크립트 2강 · 연산자와 조건문 →](../67-js-conditions)
 
 <!-- /curriculum:nav -->

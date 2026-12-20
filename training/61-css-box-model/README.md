@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/61-css-box-model/css-box-model-slides.html) · [PDF 받기](https://axroadmap.com/decks/61-css-box-model/css-box-model-slides.pdf) | [HTML과 CSS 7강 · CSS 기초: 글꼴과 색상](../60-css-basics) | [자바스크립트 1강 · 자바스크립트 시작하기](../66-js-values) |
+| [브라우저로 열기](https://axroadmap.com/decks/61-css-box-model/css-box-model-slides.html) · [PDF 받기](https://axroadmap.com/decks/61-css-box-model/css-box-model-slides.pdf) | [HTML과 CSS 7강 · CSS 기초: 글꼴과 색상](../60-css-basics) | [HTML과 CSS 9강 · flex로 가로 배치하기](../62-css-flex) |
 
 <!-- /curriculum:top -->
 
@@ -205,6 +205,6 @@ node ../tools/export.js slides css-box-model-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: HTML과 CSS 7강 · CSS 기초: 글꼴과 색상](../60-css-basics) · [커리큘럼](../README.md) · [다음: 자바스크립트 1강 · 자바스크립트 시작하기 →](../66-js-values)
+[← 이전: HTML과 CSS 7강 · CSS 기초: 글꼴과 색상](../60-css-basics) · [커리큘럼](../README.md) · [다음: HTML과 CSS 9강 · flex로 가로 배치하기 →](../62-css-flex)
 
 <!-- /curriculum:nav -->

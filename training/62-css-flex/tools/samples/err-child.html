@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>자식에 건 flex</title>
+    <style>
+      body {
+        font-family: "Noto Sans KR", sans-serif;
+        line-height: 1.6;
+        color: #1d2330;
+        margin: 0;
+        padding: 24px;
+        background: #ffffff;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      .wrap {
+        border: 3px dashed #2459c9;
+        margin-bottom: 28px;
+      }
+      .box {
+        background-color: #f7e9cf;
+        border: 2px solid #b26a00;
+        padding: 8px 16px;
+      }
+      .cap {
+        font-family: monospace;
+        font-size: 15px;
+        color: #4a5262;
+        margin: 0 0 4px;
+      }
+      .a li {
+        display: flex;
+      }
+      .b {
+        display: flex;
+      }
+    </style>
+  </head>
+  <body>
+    <p class="cap">li { display: flex; }</p>
+    <ul class="wrap a"><li>홈</li><li>소개</li><li>연락처</li></ul>
+    <p class="cap">ul { display: flex; }</p>
+    <ul class="wrap b"><li>홈</li><li>소개</li><li>연락처</li></ul>
+  </body>
+</html>

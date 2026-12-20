@@ -1,0 +1,88 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-19T09:00:00Z"
+  },
+  "lists": "css",
+  "title": "flex로 가로 배치하기",
+  "order": [
+    "cover",
+    "toc",
+    "setup",
+    "why",
+    "big",
+    "smallest",
+    "defaults",
+    "gap",
+    "justify",
+    "align",
+    "direction",
+    "wrap",
+    "grow",
+    "who",
+    "p-menu1",
+    "p-menu2",
+    "p-intro",
+    "p-cards1",
+    "p-cards2",
+    "x-profile",
+    "f12",
+    "compare61",
+    "e-child",
+    "e-center",
+    "e-typo",
+    "e-column",
+    "x-header",
+    "x-menu",
+    "x-cafe",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "p1": {
+      "description": "왜 필요한가와 큰 그림",
+      "start": "why"
+    },
+    "p2": {
+      "description": "부모가 정하는 것",
+      "start": "defaults"
+    },
+    "p3": {
+      "description": "자식에 거는 것",
+      "start": "grow"
+    },
+    "p4": {
+      "description": "프로필에 적용하기",
+      "start": "p-menu1"
+    },
+    "p5": {
+      "description": "8강과 비교와 자주 하는 실수",
+      "start": "compare61"
+    },
+    "p6": {
+      "description": "실제 상황",
+      "start": "x-header"
+    },
+    "end": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

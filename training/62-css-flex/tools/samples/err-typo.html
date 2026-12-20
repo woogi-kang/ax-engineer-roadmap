@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>철자</title>
+    <style>
+      body {
+        font-family: "Noto Sans KR", sans-serif;
+        line-height: 1.6;
+        color: #1d2330;
+        margin: 0;
+        padding: 24px;
+        background: #ffffff;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      .wrap {
+        border: 3px dashed #2459c9;
+        margin-bottom: 28px;
+      }
+      .box {
+        background-color: #f7e9cf;
+        border: 2px solid #b26a00;
+        padding: 8px 16px;
+      }
+      .cap {
+        font-family: monospace;
+        font-size: 15px;
+        color: #4a5262;
+        margin: 0 0 4px;
+      }
+      .a {
+        display: flex;
+        justify-contents: center;
+      }
+      .b {
+        display: flex;
+        justify-content: center;
+      }
+    </style>
+  </head>
+  <body>
+    <p class="cap">justify-contents: center;</p>
+    <div class="wrap a"><div class="box">커피</div><div class="box">차</div><div class="box">디저트</div></div>
+    <p class="cap">justify-content: center;</p>
+    <div class="wrap b"><div class="box">커피</div><div class="box">차</div><div class="box">디저트</div></div>
+  </body>
+</html>

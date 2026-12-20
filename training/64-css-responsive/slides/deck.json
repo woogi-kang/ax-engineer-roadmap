@@ -1,0 +1,91 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-20T09:00:00Z"
+  },
+  "lists": "css",
+  "title": "반응형 화면 만들기",
+  "order": [
+    "cover",
+    "toc",
+    "setup",
+    "why",
+    "why2",
+    "big",
+    "smallest",
+    "viewport",
+    "devtools",
+    "units",
+    "img",
+    "percent",
+    "rem",
+    "em",
+    "vh",
+    "units-pick",
+    "anatomy",
+    "mobile-first",
+    "range",
+    "phone-base",
+    "at600",
+    "at900",
+    "autofit",
+    "breakpoint",
+    "compare",
+    "e-novp",
+    "e-order",
+    "e-unit",
+    "e-reverse",
+    "x-profile",
+    "x-span",
+    "x-cafe",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "p1": {
+      "description": "왜 필요한가와 큰 그림",
+      "start": "why"
+    },
+    "p2": {
+      "description": "viewport와 기기 툴바",
+      "start": "viewport"
+    },
+    "p3": {
+      "description": "크기 단위",
+      "start": "units"
+    },
+    "p4": {
+      "description": "미디어 쿼리",
+      "start": "anatomy"
+    },
+    "p5": {
+      "description": "오류와 함정",
+      "start": "e-novp"
+    },
+    "p6": {
+      "description": "실제 상황",
+      "start": "x-profile"
+    },
+    "end": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

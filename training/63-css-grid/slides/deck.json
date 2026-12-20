@@ -1,0 +1,88 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-19T09:00:00Z"
+  },
+  "lists": "css",
+  "title": "grid로 칸 나누기",
+  "order": [
+    "cover",
+    "toc",
+    "setup",
+    "why",
+    "why-frame",
+    "bigpic",
+    "smallest",
+    "cols-px",
+    "cols-fr",
+    "gap",
+    "repeat",
+    "pct",
+    "rows",
+    "f12",
+    "span",
+    "lines",
+    "areas",
+    "area-dot",
+    "vs-flex",
+    "vs-before",
+    "e-child",
+    "e-nested",
+    "e-areas",
+    "e-typo",
+    "e-stretch",
+    "e-width",
+    "x-cards",
+    "x-frame",
+    "x-cafe",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "p1": {
+      "description": "왜 필요한가와 큰 그림",
+      "start": "why"
+    },
+    "p2": {
+      "description": "열 나누기",
+      "start": "smallest"
+    },
+    "p3": {
+      "description": "칸 여러 개와 영역",
+      "start": "f12"
+    },
+    "p4": {
+      "description": "앞에서 배운 것과 비교",
+      "start": "vs-flex"
+    },
+    "p5": {
+      "description": "오류와 함정",
+      "start": "e-child"
+    },
+    "p6": {
+      "description": "실제 상황",
+      "start": "x-cards"
+    },
+    "end": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

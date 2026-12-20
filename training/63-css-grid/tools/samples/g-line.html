@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>grid 연습</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Noto Sans KR", sans-serif;
+        color: #1d2330;
+        margin: 0;
+        padding: 24px;
+        background: #ffffff;
+      }
+      .wrap > div {
+        background-color: #fde2bf;
+        border: 2px solid #e0a35c;
+        border-radius: 8px;
+        padding: 12px 16px;
+        font-size: 22px;
+        font-weight: 700;
+        color: #8a4f00;
+      }
+      .wrap {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      .top {
+        grid-column: 1 / -1;
+      }
+      .mid {
+        grid-column: 2 / 4;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="top">1</div>
+      <div>2</div>
+      <div class="mid">3</div>
+      <div>4</div>
+    </div>
+  </body>
+</html>
