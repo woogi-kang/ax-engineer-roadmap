@@ -375,8 +375,8 @@ ORDER.append("toc")
 
 # ---------- setup ----------
 o = [sec("setup")] + head("들어가기", "ml-basics 프로젝트에 numpy와 pandas를 넣어요", JP)
-TL = [("$", "uv init ml-basics"), ("o", "Initialized project `ml-basics` at `…/ml-basics`"), ("$", "cd ml-basics"), ("$", "uv add numpy pandas"),
-      ("o", "…"), ("o", " + numpy==2.5.5"), ("o", " + pandas==3.1.1"), ("o", " + python-dateutil==4.0.0"), ("o", " + tzdata==2026.6"),
+TL = [("$", "uv init --no-package ml-basics"), ("o", "Initialized project `ml-basics` at `…/ml-basics`"), ("$", "cd ml-basics"), ("$", "uv add numpy pandas"),
+      ("o", "…"), ("o", " + numpy==2.5.5"), ("o", " + pandas==3.1.2"), ("o", " + python-dateutil==4.0.0"), ("o", " + tzdata==2026.6"),
       ("$", "uv add --dev ipykernel"), ("o", "…"), ("o", " + ipykernel==7.4.0")]
 TT_, TW_ = 214, 1040
 FT = 29
@@ -394,7 +394,7 @@ o.append(p(f"position:absolute;left:1180px;top:226px;font-size:32px;font-weight:
 for i, inner in enumerate(steps_):
     o.append(f'<div data-build-in="rise order 3"{DELAY(90 + i * 90)} style="position:absolute;left:1180px;top:{300 + i * 128}px;width:660px;height:110px;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:14px;border-bottom:2px solid {LINE}">' + num(i + 1, JP, 34) + inner + '</div>')
 o.append(caption("pip install은 쓰지 않아요. 터미널과 Git 9강처럼 uv add로 넣어요.", 880, 4))
-W("setup", o, "터미널과 Git 9강에서 배운 uv로 새 프로젝트 ml-basics를 만들고 numpy와 pandas를 넣어요. uv add 한 줄에 패키지 두 개를 띄어 적으면 같이 들어가요. pandas는 안에서 numpy로 숫자를 계산해서, pandas만 적어도 numpy가 따라 들어와요. 오늘은 numpy도 직접 쓰니까 이름을 같이 적었어요. 노트북을 쓰려고 터미널과 Git 10강처럼 ipykernel을 dev로 넣고, VS Code에서 pandas.ipynb를 만든 뒤 커널을 .venv로 골라요. 출력 가운데 줄은 줄였어요. 버전 숫자는 실행한 날에 따라 달라요." + REAL)
+W("setup", o, "터미널과 Git 9강에서 배운 uv로 새 프로젝트 ml-basics를 만들고 numpy와 pandas를 넣어요. uv init 뒤의 --no-package는 노트북만 쓰는 이 프로젝트를 main.py 하나짜리 기본 모양으로 만들어요. uv 0.12부터는 이 옵션 없이 치면 main.py 대신 src 폴더가 생겨요. uv add 한 줄에 패키지 두 개를 띄어 적으면 같이 들어가요. pandas는 안에서 numpy로 숫자를 계산해서, pandas만 적어도 numpy가 따라 들어와요. 오늘은 numpy도 직접 쓰니까 이름을 같이 적었어요. 노트북을 쓰려고 터미널과 Git 10강처럼 ipykernel을 dev로 넣고, VS Code에서 pandas.ipynb를 만든 뒤 커널을 .venv로 골라요. 출력 가운데 줄은 줄였어요. 버전 숫자는 실행한 날에 따라 달라요." + REAL)
 
 # ---------- part 1 ----------
 o = [sec("why")] + head(EB1, "리스트로는 식비 합계 하나에 다섯 줄을 써요", K1)

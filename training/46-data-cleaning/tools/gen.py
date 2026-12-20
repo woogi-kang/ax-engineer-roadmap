@@ -419,7 +419,7 @@ o.append(tag(96 + 34 + FT * 0.6 * 19 + 40, TT_ + 26 + 9.5 * LHt, "연습용 데�
 o.append(box(2, 96 + 34 - 10, TT_ + 26 + 6 * LHt - 4, FT * 0.6 * 22 + 20, LHt + 8, "#9FD6F2", 4, 10))
 o.append(tag(96 + 34 + FT * 0.6 * 22 + 40, TT_ + 26 + 6.5 * LHt, "그래프를 그려요", BL, 2, 26))
 o.append(p(f"position:absolute;left:96px;top:{TT_ + 26 + 10 * LHt + 60:.0f}px;width:1000px;font-size:24px;line-height:1.6;color:{GRAY}",
-           "1강을 안 했다면 먼저 아래 세 명령을 쳐요.<br>" + f'<span style="font-family:{MONO};font-size:22px">uv init ml-basics, uv add numpy pandas, uv add --dev ipykernel</span>'))
+           "1강을 안 했다면 먼저 아래 네 명령을 쳐요.<br>" + f'<span style="font-family:{MONO};font-size:22px">uv init --no-package ml-basics, cd ml-basics,<br>uv add numpy pandas, uv add --dev ipykernel</span>'))
 steps_ = [p(f"font-size:30px;color:{INK}", "VS Code로 ml-basics 폴더 열기"),
           p(f"font-size:30px;color:{INK}", "새 파일") + p(f"font-family:{MONO};font-size:28px;font-weight:700;color:{JP}", NB) + p(f"font-size:30px;color:{INK}", "만들기"),
           p(f"font-size:30px;color:{INK}", "오른쪽 위 커널에서 .venv 고르기"),
@@ -428,7 +428,7 @@ o.append(p(f"position:absolute;left:1180px;top:226px;font-size:32px;font-weight:
 for i, inner in enumerate(steps_):
     o.append(f'<div data-build-in="rise order 3"{DELAY(90 + i * 90)} style="position:absolute;left:1180px;top:{300 + i * 128}px;width:660px;height:110px;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:14px;border-bottom:2px solid {LINE}">' + num(i + 1, JP, 34) + inner + '</div>')
 o.append(caption("패키지는 늘 uv add로 넣어요. VS Code 알림의 Install 버튼은 누르지 않아요.", 900, 4))
-W("setup", o, "1강에서 만든 ml-basics 프로젝트를 그대로 써요. 터미널에서 uv add seaborn matplotlib을 치면 두 패키지와 그림 저장용 pillow 같은 도우미가 같이 들어와요. seaborn은 그래프 도구인데 연습용 데이터를 내려받는 load_dataset도 있어요. matplotlib은 6파트에서 나이 그래프를 그려요. VS Code에서 titanic.ipynb를 만들고 커널은 .venv로 골라요. 첫 셀이 데이터를 인터넷에서 받아 오니 연결된 채로 실행해요. 출력 가운데 줄은 줄였어요. 버전 숫자는 실행한 날에 따라 달라요." + REAL)
+W("setup", o, "1강에서 만든 ml-basics 프로젝트를 그대로 써요. 1강을 안 했다면 uv init --no-package ml-basics로 만들어요. uv 0.12부터는 옵션 없이 치면 main.py 대신 src 폴더 구조가 생겨요. 터미널에서 uv add seaborn matplotlib을 치면 두 패키지와 그림 저장용 pillow 같은 도우미가 같이 들어와요. seaborn은 그래프 도구인데 연습용 데이터를 내려받는 load_dataset도 있어요. matplotlib은 6파트에서 나이 그래프를 그려요. VS Code에서 titanic.ipynb를 만들고 커널은 .venv로 골라요. 첫 셀이 데이터를 인터넷에서 받아 오니 연결된 채로 실행해요. 출력 가운데 줄은 줄였어요. 버전 숫자는 실행한 날에 따라 달라요." + REAL)
 
 # ---------- part 1 ----------
 o = [sec("why")] + head(EB1, "실제 데이터에는 빈칸, 튀는 값, 겹친 행이 섞여 있어요", K1)

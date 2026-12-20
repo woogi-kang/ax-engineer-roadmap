@@ -24,7 +24,7 @@
 
 | 할 일 | 챕터 |
 | --- | :---: |
-| `uv init`, `uv add`, `uv add --dev` | 터미널과 Git 9강 |
+| `uv init --no-package`, `uv add`, `uv add --dev` | 터미널과 Git 9강 |
 | VS Code 노트북, 커널 고르기, `Shift+Enter` | 터미널과 Git 10강 |
 | 리스트, `for`, f-string | 파이썬 프로그래밍 2강 |
 | 딕셔너리(`{키: 값}`, `d["키"]`) | 파이썬 프로그래밍 4강 |
@@ -66,7 +66,7 @@
 ### 1. 프로젝트 만들기
 
 ```bash
-uv init ml-basics
+uv init --no-package ml-basics
 cd ml-basics
 uv add numpy pandas
 uv add --dev ipykernel
@@ -76,15 +76,15 @@ uv add --dev ipykernel
 Initialized project `ml-basics` at `/home/kim/ml-basics`
 Using CPython 3.13.18 interpreter at: /usr/local/bin/python3.13
 Creating virtual environment at: .venv
-Resolved 5 packages in 7ms
-Installed 4 packages in 16ms
+Resolved 5 packages in 16ms
+Installed 4 packages in 21ms
  + numpy==2.5.5
- + pandas==3.1.1
+ + pandas==3.1.2
  + python-dateutil==4.0.0
  + tzdata==2026.6
 ```
 
-`uv add --dev ipykernel`의 출력은 길어서 줄였어요. 경로, 시간, 버전 숫자는 컴퓨터마다 달라요. VS Code로 `ml-basics` 폴더를 열고 `pandas.ipynb`를 만든 뒤, 오른쪽 위 커널에서 `.venv`를 골라요(터미널과 Git 10강).
+`--no-package`는 `main.py` 하나짜리 기본 모양으로 만들어요. uv 0.12부터는 이 옵션 없이 치면 `main.py` 대신 `src/` 폴더가 생겨요. `uv add --dev ipykernel`의 출력은 길어서 줄였어요. 경로, 시간, 버전 숫자는 컴퓨터마다 달라요. VS Code로 `ml-basics` 폴더를 열고 `pandas.ipynb`를 만든 뒤, 오른쪽 위 커널에서 `.venv`를 골라요(터미널과 Git 10강).
 
 ### 2. 지출 데이터 넣기
 

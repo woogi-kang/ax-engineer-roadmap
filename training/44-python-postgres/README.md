@@ -23,7 +23,7 @@
 
 | 할 일 | 강의 |
 | --- | :---: |
-| `uv init`, `uv add`, `uv run main.py` | 터미널과 Git 9강 |
+| `uv init --no-package`, `uv add`, `uv run main.py` | 터미널과 Git 9강 |
 | 튜플과 리스트, `for`, f-string 포맷(`:>2`, `:,`) | 파이썬 프로그래밍 2강 |
 | 딕셔너리(`c["fee"]`) | 파이썬 프로그래밍 4강 |
 | `if`, 함수(`def`, `return`) | 파이썬 프로그래밍 6강, 8강 |
@@ -69,7 +69,7 @@ main.py ◀─튜플의 리스트── psycopg ◀──결과 표────�
 ### 1. 프로젝트 만들기
 
 ```bash
-uv init sports-app
+uv init --no-package sports-app
 cd sports-app
 uv add "psycopg[binary]"
 ```
@@ -78,14 +78,16 @@ uv add "psycopg[binary]"
 Initialized project `sports-app` at `/home/kim/sports-app`
 Using CPython 3.13.18 interpreter at: /usr/local/bin/python3.13
 Creating virtual environment at: .venv
-Resolved 4 packages in 374ms
+Resolved 4 packages in 258ms
 Downloading psycopg-binary (3.7MiB)
  Downloaded psycopg-binary
-Prepared 2 packages in 131ms
+Prepared 2 packages in 275ms
 Installed 2 packages in 2ms
- + psycopg==3.3.9
- + psycopg-binary==3.3.9
+ + psycopg==3.3.10
+ + psycopg-binary==3.3.10
 ```
+
+`uv init` 뒤에 `--no-package`를 꼭 붙여요. uv 0.12부터는 이 옵션을 빼면 `main.py` 대신 `src/` 폴더 구조가 생겨서 `uv run main.py`가 `Failed to spawn: main.py`로 멈춰요.
 
 경로, 시간, 버전 숫자는 컴퓨터마다 달라요. 대괄호가 셸에서 다르게 읽히지 않게 `"psycopg[binary]"` 전체를 큰따옴표로 감싸요.
 

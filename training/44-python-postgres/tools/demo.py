@@ -5,7 +5,7 @@ the student would see in tools/out.json.
     uv run --with pyte python tools/demo.py enroll       (only these scenes, merged into out.json)
 Real Docker and the official postgres:18 image with the names of 35 (container my-pg, password cafe1234, port 5432,
 database shop_demo) and the class data of 38-41 (sports.sql). The Python programs in tools/src are copied to
-~/sports-app/main.py one by one and run with `uv run main.py`, after `uv init sports-app` and `uv add "psycopg[binary]"`.
+~/sports-app/main.py one by one and run with `uv run main.py`, after `uv init --no-package sports-app` and `uv add "psycopg[binary]"`.
 Each scene starts from a fresh shop_demo with sports.sql loaded. The "no pq wrapper" scene runs in a clean
 python:3.13-slim container (no libpq) with the same uv binary, so the error is the one a computer without libpq shows."""
 import json, os, shutil, subprocess, sys
@@ -102,16 +102,16 @@ fresh()
 # ---------- the project ----------
 # a project without psycopg first: the ModuleNotFoundError scene
 shutil.rmtree(APP, ignore_errors=True)
-sh("uv init -q sports-app", cwd=HOME)
+sh("uv init -q --no-package sports-app", cwd=HOME)
 if want("e-nomod"):
     prog("e-nomod", "e_nomod")
 # then the real setup, from an empty folder and an empty uv cache, the way a first install looks
 shutil.rmtree(APP, ignore_errors=True)
 CACHE = "/tmp/uv-cache-44"
 shutil.rmtree(CACHE, ignore_errors=True)
-r = sh("uv init sports-app 2>&1", cwd=HOME)
+r = sh("uv init --no-package sports-app 2>&1", cwd=HOME)
 if want("setup"):
-    save("setup", "uv init sports-app", "~", r.stdout.rstrip("\n").split("\n"))
+    save("setup", "uv init --no-package sports-app", "~", r.stdout.rstrip("\n").split("\n"))
     shell("setup", "cd sports-app", cwd=HOME, append=True, show="~")
 r = sh(f'UV_CACHE_DIR={CACHE} uv add "psycopg[binary]" 2>&1', cwd=APP)
 if want("setup"):
@@ -173,7 +173,7 @@ if want("psql-auto"):
 # ---------- no libpq: psycopg without [binary] in a clean Linux container ----------
 if want("e-nopq"):
     px = os.environ.get("HTTPS_PROXY", "")
-    inner = ("mkdir -p /home/kim && cd /home/kim && uv init -q sports-app && cd sports-app && uv add -q psycopg && "
+    inner = ("mkdir -p /home/kim && cd /home/kim && uv init -q --no-package sports-app && cd sports-app && uv add -q psycopg && "
              "printf 'import psycopg\\n' > main.py && echo '__RUN__' && uv run main.py")
     r = sh(f"docker run --rm --network host -e HTTPS_PROXY='{px}' -e SSL_CERT_FILE=/ca.crt -v /root/.ccr/ca-bundle.crt:/ca.crt "
            f"-v $(command -v uv):/usr/local/bin/uv -e UV_NO_PROGRESS=1 python:3.13-slim bash -c \"{inner}\" 2>&1")

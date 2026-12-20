@@ -24,7 +24,7 @@
     "htmlSha256": "2867fd4916456287c50d81434197aaf86ace9209f825d3a6c6780ebdb5824be8"
   },
   "09-python-uv/python-uv-slides.pdf": {
-    "htmlSha256": "4b0f88a0aaf39e132837cbce904be88518f3ec4ac48045df2e2b56a0bb4c95d1"
+    "htmlSha256": "45b22c4c6784851a8215860ead5dac5540a84e8c08345e32370d4d51423f4347"
   },
   "10-vscode-jupyter/vscode-jupyter-slides.pdf": {
     "htmlSha256": "d5a93ff0aa4d7161798946f2680ce841a9a77113afcd4e6ac22b6af5ca651d6a"
@@ -129,13 +129,13 @@
     "htmlSha256": "3db33f50637a613e61438c073e98a7e4cb5ef014ef606af6cc36093aef33dcf9"
   },
   "44-python-postgres/python-postgres-slides.pdf": {
-    "htmlSha256": "26bf40565458fc43793fcb8d1fb2669f856bece387ea1a2ac169954519673a44"
+    "htmlSha256": "c673b722158b0536313f909f758f1392e855f4649c773ea4239c7e0e838c6ee2"
   },
   "45-numpy-pandas/numpy-pandas-slides.pdf": {
-    "htmlSha256": "4a5bcb5a0ead123d4fcb2f95e6d19c3087d5b20c3cc204a2b67b14a3fef16914"
+    "htmlSha256": "db310a640fbe51bdc2750395462d60fff58767809b06ee48cb1bae61d3ddc4c7"
   },
   "46-data-cleaning/data-cleaning-slides.pdf": {
-    "htmlSha256": "29efd3f4dcb39808d5b15da21161b39a63c3e588c12f91222601acb7d1449ae6"
+    "htmlSha256": "52c3b83f820529c2808d159a4a60eeb5f9678861668a35d44e3b16119895983e"
   },
   "47-plot-data/plot-data-slides.pdf": {
     "htmlSha256": "e04ddea3fd5fdfddfc75f0a944fb4cec8257c783ea5d0d1aeca7dd39c5ba552f"
@@ -219,7 +219,7 @@
     "htmlSha256": "621ca3457ff0e0538bfe0df52169c3a6be278ae16395a02d388230abe86a8935"
   },
   "80-nvm-npm/nvm-npm-slides.pdf": {
-    "htmlSha256": "bc3e64bf05b2c21961135b8a3263c769a40beb478cb3c042973af904d5d709cc"
+    "htmlSha256": "76e648f421ea2b8ba6946ebe0e06e152d0401520d9846688d4cbf28874397efd"
   },
   "81-vite-react/vite-react-slides.pdf": {
     "htmlSha256": "9bd4df1b8df1b5b56da8e82b42478bf1c5db2ca23b423c14fb7fb16f3b709ffb"

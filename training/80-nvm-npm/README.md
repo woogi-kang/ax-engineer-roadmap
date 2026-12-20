@@ -78,7 +78,7 @@ nvm (컴퓨터에 하나)                       npm (프로젝트마다)
 Mac은 nvm 공식 설치 명령을 터미널에 붙여 넣어요. 설치가 `~/.zshrc` 맨 아래에 nvm을 불러오는 세 줄을 더해요. 터미널을 닫고 새로 연 뒤 버전을 확인해요.
 
 ```bash
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.41.0/install.sh | bash
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.42.0/install.sh | bash
 ```
 
 ```bash
@@ -86,7 +86,7 @@ nvm -v
 ```
 
 ```
-0.41.0
+0.42.0
 ```
 
 Windows는 이름이 같은 다른 프로그램 nvm-windows를 써요. 자바스크립트 1강에서 깐 Node.js를 먼저 지우고 설치한 뒤, Git Bash를 관리자 권한으로 다시 열어요.
@@ -241,6 +241,7 @@ nvm-npm-slides.html   배포용 HTML
 nvm-npm-slides.pdf    슬라이드 PDF
 ```
 
+- 설치 명령은 2026-12-19에 nvm 공식 README에서 확인한 최신 v0.42.0이에요. `nvm -v` 출력은 0.42.0으로 다시 쳤고, 다른 nvm 출력은 0.42.0에서도 버전 숫자 말고는 같은 줄이 나와요.
 - 출력은 리눅스(linux-x64)에서 nvm 0.41.0, Node v26.14.0(npm 11.21.3), v22.23.5(npm 10.9.9), v18.20.8(npm 10.8.2)로 실제로 실행해서 옮겼어요. 경로는 `/Users/haneul`로 맞췄어요. Mac에서는 다운로드 파일 이름이 `darwin-arm64`로 나와요.
 - Windows 칸(nvm-windows)은 안내 글대로 적은 명령이고 실행해 보지 않았어요. nvm-windows는 `.nvmrc`를 읽지 않고, `nvm use`에 관리자 권한이 필요해요.
 - create-vite 9.4.0과 vite 8.4.1은 Node `^20.19.0 || >=22.12.0`을 바라요.

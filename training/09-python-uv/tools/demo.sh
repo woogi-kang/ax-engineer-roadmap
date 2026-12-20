@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Runs every command of the uv deck in a fresh folder and prints the real output.
 # Usage: bash tools/demo.sh /tmp/uv-demo > /tmp/uv-demo.log 2>&1
+# UV_NEW=/path/to/uv (0.12 or later) also runs plain `uv init` to show why the deck types --no-package.
 # uv's own cache and Python downloads go inside the folder, so the first run downloads Python
 # like a student's computer with no Python installed.
 set -u
@@ -22,7 +23,7 @@ echo "===== uv 버전"
 run uv --version
 
 echo "===== 3부 uv init"
-run uv init hello-uv
+run uv init --no-package hello-uv
 run cd hello-uv
 run ls -a
 run cat pyproject.toml
@@ -93,7 +94,7 @@ cp -r "$ROOT/hello-uv" "$ROOT/nb-check" && rm -rf "$ROOT/nb-check/.venv"
 (cd "$ROOT/nb-check" && uv sync -q && uv pip install -q nbclient nbformat && echo && echo "# 노트북 셀 실행" && .venv/bin/python "$TOOLS/run_nb.py" 2>/dev/null)
 echo "===== 6부 파이썬 버전"
 cd "$ROOT"
-run uv init --python 3.13 hello-313
+run uv init --no-package --python 3.13 hello-313
 run cd hello-313
 run cat .python-version
 run "grep requires-python pyproject.toml"
@@ -130,7 +131,21 @@ cd "$ROOT"
 run uv add fastapi
 echo; echo '$ uv --version'; echo 'uv --version' | env PATH=/usr/bin:/bin bash -i 2>&1 | grep 'not found'
 cd "$ROOT/hello-uv"
-run uv init
+run uv init --no-package
+
+echo "===== 옵션 없이 uv init (uv 0.12부터 src/ 구조)"
+if [ -n "${UV_NEW:-}" ]; then
+  cd "$ROOT"
+  run "$UV_NEW" --version
+  run "$UV_NEW" init plain-uv
+  run cd plain-uv
+  run ls -a
+  run find src
+  run "$UV_NEW" run main.py
+  cd "$ROOT"
+  run "$UV_NEW" init --no-package hello-new
+  run ls -a hello-new
+fi
 
 echo "===== 왜 필요한가: lee가 받은 프로젝트를 python3로 바로 실행"
 mkdir -p "$ROOT/lee0" && cd "$ROOT/lee0"
@@ -141,7 +156,7 @@ run python3 main.py
 
 echo "===== 실제 예제 1: 튜토리얼의 pip install requests를 uv로"
 cd "$ROOT"
-run uv init cafe-order
+run uv init --no-package cafe-order
 run cd cafe-order
 run uv add requests
 cat > main.py <<'PY'
