@@ -35,12 +35,24 @@ export function projectFiles(dir: string, kind: "starter" | "solution") {
     .sort();
 }
 
+/** "## " 같은 제목 줄에서 글을 나눠요. 코드 블록(```) 안의 줄은 제목으로 보지 않아요. */
+function splitAt(md: string, mark: string) {
+  const parts: string[] = [""];
+  let fence = false;
+  for (const line of md.split("\n")) {
+    if (/^\s*(```|~~~)/.test(line)) fence = !fence;
+    if (!fence && line.startsWith(mark)) parts.push(line.slice(mark.length));
+    else parts[parts.length - 1] += (parts[parts.length - 1] ? "\n" : "") + line;
+  }
+  return parts;
+}
+
 export async function projectText(dir: string): Promise<ProjectText> {
   const rel = `projects/${dir}`;
   let md = fs.readFileSync(path.join(ROOT, rel, "README.md"), "utf8");
   md = md.replace(/<!-- curriculum:(\w+) -->[\s\S]*?<!-- \/curriculum:\1 -->\n?/g, "").replace(/^# .+\n+/m, "");
   md = md.trimEnd().replace(/(?:\n---\s*)+$/, "");
-  const [head, ...rest] = md.split(/^## /m);
+  const [head, ...rest] = splitAt(md, "## ");
   const sections = new Map<string, string>();
   for (const part of rest) {
     const nl = part.indexOf("\n");
@@ -54,9 +66,8 @@ export async function projectText(dir: string): Promise<ProjectText> {
   const get = (name: (typeof PROJECT_SECTIONS)[number]) => sections.get(name) ?? "";
 
   const steps = await Promise.all(
-    get("단계")
-      .split(/^### /m)
-      .filter((s) => s.trim())
+    splitAt(get("단계"), "### ")
+      .slice(1)
       .map(async (s) => {
         const nl = s.indexOf("\n");
         return { title: s.slice(0, nl).trim().replace(/^\d+\.\s*/, ""), html: await render(s.slice(nl + 1)) };

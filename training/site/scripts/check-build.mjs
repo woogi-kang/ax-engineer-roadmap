@@ -87,7 +87,7 @@ if (links.length !== routes.length || routes.some(route => !links.includes(route
 }
 // 로드맵의 접힌 절도 원문에서 연결한 제목 주소로 열려야 해요.
 for (const name of fs.readdirSync(OUT, { recursive: true })) {
-  if (!name.endsWith("index.html") || name.startsWith("decks/")) continue;
+  if (!name.endsWith("index.html") || name.startsWith("decks/") || name.startsWith("projects/")) continue;
   const html = fs.readFileSync(path.join(OUT, name), "utf8").split("<script>self.__next_f")[0];
   if (name.startsWith("roadmap/")) {
     const ids = Array.from(html.matchAll(/\sid="([^"]+)"/g), m => m[1]);

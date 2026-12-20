@@ -1,0 +1,55 @@
+$ docker compose config
+name: hiking
+services:
+  adminer:
+    image: adminer
+    networks:
+      default: null
+    depends_on:
+      db:
+        condition: service_started
+        required: true
+  db:
+    environment:
+      POSTGRES_DB: hiking
+      POSTGRES_PASSWORD: hike1234
+    image: postgres:18
+    networks:
+      default: null
+    volumes:
+      - type: volume
+        source: pgdata
+        target: /var/lib/postgresql
+        volume: {}
+  web:
+    image: nginx
+    networks:
+      default: null
+    volumes:
+      - type: bind
+        source: /home/kim/hiking/html
+        target: /usr/share/nginx/html
+        bind: {}
+      - type: bind
+        source: /home/kim/hiking/conf
+        target: /etc/nginx/conf.d
+        bind: {}
+    depends_on:
+      adminer:
+        condition: service_started
+        required: true
+    ports:
+      - mode: ingress
+        target: 80
+        published: "80"
+        protocol: tcp
+      - mode: ingress
+        target: 8081
+        published: "8081"
+        protocol: tcp
+networks:
+  default:
+    name: hiking_default
+volumes:
+  pgdata:
+    name: hiking_pgdata

@@ -1,0 +1,17 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 번호표: 손님은 자기 번호표만, 가게(admin 표시)는 모두 읽어요. 쓰기는 서버만 해요
+    match /tickets/{id} {
+      allow read: if request.auth != null
+                  && (request.auth.uid == resource.data.userId
+                      || request.auth.token.admin == true);
+      allow write: if false;
+    }
+    // 지금 부르는 번호: 가게 앞 화면에도 띄우니 누구나 읽어요. 쓰기는 서버만 해요
+    match /queue/{id} {
+      allow read: if true;
+      allow write: if false;
+    }
+  }
+}

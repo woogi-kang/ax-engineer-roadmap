@@ -1,0 +1,68 @@
+[
+  {
+    "id": "p6",
+    "title": "주말 아침 SQL 문제 풀이",
+    "topic": "SQL",
+    "place": "온라인",
+    "capacity": 6,
+    "joined": 2,
+    "closed": false,
+    "body": "토요일 아침 9시에 화면을 켜고 SQL 문제를 세 개씩 같이 풀어요. 조인과 집계 문제부터 시작해요.",
+    "createdAt": "2026-12-06"
+  },
+  {
+    "id": "p5",
+    "title": "Git 충돌 같이 풀어 볼 사람",
+    "topic": "Git",
+    "place": "강남역",
+    "capacity": 4,
+    "joined": 4,
+    "closed": false,
+    "body": "둘씩 짝을 지어 같은 줄을 고치고 충돌을 직접 풀어 봐요. 노트북을 꼭 가져와 주세요.",
+    "createdAt": "2026-12-05"
+  },
+  {
+    "id": "p4",
+    "title": "파이썬 클래스 복습 모임",
+    "topic": "파이썬",
+    "place": "온라인",
+    "capacity": 8,
+    "joined": 3,
+    "closed": false,
+    "body": "클래스와 객체가 아직 헷갈리는 분들과 매주 수요일 저녁에 예제를 하나씩 만들어요.",
+    "createdAt": "2026-12-04"
+  },
+  {
+    "id": "p3",
+    "title": "Next.js 처음부터 같이 읽기",
+    "topic": "Next.js",
+    "place": "홍대입구역",
+    "capacity": 5,
+    "joined": 1,
+    "closed": false,
+    "body": "공식 문서를 한 주에 한 장씩 읽고 모여서 질문을 나눠요. 처음 하는 분도 괜찮아요.",
+    "createdAt": "2026-12-03"
+  },
+  {
+    "id": "p2",
+    "title": "파이썬 데이터 분석 스터디",
+    "topic": "파이썬",
+    "place": "강남역",
+    "capacity": 6,
+    "joined": 6,
+    "closed": true,
+    "body": "pandas로 공공 데이터를 하나 골라 표와 그래프를 만들어 봤어요. 이번 기수는 마감했어요.",
+    "createdAt": "2026-12-02"
+  },
+  {
+    "id": "p1",
+    "title": "SQL 기초 문법 한 바퀴",
+    "topic": "SQL",
+    "place": "온라인",
+    "capacity": 10,
+    "joined": 5,
+    "closed": false,
+    "body": "SELECT부터 GROUP BY까지 2주 동안 매일 한 장씩 풀고 서로 답을 비교해요.",
+    "createdAt": "2026-12-01"
+  }
+]
