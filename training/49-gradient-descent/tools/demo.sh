@@ -13,7 +13,7 @@ export NO_COLOR=1
 [ -f /root/.ccr/ca-bundle.crt ] && export UV_SYSTEM_CERTS=1
 run() { echo; echo "\$ $*"; eval "$@" 2>&1; }
 run uv --version
-run uv init ml-basics
+run uv init --no-package ml-basics
 run cd ml-basics
 run uv add numpy pandas
 run uv add --dev ipykernel

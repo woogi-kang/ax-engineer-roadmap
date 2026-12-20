@@ -84,7 +84,7 @@ ml-basics/
 └── pyproject.toml
 ```
 
-1강, 2강을 안 했다면 먼저 `uv init ml-basics`, `cd ml-basics`, `uv add numpy pandas`, `uv add --dev ipykernel`, `uv add seaborn matplotlib`을 쳐요. VS Code로 `ml-basics` 폴더를 열고 `house.ipynb`를 만든 뒤, 오른쪽 위 커널에서 `.venv`를 골라요(터미널과 Git 10강).
+1강, 2강을 안 했다면 먼저 `uv init --no-package ml-basics`, `cd ml-basics`, `uv add numpy pandas`, `uv add --dev ipykernel`, `uv add seaborn matplotlib`을 쳐요. VS Code로 `ml-basics` 폴더를 열고 `house.ipynb`를 만든 뒤, 오른쪽 위 커널에서 `.venv`를 골라요(터미널과 Git 10강).
 
 ### 2. 첫 두 셀
 

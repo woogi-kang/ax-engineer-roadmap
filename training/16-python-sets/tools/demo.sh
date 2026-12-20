@@ -11,7 +11,7 @@ export NO_COLOR=1
 [ -f /root/.ccr/ca-bundle.crt ] && export UV_SYSTEM_CERTS=1
 run() { echo; echo "\$ $*"; eval "$@" 2>&1; }
 run uv --version
-run uv init hello-uv
+run uv init --no-package hello-uv
 run cd hello-uv
 run uv add --dev ipykernel
 # nbclient stands in for VS Code. It goes into a copy so hello-uv stays as students have it.

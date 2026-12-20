@@ -84,7 +84,7 @@ Claude Code는 유료 구독이나 API 키가 있어야 로그인돼요. 설치�
 ```bash
 mkdir -p ~/practice
 cd ~/practice
-uv init cafe-order
+uv init --no-package cafe-order
 cd cafe-order
 ```
 

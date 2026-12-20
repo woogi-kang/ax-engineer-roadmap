@@ -2,7 +2,7 @@
 $ uv --version
 uv 0.11.32 (x86_64-unknown-linux-gnu)
 
-$ uv init ml-basics
+$ uv init --no-package ml-basics
 Initialized project `ml-basics` at `/tmp/claude-0/demo8/ml-basics`
 
 $ cd ml-basics

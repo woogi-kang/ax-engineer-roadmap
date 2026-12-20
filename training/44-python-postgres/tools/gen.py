@@ -1177,8 +1177,11 @@ pj = D["pyproject"][0]["out"]
 pl = [l if "psycopg" not in l else f'<span style="color:{GR};font-weight:700">{e(l)}</span>' for l in pj]
 html_, gp = editor("e-pyproject", "pyproject.toml", pl, 1230, 360, 594, fs=17, color=GRAY, attrs=bi("rise", 3))
 o.append(html_)
+o.append('<div id="why" style="position:absolute;left:96px;top:968px;height:60px;box-sizing:border-box;display:flex;flex-direction:row;align-items:center;gap:18px;padding:0 26px;border-radius:12px;background:#EAF0FC;border:2px solid #A9BFEA">'
+         f'<p style="flex:none;font-size:24px;font-weight:900;color:{BL};white-space:nowrap">왜 이렇게 쓰나요?</p>'
+         f'<p style="font-size:24px;line-height:1.3;color:{INK};white-space:nowrap">uv 0.12부터는 --no-package를 빼면 main.py 대신 src 폴더가 생겨서 uv run main.py가 멈춰요.</p></div>')
 o += side(1230, 360 + gp["h"] + 30, 594, "[binary]를 꼭 붙여요", "PostgreSQL에 접속하는 부품까지 같이 받아요. 빼면 컴퓨터에 따라 import 줄에서 오류가 나요.", OR, 3, 28, 24)
-W("setup", o, "준비부터 해요. Docker와 데이터베이스 7강에서 만든 my-pg 컨테이너를 켜 두고, 3강에서처럼 shop_demo 데이터베이스에 sports.sql을 넣어 둬요. 그다음 9에서 배운 uv로 프로젝트 폴더를 만들어요. uv init sports-app, cd sports-app, 그리고 uv add로 psycopg를 넣어요. 이름 뒤에 대괄호로 binary를 붙이고, 대괄호가 셸에서 다르게 읽히지 않게 전체를 큰따옴표로 감싸요. binary는 PostgreSQL에 접속하는 부품까지 미리 만들어 둔 묶음이에요. 출력에 psycopg와 psycopg-binary 두 개가 설치됐다고 나와요. pyproject.toml의 dependencies에도 한 줄이 생겼어요. binary를 빼면 컴퓨터에 따라 import 줄에서 오류가 나요. 오류 장에서 봐요." + REAL, ("p1", EB[0][3:]))
+W("setup", o, "준비부터 해요. Docker와 데이터베이스 7강에서 만든 my-pg 컨테이너를 켜 두고, 3강에서처럼 shop_demo 데이터베이스에 sports.sql을 넣어 둬요. 그다음 9에서 배운 uv로 프로젝트 폴더를 만들어요. uv init --no-package sports-app, cd sports-app, 그리고 uv add로 psycopg를 넣어요. init 뒤의 --no-package는 main.py 하나로 시작하는 프로젝트를 만들어요. uv 0.12부터는 이 옵션을 빼면 main.py 대신 src 폴더가 생겨서 uv run main.py가 멈춰요. 이름 뒤에 대괄호로 binary를 붙이고, 대괄호가 셸에서 다르게 읽히지 않게 전체를 큰따옴표로 감싸요. binary는 PostgreSQL에 접속하는 부품까지 미리 만들어 둔 묶음이에요. 출력에 psycopg와 psycopg-binary 두 개가 설치됐다고 나와요. pyproject.toml의 dependencies에도 한 줄이 생겼어요. binary를 빼면 컴퓨터에 따라 import 줄에서 오류가 나요. 오류 장에서 봐요." + REAL, ("p1", EB[0][3:]))
 
 # ---------- DSN ----------
 o = frame("dsn", EB[0], "DSN은 어디에, 누구로 접속할지 적은 주소예요", CP[0])
