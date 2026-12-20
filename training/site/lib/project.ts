@@ -24,7 +24,15 @@ export type ProjectText = {
 export function projectFiles(dir: string, kind: "starter" | "solution") {
   const base = path.join(ROOT, "projects", dir, kind);
   if (!fs.existsSync(base)) return [];
-  return fs.readdirSync(base).filter((f) => fs.statSync(path.join(base, f)).isFile()).sort();
+  // 내려받기 주소에 그대로 들어가니 영문, 숫자, 점, 밑줄, 붙임표로 된 이름만 받아요
+  return fs
+    .readdirSync(base)
+    .filter((f) => fs.statSync(path.join(base, f)).isFile())
+    .map((f) => {
+      if (!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(f)) throw new Error(`projects/${dir}/${kind}/${f}: 파일 이름은 영문, 숫자, ., _, -만 써요`);
+      return f;
+    })
+    .sort();
 }
 
 export async function projectText(dir: string): Promise<ProjectText> {

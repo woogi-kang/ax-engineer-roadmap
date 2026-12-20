@@ -34,7 +34,7 @@ function Files({ dir, kind }: { dir: string; kind: "starter" | "solution" }) {
   return (
     <div className="proj-files">
       {files.map((f) => (
-        <a className="btn" key={f} href={`/projects/${dir}/${kind}/${f}`} download={f}><Download aria-hidden />{f}</a>
+        <a className="btn" key={f} href={`/projects/${encodeURIComponent(dir)}/${kind}/${encodeURIComponent(f)}`} download={f}><Download aria-hidden />{f}</a>
       ))}
     </div>
   );
