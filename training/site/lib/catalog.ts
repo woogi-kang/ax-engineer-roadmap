@@ -47,6 +47,7 @@ function inSubject(c: Chapter, tools: LogoKey[], key: Subject) {
     case "db": return c.trackKey === "db" || tools.includes("postgresql") || tools.includes("mysql");
     case "py": return c.trackKey === "py" || tools.includes("python");
     case "gh": return c.trackKey === "gh" || tools.includes("github");
+    case "fastapi": return c.stageTitle === "FastAPI" || tools.includes("fastapi");
     default: return key === c.trackKey;
   }
 }
