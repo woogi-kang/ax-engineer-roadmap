@@ -390,15 +390,15 @@
     "htmlSha256": "0874b575d2bfe7a2480768ad7228eac7adbfe38a3f649ae560c27f0df09e7ef4"
   },
   "extras/react-how-web-works/react-how-web-works-slides.pdf": {
-    "htmlSha256": "53ef4862aead7ca83b1b531e59470bb7a924068f63f17dd16da8fb3e56e66799"
+    "htmlSha256": "f74fee66c6f05286ee57c25b65204113029debf071828d9bdd30268bb2f75a72"
   },
   "extras/react-why/react-why-slides.pdf": {
     "htmlSha256": "9cf04d903c97f739218c85fecb6341f9bfeb82095008c1860b86fcc5a1da4534"
   },
   "extras/react-internals/react-internals-slides.pdf": {
-    "htmlSha256": "27f3b841d09a52156298294a7a9f73079ab896b8ee80903c0f7413e411c9c6cf"
+    "htmlSha256": "185d469fd680688b901920a708cef21d10280db65556cf9395d410f58bec2f72"
   },
   "extras/react-js-runtime/react-js-runtime-slides.pdf": {
-    "htmlSha256": "e986f3637fcbd8e47839eeb38b17146b31da31c16083fb75e4361b47aba1aede"
+    "htmlSha256": "e2e8d9d3c94da2b2fee4bc657fd5bf7caca925a259deddd1ee1fb15be05f9938"
   }
 }
