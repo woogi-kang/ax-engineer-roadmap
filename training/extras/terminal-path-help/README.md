@@ -10,7 +10,7 @@
 
 <!-- /curriculum:top -->
 
-터미널과 Git 1강을 본 뒤라면 언제 봐도 돼요. git 장면은 2강과 6강에서 만든 `team-intro`, uv 장면은 9강에서 만든 `hello-uv`를 그대로 써요.
+터미널과 Git 1강을 본 뒤라면 언제 봐도 돼요. git 장면은 6강에서 만든 `team-intro`, uv 장면은 9강에서 만든 `hello-uv`를 그대로 써요.
 
 ## 이런 분께 맞아요
 

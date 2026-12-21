@@ -178,7 +178,7 @@ ROWS = [("TypeScript", "타입을 적는 TypeScript로 만들어요", "React 4�
         ("No React Compiler", "다시 그리는 일을 자동으로 줄이는 도구는 꺼 둬요", "켜지 않음", GRAY),
         ("Tailwind CSS", "class 이름으로 꾸미는 Tailwind를 연결해요", "React 5강", PAGEC),
         ("No src/ directory", "app 폴더를 프로젝트 맨 위에 둬요", "3파트", GRAY),
-        ("Cache Components", "서버에서 만든 결과를 저장해 두고 다시 써요", "6강", PAGEC),
+        ("Cache Components", "서버에서 만든 결과를 저장해 두고 다시 써요", "7강", PAGEC),
         ("AGENTS.md", "AI 코딩 도구가 읽을 안내 파일을 만들어요", "3파트", PAGEC),
         ("Agent feedback", "AI 도구가 Next.js 팀에 보낼 익명 의견을 모아 둬요", "몰라도 돼요", PAGEC)]
 TY0, RH = 210, 88
@@ -189,7 +189,7 @@ o.append(f'<div{STAGGER(1, 90)} style="position:absolute;left:96px;top:{TY0}px;w
                    + p(f"width:200px;flex:none;text-align:right;font-size:26px;font-weight:700;color:{JSC if r_.endswith("강") else GRAY}", e(r_)) + '</div>'
                    for a, b_, r_, c_ in ROWS) + '</div>')
 o.append(caption("앞에 No가 붙은 두 칸은 끄고 시작한다는 뜻이에요. 나머지 여섯 칸은 켜져요.", 960, 2))
-W("decode", o, "회색 줄의 여덟 칸을 하나씩 풀었어요. TypeScript는 React 4강에서 배운 타입을 적는 언어로 만든다는 뜻이에요. ESLint는 React 2강에서 비교했던 코드 검사기예요. No React Compiler는 컴포넌트를 다시 그리는 일을 자동으로 줄여 주는 도구를 켜지 않는다는 뜻이에요. Tailwind CSS는 React 5강에서 배운 class 이름으로 꾸미기를 미리 연결해 둬요. No src/ directory는 app 폴더를 src 안에 넣지 않고 맨 위에 둔다는 뜻이에요. Cache Components는 서버에서 만든 결과를 저장해 두고 다시 쓰는 기능인데 6강에서 다뤄요. AGENTS.md는 AI 코딩 도구가 읽는 안내 파일이고, Agent feedback은 AI 도구가 Next.js 팀에 보낼 익명 의견을 모아 두는 기능이에요. 지금은 몰라도 돼요. 오른쪽 숫자는 그 내용을 배운 챕터예요." + REAL)
+W("decode", o, "회색 줄의 여덟 칸을 하나씩 풀었어요. TypeScript는 React 4강에서 배운 타입을 적는 언어로 만든다는 뜻이에요. ESLint는 React 2강에서 비교했던 코드 검사기예요. No React Compiler는 컴포넌트를 다시 그리는 일을 자동으로 줄여 주는 도구를 켜지 않는다는 뜻이에요. Tailwind CSS는 React 5강에서 배운 class 이름으로 꾸미기를 미리 연결해 둬요. No src/ directory는 app 폴더를 src 안에 넣지 않고 맨 위에 둔다는 뜻이에요. Cache Components는 서버에서 만든 결과를 저장해 두고 다시 쓰는 기능인데 7강에서 다뤄요. AGENTS.md는 AI 코딩 도구가 읽는 안내 파일이고, Agent feedback은 AI 도구가 Next.js 팀에 보낼 익명 의견을 모아 두는 기능이에요. 지금은 몰라도 돼요. 오른쪽 숫자는 그 내용을 배운 챕터예요." + REAL)
 
 
 # ---- customize: question by question ----
@@ -229,7 +229,7 @@ for l in LN(bq[-1], after="✔ Would you like your code inside"):
         c2.append(l)
 t = TT(96, 200, 1010, lines(c2), 22, prompt=False, minfs=17, tid="c2-t")
 o.append(t.html())
-o += qcol(1160, 200, 664, [("Cache Components?", "서버 결과를 저장해 두는 기능 (6강)", "Yes", PAGEC),
+o += qcol(1160, 200, 664, [("Cache Components?", "서버 결과를 저장해 두는 기능 (7강)", "Yes", PAGEC),
                            ("import alias?", "@/ 로 시작하는 짧은 경로를 바꿀지", "No", GRAY),
                            ("AGENTS.md?", "AI 도구용 안내 파일", "Yes", PAGEC),
                            ("anonymized feedback?", "AI 도구가 익명 의견을 모으게 할지", "Yes", PAGEC)], 1)
@@ -406,7 +406,7 @@ W("css", o, "app 폴더의 globals.css예요. 맨 위 at import tailwindcss 한 
 
 # ---- the settings files ----
 o = [sec("config")] + head(P3, "설정 파일은 대부분 그대로 둬요")
-CF = [("next.config.ts", "Next.js 설정. Tailwind 연결과 Cache Components가 적혀 있어요", "6강에서 다시"),
+CF = [("next.config.ts", "Next.js 설정. Tailwind 연결과 Cache Components가 적혀 있어요", "7강에서 다시"),
       ("tsconfig.json", "TypeScript 설정. 짧은 경로 @/* 가 여기 있어요", "6파트에서 써요"),
       ("eslint.config.mjs", "ESLint 규칙. npm run lint가 읽어요", "그대로"),
       ("next-env.d.ts", "Next.js가 만든 타입 파일. git에 안 올려요", "손대지 않아요"),
@@ -421,4 +421,4 @@ o.append(f'<div{STAGGER(1, 80)} style="position:absolute;left:96px;top:196px;wid
                    for n_, d_, r_ in CF) + '</div>')
 nc_ = FILES["next.config.ts"]
 o.append(p(f"position:absolute;left:96px;top:870px;width:1728px;font-size:26px;line-height:1.5;color:{SUB};word-break:keep-all", f'AGENTS.md가 가리키는 문서는 <span style="font-family:{MONO};color:{INK}">node_modules/next/dist/docs/</span>에 들어 있어요. 설치한 버전의 공식 문서예요.', rise(2)))
-W("config", o, "나머지는 설정 파일이에요. 대부분 처음 모양 그대로 둬요. next.config.ts는 Next.js 설정이에요. Tailwind를 연결하는 줄과 Cache Components를 켜는 줄이 들어 있는데, Cache Components는 6강에서 다시 봐요. tsconfig.json은 React 4강에서 본 TypeScript 설정이고, 6파트에서 쓸 짧은 경로 at 빗금 별표가 여기 적혀 있어요. eslint.config.mjs는 npm run lint가 읽는 규칙이에요. next-env.d.ts는 Next.js가 만든 타입 파일이라 손대지 않아요. AGENTS.md는 Claude Code 같은 AI 코딩 도구에게 학습한 옛날 Next.js 말고 설치한 버전의 문서를 읽으라고 알려 주는 파일이에요. 그 문서는 node_modules의 next 폴더 안에 들어 있어요. 마지막 점 next 폴더는 개발 서버와 build가 만드는 결과물이에요. gitignore에 적혀 있어서 GitHub에 올라가지 않고, 지워도 다시 생겨요." + TPL)
+W("config", o, "나머지는 설정 파일이에요. 대부분 처음 모양 그대로 둬요. next.config.ts는 Next.js 설정이에요. Tailwind를 연결하는 줄과 Cache Components를 켜는 줄이 들어 있는데, Cache Components는 7강에서 다시 봐요. tsconfig.json은 React 4강에서 본 TypeScript 설정이고, 6파트에서 쓸 짧은 경로 at 빗금 별표가 여기 적혀 있어요. eslint.config.mjs는 npm run lint가 읽는 규칙이에요. next-env.d.ts는 Next.js가 만든 타입 파일이라 손대지 않아요. AGENTS.md는 Claude Code 같은 AI 코딩 도구에게 학습한 옛날 Next.js 말고 설치한 버전의 문서를 읽으라고 알려 주는 파일이에요. 그 문서는 node_modules의 next 폴더 안에 들어 있어요. 마지막 점 next 폴더는 개발 서버와 build가 만드는 결과물이에요. gitignore에 적혀 있어서 GitHub에 올라가지 않고, 지워도 다시 생겨요." + TPL)

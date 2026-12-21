@@ -503,7 +503,7 @@ o.append(f'<div{STAGGER(4)} style="position:absolute;left:96px;top:760px;width:1
                    + p(f"font-family:{MONO};font-size:34px;font-weight:700;color:{c}", e(code_)) + p(f"font-size:26px;line-height:1.45;color:{INK};word-break:keep-all", e(d)) + '</div>'
                    for code_, d, c in CMPX) + '</div>')
 o.append(caption("한 규칙은 선택자 하나와 속성: 값; 줄 여러 개예요.", 975, 5))
-W("anatomy", o, "규칙을 읽어 봐요. 맨 앞 h1은 선택자예요. 누구를 꾸밀지 정해요. 중괄호 안의 color는 속성이에요. 무엇을 바꿀지 정해요. 콜론 뒤 tomato는 값이에요. 어떻게 바꿀지 정해요. 줄 끝에는 세미콜론을 붙여요. 파이썬 프로그래밍 4강에서 본 딕셔너리처럼 이름과 값이 짝이고, 파이썬 프로그래밍 17강에서 본 것처럼 중괄호가 범위를 묶어요. 속성과 값 줄은 얼마든지 더할 수 있어요. 세미콜론을 빼먹으면 어떻게 되는지는 오류 장에서 봐요.")
+W("anatomy", o, "규칙을 읽어 봐요. 맨 앞 h1은 선택자예요. 누구를 꾸밀지 정해요. 중괄호 안의 color는 속성이에요. 무엇을 바꿀지 정해요. 콜론 뒤 tomato는 값이에요. 어떻게 바꿀지 정해요. 줄 끝에는 세미콜론을 붙여요. 파이썬 프로그래밍 4강에서 본 딕셔너리처럼 이름과 값이 짝이고, Docker와 데이터베이스 3강의 nginx 설정에서 본 것처럼 중괄호가 범위를 묶어요. 속성과 값 줄은 얼마든지 더할 수 있어요. 세미콜론을 빼먹으면 어떻게 되는지는 오류 장에서 봐요.")
 
 # ---------- part 2: attach the file ----------
 o = [sec("link")] + head("CSS 붙이기", "head 안의 link 줄 하나로 style.css를 붙여요", K2)

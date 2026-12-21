@@ -24,9 +24,9 @@
 
 - Next.js 19강 끝 모양의 `~/next-cafe`에서 시작해요. Supabase 1강~4강에서 Supabase를 붙인 폴더가 아니라 Next.js 19강 끝 모양이에요. `npm run dev`로 메뉴, 장바구니, 주문 현황, 가게 소개, 관리 화면이 열려야 해요.
 - JDK 25 이상이 있어야 해요. 에뮬레이터는 Java로 돌아요. `java -version`으로 먼저 확인해요.
-- Next.js 9강의 `.env.local`과 `NEXT_PUBLIC_`, Next.js 12강의 `"use client"`와 `useEffect`를 배운 것으로 써요.
+- Next.js 9강의 `.env.local`과 `NEXT_PUBLIC_`, Next.js 5강의 `"use client"`와 React 9강의 `useEffect`를 배운 것으로 써요.
 - Google 계정과 Firebase 콘솔은 집에서 따라 할 때만 필요해요. 수업은 콘솔 없이 에뮬레이터로 해요. 카드는 등록하지 않아요.
-- 다루지 않아요: 메뉴와 주문을 Firestore로 옮기기와 Admin SDK(2강), 가입과 로그인(3강), 실시간으로 받기(4강), 규칙을 콘솔 프로젝트에 올리기, Storage, Hosting, App Hosting, Functions, Blaze 요금제.
+- 다루지 않아요: 메뉴를 Firestore로 옮기기와 Admin SDK(2강), 주문 옮기기(3강), 가입과 로그인(3강), 실시간으로 받기(4강), 규칙을 콘솔 프로젝트에 올리기, Storage, Hosting, App Hosting, Functions, Blaze 요금제.
 
 ## 구성
 
