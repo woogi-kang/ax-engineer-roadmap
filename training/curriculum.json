@@ -25,7 +25,7 @@
      "groups": [{"title": "시작하기", "from": "113", "to": "113"}, {"title": "데이터베이스", "from": "114", "to": "114"}, {"title": "로그인과 파일", "from": "115", "to": "116"}]},
     {"title": "Firebase", "summary": "Next.js 카페 앱을 Firebase에 붙여 메뉴를 Firestore 문서로 옮기고, 로그인한 손님이 자기 주문만 보게 하고, 주문 현황을 실시간으로 받아요.",
      "groups": [{"title": "시작하기", "from": "117", "to": "117"}, {"title": "데이터베이스", "from": "118", "to": "118"}, {"title": "로그인과 실시간", "from": "119", "to": "120"}]},
-    {"title": "파이썬 백엔드", "summary": "예외 처리와 파일, 타입 힌트를 채우고, curl로 HTTP 요청과 응답을 읽으며 API 서버를 만들 준비를 해요.",
+    {"title": "FastAPI", "summary": "예외 처리와 파일, 타입 힌트를 채우고, curl로 HTTP 요청과 응답을 읽으며 FastAPI로 API 서버를 만들 준비를 해요.",
      "groups": [{"title": "API 서버 준비", "from": "129", "to": "130"}]}
   ],
   "chapters": [

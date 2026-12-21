@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/120-firebase-realtime/firebase-realtime-slides.html) · [PDF 받기](https://axroadmap.com/decks/120-firebase-realtime/firebase-realtime-slides.pdf) | [Firebase 3강 · 로그인 (Auth)](../119-firebase-auth) | [파이썬 백엔드 1강 · 예외 처리, 파일, 타입 힌트](../129-python-errors-files) |
+| [브라우저로 열기](https://axroadmap.com/decks/120-firebase-realtime/firebase-realtime-slides.html) · [PDF 받기](https://axroadmap.com/decks/120-firebase-realtime/firebase-realtime-slides.pdf) | [Firebase 3강 · 로그인 (Auth)](../119-firebase-auth) | [FastAPI 1강 · 예외 처리, 파일, 타입 힌트](../129-python-errors-files) |
 
 <!-- /curriculum:top -->
 
@@ -330,6 +330,6 @@ node ../tools/playshots.js firebase-realtime-slides.html /home/claude/review/120
 
 <!-- curriculum:nav -->
 
-[← 이전: Firebase 3강 · 로그인 (Auth)](../119-firebase-auth) · [커리큘럼](../README.md) · [다음: 파이썬 백엔드 1강 · 예외 처리, 파일, 타입 힌트 →](../129-python-errors-files)
+[← 이전: Firebase 3강 · 로그인 (Auth)](../119-firebase-auth) · [커리큘럼](../README.md) · [다음: FastAPI 1강 · 예외 처리, 파일, 타입 힌트 →](../129-python-errors-files)
 
 <!-- /curriculum:nav -->

@@ -15,7 +15,7 @@ const OSS = [
   ["D2Coding, JetBrains Mono", "코드·터미널 글꼴 (JetBrains Mono는 슬라이드)", "SIL OFL 1.1"],
   ["Lucide", "아이콘", "ISC"],
   ["devicon", "도구 컬러 로고", "MIT"],
-  ["Simple Icons", "uv, HTML5, React, Next.js, Supabase, Firebase 로고와 일부 사례 회사 로고", "CC0 1.0"],
+  ["Simple Icons", "uv, HTML5, React, Next.js, Supabase, Firebase, FastAPI 로고와 일부 사례 회사 로고", "CC0 1.0"],
   ["svg-logos, ticker-logos, VectorLogoZone, CNCF Landscape, GitHub 조직 프로필 그림", "사례 회사 로고", "로고는 각 회사의 상표"],
   ["KRDS", "대한민국 정부 상징(국내 정부 기관 사례)", "KRDS 이용약관"],
   ["ax-engineer-roadmap", "로드맵, 사례, 템플릿, 채용 현황, 강의 교안·슬라이드·퀴즈, 코드 랩·스킬·캡스톤, 실습 엔진", "MIT"],
@@ -91,7 +91,7 @@ export default function LegalPage() {
           </table>
         </div>
         <p className="note">
-          Git, GitHub, Python, uv, Jupyter, Docker, NGINX, MySQL, PostgreSQL, NumPy, pandas, scikit-learn, JavaScript, TypeScript, React, Next.js, TanStack, Zustand, Supabase 로고와 이름은 각 상표권자의 것이에요. 이 사이트는 어떤 도구를 배우는지 알려 주는 데만 쓰고, 상표권자와 제휴하거나 후원받지 않아요.
+          Git, GitHub, Python, uv, Jupyter, Docker, NGINX, MySQL, PostgreSQL, NumPy, pandas, scikit-learn, JavaScript, TypeScript, React, Next.js, TanStack, Zustand, Supabase, Firebase, FastAPI 로고와 이름은 각 상표권자의 것이에요. 이 사이트는 어떤 도구를 배우는지 알려 주는 데만 쓰고, 상표권자와 제휴하거나 후원받지 않아요.
         </p>
         <p className="note">
           사례와 자료의 조직 로고는 어느 조직의 공개 기록인지 알아보는 데만 써요. 국내 정부 기관 사례에는 대한민국 정부 상징을 붙였어요. 로고가 없는 조직은 이름 첫 글자로 보여 줘요. 상표와 상징은 각 소유자의 것이고, 이 사이트는 그 조직들과 관계가 없어요.
