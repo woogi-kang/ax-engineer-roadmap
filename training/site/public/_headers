@@ -7,6 +7,9 @@
 /decks/*
   X-Robots-Tag: noindex, follow
 
+/projects/*
+  X-Robots-Tag: noindex, follow
+
 /search.json
   X-Robots-Tag: noindex
 

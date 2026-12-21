@@ -27,7 +27,8 @@ type RawChapter = {
 type RawExtra = { dir: string; title: string; related: string[]; summary: string; slides: string };
 type RawUpdate = { dir: string; date: string; title: string; summary: string };
 type RawStage = { title: string; summary: string; groups: { title: string; from: string; to: string }[] };
-type Raw = { pages: string; stages: RawStage[]; chapters: RawChapter[]; extras: RawExtra[]; updates: RawUpdate[] };
+type RawProject = { dir: string; title: string; goal: string; level: LevelName; hours: number; review: { from: string; to: string }[] };
+type Raw = { pages: string; stages: RawStage[]; chapters: RawChapter[]; extras: RawExtra[]; projects?: RawProject[]; updates: RawUpdate[] };
 
 export type ChapterRef = { dir: string; no: string; title: string; seq: number; stageNo: number; stageTitle: string; label: string };
 export type Chapter = RawChapter & {
@@ -45,12 +46,27 @@ export type Chapter = RawChapter & {
   added: string | null;
   prev: ChapterRef | null;
   next: ChapterRef | null;
+  /** 과목 마지막 강의는 다음으로 그 과목의 미니 프로젝트를, 다음 과목 첫 강의는 이전으로 그 프로젝트를 가리켜요 */
+  nextProject: ProjectRef | null;
+  prevProject: ProjectRef | null;
+};
+/** 과목 끝의 복습 미니 프로젝트. 본문은 training/projects/<dir>/README.md예요. */
+export type ProjectRef = { dir: string; title: string; stageTitle: string };
+export type Project = RawProject & {
+  stageNo: number;
+  stageTitle: string;
+  reviewed: ChapterRef[];
+  /** 복습하는 강의 번호 범위, "1~17강" */
+  range: string;
+  prev: ChapterRef;
+  next: ChapterRef | null;
 };
 export type Group = { title: string; from: string; to: string; chapters: Chapter[] };
 /** 과목. 데이터 이름은 예전처럼 stage지만 화면에서는 번호 대신 로고와 이름으로 보여요. */
 export type Stage = {
   no: number; title: string; summary: string; groups: Group[]; from: string; to: string; range: string; count: number;
   logo: LogoKey; areaId: string; areaTitle: string;
+  project: { dir: string; title: string; goal: string; level: LevelName; hours: number } | null;
 };
 /** 분야. 과목 여러 개를 묶어요(개발 도구, 프로그래밍, 데이터와 AI 같은). course-display.json의 areas에 적어요. */
 export type Area = { id: string; title: string; summary: string; stages: Stage[]; count: number };
@@ -71,6 +87,7 @@ let cache: {
   stages: Stage[];
   chapters: Chapter[];
   extras: Extra[];
+  projects: Project[];
   updates: Update[];
 } | null = null;
 
@@ -98,6 +115,8 @@ export function load() {
       added: published[c.dir] ?? null,
       prev: null,
       next: null,
+      nextProject: null,
+      prevProject: null,
     };
   });
   const ref = (c: Chapter): ChapterRef => ({ dir: c.dir, no: c.no, title: c.title, seq: c.seq, stageNo: c.stageNo, stageTitle: c.stageTitle, label: c.label });
@@ -141,6 +160,7 @@ export function load() {
       logo: "git" as LogoKey,
       areaId: "",
       areaTitle: "",
+      project: null,
     };
   });
 
@@ -173,6 +193,26 @@ export function load() {
     c.next = i < order.length - 1 ? ref(order[i + 1]) : null;
   });
 
+  // 미니 프로젝트: 복습 강의는 한 과목 안에서만, 과목마다 하나예요(tools/build_readme.py와 같은 규칙).
+  const projects: Project[] = (raw.projects ?? []).map((p) => {
+    if (!(p.level in LEVELS)) throw new Error(`미니 프로젝트 ${p.dir}: 모르는 난이도 ${p.level}`);
+    const reviewed = order.filter((c) => p.review.some((r) => Number(c.no) >= Number(r.from) && Number(c.no) <= Number(r.to)));
+    if (!reviewed.length) throw new Error(`미니 프로젝트 ${p.dir}: 복습 강의가 없어요`);
+    const stage = stages[reviewed[0].stageNo - 1];
+    if (reviewed.some((c) => c.stageNo !== stage.no)) throw new Error(`미니 프로젝트 ${p.dir}: 복습 강의가 과목 여러 곳에 걸쳐 있어요`);
+    if (stage.project) throw new Error(`미니 프로젝트 ${p.dir}: ${stage.title} 과목에 프로젝트가 이미 있어요`);
+    if (!fs.existsSync(path.join(ROOT, "projects", p.dir, "README.md"))) throw new Error(`파일이 없어요: projects/${p.dir}/README.md`);
+    stage.project = { dir: p.dir, title: p.title, goal: p.goal, level: p.level, hours: p.hours };
+    const last = order.filter((c) => c.stageNo === stage.no).at(-1)!;
+    const pref: ProjectRef = { dir: p.dir, title: p.title, stageTitle: stage.title };
+    last.nextProject = pref;
+    const after = last.next ? chapters.find((c) => c.dir === last.next!.dir)! : null;
+    if (after) after.prevProject = pref;
+    const seqs = reviewed.map((c) => c.seq);
+    const range = seqs.length > 1 ? `${Math.min(...seqs)}~${Math.max(...seqs)}강` : `${seqs[0]}강`;
+    return { ...p, stageNo: stage.no, stageTitle: stage.title, reviewed: reviewed.map(ref), range, prev: ref(last), next: last.next };
+  });
+
   const byDir = new Map(chapters.map((c) => [c.dir, c]));
   const extras: Extra[] = raw.extras.map((e) => ({
     ...e,
@@ -183,8 +223,14 @@ export function load() {
     }),
   }));
 
-  cache = { pages: raw.pages, areas, stages, chapters, extras, updates: raw.updates };
+  cache = { pages: raw.pages, areas, stages, chapters, extras, projects, updates: raw.updates };
   return cache;
+}
+
+export function getProject(dir: string) {
+  const p = load().projects.find((x) => x.dir === dir);
+  if (!p) throw new Error(`없는 미니 프로젝트 ${dir}`);
+  return p;
 }
 
 export function getChapter(dir: string) {

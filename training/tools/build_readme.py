@@ -169,6 +169,46 @@ def main():
         ])
         edit(f"extras/{e['dir']}/README.md", ("top", top), ("nav", "[커리큘럼](../../README.md) · [번외 목록](../README.md)"))
 
+    # 미니 프로젝트: 과목 끝에서 배운 걸 다시 써 보는 프로젝트. 과목마다 하나, 복습 강의는 한 과목 안에서만 골라요.
+    projects = data.get("projects", [])
+    stage_of = {}
+    for p in projects:
+        review = [c for c in chapters if any(int(r["from"]) <= int(c["dir"].split("-")[0]) <= int(r["to"]) for r in p["review"])]
+        if not review:
+            raise SystemExit(f"미니 프로젝트 {p['dir']}: 복습 강의가 없어요")
+        subjects = {c["subject"] for c in review}
+        if len(subjects) != 1:
+            raise SystemExit(f"미니 프로젝트 {p['dir']}: 복습 강의가 과목 여러 곳에 걸쳐 있어요({', '.join(sorted(subjects))})")
+        subject = review[0]["subject"]
+        if subject in stage_of.values():
+            raise SystemExit(f"미니 프로젝트 {p['dir']}: {subject} 과목에 프로젝트가 이미 있어요")
+        if not (ROOT / "projects" / p["dir"] / "README.md").exists():
+            raise SystemExit(f"파일이 없어요: projects/{p['dir']}/README.md")
+        stage_of[p["dir"]] = subject
+        p["subject"], p["reviewed"] = subject, review
+
+    def seq_range(review):
+        seqs = sorted(c["seq"] for c in review)
+        return f"{seqs[0]}~{seqs[-1]}강" if len(seqs) > 1 else f"{seqs[0]}강"
+
+    project_rows = lambda prefix: [
+        f"| {nobreak('과목')} | 미니 프로젝트 | 한 줄 목표 | {nobreak('난이도')} | {nobreak('시간')} |",
+        "| --- | --- | --- | --- | --- |",
+    ] + [
+        f"| {p['subject']} | [{p['title']}]({prefix}{p['dir']}) | {p['goal']} | {p['level']} | {p['hours']}시간 |"
+        for p in projects
+    ]
+    if projects:
+        edit("README.md", ("projects", "\n".join(project_rows("./projects/"))))
+        edit("projects/README.md", ("projects", "\n".join(project_rows("./"))))
+    for p in projects:
+        top = "\n".join([
+            f"| {nobreak('과목')} | {nobreak('난이도')} | 예상 시간 | 복습 강의 |",
+            "| --- | --- | --- | --- |",
+            f"| {p['subject']} | {p['level']} | {p['hours']}시간 | {p['subject']} {seq_range(p['reviewed'])} |",
+        ])
+        edit(f"projects/{p['dir']}/README.md", ("top", top), ("nav", "[미니 프로젝트 목록](../README.md) · [커리큘럼](../../README.md)"))
+
     changed = [p for p, t in out.items() if p.read_text(encoding="utf-8") != t]
     if check:
         for p in changed:

@@ -11,6 +11,6 @@ export UV_PYTHON=3.14.6
 [ -f /root/.ccr/ca-bundle.crt ] && export UV_SYSTEM_CERTS=1
 rm -rf "$ROOT/shopping-cart" "$ROOT/base"
 mkdir -p "$ROOT" && cd "$ROOT" || exit 1
-uv init -q base && rm -f base/README.md
+uv init -q --no-package base && rm -f base/README.md
 (cd base && uv sync -q)
 python3 -I "$TOOLS/run_scenes.py" "$ROOT" "$TOOLS/out.json"

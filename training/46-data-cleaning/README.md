@@ -87,7 +87,7 @@ Installed 8 packages in 7ms
  + seaborn==0.13.2
 ```
 
-1강을 안 했다면 먼저 `uv init ml-basics`, `cd ml-basics`, `uv add numpy pandas`, `uv add --dev ipykernel`을 쳐요. 시간과 버전 숫자는 컴퓨터마다 달라요. VS Code로 `ml-basics` 폴더를 열고 `titanic.ipynb`를 만든 뒤, 오른쪽 위 커널에서 `.venv`를 골라요(터미널과 Git 10강).
+1강을 안 했다면 먼저 `uv init --no-package ml-basics`, `cd ml-basics`, `uv add numpy pandas`, `uv add --dev ipykernel`을 쳐요. 시간과 버전 숫자는 컴퓨터마다 달라요. VS Code로 `ml-basics` 폴더를 열고 `titanic.ipynb`를 만든 뒤, 오른쪽 위 커널에서 `.venv`를 골라요(터미널과 Git 10강).
 
 ### 2. 불러와서 훑어보기
 

@@ -6,7 +6,7 @@ const SITE = path.resolve(import.meta.dirname, "..");
 const OUT = path.join(SITE, "out");
 const ORIGIN = "https://axroadmap.com";
 const NOINDEX_ROUTES = new Set(["/tips/harness/"]);
-const SKIP_DIRS = new Set(["404", "_not-found", "decks"]);
+const SKIP_DIRS = new Set(["404", "_not-found", "decks", "projects"]);
 
 const errors = [];
 

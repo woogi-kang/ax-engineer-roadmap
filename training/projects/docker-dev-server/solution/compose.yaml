@@ -1,0 +1,25 @@
+services:
+  web:
+    image: nginx
+    ports:
+      - "80:80"
+      - "8081:8081"
+    volumes:
+      - ./html:/usr/share/nginx/html
+      - ./conf:/etc/nginx/conf.d
+    depends_on:
+      - adminer
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_PASSWORD: hike1234
+      POSTGRES_DB: hiking
+    volumes:
+      - pgdata:/var/lib/postgresql
+  adminer:
+    image: adminer
+    depends_on:
+      - db
+
+volumes:
+  pgdata:

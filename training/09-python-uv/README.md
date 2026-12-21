@@ -17,7 +17,7 @@
 - 받은 프로젝트가 `ModuleNotFoundError`로 멈추는 이유를 말해요.
 - python이 `.py` 파일을 읽어 실행한다는 것과 패키지, 가상환경이 무엇인지 말해요.
 - Mac은 `brew`, Windows는 `winget`으로 uv를 설치해요.
-- `uv init`으로 프로젝트를 만들고 `uv run`으로 실행해요.
+- `uv init --no-package 이름`으로 프로젝트를 만들고 `uv run`으로 실행해요.
 - uv가 만든 가상환경을 Mac과 Windows에서 직접 켜고 꺼요.
 - `uv add`, `uv remove`가 pyproject.toml, uv.lock, .venv 세 곳을 함께 바꾼다는 걸 알아요.
 - GitHub에 올릴 파일과 올리지 않을 파일(.venv)을 구분하고, 받은 프로젝트를 `uv sync`로 똑같이 맞춰요.
@@ -32,7 +32,7 @@
 | 1. 왜 필요할까 | 3 | 받은 프로젝트를 `python3 main.py`로 실행했더니 `ModuleNotFoundError` |
 | 2. 큰 그림 | 4–7 | python이 `.py`를 읽어 실행, 패키지와 PyPI, 가상환경(.venv), uv가 챙기는 세 가지 |
 | 3. uv 설치하기 | 8 | Mac `brew install uv`, Windows `winget install --id=astral-sh.uv -e` |
-| 4. 프로젝트 만들고 실행하기 | 9–14 | `uv init`, pyproject.toml 읽기, 첫 `uv run`, 두 번째 `uv run`, 가상환경 직접 켜기(Mac, Windows), 파이썬 버전 |
+| 4. 프로젝트 만들고 실행하기 | 9–14 | `uv init --no-package`, pyproject.toml 읽기, 첫 `uv run`, 두 번째 `uv run`, 가상환경 직접 켜기(Mac, Windows), 파이썬 버전 |
 | 5. 패키지 넣고 빼기 | 15–19 | `uv add fastapi`, `uv tree`, 코드에서 불러오기, `uv remove`, 캐시 |
 | 6. 다른 컴퓨터에서 그대로 | 20–23 | 올릴 파일과 .gitignore, kim에서 lee로, `uv sync` 실제 출력, sync를 치는 때 |
 | 7. VS Code에서 Jupyter 쓰기 | 24–28 | 노트북과 셀, Python과 Jupyter 확장 설치, `uv add --dev ipykernel`, 커널로 .venv 고르기, 셀 실행 |
@@ -48,7 +48,7 @@
 | 할 일 | 예전 | uv |
 | --- | --- | --- |
 | 파이썬 설치 | python.org에서 받아 설치 | 없으면 uv가 받아요 |
-| 프로젝트 만들기 | `python3 -m venv .venv` | `uv init hello-uv` |
+| 프로젝트 만들기 | `python3 -m venv .venv` | `uv init --no-package hello-uv` |
 | 가상환경 켜기 | `source .venv/bin/activate` | `uv run`이 알아서 켜요. 직접 켜도 돼요 |
 | 패키지 넣기 | `pip install fastapi` | `uv add fastapi` |
 | 목록 적기 | `pip freeze > requirements.txt` | `uv add`가 알아서 적어요 |
@@ -110,13 +110,15 @@ uv --version
 
 ```bash
 cd ~
-uv init hello-uv
+uv init --no-package hello-uv
 cd hello-uv
 ls -a                 # .git .gitignore .python-version README.md main.py pyproject.toml
 uv run main.py        # 처음엔 .venv를 만들고 Hello from hello-uv!
 ls -a                 # .venv, uv.lock이 생겼어요
 uv run main.py        # 두 번째는 바로 Hello from hello-uv!
 ```
+
+`--no-package`는 꼭 붙여요. uv 0.12부터는 이 옵션 없이 치면 `main.py` 대신 `src/` 폴더가 생겨서 `uv run main.py`가 `error: Failed to spawn: main.py`로 멈춰요.
 
 가상환경을 직접 켜 봐요. Windows Git Bash는 `source .venv/Scripts/activate`예요.
 
@@ -208,7 +210,7 @@ VS Code가 ipykernel을 설치하라는 알림을 띄우면 Install을 누르지
 
 ```bash
 cd ~
-uv init cafe-order
+uv init --no-package cafe-order
 cd cafe-order
 uv add requests           # requests와 따라온 4개, 모두 5개
 ```
@@ -251,8 +253,8 @@ uv tree --depth 1         # requests가 보여요
 | 명령 | 하는 일 |
 | --- | --- |
 | `uv --version` | uv가 설치됐는지 확인 |
-| `uv init 이름` | 프로젝트 폴더 만들기 (pyproject.toml, .python-version, main.py, git init) |
-| `uv init --python 3.13 이름` | 파이썬 버전을 정해서 만들기 |
+| `uv init --no-package 이름` | 프로젝트 폴더 만들기 (pyproject.toml, .python-version, main.py, git init) |
+| `uv init --no-package --python 3.13 이름` | 파이썬 버전을 정해서 만들기 |
 | `uv run main.py` | 프로젝트 가상환경에서 실행. 처음엔 .venv와 uv.lock을 만들어요 |
 | `uv run python --version` | 이 프로젝트의 파이썬 버전 보기 |
 | `uv add 패키지` | 패키지 넣기 (pyproject.toml, uv.lock, .venv) |
@@ -272,7 +274,8 @@ uv tree --depth 1         # requests가 보여요
 | `bash: uv: command not found` (Mac은 `zsh: command not found: uv`) | 설치 뒤 터미널을 새로 열지 않았어요. 터미널을 닫고 다시 열어요 |
 | ``error: No `pyproject.toml` found in current directory or any parent directory`` | 프로젝트 폴더 밖이에요. `pwd`로 위치를 보고 `cd hello-uv` |
 | `ModuleNotFoundError: No module named 'fastapi'` | 패키지를 넣지 않았거나 가상환경을 켜지 않고 `python3 main.py`로 실행했어요. `uv add fastapi` 뒤 `uv run main.py` |
-| `error: Project is already initialized in ...` | 이미 만든 프로젝트 안이에요. `uv init`은 처음 한 번만 쳐요 |
+| `error: Failed to spawn: main.py` | `--no-package` 없이 `uv init`을 쳐서 `main.py` 대신 `src/` 폴더가 생겼어요. 만든 폴더를 지우고 `uv init --no-package 이름`으로 다시 만들어요 |
+| ``error: Cannot initialize a project in ... because `pyproject.toml` already exists`` (uv 0.11은 `error: Project is already initialized in ...`) | 이미 만든 프로젝트 안이에요. `uv init`은 처음 한 번만 쳐요 |
 | 자료에 `pip install 패키지`가 나와요 | 우리 프로젝트에서는 `uv add 패키지`로 바꿔 쳐요 |
 | `.python-version` 숫자가 슬라이드와 달라요 | 컴퓨터에 이미 있던 파이썬을 썼어요. 그대로 써도 돼요 |
 | 노트북에서 ipykernel을 설치하라는 알림이 떠요 | Install 대신 터미널에서 `uv add --dev ipykernel`. 그다음 커널을 다시 골라요 |
@@ -311,7 +314,7 @@ node ../tools/build_player.js slides python-uv-slides.html
 node ../tools/export.js slides python-uv-slides.pdf
 ```
 
-터미널 출력은 `tools/demo.sh`로 uv 0.11.32, Python 3.14.6에서 실제로 실행해 옮겼어요. uv 캐시와 파이썬 설치 폴더를 실습 폴더 안에 새로 만들어서, 파이썬이 없는 컴퓨터처럼 첫 실행에 파이썬을 받아요. lee 컴퓨터는 캐시와 파이썬 폴더를 따로 둬서 처음 받는 모습을 재현했어요. 예전 방식은 uv가 받은 Python 3.14.6을 `python3`로 써서 실행했어요. 예전 방식의 `pip uninstall fastapi` 뒤 남은 10개는 `pip freeze | wc -l`로 셌어요. 노트북 셀 출력은 `tools/run_nb.py`가 hello-uv 복사본의 커널(ipykernel)로 셀을 실행한 결과예요. 33쪽은 `tools/run_nb2.py`가 같은 커널에서 셀을 실행하고, `uv add requests`를 친 뒤, 같은 셀을 다시 실행한 결과예요. 3쪽과 34쪽의 lee 컴퓨터, 31쪽의 pull fatal 메시지도 demo.sh에서 실제 git으로 만들었어요. 출력은 2026-11-08에 다시 실행해서 옮겼어요. VS Code 화면(확장, 커널 고르기)은 이 환경에서 띄울 수 없어서 단순하게 그렸어요. GitHub 자리는 내 컴퓨터의 빈 저장소로 대신하고 주소만 `https://github.com/kim/hello-uv.git`으로 보이게 했어요. 출력의 폴더 주소는 1강처럼 `/home/kim`으로 바꿨어요. `brew install uv`, `winget install` 출력은 이 환경에서 칠 수 없고 버전마다 달라서 옮기지 않았어요. 화면 폭 때문에 뺀 줄은 발표자 노트에 적어 두었어요. 패키지 버전과 걸린 시간(ms)은 실행한 날에 따라 달라요.
+터미널 출력은 `tools/demo.sh`로 uv 0.11.32, Python 3.14.6에서 실제로 실행해 옮겼어요. uv 캐시와 파이썬 설치 폴더를 실습 폴더 안에 새로 만들어서, 파이썬이 없는 컴퓨터처럼 첫 실행에 파이썬을 받아요. lee 컴퓨터는 캐시와 파이썬 폴더를 따로 둬서 처음 받는 모습을 재현했어요. 예전 방식은 uv가 받은 Python 3.14.6을 `python3`로 써서 실행했어요. 예전 방식의 `pip uninstall fastapi` 뒤 남은 10개는 `pip freeze | wc -l`로 셌어요. 노트북 셀 출력은 `tools/run_nb.py`가 hello-uv 복사본의 커널(ipykernel)로 셀을 실행한 결과예요. 33쪽은 `tools/run_nb2.py`가 같은 커널에서 셀을 실행하고, `uv add requests`를 친 뒤, 같은 셀을 다시 실행한 결과예요. 3쪽과 34쪽의 lee 컴퓨터, 31쪽의 pull fatal 메시지도 demo.sh에서 실제 git으로 만들었어요. 출력은 2026-11-08에 다시 실행해서 옮겼어요. 2026-12-19에 프로젝트 만들기를 `uv init --no-package`로 바꾸면서 같은 명령을 uv 0.11.32와 0.14.0에서 다시 쳐 봤어요. 만들어지는 파일과 패키지 버전은 같고, 0.14.0은 파이썬 3.15.3을 받아서 버전 숫자만 달라요. 30쪽의 `Failed to spawn`과 `already exists` 두 메시지는 `UV_NEW`에 0.14.0 uv 경로를 넣고 `bash tools/demo.sh`를 돌려서 실제로 친 결과예요. VS Code 화면(확장, 커널 고르기)은 이 환경에서 띄울 수 없어서 단순하게 그렸어요. GitHub 자리는 내 컴퓨터의 빈 저장소로 대신하고 주소만 `https://github.com/kim/hello-uv.git`으로 보이게 했어요. 출력의 폴더 주소는 1강처럼 `/home/kim`으로 바꿨어요. `brew install uv`, `winget install` 출력은 이 환경에서 칠 수 없고 버전마다 달라서 옮기지 않았어요. 화면 폭 때문에 뺀 줄은 발표자 노트에 적어 두었어요. 패키지 버전과 걸린 시간(ms)은 실행한 날에 따라 달라요.
 
 </details>
 

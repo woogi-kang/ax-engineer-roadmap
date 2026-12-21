@@ -82,6 +82,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     });
   }
+  add("/lectures/projects/", { changeFrequency: "monthly", priority: 0.7 });
+  for (const p of content.projects) {
+    add(`/lectures/projects/${p.dir}/`, { changeFrequency: "monthly", priority: 0.7 });
+  }
   for (const e of content.extras) {
     add(`/extras/${e.dir}/`, { changeFrequency: "monthly", priority: 0.8 });
   }

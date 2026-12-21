@@ -1,0 +1,151 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Download } from "lucide-react";
+import { getProject, load } from "@/lib/content";
+import { plainInline } from "@/lib/inline";
+import { projectFiles, projectText } from "@/lib/project";
+import { PageHead, SecHead } from "@/components/ui";
+import TechnologyMark from "@/components/TechnologyMark";
+import ProjectChecklist from "@/components/ProjectChecklist";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd, learningResourceJsonLd, pageMeta } from "@/lib/seo";
+import "../projects.css";
+
+type Params = { params: Promise<{ dir: string }> };
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return load().projects.map((p) => ({ dir: p.dir }));
+}
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
+  const p = getProject((await params).dir);
+  return pageMeta({
+    path: `/lectures/projects/${p.dir}/`,
+    title: `${p.title} · ${p.stageTitle} 미니 프로젝트`,
+    description: `${p.stageTitle} 과목을 마친 뒤 혼자 해 보는 복습 프로젝트예요. ${plainInline(p.goal)}.`,
+    type: "article",
+    section: p.stageTitle,
+    keywords: [p.title, `${p.stageTitle} 미니 프로젝트`, `${p.stageTitle} 복습`, "개발 기초 실습 과제", "무료 개발 강의"],
+  });
+}
+
+function Files({ dir, kind }: { dir: string; kind: "starter" | "solution" }) {
+  const files = projectFiles(dir, kind);
+  if (!files.length) return null;
+  return (
+    <div className="proj-files">
+      {files.map((f) => (
+        <a className="btn" key={f} href={`/projects/${encodeURIComponent(dir)}/${kind}/${encodeURIComponent(f)}`} download={f}><Download aria-hidden />{f}</a>
+      ))}
+    </div>
+  );
+}
+
+export default async function ProjectPage({ params }: Params) {
+  const p = getProject((await params).dir);
+  const { stages } = load();
+  const stage = stages[p.stageNo - 1];
+  const t = await projectText(p.dir);
+  const hasStarter = projectFiles(p.dir, "starter").length > 0;
+  return (
+    <div className="proj">
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([
+            ["개발 기초", "/lectures/"],
+            [p.stageTitle, `/lectures/#stage-${p.stageNo}`],
+            [p.title, `/lectures/projects/${p.dir}/`],
+          ]),
+          learningResourceJsonLd({
+            name: `${p.stageTitle} 미니 프로젝트 · ${p.title}`,
+            description: plainInline(p.goal),
+            path: `/lectures/projects/${p.dir}/`,
+            educationalLevel: p.level,
+            teaches: plainInline(p.goal),
+            isPartOfName: `개발 기초 · ${p.stageTitle}`,
+            isPartOfPath: "/lectures/",
+            keywords: [p.stageTitle, "미니 프로젝트", p.title],
+          }),
+        ]}
+      />
+      <PageHead
+        crumb={[["개발 기초", "/lectures/"], [p.stageTitle, `/lectures/#stage-${p.stageNo}`], ["미니 프로젝트", "/lectures/projects/"]]}
+        icon={<TechnologyMark tools={[stage.logo]} />}
+        eyebrow={`${p.stageTitle} 미니 프로젝트 · ${p.level}`}
+        title={p.title}
+        lede={<span dangerouslySetInnerHTML={{ __html: t.lede.replace(/^<p>|<\/p>\s*$/g, "") }} />}
+        acts={hasStarter ? <a className="btn pri" href="#prep"><Download aria-hidden />시작 파일 받기</a> : undefined}
+      />
+      <dl className="proj-meta">
+        <div><dt>예상 시간</dt><dd>{p.hours}시간</dd></div>
+        <div><dt>복습 범위</dt><dd>{p.stageTitle} {p.range}</dd></div>
+        <div><dt>단계</dt><dd>{t.steps.length}단계</dd></div>
+      </dl>
+
+      <section className="sec" id="done">
+        <SecHead title="완성하면" />
+        <div className="prose" dangerouslySetInnerHTML={{ __html: t.done }} />
+      </section>
+
+      <section className="sec" id="prep">
+        <SecHead title="준비" />
+        <div className="prose" dangerouslySetInnerHTML={{ __html: t.prep }} />
+        <Files dir={p.dir} kind="starter" />
+      </section>
+
+      <section className="sec" id="steps">
+        <SecHead title="단계" />
+        <ol className="proj-steps">
+          {t.steps.map((s, i) => (
+            <li key={i} id={`step-${i + 1}`}>
+              <h3><span className="n">{i + 1}</span>{s.title}</h3>
+              <div className="prose" dangerouslySetInnerHTML={{ __html: s.html }} />
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="sec" id="check">
+        <SecHead title="마무리 체크리스트" />
+        <ProjectChecklist dir={p.dir} items={t.checklist} />
+      </section>
+
+      <section className="sec" id="more">
+        <SecHead title="더 해 보기" />
+        <div className="prose" dangerouslySetInnerHTML={{ __html: t.more }} />
+      </section>
+
+      <section className="sec" id="answer">
+        <SecHead title="예시 답안" />
+        <details className="proj-answer">
+          <summary>예시 답안 열기<span>다 해 본 뒤에 열어 보세요</span></summary>
+          <div className="prose" dangerouslySetInnerHTML={{ __html: t.answer }} />
+          <Files dir={p.dir} kind="solution" />
+        </details>
+      </section>
+
+      <section className="sec" id="review">
+        <SecHead title="복습하는 강의" />
+        <ul className="proj-review">
+          {p.reviewed.map((c) => (
+            <li key={c.dir}><Link href={`/chapters/${c.dir}/`}><span className="n">{c.seq}</span>{c.title}</Link></li>
+          ))}
+        </ul>
+      </section>
+
+      <nav className="pn chapter-pager" aria-label="이전, 다음">
+        <Link href={`/chapters/${p.prev.dir}/`}>
+          <span><small>이전 강의</small><b>{p.prev.label} · {p.prev.title}</b></span>
+        </Link>
+        {p.next ? (
+          <Link className="r" href={`/chapters/${p.next.dir}/`}>
+            <span><small>다음 과목</small><b>{p.next.label} · {p.next.title}</b></span>
+          </Link>
+        ) : (
+          <Link className="r" href="/lectures/projects/">
+            <span><small>다음</small><b>미니 프로젝트 목록</b></span>
+          </Link>
+        )}
+      </nav>
+    </div>
+  );
+}
