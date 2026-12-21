@@ -1,0 +1,10 @@
+서버 안내: '우리 카페'의 메뉴 가격, 영업시간, 주문을 다루는 서버예요.
+- get_price (읽기만: True)
+- get_hours (읽기만: True)
+- place_order (읽기만: None)
+- find_order (읽기만: True)
+place_order 인자: {"type": "object", "properties": {"menu": {"enum": ["아메리카노", "라떼", "레몬 에이드"], "type": "string"}, "qty": {"description": "잔 수", "maximum": 20, "minimum": 1, "type": "integer"}}, "required": ["menu", "qty"]}
+place_order 결과: {"properties": {"order_id": {"type": "string"}, "menu": {"type": "string"}, "qty": {"type": "integer"}, "total": {"type": "integer"}}, "required": ["order_id", "menu", "qty", "total"], "title": "Order", "type": "object"}
+주문: {'order_id': 'A1', 'menu': '라떼', 'qty': 2, 'total': 9000}
+없는 주문: True Error executing tool find_order: A9 주문이 없어요.
+Tool 'find_order' failed: 'Error executing tool find_order: A9 주문이 없어요.'

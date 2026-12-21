@@ -1,0 +1,278 @@
+# 도구 호출과 MCP 3강 · MCP 서버 만들기
+
+> 2강의 열 줄짜리 서버를 쓸 만한 카페 서버로 키워요. 가격과 영업시간을 알려 주는 읽기 도구, 주문을 받아 파일에 저장하는 쓰기 도구, 주문을 찾는 도구를 만들어요. 인자는 `Literal`과 `Field`로 범위를 막고, 결과는 Pydantic 모델로 돌려줘 `outputSchema`가 생기게 하고, 실패는 `ToolError`로 알려요. 다 만든 서버를 MCP Inspector로 하나씩 불러 보고, Claude Code에 등록해서 연결까지 확인해요. LLM 5강의 Pydantic과 2강의 `MCPServer`를 이어서 써요.
+
+<!-- curriculum:top -->
+
+(python3 tools/build_readme.py가 채워요)
+
+<!-- /curriculum:top -->
+
+> 출력 칸은 `mcp` 2.4.0, MCP Inspector 2.20.0, Claude Code 2.1.353으로 실제로 실행한 결과예요. 이 강의는 모델을 부르지 않아요.
+
+## 학습 목표
+
+- 도구 네 개를 가진 MCP 서버를 만들고, 읽기만 하는 도구에 `read_only_hint`를 달아요.
+- `Literal`과 `Annotated[int, Field(ge=1, le=20)]`로 인자를 막으면 `inputSchema`가 어떻게 바뀌는지 봐요.
+- Pydantic 모델을 돌려주면 `structuredContent`와 `outputSchema`가 생기는 것을 확인해요.
+- `ToolError`로 실패를 알리면 클라이언트가 `isError: true`를 받는다는 것을 봐요.
+- MCP Inspector CLI로 도구를 불러 보고, `claude mcp add`로 Claude Code에 등록해요.
+
+## 시작하기 전에
+
+| 할 일 | 강의 |
+| --- | :---: |
+| 파일 읽고 쓰기, `pathlib`, `json` | 파이썬 백엔드 1강 |
+| Pydantic 모델, `Literal`, `Field` | LLM API와 프롬프팅 5강 |
+| `MCPServer`, `@mcp.tool()`, stdio, `Client` | 2강 |
+
+MCP Inspector는 Node.js의 `npx`로 실행해요(자바스크립트 과목에서 설치했어요). Claude Code는 설치되어 있으면 5번을 따라 하고, 없으면 출력만 읽어요.
+
+## 구성
+
+슬라이드는 출력을 채운 뒤 만들어요. 쪽 번호는 계획이에요.
+
+| 파트 | 쪽 | 내용 |
+| --- | :---: | --- |
+| 들어가기 | 3~5 | 열 줄 서버에서 카페 서버로, 도구 네 개 지도 |
+| 1 · 읽기 도구 | 6~10 | `get_price`, `get_hours`, `Literal`, `read_only_hint` |
+| 2 · 쓰기 도구 | 11~16 | `place_order`, `Field`로 범위 막기, `orders.json`, Pydantic 결과 |
+| 3 · 실패 알리기 | 17~20 | `ToolError`, `isError`, 인자 검사 실패 |
+| 4 · Inspector로 불러 보기 | 21~26 | CLI로 `tools/call`, 브라우저 화면, 직접 클라이언트와 비교 |
+| 5 · Claude Code에 붙이기 | 27~31 | `claude mcp add`, `claude mcp list`, local과 project 범위, `.mcp.json` |
+| 6 · 실제 상황 | 32~34 | 사내 주문 시스템을 MCP로, 쓰기 도구는 적게 |
+| 정리 | 35 | 한 장 요약 |
+
+## 핵심 개념
+
+```
+cafe_server.py
+ ├─ get_price(menu)          읽기만   ─▶ "라떼은(는) 4500원이에요."
+ ├─ get_hours(day)           읽기만   ─▶ "오전 10시부터 오후 8시까지"
+ ├─ place_order(menu, qty)   쓰기     ─▶ Order {order_id, menu, qty, total}  → orders.json에 저장
+ └─ find_order(order_id)     읽기만   ─▶ Order 또는 ToolError("A9 주문이 없어요.")
+```
+
+- **inputSchema**는 도구 인자의 모양이에요. 타입 힌트에서 만들어지고, 모델은 이것만 보고 인자를 채워요. `Literal`로 고를 값을, `Field`로 범위를 정하면 서버가 범위 밖 값을 실행 전에 막아요.
+- **outputSchema**는 결과의 모양이에요. Pydantic 모델을 돌려주면 생기고, 결과는 글자(`content`)와 함께 JSON(`structuredContent`)으로도 가요. 받는 쪽 프로그램이 글자를 다시 읽지 않아도 돼요.
+- **도구 오류**는 서버가 멈추는 게 아니라 `isError: true`인 결과예요. 모델은 오류 글을 읽고 다르게 다시 시도할 수 있어요.
+- **read_only_hint**는 "이 도구는 아무것도 바꾸지 않아요"라는 힌트예요. 호스트는 이걸 보고 쓰기 도구에만 사람 확인을 붙일 수 있어요. 힌트일 뿐이라 믿을 만한 서버에서만 믿어요(5강).
+
+## 실습
+
+이 강의 폴더의 [src](./src)를 프로젝트 폴더에 복사해요.
+
+### 1. 읽기 도구
+
+[src/cafe_server.py](./src/cafe_server.py)의 앞부분이에요.
+
+```python
+mcp = MCPServer("cafe", instructions="'우리 카페'의 메뉴 가격, 영업시간, 주문을 다루는 서버예요.")
+
+
+@mcp.tool(annotations=ToolAnnotations(read_only_hint=True))
+def get_price(menu: str) -> str:
+    """메뉴 이름을 받아 가격을 알려 줘요. 메뉴는 아메리카노, 라떼, 레몬 에이드예요."""
+    if menu not in PRICES:
+        raise ToolError(f"'{menu}'은(는) 메뉴에 없어요.")
+    return f"{menu}은(는) {PRICES[menu]}원이에요."
+
+
+@mcp.tool(annotations=ToolAnnotations(read_only_hint=True))
+def get_hours(day: Literal["평일", "주말"]) -> str:
+    """평일 또는 주말의 영업시간을 알려 줘요."""
+    return HOURS[day]
+```
+
+- `instructions`는 서버 전체의 안내문이에요. 호스트가 모델에게 함께 보여 줄 수 있어요.
+- 1강의 `get_price`는 없는 메뉴에 안내 문장을 돌려줬어요. 여기서는 `ToolError`를 던져 "실패한 결과"라는 것을 분명히 해요.
+
+### 2. 쓰기 도구
+
+```python
+class Order(BaseModel):
+    order_id: str
+    menu: str
+    qty: int
+    total: int
+
+
+@mcp.tool()
+def place_order(menu: Menu, qty: Annotated[int, Field(ge=1, le=20, description="잔 수")]) -> Order:
+    """주문을 하나 받아 저장하고, 주문 번호와 합계를 돌려줘요."""
+    orders = load_orders()
+    order = Order(order_id=f"A{len(orders) + 1}", menu=menu, qty=qty, total=PRICES[menu] * qty)
+    orders[order.order_id] = order.model_dump()
+    save_orders(orders)
+    return order
+```
+
+- 합계는 모델이 아니라 서버 코드가 계산해요. LLM 3강에서 모델이 합계를 틀렸던 것을 도구로 막았어요.
+- `Annotated[int, Field(...)]`는 "정수인데 1 이상 20 이하"라는 뜻이에요. 범위 밖 값은 함수가 실행되기 전에 막혀요.
+- 주문은 서버 파일 옆의 `orders.json`에 저장해요. 서버를 껐다 켜도 남아요.
+
+[src/test_client.py](./src/test_client.py)로 도구 목록, 스키마, 주문과 없는 주문 찾기를 확인해요.
+
+```bash
+uv run test_client.py
+```
+
+```
+서버 안내: '우리 카페'의 메뉴 가격, 영업시간, 주문을 다루는 서버예요.
+- get_price (읽기만: True)
+- get_hours (읽기만: True)
+- place_order (읽기만: None)
+- find_order (읽기만: True)
+place_order 인자: {"type": "object", "properties": {"menu": {"enum": ["아메리카노", "라떼", "레몬 에이드"], "type": "string"}, "qty": {"description": "잔 수", "maximum": 20, "minimum": 1, "type": "integer"}}, "required": ["menu", "qty"]}
+place_order 결과: {"properties": {"order_id": {"type": "string"}, "menu": {"type": "string"}, "qty": {"type": "integer"}, "total": {"type": "integer"}}, "required": ["order_id", "menu", "qty", "total"], "title": "Order", "type": "object"}
+주문: {'order_id': 'A1', 'menu': '라떼', 'qty': 2, 'total': 9000}
+없는 주문: True Error executing tool find_order: A9 주문이 없어요.
+Tool 'find_order' failed: 'Error executing tool find_order: A9 주문이 없어요.'
+```
+
+- `place_order`만 `읽기만: None`이에요. 쓰기 도구라 힌트를 달지 않았어요.
+- `menu`는 고를 값(`enum`), `qty`는 범위(`minimum`, `maximum`)가 스키마에 들어갔어요.
+- `place_order 결과`가 `outputSchema`예요. `Order`의 칸이 그대로 들어 있어요.
+- `Tool 'find_order' failed: …` 줄은 서버가 표준 오류(stderr)에 남긴 기록이에요. 클라이언트는 `is_error`가 `True`인 결과를 받았어요.
+
+### 3. MCP Inspector로 불러 보기
+
+MCP Inspector는 MCP 서버를 시험하는 공식 도구예요. `--cli`를 붙이면 터미널에서, 빼면 브라우저 화면에서 써요.
+
+```bash
+npx -y @modelcontextprotocol/inspector --cli uv run cafe_server.py \
+  --method tools/call --tool-name place_order --tool-arg "menu=레몬 에이드" --tool-arg qty=3
+```
+
+```
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"order_id\":\"A1\",\"menu\":\"레몬 에이드\",\"qty\":3,\"total\":15000}"
+    }
+  ],
+  "structuredContent": {
+    "order_id": "A1",
+    "menu": "레몬 에이드",
+    "qty": 3,
+    "total": 15000
+  },
+  "isError": false
+}
+```
+
+같은 결과가 `content`에는 JSON 글자로, `structuredContent`에는 JSON 그대로 들어 있어요.
+
+범위 밖 값을 넣어 봐요.
+
+```bash
+npx -y @modelcontextprotocol/inspector --cli uv run cafe_server.py \
+  --method tools/call --tool-name place_order --tool-arg menu=라떼 --tool-arg qty=0
+```
+
+```
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Error executing tool place_order: 1 validation error for place_orderArguments\nqty\n  Input should be greater than or equal to 1 [type=greater_than_equal]\n    For further information visit https://errors.pydantic.dev/2.14/v/greater_than_equal"
+    }
+  ],
+  "isError": true
+}
+Tool 'place_order' rejected arguments: ['qty']
+{"error":{"code":"tool_is_error","message":"Tool 'place_order' returned isError:true."}}
+```
+
+없는 메뉴도 불러 봐요.
+
+```bash
+npx -y @modelcontextprotocol/inspector --cli uv run cafe_server.py \
+  --method tools/call --tool-name get_price --tool-arg "menu=녹차 라떼"
+```
+
+```
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Error executing tool get_price: '녹차 라떼'은(는) 메뉴에 없어요."
+    }
+  ],
+  "isError": true
+}
+Tool 'get_price' failed: "Error executing tool get_price: '녹차 라떼'은(는) 메뉴에 없어요."
+{"error":{"code":"tool_is_error","message":"Tool 'get_price' returned isError:true."}}
+```
+
+두 경우 모두 서버는 멈추지 않고 `isError: true`인 결과를 돌려줬어요. 맨 아래 `{"error": …}` 줄은 Inspector가 "도구가 오류를 돌려줬다"고 덧붙인 거예요. `--cli`를 빼고 실행하면 브라우저에 화면이 열리고, 같은 일을 버튼으로 할 수 있어요.
+
+### 4. Claude Code에 붙이기
+
+프로젝트 폴더에서 서버를 등록해요. `--` 뒤가 서버를 켜는 명령이에요.
+
+```bash
+claude mcp add cafe -- uv run cafe_server.py
+claude mcp list
+```
+
+```
+Added stdio MCP server cafe with command: python cafe_server.py to local config
+File modified: ~/.claude.json [project: ~/cafe-mcp]
+
+Checking MCP server health…
+
+cafe: python cafe_server.py - √ Connected
+```
+
+- 출력의 명령(`python cafe_server.py`)은 강사 컴퓨터에서 등록한 모양이에요. 여러분 화면에는 `uv run cafe_server.py`가 보여요.
+- 범위를 안 적으면 `local`이에요. 이 폴더에서 나만 써요. `--scope project`로 등록하면 폴더에 `.mcp.json`이 생겨 Git으로 팀원과 나눌 수 있어요. 팀원은 처음 쓸 때 이 서버를 허락할지 질문을 받아요.
+- `√ Connected`가 보이면 Claude Code를 켜고 "라떼 두 잔 주문해 줘"라고 해 봐요. Claude Code는 MCP 도구를 부르기 전에 허락을 물어요. 무엇을 실행할지 마지막으로 정하는 건 사람이에요.
+- 다 쓰면 `claude mcp remove cafe`로 지워요.
+
+## 명령어 요약
+
+| 코드 | 하는 일 |
+| --- | --- |
+| `MCPServer("이름", instructions="…")` | 서버와 안내문 |
+| `@mcp.tool(annotations=ToolAnnotations(read_only_hint=True))` | 읽기만 하는 도구 |
+| `Literal[...]`, `Annotated[int, Field(ge=1, le=20)]` | 고를 값, 범위 |
+| Pydantic 모델 돌려주기 | `structuredContent`, `outputSchema` |
+| `raise ToolError("…")` | `isError: true` 결과 |
+| `npx -y @modelcontextprotocol/inspector --cli 명령 --method tools/call …` | 터미널에서 도구 시험 |
+| `claude mcp add 이름 -- 명령`, `claude mcp list`, `claude mcp remove 이름` | Claude Code에 등록, 확인, 지우기 |
+
+## 문제 해결
+
+| 메시지·증상 | 원인 | 해결 |
+| --- | --- | --- |
+| `claude mcp list`에 `✗ Failed to connect` | 등록한 폴더가 아닌 곳에서 켰거나, `uv run`이 `mcp` 패키지를 못 찾아요 | 프로젝트 폴더에서 등록하고, `uv run cafe_server.py`가 혼자 켜지는지 먼저 봐요 |
+| `Pending approval` | `--scope project`로 등록한 서버는 처음에 허락이 필요해요 | `claude`를 켜고 묻는 창에서 허락해요 |
+| `orders.json`이 엉뚱한 폴더에 생겨요 | 상대 경로를 썼어요. 호스트가 서버를 다른 폴더에서 켤 수 있어요 | `Path(__file__).resolve().parent`로 서버 파일 옆에 둬요 |
+| Inspector가 `npx` 설치를 묻고 멈춰요 | 처음 받는 패키지예요 | `npx -y`를 붙여요 |
+
+## 강사용
+
+<details>
+<summary>출력 채우기와 파일 구조</summary>
+
+```bash
+uv run --with "mcp==2.4.0" tools/gen_responses.py
+python3 ../tools/fill_llm_responses.py 155-mcp-server
+```
+
+- `gen_responses.py`는 Claude Code 장면을 임시 폴더(`~/cafe-mcp`로 바꿔 적음)에서 등록했다가 지워요. 실행하는 컴퓨터의 `~/.claude.json`에 잠깐 기록이 생겼다가 사라져요.
+- 출력은 2026-12-21 클라우드 작업 컴퓨터에서 받았어요. `mcp` 2.4.0, MCP Inspector 2.20.0(`npx`, Node.js 22), Claude Code 2.1.353.
+- `--scope project`로 등록하면 `claude mcp list`가 `⏸ Pending approval (run claude here and approve when asked)`를 보여 줘요(같은 날 확인).
+- 도구 결과에 그림 넣기, 진행률 알리기, 도구 목록 바뀜 알림, 서버 시작·종료 처리(lifespan)는 3강에서 다루지 않아요.
+
+</details>
+
+---
+
+<!-- curriculum:nav -->
+
+(python3 tools/build_readme.py가 채워요)
+
+<!-- /curriculum:nav -->
