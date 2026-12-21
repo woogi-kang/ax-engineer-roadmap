@@ -67,7 +67,7 @@ o = [sec("config")] + head(P3, "설정 파일은 각자 읽는 도구가 있고,
 CFGS = [("vite.config.ts", "Vite", "개발 서버와 build 설정 (React 플러그인)", "포트를 바꿀 때 (5파트)"),
         ("tsconfig.json  .app  .node", "TypeScript", "타입 검사 규칙, 세 파일이 나눠 맡아요", "거의 안 고쳐요 (4강)"),
         (".oxlintrc.json", "oxlint", "npm run lint의 코드 검사 규칙", "ESLint를 고르면 eslint.config.js"),
-        (".gitignore", "Git", "node_modules, dist는 GitHub에 안 올려요", "터미널과 Git 2강에서 배운 그 파일"),
+        (".gitignore", "Git", "node_modules, dist는 GitHub에 안 올려요", "터미널과 Git 4강에서 배운 그 파일"),
         ("package-lock.json", "npm", "설치한 패키지의 정확한 버전 기록", "npm install이 고쳐요"),
         ("README.md", "사람", "프로젝트 설명서", "내 설명으로 바꿔도 돼요")]
 HY = 196
@@ -269,7 +269,7 @@ tb = Browser(1050, 196, 774, SC["cafe"]["shot"], "localhost:5173", h_css=300, ta
 o.append(tb.html())
 o.append(box(2, 1050 + 110 - 4, 196 + 4, 308, 40, GR, 4, 10))
 o.append(note(96, ex.top + ex.h + 40, 900, "index.html에서 고치는 곳은 head 안의 이런 줄이에요. body의 #root는 그대로 둬요.", SUB, 26, rise(3)))
-W("xtitle", o, "브라우저 탭에는 아직 my-cafe라고 나와요. 탭 이름은 App.tsx가 아니라 index.html의 title에 있어요. title을 우리 카페로 바꾸고, html의 lang도 en에서 ko로 바꿔요. HTML과 CSS 2강에서 본 것처럼 lang은 이 페이지가 한국어라고 알려 주는 속성이에요. 저장하면 탭 이름이 바로 바뀌어요. index.html에서 고치는 곳은 이렇게 head 안의 줄이에요. body의 #root와 script 줄은 그대로 둬요." + SHOT + " 탭 그림의 글자는 그때 Chromium이 알려 준 document.title 값으로 그렸어요.")
+W("xtitle", o, "브라우저 탭에는 아직 my-cafe라고 나와요. 탭 이름은 App.tsx가 아니라 index.html의 title에 있어요. title을 우리 카페로 바꾸고, html의 lang도 en에서 ko로 바꿔요. HTML과 CSS 1강에서 본 것처럼 lang은 이 페이지가 한국어라고 알려 주는 속성이에요. 저장하면 탭 이름이 바로 바뀌어요. index.html에서 고치는 곳은 이렇게 head 안의 줄이에요. body의 #root와 script 줄은 그대로 둬요." + SHOT + " 탭 그림의 글자는 그때 Chromium이 알려 준 document.title 값으로 그렸어요.")
 
 # which file
 o = [sec("xwhich")] + head(P5, "무엇을 바꾸고 싶은지 보면 고칠 파일이 정해져요", GR)

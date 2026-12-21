@@ -135,7 +135,7 @@ o.append(box(2, *pbox(X, Y, 612, 1136, 1808, 1262, 4), BRW, 5))
 o.append(box(3, *pbox(X, Y, 2168, 210, 2398, 260, 4), DATA, 4))
 RX = 1450
 o.append(p(f"position:absolute;left:{RX}px;top:250px;width:374px;font-size:30px;font-weight:900;color:{BL}", "적고 Run을 눌러요", fade(1)))
-o.append(note(RX, 300, 374, "SQL 9강에서 psql로 하던 일을 브라우저에서 해요", SUB, 24, fade(1)))
+o.append(note(RX, 300, 374, "SQL 1~8강에서 psql로 하던 일을 브라우저에서 해요", SUB, 24, fade(1)))
 o.append(p(f"position:absolute;left:{RX}px;top:470px;width:374px;font-size:30px;font-weight:900;color:{DATA}", "Role postgres", fade(3)))
 o.append(note(RX, 520, 374, "모든 표를 다루는 관리자 역할로 돌아요. 2강의 pg도 이 역할로 붙어요", SUB, 24, fade(3)))
 o.append(p(f"position:absolute;left:{RX}px;top:690px;width:374px;font-size:30px;font-weight:900;color:{BRW}", "결과 한 줄", fade(2)))

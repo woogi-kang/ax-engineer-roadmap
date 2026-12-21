@@ -331,7 +331,7 @@ o.append(cursor_off(4))
 o.append(b2.html())
 o.append(p(f"position:absolute;left:960px;top:{196 + b1.h + 14}px;font-size:24px;font-weight:700;color:{SUB}", "비우기를 누르면", fade(4)))
 o.append(p(f"position:absolute;left:960px;top:{196 + b1.h + 60 + b2.h + 18}px;font-family:{MONO};font-size:22px;color:{LSC}", "cart: " + e(SP["cart_cleared"]["ls"]), fade(5)))
-W("cart", o, "장바구니 페이지를 만들어요. components/CartList.tsx는 'use client' 파일이에요. items와 clear를 골라서 목록, 합계, 비우기 버튼을 그려요. 합계는 자바스크립트 5강에서 배운 reduce로 가격 곱하기 잔 수를 더해요. app/cart/page.tsx는 서버 컴포넌트 그대로 CartList만 둬요. 아메리카노 3잔, 모카 1잔을 담고 /cart를 열면 두 줄 아래에 합계 19000원이 보여요. 메뉴 줄은 장바구니 4잔이에요. 비우기를 누르면 메뉴 줄은 0잔, 목록 자리는 장바구니가 비어 있어요가 되고, localStorage의 cart도 빈 items로 바뀌어요." + " CartList 코드는 className을 빼고 줄여 보여 줘요." + SHOT)
+W("cart", o, "장바구니 페이지를 만들어요. components/CartList.tsx는 'use client' 파일이에요. items와 clear를 골라서 목록, 합계, 비우기 버튼을 그려요. 합계는 자바스크립트 6강에서 배운 reduce로 가격 곱하기 잔 수를 더해요. app/cart/page.tsx는 서버 컴포넌트 그대로 CartList만 둬요. 아메리카노 3잔, 모카 1잔을 담고 /cart를 열면 두 줄 아래에 합계 19000원이 보여요. 메뉴 줄은 장바구니 4잔이에요. 비우기를 누르면 메뉴 줄은 0잔, 목록 자리는 장바구니가 비어 있어요가 되고, localStorage의 cart도 빈 items로 바뀌어요." + " CartList 코드는 className을 빼고 줄여 보여 줘요." + SHOT)
 
 o = [sec("navcart")] + head(P8, "메뉴 줄을 눌러 /cart로 가도 장바구니는 그대로예요")
 cm = menu_cut(96, 196, 640, "nav_menu2")
