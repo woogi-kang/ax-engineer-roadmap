@@ -1,0 +1,75 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "116-supabase-storage 덱의 터미널 화면(챕터 도구로 실제 실행한 출력)",
+ "cells": [
+  {
+   "id": "why2-1",
+   "page": 4,
+   "title": "public 폴더에 사진을 넣어도 켜 둔 서버는 몰라요",
+   "part": "1 · 왜 필요한가",
+   "steps": [
+    {
+     "cmd": "curl -s -o /dev/null -w \"%{http_code}\\n\" http://localhost:3116/images/new.jpg",
+     "out": [
+      "200"
+     ]
+    },
+    {
+     "cmd": "cp vanilla.jpg public/images/",
+     "out": []
+    },
+    {
+     "cmd": "curl -s -o /dev/null -w \"%{http_code}\\n\" http://localhost:3116/images/vanilla.jpg",
+     "out": [
+      "404",
+      "(npm run start를 껐다 다시 켰어요)"
+     ]
+    },
+    {
+     "cmd": "curl -s -o /dev/null -w \"%{http_code}\\n\" http://localhost:3116/images/vanilla.jpg",
+     "out": [
+      "200",
+      "(npm run build 뒤 npm run start)"
+     ]
+    },
+    {
+     "cmd": "curl -s -o /dev/null -w \"%{http_code}\\n\" http://localhost:3116/images/vanilla.jpg",
+     "out": [
+      "200"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "puburl-2",
+   "page": 15,
+   "title": "getPublicUrl은 주소 글자만 만들어요",
+   "part": "3 · 하나씩 보기",
+   "steps": [
+    {
+     "cmd": "curl … 1797311946943.jpg",
+     "out": [
+      "200 image/jpeg 29594",
+      "getPublicUrl(\"no-such-file.jpg\")를 열면",
+      "400 {\"statusCode\":\"404\",\"error\":\"not_found\",\"message\":\"Object not found\",\"code\":\"NoSuchKey\"}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cmp2-1",
+   "page": 26,
+   "title": "표는 서버 코드가 지키고, 파일은 Storage 정책이 지켜요",
+   "part": "4 · 비교",
+   "steps": [
+    {
+     "cmd": "curl \"…/rest/v1/menus\" -H \"apikey: …\"",
+     "out": [
+      "[]"
+     ]
+    }
+   ]
+  }
+ ]
+}
