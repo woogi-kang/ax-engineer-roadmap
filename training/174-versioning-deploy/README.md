@@ -4,7 +4,9 @@
 
 <!-- curriculum:top -->
 
-(python3 tools/build_readme.py가 채워요)
+| 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
+| --- | --- | --- |
+| [브라우저로 열기](https://axroadmap.com/decks/174-versioning-deploy/versioning-deploy-slides.html) · [PDF 받기](https://axroadmap.com/decks/174-versioning-deploy/versioning-deploy-slides.pdf) | [LLM 운영 4강 · 가드레일과 보안](../173-guardrails) | 준비 중 |
 
 <!-- /curriculum:top -->
 
@@ -25,7 +27,7 @@
 | 프롬프트 파일, 리뷰 평가셋, 통과 기준 | 3강 |
 | 요청마다 JSON 한 줄 기록 | 2강 |
 | `init_chat_model` | LangChain과 LangGraph 1강 |
-| `try`/`except` | 파이썬 백엔드 1강 |
+| `try`/`except` | FastAPI 1강 |
 
 ## 구성
 
@@ -281,6 +283,6 @@ node ../tools/export.js slides versioning-deploy-slides.pdf
 
 <!-- curriculum:nav -->
 
-(python3 tools/build_readme.py가 채워요)
+[← 이전: LLM 운영 4강 · 가드레일과 보안](../173-guardrails) · [커리큘럼](../README.md)
 
 <!-- /curriculum:nav -->

@@ -4,7 +4,9 @@
 
 <!-- curriculum:top -->
 
-(python3 tools/build_readme.py가 채워요)
+| 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
+| --- | --- | --- |
+| [브라우저로 열기](https://axroadmap.com/decks/146-embeddings/embeddings-slides.html) · [PDF 받기](https://axroadmap.com/decks/146-embeddings/embeddings-slides.pdf) | [RAG 1강 · 왜 RAG인가](../145-why-rag) | [RAG 3강 · 문서 나누기](../147-chunking) |
 
 <!-- /curriculum:top -->
 
@@ -173,6 +175,6 @@ node ../tools/export.js slides embeddings-slides.pdf
 
 <!-- curriculum:nav -->
 
-(python3 tools/build_readme.py가 채워요)
+[← 이전: RAG 1강 · 왜 RAG인가](../145-why-rag) · [커리큘럼](../README.md) · [다음: RAG 3강 · 문서 나누기 →](../147-chunking)
 
 <!-- /curriculum:nav -->

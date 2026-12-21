@@ -1,0 +1,3 @@
+# 119 Firebase 3 (Auth) 범위
+
+119 Firebase 3 (Auth)는 코드 태그 f118에서 f119로 가요. 이메일 가입·로그인과 구글 팝업(`signInWithPopup`, 이 환경에서 팝업은 실행하지 못해 콘솔 그림 자리로 둬요), `/api/session`의 `createSessionCookie`와 httpOnly 쿠키 `__session`, `lib/auth.ts`의 `verifySessionCookie(value, true)`, `proxy.ts`로 `/my-orders` 막기, 주문을 Firestore `orders`로 옮기고(`userId`, 이름 칸 없앰, 로그인해야 주문) `/my-orders`에서 `where("userId", "==", user.uid)`로 읽기, 규칙 `allow read: if request.auth.uid == resource.data.userId;`(규칙은 거르개가 아니라서 `where`를 빼면 `permission-denied`)와 Supabase RLS 비교를 다뤄요. 예시 계정은 a@example.com, b@example.com이에요. 이메일 인증, 비밀번호 재설정, 관리자 권한, 커스텀 클레임은 119에서 다루지 않아요.

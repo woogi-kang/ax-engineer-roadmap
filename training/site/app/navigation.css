@@ -54,17 +54,40 @@
 .icon-btn.sf:hover { border-color: var(--ac-line); background: var(--ac-s); color: var(--ac); }
 .sf-label { font-size: var(--fs-sm); font-weight: var(--fw-medium); color: var(--sub); }
 .sf-kbd { font-family: var(--font-mono); font-size: var(--fs-xs); padding: 1px 6px; border-radius: var(--r-s); background: var(--card); color: var(--mute); border: 1px solid var(--line); }
+.gh-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 11px;
+  border-radius: var(--r-full);
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  white-space: nowrap;
+  flex: none;
+  transition: background-color var(--t-fast), border-color var(--t-fast), color var(--t-fast);
+}
+.gh-btn:hover { border-color: var(--ac-line); background: var(--ac-s); color: var(--ac); }
+.gh-mark { width: 16px; height: 16px; flex: none; }
+.gh-star-meta { display: inline-flex; align-items: center; gap: 3px; padding-left: 6px; border-left: 1px solid var(--line); color: var(--sub); font-family: var(--font-mono); line-height: 1; }
+.gh-btn:hover .gh-star-meta { border-left-color: var(--ac-line); color: var(--ac); }
+.gh-star-ic { width: 12px; height: 12px; flex: none; color: #d97706; fill: #d97706; }
+:root[data-theme="dark"] .gh-star-ic { color: #fbbf24; fill: #fbbf24; }
+.gh-count { font-variant-numeric: tabular-nums; }
 .side-tg { display: none; }
 .shell > .side { display: none; }
 
 /* 긴 교안에서는 목차를 본문 옆에 고정해 둘 수 있어요. */
 @media (min-width: 961px) {
-  body:has(.chapter-reading) .side-tg { display: inline-flex; }
-  :root:not([data-side="closed"]) .shell:has(.chapter-reading) {
+  body:has(:is(.chapter-reading, .proj-page)) .side-tg { display: inline-flex; }
+  :root:not([data-side="closed"]) .shell:has(:is(.chapter-reading, .proj-page)) {
     display: grid;
     grid-template-columns: var(--side-w) minmax(0, 1fr);
   }
-  :root:not([data-side="closed"]) .shell:has(.chapter-reading) > .side {
+  :root:not([data-side="closed"]) .shell:has(:is(.chapter-reading, .proj-page)) > .side {
     display: block;
     position: sticky;
     width: auto;
@@ -90,6 +113,8 @@
 @media (max-width: 480px) {
   .tn .jobs-suffix { display: none; }
   .icon-btn { min-width: 34px; height: 34px; padding: 0 6px; }
+  .gh-btn { min-width: 34px; height: 34px; padding: 0 8px; gap: 0; }
+  .gh-star-meta { display: none; }
   .brand { gap: 7px; }
   .tn a { padding: 0 5px; }
 }

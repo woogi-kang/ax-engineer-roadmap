@@ -4,7 +4,9 @@
 
 <!-- curriculum:top -->
 
-(python3 tools/build_readme.py가 채워요)
+| 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
+| --- | --- | --- |
+| [브라우저로 열기](https://axroadmap.com/decks/170-llm-cost/llm-cost-slides.html) · [PDF 받기](https://axroadmap.com/decks/170-llm-cost/llm-cost-slides.pdf) | [AI 에이전트와 하네스 5강 · 서브에이전트와 멀티 에이전트](../169-subagents) | [LLM 운영 2강 · 추적과 로그](../171-tracing-logs) |
 
 <!-- /curriculum:top -->
 
@@ -219,6 +221,6 @@ node ../tools/export.js slides llm-cost-slides.pdf
 
 <!-- curriculum:nav -->
 
-(python3 tools/build_readme.py가 채워요)
+[← 이전: AI 에이전트와 하네스 5강 · 서브에이전트와 멀티 에이전트](../169-subagents) · [커리큘럼](../README.md) · [다음: LLM 운영 2강 · 추적과 로그 →](../171-tracing-logs)
 
 <!-- /curriculum:nav -->

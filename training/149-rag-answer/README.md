@@ -4,7 +4,9 @@
 
 <!-- curriculum:top -->
 
-(python3 tools/build_readme.py가 채워요)
+| 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
+| --- | --- | --- |
+| [브라우저로 열기](https://axroadmap.com/decks/149-rag-answer/rag-answer-slides.html) · [PDF 받기](https://axroadmap.com/decks/149-rag-answer/rag-answer-slides.pdf) | [RAG 4강 · pgvector에 저장하고 찾기](../148-pgvector) | [RAG 6강 · 섞어 찾기, 거르기, 다시 고르기](../150-search-quality) |
 
 <!-- /curriculum:top -->
 
@@ -237,6 +239,6 @@ node ../tools/export.js slides rag-answer-slides.pdf
 
 <!-- curriculum:nav -->
 
-(python3 tools/build_readme.py가 채워요)
+[← 이전: RAG 4강 · pgvector에 저장하고 찾기](../148-pgvector) · [커리큘럼](../README.md) · [다음: RAG 6강 · 섞어 찾기, 거르기, 다시 고르기 →](../150-search-quality)
 
 <!-- /curriculum:nav -->

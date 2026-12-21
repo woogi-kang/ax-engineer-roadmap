@@ -1,0 +1,53 @@
+{
+  "scene": "table",
+  "lang": "sql",
+  "slide": 32,
+  "title": "빈칸과 NULL은 같은 입력일까?",
+  "why": "열을 아예 빼면 기본값(DEFAULT)이 들어가요. NULL을 직접 적으면 그것도 입력한 값이라 기본값이 끼어들지 않아요.",
+  "setup": ["CREATE TABLE members (id INT PRIMARY KEY, name TEXT, points INT DEFAULT 10)"],
+  "start": { "members": { "cols": ["id", "name", "points"], "rows": [] } },
+  "intro": "points 열의 기본값은 10이고 NULL도 허용하는 빈 members 표가 있어요.",
+  "steps": [
+    {
+      "run": "INSERT INTO members (id, name) VALUES (1, '민지');",
+      "note": "points 열을 빼고 넣었어요. 값이 없으니 기본값 10이 들어가요.",
+      "out": "INSERT 0 1",
+      "tables": { "members": { "cols": ["id", "name", "points"], "rows": [[1, "민지", 10]] } }
+    },
+    {
+      "run": "INSERT INTO members VALUES (2, '준호', NULL);",
+      "note": "NULL을 직접 적었어요. 입력한 값이 있으니 기본값을 쓰지 않아요.",
+      "out": "INSERT 0 1",
+      "tables": { "members": { "cols": ["id", "name", "points"], "rows": [[1, "민지", 10], [2, "준호", null]] } }
+    },
+    {
+      "run": "CREATE TABLE members2 (id INT PRIMARY KEY, name TEXT, points INT NOT NULL DEFAULT 10);",
+      "note": "같은 기본값에 NOT NULL까지 붙인 새 표를 만들었어요.",
+      "out": "CREATE TABLE",
+      "tables": { "members2": { "cols": ["id", "name", "points"], "rows": [] } }
+    },
+    {
+      "run": "INSERT INTO members2 VALUES (1, '민지', NULL);",
+      "note": "직접 적은 NULL이 NOT NULL 규칙에 걸려 저장이 거절됐어요.",
+      "out": "ERROR:  null value in column \"points\" of relation \"members2\" violates not-null constraint"
+    }
+  ],
+  "predict": {
+    "after": 2,
+    "ask": "points에 NULL을 직접 적어 준호를 넣으면 무엇이 저장될까요?",
+    "options": ["10", "NULL"],
+    "answer": "NULL",
+    "expr": "SELECT coalesce(points::text, 'NULL') FROM members WHERE id = 2",
+    "why": "기본값은 열을 빼고 넣을 때만 써요. NULL을 적으면 '값이 없음'을 직접 넣은 거예요."
+  },
+  "again": {
+    "run": "INSERT INTO members2 VALUES (1, '민지', 0);",
+    "out": "INSERT 0 1",
+    "tables": { "members2": { "cols": ["id", "name", "points"], "rows": [[1, "민지", 0]] } },
+    "ask": "마지막 화면에서 NOT NULL DEFAULT 10인 members2에 points를 0으로 넣으면 무엇이 저장될까요?",
+    "options": ["0", "10", "저장 거절"],
+    "answer": "0",
+    "expr": "SELECT points::text FROM members2 WHERE id = 1",
+    "why": "0은 값이 있는 숫자라서 NOT NULL을 통과하고, 직접 적었으니 기본값도 쓰지 않아요."
+  }
+}

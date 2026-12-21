@@ -4,7 +4,9 @@
 
 <!-- curriculum:top -->
 
-(python3 tools/build_readme.py가 채워요)
+| 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
+| --- | --- | --- |
+| [브라우저로 열기](https://axroadmap.com/decks/165-workflow-vs-agent/workflow-vs-agent-slides.html) · [PDF 받기](https://axroadmap.com/decks/165-workflow-vs-agent/workflow-vs-agent-slides.pdf) | [LangChain과 LangGraph 7강 · LangSmith로 추적하고 평가하기](../164-langsmith) | [AI 에이전트와 하네스 2강 · 하네스 1: 규칙과 컨텍스트](../166-harness-rules) |
 
 <!-- /curriculum:top -->
 
@@ -250,6 +252,6 @@ node ../tools/export.js slides workflow-vs-agent-slides.pdf
 
 <!-- curriculum:nav -->
 
-(python3 tools/build_readme.py가 채워요)
+[← 이전: LangChain과 LangGraph 7강 · LangSmith로 추적하고 평가하기](../164-langsmith) · [커리큘럼](../README.md) · [다음: AI 에이전트와 하네스 2강 · 하네스 1: 규칙과 컨텍스트 →](../166-harness-rules)
 
 <!-- /curriculum:nav -->

@@ -4,7 +4,9 @@
 
 <!-- curriculum:top -->
 
-(python3 tools/build_readme.py가 채워요)
+| 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
+| --- | --- | --- |
+| [브라우저로 열기](https://axroadmap.com/decks/162-langgraph-state/langgraph-state-slides.html) · [PDF 받기](https://axroadmap.com/decks/162-langgraph-state/langgraph-state-slides.pdf) | [LangChain과 LangGraph 4강 · 에이전트와 도구](../161-langchain-agent) | [LangChain과 LangGraph 6강 · LangGraph 2: 멈추고 이어 가기](../163-langgraph-interrupt) |
 
 <!-- /curriculum:top -->
 
@@ -283,6 +285,6 @@ node ../tools/export.js slides langgraph-state-slides.pdf
 
 <!-- curriculum:nav -->
 
-(python3 tools/build_readme.py가 채워요)
+[← 이전: LangChain과 LangGraph 4강 · 에이전트와 도구](../161-langchain-agent) · [커리큘럼](../README.md) · [다음: LangChain과 LangGraph 6강 · LangGraph 2: 멈추고 이어 가기 →](../163-langgraph-interrupt)
 
 <!-- /curriculum:nav -->

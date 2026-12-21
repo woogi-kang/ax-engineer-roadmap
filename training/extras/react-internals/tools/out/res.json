@@ -1,0 +1,1483 @@
+{
+ "counter": {
+  "steps": [
+   {
+    "label": "load",
+    "logs": [
+     {
+      "type": "debug",
+      "text": "[vite] connecting...",
+      "t": 1796815065634,
+      "fmt": "[vite] connecting..."
+     },
+     {
+      "type": "debug",
+      "text": "[vite] connected.",
+      "t": 1796815065671,
+      "fmt": "[vite] connected."
+     },
+     {
+      "type": "info",
+      "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "t": 1796815065695,
+      "fmt": "font-weight:boldDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools"
+     },
+     {
+      "type": "log",
+      "text": "렌더 0",
+      "t": 1796815065702,
+      "fmt": "렌더 0"
+     }
+    ],
+    "muts": [],
+    "html": "<button>0잔</button>",
+    "title": "my-cafe"
+   },
+   {
+    "label": "click",
+    "logs": [
+     {
+      "type": "log",
+      "text": "클릭 직후 0",
+      "t": 1796815067164,
+      "fmt": "클릭 직후 0"
+     },
+     {
+      "type": "log",
+      "text": "렌더 1",
+      "t": 1796815067165,
+      "fmt": "렌더 1"
+     }
+    ],
+    "muts": [
+     {
+      "type": "characterData",
+      "target": "#text",
+      "old": "0",
+      "val": "1",
+      "added": [],
+      "removed": []
+     }
+    ],
+    "html": "<button>1잔</button>",
+    "title": "my-cafe"
+   }
+  ]
+ },
+ "batch": {
+  "steps": [
+   {
+    "label": "load",
+    "logs": [
+     {
+      "type": "debug",
+      "text": "[vite] connecting...",
+      "t": 1796815067853,
+      "fmt": "[vite] connecting..."
+     },
+     {
+      "type": "debug",
+      "text": "[vite] connected.",
+      "t": 1796815067867,
+      "fmt": "[vite] connected."
+     },
+     {
+      "type": "info",
+      "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "t": 1796815067880,
+      "fmt": "font-weight:boldDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools"
+     },
+     {
+      "type": "log",
+      "text": "렌더 0",
+      "t": 1796815067886,
+      "fmt": "렌더 0"
+     }
+    ],
+    "muts": [],
+    "html": "<div><p>0잔</p><button id=\"v\">값으로 +3</button><button id=\"f\">함수로 +3</button></div>",
+    "title": "my-cafe"
+   },
+   {
+    "label": "value",
+    "logs": [
+     {
+      "type": "log",
+      "text": "렌더 1",
+      "t": 1796815069348,
+      "fmt": "렌더 1"
+     }
+    ],
+    "muts": [
+     {
+      "type": "characterData",
+      "target": "#text",
+      "old": "0",
+      "val": "1",
+      "added": [],
+      "removed": []
+     }
+    ],
+    "html": "<div><p>1잔</p><button id=\"v\">값으로 +3</button><button id=\"f\">함수로 +3</button></div>",
+    "title": "my-cafe"
+   },
+   {
+    "label": "fn",
+    "logs": [
+     {
+      "type": "log",
+      "text": "렌더 4",
+      "t": 1796815069977,
+      "fmt": "렌더 4"
+     }
+    ],
+    "muts": [
+     {
+      "type": "characterData",
+      "target": "#text",
+      "old": "1",
+      "val": "4",
+      "added": [],
+      "removed": []
+     }
+    ],
+    "html": "<div><p>4잔</p><button id=\"v\">값으로 +3</button><button id=\"f\">함수로 +3</button></div>",
+    "title": "my-cafe"
+   }
+  ]
+ },
+ "later": {
+  "steps": [
+   {
+    "label": "load",
+    "logs": [
+     {
+      "type": "debug",
+      "text": "[vite] connecting...",
+      "t": 1796815070666,
+      "fmt": "[vite] connecting..."
+     },
+     {
+      "type": "debug",
+      "text": "[vite] connected.",
+      "t": 1796815070693,
+      "fmt": "[vite] connected."
+     },
+     {
+      "type": "info",
+      "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "t": 1796815070723,
+      "fmt": "font-weight:boldDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools"
+     }
+    ],
+    "muts": [],
+    "html": "<button>0잔</button>",
+    "title": "my-cafe"
+   },
+   {
+    "label": "click3",
+    "logs": [
+     {
+      "type": "log",
+      "text": "2초 뒤 0",
+      "t": 1796815074199,
+      "fmt": "2초 뒤 0"
+     },
+     {
+      "type": "log",
+      "text": "2초 뒤 1",
+      "t": 1796815074245,
+      "fmt": "2초 뒤 1"
+     },
+     {
+      "type": "log",
+      "text": "2초 뒤 2",
+      "t": 1796815074279,
+      "fmt": "2초 뒤 2"
+     }
+    ],
+    "muts": [
+     {
+      "type": "characterData",
+      "target": "#text",
+      "old": "0",
+      "val": "1",
+      "added": [],
+      "removed": []
+     },
+     {
+      "type": "characterData",
+      "target": "#text",
+      "old": "1",
+      "val": "2",
+      "added": [],
+      "removed": []
+     },
+     {
+      "type": "characterData",
+      "target": "#text",
+      "old": "2",
+      "val": "3",
+      "added": [],
+      "removed": []
+     }
+    ],
+    "html": "<button>3잔</button>",
+    "title": "my-cafe"
+   }
+  ]
+ },
+ "commit": {
+  "steps": [
+   {
+    "label": "load",
+    "logs": [
+     {
+      "type": "debug",
+      "text": "[vite] connecting...",
+      "t": 1796815074975,
+      "fmt": "[vite] connecting..."
+     },
+     {
+      "type": "debug",
+      "text": "[vite] connected.",
+      "t": 1796815074986,
+      "fmt": "[vite] connected."
+     },
+     {
+      "type": "info",
+      "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "t": 1796815075007,
+      "fmt": "font-weight:boldDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools"
+     },
+     {
+      "type": "log",
+      "text": "렌더 0",
+      "t": 1796815075016,
+      "fmt": "렌더 0"
+     }
+    ],
+    "muts": [],
+    "html": "<div><h1>우리 카페</h1><p>아메리카노 4500원</p><button>0잔</button></div>",
+    "title": "my-cafe"
+   },
+   {
+    "label": "click",
+    "logs": [
+     {
+      "type": "log",
+      "text": "렌더 1",
+      "t": 1796815076481,
+      "fmt": "렌더 1"
+     }
+    ],
+    "muts": [
+     {
+      "type": "characterData",
+      "target": "#text",
+      "old": "0",
+      "val": "1",
+      "added": [],
+      "removed": []
+     }
+    ],
+    "html": "<div><h1>우리 카페</h1><p>아메리카노 4500원</p><button>1잔</button></div>",
+    "title": "my-cafe"
+   }
+  ]
+ },
+ "type": {
+  "steps": [
+   {
+    "label": "typed",
+    "logs": [
+     {
+      "type": "debug",
+      "text": "[vite] connecting...",
+      "t": 1796815077174,
+      "fmt": "[vite] connecting..."
+     },
+     {
+      "type": "debug",
+      "text": "[vite] connected.",
+      "t": 1796815077196,
+      "fmt": "[vite] connected."
+     },
+     {
+      "type": "info",
+      "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "t": 1796815077212,
+      "fmt": "font-weight:boldDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools"
+     }
+    ],
+    "muts": [
+     {
+      "type": "attributes",
+      "target": "INPUT",
+      "old": null,
+      "val": null,
+      "added": [],
+      "removed": []
+     },
+     {
+      "type": "attributes",
+      "target": "INPUT",
+      "old": "",
+      "val": null,
+      "added": [],
+      "removed": []
+     },
+     {
+      "type": "attributes",
+      "target": "INPUT",
+      "old": null,
+      "val": null,
+      "added": [],
+      "removed": []
+     },
+     {
+      "type": "attributes",
+      "target": "INPUT",
+      "old": "",
+      "val": null,
+      "added": [],
+      "removed": []
+     }
+    ],
+    "html": "<div><label><input type=\"checkbox\">넓게</label><div><input id=\"memo\" placeholder=\"메모\"></div><div class=\"\"><input id=\"memo2\" placeholder=\"메모\"></div></div>",
+    "title": "my-cafe",
+    "shot": "type-1",
+    "vals": [
+     "샷 추가",
+     "샷 추가"
+    ]
+   },
+   {
+    "label": "toggle",
+    "logs": [],
+    "muts": [
+     {
+      "type": "childList",
+      "target": "DIV",
+      "old": null,
+      "val": null,
+      "added": [],
+      "removed": [
+       "DIV"
+      ]
+     },
+     {
+      "type": "attributes",
+      "target": "INPUT",
+      "old": null,
+      "val": null,
+      "added": [],
+      "removed": []
+     },
+     {
+      "type": "attributes",
+      "target": "INPUT",
+      "old": "checkbox",
+      "val": null,
+      "added": [],
+      "removed": []
+     },
+     {
+      "type": "attributes",
+      "target": "INPUT",
+      "old": "",
+      "val": null,
+      "added": [],
+      "removed": []
+     },
+     {
+      "type": "childList",
+      "target": "DIV",
+      "old": null,
+      "val": null,
+      "added": [
+       "SECTION"
+      ],
+      "removed": []
+     },
+     {
+      "type": "attributes",
+      "target": "INPUT",
+      "old": null,
+      "val": null,
+      "added": [],
+      "removed": []
+     },
+     {
+      "type": "attributes",
+      "target": "INPUT",
+      "old": "",
+      "val": null,
+      "added": [],
+      "removed": []
+     },
+     {
+      "type": "attributes",
+      "target": "DIV",
+      "old": "",
+      "val": null,
+      "added": [],
+      "removed": []
+     },
+     {
+      "type": "attributes",
+      "target": "INPUT",
+      "old": null,
+      "val": null,
+      "added": [],
+      "removed": []
+     },
+     {
+      "type": "attributes",
+      "target": "INPUT",
+      "old": "checkbox",
+      "val": null,
+      "added": [],
+      "removed": []
+     },
+     {
+      "type": "attributes",
+      "target": "INPUT",
+      "old": "",
+      "val": null,
+      "added": [],
+      "removed": []
+     }
+    ],
+    "html": "<div><label><input type=\"checkbox\" style=\"\">넓게</label><section><input id=\"memo\" placeholder=\"메모\"></section><div class=\"wide\"><input id=\"memo2\" placeholder=\"메모\" style=\"\"></div></div>",
+    "title": "my-cafe",
+    "shot": "type-2",
+    "vals": [
+     "",
+     "샷 추가"
+    ]
+   }
+  ]
+ },
+ "keys&key=index": {
+  "steps": [
+   {
+    "label": "typed",
+    "logs": [
+     {
+      "type": "debug",
+      "text": "[vite] connecting...",
+      "t": 1796815079493,
+      "fmt": "[vite] connecting..."
+     },
+     {
+      "type": "debug",
+      "text": "[vite] connected.",
+      "t": 1796815079499,
+      "fmt": "[vite] connected."
+     },
+     {
+      "type": "info",
+      "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "t": 1796815079517,
+      "fmt": "font-weight:boldDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools"
+     }
+    ],
+    "muts": [
+     {
+      "type": "attributes",
+      "target": "INPUT",
+      "old": null,
+      "val": null,
+      "added": [],
+      "removed": []
+     },
+     {
+      "type": "attributes",
+      "target": "INPUT",
+      "old": "",
+      "val": null,
+      "added": [],
+      "removed": []
+     }
+    ],
+    "html": "<div><button>맨 앞에 녹차</button><p>아메리카노 <input placeholder=\"메모\"></p><p>라떼 <input placeholder=\"메모\"></p></div>",
+    "title": "my-cafe",
+    "shot": "keys-index-1",
+    "vals": [
+     "얼음 적게",
+     ""
+    ]
+   },
+   {
+    "label": "add",
+    "logs": [],
+    "muts": [
+     {
+      "type": "characterData",
+      "target": "#text",
+      "old": "아메리카노",
+      "val": "녹차",
+      "added": [],
+      "removed": []
+     },
+     {
+      "type": "attributes",
+      "target": "INPUT",
+      "old": null,
+      "val": null,
+      "added": [],
+      "removed": []
+     },
+     {
+      "type": "attributes",
+      "target": "INPUT",
+      "old": "",
+      "val": null,
+      "added": [],
+      "removed": []
+     },
+     {
+      "type": "characterData",
+      "target": "#text",
+      "old": "라떼",
+      "val": "아메리카노",
+      "added": [],
+      "removed": []
+     },
+     {
+      "type": "attributes",
+      "target": "INPUT",
+      "old": null,
+      "val": null,
+      "added": [],
+      "removed": []
+     },
+     {
+      "type": "attributes",
+      "target": "INPUT",
+      "old": "",
+      "val": null,
+      "added": [],
+      "removed": []
+     },
+     {
+      "type": "childList",
+      "target": "DIV",
+      "old": null,
+      "val": null,
+      "added": [
+       "P"
+      ],
+      "removed": []
+     }
+    ],
+    "html": "<div><button>맨 앞에 녹차</button><p>녹차 <input placeholder=\"메모\" style=\"\"></p><p>아메리카노 <input placeholder=\"메모\" style=\"\"></p><p>라떼 <input placeholder=\"메모\"></p></div>",
+    "title": "my-cafe",
+    "shot": "keys-index-2",
+    "vals": [
+     "얼음 적게",
+     "",
+     ""
+    ]
+   }
+  ]
+ },
+ "keys&key=id": {
+  "steps": [
+   {
+    "label": "typed",
+    "logs": [
+     {
+      "type": "debug",
+      "text": "[vite] connecting...",
+      "t": 1796815081778,
+      "fmt": "[vite] connecting..."
+     },
+     {
+      "type": "debug",
+      "text": "[vite] connected.",
+      "t": 1796815081801,
+      "fmt": "[vite] connected."
+     },
+     {
+      "type": "info",
+      "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "t": 1796815081832,
+      "fmt": "font-weight:boldDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools"
+     }
+    ],
+    "muts": [
+     {
+      "type": "attributes",
+      "target": "INPUT",
+      "old": null,
+      "val": null,
+      "added": [],
+      "removed": []
+     },
+     {
+      "type": "attributes",
+      "target": "INPUT",
+      "old": "",
+      "val": null,
+      "added": [],
+      "removed": []
+     }
+    ],
+    "html": "<div><button>맨 앞에 녹차</button><p>아메리카노 <input placeholder=\"메모\"></p><p>라떼 <input placeholder=\"메모\"></p></div>",
+    "title": "my-cafe",
+    "shot": "keys-id-1",
+    "vals": [
+     "얼음 적게",
+     ""
+    ]
+   },
+   {
+    "label": "add",
+    "logs": [],
+    "muts": [
+     {
+      "type": "childList",
+      "target": "DIV",
+      "old": null,
+      "val": null,
+      "added": [
+       "P"
+      ],
+      "removed": []
+     },
+     {
+      "type": "attributes",
+      "target": "INPUT",
+      "old": null,
+      "val": null,
+      "added": [],
+      "removed": []
+     },
+     {
+      "type": "attributes",
+      "target": "INPUT",
+      "old": "",
+      "val": null,
+      "added": [],
+      "removed": []
+     },
+     {
+      "type": "attributes",
+      "target": "INPUT",
+      "old": null,
+      "val": null,
+      "added": [],
+      "removed": []
+     },
+     {
+      "type": "attributes",
+      "target": "INPUT",
+      "old": "",
+      "val": null,
+      "added": [],
+      "removed": []
+     }
+    ],
+    "html": "<div><button>맨 앞에 녹차</button><p>녹차 <input placeholder=\"메모\"></p><p>아메리카노 <input placeholder=\"메모\" style=\"\"></p><p>라떼 <input placeholder=\"메모\" style=\"\"></p></div>",
+    "title": "my-cafe",
+    "shot": "keys-id-2",
+    "vals": [
+     "",
+     "얼음 적게",
+     ""
+    ]
+   }
+  ]
+ },
+ "hooks": {
+  "steps": [
+   {
+    "label": "load",
+    "logs": [
+     {
+      "type": "debug",
+      "text": "[vite] connecting...",
+      "t": 1796815084132,
+      "fmt": "[vite] connecting..."
+     },
+     {
+      "type": "debug",
+      "text": "[vite] connected.",
+      "t": 1796815084143,
+      "fmt": "[vite] connected."
+     },
+     {
+      "type": "info",
+      "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "t": 1796815084163,
+      "fmt": "font-weight:boldDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools"
+     }
+    ],
+    "muts": [],
+    "html": "<div><button>메모 보기</button><p>라떼 1잔</p></div>",
+    "title": "my-cafe"
+   },
+   {
+    "label": "click",
+    "logs": [
+     {
+      "type": "log",
+      "text": "1",
+      "t": 1796815085630,
+      "fmt": "1"
+     },
+     {
+      "type": "error",
+      "text": "React has detected a change in the order of Hooks called by %s. This will lead to bugs and errors if not fixed. For more information, read the Rules of Hooks: https://react.dev/link/rules-of-hooks\n\n   Previous render            Next render\n   ------------------------------------------------------\n%s   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n Menu 1. useState                   useState\n2. useState                   useState\n3. undefined                  useState\n",
+      "t": 1796815085631,
+      "fmt": "React has detected a change in the order of Hooks called by Menu. This will lead to bugs and errors if not fixed. For more information, read the Rules of Hooks: https://react.dev/link/rules-of-hooks\n\n   Previous render            Next render\n   ------------------------------------------------------\n1. useState                   useState\n2. useState                   useState\n3. undefined                  useState\n   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"
+     },
+     {
+      "type": "log",
+      "text": "1",
+      "t": 1796815085633,
+      "fmt": "1"
+     },
+     {
+      "type": "pageerror",
+      "text": "Rendered more hooks than during the previous render."
+     },
+     {
+      "type": "warning",
+      "text": "%s\n\n%s\n An error occurred in the <Menu> component. Consider adding an error boundary to your tree to customize error handling behavior.\nVisit https://react.dev/link/error-boundaries to learn more about error boundaries.",
+      "t": 1796815085638,
+      "fmt": "An error occurred in the <Menu> component.\n\nConsider adding an error boundary to your tree to customize error handling behavior.\nVisit https://react.dev/link/error-boundaries to learn more about error boundaries.\n"
+     }
+    ],
+    "muts": [
+     {
+      "type": "childList",
+      "target": "DIV",
+      "old": null,
+      "val": null,
+      "added": [],
+      "removed": [
+       "DIV"
+      ]
+     }
+    ],
+    "html": "",
+    "title": "my-cafe"
+   }
+  ]
+ },
+ "effect": {
+  "steps": [
+   {
+    "label": "load",
+    "logs": [
+     {
+      "type": "debug",
+      "text": "[vite] connecting...",
+      "t": 1796815086735,
+      "fmt": "[vite] connecting..."
+     },
+     {
+      "type": "debug",
+      "text": "[vite] connected.",
+      "t": 1796815086745,
+      "fmt": "[vite] connected."
+     },
+     {
+      "type": "info",
+      "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "t": 1796815086758,
+      "fmt": "font-weight:boldDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools"
+     },
+     {
+      "type": "log",
+      "text": "렌더 0",
+      "t": 1796815086765,
+      "fmt": "렌더 0"
+     },
+     {
+      "type": "log",
+      "text": "effect 0",
+      "t": 1796815086767,
+      "fmt": "effect 0"
+     }
+    ],
+    "muts": [],
+    "html": "<button>0잔</button>",
+    "title": "0잔"
+   },
+   {
+    "label": "click",
+    "logs": [
+     {
+      "type": "log",
+      "text": "렌더 1",
+      "t": 1796815088232,
+      "fmt": "렌더 1"
+     },
+     {
+      "type": "log",
+      "text": "정리 0",
+      "t": 1796815088233,
+      "fmt": "정리 0"
+     },
+     {
+      "type": "log",
+      "text": "effect 1",
+      "t": 1796815088233,
+      "fmt": "effect 1"
+     }
+    ],
+    "muts": [
+     {
+      "type": "characterData",
+      "target": "#text",
+      "old": "0",
+      "val": "1",
+      "added": [],
+      "removed": []
+     },
+     {
+      "type": "childList",
+      "target": "TITLE",
+      "old": null,
+      "val": null,
+      "added": [
+       "#text"
+      ],
+      "removed": [
+       "#text"
+      ]
+     }
+    ],
+    "html": "<button>1잔</button>",
+    "title": "1잔"
+   }
+  ]
+ },
+ "effect&strict=1": {
+  "steps": [
+   {
+    "label": "load",
+    "logs": [
+     {
+      "type": "debug",
+      "text": "[vite] connecting...",
+      "t": 1796815088928,
+      "fmt": "[vite] connecting..."
+     },
+     {
+      "type": "debug",
+      "text": "[vite] connected.",
+      "t": 1796815088967,
+      "fmt": "[vite] connected."
+     },
+     {
+      "type": "info",
+      "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "t": 1796815089000,
+      "fmt": "font-weight:boldDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools"
+     },
+     {
+      "type": "log",
+      "text": "렌더 0",
+      "t": 1796815089015,
+      "fmt": "렌더 0"
+     },
+     {
+      "type": "log",
+      "text": "렌더 0",
+      "t": 1796815089016,
+      "fmt": "렌더 0"
+     },
+     {
+      "type": "log",
+      "text": "effect 0",
+      "t": 1796815089029,
+      "fmt": "effect 0"
+     },
+     {
+      "type": "log",
+      "text": "정리 0",
+      "t": 1796815089030,
+      "fmt": "정리 0"
+     },
+     {
+      "type": "log",
+      "text": "effect 0",
+      "t": 1796815089031,
+      "fmt": "effect 0"
+     }
+    ],
+    "muts": [],
+    "html": "<button>0잔</button>",
+    "title": "0잔"
+   }
+  ]
+ },
+ "counter&strict=1": {
+  "steps": [
+   {
+    "label": "load",
+    "logs": [
+     {
+      "type": "debug",
+      "text": "[vite] connecting...",
+      "t": 1796815090543,
+      "fmt": "[vite] connecting..."
+     },
+     {
+      "type": "debug",
+      "text": "[vite] connected.",
+      "t": 1796815090549,
+      "fmt": "[vite] connected."
+     },
+     {
+      "type": "info",
+      "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "t": 1796815090575,
+      "fmt": "font-weight:boldDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools"
+     },
+     {
+      "type": "log",
+      "text": "렌더 0",
+      "t": 1796815090581,
+      "fmt": "렌더 0"
+     },
+     {
+      "type": "log",
+      "text": "렌더 0",
+      "t": 1796815090582,
+      "fmt": "렌더 0"
+     }
+    ],
+    "muts": [],
+    "html": "<button>0잔</button>",
+    "title": "my-cafe"
+   }
+  ]
+ },
+ "toomany": {
+  "steps": [
+   {
+    "label": "load",
+    "logs": [
+     {
+      "type": "debug",
+      "text": "[vite] connecting...",
+      "t": 1796815092082,
+      "fmt": "[vite] connecting..."
+     },
+     {
+      "type": "debug",
+      "text": "[vite] connected.",
+      "t": 1796815092095,
+      "fmt": "[vite] connected."
+     },
+     {
+      "type": "info",
+      "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "t": 1796815092106,
+      "fmt": "font-weight:boldDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools"
+     },
+     {
+      "type": "pageerror",
+      "text": "Too many re-renders. React limits the number of renders to prevent an infinite loop."
+     },
+     {
+      "type": "warning",
+      "text": "%s\n\n%s\n An error occurred in the <TooMany> component. Consider adding an error boundary to your tree to customize error handling behavior.\nVisit https://react.dev/link/error-boundaries to learn more about error boundaries.",
+      "t": 1796815092119,
+      "fmt": "An error occurred in the <TooMany> component.\n\nConsider adding an error boundary to your tree to customize error handling behavior.\nVisit https://react.dev/link/error-boundaries to learn more about error boundaries.\n"
+     }
+    ],
+    "muts": [],
+    "html": "",
+    "title": "my-cafe"
+   }
+  ]
+ },
+ "push": {
+  "steps": [
+   {
+    "label": "load",
+    "logs": [
+     {
+      "type": "debug",
+      "text": "[vite] connecting...",
+      "t": 1796815093982,
+      "fmt": "[vite] connecting..."
+     },
+     {
+      "type": "debug",
+      "text": "[vite] connected.",
+      "t": 1796815094002,
+      "fmt": "[vite] connected."
+     },
+     {
+      "type": "info",
+      "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "t": 1796815094032,
+      "fmt": "font-weight:boldDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools"
+     },
+     {
+      "type": "log",
+      "text": "렌더 0",
+      "t": 1796815094038,
+      "fmt": "렌더 0"
+     }
+    ],
+    "muts": [],
+    "html": "<div><p>0잔</p><button id=\"push\">push로 담기</button><button id=\"new\">새 배열로 담기</button></div>",
+    "title": "my-cafe"
+   },
+   {
+    "label": "push",
+    "logs": [],
+    "muts": [],
+    "html": "<div><p>0잔</p><button id=\"push\">push로 담기</button><button id=\"new\">새 배열로 담기</button></div>",
+    "title": "my-cafe"
+   },
+   {
+    "label": "new",
+    "logs": [
+     {
+      "type": "log",
+      "text": "렌더 2",
+      "t": 1796815096126,
+      "fmt": "렌더 2"
+     }
+    ],
+    "muts": [
+     {
+      "type": "characterData",
+      "target": "#text",
+      "old": "0",
+      "val": "2",
+      "added": [],
+      "removed": []
+     }
+    ],
+    "html": "<div><p>2잔</p><button id=\"push\">push로 담기</button><button id=\"new\">새 배열로 담기</button></div>",
+    "title": "my-cafe"
+   }
+  ]
+ },
+ "loop": {
+  "steps": [
+   {
+    "label": "load",
+    "logs": [
+     {
+      "type": "debug",
+      "text": "[vite] connecting...",
+      "t": 1796815096824,
+      "fmt": "[vite] connecting..."
+     },
+     {
+      "type": "debug",
+      "text": "[vite] connected.",
+      "t": 1796815096850,
+      "fmt": "[vite] connected."
+     },
+     {
+      "type": "info",
+      "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "t": 1796815096857,
+      "fmt": "font-weight:boldDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools"
+     },
+     {
+      "type": "error",
+      "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render.",
+      "t": 1796815096886,
+      "fmt": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+     },
+     {
+      "type": "error",
+      "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render.",
+      "t": 1796815096898,
+      "fmt": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+     },
+     {
+      "type": "error",
+      "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render.",
+      "t": 1796815096899,
+      "fmt": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+     },
+     {
+      "type": "error",
+      "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render.",
+      "t": 1796815096905,
+      "fmt": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+     },
+     {
+      "type": "error",
+      "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render.",
+      "t": 1796815096909,
+      "fmt": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+     },
+     {
+      "type": "error",
+      "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render.",
+      "t": 1796815096913,
+      "fmt": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+     },
+     {
+      "type": "error",
+      "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render.",
+      "t": 1796815096917,
+      "fmt": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+     },
+     {
+      "type": "error",
+      "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render.",
+      "t": 1796815096923,
+      "fmt": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+     },
+     {
+      "type": "error",
+      "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render.",
+      "t": 1796815096926,
+      "fmt": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+     },
+     {
+      "type": "error",
+      "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render.",
+      "t": 1796815096933,
+      "fmt": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+     },
+     {
+      "type": "error",
+      "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render.",
+      "t": 1796815096938,
+      "fmt": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+     },
+     {
+      "type": "error",
+      "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render.",
+      "t": 1796815096942,
+      "fmt": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+     },
+     {
+      "type": "error",
+      "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render.",
+      "t": 1796815096945,
+      "fmt": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+     },
+     {
+      "type": "error",
+      "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render.",
+      "t": 1796815096948,
+      "fmt": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+     },
+     {
+      "type": "error",
+      "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render.",
+      "t": 1796815096951,
+      "fmt": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+     },
+     {
+      "type": "error",
+      "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render.",
+      "t": 1796815096953,
+      "fmt": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+     },
+     {
+      "type": "error",
+      "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render.",
+      "t": 1796815096957,
+      "fmt": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+     },
+     {
+      "type": "error",
+      "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render.",
+      "t": 1796815096958,
+      "fmt": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+     },
+     {
+      "type": "error",
+      "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render.",
+      "t": 1796815096961,
+      "fmt": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+     },
+     {
+      "type": "error",
+      "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render.",
+      "t": 1796815096963,
+      "fmt": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+     },
+     {
+      "type": "error",
+      "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render.",
+      "t": 1796815096966,
+      "fmt": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+     },
+     {
+      "type": "error",
+      "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render.",
+      "t": 1796815096969,
+      "fmt": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+     },
+     {
+      "type": "error",
+      "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render.",
+      "t": 1796815096972,
+      "fmt": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+     },
+     {
+      "type": "error",
+      "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render.",
+      "t": 1796815096974,
+      "fmt": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+     },
+     {
+      "type": "error",
+      "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render.",
+      "t": 1796815096978,
+      "fmt": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+     },
+     {
+      "type": "error",
+      "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render.",
+      "t": 1796815096983,
+      "fmt": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+     },
+     {
+      "type": "error",
+      "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render.",
+      "t": 1796815096983,
+      "fmt": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+     },
+     {
+      "type": "error",
+      "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render.",
+      "t": 1796815096985,
+      "fmt": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+     },
+     {
+      "type": "error",
+      "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render.",
+      "t": 1796815096989,
+      "fmt": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+     },
+     {
+      "type": "error",
+      "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render.",
+      "t": 1796815096991,
+      "fmt": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+     },
+     {
+      "type": "error",
+      "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render.",
+      "t": 1796815096995,
+      "fmt": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+     },
+     {
+      "type": "error",
+      "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render.",
+      "t": 1796815096997,
+      "fmt": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+     },
+     {
+      "type": "error",
+      "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render.",
+      "t": 1796815097001,
+      "fmt": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+     },
+     {
+      "type": "error",
+      "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render.",
+      "t": 1796815097002,
+      "fmt": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+     },
+     {
+      "type": "error",
+      "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render.",
+      "t": 1796815097005,
+      "fmt": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+     },
+     {
+      "type": "error",
+      "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render.",
+      "t": 1796815097007,
+      "fmt": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+     },
+     {
+      "type": "error",
+      "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render.",
+      "t": 1796815097010,
+      "fmt": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+     }
+    ],
+    "muts": [
+     {
+      "type": "characterData",
+      "target": "#text",
+      "old": "16368",
+      "val": "16369",
+      "added": [],
+      "removed": []
+     },
+     {
+      "type": "characterData",
+      "target": "#text",
+      "old": "16369",
+      "val": "16370",
+      "added": [],
+      "removed": []
+     },
+     {
+      "type": "characterData",
+      "target": "#text",
+      "old": "16370",
+      "val": "16371",
+      "added": [],
+      "removed": []
+     },
+     {
+      "type": "characterData",
+      "target": "#text",
+      "old": "16371",
+      "val": "16372",
+      "added": [],
+      "removed": []
+     },
+     {
+      "type": "characterData",
+      "target": "#text",
+      "old": "16372",
+      "val": "16373",
+      "added": [],
+      "removed": []
+     },
+     {
+      "type": "characterData",
+      "target": "#text",
+      "old": "16373",
+      "val": "16374",
+      "added": [],
+      "removed": []
+     },
+     {
+      "type": "characterData",
+      "target": "#text",
+      "old": "16374",
+      "val": "16375",
+      "added": [],
+      "removed": []
+     },
+     {
+      "type": "characterData",
+      "target": "#text",
+      "old": "16375",
+      "val": "16376",
+      "added": [],
+      "removed": []
+     },
+     {
+      "type": "characterData",
+      "target": "#text",
+      "old": "16376",
+      "val": "16377",
+      "added": [],
+      "removed": []
+     },
+     {
+      "type": "characterData",
+      "target": "#text",
+      "old": "16377",
+      "val": "16378",
+      "added": [],
+      "removed": []
+     },
+     {
+      "type": "characterData",
+      "target": "#text",
+      "old": "16378",
+      "val": "16379",
+      "added": [],
+      "removed": []
+     },
+     {
+      "type": "characterData",
+      "target": "#text",
+      "old": "16379",
+      "val": "16380",
+      "added": [],
+      "removed": []
+     },
+     {
+      "type": "characterData",
+      "target": "#text",
+      "old": "16380",
+      "val": "16381",
+      "added": [],
+      "removed": []
+     },
+     {
+      "type": "characterData",
+      "target": "#text",
+      "old": "16381",
+      "val": "16382",
+      "added": [],
+      "removed": []
+     },
+     {
+      "type": "characterData",
+      "target": "#text",
+      "old": "16382",
+      "val": "16383",
+      "added": [],
+      "removed": []
+     },
+     {
+      "type": "characterData",
+      "target": "#text",
+      "old": "16383",
+      "val": "16384",
+      "added": [],
+      "removed": []
+     },
+     {
+      "type": "characterData",
+      "target": "#text",
+      "old": "16384",
+      "val": "16385",
+      "added": [],
+      "removed": []
+     },
+     {
+      "type": "characterData",
+      "target": "#text",
+      "old": "16385",
+      "val": "16386",
+      "added": [],
+      "removed": []
+     },
+     {
+      "type": "characterData",
+      "target": "#text",
+      "old": "16386",
+      "val": "16387",
+      "added": [],
+      "removed": []
+     },
+     {
+      "type": "characterData",
+      "target": "#text",
+      "old": "16387",
+      "val": "16388",
+      "added": [],
+      "removed": []
+     }
+    ],
+    "html": "<p>84160잔</p>",
+    "title": "my-cafe",
+    "logs_total": 1038,
+    "muts_total": 37478
+   }
+  ]
+ }
+}

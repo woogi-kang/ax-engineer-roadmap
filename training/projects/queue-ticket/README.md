@@ -12,9 +12,32 @@
 
 ## 완성하면
 
-- 손님은 `/ticket`에서 인원을 고르고 번호표를 뽑아요. "1번 번호표를 뽑았어요"와 함께 `내 번호 1번 · 앞에 0팀`이 보이고, 가게가 1번을 부르면 새로 고치지 않아도 `1번, 내 차례예요. 카운터로 와 주세요`로 바뀌어요.
-- 가게는 admin 표시가 붙은 `owner@example.com`으로만 `/store`를 열어요. 다음 번호 부르기를 누르면 큰 번호가 바뀌고, 그 번호가 기다리는 손님 목록에서 빠져요. 아무도 안 남았으면 "기다리는 손님이 없어요"가 나와요.
-- 번호표 번호는 서버만 매겨요. 브라우저에서 직접 쓰면 규칙에 막혀요.
+번호표를 쓰는 일은 Next 서버의 Admin SDK가 트랜잭션으로만 하고, 손님 화면(`/ticket`)과 가게 화면(`/store`)은 브라우저의 웹 SDK가 `onSnapshot`으로 지켜보기만 해요. 그 사이에서 `firestore.rules`가 누가 무엇을 읽을 수 있는지 정하고, 브라우저의 쓰기는 모두 막아요.
+
+![완성 화면: 왼쪽 가게 화면에서 다음 번호를 부르자 오른쪽 손님 화면이 새로 고치지 않고 "내 차례예요"로 바뀐 두 창](./img/queue-ticket-two-windows.png)
+
+**기대 결과**
+- 로그인하지 않고 `curl -sI localhost:3000/ticket`을 치면 `HTTP/1.1 307 Temporary Redirect`와 `location: /login`이 나와요.
+- a로 2명을 골라 뽑으면 "1번 번호표를 뽑았어요"와 `내 번호 1번 · 앞에 0팀`이 보여요. 이어서 b로 뽑으면 "2번 번호표를 뽑았어요"예요.
+- a로 `/store`를 열면 403 "가게 계정만 볼 수 있어요"예요. admin 표시를 붙인 `owner@example.com`은 다시 로그인한 뒤에 열려요.
+- 가게 화면에서 "다음 번호 부르기"를 누르면 큰 번호가 오르고, 그 번호표가 `기다리는 손님 N팀` 목록에서 빠져요. 내 번호가 불린 손님 화면은 새로 고치지 않아도 `2번, 내 차례예요. 카운터로 와 주세요`처럼 바뀌어요.
+- 남은 손님이 없을 때 "다음 번호 부르기"를 누르면 버튼 아래에 "기다리는 손님이 없어요"가 나와요. 그때 목록 제목은 `기다리는 손님 0팀`이에요.
+- 시작 파일 `check-rules.mjs`의 출력이 아래 블록과 같아요.
+
+**결과물**
+| 파일 | 자리 | 내용 |
+| --- | --- | --- |
+| `firebase.json`, `firestore.rules` | 프로젝트 맨 위 | 에뮬레이터 포트, `tickets`와 `queue` 규칙 |
+| `.env.local` | 프로젝트 맨 위 | 시작 파일 `env.example`의 값과 서비스 계정 키 두 칸 |
+| `proxy.ts` | 프로젝트 맨 위 | `/ticket`은 로그인, `/store`는 admin 표시가 있어야 열려요 |
+| `hello-queue.mjs`, `make-admin.mjs`, `check-rules.mjs` | `scripts/` | 첫 문서 쓰기, admin 표시 붙이기, 규칙 확인 |
+| `client.ts`, `admin.ts` | `lib/firebase/` | 웹 SDK(브라우저)와 Admin SDK(서버) |
+| `auth.ts` | `lib/` | `getUser()`, `requireAdmin()` |
+| `tickets.ts` | `data/` | 트랜잭션으로 번호를 매기는 `issueTicket`, 다음 번호를 부르는 `callNext` |
+| `actions.ts` | `app/` | Server Action `takeTicket`, `callNextTicket` |
+| `page.tsx` | `app/ticket/`, `app/store/`, `app/login/` | 손님 화면, 가게 화면, 로그인 화면 |
+| `route.ts` | `app/api/session/` | 로그인한 뒤 `__session` 쿠키를 만들어요 |
+| `MyTicket.tsx`, `StoreBoard.tsx`, `LoginForm.tsx`, `AuthNav.tsx` | `components/` | 손님 화면, 가게 화면, 로그인 폼, 위쪽 메뉴 |
 
 시작 파일 [check-rules.mjs](./starter/check-rules.mjs)를 돌렸을 때 이렇게 나오면 규칙까지 다 된 거예요. 손님 a와 b가 번호표를 한 장씩 뽑았고, 가게가 2번까지 부른 뒤예요.
 
@@ -43,28 +66,41 @@ $ TEST_PW=… node scripts/check-rules.mjs
 
 ## 준비
 
-- `npx create-next-app@latest queue-ticket`으로 새 프로젝트를 만들어요. 질문에는 [Next.js 2강](../../95-nextjs-setup)과 같게 답해요.
-- JDK 25 이상이 있어야 에뮬레이터가 켜져요. `java -version`으로 먼저 봐요.
+- `node -v`가 `v26`으로 시작하는지 봐요(예: `v26.14.0`).
+- `java -version`의 첫 줄 버전이 25 이상이어야 에뮬레이터가 켜져요. 낮으면 [Firebase 소개와 요금제](../../117-firebase-intro)(Firebase 1강)의 문제 해결 표를 봐요.
+- 홈 폴더에서 `npx create-next-app@latest queue-ticket`으로 새 프로젝트를 만들고 "Yes, use recommended defaults"를 골라요. [설치와 프로젝트 구조](../../95-nextjs-setup)(Next.js 2강)와 같은 답이에요.
 - 모든 실습은 에뮬레이터로 해요. 프로젝트 ID는 `demo-queue-ticket`이에요. 콘솔 프로젝트도, 카드 등록도 필요 없어요. 무료 Spark 요금제 안에서 끝나게 Storage는 쓰지 않아요.
-- 이 문서에서 1강~4강은 Firebase 과목의 강의예요.
+- 이 문서의 1강~4강은 Firebase 과목의 강의예요. 1강 [Firebase 소개와 요금제](../../117-firebase-intro), 2강 [Firestore 데이터베이스](../../118-firebase-firestore), 3강 [로그인 (Auth)](../../119-firebase-auth), 4강 [실시간 주문 현황 만들기](../../120-firebase-realtime)예요.
+- 강의를 따라 만든 `~/next-cafe`가 없어도 돼요. 강의 파일에 기대는 곳은 단계마다 강의와 실습 번호를 적었어요.
 - 시작 파일을 받아 둬요. 로그인 파일들은 3강에서 쓴 것과 같고, 로그인한 뒤 `/ticket`으로 가게만 바꿨어요.
-  - [env.example](./starter/env.example) → `.env.local` (3단계에서 넣어요. 서비스 계정 키 두 칸은 next-cafe의 `.env.local`에서 옮겨요)
+  - [env.example](./starter/env.example) → `.env.local` (3단계에서 넣어요. 서비스 계정 키 두 칸은 3단계에서 채워요)
   - [LoginForm.tsx](./starter/LoginForm.tsx) → `components/LoginForm.tsx` (4단계)
   - [AuthNav.tsx](./starter/AuthNav.tsx) → `components/AuthNav.tsx` (4단계)
   - [session-route.ts](./starter/session-route.ts) → `app/api/session/route.ts` (4단계)
   - [login-page.tsx](./starter/login-page.tsx) → `app/login/page.tsx` (4단계)
   - [check-rules.mjs](./starter/check-rules.mjs) → `scripts/check-rules.mjs` (4단계와 6단계에서 규칙을 확인해요)
-- 테스트 계정은 손님 `a@example.com`, `b@example.com`과 가게 `owner@example.com`이에요. 셋 다 `/login`에서 같은 비밀번호로 가입해요.
+- 테스트 계정은 손님 `a@example.com`, `b@example.com`과 가게 `owner@example.com`이에요. 4단계에서 셋 다 `/login`에서 같은 비밀번호로 가입해요.
 
 ## 단계
 
 ### 1. 에뮬레이터를 켜고 첫 번호표를 써요
 
-- `npm install firebase`와 `npm install -D firebase-tools`로 설치해요.
-- 1강과 같은 `firebase.json`을 만들고 `npx firebase emulators:start --project demo-queue-ticket`으로 켜요. 이 터미널은 켜 둔 채로 둬요.
-- `scripts/hello-queue.mjs`를 만들어요. 웹 SDK로 `tickets` 컬렉션에 `{ partySize }` 문서를 `addDoc`으로 하나 쓰고, `getDocs`로 모두 읽어 `문서 ID 2명`처럼 찍어요. 인원은 `process.argv[2]`로 받아요.
-- `node scripts/hello-queue.mjs 2`, `node scripts/hello-queue.mjs 4`를 차례로 쳐서 문서가 두 개 쌓이는지 봐요.
-- `.gitignore`에 `firebase-debug.log`, `firestore-debug.log`, `ui-debug.log`를 더해요.
+**목표**: Firestore·Auth 에뮬레이터가 켜지고, 웹 SDK 스크립트로 `tickets` 컬렉션에 문서 두 개가 쌓여요.
+
+**할 일**
+1. `npm install firebase`와 `npm install -D firebase-tools`로 설치해요.
+2. 프로젝트 맨 위에 `firebase.json`을 [Firebase 1강](../../117-firebase-intro) 실습 3번의 파일과 똑같이 만들어요(Auth 9099, Firestore 8080, UI 4000, `singleProjectMode`).
+3. `npx firebase emulators:start --project demo-queue-ticket`으로 켜요. 이 터미널은 켜 둔 채로 두고, 다른 명령은 새 터미널에서 쳐요.
+4. `scripts/hello-queue.mjs`를 만들어요. 웹 SDK로 `tickets` 컬렉션에 `{ partySize }` 문서를 `addDoc`으로 하나 쓰고, `getDocs`로 모두 읽어 `문서 ID 2명`처럼 찍어요. 인원은 `process.argv[2]`로 받아요.
+5. `node scripts/hello-queue.mjs 2`, `node scripts/hello-queue.mjs 4`를 차례로 쳐요.
+6. `.gitignore`에 `firebase-debug.log`, `firestore-debug.log`, `ui-debug.log`를 더해요.
+
+**꼭 지킬 것**
+- 프로젝트 ID는 켤 때도, 스크립트의 `initializeApp`에서도 `demo-queue-ticket`이에요.
+
+**완료 기준**
+- 첫 실행은 `새 번호표 ID: `와 20글자 ID 한 줄, `<그 ID> 2명` 한 줄을 찍어요.
+- 두 번째 실행은 새 ID 한 줄 뒤에 `2명`, `4명` 두 줄을 찍어요. 문서 ID는 실행할 때마다 달라요.
 
 <details><summary>힌트</summary>
 
@@ -76,9 +112,20 @@ $ TEST_PW=… node scripts/check-rules.mjs
 
 ### 2. 규칙으로 인원을 1~6명만 받아요
 
-- `firestore.rules`에 `tickets`를 적어요. 읽기는 누구나, 만들기는 `partySize`가 정수이고 1 이상 6 이하일 때만 허락해요.
+**목표**: `firestore.rules`가 인원이 1~6명인 정수일 때만 번호표 만들기를 허락해요.
+
+**할 일**
+1. `firestore.rules`에 `tickets`를 적어요. 읽기는 누구나, 만들기는 `partySize`가 정수이고 1 이상 6 이하일 때만 허락해요.
+2. 파일을 저장해요.
+3. `node scripts/hello-queue.mjs 9`, `0`, `2.5`를 차례로 쳐요.
+4. `node scripts/hello-queue.mjs 2`를 쳐요.
+5. 오류에 나온 `@ L` 뒤의 숫자가 규칙 파일의 어느 줄인지 찾아봐요.
+
+**완료 기준**
 - 저장하면 에뮬레이터 터미널에 `Rules updated.`가 떠요.
-- `node scripts/hello-queue.mjs 9`, `0`, `2.5`를 쳐서 셋 다 `PERMISSION_DENIED`로 막히는지 봐요. `@ L7`이 규칙 파일의 몇째 줄인지 찾아봐요.
+- 3번의 셋은 모두 `PERMISSION_DENIED`와 `false for 'create' @ L7`처럼 줄 번호가 붙은 오류로 막혀요. 예시 답안의 규칙은 7번째 줄이에요.
+- 4번의 2명은 지금도 써지고, 찍히는 목록이 한 줄 늘어요.
+- 오류의 `@ L` 뒤 숫자가 가리키는 줄이 `allow create`로 시작해요.
 
 <details><summary>힌트</summary>
 
@@ -90,18 +137,36 @@ $ TEST_PW=… node scripts/check-rules.mjs
 
 ### 3. 번호는 서버에서만 매겨요
 
-`addDoc`은 20글자 자동 ID를 만들어서 "몇 번"이 없어요. 번호를 브라우저가 정하게 두면 아무나 1번을 적을 수 있어요. 그래서 번호는 서버의 Admin SDK가 매기고, 브라우저의 쓰기는 모두 막아요.
+**목표**: 번호표 번호를 서버의 Admin SDK가 트랜잭션으로 1번부터 매기고, 브라우저의 쓰기는 규칙으로 모두 막아요.
 
-- `npm install firebase-admin server-only zod`로 설치해요.
-- `lib/firebase/client.ts`는 1강, `lib/firebase/admin.ts`는 2강의 파일과 같게 만들어요.
-- `data/tickets.ts`에 `issueTicket(partySize)`를 만들어요. `runTransaction` 안에서 번호가 가장 큰 번호표를 읽고, 그다음 번호로 `tx.create`해요. 문서 ID는 `String(번호)`, 칸은 `number`, `partySize`, `status: "대기"`, `createdAt`이에요.
-- `app/actions.ts`에 Server Action `takeTicket`을 만들어요. zod로 인원이 1~6명인지 다시 검사하고 `issueTicket`을 불러요. 성공하면 `1번 번호표를 뽑았어요`, 9명이면 `6명까지 받아요`를 돌려줘요.
-- `components/MyTicket.tsx`에 인원 select와 번호표 뽑기 버튼을 두고 `useActionState`로 메시지를 보여 줘요. `app/ticket/page.tsx`는 제목과 `<MyTicket />`만 그려요.
-- 규칙의 `tickets` 쓰기를 `allow write: if false;`로 바꿔요. 이제 `hello-queue.mjs`는 인원이 맞아도 막혀요.
+**할 일**
+1. `npm install firebase-admin server-only zod`로 설치해요.
+2. 시작 파일 `env.example`을 `.env.local`로 복사해요.
+3. `.env.local`의 `FIREBASE_CLIENT_EMAIL`, `FIREBASE_PRIVATE_KEY` 두 칸을 채워요. `~/next-cafe/.env.local`이 있으면 거기서 옮겨요. 없으면 [Firebase 2강](../../118-firebase-firestore) 실습 3번처럼 콘솔의 서비스 계정 키 파일에서 `client_email`, `private_key`를 옮겨요. 키는 큰따옴표로 감싸 한 줄로 붙여 넣어요.
+4. `lib/firebase/client.ts`는 [Firebase 1강](../../117-firebase-intro) 실습 6번, `lib/firebase/admin.ts`는 [Firebase 2강](../../118-firebase-firestore) 핵심 개념의 파일과 같게 만들어요.
+5. `data/tickets.ts`에 `issueTicket(partySize)`를 만들어요. `runTransaction` 안에서 번호가 가장 큰 번호표를 읽고, 그다음 번호로 `tx.create`해요.
+6. `app/actions.ts`에 Server Action `takeTicket`을 만들어요. zod로 인원이 1~6명인지 다시 검사하고 `issueTicket`을 불러요. 성공하면 `1번 번호표를 뽑았어요`, 9명이면 `6명까지 받아요`를 돌려줘요.
+7. `components/MyTicket.tsx`에 인원 select(1명~6명)와 "번호표 뽑기" 버튼을 두고 `useActionState`로 메시지를 보여 줘요. `app/ticket/page.tsx`는 제목과 `<MyTicket />`만 그려요.
+8. 규칙의 `tickets` 쓰기를 `allow write: if false;`로 바꿔요.
+9. `npm run dev`를 켜고 `/ticket`에서 2명을 골라 두 번 뽑아요.
+10. `node scripts/hello-queue.mjs 2`를 쳐요.
+
+**꼭 지킬 것**
+- 번호는 브라우저가 정하지 않아요. `addDoc`의 20글자 자동 ID에는 "몇 번"이 없고, 브라우저가 번호를 적게 두면 아무나 1번을 적을 수 있어요.
+- 문서 ID는 `String(번호)`, 칸은 `number`, `partySize`, `status: "대기"`, `createdAt`이에요. 5단계의 `callNext`가 이 이름으로 읽어요.
+- 서비스 계정 키 두 칸은 비워 두지 않아요. `admin.ts`가 `cert()`로 이 키를 읽어요. 이름에 `NEXT_PUBLIC_`도 붙이지 않아요.
+
+**완료 기준**
+- 9번에서 첫 번째는 "1번 번호표를 뽑았어요", 두 번째는 "2번 번호표를 뽑았어요"가 나와요.
+- 10번은 인원이 맞아도 `PERMISSION_DENIED`로 막혀요.
+
+![구조도: 브라우저의 웹 SDK는 규칙을 지나 읽기만 하고, Next 서버의 Admin SDK만 트랜잭션으로 tickets와 queue/now에 써요](./img/queue-ticket-architecture.png)
 
 <details><summary>힌트</summary>
 
 트랜잭션 안에서는 읽기(`tx.get`)를 먼저, 쓰기(`tx.create`)를 나중에 해요. 두 손님이 같은 순간에 뽑아도 늦은 쪽이 다시 읽고 다음 번호를 받아요. 번호표가 하나도 없을 때는 `last.docs[0]`이 없으니 `?? 0`으로 0번에서 시작해요.
+
+![흐름도: 손님 a와 b가 같은 순간에 뽑아도 b의 트랜잭션이 다시 읽어 1번과 2번이 겹치지 않는 순서](./img/queue-ticket-transaction.png)
 
 </details>
 
@@ -109,13 +174,31 @@ $ TEST_PW=… node scripts/check-rules.mjs
 
 ### 4. 로그인한 손님만 뽑고 내 번호표만 읽어요
 
-- 로그인 시작 파일 네 개를 넣고, `app/layout.tsx`의 위쪽 메뉴에 `<AuthNav />`를 더해요.
-- `client.ts`에 `getAuth`와 `connectAuthEmulator`, `admin.ts`에 `adminAuth`를 더해요. `lib/auth.ts`의 `getUser()`는 3강과 같아요.
-- `takeTicket`은 맨 앞에서 `getUser()`를 불러요. 로그인하지 않았으면 `로그인하고 번호표를 뽑아 주세요`를 돌려주고, 번호표의 `userId`에는 세션에서 꺼낸 uid를 넣어요.
-- `proxy.ts`로 `__session` 쿠키가 없을 때 `/ticket`을 `/login`으로 보내요.
-- 규칙을 바꿔요. `tickets`는 로그인한 사람이 자기 `userId`와 같은 문서만 읽어요.
-- `MyTicket`에서 `where("userId", "==", user.uid)`로 내 번호표를 읽어 `내 번호 1번`처럼 보여 줘요. 이번 단계는 `getDocs`로 한 번만 읽어도 돼요.
-- a와 b로 번호표를 한 장씩 뽑고 `TEST_PW=비밀번호 node scripts/check-rules.mjs`를 쳐요. a와 b 모두 내 번호표는 성공, 모든 번호표는 막혀야 해요.
+**목표**: 로그인한 손님만 번호표를 뽑고, 규칙은 각자 자기 번호표만 읽게 해요.
+
+**할 일**
+1. 에뮬레이터 터미널에서 `Ctrl+C`로 끄고 같은 명령으로 다시 켜요. 에뮬레이터는 끄면 데이터가 사라져서 1~3단계에서 쓴 문서가 지워져요.
+2. 로그인 시작 파일 네 개를 넣고, `app/layout.tsx`의 위쪽 메뉴에 `<AuthNav />`를 더해요.
+3. `client.ts`에 `getAuth`와 `connectAuthEmulator`, `admin.ts`에 `adminAuth`를 더해요. [Firebase 3강](../../119-firebase-auth) 실습 3번의 코드예요.
+4. `lib/auth.ts`에 `getUser()`를 만들어요. 3강 핵심 개념의 코드와 같고, 예시 답안 [auth.ts](./solution/auth.ts)의 `getUser()`에서 `admin` 줄만 뺀 모양이에요.
+5. `takeTicket`은 맨 앞에서 `getUser()`를 불러요. 로그인하지 않았으면 `로그인하고 번호표를 뽑아 주세요`를 돌려주고, 번호표의 `userId`에는 세션에서 꺼낸 uid를 넣어요.
+6. `proxy.ts`로 `__session` 쿠키가 없을 때 `/ticket`을 `/login`으로 보내요.
+7. 규칙을 바꿔요. `tickets`는 로그인한 사람이 자기 `userId`와 같은 문서만 읽어요.
+8. `MyTicket`에서 `where("userId", "==", user.uid)`로 내 번호표를 읽어 `내 번호 1번`처럼 보여 줘요. 이번 단계는 `getDocs`로 한 번만 읽어도 돼요.
+9. `/login`에서 `a@example.com`, `b@example.com`, `owner@example.com`을 같은 비밀번호로 가입해요.
+10. a로 2명, b로 4명을 골라 번호표를 한 장씩 뽑아요.
+11. 로그인하지 않은 터미널에서 `curl -sI localhost:3000/ticket`을 쳐요.
+12. `TEST_PW=비밀번호 node scripts/check-rules.mjs`를 쳐요.
+
+**꼭 지킬 것**
+- 번호표의 `userId`는 폼이 아니라 서버가 확인한 세션에서 가져와요.
+- 세 계정은 같은 비밀번호로 가입해요. `check-rules.mjs`가 `TEST_PW` 하나로 세 계정에 로그인해요.
+
+**완료 기준**
+- 10번에서 a는 "1번 번호표를 뽑았어요", b는 "2번 번호표를 뽑았어요"가 나오고, a의 `/ticket`에 `내 번호 1번`이 보여요.
+- 11번 출력이 `HTTP/1.1 307 Temporary Redirect`와 `location: /login`이에요.
+- 12번에서 a와 b는 `내 번호표 읽기: 성공 (1장)`, `모든 번호표 읽기: 막힘 (permission-denied)`이에요. `queue` 규칙이 아직 없어서 모두의 `지금 부르는 번호 읽기`가 `막힘 (permission-denied)`이에요.
+- owner 줄은 5단계 전이라 `# owner@example.com (admin: false)`로 나오고, `모든 번호표 읽기`도 막혀요.
 
 <details><summary>힌트</summary>
 
@@ -127,13 +210,52 @@ $ TEST_PW=… node scripts/check-rules.mjs
 
 ### 5. 가게 화면에서 다음 번호를 불러요
 
-- next-cafe의 `scripts/make-admin.mjs`를 그대로 옮겨 와요. owner로 가입한 뒤 `node --env-file=.env.local scripts/make-admin.mjs owner@example.com`을 쳐요.
-- `data/tickets.ts`에 `callNext()`를 더해요. 트랜잭션 안에서 `queue/now` 문서의 `calling`(없으면 0)을 읽고, 그다음 번호의 번호표를 읽어요. 번호표가 없으면 `null`이에요. 있으면 `queue/now`에 새 번호를 쓰고 그 번호표의 `status`를 `"호출"`로 바꿔요.
-- `lib/auth.ts`에 `admin`과 `requireAdmin()`을 더하고, Server Action `callNextTicket`은 첫 줄에서 `requireAdmin()`을 불러요.
-- `proxy.ts`가 세션 쿠키를 `verifySessionCookie`로 확인하게 바꾸고, matcher에 `/store`를 더해요. admin 표시가 없으면 403 "가게 계정만 볼 수 있어요"를 돌려줘요.
-- 규칙에 두 가지를 더해요. `tickets` 읽기에 `|| request.auth.token.admin == true`를 붙이고, `queue`는 누구나 읽되 쓰기는 막아요.
-- `components/StoreBoard.tsx`는 `onSnapshot`으로 `queue/now`와 모든 번호표(`orderBy("number")`)를 지켜봐요. 큰 번호, 다음 번호 부르기 버튼, 기다리는 손님 목록을 그려요. `app/store/page.tsx`는 제목과 `<StoreBoard />`만 그려요.
-- a로 `/store`를 열면 403이에요. owner는 make-admin 직후 새로 고쳐도 403이고, 로그아웃하고 다시 로그인하면 열려요.
+**목표**: admin 표시가 있는 owner만 `/store`를 열고, "다음 번호 부르기"로 번호를 하나씩 불러요.
+
+**할 일**
+1. `scripts/make-admin.mjs`를 만들어요. [Firebase 4강](../../120-firebase-realtime) 슬라이드 14쪽의 파일이에요. 위쪽은 [Firebase 2강](../../118-firebase-firestore) 실습 4번의 `seed-menus.mjs`처럼 Admin SDK를 켜는 줄이에요.
+
+   ```js
+   // 실행: node --env-file=.env.local scripts/make-admin.mjs owner@example.com
+   import { cert, initializeApp } from "firebase-admin/app";
+   import { getAuth } from "firebase-admin/auth";
+
+   initializeApp({
+     credential: cert({
+       projectId: process.env.FIREBASE_PROJECT_ID,
+       clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
+       privateKey: process.env.FIREBASE_PRIVATE_KEY.replace(/\\n/g, "\n"),
+     }),
+   });
+
+   const email = process.argv[2];
+   const user = await getAuth().getUserByEmail(email);
+   await getAuth().setCustomUserClaims(user.uid, { admin: true });
+   console.log(`${email} 계정을 관리자로 표시했어요 (uid: ${user.uid})`);
+   console.log("다시 로그인해야 새 표시가 토큰에 들어가요");
+   ```
+2. `data/tickets.ts`에 `callNext()`를 더해요. 트랜잭션 안에서 `queue/now` 문서의 `calling`(없으면 0)을 읽고, 그다음 번호의 번호표를 읽어요. 번호표가 없으면 `null`이에요. 있으면 `queue/now`에 새 번호를 쓰고 그 번호표의 `status`를 `"호출"`로 바꿔요.
+3. `lib/auth.ts`에 `admin`과 `requireAdmin()`을 더해요. 다 더하면 예시 답안 [auth.ts](./solution/auth.ts)와 같아요.
+4. Server Action `callNextTicket`을 만들어요. 첫 줄에서 `requireAdmin()`을 부르고, 부른 번호가 있으면 `N번 손님을 불렀어요`, `null`이면 `기다리는 손님이 없어요`를 돌려줘요.
+5. `proxy.ts`가 세션 쿠키를 `verifySessionCookie`로 확인하게 바꾸고, matcher에 `/store`를 더해요. admin 표시가 없으면 403 "가게 계정만 볼 수 있어요"를 돌려줘요.
+6. 규칙에 두 가지를 더해요. `tickets` 읽기에 `|| request.auth.token.admin == true`를 붙이고, `queue`는 누구나 읽되 쓰기는 막아요.
+7. `components/StoreBoard.tsx`는 `onSnapshot`으로 `queue/now`와 모든 번호표(`orderBy("number")`)를 지켜봐요. 큰 번호, "다음 번호 부르기" 버튼, `기다리는 손님 N팀` 제목과 `2번 · 4명` 모양의 목록을 그려요. `app/store/page.tsx`는 제목과 `<StoreBoard />`만 그려요.
+8. a로 로그인해 `/store`를 열어요.
+9. 로그아웃하고 owner로 로그인해 `/store`를 열어요.
+10. 다른 터미널에서 `node --env-file=.env.local scripts/make-admin.mjs owner@example.com`을 쳐요.
+11. owner의 `/store`를 새로 고쳐요.
+12. 로그아웃하고 owner로 다시 로그인해 `/store`를 열어요.
+13. "다음 번호 부르기"를 한 번 눌러요.
+
+**꼭 지킬 것**
+- `callNextTicket`은 `proxy.ts`와 따로 첫 줄에서 `requireAdmin()`을 불러요. 두 번 막는 거예요.
+- admin 표시는 화면 버튼이 아니라 서버 키를 가진 사람이 돌리는 `make-admin.mjs`로만 붙여요.
+
+**완료 기준**
+- 8번, 9번, 11번은 모두 403 "가게 계정만 볼 수 있어요"예요. 12번에서 처음 열려요.
+- 10번 출력이 `owner@example.com 계정을 관리자로 표시했어요 (uid: …)`와 `다시 로그인해야 새 표시가 토큰에 들어가요` 두 줄이에요.
+- 12번에서 열린 `/store`에 큰 번호 `0번`, `기다리는 손님 2팀`, 목록 `1번 · 2명`, `2번 · 4명`이 보여요.
+- 13번 뒤 큰 번호가 `1번`, 버튼 아래가 "1번 손님을 불렀어요", 제목이 `기다리는 손님 1팀`이 되고 목록에 `2번 · 4명`만 남아요.
 
 <details><summary>힌트</summary>
 
@@ -145,10 +267,29 @@ admin 표시는 다음에 새로 받는 ID 토큰부터 실려요. `__session` �
 
 ### 6. 손님 화면도 새로 고치지 않고 바뀌게 해요
 
-- `MyTicket`의 `getDocs`를 `onSnapshot`으로 바꾸고, `queue/now`도 지켜봐요. 지켜보기가 셋(로그인, 내 번호표, 지금 번호)이니 `useEffect` 정리 함수에서 셋 다 끊어요.
-- 앞에 남은 팀은 `내 번호 - 지금 번호 - 1`이에요. 0 이상이면 `앞에 N팀`, -1이면 내 차례예요. 기다리는 번호표가 없을 때만 뽑기 폼을 보여 줘요.
-- 창 두 개를 나란히 열어요. 왼쪽은 owner의 `/store`, 오른쪽은 a의 `/ticket`이에요. 왼쪽에서 다음 번호를 부르면 오른쪽이 새로 고치지 않고 바뀌는지 봐요.
-- 마지막으로 check-rules를 다시 돌려 완성 화면과 같은지 봐요.
+**목표**: 손님 화면이 `onSnapshot`으로 지금 번호와 내 번호표를 지켜봐서, 가게가 부르면 새로 고치지 않고 바뀌어요.
+
+**할 일**
+1. `MyTicket`의 `getDocs`를 `onSnapshot`으로 바꾸고, `queue/now`도 지켜봐요.
+2. 지켜보기가 셋(로그인, 내 번호표, 지금 번호)이니 `useEffect` 정리 함수에서 셋 다 끊어요.
+3. 화면 위에 `지금 부르는 번호: 1번`처럼 지금 번호를 적어요.
+4. 앞에 남은 팀은 `내 번호 - 지금 번호 - 1`이에요. 0 이상이면 `내 번호 2번 · 앞에 0팀`처럼, -1이면 `2번, 내 차례예요. 카운터로 와 주세요`처럼 보여 줘요.
+5. 기다리는 번호표가 없을 때만 뽑기 폼을 보여 줘요.
+6. 창 두 개를 나란히 열어요. 왼쪽은 owner의 `/store`, 오른쪽은 시크릿 창(또는 다른 브라우저)에서 b로 로그인한 `/ticket`이에요.
+7. 왼쪽에서 "다음 번호 부르기"를 한 번 누르고, 한 번 더 눌러요.
+8. `TEST_PW=비밀번호 node scripts/check-rules.mjs`를 다시 쳐요.
+
+**꼭 지킬 것**
+- 오른쪽 창은 시크릿 창이나 다른 브라우저로 열어요. 같은 브라우저의 보통 창은 쿠키를 같이 써서 한 계정만 로그인돼요.
+- 손님 화면은 번호표의 `status` 대신 두 번호를 비교해서 내 차례를 정해요.
+
+**완료 기준**
+- 7번 전 오른쪽에 `지금 부르는 번호: 1번`과 `내 번호 2번 · 앞에 0팀`이 보여요.
+- 첫 번째로 누르면 오른쪽이 새로 고치지 않고 `지금 부르는 번호: 2번`, `2번, 내 차례예요. 카운터로 와 주세요`로 바뀌어요. 왼쪽은 `2번`, `기다리는 손님 0팀`이에요.
+- 두 번째로 누르면 왼쪽 버튼 아래에 "기다리는 손님이 없어요"가 나오고 큰 번호는 `2번` 그대로예요.
+- 8번 출력이 완성하면의 check-rules 블록과 같아요.
+
+![왼쪽 가게 화면에서 다음 번호를 부르자 오른쪽 손님 화면이 새로 고치지 않고 바뀐 두 창](./img/queue-ticket-two-windows.png)
 
 <details><summary>힌트</summary>
 
@@ -160,12 +301,12 @@ admin 표시는 다음에 새로 받는 ID 토큰부터 실려요. `__session` �
 
 ## 마무리 체크리스트
 
-- [ ] 웹 SDK로 번호표를 쓰면 막히고, 번호는 서버의 트랜잭션에서만 매겨져요
-- [ ] check-rules 출력이 완성 화면과 같아요
-- [ ] 로그인하지 않고 `/ticket`을 열면 `/login`으로 가고, admin 표시가 없는 계정으로 `/store`를 열면 403이 나와요
-- [ ] 가게 화면에서 다음 번호를 부르면 손님 화면이 새로 고치지 않고 바뀌어요
-- [ ] `useEffect`의 정리 함수가 지켜보기를 모두 끊어요
-- [ ] 서비스 계정 키 이름에 `NEXT_PUBLIC_`이 없고, Storage는 쓰지 않았어요
+- [ ] 웹 SDK로 번호표를 쓰면 `PERMISSION_DENIED`로 막히고, 번호는 서버의 트랜잭션에서만 1번, 2번 차례로 매겨져요
+- [ ] 로그인하지 않고 `/ticket`을 열면 `/login`으로 가고, admin 표시가 없는 계정으로 `/store`를 열면 403 "가게 계정만 볼 수 있어요"가 나와요
+- [ ] 가게 화면에서 다음 번호를 부르면 손님 화면이 새로 고치지 않고 `내 차례예요`로 바뀌어요
+- [ ] 남은 손님이 없을 때 부르면 "기다리는 손님이 없어요"가 나와요
+- [ ] `useEffect`의 정리 함수가 지켜보기 셋을 모두 끊어요
+- [ ] check-rules 출력이 완성하면의 블록과 같고, 서비스 계정 키 이름에 `NEXT_PUBLIC_`이 없어요. Storage는 쓰지 않았어요
 
 ## 더 해 보기
 

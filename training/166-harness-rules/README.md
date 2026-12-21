@@ -4,7 +4,9 @@
 
 <!-- curriculum:top -->
 
-(python3 tools/build_readme.py가 채워요)
+| 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
+| --- | --- | --- |
+| [브라우저로 열기](https://axroadmap.com/decks/166-harness-rules/harness-rules-slides.html) · [PDF 받기](https://axroadmap.com/decks/166-harness-rules/harness-rules-slides.pdf) | [AI 에이전트와 하네스 1강 · 워크플로와 에이전트](../165-workflow-vs-agent) | [AI 에이전트와 하네스 3강 · 하네스 2: 스킬·훅·권한·MCP](../167-harness-skills-hooks) |
 
 <!-- /curriculum:top -->
 
@@ -314,6 +316,6 @@ node ../tools/export.js slides harness-rules-slides.pdf
 
 <!-- curriculum:nav -->
 
-(python3 tools/build_readme.py가 채워요)
+[← 이전: AI 에이전트와 하네스 1강 · 워크플로와 에이전트](../165-workflow-vs-agent) · [커리큘럼](../README.md) · [다음: AI 에이전트와 하네스 3강 · 하네스 2: 스킬·훅·권한·MCP →](../167-harness-skills-hooks)
 
 <!-- /curriculum:nav -->

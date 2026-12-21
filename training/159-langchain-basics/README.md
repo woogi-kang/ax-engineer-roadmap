@@ -4,7 +4,9 @@
 
 <!-- curriculum:top -->
 
-(python3 tools/build_readme.py가 채워요)
+| 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
+| --- | --- | --- |
+| [브라우저로 열기](https://axroadmap.com/decks/159-langchain-basics/langchain-basics-slides.html) · [PDF 받기](https://axroadmap.com/decks/159-langchain-basics/langchain-basics-slides.pdf) | [LangChain과 LangGraph 1강 · 왜 프레임워크인가](../158-why-framework) | [LangChain과 LangGraph 3강 · LangChain으로 RAG](../160-langchain-rag) |
 
 <!-- /curriculum:top -->
 
@@ -204,6 +206,6 @@ node ../tools/export.js slides langchain-basics-slides.pdf
 
 <!-- curriculum:nav -->
 
-(python3 tools/build_readme.py가 채워요)
+[← 이전: LangChain과 LangGraph 1강 · 왜 프레임워크인가](../158-why-framework) · [커리큘럼](../README.md) · [다음: LangChain과 LangGraph 3강 · LangChain으로 RAG →](../160-langchain-rag)
 
 <!-- /curriculum:nav -->

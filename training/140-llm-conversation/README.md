@@ -4,7 +4,9 @@
 
 <!-- curriculum:top -->
 
-(python3 tools/build_readme.py가 채워요)
+| 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
+| --- | --- | --- |
+| [브라우저로 열기](https://axroadmap.com/decks/140-llm-conversation/llm-conversation-slides.html) · [PDF 받기](https://axroadmap.com/decks/140-llm-conversation/llm-conversation-slides.pdf) | [LLM API와 프롬프팅 2강 · 파이썬에서 모델 부르기](../139-llm-first-call) | [LLM API와 프롬프팅 4강 · 프롬프트 네 칸](../141-prompt-four-parts) |
 
 <!-- /curriculum:top -->
 
@@ -221,6 +223,6 @@ node ../tools/export.js slides llm-conversation-slides.pdf
 
 <!-- curriculum:nav -->
 
-(python3 tools/build_readme.py가 채워요)
+[← 이전: LLM API와 프롬프팅 2강 · 파이썬에서 모델 부르기](../139-llm-first-call) · [커리큘럼](../README.md) · [다음: LLM API와 프롬프팅 4강 · 프롬프트 네 칸 →](../141-prompt-four-parts)
 
 <!-- /curriculum:nav -->

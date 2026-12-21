@@ -288,7 +288,7 @@ o.append(t.mark(2, 0, "200 OK", RES))
 o.append(t.tag(2, 2, "mcp-session-id 헤더가 없어요", SET, size=22))
 o.append(t.mark(3, t.find("\\uc544"), "\\uc544\\uba54\\ub9ac\\uce74\\ub178", GRAY))
 o.append(caption(196 + c.h + 24 + t.h + 36, "\\uc544…는 '아메리카노'예요. JSON은 한글을 이렇게 적기도 해요.", 3))
-d.save("curl", o, "파이썬 클라이언트가 보내는 것도 결국 /mcp 주소로 가는 HTTP POST 한 번이에요. 파이썬 백엔드 과목에서 본 curl로 직접 보냈어요. 본문은 2강에서 본 JSON-RPC 한 줄이고, 지면 때문에 _meta 부분은 줄여 적었어요. 헤더의 mcp-method와 mcp-name은 본문의 method와 이름을 겉에 한 번 더 적은 거예요. 앞단의 서버가 본문을 열지 않고도 요청을 나눠 보내거나 막을 수 있게 해요. 응답은 200 OK에 JSON 한 줄이에요. 옛 판에서는 응답 헤더로 mcp-session-id를 받아 다음 요청마다 붙였는데, 지금은 없어요. 한글이 역슬래시 u로 보이는 건 JSON이 글자를 번호로 적은 것이라 같은 글자예요." + RUNM)
+d.save("curl", o, "파이썬 클라이언트가 보내는 것도 결국 /mcp 주소로 가는 HTTP POST 한 번이에요. FastAPI 과목에서 본 curl로 직접 보냈어요. 본문은 2강에서 본 JSON-RPC 한 줄이고, 지면 때문에 _meta 부분은 줄여 적었어요. 헤더의 mcp-method와 mcp-name은 본문의 method와 이름을 겉에 한 번 더 적은 거예요. 앞단의 서버가 본문을 열지 않고도 요청을 나눠 보내거나 막을 수 있게 해요. 응답은 200 OK에 JSON 한 줄이에요. 옛 판에서는 응답 헤더로 mcp-session-id를 받아 다음 요청마다 붙였는데, 지금은 없어요. 한글이 역슬래시 u로 보이는 건 JSON이 글자를 번호로 적은 것이라 같은 글자예요." + RUNM)
 
 o = d.page("header_mismatch", "4. HTTP로 열기", "헤더와 본문의 method가 다르면 400으로 거절해요")
 c = Code(96, 210, 1728, '  -H "mcp-method: tools/call" -H "mcp-name: find_order" \\\n  -d \'{"jsonrpc":"2.0","id":1,"method":"resources/read",...}\'', title="앞 장 명령에서 헤더만 바꿨어요", lang="sh", fs=32, lh=1.7, sid="header_mismatch")
@@ -378,7 +378,7 @@ o.append(t.box(1, 0, "Not Found", ERR))
 fx = Code(96, 210 + c.h + 30 + t.h + 40, 1728, 'URL = "http://127.0.0.1:8000/mcp"', title="고치기", fs=36, sid="no_mcp_path", hl={0: RES})
 o.append(f'<div{rise(2)}>' + fx.html() + '</div>')
 o.append(caption(210 + c.h + 30 + t.h + 40 + fx.h + 40, "서버는 켜져 있어요. 문을 잘못 두드렸을 뿐이에요. 서버가 꺼져 있으면 연결 자체가 안 돼요.", 3))
-d.save("no_mcp_path", o, "서버를 켜 두고 주소에서 /mcp만 빠뜨려 붙어 봤어요. 파이썬 오류는 여러 예외를 묶은 ExceptionGroup으로 나오는데, 그 안쪽 마지막 예외가 MCPError Not Found예요. 서버는 켜져 있지만 / 주소에는 MCP가 없어서 404를 돌려준 거예요. 파이썬 백엔드 과목에서 본 그 404예요. 서버가 아예 꺼져 있을 때는 연결하지 못했다는 다른 오류가 나요. 두 메시지를 구분하면 서버를 켤지 주소를 고칠지 바로 알 수 있어요." + RUNM)
+d.save("no_mcp_path", o, "서버를 켜 두고 주소에서 /mcp만 빠뜨려 붙어 봤어요. 파이썬 오류는 여러 예외를 묶은 ExceptionGroup으로 나오는데, 그 안쪽 마지막 예외가 MCPError Not Found예요. 서버는 켜져 있지만 / 주소에는 MCP가 없어서 404를 돌려준 거예요. FastAPI 과목에서 본 그 404예요. 서버가 아예 꺼져 있을 때는 연결하지 못했다는 다른 오류가 나요. 두 메시지를 구분하면 서버를 켤지 주소를 고칠지 바로 알 수 있어요." + RUNM)
 
 # =====================================================================================================================
 # part 7: 실제 상황

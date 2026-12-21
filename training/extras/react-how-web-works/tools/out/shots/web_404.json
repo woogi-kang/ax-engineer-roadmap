@@ -1,0 +1,19 @@
+{
+ "name": "web_404",
+ "url": "http://localhost:8000/menu.html",
+ "console": [
+  {
+   "type": "error",
+   "text": "Failed to load resource: the server responded with a status of 404 (File not found)"
+  }
+ ],
+ "requests": [
+  {
+   "url": "http://localhost:8000/menu.html",
+   "status": 404,
+   "type": "document"
+  }
+ ],
+ "error": null,
+ "title": "Error response"
+}

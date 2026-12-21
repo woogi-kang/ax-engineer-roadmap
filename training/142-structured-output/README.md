@@ -1,10 +1,12 @@
 # LLM API와 프롬프팅 5강 · 구조화 출력
 
-> 손님 말 "라떼 두 잔이랑 레몬 에이드 하나요"를 프로그램이 계산할 수 있는 주문 데이터로 바꿔요. 모델에게 "JSON으로 주세요"라고만 하면 앞뒤에 설명이 붙어 `json.loads()`가 실패해요. Pydantic 클래스로 답의 모양을 정해 모델에 넘기고, 받은 답을 검사하고, 틀리면 한 번 더 물어요. 4강의 출력 형식 칸, 파이썬 프로그래밍의 클래스, 파이썬 백엔드 1강의 타입 힌트와 예외 처리를 이어서 써요.
+> 손님 말 "라떼 두 잔이랑 레몬 에이드 하나요"를 프로그램이 계산할 수 있는 주문 데이터로 바꿔요. 모델에게 "JSON으로 주세요"라고만 하면 앞뒤에 설명이 붙어 `json.loads()`가 실패해요. Pydantic 클래스로 답의 모양을 정해 모델에 넘기고, 받은 답을 검사하고, 틀리면 한 번 더 물어요. 4강의 출력 형식 칸, 파이썬 프로그래밍의 클래스, FastAPI 1강의 타입 힌트와 예외 처리를 이어서 써요.
 
 <!-- curriculum:top -->
 
-(python3 tools/build_readme.py가 채워요)
+| 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
+| --- | --- | --- |
+| [브라우저로 열기](https://axroadmap.com/decks/142-structured-output/structured-output-slides.html) · [PDF 받기](https://axroadmap.com/decks/142-structured-output/structured-output-slides.pdf) | [LLM API와 프롬프팅 4강 · 프롬프트 네 칸](../141-prompt-four-parts) | [LLM API와 프롬프팅 6강 · 프롬프트 평가와 인젝션](../143-prompt-eval-injection) |
 
 <!-- /curriculum:top -->
 
@@ -25,7 +27,7 @@
 | --- | :---: |
 | 클래스, 속성, 상속(`class Item(BaseModel):`) | 파이썬 프로그래밍 13~15강 |
 | `for`, `range`, 딕셔너리로 가격 찾기 | 파이썬 프로그래밍 4·7강 |
-| 타입 힌트(`list[Item]`, `Order | None`), `try`/`except` | 파이썬 백엔드 1강 |
+| 타입 힌트(`list[Item]`, `Order | None`), `try`/`except` | FastAPI 1강 |
 | JSON 읽기 | 자바스크립트 7강 |
 | 출력 형식 칸, 시스템 규칙 | 3~4강 |
 
@@ -284,6 +286,6 @@ node ../tools/export.js slides structured-output-slides.pdf
 
 <!-- curriculum:nav -->
 
-(python3 tools/build_readme.py가 채워요)
+[← 이전: LLM API와 프롬프팅 4강 · 프롬프트 네 칸](../141-prompt-four-parts) · [커리큘럼](../README.md) · [다음: LLM API와 프롬프팅 6강 · 프롬프트 평가와 인젝션 →](../143-prompt-eval-injection)
 
 <!-- /curriculum:nav -->

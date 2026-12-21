@@ -67,6 +67,16 @@ class Term(HTMLParser):
 
 def steps_of(lines):
     lines = [l.replace(" ", " ").rstrip() for l in lines]
+    # 113~120처럼 "$"와 명령이 다른 줄로 읽히는 덱은 한 줄로 붙여요
+    joined = []
+    for l in lines:
+        if joined and joined[-1] == "$" and l and not l.startswith("$"):
+            joined[-1] = "$ " + l
+        else:
+            joined.append(l)
+    lines = joined
+    # 126처럼 폴더 이름만 앞에 둔 "team-intro $ 명령"은 "~/team-intro $ 명령"으로 읽어요
+    lines = [re.sub(r"^([A-Za-z0-9][\w.-]*) \$( |$)", r"~/\1 $\2", l) for l in lines]
     # 프롬프트는 "$ 명령"이거나 01처럼 위치를 앞에 둔 "~/practice $ 명령"이에요
     if not any(re.match(r"^(?:[~/]\S* )?\$ ", l) for l in lines):
         return None
@@ -85,6 +95,11 @@ def steps_of(lines):
         else:
             cur["out"].append(l)
     for s in steps:
+        # 줄 끝 "\\"로 이어지는 긴 명령은 다음 줄까지 명령으로 붙여요(빈 줄은 건너뛰어요)
+        while s["cmd"].endswith("\\") and s["out"]:
+            nxt = s["out"].pop(0)
+            if nxt.strip():
+                s["cmd"] += "\n" + nxt
         while s["out"] and s["out"][-1] == "":
             s["out"].pop()
     # 명령이 하나도 없는 상자는 뺴요

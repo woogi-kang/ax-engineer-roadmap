@@ -1,10 +1,12 @@
 # LLM API와 프롬프팅 2강 · 파이썬에서 모델 부르기
 
-> 1강에서 터미널로 묻던 것을 파이썬 프로그램이 묻게 해요. `ollama` 패키지로 질문을 보내고, 돌아온 답에서 글자와 토큰 수, 걸린 시간을 꺼내요. 서버가 꺼졌을 때 프로그램이 멈추지 않게 예외도 잡아요. 터미널과 Git 9강의 uv, 파이썬 백엔드 1강의 예외 처리와 타입 힌트를 이어서 써요.
+> 1강에서 터미널로 묻던 것을 파이썬 프로그램이 묻게 해요. `ollama` 패키지로 질문을 보내고, 돌아온 답에서 글자와 토큰 수, 걸린 시간을 꺼내요. 서버가 꺼졌을 때 프로그램이 멈추지 않게 예외도 잡아요. 터미널과 Git 9강의 uv, FastAPI 1강의 예외 처리와 타입 힌트를 이어서 써요.
 
 <!-- curriculum:top -->
 
-(python3 tools/build_readme.py가 채워요)
+| 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
+| --- | --- | --- |
+| [브라우저로 열기](https://axroadmap.com/decks/139-llm-first-call/llm-first-call-slides.html) · [PDF 받기](https://axroadmap.com/decks/139-llm-first-call/llm-first-call-slides.pdf) | [LLM API와 프롬프팅 1강 · LLM은 어떻게 답을 만드나요](../138-llm-how-it-works) | [LLM API와 프롬프팅 3강 · 대화 이어 가기](../140-llm-conversation) |
 
 <!-- /curriculum:top -->
 
@@ -25,7 +27,7 @@
 | `uv init --no-package`, `uv add`, `uv run 파일` | 터미널과 Git 9강 |
 | 딕셔너리, 딕셔너리 리스트 | 파이썬 프로그래밍 4강 |
 | 함수와 기본값 | 파이썬 프로그래밍 8~9강 |
-| `try`/`except`, 타입 힌트 | 파이썬 백엔드 1강 |
+| `try`/`except`, 타입 힌트 | FastAPI 1강 |
 | Ollama 설치, `qwen3:4b-instruct-2507-q4_K_M` 받기, 토큰과 `temperature` | 1강 |
 
 ## 구성
@@ -236,6 +238,6 @@ node ../tools/export.js slides llm-first-call-slides.pdf
 
 <!-- curriculum:nav -->
 
-(python3 tools/build_readme.py가 채워요)
+[← 이전: LLM API와 프롬프팅 1강 · LLM은 어떻게 답을 만드나요](../138-llm-how-it-works) · [커리큘럼](../README.md) · [다음: LLM API와 프롬프팅 3강 · 대화 이어 가기 →](../140-llm-conversation)
 
 <!-- /curriculum:nav -->

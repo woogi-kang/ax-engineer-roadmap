@@ -4,7 +4,9 @@
 
 <!-- curriculum:top -->
 
-(python3 tools/build_readme.py가 채워요)
+| 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
+| --- | --- | --- |
+| [브라우저로 열기](https://axroadmap.com/decks/145-why-rag/why-rag-slides.html) · [PDF 받기](https://axroadmap.com/decks/145-why-rag/why-rag-slides.pdf) | [LLM API와 프롬프팅 6강 · 프롬프트 평가와 인젝션](../143-prompt-eval-injection) | [RAG 2강 · 임베딩과 유사도](../146-embeddings) |
 
 <!-- /curriculum:top -->
 
@@ -23,7 +25,7 @@
 | --- | :---: |
 | 딕셔너리, 튜플 리스트, `max()` | 파이썬 프로그래밍 4·11강 |
 | 리스트 컴프리헨션 | 파이썬 프로그래밍 12강 |
-| 파일 읽기 | 파이썬 백엔드 1강 |
+| 파일 읽기 | FastAPI 1강 |
 | `ollama.chat()`, 네 칸 프롬프트, 구분 태그 | LLM API와 프롬프팅 2·4강 |
 
 이 과목은 [data/manual](./data/manual)의 '우리 카페' 운영 매뉴얼 여섯 개를 계속 써요. 프로젝트 폴더 안에 `data/manual` 폴더째 복사해 둬요.
@@ -191,6 +193,6 @@ node ../tools/export.js slides why-rag-slides.pdf
 
 <!-- curriculum:nav -->
 
-(python3 tools/build_readme.py가 채워요)
+[← 이전: LLM API와 프롬프팅 6강 · 프롬프트 평가와 인젝션](../143-prompt-eval-injection) · [커리큘럼](../README.md) · [다음: RAG 2강 · 임베딩과 유사도 →](../146-embeddings)
 
 <!-- /curriculum:nav -->

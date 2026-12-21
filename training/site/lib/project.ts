@@ -9,9 +9,26 @@ import { renderInline } from "./inline";
 /** README에 이 순서로 있어야 하는 절이에요. 없거나 순서가 다르면 빌드를 멈춰요. */
 export const PROJECT_SECTIONS = ["완성하면", "준비", "단계", "마무리 체크리스트", "더 해 보기", "예시 답안"] as const;
 
-export type ProjectStep = { title: string; html: string };
+/** 단계 하나. README에 굵은 라벨(**목표**: / **할 일** / **꼭 지킬 것** / **완료 기준**)이 있으면 칸으로 나눠요. */
+export type ProjectStep = {
+  title: string;
+  goal: string;
+  intro: string;
+  todo: string;
+  must: string;
+  done: string;
+  figs: string[];
+  hint: string;
+  review: string;
+};
+export type ProjectFig = { html: string; alt: string };
 export type ProjectText = {
   lede: string;
+  hero: ProjectFig | null;
+  doneIntro: string;
+  expect: string;
+  expectCount: number;
+  outputs: string;
   done: string;
   prep: string;
   steps: ProjectStep[];
@@ -47,11 +64,63 @@ function splitAt(md: string, mark: string) {
   return parts;
 }
 
+const escAttr = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+/** README의 그림 줄(![설명](./img/이름.png))을 그림 칸으로 바꿔요. 파일이 아직 없으면 점선 자리로 보여 줘요. */
+function figures(dir: string, md: string) {
+  let fence = false;
+  return md
+    .split("\n")
+    .map((line) => {
+      if (/^\s*(```|~~~)/.test(line)) fence = !fence;
+      const m = !fence && line.match(/^!\[([^\]]*)\]\(\.\/img\/([a-z0-9-]+)\.(png|jpg|webp)\)\s*$/);
+      if (!m) return line;
+      const [, alt, name, ext] = m;
+      const file = path.join(ROOT, "projects", dir, "img", `${name}.${ext}`);
+      const cap = `<figcaption>${escAttr(alt)}</figcaption>`;
+      if (fs.existsSync(file))
+        return `<figure class="proj-fig" data-alt="${escAttr(alt)}"><img src="/projects/${dir}/img/${name}.${ext}" alt="${escAttr(alt)}" loading="lazy" />${cap}</figure>`;
+      return `<figure class="proj-fig proj-slot" data-alt="${escAttr(alt)}"><div class="proj-slot-box" role="img" aria-label="${escAttr(alt)} (그림 준비 중)"><b>그림 준비 중</b><code>${name}.${ext}</code></div>${cap}</figure>`;
+    })
+    .join("\n");
+}
+
+/** 굵은 라벨 줄에서 글을 나눠요. 라벨이 없는 앞부분은 ""에 담겨요. */
+function splitLabels(md: string, labels: string[]) {
+  const out = new Map<string, string>([["", ""]]);
+  let cur = "";
+  let fence = false;
+  for (const line of md.split("\n")) {
+    if (/^\s*(```|~~~)/.test(line)) fence = !fence;
+    const m = !fence && line.match(/^\*\*([^*]+)\*\*:?\s*(.*)$/);
+    if (m && labels.includes(m[1].trim())) {
+      cur = m[1].trim();
+      out.set(cur, (out.get(cur) ?? "") + (m[2] ? m[2] + "\n" : ""));
+      continue;
+    }
+    out.set(cur, (out.get(cur) ?? "") + line + "\n");
+  }
+  return out;
+}
+
+/** 단계 글에서 그림, 힌트, 다시 볼 강의 줄을 따로 꺼내요. */
+function pullStepParts(md: string) {
+  const figs: string[] = [];
+  const hints: string[] = [];
+  let review = "";
+  let rest = md;
+  rest = rest.replace(/^<figure class="proj-fig[^\n]*<\/figure>$/gm, (f) => (figs.push(f), ""));
+  rest = rest.replace(/^<details><summary>힌트<\/summary>[\s\S]*?^<\/details>\s*$/gm, (h) => (hints.push(h), ""));
+  rest = rest.replace(/^다시 볼 강의:.*$/gm, (r) => ((review = r.replace(/^다시 볼 강의:\s*/, "")), ""));
+  return { rest, figs, hints, review };
+}
+
 export async function projectText(dir: string): Promise<ProjectText> {
   const rel = `projects/${dir}`;
   let md = fs.readFileSync(path.join(ROOT, rel, "README.md"), "utf8");
   md = md.replace(/<!-- curriculum:(\w+) -->[\s\S]*?<!-- \/curriculum:\1 -->\n?/g, "").replace(/^# .+\n+/m, "");
   md = md.trimEnd().replace(/(?:\n---\s*)+$/, "");
+  md = figures(dir, md);
   const [head, ...rest] = splitAt(md, "## ");
   const sections = new Map<string, string>();
   for (const part of rest) {
@@ -65,12 +134,27 @@ export async function projectText(dir: string): Promise<ProjectText> {
   const render = (s: string) => renderMarkdown(s, (h) => mapRepoLink(rel, h));
   const get = (name: (typeof PROJECT_SECTIONS)[number]) => sections.get(name) ?? "";
 
-  const steps = await Promise.all(
+  const steps: ProjectStep[] = await Promise.all(
     splitAt(get("단계"), "### ")
       .slice(1)
       .map(async (s) => {
         const nl = s.indexOf("\n");
-        return { title: s.slice(0, nl).trim().replace(/^\d+\.\s*/, ""), html: await render(s.slice(nl + 1)) };
+        const title = s.slice(0, nl).trim().replace(/^\d+\.\s*/, "");
+        const { rest, figs, hints, review } = pullStepParts(s.slice(nl + 1));
+        const parts = splitLabels(rest, ["목표", "할 일", "꼭 지킬 것", "완료 기준"]);
+        const part = async (k: string) => ((parts.get(k) ?? "").trim() ? render((parts.get(k) ?? "").trim()) : "");
+        const goal = (parts.get("목표") ?? "").trim().split("\n")[0] ?? "";
+        return {
+          title,
+          goal: goal ? renderInline(goal.replace(/\*\*/g, "")) : "",
+          intro: await part(""),
+          todo: await part("할 일"),
+          must: await part("꼭 지킬 것"),
+          done: await part("완료 기준"),
+          figs,
+          hint: hints.length ? await render(hints.join("\n\n")) : "",
+          review: review ? await render(review) : "",
+        };
       }),
   );
   if (!steps.length) throw new Error(`${rel}/README.md: 단계에 "### 1. 제목"이 없어요`);
@@ -84,8 +168,23 @@ export async function projectText(dir: string): Promise<ProjectText> {
 
   // 맨 위 인용(>)은 화면 머리의 한 줄 설명으로 써요
   const lede = head.trim().replace(/^>\s?/gm, "").trim();
+
+  // 완성하면: 첫 그림은 화면 머리로, 기대 결과와 결과물은 따로 칸으로 그려요
+  let doneMd = get("완성하면");
+  let hero = null as ProjectFig | null;
+  doneMd = doneMd.replace(/^<figure class="proj-fig[^\n]*<\/figure>$/m, (f) => {
+    hero = { html: f, alt: f.match(/data-alt="([^"]*)"/)?.[1] ?? "" };
+    return "";
+  });
+  const dp = splitLabels(doneMd, ["기대 결과", "결과물"]);
+  const expectMd = (dp.get("기대 결과") ?? "").trim();
   return {
     lede: await render(lede),
+    hero,
+    doneIntro: (dp.get("") ?? "").trim() ? await render((dp.get("") ?? "").trim()) : "",
+    expect: expectMd ? await render(expectMd) : "",
+    expectCount: expectMd.split("\n").filter((l) => /^- /.test(l)).length,
+    outputs: (dp.get("결과물") ?? "").trim() ? await render((dp.get("결과물") ?? "").trim()) : "",
     done: await render(get("완성하면")),
     prep: await render(get("준비")),
     steps,

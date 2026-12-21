@@ -4,7 +4,9 @@
 
 <!-- curriculum:top -->
 
-(python3 tools/build_readme.py가 채워요)
+| 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
+| --- | --- | --- |
+| [브라우저로 열기](https://axroadmap.com/decks/164-langsmith/langsmith-slides.html) · [PDF 받기](https://axroadmap.com/decks/164-langsmith/langsmith-slides.pdf) | [LangChain과 LangGraph 6강 · LangGraph 2: 멈추고 이어 가기](../163-langgraph-interrupt) | [AI 에이전트와 하네스 1강 · 워크플로와 에이전트](../165-workflow-vs-agent) |
 
 <!-- /curriculum:top -->
 
@@ -308,6 +310,6 @@ node ../tools/export.js slides langsmith-slides.pdf
 
 <!-- curriculum:nav -->
 
-(python3 tools/build_readme.py가 채워요)
+[← 이전: LangChain과 LangGraph 6강 · LangGraph 2: 멈추고 이어 가기](../163-langgraph-interrupt) · [커리큘럼](../README.md) · [다음: AI 에이전트와 하네스 1강 · 워크플로와 에이전트 →](../165-workflow-vs-agent)
 
 <!-- /curriculum:nav -->

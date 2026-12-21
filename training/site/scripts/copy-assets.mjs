@@ -1,7 +1,7 @@
 // 배포본에는 슬라이드 HTML과 정적 자료를 넣어요. PDF는 개발 서버에서만 복사해요.
 import fs from "node:fs";
 import path from "node:path";
-import { siHtml5, siReact, siNextdotjs, siSupabase, siFirebase } from "simple-icons";
+import { siHtml5, siReact, siNextdotjs, siSupabase, siFirebase, siFastapi } from "simple-icons";
 
 const SITE = path.resolve(import.meta.dirname, "..");
 const ROOT = path.resolve(SITE, "..");
@@ -113,7 +113,7 @@ if (fs.existsSync(caseDir)) {
   }
 }
 // 웹과 React 강의도 같은 크기의 컬러 로고로 표시해요.
-for (const { slug, hex, path: shape } of [siHtml5, siReact, siNextdotjs, siSupabase, siFirebase]) {
+for (const { slug, hex, path: shape } of [siHtml5, siReact, siNextdotjs, siSupabase, siFirebase, siFastapi]) {
   fs.writeFileSync(path.join(PUB, "img", "logos", slug + ".svg"),
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#${hex}" d="${shape}"/></svg>\n`);
   files++;
@@ -122,9 +122,9 @@ for (const { slug, hex, path: shape } of [siHtml5, siReact, siNextdotjs, siSupab
 for (const c of cur.chapters) if (!fs.existsSync(path.join(SITE, "assets", "covers", `${c.dir.split("-")[0]}.jpg`))) console.warn(`copy-assets: ${c.dir} 표지가 없어요. node scripts/shoot-covers.mjs ${c.dir}`);
 
 
-// 미니 프로젝트의 시작 파일과 예시 답안을 내려받게 해요(README와 제작 메모는 빼요).
+// 미니 프로젝트의 시작 파일과 예시 답안을 내려받게 하고, README 그림(img/)도 함께 옮겨요(README와 제작 메모는 빼요).
 for (const p of cur.projects ?? []) {
-  for (const kind of ["starter", "solution"]) {
+  for (const kind of ["starter", "solution", "img"]) {
     const from = path.join(ROOT, "projects", p.dir, kind);
     if (!fs.existsSync(from)) continue;
     for (const f of fs.readdirSync(from)) {

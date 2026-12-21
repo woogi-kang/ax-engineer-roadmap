@@ -132,7 +132,7 @@ o.append(side(c, 2, 3, "첫 줄이 도구 설명", DESC))
 o.append(c.band(3, 5, 6, DESC, 0.30))
 o.append(side(c, 3, 6, "Args: 아래가 인자 설명", DESC))
 o.append(caption(200 + c.h + 40, "모델에게 줄 설명을 따로 쓰지 않아요. 함수에 적어 둔 것이 그대로 설명이 돼요.", 4, size=32))
-d.save("code_tools", o, "src/cafe_tools.py의 get_price예요. 파이썬 백엔드 1강에서 배운 타입 힌트와, 함수 첫 줄의 따옴표 세 개짜리 설명인 docstring이 달려 있을 뿐 보통 함수예요. 메뉴판 딕셔너리에서 가격을 찾아 문장으로 돌려줘요. 메뉴에 없으면 없다는 문장을 돌려줘요. 도구로 쓸 때는 함수 이름이 도구 이름, 타입 힌트가 인자 모양, docstring 첫 줄이 도구 설명, Args 아래 줄이 인자 설명이 돼요. 영업시간을 찾는 get_hours도 같은 모양으로 아래에 있어요. 돌려주는 값을 숫자가 아니라 문장으로 한 건 모델이 그대로 읽기 쉬워서예요.", part=("p2", "도구 알려 주기"))
+d.save("code_tools", o, "src/cafe_tools.py의 get_price예요. FastAPI 1강에서 배운 타입 힌트와, 함수 첫 줄의 따옴표 세 개짜리 설명인 docstring이 달려 있을 뿐 보통 함수예요. 메뉴판 딕셔너리에서 가격을 찾아 문장으로 돌려줘요. 메뉴에 없으면 없다는 문장을 돌려줘요. 도구로 쓸 때는 함수 이름이 도구 이름, 타입 힌트가 인자 모양, docstring 첫 줄이 도구 설명, Args 아래 줄이 인자 설명이 돼요. 영업시간을 찾는 get_hours도 같은 모양으로 아래에 있어요. 돌려주는 값을 숫자가 아니라 문장으로 한 건 모델이 그대로 읽기 쉬워서예요.", part=("p2", "도구 알려 주기"))
 
 o = d.page("schema", "2. 도구 알려 주기", "tools=로 넘기면 함수가 이런 JSON 설명이 돼요")
 c = Code(96, 200, 790, lines_of(TOOLS_PY, 5, 10), title="cafe_tools.py", fs=21, lh=2.2, sid="schema")
@@ -371,7 +371,7 @@ fx = Code(96, 200 + t.h + 40, 1728, FIX, title="고치기", fs=36, lh=1.7, sid="
 o.append(f'<div{rise(3)}>' + fx.html() + '</div>')
 o.append(fx.mark(4, 3, 'f"인자가 잘못됐어요: {e}"', RES))
 o.append(caption(200 + t.h + 40 + fx.h + 40, "오류 글을 도구 결과로 받은 모델은 menu로 고쳐 다시 부탁할 수 있어요.", 4, size=34))
-d.save("bad_args", o, "모델이 인자 이름을 menu가 아니라 name으로 지어 보냈다고 쳐 볼게요. 위 칸은 그 인자로 get_price를 파이썬에서 직접 불러 받은 실제 오류예요. 모델이 보낸 출력은 아니에요. get_price에는 name이라는 매개변수가 없어서 TypeError가 나요. 앞 장의 KeyError처럼 루프 전체가 멈춰요. 아래처럼 실행을 try로 감싸고 오류 글을 도구 결과로 돌려주면, 모델이 그 글을 읽고 menu로 고쳐 다시 부탁할 기회가 생겨요. try와 except는 파이썬 백엔드 1강에서 배웠어요. 오류를 아예 줄이려면 docstring의 Args 설명을 분명히 쓰는 게 먼저예요." + RUNP)
+d.save("bad_args", o, "모델이 인자 이름을 menu가 아니라 name으로 지어 보냈다고 쳐 볼게요. 위 칸은 그 인자로 get_price를 파이썬에서 직접 불러 받은 실제 오류예요. 모델이 보낸 출력은 아니에요. get_price에는 name이라는 매개변수가 없어서 TypeError가 나요. 앞 장의 KeyError처럼 루프 전체가 멈춰요. 아래처럼 실행을 try로 감싸고 오류 글을 도구 결과로 돌려주면, 모델이 그 글을 읽고 menu로 고쳐 다시 부탁할 기회가 생겨요. try와 except는 FastAPI 1강에서 배웠어요. 오류를 아예 줄이려면 docstring의 Args 설명을 분명히 쓰는 게 먼저예요." + RUNP)
 
 # =====================================================================================================================
 # part 6: 실제 상황

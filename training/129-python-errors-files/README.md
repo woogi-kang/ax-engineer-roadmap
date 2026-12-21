@@ -1,4 +1,4 @@
-# 파이썬 백엔드 1강 · 예외 처리, 파일, 타입 힌트
+# FastAPI 1강 · 예외 처리, 파일, 타입 힌트
 
 > FastAPI 챕터로 가기 전에 파이썬에서 아직 배우지 않은 세 가지를 채워요. 오류가 나도 프로그램이 멈추지 않게 하는 `try`와 `except`, 프로그램을 꺼도 주문이 남도록 파일과 JSON 파일에 쓰고 읽기, 함수가 무엇을 받고 돌려주는지 적어 두는 타입 힌트예요. 터미널과 Git 9강의 uv로 `~/cafe-orders` 프로젝트를 만들고 `main.py`를 고쳐 가며 `uv run main.py`로 실행해요.
 
@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/129-python-errors-files/python-errors-files-slides.html) · [PDF 받기](https://axroadmap.com/decks/129-python-errors-files/python-errors-files-slides.pdf) | [Firebase 4강 · 실시간 주문 현황 만들기](../120-firebase-realtime) | [파이썬 백엔드 2강 · HTTP와 REST 기초](../130-http-rest) |
+| [브라우저로 열기](https://axroadmap.com/decks/129-python-errors-files/python-errors-files-slides.html) · [PDF 받기](https://axroadmap.com/decks/129-python-errors-files/python-errors-files-slides.pdf) | [Firebase 4강 · 실시간 주문 현황 만들기](../120-firebase-realtime) | [FastAPI 2강 · HTTP와 REST 기초](../130-http-rest) |
 
 <!-- /curriculum:top -->
 
@@ -362,6 +362,6 @@ node ../tools/export.js slides python-errors-files-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: Firebase 4강 · 실시간 주문 현황 만들기](../120-firebase-realtime) · [커리큘럼](../README.md) · [다음: 파이썬 백엔드 2강 · HTTP와 REST 기초 →](../130-http-rest)
+[← 이전: Firebase 4강 · 실시간 주문 현황 만들기](../120-firebase-realtime) · [커리큘럼](../README.md) · [다음: FastAPI 2강 · HTTP와 REST 기초 →](../130-http-rest)
 
 <!-- /curriculum:nav -->

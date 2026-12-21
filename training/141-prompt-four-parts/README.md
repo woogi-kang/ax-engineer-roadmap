@@ -4,7 +4,9 @@
 
 <!-- curriculum:top -->
 
-(python3 tools/build_readme.py가 채워요)
+| 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
+| --- | --- | --- |
+| [브라우저로 열기](https://axroadmap.com/decks/141-prompt-four-parts/prompt-four-parts-slides.html) · [PDF 받기](https://axroadmap.com/decks/141-prompt-four-parts/prompt-four-parts-slides.pdf) | [LLM API와 프롬프팅 3강 · 대화 이어 가기](../140-llm-conversation) | [LLM API와 프롬프팅 5강 · 구조화 출력](../142-structured-output) |
 
 <!-- /curriculum:top -->
 
@@ -230,6 +232,6 @@ node ../tools/export.js slides prompt-four-parts-slides.pdf
 
 <!-- curriculum:nav -->
 
-(python3 tools/build_readme.py가 채워요)
+[← 이전: LLM API와 프롬프팅 3강 · 대화 이어 가기](../140-llm-conversation) · [커리큘럼](../README.md) · [다음: LLM API와 프롬프팅 5강 · 구조화 출력 →](../142-structured-output)
 
 <!-- /curriculum:nav -->

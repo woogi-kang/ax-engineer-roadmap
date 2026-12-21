@@ -1168,8 +1168,8 @@ o.append(under(t, li(t, "ADD COLUMN supply INTEGER"), "supply INTEGER", 2, "#9DC
 o.append(rbox(t, s1, "63636", 3, "#7FD18B"))
 o.append(rbox(t, s2, "59091", 3, "#7FD18B"))
 o += tag(t, s1, "0.36…은 버리고 0.90…은 올려요", GR, 3, gap=40)
-o.append(caption("1강에서 친 fee = fee * 1.05도 fee가 INTEGER라서 같은 규칙으로 저장돼요. 소수까지 남기려면 열을 NUMERIC으로 만들어요.", t.y + t.h + 30, 4, size=28))
-W("round", o, "INTEGER 열에 계산한 값을 넣으면 소수점 아래는 반올림돼서 저장돼요. 수강료에서 부가세 10퍼센트를 뺀 공급가를 구하려고 fee를 1.1로 나눴어요. SELECT로 계산만 해 보면 63636.36과 59090.90처럼 소수가 나와요. 공급가를 담을 supply 열을 INTEGER로 더하고 UPDATE로 계산한 값을 넣었어요. 63636.36은 63636으로, 59090.90은 59091로 들어갔어요. 잘라 버리는 게 아니라 반올림이에요. 1강에서 친 fee = fee * 1.05도 fee가 INTEGER라서 소수가 생기면 이렇게 반올림돼요. 원 단위 아래까지 남겨야 하면 1강에서 본 NUMERIC으로 열을 만들어요." + REAL)
+o.append(caption("8강에서 칠 fee = fee * 1.05도 fee가 INTEGER라서 같은 규칙으로 저장돼요. 소수까지 남기려면 열을 NUMERIC으로 만들어요.", t.y + t.h + 30, 4, size=28))
+W("round", o, "INTEGER 열에 계산한 값을 넣으면 소수점 아래는 반올림돼서 저장돼요. 수강료에서 부가세 10퍼센트를 뺀 공급가를 구하려고 fee를 1.1로 나눴어요. SELECT로 계산만 해 보면 63636.36과 59090.90처럼 소수가 나와요. 공급가를 담을 supply 열을 INTEGER로 더하고 UPDATE로 계산한 값을 넣었어요. 63636.36은 63636으로, 59090.90은 59091로 들어갔어요. 잘라 버리는 게 아니라 반올림이에요. 8강에서 칠 fee = fee * 1.05도 fee가 INTEGER라서 소수가 생기면 이렇게 반올림돼요. 원 단위 아래까지 남겨야 하면 1강에서 본 NUMERIC으로 열을 만들어요." + REAL)
 
 # =====================================================================
 # part 2: UPDATE with WHERE IN (subquery)

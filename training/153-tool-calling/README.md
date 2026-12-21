@@ -4,7 +4,9 @@
 
 <!-- curriculum:top -->
 
-(python3 tools/build_readme.py가 채워요)
+| 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
+| --- | --- | --- |
+| [브라우저로 열기](https://axroadmap.com/decks/153-tool-calling/tool-calling-slides.html) · [PDF 받기](https://axroadmap.com/decks/153-tool-calling/tool-calling-slides.pdf) | [RAG 8강 · 그래프 RAG](../152-graph-rag) | [도구 호출과 MCP 2강 · MCP는 왜 생겼나](../154-mcp-why) |
 
 <!-- /curriculum:top -->
 
@@ -23,7 +25,7 @@
 | 할 일 | 강의 |
 | --- | :---: |
 | 함수, 매개변수, `return`, 딕셔너리 `get()` | 파이썬 프로그래밍 4·8강 |
-| 타입 힌트 | 파이썬 백엔드 1강 |
+| 타입 힌트 | FastAPI 1강 |
 | `ollama.chat()`, `response.message` | LLM API와 프롬프팅 2강 |
 | `messages` 리스트에 쌓기 | LLM API와 프롬프팅 3강 |
 
@@ -222,6 +224,6 @@ node ../tools/export.js slides tool-calling-slides.pdf
 
 <!-- curriculum:nav -->
 
-(python3 tools/build_readme.py가 채워요)
+[← 이전: RAG 8강 · 그래프 RAG](../152-graph-rag) · [커리큘럼](../README.md) · [다음: 도구 호출과 MCP 2강 · MCP는 왜 생겼나 →](../154-mcp-why)
 
 <!-- /curriculum:nav -->

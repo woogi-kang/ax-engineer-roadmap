@@ -4,7 +4,9 @@
 
 <!-- curriculum:top -->
 
-(python3 tools/build_readme.py가 채워요)
+| 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
+| --- | --- | --- |
+| [브라우저로 열기](https://axroadmap.com/decks/163-langgraph-interrupt/langgraph-interrupt-slides.html) · [PDF 받기](https://axroadmap.com/decks/163-langgraph-interrupt/langgraph-interrupt-slides.pdf) | [LangChain과 LangGraph 5강 · LangGraph 1: 상태와 분기](../162-langgraph-state) | [LangChain과 LangGraph 7강 · LangSmith로 추적하고 평가하기](../164-langsmith) |
 
 <!-- /curriculum:top -->
 
@@ -299,6 +301,6 @@ node ../tools/export.js slides langgraph-interrupt-slides.pdf
 
 <!-- curriculum:nav -->
 
-(python3 tools/build_readme.py가 채워요)
+[← 이전: LangChain과 LangGraph 5강 · LangGraph 1: 상태와 분기](../162-langgraph-state) · [커리큘럼](../README.md) · [다음: LangChain과 LangGraph 7강 · LangSmith로 추적하고 평가하기 →](../164-langsmith)
 
 <!-- /curriculum:nav -->

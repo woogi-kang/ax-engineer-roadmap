@@ -4,7 +4,9 @@
 
 <!-- curriculum:top -->
 
-(python3 tools/build_readme.py가 채워요)
+| 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
+| --- | --- | --- |
+| [브라우저로 열기](https://axroadmap.com/decks/138-llm-how-it-works/llm-how-it-works-slides.html) · [PDF 받기](https://axroadmap.com/decks/138-llm-how-it-works/llm-how-it-works-slides.pdf) | [FastAPI 2강 · HTTP와 REST 기초](../130-http-rest) | [LLM API와 프롬프팅 2강 · 파이썬에서 모델 부르기](../139-llm-first-call) |
 
 <!-- /curriculum:top -->
 
@@ -299,6 +301,6 @@ node ../tools/export.js slides llm-how-it-works-slides.pdf
 
 <!-- curriculum:nav -->
 
-(python3 tools/build_readme.py가 채워요)
+[← 이전: FastAPI 2강 · HTTP와 REST 기초](../130-http-rest) · [커리큘럼](../README.md) · [다음: LLM API와 프롬프팅 2강 · 파이썬에서 모델 부르기 →](../139-llm-first-call)
 
 <!-- /curriculum:nav -->

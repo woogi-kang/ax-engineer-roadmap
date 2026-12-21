@@ -1,0 +1,3 @@
+# 106 Next.js 13 (useOptimistic와 useTransition) 범위
+
+106 Next.js 13 (useOptimistic와 useTransition)는 105의 `/admin`을 이어 써요. 메뉴 목록의 품절 버튼(`SoldOutToggle`)이 폼 밖에서 Server Action `toggleSoldOut(id)`를 부르고, `useTransition`의 `isPending`, `useOptimistic`으로 서버 답 전에 먼저 바꿔 보여 주기, 일부러 늦추거나 실패시킨 서버에서 원래 값으로 되돌아가는 것("서버에 저장하지 못해서 되돌렸어요"), 105의 useActionState와 비교를 다뤄요. TanStack Query의 낙관적 업데이트(111), 여러 개를 한꺼번에 바꾸기는 다루지 않아요. 출력은 실제 Next.js 16.5.1, React 19.3.1을 Node.js v26.14.0에서 실행해 옮기고 경로는 `~/next-cafe`, 포트는 3000으로 적어요. 이 환경은 Google Fonts에 닿지 않아 build는 `NEXT_FONT_GOOGLE_MOCKED_RESPONSES`로 글꼴 응답만 흉내 냈다고 강사용 칸에 밝혀요.

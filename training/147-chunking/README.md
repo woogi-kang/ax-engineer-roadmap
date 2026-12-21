@@ -4,7 +4,9 @@
 
 <!-- curriculum:top -->
 
-(python3 tools/build_readme.py가 채워요)
+| 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
+| --- | --- | --- |
+| [브라우저로 열기](https://axroadmap.com/decks/147-chunking/chunking-slides.html) · [PDF 받기](https://axroadmap.com/decks/147-chunking/chunking-slides.pdf) | [RAG 2강 · 임베딩과 유사도](../146-embeddings) | [RAG 4강 · pgvector에 저장하고 찾기](../148-pgvector) |
 
 <!-- /curriculum:top -->
 
@@ -26,7 +28,7 @@
 | `while`, `enumerate(…, start=1)` | 파이썬 프로그래밍 7강 |
 | 딕셔너리 리스트 | 파이썬 프로그래밍 4강 |
 | `repr()` | 파이썬 프로그래밍 14강 |
-| 파일 읽기 | 파이썬 백엔드 1강 |
+| 파일 읽기 | FastAPI 1강 |
 | `ollama.embed()`, 코사인 유사도 | 2강 |
 
 1강의 `data/manual` 폴더를 그대로 써요.
@@ -157,6 +159,6 @@ node ../tools/export.js slides chunking-slides.pdf
 
 <!-- curriculum:nav -->
 
-(python3 tools/build_readme.py가 채워요)
+[← 이전: RAG 2강 · 임베딩과 유사도](../146-embeddings) · [커리큘럼](../README.md) · [다음: RAG 4강 · pgvector에 저장하고 찾기 →](../148-pgvector)
 
 <!-- /curriculum:nav -->

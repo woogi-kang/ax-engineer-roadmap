@@ -4,7 +4,9 @@
 
 <!-- curriculum:top -->
 
-(python3 tools/build_readme.py가 채워요)
+| 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
+| --- | --- | --- |
+| [브라우저로 열기](https://axroadmap.com/decks/161-langchain-agent/langchain-agent-slides.html) · [PDF 받기](https://axroadmap.com/decks/161-langchain-agent/langchain-agent-slides.pdf) | [LangChain과 LangGraph 3강 · LangChain으로 RAG](../160-langchain-rag) | [LangChain과 LangGraph 5강 · LangGraph 1: 상태와 분기](../162-langgraph-state) |
 
 <!-- /curriculum:top -->
 
@@ -321,6 +323,6 @@ node ../tools/export.js slides langchain-agent-slides.pdf
 
 <!-- curriculum:nav -->
 
-(python3 tools/build_readme.py가 채워요)
+[← 이전: LangChain과 LangGraph 3강 · LangChain으로 RAG](../160-langchain-rag) · [커리큘럼](../README.md) · [다음: LangChain과 LangGraph 5강 · LangGraph 1: 상태와 분기 →](../162-langgraph-state)
 
 <!-- /curriculum:nav -->

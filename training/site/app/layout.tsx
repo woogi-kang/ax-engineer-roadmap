@@ -8,6 +8,7 @@ import "./navigation.css";
 import SideNav from "@/components/SideNav";
 import TopMenu from "@/components/TopMenu";
 import ThemeToggle from "@/components/ThemeToggle";
+import GitHubStars from "@/components/GitHubStars";
 import SideToggle from "@/components/SideToggle";
 import SearchDialog from "@/components/SearchDialog";
 import Footer from "@/components/Footer";
@@ -116,6 +117,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <span className="sf-label">검색</span>
               <kbd className="sf-kbd" aria-hidden="true">/</kbd>
             </button>
+            <GitHubStars />
             <ThemeToggle />
             <SideToggle />
           </div>

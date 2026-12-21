@@ -12,9 +12,29 @@
 
 ## 완성하면
 
-결과물은 두 가지예요. 터미널에서 도는 연습 파일 `practice.js`, 그리고 브라우저에서 도는 퀴즈 페이지(`index.html`, `style.css`, `words.js`, `main.js`)예요.
+결과물은 두 가지예요. 터미널에서 도는 연습 파일 `practice.js`가 단어 배열을 다루고 채점 함수를 시험해 봐요. 브라우저에서 도는 퀴즈 페이지는 `index.html`이 `words.js`와 `main.js`를 차례로 읽고, `main.js`가 1초 뒤에 받은 `WORDS`로 카드를 그려 채점해요.
 
-`node practice.js`를 치면 이렇게 나와요. 이 출력과 똑같이 만드는 게 목표예요.
+![완성 화면: 퀴즈 카드의 기본, 맞음(초록), 틀림(빨강), 점수 네 상태](./img/vocab-quiz-card-states.png)
+
+**기대 결과**
+- `node practice.js`의 출력이 아래 블록과 같아요. 한 번 더 치면 마지막 줄만 `오답 노트 2개: river, river`로 바뀌어요.
+- 페이지를 열면 `단어장을 불러오는 중이에요...`가 1초 보이다가 `단어 8개 중 4개로 퀴즈를 내요`로 바뀌고, `1 / 4`, `도서관`, `예문: 아직 없어요`가 든 첫 카드가 나와요. 예시 답안의 설정 `{ count: 4, level: 2 }` 기준이에요.
+- 맞게 적고 확인을 누르면(Enter도 돼요) 카드가 초록이 되고 `맞았어요!`가 나와요. 틀리면 빨강이 되고 `아쉬워요. 정답은 library이에요`처럼 정답이 나와요.
+- 네 번째 카드 뒤에 다음 카드를 누르면 `점수: 2 / 4`, `잘했어요`, `다시 볼 단어: library, weather`처럼 점수와 틀린 단어가 나와요(두 장 틀렸을 때). 다 맞히면 `점수: 4 / 4`, `만점이에요!`, `틀린 단어가 없어요`예요.
+- 뜻이 없는 `zebra`는 `뜻 준비 중`, 예문이 없는 `book`과 `library`는 `예문: 아직 없어요`로 보여요. 어느 카드에도 `undefined`가 없어요.
+- `failLoad`를 `true`로 바꾸면 페이지가 멈추지 않고 `단어장을 불러오지 못했어요. 새로고침해서 다시 해 봐요`가 떠요.
+
+**결과물**
+| 파일 | 자리 | 내용 |
+| --- | --- | --- |
+| `practice.js` | `~/vocab-quiz/practice.js` | 1~2단계 연습 코드. 단어 배열 다루기, 채점 함수, JSON 파일 저장 |
+| `words.json` | `~/vocab-quiz/words.json` | `practice.js`를 실행하면 생기는 단어장 파일 |
+| `wrong.json` | `~/vocab-quiz/wrong.json` | `practice.js`를 실행할 때마다 틀린 단어가 쌓이는 오답 노트 |
+| `index.html`, `style.css` | `~/vocab-quiz/` | 시작 파일 그대로인 퀴즈 페이지 뼈대와 모양 |
+| `words.js` | `~/vocab-quiz/words.js` | 시작 파일 그대로인 브라우저용 단어장(`WORDS` 8개) |
+| `main.js` | `~/vocab-quiz/main.js` | 3~6단계에서 채우는 퀴즈 코드 |
+
+`node practice.js`를 처음 치면 이렇게 나와요. 이 출력과 똑같이 만드는 게 목표예요.
 
 ```text
 == 단어장 ==
@@ -52,36 +72,42 @@ promise ← promise 맞음
 오답 노트 2개: river, river
 ```
 
-퀴즈 페이지는 이렇게 움직이면 돼요.
-
-- 페이지를 열면 1초 동안 "단어장을 불러오는 중이에요..."가 보이다가 첫 카드가 나와요.
-- 카드에는 몇 번째 카드인지, 한국어 뜻, 빈칸이 뚫린 영어 예문이 있어요. 뜻이나 예문이 없는 단어는 `undefined` 대신 "뜻 준비 중", "아직 없어요"가 보여요.
-- 칸에 영어 단어를 적고 확인을 누르면(Enter도 돼요) 맞으면 카드가 초록, 틀리면 빨강이 되고 아래에 정답이 나와요.
-- 다음 카드를 누르면 새 카드가 나오고, 마지막 카드 뒤에는 점수와 다시 볼 단어가 나와요.
-- 단어장을 못 받아 오면 페이지가 멈추지 않고 안내 문구가 떠요.
-
 ## 준비
 
-- [자바스크립트 시작하기](../../66-js-values)에서 설치한 Node.js(`node -v`가 v22 이상)와 VS Code를 써요. 브라우저 쪽은 [HTML과 CSS 1강](../../54-html-basics)의 Live Preview와 Prettier를 그대로 써요.
-- `mkdir ~/vocab-quiz`로 폴더를 만들고 VS Code에서 File > Open Folder로 열어요.
+- Node.js: [자바스크립트 시작하기](../../66-js-values)에서 설치했어요. `node -v`가 `v22` 이상이면 돼요.
+- VS Code와 Live Preview, Prettier: [HTML 문서 구조](../../54-html-basics)에서 설치하고 설정한 그대로 써요.
+- 폴더: `mkdir ~/vocab-quiz`로 만들고 VS Code에서 File > Open Folder로 열어요.
 - 시작 파일 다섯 개를 받아 폴더에 넣어요.
   - [practice.js](./starter/practice.js): 1~2단계에서 터미널로 돌리는 연습 파일이에요. 단어 배열과 할 일 주석이 들어 있어요.
   - [words.js](./starter/words.js): 브라우저에서 쓰는 단어장이에요. 고치지 않아요.
   - [index.html](./starter/index.html), [style.css](./starter/style.css): 퀴즈 페이지의 뼈대와 모양이에요. 고치지 않아도 돼요.
   - [main.js](./starter/main.js): 3~6단계에서 채울 파일이에요. 할 일 순서만 주석으로 적어 뒀어요.
-- 단어 하나는 `{ en: "apple", ko: "사과", level: 1, example: { sentence: "I eat an _____ every morning." } }` 모양이에요. `zebra`는 뜻(`ko`)이 없고, `book`과 `library`는 예문(`example`)이 없어요. 일부러 비워 둔 거예요.
+- 단어 하나는 `{ en: "apple", ko: "사과", level: 1, example: { sentence: "I eat an _____ every morning." } }` 모양이에요. 순서는 `apple, book, river, window, library, promise, zebra, weather`이고, 앞의 네 개가 level 1, 뒤의 네 개가 level 2예요. `zebra`는 뜻(`ko`)이 없고, `book`과 `library`는 예문(`example`)이 없어요. 일부러 비워 둔 거예요.
 
 ## 단계
 
 ### 1. 터미널에서 단어 배열을 다루고 점수 함수를 만들어요
 
-`practice.js`의 주석을 위에서부터 코드로 바꾸고 `node practice.js`로 확인해요.
+**목표**: `node practice.js`가 `== 단어장 ==`과 `== 채점 ==` 두 묶음을 완성 화면과 똑같이 찍어요.
 
-- 단어 수, 영어 철자 목록, level 1 단어를 찍어요. 철자 목록은 `map`으로 뽑아 `join(", ")`으로 이어요.
-- `find`로 `promise`의 뜻을 찍고, 없는 `banana`도 찾아서 `undefined`가 오는 걸 봐요.
-- `some`으로 뜻이 빠진 단어가 있는지, `every`로 모든 단어에 레벨이 있는지 물어요.
-- 철자가 짧은 단어부터 줄 세워요. 다 찍은 뒤 `WORDS[0]`, `WORDS[1]`을 찍어 원래 순서가 그대로인지 봐요.
-- `checkAnswer(word, given)`, `grade(results)`, `scoreMessage(right, total)` 세 함수를 만들고 `answers` 세 개를 채점해요. `Apple`처럼 대문자로 적어도 맞게 해요.
+**할 일**
+1. `practice.js`의 주석을 위에서부터 코드로 바꿔요.
+2. 단어 수, 영어 철자 목록, level 1 단어를 찍어요. 철자 목록은 `map`으로 뽑아 `join(", ")`으로 이어요.
+3. `find`로 `promise`의 뜻을 찍고, 없는 `banana`도 찾아서 찍어요.
+4. `some`으로 뜻이 빠진 단어가 있는지, `every`로 모든 단어에 레벨이 있는지 물어요.
+5. 철자가 짧은 단어부터 줄 세워 찍어요. 다 찍은 뒤 `WORDS[0]`, `WORDS[1]`을 찍어요.
+6. `checkAnswer(word, given)`, `grade(results)`, `scoreMessage(right, total)` 세 함수를 만들고 `answers` 세 개를 채점해요.
+7. `node practice.js`로 실행해요.
+
+**꼭 지킬 것**
+- 함수 이름은 `checkAnswer`, `grade`, `scoreMessage`예요. 4단계에서 `main.js`로 그대로 옮겨 써요.
+- `checkAnswer`는 `Apple`처럼 대문자로 적어도 맞게 채점해요.
+- `scoreMessage`는 다 맞히면 `만점이에요!`, 절반 이상이면 `잘했어요`, 그 밑이면 `한 번 더 해 봐요`를 돌려줘요.
+
+**완료 기준**
+- `banana 찾기: undefined`, `뜻이 빠진 단어가 있나요? true`, `모든 단어에 레벨이 있나요? true`가 나와요.
+- `짧은 단어부터: book, apple, river, zebra, window, library, promise, weather` 다음 줄이 `원래 순서 그대로: apple, book`이에요.
+- `== 채점 ==` 아래가 `apple ← Apple 맞음`, `river ← rivr 틀림`, `promise ← promise 맞음`, `점수: 2 / 3 잘했어요`, `한 번 더 해 봐요 / 만점이에요!` 다섯 줄이에요.
 
 <details><summary>힌트</summary>
 
@@ -93,10 +119,23 @@ promise ← promise 맞음
 
 ### 2. 단어장과 오답 노트를 JSON 파일로 남겨요
 
-- `const fs = require("fs");`는 파일 맨 위에 이미 있어요.
-- `WORDS`를 `JSON.stringify(WORDS, null, 2)`로 바꿔 `words.json`에 저장해요. VS Code 파일 목록에 생겼는지 봐요.
-- 다시 읽은 값의 `typeof`가 `string`인 걸 확인하고, `JSON.parse`로 되살려 개수와 7번째 칸(`zebra`)을 찍어요.
-- 이번에 틀린 단어를 `wrong.json`에 쌓아요. 파일이 있으면 읽어서 이어 붙이고, 없으면 빈 배열로 시작해요. 두 번 실행해서 늘어나는지 봐요.
+**목표**: `practice.js`가 `words.json`을 쓰고 다시 읽으며, 실행할 때마다 `wrong.json`에 틀린 단어를 쌓아요.
+
+**할 일**
+1. 파일 맨 위의 `const fs = require("fs");`는 그대로 두고, 1단계 코드 아래에 이어 적어요.
+2. `WORDS`를 `JSON.stringify(WORDS, null, 2)`로 바꿔 `words.json`에 저장해요.
+3. 저장한 파일을 다시 읽어 `typeof`와 첫 글자를 찍어요.
+4. `JSON.parse`로 되살려 `typeof`, 개수, 7번째 칸(`loaded[6]`)을 찍어요.
+5. 이번에 틀린 단어를 `wrong.json`에 쌓아요. 파일이 있으면 읽어서 이어 붙이고, 없으면 빈 배열로 시작해요.
+6. `node practice.js`를 두 번 실행해요.
+
+**꼭 지킬 것**
+- 파일 이름은 `words.json`, `wrong.json`이에요.
+
+**완료 기준**
+- VS Code 파일 목록에 `words.json`과 `wrong.json`이 생겨요.
+- `== 파일 ==` 아래에 `읽은 값: string [`, `되살린 값: object 8개`, 그리고 `en: 'zebra'`가 든 객체가 찍혀요.
+- 첫 실행의 마지막 줄은 `오답 노트 1개: river`, 두 번째 실행은 `오답 노트 2개: river, river`예요.
 
 <details><summary>힌트</summary>
 
@@ -108,12 +147,27 @@ promise ← promise 맞음
 
 ### 3. 브라우저에 첫 카드를 그려요
 
-이제부터는 `main.js`를 채우고 Live Preview로 `index.html`을 열어 봐요. `index.html` 맨 아래에 `script`가 두 줄 있어요. 위의 `words.js`가 먼저 읽혀서, `main.js`에서는 `WORDS`를 그냥 쓰면 돼요.
+**목표**: Live Preview로 연 `index.html`에 `WORDS`의 첫 단어로 만든 카드 한 장이 보여요.
 
-- `querySelector`로 `#status`, `#card`, `#answer-form`, `#answer`, `#result`, `#next`를 찾아 둬요.
-- 몇 번째 카드인지 셀 `index`, 퀴즈에 낼 단어를 담을 `quizWords`를 만들어요. 이 단계에서는 `quizWords = WORDS.slice(0, 4);`로 시작해요.
-- `showCard(word)` 함수를 만들어요. 카드 안을 `card.textContent = "";`로 비우고, `createElement`로 번호(`1 / 4`), 뜻(`h2`), 예문(`p`)을 만들어 `append`해요.
-- 맨 아래에서 `showCard(quizWords[0]);`을 불러 첫 카드가 보이는지 확인해요.
+**할 일**
+1. Live Preview로 `index.html`을 열어요. 맨 아래 `script` 두 줄 중 위의 `words.js`가 먼저 읽혀서, `main.js`에서는 `WORDS`를 그냥 쓰면 돼요.
+2. `main.js`에서 `querySelector`로 `#status`, `#card`, `#answer-form`, `#answer`, `#result`, `#next`를 찾아 둬요.
+3. 몇 번째 카드인지 셀 `index`(처음 값 `0`), 퀴즈에 낼 단어를 담을 `quizWords`를 만들어요. 이 단계에서는 `quizWords = WORDS.slice(0, 4);`로 시작해요.
+4. `showCard(word)` 함수를 만들어요. 카드 안을 `card.textContent = "";`로 비우고, `createElement`로 세 줄을 만들어 `append`해요.
+   - 번호 `p`: `${index + 1} / ${quizWords.length}`
+   - 뜻 `h2`: `word.ko`
+   - 예문 `p`: `예문: ` 뒤에 `word.example.sentence`
+5. 예문 줄은 `if (word.example)`로 감싸서 예문이 있는 단어에만 붙여요. 예문이 없는 `book`에서 오류가 나지 않게 하려는 거예요. 6단계에서 `?.`와 `??`로 바꿔요.
+6. 맨 아래에서 `showCard(quizWords[0]);`을 불러요.
+
+**꼭 지킬 것**
+- `index.html`, `words.js`는 고치지 않아요. 태그 `id`는 위 여섯 개를 그대로 써요.
+
+**완료 기준**
+- 카드에 `1 / 4`, `사과`, `예문: I eat an _____ every morning.` 세 줄이 보여요.
+- F12 Console에 빨간 줄이 없어요.
+
+![index.html이 words.js 다음 main.js를 읽어 WORDS를 나눠 쓰는 구조](./img/vocab-quiz-scripts.png)
 
 <details><summary>힌트</summary>
 
@@ -125,11 +179,27 @@ promise ← promise 맞음
 
 ### 4. 답을 받아 채점하고 맞힘과 틀림을 칠해요
 
-- 1단계의 세 함수를 `main.js`로 옮겨 와요.
-- form에 `submit` 이벤트를 걸어요. 첫 줄은 `event.preventDefault();`예요. 칸의 `value`를 `checkAnswer`로 채점하고, 결과를 `{ en, given, correct }` 모양으로 `results`에 `push`해요.
-- 맞으면 카드에 `right`, 틀리면 `wrong` class를 붙이고 `#result`에 안내를 적어요. 틀렸을 때는 정답도 보여 줘요.
-- 다음 카드 버튼에 `click`을 걸어요. 마지막 카드가 아니면 `index`를 1 올려 `showCard`를 부르고, 마지막이면 카드 자리에 점수와 다시 볼 단어를 보여 줘요.
-- 같은 카드에서 확인을 두 번 눌러도 한 번만 채점되게 `answered` 변수로 막아요. 답을 안 내고 다음 카드를 누르면 안내만 띄워요.
+**목표**: 카드 네 장을 차례로 풀면 맞힘은 초록, 틀림은 빨강으로 칠해지고 마지막에 점수가 나와요.
+
+**할 일**
+1. 1단계의 세 함수를 `main.js`로 옮겨 와요.
+2. 채점 결과를 모을 `results` 배열과, 이번 카드에 답을 냈는지 기억할 `answered` 변수(처음 값 `false`)를 만들어요.
+3. form에 `submit` 이벤트를 걸어요. 첫 줄은 `event.preventDefault();`예요.
+4. 칸의 `value`를 `checkAnswer`로 채점하고, 결과를 `{ en, given, correct }` 모양으로 `results`에 `push`해요. `answered`를 `true`로 바꿔요.
+5. 맞으면 카드에 `right` class를 붙이고 `#result`에 `맞았어요!`를 적어요. 틀리면 `wrong` class를 붙이고 `` `아쉬워요. 정답은 ${word.en}이에요` ``를 적어요.
+6. `answered`가 이미 `true`면 submit에서 바로 `return`해서 두 번 채점하지 않게 해요.
+7. 다음 카드 버튼에 `click`을 걸어요. 답을 안 냈으면 `#result`에 `먼저 답을 적고 확인을 눌러요`만 적고 끝내요.
+8. 답을 냈고 마지막 카드가 아니면 `index`를 1 올려 `showCard`를 불러요. `showCard` 안에서 `right`와 `wrong` class를 떼고, `#result`와 칸을 비우고, `answered`를 `false`로 돌려요.
+9. 마지막 카드면 카드 자리에 `점수: 맞힌 수 / 전체`와 `scoreMessage`의 글을 그리고, `#result`에 `다시 볼 단어: ...`를 적어요. 다 맞혔으면 `틀린 단어가 없어요`예요.
+
+**꼭 지킬 것**
+- 색은 `style.css`에 있는 `right`, `wrong` class로만 칠해요.
+
+**완료 기준**
+- 첫 카드에 `apple`을 적고 확인을 누르면 카드가 초록이 되고 `맞았어요!`가 나와요. 확인을 한 번 더 눌러도 그대로예요.
+- 두 번째 카드 `2 / 4` `책`에 `boook`을 적으면 카드가 빨강이 되고 `아쉬워요. 정답은 book이에요`가 나와요.
+- 답을 안 내고 다음 카드를 누르면 `먼저 답을 적고 확인을 눌러요`만 나오고 카드는 그대로예요.
+- `apple`, `book`, `river`, `window` 중 `book`과 `window`를 틀리면 마지막에 `점수: 2 / 4`, `잘했어요`, `다시 볼 단어: book, window`가 나와요.
 
 <details><summary>힌트</summary>
 
@@ -141,13 +211,25 @@ promise ← promise 맞음
 
 ### 5. 느린 서버에서 단어장을 받아 와요
 
-진짜 서버는 아직 없으니, 1초 뒤에 단어장을 건네는 함수로 흉내 내요.
+**목표**: 페이지를 열면 1초 동안 불러오는 중 안내가 보이고, 단어장이 오면 첫 카드가, 실패하면 안내 문구가 나와요.
 
-- `loadWords()`는 `new Promise`를 돌려줘요. 안에서 `setTimeout`으로 1초를 기다린 뒤 `resolve(WORDS)`해요.
-- 맨 위에 `const failLoad = false;`를 두고, `true`면 `reject(new Error("단어장을 불러오지 못했어요"))`하게 해요.
-- `async function start()`를 만들어요. 먼저 `#status`에 "단어장을 불러오는 중이에요..."를 적고, `await loadWords()`로 받은 단어로 `quizWords`를 채운 뒤 첫 카드를 그려요.
-- `try`와 `catch`로 감싸서, 실패하면 `error.message`로 안내를 띄워요. `failLoad`를 `true`로 바꿔 저장하고 확인한 뒤 다시 `false`로 돌려요.
-- 단어장이 오기 전에 확인을 눌러도 오류가 나지 않게 막아요.
+**할 일**
+1. `loadWords()`를 만들어요. `new Promise`를 돌려주고, 안에서 `setTimeout`으로 1초(`1000`)를 기다린 뒤 `resolve(WORDS)`해요.
+2. 맨 위에 `const failLoad = false;`를 두고, `true`면 `reject(new Error("단어장을 불러오지 못했어요"))`하게 해요.
+3. 3단계의 `quizWords = WORDS.slice(0, 4);`와 맨 아래 `showCard(quizWords[0]);`을 지우고, `quizWords`는 빈 배열 `[]`로 시작해요.
+4. `async function start()`를 만들어요. 먼저 `#status`에 `단어장을 불러오는 중이에요...`를 적어요.
+5. `await loadWords()`로 받은 단어에서 앞의 네 개로 `quizWords`를 채우고, `#status`에 `` `단어 ${words.length}개 중 ${quizWords.length}개로 퀴즈를 내요` ``를 적은 뒤 첫 카드를 그려요.
+6. 4~5번을 `try`와 `catch`로 감싸요. 실패하면 `#status`에 `` `${error.message}. 새로고침해서 다시 해 봐요` ``를 적어요.
+7. submit에서 `quizWords.length === 0`이면 바로 `return`해서, 단어장이 오기 전에 확인을 눌러도 아무 일도 안 일어나게 해요.
+8. 맨 아래에서 `start();`를 불러요.
+9. `failLoad`를 `true`로 바꿔 저장하고 확인한 뒤 다시 `false`로 돌려요.
+
+**완료 기준**
+- 새로고침하면 `단어장을 불러오는 중이에요...`가 1초 보이다가 `단어 8개 중 4개로 퀴즈를 내요`로 바뀌고 `1 / 4` `사과` 카드가 나와요.
+- 불러오는 1초 안에 칸에 글을 적고 확인을 눌러도 카드는 비어 있고 Console에 빨간 줄이 없어요.
+- `failLoad`가 `true`면 1초 뒤 `단어장을 불러오지 못했어요. 새로고침해서 다시 해 봐요`가 나오고 카드는 그려지지 않아요.
+
+![start()가 1초 기다린 뒤 첫 카드나 실패 안내로 갈리는 흐름](./img/vocab-quiz-loading.png)
 
 <details><summary>힌트</summary>
 
@@ -159,10 +241,30 @@ promise ← promise 맞음
 
 ### 6. 빠진 값은 기본값으로, 설정은 펼치기로 덮어써요
 
-- 뜻은 `word.ko ?? "뜻 준비 중"`, 예문은 `word.example?.sentence ?? "아직 없어요"`로 적어요. `zebra`, `book`, `library` 카드에 `undefined`가 보이지 않는지 봐요.
-- 흩어진 설정을 `defaultSettings` 객체 하나로 모아요. 문제 수 `count: 5`, 레벨 `level: "all"`, 예문 보이기 `showExample: true`, 기다리는 시간 `delay: 1000`, 실패 흉내 `failLoad: false`예요.
-- 바꾸고 싶은 것만 적은 `mySettings`를 만들어 `{ ...defaultSettings, ...mySettings }`로 합쳐요. `{ count: 4, level: 2 }`로 해 보면 어려운 단어 네 개가 나와요.
-- 레벨이 `"all"`이 아니면 `filter`로 그 레벨만 골라요. 고른 단어가 하나도 없으면 `throw new Error("고른 레벨에 단어가 없어요")`로 알려서 5단계의 `catch`가 받게 해요. `level: 3`으로 확인해요.
+**목표**: 뜻이나 예문이 없는 카드에도 `undefined`가 안 보이고, 문제 수와 레벨을 `mySettings` 한 곳에서 바꿔요.
+
+**할 일**
+1. 뜻은 `word.ko ?? "뜻 준비 중"`, 예문은 `word.example?.sentence ?? "아직 없어요"`로 바꿔요. 3단계의 `if (word.example)`는 이제 지워요.
+2. 흩어진 설정을 `defaultSettings` 객체 하나로 모아요. 문제 수 `count: 5`, 레벨 `level: "all"`, 예문 보이기 `showExample: true`, 기다리는 시간 `delay: 1000`, 실패 흉내 `failLoad: false`예요.
+3. 바꾸고 싶은 것만 적은 `mySettings`를 만들어 `const settings = { ...defaultSettings, ...mySettings };`로 합쳐요.
+4. 5단계의 `failLoad`, `1000`, 앞의 네 개 자르기를 `settings.failLoad`, `settings.delay`, `settings.count`로 바꿔요. 예문 줄은 `settings.showExample`이 `true`일 때만 붙여요.
+5. 레벨이 `"all"`이 아니면 `filter`로 그 레벨만 골라요. 고른 단어가 하나도 없으면 `throw new Error("고른 레벨에 단어가 없어요")`로 알려서 5단계의 `catch`가 받게 해요.
+6. `mySettings`를 아래 세 가지로 바꿔 가며 저장하고 새로고침해요.
+
+| `mySettings` | 나오는 카드 |
+| --- | --- |
+| `{}` | `apple`, `book`, `river`, `window`, `library` 5장 |
+| `{ count: 4, level: 2 }` | `library`, `promise`, `zebra`, `weather` 4장 |
+| `{ level: 3 }` | 없음(안내 문구) |
+
+**꼭 지킬 것**
+- 합칠 때 `defaultSettings`를 앞에, `mySettings`를 뒤에 펼쳐요.
+
+**완료 기준**
+- `{}`이면 `단어 8개 중 5개로 퀴즈를 내요`이고, `2 / 5` 카드는 `책`과 `예문: 아직 없어요`, `5 / 5` 카드는 `도서관`과 `예문: 아직 없어요`예요.
+- `{ count: 4, level: 2 }`이면 `단어 8개 중 4개로 퀴즈를 내요`이고, `1 / 4` 카드는 `도서관`과 `예문: 아직 없어요`, `3 / 4` 카드는 `뜻 준비 중`과 `예문: A _____ has black and white stripes.`예요.
+- `book`, `library`, `zebra` 세 카드는 한 설정으로 다 볼 수 없어서 위 두 설정으로 나눠 확인해요. 어느 카드에도 `undefined`가 없어요.
+- `{ level: 3 }`이면 1초 뒤 `고른 레벨에 단어가 없어요. 새로고침해서 다시 해 봐요`가 나와요.
 
 <details><summary>힌트</summary>
 
@@ -174,11 +276,11 @@ promise ← promise 맞음
 
 ## 마무리 체크리스트
 
-- [ ] `node practice.js`의 출력이 완성 화면과 같고, 한 번 더 치면 오답 노트가 늘어나요
-- [ ] 줄 세운 뒤에도 `WORDS`의 원래 순서는 그대로예요
-- [ ] 페이지를 열면 불러오는 중 안내가 1초 보이고, `failLoad: true`면 멈추지 않고 안내 문구가 떠요
-- [ ] 맞힌 카드는 초록, 틀린 카드는 빨강이 되고, 마지막 카드 뒤에 점수와 다시 볼 단어가 나와요
-- [ ] 뜻이나 예문이 없는 카드에 `undefined`가 보이지 않아요
+- [ ] `node practice.js`의 출력이 완성 화면과 같고, 한 번 더 치면 마지막 줄이 `오답 노트 2개: river, river`예요
+- [ ] 줄 세운 뒤에도 `원래 순서 그대로: apple, book`이 나와요
+- [ ] 페이지를 열면 `단어장을 불러오는 중이에요...`가 1초 보이고, `failLoad: true`면 멈추지 않고 `단어장을 불러오지 못했어요. 새로고침해서 다시 해 봐요`가 떠요
+- [ ] 맞힌 카드는 초록, 틀린 카드는 빨강이 되고, 마지막 카드 뒤에 `점수: n / 4`와 다시 볼 단어가 나와요
+- [ ] `{}`와 `{ count: 4, level: 2 }` 두 설정에서 `book`, `library`, `zebra` 카드에 `undefined`가 보이지 않아요
 - [ ] 문제 수와 레벨은 `mySettings` 한 곳만 고쳐서 바꿔요
 
 ## 더 해 보기
@@ -457,7 +559,7 @@ async function start() {
 start();
 ```
 
-`main.js`는 `node --check`로 문법만 확인했어요. 브라우저 화면은 직접 Live Preview로 열어 위의 체크리스트와 비교해 보세요.
+`main.js`는 jsdom(브라우저 화면을 흉내 내는 Node.js 도구)에 `index.html`, `words.js`와 함께 올려 돌려 봤어요. 설정을 `{ count: 4, level: 2 }`, `{}`, `{ failLoad: true }`, `{ level: 3 }`으로 바꿔 가며 단계마다 적은 문구와 카드 글이 그대로 나오는 것을 확인했어요. 색과 배치는 직접 Live Preview로 열어 위의 체크리스트와 비교해 보세요.
 
 ---
 

@@ -4,7 +4,9 @@
 
 <!-- curriculum:top -->
 
-(python3 tools/build_readme.py가 채워요)
+| 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
+| --- | --- | --- |
+| [브라우저로 열기](https://axroadmap.com/decks/169-subagents/subagents-slides.html) · [PDF 받기](https://axroadmap.com/decks/169-subagents/subagents-slides.pdf) | [AI 에이전트와 하네스 4강 · 하네스를 코드로](../168-harness-in-code) | [LLM 운영 1강 · 비용과 토큰](../170-llm-cost) |
 
 <!-- /curriculum:top -->
 
@@ -297,6 +299,6 @@ node ../tools/export.js slides subagents-slides.pdf
 
 <!-- curriculum:nav -->
 
-(python3 tools/build_readme.py가 채워요)
+[← 이전: AI 에이전트와 하네스 4강 · 하네스를 코드로](../168-harness-in-code) · [커리큘럼](../README.md) · [다음: LLM 운영 1강 · 비용과 토큰 →](../170-llm-cost)
 
 <!-- /curriculum:nav -->

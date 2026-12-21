@@ -4,7 +4,9 @@
 
 <!-- curriculum:top -->
 
-(python3 tools/build_readme.py가 채워요)
+| 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
+| --- | --- | --- |
+| [브라우저로 열기](https://axroadmap.com/decks/157-mcp-client-security/mcp-client-security-slides.html) · [PDF 받기](https://axroadmap.com/decks/157-mcp-client-security/mcp-client-security-slides.pdf) | [도구 호출과 MCP 4강 · 리소스, 프롬프트, HTTP 서버](../156-mcp-resources-http) | [LangChain과 LangGraph 1강 · 왜 프레임워크인가](../158-why-framework) |
 
 <!-- /curriculum:top -->
 
@@ -313,6 +315,6 @@ node ../tools/export.js slides mcp-client-security-slides.pdf
 
 <!-- curriculum:nav -->
 
-(python3 tools/build_readme.py가 채워요)
+[← 이전: 도구 호출과 MCP 4강 · 리소스, 프롬프트, HTTP 서버](../156-mcp-resources-http) · [커리큘럼](../README.md) · [다음: LangChain과 LangGraph 1강 · 왜 프레임워크인가 →](../158-why-framework)
 
 <!-- /curriculum:nav -->

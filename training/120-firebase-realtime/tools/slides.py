@@ -129,7 +129,7 @@ o.append(tag(1390, ea.cy(5), "돌려받은 함수로 끊어요", AUTH, 3, 28))
 o.append(lspot_off(4))
 o.append(note(96, 196 + ea.h + 40, 1260, "첫 알림은 지금 내용이에요. 그다음부터는 문서가 바뀔 때마다 한 번씩 불려요.", INK, 30, fade(4)))
 o.append(why("onSnapshot(대상, 함수): 지켜보기를 시작하고, 끊는 함수를 돌려줘요."))
-W("mini1", o, "가장 작은 예제부터 봐요. scripts/listen-menu.mjs는 menus 컬렉션의 1번 문서를 지켜봐요. onSnapshot의 첫 칸은 지켜볼 대상, 둘째 칸은 바뀔 때마다 불릴 함수예요. Firestore 문서에 따르면 첫 호출은 지금 내용으로 바로 오고, 그다음부터는 내용이 바뀔 때마다 한 번씩 와요. onSnapshot은 구독을 끊는 함수를 돌려줘요. 여기서는 stop에 받아 두고, 세 번째 알림에서 stop()을 불러 끊어요. 파일 위쪽은 2강의 hello 스크립트처럼 에뮬레이터 8080에 붙는 세 줄이에요. 실습 파일은 tools/practice에 있어요.", ("p2", "가장 작은 예제"))
+W("mini1", o, "가장 작은 예제부터 봐요. scripts/listen-menu.mjs는 menus 컬렉션의 1번 문서를 지켜봐요. onSnapshot의 첫 칸은 지켜볼 대상, 둘째 칸은 바뀔 때마다 불릴 함수예요. Firestore 문서에 따르면 첫 호출은 지금 내용으로 바로 오고, 그다음부터는 내용이 바뀔 때마다 한 번씩 와요. onSnapshot은 구독을 끊는 함수를 돌려줘요. 여기서는 stop에 받아 두고, 세 번째 알림에서 stop()을 불러 끊어요. 파일 위쪽은 1강의 hello 스크립트처럼 에뮬레이터 8080에 붙는 세 줄이에요. 실습 파일은 tools/practice에 있어요.", ("p2", "가장 작은 예제"))
 
 o = [sec("mini2")] + head(P2, "다른 터미널에서 값을 바꾸면 바로 알림이 와요")
 lines = [("cmd", "node scripts/listen-menu.mjs")]

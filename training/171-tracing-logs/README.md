@@ -4,7 +4,9 @@
 
 <!-- curriculum:top -->
 
-(python3 tools/build_readme.py가 채워요)
+| 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
+| --- | --- | --- |
+| [브라우저로 열기](https://axroadmap.com/decks/171-tracing-logs/tracing-logs-slides.html) · [PDF 받기](https://axroadmap.com/decks/171-tracing-logs/tracing-logs-slides.pdf) | [LLM 운영 1강 · 비용과 토큰](../170-llm-cost) | [LLM 운영 3강 · 평가를 자동으로](../172-eval-ci) |
 
 <!-- /curriculum:top -->
 
@@ -22,7 +24,7 @@
 
 | 할 일 | 강의 |
 | --- | :---: |
-| `try`/`except`, 파일에 덧붙여 쓰기(`"a"`) | 파이썬 백엔드 1강 |
+| `try`/`except`, 파일에 덧붙여 쓰기(`"a"`) | FastAPI 1강 |
 | pgvector `vdb` 컨테이너, `chunks` 표 | RAG 4강 |
 | `answer()`, `build_prompt()`, `check()` | RAG 5강 |
 | 실행 기록 나무, 콜백, 전화번호 가리기 | LangChain과 LangGraph 7강 |
@@ -212,6 +214,6 @@ node ../tools/export.js slides tracing-logs-slides.pdf
 
 <!-- curriculum:nav -->
 
-(python3 tools/build_readme.py가 채워요)
+[← 이전: LLM 운영 1강 · 비용과 토큰](../170-llm-cost) · [커리큘럼](../README.md) · [다음: LLM 운영 3강 · 평가를 자동으로 →](../172-eval-ci)
 
 <!-- /curriculum:nav -->

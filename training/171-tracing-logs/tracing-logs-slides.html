@@ -340,7 +340,7 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <div data-build-in="fade order 3" style="position:absolute;left:416px;top:855px;width:44px;height:23px;border-radius:6px;background:rgba(31,138,76,0.4);mix-blend-mode:screen"></div>
 <p data-build-in="fade order 3" style="position:absolute;left:792px;top:848px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:26px;font-weight:700;line-height:1.45;color:#7EE787">← a는 덧붙이기</p>
 <div data-build-in="fade order 3" style="position:absolute;left:320px;top:886px;width:464px;height:23px;border-radius:6px;background:rgba(31,138,76,0.4);mix-blend-mode:screen"></div>
-<aside>기록 한 줄은 요청이 시작할 때 사전으로 만들어 채워 나가요. 맨 처음에 uuid4로 겹치지 않는 요청 번호를 만들고, 질문은 글자 대신 len으로 길이만 넣어요. 성공하면 update로 상태, 출처, 토큰 수를 더하고, 실패하면 except에서 상태 error와 오류 종류를 더해요. 어느 쪽이든 마지막에 걸린 시간과 추적 번호를 넣어요. 그리고 파일을 a, 덧붙이기로 열어 JSON 한 줄을 끝에 써요. ensure_ascii=False는 한글을 그대로 쓰라는 뜻이에요. 한 줄에 요청 하나라서 이런 파일을 JSON Lines, 확장자 jsonl이라고 불러요. 파일을 덧붙여 쓰는 방법은 파이썬 백엔드 1강에서 봤어요.</aside>
+<aside>기록 한 줄은 요청이 시작할 때 사전으로 만들어 채워 나가요. 맨 처음에 uuid4로 겹치지 않는 요청 번호를 만들고, 질문은 글자 대신 len으로 길이만 넣어요. 성공하면 update로 상태, 출처, 토큰 수를 더하고, 실패하면 except에서 상태 error와 오류 종류를 더해요. 어느 쪽이든 마지막에 걸린 시간과 추적 번호를 넣어요. 그리고 파일을 a, 덧붙이기로 열어 JSON 한 줄을 끝에 써요. ensure_ascii=False는 한글을 그대로 쓰라는 뜻이에요. 한 줄에 요청 하나라서 이런 파일을 JSON Lines, 확장자 jsonl이라고 불러요. 파일을 덧붙여 쓰는 방법은 FastAPI 1강에서 봤어요.</aside>
 </section>
 <section id="jsonl" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
 <p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#0F7C86">3. 요청 기록</p>

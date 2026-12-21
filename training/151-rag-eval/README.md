@@ -4,7 +4,9 @@
 
 <!-- curriculum:top -->
 
-(python3 tools/build_readme.py가 채워요)
+| 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
+| --- | --- | --- |
+| [브라우저로 열기](https://axroadmap.com/decks/151-rag-eval/rag-eval-slides.html) · [PDF 받기](https://axroadmap.com/decks/151-rag-eval/rag-eval-slides.pdf) | [RAG 6강 · 섞어 찾기, 거르기, 다시 고르기](../150-search-quality) | [RAG 8강 · 그래프 RAG](../152-graph-rag) |
 
 <!-- /curriculum:top -->
 
@@ -277,6 +279,6 @@ node ../tools/export.js slides rag-eval-slides.pdf
 
 <!-- curriculum:nav -->
 
-(python3 tools/build_readme.py가 채워요)
+[← 이전: RAG 6강 · 섞어 찾기, 거르기, 다시 고르기](../150-search-quality) · [커리큘럼](../README.md) · [다음: RAG 8강 · 그래프 RAG →](../152-graph-rag)
 
 <!-- /curriculum:nav -->

@@ -246,7 +246,7 @@ i = c2.find("with open")
 o.append(c2.mark(3, i, '"a"', OK))
 o.append(c2.tag(3, i, "a는 덧붙이기", OK))
 o.append(c2.mark(3, i + 1, "json.dumps(record, ensure_ascii=False)", OK))
-d.save("record_code", o, "기록 한 줄은 요청이 시작할 때 사전으로 만들어 채워 나가요. 맨 처음에 uuid4로 겹치지 않는 요청 번호를 만들고, 질문은 글자 대신 len으로 길이만 넣어요. 성공하면 update로 상태, 출처, 토큰 수를 더하고, 실패하면 except에서 상태 error와 오류 종류를 더해요. 어느 쪽이든 마지막에 걸린 시간과 추적 번호를 넣어요. 그리고 파일을 a, 덧붙이기로 열어 JSON 한 줄을 끝에 써요. ensure_ascii=False는 한글을 그대로 쓰라는 뜻이에요. 한 줄에 요청 하나라서 이런 파일을 JSON Lines, 확장자 jsonl이라고 불러요. 파일을 덧붙여 쓰는 방법은 파이썬 백엔드 1강에서 봤어요.", part=("p3", "요청 기록"))
+d.save("record_code", o, "기록 한 줄은 요청이 시작할 때 사전으로 만들어 채워 나가요. 맨 처음에 uuid4로 겹치지 않는 요청 번호를 만들고, 질문은 글자 대신 len으로 길이만 넣어요. 성공하면 update로 상태, 출처, 토큰 수를 더하고, 실패하면 except에서 상태 error와 오류 종류를 더해요. 어느 쪽이든 마지막에 걸린 시간과 추적 번호를 넣어요. 그리고 파일을 a, 덧붙이기로 열어 JSON 한 줄을 끝에 써요. ensure_ascii=False는 한글을 그대로 쓰라는 뜻이에요. 한 줄에 요청 하나라서 이런 파일을 JSON Lines, 확장자 jsonl이라고 불러요. 파일을 덧붙여 쓰는 방법은 FastAPI 1강에서 봤어요.", part=("p3", "요청 기록"))
 
 o = d.page("jsonl", "3. 요청 기록", "세 요청이 세 줄로 남았고, 실패한 요청도 한 줄이에요")
 rows = out_rows("\n".join([L[6], L[14], L[21]]), "json")

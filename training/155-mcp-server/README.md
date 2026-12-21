@@ -4,7 +4,9 @@
 
 <!-- curriculum:top -->
 
-(python3 tools/build_readme.py가 채워요)
+| 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
+| --- | --- | --- |
+| [브라우저로 열기](https://axroadmap.com/decks/155-mcp-server/mcp-server-slides.html) · [PDF 받기](https://axroadmap.com/decks/155-mcp-server/mcp-server-slides.pdf) | [도구 호출과 MCP 2강 · MCP는 왜 생겼나](../154-mcp-why) | [도구 호출과 MCP 4강 · 리소스, 프롬프트, HTTP 서버](../156-mcp-resources-http) |
 
 <!-- /curriculum:top -->
 
@@ -22,7 +24,7 @@
 
 | 할 일 | 강의 |
 | --- | :---: |
-| 파일 읽고 쓰기, `pathlib`, `json` | 파이썬 백엔드 1강 |
+| 파일 읽고 쓰기, `pathlib`, `json` | FastAPI 1강 |
 | Pydantic 모델, `Literal`, `Field` | LLM API와 프롬프팅 5강 |
 | `MCPServer`, `@mcp.tool()`, stdio, `Client` | 2강 |
 
@@ -281,6 +283,6 @@ node ../tools/export.js slides mcp-server-slides.pdf
 
 <!-- curriculum:nav -->
 
-(python3 tools/build_readme.py가 채워요)
+[← 이전: 도구 호출과 MCP 2강 · MCP는 왜 생겼나](../154-mcp-why) · [커리큘럼](../README.md) · [다음: 도구 호출과 MCP 4강 · 리소스, 프롬프트, HTTP 서버 →](../156-mcp-resources-http)
 
 <!-- /curriculum:nav -->

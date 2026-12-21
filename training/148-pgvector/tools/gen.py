@@ -211,7 +211,7 @@ for k, (nm, txt, col) in enumerate(PK):
     o.append(p(f"position:absolute;left:96px;top:{y}px;width:460px;font-family:{MONO};font-size:34px;font-weight:700;color:{col};white-space:nowrap", e(nm), rise(1 + k)))
     o.append(p(f"position:absolute;left:600px;top:{y + 2}px;width:1224px;font-size:32px;line-height:1.4;color:{INK};word-break:keep-all", e(txt), rise(1 + k)))
 o.append(why("파이썬 코드 안에서 저장하고 찾아야 질문이 올 때마다 자동으로 돌아가요", 4))
-d.save("pkg", o, "이제 파이썬에서 데이터베이스를 써요. 패키지 세 개를 더해요. ollama는 지금까지처럼 임베딩에 써요. psycopg는 파이썬에서 PostgreSQL에 붙는 패키지예요. 대괄호 binary를 붙이면 PostgreSQL 프로그램을 따로 설치하지 않아도 바로 돼요. pgvector 패키지는 파이썬의 숫자 리스트를 PostgreSQL의 vector 값으로 바꿔 주고, 꺼낼 때는 다시 바꿔 줘요. 파이썬 백엔드 과목처럼 uv add로 프로젝트에 더해요.", part=("p4", "파이썬에서 저장"))
+d.save("pkg", o, "이제 파이썬에서 데이터베이스를 써요. 패키지 세 개를 더해요. ollama는 지금까지처럼 임베딩에 써요. psycopg는 파이썬에서 PostgreSQL에 붙는 패키지예요. 대괄호 binary를 붙이면 PostgreSQL 프로그램을 따로 설치하지 않아도 바로 돼요. pgvector 패키지는 파이썬의 숫자 리스트를 PostgreSQL의 vector 값으로 바꿔 주고, 꺼낼 때는 다시 바꿔 줘요. FastAPI 과목처럼 uv add로 프로젝트에 더해요.", part=("p4", "파이썬에서 저장"))
 
 ST = SRC("store.py")
 ST = ST[ST.index("with psycopg.connect"):].rstrip()

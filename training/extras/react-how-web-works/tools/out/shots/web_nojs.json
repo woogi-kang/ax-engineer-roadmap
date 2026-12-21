@@ -1,0 +1,20 @@
+{
+ "name": "web_nojs",
+ "url": "http://localhost:8000/",
+ "console": [],
+ "requests": [
+  {
+   "url": "http://localhost:8000/",
+   "status": 200,
+   "type": "document"
+  },
+  {
+   "url": "http://localhost:8000/style.css",
+   "status": 200,
+   "type": "stylesheet"
+  }
+ ],
+ "error": null,
+ "eval": "0",
+ "title": "우리 카페"
+}

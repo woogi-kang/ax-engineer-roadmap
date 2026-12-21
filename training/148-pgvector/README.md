@@ -4,7 +4,9 @@
 
 <!-- curriculum:top -->
 
-(python3 tools/build_readme.py가 채워요)
+| 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
+| --- | --- | --- |
+| [브라우저로 열기](https://axroadmap.com/decks/148-pgvector/pgvector-slides.html) · [PDF 받기](https://axroadmap.com/decks/148-pgvector/pgvector-slides.pdf) | [RAG 3강 · 문서 나누기](../147-chunking) | [RAG 5강 · 찾은 조각으로 출처 달아 답하기](../149-rag-answer) |
 
 <!-- /curriculum:top -->
 
@@ -24,7 +26,7 @@
 | --- | :---: |
 | `docker run -e -p -v`, PostgreSQL 컨테이너, `psql` | Docker와 데이터베이스 6강 |
 | `CREATE TABLE`, `INSERT`, `SELECT` | Docker와 데이터베이스 4~6강 |
-| `with` 문 | 파이썬 백엔드 1강 |
+| `with` 문 | FastAPI 1강 |
 | `ollama.embed()`, 코사인 유사도 | 2강 |
 | `split_paragraphs()`, 꼬리표 | 3강 |
 
@@ -342,6 +344,6 @@ node ../tools/export.js slides pgvector-slides.pdf
 
 <!-- curriculum:nav -->
 
-(python3 tools/build_readme.py가 채워요)
+[← 이전: RAG 3강 · 문서 나누기](../147-chunking) · [커리큘럼](../README.md) · [다음: RAG 5강 · 찾은 조각으로 출처 달아 답하기 →](../149-rag-answer)
 
 <!-- /curriculum:nav -->

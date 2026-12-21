@@ -277,7 +277,7 @@ o.append(lspot_off(5))
 o.append(c.tag(5, c.find("except ConnectionError"), "서버가 꺼졌을 때", ERR))
 o.append(c.tag(5, c.find("except ollama.ResponseError"), "모델 이름이 틀렸을 때", ERR))
 o.append(why("함수로 묶으면 메뉴가 30개여도 반복문 안에서 ask() 한 줄로 물어요", 5))
-d.save("askfn", o, "들어가기에서 본 ask.py의 함수예요. 한 줄씩 짚어 갈게요. 질문과 temperature를 받고 글자를 돌려준다고 타입 힌트로 적었어요. try 안에서 ollama.chat을 불러요. 서버가 꺼져 있으면 ConnectionError, 모델 이름이 틀리면 ollama.ResponseError가 나요. 파이썬 백엔드 1강의 try except로 둘을 잡아 안내 문장을 돌려줘요. 그래서 프로그램이 멈추지 않고 다음 메뉴로 넘어가요. 잘 받았으면 토큰 수와 초를 한 줄 찍고 답 글자만 돌려줘요. 다음 장부터 두 except가 실제로 일하는 모습을 봐요.", part=("p6", "함수와 오류"))
+d.save("askfn", o, "들어가기에서 본 ask.py의 함수예요. 한 줄씩 짚어 갈게요. 질문과 temperature를 받고 글자를 돌려준다고 타입 힌트로 적었어요. try 안에서 ollama.chat을 불러요. 서버가 꺼져 있으면 ConnectionError, 모델 이름이 틀리면 ollama.ResponseError가 나요. FastAPI 1강의 try except로 둘을 잡아 안내 문장을 돌려줘요. 그래서 프로그램이 멈추지 않고 다음 메뉴로 넘어가요. 잘 받았으면 토큰 수와 초를 한 줄 찍고 답 글자만 돌려줘요. 다음 장부터 두 except가 실제로 일하는 모습을 봐요.", part=("p6", "함수와 오류"))
 
 o = d.page("e_model", "6. 함수와 오류", "모델 이름이 틀리면 ResponseError를 잡아 안내해요")
 c = Code(96, 200, 1728, 'MODEL = "qwen9:4b"', title="ask.py · 3번째 줄만 바꿈", fs=30, sid="e_model")

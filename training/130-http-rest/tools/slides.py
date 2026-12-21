@@ -16,7 +16,7 @@ def srv_log(scene, upto=None):
 # cover
 # =====================================================================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#9FB6D0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 파이썬 백엔드 2강</p>',
+       '<p style="font-size:28px;font-weight:700;color:#9FB6D0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · FastAPI 2강</p>',
        f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">HTTP와<br>REST 기초</h1>',
        '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">손님은 요청을 보내고<br>서버는 번호와 함께 답해요</p>']
 cov.append(nbox(1120, 190, 300, 130, "curl", "#7FA6F2", "손님", 2, fill="#252C3A", subc="#C9D2E3"))
@@ -80,7 +80,7 @@ o.append(f'<div{STAGGER(5, 90)} style="position:absolute;left:1124px;top:660px;w
          + "".join(f'<div style="height:64px;display:flex;flex-direction:row;align-items:center;justify-content:flex-end;gap:20px;border-top:2px solid {LINE}">'
                    + p(f"font-size:28px;color:{INK}", e(t)) + p(f"width:110px;text-align:right;font-size:24px;font-weight:700;color:{GRAY}", e(n)) + '</div>' for n, t in SV) + '</div>')
 o.append(caption(920, "누가 보내고 누가 받든 오가는 말은 같아요. 그 약속 이름이 HTTP예요", 6, SUB, 28, x=96, w=1728))
-W("big", o, "오늘의 큰 그림이에요. 왼쪽 손님이 서버에 부탁을 보내요. 이것을 요청이라고 해요. 서버는 부탁 하나에 답 하나를 돌려줘요. 이것을 응답이라고 해요. 오늘 장에서는 요청은 주황 실선으로 오른쪽으로, 응답은 청록 점선으로 왼쪽으로 그려요. 손님은 지금까지 여러 모양으로 만났어요. Docker와 데이터베이스 3강의 curl, HTML과 CSS 1강에서 5강의 브라우저 주소창과 form, React 13강과 Next.js 6강의 fetch예요. 서버도 Docker와 데이터베이스 3강의 nginx, React 13강의 http.server, Next.js 6강의 Next 서버를 만났고, 다음 챕터부터 FastAPI로 직접 만들어요. 손님과 서버가 무엇이든 오가는 말의 모양은 같아요. 그 약속이 HTTP, HyperText Transfer Protocol이에요.")
+W("big", o, "오늘의 큰 그림이에요. 왼쪽 손님이 서버에 부탁을 보내요. 이것을 요청이라고 해요. 서버는 부탁 하나에 답 하나를 돌려줘요. 이것을 응답이라고 해요. 오늘 장에서는 요청은 주황 실선으로 오른쪽으로, 응답은 청록 점선으로 왼쪽으로 그려요. 손님은 지금까지 여러 모양으로 만났어요. Docker와 데이터베이스 3강의 curl, HTML과 CSS 1강과 5강의 브라우저 주소창과 form, React 13강과 Next.js 6강의 fetch예요. 서버도 Docker와 데이터베이스 3강의 nginx, React 13강의 http.server, Next.js 6강의 Next 서버를 만났고, 다음 챕터부터 FastAPI로 직접 만들어요. 손님과 서버가 무엇이든 오가는 말의 모양은 같아요. 그 약속이 HTTP, HyperText Transfer Protocol이에요.")
 
 # the practice server
 o = [sec("start")] + head(P1, "연습 서버를 받아서 켜요")

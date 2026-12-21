@@ -1,0 +1,213 @@
+/* 1. 변수: 색과 크기를 한곳에 */
+:root {
+  --main: #c2410c;
+  --band: #fdeee4;
+  --text: #2b2520;
+  --line: #e0d6cb;
+  --bg: #fbf8f3;
+  --dark: #4a3b30;
+  --radius: 12px;
+  --gap: 24px;
+}
+
+/* 2. 기본: 모든 태그와 body */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0 auto;
+  max-width: 1080px;
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  color: var(--text);
+  background-color: var(--bg);
+  line-height: 1.7;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "header"
+    "main"
+    "aside"
+    "footer";
+  gap: var(--gap);
+}
+img {
+  max-width: 100%;
+  height: auto;
+}
+h2 {
+  font-size: 1.5rem;
+  color: var(--dark);
+}
+
+/* 3. 머리와 메뉴 */
+header {
+  grid-area: header;
+  background-color: var(--band);
+  padding: 24px;
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+h1 {
+  color: var(--main);
+  font-size: 2.25rem;
+  margin: 16px 0 0 0;
+}
+.hello {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+nav a {
+  display: block;
+  padding: 4px 12px;
+  border-radius: 8px;
+  color: var(--main);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+nav a:hover {
+  background-color: var(--main);
+  color: #ffffff;
+}
+
+/* 4. 본문 */
+main {
+  grid-area: main;
+  padding: 0 24px;
+}
+section {
+  margin-bottom: 32px;
+}
+figure {
+  margin: 0;
+}
+figcaption {
+  color: var(--dark);
+  font-size: 0.875rem;
+}
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--gap);
+}
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+article {
+  background-color: #ffffff;
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  transition: border-color 0.2s;
+}
+article:hover {
+  border-color: var(--main);
+}
+article h3 {
+  margin: 0;
+  color: var(--main);
+}
+.new {
+  background-color: var(--band);
+}
+table {
+  border-collapse: collapse;
+  background-color: #ffffff;
+}
+caption {
+  font-weight: 700;
+  padding-bottom: 8px;
+}
+th,
+td {
+  border: 1px solid var(--line);
+  padding: 6px 12px;
+}
+input,
+select,
+textarea {
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 1rem;
+}
+textarea {
+  max-width: 100%;
+}
+button {
+  padding: 8px 24px;
+  border: 2px solid var(--main);
+  border-radius: 8px;
+  background-color: var(--main);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  transition: background-color 0.2s;
+}
+button:hover {
+  background-color: var(--dark);
+}
+
+/* 5. 옆 칸과 바닥 */
+aside {
+  grid-area: aside;
+  align-self: start;
+  margin: 0 24px;
+  padding: 16px 20px;
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  background-color: #ffffff;
+}
+footer {
+  grid-area: footer;
+  background-color: var(--dark);
+  color: #ffffff;
+  text-align: center;
+  padding: 16px;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+footer a {
+  color: #ffffff;
+}
+
+/* 6. 화면 폭: 항상 맨 아래 */
+@media (width >= 600px) {
+  .intro {
+    flex-direction: row;
+    align-items: center;
+  }
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (width >= 900px) {
+  :root {
+    --gap: 32px;
+  }
+  body {
+    grid-template-columns: 1fr 260px;
+    grid-template-areas:
+      "header header"
+      "main aside"
+      "footer footer";
+  }
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .new {
+    grid-column: span 2;
+  }
+  aside {
+    margin: 0 24px 0 0;
+  }
+}

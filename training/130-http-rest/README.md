@@ -1,4 +1,4 @@
-# 파이썬 백엔드 2강 · HTTP와 REST 기초
+# FastAPI 2강 · HTTP와 REST 기초
 
 > React 13강과 Next.js 6강에서 `fetch`로 메뉴를 받아 왔지만, 받기만 했어요. React 13강의 파이썬 서버에 주문을 보내 보면 `501 Unsupported method`로 막혀요. 이번 챕터는 손님과 서버가 주고받는 말, HTTP를 curl로 한 줄씩 읽어요. 요청과 응답의 네 칸(시작 줄, 헤더, 빈 줄, 본문), 메서드(GET, POST, PUT, PATCH, DELETE), 상태 코드, 헤더, 쿼리, REST 주소 짜기를 보고, 같은 요청을 `fetch`로도 보내요. 서버는 미리 만든 연습 서버 `cafe_server.py`를 받아서 켜요. 이 서버를 FastAPI로 직접 만드는 건 다음 챕터부터예요.
 
@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/130-http-rest/http-rest-slides.html) · [PDF 받기](https://axroadmap.com/decks/130-http-rest/http-rest-slides.pdf) | [파이썬 백엔드 1강 · 예외 처리, 파일, 타입 힌트](../129-python-errors-files) | 준비 중 |
+| [브라우저로 열기](https://axroadmap.com/decks/130-http-rest/http-rest-slides.html) · [PDF 받기](https://axroadmap.com/decks/130-http-rest/http-rest-slides.pdf) | [FastAPI 1강 · 예외 처리, 파일, 타입 힌트](../129-python-errors-files) | [LLM API와 프롬프팅 1강 · LLM은 어떻게 답을 만드나요](../138-llm-how-it-works) |
 
 <!-- /curriculum:top -->
 
@@ -267,6 +267,6 @@ node ../tools/export.js slides http-rest-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 파이썬 백엔드 1강 · 예외 처리, 파일, 타입 힌트](../129-python-errors-files) · [커리큘럼](../README.md)
+[← 이전: FastAPI 1강 · 예외 처리, 파일, 타입 힌트](../129-python-errors-files) · [커리큘럼](../README.md) · [다음: LLM API와 프롬프팅 1강 · LLM은 어떻게 답을 만드나요 →](../138-llm-how-it-works)
 
 <!-- /curriculum:nav -->

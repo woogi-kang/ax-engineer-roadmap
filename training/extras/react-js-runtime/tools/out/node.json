@@ -1,0 +1,101 @@
+{
+ "node": "v26.15.0",
+ "runs": {
+  "await": {
+   "code": "const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));\n\nasync function load() {\n  console.log(\"2. load 시작\");\n  await wait(1000);\n  console.log(\"4. await 다음\");\n}\n\nconsole.log(\"1. 시작\");\nload();\nconsole.log(\"3. load 밖\");\n",
+   "out": "1. 시작\n2. load 시작\n3. load 밖\n4. await 다음\n",
+   "exit": 0,
+   "ms": 1065
+  },
+  "block": {
+   "code": "const start = Date.now();\nsetTimeout(() => {\n  console.log(\"타이머:\", Date.now() - start, \"ms\");\n}, 100);\nwhile (Date.now() - start < 3000) {}\nconsole.log(\"반복 끝:\", Date.now() - start, \"ms\");\n",
+   "out": "반복 끝: \u001b[33m3000\u001b[39m ms\n타이머: \u001b[33m3003\u001b[39m ms\n",
+   "exit": 0,
+   "ms": 3049
+  },
+  "chain": {
+   "code": "setTimeout(() => console.log(\"타이머\"), 0);\nPromise.resolve()\n  .then(() => console.log(\"then 1\"))\n  .then(() => console.log(\"then 2\"))\n  .then(() => console.log(\"then 3\"));\nconsole.log(\"동기 끝\");\n",
+   "out": "동기 끝\nthen 1\nthen 2\nthen 3\n타이머\n",
+   "exit": 0,
+   "ms": 38
+  },
+  "dot-catch": {
+   "code": "const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));\n\nasync function loadMenus() {\n  await wait(500);\n  throw new Error(\"서버 응답 500\");\n}\n\nloadMenus().catch((error) => {\n  console.log(\"잡았어요:\", error.message);\n});\nconsole.log(\"1. 다음 줄\");\n",
+   "out": "1. 다음 줄\n잡았어요: 서버 응답 500\n",
+   "exit": 0,
+   "ms": 541
+  },
+  "heavy": {
+   "code": "const start = Date.now();\nsetTimeout(() => console.log(\"100ms 타이머:\", Date.now() - start, \"ms\"), 100);\n\nasync function heavy() {\n  while (Date.now() - start < 2000) {}\n  return \"계산 끝\";\n}\n\nheavy().then((text) => console.log(text, Date.now() - start, \"ms\"));\nconsole.log(\"heavy 밖:\", Date.now() - start, \"ms\");\n",
+   "out": "heavy 밖: \u001b[33m2000\u001b[39m ms\n계산 끝 \u001b[33m2002\u001b[39m ms\n100ms 타이머: \u001b[33m2002\u001b[39m ms\n",
+   "exit": 0,
+   "ms": 2039
+  },
+  "practice": {
+   "code": "async function brew() {\n  console.log(\"B1\");\n  await Promise.resolve();\n  console.log(\"B2\");\n}\n\nsetTimeout(() => console.log(\"T\"), 0);\nbrew();\nPromise.resolve().then(() => console.log(\"P\"));\nconsole.log(\"S\");\n",
+   "out": "B1\nS\nB2\nP\nT\n",
+   "exit": 0,
+   "ms": 40
+  },
+  "promise": {
+   "code": "const p = new Promise((resolve) => {\n  setTimeout(() => resolve(\"라떼 완성\"), 1000);\n});\np.then((value) => console.log(\"then:\", value));\nconsole.log(p);\nsetTimeout(() => console.log(p), 1500);\n",
+   "out": "Promise { \u001b[36m<pending>\u001b[39m }\nthen: 라떼 완성\nPromise { \u001b[32m'라떼 완성'\u001b[39m }\n",
+   "exit": 0,
+   "ms": 1541
+  },
+  "puzzle": {
+   "code": "console.log(\"A\");\nsetTimeout(() => console.log(\"B\"), 0);\nPromise.resolve().then(() => console.log(\"C\"));\nconsole.log(\"D\");\n",
+   "out": "A\nD\nC\nB\n",
+   "exit": 0,
+   "ms": 41
+  },
+  "returns": {
+   "code": "async function load() {\n  return \"메뉴 4개\";\n}\nconsole.log(load());\n",
+   "out": "Promise { \u001b[32m'메뉴 4개'\u001b[39m }\n",
+   "exit": 0,
+   "ms": 42
+  },
+  "stack-ok": {
+   "code": "function makeCoffee() {\n  console.log(\"커피 완성\");\n}\nfunction order() {\n  makeCoffee();\n  console.log(\"주문 끝\");\n}\norder();\nconsole.log(\"다음 손님\");\n",
+   "out": "커피 완성\n주문 끝\n다음 손님\n",
+   "exit": 0,
+   "ms": 37
+  },
+  "stack": {
+   "code": "function makeCoffee() {\n  throw new Error(\"원두가 없어요\");\n}\nfunction order() {\n  makeCoffee();\n}\norder();\n",
+   "out": "/Users/haneul/js-basics/main.js:2\n  throw new Error(\"원두가 없어요\");\n  ^\n\nError: 원두가 없어요\n    at makeCoffee \u001b[90m(/Users/haneul/js-basics/\u001b[39mmain.js:2:9\u001b[90m)\u001b[39m\n    at order \u001b[90m(/Users/haneul/js-basics/\u001b[39mmain.js:5:3\u001b[90m)\u001b[39m\n    at Object.<anonymous> \u001b[90m(/Users/haneul/js-basics/\u001b[39mmain.js:7:1\u001b[90m)\u001b[39m\n\u001b[90m    at Module._compile (node:internal/modules/cjs/loader:1968:14)\u001b[39m\n\u001b[90m    at Object..js (node:internal/modules/cjs/loader:2108:10)\u001b[39m\n\u001b[90m    at Module.load (node:internal/modules/cjs/loader:1690:32)\u001b[39m\n\u001b[90m    at Module._load (node:internal/modules/cjs/loader:1480:12)\u001b[39m\n\u001b[90m    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\u001b[39m\n\u001b[90m    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:173:5)\u001b[39m\n\u001b[90m    at node:internal/main/run_main_module:33:47\u001b[39m\n\nNode.js v26.15.0\n",
+   "exit": 1,
+   "ms": 40
+  },
+  "then": {
+   "code": "const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));\n\nfunction load() {\n  console.log(\"2. load 시작\");\n  return wait(1000).then(() => {\n    console.log(\"4. await 다음\");\n  });\n}\n\nconsole.log(\"1. 시작\");\nload();\nconsole.log(\"3. load 밖\");\n",
+   "out": "1. 시작\n2. load 시작\n3. load 밖\n4. await 다음\n",
+   "exit": 0,
+   "ms": 1043
+  },
+  "timer0": {
+   "code": "const start = Date.now();\nsetTimeout(() => console.log(\"0ms 타이머:\", Date.now() - start, \"ms\"), 0);\nsetTimeout(() => console.log(\"500ms 타이머:\", Date.now() - start, \"ms\"), 500);\nconsole.log(\"맡기고 바로:\", Date.now() - start, \"ms\");\n",
+   "out": "맡기고 바로: \u001b[33m0\u001b[39m ms\n0ms 타이머: \u001b[33m2\u001b[39m ms\n500ms 타이머: \u001b[33m500\u001b[39m ms\n",
+   "exit": 0,
+   "ms": 538
+  },
+  "try-inside": {
+   "code": "const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));\n\nasync function loadMenus() {\n  try {\n    await wait(500);\n    throw new Error(\"서버 응답 500\");\n  } catch (error) {\n    console.log(\"잡았어요:\", error.message);\n  }\n}\n\nloadMenus();\nconsole.log(\"1. 다음 줄\");\n",
+   "out": "1. 다음 줄\n잡았어요: 서버 응답 500\n",
+   "exit": 0,
+   "ms": 538
+  },
+  "try-outside": {
+   "code": "const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));\n\nasync function loadMenus() {\n  await wait(500);\n  throw new Error(\"서버 응답 500\");\n}\n\ntry {\n  loadMenus();\n  console.log(\"1. try 끝\");\n} catch (error) {\n  console.log(\"잡았어요:\", error.message);\n}\nconsole.log(\"2. 다음 줄\");\n",
+   "out": "1. try 끝\n2. 다음 줄\n/Users/haneul/js-basics/main.js:5\n  throw new Error(\"서버 응답 500\");\n        ^\n\nError: 서버 응답 500\n    at loadMenus \u001b[90m(/Users/haneul/js-basics/\u001b[39mmain.js:5:9\u001b[90m)\u001b[39m\n\nNode.js v26.15.0\n",
+   "exit": 1,
+   "ms": 541
+  },
+  "unwind": {
+   "code": "function makeCoffee() {\n  throw new Error(\"원두가 없어요\");\n}\nfunction order() {\n  makeCoffee();\n  console.log(\"주문 완료\");\n}\ntry {\n  order();\n} catch (error) {\n  console.log(\"잡았어요:\", error.message);\n}\nconsole.log(\"다음 손님\");\n",
+   "out": "잡았어요: 원두가 없어요\n다음 손님\n",
+   "exit": 0,
+   "ms": 49
+  }
+ }
+}

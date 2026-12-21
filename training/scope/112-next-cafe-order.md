@@ -1,0 +1,3 @@
+# 112 Next.js 19 (미니 프로젝트, 카페 주문 앱) 범위
+
+112 Next.js 19 (미니 프로젝트, 카페 주문 앱)는 111까지를 한 흐름으로 묶어요. `/menu` 검색(108), 장바구니(109), `/cart`에서 이름을 적고 `app/cart/actions.ts`의 `placeOrder`(숨은 칸 `items`의 JSON, zod, `addOrder`)와 `components/OrderForm.tsx`(useActionState, 성공하면 `clear()`)로 주문, `/orders` 주문 현황(110), `/admin/orders` 완료(111)를 잇고, 상태마다 둘 곳 정리표와 서버가 가격을 다시 채우는 까닭을 다뤄요. Vercel에서는 `data/*.json`에 쓸 수 없어서 다음 Supabase 강의에서 `data/menus.ts`, `data/orders.ts`의 함수 이름은 그대로 두고 안쪽만 바꾼다고 예고해요. 로그인, 결제, 실시간 알림은 다루지 않아요. 출력은 실제 Next.js 16.5.1, React 19.3.1을 Node.js v26.14.0에서 실행해 옮기고 경로는 `~/next-cafe`, 포트는 3000으로 적어요. 이 환경은 Google Fonts에 닿지 않아 build는 `NEXT_FONT_GOOGLE_MOCKED_RESPONSES`로 글꼴 응답만 흉내 냈다고 강사용 칸에 밝혀요.

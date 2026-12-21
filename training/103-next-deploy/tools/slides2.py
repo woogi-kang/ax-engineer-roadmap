@@ -58,7 +58,7 @@ for k, (x, title, c, cmd, outd, what, host) in enumerate([(96, "React 3~14강 my
     o.append(arrow(x + 420, 610, x + 420, 670, c, 1 if k else None, 5, 18))
     o.append(card(x, 680, 840, 150, p(f"font-size:28px;font-weight:700;line-height:1.5;color:{INK};word-break:keep-all", e(host)), 1 if k else None, c))
 o.append(caption(870, "Next는 손님이 열 때 서버에서 할 일(◐, 1h 다시 만들기, route.ts)이 있어서 서버가 같이 가요", 2, SUB, 28))
-W("cmp1", o, "React 3강에서 Vite 프로젝트를 npm run build하면 dist 폴더가 생겼어요. 안에는 index.html과 JS, CSS 파일뿐이라 어디든 파일만 올리면 돼요. Next의 build는 .next를 만들어요. 미리 만든 HTML도 있지만, /menu/[id]처럼 손님이 열 때 채우는 페이지, 1시간마다 다시 만드는 페이지, route.ts처럼 부를 때 실행하는 코드가 있어서 Next 서버가 실행해야 해요. 그래서 npm start나 Vercel처럼 Next 서버를 돌려 주는 곳에 올려요. 1강에서 본 정적 내보내기 설정도 있지만 서버 기능을 못 써서 이 과정에서는 다루지 않아요.")
+W("cmp1", o, "React 3강에서 Vite 프로젝트를 npm run build하면 dist 폴더가 생겼어요. 안에는 index.html과 JS, CSS 파일뿐이라 어디든 파일만 올리면 돼요. Next의 build는 .next를 만들어요. 미리 만든 HTML도 있지만, /menu/[id]처럼 손님이 열 때 채우는 페이지, 1시간마다 다시 만드는 페이지, route.ts처럼 부를 때 실행하는 코드가 있어서 Next 서버가 실행해야 해요. 그래서 npm start나 Vercel처럼 Next 서버를 돌려 주는 곳에 올려요. 정적 내보내기 설정도 있지만 서버 기능을 못 써서 이 과정에서는 다루지 않아요.")
 
 o = [sec("cmp2")] + head(P6, "같은 next-cafe를 세 곳에서 띄워요")
 CM = [("", "npm run dev", "npm run build + start", "Vercel"),
