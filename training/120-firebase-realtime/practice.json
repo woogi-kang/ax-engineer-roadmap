@@ -1,0 +1,112 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "120-firebase-realtime 덱의 터미널 화면(챕터 도구로 실제 실행한 출력)",
+ "cells": [
+  {
+   "id": "mini2-1",
+   "page": 7,
+   "title": "다른 터미널에서 값을 바꾸면 바로 알림이 와요",
+   "part": "2 · 가장 작은 예제",
+   "steps": [
+    {
+     "cmd": "node scripts/listen-menu.mjs",
+     "out": [
+      "1번째 알림: 아메리카노 4500원",
+      "2번째 알림: 아메리카노 4800원",
+      "3번째 알림: 아메리카노 5000원",
+      "구독을 끊었어요"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mini2-2",
+   "page": 7,
+   "title": "다른 터미널에서 값을 바꾸면 바로 알림이 와요",
+   "part": "2 · 가장 작은 예제",
+   "steps": [
+    {
+     "cmd": "node --env-file=.env.local scripts/change-price.mjs 1 4800",
+     "out": [
+      "1번 메뉴를 4800원으로 바꿨어요"
+     ]
+    },
+    {
+     "cmd": "node --env-file=.env.local scripts/change-price.mjs 1 5000",
+     "out": [
+      "1번 메뉴를 5000원으로 바꿨어요"
+     ]
+    },
+    {
+     "cmd": "node --env-file=.env.local scripts/change-price.mjs 1 5200",
+     "out": [
+      "1번 메뉴를 5200원으로 바꿨어요"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "claim-2",
+   "page": 14,
+   "title": "make-admin.mjs로 사장님 계정에 admin 표시를 붙여요",
+   "part": "3 · 하나씩 보기",
+   "steps": [
+    {
+     "cmd": "node --env-file=.env.local scripts/make-admin.mjs owner@example.com",
+     "out": [
+      "owner@example.com 계정을 관리자로 표시했어요 (uid: 2SxvVtaCaSmqwrVTHFyuZAtYfCbL)",
+      "다시 로그인해야 새 표시가 토큰에 들어가요"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "get-1",
+   "page": 19,
+   "title": "누구나 모든 주문을 받던 GET /api/orders를 지웠어요",
+   "part": "3 · 하나씩 보기",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# 3강, 로그인 없이"
+     ]
+    },
+    {
+     "cmd": "curl -s -o /dev/null -w '%{http_code}\\n' localhost:3000/api/orders",
+     "out": [
+      "200"
+     ]
+    },
+    {
+     "cmd": "curl -s localhost:3000/api/orders | jq -c '.[] | {id, customer, total, status}'",
+     "out": [
+      "{\"id\":1,\"customer\":\"a@example.com\",\"total\":9000,\"status\":\"완료\"}",
+      "{\"id\":2,\"customer\":\"a@example.com\",\"total\":5500,\"status\":\"준비 중\"}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "get-2",
+   "page": 19,
+   "title": "누구나 모든 주문을 받던 GET /api/orders를 지웠어요",
+   "part": "3 · 하나씩 보기",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# 4강, 같은 명령"
+     ]
+    },
+    {
+     "cmd": "curl -s -o /dev/null -w '%{http_code}\\n' localhost:3000/api/orders",
+     "out": [
+      "405"
+     ]
+    }
+   ]
+  }
+ ]
+}

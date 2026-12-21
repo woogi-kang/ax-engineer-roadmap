@@ -1,0 +1,258 @@
+{
+  "parts": [
+    {
+      "part": "왜 필요한가",
+      "questions": [
+        {
+          "id": "w1",
+          "q": "next-cafe에서 아메리카노 두 잔을 주문한 뒤 `git status --short`를 쳤더니 아래처럼 나왔어요. 이 모습이 왜 문제인가요?",
+          "code": " M data/orders.json",
+          "choices": [
+            "주문 파일이 Git에 올라가서 GitHub에 그대로 공개돼요",
+            "주문이 내 노트북 파일에만 쌓여 다른 기기에서는 볼 수 없어요",
+            "`data/orders.json`이 지워져서 주문이 사라졌어요"
+          ],
+          "answer": 0,
+          "explain": "`M`은 파일이 바뀌었다는 표시예요. 주문이 내 노트북 안의 파일에만 적혀서 다른 컴퓨터와 같이 볼 수 없어요. 그래서 모두가 같이 보는 저장소인 Firestore가 필요해요.",
+          "page": 3
+        },
+        {
+          "id": "w2",
+          "q": "Supabase 2강에서는 Next 서버가 `pg`로 표를 읽었어요. Firestore에서는 누가 데이터에 닿고, 무엇이 막아 주나요?",
+          "choices": [
+            "브라우저가 웹 SDK로 바로 닿고, `firestore.rules`가 검사해요",
+            "Next 서버만 닿고, 브라우저는 RLS로 막아요",
+            "브라우저가 바로 닿고, 막는 것은 따로 없어요"
+          ],
+          "answer": 0,
+          "explain": "Firestore는 브라우저의 웹 SDK가 바로 문서를 읽고 써요. 그 대신 보안 규칙 `firestore.rules`가 요청을 하나씩 검사해요.",
+          "page": 5
+        },
+        {
+          "id": "w3",
+          "q": "이 과정에서 메뉴 사진을 올리는 Storage를 쓰지 않는 까닭은 무엇인가요?",
+          "choices": [
+            "Storage는 에뮬레이터에서만 돌고 진짜 프로젝트에는 없어요",
+            "Storage는 Authentication을 먼저 켜야만 쓸 수 있어요",
+            "Storage는 Blaze 요금제라 카드 없는 Spark에서는 못 써요"
+          ],
+          "answer": 2,
+          "explain": "Storage, App Hosting, Functions는 Blaze 요금제가 있어야 해요. 이 과정은 카드를 등록하지 않아서 사진은 `public/images`에 둬요.",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "part": "가장 작은 예제",
+      "questions": [
+        {
+          "id": "m1",
+          "q": "`firebase-tools`만 `-D`를 붙여 `npm install -D firebase-tools`로 설치하는 까닭은 무엇인가요?",
+          "choices": [
+            "`-D`를 붙여야 `npx firebase` 명령이 생겨요",
+            "내 컴퓨터에서 에뮬레이터를 켤 때 쓰는 도구라 배포할 앱에는 넣지 않아요",
+            "브라우저 코드가 Firestore에 물을 때 쓰는 웹 SDK라서요"
+          ],
+          "answer": 1,
+          "explain": "`firebase-tools`는 `firebase` 명령을 주는 개발용 도구라 devDependencies에 넣어요. 브라우저 코드가 쓰는 웹 SDK는 `firebase`예요.",
+          "page": 6
+        },
+        {
+          "id": "m2",
+          "q": "에뮬레이터를 `npx firebase emulators:start --project demo-next-cafe`로 켰어요. 프로젝트 ID를 `demo-`로 시작하게 준 까닭은 무엇인가요?",
+          "choices": [
+            "콘솔 프로젝트 없이 켜고, 진짜 서비스에는 닿지 않으려고요",
+            "Spark 요금제로 저절로 등록되게 하려고요",
+            "콘솔에 만든 진짜 프로젝트의 데이터를 내려받으려고요",
+            "Emulator UI를 4000번 대신 8080번에서 열려고요"
+          ],
+          "answer": 0,
+          "explain": "`demo-`로 시작하면 CLI가 `Detected demo project ID`를 찍고 데모 설정으로 켜요. 콘솔 프로젝트가 없어도 되고 진짜 서비스에는 닿지 않아요.",
+          "page": 7
+        },
+        {
+          "id": "m3",
+          "q": "`node scripts/hello-firestore.mjs`를 두 번 실행했어요. 문서 ID 설명으로 맞는 것은 무엇인가요?",
+          "choices": [
+            "ID는 1, 2, 3처럼 차례로 하나씩 늘어나요",
+            "`addDoc`이 20글자 ID를 만들고, 매번 달라요",
+            "ID를 정해 주지 않으면 `addDoc`이 실패해요"
+          ],
+          "answer": 1,
+          "explain": "`addDoc`은 ID를 정하지 않으면 Firestore가 겹치지 않는 20글자 자동 ID를 만들어요. 그래서 실행할 때마다 달라요.",
+          "page": 8
+        }
+      ]
+    },
+    {
+      "part": "하나씩 보기",
+      "questions": [
+        {
+          "id": "s1",
+          "q": "`lib/firebase/client.ts`의 `firebaseConfig`(apiKey 등)에 `NEXT_PUBLIC_`을 붙여 브라우저에 보내도 괜찮은 까닭은 무엇인가요?",
+          "choices": [
+            "`NEXT_PUBLIC_`을 붙이면 값이 암호화돼서 보내져요",
+            "apiKey는 프로젝트 주소 같은 값이고, 데이터는 규칙이 지켜요",
+            "apiKey는 에뮬레이터에서만 쓰여서 진짜 프로젝트와 상관없어요"
+          ],
+          "answer": 1,
+          "explain": "`firebaseConfig`는 비밀이 아니라 프로젝트 주소 같은 값이에요. 데이터는 `firestore.rules`가 지켜요. 2강의 `FIREBASE_PRIVATE_KEY`는 진짜 비밀이라 서버에만 둬요.",
+          "page": 14
+        },
+        {
+          "id": "s2",
+          "q": "`client.ts`에서 `globalThis`의 `__emulatorConnected` 표시를 두는 까닭은 무엇인가요?",
+          "code": "const g = globalThis as { __emulatorConnected?: boolean };\nif (process.env.NEXT_PUBLIC_FIREBASE_EMULATOR === \"1\" && !g.__emulatorConnected) {\n  connectFirestoreEmulator(db, \"127.0.0.1\", 8080);\n  g.__emulatorConnected = true;\n}",
+          "choices": [
+            "진짜 프로젝트와 에뮬레이터에 동시에 연결하려고요",
+            "`.env.local`이 없을 때 에뮬레이터로 대신 보내려고요",
+            "개발 서버가 파일을 다시 읽어도 에뮬레이터 연결을 한 번만 하려고요"
+          ],
+          "answer": 2,
+          "explain": "`globalThis`는 개발 서버가 파일을 다시 읽어도 남는 자리예요. 여기에 표시를 두어 `connectFirestoreEmulator`를 한 번만 불러요.",
+          "page": 15
+        },
+        {
+          "id": "s3",
+          "q": "아래 `firestore.rules`가 있을 때, 브라우저가 이미 있는 손님 한마디를 고치려고(update) 하면 어떻게 되나요?",
+          "code": "match /reviews/{id} {\n  allow read: if true;\n  allow create: if request.resource.data.text is string\n                && request.resource.data.text.size() > 0\n                && request.resource.data.text.size() <= 100;\n}",
+          "choices": [
+            "`allow read: if true;` 덕분에 허락돼요",
+            "파일에 적지 않은 일이라 막혀요",
+            "100자 이하면 허락돼요",
+            "에뮬레이터에서만 허락돼요"
+          ],
+          "answer": 1,
+          "explain": "규칙에 적지 않은 일은 모두 막혀요. 이 파일은 읽기와 새로 쓰기(create)만 허락해서 고치기와 지우기는 막혀요.",
+          "page": 18
+        }
+      ]
+    },
+    {
+      "part": "비교",
+      "questions": [
+        {
+          "id": "c1",
+          "q": "같은 손님 한마디를 Supabase와 Firestore에 담을 때 다른 점으로 맞는 것은 무엇인가요?",
+          "choices": [
+            "Firestore도 표처럼 열을 먼저 정해 두어야 문서를 쓸 수 있어요",
+            "컬렉션은 첫 문서를 쓸 때 생기고, 시각은 `serverTimestamp()`로 남겨요",
+            "ID는 Supabase처럼 1, 2, 3으로 늘고, 순서는 SQL `order by`로 정해요"
+          ],
+          "answer": 1,
+          "explain": "Supabase는 표와 열을 먼저 만들고 `default now()`로 시각을 남겨요. Firestore는 컬렉션이 첫 문서와 함께 생기고, 순서는 `orderBy` 같은 SDK 함수로 정해요.",
+          "page": 19
+        },
+        {
+          "id": "c2",
+          "q": "Spark 요금제에서 쓸 수 있는 것은 무엇인가요?",
+          "choices": [
+            "Storage",
+            "Functions",
+            "App Hosting",
+            "Authentication"
+          ],
+          "answer": 3,
+          "explain": "Authentication은 Spark에서 월 사용자 5만 명까지 돼요. Storage, Functions, App Hosting은 Blaze 요금제가 있어야 해요.",
+          "page": 21
+        },
+        {
+          "id": "c3",
+          "q": "Spark 프로젝트에서 Storage 버킷 API를 부르면 어떻게 되나요?",
+          "choices": [
+            "무료 1GB 안에서는 그대로 돼요",
+            "하루 2만 번까지만 돼요",
+            "402나 403 오류를 돌려줘요"
+          ],
+          "answer": 2,
+          "explain": "2024년 9월에 발표된 변경으로 Storage는 Blaze 요금제가 있어야 해요. Spark 프로젝트는 기본 버킷을 만들 수 없고 버킷 API가 402나 403을 돌려줘요.",
+          "page": 22
+        }
+      ]
+    },
+    {
+      "part": "오류와 함정",
+      "questions": [
+        {
+          "id": "e1",
+          "q": "에뮬레이터를 켰더니 아래 오류가 나왔어요. 무엇을 해야 하나요?",
+          "code": "Error: firebase-tools no longer supports Java version before 25. Please install a JDK at version 25 or above to get a compatible runtime.",
+          "choices": [
+            "JDK 25 이상을 설치하고 새 터미널을 열어요",
+            "`npm install -D firebase-tools`를 다시 쳐요",
+            "`--project`를 `demo-`가 아닌 이름으로 바꿔요"
+          ],
+          "answer": 0,
+          "explain": "firebase-tools 16은 Java 25부터 받아요. `java -version`이 21이면 JDK 25 이상을 설치하고 새 터미널에서 다시 켜요.",
+          "page": 23
+        },
+        {
+          "id": "e2",
+          "q": "101자를 남겼더니 아래 오류가 나왔어요. `@ L7`은 무엇을 가리키나요?",
+          "code": "[FirebaseError: 7 PERMISSION_DENIED: \nfalse for 'create' @ L7] {\n  code: 'permission-denied',",
+          "choices": [
+            "`Reviews.tsx` 7번째 줄의 `addDoc`에서 문법 오류가 났어요",
+            "오류 코드 7번으로, 에뮬레이터가 꺼졌다는 뜻이에요",
+            "`firestore.rules` 7번째 줄의 `allow create`가 거짓이 됐어요"
+          ],
+          "answer": 2,
+          "explain": "`@ L7`은 `firestore.rules`의 7번째 줄이에요. 그 줄의 `allow create` 조건 중 100자 이하를 넘어서 거짓이 됐어요.",
+          "page": 24
+        },
+        {
+          "id": "e3",
+          "q": "`connectFirestoreEmulator(db, \"127.0.0.1\", 8080)`로 문서를 하나 쓴 뒤 `connectFirestoreEmulator(db, \"localhost\", 8080)`을 부르면 어떻게 되나요?",
+          "choices": [
+            "같은 컴퓨터를 가리키니 오류 없이 그냥 지나가요",
+            "`Firestore has already been started …` 오류가 나요",
+            "규칙에 막혀서 `PERMISSION_DENIED`가 나요"
+          ],
+          "answer": 1,
+          "explain": "`localhost`와 `127.0.0.1`은 같은 컴퓨터지만 SDK에는 다른 주소예요. 첫 요청 뒤라 설정을 바꿀 수 없어서 오류가 나요. 그래서 연결은 `client.ts` 한 곳에서만 해요.",
+          "page": 27
+        }
+      ]
+    },
+    {
+      "part": "실제 상황",
+      "questions": [
+        {
+          "id": "r1",
+          "q": "매일 연습을 시작할 때 맞는 순서는 무엇인가요?",
+          "choices": [
+            "터미널 1에서 에뮬레이터를 먼저 켜고, 터미널 2에서 `npm run dev`를 켜요",
+            "`npm run dev`를 먼저 켜고, 같은 터미널에서 에뮬레이터를 켜요",
+            "에뮬레이터만 켜면 개발 서버는 저절로 켜져요"
+          ],
+          "answer": 0,
+          "explain": "에뮬레이터 터미널은 켜 둔 채로 두고, 개발 서버는 다른 터미널에서 켜요. 끌 때는 둘 다 Ctrl+C예요.",
+          "page": 28
+        },
+        {
+          "id": "r2",
+          "q": "에뮬레이터를 그냥 껐다 켰더니 어제 쓴 손님 한마디가 없어요. 다음부터 남기려면 어떻게 하나요?",
+          "choices": [
+            "`.env.local`에 `NEXT_PUBLIC_FIREBASE_EMULATOR=1`을 넣어요",
+            "`firestore.rules`에 `allow write: if true;`를 더해요",
+            "`--export-on-exit`로 켜고, 다음에는 `--import`로 읽어요"
+          ],
+          "answer": 2,
+          "explain": "에뮬레이터는 데이터를 메모리에만 둬요. `--export-on-exit`로 끌 때 폴더에 써 두고, `--import`로 켤 때 다시 읽어요.",
+          "page": 29
+        },
+        {
+          "id": "r3",
+          "q": "데이터를 남긴 뒤 `git status --short`에 `?? emulator-data/`가 보여요. 어떻게 하나요?",
+          "choices": [
+            "`git add emulator-data/`로 커밋해서 팀과 나눠요",
+            "폴더를 지우고 에뮬레이터를 다시 켜요",
+            "연습 데이터 폴더라 `.gitignore`에 `emulator-data/`를 더해요"
+          ],
+          "answer": 2,
+          "explain": "`emulator-data/`는 내 연습 데이터라 저장소에 올리지 않아요. `.gitignore`에 더해 둬요.",
+          "page": 29
+        }
+      ]
+    }
+  ]
+}

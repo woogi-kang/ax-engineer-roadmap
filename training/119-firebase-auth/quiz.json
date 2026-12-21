@@ -1,0 +1,240 @@
+{
+  "parts": [
+    {
+      "part": "왜 필요한가",
+      "questions": [
+        {
+          "id": "w1",
+          "q": "2강까지 주문 폼에는 이름 칸이 있었어요. 두 손님이 모두 민수를 적었을 때 생기는 문제는 무엇인가요?",
+          "choices": [
+            "누구 주문인지 알 수 없고, 누구나 모든 주문을 봐요",
+            "두 번째 주문이 `ALREADY_EXISTS`로 실패해요",
+            "두 주문이 민수 이름 하나로 합쳐져요"
+          ],
+          "answer": 0,
+          "explain": "이름 칸은 손님이 마음대로 적는 값이라 주문의 주인을 정할 수 없어요. 그래서 로그인한 손님이 자기 주문만 보게 바꿔요.",
+          "page": 3
+        },
+        {
+          "id": "w2",
+          "q": "로그인 흐름에서 우리 Next 서버가 받는 것은 무엇인가요?",
+          "choices": [
+            "ID 토큰, 그 뒤로는 `__session` 쿠키",
+            "이메일과 비밀번호를 그대로 받아요",
+            "Firebase 프로젝트의 서비스 계정 키"
+          ],
+          "answer": 0,
+          "explain": "비밀번호는 브라우저와 Firebase Auth 사이에서만 오가요. 서버는 `/api/session`으로 ID 토큰을 받아 세션 쿠키로 바꾸고, 다음 요청부터는 쿠키로 사람을 알아요.",
+          "page": 4
+        },
+        {
+          "id": "w3",
+          "q": "로그인 상태가 웹 SDK의 IndexedDB와 `__session` 쿠키 두 곳에 있어요. 각각 누가 쓰나요?",
+          "choices": [
+            "둘 다 Next 서버의 `getUser`가 써요",
+            "IndexedDB는 웹 SDK가, 쿠키는 서버의 `getUser`가 써요",
+            "IndexedDB는 서버가 쓰고, 쿠키는 보안 규칙이 봐요"
+          ],
+          "answer": 1,
+          "explain": "보안 규칙의 `request.auth`는 웹 SDK가 실어 보낸 토큰이에요. 우리 서버는 쿠키로 확인해요. 그래서 로그아웃할 때는 둘 다 지워요.",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "part": "가장 작은 예제",
+      "questions": [
+        {
+          "id": "m1",
+          "q": "`.env.local`에 `FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099`를 넣으면 무엇이 달라지나요? 배포 환경에는 왜 두지 않나요?",
+          "choices": [
+            "브라우저가 에뮬레이터로 가요. 배포에서는 9099번 포트가 막혀서 안 돼요",
+            "Admin SDK가 Auth 에뮬레이터로 가요. 서명 없는 토큰이라 배포에는 안 둬요",
+            "Firestore가 9099번으로 옮겨 가요. 배포에서는 8080번을 써야 해요"
+          ],
+          "answer": 1,
+          "explain": "이 값이 있으면 서버의 Admin SDK가 Auth 에뮬레이터로 가요. 에뮬레이터는 서명 없는 토큰을 만들기 때문에 Firebase 문서는 배포 환경에 두지 말라고 적어요.",
+          "page": 7
+        },
+        {
+          "id": "m2",
+          "q": "가입하기 버튼도 로그인 버튼과 같은 `finish()`로 끝나요. 그래도 되는 까닭은 무엇인가요?",
+          "choices": [
+            "`createUserWithEmailAndPassword`는 가입만 하고 로그인은 따로 해야 해서요",
+            "가입하기는 서버 쪽에서만 돌아서요",
+            "가입에 성공하면 그 사람으로 바로 로그인된 상태가 돼서요"
+          ],
+          "answer": 2,
+          "explain": "Firebase 문서에 따르면 가입에 성공하면 바로 로그인돼요. 그래서 ID 토큰을 받아 `/api/session`에 보내는 끝 처리가 같아요.",
+          "page": 8
+        },
+        {
+          "id": "m3",
+          "q": "`/api/session`에서 세션 쿠키를 만드는 코드예요. `expiresIn`과 `maxAge` 설명으로 맞는 것은 무엇인가요?",
+          "code": "const FIVE_DAYS = 60 * 60 * 24 * 5;\n\nconst session = await adminAuth.createSessionCookie(body.idToken, {\n  expiresIn: FIVE_DAYS * 1000,\n});\n(await cookies()).set(SESSION_COOKIE, session, {\n  maxAge: FIVE_DAYS,\n  httpOnly: true,\n  secure: true,\n  sameSite: \"lax\",\n  path: \"/\",\n});",
+          "choices": [
+            "둘 다 초 단위라서 값이 같아요",
+            "`expiresIn`은 5일, `maxAge`는 5분이에요",
+            "`expiresIn`은 밀리초, `maxAge`는 초예요"
+          ],
+          "answer": 2,
+          "explain": "`expiresIn`은 밀리초, 쿠키의 `maxAge`는 초예요. `FIVE_DAYS`는 초로 적어 두고 `expiresIn`에만 `* 1000`을 해요.",
+          "page": 9
+        }
+      ]
+    },
+    {
+      "part": "하나씩 보기",
+      "questions": [
+        {
+          "id": "s1",
+          "q": "`AuthNav`의 `logout()`은 `signOut(auth)`와 `fetch(\"/api/session\", { method: \"DELETE\" })`를 둘 다 불러요. 왜 둘 다 하나요?",
+          "choices": [
+            "`signOut`이 실패할 때를 대비해 요청을 한 번 더 보내는 거예요",
+            "하나만 하면 쿠키나 웹 SDK 로그인 중 하나가 남아서요",
+            "`DELETE`는 Firebase Auth에서 계정을 지우는 요청이라서요"
+          ],
+          "answer": 1,
+          "explain": "로그인 상태가 웹 SDK(IndexedDB)와 `__session` 쿠키 두 곳에 있어요. 로그아웃은 둘 다 지워요. 누르면 `DELETE /api/session 204`가 가고 남은 쿠키가 없어요.",
+          "page": 14
+        },
+        {
+          "id": "s2",
+          "q": "`placeOrder`가 주문의 `userId`를 폼이 아니라 `getUser()`에서 꺼내는 까닭은 무엇인가요?",
+          "choices": [
+            "폼으로는 글자만 보낼 수 있어서요",
+            "`getUser()`가 폼보다 빨라서요",
+            "폼의 값은 손님이 바꿀 수 있어서요"
+          ],
+          "answer": 2,
+          "explain": "누가 주문하는지는 손님이 적는 값이 아니라 로그인에서 와야 해요. 폼에는 메뉴와 수량만 두고, `user`는 서버가 확인한 값을 써요.",
+          "page": 16
+        },
+        {
+          "id": "s3",
+          "q": "`orders` 규칙이 아래와 같을 때, 브라우저에서 웹 SDK로 주문을 새로 쓰면 어떻게 되나요?",
+          "code": "match /orders/{id} {\n  allow read: if request.auth != null\n              && request.auth.uid == resource.data.userId;\n  allow write: if false;\n}",
+          "choices": [
+            "로그인한 손님이면 누구나 허락돼요",
+            "막혀요. 주문은 서버가 Admin SDK로 넣어요",
+            "`userId`가 내 uid와 같으면 허락돼요"
+          ],
+          "answer": 1,
+          "explain": "브라우저의 쓰기는 `allow write: if false`에 막혀요. 주문 넣기는 서버, 내 주문 읽기는 브라우저예요. 규칙은 브라우저 쪽 문이에요.",
+          "page": 18
+        }
+      ]
+    },
+    {
+      "part": "Supabase 3강과 비교",
+      "questions": [
+        {
+          "id": "c1",
+          "q": "내 주문을 읽는 곳이 Supabase 3강과 Firebase 3강에서 어떻게 다른가요?",
+          "choices": [
+            "둘 다 브라우저가 웹 SDK로 읽어요",
+            "Supabase는 서버가, Firebase는 브라우저가 읽어요",
+            "Supabase는 브라우저가, Firebase는 서버가 읽어요"
+          ],
+          "answer": 1,
+          "explain": "누가 왔는지는 둘 다 서버가 쿠키로 확인해요. 다른 점은 읽는 쪽이에요. Firebase는 브라우저가 읽고 보안 규칙이 막아요.",
+          "page": 21
+        },
+        {
+          "id": "c2",
+          "q": "Firestore 규칙과 Supabase RLS 정책의 다른 점으로 맞는 것은 무엇인가요?",
+          "choices": [
+            "정책이 없으면 RLS는 빈 결과를 주고, Firestore는 쿼리를 거절해요",
+            "둘 다 허락된 줄(문서)만 골라서 나머지를 돌려줘요",
+            "Firestore 규칙은 브라우저가 아니라 서버 코드 안에서만 돌아요"
+          ],
+          "answer": 0,
+          "explain": "생각은 같아요. 로그인한 사람의 번호와 주인 칸이 같을 때만 읽기를 허락해요. 다만 Firestore는 쿼리 모양을 보고 통째로 거절해요.",
+          "page": 22
+        }
+      ]
+    },
+    {
+      "part": "오류와 함정",
+      "questions": [
+        {
+          "id": "e1",
+          "q": "`MyOrders`에서 `getDocs(collection(db, \"orders\"))`로 `where` 없이 읽었더니 `permission-denied`가 났어요. 까닭은 무엇인가요?",
+          "choices": [
+            "로그인하지 않은 상태라서요",
+            "`orders` 컬렉션이 아직 없어서요",
+            "남의 문서가 섞일 수 있는 쿼리라서요"
+          ],
+          "answer": 2,
+          "explain": "Firestore는 문서를 하나씩 걸러 주지 않아요. 쿼리 모양을 보고 허락할지 정해요. 규칙과 같은 조건인 `where(\"userId\", \"==\", user.uid)`를 넣어요.",
+          "page": 23
+        },
+        {
+          "id": "e2",
+          "q": "a로 로그인한 브라우저의 DevTools 콘솔에서 `document.cookie`를 쳤더니 `\"\"`가 나왔어요. 무슨 뜻인가요?",
+          "choices": [
+            "`httpOnly` 쿠키라 자바스크립트가 못 읽어요",
+            "로그인이 안 된 상태라서 쿠키가 아예 없어요",
+            "쿠키가 5일이 지나 끝나서 비었어요"
+          ],
+          "answer": 0,
+          "explain": "쿠키는 있는데 `httpOnly`라 빈 글자예요. 남이 심은 스크립트도 이 쿠키를 꺼내 갈 수 없어요. 그래서 화면은 웹 SDK의 `onAuthStateChanged`로 그려요.",
+          "page": 26
+        },
+        {
+          "id": "e3",
+          "q": "에뮬레이터에서 비밀번호를 틀렸더니 한국어 대신 `Firebase: Error (auth/wrong-password).`가 그대로 나왔어요. 까닭은 무엇인가요?",
+          "choices": [
+            "`run()`이 오류를 잡지 못해서요",
+            "비밀번호가 6자보다 짧아서요",
+            "`MESSAGES` 표에 그 코드가 없어서요"
+          ],
+          "answer": 2,
+          "explain": "클라우드 프로젝트(2023-09-15 이후)는 `auth/invalid-credential`을 줘요. 에뮬레이터는 예전 코드를 줘서 표에서 못 찾아요. 표에 이 코드를 더하면 한국어로 나와요.",
+          "page": 27
+        }
+      ]
+    },
+    {
+      "part": "실제 상황",
+      "questions": [
+        {
+          "id": "r1",
+          "q": "구글로 로그인을 배포한 주소에서 쓰려면 코드 말고 무엇을 준비하나요?",
+          "choices": [
+            "`GoogleAuthProvider`를 서버 쪽에서 한 번 더 만들어요",
+            "`/api/session`을 구글 로그인 전용으로 하나 더 만들어요",
+            "배포 주소를 콘솔의 승인된 도메인에 더해요"
+          ],
+          "answer": 2,
+          "explain": "코드는 `signInWithPopup` 한 줄이고 끝나면 같은 `finish()`로 세션 쿠키를 받아요. 배포한 주소는 승인된 도메인에 더해야 해요. `localhost`는 처음부터 있어요.",
+          "page": 28
+        },
+        {
+          "id": "r2",
+          "q": "`revokeRefreshTokens`로 a의 세션을 끊었더니, 같은 쿠키로 보낸 `POST /api/orders`가 `201`에서 `401`로 바뀌었어요. 무엇 덕분인가요?",
+          "choices": [
+            "`verifySessionCookie`의 `true`가 확인해서요",
+            "쿠키가 손님 브라우저에서 저절로 지워져서요",
+            "`proxy.ts`가 끊긴 세션을 먼저 알아보고 막아서요"
+          ],
+          "answer": 0,
+          "explain": "쿠키는 이미 손님 브라우저에 있어요. `true`를 주면 서버가 끊긴 세션인지 Firebase에 한 번 더 물어봐요.",
+          "page": 29
+        },
+        {
+          "id": "r3",
+          "q": "쿠키만 지워진 뒤 `/my-orders`를 열었더니 `/login`으로 갔는데, 위쪽 메뉴는 아직 로그아웃 글자예요. 왜 그런가요?",
+          "choices": [
+            "브라우저 캐시가 예전 화면을 보여 줘서요",
+            "`AuthNav`가 서버에서 그려져서요",
+            "웹 SDK 로그인은 남고 쿠키만 없어서요"
+          ],
+          "answer": 2,
+          "explain": "로그인 상태가 두 곳이라 쿠키만 사라지면 화면 메뉴와 서버 확인이 어긋나요. `/login`에서 다시 로그인하면 새 쿠키를 받아 맞춰져요.",
+          "page": 30
+        }
+      ]
+    }
+  ]
+}

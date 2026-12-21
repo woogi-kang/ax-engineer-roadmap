@@ -1,0 +1,280 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "118-firebase-firestore 덱의 터미널 화면(챕터 도구로 실제 실행한 출력)",
+ "cells": [
+  {
+   "id": "why-1",
+   "page": 3,
+   "title": "관리 화면이 바꾸는 건 내 컴퓨터의 파일이에요",
+   "part": "1 · 왜 필요한가",
+   "steps": [
+    {
+     "cmd": "git status --short -- data",
+     "out": [
+      " M data/menus.json"
+     ]
+    },
+    {
+     "cmd": "tail -8 data/menus.json",
+     "out": [
+      "  {",
+      "    \"id\": 5,",
+      "    \"name\": \"바닐라라떼\",",
+      "    \"price\": 6000,",
+      "    \"soldOut\": false,",
+      "    \"image\": \"/images/new.jpg\"",
+      "  }",
+      "]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "min1-1",
+   "page": 6,
+   "title": "firebase-admin과 server-only를 설치해요",
+   "part": "2 · 가장 작은 예제",
+   "steps": [
+    {
+     "cmd": "npm install firebase-admin server-only",
+     "out": [
+      "npm warn ERESOLVE overriding peer dependency",
+      "npm warn While resolving: eslint-plugin-import@2.32.0",
+      "… (eslint 플러그인끼리의 버전 경고가 이어져요)",
+      "added 33 packages, and audited 1057 packages in 3s",
+      "242 packages are looking for funding",
+      "7 moderate severity vulnerabilities"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "min5-2",
+   "page": 10,
+   "title": "menus.json의 메뉴 네 개를 Firestore로 옮겨요",
+   "part": "2 · 가장 작은 예제",
+   "steps": [
+    {
+     "cmd": "node --env-file=.env.local \\\n  scripts/seed-menus.mjs",
+     "out": [
+      "The `credentials` option is deprecated. Ple…",
+      "메뉴 4개를 옮겼어요"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "min6-1",
+   "page": 11,
+   "title": "에뮬레이터 화면에서 menus를 확인해요",
+   "part": "2 · 가장 작은 예제",
+   "steps": [
+    {
+     "cmd": "npx firebase emulators:start --project demo-next-cafe",
+     "out": [
+      "✔  All emulators ready! It is now safe to connect your app.",
+      "i  View Emulator UI at http://127.0.0.1:4000/"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p3race-3",
+   "page": 15,
+   "title": "관리자 둘이 같은 순간에 메뉴를 더하면",
+   "part": "3 · 하나씩 보기",
+   "steps": [
+    {
+     "cmd": "node --env-file=.env.local race.mjs",
+     "out": [
+      "[트랜잭션 없이]",
+      "  실패: 6 ALREADY_EXISTS: entity already exists: En…",
+      "  콜드브루 5번으로 더했어요",
+      "[트랜잭션으로]",
+      "  바닐라라떼 6번으로 더했어요",
+      "  콜드브루 5번으로 더했어요"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p3del-4",
+   "page": 17,
+   "title": "deleteMenu: 문서를 지우고 삭제 버튼을 달아요",
+   "part": "3 · 하나씩 보기",
+   "steps": [
+    {
+     "cmd": "node --env-file=.env.local try-delete.mjs",
+     "out": [
+      "99번 문서가 있나요? false",
+      "99번을 지웠어요. 오류가 없어요"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p3diff-1",
+   "page": 20,
+   "title": "1강에서 바뀐 파일",
+   "part": "3 · 하나씩 보기",
+   "steps": [
+    {
+     "cmd": "git diff --stat f117 f118",
+     "out": [
+      " .env.example           |   7 +",
+      " app/admin/actions.ts   |   7 +-",
+      " app/admin/page.tsx     |   4 +",
+      " data/menus.ts          |  53 ++---",
+      " firestore.rules        |   5 +",
+      " lib/firebase/admin.ts  |  17 ++",
+      " package-lock.json      | 516 ++++++++++++++++++++++++++++++++++++++++++++-----",
+      " package.json           |   2 +",
+      " scripts/seed-menus.mjs |  22 +++",
+      " 9 files changed, 556 insertions(+), 77 deletions(-)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "er2-2",
+   "page": 24,
+   "title": "클라이언트 컴포넌트에서 admin.ts를 부르면 빌드가 멈춰요",
+   "part": "5 · 오류와 함정",
+   "steps": [
+    {
+     "cmd": "npm run build",
+     "out": [
+      "> Build error occurred",
+      "Error: Turbopack build failed with 41 errors:",
+      "You're importing a module that depends on \"server-only\" into a React Client Component module.",
+      "This API is only available in Server Components but one of its parents is marked with \"use client\", so…",
+      "> 1 | import \"server-only\";",
+      "Import traces:  Client Component Browser",
+      "  ./lib/firebase/admin.ts",
+      "  ./components/KioskBoard.tsx",
+      "  ./app/kiosk/page.tsx"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "er3-3",
+   "page": 25,
+   "title": "키에 NEXT_PUBLIC_을 붙이면 브라우저 파일에 들어가요",
+   "part": "5 · 오류와 함정",
+   "steps": [
+    {
+     "cmd": "npm run build",
+     "out": [
+      "✓ Compiled successfully in 8.1s"
+     ]
+    },
+    {
+     "cmd": "grep -rl \"BEGIN PRIVATE KEY\" .next/static",
+     "out": [
+      ".next/static/chunks/3dwuu-mob52hw.js"
+     ]
+    },
+    {
+     "cmd": "grep -rho \"BEGIN PRIVATE KEY-----.\\{0,20\\}\" .next/static",
+     "out": [
+      "BEGIN PRIVATE KEY-----\\nMIIE…"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "er4-4",
+   "page": 26,
+   "title": "키의 \\n을 바꾸지 않으면 Failed to parse private key.",
+   "part": "5 · 오류와 함정",
+   "steps": [
+    {
+     "cmd": "curl -s -o /dev/null -w \"%{http_code}\\n\" http://localhost:3000/menu",
+     "out": [
+      "500   ← replace를 뺐을 때",
+      "200   ← 2강의 admin.ts"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "er5-1",
+   "page": 27,
+   "title": "credentials 경고는 그냥 둬도 돼요",
+   "part": "5 · 오류와 함정",
+   "steps": [
+    {
+     "cmd": "node --env-file=.env.local scripts/seed-menus.mjs",
+     "out": [
+      "The `credentials` option is deprecated. Please use the `auth` object constructor instead.",
+      "For more details, see https://cloud.google.com/docs/authentication/external/externally-sourced-credentials.",
+      "메뉴 4개를 옮겼어요"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "er6-1",
+   "page": 28,
+   "title": "--env-file을 빼면 Cannot read properties of undefined",
+   "part": "5 · 오류와 함정",
+   "steps": [
+    {
+     "cmd": "node scripts/seed-menus.mjs",
+     "out": [
+      "file://~/next-cafe/scripts/seed-menus.mjs:11",
+      "    privateKey: process.env.FIREBASE_PRIVATE_KEY.replace(/\\\\n/g, \"\\n\"),",
+      "                                                 ^",
+      "TypeError: Cannot read properties of undefined (reading 'replace')",
+      "    at file://~/next-cafe/scripts/seed-menus.mjs:11:50",
+      "    at ModuleJobSync.run (node:internal/modules/esm/module_job:679:46)",
+      "    at node:internal/modules/run_main:199:19",
+      "    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:105:5)",
+      "Node.js v26.14.0"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rt2-1",
+   "page": 30,
+   "title": "next build도 Firestore를 읽어요",
+   "part": "6 · 실제 상황",
+   "steps": [
+    {
+     "cmd": "npm run build",
+     "out": [
+      "  Generating static pages using 3 workers (0/20) ...",
+      "Firestore에서 메뉴를 읽어요",
+      "Firestore에서 메뉴를 읽어요",
+      "…",
+      "Route (app)                 Revalidate  Expire",
+      "├ ○ /admin                          1h      1d",
+      "├ ○ /api/menus                      1h      1d"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rt2-2",
+   "page": 30,
+   "title": "next build도 Firestore를 읽어요",
+   "part": "6 · 실제 상황",
+   "steps": [
+    {
+     "cmd": "npm run build",
+     "out": [
+      "  Collecting page data using 3 workers ...",
+      "Error: Failed to collect configuration for /api/menus",
+      "[cause]: Error: Service account object must contain a string \"project_id\"…",
+      "…",
+      "> Build error occurred",
+      "Error: Failed to collect page data for /api/menus"
+     ]
+    }
+   ]
+  }
+ ]
+}

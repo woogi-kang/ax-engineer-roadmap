@@ -1,0 +1,360 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "127-history-search 덱의 터미널 화면(챕터 도구로 실제 실행한 출력)",
+ "cells": [
+  {
+   "id": "cover-1",
+   "page": 1,
+   "title": "변경 이력 추적하기 (log, blame)",
+   "part": "들어가기",
+   "steps": [
+    {
+     "cmd": "git blame -L 2,2 menu.json",
+     "out": [
+      "dbe17f0e (park 2026-12-08 10:00:00 +0900 2)     \"americano\": 4300,"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "why-1",
+   "page": 2,
+   "title": "아메리카노가 언제부터 4300원이었죠?",
+   "part": "들어가기",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "menu.json"
+     ]
+    },
+    {
+     "cmd": "cat menu.json",
+     "out": [
+      "{",
+      "    \"americano\": 4300,",
+      "    \"vanilla_latte\": 5500,",
+      "    \"latte\": 5000",
+      "}"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "why-2",
+   "page": 2,
+   "title": "아메리카노가 언제부터 4300원이었죠?",
+   "part": "들어가기",
+   "steps": [
+    {
+     "cmd": "git log --oneline",
+     "out": [
+      "1c2b140 docs: README 문장 다듬기",
+      "8fbc9d7 Merge pull request #15 from kim/feature/park-sale",
+      "dbe17f0 feat: 겨울 할인 아메리카노 4300원",
+      "79e8147 style: menu.json 들여쓰기 4칸으로",
+      "d2379c9 docs: README에 영업시간 추가",
+      "0269725 Merge pull request #12 from kim/feature/lee-price",
+      "1f8d735 fix: 아메리카노 4500원으로",
+      "a38ac62 feat: 바닐라라떼 추가",
+      "de956f1 feat: 메뉴판 첫 버전",
+      "6b14726 docs: 첫 README"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "file-log-2",
+   "page": 4,
+   "title": "파일 이름을 붙이면 그 파일을 바꾼 커밋만 나와요",
+   "part": "1. 파일의 기록",
+   "steps": [
+    {
+     "cmd": "git log --oneline -- menu.json",
+     "out": [
+      "dbe17f0 feat: 겨울 할인 아메리카노 4300원",
+      "79e8147 style: menu.json 들여쓰기 4칸으로",
+      "1f8d735 fix: 아메리카노 4500원으로",
+      "a38ac62 feat: 바닐라라떼 추가",
+      "de956f1 feat: 메뉴판 첫 버전"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "file-patch-1",
+   "page": 5,
+   "title": "-p를 붙이면 바뀐 줄까지 같이 나와요",
+   "part": "1. 파일의 기록",
+   "steps": [
+    {
+     "cmd": "git log -p -- menu.json",
+     "out": [
+      "commit dbe17f0e875a484f022612c7d23248a43c9b3108",
+      "Author: park <park@example.com>",
+      "Date:   Tue Dec 8 10:00:00 2026 +0900",
+      "",
+      "    feat: 겨울 할인 아메리카노 4300원",
+      "",
+      "    12월 31일까지만 할인해요. 1월 1일에 4500원으로 돌려요.",
+      "",
+      "@@ -1,5 +1,5 @@",
+      " {",
+      "-    \"americano\": 4500,",
+      "+    \"americano\": 4300,",
+      "…",
+      ":"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "pickaxe-1",
+   "page": 6,
+   "title": "-S는 그 글자가 생기거나 사라진 커밋을 찾아요",
+   "part": "1. 파일의 기록",
+   "steps": [
+    {
+     "cmd": "git log -S \"4500\" --oneline",
+     "out": [
+      "dbe17f0 feat: 겨울 할인 아메리카노 4300원",
+      "1f8d735 fix: 아메리카노 4500원으로"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "blame-1",
+   "page": 7,
+   "title": "git blame은 줄마다 마지막으로 바꾼 커밋을 보여 줘요",
+   "part": "2. 한 줄의 마지막 손",
+   "steps": [
+    {
+     "cmd": "git blame menu.json",
+     "out": [
+      "de956f12 (kim  2026-12-01 10:00:00 +0900 1) {",
+      "dbe17f0e (park 2026-12-08 10:00:00 +0900 2)     \"americano\": 4300,",
+      "79e81471 (park 2026-12-05 18:00:00 +0900 3)     \"vanilla_latte\": 5500,",
+      "79e81471 (park 2026-12-05 18:00:00 +0900 4)     \"latte\": 5000",
+      "de956f12 (kim  2026-12-01 10:00:00 +0900 5) }"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "blame-L-1",
+   "page": 8,
+   "title": "-L 2,2로 보고 싶은 줄만 잘라 봐요",
+   "part": "2. 한 줄의 마지막 손",
+   "steps": [
+    {
+     "cmd": "git blame -L 2,2 menu.json",
+     "out": [
+      "dbe17f0e (park 2026-12-08 10:00:00 +0900 2)     \"americano\": 4300,"
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "git blame -L 2,3 menu.json",
+     "out": [
+      "dbe17f0e (park 2026-12-08 10:00:00 +0900 2)     \"americano\": 4300,",
+      "79e81471 (park 2026-12-05 18:00:00 +0900 3)     \"vanilla_latte\": 5500,"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "blame-w-2",
+   "page": 9,
+   "title": "들여쓰기만 바꾼 커밋이 줄을 가져가면 -w로 건너뛰어요",
+   "part": "2. 한 줄의 마지막 손",
+   "steps": [
+    {
+     "cmd": "git blame -w menu.json",
+     "out": [
+      "de956f12 (kim  2026-12-01 10:00:00 +0900 1) {",
+      "dbe17f0e (park 2026-12-08 10:00:00 +0900 2)     \"americano\": 4300,",
+      "a38ac62c (park 2026-12-02 11:00:00 +0900 3)     \"vanilla_latte\": 5500,",
+      "de956f12 (kim  2026-12-01 10:00:00 +0900 4)     \"latte\": 5000",
+      "de956f12 (kim  2026-12-01 10:00:00 +0900 5) }"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "show-1",
+   "page": 10,
+   "title": "git show로 커밋을 열면 '왜'가 적혀 있어요",
+   "part": "3. 커밋에서 PR까지",
+   "steps": [
+    {
+     "cmd": "git show dbe17f0",
+     "out": [
+      "commit dbe17f0e875a484f022612c7d23248a43c9b3108",
+      "Author: park <park@example.com>",
+      "Date:   Tue Dec 8 10:00:00 2026 +0900",
+      "",
+      "    feat: 겨울 할인 아메리카노 4300원",
+      "",
+      "    12월 31일까지만 할인해요. 1월 1일에 4500원으로 돌려요.",
+      "",
+      "@@ -1,5 +1,5 @@",
+      " {",
+      "-    \"americano\": 4500,",
+      "+    \"americano\": 4300,",
+      "     \"vanilla_latte\": 5500,",
+      "     \"latte\": 5000",
+      " }"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "to-pr-1",
+   "page": 11,
+   "title": "커밋 바로 위 Merge 줄에 PR 번호가 있어요",
+   "part": "3. 커밋에서 PR까지",
+   "steps": [
+    {
+     "cmd": "git log --oneline -6",
+     "out": [
+      "1c2b140 docs: README 문장 다듬기",
+      "8fbc9d7 Merge pull request #15 from kim/feature/park-sale",
+      "dbe17f0 feat: 겨울 할인 아메리카노 4300원",
+      "79e8147 style: menu.json 들여쓰기 4칸으로",
+      "d2379c9 docs: README에 영업시간 추가",
+      "0269725 Merge pull request #12 from kim/feature/lee-price"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "typo-1",
+   "page": 13,
+   "title": "파일 이름이 틀리면 --가 있을 때와 없을 때가 달라요",
+   "part": "4. 함정과 실제 상황",
+   "steps": [
+    {
+     "cmd": "git log --oneline menu.jsn",
+     "out": [
+      "fatal: ambiguous argument 'menu.jsn': unknown revision or path not in the working tree.",
+      "Use '--' to separate paths from revisions, like this:",
+      "'git <command> [<revision>...] -- [<file>...]'"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "typo-2",
+   "page": 13,
+   "title": "파일 이름이 틀리면 --가 있을 때와 없을 때가 달라요",
+   "part": "4. 함정과 실제 상황",
+   "steps": [
+    {
+     "cmd": "git log --oneline -- menu.jsn",
+     "out": [],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "case1-1",
+   "page": 14,
+   "title": "상황 1 · \"아메리카노 4500원 아니었어요?\"",
+   "part": "4. 함정과 실제 상황",
+   "steps": [
+    {
+     "cmd": "git blame -L 2,2 menu.json",
+     "out": [
+      "dbe17f0e (park 2026-12-08 10:00:00 +0900 2)     \"americano\": 4300,"
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "git show --stat dbe17f0",
+     "out": [
+      "commit dbe17f0e875a484f022612c7d23248a43c9b3108",
+      "Author: park <park@example.com>",
+      "Date:   Tue Dec 8 10:00:00 2026 +0900",
+      "",
+      "    feat: 겨울 할인 아메리카노 4300원",
+      "",
+      "    12월 31일까지만 할인해요. 1월 1일에 4500원으로 돌려요.",
+      "",
+      " menu.json | 2 +-",
+      " 1 file changed, 1 insertion(+), 1 deletion(-)"
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "git log --oneline -3",
+     "out": [
+      "1c2b140 docs: README 문장 다듬기",
+      "8fbc9d7 Merge pull request #15 from kim/feature/park-sale",
+      "dbe17f0 feat: 겨울 할인 아메리카노 4300원"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "case2-1",
+   "page": 15,
+   "title": "상황 2 · README에서 영업시간 줄이 사라졌어요",
+   "part": "4. 함정과 실제 상황",
+   "steps": [
+    {
+     "cmd": "git blame README.md",
+     "out": [
+      "^6b14726 (kim 2026-12-01 09:00:00 +0900 1) # 우리 카페 메뉴판",
+      "d2379c9d (kim 2026-12-04 09:30:00 +0900 2)",
+      "1c2b140d (lee 2026-12-10 15:00:00 +0900 3) 메뉴와 가격은 menu.json에 있어요."
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "case2-2",
+   "page": 15,
+   "title": "상황 2 · README에서 영업시간 줄이 사라졌어요",
+   "part": "4. 함정과 실제 상황",
+   "steps": [
+    {
+     "cmd": "git log -S 영업시간 --oneline -- README.md",
+     "out": [
+      "1c2b140 docs: README 문장 다듬기",
+      "d2379c9 docs: README에 영업시간 추가"
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "git show 1c2b140",
+     "out": [
+      "commit 1c2b140d44f0877151a48880642df9c611fbecb0",
+      "Author: lee <lee@example.com>",
+      "",
+      "    docs: README 문장 다듬기",
+      "",
+      "-영업시간: 매일 8시~21시",
+      "+메뉴와 가격은 menu.json에 있어요."
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  }
+ ]
+}
