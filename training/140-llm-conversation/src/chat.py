@@ -1,6 +1,6 @@
 import ollama
 
-MODEL = "qwen3:4b"
+MODEL = "qwen3:4b-instruct-2507-q4_K_M"
 SYSTEM = "당신은 '우리 카페'의 주문 도우미예요. 메뉴는 아메리카노 4,000원, 라떼 4,500원, 레몬 에이드 5,000원뿐이에요. 해요체로 두 문장 안에 답해요."
 KEEP = 6  # 시스템 규칙 말고 최근 몇 개의 말만 남길지
 
@@ -15,7 +15,6 @@ def talk(history: list[dict], text: str) -> str:
     response = ollama.chat(
         model=MODEL,
         messages=trim(history),
-        think=False,
         options={"temperature": 0, "seed": 7},
     )
     answer = response.message.content

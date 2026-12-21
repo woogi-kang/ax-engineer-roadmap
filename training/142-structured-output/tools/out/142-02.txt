@@ -1,0 +1,48 @@
+{
+  "$defs": {
+    "Item": {
+      "properties": {
+        "menu": {
+          "enum": [
+            "아메리카노",
+            "라떼",
+            "레몬 에이드"
+          ],
+          "title": "Menu",
+          "type": "string"
+        },
+        "qty": {
+          "maximum": 20,
+          "minimum": 1,
+          "title": "Qty",
+          "type": "integer"
+        },
+        "option": {
+          "default": "",
+          "title": "Option",
+          "type": "string"
+        }
+      },
+      "required": [
+        "menu",
+        "qty"
+      ],
+      "title": "Item",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "items": {
+      "items": {
+        "$ref": "#/$defs/Item"
+      },
+      "title": "Items",
+      "type": "array"
+    }
+  },
+  "required": [
+    "items"
+  ],
+  "title": "Order",
+  "type": "object"
+}

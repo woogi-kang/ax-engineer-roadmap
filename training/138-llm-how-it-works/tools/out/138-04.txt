@@ -1,0 +1,11 @@
+라떼 한 잔은 대체로 3,000~5,000원 사이입니다.
+
+  total duration:       2.770883098s
+load duration:        636.672µs
+prompt eval count:    26 token(s)
+prompt eval cached:   3 token(s)
+prompt eval duration: 266.613999ms
+prompt eval rate:     86.27 tokens/s
+eval count:           26 token(s)
+eval duration:        2.493305s
+eval rate:            10.43 tokens/s

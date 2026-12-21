@@ -1,0 +1,11 @@
+A cup of latte typically costs between $2 and $5, depending on the location and establishment.
+
+  total duration:       2.437250096s
+load duration:        657.48µs
+prompt eval count:    22 token(s)
+prompt eval cached:   3 token(s)
+prompt eval duration: 262.579999ms
+prompt eval rate:     72.36 tokens/s
+eval count:           22 token(s)
+eval duration:        2.168079s
+eval rate:            10.15 tokens/s

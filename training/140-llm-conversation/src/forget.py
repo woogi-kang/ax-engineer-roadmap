@@ -1,6 +1,6 @@
 import ollama
 
-MODEL = "qwen3:4b"
+MODEL = "qwen3:4b-instruct-2507-q4_K_M"
 
 
 def once(text: str) -> str:
@@ -8,7 +8,6 @@ def once(text: str) -> str:
     response = ollama.chat(
         model=MODEL,
         messages=[{"role": "user", "content": text}],
-        think=False,
         options={"temperature": 0, "seed": 7},
     )
     return response.message.content

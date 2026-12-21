@@ -1,6 +1,6 @@
 import ollama
 
-MODEL = "qwen3:4b"
+MODEL = "qwen3:4b-instruct-2507-q4_K_M"
 
 
 def ask(question: str, temperature: float = 0.7) -> str:
@@ -9,7 +9,6 @@ def ask(question: str, temperature: float = 0.7) -> str:
         response = ollama.chat(
             model=MODEL,
             messages=[{"role": "user", "content": question}],
-            think=False,
             options={"temperature": temperature},
         )
     except ConnectionError:

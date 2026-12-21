@@ -1,0 +1,3 @@
+ERROR:  type "vector" does not exist
+LINE 1: CREATE TABLE t (v vector(3));
+                          ^

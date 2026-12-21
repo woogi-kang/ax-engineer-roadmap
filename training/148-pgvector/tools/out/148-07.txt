@@ -1,0 +1,11 @@
+== <=> 로 찾을 때 ==
+Limit  (cost=76.14..76.84 rows=3 width=16)
+  ->  Index Scan using chunks_embedding_idx on chunks  (cost=76.14..80.36 rows=18 width=16)
+        Order By: (embedding <=> '[0.018384608,-0.047998883,-0.013797809,-0.09042233,0.03884964,-0.0 …
+
+== <-> 로 찾을 때 ==
+Limit  (cost=1.46..1.47 rows=3 width=16)
+  ->  Sort  (cost=1.46..1.50 rows=18 width=16)
+        Sort Key: ((embedding <-> '[0.018384608,-0.047998883,-0.013797809,-0.09042233,0.03884964,-0. …
+        ->  Seq Scan on chunks  (cost=0.00..1.22 rows=18 width=16)
+              Disabled: true

@@ -3,7 +3,7 @@ from typing import Literal
 import ollama
 from pydantic import BaseModel, Field, ValidationError
 
-MODEL = "qwen3:4b"
+MODEL = "qwen3:4b-instruct-2507-q4_K_M"
 PRICES = {"아메리카노": 4000, "라떼": 4500, "레몬 에이드": 5000}
 
 
@@ -27,7 +27,6 @@ def read_order(text: str, tries: int = 2) -> Order | None:
         response = ollama.chat(
             model=MODEL,
             messages=messages,
-            think=False,
             format=Order.model_json_schema(),
             options={"temperature": 0, "seed": 7},
         )

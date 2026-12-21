@@ -8,7 +8,7 @@
 
 <!-- /curriculum:top -->
 
-> 이 강의의 모델 응답 칸은 아직 비어 있어요. `⟦응답 대기: …⟧`로 표시한 칸은 강사 Mac의 Ollama로 실제 응답을 받아 채워요.
+> 모델 응답 칸은 Ollama 0.40.25와 Qwen3 4B Instruct 2507(Q4_K_M)로 실제로 받은 결과예요. 같은 모델이라도 버전과 컴퓨터에 따라 답 글자는 조금씩 달라요.
 
 ## 학습 목표
 
@@ -130,6 +130,7 @@ python3 ../tools/fill_llm_responses.py 143-prompt-eval-injection
 
 - 20개로는 "몇 개 더 맞혔다"까지만 말할 수 있어요. 평가셋 크기와 판정자 일치도는 /ax/ 과정의 평가 설계 심화 강의로 연결해요.
 - 143-04는 `Verdict` 검사가 실패한 경우의 실제 메시지예요. 실행에서 실패가 없으면 gen_responses.py가 일부러 틀린 값을 검사해 만들어요.
+- 응답은 2026-12-21 클라우드 작업 컴퓨터의 Ollama 0.40.25 컨테이너에서 받았어요. 모델 파일은 Ollama 라이브러리 대신 Docker Hub `ai/qwen3:4b-instruct-2507-q4_K_M`(같은 Qwen3 4B Instruct 2507 Q4_K_M GGUF)이에요. Mac에서 라이브러리 모델로 다시 돌리면 답 글자가 조금 다를 수 있어요.
 
 </details>
 

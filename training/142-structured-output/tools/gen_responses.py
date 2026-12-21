@@ -6,9 +6,13 @@ src/의 예제를 임시 폴더로 복사해 바꿔 가며 실행하고, 결과�
 """
 
 import shutil
+import os
 import subprocess
 import tempfile
 from pathlib import Path
+
+# uv 경고 줄이 결과에 섞이지 않게 이 두 변수를 빼고 실행해요.
+CLEAN_ENV = {k: v for k, v in os.environ.items() if k not in ("UV_NATIVE_TLS", "VIRTUAL_ENV")}
 
 HERE = Path(__file__).resolve().parent
 SRC = HERE.parent / "src"
@@ -23,8 +27,8 @@ def save(case_id: str, text: str) -> None:
 
 
 def run(work: Path, name: str) -> str:
-    done = subprocess.run(WITH + [name], capture_output=True, text=True, cwd=work)
-    return (done.stdout + done.stderr).strip()
+    done = subprocess.run(WITH + [name], capture_output=True, text=True, cwd=work, env=CLEAN_ENV)
+    return (done.stdout + done.stderr).strip().replace(str(work), "~")
 
 
 work = Path(tempfile.mkdtemp())

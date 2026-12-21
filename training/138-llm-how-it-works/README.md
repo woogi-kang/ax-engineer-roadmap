@@ -8,7 +8,7 @@
 
 <!-- /curriculum:top -->
 
-> 이 강의의 모델 응답 칸은 아직 비어 있어요. `⟦응답 대기: …⟧`로 표시한 칸은 강사 Mac의 Ollama로 실제 응답을 받아 채워요.
+> 모델 응답 칸은 Ollama 0.40.25와 Qwen3 4B Instruct 2507(Q4_K_M)로 실제로 받은 결과예요. 같은 모델이라도 버전과 컴퓨터에 따라 답 글자는 조금씩 달라요. 설치 출력과 모델 이름이 틀렸을 때의 오류 두 칸(`⟦응답 대기: …⟧`)은 강사 Mac에서 채워요.
 
 ## 학습 목표
 
@@ -39,11 +39,11 @@ brew services start ollama
 winget install --id Ollama.Ollama -e
 ```
 
-설치가 끝나면 모델을 받아요. 이 과목은 `qwen3:4b`(약 2.5GB)를 써요. 메모리 8GB 노트북에서도 돌아가는 크기예요.
+설치가 끝나면 모델을 받아요. 이 과목은 `qwen3:4b-instruct-2507-q4_K_M`(약 2.5GB)를 써요. 메모리 8GB 노트북에서도 돌아가는 크기예요.
 
 ```bash
 ollama --version
-ollama pull qwen3:4b
+ollama pull qwen3:4b-instruct-2507-q4_K_M
 ```
 
 ```
@@ -60,7 +60,7 @@ ollama pull qwen3:4b
 | 1 · 내 컴퓨터에서 묻기 | 6~9 | Ollama 설치, `pull`, `run`, `list`와 `ps` |
 | 2 · 토큰 | 10~13 | 글이 잘리는 단위, `--verbose`의 토큰 수, 한글과 영어 비교 |
 | 3 · 다음 토큰 고르기 | 14~18 | 확률표에서 하나 고르기, `temperature` 0과 1, 같은 답이 나오게 하는 `seed` |
-| 4 · 컨텍스트 창과 환각 | 19~23 | 한 번에 보는 양의 한계, 학습에 없는 사실, 지어낸 답 |
+| 4 · 컨텍스트 창과 환각 | 19~23 | 한 번에 보는 양의 한계, 학습에 없는 사실, 지어낸 영업시간, "모르면 모른다고" 한 줄 |
 | 5 · 비교와 오류 | 24~28 | 검색 엔진·파이썬 함수와 비교, 서버 꺼짐, 없는 모델 이름 |
 | 6 · 실제 상황 | 29~31 | 메뉴 소개 문구 세 벌 받기, 정답이 있는 질문은 `temperature` 0 |
 | 정리 | 32 | 한 장 요약 |
@@ -80,6 +80,8 @@ ollama pull qwen3:4b
 "보통 4,500원 정도예요." (끝 토큰이 나올 때까지 반복)
 ```
 
+그림의 낱말 조각과 확률은 흐름을 보여 주려고 지은 예시예요. 실제 모델이 고른 후보와 확률은 실습 3번에서 봐요.
+
 - **토큰**은 모델이 글을 읽고 쓰는 단위예요. 단어 하나가 토큰 하나는 아니고, 한글은 영어보다 토큰이 많이 나오는 편이에요.
 - 모델은 답 전체를 한 번에 만들지 않아요. **다음 토큰 하나**를 고르고, 그 토큰을 붙인 글로 다시 다음 토큰을 골라요.
 - **temperature**는 확률표에서 고를 때 얼마나 모험할지예요. 0에 가까우면 가장 높은 것만, 1에 가까우면 낮은 것도 자주 골라요.
@@ -91,17 +93,18 @@ ollama pull qwen3:4b
 ### 1. 처음 물어보기
 
 ```bash
-ollama run qwen3:4b "아메리카노와 라떼의 차이를 두 문장으로 알려 주세요."
+ollama run qwen3:4b-instruct-2507-q4_K_M "아메리카노와 라떼의 차이를 두 문장으로 알려 주세요."
 ```
 
 ```
-⟦응답 대기: 138-02⟧
+아메리카노는 커피 본연의 풍미를 강조한 단순한 블랙 커피로, 우유를 거의 넣지 않습니다.
+라떼는 아메리카노에 우유를 넣어 부드러운 풍미를 제공하며, 우유의 비율이 높아서 입맛을 살짝 부드럽게 만듭니다.
 ```
 
-같은 명령을 한 번 더 쳐 보세요. 문장이 조금 달라져요. 왜 그런지는 3번에서 봐요.
+같은 명령을 한 번 더 쳐 보세요. 문장이 조금 달라져요. 왜 그런지는 3번과 4번에서 봐요.
 
 ```
-⟦응답 대기: 138-03⟧
+아메리카노는 커피 본연의 풍미를 살린 단순한 커피 음료로, 우유를 거의 넣지 않습니다. 라떼는 아메리카노에 우유를 넣어 부드러운 텍스처를 갖추고, 우유의 풍미와 커피의 냄새를 조화롭게 만듭니다.
 ```
 
 ### 2. 토큰 수 보기
@@ -109,58 +112,137 @@ ollama run qwen3:4b "아메리카노와 라떼의 차이를 두 문장으로 알
 `--verbose`를 붙이면 답 아래에 몇 토큰을 읽고 몇 토큰을 썼는지 나와요.
 
 ```bash
-ollama run qwen3:4b --verbose "라떼 한 잔 얼마예요?"
+ollama run qwen3:4b-instruct-2507-q4_K_M --verbose "라떼 한 잔 얼마예요? 한 문장으로 답해 주세요."
 ```
 
 ```
-⟦응답 대기: 138-04⟧
+라떼 한 잔은 대체로 3,000~5,000원 사이입니다.
+
+  total duration:       2.770883098s
+load duration:        636.672µs
+prompt eval count:    26 token(s)
+prompt eval cached:   3 token(s)
+prompt eval duration: 266.613999ms
+prompt eval rate:     86.27 tokens/s
+eval count:           26 token(s)
+eval duration:        2.493305s
+eval rate:            10.43 tokens/s
 ```
 
 `prompt eval count`가 읽은 토큰 수, `eval count`가 쓴 토큰 수예요. 같은 뜻의 영어 질문과 비교해 보세요.
 
 ```bash
-ollama run qwen3:4b --verbose "How much is a cup of latte?"
+ollama run qwen3:4b-instruct-2507-q4_K_M --verbose "How much is a cup of latte? Answer in one sentence."
 ```
 
 ```
-⟦응답 대기: 138-05⟧
+A cup of latte typically costs between $2 and $5, depending on the location and establishment.
+
+  total duration:       2.437250096s
+load duration:        657.48µs
+prompt eval count:    22 token(s)
+prompt eval cached:   3 token(s)
+prompt eval duration: 262.579999ms
+prompt eval rate:     72.36 tokens/s
+eval count:           22 token(s)
+eval duration:        2.168079s
+eval rate:            10.15 tokens/s
 ```
 
-### 3. temperature 바꿔 보기
+### 3. 다음 토큰 후보 보기
+
+`"logprobs": true`와 `"top_logprobs": 5`를 붙이면, 모델이 답의 토큰마다 어떤 후보를 놓고 골랐는지 함께 돌려줘요. 받은 JSON을 `answer.json`에 저장하고, [src/top_tokens.py](./src/top_tokens.py)로 첫 토큰의 후보 다섯 개와 확률만 뽑아 찍어요. `logprob`은 확률에 로그를 씌운 값이라 `math.exp()`로 되돌려요.
+
+```bash
+curl -s http://localhost:11434/api/chat -d '{
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "messages": [{"role": "user", "content": "카페에서 제일 많이 팔리는 음료 이름 하나만 답하세요."}],
+  "stream": false,
+  "logprobs": true,
+  "top_logprobs": 5,
+  "options": {"temperature": 0}
+}' > answer.json
+uv run src/top_tokens.py
+```
+
+```
+고른 토큰: '아'
+     '아'  28.8%
+     '라'  28.7%
+     '카'  21.5%
+      ''  8.2%
+     '코'  4.6%
+```
+
+첫 토큰 후보가 '아'(아메리카노), '라'(라떼), '카'(카페라떼)처럼 낱말의 첫 조각이에요. 모델은 "아메리카노"를 한 번에 고르지 않고 조각을 하나씩 골라 이어요. `''`로 보이는 후보는 한글 한 글자를 더 잘게 쪼갠 조각이라 혼자서는 글자로 보이지 않아요.
+
+### 4. temperature 바꿔 보기
 
 `ollama run`에는 temperature를 바꾸는 옵션이 없어서, Ollama 서버에 직접 요청을 보내요. Docker와 데이터베이스 3강에서 쓴 `curl`이에요. 끝의 `python3 -m json.tool --no-ensure-ascii`는 한 줄로 온 JSON을 줄을 나눠 보기 좋게 찍고, 한글을 `\uC6B0`처럼 바꾸지 않고 그대로 보여 줘요.
 
 ```bash
 curl -s http://localhost:11434/api/chat -d '{
-  "model": "qwen3:4b",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
   "messages": [{"role": "user", "content": "우리 카페 새 메뉴 이름을 하나만 지어 주세요. 이름만 답하세요."}],
-  "think": false,
   "stream": false,
   "options": {"temperature": 0, "seed": 7}
 }' | python3 -m json.tool --no-ensure-ascii
 ```
 
 ```
-⟦응답 대기: 138-06⟧
+{
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "created_at": "2026-12-21T00:34:34.647514196Z",
+    "message": {
+        "role": "assistant",
+        "content": "바닐리아"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 555357599,
+    "load_duration": 6027394,
+    "prompt_eval_count": 30,
+    "prompt_eval_cached_count": 29,
+    "prompt_eval_duration": 113226000,
+    "eval_count": 5,
+    "eval_duration": 415764000
+}
 ```
 
 `temperature`를 0으로 두고 세 번 보내면 같은 이름이 나와요. 1.2로 바꿔 세 번 보내면 매번 달라져요.
 
 ```
-⟦응답 대기: 138-07⟧
+temperature 0 · 1번째: 바닐리아
+temperature 0 · 2번째: 바닐리아
+temperature 0 · 3번째: 바닐리아
+temperature 1.2 · 1번째: 자몽시원
+temperature 1.2 · 2번째: 바나나 브라운지
+temperature 1.2 · 3번째: 라벤더 민트
 ```
 
-### 4. 지어낸 답 보기
+### 5. 지어낸 답 보기
 
-모델은 우리 카페를 모르는데도 그럴듯하게 답해요.
+모델은 우리 카페를 모르는데도 영업시간을 그럴듯하게 답해요. 매뉴얼에 적힌 진짜 영업시간은 평일 오전 8시부터 오후 9시까지예요(RAG 과목에서 써요).
 
 ```bash
-ollama run qwen3:4b "합정동 '우리 카페'의 시그니처 메뉴와 가격을 알려 주세요."
+ollama run qwen3:4b-instruct-2507-q4_K_M "합정동 우리 카페 영업시간이 몇 시부터 몇 시까지예요? 한 문장으로 답해 주세요."
 ```
 
 ```
-⟦응답 대기: 138-08⟧
+합정동 우리 카페의 영업시간은 평일 11:00~21:00입니다.
 ```
+
+"모르면 지어내지 말고 모른다고 답해 주세요"를 붙이면 달라져요.
+
+```bash
+ollama run qwen3:4b-instruct-2507-q4_K_M "합정동 우리 카페 영업시간이 몇 시부터 몇 시까지예요? 모르면 지어내지 말고 모른다고 답해 주세요."
+```
+
+```
+모릅니다.
+```
+
+한 줄 덧붙여서 모른다고 답하게 할 수는 있어요. 하지만 그렇다고 맞는 답을 알게 되지는 않아요. 맞는 답을 하게 하려면 매뉴얼을 찾아서 프롬프트에 넣어 줘야 해요. 그게 RAG 과목이에요.
 
 ## 명령어 요약
 
@@ -177,7 +259,7 @@ ollama run qwen3:4b "합정동 '우리 카페'의 시그니처 메뉴와 가격�
 
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |
-| ⟦응답 대기: 138-09⟧ | Ollama 서버가 꺼져 있어요 | macOS는 `brew services start ollama`, Windows는 시작 메뉴에서 Ollama를 켜요 |
+| `Error: could not connect to ollama server, run 'ollama serve' to start it` | Ollama 서버가 꺼져 있어요 | macOS는 `brew services start ollama`, Windows는 시작 메뉴에서 Ollama를 켜요 |
 | ⟦응답 대기: 138-10⟧ | 받지 않은 모델 이름이에요 | `ollama list`로 이름을 확인하고 `ollama pull`로 받아요 |
 | 답이 아주 느려요 | 메모리가 모자라 디스크를 같이 써요 | 다른 프로그램을 닫거나 더 작은 모델(`qwen3:1.7b`)을 받아요 |
 
@@ -186,7 +268,7 @@ ollama run qwen3:4b "합정동 '우리 카페'의 시그니처 메뉴와 가격�
 <details>
 <summary>응답 채우기와 파일 구조</summary>
 
-응답 칸은 강사 Mac에서 채워요. Ollama를 켜고 `qwen3:4b`를 받은 뒤 이 폴더에서 실행해요.
+응답 칸은 강사 Mac에서 채워요. Ollama를 켜고 `qwen3:4b-instruct-2507-q4_K_M`를 받은 뒤 이 폴더에서 실행해요.
 
 ```bash
 uv run --with ollama tools/gen_responses.py
@@ -196,7 +278,8 @@ python3 ../tools/fill_llm_responses.py 138-llm-how-it-works
 `gen_responses.py`가 `tools/out/138-NN.txt`를 만들고, `fill_llm_responses.py`가 README의 `⟦응답 대기: 138-NN⟧` 줄을 그 내용으로 바꿔요. 슬라이드는 응답이 채워진 뒤 만들어요.
 
 - Mac에서 확인할 것: `brew install ollama`와 `brew services start ollama` 출력, 서버가 꺼졌을 때와 없는 모델일 때의 실제 오류 문구, `--verbose` 출력 줄 이름.
-- 버전: Ollama 0.40.25(2026-12-20 Docker Hub 이미지 기준), 모델은 Mac에서 받은 `qwen3:4b`의 digest를 여기에 적어요.
+- 버전: Ollama 0.40.25(2026-12-20 Docker Hub 이미지 기준).
+- 응답은 2026-12-21 클라우드 작업 컴퓨터의 Ollama 0.40.25 컨테이너에서 받았어요. 모델 파일은 Ollama 라이브러리 대신 Docker Hub `ai/qwen3:4b-instruct-2507-q4_K_M`(같은 Qwen3 4B Instruct 2507 Q4_K_M GGUF)이에요. Mac에서 라이브러리 모델로 다시 돌리면 답 글자가 조금 다를 수 있어요. 남은 두 칸(138-01, 138-10)은 Mac에서 `gen_responses.py`를 돌려 채워요.
 
 </details>
 

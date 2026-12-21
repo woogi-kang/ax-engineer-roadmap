@@ -22,7 +22,11 @@ def save(case_id: str, text: str) -> None:
 
 done = subprocess.run([sys.executable, "reviews.py"], capture_output=True, text=True, cwd=SRC)
 full = (done.stdout + done.stderr).strip()
-save("141-01", full)
+
+# 0번 답은 리뷰마다 아주 길어서 README에는 첫 리뷰 하나만 싣고, 1번과 2번은 그대로 실어요.
+v0, rest = full.split("===== 프롬프트 1번 =====")
+first_v0 = v0.split("\n\n리뷰: ")[0]
+save("141-01", first_v0 + "\n\n(나머지 리뷰 4개에도 이렇게 긴 답이 이어져요)\n\n===== 프롬프트 1번 =====" + rest)
 
 # 같은 실행 결과에서 리뷰마다 '분류:' 줄을 뽑아 비교표를 만들어요.
 sys.path.insert(0, str(SRC))

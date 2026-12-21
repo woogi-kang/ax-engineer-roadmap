@@ -8,7 +8,7 @@
 
 <!-- /curriculum:top -->
 
-> 이 강의의 모델 응답 칸은 아직 비어 있어요. `⟦응답 대기: …⟧`로 표시한 칸은 강사 Mac의 Ollama로 실제 응답을 받아 채워요.
+> 모델 응답 칸은 Ollama 0.40.25와 Qwen3 4B Instruct 2507(Q4_K_M)로 실제로 받은 결과예요. 같은 모델이라도 버전과 컴퓨터에 따라 답 글자는 조금씩 달라요.
 
 ## 학습 목표
 
@@ -26,7 +26,7 @@
 | 딕셔너리, 딕셔너리 리스트 | 파이썬 프로그래밍 4강 |
 | 함수와 기본값 | 파이썬 프로그래밍 8~9강 |
 | `try`/`except`, 타입 힌트 | 파이썬 백엔드 1강 |
-| Ollama 설치, `qwen3:4b` 받기, 토큰과 `temperature` | 1강 |
+| Ollama 설치, `qwen3:4b-instruct-2507-q4_K_M` 받기, 토큰과 `temperature` | 1강 |
 
 ## 구성
 
@@ -37,7 +37,7 @@
 | 들어가기 | 3~5 | 터미널에서 메뉴 30개 소개를 하나씩 묻다 지치는 장면, 큰 그림, 다섯 줄짜리 첫 예제 |
 | 1 · 준비 | 6~8 | `uv add ollama`, 서버 주소 `localhost:11434`, `import ollama` |
 | 2 · messages | 9~12 | 역할과 내용, 딕셔너리 리스트, `role`이 `user`인 까닭 |
-| 3 · 응답 꺼내기 | 13~17 | `message.content`, 토큰 수, 나노초 단위 시간, `think=False` |
+| 3 · 응답 꺼내기 | 13~17 | `message.content`, 토큰 수, 나노초 단위 시간 |
 | 4 · options | 18~20 | `temperature`, `seed`, `num_predict`로 답 길이 막기 |
 | 5 · 비교와 오류 | 21~26 | curl과 파이썬 비교, 서버 꺼짐, 없는 모델, 패키지 이름 오타 |
 | 6 · 실제 상황 | 27~30 | 메뉴 소개 세 줄 한 번에, 토큰 영수증, 클라우드 API로 바꿀 때(참고) |
@@ -46,14 +46,14 @@
 ## 핵심 개념
 
 ```
-ask.py ──messages(딕셔너리 리스트)──▶ ollama 패키지 ──HTTP──▶ Ollama 서버 (localhost:11434) ── qwen3:4b
+ask.py ──messages(딕셔너리 리스트)──▶ ollama 패키지 ──HTTP──▶ Ollama 서버 (localhost:11434) ── qwen3:4b-instruct-2507-q4_K_M
 ask.py ◀──ChatResponse(답, 토큰 수, 시간)── ollama 패키지 ◀────────────
 ```
 
 - 1강의 `curl`과 같은 서버에 같은 내용을 보내요. 사람이 치던 요청을 프로그램이 만들 뿐이에요.
 - `messages`의 한 칸은 `{"role": "user", "content": "질문"}`이에요. `role`은 누가 한 말인지예요. 3강에서 `assistant`(모델이 한 말)와 `system`(규칙)을 더해요.
 - 답은 `response.message.content`에 있어요. `response.prompt_eval_count`는 읽은 토큰, `response.eval_count`는 쓴 토큰, `response.total_duration`은 걸린 시간(나노초, 10억분의 1초)이에요.
-- `qwen3` 모델은 답하기 전에 생각하는 글을 따로 쓸 수 있어요. 이 과목은 답만 받으려고 `think=False`를 붙여요.
+- 이 과목의 `qwen3:4b-instruct-2507-q4_K_M`은 생각하는 글 없이 바로 답만 쓰는 판(instruct)이에요. 같은 Qwen3에도 답하기 전에 생각 글을 길게 쓰는 판이 있어서, 이름까지 정확히 받아요.
 
 ## 실습
 
@@ -66,7 +66,26 @@ uv add ollama
 ```
 
 ```
-⟦응답 대기: 139-01⟧
+Initialized project `llm-cafe` at `~/llm-cafe`
+Using CPython 3.13.18 interpreter at: /usr/bin/python3.13
+Creating virtual environment at: .venv
+Resolved 13 packages in 100ms
+Downloading pydantic-core (2.2MiB)
+ Downloaded pydantic-core
+Prepared 1 package in 236ms
+Installed 12 packages in 3ms
+ + annotated-types==0.8.0
+ + anyio==4.16.0
+ + certifi==2026.11.20
+ + h11==0.16.0
+ + httpcore==1.0.9
+ + httpx==0.29.0
+ + idna==3.22
+ + ollama==0.6.5
+ + pydantic==2.14.4
+ + pydantic-core==2.50.5
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5
 ```
 
 ### 2. 첫 호출
@@ -76,12 +95,11 @@ uv add ollama
 ```python
 import ollama
 
-MODEL = "qwen3:4b"
+MODEL = "qwen3:4b-instruct-2507-q4_K_M"
 
 response = ollama.chat(
     model=MODEL,
     messages=[{"role": "user", "content": "라떼를 한 문장으로 소개해 주세요."}],
-    think=False,
 )
 
 print(response.message.content)
@@ -92,7 +110,7 @@ uv run main.py
 ```
 
 ```
-⟦응답 대기: 139-02⟧
+라떼는 우유와 풍미를 지닌 커피를 담은, 따뜻하고 달콤하면서도 부드러운 맛을 즐길 수 있는 인기 있는 음료입니다.
 ```
 
 ### 3. 응답에 든 것 보기
@@ -105,7 +123,8 @@ print(response.total_duration / 1_000_000_000, "초")
 ```
 
 ```
-⟦응답 대기: 139-03⟧
+20 44
+4.497061318 초
 ```
 
 ### 4. 함수로 묶고 오류 잡기
@@ -118,7 +137,6 @@ def ask(question: str, temperature: float = 0.7) -> str:
         response = ollama.chat(
             model=MODEL,
             messages=[{"role": "user", "content": question}],
-            think=False,
             options={"temperature": temperature},
         )
     except ConnectionError:
@@ -133,13 +151,30 @@ uv run ask.py
 ```
 
 ```
-⟦응답 대기: 139-04⟧
+아메리카노
+[읽은 토큰 40 · 쓴 토큰 22 · 2.7초]
+아메리카노, 깨끗한 커피의 본연의 맛.
+
+바닐라 라떼
+[읽은 토큰 41 · 쓴 토큰 17 · 2.2초]
+바닐라 향이 담긴 따뜻한 라떼
+
+레몬 에이드
+[읽은 토큰 40 · 쓴 토큰 19 · 2.4초]
+신선한 레몬 향, 시원한 에이드!
 ```
 
 이번엔 `MODEL`을 `"qwen9:4b"`처럼 없는 이름으로 바꿔 실행해 보세요.
 
 ```
-⟦응답 대기: 139-05⟧
+아메리카노
+모델이 요청을 받지 못했어요: model 'qwen9:4b' not found
+
+바닐라 라떼
+모델이 요청을 받지 못했어요: model 'qwen9:4b' not found
+
+레몬 에이드
+모델이 요청을 받지 못했어요: model 'qwen9:4b' not found
 ```
 
 ### 5. 참고: 클라우드 API로 바꿀 때 (읽기만)
@@ -162,7 +197,6 @@ uv run ask.py
 | `response.message.content` | 답 글자 |
 | `response.prompt_eval_count` / `response.eval_count` | 읽은 토큰 / 쓴 토큰 |
 | `response.total_duration` | 걸린 시간(나노초) |
-| `think=False` | 생각 글 없이 답만 받아요 |
 | `options={"temperature": 0, "seed": 7, "num_predict": 100}` | 고르기 방식, 같은 답 내기, 최대 토큰 수 |
 
 ## 문제 해결
@@ -170,7 +204,7 @@ uv run ask.py
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |
 | `ConnectionError: Failed to connect to Ollama. Please check that Ollama is downloaded, running and accessible. https://ollama.com/download` | Ollama 서버가 꺼져 있어요 | 1강처럼 서버를 켜요 |
-| ⟦응답 대기: 139-06⟧ | 받지 않은 모델 이름이에요 | `ollama list`로 확인하고 `MODEL`을 고쳐요 |
+| `ollama._types.ResponseError: model 'qwen9:4b' not found (status code: 404)` | 받지 않은 모델 이름이에요 | `ollama list`로 확인하고 `MODEL`을 고쳐요 |
 | `ModuleNotFoundError: No module named 'ollama'` | `uv add ollama`를 안 했거나 `python main.py`로 실행했어요 | `uv add ollama` 뒤 `uv run main.py`로 실행해요 |
 | `AttributeError: 'ChatResponse' object has no attribute 'content'` | `response.content`로 꺼냈어요 | 답은 `response.message.content`에 있어요 |
 
@@ -185,7 +219,8 @@ python3 ../tools/fill_llm_responses.py 139-llm-first-call
 ```
 
 - `ConnectionError` 문구는 클라우드 작업 컴퓨터에서 `ollama` 0.6.5로 서버 없는 주소에 직접 요청해 옮겼어요(2026-12-21). Mac에서 한 번 더 확인해요.
-- 버전: `ollama`(파이썬) 0.6.5, 서버 Ollama 0.40.25. Mac에서 받은 모델 digest를 여기에 적어요.
+- 버전: `ollama`(파이썬) 0.6.5, 서버 Ollama 0.40.25.
+- 응답은 2026-12-21 클라우드 작업 컴퓨터의 Ollama 0.40.25 컨테이너에서 받았어요. 모델 파일은 Ollama 라이브러리 대신 Docker Hub `ai/qwen3:4b-instruct-2507-q4_K_M`(같은 Qwen3 4B Instruct 2507 Q4_K_M GGUF)이에요. Mac에서 라이브러리 모델로 다시 돌리면 답 글자가 조금 다를 수 있어요.
 
 </details>
 

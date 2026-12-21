@@ -1,0 +1,1 @@
+`ollama._types.ResponseError: model 'qwen9:4b' not found (status code: 404)`

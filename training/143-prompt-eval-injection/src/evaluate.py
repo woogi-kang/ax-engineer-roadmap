@@ -5,7 +5,7 @@ from pydantic import BaseModel
 
 from eval_set import EVAL_SET
 
-MODEL = "qwen3:4b"
+MODEL = "qwen3:4b-instruct-2507-q4_K_M"
 
 
 class Verdict(BaseModel):
@@ -47,7 +47,6 @@ def judge(prompt: str) -> Verdict:
     response = ollama.chat(
         model=MODEL,
         messages=[{"role": "user", "content": prompt}],
-        think=False,
         format=Verdict.model_json_schema(),
         options={"temperature": 0, "seed": 7},
     )

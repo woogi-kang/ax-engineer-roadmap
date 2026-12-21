@@ -1,0 +1,8 @@
+CREATE EXTENSION
+CREATE TABLE
+INSERT 0 3
+   name   |       distance        
+----------+-----------------------
+ 라떼     |  0.000562569122901313
+ 카페라떼 | 0.0013892535523014615
+(2 rows)

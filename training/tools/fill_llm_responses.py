@@ -5,7 +5,7 @@
     ⟦응답 대기: 138-01⟧
 
 각 강의의 tools/gen_responses.py가 tools/out/138-01.txt처럼 같은 이름의 파일을 만들면,
-이 스크립트가 그 표시를 파일 내용으로 바꿔요. 표 칸 안의 자리는 한 줄짜리 파일을 넣어요. 파일이 없는 자리는 그대로 두고 목록만 알려 줘요.
+이 스크립트가 그 표시를 파일 내용으로 바꿔요. 표 칸 안의 자리(줄이 | 로 시작)는 파일의 첫 줄만 `…`로 감싸 넣어요. 파일이 없는 자리는 그대로 두고 목록만 알려 줘요.
 
     python3 tools/fill_llm_responses.py 138-llm-how-it-works
     python3 tools/fill_llm_responses.py --check 138-llm-how-it-works   # 남은 자리만 세기
@@ -29,7 +29,14 @@ def fill(lesson: Path, check_only: bool) -> int:
         if check_only or not path.exists():
             missing.append(m.group(1))
             return m.group(0)
-        return path.read_text(encoding="utf-8").rstrip("\n")
+        body = path.read_text(encoding="utf-8").strip("\n")
+        line_start = text.rfind("\n", 0, m.start()) + 1
+        if text.startswith("|", line_start):
+            first = body.splitlines()[0].strip()
+            if first.startswith("`"):
+                return first
+            return f"`` {first} ``" if "`" in first else f"`{first}`"
+        return body
 
     new = MARK.sub(swap, text)
     if not check_only and new != text:

@@ -6,9 +6,13 @@ src/의 예제를 임시 폴더로 복사해 바꿔 가며 실행하고, 결과�
 """
 
 import shutil
+import os
 import subprocess
 import tempfile
 from pathlib import Path
+
+# uv 경고 줄이 결과에 섞이지 않게 이 두 변수를 빼고 실행해요.
+CLEAN_ENV = {k: v for k, v in os.environ.items() if k not in ("UV_NATIVE_TLS", "VIRTUAL_ENV")}
 
 HERE = Path(__file__).resolve().parent
 SRC = HERE.parent / "src"
@@ -27,8 +31,8 @@ def run_variant(work: Path, name: str, old: str = "", new: str = "") -> str:
         assert old in code, old
         code = code.replace(old, new)
     (work / name).write_text(code, encoding="utf-8")
-    done = subprocess.run(["uv", "run", "--with", "ollama", name], capture_output=True, text=True, cwd=work)
-    return (done.stdout + done.stderr).strip()
+    done = subprocess.run(["uv", "run", "--with", "ollama", name], capture_output=True, text=True, cwd=work, env=CLEAN_ENV)
+    return (done.stdout + done.stderr).strip().replace(str(work), "~")
 
 
 work = Path(tempfile.mkdtemp())
@@ -39,7 +43,5 @@ try:
                                'history = [{"role": "system", "content": SYSTEM}]',
                                'history = [{"role": "system", "content": ""}]'))
     save("140-04", run_variant(work, "chat.py", "KEEP = 6", "KEEP = 2"))
-    out = run_variant(work, "chat.py", '"role": "user", "content": text', '"role": "bot", "content": text')
-    save("140-05", "`" + out.splitlines()[-1] + "`")
 finally:
     shutil.rmtree(work)

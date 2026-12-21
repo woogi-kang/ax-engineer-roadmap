@@ -8,7 +8,7 @@
 
 <!-- /curriculum:top -->
 
-> 이 강의의 모델 응답 칸은 아직 비어 있어요. `⟦응답 대기: …⟧`로 표시한 칸은 강사 Mac의 Ollama로 실제 응답을 받아 채워요.
+> 모델 응답 칸은 Ollama 0.40.25와 Qwen3 4B Instruct 2507(Q4_K_M)로 실제로 받은 결과예요. 같은 모델이라도 버전과 컴퓨터에 따라 답 글자는 조금씩 달라요.
 
 ## 학습 목표
 
@@ -80,8 +80,37 @@ uv run plain.py
 ```
 
 ```
-⟦응답 대기: 142-01⟧
+```json
+{
+  "order": [
+    {
+      "item": "라떼",
+      "quantity": 2
+    },
+    {
+      "item": "레몬 에이드",
+      "quantity": 1
+    }
+  ]
+}
 ```
+---
+Traceback (most recent call last):
+  File "~/plain.py", line 15, in <module>
+    order = json.loads(raw)
+            ^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+```
+
+모델은 JSON을 잘 만들었지만 앞뒤에 ```` ```json ```` 표시를 붙였어요. `json.loads()`는 첫 글자부터 JSON이길 바라서 바로 멈춰요. 칸 이름도 `item`, `quantity`처럼 모델 마음대로 지었어요. 다음에 물으면 `menu`, `count`로 바뀔 수도 있어요.
 
 ### 2. Pydantic으로 모양 정하기
 
@@ -108,7 +137,54 @@ print(json.dumps(Order.model_json_schema(), ensure_ascii=False, indent=2))
 ```
 
 ```
-⟦응답 대기: 142-02⟧
+{
+  "$defs": {
+    "Item": {
+      "properties": {
+        "menu": {
+          "enum": [
+            "아메리카노",
+            "라떼",
+            "레몬 에이드"
+          ],
+          "title": "Menu",
+          "type": "string"
+        },
+        "qty": {
+          "maximum": 20,
+          "minimum": 1,
+          "title": "Qty",
+          "type": "integer"
+        },
+        "option": {
+          "default": "",
+          "title": "Option",
+          "type": "string"
+        }
+      },
+      "required": [
+        "menu",
+        "qty"
+      ],
+      "title": "Item",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "items": {
+      "items": {
+        "$ref": "#/$defs/Item"
+      },
+      "title": "Items",
+      "type": "array"
+    }
+  },
+  "required": [
+    "items"
+  ],
+  "title": "Order",
+  "type": "object"
+}
 ```
 
 ### 3. 넘기고, 검사하고, 다시 묻기
@@ -120,7 +196,18 @@ uv run order.py
 ```
 
 ```
-⟦응답 대기: 142-03⟧
+손님: 라떼 두 잔이랑 레몬 에이드 하나요. 라떼는 얼음 적게요.
+- 라떼 2잔 얼음 적게
+- 레몬 에이드 1잔 
+합계 14,000원
+
+손님: 아아 하나 주세요
+- 아메리카노 1잔 
+합계 4,000원
+
+손님: 녹차 라떼 세 잔이요
+- 라떼 3잔 
+합계 13,500원
 ```
 
 세 번째 손님("녹차 라떼 세 잔")의 결과를 보세요. 형식 검사는 통과했지만 주문은 틀렸어요.
@@ -130,8 +217,23 @@ uv run order.py
 `format=Order.model_json_schema(),` 줄을 지우고 실행하면 검사와 다시 묻기가 일하는 모습이 보여요.
 
 ```
-⟦응답 대기: 142-04⟧
+손님: 라떼 두 잔이랑 레몬 에이드 하나요. 라떼는 얼음 적게요.
+[1번째 답이 형식에 맞지 않아요] 1곳
+[2번째 답이 형식에 맞지 않아요] 1곳
+주문을 읽지 못했어요. 직원이 다시 여쭤볼게요.
+
+손님: 아아 하나 주세요
+[1번째 답이 형식에 맞지 않아요] 1곳
+[2번째 답이 형식에 맞지 않아요] 1곳
+주문을 읽지 못했어요. 직원이 다시 여쭤볼게요.
+
+손님: 녹차 라떼 세 잔이요
+[1번째 답이 형식에 맞지 않아요] 1곳
+[2번째 답이 형식에 맞지 않아요] 1곳
+주문을 읽지 못했어요. 직원이 다시 여쭤볼게요.
 ```
+
+검사가 형식 오류를 잡았고 한 번 더 물었지만, 두 번째도 틀렸어요. 그래서 `None`을 돌려주고 직원에게 넘겼어요. 다시 묻기만으로는 고쳐지지 않을 때가 많아요. 모양은 `format=`으로 막고, 검사와 다시 묻기는 그래도 틀렸을 때의 안전장치로 둬요. 마지막에는 사람에게 넘기는 길을 꼭 남겨요.
 
 ## 명령어 요약
 
@@ -148,7 +250,7 @@ uv run order.py
 
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |
-| ⟦응답 대기: 142-05⟧ | 답 앞뒤에 설명이나 ```` ``` ```` 표시가 붙었어요 | `format=`으로 스키마를 넘겨요 |
+| `json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)` | 답 앞뒤에 설명이나 ```` ``` ```` 표시가 붙었어요 | `format=`으로 스키마를 넘겨요 |
 | `ValidationError: … Input should be '아메리카노', '라떼' or '레몬 에이드'` | 메뉴에 없는 값이 왔어요 | 다시 묻거나, 없는 메뉴를 뜻하는 값을 `Literal`에 더해요 |
 | `ValidationError: … Input should be greater than or equal to 1` | 개수가 0이나 음수예요 | 손님에게 개수를 다시 여쭤요 |
 | `ModuleNotFoundError: No module named 'pydantic'` | 패키지를 안 넣었어요 | `uv add pydantic` |
@@ -165,6 +267,7 @@ python3 ../tools/fill_llm_responses.py 142-structured-output
 
 - `ValidationError` 두 줄은 클라우드 작업 컴퓨터에서 Pydantic 2.14.4로 직접 검사해 옮겼어요(2026-12-21).
 - 버전: `pydantic` 2.14.4, `ollama`(파이썬) 0.6.5, 서버 Ollama 0.40.25.
+- 응답은 2026-12-21 클라우드 작업 컴퓨터의 Ollama 0.40.25 컨테이너에서 받았어요. 모델 파일은 Ollama 라이브러리 대신 Docker Hub `ai/qwen3:4b-instruct-2507-q4_K_M`(같은 Qwen3 4B Instruct 2507 Q4_K_M GGUF)이에요. Mac에서 라이브러리 모델로 다시 돌리면 답 글자가 조금 다를 수 있어요.
 
 </details>
 
