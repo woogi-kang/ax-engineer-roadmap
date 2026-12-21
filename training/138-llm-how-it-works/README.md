@@ -56,18 +56,16 @@ success
 
 ## 구성
 
-슬라이드는 응답을 채운 뒤 만들어요. 쪽 번호는 계획이에요.
-
 | 파트 | 쪽 | 내용 |
 | --- | :---: | --- |
-| 들어가기 | 3~5 | 같은 질문에 다른 답, 없는 메뉴를 소개하는 모델, 큰 그림 |
-| 1 · 내 컴퓨터에서 묻기 | 6~9 | Ollama 설치, `pull`, `run`, `list`와 `ps` |
-| 2 · 토큰 | 10~13 | 글이 잘리는 단위, `--verbose`의 토큰 수, 한글과 영어 비교 |
-| 3 · 다음 토큰 고르기 | 14~18 | 확률표에서 하나 고르기, `temperature` 0과 1, 같은 답이 나오게 하는 `seed` |
-| 4 · 컨텍스트 창과 환각 | 19~23 | 한 번에 보는 양의 한계, 학습에 없는 사실, 지어낸 영업시간, "모르면 모른다고" 한 줄 |
-| 5 · 비교와 오류 | 24~28 | 검색 엔진·파이썬 함수와 비교, 서버 꺼짐, 없는 모델 이름 |
-| 6 · 실제 상황 | 29~31 | 메뉴 소개 문구 세 벌 받기, 정답이 있는 질문은 `temperature` 0 |
-| 정리 | 32 | 한 장 요약 |
+| 1 · 들어가기 | 3~5 | 같은 명령에 다른 답, 처음 듣는 카페의 영업시간, 큰 그림 |
+| 2 · 내 컴퓨터에서 묻기 | 6~8 | Ollama 설치와 `pull`, `run`과 모델 이름 읽기, `list`와 `ps` |
+| 3 · 토큰 | 9~11 | `--verbose`의 토큰 수, 한국어와 영어 비교, 실제 답의 조각 |
+| 4 · 다음 토큰 고르기 | 12~16 | 자리마다 바뀌는 후보표, `logprobs`, `temperature`와 `seed`, 0과 1.2 비교, 후보가 몰린 질문 |
+| 5 · 컨텍스트 창과 환각 | 17~18 | `ollama show`와 `ps`의 컨텍스트 창, "모르면 모른다고" 한 줄 |
+| 6 · 비교와 오류 | 19~21 | 검색 엔진·파이썬 함수와 비교, 서버 꺼짐, 없는 모델 이름 |
+| 7 · 실제 상황 | 22~23 | 소개 문구 세 벌 받아 고르기, 일마다 맞는 방법 |
+| 정리 | 24~26 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
 
 ## 핵심 개념
 
@@ -279,7 +277,17 @@ uv run --with ollama tools/gen_responses.py
 python3 ../tools/fill_llm_responses.py 138-llm-how-it-works
 ```
 
-`gen_responses.py`가 `tools/out/138-NN.txt`를 만들고, `fill_llm_responses.py`가 README의 `⟦응답 대기: 138-NN⟧` 줄을 그 내용으로 바꿔요. 슬라이드는 응답이 채워진 뒤 만들어요.
+`gen_responses.py`가 `tools/out/138-NN.txt`를 만들고, `fill_llm_responses.py`가 README의 `⟦응답 대기: 138-NN⟧` 줄을 그 내용으로 바꿔요.
+
+슬라이드에만 쓰는 출력(`ollama list`, `ps`, `show`, 소개 문구 세 벌, 계산 질문, 답의 토큰 조각)은 `tools/gen_slides_extra.py`가 `tools/out/138-13.txt`~`138-18.txt`로 받아요. 슬라이드 원본은 `tools/gen.py`가 만들어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.
+
+```bash
+uv run --with ollama tools/gen_slides_extra.py
+python3 tools/gen.py slides
+python3 ../tools/blindcheck.py slides   # 브라우저 없이 겹침을 어림으로 봐요
+node ../tools/build_player.js slides llm-how-it-works-slides.html
+node ../tools/export.js slides llm-how-it-works-slides.pdf
+```
 
 - Mac에서 확인할 것: `brew install ollama`와 `brew services start ollama` 출력, 서버가 꺼졌을 때와 없는 모델일 때의 실제 오류 문구, `--verbose` 출력 줄 이름.
 - 버전: Ollama 0.40.25(2026-12-20 Docker Hub 이미지 기준).
