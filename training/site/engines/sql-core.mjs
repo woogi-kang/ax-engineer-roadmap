@@ -161,7 +161,7 @@ function contMarks(stmt) {
 }
 
 /** psql이 보여 주는 명령 결과 이름(CREATE TABLE, INSERT 0 1 …) */
-function tag(stmt, r) {
+export function tag(stmt, r) {
   const words = stmt
     .replace(/--[^\n]*/g, " ")
     .replace(/\/\*[\s\S]*?\*\//g, " ")

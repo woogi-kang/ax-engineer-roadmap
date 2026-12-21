@@ -27,9 +27,11 @@ export default async function ChapterExperiment({ dir }: { dir: string }) {
   const next = loadTry(dir);
   if (next) {
     const painted =
-      next.scene === "terminal"
-        ? { main: await paint(next.steps.map((s) => s.run), "bash"), again: await paint([next.again.run], "bash") }
-        : { main: await paint(next.code, next.lang), again: await paint(next.again.code, next.lang) };
+      next.scene === "code"
+        ? { main: await paint(next.code, next.lang), again: await paint(next.again.code, next.lang) }
+        : next.scene === "table"
+          ? { main: await paint(next.steps.map((s) => s.run), next.lang), again: await paint([next.again.run], next.lang) }
+          : { main: await paint(next.steps.map((s) => s.run), "bash"), again: await paint([next.again.run], "bash") };
     return <TryIt key={dir} data={next} painted={painted} />;
   }
   if (!Object.hasOwn(scenarios, dir)) return null;

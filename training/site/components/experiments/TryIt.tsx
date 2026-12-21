@@ -2,11 +2,14 @@
 
 // 직접 해 보기 새 틀: 예측 → 실행 → 확인.
 // 예측하기 전에는 결과를 숨기고, 실행은 한 줄씩 직접 넘겨요(자동 재생 없음). 확인에서는 내 예측과 실제를 나란히 보여 줘요.
-// 장면은 두 가지예요. 터미널 장면은 lib/term-sim.ts로 폴더 그림을 계산하고, 코드 장면은 데이터에 적힌 변수 표를 그대로 그려요
-// (코드 장면의 값은 scripts/check-try.mjs가 실제 파이썬으로 돌려 맞춰 봐요).
+// 장면은 네 가지예요. 터미널 장면은 lib/term-sim.ts로 폴더 그림을, Git 장면은 lib/git-sim.ts로 세 칸과 커밋 그림을 계산해요.
+// 코드 장면과 표 장면은 데이터에 적힌 값을 그대로 그리고, scripts/check-try.mjs가 실제 파이썬, PGlite(SQL), pandas로 돌려 맞춰 봐요.
 import { useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { ArrowLeft, ArrowRight, Link2, RotateCcw, Unlink2 } from "lucide-react";
 import { prompt, run, runAll, type TermExpect, type TermStart, type TermStep, type Tree } from "@/lib/term-sim";
+import { runAllGit, runGit, type GitExpect, type GitStart, type GitState, type GitStep } from "@/lib/git-sim";
+import GitView, { type GitPanel } from "./GitView";
+import TableView, { type Tbl } from "./TableView";
 
 type Question = { ask: string; options: string[]; answer: string; why: string };
 type Row = { name: string; value: string };
@@ -26,21 +29,88 @@ export type CodeData = Common & {
   steps: { line: number; note: string; rows: Row[]; share?: Pairs; apart?: Pairs; out?: string }[];
   again: Question & { code: string[]; rows: Row[]; share?: Pairs; apart?: Pairs; out?: string };
 };
-export type TryData = TermData | CodeData;
+export type GitData = Common & {
+  scene: "git";
+  start: GitStart;
+  /** 그림에 보일 칸. 없으면 세 칸과 커밋 줄(PR이 있으면 PR 표도) */
+  view?: GitPanel[];
+  steps: { run: string; note: string; error?: boolean }[];
+  predict: { expect: GitExpect };
+  again: Question & { run: string; expect: GitExpect };
+};
+type TableStep = { run: string; note: string; out?: string; result?: Tbl; tables?: Record<string, Tbl> };
+export type TableData = Common & {
+  scene: "table";
+  lang: "sql" | "python";
+  /** 화면에는 안 보이는 준비 문장. 검사 스크립트가 이걸 먼저 실행해요. */
+  setup: string[];
+  start: Record<string, Tbl>;
+  steps: TableStep[];
+  predict: { expr: string };
+  again: Question & TableStep & { expr: string };
+};
+export type TryData = TermData | CodeData | GitData | TableData;
 /** 서버에서 미리 칠해 둔 코드 줄(HTML). 터미널 장면은 명령, 코드 장면은 코드 줄이에요. */
 export type Painted = { main: string[]; again: string[] };
 
 /** 화면 한 장. 코드 장면은 줄 목록이 바뀔 수 있어서(한 번 더) 프레임마다 들고 다녀요. */
-type Frame = { label: string; note: string; term?: TermStep; termPrev?: TermStep; code?: { lines: string[]; line: number; rows: Row[]; share: Pairs; apart: Pairs; out?: string } };
+type TableFrame = { tables: Record<string, Tbl>; prev?: Record<string, Tbl>; result?: Tbl };
+type Frame = { label: string; note: string; prompt?: string; out?: string; term?: TermStep; termPrev?: TermStep; git?: GitStep; table?: TableFrame; code?: { lines: string[]; line: number; rows: Row[]; share: Pairs; apart: Pairs; out?: string } };
 
 function termFrames(data: TermData): Frame[] {
   const steps = runAll(data.start, data.steps.map((s) => s.run));
   return steps.map((term, i) => ({
     label: i ? data.steps[i - 1].run : "시작",
     note: i ? data.steps[i - 1].note : data.intro,
+    prompt: prompt(term.state.cwd),
+    out: term.out,
     term,
     termPrev: steps[i - 1],
   }));
+}
+
+/** git 프롬프트처럼 폴더와 브랜치를 보여 줘요. 합치는 중이면 MERGING을 붙여요. */
+const gitPrompt = (s: GitState) => `~/${s.repo} (${s.head}${s.merging ? "|MERGING" : ""})`;
+
+function gitFrames(data: GitData): Frame[] {
+  const steps = runAllGit(data.start, data.steps.map((s) => s.run));
+  return steps.map((git, i) => ({
+    label: i ? data.steps[i - 1].run : "시작",
+    note: i ? data.steps[i - 1].note : data.intro,
+    prompt: gitPrompt(git.state),
+    out: git.out,
+    git,
+  }));
+}
+
+/** psql은 트랜잭션 안이면 =*#, 오류로 멈춘 트랜잭션이면 =!#를 보여 줘요. 명령 결과 글자로 따라가요. */
+function sqlMode(mode: string, out: string) {
+  if (/^(BEGIN|START TRANSACTION)$/.test(out)) return "*";
+  if (/^(COMMIT|ROLLBACK)$/.test(out)) return "";
+  if (out.startsWith("ERROR") && mode) return "!";
+  return mode;
+}
+
+/** psql은 조회 결과 표 아래에 행 수를 적어요. 표는 오른쪽 그림에 그려요. */
+function tableOut(lang: string, step: TableStep) {
+  if (step.out !== undefined) return step.out;
+  if (lang !== "sql" || !step.result) return "";
+  const n = step.result.rows.length;
+  return `(${n} ${n === 1 ? "row" : "rows"})`;
+}
+
+function tableFrames(data: TableData): Frame[] {
+  const ps = (mode: string) => (data.lang === "sql" ? `shop_demo=${mode}#` : ">>>");
+  const frames: Frame[] = [{ label: "시작", note: data.intro, prompt: ps(""), out: "", table: { tables: data.start } }];
+  let mode = "";
+  let tables = data.start;
+  for (const step of data.steps) {
+    const prev = tables;
+    tables = { ...tables, ...(step.tables ?? {}) };
+    mode = sqlMode(mode, step.out ?? "");
+    frames.push({ label: step.run, note: step.note, prompt: ps(mode), out: tableOut(data.lang, step), table: { tables, prev, result: step.result } });
+  }
+  return frames;
 }
 
 function codeFrames(data: CodeData, painted: string[]): Frame[] {
@@ -108,25 +178,25 @@ function FolderPicture({ frame }: { frame: Frame }) {
   );
 }
 
-function Terminal({ frames, step, painted, hideFrom }: { frames: Frame[]; step: number; painted: string[]; hideFrom?: number }) {
+function Terminal({ frames, step, painted, hideFrom, title = "터미널" }: { frames: Frame[]; step: number; painted: string[]; hideFrom?: number; title?: string }) {
   const shown = frames.slice(1, step + 1);
   const next = frames[step + 1];
   return (
     <div className="tt-term" role="group" aria-label="터미널">
-      <div className="tt-bar"><span className="tt-dots"><i /><i /><i /></span>터미널</div>
+      <div className="tt-bar"><span className="tt-dots"><i /><i /><i /></span>{title}</div>
       <pre>
         {shown.map((f, i) => (
           <span key={i} className={"tt-line" + (i + 1 === step ? " now" : "")}>
             <span className="tt-cmd">
-              <span className="tt-ps">{prompt((frames[i].term!).state.cwd)} $ </span>
+              <span className="tt-ps">{psLine(frames[i].prompt)}</span>
               <span dangerouslySetInnerHTML={{ __html: painted[i] ?? "" }} />
             </span>
-            {f.term!.out && <span className="tt-out">{f.term!.out}</span>}
+            {f.out && <span className={"tt-out" + (/^(ERROR|error|fatal|CONFLICT| ! \[rejected\])/.test(f.out) ? " bad" : "")}>{f.out}</span>}
           </span>
         ))}
         <span className="tt-line">
           <span className="tt-cmd">
-            <span className="tt-ps">{prompt(frames[step].term!.state.cwd)} $ </span>
+            <span className="tt-ps">{psLine(frames[step].prompt)}</span>
             <span className="tt-caret" aria-hidden="true" />
           </span>
         </span>
@@ -147,6 +217,9 @@ function Terminal({ frames, step, painted, hideFrom }: { frames: Frame[]; step: 
     </div>
   );
 }
+
+/** 셸은 끝에 $, psql과 파이썬은 프롬프트에 이미 표시가 있어요. */
+const psLine = (p = "") => (/[#>]$/.test(p) ? p + " " : p + " $ ");
 
 /* ---------- 코드 장면 ---------- */
 
@@ -253,7 +326,11 @@ function Options({ q, pick, onPick }: { q: Question; pick: string; onPick: (v: s
 /* ---------- 틀 ---------- */
 
 export default function TryIt({ data, painted }: { data: TryData; painted: Painted }) {
-  const base = useMemo(() => (data.scene === "terminal" ? termFrames(data) : codeFrames(data, painted.main)), [data, painted]);
+  const base = useMemo(
+    () =>
+      data.scene === "terminal" ? termFrames(data) : data.scene === "git" ? gitFrames(data) : data.scene === "table" ? tableFrames(data) : codeFrames(data, painted.main),
+    [data, painted],
+  );
   const [phase, setPhase] = useState<"predict" | "run">("predict");
   const [guess, setGuess] = useState(""); // 비어 있으면 예측 없이 바로 봤어요
   const [step, setStep] = useState(0);
@@ -267,7 +344,18 @@ export default function TryIt({ data, painted }: { data: TryData; painted: Paint
     if (!again) return null;
     if (data.scene === "terminal") {
       const last = base[base.length - 1].term!;
-      return { label: data.again.run, note: data.again.why, term: run(last.state, data.again.run), termPrev: last };
+      const term = run(last.state, data.again.run);
+      return { label: data.again.run, note: data.again.why, prompt: prompt(term.state.cwd), out: term.out, term, termPrev: last };
+    }
+    if (data.scene === "git") {
+      const git = runGit(base[base.length - 1].git!.state, data.again.run);
+      return { label: data.again.run, note: data.again.why, prompt: gitPrompt(git.state), out: git.out, git };
+    }
+    if (data.scene === "table") {
+      const last = base[base.length - 1];
+      const a = data.again;
+      const tables = { ...last.table!.tables, ...(a.tables ?? {}) };
+      return { label: a.run, note: a.why, prompt: last.prompt, out: tableOut(data.lang, a), table: { tables, prev: last.table!.tables, result: a.result } };
     }
     const a = data.again;
     return { label: a.code[a.code.length - 1], note: a.why, code: { lines: painted.again, line: a.code.length, rows: a.rows, share: a.share ?? [], apart: a.apart ?? [], out: a.out } };
@@ -278,6 +366,8 @@ export default function TryIt({ data, painted }: { data: TryData; painted: Paint
   const reached = phase === "run" && seen >= predict.after;
   // 한 번 더 결과 장은 앞 장과 코드가 달라서(코드 장면) 비교 기준을 비워요.
   const prev = extra && step === last && data.scene === "code" ? undefined : frames[step - 1];
+  const shown = phase === "run" ? frame : base[0];
+  const termTitle = data.scene === "table" ? (data.lang === "sql" ? "psql" : "Python") : "터미널";
 
   function go(i: number) {
     const to = Math.max(0, Math.min(last, i));
@@ -334,15 +424,19 @@ export default function TryIt({ data, painted }: { data: TryData; painted: Paint
         aria-label={phase === "run" ? "실행 화면. 왼쪽, 오른쪽 화살표로 단계를 넘겨요." : "시작 화면"}
       >
         <div className="tt-run">
-          {data.scene === "terminal" ? (
-            <Terminal frames={frames} step={phase === "run" ? step : 0} painted={[...painted.main, ...painted.again]} hideFrom={phase === "predict" ? predict.after : undefined} />
+          {data.scene !== "code" ? (
+            <Terminal title={termTitle} frames={frames} step={phase === "run" ? step : 0} painted={[...painted.main, ...painted.again]} hideFrom={phase === "predict" ? predict.after : undefined} />
           ) : (
             <CodePane frame={phase === "run" ? frame : base[0]} lang={data.lang} askLine={phase === "predict" ? askLine : undefined} />
           )}
         </div>
         <div className="tt-view">
           {data.scene === "terminal" ? (
-            <FolderPicture frame={phase === "run" ? frame : base[0]} />
+            <FolderPicture frame={shown} />
+          ) : data.scene === "git" ? (
+            <GitView now={shown.git!.state} prev={phase === "run" ? prev?.git?.state : undefined} panels={data.view ?? ["areas", "graph", "prs"]} />
+          ) : data.scene === "table" ? (
+            <TableView tables={shown.table!.tables} prev={phase === "run" ? shown.table!.prev : undefined} result={shown.table!.result} lang={data.lang} />
           ) : (
             <VarPicture frame={phase === "run" ? frame : base[0]} prev={phase === "run" ? prev : undefined} />
           )}

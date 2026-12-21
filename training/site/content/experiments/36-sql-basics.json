@@ -1,0 +1,122 @@
+{
+  "scene": "table",
+  "lang": "sql",
+  "slide": 12,
+  "title": "한 주문의 날짜가 왜 달라질까?",
+  "why": "TIMESTAMPTZ는 일어난 순간 하나를 저장하고, 보여 줄 때 지금 시간대로 바꿔요. 같은 주문도 시간대에 따라 날짜가 달라 보일 수 있어요.",
+  "setup": [
+    "CREATE TABLE orders (id INT PRIMARY KEY, menu TEXT, ordered_at TIMESTAMPTZ)",
+    "INSERT INTO orders VALUES (1, '라테', '2026-12-01 16:30:00+00')"
+  ],
+  "start": {
+    "orders": {
+      "cols": [
+        "id",
+        "menu",
+        "ordered_at"
+      ],
+      "rows": [
+        [
+          1,
+          "라테",
+          "2026-12-01 16:30:00+00"
+        ]
+      ]
+    }
+  },
+  "intro": "UTC 시간대로 접속해 있어요. 라테 주문 한 건이 UTC 16시 30분에 들어왔어요.",
+  "steps": [
+    {
+      "run": "SELECT menu, ordered_at FROM orders WHERE id = 1;",
+      "note": "UTC로 읽으면 12월 1일 16시 30분이에요.",
+      "result": {
+        "cols": [
+          "menu",
+          "ordered_at"
+        ],
+        "rows": [
+          [
+            "라테",
+            "2026-12-01 16:30:00+00"
+          ]
+        ]
+      }
+    },
+    {
+      "run": "SET TIME ZONE 'Asia/Seoul';",
+      "note": "저장된 값은 그대로이고 보여 주는 시간대만 서울로 바꿨어요.",
+      "out": "SET",
+      "tables": {
+        "orders": {
+          "cols": [
+            "id",
+            "menu",
+            "ordered_at"
+          ],
+          "rows": [
+            [
+              1,
+              "라테",
+              "2026-12-02 01:30:00+09"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "run": "SELECT menu, ordered_at FROM orders WHERE id = 1;",
+      "note": "16시 30분에 9시간을 더하면 자정을 넘어서 날짜가 하루 뒤로 보여요.",
+      "result": {
+        "cols": [
+          "menu",
+          "ordered_at"
+        ],
+        "rows": [
+          [
+            "라테",
+            "2026-12-02 01:30:00+09"
+          ]
+        ]
+      }
+    }
+  ],
+  "predict": {
+    "after": 3,
+    "ask": "서울 시간대로 바꾼 뒤 이 주문을 다시 조회하면 날짜는 며칠로 보일까요?",
+    "options": [
+      "12월 1일",
+      "12월 2일"
+    ],
+    "answer": "12월 2일",
+    "expr": "SELECT to_char(ordered_at, 'FMMM월 FMDD일') FROM orders WHERE id = 1",
+    "why": "주문은 고치지 않았어요. 서울은 UTC보다 9시간 빨라서 UTC 16시 30분이 서울로는 다음 날 01시 30분이에요."
+  },
+  "again": {
+    "run": "SET TIME ZONE 'UTC';",
+    "out": "SET",
+    "tables": {
+      "orders": {
+        "cols": [
+          "id",
+          "menu",
+          "ordered_at"
+        ],
+        "rows": [
+          [
+            1,
+            "라테",
+            "2026-12-01 16:30:00+00"
+          ]
+        ]
+      }
+    },
+    "ask": "마지막 화면에서 시간대를 다시 UTC로 바꾸면 주문 시각은 몇 시 몇 분으로 보일까요?",
+    "options": [
+      "16:30",
+      "01:30"
+    ],
+    "answer": "16:30",
+    "expr": "SELECT to_char(ordered_at, 'HH24:MI') FROM orders WHERE id = 1",
+    "why": "TIMESTAMPTZ는 순간만 저장하고 처음 입력한 지역 이름은 따로 두지 않아요. UTC로 보면 처음과 똑같아요."
+  }
+}
