@@ -50,6 +50,9 @@ function deck(srcDir, destDir, slides) {
   const materials = ["example", "examples", "datasets", "sports.sql"];
   if (dir === "35-docker-cli") materials.push("tools/shop_demo.sql");
   if (dir === "61-css-box-model") materials.push("tools/stages");
+  if (["62-css-flex", "63-css-grid", "64-css-responsive", "65-css-finish"].includes(dir)) materials.push("tools/stages");
+  if (["62-css-flex", "63-css-grid"].includes(dir)) materials.push("tools/samples");
+  if (dir === "130-http-rest") materials.push("cafe_server.py");
   if (dir === "68-js-loops") materials.push("tools/samples");
   for (const name of materials) {
     const from = path.join(srcDir, name);
@@ -59,14 +62,16 @@ function deck(srcDir, destDir, slides) {
     else {
       for (const file of fs.readdirSync(from, { recursive: true })) {
         const launch = file.split(path.sep).join("/") === "profile/.vscode/launch.json";
+        // tools/stages의 HTML은 캡처용 틀이라 style.css와 그림이 없어요. CSS 단계 파일만 옮겨요.
+        if (name === "tools/stages" && file.endsWith(".html")) continue;
         if ((launch || !file.split(path.sep).some(part => part.startsWith("."))) && fs.statSync(path.join(from, file)).isFile()) {
           copy(path.join(from, file), path.join(destDir, name, file));
         }
       }
     }
   }
-  // 59~61강에서는 56강과 같은 예제의 첫 화면만 고쳐요. 기존 하위 페이지 링크를 유지해요.
-  if (["59-html-semantic", "60-css-basics", "61-css-box-model"].includes(dir)) {
+  // 59~65강에서는 56강과 같은 예제의 첫 화면만 고쳐요. 기존 하위 페이지 링크를 유지해요.
+  if (["59-html-semantic", "60-css-basics", "61-css-box-model", "62-css-flex", "63-css-grid", "64-css-responsive", "65-css-finish"].includes(dir)) {
     for (const sub of ["cafe-site", "profile", "profile-start", "profile-div"]) {
       const project = path.join(destDir, "examples", sub);
       if (!fs.existsSync(path.join(project, "index.html"))) continue;

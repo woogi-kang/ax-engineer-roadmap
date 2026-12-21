@@ -1,0 +1,522 @@
+{
+ "versions": {
+  "curl": "curl 8.5.0 (x86_64-pc-linux-gnu) libcurl/8.5.0 OpenSSL/3.0.13 zlib/1.3 brotli/1.1.0 zstd/1.5.5 libidn2/2.3.7 libpsl/0.21.2 (+libidn2/2.3.7) libssh/0.10.6/openssl/zlib nghttp2/1.59.0 librtmp/2.3 OpenLDAP/2.6.10",
+  "python": "Python 3.15.3",
+  "uv": "uv 0.14.0 (x86_64-unknown-linux-gnu)",
+  "zsh": "zsh 5.9 (x86_64-ubuntu-linux-gnu)",
+  "node": "v26.15.1"
+ },
+ "scenes": {
+  "why": [
+   {
+    "cmd": "curl localhost:8000/api/menus.json",
+    "out": "[\n  { \"id\": 1, \"name\": \"아메리카노\", \"price\": 4500, \"soldOut\": false },\n  { \"id\": 2, \"name\": \"라떼\", \"price\": 5000, \"soldOut\": true },\n  { \"id\": 3, \"name\": \"모카\", \"price\": 5500, \"soldOut\": false },\n  { \"id\": 4, \"name\": \"녹차\", \"price\": 4800, \"soldOut\": false }\n]",
+    "server": [
+     "127.0.0.1 - - [19/Dec/2026 16:23:49] \"GET /api/menus.json HTTP/1.1\" 200 -"
+    ]
+   },
+   {
+    "cmd": "curl -i -X POST localhost:8000/api/menus.json -H \"Content-Type: application/json\" -d '{\"name\": \"딸기라떼\", \"price\": 6000}'",
+    "out": "HTTP/1.0 501 Unsupported method ('POST')\r\n\u001b[1mServer\u001b[0m: SimpleHTTP Python/3.15.3\r\n\u001b[1mDate\u001b[0m: Sat, 19 Dec 2026 16:23:49 GMT\r\n\u001b[1mConnection\u001b[0m: close\r\n\u001b[1mContent-Type\u001b[0m: text/html;charset=utf-8\r\n\u001b[1mContent-Length\u001b[0m: 482\r\n\r\n<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <style type=\"text/css\">\n            :root {\n                color-scheme: light dark;\n            }\n        </style>\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 501</p>\n        <p>Message: Unsupported method ('POST').</p>\n        <p>Error code explanation: 501 - Server does not support this operation.</p>\n    </body>\n</html>",
+    "server": [
+     "127.0.0.1 - - [19/Dec/2026 16:23:49] code 501, message Unsupported method ('POST')",
+     "127.0.0.1 - - [19/Dec/2026 16:23:49] \"POST /api/menus.json HTTP/1.1\" 501 -"
+    ]
+   },
+   {
+    "stopped": [
+     "Serving HTTP on 0.0.0.0 port 8000 (http://0.0.0.0:8000/) ...",
+     "127.0.0.1 - - [19/Dec/2026 16:23:49] \"GET / HTTP/1.1\" 200 -",
+     "127.0.0.1 - - [19/Dec/2026 16:23:49] \"GET /api/menus.json HTTP/1.1\" 200 -",
+     "127.0.0.1 - - [19/Dec/2026 16:23:49] code 501, message Unsupported method ('POST')",
+     "127.0.0.1 - - [19/Dec/2026 16:23:49] \"POST /api/menus.json HTTP/1.1\" 501 -",
+     "",
+     "Keyboard interrupt received, exiting."
+    ]
+   }
+  ],
+  "download": [
+   {
+    "cmd": "curl -O https://axroadmap.com/decks/130-http-rest/cafe_server.py",
+    "out": "  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current\n                                 Dload  Upload   Total   Spent    Left  Speed\n\r  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\r100  7140  100  7140    0     0  1817k      0 --:--:-- --:--:-- --:--:-- 2324k"
+   },
+   {
+    "cmd": "ls",
+    "out": "cafe_server.py"
+   }
+  ],
+  "start": [
+   {
+    "cmd": "uv run cafe_server.py",
+    "out": "카페 연습 서버를 켰어요: http://localhost:8000/menus (멈추기: Ctrl+C)\n127.0.0.1 - - [19/Dec/2026 16:23:51] \"GET / HTTP/1.1\" 404 -",
+    "server": [
+     "127.0.0.1 - - [19/Dec/2026 16:23:52] \"GET /menus HTTP/1.1\" 200 -"
+    ]
+   },
+   {
+    "stopped": [
+     "카페 연습 서버를 켰어요: http://localhost:8000/menus (멈추기: Ctrl+C)",
+     "127.0.0.1 - - [19/Dec/2026 16:23:51] \"GET / HTTP/1.1\" 404 -",
+     "127.0.0.1 - - [19/Dec/2026 16:23:52] \"GET /menus HTTP/1.1\" 200 -",
+     "",
+     "서버를 껐어요."
+    ]
+   }
+  ],
+  "read": [
+   {
+    "cmd": "curl localhost:8000/menus",
+    "out": "[\n  {\"id\": 1, \"name\": \"아메리카노\", \"price\": 4500, \"soldOut\": false},\n  {\"id\": 2, \"name\": \"라떼\", \"price\": 5000, \"soldOut\": true},\n  {\"id\": 3, \"name\": \"모카\", \"price\": 5500, \"soldOut\": false},\n  {\"id\": 4, \"name\": \"녹차\", \"price\": 4800, \"soldOut\": false}\n]",
+    "server": [
+     "127.0.0.1 - - [19/Dec/2026 16:23:53] \"GET /menus HTTP/1.1\" 200 -"
+    ]
+   },
+   {
+    "cmd": "curl localhost:8000/menus/2",
+    "out": "{\"id\": 2, \"name\": \"라떼\", \"price\": 5000, \"soldOut\": true}",
+    "server": [
+     "127.0.0.1 - - [19/Dec/2026 16:23:53] \"GET /menus/2 HTTP/1.1\" 200 -"
+    ]
+   },
+   {
+    "cmd": "curl -i localhost:8000/menus/2",
+    "out": "HTTP/1.1 200 OK\r\n\u001b[1mServer\u001b[0m: BaseHTTP Python/3.15.3\r\n\u001b[1mDate\u001b[0m: Sat, 19 Dec 2026 16:23:54 GMT\r\n\u001b[1mContent-Type\u001b[0m: application/json; charset=utf-8\r\n\u001b[1mContent-Length\u001b[0m: 60\r\n\r\n{\"id\": 2, \"name\": \"라떼\", \"price\": 5000, \"soldOut\": true}",
+    "server": [
+     "127.0.0.1 - - [19/Dec/2026 16:23:54] \"GET /menus/2 HTTP/1.1\" 200 -"
+    ]
+   },
+   {
+    "cmd": "curl -v localhost:8000/menus/2",
+    "out": "* Host localhost:8000 was resolved.\n* IPv6: ::1\n* IPv4: 127.0.0.1\n*   Trying 127.0.0.1:8000...\n* Connected to localhost (127.0.0.1) port 8000\n> GET /menus/2 HTTP/1.1\r\n> Host: localhost:8000\r\n> User-Agent: curl/8.5.0\r\n> Accept: */*\r\n> \r\n< HTTP/1.1 200 OK\r\n< Server: BaseHTTP Python/3.15.3\r\n< Date: Sat, 19 Dec 2026 16:23:54 GMT\r\n< Content-Type: application/json; charset=utf-8\r\n< Content-Length: 60\r\n< \r\n{\"id\": 2, \"name\": \"라떼\", \"price\": 5000, \"soldOut\": true}\n* Connection #0 to host localhost left intact",
+    "server": [
+     "127.0.0.1 - - [19/Dec/2026 16:23:54] \"GET /menus/2 HTTP/1.1\" 200 -"
+    ]
+   },
+   {
+    "cmd": "curl -i localhost:8000/menus/9",
+    "out": "HTTP/1.1 404 Not Found\r\n\u001b[1mServer\u001b[0m: BaseHTTP Python/3.15.3\r\n\u001b[1mDate\u001b[0m: Sat, 19 Dec 2026 16:23:54 GMT\r\n\u001b[1mContent-Type\u001b[0m: application/json; charset=utf-8\r\n\u001b[1mContent-Length\u001b[0m: 38\r\n\r\n{\"error\": \"9번 메뉴는 없어요\"}",
+    "server": [
+     "127.0.0.1 - - [19/Dec/2026 16:23:54] \"GET /menus/9 HTTP/1.1\" 404 -"
+    ]
+   },
+   {
+    "cmd": "curl \"localhost:8000/menus?maxPrice=5000\"",
+    "out": "[\n  {\"id\": 1, \"name\": \"아메리카노\", \"price\": 4500, \"soldOut\": false},\n  {\"id\": 2, \"name\": \"라떼\", \"price\": 5000, \"soldOut\": true},\n  {\"id\": 4, \"name\": \"녹차\", \"price\": 4800, \"soldOut\": false}\n]",
+    "server": [
+     "127.0.0.1 - - [19/Dec/2026 16:23:55] \"GET /menus?maxPrice=5000 HTTP/1.1\" 200 -"
+    ]
+   },
+   {
+    "cmd": "curl -i \"localhost:8000/menus?maxPrice=abc\"",
+    "out": "HTTP/1.1 400 Bad Request\r\n\u001b[1mServer\u001b[0m: BaseHTTP Python/3.15.3\r\n\u001b[1mDate\u001b[0m: Sat, 19 Dec 2026 16:23:55 GMT\r\n\u001b[1mContent-Type\u001b[0m: application/json; charset=utf-8\r\n\u001b[1mContent-Length\u001b[0m: 52\r\n\r\n{\"error\": \"maxPrice는 숫자로 적어 주세요\"}",
+    "server": [
+     "127.0.0.1 - - [19/Dec/2026 16:23:55] \"GET /menus?maxPrice=abc HTTP/1.1\" 400 -"
+    ]
+   },
+   {
+    "cmd": "curl localhost:8000/menus?maxPrice=5000",
+    "out": "[\n  {\"id\": 1, \"name\": \"아메리카노\", \"price\": 4500, \"soldOut\": false},\n  {\"id\": 2, \"name\": \"라떼\", \"price\": 5000, \"soldOut\": true},\n  {\"id\": 4, \"name\": \"녹차\", \"price\": 4800, \"soldOut\": false}\n]",
+    "server": [
+     "127.0.0.1 - - [19/Dec/2026 16:23:55] \"GET /menus?maxPrice=5000 HTTP/1.1\" 200 -"
+    ]
+   },
+   {
+    "stopped": [
+     "카페 연습 서버를 켰어요: http://localhost:8000/menus (멈추기: Ctrl+C)",
+     "127.0.0.1 - - [19/Dec/2026 16:23:53] \"GET / HTTP/1.1\" 404 -",
+     "127.0.0.1 - - [19/Dec/2026 16:23:53] \"GET /menus HTTP/1.1\" 200 -",
+     "127.0.0.1 - - [19/Dec/2026 16:23:53] \"GET /menus/2 HTTP/1.1\" 200 -",
+     "127.0.0.1 - - [19/Dec/2026 16:23:54] \"GET /menus/2 HTTP/1.1\" 200 -",
+     "127.0.0.1 - - [19/Dec/2026 16:23:54] \"GET /menus/2 HTTP/1.1\" 200 -",
+     "127.0.0.1 - - [19/Dec/2026 16:23:54] \"GET /menus/9 HTTP/1.1\" 404 -",
+     "127.0.0.1 - - [19/Dec/2026 16:23:55] \"GET /menus?maxPrice=5000 HTTP/1.1\" 200 -",
+     "127.0.0.1 - - [19/Dec/2026 16:23:55] \"GET /menus?maxPrice=abc HTTP/1.1\" 400 -",
+     "127.0.0.1 - - [19/Dec/2026 16:23:55] \"GET /menus?maxPrice=5000 HTTP/1.1\" 200 -",
+     "",
+     "서버를 껐어요."
+    ]
+   }
+  ],
+  "orders": [
+   {
+    "cmd": "curl localhost:8000/orders",
+    "out": "[]",
+    "server": [
+     "127.0.0.1 - - [19/Dec/2026 16:23:57] \"GET /orders HTTP/1.1\" 200 -"
+    ]
+   },
+   {
+    "cmd": "curl -i -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 2}'",
+    "out": "HTTP/1.1 201 Created\r\n\u001b[1mServer\u001b[0m: BaseHTTP Python/3.15.3\r\n\u001b[1mDate\u001b[0m: Sat, 19 Dec 2026 16:23:57 GMT\r\n\u001b[1mLocation\u001b[0m: \u001b]8;;http://localhost:8000/orders/1\u001b\\/orders/1\r\n\u001b]8;;\u001b\\\u001b[1mContent-Type\u001b[0m: application/json; charset=utf-8\r\n\u001b[1mContent-Length\u001b[0m: 53\r\n\r\n{\"id\": 1, \"menuId\": 1, \"qty\": 2, \"status\": \"접수\"}",
+    "server": [
+     "127.0.0.1 - - [19/Dec/2026 16:23:57] \"POST /orders HTTP/1.1\" 201 -"
+    ]
+   },
+   {
+    "cmd": "curl localhost:8000/orders",
+    "out": "[\n  {\"id\": 1, \"menuId\": 1, \"qty\": 2, \"status\": \"접수\"}\n]",
+    "server": [
+     "127.0.0.1 - - [19/Dec/2026 16:23:57] \"GET /orders HTTP/1.1\" 200 -"
+    ]
+   },
+   {
+    "cmd": "curl localhost:8000/orders/1",
+    "out": "{\"id\": 1, \"menuId\": 1, \"qty\": 2, \"status\": \"접수\"}",
+    "server": [
+     "127.0.0.1 - - [19/Dec/2026 16:23:58] \"GET /orders/1 HTTP/1.1\" 200 -"
+    ]
+   },
+   {
+    "cmd": "curl -i -X PATCH localhost:8000/orders/1 -H \"Content-Type: application/json\" -d '{\"status\": \"완료\"}'",
+    "out": "HTTP/1.1 200 OK\r\n\u001b[1mServer\u001b[0m: BaseHTTP Python/3.15.3\r\n\u001b[1mDate\u001b[0m: Sat, 19 Dec 2026 16:23:58 GMT\r\n\u001b[1mContent-Type\u001b[0m: application/json; charset=utf-8\r\n\u001b[1mContent-Length\u001b[0m: 53\r\n\r\n{\"id\": 1, \"menuId\": 1, \"qty\": 2, \"status\": \"완료\"}",
+    "server": [
+     "127.0.0.1 - - [19/Dec/2026 16:23:58] \"PATCH /orders/1 HTTP/1.1\" 200 -"
+    ]
+   },
+   {
+    "cmd": "curl -i -X PUT localhost:8000/orders/1 -H \"Content-Type: application/json\" -d '{\"menuId\": 3}'",
+    "out": "HTTP/1.1 400 Bad Request\r\n\u001b[1mServer\u001b[0m: BaseHTTP Python/3.15.3\r\n\u001b[1mDate\u001b[0m: Sat, 19 Dec 2026 16:23:58 GMT\r\n\u001b[1mContent-Type\u001b[0m: application/json; charset=utf-8\r\n\u001b[1mContent-Length\u001b[0m: 33\r\n\r\n{\"error\": \"qty가 빠졌어요\"}",
+    "server": [
+     "127.0.0.1 - - [19/Dec/2026 16:23:58] \"PUT /orders/1 HTTP/1.1\" 400 -"
+    ]
+   },
+   {
+    "cmd": "curl -i -X PUT localhost:8000/orders/1 -H \"Content-Type: application/json\" -d '{\"menuId\": 3, \"qty\": 1}'",
+    "out": "HTTP/1.1 200 OK\r\n\u001b[1mServer\u001b[0m: BaseHTTP Python/3.15.3\r\n\u001b[1mDate\u001b[0m: Sat, 19 Dec 2026 16:23:59 GMT\r\n\u001b[1mContent-Type\u001b[0m: application/json; charset=utf-8\r\n\u001b[1mContent-Length\u001b[0m: 53\r\n\r\n{\"id\": 1, \"menuId\": 3, \"qty\": 1, \"status\": \"접수\"}",
+    "server": [
+     "127.0.0.1 - - [19/Dec/2026 16:23:59] \"PUT /orders/1 HTTP/1.1\" 200 -"
+    ]
+   },
+   {
+    "cmd": "curl -i -X DELETE localhost:8000/orders/1",
+    "out": "HTTP/1.1 204 No Content\r\n\u001b[1mServer\u001b[0m: BaseHTTP Python/3.15.3\r\n\u001b[1mDate\u001b[0m: Sat, 19 Dec 2026 16:23:59 GMT\r\n\r",
+    "server": [
+     "127.0.0.1 - - [19/Dec/2026 16:23:59] \"DELETE /orders/1 HTTP/1.1\" 204 -"
+    ]
+   },
+   {
+    "cmd": "curl -i -X DELETE localhost:8000/orders/1",
+    "out": "HTTP/1.1 404 Not Found\r\n\u001b[1mServer\u001b[0m: BaseHTTP Python/3.15.3\r\n\u001b[1mDate\u001b[0m: Sat, 19 Dec 2026 16:23:59 GMT\r\n\u001b[1mContent-Type\u001b[0m: application/json; charset=utf-8\r\n\u001b[1mContent-Length\u001b[0m: 38\r\n\r\n{\"error\": \"1번 주문은 없어요\"}",
+    "server": [
+     "127.0.0.1 - - [19/Dec/2026 16:23:59] \"DELETE /orders/1 HTTP/1.1\" 404 -"
+    ]
+   },
+   {
+    "cmd": "curl -i -X DELETE localhost:8000/menus",
+    "out": "HTTP/1.1 405 Method Not Allowed\r\n\u001b[1mServer\u001b[0m: BaseHTTP Python/3.15.3\r\n\u001b[1mDate\u001b[0m: Sat, 19 Dec 2026 16:24:00 GMT\r\n\u001b[1mAllow\u001b[0m: GET\r\n\u001b[1mContent-Type\u001b[0m: application/json; charset=utf-8\r\n\u001b[1mContent-Length\u001b[0m: 54\r\n\r\n{\"error\": \"/menus에는 DELETE를 쓸 수 없어요\"}",
+    "server": [
+     "127.0.0.1 - - [19/Dec/2026 16:24:00] \"DELETE /menus HTTP/1.1\" 405 -"
+    ]
+   },
+   {
+    "cmd": "curl localhost:8000/orders",
+    "out": "[]",
+    "server": [
+     "127.0.0.1 - - [19/Dec/2026 16:24:00] \"GET /orders HTTP/1.1\" 200 -"
+    ]
+   },
+   {
+    "stopped": [
+     "카페 연습 서버를 켰어요: http://localhost:8000/menus (멈추기: Ctrl+C)",
+     "127.0.0.1 - - [19/Dec/2026 16:23:56] \"GET / HTTP/1.1\" 404 -",
+     "127.0.0.1 - - [19/Dec/2026 16:23:57] \"GET /orders HTTP/1.1\" 200 -",
+     "127.0.0.1 - - [19/Dec/2026 16:23:57] \"POST /orders HTTP/1.1\" 201 -",
+     "127.0.0.1 - - [19/Dec/2026 16:23:57] \"GET /orders HTTP/1.1\" 200 -",
+     "127.0.0.1 - - [19/Dec/2026 16:23:58] \"GET /orders/1 HTTP/1.1\" 200 -",
+     "127.0.0.1 - - [19/Dec/2026 16:23:58] \"PATCH /orders/1 HTTP/1.1\" 200 -",
+     "127.0.0.1 - - [19/Dec/2026 16:23:58] \"PUT /orders/1 HTTP/1.1\" 400 -",
+     "127.0.0.1 - - [19/Dec/2026 16:23:59] \"PUT /orders/1 HTTP/1.1\" 200 -",
+     "127.0.0.1 - - [19/Dec/2026 16:23:59] \"DELETE /orders/1 HTTP/1.1\" 204 -",
+     "127.0.0.1 - - [19/Dec/2026 16:23:59] \"DELETE /orders/1 HTTP/1.1\" 404 -",
+     "127.0.0.1 - - [19/Dec/2026 16:24:00] \"DELETE /menus HTTP/1.1\" 405 -",
+     "127.0.0.1 - - [19/Dec/2026 16:24:00] \"GET /orders HTTP/1.1\" 200 -",
+     "",
+     "서버를 껐어요."
+    ]
+   }
+  ],
+  "verbose": [
+   {
+    "cmd": "curl -v -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 2}'",
+    "out": "Note: Unnecessary use of -X or --request, POST is already inferred.\n* Host localhost:8000 was resolved.\n* IPv6: ::1\n* IPv4: 127.0.0.1\n*   Trying 127.0.0.1:8000...\n* Connected to localhost (127.0.0.1) port 8000\n> POST /orders HTTP/1.1\r\n> Host: localhost:8000\r\n> User-Agent: curl/8.5.0\r\n> Accept: */*\r\n> Content-Type: application/json\r\n> Content-Length: 23\r\n> \r\n< HTTP/1.1 201 Created\r\n< Server: BaseHTTP Python/3.15.3\r\n< Date: Sat, 19 Dec 2026 16:24:01 GMT\r\n< Location: /orders/1\r\n< Content-Type: application/json; charset=utf-8\r\n< Content-Length: 53\r\n< \r\n{\"id\": 1, \"menuId\": 1, \"qty\": 2, \"status\": \"접수\"}\n* Connection #0 to host localhost left intact",
+    "server": [
+     "127.0.0.1 - - [19/Dec/2026 16:24:01] \"POST /orders HTTP/1.1\" 201 -"
+    ]
+   },
+   {
+    "cmd": "curl --json '{\"menuId\": 3, \"qty\": 1}' localhost:8000/orders",
+    "out": "{\"id\": 2, \"menuId\": 3, \"qty\": 1, \"status\": \"접수\"}",
+    "server": [
+     "127.0.0.1 - - [19/Dec/2026 16:24:02] \"POST /orders HTTP/1.1\" 201 -"
+    ]
+   },
+   {
+    "cmd": "curl -v --json '{\"menuId\": 4, \"qty\": 1}' localhost:8000/orders",
+    "out": "* Host localhost:8000 was resolved.\n* IPv6: ::1\n* IPv4: 127.0.0.1\n*   Trying 127.0.0.1:8000...\n* Connected to localhost (127.0.0.1) port 8000\n> POST /orders HTTP/1.1\r\n> Host: localhost:8000\r\n> User-Agent: curl/8.5.0\r\n> Content-Type: application/json\r\n> Accept: application/json\r\n> Content-Length: 23\r\n> \r\n< HTTP/1.1 201 Created\r\n< Server: BaseHTTP Python/3.15.3\r\n< Date: Sat, 19 Dec 2026 16:24:02 GMT\r\n< Location: /orders/3\r\n< Content-Type: application/json; charset=utf-8\r\n< Content-Length: 53\r\n< \r\n{\"id\": 3, \"menuId\": 4, \"qty\": 1, \"status\": \"접수\"}\n* Connection #0 to host localhost left intact",
+    "server": [
+     "127.0.0.1 - - [19/Dec/2026 16:24:02] \"POST /orders HTTP/1.1\" 201 -"
+    ]
+   },
+   {
+    "stopped": [
+     "카페 연습 서버를 켰어요: http://localhost:8000/menus (멈추기: Ctrl+C)",
+     "127.0.0.1 - - [19/Dec/2026 16:24:01] \"GET / HTTP/1.1\" 404 -",
+     "127.0.0.1 - - [19/Dec/2026 16:24:01] \"POST /orders HTTP/1.1\" 201 -",
+     "127.0.0.1 - - [19/Dec/2026 16:24:02] \"POST /orders HTTP/1.1\" 201 -",
+     "127.0.0.1 - - [19/Dec/2026 16:24:02] \"POST /orders HTTP/1.1\" 201 -",
+     "",
+     "서버를 껐어요."
+    ]
+   }
+  ],
+  "errors": [
+   {
+    "cmd": "curl -i -X POST localhost:8000/orders -d '{\"menuId\": 1, \"qty\": 2}'",
+    "out": "HTTP/1.1 415 Unsupported Media Type\r\n\u001b[1mServer\u001b[0m: BaseHTTP Python/3.15.3\r\n\u001b[1mDate\u001b[0m: Sat, 19 Dec 2026 16:24:03 GMT\r\n\u001b[1mContent-Type\u001b[0m: application/json; charset=utf-8\r\n\u001b[1mContent-Length\u001b[0m: 62\r\n\r\n{\"error\": \"Content-Type이 application/json이 아니에요\"}",
+    "server": [
+     "127.0.0.1 - - [19/Dec/2026 16:24:03] \"POST /orders HTTP/1.1\" 415 -"
+    ]
+   },
+   {
+    "cmd": "curl -i -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d \"{'menuId': 1, 'qty': 2}\"",
+    "out": "HTTP/1.1 400 Bad Request\r\n\u001b[1mServer\u001b[0m: BaseHTTP Python/3.15.3\r\n\u001b[1mDate\u001b[0m: Sat, 19 Dec 2026 16:24:04 GMT\r\n\u001b[1mContent-Type\u001b[0m: application/json; charset=utf-8\r\n\u001b[1mContent-Length\u001b[0m: 51\r\n\r\n{\"error\": \"본문이 JSON 형식이 아니에요\"}",
+    "server": [
+     "127.0.0.1 - - [19/Dec/2026 16:24:04] \"POST /orders HTTP/1.1\" 400 -"
+    ]
+   },
+   {
+    "cmd": "curl -i -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 2,}'",
+    "out": "HTTP/1.1 400 Bad Request\r\n\u001b[1mServer\u001b[0m: BaseHTTP Python/3.15.3\r\n\u001b[1mDate\u001b[0m: Sat, 19 Dec 2026 16:24:04 GMT\r\n\u001b[1mContent-Type\u001b[0m: application/json; charset=utf-8\r\n\u001b[1mContent-Length\u001b[0m: 51\r\n\r\n{\"error\": \"본문이 JSON 형식이 아니에요\"}",
+    "server": [
+     "127.0.0.1 - - [19/Dec/2026 16:24:04] \"POST /orders HTTP/1.1\" 400 -"
+    ]
+   },
+   {
+    "cmd": "curl -i -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"menuId\": 9, \"qty\": 2}'",
+    "out": "HTTP/1.1 400 Bad Request\r\n\u001b[1mServer\u001b[0m: BaseHTTP Python/3.15.3\r\n\u001b[1mDate\u001b[0m: Sat, 19 Dec 2026 16:24:04 GMT\r\n\u001b[1mContent-Type\u001b[0m: application/json; charset=utf-8\r\n\u001b[1mContent-Length\u001b[0m: 38\r\n\r\n{\"error\": \"9번 메뉴는 없어요\"}",
+    "server": [
+     "127.0.0.1 - - [19/Dec/2026 16:24:04] \"POST /orders HTTP/1.1\" 400 -"
+    ]
+   },
+   {
+    "cmd": "curl localhost:8001/menus",
+    "out": "curl: (7) Failed to connect to localhost port 8001 after 0 ms: Couldn't connect to server",
+    "server": []
+   },
+   {
+    "cmd": "curl -i localhost:8000/menu",
+    "out": "HTTP/1.1 404 Not Found\r\n\u001b[1mServer\u001b[0m: BaseHTTP Python/3.15.3\r\n\u001b[1mDate\u001b[0m: Sat, 19 Dec 2026 16:24:05 GMT\r\n\u001b[1mContent-Type\u001b[0m: application/json; charset=utf-8\r\n\u001b[1mContent-Length\u001b[0m: 39\r\n\r\n{\"error\": \"/menu 주소가 없어요\"}",
+    "server": [
+     "127.0.0.1 - - [19/Dec/2026 16:24:05] \"GET /menu HTTP/1.1\" 404 -"
+    ]
+   },
+   {
+    "cmd": "curl -i -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": \"2\"}'",
+    "out": "HTTP/1.1 400 Bad Request\r\n\u001b[1mServer\u001b[0m: BaseHTTP Python/3.15.3\r\n\u001b[1mDate\u001b[0m: Sat, 19 Dec 2026 16:24:05 GMT\r\n\u001b[1mContent-Type\u001b[0m: application/json; charset=utf-8\r\n\u001b[1mContent-Length\u001b[0m: 45\r\n\r\n{\"error\": \"qty는 1 이상의 숫자예요\"}",
+    "server": [
+     "127.0.0.1 - - [19/Dec/2026 16:24:05] \"POST /orders HTTP/1.1\" 400 -"
+    ]
+   },
+   {
+    "stopped": [
+     "카페 연습 서버를 켰어요: http://localhost:8000/menus (멈추기: Ctrl+C)",
+     "127.0.0.1 - - [19/Dec/2026 16:24:03] \"GET / HTTP/1.1\" 404 -",
+     "127.0.0.1 - - [19/Dec/2026 16:24:03] \"POST /orders HTTP/1.1\" 415 -",
+     "127.0.0.1 - - [19/Dec/2026 16:24:04] \"POST /orders HTTP/1.1\" 400 -",
+     "127.0.0.1 - - [19/Dec/2026 16:24:04] \"POST /orders HTTP/1.1\" 400 -",
+     "127.0.0.1 - - [19/Dec/2026 16:24:04] \"POST /orders HTTP/1.1\" 400 -",
+     "127.0.0.1 - - [19/Dec/2026 16:24:05] \"GET /menu HTTP/1.1\" 404 -",
+     "127.0.0.1 - - [19/Dec/2026 16:24:05] \"POST /orders HTTP/1.1\" 400 -",
+     "",
+     "서버를 껐어요."
+    ]
+   }
+  ],
+  "twice": [
+   {
+    "cmd": "curl -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 2}'",
+    "out": "{\"id\": 1, \"menuId\": 1, \"qty\": 2, \"status\": \"접수\"}",
+    "server": [
+     "127.0.0.1 - - [19/Dec/2026 16:24:07] \"POST /orders HTTP/1.1\" 201 -"
+    ]
+   },
+   {
+    "cmd": "curl -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 2}'",
+    "out": "{\"id\": 2, \"menuId\": 1, \"qty\": 2, \"status\": \"접수\"}",
+    "server": [
+     "127.0.0.1 - - [19/Dec/2026 16:24:07] \"POST /orders HTTP/1.1\" 201 -"
+    ]
+   },
+   {
+    "cmd": "curl localhost:8000/orders",
+    "out": "[\n  {\"id\": 1, \"menuId\": 1, \"qty\": 2, \"status\": \"접수\"},\n  {\"id\": 2, \"menuId\": 1, \"qty\": 2, \"status\": \"접수\"}\n]",
+    "server": [
+     "127.0.0.1 - - [19/Dec/2026 16:24:07] \"GET /orders HTTP/1.1\" 200 -"
+    ]
+   },
+   {
+    "cmd": "curl -X PATCH localhost:8000/orders/1 -H \"Content-Type: application/json\" -d '{\"status\": \"완료\"}'",
+    "out": "{\"id\": 1, \"menuId\": 1, \"qty\": 2, \"status\": \"완료\"}",
+    "server": [
+     "127.0.0.1 - - [19/Dec/2026 16:24:08] \"PATCH /orders/1 HTTP/1.1\" 200 -"
+    ]
+   },
+   {
+    "cmd": "curl -X PATCH localhost:8000/orders/1 -H \"Content-Type: application/json\" -d '{\"status\": \"완료\"}'",
+    "out": "{\"id\": 1, \"menuId\": 1, \"qty\": 2, \"status\": \"완료\"}",
+    "server": [
+     "127.0.0.1 - - [19/Dec/2026 16:24:08] \"PATCH /orders/1 HTTP/1.1\" 200 -"
+    ]
+   },
+   {
+    "cmd": "curl -i -X DELETE localhost:8000/orders/2",
+    "out": "HTTP/1.1 204 No Content\r\n\u001b[1mServer\u001b[0m: BaseHTTP Python/3.15.3\r\n\u001b[1mDate\u001b[0m: Sat, 19 Dec 2026 16:24:08 GMT\r\n\r",
+    "server": [
+     "127.0.0.1 - - [19/Dec/2026 16:24:08] \"DELETE /orders/2 HTTP/1.1\" 204 -"
+    ]
+   },
+   {
+    "cmd": "curl -i -X DELETE localhost:8000/orders/2",
+    "out": "HTTP/1.1 404 Not Found\r\n\u001b[1mServer\u001b[0m: BaseHTTP Python/3.15.3\r\n\u001b[1mDate\u001b[0m: Sat, 19 Dec 2026 16:24:09 GMT\r\n\u001b[1mContent-Type\u001b[0m: application/json; charset=utf-8\r\n\u001b[1mContent-Length\u001b[0m: 38\r\n\r\n{\"error\": \"2번 주문은 없어요\"}",
+    "server": [
+     "127.0.0.1 - - [19/Dec/2026 16:24:09] \"DELETE /orders/2 HTTP/1.1\" 404 -"
+    ]
+   },
+   {
+    "cmd": "curl localhost:8000/orders",
+    "out": "[\n  {\"id\": 1, \"menuId\": 1, \"qty\": 2, \"status\": \"완료\"}\n]",
+    "server": [
+     "127.0.0.1 - - [19/Dec/2026 16:24:09] \"GET /orders HTTP/1.1\" 200 -"
+    ]
+   },
+   {
+    "stopped": [
+     "카페 연습 서버를 켰어요: http://localhost:8000/menus (멈추기: Ctrl+C)",
+     "127.0.0.1 - - [19/Dec/2026 16:24:06] \"GET / HTTP/1.1\" 404 -",
+     "127.0.0.1 - - [19/Dec/2026 16:24:07] \"POST /orders HTTP/1.1\" 201 -",
+     "127.0.0.1 - - [19/Dec/2026 16:24:07] \"POST /orders HTTP/1.1\" 201 -",
+     "127.0.0.1 - - [19/Dec/2026 16:24:07] \"GET /orders HTTP/1.1\" 200 -",
+     "127.0.0.1 - - [19/Dec/2026 16:24:08] \"PATCH /orders/1 HTTP/1.1\" 200 -",
+     "127.0.0.1 - - [19/Dec/2026 16:24:08] \"PATCH /orders/1 HTTP/1.1\" 200 -",
+     "127.0.0.1 - - [19/Dec/2026 16:24:08] \"DELETE /orders/2 HTTP/1.1\" 204 -",
+     "127.0.0.1 - - [19/Dec/2026 16:24:09] \"DELETE /orders/2 HTTP/1.1\" 404 -",
+     "127.0.0.1 - - [19/Dec/2026 16:24:09] \"GET /orders HTTP/1.1\" 200 -",
+     "",
+     "서버를 껐어요."
+    ]
+   }
+  ],
+  "flow": [
+   {
+    "cmd": "curl -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 2}'",
+    "out": "{\"id\": 1, \"menuId\": 1, \"qty\": 2, \"status\": \"접수\"}",
+    "server": [
+     "127.0.0.1 - - [19/Dec/2026 16:24:11] \"POST /orders HTTP/1.1\" 201 -"
+    ]
+   },
+   {
+    "cmd": "curl -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"menuId\": 3, \"qty\": 1}'",
+    "out": "{\"id\": 2, \"menuId\": 3, \"qty\": 1, \"status\": \"접수\"}",
+    "server": [
+     "127.0.0.1 - - [19/Dec/2026 16:24:11] \"POST /orders HTTP/1.1\" 201 -"
+    ]
+   },
+   {
+    "cmd": "curl -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"menuId\": 4, \"qty\": 1}'",
+    "out": "{\"id\": 3, \"menuId\": 4, \"qty\": 1, \"status\": \"접수\"}",
+    "server": [
+     "127.0.0.1 - - [19/Dec/2026 16:24:11] \"POST /orders HTTP/1.1\" 201 -"
+    ]
+   },
+   {
+    "cmd": "curl -X PATCH localhost:8000/orders/1 -H \"Content-Type: application/json\" -d '{\"status\": \"완료\"}'",
+    "out": "{\"id\": 1, \"menuId\": 1, \"qty\": 2, \"status\": \"완료\"}",
+    "server": [
+     "127.0.0.1 - - [19/Dec/2026 16:24:12] \"PATCH /orders/1 HTTP/1.1\" 200 -"
+    ]
+   },
+   {
+    "cmd": "curl -i -X DELETE localhost:8000/orders/3",
+    "out": "HTTP/1.1 204 No Content\r\n\u001b[1mServer\u001b[0m: BaseHTTP Python/3.15.3\r\n\u001b[1mDate\u001b[0m: Sat, 19 Dec 2026 16:24:12 GMT\r\n\r",
+    "server": [
+     "127.0.0.1 - - [19/Dec/2026 16:24:12] \"DELETE /orders/3 HTTP/1.1\" 204 -"
+    ]
+   },
+   {
+    "cmd": "curl localhost:8000/orders",
+    "out": "[\n  {\"id\": 1, \"menuId\": 1, \"qty\": 2, \"status\": \"완료\"},\n  {\"id\": 2, \"menuId\": 3, \"qty\": 1, \"status\": \"접수\"}\n]",
+    "server": [
+     "127.0.0.1 - - [19/Dec/2026 16:24:12] \"GET /orders HTTP/1.1\" 200 -"
+    ]
+   },
+   {
+    "stopped": [
+     "카페 연습 서버를 켰어요: http://localhost:8000/menus (멈추기: Ctrl+C)",
+     "127.0.0.1 - - [19/Dec/2026 16:24:10] \"GET / HTTP/1.1\" 404 -",
+     "127.0.0.1 - - [19/Dec/2026 16:24:11] \"POST /orders HTTP/1.1\" 201 -",
+     "127.0.0.1 - - [19/Dec/2026 16:24:11] \"POST /orders HTTP/1.1\" 201 -",
+     "127.0.0.1 - - [19/Dec/2026 16:24:11] \"POST /orders HTTP/1.1\" 201 -",
+     "127.0.0.1 - - [19/Dec/2026 16:24:12] \"PATCH /orders/1 HTTP/1.1\" 200 -",
+     "127.0.0.1 - - [19/Dec/2026 16:24:12] \"DELETE /orders/3 HTTP/1.1\" 204 -",
+     "127.0.0.1 - - [19/Dec/2026 16:24:12] \"GET /orders HTTP/1.1\" 200 -",
+     "",
+     "서버를 껐어요."
+    ]
+   }
+  ],
+  "zsh": [
+   {
+    "cmd": "curl localhost:8000/menus?maxPrice=5000",
+    "out": "zsh: no matches found: localhost:8000/menus?maxPrice=5000",
+    "server": []
+   },
+   {
+    "cmd": "curl \"localhost:8000/menus?maxPrice=5000\"",
+    "out": "[\n  {\"id\": 1, \"name\": \"아메리카노\", \"price\": 4500, \"soldOut\": false},\n  {\"id\": 2, \"name\": \"라떼\", \"price\": 5000, \"soldOut\": true},\n  {\"id\": 4, \"name\": \"녹차\", \"price\": 4800, \"soldOut\": false}\n]",
+    "server": [
+     "127.0.0.1 - - [19/Dec/2026 16:24:14] \"GET /menus?maxPrice=5000 HTTP/1.1\" 200 -"
+    ]
+   }
+  ]
+ },
+ "node": {
+  "get": {
+   "code": "async function main() {\n  const res = await fetch(\"http://localhost:8000/menus/2\");\n  console.log(res.status, res.ok);\n  const menu = await res.json();\n  console.log(menu);\n}\n\nmain();\n",
+   "out": "200 true\n{ id: 2, name: '라떼', price: 5000, soldOut: true }"
+  },
+  "post": {
+   "code": "async function main() {\n  const res = await fetch(\"http://localhost:8000/orders\", {\n    method: \"POST\",\n    headers: { \"Content-Type\": \"application/json\" },\n    body: JSON.stringify({ menuId: 3, qty: 1 }),\n  });\n  console.log(res.status, res.statusText);\n  console.log(res.headers.get(\"Location\"));\n  const order = await res.json();\n  console.log(order);\n}\n\nmain();\n",
+   "out": "201 Created\n/orders/1\n{ id: 1, menuId: 3, qty: 1, status: '접수' }"
+  },
+  "post_server": [
+   "127.0.0.1 - - [19/Dec/2026 16:24:16] \"GET /menus/2 HTTP/1.1\" 200 -",
+   "127.0.0.1 - - [19/Dec/2026 16:24:16] \"POST /orders HTTP/1.1\" 201 -"
+  ],
+  "nostr": {
+   "code": "async function main() {\n  const res = await fetch(\"http://localhost:8000/orders\", {\n    method: \"POST\",\n    headers: { \"Content-Type\": \"application/json\" },\n    body: { menuId: 3, qty: 1 },\n  });\n  console.log(res.status, res.statusText);\n  console.log(await res.json());\n}\n\nmain();\n",
+   "out": "400 Bad Request\n{ error: '본문이 JSON 형식이 아니에요' }"
+  },
+  "noheader": {
+   "code": "async function main() {\n  const res = await fetch(\"http://localhost:8000/orders\", {\n    method: \"POST\",\n    body: JSON.stringify({ menuId: 3, qty: 1 }),\n  });\n  console.log(res.status, res.statusText);\n  console.log(await res.json());\n}\n\nmain();\n",
+   "out": "415 Unsupported Media Type\n{ error: 'Content-Type이 application/json이 아니에요' }"
+  },
+  "notfound": {
+   "code": "async function main() {\n  const res = await fetch(\"http://localhost:8000/orders/9\", {\n    method: \"DELETE\",\n  });\n  console.log(\"여기까지 왔어요\");\n  console.log(res.status, res.ok);\n  console.log(await res.json());\n}\n\nmain();\n",
+   "out": "여기까지 왔어요\n404 false\n{ error: '9번 주문은 없어요' }"
+  },
+  "patch": {
+   "code": "async function main() {\n  const res = await fetch(\"http://localhost:8000/orders/1\", {\n    method: \"PATCH\",\n    headers: { \"Content-Type\": \"application/json\" },\n    body: JSON.stringify({ status: \"완료\" }),\n  });\n  console.log(res.status, await res.json());\n}\n\nmain();\n",
+   "out": "200 { id: 1, menuId: 3, qty: 1, status: '완료' }"
+  },
+  "server_log": [
+   "127.0.0.1 - - [19/Dec/2026 16:24:17] \"POST /orders HTTP/1.1\" 400 -",
+   "127.0.0.1 - - [19/Dec/2026 16:24:17] \"POST /orders HTTP/1.1\" 415 -",
+   "127.0.0.1 - - [19/Dec/2026 16:24:17] \"DELETE /orders/9 HTTP/1.1\" 404 -",
+   "127.0.0.1 - - [19/Dec/2026 16:24:17] \"PATCH /orders/1 HTTP/1.1\" 200 -"
+  ],
+  "off": {
+   "code": "async function main() {\n  const res = await fetch(\"http://localhost:8000/menus\");\n  console.log(res.status);\n}\n\nmain();\n",
+   "out": "node:internal/process/promises:324\n    triggerUncaughtException(err, true /* fromPromise */);\n    ^\n\n[TypeError: fetch failed] {\n  [cause]: Error: connect ECONNREFUSED 127.0.0.1:8000\n      at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2085:16) {\n    errno: -111,\n    code: 'ECONNREFUSED',\n    syscall: 'connect',\n    address: '127.0.0.1',\n    port: 8000\n  }\n}\n\nNode.js v26.15.1"
+  }
+ }
+}
