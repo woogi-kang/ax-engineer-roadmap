@@ -567,7 +567,7 @@ o.append(label(96, 900, "세 번 눌렀는데 0 그대로예요", RED, 28, fade(
 o.append(label(1004, 856, "index.html + style.css + main.js", JSC, 28, rise(3), mono=True))
 o.append(label(1004, 900, "같은 페이지에 JS 파일 하나를 더했어요", INK, 28, rise(3)))
 o.append(caption("누르면 바뀌는 일은 자바스크립트(JS)가 해요.", 975, 5))
-W("why", o, "HTML과 CSS 7강과 8강에서 꾸민 것처럼 HTML과 CSS로 우리 카페 페이지를 만들었어요. 한 잔 담기 버튼도 있어요. 그런데 세 번 눌러도 담은 잔은 0 그대로예요. HTML은 무엇이 있는지, CSS는 어떻게 보이는지만 정해요. 누르면 무언가를 하는 일은 맡지 않아요. 오른쪽은 똑같은 페이지에 main.js 파일 하나를 더한 거예요. 세 번 누르니 3이 됐어요. 버튼을 누르면 숫자가 올라가는 코드는 5강에서 직접 만들어요. 오늘은 그 코드를 읽을 수 있게 값과 변수부터 시작해요." + REALB, ("p1", "왜 필요한가"))
+W("why", o, "HTML과 CSS 7강과 8강에서 꾸민 것처럼 HTML과 CSS로 우리 카페 페이지를 만들었어요. 한 잔 담기 버튼도 있어요. 그런데 세 번 눌러도 담은 잔은 0 그대로예요. HTML은 무엇이 있는지, CSS는 어떻게 보이는지만 정해요. 누르면 무언가를 하는 일은 맡지 않아요. 오른쪽은 똑같은 페이지에 main.js 파일 하나를 더한 거예요. 세 번 누르니 3이 됐어요. 버튼을 누르면 숫자가 올라가는 코드는 9강에서 직접 만들어요. 오늘은 그 코드를 읽을 수 있게 값과 변수부터 시작해요." + REALB, ("p1", "왜 필요한가"))
 
 # big picture
 o = [sec("big")] + head("큰 그림", "자바스크립트는 브라우저에서도, 내 컴퓨터의 Node.js에서도 돌아요")
@@ -578,7 +578,7 @@ o.append(f'<div{rise(1)} style="position:absolute;left:96px;top:220px;width:520p
 o.append(f'<svg{WIPE(2)} viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none"><g fill="none" stroke="#C9CED8" stroke-width="5" stroke-linejoin="round">'
          '<path d="M630,450 C720,450 720,330 810,330"/><path d="M792,316 L812,330 L792,344"/>'
          '<path d="M630,550 C720,550 720,690 810,690"/><path d="M792,676 L812,690 L792,704"/></g></svg>')
-PLACES = [("브라우저", "index.html과 함께 페이지를 연 브라우저", "버튼을 누르면 화면이 바뀌어요", "5강에서", "#E8590C", "#FBE7DA", 220, 2, "Globe"),
+PLACES = [("브라우저", "index.html과 함께 페이지를 연 브라우저", "버튼을 누르면 화면이 바뀌어요", "8강에서", "#E8590C", "#FBE7DA", 220, 2, "Globe"),
           ("Node.js", "VS Code 터미널에서 node main.js", "console.log가 터미널에 찍혀요", "오늘부터", JSC, JSBG, 580, 3, "Code")]
 for nm, a, b, when, c, bg, y, od, ic in PLACES:
     o.append(f'<div{rise(od)} style="position:absolute;left:830px;top:{y}px;width:994px;height:300px;border-radius:20px;border:4px solid {c};background:#FFFFFF;display:flex;flex-direction:row;align-items:center;gap:36px;padding:0 44px">'
@@ -588,7 +588,7 @@ for nm, a, b, when, c, bg, y, od, ic in PLACES:
              + p(f"flex:none;font-size:26px;font-weight:700;color:#FFFFFF;background:{c};border-radius:999px;padding:6px 22px", e(when)) + '</div>')
 o.append(note(96, 810, 700, "둘 다 안에 같은 자바스크립트 엔진이 들어 있어서 문법이 똑같아요.", SUB, 26, fade(4)))
 o.append(caption("오늘은 Node.js로 터미널에서 실행하며 문법부터 익혀요.", 960, 5))
-W("big", o, "큰 그림이에요. 자바스크립트를 실행하는 곳은 두 군데예요. 하나는 브라우저예요. index.html과 함께 main.js를 받아서, 버튼을 누르면 화면을 바꾸는 일을 해요. 앞 장에서 본 카운터가 그 모습이고, 5강에서 직접 만들어요. 다른 하나는 Node.js예요. 내 컴퓨터에 설치해서 터미널에서 node main.js로 파일을 실행해요. 둘 다 안에 같은 자바스크립트 엔진이 들어 있어서 문법이 똑같아요. 그래서 오늘은 화면 걱정 없이 Node.js로 실행하면서 값과 변수부터 익혀요.")
+W("big", o, "큰 그림이에요. 자바스크립트를 실행하는 곳은 두 군데예요. 하나는 브라우저예요. index.html과 함께 main.js를 받아서, 버튼을 누르면 화면을 바꾸는 일을 해요. 앞 장에서 본 카운터가 그 모습이고, 9강에서 직접 만들어요. 다른 하나는 Node.js예요. 내 컴퓨터에 설치해서 터미널에서 node main.js로 파일을 실행해요. 둘 다 안에 같은 자바스크립트 엔진이 들어 있어서 문법이 똑같아요. 그래서 오늘은 화면 걱정 없이 Node.js로 실행하면서 값과 변수부터 익혀요.")
 
 # where it runs: python vs js
 o = [sec("where")] + head("큰 그림", "파이썬은 uv run, 자바스크립트는 node로 터미널에서 실행해요")
@@ -1146,7 +1146,7 @@ for k, (st, code, ttl, pre, hot) in enumerate(COLS):
              + p(f"font-size:24px;font-weight:700;color:{GR}", "이렇게 고쳐요") + p(f"font-family:{MONO};font-size:26px;font-weight:700;color:{INK}", e(fix))
              + p(f"font-size:23px;line-height:1.45;color:{SUB}", ["length는 값이 가진 정보라 부르지 않아요", "오류는 없지만 메서드 자체가 찍혀요. SQL 9강의 bound method와 같은 실수예요", "is not a function은 그런 메서드가 없다는 뜻이에요"][k]) + '</div>')
 o.append(caption("is not a function이 보이면 괄호와 철자부터 봐요.", 975, 4))
-W("e-paren", o, "괄호 때문에 나는 실수 세 가지예요. 첫째, length에 괄호를 붙이면 TypeError, menu.length is not a function이 나요. length는 함수가 아니라 값이 가진 정보라서 괄호를 붙이면 안 돼요. 둘째, 메서드에 괄호를 빼면 오류는 안 나지만 메서드 자체가 찍혀요. 대괄호 Function toUpperCase가 보이면 괄호를 빠뜨린 거예요. SQL 9강에서 fetchall 괄호를 빼서 bound method가 찍힌 것과 같은 실수예요. 셋째, toUpperCase의 C를 소문자로 쓰면 그런 메서드가 없어서 is not a function이 나요. JS는 대문자와 소문자를 구별해요. 회색 at 줄은 점선 칸 한 줄로 접었어요." + REAL)
+W("e-paren", o, "괄호 때문에 나는 실수 세 가지예요. 첫째, length에 괄호를 붙이면 TypeError, menu.length is not a function이 나요. length는 함수가 아니라 값이 가진 정보라서 괄호를 붙이면 안 돼요. 둘째, 메서드에 괄호를 빼면 오류는 안 나지만 메서드 자체가 찍혀요. 대괄호 Function toUpperCase가 보이면 괄호를 빠뜨린 거예요. SQL 9강에서 fetchone 괄호를 빼서 bound method가 찍힌 것과 같은 실수예요. 셋째, toUpperCase의 C를 소문자로 쓰면 그런 메서드가 없어서 is not a function이 나요. JS는 대문자와 소문자를 구별해요. 회색 at 줄은 점선 칸 한 줄로 접었어요." + REAL)
 
 # template in double quotes
 TE2 = code_of("template-err")
@@ -1225,7 +1225,7 @@ o.append(f'<div{rise(3)} style="position:absolute;left:1280px;top:220px;width:54
          + p(f"font-size:34px;font-weight:900;color:{INK}", "우리 카페") + p(f"font-size:24px;color:{GRAY}", "주문 영수증")
          + f'<div style="width:100%;border-top:3px dashed #C9CED8"></div>'
          + p(f"font-size:32px;font-weight:700;color:{INK}", "아메리카노 L 한 잔") + p(f"font-size:44px;font-weight:900;color:{OR}", "4500원") + '</div>')
-o.append(note(1280, 650, 544, "값만 바꾸면 같은 세 줄로 다른 주문을 찍어요. 화면에 그리는 법은 5강에서 배워요.", INK, 26, rise(4)))
+o.append(note(1280, 650, 544, "값만 바꾸면 같은 세 줄로 다른 주문을 찍어요. 화면에 그리는 법은 8강에서 배워요.", INK, 26, rise(4)))
 o.append(caption("const 네 개와 템플릿 문자열 세 줄이에요.", 975, 5))
 W("x-receipt", o, "첫 번째 실제 상황이에요. 우리 카페 주문 한 건을 영수증 세 줄로 찍어요. 가게 이름, 메뉴, 크기, 가격을 const 네 개에 담았어요. 그리고 템플릿 문자열 세 줄로 값을 끼워 넣었어요. 초록으로 칠한 변수 이름과 달러 중괄호가 짝이에요. 메뉴가 라떼로 바뀌어도 const 한 줄만 고치면 돼요. 지금은 터미널에만 찍지만, 5강에서는 브라우저 페이지 화면에 그리는 맛보기도 해요." + REAL, ("p7", "실제 상황"))
 

@@ -779,7 +779,7 @@ o.append(mono(1320, 220, ["axes[0]  왼쪽 칸", "axes[1]  오른쪽 칸"], 26, 
 o.append(note(1320, 340, 504, "오른쪽은 cmap을 안 적어서 matplotlib 기본 색(viridis)으로 칠했어요. 어두운 곳은 보라, 밝은 곳은 노랑이에요.", INK, 30, fade(1)))
 o.append(note(1320, 580, 504, "vmin, vmax를 안 적으면 그 사진의 가장 작은 값과 큰 값에 맞춰요. 사진마다 기준이 달라져요.", INK, 30, fade(2)))
 o.append(caption("숫자는 그대로예요. 색을 칠하는 규칙만 바뀌었어요.", 950, 3))
-W("cmap", o, "같은 0번 사진을 두 칸에 그렸어요. 3강의 plt.subplots(1, 2)처럼 그림판을 두 칸으로 나눴어요. 왼쪽은 cmap gray와 vmin, vmax를 적었고, 오른쪽은 아무것도 안 적었어요. 오른쪽은 matplotlib의 기본 색표인 viridis로 칠해서 보라와 노랑이 나와요. 숫자 표는 똑같고 색을 칠하는 규칙만 달라요. vmin과 vmax를 안 적으면 사진마다 그 사진의 가장 작은 값을 가장 어둡게, 가장 큰 값을 가장 밝게 칠해요. 사진끼리 밝기를 비교하려면 0과 1로 기준을 고정하는 게 좋아요." + IMGN)
+W("cmap", o, "같은 0번 사진을 두 칸에 그렸어요. 2강의 plt.subplots(1, 2)처럼 그림판을 두 칸으로 나눴어요. 왼쪽은 cmap gray와 vmin, vmax를 적었고, 오른쪽은 아무것도 안 적었어요. 오른쪽은 matplotlib의 기본 색표인 viridis로 칠해서 보라와 노랑이 나와요. 숫자 표는 똑같고 색을 칠하는 규칙만 달라요. vmin과 vmax를 안 적으면 사진마다 그 사진의 가장 작은 값을 가장 어둡게, 가장 큰 값을 가장 밝게 칠해요. 사진끼리 밝기를 비교하려면 0과 1로 기준을 고정하는 게 좋아요." + IMGN)
 
 o = [sec("person")] + head(EB2, "한 사람의 사진 10장만 골라서 그려요", K2)
 CFS[0] = 28
@@ -929,7 +929,7 @@ for k, (en, ko, d_, c_) in enumerate(PARTS):
     x_ += w_ + 110
 o.append(note(96, 780, 1728, "1강의 LinearRegression은 Regression(회귀)으로 끝나서 숫자를 맞혀요. 이름 끝을 보면 회귀 모델인지 분류 모델인지 알 수 있어요.", INK, 30, fade(5)))
 o.append(caption("이웃 K장에게 물어서 고르는 분류기, 줄여서 KNN이에요.", 950, 6))
-W("knnname", o, "KNN 모델을 불러와요. scikit-learn의 neighbors 서랍에 있어요. 이름을 쪼개 읽으면 하는 일이 보여요. K는 몇 장에게 물을지 정하는 숫자, Neighbors는 이웃, Classifier는 분류기예요. 대문자로 시작하니 파이썬 프로그래밍 17강에서 배운 클래스이고, 1강의 LinearRegression처럼 괄호를 붙여 모델을 만들어요. LinearRegression은 끝이 Regression이라 숫자를 맞히는 회귀 모델이고, 이 모델은 끝이 Classifier라 번호를 고르는 분류 모델이에요.")
+W("knnname", o, "KNN 모델을 불러와요. scikit-learn의 neighbors 서랍에 있어요. 이름을 쪼개 읽으면 하는 일이 보여요. K는 몇 장에게 물을지 정하는 숫자, Neighbors는 이웃, Classifier는 분류기예요. 대문자로 시작하니 파이썬 프로그래밍 13강에서 배운 클래스이고, 1강의 LinearRegression처럼 괄호를 붙여 모델을 만들어요. LinearRegression은 끝이 Regression이라 숫자를 맞히는 회귀 모델이고, 이 모델은 끝이 Classifier라 번호를 고르는 분류 모델이에요.")
 
 o = [sec("known")] + head(EB4, "229번 사진을 빼 두고, 나머지 399장만 보여 줘요", K4)
 CFS[0] = 26

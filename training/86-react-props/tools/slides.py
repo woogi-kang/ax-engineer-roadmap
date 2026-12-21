@@ -160,7 +160,7 @@ o.append(sat_label(PXR, 350, "오늘 적은 props", VAL, rise(3)))
 o.append(codebox(PXR, 390, 494, '<MenuCard\n  name="라떼"\n  price={5000}\n/>', VAL, 3, 22))
 o.append(note(PXR, 560, 494, "속성 이름(name, price)은 내가 정해요. 받는 쪽도 같은 이름으로 꺼내요.", SUB, 24, rise(3)))
 o.append(why("속성으로 넘기면 MenuCard 하나로 메뉴마다 다른 카드를 그려요.", 4))
-W("send", o, "넘기는 쪽부터 봐요. MenuList에서 MenuCard를 부를 때 태그 안에 name=\"아메리카노\"처럼 적어요. HTML과 CSS 1강에서 img 태그에 src와 width를 적던 모양과 같아요. 다른 점이 하나 있어요. 글자는 큰따옴표로 감싸고, 숫자는 중괄호로 감싸요. 3강에서 JSX 안의 중괄호는 JS 값을 넣는 자리라고 했어요. 그래서 price={4500}은 글자 4500이 아니라 숫자 4500을 넘겨요. 속성 이름 name과 price는 정해진 이름이 아니라 내가 지은 이름이에요. 받는 쪽에서도 같은 이름으로 꺼내요." + PRET)
+W("send", o, "넘기는 쪽부터 봐요. MenuList에서 MenuCard를 부를 때 태그 안에 name=\"아메리카노\"처럼 적어요. HTML과 CSS 3강에서 img 태그에 src와 width를 적던 모양과 같아요. 다른 점이 하나 있어요. 글자는 큰따옴표로 감싸고, 숫자는 중괄호로 감싸요. 3강에서 JSX 안의 중괄호는 JS 값을 넣는 자리라고 했어요. 그래서 price={4500}은 글자 4500이 아니라 숫자 4500을 넘겨요. 속성 이름 name과 price는 정해진 이름이 아니라 내가 지은 이름이에요. 받는 쪽에서도 같은 이름으로 꺼내요." + PRET)
 
 o = [sec("receive")] + head(P2, "자식은 매개변수 props로 받고, 점으로 꺼내요")
 er = eds("props", MC, top=196, w=1180, fs=25)

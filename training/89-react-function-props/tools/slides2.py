@@ -57,7 +57,7 @@ for k, r_ in enumerate(VS):
     rows_.append(f'<div style="height:{70 if hd else 120}px;display:flex;flex-direction:row;align-items:center;border-top:2px solid {LINE}">' + cells + '</div>')
 o.append(f'<div{STAGGER(1, 80)} style="position:absolute;left:96px;top:210px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
 o.append(tag(96, 900, "셋 다 '나중에 불러 줘'라며 함수를 건네요. 10강은 부르는 쪽이 내가 만든 컴포넌트예요", INK, 2, 30, lead=False))
-W("vs", o, "오늘 배운 모양을 앞 챕터와 나란히 놓아 봐요. 자바스크립트 4강의 setTimeout은 2초 뒤에 부를 함수를 받았어요. 자바스크립트 9강의 addEventListener는 버튼을 누르면 부를 함수를 받았어요. 10강의 MenuList와 MenuCard는 담기를 누르면 부를 함수를 onAdd로 받아요. 셋 모두 넘길 때는 괄호 없이 이름만 적어요. 다른 점은 부르는 쪽이에요. 자바스크립트 4강은 Node, 자바스크립트 9강은 브라우저가 불렀고, 10강은 우리가 만든 MenuCard가 불러요. 자바스크립트 9강에서는 브라우저가 event 객체를 넣어 줬고, 10강에서는 카드가 직접 메뉴 번호를 넣어 불러요.")
+W("vs", o, "오늘 배운 모양을 앞 챕터와 나란히 놓아 봐요. 자바스크립트 4강의 setTimeout은 2초 뒤에 부를 함수를 받았어요. 자바스크립트 9강의 addEventListener는 버튼을 누르면 부를 함수를 받았어요. 10강의 MenuList와 MenuCard는 담기를 누르면 부를 함수를 onAdd로 받아요. 셋 모두 넘길 때는 괄호 없이 이름만 적어요. 다른 점은 부르는 쪽이에요. 자바스크립트 4강은 Node, 자바스크립트 9강은 브라우저가 불렀고, React 10강은 우리가 만든 MenuCard가 불러요. 자바스크립트 9강에서는 브라우저가 event 객체를 넣어 줬고, React 10강에서는 카드가 직접 메뉴 번호를 넣어 불러요.")
 
 # =====================================================================================================================
 # Part 5: errors
