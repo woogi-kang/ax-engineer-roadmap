@@ -12,15 +12,33 @@
 
 ## 완성하면
 
-주소 세 개짜리 게시판이 생겨요.
+Next 서버가 `data/posts.json`의 모집 글을 읽어 목록과 상세 화면을 HTML로 만들어 브라우저에 넘기고, 브라우저의 글쓰기 폼과 마감 버튼은 Server Action으로 서버에 저장을 맡겨요. 주소는 `/`(목록), `/posts/p3`(상세), `/new`(글쓰기) 세 개예요. 색과 꾸밈(className)은 마음대로 골라도 돼요.
 
-| 주소 | 화면 |
-| --- | --- |
-| `/` | 모집 글 목록. 위쪽 검색칸에 "파이썬"을 치면 제목이나 주제에 파이썬이 든 글만 남고, 정렬 상자로 남은 자리가 많은 순서로 바꿀 수 있어요. 주소가 `/?q=파이썬&sort=seats`처럼 바뀌어서 새 탭에서 열어도 같은 결과예요. |
-| `/posts/p3` | 글 하나의 상세 페이지. 신청 버튼을 누르면 인원이 하나 늘고, 글쓴이 메뉴의 마감 버튼은 서버 답을 기다리지 않고 먼저 바뀌어요. 탭 제목에도 글 제목이 들어가요. |
-| `/new` | 글쓰기 폼. 빈칸이나 잘못된 값으로 보내면 칸마다 빨간 안내가 나오고, 맞게 보내면 새 글의 상세 페이지로 가요. 새 글은 `data/posts.json` 맨 앞에 저장돼요. |
+![완성 화면: 검색칸에 "파이썬"을 넣고 남은 자리 많은 순으로 정렬한 모집 글 목록](./img/study-board-list.png)
 
-없는 글(`/posts/p99`)에는 "찾는 글이 없어요." 화면이 나오고, 글을 읽는 동안에는 "모집 글을 불러오는 중이에요…"가 먼저 보여요. 마지막에 `npm run build`를 치면 Route 표가 이렇게 나와요.
+**기대 결과**
+- `npm run dev` 뒤 `/`에 글이 새 글부터 나와요. 시작 파일의 6개는 "주말 아침 SQL 문제 풀이"(p6)부터 "SQL 기초 문법 한 바퀴"(p1)까지이고, 마감한 p2 줄 끝에만 `· 마감`이 붙어요.
+- `/?q=파이썬&sort=seats`를 새 탭에서 열면 "파이썬 클래스 복습 모임", "파이썬 데이터 분석 스터디" 두 글이 이 순서로 나와요.
+- `/posts/p3`에서 "신청하기"를 누르면 옆의 `1 / 5명`이 `2 / 5명`으로, 버튼은 "신청 취소"로 바뀌어요. 글쓴이 메뉴의 "모집 중" 버튼은 누르자마자 "마감"으로 바뀌어요.
+- `/new`에서 빈칸으로 보내면 칸마다 빨간 안내가 나오고 적은 값이 남아요. 맞게 보내면 새 글의 상세 페이지로 가고, `data/posts.json` 맨 앞에 그 글이 저장돼요.
+- `/posts/p99`에는 "찾는 글이 없어요."가 나오고, 글을 읽는 동안에는 "모집 글을 불러오는 중이에요…"가 먼저 보여요.
+- `npm run build`가 통과하고, `/posts/p3`의 탭 제목이 `Next.js 처음부터 같이 읽기 | 스터디 모집`이에요.
+
+**결과물**
+| 파일 | 자리 | 내용 |
+| --- | --- | --- |
+| `posts.json` | `data/` | 모집 글. 시작 파일의 6개 앞에 새 글이 쌓여요 |
+| `posts.ts` | `data/` | `getPosts`, `addPost`, `togglePostClosed` |
+| `layout.tsx` | `app/` | 메뉴 줄, 탭 제목 틀(`template`) |
+| `page.tsx` | `app/` | 목록 `/`, 검색어와 정렬 |
+| `page.tsx` | `app/posts/[id]/` | 상세 페이지, 글 제목을 탭 제목으로 |
+| `page.tsx` | `app/new/` | 글쓰기 페이지 |
+| `loading.tsx`, `error.tsx`, `not-found.tsx` | `app/` | 기다림, 오류, 없는 주소 화면 |
+| `actions.ts` | `app/` | Server Action `createPost`, `toggleClosed` |
+| `JoinButton.tsx`, `CloseButton.tsx`, `PostForm.tsx`, `PostFilter.tsx` | `components/` | `"use client"` 컴포넌트 넷 |
+| Vercel 주소 | 배포 | 목록, 상세, 검색이 열려요 |
+
+마지막에 `npm run build`를 치면 Route 표가 이렇게 나와요.
 
 ```text
 Route (app)
@@ -33,7 +51,8 @@ Route (app)
 
 ## 준비
 
-- [설치와 프로젝트 구조](../../95-nextjs-setup)처럼 Node.js 26에서 홈 폴더에 `npx create-next-app@latest study-board`를 치고 "Yes, use recommended defaults"를 골라요. 카페 예제 `~/next-cafe`와는 따로 만들어요.
+- `node -v`가 `v26`으로 시작하는지 봐요(예: `v26.14.0`). 버전이 다르면 [Node.js와 npm 설치](../../80-nvm-npm)의 nvm으로 바꿔요.
+- 홈 폴더에서 `npx create-next-app@latest study-board`를 치고 "Yes, use recommended defaults"를 골라요. 카페 예제 `~/next-cafe`와는 따로 만들어요.
 - `cd study-board` 뒤 `mkdir data`로 폴더를 만들고, 시작 파일 [posts.json](./starter/posts.json)을 받아 `data/posts.json`에 넣어요. 모집 글 6개가 최신 글부터 들어 있어요.
 - 글 하나는 이런 모양이에요. 칸 이름과 모양은 바꾸지 않아요. 다음 Supabase 미니 프로젝트에서 이 모양 그대로 데이터베이스로 옮겨요.
 
@@ -59,10 +78,23 @@ Route (app)
 
 ### 1. 폴더로 주소 셋을 만들어요
 
-- `app/page.tsx`는 `h1` 하나(스터디 모집)만 남기고 줄여요.
-- `app/posts/[id]/page.tsx`와 `app/new/page.tsx`를 만들어요. 상세 페이지는 일단 `params`에서 꺼낸 `id`를 `<h1>{id}번 글</h1>`처럼 그대로 보여 줘요.
-- `app/layout.tsx`의 `html`을 `lang="ko"`로 바꾸고, `{children}` 위에 `Link`로 "모집 글"(`/`)과 "글쓰기"(`/new`) 메뉴 줄을 한 번만 적어요.
-- `/`, `/new`, `/posts/p3`, `/posts/아무거나`를 열어 봐요. 마지막 둘은 주소의 `id`가 그대로 보여요.
+**목표**: `/`, `/new`, `/posts/글번호` 세 주소가 열리고, 모든 화면 맨 위에 같은 메뉴 줄이 보여요.
+
+**할 일**
+1. `app/page.tsx`는 `h1` 하나(스터디 모집)만 남기고 줄여요.
+2. `app/posts/[id]/page.tsx`와 `app/new/page.tsx`를 만들어요.
+3. 상세 페이지는 `params`에서 꺼낸 `id`를 `<h1>{id}번 글</h1>`처럼 그대로 보여 줘요.
+4. `app/layout.tsx`의 `html`을 `lang="ko"`로 바꿔요.
+5. `app/layout.tsx`의 `{children}` 위에 `Link`로 "모집 글"(`/`)과 "글쓰기"(`/new`) 메뉴 줄을 한 번만 적어요.
+6. `/`, `/new`, `/posts/p3`, `/posts/아무거나`를 차례로 열어요.
+
+**꼭 지킬 것**
+- 상세 페이지 폴더 이름은 대괄호까지 `[id]`예요. 주소의 글 번호가 `params`의 `id`로 들어와요.
+- 메뉴 줄은 `app/layout.tsx`에만 적어요. 페이지마다 따로 적지 않아요.
+
+**완료 기준**
+- `/posts/p3`에는 `p3번 글`, `/posts/아무거나`에는 `아무거나번 글`이 보여요.
+- `/`, `/new`, `/posts/p3` 세 화면 모두 맨 위에 "모집 글", "글쓰기" 메뉴 줄이 있어요.
 
 <details><summary>힌트</summary>
 
@@ -74,10 +106,22 @@ Route (app)
 
 ### 2. 기다림, 오류, 없는 주소 화면을 만들어요
 
-- `app/loading.tsx`에 "모집 글을 불러오는 중이에요…" 한 줄을 그려요.
-- `app/error.tsx`에 "글을 불러오지 못했어요."와 다시 시도 버튼을 그려요. 버튼은 `retry()`를 불러요.
-- `app/not-found.tsx`에 "찾는 글이 없어요."와 목록으로 가는 `Link`를 그려요.
-- 확인은 잠깐 넣었다 빼는 줄로 해요. `app/page.tsx`를 `async`로 바꾸고 `await new Promise((r) => setTimeout(r, 2000));`를 넣으면 2초 동안 기다림 화면이 나와요. 그 줄 대신 `throw new Error("시험");`을 넣으면 오류 화면이 나와요. 아무 데도 맞지 않는 `/hello`를 열면 없는 주소 화면이 나와요. 확인했으면 넣은 줄은 지워요.
+**목표**: 글을 읽는 동안, 오류가 났을 때, 없는 주소를 열었을 때 보일 화면 세 개가 `app` 바로 아래에 생겨요.
+
+**할 일**
+1. `app/loading.tsx`에 "모집 글을 불러오는 중이에요…" 한 줄을 그려요.
+2. `app/error.tsx`에 "글을 불러오지 못했어요."와 다시 시도 버튼을 그려요. 버튼은 `retry()`를 불러요.
+3. `app/not-found.tsx`에 "찾는 글이 없어요."와 목록으로 가는 `Link`를 그려요.
+4. `app/page.tsx`를 `async`로 바꾸고 `await new Promise((r) => setTimeout(r, 2000));`를 잠깐 넣은 뒤 `/`를 새로 고쳐요.
+5. 그 줄 대신 `throw new Error("시험");`을 넣고 `/`를 새로 고쳐요.
+6. 아무 데도 맞지 않는 `/hello`를 열어요.
+7. 4번과 5번에서 넣은 줄을 지워요.
+
+**완료 기준**
+- 기다리는 줄을 넣었을 때 `/`에 2초 동안 "모집 글을 불러오는 중이에요…"가 나와요.
+- `throw` 줄을 넣었을 때 "글을 불러오지 못했어요."와 다시 시도 버튼이 나와요.
+- `/hello`에 "찾는 글이 없어요."와 목록으로 가는 링크가 나와요.
+- 넣은 줄을 지우면 `/`가 바로 "스터디 모집" 제목을 보여 줘요.
 
 <details><summary>힌트</summary>
 
@@ -89,14 +133,30 @@ Route (app)
 
 ### 3. 서버에서 글을 읽고, 신청 버튼만 브라우저로 보내요
 
-- `data/posts.ts`를 만들어요. 글 모양 `type Post`, `readFile`로 `data/posts.json`을 읽는 `readPosts()`, 그리고 `"use cache"`, `cacheLife("hours")`, `cacheTag("posts")`를 단 `getPosts()`를 적어요. 카페의 `data/menus.ts`와 같은 모양이에요.
-- `/`는 `getPosts()`로 받은 글을 `map`으로 그려요. 글마다 제목은 `/posts/글번호`로 가는 `Link`이고, 그 아래에 `파이썬 · 온라인 · 3/8명`처럼 주제, 모일 곳, 인원을 적어요. 마감한 글에는 `· 마감`을 붙여요.
-- 상세 페이지는 `find`로 주소의 `id`와 같은 글을 찾아 제목, 주제, 모일 곳, 날짜, 소개를 그려요. 없으면 `notFound()`를 불러요.
-- `components/JoinButton.tsx`만 `"use client"`로 만들어요. 서버 page가 `capacity`, `joined`, `closed`를 props로 넘기고, 버튼은 `useState`로 신청했는지만 기억해요.
-  - 누르면 "신청하기"가 "신청 취소"로 바뀌고 `5 / 6명`처럼 인원이 하나 늘어요. 다시 누르면 되돌아가요.
-  - 자리가 다 찼으면 회색 "자리가 없어요" 버튼이 되고 눌리지 않아요.
-  - 마감한 글이면 버튼 대신 "모집이 끝났어요"를 보여 줘요.
-- `getPosts()` 안에 `console.log("posts.json에서 글을 읽어요");`를 넣어 두고, 이 줄이 브라우저 Console이 아니라 `npm run dev` 터미널에 찍히는지 봐요. 소스 보기(`Ctrl+U`)에도 글 제목이 이미 들어 있어요.
+**목표**: 서버가 `data/posts.json`의 글로 목록과 상세 페이지를 그리고, 신청 버튼 하나만 브라우저에서 움직여요.
+
+**할 일**
+1. `data/posts.ts`를 만들어요. 글 모양 `type Post`, `readFile`로 `data/posts.json`을 읽는 `readPosts()`, 그리고 `"use cache"`, `cacheLife("hours")`, `cacheTag("posts")`를 단 `getPosts()`를 적어요. [폼과 Server Action](../../104-next-server-actions)에서 고친 카페의 `data/menus.ts`와 같은 모양이에요.
+2. `/`는 `getPosts()`로 받은 글을 `map`으로 그려요. 글마다 제목은 `/posts/글번호`로 가는 `Link`이고, 그 아래에 `파이썬 · 온라인 · 3/8명`처럼 주제, 모일 곳, 인원(신청한 수/모집 인원)을 적어요. 마감한 글에는 `· 마감`을 붙여요.
+3. 상세 페이지는 `find`로 주소의 `id`와 같은 글을 찾아 제목, 주제, 모일 곳, 날짜, 소개를 그려요. 없으면 `notFound()`를 불러요.
+4. `components/JoinButton.tsx`만 `"use client"`로 만들어요. 서버 page가 `capacity`, `joined`, `closed`를 props로 넘기고, 버튼은 `useState`로 신청했는지만 기억해요.
+   - 버튼 옆에 `1 / 5명`처럼 인원을 적어요. 누르면 "신청하기"가 "신청 취소"로 바뀌고 인원이 하나 늘어요. 다시 누르면 되돌아가요.
+   - 자리가 다 찼으면 회색 "자리가 없어요" 버튼이 되고 눌리지 않아요.
+   - 마감한 글이면 버튼 대신 "모집이 끝났어요"를 보여 줘요.
+5. `getPosts()` 안에 `console.log("posts.json에서 글을 읽어요");`를 넣어 둬요.
+6. `/`를 새로 고친 뒤 브라우저 Console, `npm run dev` 터미널, 소스 보기(`Ctrl+U`)를 차례로 열어요.
+
+**꼭 지킬 것**
+- `"use client"`는 `components/JoinButton.tsx`에만 붙여요. page 파일과 `data/posts.ts`는 서버에서 돌아요.
+- 인원은 예시 답안에서 두 곳의 모양이 달라요. 목록은 빈칸 없이 `3/8명`, 신청 버튼 옆은 빈칸을 넣어 `1 / 5명`이에요. 한쪽으로 맞춰도 괜찮아요.
+
+**완료 기준**
+- `/`에 글 6개가 p6("주말 아침 SQL 문제 풀이")부터 p1("SQL 기초 문법 한 바퀴")까지 나오고, p2 줄만 `파이썬 · 강남역 · 6/6명 · 마감`처럼 `· 마감`으로 끝나요.
+- `/posts/p3`에서 "신청하기"를 누르면 `1 / 5명`이 `2 / 5명`으로, 버튼이 "신청 취소"로 바뀌어요. 새로 고치면 `1 / 5명`으로 돌아가요.
+- `/posts/p5`는 `4 / 4명` 옆에 회색 "자리가 없어요", `/posts/p2`는 "모집이 끝났어요"가 보여요.
+- `posts.json에서 글을 읽어요`는 `npm run dev` 터미널에만 찍히고 브라우저 Console에는 없어요. 소스 보기에 글 제목이 이미 들어 있어요.
+
+![app 폴더의 파일이 어느 주소를 맡고, 어느 파일이 서버에서, 어느 파일이 브라우저에서 도는지 보여 주는 대응도](./img/study-board-routes.png)
 
 <details><summary>힌트</summary>
 
@@ -108,16 +168,31 @@ Route (app)
 
 ### 4. 글쓰기 폼을 Server Action으로 만들어요
 
-- `npm install zod`로 Zod를 넣어요.
-- `data/posts.ts`에 `addPost(title, topic, place, capacity, body)`를 더해요. 번호는 `p` 뒤에 글 수 더하기 1, `joined`는 0, `closed`는 `false`예요. 새 글을 `[post, ...posts]`로 맨 앞에 넣어 다시 써요. 그러면 파일 순서가 곧 최신순이에요.
-- `app/actions.ts` 맨 위에 `"use server";`를 적고 `createPost(prevState, formData)`를 만들어요. 다섯 칸을 Zod 스키마로 검사해요.
-  - 제목: 1자에서 40자까지
-  - 주제, 모일 곳: 비우면 안 돼요
-  - 인원: 2명에서 20명 사이의 정수
-  - 소개: 10자 이상
-- 검사에 걸리면 `message`, `z.flattenError(...).fieldErrors`로 만든 `errors`, 적은 값 `values`를 돌려줘요. 통과하면 `addPost`로 저장하고 `updateTag("posts")`를 부른 뒤 `redirect`로 새 글의 상세 페이지로 보내요.
-- `components/PostForm.tsx`는 `"use client"`와 `useActionState`로 만들어요. 칸마다 아래에 첫 번째 오류를 빨간 글씨로 그리고, `defaultValue={state.values?.title}`처럼 적은 값을 되살려요. 보내는 동안에는 버튼을 회색으로 막아요. `app/new/page.tsx`는 이 폼을 그려요.
-- 모두 비우고 보내 봐요. 맞게 채워 보내면 새 글 상세 페이지로 가고, 목록 맨 위에 새 글이 보이고, `data/posts.json` 맨 앞에 칸이 생겨요.
+**목표**: `/new`의 폼이 Server Action으로 다섯 칸을 검사하고, 맞으면 새 글을 `data/posts.json` 맨 앞에 저장한 뒤 그 글의 상세 페이지로 가요.
+
+**할 일**
+1. `npm install zod`로 Zod를 넣어요.
+2. `data/posts.ts`에 `addPost(title, topic, place, capacity, body)`를 더해요. 번호는 `p` 뒤에 글 수 더하기 1, `joined`는 0, `closed`는 `false`예요. 새 글을 `[post, ...posts]`로 맨 앞에 넣어 다시 써요. 그러면 파일 순서가 곧 최신순이에요.
+3. `app/actions.ts` 맨 위에 `"use server";`를 적고 `createPost(prevState, formData)`를 만들어요. 다섯 칸을 Zod 스키마로 검사해요. 괄호 안은 예시 답안의 안내 문구예요.
+   - 제목: 1자에서 40자까지 ("제목을 적어 주세요", "제목은 40자까지 적을 수 있어요")
+   - 주제, 모일 곳: 비우면 안 돼요 ("주제를 적어 주세요", "모일 곳을 적어 주세요")
+   - 인원: 2명에서 20명 사이의 정수 ("인원은 숫자로 적어 주세요", "인원은 정수로 적어 주세요", "인원은 2명 이상이어야 해요", "인원은 20명까지 받을 수 있어요")
+   - 소개: 10자 이상 ("소개는 10자 이상 적어 주세요")
+4. 검사에 걸리면 `message`("입력한 내용을 확인해 주세요"), `z.flattenError(...).fieldErrors`로 만든 `errors`, 적은 값 `values`를 돌려줘요. 통과하면 `addPost`로 저장하고 `updateTag("posts")`를 부른 뒤 `redirect`로 새 글의 상세 페이지로 보내요.
+5. `components/PostForm.tsx`는 `"use client"`와 `useActionState`로 만들어요. 칸마다 아래에 첫 번째 오류를 빨간 글씨로 그리고, `defaultValue={state.values?.title}`처럼 적은 값을 되살려요. 보내는 동안에는 버튼을 회색으로 막아요.
+6. `app/new/page.tsx`에서 이 폼을 그려요.
+7. 제목과 모일 곳을 비우고 인원 `1`, 소개 `짧아요`로 보내요.
+8. 다섯 칸을 맞게 채워 다시 보내요.
+
+**꼭 지킬 것**
+- 폼 칸의 `name`은 `title`, `topic`, `place`, `capacity`, `body`예요. `posts.json`의 칸 이름과 같게 둬요.
+- 안내 문구를 위와 다르게 적어도 되지만, 그러면 아래 완료 기준의 문구도 내 문구로 바꿔 봐요.
+
+**완료 기준**
+- 7번에서는 저장되지 않고, 칸 아래에 "제목을 적어 주세요", "모일 곳을 적어 주세요", "인원은 2명 이상이어야 해요", "소개는 10자 이상 적어 주세요"가 나와요. 인원 칸의 `1`과 소개 칸의 `짧아요`는 그대로 남아요.
+- 8번에서는 `/posts/p7`로 가요. `/` 맨 위에 새 글이 보이고, `data/posts.json` 맨 앞에 `"id": "p7"` 글이 생겨요.
+
+![제목·모일 곳이 비고 인원과 소개가 짧아 칸마다 빨간 안내가 붙은 글쓰기 폼](./img/study-board-form-errors.png)
 
 <details><summary>힌트</summary>
 
@@ -129,11 +204,27 @@ Route (app)
 
 ### 5. 모집 마감 버튼을 먼저 바꿔 보여 줘요
 
-- `data/posts.ts`에 `togglePostClosed(id)`를 더해요. 그 글의 `closed`를 뒤집어 다시 써요. 없는 번호면 `throw`해요.
-- `app/actions.ts`에 Server Action `toggleClosed(id)`를 더해요. 저장한 뒤 `updateTag("posts")`를 불러요.
-- `components/CloseButton.tsx`를 `"use client"`로 만들어 상세 페이지 아래 "글쓴이 메뉴" 옆에 둬요. `useOptimistic`으로 누르자마자 "모집 중"과 "마감"을 바꿔 보여 주고, `useTransition`의 `isPending`으로 "저장하는 중"을 보여 줘요. 서버가 실패하면 "서버에 저장하지 못해서 되돌렸어요"를 띄워요.
-- 마감하면 신청 버튼 자리가 "모집이 끝났어요"로 바뀌고, 목록에도 `· 마감`이 붙는지 봐요.
-- `toggleClosed` 안에 2초 기다리는 줄을 잠깐 넣어 버튼이 먼저 바뀌는 것을, `throw new Error("시험");`을 잠깐 넣어 원래 값으로 되돌아가는 것을 확인하고 지워요.
+**목표**: 상세 페이지의 마감 버튼이 서버 답을 기다리지 않고 먼저 바뀌고, 서버가 실패하면 원래 값으로 돌아와요.
+
+**할 일**
+1. `data/posts.ts`에 `togglePostClosed(id)`를 더해요. 그 글의 `closed`를 뒤집어 다시 써요. 없는 번호면 `throw`해요.
+2. `app/actions.ts`에 Server Action `toggleClosed(id)`를 더해요. 저장한 뒤 `updateTag("posts")`를 불러요.
+3. `components/CloseButton.tsx`를 `"use client"`로 만들어 상세 페이지 아래 "글쓴이 메뉴" 옆에 둬요.
+4. `useOptimistic`으로 누르자마자 "모집 중"과 "마감"을 바꿔 보여 주고, `useTransition`의 `isPending`으로 "저장하는 중"을 보여 줘요. 서버가 실패하면 "서버에 저장하지 못해서 되돌렸어요"를 띄워요.
+5. `/posts/p3`에서 버튼을 눌러 마감한 뒤 `/`로 가요.
+6. `toggleClosed` 안에 2초 기다리는 줄을 잠깐 넣고 다시 눌러요.
+7. 그 줄 대신 `throw new Error("시험");`을 넣고 눌러요.
+8. 넣은 줄을 지워요.
+
+**꼭 지킬 것**
+- 함수 이름 `togglePostClosed(id)`, `toggleClosed(id)`는 바꾸지 않아요. 다음 Supabase 미니 프로젝트가 이 이름을 그대로 써요.
+
+**완료 기준**
+- 5번에서 버튼이 "마감"이 되고 신청 버튼 자리가 "모집이 끝났어요"로 바뀌어요. `/`의 p3 줄 끝에 `· 마감`이 붙어요.
+- 6번에서는 버튼 글자가 먼저 바뀌고, 2초 동안 옆에 "저장하는 중"이 보여요.
+- 7번에서는 "서버에 저장하지 못해서 되돌렸어요"가 뜨고 버튼이 누르기 전 글자로 돌아가요.
+
+![상세 페이지: 글 정보, 신청하기 버튼과 인원, 글쓴이 메뉴의 모집 중 버튼과 저장하는 중 표시](./img/study-board-detail.png)
 
 <details><summary>힌트</summary>
 
@@ -145,11 +236,25 @@ Route (app)
 
 ### 6. 검색어와 정렬을 주소에 둬요
 
-- `app/page.tsx`가 `{ searchParams }: PageProps<"/">`를 받아 `q`와 `sort`를 꺼내요.
-- `q`가 제목이나 주제에 들어 있는 글만 남겨요. `sort`가 `seats`면 남은 자리(`capacity - joined`)가 많은 순서로 줄 세우고, 없으면 파일 순서(최신순) 그대로 둬요.
-- 맞는 글이 없으면 `"자바"에 맞는 글이 없어요`처럼 적어요.
-- `components/PostFilter.tsx`를 `"use client"`로 만들어 검색칸과 정렬 상자(최신순, 남은 자리 많은 순)를 그려요. 값이 바뀌면 `useSearchParams`, `usePathname`, `useRouter`와 `URLSearchParams`로 주소만 `router.replace`로 바꿔요. 값을 비우면 그 칸을 주소에서 지워요.
-- `/?q=파이썬&sort=seats`를 새 탭에서 열어도 같은 결과가 나오는지 봐요.
+**목표**: 검색어(`q`)와 정렬(`sort`)이 주소에 실리고, 서버가 그 값으로 거르고 줄 세운 목록을 그려요.
+
+**할 일**
+1. `app/page.tsx`가 `{ searchParams }: PageProps<"/">`를 받아 `q`와 `sort`를 꺼내요.
+2. `q`가 제목이나 주제에 들어 있는 글만 남겨요.
+3. `sort`가 `seats`면 남은 자리(`capacity - joined`)가 많은 순서로 줄 세우고, 없으면 파일 순서(최신순) 그대로 둬요.
+4. 맞는 글이 없으면 `"자바"에 맞는 글이 없어요`처럼 적어요.
+5. `components/PostFilter.tsx`를 `"use client"`로 만들어 검색칸과 정렬 상자(최신순, 남은 자리 많은 순)를 그려요.
+6. 값이 바뀌면 `useSearchParams`, `usePathname`, `useRouter`와 `URLSearchParams`로 주소만 `router.replace`로 바꿔요. 값을 비우면 그 칸을 주소에서 지워요.
+7. 검색칸에 "파이썬"을 치고 정렬을 "남은 자리 많은 순"으로 바꾼 뒤, 주소를 복사해 새 탭에서 열어요.
+
+**꼭 지킬 것**
+- 주소의 이름은 `q`와 `sort`, 정렬 값은 `seats`예요. `/?q=파이썬&sort=seats`가 그대로 열려야 해요.
+
+**완료 기준**
+- 검색칸에 "파이썬"을 치면 주소가 `/?q=파이썬`으로 바뀌고 "파이썬 클래스 복습 모임"(p4), "파이썬 데이터 분석 스터디"(p2) 두 글이 남아요.
+- 검색칸을 비우고 "남은 자리 많은 순"을 고르면 시작 파일의 글은 p4, p1, p6, p3, p5, p2 순서예요. 남은 자리가 같은 글은 원래 순서를 지켜요. 4단계에서 쓴 글은 남은 자리 수에 맞는 곳에 끼어요.
+- 검색칸에 "자바"를 치면 `"자바"에 맞는 글이 없어요`가 나와요.
+- 새 탭에서 연 `/?q=파이썬&sort=seats`도 같은 글이 같은 순서로 나와요.
 
 <details><summary>힌트</summary>
 
@@ -161,12 +266,25 @@ Route (app)
 
 ### 7. 탭 제목을 붙이고 build한 뒤 Vercel에 올려요
 
-- `app/layout.tsx`의 `metadata`를 `title: { default: "스터디 모집", template: "%s | 스터디 모집" }`과 게시판 설명으로 바꿔요.
-- `app/new/page.tsx`에는 `metadata`로 `title: "모집 글 쓰기"`를 적어요.
-- 상세 페이지에는 `generateMetadata({ params })`로 글 제목을 탭 제목으로, 주제와 모일 곳과 인원을 설명으로 넣어요. 없는 글이면 `title: "없는 글"`이에요.
-- `npm run build`가 통과하는지 보고 `npm start`로 띄워 세 주소를 다시 열어 봐요.
-- 커밋하고 GitHub에 올린 뒤 Vercel에서 Import, Deploy 해요. 이 프로젝트는 환경 변수가 없어요.
-- Vercel 주소에서는 목록, 상세, 검색까지 확인해요. Vercel의 서버는 파일에 쓸 수 없어서 글쓰기와 마감은 저장되지 않아요. 이 둘은 내 컴퓨터의 `npm run dev`나 `npm start`에서 확인해요. 다음 Supabase 미니 프로젝트에서 `getPosts`, `addPost`, `togglePostClosed`의 이름은 그대로 두고 안쪽만 데이터베이스로 바꿔요.
+**목표**: 페이지마다 탭 제목이 붙고, `npm run build`를 통과한 게시판이 Vercel 주소에서 열려요.
+
+**할 일**
+1. `app/layout.tsx`의 `metadata`를 `title: { default: "스터디 모집", template: "%s | 스터디 모집" }`과 게시판 설명으로 바꿔요.
+2. `app/new/page.tsx`에는 `metadata`로 `title: "모집 글 쓰기"`를 적어요.
+3. 상세 페이지에는 `generateMetadata({ params })`로 글 제목을 탭 제목으로, 주제와 모일 곳과 인원을 설명으로 넣어요. 없는 글이면 `title: "없는 글"`이에요.
+4. `npm run build`를 쳐요.
+5. `npm start`로 띄우고 `/posts/p3`, `/posts/p99`, `/new`를 열어요.
+6. 커밋하고 GitHub에 올린 뒤 Vercel에서 Import, Deploy 해요. 이 프로젝트는 환경 변수가 없어요.
+7. Vercel 주소에서 목록, 상세, 검색을 열어요.
+
+**꼭 지킬 것**
+- Vercel의 서버는 파일에 쓸 수 없어서 글쓰기와 마감은 저장되지 않아요. 이 둘은 내 컴퓨터의 `npm run dev`나 `npm start`에서 확인해요.
+- 다음 Supabase 미니 프로젝트에서 `getPosts`, `addPost`, `togglePostClosed`의 이름은 그대로 두고 안쪽만 데이터베이스로 바꿔요. 이름을 바꾸지 않아요.
+
+**완료 기준**
+- `npm run build`가 통과하고 Route 표가 완성하면의 표와 같아요(`/`와 `/posts/[id]`가 ◐).
+- 탭 제목이 `/posts/p3`는 `Next.js 처음부터 같이 읽기 | 스터디 모집`, `/posts/p99`는 `없는 글 | 스터디 모집`, `/new`는 `모집 글 쓰기 | 스터디 모집`이에요.
+- Vercel 주소에서 목록, 상세 페이지, `/?q=파이썬` 검색이 열려요.
 
 <details><summary>힌트</summary>
 
@@ -180,10 +298,10 @@ Route (app)
 
 - [ ] `/`, `/posts/p3`, `/new`가 열리고, `/posts/p99`에는 "찾는 글이 없어요."가 나와요
 - [ ] 소스 보기에 글 제목이 들어 있고, `"use client"`는 `JoinButton`, `CloseButton`, `PostForm`, `PostFilter`, `error.tsx`에만 있어요
-- [ ] 빈칸으로 보내면 칸마다 안내가 나오고 적은 값이 남아 있어요. 맞게 보내면 `data/posts.json` 맨 앞에 새 글이 생겨요
-- [ ] 마감 버튼이 서버 답보다 먼저 바뀌고, 서버가 실패하면 원래 값으로 돌아가요
-- [ ] `/?q=파이썬&sort=seats`를 새 탭에서 열어도 같은 글이 같은 순서로 나와요
-- [ ] `npm run build`가 통과하고, 상세 페이지 탭 제목이 `글 제목 | 스터디 모집`이에요
+- [ ] 빈칸으로 보내면 칸마다 빨간 안내가 나오고 적은 값이 남아 있어요. 맞게 보내면 `data/posts.json` 맨 앞에 새 글이 생겨요
+- [ ] `/posts/p3`의 신청 버튼이 `1 / 5명`을 `2 / 5명`으로 바꾸고, 마감 버튼은 서버 답보다 먼저 바뀌며 서버가 실패하면 원래 값으로 돌아가요
+- [ ] `/?q=파이썬&sort=seats`를 새 탭에서 열어도 "파이썬 클래스 복습 모임", "파이썬 데이터 분석 스터디"가 이 순서로 나와요
+- [ ] `npm run build`가 통과하고, `/posts/p3`의 탭 제목이 `Next.js 처음부터 같이 읽기 | 스터디 모집`이에요
 
 ## 더 해 보기
 

@@ -12,22 +12,37 @@
 
 ## 완성하면
 
-파이썬 서버와 `npm run dev`를 켜고 `http://localhost:5173`을 열면 이렇게 움직여요.
+`BookList`가 파이썬 서버의 `books.json`을 받아 검색어와 별점으로 거른 뒤 `BookCard`로 그리고, `App`은 다 읽은 책 번호를 들고 `Header`와 `BookList`에 나눠 줘요.
 
-- 맨 위에 "내 독서 기록"과 "다 읽은 책 0권"이 보여요.
-- 책을 받는 동안 "책 목록을 불러오는 중이에요"가 나오고, 다 받으면 "10권"과 카드 10장이 나와요. 카드에는 제목, 지은이, 별점이 있어요.
-- 검색 칸에 `오웰`을 치면 동물농장과 1984만 남아요. 검색어를 지우고 `4점 이상`을 누르면 7권이 남아요. 두 조건은 같이 걸려요.
-- 없는 제목을 치면 "0권"과 "찾는 책이 없어요"가 나와요.
-- 카드의 "다 읽었어요"를 누르면 제목 옆에 "다 읽음"이 붙고 위 숫자가 1 올라요. "읽는 중으로 되돌리기"를 누르면 되돌아가요.
-- 새로고침해도 다 읽음 표시가 그대로예요.
-- 파이썬 서버를 끄고 새로고침하면 "책 목록을 불러오지 못했어요"와 다시 시도 버튼이 나와요. 서버를 다시 켜고 버튼을 누르면 목록이 돌아와요.
+![완성 화면: 제목과 다 읽은 책 수, 검색 칸, 별점 버튼 네 개, 책 카드 목록](./img/reading-log-final.png)
+
+**기대 결과**
+- 파이썬 서버와 `npm run dev`를 켜고 `http://localhost:5173`을 열면 맨 위에 `내 독서 기록`과 `다 읽은 책 0권`이 보여요. `책 목록을 불러오는 중이에요`가 잠깐 나온 뒤 `10권`과 카드 10장이 나와요.
+- 검색 칸에 `오웰`을 치면 `2권`(동물농장, 1984)이에요. 검색어를 지우고 `4점 이상`을 누르면 `7권`이에요. 두 조건을 같이 걸면 동물농장과 1984가 남아요. 없는 제목을 치면 `0권`과 `찾는 책이 없어요`가 나와요.
+- 카드의 `다 읽었어요`를 누르면 제목 옆에 `다 읽음`이 붙고 위 숫자가 `다 읽은 책 1권`으로 올라요. 버튼은 `읽는 중으로 되돌리기`로 바뀌고, 누르면 되돌아가요.
+- 새로고침해도 다 읽음 표시와 숫자가 그대로예요.
+- 파이썬 서버를 끄고 새로고침하면 `책 목록을 불러오지 못했어요`와 `다시 시도` 버튼이 나와요. 서버를 다시 켜고 버튼을 누르면 `10권`이 돌아와요.
+- `npm run build`가 `tsc -b`까지 지나 `✓ built in`으로 끝나요.
+
+**결과물**
+| 파일 | 자리 | 내용 |
+| --- | --- | --- |
+| `App.tsx` | `~/reading-log/src/App.tsx` | 다 읽은 책 번호 state, localStorage 저장과 불러오기 |
+| `Header.tsx` | `~/reading-log/src/components/Header.tsx` | 제목과 `다 읽은 책 n권` |
+| `BookList.tsx` | `~/reading-log/src/components/BookList.tsx` | 서버에서 책 받기, 검색 칸, 별점 버튼, 불러오는 중과 오류 화면 |
+| `BookCard.tsx` | `~/reading-log/src/components/BookCard.tsx` | 책 카드 한 장과 다 읽음 버튼 |
+| `book.ts` | `~/reading-log/src/data/book.ts` | `Book` 타입 |
+| `index.css` | `~/reading-log/src/index.css` | `@import "tailwindcss";` 한 줄 |
+| `vite.config.ts` | `~/reading-log/vite.config.ts` | Tailwind 플러그인과 `/api` proxy |
+| `books.json` | `~/book-server/api/books.json` | 시작 파일 그대로인 책 10권 |
 
 ## 준비
 
-- [Node.js와 npm 설치](../../80-nvm-npm)에서 맞춘 Node.js 26을 써요. `node -v`가 `v26`으로 시작하지 않으면 `nvm use 26`을 쳐요.
-- 터미널이 둘 필요해요. 하나는 앱 폴더 `~/reading-log`에서 `npm run dev`를, 하나는 7단계에서 만들 서버 폴더 `~/book-server`에서 파이썬 서버를 켜 둬요.
-- 시작 파일은 [books.json](./starter/books.json) 하나예요. 책 10권이 JSON으로 적혀 있어요. 2단계에서는 코드 안으로 옮겨 쓰고, 7단계에서 서버 폴더로 옮겨요.
-- 수업처럼 VS Code에서 저장할 때 Prettier가 코드를 정리하게 둬요.
+- Node.js: [Node.js와 npm 설치](../../80-nvm-npm)에서 맞춘 Node.js 26을 써요. `node -v`가 `v26`으로 시작하지 않으면 `nvm use 26`을 쳐요.
+- uv: 7단계에서 파이썬 서버를 켤 때 써요. [파이썬 개발 환경 만들기](../../09-python-uv)에서 설치했고, `uv --version`이 판 번호를 찍으면 돼요.
+- VS Code: [HTML 문서 구조](../../54-html-basics)에서 켠 Format On Save와 Prettier를 그대로 써요. 저장할 때 코드가 정리돼요.
+- 터미널 두 개: 하나는 앱 폴더 `~/reading-log`에서 `npm run dev`를, 하나는 7단계에서 만들 서버 폴더 `~/book-server`에서 파이썬 서버를 켜 둬요.
+- 시작 파일: [books.json](./starter/books.json) 하나예요. 책 10권이 JSON으로 적혀 있어요. 2단계에서는 코드 안으로 옮겨 쓰고, 7단계에서 서버 폴더로 옮겨요.
 - 강의에서 쓰지 않은 라이브러리(화면 이동 라우터, 상태 관리 라이브러리 등)는 쓰지 않아요. `react`의 `useState`와 `useEffect`면 충분해요.
 - 꾸미기는 강의에서 쓴 Tailwind 이름(`p-6`, `mt-4`, `mx-auto`, `max-w-sm`, `rounded-2xl`, `text-center` 같은 것)으로 해요. 색은 마음대로 골라도 돼요.
 
@@ -35,11 +50,19 @@
 
 ### 1. 프로젝트를 만들고 Tailwind를 넣어요
 
-- 홈 폴더에서 `npm create vite@latest reading-log -- --template react-ts`를 쳐요. 질문 세 개는 수업처럼 Oxlint, No, No로 답해요.
-- `cd reading-log` 뒤 `npm install`로 부품을 받고, `npm install tailwindcss @tailwindcss/vite`로 Tailwind를 넣어요.
-- `vite.config.ts`의 `plugins`에 `tailwindcss()`를 더하고, `src/index.css`는 `@import "tailwindcss";` 한 줄만 남겨요.
-- `src/App.tsx`는 템플릿 내용을 모두 지우고 `<h1>` 하나만 그려요. 맨 위의 `import "./App.css";`도 지워요.
-- `npm run dev`를 켜고 `http://localhost:5173`에서 Tailwind 모양이 입혀진 제목이 보이는지 봐요.
+**목표**: `http://localhost:5173`에 Tailwind 이름으로 꾸민 제목 한 줄만 보여요.
+
+**할 일**
+1. 홈 폴더에서 `npm create vite@latest reading-log -- --template react-ts`를 쳐요.
+2. 질문 세 개에 답해요. Which linter to use?는 `Oxlint`(Enter), Add Vite DevTools?는 `No`(Enter), Install with npm and start now?는 `No`(↓와 Enter)예요.
+3. `cd reading-log` 뒤 `npm install`로 부품을 받고, `npm install tailwindcss @tailwindcss/vite`로 Tailwind를 넣어요.
+4. `vite.config.ts`의 `plugins`에 `tailwindcss()`를 더하고, `src/index.css`는 `@import "tailwindcss";` 한 줄만 남겨요.
+5. `src/App.tsx`의 템플릿 내용을 모두 지우고 `<h1>` 하나만 그려요. 글은 `내 독서 기록`, `className`은 `text-center text-4xl font-bold`예요(색 이름은 마음대로 더해도 돼요). 맨 위의 `import "./App.css";`도 지워요.
+6. `npm run dev`를 켜고 `http://localhost:5173`을 열어요.
+
+**완료 기준**
+- 화면에 `내 독서 기록` 한 줄만 가운데 크게 보이고, 템플릿의 로고와 버튼은 없어요.
+- `h1`의 `className`을 잠깐 지우고 저장하면 제목이 본문 글자 크기로 작아져요. Tailwind가 `h1` 기본 모양을 지웠다는 뜻이에요. 확인했으면 다시 붙여요.
 
 <details><summary>힌트</summary>
 
@@ -51,12 +74,23 @@
 
 ### 2. Book 타입과 BookCard를 만들어요
 
-- `src/data/book.ts`를 만들고 책 한 권의 모양을 `export type Book`으로 적어요. 칸은 `id`, `title`, `author`, `rating` 네 개예요. `title`과 `author`는 글자, `id`와 `rating`(1~5)은 숫자예요.
-- 같은 파일에 `export const books: Book[] =`를 적고, 그 뒤에 `books.json`의 내용을 통째로 붙여 넣어요. 끝에 `;`를 붙이고 저장해요.
-- `src/components/BookCard.tsx`를 만들어요. props로 `title`, `author`, `rating`을 받아 제목, 지은이, `별점 4점` 같은 글을 카드 한 장으로 그려요. props 모양은 `type BookCardProps`로 적어요.
-- `src/components/Header.tsx`에 "내 독서 기록" 제목을 옮겨요.
-- `App.tsx`에서 `Header`를 그리고, 그 아래에 `<BookCard ... />` 두 줄을 직접 적어 카드 두 장이 다른 내용으로 나오는지 봐요.
-- `npm run build`를 쳐서 타입 검사까지 통과하는지 확인해요. `npm run dev`는 타입을 검사하지 않아요.
+**목표**: `Header` 아래에 서로 다른 책 카드 두 장이 보이고 `npm run build`가 타입 검사를 통과해요.
+
+**할 일**
+1. `src/data/book.ts`를 만들고 책 한 권의 모양을 `export type Book`으로 적어요. 칸은 `id`, `title`, `author`, `rating` 네 개예요. `title`과 `author`는 글자, `id`와 `rating`(1~5)은 숫자예요.
+2. 같은 파일에 `export const books: Book[] =`를 적고, 그 뒤에 `books.json`의 내용을 통째로 붙여 넣어요. 끝에 `;`를 붙이고 저장해요.
+3. `src/components/BookCard.tsx`를 만들어요. props로 `title`, `author`, `rating`을 받아 제목, 지은이, `별점 4점` 같은 글을 카드 한 장으로 그려요. props 모양은 `type BookCardProps`로 적어요.
+4. `src/components/Header.tsx`를 만들고 1단계의 `내 독서 기록` 제목을 옮겨요.
+5. `App.tsx`에서 `Header`를 그리고, 그 아래에 `<BookCard ... />` 두 줄을 직접 적어요. 두 줄에는 서로 다른 책을 넣어요.
+6. `npm run build`를 쳐요. `npm run dev`는 타입을 검사하지 않아요.
+
+**꼭 지킬 것**
+- 파일 자리와 이름은 `src/data/book.ts`, `src/components/BookCard.tsx`, `src/components/Header.tsx`예요. 뒤 단계와 예시 답안이 이 자리를 써요.
+- `rating`은 숫자로 넘겨요(`rating={5}`).
+
+**완료 기준**
+- `내 독서 기록` 아래에 제목, 지은이, `별점 n점`이 다른 카드 두 장이 보여요.
+- `npm run build`가 `error TS`로 멈추지 않고 `✓ built in`으로 끝나요.
 
 <details><summary>힌트</summary>
 
@@ -68,10 +102,18 @@ JSON을 붙여 넣으면 키에 큰따옴표가 붙어 있어요. TypeScript에�
 
 ### 3. 책 배열을 map으로 그려요
 
-- `src/components/BookList.tsx`를 만들고 `books`를 가져와 `books.map`으로 카드를 그려요. 카드마다 `key={b.id}`를 붙여요.
-- `App.tsx`의 손으로 적은 카드 두 줄을 지우고 `<BookList />` 한 줄로 바꿔요. 카드가 10장 나와야 해요.
-- 다 읽은 책 표시를 연습해요. `BookList` 안에 잠깐 `const doneIds = [1, 3];`을 두고, 카드에 `done={doneIds.includes(b.id)}`를 넘겨요.
-- `BookCard`는 `done: boolean`을 받아 `{done && ...}`로 제목 옆에 "다 읽음" 배지를 그려요. 어린 왕자와 동물농장에만 붙으면 돼요.
+**목표**: `books` 배열의 10권이 카드 10장으로 그려지고, 정해 둔 두 권에만 `다 읽음` 배지가 붙어요.
+
+**할 일**
+1. `src/components/BookList.tsx`를 만들고 `books`를 가져와 `books.map`으로 카드를 그려요. 카드마다 `key={b.id}`를 붙여요.
+2. `App.tsx`의 손으로 적은 카드 두 줄을 지우고 `<BookList />` 한 줄로 바꿔요.
+3. 다 읽은 책 표시를 연습해요. `BookList` 안에 잠깐 `const doneIds = [1, 3];`을 두고, 카드에 `done={doneIds.includes(b.id)}`를 넘겨요.
+4. `BookCard`가 `done: boolean`을 받아 `{done && ...}`로 제목 옆에 `다 읽음` 배지를 그리게 해요.
+
+**완료 기준**
+- 카드가 10장 보여요. 첫 카드는 `어린 왕자`, 마지막 카드는 `운수 좋은 날`이에요.
+- `다 읽음` 배지는 어린 왕자와 동물농장 두 카드에만 붙어요.
+- F12 Console에 `Each child in a list should have a unique "key" prop.` 경고가 없어요.
 
 <details><summary>힌트</summary>
 
@@ -83,11 +125,25 @@ JSON을 붙여 넣으면 키에 큰따옴표가 붙어 있어요. TypeScript에�
 
 ### 4. 버튼으로 다 읽음을 바꿔요
 
-- 다 읽은 책 번호 목록을 `App`의 state로 옮겨요. `useState<number[]>([])`로 빈 배열에서 시작하고, 3단계의 `const doneIds = [1, 3];`은 지워요.
-- `App`에 `handleToggle(id)` 함수를 만들어요. 목록에 있는 번호면 `filter`로 빼고, 없으면 펼치기(`[...doneIds, id]`)로 더해요.
-- `App`은 `BookList`에 `doneIds`와 `onToggle={handleToggle}`을 넘기고, `BookList`는 받은 `onToggle`과 `id`를 카드에 그대로 건네요.
-- `BookCard`에 버튼을 달고 `onClick={() => onToggle(id)}`로 불러요. 버튼 글은 삼항으로 "다 읽었어요"와 "읽는 중으로 되돌리기"를 바꿔요.
-- `Header`는 `doneCount`를 받아 "다 읽은 책 n권"을 보여 줘요. `App`이 `doneIds.length`를 넘겨요.
+**목표**: 카드의 버튼으로 다 읽음을 켜고 끄면 배지와 위 숫자가 함께 바뀌어요.
+
+**할 일**
+1. 다 읽은 책 번호 목록을 `App`의 state로 옮겨요. `useState<number[]>([])`로 빈 배열에서 시작하고, 3단계의 `const doneIds = [1, 3];`은 지워요.
+2. `App`에 `handleToggle(id)` 함수를 만들어요. 목록에 있는 번호면 `filter`로 빼고, 없으면 펼치기(`[...doneIds, id]`)로 더해요.
+3. `App`이 `BookList`에 `doneIds`와 `onToggle={handleToggle}`을 넘기고, `BookList`는 받은 `onToggle`과 `id`를 카드에 그대로 건네요.
+4. `BookCard`에 버튼을 달고 `onClick={() => onToggle(id)}`로 불러요. 버튼 글은 삼항으로 `다 읽었어요`와 `읽는 중으로 되돌리기`를 바꿔요.
+5. `Header`가 `doneCount`를 받아 `다 읽은 책 n권`을 보여 주게 하고, `App`이 `doneIds.length`를 넘겨요.
+
+**꼭 지킬 것**
+- `doneIds` state는 `App`에만 둬요. `Header`와 `BookList`는 props로 받아요.
+
+**완료 기준**
+- 처음에는 `다 읽은 책 0권`이고 배지가 하나도 없어요.
+- 어린 왕자의 `다 읽었어요`를 누르면 `다 읽음` 배지가 붙고 `다 읽은 책 1권`이 되며, 버튼이 `읽는 중으로 되돌리기`로 바뀌어요.
+- 같은 버튼을 한 번 더 누르면 배지가 사라지고 `다 읽은 책 0권`으로 돌아가요.
+- `npm run build`가 오류 없이 끝나요.
+
+![App의 doneIds가 Header와 BookList, BookCard로 내려가고 onToggle이 위로 올라오는 구조](./img/reading-log-components.png)
 
 <details><summary>힌트</summary>
 
@@ -99,11 +155,23 @@ JSON을 붙여 넣으면 키에 큰따옴표가 붙어 있어요. TypeScript에�
 
 ### 5. 검색어와 별점으로 걸러요
 
-- `BookList`에 검색어 `keyword` state를 만들고 입력 칸에 `value`와 `onChange`를 연결해요.
-- 별점 기준 `minRating` state를 만들어요. `[0, 3, 4, 5]` 배열을 `map`으로 돌려 "모든 별점", "3점 이상", "4점 이상", "5점 이상" 버튼을 만들고, 고른 버튼만 진한 색이 되게 `className`을 삼항으로 골라요.
-- `books.filter`로 `shown`을 만들어요. 조건은 둘이에요. 제목이나 지은이에 검색어가 들어 있는지(`||`), 별점이 `minRating` 이상인지예요. 조건마다 이름 붙인 변수에 담고 `&&`로 이어요.
-- `shown.length`로 "n권"을 찍고, 0권이면 "찾는 책이 없어요"를 보여요. 카드는 `shown.map`으로 그려요.
-- `오웰`로 2권, `4점 이상`으로 7권, 둘을 같이 걸면 동물농장과 1984가 남는지 봐요.
+**목표**: 검색 칸과 별점 버튼 네 개로 카드를 거르고, 남은 권수를 보여 줘요.
+
+**할 일**
+1. `BookList`에 검색어 `keyword` state를 만들고 입력 칸에 `value`와 `onChange`를 연결해요. 칸의 placeholder는 `제목이나 지은이로 찾기`예요.
+2. 별점 기준 `minRating` state를 만들어요(처음 값 `0`).
+3. `[0, 3, 4, 5]` 배열을 `map`으로 돌려 `모든 별점`, `3점 이상`, `4점 이상`, `5점 이상` 버튼을 만들고, 고른 버튼만 진한 색이 되게 `className`을 삼항으로 골라요.
+4. `books.filter`로 `shown`을 만들어요. 조건은 둘이에요. 제목이나 지은이에 검색어가 들어 있는지(`||`), 별점이 `minRating` 이상인지예요. 조건마다 이름 붙인 변수에 담고 `&&`로 이어요.
+5. `shown.length`로 `n권`을 찍고, 0권이면 `찾는 책이 없어요`를 보여 줘요. 카드는 `shown.map`으로 그려요.
+
+**꼭 지킬 것**
+- `shown`은 state로 만들지 않아요. 그릴 때마다 `books`와 두 state에서 계산해요.
+
+**완료 기준**
+- 아무것도 안 걸면 `10권`이에요.
+- `오웰`을 치면 `2권`(동물농장, 1984)이에요.
+- 검색어를 지우고 `4점 이상`을 누르면 `7권`이고, 그 버튼만 진한 색이에요.
+- `오웰`과 `4점 이상`을 같이 걸면 동물농장과 1984가 남아요. 없는 제목을 치면 `0권`과 `찾는 책이 없어요`가 나와요.
 
 <details><summary>힌트</summary>
 
@@ -115,10 +183,21 @@ JSON을 붙여 넣으면 키에 큰따옴표가 붙어 있어요. TypeScript에�
 
 ### 6. 새로고침해도 기록이 남게 해요
 
-- `App`에 저장 effect를 더해요. `doneIds`가 바뀔 때마다 `localStorage`의 `doneIds` 칸에 `JSON.stringify`로 넣어요.
-- 불러오기는 `useState`의 처음 값 자리에서 함수로 해요. 꺼낸 값이 있으면 `JSON.parse`로 되돌리고, `null`이면 빈 배열이에요.
-- 읽는 코드를 `try` `catch`로 감싸서 서랍 값이 깨져 있어도 빈 배열로 시작하게 해요.
-- 두 권을 다 읽음으로 바꾸고 F12의 Application 탭에서 Local Storage의 `doneIds` 값을 본 뒤 새로고침해요. 배지와 숫자가 그대로면 성공이에요.
+**목표**: 다 읽음 표시가 `localStorage`에 남아서 새로고침해도 그대로예요.
+
+**할 일**
+1. `App`에 저장 effect를 더해요. `doneIds`가 바뀔 때마다 `localStorage`의 `doneIds` 칸에 `JSON.stringify`로 넣어요.
+2. 불러오기는 `useState`의 처음 값 자리에서 함수로 해요. 꺼낸 값이 있으면 `JSON.parse`로 되돌리고, `null`이면 빈 배열이에요.
+3. 읽는 코드를 `try` `catch`로 감싸서 서랍 값이 깨져 있어도 빈 배열로 시작하게 해요.
+4. 어린 왕자와 동물농장을 차례로 다 읽음으로 바꾸고, F12의 Application 탭에서 Local Storage의 `doneIds` 값을 본 뒤 새로고침해요.
+
+**꼭 지킬 것**
+- 저장 칸 이름은 `doneIds`예요.
+
+**완료 기준**
+- Application 탭의 Local Storage에 `doneIds` 칸이 있고 값이 `[1,3]`이에요.
+- 새로고침해도 두 카드의 `다 읽음` 배지와 `다 읽은 책 2권`이 그대로예요.
+- Console에서 `localStorage.setItem("doneIds", "{깨짐")`을 치고 새로고침하면 앱이 멈추지 않고 `다 읽은 책 0권`으로 시작해요.
 
 <details><summary>힌트</summary>
 
@@ -130,13 +209,32 @@ JSON을 붙여 넣으면 키에 큰따옴표가 붙어 있어요. TypeScript에�
 
 ### 7. 책 목록을 서버에서 받아요
 
-- 서버 폴더를 만들어요. `mkdir -p ~/book-server/api`로 만들고 `books.json`을 `api` 폴더에 넣은 뒤, `~/book-server`에서 `uv run python -m http.server 8000`을 켜요. 브라우저로 `http://localhost:8000/api/books.json`을 먼저 열어 봐요.
-- `src/data/book.ts`에는 `Book` 타입만 남기고 `books` 배열은 지워요. 책 정보는 이제 서버 파일 한 곳에만 있어요.
-- `BookList`의 `books`를 `useState<Book[]>([])`로 바꾸고, `useEffect(..., [])` 안에 `async function loadBooks()`를 만들어 `fetch("/api/books.json")`과 `await res.json()`으로 받아 와요.
-- `vite.config.ts`의 `defineConfig` 안에 `server.proxy`로 `"/api"`를 `"http://localhost:8000"`에 넘겨요.
-- `loading`(`useState(true)`)과 `error`(`useState<string | null>(null)`) state를 더해요. `loadBooks` 안의 `await` 둘레를 `try` `catch` `finally`로 감싸고, `res.ok`가 아니면 `throw new Error(...)`로 `catch`에 보내요. `setLoading(false)`는 `finally`에 한 번만 적어요.
-- 화면을 세 갈래로 나눠요. 기다리는 중, 오류 안내와 다시 시도 버튼, 그리고 오류가 없을 때의 개수와 카드예요. 다시 시도는 `tryCount` 숫자 state를 의존성 배열에 넣어 만들어요.
-- 서버 터미널에서 `Ctrl+C`로 서버를 끄고 새로고침해 오류 안내가 나오는지, 다시 켜고 다시 시도를 누르면 목록이 돌아오는지 봐요.
+**목표**: 책 목록을 파이썬 서버의 `books.json`에서 받아 오고, 기다리는 중과 실패를 화면에 따로 보여 줘요.
+
+**할 일**
+1. `mkdir -p ~/book-server/api`로 서버 폴더를 만들고 `books.json`을 `api` 폴더에 넣어요.
+2. `~/book-server`에서 `uv run python -m http.server 8000`을 켜고, 브라우저로 `http://localhost:8000/api/books.json`을 먼저 열어요.
+3. `src/data/book.ts`에서 `books` 배열을 지우고 `Book` 타입만 남겨요. 책 정보는 이제 서버 파일 한 곳에만 있어요.
+4. `BookList`의 `books`를 `useState<Book[]>([])`로 바꾸고, `useEffect(..., [])` 안에 `async function loadBooks()`를 만들어 `fetch("/api/books.json")`과 `await res.json()`으로 받아 와요.
+5. `vite.config.ts`의 `defineConfig` 안에 `server.proxy`로 `"/api"`를 `"http://localhost:8000"`에 넘겨요.
+6. `loading`(`useState(true)`)과 `error`(`useState<string | null>(null)`) state를 더해요. `loadBooks` 안의 `await` 둘레를 `try` `catch` `finally`로 감싸고, `res.ok`가 아니면 `throw new Error(...)`로 `catch`에 보내요. `catch`에서는 `setError("책 목록을 불러오지 못했어요")`, `setLoading(false)`는 `finally`에 한 번만 적어요.
+7. 화면을 세 갈래로 나눠요. 기다리는 중에는 `책 목록을 불러오는 중이에요`, 오류면 오류 글과 `다시 시도` 버튼, 오류가 없으면 `n권`과 카드예요.
+8. 다시 시도는 `tryCount` 숫자 state를 만들어 버튼이 1씩 올리게 하고, 그 값을 effect의 의존성 배열에 넣어 만들어요.
+9. 서버 터미널에서 `Ctrl+C`로 서버를 끄고 새로고침해요. 서버를 다시 켜고 `다시 시도`를 눌러요.
+
+**꼭 지킬 것**
+- 주소는 `http://localhost:8000/...`이 아니라 `"/api/books.json"`으로 부르고, 8000번으로 넘기는 일은 `vite.config.ts`의 proxy가 맡아요.
+- `src/data/book.ts`에는 `Book` 타입만 남겨요.
+
+**완료 기준**
+- `http://localhost:8000/api/books.json`에 책 10권 JSON이 보이고, 앱을 새로고침하면 서버 터미널에 `"GET /api/books.json HTTP/1.1" 200 -` 줄이 찍혀요.
+- 앱에 `책 목록을 불러오는 중이에요`가 잠깐 보인 뒤 `10권`과 카드 10장이 나와요.
+- 서버를 끄고 새로고침하면 `책 목록을 불러오지 못했어요`와 `다시 시도`가 나오고, 카드와 `n권`은 보이지 않아요.
+- 서버를 켜고 `다시 시도`를 누르면 오류 글이 사라지고 `10권`이 돌아와요.
+
+![브라우저의 /api 요청이 Vite proxy를 거쳐 파이썬 서버 8000번의 books.json으로 가는 흐름](./img/reading-log-proxy.png)
+
+![불러오는 중, 오류와 다시 시도, 목록 세 화면](./img/reading-log-states.png)
 
 <details><summary>힌트</summary>
 
@@ -148,11 +246,11 @@ Console에 `Unexpected token '<'`가 나오면 `proxy`가 없어서 앱의 HTML�
 
 ## 마무리 체크리스트
 
-- [ ] `npm run build`가 타입 검사(`tsc -b`)까지 오류 없이 끝나요
+- [ ] `npm run build`가 타입 검사(`tsc -b`)까지 오류 없이 `✓ built in`으로 끝나요
 - [ ] 책 정보는 `~/book-server/api/books.json` 한 곳에만 있고, `src/data/book.ts`에는 `Book` 타입만 남았어요
-- [ ] 검색어와 별점 버튼이 같이 걸리고, "n권"과 카드 수가 같아요
+- [ ] `오웰`은 `2권`, `4점 이상`은 `7권`이고, 두 조건을 같이 걸면 동물농장과 1984가 남아요
 - [ ] 다 읽음으로 바꾼 책이 새로고침 뒤에도 그대로예요
-- [ ] 파이썬 서버를 끄면 오류 안내와 다시 시도 버튼이 나오고, 켠 뒤 누르면 목록이 돌아와요
+- [ ] 파이썬 서버를 끄면 `책 목록을 불러오지 못했어요`와 `다시 시도`가 나오고, 켠 뒤 누르면 `10권`이 돌아와요
 - [ ] 라우터나 상태 관리 라이브러리 없이 `useState`와 `useEffect`만 썼어요
 
 ## 더 해 보기

@@ -1,5 +1,5 @@
 from books import BOOKS
-# from models import Book, Member   # 2단계에서 models.py를 만든 뒤 주석을 풀어요
+# from models import Book, Member   # 5단계에서 주석을 풀어요 (4단계에서 Member까지 만든 뒤)
 
 print(len(BOOKS), "권")
 
