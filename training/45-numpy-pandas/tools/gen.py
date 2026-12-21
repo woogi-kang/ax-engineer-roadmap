@@ -476,7 +476,7 @@ o.append(lspot_off(3))
 RY = 640
 o.append(label(96, RY - 50, "리스트 * 2", GRAY, 30, rise(1)))
 o += boxes(["3200", "1500", "15000", "3200", "1500", "15000"], 96, RY, 150, 90, GRAY, "#F1F0EC", True, 30, 10, attrs=[rise(1)] * 3 + [rise(1) + DELAY(200)] * 3)
-o.append(tag(96 + 6 * 160 + 10, RY + 45, "개수가 두 배 (파이썬 프로그래밍 2강)", GRAY, 1, 28))
+o.append(tag(96 + 6 * 160 + 10, RY + 45, "개수가 두 배 (파이썬 프로그래밍 3강)", GRAY, 1, 28))
 o.append(label(96, RY + 140, "배열 * 2", BL, 30, rise(2)))
 o += boxes(["6400", "3000", "30000"], 96, RY + 190, 150, 90, BL, K1BG, True, 30, 10, attrs=[rise(2)] * 3)
 o.append(tag(96 + 3 * 160 + 10, RY + 235, "개수는 그대로, 값이 두 배", BL, 2, 28))

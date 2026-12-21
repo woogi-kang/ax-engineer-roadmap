@@ -1003,7 +1003,7 @@ for i, (k, c, d, ex) in enumerate(RC):
              + p(f"width:300px;font-family:{MONO};font-size:32px;font-weight:700;color:{c}", e(k))
              + p(f"flex:1;font-size:30px;color:{INK};word-break:keep-all", e(d))
              + p(f"width:620px;font-family:{MONO};font-size:28px;font-weight:700;color:{c};background:{LC['content'][1] if c == BL else (LC['padding'][1] if c == GR else (LC['margin'][1] if c == OR else LC['border'][1]))};border-radius:10px;padding:8px 18px;white-space:nowrap", e(ex)) + '</div>')
-o.append(caption("다음 62에서는 이 상자들을 가로로 나란히 놓아요. 세로로 서 있던 메뉴가 한 줄이 돼요.", 975, 2))
+o.append(caption("다음 9강에서는 이 상자들을 가로로 나란히 놓아요. 세로로 서 있던 메뉴가 한 줄이 돼요.", 975, 2))
 W("recap", o, "오늘 쓴 속성을 언제 쓰는지 정리해요. 글자와 가장자리 사이는 padding이고, 상자와 상자 사이는 margin이에요. 선을 그으면 border, 모서리를 깎으면 border-radius예요. 한 줄이 너무 길어지는 걸 막으려면 max-width를 주고, width에 padding과 border를 포함시키려면 box-sizing을 border-box로 해요. 62에서는 이 상자들을 가로로 놓는 법을 배워요.")
 
 o = [sec("cheatsheet")] + head("한 장 요약", "상자 모델 한눈에 보기", CSSC)
@@ -1014,7 +1014,7 @@ SHEET = ["/* 모든 태그 */", "* {", "  box-sizing: border-box;", "}", "", "/*
          "  padding: 16px 20px;", "  margin-bottom: 16px;", "}", "", "/* 가운데 칼럼 */", "main {", "  max-width: 720px;", "  margin: 0 auto;", "}"]
 ed = Ed(940, 190, 880, SHEET, fname="style.css", fs=25, nums=list(range(1, len(SHEET) + 1)), tid="ed-sheet", lh=1.38, folder="profile", h=740)
 o.append(ed.html())
-W("cheatsheet", o, "오늘 쓴 규칙을 복사해서 쓸 수 있게 한 장에 모았어요. 새 CSS 파일을 만들면 맨 위에 box-sizing 한 줄을 넣고, 카드 규칙과 가운데 칼럼 규칙을 필요한 태그에 붙여요. 값은 프로필에 맞춰 둔 거라 숫자만 바꿔서 쓰면 돼요. 다음 62에서 flex로 가로 배치를 배워요.")
+W("cheatsheet", o, "오늘 쓴 규칙을 복사해서 쓸 수 있게 한 장에 모았어요. 새 CSS 파일을 만들면 맨 위에 box-sizing 한 줄을 넣고, 카드 규칙과 가운데 칼럼 규칙을 필요한 태그에 붙여요. 값은 프로필에 맞춰 둔 거라 숫자만 바꿔서 쓰면 돼요. 다음 9강에서 flex로 가로 배치를 배워요.")
 
 # ---------- order and toc ----------
 want = ["cover", "toc", "setup", "why", "smallest", "map", "layers", "f12", "defaults",

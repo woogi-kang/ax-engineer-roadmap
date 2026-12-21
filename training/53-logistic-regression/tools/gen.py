@@ -969,9 +969,9 @@ for k, (v, t_, c_, bg, src) in enumerate([("False", "불합격", FA, FAB, "cf"),
     o.append(p(f"position:absolute;left:{x}px;top:420px;width:520px;text-align:center;font-size:30px;font-weight:700;color:{GRAY}", f"{k}번 칸", fade(1)))
     o.append(f'<div{fly(1, src)} style="position:absolute;left:{x}px;top:470px;width:520px;height:220px;border-radius:22px;border:4px solid {c_};background:{bg};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px">'
              + p(f"font-family:{MONO};font-size:64px;font-weight:700;color:{c_}", v) + p(f"font-size:34px;font-weight:700;color:{INK}", t_) + '</div>')
-o.append(note(300, 740, 1220, "False는 0, True는 1이라서(파이썬 프로그래밍 1강) 작은 쪽인 False가 먼저 서요.", INK, 30, fade(2)))
+o.append(note(300, 740, 1220, "False는 0, True는 1이라서(데이터 분석 2강) 작은 쪽인 False가 먼저 서요.", INK, 30, fade(2)))
 o.append(caption("4파트의 predict_proba가 이 순서로 두 칸을 줘요. 1번 칸이 합격 확률이에요.", 900, 3))
-W("classes", o, "수업 셀 4의 첫 출력은 classes_예요. 모델이 y_train에서 본 보기를 정렬해서 담아요. 우리 y는 True와 False 두 가지라서 False, True 순서예요. 파이썬 프로그래밍 1강에서 True는 1, False는 0으로 계산된다고 배웠죠. 작은 False가 0번 칸, True가 1번 칸이에요. tolist()는 배열을 리스트로 바꿔 찍으려고 붙였어요. 이 순서가 왜 중요한지는 4파트에서 봐요. predict_proba가 확률 두 개를 이 순서대로 줘서, 1번 칸이 합격 확률이 돼요." + REAL)
+W("classes", o, "수업 셀 4의 첫 출력은 classes_예요. 모델이 y_train에서 본 보기를 정렬해서 담아요. 우리 y는 True와 False 두 가지라서 False, True 순서예요. 데이터 분석 2강에서 sum()이 True를 1, False를 0으로 세었죠. 작은 False가 0번 칸, True가 1번 칸이에요. tolist()는 배열을 리스트로 바꿔 찍으려고 붙였어요. 이 순서가 왜 중요한지는 4파트에서 봐요. predict_proba가 확률 두 개를 이 순서대로 줘서, 1번 칸이 합격 확률이 돼요." + REAL)
 
 o = [sec("coef")] + head(EB3, "coef_는 열마다 가중치, intercept_는 모두에게 더하는 값이에요", K3)
 CFS[0] = 24

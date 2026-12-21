@@ -114,7 +114,7 @@ ul = dom("x_notice")["li"]
 x0, y0_, w0, h0 = bnt.rect(ul[0]["rect"], 6)
 x1, y1, w1, h1 = bnt.rect(ul[-1]["rect"], 6)
 o.append(box(3, bnt.left + 88 * bnt.s - 8, y0_ - 6, 384 * bnt.s + 16, y1 + h1 - y0_ + 12, DATA, 4, 14))
-o.append(note(96, xn.top + xn.h + 40, 1180, "HTML과 CSS 6강의 ul, li를 그대로 써요. 공지를 하나 더하려면 notices에 글 한 줄만 더해요.", SUB, 26, rise(3)))
+o.append(note(96, xn.top + xn.h + 40, 1180, "HTML과 CSS 4강의 ul, li를 그대로 써요. 공지를 하나 더하려면 notices에 글 한 줄만 더해요.", SUB, 26, rise(3)))
 W("xnotice", o, "가게 공지를 메뉴판 위에 띄워요. 객체가 아니라 글자만 든 배열 notices를 만들고, map으로 li를 하나씩 돌려줘요. HTML과 CSS 4강에서 배운 ul과 li를 그대로 써요. 공지 글은 서로 겹치지 않으니 글자 자체를 key로 썼어요. 데이터가 이 파일에서만 쓰이고 짧아서 Notice.tsx 맨 위에 두었어요. 여러 화면이 같이 쓰거나 길어지면 menu.ts처럼 data 폴더로 옮겨요. App.tsx에는 Header 아래에 <Notice />를 더했어요." + SHOT + PRET)
 
 o = [sec("xcount")] + head(P6, "주문할 수 있는 메뉴 수를 세고, 0개면 다른 안내를 보여 줘요")

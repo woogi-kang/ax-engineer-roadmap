@@ -25,7 +25,7 @@
 
 - 2강의 `~/next-cafe`(`npx create-next-app@latest next-cafe`에서 "Yes, use recommended defaults")를 써요. VS Code에서 `next-cafe` 폴더를 열고 `npm run dev`를 켜 둔 채 `http://localhost:3000`을 봐요.
 - 6강의 끝 모양을 이어서 고쳐요. `data/menus.ts`의 `getMenus()`는 React 13강의 파이썬 서버에서 메뉴를 받아요. 그래서 `~/cafe-server`에서 `uv run python -m http.server 8000`도 켜 둬요.
-- 2강의 `layout.tsx`, 3강의 `params`, 4강의 `notFound()`, 5강의 `'use client'`, 6강의 `getMenus`와 Route Handler, React 4강의 `import type`, 자바스크립트 5강의 `map`, 자바스크립트 11강의 펼치기 `...`를 배운 것으로 써요.
+- 2강의 `layout.tsx`, 3강의 `params`, 4강의 `notFound()`, 5강의 `'use client'`, 6강의 `getMenus`와 Route Handler, React 7강의 `import type`, 자바스크립트 5강의 `map`, 자바스크립트 11강의 펼치기 `...`를 배운 것으로 써요.
 - 저장할 때 Prettier가 정리해요(큰따옴표와 세미콜론).
 - 다루지 않아요: 코드로 그림을 만드는 `opengraph-image.tsx`(`ImageResponse`), `manifest`, 구조화 데이터(JSON-LD), `alternates`와 여러 언어, 검색 순위를 올리는 방법, Search Console 등록, 배포(10강).
 
