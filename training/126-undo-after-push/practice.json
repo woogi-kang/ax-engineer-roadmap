@@ -1,0 +1,697 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "126-undo-after-push 덱의 터미널 화면(챕터 도구로 실제 실행한 출력)",
+ "cells": [
+  {
+   "id": "why-1",
+   "page": 3,
+   "title": "push한 실수는 팀원 컴퓨터에도 가 있어요",
+   "part": "들어가기",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "kim · ~/practice/team-intro"
+     ]
+    },
+    {
+     "cmd": "rm lee.md",
+     "out": [],
+     "cwd": "~/team-intro"
+    },
+    {
+     "cmd": "git add lee.md",
+     "out": [],
+     "cwd": "~/team-intro"
+    },
+    {
+     "cmd": "git commit -m \"chore: 안 쓰는 파일 정리\"",
+     "out": [
+      "[main 1d726d0] chore: 안 쓰는 파일 정리",
+      " 1 file changed, 1 deletion(-)",
+      " delete mode 100644 lee.md"
+     ],
+     "cwd": "~/team-intro"
+    },
+    {
+     "cmd": "git push origin main",
+     "out": [
+      "To https://github.com/kim/team-intro.git",
+      "   d683da1..1d726d0  main -> main"
+     ],
+     "cwd": "~/team-intro"
+    }
+   ]
+  },
+  {
+   "id": "why-2",
+   "page": 3,
+   "title": "push한 실수는 팀원 컴퓨터에도 가 있어요",
+   "part": "들어가기",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "lee · ~/practice/team-intro"
+     ]
+    },
+    {
+     "cmd": "git pull origin main",
+     "out": [
+      "From https://github.com/kim/team-intro",
+      " * branch            main       -> FETCH_HEAD",
+      "   d683da1..1d726d0  main       -> origin/main",
+      "Updating d683da1..1d726d0",
+      "Fast-forward",
+      " lee.md | 1 -",
+      " 1 file changed, 1 deletion(-)",
+      " delete mode 100644 lee.md"
+     ],
+     "cwd": "~/team-intro"
+    },
+    {
+     "cmd": "ls",
+     "out": [
+      "README.md  kim.md"
+     ],
+     "cwd": "~/team-intro"
+    }
+   ]
+  },
+  {
+   "id": "find-1",
+   "page": 5,
+   "title": "되돌릴 커밋은 log에서 찾아요",
+   "part": "1. revert 한 번",
+   "steps": [
+    {
+     "cmd": "git log --oneline",
+     "out": [
+      "1d726d0 (HEAD -> main, origin/main, origin/HEAD) chore: 안 쓰는 파일 정리",
+      "d683da1 docs: 팀 이름 뒤에 인원 적기",
+      "4aab595 docs: 팀 이름을 깃벗으로 정하기",
+      "70876ea docs: lee 자기소개 추가",
+      "ed727ae docs: kim 자기소개 추가",
+      "b860ab0 Initial commit"
+     ],
+     "cwd": "~/team-intro"
+    },
+    {
+     "cmd": "git show 1d726d0",
+     "out": [
+      "commit 1d726d062879fdaabb29a240ee6a5ddaa57819a0 (HEAD -> main, origin/main, origin/HEAD)",
+      "Author: kim <kim@example.com>",
+      "Date:   Tue Dec 1 10:06:00 2026 +0900",
+      "",
+      "    chore: 안 쓰는 파일 정리",
+      "",
+      "diff --git a/lee.md b/lee.md",
+      "deleted file mode 100644",
+      "  …",
+      "-안녕하세요, lee예요"
+     ],
+     "cwd": "~/team-intro"
+    }
+   ]
+  },
+  {
+   "id": "edit-1",
+   "page": 6,
+   "title": "git revert만 치면 편집기가 열려요",
+   "part": "1. revert 한 번",
+   "steps": [
+    {
+     "cmd": "git revert 1d726d0",
+     "out": [
+      "[main 5ba62c5] Revert \"chore: 안 쓰는 파일 정리\"",
+      " 1 file changed, 1 insertion(+)",
+      " create mode 100644 lee.md"
+     ],
+     "cwd": "~/team-intro"
+    }
+   ]
+  },
+  {
+   "id": "noedit-1",
+   "page": 7,
+   "title": "--no-edit를 붙이면 편집기 없이 바로 끝나요",
+   "part": "1. revert 한 번",
+   "steps": [
+    {
+     "cmd": "git revert --no-edit 1d726d0",
+     "out": [
+      "[main 5ba62c5] Revert \"chore: 안 쓰는 파일 정리\"",
+      " 1 file changed, 1 insertion(+)",
+      " create mode 100644 lee.md"
+     ],
+     "cwd": "~/team-intro"
+    },
+    {
+     "cmd": "ls",
+     "out": [
+      "README.md  kim.md  lee.md"
+     ],
+     "cwd": "~/team-intro"
+    }
+   ]
+  },
+  {
+   "id": "record-1",
+   "page": 8,
+   "title": "되돌린 일도 커밋으로 남아요",
+   "part": "1. revert 한 번",
+   "steps": [
+    {
+     "cmd": "git log --oneline",
+     "out": [
+      "5ba62c5 (HEAD -> main) Revert \"chore: 안 쓰는 파일 정리\"",
+      "1d726d0 (origin/main, origin/HEAD) chore: 안 쓰는 파일 정리",
+      "d683da1 docs: 팀 이름 뒤에 인원 적기",
+      "4aab595 docs: 팀 이름을 깃벗으로 정하기",
+      "70876ea docs: lee 자기소개 추가",
+      "ed727ae docs: kim 자기소개 추가",
+      "b860ab0 Initial commit"
+     ],
+     "cwd": "~/team-intro"
+    },
+    {
+     "cmd": "git log -1",
+     "out": [
+      "commit 5ba62c516846c3cc6da415cba4633035ee6faf2b (HEAD -> main)",
+      "Author: kim <kim@example.com>",
+      "Date:   Tue Dec 1 10:07:00 2026 +0900",
+      "",
+      "    Revert \"chore: 안 쓰는 파일 정리\"",
+      "",
+      "    This reverts commit 1d726d062879fdaabb29a240ee6a5ddaa57819a0."
+     ],
+     "cwd": "~/team-intro"
+    }
+   ]
+  },
+  {
+   "id": "share-1",
+   "page": 9,
+   "title": "push하면 lee는 평소처럼 pull만 해요",
+   "part": "1. revert 한 번",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "kim"
+     ]
+    },
+    {
+     "cmd": "git push origin main",
+     "out": [
+      "To https://github.com/kim/team-intro.git",
+      "   1d726d0..5ba62c5  main -> main"
+     ],
+     "cwd": "~/team-intro"
+    }
+   ]
+  },
+  {
+   "id": "share-2",
+   "page": 9,
+   "title": "push하면 lee는 평소처럼 pull만 해요",
+   "part": "1. revert 한 번",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "lee"
+     ]
+    },
+    {
+     "cmd": "git pull origin main",
+     "out": [
+      "From https://github.com/kim/team-intro",
+      " * branch            main       -> FETCH_HEAD",
+      "   1d726d0..5ba62c5  main       -> origin/main",
+      "Updating 1d726d0..5ba62c5",
+      "Fast-forward",
+      " lee.md | 1 +",
+      " 1 file changed, 1 insertion(+)",
+      " create mode 100644 lee.md"
+     ],
+     "cwd": "~/team-intro"
+    },
+    {
+     "cmd": "ls",
+     "out": [
+      "README.md  kim.md  lee.md"
+     ],
+     "cwd": "~/team-intro"
+    }
+   ]
+  },
+  {
+   "id": "multi-1",
+   "page": 10,
+   "title": "여러 커밋은 새것부터 차례로 적어요",
+   "part": "2. 여러 커밋과 충돌",
+   "steps": [
+    {
+     "cmd": "git log --oneline",
+     "out": [
+      "32e9d32 (HEAD -> main, origin/main, origin/HEAD) docs: 공지에 장소 적기",
+      "e062c30 feat: 공지 추가",
+      "  …"
+     ],
+     "cwd": "~/team-intro"
+    },
+    {
+     "cmd": "git revert --no-edit 32e9d32 e062c30",
+     "out": [
+      "[main 7163033] Revert \"docs: 공지에 장소 적기\"",
+      " 1 file changed, 1 deletion(-)",
+      "[main ee865d8] Revert \"feat: 공지 추가\"",
+      " 1 file changed, 1 deletion(-)",
+      " delete mode 100644 notice.md"
+     ],
+     "cwd": "~/team-intro"
+    },
+    {
+     "cmd": "git log --oneline",
+     "out": [
+      "ee865d8 (HEAD -> main) Revert \"feat: 공지 추가\"",
+      "7163033 Revert \"docs: 공지에 장소 적기\"",
+      "32e9d32 (origin/main, origin/HEAD) docs: 공지에 장소 적기",
+      "e062c30 feat: 공지 추가",
+      "  …"
+     ],
+     "cwd": "~/team-intro"
+    }
+   ]
+  },
+  {
+   "id": "conflict-1",
+   "page": 11,
+   "title": "되돌릴 줄을 뒤 커밋이 또 고쳤으면 충돌이 나요",
+   "part": "2. 여러 커밋과 충돌",
+   "steps": [
+    {
+     "cmd": "cat README.md",
+     "out": [
+      "# 깃벗 팀 (3명)"
+     ],
+     "cwd": "~/team-intro"
+    },
+    {
+     "cmd": "git revert --no-edit 4aab595",
+     "out": [
+      "Auto-merging README.md",
+      "CONFLICT (content): Merge conflict in README.md",
+      "error: could not revert 4aab595... docs: 팀 이름을 깃벗으로 정하기",
+      "hint: After resolving the conflicts, mark them with",
+      "hint: \"git add/rm <pathspec>\", then run",
+      "hint: \"git revert --continue\".",
+      "hint: You can instead skip this commit with \"git revert --skip\".",
+      "hint: To abort and get back to the state before \"git revert\",",
+      "hint: run \"git revert --abort\"."
+     ],
+     "cwd": "~/team-intro"
+    }
+   ]
+  },
+  {
+   "id": "resolve-1",
+   "page": 12,
+   "title": "충돌 표시를 고치고 add, 그리고 --continue",
+   "part": "2. 여러 커밋과 충돌",
+   "steps": [
+    {
+     "cmd": "git add README.md",
+     "out": [],
+     "cwd": "~/team-intro"
+    },
+    {
+     "cmd": "git revert --continue",
+     "out": [
+      "[main 97cb7b9] Revert \"docs: 팀 이름을 깃벗으로 정하기\"",
+      " 1 file changed, 1 insertion(+), 1 deletion(-)"
+     ],
+     "cwd": "~/team-intro"
+    }
+   ]
+  },
+  {
+   "id": "resolve-2",
+   "page": 12,
+   "title": "충돌 표시를 고치고 add, 그리고 --continue",
+   "part": "2. 여러 커밋과 충돌",
+   "steps": [
+    {
+     "cmd": "git revert --abort",
+     "out": [],
+     "cwd": "~/team-intro"
+    },
+    {
+     "cmd": "cat README.md",
+     "out": [
+      "# 깃벗 팀 (3명)"
+     ],
+     "cwd": "~/team-intro"
+    }
+   ]
+  },
+  {
+   "id": "merge-err-1",
+   "page": 13,
+   "title": "PR로 합친 merge 커밋은 그냥 되돌리면 멈춰요",
+   "part": "3. merge 커밋과 PR",
+   "steps": [
+    {
+     "cmd": "git log --oneline",
+     "out": [
+      "4eb1e87 (HEAD -> main, origin/main, origin/HEAD) Merge pull request #3 from kim/feature/menu",
+      "5404e6d feat: 메뉴판에 가격 적기",
+      "d3901b1 feat: 메뉴판 추가",
+      "  …"
+     ],
+     "cwd": "~/team-intro"
+    },
+    {
+     "cmd": "git revert --no-edit 4eb1e87",
+     "out": [
+      "error: commit 4eb1e87ba0be1ccecd5179527529130a4d623cd8 is a merge but no -m option was given.",
+      "fatal: revert failed"
+     ],
+     "cwd": "~/team-intro"
+    }
+   ]
+  },
+  {
+   "id": "parents-1",
+   "page": 14,
+   "title": "merge 커밋에는 부모가 둘이에요",
+   "part": "3. merge 커밋과 PR",
+   "steps": [
+    {
+     "cmd": "git log -1 4eb1e87",
+     "out": [
+      "commit 4eb1e87ba0be1ccecd5179527529130a4d623cd8 (HEAD -> main, origin/main, origin/HEAD)",
+      "Merge: 97cb7b9 5404e6d",
+      "Author: kim <kim@example.com>",
+      "Date:   Tue Dec 1 10:14:00 2026 +0900",
+      "",
+      "    Merge pull request #3 from kim/feature/menu"
+     ],
+     "cwd": "~/team-intro"
+    }
+   ]
+  },
+  {
+   "id": "m1-1",
+   "page": 15,
+   "title": "-m 1로 되돌리면 PR이 들여온 파일이 빠져요",
+   "part": "3. merge 커밋과 PR",
+   "steps": [
+    {
+     "cmd": "git revert -m 1 --no-edit 4eb1e87",
+     "out": [
+      "[main 30f8e40] Revert \"Merge pull request #3 from kim/feature/menu\"",
+      " 1 file changed, 2 deletions(-)",
+      " delete mode 100644 menu.md"
+     ],
+     "cwd": "~/team-intro"
+    },
+    {
+     "cmd": "git log -1",
+     "out": [
+      "commit 30f8e405a9bf8e9228d8596b2666d78c33c876a7 (HEAD -> main)",
+      "Author: kim <kim@example.com>",
+      "Date:   Tue Dec 1 10:15:00 2026 +0900",
+      "",
+      "    Revert \"Merge pull request #3 from kim/feature/menu\"",
+      "",
+      "    This reverts commit 4eb1e87ba0be1ccecd5179527529130a4d623cd8, reversing",
+      "    changes made to 97cb7b90ece193d80bfbeb1cc8dac8622646f961."
+     ],
+     "cwd": "~/team-intro"
+    },
+    {
+     "cmd": "ls",
+     "out": [
+      "README.md  kim.md  lee.md"
+     ],
+     "cwd": "~/team-intro"
+    }
+   ]
+  },
+  {
+   "id": "button-after-1",
+   "page": 17,
+   "title": "Revert PR을 합치면 main에 커밋이 두 개 생겨요",
+   "part": "3. merge 커밋과 PR",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "kim"
+     ]
+    },
+    {
+     "cmd": "git pull origin main",
+     "out": [
+      "  …",
+      "Fast-forward",
+      " menu.md | 2 --",
+      " 1 file changed, 2 deletions(-)",
+      " delete mode 100644 menu.md"
+     ],
+     "cwd": "~/team-intro"
+    },
+    {
+     "cmd": "git log --oneline",
+     "out": [
+      "0edcbc2 (HEAD -> main, origin/main, origin/HEAD) Merge pull request #4 from kim/revert-3-feature/menu",
+      "30f8e40 Revert \"Merge pull request #3 from kim/feature/menu\"",
+      "4eb1e87 Merge pull request #3 from kim/feature/menu",
+      "5404e6d feat: 메뉴판에 가격 적기",
+      "  …"
+     ],
+     "cwd": "~/team-intro"
+    },
+    {
+     "cmd": "ls",
+     "out": [
+      "README.md  kim.md  lee.md"
+     ],
+     "cwd": "~/team-intro"
+    }
+   ]
+  },
+  {
+   "id": "reset-push-1",
+   "page": 18,
+   "title": "push한 커밋을 reset으로 지우면 push가 거절돼요",
+   "part": "4. reset과 비교",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "kim · push한 뒤 reset을 쳤다면"
+     ]
+    },
+    {
+     "cmd": "git log --oneline",
+     "out": [
+      "1d726d0 (HEAD -> main, origin/main, origin/HEAD) chore: 안 쓰는 파일 정리",
+      "d683da1 docs: 팀 이름 뒤에 인원 적기",
+      "  …"
+     ],
+     "cwd": "~/team-intro"
+    },
+    {
+     "cmd": "git reset --hard HEAD~1",
+     "out": [
+      "HEAD is now at d683da1 docs: 팀 이름 뒤에 인원 적기"
+     ],
+     "cwd": "~/team-intro"
+    },
+    {
+     "cmd": "git push origin main",
+     "out": [
+      "To https://github.com/kim/team-intro.git",
+      " ! [rejected]        main -> main (non-fast-forward)",
+      "error: failed to push some refs to 'https://github.com/kim/team-intro.git'",
+      "hint: Updates were rejected because the tip of your current branch is behind",
+      "hint: its remote counterpart. If you want to integrate the remote changes,",
+      "hint: use 'git pull' before pushing again.",
+      "hint: See the 'Note about fast-forwards' in 'git push --help' for details."
+     ],
+     "cwd": "~/team-intro"
+    }
+   ]
+  },
+  {
+   "id": "force-1",
+   "page": 19,
+   "title": "--force로 밀어 올리면 lee가 올린 커밋까지 지워져요",
+   "part": "4. reset과 비교",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "kim"
+     ]
+    },
+    {
+     "cmd": "git push --force origin main",
+     "out": [
+      "To https://github.com/kim/team-intro.git",
+      " + cbb1b7c...d683da1 main -> main (forced update)"
+     ],
+     "cwd": "~/team-intro"
+    }
+   ]
+  },
+  {
+   "id": "force-2",
+   "page": 19,
+   "title": "--force로 밀어 올리면 lee가 올린 커밋까지 지워져요",
+   "part": "4. reset과 비교",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "lee"
+     ]
+    },
+    {
+     "cmd": "git fetch origin",
+     "out": [
+      "From https://github.com/kim/team-intro",
+      " + cbb1b7c...d683da1 main       -> origin/main  (forced update)"
+     ],
+     "cwd": "~/team-intro"
+    }
+   ]
+  },
+  {
+   "id": "rerevert-1",
+   "page": 20,
+   "title": "실제 상황 1 · 되돌린 PR을 다시 넣고 싶어요",
+   "part": "5. 실제 상황",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "lee"
+     ]
+    },
+    {
+     "cmd": "git merge feature/menu",
+     "out": [
+      "Already up to date."
+     ],
+     "cwd": "~/team-intro"
+    },
+    {
+     "cmd": "ls",
+     "out": [
+      "README.md  kim.md  lee.md"
+     ],
+     "cwd": "~/team-intro"
+    },
+    {
+     "cmd": "git revert --no-edit 30f8e40",
+     "out": [
+      "[main 62552a2] Reapply \"Merge pull request #3 from kim/feature/menu\"",
+      " 1 file changed, 2 insertions(+)",
+      " create mode 100644 menu.md"
+     ],
+     "cwd": "~/team-intro"
+    },
+    {
+     "cmd": "cat menu.md",
+     "out": [
+      "# 메뉴판",
+      "아메리카노 4500"
+     ],
+     "cwd": "~/team-intro"
+    }
+   ]
+  },
+  {
+   "id": "secret-1",
+   "page": 21,
+   "title": "실제 상황 2 · 비밀 값을 push했어요",
+   "part": "5. 실제 상황",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "kim · ~/practice/cafe-app"
+     ]
+    },
+    {
+     "cmd": "git revert --no-edit 8dd0ac1",
+     "out": [
+      "[main f4320e8] Revert \"feat: 결제 키 설정 추가\"",
+      " 1 file changed, 1 deletion(-)",
+      " delete mode 100644 .env"
+     ],
+     "cwd": "~/cafe-app"
+    },
+    {
+     "cmd": "git push origin main",
+     "out": [
+      "To https://github.com/kim/cafe-app.git",
+      "   8dd0ac1..f4320e8  main -> main"
+     ],
+     "cwd": "~/cafe-app"
+    },
+    {
+     "cmd": "ls -a",
+     "out": [
+      ".  ..  .git  README.md"
+     ],
+     "cwd": "~/cafe-app"
+    },
+    {
+     "cmd": "git show 8dd0ac1",
+     "out": [
+      "commit 8dd0ac1f31f57337885e639aaa4027cfbefbd7e7",
+      "    feat: 결제 키 설정 추가",
+      "  …",
+      "+PAYMENT_KEY=sk_test_51Hx9demo0000"
+     ],
+     "cwd": "~/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "pushed-1",
+   "page": 22,
+   "title": "실제 상황 3 · push했는지 헷갈릴 때",
+   "part": "5. 실제 상황",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "kim · ~/practice/cafe-app"
+     ]
+    },
+    {
+     "cmd": "git fetch origin",
+     "out": [],
+     "cwd": "~/cafe-app"
+    },
+    {
+     "cmd": "git log --oneline",
+     "out": [
+      "0b7deba (HEAD -> main) docs: 영업시간 적기",
+      "f4320e8 (origin/main) Revert \"feat: 결제 키 설정 추가\"",
+      "8dd0ac1 feat: 결제 키 설정 추가",
+      "df3053b docs: README 추가"
+     ],
+     "cwd": "~/cafe-app"
+    }
+   ]
+  }
+ ]
+}
