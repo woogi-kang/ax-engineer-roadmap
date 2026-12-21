@@ -1,0 +1,3 @@
+# 105 Next.js 12 (useActionState로 결과와 오류 보여 주기) 범위
+
+105 Next.js 12 (useActionState로 결과와 오류 보여 주기)는 104의 `/admin` 끝 모양을 이어 써요. `useActionState`의 `[state, formAction, pending]`과 `(prevState, formData)` 모양, zod 4의 `safeParse`와 `z.flattenError(...).fieldErrors`로 칸별 오류("메뉴 이름을 적어 주세요", "가격은 0원보다 커야 해요" 등), `useFormStatus`의 `SubmitButton`, React 19가 액션 뒤 폼을 비워서 `state.values`를 `defaultValue`에 넣는 것을 다뤄요. 끝 모양의 `MenuForm`은 서버 검사를 보이려고 `required`와 `type="number"`를 빼요. useOptimistic(106), react-hook-form, 로그인은 다루지 않아요. 출력은 실제 Next.js 16.5.1, React 19.3.1을 Node.js v26.14.0에서 실행해 옮기고 경로는 `~/next-cafe`, 포트는 3000으로 적어요. 이 환경은 Google Fonts에 닿지 않아 build는 `NEXT_FONT_GOOGLE_MOCKED_RESPONSES`로 글꼴 응답만 흉내 냈다고 강사용 칸에 밝혀요.
