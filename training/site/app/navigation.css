@@ -59,12 +59,12 @@
 
 /* 긴 교안에서는 목차를 본문 옆에 고정해 둘 수 있어요. */
 @media (min-width: 961px) {
-  body:has(.chapter-reading) .side-tg { display: inline-flex; }
-  :root:not([data-side="closed"]) .shell:has(.chapter-reading) {
+  body:has(:is(.chapter-reading, .proj-page)) .side-tg { display: inline-flex; }
+  :root:not([data-side="closed"]) .shell:has(:is(.chapter-reading, .proj-page)) {
     display: grid;
     grid-template-columns: var(--side-w) minmax(0, 1fr);
   }
-  :root:not([data-side="closed"]) .shell:has(.chapter-reading) > .side {
+  :root:not([data-side="closed"]) .shell:has(:is(.chapter-reading, .proj-page)) > .side {
     display: block;
     position: sticky;
     width: auto;

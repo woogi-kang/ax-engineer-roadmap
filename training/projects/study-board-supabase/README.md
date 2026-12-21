@@ -12,38 +12,60 @@
 
 ## 완성하면
 
-- 글이 `data/posts.json` 파일이 아니라 Supabase의 `posts` 표에 있어요. 파일을 지워도 `/`에 글 6개가 그대로 나와요.
-- 위쪽 메뉴에 로그인 링크가 생기고, 로그인하지 않고 `/new`를 열면 `/login`으로 가요.
-- 새 글에는 쓴 사람의 아이디가 함께 적혀요. 상세 페이지의 마감 버튼은 그 글을 쓴 사람에게만 보이고, 다른 사람이 마감을 불러도 표가 바뀌지 않아요.
-- 글쓰기 폼에서 사진을 고르면 Storage의 공개 버킷 `post-images`에 올라가고, 상세 페이지 맨 위에 그 사진이 나와요.
-- Vercel에 배포한 주소에서도 로그인하고 사진과 함께 글을 쓸 수 있어요.
+Vercel의 Next 서버가 글은 `pg`로 Supabase Postgres의 `posts` 표에서 읽고 쓰고, 로그인한 사람은 `@supabase/ssr`의 `getClaims()`로 확인하고, 사진은 Storage의 공개 버킷 `post-images`에 올려요. 브라우저는 사진을 Storage 공개 주소에서 바로 받아요.
+
+![구조도: 브라우저, Vercel의 Next 서버, Supabase의 Postgres·Auth·Storage 사이에서 연결 문자열, publishable 키, 사진 주소가 오가는 길](./img/study-board-supabase-architecture.png)
+
+**기대 결과**
+- `data/posts.json`을 지운 뒤에도 `/`에 옮겨 온 글 6개가 "주말 아침 SQL 문제 풀이"(p6)부터 새 글 순서로 나와요.
+- 로그아웃한 채 `curl -si http://localhost:3000/new | head -2`를 치면 `HTTP/1.1 307 Temporary Redirect`와 `location: /login`이 나와요.
+- `a@example.com`으로 쓴 글은 `posts` 표의 `user_id` 칸에 a의 아이디가 적혀요. 상세 페이지의 "글쓴이 메뉴"는 a에게만 보이고, b와 로그아웃한 사람, 옮겨 온 옛 글 6개에는 안 보여요.
+- 사진을 골라 쓴 글은 상세 페이지 맨 위에 사진이 나오고, `image` 칸에 `/storage/v1/object/public/post-images/`가 든 공개 주소가 적혀요.
+- Vercel 주소에서 a로 사진과 함께 쓴 글이 SQL Editor의 `posts` 표에 새 줄로, Storage의 `post-images`에 새 파일로 생겨요.
+
+**결과물**
+| 파일 | 자리 | 내용 |
+| --- | --- | --- |
+| `posts.sql`, `storage.sql` | `db/` | `posts` 표와 RLS, `post-images` 올리기 정책 |
+| `move-posts.mjs` | 프로젝트 맨 위 | `posts.json`의 글 6개를 한 번 옮기는 스크립트. 다 옮기면 지워요 |
+| `db.ts` | `lib/` | `pg`의 `Pool` 하나 |
+| `posts.ts` | `data/` | 이름은 그대로, 안쪽만 SQL로 바꾼 `getPosts`, `addPost`, `togglePostClosed` |
+| `server.ts`, `proxy.ts` | `lib/supabase/` | Supabase 3강에서 가져온 서버용 Supabase와 세션 새로 고침(`/new` 지키기) |
+| `proxy.ts` | 프로젝트 맨 위 | 요청마다 `updateSession`을 불러요 |
+| `actions.ts`, `page.tsx` | `app/login/` | 가입, 로그인, 로그아웃과 로그인 화면 |
+| `LoginForm.tsx`, `UserMenu.tsx` | `components/` | 로그인 폼, 위쪽 메뉴의 내 메일과 로그아웃 |
+| `actions.ts` | `app/` | 글쓴이와 사진을 더한 `createPost`, 내 글만 바꾸는 `toggleClosed` |
+| `page.tsx` | `app/posts/[id]/` | 대표 사진, 내 글일 때만 글쓴이 메뉴 |
+| `.env.local`, `.env.example` | 프로젝트 맨 위 | `DATABASE_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` |
+| Vercel 주소 | 배포 | 로그인, 사진과 함께 글쓰기 |
 
 ## 준비
 
-- Next.js 미니 프로젝트([스터디 모집 게시판](../study-board))를 끝낸 폴더, 또는 그 예시 답안에서 시작해요. `data/posts.json`에 글 6개가 있고, `data/posts.ts`의 `getPosts`, `addPost`, `togglePostClosed`와 `app/actions.ts`의 `createPost`, `toggleClosed`가 있는 상태예요.
-- supabase.com 계정과, Next.js 10강에서 만든 Vercel 계정을 써요. 무료 계정은 Supabase 프로젝트를 2개까지 만들어요. 카페 앱 프로젝트와 합쳐 2개면 돼요.
+- `node -v`가 `v26`으로 시작하는지 봐요(예: `v26.14.0`).
+- Next.js 미니 프로젝트 [스터디 모집 게시판](../study-board)을 끝낸 폴더, 또는 그 예시 답안에서 시작해요. `data/posts.json`에 글 6개가 있고, `data/posts.ts`의 `getPosts`, `addPost`, `togglePostClosed`와 `app/actions.ts`의 `createPost`, `toggleClosed`, `components/PostForm.tsx`, `components/CloseButton.tsx`가 있는 상태예요.
+- supabase.com 계정과, [빌드와 배포](../../103-next-deploy)에서 만든 Vercel 계정을 써요. 무료 계정은 Supabase 프로젝트를 2개까지 만들어요. 카페 앱 프로젝트와 합쳐 2개면 돼요.
 - 연습 계정은 예시 주소 `a@example.com`, `b@example.com`으로 만들어요. 진짜 이메일은 쓰지 않아요.
-- 시작 파일은 없어요. 예시 답안의 파일은 아래 경로로 가요.
-
-| 답안 파일 | 프로젝트 경로 | 단계 |
-| --- | --- | --- |
-| `posts.sql` | `db/posts.sql` | 2 |
-| `move-posts.mjs` | `move-posts.mjs` (다 옮기면 지워요) | 2 |
-| `db.ts` | `lib/db.ts` | 3 |
-| `posts.ts` | `data/posts.ts` | 3, 5, 6 |
-| `supabase-proxy.ts` | `lib/supabase/proxy.ts` | 4 |
-| `actions.ts` | `app/actions.ts` | 5, 6 |
-| `page.tsx` | `app/posts/[id]/page.tsx` | 5, 6 |
-| `storage.sql` | `db/storage.sql` | 6 |
+- 4단계의 로그인 파일 7개는 [로그인과 사용자별 데이터](../../115-supabase-auth)(Supabase 3강)에서 가져와요. 그 강의를 따라 한 `~/next-cafe`가 있으면 거기서 복사하고, 없으면 강의 슬라이드를 보고 만들어요. 파일마다 찾을 곳은 4단계 표에 있어요.
+- 이 프로젝트의 시작 파일은 없어요. 예시 답안의 파일이 프로젝트 어디로 가는지는 예시 답안 맨 위 표에 있어요.
 
 ## 단계
 
 ### 1. Supabase 프로젝트를 만들고 값 세 개를 챙겨요
 
-- supabase.com에서 New project로 `study-board` 프로젝트를 만들어요. 지역은 서울 근처로 골라요.
-- Database password는 Generate로 만들고 따로 적어 둬요.
-- 위쪽 Connect를 눌러 세 값을 메모장에 모아요. Transaction pooler 연결 문자열(6543번 포트), Framework 탭에서 Next.js와 App Router를 골랐을 때 나오는 프로젝트 주소와 publishable 키예요.
-- secret 키는 복사하지 않아요.
+**목표**: Supabase에 `study-board` 프로젝트가 생기고, 메모장에 연결 문자열, 프로젝트 주소, publishable 키 세 값이 모여요.
+
+**할 일**
+1. supabase.com에서 New project로 `study-board` 프로젝트를 만들어요. 지역은 서울 근처로 골라요.
+2. Database password는 Generate로 만들고 따로 적어 둬요.
+3. 위쪽 Connect를 눌러 Transaction pooler 연결 문자열(6543번 포트)을 메모장에 옮겨요.
+4. 같은 창의 Framework 탭에서 Next.js와 App Router를 고르고, 나오는 프로젝트 주소와 publishable 키를 메모장에 옮겨요.
+
+**꼭 지킬 것**
+- secret 키는 복사하지 않아요. 이 프로젝트 어디에도 쓰지 않아요.
+
+**완료 기준**
+- 메모장의 연결 문자열이 `:6543`을 담고 있고, `[YOUR-PASSWORD]` 자리가 적어 둔 비밀번호로 바뀌어 있어요.
+- 메모장에 프로젝트 주소와 publishable 키가 있고, secret 키는 없어요.
 
 <details><summary>힌트</summary>
 
@@ -55,15 +77,27 @@
 
 ### 2. posts 표를 만들고 JSON 글을 옮겨요
 
-- `db/posts.sql`을 만들어 SQL Editor에서 실행해요. 열은 `posts.json`의 칸과 같고, 이름은 `created_at`처럼 밑줄로 적어요.
-  - `id`는 `"p1"` 같은 글자라서 `text primary key`예요. 주소 `/posts/p1`이 그대로 열려요.
-  - `capacity`는 0보다 커야 하고, `joined`와 `closed`, `created_at`에는 기본값을 둬요.
-  - 5단계와 6단계에서 쓸 `user_id`(`auth.users`의 `id`를 가리켜요)와 `image` 열도 지금 같이 만들어요.
-  - 표를 만든 뒤 RLS를 켜고 정책은 만들지 않아요.
-- `npm install pg server-only`와 `npm install -D @types/pg`로 패키지를 설치해요.
-- `.env.local`에 `DATABASE_URL`을 넣고, `.env.example`에는 이름과 모양만 적어요.
-- 프로젝트 맨 위에 `move-posts.mjs`를 만들어 `data/posts.json`을 읽고 글마다 `insert`해요. 값은 `$1`부터 `$9`까지 자리로 따로 보내요.
-- `node --env-file=.env.local move-posts.mjs`로 한 번만 실행하고, SQL Editor에서 6줄이 들어갔는지 봐요.
+**목표**: Supabase에 `posts` 표가 생기고, `data/posts.json`의 글 6개가 그 표로 한 번 옮겨져요.
+
+**할 일**
+1. `db/posts.sql`을 만들어 SQL Editor에서 실행해요.
+   - `id`는 `"p1"` 같은 글자라서 `text primary key`예요. 주소 `/posts/p1`이 그대로 열려요.
+   - `capacity`는 0보다 커야 하고, `joined`와 `closed`, `created_at`에는 기본값을 둬요.
+   - 5단계와 6단계에서 쓸 `user_id`(`auth.users`의 `id`를 가리켜요)와 `image` 열도 지금 같이 만들어요.
+   - 표를 만든 뒤 RLS를 켜고 정책은 만들지 않아요.
+2. `npm install pg server-only`와 `npm install -D @types/pg`로 패키지를 설치해요.
+3. `.env.local`에 `DATABASE_URL`을 넣고, `.env.example`에는 이름과 모양만 적어요.
+4. 프로젝트 맨 위에 `move-posts.mjs`를 만들어 `data/posts.json`을 읽고 글마다 `insert`해요. 값은 `$1`부터 `$9`까지 자리로 따로 보내요. 마지막에 `select count(*)`로 센 수를 찍어요.
+5. `node --env-file=.env.local move-posts.mjs`로 한 번만 실행해요.
+6. SQL Editor에서 `select id, title, joined, capacity, closed, user_id from posts order by created_at desc;`를 실행해요.
+
+**꼭 지킬 것**
+- 열 이름은 `posts.json`의 칸과 같게 하되 `created_at`, `user_id`처럼 밑줄로 적어요.
+- `move-posts.mjs`는 한 번만 돌려요.
+
+**완료 기준**
+- 5번 출력에 `p6 주말 아침 SQL 문제 풀이`부터 `p1 SQL 기초 문법 한 바퀴`까지 글 6줄이 찍히고, 마지막 줄이 `posts 표에 6개가 있어요`예요.
+- 6번 결과가 `(6 rows)`이고, `closed`는 p2만 `t`, `user_id`는 모두 비어 있어요.
 
 <details><summary>힌트</summary>
 
@@ -75,12 +109,23 @@
 
 ### 3. 게시판이 posts 표를 읽게 바꿔요
 
-- `lib/db.ts`에 `server-only`와 `Pool` 하나를 둬요. `DATABASE_URL`이 없으면 오류를 던지고, dev에서는 `globalThis`에 걸어 둬요.
-- `data/posts.ts`의 함수 이름(`getPosts`, `addPost`, `togglePostClosed`)은 그대로 두고 속만 SQL로 바꿔요. 그러면 페이지와 컴포넌트는 고치지 않아도 돼요.
-- `getPosts`는 `"use cache"`와 `cacheTag("posts")`를 그대로 두고 `order by created_at desc`로 새 글부터 읽어요.
-- 표의 한 줄을 앱의 `Post` 모양으로 옮기는 `toPost`를 만들어요. `created_at`은 `toISOString().slice(0, 10)`으로 `"2026-12-06"` 같은 글자로 바꿔요.
-- `addPost`는 `` `p${Date.now()}` ``로 새 번호를 지어 `insert ... returning`해요. `togglePostClosed`는 `update ... where id = $1 returning`이에요.
-- 확인이 끝나면 `data/posts.json`과 `move-posts.mjs`를 지워요.
+**목표**: `data/posts.json` 없이 게시판의 목록, 상세, 글쓰기, 마감이 모두 `posts` 표로 돌아가요.
+
+**할 일**
+1. `lib/db.ts`에 `server-only`와 `Pool` 하나를 둬요. `DATABASE_URL`이 없으면 오류를 던지고, dev에서는 `globalThis`에 걸어 둬요.
+2. `data/posts.ts`의 함수 이름(`getPosts`, `addPost`, `togglePostClosed`)은 그대로 두고 속만 SQL로 바꿔요.
+3. `getPosts`는 `"use cache"`와 `cacheTag("posts")`를 그대로 두고 `order by created_at desc`로 새 글부터 읽어요. 안에 `console.log("DB에서 글을 읽어요");`를 넣어요.
+4. 표의 한 줄을 앱의 `Post` 모양으로 옮기는 `toPost`를 만들어요. `created_at`은 `toISOString().slice(0, 10)`으로 `"2026-12-06"` 같은 글자로 바꿔요.
+5. `addPost`는 `` `p${Date.now()}` ``로 새 번호를 지어 `insert ... returning`해요. `togglePostClosed`는 `update ... where id = $1 returning`이에요.
+6. `data/posts.json`과 `move-posts.mjs`를 지우고 `npm run dev`로 `/`와 `/posts/p6`을 열어요.
+
+**꼭 지킬 것**
+- 함수 이름과 인자를 바꾸지 않아요. 그래야 페이지와 컴포넌트를 고치지 않아도 돼요.
+
+**완료 기준**
+- `data/posts.json`이 없는데도 `/`에 글 6개가 p6부터 p1까지 나와요.
+- `/posts/p6`의 날짜가 `2026-12-06`으로 보여요.
+- `npm run dev` 터미널에 `DB에서 글을 읽어요`가 찍혀요.
 
 <details><summary>힌트</summary>
 
@@ -92,12 +137,34 @@
 
 ### 4. 이메일로 가입하고 로그인해요
 
-- `npm install @supabase/supabase-js @supabase/ssr`로 설치하고, `.env.local`과 `.env.example`에 `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`를 더해요.
-- 대시보드의 Authentication › Sign In / Providers › Email에서 Confirm email을 꺼요.
-- 3강의 파일을 가져와요. `lib/supabase/server.ts`, `lib/supabase/proxy.ts`, 맨 위 `proxy.ts`, `app/login/actions.ts`, `app/login/page.tsx`, `components/LoginForm.tsx`, `components/UserMenu.tsx`예요.
-- 바꿀 곳은 둘이에요. `lib/supabase/proxy.ts`가 지키는 주소를 `/my-orders`에서 `/new`로, 로그인 Action이 보내는 곳을 `/my-orders`에서 `/`로 바꿔요.
-- `app/layout.tsx`의 메뉴 줄 오른쪽에 `<Suspense fallback={null}><UserMenu /></Suspense>`를 넣어요.
-- 로그아웃한 채 `curl -si http://localhost:3000/new | head -2`를 쳐서 `307`과 `location: /login`을 봐요.
+**목표**: `/login`에서 가입하고 로그인할 수 있고, 로그인하지 않은 사람은 `/new`를 열지 못해요.
+
+**할 일**
+1. `npm install @supabase/supabase-js @supabase/ssr`로 설치해요.
+2. `.env.local`과 `.env.example`에 `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`를 더하고 `npm run dev`를 껐다 켜요.
+3. 대시보드의 Authentication › Sign In / Providers › Email에서 Confirm email을 꺼요.
+4. [로그인과 사용자별 데이터](../../115-supabase-auth)(Supabase 3강)의 로그인 파일 7개를 아래 자리에 만들어요. 쪽 번호는 그 강의 슬라이드의 쪽이에요.
+
+   | 이 프로젝트의 파일 | 3강에서 찾는 곳 | 이 프로젝트에서 바꿀 곳 |
+   | --- | --- | --- |
+   | `lib/supabase/server.ts` | README 핵심 개념의 코드, 9쪽 | 그대로 |
+   | `lib/supabase/proxy.ts` | 실습 3번, 10쪽 | 지키는 주소 `/my-orders` → `/new`. 바꾼 모양은 [supabase-proxy.ts](./solution/supabase-proxy.ts) |
+   | `proxy.ts` (프로젝트 맨 위) | 실습 3번, 11쪽 | 그대로 |
+   | `app/login/actions.ts` | 실습 4번, 12쪽 | `signUp`, `signIn`의 `redirect("/my-orders")` → `redirect("/")` |
+   | `components/LoginForm.tsx` | 실습 4번, 13쪽 | 그대로 |
+   | `app/login/page.tsx` | 실습 4번 | 그대로 (`LoginForm`만 그려요) |
+   | `components/UserMenu.tsx` | 실습 4번, 15쪽 | 그대로 |
+5. `app/layout.tsx`의 메뉴 줄 오른쪽에 `<Suspense fallback={null}><UserMenu /></Suspense>`를 넣어요.
+6. 로그아웃한 채 `curl -si http://localhost:3000/new | head -2`를 쳐요.
+7. `/login`에서 `a@example.com`과 6자 이상 비밀번호로 가입해요.
+
+**꼭 지킬 것**
+- `proxy.ts`는 `app` 폴더가 아니라 `package.json` 옆에 둬요.
+- 두 값의 이름은 `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` 그대로예요. 3강 파일이 이 이름으로 읽어요.
+
+**완료 기준**
+- 6번 출력이 `HTTP/1.1 307 Temporary Redirect`와 `location: /login` 두 줄이에요.
+- 7번 뒤 바로 `/`로 가고, 위쪽 메뉴에 `a@example.com`과 "로그아웃" 버튼이 보여요. 이제 `/new`가 열려요.
 
 <details><summary>힌트</summary>
 
@@ -109,12 +176,27 @@
 
 ### 5. 글쓴이를 적고 내 글만 마감해요
 
-- `createPost`에서 zod 검사를 통과하면 `getClaims()`의 `sub`를 꺼내요. 없으면 "로그인하고 글을 써 주세요"를 돌려줘요.
-- `addPost`에 `userId`를 더해 `user_id` 열에 넣어요. 폼에는 아이디 칸을 두지 않아요.
-- `togglePostClosed(id, userId)`는 `where id = $1 and user_id = $2`로 바꿔요. 바뀐 줄이 없으면 오류를 던져요.
-- `toggleClosed`도 `getClaims()`에서 꺼낸 아이디를 넘겨요.
-- 상세 페이지는 로그인한 사람의 `sub`와 `post.userId`가 같을 때만 "글쓴이 메뉴"를 보여 줘요.
-- a로 글을 쓰고 로그아웃한 뒤 b로 가입해서 같은 글을 열어 봐요. 마감 버튼이 없어야 해요. 옮겨 온 옛 글은 `user_id`가 비어 있어서 아무도 마감하지 못해요.
+**목표**: 새 글의 `user_id` 칸에 쓴 사람의 아이디가 적히고, 그 사람만 자기 글을 마감할 수 있어요.
+
+**할 일**
+1. `createPost`에서 zod 검사를 통과하면 `getClaims()`의 `sub`를 꺼내요. 없으면 "로그인하고 글을 써 주세요"를 돌려줘요.
+2. `addPost`에 `userId`를 더해 `user_id` 열에 넣어요.
+3. `togglePostClosed(id, userId)`는 `where id = $1 and user_id = $2`로 바꿔요. 바뀐 줄이 없으면 오류를 던져요.
+4. `toggleClosed`도 `getClaims()`에서 꺼낸 아이디를 넘겨요. 없으면 "로그인하고 마감해 주세요" 오류를 던져요.
+5. 상세 페이지는 로그인한 사람의 `sub`와 `post.userId`가 같을 때만 "글쓴이 메뉴"를 보여 줘요.
+6. a로 글을 하나 쓰고 그 글의 "모집 중" 버튼을 눌러요.
+7. 로그아웃한 뒤 `b@example.com`으로 가입해서 같은 글과 `/posts/p6`을 열어요.
+8. SQL Editor에서 `select p.id, u.email, p.title, p.closed from posts p join auth.users u on u.id = p.user_id;`를 실행해요.
+
+**꼭 지킬 것**
+- 글쓴이 아이디는 폼이 아니라 로그인 토큰(`getClaims()`의 `sub`)에서만 꺼내요. 폼에는 아이디 칸을 두지 않아요.
+
+**완료 기준**
+- 6번에서 a의 글 상세 페이지에 "글쓴이 메뉴"가 보이고, 버튼이 "마감"으로 바뀌어요.
+- 7번에서 b에게는 a의 글에도, 옮겨 온 p6에도 "글쓴이 메뉴"가 없어요.
+- 8번 결과에 a가 쓴 글이 `a@example.com`과 함께 한 줄 나와요. 옮겨 온 글 6개는 `user_id`가 비어서 나오지 않아요.
+
+![로그아웃한 사람, a, b가 각각 /new 열기, a의 글 마감 버튼 보기, 마감 요청으로 표 바꾸기를 할 수 있는지 보여 주는 표](./img/study-board-supabase-who-can.png)
 
 <details><summary>힌트</summary>
 
@@ -126,12 +208,27 @@
 
 ### 6. 글마다 대표 사진을 올려요
 
-- Storage에서 `post-images` 버킷을 만들고 Public bucket을 켜요.
-- `db/storage.sql`에 로그인한 사람(`authenticated`)이 `post-images`에 올릴 수 있는 insert 정책을 적어 실행해요.
-- `components/PostForm.tsx`의 버튼 위에 `<input name="photo" type="file" accept="image/*" />`를 더해요.
-- `createPost`에서 사진을 골랐을 때만 `upload`로 올리고, `getPublicUrl`로 받은 주소를 `addPost`의 마지막 인자로 넘겨 `image` 열에 적어요. 파일 이름은 코드가 지어요(올린 시각과 원래 확장자).
-- `next.config.ts`의 `images.remotePatterns`에 `` new URL(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/**`) ``를 더해요.
-- 상세 페이지 맨 위에 `post.image`가 있을 때만 `next/image`로 사진을 보여 줘요.
+**목표**: 글쓰기 폼에서 고른 사진이 Storage의 `post-images`에 올라가고, 상세 페이지 맨 위에 보여요.
+
+**할 일**
+1. Storage에서 `post-images` 버킷을 만들고 Public bucket을 켜요.
+2. `db/storage.sql`에 로그인한 사람(`authenticated`)이 `post-images`에 올릴 수 있는 insert 정책을 적어 SQL Editor에서 실행해요.
+3. `components/PostForm.tsx`의 버튼 위에 `<input name="photo" type="file" accept="image/*" />`를 더해요.
+4. `createPost`에서 사진을 골랐을 때만 `upload`로 올리고, `getPublicUrl`로 받은 주소를 `addPost`의 마지막 인자로 넘겨 `image` 열에 적어요.
+5. `next.config.ts`의 `images.remotePatterns`에 `` new URL(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/**`) ``를 더해요.
+6. 상세 페이지 맨 위에 `post.image`가 있을 때만 `next/image`로 사진을 보여 줘요.
+7. a로 1MB보다 작은 사진을 골라 글을 하나 써요.
+
+**꼭 지킬 것**
+- 버킷 이름은 `post-images`, 폼 칸 이름은 `photo`예요.
+- 파일 이름은 사람이 아니라 코드가 지어요(올린 시각과 원래 확장자).
+
+**완료 기준**
+- 7번 글의 상세 페이지 맨 위에 고른 사진이 보여요.
+- SQL Editor에서 그 글의 `image` 칸이 `<프로젝트 주소>/storage/v1/object/public/post-images/<올린 시각>.<확장자>` 모양이에요.
+- Storage의 `post-images` 버킷에 같은 이름의 파일이 있어요. 사진 없이 쓴 글은 `image` 칸이 비어 있고 사진 자리도 없어요.
+
+![대표 사진이 맨 위에 있고 위쪽 메뉴에 로그인한 메일이 보이는 상세 페이지](./img/study-board-supabase-detail-photo.png)
 
 <details><summary>힌트</summary>
 
@@ -143,9 +240,22 @@
 
 ### 7. Vercel에 배포하고 배포한 곳에서 글을 써 봐요
 
-- 게시판을 GitHub에 올리고 Vercel에 연결해요. `.env.local`은 올라가지 않았는지 `git status`로 먼저 봐요.
-- Vercel의 Settings › Environment Variables에 `DATABASE_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` 세 값을 넣고 다시 배포해요.
-- 배포한 주소에서 a로 로그인해 사진과 함께 글을 써요. SQL Editor의 `posts` 표와 Storage의 `post-images`에 새 줄과 새 파일이 생겼는지 봐요.
+**목표**: Vercel 주소에서도 로그인하고 사진과 함께 글을 쓸 수 있어요.
+
+**할 일**
+1. `git status`로 `.env.local`이 커밋 목록에 없는지 봐요.
+2. 게시판을 GitHub에 올리고 Vercel에 연결해요.
+3. Vercel의 Settings › Environment Variables에 `DATABASE_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` 세 값을 넣고 다시 배포해요.
+4. 배포한 주소에서 a로 로그인해 사진과 함께 글을 써요.
+5. SQL Editor의 `posts` 표와 Storage의 `post-images`를 열어요.
+
+**꼭 지킬 것**
+- `DATABASE_URL`에는 `NEXT_PUBLIC_`을 붙이지 않아요. secret 키는 Vercel에도 넣지 않아요.
+
+**완료 기준**
+- GitHub 저장소에 `.env.local`이 없어요.
+- 배포한 주소의 `/`에 옮겨 온 글 6개가 나와요.
+- 4번에서 쓴 글이 `posts` 표에 새 줄로, `post-images`에 새 파일로 생겨요.
 
 <details><summary>힌트</summary>
 
@@ -157,10 +267,10 @@
 
 ## 마무리 체크리스트
 
-- [ ] `data/posts.json`을 지웠는데도 `/`에 옮겨 온 글 6개가 새 글부터 나와요
-- [ ] 로그인하지 않고 `/new`를 열면 `/login`으로 가요
-- [ ] a로 쓴 글의 글쓴이 메뉴가 b로 로그인하면 보이지 않고, 옮겨 온 옛 글에는 아무에게도 보이지 않아요
-- [ ] 사진을 골라 쓴 글의 `image` 열에 Storage 공개 주소가 들어 있고, 상세 페이지에 사진이 나와요
+- [ ] `data/posts.json`을 지웠는데도 `/`에 옮겨 온 글 6개가 p6부터 새 글 순서로 나와요
+- [ ] 로그인하지 않고 `/new`를 열면 `/login`으로 가요(curl로 `307`과 `location: /login`)
+- [ ] a로 쓴 글의 `user_id` 칸에 a의 아이디가 있고, 글쓴이 메뉴는 a에게만 보여요. 옮겨 온 옛 글에는 아무에게도 보이지 않아요
+- [ ] 사진을 골라 쓴 글의 `image` 칸에 `post-images` 공개 주소가 들어 있고, 상세 페이지 맨 위에 사진이 나와요
 - [ ] `DATABASE_URL`에는 `NEXT_PUBLIC_`이 붙지 않았고, secret 키는 어디에도 넣지 않았어요
 - [ ] 배포한 주소에서 쓴 글이 SQL Editor의 `posts` 표에 보여요
 
@@ -172,7 +282,18 @@
 
 ## 예시 답안
 
-다 해 본 뒤에 비교해 보세요. 함수 안의 줄 순서나 이름이 달라도 화면과 표가 같으면 괜찮아요. 파일은 [solution](./solution) 폴더에 모두 있어요. 3강에서 가져와 그대로 쓰는 파일(`lib/supabase/server.ts`, `proxy.ts`, 로그인 화면)은 넣지 않았어요.
+다 해 본 뒤에 비교해 보세요. 함수 안의 줄 순서나 이름이 달라도 화면과 표가 같으면 괜찮아요. 파일은 [solution](./solution) 폴더에 모두 있어요. 3강에서 가져와 그대로 쓰는 파일(`lib/supabase/server.ts`, 맨 위 `proxy.ts`, 로그인 화면)은 넣지 않았어요. 찾을 곳은 4단계 표에 있어요.
+
+| 답안 파일 | 프로젝트 경로 | 단계 |
+| --- | --- | --- |
+| `posts.sql` | `db/posts.sql` | 2 |
+| `move-posts.mjs` | `move-posts.mjs` (다 옮기면 지워요) | 2 |
+| `db.ts` | `lib/db.ts` | 3 |
+| `posts.ts` | `data/posts.ts` | 3, 5, 6 |
+| `supabase-proxy.ts` | `lib/supabase/proxy.ts` | 4 |
+| `actions.ts` | `app/actions.ts` | 5, 6 |
+| `page.tsx` | `app/posts/[id]/page.tsx` | 5, 6 |
+| `storage.sql` | `db/storage.sql` | 6 |
 
 `db/posts.sql`
 
