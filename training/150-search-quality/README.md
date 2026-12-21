@@ -1,0 +1,243 @@
+# RAG 6강 · 섞어 찾기, 거르기, 다시 고르기
+
+> 뜻으로 찾는 벡터 검색은 "라스트 오더"처럼 낱말이 달라도 찾지만, "스콘"이나 "2만 원"처럼 정확한 낱말 하나로 물으면 엉뚱한 조각을 1등으로 가져와요. 이 강의에서는 조건으로 거르기(`WHERE`), 글자로 찾기(`pg_trgm`), 두 결과를 순위로 섞기(RRF), 모델에게 후보를 다시 점수 매기게 하기(리랭크)를 차례로 붙여서 찾기를 단단하게 만들어요. 4강의 pgvector 검색과 LLM 5강의 구조화 출력을 이어서 써요.
+
+<!-- curriculum:top -->
+
+(python3 tools/build_readme.py가 채워요)
+
+<!-- /curriculum:top -->
+
+> 모델 응답 칸은 Ollama 0.40.25와 Qwen3 4B Instruct 2507(Q4_K_M)로 실제로 받은 결과예요. 같은 모델이라도 버전과 컴퓨터에 따라 답 글자는 조금씩 달라요.
+
+## 학습 목표
+
+- `WHERE source = …`를 벡터 검색에 붙여 꼬리표로 찾을 범위를 줄여요.
+- `pg_trgm`의 `word_similarity()`로 글자가 비슷한 조각을 찾고, 뜻으로 찾기와 어디서 갈리는지 비교해요.
+- 두 검색 결과를 RRF(순위 섞기)로 합치고, 왜 점수가 아니라 순위로 섞는지 설명해요.
+- 후보 조각마다 모델에게 0~3점을 받아 다시 줄 세우고(리랭크), 그 대가(느려짐)를 말해요.
+- 모든 후보가 0점일 때 "모른다"로 이어 가는 방법을 말해요.
+
+## 시작하기 전에
+
+| 할 일 | 강의 |
+| --- | :---: |
+| `sorted(…, key=lambda …, reverse=True)` | 파이썬 프로그래밍 10·11강 |
+| 딕셔너리 `get(키, 기본값)` | 파이썬 프로그래밍 4강 |
+| `format=스키마`, `Literal` | LLM API와 프롬프팅 5강 |
+| pgvector 컨테이너, `chunks` 표, `<=>` | 4강 |
+
+4강의 `vdb` 컨테이너를 켜 둬요(`docker start vdb`). `chunks` 표가 없으면 이 폴더의 `store.py`를 먼저 실행해요.
+
+## 구성
+
+슬라이드는 응답을 채운 뒤 만들어요. 쪽 번호는 계획이에요.
+
+| 파트 | 쪽 | 내용 |
+| --- | :---: | --- |
+| 들어가기 | 3~5 | "스콘"을 못 찾는 벡터 검색, 오늘 붙일 네 장치 |
+| 1 · 거르기 | 6~9 | `WHERE source = …`, 꼬리표를 언제 쓰나 |
+| 2 · 글자로 찾기 | 10~14 | `pg_trgm`, `word_similarity()`, 한국어에서 잘 되는 것과 아닌 것 |
+| 3 · 섞기 | 15~20 | 두 검색의 1등이 다를 때, RRF 계산, 같은 점수가 나올 때 |
+| 4 · 다시 고르기 | 21~26 | 모델이 0~3점 매기기, 후보 5개 → 3개, 느려지는 만큼 |
+| 5 · 비교와 오류 | 27~30 | 모두 0점일 때, 거르기가 너무 좁을 때, 확장을 안 켰을 때 |
+| 6 · 실제 상황 | 31~33 | 상품 코드와 사람 이름, 부서별 문서, 리랭크 전용 모델 |
+| 정리 | 34 | 한 장 요약 |
+
+## 핵심 개념
+
+```
+질문 ─┬─ 뜻으로 찾기 (pgvector <=>) ──▶ 후보 5개 ─┐
+      │                                          ├─ RRF로 섞기 ─▶ 후보 5개 ─▶ 모델이 0~3점 ─▶ 3개
+      └─ 글자로 찾기 (pg_trgm)      ──▶ 후보 5개 ─┘
+        (WHERE source = … 로 범위를 먼저 줄일 수도 있어요)
+```
+
+- **거르기**는 꼬리표로 찾을 범위를 정해요. 앱이 손님이 어느 화면에서 물었는지 알면 그 문서 안에서만 찾을 수 있어요.
+- **글자로 찾기**는 메뉴 이름, 금액, 상품 코드처럼 정확한 낱말에 강해요. 대신 "라스트 오더"와 "마지막 주문"처럼 글자가 다르면 못 찾아요.
+- **RRF**(Reciprocal Rank Fusion)는 각 검색에서 받은 순위를 `1 / (60 + 순위)`로 바꿔 더해요. 벡터 거리와 글자 점수는 단위가 달라 그대로 더할 수 없어서 순위만 써요.
+- **리랭크**는 후보를 질문과 하나씩 짝지어 다시 점수를 매겨요. 검색보다 꼼꼼하지만 후보마다 모델을 한 번씩 불러서 느려요. 그래서 검색으로 후보를 먼저 줄이고, 리랭크는 몇 개에만 써요.
+
+## 실습
+
+이 강의 폴더의 [src](./src)와 [data/manual](./data/manual)을 프로젝트 폴더에 복사해요. 네 가지 장치는 모두 [src/hybrid.py](./src/hybrid.py)에 함수로 들어 있어요.
+
+### 1. 꼬리표로 거르기
+
+`vector_search()`에 `source`를 주면 `WHERE source = %s`를 붙여 그 파일의 조각에서만 찾아요.
+
+```python
+sql = """SELECT id, source, no, content FROM chunks
+         WHERE source = %s
+         ORDER BY embedding <=> %s LIMIT %s"""
+```
+
+손님이 앱의 알레르기 안내 화면에서 "케이크 괜찮을까요?"라고 물었다고 해 봐요.
+
+```bash
+uv run filter.py
+```
+
+```
+== 거르지 않고 ==
+refund.md#3  케이크와 빵은 포장을 뜯지 않았다면 구매 다음 날까지 
+seats.md#1  2층 창가 자리에는 콘센트가 있어요. 와이파이 이름은 
+allergy.md#2  치즈 케이크와 스콘에는 밀과 달걀이 들어가요. 아몬드 
+
+== 알레르기 안내에서만 (WHERE source = 'allergy.md') ==
+allergy.md#2  치즈 케이크와 스콘에는 밀과 달걀이 들어가요. 아몬드 
+allergy.md#3  레몬 에이드와 아메리카노에는 주요 알레르기 재료가 들어
+allergy.md#1  라떼와 바닐라 라떼에는 우유가 들어가요. 우유 대신 귀
+```
+
+거르지 않으면 환불 안내가 1등이에요. "케이크"라는 낱말에 끌려서예요. 알레르기 안내 안에서만 찾으면 치즈 케이크에 밀과 달걀이 들어간다는 조각이 1등이 돼요. 거르기는 범위를 확실히 알 때만 써요. 너무 좁히면 답이 든 조각이 아예 빠져요.
+
+### 2. 글자로 찾기
+
+PostgreSQL에 들어 있는 `pg_trgm` 확장은 글자를 세 개씩 묶어 비교해요. `word_similarity(질문, 조각)`은 질문 글자가 조각 안 어딘가에 얼마나 비슷하게 들어 있는지를 0~1로 알려 줘요.
+
+```bash
+docker exec -it vdb psql -U postgres
+```
+
+```sql
+CREATE EXTENSION IF NOT EXISTS pg_trgm;
+SELECT source, no, round(word_similarity('스콘', content)::numeric, 2) AS score
+FROM chunks ORDER BY score DESC LIMIT 3;
+```
+
+```
+CREATE EXTENSION
+   source   | no | score 
+------------+----+-------
+ allergy.md |  2 |  0.67
+ allergy.md |  3 |  0.00
+ allergy.md |  1 |  0.00
+(3 rows)
+
+NOTICE:  extension "pg_trgm" already exists, skipping
+```
+
+"스콘"이 든 조각만 0.67이고 나머지는 0이에요. `keyword_search()`는 이 점수가 0.3보다 큰 조각만 가져와요.
+
+### 3. 두 검색을 섞기
+
+```python
+def rrf(*result_lists: list[tuple], k: int = 60) -> list[tuple]:
+    scores = {}
+    rows = {}
+    for results in result_lists:
+        for rank, row in enumerate(results, start=1):
+            chunk_id = row[0]
+            scores[chunk_id] = scores.get(chunk_id, 0) + 1 / (k + rank)
+            rows[chunk_id] = row
+    order = sorted(scores, key=lambda chunk_id: scores[chunk_id], reverse=True)
+    return [rows[chunk_id] for chunk_id in order]
+```
+
+`*result_lists`는 검색 결과 리스트를 몇 개든 받아요. 두 검색 모두에서 앞에 있는 조각은 점수를 두 번 받아 위로 올라가요.
+
+```bash
+uv run compare.py
+```
+
+```
+질문 | 뜻으로 1등 | 글자로 1등 | 섞어서 1~3등
+스콘 | seats.md#1 | allergy.md#2 | allergy.md#2, seats.md#1, points.md#1
+2만 원 | allergy.md#1 | groups.md#3 | groups.md#3, allergy.md#1, groups.md#2
+테라스 | seats.md#1 | seats.md#3 | seats.md#3, seats.md#1, allergy.md#1
+10분 | groups.md#1 | refund.md#1 | groups.md#1, refund.md#1, hours.md#2
+라스트 오더 | hours.md#2 | (없음) | hours.md#2, groups.md#1, points.md#2
+영수증 없어도 환불 | refund.md#2 | seats.md#1 | refund.md#2, seats.md#1, refund.md#3
+```
+
+- **스콘, 2만 원, 테라스:** 뜻으로 찾기는 엉뚱한 조각이 1등이었지만, 글자로 찾기가 맞는 조각을 1등으로 가져와 섞은 결과도 맞아요.
+- **라스트 오더:** 매뉴얼에는 "마지막 주문"이라고 적혀 있어서 글자로는 못 찾아요. 뜻으로 찾은 1등이 그대로 남았어요.
+- **영수증 없어도 환불:** 글자로 찾기는 "영수증"이 든 와이파이 조각을 가져왔지만, 섞으면 뜻으로 찾은 환불 조각이 1등이에요.
+- **10분:** 뜻으로 찾은 1등(단체 주문 "10잔")과 글자로 찾은 1등(환불 "10분 안에")이 같은 점수예요. RRF는 이럴 때 먼저 넣은 쪽을 앞에 둬요. 맞는 조각이 2등에 머물렀어요.
+
+### 4. 모델에게 다시 고르게 하기
+
+`rerank()`는 후보 조각마다 질문과 짝지어 모델에게 0~3점을 받아요. 점수는 `Literal[0, 1, 2, 3]` 스키마로 받아서 다른 값이 올 수 없어요.
+
+```python
+prompt = f"""[지시]
+손님 질문에 답하는 데 아래 자료가 얼마나 쓸모 있는지 0~3점으로 매겨요.
+3: 이 자료만으로 답할 수 있어요. 2: 답의 일부가 있어요. 1: 주제만 비슷해요. 0: 상관없어요.
+..."""
+```
+
+```bash
+uv run rerank_demo.py
+```
+
+```
+질문: 10분
+  섞은 후보 5개: groups.md#1, refund.md#1, hours.md#2, points.md#2, hours.md#1
+  3점  refund.md#1  음료는 만든 뒤 10분 안에 맛이 이상하다고 말씀해 주
+  0점  groups.md#1  음료 10잔 이상은 하루 전까지 전화로 미리 주문해 주
+  0점  hours.md#2  마지막 주문은 문 닫기 30분 전까지 받아요.
+
+질문: 견과류 알레르기 있어요
+  섞은 후보 5개: allergy.md#3, refund.md#3, allergy.md#2, seats.md#1, allergy.md#1
+  2점  allergy.md#2  치즈 케이크와 스콘에는 밀과 달걀이 들어가요. 아몬드 
+  1점  allergy.md#3  레몬 에이드와 아메리카노에는 주요 알레르기 재료가 들어
+  0점  refund.md#3  케이크와 빵은 포장을 뜯지 않았다면 구매 다음 날까지 
+
+질문: 애기 데리고 가도 되나요?
+  섞은 후보 5개: seats.md#3, refund.md#3, points.md#1, allergy.md#3, allergy.md#1
+  0점  seats.md#3  반려동물은 1층 테라스 자리에서만 함께하실 수 있어요.
+  0점  refund.md#3  케이크와 빵은 포장을 뜯지 않았다면 구매 다음 날까지 
+  0점  points.md#1  음료 한 잔에 도장 하나를 찍어 드려요. 도장 열 개를
+```
+
+- **10분:** 섞기에서 2등이던 환불 조각에 3점, 단체 주문 조각에 0점을 줘서 순서가 바로잡혔어요.
+- **견과류:** "알레르기"라는 낱말에 끌려 1등이던 조각 대신, 아몬드 쿠키에 견과류가 들어간다는 조각을 2점으로 올렸어요.
+- **애기:** 유모차 조각이 후보 1등이었지만 모델은 모두 0점을 줬어요. "애기"와 "유모차"를 잇지 못했어요. 대신 이 점수를 쓰면 "후보가 모두 0점이면 5강의 '없음' 문장으로 답하고 직원에게 넘기기"를 코드로 만들 수 있어요.
+
+리랭크는 질문 하나에 모델을 다섯 번 더 불러요. 이 컴퓨터에서는 질문마다 몇 초씩 더 걸렸어요. 실제 서비스에서는 리랭크 전용으로 만든 작은 모델을 쓰거나, 리랭크할 후보 수를 줄여요.
+
+## 명령어 요약
+
+| 코드 | 하는 일 |
+| --- | --- |
+| `WHERE source = %s ORDER BY embedding <=> %s` | 꼬리표로 거른 뒤 뜻으로 찾기 |
+| `CREATE EXTENSION pg_trgm` | 글자 세 개씩 비교하는 확장 켜기 |
+| `word_similarity(질문, content)` | 질문 글자가 조각에 얼마나 들어 있는지(0~1) |
+| `1 / (60 + 순위)`를 더하기 | RRF로 여러 검색 결과 섞기 |
+| `rerank(question, rows, keep=3)` | 모델이 0~3점을 매겨 다시 줄 세우기 |
+
+## 문제 해결
+
+| 메시지·증상 | 원인 | 해결 |
+| --- | --- | --- |
+| `psycopg.errors.UndefinedFunction: function word_similarity(unknown, text) does not exist` | `pg_trgm` 확장을 켜지 않았어요 | psql에서 `CREATE EXTENSION pg_trgm;` |
+| 거른 뒤로 맞는 조각이 하나도 안 나와요 | 범위를 너무 좁혔거나 `source` 이름이 틀렸어요(`allergy` 대신 `allergy.md`) | `SELECT DISTINCT source FROM chunks;`로 이름을 확인해요 |
+| 글자로 찾기 결과가 늘 비어 있어요 | 기준 0.3이 너무 높거나, 질문이 길어 글자가 흩어졌어요 | 기준을 낮추거나 질문에서 핵심 낱말만 넘겨요 |
+| 리랭크가 너무 느려요 | 후보 수만큼 모델을 불러요 | 후보를 5개 안으로 줄이고, 꼭 필요한 질문에만 써요 |
+
+## 강사용
+
+<details>
+<summary>응답 채우기와 파일 구조</summary>
+
+```bash
+docker start vdb
+uv run --with ollama --with "psycopg[binary]" --with pgvector --with pydantic tools/gen_responses.py
+python3 ../tools/fill_llm_responses.py 150-search-quality
+```
+
+- 질문은 실제로 돌려 보고 골랐어요(2026-12-21). 뜻으로 찾기가 틀리고 글자로 찾기가 맞는 질문(스콘, 2만 원, 테라스, 10분), 반대 질문(라스트 오더, 도장 유효기간, 영수증 없어도 환불)이 둘 다 나와요.
+- 응답은 2026-12-21 클라우드 작업 컴퓨터의 Ollama 0.40.25 컨테이너에서 받았어요. 모델 파일은 Ollama 라이브러리 대신 Docker Hub `ai/qwen3:4b-instruct-2507-q4_K_M`(같은 Qwen3 4B Instruct 2507 Q4_K_M GGUF)이에요. Mac에서 라이브러리 모델로 다시 돌리면 답 글자가 조금 다를 수 있어요.
+- 임베딩은 Docker Hub `ai/qwen3-embedding:0.6b-q8_0` GGUF로 만든 `qwen3-embedding:0.6b`, 저장소는 `pgvector/pgvector:pg18`(pgvector 1.0.0, PostgreSQL 18.7, `pg_trgm` 포함)이에요.
+- PostgreSQL 전문 검색(`to_tsvector`)은 한국어 형태소를 나누지 못해서 쓰지 않았어요. 한국어 형태소 분석기, BM25, 리랭크 전용 모델(크로스 인코더), 질문 바꿔 쓰기(쿼리 확장)는 6강에서 다루지 않아요. 덱의 "실제 상황"에서 이름만 소개해요.
+
+</details>
+
+---
+
+<!-- curriculum:nav -->
+
+(python3 tools/build_readme.py가 채워요)
+
+<!-- /curriculum:nav -->
