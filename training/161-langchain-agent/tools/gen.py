@@ -99,10 +99,10 @@ d.save("gaps", o, "1강의 에이전트를 다시 봐요. 모델과 도구 두 �
 # part 2: @tool
 # =====================================================================================================================
 o = d.page("tool_deco", "2. @tool", "함수 위에 @tool을 붙이면 도구 객체가 돼요")
-c = Code(96, 200, 1728, src("cafe_tools.py", 7, 16), title="cafe_tools.py", lang="py", fs=24, sid="tool_deco")
+c = Code(96, 200, 1728, src("cafe_tools.py", 7, 16), title="cafe_tools.py", lang="py", fs=38, sid="tool_deco")
 o.append(c.html())
 o.append(c.ring(1, 0, "@tool", TOOL))
-o.append(c.tag(1, 0, "1강과 다른 곳은 이 한 줄", TOOL))
+o.append(c.tag(1, 0, "1강과 다른 곳은 이 한 줄", TOOL, size=34))
 o.append(c.mark(2, 1, "get_price", TOOL))
 o.append(c.mark(3, 2, "메뉴 이름을 받아 가격을 알려 줘요.", MSG))
 o.append(c.mark(4, 1, "menu: str", SET))
@@ -121,11 +121,13 @@ o.append(t.mark(4, t.find("직접 불러 보기"), "라떼은(는) 4500원이에
 d.save("show_tools", o, "show_tools.py는 두 도구 객체의 칸을 찍어요. name은 함수 이름 그대로 get_price, description은 docstring인데, 화면에는 첫 줄만 찍었어요. args는 입력 칸 이름과 종류를 담은 JSON이에요. 타입 힌트 str이 string이 됐어요. 1강에서 convert_to_openai_tool로 본 모양과 같은 정보예요. 맨 아래 줄은 도구 객체를 invoke로 직접 불러 본 결과예요. 모델 없이도 도구가 맞게 도는지 먼저 확인할 수 있어요." + NORUN)
 
 o = d.page("not_callable", "2. @tool", "도구 객체는 함수처럼 부르지 않고 invoke에 dict를 넘겨요")
-t = Term(96, 220, 1728, out_rows(O("161-07"), "py"), fs=30, title="파이썬", sid="not_callable")
+# the saved output already has the >>> prompts: Term draws them for kind "py", so take them off here
+repl = [("py", l[4:]) if l.startswith(">>> ") else out_rows(l)[0] for l in O("161-07").split("\n")]
+t = Term(96, 220, 1728, repl, fs=42, title="파이썬", sid="not_callable")
 o.append(t.html())
 o.append(t.mark(1, 1, "'StructuredTool'", TOOL))
 o.append(t.box(2, 3, "'StructuredTool' object is not callable", ERR))
-fx = Code(96, 220 + t.h + 50, 1728, 'get_price.invoke({"menu": "라떼"})', title="고치기", lang="py", fs=32, sid="not_callable")
+fx = Code(96, 220 + t.h + 50, 1728, 'get_price.invoke({"menu": "라떼"})', title="고치기", lang="py", fs=42, sid="not_callable")
 o.append(f'<div{rise(3)}>' + fx.html() + '</div>')
 o.append(fx.mark(3, 0, '{"menu": "라떼"}', TOOL))
 o.append(caption(220 + t.h + 50 + fx.h + 40, "모델이 고른 인자가 dict로 오니까, 도구도 dict 하나를 받아요.", 4))
@@ -135,7 +137,7 @@ d.save("not_callable", o, "@tool을 붙인 get_price는 이제 함수가 아니�
 # part 3: 에이전트
 # =====================================================================================================================
 o = d.page("system_prompt", "3. 에이전트", "create_agent에 system_prompt로 규칙을 넣어요")
-c = Code(96, 210, 1728, src("agent.py", 7, 13), title="agent.py", lang="py", fs=22, sid="system_prompt")
+c = Code(96, 210, 1728, src("agent.py", 7, 13), title="agent.py", lang="py", fs=27, lh=1.9, sid="system_prompt")
 o.append(c.html())
 o.append(c.mark(1, 2, "tools=[get_price, get_hours]", TOOL))
 o.append(c.mark(2, 3, "system_prompt=", MSG))
@@ -145,7 +147,7 @@ o.append(caption(210 + c.h + 50, "1강에서 모델이 받은 첫 메시지는 h
 d.save("system_prompt", o, "create_agent의 tools에는 이번에 만든 도구 객체를 넘겨요. system_prompt에는 에이전트 전체에 걸 규칙을 적어요. 모델을 부를 때마다 이 글이 system 메시지로 맨 앞에 붙어요. 1강에서 콜백으로 찍었을 때 첫 호출이 human 하나뿐이었던 것과 달라지는 부분이에요. 규칙은 도구로 확인한 내용만, 해요체로 답하라는 두 가지예요. 질문은 메뉴 두 개의 합계예요.", part=("p3", "에이전트"))
 
 o = d.page("agent_run", "3. 에이전트", "모델이 get_price를 한 번에 두 번 골랐어요")
-t = Term(96, 200, 1728, [("cmd", "uv run agent.py")] + out_rows(O("161-02")), fs=21, title="터미널", sid="agent_run")
+t = Term(96, 200, 1728, [("cmd", "uv run agent.py")] + out_rows(O("161-02")), fs=32, title="터미널", sid="agent_run")
 o.append(t.html())
 i_ai = t.find("[ai] [{")
 o.append(t.mark(1, i_ai, "'menu': '라떼'", TOOL))
@@ -173,7 +175,7 @@ d.save("read_log", o, "앞 장의 기록을 칸으로 다시 그렸어요. 오�
 # part 4: MCP 도구 불러오기
 # =====================================================================================================================
 o = d.page("mcp_code", "4. MCP 도구 불러오기", "MultiServerMCPClient가 서버의 도구를 LangChain 도구로 바꿔요")
-c = Code(96, 196, 1728, src("mcp_agent.py", 8, 26), title="mcp_agent.py", lang="py", fs=19, sid="mcp_code")
+c = Code(96, 196, 1728, src("mcp_agent.py", 8, 26), title="mcp_agent.py", lang="py", fs=21, sid="mcp_code")
 o.append(c.html())
 o.append(c.band(1, 1, 5, SET, 0.22))
 o.append(c.tag(1, 3, "서버를 띄우는 명령", SET))
@@ -184,24 +186,24 @@ o.append(caption(196 + c.h + 30, "이 코드는 서버를 만들지 않아요. �
 d.save("mcp_code", o, "도구 호출과 MCP 3강에서 만든 카페 서버를 그대로 써요. SERVERS에 서버 이름과 띄우는 방법을 적어요. stdio 방식이라 이 프로그램이 uv run으로 서버를 직접 띄우고, 표준 입출력으로 이야기해요. get_tools는 서버에 도구 목록을 물어서 LangChain 도구 객체 리스트로 바꿔 줘요. 3과목 4강에서 Client로 list_tools를 부르고 모양을 바꾸던 일을 한 줄로 해요. MCP 도구는 await로 부르는 함수라서 에이전트도 invoke 대신 ainvoke로 불러요. 그래서 전체를 async 함수에 넣고 asyncio.run으로 돌려요.", part=("p4", "MCP 도구 불러오기"))
 
 o = d.page("mcp_run", "4. MCP 도구 불러오기", "서버의 도구 네 개가 그대로 에이전트의 도구가 됐어요")
-t = Term(96, 210, 1728, [("cmd", "uv run mcp_agent.py")] + out_rows(O("161-03")), fs=22, title="터미널", sid="mcp_run")
+t = Term(96, 210, 1728, [("cmd", "uv run mcp_agent.py")] + out_rows(O("161-03")), fs=36, title="터미널", sid="mcp_run")
 o.append(t.html())
 o.append(t.mark(1, 1, "['get_price', 'get_hours', 'place_order', 'find_order']", TOOL))
 o.append(t.mark(2, t.find("'day': '주말'"), "'day': '주말'", TOOL))
 o.append(t.mark(3, len(t.rows) - 1, "주말에는 오전 10시부터 오후 8시까지 열어요!", A))
-o.append(t.ring(4, len(t.rows) - 1, "!", ERR))
+o.append(t.box(4, len(t.rows) - 1, "!", ERR, pad=-1, width=3))
 o.append(caption(210 + t.h + 50, "도구를 쓰는 쪽 코드는 1강과 같아요. 도구가 어디서 왔는지만 달라졌어요.", 4))
 d.save("mcp_run", o, "실행하면 먼저 불러온 도구 이름 네 개가 찍혀요. 카페 서버의 get_price, get_hours, place_order, find_order예요. 주말 영업시간을 물었더니 모델이 get_hours를 골랐고, 인자로 주말을 넣었어요. 서버가 돌려준 결과로 답했어요. 다만 끝에 느낌표가 붙었어요. 해요체로 답하라는 규칙은 지켰지만, 말투 규칙을 더 세게 걸려면 6과목의 검사가 필요해요. 이 질문에서는 쓰기 도구인 place_order를 고르지 않았어요." + RUNM)
 
 o = d.page("mcp_schema", "4. MCP 도구 불러오기", "서버의 Literal과 Field도 도구 스키마에 따라와요")
-c = Code(96, 200, 1728, src("cafe_server.py", 45, 45) + "\n" + src("cafe_server.py", 51, 51), title="cafe_server.py · 도구 호출과 MCP 3강", lang="py", fs=19, sid="mcp_schema")
+c = Code(96, 200, 1728, src("cafe_server.py", 45, 45) + "\n" + src("cafe_server.py", 51, 51), title="cafe_server.py · 도구 호출과 MCP 3강", lang="py", fs=28, sid="mcp_schema")
 o.append(c.html())
 o.append(c.mark(1, 0, 'Literal["평일", "주말"]', SET))
 o.append(c.mark(2, 1, "Field(ge=1, le=20", SET))
-t = Term(96, 200 + c.h + 40, 1728, out_rows(O("161-08")), fs=19, title="파이썬 · 불러온 도구의 args", sid="mcp_schema")
+t = Term(96, 200 + c.h + 40, 1728, out_rows(O("161-08")), fs=31, lh=1.9, title="파이썬 · 불러온 도구의 args", sid="mcp_schema")
 o.append(t.html())
 o.append(t.mark(1, 0, '"enum": ["평일", "주말"]', SET))
-o.append(t.mark(2, 1, '"maximum": 20, "minimum": 1', SET))
+o.append(t.mark(2, None, '"maximum": 20, "minimum": 1', SET))
 o.append(caption(200 + c.h + 40 + t.h + 40, "모델은 이 스키마를 보고 인자를 골라요. 서버에서 정한 제약이 모델 앞까지 와요.", 3))
 d.save("mcp_schema", o, "불러온 도구의 args를 찍어 서버 코드와 나란히 놓았어요. get_hours의 Literal은 enum이 되어 평일과 주말 두 값만 고를 수 있어요. place_order의 qty는 Field의 ge, le가 minimum 1, maximum 20이 됐어요. 서버에서 정한 제약이 어댑터를 거쳐도 그대로 모델에게 가요. 모델은 이 목록을 보고 두 값 중 하나를 골라요. 도구 설명도 같이 오니, 도구 호출과 MCP 5강처럼 믿는 서버만 붙여요." + NORUN)
 
@@ -216,7 +218,7 @@ o.append(arrow(804, 320, 1116, 320, TOOL, 3))
 o.append(arrow(1116, 370, 804, 370, A, 3))
 o.append(label(960, 290, "stdio", GRAY, 3, size=26))
 o.append(label(960, 410, "2025-11-25판으로 인사", GRAY, 3, size=22, mono=False))
-t = Term(96, 520, 1728, out_rows(O("161-12")), fs=21, title="터미널 · 한 프로젝트에 같이 넣으려 하면", sid="versions")
+t = Term(96, 520, 1728, out_rows(O("161-12")), fs=30, title="터미널 · 한 프로젝트에 같이 넣으려 하면", sid="versions")
 o.append(f'<div{rise(4)}>' + t.html() + '</div>')
 o.append(t.mark(4, t.find("mcp>=1.24.0,<2.0.0"), "mcp>=1.24.0,<2.0.0", ERR))
 o.append(t.mark(4, t.find("unsatisfiable"), "unsatisfiable", ERR))
@@ -226,43 +228,43 @@ d.save("versions", o, "어댑터 langchain-mcp-adapters 0.3.2는 mcp 2보다 낮
 # part 5: 횟수 제한
 # =====================================================================================================================
 o = d.page("middleware", "5. 횟수 제한", "미들웨어는 에이전트 반복의 길목에 끼워 넣는 부품이에요")
-o.append(nbox(500, 360, 360, 150, "model", NODE, "모델 부르기", order=1, fs=40))
-o.append(nbox(1100, 360, 360, 150, "tools", NODE, "도구 실행", order=1, fs=40))
-o.append(arrow(868, 410, 1092, 410, TOOL, 1))
-o.append(arrow(1092, 462, 868, 462, A, 1))
-o.append(p(f"position:absolute;left:96px;top:420px;font-family:{MONO};font-size:30px;font-weight:700;color:{GRAY}", "__start__", fade(1)))
-o.append(arrow(270, 440, 492, 440, GRAY, 1))
-for k, (x, y, txt, sub) in enumerate(((500, 230, "모델을 부르기 전", "ModelCallLimitMiddleware"), (900, 560, "모델이 답한 뒤", "ToolCallLimitMiddleware, HumanInTheLoopMiddleware"))):
-    o.append(f'<div{rise(2 + k)} style="position:absolute;left:{x}px;top:{y}px;height:86px;box-sizing:border-box;border-radius:14px;border:3px dashed {SET};'
-             f'display:flex;flex-direction:column;justify-content:center;padding:0 24px">'
-             + p(f"font-size:28px;font-weight:700;color:{SET};white-space:nowrap", e(txt)) + p(f"font-family:{MONO};font-size:20px;color:{SUB};white-space:nowrap", e(sub)) + '</div>')
-o.append(arrow(680, 324, 680, 352, SET, 2))
-o.append(arrow(880, 556, 860, 500, SET, 3))
-o.append(caption(760, "에이전트 코드는 그대로 두고 middleware=[…] 목록에 넣기만 해요. 길목에서 검사하고, 막고, 멈춰요.", 4))
+o.append(nbox(470, 400, 440, 200, "model", NODE, "모델 부르기", order=1, fs=48))
+o.append(nbox(1250, 400, 440, 200, "tools", NODE, "도구 실행", order=1, fs=48))
+o.append(arrow(918, 465, 1242, 465, TOOL, 1))
+o.append(arrow(1242, 535, 918, 535, A, 1))
+o.append(p(f"position:absolute;left:96px;top:478px;font-family:{MONO};font-size:32px;font-weight:700;line-height:1.4;color:{GRAY}", "__start__", fade(1)))
+o.append(arrow(284, 500, 462, 500, GRAY, 1))
+for k, (x, y, w, txt, sub) in enumerate(((470, 216, 440, "모델을 부르기 전", "ModelCallLimitMiddleware"), (800, 684, 780, "모델이 답한 뒤", "ToolCallLimitMiddleware, HumanInTheLoopMiddleware"))):
+    o.append(f'<div{rise(2 + k)} style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:112px;box-sizing:border-box;border-radius:14px;border:3px dashed {SET};'
+             f'display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px">'
+             + p(f"font-size:32px;font-weight:700;color:{SET};white-space:nowrap", e(txt)) + p(f"font-family:{MONO};font-size:24px;color:{SUB};white-space:nowrap", e(sub)) + '</div>')
+o.append(arrow(690, 336, 690, 392, SET, 2))
+o.append(arrow(855, 676, 855, 608, SET, 3))
+o.append(caption(850, "에이전트 코드는 그대로 두고 middleware=[…] 목록에 넣기만 해요. 길목에서 검사하고, 막고, 멈춰요.", 4))
 d.save("middleware", o, "미들웨어는 에이전트 반복의 길목에 끼워 넣는 부품이에요. 모델을 부르기 전에 끼면 몇 번째 호출인지 세어 막을 수 있어요. 모델이 답한 뒤에 끼면 모델이 고른 도구 호출을 보고, 실행하기 전에 막거나 멈출 수 있어요. 오늘 쓰는 세 미들웨어가 이 두 자리에 들어가요. create_agent의 middleware 목록에 넣기만 하면 되고, 에이전트 코드는 고치지 않아요. 1강에서 루프 안에 숨어 있던 멈추는 조건을 이렇게 우리 코드에 다시 적어요. 그림의 자리는 이 강의에서 쓰는 세 미들웨어만 나눠 그린 거예요.", part=("p5", "횟수 제한"))
 
 o = d.page("limits_code", "5. 횟수 제한", "도구는 두 번, 모델은 다섯 번까지로 막아요")
-c = Code(96, 200, 1728, src("limits.py", 8, 19), title="limits.py", lang="py", fs=21, sid="limits_code")
+c = Code(96, 200, 1728, src("limits.py", 8, 19), title="limits.py", lang="py", fs=28, lh=1.7, sid="limits_code")
 o.append(c.html())
 o.append(c.mark(1, 0, "아메리카노, 라떼, 레몬 에이드 가격을 모두 알려 주세요.", Q))
 o.append(c.mark(2, 8, "ToolCallLimitMiddleware(run_limit=2, exit_behavior=behavior)", SET))
 o.append(c.mark(3, 9, "ModelCallLimitMiddleware(run_limit=5)", SET))
 o.append(c.mark(4, 2, '["end", "continue"]', SET))
-o.append(c.tag(4, 2, "넘으면 어떻게 할지", SET))
+o.append(c.tag(4, 2, "넘으면 어떻게 할지", SET, size=30))
 o.append(why("모델이 같은 도구를 끝없이 부르면 시간과 비용이 끝없이 들어요", 5))
 d.save("limits_code", o, "limits.py는 메뉴 세 개의 가격을 한꺼번에 물어요. 도구가 세 번 불려야 답할 수 있는 질문이에요. 그런데 ToolCallLimitMiddleware로 한 번 실행에 도구 호출을 두 번까지로 막았어요. run_limit이 한 번 invoke 안에서 세는 횟수예요. ModelCallLimitMiddleware는 모델 호출을 다섯 번까지로 막아요. 넘었을 때 어떻게 할지를 exit_behavior로 정하는데, end와 continue 두 가지로 같은 질문을 돌려 봐요.")
 
 o = d.page("limit_end", "5. 횟수 제한", "end는 한도를 넘는 순간 나머지 호출까지 멈춰요")
-t = Term(96, 210, 1728, out_rows(block(L4, "== exit_behavior=end")), fs=20, title="터미널 · uv run limits.py 앞부분", sid="limit_end")
+t = Term(96, 210, 1728, out_rows(block(L4, "== exit_behavior=end")), fs=36, title="터미널 · uv run limits.py 앞부분", sid="limit_end")
 o.append(t.html())
 o.append(t.box(1, 1, "Tool call limit exceeded.", ERR))
-o.append(t.rows_band(2, 2, 3, GRAY, 0.26))
-o.append(t.mark(3, 4, "Tool call limit reached: run limit exceeded (3/2 calls).", SET))
+o.append(t.rows_band(2, 2, t.find("[ai]") - 1, GRAY, 0.26))
+o.append(t.mark(3, t.find("[ai]"), "Tool call limit reached: run limit exceeded (3/2 calls).", SET))
 o.append(caption(210 + t.h + 50, "회색 두 줄은 같이 고른 나머지 호출이에요. 마지막 줄은 모델이 아니라 미들웨어가 쓴 안내예요.", 4))
 d.save("limit_end", o, "exit_behavior를 end로 두면 이렇게 돼요. 모델이 세 메뉴의 get_price를 한꺼번에 골랐어요. 세 번째가 한도 2를 넘자 그 호출에 한도 초과 메시지가 갔고, 같이 고른 나머지 두 호출도 실행하지 않았어요. 그리고 그 자리에서 실행을 끝냈어요. 마지막 ai 줄은 모델이 쓴 답이 아니라 미들웨어가 넣은 안내예요. 손님에게는 아무 가격도 알려 주지 못했지만, 비용은 확실히 막았어요. 화면은 질문과 도구 요청 줄을 건너뛰고 찍었어요." + RUNN)
 
 o = d.page("limit_continue", "5. 횟수 제한", "continue는 한도 안의 호출은 실행하고 넘은 것만 막아요")
-t = Term(96, 210, 1728, out_rows(block(L4, "== exit_behavior=continue")), fs=22, title="터미널 · uv run limits.py 뒷부분", sid="limit_continue")
+t = Term(96, 210, 1728, out_rows(block(L4, "== exit_behavior=continue")), fs=38, title="터미널 · uv run limits.py 뒷부분", sid="limit_continue")
 o.append(t.html())
 o.append(t.box(1, 1, "Tool call limit exceeded.", ERR))
 o.append(t.rows_band(2, 2, 3, TOOL, 0.24))
@@ -274,7 +276,7 @@ d.save("limit_continue", o, "continue로 바꿔 같은 질문을 보냈어요. �
 # part 6: 사람 승인
 # =====================================================================================================================
 o = d.page("hitl_code", "6. 사람 승인", "interrupt_on에 적은 도구 앞에서 에이전트가 멈춰요")
-c = Code(96, 200, 1728, src("approval.py", 24, 42), title="approval.py", lang="py", fs=19, sid="hitl_code")
+c = Code(96, 200, 1728, src("approval.py", 24, 42), title="approval.py", lang="py", fs=23, sid="hitl_code")
 o.append(c.html())
 o.append(c.mark(1, 5, 'HumanInTheLoopMiddleware(interrupt_on={"place_order": True})', SET))
 o.append(c.mark(2, 6, "checkpointer=InMemorySaver()", NODE))
@@ -294,30 +296,30 @@ o.append(caption(196 + t.h + 30, "승인 화면은 이 값으로 만들어요. �
 d.save("interrupt_value", o, "주문을 부탁하면 에이전트가 place_order를 실행하기 직전에 멈춰요. 그때 돌아온 __interrupt__ 값을 그대로 찍었어요. action_requests에는 실행하려던 도구 이름과 인자, 그리고 사람에게 보여 줄 설명이 있어요. 라떼 두 잔이에요. review_configs에는 이 도구에 고를 수 있는 결정 목록이 있어요. 실제 서비스의 승인 화면은 이 값으로 그려요. 이 출력은 멈춘 상태에서 이어 가지 않고 찍어서, 주문은 저장되지 않았어요." + RUNM)
 
 o = d.page("decisions", "6. 사람 승인", "결정은 승인, 고쳐서 승인, 거절, 대신 답하기 네 가지예요")
-t = Term(96, 210, 900, [("py", 'HumanInTheLoopMiddleware(interrupt_on={"place_order": True, "get_hours": False}).interrupt_on')] + out_rows(O("161-10"), "json"), fs=18, title="파이썬", sid="decisions")
+t = Term(96, 210, 900, [("py", 'HumanInTheLoopMiddleware(interrupt_on={"place_order": True,'), ("cmd2", '...     "get_hours": False}).interrupt_on')] + out_rows(O("161-10"), "json"), fs=22, title="파이썬", sid="decisions")
 o.append(t.html())
 DEC = [("approve", "그대로 실행", NODE), ("edit", "인자를 고쳐서 실행", SET), ("reject", "실행하지 않고 이유를 모델에", ERR), ("respond", "도구 대신 사람이 결과를 줘요", MSG)]
 for k, (w, txt, col) in enumerate(DEC):
-    y = 230 + k * 120
+    y = 230 + k * 130
     o.append(p(f"position:absolute;left:1060px;top:{y}px;font-family:{MONO};font-size:32px;font-weight:700;color:{col};white-space:nowrap", e(w), rise(1 + (k > 1))))
     o.append(p(f"position:absolute;left:1260px;top:{y + 4}px;width:564px;font-size:26px;line-height:1.4;color:{INK};word-break:keep-all", e(txt), rise(1 + (k > 1))))
-c = Code(96, 760, 1728, src("approval.py", 20, 20), title="approval.py", lang="py", fs=21, sid="decisions")
+c = Code(96, 760, 1728, src("approval.py", 20, 20), title="approval.py", lang="py", fs=28, sid="decisions")
 o.append(f'<div{rise(3)}>' + c.html() + '</div>')
 o.append(c.mark(3, 0, '"approve"', NODE))
 o.append(c.mark(3, 0, '"reject"', ERR))
 d.save("decisions", o, "interrupt_on에 True를 주면 미들웨어가 그 도구에 고를 수 있는 결정 네 가지를 붙여요. False를 준 get_hours는 목록에서 빠졌어요. approve는 그대로 실행, edit는 인자를 고쳐서 실행해요. 손님은 세 잔이라고 했는데 모델이 두 잔을 골랐다면 고쳐서 승인하는 식이에요. reject는 실행하지 않고 이유를 모델에게 돌려줘요. respond는 도구 대신 사람이 결과 글을 주는 것이에요. 오늘 예제는 아래 줄처럼 첫 주문은 승인, 둘째는 거절로 미리 적어 뒀어요." + NORUN)
 
 o = d.page("approve_run", "6. 사람 승인", "승인한 주문은 서버가 실행하고 주문 번호를 돌려줘요")
-t = Term(96, 210, 1728, [("cmd", "uv run approval.py")] + out_rows(block(L5, "== 주문 1")), fs=22, title="터미널 · 앞부분", sid="approve_run")
+t = Term(96, 210, 1728, [("cmd", "uv run approval.py")] + out_rows(block(L5, "== 주문 1")), fs=34, title="터미널 · 앞부분", sid="approve_run")
 o.append(t.html())
 o.append(t.mark(1, 2, "place_order {'menu': '라떼', 'qty': 2}", TOOL))
 o.append(t.mark(2, 3, "approve", NODE))
 o.append(t.mark(3, 4, '"order_id":"A1"', TOOL))
-o.append(t.ring(4, t.find("완료되었습니다!"), "완료되었습니다!", ERR))
+o.append(t.box(4, t.find("완료되었습니다!"), "완료되었습니다!", ERR, width=4))
 d.save("approve_run", o, "첫 주문에서 라떼 두 잔을 부탁하자 에이전트가 place_order 앞에서 멈췄어요. 멈춤 줄이 그때 받은 도구 이름과 인자예요. 사장님 결정을 approve로 넘기자 서버가 주문을 실행하고 A1이라는 주문 번호와 합계 9000원을 JSON으로 돌려줬어요. 모델은 그 JSON을 읽고 손님에게 답했어요. 그런데 완료되었습니다로 해요체를 벗어나고 이모지까지 붙었어요. JSON을 읽고 답을 만들면서 말투가 흔들린 거예요. 6과목에서 이런 답을 자동으로 잡는 검사를 만들어요." + RUNM)
 
 o = d.page("reject_run", "6. 사람 승인", "거절하면 도구는 돌지 않고 이유가 모델에게 가요")
-t = Term(96, 210, 1728, out_rows(block(L5, "== 주문 2")), fs=21, title="터미널 · 뒷부분", sid="reject_run")
+t = Term(96, 210, 1728, out_rows(block(L5, "== 주문 2")), fs=30, lh=2.0, title="터미널 · 뒷부분", sid="reject_run")
 o.append(t.html())
 o.append(t.mark(1, 2, "reject", ERR))
 o.append(t.mark(2, 3, "지금은 재료가 떨어졌어요.", ERR))
@@ -326,10 +328,10 @@ o.append(caption(210 + t.h + 50, "모델은 거절 이유를 도구 결과처럼
 d.save("reject_run", o, "둘째 주문은 같은 부탁인데 사장님이 거절했어요. 결정에 reject와 이유를 담아 넘겼어요. place_order는 실행되지 않았고, 그 자리에 사용자가 거절했다는 tool 메시지와 우리가 적은 이유가 들어갔어요. 모델은 이 메시지를 도구 결과처럼 읽고 손님에게 재료가 부족하다고 알리고 다른 메뉴를 권했어요. 거절 이유를 구체적으로 적을수록 모델이 손님에게 할 말도 구체적이에요." + RUNM)
 
 o = d.page("orders_json", "6. 사람 승인", "orders.json에는 승인한 주문 A1만 저장됐어요")
-t = Term(96, 220, 1728, [("cmd", "cat orders.json")] + out_rows(O("161-06"), "json"), fs=32, title="터미널", sid="orders_json")
+t = Term(96, 220, 1728, [("cmd", "cat orders.json")] + out_rows(O("161-06"), "json"), fs=36, title="터미널", sid="orders_json")
 o.append(t.html())
 o.append(t.mark(1, t.find('"A1": {'), '"A1"', TOOL))
-o.append(t.tag(2, t.find('"A1": {'), "A2는 없어요", ERR))
+o.append(t.tag(2, t.find('"A1": {'), "A2는 없어요", ERR, size=34))
 o.append(caption(220 + t.h + 50, "말로 정한 규칙은 모델이 어길 수 있어요. 미들웨어는 승인 없이는 도구를 실행하지 않아요.", 3))
 d.save("orders_json", o, "서버가 쓰는 orders.json을 열었어요. 승인한 A1 주문 하나만 있어요. 거절한 둘째 주문은 서버까지 가지 않았어요. 도구 호출과 MCP 5강에서는 쓰기 도구는 사람이 확인한다고 규칙으로만 정했어요. 프롬프트에 적은 규칙은 모델이 지킬 수도 어길 수도 있어요. 미들웨어는 모델이 뭐라고 하든 승인 없이는 place_order를 실행하지 않아요. 부탁이 아니라 강제예요." + RUNM)
 
@@ -350,7 +352,7 @@ d.save("e_checkpointer", o, "체크포인터 줄을 빼고 Command로 이어 가
 
 o = d.page("x_readonly", "7. 오류와 실제 상황", "read_only_hint가 없는 도구가 승인을 걸 후보예요")
 c = Code(96, 200, 1728, "\n".join([src("cafe_server.py", 36, 37), src("cafe_server.py", 44, 45), src("cafe_server.py", 50, 51), src("cafe_server.py", 60, 61)]),
-         title="cafe_server.py · 도구 네 개의 첫 두 줄", lang="py", fs=18, sid="x_readonly")
+         title="cafe_server.py · 도구 네 개의 첫 두 줄", lang="py", fs=20, sid="x_readonly")
 o.append(c.html())
 for k, i in enumerate((0, 2, 6)):
     o.append(c.mark(1, i, "read_only_hint=True", NODE))
@@ -371,7 +373,7 @@ d.trouble([["Because langchain-mcp-adapters>=0.3.2 depends on mcp>=1.24.0,<2.0.0
            ["RuntimeError: Cannot use Command(resume=...) without checkpointer", "체크포인터가 없어요", "create_agent(…, checkpointer=InMemorySaver())"],
            ["이어 갔더니 처음부터 다시 물어요", "thread_id가 달라요", "멈출 때와 같은 config"],
            ["승인 없이 주문이 실행돼요", "interrupt_on 이름이 도구 이름과 달라요", "[t.name for t in tools]로 확인"]],
-          "오늘 만난 오류와 증상을 모았어요. 위 세 줄은 실제 메시지예요. 아래 두 줄은 오류 없이 이상하게 도는 경우라 더 찾기 어려워요. 특히 마지막 줄은 승인 미들웨어를 걸었다고 믿었는데 이름이 달라 아무것도 막지 않는 경우라서, 도구 이름을 꼭 찍어서 맞춰요. README에는 서버가 뜨자마자 꺼질 때의 Connection closed도 있어요.")
+          "오늘 만난 오류와 증상을 모았어요. 위 세 줄은 실제 메시지예요. 아래 두 줄은 오류 없이 이상하게 도는 경우라 더 찾기 어려워요. 특히 마지막 줄은 승인 미들웨어를 걸었다고 믿었는데 이름이 달라 아무것도 막지 않는 경우라서, 도구 이름을 꼭 찍어서 맞춰요. README에는 서버가 뜨자마자 꺼질 때의 Connection closed도 있어요.", fs=26, rowh=116, cols=(("메시지·증상", 664), ("원인", 500), ("해결", 564)))
 d.recap([("함수를 도구로", "@tool", "@tool\ndef get_price(menu: str) -> str:".replace("\n", " "), TOOL),
          ("규칙을 걸어요", "system_prompt", 'create_agent(model, tools=[…], system_prompt="…")', MSG),
          ("MCP 서버 도구를 써요", "get_tools", "await MultiServerMCPClient(SERVERS).get_tools()", TOOL),

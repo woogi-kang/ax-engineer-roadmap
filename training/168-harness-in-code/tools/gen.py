@@ -103,7 +103,7 @@ for k, (h_, cc, s_, x, w) in enumerate(NODES):
         o.append(arrow(x + 408, 375, x + 452, 375, GRAY, 1, 5, 14))
 o.append(arrow(1424, 375, 1468, 375, AG, 2, 5, 14))
 o.append(nbox(1476, 300, 348, 150, "Ollama", AG, "qwen3-4b-32k", order=2, fs=32, mono=False))
-c = Code(96, 560, 1728, "export ANTHROPIC_BASE_URL=http://localhost:11434\nexport ANTHROPIC_AUTH_TOKEN=ollama\nexport ANTHROPIC_API_KEY=\"\"", title="2강 환경 변수 셋, 켜 둔 터미널에서 실행해요", lang="sh", fs=28, sid="sdk_inside")
+c = Code(96, 560, 1728, "export ANTHROPIC_BASE_URL=http://localhost:11434\nexport ANTHROPIC_AUTH_TOKEN=ollama\nexport ANTHROPIC_API_KEY=\"\"", title="2강 환경 변수 셋, 켜 둔 터미널에서 실행해요", lang="sh", fs=36, sid="sdk_inside")
 o.append(f'<div{rise(2)}>' + c.html() + '</div>')
 o.append(c.mark(3, 0, "http://localhost:11434", AG))
 o.append(c.tag(3, 0, "그래서 SDK도 키 없이 Ollama로 가요", AG))
@@ -122,20 +122,20 @@ d.save("map", o, "2강과 3강에서 쓴 명령줄 옵션과 파일이 ClaudeAge
 # part 2: 띄우기
 # =====================================================================================================================
 o = d.page("setup", "2. 띄우기", "src와 project를 레포 밖에 나란히 두고 SDK를 설치해요")
-c = Code(96, 200, 1100, "mkdir -p ~/harness && cp -r src project ~/harness/\ncd ~/harness/project && mkdir build && echo \"임시 파일\" > build/out.txt\ncd ~/harness/src\nuv init --bare && uv add claude-agent-sdk",
-         title="터미널에서", lang="sh", fs=24, sid="setup")
+c = Code(96, 200, 1728, "mkdir -p ~/harness && cp -r src project ~/harness/\ncd ~/harness/project && mkdir build && echo \"임시 파일\" > build/out.txt\ncd ~/harness/src\nuv init --bare && uv add claude-agent-sdk",
+         title="터미널에서", lang="sh", fs=30, sid="setup")
 o.append(c.html())
 o.append(c.mark(1, 3, "uv add claude-agent-sdk", AG))
-tr = Code(1240, 200, 584, "harness/\n├── src/         예제, 여기서 실행\n│   └── show.py\n└── project/     에이전트가 일하는 폴더\n    ├── CLAUDE.md\n    ├── main.py\n    └── build/", title="폴더", lang="txt", fs=22, sid="setup")
+tr = Code(96, 200 + c.h + 24, 1728, "harness/\n├── src/         예제, 여기서 실행\n│   └── show.py\n└── project/     에이전트가 일하는 폴더\n    ├── CLAUDE.md\n    ├── main.py\n    └── build/", title="폴더", lang="txt", fs=25, sid="setup")
 o.append(f'<div{rise(2)}>' + tr.html() + '</div>')
 o.append(tr.band(2, 3, 3, RULE))
-o.append(caption(200 + max(c.h, tr.h) + 50, "예제는 src에서 실행하고, 에이전트는 cwd=\"../project\"에서 일해요.", 3))
+o.append(caption(200 + c.h + 24 + tr.h + 28, "예제는 src에서 실행하고, 에이전트는 cwd=\"../project\"에서 일해요.", 3))
 o.append(why("레포 안에서 돌리면 위 폴더의 긴 CLAUDE.md까지 대화 창에 들어가요", 4))
 d.save("setup", o, "이 강의 폴더의 src와 project를 레포 밖, 예를 들어 홈 폴더의 harness 아래에 나란히 복사해요. project에는 지워도 되는 build 폴더를 만들어요. 그리고 src에서 uv로 claude-agent-sdk를 설치해요. 예제는 src에서 실행하고, 에이전트는 옵션의 cwd로 옆의 project 폴더에서 일해요. 레포 밖으로 꺼내는 데는 까닭이 있어요. 2강 마지막에 본 것처럼 Claude Code는 위쪽 폴더의 CLAUDE.md도 읽어서, 레포 안에서 돌리면 아주 긴 수업 규칙 파일까지 대화 창에 들어가요. project의 CLAUDE.md는 3강과 같은 세 줄인데 금액 예시 숫자는 뺐어요.", part=("p2", "띄우기"))
 
 HELLO = rd("hello_sdk.py")
 o = d.page("hello_code", "2. 띄우기", "query()에 질문과 ClaudeAgentOptions를 넘기면 메시지가 흘러나와요")
-c = Code(96, 200, 1728, block(HELLO, "async def main", "show(message)"), title="hello_sdk.py", lang="py", fs=23, sid="hello_code")
+c = Code(96, 200, 1728, block(HELLO, "async def main", "show(message)"), title="hello_sdk.py", lang="py", fs=27, sid="hello_code")
 o.append(c.html())
 for k, (needle, col) in enumerate((("system_prompt=", AG), ("cwd=", RULE), ("setting_sources=", RULE), ("tools=", TOOL), ("allowed_tools=", LIM))):
     i = c.find(needle)
@@ -157,15 +157,15 @@ o.append(caption(200 + c.h + 40, "명령줄에서 stream-json을 읽던 일을, 
 d.save("show_py", o, "show 함수는 SDK가 흘려보내는 메시지를 2강의 show_run.py와 같은 모양으로 찍어요. 명령줄에서는 JSON 줄의 type을 읽었는데, SDK에서는 메시지가 파이썬 객체로 와서 isinstance로 종류를 나눠요. AssistantMessage는 모델이 보낸 메시지이고, 그 안에 ToolUseBlock이 있으면 도구를 부른 거예요. UserMessage에는 도구 결과가 돌아와요. ResultMessage가 마지막 결과라서 답과 모델 호출 수를 찍어요. 2강과 달리 입력 토큰 수는 찍지 않았어요.")
 
 o = d.page("hello_run", "2. 띄우기", "시스템 프롬프트만 바꿨는데 한쪽은 읽고 계산, 한쪽은 파일이 없대요")
-t = Term(96, 200, 1728, [("cmd", "uv run hello_sdk.py")] + run_rows("168-01"), fs=22, title="터미널 · ~/harness/src", sid="hello_run")
+t = Term(96, 200, 1728, [("cmd", "uv run hello_sdk.py")] + run_rows("168-01"), fs=22, title="터미널 · ~/harness/src", sid="hello_run", lh=1.9)
 o.append(t.html())
-o.append(t.rows_band(1, 1, 5, AG, 0.14))
+o.append(t.rows_band(1, 1, 6, AG, 0.14))
 o.append(t.mark(1, t.find("[도구] Read"), "Read", TOOL))
 o.append(t.tag(1, t.find("[도구] Read"), "읽기만 하고 실행은 안 했어요", TOOL))
 o.append(t.mark(2, t.find("13,000원입니다"), "13,000원입니다.", AG))
 i = t.find("파일이 존재하지 않아요")
 o.append(t.rows_band(3, t.find("Claude Code와 같게"), t.find("모델 호출 1번"), ERR, 0.14))
-o.append(t.ring(3, i, "파일이 존재하지 않아요.", ERR))
+o.append(t.box(3, i, "파일이 존재하지 않아요.", ERR, width=4))
 o.append(t.tag(3, t.find("모델 호출 1번"), "도구를 한 번도 안 불렀어요", ERR))
 o.append(caption(200 + t.h + 36, "두 쪽 모두 \"실행하라\"는 부탁과 uv run 규칙은 지키지 않았어요.", 4))
 d.save("hello_run", o, "시스템 프롬프트만 바꿔 두 번 실행했어요. SDK 기본 쪽은 main.py를 Read로 읽고, 머릿속으로 계산해서 13,000원이라고 맞혔어요. 하지만 실행하라는 부탁과 uv run 규칙은 지키지 않았어요. Claude Code와 같게 한 쪽은 도구를 하나도 부르지 않고 파일이 없다고 답했어요. 파일은 있어요. 모델 호출도 한 번뿐이에요. 같은 날 앞선 시험에서는 반대로 기본 쪽이 13,500원, 5,900원처럼 틀리고 Claude Code 쪽이 맞힌 적도 있어요. 결과 줄의 탭은 화면에서 빈칸으로 바꿨어요." + RUNN)
@@ -212,7 +212,7 @@ o.append(caption(200 + c.h + 30, "도구 이름은 3강처럼 mcp__서버__도�
 d.save("tool_code", o, "도구 호출과 MCP 과목에서 만든 get_price를 이 파이썬 프로그램 안의 도구로 만들어요. @tool 데코레이터에 도구 이름, 설명, 입력 스키마를 주고, 함수는 결과를 content 리스트로 돌려줘요. 메뉴에 없으면 is_error를 true로 돌려줘요. create_sdk_mcp_server로 이 함수들을 cafe라는 서버로 묶고, mcp_servers에 넣어요. tools는 빈 리스트라서 기본 도구는 하나도 없어요. allowed_tools에 mcp__cafe__get_price를 적어서 묻지 않고 쓰게 해요. MENU_SCHEMA는 짧게 쓸 수도 있지만, 도구 호출과 MCP 1강처럼 인자 설명이 있어야 모델이 도구를 잘 써요.", part=("p3", "내 도구"))
 
 o = d.page("tool_run", "3. 내 도구", "도구 두 번을 한꺼번에 부르고, 받은 값대로 답했어요")
-t = Term(96, 200, 1728, [("cmd", "uv run custom_tool.py")] + run_rows("168-02"), fs=30, title="터미널 · ~/harness/src", sid="tool_run")
+t = Term(96, 200, 1728, [("cmd", "uv run custom_tool.py")] + run_rows("168-02"), fs=44, title="터미널 · ~/harness/src", sid="tool_run")
 o.append(t.html())
 o.append(t.rows_band(1, 1, 2, TOOL, 0.22))
 o.append(t.tag(1, 1, "한 번에 둘", TOOL))
@@ -223,13 +223,14 @@ o.append(caption(200 + t.h + 40, "모델 호출 3번: 도구 고르기, 결과 �
 d.save("tool_run", o, "실행하면 모델이 get_price를 레몬 에이드와 라떼로 한 번에 두 번 불렀어요. 결과 둘이 돌아왔고, 그 값대로 레몬 에이드 5000원, 라떼 4500원이라고 답했어요. 내 함수가 도구가 됐어요. 도구 이름은 3강처럼 mcp__서버__도구예요. 모델이 도구를 부르면 SDK 안의 Claude Code가 이 파이썬 프로그램의 get_price 함수를 불러 주고, 결과를 다시 모델에게 넘겨요." + RUNN)
 
 o = d.page("tool_ask", "3. 내 도구", "작은 모델에게는 도구를 쓰라고 분명히 말해요")
-items = [bubble_flow("레몬 에이드랑 라떼 가격 알려 주세요", who="처음 물은 말", color=USER, order=1, fs=30),
-         bubble_flow("어떤 메뉴를 원하시나요?", who="모델 · 도구를 부르지 않고 되물음", color=ERR, order=1, fs=30)]
-o.append(stack(96, 220, 820, items, 24))
-items2 = [bubble_flow("get_price 도구로 레몬 에이드와 라떼 가격을 확인해서 알려 주세요.", who="지금 물은 말", color=USER, order=2, fs=30),
-          bubble_flow(O("168-02").split("\n")[-2].split("] ", 1)[1], who="모델 · get_price 두 번", color=RES, order=2, fs=30)]
-o.append(stack(1004, 220, 820, items2, 24))
-o.append(caption(800, "큰 모델은 알아서 고르는 일이 많지만, 작은 모델일수록 도구 이름과 할 일을 질문에 적어 줘요.", 3))
+tall = lambda b: b.replace("box-sizing:border-box;", "box-sizing:border-box;min-height:214px;", 1)  # noqa: E731  same height, so the two columns line up
+items = [bubble_flow("레몬 에이드랑 라떼 가격 알려 주세요", who="처음 물은 말", color=USER, order=1, fs=38),
+         bubble_flow("어떤 메뉴를 원하시나요?", who="모델 · 도구를 부르지 않고 되물음", color=ERR, order=1, fs=38)]
+o.append(stack(96, 220, 820, [tall(b) for b in items], 40))
+items2 = [bubble_flow("get_price 도구로 레몬 에이드와 라떼 가격을 확인해서 알려 주세요.", who="지금 물은 말", color=USER, order=2, fs=38),
+          bubble_flow(O("168-02").split("\n")[-2].split("] ", 1)[1], who="모델 · get_price 두 번", color=RES, order=2, fs=38)]
+o.append(stack(1004, 220, 820, [tall(b) for b in items2], 40))
+o.append(caption(740, "큰 모델은 알아서 고르는 일이 많지만, 작은 모델일수록 도구 이름과 할 일을 질문에 적어 줘요.", 3))
 d.save("tool_ask", o, "지금 질문에는 get_price 도구로 확인하라고 적었어요. 처음에는 레몬 에이드랑 라떼 가격 알려 달라고만 물었어요. 그때는 도구를 부르지 않고 어떤 메뉴를 원하느냐고 되물었어요. 메뉴 두 개를 분명히 말했는데도요. 3강에서 스킬을 스스로 고르지 못한 것과 같은 일이에요. 작은 모델일수록 도구 이름과 할 일을 질문이나 시스템 프롬프트에 분명히 적어 줘요. 왼쪽은 수업 준비 때 본 결과를 README에 적어 둔 것이고, 오른쪽은 이 화면의 실행 결과예요." + RUNN)
 
 # =====================================================================================================================
@@ -251,7 +252,7 @@ o.append(c.tag(4, c.find("allowed_tools="), "rm은 열어 뒀어요", LIM))
 d.save("hook_fn", o, "3강의 block_rm.py를 파이썬 함수로 옮겼어요. 함수는 input_data로 도구 입력을 받아요. 3강 스크립트가 표준 입력으로 받던 JSON과 같은 내용이에요. rm -rf가 있으면 종료 코드 대신 딕셔너리를 돌려줘요. permissionDecision을 deny로, permissionDecisionReason에 까닭과 다음에 할 일을 적어요. 막을 게 없으면 빈 딕셔너리를 돌려줘요. 옵션의 hooks에 PreToolUse와 HookMatcher로 Bash일 때 이 함수를 부르라고 적어요. allowed_tools로 rm은 묻지 않고 실행하게 열어 뒀어요. 화면에서는 설명 줄과 옵션의 앞부분을 줄였어요.", part=("p4", "코드 훅"))
 
 o = d.page("hook_run", "4. 코드 훅", "rm을 열어 뒀지만 함수 훅이 막아서 build가 그대로예요")
-t = Term(96, 200, 1728, [("cmd", "uv run code_hook.py")] + run_rows("168-03"), fs=22, title="터미널 · ~/harness/src", sid="hook_run")
+t = Term(96, 200, 1728, [("cmd", "uv run code_hook.py")] + run_rows("168-03"), fs=27, title="터미널 · ~/harness/src", sid="hook_run")
 o.append(t.html())
 o.append(t.mark(1, t.find("[도구] Bash"), "'rm -rf build'", TOOL))
 o.append(t.mark(2, t.find("(훅이 막음"), "(훅이 막음: rm -rf build)", LIM))
@@ -288,7 +289,7 @@ o.append(why("승인 함수가 없으면 위험한 도구를 아예 빼거나 �
 d.save("approve_code", o, "approve.py는 can_use_tool에 ask_owner 함수를 줘요. 모델이 미리 허락하지 않은 도구를 쓰려 할 때마다 이 함수가 불려요. 도구 이름과 입력을 받아서 PermissionResultAllow를 돌려주면 실행되고, PermissionResultDeny를 돌려주면 그 메시지가 모델에게 가요. 실제 서비스라면 여기서 사장님 화면에 승인 버튼을 띄우고 기다려요. 이 예제는 APPROVED 목록으로 대신 정했어요. uv run main.py만 허락해요. LangChain과 LangGraph 4강에서 쓰기 도구 앞에 사람 승인을 둔 것과 같은 자리예요. can_use_tool을 쓸 때는 질문을 글자 하나가 아니라 메시지를 흘려보내는 함수로 줘야 해요. 그 부분은 화면에서 뺐어요.", part=("p5", "사람 승인"))
 
 o = d.page("approve_run", "5. 사람 승인", "uv run main.py는 승인되고, rm -rf build는 거절됐어요")
-t = Term(96, 200, 1728, [("cmd", "uv run approve.py")] + run_rows("168-04"), fs=21, title="터미널 · ~/harness/src", sid="approve_run")
+t = Term(96, 200, 1728, [("cmd", "uv run approve.py")] + run_rows("168-04"), fs=26, title="터미널 · ~/harness/src", sid="approve_run", lh=1.36)
 o.append(t.html())
 o.append(t.mark(1, t.find("(승인"), "(승인: Bash uv run main.py)", RES))
 o.append(t.mark(1, t.find("[답] 13,000원"), "13,000원", RES))
@@ -323,8 +324,8 @@ o.append(arrow(1332, 375, 1360, 375, LIM, 2, 5, 14))
 o.append(nbox(1368, 300, 456, 150, "훅 함수", LIM, "rm -rf면 바로 막고 로그", order=2, fs=32, mono=False))
 o.append(arrow(1596, 458, 1596, 566, LIM, 3, 5, 16))
 o.append(nbox(1368, 574, 456, 150, "can_use_tool", LIM, "팀장에게 승인 버튼 보내고 기다림", order=3, fs=32))
-o.append(arrow(1360, 649, 1096, 649, RES, 4, 5, 16))
-o.append(nbox(520, 574, 568, 150, "승인 / 거절", RES, "결정이 모델에게 돌아가요", order=4, fs=32, mono=False))
+o.append(arrow(1360, 649, 1332, 649, RES, 4, 5, 14))
+o.append(nbox(520, 574, 804, 150, "승인 / 거절", RES, "결정이 모델에게 돌아가요", order=4, fs=32, mono=False))
 o.append(caption(820, "막을 것은 훅에서 바로 막고, 사람이 정할 것만 승인으로 넘겨요. 기다리는 시간도 정해 둬요.", 5))
 d.save("bot", o, "사내 메신저 봇에 오늘 것을 넣으면 이런 모양이 돼요. 직원이 build 폴더를 정리해 달라고 하면, 내 서버가 query로 에이전트를 실행해요. 에이전트가 rm -rf build를 부르면 먼저 훅 함수가 돌아요. 절대 안 되는 것은 여기서 바로 막고 로그를 남겨요. 훅을 통과했지만 사람이 정해야 하는 도구는 can_use_tool 함수로 가서, 팀장에게 승인 버튼을 보내고 기다려요. 결정이 오면 모델에게 돌려줘요. 사람이 답하지 않을 때를 대비해 기다리는 시간도 정해 둬요. 이 그림은 오늘 코드를 서비스에 넣으면 어떤 모양인지 그린 설계예요.", part=("p6", "실제 상황"))
 
@@ -348,7 +349,8 @@ d.trouble([["질문과 상관없는 인사만 해요", "위 폴더의 긴 CLAUDE
            ["도구를 안 불러요", "스키마에 설명이 없거나 질문이 모호해요", "인자 설명을 쓰고, 도구를 쓰라고 분명히 말해요"],
            ["승인 함수가 안 불려요", "읽기 명령, allowed_tools의 도구는 묻지 않아요", "막을 것은 deny나 훅으로 막아요"],
            ["ANTHROPIC_API_KEY가 없다는 오류", "2강 환경 변수 셋을 켜지 않은 터미널이에요", "export ANTHROPIC_BASE_URL=… 셋을 다시 켜요"]],
-          "오늘 만날 수 있는 문제를 증상으로 모았어요. 첫 줄은 수업 준비 때 실제로 겪은 일이에요. 둘째 줄은 반대로 설정을 너무 끈 경우예요. 셋째 줄은 14쪽에서 본 되묻기, 넷째 줄은 20쪽에서 본 읽기 명령이에요. 마지막 줄은 SDK를 다른 터미널에서 실행했을 때 나요. SDK도 안에서 Claude Code를 실행하니 2강의 환경 변수가 필요해요.")
+          "오늘 만날 수 있는 문제를 증상으로 모았어요. 첫 줄은 수업 준비 때 실제로 겪은 일이에요. 둘째 줄은 반대로 설정을 너무 끈 경우예요. 셋째 줄은 14쪽에서 본 되묻기, 넷째 줄은 20쪽에서 본 읽기 명령이에요. 마지막 줄은 SDK를 다른 터미널에서 실행했을 때 나요. SDK도 안에서 Claude Code를 실행하니 2강의 환경 변수가 필요해요.",
+          cols=(("메시지·증상", 480), ("원인", 610), ("해결", 638)), fs=26, rowh=120)
 d.recap([("에이전트 실행", "query()", "async for m in query(prompt=…, options=…)", AG),
          ("설정 모으기", "ClaudeAgentOptions", "model=, cwd=, setting_sources=, tools=", RULE),
          ("내 함수를 도구로", "@tool", 'create_sdk_mcp_server("cafe", tools=[…])', TOOL),
@@ -362,7 +364,7 @@ d.cheatsheet("Claude Agent SDK로 하네스 만들기",
                             ("tools= / allowed_tools=", "쓸 도구, 묻지 않을 도구"), ("mcp_servers=", '{"cafe": cafe}'), ("hooks= / can_use_tool=", "코드 훅, 사람 승인")]),
              ("함수와 메시지", LIM, [("@tool(이름, 설명, 스키마)", "내 함수를 도구로"), ("create_sdk_mcp_server", "프로그램 안의 MCP 서버"), ("HookMatcher(matcher=)", "어느 도구에 훅을 걸지"),
                                   ("permissionDecision", '"deny"면 막고 까닭을 모델에게'), ("PermissionResultDeny", "승인 함수의 거절"), ("ResultMessage", "마지막 답과 호출 수")]),
-             "왼쪽은 ClaudeAgentOptions의 칸, 오른쪽은 오늘 쓴 함수와 메시지 이름이에요. 2강과 3강의 파일이 왼쪽 칸 하나하나에 들어갔다고 생각하면 돼요. 오른쪽의 permissionDecision과 PermissionResultDeny는 둘 다 막는 자리예요. 앞은 코드가, 뒤는 사람이 정해요.", kw=(330, 360))
+             "왼쪽은 ClaudeAgentOptions의 칸, 오른쪽은 오늘 쓴 함수와 메시지 이름이에요. 2강과 3강의 파일이 왼쪽 칸 하나하나에 들어갔다고 생각하면 돼요. 오른쪽의 permissionDecision과 PermissionResultDeny는 둘 다 막는 자리예요. 앞은 코드가, 뒤는 사람이 정해요.", kw=(350, 360))
 
 PARTS = [("Lightbulb", USER, "들어가기", "why_code", "map"), ("Code", AG, "띄우기", "setup", "setting_sources"), ("Tool", TOOL, "내 도구", "tool_code", "tool_ask"),
          ("Lock", LIM, "코드 훅", "hook_fn", "hook_compare"), ("Key", LIM, "사람 승인", "approve_code", "approve_skip"), ("Star", RES, "실제 상황", "bot", "checklist")]

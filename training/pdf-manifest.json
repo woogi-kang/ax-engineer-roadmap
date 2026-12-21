@@ -388,5 +388,8 @@
   },
   "130-http-rest/http-rest-slides.pdf": {
     "htmlSha256": "0874b575d2bfe7a2480768ad7228eac7adbfe38a3f649ae560c27f0df09e7ef4"
+  },
+  "138-llm-how-it-works/llm-how-it-works-slides.pdf": {
+    "htmlSha256": "260ab629572b83fe2d721be15289b02937c0e8fc4eed924f9a38aeb832af5195"
   }
 }

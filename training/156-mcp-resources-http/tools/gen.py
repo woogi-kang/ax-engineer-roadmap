@@ -104,14 +104,14 @@ o.append(f'<div{rise(1)} style="position:absolute;left:96px;top:300px;width:560p
 o.append(p(f"position:absolute;left:136px;top:322px;font-family:{MONO};font-size:34px;font-weight:700;color:{SRV}", "cafe_server.py", rise(1)))
 for k, (t_, s_, c_) in enumerate((("도구 4개", "3강 그대로", CALL), ("리소스 2개", "menu://today, orders://{order_id}", RES), ("프롬프트 1개", "review_reply", PR))):
     o.append(p(f"position:absolute;left:136px;top:{410 + k * 100}px;width:480px;font-size:30px;font-weight:700;line-height:1.3;color:{c_}",
-               e(t_) + f'<span style="margin-left:16px;font-family:{MONO};font-size:20px;color:{SUB}">{e(s_)}</span>', rise(2 if k else 1) + DELAY(k * 90)))
+               e(t_) + f'<br><span style="font-family:{MONO};font-size:22px;font-weight:400;color:{SUB}">{e(s_)}</span>', rise(2 if k else 1) + DELAY(k * 90)))
 o.append(nbox(1264, 260, 560, 170, "stdio", RPC, "호스트가 서버를 켜고 끄는 방식 (2·3강)", order=3, fs=34))
 o.append(nbox(1264, 590, 560, 170, "Streamable HTTP", RPC, "켜 둔 서버에 주소로 붙는 방식", order=4, fs=34))
 o.append(arrow(664, 420, 1256, 345, RPC, 3, 4, 14))
 o.append(arrow(664, 600, 1256, 675, RPC, 4, 4, 14))
-o.append(label(960, 640, "http://127.0.0.1:8000/mcp", RPC, 4, size=24))
+o.append(label(960, 706, "http://127.0.0.1:8000/mcp", RPC, 4, size=24))
 o.append(caption(820, "서버 코드는 하나예요. 실행할 때 --http를 붙이면 HTTP로 열려요.", 5))
-d.save("big", o, "오늘의 큰 그림이에요. src/cafe_server.py는 3강 서버에 리소스 둘과 프롬프트 하나, HTTP로 여는 몇 줄을 더한 파일이에요. 도구 네 개는 3강 그대로예요. 지금까지는 호스트가 서버를 하위 프로그램으로 켜는 stdio로만 썼어요. 오늘은 같은 파일을 --http를 붙여 켜 두고, 클라이언트가 주소로 붙는 Streamable HTTP도 써요. 서버를 한 번 켜 두면 여러 클라이언트가 같은 주소로 붙을 수 있어요. 1파트에서 2파트까지는 stdio와 HTTP 어느 쪽으로 해도 결과가 같아요.")
+d.save("big", o, "오늘의 큰 그림이에요. src/cafe_server.py는 3강 서버에 리소스 둘과 프롬프트 하나, HTTP로 여는 몇 줄을 더한 파일이에요. 도구 네 개는 3강 그대로예요. 지금까지는 호스트가 서버를 하위 프로그램으로 켜는 stdio로만 썼어요. 오늘은 같은 파일을 --http를 붙여 켜 두고, 클라이언트가 주소로 붙는 Streamable HTTP도 써요. 서버를 한 번 켜 두면 여러 클라이언트가 같은 주소로 붙을 수 있어요. 2파트와 3파트는 stdio와 HTTP 어느 쪽으로 해도 결과가 같아요.")
 
 # =====================================================================================================================
 # part 2: 리소스
@@ -132,7 +132,7 @@ d.save("res_code", o, "리소스는 도구처럼 함수 위에 데코레이터�
 
 o = d.page("res_list", "2. 리소스", "고정 리소스와 주소 틀은 목록을 따로 받아요")
 code = L(HC, 14, 19)
-c = Code(96, 196, 1728, code, title="http_client.py", fs=22, sid="res_list")
+c = Code(96, 196, 1728, code, title="http_client.py", fs=26, sid="res_list")
 o.append(c.html())
 o.append(c.mark(1, 0, "list_resources()", RES))
 o.append(c.mark(2, 2, "list_resource_templates()", RES))
@@ -152,10 +152,10 @@ o.append(chip(96, y0, "orders://{order_id}", RES, rise(1), fs=40))
 o.append(arrow(640, y0 + 40, 800, y0 + 40, RES, 2, 5, 16, wipe=True))
 o.append(chip(820, y0, "orders://A1", RES, rise(2), fs=40))
 o.append(label(720, y0 - 20, "A1을 넣어요", RES, 2, size=24))
-o.append(arrow(980, y0 + 92, 980, y0 + 190, RES, 3, 5, 16, wipe=True))
+o.append(arrow(971, y0 + 84, 971, y0 + 190, RES, 3, 5, 16, wipe=True))
 o.append(chip(820, y0 + 200, 'order_detail(order_id="A1")', CALL, rise(3), fs=34))
 rows = [("out", O1[5]), ("ai", O1[6])]
-t = Term(96, y0 + 360, 1728, rows, fs=30, title="출력에서 · 주문한 뒤 받은 번호로 읽었어요", sid="template")
+t = Term(96, y0 + 360, 1728, rows, fs=34, title="출력에서 · 주문한 뒤 받은 번호로 읽었어요", sid="template")
 o.append(t.html())
 o.append(t.mark(4, 1, "orders://A1", RES))
 o.append(t.mark(4, 1, '"total": 9000', RES))
@@ -172,11 +172,11 @@ o.append(t.mark(2, 0, "A9 주문이 없어요.", ERR))
 cy = 196 + c.h + 30 + t.h + 60
 rr = [["도구가 실패하면", "isError: true인 결과 (3강)", "모델이 글을 읽고 다시 시도해요"],
       ["리소스가 없으면", "JSON-RPC 오류, 파이썬에서는 MCPError", "앱이 받아서 처리해요"]]
-o.append(table(96, cy, 1728, [("", 380), ("받는 것", 700), ("누가 다뤄요", 648)], rr, fs=28, rowh=90, colors={(1, 1): ERR}, attrs=rise(3)))
+o.append(table(96, cy, 1728, [("", 380), ("받는 것", 700), ("누가 다뤄요", 648)], rr, fs=30, rowh=110, colors={(1, 1): ERR}, attrs=rise(3)))
 d.save("res_missing", o, "없는 주문 A9를 읽어 봤어요. 클라이언트에서 MCPError가 나고, ResourceNotFoundError에 적은 문장이 그대로 와요. 3강의 도구 실패와 받는 모양이 달라요. 도구는 실패해도 isError가 true인 결과로 와서 모델이 읽고 다시 시도할 수 있었어요. 리소스는 앱이 고른 자료라서, 없으면 JSON-RPC 오류로 와요. 그래서 파이썬 Client는 예외로 올려요. 받은 앱이 try로 잡아서 화면에 주문이 없다고 띄우면 돼요. 이 출력은 임시 폴더의 서버 사본에 stdio로 붙어서 받았어요." + RUNM)
 
 o = d.page("app_picks", "2. 리소스", "리소스는 앱이 읽어서 모델에게 보낼 메시지에 붙여요")
-o.append(nbox(96, 260, 440, 160, "손님이 주문 화면을 열어요", Q, "A1", order=1, fs=28, mono=False))
+o.append(nbox(96, 240, 440, 200, "손님이 주문 화면을 열어요", Q, "A1", order=1, fs=28, mono=False))
 o.append(arrow(544, 340, 712, 340, A, 2, 5, 16))
 o.append(nbox(720, 240, 480, 200, "호스트 (앱)", A, 'read_resource("orders://A1")', order=2, fs=32, mono=False))
 o.append(arrow(1208, 300, 1376, 300, RPC, 2, 5, 16))
@@ -187,7 +187,7 @@ o.append(f'<div{rise(4)} style="position:absolute;left:720px;top:560px;width:110
          + p(f"margin-top:10px;font-family:{MONO};font-size:24px;line-height:1.5;color:{INK};white-space:pre-wrap",
              e('[자료] {"order_id": "A1", "menu": "라떼", "qty": 2, "total": 9000}\n[질문] 이 주문 언제 나와요?')) + '</div>')
 o.append(arrow(960, 448, 960, 552, A, 4, 5, 16))
-o.append(tag(96, 640, "모델은 이 자료를 부탁하지 않았어요", GRAY, 4, w=560))
+o.append(tag(204, 640, "모델은 이 자료를 부탁하지 않았어요 →", GRAY, 4, lead=False))
 o.append(caption(880, "도구라면 모델이 find_order를 부를지 말지 정했을 거예요. 리소스는 앱이 처음부터 넣어요.", 5))
 d.save("app_picks", o, "리소스가 실제로 쓰이는 모습을 그림으로 봐요. 손님이 앱에서 주문 화면 A1을 열어요. 앱은 손님이 무슨 주문을 보고 있는지 이미 알아요. 그래서 서버에서 orders://A1을 읽어, 모델에게 보낼 메시지에 자료로 붙여요. 모델은 이 주문 언제 나와요라는 질문과 주문 내용을 함께 받아요. 도구였다면 모델이 find_order를 부를지 말지부터 정해야 했을 거예요. 리소스는 그 고민을 앱이 대신해요. 아래 메시지의 모양은 이해를 돕는 그림이고, 실제로 어떻게 붙일지는 호스트마다 달라요.")
 
@@ -195,7 +195,7 @@ d.save("app_picks", o, "리소스가 실제로 쓰이는 모습을 그림으로 
 # part 3: 프롬프트
 # =====================================================================================================================
 o = d.page("prompt_code", "3. 프롬프트", "@mcp.prompt()는 인자를 받아 요청문을 돌려주는 함수예요")
-c = Code(96, 196, 1728, L(SV, 85, 97), title="cafe_server.py", fs=24, sid="prompt_code")
+c = Code(96, 196, 1728, L(SV, 85, 97), title="cafe_server.py", fs=26, sid="prompt_code")
 o.append(c.html())
 o.append(c.mark(1, 0, "@mcp.prompt()", PR))
 o.append(c.mark(2, 1, "review: str", PR))
@@ -218,11 +218,11 @@ o.append(t.mark(3, t.find("라떼가 고소해요!"), "라떼가 고소해요!",
 d.save("prompt_get", o, "http_client.py는 프롬프트 목록을 받아 인자마다 꼭 채워야 하는지 찍고, review만 채워서 프롬프트를 받아요. review는 True, tone은 False예요. 받은 결과는 역할이 user인 메시지 하나예요. tone을 안 채웠으니 기본값 친절하게가 들어갔고, 자료 칸에 우리가 넣은 리뷰가 들어갔어요. 서버는 요청문을 만들어 줄 뿐이고 모델을 부르지 않아요. 호스트가 이 메시지를 대화에 넣고 모델에게 보내면 그때 답글이 나와요." + RUNM)
 
 o = d.page("prompt_args", "3. 프롬프트", "필수 인자를 빼면 거절하고, 선택 인자는 채운 대로 바뀌어요")
-t = Term(96, 210, 1728, out_rows("\n".join(o5[1:])), fs=26, title="stdio로 붙은 클라이언트에서", sid="prompt_args")
+t = Term(96, 210, 1728, out_rows("\n".join(o5[1:])), fs=30, lh=1.7, title="stdio로 붙은 클라이언트에서", sid="prompt_args")
 o.append(t.html())
 o.append(t.box(1, 0, "Missing required arguments: {'review'}", ERR))
 o.append(t.mark(2, 2, "정중하게 사과하며", PR))
-c = Code(96, 210 + t.h + 40, 1728, 'await client.get_prompt("review_reply", {})\nawait client.get_prompt("review_reply", {"review": "자리가 좁아요.", "tone": "정중하게 사과하며"})', title="보낸 것", fs=24, sid="prompt_args")
+c = Code(96, 210 + t.h + 40, 1728, 'await client.get_prompt("review_reply", {})\nawait client.get_prompt("review_reply", {"review": "자리가 좁아요.", "tone": "정중하게 사과하며"})', title="보낸 것", fs=30, lh=1.7, sid="prompt_args")
 o.append(f'<div{rise(1)}>' + c.html() + '</div>')
 o.append(caption(210 + t.h + 40 + c.h + 40, "프롬프트의 인자는 사람이 채우는 칸이에요. 호스트는 필수 칸을 비우면 묻게 할 수 있어요.", 3))
 d.save("prompt_args", o, "인자를 하나도 안 넣고 review_reply를 받으려 하자, 서버가 review가 없다고 거절했어요. 기본값 없는 인자는 꼭 채워야 해요. 두 번째는 tone까지 채운 경우예요. 지시 칸의 친절하게 자리가 정중하게 사과하며로 바뀌었어요. 출력은 바뀐 지시 줄 하나만 찍었어요. 프롬프트 인자는 모델이 아니라 사람이 채우는 칸이에요. 그래서 호스트는 메뉴에서 프롬프트를 고르면 필수 칸을 입력하는 창을 띄울 수 있어요. 이 출력은 임시 폴더의 서버 사본에 stdio로 붙어서 받았어요." + RUNM)
@@ -254,25 +254,35 @@ o.append(caption(196 + c.h + 30 + t.h + 40, "이 터미널은 켜 둔 채로, �
 d.save("http_code", o, "파일 맨 아래에서 실행할 때 --http가 붙었는지 봐요. 붙었으면 mcp.run에 streamable-http를 주고, host와 port를 적어요. host 127.0.0.1은 이 컴퓨터 안에서만 받겠다는 뜻이에요. 켜면 Docker와 데이터베이스 과목에서 본 것 같은 웹 서버 기록이 찍혀요. 파이썬 웹 서버 uvicorn이 8000번에서 기다린다는 줄이 보여요. MCP 주소는 여기에 /mcp를 붙인 http://127.0.0.1:8000/mcp예요. stdio와 달리 이 서버는 클라이언트가 켜고 끄지 않아요. 터미널을 켜 둔 채로 다른 터미널에서 붙어요." + RUNM, part=("p4", "HTTP로 열기"))
 
 o = d.page("http_client", "4. HTTP로 열기", "HTTP 서버에는 Client에 주소만 넘겨요")
-c1 = Code(96, 210, 1728, 'server = StdioServerParameters(command=sys.executable, args=["cafe_server.py"])\nasync with Client(server) as client:', title="stdio (2·3강)", fs=26, sid="http_client")
+c1 = Code(96, 210, 1728, 'server = StdioServerParameters(command=sys.executable, args=["cafe_server.py"])\nasync with Client(server) as client:', title="stdio (2·3강)", fs=32, lh=1.8, sid="http_client")
 o.append(c1.html())
-c2 = Code(96, 210 + c1.h + 40, 1728, L(HC, 6, 6) + "\n\nasync with Client(URL) as client:", title="HTTP (http_client.py)", fs=26, sid="http_client")
+c2 = Code(96, 210 + c1.h + 40, 1728, L(HC, 6, 6) + "\n\nasync with Client(URL) as client:", title="HTTP (http_client.py)", fs=32, lh=1.8, sid="http_client")
 o.append(f'<div{rise(1)}>' + c2.html() + '</div>')
 o.append(c2.mark(2, 0, '"http://127.0.0.1:8000/mcp"', RPC))
 o.append(c2.mark(2, 2, "Client(URL)", RPC))
 o.append(caption(210 + c1.h + 40 + c2.h + 50, "그 뒤의 read_resource, call_tool, get_prompt는 두 방식이 똑같아요.", 3))
-d.save("http_client", o, "stdio와 HTTP 클라이언트의 차이는 Client를 만드는 한 줄뿐이에요. stdio에서는 서버를 켜는 명령을 줬어요. HTTP에서는 이미 켜져 있는 서버의 주소를 줘요. 그다음 쓰는 함수는 같아요. 1파트와 2파트의 출력이 바로 이 HTTP 클라이언트로 받은 거예요. 주소로 붙으니 같은 서버에 여러 클라이언트가 동시에 붙을 수도 있어요. 다음 장에서 이 클라이언트가 실제로 보내는 HTTP 요청을 curl로 직접 보내 봐요.")
+d.save("http_client", o, "stdio와 HTTP 클라이언트의 차이는 Client를 만드는 한 줄뿐이에요. stdio에서는 서버를 켜는 명령을 줬어요. HTTP에서는 이미 켜져 있는 서버의 주소를 줘요. 그다음 쓰는 함수는 같아요. 2파트와 3파트의 http_client.py 출력이 바로 이 HTTP 클라이언트로 받은 거예요. 주소로 붙으니 같은 서버에 여러 클라이언트가 동시에 붙을 수도 있어요. 다음 장에서 이 클라이언트가 실제로 보내는 HTTP 요청을 curl로 직접 보내 봐요.")
 
 CURL = ['curl -s -i -X POST http://127.0.0.1:8000/mcp \\', '  -H "content-type: application/json" \\', '  -H "accept: application/json, text/event-stream" \\',
         '  -H "mcp-protocol-version: 2026-07-28" \\', '  -H "mcp-method: resources/read" -H "mcp-name: menu://today" \\',
         '''  -d '{"jsonrpc":"2.0","id":1,"method":"resources/read","params":{"uri":"menu://today",...}}\'''']
 o = d.page("curl", "4. HTTP로 열기", "클라이언트가 보내는 것도 결국 HTTP POST 한 번이에요")
-c = Code(96, 196, 1728, "\n".join(CURL), title="터미널 2 (본문의 _meta는 줄였어요)", lang="sh", fs=21, sid="curl")
+c = Code(96, 196, 1728, "\n".join(CURL), title="터미널 2 (본문의 _meta는 줄였어요)", lang="sh", fs=25, sid="curl")
 o.append(c.html())
 o.append(c.mark(1, 4, "mcp-method: resources/read", SET))
 o.append(c.mark(1, 4, "mcp-name: menu://today", SET))
 o.append(c.mark(1, 5, '"method":"resources/read"', RPC))
-t = Term(96, 196 + c.h + 24, 1728, out_rows(O("156-03"), "json"), fs=19, title="응답", sid="curl")
+rows = []
+for k, s_ in out_rows(O("156-03"), "json"):  # break the one-line JSON after commas only, so no number or name is cut
+    cur = ""
+    for part in s_.replace(",", ",\0").split("\0"):
+        if cur and tw(cur + part, 21) > 1670:
+            rows.append((k, cur))
+            cur = part.lstrip()
+        else:
+            cur += part
+    rows.append((k, cur))
+t = Term(96, 196 + c.h + 24, 1728, rows, fs=21, lh=1.6, title="응답", sid="curl")
 o.append(t.html())
 o.append(t.mark(2, 0, "200 OK", RES))
 o.append(t.tag(2, 2, "mcp-session-id 헤더가 없어요", SET, size=22))
@@ -281,11 +291,11 @@ o.append(caption(196 + c.h + 24 + t.h + 36, "\\uc544…는 '아메리카노'예�
 d.save("curl", o, "파이썬 클라이언트가 보내는 것도 결국 /mcp 주소로 가는 HTTP POST 한 번이에요. 파이썬 백엔드 과목에서 본 curl로 직접 보냈어요. 본문은 2강에서 본 JSON-RPC 한 줄이고, 지면 때문에 _meta 부분은 줄여 적었어요. 헤더의 mcp-method와 mcp-name은 본문의 method와 이름을 겉에 한 번 더 적은 거예요. 앞단의 서버가 본문을 열지 않고도 요청을 나눠 보내거나 막을 수 있게 해요. 응답은 200 OK에 JSON 한 줄이에요. 옛 판에서는 응답 헤더로 mcp-session-id를 받아 다음 요청마다 붙였는데, 지금은 없어요. 한글이 역슬래시 u로 보이는 건 JSON이 글자를 번호로 적은 것이라 같은 글자예요." + RUNM)
 
 o = d.page("header_mismatch", "4. HTTP로 열기", "헤더와 본문의 method가 다르면 400으로 거절해요")
-c = Code(96, 210, 1728, '  -H "mcp-method: tools/call" -H "mcp-name: find_order" \\\n  -d \'{"jsonrpc":"2.0","id":1,"method":"resources/read",...}\'', title="앞 장 명령에서 헤더만 바꿨어요", lang="sh", fs=26, sid="header_mismatch")
+c = Code(96, 210, 1728, '  -H "mcp-method: tools/call" -H "mcp-name: find_order" \\\n  -d \'{"jsonrpc":"2.0","id":1,"method":"resources/read",...}\'', title="앞 장 명령에서 헤더만 바꿨어요", lang="sh", fs=32, lh=1.7, sid="header_mismatch")
 o.append(c.html())
 o.append(c.mark(1, 0, "mcp-method: tools/call", ERR))
 o.append(c.mark(1, 1, '"method":"resources/read"', RPC))
-t = Term(96, 210 + c.h + 30, 1728, out_rows(O("156-04"), "json"), fs=24, title="응답", sid="header_mismatch")
+t = Term(96, 210 + c.h + 30, 1728, out_rows(O("156-04"), "json"), fs=23, lh=1.9, title="응답", sid="header_mismatch")
 o.append(t.html())
 o.append(t.box(2, 0, "400 Bad Request", ERR))
 o.append(t.mark(3, t.find("does not match"), "mcp-method header does not match the request body's method", ERR))
@@ -296,18 +306,18 @@ d.save("header_mismatch", o, "앞 장의 curl에서 본문은 그대로 두고 m
 # part 5: 세션이 없다는 것
 # =====================================================================================================================
 o = d.page("two", "5. 세션이 없다는 것", "8000번에서 주문하고 8001번에서 찾아도 찾아져요")
-o.append(nbox(96, 230, 420, 150, "two_servers.py", RPC, order=1, fs=30))
+o.append(nbox(96, 285, 420, 150, "two_servers.py", RPC, order=1, fs=30))
 o.append(nbox(760, 200, 400, 120, "서버 :8000", SRV, order=1, fs=30))
 o.append(nbox(760, 400, 400, 120, "서버 :8001", SRV, order=1, fs=30))
 o.append(nbox(1404, 300, 420, 120, "orders.json", SET, "두 서버가 같이 써요", order=1, fs=30))
-o.append(arrow(524, 280, 752, 260, CALL, 2, 5, 16))
-o.append(label(638, 236, "place_order", CALL, 2, size=22))
-o.append(arrow(524, 340, 752, 460, CALL, 3, 5, 16))
-o.append(label(638, 420, "find_order A1", CALL, 3, size=22))
+o.append(arrow(524, 330, 752, 262, CALL, 2, 5, 16))
+o.append(label(620, 244, "place_order", CALL, 2, size=22))
+o.append(arrow(524, 390, 752, 458, CALL, 3, 5, 16))
+o.append(label(620, 480, "find_order A1", CALL, 3, size=22))
 o.append(line(1, 1168, 260, 1396, 340, SET, 3, dash=True))
 o.append(line(1, 1168, 460, 1396, 380, SET, 3, dash=True))
 rows = [("cmd", "uv run two_servers.py")] + out_rows(O("156-02"))
-t = Term(96, 610, 1728, rows, fs=26, title="터미널 3 · 서버 두 대를 켜 둔 채로", sid="two")
+t = Term(96, 610, 1728, rows, fs=32, title="터미널 3 · 서버 두 대를 켜 둔 채로", sid="two")
 o.append(t.html())
 o.append(t.mark(2, 1, "8000번 서버에서 주문", CALL))
 o.append(t.mark(3, 2, "8001번 서버에서 찾기", CALL))
@@ -315,10 +325,10 @@ o.append(t.mark(3, 2, "'A1'", RES))
 d.save("two", o, "같은 cafe_server.py를 8000번과 8001번에 하나씩 켰어요. src/two_servers.py는 8000번 서버에 레몬 에이드 한 잔을 주문하고, 받은 번호 A1으로 8001번 서버에서 주문을 찾아요. 주문을 받은 서버와 찾은 서버가 다른데도 찾았어요. 주문 번호는 도구 인자로 오갔고, 주문 내용은 두 서버가 같이 쓰는 orders.json에 있었으니까요. 어느 서버도 이 손님이 아까 무엇을 했는지 기억할 필요가 없었어요. 2강에서 그림으로 본 2026-07-28판의 모습을 직접 확인한 거예요." + RUNM, part=("p5", "세션이 없다는 것"))
 
 o = d.page("memory", "5. 세션이 없다는 것", "주문을 서버 메모리에 두면 다른 서버는 찾지 못해요")
-c = Code(96, 196, 1728, "MEMORY: dict = {}          # 파일 대신 서버 안의 변수\n\ndef load_orders() -> dict:\n    return MEMORY", title="임시 폴더에서 고쳐 본 사본", fs=26, sid="memory", hl={0: ERR})
+c = Code(96, 196, 1728, "MEMORY: dict = {}          # 파일 대신 서버 안의 변수\n\ndef load_orders() -> dict:\n    return MEMORY", title="임시 폴더에서 고쳐 본 사본", fs=30, sid="memory", hl={0: ERR})
 o.append(c.html())
 rows = out_rows(O("156-09"))
-t = Term(96, 196 + c.h + 30, 1728, rows, fs=24, title="출력 · 사본을 8000번과 8001번에 켜 두고 주문하고 찾았어요", sid="memory")
+t = Term(96, 196 + c.h + 30, 1728, rows, fs=32, lh=1.6, title="출력 · 사본을 8000번과 8001번에 켜 두고 주문하고 찾았어요", sid="memory")
 o.append(t.html())
 o.append(t.mark(1, 0, "8000번 서버에서 주문", CALL))
 o.append(t.box(2, 1, "A1 주문이 없어요.", ERR))
@@ -351,21 +361,21 @@ d.save("compare", o, "두 방식을 나란히 봐요. stdio는 호스트가 서�
 
 o = d.page("port_busy", "6. 비교와 오류", "8000번을 이미 쓰고 있으면 address already in use가 나요")
 rows = [("cmd", "uv run cafe_server.py --http")] + out_rows(O("156-07"))
-t = Term(96, 200, 1728, rows, fs=22, title="터미널 · 8000번 서버를 하나 더 켰을 때", sid="port_busy")
+t = Term(96, 200, 1728, rows, fs=23, lh=1.7, title="터미널 · 8000번 서버를 하나 더 켰을 때", sid="port_busy")
 o.append(t.html())
 o.append(t.box(1, t.find("[Errno 98]"), "address already in use", ERR))
 o.append(t.rows_band(2, t.find("Waiting for application shutdown"), t.find("Application shutdown complete"), GRAY, 0.25))
-fx = Code(96, 200 + t.h + 40, 1728, "uv run cafe_server.py --http --port 8002", title="고치기 · 켜 둔 서버를 끄거나 다른 포트로", lang="sh", fs=28, sid="port_busy")
+fx = Code(96, 200 + t.h + 40, 1728, "uv run cafe_server.py --http --port 8002", title="고치기 · 켜 둔 서버를 끄거나 다른 포트로", lang="sh", fs=36, sid="port_busy")
 o.append(f'<div{rise(3)}>' + fx.html() + '</div>')
 d.save("port_busy", o, "서버를 켜 둔 걸 잊고 같은 명령을 한 번 더 쳤어요. 시작 줄이 몇 개 찍히다가 [Errno 98] address already in use가 나고, 스스로 정리하고 꺼져요. 한 포트는 프로그램 하나만 쓸 수 있어요. Docker와 데이터베이스 과목에서 컨테이너 포트가 겹쳤을 때와 같은 일이에요. 켜 둔 서버 터미널에서 Ctrl+C로 끄거나, --port로 다른 번호를 줘요. 다른 번호로 켜면 클라이언트 주소의 포트도 같이 바꿔요." + RUNM)
 
 o = d.page("no_mcp_path", "6. 비교와 오류", "주소 끝 /mcp를 빠뜨리면 Not Found가 와요")
-c = Code(96, 210, 1728, 'async with Client("http://127.0.0.1:8000") as client:   # /mcp가 없어요', title="find_order를 부르려다", fs=26, sid="no_mcp_path", hl={0: ERR})
+c = Code(96, 210, 1728, 'async with Client("http://127.0.0.1:8000") as client:   # /mcp가 없어요', title="find_order를 부르려다", fs=34, sid="no_mcp_path", hl={0: ERR})
 o.append(c.html())
-t = Term(96, 210 + c.h + 30, 1728, out_rows(O("156-08")), fs=30, title="출력 (예외 묶음 안의 마지막 예외)", sid="no_mcp_path")
+t = Term(96, 210 + c.h + 30, 1728, out_rows(O("156-08")), fs=38, title="출력 (예외 묶음 안의 마지막 예외)", sid="no_mcp_path")
 o.append(t.html())
 o.append(t.box(1, 0, "Not Found", ERR))
-fx = Code(96, 210 + c.h + 30 + t.h + 40, 1728, 'URL = "http://127.0.0.1:8000/mcp"', title="고치기", fs=30, sid="no_mcp_path", hl={0: RES})
+fx = Code(96, 210 + c.h + 30 + t.h + 40, 1728, 'URL = "http://127.0.0.1:8000/mcp"', title="고치기", fs=36, sid="no_mcp_path", hl={0: RES})
 o.append(f'<div{rise(2)}>' + fx.html() + '</div>')
 o.append(caption(210 + c.h + 30 + t.h + 40 + fx.h + 40, "서버는 켜져 있어요. 문을 잘못 두드렸을 뿐이에요. 서버가 꺼져 있으면 연결 자체가 안 돼요.", 3))
 d.save("no_mcp_path", o, "서버를 켜 두고 주소에서 /mcp만 빠뜨려 붙어 봤어요. 파이썬 오류는 여러 예외를 묶은 ExceptionGroup으로 나오는데, 그 안쪽 마지막 예외가 MCPError Not Found예요. 서버는 켜져 있지만 / 주소에는 MCP가 없어서 404를 돌려준 거예요. 파이썬 백엔드 과목에서 본 그 404예요. 서버가 아예 꺼져 있을 때는 연결하지 못했다는 다른 오류가 나요. 두 메시지를 구분하면 서버를 켤지 주소를 고칠지 바로 알 수 있어요." + RUNM)
@@ -389,8 +399,8 @@ o.append(nbox(96, 560, 560, 170, 'host="0.0.0.0"', ERR, "같은 와이파이의 
 o.append(nbox(1100, 260, 724, 170, "내 클라이언트", RPC, "http://127.0.0.1:8000/mcp", order=1, fs=32, mono=False))
 o.append(arrow(1092, 345, 664, 345, RES, 1, 5, 16))
 for k, y in enumerate((520, 620, 720)):
-    o.append(nbox(1100 + k * 40, y, 600, 90, ("옆자리 노트북", "카페 손님 휴대폰", "모르는 기기")[k], ERR, order=2, fs=26, mono=False))
-    o.append(arrow(1092 + k * 40, y + 45, 664, 645, ERR, 2, 4, 14, dash=True))
+    o.append(nbox(1100, y, 724, 90, ("옆자리 노트북", "카페 손님 휴대폰", "모르는 기기")[k], ERR, order=2, fs=26, mono=False))
+    o.append(arrow(1092, y + 45, 664, 645, ERR, 2, 4, 14, dash=True))
 o.append(caption(860, "place_order가 열린 서버를 모두에게 열면, 누구나 주문을 넣을 수 있어요. 밖에 열 때는 5강의 인증이 먼저예요.", 3))
 d.save("x_lan", o, "HTTP로 열 때 host 값이 무엇을 뜻하는지 봐요. 127.0.0.1은 이 컴퓨터 자신이라서 내 컴퓨터 안의 클라이언트만 붙어요. 0.0.0.0으로 열면 이 컴퓨터의 모든 네트워크에 열려서, 같은 와이파이에 있는 옆자리 노트북이나 카페 손님 휴대폰도 주소만 알면 붙어요. 우리 서버에는 주문을 넣는 place_order가 있으니, 누구나 주문을 넣을 수 있게 돼요. 그래서 연습은 127.0.0.1로만 열어요. 밖에 열어야 하면 누가 보낸 요청인지 확인하는 인증을 먼저 붙여요. 5강에서 그림으로 봐요. 이 장은 그린 그림이에요.")
 

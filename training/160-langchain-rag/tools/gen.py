@@ -86,15 +86,15 @@ d.cover(["LangChain으로", "RAG 다시 짜기"], ["직접 짠 표, 찾기, 답�
 # part 1: 들어가기
 # =====================================================================================================================
 o = d.page("rag_before", "1. 들어가기", "RAG 4강에서는 표, 임베딩, INSERT를 손으로 짰어요")
-c = Code(96, 196, 1728, src("148-pgvector/src/store.py", 12, 34), title="RAG 4강 · store.py", lang="py", fs=16, sid="rag_before")
+c = Code(96, 196, 1728, src("148-pgvector/src/store.py", 12, 34), title="RAG 4강 · store.py", lang="py", fs=18, sid="rag_before")
 o.append(c.html())
 o.append(c.band(1, 0, 0, SET, 0.26))
 o.append(c.tag(1, 0, "임베딩 받기", SET))
-o.append(c.band(2, 8, 16, DB, 0.26))
+o.append(c.band(2, 8, 17, DB, 0.26))
 o.append(c.tag(2, 9, "표 만들기", DB))
 o.append(c.band(3, 18, 22, DB, 0.18))
 o.append(c.tag(3, 18, "한 줄씩 INSERT", DB))
-o.append(caption(196 + c.h + 30, "오늘은 이 세 덩어리를 부품에 맡기고, 찾은 거리와 답이 그대로인지 봐요.", 4))
+o.append(caption(196 + c.h + 26, "오늘은 이 세 덩어리를 부품에 맡기고, 찾은 거리와 답이 그대로인지 봐요.", 4))
 d.save("rag_before", o, "RAG 4강에서 매뉴얼 조각을 pgvector에 넣던 코드예요. 세 덩어리로 나뉘어요. 위는 조각 18개를 임베딩 모델에 보내 벡터를 받는 부분이에요. 가운데는 vector(1024) 칸이 있는 chunks 표를 만드는 SQL이에요. 아래는 조각마다 INSERT를 한 줄씩 보내는 for 문이에요. 오늘은 이 세 덩어리를 LangChain 부품에 맡겨요. 같은 매뉴얼, 같은 임베딩 모델, 같은 vdb 컨테이너를 쓰니까 결과가 같아야 해요.", part=("p1", "들어가기"))
 
 o = d.page("three_parts", "1. 들어가기", "저장소, 리트리버, 체인 세 부품으로 나눠요")
@@ -105,8 +105,8 @@ o.append(arrow(912, 375, 984, 375, DB, 2))
 o.append(nbox(992, 300, 380, 150, "retriever", DB, "질문 → 조각 3개", order=2, fs=34))
 o.append(arrow(1380, 375, 1452, 375, MSG, 3))
 o.append(nbox(1460, 300, 364, 150, "chain", MSG, "prompt | model", order=3, fs=34))
-o.append(chip(1000, 560, "질문", Q, fill=True, mono=False, fs=30, attrs=rise(2)))
-o.append(arrow(1100, 552, 1100, 460, Q, 2))
+o.append(chip(1136, 560, "질문", Q, fill=True, mono=False, fs=30, attrs=rise(2)))
+o.append(arrow(1182, 552, 1182, 460, Q, 2))
 o.append(arrow(1642, 460, 1642, 560, A, 4))
 o.append(nbox(1460, 570, 364, 130, "Answer", A, "answer, sources", order=4, fs=32))
 for k, (x, w, txt) in enumerate(((484, 420, "2·3파트"), (992, 380, "4파트"), (1460, 364, "5파트"))):
@@ -131,12 +131,12 @@ o.append(c.mark(5, 19, 'metadata_columns=["source", "no"]', NODE))
 d.save("store_py", o, "store.py는 다른 파일이 불러 쓰는 설정 모음이에요. 연결 주소는 RAG 4강과 같은 비밀번호와 포트인데, 앞에 postgresql+psycopg가 붙어요. psycopg 3으로 붙는다는 뜻이에요. 표 이름은 새로 lc_chunks로 정해서 RAG 과목의 chunks 표는 건드리지 않아요. 임베딩은 OllamaEmbeddings가 맡고, 모델은 RAG 과목과 같은 qwen3-embedding이에요. make_table은 표를 지우고 1024차원 표를 새로 만들어요. 꼬리표 source와 no는 metadata_columns로 따로 칸을 만들고, 저장소를 열 때도 같은 이름을 적어요. 이 두 곳이 맞아야 4파트의 거르기가 돼요.", part=("p2", "넣기"))
 
 o = d.page("document", "2. 넣기", "조각 dict를 Document로 바꿔 글자와 꼬리표를 묶어요")
-c1 = Code(96, 210, 1728, src(ME + "chunks.py", 13, 13), title="chunks.py · RAG 3강과 같은 dict", lang="py", fs=24, sid="document")
+c1 = Code(96, 210, 1728, src(ME + "chunks.py", 13, 13), title="chunks.py · RAG 3강과 같은 dict", lang="py", fs=30, sid="document")
 o.append(c1.html())
 o.append(c1.mark(1, 0, '"content": block', A))
 o.append(c1.mark(2, 0, '"source": path.name', NODE))
 o.append(c1.mark(2, 0, '"no": i', NODE))
-c2 = Code(96, 210 + c1.h + 60, 1728, src(ME + "load.py", 9, 12), title="load.py", lang="py", fs=26, sid="document")
+c2 = Code(96, 210 + c1.h + 60, 1728, src(ME + "load.py", 9, 12), title="load.py", lang="py", fs=30, lh=1.8, sid="document")
 o.append(f'<div{rise(1)}>' + c2.html() + '</div>')
 o.append(c2.mark(1, 1, 'page_content=c["content"]', A))
 o.append(c2.mark(2, 1, 'metadata={"source": c["source"], "no": c["no"]}', NODE))
@@ -162,7 +162,7 @@ d.save("load_run", o, "위는 RAG 4강에서 조각마다 INSERT를 보내던 fo
 # =====================================================================================================================
 o = d.page("d_table", "3. 표 열어 보기", "부품이 만든 표를 psql로 열어 봐요")
 rows = [("cmd", "docker exec -it vdb psql -U postgres -c '\\d lc_chunks'")] + out_rows(O("160-02"))
-t = Term(96, 200, 1728, rows, fs=24, title="터미널", sid="d_table")
+t = Term(96, 200, 1728, rows, fs=32, title="터미널", sid="d_table")
 o.append(t.html())
 o.append(t.mark(1, t.find("langchain_id"), "langchain_id       | uuid", DB))
 o.append(t.mark(2, t.find("embedding"), "vector(1024)", DB))
@@ -170,14 +170,14 @@ o.append(t.rows_band(3, t.find(" source"), t.find(" no "), NODE, 0.26))
 o.append(t.tag(3, t.find(" no "), "metadata_columns로 만든 칸", NODE))
 o.append(t.mark(4, t.find("langchain_metadata"), "langchain_metadata", GRAY))
 o.append(t.tag(4, t.find("langchain_metadata"), "칸이 없는 꼬리표가 가는 곳", GRAY))
-o.append(t.ring(5, t.find("lc_chunks_pkey"), "PRIMARY KEY", DB))
+o.append(t.box(5, t.find("lc_chunks_pkey"), "PRIMARY KEY", lt(DB)))
 d.save("d_table", o, "부품이 무엇을 만들었는지 psql로 열었어요. 칸은 여섯 개예요. 줄 번호 대신 langchain_id라는 uuid가 붙었고, 글자는 content, 벡터는 vector(1024) 칸이에요. source와 no는 우리가 metadata_columns로 만들라고 한 칸이에요. 그 밖의 꼬리표는 langchain_metadata라는 json 칸에 들어가요. 인덱스는 기본 키 하나뿐이에요. RAG 4강에서 직접 만든 HNSW 인덱스는 없어요." + NORUN, part=("p3", "표 열어 보기"))
 
 o = d.page("rows", "3. 표 열어 보기", "넣은 줄도 SELECT로 그대로 읽혀요")
 SQL7 = "SELECT source, no, left(content, 16) AS content, langchain_metadata FROM lc_chunks ORDER BY source, no LIMIT 4"
-c = Code(96, 200, 1728, SQL7, title="psql", lang="txt", fs=21, sid="rows")
+c = Code(96, 200, 1728, SQL7, title="psql", lang="txt", fs=24, sid="rows")
 o.append(c.html())
-t = Term(96, 200 + c.h + 30, 1728, out_rows(O("160-07")), fs=28, title="터미널", sid="rows")
+t = Term(96, 200 + c.h + 30, 1728, out_rows(O("160-07")), lh=1.6, fs=32, title="터미널", sid="rows")
 o.append(t.html())
 o.append(t.rows_band(1, 2, 5, NODE, 0.18))
 for i in range(2, 6):
@@ -215,8 +215,8 @@ d.save("search", o, "search.py는 RAG 4강의 세 질문을 그대로 물어요.
 o = d.page("same_dist", "4. 찾기", "거리 숫자가 RAG 4강과 소수점까지 같아요")
 b148 = block(S148, "질문: 와이파이")
 b160 = block(S3, "질문: 와이파이")
-t1 = Term(96, 200, 1728, out_rows(b148), fs=24, title="RAG 4강 · ORDER BY embedding <=> %s LIMIT 3", sid="same_dist")
-t2 = Term(96, 200 + t1.h + 40, 1728, out_rows(b160), fs=24, title="3강 · similarity_search_with_score", sid="same_dist")
+t1 = Term(96, 200, 1728, out_rows(b148), fs=30, lh=1.6, title="RAG 4강 · ORDER BY embedding <=> %s LIMIT 3", sid="same_dist")
+t2 = Term(96, 200 + t1.h + 40, 1728, out_rows(b160), fs=30, lh=1.6, title="3강 · similarity_search_with_score", sid="same_dist")
 o += [t1.html(), t2.html()]
 for k, dist in enumerate(("0.510", "0.798", "0.833")):
     o.append(t1.mark(1 + k, 1 + k, dist, DB))
@@ -226,11 +226,11 @@ d.save("same_dist", o, "위는 RAG 4강에서 SQL로 찾은 결과, 아래는 �
 
 o = d.page("aegi", "4. 찾기", "애기 질문은 부품을 바꿔도 1등부터 엉뚱해요")
 bk = block(S3, "질문: 애기")
-t = Term(96, 210, 1728, out_rows(bk), fs=28, title="터미널", sid="aegi")
+t = Term(96, 210, 1728, out_rows(bk), lh=1.9, fs=36, title="터미널", sid="aegi")
 o.append(t.html())
 o.append(t.mark(1, 0, "애기 데리고 가도 되나요?", Q))
-o.append(t.ring(2, 1, "반려동물은", ERR))
-o.append(t.tag(3, 1, "유모차 문장은 이 조각 뒷부분에 있어요", GRAY, size=24))
+o.append(t.box(2, 1, "반려동물은", ERR))
+o.append(t.tag(3, 1, "유모차 문장은 이 조각 뒷부분에 있어요", GRAY, size=24, w=270))
 o.append(caption(210 + t.h + 50, "찾기의 약점은 부품이 고쳐 주지 않아요. RAG 6강의 거르기, 낱말 검색 섞기가 여전히 필요해요.", 4))
 d.save("aegi", o, "세 번째 질문은 RAG 4강에서도 틀렸던 질문이에요. 아기와 함께 가도 되는지 물었는데 1등이 반려동물 조각이에요. 거리도 0.673으로 다른 조각과 거의 차이가 없어요. 이 조각 뒷부분에 유모차는 1층 어디든 들어올 수 있다는 문장이 있어서 완전히 엉뚱하지는 않지만, 애기라는 말과 반려동물이 가까워 보인 거예요. 부품은 찾는 방법을 바꾸지 않으니 이 약점도 그대로예요. RAG 6강에서 배운 거르기와 낱말 검색 섞기, 7강의 평가가 여전히 필요해요." + EMB)
 
@@ -249,27 +249,27 @@ o.append(caption(196 + c1.h + 30 + c2.h + 30 + t.h + 36, "꼬리표가 따로 �
 d.save("filter", o, "RAG 6강에서는 알레르기 질문을 알레르기 안내 파일에서만 찾으려고 WHERE source를 붙였어요. 부품에서는 filter에 꼬리표 이름과 값을 dict로 넘겨요. store.py에서 source를 따로 칸으로 만들었기 때문에, 부품이 이 dict를 WHERE 조건으로 바꿔 보내요. 케이크 괜찮을까요를 알레르기 파일 안에서만 찾았더니 치즈 케이크 조각과 레몬 에이드 조각이 나왔어요. RAG 6강과 같은 두 조각이에요. 거르는 기준은 여전히 우리가 정해요." + EMB)
 
 o = d.page("filter_miss", "4. 찾기", "칸이 아닌 꼬리표로 거르면 오류 없이 빈 목록이 와요")
-t = Term(96, 220, 1728, out_rows(O("160-09"), "py"), fs=24, title="파이썬", sid="filter_miss")
+t = Term(96, 220, 1728, [("py", l[4:]) if l.startswith(">>> ") else ("out", l) for l in O("160-09").rstrip("\n").split("\n")], fs=32, lh=1.7, title="파이썬", sid="filter_miss")
 o.append(t.html())
-o.append(t.ring(1, 0, '"title"', ERR))
+o.append(t.box(1, 0, '"title"', ERR))
 o.append(t.mark(2, 1, "[]", ERR))
 o.append(t.tag(2, 1, "오류 메시지가 없어요", ERR))
-c = Code(96, 220 + t.h + 50, 1728, src(ME + "store.py", 18, 18) + "\n" + src(ME + "store.py", 24, 24), title="store.py · 꼬리표 칸을 적는 두 곳", lang="py", fs=24, sid="filter_miss")
+c = Code(96, 220 + t.h + 60, 1728, src(ME + "store.py", 18, 18) + "\n" + src(ME + "store.py", 24, 24), title="store.py · 꼬리표 칸을 적는 두 곳", lang="py", fs=26, lh=1.8, sid="filter_miss")
 o.append(f'<div{rise(3)}>' + c.html() + '</div>')
 o.append(c.mark(3, 0, '"source"', NODE))
 o.append(c.mark(3, 0, '"no"', NODE))
 o.append(c.mark(3, 1, '"source", "no"', NODE))
-o.append(caption(220 + t.h + 50 + c.h + 40, "결과가 비면 먼저 이 두 곳에 그 꼬리표 이름이 있는지 봐요.", 4))
+o.append(caption(220 + t.h + 60 + c.h + 60, "결과가 비면 먼저 이 두 곳에 그 꼬리표 이름이 있는지 봐요.", 4))
 d.save("filter_miss", o, "title로 걸러 봤어요. 표에 title 칸이 없고, Document를 만들 때 title을 넣지도 않았어요. 그런데 오류 없이 빈 리스트만 돌아와요. 찾은 게 없는 건지, 거르는 이름이 틀린 건지 화면만으로는 구별이 안 돼요. 이런 조용한 실패가 부품을 쓸 때 가장 찾기 어려워요. 결과가 비면 먼저 store.py에서 꼬리표 칸을 적는 두 곳, 표를 만들 때와 저장소를 열 때를 봐요." + EMB)
 
 # =====================================================================================================================
 # part 5: 답하기
 # =====================================================================================================================
 o = d.page("retriever", "5. 답하기", "리트리버는 질문을 넣으면 조각 k개를 돌려주는 부품이에요")
-c = Code(96, 210, 1728, src(ME + "rag_chain.py", 15, 15), title="rag_chain.py", lang="py", fs=28, sid="retriever")
+c = Code(96, 210, 1728, src(ME + "rag_chain.py", 15, 15), title="rag_chain.py", lang="py", fs=34, sid="retriever")
 o.append(c.html())
 o.append(c.mark(1, 0, 'as_retriever(search_kwargs={"k": 3})', DB))
-t = Term(96, 210 + c.h + 40, 1728, out_rows(O("160-08"), "py"), fs=26, title="파이썬", sid="retriever")
+t = Term(96, 210 + c.h + 40, 1728, [("py", l[4:]) if l.startswith(">>> ") else ("out", l) for l in O("160-08").rstrip("\n").split("\n")], fs=32, lh=1.6, title="파이썬", sid="retriever")
 o.append(t.html())
 o.append(t.mark(2, 1, "'VectorStoreRetriever'", DB))
 o.append(t.mark(3, 2, '"주차할 곳 있어요?"', Q))
@@ -279,19 +279,19 @@ o.append(caption(210 + t.h + c.h + 80, "리트리버는 언제나 k개를 줘요
 d.save("retriever", o, "as_retriever는 저장소를 리트리버로 바꿔요. search_kwargs의 k가 몇 개를 가져올지예요. 리트리버는 invoke에 질문 글자를 넣으면 Document 리스트를 돌려준다는 모양만 약속해요. 그래서 저장소가 무엇이든 체인 쪽 코드는 그대로예요. 매뉴얼에 없는 주차 질문을 넣어도 반려동물, 도장, 콘센트 조각 세 개를 꼬박꼬박 줘요. 리트리버는 가까운 순서로 줄을 세울 뿐 맞는지 판단하지 않아요. 없다는 답은 다음 장의 프롬프트 규칙이 만들어요." + EMB, part=("p5", "답하기"))
 
 o = d.page("doc_text", "5. 답하기", "자료 칸을 만드는 줄은 여전히 우리 코드예요")
-c = Code(96, 210, 1728, src(ME + "rag_chain.py", 30, 38), title="rag_chain.py", lang="py", fs=22, sid="doc_text")
+c = Code(96, 210, 1728, src(ME + "rag_chain.py", 30, 38), title="rag_chain.py", lang="py", fs=26, lh=1.75, sid="doc_text")
 o.append(c.html())
 o.append(c.mark(1, 0, "prompt | model.with_structured_output(Answer)", MSG))
 o.append(c.tag(1, 0, "2강의 틀과 구조화 출력", MSG))
 o.append(c.mark(2, 4, "retriever.invoke(question)", DB))
 o.append(c.band(3, 5, 7, MSG, 0.24))
-o.append(c.tag(3, 6, "RAG 5강의 <doc id>", MSG))
+o.append(c.tag(3, 5, "RAG 5강의 <doc id>", MSG))
 o.append(c.mark(4, 8, '"not_found": NOT_FOUND', A))
 o.append(caption(210 + c.h + 50, "부품은 찾기와 묻기를 줄여 줘요. 무엇을 어떤 모양으로 넣을지는 우리가 정해요.", 5))
 d.save("doc_text", o, "answer 함수가 RAG 5강의 answer를 부품으로 다시 짠 것이에요. 체인은 2강처럼 프롬프트 틀과 with_structured_output을 이었어요. 리트리버로 조각 세 개를 받고, 그 조각들을 RAG 5강과 같은 doc id 태그로 감싼 글자로 만들어요. 이 세 줄은 부품이 해 주지 않아요. 어떤 꼬리표로 id를 만들지, 조각을 어떻게 감쌀지가 답의 출처 품질을 정하니까 직접 짜요. 없다는 문장은 not_found 빈칸으로 넣었어요.")
 
 o = d.page("filled_prompt", "5. 답하기", "모델이 받는 글을 찍어 보면 RAG 5강 프롬프트와 거의 같아요")
-t = Term(96, 196, 1728, out_rows(O("160-10")), fs=19, title="와이파이 질문의 human 메시지", sid="filled_prompt")
+t = Term(96, 196, 1728, out_rows(O("160-10")), fs=22, title="와이파이 질문의 human 메시지", sid="filled_prompt")
 o.append(t.html())
 o.append(t.mark(1, t.find("매뉴얼에 없는"), '"매뉴얼에 없는 내용이에요. 직원에게 여쭤봐 주세요."', A))
 o.append(t.rows_band(2, t.find('<doc id="seats.md#1">'), t.find("</doc>", 2), MSG, 0.20))
@@ -303,23 +303,23 @@ o.append(caption(196 + t.h + 30, "모델은 이 글만 봐요. 답이 이상하�
 d.save("filled_prompt", o, "체인에 들어가기 직전, 채운 human 메시지를 찍었어요. 맨 위 지시 줄은 RAG 5강과 거의 같고, 역할 줄은 system 메시지로 따로 가요. 없다는 문장 자리에 정해 둔 문장이 채워졌어요. 그 아래 자료 칸에 리트리버가 준 조각 세 개가 doc id 태그로 감싸여 있어요. 맨 아래가 손님 질문이에요. 1강에서 부품이 모델에게 간 글을 가린다고 했죠. 2강에서 배운 대로 틀을 채운 결과를 찍으면 이렇게 다시 볼 수 있어요." + EMB)
 
 o = d.page("rag_run", "5. 답하기", "출처 네 개가 RAG 5강과 같아요")
-t = Term(96, 196, 1728, [("cmd", "uv run rag_chain.py")] + out_rows(O("160-04")), fs=21, title="터미널", sid="rag_run")
+t = Term(96, 196, 1728, [("cmd", "uv run rag_chain.py")] + out_rows(O("160-04")), fs=24, title="터미널", sid="rag_run")
 o.append(t.html())
 for k, src_ in enumerate(("seats.md#1", "points.md#3", "refund.md#3")):
     o.append(t.mark(1, t.find("출처: " + src_), src_, DB))
 o.append(t.mark(2, t.find("출처: (없음)"), "(없음)", DB))
 o.append(t.mark(2, t.find("답: 매뉴얼에"), "매뉴얼에 없는 내용이에요. 직원에게 여쭤봐 주세요.", A))
-o.append(t.ring(3, t.find("가능합니다"), "가능합니다.", ERR))
-o.append(caption(196 + t.h + 30, "주차 질문에는 정해 둔 문장으로 답했어요. 동그라미 친 끝 문장은 다음 장에서 봐요.", 3))
+o.append(t.box(3, t.find("가능합니다"), "가능합니다.", ERR))
+o.append(caption(196 + t.h + 30, "주차 질문에는 정해 둔 문장으로 답했어요. 테두리 친 끝 문장은 다음 장에서 봐요.", 3))
 d.save("rag_run", o, "네 질문을 실행했어요. 출처가 seats.md 1번, points.md 3번, refund.md 3번, 없음으로 RAG 5강과 모두 같아요. 매뉴얼에 없는 주차 질문에는 정해 둔 문장 그대로 답하고 출처를 비웠어요. 리트리버가 엉뚱한 조각 세 개를 줬지만, 자료에 답이 없으면 그 문장을 쓰라는 규칙이 지켜졌어요. 그런데 세 번째 답의 끝 문장이 가능합니다로 끝나요. 해요체로 답하라고 했는데 벗어났어요." + RUNN)
 
 o = d.page("tone", "5. 답하기", "같은 질문에 RAG 5강은 해요체, 오늘은 합니다로 끝났어요")
 q3 = "질문: 케이크를 어제 샀는데 오늘 바꿀 수 있어요?"
-t1 = Term(96, 210, 1728, out_rows(block(read_out(OUT149, "149-01"), q3)), fs=24, title="RAG 5강 · ollama.chat", sid="tone")
-t2 = Term(96, 210 + t1.h + 40, 1728, out_rows(block(O("160-04"), q3)), fs=24, title="3강 · prompt | model.with_structured_output", sid="tone")
+t1 = Term(96, 210, 1728, out_rows(block(read_out(OUT149, "149-01"), q3)), fs=32, lh=1.7, title="RAG 5강 · ollama.chat", sid="tone")
+t2 = Term(96, 210 + t1.h + 40, 1728, out_rows(block(O("160-04"), q3)), fs=32, lh=1.7, title="3강 · prompt | model.with_structured_output", sid="tone")
 o += [t1.html(), t2.html()]
 o.append(t1.mark(1, 1, "교환 가능해요.", A))
-o.append(t2.ring(2, 1, "가능합니다.", ERR))
+o.append(t2.box(2, 1, "가능합니다.", ERR))
 o.append(caption(210 + t1.h + 40 + t2.h + 40, "부품을 바꾸면 모델이 받는 글자가 조금 달라지고, 같은 모델이라도 답이 흔들려요. 바꾼 뒤에는 RAG 7강처럼 평가 질문을 다시 돌려요.", 3))
 d.save("tone", o, "같은 질문의 답을 위아래로 놓았어요. RAG 5강은 끝까지 해요체였는데 오늘은 마지막 문장이 가능합니다예요. 역할 줄이 system 메시지로 옮겨 가고 지시 줄도 조금 달라져서, 모델이 받는 글자가 RAG 5강과 달라졌어요. temperature 0이어도 받는 글자가 다르면 답이 달라져요. 그래서 부품으로 옮기는 것도 프롬프트를 바꾸는 일로 보고, RAG 7강의 평가 질문을 다시 돌려 확인해요. 출처와 없음 판단은 같았으니 큰 문제는 아니지만, 말투 규칙이 있는 서비스라면 걸러야 해요." + RUNN)
 
@@ -336,25 +336,26 @@ o.append(caption(210 + table_h(rows_, 92) + 40, "조각 나누기, 자료 칸 �
 d.save("compare", o, "오늘 본 것을 RAG 과목 코드와 한 표에 놓았어요. 표 만들기, 임베딩과 넣기, 찾기, 거르기, 찾기 함수, 구조화 출력이 하나씩 부품 이름으로 바뀌었어요. 줄 수는 줄었지만 하는 일은 줄마다 같아요. 오른쪽에 없는 것도 있어요. 조각을 어떻게 나눌지, 자료 칸을 어떤 모양으로 만들지, RAG 5강의 check처럼 답의 출처를 검사하는 일은 여전히 우리 몫이에요.", part=("p6", "비교와 오류"))
 
 o = d.page("e_table", "6. 비교와 오류", "표가 없으면 칸이 없다는 ValueError가 나요")
-c = Code(96, 210, 1728, "store = open_store()   # load.py를 아직 안 돌렸어요", title="search.py를 먼저 실행", lang="py", fs=26, sid="e_table")
+c = Code(96, 210, 1728, "store = open_store()   # load.py를 아직 안 돌렸어요", title="search.py를 먼저 실행", lang="py", fs=30, lh=1.7, sid="e_table")
 o.append(c.html())
-t = Term(96, 210 + c.h + 40, 1728, out_rows(O("160-05")), fs=30, title="터미널", sid="e_table")
+t = Term(96, 210 + c.h + 50, 1728, out_rows(O("160-05")), fs=36, title="터미널", sid="e_table")
 o.append(t.html())
 o.append(t.box(1, 0, "Id column, langchain_id, does not exist.", ERR))
 o.append(t.tag(2, 0, "칸이 아니라 표가 없어요", ERR))
-fx = Code(96, 210 + c.h + 40 + t.h + 40, 1728, "uv run load.py   # make_table()이 표를 만들어요\nuv run search.py", title="고치기", lang="sh", fs=26, sid="e_table")
+fx = Code(96, 210 + c.h + 50 + t.h + 50, 1728, "uv run load.py   # make_table()이 표를 만들어요\nuv run search.py", title="고치기", lang="sh", fs=30, lh=1.7, sid="e_table")
 o.append(f'<div{rise(3)}>' + fx.html() + '</div>')
 d.save("e_table", o, "load.py를 돌리기 전에 search.py부터 실행하면 이 오류가 나요. 메시지는 langchain_id 칸이 없다고 하는데, 실제로는 표 자체가 없어요. 저장소를 열 때 표의 칸부터 확인하다가 첫 칸에서 멈춘 거예요. 메시지 글자만 보면 칸을 고치러 가기 쉬워서 헷갈려요. load.py로 표부터 만들고 다시 실행해요. 화면은 아직 만들지 않은 다른 표 이름으로 열어서 받은 실제 메시지예요." + NORUN)
 
 o = d.page("e_conn", "6. 비교와 오류", "vdb가 꺼져 있으면 connection failed가 나요")
-t = Term(96, 210, 1728, out_rows(O("160-06")), fs=fit_fs(out_rows(O("160-06")), 1728, 22), title="터미널", sid="e_conn")
+rows = [(k, part) for k, line in out_rows(O("160-06")) for part in wrap_mono(line, 27, 1728 - 52)]
+t = Term(96, 210, 1728, rows, fs=27, lh=1.7, title="터미널", sid="e_conn")
 o.append(t.html())
-o.append(t.box(1, 0, "Connection refused", ERR))
+o.append(t.box(1, t.find("Connection refused"), "Connection refused", ERR))
 o.append(t.mark(2, 0, "sqlalchemy.exc.OperationalError", GRAY))
 o.append(t.mark(2, 0, "(psycopg.OperationalError)", DB))
-fx = Code(96, 210 + t.h + 50, 1728, "docker start vdb\ndocker ps   # vdb가 Up인지 봐요", title="고치기", lang="sh", fs=28, sid="e_conn")
+fx = Code(96, 210 + t.h + 50, 1728, "docker start vdb\ndocker ps   # vdb가 Up인지 봐요", title="고치기", lang="sh", fs=34, lh=1.6, sid="e_conn")
 o.append(f'<div{rise(3)}>' + fx.html() + '</div>')
-o.append(caption(210 + t.h + 50 + fx.h + 40, "앞의 sqlalchemy는 부품이 안에서 쓰는 연결 도구예요. 괄호 안 psycopg 오류가 RAG 4강에서 본 그 오류예요.", 4))
+o.append(caption(210 + t.h + 50 + fx.h + 50, "앞의 sqlalchemy는 부품이 안에서 쓰는 연결 도구예요. 괄호 안 psycopg 오류가 RAG 4강에서 본 그 오류예요.", 4))
 d.save("e_conn", o, "vdb 컨테이너가 꺼져 있으면 연결에서 멈춰요. 메시지 앞에 sqlalchemy라는 낯선 이름이 붙는데, PGEngine이 안에서 쓰는 데이터베이스 연결 도구예요. 괄호 안의 psycopg.OperationalError와 Connection refused가 RAG 4강에서 컨테이너가 꺼졌을 때 본 것과 같은 원인이에요. 1강에서 본 것처럼 부품을 쓰면 오류 이름이 한 겹 더 감싸여요. docker start vdb로 켜고 docker ps로 확인해요. 화면은 아무것도 없는 5999번 포트로 연결해서 받은 실제 메시지예요." + NORUN)
 
 # =====================================================================================================================
@@ -397,7 +398,7 @@ d.trouble([["ValueError: Id column, langchain_id, does not exist.", "표가 아�
            ["filter를 줬는데 [] 이 와요", "metadata_columns에 없는 꼬리표예요", "표 만들 때와 저장소 열 때 두 곳에 칸 이름"],
            ["거리가 RAG 4강과 달라요", "임베딩 모델이나 조각 나누기가 달라요", "qwen3-embedding:0.6b, RAG 3강 chunks.py"],
            ["load.py를 두 번 돌렸더니 두 배예요", "add_documents는 같은 글자도 새 줄로 넣어요", "표를 다시 만들거나 조각마다 정한 ids 넘기기"]],
-          "오늘 만난 오류를 한 표에 모았어요. 위 두 줄은 실제 메시지, 셋째 줄은 오류 없이 빈 목록이 오는 경우예요. 넷째 줄은 RAG 4강과 숫자가 다를 때 볼 곳이에요. 마지막 줄은 이 예제의 make_table이 표를 지우고 다시 만들어서 막아 둔 함정인데, 실제 서비스에서는 조각마다 정해진 id를 넘겨서 막아요.")
+          "오늘 만난 오류를 한 표에 모았어요. 위 두 줄은 실제 메시지, 셋째 줄은 오류 없이 빈 목록이 오는 경우예요. 넷째 줄은 RAG 4강과 숫자가 다를 때 볼 곳이에요. 마지막 줄은 이 예제의 make_table이 표를 지우고 다시 만들어서 막아 둔 함정인데, 실제 서비스에서는 조각마다 정해진 id를 넘겨서 막아요.", rowh=118)
 d.recap([("pgvector 표를 만들어요", "PGEngine", "engine.init_vectorstore_table(표, vector_size=1024)", DB),
          ("조각을 넣어요", "add_documents", "store.add_documents([Document(…)])", DB),
          ("거리와 함께 찾아요", "similarity_search", "store.similarity_search_with_score(q, k=3)", DB),

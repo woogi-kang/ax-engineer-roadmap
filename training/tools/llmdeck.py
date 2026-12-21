@@ -57,17 +57,26 @@ def _wide(ch):
     return 0x1100 <= o <= 0x11FF or 0x3000 <= o <= 0x9FFF or 0xAC00 <= o <= 0xD7A3 or 0xFF00 <= o <= 0xFFEF
 
 
+def _em(ch):
+    """Advance of a wide character in Noto Sans KR, measured in Chromium: Hangul syllables 0.92 em, CJK and full-width 1 em."""
+    return 0.92 if 0xAC00 <= ord(ch) <= 0xD7A3 else 1.0
+
+
+# Symbols JetBrains Mono (the Google Fonts subset) does not have: they fall back to Noto Sans KR at 1 em, not 0.6 em.
+MONO_WIDE = set("→←↑↓■▶│├└─≈≤≥≠√①②③④⑤⑥⑦⑧⑨✅✨☕")
+
+
 def tw(s, fs):
-    """Width of a JetBrains Mono string: ASCII 0.6 em, Hangul (falls back to Noto Sans KR) about 1 em."""
-    return sum(fs * (1.0 if _wide(ch) else 0.6) for ch in str(s))
+    """Width of a JetBrains Mono string: ASCII 0.6 em, Hangul (falls back to Noto Sans KR) 0.92 em."""
+    return sum(fs * (_em(ch) if _wide(ch) else 1.0 if ch in MONO_WIDE or ord(ch) >= 0x1F300 else 0.6) for ch in str(s))
 
 
 def sw(s, fs, bold=False):
-    """Width of a Noto Sans KR string: Hangul 1 em, Latin about 0.56 em (0.6 bold), space 0.26 em."""
+    """Width of a Noto Sans KR string: Hangul 0.92 em, Latin about 0.56 em (0.6 bold), space 0.26 em."""
     w = 0
     for ch in str(s):
         if _wide(ch):
-            w += fs
+            w += fs * _em(ch)
         elif ch == " ":
             w += fs * 0.26
         elif ch in "il.,:;'|!":
@@ -129,10 +138,12 @@ def caption(y, text, order=None, color=None, size=30, x=LEFT, w=FULLW):
              text, rise(order) if order else "")
 
 
-def tint(order, x, y, w, h, color, alpha=0.22, r=6):
+def tint(order, x, y, w, h, color, alpha=0.22, r=6, dark=False):
+    """A highlighter band. dark=True (on a terminal or editor) blends with screen, so the letters under it stay bright."""
+    blend = ";mix-blend-mode:screen" if dark else ""
     c = color.lstrip("#")
     rr, g, b = int(c[0:2], 16), int(c[2:4], 16), int(c[4:6], 16)
-    return f'<div{fade(order)} style="position:absolute;left:{x:.0f}px;top:{y:.0f}px;width:{w:.0f}px;height:{h:.0f}px;border-radius:{r}px;background:rgba({rr},{g},{b},{alpha})"></div>'
+    return f'<div{fade(order)} style="position:absolute;left:{x:.0f}px;top:{y:.0f}px;width:{w:.0f}px;height:{h:.0f}px;border-radius:{r}px;background:rgba({rr},{g},{b},{alpha}){blend}"></div>'
 
 
 def outline(order, x, y, w, h, color, width=4, r=10, attrs="", dash=False):
@@ -252,6 +263,8 @@ class Term:
     def __init__(self, x, y, w, rows, fs=24, title="터미널", attrs="", tid=None, lh=1.5, wrap=True, max_h=None, sid=""):
         self.x, self.top, self.w, self.fs, self.lh = x, y, w, fs, lh
         self.title, self.attrs, self.tid = title, attrs, tid
+        if title.startswith("psql"):   # SQL is typed inside psql: a shell "$" would be wrong
+            rows = [("cmd2" if k == "cmd" else k, t) for k, t in rows]
         room = w - 48 - 4
         if wrap:
             out = []
@@ -260,9 +273,18 @@ class Term:
                 parts = wrap_mono(pre + text, fs, room)
                 parts[0] = parts[0][len(pre):]
                 out.append((kind, parts[0]))
-                out += [(kind if kind != "cmd" else "cmd2", t) for t in parts[1:]]
+                out += [({"cmd": "cmd2", "py": "py2"}.get(kind, kind), t) for t in parts[1:]]  # a wrapped line has no second prompt
             rows = out
         self.rows = rows
+        # psql pads a Hangul letter as two cells (1.2em) but the glyph is 0.92em: widen it inside a table so the bars line up
+        self.grid = set()
+        for i, (_, t) in enumerate(rows):
+            if re.match(r"-+(\+-+)+$", t):
+                self.grid.add(i - 1)
+                j = i + 1
+                while j < len(rows) and "|" in rows[j][1]:
+                    self.grid.add(j)
+                    j += 1
         self.h = int(52 + 16 + len(rows) * fs * lh + 18)
         if max_h and self.h > max_h:
             warn(sid or title, f"terminal {self.h}px taller than {max_h}px")
@@ -279,8 +301,12 @@ class Term:
         k = self.rows[i][0]
         return self.x + 24 + (tw("$ ", self.fs) if k == "cmd" else tw(">>> ", self.fs) if k == "py" else 0)
 
+    def rtw(self, i, s):
+        """Width of s on row i."""
+        return tw(s, self.fs) + (0.28 * self.fs * len(re.findall("[가-힣]", s)) if i in self.grid else 0)
+
     def xs(self, i, prefix):
-        return self.x0(i) + tw(prefix, self.fs)
+        return self.x0(i) + self.rtw(i, prefix)
 
     def find(self, needle, nth=0):
         """Row index of the nth row that holds needle."""
@@ -297,31 +323,32 @@ class Term:
         k = -1
         for _ in range(nth + 1):
             k = l.index(w, k + 1)
-        return self.xs(i, l[:k]), self.ly(i), tw(w, self.fs), self.fs * self.lh
+        return self.xs(i, l[:k]), self.ly(i), self.rtw(i, w), self.fs * self.lh
 
     def end(self, i):
         """x just after the last character of row i."""
-        return self.x0(i) + tw(self.rows[i][1], self.fs)
+        return self.x0(i) + self.rtw(i, self.rows[i][1])
 
     def box(self, order, i, w, color=RED, pad=2, nth=0, width=3):
         x, y, ww, h = self.word(i, w, nth)
-        return box(order, x - pad, y + 2, ww + 2 * pad, h - 4, color, width, 8)
+        return box(order, x - pad, y + 2, ww + 2 * pad, h - 4, lt(color), width, 8)
 
     def under(self, order, i, w, color=OR, nth=0, width=5):
         x, y, ww, h = self.word(i, w, nth)
-        return underline(order, x, x + ww, y + h - 3, color, width)
+        return underline(order, x, x + ww, y + h - 3, lt(color), width)
 
     def mark(self, order, i, w, color, nth=0, alpha=0.38):
         x, y, ww, h = self.word(i, w, nth)
-        return tint(order, x - 4, y + 3, ww + 8, h - 6, color, alpha)
+        return tint(order, x - 4, y + 3, ww + 8, h - 6, color, alpha, dark=True)
 
     def ring(self, order, i, w, color=RED, nth=0):
         x, y, ww, h = self.word(i, w, nth)
-        return ring(order, x, y, ww, h, color)
+        # rows are packed close together: a pen-drawn oval would cross the letters around the word (highlight.py box())
+        return box(order, round(x - 3), round(y + 1), round(ww + 6), round(h - 2), lt(color), 4, 12)
 
     def rows_band(self, order, i0, i1, color, alpha=0.18):
         """A tint behind rows i0..i1 (whole width)."""
-        return tint(order, self.x + 12, self.ly(i0) + 2, self.w - 24, (i1 - i0 + 1) * self.fs * self.lh - 4, color, alpha)
+        return tint(order, self.x + 12, self.ly(i0) + 2, self.w - 24, (i1 - i0 + 1) * self.fs * self.lh - 4, color, alpha, dark=True)
 
     def lsp(self, order, i, n=1, bar_=None):
         return lspot(order, self.x, self.top + 52, self.w, self.h - 52, self.ly(i), n * self.fs * self.lh, TERM_BG, bar_ or RC)
@@ -337,14 +364,16 @@ class Term:
         idt = f' id="{self.tid}"' if self.tid else ""
         lh = self.fs * self.lh
         rows = []
-        for kind, text in self.rows:
+        for i, (kind, text) in enumerate(self.rows):
             pre = ""
             if kind == "cmd":
                 pre = p(f"font-family:{MONO};font-size:{self.fs}px;color:#8B949E;white-space:pre", "$&#160;")
             elif kind == "py":
                 pre = p(f"font-family:{MONO};font-size:{self.fs}px;color:#8B949E;white-space:pre", "&gt;&gt;&gt;&#160;")
-            col = TC.get("cmd" if kind == "cmd2" else kind, TC["out"])
+            col = TC.get({"cmd2": "cmd", "py2": "py"}.get(kind, kind), TC["out"])
             body = e(text).replace(" ", "&#160;") or "&#160;"
+            if i in self.grid:
+                body = re.sub("[가-힣]+", lambda m: f'<span style="letter-spacing:0.28em">{m[0]}</span>', body)
             rows.append(f'<div style="display:flex;flex-direction:row;height:{lh:.1f}px;align-items:center">' + pre
                         + p(f"font-family:{MONO};font-size:{self.fs}px;line-height:{lh:.1f}px;white-space:pre;color:{col}", body) + "</div>")
         return (f'<div{idt}{self.attrs} style="position:absolute;left:{self.x}px;top:{self.top}px;width:{self.w}px;height:{self.h}px;background:{TERM_BG};border-radius:16px;overflow:hidden">'
@@ -440,6 +469,29 @@ def py_line(line, prev=None):
     return "".join(out) or "&#160;"
 
 
+def py_lines(lines):
+    """Python lines to colored HTML, keeping a triple-quoted string open across lines."""
+    out, q = [], None
+    for line in lines:
+        head = ""
+        if q:
+            k = line.find(q)
+            if k < 0:
+                out.append(_sp("str", line) if line else "&#160;")
+                continue
+            head, line, q = _sp("str", line[:k + 3]), line[k + 3:], None
+        for m in PYRE.finditer(line):
+            o = re.match(r"[rRfFbB]{0,2}(\"\"\"|''')", line[m.start():])
+            if o and line.find(o[1], m.start() + len(o[0])) < 0:
+                q = o[1]
+                head += (py_line(line[:m.start()]) if m.start() else "") + _sp("str", line[m.start():])
+                break
+        else:
+            head += py_line(line) if line or not head else ""
+        out.append(head)
+    return out
+
+
 def sh_line(line):
     out = []
     for t in SHRE.findall(line):
@@ -448,6 +500,26 @@ def sh_line(line):
         elif t[:1] in "\"'":
             out.append(_sp("str", t))
         elif t.startswith("-"):
+            out.append(_sp("kw", t))
+        else:
+            out.append(_sp("text", t))
+    return "".join(out) or "&#160;"
+
+
+SQL_KW = {"CREATE", "EXTENSION", "IF", "NOT", "EXISTS", "TABLE", "INSERT", "INTO", "VALUES", "SELECT", "FROM", "WHERE", "ORDER",
+          "BY", "LIMIT", "AS", "DROP", "PRIMARY", "KEY", "NULL", "AND", "OR", "INDEX", "USING", "ON"}
+
+
+def sql_line(line):
+    out = []
+    for t in re.findall(r"--.*|'[^']*'|\s+|[A-Za-z_]\w*|\d+(?:\.\d+)?|.", line):
+        if t.startswith("--"):
+            out.append(_sp("com", t))
+        elif t[0] == "'" and len(t) > 1:
+            out.append(_sp("str", t))
+        elif t[0].isdigit():
+            out.append(_sp("num", t))
+        elif t.upper() in SQL_KW:
             out.append(_sp("kw", t))
         else:
             out.append(_sp("text", t))
@@ -474,7 +546,7 @@ def plain_line(line):
     return _sp("text", line) if line else "&#160;"
 
 
-LANG = {"py": ("PY", "#3E9FD6", py_line), "sh": ("SH", "#89D185", sh_line), "json": ("{ }", "#CBCB41", json_line),
+LANG = {"py": ("PY", "#3E9FD6", py_line), "sh": ("SH", "#89D185", sh_line), "sql": ("SQL", "#E38C00", sql_line), "json": ("{ }", "#CBCB41", json_line),
         "md": ("MD", "#519ABA", plain_line), "txt": ("TXT", "#8B949E", plain_line), "yml": ("YML", "#CB171E", plain_line),
         "toml": ("TOML", "#9C4221", plain_line)}
 
@@ -523,22 +595,23 @@ class Code:
 
     def box(self, order, i, w, color=RED, pad=2, nth=0, width=3):
         x, y, ww, h = self.word(i, w, nth)
-        return box(order, x - pad, y + 3, ww + 2 * pad, h - 6, color, width, 8)
+        return box(order, x - pad, y + 3, ww + 2 * pad, h - 6, lt(color), width, 8)
 
     def under(self, order, i, w, color=OR, nth=0, width=5):
         x, y, ww, h = self.word(i, w, nth)
-        return underline(order, x, x + ww, y + h - 4, color, width)
+        return underline(order, x, x + ww, y + h - 4, lt(color), width)
 
     def mark(self, order, i, w, color, nth=0, alpha=0.4):
         x, y, ww, h = self.word(i, w, nth)
-        return tint(order, x - 4, y + 4, ww + 8, h - 8, color, alpha)
+        return tint(order, x - 4, y + 4, ww + 8, h - 8, color, alpha, dark=True)
 
     def ring(self, order, i, w, color=RED, nth=0):
         x, y, ww, h = self.word(i, w, nth)
-        return ring(order, x, y, ww, h, color)
+        # rows are packed close together: a pen-drawn oval would cross the letters around the word (highlight.py box())
+        return box(order, round(x - 3), round(y + 1), round(ww + 6), round(h - 2), lt(color), 4, 12)
 
     def band(self, order, i0, i1, color, alpha=0.22):
-        return tint(order, self.x + 8, self.ly(i0) + 2, self.w - 16, (i1 - i0 + 1) * self.fs * self.lh - 4, color, alpha)
+        return tint(order, self.x + 8, self.ly(i0) + 2, self.w - 16, (i1 - i0 + 1) * self.fs * self.lh - 4, color, alpha, dark=True)
 
     def lsp(self, order, i, n=1, bar_=None):
         return lspot(order, self.x, self.top + ED_TABH, self.w, self.h - ED_TABH, self.ly(i), n * self.fs * self.lh, ED_BG, bar_ or RC)
@@ -554,13 +627,14 @@ class Code:
         lab, labc, fn = LANG.get(self.lang, LANG["txt"])
         lh = self.fs * self.lh
         rows = []
-        for i, l in enumerate(self.lines):
+        colored = py_lines(self.lines) if self.lang == "py" else [fn(l) for l in self.lines]
+        for i, l in enumerate(colored):
             bg = ""
             if i in self.hl:
                 c = self.hl[i].lstrip("#")
                 bg = f"background:rgba({int(c[0:2], 16)},{int(c[2:4], 16)},{int(c[4:6], 16)},0.28);"
             rows.append(f'<div style="height:{lh:.1f}px;display:flex;align-items:center;padding-left:36px;{bg}font-family:{MONO};font-size:{self.fs}px;'
-                        f'white-space:pre;color:{SY["punc"]}"><span style="white-space:pre">{fn(l)}</span></div>')
+                        f'white-space:pre;color:{SY["punc"]}"><span style="white-space:pre">{l}</span></div>')
         tab = (f'<div style="height:{ED_TABH}px;background:{ED_TAB};display:flex;flex-direction:row;align-items:flex-end">'
                f'<div style="height:{ED_TABH - 8}px;min-width:240px;box-sizing:border-box;padding:0 24px;background:{ED_BG};border-top:2px solid #0078D4;display:flex;align-items:center;gap:12px">'
                + p(f"font-family:{SANS};font-size:19px;font-weight:900;color:{labc}", e(lab)) + p(f"font-family:{SANS};font-size:22px;color:#FFFFFF;white-space:nowrap", e(self.title)) + '</div>'
@@ -708,7 +782,7 @@ class Deck:
 
     # common closing slides
     def trouble(self, rows, notes, cols=(("메시지·증상", 640), ("원인", 520), ("해결", 568)), fs=24, rowh=88):
-        o = self.page("trouble", "막힐 때", "오늘 만난 오류를 메시지로 찾아요")
+        o = self.page("trouble", "막힐 때", "오늘 만난 문제를 메시지나 증상으로 찾아요")
         o.append(table(LEFT, 200, FULLW, list(cols), rows, fs=fs, rowh=rowh, mono_cols=(0,), attrs=STAGGER(1, 60)))
         if 200 + table_h(rows, rowh) > 1000:
             warn("trouble", "table may run off the slide")
@@ -718,12 +792,15 @@ class Deck:
         """rows: (when, what, code, color). nxt: one sentence about the next chapter."""
         o = self.page("recap", eyebrow, "오늘 배운 것을 언제 쓰나요")
         rr = []
+        # the middle column grows with its longest name; the first column gives the room back
+        mid = max(320, math.ceil(max(tw(r_[1], 26) for r_ in rows)) + 32)
+        first = max(520 - (mid - 320), math.ceil(max(sw(r_[0], 28) for r_ in rows)) + 24)
         for when, what, code_, c in rows:
-            if sw(when, 28) > 500 or sw(what, 26, True) > 300 or tw(code_, 22) > 880:
+            if first + mid + tw(code_, 22) > 1728:
                 warn("recap", f"row '{when}' may not fit")
             rr.append(f'<div style="height:84px;display:flex;flex-direction:row;align-items:center;border-top:2px solid {LINE}">'
-                      + p(f"width:520px;flex:none;font-size:28px;color:{INK}", e(when))
-                      + p(f"width:320px;flex:none;font-family:{MONO};font-size:26px;font-weight:700;color:{c};white-space:nowrap", e(what))
+                      + p(f"width:{first}px;flex:none;font-size:28px;color:{INK}", e(when))
+                      + p(f"width:{mid}px;flex:none;font-family:{MONO};font-size:26px;font-weight:700;color:{c};white-space:nowrap", e(what))
                       + p(f"flex:1;font-family:{MONO};font-size:22px;color:{SUB};white-space:pre", e(code_)) + '</div>')
         o.append(f'<div{STAGGER(1, 70)} style="position:absolute;left:96px;top:200px;width:1728px;display:flex;flex-direction:column">' + "".join(rr) + '</div>')
         ny = 200 + len(rows) * 84 + 60

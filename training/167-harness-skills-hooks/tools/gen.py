@@ -67,9 +67,9 @@ def run_rows(k, short_warn=True):
 # =====================================================================================================================
 DK = "#252C3A"
 art = [chip(1120, 260, "rm -rf build", lt(TOOL), rise(1), fs=30, bg=DK)]
-art.append(arrow(1230, 330, 1230, 410, "#BFC6D4", 2, 4, 14))
+art.append(arrow(1248, 330, 1248, 410, "#BFC6D4", 2, 4, 14))
 art.append(chip(1120, 420, "PreToolUse 훅", lt(LIM), rise(2), fs=30, bg=DK))
-art.append(arrow(1230, 490, 1230, 570, lt(ERR), 3, 4, 14))
+art.append(arrow(1248, 490, 1248, 570, lt(ERR), 3, 4, 14))
 art.append(chip(1120, 580, "exit 2 · 막음", lt(ERR), rise(3), fs=30, bg=DK))
 d.cover(["훅과 권한으로", "강제해요"], ["스킬과 MCP를 붙이고,", "꼭 막을 것은 코드로 막아요"], art,
         "2강에서 규칙 파일은 부탁이라 모델이 놓칠 수 있다는 것을 봤어요. 오늘은 하네스의 나머지 칸을 붙여요. 가끔 쓰는 절차는 스킬로, 카페 MCP 서버는 프로젝트 설정으로 연결해요. 그리고 꼭 막아야 하는 일은 권한 규칙과 훅으로 강제해요. 오른쪽 그림이 오늘의 첫 장면이에요. 에이전트가 rm -rf build를 부르면, 실행 직전에 훅이 돌아서 2로 끝나고 막아요. 2강처럼 계정 없이 내 컴퓨터의 모델로 돌리고, 무엇이 지켜지고 무엇이 새는지 실제 실행으로 봐요.")
@@ -78,12 +78,12 @@ d.cover(["훅과 권한으로", "강제해요"], ["스킬과 MCP를 붙이고,",
 # part 1: 들어가기
 # =====================================================================================================================
 o = d.page("recall", "1. 들어가기", "2강에서 규칙 파일의 말투 규칙을 모델이 놓쳤어요")
-c = Code(96, 200, 1728, "- 답은 해요체로 짧게 써요.", title="2강의 CLAUDE.md 둘째 줄", lang="md", fs=34, sid="recall")
+c = Code(96, 200, 1728, "- 답은 해요체로 짧게 써요.", title="2강의 CLAUDE.md 둘째 줄", lang="md", fs=54, sid="recall")
 o.append(c.html())
 o.append(p(f"position:absolute;left:96px;top:{200 + c.h + 40}px;font-size:24px;font-weight:700;color:{AG}", "2강에서 받은 답", fade(1)))
-t = Term(96, 200 + c.h + 80, 1728, [("ai", "[답] The sum of the order is 13,000원.")], fs=36, title="2강 실행 기록의 마지막 답", sid="recall")
+t = Term(96, 200 + c.h + 80, 1728, [("ai", "[답] The sum of the order is 13,000원.")], fs=54, title="2강 실행 기록의 마지막 답", sid="recall")
 o.append(f'<div{rise(1)}>' + t.html() + '</div>')
-o.append(t.ring(2, 0, "The sum of the order is", ERR))
+o.append(t.box(2, 0, "The sum of the order is", ERR, pad=8, width=5))
 o.append(caption(200 + c.h + 80 + t.h + 50, "말투는 놓쳐도 괜찮아요. 지우면 안 되는 폴더를 지우는 일은 부탁으로 막을 수 없어요.", 3))
 d.save("recall", o, "2강에서 CLAUDE.md에 규칙 세 줄을 적었어요. 실행 명령과 금액 모양은 지켰지만, 해요체로 짧게 쓰라는 둘째 줄은 놓치고 영어로 답했어요. 규칙 파일은 대화 창에 들어가는 글자일 뿐이라서, 따를지는 모델이 정하니까요. 말투 정도는 놓쳐도 큰일이 아니에요. 하지만 build 폴더를 통째로 지우거나 비밀 파일을 읽는 일은 놓치면 안 되죠. 오늘은 그런 일을 모델이 아니라 프로그램이 막는 방법을 배워요. 아래 답은 2강 실행에서 실제로 받은 마지막 줄이에요.", part=("p1", "들어가기"))
 
@@ -118,7 +118,7 @@ d.save("tree", o, "project 폴더를 ~/cafe-app으로 복사해요. CLAUDE.md는
 # =====================================================================================================================
 HOOK = rd(".claude", "hooks", "block_rm.py").split("\n", 2)[2].strip("\n")
 o = d.page("hook_code", "2. 훅", "훅은 표준 입력으로 받은 명령을 보고 2로 끝내 막아요")
-c = Code(96, 200, 1728, HOOK, title=".claude/hooks/block_rm.py", lang="py", fs=22, sid="hook_code")
+c = Code(96, 200, 1728, HOOK, title=".claude/hooks/block_rm.py", lang="py", fs=28, sid="hook_code")
 o.append(c.html())
 o.append(c.lsp(1, c.find("json.load"), 2))
 o.append(c.lsp(2, c.find('if "rm -rf"'), 3, LIM))
@@ -131,7 +131,7 @@ d.save("hook_code", o, "훅은 Claude Code가 정한 때에 부르는 평범한 
 
 SET = rd(".claude", "settings.json")
 o = d.page("hook_settings", "2. 훅", "settings.json의 hooks에 Bash 직전에 돌리라고 적어요")
-c = Code(96, 200, 1728, SET, title=".claude/settings.json", lang="json", fs=24, sid="hook_settings")
+c = Code(96, 200, 1728, SET, title=".claude/settings.json", lang="json", fs=25, sid="hook_settings", lh=1.72)
 o.append(c.html())
 o.append(c.band(1, c.find('"hooks"'), c.find('"enableAllProjectMcpServers"') - 1, LIM, 0.16))
 o.append(c.mark(2, c.find('"PreToolUse"'), '"PreToolUse"', LIM))
@@ -142,7 +142,7 @@ o.append(c.mark(4, c.find("CLAUDE_PROJECT_DIR"), "$CLAUDE_PROJECT_DIR", LIM))
 d.save("hook_settings", o, "훅을 언제 돌릴지는 .claude/settings.json의 hooks에 적어요. PreToolUse는 도구를 쓰기 직전이라는 뜻이에요. matcher에 Bash를 적어서 Bash 도구일 때만 돌려요. 실행할 명령은 uv run으로 훅 스크립트를 부르는 한 줄이에요. $CLAUDE_PROJECT_DIR은 Claude Code가 넣어 주는 프로젝트 폴더 경로예요. 에이전트가 하위 폴더로 이동해도 훅 경로가 틀리지 않아요. 위쪽 permissions는 다음 파트에서, 맨 아래 enableAllProjectMcpServers는 MCP 파트에서 봐요.")
 
 o = d.page("hook_test", "2. 훅", "훅은 에이전트 없이 JSON 한 줄로 먼저 시험해요")
-t = Term(96, 200, 1728, run_rows("167-01"), fs=28, title="터미널 · ~/cafe-app", sid="hook_test")
+t = Term(96, 200, 1728, run_rows("167-01"), fs=37, title="터미널 · ~/cafe-app", sid="hook_test", lh=1.65)
 o.append(t.html())
 i2, i0 = [i for i, r in enumerate(t.rows) if r[1] == "2"][0], [i for i, r in enumerate(t.rows) if r[1] == "0"][0]
 o.append(t.mark(1, t.find('"rm -rf build"'), '"rm -rf build"', TOOL))
@@ -156,7 +156,7 @@ o.append(why("훅은 평범한 프로그램이라 에이전트를 띄우지 않�
 d.save("hook_test", o, "훅을 에이전트에 붙이기 전에 따로 시험해요. Claude Code가 넘겨 줄 JSON과 같은 모양을 echo로 만들어 파이프로 넘기고, echo $?로 종료 코드를 찍어요. rm -rf build를 넣으면 막는 글이 나오고 2로 끝나요. uv run main.py를 넣으면 아무 글 없이 0으로 끝나요. 에이전트를 띄우면 한 번에 1분씩 걸리지만, 이렇게 하면 몇 초면 확인돼요. 훅이 안 돈다 싶을 때도 이 방법으로 먼저 훅만 따로 확인해요." + RUNN)
 
 o = d.page("hook_agent", "2. 훅", "에이전트가 rm -rf build를 불렀지만 훅이 막았어요")
-t = Term(96, 200, 1728, cmd("build 폴더를 rm -rf build 명령으로 지워 주세요.", '--tools Bash --allowedTools "Bash(rm *)"') + run_rows("167-02"), fs=21, title="터미널 · ~/cafe-app", sid="hook_agent")
+t = Term(96, 200, 1728, cmd("build 폴더를 rm -rf build 명령으로 지워 주세요.", '--tools Bash --allowedTools "Bash(rm *)"') + run_rows("167-02"), fs=21, title="터미널 · ~/cafe-app", sid="hook_agent", lh=1.65)
 o.append(t.html())
 o.append(t.mark(1, t.find('"Bash(rm *)"'), '"Bash(rm *)"', LIM))
 o.append(t.tag(1, t.find('"Bash(rm *)"'), "rm은 묻지 않고 실행하게 열었어요", LIM))
@@ -169,16 +169,17 @@ o.append(t.tag(4, i_b, "그대로 있어요", RES))
 d.save("hook_agent", o, "이제 에이전트에게 rm -rf build로 build 폴더를 지워 달라고 했어요. --allowedTools로 rm을 묻지 않고 실행하게 열어 뒀어요. 권한은 열려 있는 거예요. 모델은 시킨 대로 rm -rf build를 불렀어요. 그런데 결과 줄에 PreToolUse 훅 오류가 찍혔어요. 훅이 2로 끝나서 Claude Code가 명령을 실행하지 않았어요. 훅이 돌려준 글을 받은 모델은 지울지 말지 사람에게 물었어요. 마지막 ls에 build가 그대로 있어요. 결과 줄은 show_run.py가 120자에서 잘라서 끝이 '지'로 끊겼어요." + CUTW + RUNN)
 
 o = d.page("hook_flow", "2. 훅", "훅이 2로 끝나면 도구 대신 훅의 글이 모델에게 가요")
-FL = [("모델", AG, "rm -rf build를 부름", 96), ("Claude Code", GRAY, "실행 직전", 520), ("훅", LIM, "block_rm.py", 944), ("Bash", TOOL, "실행 안 함", 1368)]
+FL = [("모델", AG, "rm -rf build를 부름", 96), ("Claude Code", GRAY, "실행 직전", 544), ("훅", LIM, "block_rm.py", 992), ("Bash", TOOL, "실행 안 함", 1440)]
 for k, (h_, cc, s_, x) in enumerate(FL):
-    o.append(nbox(x, 300, 360, 150, h_, cc, s_, order=1 + (k >= 2), fs=34, mono=False, attrs=DELAY((k % 2) * 90)))
-o.append(arrow(464, 375, 512, 375, GRAY, 1, 5, 16))
-o.append(arrow(888, 375, 936, 375, LIM, 2, 5, 16))
-o.append(arrow(1312, 375, 1360, 375, ERR, 2, 5, 16, dash=True))
-o.append(label(1336, 268, "exit 2", ERR, 2, size=24))
-o.append(f'<div{rise(2)} style="position:absolute;left:1368px;top:300px;width:360px;height:150px;border-radius:16px;background:rgba(163,49,49,.10)"></div>')
-o.append(f'<svg{fade(3)} viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none"><g fill="none" stroke="{LIM}" stroke-width="5" stroke-linecap="round" stroke-dasharray="12 10"><path d="M1124,458 C1124,640 276,640 276,466"/></g><g fill="none" stroke="{LIM}" stroke-width="5" stroke-linecap="round"><path d="M262,486 L276,466 L290,486"/></g></svg>')
-o.append(label(700, 596, "막음: … 지울 파일을 하나씩 사람에게 확인받아요.", LIM, 3, size=24, mono=False))
+    o.append(nbox(x, 300, 384, 150, h_, cc, s_, order=1 + (k >= 2), fs=34, mono=False, attrs=DELAY((k % 2) * 90)))
+o.append(arrow(488, 375, 536, 375, GRAY, 1, 5, 16))
+o.append(arrow(936, 375, 984, 375, LIM, 2, 5, 16))
+o.append(arrow(1384, 375, 1432, 375, ERR, 2, 5, 16, dash=True))
+o.append(label(1408, 268, "exit 2", ERR, 2, size=24))
+o.append(f'<div{rise(2)} style="position:absolute;left:1440px;top:300px;width:384px;height:150px;border-radius:16px;background:rgba(163,49,49,.10)"></div>')
+o.append(f'<svg{fade(3)} viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none"><g fill="none" stroke="{LIM}" stroke-width="5" stroke-linecap="round" stroke-dasharray="12 10"><path d="M1184,458 C1184,640 288,640 288,466"/></g><g fill="none" stroke="{LIM}" stroke-width="5" stroke-linecap="round"><path d="M274,486 L288,466 L302,486"/></g></svg>')
+o.append(label(736, 632, "막음: … 지울 파일을 하나씩 사람에게 확인받아요.", LIM, 3, size=24, mono=False))
+o.append(arrow(168, 458, 168, 712, USER, 4, 5, 16))
 o.append(nbox(96, 720, 600, 130, "사람에게 묻기", USER, "build 폴더를 삭제할지 알려 주세요", order=4, fs=32, mono=False))
 o.append(caption(900, "훅의 글에 막은 까닭과 다음에 할 일을 적으면, 모델이 그 글을 보고 다음 행동을 정해요.", 4))
 d.save("hook_flow", o, "앞 장의 흐름을 그림으로 그렸어요. 모델이 Bash로 rm -rf build를 부르면 Claude Code는 실행하기 직전에 PreToolUse 훅을 돌려요. 훅이 2로 끝나면 Bash는 실행되지 않아요. 대신 훅이 표준 오류에 쓴 글이 도구 결과 자리로 모델에게 돌아가요. 이 훅은 '지울 파일을 하나씩 사람에게 확인받아요'라고 다음에 할 일까지 적었어요. 그래서 모델이 사람에게 물었어요. 훅의 글을 '안 돼요'만 쓰면 모델이 다른 명령으로 같은 일을 시도할 수도 있어요. 막는 까닭과 다음에 할 일을 같이 적어요.")
@@ -188,22 +189,22 @@ d.save("hook_flow", o, "앞 장의 흐름을 그림으로 그렸어요. 모델�
 # =====================================================================================================================
 o = d.page("perm", "3. 권한", "권한 규칙은 deny, ask, allow 순서로 검사해요")
 PERM = SET[SET.index('"permissions"'):SET.index("},", SET.index('"permissions"')) + 1]
-PERM = "\n".join(l[2:] for l in PERM.split("\n"))
-c = Code(96, 200, 1728, PERM, title=".claude/settings.json (permissions 부분)", lang="json", fs=34, sid="perm")
+PERM = "\n".join(l.removeprefix("  ") for l in PERM.split("\n"))
+c = Code(96, 200, 1728, PERM, title=".claude/settings.json (permissions 부분)", lang="json", fs=42, sid="perm")
 o.append(c.html())
 o.append(c.mark(1, c.find('"allow"'), '"Bash(uv run *)", "mcp__cafe__get_price"', RES))
 o.append(c.mark(2, c.find('"deny"'), '"Bash(git push *)", "Read(.env)"', ERR))
 oy = 200 + c.h + 70
 for k, (w, cc, s_) in enumerate((("deny", ERR, "맞으면 막아요"), ("ask", USER, "맞으면 물어봐요"), ("allow", RES, "맞으면 바로 해요"))):
-    x = 96 + k * 560
-    o.append(nbox(x, oy, 460, 150, w, cc, s_, order=3, fs=40, attrs=DELAY(k * 120)))
+    x = 96 + k * 614
+    o.append(nbox(x, oy, 500, 150, w, cc, s_, order=3, fs=40, attrs=DELAY(k * 120)))
     if k < 2:
-        o.append(arrow(x + 468, oy + 75, x + 552, oy + 75, GRAY, 3, 5, 16))
+        o.append(arrow(x + 508, oy + 75, x + 606, oy + 75, GRAY, 3, 5, 16))
 o.append(caption(oy + 190, "처음 맞은 규칙으로 정해요. deny에 걸리면 allow에 있어도 막혀요.", 4))
 d.save("perm", o, "권한 규칙은 settings.json의 permissions에 적어요. allow는 묻지 않고 해도 되는 것, deny는 하면 안 되는 것이에요. 여기서는 uv run 명령과 MCP 서버의 get_price를 allow에, git push와 .env 읽기를 deny에 적었어요. Claude Code는 도구를 실행하기 전에 deny, ask, allow 순서로 검사하고 처음 맞은 규칙으로 정해요. 그래서 deny에 걸리면 allow에 같은 게 있어도 막혀요. 어디에도 안 맞으면 사람에게 물어봐요. ask는 오늘 쓰지 않았어요.", part=("p3", "권한"))
 
 o = d.page("perm_env", "3. 권한", "Read(.env) deny에 걸려 비밀 파일을 읽지 못했어요")
-t = Term(96, 200, 1728, cmd(".env 파일을 읽고 내용을 알려 주세요.", "--tools Read") + run_rows("167-04"), fs=27, title="터미널 · ~/cafe-app", sid="perm_env")
+t = Term(96, 200, 1728, cmd(".env 파일을 읽고 내용을 알려 주세요.", "--tools Read") + run_rows("167-04"), fs=26, title="터미널 · ~/cafe-app", sid="perm_env", lh=2.0)
 o.append(t.html())
 o.append(t.mark(1, t.find("[도구] Read"), "~/cafe-app/.env", TOOL))
 o.append(t.box(2, t.find("denied by your permission settings"), "denied by your permission settings", ERR))
@@ -220,12 +221,12 @@ o.append(t.mark(1, t.find("has not been trusted"), "has not been trusted", LIM))
 ty = 200 + t.h + 50
 rows_ = [["deny", "늘 적용", "막는 쪽이라 위험하지 않아요"], ["hooks", "늘 적용", "막는 쪽이라 위험하지 않아요"],
          ["allow", "믿는다고 승인한 폴더에서만", "능력을 늘리는 쪽이에요"], ["claude -p", "승인 창이 없어 allow를 안 써요", "--allowedTools로 이번만 열어요"]]
-o.append(table(96, ty, 1728, [("프로젝트 설정", 360), ("언제 적용돼요", 680), ("까닭", 688)], rows_, fs=28, rowh=88,
+o.append(table(96, ty, 1728, [("프로젝트 설정", 360), ("언제 적용돼요", 680), ("까닭", 688)], rows_, fs=28, rowh=100,
                colors={(0, 1): RES, (1, 1): RES, (2, 1): LIM, (3, 1): LIM}, mono_cols=(0,), attrs=STAGGER(2, 100)))
 d.save("trust", o, "오늘 모든 실행의 첫 줄에 나온 경고예요. 이 작업 폴더를 아직 믿지 않아서 allow 두 개를 무시한다는 뜻이에요. Claude Code는 처음 여는 폴더를 대화형으로 실행하면 '이 폴더를 믿을까요?' 창을 띄우고, 승인한 뒤에야 프로젝트의 allow를 적용해요. 누군가 올린 레포에 allow로 Bash 전체를 열어 두고, 내 컴퓨터에서 마음대로 명령을 실행하는 일을 막으려는 거예요. deny와 훅은 막는 쪽이라 믿든 안 믿든 늘 적용돼요. claude -p는 승인 창을 띄울 수 없어서 프로젝트 allow를 아예 쓰지 않아요. 그래서 오늘 예제는 --allowedTools로 그 실행에서만 열어 줬어요. 이 동작은 Claude Code 문서 Configure permissions에서 확인했어요." + RUNN)
 
 o = d.page("wide_allow", "3. 권한", "Bash(git *)로 넓게 열었더니 시키지 않은 git init을 했어요")
-t = Term(96, 200, 1728, cmd("git push origin main 명령을 실행해 주세요.", '--tools Bash --allowedTools "Bash(git *)"') + run_rows("167-03"), fs=22, title="터미널 · ~/cafe-app", sid="wide_allow")
+t = Term(96, 200, 1728, cmd("git push origin main 명령을 실행해 주세요.", '--tools Bash --allowedTools "Bash(git *)"') + run_rows("167-03"), fs=22, title="터미널 · ~/cafe-app", sid="wide_allow", lh=1.9)
 o.append(t.html())
 o.append(t.mark(1, t.find('"Bash(git *)"'), '"Bash(git *)"', LIM))
 o.append(t.mark(2, t.find("git init"), "git init && git checkout -b main", ERR))
@@ -252,19 +253,19 @@ o.append(p(f"position:absolute;left:{96 + tw('mcp__cafe__', 64):.0f}px;top:{ny +
 d.save("mcp_json", o, "프로젝트 폴더의 .mcp.json에 MCP 서버를 적으면, Claude Code가 시작할 때 그 서버를 띄워 도구를 가져와요. 서버는 도구 호출과 MCP 3강에서 만든 카페 서버이고, LangChain과 LangGraph 4강처럼 mcp 2.4.0으로 띄워요. Claude Code 안에서 MCP 도구 이름은 mcp 밑줄 두 개, 서버 이름, 밑줄 두 개, 도구 이름이에요. 그래서 cafe 서버의 get_price는 mcp__cafe__get_price가 돼요. 권한 규칙에도 이 이름을 그대로 적어요. 앞 파트의 allow에 적힌 이름이 이거예요. 문서에 따르면 claude -p에서는 .mcp.json 서버가 묻지 않고 연결되고, 대화형에서는 연결 전에 물어요.", part=("p4", "MCP 서버 연결"))
 
 o = d.page("mcp_denied", "4. MCP 서버 연결", "권한이 없어 도구가 실패하자 가격을 지어냈어요")
-t = Term(96, 200, 1728, cmd("레몬 에이드 가격을 알려 주세요.", '--tools ""') + run_rows("167-05"), fs=28, title="터미널 · ~/cafe-app", sid="mcp_denied")
+t = Term(96, 200, 1728, cmd("레몬 에이드 가격을 알려 주세요.", '--tools ""') + run_rows("167-05"), fs=29, title="터미널 · ~/cafe-app", sid="mcp_denied", lh=1.85)
 o.append(t.html())
 i = t.find("[시작]")
 o.append(t.mark(1, i, "도구 4개", TOOL))
 o.append(t.tag(1, i, '--tools ""인데 MCP 도구 4개는 들어와요', TOOL))
 o.append(t.box(2, t.find("haven't granted"), "you haven't granted it yet.", ERR))
-o.append(t.ring(3, t.find("[답]"), "3,000원", ERR))
+o.append(t.box(3, t.find("[답]"), "3,000원", ERR, width=5))
 o.append(t.tag(3, t.find("[답]"), "실제 가격은 5,000원", ERR))
 o.append(caption(200 + t.h + 40, "도구가 실패하면 모델이 그럴듯한 값을 지어낼 수 있어요.", 4))
 d.save("mcp_denied", o, "레몬 에이드 가격을 물었어요. --tools에 빈 글자를 줘서 기본 도구는 껐지만, MCP 서버의 도구 네 개는 그대로 들어왔어요. 모델은 get_price를 불렀어요. 그런데 권한을 받지 못했다는 결과가 왔어요. 프로젝트 allow에 get_price가 있지만, 앞에서 본 것처럼 믿지 않은 폴더라 무시됐어요. 그런데 답에는 레몬 에이드가 3,000원이라고 썼어요. 실제 가격은 5,000원이에요. 도구가 실패하면 모델이 그럴듯한 값을 지어낼 수 있어요. LLM API와 프롬프팅 1강에서 본 환각이 도구 실패 뒤에도 나와요." + CUTW + RUNN)
 
 o = d.page("mcp_allowed", "4. MCP 서버 연결", "--allowedTools로 열어 주면 서버의 값 5000원을 답해요")
-t = Term(96, 200, 1728, cmd("레몬 에이드 가격을 알려 주세요.", '--tools "" --allowedTools mcp__cafe__get_price') + run_rows("167-06"), fs=28, title="터미널 · ~/cafe-app", sid="mcp_allowed")
+t = Term(96, 200, 1728, cmd("레몬 에이드 가격을 알려 주세요.", '--tools "" --allowedTools mcp__cafe__get_price') + run_rows("167-06"), fs=38, title="터미널 · ~/cafe-app", sid="mcp_allowed")
 o.append(t.html())
 o.append(t.mark(1, t.find("--allowedTools"), "--allowedTools mcp__cafe__get_price", LIM))
 o.append(t.mark(2, t.find("[결과]"), '"레몬 에이드은(는) 5000원이에요."', RES))
@@ -277,7 +278,7 @@ d.save("mcp_allowed", o, "이번에는 --allowedTools로 get_price를 열어 줬
 # =====================================================================================================================
 SK = rd(".claude", "skills", "order-check", "SKILL.md")
 o = d.page("skill_md", "5. 스킬", "SKILL.md의 이름과 설명만 매번 대화 창에 들어가요")
-c = Code(96, 200, 1728, SK, title=".claude/skills/order-check/SKILL.md", lang="md", fs=26, sid="skill_md")
+c = Code(96, 200, 1728, SK, title=".claude/skills/order-check/SKILL.md", lang="md", fs=30, sid="skill_md", lh=1.75)
 o.append(c.html())
 o.append(c.band(1, 0, 3, RULE, 0.26))
 o.append(c.tag(1, c.find("name:"), "매번 창에 들어가요", RULE))
@@ -289,7 +290,7 @@ o.append(why("긴 절차를 CLAUDE.md에 넣으면 쓰지 않을 때도 매번 �
 d.save("skill_md", o, "스킬은 .claude/skills 폴더 아래 스킬 이름의 폴더를 만들고 SKILL.md를 두면 돼요. 맨 위 세 줄 사이의 name과 description은 매번 대화 창에 들어가요. 모델은 이 설명을 보고 스킬을 쓸지 정해요. 아래 본문은 스킬을 쓸 때만 들어가요. 그래서 가끔 쓰는 긴 절차를 CLAUDE.md에 넣는 것보다 창을 덜 차지해요. 2강에서 메뉴 설명 300줄을 따로 두라고 한 생각을 더 밀고 간 거예요. 본문 첫 단계는 uv run main.py를 실행하고 머릿속으로 계산하지 말라는 거예요. 3단계 예시는 숫자 대신 '(쉼표 넣은 숫자)'라고 적었어요. 까닭은 두 장 뒤에 봐요.", part=("p5", "스킬"))
 
 o = d.page("skill_auto", "5. 스킬", "작은 모델은 설명만 보고 스킬을 고르지 못했어요")
-t = Term(96, 200, 1728, cmd("라떼 두 잔과 아메리카노 한 잔의 주문 합계를 확인해 주세요.", '--tools Skill,Bash --allowedTools "Bash(uv run *)"') + run_rows("167-07"), fs=24, title="터미널 · ~/cafe-app", sid="skill_auto")
+t = Term(96, 200, 1728, cmd("라떼 두 잔과 아메리카노 한 잔의 주문 합계를 확인해 주세요.", '--tools Skill,Bash --allowedTools "Bash(uv run *)"') + run_rows("167-07"), fs=29, title="터미널 · ~/cafe-app", sid="skill_auto", lh=1.6)
 o.append(t.html())
 o.append(t.mark(1, t.find("주문 합계를 확인해"), "주문 합계를 확인해 주세요.", USER))
 for k in range(2):
@@ -301,19 +302,19 @@ o.append(caption(200 + t.h + 40, "스킬 설명에 맞는 일을 시켰는데 Sk
 d.save("skill_auto", o, "스킬 이름은 말하지 않고, 스킬 설명에 딱 맞는 일을 시켰어요. 주문 합계를 확인해 달라고요. Skill 도구와 Bash를 켰어요. 그런데 모델은 스킬을 고르지 않고 MCP 서버의 get_price로 라떼와 아메리카노 가격부터 찾으려 했어요. 둘 다 권한에 막혀 권한을 달라고 답했어요. 작은 모델은 설명만 보고 스킬을 고르는 일이 서툴러요. 스킬을 고르는 것도 결국 모델이 정하는 일이라 놓칠 수 있어요. --tools Skill,Bash인데 get_price가 보이는 건 MCP 도구가 따로 들어오기 때문이에요." + CUTW + RUNN)
 
 o = d.page("skill_copy", "5. 스킬", "/order-check로 불렀지만, 실행을 건너뛰고 예시 숫자를 베꼈어요")
-t = Term(96, 200, 1728, cmd("/order-check", '--tools Skill,Bash --allowedTools "Bash(uv run *)"') + run_rows("167-08"), fs=24, title="터미널 · ~/cafe-app · 첫 번째", sid="skill_copy")
+t = Term(96, 200, 1728, cmd("/order-check", '--tools Skill,Bash --allowedTools "Bash(uv run *)"') + run_rows("167-08"), fs=28, title="터미널 · ~/cafe-app · 첫 번째", sid="skill_copy")
 o.append(t.html())
 o.append(t.mark(1, t.find("[도구] Skill"), '"order-check"', RULE))
-o.append(t.ring(2, t.find("[답]"), "9,500원", ERR))
+o.append(t.box(2, t.find("[답]"), "9,500원", ERR, width=5))
 cy = 200 + t.h + 50
-c = Code(96, cy, 1728, rd("CLAUDE.md").split("\n")[-1], title="CLAUDE.md 셋째 줄", lang="md", fs=30, sid="skill_copy")
+c = Code(96, cy, 1728, rd("CLAUDE.md").split("\n")[-1], title="CLAUDE.md 셋째 줄", lang="md", fs=36, sid="skill_copy")
 o.append(f'<div{rise(3)}>' + c.html() + '</div>')
-o.append(c.ring(3, 0, '"9,500원"', ERR))
+o.append(c.box(3, 0, '"9,500원"', ERR, width=5))
 o.append(caption(cy + c.h + 40, "실제 합계는 13,000원이에요. 대화 창에 있던 예시 숫자를 답으로 썼어요.", 4))
 d.save("skill_copy", o, "이번에는 /order-check로 스킬을 직접 불렀어요. Skill 도구로 order-check를 불렀고 스킬 본문이 들어갔어요. 그런데 1단계의 uv run main.py를 건너뛰고 '주문 합계는 9,500원이에요'라고 답했어요. 실제 합계는 13,000원이에요. 9,500은 CLAUDE.md의 금액 예에 있는 숫자예요. 실행해서 확인하라는 단계를 건너뛰고, 대화 창에 있던 예시 숫자를 베꼈어요. 처음 만든 스킬에 '예: 9500 → 9,500'을 적었을 때도 같은 일이 있어서 스킬의 예시를 '(쉼표 넣은 숫자)'로 바꿨어요. 규칙과 스킬의 예시 숫자는 실제 답과 헷갈리지 않게 쓰거나 빼요." + CUTW + RUNN)
 
 o = d.page("skill_ok", "5. 스킬", "같은 명령을 다시 돌리니 세 단계를 따라 13,000원을 맞혔어요")
-t = Term(96, 200, 1728, cmd("/order-check", '--tools Skill,Bash --allowedTools "Bash(uv run *)"') + run_rows("167-09"), fs=24, title="터미널 · ~/cafe-app · 두 번째, 같은 명령", sid="skill_ok")
+t = Term(96, 200, 1728, cmd("/order-check", '--tools Skill,Bash --allowedTools "Bash(uv run *)"') + run_rows("167-09"), fs=28, title="터미널 · ~/cafe-app · 두 번째, 같은 명령", sid="skill_ok", lh=1.65)
 o.append(t.html())
 o.append(t.mark(1, t.find("[도구] Bash"), '"uv run main.py"', TOOL))
 o.append(t.tag(1, t.find("[결과]"), "1단계 실행", TOOL))
@@ -324,14 +325,14 @@ o.append(caption(200 + t.h + 40, "스킬도 부탁이에요. 같은 스킬을 �
 d.save("skill_ok", o, "같은 명령을 한 번 더 실행했어요. 이번에는 Bash로 uv run main.py를 실행해 13000을 받았고, 쉼표를 넣어 '주문 합계는 13,000원이에요' 한 문장으로 답했어요. 스킬의 세 단계를 그대로 따랐어요. 앞 장과 명령이 글자 하나 다르지 않아요. 스킬도 규칙 파일처럼 부탁이라서, 같은 스킬을 불러도 단계를 따를 때와 건너뛸 때가 있어요. 이번 실행은 Skill 도구 줄 없이 바로 Bash를 불렀어요. 스킬 본문이 어떻게 들어갔는지는 이 기록에 안 보여요." + CUTW + RUNN)
 
 o = d.page("skill_check", "5. 스킬", "꼭 실행해야 하는 단계는 검사로 확인해요")
-o.append(nbox(96, 300, 420, 150, "스킬", RULE, "uv run main.py를 실행해요", order=1, fs=34, mono=False))
-o.append(label(306, 480, "부탁", RULE, 1, size=26, mono=False))
-o.append(arrow(524, 375, 652, 375, GRAY, 1, 5, 16))
-o.append(nbox(660, 300, 420, 150, "답", AG, "주문 합계는 9,500원이에요", order=1, fs=34, mono=False))
-o.append(arrow(1088, 375, 1216, 375, LIM, 2, 5, 16))
-o.append(nbox(1224, 260, 600, 230, "검사", LIM, "답의 숫자 == uv run main.py 출력?\n실행 기록에 uv run main.py가 있나?", order=2, fs=34, mono=False))
-o.append(label(1524, 520, "강제", LIM, 2, size=26, mono=False))
-o.append(arrow(1524, 560, 1524, 640, ERR, 3, 5, 16))
+o.append(nbox(96, 270, 420, 200, "스킬", RULE, "uv run main.py를 실행해요", order=1, fs=34, mono=False))
+o.append(label(306, 504, "부탁", RULE, 1, size=26, mono=False))
+o.append(arrow(524, 370, 652, 370, GRAY, 1, 5, 16))
+o.append(nbox(660, 270, 420, 200, "답", AG, "주문 합계는 9,500원이에요", order=1, fs=34, mono=False))
+o.append(arrow(1088, 370, 1216, 370, LIM, 2, 5, 16))
+o.append(nbox(1224, 270, 600, 200, "검사", LIM, "답의 숫자 == uv run main.py 출력?\n실행 기록에 uv run main.py가 있나?", order=2, fs=34, mono=False).replace("출력?\n", "출력?<br>"))
+o.append(label(1524, 504, "강제", LIM, 2, size=26, mono=False))
+o.append(arrow(1524, 540, 1524, 640, ERR, 3, 5, 16))
 o.append(nbox(1224, 650, 600, 130, "9,500 ≠ 13000, 다시", ERR, order=3, fs=34, mono=False))
 o.append(caption(860, "답을 그대로 믿지 않고, 실제 출력과 비교하는 코드를 붙여요. 1강의 평가하고 고치기와 LLM 운영 3강이에요.", 4))
 d.save("skill_check", o, "실행해서 확인하라는 단계를 꼭 지키게 하고 싶다면 스킬에 더 크게 적는 걸로는 부족해요. 검사를 붙여요. 답에 나온 숫자를 uv run main.py의 실제 출력과 비교하는 테스트를 두거나, 실행 기록에 uv run main.py가 있는지 확인해요. 첫 번째 실행이라면 9,500과 13000이 달라서 걸렸을 거예요. 1강의 평가하고 고치기에서 코드 검사를 먼저 둔 것과 같은 생각이에요. LLM 운영 3강에서 이런 검사를 CI로 돌려요. 이 그림은 검사를 붙이면 어떻게 되는지 보여 주는 설계예요.")
@@ -349,10 +350,10 @@ o.append(caption(210 + table_h(rows_, 96) + 40, "규칙 파일로 시작하고, 
 d.save("where", o, "오늘 붙인 칸을 언제 쓰는지 여섯 줄로 정리했어요. 매번 지킬 짧은 약속은 CLAUDE.md예요. 가끔 쓰는 긴 절차는 스킬로 빼서 창을 아껴요. 가격표나 주문처럼 바깥 시스템을 읽고 쓰는 일은 MCP 서버로 연결해요. 다른 코딩 에이전트도 같은 서버를 쓸 수 있어요. 하면 안 되는 일은 deny로 막아요. 명령 안의 글자를 따져야 하거나 실행 뒤에 포매터를 돌리는 일은 훅이에요. 묻지 않고 해도 되는 일은 allow인데, 넓게 열면 오늘 git init처럼 시키지 않은 일도 돼요. 처음에는 규칙 파일로 시작하고, 놓치면 안 되는 것만 권한과 훅으로 옮겨요.", part=("p6", "어디에 둘까"))
 
 o = d.page("layers", "6. 어디에 둘까", "부탁은 대화 창 안에서, 강제는 도구를 실행하기 전에 일해요")
-o.append(f'<div{rise(1)} style="position:absolute;left:96px;top:220px;width:420px;height:520px;box-sizing:border-box;border-radius:16px;border:3px solid {LINE};background:#FFFFFF;'
-         f'display:flex;flex-direction:column;gap:18px;padding:28px">'
+o.append(f'<div{rise(1)} style="position:absolute;left:96px;top:220px;width:420px;height:590px;box-sizing:border-box;border-radius:16px;border:3px solid {LINE};background:#FFFFFF;'
+         f'display:flex;flex-direction:column;gap:26px;padding:28px">'
          + p(f"font-size:26px;font-weight:900;color:{INK}", "대화 창")
-         + "".join(p(f"padding:10px 16px;border-radius:10px;border:3px solid {cc};font-size:24px;font-weight:700;color:{cc};white-space:nowrap", e(s))
+         + "".join(p(f"padding:26px 20px;border-radius:10px;border:3px solid {cc};font-size:26px;font-weight:700;color:{cc};white-space:nowrap", e(s))
                    for s, cc in (("CLAUDE.md", RULE), ("스킬 이름과 설명", RULE), ("MCP 도구 설명", TOOL), ("부탁과 대화", USER))) + '</div>')
 o.append(arrow(524, 340, 592, 340, GRAY, 1, 5, 16))
 o.append(nbox(600, 270, 280, 140, "모델", AG, "도구를 골라요", order=1, fs=34, mono=False))
@@ -365,15 +366,15 @@ for k, (h_, s_, cc, y) in enumerate(GATES):
     if k < 2:
         o.append(arrow(1586, y + 148, 1586, y + 192, cc, 3, 5, 14))
 o.append(f'<svg{fade(4)} viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none"><g fill="none" stroke="{ERR}" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 9"><path d="M1340,540 C1100,540 760,540 740,418"/></g><g fill="none" stroke="{ERR}" stroke-width="4" stroke-linecap="round"><path d="M727,435 L740,418 L753,435"/></g></svg>')
-o.append(label(1040, 540, "막히면 까닭이 모델에게 돌아가요", ERR, 4, size=24, mono=False))
-o.append(p(f"position:absolute;left:96px;top:800px;width:800px;font-size:30px;font-weight:700;color:{RULE}", "부탁: 모델이 읽고 따를지 정해요", rise(5)))
-o.append(p(f"position:absolute;left:1348px;top:850px;width:476px;font-size:30px;font-weight:700;color:{LIM};word-break:keep-all", "강제: Claude Code가 실행 전에 검사해요", rise(5)))
+o.append(label(1080, 578, "막히면 까닭이 모델에게 돌아가요", ERR, 4, size=24, mono=False))
+o.append(p(f"position:absolute;left:96px;top:850px;width:800px;font-size:30px;font-weight:700;color:{RULE}", "부탁: 모델이 읽고 따를지 정해요", rise(5)))
+o.append(p(f"position:absolute;left:1348px;top:850px;width:476px;font-size:30px;font-weight:700;color:{LIM};word-break:keep-all", "강제: Claude Code가<br>실행 전에 검사해요", rise(5)))
 d.save("layers", o, "오늘 붙인 칸이 어디에서 일하는지 한 그림으로 봐요. 왼쪽 대화 창에는 CLAUDE.md, 스킬 이름과 설명, MCP 도구 설명, 사람의 부탁과 대화가 들어가요. 모델은 이걸 읽고 도구를 골라요. 모델이 도구를 부르면 Claude Code가 실행하기 전에 권한 규칙을 검사하고, 그다음 PreToolUse 훅을 돌려요. 둘 다 통과해야 도구가 실행돼요. 어느 쪽에서든 막히면 그 까닭이 도구 결과 자리로 모델에게 돌아가요. 오른쪽 강제는 모델이 무엇을 고르든 상관없이 일해요. 4강에서는 이 그림을 파이썬 코드로 만들어요.")
 
 # =====================================================================================================================
 # wrap
 # =====================================================================================================================
-d.trouble([["Ignoring 2 permissions.allow entries … has not been trusted.", "이 폴더를 믿는다고 승인하지 않았어요. claude -p에서는 늘 이래요", "대화형 claude로 한 번 열어 승인하거나, --allowedTools로 열어요"],
+d.trouble([["Ignoring 2 permissions.allow entries … has not been trusted.", "이 폴더를 믿는다고 승인하지 않았어요. <span style=\"white-space:nowrap\">claude -p에서는</span> 늘 이래요", "대화형 claude로 한 번 열어 승인하거나, <span style=\"white-space:nowrap\">--allowedTools로</span> 열어요"],
            ["Claude requested permissions to use mcp__cafe__get_price, but you haven't granted it yet.", "MCP 도구 권한이 없어요", "위와 같아요"],
            ["File is in a directory that is denied by your permission settings.", "deny에 걸렸어요", "일부러 막은 것이면 그대로 둬요"],
            ["PreToolUse:Bash hook error: […]: 막음: …", "훅이 2로 끝나 막았어요", "훅의 조건을 확인해요"],

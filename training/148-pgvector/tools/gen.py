@@ -51,7 +51,7 @@ def sql_rows(text, kind="out"):
 # =====================================================================================================================
 art = []
 cols = [("id", 80), ("source", 200), ("embedding", 300)]
-x0, y0 = 1120, 260
+x0, y0 = 1120, 340
 xx = x0
 for name, w in cols:
     art.append(p(f"position:absolute;left:{xx}px;top:{y0}px;width:{w}px;font-family:{MONO};font-size:24px;font-weight:700;color:#7EE787", e(name), fade(1)))
@@ -61,7 +61,7 @@ for k, (src, vec) in enumerate((("allergy.md", "[0.04,-0.09,…]"), ("seats.md",
     art.append(f'<div{rise(1)}{DELAY(k * 80)} style="position:absolute;left:{x0}px;top:{y - 8}px;width:580px;height:56px;border-radius:8px;background:#252C3A;border:2px solid {"#8FB3FF" if src == "seats.md" else "#3A4358"}"></div>')
     xx = x0
     for val, (_, w) in zip((str(k + 1), src, vec), cols):
-        art.append(p(f"position:absolute;left:{xx + 10}px;top:{y}px;width:{w - 10}px;font-family:{MONO};font-size:22px;color:{'#F29AC6' if val == vec else '#DCE6FF'};white-space:pre", e(val), rise(1) + DELAY(k * 80)))
+        art.append(p(f"position:absolute;left:{xx + 10}px;top:{y + 5}px;width:{w - 10}px;font-family:{MONO};font-size:22px;color:{'#F29AC6' if val == vec else '#DCE6FF'};white-space:pre", e(val), rise(1) + DELAY(k * 80)))
         xx += w
 art.append(p(f"position:absolute;left:{x0}px;top:{y0 + 290}px;width:620px;font-family:{MONO};font-size:26px;font-weight:700;line-height:1.5;color:#7EE787;white-space:pre",
              "ORDER BY embedding <=> 질문\nLIMIT 3", rise(2)))
@@ -99,7 +99,7 @@ for k, (h, col, s) in enumerate(BOT):
     x = 96 + k * 600
     o.append(nbox(x, 560, 480, 150, h, col, s, order=2, fs=34, mono=False, attrs=DELAY(k * 90)))
 o.append(arrow(584, 635, 688, 635, Q, 2, 5, 16))
-o.append(arrow(1176, 635, 1280, 635, VEC, 3, 5, 16))
+o.append(arrow(1184, 635, 1288, 635, VEC, 3, 5, 16))
 o.append(arrow(1536, 428, 1536, 552, DB, 3, 5, 16))
 o.append(nbox(1296, 560, 480, 150, "ORDER BY … LIMIT 3", DB, "SQL이 가까운 조각을 줄 세워요", order=3, fs=28))
 o.append(caption(790, "1강의 RAG 그림에서 벡터 저장소와 찾기 칸을 오늘 만들어요.", 4))
@@ -133,7 +133,7 @@ o.append(t1.mark(1, t1.find("vector |"), "1.0.0", DB))
 o.append(t1.under(2, t1.find("installed_version"), "installed_version", ERR))
 o.append(t1.tag(2, t1.find("vector |"), "비어 있어요", ERR))
 o.append(t2.box(3, t2.find("does not exist"), 'type "vector" does not exist', ERR))
-fx = Code(96, t2.top + t2.h + 30, 1728, "CREATE EXTENSION IF NOT EXISTS vector;", title="고치기 · 데이터베이스마다 한 번", lang="sh", fs=28, sid="ext")
+fx = Code(96, t2.top + t2.h + 30, 1728, "CREATE EXTENSION IF NOT EXISTS vector;", title="고치기 · 데이터베이스마다 한 번", lang="sql", fs=28, sid="ext")
 o.append(f'<div{rise(4)}>' + fx.html() + '</div>')
 d.save("ext", o, "psql에서 이 컨테이너에 vector 확장이 있는지 봐요. default_version 1.0.0은 확장이 설치돼 있다는 뜻이고, installed_version이 비어 있는 건 아직 이 데이터베이스에서 켜지 않았다는 뜻이에요. 이 상태에서 vector 칸을 만들면 type vector does not exist가 나와요. CREATE EXTENSION으로 켜면 돼요. 데이터베이스마다 한 번만 하면 되고, IF NOT EXISTS를 붙이면 이미 켜져 있어도 오류가 나지 않아요." + RUNP)
 
@@ -142,7 +142,7 @@ d.save("ext", o, "psql에서 이 컨테이너에 vector 확장이 있는지 봐�
 # =====================================================================================================================
 TOY = SRC("toy.sql")
 o = d.page("toy_sql", "3. 3차원으로 연습", "vector(3) 칸에 '[숫자, 숫자, 숫자]'로 넣어요")
-c = Code(96, 200, 1728, TOY, title="toy.sql", lang="sh", fs=24, sid="toy_sql")
+c = Code(96, 200, 1728, TOY, title="toy.sql", lang="sql", fs=24, sid="toy_sql")
 o.append(c.html())
 i_v, i_i, i_sel, i_ord = c.find("vector(3)"), c.find("('라떼'"), c.find("<=>"), c.find("ORDER BY")
 o.append(c.mark(1, i_v, "vector(3)", VEC))
@@ -158,7 +158,7 @@ d.save("toy_sql", o, "숫자 1,024개는 눈으로 볼 수 없으니 숫자 세 
 
 T3 = O("148-03")
 o = d.page("toy_out", "3. 3차원으로 연습", "질문 벡터와 가까운 라떼, 카페라떼 순으로 나와요")
-t = Term(96, 200, 980, [("cmd", "-- toy.sql을 붙여 넣기")] + sql_rows(T3), fs=28, title="psql", sid="toy_out")
+t = Term(96, 200, 980, [("cmd", "-- toy.sql을 붙여 넣기")] + sql_rows(T3), fs=36, lh=1.6, title="psql", sid="toy_out")
 o.append(t.html())
 o.append(t.mark(1, t.find("라떼     |"), "0.000562569122901313", DIST))
 o.append(t.mark(2, t.find("카페라떼 |"), "0.0013892535523014615", DIST))
@@ -175,28 +175,28 @@ d.save("toy_out", o, "toy.sql을 psql에 붙여 넣었어요. 확장을 켜고, 
 
 o = d.page("l2_cos", "3. 3차원으로 연습", "직선 거리와 코사인 거리는 줄 세운 순서가 같아요")
 Q9 = "SELECT name, v <-> '[0.88, 0.12, 0.02]' AS l2, v <=> '[0.88, 0.12, 0.02]' AS cosine FROM toy ORDER BY l2;"
-t = Term(96, 200, 1728, [("cmd", Q9)] + sql_rows(O("148-09")), fs=32, title="psql", sid="l2_cos")
+t = Term(96, 200, 1728, [("cmd", Q9)] + sql_rows(O("148-09")), fs=32.4, lh=2.0, title="psql", sid="l2_cos")
 o.append(t.html())
 o.append(t.mark(1, 0, "<->", DIST))
 o.append(t.mark(1, 0, "<=>", DIST))
 ih = t.find("l2  ")
 for k, nm in enumerate(("라떼 ", "카페라떼", "주차")):
     o.append(t.rows_band(2, t.find(nm), t.find(nm), DIST if k < 2 else GRAY, 0.16 if k < 2 else 0.10))
-o.append(t.ring(3, t.find("주차"), "1.2470765737258394", ERR))
-o.append(t.ring(3, t.find("주차"), "0.9487202038182766", ERR))
+o.append(t.box(3, t.find("주차"), "1.2470765737258394", ERR))
+o.append(t.box(3, t.find("주차"), "0.9487202038182766", ERR))
 o.append(caption(200 + t.h + 50, "둘 다 작을수록 가까워요. 숫자 크기는 달라도 순서는 라떼, 카페라떼, 주차로 같아요.", 4))
 d.save("l2_cos", o, "pgvector의 거리 연산자는 여러 개예요. <->는 두 점 사이의 직선 거리, <=>는 방향만 비교하는 코사인 거리예요. 같은 세 줄을 두 거리로 나란히 찍었더니 숫자 크기는 다르지만 줄 세운 순서는 라떼, 카페라떼, 주차로 같아요. 주차는 두 거리 모두 크게 떨어져 있어요. 이 과목은 2강부터 코사인으로 비교했으니 <=>를 써요. 어느 연산자를 쓰느냐는 6파트의 인덱스와도 맞춰야 해요." + RUNP)
 
 o = d.page("dim_err", "3. 3차원으로 연습", "vector(3) 칸에 숫자 두 개를 넣으면 거절해요")
-t = Term(96, 200, 1728, [("cmd", "INSERT INTO toy (name, v) VALUES ('틀림', '[1, 2]');")] + sql_rows(O("148-04")), fs=32, title="psql", sid="dim_err")
+t = Term(96, 200, 1728, [("cmd", "INSERT INTO toy (name, v) VALUES ('틀림', '[1, 2]');")] + sql_rows(O("148-04")), fs=46, title="psql", sid="dim_err")
 o.append(t.html())
 o.append(t.mark(1, 0, "'[1, 2]'", ERR))
 o.append(t.box(2, 1, "expected 3 dimensions, not 2", ERR))
-by = 200 + t.h + 80
+by = 200 + t.h + 100
 for k, (lab, n, col) in enumerate((("오늘의 chunks 표", "vector(1024)", DB), ("qwen3-embedding:0.6b", "숫자 1,024개", VEC), ("다른 임베딩 모델로 바꾸면", "숫자 개수가 다를 수 있어요", ERR))):
-    y = by + k * 110
-    o.append(p(f"position:absolute;left:96px;top:{y}px;width:640px;font-size:34px;font-weight:700;color:{INK};white-space:nowrap", e(lab), rise(3)))
-    o.append(p(f"position:absolute;left:760px;top:{y}px;font-family:{MONO};font-size:34px;font-weight:700;color:{col};white-space:nowrap", e(n), rise(3)))
+    y = by + k * 140
+    o.append(p(f"position:absolute;left:96px;top:{y}px;width:640px;font-size:42px;font-weight:700;color:{INK};white-space:nowrap", e(lab), rise(3)))
+    o.append(p(f"position:absolute;left:760px;top:{y}px;font-family:{MONO};font-size:42px;font-weight:700;color:{col};white-space:nowrap", e(n), rise(3)))
 d.save("dim_err", o, "칸을 vector(3)으로 만들었으니 숫자 개수가 다르면 넣을 수 없어요. 숫자 두 개를 넣었더니 expected 3 dimensions, not 2로 거절해요. 오늘 만들 chunks 표는 vector(1024)이고, qwen3-embedding이 숫자 1,024개를 만드니까 맞아요. 이 오류는 임베딩 모델을 바꿨을 때 자주 만나요. 모델마다 숫자 개수가 달라서 그래요. 그때는 표를 새 길이로 다시 만들고 모든 조각을 다시 임베딩해요. 2강에서 본 것처럼 다른 모델의 벡터끼리는 비교할 수도 없으니까요. \\q로 psql에서 나와요." + RUNP)
 
 # =====================================================================================================================
@@ -229,6 +229,7 @@ o.append(c.lsp(4, i_ins))
 o.append(c.tag(4, i_ins - 1, "INSERT의 %s 자리에 값이 차례로", DB))
 o.append(c.lsp(5, i_val))
 o.append(c.tag(5, i_val, "리스트를 Vector로 감싸요", VEC))
+o.append(lspot_off(6))
 d.save("store_code", o, "store.py의 뒷부분이에요. 앞에서 조각 18개를 한 번에 임베딩해 vectors에 담아 뒀어요. with psycopg.connect로 붙으면 블록이 문제없이 끝날 때 저장, 곧 커밋하고 연결을 닫아요. register_vector를 한 번 불러야 Vector 값을 넣고 꺼낼 수 있어요. 표에는 3강의 꼬리표 넷과 content, 그리고 vector(1024) 칸을 만들어요. INSERT의 %s 자리에는 뒤의 튜플 값이 차례로 들어가요. 값을 f-string으로 SQL에 끼우면 손님이 쓴 글자가 SQL 명령으로 읽힐 수 있어서 늘 %s로 넘겨요. 벡터는 Vector로 감싸서 넣어요.")
 
 T10 = O("148-10").split("\n\n")
@@ -250,7 +251,7 @@ d.save("store_out", o, "store.py를 돌리면 조각 수 18, 벡터 길이 1024�
 SE = SRC("search.py")
 SE = SE[SE.index("def search"):SE.index('if __name__')].rstrip()
 o = d.page("search_code", "5. 파이썬에서 찾기", "질문 벡터를 %s로 넘기면 SQL이 거리순으로 세워요")
-c = Code(96, 200, 1728, SE, title="search.py", fs=28, sid="search_code")
+c = Code(96, 200, 1728, SE, title="search.py", fs=32, sid="search_code")
 o.append(c.html())
 i_q, i_d, i_o, i_l, i_t = c.find("q = ollama"), c.find("<=> %s"), c.find("ORDER BY"), c.find("LIMIT"), c.find("(Vector(q), k)")
 o.append(c.mark(1, i_q, "input=question", Q))
@@ -273,7 +274,7 @@ o.append(caption(200 + t.h + 46, "2강에서 문장 단위로는 놓친 애기 �
 d.save("search_out", o, "search.py는 질문 세 개를 찾아서 거리, 꼬리표, 문단의 앞부분을 찍어요. 와이파이 질문은 seats.md 1번, 생일 질문은 points.md 3번이 1등이에요. 1강의 낱말 검색이 아무것도 못 찾은 애기 질문도 seats.md 3번이 1등이에요. 2강에서 문장 하나씩 비교할 때는 도장 문장에 1등을 내줬는데, 3강의 문단 조각에는 반려동물 문장과 유모차 문장이 함께 들어 있어서 결과가 달라졌어요. 거리는 작을수록 가까우니 위에서 아래로 갈수록 숫자가 커져요." + RUNN)
 
 o = d.page("dist_sim", "5. 파이썬에서 찾기", "거리 0.510은 1에서 3강의 유사도 0.490을 뺀 값이에요")
-t = Term(96, 200, 1728, [("cmd", "# SELECT … embedding <=> %s AS distance, 1 - (embedding <=> %s) AS similarity")] + [("you" if l.startswith("질문") else "out", l) for l in O("148-11").split("\n")], fs=32, title="파이썬", sid="dist_sim")
+t = Term(96, 200, 1728, [("cmd", "# SELECT … embedding <=> %s AS distance, 1 - (embedding <=> %s) AS similarity")] + [("you" if l.startswith("질문") else "out", l) for l in O("148-11").split("\n")], fs=34, lh=1.75, title="파이썬", sid="dist_sim")
 o.append(t.html())
 r1 = t.find("seats.md 1번")
 o.append(t.mark(1, r1, "0.510", DIST))
@@ -283,31 +284,40 @@ r3 = t.find("seats.md 3번")
 o.append(t.mark(3, r3, "0.202", DOC))
 o.append(t.tag(3, r3, "3강의 seats.md 3: 0.202", DOC))
 fy = 200 + t.h + 80
-o.append(p(f"position:absolute;left:96px;top:{fy}px;font-family:{MONO};font-size:52px;font-weight:700;color:{INK};white-space:nowrap",
+o.append(p(f"position:absolute;left:96px;top:{fy}px;font-family:{MONO};font-size:64px;font-weight:700;color:{INK};white-space:nowrap",
            f'<span style="color:{DIST}">거리</span> = 1 - <span style="color:{DOC}">코사인 유사도</span>', rise(4)))
-o.append(caption(fy + 110, "유사도는 클수록, 거리는 작을수록 가까워요. 같은 계산을 뒤집어 본 거예요.", 4))
+o.append(caption(fy + 130, "유사도는 클수록, 거리는 작을수록 가까워요. 같은 계산을 뒤집어 본 거예요.", 4))
 d.save("dist_sim", o, "거리와 유사도가 어떤 관계인지 같은 질문으로 확인했어요. SQL에서 1에서 거리를 뺀 값을 같이 찍었더니 seats.md 1번이 0.490이에요. 3강에서 파이썬 cosine으로 계산한 문단 조각의 점수 0.490과 같아요. 3번 문단의 0.202도 3강과 같아요. 데이터베이스가 2강의 cosine과 같은 계산을 하고, 1에서 뺀 값을 거리로 돌려준 거예요. 그래서 ORDER BY는 작은 순서, 2강의 sorted는 reverse=True로 큰 순서였어요." + RUNN)
 
 ab = [l for l in O("148-06").split("\n\n")[2].split("\n")[1:]]
 abv = [(float(l.split()[0]), " ".join(l.split()[1:3])) for l in ab]
 o = d.page("baby_close", "5. 파이썬에서 찾기", "애기 질문의 1등, 2등, 3등은 거리 차이가 0.02 안쪽이에요")
-L0, L1 = 300, 1720
-X = lambda v: L0 + (v - 0.30) / (0.90 - 0.30) * (L1 - L0)  # noqa: E731
-o.append(f'<div{WIPE(1)} style="position:absolute;left:{L0}px;top:560px;width:{L1 - L0}px;height:4px;background:{INK}"></div>')
-for v in (0.3, 0.5, 0.7, 0.9):
-    o.append(p(f"position:absolute;left:{X(v) - 60:.0f}px;top:590px;width:120px;text-align:center;font-family:{MONO};font-size:26px;color:{SUB}", f"{v:.1f}", fade(1)))
-o.append(p(f"position:absolute;left:96px;top:540px;width:190px;font-size:28px;font-weight:700;color:{DIST}", "거리", fade(1)))
-o.append(tag(L0, 660, "← 가까워요", DIST, 1, lead=False))
+L0, L1, AY = 300, 1720, 520
+X = lambda v: L0 + (v - 0.30) / (0.75 - 0.30) * (L1 - L0)  # noqa: E731
+
+
+def ball(x, y, r_, col, attrs):
+    """A plain round point (dot() without text draws a flat pill)."""
+    return (f'<div{attrs} style="position:absolute;left:{x - r_:.0f}px;top:{y - r_:.0f}px;width:{r_ * 2}px;height:{r_ * 2}px;'
+            f'border-radius:50%;background:{col}"></div>')
+
+
+o.append(f'<div{WIPE(1)} style="position:absolute;left:{L0}px;top:{AY - 2}px;width:{L1 - L0}px;height:4px;background:{INK}"></div>')
+for v in (0.3, 0.4, 0.5, 0.6, 0.7):
+    o.append(p(f"position:absolute;left:{X(v) - 60:.0f}px;top:{AY + 58}px;width:120px;text-align:center;font-family:{MONO};font-size:30px;color:{SUB}", f"{v:.1f}", fade(1)))
+o.append(p(f"position:absolute;left:96px;top:{AY - 25}px;width:160px;font-size:34px;font-weight:700;color:{DIST}", "거리", fade(1)))
+o.append(tag(L0, AY + 150, "← 가까워요", DIST, 1, size=32, lead=False))
 WD = [(0.510, "와이파이 1등", DOC), (0.366, "생일 1등", DOC)]
 for k, (v, lab, col) in enumerate(WD):
-    o.append(dot(X(v), 562, "", col, rise(2), fs=16))
-    o.append(p(f"position:absolute;left:{X(v) - 90:.0f}px;top:{460 - k * 70}px;width:180px;text-align:center;font-size:24px;font-weight:700;color:{col}", e(f"{lab} {v:.3f}"), fade(2)))
+    o.append(ball(X(v), AY, 13, col, rise(2)))
+    o.append(p(f"position:absolute;left:{X(v) - 170:.0f}px;top:{AY - 110}px;width:340px;text-align:center;font-size:30px;font-weight:700;color:{col};white-space:nowrap", e(f"{lab} {v:.3f}"), fade(2)))
 for k, (v, lab) in enumerate(abv):
-    o.append(dot(X(v), 562, "", ERR if k else DOC, rise(3) + DELAY(k * 80), fs=16))
+    o.append(ball(X(v), AY, 6 if k else 13, ERR if k else DOC, rise(3) + DELAY(k * 80)))
 lo, hi = abv[0][0], abv[-1][0]
-o.append(outline(3, X(lo) - 20, 520, X(hi) - X(lo) + 40, 84, ERR, 3, 14, dash=True))
-o.append(tag(X(lo) - 20, 740, e(f"애기 질문의 1~3등: {lo:.3f}, {abv[1][0]:.3f}, {hi:.3f}"), ERR, 3, lead=False))
-o.append(caption(860, "2등과 3등은 환불과 적립 문단이라 상관이 없어요. 질문을 조금만 바꿔도 순서가 뒤집힐 수 있어요.", 4))
+o.append(outline(3, X(lo) - 26, AY - 40, X(hi) - X(lo) + 46, 80, ERR, 3, 14, dash=True))
+o.append(p(f"position:absolute;left:{(X(lo) + X(hi)) / 2 - 320:.0f}px;top:{AY - 110}px;width:640px;text-align:center;font-size:30px;font-weight:700;color:{ERR};white-space:nowrap",
+           e(f"애기 질문의 1~3등: {lo:.3f}, {abv[1][0]:.3f}, {hi:.3f}"), fade(3)))
+o.append(caption(800, "2등과 3등은 환불과 적립 문단이라 상관이 없어요. 질문을 조금만 바꿔도 순서가 뒤집힐 수 있어요.", 4))
 d.save("baby_close", o, f"세 질문의 거리를 한 선 위에 놓았어요. 생일 질문의 1등은 0.366, 와이파이는 0.510이에요. 애기 질문은 1등 seats.md 3번이 {lo:.3f}, 2등 환불 문단이 {abv[1][0]:.3f}, 3등 적립 문단이 {hi:.3f}로 거의 붙어 있어요. 1등은 맞았지만 아슬아슬하게 맞은 거예요. 2등과 3등은 애기와 상관없는 문단인데도 세 개 안에 들어왔어요. 이런 조각이 모델에게 같이 넘어가면 답이 흔들릴 수 있어요. 낱말 검색과 섞어 찾기, 다시 순위 매기기는 6강, 이런 질문이 얼마나 되는지 세는 방법은 7강에서 해요." + RUNN)
 
 # =====================================================================================================================
@@ -318,19 +328,32 @@ import random  # noqa: E402
 rnd = random.Random(7)
 pts = [(rnd.uniform(1060, 1780), rnd.uniform(250, 820)) for _ in range(40)]
 for k, (x, y) in enumerate(pts[:18]):
-    o.append(dot(96 + (k % 6) * 140 + 60, 300 + (k // 6) * 140, "", DB, rise(1) + DELAY(k * 20), fs=12))
-o.append(p(f"position:absolute;left:96px;top:220px;font-size:28px;font-weight:700;color:{SUB}", "Seq Scan: 18줄을 하나씩 다 재요", fade(1)))
+    o.append(ball(130 + (k % 6) * 145, 320 + (k // 6) * 220, 16, DB, rise(1) + DELAY(k * 20)))
+o.append(p(f"position:absolute;left:96px;top:200px;font-size:28px;font-weight:700;color:{SUB}", "Seq Scan: 18줄을 하나씩 다 재요", fade(1)))
 o.append(p(f"position:absolute;left:1060px;top:200px;font-size:28px;font-weight:700;color:{SUB}", "HNSW: 이웃끼리 이은 길을 따라가요", fade(2)))
-near = sorted(pts, key=lambda q_: (q_[0] - 1500) ** 2 + (q_[1] - 560) ** 2)
-lines = []
+lines, link = [], {q_: set() for q_ in pts}
 for (x, y) in pts:
     nb = sorted(pts, key=lambda q_: (q_[0] - x) ** 2 + (q_[1] - y) ** 2)[1:3]
     for (x2, y2) in nb:
         lines.append(f'<path d="M{x:.0f},{y:.0f} L{x2:.0f},{y2:.0f}"/>')
-o.append(f'<svg{fade(2)} viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none"><g stroke="#C9D3C4" stroke-width="2" fill="none">{"".join(lines)}</g></svg>')
+        link[(x, y)].add((x2, y2))
+        link[(x2, y2)].add((x, y))
+o.append(f'<svg{fade(2)} viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none"><g stroke="#B4C4B0" stroke-width="3" fill="none">{"".join(lines)}</g></svg>')
 for (x, y) in pts:
-    o.append(dot(x, y, "", "#9DBFA6", fade(2), fs=10))
-path = [pts[0]] + near[6:3:-1] + near[:1]
+    o.append(ball(x, y, 11, "#9DBFA6", fade(2)))
+gap = lambda q_: (q_[0] - 1500) ** 2 + (q_[1] - 560) ** 2  # noqa: E731
+path = [min(pts, key=lambda q_: (q_[0] - 1110) ** 2 + (q_[1] - 302) ** 2)]
+seen = {path[0]: None}
+for q_ in path:  # breadth first along the drawn links, so the purple route never leaves them
+    for n_ in sorted(link[q_]):
+        if n_ not in seen:
+            seen[n_] = q_
+            path.append(n_)
+goal = min(seen, key=gap)
+path = [goal]
+while seen[path[-1]]:
+    path.append(seen[path[-1]])
+path.reverse()
 o.append(f'<svg{WIPE(3)} viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none"><path d="M' + " L".join(f"{x:.0f},{y:.0f}" for x, y in path) + f'" stroke="{DIST}" stroke-width="5" fill="none"/></svg>')
 o.append(dot(1500, 560, "질문", Q, rise(3), fs=20))
 o.append(caption(880, "수만 줄이어도 몇십 번만 재고 끝나요. 대신 아주 가끔 진짜 1등을 놓칠 수 있어요(근사 검색).", 4))
@@ -340,7 +363,7 @@ EX = SRC("explain.py")
 EX = EX[EX.index("    conn.execute(\n        \"CREATE INDEX"):EX.index("    for op")].rstrip()
 EX = "\n".join(l[4:] for l in EX.split("\n"))
 o = d.page("idx_code", "6. 인덱스", "vector_cosine_ops는 <=>로 찾을 때 쓰는 인덱스예요".replace("<", "&lt;").replace(">", "&gt;"))
-c = Code(96, 200, 1728, EX, title="explain.py", fs=26, sid="idx_code")
+c = Code(96, 200, 1728, EX, title="explain.py", fs=26, sid="idx_code", lh=1.9)
 o.append(c.html())
 i_h = c.find("USING hnsw")
 o.append(c.mark(1, i_h, "USING hnsw", DB))
@@ -349,30 +372,30 @@ o.append(c.box(3, c.find("enable_seqscan"), "SET enable_seqscan = off", ERR))
 o.append(c.tag(3, c.find("enable_seqscan"), "연습할 때만", ERR))
 D10 = T10[0].split("\n")
 di = D10.index("Indexes:")
-t = Term(96, 200 + c.h + 40, 1728, [("cmd", "\\d chunks")] + [("dim", "  …")] + out_rows("\n".join(D10[di:])), fs=26, title="psql · 만든 뒤 표 정보의 Indexes 부분", sid="idx_code")
+t = Term(96, 200 + c.h + 40, 1728, [("cmd", "\\d chunks")] + [("dim", "  …")] + out_rows("\n".join(D10[di:])), fs=30, lh=1.7, title="psql · 만든 뒤 표 정보의 Indexes 부분", sid="idx_code")
 o.append(f'<div{rise(4)}>' + t.html() + '</div>')
 o.append(t.mark(4, t.find("hnsw"), "hnsw (embedding vector_cosine_ops)", DIST))
 d.save("idx_code", o, "explain.py에서 인덱스를 만들어요. USING hnsw로 HNSW 인덱스를 고르고, 괄호 안에 어느 칸에 어떤 거리로 만들지 적어요. vector_cosine_ops는 코사인 거리, <=>로 찾을 때 쓰는 인덱스라는 뜻이에요. 직선 거리용은 vector_l2_ops예요. 다음 줄의 SET enable_seqscan = off는 다 훑기를 끄는 설정이에요. 다음 장에서 볼 것처럼 줄이 18개뿐이면 PostgreSQL이 인덱스를 안 쓰고 다 훑어서, 인덱스를 쓰는 모습을 보려고 연습할 때만 꺼요. 실제 서비스에서는 끄지 않아요. 아래는 만든 뒤 \\d chunks로 본 표 정보의 마지막 부분이에요." + RUNP)
 
 o = d.page("idx_seq", "6. 인덱스", "줄이 18개뿐이면 PostgreSQL은 인덱스가 있어도 다 훑어요")
-t = Term(96, 200, 1728, [("cmd", "# 다 훑기를 끄지 않고 EXPLAIN SELECT id FROM chunks ORDER BY embedding <=> %s LIMIT 3")] + out_rows(O("148-12")), fs=28, title="파이썬", sid="idx_seq")
+t = Term(96, 200, 1728, [("cmd", "# 다 훑기를 끄지 않고 EXPLAIN SELECT id FROM chunks ORDER BY embedding <=> %s LIMIT 3")] + out_rows(O("148-12")), fs=27, lh=2.0, title="파이썬", sid="idx_seq")
 o.append(t.html())
 o.append(t.box(1, t.find("Seq Scan"), "Seq Scan on chunks", DB))
 o.append(t.mark(2, t.find("Seq Scan"), "cost=0.00..1.22", TOK))
 o.append(t.box(3, t.find("Sort  "), "Sort", DB))
-ny = 200 + t.h + 70
+ny = 200 + t.h + 80
 for k, (h, s_, col) in enumerate((("Seq Scan", "18줄을 다 읽어요", DB), ("Sort", "거리순으로 세워요", DB), ("Limit", "앞에서 3줄", DB))):
     x = 96 + k * 600
-    o.append(nbox(x, ny, 480, 130, h, col, s_, order=4, fs=32, attrs=DELAY(k * 120)))
+    o.append(nbox(x, ny, 480, 150, h, col, s_, order=4, fs=32, attrs=DELAY(k * 120)))
     if k < 2:
-        o.append(arrow(x + 488, ny + 65, x + 592, ny + 65, col, 4, 5, 16))
-o.append(caption(ny + 170, "PostgreSQL이 비용(cost)을 따져 더 싼 쪽을 골라요. 줄이 많아지면 같은 SQL이 저절로 인덱스를 써요.", 4))
+        o.append(arrow(x + 488, ny + 75, x + 592, ny + 75, col, 4, 5, 16))
+o.append(caption(ny + 200, "PostgreSQL이 비용(cost)을 따져 더 싼 쪽을 골라요. 줄이 많아지면 같은 SQL이 저절로 인덱스를 써요.", 4))
 d.save("idx_seq", o, "인덱스를 만든 표에 다 훑기를 끄지 않고 EXPLAIN을 붙였어요. EXPLAIN은 SQL을 실행하지 않고 어떻게 찾을지 계획만 보여 줘요. 아래에서 위로 읽어요. Seq Scan으로 18줄을 다 읽고, Sort로 거리순으로 세우고, Limit으로 세 줄만 가져와요. 인덱스가 있는데도 안 썼어요. 줄이 18개뿐이면 다 읽는 비용이 1.22로 아주 싸서 PostgreSQL이 이쪽을 골라요. 줄이 수천, 수만 개가 되면 같은 SQL에서 저절로 인덱스를 고르니 SQL을 바꿀 필요는 없어요." + RUNN)
 
 E7 = O("148-07").split("\n\n")
 o = d.page("idx_ops", "6. 인덱스", "&lt;=&gt;는 인덱스를 쓰고, &lt;-&gt;는 못 써서 다 훑어요")
-t1 = Term(96, 200, 1728, out_rows(E7[0]), fs=21, title="uv run explain.py · 앞부분", sid="idx_ops")
-t2 = Term(96, 200 + t1.h + 26, 1728, out_rows(E7[1]), fs=21, title="뒷부분", sid="idx_ops")
+t1 = Term(96, 200, 1728, out_rows(E7[0]), fs=26, lh=1.6, title="uv run explain.py · 앞부분", sid="idx_ops")
+t2 = Term(96, 200 + t1.h + 26, 1728, out_rows(E7[1]), fs=26, lh=1.6, title="뒷부분", sid="idx_ops")
 o += [t1.html(), t2.html()]
 o.append(t1.box(1, t1.find("Index Scan"), "Index Scan using chunks_embedding_idx", DIST))
 o.append(t2.box(2, t2.find("Seq Scan"), "Seq Scan on chunks", ERR))
@@ -386,14 +409,14 @@ d.save("idx_ops", o, "explain.py를 돌린 결과예요. 다 훑기를 끈 채�
 # =====================================================================================================================
 E8 = O("148-08").strip("`").strip()
 o = d.page("e_list", "7. 오류와 실제 상황", "리스트를 그대로 넘기면 숫자 배열로 읽어서 <=>가 없다고 해요".replace("<", "&lt;").replace(">", "&gt;"))
-t = Term(96, 200, 1728, [("cmd", "# conn.execute('SELECT id FROM chunks ORDER BY embedding <=> %s LIMIT 1', ([0.1] * 1024,))"), ("err", E8)], fs=30, title="파이썬 · 마지막 줄", sid="e_list")
+t = Term(96, 200, 1728, [("cmd", "# conn.execute('SELECT id FROM chunks ORDER BY embedding <=> %s LIMIT 1', ([0.1] * 1024,))"), ("err", E8)], fs=30, lh=2.2, title="파이썬 · 마지막 줄", sid="e_list")
 o.append(t.html())
 o.append(t.mark(1, 0, "[0.1] * 1024", ERR))
 o.append(t.box(2, t.find("double precision[]"), "double precision[]", ERR))
-fx = Code(96, 200 + t.h + 40, 1728, "register_vector(conn)\nconn.execute(\"… ORDER BY embedding <=> %s LIMIT 1\", (Vector(q),))", title="고치기", lang="py", fs=34, sid="e_list")
+fx = Code(96, 200 + t.h + 60, 1728, "register_vector(conn)\nconn.execute(\"… ORDER BY embedding <=> %s LIMIT 1\", (Vector(q),))", title="고치기", lang="py", fs=40, sid="e_list", lh=2.2)
 o.append(f'<div{rise(3)}>' + fx.html() + '</div>')
 o.append(fx.mark(3, 1, "Vector(q)", VEC))
-o.append(caption(fx.top + fx.h + 44, "벡터는 늘 Vector()로 감싸서 넘기고, 연결마다 register_vector()를 불러요.", 4))
+o.append(caption(fx.top + fx.h + 60, "벡터는 늘 Vector()로 감싸서 넘기고, 연결마다 register_vector()를 불러요.", 4))
 d.save("e_list", o, "파이썬 리스트를 Vector로 감싸지 않고 그대로 넘기면 이 오류가 나요. psycopg는 숫자 리스트를 PostgreSQL의 숫자 배열, double precision 배열로 보내요. vector와 숫자 배열 사이에는 <=> 연산자가 없으니 operator does not exist라고 해요. Vector로 감싸면 pgvector 패키지가 vector 값으로 바꿔서 보내요. register_vector도 연결마다 한 번 불러야 해요. 화면은 Traceback의 마지막 줄만 보여 줬어요." + RUNP, part=("p7", "오류와 실제 상황"))
 
 o = d.page("x_scale", "7. 오류와 실제 상황", "문서가 수만 건이면 인덱스, 다시 넣기, 거르기를 챙겨요")
@@ -401,8 +424,8 @@ rows_ = [["줄이 수만 개", "질문마다 다 훑으면 느려요", "HNSW 인
          ["문서 하나가 바뀜", "옛 조각과 새 조각이 섞여요", "DELETE … WHERE source = 그 파일, 다시 INSERT"],
          ["임베딩 모델 바꿈", "차원이 다르거나 비교가 안 돼요", "표를 새로 만들고 모두 다시 임베딩"],
          ["부서별 문서", "다른 부서 조각이 끼어요", "꼬리표 칸과 WHERE로 먼저 거르기 (6강)"]]
-o.append(table(96, 210, 1728, [("상황", 360), ("그냥 두면", 560), ("이렇게", 808)], rows_, fs=28, rowh=118, mono_cols=(), colors={(0, 2): DB, (1, 2): DB, (2, 2): DB, (3, 2): DB}, attrs=STAGGER(1, 90)))
-o.append(caption(210 + table_h(rows_, 118) + 40, "벡터는 PostgreSQL 표의 한 칸이라, 지금까지 배운 SQL로 지우고, 고치고, 거를 수 있어요.", 2))
+o.append(table(96, 210, 1728, [("상황", 360), ("그냥 두면", 560), ("이렇게", 808)], rows_, fs=30, rowh=135, mono_cols=(), colors={(0, 2): DB, (1, 2): DB, (2, 2): DB, (3, 2): DB}, attrs=STAGGER(1, 90)))
+o.append(caption(210 + table_h(rows_, 135) + 40, "벡터는 PostgreSQL 표의 한 칸이라, 지금까지 배운 SQL로 지우고, 고치고, 거를 수 있어요.", 2))
 d.save("x_scale", o, "회사 문서 수만 건을 넣는다면 몇 가지가 더 필요해요. 줄이 많으면 오늘 만든 HNSW 인덱스가 제 몫을 해요. 문서 하나가 바뀌면 그 파일의 옛 조각을 source 꼬리표로 지우고 새 조각을 넣어요. 임베딩 모델을 바꾸면 차원이 달라질 수 있으니 표를 새로 만들고 모두 다시 임베딩해요. 부서별로 볼 수 있는 문서가 다르면 꼬리표 칸을 두고 WHERE로 먼저 걸러요. 이건 6강에서 해요. 벡터 전용 데이터베이스와 달리 쓰던 PostgreSQL이라, 지금까지 배운 SQL을 그대로 써요.")
 
 # =====================================================================================================================
@@ -414,7 +437,7 @@ d.trouble([['ERROR:  type "vector" does not exist', "확장을 켜지 않았어�
            ["Bind for 0.0.0.0:5432 failed: port is already allocated", "Docker와 데이터베이스 6강의 pg 컨테이너가 5432번을 써요", "docker stop pg, 또는 -p 5433:5432와 DSN 포트"],
            ["psycopg.OperationalError: … Connection refused", "vdb 컨테이너가 꺼져 있어요", "docker start vdb"],
            ["EXPLAIN에 Seq Scan만 나와요", "줄이 적거나 인덱스와 연산자가 달라요", "줄이 적으면 그대로, 연산자와 ops 맞추기"]],
-          "오늘 만난 오류와 증상이에요. 위 세 줄은 오늘 실제로 받은 메시지예요. 포트와 연결 오류는 README의 문제 해결 표에서 옮겼어요. 마지막 줄은 오류가 아니라 정상일 수도 있으니 줄 수부터 봐요.", fs=21, rowh=96)
+          "오늘 만난 오류와 증상이에요. 위 세 줄은 오늘 실제로 받은 메시지예요. 포트와 연결 오류는 README의 문제 해결 표에서 옮겼어요. 마지막 줄은 오류가 아니라 정상일 수도 있으니 줄 수부터 봐요.", fs=23, rowh=108)
 d.recap([("벡터 칸이 필요해요", "CREATE EXTENSION", "CREATE EXTENSION IF NOT EXISTS vector", DB),
          ("조각과 벡터를 저장", "INSERT … %s", "VALUES (%s, %s, %s, %s, %s)", DB),
          ("파이썬 벡터 넘기기", "Vector()", "register_vector(conn); Vector(q)", VEC),

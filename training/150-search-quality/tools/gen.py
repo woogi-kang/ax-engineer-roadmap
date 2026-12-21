@@ -69,10 +69,10 @@ def chunk_name(line):
 # cover
 # =====================================================================================================================
 art = [chip(1120, 280, "스콘", Q, rise(1), fs=34, mono=False),
-       arrow(1210, 300, 1330, 250, SRC, 2, 4, 14), arrow(1210, 330, 1330, 380, SC, 2, 4, 14),
-       chip(1350, 222, "뜻으로 1 2 3 4 5", SRC, rise(2), fs=24, bg="#252C3A"),
-       chip(1350, 350, "글자로 1 2 3", SC, rise(2), fs=24, bg="#252C3A"),
-       arrow(1560, 410, 1560, 486, "#5FD3D9", 3, 4, 14),
+       arrow(1232, 300, 1336, 254, LT[SRC], 2, 4, 14), arrow(1232, 326, 1336, 372, LT[SC], 2, 4, 14),
+       chip(1350, 222, "뜻으로 1 2 3 4 5", LT[SRC], rise(2), fs=24, bg="#252C3A"),
+       chip(1350, 350, "글자로 1 2 3", LT[SC], rise(2), fs=24, bg="#252C3A"),
+       arrow(1445, 412, 1445, 488, "#5FD3D9", 3, 4, 14),
        chip(1350, 500, "allergy.md#2  1등", "#5FD3D9", rise(3), fs=28, bg="#252C3A")]
 d.cover(["섞어 찾기, 거르기,", "다시 고르기"], ["뜻으로 찾기가 놓친 조각을", "글자와 순위와 모델로 되찾아요"], art,
         "오늘은 4강의 검색을 단단하게 만들어요. 오른쪽 그림처럼 스콘 한 낱말로 물으면 뜻으로 찾기는 엉뚱한 조각을 1등으로 가져와요. 글자로 찾기를 하나 더 돌리고 두 결과를 순위로 섞으면, 스콘이 든 알레르기 안내 조각이 1등으로 올라와요. 그 앞뒤로 찾을 범위를 줄이는 거르기와, 후보를 모델이 다시 점수 매기는 리랭크도 붙여요. 네 장치 모두 오늘 실제로 돌린 결과로 봐요.")
@@ -83,9 +83,9 @@ d.cover(["섞어 찾기, 거르기,", "다시 고르기"], ["뜻으로 찾기가
 cmp_ = O("150-03").split("\n")
 o = d.page("scone", "1. 들어가기", "'스콘' 한 낱말로 물으면 뜻으로 찾기가 엉뚱한 1등을 줘요")
 o.append(chip(96, 210, "질문: 스콘", Q, "", fs=34, mono=False))
-o.append(doc_card(96, 320, 820, "뜻으로 찾기 1등 · seats.md#1", MAN["seats.md#1"], GRAY, rise(1)))
-o.append(doc_card(1004, 320, 820, "정답 조각 · allergy.md#2", MAN["allergy.md#2"], SRC, rise(2), word="스콘", order=3))
-o.append(caption(700, "낱말 하나짜리 질문은 뜻을 담을 문장이 없어서, 벡터가 엉뚱한 조각과 가까워지기도 해요.", 3))
+o.append(doc_card(96, 320, 820, "뜻으로 찾기 1등 · seats.md#1", MAN["seats.md#1"], GRAY, rise(1), fs=34))
+o.append(doc_card(1004, 320, 820, "정답 조각 · allergy.md#2", MAN["allergy.md#2"], SRC, rise(2), fs=34, word="스콘", order=3))
+o.append(caption(680, "낱말 하나짜리 질문은 뜻을 담을 문장이 없어서, 벡터가 엉뚱한 조각과 가까워지기도 해요.", 3))
 d.save("scone", o, "스콘이라는 한 낱말로 4강의 뜻으로 찾기를 돌렸더니 와이파이와 콘센트 이야기가 든 seats.md#1이 1등으로 왔어요. 스콘이 들어간 문단은 알레르기 안내의 둘째 문단인데 1등이 아니었어요. 임베딩은 문장의 뜻을 숫자로 바꾸는데, 낱말 하나짜리 질문은 기댈 문장이 거의 없어요. 손님은 메뉴 이름, 금액, 상품 번호처럼 낱말 하나로 자주 물어요. 이런 질문에는 글자가 똑같은 조각을 찾는 방법이 더 잘 맞아요. 오늘은 그 방법을 붙이고, 두 방법을 섞어요." + RUNE, part=("p1", "들어가기"))
 
 o = d.page("plan", "1. 들어가기", "오늘은 찾기 앞뒤에 장치 네 개를 붙여요")
@@ -119,7 +119,7 @@ VS = '''def vector_search(conn, question: str, k: int = 5, source: str = "") -> 
     sql = "SELECT id, source, no, content FROM chunks ORDER BY embedding <=> %s LIMIT %s"
     return conn.execute(sql, (q, k)).fetchall()'''
 o = d.page("filter_code", "2. 거르기", "source를 주면 WHERE를 붙여 그 파일 안에서만 찾아요")
-c = Code(96, 210, 1728, VS, title="hybrid.py", fs=24, sid="filter_code")
+c = Code(96, 210, 1728, VS, title="hybrid.py", fs=30, sid="filter_code")
 o.append(c.html())
 o.append(c.mark(1, 0, 'source: str = ""', SET))
 o.append(c.band(2, 4, 4, SET, 0.3))
@@ -130,7 +130,7 @@ o.append(why("앱이 손님이 어느 화면에서 물었는지 알면, 다른 �
 d.save("filter_code", o, "4강의 검색 함수에 source 매개변수를 더했어요. 기본값은 빈 글자라서, 아무것도 안 주면 4강과 똑같이 전체에서 찾아요. source를 주면 WHERE source = %s를 붙여요. 3강에서 조각마다 붙인 파일 이름 꼬리표가 여기서 쓰여요. 먼저 그 파일의 조각만 남기고, 남은 조각을 거리 순서로 줄 세워요. 값은 4강처럼 %s 자리에 따로 넘겨요. 질문 글을 SQL에 직접 끼우지 않아요.", part=("p2", "거르기"))
 
 o = d.page("filter_run", "2. 거르기", "알레르기 안내 안에서만 찾으면 맞는 조각이 1등이에요")
-t = Term(96, 200, 1728, [("cmd", "uv run filter.py")] + out_rows(O("150-01")), fs=28, title="터미널 · 질문: 케이크 괜찮을까요?", sid="filter_run")
+t = Term(96, 200, 1728, [("cmd", "uv run filter.py")] + out_rows(O("150-01")), fs=34, lh=1.6, title="터미널 · 질문: 케이크 괜찮을까요?", sid="filter_run")
 o.append(t.html())
 o.append(t.mark(1, 2, "refund.md#3", ERR))
 o.append(t.tag(1, 2, "\"케이크\"에 끌렸어요", ERR))
@@ -177,22 +177,22 @@ d.save("trgm_scone", o, "PostgreSQL에는 pg_trgm이라는 확장이 들어 있�
 
 o = d.page("trgm_show", "3. 글자로 찾기", "pg_trgm은 낱말을 글자 세 개씩 묶어 비교해요")
 sh = O("150-05").split("\n")[:4]
-t = Term(96, 200, 1000, [("cmd", "SELECT show_trgm('스콘');")] + out_rows("\n".join(sh)), fs=28, title="psql", sid="trgm_show")
+t = Term(96, 200, 1000, [("cmd", "SELECT show_trgm('스콘');")] + out_rows("\n".join(sh)), fs=36, lh=1.6, title="psql", sid="trgm_show")
 o.append(t.html())
 o.append(t.mark(1, 3, "0xd906aa", SC))
 o.append(t.mark(1, 3, "0xebdfe8", SC))
 o.append(t.mark(1, 3, "0x06f4a2", SC))
 for k, tri in enumerate(("␣␣스", "␣스콘", "스콘␣")):
-    o.append(chip(1180 + 0, 230 + k * 110, tri, SC, rise(2) + DELAY(k * 120), fs=40))
-o.append(tag(1420, 285, "앞에 빈칸 둘, 뒤에 빈칸 하나를 붙여 세 글자씩", SC, 2, w=420, size=26))
-o.append(caption(620, "한글 묶음은 숫자로 찍혀요. 세 묶음이 조각 쪽 묶음과 많이 겹칠수록 점수가 높아요.", 3))
-o.append(caption(720, "그래서 \"스콘\"처럼 글자가 똑같은 낱말에는 강하고, 말을 바꿔 쓰면 겹칠 묶음이 없어요.", 4, color=SUB, size=28))
+    o.append(chip(1180, 206 + k * 130, tri, SC, rise(2) + DELAY(k * 120), fs=50))
+o.append(tag(1430, 360, "앞에 빈칸 둘, 뒤에 빈칸 하나를 붙여 세 글자씩", SC, 2, w=394, size=26))
+o.append(caption(650, "한글 묶음은 숫자로 찍혀요. 세 묶음이 조각 쪽 묶음과 많이 겹칠수록 점수가 높아요.", 3))
+o.append(caption(730, "그래서 \"스콘\"처럼 글자가 똑같은 낱말에는 강하고, 말을 바꿔 쓰면 겹칠 묶음이 없어요.", 4, color=SUB, size=30))
 d.save("trgm_show", o, "pg_trgm의 trgm은 trigram, 글자 세 개 묶음이라는 뜻이에요. show_trgm()으로 스콘을 어떻게 묶는지 봤어요. 낱말 앞에 빈칸 두 개, 뒤에 빈칸 하나를 붙인 뒤 세 글자씩 잘라요. 그래서 오른쪽처럼 세 묶음이 생겨요. 영어 묶음은 글자 그대로 보이는데, 한글 묶음은 이렇게 숫자로 바꿔 찍혀요. 세 숫자와 오른쪽 세 묶음의 짝은 화면에서 알 수 없어서 따로 잇지 않았어요. 조각도 같은 방법으로 묶고, 겹치는 묶음이 많을수록 점수가 높아요." + RUNE)
 
 o = d.page("trgm_last", "3. 글자로 찾기", "'라스트 오더'는 매뉴얼의 '마지막 주문'과 글자가 안 겹쳐요")
 sl = O("150-05").split("\n")[5:]
 SQL2 = "SELECT source, no, round(word_similarity('라스트 오더', content)::numeric, 2) AS score\nFROM chunks ORDER BY score DESC LIMIT 3;"
-t = Term(96, 200, 1728, [("cmd", l) for l in SQL2.split("\n")] + out_rows("\n".join(sl)), fs=26, title="psql", sid="trgm_last")
+t = Term(96, 200, 1728, [("cmd", l) for l in SQL2.split("\n")] + out_rows("\n".join(sl)), fs=29, title="psql", sid="trgm_last")
 o.append(t.html())
 for k in range(3):
     o.append(t.mark(1, t.find("0.14", k), "0.14", SC))
@@ -207,7 +207,7 @@ KS = '''def keyword_search(conn, question: str, k: int = 5) -> list[tuple]:
              ORDER BY word_similarity(%s, content) DESC LIMIT %s"""
     return conn.execute(sql, (question, question, k)).fetchall()'''
 o = d.page("keyword_code", "3. 글자로 찾기", "keyword_search()는 0.3보다 높은 조각만 가져와요")
-c = Code(96, 210, 1728, KS, title="hybrid.py", fs=26, sid="keyword_code")
+c = Code(96, 210, 1728, KS, title="hybrid.py", fs=30, lh=2.2, sid="keyword_code")
 o.append(c.html())
 o.append(c.mark(1, 2, "> 0.3", SET))
 o.append(c.tag(1, 2, "이보다 낮으면 버려요", SET))
@@ -215,14 +215,14 @@ o.append(c.mark(2, 3, "DESC", SC))
 o.append(c.tag(2, 3, "점수가 큰 순서", SC))
 o.append(c.mark(3, 4, "(question, question, k)", SET))
 o.append(c.tag(3, 4, "%s가 세 개라 질문을 두 번 넘겨요", SET))
-o.append(caption(210 + c.h + 50, "돌려주는 모양은 vector_search()와 같은 (id, source, no, content)예요. 그래야 다음 파트에서 둘을 섞어요.", 4))
+o.append(caption(210 + c.h + 56, "돌려주는 모양은 vector_search()와 같은 (id, source, no, content)예요. 그래야 다음 파트에서 둘을 섞어요.", 4))
 d.save("keyword_code", o, "글자로 찾기를 함수로 만들었어요. WHERE에서 점수가 0.3보다 높은 조각만 남기고, 점수가 큰 순서로 k개를 가져와요. 0.3은 이 매뉴얼로 몇 번 돌려 보고 정한 값이에요. 라스트 오더처럼 0.14밖에 안 되는 조각은 여기서 버려져서 결과가 비어요. %s 자리가 질문, 질문, k로 세 개라서 질문을 두 번 넘겨요. 돌려주는 줄 모양을 vector_search()와 똑같이 맞춘 게 중요해요. 다음 파트의 rrf()가 두 결과를 같은 방법으로 읽어요.")
 
 # =====================================================================================================================
 # part 4: 섞기
 # =====================================================================================================================
 o = d.page("compare", "4. 섞기", "두 검색의 1등이 다르면 섞은 결과는 어느 쪽일까요")
-t = Term(96, 200, 1728, [("cmd", "uv run compare.py")] + out_rows(O("150-03")), fs=26, title="터미널", sid="compare")
+t = Term(96, 200, 1728, [("cmd", "uv run compare.py")] + out_rows(O("150-03")), fs=30, lh=1.75, title="터미널", sid="compare")
 o.append(t.html())
 for nm in ("스콘", "2만 원", "테라스"):
     i = t.find(nm + " |")
@@ -232,11 +232,11 @@ i = t.find("라스트 오더 |")
 o.append(t.mark(2, i, "(없음)", SC))
 o.append(t.tag(2, i, "뜻으로 1등이 남았어요", SRC))
 i = t.find("영수증 없어도")
-o.append(t.mark(3, i, "refund.md#2,", A))
+o.append(t.mark(3, i, "refund.md#2", A, nth=1))
 i = t.find("10분 |")
-o.append(t.ring(4, i, "groups.md#1,", ERR))
+o.append(t.box(4, i, "groups.md#1", ERR, nth=1, pad=3, width=3))
 o.append(t.tag(4, i, "맞는 건 refund.md#1", ERR))
-o.append(caption(200 + t.h + 40, "여섯 중 다섯은 맞는 조각이 1등이에요. 틀린 \"10분\"은 5파트에서 바로잡아요.", 5))
+o.append(caption(200 + t.h + 48, "여섯 중 다섯은 맞는 조각이 1등이에요. 틀린 \"10분\"은 5파트에서 바로잡아요.", 5))
 d.save("compare", o, "여섯 질문을 두 방법으로 찾고 섞은 결과예요. 스콘, 2만 원, 테라스는 뜻으로 찾은 1등이 틀렸지만 글자로 찾은 1등이 맞았고, 섞은 결과도 맞는 조각이 1등이에요. 라스트 오더는 글자로는 하나도 못 찾았는데, 뜻으로 찾은 1등이 그대로 남았어요. 영수증 없어도 환불은 글자로 찾기가 영수증이 든 와이파이 조각을 가져왔지만, 섞으면 뜻으로 찾은 환불 조각이 1등이에요. 10분은 섞은 결과의 1등이 단체 주문 조각이라 틀렸어요. 다음 장들에서 섞는 방법과 10분이 왜 틀렸는지 봐요." + RUNE, part=("p4", "섞기"))
 
 RRF = '''def rrf(*result_lists: list[tuple], k: int = 60) -> list[tuple]:
@@ -250,7 +250,7 @@ RRF = '''def rrf(*result_lists: list[tuple], k: int = 60) -> list[tuple]:
     order = sorted(scores, key=lambda chunk_id: scores[chunk_id], reverse=True)
     return [rows[chunk_id] for chunk_id in order]'''
 o = d.page("rrf_code", "4. 섞기", "RRF는 순위마다 1 / (60 + 순위)를 더해요")
-c = Code(96, 196, 1728, RRF, title="hybrid.py", fs=26, sid="rrf_code")
+c = Code(96, 196, 1728, RRF, title="hybrid.py", fs=28, lh=1.8, sid="rrf_code")
 o.append(c.html())
 o.append(c.lsp(1, 0, 1))
 o.append(c.tag(1, 0, "결과 리스트를 몇 개든 받아요", SET))
@@ -265,7 +265,7 @@ d.save("rrf_code", o, "RRF는 Reciprocal Rank Fusion, 순위의 역수를 더해
 
 o = d.page("rrf_calc", "4. 섞기", "'10분'은 0.0005 차이로 단체 주문 조각이 이겼어요")
 r6 = O("150-06").split("\n")
-t = Term(96, 196, 1728, out_rows("\n".join(r6)), fs=28, title="출력 · 질문: 10분", sid="rrf_calc")
+t = Term(96, 196, 1728, out_rows("\n".join(r6)), fs=30, title="출력 · 질문: 10분", sid="rrf_calc")
 o.append(t.html())
 o.append(t.mark(1, 0, "groups.md#1", SRC))
 o.append(t.mark(1, 0, "refund.md#1", SRC))
@@ -274,10 +274,10 @@ o.append(t.mark(1, 1, "groups.md#1", SC))
 by = 196 + t.h + 50
 for k, (nm, frm, val, col) in enumerate((("groups.md#1", "1/(60+1) + 1/(60+2)", r6[2].split()[1], ERR), ("refund.md#1", "1/(60+4) + 1/(60+1)", r6[3].split()[1], A))):
     y = by + k * 100
-    o.append(p(f"position:absolute;left:96px;top:{y}px;width:300px;font-family:{MONO};font-size:32px;font-weight:700;color:{col};white-space:nowrap", e(nm), rise(2 + k)))
-    o.append(p(f"position:absolute;left:420px;top:{y}px;font-family:{MONO};font-size:32px;color:{INK};white-space:nowrap", e(f"= {frm} = {val}"), rise(2 + k)))
-o.append(tag(1200, by + 32, "뜻으로 1등, 글자로 2등", SRC, 2))
-o.append(tag(1200, by + 132, "뜻으로 4등, 글자로 1등", SC, 3))
+    o.append(p(f"position:absolute;left:96px;top:{y}px;width:300px;font-family:{MONO};font-size:34px;font-weight:700;color:{col};white-space:nowrap", e(nm), rise(2 + k)))
+    o.append(p(f"position:absolute;left:420px;top:{y}px;font-family:{MONO};font-size:34px;color:{INK};white-space:nowrap", e(f"= {frm} = {val}"), rise(2 + k)))
+o.append(tag(1130, by + 23, "뜻으로 1등, 글자로 2등", SRC, 2))
+o.append(tag(1130, by + 123, "뜻으로 4등, 글자로 1등", SC, 3))
 o.append(caption(by + 220, "두 검색이 반대로 1등을 줬어요. 이럴 땐 순위만 보는 RRF가 어느 쪽이 맞는지 알 수 없어요.", 4))
 d.save("rrf_calc", o, "10분 질문의 두 순위와 RRF 점수를 찍어 봤어요. 뜻으로 찾기는 10잔 이상 단체 주문 조각을 1등, 10분 안에 다시 만들어 준다는 환불 조각을 4등으로 줬어요. 글자로 찾기는 반대로 환불 조각이 1등, 단체 주문 조각이 2등이에요. 단체 주문은 61분의 1 더하기 62분의 1로 0.03252, 환불은 64분의 1 더하기 61분의 1로 0.03202예요. 0.0005 차이로 단체 주문이 이겼어요. 두 검색이 서로 다른 조각을 1등으로 주면 순위만으로는 판단이 어려워요. 이때 조각 내용을 직접 읽어 보는 리랭크가 필요해요." + RUNE)
 
@@ -291,8 +291,8 @@ for k, ln in enumerate(r7):
     dist, sim = float(ln.split()[2]), float(ln.split()[5])
     y = by + k * 200
     o.append(p(f"position:absolute;left:96px;top:{y}px;font-family:{MONO};font-size:30px;font-weight:700;color:{SRC};white-space:nowrap", e(nm)))
-    o.append(bar(520, y + 60, dist * 600, 40, SRC, 1, label_="거리 (작을수록 가까움)", value=f"{dist}", fs=26))
-    o.append(bar(520, y + 116, sim * 600, 40, SC, 2, label_="글자 점수 (클수록 비슷함)", value=f"{sim}", fs=26))
+    o.append(bar(520, y + 60, dist * 600, 40, SRC, 1, label_="거리 (작을수록 가까움)", value=f"{dist:.3f}", fs=26))
+    o.append(bar(520, y + 116, sim * 600, 40, SC, 2, label_="글자 점수 (클수록 비슷함)", value=f"{sim:.2f}", fs=26))
 o.append(tag(1300, by + 80, "거리는 groups가 가까운데", SRC, 1))
 o.append(tag(1300, by + 336, "글자 점수는 refund가 두 배", SC, 2))
 d.save("units", o, "두 조각의 거리와 글자 점수를 같이 찍었어요. 거리는 작을수록 가깝고, 글자 점수는 클수록 비슷해요. 방향이 반대예요. 크기도 달라요. 거리는 이 매뉴얼에서 대개 0.5에서 0.8 사이를 오가고, 글자 점수는 0부터 1까지 넓게 퍼져요. 두 값을 그대로 더하면 글자 점수 쪽이 결과를 거의 다 정해 버려요. 그래서 RRF는 값을 버리고 순위만 남겨요. 1등은 1등, 2등은 2등으로 같은 저울에 올려요." + RUNE)
@@ -310,7 +310,7 @@ _rr = _rr[:_q - 1] + ['..."""'] + _rr[_d + 1:]
 del _rr[_i]
 RR = "\n".join(_rr)
 o = d.page("rerank_code", "5. 다시 고르기", "후보마다 모델에게 0~3점을 받아 다시 줄 세워요")
-c = Code(96, 196, 1728, RR, title="hybrid.py (질문과 자료 칸은 줄였어요)", fs=19, sid="rerank_code")
+c = Code(96, 196, 1728, RR, title="hybrid.py (질문과 자료 칸은 줄였어요)", fs=22, lh=1.42, sid="rerank_code")
 o.append(c.html())
 o.append(c.mark(1, 1, "Literal[0, 1, 2, 3]", SC))
 o.append(c.tag(1, 1, "이 네 값 말고는 못 와요", SC))
@@ -322,8 +322,8 @@ o.append(c.band(3, isrt, isrt + 1, SC, 0.25))
 o.append(c.tag(3, isrt + 1, "점수 높은 keep개만", SC))
 d.save("rerank_code", o, "리랭크는 후보를 질문과 하나씩 짝지어 모델에게 다시 점수를 받는 거예요. 점수는 LLM API와 프롬프팅 5강의 Literal로 0, 1, 2, 3 네 값만 오게 막았어요. 지시에 점수마다 뜻을 적어 줘서 모델이 기준을 알고 매겨요. for 문이 후보마다 모델을 한 번씩 불러요. 후보가 5개면 5번이에요. 마지막에 점수가 높은 순서로 줄 세워 keep개, 기본 3개만 남겨요. 질문과 자료를 넣는 칸은 화면에서 줄였어요. 파일에는 질문 칸과 doc 칸이 있어요.", part=("p5", "다시 고르기"))
 
-o = d.page("rerank_run", "5. 다시 고르기", "모델이 매긴 점수로 세 질문의 순서가 바뀌었어요")
-t = Term(96, 196, 1728, [("cmd", "uv run rerank_demo.py")] + out_rows(O("150-04")), fs=22, title="터미널", sid="rerank_run")
+o = d.page("rerank_run", "5. 다시 고르기", "모델이 매긴 점수로 세 질문 중 둘의 1등이 바뀌었어요")
+t = Term(96, 196, 1728, [("cmd", "uv run rerank_demo.py")] + out_rows(O("150-04")), fs=24, title="터미널", sid="rerank_run")
 o.append(t.html())
 i = t.find("3점  refund.md#1")
 o.append(t.rows_band(1, i, i, A, 0.25))
@@ -354,15 +354,15 @@ d.save("rerank_10", o, "10분 질문의 후보가 리랭크로 어떻게 움직�
 o = d.page("rerank_cost", "5. 다시 고르기", "리랭크는 질문 하나에 모델을 다섯 번 더 불러요")
 CALLS = [("찾고 섞기", [("ollama.embed", 1, SRC), ("SELECT", 2, SET)]), ("리랭크", [("ollama.chat", 5, A)])]
 for g, (lab, calls) in enumerate(CALLS):
-    y = 250 + g * 230
-    o.append(p(f"position:absolute;left:96px;top:{y + 14}px;width:300px;font-size:34px;font-weight:700;color:{INK};white-space:nowrap", e(lab), rise(1 + g)))
-    x = 420
+    y = 270 + g * 210
+    o.append(p(f"position:absolute;left:96px;top:{y}px;width:220px;line-height:60px;font-size:36px;font-weight:700;color:{INK};white-space:nowrap", e(lab), rise(1 + g)))
+    x = 320
     for nm, n, col in calls:
         for k in range(n):
-            o.append(chip(x, y, nm, col, rise(1 + g) + DELAY(k * 120), fs=26))
-            x += tw(nm, 26) + 32 + 24
-o.append(tag(1590, 480 + 34, "후보 수만큼", A, 2))
-o.append(caption(760, "모델 한 번이 임베딩이나 SQL보다 훨씬 오래 걸려요. 그래서 후보를 5개 안으로 줄이고, 리랭크는 그 몇 개에만 써요.", 3))
+            o.append(chip(x, y, nm, col, rise(1 + g) + DELAY(k * 120), fs=30))
+            x += tw(nm, 30) + 32 + 24
+o.append(tag(1606, 480 + 30, "후보 수만큼", A, 2))
+o.append(caption(700, "모델 한 번이 임베딩이나 SQL보다 훨씬 오래 걸려요. 그래서 후보를 5개 안으로 줄이고, 리랭크는 그 몇 개에만 써요.", 3))
 d.save("rerank_cost", o, "10분 질문 하나를 처리할 때 부르는 것을 세어 봤어요. 찾고 섞는 데는 질문 임베딩 한 번과 SQL 두 번이면 돼요. 리랭크는 섞은 후보 5개마다 4B 모델을 한 번씩, 모두 다섯 번 불러요. 모델은 답을 글자로 써야 해서 한 번 부를 때마다 임베딩이나 SQL보다 훨씬 오래 걸려요. README를 만들 때 이 컴퓨터에서는 질문마다 몇 초씩 더 걸렸어요. 후보 수만큼 느려지니 후보를 늘리지 말고, 리랭크는 꼭 필요할 때만 써요.")
 
 # =====================================================================================================================
@@ -384,7 +384,7 @@ d.save("all_zero", o, "애기 데리고 가도 되냐는 질문에 모델은 후
 o = d.page("e_narrow", "6. 비교와 오류", "source 이름이 틀리면 오류 없이 빈 결과가 와요")
 c = Code(96, 196, 1728, 'vector_search(conn, "케이크 괜찮을까요?", k=3, source="allergy")', title="파이썬", fs=28, sid="e_narrow")
 o.append(c.html())
-o.append(c.ring(1, 0, '"allergy"', ERR))
+o.append(c.box(1, 0, '"allergy"', ERR, pad=1, width=3))
 t = Term(96, 196 + c.h + 28, 1728, out_rows(O("150-09")), fs=30, title="출력", sid="e_narrow")
 o.append(t.html())
 o.append(t.mark(1, 0, "0", ERR))
@@ -396,9 +396,9 @@ d.save("e_narrow", o, "source에 allergy.md 대신 allergy만 넣었어요. 오�
 o = d.page("e_trgm", "6. 비교와 오류", "pg_trgm을 안 켠 데이터베이스면 함수가 없다고 해요")
 c0 = Code(96, 196, 1728, 'keyword_search(conn, "스콘")', title="파이썬 · pg_trgm을 켜지 않은 데이터베이스", fs=26, sid="e_trgm")
 o.append(c0.html())
-t = Term(96, 196 + c0.h + 24, 1728, out_rows(O("150-10")), fs=22, title="출력", sid="e_trgm")
+t = Term(96, 196 + c0.h + 24, 1728, out_rows(O("150-10")), fs=25, title="출력", sid="e_trgm")
 o.append(t.html())
-o.append(t.box(1, 0, "word_similarity(unknown, text) does not exist", ERR))
+o.append(t.box(1, 0, "word_similarity(unknown, text) does not exist", ERR, pad=6))
 fx = Code(96, 196 + c0.h + 24 + t.h + 40, 1728, "docker exec -it vdb psql -U postgres\nCREATE EXTENSION IF NOT EXISTS pg_trgm;", title="고치기", lang="sh", fs=28, sid="e_trgm")
 o.append(f'<div{rise(2)}>' + fx.html() + '</div>')
 o.append(caption(196 + c0.h + 24 + t.h + 40 + fx.h + 36, "확장은 데이터베이스마다 따로 켜요. 컨테이너를 새로 만들었다면 한 번 더 켜요.", 3))
@@ -436,7 +436,8 @@ d.trouble([["UndefinedFunction: function word_similarity(unknown, text) does not
            ["글자로 찾기 결과가 늘 비어요", "기준 0.3이 높거나 질문이 길어요", "기준을 낮추거나 낱말만 넘기기"],
            ["두 검색이 1등을 반대로 줘요", "순위만으로는 못 가려요", "리랭크로 후보를 다시 읽기"],
            ["리랭크가 너무 느려요", "후보 수만큼 모델을 불러요", "후보를 5개 안으로, 필요한 질문에만"]],
-          "오늘 만난 증상과 오류를 모았어요. 첫 줄은 실제 오류 메시지라 그대로 찾으면 돼요. 둘째 줄은 오류가 안 나서 더 조심해야 해요. 나머지 세 줄은 결과가 이상할 때 어느 장치를 볼지예요.")
+          "오늘 만난 증상과 오류를 모았어요. 첫 줄은 실제 오류 메시지라 그대로 찾으면 돼요. 둘째 줄은 오류가 안 나서 더 조심해야 해요. 나머지 세 줄은 결과가 이상할 때 어느 장치를 볼지예요.",
+          cols=(("메시지·증상", 700), ("원인", 540), ("해결", 488)), fs=25, rowh=116)
 d.recap([("범위를 알 때", "WHERE", "vector_search(conn, q, source=\"allergy.md\")", SET),
          ("정확한 낱말로 물을 때", "word_similarity", "keyword_search(conn, q)  # > 0.3", SC),
          ("두 결과를 합칠 때", "rrf()", "rrf(vector_search(…), keyword_search(…))", SET),

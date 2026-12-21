@@ -50,6 +50,15 @@ def paras(name):
     return [x.strip() for x in MANUAL[name].split("\n\n") if x.strip() and not x.startswith("#")]
 
 
+def fit_text(s, fs, width, bold=False):
+    """One line that fits width: cut at a character and close with … (boxcheck counts text hidden by a CSS ellipsis)."""
+    if sw(s, fs, bold) <= width:
+        return s
+    while s and sw(s, fs, bold) + fs > width:  # the … falls back to Noto Sans KR, up to 1 em
+        s = s[:-1]
+    return s.rstrip(" ,.") + "…"
+
+
 def para_of(name, needle):
     return next(x for x in paras(name) if needle in x)
 
@@ -134,9 +143,9 @@ d.cover(["모델은 우리", "카페를 몰라요"], ["필요한 문서만 찾�
 # part 1: 들어가기
 # =====================================================================================================================
 o = d.page("hook", "1. 들어가기", "모델은 우리 카페 영업시간을 지어냈어요")
-t1 = Term(96, 200, 1060, [("you", "질문: 합정동 우리 카페 영업시간이 몇 시부터 몇 시까지예요?"), ("ai", H138)], fs=24, title="LLM API와 프롬프팅 1강 · ollama run", sid="hook")
+t1 = Term(96, 200, 1060, [("you", "질문: 합정동 우리 카페 영업시간이 몇 시부터 몇 시까지예요?"), ("ai", H138)], fs=30, lh=1.6, title="LLM API와 프롬프팅 1강 · ollama run", sid="hook")
 h0 = B03[0].split("\n")
-t2 = Term(96, 200 + t1.h + 28, 1060, block_rows(B03[0]), fs=24, title="오늘 · ask()로 그냥 묻기", sid="hook")
+t2 = Term(96, 200 + t1.h + 28, 1060, block_rows(B03[0]), fs=30, lh=1.6, title="오늘 · ask()로 그냥 묻기", sid="hook")
 o += [t1.html(), t2.html()]
 o.append(t1.ring(1, t1.find("11:00"), "평일 11:00~21:00", ERR))
 o.append(t2.ring(2, t2.find("오전 9시"), "오전 9시부터 오후 9시", ERR))
@@ -196,12 +205,12 @@ d.save("ask_code", o, "common.py에는 함수 두 개가 있어요. load_manual�
 
 o = d.page("stroller", "2. 그냥 묻기", "유모차 규칙도 매뉴얼과 다르게 만들어 내요")
 rows = block_rows(B01[1])
-t = Term(96, 200, 1728, rows, fs=22, title="ask()로 그냥 묻기", sid="stroller")
+t = Term(96, 200, 1728, rows, fs=23, lh=1.45, title="ask()로 그냥 묻기", sid="stroller")
 o.append(t.html())
 o.append(t.ring(1, t.find("앞쪽이나 외부"), "앞쪽이나 외부 공간에서 놓아주시면", ERR))
 o.append(t.box(2, t.find("이 답변은"), "이 답변은 친근하면서도 실용적인 정보를 제공하며", ERR))
 sp = para_of("seats.md", "유모차")
-card, ch = doc_card(96, 200 + t.h + 32, 1728, "seats.md", hl(sp, "유모차는 1층 어디든 들어올 수 있어요.", DOC), order=3, fs=30)
+card, ch = doc_card(96, 200 + t.h + 28, 1728, "seats.md", hl(sp, "유모차는 1층 어디든 들어올 수 있어요.", DOC), order=3, fs=30)
 o.append(card)
 d.save("stroller", o, "두 번째 질문은 아기랑 갈 때 유모차를 끌고 들어가도 되느냐예요. 모델은 들어와도 된다면서, 앞쪽이나 외부 공간에 놓아 달라는 규칙을 덧붙였어요. 매뉴얼에는 유모차는 1층 어디든 들어올 수 있다고만 적혀 있어요. 없는 규칙을 하나 만든 거예요. 네모 친 마지막 줄을 보면 모델이 손님에게 답하지 않고 답변 예시를 써 줬다는 설명까지 붙였어요. 질문만 받은 모델은 우리 카페 직원인지, 글 쓰는 도우미인지도 헷갈려요. 이 두 답을 손님에게 그대로 보낼 수는 없어요." + RUNN)
 
@@ -217,8 +226,9 @@ for i, f in enumerate(files):
     inner = (p(f"font-family:{MONO};font-size:28px;font-weight:700;color:{DOC}", e(f))
              + p(f"margin-top:6px;font-size:30px;font-weight:700;color:{INK}", e(head))
              + '<div style="margin-top:16px;display:flex;flex-direction:column;gap:8px">'
-             + "".join(p(f"font-size:23px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"
-                         f"color:{DOC if (f == 'points.md' and '생일' in x_) else SUB};font-weight:{700 if (f == 'points.md' and '생일' in x_) else 400}", e(x_)) for x_ in ps)
+             + "".join(p(f"font-size:23px;line-height:1.4;white-space:nowrap;"
+                         f"color:{DOC if (f == 'points.md' and '생일' in x_) else SUB};font-weight:{700 if (f == 'points.md' and '생일' in x_) else 400}",
+                         e(fit_text(x_, 23, 484, f == "points.md" and "생일" in x_))) for x_ in ps)
              + '</div>' + p(f"margin-top:14px;font-size:22px;color:{GRAY}", f"문단 {len(ps)}개 · {len(MANUAL[f])}자"))
     o.append(f'<div{rise(1)}{DELAY(i * 80)} style="position:absolute;left:{x}px;top:{y}px;width:560px;height:310px;box-sizing:border-box;padding:26px 32px;'
              f'border-radius:16px;background:#FFFFFF;border:2px solid {LINE}">' + inner + '</div>')
@@ -245,11 +255,11 @@ o += [t1.html(), t2.html()]
 o.append(t1.mark(1, t1.find("케이크 한 조각"), "케이크 한 조각을 20% 할인해 드려요", A))
 o.append(t1.mark(1, t1.find("1층 어디든"), "유모차는 1층 어디든 들어올 수 있어요", A))
 o.append(t2.mark(2, t2.find("오전 8시"), "오전 8시부터 오후 9시까지", A))
-o.append(t1.box(3, t1.find("[읽은 토큰 828]"), "[읽은 토큰 828]", TOK))
-o.append(t1.box(3, t1.find("[읽은 토큰 836]"), "[읽은 토큰 836]", TOK))
-o.append(t2.box(3, t2.find("[읽은 토큰"), f"[읽은 토큰 {TOKN['all_h']}]", TOK))
-o.append(caption(200 + t1.h + 28 + t2.h + 40, "답은 맞았어요. 대신 아래 토큰 수를 보세요.", 4))
-d.save("stuff_out", o, f"이번에는 매뉴얼에 적힌 그대로 답해요. 생일 할인은 케이크 한 조각 20퍼센트이고, 회원 앱에 생일을 등록해야 한대요. 유모차는 1층 어디든 들어올 수 있대요. 처음에 지어냈던 영업시간도 같은 방법으로 물었더니 오전 8시부터 오후 9시라고 맞게 답해요. 모델은 그대로인데 프롬프트에 사실을 넣어 주니 그 사실로 답한 거예요. 그런데 칠한 상자의 읽은 토큰을 보세요. 828, 836, {TOKN['all_h']}이에요. 다음 장에서 이 숫자를 비교해요." + RUNN)
+o.append(t1.box(3, t1.find("[읽은 토큰 828]"), "[읽은 토큰 828]", lt(TOK)))
+o.append(t1.box(3, t1.find("[읽은 토큰 836]"), "[읽은 토큰 836]", lt(TOK)))
+o.append(t2.box(3, t2.find("[읽은 토큰"), f"[읽은 토큰 {TOKN['all_h']}]", lt(TOK)))
+o.append(caption(200 + t1.h + 28 + t2.h + 40, "답은 맞았어요. 대신 네모 친 토큰 수를 보세요.", 4))
+d.save("stuff_out", o, f"이번에는 매뉴얼에 적힌 그대로 답해요. 생일 할인은 케이크 한 조각 20퍼센트이고, 회원 앱에 생일을 등록해야 한대요. 유모차는 1층 어디든 들어올 수 있대요. 처음에 지어냈던 영업시간도 같은 방법으로 물었더니 오전 8시부터 오후 9시라고 맞게 답해요. 모델은 그대로인데 프롬프트에 사실을 넣어 주니 그 사실로 답한 거예요. 그런데 네모 친 읽은 토큰을 보세요. 828, 836, {TOKN['all_h']}이에요. 다음 장에서 이 숫자를 비교해요." + RUNN)
 
 o = d.page("tokens", "3. 통째로 붙이기", f"대신 모델이 읽는 토큰이 {TOKN['none']}에서 {TOKN['all']}로 늘어요")
 SC = 1.5
@@ -268,11 +278,11 @@ rows = [("cmd", "# " + E5[0].lstrip("# "))] + out_rows("\n".join(E5[1:]))
 t = Term(96, 200, 1728, rows, fs=24, title="ask()로 보낸 결과", sid="overflow")
 o.append(t.html())
 ei = t.find("7740")
-o.append(t.box(1, ei, "7740 tokens", ERR))
-o.append(t.box(1, t.find("4096 tokens"), "4096 tokens", ERR))
+o.append(t.box(1, ei, "(7740 tokens)", ERR))
+o.append(t.box(1, t.find("4096 tokens"), "(4096 tokens)", ERR))
 by = 200 + t.h + 90
 S2 = 0.19
-o.append(outline(2, 96, by - 24, 4096 * S2, 3 * 96 + 28, TOK, 4, 12, dash=True))
+o.append(outline(2, 86, by - 24, 4096 * S2 + 10, 3 * 96 + 28, TOK, 4, 12, dash=True))
 o.append(label(96 + 4096 * S2 / 2, by - 24, "컨텍스트 창 4096", TOK, 2, size=26, mono=False))
 for k, (lab, n, col) in enumerate((("질문만", TOKN["none"], Q), ("여섯 파일", TOKN["all"], DOC), ("열 벌", 7740, ERR))):
     y = by + 12 + k * 96
@@ -310,7 +320,7 @@ KWOUT = """질문: 생일인 달에 할인이 있나요?
 질문: 애기 데리고 가도 되나요?
 겹친 낱말이 있는 파일이 없어요."""
 rows = [("cmd", "uv run keyword_search.py")] + [("you" if l.startswith("질문") else "out", l) for l in KWOUT.split("\n")]
-t = Term(96, 200, 1728, rows, fs=30, title="터미널", sid="kw_out")
+t = Term(96, 200, 1728, rows, fs=36, lh=1.7, title="터미널", sid="kw_out")
 o.append(t.html())
 o.append(t.mark(1, 2, "points.md", DOC))
 o.append(t.mark(1, 5, "seats.md", DOC))
@@ -352,36 +362,36 @@ def kw_slide(sid, title, q, fname, para_needle):
         if hit:
             o.append(c.mark(3, li, w, DOC))
             x_, y_, ww, hh = c.word(li, w)
-            o.append(arrow(x0 + cw / 2, cy - 8, x_ + ww / 2, y_ + hh + 4, DOC, 3, 4, 16))
+            o.append(arrow(x0 + cw / 2, cy - 8, x_ + ww / 2, c.top + c.h + 6, DOC, 3, 4, 16))
     return o, c, li, cy, xs
 
 
 o, c, li, cy, xs = kw_slide("kw_birthday", "\"생일인\"과 \"생일이\"는 글자가 달라서 안 겹쳐요", KWQ[0], "points.md", "생일")
 for w_file in ("생일이", "할인해"):
     o.append(c.under(4, li, w_file, ERR))
-o.append(tag(xs + 20, cy + 30, "생일인, 할인이는 매뉴얼에 생일이, 할인해로 적혀 있어요", ERR, 4, lead=False, w=1824 - xs - 20))
+o.append(tag(xs + 20, cy + 35, "생일인, 할인이는 매뉴얼에 생일이, 할인해로 적혀 있어요", ERR, 4, lead=False, w=1824 - xs - 20))
 o.append(caption(cy + 170, "네 낱말 중 \"달에\" 하나만 \"달에는\"의 앞부분과 겹쳐서 points.md를 골랐어요.", 5))
 d.save("kw_birthday", o, "첫 질문의 낱말 네 개를 points.md와 하나씩 맞춰 봤어요. 질문의 생일인은 매뉴얼에서 생일이로 적혀 있어요. 사람 눈에는 같은 말이지만 파이썬의 in은 글자가 똑같아야 찾아요. 할인이도 매뉴얼에는 할인해로 적혀 있어서 못 찾았어요. 한국어는 낱말 뒤에 조사와 어미가 붙어서 같은 뜻이 이렇게 여러 글자로 나와요. 남은 달에가 달에는의 앞부분과 겹쳐서 겨우 찾은 거예요. 손님이 매뉴얼과 똑같은 글자로 물어 준다는 보장은 없어요." + PYRUN)
 
 o, c, li, cy, xs = kw_slide("kw_baby", "\"애기\"는 매뉴얼에 없는 글자라 아무 파일도 못 찾아요", KWQ[2], "seats.md", "유모차")
 o.append(c.mark(3, li, "유모차", DIST))
 o.append(c.tag(3, li, "애기와 뜻은 가까워요", DIST))
-o.append(tag(xs + 20, cy + 30, "여섯 파일 어디에도 이 낱말들이 없어요", ERR, 4, lead=False))
+o.append(tag(xs + 20, cy + 35, "여섯 파일 어디에도 이 낱말들이 없어요", ERR, 4, lead=False))
 o.append(caption(cy + 170, "글자 대신 뜻이 가까운지 재는 방법이 필요해요. RAG 2강의 임베딩이 그 일을 해요.", 5))
 d.save("kw_baby", o, "세 번째 질문은 애기 데리고 가도 되나요예요. 애기는 아기를 편하게 부르는 말인데, 매뉴얼 여섯 파일 어디에도 애기라는 글자가 없어요. 데리고, 가도, 되나요도 마찬가지예요. 그래서 겹친 낱말이 0개이고 아무 파일도 못 골랐어요. 사람이라면 애기를 데려간다는 말에서 seats.md의 유모차 문단을 떠올려요. 뜻은 가깝지만 글자는 하나도 같지 않아요. 보라색으로 칠한 것처럼 뜻이 가까운 것을 이어 주려면 글자가 아니라 뜻을 숫자로 바꿔 비교해야 해요. 그게 다음 강의의 임베딩이에요." + PYRUN)
 
 o = d.page("kw_paste", "4. 낱말로 찾기", f"찾은 파일 하나만 붙이면 {TOKN['one']}토큰으로 맞게 답해요")
-t = Term(96, 200, 1728, [("cmd", "# points.md 하나만 <manual>에 넣어 묻기")] + block_rows(B04[0]), fs=26, title="ask()로 보낸 결과", sid="kw_paste")
+t = Term(96, 200, 1728, [("cmd", "# points.md 하나만 <manual>에 넣어 묻기")] + block_rows(B04[0]), fs=32, lh=1.6, title="ask()로 보낸 결과", sid="kw_paste")
 o.append(t.html())
 o.append(t.mark(1, t.find("케이크 한 조각"), "케이크 한 조각을 20% 할인해 드려요", A))
-o.append(t.box(1, t.find("[읽은 토큰"), f"[읽은 토큰 {TOKN['one']}]", TOK))
+o.append(t.box(1, t.find("[읽은 토큰"), f"[읽은 토큰 {TOKN['one']}]", lt(TOK)))
 by = 200 + t.h + 70
 SC = 1.4
 for k, (lab, n, col) in enumerate((("그냥 묻기", TOKN["none"], ERR), ("통째로", TOKN["all"], A), ("찾아서 하나", TOKN["one"], A))):
-    y = by + k * 92
-    o.append(f'<div{DIM("bars") if k < 2 else ""}{WIPE(2 + (k == 2))} style="position:absolute;left:420px;top:{y}px;width:{n * SC:.0f}px;height:56px;border-radius:8px;background:{TOK if k == 2 else "#B8C3CF"}"></div>')
-    o.append(p(f"position:absolute;left:96px;top:{y + 8}px;width:300px;font-size:28px;font-weight:700;color:{INK};white-space:nowrap", e(lab), fade(2 + (k == 2))))
-    o.append(p(f"position:absolute;left:{420 + n * SC + 18:.0f}px;top:{y + 8}px;font-size:28px;font-weight:700;color:{col};white-space:nowrap",
+    y = by + k * 112
+    o.append(f'<div{DIM("bars") if k < 2 else ""}{WIPE(2 + (k == 2))} style="position:absolute;left:420px;top:{y}px;width:{n * SC:.0f}px;height:68px;border-radius:8px;background:{TOK if k == 2 else "#B8C3CF"}"></div>')
+    o.append(p(f"position:absolute;left:96px;top:{y + 11}px;width:300px;font-size:32px;font-weight:700;color:{INK};white-space:nowrap", e(lab), fade(2 + (k == 2))))
+    o.append(p(f"position:absolute;left:{420 + n * SC + 18:.0f}px;top:{y + 11}px;font-size:32px;font-weight:700;color:{col};white-space:nowrap",
                e(f"{n}토큰 · {'지어냄' if k == 0 else '맞음'}"), fade(2 + (k == 2))))
 d.save("kw_paste", o, f"낱말 검색이 1등으로 고른 points.md 하나만 manual 태그에 넣어서 다시 물었어요. 답은 통째로 붙였을 때와 똑같이 맞아요. 읽은 토큰은 {TOKN['one']}이에요. 통째로 붙인 {TOKN['all']}의 오분의 일쯤이에요. 매뉴얼이 600개로 늘어도 질문에 맞는 파일 하나만 찾으면 이만큼만 읽으면 돼요. 문제는 찾기예요. 이번엔 달에라는 글자 덕분에 맞는 파일을 찾았지만, 애기 질문처럼 못 찾으면 붙일 게 없어요. 찾기를 글자 대신 뜻으로 하는 게 RAG예요." + RUNN)
 
@@ -443,7 +453,7 @@ o = d.page("e_import", "6. 비교와 오류", "파일 이름이 파이썬 모듈
 t = Term(96, 200, 1728, [("cmd", "uv run keyword.py")] + out_rows("\n".join(E6)), fs=19, title="터미널 · 파일 이름을 keyword.py로 지었을 때", sid="e_import")
 o.append(t.html())
 o.append(t.mark(1, t.find("from keyword import"), "from keyword import iskeyword", ERR))
-o.append(t.tag(1, t.find("from keyword import"), "표준 keyword 대신 내 파일을 불러요", ERR))
+o.append(t.tag(1, t.find("from keyword import"), "표준 keyword 대신 내 파일을 불러요", ERR, size=19))
 o.append(t.box(2, t.find("consider renaming"), "consider renaming", ERR))
 fx = Code(96, 200 + t.h + 28, 1728, "mv keyword.py keyword_search.py\nrm -rf __pycache__", title="고치기", lang="sh", fs=22, sid="e_import")
 o.append(f'<div{rise(3)}>' + fx.html() + '</div>')
@@ -480,7 +490,7 @@ d.trouble([["ImportError: cannot import name 'load_manual' from 'common' (consid
            ["FileNotFoundError, 빈 딕셔너리", "data/manual 폴더를 복사하지 않았어요", "common.py가 있는 폴더 한 칸 위에 data/manual"],
            ["그럴듯하지만 매뉴얼과 다른 답", "매뉴얼을 붙이지 않았어요", "프롬프트에 매뉴얼 넣기"],
            ["겹친 낱말이 있는 파일이 없어요", "질문과 매뉴얼의 글자가 달라요 (애기, 생일인)", "RAG 2강의 임베딩으로 뜻으로 찾기"]],
-          "오늘 만난 오류와 이상한 결과를 모았어요. 위 두 줄은 실제 오류 메시지라 그대로 찾으면 돼요. 컨텍스트 오류는 Ollama 옵션으로 창을 키워서 넘길 수도 있지만, 메모리를 더 쓰고 느려져요. 아래 세 줄은 오류는 아니지만 처음에 자주 만나는 결과예요.", fs=22)
+          "오늘 만난 오류와 이상한 결과를 모았어요. 위 두 줄은 실제 오류 메시지라 그대로 찾으면 돼요. 컨텍스트 오류는 Ollama 옵션으로 창을 키워서 넘길 수도 있지만, 메모리를 더 쓰고 느려져요. 아래 세 줄은 오류는 아니지만 처음에 자주 만나는 결과예요.", fs=23, rowh=126, cols=(("메시지·증상", 660), ("원인", 500), ("해결", 568)))
 d.recap([("우리 문서를 모델이 몰라요", "그냥 묻기", "ask(f\"…질문: {q}\")", ERR),
          ("문서가 몇 쪽뿐이에요", "통째로 붙이기", "\"\\n\\n\".join(manual.values())", DOC),
          ("읽는 토큰이 궁금해요", "prompt_eval_count", "response.prompt_eval_count", TOK),

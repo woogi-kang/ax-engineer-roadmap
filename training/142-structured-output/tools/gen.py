@@ -59,7 +59,7 @@ art.append(p(f"position:absolute;left:1120px;top:240px;width:600px;box-sizing:bo
 art.append(arrow(1420, 380, 1420, 460, "#C4B2FF", 2, 5, 18))
 art.append(p(f"position:absolute;left:1440px;top:395px;font-family:{MONO};font-size:24px;font-weight:700;color:#C4B2FF;white-space:nowrap", "검사", fade(2)))
 art.append(p(f"position:absolute;left:1120px;top:490px;padding:14px 24px;border-radius:14px;background:#252C3A;border:3px solid #7EE787;"
-             f"font-family:{MONO};font-size:28px;font-weight:700;color:#7EE787;white-space:nowrap", e("order.items[0].qty  # 2"), rise(3)))
+             f"font-family:{MONO};font-size:28px;font-weight:700;color:#7EE787;white-space:pre", e("order.items[0].qty  # 2"), rise(3)))
 d.cover(["구조화", "출력"], ["답의 모양을 클래스로 정하고", "받은 글자를 검사해요"], art,
         "4강에서는 출력 형식 칸에 답의 모양을 글로 부탁했어요. 부탁이라서 모델이 가끔 어겼죠. 오늘은 답의 모양을 파이썬 클래스로 정해서 모델에 넘기고, 받은 글자가 그 모양인지 검사해요. 오른쪽 위가 모델이 쓴 JSON 글자, 아래가 검사를 통과해 파이썬 객체가 된 모습이에요. 객체가 되면 order.items[0].qty처럼 점으로 값을 꺼내 바로 계산에 써요.")
 
@@ -79,15 +79,16 @@ rows = out_rows("\n".join(shown), "ai")
 rows = [(("dim" if t_.startswith("… (") else k_), t_) for k_, t_ in rows]
 t = Term(96, 200 + c.h + 24, 1728, rows, fs=fit_fs(rows, 1728, 20), title="터미널 · uv run plain.py", sid="plain", lh=1.4)
 o.append(t.html())
-o.append(t.box(2, 0, "```json", ERR))
+bx, by, bw, bh = t.word(0, "```json")
+o.append(box(2, bx - 6, by - 5, bw + 12, bh + 5, lt(ERR), 3, 8))  # the backticks sit at the top of the row: keep the line above them
 o.append(t.box(3, len(t.rows) - 1, "Expecting value: line 1 column 1 (char 0)", ERR))
 d.save("plain", o, "4강처럼 말로 JSON을 부탁했어요. plain.py는 라떼 두 잔이랑 레몬 에이드 하나 주문을 JSON으로 정리해 달라고 묻고, 받은 글자를 json.loads로 읽어요. 모델은 JSON을 잘 만들었는데 앞뒤에 백틱 세 개와 json이라는 표시를 붙였어요. 마크다운에서 코드 칸을 여는 표시예요. json.loads는 첫 글자부터 JSON이길 바라서 1번째 줄 1번째 칸에서 바로 멈춰요. JSON 가운데 줄과 json 모듈 안의 호출 경로 여섯 줄은 줄였어요. JSON 전체는 다음 장에 있어요." + RUNN, part=("p1", "들어가기"))
 
 o = d.page("keys", "1. 들어가기", "칸 이름도 모델이 마음대로 지어요")
 mj = "\n".join(lines[1:sep - 1])
-c1 = Code(96, 230, 820, mj, title="모델이 지은 모양", lang="json", fs=24, sid="keys")
+c1 = Code(96, 230, 820, mj, title="모델이 지은 모양", lang="json", fs=26, sid="keys")
 WANT_ = '{\n  "items": [\n    {"menu": "라떼", "qty": 2, "option": ""},\n    {"menu": "레몬 에이드", "qty": 1, "option": ""}\n  ]\n}'
-c2 = Code(1004, 230, 820, WANT_, title="우리 코드가 읽으려는 모양", lang="json", fs=24, sid="keys")
+c2 = Code(1004, 230, 820, WANT_, title="우리 코드가 읽으려는 모양", lang="json", fs=26, sid="keys")
 o += [c1.html(), f'<div{rise(1)}>' + c2.html() + '</div>']
 for k, (a_, b_) in enumerate((('"order"', '"items"'), ('"item"', '"menu"'), ('"quantity"', '"qty"'))):
     o.append(c1.mark(2 + k, c1.find(a_), a_, ERR))
@@ -127,12 +128,12 @@ d.save("model_cls", o, "uv add pydantic으로 넣은 Pydantic의 BaseModel을 �
 
 o = d.page("verr_hand", "2. 모양 정하기", "막아 둔 값을 넣으면 어느 칸이 왜 틀렸는지 알려 줘요")
 code = "Order.model_validate_json('{\"items\": [{\"menu\": \"녹차 라떼\", \"qty\": 0}]}')"
-c = Code(96, 200, 1728, code, title="파이썬", fs=26, sid="verr_hand")
+c = Code(96, 200, 1728, code, title="파이썬", fs=30, sid="verr_hand")
 o.append(c.html())
 o.append(c.mark(1, 0, "녹차 라떼", ERR))
 o.append(c.mark(1, 0, '"qty": 0', ERR))
-rows = out_rows(X8[0], "out", err_words=("validation error",)) + [("dim", X8[1])]
-t = Term(96, 200 + c.h + 30, 1728, rows, fs=fit_fs(rows, 1728, 24), title="터미널", sid="verr_hand")
+rows = out_rows(X8[0], "out", err_words=("validation error",)) + [("out", X8[1])]
+t = Term(96, 200 + c.h + 30, 1728, rows, fs=fit_fs(rows, 1728, 28), title="터미널", sid="verr_hand", lh=1.9)
 o.append(t.html())
 o.append(t.mark(2, t.find("items.0.menu"), "items.0.menu", ERR))
 o.append(t.mark(3, t.find("items.0.qty"), "items.0.qty", ERR))
@@ -147,8 +148,8 @@ s0, s1 = sch.index('    "Item": {'), sch.index('    }')
 o = d.page("schema", "3. 모델에 넘기기", "model_json_schema()가 클래스를 JSON 스키마로 바꿔요")
 part_ = sch[s0:s1 + 1]
 mid = [i for i, l in enumerate(part_) if '"qty"' in l][0]
-c1 = Code(96, 200, 840, "\n".join(l[4:] for l in part_[:mid]), title="Order.model_json_schema() · Item 앞", lang="json", fs=20, sid="schema")
-c2 = Code(984, 200, 840, "\n".join(l[4:] for l in part_[mid:]), title="Item 뒤", lang="json", fs=20, sid="schema")
+c1 = Code(96, 200, 840, "\n".join(l[4:] for l in part_[:mid]), title="Order.model_json_schema() · Item 앞", lang="json", fs=23, sid="schema")
+c2 = Code(984, 200, 840, "\n".join(l[4:] for l in part_[mid:]), title="Item 뒤", lang="json", fs=23, sid="schema")
 o += [c1.html(), c2.html()]
 o.append(c1.band(1, c1.find('"enum"'), c1.find('"enum"') + 4, FMT, 0.30))
 o.append(c1.tag(1, c1.find('"enum"'), "Literal의 세 값", FMT))
@@ -162,21 +163,21 @@ d.save("schema", o, "Order.model_json_schema()를 찍으면 이런 JSON이 나�
 
 CALL = cut(ORDER, "        response = ollama.chat(", "        raw = response")
 o = d.page("format", "3. 모델에 넘기기", "format=에 스키마를 넘기면 모델이 그 모양으로만 써요")
-c = Code(96, 200, 1000, CALL, title="order.py · read_order() 안", fs=24, sid="format", path="~/llm-cafe")
+c = Code(96, 200, 860, CALL, title="order.py · read_order() 안", fs=26, sid="format", path="~/llm-cafe")
 o.append(c.html())
 o.append(c.mark(1, c.find("format="), "format=Order.model_json_schema()", FMT))
 rows = [("you", "라떼 두 잔이랑 레몬 에이드 하나요. 라떼는 얼음 적게요.")] + out_rows(X6[0], "ai")
-t = Term(1136, 200, 688, rows, fs=fit_fs(rows, 688, 21), title="손님 말과 모델이 쓴 글자 그대로", sid="format")
+t = Term(996, 200, 828, rows, fs=fit_fs(rows, 828, 27), title="손님 말과 모델이 쓴 글자 그대로", sid="format")
 o.append(f'<div{rise(2)}>' + t.html() + '</div>')
 for k_ in ('"items"', '"menu"', '"qty"'):
     o.append(t.mark(3, t.find(k_), k_, FMT))
-o.append(caption(200 + c.h + 50, "백틱도 설명도 없이 JSON만 왔어요. 칸 이름도 우리가 정한 items, menu, qty예요.", 4, w=1000))
+o.append(caption(200 + c.h + 50, "백틱도 설명도 없이 JSON만 왔어요.<br>칸 이름도 우리가 정한 items, menu, qty예요.", 4, w=860))
 d.save("format", o, "read_order 안의 ollama.chat에 format이라는 칸이 하나 더 있어요. 여기에 앞 장의 스키마를 넘기면 Ollama는 모델이 다음 토큰을 고를 때 스키마에 맞는 토큰만 고르게 막아요. 1강의 확률표에서 맞지 않는 후보를 미리 지우는 셈이에요. 그래서 오른쪽처럼 백틱도 설명도 없이 JSON만 오고, 칸 이름도 items, menu, qty예요. 들어가기에서 모델이 마음대로 지은 이름과 비교해 보세요. 오른쪽은 같은 설정으로 따로 받아 모델이 쓴 글자를 그대로 찍은 거예요." + RUNN)
 
 o = d.page("format_off", "3. 모델에 넘기기", "format을 빼면 같은 질문에도 모양이 달라져요")
 r7 = X7[0].split("\n")
 rows = [("you", "손님: 라떼 두 잔이랑 레몬 에이드 하나요. 라떼는 얼음 적게요.")] + [("ai", l) for l in r7]
-t = Term(96, 200, 1728, rows, fs=fit_fs(rows, 1728, 24), title="손님 말과 format 없이 모델이 쓴 글자", sid="format_off", max_h=760)
+t = Term(96, 200, 1728, rows, fs=fit_fs(rows, 1728, 36), lh=1.7, title="손님 말과 format 없이 모델이 쓴 글자", sid="format_off", max_h=760)
 o.append(t.html())
 o.append(t.rows_band(1, 1, len(t.rows) - 1, ERR, 0.16))
 o.append(caption(200 + t.h + 40, "system 규칙과 손님 말은 같고 format 한 칸만 뺐어요. 다음 파트에서 이 글자를 검사해요.", 2))
@@ -187,13 +188,13 @@ d.save("format_off", o, "같은 system 규칙과 같은 손님 말에 format 칸
 # =====================================================================================================================
 o = d.page("validate", "4. 검사하기", "model_validate_json()을 통과하면 점으로 값을 꺼내요")
 VC = 'raw = response.message.content\norder = Order.model_validate_json(raw)\nprint(repr(order))\nprint(order.items[0].menu, order.items[0].qty)'
-c = Code(96, 200, 1728, VC, title="검사하고 꺼내기", fs=28, sid="validate")
+c = Code(96, 200, 1728, VC, title="검사하고 꺼내기", fs=32, sid="validate")
 o.append(c.html())
 o.append(c.mark(1, 1, "Order.model_validate_json(raw)", OBJ))
 o.append(c.under(3, 3, "order.items[0].menu", OBJ))
 ty = 200 + c.h + 30
 rows = [("ok", X6[1]), ("out", X6[2])]
-t = Term(96, ty, 1728, rows, fs=fit_fs(rows, 1728, 24), title="터미널", sid="validate")
+t = Term(96, ty, 1728, rows, fs=fit_fs(rows, 1728, 28), title="터미널", sid="validate", lh=1.8)
 o.append(f'<div{rise(2)}>' + t.html() + '</div>')
 o.append(t.mark(2, 0, "Item(menu='라떼', qty=2, option='얼음 적게')" if "Item(menu='라떼', qty=2, option='얼음 적게')" in X6[1] else X6[1][:20], OBJ, alpha=0.3))
 o.append(t.mark(3, 1, X6[2], OBJ))
@@ -202,8 +203,8 @@ d.save("validate", o, "앞 장에서 모델이 쓴 JSON 글자를 Order.model_va
 
 err7 = X7[1].split("\n")
 o = d.page("verr_model", "4. 검사하기", "format 없이 받은 답은 첫 글자부터 검사에서 막혀요")
-rows = [("py", "Order.model_validate_json(raw)   # 앞 파트에서 format 없이 받은 글자")] + out_rows(X7[1], "out", err_words=("validation error",)) + [("dim", X7[2])]
-t = Term(96, 200, 1728, rows, fs=fit_fs(rows, 1728, 24), title="파이썬", sid="verr_model")
+rows = [("py", "Order.model_validate_json(raw)   # 앞 파트에서 format 없이 받은 글자")] + out_rows(X7[1], "out", err_words=("validation error",)) + [("out", X7[2])]
+t = Term(96, 200, 1728, rows, fs=32, lh=1.9, title="파이썬", sid="verr_model")  # at 32px the long line wraps at a space
 o.append(t.html())
 o.append(t.mark(1, t.find("Invalid JSON"), "Invalid JSON: expected value at line 1 column 1", ERR))
 o.append(t.mark(2, len(t.rows) - 1, X7[2], SET))
@@ -230,7 +231,7 @@ d.save("retry_code", o, "read_order를 한 줄씩 볼게요. tries는 몇 번까
 o = d.page("retry_run", "5. 다시 묻기", "format 없이 돌리면 두 번 다 틀려서 직원에게 넘겨요")
 r4 = O("142-04").split("\n\n")[0].split("\n")
 rows = [("cmd", "uv run order.py   # format= 줄을 지움")] + [("you", r4[0])] + [("err", l) for l in r4[1:3]] + [("ai", r4[3])]
-t = Term(96, 200, 1728, rows, fs=28, title="터미널 · 첫 손님", sid="retry_run")
+t = Term(96, 200, 1728, rows, fs=40, lh=1.7, title="터미널 · 첫 손님", sid="retry_run")
 o.append(t.html())
 o.append(t.mark(1, 2, "1곳", ERR))
 o.append(t.mark(2, 3, "1곳", ERR))
@@ -252,12 +253,12 @@ r3 = O("142-03").split("\n\n")
 g = r3[2].split("\n")
 o = d.page("trap", "6. 비교와 함정", "녹차 라떼 세 잔이 라떼 세 잔으로 바뀌었어요")
 rows = [("cmd", "uv run order.py")] + [("you", g[0])] + [("ai", l) for l in g[1:]]
-t = Term(96, 220, 1728, rows, fs=32, title="터미널 · 세 번째 손님", sid="trap")
+t = Term(96, 200, 1728, rows, fs=40, lh=1.9, title="터미널 · 세 번째 손님", sid="trap")
 o.append(t.html())
 o.append(t.ring(1, 1, "녹차 라떼", Q))
 o.append(t.box(2, 2, "라떼 3잔", ERR))
 o.append(t.mark(3, 3, "13,500원", ERR))
-gy = 220 + t.h + 60
+gy = 200 + t.h + 60
 o.append(f'<div{rise(4)} style="position:absolute;left:96px;top:{gy}px;width:1728px;box-sizing:border-box;padding:24px 36px;border-radius:16px;background:#FFFFFF;border:3px solid {FMT}">'
          + p(f"font-size:30px;line-height:1.5;font-weight:700;color:{INK};word-break:keep-all",
              f'menu는 <span style="font-family:{MONO};color:{FMT}">Literal["아메리카노", "라떼", "레몬 에이드"]</span>예요. 셋 중 하나는 꼭 골라야 하니 제일 가까운 라떼를 골랐어요.') + '</div>')
@@ -265,12 +266,12 @@ d.save("trap", o, "세 번째 손님은 메뉴에 없는 녹차 라떼 세 잔�
 
 o = d.page("trap_fix", "6. 비교와 함정", "\"없음\" 자리만 더하면 모델은 그래도 라떼를 골라요")
 FIX = 'menu: Literal["아메리카노", "라떼", "레몬 에이드", "없음"]'
-c = Code(96, 200, 1728, FIX, title="order.py · Item의 menu 칸만 바꿈", fs=30, sid="trap_fix")
+c = Code(96, 200, 1728, FIX, title="order.py · Item의 menu 칸만 바꿈", fs=36, sid="trap_fix")
 o.append(c.html())
 o.append(c.mark(1, 0, '"없음"', OBJ))
 ty = 200 + c.h + 30
 rows = [("you", "손님: 녹차 라떼 세 잔이요"), ("ai", X9[0]), ("ok", X9[1])]
-t = Term(96, ty, 1728, rows, fs=fit_fs(rows, 1728, 28), title="손님 말, 모델이 쓴 글자, 검사한 객체", sid="trap_fix")
+t = Term(96, ty, 1728, rows, fs=fit_fs(rows, 1728, 40), lh=1.7, title="손님 말, 모델이 쓴 글자, 검사한 객체", sid="trap_fix")
 o.append(f'<div{rise(2)}>' + t.html() + '</div>')
 o.append(t.box(3, 1, '"menu": "라떼"', ERR))
 o.append(caption(ty + t.h + 50, "고를 자리는 생겼지만, 언제 그 자리를 고르는지는 아무도 알려 주지 않았어요.", 4))
@@ -282,12 +283,12 @@ TRAP_NOTE = ("이번에는 스키마의 없음에 더해 system 규칙 끝에 �
              "녹차 라떼라는 말에 라떼가 들어 있어서, 작은 모델에게는 라떼를 고르는 쪽이 훨씬 그럴듯한 다음 토큰이었던 거예요. 모양을 막는 장치도, 규칙 한 줄도 뜻까지 맞게 해 주지는 못해요. "
              "그래서 돈이 오가는 주문은 마지막에 사람이 확인해요. 키오스크가 라떼 3잔, 13,500원 맞으세요?라고 다시 보여 주는 것처럼요. 6강에서는 이런 실수가 몇 번 나는지 숫자로 재요.")
 o = d.page("trap_rule", "6. 비교와 함정", "규칙에 \"없음\"을 고를 때를 적어도 라떼를 골랐어요")
-c = Code(96, 200, 1728, 'SYSTEM = "' + X11[0] + '"', title="read_order()의 system 규칙", fs=fit_fs([("out", 'SYSTEM = "' + X11[0] + '"')], 1728, 24) - 2, sid="trap_rule")
+c = Code(96, 200, 1728, 'SYSTEM = "' + X11[0] + '"', title="read_order()의 system 규칙", fs=fit_fs([("out", 'SYSTEM = "' + X11[0] + '"')], 1728, 24), sid="trap_rule")
 o.append(c.html())
 o.append(c.mark(1, 0, "메뉴에 없는 것을 주문하면 menu를 없음으로 적어요.", OBJ))
 ty = 200 + c.h + 30
 rows = [("you", "손님: 녹차 라떼 세 잔이요"), ("ai", X11[1]), ("ok", X11[2])]
-t = Term(96, ty, 1728, rows, fs=fit_fs(rows, 1728, 28), title="손님 말, 모델이 쓴 글자, 검사한 객체", sid="trap_rule")
+t = Term(96, ty, 1728, rows, fs=fit_fs(rows, 1728, 40), lh=1.7, title="손님 말, 모델이 쓴 글자, 검사한 객체", sid="trap_rule")
 o.append(f'<div{rise(2)}>' + t.html() + '</div>')
 o.append(t.box(3, 1, '"menu": "라떼"', ERR))
 o.append(caption(ty + t.h + 50, TRAP_CAP, 4))
@@ -311,12 +312,12 @@ d.save("x_total", o, "검사를 통과한 주문으로 합계를 계산해요. 2
 
 o = d.page("x_contact", "7. 실제 상황", "손님 메시지에서 이름, 번호, 찾으러 오는 때를 뽑아요")
 CT = 'class Contact(BaseModel):\n    name: str\n    phone: str\n    pickup: str'
-c = Code(96, 200, 840, CT, title="contact.py", fs=30, sid="x_contact")
+c = Code(96, 200, 840, CT, title="contact.py", fs=34, sid="x_contact")
 o.append(c.html())
 o.append(p(f"position:absolute;left:976px;top:210px;width:848px;font-size:22px;font-weight:700;color:{GRAY}", "손님 메시지", fade(1)))
-o.append(p(f"position:absolute;left:976px;top:250px;width:848px;font-size:32px;line-height:1.5;color:{Q};word-break:keep-all", e(X10[0]), fade(1)))
+o.append(p(f"position:absolute;left:976px;top:250px;width:848px;font-size:38px;line-height:1.5;color:{Q};word-break:keep-all", e(X10[0]), fade(1)))
 ty = 200 + max(c.h, 260) + 40
-t = Term(96, ty, 1728, [("ok", X10[1])], fs=fit_fs([("ok", X10[1])], 1728, 28), title="검사를 통과한 Contact", sid="x_contact")
+t = Term(96, ty, 1728, [("ok", X10[1])], fs=fit_fs([("ok", X10[1])], 1728, 40), lh=1.7, title="검사를 통과한 Contact", sid="x_contact")
 o.append(f'<div{rise(2)}>' + t.html() + '</div>')
 o.append(caption(ty + t.h + 50, "주문서, 예약, 문의처럼 글에서 값을 뽑아 저장하는 일은 모두 같은 틀로 해요.", 3))
 d.save("x_contact", o, "구조화 출력은 주문 말고도 많이 써요. 케이크를 찾으러 온다는 손님 메시지에서 이름, 전화번호, 찾으러 오는 때를 뽑아 Contact 클래스로 받았어요. 클래스 세 줄과 format, 검사만 있으면 돼요. 이렇게 뽑은 값은 객체라서 바로 데이터베이스에 저장하거나 예약표에 넣을 수 있어요. 다만 전화번호처럼 틀리면 곤란한 값은 원문과 한 번 더 맞춰 봐요. 2강의 클라우드 API 비교에서 본 것처럼 손님 개인정보를 밖의 서버로 보낼 때는 더 조심해요." + RUNN)
@@ -330,7 +331,7 @@ d.trouble([["json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (cha
            ["ModuleNotFoundError: No module named 'pydantic'", "패키지를 안 넣었어요", "uv add pydantic"],
            ["검사는 통과했는데 주문이 달라요", "모양만 막고 뜻은 확인하지 않았어요", "손님에게 주문을 다시 보여 주고 확인받아요"]],
           "오늘 만난 오류를 모았어요. 위 네 줄은 실제 메시지라 터미널의 마지막 줄로 찾아요. 마지막 줄은 오류가 나지 않는 함정이라 더 조심해요. 검사를 통과했다는 건 모양이 맞다는 뜻일 뿐이에요.",
-          cols=(("메시지·증상", 780), ("원인", 470), ("해결", 478)), fs=22, rowh=104)
+          cols=(("메시지·증상", 780), ("원인", 470), ("해결", 478)), fs=24, rowh=126)
 d.recap([("답의 모양을 정해요", "BaseModel", "class Order(BaseModel): items: list[Item]", OBJ),
          ("고를 값과 범위를 막아요", "Literal, Field", 'Literal["라떼", ...], Field(ge=1, le=20)', FMT),
          ("모델에 모양을 넘겨요", "format=", "format=Order.model_json_schema()", FMT),

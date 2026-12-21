@@ -49,6 +49,12 @@ def card(x, y, w, h, color, inner, order=None, attrs=""):
             f'border-radius:16px;background:#FFFFFF;border:3px solid {color};padding:22px 28px;display:flex;flex-direction:column;gap:10px">{inner}</div>')
 
 
+def ctag(cx, y, text, color, order=None, size=28):
+    """A label without an arrow, centered on cx."""
+    return p(f"position:absolute;left:{cx - 500:.0f}px;top:{y - size * 0.72:.0f}px;width:1000px;text-align:center;font-size:{size}px;font-weight:700;line-height:1.45;color:{color};white-space:nowrap",
+             text, fade(order) if order else "")
+
+
 def mono(text, size, color, weight=700):
     return p(f"font-family:{MONO};font-size:{size}px;font-weight:{weight};color:{color};white-space:pre", e(text))
 
@@ -75,37 +81,37 @@ d.cover(["추적과 로그"], ["요청 하나는 구간으로 나눠 재고,", "
 o = d.page("slow", "1. 들어가기", "전체 시간만 남기면 4초가 어디서 걸렸는지 몰라요")
 o.append(chip(96, 220, "손님 문의 · 와이파이를 물어봤는데 답이 너무 늦어요", Q, rise(1), fs=30, mono=False))
 rows = out_rows(L[6], "json")
-t = Term(96, 330, 1728, rows, fs=24, title="requests.jsonl · 그 요청의 기록 한 줄", sid="slow")
+t = Term(96, 330, 1728, rows, fs=32, title="requests.jsonl · 그 요청의 기록 한 줄", sid="slow")
 o.append(t.html())
-o.append(t.ring(2, None, '"latency_ms": 4143', TIME))
+o.append(t.box(2, None, '"latency_ms": 4143', lt(TIME), pad=2))
 by = 330 + t.h + 70
 for k, (name, col) in enumerate((("embed", GRAY), ("db.search", GRAY), ("llm.generate", GRAY), ("validate", GRAY))):
-    o.append(chip(96 + k * 330, by, name + " ?", col, rise(3) + DELAY(k * 80), fs=28))
-o.append(caption(by + 110, "임베딩, 찾기, 모델, 검사 중 어디가 느렸는지 이 줄로는 알 수 없어요.", 3))
+    o.append(chip(96 + k * 440, by, name + " ?", col, rise(3) + DELAY(k * 80), fs=38))
+o.append(caption(by + 130, "임베딩, 찾기, 모델, 검사 중 어디가 느렸는지 이 줄로는 알 수 없어요.", 3))
 d.save("slow", o, "손님이 와이파이 비밀번호를 물어봤는데 답이 너무 늦었다고 해요. 1강에서처럼 요청마다 걸린 시간을 남겨 뒀다면, 그 요청의 기록에는 4143ms라고 적혀 있어요. 4초가 넘었으니 늦은 건 맞아요. 그런데 왜 늦었는지는 몰라요. RAG 5강의 답하기는 질문을 임베딩하고, DB에서 조각을 찾고, 모델에 보내고, 답을 검사하는 네 단계예요. 이 중 어디를 고쳐야 할지 정하려면 단계마다 시간을 따로 재야 해요. 이 기록 한 줄은 3파트에서 만드는 바로 그 줄이에요. 위의 손님 문의는 장면을 만들려고 쓴 예시예요." + RUNN, part=("p1", "들어가기"))
 
 o = d.page("trace_vs_log", "1. 들어가기", "추적은 요청 하나를 자세히, 로그는 많은 요청을 모아 봐요")
-inner = mono("rag.answer 4,143ms", 30, TIME) + "".join(mono("  " + n, 26, INK, 400) for n in ("embed 35ms", "db.search 5ms", "llm.generate 4,103ms", "validate 0ms"))
+inner = mono("rag.answer 4,143ms", 42, TIME) + "".join(mono("  " + n, 36, INK, 400) for n in ("embed 35ms", "db.search 5ms", "llm.generate 4,103ms", "validate 0ms"))
 o.append(card(96, 260, 820, 380, TIME, inner, 1))
 o.append(p(f"position:absolute;left:96px;top:210px;font-size:30px;font-weight:900;color:{TIME}", "추적 (trace)", fade(1)))
 LOGS = [("a83d2069", "ok", "4143"), ("0e067b43", "ok", "3676"), ("75cc7de0", "error", "174")]
-inner = "".join(p(f"font-family:{MONO};font-size:26px;font-weight:700;color:{ERR if s == 'error' else INK};white-space:pre", e(f"{r}  {s:<5}  {ms:>4}ms")) for r, s, ms in LOGS)
-inner += p(f"font-family:{MONO};font-size:26px;color:{GRAY}", "…")
+inner = "".join(p(f"font-family:{MONO};font-size:36px;font-weight:700;color:{ERR if s == 'error' else INK};white-space:pre", e(f"{r}  {s:<5}  {ms:>4}ms")) for r, s, ms in LOGS)
+inner += p(f"font-family:{MONO};font-size:36px;color:{GRAY}", "…")
 o.append(card(1004, 260, 820, 380, OK, inner, 2))
 o.append(p(f"position:absolute;left:1004px;top:210px;font-size:30px;font-weight:900;color:{OK}", "로그 (log)", fade(2)))
-o.append(p(f"position:absolute;left:96px;top:670px;width:820px;font-size:28px;line-height:1.45;color:{INK};word-break:keep-all", "이 요청은 어느 단계에서 느렸나, 어디서 실패했나", fade(1)))
-o.append(p(f"position:absolute;left:1004px;top:670px;width:820px;font-size:28px;line-height:1.45;color:{INK};word-break:keep-all", "몇 개가 실패했나, 가장 느린 요청은 얼마인가", fade(2)))
-o.append(arrow(1000, 820, 920, 820, SET, 3, 4, 16))
-o.append(tag(1010, 820, "기록 한 줄에 trace_id를 적어 둘을 이어요", SET, 3, size=28, lead=False))
+o.append(p(f"position:absolute;left:96px;top:670px;width:820px;font-size:32px;line-height:1.45;color:{INK};word-break:keep-all", "이 요청은 어느 단계에서 느렸나, 어디서 실패했나", fade(1)))
+o.append(p(f"position:absolute;left:1004px;top:670px;width:820px;font-size:32px;line-height:1.45;color:{INK};word-break:keep-all", "몇 개가 실패했나, 가장 느린 요청은 얼마인가", fade(2)))
+o.append(arrow(996, 450, 924, 450, SET, 3, 5, 18))
+o.append(ctag(960, 830, "기록 한 줄에 trace_id를 적어 둘을 이어요", SET, 3, size=36))
 d.save("trace_vs_log", o, "오늘 남길 기록은 두 가지예요. 추적은 요청 하나를 단계로 나눠 나무처럼 보여 줘요. 맨 위 구간 아래에 단계 구간이 매달리고, 구간마다 걸린 시간이 있어요. 이 요청이 어디서 느렸는지, 어디서 실패했는지를 볼 때 써요. 로그는 요청이 끝날 때 남기는 한 줄이에요. 이런 줄이 쌓이면 몇 개가 실패했는지, 가장 느린 요청은 얼마인지를 셈해요. 로그 줄에 추적 번호를 적어 두면, 실패한 줄 하나에서 그 요청의 나무로 바로 갈 수 있어요. LangChain과 LangGraph 7강의 실행 기록 나무가 추적과 같은 생각이에요. 두 카드의 숫자는 오늘 실제로 받은 세 요청이에요." + RUNN)
 
 o = d.page("big", "1. 들어가기", "요청 하나가 구간 다섯 개와 기록 한 줄을 남겨요")
-o.append(nbox(96, 240, 300, 130, "손님 질문", Q, "와이파이 비밀번호는?", order=1, fs=30, mono=False))
-o.append(arrow(404, 305, 470, 305, Q, 1, 4, 14))
+o.append(nbox(96, 245, 300, 130, "손님 질문", Q, "와이파이 비밀번호는?", order=1, fs=30, mono=False))
+o.append(arrow(404, 310, 470, 310, Q, 1, 4, 14))
 o.append(f'<div{rise(2)} style="position:absolute;left:478px;top:210px;width:1346px;height:200px;box-sizing:border-box;border:4px solid {TIME};border-radius:16px"></div>')
 o.append(p(f"position:absolute;left:500px;top:222px;font-family:{MONO};font-size:26px;font-weight:700;color:{TIME}", "rag.answer", fade(2)))
 for k, n in enumerate(("embed", "db.search", "llm.generate", "validate")):
-    o.append(nbox(500 + k * 328, 268, 300, 110, n, TIME, order=2, fs=28, attrs=DELAY(k * 90)))
+    o.append(nbox(500 + k * 330, 268, 312, 118, n, TIME, order=2, fs=28, attrs=DELAY(k * 90)))
 o.append(arrow(800, 418, 800, 520, TIME, 3, 4, 14))
 o.append(nbox(560, 530, 480, 130, "구간 → 내보내기", TIME, "오늘은 목록, 실무는 Jaeger·Grafana", order=3, fs=30, mono=False))
 o.append(arrow(1450, 418, 1450, 520, SET, 4, 4, 14))
@@ -123,7 +129,7 @@ d.save("big", o, "오늘의 큰 그림이에요. 손님 질문이 들어오면 r
 o = d.page("setup", "2. 구간 재기", "준비는 한 번, 끝난 구간은 내보내기 부품이 받아요")
 c = Code(96, 200, 1728, src("telemetry.py", 1, 21), title="telemetry.py", lang="py", fs=20, sid="setup")
 o.append(c.html())
-o.append(c.band(1, 5, 14, OK, 0.14))
+o.append(c.band(1, 5, 13, OK, 0.14))
 o.append(c.tag(1, 5, "끝난 구간을 목록에 모아요", OK))
 o.append(c.lsp(2, 16, 4))
 o.append(c.tag(2, 18, "구간이 끝날 때마다 exporter로 보내요", TIME))
@@ -143,7 +149,7 @@ for k, n in enumerate(('"embed"', '"db.search"', '"llm.generate"', '"validate"')
 o.append(c.tag(2, c.find('"embed"'), "자식 구간 넷", TIME))
 for n in ('"rows"', '"tokens.input"', '"tokens.output"', '"problems"'):
     i = c.find(n)
-    o.append(c.under(3, i, c.lines[i].strip(), TOK, width=4))
+    o.append(c.under(3, i, c.lines[i].strip(), lt(TOK), width=3))
 d.save("span_code", o, "traced_rag.py의 answer는 RAG 5강의 answer를 그대로 두고 단계마다 with 블록으로 감쌌어요. 맨 바깥 with가 rag.answer 구간을 열어요. 그 안에서 연 embed, db.search, llm.generate, validate 구간은 저절로 rag.answer의 자식이 돼요. with 블록에 들어갈 때 구간이 시작하고, 나올 때 끝나요. 그래서 시간을 직접 빼서 셈할 필요가 없어요. 파란 밑줄은 구간에 값을 붙이는 set_attribute예요. 찾은 조각 수, 입력과 출력 토큰 수, 검사에서 나온 문제 수를 붙였어요. 오류 처리는 조금 뒤에 따로 봐요.")
 
 o = d.page("tree", "2. 구간 재기", "모델 부르기가 4,143ms 중 4,103ms예요")
@@ -155,12 +161,12 @@ o.append(t.mark(2, 3, "35ms", TIME))
 o.append(t.mark(2, 4, "5ms", TIME))
 o.append(t.mark(3, 5, "4,103ms", TIME))
 by = 200 + t.h + 60
-SC = 1500 / 4143
+SC = 1494 / 4143
 WF = [("rag.answer", 0, 4143), ("embed", 0, 35), ("db.search", 35, 5), ("llm.generate", 40, 4103), ("validate", 4143, 0)]
 for k, (n, s_, ms) in enumerate(WF):
-    y = by + k * 44
-    o.append(p(f"position:absolute;left:96px;top:{y - 4}px;width:220px;font-family:{MONO};font-size:22px;font-weight:700;color:{SUB};white-space:pre", e(n), fade(4)))
-    o.append(f'<div{WIPE(4)}{DELAY(k * 80)} style="position:absolute;left:{324 + s_ * SC:.0f}px;top:{y}px;width:{max(5, ms * SC):.0f}px;height:28px;border-radius:6px;background:{TIME if n in ("rag.answer", "llm.generate") else GRAY}"></div>')
+    y = by + k * 54
+    o.append(p(f"position:absolute;left:96px;top:{y}px;width:220px;font-family:{MONO};font-size:25px;line-height:36px;font-weight:700;color:{SUB};white-space:pre", e(n), fade(4)))
+    o.append(f'<div{WIPE(4)}{DELAY(k * 80)} style="position:absolute;left:{324 + s_ * SC:.0f}px;top:{y}px;width:{max(5, ms * SC):.0f}px;height:36px;border-radius:6px;background:{TIME if n in ("rag.answer", "llm.generate") else GRAY}"></div>')
 d.save("tree", o, "traced_rag.py를 돌리면 요청마다 구간 나무가 찍혀요. 맨 위 rag.answer가 4143ms, 그 아래 들여 쓴 줄이 자식 구간이에요. 임베딩 35ms, DB 찾기 5ms, 검사는 1ms도 안 걸렸어요. 모델 부르기가 4103ms로 거의 전부예요. 그러니 늦다는 문의를 받으면 DB 인덱스가 아니라 모델 쪽을 봐야 해요. 답 길이를 줄이거나, 더 작은 모델을 쓰거나, 1강의 캐시를 쓰는 쪽이에요. 아래 막대는 이 숫자를 단계 순서대로 이어 붙여 그린 그림이에요. 이 그림이 Jaeger 같은 화면이 보여 주는 모양이에요." + RUNN)
 
 o = d.page("attrs", "2. 구간 재기", "set_attribute로 붙인 값이 구간 옆에 함께 찍혀요")
@@ -171,10 +177,13 @@ ty = 200 + c.h + 90
 t = Term(96, ty, 1728, rows, fs=30, title="터미널", sid="attrs")
 o.append(t.html())
 xi, yi, wi, hi = c.word(c.find('"tokens.input"'), 'span.set_attribute("tokens.input", response.prompt_eval_count)')
-xo, yo, wo, ho = t.word(1, "tokens.input=305")
+xo, yo, wo, ho = t.word(1, "tokens.input=305, tokens.output=33")
 o.append(c.mark(1, c.find('"tokens.input"'), 'span.set_attribute("tokens.input", response.prompt_eval_count)', TOK))
+o.append(c.mark(1, c.find('"tokens.output"'), 'span.set_attribute("tokens.output", response.eval_count)', TOK))
 o.append(t.mark(1, 1, "tokens.input=305, tokens.output=33", TOK))
-o.append(link(2, xi + 40, yi + hi, xo + 40, yo, TOK))
+x0_, y0_, x1_, y1_ = xi + wi + 14, yi + hi / 2, xo + wo + 14, yo + ho / 2  # down the free space right of both lines
+o.append(f'<svg{fade(2)} viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none"><g fill="none" stroke="{lt(TOK)}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">'
+         f'<path d="M{x0_:.0f},{y0_:.0f} C{x0_ + 170:.0f},{y0_ + 20:.0f} {x1_ + 170:.0f},{y1_ - 20:.0f} {x1_:.0f},{y1_:.0f}"/><path d="M{x1_ + 20:.0f},{y1_ - 13:.0f} L{x1_:.0f},{y1_:.0f} L{x1_ + 22:.0f},{y1_ + 8:.0f}"/></g></svg>')
 o.append(t.tag(3, 0, "앞 장 db.search 구간의 값", GRAY))
 o.append(caption(ty + t.h + 40, "속성은 키와 값이에요. 구간을 찾을 때 \"토큰이 1,000개 넘는 요청\"처럼 거를 수 있어요.", 3))
 d.save("attrs", o, "llm.generate 구간 블록만 키워 봤어요. 모델을 부른 뒤 응답의 prompt_eval_count와 eval_count를 set_attribute로 구간에 붙였어요. 그 값이 아래처럼 구간 줄 옆에 tokens.input=305, tokens.output=33으로 찍혀요. 바로 위 db.search 줄의 rows=3도 같은 방법으로 붙인 값이에요. 시간만 보면 4초가 걸렸다는 것만 알지만, 토큰 수를 같이 보면 왜 4초인지가 보여요. 실무 화면에서는 이 속성으로 구간을 거를 수 있어서, 출력 토큰이 많은 요청만 모아 보는 것도 돼요." + RUNN)
@@ -185,21 +194,21 @@ t2 = Term(96, 200 + t1.h + 30, 1728, out_rows("\n".join(L[8:14])), fs=24, title=
 o += [t1.html(), t2.html()]
 o.append(t1.rows_band(1, 4, 4, TIME, 0.25))
 o.append(t2.rows_band(1, 4, 4, TIME, 0.25))
-o.append(t1.ring(2, 2, "35ms", TIME))
-o.append(t2.ring(2, 2, "179ms", TIME))
+o.append(t1.box(2, 2, "35ms", lt(TIME), pad=6))
+o.append(t2.box(2, 2, "179ms", lt(TIME), pad=6))
 o.append(caption(200 + t1.h + 30 + t2.h + 40, "임베딩은 35ms와 179ms로 들쭉날쭉해도, 모델 3~4초에 비하면 작아요.", 3))
 d.save("two_req", o, "두 번째 질문 주차할 곳 있어요도 같은 모양이에요. 전체 3676ms 중 모델 부르기가 3496ms예요. 임베딩은 첫 번째 35ms, 두 번째 179ms로 다섯 배 차이가 나요. 같은 컴퓨터에서 같은 모델을 불러도 그때그때 달라요. 그래서 요청 하나만 보고 판단하지 않고, 4파트에서 여러 요청을 모아 셈해요. 두 번째 질문은 매뉴얼에 주차 이야기가 없어서 RAG 5강처럼 모른다는 답을 냈고, 기록의 sources가 비어 있어요. 응답 시간과는 상관없지만 3파트 기록에서 다시 봐요." + RUNN)
 
 o = d.page("error_span", "2. 구간 재기", "실패한 구간에는 [오류]와 그 까닭이 붙어요")
 rows = out_rows("\n".join(L[16:21]))
-t = Term(96, 200, 1728, rows, fs=22, title="터미널 · 받지 않은 모델로 보낸 요청", sid="error_span", tid="errterm")
+t = Term(96, 200, 1728, rows, fs=28, title="터미널 · 받지 않은 모델로 보낸 요청", sid="error_span", tid="errterm")
 o.append(t.html())
-o.append(t.box(1, 4, "[오류] ResponseError: model 'qwen3:14b' not found (status code: 404)", ERR))
+o.append(t.box(1, 4, "[오류] ResponseError: model 'qwen3:14b' not found (status code: 404)", lt(ERR), pad=6))
 o.append(shake(1, "errterm"))
 o.append(t.mark(2, 1, "[오류] ResponseError", ERR))
 o.append(t.mark(3, 2, "168ms", TIME))
 o.append(t.mark(3, 3, "1ms", TIME))
-c = Code(96, 200 + t.h + 40, 1728, src("traced_rag.py", 49, 52), title="traced_rag.py", lang="py", fs=22, sid="error_span")
+c = Code(96, 200 + t.h + 40, 1728, src("traced_rag.py", 49, 52), title="traced_rag.py", lang="py", fs=28, sid="error_span")
 o.append(f'<div{rise(2)}>' + c.html() + '</div>')
 o.append(c.mark(2, 1, "root.record_exception(error)", ERR))
 o.append(c.mark(2, 2, "trace.StatusCode.ERROR", ERR))
@@ -208,14 +217,14 @@ d.save("error_span", o, "세 번째 요청은 일부러 받지 않은 모델 이
 
 NO_TRY = re.search(r"NO_TRY = '''(.*?)'''", open(os.path.join(HERE, "gen_slides_extra.py"), encoding="utf-8").read(), re.S).group(1).replace("\\\\n", "\\n")
 o = d.page("no_try", "2. 구간 재기", "try/except가 없으면 프로그램이 멈추고 기록도 안 남아요")
-c = Code(96, 200, 1728, NO_TRY, title="no_try.py", lang="py", fs=22, sid="no_try")
+c = Code(96, 200, 1728, NO_TRY, title="no_try.py", lang="py", fs=21, sid="no_try")
 o.append(c.html())
 o.append(c.mark(1, c.find("ollama.chat"), 'model="qwen3:14b"', ERR))
 o.append(c.band(2, c.find("with open"), c.find("f.write"), GRAY, 0.3))
 o.append(c.tag(2, c.find("with open"), "여기까지 오지 못해요", GRAY))
 rows = [("cmd", "uv run no_try.py")] + out_rows(O("171-03"))
 rows = [(("cmd" if r[1].startswith("$ ") else r[0]), r[1][2:] if r[1].startswith("$ ") else r[1]) for r in rows]
-ty = 200 + c.h + 30
+ty = 200 + c.h + 24
 t = Term(96, ty, 1728, rows, fs=fit_fs(rows, 1728, 24), title="터미널", sid="no_try")
 o.append(t.html())
 o.append(t.mark(3, t.find("No such file"), "No such file or directory", ERR))
@@ -241,10 +250,11 @@ d.save("record_code", o, "기록 한 줄은 요청이 시작할 때 사전으로
 
 o = d.page("jsonl", "3. 요청 기록", "세 요청이 세 줄로 남았고, 실패한 요청도 한 줄이에요")
 rows = out_rows("\n".join([L[6], L[14], L[21]]), "json")
-t = Term(96, 200, 1728, rows, fs=21, title="requests.jsonl", sid="jsonl")
+t = Term(96, 200, 1728, rows, fs=27, lh=1.8, title="requests.jsonl", sid="jsonl")
 o.append(t.html())
 o.append(t.mark(1, None, '"question_chars": 18', Q))
 o.append(t.mark(1, None, '"question_chars": 10', Q))
+o.append(t.mark(1, None, '"question_chars": 15', Q))
 o.append(t.mark(2, None, '"latency_ms": 4143', TIME))
 o.append(t.mark(2, None, '"latency_ms": 3676', TIME))
 o.append(t.mark(3, None, '"status": "error"', ERR))
@@ -261,15 +271,15 @@ o.append(caption(220 + table_h(KO, 120) + 50, "기록은 여러 사람이 오래
 d.save("keep_out", o, "기록에 무엇을 남기고 무엇을 남기지 않을지 정해요. 왼쪽은 문제를 찾는 데 필요한 값이에요. 오른쪽은 남기지 않아요. 질문과 답 글자에는 손님이 쓴 전화번호나 이름이 섞여 있을 수 있어요. 기록은 개발자, 운영하는 사람, 화면 서비스 회사까지 여러 사람이 오래 보는데, 손님은 거기에 자기 글이 남는 데 동의한 적이 없어요. API 키와 비밀번호가 기록에 들어가면 그 자체로 사고예요. 그래서 오늘 코드는 질문을 len으로 길이만 남겼어요. 꼭 글자가 필요하면 4강처럼 개인정보를 가린 뒤에 남기고, 보관 기간과 볼 수 있는 사람을 정해요. LangChain과 LangGraph 7강에서 실행 기록의 전화번호를 가렸던 것과 같은 까닭이에요.")
 
 o = d.page("ids", "3. 요청 기록", "요청 번호로 기록 한 줄과 그 요청의 추적을 이어요")
-inner = (mono('"request_id": "75cc7de0",', 26, SET) + mono('"status": "error",', 26, ERR) + mono('"latency_ms": 174,', 26, INK, 400) + mono('"trace_id": "ec1e64547ac0"', 26, SET))
-o.append(card(96, 260, 780, 300, SET, inner, 1, ' id="logcard"'))
+inner = (mono('"request_id": "75cc7de0",', 34, SET) + mono('"status": "error",', 34, ERR) + mono('"latency_ms": 174,', 34, INK, 400) + mono('"trace_id": "ec1e64547ac0"', 34, SET))
+o.append(card(96, 260, 780, 300, OK, inner, 1, ' id="logcard"'))
 o.append(p(f"position:absolute;left:96px;top:210px;font-size:28px;font-weight:900;color:{OK}", "로그 한 줄 (requests.jsonl)", fade(1)))
-inner = (mono("rag.answer 174ms", 26, ERR) + mono("  request.id=75cc7de0", 26, SET) + mono("  embed 168ms", 26, INK, 400) + mono("  llm.generate 4ms [오류]", 26, ERR))
+inner = (mono("rag.answer 174ms", 34, ERR) + mono("  request.id=75cc7de0", 34, SET) + mono("  embed 168ms", 34, INK, 400) + mono("  llm.generate 4ms [오류]", 34, ERR))
 o.append(card(1044, 260, 780, 300, TIME, inner, 2))
 o.append(p(f"position:absolute;left:1044px;top:210px;font-size:28px;font-weight:900;color:{TIME}", "추적 (구간 나무)", fade(2)))
-o.append(arrow(884, 330, 1036, 360, SET, 2, 4, 16))
+o.append(arrow(884, 308, 1036, 364, SET, 2, 4, 16))
 c = Code(96, 620, 1728, "request_id = uuid.uuid4().hex[:8]\nroot.set_attribute(\"request.id\", request_id)\nrecord[\"trace_id\"] = format(root.get_span_context().trace_id, \"032x\")[:12]",
-         title="traced_rag.py에서 세 줄", lang="py", fs=24, sid="ids")
+         title="traced_rag.py에서 세 줄", lang="py", fs=30, sid="ids")
 o.append(f'<div{rise(3)}>' + c.html() + '</div>')
 d.save("ids", o, "로그와 추적은 번호로 이어요. 요청 번호는 uuid4로 만든 무작위 글자 앞 8자리예요. 이 번호를 기록 한 줄에도 넣고, 맨 위 구간에도 request.id 속성으로 붙였어요. 그래서 실패한 줄에서 75cc7de0을 보고 그 요청의 구간 나무를 찾을 수 있어요. trace_id는 OpenTelemetry가 요청마다 만드는 추적 번호예요. 원래 32자리 16진수인데, 기록에는 앞 12자리만 남겼어요. 손님 문의를 받으면 손님 화면이나 서버 응답에 요청 번호를 보여 주고, 그 번호로 찾아가는 방법도 많이 써요. 두 카드의 값은 세 번째 요청의 실제 출력이에요. 아래 세 줄은 traced_rag.py에서 떨어진 줄을 모은 거예요." + RUNN)
 
@@ -277,7 +287,7 @@ d.save("ids", o, "로그와 추적은 번호로 이어요. 요청 번호는 uuid
 # part 4: 기록 읽기
 # =====================================================================================================================
 o = d.page("analyze_code", "4. 기록 읽기", "기록 파일을 한 줄씩 읽어 실패율과 느린 요청을 셈해요")
-c = Code(96, 200, 1728, src("analyze.py", 1, 15), title="analyze.py", lang="py", fs=22, sid="analyze_code")
+c = Code(96, 200, 1728, src("analyze.py", 1, 15), title="analyze.py", lang="py", fs=22, lh=1.8, sid="analyze_code")
 o.append(c.html())
 o.append(c.lsp(1, 2, 1))
 o.append(c.tag(1, 2, "한 줄이 사전 하나", OK))
@@ -291,13 +301,13 @@ d.save("analyze_code", o, "analyze.py는 requests.jsonl을 한 줄씩 읽어 jso
 
 o = d.page("analyze_out", "4. 기록 읽기", "세 요청 중 하나가 실패했고, 그 추적 번호가 같이 찍혀요")
 rows = [("cmd", "uv run analyze.py")] + out_rows(O("171-02"))
-t = Term(96, 200, 1728, rows, fs=fit_fs(rows, 1728, 30), title="터미널", sid="analyze_out")
+t = Term(96, 200, 1728, rows, fs=41, lh=1.7, title="터미널", sid="analyze_out")
 o.append(t.html())
 o.append(t.mark(1, 1, "실패 1개 (33%)", ERR))
 o.append(t.mark(2, 2, "4,143ms", TIME))
 o.append(t.mark(2, 2, "3,676ms", TIME))
 o.append(t.mark(3, 4, "trace ec1e64547ac0", SET))
-o.append(t.tag(3, 3, "확인 필요 줄은 이번엔 없어요", GRAY))
+o.append(t.tag(3, len(t.rows) - 1, "확인 필요 줄은 이번엔 없어요", GRAY, size=32))
 o.append(caption(200 + t.h + 50, "로그로 몇 개가 왜 실패했는지 보고, 추적 번호로 그 하나를 자세히 봐요.", 4))
 d.save("analyze_out", o, "analyze.py를 돌리면 요청 3개 중 1개가 실패해서 실패율 33%예요. 가장 느린 요청은 4143ms, 가운데 값은 3676ms예요. 출력 토큰은 성공한 두 요청을 합쳐 63개예요. 실패한 요청은 요청 번호, 추적 번호, 까닭이 한 줄에 나와서, 그 추적 번호로 2파트의 구간 나무를 찾아가요. 검사에서 문제가 나온 요청이 있었다면 확인 필요 줄이 찍혔을 텐데, 이번에는 없었어요. 그런 요청은 RAG 7강처럼 평가 질문으로 옮기고, 다음 강의에서 그 평가를 자동으로 돌려요." + RUNN)
 
@@ -308,9 +318,9 @@ for v in (0, 1000, 2000, 3000, 4000):
     o.append(p(f"position:absolute;left:{X0 + v * SCL - 40:.0f}px;top:540px;width:80px;text-align:center;font-family:{MONO};font-size:22px;color:{GRAY}", f"{v:,}", fade(1)))
 for v, col, lab in ((174, ERR, "실패 174"), (3676, TIME, "3,676"), (4143, TIME, "4,143")):
     o.append(dot(X0 + v * SCL, 500, lab, col, rise(1), fs=26))
-o.append(f'<div{fade(2)} style="position:absolute;left:{X0 + 2664 * SCL - 2:.0f}px;top:300px;width:4px;height:180px;background:{GRAY}"></div>')
+o.append(f'<div{fade(2)} style="position:absolute;left:{X0 + 2664 * SCL - 2:.0f}px;top:300px;width:4px;height:202px;background:{GRAY}"></div>')
 o.append(label(X0 + 2664 * SCL, 280, "평균 2,664ms", GRAY, 2, size=30))
-o.append(f'<div{fade(3)} style="position:absolute;left:{X0 + 3676 * SCL - 2:.0f}px;top:580px;width:4px;height:120px;background:{TIME}"></div>')
+o.append(f'<div{fade(3)} style="position:absolute;left:{X0 + 3676 * SCL - 2:.0f}px;top:526px;width:4px;height:174px;background:{TIME}"></div>')
 o.append(label(X0 + 3676 * SCL, 720, "가운데 3,676ms", TIME, 3, size=30))
 o.append(caption(820, "실패한 174ms가 평균을 끌어내렸어요. 가운데 값과 가장 느린 쪽 값을 같이 봐요.", 3))
 d.save("median", o, "세 요청의 시간을 줄에 찍었어요. 평균을 내면 2664ms예요. 그런데 성공한 손님은 둘 다 3.7초, 4.1초를 기다렸어요. 평균이 낮게 나온 건 금방 실패한 174ms 요청이 끌어내려서예요. 반대로 아주 느린 요청 몇 개가 있으면 평균이 위로 끌려가요. 그래서 운영에서는 평균 대신 가운데 값과, 느린 쪽 값을 같이 봐요. 느린 쪽 값은 요청이 많을 때 빠른 순으로 늘어놓고 95번째 자리 같은 값을 써요. 이 장의 평균은 세 숫자로 셈한 값이고, 실패한 요청은 시간 셈에서 따로 빼기도 해요." + RUNN)
@@ -319,11 +329,11 @@ d.save("median", o, "세 요청의 시간을 줄에 찍었어요. 평균을 내�
 # part 5: 실제 상황
 # =====================================================================================================================
 o = d.page("exporters", "5. 실제 상황", "내보내기 부품만 바꾸면 Jaeger나 Grafana 화면으로 보내요")
-o.append(nbox(96, 400, 420, 160, "같은 구간", TIME, "traced_rag.py 그대로", order=1, fs=34, mono=False))
+o.append(nbox(96, 415, 420, 160, "같은 구간", TIME, "traced_rag.py 그대로", order=1, fs=34, mono=False))
 EXP = [("MemoryExporter", "오늘 수업, 파이썬 목록", GRAY), ("OTLP 내보내기", "Jaeger, Grafana Tempo 화면", TIME), ("LLM 전용 도구", "LangSmith 등, OpenTelemetry를 받는 곳", A)]
 for k, (h, s, col) in enumerate(EXP):
     y = 230 + k * 190
-    o.append(arrow(524, 480, 760, y + 75, col, 2 + k, 4, 16))
+    o.append(arrow(524, 495, 760, y + 75, col, 2 + k, 4, 16))
     o.append(nbox(770, y, 1054, 150, h, col, s, order=2 + k, fs=34))
 o.append(caption(850, "구간을 여는 코드는 그대로 두고, telemetry.py의 exporter 한 줄만 바꿔요.", 4))
 d.save("exporters", o, "오늘은 끝난 구간을 파이썬 목록에 모아 직접 찍었어요. 실무에서는 opentelemetry-exporter-otlp 패키지의 OTLP 내보내기를 붙여서, Jaeger나 Grafana Tempo 같은 추적 화면으로 보내요. 그 화면에서 요청마다 2파트에서 그린 막대 그림을 보고, 추적 번호나 속성으로 찾아요. OpenTelemetry를 받는 LLM 전용 도구로 보낼 수도 있어요. 어느 쪽이든 traced_rag.py의 with 블록은 하나도 안 바뀌고, telemetry.py의 exporter만 바꿔요. 표준을 쓰는 이유가 이거예요. 화면 회사를 바꿔도 재는 코드는 그대로예요. Jaeger 이미지를 띄우는 실습은 이 강의에서 하지 않아요.", part=("p5", "실제 상황"))

@@ -64,6 +64,23 @@ def run_rows(text):
     return rows
 
 
+def soft(rows, fs, room=1676):
+    """Break long rows between words, so no word is cut in the middle (the terminal itself only knows the width)."""
+    out = []
+    for kind, text in rows:
+        while kind not in ("cmd", "cmd2"):
+            parts = wrap_mono(text, fs, room)
+            if len(parts) < 2:
+                break
+            cut = len(parts[0])
+            if text[cut - 1] != " " and text[cut] != " " and " " in text[:cut].strip():
+                cut = text.rindex(" ", 0, cut) + 1
+            out.append((kind, text[:cut]))
+            text = text[cut:].lstrip(" ")
+        out.append((kind, text))
+    return out
+
+
 def window(x, y, w, h, title, color, items, order, note_=None):
     """A context window drawn as a column of colored strips: items = [(text, color, height)]."""
     out = (f'<div{rise(order)} style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;box-sizing:border-box;border-radius:16px;border:4px solid {color};'
@@ -71,7 +88,7 @@ def window(x, y, w, h, title, color, items, order, note_=None):
            + p(f"font-size:26px;font-weight:900;color:{color}", e(title)))
     for t, c, hh in items:
         out += (f'<div style="height:{hh}px;flex:none;border-radius:8px;background:{c};display:flex;align-items:center;padding:0 16px">'
-                + p("font-size:22px;font-weight:700;color:#FFFFFF;white-space:nowrap", e(t)) + '</div>')
+                + p(f"font-size:26px;font-weight:700;color:{INK if c == '#C9CED8' else '#FFFFFF'};white-space:nowrap", e(t)) + '</div>')
     return out + '</div>'
 
 
@@ -80,11 +97,11 @@ def window(x, y, w, h, title, color, items, order, note_=None):
 # =====================================================================================================================
 DK = "#252C3A"
 art = [chip(1120, 300, "메인", lt(AG), rise(1), fs=30, bg=DK)]
-art.append(arrow(1230, 322, 1380, 322, "#BFC6D4", 2, 4, 14))
+art.append(arrow(1226, 330, 1380, 330, "#BFC6D4", 2, 4, 14))
 art.append(chip(1392, 300, "price-checker", lt(SUB_), rise(2), fs=30, bg=DK))
 for k, f_ in enumerate(("main.py", "menu.md")):
-    art.append(chip(1410 + k * 170, 400, f_, "#BFC6D4", rise(2) + DELAY(120 + k * 80), fs=22, bg=DK))
-art.append(f'<svg{fade(3)} viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none"><g fill="none" stroke="{lt(RES)}" stroke-width="4" stroke-linecap="round"><path d="M1500,480 C1500,560 1170,560 1170,372"/><path d="M1157,390 L1170,372 L1183,390"/></g></svg>')
+    art.append(chip(1378 + k * 170, 400, f_, "#BFC6D4", rise(2) + DELAY(120 + k * 80), fs=22, bg=DK))
+art.append(f'<svg{fade(3)} viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none"><g fill="none" stroke="{lt(RES)}" stroke-width="4" stroke-linecap="round"><path d="M1528,464 C1528,560 1166,560 1166,372"/><path d="M1153,390 L1166,372 L1179,390"/></g></svg>')
 art.append(p(f"position:absolute;left:1220px;top:560px;font-size:26px;color:#BFC6D4;white-space:nowrap", "보고 한 줄만 돌아와요", fade(3)))
 d.cover(["서브에이전트로", "나눠 맡겨요"], ["자기 대화 창에서 일하고", "보고만 돌려줘요"], art,
         "AI 에이전트와 하네스 과목의 마지막 강의예요. 큰 일을 에이전트 하나에 맡기면 읽은 파일과 도구 결과가 대화 창에 쌓여서 금방 차요. 서브에이전트는 일 하나를 자기만의 대화 창에서 끝내고 결과만 돌려주는 에이전트예요. 오른쪽처럼 메인이 price-checker에게 일을 넘기면, price-checker가 두 파일을 읽고 보고 한 줄만 돌려줘요. 오늘은 이 담당을 만들어 맡겨 보고, 혼자 할 때와 토큰을 비교하고, 권한을 줄일 때의 한계를 실제 실행으로 봐요.")
@@ -94,29 +111,29 @@ d.cover(["서브에이전트로", "나눠 맡겨요"], ["자기 대화 창에서
 # =====================================================================================================================
 o = d.page("fill", "1. 들어가기", "큰 일을 혼자 하면 읽은 파일이 대화 창에 쌓여요")
 o.append(window(96, 210, 1728, 560, "메인 에이전트의 대화 창", AG,
-                [("시스템 프롬프트 + 도구 설명 + CLAUDE.md", GRAY, 60), ("부탁", USER, 50), ("읽은 파일 1", TOOL, 60), ("읽은 파일 2", TOOL, 60),
-                 ("읽은 파일 3 … 로그 300줄", TOOL, 110), ("이제 진짜 일을 생각할 자리", "#C9CED8", 50)], 1))
-o.append(tag(1300, 690, "점점 좁아져요", ERR, 2, 28))
+                [("시스템 프롬프트 + 도구 설명 + CLAUDE.md", GRAY, 66), ("부탁", USER, 56), ("읽은 파일 1", TOOL, 66), ("읽은 파일 2", TOOL, 66),
+                 ("읽은 파일 3 … 로그 300줄", TOOL, 110), ("이제 진짜 일을 생각할 자리", "#C9CED8", 56)], 1))
+o.append(tag(1300, 722, "점점 좁아져요", ERR, 2, 28))
 o.append(caption(820, "2강에서 본 것처럼 대화 창에 든 것은 모델을 부를 때마다 다시 보내요. 쌓인 파일만큼 느려지고 비싸져요.", 3))
 d.save("fill", o, "에이전트에게 큰 일을 맡겼다고 생각해 봐요. 수십 개 파일을 훑거나 긴 로그를 읽어야 하는 일이요. 에이전트가 읽은 파일과 도구 결과는 모두 대화 창에 쌓여요. 2강에서 본 것처럼 대화 창에 든 것은 모델을 부를 때마다 다시 보내니, 쌓일수록 느리고 비싸져요. 창이 차면 앞 대화를 요약하면서 중요한 내용을 잃기도 해요. 정작 일을 생각할 자리가 줄어드는 거예요. 이 그림은 쌓이는 모양을 보여 주려고 그린 거예요.", part=("p1", "들어가기"))
 
 o = d.page("picture", "1. 들어가기", "서브에이전트는 자기 대화 창에서 일하고 보고만 돌려줘요")
-o.append(window(96, 210, 760, 560, "메인의 대화 창", AG, [("시스템 + 도구 설명", GRAY, 60), ("부탁", USER, 50), ("Agent 도구 부르기", TOOL, 56), ("보고 한 줄", RES, 56)], 1))
-o.append(window(1064, 210, 760, 560, "price-checker의 대화 창", SUB_, [("price-checker 프롬프트", RULE, 60), ("메인이 넘긴 일", USER, 50), ("main.py 내용", TOOL, 70), ("menu.md 내용", TOOL, 70), ("보고 쓰기", RES, 56)], 2))
-o.append(arrow(864, 420, 1056, 420, TOOL, 2, 5, 18))
-o.append(label(960, 390, "일을 넘겨요", TOOL, 2, size=24, mono=False))
-o.append(arrow(1056, 560, 864, 560, RES, 3, 5, 18))
-o.append(label(960, 530, "보고만", RES, 3, size=24, mono=False))
+o.append(window(96, 210, 760, 560, "메인의 대화 창", AG, [("시스템 + 도구 설명", GRAY, 80), ("부탁", USER, 70), ("Agent 도구 부르기", TOOL, 80), ("보고 한 줄", RES, 80)], 1))
+o.append(window(1064, 210, 760, 560, "price-checker의 대화 창", SUB_, [("price-checker 프롬프트", RULE, 80), ("메인이 넘긴 일", USER, 70), ("main.py 내용", TOOL, 92), ("menu.md 내용", TOOL, 92), ("보고 쓰기", RES, 80)], 2))
+o.append(arrow(864, 490, 1056, 405, TOOL, 2, 5, 18))
+o.append(label(960, 380, "일을 넘겨요", TOOL, 2, size=24, mono=False))
+o.append(arrow(1056, 694, 864, 580, RES, 3, 5, 18))
+o.append(label(960, 570, "보고만", RES, 3, size=24, mono=False))
 o.append(caption(820, "메인의 대화 창에는 파일 내용이 들어가지 않아요. 서브에이전트가 읽은 것은 그 창에서 끝나요.", 4))
 d.save("picture", o, "서브에이전트를 쓰면 이렇게 나뉘어요. 메인 에이전트가 Agent라는 도구로 서브에이전트를 불러 일을 넘겨요. 서브에이전트는 자기만의 대화 창을 따로 가져요. 거기서 파일을 읽고 도구를 쓰고, 마지막에 보고를 써서 돌려줘요. 메인의 대화 창에는 일을 넘긴 기록과 보고만 들어가요. 서브에이전트가 읽은 파일 내용은 그 창에서 끝나요. 1강에서 일을 쪼개 여러 담당에게 나눠 주는 모양은 5강에서 다룬다고 했는데, 바로 이거예요. 1강 워크플로는 코드가 나눴고, 오늘은 모델이 나눠요.")
 
 MAIN = rd("project", "main.py")
 MENU = rd("project", "menu.md")
 o = d.page("job", "1. 들어가기", "main.py와 menu.md의 라떼 가격이 일부러 달라요")
-c1 = Code(96, 210, 840, MAIN.split("\n")[0].replace(", ", ",\n          ").replace("{", "{\n          ", 1), title="main.py (가격표)", lang="py", fs=26, sid="job")
+c1 = Code(96, 210, 840, MAIN.split("\n")[0].replace(", ", ",\n          ").replace("{", "{\n          ", 1), title="main.py (가격표)", lang="py", fs=38, sid="job")
 o.append(c1.html())
 o.append(c1.mark(1, c1.find('"라떼"'), '"라떼": 4500', ERR))
-c2 = Code(984, 210, 840, MENU, title="menu.md (가게에 붙은 메뉴판)", lang="md", fs=26, sid="job")
+c2 = Code(984, 210, 840, MENU, title="menu.md (가게에 붙은 메뉴판)", lang="md", fs=38, sid="job")
 o.append(c2.html())
 o.append(c2.mark(1, c2.find("라떼"), "5,000원", ERR))
 o.append(caption(210 + max(c1.h, c2.h) + 50, "두 파일을 읽고 가격이 다른 메뉴를 찾는 것이 오늘의 일이에요. 정답은 라떼 하나예요.", 2))
@@ -127,7 +144,7 @@ d.save("job", o, "오늘의 일은 작아요. 왼쪽 main.py의 가격표에서 
 # =====================================================================================================================
 AGENT_MD = rd("project", ".claude", "agents", "price-checker.md")
 o = d.page("agent_md", "2. 서브에이전트 만들기", ".claude/agents/에 파일 하나로 담당을 만들어요")
-c = Code(96, 200, 1728, AGENT_MD, title=".claude/agents/price-checker.md", lang="md", fs=22, sid="agent_md")
+c = Code(96, 200, 1728, AGENT_MD, title=".claude/agents/price-checker.md", lang="md", fs=26, sid="agent_md")
 o.append(c.html())
 o.append(c.mark(1, c.find("description:"), "description:", RULE))
 o.append(c.mark(2, c.find("tools:"), "tools: Read", LIM))
@@ -141,16 +158,16 @@ d.save("agent_md", o, "서브에이전트는 프로젝트의 .claude/agents 폴�
 
 o = d.page("env", "2. 서브에이전트 만들기", "기다리게 하는 설정과 모델 이름 셋을 더 켜요")
 c = Code(96, 200, 1728, "export CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1\nexport ANTHROPIC_DEFAULT_SONNET_MODEL=qwen3-4b-32k\nexport ANTHROPIC_DEFAULT_OPUS_MODEL=qwen3-4b-32k\nexport ANTHROPIC_DEFAULT_HAIKU_MODEL=qwen3-4b-32k",
-         title="2강 환경 변수 셋에 더해서", lang="sh", fs=28, sid="env")
+         title="2강 환경 변수 셋에 더해서", lang="sh", fs=34, sid="env", lh=1.75)
 o.append(c.html())
 o.append(c.band(1, 0, 0, LIM))
 o.append(c.tag(1, 0, "서브에이전트가 끝날 때까지 기다려요", LIM))
 o.append(c.band(2, 1, 3, AG))
 o.append(c.tag(2, 2, "어떤 이름을 골라도 로컬 모델로", AG))
 sy = 200 + c.h + 50
-o.append(f'<div{rise(3)} style="position:absolute;left:96px;top:{sy}px;width:1728px;height:200px;box-sizing:border-box;padding:0 32px;border-radius:16px;background:#FFFFFF;border:3px solid {ERR};display:flex;flex-direction:column;justify-content:center;gap:10px">'
-         + p(f"font-size:22px;font-weight:700;color:{ERR}", "처음 시험에서 본 일 (이 설정이 없을 때)")
-         + p(f"font-size:28px;line-height:1.5;font-weight:700;color:{INK};word-break:keep-all", "서브에이전트가 뒤에서 시작돼 메인이 먼저 끝났고, 서브에이전트는 Read가 없다며 실패했어요. 메인은 서브에이전트 모델로 sonnet을 골랐어요.") + '</div>')
+o.append(f'<div{rise(3)} style="position:absolute;left:96px;top:{sy}px;width:1728px;height:230px;box-sizing:border-box;padding:0 32px;border-radius:16px;background:#FFFFFF;border:3px solid {ERR};display:flex;flex-direction:column;justify-content:center;gap:10px">'
+         + p(f"font-size:26px;font-weight:700;color:{ERR}", "처음 시험에서 본 일 (이 설정이 없을 때)")
+         + p(f"font-size:31px;line-height:1.5;font-weight:700;color:{INK};word-break:keep-all", "서브에이전트가 뒤에서 시작돼 메인이 먼저 끝났고, 서브에이전트는 Read가 없다며 실패했어요.<br>메인은 서브에이전트 모델로 sonnet을 골랐어요.") + '</div>')
 o.append(why("서브에이전트는 기본으로 뒤에서 돌아서, claude -p는 결과를 받기 전에 끝날 수 있어요", 4))
 d.save("env", o, "2강의 환경 변수 셋에 네 개를 더 켜요. 서브에이전트는 기본으로 뒤에서 돌고, 메인은 끝나기를 기다리지 않을 수 있어요. 한 번 묻고 끝나는 claude -p에서는 결과를 받기 전에 끝나 버려요. CLAUDE_CODE_DISABLE_BACKGROUND_TASKS를 1로 두면 서브에이전트가 끝날 때까지 기다려요. 아래 셋은 메인 모델이 sonnet, opus, haiku 중 어떤 이름을 골라도 내 로컬 모델로 가게 해요. 아래 상자는 수업 준비 첫 시험에서 본 일이에요. 문제 해결 표의 첫 세 줄이 그때 본 것이에요. 서브에이전트를 부르는 도구 이름은 예전에 Task였고 지금은 Agent예요.")
 
@@ -159,7 +176,7 @@ o = d.page("mark", "2. 서브에이전트 만들기", "parent_tool_use_id가 있
 lines_ = SR.split("\n")
 a_ = next(i for i, l in enumerate(lines_) if l.startswith("def mark"))
 ex = "\n".join(lines_[a_:a_ + 3]) + "\n\n# …\n" + "\n".join(l.strip() for l in lines_ if "print(f\"{mark(event)}" in l)
-c = Code(96, 200, 1728, ex, title="src/show_run.py (2강 것에 더한 부분)", lang="py", fs=26, sid="mark")
+c = Code(96, 200, 1728, ex, title="src/show_run.py (2강 것에 더한 부분)", lang="py", fs=34, sid="mark", lh=1.7)
 o.append(c.html())
 o.append(c.mark(1, c.find("parent_tool_use_id"), 'event.get("parent_tool_use_id")', SUB_))
 o.append(c.tag(2, c.find('"  (서브) "'), "줄 앞에 (서브)", SUB_) if c.end(c.find('"  (서브) "')) + 300 < 1800 else "")
@@ -175,10 +192,10 @@ d.save("mark", o, "실행 기록을 읽을 때 메인이 한 일과 서브에이
 SOLO = O("169-01").split("\n")
 solo_txt = "\n".join(SOLO[:6] + [f"… ([답] 가운데 {len(SOLO) - 8}줄 줄였어요)"] + SOLO[-2:])
 o = d.page("solo", "3. 혼자와 맡기기", "혼자 하면 메인이 두 파일을 직접 읽고 라떼를 찾아요")
-t = Term(96, 200, 1728, cmd(ASK_SOLO, "--tools Read") + run_rows(solo_txt), fs=22, title="터미널 · ~/subagents/cafe-app", sid="solo")
+t = Term(96, 200, 1728, cmd(ASK_SOLO, "--tools Read") + soft(run_rows(solo_txt), 23.4), fs=23.4, lh=1.6, title="터미널 · ~/subagents/cafe-app", sid="solo")
 o.append(t.html())
 o.append(t.rows_band(1, t.find("[도구] Read"), t.find("[도구] Read", 1), TOOL, 0.22))
-o.append(t.rows_band(2, t.find("[결과]"), t.find("[결과]", 1), TOOL, 0.12))
+o.append(t.rows_band(2, t.find("[결과]"), t.find("[답]") - 1, TOOL, 0.12))
 o.append(t.tag(2, t.find("[결과]", 1), "파일 내용이 메인 창에", TOOL) if t.end(t.find("[결과]", 1)) + 340 < 1800 else "")
 o.append(t.mark(3, t.find("라떼의 가격이 다릅니다"), "라떼의 가격이 다릅니다.", RES))
 o.append(t.mark(4, t.find("[기록]"), "5,418토큰", LIM))
@@ -186,7 +203,7 @@ o.append(caption(200 + t.h + 36, "메인이 Read를 두 번 불렀고, 두 파�
 d.save("solo", o, "먼저 메인 혼자 해요. 도구는 Read만 줬어요. 메인이 main.py와 menu.md를 Read로 읽었고, 두 결과가 메인의 대화 창에 들어왔어요. 메뉴마다 두 가격을 나란히 놓고, 라떼만 다르다고 맞게 답했어요. 모델을 세 번 불렀고 마지막 입력은 5,418토큰이에요. 답은 메뉴마다 줄을 나눠 길게 써서 가운데를 줄였어요. 아메리카노와 레몬 에이드는 같다고 썼어요." + RUNN, part=("p3", "혼자와 맡기기"))
 
 o = d.page("delegate", "3. 혼자와 맡기기", "맡기면 파일 읽기는 모두 (서브) 줄이고, 메인은 보고만 받아요")
-t = Term(96, 200, 1728, cmd(ASK_DEL, "--tools Agent,Read") + run_rows(O("169-02")), fs=21, title="터미널 · ~/subagents/cafe-app", sid="delegate")
+t = Term(96, 200, 1728, cmd(ASK_DEL, "--tools Agent,Read") + soft(run_rows(O("169-02")), 24), fs=24, title="터미널 · ~/subagents/cafe-app", sid="delegate")
 o.append(t.html())
 o.append(t.mark(1, t.find("[도구] Agent"), "[도구] Agent", TOOL))
 o.append(t.mark(1, t.find('"subagent_type"'), '"subagent_type": "price-checker"', SUB_))
@@ -199,9 +216,9 @@ o.append(t.mark(4, t.find("[기록]"), "8,442토큰", LIM))
 d.save("delegate", o, "이번에는 price-checker에게 맡기라고 했어요. 메인에게는 Agent 도구와 Read를 줬어요. 서브에이전트는 메인의 도구 가운데 자기 tools에 적힌 것만 써서, 메인에도 Read를 남겨 둬야 해요. 메인은 Agent를 한 번 불러 price-checker에게 일을 넘겼어요. 그다음 줄들은 모두 (서브)가 붙은, 서브에이전트 안의 일이에요. 두 파일을 서브에이전트가 읽었어요. 메인에게는 hand-back, 즉 보고가 돌아왔고, 메인은 라떼가 다르다고 답했어요. 마지막 입력은 8,442토큰이에요." + RUNN)
 
 o = d.page("windows", "3. 혼자와 맡기기", "맡긴 쪽은 파일 내용이 서브에이전트의 창에만 들어갔어요")
-o.append(window(96, 210, 540, 560, "혼자 · 메인의 창", AG, [("시스템 + Read 설명", GRAY, 54), ("부탁", USER, 46), ("main.py 내용", TOOL, 64), ("menu.md 내용", TOOL, 64), ("답", RES, 46)], 1))
-o.append(window(690, 210, 540, 560, "맡김 · 메인의 창", AG, [("시스템 + Read, Agent 설명", GRAY, 80), ("부탁", USER, 46), ("Agent 부르기", TOOL, 46), ("보고 + 안내 글", RES, 64), ("답", RES, 46)], 2))
-o.append(window(1284, 210, 540, 560, "맡김 · price-checker의 창", SUB_, [("담당 프롬프트", RULE, 54), ("넘겨받은 일", USER, 46), ("main.py 내용", TOOL, 64), ("menu.md 내용", TOOL, 64), ("보고", RES, 46)], 3))
+o.append(window(96, 210, 540, 560, "혼자 · 메인의 창", AG, [("시스템 + Read 설명", GRAY, 80), ("부탁", USER, 70), ("main.py 내용", TOOL, 92), ("menu.md 내용", TOOL, 92), ("답", RES, 70)], 1))
+o.append(window(690, 210, 540, 560, "맡김 · 메인의 창", AG, [("시스템 + Read, Agent 설명", GRAY, 110), ("부탁", USER, 70), ("Agent 부르기", TOOL, 70), ("보고 + 안내 글", RES, 92), ("답", RES, 70)], 2))
+o.append(window(1284, 210, 540, 560, "맡김 · price-checker의 창", SUB_, [("담당 프롬프트", RULE, 80), ("넘겨받은 일", USER, 70), ("main.py 내용", TOOL, 92), ("menu.md 내용", TOOL, 92), ("보고", RES, 70)], 3))
 o.append(caption(820, "칸의 크기는 그림이에요. 맡긴 쪽 메인 창에는 Agent 도구 설명과 보고에 붙는 안내 글이 새로 들어갔어요.", 4))
 d.save("windows", o, "무엇이 어느 대화 창에 들어갔는지 세 창으로 나란히 그렸어요. 혼자 할 때는 메인의 창에 두 파일의 내용이 그대로 들어갔어요. 맡겼을 때 메인의 창에는 파일 내용이 없어요. 대신 Agent 도구의 설명, Agent를 부른 기록, 그리고 보고가 들어갔어요. 보고 앞뒤에는 Claude Code가 붙이는 안내 글도 있어요. 결과 줄의 Subagent hand-back으로 시작하는 글이 그거예요. 파일 내용은 오른쪽 price-checker의 창에만 들어갔어요. 칸의 크기는 실제 토큰 비율이 아니라 무엇이 들어갔는지 보여 주려고 그린 그림이에요.")
 
@@ -244,9 +261,9 @@ o = d.page("fix_why", "4. 권한 줄이기", "tools: Read는 그 담당만 묶�
 o.append(nbox(96, 300, 560, 170, "메인", AG, "Agent, Read, Edit", order=1, fs=40, mono=False))
 o.append(nbox(1264, 300, 560, 170, "price-checker", SUB_, "tools: Read", order=1, fs=36))
 o.append(arrow(664, 385, 1256, 385, GRAY, 2, 5, 18, dash=True))
-o.append(label(960, 385, "맡기지 않고 건너뜀", GRAY, 2, size=24, mono=False))
+o.append(label(960, 350, "맡기지 않고 건너뜀", GRAY, 2, size=24, mono=False))
 o.append(f'<svg{fade(2)} viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none"><g fill="none" stroke="{ERR}" stroke-width="5" stroke-linecap="round"><path d="M376,478 L376,600"/><path d="M362,582 L376,600 L390,582"/></g></svg>')
-o.append(nbox(96, 610, 560, 130, "menu.md 고침", ERR, "Edit를 메인이 직접", order=2, fs=34, mono=False))
+o.append(nbox(96, 610, 560, 170, "menu.md 고침", ERR, "Edit를 메인이 직접", order=2, fs=40, mono=False))
 rows_ = [["메인의 도구에서 빼요", "--tools Agent,Read"], ["deny로 막아요 (3강)", '"deny": ["Edit(menu.md)"]'], ["훅으로 막아요 (3·4강)", "PreToolUse에서 Edit면 막기"]]
 o.append(table(760, 560, 1064, [("막는 법", 460), ("예", 604)], rows_, fs=26, rowh=80, colors={(i, 0): LIM for i in range(3)}, mono_cols=(1,), attrs=STAGGER(3, 100)))
 o.append(caption(900, "\"읽기 담당에게 맡겼으니 안전하다\"가 아니에요. 막을 일은 메인 쪽에서 막아요.", 4))
@@ -257,7 +274,7 @@ d.save("fix_why", o, "price-checker의 tools: Read는 price-checker 한 명만 �
 # =====================================================================================================================
 SDK = rd("src", "sdk_agents.py")
 o = d.page("agent_def", "5. 코드로 정하기", "AgentDefinition으로 같은 담당을 코드로 정해요")
-c = Code(96, 200, 1728, SDK[SDK.index("price_checker = "):SDK.index("async def main")].rstrip(), title="src/sdk_agents.py", lang="py", fs=20, sid="agent_def")
+c = Code(96, 200, 1728, SDK[SDK.index("price_checker = "):SDK.index("async def main")].rstrip(), title="src/sdk_agents.py", lang="py", fs=21, sid="agent_def", lh=1.8)
 o.append(c.html())
 o.append(c.band(1, c.find("price_checker = "), c.find('model="inherit"') + 1, SUB_, 0.20))
 o.append(c.mark(2, c.find("prompt="), "가격이 다른 메뉴만 한 줄씩 적어요.", RULE))
@@ -268,28 +285,28 @@ o.append(caption(200 + c.h + 40, "폴더의 .claude/agents는 읽지 않고(sett
 d.save("agent_def", o, "4강의 SDK로 같은 담당을 코드로 정해요. AgentDefinition에 description, prompt, tools, model을 적어요. 파일의 앞머리 칸과 본문이 그대로 옮겨졌어요. 옵션의 agents에 이름과 함께 넣어요. setting_sources를 빈 리스트로 줘서 폴더의 .claude/agents 파일은 읽지 않고, 코드로 정한 것만 써요. 하나 다른 점이 있어요. 파일 버전의 본문에는 '메뉴: main.py 가격 / menu.md 가격' 모양으로 적으라는 셋째 줄이 있었는데, 코드 버전의 prompt는 다른 메뉴만 한 줄씩 적으라고만 했어요. 보고에 근거를 적는 모양이 빠졌어요. 이 차이가 다음 장에서 드러나요.", part=("p5", "코드로 정하기"))
 
 o = d.page("sdk_run", "5. 코드로 정하기", "서브에이전트가 레몬 에이드도 다르다고 틀리게 보고했어요")
-t = Term(96, 200, 1728, [("cmd", "uv run sdk_agents.py")] + run_rows(O("169-04")), fs=21, title="터미널 · ~/subagents/src", sid="sdk_run")
+t = Term(96, 200, 1728, [("cmd", "uv run sdk_agents.py")] + soft(run_rows(O("169-04")), 26), fs=26, lh=1.6, title="터미널 · ~/subagents/src", sid="sdk_run")
 o.append(t.html())
 o.append(t.mark(1, t.find("Return a simple yes or no answer"), "Return a simple yes or no answer.", USER))
 o.append(t.rows_band(2, t.find("(서브)"), max(i for i, r in enumerate(t.rows) if r[0] == "hdr"), SUB_, 0.30))
-o.append(t.ring(3, t.find("[답]"), "라떼와 레몬 에이드의", ERR))
+o.append(t.box(3, t.find("[답]"), "라떼와 레몬 에이드의", ERR))
 o.append(t.tag(3, t.find("[답]"), "레몬 에이드는 둘 다 5,000원", ERR) if t.end(t.find("[답]")) + 380 < 1800 else "")
 o.append(caption(200 + t.h + 40, "메인은 파일을 직접 보지 않아서, 보고가 틀렸는지 알 수 없어요.", 4))
 d.save("sdk_run", o, "실행하면 메인이 price-checker를 불렀고, 서브에이전트가 두 파일을 읽었어요. 그런데 메인이 받아 옮긴 답은 라떼와 레몬 에이드의 가격이 다르다는 거예요. 레몬 에이드는 두 파일 모두 5,000원이에요. 보고가 틀렸어요. 메인은 파일을 직접 보지 않았으니 틀린 것을 알 수 없어요. 메인이 넘긴 글도 보세요. 'Return a simple yes or no answer', 예나 아니오로만 답하라고 했어요. 근거 없이 결론만 오가는 구조였던 거예요." + RUNN)
 
 o = d.page("evidence", "5. 코드로 정하기", "보고에 근거를 적게 하고, 중요한 일은 근거를 다시 확인해요")
 L3 = AGENT_MD.split("\n")[-1]
-c1 = Code(96, 210, 840, L3[:L3.index(" 모양으로")] + "\n   모양으로 한 줄씩 적어요.\n   " + L3[L3.index("모두 같으면"):], title="파일 버전 본문 셋째 줄", lang="md", fs=24, sid="evidence")
+c1 = Code(96, 210, 840, L3[:L3.index(" 모양으로")] + "\n   모양으로 한 줄씩 적어요.\n   " + L3[L3.index("모두 같으면"):], title="파일 버전 본문 셋째 줄", lang="md", fs=28, sid="evidence", lh=1.8)
 PR = SDK[SDK.index('prompt="') + 8:SDK.index('",', SDK.index('prompt="'))]
-c2 = Code(984, 210, 840, PR[:PR.index(" main.py")] + "\n" + PR[PR.index("main.py"):PR.index(", ") + 1] + "\n" + PR[PR.index(", ") + 2:], title="코드 버전 prompt", lang="md", fs=24, sid="evidence")
+c2 = Code(984, 210, 840, PR[:PR.index(" main.py")] + "\n" + PR[PR.index("main.py"):PR.index(", ") + 1] + "\n" + PR[PR.index(", ") + 2:], title="코드 버전 prompt", lang="md", fs=28, sid="evidence", lh=1.8)
 o += [c1.html(), f'<div{rise(1)}>' + c2.html() + '</div>']
 o.append(c1.mark(1, 0, '"메뉴: main.py 가격 / menu.md 가격"', RES))
 o.append(tag(984, 210 + c2.h + 34, "보고에 근거를 적는 모양이 없어요", ERR, 1, 26, lead=False))
 by = 210 + max(c1.h, c2.h) + 90
-o.append(f'<div{rise(2)} style="position:absolute;left:96px;top:{by}px;width:1728px;height:150px;box-sizing:border-box;padding:0 32px;border-radius:16px;background:#FFFFFF;border:3px dashed {RES};display:flex;flex-direction:column;justify-content:center;gap:8px">'
-         + p(f"font-size:22px;font-weight:700;color:{RES}", "근거가 있는 보고의 모양 (예시, 실행 결과가 아니에요)")
-         + p(f"font-family:{MONO};font-size:34px;font-weight:700;color:{INK};white-space:nowrap", "라떼: 4500 / 5,000원") + '</div>')
-o.append(caption(by + 190, "한 줄마다 두 가격이 있으면 메인이나 사람이 바로 확인해요. 돈이나 배포가 걸린 일은 꼭 다시 봐요.", 3))
+o.append(f'<div{rise(2)} style="position:absolute;left:96px;top:{by}px;width:1728px;height:180px;box-sizing:border-box;padding:0 32px;border-radius:16px;background:#FFFFFF;border:3px dashed {RES};display:flex;flex-direction:column;justify-content:center;gap:8px">'
+         + p(f"font-size:26px;font-weight:700;color:{RES}", "근거가 있는 보고의 모양 (예시, 실행 결과가 아니에요)")
+         + p(f"font-family:{MONO};font-size:42px;font-weight:700;color:{INK};white-space:nowrap", "라떼: 4500 / 5,000원") + '</div>')
+o.append(caption(by + 220, "한 줄마다 두 가격이 있으면 메인이나 사람이 바로 확인해요. 돈이나 배포가 걸린 일은 꼭 다시 봐요.", 3))
 d.save("evidence", o, "어떻게 막을까요. 서브에이전트의 보고는 요약이라 검사하기 어려워요. 그래서 보고에 근거를 같이 적게 해요. 파일 버전에는 '메뉴: main.py 가격 / menu.md 가격' 모양으로 적으라는 줄이 있었는데, 코드 버전에는 빠져 있었어요. 아래처럼 메뉴마다 두 가격이 적혀 있으면, 레몬 에이드를 적으려는 순간 5000과 5,000원이 같다는 게 드러나요. 메인이 코드로 숫자를 비교할 수도 있어요. 돈이나 배포가 걸린 일은 메인이나 사람이 근거를 다시 확인해요. 아래 점선 상자는 근거 모양을 보여 주는 예시이고, 실행 결과가 아니에요.")
 
 # =====================================================================================================================
@@ -307,11 +324,11 @@ d.save("shapes", o, "여러 에이전트가 함께 일하는 모양은 크게 �
 o = d.page("path", "6. 나눌까 말까", "에이전트 하나와 좋은 하네스로 먼저 해 봐요")
 PATH_ = [("1강", "워크플로로 되나?", RULE), ("2강", "규칙 파일", RULE), ("3강", "권한, 훅, 스킬, MCP", LIM), ("4강", "코드로", AG), ("5강", "그래도 창이 차면 나누기", SUB_)]
 for k, (n_, t_, cc) in enumerate(PATH_):
-    x = 96 + k * 350
-    o.append(nbox(x, 340, 320, 170, n_, cc, t_, order=1 + (k == 4), fs=40, mono=False, attrs=DELAY(k * 90)))
+    x = 96 + k * 357
+    o.append(nbox(x, 340, 300, 170, n_, cc, t_, order=1 + (k == 4), fs=40, mono=False, attrs=DELAY(k * 90)))
     if k < 4:
-        o.append(arrow(x + 324, 425, x + 346, 425, GRAY, 1, 4, 10))
-o.append(outline(2, 1484, 328, 344, 194, SUB_, 5, 22))
+        o.append(arrow(x + 306, 425, x + (340 if k == 3 else 351), 425, GRAY, 1, 4, 10))
+o.append(outline(2, 1514, 330, 320, 190, SUB_, 5, 22))
 o.append(caption(620, "먼저 에이전트 하나와 좋은 하네스로 해 보고, 대화 창이 모자라거나 권한을 나눠야 할 때 나눠요.", 3))
 o.append(note(96, 740, 1728, "다음 과목 LLM 운영에서는 이렇게 만든 기능을 손님 수천 명이 쓸 때의 비용, 기록, 평가, 안전장치, 배포를 다뤄요.", SUB, 28, rise(4)))
 d.save("path", o, "이 과목에서 걸어온 길을 한 줄로 놓았어요. 1강에서는 먼저 워크플로로 될지 물었어요. 2강은 규칙 파일, 3강은 권한과 훅과 스킬과 MCP, 4강은 그 모두를 코드로 옮겼어요. 오늘 서브에이전트는 맨 끝이에요. 에이전트 하나와 좋은 하네스로 해 봤는데도 대화 창이 모자라거나, 담당마다 권한을 나눠야 할 때 나눠요. 나누는 게 먼저가 아니에요. 다음 과목 LLM 운영에서는 이렇게 만든 기능을 많은 사람이 쓸 때의 비용, 기록, 평가, 안전장치, 배포를 다뤄요.")
@@ -325,7 +342,7 @@ d.trouble([["Async agent launched successfully. 뒤 결과 없이 끝나요", "�
            ["맡기라고 했는데 메인이 직접 해요", "메인도 같은 도구를 가지고 있어요", "메인의 도구를 줄이거나 deny·훅으로 막아요"],
            ["서브에이전트 보고가 틀렸어요", "메인은 보고만 받아서 확인할 수 없어요", "보고에 근거를 적게 하고 중요한 것은 다시 확인해요"]],
           "첫 세 줄은 수업 준비 첫 시험에서 실제로 겪은 일이에요. Async agent launched successfully는 서브에이전트가 뒤에서 시작됐다는 메시지예요. 뒤의 두 줄은 오늘 실행에서 본 장면이에요. 메인이 직접 고친 일과, 틀린 보고를 그대로 옮긴 일이에요. 둘 다 오류 메시지가 없어서 더 조심해야 해요.",
-          cols=(("메시지·증상", 700), ("원인", 520), ("해결", 508)), fs=22, rowh=100)
+          cols=(("메시지·증상", 690), ("원인", 512), ("해결", 526)), fs=22, rowh=112)
 d.recap([("서브에이전트 만들기", ".claude/agents/", "name, description, tools: Read, model: inherit", RULE),
          ("메인이 맡기게 하기", "--tools Agent,Read", "서브에이전트가 쓸 도구도 메인에", TOOL),
          ("끝까지 기다리기", "환경 변수", "CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1", LIM),

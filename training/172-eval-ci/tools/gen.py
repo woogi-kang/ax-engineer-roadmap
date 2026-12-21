@@ -50,8 +50,8 @@ V3_WRONG = {l.split("틀림: ")[1].split("  기대")[0]: l.split("받음 ")[1] f
 def reviewcard(x, y, w, h, text, label_, color, order, sub=None):
     s = (f'<div{rise(order)} style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;box-sizing:border-box;border-radius:14px;background:#FFFFFF;'
          f'border:3px solid {color};padding:10px 18px;display:flex;flex-direction:column;justify-content:center;gap:4px">'
-         + p(f"font-size:22px;line-height:1.35;color:{INK};word-break:keep-all", e(text))
-         + p(f"font-size:22px;font-weight:700;color:{color};white-space:nowrap", e(label_)))
+         + p(f"font-size:28px;line-height:1.3;color:{INK};word-break:keep-all", e(text))
+         + p(f"font-size:26px;line-height:1.3;font-weight:700;color:{color};white-space:nowrap", e(label_)))
     return s + '</div>'
 
 
@@ -70,14 +70,14 @@ d.cover(["평가를", "자동으로"], ["프롬프트를 고칠 때마다 점수
 # part 1: 들어가기
 # =====================================================================================================================
 o = d.page("regress", "1. 들어가기", "\"답을 더 짧게\" 하려고 프롬프트를 한 줄로 줄였어요")
-c2 = Code(96, 230, 1728, src("prompts/classify_v2.txt"), title="classify_v2.txt · 지금 쓰는 판", lang="txt", fs=26, sid="regress")
-c3 = Code(96, 230 + c2.h + 90, 1728, src("prompts/classify_v3.txt"), title="classify_v3.txt · 새로 만든 판", lang="txt", fs=26, sid="regress")
+c2 = Code(96, 200, 1728, src("prompts/classify_v2.txt"), title="classify_v2.txt · 지금 쓰는 판", lang="txt", fs=36, sid="regress")
+c3 = Code(96, 200 + c2.h + 90, 1728, src("prompts/classify_v3.txt"), title="classify_v3.txt · 새로 만든 판", lang="txt", fs=36, sid="regress")
 o.append(c2.html())
 o.append(f'<div{rise(1)}>' + c3.html() + '</div>')
-o.append(arrow(400, 230 + c2.h + 12, 400, 230 + c2.h + 80, SET, 1, 4, 14))
+o.append(arrow(400, 200 + c2.h + 12, 400, 200 + c2.h + 80, SET, 1, 4, 14))
 o.append(c3.mark(2, 0, "좋음 또는 나쁨으로만", ERR))
 o.append(c2.band(2, 3, 3, OK, 0.25))
-o.append(caption(230 + c2.h + 90 + c3.h + 50, "몇 번 써 보면 좋음, 나쁨이 잘 나와요. 섞임이 통째로 빠진 걸 알아챌까요?", 3))
+o.append(caption(200 + c2.h + 90 + c3.h + 50, "몇 번 써 보면 좋음, 나쁨이 잘 나와요. 섞임이 통째로 빠진 걸 알아챌까요?", 3))
 d.save("regress", o, "LLM API와 프롬프팅 4강에서 만든 리뷰 나누기 프롬프트예요. 지금 서비스는 위의 v2를 써요. 좋음, 나쁨, 섞임의 뜻과 ~지만, ~는데 힌트를 적었어요. 누군가 답을 더 짧게 받으려고 아래 v3로 바꿨어요. 한 줄로 줄이다가 섞임을 빼먹었어요. 리뷰 두세 개로 써 보면 좋음과 나쁨은 잘 나와서 그냥 넘어가기 쉬워요. 이렇게 전에 되던 것이 고친 뒤 안 되는 것을 회귀라고 해요. 새로 고친 것만 확인해서는 못 잡고, 옛 문제를 매번 다시 풀어 봐야 잡혀요.", part=("p1", "들어가기"))
 
 o = d.page("by_hand", "1. 들어가기", "열 개를 다 돌리면 v3는 섞임 넷을 모두 틀려요")
@@ -91,41 +91,42 @@ o.append(caption(900, "손으로 두세 개 써 볼 때는 초록 카드만 고�
 d.save("by_hand", o, "평가셋 리뷰 열 개에 v3가 실제로 낸 답이에요. 좋음과 나쁨 여섯 개는 모두 맞혔어요. 손으로 써 볼 때 떠오르는 리뷰는 직원이 친절해요, 20분 기다렸어요 같은 분명한 것이라, 이 초록 카드들만 보고 잘 된다고 넘기기 쉬워요. 빨간 카드 넷은 칭찬과 불만이 섞인 리뷰예요. v3에는 섞임이라는 답이 없으니 모두 좋음이나 나쁨으로 몰았어요. 사람이 매번 열 개를 다 돌려 보면 되지만, 프롬프트를 고칠 때마다 그렇게 하다 보면 언젠가 빠뜨려요. 그래서 이 일을 파일 하나에 맡겨요." + RUNN)
 
 o = d.page("big", "1. 들어가기", "PR을 올리면 평가가 돌고, 0이면 통과 1이면 막혀요")
-FL = [("프롬프트 고침", "새 파일 + config.py", SET, 96), ("PR", "브랜치에서 올리기", Q, 520), ("GitHub Actions", "llm-eval.yml", TIME, 944), ("run_eval.py", "평가셋 10개", A, 1368)]
+FL = [("프롬프트 고침", "새 파일 + config.py", SET, 96), ("PR", "브랜치에서 올리기", Q, 540), ("GitHub Actions", "llm-eval.yml", TIME, 984), ("run_eval.py", "평가셋 10개", A, 1428)]
 for k, (h, s_, col, x) in enumerate(FL):
-    o.append(nbox(x, 250, 400, 150, h, col, s_, order=1 + k, fs=32, mono=k >= 2))
+    o.append(nbox(x, 260, 396, 180, h, col, s_, order=1 + k, fs=36, mono=k >= 2))
     if k < 3:
-        o.append(arrow(x + 408, 325, x + 416, 325, col, 2 + k, 4, 12))
-o.append(arrow(1568, 408, 1568, 500, A, 5, 4, 14))
-o.append(nbox(1180, 510, 360, 140, "exit 0", OK, "초록 체크, 병합 가능", order=5, fs=36))
-o.append(nbox(1580, 510, 244, 140, "exit 1", ERR, "빨간 X", order=5, fs=36))
-o.append(label(1568, 226, "2파트", GRAY, 5, size=22, mono=False))
-o.append(label(1144, 226, "4파트", GRAY, 5, size=22, mono=False))
-o.append(caption(760, "GitHub Actions는 출력 글을 읽지 않아요. 프로그램이 끝날 때 남긴 번호 하나만 봐요.", 6))
+        o.append(arrow(x + 404, 350, x + 436, 350, col, 2 + k, 4, 12))
+o.append(arrow(1560, 450, 1200, 570, OK, 5, 4, 14))
+o.append(arrow(1626, 450, 1626, 570, ERR, 5, 4, 14))
+o.append(nbox(984, 580, 396, 170, "exit 0", OK, "초록 체크, 병합 가능", order=5, fs=40))
+o.append(nbox(1428, 580, 396, 170, "exit 1", ERR, "빨간 X", order=5, fs=40))
+o.append(label(1626, 234, "2파트", GRAY, 5, size=24, mono=False))
+o.append(label(1182, 234, "4파트", GRAY, 5, size=24, mono=False))
+o.append(caption(820, "GitHub Actions는 출력 글을 읽지 않아요. 프로그램이 끝날 때 남긴 번호 하나만 봐요.", 6))
 d.save("big", o, "오늘의 큰 그림이에요. 프롬프트를 고칠 때는 새 파일을 만들고 config.py의 한 줄을 바꿔서 PR을 올려요. PR이 올라오면 GitHub Actions가 GitHub의 컴퓨터를 빌려 run_eval.py를 돌려요. run_eval.py는 평가셋 열 개로 점수를 내고, 기준을 넘으면 0으로, 못 넘으면 1로 끝나요. GitHub Actions는 그 번호만 보고 PR에 초록 체크나 빨간 X를 붙여요. 저장소 설정에서 이 검사를 통과해야 병합할 수 있게 하면, 점수를 떨어뜨린 프롬프트는 들어오지 못해요. 2파트에서 run_eval.py를, 4파트에서 Actions 파일을 봐요.")
 
 # =====================================================================================================================
 # part 2: 점수로 막기
 # =====================================================================================================================
 o = d.page("dataset", "2. 점수로 막기", "평가셋은 리뷰와 정답을 짝지은 목록이에요")
-c = Code(96, 200, 1728, src("data/reviews.json"), title="data/reviews.json", lang="json", fs=24, sid="dataset")
+c = Code(96, 200, 1728, src("data/reviews.json"), title="data/reviews.json", lang="json", fs=30, sid="dataset")
 o.append(c.html())
 for i, item in enumerate(REVIEWS):
     if item["label"] == "섞임":
         o.append(c.mark(1, i + 1, '"label": "섞임"', SET))
 o.append(c.tag(1, 3, "섞임 4개", SET))
-o.append(c.under(2, 1, '"review": "직원분이 친절해요!"', Q))
+o.append(c.under(2, 1, '"review": "직원분이 친절해요!"', lt(Q)))
 o.append(c.tag(2, 1, "질문", Q))
 o.append(why("정답을 미리 적어 두면 사람 없이도 맞았는지 셀 수 있어요", 3))
 d.save("dataset", o, "평가셋은 질문과 정답의 묶음이에요. 여기서는 리뷰 열 개마다 사람이 붙인 정답이 있어요. 좋음 셋, 나쁨 셋, 섞임 넷이에요. LLM API와 프롬프팅 6강에서 맞힌 개수를 세던 바로 그 모양이에요. 정답이 파일에 있으니 프로그램이 모델 답과 비교해서 혼자 채점할 수 있어요. 열 개는 수업용이에요. 실제로는 2강에서 확인 필요로 모은 요청, 손님이 신고한 답처럼 운영에서 틀린 사례를 계속 옮겨 담아서 수십, 수백 개로 키워요.", part=("p2", "점수로 막기"))
 
 o = d.page("config", "2. 점수로 막기", "지금 판, 지난 판, 바닥 점수를 한 파일에 적어요")
-c = Code(96, 200, 1728, src("config.py"), title="config.py", lang="py", fs=26, sid="config")
+c = Code(96, 200, 1728, src("config.py"), title="config.py", lang="py", fs=36, sid="config")
 o.append(c.html())
 o.append(c.mark(1, 1, '"prompts/classify_v2.txt"', SET))
 o.append(c.mark(2, 2, '"prompts/classify_v1.txt"', SET))
 o.append(c.mark(3, 3, "0.8", OK))
-c1 = Code(96, 200 + c.h + 50, 1728, src("prompts/classify_v1.txt"), title="classify_v1.txt · 지난 판", lang="txt", fs=26, sid="config")
+c1 = Code(96, 200 + c.h + 50, 1728, src("prompts/classify_v1.txt"), title="classify_v1.txt · 지난 판", lang="txt", fs=36, sid="config")
 o.append(f'<div{rise(2)}>' + c1.html() + '</div>')
 o.append(caption(200 + c.h + 50 + c1.h + 50, "숫자 두 개로 막아요. 바닥 MIN_SCORE보다 낮으면 실패, 지난 판보다 낮아도 실패예요.", 3))
 d.save("config", o, "config.py는 서비스가 지금 쓰는 프롬프트 파일을 정해요. 프롬프트를 고칠 때는 파일을 덮어쓰지 않고 v3처럼 새 파일을 만들고, 이 줄만 바꿔요. 그래야 지난 판과 나란히 비교할 수 있어요. BASELINE_PROMPT는 비교할 지난 판이에요. 아래 v1은 v2 전에 쓰던 한 줄짜리예요. MIN_SCORE 0.8은 이보다 낮으면 안 되는 바닥이에요. 기준을 바닥 하나만 두면 100점이던 것이 81점으로 떨어져도 통과해요. 그래서 지난 판보다 내려가도 막는 두 번째 기준을 같이 둬요. 3파트에서는 v3가 첫 번째 기준에 걸리는 것을 봐요.")
@@ -140,30 +141,30 @@ o.append(c.lsp(3, c.find("if current < baseline"), 3))
 o.append(lspot_off(4))
 for i in (c.find("sys.exit(1)"), c.find("sys.exit(1)", 1)):
     o.append(c.mark(4, i, "sys.exit(1)", ERR))
-o.append(c.mark(4, c.find("통과"), 'print(f"통과', OK))
+o.append(c.mark(4, c.find("통과"), 'print(f"통과: {baseline:.0%} → {current:.0%}")', OK))
 o.append(why("사람이 출력을 읽지 않아도 끝난 번호 0과 1로 통과와 실패가 갈려요", 5))
 d.save("run_code", o, "run_eval.py의 아래쪽이에요. score는 프롬프트 파일 하나로 평가셋을 다 돌려 맞힌 비율을 돌려줘요. 틀린 항목은 리뷰, 기대한 답, 받은 답을 찍어요. 위에서 지난 판과 지금 판을 같은 평가셋으로 재고, 두 기준을 차례로 봐요. 지금 점수가 바닥보다 낮으면 실패 문장을 찍고 sys.exit(1)로 프로그램을 끝내요. 지난 판보다 낮아도 똑같이 끝내요. 둘 다 넘으면 통과를 찍고 끝까지 가요. 끝까지 간 프로그램은 0을 남겨요. 같은 답이 나오도록 classify는 temperature 0과 seed 7로 불러요. 그래야 점수가 오르내린 까닭이 프롬프트라고 말할 수 있어요.")
 
 L1 = O("172-01").split("\n")
 o = d.page("pass_out", "2. 점수로 막기", "v2는 10개를 다 맞혀서 0으로 끝났어요")
 rows = [("cmd", "uv run run_eval.py")] + out_rows("\n".join(L1[:5])) + [("cmd", "echo $?"), ("ok", L1[6])]
-t = Term(96, 200, 1728, rows, fs=28, title="터미널", sid="pass_out")
+t = Term(96, 200, 1728, rows, fs=36, lh=1.7, title="터미널", sid="pass_out")
 o.append(t.html())
 o.append(t.rows_band(1, 1, 2, ERR, 0.2))
 o.append(t.tag(1, 2, "v1이 틀린 둘, 둘 다 섞임", ERR))
 o.append(t.mark(2, 3, "8/10", SET))
 o.append(t.mark(2, 4, "10/10", OK))
 o.append(t.mark(3, 5, "통과: 80% → 100%", OK))
-o.append(t.ring(4, 7, "0", OK))
+o.append(t.box(4, 7, "0", lt(OK), pad=6))
 o.append(caption(200 + t.h + 50, "점수가 올랐고 바닥도 넘었어요. echo $?는 바로 앞 명령이 남긴 번호를 찍어요.", 4))
 d.save("pass_out", o, "지금 설정 그대로 돌렸어요. 먼저 지난 판 v1을 재요. 뷰는 예쁜데 커피가 너무 써요를 나쁨으로, 주차는 불편했지만 디저트가 다 맛있었어요를 좋음으로 나눠서 8개를 맞혔어요. 지금 판 v2는 섞임의 뜻과 힌트 덕분에 10개를 다 맞혔어요. 바닥 80%도 넘고 지난 판보다 올라서 통과를 찍고 끝까지 갔어요. echo $?는 바로 앞 명령의 종료 코드를 찍는 터미널 명령이에요. 0이 나왔어요. 리뷰가 열 개뿐이라 한 개 차이가 10퍼센트포인트예요. 우연히 오르내리기 쉬우니 실제로는 더 많이 모아요." + RUNN)
 
 L2 = O("172-02").split("\n")
 o = d.page("exit_code", "2. 점수로 막기", "끝까지 가면 0, sys.exit(1)이면 1이 남아요")
-for k, (title_, code_, col, line_) in enumerate((("v2로 돌렸을 때", "0", OK, L1[5]), ("v3로 돌렸을 때", "1", ERR, L2[-3]))):
+for k, (title_, code_, col, line_) in enumerate((("v2로 돌렸을 때", "0", OK, L1[4]), ("v3로 돌렸을 때", "1", ERR, L2[-3]))):
     x = 96 + k * 884
     o.append(p(f"position:absolute;left:{x}px;top:220px;font-size:30px;font-weight:700;color:{INK}", title_, fade(1 + k)))
-    t = Term(x, 280, 844, [("out", line_), ("cmd", "echo $?"), ("ok" if k == 0 else "err", code_)], fs=24, title="터미널", sid="exit_code")
+    t = Term(x, 280, 844, [("out", line_), ("cmd", "echo $?"), ("ok" if k == 0 else "err", code_)], fs=30, title="터미널", sid="exit_code")
     o.append(f'<div{rise(1 + k)}>' + t.html() + '</div>')
     o.append(p(f"position:absolute;left:{x}px;top:{280 + t.h + 40}px;width:844px;text-align:center;font-family:{MONO};font-size:120px;font-weight:900;color:{col}", code_, rise(1 + k)))
     o.append(p(f"position:absolute;left:{x}px;top:{280 + t.h + 220}px;width:844px;text-align:center;font-size:32px;font-weight:700;color:{col}",
@@ -177,14 +178,14 @@ d.save("exit_code", o, "프로그램은 끝날 때 번호 하나를 남겨요. �
 o = d.page("v3_out", "3. 나빠진 프롬프트", "v3는 60%라 바닥 80%에 걸려 1로 끝나요")
 rows = [("cmd", "uv run run_eval.py")] + out_rows("\n".join(L2[:-2])) + [("cmd", "echo $?"), ("err", L2[-1])]
 rows = [(("out" if (k == "err" and "틀림" in s_) else k), s_) for k, s_ in rows]
-t = Term(96, 200, 1728, rows, fs=24, title="터미널 · CURRENT_PROMPT를 v3로 바꾼 뒤", sid="v3_out", tid="v3term")
+t = Term(96, 200, 1728, rows, fs=28, lh=1.6, title="터미널 · CURRENT_PROMPT를 v3로 바꾼 뒤", sid="v3_out", tid="v3term")
 o.append(t.html())
 o.append(t.rows_band(1, 4, 7, ERR, 0.2))
 o.append(t.tag(1, 5, "v3가 틀린 넷", ERR))
 o.append(t.mark(2, 8, "6/10", ERR))
-o.append(t.box(3, 9, "실패: 지금 프롬프트 점수 60%가 기준 80%보다 낮아요.", ERR))
+o.append(t.box(3, 9, "실패: 지금 프롬프트 점수 60%가 기준 80%보다 낮아요.", lt(ERR), pad=6))
 o.append(shake(3, "v3term"))
-o.append(t.ring(4, 11, "1", ERR))
+o.append(t.box(4, 11, "1", lt(ERR), pad=6))
 o.append(caption(200 + t.h + 50, "확인이 끝나면 CURRENT_PROMPT를 v2로 되돌려요.", 4))
 d.save("v3_out", o, "config.py의 CURRENT_PROMPT를 v3로 바꾸고 다시 돌렸어요. 위 두 줄은 지난 판 v1의 결과로 앞과 같아요. 그 아래가 v3예요. 섞임 정답 네 개를 모두 좋음이나 나쁨으로 받아서 10개 중 6개, 60%예요. 바닥 80%보다 낮아서 첫 번째 기준에 걸렸고, 실패 문장을 찍고 1로 끝났어요. 지난 판과 비교하는 줄까지는 가지도 않았어요. PR이었다면 빨간 X가 붙고 병합이 막혔을 거예요. 사람이 v3를 몇 번 써 봤다면 그냥 넘어갔을 수도 있는 변경이에요. 확인이 끝나면 CURRENT_PROMPT를 v2로 되돌려요." + RUNN, part=("p3", "나빠진 프롬프트"))
 
@@ -215,7 +216,7 @@ o.append(why("화면 글자만 고친 PR에서도 모델을 받고 평가하면 
 d.save("yaml_on", o, "GitHub Actions는 저장소의 .github/workflows 폴더에 있는 YAML 파일을 읽어요. 이 파일은 강의 폴더 안의 예시라서 이 저장소에서는 돌지 않고, 문법만 확인했어요. on: pull_request는 PR이 올라올 때 돌라는 뜻이고, paths는 이 파일들이 바뀐 PR에서만 돌라는 조건이에요. 프롬프트, 설정, 평가셋이에요. runs-on은 GitHub가 빌려주는 리눅스 컴퓨터에서 돌라는 뜻이에요. services는 그 컴퓨터 옆에 컨테이너를 같이 띄워요. Docker와 데이터베이스 과목에서 띄운 것과 같은 Ollama 공식 이미지에, 오늘 쓴 0.40.25 판을 붙였어요. 빌린 컴퓨터에는 그래픽 카드가 없어서 평가가 오래 걸리니 paths로 꼭 필요한 PR에서만 돌려요.", part=("p4", "PR마다 돌리기"))
 
 o = d.page("yaml_steps", "4. PR마다 돌리기", "steps가 차례로 돌고, 하나라도 1로 끝나면 실패예요")
-c = Code(96, 200, 1728, src(".github/workflows/llm-eval.yml", 18, 25), title="llm-eval.yml", path="project/.github/workflows/", lang="yml", fs=24, sid="yaml_steps")
+c = Code(96, 200, 1728, src(".github/workflows/llm-eval.yml", 18, 25), title="llm-eval.yml", path="project/.github/workflows/", lang="yml", fs=24, lh=2.1, sid="yaml_steps")
 o.append(c.html())
 o.append(c.mark(1, 1, "actions/checkout@v7", TIME))
 o.append(c.tag(1, 1, "저장소 파일 받기", TIME))
@@ -237,8 +238,8 @@ for k, (h, s_, col) in enumerate(STEPS_):
     o.append(f'<div{rise(1)}{DELAY(k * 120)} style="position:absolute;left:96px;top:{y}px;width:880px;height:96px;box-sizing:border-box;border-radius:14px;background:#FFFFFF;border:3px solid {col};display:flex;flex-direction:row;align-items:center;gap:24px;padding:0 24px">'
              + p(f"width:340px;flex:none;font-size:30px;font-weight:700;color:{col};white-space:nowrap", e(h))
              + p(f"font-family:{MONO};font-size:24px;color:{SUB};white-space:nowrap", e(s_)) + '</div>')
-o.append(arrow(990, 830 - 120 + 48, 1100, 520, ERR, 2, 4, 16))
-o.append(nbox(1110, 380, 714, 280, "exit 1 → 빨간 X", ERR, "저장소 설정에서 이 검사를 병합 조건으로 걸면 병합 버튼이 막혀요", order=2, fs=40))
+o.append(arrow(986, 748, 1100, 748, ERR, 2, 4, 16))
+o.append(nbox(1110, 460, 714, 336, "exit 1 → 빨간 X", ERR, "저장소 설정에서 이 검사를 병합 조건으로 걸면 병합 버튼이 막혀요", order=2, fs=40))
 o.append(caption(860, "이 흐름은 그린 그림이에요. 실제 화면은 강사 저장소에서 돌린 뒤 보여 줘요.", 3))
 d.save("ci_flow", o, "앞의 v3 장면을 PR로 올렸다고 하고 흐름을 그렸어요. config.py를 바꿨으니 paths 조건에 맞아요. GitHub가 컴퓨터를 빌려주고 옆에 Ollama를 띄워요. 모델을 받고 run_eval.py를 돌리면 60%가 나와서 1로 끝나요. PR 화면에 빨간 X가 붙어요. 저장소 설정의 브랜치 보호에서 이 검사를 통과해야 병합할 수 있게 하면, 병합 버튼이 막혀요. 회사에서는 Ollama 대신 클라우드 모델 API를 부르는 경우가 많아요. 그때 키는 파일에 쓰지 않고 저장소의 Secrets에 넣어 꺼내요. 평가 한 번마다 비용이 드니 1강처럼 토큰 수도 함께 남겨요. 이 장은 실제 실행 화면이 아니라 그린 그림이에요. 이 워크플로는 GitHub에서 아직 돌려 보지 않았어요.")
 
@@ -273,14 +274,14 @@ L3 = O("172-03").split("\n")
 o = d.page("judge_out", "5. 심판 맞춰 보기", "8개 중 6개가 같아요. 일치율 75%예요")
 short = [l for l in L3 if not l.startswith("      심판의 까닭")]
 rows = [("cmd", "uv run judge_vs_human.py")] + [(("err" if l.startswith("다름") else "out"), l) for l in short]
-t = Term(96, 200, 1728, rows, fs=fit_fs(rows, 1728, 26), title="터미널 · 까닭 줄은 다음 장에", sid="judge_out")
+t = Term(96, 200, 1728, rows, fs=fit_fs(rows, 1728, 34), title="터미널 · 까닭 줄은 다음 장에", sid="judge_out")
 o.append(t.html())
 for i, (k, s_) in enumerate(t.rows):
     if s_.startswith("같음"):
         o.append(t.mark(1, i, "같음", OK))
 o.append(t.mark(2, 1, "사람 O 심판 X", ERR))
 o.append(t.mark(2, 5, "사람 X 심판 O", ERR))
-o.append(t.ring(3, len(t.rows) - 1, "일치 6/8", HUM))
+o.append(t.box(3, len(t.rows) - 1, "일치 6/8", lt(HUM), pad=6))
 o.append(caption(200 + t.h + 50, "이 심판으로 점수를 내면 넷 중 하나꼴로 틀린 판정이 섞여요.", 3))
 d.save("judge_out", o, "심판과 사람 판정을 맞춰 보니 8개 중 6개가 같았어요. 일치율 75%예요. 더 노력할게요, 더 좋은 카페가 될게요처럼 무엇을 할지 없는 답글은 사람도 심판도 X를 줬어요. 2층 좌석 간격, 빨대 채우기처럼 무엇을 고칠지 분명한 답글은 둘 다 O를 줬어요. 다른 건 두 개예요. 진동벨 답글은 사람이 O, 심판이 X를 줬고, 음악 답글은 사람이 X, 심판이 O를 줬어요. 이 심판으로 답글 점수를 내면 넷 중 하나꼴로 틀린 판정이 섞여요. 까닭 줄이 길어서 이 화면에서는 뺐고, 다음 장에서 읽어요." + RUNN)
 
@@ -289,9 +290,9 @@ items = []
 for k, i in enumerate((0, 5)):
     reply = L3[i].split("  ", 2)[2]
     why_ = L3[i + 1].split("심판의 까닭: ")[1]
-    items.append(para(e(reply), 1 + k * 2, size=30, color=Q))
-    items.append(bubble_flow(why_, who=f"심판 {'X' if k == 0 else 'O'} · 사람 {'O' if k == 0 else 'X'} · 심판의 까닭", color=A, order=2 + k * 2, fs=23))
-o.append(stack(96, 200, 1728, items, 16))
+    items.append(para(e(reply), 1 + k * 2, size=36, color=Q))
+    items.append(bubble_flow(why_, who=f"심판 {'X' if k == 0 else 'O'} · 사람 {'O' if k == 0 else 'X'} · 심판의 까닭", color=A, order=2 + k * 2, fs=33))
+o.append(stack(96, 200, 1728, items, 22))
 d.save("disagree", o, "다른 두 건의 심판 까닭을 그대로 옮겼어요. 위는 진동벨 답글이에요. 사과도 있고 고칠 것, 진동벨로 바로 알려 드릴게요도 있어요. 그런데 심판은 언제, 어떻게가 없다며 구체적이지 않다고 했어요. 사람보다 기준을 깐깐하게 읽었어요. 아래는 음악 답글이에요. 마음에 와닿아요는 사과가 아닌데, 심판은 이 말이 불편을 인정하는 사과라고 봤어요. 심판의 답이 ~습니다체인 건 모델이 그렇게 쓴 그대로예요. 이렇게 다른 건을 읽으면 심판 프롬프트의 어느 기준을 고칠지가 보여요." + RUNN)
 
 o = d.page("use_judge", "5. 심판 맞춰 보기", "일치율이 오르기 전까지 심판 점수로는 막지 않아요")
@@ -315,7 +316,7 @@ d.trouble([["돌릴 때마다 점수가 달라요", "temperature가 0이 아니�
            ["PR을 올렸는데 Actions가 안 돌아요", "paths에 맞는 파일이 없거나 파일 자리가 틀렸어요", ".github/workflows/ 안인지, 바꾼 파일을 확인해요"],
            ["Actions에서 Connection refused", "모델 받기 전에 Ollama가 덜 떴어요", "앞에 잠깐 기다리는 줄을 넣고 다시 돌려요"],
            ["심판 결과에서 ValidationError", "format=을 빠뜨려 JSON이 아니에요", "format=Verdict.model_json_schema()"]],
-          "오늘 만날 수 있는 증상이에요. 점수가 흔들리면 평가가 아무것도 막지 못해서, 첫 줄을 먼저 확인해요. 세 번째와 네 번째 줄은 Actions에서 생기는 일이라, 강사 저장소에서 처음 돌릴 때 같이 봐요.", rowh=112)
+          "오늘 만날 수 있는 증상이에요. 점수가 흔들리면 평가가 아무것도 막지 못해서, 첫 줄을 먼저 확인해요. 세 번째와 네 번째 줄은 Actions에서 생기는 일이라, 강사 저장소에서 처음 돌릴 때 같이 봐요.", cols=(("메시지·증상", 500), ("원인", 620), ("해결", 608)), fs=27, rowh=118)
 d.recap([("정답이 있는 일을 재요", "평가셋", 'data/reviews.json의 review와 label', SET),
          ("판을 바꿀 때", "config.py", 'CURRENT_PROMPT = "prompts/classify_v3.txt"', SET),
          ("기준을 못 넘으면", "sys.exit(1)", "if current < MIN_SCORE: sys.exit(1)", ERR),

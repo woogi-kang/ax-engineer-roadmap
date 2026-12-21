@@ -57,8 +57,8 @@ d.cover(["LLM은 어떻게", "답을 만드나요"], ["다음 토큰 하나를 �
 # =====================================================================================================================
 ASK = f'ollama run {M} "아메리카노와 라떼의 차이를 두 문장으로 알려 주세요."'
 o = d.page("twice", "1. 들어가기", "같은 명령을 두 번 쳤는데 답이 달라요")
-t1 = Term(96, 200, 1728, [("cmd", ASK)] + out_rows(O("138-02"), "ai"), fs=24, title="터미널 · 1번째", sid="twice")
-t2 = Term(96, 200 + t1.h + 28, 1728, [("cmd", ASK)] + out_rows(O("138-03"), "ai"), fs=24, title="터미널 · 2번째", sid="twice")
+t1 = Term(96, 200, 1728, [("cmd", ASK)] + out_rows(O("138-02"), "ai"), fs=32, title="터미널 · 1번째", sid="twice")
+t2 = Term(96, 200 + t1.h + 28, 1728, [("cmd", ASK)] + out_rows(O("138-03"), "ai"), fs=32, title="터미널 · 2번째", sid="twice")
 o += [t1.html(), t2.html()]
 o.append(t1.mark(1, None, "강조한 단순한 블랙 커피로", Q))
 o.append(t2.mark(2, None, "살린 단순한 커피 음료로", Q))
@@ -69,7 +69,7 @@ d.save("twice", o, "터미널에 같은 명령을 두 번 쳤어요. 질문도 �
 
 HRS = f'ollama run {M} "합정동 우리 카페 영업시간이 몇 시부터 몇 시까지예요? 한 문장으로 답해 주세요."'
 o = d.page("hours", "1. 들어가기", "처음 듣는 카페의 영업시간을 그럴듯하게 답해요")
-t = Term(96, 200, 1728, [("cmd", HRS)] + out_rows(O("138-08"), "ai"), fs=26, title="터미널", sid="hours")
+t = Term(96, 200, 1728, [("cmd", HRS)] + out_rows(O("138-08"), "ai"), fs=32, title="터미널", sid="hours")
 o.append(t.html())
 o.append(t.ring(1, t.find("11:00"), "평일 11:00~21:00", ERR))
 my = 200 + t.h + 70
@@ -113,10 +113,11 @@ o.append(why("내 컴퓨터에서 돌리면 API 키도 사용료도 없이 몇 �
 d.save("install", o, "macOS는 Homebrew로 설치하고 brew services start로 Ollama 서버를 켜 둬요. Windows는 PowerShell에서 winget으로 설치하면 시작 메뉴에서 켜져요. ollama --version으로 0.40.25가 나오면 설치된 거예요. 그다음 ollama pull로 이 과목에서 쓸 모델을 받아요. 처음에는 2.5GB를 받느라 몇 분 걸리고, 이미 받았으면 오른쪽처럼 확인만 하고 success로 끝나요. 이 화면은 이미 받아 둔 Mac에서 다시 친 결과예요. 이 모델은 메모리 8GB 노트북에서도 돌아가는 작은 모델이에요. 회사에서는 클라우드 모델을 키로 부르는 일이 많은데, 원리는 같아서 이 과목은 내 컴퓨터에서 배워요." + RUNN)
 
 o = d.page("first", "2. 내 컴퓨터에서 묻기", "ollama run 뒤에 모델 이름과 질문을 적어요")
-t = Term(96, 200, 1728, [("cmd", ASK)] + out_rows(O("138-02"), "ai"), fs=26, title="터미널", sid="first")
-o.append(t.html())
+t = Term(96, 200, 1728, [("cmd", ASK)], fs=30, title="터미널", sid="first")
+ta = Term(96, 700, 1728, out_rows(O("138-02"), "ai"), fs=30, title="터미널 · 이어서 나온 답", sid="first")
+o += [t.html(), ta.html()]
 parts_ = [("qwen3", "모델 가족 (Qwen 3세대)", BL), ("4b", "숫자 40억 개짜리 크기", CH), ("instruct-2507", "대화에 맞게 다듬은 판, 2025년 7월", A), ("q4_K_M", "숫자를 4비트로 줄인 파일", SET)]
-ly = 200 + t.h + 40
+ly = 200 + t.h + 36
 for k, (w, txt, col) in enumerate(reversed(parts_)):
     x, y, ww, h = t.word(0, w)
     o.append(underline(1 + k, x, x + ww, y + h - 3, col, 5))
@@ -144,7 +145,7 @@ d.save("list_ps", o, "ollama list는 디스크에 받아 둔 모델 목록이에
 VB = f'ollama run {M} --verbose "라떼 한 잔 얼마예요? 한 문장으로 답해 주세요."'
 o = d.page("verbose", "3. 토큰", "--verbose를 붙이면 읽은 토큰과 쓴 토큰 수가 나와요")
 rows = [("cmd", VB)] + [(("ai" if i == 0 else "dim"), l.strip() if i else l) for i, l in enumerate(O("138-04").split("\n"))]
-t = Term(96, 200, 1728, rows, fs=24, title="터미널", sid="verbose")
+t = Term(96, 200, 1728, rows, fs=30, title="터미널", sid="verbose")
 o.append(t.html())
 i_in, i_out = t.find("prompt eval count"), t.find("eval count:", 0) if False else [i for i, (_, s) in enumerate(t.rows) if s.startswith("eval count")][0]
 o.append(t.rows_band(1, i_in, i_in, TOK, 0.30))
@@ -176,13 +177,13 @@ xs, y0 = 96, 330
 row_w = 0
 for k, pc in enumerate(pieces):
     tok = pc.split(" ", 1)[1].strip()
-    w = tw(tok, 30) + 36
+    w = tw(tok, 42) + 36
     if xs + w > 1824:
-        xs, y0 = 96, y0 + 92
+        xs, y0 = 96, y0 + 116
     o.append(p(f"position:absolute;left:{xs:.0f}px;top:{y0}px;padding:8px 14px;border-radius:10px;background:#FFFFFF;border:3px solid {TOK};"
-               f"font-family:{MONO};font-size:30px;font-weight:700;color:{TOK};white-space:pre", e(tok), (STAGGER(1, 40) if False else rise(1)) + DELAY(k * 40)))
+               f"font-family:{MONO};font-size:42px;font-weight:700;color:{TOK};white-space:pre", e(tok), (STAGGER(1, 40) if False else rise(1)) + DELAY(k * 40)))
     xs += w + 14
-o.append(p(f"position:absolute;left:96px;top:{y0 + 120}px;width:1728px;font-size:30px;line-height:1.5;color:{INK};word-break:keep-all",
+o.append(p(f"position:absolute;left:96px;top:{y0 + 140}px;width:1728px;font-size:32px;line-height:1.5;color:{INK};word-break:keep-all",
            f"{len(pieces)}조각이에요. 띄어쓰기는 뒤 낱말에 붙고(<span style=\"font-family:{MONO}\">' 한'</span>), 숫자는 한 자리씩, \"정도\"는 한 조각이에요.", rise(2)))
 d.save("pieces", o, "모델이 답을 쓸 때 고른 조각을 그대로 늘어놓았어요. 4파트에서 쓰는 logprobs 옵션으로 받은 실제 조각이에요. 라떼는 '라'와 '떼' 두 조각이고, 띄어쓰기는 다음 낱말 앞에 붙어서 ' 한', ' 잔'처럼 돼요. 3,000은 3, 쉼표, 0, 0, 0 다섯 조각이에요. 그래서 모델은 숫자 계산이 서툴러요. 자리 하나씩 따로 쓰니까요. 반대로 ' 정도'는 자주 나오는 말이라 한 조각이에요. 조각을 나누는 방법은 모델마다 달라서, 다른 모델에서는 같은 글도 토큰 수가 달라요. 처음 숫자 앞에 빈칸처럼 보이는 조각은 띄어쓰기 한 칸이에요." + RUNN)
 
@@ -222,7 +223,7 @@ for k, (tk, pct) in enumerate((("'아'", 28.8), ("'라'", 28.7), ("'카'", 21.5)
     o.append(p(f"position:absolute;left:860px;top:{y}px;width:100px;font-family:{MONO};font-size:28px;font-weight:700;color:{INK};white-space:pre", e(tk)))
     o.append(f'<div{WIPE(2)}{DELAY(k * 100)} style="position:absolute;left:970px;top:{y + 6}px;width:{pct * 24:.0f}px;height:38px;border-radius:8px;background:{CH if k < 3 else "#C9C2E8"}"></div>')
     o.append(p(f"position:absolute;left:{990 + pct * 24:.0f}px;top:{y}px;font-family:{MONO};font-size:28px;font-weight:700;color:{CH}", f"{pct}%", fade(2)))
-o.append(p(f"position:absolute;left:860px;top:{ty + 20 + 5 * 62 + 10}px;width:964px;font-size:28px;font-weight:700;line-height:1.45;color:{CH};word-break:keep-all", "아메리카노, 라떼, 카페라떼의 첫 조각이 거의 같은 확률이에요", rise(3)))
+o.append(p(f"position:absolute;left:860px;top:{ty + 20 + 5 * 62 + 10}px;width:964px;font-size:28px;font-weight:700;line-height:1.45;color:{CH};word-break:keep-all", "아메리카노, 라떼, 카페라떼의 첫 조각이 모두 20%대예요", rise(3)))
 d.save("candidates", o, "Ollama 서버에 curl로 직접 요청을 보내면 옵션을 더 줄 수 있어요. logprobs를 true로, top_logprobs를 5로 주면 답의 조각마다 후보 다섯 개와 그 확률을 같이 돌려줘요. 받은 JSON은 answer.json에 저장하고, src/top_tokens.py가 첫 조각의 후보만 뽑아 찍어요. logprob은 확률에 로그를 씌운 값이라 math.exp로 되돌려 퍼센트로 바꿨어요. 제일 많이 팔리는 음료를 물었더니 '아'와 '라'가 28.8퍼센트와 28.7퍼센트로 거의 같아요. '카'도 21.5퍼센트예요. 이번에는 temperature를 0으로 줘서 제일 높은 '아'를 골라 아메리카노가 됐어요. 빈 따옴표 후보는 한글 한 글자의 앞 반쪽이라 혼자서는 글자로 안 보여요." + RUNN)
 
 CURL2 = '''curl -s http://localhost:11434/api/chat -d '{
@@ -257,7 +258,7 @@ d.save("temp_runs", o, "같은 요청을 temperature만 바꿔 세 번씩 보냈
 
 o = d.page("sure", "4. 다음 토큰 고르기", "후보가 하나로 몰린 질문은 흔들어도 답이 같아요")
 rr = [("cmd", "# 라떼가 한 잔에 4500원이에요. 3잔이면 얼마예요? 숫자만 답하세요.")] + out_rows(O("138-17"))
-t = Term(96, 200, 1728, rr, fs=28, title="세 번씩 보낸 결과", sid="sure")
+t = Term(96, 200, 1728, rr, fs=36, title="세 번씩 보낸 결과", sid="sure")
 o.append(t.html())
 o.append(t.rows_band(1, 1, 3, SET, 0.22))
 o.append(t.tag(1, 2, "1.5로 크게 흔들어도", SET))
@@ -271,12 +272,12 @@ d.save("sure", o, "이번에는 정답이 하나인 계산을 물었어요. 4500
 o = d.page("context", "5. 컨텍스트 창과 환각", "모델이 한 번에 볼 수 있는 토큰 수에는 끝이 있어요")
 sh_ = O("138-15").split("\n")
 r1 = [("cmd", f"ollama show {M}")] + out_rows("\n".join(["  " + sh_[0]] + sh_[1:7]))
-t1 = Term(96, 200, 840, r1, fs=24, title="터미널", sid="context")
+t1 = Term(96, 200, 840, r1, fs=27, title="터미널", sid="context")
 r2 = [("cmd", "ollama ps")] + out_rows(O("138-14"))
 ps_head, ps_row = r2[1][1], r2[2][1]
 cut = ps_head.index("CONTEXT")
 r2c = [("cmd", "ollama ps"), ("out", "NAME" + " " * 33 + ps_head[cut:cut + 11]), ("out", ps_row[:33] + "    " + ps_row[cut:cut + 11])]
-t2 = Term(984, 200, 840, r2c, fs=24, title="터미널 · CONTEXT 칸만", sid="context")
+t2 = Term(984, 200, 840, r2c, fs=27, title="터미널 · CONTEXT 칸만", sid="context")
 o += [t1.html(), t2.html()]
 o.append(t1.mark(1, t1.find("context length"), "262144", TOK))
 o.append(t2.mark(2, 2, "4096", SET))
@@ -316,19 +317,19 @@ o.append(caption(210 + table_h(rows_, 120) + 40, "정확해야 하는 계산과 
 d.save("compare", o, "오늘 본 것을 이미 아는 두 가지와 비교해요. 검색 엔진은 있는 문서를 찾아서 보여 줘요. 그래서 출처가 있어요. 파이썬 함수는 코드에 적은 대로 계산해서 같은 입력에 늘 같은 답을 줘요. 모델은 학습한 글에서 배운 다음 조각의 확률로 글을 써요. temperature를 0으로 두면 같은 답이 나오지만, 모르는 것을 물으면 검색처럼 결과 없음이나 함수처럼 오류를 내지 않고 그럴듯하게 지어내요. 대신 글을 쓰고, 바꿔 말하고, 요약하는 일은 셋 중에 모델만 잘해요. 그래서 2과목에서는 검색으로 찾은 자료를 모델에 넣고, 3과목에서는 계산을 파이썬 함수에 맡기는 방법을 배워요.", part=("p6", "비교와 오류"))
 
 o = d.page("e_server", "6. 비교와 오류", "서버가 꺼져 있으면 could not connect가 나와요")
-t = Term(96, 200, 1728, [("cmd", f'ollama run {M} "안녕"')] + out_rows(O("138-09")), fs=28, title="터미널", sid="e_server")
+t = Term(96, 200, 1728, [("cmd", f'ollama run {M} "안녕"')] + out_rows(O("138-09")), fs=34, title="터미널", sid="e_server")
 o.append(t.html())
 o.append(t.box(1, 1, "could not connect to ollama server", ERR))
-fx = Code(96, 200 + t.h + 50, 1728, "# macOS\nbrew services start ollama\n\n# Windows: 시작 메뉴에서 Ollama를 켜요\nollama list   # 목록이 나오면 서버가 켜진 거예요", title="고치기", lang="sh", fs=26, sid="e_server")
+fx = Code(96, 200 + t.h + 50, 1728, "# macOS\nbrew services start ollama\n\n# Windows: 시작 메뉴에서 Ollama를 켜요\nollama list   # 목록이 나오면 서버가 켜진 거예요", title="고치기", lang="sh", fs=34, sid="e_server")
 o.append(f'<div{rise(2)}>' + fx.html() + '</div>')
 d.save("e_server", o, "ollama 명령은 뒤에서 도는 Ollama 서버에 부탁을 보내는 프로그램이에요. 서버가 꺼져 있으면 could not connect to ollama server가 나와요. 메시지가 run ollama serve를 권하는데, 그러면 그 터미널을 계속 켜 둬야 해요. macOS는 brew services start ollama로 뒤에서 켜 두고, Windows는 시작 메뉴에서 Ollama를 켜요. ollama list가 목록을 찍으면 서버가 켜진 거예요. 이 화면은 서버가 없는 주소로 보내서 받은 실제 메시지예요. Docker와 데이터베이스 3강에서 컨테이너가 꺼져 있을 때 curl이 연결하지 못한 것과 같은 상황이에요." + RUNN)
 
 o = d.page("e_model", "6. 비교와 오류", "이름이 틀리면 file does not exist가 나와요")
-t = Term(96, 200, 1728, [("cmd", 'ollama run qwen9:4b "안녕"')] + out_rows(O("138-10")), fs=28, title="터미널 · Mac", sid="e_model")
+t = Term(96, 200, 1728, [("cmd", 'ollama run qwen9:4b "안녕"')] + out_rows(O("138-10")), fs=34, title="터미널 · Mac", sid="e_model")
 o.append(t.html())
 o.append(t.mark(1, 0, "qwen9", ERR))
 o.append(t.box(2, 1, "file does not exist", ERR))
-t2 = Term(96, 200 + t.h + 50, 1728, [("cmd", "ollama list")] + out_rows(O("138-13")), fs=26, title="터미널 · 받아 둔 이름 확인", sid="e_model")
+t2 = Term(96, 200 + t.h + 50, 1728, [("cmd", "ollama list")] + out_rows(O("138-13")), fs=32, title="터미널 · 받아 둔 이름 확인", sid="e_model")
 o.append(f'<div{rise(3)}>' + t2.html() + '</div>')
 o.append(t2.mark(4, 2, M, A))
 d.save("e_model", o, "모델 이름에 오타가 있으면 Ollama는 그 이름의 모델을 받으려고 하다가 file does not exist를 내요. 받을 파일 목록인 manifest가 없다는 뜻이에요. 이름은 길어서 틀리기 쉬우니 ollama list로 받아 둔 이름을 보고 그대로 복사해 써요. 이름을 맞게 적었는데 같은 메시지가 나오면 아직 받지 않은 모델이니 ollama pull로 받아요. 위 화면은 Mac에서, 아래 화면은 수업 준비 컴퓨터에서 실제로 받은 결과예요." + RUNN)
@@ -338,7 +339,7 @@ d.save("e_model", o, "모델 이름에 오타가 있으면 Ollama는 그 이름�
 # =====================================================================================================================
 o = d.page("x_copy", "7. 실제 상황", "딸기라떼 소개 문구 세 벌을 받아 사람이 골라요")
 lines_ = O("138-16").split("\n")
-items = [bubble_flow(l.split(": ", 1)[1], who=f"temperature 1 · {k + 1}번째", color=A, order=1 + k, fs=30) for k, l in enumerate(lines_)]
+items = [bubble_flow(l.split(": ", 1)[1], who=f"temperature 1 · {k + 1}번째", color=A, order=1 + k, fs=36) for k, l in enumerate(lines_)]
 items.append(para("세 번째의 이모지처럼 가게 말투에 안 맞는 것은 사람이 골라 내요.", 4))
 o.append(stack(96, 210, 1728, items, 28))
 d.save("x_copy", o, "카페 사장님이 딸기라떼 소개 문구가 필요하다고 해요. 정답이 없는 일이라 temperature를 1로 두고 세 번 받았어요. 세 문구 모두 딸기의 향과 라떼의 조화를 말하지만 문장이 달라요. 이렇게 여러 벌을 받아 사람이 고르는 게 모델을 쓰는 흔한 방법이에요. 세 번째 문구에는 이모지가 붙었고, 머리에 페인팅처럼 떨어진다는 어색한 표현도 있어요. 작은 모델은 이런 실수를 자주 해요. 그대로 내보내지 말고 꼭 사람이 읽고 골라요. 이 세 문구는 ollama 파이썬 패키지로 temperature 1을 주고 실제로 받은 결과예요." + RUNN, part=("p7", "실제 상황"))

@@ -78,7 +78,7 @@ d.cover(["파이썬에서", "모델 부르기"], ["터미널에서 치던 질문
 # =====================================================================================================================
 o = d.page("goal", "1. 들어가기", "파이썬 파일 하나가 메뉴 세 개의 소개를 받아 와요")
 rows = [("cmd", "uv run ask.py")] + out_rows(O("139-04"), "ai")
-t = Term(96, 200, 1728, rows, fs=26, title="터미널", sid="goal")
+t = Term(96, 200, 1728, rows, fs=32, title="터미널", sid="goal")
 o.append(t.html())
 for k, menu in enumerate(("아메리카노", "바닐라 라떼", "레몬 에이드")):
     i = [j for j, (_, s) in enumerate(t.rows) if s == menu][0]
@@ -91,17 +91,17 @@ d.save("goal", o, "오늘 끝에 만들 프로그램을 먼저 돌려 봤어요.
 o = d.page("big", "1. 들어가기", "코드가 패키지를 부르면 패키지가 서버에 요청을 보내요")
 NODES = [("ask.py", "우리가 쓰는 코드", Q, 96), ("ollama 패키지", "uv add ollama", GRAY, 552), ("Ollama 서버", "localhost:11434", TOK, 1008), ("모델", M[:8] + "…", A, 1464)]
 for k, (h, s_, c, x) in enumerate(NODES):
-    o.append(nbox(x, 300, 360, 170, h, c, s_, order=1, fs=34, mono=False, attrs=DELAY(k * 120)))
+    o.append(nbox(x, 290, 360, 220, h, c, s_, order=1, fs=38, mono=False, attrs=DELAY(k * 120)))
     if k < 3:
-        o.append(arrow(x + 368, 360, x + 448, 360, Q, 2, 5, 16))
-        o.append(arrow(x + 448, 420, x + 368, 420, A, 3, 5, 16))
-o.append(label(552 - 48, 262, "messages", Q, 2, size=24))
-o.append(label(1008 - 48, 262, "HTTP", Q, 2, size=24))
-o.append(f'<div{rise(3)} style="position:absolute;left:96px;top:540px;width:1728px;height:130px;box-sizing:border-box;border-radius:16px;border:4px solid {A};background:#FFFFFF;'
+        o.append(arrow(x + 368, 365, x + 448, 365, Q, 2, 5, 16))
+        o.append(arrow(x + 448, 435, x + 368, 435, A, 3, 5, 16))
+o.append(label(552 - 48, 250, "messages", Q, 2, size=28))
+o.append(label(1008 - 48, 250, "HTTP", Q, 2, size=28))
+o.append(f'<div{rise(3)} style="position:absolute;left:96px;top:590px;width:1728px;height:170px;box-sizing:border-box;border-radius:16px;border:4px solid {A};background:#FFFFFF;'
          f'display:flex;flex-direction:row;align-items:center;gap:36px;padding:0 36px">'
-         + p(f"flex:none;font-family:{MONO};font-size:32px;font-weight:700;color:{A}", "ChatResponse")
-         + p(f"font-size:28px;color:{INK};white-space:nowrap", f'답 글자 · <span style="color:{TOK};font-weight:700">읽은 토큰 · 쓴 토큰</span> · <span style="color:{TIME};font-weight:700">걸린 시간</span>') + '</div>')
-o.append(caption(740, "서버와 모델은 1강에서 켜고 받은 그대로예요. 오늘 새로 넣는 것은 가운데 패키지 하나예요.", 4))
+         + p(f"flex:none;font-family:{MONO};font-size:40px;font-weight:700;color:{A}", "ChatResponse")
+         + p(f"font-size:36px;color:{INK};white-space:nowrap", f'답 글자 · <span style="color:{TOK};font-weight:700">읽은 토큰 · 쓴 토큰</span> · <span style="color:{TIME};font-weight:700">걸린 시간</span>') + '</div>')
+o.append(caption(830, "서버와 모델은 1강에서 켜고 받은 그대로예요. 오늘 새로 넣는 것은 가운데 패키지 하나예요.", 4))
 d.save("big", o, "오늘의 큰 그림이에요. 우리가 쓰는 코드 ask.py가 ollama 패키지의 함수를 불러요. 패키지는 질문을 1강에서 curl로 보냈던 것과 같은 HTTP 요청으로 바꿔서 Ollama 서버에 보내요. 서버는 모델에게 답을 쓰게 하고, 패키지는 돌아온 JSON을 ChatResponse라는 파이썬 객체로 바꿔 돌려줘요. 그 객체 안에 답 글자, 토큰 수, 시간이 들어 있어요. 주황 화살표가 가는 길, 청록 화살표가 돌아오는 길이에요. 서버와 모델은 1강 그대로라서 오늘 설치할 것은 패키지 하나뿐이에요.")
 
 o = d.page("first", "1. 들어가기", "ollama.chat()에 모델 이름과 질문을 넘겨요")
@@ -127,24 +127,24 @@ t = Term(96, 200, 1728, rows, fs=fs, title="터미널", sid="install")
 o.append(t.html())
 o.append(t.mark(1, t.find("uv add"), "uv add ollama", Q))
 o.append(t.mark(2, t.find("+ ollama=="), "+ ollama==0.6.5", A))
-o.append(t.tag(2, t.find("+ ollama=="), "오늘 쓰는 패키지", A))
+o.append(t.tag(2, t.find("+ ollama=="), "오늘 쓰는 패키지", A, size=22))
 o.append(t.mark(3, t.find("+ pydantic=="), "+ pydantic==2.14.4", GRAY))
-o.append(t.tag(3, t.find("+ pydantic=="), "같이 들어온 패키지, 5강에서 직접 써요", GRAY))
+o.append(t.tag(3, t.find("+ pydantic=="), "같이 들어온 패키지, 5강에서 직접 써요", GRAY, size=22))
 o.append(why("uv add로 넣으면 pyproject.toml에 적혀서 다른 컴퓨터에서도 같은 판을 받아요", 4))
 d.save("install", o, "터미널과 Git 9강에서 배운 uv로 연습 프로젝트를 만들어요. uv init --no-package로 llm-cafe 폴더를 만들고 들어가서 uv add ollama를 쳐요. 12개가 설치되는데, 우리가 부탁한 건 ollama 하나예요. 나머지는 ollama가 쓰는 패키지예요. httpx는 HTTP 요청을 보내고, pydantic은 받은 JSON을 파이썬 객체로 바꿔요. pydantic은 5강에서 우리가 직접 써요. 이 버전 번호들은 pyproject.toml과 uv.lock에 적혀서 친구 컴퓨터에서도 같은 판이 깔려요. 가운데 다섯 줄은 줄여서 보여 줬어요." + RUNN.replace("ollama 파이썬 패키지 0.6.5와 Ollama 0.40.25, qwen3:4b-instruct-2507-q4_K_M으로 실제로 받은 결과예요. 같은 모델이라도 컴퓨터에 따라 답 글자는 조금 달라요.", "uv로 실제로 설치한 결과예요. 받는 시간과 버전은 그날그날 조금 달라요."), part=("p2", "준비"))
 
 o = d.page("server", "2. 준비", "패키지는 localhost:11434의 서버에 요청을 보내요")
-t = Term(96, 200, 1000, [("cmd", "curl http://localhost:11434"), ("ok", O("139-07"))], fs=30, title="터미널", sid="server")
+t = Term(96, 200, 1000, [("cmd", "curl http://localhost:11434"), ("ok", O("139-07"))], fs=40, title="터미널", sid="server")
 o.append(t.html())
 o.append(t.mark(1, 0, "11434", TOK))
 o.append(t.box(2, 1, "Ollama is running", GR))
 o.append(tag(1136, t.y(1), "이 줄이 나오면 서버가 켜져 있어요", GR, 2))
 gy = 200 + t.h + 80
-o.append(nbox(96, gy, 560, 130, "1강 curl", GRAY, "curl -s http://localhost:11434/api/chat", order=3, fs=30, mono=False))
-o.append(nbox(96, gy + 170, 560, 130, "2강 ollama.chat()", Q, "주소를 안 적으면 localhost:11434", order=4, fs=30, mono=False))
-o.append(arrow(664, gy + 65, 1040, gy + 140, GRAY, 3, 5, 16))
-o.append(arrow(664, gy + 235, 1040, gy + 160, Q, 4, 5, 16))
-o.append(nbox(1048, gy + 80, 560, 140, "Ollama 서버", TOK, "POST /api/chat", order=3, fs=34, mono=False))
+o.append(nbox(96, gy, 680, 170, "1강 curl", GRAY, "curl -s http://localhost:11434/api/chat", order=3, fs=38, mono=False))
+o.append(nbox(96, gy + 210, 680, 170, "2강 ollama.chat()", Q, "주소를 안 적으면 localhost:11434", order=4, fs=38, mono=False))
+o.append(arrow(784, gy + 85, 1136, gy + 175, GRAY, 3, 5, 16))
+o.append(arrow(784, gy + 295, 1136, gy + 205, Q, 4, 5, 16))
+o.append(nbox(1144, gy + 105, 680, 170, "Ollama 서버", TOK, "POST /api/chat", order=3, fs=38, mono=False))
 d.save("server", o, "ollama 패키지는 따로 주소를 적지 않으면 내 컴퓨터의 11434번 포트로 요청을 보내요. 1강에서 curl로 보낸 바로 그 서버예요. 서버가 켜져 있는지는 curl로 주소만 열어 보면 알 수 있어요. Ollama is running 한 줄이 오면 켜진 거예요. 아래 그림처럼 1강의 curl과 오늘의 ollama.chat은 같은 주소 /api/chat에 요청을 보내요. 사람이 JSON을 쓰던 일을 패키지가 대신할 뿐이에요. 서버가 꺼졌을 때 파이썬에서 무슨 일이 생기는지는 6파트에서 봐요. 아래 그림은 흐름을 보여 주려고 그렸어요." + " 출력은 Ollama 0.40.25 서버에 실제로 보내 받은 결과예요.")
 
 # =====================================================================================================================
@@ -152,17 +152,16 @@ d.save("server", o, "ollama 패키지는 따로 주소를 적지 않으면 내 �
 # =====================================================================================================================
 CALL = 'response = ollama.chat(\n    model=MODEL,\n    messages=[\n        {"role": "user", "content": "라떼를 한 문장으로 소개해 주세요."},\n    ],\n)'
 o = d.page("messages", "3. messages", "messages는 역할과 내용을 담은 딕셔너리의 리스트예요")
-c = Code(96, 230, 1728, CALL, title="main.py (줄을 나눠 적었어요)", fs=32, sid="messages")
+c = Code(96, 230, 1728, CALL, title="main.py (줄을 나눠 적었어요)", fs=40, sid="messages")
 o.append(c.html())
 ln = c.find('"role"')
-x, y, w, h = c.word(c.find("messages=["), "[")
-o.append(ring(1, x, y, w, h, Q))
-o.append(c.tag(1, c.find("messages=["), "[ ] 리스트: 말을 여러 개 담아요", Q))
-o.append(c.box(2, ln, '{"role": "user", "content": "라떼를 한 문장으로 소개해 주세요."}', TOK, pad=4))
-o.append(c.under(3, ln, '"role": "user"', SET))
-o.append(c.under(4, ln, '"content": "라떼를 한 문장으로 소개해 주세요."', Q))
+o.append(c.box(1, c.find("messages=["), "[", lt(Q), pad=4))
+o.append(c.tag(1, c.find("messages=["), "[ ] 리스트: 말을 여러 개 담아요", Q, size=30))
+o.append(c.box(2, ln, '{"role": "user", "content": "라떼를 한 문장으로 소개해 주세요."}', lt(TOK), pad=4))
+o.append(c.mark(3, ln, '"role": "user"', SET))
+o.append(c.mark(4, ln, '"content": "라떼를 한 문장으로 소개해 주세요."', Q))
 ly = 230 + c.h + 50
-o.append(p(f"position:absolute;left:96px;top:{ly}px;width:1728px;font-size:30px;font-weight:700;line-height:1.5;color:{INK};white-space:nowrap",
+o.append(p(f"position:absolute;left:96px;top:{ly}px;width:1728px;font-size:34px;font-weight:700;line-height:1.5;color:{INK};white-space:nowrap",
            f'<span style="color:{TOK}">{{ }} 딕셔너리 하나</span>가 말 하나예요.  '
            f'<span style="color:{SET}">role</span>은 누가 한 말인지,  <span style="color:{Q}">content</span>는 그 말의 글자예요.', rise(5)))
 d.save("messages", o, "첫 예제의 messages를 줄을 나눠 다시 적었어요. 뜻은 같아요. 바깥의 대괄호는 리스트예요. 파이썬 프로그래밍 4강에서 본 딕셔너리 리스트와 같은 모양이에요. 리스트 안의 중괄호 하나가 말 하나예요. role은 누가 한 말인지, content는 그 말의 글자예요. 지금은 사람이 한 말 하나뿐이라 role이 user예요. 말이 하나인데 왜 굳이 리스트일까요? 다음 장에서 그 까닭을 봐요.", part=("p3", "messages"))
@@ -171,21 +170,21 @@ o = d.page("roles", "3. messages", "리스트라서 3강에서 모델의 답과 
 CARDS = [("system", "규칙: 우리 카페 메뉴로만 답해요", GRAY, "3강"), ("user", "라떼 두 잔 주세요.", Q, "오늘"), ("assistant", "라떼 두 잔이에요. 9,000원이에요.", A, "3강"),
          ("user", "제 이름이 뭐였죠?", Q, "3강")]
 for k, (role, txt, col, when) in enumerate(CARDS):
-    y = 220 + k * 150
+    y = 210 + k * 165
     od = 1 if when == "오늘" else 2 + (0 if k == 0 else k - 1)
-    o.append(f'<div{rise(od)} style="position:absolute;left:300px;top:{y}px;width:1300px;height:120px;box-sizing:border-box;border-radius:16px;'
-             f'background:#FFFFFF;border:{4 if when == "오늘" else 2}px solid {col};display:flex;flex-direction:row;align-items:center;gap:36px;padding:0 36px">'
-             + p(f"width:220px;flex:none;font-family:{MONO};font-size:32px;font-weight:700;color:{col}", e(role))
-             + p(f"font-size:32px;color:{INK};white-space:nowrap", e(txt)) + '</div>')
-    o.append(p(f"position:absolute;left:96px;top:{y + 38}px;width:170px;font-size:28px;font-weight:700;color:{Q if when == '오늘' else GRAY};white-space:nowrap", when, fade(od)))
-o.append(caption(840, "서버는 이 리스트를 통째로 읽고 다음 말을 써요. 리스트가 길어지면 읽는 토큰도 늘어요.", 5))
-d.save("roles", o, "messages가 리스트인 까닭이에요. 오늘은 user 한 칸만 보내지만, 3강에서는 이 리스트에 칸을 더 쌓아요. system은 대화 내내 지킬 규칙, assistant는 모델이 앞에서 한 답이에요. 서버는 리스트 전체를 한 번에 읽고 그다음 말을 써요. 그래서 앞의 대화를 기억하는 것처럼 보이게 하려면 우리 코드가 앞의 말을 리스트에 넣어 다시 보내야 해요. 회색 칸의 문장은 3강 예제를 미리 보여 주려고 옮긴 그림이에요. 오늘은 맨 위 주황 칸 하나만 써요.")
+    o.append(f'<div{rise(od)} style="position:absolute;left:300px;top:{y}px;width:1524px;height:138px;box-sizing:border-box;border-radius:16px;'
+             f'background:#FFFFFF;border:{4 if when == "오늘" else 2}px solid {col};display:flex;flex-direction:row;align-items:center;gap:36px;padding:0 {34 if when == "오늘" else 36}px">'
+             + p(f"width:240px;flex:none;font-family:{MONO};font-size:36px;font-weight:700;color:{col}", e(role))
+             + p(f"font-size:36px;color:{INK};white-space:nowrap", e(txt)) + '</div>')
+    o.append(p(f"position:absolute;left:96px;top:{y + 46}px;width:170px;font-size:32px;font-weight:700;color:{Q if when == '오늘' else GRAY};white-space:nowrap", when, fade(od)))
+o.append(caption(890, "서버는 이 리스트를 통째로 읽고 다음 말을 써요. 리스트가 길어지면 읽는 토큰도 늘어요.", 5))
+d.save("roles", o, "messages가 리스트인 까닭이에요. 오늘은 user 한 칸만 보내지만, 3강에서는 이 리스트에 칸을 더 쌓아요. system은 대화 내내 지킬 규칙, assistant는 모델이 앞에서 한 답이에요. 서버는 리스트 전체를 한 번에 읽고 그다음 말을 써요. 그래서 앞의 대화를 기억하는 것처럼 보이게 하려면 우리 코드가 앞의 말을 리스트에 넣어 다시 보내야 해요. 3강이라고 적힌 칸의 문장은 3강 예제를 미리 보여 주려고 옮긴 그림이에요. 오늘은 두 번째에 있는 굵은 주황 칸 하나만 써요.")
 
 # =====================================================================================================================
 # part 4: 응답 꺼내기
 # =====================================================================================================================
 o = d.page("whole", "4. 응답 꺼내기", "print(response)로 찍으면 답 말고도 많은 값이 와요")
-t = Term(96, 200, 1728, [("cmd", "uv run whole.py")] + out_rows("\n".join(wordwrap(O("139-08"), 24, 1728))), fs=24, title="터미널 · main.py의 마지막 줄을 print(response)로 바꿈", sid="whole")
+t = Term(96, 200, 1728, [("cmd", "uv run whole.py")] + out_rows("\n".join(wordwrap(O("139-08"), 36, 1728))), fs=36, title="터미널 · main.py의 마지막 줄을 print(response)로 바꿈", sid="whole")
 o.append(t.html())
 o.append(t.mark(1, None, "content='라떼는", A))
 o.append(t.mark(2, None, "prompt_eval_count=20", TOK))
@@ -234,11 +233,11 @@ TEMPS = ('import ollama\n\nMODEL = "qwen3:4b-instruct-2507-q4_K_M"\n\nfor temper
          '            model=MODEL,\n            messages=[{"role": "user", "content": "새 메뉴 이름을 하나만 지어 주세요. 이름만 답하세요."}],\n'
          '            options={"temperature": temperature},\n        )\n        print(temperature, response.message.content)')
 o = d.page("temps", "5. options", "options 딕셔너리에 temperature를 적어요")
-c = Code(96, 200, 1300, TEMPS, title="temps.py", fs=20, sid="temps", path="~/llm-cafe")
+c = Code(96, 200, 1330, TEMPS, title="temps.py", fs=22, sid="temps", path="~/llm-cafe", lh=1.8)
 o.append(c.html())
 o.append(c.mark(1, c.find("options="), 'options={"temperature": temperature}', SET))
 o.append(c.under(1, c.find("for temperature"), "(0, 1)", SET))
-t = Term(1436, 200, 388, [("cmd", "uv run temps.py")] + out_rows(O("139-10"), "ai"), fs=28, title="터미널", sid="temps")
+t = Term(1454, 200, 370, [("cmd", "uv run temps.py")] + out_rows(O("139-10"), "ai"), fs=26, title="터미널", sid="temps", lh=(c.h - 86) / 7 / 26)
 o.append(t.html())
 o.append(t.rows_band(2, 1, 3, A, 0.22))
 o.append(t.tag(2, 2, "같아요", A))
@@ -303,17 +302,17 @@ t1 = Term(96, 200, 1728, r1, fs=fs, title="터미널 · 서버를 끈 뒤", sid=
 o.append(t1.html())
 o.append(t1.box(1, t1.find("ConnectionError"), "ConnectionError", ERR))
 r2 = [("cmd", "uv run ask.py")] + out_rows(O("139-11"), "out", err_words=())
-t2 = Term(96, 200 + t1.h + 30, 1728, r2, fs=24, title="터미널 · 서버를 끈 뒤", sid="e_server")
+t2 = Term(96, 200 + t1.h + 30, 1728, r2, fs=30, title="터미널 · 서버를 끈 뒤", sid="e_server")
 o.append(f'<div{rise(2)}>' + t2.html() + '</div>')
 o.append(t2.mark(3, 2, t2.rows[2][1], A))
 o.append(t2.tag(3, 2, "except가 잡아 안내", A))
 d.save("e_server", o, "이번에는 서버가 꺼졌을 때예요. 위는 try가 없는 첫 예제예요. Failed to connect to Ollama라는 ConnectionError로 프로그램이 멈춰요. 가운데 줄임표는 파이썬이 찍은 긴 호출 경로를 줄인 거예요. 아래는 ask.py예요. 같은 상황인데 except ConnectionError가 잡아서 안내 문장을 찍고, 세 메뉴를 모두 돌고 끝나요. 고치는 방법은 1강과 같아요. macOS는 brew services start ollama, Windows는 시작 메뉴에서 Ollama를 켜요. 이 화면은 서버를 끄는 대신 아무도 없는 주소 localhost:11999로 보내게 해서 받은 실제 메시지예요." + RUNN)
 
 o = d.page("e_module", "6. 함수와 오류", "python3로 실행하면 ollama 패키지를 못 찾아요")
-t = Term(96, 200, 1728, [("cmd", "python3 main.py")] + out_rows(O("139-13")), fs=28, title="터미널 · ~/llm-cafe", sid="e_module")
+t = Term(96, 200, 1728, [("cmd", "python3 main.py")] + out_rows(O("139-13")), fs=38, title="터미널 · ~/llm-cafe", sid="e_module")
 o.append(t.html())
 o.append(t.box(1, t.find("ModuleNotFoundError"), "No module named 'ollama'", ERR))
-t2 = Term(96, 200 + t.h + 50, 1728, [("cmd", "uv run main.py"), ("ai", O("139-02"))], fs=24, title="터미널 · 고친 뒤", sid="e_module")
+t2 = Term(96, 200 + t.h + 50, 1728, [("cmd", "uv run main.py"), ("ai", O("139-02"))], fs=31, title="터미널 · 고친 뒤", sid="e_module")
 o.append(f'<div{rise(2)}>' + t2.html() + '</div>')
 o.append(t2.mark(3, 0, "uv run", GR))
 o.append(t2.tag(3, 0, ".venv의 파이썬과 패키지로 실행해요", GR))
@@ -335,14 +334,14 @@ PYEQ = '''ollama.chat(
     options={"temperature": 0, "seed": 7},
 )'''
 o = d.page("curl_py", "7. 실제 상황", "1강의 curl 요청과 ollama.chat()은 칸이 하나하나 맞아요")
-c1 = Code(96, 200, 1728, CURL, title="1강 · curl", lang="sh", fs=24, sid="curl_py")
-c2 = Code(96, 200 + c1.h + 40, 1728, PYEQ, title="2강 · 파이썬", fs=24, sid="curl_py")
+c1 = Code(96, 200, 1728, CURL, title="1강 · curl", lang="sh", fs=28, sid="curl_py")
+c2 = Code(96, 200 + c1.h + 40, 1728, PYEQ, title="2강 · 파이썬", fs=28, sid="curl_py")
 o += [c1.html(), f'<div{rise(1)}>' + c2.html() + '</div>']
 for k, (a_, b_, col) in enumerate((('"model"', "model=", TOK), ('"messages"', "messages=", Q), ('"options"', "options=", SET))):
     o.append(c1.mark(2 + k, c1.find(a_), a_, col))
     o.append(c2.mark(2 + k, c2.find(b_), b_, col))
 o.append(c1.mark(5, c1.find('"stream"'), '"stream": false', GRAY))
-o.append(c2.tag(5, 3, '"stream": false는 패키지가 기본으로 넣어요', GRAY))
+o.append(c2.tag(5, 3, '"stream": false는 패키지가 기본으로 넣어요', GRAY, gap=tw("    ", 28)))
 d.save("curl_py", o, "1강에서 curl로 보낸 요청과 오늘의 파이썬 코드를 위아래로 놓았어요. 같은 색끼리 짝이에요. JSON의 \"model\"은 model=, \"messages\"는 messages=, \"options\"는 options=가 돼요. 값은 글자 하나 다르지 않아요. stream false는 답을 한 번에 받겠다는 뜻인데, ollama.chat은 따로 적지 않으면 한 번에 받아요. 따옴표와 중괄호를 손으로 맞추던 일을 패키지가 해 주니 오타가 줄어요. 파이썬 쪽 빈 줄은 짝을 맞추려고 띄운 거예요. 실행은 하지 않은 비교 그림이에요.", part=("p7", "실제 상황"))
 
 rec = O("139-04").split("\n\n")
@@ -354,14 +353,14 @@ for blk in rec:
 tot = [sum(int(r[1]) for r in RR), sum(int(r[2]) for r in RR), round(sum(float(r[3]) for r in RR), 1)]
 o = d.page("receipt", "7. 실제 상황", "메뉴 세 개에 읽은 토큰 121개, 쓴 토큰 58개를 썼어요")
 cols_ = {(i, 1): TOK for i in range(3)} | {(i, 2): TOK for i in range(3)}
-o.append(table(96, 210, 1728, [("메뉴", 640), ("읽은 토큰", 360), ("쓴 토큰", 360), ("걸린 시간 (초)", 368)], RR, fs=32, rowh=100, colors=cols_, mono_cols=(1, 2, 3), attrs=STAGGER(1, 90)))
-ty = 210 + table_h(RR, 100)
+o.append(table(96, 210, 1728, [("메뉴", 640), ("읽은 토큰", 360), ("쓴 토큰", 360), ("걸린 시간 (초)", 368)], RR, fs=36, rowh=118, colors=cols_, mono_cols=(1, 2, 3), attrs=STAGGER(1, 90)))
+ty = 210 + table_h(RR, 118)
 o.append(f'<div style="position:absolute;left:96px;top:{ty}px;width:1728px;height:110px;display:flex;flex-direction:row;align-items:center;border-top:4px solid {INK}">'
          + p(f"width:640px;flex:none;font-size:34px;font-weight:900;color:{INK}", "합계")
          + p(f"width:360px;flex:none;font-family:{MONO};font-size:40px;font-weight:700;color:{TOK}", str(tot[0]), COUNT(2))
          + p(f"width:360px;flex:none;font-family:{MONO};font-size:40px;font-weight:700;color:{TOK}", str(tot[1]), COUNT(2))
          + p(f"flex:1;font-family:{MONO};font-size:40px;font-weight:700;color:{TIME}", str(tot[2]), fade(2)) + '</div>')
-o.append(caption(ty + 160, "클라우드 API는 이 두 숫자에 값을 매겨 돈을 받아요. ask()가 찍는 한 줄이 그대로 영수증이 돼요.", 3))
+o.append(caption(ty + 165, "클라우드 API는 이 두 숫자에 값을 매겨 돈을 받아요. ask()가 찍는 한 줄이 그대로 영수증이 돼요.", 3))
 d.save("receipt", o, "ask.py가 메뉴마다 찍은 숫자를 표로 옮기고 더했어요. 세 번 물으면서 모델은 121토큰을 읽고 58토큰을 썼어요. 7.3초가 걸렸어요. 1강에서 본 것처럼 질문 앞뒤에 대화 표시가 붙어서, 짧은 질문도 40토큰쯤 읽어요. 메뉴가 30개면 대략 열 배예요. 지금은 내 컴퓨터라 돈이 들지 않지만, 클라우드 모델은 읽은 토큰과 쓴 토큰 수로 요금을 매겨요. 그래서 실제 서비스에서는 이 숫자를 질문마다 모아 둬요. 표의 숫자는 들어가기 장과 같은 실행에서 옮겼어요." + RUNN)
 
 o = d.page("cloud", "7. 실제 상황", "클라우드 API도 messages 모양은 같고 키가 하나 더 필요해요")

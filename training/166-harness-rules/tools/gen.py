@@ -46,6 +46,21 @@ RUN_CMD = [("cmd", f'claude -p "{RUN_ASK}" --model qwen3-4b-32k \\'),
            ("cmd2", "  --output-format stream-json --verbose | uv run show_run.py")]
 
 
+def wrap_words(rows, fs, w):
+    """Breaks long output rows at spaces, so no Korean word or phone number is cut in half (Term breaks by characters)."""
+    out = []
+    for kind, text in rows:
+        cur = ""
+        for k, word in enumerate(text.split(" ")):
+            nxt = word if k == 0 else cur + " " + word
+            if k and tw(nxt, fs) > w - 52:
+                out.append((kind, cur))
+                nxt = word
+            cur = nxt
+        out.append((kind, cur))
+    return out
+
+
 def strip(x, y, w, h, head, body, color, order, fs=28):
     """A light strip: a small colored head and one line of body text (HTML)."""
     return (f'<div{rise(order)} style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;box-sizing:border-box;padding:0 32px;'
@@ -69,7 +84,7 @@ def seg_bar(x, y, h, parts, order, scale, attrs=""):
 DK = "#252C3A"
 art = [p(f"position:absolute;left:1120px;top:250px;padding:18px 26px;border-radius:14px;background:{DK};border:3px solid {lt(RULE)};"
          f"font-family:{MONO};font-size:26px;line-height:1.6;color:#DCE6FF;white-space:pre", "# CLAUDE.md\n- uv run 파일이름\n- 13,000원", rise(1))]
-art.append(arrow(1330, 440, 1330, 510, "#BFC6D4", 2, 4, 14))
+art.append(arrow(1195, 440, 1195, 510, "#BFC6D4", 2, 4, 14))
 art.append(f'<div{WIPE(2)} style="position:absolute;left:1120px;top:530px;width:640px;height:64px;border-radius:12px;overflow:hidden;display:flex;flex-direction:row">'
            f'<div style="width:150px;background:{lt(RULE)}"></div><div style="width:300px;background:#5A5F70"></div><div style="width:190px;background:#3A3F4C"></div></div>')
 art.append(p(f"position:absolute;left:1120px;top:612px;font-size:26px;color:#BFC6D4;white-space:nowrap", "요청마다 대화 창에 들어가요", fade(3)))
@@ -80,15 +95,17 @@ d.cover(["규칙 파일과", "대화 창"], ["CLAUDE.md에 적은 약속은", "�
 # part 1: 들어가기
 # =====================================================================================================================
 o = d.page("again", "1. 들어가기", "매번 하는 부탁을 CLAUDE.md에 한 번 적어 둬요")
-items = [bubble_flow(RUN_ASK + " uv run으로 실행해 주세요. 금액은 쉼표와 원을 붙여 주세요.", who="월요일의 부탁", color=USER, order=1, fs=28),
-         bubble_flow(RUN_ASK + " uv run으로 실행해 주세요. 금액은 쉼표와 원을 붙여 주세요.", who="화요일에 또", color=USER, order=2, fs=28)]
-o.append(stack(96, 210, 740, items, 28))
-c = Code(884, 210, 940, RULES, title="CLAUDE.md", lang="md", fs=20, sid="again")
+ASK = RUN_ASK + " uv run으로 실행해 주세요. 금액은 쉼표와 원을 붙여 주세요."
+b1, h1 = bubble(96, 200, 840, ASK, who="월요일의 부탁", color=USER, order=1, fs=32)
+b2, h2 = bubble(984, 200, 840, ASK, who="화요일에 또", color=USER, order=2, fs=32)
+o += [b1, b2]
+cy = 200 + max(h1, h2) + 40
+c = Code(96, cy, 1728, RULES, title="CLAUDE.md", lang="md", fs=36, sid="again")
 o.append(f'<div{rise(3)}>' + c.html() + '</div>')
 o.append(c.mark(3, c.find("uv run"), "`uv run 파일이름`", RULE))
 o.append(c.mark(3, c.find("13,000원"), '"13,000원"', RULE))
-o.append(tag(884, 210 + c.h + 50, "한 번 적으면 시작할 때마다 읽어요", RULE, 3, 28, lead=False))
-d.save("again", o, "Claude Code 같은 코딩 에이전트를 쓰다 보면 같은 부탁을 매번 덧붙이게 돼요. 이 프로젝트는 uv run으로 실행해 달라, 금액에는 쉼표와 원을 붙여 달라 같은 말이에요. 왼쪽 말풍선은 그런 상황을 그린 예시예요. 이런 약속을 프로젝트 폴더의 CLAUDE.md 파일에 한 번 적어 두면, 에이전트가 시작할 때마다 읽어서 대화 창에 넣어요. 오른쪽이 오늘 실습에서 쓸 실제 규칙 파일이에요. 세 줄짜리예요. 이 세 줄이 정말 지켜지는지가 오늘의 첫 실험이에요.", part=("p1", "들어가기"))
+o.append(tag(96, cy + c.h + 50, "한 번 적으면 시작할 때마다 읽어요", RULE, 3, 28, lead=False))
+d.save("again", o, "Claude Code 같은 코딩 에이전트를 쓰다 보면 같은 부탁을 매번 덧붙이게 돼요. 이 프로젝트는 uv run으로 실행해 달라, 금액에는 쉼표와 원을 붙여 달라 같은 말이에요. 위쪽 말풍선은 그런 상황을 그린 예시예요. 이런 약속을 프로젝트 폴더의 CLAUDE.md 파일에 한 번 적어 두면, 에이전트가 시작할 때마다 읽어서 대화 창에 넣어요. 아래가 오늘 실습에서 쓸 실제 규칙 파일이에요. 세 줄짜리예요. 이 세 줄이 정말 지켜지는지가 오늘의 첫 실험이에요.", part=("p1", "들어가기"))
 
 o = d.page("six", "1. 들어가기", "하네스는 모델 둘레에 붙이는 여섯 칸이에요")
 o.append(nbox(760, 450, 400, 170, "모델", AG, "qwen3-4b-32k", order=1, fs=40, mono=False))
@@ -96,11 +113,11 @@ SIX = [("규칙 파일", RULE, "CLAUDE.md", 96, 230, "오늘"), ("도구", TOOL,
        ("권한과 훅", LIM, "settings.json", 1424, 450, "3강"), ("검사", RES, "테스트, 검사 코드", 96, 670, "1강"), ("나눠 맡기기", GRAY, "서브에이전트", 1424, 670, "5강")]
 for k, (h_, cc, s_, x, y, when) in enumerate(SIX):
     o.append(nbox(x, y, 400, 170, h_, cc, s_, order=2, fs=34, mono=False, attrs=DELAY(k * 70)))
-    o.append(label(x + 200, y - 4, when, cc, 2, size=22, mono=False))
     x0 = x + 408 if x < 760 else x - 8
     x1 = 752 if x < 760 else 1168
     o.append(arrow(x0, y + 85, x1, 535, LINE, 2, 3, 0))
 o.append(outline(3, 84, 218, 424, 194, RULE, 5, 22))
+o += [label(x + 200, y - 4, when, cc, 2, size=22, mono=False) for _, cc, _, x, y, when in SIX]  # after the outline, so it does not cross "오늘"
 o.append(note(760, 680, 400, "오늘은 규칙 파일과, 그 파일이 들어가는 대화 창이에요.", INK, 28, rise(3)))
 d.save("six", o, "번외 AI 에이전트 하네스 만들기에서 본 그림을 다시 가져왔어요. 하네스는 모델을 뺀 나머지예요. 같은 모델이라도 둘레에 무엇을 붙이느냐로 결과가 달라져요. 규칙 파일은 매번 지킬 약속, 도구는 읽고 고치고 실행하는 손이에요. 루프는 될 때까지 다시 하는 반복, 권한과 훅은 묻기, 바로 하기, 막기예요. 검사는 맞았는지 기계가 확인하는 것이고, 나눠 맡기기는 큰 일을 나눠 요약만 받는 거예요. 오늘은 왼쪽 위 규칙 파일과, 그 파일이 들어가는 대화 창을 다뤄요. 도구와 권한과 훅은 3강, 나눠 맡기기는 5강이에요.")
 
@@ -125,7 +142,7 @@ d.save("modelfile", o, "Claude Code는 질문 하나에도 시스템 프롬프�
 
 o = d.page("env", "2. 준비", "환경 변수 셋으로 Claude Code를 내 Ollama에 보내요")
 c = Code(96, 200, 1728, 'export ANTHROPIC_BASE_URL=http://localhost:11434\nexport ANTHROPIC_AUTH_TOKEN=ollama\nexport ANTHROPIC_API_KEY=""\n\n# 같은 설정을 Ollama가 대신 해 주는 명령\nollama launch claude --model qwen3-4b-32k',
-         title="터미널에서", lang="sh", fs=28, sid="env")
+         title="터미널에서", lang="sh", fs=34, sid="env")
 o.append(c.html())
 o.append(c.mark(1, 0, "http://localhost:11434", AG))
 o.append(c.tag(1, 0, "내 컴퓨터의 Ollama 주소", AG))
@@ -158,7 +175,7 @@ d.save("show_run", o, "claude -p는 한 번 묻고 끝나는 모드예요. 결�
 # part 3: 규칙 없이, 규칙 넣고
 # =====================================================================================================================
 o = d.page("norule_run", "3. 규칙 없이, 규칙 넣고", "규칙이 없으면 python3로 실행하고 13000이라고 답해요")
-t = Term(96, 200, 1728, RUN_CMD + out_rows(O("166-01"), "ai"), fs=24, title="터미널 · ~/cafe-app, 규칙 파일 없음", sid="norule_run")
+t = Term(96, 200, 1728, RUN_CMD + out_rows(O("166-01"), "ai"), fs=28, title="터미널 · ~/cafe-app, 규칙 파일 없음", sid="norule_run")
 o.append(t.html())
 o.append(t.mark(1, t.find('"Bash(uv run *)"'), '"Bash(uv run *)" "Bash(python *)" "Bash(python3 *)"', LIM))
 i_py = t.find("python3 main.py")
@@ -177,20 +194,20 @@ c2 = Code(96, 200 + c.h + 40, 1728, RULES, title="CLAUDE.md", lang="md", fs=32, 
 o.append(f'<div{rise(1)}>' + c2.html() + '</div>')
 for k, (needle, txt) in enumerate((("uv run", "실행 명령"), ("해요체", "말투"), ("13,000원", "금액 모양"))):
     i = c2.find(needle)
-    o.append(badge(c2.x + c2.w - 120, c2.y(i) - 26, k + 1, RULE, 2 + k, 52))
+    o.append(badge(c2.x + c2.w - 120, c2.y(i) - 21, k + 1, RULE, 2 + k, 42))
     o.append(p(f"position:absolute;left:{c2.x + c2.w - 300}px;top:{c2.y(i) - 20:.0f}px;width:170px;text-align:right;font-size:26px;font-weight:700;color:{lt(RULE)}", e(txt), fade(2 + k)))
 o.append(caption(200 + c.h + 40 + c2.h + 50, "같은 부탁을 그대로 다시 보내고, 세 줄 중 몇 줄이 지켜지는지 봐요.", 4))
 d.save("rulefile", o, "project 폴더에 있는 CLAUDE.md.example을 CLAUDE.md로 복사해요. 규칙은 세 줄이에요. 첫째는 파이썬 파일을 uv run으로 실행하고 python으로 실행하지 않는다, 둘째는 답을 해요체로 짧게 쓴다, 셋째는 금액에 쉼표와 원을 붙인다예요. 셋째 줄에는 13,000원이라는 예를 같이 적었어요. 예가 있으면 모델이 덜 흔들려요. 이제 부탁은 한 글자도 바꾸지 않고 같은 명령을 다시 실행해요. 바뀐 건 이 파일 하나예요.")
 
 o = d.page("rule_run", "3. 규칙 없이, 규칙 넣고", "규칙 세 줄 가운데 두 줄을 지켰고, 말투는 놓쳤어요")
-t = Term(96, 200, 1728, RUN_CMD + out_rows(O("166-02"), "ai"), fs=24, title="터미널 · ~/cafe-app, CLAUDE.md 있음", sid="rule_run")
+t = Term(96, 200, 1728, RUN_CMD + wrap_words(out_rows(O("166-02"), "ai"), 28, 1728), fs=28, title="터미널 · ~/cafe-app, CLAUDE.md 있음", sid="rule_run")
 o.append(t.html())
 i_uv = t.find('"uv run main.py"')
 o.append(t.mark(1, i_uv, "uv run main.py", RES))
 o.append(t.tag(1, i_uv, "1번 규칙 지킴", RES))
 i_ans = t.find("[답]")
 o.append(t.mark(2, i_ans, "13,000원", RES))
-o.append(t.ring(3, i_ans, "The sum of the order is", ERR))
+o.append(t.box(3, i_ans, "The sum of the order is", ERR))
 o.append(t.tag(3, i_ans, "3번은 지키고 2번은 놓쳤어요", ERR))
 o.append(caption(200 + t.h + 40, "작은 모델일수록 규칙을 놓치는 일이 잦아요. 큰 모델도 대화가 길어지면 잊어요.", 4))
 d.save("rule_run", o, "규칙 파일을 넣고 같은 명령을 실행했어요. 이번에는 main.py를 먼저 읽고, uv run main.py로 실행했어요. 1번 규칙을 지켰어요. 금액도 13,000원이라고 써서 3번 규칙도 지켰어요. 그런데 답이 영어로 나왔어요. 해요체로 짧게 쓰라는 2번 규칙은 놓친 거예요. 작은 모델일수록 이런 일이 잦지만, 큰 모델도 대화가 길어지면 규칙을 잊어요. 수업 준비 때는 규칙이 있는데도 main.py를 읽기만 하고 머릿속으로 계산한 적도 있었어요." + RUNN)
@@ -226,11 +243,11 @@ d.save("request", o, "방금 해요체 규칙을 놓친 까닭은 규칙 파일�
 # =====================================================================================================================
 NOTOOL = [("cmd", f'claude -p "{RULE_ASK}" \\'), ("cmd2", '  --model qwen3-4b-32k --tools "" --output-format stream-json --verbose | uv run show_run.py')]
 o = d.page("no_tools", "4. 규칙 파일 이름", "도구 없이 물으면 규칙 파일이 있는지 바로 보여요")
-t = Term(96, 200, 1728, NOTOOL + out_rows(O("166-03"), "ai", keep=(6, 2)), fs=22, title="터미널 · 규칙 파일 없는 폴더", sid="no_tools")
+t = Term(96, 200, 1728, NOTOOL + out_rows(O("166-03"), "ai", keep=(6, 2)), fs=25, title="터미널 · 규칙 파일 없는 폴더", sid="no_tools")
 o.append(t.html())
 o.append(t.mark(1, t.find('--tools ""'), '--tools ""', LIM))
 o.append(t.tag(1, t.find("[시작]"), "파일을 열어 볼 수 없어요", LIM))
-o.append(t.ring(2, t.find("python filename.py"), "python filename.py", ERR))
+o.append(t.box(2, t.find("python filename.py"), "python filename.py", ERR))
 i_r = t.find("규칙에 따라")
 o.append(t.mark(3, i_r, "규칙에 따라", USER))
 o.append(t.mark(4, t.find("[기록]"), "1,812토큰", LIM))
@@ -238,8 +255,8 @@ o.append(caption(200 + t.h + 36, "규칙이 없으니 흔한 python 명령을 �
 d.save("no_tools", o, "규칙 파일이 정말 대화 창에 들어가는지 확인하는 방법이 있어요. 도구를 하나도 주지 않고 물어보는 거예요. --tools에 빈 글자를 주면 모델은 파일을 열어 볼 수 없어요. 그래도 규칙대로 답한다면 규칙 파일이 처음부터 창에 들어 있다는 뜻이에요. 먼저 규칙 파일이 없는 폴더에서 물었어요. 흔한 python filename.py를 길게 설명했어요. 마지막 줄의 '규칙에 따라'는 질문에 있던 말을 따라 한 것일 뿐이에요. 입력은 1,812토큰이었어요. 가운데 줄은 화면에 맞게 줄였어요." + RUNN, part=("p4", "규칙 파일 이름"))
 
 o = d.page("agents_md", "4. 규칙 파일 이름", "AGENTS.md만 있어도, @AGENTS.md로 불러와도 규칙대로 답해요")
-t1 = Term(96, 200, 1728, [("dim", "# 폴더: AGENTS.md (규칙 세 줄), CLAUDE.md 없음")] + out_rows(O("166-04"), "ai"), fs=26, title="터미널 · 같은 질문, 도구 0개", sid="agents_md")
-t2 = Term(96, 200 + t1.h + 30, 1728, [("dim", "# 폴더: AGENTS.md (규칙 세 줄), CLAUDE.md에는 @AGENTS.md 한 줄")] + out_rows(O("166-05"), "ai"), fs=26, title="터미널 · 같은 질문, 도구 0개", sid="agents_md")
+t1 = Term(96, 200, 1728, [("dim", "# 폴더: AGENTS.md (규칙 세 줄), CLAUDE.md 없음")] + out_rows(O("166-04"), "ai"), fs=30, title="터미널 · 같은 질문, 도구 0개", sid="agents_md")
+t2 = Term(96, 200 + t1.h + 30, 1728, [("dim", "# 폴더: AGENTS.md (규칙 세 줄), CLAUDE.md에는 @AGENTS.md 한 줄")] + out_rows(O("166-05"), "ai"), fs=30, title="터미널 · 같은 질문, 도구 0개", sid="agents_md")
 o += [t1.html(), f'<div{rise(2)}>' + t2.html() + '</div>']
 o.append(t1.mark(1, t1.find("[답]"), "`uv run 파일이름`", RES))
 o.append(t2.mark(2, t2.find("[답]"), "`uv run 파일이름`", RES))
@@ -294,16 +311,16 @@ o.append(caption(830, "규칙 파일은 매 요청에 다시 들어가요. 길�
 d.save("ctx_stack", o, "앞 장의 세 숫자를 막대로 옮겼어요. 회색은 셋에 공통으로 든 시스템 프롬프트, 규칙 세 줄, 질문이에요. 둘째 막대의 보라색은 도구 22개의 설명이에요. 두 실행의 차이로 어림하면 9,948토큰이에요. 셋째 막대의 파란색은 메뉴 설명 300줄이에요. 10,997토큰으로 도구 22개보다 더 커요. 규칙 파일은 질문할 때마다 다시 들어가요. 클라우드 모델이라면 매번 돈, 로컬 모델이라면 매번 시간이 들고, 정작 읽어야 할 코드가 들어갈 자리도 줄어요. 칸별 숫자는 실행끼리의 차이로 어림한 값이에요." + RUNN)
 
 o = d.page("ctx_every", "5. 대화 창", "모델을 부를 때마다 규칙과 도구 설명을 다시 보내요")
-conv = [("1번째 요청", 120, "부탁"), ("2번째 요청", 380, "부탁 + main.py 읽은 결과"), ("3번째 요청", 540, "부탁 + 읽은 결과 + 실행 결과 13000")]
+conv = [("1번째 요청", 120, "부탁"), ("2번째 요청", 360, "부탁 + main.py 읽은 결과"), ("3번째 요청", 520, "부탁 + 읽은 결과 + 실행 결과 13000")]
 for k, (lab, n, txt) in enumerate(conv):
     y = 230 + k * 170
     o.append(p(f"position:absolute;left:96px;top:{y + 20}px;width:240px;font-size:28px;font-weight:700;color:{INK}", e(lab), fade(1 + k)))
     o.append(f'<div{rise(1 + k)} style="position:absolute;left:340px;top:{y}px;height:90px;display:flex;flex-direction:row;border-radius:10px;overflow:hidden">'
-             f'<div style="width:760px;flex:none;background:{GRAY};display:flex;align-items:center;justify-content:center">'
+             f'<div style="width:720px;flex:none;background:{GRAY};display:flex;align-items:center;justify-content:center">'
              + p("font-size:24px;font-weight:700;color:#FFFFFF;white-space:nowrap", "시스템 프롬프트 + 도구 2개 설명 + CLAUDE.md") + '</div>'
              f'<div style="width:{n}px;flex:none;background:{USER};display:flex;align-items:center;justify-content:center;padding:0 10px;box-sizing:border-box">'
              + p("font-size:22px;font-weight:700;color:#FFFFFF;white-space:nowrap", e(txt)) + '</div></div>')
-o.append(tag(340 + 760 + 540 + 24, 230 + 2 * 170 + 45, "11,584토큰", LIM, 3, 30))
+o.append(tag(340 + 720 + 520 + 24, 230 + 2 * 170 + 45, "11,584토큰", LIM, 3, 30))
 o.append(caption(780, "실제 기록은 \"모델 호출 3번, 마지막 입력 11,584토큰\"이에요. 회색 칸은 세 번 모두 같은 크기로 다시 들어가요.", 4))
 d.save("ctx_every", o, "규칙을 넣은 실행의 기록은 모델 호출 3번, 마지막 입력 11,584토큰이었어요. 에이전트는 도구를 부를 때마다 모델을 새로 불러요. 모델은 앞 대화를 기억하지 못해서, 부를 때마다 시스템 프롬프트, 도구 설명, CLAUDE.md, 지금까지의 대화와 도구 결과를 모두 다시 보내요. 회색 칸은 세 번 모두 똑같이 들어가고, 주황 칸만 점점 길어져요. 그래서 규칙 파일 한 줄을 늘리면 그 한 줄이 호출 수만큼 다시 들어가요. 마지막 숫자 11,584만 실제 기록이고, 칸의 길이는 흐름을 보여 주려고 그린 그림이에요." + RUNN)
 
@@ -313,7 +330,7 @@ o.append(f'<div{rise(1)} style="position:absolute;left:96px;top:270px;width:1728
          + "".join(f'<div style="width:{w}px;flex:none;background:{bg};display:flex;align-items:center;justify-content:center"><p style="font-size:24px;font-weight:700;color:#FFFFFF;white-space:nowrap">{e(s)}</p></div>'
                    for s, w, bg in (("시스템 + 도구", 300, GRAY), ("CLAUDE.md", 200, RULE), ("말로 한 부탁", 220, USER), ("앞 대화와 도구 결과", 1000, "#8A6A3A"))) + '</div>')
 o.append(arrow(960, 380, 960, 470, LIM, 2, 5, 18))
-o.append(label(960, 425, "자동 요약 (compact)", LIM, 2, size=26, mono=False))
+o.append(label(1120, 425, "자동 요약 (compact)", LIM, 2, size=26, mono=False))
 o.append(p(f"position:absolute;left:96px;top:490px;font-size:28px;font-weight:700;color:{INK}", "요약 뒤", fade(3)))
 o.append(f'<div{rise(3)} style="position:absolute;left:96px;top:540px;width:1728px;height:90px;box-sizing:border-box;border:4px solid {LIM};border-radius:12px;display:flex;flex-direction:row;overflow:hidden">'
          + "".join(f'<div style="width:{w}px;flex:none;background:{bg};display:flex;align-items:center;justify-content:center"><p style="font-size:24px;font-weight:700;color:#FFFFFF;white-space:nowrap">{e(s)}</p></div>'
@@ -340,17 +357,17 @@ o.append(caption(220 + table_h(rows_, 120) + 50, "\"잘\", \"보기 좋게\"는 
 d.save("good_rules", o, "첫째, 명령은 그대로 적어요. '실행은 알아서 잘 해요'로는 무엇을 칠지 알 수 없어요. 둘째, 예를 들어요. 오늘 금액 규칙이 지켜진 데는 13,000원이라는 예가 한몫했어요. 셋째, 기계가 확인할 수 있게 써요. pytest가 통과해야 한다는 규칙은 지켰는지 바로 확인돼요. 넷째, 짧게 써요. 50줄 안팎에서 자주 틀리는 것 위주로 적어요.", part=("p6", "좋은 규칙"))
 
 o = d.page("pointer", "6. 좋은 규칙", "가끔 필요한 긴 자료는 따로 두고 길만 적어요")
-c = Code(96, 200, 1728, RULES.rstrip() + "\n- 메뉴 설명은 `docs/menu.md`를 읽어요.", title="CLAUDE.md", lang="md", fs=30, sid="pointer")
+c = Code(96, 200, 1728, RULES.rstrip() + "\n- 메뉴 설명은 `docs/menu.md`를 읽어요.", title="CLAUDE.md", lang="md", fs=36, sid="pointer")
 o.append(c.html())
 i = c.find("docs/menu.md")
 o.append(c.band(1, i, i, RULE))
 o.append(c.tag(1, i, "300줄 대신 한 줄", RULE))
 my = 200 + c.h + 60
 o.append(nbox(96, my, 420, 150, "docs/menu.md", GRAY, "메뉴 설명 300줄", order=2, fs=30))
-o.append(arrow(524, my + 75, 700, my + 75, TOOL, 2, 5, 16, dash=True))
-o.append(label(612, my + 40, "필요할 때만 Read", TOOL, 2, size=22, mono=False))
-o.append(nbox(708, my, 420, 150, "에이전트", AG, "메뉴를 물을 때", order=2, fs=30, mono=False))
-o.append(tag(1160, my + 75, "3강의 스킬이 이 생각을 더 밀고 가요", AG, 3, 28))
+o.append(arrow(524, my + 75, 772, my + 75, TOOL, 2, 5, 16, dash=True))
+o.append(label(648, my + 40, "필요할 때만 Read", TOOL, 2, size=22, mono=False))
+o.append(nbox(780, my, 420, 150, "에이전트", AG, "메뉴를 물을 때", order=2, fs=30, mono=False))
+o.append(tag(1232, my + 75, "3강의 스킬이 이 생각을 더 밀고 가요", AG, 3, 28))
 d.save("pointer", o, "그럼 메뉴 설명 300줄 같은 자료는 어디에 둘까요. 규칙 파일에 붙이지 말고 docs/menu.md처럼 따로 두고, 규칙 파일에는 '메뉴 설명은 docs/menu.md를 읽어요' 한 줄만 적어요. 그러면 평소에는 한 줄만 창에 들어가고, 메뉴를 물을 때만 에이전트가 Read 도구로 그 파일을 열어요. 마지막 줄은 오늘 실행에 쓴 규칙 파일이 아니라 이렇게 쓰면 된다는 예시예요. 3강의 스킬은 이 생각을 더 밀고 가요. 이름과 한 줄 설명만 창에 두고, 필요할 때 절차 전체를 꺼내 써요.")
 
 # =====================================================================================================================
@@ -358,20 +375,20 @@ d.save("pointer", o, "그럼 메뉴 설명 300줄 같은 자료는 어디에 둘
 # =====================================================================================================================
 o = d.page("team", "7. 실제 상황", "팀 레포에는 AGENTS.md 하나로 공통 규칙을 둬요")
 tree = "team-repo/\n├── AGENTS.md      # 공통 규칙\n├── CLAUDE.md      # @AGENTS.md + Claude Code만의 몇 줄\n├── docs/\n│   └── menu.md    # 가끔 읽는 긴 자료\n└── main.py"
-c = Code(96, 200, 1100, tree, title="폴더 구조", lang="txt", fs=28, sid="team")
+c = Code(96, 200, 1340, tree, title="폴더 구조", lang="txt", fs=38, sid="team")
 o.append(c.html())
 o.append(c.band(1, 1, 1, RULE))
 o.append(c.band(2, 2, 2, RULE))
 o.append(c.band(3, 4, 4, GRAY))
 for k, (who, i, cc) in enumerate((("Codex CLI, 다른 도구", 1, TOOL), ("Claude Code", 2, AG))):
-    o.append(chip(1260, c.y(i) - 26, who, cc, rise(1 + k), fs=26, mono=False))
+    o.append(chip(1470, c.y(i) - 25, who, cc, rise(1 + k), fs=24, mono=False))
 o.append(caption(200 + c.h + 60, "규칙을 고칠 때는 AGENTS.md 한 곳만 고쳐요.", 4))
 d.save("team", o, "팀 레포에 적용하면 이런 모양이에요. 공통 규칙은 AGENTS.md에 적어요. Codex CLI처럼 AGENTS.md를 읽는 도구는 그대로 읽어요. CLAUDE.md에는 @AGENTS.md 한 줄과 Claude Code에만 필요한 몇 줄을 둬요. 메뉴 설명처럼 가끔 읽는 긴 자료는 docs 폴더에 두고 규칙 파일에는 길만 적어요. 이렇게 두면 규칙을 고칠 때 AGENTS.md 한 곳만 고치면 되고, 어떤 도구를 쓰든 같은 규칙을 읽어요. 이 폴더 구조는 설명을 위한 예시예요.", part=("p7", "실제 상황"))
 
 W = O("166-09").split("\n")
 o = d.page("this_repo", "7. 실제 상황", "이 수업 레포의 규칙 파일도 같은 방식으로 읽혀요")
 t = Term(96, 200, 1728, [("cmd", "wc -l -c AGENTS.md training/CLAUDE.md")] + out_rows("\n".join(W[:3])) + [("cmd", "grep '^## ' training/CLAUDE.md")] + out_rows("\n".join(W[5:])),
-         fs=26, title="터미널 · 레포 맨 위", sid="this_repo")
+         fs=31, title="터미널 · 레포 맨 위", sid="this_repo")
 o.append(t.html())
 o.append(t.mark(1, 1, "46", RES))
 o.append(t.mark(2, 2, "320", ERR))
@@ -383,20 +400,20 @@ d.save("this_repo", o, "이 수업 자료를 만드는 레포에도 규칙 파�
 # =====================================================================================================================
 # wrap
 # =====================================================================================================================
-d.trouble([["Claude Code doesn't recognize the model \"qwen3-4b-32k\", so it assumes a context window of 1m tokens.", "Claude Code가 모르는 모델 이름이라 창 크기를 짐작했어요", "실습에는 문제없어요. 맞추면 요약이 자주 일어나 느려져요"],
+d.trouble([["Claude Code doesn't recognize the model <span style=\"white-space:nowrap\">\"qwen3-4b-32k\",</span> so it assumes a context window of 1m tokens.", "Claude Code가 모르는 모델 이름이라 창 크기를 짐작했어요", "실습에는 문제없어요. 맞추면 요약이 자주 일어나 느려져요"],
            ["답이 엉뚱하거나 도구를 안 불러요", "Ollama 기본 대화 창이 작아 앞부분이 잘렸어요", "num_ctx를 늘린 모델로 실행해요"],
            ["한 번 묻는 데 몇 분이 걸려요", "기본 도구 설명이 1만 토큰을 넘어요", "--tools로 필요한 도구만 켜요"],
-           ["Claude requested permissions to read from … but you haven't granted it yet.", "claude -p에서는 물어볼 사람이 없어 거절돼요", "프로젝트 폴더 안에서 실행하고, 필요하면 --allowedTools로 열어요"],
+           ["Claude requested permissions to read from … but you haven't granted it yet.", "claude -p에서는 물어볼 사람이 없어 거절돼요", "프로젝트 폴더 안에서 실행하고, 필요하면 <span style=\"white-space:nowrap\">--allowedTools</span>로 열어요"],
            ["규칙을 적었는데 안 지켜요", "규칙 파일은 부탁이에요", "짧고 구체적으로 고치고, 꼭 지킬 것은 3강의 권한과 훅으로 막아요"]],
           "첫 줄과 넷째 줄은 Claude Code가 실제로 낸 메시지예요. 첫 줄은 qwen3-4b-32k라는 이름을 Claude Code가 몰라서 창 크기를 100만 토큰으로 짐작했다는 뜻이에요. 실습에는 문제없어요. CLAUDE_CODE_MAX_CONTEXT_TOKENS로 32768을 알려 주면 맞출 수 있지만, 작은 창이라 자동 요약이 자주 돌아 아주 느려져요. 넷째 줄은 실행한 폴더 밖을 읽으려 할 때 나요. 나머지는 증상이에요. 규칙이 안 지켜지면 먼저 규칙을 짧고 구체적으로 고쳐 보고, 꼭 지켜야 하면 3강의 방법으로 막아요.",
-          cols=(("메시지·증상", 760), ("원인", 480), ("해결", 488)), fs=22, rowh=110)
+          cols=(("메시지·증상", 760), ("원인", 480), ("해결", 488)), fs=26, rowh=124)
 d.recap([("Claude Code를 로컬 모델로", "환경 변수 셋", "ANTHROPIC_BASE_URL=http://localhost:11434", AG),
          ("한 번 묻고 기록 보기", "claude -p", 'claude -p "질문" --output-format stream-json --verbose', USER),
          ("쓸 도구 줄이기", "--tools", '--tools Read,Bash   /   --tools ""', TOOL),
          ("매번 지킬 약속", "CLAUDE.md", "- `uv run 파일이름`으로 실행해요.", RULE),
          ("여러 도구의 공통 규칙", "AGENTS.md", "CLAUDE.md 안에 @AGENTS.md", RULE),
          ("창을 차지하는 것 보기", "/context", "/context   /compact", LIM)],
-        "다음 강의에서는 부탁으로 안 되는 것을 권한과 훅으로 강제하고, 스킬과 MCP를 붙여요.",
+        "부탁으로 안 되는 것을 권한과 훅으로 강제하고, 스킬과 MCP를 붙여요.",
         "오늘 쓴 것을 언제 쓰는지로 정리해요. Claude Code를 로컬 모델로 돌릴 때는 환경 변수 셋, 한 번 묻고 기록을 볼 때는 claude -p와 stream-json, 도구를 줄일 때는 --tools예요. 매번 지킬 약속은 CLAUDE.md, 여러 도구가 같이 읽을 공통 규칙은 AGENTS.md에 적고 @AGENTS.md로 불러와요. 대화형으로 쓸 때는 /context로 창을 차지하는 것을 봐요. 다음 강의에서는 오늘 놓친 규칙처럼 부탁으로는 안 되는 것을 권한과 훅으로 막고, 스킬과 MCP를 붙여요.")
 d.cheatsheet("규칙 파일과 대화 창",
              ("명령과 파일", RULE, [("ollama create", "num_ctx 32768 모델 만들기"), ("ANTHROPIC_BASE_URL", "localhost:11434로 보내기"), ("claude -p \"질문\"", "한 번 묻고 끝내기"),

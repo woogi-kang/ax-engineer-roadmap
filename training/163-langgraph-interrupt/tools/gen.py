@@ -52,12 +52,12 @@ def trace_col(x, y, w, head, steps, order, group):
     """One run of a node drawn as the lines it executes: steps = [(line no, text, color, note)]."""
     out = [p(f"position:absolute;left:{x}px;top:{y}px;width:{w}px;font-size:30px;font-weight:700;color:{INK}", e(head), rise(order))]
     for k, (no, text, col, note_) in enumerate(steps):
-        yy = y + 64 + k * 82
-        out.append(f'<div{rise(order)}{DELAY(k * 160)} style="position:absolute;left:{x}px;top:{yy}px;width:{w}px;height:68px;box-sizing:border-box;border-radius:12px;'
+        yy = y + 64 + k * 96
+        out.append(f'<div{rise(order)}{DELAY(k * 160)} style="position:absolute;left:{x}px;top:{yy}px;width:{w}px;height:82px;box-sizing:border-box;border-radius:12px;'
                    f'background:#FFFFFF;border:3px solid {col};display:flex;flex-direction:row;align-items:center;gap:18px;padding:0 20px">'
-                   + p(f"flex:none;font-family:{MONO};font-size:24px;font-weight:700;color:{GRAY}", f"{no}줄")
-                   + p(f"flex:1;font-family:{MONO};font-size:24px;font-weight:700;color:{col};white-space:nowrap", e(text))
-                   + p(f"flex:none;font-size:22px;font-weight:700;color:{col};white-space:nowrap", e(note_)) + '</div>')
+                   + p(f"flex:none;font-family:{MONO};font-size:28px;font-weight:700;color:{GRAY}", f"{no}줄")
+                   + p(f"flex:1;font-family:{MONO};font-size:28px;font-weight:700;color:{col};white-space:nowrap", e(text))
+                   + p(f"flex:none;font-size:27px;font-weight:700;color:{col};white-space:nowrap", e(note_)) + '</div>')
     return out
 
 
@@ -83,17 +83,17 @@ d.cover(["사람이 고를 때까지", "멈추고 이어 가요"], ["interrupt()
 # =====================================================================================================================
 o = d.page("tone", "1. 들어가기", "5강 그래프는 말투가 흔들린 답글도 바로 내보냈어요")
 r5 = O5("162-01").split("\n")[4:8]
-t = Term(96, 200, 1728, [("cmd", "uv run review_graph.py")] + out_rows("\n".join(r5), "ai"), fs=32, title="터미널 · 5강, 둘째 리뷰", sid="tone")
+t = Term(96, 200, 1728, [("cmd", "uv run review_graph.py")] + out_rows("\n".join(r5), "ai"), fs=40, title="터미널 · 5강, 둘째 리뷰", sid="tone")
 o.append(t.html())
-o.append(t.ring(1, t.find("하겠습니다"), "하겠습니다.", ERR))
+o.append(t.box(1, t.find("하겠습니다"), "하겠습니다.", ERR))
 fy = t.top + t.h + 90
-o.append(nbox(96, fy, 330, 120, "classify", ST, order=2, fs=30))
-o.append(arrow(434, fy + 60, 522, fy + 60, ST, 2))
-o.append(nbox(530, fy, 330, 120, "apologize", A, "모델이 답글을 써요", order=2, fs=30))
-o.append(arrow(868, fy + 60, 1376, fy + 60, ERR, 2))
-o.append(nbox(1384, fy, 440, 120, "바로 게시", ERR, "사장님은 보지 못해요", order=2, fs=30, mono=False))
-o.append(outline(3, 940, fy - 16, 360, 152, Q, 4, 14, dash=True))
-o.append(p(f"position:absolute;left:940px;top:{fy + 40}px;width:360px;text-align:center;font-size:30px;font-weight:700;color:{Q}", "사장님 확인?", fade(3)))
+o.append(nbox(96, fy, 330, 170, "classify", ST, order=2, fs=36))
+o.append(arrow(434, fy + 85, 522, fy + 85, ST, 2))
+o.append(nbox(530, fy, 330, 170, "apologize", A, "모델이 답글을 써요", order=2, fs=36))
+o.append(arrow(868, fy + 85, 1376, fy + 85, ERR, 2))
+o.append(nbox(1384, fy, 440, 170, "바로 게시", ERR, "사장님은 보지 못해요", order=2, fs=36, mono=False))
+o.append(outline(3, 940, fy - 20, 360, 210, Q, 4, 14, dash=True))
+o.append(p(f"position:absolute;left:940px;top:{fy + 10}px;width:360px;text-align:center;font-size:34px;font-weight:700;color:{Q}", "사장님 확인?", fade(3)))
 d.save("tone", o, "5강에서 받은 실제 출력이에요. 20분을 기다렸다는 리뷰에 모델이 쓴 사과 답글은 둘째 문장이 하겠습니다로 끝나서 해요체 규칙을 벗어났어요. 5강 그래프는 답글을 쓰자마자 끝나니까, 실제 가게라면 이 답글이 사장님 이름으로 바로 올라가요. 모델이 쓴 글은 같은 설정에서도 가끔 흔들려요. 그래서 게시 바로 앞에 사람이 보는 자리를 두고 싶어요. 오늘은 그래프를 그 자리에서 멈추는 방법을 배워요. 출력은 5강과 같은 Ollama 0.40.25와 qwen3:4b-instruct-2507-q4_K_M으로 받았어요.", part=("p1", "들어가기"))
 
 o = d.page("where", "1. 들어가기", "게시 직전에 사장님이 고르는 노드를 하나 넣어요")
@@ -103,13 +103,13 @@ o.append(nbox(600, 400, 480, 150, "review_by_owner", Q, "사장님이 고를 때
 for k, (w_, col) in enumerate((("승인", ST), ("고치기", ST), ("거절", ERR))):
     o.append(p(f"position:absolute;left:{620 + k * 156}px;top:590px;width:136px;height:60px;box-sizing:border-box;border-radius:30px;border:3px solid {col};background:#FFFFFF;"
                f"font-size:26px;font-weight:700;line-height:54px;text-align:center;color:{col}", w_, rise(3) + DELAY(k * 90)))
-o.append(arrow(1088, 440, 1290, 330, ST, 4, 5, 18))
-o.append(nbox(1298, 260, 380, 140, "post", ST, "posted.json에 한 줄 더해요", order=4, fs=34))
-o.append(label(1170, 360, "승인, 고치기", ST, 4, size=24, mono=False))
-o.append(dash(4, 1088, 520, 1360, 700, ERR))
-o.append(pill(1420, 720, "END", SLATE, 4))
-o.append(label(1250, 650, "거절", ERR, 4, size=24, mono=False))
-o.append(caption(830, "모델을 부르는 노드와 멈추는 노드를 나눠 둔 까닭은 5파트에서 봐요.", 5))
+o.append(arrow(1088, 440, 1436, 335, ST, 4, 5, 18))
+o.append(nbox(1444, 260, 380, 140, "post", ST, "posted.json에 한 줄 더해요", order=4, fs=34))
+o.append(label(1220, 345, "승인, 고치기", ST, 4, size=28, mono=False))
+o.append(dash(4, 1088, 520, 1580, 700, ERR))
+o.append(pill(1634, 720, "END", SLATE, 4, fs=30))
+o.append(label(1290, 660, "거절", ERR, 4, size=28, mono=False))
+o.append(caption(850, "모델을 부르는 노드와 멈추는 노드를 나눠 둔 까닭은 5파트에서 봐요.", 5))
 d.save("where", o, "새 그래프는 노드 셋이에요. draft가 모델로 답글 초안을 쓰고, review_by_owner에서 그래프가 멈춰요. 사장님은 초안을 보고 승인, 고치기, 거절 중 하나를 골라요. 승인하거나 고치면 post 노드가 답글을 게시하고, 거절하면 그대로 끝나요. 게시는 진짜 사이트 대신 posted.json 파일에 한 줄 더하는 것으로 대신해요. 쓰는 노드와 멈추는 노드를 굳이 나눈 데는 까닭이 있어요. 5파트에서 직접 겪어 봐요.")
 
 o = d.page("big", "1. 들어가기", "멈출 때 상태를 저장하고, 이어 갈 때 꺼내요")
@@ -146,7 +146,7 @@ BUILD = '''def build(checkpointer):
     builder.add_edge("post", END)
     return builder.compile(checkpointer=checkpointer)'''
 o = d.page("build", "2. 멈추기", "그래프는 쓰기, 확인, 게시 세 노드예요")
-c = Code(96, 200, 1728, BUILD, title="reply_graph.py", fs=24, sid="build")
+c = Code(96, 200, 1728, BUILD, title="reply_graph.py", fs=28, sid="build")
 o.append(c.html())
 o.append(c.lsp(1, 2, 3))
 o.append(c.lsp(2, 7))
@@ -154,14 +154,14 @@ o.append(c.lsp(3, 9))
 o.append(c.tag(3, 9, "메모리든 DB든 밖에서 받아요", SET))
 o.append(lspot_off(4))
 dy = c.top + c.h + 60
-o.append(nbox(96, dy, 300, 90, "draft", A, order=1, fs=28))
-o.append(arrow(404, dy + 45, 492, dy + 45, ST, 1))
-o.append(nbox(500, dy, 400, 90, "review_by_owner", Q, order=1, fs=28))
-o.append(arrow(908, dy + 45, 1096, dy + 45, ST, 2))
-o.append(label(1002, dy + 18, "approved", ST, 2, size=22))
-o.append(nbox(1104, dy, 260, 90, "post", ST, order=1, fs=28))
-o.append(arrow(1372, dy + 45, 1520, dy + 45, ST, 2))
-o.append(pill(1580, dy + 45, "END", SLATE, 2))
+o.append(nbox(96, dy, 340, 100, "draft", A, order=1, fs=32))
+o.append(arrow(444, dy + 50, 552, dy + 50, ST, 1))
+o.append(nbox(560, dy, 440, 100, "review_by_owner", Q, order=1, fs=32))
+o.append(arrow(1008, dy + 50, 1226, dy + 50, ST, 2))
+o.append(label(1112, dy + 18, "approved", ST, 2, size=26))
+o.append(nbox(1234, dy, 300, 100, "post", ST, order=1, fs=32))
+o.append(arrow(1542, dy + 50, 1706, dy + 50, ST, 2))
+o.append(pill(1766, dy + 50, "END", SLATE, 2, fs=28))
 d.save("build", o, "5강처럼 노드를 넣고 엣지로 이어요. draft, review_by_owner, post 순서이고, review_by_owner 뒤에는 조건부 엣지가 있어요. after_review가 승인이면 post로, 아니면 END로 보내요. 갈 곳 목록에 END를 그대로 넣을 수 있어요. 오늘 새로운 건 체크포인터를 함수 인자로 받는 것뿐이에요. 같은 그래프를 2절에서는 메모리 체크포인터로, 4파트에서는 DB 체크포인터로 만들려고 함수로 감쌌어요.", part=("p2", "멈추기"))
 
 REVIEW = '''def review_by_owner(state: ReplyState) -> dict:
@@ -172,10 +172,10 @@ REVIEW = '''def review_by_owner(state: ReplyState) -> dict:
         return {"reply": decision["reply"], "approved": True}
     return {"approved": decision["action"] == "approve"}'''
 o = d.page("interrupt", "2. 멈추기", "interrupt()를 부른 줄에서 그래프가 멈춰요")
-c = Code(96, 200, 1728, REVIEW, title="reply_graph.py", fs=28, sid="interrupt")
+c = Code(96, 200, 1728, REVIEW, title="reply_graph.py", fs=34, lh=1.9, sid="interrupt")
 o.append(c.html())
 o.append(c.lsp(1, 2))
-o.append(c.mark(1, 2, "interrupt(", SET))
+o.append(c.mark(1, 2, "interrupt", SET))
 o.append(c.mark(2, 2, '{"review": state["review"], "draft": state["reply"]}', ST))
 o.append(c.lsp(3, 4, 3))
 o.append(c.mark(3, 2, "decision", Q))
@@ -186,32 +186,32 @@ d.save("interrupt", o, "멈추는 노드예요. interrupt()에 딕셔너리를 �
 
 o = d.page("raw", "2. 멈추기", "멈춘 결과의 __interrupt__에 넘긴 값이 담겨 와요")
 rows = [("py", 'result = graph.invoke({"review": "주문하고 20분을 기다렸어요."}, config)'), ("py", 'print(result["__interrupt__"])')] + out_rows(O("163-07"), "ai")
-t = Term(96, 200, 1728, rows, fs=24, title="파이썬 · 메모리 체크포인터, thread_id review-1", sid="raw")
+t = Term(96, 200, 1728, rows, fs=30, title="파이썬 · 메모리 체크포인터, thread_id review-1", sid="raw")
 o.append(t.html())
 o.append(t.mark(1, 2, "Interrupt(value=", SET))
 o.append(t.mark(2, 2, "'review': '주문하고 20분을 기다렸어요.'", Q))
 o.append(t.mark(2, t.find("'draft'"), "'draft'", A))
-my = t.top + t.h + 60
+my = t.top + t.h + 50
 card = (f'<div{rise(3)} style="position:absolute;left:96px;top:{my}px;width:1100px;box-sizing:border-box;padding:26px 34px;border-radius:16px;background:#FFFFFF;border:3px solid {LINE}">'
-        + p(f"font-size:22px;font-weight:700;color:{GRAY}", "사장님 화면 (그림)")
-        + p(f"margin-top:10px;font-size:26px;color:{Q};font-weight:700", "리뷰: 주문하고 20분을 기다렸어요.")
-        + p(f"margin-top:8px;font-size:26px;line-height:1.5;color:{INK}", "초안: 20분을 기다리게 해서 죄송해요. 다음엔 빠르게 준비해 드릴게요.")
-        + '<div style="margin-top:18px;display:flex;flex-direction:row;gap:16px">'
-        + "".join(p(f"padding:8px 26px;border-radius:24px;border:3px solid {c_};font-size:24px;font-weight:700;color:{c_}", w_) for w_, c_ in (("승인", ST), ("고치기", ST), ("거절", ERR)))
+        + p(f"font-size:26px;font-weight:700;color:{GRAY}", "사장님 화면 (그림)")
+        + p(f"margin-top:10px;font-size:33px;color:{Q};font-weight:700", "리뷰: 주문하고 20분을 기다렸어요.")
+        + p(f"margin-top:8px;font-size:33px;line-height:1.5;color:{INK}", "초안: 20분을 기다리게 해서 죄송해요. 다음엔 빠르게 준비해 드릴게요.")
+        + '<div style="margin-top:24px;display:flex;flex-direction:row;gap:16px">'
+        + "".join(p(f"padding:8px 26px;border-radius:32px;border:3px solid {c_};font-size:30px;font-weight:700;color:{c_}", w_) for w_, c_ in (("승인", ST), ("고치기", ST), ("거절", ERR)))
         + '</div></div>')
 o.append(card)
-o.append(tag(1230, my + 110, "value를 꺼내 화면에 그려요", ST, 3, size=28))
+o.append(tag(1230, my + 150, "value를 꺼내 화면에 그려요", ST, 3, size=34))
 d.save("raw", o, "멈춘 뒤 invoke가 돌려준 결과에는 __interrupt__라는 키가 생겨요. 안에는 Interrupt 객체가 목록으로 들어 있고, value가 interrupt()에 넘긴 딕셔너리 그대로예요. 리뷰와 모델이 쓴 초안이 보여요. id는 멈춘 자리를 구별하는 값인데 오늘은 쓰지 않아요. 실제 서비스에서는 이 value를 꺼내 아래 그림 같은 승인 화면을 그려요. 이 화면은 FastAPI 과목 뒤 미니 프로젝트에서 붙이고, 오늘은 코드로 결정을 넘겨요. README에서는 result[\"__interrupt__\"][0].value[\"draft\"]로 초안만 꺼내 찍었어요." + RUNN)
 
 o = d.page("next", "2. 멈추기", "get_state()로 저장된 상태와 다음 노드를 봐요")
 rows = [("py", "saved = graph.get_state(config)"), ("py", 'print("values:", saved.values)'), ("py", 'print("next:", saved.next)')] + out_rows(O("163-08"), "ai")
-t = Term(96, 200, 1728, rows, fs=26, title="파이썬 · 앞 장과 같은 대화", sid="next")
+t = Term(96, 200, 1728, rows, fs=33, title="파이썬 · 앞 장과 같은 대화", sid="next")
 o.append(t.html())
 o.append(t.mark(1, t.find("values:", 1), "'reply'", A))
 o.append(t.mark(2, t.find("next: ("), "('review_by_owner',)", SET))
-ny = t.top + t.h + 60
+ny = t.top + t.h + 50
 rows_ = [["draft", "끝났어요", "reply가 저장됐어요"], ["review_by_owner", "멈춘 채 기다려요", "next에 남아요"], ["post", "아직이에요", "승인해야 가요"]]
-o.append(table(96, ny, 1728, [("노드", 520), ("지금", 520), ("저장된 것", 688)], rows_, fs=28, rowh=70, mono_cols=(0,),
+o.append(table(96, ny, 1728, [("노드", 520), ("지금", 520), ("저장된 것", 688)], rows_, fs=30, rowh=78, mono_cols=(0,),
                colors={(1, 0): Q, (1, 1): Q}, attrs=STAGGER(3, 90)))
 d.save("next", o, "멈춘 대화의 저장된 모습은 get_state(config)로 봐요. values는 지금까지의 상태예요. review와 draft가 쓴 reply가 있어요. next는 다음에 실행할 노드 이름의 튜플이에요. review_by_owner가 끝나지 않고 멈췄으니 그 노드가 남아 있어요. 그래프가 끝까지 가면 next는 빈 튜플이 돼요. 승인 화면에서 이 대화가 아직 기다리는 중인지 확인할 때 next를 봐요." + RUNN)
 
@@ -224,7 +224,7 @@ print("다음 노드:", graph.get_state(config).next)
 
 result = graph.invoke(Command(resume=decision), config)'''
 o = d.page("resume", "3. 이어 가기", "Command(resume=값)으로 넘긴 값이 interrupt()의 결과가 돼요")
-c = Code(96, 200, 1728, RES, title="run_memory.py", fs=28, sid="resume")
+c = Code(96, 200, 1728, RES, title="run_memory.py", fs=34, sid="resume")
 o.append(c.html())
 o.append(c.lsp(1, 4))
 o.append(c.mark(1, 4, "Command(resume=decision)", SET))
@@ -233,14 +233,14 @@ o.append(c.mark(2, 0, "config", SET))
 rows_ = [['{"action": "approve"}', '{"approved": True}', "post"],
          ['{"action": "edit", "reply": 고친 글}', '{"reply": 고친 글, "approved": True}', "post"],
          ['{"action": "reject"}', '{"approved": False}', "END"]]
-o.append(table(96, c.top + c.h + 40, 1728, [("resume에 넘긴 값", 680), ("review_by_owner가 돌려준 값", 740), ("다음", 308)], rows_, fs=26, rowh=78,
+o.append(table(96, c.top + c.h + 40, 1728, [("resume에 넘긴 값", 680), ("review_by_owner가 돌려준 값", 740), ("다음", 308)], rows_, fs=28, rowh=84,
                mono_cols=(0, 1, 2), colors={(0, 0): Q, (1, 0): Q, (2, 0): Q, (2, 2): ERR}, attrs=STAGGER(3, 90)))
 o.append(lspot_off(3))
 d.save("resume", o, "이어 갈 때는 invoke에 Command(resume=…)를 넘겨요. 처음 실행과 같은 config, 곧 같은 thread_id를 넘기는 게 중요해요. 체크포인터가 그 thread_id의 상태를 꺼내 review_by_owner를 다시 실행하고, interrupt()가 resume 값을 돌려줘요. 아래 표는 결정마다 review_by_owner가 돌려주는 값과 다음 노드예요. 넘기는 값의 모양은 우리가 정해요. 4강 미들웨어는 decisions 목록 모양이 정해져 있었는데, 직접 쓸 때는 action 하나로 충분해요.", part=("p3", "이어 가기"))
 
 o = d.page("run12", "3. 이어 가기", "승인하면 초안이, 고치면 사장님 글이 게시돼요")
 r1 = O("163-01").split("\n")
-t = Term(96, 200, 1728, [("cmd", "uv run run_memory.py")] + out_rows("\n".join(r1[:13]), "ai"), fs=24, title="터미널 · 리뷰 1, 2", sid="run12")
+t = Term(96, 200, 1728, [("cmd", "uv run run_memory.py")] + out_rows("\n".join(r1[:13]), "ai"), fs=26, title="터미널 · 리뷰 1, 2", sid="run12")
 o.append(t.html())
 o.append(t.mark(1, t.find("결정: approve"), "approve", Q))
 o.append(t.rows_band(1, t.find("최종 답글", 0), t.find("최종 답글", 0) + 1, A, 0.22))
@@ -269,14 +269,14 @@ saved = graph.get_state({"configurable": {"thread_id": "review-1"}})
 print("values:", saved.values)
 print("next:", saved.next)'''
 o = d.page("forget", "4. DB에 저장", "새 프로그램에서는 메모리 체크포인터가 비어 있어요")
-c = Code(96, 200, 1728, FORGET, title="tools/gen_slides_extra.py · forget()", fs=30, sid="forget")
+c = Code(96, 200, 1728, FORGET, title="tools/gen_slides_extra.py · forget()", fs=34, lh=1.7, sid="forget")
 o.append(c.html())
 o.append(c.mark(1, 0, "InMemorySaver()", SET))
 o.append(c.mark(1, 1, '"review-1"', SET))
-t = Term(96, c.top + c.h + 36, 1728, [("cmd", "uv run ../tools/gen_slides_extra.py forget")] + out_rows(O("163-09")), fs=32, title="터미널 · 새 프로그램", sid="forget")
+t = Term(96, c.top + c.h + 36, 1728, [("cmd", "uv run ../tools/gen_slides_extra.py forget")] + out_rows(O("163-09")), fs=36, title="터미널 · 새 프로그램", sid="forget")
 o.append(f'<div{rise(2)}>' + t.html() + '</div>')
-o.append(t.ring(3, 1, "{}", ERR))
-o.append(t.ring(3, 2, "()", ERR))
+o.append(t.box(3, 1, "{}", ERR))
+o.append(t.box(3, 2, "()", ERR))
 o.append(caption(t.top + t.h + 46, "2파트에서 멈춰 둔 review-1은 그 프로그램이 끝날 때 메모리와 함께 사라졌어요.", 4))
 d.save("forget", o, "2파트에서 review-1 대화를 멈춰 두었어요. 그 프로그램이 끝난 뒤 새 프로그램을 띄워 같은 thread_id로 get_state를 불렀어요. values는 빈 딕셔너리, next는 빈 튜플이에요. InMemorySaver는 파이썬 프로그램의 메모리에 저장하니 프로그램이 끝나면 같이 사라져요. 사장님이 몇 시간 뒤에 승인하는 일에는 쓸 수 없어요. 그래서 상태를 PostgreSQL에 저장하는 체크포인터로 바꿔요." + RUN0, part=("p4", "DB에 저장"))
 
@@ -335,24 +335,24 @@ PIT = '''def notify_and_wait(state: State) -> dict:
     decision = interrupt({"review": state["review"]})
     return {"approved": decision["action"] == "approve"}'''
 o = d.page("pit_code", "5. 다시 실행 함정", "이어 가면 멈춘 노드를 첫 줄부터 다시 실행해요")
-c = Code(96, 200, 1728, PIT, title="pitfall.py", fs=30, sid="pit_code")
+c = Code(96, 200, 1728, PIT, title="pitfall.py", fs=34, sid="pit_code")
 o.append(c.html())
 o.append(c.mark(1, 1, 'print("  사장님께 알림 문자를 보냈어요.")', FX))
-o.append(c.mark(1, 2, "interrupt(", SET))
+o.append(c.mark(1, 2, "interrupt", SET))
 ty = c.top + c.h + 50
 o += trace_col(96, ty, 820, "처음 실행", [(2, "print(알림)", FX, "문자 1통"), (3, "interrupt()", SET, "멈춤")], 2, "first")
 o += trace_col(1004, ty, 820, "이어 가기", [(2, "print(알림)", ERR, "문자 또 1통"), (3, "interrupt()", SET, "결정을 돌려줘요"), (4, "return", ST, "")], 3, "again")
 d.save("pit_code", o, "이번 파트는 꼭 알아야 할 함정이에요. 사장님께 알림 문자를 보내고 기다리는 노드를 만들었어요. 문자 대신 print로 대신했고 모델은 쓰지 않아요. 처음 실행하면 알림을 보내고 interrupt() 줄에서 멈춰요. 이어 갈 때 LangGraph는 멈춘 줄부터가 아니라 멈춘 노드의 첫 줄부터 다시 실행해요. 그래서 알림 print가 한 번 더 돌고, interrupt() 줄에 와서야 결정을 돌려받아요. 아래 그림은 코드 줄 순서를 그린 그림이고, 다음 장에서 실제 출력으로 확인해요.", part=("p5", "다시 실행 함정"))
 
 o = d.page("pit_run", "5. 다시 실행 함정", "한 노드에 두면 알림 문자가 두 번 가요")
-t = Term(96, 200, 1728, [("cmd", "uv run pitfall.py")] + out_rows(O("163-03")), fs=28, title="터미널", sid="pit_run")
+t = Term(96, 200, 1728, [("cmd", "uv run pitfall.py")] + out_rows(O("163-03")), fs=32, title="터미널", sid="pit_run")
 o.append(t.html())
 first = t.find("알림과 멈춤을 한 노드에")
 o.append(t.rows_band(1, first, first + 4, ERR, 0.16))
-o.append(t.ring(1, first + 4, "사장님께 알림 문자를 보냈어요.", ERR))
+o.append(t.box(1, first + 4, "사장님께 알림 문자를 보냈어요.", ERR))
 second = t.find("알림 노드를 따로")
 o.append(t.rows_band(2, second, second + 3, ST, 0.16))
-o.append(t.tag(2, second + 3, "알림 줄이 없어요", ST))
+o.append(t.tag(2, second + 3, "알림 줄이 없어요", ST, size=30))
 o.append(caption(t.top + t.h + 40, "끝난 노드는 다시 실행하지 않아요. 알림을 앞 노드로 떼어 내면 한 번만 가요.", 3))
 d.save("pit_run", o, "pitfall.py는 같은 일을 두 그래프로 돌려요. 위는 알림과 멈춤을 한 노드에 둔 그래프예요. 처음 실행과 이어 가기에 알림이 한 번씩, 모두 두 번 갔어요. 아래는 알림 노드와 기다리는 노드를 나눈 그래프예요. 이어 갈 때 알림 줄이 없어요. 알림 노드는 이미 끝났으니 다시 실행하지 않고, 멈춘 wait 노드만 다시 실행했어요. 실제 문자였다면 사장님은 같은 문자를 두 번 받았을 거예요." + RUN0)
 
@@ -365,16 +365,16 @@ def wait(state: State) -> dict:
     decision = interrupt({"review": state["review"]})
     return {"approved": decision["action"] == "approve"}'''
 o = d.page("pit_fix", "5. 다시 실행 함정", "두 번 하면 안 되는 일은 interrupt() 앞 노드로 떼어 내요")
-c = Code(96, 200, 1100, FIX, title="pitfall.py", fs=26, sid="pit_fix")
+c = Code(96, 200, 1100, FIX, title="pitfall.py", fs=28, lh=1.9, sid="pit_fix")
 o.append(c.html())
 o.append(c.band(1, 0, 2, FX, 0.24))
 o.append(c.band(2, 5, 7, SET, 0.24))
-o.append(nbox(1300, 220, 420, 100, "notify", FX, "끝나면 다시 안 돌아요", order=1, fs=30))
-o.append(arrow(1510, 328, 1510, 396, ST, 2))
-o.append(nbox(1300, 404, 420, 100, "wait", SET, "이어 갈 때 이것만 다시", order=2, fs=30))
+o.append(nbox(1300, 200, 524, 124, "notify", FX, "끝나면 다시 안 돌아요", order=1, fs=34))
+o.append(arrow(1562, 332, 1562, 402, ST, 2))
+o.append(nbox(1300, 410, 524, 124, "wait", SET, "이어 갈 때 이것만 다시", order=2, fs=34))
 rows_ = [["문자, 메일 보내기", "앞 노드에서 끝내요"], ["결제, 주문 저장", "승인 뒤 노드로 옮겨요"], ["모델로 초안 쓰기", "앞 노드 (draft)"]]
-o.append(table(1300, 560, 524, [("두 번 하면 안 되는 일", 280), ("둘 곳", 244)], rows_, fs=22, rowh=72, attrs=STAGGER(3, 90)))
-o.append(caption(c.top + c.h + 50, "1파트의 draft와 review_by_owner를 나눈 것도 같은 까닭이에요. 합치면 이어 갈 때 답글을 새로 써요.", 4, w=1100))
+o.append(table(1300, 580, 524, [("두 번 하면 안 되는 일", 280), ("둘 곳", 244)], rows_, fs=24, rowh=84, attrs=STAGGER(3, 90)))
+o.append(caption(c.top + c.h + 50, "1파트의 draft와 review_by_owner를 나눈 것도 같은 까닭이에요. 합치면 이어 갈 때 답글을 새로 써요.", 4, w=900))
 d.save("pit_fix", o, "고치는 법은 노드를 나누는 거예요. notify는 알림만 보내고 빈 딕셔너리를 돌려줘요. wait는 interrupt()로 멈추기만 해요. 이어 갈 때는 멈춘 wait만 다시 실행하니 알림은 한 번이에요. 문자, 결제, 주문 저장처럼 두 번 하면 안 되는 일은 interrupt() 앞에 두지 말고, 앞 노드에서 끝내거나 승인 뒤 노드로 옮겨요. 1파트 답글 그래프에서 draft와 review_by_owner를 나눈 것도 같은 까닭이에요. 둘을 합치면 이어 갈 때 모델이 답글을 새로 써서, 사장님이 본 초안과 다른 답글이 게시될 수 있어요.")
 
 # =====================================================================================================================
@@ -392,10 +392,10 @@ d.save("hitl", o, "4강에서 쓴 HumanInTheLoopMiddleware와 비교해요. 미�
 
 o = d.page("e_thread", "6. 비교와 오류", "멈춘 적 없는 thread_id로 이어 가면 KeyError가 나요")
 WRONG = 'graph.invoke(Command(resume={"action": "approve"}), {"configurable": {"thread_id": "review-99"}})'
-c = Code(96, 200, 1728, WRONG, title="오타 난 thread_id", fs=26, sid="e_thread")
+c = Code(96, 200, 1728, WRONG, title="오타 난 thread_id", fs=28, lh=2.0, sid="e_thread")
 o.append(c.html())
-o.append(c.ring(1, 0, '"review-99"', ERR))
-t = Term(96, c.top + c.h + 40, 1728, out_rows(O("163-10")), fs=26, title="터미널 · 마지막 두 줄", sid="e_thread", tid="eth_t")
+o.append(c.box(1, 0, '"review-99"', ERR, pad=-1))
+t = Term(96, c.top + c.h + 40, 1728, out_rows(O("163-10")), fs=36, lh=1.9, title="터미널 · 마지막 두 줄", sid="e_thread", tid="eth_t")
 o.append(f'<div{rise(2)}>' + t.html() + '</div>')
 o.append(t.box(2, 0, "KeyError: 'review'", ERR))
 o.append(t.mark(3, 1, "'draft'", ST))
@@ -404,11 +404,11 @@ d.save("e_thread", o, "이어 갈 때 thread_id를 잘못 적으면 어떻게 �
 
 o = d.page("e_db", "6. 비교와 오류", "DB에 닿지 않으면 OperationalError가 나요")
 rows = [("cmd", "uv run pg_start.py")] + out_rows(O("163-11"))
-t = Term(96, 200, 1728, rows, fs=fit_fs(rows, 1728, 24), title="터미널 · 마지막 두 줄", sid="e_db")
+t = Term(96, 200, 1728, rows, fs=34, lh=1.9, title="터미널 · 마지막 두 줄", sid="e_db")
 o.append(t.html())
 o.append(t.box(1, t.find("Connection refused"), "Connection refused", ERR))
 o.append(t.mark(2, t.find("Is the server running"), "Is the server running", ERR))
-fx = Code(96, t.top + t.h + 50, 1728, "docker start vdb\ndocker ps   # vdb가 Up인지 확인해요", title="고치기", lang="sh", fs=28, sid="e_db")
+fx = Code(96, t.top + t.h + 50, 1728, "docker start vdb\ndocker ps   # vdb가 Up인지 확인해요", title="고치기", lang="sh", fs=36, lh=1.9, sid="e_db")
 o.append(f'<div{rise(3)}>' + fx.html() + '</div>')
 d.save("e_db", o, "vdb 컨테이너가 꺼져 있으면 PostgresSaver가 연결하지 못하고 psycopg.OperationalError가 나요. Connection refused는 그 주소에서 아무도 연결을 받지 않는다는 뜻이에요. 메시지도 서버가 켜져 있는지 물어요. docker start vdb로 컨테이너를 켜고 docker ps로 Up인지 확인해요. 이 출력은 다른 수강생이 쓰는 vdb를 끄지 않으려고, 아무 서버도 없는 5433번 포트로 연결해서 받았어요. 그래서 포트 번호만 5432가 아니라 5433으로 찍혔어요." + RUN0)
 
@@ -431,7 +431,7 @@ def show_waiting(graph) -> None:
         if saved.next:
             print(f"대기 {thread_id}: {saved.values['order']} {saved.values['amount']:,}원 {saved.next}")'''
 o = d.page("refund_code", "7. 실제 상황", "환불 요청마다 thread_id를 따로 주고 사장님 승인을 기다려요")
-c = Code(96, 200, 1728, REF, title="tools/gen_slides_extra.py", fs=22, sid="refund_code")
+c = Code(96, 200, 1728, REF, title="tools/gen_slides_extra.py", fs=24, sid="refund_code")
 o.append(c.html())
 o.append(c.lsp(1, 0, 3))
 o.append(c.lsp(2, 5, 3))
@@ -457,7 +457,8 @@ d.trouble([["이어 갔더니 KeyError: 'review'", "멈춘 적 없는 thread_id�
            ["이어 갈 때 문자, 결제가 두 번 돼요", "interrupt() 앞의 코드가 다시 돌아요", "노드를 나눠 앞 노드나 승인 뒤 노드로"],
            ["새 프로그램에서 get_state가 비어 있어요", "InMemorySaver는 프로그램과 함께 사라져요", "PostgresSaver로 바꾸기"],
            ["승인 화면에 낡은 초안이 보여요", "같은 thread_id를 다른 리뷰에도 썼어요", "리뷰마다 다른 thread_id"]],
-          "오늘 만난 오류와 증상을 모았어요. 위 두 줄은 실제 오류 메시지라 그대로 찾으면 돼요. 셋째 줄은 오류 없이 일이 두 번 되는 증상이라 더 조심해요. 마지막 줄은 README 문제 해결에 적은 증상으로, thread_id를 리뷰마다 따로 주면 생기지 않아요.")
+          "오늘 만난 오류와 증상을 모았어요. 위 두 줄은 실제 오류 메시지라 그대로 찾으면 돼요. 셋째 줄은 오류 없이 일이 두 번 되는 증상이라 더 조심해요. 마지막 줄은 README 문제 해결에 적은 증상으로, thread_id를 리뷰마다 따로 주면 생기지 않아요.",
+          cols=(("메시지·증상", 620), ("원인", 550), ("해결", 558)), fs=25, rowh=112)
 d.recap([("노드 안에서 멈추기", "interrupt", 'interrupt({"review": …, "draft": …})', SET),
          ("멈춘 값 보기", "__interrupt__", 'result["__interrupt__"][0].value', ST),
          ("기다리는지 확인", "get_state", "graph.get_state(config).next", ST),

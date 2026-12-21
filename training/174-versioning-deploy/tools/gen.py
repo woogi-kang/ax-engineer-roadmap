@@ -23,6 +23,7 @@ Usage: python3 tools/gen.py slides
 """
 
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -55,6 +56,22 @@ def term_rows(text):
     return rows
 
 
+def flow(rows, w, fs, keep=()):
+    """Breaks the rows of a terminal at spaces, never inside a phrase of keep (the text itself stays)."""
+    out = []
+    for kind, text in rows:
+        text, pre = text.rstrip(), "$ " if kind == "cmd" else ""
+        cur = ""
+        for tok in re.findall("|".join([re.escape(k) for k in keep] + [r"\s+", r"\S+"]), text):
+            if cur.strip() and tw(pre + (cur + tok).rstrip(), fs) > w - 52:
+                out.append((kind, cur.rstrip()))
+                cur, pre, kind = "", "", "cmd2" if kind == "cmd" else kind
+                tok = tok.lstrip()
+            cur += tok
+        out.append((kind, cur.rstrip()))
+    return out
+
+
 # =====================================================================================================================
 # cover
 # =====================================================================================================================
@@ -73,17 +90,17 @@ d.cover(["버전과", "배포"], ["무엇이 바뀌었는지 판을 적어 두�
 # =====================================================================================================================
 o = d.page("same_name", "1. 들어가기", "모델 이름은 같아도 받은 파일이 다를 수 있어요")
 rows = [("cmd", "uv run check_pins.py")] + term_rows(O("174-02"))
-t = Term(96, 200, 1728, rows, fs=32, title="터미널 · 다른 컴퓨터에서 받은 모델", sid="same_name", tid="pinterm")
+t = Term(96, 200, 1728, rows, fs=40, title="터미널 · 다른 컴퓨터에서 받은 모델", sid="same_name", tid="pinterm")
 o.append(t.html())
 o.append(t.mark(1, 1, M, SET, alpha=0.2))
 o.append(t.mark(1, 2, M, SET, alpha=0.2))
-o.append(t.ring(2, 1, "a80c4f17acd5", ERR))
-o.append(t.ring(2, 2, "7d17a4cf14ec", ERR))
+o.append(t.box(2, 1, "a80c4f17acd5", ERR))
+o.append(t.box(2, 2, "7d17a4cf14ec", ERR))
 o.append(t.box(3, 3, t.rows[3][1], ERR))
 o.append(shake(3, "pinterm"))
 cy_ = 200 + t.h + 60
 for k, n in enumerate(("모델 파일?", "프롬프트?", "설정 값?", "라이브러리?")):
-    o.append(chip(96 + k * 330, cy_, n, GRAY, rise(4) + DELAY(k * 80), fs=28, mono=False))
+    o.append(chip(96 + k * 330, cy_, n, GRAY, rise(4) + DELAY(k * 80), fs=32, mono=False))
 o.append(caption(cy_ + 110, "코드는 그대로인데 결과가 바뀐다면, 이 네 가지 중 무엇이 바뀌었는지부터 봐요.", 4))
 d.save("same_name", o, "서비스를 띄우기 전에 설치된 모델을 확인하는 파일을 돌렸어요. 설정에 적힌 이름과 설치된 이름은 똑같이 qwen3:4b-instruct-2507-q4_K_M이에요. 그런데 오른쪽 ID가 달라요. 같은 이름표에 다른 파일이 붙어 있다는 뜻이에요. 모델을 다시 받았거나, 다른 곳에서 받은 파일이에요. 3강에서 평가한 건 설정에 적힌 ID의 파일인데, 지금 설치된 건 평가하지 않은 파일이에요. 그래서 이 파일은 멈추고 1로 끝났어요. 이 장면에서 설정의 ID는 다른 컴퓨터를 가정하고 지어 넣은 값이에요. 응답을 받은 컴퓨터의 실제 ID는 7d17a4cf14ec예요." + RUNN, part=("p1", "들어가기"))
 
@@ -97,24 +114,25 @@ d.save("four", o, "결과를 바꿀 수 있는 것을 네 가지로 나눴어요
 o = d.page("big", "1. 들어가기", "판을 고정하고, 막히면 넘기고, 일부에게 먼저 내보내요")
 NODES = [("config.py", "이름, ID, 프롬프트 판", SET, 96), ("check_pins.py", "띄우기 전 확인", OK, 536), ("서비스", "요청마다", A, 976), ("기록", "prompt, model", TIME, 1416)]
 for k, (h, s_, col, x) in enumerate(NODES):
-    o.append(nbox(x, 240, 400, 150, h, col, s_, order=1 + k, fs=32, mono=k < 2))
+    o.append(nbox(x, 240, 400, 170, h, col, s_, order=1 + k, fs=32, mono=k < 2))
     if k < 3:
-        o.append(arrow(x + 408, 315, x + 428, 315, col, 2 + k, 4, 12))
-SUBS = [("pick_version", "손님을 판에 묶어요", V2, 696, "4파트"), ("ask_with_fallback", "막히면 다음 길", ERR, 1176, "3파트")]
+        o.append(arrow(x + 406, 325, x + 434, 325, col, 2 + k, 4, 12))
+SUBS = [("pick_version", "손님을 판에 묶어요", V2, 676, "4파트"), ("ask_with_fallback", "막히면 다음 길", ERR, 1216, "3파트")]
 for k, (h, s_, col, x, part_) in enumerate(SUBS):
-    o.append(nbox(x, 520, 460, 140, h, col, s_, order=5, fs=30, attrs=DELAY(k * 100)))
-    o.append(p(f"position:absolute;left:{x}px;top:670px;width:460px;text-align:center;font-size:22px;font-weight:700;color:{GRAY}", part_, fade(5)))
-o.append(arrow(1176, 398, 926, 512, A, 5, 4, 14))
-o.append(arrow(1176, 398, 1406, 512, A, 5, 4, 14))
-o.append(label(736, 420, "2파트", GRAY, 2, size=22, mono=False))
-o.append(caption(780, "되돌리기는 config.py의 숫자 하나예요. 코드를 다시 배포하지 않아요.", 6))
+    o.append(nbox(x, 570, 460, 160, h, col, s_, order=5, fs=30, attrs=DELAY(k * 100)))
+    o.append(p(f"position:absolute;left:{x}px;top:742px;width:460px;text-align:center;font-size:26px;font-weight:700;color:{GRAY}", part_, fade(5)))
+o.append(arrow(1176, 418, 906, 560, A, 5, 4, 14))
+o.append(arrow(1176, 418, 1446, 560, A, 5, 4, 14))
+o.append(label(296, 442, "2파트", GRAY, 1, size=26, mono=False))
+o.append(label(736, 442, "2파트", GRAY, 2, size=26, mono=False))
+o.append(caption(860, "되돌리기는 config.py의 숫자 하나예요. 코드를 다시 배포하지 않아요.", 6))
 d.save("big", o, "오늘의 큰 그림이에요. 서비스가 쓰는 판은 config.py 한 파일에 모아요. 서비스를 띄우기 전에 check_pins.py가 설치된 모델이 그 판인지 확인해요. 요청이 오면 pick_version이 손님 번호로 프롬프트 판을 고르고, ask_with_fallback이 모델을 불러요. 첫 모델이 막히면 다음 모델로, 그것도 안 되면 정해 둔 문장으로 넘겨요. 요청마다 어느 판과 어느 모델이 답했는지 기록에 남겨요. 새 판에 문제가 있으면 config.py의 비율 숫자를 0으로 바꿔 모두 옛 판으로 돌려요. 2파트가 판 고정, 3파트가 대비책, 4파트가 나눠 내보내기예요.")
 
 # =====================================================================================================================
 # part 2: 판 고정
 # =====================================================================================================================
 o = d.page("config", "2. 판 고정", "서비스가 쓰는 판을 config.py 한곳에 모아요")
-c = Code(96, 200, 1728, src("config.py"), title="config.py", lang="py", fs=26, sid="config")
+c = Code(96, 200, 1728, src("config.py"), title="config.py", lang="py", fs=35, sid="config")
 o.append(c.html())
 o.append(c.lsp(1, 1, 3))
 o.append(c.tag(1, 2, "ollama list의 ID", SET))
@@ -129,19 +147,19 @@ d.save("config", o, "config.py에 서비스가 쓰는 판을 모아요. MODEL은
 L7 = [l for l in O("174-07").split("\n") if l.startswith("NAME") or l.startswith(M)]
 o = d.page("ollama_list", "2. 판 고정", "ollama list의 ID는 모델 파일 내용으로 만든 값이에요")
 rows = [("cmd", "ollama list")] + out_rows("\n".join(L7))
-t = Term(96, 200, 1728, rows, fs=30, title="터미널", sid="ollama_list")
+t = Term(96, 200, 1728, rows, fs=39, title="터미널", sid="ollama_list")
 o.append(t.html())
 o.append(t.mark(1, 2, M, A, alpha=0.25))
-o.append(t.tag(1, 0, "이름표", A))
-o.append(t.ring(2, 2, "7d17a4cf14ec", SET))
+o.append(tag(t.xs(1, "NAME") + 28, t.y(1), "이름표", lt(A), 1, 30))
+o.append(t.box(2, 2, "7d17a4cf14ec", lt(SET)))
 by = 200 + t.h + 70
-o.append(p(f"position:absolute;left:96px;top:{by}px;width:1728px;font-size:32px;line-height:1.5;color:{INK};word-break:keep-all",
+o.append(p(f"position:absolute;left:96px;top:{by}px;width:1728px;font-size:36px;line-height:1.5;color:{INK};word-break:keep-all",
            f'파일이 한 글자만 달라도 <span style="color:{SET};font-weight:700">ID</span>가 달라져요. 이름표는 누가 어디서 받든 같을 수 있어요.', rise(3)))
 o.append(caption(by + 120, "클라우드 API도 판이 붙은 정확한 모델 이름을 쓰고, 늘 최신을 가리키는 별명은 운영에서 피해요.", 4))
 d.save("ollama_list", o, "ollama list를 치면 받아 둔 모델의 이름과 ID가 나와요. 이름 qwen3:4b-instruct-2507-q4_K_M은 이름표예요. ID는 파일 내용으로 만든 값이에요. 파일이 다르면 ID도 달라요. 그래서 판을 고정할 때는 이름과 함께 ID를 적어요. 응답을 받은 컴퓨터의 모델은 Ollama 라이브러리가 아닌 곳에서 받은 파일이라, 여러분이 라이브러리에서 받으면 ID가 다를 거예요. 클라우드 모델도 비슷해요. 날짜나 판이 붙은 정확한 모델 이름을 쓰고, 늘 최신을 가리키는 별명은 운영에서 피해요. 강사 컴퓨터에 받아 둔 다른 모델 줄은 빼고 보여 줬어요." + RUNN)
 
 o = d.page("check_code", "2. 판 고정", "설치된 모델의 ID가 설정과 다르면 1로 끝내요")
-c = Code(96, 200, 1728, src("check_pins.py"), title="check_pins.py", lang="py", fs=24, sid="check_code")
+c = Code(96, 200, 1728, src("check_pins.py"), title="check_pins.py", lang="py", fs=23, sid="check_code")
 o.append(c.html())
 o.append(c.lsp(1, 6, 3))
 o.append(c.mark(1, 8, "model.digest[:12]", SET))
@@ -160,7 +178,7 @@ for k, (cid, title_) in enumerate((("174-01", "설정 그대로"), ("174-02", "M
     y = 200 + k * 360
     t = Term(96, y, 1728, rows, fs=fit_fs(rows, 1728, 26), title="터미널 · " + title_, sid="check_out")
     o.append(f'<div{rise(1 + k)}>' + t.html() + '</div>')
-    o.append(t.ring(1 + k, len(t.rows) - 1, O(cid).split("\n")[-1], OK if k == 0 else ERR))
+    o.append(t.box(1 + k, len(t.rows) - 1, O(cid).split("\n")[-1], OK if k == 0 else ERR, pad=8, width=4))
     if k == 0:
         o.append(t.mark(1, 3, "확인: 평가했던 그 모델 파일이에요.", OK))
     else:
@@ -172,7 +190,7 @@ d.save("check_out", o, "위는 설정 그대로 돌린 결과예요. 설정과 �
 # part 3: 대비책
 # =====================================================================================================================
 o = d.page("fallback_code", "3. 대비책", "(모델, 기다릴 초) 목록을 차례로 시도해요")
-c = Code(96, 200, 1728, src("fallback.py", 12, 23), title="fallback.py", lang="py", fs=23, sid="fallback_code")
+c = Code(96, 200, 1728, src("fallback.py", 12, 23), title="fallback.py", lang="py", fs=26, sid="fallback_code")
 o.append(c.html())
 o.append(c.mark(1, 4, "ollama.Client(timeout=timeout)", TIME))
 o.append(c.tag(1, 4, "이 초까지만 기다려요", TIME))
@@ -186,12 +204,13 @@ d.save("fallback_code", o, "fallback.py의 ask_with_fallback은 모델 이름과
 L3 = O("174-03").split("\n")
 o = d.page("fallback_out", "3. 대비책", "큰 모델이 없으면 작은 모델이, 늦으면 정해 둔 문장이 답해요")
 rows = [("cmd", "uv run fallback.py")] + term_rows(O("174-03"))
-t = Term(96, 200, 1728, rows, fs=fit_fs(rows, 1728, 28), title="터미널", sid="fallback_out")
+rows = flow(rows, 1728, 38, [f"[{M}, 4.0초]", "[정해 둔 문장, 0.5초]"])
+t = Term(96, 200, 1728, rows, fs=38, title="터미널", sid="fallback_out")
 o.append(t.html())
 o.append(t.mark(1, 2, "qwen3:14b 실패: ResponseError", ERR))
 o.append(t.mark(2, 3, f"[{M}, 4.0초]", A))
-o.append(t.mark(3, 5, "실패: ReadTimeout", ERR))
-o.append(t.mark(4, 6, "[정해 둔 문장, 0.5초]", Q))
+o.append(t.mark(3, None, "실패: ReadTimeout", ERR))
+o.append(t.mark(4, None, "[정해 둔 문장, 0.5초]", Q))
 o.append(caption(200 + t.h + 50, "대비책으로 넘어간 횟수도 2강처럼 기록해요. 잦아지면 첫 길에 문제가 있다는 신호예요.", 4))
 d.save("fallback_out", o, "위는 첫 길에 받지 않은 큰 모델 qwen3:14b를 둔 경우예요. 404 ResponseError로 바로 실패하고, 다음 길인 작은 모델이 4초 만에 답했어요. 답 끝의 이모지는 모델이 붙인 그대로예요. 실제로는 첫 길이 클라우드 모델이고, 키 문제나 서비스 장애로 실패하면 작은 모델이나 다른 회사 모델로 넘기는 모양이에요. 아래는 기다릴 시간을 0.5초로 준 경우예요. 스트리밍 없이 부르면 답 전체가 끝나야 돌아와서, 0.5초 안에 한 문장을 다 못 쓰고 ReadTimeout이 났어요. 손님은 오류 대신 지금 답이 늦어지고 있다는 안내를 받았어요." + RUNN)
 
@@ -199,14 +218,14 @@ o = d.page("chain", "3. 대비책", "마지막 길은 모델이 아닌 정해 �
 CH_ = [("큰 모델", "qwen3:14b · 60초", "없는 모델, 404", ERR), ("작은 모델", f"{M} · 60초", "4.0초에 답", A), ("정해 둔 문장", "LAST_REPLY", "늘 바로 돌려줘요", Q)]
 for k, (h, s_, res, col) in enumerate(CH_):
     x = 96 + k * 600
-    o.append(nbox(x, 300, 520, 170, h, col, s_, order=1 + k, fs=36, mono=False))
-    o.append(p(f"position:absolute;left:{x}px;top:490px;width:520px;text-align:center;font-size:28px;font-weight:700;color:{col}", e(res), fade(1 + k)))
+    o.append(nbox(x, 270, 520, 210, h, col, s_, order=1 + k, fs=36, mono=False))
+    o.append(p(f"position:absolute;left:{x}px;top:504px;width:520px;text-align:center;font-size:34px;font-weight:700;color:{col}", e(res), fade(1 + k)))
     if k < 2:
-        o.append(arrow(x + 528, 385, x + 592, 385, ERR, 2 + k, 5, 16))
-        o.append(label(x + 560, 345, "실패", ERR, 2 + k, size=22, mono=False))
-o.append(p(f"position:absolute;left:96px;top:640px;width:1728px;font-size:32px;line-height:1.5;color:{INK};word-break:keep-all",
+        o.append(arrow(x + 528, 375, x + 592, 375, ERR, 2 + k, 5, 16))
+        o.append(label(x + 560, 335, "실패", ERR, 2 + k, size=24, mono=False))
+o.append(p(f"position:absolute;left:96px;top:660px;width:1728px;font-size:36px;line-height:1.5;color:{INK};word-break:keep-all",
            "실무 예: 클라우드 큰 모델 → 다른 회사 모델이나 로컬 모델 → 정해 둔 안내 문장", rise(4)))
-o.append(caption(760, "첫 요청만 늘 시간 초과라면 모델을 메모리에 올리는 시간이에요. 띄울 때 한 번 미리 불러 둬요.", 4))
+o.append(caption(790, "첫 요청만 늘 시간 초과라면 모델을 메모리에 올리는 시간이에요. 띄울 때 한 번 미리 불러 둬요.", 4))
 d.save("chain", o, "앞 장의 길을 그림으로 옮겼어요. 대비책은 첫 길이 막히면 정해 둔 다음 길로 가는 거예요. 마지막 길을 모델로 두면 모델이 모두 막혔을 때 결국 오류가 나요. 그래서 마지막은 모델이 아닌 정해 둔 문장으로 둬서 손님이 오류 화면을 보지 않게 해요. 실무에서는 첫 길이 클라우드의 큰 모델, 다음이 다른 회사 모델이나 로컬 모델이에요. 모델마다 답의 질이 다르니, 어느 길이 답했는지 꼭 기록해요. 첫 요청만 시간 초과가 잦다면 모델을 메모리에 올리는 시간 때문이에요. 서비스를 띄울 때 한 번 미리 불러 두거나, 첫 요청만 시간을 넉넉히 줘요.")
 
 o = d.page("lc_fallback", "3. 대비책", "LangChain은 with_fallbacks() 한 줄로 같은 일을 해요")
@@ -228,11 +247,11 @@ d.save("lc_fallback", o, "LangChain에서는 모델에 with_fallbacks를 붙여�
 o = d.page("canary", "4. 나눠 내보내기", "새 판은 손님 일부에게만 먼저 줘요")
 for k in range(100):
     r_, c_ = k // 20, k % 20
-    o.append(f'<div{fade(1 if k >= 10 else 2)}{DELAY(k * 5)} style="position:absolute;left:{96 + c_ * 86}px;top:{230 + r_ * 86}px;width:72px;height:72px;border-radius:10px;'
-             f'background:{V2 if k < 10 else "#C9CED8"};display:flex;align-items:center;justify-content:center"><p style="font-family:{MONO};font-size:20px;color:#FFFFFF">{k}</p></div>')
-o.append(tag(96, 690, "0~9칸 손님 10%가 v2", V2, 2, size=30, lead=False))
-o.append(tag(700, 690, "나머지 90%는 v1 그대로", GRAY, 2, size=30, lead=False))
-o.append(caption(790, "문제가 없으면 비율을 늘리고, 문제가 있으면 0으로 내려요. 광산의 카나리 새에서 온 이름이에요.", 3))
+    o.append(f'<div{fade(1 if k >= 10 else 2)}{DELAY(k * 5)} style="position:absolute;left:{96 + c_ * 87}px;top:{230 + r_ * 87}px;width:75px;height:75px;border-radius:10px;'
+             f'background:{V2 if k < 10 else "#C9CED8"};display:flex;align-items:center;justify-content:center"><p style="font-family:{MONO};font-size:26px;font-weight:700;color:{"#FFFFFF" if k < 10 else SUB}">{k}</p></div>')
+o.append(tag(96, 712, "0~9칸 손님 10%가 v2", V2, 2, size=30, lead=False))
+o.append(tag(966, 712, "나머지 90%는 v1 그대로", GRAY, 2, size=30, lead=False))
+o.append(caption(810, "문제가 없으면 비율을 늘리고, 문제가 있으면 0으로 내려요. 광산의 카나리 새에서 온 이름이에요.", 3))
 d.save("canary", o, "3강에서 v2가 평가를 통과했어요. 그래도 평가셋 열 개가 손님의 모든 리뷰를 대신하지는 못해요. 그래서 새 판을 모두에게 한 번에 주지 않고, 일부에게만 먼저 줘요. 손님을 0번부터 99번까지 백 칸에 나눠 넣고, 비율이 10이면 0번부터 9번 칸 손님만 새 판을 받아요. 문제가 없으면 비율을 25, 50, 100으로 늘리고, 문제가 있으면 0으로 내려요. 문제가 생겨도 손님 10%만 겪어요. 옛날 광부들이 위험한 공기를 먼저 알아채는 카나리 새를 데려갔던 데서 카나리 배포라는 이름이 왔어요. 이 그림의 10%는 설명하려고 정한 값이에요.", part=("p4", "나눠 내보내기"))
 
 o = d.page("pick", "4. 나눠 내보내기", "zlib.crc32로 같은 손님은 늘 같은 칸에 넣어요")
@@ -257,7 +276,7 @@ d.save("pick", o, "pick_version은 손님 번호를 숫자로 바꿔 0부터 99 
 L5 = O("174-05").split("\n")
 o = d.page("canary_out", "4. 나눠 내보내기", "기록 한 줄마다 prompt와 model을 남겨 판별로 셈해요")
 rows = [("cmd", "uv run canary.py")] + out_rows("\n".join(L5), "json")
-t = Term(96, 200, 1728, rows, fs=fit_fs(rows, 1728, 24), title="터미널 · CANARY_PERCENT = 50", sid="canary_out")
+t = Term(96, 200, 1728, rows, fs=fit_fs(rows, 1728, 28), title="터미널 · CANARY_PERCENT = 50", sid="canary_out")
 o.append(t.html())
 for i, (k, s_) in enumerate(t.rows):
     if '"prompt": "v2"' in s_:
@@ -270,14 +289,14 @@ d.save("canary_out", o, "canary.py는 손님 열 명이 리뷰를 하나씩 보�
 L6 = O("174-06").split("\n")
 o = d.page("rollback", "4. 나눠 내보내기", "CANARY_PERCENT를 0으로 바꾸면 모두 v1으로 돌아와요")
 rows = [("cmd", "uv run canary.py")] + out_rows("\n".join(L6), "json")
-t = Term(96, 200, 1728, rows, fs=fit_fs(rows, 1728, 24), title="터미널 · CANARY_PERCENT = 0", sid="rollback")
+t = Term(96, 200, 1728, rows, fs=fit_fs(rows, 1728, 28), title="터미널 · CANARY_PERCENT = 0", sid="rollback")
 o.append(t.html())
 for i, (k, s_) in enumerate(t.rows):
     if '"correct": false' in s_:
         o.append(t.mark(1, i, '"correct": false', ERR))
         o.append(t.mark(1, i, s_[s_.index('"customer"'):s_.index('"customer"') + 19], ERR, alpha=0.2))
 o.append(t.mark(2, len(t.rows) - 2, "v1: 손님 10명, 맞힘 8", V1))
-o.append(t.mark(2, len(t.rows) - 1, "v2: 손님 0명", V2))
+o.append(t.mark(2, len(t.rows) - 1, "v2: 손님 0명, 맞힘 0", V2))
 o.append(caption(200 + t.h + 40, "C-008, C-009는 v2일 때 맞고 v1일 때 틀렸어요. 3강 평가에서 본 섞인 리뷰예요.", 3))
 d.save("rollback", o, "문제가 생겼다고 가정하고 CANARY_PERCENT를 0으로 바꿨어요. 칸 번호가 0보다 작은 손님은 없으니 모두 v1을 받아요. 숫자 하나로 열 명 모두 옛 판으로 돌아왔어요. 실제 서비스에서는 이 값을 DB나 설정 서비스에 두고, 서버를 끄지 않고 바꿔요. 재미있는 건 C-008과 C-009예요. v2일 때는 맞혔는데 v1으로 돌아오니 틀렸어요. 둘 다 칭찬과 불만이 섞인 리뷰예요. 3강 평가에서 본 v1과 v2의 차이가 실제 손님 요청에서도 나온 거예요. 이번 되돌리기는 연습이고, 실제로는 v2가 더 나았으니 비율을 늘렸을 거예요." + RUNN)
 
@@ -293,18 +312,18 @@ d.save("compare", o, "수업에서는 정답이 있는 리뷰라서 맞힌 수�
 # part 5: 6과목 정리
 # =====================================================================================================================
 o = d.page("subject", "5. LLM 운영 정리", "다섯 강의가 요청 하나의 길 위에 다 있어요")
-o.append(nbox(96, 420, 300, 150, "손님 요청", Q, order=1, fs=32, mono=False))
-STOPS = [("4강 가드레일", "가리기, 권한 확인", OK, 460, 260), ("5강 버전과 배포", "판 고르기, 대비책", SET, 860, 260), ("1강 비용과 토큰", "토큰, 캐시, 모델 고르기", TOK, 1260, 260),
-         ("2강 추적과 로그", "구간, 기록 한 줄", TIME, 860, 600), ("3강 평가를 자동으로", "PR마다 점수", ERR, 1260, 600)]
+o.append(nbox(96, 240, 300, 170, "손님 요청", Q, order=1, fs=32, mono=False))
+STOPS = [("4강 가드레일", "가리기, 권한 확인", OK, 444, 240), ("5강 버전과 배포", "판 고르기, 대비책", SET, 920, 240), ("1강 비용과 토큰", "토큰, 캐시, 모델 고르기", TOK, 1396, 240),
+         ("2강 추적과 로그", "구간, 기록 한 줄", TIME, 920, 610), ("3강 평가를 자동으로", "PR마다 점수", ERR, 1396, 610)]
 for k, (h, s_, col, x, y) in enumerate(STOPS):
-    o.append(nbox(x, y, 360, 150, h, col, s_, order=2 + (k >= 3), fs=28, mono=False, attrs=DELAY(k * 90)))
-o.append(arrow(404, 470, 452, 360, Q, 2, 4, 14))
-o.append(arrow(828, 335, 852, 335, OK, 2, 4, 12))
-o.append(arrow(1228, 335, 1252, 335, SET, 2, 4, 12))
-o.append(arrow(1040, 418, 1040, 592, TIME, 3, 4, 12))
-o.append(label(1040, 505, "요청마다 남기고", TIME, 3, size=24, mono=False))
-o.append(arrow(1228, 675, 1252, 675, TIME, 3, 4, 12))
-o.append(caption(830, "기록에서 찾은 문제는 평가셋으로, 평가를 통과한 판만 일부 손님부터 내보내요.", 4))
+    o.append(nbox(x, y, 428, 170, h, col, s_, order=2 + (k >= 3), fs=32, mono=False, attrs=DELAY(k * 90)))
+o.append(arrow(404, 325, 436, 325, Q, 2, 4, 12))
+o.append(arrow(880, 325, 912, 325, OK, 2, 4, 12))
+o.append(arrow(1356, 325, 1388, 325, SET, 2, 4, 12))
+o.append(arrow(1134, 418, 1134, 602, TIME, 3, 4, 12))
+o.append(label(1134, 508, "요청마다 남기고", TIME, 3, size=26, mono=False))
+o.append(arrow(1356, 695, 1388, 695, TIME, 3, 4, 12))
+o.append(caption(860, "기록에서 찾은 문제는 평가셋으로, 평가를 통과한 판만 일부 손님부터 내보내요.", 4))
 d.save("subject", o, "LLM 운영 과목 다섯 강의를 요청 하나의 길 위에 놓았어요. 손님 요청이 들어오면 4강의 가드레일이 개인정보를 가리고, 도구를 부를 때 서버가 권한을 확인해요. 5강에서 만든 대로 손님에게 맞는 판을 고르고, 막히면 대비책으로 넘겨요. 모델을 부를 때마다 1강처럼 토큰과 비용이 들고, 캐시와 모델 고르기로 줄여요. 요청 하나하나는 2강처럼 구간과 기록 한 줄로 남아요. 기록에서 찾은 이상한 요청은 3강의 평가셋으로 옮기고, 프롬프트를 고칠 때마다 PR에서 점수를 재요. 평가를 통과한 판만 5강처럼 일부 손님부터 내보내요. 이렇게 한 바퀴가 돌아요.", part=("p5", "LLM 운영 정리"))
 
 o = d.page("checklist", "5. LLM 운영 정리", "서비스를 내보내기 전에 이 일곱 가지를 확인해요")
@@ -321,7 +340,8 @@ d.trouble([["멈춤: 이름은 같은데 모델 파일이 달라요.", "MODEL_ID
            ["첫 요청만 늘 시간 초과예요", "모델을 메모리에 올리는 시간이에요", "띄울 때 미리 불러 두거나 첫 요청만 넉넉히"],
            ["같은 손님이 요청마다 다른 판이에요", "random이나 hash()로 골랐어요", "zlib.crc32()처럼 늘 같은 값을 주는 함수"],
            ["되돌렸는데 일부 손님이 아직 새 판이에요", "서버 여러 대 중 일부만 설정을 다시 읽었어요", "설정을 한곳에서 읽고, 기록의 prompt 값 확인"]],
-          "오늘 만날 수 있는 증상이에요. 첫 줄은 check_pins.py가 찍는 실제 문장이에요. 수강생 컴퓨터에서 처음 돌리면 이 문장이 나올 수 있다고 미리 말해 둬요. 마지막 줄은 서버가 여러 대일 때 생기는 일이라, 기록의 prompt 값을 판별로 세어 확인해요.", rowh=112)
+          "오늘 만날 수 있는 증상이에요. 첫 줄은 check_pins.py가 찍는 실제 문장이에요. 수강생 컴퓨터에서 처음 돌리면 이 문장이 나올 수 있다고 미리 말해 둬요. 마지막 줄은 서버가 여러 대일 때 생기는 일이라, 기록의 prompt 값을 판별로 세어 확인해요.",
+          cols=(("메시지·증상", 560), ("원인", 540), ("해결", 628)), fs=26, rowh=126)
 d.recap([("판을 한곳에 모아요", "config.py", 'MODEL_ID = "7d17a4cf14ec"', SET),
          ("띄우기 전에 확인해요", "check_pins.py", "model.digest[:12] != MODEL_ID → exit 1", OK),
          ("느리면 넘겨요", "timeout", "ollama.Client(timeout=0.5)", TIME),

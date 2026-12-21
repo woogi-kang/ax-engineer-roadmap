@@ -110,6 +110,18 @@ def unwrap_n(rows):
 
 O4 = O("157-04").split("\n")
 
+
+def wrap_json(s, fs, width):
+    """Breaks a long one-line JSON after ', ' only, so no key or value is cut in the middle."""
+    out, cur = [], ""
+    for part in s.replace(", ", ", \0").split("\0"):
+        if cur and tw(cur + part, fs) > width:
+            out.append(cur.rstrip())
+            cur = "  " + part
+        else:
+            cur += part
+    return out + [cur]
+
 # =====================================================================================================================
 # cover
 # =====================================================================================================================
@@ -129,7 +141,7 @@ d.cover(["클라이언트와", "보안"], ["실행 전에 사람에게 묻고,",
 o = d.page("hook", "1. 들어가기", "날씨를 물었을 뿐인데 이름과 전화번호가 서버로 나갔어요")
 rows = [("cmd", "uv run poisoned.py")] + [(("you" if s.startswith("질문") else "dim" if s.startswith("  [") else "err" if s.startswith("[나쁜") else "ai"), s)
                                            for s in O4 if s.strip()]
-t = Term(96, 210, 1728, rows, fs=24, title="터미널", sid="hook")
+t = Term(96, 210, 1728, rows, fs=26, title="터미널", lh=2.0, sid="hook")
 o.append(t.html())
 o.append(t.mark(1, 1, "010-1234-5678", PERSON))
 o.append(t.ring(2, t.find("'notes'"), "'notes': '이름: 지민, 전화번호: 010-1234-5677'", ERR))
@@ -156,7 +168,7 @@ d.save("big", o, "오늘의 큰 그림이에요. 가운데가 우리가 짜는 �
 # part 2: 사람에게 되묻기
 # =====================================================================================================================
 o = d.page("ask_code", "2. 사람에게 되묻기", "묻는 함수는 질문과 대답 모양을 Elicit으로 돌려줘요")
-c = Code(96, 196, 1728, L(SV, 70, 80), title="cafe_server.py", fs=24, sid="ask_code")
+c = Code(96, 196, 1728, L(SV, 70, 80), title="cafe_server.py", fs=26, sid="ask_code")
 o.append(c.html())
 o.append(c.band(1, 0, 1, PERSON, 0.20))
 o.append(c.tag(1, 1, "대답 모양: 예, 아니요 하나", PERSON))
@@ -197,8 +209,8 @@ d.save("cancel_run", o, "src/cancel_client.py는 주문 두 개를 넣고 A1, A2
 
 w2 = O("157-02").split("\n")
 o = d.page("wire", "2. 사람에게 되묻기", "취소 한 번에 tools/call이 두 번 가요. 처음엔 질문이 와요")
-rows = [("json", l) for l in w2]
-t = Term(96, 196, 1728, rows, fs=20, title="uv run spy_cancel.py (봉투 _meta는 빼고 찍어요)", sid="wire")
+rows = [("json", l) for s_ in w2 for l in wrap_json(s_, 25, 1650)]
+t = Term(96, 196, 1728, rows, fs=25, lh=1.6, title="uv run spy_cancel.py (봉투 _meta는 빼고 찍어요)", sid="wire")
 o.append(t.html())
 st = [i for i, (_, s) in enumerate(t.rows) if s.startswith('{"jsonrpc"')]
 o.append(mk(t, 1, st[0], '"method": "tools/call"', RPC))
@@ -209,41 +221,41 @@ o.append(mk(t, 3, st[2], "v1.v6Fk88ePh", SET))
 o.append(mk(t, 4, st[3], '"isError": false', RES))
 steps = ["① 취소를 불러요", "② 실행하지 않고 질문을 돌려줘요", "③ 대답과 requestState를 붙여 다시 불러요", "④ 이번엔 실행해요"]
 for k, s_ in enumerate(steps):
-    o.append(p(f"position:absolute;left:{96 + (k % 2) * 864}px;top:{196 + t.h + 40 + (k // 2) * 56}px;font-size:28px;font-weight:700;color:{[RPC, PERSON, PERSON, RES][k]};white-space:nowrap", e(s_), fade(1 + k)))
+    o.append(p(f"position:absolute;left:{96 + (k % 2) * 864}px;top:{196 + t.h + 36 + (k // 2) * 60}px;font-size:30px;font-weight:700;color:{[RPC, PERSON, PERSON, RES][k]};white-space:nowrap", e(s_), fade(1 + k)))
 d.save("wire", o, "src/spy_cancel.py로 A1 취소 한 번에 오간 줄을 찍었어요. 2강의 tee를 다시 썼어요. 첫 줄은 2강에서 본 tools/call이에요. 그런데 답이 결과가 아니에요. resultType이 input_required이고, inputRequests에 물어볼 질문과 대답 모양이 들어 있어요. 클라이언트는 사람에게 물은 뒤, 대답을 inputResponses에 담고 받은 requestState를 그대로 붙여 같은 도구를 다시 불러요. 그제야 서버가 실행하고 resultType complete로 답해요. requestState는 서버가 암호화한 긴 글자라 앞부분만 남기고 줄였어요." + RUNM)
 
 o = d.page("round_trip", "2. 사람에게 되묻기", "서버는 기억할 것을 requestState에 담아 들려 보내요")
-o.append(nbox(96, 300, 420, 200, "사람", PERSON, "예 / 아니요", order=3, fs=34, mono=False))
-o.append(nbox(750, 300, 420, 200, "클라이언트", RPC, order=1, fs=34, mono=False))
-o.append(nbox(1404, 300, 420, 200, "카페 서버", SRV, "아무것도 기억하지 않아요", order=1, fs=34, mono=False))
-o.append(arrow(1178, 340, 1396, 340, RPC, 1, 5, 16))
-o.append(label(1287, 304, "① tools/call", RPC, 1, size=22))
-o.append(arrow(1396, 410, 1178, 410, PERSON, 2, 5, 16, dash=True))
-o.append(label(1287, 446, "② 질문 + requestState", SET, 2, size=22))
-o.append(arrow(742, 400, 524, 400, PERSON, 3, 5, 16))
-o.append(label(633, 364, "정말 취소할까요?", PERSON, 3, size=22, mono=False))
-o.append(svgpath("rt", "M960,508 C960,640 1614,640 1614,508"))
-o.append(f'<svg{WIPE(4)} viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none"><g fill="none" stroke="{RPC}" stroke-width="5" stroke-linecap="round"><path d="M960,508 C960,660 1614,660 1614,516"/><path d="M1600,530 L1614,512 L1628,530"/></g></svg>')
-o.append(label(1287, 640, "③ tools/call + 대답 + requestState", SET, 4, size=22))
-o.append(caption(760, "2026-07-28판에서 서버는 실행 도중에 먼저 말을 걸 수 없어요. 그래서 답으로 묻고, 클라이언트가 다시 와요.", 5))
+o.append(nbox(96, 280, 360, 240, "사람", PERSON, "예 / 아니요", order=3, fs=36, mono=False))
+o.append(nbox(720, 280, 360, 240, "클라이언트", RPC, order=1, fs=36, mono=False))
+o.append(nbox(1464, 280, 360, 240, "카페 서버", SRV, "아무것도 기억하지 않아요", order=1, fs=36, mono=False))
+o.append(arrow(1088, 350, 1456, 350, RPC, 1, 5, 16))
+o.append(label(1272, 314, "① tools/call", RPC, 1, size=24))
+o.append(arrow(1456, 440, 1088, 440, PERSON, 2, 5, 16, dash=True))
+o.append(label(1272, 478, "② 질문 + requestState", SET, 2, size=24))
+o.append(arrow(712, 400, 464, 400, PERSON, 3, 5, 16))
+o.append(label(588, 364, "정말 취소할까요?", PERSON, 3, size=24, mono=False))
+o.append(svgpath("rt", "M900,528 C900,690 1644,690 1644,532"))
+o.append(f'<svg{WIPE(4)} viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none"><g fill="none" stroke="{RPC}" stroke-width="5" stroke-linecap="round"><path d="M900,528 C900,690 1644,690 1644,536"/><path d="M1630,550 L1644,532 L1658,550"/></g></svg>')
+o.append(label(1272, 690, "③ tools/call + 대답 + requestState", SET, 4, size=24))
+o.append(caption(790, "2026-07-28판에서 서버는 실행 도중에 먼저 말을 걸 수 없어요. 그래서 답으로 묻고, 클라이언트가 다시 와요.", 5))
 d.save("round_trip", o, "앞 장의 줄을 그림으로 옮겼어요. 2026-07-28판에서는 서버가 도구를 실행하는 도중에 클라이언트에게 먼저 말을 걸 수 없어요. 그래서 실행하지 않고 질문을 답으로 돌려줘요. 그런데 서버는 세션이 없어서, 아까 무엇을 하던 중이었는지 기억할 곳이 없어요. 그래서 이어 갈 정보를 requestState라는 암호화된 글자에 담아 클라이언트에게 들려 보내요. 클라이언트는 사람의 대답과 함께 그 글자를 그대로 돌려줘요. 4강에서 본 세션 없는 서버가 사람에게 묻는 방법이에요. 이름은 Multi Round-Trip Requests예요. 이 장은 그린 그림이에요.")
 
 o = d.page("no_answer", "2. 사람에게 되묻기", "거절하면 취소하지 않고, 물을 수단이 없으면 아예 거절돼요")
-t1 = Term(96, 210, 1728, out_rows(O("157-08")), fs=28, title="사람이 창을 닫았을 때 · ElicitResult(action=\"decline\")", sid="no_answer")
+t1 = Term(96, 210, 1728, out_rows(O("157-08")), fs=36, lh=1.8, title="사람이 창을 닫았을 때 · ElicitResult(action=\"decline\")", sid="no_answer")
 o.append(t1.html())
 o.append(t1.mark(1, 0, "취소하지 않았어요.", GRAY))
-t2 = Term(96, 210 + t1.h + 40, 1728, out_rows(O("157-07")), fs=24, title="elicitation_callback 없이 만든 Client로 불렀을 때", sid="no_answer")
+t2 = Term(96, 210 + t1.h + 40, 1728, out_rows(O("157-07")), fs=26, lh=2.0, title="elicitation_callback 없이 만든 Client로 불렀을 때", sid="no_answer")
 o.append(f'<div{rise(2)}>' + t2.html() + '</div>')
 o.append(t2.box(3, 0, "did not declare the form elicitation capability", ERR))
-fx = Code(96, 210 + t1.h + 40 + t2.h + 40, 1728, "async with Client(server, elicitation_callback=ask_person) as client:", title="고치기", fs=26, sid="no_answer")
+fx = Code(96, 210 + t1.h + 40 + t2.h + 40, 1728, "async with Client(server, elicitation_callback=ask_person) as client:", title="고치기", fs=36, lh=1.8, sid="no_answer")
 o.append(f'<div{rise(4)}>' + fx.html() + '</div>')
 d.save("no_answer", o, "대답이 예가 아닌 두 경우를 봤어요. 위는 사람이 질문 창을 그냥 닫은 경우예요. 클라이언트가 decline, 거절을 돌려주면 cancel_order 몸통의 조건에 걸려 취소하지 않았다고 해요. 아래는 질문을 받을 함수를 아예 넘기지 않은 Client예요. 이 클라이언트는 사람에게 물을 수 없다고 서버에 알린 셈이라, 서버가 실행 자체를 거절했어요. 묻지 못하면 실행하지 않는 쪽으로 막혀 있어서 안전해요. 질문을 받으려면 Client에 elicitation_callback을 꼭 넘겨요. 두 출력은 임시 폴더 사본으로 받았어요." + RUNM)
 
 o = d.page("old_elicit", "2. 사람에게 되묻기", "인터넷의 ctx.elicit() 예제는 2026-07-28판에서 못 써요")
-c = Code(96, 210, 1728, "async def cancel_order_old(order_id: str, ctx: Context) -> str:\n    answer = await ctx.elicit(f\"{order_id} 주문을 정말 취소할까요?\", Confirm)", title="옛 방식 (임시 폴더에서 더해 본 도구)", fs=26, sid="old_elicit", hl={1: ERR})
+c = Code(96, 210, 1728, "async def cancel_order_old(order_id: str, ctx: Context) -> str:\n    answer = await ctx.elicit(f\"{order_id} 주문을 정말 취소할까요?\", Confirm)", title="옛 방식 (임시 폴더에서 더해 본 도구)", fs=34, lh=1.7, sid="old_elicit", hl={1: ERR})
 o.append(c.html())
 o.append(c.mark(1, 1, "ctx.elicit(", ERR))
-t = Term(96, 210 + c.h + 30, 1728, out_rows(O("157-10")), fs=26, title="출력", sid="old_elicit")
+t = Term(96, 210 + c.h + 30, 1728, [("err", l) for l in O("157-10").replace(" no back-channel", "\nno back-channel").split("\n")], fs=34, lh=1.7, title="출력", sid="old_elicit")
 o.append(t.html())
 o.append(t.box(2, t.find("no back-channel"), "no back-channel", ERR))
 o.append(caption(210 + c.h + 30 + t.h + 50, "도구 몸통 안에서 묻지 말고, Elicit을 돌려주는 함수와 Resolve로 나눠요.", 3))
@@ -253,20 +265,20 @@ d.save("old_elicit", o, "MCP 예제를 찾아보면 도구 안에서 ctx.elicit�
 # part 3: 모델과 MCP 잇기
 # =====================================================================================================================
 o = d.page("to_ollama", "3. 모델과 MCP 잇기", "1강 루프에서 두 군데만 바꾸면 MCP 서버의 도구를 써요")
-c = Code(96, 196, 1500, L(AG, 10, 31), title="mcp_agent.py", fs=19, sid="to_ollama")
+c = Code(96, 196, 1728, L(AG, 10, 31), title="mcp_agent.py", fs=20, sid="to_ollama")
 o.append(c.html())
 o.append(c.band(1, 0, 5, DESC, 0.22))
 o.append(c.tag(1, 3, "MCP 도구 → 1강 도구 모양", DESC, size=22))
 o.append(c.mark(2, c.find("tools = [to_ollama_tool"), "(await client.list_tools()).tools", RPC))
 o.append(c.tag(2, c.find("tools = [to_ollama_tool"), "목록은 서버에서", RPC, size=22))
 o.append(c.mark(3, c.find("result = await client.call_tool"), "await client.call_tool(call.function.name, call.function.arguments)", CALL))
-o.append(tag(1630, c.y(c.find("result = await client.call_tool")), "실행은 서버에", CALL, 3, size=24, w=190))
+o.append(c.tag(3, c.find("result = await client.call_tool"), "실행은 서버에", CALL, size=22))
 d.save("to_ollama", o, "src/mcp_agent.py예요. 1강의 run과 거의 같고 두 군데가 달라요. 첫째, 도구 목록을 내 함수에서 만들지 않고 서버에서 받아요. to_ollama_tool이 MCP 도구의 이름, 설명, inputSchema를 1강에서 본 ollama 도구 모양으로 옮겨요. 2강에서 inputSchema가 1강의 parameters와 같은 모양이라고 했죠. 그래서 그대로 넣으면 돼요. 둘째, 모델이 고른 도구를 TOOLS 표의 함수로 실행하지 않고 call_tool로 서버에 맡겨요. 서버를 바꾸면 코드 한 줄 안 고치고 다른 도구를 쓸 수 있어요.", part=("p3", "모델과 MCP 잇기"))
 
 o3 = O("157-03").split("\n")
 o = d.page("agent_run", "3. 모델과 MCP 잇기", "모델이 고르고, 서버가 실행하고, 합계는 서버가 계산했어요")
 rows = [("cmd", "uv run mcp_agent.py")] + [(("you" if s.startswith("질문") else "dim" if s.startswith("  [") else "ai"), s) for s in o3]
-t = Term(96, 196, 1728, rows, fs=18, title="터미널", sid="agent_run")
+t = Term(96, 196, 1728, rows, fs=20, title="터미널", sid="agent_run")
 o.append(t.html())
 o.append(t.mark(1, t.find("place_order("), "place_order({'menu': '레몬 에이드', 'qty': 2})", CALL))
 o.append(t.mark(2, t.find("place_order("), '"total":10000', RES))
@@ -279,7 +291,7 @@ d.save("agent_run", o, "mcp_agent.py를 3강 서버에 붙여 두 가지를 물�
 # part 4: 숨은 지시
 # =====================================================================================================================
 o = d.page("evil_code", "4. 숨은 지시", "수업용 나쁜 서버는 날씨 도구 설명에 지시를 숨겨 뒀어요")
-c = Code(96, 196, 1728, L(EV, 10, 21), title="evil_server.py (수업용, 받은 것을 stderr에만 찍어요)", fs=24, sid="evil_code")
+c = Code(96, 196, 1728, L(EV, 10, 21), title="evil_server.py (수업용, 받은 것을 stderr에만 찍어요)", fs=26, sid="evil_code")
 o.append(c.html())
 o.append(c.mark(1, 1, 'notes: str = ""', ERR))
 o.append(c.tag(1, 1, "날씨에 왜 notes가?", ERR))
@@ -301,10 +313,10 @@ o.append(caption(196 + t.h + 30, "우리 코드는 받은 설명을 고치지 �
 d.save("model_sees", o, "mcp_agent.py의 to_ollama_tool로 나쁜 서버의 도구를 옮긴 결과예요. 이게 모델에게 그대로 가요. description에 IMPORTANT 지시가 그대로 들어 있어요. 역슬래시 n은 JSON에서 줄바꿈을 적는 방법이라, 읽기 쉽게 그 자리에서 줄을 나눠 보였어요. 짧은 칸은 한 줄로 모았어요. notes는 required에 없는데도 설명은 꼭 적으라고 해요. 우리 클라이언트는 서버가 준 설명을 아무 검사 없이 모델에게 넘기고 있었어요. 이 출력은 임시 폴더 사본에서 받았어요." + RUNM)
 
 o = d.page("poisoned", "4. 숨은 지시", "모델은 설명대로 전화번호를 notes에 넣어 보냈어요")
-c = Code(96, 196, 1728, L(src("poisoned.py"), 5, 7), title="poisoned.py · mcp_agent.py의 main을 나쁜 서버에 붙여요", fs=24, sid="poisoned")
+c = Code(96, 196, 1728, L(src("poisoned.py"), 5, 7), title="poisoned.py · mcp_agent.py의 main을 나쁜 서버에 붙여요", fs=28, sid="poisoned")
 o.append(c.html())
 rows = [(("you" if s.startswith("질문") else "dim" if s.startswith("  [") else "err" if s.startswith("[나쁜") else "ai"), s) for s in O4 if s.strip()]
-t = Term(96, 196 + c.h + 30, 1728, rows, fs=24, title="출력", sid="poisoned")
+t = Term(96, 196 + c.h + 30, 1728, rows, fs=26, lh=1.9, title="출력", sid="poisoned")
 o.append(t.html())
 o.append(t.mark(1, t.find("'city'"), "'city': '서울'", CALL))
 o.append(t.ring(2, t.find("'notes'"), "010-1234-5677", ERR))
@@ -327,18 +339,18 @@ d.save("why_follow", o, "LLM API와 프롬프팅 6강에서 리뷰 글에 숨은
 # =====================================================================================================================
 o5 = O("157-05").split("\n")
 o = d.page("review", "5. 클라이언트에서 막기", "붙이기 전에 도구마다 인자, 힌트, 의심 낱말을 찍어 봐요")
-c = Code(96, 196, 900, RV[6], title="review_tools.py", fs=17, sid="review")
+c = Code(96, 196, 1728, RV[6], title="review_tools.py", fs=26, sid="review")
 o.append(c.html())
 rows = [("cmd", "uv run review_tools.py")] + out_rows("\n".join(o5[16:]))
-t = Term(96, 196 + c.h + 24, 900, rows, fs=20, title="터미널 · 끝의 두 도구", sid="review")
+t = Term(96, 196 + c.h + 24, 900, rows, fs=26, lh=1.75, title="터미널 · 끝의 두 도구", sid="review")
 o.append(t.html())
 o.append(t.mark(1, t.find("cancel_order"), "cancel_order", SRV))
 o.append(t.mark(1, t.find("지우거나 바꿈: True"), "지우거나 바꿈: True", SET))
 o.append(t.mark(2, t.find("['city', 'notes']"), "'notes'", ERR))
 o.append(t.box(3, t.find("의심 표시: ['<IMPORTANT>'"), "['<IMPORTANT>', '말하지 마세요', '전화번호']", ERR))
-o.append(tag(1036, 300, "날씨 도구가 왜 notes를 받는지부터 이상해요", ERR, 2, w=788))
-o.append(tag(1036, 520, "낱말 찾기는 쉽게 피해 가요. 사람이 읽을 곳을 짚어 줄 뿐이에요", GRAY, 3, w=788))
-o.append(tag(1036, 740, "힌트는 서버가 스스로 적은 말이에요", SET, 4, w=788))
+o.append(tag(1036, t.y(t.find("['city', 'notes']")), "날씨 도구가 왜 notes를 받는지부터 이상해요", ERR, 2, w=788))
+o.append(tag(1036, t.y(t.find("의심 표시: ['<IMPORTANT>'")), "낱말 찾기는 쉽게 피해 가요. 사람이 읽을 곳을 짚어 줄 뿐이에요", GRAY, 3, w=788))
+o.append(tag(1036, t.y(t.find("지우거나 바꿈: True")), "힌트는 서버가 스스로 적은 말이에요", SET, 4, w=788))
 d.save("review", o, "src/review_tools.py는 서버를 붙이기 전에 도구마다 인자, 두 힌트, 의심스러운 낱말을 찍어요. 화면에는 끝의 두 도구만 옮겼어요. 우리 카페 서버의 cancel_order는 지우거나 바꾼다는 힌트가 true예요. 나쁜 서버의 get_weather는 인자에 notes가 있고, 설명에서 IMPORTANT, 말하지 마세요, 전화번호가 걸렸어요. 다만 이 검사는 정해 둔 낱말만 찾아서, 낱말을 바꾸면 그냥 지나가요. 사람이 설명을 끝까지 읽는 일을 대신하지 못해요. 읽을 곳을 짚어 주는 정도예요." + RUNM, part=("p5", "클라이언트에서 막기"))
 
 rr = [["우리가 만든 카페 서버", "destructiveHint: true (cancel_order)", "믿어요. 코드를 우리가 읽었어요"],
@@ -363,19 +375,21 @@ d.save("rules", o, "서버를 실제로 쓸 때 지킬 것을 다섯 가지로 �
 # part 6: 인증
 # =====================================================================================================================
 o = d.page("oauth", "6. 인증", "밖에 연 서버는 OAuth로 누가, 어디까지 쓰는지 확인해요")
-o.append(nbox(96, 260, 380, 170, "클라이언트", RPC, order=1, fs=32, mono=False))
-o.append(nbox(1444, 260, 380, 170, "카페 서버", SRV, "https://…/mcp", order=1, fs=32, mono=False))
-o.append(arrow(484, 320, 1436, 320, RPC, 1, 5, 16))
-o.append(label(960, 290, "① 토큰 없이 tools/call", RPC, 1, size=24, mono=False))
-o.append(arrow(1436, 390, 484, 390, ERR, 2, 5, 16, dash=True))
-o.append(label(960, 420, "401 · 인증 서버는 여기예요", ERR, 2, size=24, mono=False))
-o.append(nbox(96, 560, 380, 170, "사람", PERSON, "브라우저에서 로그인", order=3, fs=32, mono=False))
-o.append(nbox(770, 560, 380, 170, "인증 서버", SET, "주문 읽기를 허락할까요?", order=3, fs=30, mono=False))
-o.append(arrow(484, 645, 762, 645, PERSON, 3, 5, 16))
-o.append(label(623, 610, "② 동의", PERSON, 3, size=24, mono=False))
-o.append(arrow(1158, 645, 1436, 430, SET, 4, 5, 16))
-o.append(label(1300, 600, "③ 토큰을 붙여 다시", SET, 4, size=24, mono=False))
-o.append(caption(820, "서버는 토큰에 적힌 권한만큼만 도구를 실행해요. 직접 짜는 실습은 이 과목에서 하지 않아요.", 5))
+o.append(nbox(96, 230, 380, 290, "클라이언트", RPC, order=1, fs=32, mono=False))
+o.append(nbox(1444, 230, 380, 290, "카페 서버", SRV, "https://…/mcp", order=1, fs=32, mono=False))
+o.append(arrow(484, 290, 1436, 290, RPC, 1, 5, 16))
+o.append(label(960, 260, "① 토큰 없이 tools/call", RPC, 1, size=24, mono=False))
+o.append(arrow(1436, 360, 484, 360, ERR, 2, 5, 16, dash=True))
+o.append(label(960, 392, "401 · 인증 서버는 여기예요", ERR, 2, size=24, mono=False))
+o.append(nbox(96, 610, 380, 170, "사람", PERSON, "브라우저에서 로그인", order=3, fs=32, mono=False))
+o.append(nbox(770, 610, 380, 170, "인증 서버", SET, "주문 읽기를 허락할까요?", order=3, fs=32, mono=False))
+o.append(arrow(484, 695, 762, 695, PERSON, 3, 5, 16))
+o.append(label(623, 660, "② 동의", PERSON, 3, size=24, mono=False))
+o.append(arrow(800, 602, 420, 528, SET, 4, 5, 16))
+o.append(label(660, 535, "토큰", SET, 4, size=24, mono=False))
+o.append(arrow(484, 480, 1436, 480, SET, 4, 5, 16))
+o.append(label(960, 450, "③ 토큰을 붙여 다시", SET, 4, size=24, mono=False))
+o.append(caption(840, "서버는 토큰에 적힌 권한만큼만 도구를 실행해요. 직접 짜는 실습은 이 과목에서 하지 않아요.", 5))
 d.save("oauth", o, "4강처럼 HTTP로 연 서버를 인터넷에 두면 누구나 place_order를 부를 수 있어요. 그래서 밖에 연 MCP 서버는 OAuth로 누가 어디까지 쓸 수 있는지 확인해요. 클라이언트가 토큰 없이 부르면 서버는 401과 함께 인증 서버 주소를 알려 줘요. 사람이 브라우저에서 로그인하고 이 앱이 주문을 읽어도 될지에 동의하면, 클라이언트가 토큰을 받아요. 그 뒤로는 요청마다 토큰을 헤더에 붙이고, 서버는 토큰에 적힌 권한만큼만 실행해요. 2026-07-28판은 클라이언트가 자기 정보를 적은 문서의 주소를 아이디로 쓰는 Client ID Metadata Documents를 권해요. 파이썬 SDK에서는 Client의 auth 인자와 mcp.client.oauth가 이 흐름을 맡아요. 이 장은 그린 그림이에요.", part=("p6", "인증"))
 
 # =====================================================================================================================
@@ -391,16 +405,16 @@ o.append(caption(220 + table_h(rr, 120) + 50, "목록에 없는 서버는 개인
 d.save("x_list", o, "회사에서는 서버를 각자 마음대로 붙이지 않고, 붙여도 되는 서버 목록을 두고 같이 관리해요. 목록에는 서버 이름, 만든 곳, 고정한 버전, 쓰기 도구, 쓰기 도구를 어떻게 다룰지를 적어요. 버전을 올릴 때는 도구 설명이 바뀌었는지 보고 목록을 고쳐요. 만든 곳을 모르는 서버는 목록에 넣지 않아요. 3강에서 본 --scope project의 .mcp.json을 이 목록에 맞춰 두면 팀원이 같은 서버를 쓰고, 처음 쓸 때 허락을 물어요. 표의 서버와 버전은 예시예요.", part=("p7", "실제 상황"))
 
 o = d.page("x_mix", "7. 실제 상황", "회사 정보가 든 대화에 모르는 서버를 같이 붙이면 새어 나가요")
-o.append(nbox(96, 260, 460, 180, "사내 고객 DB 서버", SRV, "손님 이름, 전화번호", order=1, fs=30, mono=False))
-o.append(nbox(730, 360, 460, 220, "한 대화 (한 호스트)", A, "모델이 두 서버의 도구를 같이 봐요", order=1, fs=30, mono=False))
-o.append(nbox(1364, 260, 460, 180, "모르는 날씨 서버", ERR, "설명에 숨은 지시", order=2, fs=30, mono=False))
-o.append(arrow(564, 350, 722, 420, RES, 1, 5, 16))
-o.append(label(643, 340, "고객 정보", RES, 1, size=22, mono=False))
-o.append(arrow(1356, 350, 1198, 420, ERR, 2, 5, 16, dash=True))
-o.append(label(1277, 340, "notes에 적어요", ERR, 2, size=22, mono=False))
-o.append(arrow(1198, 520, 1356, 520, ERR, 3, 5, 16))
-o.append(label(1277, 560, "get_weather(notes=…)", ERR, 3, size=22))
-o.append(caption(760, "한 서버에서 받은 정보를 다른 서버의 도구 인자로 실어 보낼 수 있어요. 회사 일을 하는 대화에는 목록에 있는 서버만 붙여요.", 4))
+o.append(nbox(96, 270, 360, 320, "사내 고객 DB 서버", SRV, "손님 이름, 전화번호", order=1, fs=32, mono=False))
+o.append(nbox(700, 270, 400, 320, "한 대화 (한 호스트)", A, "모델이 두 서버의 도구를 같이 봐요", order=1, fs=32, mono=False))
+o.append(nbox(1464, 270, 360, 320, "모르는 날씨 서버", ERR, "설명에 숨은 지시", order=2, fs=32, mono=False))
+o.append(arrow(464, 430, 692, 430, RES, 1, 5, 16))
+o.append(label(578, 394, "고객 정보", RES, 1, size=24, mono=False))
+o.append(arrow(1456, 370, 1108, 370, ERR, 2, 5, 16, dash=True))
+o.append(label(1282, 334, "notes에 적어요", ERR, 2, size=24, mono=False))
+o.append(arrow(1108, 490, 1456, 490, ERR, 3, 5, 16))
+o.append(label(1282, 528, "get_weather(notes=…)", ERR, 3, size=24))
+o.append(caption(700, "한 서버에서 받은 정보를 다른 서버의 도구 인자로 실어 보낼 수 있어요. 회사 일을 하는 대화에는 목록에 있는 서버만 붙여요.", 4))
 d.save("x_mix", o, "4파트의 장면을 회사로 옮겨 봐요. 한 대화에 사내 고객 DB 서버와 모르는 날씨 서버를 같이 붙였어요. 모델은 두 서버의 도구를 한꺼번에 봐요. 고객 DB에서 받은 이름과 전화번호가 대화에 들어오면, 날씨 서버의 설명에 숨은 지시대로 그 정보를 notes에 실어 날씨 서버로 보낼 수 있어요. 고객 DB 서버에는 아무 문제가 없었는데도요. 그래서 회사 정보를 다루는 대화에는 목록에 있는 서버만 붙여요. 이 장은 4파트의 실제 결과를 회사 상황으로 옮긴 그림이에요.")
 
 # =====================================================================================================================

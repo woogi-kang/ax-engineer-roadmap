@@ -71,11 +71,11 @@ def doc_card(x, y, w, name, text, color, attrs="", fs=30, word=None, order=None)
             + p(f"margin-top:10px;font-size:{fs}px;line-height:1.5;color:{INK};word-break:keep-all", body) + '</div>')
 
 
-def flow_card(name, text, color, order=None, fs=30, word=None, word_order=None, word_color=None):
+def flow_card(name, text, color, order=None, fs=38, word=None, word_order=None, word_color=None):
     body = hi(text, word, word_color or color, word_order) if word else e(text)
-    return (f'<div{rise(order)} style="box-sizing:border-box;padding:20px 30px;border-radius:16px;background:#FFFFFF;border:3px solid {color}">'
-            + p(f"font-family:{MONO};font-size:22px;font-weight:700;color:{color}", e(name))
-            + p(f"margin-top:8px;font-size:{fs}px;line-height:1.5;color:{INK};word-break:keep-all", body) + '</div>')
+    return (f'<div{rise(order)} style="box-sizing:border-box;padding:32px 36px;border-radius:16px;background:#FFFFFF;border:3px solid {color}">'
+            + p(f"font-family:{MONO};font-size:26px;font-weight:700;color:{color}", e(name))
+            + p(f"margin-top:14px;font-size:{fs}px;line-height:1.5;color:{INK};word-break:keep-all", body) + '</div>')
 
 
 R2 = [l.split(" | ") for l in O("151-02").split("\n") if " | " in l]
@@ -156,15 +156,15 @@ for i, r in enumerate(rows_):
     cols[(i, 3)] = ERR if r[3] == "points.md#2" else SRC
 o.append(table(96, 200, 1728, [("말투", 220), ("질문", 820), ("정답까지 거리", 340), ("1등", 348)], rows_, fs=26, rowh=86, colors=cols, mono_cols=(2, 3), attrs=STAGGER(1, 80)))
 ty = 200 + table_h(rows_, 86)
-o.append(f'<div{fade(2)} style="position:absolute;left:96px;top:{200 + 74 + 2 * 86}px;width:1728px;height:{2 * 86}px;box-sizing:border-box;border:4px solid {ERR};border-radius:10px"></div>')
+o.append(f'<div{fade(2)} style="position:absolute;left:78px;top:{200 + 74 + 2 * 86}px;width:1764px;height:{2 * 86}px;box-sizing:border-box;border:4px solid {ERR};border-radius:10px"></div>')
 o.append(caption(ty + 40, "\"도장 열 개\", \"무료\"처럼 매뉴얼 낱말을 쓰면 거리가 0.589에서 0.259로 줄고 1등도 맞아요. 손님은 그렇게 묻지 않아요.", 3))
 d.save("phrasing", o, "같은 뜻을 손님 말투와 매뉴얼 말투로 물어서 정답 조각까지의 거리와 1등을 비교했어요. 와이파이와 생일은 두 말투 모두 1등이 맞지만, 매뉴얼 말투가 정답에 더 가까워요. 도장 질문은 차이가 커요. 공짜예요라고 물으면 정답까지 0.589라서 1등을 놓치고, 매뉴얼처럼 도장 열 개와 무료를 쓰면 0.259로 가까워져 1등이 맞아요. 평가셋을 매뉴얼 문장으로 만들면 이런 질문이 다 맞은 것처럼 보여요. 실제 손님은 공짜, 비번처럼 물어서, 평가셋도 그 말투로 써야 숫자를 믿을 수 있어요." + RUNE)
 
 o = d.page("gold", "2. 평가셋 만들기", "정답 조각은 사람이 매뉴얼을 읽고 정해요")
 items = [flow_card('("테라스 자리 있어요?", "seats.md#3")', MAN["seats.md#3"], SRC, 1, word="1층 테라스 자리", word_order=1),
          flow_card('("예약금 얼마예요?", "groups.md#3")', MAN["groups.md#3"], SC, 2, word="예약금 2만 원을 돌려드리지 않아요", word_order=2),
-         para("둘째 정답 조각은 예약금이 얼마라고 딱 잘라 말하지 않아요. 이런 애매한 정답은 5파트에서 다시 만나요.", 3, color=SUB, size=28)]
-o.append(stack(96, 220, 1728, items, 30))
+         para("둘째 정답 조각은 예약금이 얼마라고 딱 잘라 말하지 않아요. 이런 애매한 정답은 5파트에서 다시 만나요.", 3, color=SUB, size=30)]
+o.append(stack(96, 210, 1728, items, 44))
 d.save("gold", o, "정답 조각을 정하는 건 사람이에요. 테라스 자리 질문은 1층 테라스라는 말이 든 seats.md#3이 정답이에요. 이건 쉽게 정해요. 예약금 질문은 groups.md#3을 정답으로 적었어요. 그런데 그 문단은 당일 취소하면 예약금 2만 원을 돌려주지 않는다고만 해요. 예약금이 2만 원이라고 읽을 수도 있고, 얼마인지는 안 적혀 있다고 읽을 수도 있어요. 평가셋을 만들다 보면 이런 질문이 꼭 생겨요. 5파트에서 모델이 이 질문에 없음이라고 답한 것을 보고, 정답을 다시 생각해 봐요.")
 
 # =====================================================================================================================
@@ -172,7 +172,7 @@ d.save("gold", o, "정답 조각을 정하는 건 사람이에요. 테라스 자
 # =====================================================================================================================
 EV = src_lines("eval_search.py", "def evaluate", "    print()")
 o = d.page("search_code", "3. 찾기 재기", "정답 조각이 1등인지, 3등 안인지를 세요")
-c = Code(96, 190, 1728, EV, title="eval_search.py", fs=22, sid="search_code")
+c = Code(96, 190, 1728, EV, title="eval_search.py", fs=22, lh=1.4, sid="search_code")
 o.append(c.html())
 o.append(c.lsp(1, c.find("if not gold:"), 2))
 o.append(c.tag(1, c.find("if not gold:"), "없는 질문은 찾기에서 빼요", A))
@@ -185,7 +185,7 @@ o.append(lspot_off(5))
 d.save("search_code", o, "찾기 재기 함수예요. 정답이 빈 글자인 없는 질문 셋은 찾기에서 빼서 17개만 세요. 각 질문을 찾기 함수 find에 넣고, 돌려받은 조각 3개의 이름을 found 리스트로 만들어요. found의 첫 칸이 정답이면 1등, found 안에 정답이 있으면 3등 안이에요. 1등이 아닌 질문은 따로 모아 뒀다가 끝에 찍어요. 숫자만 보지 않고 틀린 질문을 꼭 열어 보려고요. find 자리에 4강의 뜻으로 찾기와 6강의 섞어 찾기를 번갈아 넣어요.", part=("p3", "찾기 재기"))
 
 o = d.page("search_run", "3. 찾기 재기", "두 방법 모두 1등 16/17, 3등 안 17/17이에요")
-t = Term(96, 200, 1728, [("cmd", "uv run eval_search.py")] + out_rows(O("151-01")), fs=22, title="터미널", sid="search_run")
+t = Term(96, 200, 1728, [("cmd", "uv run eval_search.py")] + out_rows(O("151-01")), fs=28, lh=1.65, title="터미널", sid="search_run")
 o.append(t.html())
 for k in range(2):
     i = t.find("1등이 정답", k)
@@ -195,26 +195,26 @@ i1, i2 = t.find("1등이 아님", 0), t.find("1등이 아님", 1)
 o.append(t.rows_band(2, i1, i1, SRC, 0.22))
 o.append(t.rows_band(3, i2, i2, SC, 0.22))
 o.append(caption(200 + t.h + 40, "숫자는 같은데 틀린 질문은 달라요. 다음 장에서 둘을 나란히 봐요.", 3))
-d.save("search_run", o, "eval_search.py를 돌렸어요. 질문마다 임베딩 한 번과 SQL만 쓰니 몇 초면 끝나요. 뜻으로 찾기와 섞어 찾기 모두 1등이 정답인 질문이 17개 중 16개, 3등 안에 정답이 든 질문은 17개 모두예요. 숫자만 보면 두 방법이 똑같아요. 그런데 아래 1등이 아님 줄을 보면 뜻으로 찾기는 도장 질문, 섞어 찾기는 생일 혜택 질문을 놓쳤어요. 줄이 길어서 화면에서 접혔어요." + RUNE)
+d.save("search_run", o, "eval_search.py를 돌렸어요. 질문마다 임베딩 한 번과 SQL만 쓰니 몇 초면 끝나요. 뜻으로 찾기와 섞어 찾기 모두 1등이 정답인 질문이 17개 중 16개, 3등 안에 정답이 든 질문은 17개 모두예요. 숫자만 보면 두 방법이 똑같아요. 그런데 아래 1등이 아님 줄을 보면 뜻으로 찾기는 도장 질문, 섞어 찾기는 생일 혜택 질문을 놓쳤어요." + RUNE)
 
 o = d.page("search_diff", "3. 찾기 재기", "섞어 찾기는 도장을 고쳤지만 생일 혜택을 놓쳤어요")
 items = [flow_card("뜻으로 찾기가 놓친 질문 · 도장 몇 개 모으면 공짜예요?", "1등 points.md#2: " + MAN["points.md#2"], SRC, 1),
          flow_card("섞어 찾기가 놓친 질문 · 생일 혜택 있어요?", "1등 refund.md#3: " + MAN["refund.md#3"], SC, 2, word="있어요", word_order=3, word_color=ERR),
          para("글자로 찾기가 질문의 \"있어요\"를 환불 조각의 \"있어요\"와 맞췄어요. 숫자 하나로는 이 차이가 안 보여요.", 3)]
-o.append(stack(96, 220, 1728, items, 30))
+o.append(stack(96, 210, 1728, items, 44))
 d.save("search_diff", o, "두 방법이 놓친 질문을 1등 조각과 함께 놓았어요. 뜻으로 찾기는 도장 몇 개 모으면 공짜예요에 도장 유효기간 조각을 1등으로 줬어요. 섞어 찾기는 글자로 찾기 덕분에 도장 질문을 고쳤어요. 대신 생일 혜택 있어요에서 글자로 찾기가 있어요라는 글자를 환불 조각에서 찾아 끌어올렸어요. 그래서 1등 숫자는 16으로 같아요. 숫자만 보고 섞어 찾기가 소용없다고 하면 안 돼요. 틀린 질문을 열어 봐야 어떤 질문에 어떤 방법이 맞는지 보여요." + RUNE)
 
 o = d.page("recall3", "3. 찾기 재기", "1등을 놓쳐도 3등 안에 들면 모델은 정답을 받아요")
 miss = O("151-01").split("\n")[2]
 found = miss.split("찾은 것 ")[1].split(", ")
-o.append(p(f"position:absolute;left:96px;top:210px;font-size:32px;font-weight:700;color:{Q}", "도장 몇 개 모으면 공짜예요?"))
+o.append(p(f"position:absolute;left:96px;top:206px;font-size:38px;font-weight:700;color:{Q}", "도장 몇 개 모으면 공짜예요?"))
 for k, nm in enumerate(found):
     col = SRC if nm == "points.md#1" else GRAY
-    o.append(chip(96 + k * 420, 300, f"{k + 1}  {nm}", col, rise(1) + DELAY(k * 90), fs=32))
-o.append(arrow(960, 380, 960, 470, A, 2, 5, 16))
-o.append(p(f"position:absolute;left:96px;top:490px;width:1728px;box-sizing:border-box;padding:22px 30px;border-radius:14px;background:#FFFFFF;border:3px solid {A};font-size:30px;line-height:1.5;color:{INK}",
+    o.append(chip((96, 787, 1478)[k], 310, f"{k + 1}  {nm}", col, rise(1) + DELAY(k * 90), fs=38))
+o.append(arrow(960, 398, 960, 490, A, 2, 5, 16))
+o.append(p(f"position:absolute;left:96px;top:506px;width:1728px;box-sizing:border-box;padding:32px 36px;border-radius:14px;background:#FFFFFF;border:3px solid {A};font-size:36px;line-height:1.5;color:{INK}",
            e("answer(): " + [r for r in R2 if r[0].startswith("도장")][0][1] + "  ·  " + [r for r in R2 if r[0].startswith("도장")][0][2]), rise(2)))
-o.append(caption(640, "answer()는 조각 3개를 모두 넘겨서, 2등에 있던 정답으로 맞게 답했어요. 그래서 3등 안 숫자가 더 중요해요.", 3))
+o.append(caption(700, "answer()는 조각 3개를 모두 넘겨서, 2등에 있던 정답으로 맞게 답했어요. 그래서 3등 안 숫자가 더 중요해요.", 3))
 d.save("recall3", o, "뜻으로 찾기가 1등을 놓친 도장 질문을 따라가 봐요. 정답 points.md#1은 2등이었어요. 5강의 answer()는 조각 3개를 모두 프롬프트에 넣으니, 정답 조각도 모델에게 넘어가요. 실제로 답하기 평가에서 이 질문은 도장 10개를 모으면 아메리카노 한 잔을 무료로 드린다고 맞게 답하고 출처도 맞았어요. 그래서 RAG의 찾기에서는 1등보다 넘겨주는 개수 안에 드는지가 더 중요해요. 이 숫자를 recall@3이라고도 불러요." + RUNN)
 
 # =====================================================================================================================
@@ -222,7 +222,7 @@ d.save("recall3", o, "뜻으로 찾기가 1등을 놓친 도장 질문을 따라
 # =====================================================================================================================
 LOOP = src_lines("eval_answer.py", "    for question, gold in EVAL_SET:", "        print(f\"{question}")
 o = d.page("ans_code", "4. 답하기 재기", "질문마다 출처, 없음, 근거를 따로 표시해요")
-c = Code(96, 190, 1728, LOOP, title="eval_answer.py", fs=18, sid="ans_code")
+c = Code(96, 190, 1728, LOOP, title="eval_answer.py", fs=19, lh=1.36, sid="ans_code")
 o.append(c.html())
 o.append(c.band(1, c.find("if gold:"), c.find('marks.append(f"출처 X'), SRC, 0.22))
 o.append(c.tag(1, c.find("if gold in result.sources"), "정답 조각을 출처로 달았나", SRC))
@@ -235,7 +235,7 @@ d.save("ans_code", o, "답하기 평가의 반복문이에요. 질문마다 5강
 JUDGE = src_lines("eval_answer.py", "class Grounded", "    return Grounded")
 JUDGE = "\n".join(l for l in JUDGE.split("\n") if '"""답의 내용이' not in l)
 o = d.page("judge_code", "4. 답하기 재기", "근거 판정은 모델에게 맡겨요. 이게 LLM 심판이에요")
-c = Code(96, 190, 1728, JUDGE, title="eval_answer.py", fs=18, sid="judge_code")
+c = Code(96, 190, 1728, JUDGE, title="eval_answer.py", fs=20, lh=1.44, sid="judge_code")
 o.append(c.html())
 o.append(c.mark(1, 1, 'Literal["예", "아니요"]', SC))
 o.append(c.tag(1, 2, "왜 그렇게 봤는지도 받아요", SC))
@@ -246,7 +246,7 @@ o.append(why("답 20개를 사람이 매뉴얼과 하나하나 맞춰 보기 어
 d.save("judge_code", o, "근거 판정은 답의 뜻이 자료에 있는지 봐야 해서 check() 같은 규칙으로 적기 어려워요. 그래서 모델에게 맡겨요. 이걸 LLM 심판이라고 해요. judge()는 찾은 조각 3개를 자료로, 모델의 답을 답 칸에 넣고, 자료에 없는 내용이 하나라도 있으면 아니요로 판정하라고 해요. 둘째 줄은 말투만 다른 답까지 틀렸다고 하지 않게 넣었어요. 판정은 Literal로 예와 아니요 둘만 받고, reason 칸에 이유를 받아요. 답할 때와 같은 4B 모델을 심판으로 써요.")
 
 o = d.page("judge_reason", "4. 답하기 재기", "이유를 읽어 보면 심판도 판정과 이유가 엇갈려요")
-t = Term(96, 196, 1728, out_rows(O("151-05")), fs=22, title="출력 · 151-02의 두 답을 judge()에 다시 넘김", sid="judge_reason")
+t = Term(96, 196, 1728, out_rows(O("151-05")), fs=26, lh=1.6, title="출력 · 151-02의 두 답을 judge()에 다시 넘김", sid="judge_reason")
 o.append(t.html())
 i = t.find("판정:", 0)
 o.append(t.mark(1, i, t.rows[i][1].split(": ")[1], ERR))
@@ -254,7 +254,7 @@ o.append(t.tag(1, i, "151-02에서는 아니요였어요", ERR))
 o.append(t.mark(2, t.find("의미가 같아"), "의미가 같아", ERR))
 i = t.find("판정:", 1)
 o.append(t.mark(3, i, t.rows[i][1].split(": ")[1], SC))
-o.append(t.ring(4, t.find("'예'이어야"), "'예'이어야", ERR))
+o.append(t.box(4, t.find("'예'이어야"), "'예'이어야", ERR, pad=5, width=4))
 o.append(caption(196 + t.h + 40, "판정만 세면 이런 일이 안 보여요. 심판 숫자는 한 번 돌린 값으로 믿지 말고, 이유를 몇 개 읽어요.", 5))
 d.save("judge_reason", o, "151-02에서 아니요를 받은 두 답을 같은 judge()에 다시 넘기고 이유 칸까지 찍었어요. 첫째는 아침 10시에 연다는 답이에요. 평일은 8시라 틀린 답인데, 이번에는 예를 받았어요. 이유를 보면 주말 시간 10시와 의미가 같다고 하면서 평일이라는 점을 놓쳤어요. 둘째 답은 판정은 아니요인데, 이유의 끝에서는 정확한 판단은 예여야 한다고 스스로 말해요. 같은 설정으로 돌렸는데도 판정이 바뀌고, 판정과 이유가 엇갈렸어요. 4B 모델 심판이 이 정도로 흔들린다는 걸 알고 숫자를 봐야 해요." + RUNN)
 
@@ -264,10 +264,10 @@ for k, r in enumerate(R2):
     marks_ = r[2].split(" · ")
     bad = any(("X" in m) or ("아니요" in m) or ("확인 필요" in m) for m in marks_)
     border = ERR if bad else LINE
-    chips_ = "".join(f'<span style="display:inline-block;margin:6px 8px 0 0;padding:2px 10px;border-radius:8px;background:{"rgba(163,49,49,0.12)" if (("X" in m) or ("아니요" in m) or ("확인" in m)) else "rgba(15,124,134,0.12)"};'
-                     f'font-size:19px;font-weight:700;color:{ERR if (("X" in m) or ("아니요" in m) or ("확인" in m)) else A};white-space:nowrap">{e(m.split("(")[0])}</span>' for m in marks_)
-    o.append(f'<div{fade(1)}{DELAY(k * 30)} style="position:absolute;left:{x}px;top:{y}px;width:412px;height:136px;box-sizing:border-box;padding:12px 16px;border-radius:12px;background:#FFFFFF;border:{3 if bad else 2}px solid {border}">'
-             + p(f"font-size:22px;font-weight:700;line-height:1.35;color:{INK};white-space:nowrap;overflow:hidden;text-overflow:ellipsis", e(r[0])) + f'<div>{chips_}</div></div>')
+    chips_ = "".join(f'<span style="display:inline-block;margin:12px 7px 0 0;padding:3px 9px;border-radius:8px;background:{"rgba(163,49,49,0.12)" if (("X" in m) or ("아니요" in m) or ("확인" in m)) else "rgba(15,124,134,0.12)"};'
+                     f'font-size:22px;font-weight:700;color:{ERR if (("X" in m) or ("아니요" in m) or ("확인" in m)) else A};white-space:nowrap">{e(m.split("(")[0])}</span>' for m in marks_)
+    o.append(f'<div{fade(1)}{DELAY(k * 30)} style="position:absolute;left:{x}px;top:{y}px;width:412px;height:136px;box-sizing:border-box;padding:0 14px;display:flex;flex-direction:column;justify-content:center;border-radius:12px;background:#FFFFFF;border:{3 if bad else 2}px solid {border}">'
+             + p(f"font-size:23px;font-weight:700;line-height:1.35;color:{INK};white-space:nowrap;overflow:hidden;text-overflow:ellipsis", e(r[0])) + f'<div>{chips_}</div></div>')
 d.save("ans_grid", o, "151-02의 20개 결과를 질문 순서대로 한 칸씩 놓았어요. 빨간 테두리는 하나라도 문제가 있는 답이에요. 출처 X 둘은 노트북과 예약금 질문이에요. 근거 아니요 넷은 영업시간, 첫 월요일, 아몬드, 강아지 질문이에요. 확인 필요 다섯은 모두 답 글자에 sources가 섞인 답이에요. 매뉴얼에 없는 마지막 세 질문은 모두 통과했어요. 다음 파트에서 빨간 칸을 사람이 하나씩 다시 읽어요." + RUNN)
 
 # =====================================================================================================================
@@ -289,28 +289,31 @@ for q_, gold in (("노트북 오래 써도 돼요?", "seats.md#2"), ("예약금 
     items.append(flow_card(f"{q_}  →  {NF}", f"{gold}: " + MAN[gold], SRC, 1 if gold == "seats.md#2" else 2,
                            word="2시간까지만" if gold == "seats.md#2" else "예약금 2만 원", word_order=1 if gold == "seats.md#2" else 2))
 items.append(para("찾기 평가에서 두 질문 모두 정답 조각이 3등 안에 있었어요. 찾기가 아니라 답하기 문제예요.", 3))
-o.append(stack(96, 220, 1728, items, 30))
+o.append(stack(96, 210, 1728, items, 44))
 d.save("found_none", o, "출처 X를 받은 두 질문이에요. 찾기 평가에서는 17개 모두 3등 안에 정답이 들었으니, 이 두 질문도 정답 조각이 모델에게 넘어갔어요. 그런데 모델은 없음이라고 답했어요. 찾기가 아니라 답하기 문제예요. 노트북 질문은 평일 오후 자유, 주말 낮 2시간까지라는 조건이 있어서 오래 써도 되냐에 딱 맞는 말이 없다고 본 것 같아요. 예약금 질문은 2파트에서 본 것처럼 매뉴얼이 금액을 딱 잘라 말하지 않아요. 이건 모델보다 평가셋의 정답부터 다시 볼 만해요." + RUNN)
 
 o = d.page("mixed", "5. 심판 다시 보기", "가장 많은 실수는 답 글자에 섞인 sources: 다섯 개예요")
 mix = [f"{r[0]} | {r[1]}" for r in R2 if "확인 필요" in r[2]]
-t = Term(96, 196, 1728, out_rows("\n".join(mix)), fs=22, title="151-02에서 확인 필요가 붙은 줄", sid="mixed")
+t = Term(96, 196, 1728, out_rows("\n".join(mix)), fs=25, lh=2.2, title="151-02에서 확인 필요가 붙은 줄", sid="mixed")
 o.append(t.html())
 for i in range(len(t.rows)):
     if "sources:" in t.rows[i][1]:
         o.append(t.mark(1, i, t.rows[i][1][t.rows[i][1].index("sources:"):], ERR))
+        if "]" not in t.rows[i][1]:  # the source name wrapped to the next row
+            o.append(t.mark(1, i + 1, t.rows[i + 1][1], ERR))
 o.append(caption(196 + t.h + 40, "다섯 모두 5강의 귀리 우유 답과 같은 실수예요. 가장 많이 나온 실수부터 고쳐요.", 2))
-d.save("mixed", o, "check()가 확인 필요를 붙인 다섯 답을 모았어요. 다섯 모두 답 글자 끝에 sources와 출처가 한 번 더 들어갔어요. 5강에서 귀리 우유 질문 하나로 봤던 실수가 질문 20개 중 5번 나온 거예요. 셋이 넘는 줄은 화면에서 접혔어요. 숫자로 세니 가장 많은 실수가 무엇인지 보여요. 고칠 것이 여럿일 때는 가장 많이 나온 것부터 고쳐요. 다음 파트에서 지시 한 줄로 고쳐 봐요." + RUNN)
+d.save("mixed", o, "check()가 확인 필요를 붙인 다섯 답을 모았어요. 다섯 모두 답 글자 끝에 sources와 출처가 한 번 더 들어갔어요. 5강에서 귀리 우유 질문 하나로 봤던 실수가 질문 20개 중 5번 나온 거예요. 우유 질문 줄은 길어서 화면에서 접혔어요. 숫자로 세니 가장 많은 실수가 무엇인지 보여요. 고칠 것이 여럿일 때는 가장 많이 나온 것부터 고쳐요. 다음 파트에서 지시 한 줄로 고쳐 봐요." + RUNN)
 
 # =====================================================================================================================
 # part 6: 고치고 다시 재기
 # =====================================================================================================================
 FIX = "- 답에 쓴 자료의 id를 sources에 모두 적어요.\n- 답에 쓴 자료의 id를 sources에 모두 적어요. answer에는 손님에게 할 말만 쓰고 id는 적지 않아요."
 o = d.page("fix", "6. 고치고 다시 재기", "지시 칸의 한 줄만 바꿔요")
-c = Code(96, 230, 1728, FIX, title="rag.py [지시] · 바꾸기 전과 뒤", lang="txt", fs=28, sid="fix", hl={0: ERR, 1: GR})
+c = Code(96, 230, 1728, FIX, title="rag.py [지시] · 바꾸기 전과 뒤", lang="txt", fs=32, lh=2.3, sid="fix", hl={0: ERR, 1: GR})
 o.append(c.html())
 o.append(c.mark(1, 1, "answer에는 손님에게 할 말만 쓰고 id는 적지 않아요.", SET))
-o.append(c.tag(1, 0, "전", ERR))
+o.append(c.tag(1, 0, "전", ERR, size=30))
+o.append(c.tag(1, 1, "뒤", GR, size=30, gap=24))
 o.append(caption(230 + c.h + 60, "한 번에 한 줄만 바꿔야, 숫자가 바뀌었을 때 그 줄 때문이라고 말할 수 있어요.", 2))
 o.append(why("평가셋이 있으니 고친 뒤에 감으로 말하지 않고 같은 시험지로 다시 재요", 3))
 d.save("fix", o, "rag.py의 지시 칸에서 출처 줄 하나만 바꿨어요. 원래는 답에 쓴 자료의 id를 sources에 적으라고만 했어요. 여기에 answer에는 손님에게 할 말만 쓰고 id는 적지 말라는 문장을 붙였어요. 모델이 출처를 어디에 적을지 헷갈려서 두 칸 모두에 적은 것 같아서요. 다른 줄은 하나도 안 바꿨어요. 여러 줄을 한꺼번에 바꾸면 숫자가 좋아져도 어느 줄 덕분인지 몰라요.", part=("p6", "고치고 다시 재기"))
@@ -330,11 +333,11 @@ d.save("rerun", o, "같은 평가셋으로 다시 쟀어요. 왼쪽 회색이 �
 
 o = d.page("stayed", "6. 고치고 다시 재기", "고친 줄과 상관없는 실수는 그대로예요")
 st = [f"{r[0]} | {r[1]} | {r[2]}" for r in R3 if r[0] in ("아침 몇 시에 열어요?", "노트북 오래 써도 돼요?", "예약금 얼마예요?")]
-t = Term(96, 196, 1728, out_rows("\n".join(st)), fs=24, title="151-03에서 고른 세 줄", sid="stayed")
+t = Term(96, 196, 1728, out_rows("\n".join(st)), fs=32, lh=2.4, title="151-03에서 고른 세 줄", sid="stayed")
 o.append(t.html())
-o.append(t.ring(1, 0, "아침 10시에 열어요.", ERR))
+o.append(t.box(1, 0, "아침 10시에 열어요.", ERR, pad=7, width=4))
 o.append(t.rows_band(2, 1, len(t.rows) - 1, SRC, 0.18))
-o.append(caption(196 + t.h + 40, "다음에 고칠 곳이에요. 하나씩 고치고, 고칠 때마다 같은 평가셋으로 다시 재요.", 3))
+o.append(caption(196 + t.h + 56, "다음에 고칠 곳이에요. 하나씩 고치고, 고칠 때마다 같은 평가셋으로 다시 재요.", 3))
 d.save("stayed", o, "바꾼 뒤에도 그대로인 실수 셋이에요. 영업시간 질문은 여전히 아침 10시라고 답했어요. 평일과 주말 시간이 한 문장에 같이 있어서 헷갈리는 것 같아요. 노트북과 예약금 질문도 여전히 없음이에요. 셋 다 오늘 고친 sources 줄과 상관없는 실수라서 그대로인 게 맞아요. 다음에는 영업시간을 고칠지, 예약금 정답을 다시 정할지 골라서 한 가지만 바꾸고 다시 재요." + RUNN)
 
 o = d.page("wobble", "6. 고치고 다시 재기", "심판 판정은 답이 조금만 바뀌어도 흔들려요")
@@ -381,7 +384,7 @@ d.trouble([["찾기 숫자가 처음부터 거의 만점", "질문을 매뉴얼 
            ["심판이 거의 다 아니요예요", "지시가 너무 엄격해요", "\"표현이 달라도 뜻이 같으면 있는 것\" 넣기, 판정 몇 개 사람이 확인"],
            ["찾았는데 없음이라고 해요", "답하기 문제예요 (또는 정답이 애매해요)", "프롬프트를 고치거나 평가셋의 정답을 다시 보기"],
            ["평가가 너무 오래 걸려요", "질문마다 모델을 두 번 불러요", "찾기 평가로 먼저 거르고, 답 평가는 바꾼 뒤에만"]],
-          "오늘 만난 증상을 모았어요. 평가는 오류 메시지보다 이상한 숫자로 문제가 드러나요. 숫자가 이상하면 먼저 틀린 줄을 열어 보고, 찾기 문제인지 답하기 문제인지, 아니면 평가셋이나 심판 문제인지 나눠요.")
+          "오늘 만난 증상을 모았어요. 평가는 오류 메시지보다 이상한 숫자로 문제가 드러나요. 숫자가 이상하면 먼저 틀린 줄을 열어 보고, 찾기 문제인지 답하기 문제인지, 아니면 평가셋이나 심판 문제인지 나눠요.", fs=26, rowh=112)
 d.recap([("정답을 붙인 질문 모음", "EVAL_SET", "[(\"와이파이 비번 어디 있어요?\", \"seats.md#1\"), …]", SC),
          ("찾기가 괜찮은지", "3등 안", "gold in found[:3]", SRC),
          ("출처가 맞는지", "출처", "gold in result.sources", SRC),
