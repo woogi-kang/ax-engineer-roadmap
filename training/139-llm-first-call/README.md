@@ -1,0 +1,198 @@
+# LLM API와 프롬프팅 2강 · 파이썬에서 모델 부르기
+
+> 1강에서 터미널로 묻던 것을 파이썬 프로그램이 묻게 해요. `ollama` 패키지로 질문을 보내고, 돌아온 답에서 글자와 토큰 수, 걸린 시간을 꺼내요. 서버가 꺼졌을 때 프로그램이 멈추지 않게 예외도 잡아요. 터미널과 Git 9강의 uv, 파이썬 백엔드 1강의 예외 처리와 타입 힌트를 이어서 써요.
+
+<!-- curriculum:top -->
+
+(python3 tools/build_readme.py가 채워요)
+
+<!-- /curriculum:top -->
+
+> 이 강의의 모델 응답 칸은 아직 비어 있어요. `⟦응답 대기: …⟧`로 표시한 칸은 강사 Mac의 Ollama로 실제 응답을 받아 채워요.
+
+## 학습 목표
+
+- `uv add ollama`로 패키지를 넣고 `ollama.chat()`으로 질문 하나를 보내요.
+- `messages`가 역할(`role`)과 내용(`content`)을 담은 딕셔너리의 리스트라는 것을 설명해요.
+- 응답에서 `message.content`, `prompt_eval_count`, `eval_count`, `total_duration`을 꺼내요.
+- `options={"temperature": 0}`처럼 고르기 방식을 코드에서 정해요.
+- 서버가 꺼졌을 때(`ConnectionError`)와 모델 이름이 틀렸을 때(`ollama.ResponseError`)를 잡아 안내 문장을 돌려줘요.
+
+## 시작하기 전에
+
+| 할 일 | 강의 |
+| --- | :---: |
+| `uv init --no-package`, `uv add`, `uv run 파일` | 터미널과 Git 9강 |
+| 딕셔너리, 딕셔너리 리스트 | 파이썬 프로그래밍 4강 |
+| 함수와 기본값 | 파이썬 프로그래밍 8~9강 |
+| `try`/`except`, 타입 힌트 | 파이썬 백엔드 1강 |
+| Ollama 설치, `qwen3:4b` 받기, 토큰과 `temperature` | 1강 |
+
+## 구성
+
+슬라이드는 응답을 채운 뒤 만들어요. 쪽 번호는 계획이에요.
+
+| 파트 | 쪽 | 내용 |
+| --- | :---: | --- |
+| 들어가기 | 3~5 | 터미널에서 메뉴 30개 소개를 하나씩 묻다 지치는 장면, 큰 그림, 다섯 줄짜리 첫 예제 |
+| 1 · 준비 | 6~8 | `uv add ollama`, 서버 주소 `localhost:11434`, `import ollama` |
+| 2 · messages | 9~12 | 역할과 내용, 딕셔너리 리스트, `role`이 `user`인 까닭 |
+| 3 · 응답 꺼내기 | 13~17 | `message.content`, 토큰 수, 나노초 단위 시간, `think=False` |
+| 4 · options | 18~20 | `temperature`, `seed`, `num_predict`로 답 길이 막기 |
+| 5 · 비교와 오류 | 21~26 | curl과 파이썬 비교, 서버 꺼짐, 없는 모델, 패키지 이름 오타 |
+| 6 · 실제 상황 | 27~30 | 메뉴 소개 세 줄 한 번에, 토큰 영수증, 클라우드 API로 바꿀 때(참고) |
+| 정리 | 31 | 한 장 요약 |
+
+## 핵심 개념
+
+```
+ask.py ──messages(딕셔너리 리스트)──▶ ollama 패키지 ──HTTP──▶ Ollama 서버 (localhost:11434) ── qwen3:4b
+ask.py ◀──ChatResponse(답, 토큰 수, 시간)── ollama 패키지 ◀────────────
+```
+
+- 1강의 `curl`과 같은 서버에 같은 내용을 보내요. 사람이 치던 요청을 프로그램이 만들 뿐이에요.
+- `messages`의 한 칸은 `{"role": "user", "content": "질문"}`이에요. `role`은 누가 한 말인지예요. 3강에서 `assistant`(모델이 한 말)와 `system`(규칙)을 더해요.
+- 답은 `response.message.content`에 있어요. `response.prompt_eval_count`는 읽은 토큰, `response.eval_count`는 쓴 토큰, `response.total_duration`은 걸린 시간(나노초, 10억분의 1초)이에요.
+- `qwen3` 모델은 답하기 전에 생각하는 글을 따로 쓸 수 있어요. 이 과목은 답만 받으려고 `think=False`를 붙여요.
+
+## 실습
+
+### 1. 프로젝트 만들기
+
+```bash
+uv init --no-package llm-cafe
+cd llm-cafe
+uv add ollama
+```
+
+```
+⟦응답 대기: 139-01⟧
+```
+
+### 2. 첫 호출
+
+`main.py`를 [src/main.py](./src/main.py)처럼 고쳐요.
+
+```python
+import ollama
+
+MODEL = "qwen3:4b"
+
+response = ollama.chat(
+    model=MODEL,
+    messages=[{"role": "user", "content": "라떼를 한 문장으로 소개해 주세요."}],
+    think=False,
+)
+
+print(response.message.content)
+```
+
+```bash
+uv run main.py
+```
+
+```
+⟦응답 대기: 139-02⟧
+```
+
+### 3. 응답에 든 것 보기
+
+`print(response)`로 통째로 찍어 보면 답 말고도 많은 값이 들어 있어요.
+
+```python
+print(response.prompt_eval_count, response.eval_count)
+print(response.total_duration / 1_000_000_000, "초")
+```
+
+```
+⟦응답 대기: 139-03⟧
+```
+
+### 4. 함수로 묶고 오류 잡기
+
+[src/ask.py](./src/ask.py)는 질문 하나를 받아 답 글자만 돌려주는 `ask()` 함수예요. 서버가 꺼졌거나 모델 이름이 틀려도 프로그램이 멈추지 않고 안내 문장을 돌려줘요.
+
+```python
+def ask(question: str, temperature: float = 0.7) -> str:
+    try:
+        response = ollama.chat(
+            model=MODEL,
+            messages=[{"role": "user", "content": question}],
+            think=False,
+            options={"temperature": temperature},
+        )
+    except ConnectionError:
+        return "Ollama 서버가 꺼져 있어요. 서버를 켜고 다시 실행해 주세요."
+    except ollama.ResponseError as error:
+        return f"모델이 요청을 받지 못했어요: {error.error}"
+    ...
+```
+
+```bash
+uv run ask.py
+```
+
+```
+⟦응답 대기: 139-04⟧
+```
+
+이번엔 `MODEL`을 `"qwen9:4b"`처럼 없는 이름으로 바꿔 실행해 보세요.
+
+```
+⟦응답 대기: 139-05⟧
+```
+
+### 5. 참고: 클라우드 API로 바꿀 때 (읽기만)
+
+회사에서는 Claude, GPT 같은 클라우드 모델을 API 키로 불러요. 모양은 거의 같고, 키를 코드에 적지 않고 `.env` 파일이나 환경 변수에 둔다는 점이 달라요. 이 과목은 키 없이 Ollama로 실습해요.
+
+| | Ollama (이 과목) | 클라우드 API |
+| --- | --- | --- |
+| 패키지 | `uv add ollama` | 회사마다 공식 SDK |
+| 주소 | `localhost:11434` | 회사 서버 |
+| 키 | 필요 없음 | 환경 변수(`.env`)에 두고 Git에 올리지 않기 |
+| 돈 | 전기와 내 컴퓨터 | 토큰 수만큼 |
+| 질문 모양 | `messages=[{"role": ..., "content": ...}]` | 같아요 |
+
+## 명령어 요약
+
+| 코드 | 하는 일 |
+| --- | --- |
+| `ollama.chat(model=..., messages=[...])` | 질문을 보내고 응답을 받아요 |
+| `response.message.content` | 답 글자 |
+| `response.prompt_eval_count` / `response.eval_count` | 읽은 토큰 / 쓴 토큰 |
+| `response.total_duration` | 걸린 시간(나노초) |
+| `think=False` | 생각 글 없이 답만 받아요 |
+| `options={"temperature": 0, "seed": 7, "num_predict": 100}` | 고르기 방식, 같은 답 내기, 최대 토큰 수 |
+
+## 문제 해결
+
+| 메시지 | 원인 | 해결 |
+| --- | --- | --- |
+| `ConnectionError: Failed to connect to Ollama. Please check that Ollama is downloaded, running and accessible. https://ollama.com/download` | Ollama 서버가 꺼져 있어요 | 1강처럼 서버를 켜요 |
+| ⟦응답 대기: 139-06⟧ | 받지 않은 모델 이름이에요 | `ollama list`로 확인하고 `MODEL`을 고쳐요 |
+| `ModuleNotFoundError: No module named 'ollama'` | `uv add ollama`를 안 했거나 `python main.py`로 실행했어요 | `uv add ollama` 뒤 `uv run main.py`로 실행해요 |
+| `AttributeError: 'ChatResponse' object has no attribute 'content'` | `response.content`로 꺼냈어요 | 답은 `response.message.content`에 있어요 |
+
+## 강사용
+
+<details>
+<summary>응답 채우기와 파일 구조</summary>
+
+```bash
+uv run --with ollama tools/gen_responses.py
+python3 ../tools/fill_llm_responses.py 139-llm-first-call
+```
+
+- `ConnectionError` 문구는 클라우드 작업 컴퓨터에서 `ollama` 0.6.5로 서버 없는 주소에 직접 요청해 옮겼어요(2026-12-21). Mac에서 한 번 더 확인해요.
+- 버전: `ollama`(파이썬) 0.6.5, 서버 Ollama 0.40.25. Mac에서 받은 모델 digest를 여기에 적어요.
+
+</details>
+
+---
+
+<!-- curriculum:nav -->
+
+(python3 tools/build_readme.py가 채워요)
+
+<!-- /curriculum:nav -->
