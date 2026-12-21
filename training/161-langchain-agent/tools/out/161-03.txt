@@ -1,0 +1,5 @@
+불러온 도구: ['get_price', 'get_hours', 'place_order', 'find_order']
+[human] 주말에는 몇 시에 열어요?
+[ai] [{'name': 'get_hours', 'args': {'day': '주말'}, 'id': '113ae602-a61f-44cf-9849-bc42258b4b50', 'type': 'tool_call'}]
+[tool] 오전 10시부터 오후 8시까지
+[ai] 주말에는 오전 10시부터 오후 8시까지 열어요!
