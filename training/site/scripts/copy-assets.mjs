@@ -62,6 +62,8 @@ function deck(srcDir, destDir, slides) {
     else {
       for (const file of fs.readdirSync(from, { recursive: true })) {
         const launch = file.split(path.sep).join("/") === "profile/.vscode/launch.json";
+        // tools/stages의 HTML은 캡처용 틀이라 style.css와 그림이 없어요. CSS 단계 파일만 옮겨요.
+        if (name === "tools/stages" && file.endsWith(".html")) continue;
         if ((launch || !file.split(path.sep).some(part => part.startsWith("."))) && fs.statSync(path.join(from, file)).isFile()) {
           copy(path.join(from, file), path.join(destDir, name, file));
         }

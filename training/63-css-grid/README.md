@@ -23,7 +23,7 @@
 ## 시작하기 전에
 
 - 1강의 `~/profile` 폴더, Live Preview(`http://127.0.0.1:3000/index.html`), Prettier(저장할 때 정리)를 그대로 써요.
-- 9강이 끝난 `style.css`와 `index.html`을 이어서 써요. 시작 모양은 [tools/stages/s0.css](tools/stages/s0.css)와 [tools/stages/p62.html](tools/stages/p62.html)이고, 오늘 완성한 모양은 [examples/profile](examples/profile)이에요.
+- 9강이 끝난 `style.css`와 `index.html`을 이어서 써요. 시작 모양은 [9강](../62-css-flex)의 `examples/profile`과 같고 CSS는 [tools/stages/s0.css](tools/stages/s0.css)에도 있어요. 오늘 완성한 모양은 [examples/profile](examples/profile)이에요.
 - 4강의 표와 `colspan`, 6강의 `header` `main` `aside` `footer`, 7강의 `.class` 선택자, 8강의 `max-width`와 `margin: 0 auto`, 9강의 `display: flex`와 `gap`을 그대로 써요.
 - 연습용 짧은 페이지(`practice.html`)의 화면은 [tools/samples](tools/samples)에 있어요. 따라 치고 싶으면 `~/practice/practice.html`을 만들어 같은 코드를 넣고 Live Preview로 열어요.
 
