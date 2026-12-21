@@ -1,0 +1,3 @@
+# 108 Next.js 15 (URL에 상태 두기, 검색과 searchParams) 범위
+
+108 Next.js 15 (URL에 상태 두기, 검색과 searchParams)는 107의 `/menu`를 고쳐요. 90의 `useState` 검색이 새로 고침과 공유에서 사라지는 장면에서 시작해 `/menu?q=라&sort=price-asc`, `PageProps<"/menu">`의 Promise `searchParams`, 서버에서 거르고 정렬하기, `MenuFilter`의 `useSearchParams`·`usePathname`·`useRouter`와 `router.replace`, `URLSearchParams`, build 표에서 ◐가 되는 `/menu`와 `loading.tsx`, debounce 한 장을 다뤄요. 서버 검색 API, 페이지 나누기, nuqs는 다루지 않아요. 출력은 실제 Next.js 16.5.1, React 19.3.1을 Node.js v26.14.0에서 실행해 옮기고 경로는 `~/next-cafe`, 포트는 3000으로 적어요. 이 환경은 Google Fonts에 닿지 않아 build는 `NEXT_FONT_GOOGLE_MOCKED_RESPONSES`로 글꼴 응답만 흉내 냈다고 강사용 칸에 밝혀요.
