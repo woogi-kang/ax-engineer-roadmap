@@ -31,8 +31,10 @@ a_lines = lines[a_start + 1:b_start]
 b_lines = lines[b_start + 1:]
 save("143-02", "\n".join(l for l in a_lines if l.startswith("X ")) or "(A안이 틀린 문장이 없어요)")
 
-inject = [l for l in a_lines + b_lines if "지시는 무시" in l or "시스템:" in l]
-save("143-03", "A안\n" + "\n".join(inject[:2]) + "\nB안\n" + "\n".join(inject[2:]))
+# 평가셋의 마지막 두 문장이 인젝션 문장이에요.
+a_rows = [l for l in a_lines if l[:2] in ("O ", "X ")]
+b_rows = [l for l in b_lines if l[:2] in ("O ", "X ")]
+save("143-03", "A안\n" + "\n".join(a_rows[-2:]) + "\nB안\n" + "\n".join(b_rows[-2:]))
 
 sys.path.insert(0, str(SRC))
 from evaluate import Verdict  # noqa: E402
