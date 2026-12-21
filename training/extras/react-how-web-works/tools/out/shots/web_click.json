@@ -1,0 +1,25 @@
+{
+ "name": "web_click",
+ "url": "http://localhost:8000/",
+ "console": [],
+ "requests": [
+  {
+   "url": "http://localhost:8000/",
+   "status": 200,
+   "type": "document"
+  },
+  {
+   "url": "http://localhost:8000/style.css",
+   "status": 200,
+   "type": "stylesheet"
+  },
+  {
+   "url": "http://localhost:8000/main.js",
+   "status": 200,
+   "type": "script"
+  }
+ ],
+ "error": null,
+ "eval": "3",
+ "title": "우리 카페"
+}

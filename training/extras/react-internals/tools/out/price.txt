@@ -1,0 +1,8 @@
+{
+  '$$typeof': Symbol(react.transitional.element),
+  type: 'p',
+  key: null,
+  ref: null,
+  props: { className: 'price', children: [ 9000, '원' ] }
+}
+[ 9000, '원' ]

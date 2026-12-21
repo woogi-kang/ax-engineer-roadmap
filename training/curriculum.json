@@ -365,7 +365,19 @@
      "slides": "terminal-path-help-slides.html"},
     {"dir": "agent-harness", "title": "AI 에이전트 하네스 만들기", "related": ["09-python-uv"],
      "summary": "Claude Code로 보는 규칙 파일(CLAUDE.md, AGENTS.md), 도구와 MCP, 권한과 훅, 검사, 스킬, 서브에이전트. 프롬프트, 컨텍스트, 루프, 그래프로 넓어진 AI 엔지니어링의 흐름",
-     "slides": "agent-harness-slides.html"}
+     "slides": "agent-harness-slides.html"},
+    {"dir": "react-how-web-works", "title": "웹은 어떻게 동작하는가", "related": ["54-html-basics", "60-css-basics", "74-js-dom", "82-react-structure", "92-react-fetch"],
+     "summary": "주소를 치고 Enter를 누르면 화면이 뜨기까지. URL과 DNS, 클라이언트와 서버, 글자로 된 요청과 응답, 상태 코드, DOM·CSSOM·렌더 트리·레이아웃·페인트, JS가 화면을 바꾸는 원리, 정적 사이트에서 서버 렌더링과 SPA로 바뀐 까닭",
+     "slides": "react-how-web-works-slides.html"},
+    {"dir": "react-why", "title": "왜 React인가", "related": ["74-js-dom", "75-js-events", "85-react-components", "88-react-state-effect", "89-react-function-props"],
+     "summary": "명령형에서 선언형으로. DOM을 직접 고치던 방법의 한계, 화면 = f(state), 웹 화면을 바꾸는 방법의 역사(jQuery, 양방향 연결, 통째로 다시 그리기), 컴포넌트와 단방향 흐름, React가 대신 치르는 비용",
+     "slides": "react-why-slides.html"},
+    {"dir": "react-internals", "title": "React는 내부에서 무엇을 하는가", "related": ["86-react-props", "87-react-lists", "88-react-state-effect", "89-react-function-props", "90-react-filter", "93-react-loading-error"],
+     "summary": "버튼 한 번에 일어나는 계기, 렌더, 커밋, effect. 가상 DOM과 재조정, key의 원리, state 스냅샷과 batching, 훅이 순서에 의존하는 이유, effect는 바깥과 맞추는 일",
+     "slides": "react-internals-slides.html"},
+    {"dir": "react-js-runtime", "title": "JavaScript 런타임과 비동기의 원리", "related": ["78-js-async", "93-react-loading-error"],
+     "summary": "콜 스택, 기다림을 맡는 브라우저와 Node, 태스크 큐와 마이크로태스크 큐, 이벤트 루프 한 바퀴, Promise와 async/await가 하는 일, async 함수 밖의 try가 catch를 못 하는 이유",
+     "slides": "react-js-runtime-slides.html"}
   ],
   "projects": [
     {"dir": "git-study-notes", "title": "스터디 노트 레포 둘이서 만들기", "level": "기초", "hours": 3,

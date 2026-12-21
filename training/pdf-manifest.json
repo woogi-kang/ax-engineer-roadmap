@@ -388,5 +388,17 @@
   },
   "130-http-rest/http-rest-slides.pdf": {
     "htmlSha256": "484ba1a07786a31698cedd52dafd8f3c0ecc984146ad6de4e79c18ad27eae3e3"
+  },
+  "extras/react-how-web-works/react-how-web-works-slides.pdf": {
+    "htmlSha256": "f74fee66c6f05286ee57c25b65204113029debf071828d9bdd30268bb2f75a72"
+  },
+  "extras/react-why/react-why-slides.pdf": {
+    "htmlSha256": "9cf04d903c97f739218c85fecb6341f9bfeb82095008c1860b86fcc5a1da4534"
+  },
+  "extras/react-internals/react-internals-slides.pdf": {
+    "htmlSha256": "185d469fd680688b901920a708cef21d10280db65556cf9395d410f58bec2f72"
+  },
+  "extras/react-js-runtime/react-js-runtime-slides.pdf": {
+    "htmlSha256": "e2e8d9d3c94da2b2fee4bc657fd5bf7caca925a259deddd1ee1fb15be05f9938"
   }
 }

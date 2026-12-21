@@ -1,0 +1,318 @@
+{
+ "name": "web",
+ "url": "http://localhost:8000/",
+ "console": [],
+ "requests": [
+  {
+   "url": "http://localhost:8000/",
+   "status": 200,
+   "type": "document"
+  },
+  {
+   "url": "http://localhost:8000/style.css",
+   "status": 200,
+   "type": "stylesheet"
+  },
+  {
+   "url": "http://localhost:8000/main.js",
+   "status": 200,
+   "type": "script"
+  }
+ ],
+ "error": null,
+ "eval": {
+  "rows": [
+   {
+    "d": 0,
+    "tag": "html",
+    "id": "",
+    "cls": "",
+    "text": "",
+    "rect": [
+     0,
+     0,
+     560,
+     232
+    ],
+    "display": "block",
+    "color": "rgb(0, 0, 0)",
+    "fontSize": "16px",
+    "margin": "0px"
+   },
+   {
+    "d": 1,
+    "tag": "head",
+    "id": "",
+    "cls": "",
+    "text": "",
+    "rect": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "display": "none",
+    "color": "rgb(0, 0, 0)",
+    "fontSize": "16px",
+    "margin": "0px"
+   },
+   {
+    "d": 2,
+    "tag": "meta",
+    "id": "",
+    "cls": "",
+    "text": "",
+    "rect": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "display": "none",
+    "color": "rgb(0, 0, 0)",
+    "fontSize": "16px",
+    "margin": "0px"
+   },
+   {
+    "d": 2,
+    "tag": "title",
+    "id": "",
+    "cls": "",
+    "text": "우리 카페",
+    "rect": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "display": "none",
+    "color": "rgb(0, 0, 0)",
+    "fontSize": "16px",
+    "margin": "0px"
+   },
+   {
+    "d": 2,
+    "tag": "link",
+    "id": "",
+    "cls": "",
+    "text": "",
+    "rect": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "display": "none",
+    "color": "rgb(0, 0, 0)",
+    "fontSize": "16px",
+    "margin": "0px"
+   },
+   {
+    "d": 1,
+    "tag": "body",
+    "id": "",
+    "cls": "",
+    "text": "",
+    "rect": [
+     24,
+     24,
+     512,
+     184
+    ],
+    "display": "block",
+    "color": "rgb(0, 0, 0)",
+    "fontSize": "16px",
+    "margin": "24px"
+   },
+   {
+    "d": 2,
+    "tag": "h1",
+    "id": "",
+    "cls": "",
+    "text": "우리 카페",
+    "rect": [
+     24,
+     24,
+     512,
+     44
+    ],
+    "display": "block",
+    "color": "rgb(36, 89, 201)",
+    "fontSize": "32px",
+    "margin": "21.44px 0px"
+   },
+   {
+    "d": 2,
+    "tag": "p",
+    "id": "",
+    "cls": "note",
+    "text": "오늘의 메뉴",
+    "rect": [
+     24,
+     89,
+     512,
+     21
+    ],
+    "display": "block",
+    "color": "rgb(0, 0, 0)",
+    "fontSize": "16px",
+    "margin": "16px 0px"
+   },
+   {
+    "d": 2,
+    "tag": "ul",
+    "id": "",
+    "cls": "",
+    "text": "",
+    "rect": [
+     24,
+     126,
+     512,
+     42
+    ],
+    "display": "block",
+    "color": "rgb(0, 0, 0)",
+    "fontSize": "16px",
+    "margin": "16px 0px"
+   },
+   {
+    "d": 3,
+    "tag": "li",
+    "id": "",
+    "cls": "",
+    "text": "아메리카노",
+    "rect": [
+     64,
+     126,
+     472,
+     21
+    ],
+    "display": "list-item",
+    "color": "rgb(0, 0, 0)",
+    "fontSize": "16px",
+    "margin": "0px"
+   },
+   {
+    "d": 3,
+    "tag": "li",
+    "id": "",
+    "cls": "",
+    "text": "라떼",
+    "rect": [
+     64,
+     147,
+     472,
+     21
+    ],
+    "display": "list-item",
+    "color": "rgb(0, 0, 0)",
+    "fontSize": "16px",
+    "margin": "0px"
+   },
+   {
+    "d": 2,
+    "tag": "p",
+    "id": "",
+    "cls": "secret",
+    "text": "관리자 메모",
+    "rect": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "display": "none",
+    "color": "rgb(0, 0, 0)",
+    "fontSize": "16px",
+    "margin": "16px 0px"
+   },
+   {
+    "d": 2,
+    "tag": "button",
+    "id": "",
+    "cls": "",
+    "text": "",
+    "rect": [
+     24,
+     184,
+     67,
+     24
+    ],
+    "display": "inline-block",
+    "color": "rgb(0, 0, 0)",
+    "fontSize": "13.3333px",
+    "margin": "0px"
+   },
+   {
+    "d": 3,
+    "tag": "span",
+    "id": "count",
+    "cls": "",
+    "text": "0",
+    "rect": [
+     62,
+     188,
+     7,
+     15
+    ],
+    "display": "inline",
+    "color": "rgb(0, 0, 0)",
+    "fontSize": "13.3333px",
+    "margin": "0px"
+   },
+   {
+    "d": 2,
+    "tag": "script",
+    "id": "",
+    "cls": "",
+    "text": "",
+    "rect": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "display": "none",
+    "color": "rgb(0, 0, 0)",
+    "fontSize": "16px",
+    "margin": "0px"
+   }
+  ],
+  "nav": {
+   "responseEnd": 8.599999999976717,
+   "domInteractive": 54.29999999998836,
+   "dcl": 54.29999999998836,
+   "load": 54.40000000002328
+  },
+  "res": [
+   {
+    "name": "style.css",
+    "type": "link",
+    "start": 16.79999999998836,
+    "end": 23.29999999998836
+   },
+   {
+    "name": "main.js",
+    "type": "script",
+    "start": 17.20000000001164,
+    "end": 23
+   }
+  ],
+  "paint": [
+   {
+    "name": "first-paint",
+    "t": 60
+   },
+   {
+    "name": "first-contentful-paint",
+    "t": 60
+   }
+  ],
+  "styleSheets": [
+   "body { font-family: sans-serif; margin: 24px; }",
+   "h1 { color: rgb(36, 89, 201); font-size: 32px; }",
+   ".secret { display: none; }"
+  ]
+ },
+ "title": "우리 카페"
+}
