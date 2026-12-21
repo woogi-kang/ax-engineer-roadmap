@@ -1,4 +1,4 @@
-# 파이썬 백엔드 3강 · 첫 FastAPI 서버
+# FastAPI 3강 · 첫 FastAPI 서버
 
 > React 13강의 `http.server`에 주문을 보내면 `501 Unsupported method`로 막히고, 2강의 연습 서버는 주문을 받지만 191줄 코드를 읽은 적이 없어요. 이번 챕터는 같은 일을 하는 서버를 FastAPI로 직접 만들어요. `uv init --no-package cafe-api`로 프로젝트를 만들고 `uv add "fastapi[standard]"`로 설치한 뒤, `main.py` 20줄에 `app = FastAPI()`, `@app.get("/menus")`, `return menus`를 써요. `uv run fastapi dev`로 켜서 curl, 서버 터미널, `/docs`로 응답을 확인하고, 저장하면 서버가 스스로 다시 켜지는 것까지 봐요.
 
@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/131-fastapi-first/fastapi-first-slides.html) · [PDF 받기](https://axroadmap.com/decks/131-fastapi-first/fastapi-first-slides.pdf) | [파이썬 백엔드 2강 · HTTP와 REST 기초](../130-http-rest) | [파이썬 백엔드 4강 · 경로와 쿼리 매개변수](../132-fastapi-params) |
+| [브라우저로 열기](https://axroadmap.com/decks/131-fastapi-first/fastapi-first-slides.html) · [PDF 받기](https://axroadmap.com/decks/131-fastapi-first/fastapi-first-slides.pdf) | [FastAPI 2강 · HTTP와 REST 기초](../130-http-rest) | [FastAPI 4강 · 경로와 쿼리 매개변수](../132-fastapi-params) |
 
 <!-- /curriculum:top -->
 
@@ -23,7 +23,7 @@
 
 ## 시작하기 전에
 
-- 파이썬 백엔드 1강(`uv init --no-package`, `~/cafe-orders`, `json.dumps`), 2강(curl `-i` `-v`, 요청과 응답의 네 칸, 상태 코드, 연습 서버 `cafe_server.py`)을 배운 것으로 써요.
+- FastAPI 1강(`uv init --no-package`, `~/cafe-orders`, `json.dumps`), 2강(curl `-i` `-v`, 요청과 응답의 네 칸, 상태 코드, 연습 서버 `cafe_server.py`)을 배운 것으로 써요.
 - 터미널과 Git 9강의 uv, 파이썬 프로그래밍 4강의 딕셔너리 리스트, 8강의 `return`과 `None`, 13강의 클래스로 객체 만들기, 16강의 `@property`, 17강의 `from 모듈 import 이름`을 이어서 써요.
 - React 13강의 `~/cafe-server`와 `uv run python -m http.server 8000`, 자바스크립트 7강의 JSON, Docker와 데이터베이스 3강의 웹 서버와 앱 서버(nginx)를 비교에 써요.
 - 시작 코드는 없어요. 홈 폴더에서 새 프로젝트 `~/cafe-api`를 만들어요. 이 폴더를 이번 과목 9강까지 계속 키워요.
@@ -99,7 +99,7 @@ def home():
 
 ### 4파트 · 함수가 돌려준 파이썬 값은 어떻게 JSON이 되나요?
 
-딕셔너리는 JSON 객체, 리스트는 배열, `True`와 `False`는 `true`와 `false`, `None`은 `null`이 돼요. `read_menus()`가 `return menus`를 하면 FastAPI가 리스트를 JSON 배열로 바꿔 보내요. 파이썬 백엔드 1강에서 `json.dumps`로 직접 하던 일이에요. 띄어쓰기 없이 한 줄로 붙여 보내서, 터미널에서는 긴 줄이 접혀 보여요. 메뉴 네 개는 2강 연습 서버와 같은 `id`, `name`, `price`, `soldOut`이에요.
+딕셔너리는 JSON 객체, 리스트는 배열, `True`와 `False`는 `true`와 `false`, `None`은 `null`이 돼요. `read_menus()`가 `return menus`를 하면 FastAPI가 리스트를 JSON 배열로 바꿔 보내요. FastAPI 1강에서 `json.dumps`로 직접 하던 일이에요. 띄어쓰기 없이 한 줄로 붙여 보내서, 터미널에서는 긴 줄이 접혀 보여요. 메뉴 네 개는 2강 연습 서버와 같은 `id`, `name`, `price`, `soldOut`이에요.
 
 ### 5파트 · curl 결과와 서버 터미널은 어떻게 읽나요?
 
@@ -390,6 +390,6 @@ node ../tools/export.js slides fastapi-first-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 파이썬 백엔드 2강 · HTTP와 REST 기초](../130-http-rest) · [커리큘럼](../README.md) · [다음: 파이썬 백엔드 4강 · 경로와 쿼리 매개변수 →](../132-fastapi-params)
+[← 이전: FastAPI 2강 · HTTP와 REST 기초](../130-http-rest) · [커리큘럼](../README.md) · [다음: FastAPI 4강 · 경로와 쿼리 매개변수 →](../132-fastapi-params)
 
 <!-- /curriculum:nav -->

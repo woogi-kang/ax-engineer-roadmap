@@ -1,0 +1,37 @@
+{
+  "scene": "git",
+  "slide": 11,
+  "title": "복원하면 파일에 어떤 글자가 남을까?",
+  "why": "restore는 한 자리의 내용을 다른 자리에 덮어써요. --staged가 있으면 커밋에서 대기실로, 없으면 대기실에서 작업 폴더로 가요.",
+  "start": {
+    "commits": [{ "id": "A", "msg": "메모 시작", "files": { "memo.md": "초안 A" } }],
+    "branches": { "main": "A" },
+    "head": "main",
+    "index": { "memo.md": "초안 B" },
+    "work": { "memo.md": "초안 C" }
+  },
+  "view": ["areas", "graph"],
+  "intro": "초안 A를 커밋하고, 초안 B까지 add한 뒤, 파일만 초안 C로 고쳤어요.",
+  "steps": [
+    { "run": "git restore memo.md", "note": "대기실의 초안 B가 작업 폴더로 복사됐어요. 작업 폴더에만 있던 초안 C는 사라졌어요." },
+    { "run": "git restore --staged memo.md", "note": "커밋의 초안 A가 대기실로 복사됐어요. 작업 폴더의 초안 B는 그대로예요." },
+    { "run": "git stash", "note": "작업 폴더의 초안 B를 stash 서랍에 넣고, 세 자리를 커밋과 같게 비웠어요." },
+    { "run": "git stash pop", "note": "서랍에서 꺼내 작업 폴더로 돌려놨어요. 서랍은 다시 비었어요." }
+  ],
+  "predict": {
+    "after": 1,
+    "ask": "첫 명령 git restore memo.md 직후 작업 폴더의 memo.md에는 어떤 글자가 남을까요?",
+    "options": ["초안 A", "초안 B", "초안 C"],
+    "answer": "초안 B",
+    "expect": { "file": "memo.md", "in": "work" },
+    "why": "--staged가 없으면 대기실의 내용으로 작업 폴더를 덮어써요. 덮어쓴 초안 C는 Git이 기록한 적이 없어서 되찾을 수 없어요."
+  },
+  "again": {
+    "run": "git restore memo.md",
+    "ask": "마지막 화면에서 git restore memo.md를 한 번 더 치면 작업 폴더에는 어떤 글자가 남을까요?",
+    "options": ["초안 A", "초안 B"],
+    "answer": "초안 A",
+    "expect": { "file": "memo.md", "in": "work" },
+    "why": "이제 대기실에는 초안 A가 있어요. restore는 대기실 내용으로 덮어쓰니 작업 폴더도 초안 A가 돼요."
+  }
+}

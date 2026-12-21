@@ -1,4 +1,4 @@
-# Slides of 파이썬 백엔드 4강, part 5 to the cheatsheet, then the toc and deck.json. Run through gen.py after slides.py.
+# Slides of FastAPI 4강, part 5 to the cheatsheet, then the toc and deck.json. Run through gen.py after slides.py.
 
 QN = lno("s132", '@app.get("/menus")')      # 18 in the end code
 

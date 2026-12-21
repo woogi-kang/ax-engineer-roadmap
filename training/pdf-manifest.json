@@ -123,22 +123,22 @@
     "htmlSha256": "684c8857a6aab638fa0630b2e578638ca9153d28e1b68d54c902ee1befb6a209"
   },
   "42-sql-insert-select/sql-insert-select-slides.pdf": {
-    "htmlSha256": "b096d5bc3cdec3f6a0a6726ee927a50d50b0ed93f252c011f519a6f682c907e3"
+    "htmlSha256": "bed0e73fd0e08876caf8b6639bbc11ebc53864b10fda2c764c3bc62dec77bbc6"
   },
   "43-sql-transaction/sql-transaction-slides.pdf": {
-    "htmlSha256": "3db33f50637a613e61438c073e98a7e4cb5ef014ef606af6cc36093aef33dcf9"
+    "htmlSha256": "7cddbbd1efa56a6e195499a68587c179a53272bad641524e15e4a88afe5b9f60"
   },
   "44-python-postgres/python-postgres-slides.pdf": {
     "htmlSha256": "c673b722158b0536313f909f758f1392e855f4649c773ea4239c7e0e838c6ee2"
   },
   "45-numpy-pandas/numpy-pandas-slides.pdf": {
-    "htmlSha256": "db310a640fbe51bdc2750395462d60fff58767809b06ee48cb1bae61d3ddc4c7"
+    "htmlSha256": "79186c365c147b0aa4a635540aa4c8b76d599bd792f037bcfe414f6b119309f5"
   },
   "46-data-cleaning/data-cleaning-slides.pdf": {
     "htmlSha256": "52c3b83f820529c2808d159a4a60eeb5f9678861668a35d44e3b16119895983e"
   },
   "47-plot-data/plot-data-slides.pdf": {
-    "htmlSha256": "e04ddea3fd5fdfddfc75f0a944fb4cec8257c783ea5d0d1aeca7dd39c5ba552f"
+    "htmlSha256": "c16cd895209cb0ba68427eb5ae1eff8d151c2bd9bee2aa73a9603939c10fb61e"
   },
   "48-linear-regression/linear-regression-slides.pdf": {
     "htmlSha256": "9f84a00650399994e812cbc3eed10f0ef4120a5df2cf290a38035e232b50e46a"
@@ -153,10 +153,10 @@
     "htmlSha256": "6f4f47461ee2e71e47791de3a5b6209b75789fb8eb85c8b688ccded8240126c5"
   },
   "52-face-knn/face-knn-slides.pdf": {
-    "htmlSha256": "a9c5f3b65b30aceeb4d4e5a79d555f847127257067f441f178ed69a4f04e3551"
+    "htmlSha256": "abab116e46da297a659201a43f5f6461d37db603dc78f2dcd37467a7f58883fe"
   },
   "53-logistic-regression/logistic-regression-slides.pdf": {
-    "htmlSha256": "72355213c5e1f433e13d17a1550e5b5b7d5271edb33ae4bd722b7abe3f927f35"
+    "htmlSha256": "65917da73d25eaf5f9634917fb6f8d1a5770f5e315e09e984ac192b27b3d6075"
   },
   "54-html-basics/html-basics-slides.pdf": {
     "htmlSha256": "43982e24eaf1b10173002d056939d227d9873babe1065b5bc31573bd3a3b7945"
@@ -177,13 +177,13 @@
     "htmlSha256": "959401af82cd60cd0c3fc773c091803475a2a3c151506fd04ebb6f7817128c3e"
   },
   "60-css-basics/css-basics-slides.pdf": {
-    "htmlSha256": "58abe1c8b25f936e11bb23811ee43485886eb966d2d6206c1fd0420fb5fbcfe1"
+    "htmlSha256": "6da59dd3c2f2463df17fe3643fed03bf99c4296f6f17dfde9fd667dc0c64485d"
   },
   "61-css-box-model/css-box-model-slides.pdf": {
-    "htmlSha256": "e2e72fb28dc7779fb226ac3421ea63f07f368e6928a12fde59696f3497f976f4"
+    "htmlSha256": "64abe2104ff2b1deb1edc644033b0aa29c69f7c373ef34bb7d2c2d6a370d8156"
   },
   "66-js-values/js-values-slides.pdf": {
-    "htmlSha256": "3175cbdb6614f2ec6ee2c568bd5d45299cdea5fd0f68f57c19f9d55a85740fd6"
+    "htmlSha256": "0ab910c93f0fc057601f247ee6cd0676673ca81aa3215e21027333599e7eef7b"
   },
   "67-js-conditions/js-conditions-slides.pdf": {
     "htmlSha256": "4b6d4c2476a743a64d841a7a8e24d6cf7c43c135835740325710dad52eb61255"
@@ -195,7 +195,7 @@
     "htmlSha256": "087977a5894813d551835617bb084e12c71d6c29179ca1bfcd1b007d858fd5d4"
   },
   "70-js-arrays-objects/js-arrays-objects-slides.pdf": {
-    "htmlSha256": "994ebc4b6186acfcd61b9acad63fee43f6ef526538bdd8990ba7ab5ed9eb53e8"
+    "htmlSha256": "b1d0c2f5e0bd887524d23b868f8d14ae1b698a6c03e6f17a8204a508969398a4"
   },
   "71-js-arrays-2/js-arrays-2-slides.pdf": {
     "htmlSha256": "af6fab5359a6f93c82743b414d293e9cf99f02af5ed2c5c014f196fb3b16dfc3"
@@ -225,7 +225,7 @@
     "htmlSha256": "9bd4df1b8df1b5b56da8e82b42478bf1c5db2ca23b423c14fb7fb16f3b709ffb"
   },
   "82-react-structure/react-structure-slides.pdf": {
-    "htmlSha256": "36e2a6f92cbfffad95e557819a2f5d63d25ea931d9ebe10bff6ae2cea4a880cd"
+    "htmlSha256": "f4d44763c35ab2eba16a3f921d154fd61923b96a68664bec7ca1f96fe2fd5f5d"
   },
   "83-ts-basics/ts-basics-slides.pdf": {
     "htmlSha256": "fcbfe5558c2bf0bae1fdd46d9707855ba9de90f69aee7abdf5393d51b4a975f4"
@@ -237,16 +237,16 @@
     "htmlSha256": "2d1331d439d643111958c552a7eaa9ffc02b5f51af9ebcce3fb3ddd3a5359b5c"
   },
   "86-react-props/react-props-slides.pdf": {
-    "htmlSha256": "75bcf27dca97568b285e5049aeec0683c63d525b3f3b7576b1b8ff4512d4bb97"
+    "htmlSha256": "cd5fae895264260f931d017781ca63193534f8e342f14715a119a5bde31ed1ed"
   },
   "87-react-lists/react-lists-slides.pdf": {
-    "htmlSha256": "22ef3a9cb3cf54e78ed1f19c827fc9d16ee1e51ad94234e15e6e8eb44cb846dd"
+    "htmlSha256": "ec07ac98409751b7243f7e93e42a7b20a8506a1264530c1690c019d8fd246cd6"
   },
   "88-react-state-effect/react-state-effect-slides.pdf": {
     "htmlSha256": "3472a7ec9d531303f65dccf6096a34f5ebcc69e0daa549c45f67af2858d6f16c"
   },
   "89-react-function-props/react-function-props-slides.pdf": {
-    "htmlSha256": "52943abf9362d74d72a899ff56486098297231611d33b89cdaf99be37ce40f62"
+    "htmlSha256": "beed362162af42df3839084a81fdfbd33c80da4a32b79a65b545d2e5712d05f9"
   },
   "90-react-filter/react-filter-slides.pdf": {
     "htmlSha256": "36f378b54ad25befc6ddc84ab2c81bbdc77c89179d2af34e793c1c59670031e5"
@@ -264,7 +264,7 @@
     "htmlSha256": "746005f12bf3588b64813c0069b47c74060ff77131a036bc0f7c876dc791cbaf"
   },
   "95-nextjs-setup/nextjs-setup-slides.pdf": {
-    "htmlSha256": "c6d4fb4f0977224db491881cdd71cb930808b051bc0eed2305e54e719f9314b4"
+    "htmlSha256": "df494ead10d8f33abbbbfb2563c515609c526429004355ceb73ab5dc00f49a85"
   },
   "96-next-routing/next-routing-slides.pdf": {
     "htmlSha256": "08ee4d5df265213daa3ed0b6a8d32fe2afe96d185ccfe585f19a97518770fe8b"
@@ -279,7 +279,7 @@
     "htmlSha256": "3909701f54d5ed4906c226aafe583f03a2df8785cd6d6b4de58cb6593448d734"
   },
   "extras/terminal-path-help/terminal-path-help-slides.pdf": {
-    "htmlSha256": "3977d1457ae2d3ca13c84e0027cea658db6ce8a0791ec2699e515255bb5cb88e"
+    "htmlSha256": "77f11dc14224f6fd366b00cecb9e2c889e63fbf1d07c0e76a8ff4b6ba9a4d2a3"
   },
   "extras/agent-harness/agent-harness-slides.pdf": {
     "htmlSha256": "43a32b50448a434182e1d9708dcf5977c5ff108017618787aace29ae7109ac8d"
@@ -288,13 +288,13 @@
     "htmlSha256": "653cd03a0705e2bfcfdd2104b118b55d62d6c37a2d7ca0cae15135c10ac47982"
   },
   "101-next-metadata/next-metadata-slides.pdf": {
-    "htmlSha256": "e8e3863b1d3aa2b6a9e7bd8c12ae05a5ab8efce84ed746b10a83a0a4314c14ab"
+    "htmlSha256": "e51701ea57437df0629d03b25f26c0926bfea77d43f07d395bc66ca399069694"
   },
   "102-next-assets-env/next-assets-env-slides.pdf": {
     "htmlSha256": "a4fdb600e6c229b65a4281c2910968d8e0307dae2b23dfb5aafd1ee6cc689838"
   },
   "103-next-deploy/next-deploy-slides.pdf": {
-    "htmlSha256": "e0393578e896ed72c63221fc7b3cf3b6542202798a940053ffa1bb0be48d323d"
+    "htmlSha256": "cd11a9da5f887c50732bf9d89b1fcb51c992c08d05b770c421bb32a928cb04a6"
   },
   "104-next-server-actions/next-server-actions-slides.pdf": {
     "htmlSha256": "a31c61cadb05bf208437e55c8ea15e124cc4d4675d8a547f64dcd5dfc64cdcad"
@@ -306,13 +306,13 @@
     "htmlSha256": "cf93a4d3d635675d72be157699b8ac6ec236de1dc6f0517f909a56a61dfe17c9"
   },
   "107-next-http/next-http-slides.pdf": {
-    "htmlSha256": "cccda10b63e6cc6662df0de723643fec1336d930cc83cb3225dc69f780e7268b"
+    "htmlSha256": "cc8c18be9a45129479e7a5531117e8159193585c6be85bbe1ea38a366050c756"
   },
   "108-next-url-state/next-url-state-slides.pdf": {
     "htmlSha256": "7f9fc35f7c90d17d08758e6bbfc742a365e35212be8eec54c9a0eaaaa2e599f2"
   },
   "109-next-zustand/next-zustand-slides.pdf": {
-    "htmlSha256": "3b2a3c901186a28ff4208b313aa612a689b35cbb7ba30b6a8d857b9afb4acc35"
+    "htmlSha256": "2b67adbd711e406dac1ae0146220546f389e803ba74485ebab40fb2bd91d8f60"
   },
   "110-next-tanstack-query/next-tanstack-query-slides.pdf": {
     "htmlSha256": "f03a3c5f9eee739d0936446137e9dff6528c9838d169b8a29f0683b9c8223a89"
@@ -324,7 +324,7 @@
     "htmlSha256": "6a34d19acd621c73734d5baeec765466715cc3f8dbe2a0181e24599bbc471d74"
   },
   "113-supabase-intro/supabase-intro-slides.pdf": {
-    "htmlSha256": "a506d18923ac06c1f56b4623f4ddb73eb141c1f5bf2cae2330819582611f1c04"
+    "htmlSha256": "301ddb6850f9950b4047763f16a080093f14d6ad3727c1b4ce8aa51e9428b5b1"
   },
   "114-supabase-database/supabase-database-slides.pdf": {
     "htmlSha256": "4a3b827092e3dca751c601b49b216b05d09037bbb3cfbc7af583c872a1a551c8"
@@ -333,7 +333,7 @@
     "htmlSha256": "f00cc97b57d4e7abefe4af35ea4a797ddeda435113bfdc94663a8206fedc8f75"
   },
   "116-supabase-storage/supabase-storage-slides.pdf": {
-    "htmlSha256": "c859fc9bbe167e7b8544233ca9ec6e93361986f47ef833a2b9c5dc20760fd639"
+    "htmlSha256": "365185285141d366e9452fedd44843dbf9081590f5523712e1a49a7cdb9a3114"
   },
   "117-firebase-intro/firebase-intro-slides.pdf": {
     "htmlSha256": "550e5523d16782ad622c16a787eea2ed287ba7da480a79a32ced4105ceb9de4d"
@@ -342,10 +342,10 @@
     "htmlSha256": "fb599c3cbab6ae9f75759b59c3499499806463f9f6f50611d31fbb5a5eef6ac0"
   },
   "119-firebase-auth/firebase-auth-slides.pdf": {
-    "htmlSha256": "4df8dbb5c8a4b74834a3aef5c8033c88b844b02519a651417cf0b83b3af96224"
+    "htmlSha256": "dce880f0810bc4bc9dad28db9a2f2e01b638883c51c5687fe5aee4d60cc84252"
   },
   "120-firebase-realtime/firebase-realtime-slides.pdf": {
-    "htmlSha256": "0d2d6c40b4892db1af428d39275f079d5ce484da3b513ba2374c027410980daf"
+    "htmlSha256": "ea4b48c6039805d5e9890975b82e321868f74fed1f3a652d73e5e957bec28c76"
   },
   "121-team-repo-setup/team-repo-setup-slides.pdf": {
     "htmlSha256": "243b5a9359cee449c2132e9e1842c70ddcd1e42e2fc6423ed16199e1a3fabc0e"
@@ -384,30 +384,42 @@
     "htmlSha256": "42a850836ed5f969585752b827aa068c50620791914cd4ba54aa9e5d2ff419b9"
   },
   "129-python-errors-files/python-errors-files-slides.pdf": {
-    "htmlSha256": "f43ad9271a502121c953af8ee683c51035394294f1ed740e65b3c2e573569492"
+    "htmlSha256": "6d99d35975be0aaabb303129135a7077fe9cf73e25d36d1f53a316e70a1a2a6e"
   },
   "130-http-rest/http-rest-slides.pdf": {
-    "htmlSha256": "0874b575d2bfe7a2480768ad7228eac7adbfe38a3f649ae560c27f0df09e7ef4"
+    "htmlSha256": "ea69c27b6b56fe8680767030b66dd12aa57130e541ae0e1a61c2480bacf64f4f"
+  },
+  "extras/react-how-web-works/react-how-web-works-slides.pdf": {
+    "htmlSha256": "f74fee66c6f05286ee57c25b65204113029debf071828d9bdd30268bb2f75a72"
+  },
+  "extras/react-why/react-why-slides.pdf": {
+    "htmlSha256": "9cf04d903c97f739218c85fecb6341f9bfeb82095008c1860b86fcc5a1da4534"
+  },
+  "extras/react-internals/react-internals-slides.pdf": {
+    "htmlSha256": "185d469fd680688b901920a708cef21d10280db65556cf9395d410f58bec2f72"
+  },
+  "extras/react-js-runtime/react-js-runtime-slides.pdf": {
+    "htmlSha256": "e2e8d9d3c94da2b2fee4bc657fd5bf7caca925a259deddd1ee1fb15be05f9938"
   },
   "131-fastapi-first/fastapi-first-slides.pdf": {
-    "htmlSha256": "e1822b835783b513a63420946f7c85cc14701d93cb2b46e3eea8ff6a0f021494"
+    "htmlSha256": "2c1cc0a0815af720eb77f6cad0f24f3ba5cc216b4f2ae9b77eb6156df3e0324e"
   },
   "132-fastapi-params/fastapi-params-slides.pdf": {
-    "htmlSha256": "ce37c4eb92c65e3fd94411ecf883952eeffa7aba64cc929cbfe016b24be0c80b"
+    "htmlSha256": "613d4f89998e12ca749de2c42b79b9e25a2967ae4a65627dcde9a340ec851780"
   },
   "135-fastapi-crud/fastapi-crud-slides.pdf": {
-    "htmlSha256": "09b54a8107abc1efd72b59cd5fa761b25e5658f11a566af220871a7d6af6d0e4"
+    "htmlSha256": "a1ba5fa206106df9dca19bb8f3bce1f9533954202b9896f1ddce4fb73c312f89"
   },
   "136-fastapi-postgres/fastapi-postgres-slides.pdf": {
-    "htmlSha256": "c541c55b05227c0be8738d86d0f1632ac6f48b4181b837839fec8d8a97070456"
+    "htmlSha256": "cf12fa43379f838cbb4c5dcc0f44b52d869d8fbe6134a2a37044eae7ac07bdb5"
   },
   "137-fastapi-frontend/fastapi-frontend-slides.pdf": {
-    "htmlSha256": "b280a830e7a2b10895bff5b7382df865c9c983734a5771a5b2c9bab403929fce"
+    "htmlSha256": "8713550a57bdca03fbca784c045b4ccaed73edc590492d9289ea242867881536"
   },
   "133-fastapi-body/fastapi-body-slides.pdf": {
-    "htmlSha256": "0dc7a1f4f89db88520e8232f2f2ebd1418752c3ed68f797e1ba9cf773f2853ae"
+    "htmlSha256": "5749f138afae29dd9c8bd6ac7495bc0956c7f75ffbb95ab5151771a7ccc40649"
   },
   "134-fastapi-errors/fastapi-errors-slides.pdf": {
-    "htmlSha256": "8022265224ee6bf96d279799a6732f32c77e75e8172cb8c29afba883032e060d"
+    "htmlSha256": "eb4861195d2b6bb76ad5ab50fdbfd81d64ff484c6963bb2a94c9e582a7b23a6f"
   }
 }

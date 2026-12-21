@@ -1,4 +1,4 @@
-# Slides of 파이썬 백엔드 5강, part 4 to the end, then the order, the toc and deck.json. Run through gen.py.
+# Slides of FastAPI 5강, part 4 to the end, then the order, the toc and deck.json. Run through gen.py.
 F130 = RES["from130"]
 
 

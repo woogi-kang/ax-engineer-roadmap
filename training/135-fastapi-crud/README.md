@@ -1,4 +1,4 @@
-# 파이썬 백엔드 7강 · 메뉴 CRUD와 REST
+# FastAPI 7강 · 메뉴 CRUD와 REST
 
 > 6강까지 우리 서버는 메뉴를 보여 주기만 했어요. 사장님이 유자차를 더하고 라떼 품절을 풀고 녹차를 내리려면 `main.py`의 메뉴 리스트를 직접 고쳐야 해요. 이번 강의는 `~/cafe-api`에 메뉴를 더하는 `POST /menus`, 통째로 바꾸는 `PUT /menus/{menu_id}`, 내리는 `DELETE /menus/{menu_id}`를 만들어요. 받는 모델 `MenuIn`과 돌려주는 모델 `Menu`를 나누고, 지운 뒤에도 번호가 겹치지 않게 `next_menu_id()`를 써요. 마지막에는 서버가 다시 켜지면 바꾼 메뉴가 모두 사라지는 장면을 보고, 8강의 PostgreSQL로 넘어가요.
 
@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/135-fastapi-crud/fastapi-crud-slides.html) · [PDF 받기](https://axroadmap.com/decks/135-fastapi-crud/fastapi-crud-slides.pdf) | [파이썬 백엔드 6강 · 응답 모델과 상태 코드](../134-fastapi-errors) | [파이썬 백엔드 8강 · PostgreSQL에 저장하기](../136-fastapi-postgres) |
+| [브라우저로 열기](https://axroadmap.com/decks/135-fastapi-crud/fastapi-crud-slides.html) · [PDF 받기](https://axroadmap.com/decks/135-fastapi-crud/fastapi-crud-slides.pdf) | [FastAPI 6강 · 응답 모델과 상태 코드](../134-fastapi-errors) | [FastAPI 8강 · PostgreSQL에 저장하기](../136-fastapi-postgres) |
 
 <!-- /curriculum:top -->
 
@@ -366,6 +366,6 @@ node ../tools/export.js slides fastapi-crud-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 파이썬 백엔드 6강 · 응답 모델과 상태 코드](../134-fastapi-errors) · [커리큘럼](../README.md) · [다음: 파이썬 백엔드 8강 · PostgreSQL에 저장하기 →](../136-fastapi-postgres)
+[← 이전: FastAPI 6강 · 응답 모델과 상태 코드](../134-fastapi-errors) · [커리큘럼](../README.md) · [다음: FastAPI 8강 · PostgreSQL에 저장하기 →](../136-fastapi-postgres)
 
 <!-- /curriculum:nav -->

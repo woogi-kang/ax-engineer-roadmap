@@ -24,7 +24,7 @@
 
 - 1강의 `~/js-basics` 폴더와 Node.js를 그대로 써요. VS Code에서 폴더를 열고 Terminal 메뉴의 New Terminal로 터미널을 연 뒤, `main.js`를 고쳐 저장하고 `node main.js`를 쳐요.
 - 이번 예제는 몇 초씩 기다려요. 출력이 바로 다 나오지 않고 한 줄씩 늦게 찍히니, `$`가 다시 나올 때까지 기다려요.
-- 4강의 화살표 함수, 콜백, `setTimeout`, 5강의 객체 배열과 `for...of`, 6강의 구조 분해 `const [a, b] = ...`, 7강의 템플릿 문자열을 이어서 써요.
+- 4강의 화살표 함수, 콜백, `setTimeout`, 5강의 객체 배열과 `for...of`, 6강의 구조 분해 `const [a, b] = ...`, 1강의 템플릿 문자열을 이어서 써요.
 - `try` `catch` `finally`와 `throw new Error()`는 76(예외 처리)에서 자세히 다뤄요. 이 챕터는 그 모양을 `await`와 같이 써요.
 
 ## 구성

@@ -392,7 +392,7 @@ tc = tterm(96, ts.top + ts.h + 20, 1728, [("cmd", sy[0]["cmd"]), ("fa", clean(sy
 o.append(tc.html())
 o.append(tag(tc.x + 420, tc.y(1), "답이 오지 않아 멈춰 있다가, Ctrl+C로 그만뒀어요", lt(RED), 3, 26, lead=False))
 o.append(caption(tc.top + tc.h + 28, "마지막 줄의 SyntaxError와 줄 번호를 보고 고친 뒤 저장하면 다시 켜져요", 4, size=28))
-W("e_syntax", o, "def read_menus() 끝의 콜론을 빼먹고 저장했어요. 서버는 앞 장처럼 저장을 알아채고 앱을 다시 켜려다, main.py를 읽는 데서 멈춰요. 긴 Traceback은 오류가 난 길이에요. 파이썬 백엔드 1강에서 배운 대로 맨 아래부터 읽어요. SyntaxError: expected ':'가 콜론이 필요하다는 뜻이고, 그 위 File 줄이 main.py의 19번째 줄을 가리켜요. 이때 curl을 보내면 오류도 답도 없이 멈춰 있어요. 8000번 문은 지켜보는 프로그램이 잡고 있는데, 답할 앱이 없어서예요. 한참 기다리다 Ctrl+C로 그만뒀어요. curl에 -m 5를 붙이면 5초 뒤 curl: (28) Operation timed out으로 끝나요. 콜론을 넣고 저장하면 서버가 다시 켜지고 같은 curl에 메뉴가 와요. 서버를 껐다 켤 필요는 없어요. 가운데 Traceback의 중간 줄은 줄였어요." + DEVN + CURLN)
+W("e_syntax", o, "def read_menus() 끝의 콜론을 빼먹고 저장했어요. 서버는 앞 장처럼 저장을 알아채고 앱을 다시 켜려다, main.py를 읽는 데서 멈춰요. 긴 Traceback은 오류가 난 길이에요. FastAPI 1강에서 배운 대로 맨 아래부터 읽어요. SyntaxError: expected ':'가 콜론이 필요하다는 뜻이고, 그 위 File 줄이 main.py의 19번째 줄을 가리켜요. 이때 curl을 보내면 오류도 답도 없이 멈춰 있어요. 8000번 문은 지켜보는 프로그램이 잡고 있는데, 답할 앱이 없어서예요. 한참 기다리다 Ctrl+C로 그만뒀어요. curl에 -m 5를 붙이면 5초 뒤 curl: (28) Operation timed out으로 끝나요. 콜론을 넣고 저장하면 서버가 다시 켜지고 같은 curl에 메뉴가 와요. 서버를 껐다 켤 필요는 없어요. 가운데 Traceback의 중간 줄은 줄였어요." + DEVN + CURLN)
 
 # =====================================================================================================================
 # Part 9: real situations

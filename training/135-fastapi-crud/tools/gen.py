@@ -1,4 +1,4 @@
-"""Generates every slide of the deck "메뉴 CRUD와 REST" (파이썬 백엔드 7강) and slides/deck.json.
+"""Generates every slide of the deck "메뉴 CRUD와 REST" (FastAPI 7강) and slides/deck.json.
 
 Story: 6강 ended with a menu API that can only be read (GET /menus, GET /menus/{menu_id}) and orders that check the
 menu. The owner wants to add 유자차, take 라떼 off sold out and drop 녹차: today that means editing the menus list in

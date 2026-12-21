@@ -1,4 +1,4 @@
-# Slides of 파이썬 백엔드 8강, cover to part 4. Run through gen.py, which defines the helpers.
+# Slides of FastAPI 8강, cover to part 4. Run through gen.py, which defines the helpers.
 YUJA_POST = row_of("why", "curl -i -X POST localhost:8000/menus")["cmd"]
 
 
@@ -11,7 +11,7 @@ def why_rows():
 # cover
 # =====================================================================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#9FB6D0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 파이썬 백엔드 8강</p>',
+       '<p style="font-size:28px;font-weight:700;color:#9FB6D0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · FastAPI 8강</p>',
        f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">PostgreSQL에<br>저장하기</h1>',
        '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">서버를 껐다 켜도<br>메뉴와 주문이 남아요</p>']
 cov.append(nbox(1300, 180, 400, 140, "FastAPI", "#5BC48A", "main.py · :8000", 2, fill="#252C3A", subc="#C9D2E3"))

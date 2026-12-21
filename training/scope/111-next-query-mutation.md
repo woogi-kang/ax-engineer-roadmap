@@ -1,0 +1,3 @@
+# 111 Next.js 18 (TanStack Query 2, 쓰기와 서버에서 미리 받기) 범위
+
+111 Next.js 18 (TanStack Query 2, 쓰기와 서버에서 미리 받기)는 110을 이어 써요. 가게의 `/admin/orders` 주문 관리에서 `useMutation`(`patchOrderStatus`)으로 준비 중을 완료로 바꾸고 `invalidateQueries({ queryKey: ["orders"] })`로 같은 키의 `/orders`까지 다시 받기, 106 useOptimistic과 `onMutate` 비교(코드만), 서버 컴포넌트의 `prefetchQuery`(`getOrders`를 바로 불러요), `dehydrate`, `HydrationBoundary`, `await connection()`과 `loading.tsx`를 다뤄요. 무한 쿼리, 오프라인, 로그인은 다루지 않아요. 출력은 실제 Next.js 16.5.1, React 19.3.1을 Node.js v26.14.0에서 실행해 옮기고 경로는 `~/next-cafe`, 포트는 3000으로 적어요. 이 환경은 Google Fonts에 닿지 않아 build는 `NEXT_FONT_GOOGLE_MOCKED_RESPONSES`로 글꼴 응답만 흉내 냈다고 강사용 칸에 밝혀요.

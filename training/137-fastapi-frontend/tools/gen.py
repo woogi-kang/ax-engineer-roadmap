@@ -1,4 +1,4 @@
-"""Generates every slide of the deck "React와 Next.js에 붙이기" (파이썬 백엔드 9강) and slides/deck.json.
+"""Generates every slide of the deck "React와 Next.js에 붙이기" (FastAPI 9강) and slides/deck.json.
 
 Story: the cafe-api of 8강 (FastAPI + PostgreSQL, tag s136) is done, and React 13~14강's my-cafe still reads
 menus.json from the Python file server through Vite's proxy. Pointing the React fetch straight at

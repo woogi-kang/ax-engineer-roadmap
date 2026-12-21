@@ -1,0 +1,44 @@
+{
+  "scene": "table",
+  "lang": "sql",
+  "slide": 15,
+  "title": "할인 대상이 일반 요금으로 나온 이유",
+  "why": "CASE는 위에서부터 처음 맞는 조건 하나를 고르고 멈춰요. 넓은 조건이 앞에 있으면 좁은 조건까지 내려가지 못해요.",
+  "setup": [
+    "CREATE TABLE members (name TEXT, birth_year INT)",
+    "INSERT INTO members VALUES ('김영희', 1960), ('이철수', 1961), ('박민지', 2001)"
+  ],
+  "start": {
+    "members": { "cols": ["name", "birth_year"], "rows": [["김영희", 1960], ["이철수", 1961], ["박민지", 2001]] }
+  },
+  "intro": "1960년생까지 할인하려는 요금표예요. 세 회원의 요금을 CASE로 정해 봐요.",
+  "steps": [
+    {
+      "run": "SELECT name, CASE WHEN birth_year <= 2000 THEN '일반' WHEN birth_year <= 1960 THEN '할인' ELSE '청소년' END AS 요금 FROM members;",
+      "note": "1960도 2000 이하라서 첫 조건에서 일반으로 정해져요. 할인 조건은 검사하지 않아요.",
+      "result": { "cols": ["name", "요금"], "rows": [["김영희", "일반"], ["이철수", "일반"], ["박민지", "청소년"]] }
+    },
+    {
+      "run": "SELECT name, CASE WHEN birth_year <= 1960 THEN '할인' WHEN birth_year <= 2000 THEN '일반' ELSE '청소년' END AS 요금 FROM members;",
+      "note": "범위가 좁은 할인 조건을 앞으로 옮겼어요. 이제 1960년생이 할인을 받아요.",
+      "result": { "cols": ["name", "요금"], "rows": [["김영희", "할인"], ["이철수", "일반"], ["박민지", "청소년"]] }
+    }
+  ],
+  "predict": {
+    "after": 1,
+    "ask": "처음 순서 그대로 실행하면 1960년생 김영희의 요금은 무엇일까요?",
+    "options": ["일반", "할인"],
+    "answer": "일반",
+    "expr": "SELECT CASE WHEN birth_year <= 2000 THEN '일반' WHEN birth_year <= 1960 THEN '할인' ELSE '청소년' END FROM members WHERE name = '김영희'",
+    "why": "1960은 2000 이하라서 첫 WHEN에서 멈춰요. 뒤의 할인 조건은 읽지도 않아요."
+  },
+  "again": {
+    "run": "SELECT name, CASE WHEN birth_year < 1960 THEN '할인' WHEN birth_year <= 2000 THEN '일반' ELSE '청소년' END AS 요금 FROM members;",
+    "result": { "cols": ["name", "요금"], "rows": [["김영희", "일반"], ["이철수", "일반"], ["박민지", "청소년"]] },
+    "ask": "할인 조건을 앞에 두고 <= 1960을 < 1960으로 바꾸면 김영희의 요금은 무엇일까요?",
+    "options": ["할인", "일반"],
+    "answer": "일반",
+    "expr": "SELECT CASE WHEN birth_year < 1960 THEN '할인' WHEN birth_year <= 2000 THEN '일반' ELSE '청소년' END FROM members WHERE name = '김영희'",
+    "why": "1960은 < 1960에 들지 않아서 다음 조건인 일반으로 넘어가요. 경계값이 어느 쪽에 드는지 꼭 확인해요."
+  }
+}

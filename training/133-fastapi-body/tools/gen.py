@@ -1,4 +1,4 @@
-"""Generates every slide of the deck "POST와 Pydantic으로 주문 받기" (파이썬 백엔드 5강) and slides/deck.json.
+"""Generates every slide of the deck "POST와 Pydantic으로 주문 받기" (FastAPI 5강) and slides/deck.json.
 
 Story: 4강 ended with menus that answer GET, path and query. 2강's order request (POST /orders with a JSON body) sent to
 our server gets 404: there is no way in. Taking the order from the query (the 4강 way) works for curl with ?menuId=1&qty=2

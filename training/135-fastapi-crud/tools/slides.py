@@ -4,7 +4,7 @@
 # cover
 # =====================================================================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#9FB6D0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 파이썬 백엔드 7강</p>',
+       '<p style="font-size:28px;font-weight:700;color:#9FB6D0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · FastAPI 7강</p>',
        f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">메뉴 CRUD와<br>REST</h1>',
        '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">메뉴를 더하고, 바꾸고, 내리는<br>주소를 서버에 만들어요</p>']
 COVR = [("C", "POST", "/menus"), ("R", "GET", "/menus/{menu_id}"), ("U", "PUT", "/menus/{menu_id}"), ("D", "DELETE", "/menus/{menu_id}")]

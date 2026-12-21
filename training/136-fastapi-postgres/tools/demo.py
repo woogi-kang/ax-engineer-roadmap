@@ -1,4 +1,4 @@
-"""Runs every command of 파이썬 백엔드 8강 (PostgreSQL에 저장하기) for real and saves the outputs to tools/out/res.json.
+"""Runs every command of FastAPI 8강 (PostgreSQL에 저장하기) for real and saves the outputs to tools/out/res.json.
 
 - The project is built in a scratch folder the way a student builds ~/cafe-api: `uv init --no-package cafe-api`,
   `uv add "fastapi[standard]"`, then 7강's main.py (tag s135). `uv add "psycopg[binary]"` and 8강's main.py (tag s136)

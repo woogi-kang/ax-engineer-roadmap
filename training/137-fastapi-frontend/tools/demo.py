@@ -1,4 +1,4 @@
-"""Runs every command of the deck "React와 Next.js에 붙이기" (파이썬 백엔드 9강) for real and saves tools/out/res.json.
+"""Runs every command of the deck "React와 Next.js에 붙이기" (FastAPI 9강) for real and saves tools/out/res.json.
 
 Run it under the shared lock (port 8000 and the database are shared with the other FastAPI chapters):
     bash tools/setup.sh                                  # once: cafe-api, my-cafe, next-cafe in $WORK

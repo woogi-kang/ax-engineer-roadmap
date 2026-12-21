@@ -90,7 +90,7 @@ next-cafe/
 | React Compiler? | No | 다시 그리는 일을 자동으로 줄이는 도구예요. |
 | Tailwind CSS? | Yes | React 5강의 Tailwind를 미리 연결해요. |
 | `src/` directory? | No | `app` 폴더를 맨 위에 둬요. |
-| Cache Components? | Yes | 서버에서 만든 결과를 저장해 두고 다시 쓰는 기능이에요(6강). |
+| Cache Components? | Yes | 서버에서 만든 결과를 저장해 두고 다시 쓰는 기능이에요(7강). |
 | customize the import alias? | No | 짧은 경로 `@/*`를 그대로 써요. |
 | AGENTS.md? | Yes | AI 코딩 도구용 안내 파일을 만들어요. |
 | anonymized agent feedback? | Yes | AI 도구 사용 의견을 익명으로 보내요. |
@@ -295,7 +295,7 @@ nextjs-setup-slides.pdf  슬라이드 PDF
 - 질문 화면과 출력은 리눅스에서 실행했고 경로만 `/Users/haneul`로 맞췄어요. Windows 명령은 실행해 보지 않았어요.
 - 브라우저 화면은 Playwright Chromium으로 찍었어요. 리눅스 글꼴이라 수강생 화면과 모양이 조금 다를 수 있어요.
 - 긴 출력은 경고와 안내 문단을 빼고 보여 주고, 긴 파일은 VS Code처럼 접은 모양으로 보여 줘요. 장마다 노트에 무엇을 뺐는지 적었어요.
-- 여러 페이지와 폴더 라우팅(3강), `loading.tsx` `error.tsx` `not-found.tsx` 같은 특수 파일(4강), 서버 컴포넌트와 `'use client'`(5강), 데이터 받기와 Cache Components(6강), `src/` 폴더 쓰기, React Compiler, Biome, 배포는 2강에서 다루지 않아요.
+- 여러 페이지와 폴더 라우팅(3강), `loading.tsx` `error.tsx` `not-found.tsx` 같은 특수 파일(4강), 서버 컴포넌트와 `'use client'`(5강), 데이터 받기(6강)와 Cache Components(7강), `src/` 폴더 쓰기, React Compiler, Biome, 배포는 2강에서 다루지 않아요.
 
 ```bash
 python3 tools/demo.py

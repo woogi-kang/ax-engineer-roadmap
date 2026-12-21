@@ -1,4 +1,4 @@
-"""Runs every request of deck 135 (파이썬 백엔드 7강, 메뉴 CRUD와 REST) for real and saves tools/out/res.json.
+"""Runs every request of deck 135 (FastAPI 7강, 메뉴 CRUD와 REST) for real and saves tools/out/res.json.
 
 - The project is made the way 3강 made it: `uv init --no-package cafe-api`, `uv add "fastapi[standard]"`, in a scratch
   folder (WORK). Outputs show that folder as /Users/haneul (the home path every deck shows).

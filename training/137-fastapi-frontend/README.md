@@ -1,4 +1,4 @@
-# 파이썬 백엔드 9강 · React와 Next.js에 붙이기
+# FastAPI 9강 · React와 Next.js에 붙이기
 
 > 8강에서 메뉴와 주문을 PostgreSQL에 저장하는 `~/cafe-api`를 만들었어요. 이번에는 그 API를 React 14강의 `~/my-cafe` 메뉴판과 Next.js 6강의 `~/next-cafe`에 붙여요. React 앱의 `fetch` 주소를 `http://localhost:8000/menus`로 바꾸면 서버 터미널에는 200이 찍히는데 브라우저는 CORS로 막아요. 같은 출처로 부르게 Vite proxy에 다리를 놓는 길과, FastAPI에 `CORSMiddleware`로 허락 표시를 다는 길을 차례로 해 보고 둘을 비교해요. 메뉴 카드에 주문 버튼을 붙여 POST를 보내고, 서버가 거절한 이유(`detail`)를 화면에 보여 줘요. 마지막으로 Next.js의 서버 컴포넌트는 CORS 없이 FastAPI에 묻는다는 것을 확인하고 과목을 정리해요.
 
@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/137-fastapi-frontend/fastapi-frontend-slides.html) · [PDF 받기](https://axroadmap.com/decks/137-fastapi-frontend/fastapi-frontend-slides.pdf) | [파이썬 백엔드 8강 · PostgreSQL에 저장하기](../136-fastapi-postgres) | 준비 중 |
+| [브라우저로 열기](https://axroadmap.com/decks/137-fastapi-frontend/fastapi-frontend-slides.html) · [PDF 받기](https://axroadmap.com/decks/137-fastapi-frontend/fastapi-frontend-slides.pdf) | [FastAPI 8강 · PostgreSQL에 저장하기](../136-fastapi-postgres) | 준비 중 |
 
 <!-- /curriculum:top -->
 
@@ -42,7 +42,7 @@
 | 7 · Next.js 서버 컴포넌트 | 19~21 | `getMenus` 주소 한 줄, CORS 없이 받는 Next 서버, 서버 컴포넌트와 브라우저 코드 비교 |
 | 8 · 자주 나는 오류 | 22~26 | `/api`를 안 뗀 404, 끝 슬래시와 `127.0.0.1`, FastAPI가 꺼진 ECONNREFUSED, headers 빠진 422, 맨 아래에 둔 미들웨어 |
 | 9 · 실제 상황 | 27~29 | 유자차 추가, 라떼 품절 풀고 주문, 화면을 연 사이 다시 품절이 된 400 |
-| 정리 | 30~32 | 막힐 때 보는 표, 언제 쓰나요, 파이썬 백엔드 1~9강 지도 |
+| 정리 | 30~32 | 막힐 때 보는 표, 언제 쓰나요, FastAPI 1~9강 지도 |
 
 ## 핵심 개념
 
@@ -446,6 +446,6 @@ node ../tools/export.js slides fastapi-frontend-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 파이썬 백엔드 8강 · PostgreSQL에 저장하기](../136-fastapi-postgres) · [커리큘럼](../README.md)
+[← 이전: FastAPI 8강 · PostgreSQL에 저장하기](../136-fastapi-postgres) · [커리큘럼](../README.md)
 
 <!-- /curriculum:nav -->

@@ -1,4 +1,4 @@
-"""Generates every slide of the deck "경로와 쿼리 매개변수" (파이썬 백엔드 4강) and slides/deck.json.
+"""Generates every slide of the deck "경로와 쿼리 매개변수" (FastAPI 4강) and slides/deck.json.
 
 Story: 3강 ended with ~/cafe-api answering GET / and GET /menus. A student who wants one menu calls /menus/1 and gets
 404, then writes one function per menu (/menus/1, /menus/2 ...), which works until there are 100 menus or a price filter.

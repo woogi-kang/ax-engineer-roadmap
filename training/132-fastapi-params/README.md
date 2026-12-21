@@ -1,4 +1,4 @@
-# 파이썬 백엔드 4강 · 경로와 쿼리 매개변수
+# FastAPI 4강 · 경로와 쿼리 매개변수
 
 > 3강에서 만든 `~/cafe-api`는 메뉴 목록 하나만 돌려줬어요. 메뉴 하나를 보려고 `/menus/1`을 부르면 404이고, 번호마다 함수를 만들면 메뉴가 늘 때마다 함수도 늘어요. 이번 챕터는 주소에 든 값을 함수의 매개변수로 받아요. 경로 칸의 값은 `@app.get("/menus/{menu_id}")`와 `menu_id: int`로, 물음표 뒤 쿼리 칸의 값은 `maxPrice: int | None = None`으로 받아요. 타입 힌트를 붙이면 FastAPI가 글자를 숫자로 바꾸고, 못 바꾸면 422로 막아요. 그 422의 `detail`을 읽는 법과, 2강에서 연습 서버에 보내던 curl을 우리 서버에 그대로 보내 보는 것까지 해요.
 
@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/132-fastapi-params/fastapi-params-slides.html) · [PDF 받기](https://axroadmap.com/decks/132-fastapi-params/fastapi-params-slides.pdf) | [파이썬 백엔드 3강 · 첫 FastAPI 서버](../131-fastapi-first) | [파이썬 백엔드 5강 · POST와 Pydantic으로 주문 받기](../133-fastapi-body) |
+| [브라우저로 열기](https://axroadmap.com/decks/132-fastapi-params/fastapi-params-slides.html) · [PDF 받기](https://axroadmap.com/decks/132-fastapi-params/fastapi-params-slides.pdf) | [FastAPI 3강 · 첫 FastAPI 서버](../131-fastapi-first) | [FastAPI 5강 · POST와 Pydantic으로 주문 받기](../133-fastapi-body) |
 
 <!-- /curriculum:top -->
 
@@ -79,7 +79,7 @@ INFO:     127.0.0.1:37622 - "GET /menus/3 HTTP/1.1" 200 OK
 
 menus의 id는 숫자 `3`이고 menu_id는 글자 `"3"`이라서 `==`가 늘 False예요. 오류 없이 틀린 답이 와서 찾기 어려워요. `menu_id: int`를 붙이고 저장하면 같은 요청에 모카가 오고, 서버 터미널은 `menu_id: 3 <class 'int'>`로 바뀌어요.
 
-| | 파이썬 백엔드 1강 · 파이썬 함수 | 오늘 · FastAPI 매개변수 | React 4강 · TypeScript |
+| | FastAPI 1강 · 파이썬 함수 | 오늘 · FastAPI 매개변수 | React 4강 · TypeScript |
 | --- | --- | --- | --- |
 | 언제 검사하나요 | 검사하지 않아요 | 요청이 올 때마다 | 실행 전에 tsc와 VS Code가 |
 | 틀린 값이 오면 | 그대로 실행돼요 | 422로 막아요. 함수는 안 불려요 | 빨간 밑줄과 빌드 오류 |
@@ -306,6 +306,6 @@ node ../tools/export.js slides fastapi-params-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 파이썬 백엔드 3강 · 첫 FastAPI 서버](../131-fastapi-first) · [커리큘럼](../README.md) · [다음: 파이썬 백엔드 5강 · POST와 Pydantic으로 주문 받기 →](../133-fastapi-body)
+[← 이전: FastAPI 3강 · 첫 FastAPI 서버](../131-fastapi-first) · [커리큘럼](../README.md) · [다음: FastAPI 5강 · POST와 Pydantic으로 주문 받기 →](../133-fastapi-body)
 
 <!-- /curriculum:nav -->

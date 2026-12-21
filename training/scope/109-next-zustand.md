@@ -1,0 +1,3 @@
+# 109 Next.js 16 (Context에서 Zustand로) 범위
+
+109 Next.js 16 (Context에서 Zustand로)는 108의 `~/next-cafe`에 장바구니를 더해요. 89의 props 넘기기 복습, layout이 서버 컴포넌트라 생기는 문제, Context로 풀고 다시 그리기 한계 보기, `zustand/vanilla`의 `createStore`와 `persist`(`skipHydration`, `useEffect`의 `rehydrate()`)로 만든 `stores/cart-store.ts`, 요청마다 store를 만드는 `CartStoreProvider`와 `useCartStore(selector)`, 헤더의 `CartCount`와 카드의 `QtyButton`, `/cart`를 다뤄요. Zustand 5.1.0에서는 `skipHydration`을 빼도 hydration 오류가 나지 않아서 그 장면은 쓰지 않고, 91 방식의 진짜 hydration 오류로 보여 줘요. Redux, Jotai, 서버 데이터 캐시(110)는 다루지 않아요. 출력은 실제 Next.js 16.5.1, React 19.3.1을 Node.js v26.14.0에서 실행해 옮기고 경로는 `~/next-cafe`, 포트는 3000으로 적어요. 이 환경은 Google Fonts에 닿지 않아 build는 `NEXT_FONT_GOOGLE_MOCKED_RESPONSES`로 글꼴 응답만 흉내 냈다고 강사용 칸에 밝혀요.

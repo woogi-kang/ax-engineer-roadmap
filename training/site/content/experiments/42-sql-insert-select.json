@@ -1,0 +1,163 @@
+{
+  "scene": "table",
+  "lang": "sql",
+  "slide": 30,
+  "title": "건수가 같으면 모두 옮긴 걸까?",
+  "why": "행 수만 비교하면 빠진 번호와 엉뚱한 번호가 서로 가려져요. 번호마다 짝이 있는지 NOT EXISTS로 확인해요.",
+  "setup": [
+    "CREATE TABLE cancels (id INT, member TEXT)",
+    "CREATE TABLE archive (id INT, member TEXT)",
+    "INSERT INTO cancels VALUES (11, '민지'), (12, '준호'), (13, '서연')",
+    "INSERT INTO archive VALUES (11, '민지'), (12, '준호'), (99, '도윤')"
+  ],
+  "start": {
+    "cancels": {
+      "cols": [
+        "id",
+        "member"
+      ],
+      "rows": [
+        [
+          11,
+          "민지"
+        ],
+        [
+          12,
+          "준호"
+        ],
+        [
+          13,
+          "서연"
+        ]
+      ]
+    },
+    "archive": {
+      "cols": [
+        "id",
+        "member"
+      ],
+      "rows": [
+        [
+          11,
+          "민지"
+        ],
+        [
+          12,
+          "준호"
+        ],
+        [
+          99,
+          "도윤"
+        ]
+      ]
+    }
+  },
+  "intro": "이번 취소 신청 세 건(cancels)을 보관 표(archive)에 옮겼어요. 정말 다 옮겼는지 확인해요.",
+  "steps": [
+    {
+      "run": "SELECT (SELECT count(*) FROM cancels) AS 원본, (SELECT count(*) FROM archive) AS 보관;",
+      "note": "두 표 모두 세 줄이에요. 건수만 보면 다 옮긴 것 같아요.",
+      "result": {
+        "cols": [
+          "원본",
+          "보관"
+        ],
+        "rows": [
+          [
+            3,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "run": "SELECT c.id FROM cancels c WHERE NOT EXISTS (SELECT 1 FROM archive a WHERE a.id = c.id);",
+      "note": "원본 번호마다 보관 표에 짝이 있는지 봤어요. 13번만 짝이 없어요.",
+      "result": {
+        "cols": [
+          "id"
+        ],
+        "rows": [
+          [
+            13
+          ]
+        ]
+      }
+    },
+    {
+      "run": "INSERT INTO archive (id, member) SELECT id, member FROM cancels c WHERE NOT EXISTS (SELECT 1 FROM archive a WHERE a.id = c.id);",
+      "note": "짝이 없는 행만 골라 보관 표에 넣었어요.",
+      "out": "INSERT 0 1",
+      "tables": {
+        "archive": {
+          "cols": [
+            "id",
+            "member"
+          ],
+          "rows": [
+            [
+              11,
+              "민지"
+            ],
+            [
+              12,
+              "준호"
+            ],
+            [
+              99,
+              "도윤"
+            ],
+            [
+              13,
+              "서연"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "run": "SELECT c.id FROM cancels c WHERE NOT EXISTS (SELECT 1 FROM archive a WHERE a.id = c.id);",
+      "note": "이제 빠진 번호가 없어요.",
+      "result": {
+        "cols": [
+          "id"
+        ],
+        "rows": []
+      }
+    }
+  ],
+  "predict": {
+    "after": 2,
+    "ask": "두 표의 행 수는 같아요. 그래도 원본에서 보관하지 못한 번호가 있을까요?",
+    "options": [
+      "없음",
+      "13",
+      "99"
+    ],
+    "answer": "13",
+    "expr": "SELECT coalesce(string_agg(c.id::text, ', '), '없음') FROM cancels c WHERE NOT EXISTS (SELECT 1 FROM archive a WHERE a.id = c.id)",
+    "why": "보관 표의 99번이 빠진 13번 자리를 채워서 건수가 같아 보였어요. 번호로 맞춰 보면 13번이 없어요."
+  },
+  "again": {
+    "run": "SELECT a.id FROM archive a WHERE NOT EXISTS (SELECT 1 FROM cancels c WHERE c.id = a.id);",
+    "result": {
+      "cols": [
+        "id"
+      ],
+      "rows": [
+        [
+          99
+        ]
+      ]
+    },
+    "ask": "마지막 화면에서 방향을 바꿔 보관 표 쪽에서 NOT EXISTS를 실행하면 어떤 번호가 나올까요?",
+    "options": [
+      "없음",
+      "13",
+      "99"
+    ],
+    "answer": "99",
+    "expr": "SELECT coalesce(string_agg(a.id::text, ', '), '없음') FROM archive a WHERE NOT EXISTS (SELECT 1 FROM cancels c WHERE c.id = a.id)",
+    "why": "99번은 보관 표에는 있지만 이번 취소 목록에는 없어요. 비교 방향을 바꾸면 묻는 질문도 바뀌어요."
+  }
+}

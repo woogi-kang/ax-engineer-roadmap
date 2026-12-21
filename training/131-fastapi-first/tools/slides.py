@@ -55,7 +55,7 @@ def step_of(lst, cmd):
 # cover
 # =====================================================================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#9FB6D0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 파이썬 백엔드 3강</p>',
+       '<p style="font-size:28px;font-weight:700;color:#9FB6D0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · FastAPI 3강</p>',
        f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">첫 FastAPI<br>서버</h1>',
        '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">함수 하나가<br>주소 하나의 답을 만들어요</p>']
 cov.append(p(f"position:absolute;left:1120px;top:170px;width:660px;height:96px;box-sizing:border-box;border-radius:16px;border:4px solid #E79A2C;background:#252C3A;text-align:center;line-height:88px;font-family:{MONO};font-size:34px;font-weight:700;color:#F2B66D", "GET /menus", rise(2)))
@@ -184,7 +184,7 @@ o.append(ti.mark(2, 5, "pyproject.toml", SRV))
 o.append(tint(3, ti.x + 16, ti.ly(7), ti.w - 32, len(m0) * ti.fs * ti.lh, "#FFFFFF", 0.06, dark=True))
 o.append(tag(ti.x + 760, ti.y(9), "uv가 넣어 둔 연습 코드예요. 지우고 FastAPI 코드를 써요", lt(SUB), 3, 26, w=900))
 o.append(caption(ti.top + ti.h + 36, "cafe-api는 이번 과목 9강까지 계속 키우는 프로젝트예요", 4))
-W("init", o, "파이썬 백엔드 1강에서 cafe-orders를 만든 것과 같은 방법으로 시작해요. 홈 폴더에서 uv init --no-package cafe-api를 치면 cafe-api 폴더가 생겨요. uv 0.12부터는 그냥 uv init이 src 폴더가 있는 패키지 모양을 만들어서, main.py 하나로 시작하려고 --no-package를 붙여요. 폴더로 들어가 ls를 치면 README.md, main.py, pyproject.toml이 보여요. .python-version과 .gitignore, .git은 이름이 점으로 시작해서 ls에 안 보여요. main.py에는 uv가 넣어 둔 연습 코드가 있는데, 오늘은 이 내용을 지우고 FastAPI 코드를 써요. 이 폴더를 이번 과목 9강까지 계속 키워요." + UVN)
+W("init", o, "FastAPI 1강에서 cafe-orders를 만든 것과 같은 방법으로 시작해요. 홈 폴더에서 uv init --no-package cafe-api를 치면 cafe-api 폴더가 생겨요. uv 0.12부터는 그냥 uv init이 src 폴더가 있는 패키지 모양을 만들어서, main.py 하나로 시작하려고 --no-package를 붙여요. 폴더로 들어가 ls를 치면 README.md, main.py, pyproject.toml이 보여요. .python-version과 .gitignore, .git은 이름이 점으로 시작해서 ls에 안 보여요. main.py에는 uv가 넣어 둔 연습 코드가 있는데, 오늘은 이 내용을 지우고 FastAPI 코드를 써요. 이 폴더를 이번 과목 9강까지 계속 키워요." + UVN)
 
 # zsh and the brackets
 o = [sec("zsh")] + H(P2, "대괄호가 든 이름은 큰따옴표로 감싸서 설치해요")
@@ -382,4 +382,4 @@ i_t = next(k for k, r in enumerate(mrows) if '"soldOut":true' in r[1])
 o.append(tm.box(3, i_t, '"soldOut":true', BODY))
 o.append(tm.mark(3, 1, "[", RESP, 0, 0.5))
 o.append(why("return에 파이썬 값을 주면 FastAPI가 JSON으로 바꿔 줘서, json.dumps를 직접 부르지 않아요.", 4))
-W("code_route", o, "home 아래에 주소를 하나 더 달아요. @app.get(\"/menus\")는 GET /menus가 오면 바로 아래 read_menus를 부르라는 표시예요. read_menus는 위에서 만든 menus 리스트를 그대로 return해요. 서버를 켜 둔 채로 저장하고 curl localhost:8000/menus를 보내면 메뉴 네 개가 JSON 배열로 와요. 저장하면 서버가 스스로 다시 켜지는데, 그 모습은 5파트에서 봐요. 오른쪽 표처럼 FastAPI가 파이썬 값을 JSON으로 바꿔요. 딕셔너리는 객체, 리스트는 배열, True는 true, None은 null이에요. 파이썬 백엔드 1강에서 json.dumps로 직접 바꾸던 일을 FastAPI가 대신해요. 대신 띄어쓰기 없이 한 줄로 붙여서 보내서, 긴 줄은 터미널 끝에서 접혀 보여요." + CURLN)
+W("code_route", o, "home 아래에 주소를 하나 더 달아요. @app.get(\"/menus\")는 GET /menus가 오면 바로 아래 read_menus를 부르라는 표시예요. read_menus는 위에서 만든 menus 리스트를 그대로 return해요. 서버를 켜 둔 채로 저장하고 curl localhost:8000/menus를 보내면 메뉴 네 개가 JSON 배열로 와요. 저장하면 서버가 스스로 다시 켜지는데, 그 모습은 5파트에서 봐요. 오른쪽 표처럼 FastAPI가 파이썬 값을 JSON으로 바꿔요. 딕셔너리는 객체, 리스트는 배열, True는 true, None은 null이에요. FastAPI 1강에서 json.dumps로 직접 바꾸던 일을 FastAPI가 대신해요. 대신 띄어쓰기 없이 한 줄로 붙여서 보내서, 긴 줄은 터미널 끝에서 접혀 보여요." + CURLN)

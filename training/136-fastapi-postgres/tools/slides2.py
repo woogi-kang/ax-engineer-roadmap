@@ -1,4 +1,4 @@
-# Slides of 파이썬 백엔드 8강, part 5 to the end, then the order, the toc and deck.json. Run through gen.py.
+# Slides of FastAPI 8강, part 5 to the end, then the order, the toc and deck.json. Run through gen.py.
 FSTR = CODE["fstring"].rstrip("\n").split("\n")
 TXC = CODE["tx"].rstrip("\n").split("\n")
 NOFK = CODE["nofk"].rstrip("\n").split("\n")

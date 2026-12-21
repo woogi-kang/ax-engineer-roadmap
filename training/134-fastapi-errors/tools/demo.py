@@ -1,4 +1,4 @@
-"""Runs every command of 파이썬 백엔드 6강 (응답 모델과 상태 코드) for real and saves the outputs to tools/out/res.json.
+"""Runs every command of FastAPI 6강 (응답 모델과 상태 코드) for real and saves the outputs to tools/out/res.json.
 
 Two steps, because port 8000 is shared with other work:
     python3 tools/demo.py setup                                  # uv init + uv add in a temp folder (no server)

@@ -1,4 +1,4 @@
-# 파이썬 백엔드 6강 · 응답 모델과 상태 코드
+# FastAPI 6강 · 응답 모델과 상태 코드
 
 > 5강의 `~/cafe-api`는 없는 메뉴를 주문해도, 품절인 라떼를 주문해도 200으로 받아 줘요. 없는 메뉴 번호도 200이고, 새 주문도 2강에서 배운 201이 아니라 200이에요. 이번 챕터는 메뉴 찾기를 `find_menu`로 나누고, 문제가 있으면 `raise HTTPException`으로 404나 400을 보내요. 1강에서 본 `raise`를 그대로 다시 쓰고, 성공 번호는 `status_code=201`로 정해요. 나가는 모양은 `class Menu(BaseModel)` 같은 응답 모델로 적어서 1강의 `-> int` 자리에 달아요.
 
@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/134-fastapi-errors/fastapi-errors-slides.html) · [PDF 받기](https://axroadmap.com/decks/134-fastapi-errors/fastapi-errors-slides.pdf) | [파이썬 백엔드 5강 · POST와 Pydantic으로 주문 받기](../133-fastapi-body) | [파이썬 백엔드 7강 · 메뉴 CRUD와 REST](../135-fastapi-crud) |
+| [브라우저로 열기](https://axroadmap.com/decks/134-fastapi-errors/fastapi-errors-slides.html) · [PDF 받기](https://axroadmap.com/decks/134-fastapi-errors/fastapi-errors-slides.pdf) | [FastAPI 5강 · POST와 Pydantic으로 주문 받기](../133-fastapi-body) | [FastAPI 7강 · 메뉴 CRUD와 REST](../135-fastapi-crud) |
 
 <!-- /curriculum:top -->
 
@@ -23,8 +23,8 @@
 
 ## 시작하기 전에
 
-- 파이썬 백엔드 5강 끝의 `~/cafe-api`에서 시작해요. `main.py`에 메뉴 네 개, `OrderIn` 모델, `GET /menus`, `GET /menus/{menu_id}`, `GET /orders`, `POST /orders`가 있어요.
-- 파이썬 백엔드 1강의 `raise ValueError("설명")`, 타입 힌트(`-> int`, `X | None`, `list[str]`), 2강의 상태 코드와 연습 서버, 3강의 `uv run fastapi dev`와 `/docs`, 4강·5강의 422를 배운 것으로 써요. 자바스크립트 10강의 `throw`, React 14강의 `res.ok`와 비교해요.
+- FastAPI 5강 끝의 `~/cafe-api`에서 시작해요. `main.py`에 메뉴 네 개, `OrderIn` 모델, `GET /menus`, `GET /menus/{menu_id}`, `GET /orders`, `POST /orders`가 있어요.
+- FastAPI 1강의 `raise ValueError("설명")`, 타입 힌트(`-> int`, `X | None`, `list[str]`), 2강의 상태 코드와 연습 서버, 3강의 `uv run fastapi dev`와 `/docs`, 4강·5강의 422를 배운 것으로 써요. 자바스크립트 10강의 `throw`, React 14강의 `res.ok`와 비교해요.
 - 새로 설치할 것은 없어요. `HTTPException`과 `BaseModel`은 3강에서 `uv add "fastapi[standard]"`로 같이 깔렸어요.
 - 터미널은 두 개를 써요. 하나는 `~/cafe-api`에서 `uv run fastapi dev`로 서버를 켜 두고, 다른 하나에서 curl을 쳐요. `main.py`를 저장하면 서버가 다시 읽어요.
 - Windows는 Git Bash에서 쳐요. PowerShell의 `curl`은 다른 명령이라 `-X` `-d`를 못 알아들어요.
@@ -394,6 +394,6 @@ node ../tools/export.js slides fastapi-errors-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 파이썬 백엔드 5강 · POST와 Pydantic으로 주문 받기](../133-fastapi-body) · [커리큘럼](../README.md) · [다음: 파이썬 백엔드 7강 · 메뉴 CRUD와 REST →](../135-fastapi-crud)
+[← 이전: FastAPI 5강 · POST와 Pydantic으로 주문 받기](../133-fastapi-body) · [커리큘럼](../README.md) · [다음: FastAPI 7강 · 메뉴 CRUD와 REST →](../135-fastapi-crud)
 
 <!-- /curriculum:nav -->

@@ -48,7 +48,7 @@ W("detail", o, "같은 요청을 2강 연습 서버와 우리 서버에 보냈�
 
 # throw / raise / HTTPException
 o = H("throw", P4, "throw, raise, HTTPException은 같은 자리에 있어요")
-cols = [("", 290), ("자바스크립트 10강", 470), ("파이썬 백엔드 1강", 470), ("오늘", 498)]
+cols = [("", 290), ("자바스크립트 10강", 470), ("FastAPI 1강", 470), ("오늘", 498)]
 CODE_C = lambda s: f'<span style="font-family:{MONO};font-size:22px">{s}</span>'
 RT = [("일으키기", CODE_C(e('throw new Error("설명")')), CODE_C(e('raise ValueError("설명")')), CODE_C(e("raise HTTPException(") + "<br>" + e('  status_code=404,') + "<br>" + e('  detail="설명")'))),
       ("받는 곳", CODE_C("catch"), CODE_C("except"), "FastAPI가 받아서 응답으로"),

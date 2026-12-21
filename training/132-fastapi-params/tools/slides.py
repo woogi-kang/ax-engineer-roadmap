@@ -1,4 +1,4 @@
-# Slides of 파이썬 백엔드 4강, cover to part 4. Run through gen.py, which defines the helpers.
+# Slides of FastAPI 4강, cover to part 4. Run through gen.py, which defines the helpers.
 
 CUR = [""]
 _sec = sec
@@ -46,7 +46,7 @@ PATHN = lno("s132", '@app.get("/menus/{menu_id}")')      # 25 in the end code
 # cover
 # =====================================================================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#9FB6D0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 파이썬 백엔드 4강</p>',
+       '<p style="font-size:28px;font-weight:700;color:#9FB6D0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · FastAPI 4강</p>',
        f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">경로와 쿼리<br>매개변수</h1>',
        '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">주소에 담긴 값을<br>함수가 받아요</p>']
 CV = [(250, "/menus/", "3", "#F2B66D", "menu_id: int", "3", "cov-a"), (600, "/menus", "?maxPrice=5000", "#C4B2FF", "maxPrice", "5000", "cov-b")]
@@ -326,7 +326,7 @@ W("hint_int", o, "같은 코드에 : int 하나만 붙였어요. 저장하고 �
 
 # compare the three kinds of hints
 o = [sec("hint_cmp")] + head(P3, "같은 타입 힌트인데, FastAPI는 바꾸고 검사까지 해요")
-cols = [("", 290), ("파이썬 백엔드 1강 · 파이썬 함수", 476), ("오늘 · FastAPI 매개변수", 500), ("React 4강 · TypeScript", 462)]
+cols = [("", 290), ("FastAPI 1강 · 파이썬 함수", 476), ("오늘 · FastAPI 매개변수", 500), ("React 4강 · TypeScript", 462)]
 CR = [("모양", C("price: int", HINT), C("menu_id: int", HINT), C("price: number", BL)),
       ("언제 검사하나요", "검사하지 않아요", "요청이 올 때마다", "실행 전에 tsc와 VS Code가"),
       ("틀린 값이 오면", "그대로 실행돼요", "422로 막아요. 함수는 안 불려요", "빨간 밑줄과 빌드 오류"),

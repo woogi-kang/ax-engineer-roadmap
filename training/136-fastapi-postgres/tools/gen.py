@@ -1,4 +1,4 @@
-"""Generates every slide of the deck "PostgreSQL에 저장하기" (파이썬 백엔드 8강) and slides/deck.json.
+"""Generates every slide of the deck "PostgreSQL에 저장하기" (FastAPI 8강) and slides/deck.json.
 
 Story: 7강 ended with a full menu CRUD kept in two Python lists. Saving main.py makes `fastapi dev` restart the server
 process, and the 유자차 just registered and its order are gone. The lists live only in that process's memory; 1강's

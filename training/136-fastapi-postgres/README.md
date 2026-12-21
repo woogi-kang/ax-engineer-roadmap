@@ -1,4 +1,4 @@
-# 파이썬 백엔드 8강 · PostgreSQL에 저장하기
+# FastAPI 8강 · PostgreSQL에 저장하기
 
 > 7강에서 만든 카페 API는 메뉴와 주문을 파이썬 리스트에 담아서, `main.py`를 저장해 서버가 다시 켜지면 등록한 메뉴와 주문이 사라져요. 이번 강의는 Docker와 데이터베이스 7강의 `my-pg` 컨테이너, `shop_demo` 데이터베이스에 표 두 개(`menus`, `orders`)를 만들고, SQL 9강의 psycopg로 경로 함수를 하나씩 SQL로 바꿔요. 연결은 `get_conn`과 `Depends`로 요청마다 빌려 쓰고, 요청 하나가 트랜잭션 하나가 되는 것과 외래 키 오류를 `try`/`except`로 잡는 법까지 봐요.
 
@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/136-fastapi-postgres/fastapi-postgres-slides.html) · [PDF 받기](https://axroadmap.com/decks/136-fastapi-postgres/fastapi-postgres-slides.pdf) | [파이썬 백엔드 7강 · 메뉴 CRUD와 REST](../135-fastapi-crud) | [파이썬 백엔드 9강 · React와 Next.js에 붙이기](../137-fastapi-frontend) |
+| [브라우저로 열기](https://axroadmap.com/decks/136-fastapi-postgres/fastapi-postgres-slides.html) · [PDF 받기](https://axroadmap.com/decks/136-fastapi-postgres/fastapi-postgres-slides.pdf) | [FastAPI 7강 · 메뉴 CRUD와 REST](../135-fastapi-crud) | [FastAPI 9강 · React와 Next.js에 붙이기](../137-fastapi-frontend) |
 
 <!-- /curriculum:top -->
 
@@ -22,9 +22,9 @@
 
 ## 시작하기 전에
 
-- 파이썬 백엔드 7강까지 만든 `~/cafe-api`(메뉴 CRUD, 주문, `uv run fastapi dev`)에서 이어서 해요.
+- FastAPI 7강까지 만든 `~/cafe-api`(메뉴 CRUD, 주문, `uv run fastapi dev`)에서 이어서 해요.
 - Docker와 데이터베이스 7강의 `my-pg` 컨테이너(비밀번호 `cafe1234`, `-p 5432:5432`)와 `shop_demo` 데이터베이스, SQL 2강의 IDENTITY와 REFERENCES, SQL 8강의 트랜잭션, SQL 9강의 psycopg(DSN, `with psycopg.connect`, `dict_row`, `%s`)를 배운 것으로 써요.
-- 파이썬 백엔드 1강의 `try`/`except`, 2강의 curl, 6강의 `HTTPException`을 다시 써요.
+- FastAPI 1강의 `try`/`except`, 2강의 curl, 6강의 `HTTPException`을 다시 써요.
 - 터미널은 셋을 써요. 서버(`uv run fastapi dev`), 손님(curl), psql이에요.
 
 ## 구성
@@ -398,6 +398,6 @@ Mac에서 `flock`이 없으면 다른 작업이 8000번과 `shop_demo`를 쓰지
 
 <!-- curriculum:nav -->
 
-[← 이전: 파이썬 백엔드 7강 · 메뉴 CRUD와 REST](../135-fastapi-crud) · [커리큘럼](../README.md) · [다음: 파이썬 백엔드 9강 · React와 Next.js에 붙이기 →](../137-fastapi-frontend)
+[← 이전: FastAPI 7강 · 메뉴 CRUD와 REST](../135-fastapi-crud) · [커리큘럼](../README.md) · [다음: FastAPI 9강 · React와 Next.js에 붙이기 →](../137-fastapi-frontend)
 
 <!-- /curriculum:nav -->

@@ -1,4 +1,4 @@
-# 파이썬 백엔드 5강 · POST와 Pydantic으로 주문 받기
+# FastAPI 5강 · POST와 Pydantic으로 주문 받기
 
 > 4강까지 만든 `~/cafe-api`는 메뉴를 내주기만 해요. 2강에서 연습 서버에 보낸 주문 요청을 그대로 보내면 `404 Not Found`예요. 이번 챕터는 같은 서버에 `POST /orders`를 더해서 주문을 받아요. 주문은 주소가 아니라 요청 본문에 JSON으로 오고, Pydantic의 `BaseModel`로 본문 모양을 적어 두면 FastAPI가 검사해서 객체로 건네줘요. `Field`로 잔 수의 기본값과 범위를 정하고, 틀린 본문에 오는 422를 읽는 법까지 봐요.
 
@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/133-fastapi-body/fastapi-body-slides.html) · [PDF 받기](https://axroadmap.com/decks/133-fastapi-body/fastapi-body-slides.pdf) | [파이썬 백엔드 4강 · 경로와 쿼리 매개변수](../132-fastapi-params) | [파이썬 백엔드 6강 · 응답 모델과 상태 코드](../134-fastapi-errors) |
+| [브라우저로 열기](https://axroadmap.com/decks/133-fastapi-body/fastapi-body-slides.html) · [PDF 받기](https://axroadmap.com/decks/133-fastapi-body/fastapi-body-slides.pdf) | [FastAPI 4강 · 경로와 쿼리 매개변수](../132-fastapi-params) | [FastAPI 6강 · 응답 모델과 상태 코드](../134-fastapi-errors) |
 
 <!-- /curriculum:top -->
 
@@ -23,8 +23,8 @@
 
 ## 시작하기 전에
 
-- 파이썬 백엔드 4강 끝의 `~/cafe-api`에서 시작해요. `main.py`에 메뉴 네 개, `GET /`, `GET /menus`(쿼리 `maxPrice`), `GET /menus/{menu_id}`가 있어요.
-- 파이썬 백엔드 1강의 타입 힌트와 `json.loads`, 2강의 요청 네 칸(시작 줄, 헤더, 빈 줄, 본문)과 curl의 `-X` `-H` `-d` `--json`, 3강의 `uv run fastapi dev`와 `/docs`, 4강의 경로·쿼리 매개변수와 422를 배운 것으로 써요. 클래스와 상속은 파이썬 프로그래밍 13~16강, `res.ok`는 React 14강이에요.
+- FastAPI 4강 끝의 `~/cafe-api`에서 시작해요. `main.py`에 메뉴 네 개, `GET /`, `GET /menus`(쿼리 `maxPrice`), `GET /menus/{menu_id}`가 있어요.
+- FastAPI 1강의 타입 힌트와 `json.loads`, 2강의 요청 네 칸(시작 줄, 헤더, 빈 줄, 본문)과 curl의 `-X` `-H` `-d` `--json`, 3강의 `uv run fastapi dev`와 `/docs`, 4강의 경로·쿼리 매개변수와 422를 배운 것으로 써요. 클래스와 상속은 파이썬 프로그래밍 13~16강, `res.ok`는 React 14강이에요.
 - 새로 설치할 것은 없어요. Pydantic은 3강에서 `uv add "fastapi[standard]"`로 같이 깔렸어요.
 - 터미널은 두 개를 써요. 하나는 `~/cafe-api`에서 `uv run fastapi dev`로 서버를 켜 두고, 다른 하나에서 curl을 쳐요.
 - Windows는 Git Bash에서 쳐요. PowerShell의 `curl`은 다른 명령이라 `-X` `-d`를 못 알아들어요.
@@ -383,6 +383,6 @@ node ../tools/playshots.js fastapi-body-slides.html played
 
 <!-- curriculum:nav -->
 
-[← 이전: 파이썬 백엔드 4강 · 경로와 쿼리 매개변수](../132-fastapi-params) · [커리큘럼](../README.md) · [다음: 파이썬 백엔드 6강 · 응답 모델과 상태 코드 →](../134-fastapi-errors)
+[← 이전: FastAPI 4강 · 경로와 쿼리 매개변수](../132-fastapi-params) · [커리큘럼](../README.md) · [다음: FastAPI 6강 · 응답 모델과 상태 코드 →](../134-fastapi-errors)
 
 <!-- /curriculum:nav -->

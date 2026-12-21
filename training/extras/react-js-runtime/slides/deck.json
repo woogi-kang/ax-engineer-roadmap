@@ -1,0 +1,85 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-09T12:00:00Z"
+  },
+  "lists": "js",
+  "title": "JavaScript 런타임과 비동기의 원리",
+  "order": [
+    "cover",
+    "toc",
+    "why",
+    "why2",
+    "why3",
+    "big",
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "l1",
+    "l2",
+    "l3",
+    "l4",
+    "m1",
+    "m2",
+    "m3",
+    "m4",
+    "m5",
+    "a1",
+    "a2",
+    "a3",
+    "a4",
+    "a5",
+    "a6",
+    "x1",
+    "r1",
+    "r2",
+    "recap"
+  ],
+  "sections": {
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "p1": {
+      "description": "왜 필요한가",
+      "start": "why"
+    },
+    "p2": {
+      "description": "콜 스택",
+      "start": "s1"
+    },
+    "p3": {
+      "description": "이벤트 루프와 태스크 큐",
+      "start": "l1"
+    },
+    "p4": {
+      "description": "마이크로태스크와 Promise",
+      "start": "m1"
+    },
+    "p5": {
+      "description": "async와 await가 하는 일",
+      "start": "a1"
+    },
+    "p6": {
+      "description": "함정과 실제 상황",
+      "start": "x1"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "recap"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

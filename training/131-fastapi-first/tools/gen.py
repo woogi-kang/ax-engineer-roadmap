@@ -1,4 +1,4 @@
-"""Generates every slide of the deck "첫 FastAPI 서버" (파이썬 백엔드 3강) and slides/deck.json.
+"""Generates every slide of the deck "첫 FastAPI 서버" (FastAPI 3강) and slides/deck.json.
 
 Story: React 13강 served menus.json with `uv run python -m http.server 8000`; an order sent there by POST gets
 501 Unsupported method. 2강's practice server (cafe_server.py) takes the order, but it is 191 lines of standard library

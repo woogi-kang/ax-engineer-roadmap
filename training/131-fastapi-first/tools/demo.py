@@ -1,4 +1,4 @@
-"""Runs every command of 파이썬 백엔드 3강 (첫 FastAPI 서버) for real and saves the outputs to tools/out/res.json.
+"""Runs every command of FastAPI 3강 (첫 FastAPI 서버) for real and saves the outputs to tools/out/res.json.
 
 - Each program runs on its own pseudo terminal (100 columns, colors on as in a student's terminal), the way a student's terminal shows it. Ctrl+C is the byte
   0x03 written to that terminal, so the program gets SIGINT the same way as from the keyboard.

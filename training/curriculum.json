@@ -25,7 +25,7 @@
      "groups": [{"title": "시작하기", "from": "113", "to": "113"}, {"title": "데이터베이스", "from": "114", "to": "114"}, {"title": "로그인과 파일", "from": "115", "to": "116"}]},
     {"title": "Firebase", "summary": "Next.js 카페 앱을 Firebase에 붙여 메뉴를 Firestore 문서로 옮기고, 로그인한 손님이 자기 주문만 보게 하고, 주문 현황을 실시간으로 받아요.",
      "groups": [{"title": "시작하기", "from": "117", "to": "117"}, {"title": "데이터베이스", "from": "118", "to": "118"}, {"title": "로그인과 실시간", "from": "119", "to": "120"}]},
-    {"title": "파이썬 백엔드", "summary": "예외 처리와 파일, 타입 힌트를 채우고 HTTP를 읽은 뒤, FastAPI로 카페 API 서버를 만들어 PostgreSQL에 저장하고 React와 Next.js에 붙여요.",
+    {"title": "FastAPI", "summary": "예외 처리와 파일, 타입 힌트를 채우고 HTTP를 읽은 뒤, FastAPI로 카페 API 서버를 만들어 PostgreSQL에 저장하고 React와 Next.js에 붙여요.",
      "groups": [{"title": "API 서버 준비", "from": "129", "to": "130"}, {"title": "FastAPI 기초", "from": "131", "to": "134"}, {"title": "CRUD와 데이터베이스", "from": "135", "to": "136"}, {"title": "화면에 붙이기", "from": "137", "to": "137"}]}
   ],
   "chapters": [
@@ -386,7 +386,19 @@
      "slides": "terminal-path-help-slides.html"},
     {"dir": "agent-harness", "title": "AI 에이전트 하네스 만들기", "related": ["09-python-uv"],
      "summary": "Claude Code로 보는 규칙 파일(CLAUDE.md, AGENTS.md), 도구와 MCP, 권한과 훅, 검사, 스킬, 서브에이전트. 프롬프트, 컨텍스트, 루프, 그래프로 넓어진 AI 엔지니어링의 흐름",
-     "slides": "agent-harness-slides.html"}
+     "slides": "agent-harness-slides.html"},
+    {"dir": "react-how-web-works", "title": "웹은 어떻게 동작하는가", "related": ["54-html-basics", "60-css-basics", "74-js-dom", "82-react-structure", "92-react-fetch"],
+     "summary": "주소를 치고 Enter를 누르면 화면이 뜨기까지. URL과 DNS, 클라이언트와 서버, 글자로 된 요청과 응답, 상태 코드, DOM·CSSOM·렌더 트리·레이아웃·페인트, JS가 화면을 바꾸는 원리, 정적 사이트에서 서버 렌더링과 SPA로 바뀐 까닭",
+     "slides": "react-how-web-works-slides.html"},
+    {"dir": "react-why", "title": "왜 React인가", "related": ["74-js-dom", "75-js-events", "85-react-components", "88-react-state-effect", "89-react-function-props"],
+     "summary": "명령형에서 선언형으로. DOM을 직접 고치던 방법의 한계, 화면 = f(state), 웹 화면을 바꾸는 방법의 역사(jQuery, 양방향 연결, 통째로 다시 그리기), 컴포넌트와 단방향 흐름, React가 대신 치르는 비용",
+     "slides": "react-why-slides.html"},
+    {"dir": "react-internals", "title": "React는 내부에서 무엇을 하는가", "related": ["86-react-props", "87-react-lists", "88-react-state-effect", "89-react-function-props", "90-react-filter", "93-react-loading-error"],
+     "summary": "버튼 한 번에 일어나는 계기, 렌더, 커밋, effect. 가상 DOM과 재조정, key의 원리, state 스냅샷과 batching, 훅이 순서에 의존하는 이유, effect는 바깥과 맞추는 일",
+     "slides": "react-internals-slides.html"},
+    {"dir": "react-js-runtime", "title": "JavaScript 런타임과 비동기의 원리", "related": ["78-js-async", "93-react-loading-error"],
+     "summary": "콜 스택, 기다림을 맡는 브라우저와 Node, 태스크 큐와 마이크로태스크 큐, 이벤트 루프 한 바퀴, Promise와 async/await가 하는 일, async 함수 밖의 try가 catch를 못 하는 이유",
+     "slides": "react-js-runtime-slides.html"}
   ],
   "projects": [
     {"dir": "git-study-notes", "title": "스터디 노트 레포 둘이서 만들기", "level": "기초", "hours": 3,
@@ -407,6 +419,7 @@
     {"dir": "used-car-ml", "title": "중고차 가격 예측과 빨리 팔릴 차 고르기", "level": "응용", "hours": 3,
      "goal": "중고차 연습 데이터로 가격을 맞히는 회귀 모델과 30일 안에 팔릴 차를 고르는 분류 모델을 만들고 처음 보는 데이터로 채점해요",
      "review": [{"from": "48", "to": "53"}]},
+    {"dir": "flea-market", "title": "골목 플리마켓 안내 페이지", "level": "기초", "hours": 3, "goal": "행사 소개, 판매자 목록, 시간표, 참가 신청 폼이 있는 두 쪽짜리 안내 페이지를 칸 태그로 짓고, CSS로 꾸며 휴대폰 폭에도 맞춰요", "review": [{"from": "54", "to": "65"}]},
     {"dir": "vocab-quiz", "title": "영단어 퀴즈 카드", "level": "기초", "hours": 3,
      "goal": "단어 배열로 퀴즈 카드를 그리고, 입력한 답을 채점하고, Promise로 불러온 단어장으로 점수를 매기는 페이지를 만들어요",
      "review": [{"from": "66", "to": "78"}]},

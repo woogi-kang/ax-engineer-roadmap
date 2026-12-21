@@ -1,4 +1,4 @@
-"""Runs every command of 파이썬 백엔드 4강 (경로와 쿼리 매개변수) for real and saves the outputs to tools/out/res.json.
+"""Runs every command of FastAPI 4강 (경로와 쿼리 매개변수) for real and saves the outputs to tools/out/res.json.
 
 - The project is made the way students make it: `uv init --no-package cafe-api`, `uv add "fastapi[standard]"`,
   then main.py starts as tag s131 of the answer repo and ends as tag s132 (checked byte for byte at the end).

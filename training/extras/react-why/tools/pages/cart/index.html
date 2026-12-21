@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>우리 카페</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>우리 카페</h1>
+      <span id="badge">0잔</span>
+    </header>
+    <main>
+      <div class="menus">
+        <button data-name="아메리카노" data-price="4500">
+          아메리카노 담기
+        </button>
+        <button data-name="라떼" data-price="5000">라떼 담기</button>
+        <button data-name="모카" data-price="5500">모카 담기</button>
+      </div>
+      <h2>장바구니</h2>
+      <ul id="list"></ul>
+      <div class="row">
+        <span id="total">합계 0원</span>
+        <button id="remove">마지막 잔 빼기</button>
+      </div>
+    </main>
+    <script src="main.js"></script>
+  </body>
+</html>

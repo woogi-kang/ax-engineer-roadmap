@@ -1,4 +1,4 @@
-"""Generates every slide of the deck "응답 모델과 상태 코드" (파이썬 백엔드 6강) and slides/deck.json.
+"""Generates every slide of the deck "응답 모델과 상태 코드" (FastAPI 6강) and slides/deck.json.
 
 Story: 5강 ended with a server that takes orders in the body. Sent the wrong things, it still says 200 to all of them:
 menu 99 and the sold-out latte become orders, GET /menus/9 answers 200 with a message, and a new order is 200 instead of

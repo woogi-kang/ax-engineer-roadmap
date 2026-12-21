@@ -312,7 +312,7 @@ for k, (when, what, code_, c) in enumerate(RCP):
 o.append(f'<div{STAGGER(1, 70)} style="position:absolute;left:96px;top:200px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
 W("recap", o, "오늘 배운 것을 언제 쓰는지로 정리해요. 개발 중에 Vite 앱에서 API를 부를 때는 proxy로 같은 출처를 만들어요. 화면과 API 주소가 다른 채로 서비스할 때는 서버의 CORSMiddleware에 화면 출처를 적어요. 허락 표시가 붙는지는 curl -i에 Origin 헤더를 붙여 확인해요. 화면에서 주문을 보낼 때는 2강의 fetch POST 모양 그대로 보내고, 서버가 거절하면 detail을 보여 줘요. 처음 그릴 메뉴판은 서버 컴포넌트에서 끝까지 적은 주소로 받아요.")
 
-o = [sec("map")] + H("파이썬 백엔드 정리", "1강부터 9강까지: 파일에서 화면까지 이어졌어요")
+o = [sec("map")] + H("FastAPI 정리", "1강부터 9강까지: 파일에서 화면까지 이어졌어요")
 STG = [("파일", "1강", ["예외 처리", "파일과 JSON", "타입 힌트"], GRAY),
        ("HTTP", "2강", ["curl과 메서드", "상태 코드", "REST 주소"], REQ),
        ("FastAPI", "3~7강", ["첫 FastAPI와 /docs", "경로·쿼리 매개변수", "POST와 BaseModel", "상태 코드와 HTTPException", "메뉴 CRUD"], SRV),
@@ -330,7 +330,7 @@ for k, (nm, rng, items, c) in enumerate(STG):
 o.append(f'<div{rise(2)} style="position:absolute;left:96px;top:780px;width:1728px;height:150px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:2px solid {LINE};display:flex;flex-direction:row;align-items:center;gap:28px;padding:0 36px">'
          + p(f"font-size:28px;font-weight:700;color:{RC};white-space:nowrap", "다음에 배울 것")
          + p(f"font-size:27px;line-height:1.45;color:{INK};word-break:keep-all", "오늘 뺀 로그인(쿠키와 인증)과 배포는 뒤 과목에서 다뤄요. ~/cafe-api는 그때도 이어서 써요.") + '</div>')
-W("map", o, "파이썬 백엔드 과목을 한 장으로 정리해요. 1강에서 파이썬으로 파일에 주문을 저장했고, 2강에서 손님과 서버가 주고받는 HTTP를 curl로 읽었어요. 3강부터 7강까지 FastAPI로 그 서버를 직접 만들었어요. 경로와 쿼리, POST와 BaseModel, 상태 코드와 HTTPException, 메뉴 CRUD 순서였어요. 8강에서 메모리 대신 PostgreSQL에 저장해서 서버를 다시 켜도 주문이 남게 했고, 오늘 9강에서 그 API를 React와 Next.js 화면에 붙였어요. 메뉴판은 파일에서 시작해 데이터베이스까지 왔고, 화면은 같은 메뉴를 API로 받아요. 오늘 다루지 않은 쿠키, 로그인, credentials, 배포와 환경 변수는 뒤 과목에서 다뤄요.")
+W("map", o, "FastAPI 과목을 한 장으로 정리해요. 1강에서 파이썬으로 파일에 주문을 저장했고, 2강에서 손님과 서버가 주고받는 HTTP를 curl로 읽었어요. 3강부터 7강까지 FastAPI로 그 서버를 직접 만들었어요. 경로와 쿼리, POST와 BaseModel, 상태 코드와 HTTPException, 메뉴 CRUD 순서였어요. 8강에서 메모리 대신 PostgreSQL에 저장해서 서버를 다시 켜도 주문이 남게 했고, 오늘 9강에서 그 API를 React와 Next.js 화면에 붙였어요. 메뉴판은 파일에서 시작해 데이터베이스까지 왔고, 화면은 같은 메뉴를 API로 받아요. 오늘 다루지 않은 쿠키, 로그인, credentials, 배포와 환경 변수는 뒤 과목에서 다뤄요.")
 
 # ---------- order and toc ----------
 PARTS = [("Warning", RED, "왜 막히나요", "why", "why_log"), ("Lightbulb", CLI, "큰 그림", "big", "allow"),
