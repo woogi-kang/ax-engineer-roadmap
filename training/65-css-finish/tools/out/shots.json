@@ -1,0 +1,971 @@
+{
+ "s0h1": [
+  {
+   "selector": "h1",
+   "line": 145,
+   "media": [],
+   "props": [
+    {
+     "name": "font-size",
+     "value": "2.5rem",
+     "parsedOk": true,
+     "state": "used"
+    }
+   ]
+  },
+  {
+   "selector": "h1",
+   "line": 11,
+   "media": [],
+   "props": [
+    {
+     "name": "color",
+     "value": "#2459c9",
+     "parsedOk": true,
+     "state": "used"
+    },
+    {
+     "name": "font-size",
+     "value": "44px",
+     "parsedOk": true,
+     "state": "overridden"
+    }
+   ]
+  },
+  {
+   "selector": "*",
+   "line": 71,
+   "media": [],
+   "props": [
+    {
+     "name": "box-sizing",
+     "value": "border-box",
+     "parsedOk": true,
+     "state": "used"
+    }
+   ]
+  }
+ ],
+ "s0h1CS": {
+  "fontSize": "40px",
+  "color": "rgb(36, 89, 201)"
+ },
+ "endRoot": [
+  [
+   "--main",
+   "#2459c9"
+  ],
+  [
+   "--band",
+   "#e5ecfa"
+  ],
+  [
+   "--gap",
+   "32px"
+  ]
+ ],
+ "endGap1100": {
+  "rowGap": "32px"
+ },
+ "navA": [
+  {
+   "selector": "nav a",
+   "line": 65,
+   "media": [],
+   "props": [
+    {
+     "name": "display",
+     "value": "block",
+     "parsedOk": true,
+     "state": "used"
+    },
+    {
+     "name": "padding",
+     "value": "4px 14px",
+     "parsedOk": true,
+     "state": "used"
+    },
+    {
+     "name": "border-radius",
+     "value": "8px",
+     "parsedOk": true,
+     "state": "used"
+    },
+    {
+     "name": "color",
+     "value": "var(--main)",
+     "parsedOk": true,
+     "state": "used"
+    },
+    {
+     "name": "text-decoration",
+     "value": "none",
+     "parsedOk": true,
+     "state": "used"
+    },
+    {
+     "name": "transition",
+     "value": "background-color 0.2s",
+     "parsedOk": true,
+     "state": "used"
+    }
+   ]
+  },
+  {
+   "selector": "*",
+   "line": 14,
+   "media": [],
+   "props": [
+    {
+     "name": "box-sizing",
+     "value": "border-box",
+     "parsedOk": true,
+     "state": "used"
+    }
+   ]
+  }
+ ],
+ "endGap390": {
+  "rowGap": "24px"
+ },
+ "hoverNav": {
+  "backgroundColor": "rgb(36, 89, 201)",
+  "color": "rgb(255, 255, 255)"
+ },
+ "hoverCard": {
+  "borderTopColor": "rgb(36, 89, 201)"
+ },
+ "eSpace": {
+  "backgroundColor": "rgba(0, 0, 0, 0)",
+  "color": "rgb(36, 89, 201)"
+ },
+ "eTypo": {
+  "backgroundColor": "rgba(0, 0, 0, 0)"
+ },
+ "eTypoRules": [
+  {
+   "selector": "header",
+   "line": 43,
+   "media": [],
+   "props": [
+    {
+     "name": "grid-area",
+     "value": "header",
+     "parsedOk": true,
+     "state": "used"
+    },
+    {
+     "name": "padding",
+     "value": "var(--gap)",
+     "parsedOk": true,
+     "state": "used"
+    },
+    {
+     "name": "background-color",
+     "value": "var(--bnad)",
+     "parsedOk": true,
+     "state": "used"
+    },
+    {
+     "name": "border-radius",
+     "value": "0 0 var(--radius) var(--radius)",
+     "parsedOk": true,
+     "state": "used"
+    }
+   ]
+  },
+  {
+   "selector": "*",
+   "line": 14,
+   "media": [],
+   "props": [
+    {
+     "name": "box-sizing",
+     "value": "border-box",
+     "parsedOk": true,
+     "state": "used"
+    }
+   ]
+  }
+ ],
+ "eNovar": {
+  "backgroundColor": "rgba(0, 0, 0, 0)"
+ },
+ "eNovarRules": [
+  {
+   "selector": "header",
+   "line": 43,
+   "media": [],
+   "props": [
+    {
+     "name": "grid-area",
+     "value": "header",
+     "parsedOk": true,
+     "state": "used"
+    },
+    {
+     "name": "padding",
+     "value": "var(--gap)",
+     "parsedOk": true,
+     "state": "used"
+    },
+    {
+     "name": "background-color",
+     "value": "--band",
+     "parsedOk": false,
+     "state": "invalid"
+    },
+    {
+     "name": "border-radius",
+     "value": "0 0 var(--radius) var(--radius)",
+     "parsedOk": true,
+     "state": "used"
+    }
+   ]
+  },
+  {
+   "selector": "*",
+   "line": 14,
+   "media": [],
+   "props": [
+    {
+     "name": "box-sizing",
+     "value": "border-box",
+     "parsedOk": true,
+     "state": "used"
+    }
+   ]
+  }
+ ],
+ "eScope": {
+  "backgroundColor": "rgba(0, 0, 0, 0)"
+ },
+ "eScopeHeader": "#3f5873",
+ "eOrder": {
+  "gridTemplateColumns": "1032px"
+ },
+ "eOrderRules": [
+  {
+   "selector": ".cards",
+   "line": 118,
+   "media": [],
+   "props": [
+    {
+     "name": "display",
+     "value": "grid",
+     "parsedOk": true,
+     "state": "used"
+    },
+    {
+     "name": "grid-template-columns",
+     "value": "1fr",
+     "parsedOk": true,
+     "state": "used"
+    },
+    {
+     "name": "gap",
+     "value": "16px",
+     "parsedOk": true,
+     "state": "used"
+    }
+   ]
+  },
+  {
+   "selector": ".cards",
+   "line": 21,
+   "media": [
+    "(width >= 900px)"
+   ],
+   "props": [
+    {
+     "name": "grid-template-columns",
+     "value": "repeat(3, 1fr)",
+     "parsedOk": true,
+     "state": "overridden"
+    }
+   ]
+  },
+  {
+   "selector": ".cards",
+   "line": 6,
+   "media": [
+    "(width >= 600px)"
+   ],
+   "props": [
+    {
+     "name": "grid-template-columns",
+     "value": "repeat(2, 1fr)",
+     "parsedOk": true,
+     "state": "overridden"
+    }
+   ]
+  },
+  {
+   "selector": "*",
+   "line": 40,
+   "media": [],
+   "props": [
+    {
+     "name": "box-sizing",
+     "value": "border-box",
+     "parsedOk": true,
+     "state": "used"
+    }
+   ]
+  }
+ ],
+ "trans": {
+  "in": [
+   [
+    0,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    15,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    31,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    48,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    66,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    81,
+    "rgba(36, 89, 201, 0.07)"
+   ],
+   [
+    98,
+    "rgba(36, 89, 201, 0.22)"
+   ],
+   [
+    115,
+    "rgba(36, 89, 201, 0.408)"
+   ],
+   [
+    131,
+    "rgba(36, 89, 201, 0.576)"
+   ],
+   [
+    148,
+    "rgba(36, 89, 201, 0.706)"
+   ],
+   [
+    165,
+    "rgba(36, 89, 201, 0.804)"
+   ],
+   [
+    181,
+    "rgba(36, 89, 201, 0.875)"
+   ],
+   [
+    198,
+    "rgba(36, 89, 201, 0.925)"
+   ],
+   [
+    215,
+    "rgba(36, 89, 201, 0.96)"
+   ],
+   [
+    231,
+    "rgba(36, 89, 201, 0.984)"
+   ],
+   [
+    248,
+    "rgba(36, 89, 201, 0.996)"
+   ],
+   [
+    265,
+    "rgb(36, 89, 201)"
+   ],
+   [
+    281,
+    "rgb(36, 89, 201)"
+   ],
+   [
+    298,
+    "rgb(36, 89, 201)"
+   ],
+   [
+    315,
+    "rgb(36, 89, 201)"
+   ],
+   [
+    331,
+    "rgb(36, 89, 201)"
+   ],
+   [
+    348,
+    "rgb(36, 89, 201)"
+   ],
+   [
+    365,
+    "rgb(36, 89, 201)"
+   ],
+   [
+    381,
+    "rgb(36, 89, 201)"
+   ],
+   [
+    398,
+    "rgb(36, 89, 201)"
+   ],
+   [
+    415,
+    "rgb(36, 89, 201)"
+   ]
+  ],
+  "out": [
+   [
+    0,
+    "rgb(36, 89, 201)"
+   ],
+   [
+    0,
+    "rgb(36, 89, 201)"
+   ],
+   [
+    13,
+    "rgba(36, 89, 201, 0.93)"
+   ],
+   [
+    30,
+    "rgba(36, 89, 201, 0.78)"
+   ],
+   [
+    46,
+    "rgba(36, 89, 201, 0.592)"
+   ],
+   [
+    63,
+    "rgba(36, 89, 201, 0.424)"
+   ],
+   [
+    80,
+    "rgba(36, 89, 201, 0.294)"
+   ],
+   [
+    97,
+    "rgba(36, 89, 201, 0.196)"
+   ],
+   [
+    113,
+    "rgba(36, 89, 201, 0.125)"
+   ],
+   [
+    130,
+    "rgba(36, 89, 201, 0.075)"
+   ],
+   [
+    147,
+    "rgba(36, 89, 201, 0.04)"
+   ],
+   [
+    163,
+    "rgba(36, 89, 201, 0.016)"
+   ],
+   [
+    180,
+    "rgba(36, 89, 201, 0.004)"
+   ],
+   [
+    196,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    213,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    230,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    247,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    263,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    280,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    296,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    313,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    330,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    346,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    363,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    380,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    397,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    413,
+    "rgba(0, 0, 0, 0)"
+   ]
+  ]
+ },
+ "notrans": {
+  "in": [
+   [
+    0,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    15,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    31,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    48,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    65,
+    "rgb(36, 89, 201)"
+   ],
+   [
+    81,
+    "rgb(36, 89, 201)"
+   ],
+   [
+    98,
+    "rgb(36, 89, 201)"
+   ],
+   [
+    114,
+    "rgb(36, 89, 201)"
+   ],
+   [
+    131,
+    "rgb(36, 89, 201)"
+   ],
+   [
+    148,
+    "rgb(36, 89, 201)"
+   ],
+   [
+    164,
+    "rgb(36, 89, 201)"
+   ],
+   [
+    181,
+    "rgb(36, 89, 201)"
+   ],
+   [
+    198,
+    "rgb(36, 89, 201)"
+   ],
+   [
+    214,
+    "rgb(36, 89, 201)"
+   ],
+   [
+    231,
+    "rgb(36, 89, 201)"
+   ],
+   [
+    248,
+    "rgb(36, 89, 201)"
+   ],
+   [
+    264,
+    "rgb(36, 89, 201)"
+   ],
+   [
+    281,
+    "rgb(36, 89, 201)"
+   ],
+   [
+    298,
+    "rgb(36, 89, 201)"
+   ],
+   [
+    314,
+    "rgb(36, 89, 201)"
+   ],
+   [
+    331,
+    "rgb(36, 89, 201)"
+   ],
+   [
+    348,
+    "rgb(36, 89, 201)"
+   ],
+   [
+    364,
+    "rgb(36, 89, 201)"
+   ],
+   [
+    381,
+    "rgb(36, 89, 201)"
+   ],
+   [
+    398,
+    "rgb(36, 89, 201)"
+   ],
+   [
+    414,
+    "rgb(36, 89, 201)"
+   ]
+  ],
+  "out": [
+   [
+    0,
+    "rgb(36, 89, 201)"
+   ],
+   [
+    1,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    12,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    29,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    46,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    62,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    79,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    95,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    112,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    129,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    146,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    162,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    179,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    196,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    212,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    229,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    245,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    262,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    279,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    295,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    312,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    329,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    345,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    362,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    379,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    396,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    412,
+    "rgba(0, 0, 0, 0)"
+   ]
+  ]
+ },
+ "etrans": {
+  "in": [
+   [
+    0,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    16,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    31,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    48,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    65,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    81,
+    "rgba(36, 89, 201, 0.07)"
+   ],
+   [
+    98,
+    "rgba(36, 89, 201, 0.22)"
+   ],
+   [
+    115,
+    "rgba(36, 89, 201, 0.408)"
+   ],
+   [
+    131,
+    "rgba(36, 89, 201, 0.576)"
+   ],
+   [
+    148,
+    "rgba(36, 89, 201, 0.706)"
+   ],
+   [
+    164,
+    "rgba(36, 89, 201, 0.804)"
+   ],
+   [
+    181,
+    "rgba(36, 89, 201, 0.875)"
+   ],
+   [
+    198,
+    "rgba(36, 89, 201, 0.925)"
+   ],
+   [
+    215,
+    "rgba(36, 89, 201, 0.96)"
+   ],
+   [
+    231,
+    "rgba(36, 89, 201, 0.984)"
+   ],
+   [
+    248,
+    "rgba(36, 89, 201, 0.996)"
+   ],
+   [
+    265,
+    "rgba(36, 89, 201, 1)"
+   ],
+   [
+    281,
+    "rgb(36, 89, 201)"
+   ],
+   [
+    298,
+    "rgb(36, 89, 201)"
+   ],
+   [
+    315,
+    "rgb(36, 89, 201)"
+   ],
+   [
+    331,
+    "rgb(36, 89, 201)"
+   ],
+   [
+    348,
+    "rgb(36, 89, 201)"
+   ],
+   [
+    365,
+    "rgb(36, 89, 201)"
+   ],
+   [
+    381,
+    "rgb(36, 89, 201)"
+   ],
+   [
+    398,
+    "rgb(36, 89, 201)"
+   ],
+   [
+    415,
+    "rgb(36, 89, 201)"
+   ]
+  ],
+  "out": [
+   [
+    0,
+    "rgb(36, 89, 201)"
+   ],
+   [
+    0,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    13,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    30,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    46,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    63,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    80,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    96,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    113,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    130,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    146,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    163,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    180,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    196,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    213,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    230,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    246,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    263,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    280,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    296,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    313,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    330,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    346,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    363,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    380,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    396,
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    413,
+    "rgba(0, 0, 0, 0)"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,95 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-11-09T06:00:00Z"
+  },
+  "lists": "css",
+  "title": "예외 처리, 파일, 타입 힌트",
+  "order": [
+    "cover",
+    "toc",
+    "ready",
+    "w-lost",
+    "w-crash",
+    "w-type",
+    "w-big",
+    "t-min",
+    "t-flow",
+    "t-kind",
+    "t-many",
+    "t-finally",
+    "t-raise",
+    "t-compare",
+    "f-write",
+    "f-open",
+    "f-with",
+    "f-modes",
+    "f-read",
+    "f-notfound",
+    "j-why",
+    "j-dump",
+    "j-load",
+    "j-compare",
+    "j-cycle",
+    "h-min",
+    "h-who",
+    "h-types",
+    "h-none",
+    "h-class",
+    "e-over",
+    "e-file",
+    "e-json",
+    "e-broad",
+    "x-store",
+    "x-orders",
+    "x-sum",
+    "trouble",
+    "cheatsheet"
+  ],
+  "sections": {
+    "intro": {
+      "description": "들어가기",
+      "start": "ready"
+    },
+    "p1": {
+      "description": "왜 필요한가",
+      "start": "w-lost"
+    },
+    "p2": {
+      "description": "try와 except",
+      "start": "t-min"
+    },
+    "p3": {
+      "description": "파일 읽고 쓰기",
+      "start": "f-write"
+    },
+    "p4": {
+      "description": "JSON 파일",
+      "start": "j-why"
+    },
+    "p5": {
+      "description": "타입 힌트",
+      "start": "h-min"
+    },
+    "p6": {
+      "description": "오류와 실제 상황",
+      "start": "e-over"
+    },
+    "trouble": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

@@ -1,0 +1,22 @@
+<section id="range" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#1F6FEB">미디어 쿼리</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:52px;font-weight:700;line-height:1.2;color:#1D2330">옛 글의 min-width와 오늘 쓰는 width >=는 같은 뜻이에요</h2>
+<p style="position:absolute;left:96px;top:220px;font-size:26px;font-weight:700;color:#6A7180">오늘 쓰는 모양</p>
+<p style="position:absolute;left:680px;top:220px;font-size:26px;font-weight:700;color:#6A7180">옛 모양 (검색하면 많이 나와요)</p>
+<p style="position:absolute;left:1440px;top:220px;font-size:26px;font-weight:700;color:#6A7180">뜻</p>
+<div data-build-in="rise order 1" style="position:absolute;left:96px;top:280px;width:1728px;height:130px;border-top:2px solid #E1DED6"></div>
+<p data-build-in="rise order 1" style="position:absolute;left:96px;top:320px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;font-weight:700;color:#2459C9;white-space:nowrap">(width &gt;= 600px)</p>
+<p data-build-in="rise order 1" style="position:absolute;left:680px;top:322px;width:740px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:27px;font-weight:700;color:#6A7180;line-height:1.45">(min-width: 600px)</p>
+<p data-build-in="rise order 1" style="position:absolute;left:1440px;top:320px;font-size:30px;font-weight:700;color:#1D2330;white-space:nowrap">창 폭이 600px 이상</p>
+<div data-build-in="rise order 2" style="position:absolute;left:96px;top:430px;width:1728px;height:130px;border-top:2px solid #E1DED6"></div>
+<p data-build-in="rise order 2" style="position:absolute;left:96px;top:470px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;font-weight:700;color:#2459C9;white-space:nowrap">(width &lt;= 599px)</p>
+<p data-build-in="rise order 2" style="position:absolute;left:680px;top:472px;width:740px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:27px;font-weight:700;color:#6A7180;line-height:1.45">(max-width: 599px)</p>
+<p data-build-in="rise order 2" style="position:absolute;left:1440px;top:470px;font-size:30px;font-weight:700;color:#1D2330;white-space:nowrap">창 폭이 599px 이하</p>
+<div data-build-in="rise order 3" style="position:absolute;left:96px;top:580px;width:1728px;height:130px;border-top:2px solid #E1DED6"></div>
+<p data-build-in="rise order 3" style="position:absolute;left:96px;top:620px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;font-weight:700;color:#2459C9;white-space:nowrap">(600px &lt;= width &lt; 900px)</p>
+<p data-build-in="rise order 3" style="position:absolute;left:680px;top:622px;width:740px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:27px;font-weight:700;color:#6A7180;line-height:1.45">(min-width: 600px) and (max-width: 899px)</p>
+<p data-build-in="rise order 3" style="position:absolute;left:1440px;top:620px;font-size:30px;font-weight:700;color:#1D2330;white-space:nowrap">600 이상 900 미만</p>
+<p data-build-in="rise order 4" style="position:absolute;left:96px;top:760px;width:1728px;font-size:28px;line-height:1.55;color:#4A5262;word-break:keep-all">부등호 모양은 Chrome, Edge, Safari, Firefox 모두 2023년부터 읽어요. 이 덱은 MDN 문서처럼 부등호 모양으로 적어요.</p>
+<div id="why" data-build-in="rise order 5" style="position:absolute;left:96px;top:958px;max-width:1560px;height:76px;box-sizing:border-box;border-radius:14px;background:#FFFFFF;border:2px solid #E1DED6;border-left:10px solid #1F6FEB;display:flex;flex-direction:row;align-items:center;gap:22px;padding:0 30px 0 24px"><p style="font-size:26px;font-weight:900;color:#1F6FEB;white-space:nowrap">왜 이렇게 쓰나요?</p><p style="font-size:27px;line-height:1.35;color:#1D2330;word-break:keep-all;white-space:nowrap">부등호로 쓰면 이상과 이하를 수학처럼 바로 읽을 수 있어서 min과 max를 헷갈리지 않아요.</p></div>
+<aside>검색하면 min-width 콜론 600px처럼 적은 글이 훨씬 많이 나와요. 오래 써 온 모양이에요. min-width는 창 폭의 최소가 600이라는 뜻이라 width &gt;= 600px과 같아요. max-width는 최대라서 width &lt;= 이에요. 두 조건을 한 번에 쓰려면 옛 모양은 and로 이어야 하는데, 부등호 모양은 600px &lt;= width &lt; 900px처럼 한 줄로 적어요. 지금 MDN 문서는 부등호 모양으로 설명하고, 2023년부터 주요 브라우저가 모두 읽어요. 남의 코드에서 min-width를 보면 같은 뜻으로 읽으면 돼요.</aside>
+</section>

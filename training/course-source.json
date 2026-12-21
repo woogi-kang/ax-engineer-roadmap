@@ -64,6 +64,10 @@
     "59-html-semantic": "2026-12-01",
     "60-css-basics": "2026-12-01",
     "61-css-box-model": "2026-12-01",
+    "62-css-flex": "2026-12-20",
+    "63-css-grid": "2026-12-20",
+    "64-css-responsive": "2026-12-20",
+    "65-css-finish": "2026-12-20",
     "66-js-values": "2026-12-02",
     "67-js-conditions": "2026-12-02",
     "68-js-loops": "2026-12-02",
@@ -124,6 +128,8 @@
     "125-secrets-sharing": "2026-12-17",
     "126-undo-after-push": "2026-12-17",
     "127-history-search": "2026-12-17",
-    "128-mixed-os-team": "2026-12-17"
+    "128-mixed-os-team": "2026-12-17",
+    "129-python-errors-files": "2026-12-20",
+    "130-http-rest": "2026-12-20"
   }
 }

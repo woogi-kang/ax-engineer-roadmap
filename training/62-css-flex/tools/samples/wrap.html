@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>flex-wrap</title>
+    <style>
+      body {
+        font-family: "Noto Sans KR", sans-serif;
+        line-height: 1.6;
+        color: #1d2330;
+        margin: 0;
+        padding: 24px;
+        background: #ffffff;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      .wrap {
+        border: 3px dashed #2459c9;
+        margin-bottom: 28px;
+      }
+      .box {
+        background-color: #f7e9cf;
+        border: 2px solid #b26a00;
+        padding: 8px 16px;
+      }
+      .cap {
+        font-family: monospace;
+        font-size: 15px;
+        color: #4a5262;
+        margin: 0 0 4px;
+      }
+      .n,
+      .w {
+        display: flex;
+        gap: 12px;
+      }
+      .w {
+        flex-wrap: wrap;
+      }
+      .box {
+        width: 220px;
+      }
+    </style>
+  </head>
+  <body>
+    <p class="cap">flex-wrap: nowrap; (기본값)</p>
+    <div class="wrap n"><div class="box">카페라테</div><div class="box">아메리카노</div><div class="box">녹차라테</div><div class="box">초코라테</div><div class="box">바닐라라테</div><div class="box">레몬티</div></div>
+    <p class="cap">flex-wrap: wrap;</p>
+    <div class="wrap w"><div class="box">카페라테</div><div class="box">아메리카노</div><div class="box">녹차라테</div><div class="box">초코라테</div><div class="box">바닐라라테</div><div class="box">레몬티</div></div>
+  </body>
+</html>

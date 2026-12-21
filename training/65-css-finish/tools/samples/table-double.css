@@ -1,0 +1,158 @@
+/* 1. 변수: 색과 크기를 한곳에 */
+:root {
+  --main: #2459c9;
+  --band: #e5ecfa;
+  --text: #1d2330;
+  --sub: #4a5262;
+  --line: #c9ced8;
+  --bg: #f6f5f1;
+  --dark: #3f5873;
+  --radius: 16px;
+  --gap: 24px;
+}
+
+/* 2. 기본: 모든 태그와 body */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0 auto;
+  max-width: 1080px;
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  color: var(--text);
+  line-height: 1.7;
+  background-color: var(--bg);
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "header"
+    "main"
+    "aside"
+    "footer";
+  gap: var(--gap);
+}
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 50%;
+}
+h2 {
+  font-size: 1.75rem;
+}
+
+/* 3. 머리와 메뉴 */
+header {
+  grid-area: header;
+  padding: var(--gap);
+  background-color: var(--band);
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+h1 {
+  color: var(--main);
+  font-size: 2.5rem;
+}
+.hello {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--sub);
+}
+nav ul {
+  display: flex;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+nav a {
+  display: block;
+  padding: 4px 14px;
+  border-radius: 8px;
+  color: var(--main);
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+nav a:hover {
+  background-color: var(--main);
+  color: #ffffff;
+}
+
+/* 4. 본문 */
+main {
+  grid-area: main;
+  padding: var(--gap);
+}
+section {
+  margin-bottom: 32px;
+}
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--gap);
+}
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+article {
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background-color: #ffffff;
+  padding: 16px 20px;
+  transition: border-color 0.2s;
+}
+article:hover {
+  border-color: var(--main);
+}
+#contact {
+  color: #b26a00;
+}
+th,
+td {
+  border: 1px solid var(--line);
+  padding: 6px 12px;
+}
+
+/* 5. 옆 칸과 바닥 */
+aside {
+  grid-area: aside;
+  align-self: start;
+  border-left: 6px solid #a23b72;
+  background-color: #f6e7ef;
+  padding: 8px 20px;
+}
+footer {
+  grid-area: footer;
+  padding: var(--gap);
+  text-align: center;
+  background-color: var(--dark);
+  color: #ffffff;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+/* 6. 화면 폭 (11강): 항상 맨 아래 */
+@media (width >= 600px) {
+  .intro {
+    flex-direction: row;
+    align-items: center;
+  }
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (width >= 900px) {
+  :root {
+    --gap: 32px;
+  }
+  body {
+    grid-template-columns: 1fr 260px;
+    grid-template-areas:
+      "header header"
+      "main aside"
+      "footer footer";
+  }
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

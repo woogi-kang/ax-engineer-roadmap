@@ -370,5 +370,23 @@
   },
   "128-mixed-os-team/mixed-os-team-slides.pdf": {
     "htmlSha256": "b451b74fb807225d74b488be92b42a47fdb7f3be928923f8bb43cebe8dc88982"
+  },
+  "62-css-flex/css-flex-slides.pdf": {
+    "htmlSha256": "07b147dea0dc83bde7fa032620c52ba20c375c1d1cefa3f779c17656d3ec1e07"
+  },
+  "63-css-grid/css-grid-slides.pdf": {
+    "htmlSha256": "af7fc831ee1ad284fd3848113a2fd7f8f7c91054e08d43300278abb4dda90469"
+  },
+  "64-css-responsive/css-responsive-slides.pdf": {
+    "htmlSha256": "e6d9c631a3af08c8f2751c8b3a9910dcc9b53fe57dd7ca9771af45ef42a58b7a"
+  },
+  "65-css-finish/css-finish-slides.pdf": {
+    "htmlSha256": "42a850836ed5f969585752b827aa068c50620791914cd4ba54aa9e5d2ff419b9"
+  },
+  "129-python-errors-files/python-errors-files-slides.pdf": {
+    "htmlSha256": "f43ad9271a502121c953af8ee683c51035394294f1ed740e65b3c2e573569492"
+  },
+  "130-http-rest/http-rest-slides.pdf": {
+    "htmlSha256": "0874b575d2bfe7a2480768ad7228eac7adbfe38a3f649ae560c27f0df09e7ef4"
   }
 }
