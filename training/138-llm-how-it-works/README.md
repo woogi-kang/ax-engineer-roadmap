@@ -8,7 +8,7 @@
 
 <!-- /curriculum:top -->
 
-> 모델 응답 칸은 Ollama 0.40.25와 Qwen3 4B Instruct 2507(Q4_K_M)로 실제로 받은 결과예요. 같은 모델이라도 버전과 컴퓨터에 따라 답 글자는 조금씩 달라요. 설치 출력과 모델 이름이 틀렸을 때의 오류 두 칸(`⟦응답 대기: …⟧`)은 강사 Mac에서 채워요.
+> 모델 응답 칸은 Ollama 0.40.25와 Qwen3 4B Instruct 2507(Q4_K_M)로 실제로 받은 결과예요. 같은 모델이라도 버전과 컴퓨터에 따라 답 글자는 조금씩 달라요. 설치 출력과 모델 이름이 틀렸을 때의 오류 두 칸은 Mac에서 받은 결과예요.
 
 ## 학습 목표
 
@@ -272,7 +272,7 @@ ollama run qwen3:4b-instruct-2507-q4_K_M "합정동 우리 카페 영업시간�
 <details>
 <summary>응답 채우기와 파일 구조</summary>
 
-응답 칸은 강사 Mac에서 채워요. Ollama를 켜고 `qwen3:4b-instruct-2507-q4_K_M`를 받은 뒤 이 폴더에서 실행해요.
+응답을 다시 받으려면 Ollama를 켜고 `qwen3:4b-instruct-2507-q4_K_M`를 받은 뒤 이 폴더에서 실행해요.
 
 ```bash
 uv run --with ollama tools/gen_responses.py
@@ -283,7 +283,7 @@ python3 ../tools/fill_llm_responses.py 138-llm-how-it-works
 
 - Mac에서 확인할 것: `brew install ollama`와 `brew services start ollama` 출력, 서버가 꺼졌을 때와 없는 모델일 때의 실제 오류 문구, `--verbose` 출력 줄 이름.
 - 버전: Ollama 0.40.25(2026-12-20 Docker Hub 이미지 기준).
-- 응답은 2026-12-21 클라우드 작업 컴퓨터의 Ollama 0.40.25 컨테이너에서 받았어요. 모델 파일은 Ollama 라이브러리 대신 Docker Hub `ai/qwen3:4b-instruct-2507-q4_K_M`(같은 Qwen3 4B Instruct 2507 Q4_K_M GGUF)이에요. Mac에서 라이브러리 모델로 다시 돌리면 답 글자가 조금 다를 수 있어요. 남은 두 칸(138-01, 138-10)은 Mac에서 `gen_responses.py`를 돌려 채워요.
+- 응답은 2026-12-21 클라우드 작업 컴퓨터의 Ollama 0.40.25 컨테이너에서 받았어요. 모델 파일은 Ollama 라이브러리 대신 Docker Hub `ai/qwen3:4b-instruct-2507-q4_K_M`(같은 Qwen3 4B Instruct 2507 Q4_K_M GGUF)이에요. Mac에서 라이브러리 모델로 다시 돌리면 답 글자가 조금 다를 수 있어요. 설치 출력(138-01)과 없는 모델 오류(138-10) 두 칸은 같은 날 강사 Mac의 Ollama 0.40.25로 받았어요.
 
 </details>
 
