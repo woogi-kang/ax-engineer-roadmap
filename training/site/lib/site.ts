@@ -2,6 +2,8 @@
 export const NAME = "AX Engineer Roadmap";
 export const CONTACT = "woogi@memoriz.net";
 export const COPYRIGHT = "메모리즈(강태욱)";
+export const GITHUB_REPO = "woogi-kang/ax-engineer-roadmap";
+export const REPO_URL = `https://github.com/${GITHUB_REPO}`;
 
 /** 머리글 메뉴: [키, 이름, 주소] */
 export const MENU = [

@@ -19,7 +19,7 @@ import { libCounts, stageCount } from "@/lib/home";
 import { library } from "@/lib/library";
 import { roadmap } from "@/lib/roadmap";
 import { CORE_KEYWORDS, courseJsonLd, pageMeta } from "@/lib/seo";
-import { stageShort } from "@/lib/site";
+import { REPO_URL, stageShort } from "@/lib/site";
 import "./pathways.css";
 
 export const metadata: Metadata = pageMeta({
@@ -158,6 +158,7 @@ export default function Home() {
           <Link href="/cases/">사례·자료 ({caseTotal}건)</Link>
           <Link href="/library/jobs/">채용 현황</Link>
           <Link href="/updates/">최근 소식</Link>
+          <a href={REPO_URL} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         </nav>
 
         <div className="showcase-stage">
