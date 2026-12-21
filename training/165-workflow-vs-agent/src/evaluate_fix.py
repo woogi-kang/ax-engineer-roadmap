@@ -23,6 +23,7 @@ def rule_check(text: str) -> list[str]:
 
 
 draft = ask(WRITER, review)
+passed = False
 for round_no in range(1, 4):
     print(f"[{round_no}회] {draft}")
     problems = rule_check(draft)
@@ -32,9 +33,11 @@ for round_no in range(1, 4):
             f"리뷰: {review}\n답글: {draft}", schema=Review))
         if judged.good:
             print("  통과")
+            passed = True
             break
         problems = [judged.feedback]
     print("  고칠 점:", " / ".join(problems))
     draft = ask(WRITER, f"리뷰: {review}\n지난 답글: {draft}\n고칠 점: {' '.join(problems)}\n고친 답글만 써요.")
-else:
+
+if not passed:
     print("세 번 고쳐도 통과하지 못해서 사람에게 넘겨요.")
