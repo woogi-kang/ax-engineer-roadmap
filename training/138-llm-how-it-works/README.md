@@ -47,7 +47,11 @@ ollama pull qwen3:4b-instruct-2507-q4_K_M
 ```
 
 ```
-⟦응답 대기: 138-01⟧
+ollama version is 0.40.25
+pulling b72accf9724e: 100% ▕██████████████████▏  487 B
+verifying sha256 digest
+writing manifest
+success
 ```
 
 ## 구성
@@ -260,7 +264,7 @@ ollama run qwen3:4b-instruct-2507-q4_K_M "합정동 우리 카페 영업시간�
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |
 | `Error: could not connect to ollama server, run 'ollama serve' to start it` | Ollama 서버가 꺼져 있어요 | macOS는 `brew services start ollama`, Windows는 시작 메뉴에서 Ollama를 켜요 |
-| ⟦응답 대기: 138-10⟧ | 받지 않은 모델 이름이에요 | `ollama list`로 이름을 확인하고 `ollama pull`로 받아요 |
+| `Error: pull model manifest: file does not exist` | 받지 않은 모델 이름이에요 | `ollama list`로 이름을 확인하고 `ollama pull`로 받아요 |
 | 답이 아주 느려요 | 메모리가 모자라 디스크를 같이 써요 | 다른 프로그램을 닫거나 더 작은 모델(`qwen3:1.7b`)을 받아요 |
 
 ## 강사용
