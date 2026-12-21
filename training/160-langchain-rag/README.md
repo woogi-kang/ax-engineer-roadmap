@@ -1,0 +1,284 @@
+# LangChain과 LangGraph 3강 · LangChain으로 RAG
+
+> RAG 과목에서 직접 짠 일을 LangChain 부품으로 다시 해요. 같은 매뉴얼 조각 18개를 같은 `vdb` 컨테이너에 넣되, 표 만들기와 임베딩과 `INSERT`는 `PGVectorStore`가, 찾기는 리트리버가, 답과 출처는 2강의 프롬프트 틀과 구조화 출력이 맡아요. 결과는 RAG 4강의 거리, 5강의 답과 같게 나와요. 그래서 이 강의는 "새로 배우기"보다 "직접 짠 것과 나란히 놓고 무엇을 대신해 주는지 보기"예요.
+
+<!-- curriculum:top -->
+
+(python3 tools/build_readme.py가 채워요)
+
+<!-- /curriculum:top -->
+
+> 모델 응답 칸은 Ollama 0.40.25와 Qwen3 4B Instruct 2507(Q4_K_M), 임베딩 모델 `qwen3-embedding:0.6b`, `langchain` 1.7.0, `langchain-ollama` 1.2.0, `langchain-postgres` 0.0.19로 실제로 받은 결과예요. 같은 모델이라도 버전과 컴퓨터에 따라 답 글자는 조금씩 달라요.
+
+## 학습 목표
+
+- `PGEngine`과 `PGVectorStore`로 pgvector 표를 만들고 `Document`를 넣어요.
+- 만든 표를 `psql`로 열어 RAG 4강에서 손으로 만든 표와 비교해요.
+- `similarity_search_with_score()`와 `filter`로 찾고, RAG 4강·6강의 SQL과 같은 일임을 확인해요.
+- `as_retriever()`로 찾기를 부품으로 만들고, 프롬프트 틀과 구조화 출력에 이어 출처 달린 답을 받아요.
+- 부품이 대신해 주는 것과 여전히 내가 정해야 하는 것(조각 나누기, 프롬프트, 검사)을 나눠 말해요.
+
+## 시작하기 전에
+
+| 할 일 | 강의 |
+| --- | :---: |
+| 매뉴얼 조각 나누기, `source`와 `no` 꼬리표 | RAG 3강 |
+| pgvector `vdb` 컨테이너, `<=>` 코사인 거리 | RAG 4강 |
+| 출처 달린 답, "없음" 규칙 | RAG 5강 |
+| `WHERE source = …`로 거르기 | RAG 6강 |
+| `ChatPromptTemplate`, `prompt \| model`, `with_structured_output` | 2강 |
+
+RAG 4강의 `vdb` 컨테이너가 꺼져 있으면 켜요.
+
+```bash
+docker start vdb
+```
+
+## 구성
+
+슬라이드는 응답을 채운 뒤 만들어요. 쪽 번호는 계획이에요.
+
+| 파트 | 쪽 | 내용 |
+| --- | :---: | --- |
+| 들어가기 | 3~5 | RAG 과목 코드 다시 보기, 부품 세 개(저장소, 리트리버, 체인) |
+| 1 · 넣기 | 6~11 | `PGEngine`, 표 만들기, `Document`, `add_documents` |
+| 2 · 표 열어 보기 | 12~14 | `\d lc_chunks`, RAG 4강 표와 비교, 인덱스 |
+| 3 · 찾기 | 15~20 | `similarity_search_with_score`, 같은 거리, `filter` |
+| 4 · 답하기 | 21~26 | `as_retriever`, 자료 칸 만들기, 구조화 출력 |
+| 5 · 비교와 오류 | 27~30 | 직접 짠 코드와 나란히, 표 없음 오류, 해요체 이탈 |
+| 6 · 실제 상황 | 31~33 | 저장소 바꿔 끼우기, 손으로 짠 SQL이 나은 때 |
+| 정리 | 34 | 한 장 요약 |
+
+## 핵심 개념
+
+| RAG 과목 (직접) | LangChain |
+| --- | --- |
+| `CREATE TABLE chunks (… embedding vector(1024))` | `engine.init_vectorstore_table(…, vector_size=1024)` |
+| `ollama.embed()` 뒤 `INSERT` | `store.add_documents(docs)` |
+| `ORDER BY embedding <=> %s LIMIT 3` | `store.similarity_search_with_score(질문, k=3)` |
+| `WHERE source = %s` | `filter={"source": "allergy.md"}` |
+| `search()` 함수 | `store.as_retriever(search_kwargs={"k": 3})` |
+| `format=Answer.model_json_schema()` 뒤 검사 | `prompt \| model.with_structured_output(Answer)` |
+
+- **저장소(vector store)**: 조각을 임베딩과 함께 넣고 뜻으로 찾는 부품이에요. `PGVectorStore`는 pgvector용이고, 다른 벡터 DB용 저장소로 바꿔도 `add_documents`, `similarity_search` 이름은 같아요.
+- **`Document`**: 조각 글자(`page_content`)와 꼬리표(`metadata`)를 묶은 객체예요. RAG 3강의 딕셔너리와 같은 정보예요.
+- **리트리버(retriever)**: "질문을 넣으면 조각 목록이 나온다"는 모양만 약속한 부품이에요. 저장소가 바뀌어도 체인 쪽 코드는 그대로예요.
+
+## 실습
+
+이 강의 폴더의 [src](./src)와 [data](./data)를 프로젝트 폴더에 복사해요. `data/manual`과 `src/chunks.py`는 RAG 5강과 같아요.
+
+```bash
+uv add langchain langchain-ollama langchain-postgres "psycopg[binary]"
+```
+
+### 1. 표 만들고 넣기
+
+[src/store.py](./src/store.py)는 연결, 표 만들기, 저장소 열기를 모아 둔 파일이에요.
+
+```python
+CONN = "postgresql+psycopg://postgres:cafe1234@localhost:5432/postgres"
+TABLE = "lc_chunks"
+
+engine = PGEngine.from_connection_string(url=CONN)
+embeddings = OllamaEmbeddings(model="qwen3-embedding:0.6b")
+
+
+def make_table() -> None:
+    engine.drop_table(TABLE)
+    engine.init_vectorstore_table(
+        table_name=TABLE,
+        vector_size=1024,
+        metadata_columns=[Column("source", "TEXT"), Column("no", "INTEGER")],
+    )
+
+
+def open_store() -> PGVectorStore:
+    return PGVectorStore.create_sync(
+        engine=engine, table_name=TABLE, embedding_service=embeddings, metadata_columns=["source", "no"]
+    )
+```
+
+- 연결 주소 앞의 `postgresql+psycopg`는 "psycopg 3으로 연결한다"는 뜻이에요. 주소, 비밀번호, 포트는 RAG 4강과 같아요.
+- RAG 4강의 `chunks` 표는 건드리지 않게 새 이름 `lc_chunks`를 써요.
+- `metadata_columns`로 꼬리표를 따로 칸으로 만들면 6강처럼 `WHERE`로 거를 수 있어요.
+
+[src/load.py](./src/load.py)는 조각을 `Document`로 바꿔 넣어요.
+
+```python
+docs = [
+    Document(page_content=c["content"], metadata={"source": c["source"], "no": c["no"]})
+    for c in all_chunks()
+]
+ids = store.add_documents(docs)  # 임베딩 만들기와 INSERT를 한 번에 해요.
+```
+
+```bash
+uv run load.py
+```
+
+```
+넣은 조각: 18
+첫 조각: {'source': 'allergy.md', 'no': 1} 라떼와 바닐라 라떼에는 우유가 들어가요. 우유 대신 귀
+```
+
+RAG 4강에서 임베딩을 받고 `INSERT`를 반복하던 부분이 `add_documents()` 한 줄이 됐어요.
+
+### 2. 만든 표 열어 보기
+
+부품이 무엇을 만들었는지 `psql`로 확인해요.
+
+```bash
+docker exec -it vdb psql -U postgres -c '\d lc_chunks'
+```
+
+```
+                      Table "public.lc_chunks"
+       Column       |     Type     | Collation | Nullable | Default 
+--------------------+--------------+-----------+----------+---------
+ langchain_id       | uuid         |           | not null | 
+ content            | text         |           | not null | 
+ embedding          | vector(1024) |           | not null | 
+ source             | text         |           |          | 
+ no                 | integer      |           |          | 
+ langchain_metadata | json         |           |          | 
+Indexes:
+    "lc_chunks_pkey" PRIMARY KEY, btree (langchain_id)
+```
+
+- 칸 구성은 RAG 4강과 거의 같아요. `id` 대신 `langchain_id`(uuid), 꼬리표 칸 밖의 꼬리표를 담는 `langchain_metadata`가 더 있어요.
+- 인덱스는 기본 키 하나뿐이에요. RAG 4강에서 직접 만든 HNSW 인덱스는 없어요. 조각 18개는 인덱스 없이도 빠르지만, 조각이 수만 개가 되면 `store.apply_vector_index(HNSWIndex())`로 만들어요.
+
+### 3. 찾기
+
+[src/search.py](./src/search.py)는 RAG 4강의 세 질문을 그대로 물어요.
+
+```python
+for doc, distance in store.similarity_search_with_score(question, k=3):
+    print(f"  {distance:.3f}  {doc.metadata['source']} {doc.metadata['no']}번  {doc.page_content[:30]}")
+```
+
+```bash
+uv run search.py
+```
+
+```
+질문: 와이파이 비밀번호는 어디서 봐요?
+  0.510  seats.md 1번  2층 창가 자리에는 콘센트가 있어요. 와이파이 이름은 
+  0.798  seats.md 3번  반려동물은 1층 테라스 자리에서만 함께하실 수 있어요.
+  0.833  hours.md 2번  마지막 주문은 문 닫기 30분 전까지 받아요.
+
+질문: 생일인 달에 할인이 있나요?
+  0.366  points.md 3번  생일이 있는 달에는 케이크 한 조각을 20% 할인해 드
+  0.574  hours.md 3번  매달 첫째 월요일은 정기 휴무예요. 정기 휴무가 공휴일
+  0.679  refund.md 2번  이미 드신 음료는 환불하지 않아요. 결제를 잘못한 경우
+
+질문: 애기 데리고 가도 되나요?
+  0.673  seats.md 3번  반려동물은 1층 테라스 자리에서만 함께하실 수 있어요.
+  0.688  refund.md 3번  케이크와 빵은 포장을 뜯지 않았다면 구매 다음 날까지 
+  0.692  points.md 1번  음료 한 잔에 도장 하나를 찍어 드려요. 도장 열 개를
+
+== 알레르기 안내에서만 ==
+  {'source': 'allergy.md', 'no': 2} 치즈 케이크와 스콘에는 밀과 달걀이 들어가요. 아몬드 
+  {'source': 'allergy.md', 'no': 3} 레몬 에이드와 아메리카노에는 주요 알레르기 재료가 들어
+```
+
+- 거리 숫자가 RAG 4강과 같아요(와이파이 0.510, 생일 0.366). 같은 임베딩 모델과 같은 `<=>` 코사인 거리를 쓰니까요. 부품은 SQL을 대신 써 줄 뿐 찾는 방법은 바꾸지 않아요.
+- "애기" 질문은 4강처럼 1등부터 엉뚱해요. 부품을 바꿔도 찾기의 약점은 그대로라서, RAG 6강의 거르기와 섞기가 여전히 필요해요.
+- `filter={"source": "allergy.md"}`는 6강의 `WHERE source = 'allergy.md'`와 같은 일이에요.
+
+### 4. 리트리버로 답하기
+
+[src/rag_chain.py](./src/rag_chain.py)는 RAG 5강의 `answer()`를 부품으로 다시 짠 코드예요.
+
+```python
+retriever = open_store().as_retriever(search_kwargs={"k": 3})
+chain = prompt | model.with_structured_output(Answer)
+
+
+def answer(question: str) -> Answer:
+    docs = retriever.invoke(question)
+    text = "\n".join(
+        f'<doc id="{d.metadata["source"]}#{d.metadata["no"]}">\n{d.page_content}\n</doc>' for d in docs
+    )
+    return chain.invoke({"docs": text, "question": question, "not_found": NOT_FOUND})
+```
+
+프롬프트 틀의 지시 세 줄은 RAG 5강과 같아요. "없음" 문장은 `{not_found}` 빈칸으로 넣었어요.
+
+```bash
+uv run rag_chain.py
+```
+
+```
+질문: 와이파이 비밀번호는 어디서 봐요?
+답: 영수증 아래쪽에 적혀 있어요.
+출처: seats.md#1
+
+질문: 생일인 달에 할인이 있나요?
+답: 예, 생일이 있는 달에는 케이크 한 조각을 20% 할인해 드려요. 회원 앱에 생일을 등록해 두셔야 해요.
+출처: points.md#3
+
+질문: 케이크를 어제 샀는데 오늘 바꿀 수 있어요?
+답: 포장을 뜯지 않았다면 구매 다음 날까지 교환 가능해요. 교환 가능하니 오늘은 가능합니다.
+출처: refund.md#3
+
+질문: 주차할 곳 있어요?
+답: 매뉴얼에 없는 내용이에요. 직원에게 여쭤봐 주세요.
+출처: (없음)
+```
+
+- 출처 네 개가 RAG 5강과 같아요. 주차 질문에는 정해 둔 문장으로 답했어요.
+- 세 번째 답의 끝 문장이 "가능합니다"로 해요체를 벗어났어요. 5강에서는 같은 질문에 해요체로 답했어요. 부품을 바꾸면 모델에 들어가는 글자가 조금 달라지고, 같은 모델이라도 답이 흔들려요. 그래서 RAG 7강처럼 평가 질문을 돌려서 바뀐 뒤에도 괜찮은지 확인해요.
+- 자료 칸 만들기(`<doc id=…>`)와 출처 검사는 여전히 내 코드예요. 부품은 찾기와 묻기를 줄여 줄 뿐, 무엇을 넣고 무엇을 믿을지는 정해 주지 않아요.
+
+## 명령어 요약
+
+| 코드 | 하는 일 |
+| --- | --- |
+| `PGEngine.from_connection_string(url="postgresql+psycopg://…")` | DB 연결 |
+| `engine.init_vectorstore_table(표, vector_size=1024, metadata_columns=[Column(…)])` | 표 만들기 |
+| `engine.drop_table(표)` | 표 지우기 |
+| `PGVectorStore.create_sync(engine=…, table_name=…, embedding_service=…)` | 저장소 열기 |
+| `Document(page_content=…, metadata={…})` | 조각과 꼬리표 묶기 |
+| `store.add_documents(docs)` | 임베딩하고 넣기 |
+| `store.similarity_search_with_score(질문, k=3)` | 조각과 거리 찾기 |
+| `store.similarity_search(질문, k=2, filter={"source": …})` | 꼬리표로 거르고 찾기 |
+| `store.as_retriever(search_kwargs={"k": 3})`, `retriever.invoke(질문)` | 리트리버 |
+
+## 문제 해결
+
+| 메시지·증상 | 원인 | 해결 |
+| --- | --- | --- |
+| `ValueError: Id column, langchain_id, does not exist.` | 표가 아직 없어요. 칸 이야기를 하지만 실제로는 표가 없다는 뜻이에요 | `uv run load.py`로 표부터 만들어요 |
+| `sqlalchemy.exc.OperationalError: (psycopg.OperationalError) connection failed: … Connection refused` | `vdb` 컨테이너가 꺼져 있어요 | `docker start vdb` |
+| `filter`를 줬는데 결과가 비어요 | `metadata_columns`에 없는 꼬리표로 걸렀어요 | 표를 만들 때와 저장소를 열 때 두 곳 모두 꼬리표 칸 이름을 적어요 |
+| 거리가 RAG 4강과 달라요 | 임베딩 모델이나 조각 나누기가 달라요 | `qwen3-embedding:0.6b`와 RAG 3강의 `chunks.py`를 같이 써요 |
+| `load.py`를 두 번 돌렸더니 조각이 두 배예요 | `add_documents`는 같은 글자도 새 줄로 넣어요 | 이 예제는 `make_table()`이 표를 지우고 다시 만들어요. 실제로는 조각마다 정해진 `ids`를 넘겨요 |
+
+## 강사용
+
+<details>
+<summary>응답 채우기와 파일 구조</summary>
+
+```bash
+docker start vdb
+uv run --with langchain==1.7.0 --with langchain-ollama==1.2.0 --with langchain-postgres==0.0.19 --with "psycopg[binary]" tools/gen_responses.py
+python3 ../tools/fill_llm_responses.py 160-langchain-rag
+```
+
+- 응답은 2026-12-21 클라우드 작업 컴퓨터의 Ollama 0.40.25 컨테이너와 `pgvector/pgvector:pg18` 컨테이너(PostgreSQL 18.7, pgvector 1.0.0)에서 받았어요. 모델 파일은 Docker Hub `ai/qwen3:4b-instruct-2507-q4_K_M`이에요.
+- `langchain-postgres`는 0.0.x라 이름이 자주 바뀌어요. 옛 `PGVector` 클래스 예제가 인터넷에 많지만 이 강의는 `PGEngine`과 `PGVectorStore`를 써요. 덱을 만들 때 최신 문서와 다시 맞춰요.
+- `langchain-postgres` 0.0.19는 `pgvector` 파이썬 패키지 0.3.6을 함께 설치해요. RAG 과목에서 쓴 0.5.1과 다르니 같은 프로젝트에 섞지 말고 강의 폴더마다 따로 설치해요.
+- 문제 해결의 `ValueError`와 `OperationalError`는 같은 날 실제로 낸 문구예요. 꼬리표 칸에 없는 이름으로 거르면 빈 목록이 나오는 것, `add_documents`를 두 번 하면 같은 글자가 두 줄 들어가는 것도 확인했어요.
+- 문서 불러오기(loader)와 글자 나누기(text splitter) 부품은 다루지 않아요. 조각 나누기는 RAG 3강의 `chunks.py`를 그대로 써서 결과를 비교하기 쉽게 했어요.
+
+</details>
+
+---
+
+<!-- curriculum:nav -->
+
+(python3 tools/build_readme.py가 채워요)
+
+<!-- /curriculum:nav -->

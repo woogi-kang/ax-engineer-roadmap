@@ -1,0 +1,11 @@
+                      Table "public.lc_chunks"
+       Column       |     Type     | Collation | Nullable | Default 
+--------------------+--------------+-----------+----------+---------
+ langchain_id       | uuid         |           | not null | 
+ content            | text         |           | not null | 
+ embedding          | vector(1024) |           | not null | 
+ source             | text         |           |          | 
+ no                 | integer      |           |          | 
+ langchain_metadata | json         |           |          | 
+Indexes:
+    "lc_chunks_pkey" PRIMARY KEY, btree (langchain_id)
