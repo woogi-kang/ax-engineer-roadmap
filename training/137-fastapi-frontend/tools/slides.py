@@ -31,8 +31,8 @@ cov = [f'<section id="cover" data-transition="fade" style="background:{INK};colo
        '<p style="font-size:28px;font-weight:700;color:#9FB6D0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 파이썬 백엔드 9강</p>',
        f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">React와 Next.js에<br>붙이기</h1>',
        '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">서버는 답했는데 브라우저가 막았어요<br>다리를 놓거나, 허락 표시를 달아요</p>']
-cov.append(nbox(1100, 190, 320, 130, "브라우저", "#7FA6F2", ":5173", 2, fill="#252C3A", subc="#C9D2E3", mono=False))
-cov.append(nbox(1480, 190, 320, 130, "FastAPI", "#5BC48A", ":8000", 2, fill="#252C3A", subc="#C9D2E3"))
+cov.append(nbox(1100, 190, 700, 130, "브라우저", "#7FA6F2", ":5173", 2, fill="#252C3A", subc="#C9D2E3", mono=False))
+cov.append(nbox(1100, 770, 700, 130, "FastAPI", "#5BC48A", ":8000", 2, fill="#252C3A", subc="#C9D2E3"))
 cov.append(arrow(1260, 330, 1260, 760, "#E79A2C", 3, 5, 20))
 cov.append(arrow(1640, 760, 1640, 330, "#4FC1C8", 4, 5, 20, dash=True))
 cov.append(svgpath("cov-req", "M1260,340 L1260,520"))
@@ -57,7 +57,7 @@ o.append(ed.html())
 i_f = ed.find("fetch(")
 o.append(ed.tint(1, i_f, 1, REQ, 0.25))
 x_, y_, w_, h_ = ed.word(i_f, '"http://localhost:8000/menus"')
-o.append(underline(1, x_, x_ + w_, y_ + h_ - 4, REQ, 5))
+o.append(underline(1, x_, x_ + w_, y_ + h_ - 4, lt(REQ), 5))
 o.append(small_label(96, 196 + ed.h + 12, "React 14강 끝 모양에서 이 한 줄만 바꿨어요 (/api/menus.json → http://localhost:8000/menus)", SUB, 1, 22))
 bw = Browser(1140, 196, 684, Page(error="메뉴를 불러오지 못했어요"), h_css=440, attrs=rise(2))
 o.append(bw.html())
@@ -72,13 +72,13 @@ st = sterm(96, 196, 1728, [l for l in SC["api_start_136"] if "Application startu
 o.append(st.html())
 o.append(st.box(1, 1, '"GET /menus HTTP/1.1" 200 OK', GR))
 o.append(tag(st.xs(1, st.lines[1][1]) + 30, st.y(1), "서버는 답했어요", lt(GR), 1, 26))
-tc = cterm(96, st.top + st.h + 32, 1728, "why", 0, 24, "터미널 · 손님 (브라우저처럼 Origin을 붙여 보내기)", fade(2))
+tc = cterm(96, st.top + st.h + 32, 1728, "why", 0, 24, "터미널 · 손님 (브라우저처럼 Origin을 붙여 보내기)", fade(2), min_fs=24)
 o.append(tc.html())
 o.append(tc.under(2, 0, "-H 'Origin: http://localhost:5173'", HDR))
 o.append(tag(tc.xs(0, tc.lines[0][1]) + 30, tc.y(0), "브라우저가 붙이는 헤더", lt(HDR), 2, 24))
 i_ct = tc.find("content-type")
 x0, y0_, _, hh = tc.word(i_ct, tc.lines[i_ct][1])
-o.append(outline(3, tc.x + 14, tc.ly(1) + 2, 700, (i_ct - 1 + 1) * tc.fs * tc.lh - 4, HDR, 3, 10, dash=True))
+o.append(outline(3, tc.x + 14, tc.ly(2) - 1, 700, (i_ct - 1) * tc.fs * tc.lh + 6, lt(HDR), 3, 10, dash=True))
 o.append(tag(tc.x + 740, tc.y(3), "응답 헤더에 access-control-allow-origin이 없어요", lt(HDR), 3, 26))
 o.append(caption(tc.top + tc.h + 30, "서버는 메뉴를 보냈어요. 받은 답을 코드에 넘기지 않은 쪽은 브라우저예요", 4))
 W("why_log", o, "FastAPI를 켠 터미널을 보면 GET /menus 200 OK가 찍혀 있어요. 요청은 서버에 닿았고 서버는 메뉴를 돌려줬어요. 브라우저가 보낸 요청을 curl로 똑같이 보내 봐요. 브라우저는 fetch를 보낼 때 Origin 헤더에 지금 화면의 출처, http://localhost:5173을 적어서 보내요. -H로 같은 헤더를 붙였어요. 응답은 200이고 본문에 메뉴 네 개가 다 있어요. 헤더를 보면 access-control-allow-origin이라는 줄이 없어요. 브라우저는 이 줄을 보고 다른 출처의 화면에 답을 넘겨도 되는지 정해요. 이 줄이 없으니 받은 답을 버리고 fetch를 실패로 끝냈어요. curl은 브라우저가 아니라서 이 검사를 하지 않고 다 보여 줘요." + CURLN)
@@ -95,16 +95,16 @@ o.append(nbox(1384, 236, 440, 574, "FastAPI", SRV, "localhost:8000", None, fs=44
 o.append(arrow(546, 341, 1374, 341, REQ, 1, 5, 22, wipe=True))
 o.append(label(960, 300, "fetch(\"http://localhost:8000/menus\")", REQ, 1, 24))
 o.append(p(f"position:absolute;left:810px;top:372px;width:300px;padding:8px 0;border-radius:12px;background:{RED};text-align:center;font-size:26px;font-weight:900;color:#FFFFFF", "CORS 검사", fade(2)))
-o.append(small_label(700, 438, "출처가 달라요: 5173 → 8000", RED, 2, 24))
+o.append(label(960, 456, "출처가 달라요: 5173 → 8000", RED, 2, 24, mono=False))
 o.append(arrow(546, 705, 1374, 705, REQ, 3, 5, 22, wipe=True))
 o.append(label(960, 664, "fetch(\"http://localhost:8000/menus\")", REQ, 3, 24))
 o.append(p(f"position:absolute;left:810px;top:736px;width:300px;padding:8px 0;border-radius:12px;background:{GR};text-align:center;font-size:26px;font-weight:900;color:#FFFFFF", "검사 없음", fade(4)))
-o.append(small_label(770, 802, "서버에서 서버로 묻는 일이에요", GR, 4, 24))
+o.append(label(960, 820, "서버에서 서버로 묻는 일이에요", GR, 4, 24, mono=False))
 o.append(caption(890, "CORS는 화면 속 코드를 지키려고 브라우저가 하는 검사예요. curl과 서버는 하지 않아요", 5, SUB, 28))
 W("big", o, "오늘의 큰 그림이에요. 오른쪽이 8강까지 만든 FastAPI, 8000번이에요. 왼쪽 위는 브라우저예요. 화면은 Vite가 5173번에서 내줬어요. 이 화면 속 코드가 8000번에 fetch를 보내면 출처가 달라서 브라우저가 CORS 검사를 해요. 왼쪽 아래는 Next 서버, 3000번이에요. Next.js 6강의 서버 컴포넌트는 Next 서버에서 실행되니까 같은 fetch라도 서버가 서버에 묻는 일이에요. 여기에는 검사가 없어요. CORS는 내가 연 화면의 코드가 다른 사이트의 데이터를 몰래 읽지 못하게 브라우저가 거는 규칙이에요. 그래서 앞 장의 curl처럼 브라우저가 아닌 쪽은 아무것도 막히지 않아요. 색은 브라우저 파랑, FastAPI 초록, 화면을 내주는 Vite와 Next 서버 갈색, 요청 주황으로 모든 장에서 같아요.")
 
 o = [sec("origin")] + H(P2, "출처는 프로토콜, 호스트, 포트 세 칸이 다 같아야 같아요")
-PARTS_URL = [("http://", "프로토콜", GRAY), ("localhost", "호스트", CLI), (":5173", "포트", SRV), ("/api/menus", "경로는 안 봐요", "#B8BEC9")]
+PARTS_URL = [("http://", "프로토콜", GRAY), ("localhost", "호스트", CLI), (":5173", "포트", SRV), ("/api/menus", "경로는 안 봐요", "#8A92A0")]
 x = 300
 fs_u = 64
 for k, (t_, nm, c) in enumerate(PARTS_URL):
@@ -126,8 +126,8 @@ o.append(why("포트까지 따지는 건, 한 컴퓨터에서도 포트마다 �
 W("origin", o, "출처는 주소의 앞 세 칸, 프로토콜과 호스트와 포트예요. 경로는 보지 않아요. 화면을 http://localhost:5173에서 받았다면, 같은 5173번의 /api/menus는 같은 출처라서 검사가 없어요. 8000번은 포트가 달라서 다른 출처예요. 같은 컴퓨터를 가리키는 127.0.0.1도 글자가 다르니 다른 출처예요. https로 바뀌어도 달라요. React 13강에서 본 세 칸을 오늘은 서버 쪽에서 다시 써요. 2강의 주소 다섯 조각에서 앞 세 조각이 출처예요.")
 
 o = [sec("allow")] + H(P2, "브라우저는 응답의 허락 표시를 보고 코드에 넘길지 정해요")
-o.append(nbox(96, 236, 360, 560, "브라우저", CLI, ":5173의 화면", None, fs=38, mono=False))
-o.append(nbox(1464, 236, 360, 560, "FastAPI", SRV, ":8000", None, fs=40))
+o.append(nbox(96, 236, 360, 610, "브라우저", CLI, ":5173의 화면", None, fs=38, mono=False))
+o.append(nbox(1464, 236, 360, 610, "FastAPI", SRV, ":8000", None, fs=40))
 o.append(arrow(466, 320, 1454, 320, REQ, 1, 5, 22, wipe=True))
 o.append(label(960, 282, "GET /menus", REQ, 1, 26))
 o.append(label(960, 360, "Origin: http://localhost:5173", HDR, 1, 24))
@@ -135,12 +135,12 @@ o.append(arrow(1454, 520, 466, 520, RESP, 2, 5, 22, dash=True, wipe=True))
 o.append(label(960, 482, "200 + 메뉴 네 개", RESP, 2, 26))
 o.append(label(960, 558, "(허락 표시 없음 · 8강 서버)", GRAY, 2, 24))
 o.append(p(f"position:absolute;left:486px;top:592px;font-size:26px;font-weight:900;color:{RED};white-space:nowrap", "✕ 코드에는 TypeError: Failed to fetch", fade(3)))
-o.append(arrow(1454, 700, 466, 700, RESP, 4, 5, 22, dash=True, wipe=True))
-o.append(label(960, 662, "200 + 메뉴 네 개", RESP, 4, 26))
-o.append(label(960, 740, "access-control-allow-origin: http://localhost:5173", HDR, 4, 24))
-o.append(p(f"position:absolute;left:486px;top:772px;font-size:26px;font-weight:900;color:{GR};white-space:nowrap", "✓ 코드가 res.json()으로 받아요", fade(5)))
-o.append(caption(860, "고칠 길은 둘이에요. 같은 출처로 부르거나(3파트), 서버가 허락 표시를 달거나(4파트)", 6, INK, 30))
-W("allow", o, "브라우저는 다른 출처로 요청을 보낼 때 Origin 헤더에 화면의 출처를 적어요. 서버는 답을 보내고, 브라우저는 그 답의 헤더에서 access-control-allow-origin을 찾아요. 8강 서버처럼 이 줄이 없으면 답이 왔어도 버리고 fetch를 실패로 끝내요. 그래서 1장에서 catch로 갔어요. 서버가 이 줄에 우리 화면의 출처를 적어 주면 브라우저가 코드에 넘겨서 res.json()으로 읽을 수 있어요. 고칠 길은 둘이에요. 처음부터 같은 출처로 부르게 다리를 놓거나, 서버가 이 허락 표시를 달아요. 3파트와 4파트에서 하나씩 해요.")
+o.append(arrow(1454, 728, 466, 728, RESP, 4, 5, 22, dash=True, wipe=True))
+o.append(label(960, 690, "200 + 메뉴 네 개", RESP, 4, 26))
+o.append(label(960, 768, "access-control-allow-origin: http://localhost:5173", HDR, 4, 24))
+o.append(p(f"position:absolute;left:486px;top:796px;font-size:26px;font-weight:900;color:{GR};white-space:nowrap", "✓ 코드가 res.json()으로 받아요", fade(5)))
+o.append(caption(880, "고칠 길은 둘이에요. 같은 출처로 부르거나(3파트), 서버가 허락 표시를 달거나(4파트)", 6, INK, 30))
+W("allow", o, "브라우저는 다른 출처로 요청을 보낼 때 Origin 헤더에 화면의 출처를 적어요. 서버는 답을 보내고, 브라우저는 그 답의 헤더에서 access-control-allow-origin을 찾아요. 8강 서버처럼 이 줄이 없으면 답이 왔어도 버리고 fetch를 실패로 끝내요. 그래서 1파트에서 catch로 갔어요. 서버가 이 줄에 우리 화면의 출처를 적어 주면 브라우저가 코드에 넘겨서 res.json()으로 읽을 수 있어요. 고칠 길은 둘이에요. 처음부터 같은 출처로 부르게 다리를 놓거나, 서버가 이 허락 표시를 달아요. 3파트와 4파트에서 하나씩 해요.")
 
 # =====================================================================================================================
 # Part 3: Vite proxy
@@ -159,7 +159,7 @@ o.append(label(628, 276, "/api/menus", REQ, 1, 22))
 o.append(label(1292, 276, "/menus", REQ, 2, 22))
 o.append(small_label(520, 470, "같은 출처 · 검사 없음", GR, 1, 24))
 o.append(small_label(1190, 470, "서버끼리 · 검사 없음", GR, 2, 24))
-cols = [("", 300), ("화면 코드의 fetch", 560), ("Vite가 넘기는 곳", 868)]
+cols = [("", 200), ("화면 코드의 fetch", 420), ("Vite가 넘기는 곳", 1108)]
 RW = [("React 13강", '"/api/menus.json"', "http://localhost:8000/api/menus.json  (파이썬 http.server)"),
       ("오늘", '"/api/menus"', "http://localhost:8000/menus  (FastAPI, 앞의 /api를 떼고)")]
 o.append(table(96, 580, 1728, cols, [[e(c) for c in r] for r in RW], 28, 88, colors={(1, 0): MID, (1, 2): SRV}, mono_cols=(1, 2), attrs=fade(4)))
@@ -175,11 +175,11 @@ i_r = ed.find("rewrite:")
 o.append(ed.tint(1, ed.find('"/api": {'), 4, MID, 0.22))
 o.append(tag(ed.end(i_t) + 24, ed.cy(i_t), "어디로 넘길지", lt(SRV), 2, 24))
 o.append(ed.under(3, i_r, 'path.replace("/api", "")', REQ))
-o.append(tag(ed.left + 40, ed.top + ed.h + 30, "path.replace(\"/api\", \"\"): /api/menus → /menus", REQ, 3, 26, lead=False))
+o.append(tag(ed.left, ed.top + ed.h + 30, "path.replace(\"/api\", \"\"): /api/menus → /menus", REQ, 3, 26, lead=False))
 o.append(small_label(1150, 200, "React 13강의 한 줄", GRAY, 1, 24))
 o.append(code_chip(1150, 240, '"/api": "http://localhost:8000",', GRAY, fade(1), 22))
 vlog = do_logs("proxy", "vite")
-vt = T(1150, 360, 674, [("out", l) for l in vlog], 20, "터미널 · npm run dev", fade(4), min_fs=17)
+vt = T(1150, 360, 674, [("out", l) for l in vlog], 21, "터미널 · npm run dev", fade(4), min_fs=21)
 o.append(vt.html())
 o.append(small_label(1150, 360 + vt.h + 14, "저장하면 Vite가 스스로 다시 켜져요", MID, 4, 24))
 o.append(why("FastAPI의 주소에는 /api가 없어서, 넘기기 전에 앞의 /api를 떼어 줘야 같은 경로가 돼요.", 5))
@@ -188,13 +188,13 @@ W("proxy_code", o, "React 13강의 vite.config.ts에는 \"/api\": \"http://local
 o = [sec("proxy_curl")] + H(P3, "5173번에 물었는데, 답은 FastAPI가 했어요")
 o.append(small_label(96, 200, "MenuList.tsx의 fetch 주소도 /api/menus로", MID, None, 24))
 o.append(code_chip(700, 190, 'const res = await fetch("/api/menus");', MID, "", 24))
-tc = cterm(96, 270, 1728, "proxy", 0, 24, "터미널 · 손님", tid="pxterm")
+tc = cterm(96, 270, 1728, "proxy", 0, 28, "터미널 · 손님", tid="pxterm", min_fs=28)
 o.append(tc.html())
 o.append(tc.under(1, 0, "localhost:5173/api/menus", CLI))
-st = sterm(96, tc.top + tc.h + 70, 1728, api_lines("proxy", 0), 24, fade(2))
+st = sterm(96, tc.top + tc.h + 96, 1728, api_lines("proxy", 0), 28, attrs=fade(2))
 o.append(st.html())
 o.append(arrow(1600, tc.top + tc.h + 6, 1600, st.top - 6, REQ, 2, 5, 16))
-o.append(label(1600, tc.top + tc.h + 34, "Vite가 대신", MID, 2, 22))
+o.append(small_label(1626, tc.top + tc.h + 32, "Vite가 대신", MID, 2, 24))
 o.append(st.box(3, 0, "GET /menus", REQ))
 o.append(tag(st.xs(0, st.lines[0][1]) + 30, st.y(0), "/api가 떨어진 주소", lt(REQ), 3, 26))
 o.append(caption(st.top + st.h + 36, "브라우저는 5173번하고만 얘기해서, 고칠 서버 코드가 없어요", 4))
@@ -243,14 +243,14 @@ t1 = cterm(96, 196, 1728, "cors", 0, 26, "터미널 · 손님 · 출처 5173", k
 o.append(t1.html())
 o.append(t1.box(1, t1.find("access-control-allow-origin"), t1.lines[t1.find("access-control-allow-origin")][1], HDR))
 o.append(tag(t1.xs(t1.find("access-control-allow-origin"), t1.lines[t1.find("access-control-allow-origin")][1]) + 30, t1.y(t1.find("access-control-allow-origin")), "허락 표시", lt(HDR), 1, 26))
-t2 = cterm(96, t1.top + t1.h + 30, 1728, "cors", 1, 26, "터미널 · 손님 · 출처 3000", fade(2), keep=hdrs)
+t2 = cterm(96, t1.top + t1.h + 30, 1728, "cors", 1, 26, "터미널 · 손님 · 출처 3000", fade(2), keep=lambda r: hdrs(r) + [("out", "")])
 o.append(t2.html())
 o.append(t2.under(2, 0, "http://localhost:3000", RED))
-iv = t2.find("vary")
-o.append(outline(3, t2.x + 14, t2.ly(iv) - 2, 760, t2.fs * t2.lh + 4, RED, 3, 8, dash=True))
+iv = t2.find("vary") + 1   # the empty line where the header would be
+o.append(outline(3, t2.x + 14, t2.ly(iv) + 2, 760, t2.fs * t2.lh, lt(RED), 3, 8, dash=True))
 o.append(tag(t2.x + 800, t2.y(iv), "허락 표시가 없어요", lt(RED), 3, 26))
-o.append(caption(t2.top + t2.h + 30, "목록에 없는 출처의 화면이 부르면, 브라우저는 1장처럼 막아요", 4))
-W("cors_curl", o, "서버를 다시 켠 뒤 같은 curl을 보내요. 출처가 http://localhost:5173이면 응답에 access-control-allow-origin: http://localhost:5173이 붙어요. 브라우저는 이 줄을 보고 우리 화면 코드에 답을 넘겨요. 출처를 3000번으로 바꿔 보내면 상태는 그대로 200이고 본문도 똑같이 오지만 허락 표시가 없어요. 목록에 없는 출처의 화면이라면 1장처럼 막혀요. vary: Origin은 Origin에 따라 답이 달라진다는 표시라서 캐시가 섞이지 않게 해 줘요. 두 응답의 본문은 메뉴 네 개로 같아서 줄였고, date와 server 줄도 뺐어요." + CURLN)
+o.append(caption(t2.top + t2.h + 30, "목록에 없는 출처의 화면이 부르면, 브라우저는 1파트처럼 막아요", 4))
+W("cors_curl", o, "서버를 다시 켠 뒤 같은 curl을 보내요. 출처가 http://localhost:5173이면 응답에 access-control-allow-origin: http://localhost:5173이 붙어요. 브라우저는 이 줄을 보고 우리 화면 코드에 답을 넘겨요. 출처를 3000번으로 바꿔 보내면 상태는 그대로 200이고 본문도 똑같이 오지만 허락 표시가 없어요. 목록에 없는 출처의 화면이라면 1파트처럼 막혀요. vary: Origin은 Origin에 따라 답이 달라진다는 표시라서 캐시가 섞이지 않게 해 줘요. 두 응답의 본문은 메뉴 네 개로 같아서 줄였고, date와 server 줄도 뺐어요." + CURLN)
 
 o = [sec("preflight")] + H(P4, "JSON을 보내는 POST 앞에는 OPTIONS가 먼저 가요")
 # a sequence diagram on the left
@@ -265,7 +265,7 @@ for k, (yy, txt, c, back, cap) in enumerate(SEQ):
     o.append(arrow(RX - 10, yy, LX + 10, yy, c, k + 1, 4, 18, dash=True, wipe=True) if back else arrow(LX + 10, yy, RX - 10, yy, c, k + 1, 4, 18, wipe=True))
     o.append(label((LX + RX) / 2, yy - 30, txt, c, k + 1, 22))
     o.append(p(f"position:absolute;left:{LX + 10}px;top:{yy + 14}px;width:{RX - LX - 20}px;text-align:center;font-size:21px;color:{SUB}", e(cap), fade(k + 1)))
-tp = cterm(700, 196, 1124, "cors", 3, 22, "터미널 · 손님 · 브라우저가 먼저 보내는 요청", keep=no_date, min_fs=17)
+tp = cterm(700, 196, 1124, "cors", 3, 22, "터미널 · 손님 · 브라우저가 먼저 보내는 요청", keep=no_date, min_fs=20)
 o.append(tp.html())
 for k, nm in enumerate(("access-control-allow-origin", "access-control-allow-methods", "access-control-allow-headers")):
     i = tp.find(nm)
@@ -282,7 +282,7 @@ W("preflight", o, "주문처럼 Content-Type: application/json을 붙인 POST를
 P5 = "5. 두 길 비교"
 
 o = [sec("compare")] + H(P5, "개발할 때는 proxy, 화면과 API 주소가 다른 배포에서는 CORS")
-cols = [("", 330), ("Vite proxy", 640), ("CORSMiddleware", 758)]
+cols = [("", 410), ("Vite proxy", 600), ("CORSMiddleware", 718)]
 RW = [("고치는 파일", "my-cafe/vite.config.ts (화면 쪽)", "cafe-api/main.py (서버 쪽)"),
       ("fetch 주소", '"/api/menus" · 같은 출처', '"http://localhost:8000/menus" · 다른 출처'),
       ("브라우저 검사", "없어요", "있어요. 허락 표시를 보고 통과해요"),

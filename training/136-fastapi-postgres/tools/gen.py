@@ -128,6 +128,9 @@ def wrap(rows, w, fs):
     return out
 
 
+PSQLROW = re.compile(r"\s*\d+ \|")
+
+
 class Term:
     """A terminal window. lines: (kind, text). kind cmd gets a gray '$ ' in front; hdr bolds the header name like curl does.
     y(i) is the center of line i, xs(i, prefix) the x where prefix ends on line i (for marks and leader tags)."""
@@ -146,7 +149,11 @@ class Term:
         return self.x + 24 + (tw("$ ", self.fs) if self.lines[i][0] == "cmd" else 0)
 
     def xs(self, i, prefix):
-        return self.x0(i) + tw(prefix, self.fs)
+        return self.x0(i) + self.tw(i, prefix)
+
+    def tw(self, i, s):
+        """Width of s on line i. psql pads its rows for a terminal where Hangul takes two cells, so those rows use 1.2 em."""
+        return tw(s, self.fs) + (0.28 * self.fs * len(re.findall("[가-힣]", s)) if PSQLROW.match(self.lines[i][1]) else 0)
 
     def find(self, needle, nth=0):
         return [k for k, (_, t) in enumerate(self.lines) if needle in t][nth]
@@ -156,11 +163,16 @@ class Term:
         k = -1
         for _ in range(nth + 1):
             k = l.index(w, k + 1)
-        return self.xs(i, l[:k]), self.ly(i), tw(w, self.fs), self.fs * self.lh
+        return self.xs(i, l[:k]), self.ly(i), self.tw(i, w), self.fs * self.lh
 
     def box(self, order, i, w, color=RED, pad=1, nth=0, width=3):
         x, y, ww, h = self.word(i, w, nth)
-        return box(order, x - pad, y + 2, ww + 2 * pad, h - 4, color, width, 8)
+        l = self.lines[i][1]
+        k = -1
+        for _ in range(nth + 1):
+            k = l.index(w, k + 1)
+        a, b = side_pads(l, k, len(w), max(pad, 4), 1)
+        return box(order, x - a, y + 2, ww + a + b, h - 4, color, width, 8)
 
     def under(self, order, i, w, color=OR, nth=0, width=5):
         x, y, ww, h = self.word(i, w, nth)
@@ -168,7 +180,7 @@ class Term:
 
     def mark(self, order, i, w, color, nth=0, alpha=0.38):
         x, y, ww, h = self.word(i, w, nth)
-        return tint(order, x - 4, y + 3, ww + 8, h - 6, color, alpha)
+        return tint(order, x - 4, y + 3, ww + 8, h - 6, color, alpha, dark=True)
 
     def lsp(self, order, i, n=1, bar=None):
         return lspot(order, self.x, self.top + 52, self.w, self.h - 52, self.ly(i), n * self.fs * self.lh, TERM_BG, bar or RC)
@@ -180,6 +192,8 @@ class Term:
         for kind, text in self.lines:
             pre = p(f"font-family:{MONO};font-size:{self.fs}px;color:#8B949E;white-space:pre", "$&#160;") if kind == "cmd" else ""
             body = e(text).replace(" ", "&#160;")
+            if PSQLROW.match(text):
+                body = re.sub("[가-힣]+", lambda m: f'<span style="letter-spacing:{0.28 * self.fs:.2f}px">{m.group(0)}</span>', body)
             if kind == "hdr":
                 nm, rest = text.split(":", 1)
                 body = f'<b style="color:#FFFFFF">{e(nm)}</b>:' + e(rest).replace(" ", "&#160;")
@@ -246,7 +260,7 @@ def nbox(x, y, w, h, title, color, sub=None, order=None, tid=None, fs=30, attrs=
     return s + '</div>'
 
 
-def cyl(x, y, w, h, title, color, sub=None, attrs="", fill="#FFFFFF"):
+def cyl(x, y, w, h, title, color, sub=None, attrs="", fill="#FFFFFF", subc=None):
     """A database drum: an SVG cylinder with a title inside."""
     ry = 22
     return (f'<div{attrs} style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px">'
@@ -255,7 +269,7 @@ def cyl(x, y, w, h, title, color, sub=None, attrs="", fill="#FFFFFF"):
             f'<ellipse cx="{w / 2}" cy="{ry}" rx="{w / 2 - 4}" ry="{ry}" fill="{fill}" stroke="{color}" stroke-width="4"/></svg>'
             f'<div style="position:absolute;left:0;top:{ry * 2}px;width:{w}px;height:{h - ry * 3}px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px">'
             + p(f"font-family:{MONO};font-size:30px;font-weight:700;color:{color};white-space:nowrap", title)
-            + (p(f"font-family:{SANS};font-size:22px;color:{SUB};white-space:nowrap;text-align:center;line-height:1.4", sub) if sub else "") + '</div></div>')
+            + (p(f"font-family:{SANS};font-size:22px;color:{subc or SUB};white-space:nowrap;text-align:center;line-height:1.4", sub) if sub else "") + '</div></div>')
 
 
 def label(x, y, text, color, order=None, size=26, mono=True, attrs="", bg="#F6F5F1"):
@@ -322,9 +336,9 @@ def fn_range(code, head):
     return a + 1, j
 
 
-def PYED(left, top, w, code, a, b, fs=28, tid=None, attrs="", lines=None, min_fs=18, fname="main.py"):
+def PYED(left, top, w, code, a, b, fs=28, tid=None, attrs="", lines=None, min_fs=18, fname="main.py", lh=1.5):
     ls = lines if lines is not None else lines_of(code, a, b)
-    return Ed(left, top, w, ls, fname, fs, a, tid, attrs, folder="cafe-api", lang="PY", min_fs=min_fs)
+    return Ed(left, top, w, ls, fname, fs, a, tid, attrs, folder="cafe-api", lang="PY", min_fs=min_fs, lh=lh)
 
 
 def S(c, t):

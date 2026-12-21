@@ -93,8 +93,8 @@ def logrows(lines):
     return rows
 
 
-def lterm(x, y, w, lines, fs=21, title="서버 터미널 · uv run fastapi dev", attrs="", tid=None):
-    return Term(x, y, w, wrap(logrows(lines), w, fs), fs, title, attrs, tid)
+def lterm(x, y, w, lines, fs=21, title="서버 터미널 · uv run fastapi dev", attrs="", tid=None, lh=1.5):
+    return Term(x, y, w, wrap(logrows(lines), w, fs), fs, title, attrs, tid, lh)
 
 
 def jsed(x, y, w, code, fs=22, attrs="", tid=None, fname="main.js"):
@@ -122,6 +122,12 @@ def pill(x, y, text, color, attrs="", fs=26, solid=True):
     return p(f"position:absolute;left:{x:.0f}px;top:{y:.0f}px;padding:6px 18px;border-radius:999px;background:{bg};border:3px solid {color};font-family:{MONO};font-size:{fs}px;font-weight:700;color:{fg};white-space:nowrap", e(text), attrs)
 
 
+def elbow(order, x1, y1, x2, y2, color, r=20):
+    """A pen line straight down from (x1, y1), then left to (x2, y2): it goes around the command line instead of over it."""
+    return (f'<svg data-build-in="draw order {order}" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible">'
+            f'<g fill="none" stroke="{lt(color)}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M{x1:.0f},{y1:.0f} L{x1:.0f},{y2 - r:.0f} Q{x1:.0f},{y2:.0f} {x1 - r:.0f},{y2:.0f} L{x2:.0f},{y2:.0f}"/></g></svg>')
+
+
 V_FASTAPI = f"FastAPI {V['fastapi']}"
 
 # =====================================================================================================================
@@ -133,12 +139,14 @@ cov = [f'<section id="cover" data-transition="fade" style="background:{INK};colo
        '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">실패는 번호와 이유로 알리고<br>성공은 정한 모양으로 돌려줘요</p>']
 cov.append(nbox(1120, 190, 300, 130, "curl", "#7FA6F2", "손님", 2, fill="#252C3A", subc="#C9D2E3"))
 cov.append(nbox(1480, 190, 300, 130, "FastAPI", "#5BC48A", ":8000", 2, fill="#252C3A", subc="#C9D2E3"))
-cov.append(arrow(1270, 330, 1270, 760, "#E79A2C", 3, 5, 20))
-cov.append(arrow(1630, 760, 1630, 330, "#4FC1C8", 4, 5, 20, dash=True))
-cov.append(svgpath("cov-req", "M1270,340 L1270,520"))
-cov.append(svgpath("cov-res", "M1630,750 L1630,600"))
-cov.append(p(f"position:absolute;left:1120px;top:500px;width:300px;padding:8px 0;border-radius:12px;background:#E79A2C;text-align:center;font-family:{MONO};font-size:26px;font-weight:700;color:{INK}", "GET /menus/9", PATH(3, "cov-req", 1300)))
-cov.append(p(f"position:absolute;left:1480px;top:580px;width:300px;padding:8px 0;border-radius:12px;background:#FF8A80;text-align:center;font-family:{MONO};font-size:26px;font-weight:700;color:{INK}", "404 Not Found", PATH(4, "cov-res", 1300)))
+for lx in (1270, 1630):   # a line down from each side; the request goes right, the response comes back left
+    cov.append(f'<div style="position:absolute;left:{lx - 2}px;top:320px;width:4px;height:420px;background:#4A5570"></div>')
+cov.append(arrow(1284, 490, 1616, 490, "#E79A2C", 3, 5, 20))
+cov.append(arrow(1616, 670, 1284, 670, "#4FC1C8", 4, 5, 20, dash=True))
+cov.append(svgpath("cov-req", "M1300,440 L1450,440"))
+cov.append(svgpath("cov-res", "M1600,620 L1450,620"))
+cov.append(p(f"position:absolute;left:1310px;top:414px;width:280px;padding:8px 0;border-radius:12px;background:#E79A2C;text-align:center;font-family:{MONO};font-size:26px;font-weight:700;color:{INK}", "GET /menus/9", PATH(3, "cov-req", 1300)))
+cov.append(p(f"position:absolute;left:1310px;top:594px;width:280px;padding:8px 0;border-radius:12px;background:#FF8A80;text-align:center;font-family:{MONO};font-size:26px;font-weight:700;color:{INK}", "404 Not Found", PATH(4, "cov-res", 1300)))
 W("cover", cov, "오늘은 우리 서버가 알맞은 번호로 답하게 만들어요. 5강에서 주문을 본문으로 받는 서버를 만들었지만, 없는 메뉴를 주문해도, 품절인 라떼를 주문해도 200으로 받아 줘요. 2강에서 배운 상태 코드 약속을 지키지 못하는 거예요. 오늘은 실패를 raise HTTPException으로 알리고, 성공할 때 나가는 모양을 응답 모델로 정하고, POST 성공에는 201을 붙여요. 1강에서 본 raise와 반환 타입 자리를 그대로 다시 써요." + f" 쓴 버전은 {V_FASTAPI}, Pydantic {V['pydantic']}, Uvicorn {V['uvicorn']}, fastapi-cli {V['fastapi-cli']}, Python {V['python']}, uv 0.14.0이에요.")
 ORDER.append("toc")
 
@@ -210,12 +218,12 @@ W("big", o, "오늘의 큰 그림이에요. 요청이 오면 경로 함수가 �
 P2 = "2. HTTPException으로 실패 알리기"
 
 o = H("find", P2, "메뉴 찾기를 find_menu로 빼고, 없으면 None이에요")
-e1 = ed(96, 236, 820, "start", 33, 38, 26)
+e1 = ed(96, 236, 820, "start", 33, 38, 24, lh=2)
 o.append(sat_label(96, 196, "5강 · read_menu 안에서 찾았어요", GRAY, size=24))
 o.append(e1.html())
 o.append(e1.tint(1, 2, 3, OR))
 o.append(e1.tint(2, 5, 1, RED))
-e2 = ed(1000, 236, 824, "find", 21, 25, 26, attrs=fade(1))
+e2 = ed(1000, 236, 824, "find", 21, 25, 24, attrs=fade(1), lh=2)
 o.append(sat_label(1000, 196, "6강 · 찾는 일만 하는 함수", GRAY, size=24, attrs=fade(1)))
 o.append(e2.html())
 o.append(arrow(926, e1.cy(3), 990, e2.cy(2), OR, 1, 5, 16))
@@ -242,12 +250,12 @@ o.append(ef.boxw(3, i_r, "status_code=404", RESP))
 o.append(tc.box(3, i_s, "404 Not Found", RESP))
 xa, ya, wa, ha = ef.word(i_r, "status_code=404")
 xb_, yb_, wb_, hb_ = tc.word(i_s, "404 Not Found")
-o.append(link(3, xa + wa / 2, ya + ha, xb_ + wb_ + 6, yb_ + hb_ / 2, RESP))
+o.append(elbow(3, xa + wa / 2, ya + ha, xb_ + wb_ + 8, yb_ + hb_ / 2, RESP))
 o.append(ef.boxw(4, i_r, 'detail=f"{menu_id}번 메뉴는 없어요"', BODY))
 o.append(tc.box(4, i_b, '{"detail":"9번 메뉴는 없어요"}', BODY))
 xa, ya, wa, ha = ef.word(i_r, 'detail=f"{menu_id}번 메뉴는 없어요"')
 xb_, yb_, wb_, hb_ = tc.word(i_b, '{"detail":"9번 메뉴는 없어요"}')
-o.append(link(4, xa + wa / 2, ya + ha, xb_ + wb_ + 6, yb_ + hb_ / 2, BODY))
+o.append(elbow(4, xa + wa / 2, ya + ha, xb_ + wb_ + 8, yb_ + hb_ / 2, BODY))
 o.append(chip(1200, tc.top + 10, "from fastapi import FastAPI, HTTPException", MDL, fade(5), 20))
 o.append(note(1200, tc.top + 80, 624, "HTTPException은 FastAPI가 만들어 둔 클래스라 맨 위에서 불러와요.", SUB, 24, fade(5)))
 o.append(WHY("raise", "번호와 이유만 넘기면 FastAPI가 2강에서 본 상태 줄과 JSON 본문으로 바꿔 보내요.", 6))
@@ -256,20 +264,20 @@ W("raise", o, "find_menu가 None을 돌려주면 raise HTTPException을 해요. 
 
 # lines after raise
 o = H("after", P2, "raise를 만나면 그 아래 줄은 실행되지 않아요")
-ea = ed(96, 196, 1120, "after", 40, 47, 24)
+ea = ed(96, 196, 1120, "after", 40, 47, 24, lh=1.8)
 o.append(ea.html())
 for k, (i, col) in enumerate([(2, GR), (3, GR), (4, GR), (5, RED)]):
     x_, y_, w_, h_ = ea.band(i)
-    o.append(run(k + 1, x_, y_, w_, h_) if col == GR else tint(k + 1, x_, y_, w_, h_, RED, 0.28))
+    o.append(run(k + 1, x_, y_, w_, h_) if col == GR else tint(k + 1, x_, y_, w_, h_, RED, 0.28, dark=True))
 o.append(run_off(4))
 o.append(ea.tint(5, 6, 1, GRAY, 0.35))
-o.append(tag(ea.end(6) + 40, ea.cy(6), "실행되지 않아요", GRAY, 5, 26))
+o.append(tag(ea.end(6) + 40, ea.cy(6), "실행되지 않아요", lt(GRAY), 5, 26))
 o.append(ea.tint(5, 7, 1, GRAY, 0.35))
-lg = lterm(96, ea.top + ea.h + 32, 1120, [l for l in slog("after", 0)], 22, attrs=fade(5))
+lg = lterm(96, ea.top + ea.h + 32, 1120, [l for l in slog("after", 0)], 24, attrs=fade(5), lh=1.7)
 o.append(lg.html())
 o.append(lg.mark(5, 0, "없는 번호: 9", GR))
 o.append(tag(lg.xs(0, "없는 번호: 9") + 30, lg.y(0), "raise 위의 print만 찍혔어요", lt(GR), 5, 24))
-e129 = mcard(1260, 236, 564, ["def check_qty(qty):", "    if qty < 1:", '        raise ValueError(', '            "수량은 1잔 이상이에요")', "    return qty"], 22, "1강 · 같은 일이었어요", attrs=fade(6))
+e129 = mcard(1260, 236, 564, ["def check_qty(qty):", "    if qty < 1:", '        raise ValueError(', '            "수량은 1잔 이상이에요")', "    return qty"], 24, "1강 · 같은 일이었어요", attrs=fade(6))
 o.append(e129.html())
 o.append(e129.mark(6, 2, "raise", RED))
 o.append(note(1260, e129.top + e129.h + 20, 564, "raise 아래 return qty까지 가지 않았어요. 오늘도 return menu까지 가지 않아요.", SUB, 24, fade(6)))
@@ -322,12 +330,12 @@ def lane(y, req_parts, msg, code, col, order):
         w_ = tw(t_, 30) + 40
         out.append(p(f"position:absolute;left:{x:.0f}px;top:{y}px;height:64px;padding:0 20px;box-sizing:border-box;border-radius:12px;background:#FFFFFF;border:3px solid {c};font-family:{MONO};font-size:30px;line-height:58px;font-weight:700;color:{c};white-space:nowrap", e(t_), rise(order)))
         x += w_ + 14
-    out.append(arrow(x + 10, y + 32, x + 80, y + 32, GRAY, order, 4, 14))
-    out.append(p(f"position:absolute;left:{x + 96:.0f}px;top:{y + 12}px;font-size:30px;font-weight:700;color:{INK};white-space:nowrap", e(msg), fade(order)))
-    mx = x + 96 + sw(msg, 30) + 30
-    out.append(arrow(mx, y + 32, mx + 60, y + 32, GRAY, order, 4, 14))
-    out.append(mono_chip(mx + 76, y + 4, code, col, fade(order), 30, fill=col))
-    need("why400", "lane", mx + 76 + tw(code, 30) + 42, 1824)
+    out.append(arrow(x + 2, y + 32, x + 72, y + 32, GRAY, order, 4, 14))
+    out.append(p(f"position:absolute;left:{x + 88:.0f}px;top:{y}px;height:64px;font-size:30px;line-height:64px;font-weight:700;color:{INK};white-space:nowrap", e(msg), fade(order)))
+    mx = x + 88 + sw(msg, 30) * 0.93 + 16
+    out.append(arrow(mx, y + 32, mx + 70, y + 32, GRAY, order, 4, 14))
+    out.append(p(f"position:absolute;left:{mx + 86:.0f}px;top:{y}px;height:64px;padding:0 20px;box-sizing:border-box;border-radius:12px;background:{col};border:3px solid {col};font-family:{MONO};font-size:30px;line-height:58px;font-weight:700;color:#FFFFFF;white-space:nowrap", e(code), fade(order)))
+    need("why400", "lane", mx + 86 + tw(code, 30) + 40, 1824)
     return out
 o += lane(230, [("GET", REQ), ("/menus/9", RED)], "주소가 가리키는 메뉴가 없어요", "404", RED, 1)
 o += lane(360, [("POST", REQ), ("/orders", GR), ('{"menuId": 99}', RED)], "주소는 있고 본문 값이 틀렸어요", "400", RED, 2)
@@ -350,9 +358,9 @@ o.append(nbox(1016, 200, 470, 150, "create_order 안", SRV, "find_menu, soldOut"
 o.append(arrow(1496, 275, 1566, 275, GR, 3, 5, 16))
 o.append(nbox(1576, 210, 248, 130, "201", GR, "주문 완료", 3, fs=40))
 o.append(arrow(681, 360, 681, 430, RED, 1, 5, 16))
-o.append(mono_chip(620, 440, "422", RED, fade(1), 30, fill=RED))
+o.append(mono_chip(633, 440, "422", RED, fade(1), 30, fill=RED))
 o.append(arrow(1251, 360, 1251, 430, RED, 2, 5, 16))
-o.append(mono_chip(1190, 440, "400", RED, fade(2), 30, fill=RED))
+o.append(mono_chip(1203, 440, "400", RED, fade(2), 30, fill=RED))
 rows = trows("final", 7, short_i) + trows("final", 4, short_i)
 t4 = Term(96, 540, 1728, wrap(rows, 1728, 22), 22, "터미널 · 손님", fade(4))
 o.append(t4.html())
@@ -392,10 +400,10 @@ o.append(em.html())
 o.append(em.tint(1, 0, 5, MDL, 0.2))
 o.append(em.tint(1, 12, 5, MDL, 0.2))
 o.append(em.tint(1, 7, 3, GRAY, 0.18))
-o.append(tag(em.end(7) + 30, em.cy(7), "5강의 들어오는 모양", GRAY, 1, 22))
+o.append(tag(em.end(7) + 30, em.cy(7), "5강의 들어오는 모양", lt(GRAY), 1, 22))
 DEFS = ["# 1강", "def total(price: int, qty: int) -> int:", "", "# 오늘", "def read_menus(maxPrice: int | None = None) -> list[Menu]:",
         "def read_menu(menu_id: int) -> Menu:", "def read_orders() -> list[Order]:", "def create_order(order: OrderIn) -> Order:"]
-mc = mcard(920, 236, 904, DEFS, 22, "반환 타입 자리 모아 보기", attrs=fade(2))
+mc = mcard(920, 196, 904, DEFS, 22, "반환 타입 자리 모아 보기", attrs=fade(2))
 o.append(mc.html())
 o.append(mc.mark(2, 1, "-> int", GRAY, alpha=0.3))
 for k, tt in ((4, "-> list[Menu]"), (5, "-> Menu"), (6, "-> list[Order]"), (7, "-> Order")):
@@ -409,24 +417,24 @@ W("models", o, "이제 아래쪽 길, 성공할 때 나가는 모양이에요. 5
 # in and out
 o = H("in_out", P3, "OrderIn은 들어오는 모양, Order는 나가는 모양이에요")
 reqb = '{"menuId": 1, "qty": 2}'
-rq = jcard(96, 236, 470, [reqb], 26, "요청 본문", REQ)
+rq = jcard(96, 250, 470, [reqb], 26, "요청 본문", REQ)
 o.append(rq.html())
 o.append(arrow(576, 320, 626, 320, REQ, None, 5, 16))
-ei = ed(636, 220, 660, "final", 23, 25, 22)
+ei = ed(636, 220, 660, "final", 23, 25, 22, lh=1.8)
 o.append(ei.html())
 o.append(sat_label(636, 186, "들어오는 모양", MDL, size=22))
 o.append(arrow(1306, 320, 1356, 320, GR, 1, 5, 16))
 o.append(nbox(1366, 236, 458, 170, "create_order", SRV, "id와 status를 붙여요", 1, fs=30))
-o.append(arrow(1595, 416, 1595, 500, GR, 2, 5, 16))
-eo = ed(1164, 520, 660, "final", 28, 32, 24, attrs=fade(2))
+o.append(arrow(1595, 416, 1595, 520, GR, 2, 5, 16))
+eo = ed(1164, 580, 660, "final", 28, 32, 28, attrs=fade(2), lh=1.6)
 o.append(eo.html())
-o.append(sat_label(1164, 486, "나가는 모양", MDL, fade(2), 22))
+o.append(sat_label(1164, 546, "나가는 모양", MDL, fade(2), 22))
 o.append(eo.tint(3, 1, 1, MDL, 0.25))
 o.append(eo.tint(3, 4, 1, MDL, 0.25))
 resb = body_of("final", 6)
-rs = jcard(96, 560, 900, [resb], 26, "응답 본문 · 201 Created", RESP, attrs=fade(4))
+rs = jcard(96, 640, 900, [resb], 26, "응답 본문 · 201 Created", RESP, attrs=fade(4))
 o.append(rs.html())
-o.append(arrow(1154, 650, 1006, 650, RESP, 4, 5, 16, dash=True))
+o.append(arrow(1154, 710, 1006, 710, RESP, 4, 5, 16, dash=True))
 o.append(rs.mark(4, 0, '"id":1', MDL))
 o.append(rs.mark(4, 0, '"status":"접수"', MDL))
 o.append(tag(96, rs.top + rs.h + 40, "id와 status는 요청에 없던 칸이에요. 나가는 모양에만 있어요", MDL, 4, 26, lead=False))
@@ -452,8 +460,8 @@ W("jobs", o, "반환 타입에 모델을 달면 FastAPI가 세 가지 일을 해
 o = H("docs", P3, "/docs의 응답 칸에 Menu 모양이 생겨요")
 OA_S = RES["openapi"]["start"]["paths"]["/menus/{menu_id}"]["get"]["responses"]["200"]["content"]["application/json"]["schema"]
 OA_F = RES["openapi"]["final"]["paths"]["/menus/{menu_id}"]["get"]["responses"]["200"]["content"]["application/json"]["schema"]
-c5 = jcard(96, 236, 760, ['"schema": ' + _json.dumps(OA_S)], 24, "5강 · openapi.json의 GET /menus/{menu_id} 200", LINE)
-c6 = jcard(96, 236 + c5.h + 40, 760, ['"schema": {', '  "$ref": "' + OA_F["$ref"] + '"', "}"], 24, "6강 · 같은 자리", MDL, attrs=fade(1))
+c5 = jcard(96, 196, 760, ['"schema": ' + _json.dumps(OA_S)], 24, "5강 · openapi.json의 GET /menus/{menu_id} 200", LINE)
+c6 = jcard(96, 196 + c5.h + 40, 760, ['"schema": {', '  "$ref": "' + OA_F["$ref"] + '"', "}"], 24, "6강 · 같은 자리", MDL, attrs=fade(1))
 o.append(c5.html())
 o.append(c6.html())
 o.append(c6.mark(1, 1, "Menu", MDL, alpha=0.3))
@@ -492,7 +500,7 @@ o = H("filter", P3, "모델에 없는 칸은 응답에서 빠져요")
 emm = ed(96, 196, 1728, "memo_yes", 7, 7, 26)
 o.append(emm.html())
 o.append(emm.boxw(1, 0, '"memo": "원두 주문하기"', OR))
-o.append(tag(1300, emm.top + emm.h + 30, "가게 안에서만 보는 메모를 잠깐 넣었어요", OR, 1, 24, lead=False))
+o.append(tag(emm.word(0, '"memo"')[0] - 3, emm.top + emm.h + 30, "가게 안에서만 보는 메모를 잠깐 넣었어요", OR, 1, 24, lead=False))
 o.append(sat_label(96, 410, "반환 타입이 없을 때 (5강 모양)", GRAY, fade(2), 24))
 ta = cterm(96, 446, 1728, "memo_no", 0, 24, attrs=fade(2))
 o.append(ta.html())
@@ -511,11 +519,11 @@ o = H("check500", P3, "돌려준 값의 모양이 틀리면 500이고, 이유는
 ep = ed(96, 196, 1728, "prise", 9, 9, 26)
 o.append(ep.html())
 o.append(ep.boxw(1, 0, '"prise"', RED))
-o.append(tag(ep.cx(0, ep.lines[0]) + 40, ep.cy(0), "price를 prise로 잘못 적었어요", RED, 1, 24))
-t5 = cterm(96, ep.top + ep.h + 36, 720, "prise", 0, 22, attrs=fade(2))
+o.append(tag(ep.cx(0, ep.lines[0]) + 40, ep.cy(0), "price를 prise로 잘못 적었어요", lt(RED), 1, 24))
+t5 = cterm(96, ep.top + ep.h + 36, 720, "prise", 0, 22, attrs=fade(2), lh=1.75)
 o.append(t5.html())
 o.append(t5.box(2, status_line(t5.lines), "500 Internal Server Error", RED))
-lg = lterm(860, ep.top + ep.h + 36, 964, tb_short(slog("prise", 0)), 19, attrs=fade(3))
+lg = lterm(860, ep.top + ep.h + 36, 964, tb_short(slog("prise", 0)), 19, attrs=fade(3), lh=1.8)
 o.append(lg.html())
 i_v = lg.find("ResponseValidationError")
 o.append(lg.box(4, i_v, "ResponseValidationError", RED))

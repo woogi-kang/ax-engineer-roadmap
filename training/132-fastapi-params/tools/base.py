@@ -57,11 +57,12 @@ def tw(s, fs):
     return sum(fs * (1.0 if '가' <= ch <= '힣' else 0.6) for ch in s)
 
 
-def tint(order, x, y, w, h, color, alpha=0.20, r=6):
+def tint(order, x, y, w, h, color, alpha=0.20, r=6, dark=False):
+    """dark=True: over an editor or terminal, blended so the band never dims the letters under it."""
     c = color.lstrip("#")
     rr, g, b = int(c[0:2], 16), int(c[2:4], 16), int(c[4:6], 16)
     at = fade(order) if order else ""
-    return f'<div{at} style="position:absolute;left:{x:.0f}px;top:{y:.0f}px;width:{w:.0f}px;height:{h:.0f}px;border-radius:{r}px;background:rgba({rr},{g},{b},{alpha})"></div>'
+    return f'<div{at} style="position:absolute;left:{x:.0f}px;top:{y:.0f}px;width:{w:.0f}px;height:{h:.0f}px;border-radius:{r}px;background:rgba({rr},{g},{b},{alpha}){";mix-blend-mode:screen" if dark else ""}"></div>'
 
 
 def outline(order, x, y, w, h, color, width=4, r=10, attrs="", dash=False):
@@ -108,7 +109,7 @@ JSRE = re.compile(r'//.*$|"(?:[^"\\]|\\.)*"|\'(?:[^\'\\]|\\.)*\'|\d+|[A-Za-z_$][
 
 
 def _sp(c, t):
-    return f'<span style="color:{c}">{e(t)}</span>'
+    return f'<span style="color:{c}">' + e(t).replace(" ", "&#160;") + '</span>'
 
 
 class TSX:
@@ -165,7 +166,7 @@ class TSX:
                 j = i
                 while j < n and s[j] not in "<{":
                     j += 1
-                out.append(_sp(SY["text"], s[i:j]).replace(" ", "&#160;")); i = j
+                out.append(_sp(SY["text"], s[i:j])); i = j
                 if j < n and s[j] == "{":
                     out.append(_sp(SY["kw"], "{")); i += 1
                 continue
@@ -205,7 +206,7 @@ def _fstr(t):
         if part.startswith("{") and part.endswith("}"):
             out.append(_sp(SY["kw"], "{") + _sp(SY["var"], part[1:-1]) + _sp(SY["kw"], "}"))
         elif part:
-            out.append(_sp(SY["str"], part).replace(" ", "&#160;"))
+            out.append(_sp(SY["str"], part))
     return "".join(out)
 
 
@@ -221,11 +222,11 @@ def py_line(s):
         t = m.group(0)
         rest = s[m.end():]
         if t.startswith("#"):
-            out.append(_sp(SY["com"], t).replace(" ", "&#160;"))
+            out.append(_sp(SY["com"], t))
         elif t[0] in "fF" and len(t) > 1 and t[1] in "\"'":
             out.append(_fstr(t))
         elif t[0] in "\"'":
-            out.append(_sp(SY["str"], t).replace(" ", "&#160;"))
+            out.append(_sp(SY["str"], t))
         elif t[0].isdigit():
             out.append(_sp(SY["num"], t))
         elif t.startswith("@"):
@@ -307,7 +308,7 @@ class Ed:
 
     def tint(self, order, i, n=1, color=None, alpha=0.22):
         x, y, w, h = self.band(i, n)
-        return tint(order, x, y, w, h, color or OR, alpha)
+        return tint(order, x, y, w, h, color or OR, alpha, dark=True)
 
     def find(self, needle, nth=0):
         hits = [k for k, l in enumerate(self.lines) if needle in l]

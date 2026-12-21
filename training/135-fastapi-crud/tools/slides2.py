@@ -10,7 +10,7 @@ PAT = [("def read_menu(", "GET", "return menu", "읽기"), ("def replace_menu(",
        ("def delete_menu(", "DELETE", "menus.remove(menu)", "지우기")]
 y = 196
 for k, (first, m, act, word) in enumerate(PAT):
-    ed = PyEd(96, y, 1300, "end", first, fs=18)
+    ed = PyEd(96, y, 1300, "end", first, fs=20)
     o.append(ed.html())
     i_f = ed.find("find_menu")
     o.append(ed.tint(1, i_f, 3, RED, 0.22))
@@ -63,12 +63,12 @@ P6 = "6. 자주 나는 오류"
 
 o = [sec("e_price")] + head(P6, "price에 0을 보내면 422 greater_than이에요")
 s1, l1 = block("end", "class MenuIn(BaseModel):")
-ed = Ed(96, 196, 980, l1, fname="main.py", fs=28, start=s1, lang="PY", folder="cafe-api")
+ed = Ed(96, 196, 980, l1, fname="main.py", fs=34, start=s1, lang="PY", folder="cafe-api")
 o.append(ed.html())
 o.append(ed.under(None, ed.find("price"), "Field(gt=0)", lt(MIN)))
 cols = [("조건", 150), ("뜻", 230), ("이 과목에서", 300)]
 GT = [("gt=0", "0보다 커요 (>)", "price, 오늘"), ("ge=1", "1 이상 (≥)", "qty, 5강"), ("le=10", "10 이하 (≤)", "qty, 5강")]
-o.append(table(1124, 196, 700, cols, [[e(c) for c in r] for r in GT], 24, 64, colors={(0, 0): MIN, (1, 0): GRAY, (2, 0): GRAY}, mono_cols=(0,), dimrows=(1, 2)))
+o.append(table(1124, 196, 700, cols, [[e(c) for c in r] for r in GT], 27, 76, colors={(0, 0): MIN, (1, 0): GRAY, (2, 0): GRAY}, mono_cols=(0,), dimrows=(1, 2)))
 tc = cterm(96, ed.top + ed.h + 40, 1728, "errors", 0, 24, keep=headless, attrs=fade(1))
 o.append(tc.html())
 o.append(tc.box(2, 1, "422 Unprocessable Content", RED))
@@ -118,22 +118,25 @@ CW_ = 840
 o.append(p(f"position:absolute;left:96px;top:200px;font-size:28px;font-weight:900;color:{OR}", "A · 안내 글을 return해요"))
 o.append(p(f"position:absolute;left:984px;top:200px;font-size:28px;font-weight:900;color:{RED}", "B · 반환 타입 -> Menu를 붙여요", fade(3)))
 sa, la = block("e204a", "def delete_menu")
-ea = Ed(96, 254, CW_, la, fname="main.py", fs=20, start=sa, lang="PY", folder="cafe-api", clip=True, min_fs=20)
+ea = Ed(96, 254, CW_, la, fname="main.py", fs=20, start=sa, lang="PY", folder="cafe-api", lh=1.7, clip=True, min_fs=20)
 o.append(ea.html())
 o.append(ea.tint(None, ea.find("return {"), 1, OR, 0.3))
 sb, lb = block("e204b", "def delete_menu")
-eb = Ed(984, 254, CW_, lb, fname="main.py", fs=20, start=sb, lang="PY", folder="cafe-api", attrs=fade(3), clip=True, min_fs=20)
+eb = Ed(984, 254, CW_, lb, fname="main.py", fs=20, start=sb, lang="PY", folder="cafe-api", lh=1.7, attrs=fade(3), clip=True, min_fs=20)
 o.append(eb.html())
 o.append(eb.tint(3, 0, 1, RED, 0.3))
 o.append(eb.tint(3, eb.find("return menu"), 1, RED, 0.3))
-ta = cterm(96, ea.top + ea.h + 24, CW_, "e204", 0, 22, attrs=fade(1))
-o.append(ta.html())
-o.append(ta.box(2, 1, "204 No Content", RESP))
-o.append(note(96, ta.bottom + 12, CW_, "안내 글은 오지 않아요. 메뉴는 지워졌어요", OR, 24, fade(2)))
 tb_lines = saves("e204")[1]["server"]
 k_ = next(k for k, l in enumerate(tb_lines) if l.strip().startswith('File "/Users/haneul/cafe-api/main.py"'))
 tl = ["(위 Traceback 줄은 줄였어요)"] + tb_lines[k_:k_ + 2] + ["(아래 FastAPI 안쪽 줄도 줄였어요)", tb_lines[-1]]
 tb = sterm(984, eb.top + eb.h + 24, CW_, tl, 22, attrs=fade(4))
+ta = cterm(96, ea.top + ea.h + 24, CW_, "e204", 0, 22, attrs=fade(1))
+e204_bottom = max(ta.bottom, tb.bottom)
+ta.stretch(e204_bottom - ta.top)
+tb.stretch(e204_bottom - tb.top)
+o.append(ta.html())
+o.append(ta.box(2, 1, "204 No Content", RESP))
+o.append(note(96, ta.bottom + 12, CW_, "안내 글은 오지 않아요. 메뉴는 지워졌어요", OR, 24, fade(2)))
 o.append(tb.html())
 o.append(tb.box(4, len(tl) - 1, tl[-1], RED))
 o.append(note(984, tb.bottom + 12, CW_, "저장하자마자 서버가 다시 켜지지 못해요", RED, 24, fade(4)))
@@ -152,8 +155,7 @@ o.append(t2.html())
 o.append(t2.box(3, 1, "200 OK", RESP))
 o.append(tag(t2.end(len(t2.lines) - 1) + 30, t2.y(len(t2.lines) - 1), "지워지지 않고 보이기만 해요", lt(RESP), 3, 26))
 o.append(card_note(96, t2.bottom + 40, 1728, 110,
-                   p(f"font-size:28px;font-weight:900;color:{CLI};white-space:nowrap", "브라우저 주소창")
-                   + p(f"font-size:28px;color:{INK};word-break:keep-all", "은 언제나 GET이에요. DELETE는 curl -X DELETE, /docs, fetch로 보내요"), attrs=rise(4)))
+                   p(f"font-size:28px;color:{INK};word-break:keep-all", f'<span style="font-weight:900;color:{CLI}">브라우저 주소창</span>은 언제나 GET이에요. DELETE는 curl -X DELETE, /docs, fetch로 보내요'), attrs=rise(4)))
 room("e_405", t2.bottom + 150)
 W("e_405", o, "DELETE를 /menus로 보내면 405 Method Not Allowed예요. 메뉴 목록 전체를 지우는 길은 만들지 않았어요. 지울 메뉴 번호를 빼먹은 거예요. allow에는 GET만 적히지만 POST도 있어요. 3파트의 PATCH 장과 같은 까닭이에요. 두 번째는 /menus/4를 브라우저 주소창에 넣은 경우예요. 주소창은 늘 GET으로 보내서, 녹차를 지우지 않고 보여 주기만 해요. curl로 같은 GET을 보낸 결과가 아래예요. 지우려면 curl -X DELETE나 /docs의 Try it out, 화면에서는 2강에서 본 fetch의 method로 DELETE를 보내야 해요." + REALN + CUTN)
 
@@ -182,9 +184,9 @@ W("x_admin", o, "첫 장에서 사장님이 부탁한 세 가지를 이번에는
 
 o = [sec("x_order")] + head(P7, "내린 녹차를 주문하면, 6강 코드가 400으로 막아요")
 so, lo = block("end", "def create_order", n=6)
-ed = Ed(96, 196, 1728, lo, fname="main.py", fs=24, start=so, lang="PY", folder="cafe-api")
+ed = Ed(96, 196, 1728, lo, fname="main.py", fs=28, start=so, lang="PY", folder="cafe-api")
 o.append(ed.html())
-tc = cterm(96, ed.top + ed.h + 24, 1728, "admin", [4, 5], 24, attrs=fade(1))
+tc = cterm(96, ed.top + ed.h + 24, 1728, "admin", [4, 5], 28, attrs=fade(1))
 o.append(tc.html())
 o.append(tc.box(1, 1, '"status":"접수"', SRV))
 o.append(tag(tc.end(1) + 30, tc.y(1), "품절을 푼 라떼는 주문돼요", lt(SRV), 1, 26))
@@ -224,7 +226,7 @@ W("x_restart", o, "앞 장까지 바꾼 메뉴를 그대로 두고, main.py를 �
 # =====================================================================================================================
 PW = "정리"
 o = [sec("trouble")] + head(PW, "막힐 때 보는 표")
-cols = [("메시지", 780), ("원인", 500), ("해결", 448)]
+cols = [("메시지", 878), ("원인", 440), ("해결", 410)]
 TRB = [("422 missing (PUT)", "PUT 본문에 name이나 price가 없어요", "세 칸을 모두 보내요"),
        ("422 greater_than", "price가 0 이하예요", "1원 이상으로 보내요"),
        ("404 \"9번 메뉴는 없어요\"", "없는 번호를 바꾸거나 지웠어요", "GET /menus로 번호를 봐요"),
@@ -233,7 +235,7 @@ TRB = [("422 missing (PUT)", "PUT 본문에 name이나 price가 없어요", "세
        ("AssertionError: Status code 204 must not have a response body", "204 경로에 반환 타입을 붙였어요", "-> Menu와 return을 빼요"),
        ("id가 같은 메뉴가 둘이에요", "len(menus) + 1로 번호를 붙였어요", "next_menu_id()로 바꿔요"),
        ("다시 켜니 메뉴가 처음으로 돌아갔어요", "메뉴가 메모리 리스트에만 있어요", "8강에서 PostgreSQL에 저장해요")]
-o.append(table(96, 196, 1728, cols, [[e(c) for c in r] for r in TRB], 21, 76, colors={(r, 0): RED for r in range(len(TRB))}, mono_cols=(0,)))
+o.append(table(96, 196, 1728, cols, [[e(c) for c in r] for r in TRB], 23, 86, colors={(r, 0): RED for r in range(len(TRB))}, mono_cols=(0,)))
 W("trouble", o, "오늘 만난 오류와 함정을 한 표에 모았어요. 422는 보낸 본문이 MenuIn과 맞지 않을 때, 404는 번호가 없을 때, 405는 그 주소에 없는 메서드일 때예요. 500과 AssertionError는 서버 코드를 고쳐야 하는 경우예요. 아래 두 줄은 오류 없이 결과만 이상한 경우라서 더 찾기 어려워요.")
 
 o = [sec("recap")] + head(PW, "메뉴 API 다섯 길을 한 표로 정리해요")

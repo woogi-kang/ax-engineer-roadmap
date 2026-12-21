@@ -169,20 +169,34 @@ class Term:
             k = l.index(w, k + 1)
         return self.xs(i, l[:k]), self.ly(i), tw(w, self.fs), self.fs * self.lh
 
-    def box(self, order, i, w, color=RED, pad=1, nth=0, width=3):
+    def box(self, order, i, w, color=RED, nth=0, width=3):
+        """A pen box around a word: roomy next to a space, tight next to another letter so the line does not cross it."""
         x, y, ww, h = self.word(i, w, nth)
-        return box(order, x - pad, y + 2, ww + 2 * pad, h - 4, color, width, 8)
+        l, k = self.lines[i][1], -1
+        for _ in range(nth + 1):
+            k = l.index(w, k + 1)
+        a = 5 if k == 0 or l[k - 1] == " " else 1
+        b = 5 if k + len(w) == len(l) or l[k + len(w)] == " " else 1
+        hh = min(h, self.fs * 1.5)
+        return box(order, round(x - a, 1), round(y + (h - hh) / 2 + 2, 1), round(ww + a + b, 1), round(hh - 4, 1), lt(color), width, 8)
 
     def under(self, order, i, w, color=OR, nth=0, width=5):
         x, y, ww, h = self.word(i, w, nth)
-        return underline(order, x, x + ww, y + h - 3, color, width)
+        return underline(order, x, x + ww, y + h / 2 + min(h / 2, self.fs * 0.8) - 3, lt(color), width)
 
     def mark(self, order, i, w, color, nth=0, alpha=0.38):
         x, y, ww, h = self.word(i, w, nth)
-        return tint(order, x - 4, y + 3, ww + 8, h - 6, color, alpha)
+        hh = min(h, self.fs * 1.5)
+        return tint(order, x - 4, y + (h - hh) / 2 + 3, ww + 8, hh - 6, color, alpha, dark=True)
 
     def end(self, i):
         return self.xs(i, self.lines[i][1])
+
+    def stretch(self, h):
+        """Opens the line spacing until the window is h tall (two terminals side by side, or a short slide)."""
+        self.h, self.bottom = int(h), self.top + int(h)
+        self.lh = (h - 86) / (len(self.lines) * self.fs)
+        return self
 
     def lsp(self, order, i, n=1, bar=None):
         return lspot(order, self.x, self.top + 52, self.w, self.h - 52, self.ly(i), n * self.fs * self.lh, TERM_BG, bar or RC)

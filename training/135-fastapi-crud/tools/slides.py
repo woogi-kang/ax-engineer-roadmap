@@ -31,19 +31,20 @@ ed = Ed(96, 280, 1728, ls, fname="main.py", fs=26, start=start, lang="PY", folde
 o.append(ed.html())
 i_l, i_y = ed.find("라떼"), ed.find("유자차")
 x_, y_, w_, h_ = ed.word(i_l, "False")
-o.append(tint(2, x_ - 4, y_ + 3, w_ + 8, h_ - 6, OR, 0.45))
+o.append(tint(2, x_ - 4, y_ + 3, w_ + 8, h_ - 6, OR, 0.45, dark=True))
 o.append(tag(ed.end(i_l) + 30, ed.cy(i_l), "True를 False로", lt(OR), 2, 26))
 o.append(ed.tint(2, i_y, 1, GR, 0.25))
 o.append(tag(ed.end(i_y) + 30, ed.cy(i_y), "녹차 줄을 지우고 유자차 줄로", lt(GR), 2, 26))
 sv = saves("why")[0]["server"]
 slines = [sv[0], "(줄인 5줄)", sv[-2], sv[-1]]
 ts = sterm(96, ed.top + ed.h + 28, 860, slines, 20, attrs=fade(3))
-o.append(ts.html())
-o.append(ts.box(3, 0, "Reloading...", OR))
 cmd, out, _ = R("why", 1)
 tc = Term(980, ed.top + ed.h + 28, 844, [("cmd", cmd)] + kinds(out), 19, CLIENT, fade(4))
 tc = Term(980, ed.top + ed.h + 28, 844, tc.lines, fit(tc.lines, 844, 20), CLIENT, fade(4))
-o.append(tc.html())
+bot_h = max(ts.h, tc.h)
+o.append(ts.stretch(bot_h).html())
+o.append(ts.box(3, 0, "Reloading...", OR))
+o.append(tc.stretch(bot_h).html())
 o.append(tc.mark(4, tc.find("유자차"), '"name":"유자차"', GR, 0, 0.35))
 room("why", max(ts.bottom, tc.bottom), 960)
 o.append(caption(max(ts.bottom, tc.bottom) + 18, "그런데 사장님은 main.py를 열 수 없어요", 5, CLI, 30))
@@ -84,8 +85,8 @@ for k, (key, lab, code_, od) in enumerate(REQS):
     yy = 330 + k * 160
     o.append(arrow(ax + aw + 14, yy, sx - 14, yy, REQ, od, 5, 18, wipe=True))
     if key == "post":
-        o.append(svgpath("big-post", f"M{ax + aw + 60},{yy} L{sx - 70},{yy}"))
-        o.append(dot(sx - 70, yy, "유자차", REQ, PATH(od, "big-post", 1200), 20))
+        o.append(svgpath("big-post", f"M{ax + aw + 60},{yy} L{sx - 104},{yy}"))
+        o.append(dot(sx - 104, yy, "유자차", REQ, PATH(od, "big-post", 1200), 20))
     o.append(label((ax + aw + sx) / 2, yy - 40, lab, REQ, od, 26))
     o.append(arrow(sx - 14, yy + 56, ax + aw + 14, yy + 56, RESP, od, 4, 16, dash=True))
     o.append(label((ax + aw + sx) / 2, yy + 56, code_, RESP, od, 24))
@@ -126,8 +127,8 @@ s1, l1 = block("end", "class MenuIn(BaseModel):")
 s2, l2 = block("end", "class Menu(BaseModel):")
 o.append(p(f"position:absolute;left:96px;top:204px;font-size:30px;font-weight:900;color:{MIN}", "MenuIn · 손님이 보내는 본문"))
 o.append(p(f"position:absolute;left:1004px;top:204px;font-size:30px;font-weight:900;color:{MOUT}", "Menu · 서버가 돌려주는 응답", fade(3)))
-e1 = Ed(96, 262, 820, l1, fname="main.py", fs=34, start=s1, lang="PY", folder="cafe-api")
-e2 = Ed(1004, 262, 820, l2, fname="main.py", fs=34, start=s2, lang="PY", folder="cafe-api", attrs=fade(3))
+e1 = Ed(96, 262, 820, l1, fname="main.py", fs=40, start=s1, lang="PY", folder="cafe-api", lh=1.75)
+e2 = Ed(1004, 262, 820, l2, fname="main.py", fs=40, start=s2, lang="PY", folder="cafe-api", lh=1.75, attrs=fade(3))
 o.append(e1.html())
 o.append(e2.html())
 o.append(outline(None, 92, 258, 828, e1.h + 8, MIN, 4, 18))
@@ -136,23 +137,23 @@ i_p, i_s = e1.find("price"), e1.find("soldOut")
 o.append(e1.under(1, i_p, "Field(gt=0)", lt(MIN)))
 o.append(e1.under(2, i_s, "= False", lt(MIN)))
 yb = max(e1.top + e1.h, e2.top + e2.h) + 40
-o.append(tag(96, yb + 20, "gt=0: 0보다 커야 해요 (greater than)", MIN, 1, 26, lead=False))
-o.append(tag(96, yb + 70, "= False: 안 보내면 판매 중으로 시작해요", MIN, 2, 26, lead=False))
+o.append(tag(96, yb + 20, "gt=0: 0보다 커야 해요 (greater than)", MIN, 1, 30, lead=False))
+o.append(tag(96, yb + 78, "= False: 안 보내면 판매 중으로 시작해요", MIN, 2, 30, lead=False))
 o.append(e2.tint(4, e2.find("id: int"), 1, MID, 0.35))
-o.append(tag(1004, yb + 20, "id: int · 번호는 서버가 붙여요", MID, 4, 26, lead=False))
+o.append(tag(1004, yb + 20, "id: int · 번호는 서버가 붙여요", MID, 4, 30, lead=False))
 room("models", yb + 100)
 o.append(why("id까지 손님이 보내게 하면 두 손님이 같은 번호를 보낼 수 있어요. 번호는 서버가 정해요.", 5))
 W("models", o, "메뉴를 더하려면 손님이 무엇을 보낼지부터 정해요. 5강에서 주문을 OrderIn으로 받고, 6강에서 Order 모양으로 돌려준 것과 같은 짝이에요. MenuIn은 손님이 본문으로 보내는 칸이에요. 이름, 가격, 품절 여부만 있고 id는 없어요. price의 Field(gt=0)는 0보다 큰 값만 받는다는 조건이에요. 5강의 ge가 같거나 크다였다면 gt는 크다예요. soldOut은 기본값 False라서 안 보내면 판매 중으로 들어가요. 오른쪽 Menu는 6강에서 만든 응답 모양이에요. 여기에는 id가 있어요. 번호를 손님에게 맡기면 두 사람이 같은 번호를 보낼 수 있으니, 번호는 서버가 정해서 붙여요. 그래서 받는 모델과 돌려주는 모델을 둘로 나눠요. 오른쪽을 보여 주기 전에, 손님이 id까지 보내게 하면 무슨 일이 생길지 먼저 물어봐요.")
 
 # POST route
 o = [sec("post_code")] + head(P2, "POST /menus는 받은 메뉴에 번호를 붙여 리스트에 넣어요")
-ed = PyEd(96, 210, 1100, "stage_post", '@app.post("/menus"', fs=34)
+ed = PyEd(96, 210, 1100, "stage_post", '@app.post("/menus"', fs=42, lh=1.8)
 o.append(ed.html())
 TG = [(0, 1, "만들기는 POST, 성공하면 201 (6강)", REQ), (1, 1, "MenuIn으로 받아 Menu로 돌려줘요", MIN),
       (2, 1, "모델을 딕셔너리로 바꿔요", BODY), (3, 1, "번호는 5강 주문처럼 개수 + 1", MID), (4, 2, "리스트 끝에 붙이고 돌려줘요", SRV)]
 for k, (i, n, t, c) in enumerate(TG):
     o.append(ed.lsp(k + 1, i, n))
-    o.append(tag(1236, ed.cy(i) + (n - 1) * ed.fs * ed.lh / 2, e(t), c, k + 1, 27, attrs=DIM("pc")))
+    o.append(tag(1236, ed.cy(i) + (n - 1) * ed.fs * ed.lh / 2, e(t), c, k + 1, 29, attrs=DIM("pc")))
 o.append(lspot_off(6))
 o.append(caption(ed.top + ed.h + 50, "len(menus) + 1은 4파트에서 다시 봐요. 지금은 잘 돌아가요", 6, SUB, 28))
 room("post_code", ed.top + ed.h + 100)
@@ -185,7 +186,8 @@ ts = sterm(96, ed.top + ed.h + 30, 1728, pr, 26, attrs=fade(1))
 o.append(ts.html())
 for k, (needle, c) in enumerate([("body:", MIN), ("dict:", BODY), ("id 붙인", MID)]):
     ci = ed.find('print("' + needle)
-    o.append(link(k + 1, ed.end(ci) + 16, ed.cy(ci), ts.end(k) + 16, ts.y(k), c, 4))
+    for x_, y_ in ((ed.end(ci) + 24, ed.cy(ci)), (ts.end(k) + 24, ts.y(k))):   # the same number on the print line and on its output
+        o.append(p(f"position:absolute;left:{x_:.0f}px;top:{y_ - 17:.0f}px;width:34px;height:34px;border-radius:50%;background:{lt(c)};text-align:center;font-size:22px;line-height:34px;font-weight:900;color:{INK}", str(k + 1), fade(k + 1)))
 o.append(ts.mark(1, 0, pr[0][6:], MIN, 0, 0.35))
 o.append(ts.mark(2, 1, pr[1][6:], BODY, 0, 0.35))
 o.append(ts.box(3, 2, "'id': 5", MID))
@@ -220,13 +222,15 @@ W("nodump", o, "model_dump()를 빼고 body에 바로 id를 넣으면 500이 나
 
 # client-sent id is dropped
 o = [sec("extra_id")] + head(P2, "손님이 id를 보내도, MenuIn에 없는 칸은 버려져요")
-tc = cterm(96, 196, 1728, "peek", 1, 26)
+tc = cterm(96, 240, 1728, "peek", 1, 28)
+tc.stretch(tc.h + 50)
 o.append(tc.html())
 o.append(tc.box(1, 0, '"id": 99', RED))
-o.append(label(tc.xs(0, tc.lines[0][1][:tc.lines[0][1].index('"id": 99')]) + tw('"id": 99', tc.fs) / 2, tc.top - 22, "손님이 정한 번호", RED, 1, 24, mono=False))
+o.append(label(tc.xs(0, tc.lines[0][1][:tc.lines[0][1].index('"id": 99')]) + tw('"id": 99', tc.fs) / 2, tc.top - 26, "손님이 정한 번호", RED, 1, 26, mono=False))
 _, _, slog = R("peek", 1)
 pr = [l for l in slog if l.startswith(("body:", "dict:"))] + [l for l in slog if l.startswith("INFO")]
-ts = sterm(96, tc.bottom + 30, 1728, pr, 26, attrs=fade(2))
+ts = sterm(96, tc.bottom + 30, 1728, pr, 32, attrs=fade(2))
+ts.stretch(ts.h + 50)
 o.append(ts.html())
 o.append(ts.mark(2, 0, pr[0][6:], MIN, 0, 0.35))
 o.append(tag(ts.end(0) + 30, ts.y(0), "id가 없어요", lt(MIN), 2, 26))
@@ -242,7 +246,7 @@ W("extra_id", o, "앞 장의 서버에 자몽에이드를 보내면서 본문에
 P3 = "3. PUT으로 통째로 바꾸기"
 
 o = [sec("put_code")] + head(P3, "PUT은 찾은 메뉴의 칸을 보낸 값으로 모두 덮어써요")
-ed = PyEd(96, 200, 1040, "stage_put", '@app.put("/menus/{menu_id}")', fs=24)
+ed = PyEd(96, 200, 1190, "stage_put", '@app.put("/menus/{menu_id}")', fs=24, lh=2.5)
 o.append(ed.html())
 i_f, i_u = ed.find("find_menu"), ed.find("menu.update")
 o.append(ed.lsp(1, i_f, 3))
@@ -251,18 +255,18 @@ o.append(ed.lsp(2, i_u))
 o.append(ed.under(2, i_u, "menu.update(body.model_dump())", lt(SRV)))
 o.append(lspot_off(5))
 # the dict before and after
-DX, DW = 1200, 624
+DX, DW = 1324, 500
 
 
 def dict_box(y, title, rows, color, attrs="", ids=None):
     ids = ids or {}
-    h = 56 + len(rows) * 46 + 20
+    h = 60 + len(rows) * 54 + 16
     s = (f'<div{attrs} style="position:absolute;left:{DX}px;top:{y}px;width:{DW}px;height:{h}px;box-sizing:border-box;border-radius:14px;background:#FFFFFF;border:3px solid {color}">'
          + p(f"position:absolute;left:22px;top:12px;font-size:22px;font-weight:700;color:{color};white-space:nowrap", e(title)))
     for k, (kk, vv) in enumerate(rows):
         vid = f' id="{ids[kk]}"' if kk in ids else ""
-        s += (p(f"position:absolute;left:22px;top:{56 + k * 46}px;font-family:{MONO};font-size:24px;color:{SUB};white-space:nowrap", e(f'"{kk}":'))
-              + p(f"position:absolute;left:190px;top:{56 + k * 46}px;font-family:{MONO};font-size:24px;font-weight:700;color:{INK};white-space:nowrap", e(vv), vid + (' data-start="True"' if kk in ids else "")))
+        s += (p(f"position:absolute;left:22px;top:{60 + k * 54}px;font-family:{MONO};font-size:28px;color:{SUB};white-space:nowrap", e(f'"{kk}":'))
+              + p(f"position:absolute;left:214px;top:{60 + k * 54}px;font-family:{MONO};font-size:28px;font-weight:700;color:{INK};white-space:nowrap", e(vv), vid + (' data-start="True"' if kk in ids else "")))
     return s + '</div>', h
 
 
@@ -327,8 +331,7 @@ _, _, slog = R("put", 4)
 ts = sterm(96, tc.bottom + 24, 1728, slog, 26, attrs=fade(4))
 o.append(ts.html())
 o.append(card_note(96, ts.bottom + 36, 1728, 110,
-                   p(f"font-family:{MONO};font-size:30px;font-weight:700;color:{REQ};white-space:nowrap", "PUT · DELETE")
-                   + p(f"font-size:28px;color:{INK};word-break:keep-all", "도 이 주소에 있어요. 모두 보려면 5파트의 /docs를 봐요"), attrs=rise(5)))
+                   p(f"font-size:28px;color:{INK};word-break:keep-all", f'<span style="font-family:{MONO};font-size:30px;font-weight:700;color:{REQ}">PUT · DELETE</span>도 이 주소에 있어요. 모두 보려면 5파트의 /docs를 봐요'), attrs=rise(5)))
 room("patch_405", ts.bottom + 146)
 W("patch_405", o, "PATCH로 soldOut 하나만 보내 봤어요. 405 Method Not Allowed예요. 이 주소에는 PATCH 길을 만들지 않았으니까요. 2강의 연습 서버처럼 allow 헤더가 붙는데, 적힌 것은 GET 하나예요. 이 주소에는 GET과 PUT이 있는데, FastAPI는 메서드마다 길을 따로 등록하고, 주소가 맞은 첫 번째 길인 GET이 405를 대신 답해서 그래요. 그래서 allow만 보고 이 주소에 GET만 있다고 믿으면 안 돼요. 다음 파트의 /docs가 정확해요. 일부만 바꾸는 기능은 이번 강의에서 만들지 않으니, 라떼처럼 한 칸만 바꿀 때도 PUT으로 세 칸을 보내요." + REALN)
 
@@ -338,14 +341,14 @@ W("patch_405", o, "PATCH로 soldOut 하나만 보내 봤어요. 405 Method Not A
 P4 = "4. DELETE로 내리기"
 
 o = [sec("delete_code")] + head(P4, "DELETE는 찾은 메뉴를 리스트에서 빼고 204로 끝내요")
-ed = PyEd(96, 210, 1728, "lenid", '@app.delete("/menus/{menu_id}"', fs=30)
+ed = PyEd(96, 210, 1728, "lenid", '@app.delete("/menus/{menu_id}"', fs=34, lh=2.3)
 o.append(ed.html())
 TG = [(0, "status_code=204", "지웠고, 돌려줄 본문은 없어요 (2강)", RESP, 1),
       (1, "def delete_menu(menu_id: int):", "돌려줄 모양이 없어서 반환 타입도 없어요", MOUT, 2),
       (5, "menus.remove(menu)", "리스트에서 그 메뉴를 빼요", SRV, 3)]
 for i, needle, t, c, od in TG:
     o.append(ed.under(od, i, needle, lt(c)))
-    o.append(tag(ed.end(i) + 40, ed.cy(i), e(t), lt(c), od, 27))
+    o.append(tag(ed.end(i) + 40, ed.cy(i), e(t), lt(c), od, 28))
 o.append(tag(96, ed.top + ed.h + 40, "return이 없으면 함수는 None으로 끝나고, FastAPI는 본문 없이 204를 보내요", SUB, 4, 26, lead=False))
 room("delete_code", ed.top + ed.h + 80)
 o.append(why("지운 뒤에는 돌려줄 메뉴가 없어서 204(본문 없음)로 답해요.", 5))
@@ -374,28 +377,30 @@ STEPS = [("처음", [1, 2, 3, 4], None, "개수 4"),
          ("DELETE /menus/4", [1, 2, 3, 5], None, "개수가 다시 4"),
          ("POST 자몽에이드", [1, 2, 3, 5, 5], 5, "4 + 1 = 또 5번")]
 for k, (lab, ids, new, cnt) in enumerate(STEPS):
-    yy = 210 + k * 120
+    yy = 210 + k * 146
     at = rise(k + 1) + DIM("dup") if k else ""
     chips = "".join(p(f"width:64px;height:64px;border-radius:12px;box-sizing:border-box;border:3px solid {RED if (k == 3 and i_ == 5) else (MID if i_ == new and k == 1 else LINE)};background:#FFFFFF;text-align:center;line-height:58px;font-family:{MONO};font-size:30px;font-weight:700;color:{RED if (k == 3 and i_ == 5) else INK}", str(i_)) for i_ in ids)
     o.append(f'<div{at} style="position:absolute;left:96px;top:{yy}px;width:860px;height:96px;display:flex;flex-direction:row;align-items:center;gap:14px">'
              + p(f"width:250px;flex:none;font-family:{MONO};font-size:24px;font-weight:700;color:{REQ if k else SUB};white-space:nowrap", e(lab))
              + chips + p(f"margin-left:16px;font-size:24px;font-weight:700;color:{RED if k == 3 else SUB};white-space:nowrap", e(cnt)) + '</div>')
 tc = cterm(1000, 196, 824, "dup", 3, 22, attrs=fade(5))
+tc.stretch(tc.h * 1.22)
 o.append(tc.html())
 for k, (_, t) in enumerate(tc.lines):
     if '"id":5' in t:
         o.append(tc.box(5, k, '"id":5', RED))
 t2 = cterm(1000, tc.bottom + 24, 824, "dup", 4, 22, attrs=fade(5))
+t2.stretch(210 + 3 * 146 + 96 - t2.top)
 o.append(t2.html())
 o.append(t2.mark(5, 1, '"유자차"', RED, 0, 0.3))
-yb = max(t2.bottom, 210 + 4 * 120)
+yb = max(t2.bottom, 210 + 3 * 146 + 96)
 o.append(caption(yb + 30, "5번을 찾으면 앞의 유자차만 나와요. 자몽에이드는 번호로 찾을 수 없어요", 5))
 room("dup", yb + 120)
 W("dup", o, "len(menus) + 1은 메뉴를 지운 뒤에 번호를 겹치게 해요. 넘기기 전에 자몽에이드가 몇 번을 받을지 먼저 물어봐요. 처음 메뉴는 넷이에요. 유자차를 더하면 개수 4에 1을 더해 5번이 돼요. 녹차 4번을 지우면 메뉴가 다시 넷이에요. 이제 자몽에이드를 더하면 len(menus) + 1이 또 5라서, 5번이 둘이 돼요. 오른쪽은 실제로 이 순서대로 보낸 결과예요. 목록에 id 5가 두 번 있어요. /menus/5를 부르면 find_menu는 앞에서부터 처음 만난 5번, 유자차를 돌려줘요. 자몽에이드는 번호로 찾지도, 바꾸지도, 지우지도 못해요. 5강의 주문 번호도 같은 방법이지만, 주문은 지우는 주소가 없어서 겹치지 않아요." + REALN + SPLITN)
 
 # next_menu_id
 o = [sec("next_id")] + head(P4, "가장 큰 번호에 1을 더하면, 지워도 겹치지 않아요")
-ed = PyEd(96, 196, 960, "end", "def next_menu_id() -> int:", fs=30)
+ed = PyEd(96, 196, 960, "end", "def next_menu_id() -> int:", fs=36)
 o.append(ed.html())
 # a trace of the loop for menus [1, 2, 3, 5]
 o.append(p(f"position:absolute;left:1120px;top:200px;font-size:26px;font-weight:700;color:{SUB}", "menus의 id가 1, 2, 3, 5일 때"))
@@ -404,18 +409,18 @@ o.append(p(f"position:absolute;left:1120px;top:254px;width:240px;font-family:{MO
 o.append(p(f"position:absolute;left:1400px;top:254px;width:240px;font-family:{MONO};font-size:24px;font-weight:700;color:{MID}", "biggest"))
 i_for, i_if = ed.find("for m in menus"), ed.find("if m[")
 for k, (a, b) in enumerate(TR):
-    yy = 300 + k * 64
+    yy = 304 + k * 72
     o.append(run(k + 1, ed.left + 8, ed.ly(i_for), ed.w - 16, ed.fs * ed.lh * 3))
     o.append(p(f"position:absolute;left:1120px;top:{yy}px;font-family:{MONO};font-size:30px;color:{INK}", a, fade(k + 1)))
     o.append(p(f"position:absolute;left:1400px;top:{yy}px;font-family:{MONO};font-size:30px;font-weight:700;color:{MID}", b, fade(k + 1)))
 o.append(run_off(5))
 i_r = ed.find("return biggest")
 o.append(ed.under(5, i_r, "biggest + 1", lt(MID)))
-o.append(p(f"position:absolute;left:1120px;top:{300 + 4 * 64 + 10}px;font-family:{MONO};font-size:32px;font-weight:700;color:{MID};white-space:nowrap", "return 5 + 1 → 6", fade(5)))
+o.append(p(f"position:absolute;left:1120px;top:{304 + 4 * 72 + 8}px;font-family:{MONO};font-size:32px;font-weight:700;color:{MID};white-space:nowrap", "return 5 + 1 → 6", fade(5)))
 s0, ls = block("end", "    new[\"id\"] = next_menu_id()", n=1)
 cmd, out, _ = R("dup", 7)
-tc = Term(96, max(ed.top + ed.h, 600) + 40, 1728, [("cmd", cmd), ("out", out)], 24, "터미널 · 손님 (고쳐서 저장한 뒤 같은 순서로)", fade(5))
-tc = Term(96, tc.top, 1728, tc.lines, fit(tc.lines, 1728, 24), tc.title, fade(5))
+tc = Term(96, max(ed.top + ed.h + 80, 670), 1728, [("cmd", cmd), ("out", out)], 24, "터미널 · 손님 (고쳐서 저장한 뒤 같은 순서로)", fade(5))
+tc = Term(96, tc.top, 1728, tc.lines, fit(tc.lines, 1728, 24), tc.title, fade(5)).stretch(170)
 o.append(tc.html())
 o.append(tc.box(5, 1, '"id":6', MID))
 o.append(note(96, ed.top + ed.h + 16, 960, 'create_menu 안은 new["id"] = next_menu_id()로 바꿔요', SUB, 24, fade(5)))

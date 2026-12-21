@@ -2,11 +2,11 @@
 F130 = RES["from130"]
 
 
-def raw_term(x, y, w, cmd, out, fs=22, title="터미널", attrs="", keep=None):
+def raw_term(x, y, w, cmd, out, fs=22, title="터미널", attrs="", keep=None, lh=1.5):
     rows = [("cmd", cmd)] + kinds(clean(out).rstrip("\n"))
     if keep:
         rows = keep(rows)
-    return Term(x, y, w, wrap(rows, w, fs), fs, title, attrs)
+    return Term(x, y, w, wrap(rows, w, fs), fs, title, attrs, None, lh)
 
 
 # =====================================================================================================================
@@ -30,13 +30,13 @@ for k, (nd, t_, c) in enumerate(TAGS):
 W("r422", o, "4강에서 경로에 글자를 넣었을 때 본 422를 이번에는 본문으로 읽어요. menuId를 빼고 보내면 422 Unprocessable Content가 와요. 요청 모양은 받았지만 내용을 처리할 수 없다는 번호예요. 본문은 한 줄로 와서 읽기 어려우니 아래에 줄을 바꿔 펼쳤어요. detail은 목록이고 막힌 칸마다 하나씩 들어 있어요. type은 막힌 이유의 이름이에요. missing은 칸이 없다는 뜻이에요. loc는 어디인지예요. body 안의 menuId라서, 4강의 path나 query와 달리 본문에서 막혔다는 걸 알 수 있어요. msg는 사람이 읽는 설명, input은 모델에 들어온 값이에요. 칸이 빠진 경우라 본문 전체가 들어 있어요. 오류를 볼 때는 type과 loc부터 읽어요." + CURLN)
 
 o = [sec("e_types")] + head(P4, "type을 보면 무엇을 고칠지 알아요")
-t1 = cterm(96, 196, 1728, "e422", 1, 22, "터미널 · 손님 · 잔 수를 글자로")
+t1 = cterm(96, 196, 1728, "e422", 1, 26, "터미널 · 손님 · 잔 수를 글자로", lh=1.6)
 o.append(t1.html())
 o.append(t1.under(1, 0, '"두 잔"', BODY))
 i_ = t1.find('"int_parsing"')
 o.append(t1.box(1, i_, '"int_parsing"', RED))
 o.append(note(96, t1.top + t1.h + 12, 1728, "int_parsing: 정수 자리에 정수로 바꿀 수 없는 글자가 왔어요", RED, 26, fade(1)))
-t2 = cterm(96, t1.top + t1.h + 76, 1728, "e422", 2, 22, "터미널 · 손님 · 본문을 작은따옴표로", fade(2))
+t2 = cterm(96, t1.top + t1.h + 76, 1728, "e422", 2, 26, "터미널 · 손님 · 본문을 작은따옴표로", fade(2), lh=1.6)
 o.append(t2.html())
 o.append(t2.under(2, 0, "\"{'menuId': 1, 'qty': 2}\"", BODY))
 i_ = t2.find('"json_invalid"')
@@ -46,28 +46,28 @@ o.append(caption(t2.top + t2.h + 90, "앞 장의 missing, 3파트의 less_than_e
 W("e_types", o, "type 이름만 봐도 고칠 곳이 보여요. 위는 qty에 두 잔이라는 글자를 보냈어요. int_parsing, 정수로 바꿀 수 없는 글자라는 뜻이에요. loc는 body, qty이고 input에 보낸 글자가 그대로 있어요. 아래는 2강에서 400을 받았던 작은따옴표 JSON이에요. FastAPI는 json_invalid로 답해요. JSON 모양부터 틀려서 칸 검사까지 가지 못했어요. ctx의 error에 큰따옴표로 감싼 이름이 필요하다는 파이썬 json 모듈의 설명이 들어 있어요. loc의 1은 본문에서 몇 번째 글자에서 막혔는지예요. 1강에서 json.loads가 낸 JSONDecodeError와 같은 문장이에요." + CURLN)
 
 o = [sec("e_ctype")] + head(P4, "Content-Type을 빼면, 2강 연습 서버는 415, FastAPI는 422예요")
-t1 = cterm(96, 196, 1728, "e422", 3, 22, "터미널 · 손님 · 우리 서버 (FastAPI)", keep=drop_headers)
+t1 = cterm(96, 196, 1728, "e422", 3, 25, "터미널 · 손님 · 우리 서버 (FastAPI)", keep=drop_headers, lh=1.6)
 o.append(t1.html())
 o.append(t1.box(1, t1.find("422"), "422 Unprocessable Content", RED))
 i_ = t1.find('"model_attributes_type"')
 o.append(t1.box(2, i_, '"model_attributes_type"', RED))
-o.append(tag(1240, t1.top + 30, "-H 없이 -d만 보냈어요", lt(REQ), 1, 26, lead=False))
+o.append(tag(t1.xs(0, t1.lines[0][1]) + 30, t1.y(0), "-H 없이 -d만 보냈어요", lt(REQ), 1, 26))
 f = F130["no_ctype"]
-t2 = raw_term(96, t1.top + t1.h + 40, 1728, f["cmd"], f["out"], 22, "터미널 · 손님 · 2강 연습 서버 (cafe_server.py)", fade(3), keep=drop_headers)
+t2 = raw_term(96, t1.top + t1.h + 40, 1728, f["cmd"], f["out"], 25, "터미널 · 손님 · 2강 연습 서버 (cafe_server.py)", fade(3), keep=drop_headers, lh=1.6)
 o.append(t2.html())
 o.append(t2.box(3, t2.find("415"), "415 Unsupported Media Type", RED))
 o.append(caption(t2.top + t2.h + 40, "번호는 달라도 고칠 곳은 같아요. -H \"Content-Type: application/json\"을 붙여요", 4, size=30))
 W("e_ctype", o, "2강에서 -H를 빼고 보냈더니 연습 서버가 415 Unsupported Media Type으로 답했어요. 같은 요청을 우리 서버에 보내면 422예요. curl은 -d만 있으면 본문을 form 글자로 적어 보내요. FastAPI는 Content-Type이 JSON이 아니면 본문을 JSON으로 읽지 않고 글자 그대로 모델에 넣어 봐요. 그래서 type이 model_attributes_type, 칸을 꺼낼 수 있는 객체가 아니라는 뜻이고, input에는 보낸 글자가 통째로 들어 있어요. 서버마다 고른 번호가 다를 뿐 고칠 곳은 같아요. 헤더를 붙이거나 2강의 --json을 써요. 아래 연습 서버 화면은 2강에서 찍은 실제 출력을 그대로 옮겼어요." + CURLN)
 
 o = [sec("conv")] + head(P4, "\"2\"처럼 숫자 글자는 2로 바꿔서 받아요")
-tm = multi(96, 196, 1728, [("e422", 4), ("e422", 5)], 24, "터미널 · 손님 · 우리 서버 (FastAPI)")
+tm = multi(96, 196, 1728, [("e422", 4), ("e422", 5)], 26, "터미널 · 손님 · 우리 서버 (FastAPI)", lh=1.7)
 o.append(tm.html())
 o.append(tm.under(1, 0, '"qty": "2"', BODY))
 i_ = tm.find('"qty":2')
 o.append(tm.box(2, i_, '"qty":2', SRV))
 o.append(tag(tm.xs(i_, tm.lines[i_][1]) + 30, tm.y(i_), "따옴표 없는 숫자 2로 저장됐어요", lt(SRV), 2, 26))
 f = F130["qty_str"]
-t2 = raw_term(96, tm.top + tm.h + 40, 1728, f["cmd"], f["out"], 22, "터미널 · 손님 · 2강 연습 서버 (cafe_server.py)", fade(3), keep=drop_headers)
+t2 = raw_term(96, tm.top + tm.h + 40, 1728, f["cmd"], f["out"], 25, "터미널 · 손님 · 2강 연습 서버 (cafe_server.py)", fade(3), keep=drop_headers, lh=1.6)
 o.append(t2.html())
 o.append(t2.box(3, t2.find("400"), "400 Bad Request", RED))
 o.append(caption(t2.top + t2.h + 40, "Pydantic은 뜻이 분명한 글자를 타입에 맞게 바꿔요. 바꿀 수 없는 \"두 잔\"만 422예요", 4, size=30))
@@ -122,7 +122,7 @@ o.append(tag(1310, 560, "GET과 POST가 같은 /orders", SRV, 3, 28, mono=False)
 W("docs", o, "브라우저에서 127.0.0.1:8000/docs를 열면 3강에서 본 Swagger UI에 POST /orders와 GET /orders가 생겨 있어요. POST /orders를 펼치면 Request body가 required로 표시되고, 본문 예시가 나와요. menuId는 정수라서 0, qty는 기본값 1이 들어가 있어요. 이 예시는 우리가 적은 OrderIn에서 만든 거예요. Try it out을 누르면 본문을 고칠 수 있고, Execute를 누르면 curl로 보낸 것과 같은 요청이 가요. 422도 여기서 바로 볼 수 있어요. 이 장은 브라우저 화면을 찍은 것이 아니라, 실제 서버의 openapi.json에 있는 주소, 요약, 버전으로 Swagger UI 모양을 다시 그린 재구성 그림이에요. 예시 값 0과 1은 Swagger UI가 스키마에서 만드는 규칙을 따라 적었어요.")
 
 o = [sec("schema")] + head(P5, "Schemas의 OrderIn은 우리가 적은 클래스에서 만들어져요")
-es = ed(96, 196, 860, "final", 16, 18, 22)
+es = ed(96, 196, 860, "final", 16, 18, 26)
 o.append(es.html())
 sch = OA["components"]["schemas"]["OrderIn"]
 cj = Card(1000, 196, 824, mini_json(sch), 22, "openapi.json › components › schemas › OrderIn", MDL, fade(1))
@@ -130,7 +130,7 @@ o.append(cj.html())
 PAIRS = [(1, "menuId: int", '"menuId"', '"required"', BL), (2, "default=1", '"default"', None, SRV), (2, "ge=1", '"minimum"', None, MDL), (2, "le=10", '"maximum"', None, MDL)]
 for k, (li, w_, j1, j2, c) in enumerate(PAIRS):
     x_, y_, ww, hh = es.word(li, w_)
-    o.append(tint(2 + k, x_ - 3, y_ + 3, ww + 6, hh - 6, c, 0.35))
+    o.append(tint(2 + k, x_ - 3, y_ + 3, ww + 6, hh - 6, c, 0.35, dark=True))
     for j in (j1, j2):
         if j:
             i_ = cj.find(j)
@@ -156,24 +156,24 @@ tm = Term(1200, 196, 624, wrap([("cmd", "node main.js")] + [("out", l) for l in 
 o.append(tm.html())
 o.append(tm.mark(2, 1, "200 OK", RESP))
 o.append(tm.box(3, 2, "null", OR))
-o.append(tag(tm.xs(2, "null") + 26, tm.y(2), "Location이 없어요", OR, 3, 24))
+o.append(tag(tm.xs(2, "null") + 26, tm.y(2), "Location이 없어요", lt(OR), 3, 24))
 o.append(f'<div{rise(4)} style="position:absolute;left:1200px;top:{tm.top + tm.h + 30}px;width:624px;box-sizing:border-box;border-radius:14px;background:#FFFFFF;border:2px solid {LINE};padding:20px 24px">'
          + p(f"font-size:22px;font-weight:700;color:{SUB}", "2강 연습 서버에서는")
          + p(f"margin-top:8px;font-family:{MONO};font-size:24px;font-weight:700;color:{GRAY}", "201 Created")
          + p(f"font-family:{MONO};font-size:24px;font-weight:700;color:{GRAY}", "/orders/1")
-         + p(f"margin-top:10px;font-size:24px;color:{INK}", "6강에서 우리 서버도 맞춰요") + '</div>')
+         + p(f"margin-top:10px;font-size:24px;color:{INK}", "6강에서 번호를 201로 맞춰요") + '</div>')
 ts = sterm(96, ef.top + ef.h + 30, 1060, NR["post"]["server"], 20, "서버 터미널", fade(5))
 o.append(ts.html())
-W("fetch", o, "2강에서 연습 서버에 주문을 보낸 fetch 코드를 한 글자도 바꾸지 않고 우리 서버에 보내요. method, headers, body 세 칸이 curl의 -X, -H, -d였죠. 결과는 200 OK와 주문 객체예요. 본문 모양은 같아요. 다른 점은 둘이에요. 상태가 201이 아니라 200이고, Location 헤더가 없어서 res.headers.get이 null을 돌려줘요. 연습 서버는 새 주문의 주소를 알려 줬는데 우리 서버는 아직 그 약속을 안 지켜요. 6강에서 맞춰요. React나 Next 화면에서 주문 버튼을 누를 때도 이 코드를 그대로 써요. 화면에 붙이는 건 9강이에요." + NODEN)
+W("fetch", o, "2강에서 연습 서버에 주문을 보낸 fetch 코드를 한 글자도 바꾸지 않고 우리 서버에 보내요. method, headers, body 세 칸이 curl의 -X, -H, -d였죠. 결과는 200 OK와 주문 객체예요. 본문 모양은 같아요. 다른 점은 둘이에요. 상태가 201이 아니라 200이고, Location 헤더가 없어서 res.headers.get이 null을 돌려줘요. 연습 서버는 새 주문의 주소를 알려 줬는데 우리 서버는 아직 그 약속을 안 지켜요. 6강에서 번호를 201로 맞춰요. React나 Next 화면에서 주문 버튼을 누를 때도 이 코드를 그대로 써요. 화면에 붙이는 건 9강이에요." + NODEN)
 
 o = [sec("fetch422")] + head(P6, "fetch에도 422가 오고, res.ok는 false예요")
 cl = NR["bad"]["code"].rstrip("\n").split("\n")
-eb = Ed(96, 196, 1060, cl, fname="main.js", fs=24, start=1, path="web › main.js", lang="JS")
+eb = Ed(96, 196, 1060, cl, fname="main.js", fs=26, lh=1.7, start=1, path="web › main.js", lang="JS")
 o.append(eb.html())
 iB = eb.find("body")
 x_, y_, w_, h_ = eb.word(iB, "qty: 50")
-o.append(tint(1, x_ - 3, y_ + 4, w_ + 6, h_ - 8, RED, 0.35))
-tm = Term(1200, 196, 624, wrap([("cmd", "node main.js")] + [("out", l) for l in NR["bad"]["out"].split("\n")], 624, 22), 22, "터미널 · node", fade(2))
+o.append(tint(1, x_ - 3, y_ + 4, w_ + 6, h_ - 8, RED, 0.35, dark=True))
+tm = Term(1200, 196, 624, wrap([("cmd", "node main.js")] + [("out", l) for l in NR["bad"]["out"].split("\n")], 624, 22), 22, "터미널 · node", fade(2), None, 1.8)
 o.append(tm.html())
 o.append(tm.box(2, 1, "422 false", RED))
 o.append(eb.tint(3, eb.find("data.detail"), 1, RED, 0.25))
@@ -186,13 +186,13 @@ pr = [row("params", 0)["out"], row("params", 1)["out"]]
 loc_p = json.dumps(json.loads(clean(pr[0]))["detail"][0]["loc"], ensure_ascii=False)
 loc_q = json.dumps(json.loads(clean(pr[1]))["detail"][0]["loc"], ensure_ascii=False)
 loc_b = json.dumps(json.loads(body_of("e422", 0))["detail"][0]["loc"], ensure_ascii=False)
-cols = [("담는 곳", 200), ("요청에서", 430), ("함수 매개변수", 420), ("막히면 loc", 368), ("언제", 310)]
+cols = [("담는 곳", 170), ("요청에서", 390), ("함수 매개변수", 480), ("막히면 loc", 380), ("언제", 308)]
 CR = [("경로 (4강)", "GET /menus/2", "menu_id: int", loc_p, "하나를 가리킬 때"),
       ("쿼리 (4강)", "/menus?maxPrice=5000", "maxPrice: int | None = None", loc_q, "조건을 붙일 때"),
       ("본문 (5강)", "POST /orders + JSON", "order: OrderIn", loc_b, "새로 만들 내용")]
 colors = {(2, 0): BODY, (2, 2): MDL}
-o.append(table(96, 210, 1728, cols, [[e(c) for c in r_] for r_ in CR], 25, 120, attrs=STAGGER(1, 110), colors=colors, mono_cols=(1, 2, 3)))
-o.append(caption(720, "FastAPI는 매개변수 타입을 보고 읽을 곳을 정해요. 경로에 있는 이름이면 경로, int 같은 하나짜리 값이면 쿼리, 모델이면 본문이에요", 2, SUB, 28))
+o.append(table(96, 210, 1728, cols, [[e(c) for c in r_] for r_ in CR], 26, 150, attrs=STAGGER(1, 110), colors=colors, mono_cols=(1, 2, 3)))
+o.append(caption(840, "FastAPI는 매개변수 타입을 보고 읽을 곳을 정해요. 경로에 있는 이름이면 경로, int 같은 하나짜리 값이면 쿼리, 모델이면 본문이에요", 2, SUB, 28))
 W("cmp_param", o, "4강과 오늘을 한 표에 놓아요. 경로는 메뉴 2번처럼 하나를 가리킬 때, 쿼리는 5000원 이하처럼 조건을 붙일 때, 본문은 새로 만들 주문의 내용을 보낼 때 써요. 함수에 적는 모양도 달라요. 주소의 중괄호 이름과 같은 매개변수는 경로, int 같은 값 하나짜리 매개변수는 쿼리, BaseModel을 물려받은 클래스면 본문이에요. 틀렸을 때 loc의 첫 칸이 path, query, body로 갈려서 어디를 고칠지 알 수 있어요. 표의 loc는 4강 코드에 menus/abc와 maxPrice=abc를 보내서 실제로 받은 값이에요." + CURLN)
 
 ML = RES["manual"]["code"].split("\n")
@@ -222,6 +222,9 @@ o = [sec("e_bracket")] + head(P7, "order[\"menuId\"]처럼 대괄호로 꺼내�
 lb = line_no("bracket", 'order["menuId"]')
 ek = ed(96, 196, 860, "bracket", 47, 52, 26, squig={lb - 47: 'order["menuId"]'})
 o.append(ek.html())
+# VS Code's red wavy line: the word is several colored tokens, so it is drawn on top
+x_, y_, w_, h_ = ek.word(lb - 47, 'order["menuId"]')
+o.append(p(f"position:absolute;left:{x_:.0f}px;top:{y_:.0f}px;font-family:{MONO};font-size:{ek.fs}px;line-height:{h_:.1f}px;white-space:pre;color:transparent;text-decoration:underline wavy #F14C4C 2px;text-decoration-skip-ink:none;text-underline-offset:6px", 'order["menuId"]'))
 tc = cterm(996, 196, 828, "bracket", 0, 20, keep=drop_headers)
 o.append(tc.html())
 o.append(tc.box(1, tc.find("500"), "500 Internal Server Error", RED))
@@ -243,24 +246,24 @@ c0, o0, _ = cmdout("reload", 0)
 c1, o1, _ = cmdout("reload", 1)
 c3, o3, _ = cmdout("reload", 3)
 rows = [("cmd", c0)] + drop_headers(kinds(o0)) + [("cmd", c1), ("out", o1), ("dim", "# VS Code에서 main.py를 저장했어요 (Cmd+S)"), ("cmd", c3), ("out", o3)]
-tc = Term(96, 196, 860, wrap(rows, 860, 20), 20)
+tc = Term(96, 196, 860, wrap(rows, 860, 23), 23, lh=1.95)
 o.append(tc.html())
 o.append(tc.mark(1, tc.find('[{"id":1'), tc.lines[tc.find('[{"id":1')][1], SRV, 0, 0.25))
 o.append(tc.box(3, len(tc.lines) - 1, "[]", RED))
 o.append(tag(tc.xs(len(tc.lines) - 1, "[]") + 30, tc.y(len(tc.lines) - 1), "주문이 사라졌어요", lt(RED), 3, 26))
 slines = slog("reload", 0) + slog("reload", 1) + R_[3]["server"] + slog("reload", 3)
-ts = sterm(996, 196, 828, slines, 18, "서버 터미널 · uv run fastapi dev", fade(2))
+ts = sterm(996, 196, 828, slines, 20, "서버 터미널 · uv run fastapi dev", fade(2), lh=2.04)
 o.append(ts.html())
 o.append(ts.box(2, ts.find("WatchFiles"), ts.lines[ts.find("WatchFiles")][1], OR))
 o.append(caption(max(ts.top + ts.h, tc.top + tc.h) + 40, "orders는 메모리 속 리스트라 서버가 다시 켜지면 빈 리스트로 시작해요. 저장은 8강에서 PostgreSQL로 해요", 4, size=28))
 W("e_reload", o, "주문을 하나 넣고 목록을 보면 들어 있어요. 이 상태에서 main.py를 저장해 봐요. 코드를 한 글자도 안 바꾸고 저장만 해도 돼요. 서버 터미널에 WatchFiles detected changes in main.py, Reloading이 찍히고 서버가 내려갔다 다시 켜져요. fastapi dev가 저장을 지켜보다가 다시 켜 주는 기능이에요. 다시 목록을 보면 빈 리스트예요. orders = []가 다시 실행됐으니까요. 1강에서 다시 실행하면 리스트의 주문이 사라지던 것과 같아요. Ctrl+C로 껐다 켜도 마찬가지예요. 수업 중에 코드를 고치면 넣어 둔 주문이 사라지니 놀라지 마세요. 8강에서 PostgreSQL에 저장하면 남아요. 이 장에서는 저장을 스크립트가 같은 내용으로 파일을 다시 써서 재현했어요." + CURLN)
 
 o = [sec("e_holes")] + head(P7, "없는 99번 메뉴도, 품절인 라떼도 주문이 받아져요")
-tm = multi(96, 196, 1728, [("holes", 0), ("holes", 1), ("holes", 2)], 22, "터미널 · 손님 · 주문")
+tm = multi(96, 196, 1728, [("holes", 0), ("holes", 1), ("holes", 2)], 26, "터미널 · 손님 · 주문", lh=1.7)
 o.append(tm.html())
 o.append(tm.box(1, tm.find('{"id":1,"menuId":99'), '"menuId":99', RED))
 o.append(tm.box(2, tm.find('{"id":2,"menuId":2'), '"menuId":2', RED))
-t2 = multi(96, tm.top + tm.h + 30, 1728, [("holes", 3), ("holes", 4)], 22, "터미널 · 손님 · 메뉴 확인", fade(3))
+t2 = multi(96, tm.top + tm.h + 30, 1728, [("holes", 3), ("holes", 4)], 26, "터미널 · 손님 · 메뉴 확인", fade(3), lh=1.7)
 o.append(t2.html())
 o.append(t2.mark(3, 1, t2.lines[1][1], RED, 0, 0.25))
 o.append(t2.box(4, 3, '"soldOut":true', RED))
@@ -268,11 +271,11 @@ o.append(caption(t2.top + t2.h + 40, "OrderIn은 본문의 모양만 봐요. 메
 W("e_holes", o, "모델 검사를 통과했다고 다 받아도 되는 주문은 아니에요. menuId 99는 정수니까 통과하고, 2번 라떼도 정수니까 통과해요. 목록에 둘 다 쌓였어요. 그런데 4강에서 만든 메뉴 하나 보기로 확인하면 99번은 없는 메뉴이고, 라떼는 soldOut이 true, 품절이에요. OrderIn은 칸과 타입과 범위만 보고 우리 메뉴판은 몰라요. 메뉴가 있는지, 품절인지는 함수 안에서 menus를 찾아봐야 알아요. 이런 주문을 오류 번호와 함께 거절하는 방법은 6강에서 배워요." + CURLN)
 
 o = [sec("e_200")] + head(P7, "새로 만들었는데 201이 아니라 200이고, Location도 없어요")
-t1 = cterm(96, 196, 840, "a", 0, 20, "터미널 · 손님 · 우리 서버 (FastAPI)")
+t1 = cterm(96, 196, 840, "a", 0, 24, "터미널 · 손님 · 우리 서버 (FastAPI)", lh=1.85)
 o.append(t1.html())
 o.append(t1.box(1, t1.find("200 OK"), "200 OK", OR))
 f = F130["post201"]
-t2 = raw_term(984, 196, 840, f["cmd"], f["out"], 20, "터미널 · 손님 · 2강 연습 서버", fade(2))
+t2 = raw_term(984, 196, 840, f["cmd"], f["out"], 24, "터미널 · 손님 · 2강 연습 서버", fade(2), lh=1.85)
 o.append(t2.html())
 o.append(t2.box(2, t2.find("201 Created"), "201 Created", RESP))
 o.append(t2.box(2, t2.find("Location"), "Location: /orders/1", RESP))
@@ -298,7 +301,7 @@ o.append(ts.html())
 W("x_americano", o, "손님 한 명의 주문을 처음부터 따라가요. 먼저 4강의 메뉴 하나 보기로 1번 아메리카노가 있고 품절이 아닌지 봐요. 그다음 2잔을 주문해요. 200 OK와 함께 1번 주문이 와요. 마지막으로 GET /orders를 보면 그 주문이 목록에 있어요. 서버 터미널에는 세 요청이 차례로 찍혀요. 화살표로 넘기면 요청이 하나씩 밝혀져요. 지금은 메뉴 확인을 손님이 직접 했지만, 6강부터는 서버가 주문을 받을 때 직접 확인해요." + CURLN)
 
 o = [sec("x_default")] + head(P8, "녹차 한 잔은 qty를 빼도, 1을 적어도 같아요")
-tm = multi(96, 196, 1728, [("x_default", 0), ("x_default", 1), ("x_default", 2)], 24)
+tm = multi(96, 196, 1728, [("x_default", 0), ("x_default", 1), ("x_default", 2)], 27, lh=2.3)
 o.append(tm.html())
 o.append(tm.under(1, 0, "-d '{\"menuId\": 4}'", BODY))
 o.append(tm.under(1, tm.find('"qty": 1}'), "-d '{\"menuId\": 4, \"qty\": 1}'", BODY))

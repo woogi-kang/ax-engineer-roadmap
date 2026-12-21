@@ -57,11 +57,13 @@ def tw(s, fs):
     return sum(fs * (1.0 if '가' <= ch <= '힣' else 0.6) for ch in s)
 
 
-def tint(order, x, y, w, h, color, alpha=0.20, r=6):
+def tint(order, x, y, w, h, color, alpha=0.20, r=6, dark=False):
+    """A highlighter band. dark=True (terminal, editor) blends with screen, so the letters under it stay bright."""
+    blend = ";mix-blend-mode:screen" if dark else ""
     c = color.lstrip("#")
     rr, g, b = int(c[0:2], 16), int(c[2:4], 16), int(c[4:6], 16)
     at = fade(order) if order else ""
-    return f'<div{at} style="position:absolute;left:{x:.0f}px;top:{y:.0f}px;width:{w:.0f}px;height:{h:.0f}px;border-radius:{r}px;background:rgba({rr},{g},{b},{alpha})"></div>'
+    return f'<div{at} style="position:absolute;left:{x:.0f}px;top:{y:.0f}px;width:{w:.0f}px;height:{h:.0f}px;border-radius:{r}px;background:rgba({rr},{g},{b},{alpha}){blend}"></div>'
 
 
 def outline(order, x, y, w, h, color, width=4, r=10, attrs="", dash=False):
@@ -108,7 +110,8 @@ JSRE = re.compile(r'//.*$|"(?:[^"\\]|\\.)*"|\'(?:[^\'\\]|\\.)*\'|\d+|[A-Za-z_$][
 
 
 def _sp(c, t):
-    return f'<span style="color:{c}">{e(t)}</span>'
+    # spaces become &#160; here, not on the finished tag: replacing them there broke "<span style" and lost the color
+    return f'<span style="color:{c}">{e(t).replace(" ", "&#160;")}</span>'
 
 
 class TSX:
@@ -165,7 +168,7 @@ class TSX:
                 j = i
                 while j < n and s[j] not in "<{":
                     j += 1
-                out.append(_sp(SY["text"], s[i:j]).replace(" ", "&#160;")); i = j
+                out.append(_sp(SY["text"], s[i:j])); i = j
                 if j < n and s[j] == "{":
                     out.append(_sp(SY["kw"], "{")); i += 1
                 continue
@@ -224,8 +227,8 @@ class PY:
         if self.tri is not None:
             j = s.find('"""')
             if j < 0:
-                return _py_str(s, self.tri).replace(" ", "&#160;")
-            out.append(_py_str(s[:j + 3], self.tri).replace(" ", "&#160;"))
+                return _py_str(s, self.tri)
+            out.append(_py_str(s[:j + 3], self.tri))
             i, self.tri = j + 3, None
         prev = ""
         while i < n:
@@ -246,13 +249,13 @@ class PY:
                 if pre:
                     out.append(_sp(SY["kw"], pre))
                 if j < 0:
-                    out.append(_py_str('"""' + rest, f).replace(" ", "&#160;")); self.tri = f; i = n; continue
-                out.append(_py_str('"""' + rest[:j + 3], f).replace(" ", "&#160;")); i = m.end() + j + 3; continue
+                    out.append(_py_str('"""' + rest, f)); self.tri = f; i = n; continue
+                out.append(_py_str('"""' + rest[:j + 3], f)); i = m.end() + j + 3; continue
             if t[0] in "\"'" or (len(t) > 1 and t[0] in "fF" and t[1] in "\"'"):
                 if t[0] in "fF":
-                    out.append(_sp(SY["kw"], t[0]) + _py_str(t[1:], True).replace(" ", "&#160;"))
+                    out.append(_sp(SY["kw"], t[0]) + _py_str(t[1:], True))
                 else:
-                    out.append(_py_str(t, False).replace(" ", "&#160;"))
+                    out.append(_py_str(t, False))
                 i = m.end(); continue
             if t[0].isdigit():
                 c = SY["num"]
@@ -319,9 +322,14 @@ def sql_lines(lines):
                 c = SY["var"]
             else:
                 c = SY["punc"]
-            row.append(_sp(c, t).replace(" ", "&#160;")); i = m.end()
+            row.append(_sp(c, t)); i = m.end()
         out.append("".join(row))
     return out
+
+
+def side_pads(line, k, n, free, tight):
+    """Room left and right of a boxed word: `free` next to a space or the line's end, `tight` next to another letter."""
+    return (free if k == 0 or line[k - 1] == " " else tight), (free if k + n >= len(line) or line[k + n] == " " else tight)
 
 
 ED_TABH, ED_PAD = 54, 18
@@ -374,7 +382,7 @@ class Ed:
 
     def tint(self, order, i, n=1, color=None, alpha=0.22):
         x, y, w, h = self.band(i, n)
-        return tint(order, x, y, w, h, color or OR, alpha)
+        return tint(order, x, y, w, h, color or OR, alpha, dark=True)
 
     def find(self, needle, nth=0):
         hits = [k for k, l in enumerate(self.lines) if needle in l]
@@ -391,7 +399,8 @@ class Ed:
 
     def boxw(self, order, i, w, color=RED, pad=3):
         x, y, ww, h = self.word(i, w)
-        return box(order, x - pad, y + 3, ww + 2 * pad, h - 6, color, 4, 8)
+        l, r = side_pads(self.lines[i], self.lines[i].index(w), len(w), pad + 1, 0)
+        return box(order, x - l, y + 3, ww + l + r, h - 6, color, 4, 8)
 
     def html(self):
         idt = f' id="{self.tid}"' if self.tid else ""

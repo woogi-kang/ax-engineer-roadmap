@@ -112,7 +112,8 @@ TC = {"cmd": "#FFFFFF", "out": "#C9D1D9", "ok": "#7EE787", "err": "#FF7B72", "di
 
 
 def wrap(rows, w, fs):
-    """Splits rows wider than the terminal the way a terminal wraps them (a long JSON line goes on below)."""
+    """Splits rows wider than the terminal (a long JSON line goes on below). The break goes after the last space or comma
+    near the edge, so a word such as false or menuId is not cut in half."""
     room = w - 48 - 4
     out = []
     for kind, t in rows:
@@ -122,7 +123,9 @@ def wrap(rows, w, fs):
         cur, first = "", True
         for ch in t:
             if tw((pre if first else "") + cur + ch, fs) > room:
-                out.append((kind if first else (kind + "+"), cur)); cur, first = "", False
+                k = max(cur.rfind(" "), cur.rfind(",")) + 1
+                k = k if k > len(cur) * 0.6 else len(cur)
+                out.append((kind if first else (kind + "+"), cur[:k])); cur, first = cur[k:], False
             cur += ch
         out.append((kind if first else (kind + "+"), cur))
     return out
@@ -158,17 +161,31 @@ class Term:
             k = l.index(w, k + 1)
         return self.xs(i, l[:k]), self.ly(i), tw(w, self.fs), self.fs * self.lh
 
-    def box(self, order, i, w, color=RED, pad=1, nth=0, width=3):
+    def box(self, order, i, w, color=RED, nth=0, width=3):
+        """A pen box around a word: roomy next to a space, tight next to another letter so the line does not cross it."""
         x, y, ww, h = self.word(i, w, nth)
-        return box(order, x - pad - 3, y + 2, ww + 2 * pad + 6, h - 4, color, width, 8)
+        l, k = self.lines[i][1], -1
+        for _ in range(nth + 1):
+            k = l.index(w, k + 1)
+        a = 5 if k == 0 or l[k - 1] == " " else 1
+        b = 5 if k + len(w) == len(l) or l[k + len(w)] == " " else 1
+        hh = min(h, self.fs * 1.5)
+        return box(order, round(x - a, 1), round(y + (h - hh) / 2 + 2, 1), round(ww + a + b, 1), round(hh - 4, 1), lt(color), width, 8)
 
     def under(self, order, i, w, color=OR, nth=0, width=5):
         x, y, ww, h = self.word(i, w, nth)
-        return underline(order, x, x + ww, y + h - 3, color, width)
+        return underline(order, x, x + ww, y + h / 2 + min(h / 2, self.fs * 0.8) - 3, lt(color), width)
 
     def mark(self, order, i, w, color, nth=0, alpha=0.38):
         x, y, ww, h = self.word(i, w, nth)
-        return tint(order, x - 4, y + 3, ww + 8, h - 6, color, alpha)
+        hh = min(h, self.fs * 1.5)
+        return tint(order, x - 4, y + (h - hh) / 2 + 3, ww + 8, hh - 6, color, alpha, dark=True)
+
+    def stretch(self, h):
+        """Opens the line spacing until the window is h tall (a short slide, or a window next to a taller one)."""
+        self.h = int(h)
+        self.lh = (h - 86) / (len(self.lines) * self.fs)
+        return self
 
     def lsp(self, order, i, n=1, bar=None):
         return lspot(order, self.x, self.top + 52, self.w, self.h - 52, self.ly(i), n * self.fs * self.lh, TERM_BG, bar or RC)
@@ -341,7 +358,7 @@ class Page:
     W = 560
 
     def __init__(self, cards=(), count=0, error=None, loading=False):
-        self.items, self.rects = [], {}
+        self.items, self.boxes, self.rects = [], [], {}
         y = 40
         self.add("h1", 40, y, 480, 40, f'<p style="font-size:36px;line-height:40px;font-weight:700;color:{AM900};text-align:center">우리 카페 메뉴</p>')
         y += 48
@@ -390,11 +407,15 @@ class Page:
 
     def add(self, key, x, y, w, h, inner):
         self.rects[key] = (x, y, w, h)
+        self.boxes.append((x, y, w, h))
         self.items.append(f'<div style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px">{inner}</div>')
 
-    def html(self):
-        return (f'<div style="position:absolute;left:0;top:0;width:{self.W}px;height:{self.height}px;background:{AM50};font-family:{PSANS}">'
-                + "".join(self.items) + '</div>')
+    def html(self, y0=0, h=None):
+        """Only what the window shows (y0 to y0 + h): the parts scrolled out of sight are left out."""
+        h = h or self.height
+        seen = [it for it, (_, y, _, hh) in zip(self.items, self.boxes) if y < y0 + h and y + hh > y0]
+        return (f'<div style="position:absolute;left:0;top:{y0}px;width:{self.W}px;height:{h}px;background:{AM50}"></div>'
+                f'<div style="position:absolute;left:0;top:0;width:{self.W}px;font-family:{PSANS}">' + "".join(seen) + '</div>')
 
 
 class Browser:
@@ -422,7 +443,7 @@ class Browser:
                 + p(f"margin-left:14px;flex:1;height:36px;border-radius:18px;background:#FFFFFF;font-family:{SANS};font-size:20px;line-height:36px;padding-left:20px;color:#3C4043;white-space:nowrap;overflow:hidden", e(self.url))
                 + '</div>'
                 + f'<div style="position:absolute;left:0;top:{BAR}px;width:{Page.W}px;height:{self.h_css}px;overflow:hidden;transform:scale({self.s:.4f});transform-origin:0 0">'
-                + f'<div style="position:absolute;left:0;top:{-self.y0}px;width:{Page.W}px;height:{self.page.height}px">{self.page.html()}</div></div>'
+                + f'<div style="position:absolute;left:0;top:{-self.y0}px;width:{Page.W}px;height:{self.page.height}px">{self.page.html(self.y0, self.h_css)}</div></div>'
                 + extra + '</div>')
 
 

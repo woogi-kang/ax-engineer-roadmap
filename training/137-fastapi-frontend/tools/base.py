@@ -57,11 +57,12 @@ def tw(s, fs):
     return sum(fs * (1.0 if '가' <= ch <= '힣' else 0.6) for ch in s)
 
 
-def tint(order, x, y, w, h, color, alpha=0.20, r=6):
+def tint(order, x, y, w, h, color, alpha=0.20, r=6, dark=False):
+    """dark=True (editors, terminals): blended with screen, so the letters under the band keep their brightness."""
     c = color.lstrip("#")
     rr, g, b = int(c[0:2], 16), int(c[2:4], 16), int(c[4:6], 16)
     at = fade(order) if order else ""
-    return f'<div{at} style="position:absolute;left:{x:.0f}px;top:{y:.0f}px;width:{w:.0f}px;height:{h:.0f}px;border-radius:{r}px;background:rgba({rr},{g},{b},{alpha})"></div>'
+    return f'<div{at} style="position:absolute;left:{x:.0f}px;top:{y:.0f}px;width:{w:.0f}px;height:{h:.0f}px;border-radius:{r}px;background:rgba({rr},{g},{b},{alpha}){";mix-blend-mode:screen" if dark else ""}"></div>'
 
 
 def outline(order, x, y, w, h, color, width=4, r=10, attrs="", dash=False):
@@ -245,7 +246,7 @@ class Ed:
 
     def tint(self, order, i, n=1, color=None, alpha=0.22):
         x, y, w, h = self.band(i, n)
-        return tint(order, x, y, w, h, color or OR, alpha)
+        return tint(order, x, y, w, h, color or OR, alpha, dark=True)
 
     def find(self, needle, nth=0):
         hits = [k for k, l in enumerate(self.lines) if needle in l]
@@ -258,7 +259,7 @@ class Ed:
 
     def under(self, order, i, w, color=OR, width=5):
         x, y, ww, h = self.word(i, w)
-        return underline(order, x, x + ww, y + h - 4, color, width)
+        return underline(order, x, x + ww, y + h - 4, lt(color), width)
 
     def boxw(self, order, i, w, color=RED, pad=3):
         x, y, ww, h = self.word(i, w)

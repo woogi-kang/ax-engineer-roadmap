@@ -18,11 +18,11 @@ o = [sec("read")] + head(P5, "read_menus: 리스트를 돌려주던 자리에 SE
 a1, b1 = fn_range(S135, "def read_menus")
 e1 = PYED(96, 196, 1728, S135, a1, b1, 23)
 e1.fname = "main.py (7강)"
-o.append(e1.html().replace('<div style="position:absolute', f'<div style="opacity:.55;position:absolute', 1))
+o.append(e1.html().replace('<div style="position:absolute', f'<div style="opacity:.8;position:absolute', 1))
 a2, b2 = fn_range(S136, "def read_menus")
 e2 = PYED(96, e1.top + e1.h + 22, 1728, S136, a2, b2, 23, attrs=rise(1))
 o.append(e2.html())
-o.append(e1.boxw(1, 3, "return menus", GRAY))
+o.append(e1.boxw(1, 3, "return menus", lt(GRAY)))
 o.append(e2.under(2, 3, 'conn.execute(f"SELECT {MENU_COLS} FROM menus ORDER BY id")', DB))
 o.append(e2.under(3, 3, ".fetchall()", CONN))
 o.append(tag(e2.end(3) + 24, e2.cy(3), "모든 줄을 리스트로", lt(CONN), 3, 22))
@@ -57,16 +57,20 @@ W("cols", o, "MENU_COLS는 SELECT에 쓸 열 목록을 한 번만 적어 둔 상
 
 # WHERE price <= %s
 o = [sec("where")] + head(P5, "maxPrice는 %s 자리에 넣고, 값은 튜플로 넘겨요")
-ew = PYED(96, 196, 1728, S136, a2, b2, 28)
+ew = PYED(96, 196, 1728, S136, a2, b2, 30, lh=2.1)   # tall lines: the link needs room between %s and the tuple
 o.append(ew.html())
 o.append(ew.lsp(1, 4, 2, DB))
-o.append(ew.boxw(2, 4, "%s", OR, 4))
-o.append(ew.boxw(2, 5, "(maxPrice,)", OR, 4))
-o.append(link(2, ew.word(4, "%s")[0] + 20, ew.ly(4) + ew.fs * 1.5, ew.word(5, "(maxPrice,)")[0] + 40, ew.ly(5) + 4, OR))
+wx, _, ww_, _ = ew.word(4, "%s")
+tx, _, tw_, _ = ew.word(5, "(maxPrice,)")
+bh = 42
+o.append(box(2, round(wx - 5), round(ew.cy(4) - bh / 2), round(ww_ + 10), bh, OR, 4, 8))
+o.append(box(2, round(tx), round(ew.cy(5) - bh / 2), round(tw_), bh, OR, 4, 8))
+ya, yb = ew.cy(4) + bh / 2, ew.cy(5) - bh / 2
+o.append(sys.modules["highlight"]._svg(2, f'<path d="M{wx + ww_ / 2:.0f},{ya:.0f} V{(ya + yb) / 2:.0f} H{tx + tw_ / 2:.0f} V{yb:.0f}"/>', OR, 4))
 o.append(lspot_off(3))
 o.append(tag(ew.end(5) + 30, ew.cy(5), "쉼표 하나가 있어야 튜플이에요 (SQL 9강)", lt(OR), 3, 24))
 cc, co, _ = cmdout("final", 'curl "localhost:8000/menus?maxPrice=5000"')
-tc = T(96, ew.top + ew.h + 30, 1728, [("cmd", cc), ("out", co)], 24, "터미널 · 손님", fade(4))
+tc = T(96, ew.top + ew.h + 30, 1728, [("cmd", cc), ("out", co)], 24, "터미널 · 손님", fade(4), min_fs=21)
 o.append(tc.html())
 o.append(tc.mark(4, 1, '"price":5000', OR))
 o.append(caption(tc.top + tc.h + 24, "모카(5500)만 빠졌어요. 7강의 컴프리헨션이 하던 거르기를 WHERE가 해요", 5, SUB, 28))
@@ -142,7 +146,7 @@ W("delete", o, "지우기는 DELETE에 RETURNING id를 붙여요. 지운 줄이 
 o = [sec("orders")] + head(P5, "주문 두 함수도 같은 방법이에요. 메뉴를 SELECT로 찾고 주문을 INSERT해요")
 a7, _ = fn_range(S136, "def read_orders")
 _, b7 = fn_range(S136, "def create_order")
-eo2 = PYED(96, 196, 1100, S136, a7, b7, 21)
+eo2 = PYED(96, 196, 1100, S136, a7, b7, 21, lh=1.75)
 o.append(eo2.html())
 k_sel = next(k for k, l in enumerate(eo2.lines) if "SELECT {MENU_COLS} FROM menus WHERE id" in l)
 o.append(eo2.lsp(1, k_sel, 2, DB))
@@ -154,8 +158,8 @@ o.append(lspot_off(4))
 rows = crows("final", "curl -X POST localhost:8000/orders") + crows("final", "curl localhost:8000/orders")
 tc = T(1236, 196, 588, rows, 20, "터미널 · 손님", fade(4), min_fs=20)
 o.append(tc.html())
-o.append(tag(1236, tc.top + tc.h + 60, 'AS "soldOut" 덕분에 7강의 menu["soldOut"]을 그대로 써요', SRV, 2, 26, lead=False, w=588))
-o.append(tag(1236, tc.top + tc.h + 200, "주문의 status는 표의 DEFAULT '접수'가 채워요", DB, 3, 26, lead=False, w=588))
+o.append(tag(1236, eo2.cy(k_so) - 14, 'AS "soldOut" 덕분에 7강의 menu["soldOut"]을 그대로 써요', SRV, 2, 26, lead=False, w=588))
+o.append(tag(1236, eo2.cy(k_so + 3), "주문의 status는 표의 DEFAULT '접수'가 채워요", DB, 3, 26, lead=False, w=588))
 W("orders", o, "주문 쪽도 같은 방법이에요. 주문 목록은 ORDER_COLS로 SELECT해요. 주문을 받을 때는 먼저 메뉴를 SELECT로 찾고, 없으면 400, 품절이면 400을 보내요. 여기서 menu[\"soldOut\"]은 7강 코드 그대로예요. MENU_COLS가 sold_out을 soldOut으로 꺼내 주기 때문이에요. 그다음 INSERT로 주문을 넣는데, menu_id와 qty만 넣어요. id는 IDENTITY가, status는 표의 DEFAULT '접수'가 채워요. RETURNING으로 받은 줄이 곧 응답이에요." + REALN)
 
 # %s vs f-string
@@ -164,7 +168,7 @@ k0 = ln(FSTR, "def create_menu") - 1
 ef = PYED(96, 196, 1728, FSTR, k0, k0 + 6, 22)
 o.append(ef.html())
 o.append(ef.boxw(1, 3, "'{body.name}', {body.price}, {body.soldOut}", RED, 4))
-o.append(tag(ef.end(3) - 520, ef.cy(3) - 44, "값을 글자 그대로 SQL에 붙여요", lt(RED), 1, 22, lead=False))
+o.append(tag(ef.end(3) + 26, ef.cy(3), "값을 글자 그대로 SQL에 붙여요", lt(RED), 1, 22))
 cf, of_, sf = cmdout("fstring", "curl -i -X POST localhost:8000/menus", 1)
 tc = T(96, ef.top + ef.h + 24, 1728, no_headers([("cmd", cf)] + kinds(of_)), 22, "터미널 · 손님 (JSON의 \\u0027은 작은따옴표 ')", fade(2))
 o.append(tc.html())
@@ -193,7 +197,7 @@ for k, (s_, py_, c) in enumerate(TXL):
     o.append(p(f"position:absolute;left:984px;top:{y}px;width:840px;height:96px;box-sizing:border-box;padding:0 30px;border-radius:14px;background:#FFFFFF;border:3px solid {c};font-size:30px;line-height:90px;font-weight:700;color:{c}", e(py_), rise(1 + k)))
 eg2 = PYED(984, 790, 840, S136, 14, 16, 24, attrs=fade(5))
 o.append(eg2.html())
-o.append(p(f"position:absolute;left:96px;top:810px;width:820px;font-size:28px;line-height:1.5;font-weight:700;color:{INK};word-break:keep-all", "요청 함수가 오류로 멈추면 그 요청에서 보낸 SQL은 모두 없던 일이 돼요", rise(5)))
+o.append(p(f"position:absolute;left:96px;top:810px;width:820px;font-size:28px;line-height:1.5;font-weight:700;color:{INK};word-break:keep-all", "요청 함수가 오류로 멈추면<br>그 요청에서 보낸 SQL은 모두 없던 일이 돼요", rise(5)))
 W("tx", o, "SQL 8강에서 psql로 BEGIN, COMMIT, ROLLBACK을 직접 쳤어요. 오늘은 psycopg의 with 블록이 그 일을 대신해요. 첫 SQL을 보내면 트랜잭션이 시작되고, with 블록이 무사히 끝나면 COMMIT, 블록 안에서 오류가 나면 ROLLBACK이에요. get_conn의 with 블록은 요청 하나 동안 열려 있으니까, 요청 하나가 트랜잭션 하나예요. 경로 함수에서 오류가 나면 FastAPI가 그 오류를 get_conn의 yield 자리로 돌려보내서, with 블록이 오류로 끝나고 ROLLBACK돼요. SQL 8강의 \"모두 되거나 모두 안 되거나\"가 요청 하나 단위로 지켜져요. 다음 장에서 실제로 확인해요.")
 
 # tx demo
@@ -207,17 +211,19 @@ o.append(tag(et.end(5) + 30, et.cy(5), 'RETURNING의 키는 "menuId"예요', lt(
 o.append(lspot_off(3))
 cc, co, cs = cmdout("tx", "curl -i -X POST localhost:8000/orders")
 tc = T(96, et.top + et.h + 24, 840, no_headers([("cmd", cc)] + kinds(co)), 20, "터미널 · 손님", fade(3))
-o.append(tc.html())
 lines, cut = tb(cs, 3)
 ts = S_(984, et.top + et.h + 24, 840, lines[-3:], 20, attrs=fade(3))
+tc.h = ts.h = max(tc.h, ts.h)   # drawn below: the pair shares one height
+o.append(tc.html())
 o.append(ts.html())
 o.append(ts.box(3, len(ts.lines) - 1, "KeyError: 'menu_id'", RED))
 pq = row_of("tx", "docker exec")
 tq = T(96, max(tc.top + tc.h, ts.top + ts.h) + 24, 1000, [("cmd", pq["cmd"])] + kinds(clean(pq["out"])), 22, "터미널 · cafe-api", fade(4))
-o.append(tq.html())
-o.append(tq.box(4, len(tq.lines) - 1, "(0 rows)", SRV))
 cf2, of2, _ = cmdout("tx_fixed", "curl -X POST localhost:8000/orders")
 tf = T(1140, tq.top, 684, [("cmd", cf2), ("out", of2)], 20, "그 줄을 지우고 다시 보내면", fade(5))
+tq.h = tf.h = max(tq.h, tf.h)
+o.append(tq.html())
+o.append(tq.box(4, len(tq.lines) - 1, "(0 rows)", SRV))
 o.append(tf.html())
 o.append(tf.box(5, len(tf.lines) - 1, '"id":2', OR, pad=4))
 W("tx_demo", o, "일부러 INSERT 다음 줄에 실수를 넣었어요. 받은 줄의 키는 RETURNING에서 바꾼 menuId인데 SQL 이름 menu_id로 꺼내서 KeyError가 나요. 손님은 500을 받아요. 그럼 INSERT는 이미 실행됐는데 주문이 표에 남았을까요? psql로 보면 0줄이에요. 오류가 get_conn의 with 블록까지 올라가서 ROLLBACK됐어요. 그 줄을 지우고 같은 주문을 보내면 이번에는 들어가는데, id가 1이 아니라 2예요. SQL 2강에서 본 것처럼 실패한 INSERT도 IDENTITY 번호를 하나 써요. 번호가 건너뛰어도 괜찮아요. 서버 기록은 마지막 세 줄, 헤더는 줄였어요." + REALN + PSQLN)
@@ -262,28 +268,28 @@ P7 = "7. 자주 나는 오류"
 
 def err_slide(sid, title, code_lines, start, mark, scene, tail, ring_text, fix, notes, extra=None):
     o = [sec(sid)] + head(P7, title)
-    ee = PYED(96, 196, 1728, S136, start, start + len(code_lines) - 1, 28, lines=code_lines)
+    ee = PYED(96, 196, 1728, S136, start, start + len(code_lines) - 1, 32, lines=code_lines)
     o.append(ee.html())
     if mark:
         o.append(ee.boxw(1, mark[0], mark[1], RED, 4))
     cc, co, cs = cmdout(scene, "curl -i localhost:8000/menus")
-    tc = T(96, ee.top + ee.h + 24, 1728, no_headers([("cmd", cc)] + kinds(co)), 22, "터미널 · 손님", fade(2))
+    tc = T(96, ee.top + ee.h + 28, 1728, no_headers([("cmd", cc)] + kinds(co)), 28, "터미널 · 손님", fade(2))
     o.append(tc.html())
     lines, cut = tb(cs, tail)
-    ts = S_(96, tc.top + tc.h + 20, 1728, lines[-tail:], 20, attrs=fade(3))
+    ts = S_(96, tc.top + tc.h + 28, 1728, lines[-tail:], 28, attrs=fade(3))
     o.append(ts.html())
     i_r = ts.find(ring_text)
     o.append(ts.box(4, i_r, ring_text, RED))
     if extra:
         o += extra(ts)
-    o.append(p(f"position:absolute;left:96px;top:{ts.top + ts.h + 26:.0f}px;width:1728px;font-size:28px;line-height:1.45;font-weight:700;color:{SRV};word-break:keep-all", e("고치기: " + fix), rise(5)))
+    o.append(p(f"position:absolute;left:96px;top:{ts.top + ts.h + 32:.0f}px;width:1728px;font-size:32px;line-height:1.45;font-weight:700;color:{SRV};word-break:keep-all", e("고치기: " + fix), rise(5)))
     W(sid, o, notes)
 
 
 err_slide("e_conn", "데이터베이스가 꺼져 있거나 포트가 다르면 Connection refused", [S136[5].replace("port=5432", "port=5433")], 6, (0, "port=5433"), "e_port", 2,
           "Connection refused", "docker start my-pg로 켜고, DSN의 port를 docker run의 -p와 맞춰요",
           "my-pg가 꺼져 있으면 서버는 켜지지만 요청마다 500이에요. 연결은 요청이 올 때 여니까요. 서버 기록 끝에 Connection refused와, 서버가 그 주소에서 받고 있느냐는 물음이 찍혀요. 수업에서는 같은 데이터베이스를 여러 사람이 쓰는 중이라 끄지 않고, DSN의 포트를 아무도 받지 않는 5433으로 바꿔서 같은 문구를 얻었어요. 포트를 잘못 적어도 똑같이 나요. docker ps로 my-pg가 켜져 있는지, DSN의 port가 docker run의 -p와 같은지 봐요." + REALN)
-err_slide("e_pw", "비밀번호가 다르면 password authentication failed", [S136[5].replace("password=cafe1234", "password=cafe")], 6, (0, "password=cafe\""), "e_pw", 2,
+err_slide("e_pw", "비밀번호가 다르면 password authentication failed", [S136[5].replace("password=cafe1234", "password=cafe")], 6, (0, "password=cafe"), "e_pw", 2,
           "password authentication failed", "DSN의 password를 docker run의 POSTGRES_PASSWORD와 같게 적어요",
           "DSN의 비밀번호가 컨테이너를 만들 때 적은 POSTGRES_PASSWORD와 다르면, 데이터베이스가 연결을 거절해요. 문구는 password authentication failed for user postgres예요. 이번에도 연결은 요청마다 여니까 서버는 켜지고 요청이 500이에요. docker run 명령의 -e POSTGRES_PASSWORD 값을 DSN에 그대로 적어요. 볼륨에 이미 데이터가 있는 컨테이너는 처음 만들 때의 비밀번호를 계속 써요." + REALN)
 
@@ -298,19 +304,19 @@ err_slide("e_table", "cafe.sql을 넣지 않으면 relation \"menus\" does not e
           'relation "menus" does not exist', "cafe.sql을 docker exec -i … < cafe.sql로 넣어요. DSN의 dbname도 shop_demo인지 봐요",
           "서버도 켜지고 데이터베이스에 연결도 되는데, SELECT에서 500이 나요. 문구는 UndefinedTable, menus라는 표가 없다는 뜻이에요. psql로 표 목록을 보면 하나도 없어요. cafe.sql을 넣지 않았거나, DSN의 dbname이 cafe.sql을 넣은 데이터베이스와 다를 때 나요. 3파트의 docker exec -i 명령으로 cafe.sql을 넣으면 고쳐져요. 이 장면은 표 두 개를 지운 뒤 같은 요청을 보내 얻었어요." + REALN + PSQLN, extra=None)
 o = [sec("e_quote")] + head(P7, '큰따옴표를 빼면 soldout이 돼서 응답 검사에서 500이에요')
-eq = PYED(96, 196, 1728, S136, 8, 8, 30, lines=[S136[7].replace('AS "soldOut"', "AS soldOut")])
+eq = PYED(96, 196, 1728, S136, 8, 8, 34, lines=[S136[7].replace('AS "soldOut"', "AS soldOut")])
 o.append(eq.html())
 o.append(eq.boxw(1, 0, "AS soldOut", RED, 4))
 cc, co, cs = cmdout("noquote", "curl -i localhost:8000/menus")
-tc = T(96, eq.top + eq.h + 24, 1728, no_headers([("cmd", cc)] + kinds(co)), 22, "터미널 · 손님", fade(2))
+tc = T(96, eq.top + eq.h + 28, 1728, no_headers([("cmd", cc)] + kinds(co)), 28, "터미널 · 손님", fade(2))
 o.append(tc.html())
 i_v = next(k for k, l in enumerate(cs) if l.startswith("fastapi.exceptions.ResponseValidationError"))
-ts = S_(96, tc.top + tc.h + 20, 1728, cs[i_v:i_v + 3], 20, attrs=fade(3))
+ts = S_(96, tc.top + tc.h + 28, 1728, cs[i_v:i_v + 3], 20, attrs=fade(3))
 o.append(ts.html())
 o.append(ts.box(4, 0, "ResponseValidationError", RED))
 o.append(ts.mark(4, 1, "'soldOut'", OR))
 o.append(ts.mark(4, 1, "'soldout': False", RED))
-o.append(p(f"position:absolute;left:96px;top:{ts.top + ts.h + 26:.0f}px;width:1728px;font-size:28px;line-height:1.45;font-weight:700;color:{SRV};word-break:keep-all", e('고치기: AS "soldOut"처럼 큰따옴표로 감싸요. 바깥은 작은따옴표 문자열이에요'), rise(5)))
+o.append(p(f"position:absolute;left:96px;top:{ts.top + ts.h + 32:.0f}px;width:1728px;font-size:32px;line-height:1.45;font-weight:700;color:{SRV};word-break:keep-all", e('고치기: AS "soldOut"처럼 큰따옴표로 감싸요. 바깥은 작은따옴표 문자열이에요'), rise(5)))
 W("e_quote", o, "MENU_COLS에서 soldOut의 큰따옴표를 빼면 데이터베이스는 오류 없이 soldout이라는 이름으로 줄을 줘요. 문제는 그다음이에요. 응답 모델 Menu는 soldOut 칸을 기다리는데 딕셔너리에는 soldout밖에 없어서, FastAPI가 응답을 검사하다가 ResponseValidationError를 내요. 손님이 아니라 서버가 잘못 만든 응답이라 500이에요. 오류 문구의 loc가 soldOut 칸, input에 soldout: False가 보여요. 메뉴 네 개 모두 걸려서 4 validation errors예요. 화면에는 첫 줄만 옮겼어요. 이름이 하나라도 어긋나면 이 오류가 나니, MENU_COLS와 응답 모델의 칸 이름을 나란히 놓고 비교해요." + REALN)
 
 # =====================================================================================================================
@@ -380,18 +386,20 @@ cases = [("curl localhost:8000/menus/2", p2("read", "curl localhost:8000/menus/2
          ('curl -i "…?maxPrice=abc"', p2("read", 'curl -i "localhost:8000/menus?maxPrice=abc"'), us('curl -i "localhost:8000/menus?maxPrice=abc"'), True),
          ("POST /orders (메뉴 9)", p2("errors", "curl -i -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"menuId\": 9"), us("curl -i -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"menuId\": 9"), True),
          ("POST /orders (-H 없이)", p2("errors", "curl -i -X POST localhost:8000/orders -d"), us("curl -i -X POST localhost:8000/orders -d"), True)]
-cols = [("보낸 요청", 470), ("2강 연습 서버", 620), ("8강 우리 서버", 638)]
+cols = [("보낸 요청", 406), ("2강 연습 서버", 698), ("8강 우리 서버", 624)]
 trs = []
 for name, a, b, st in cases:
-    def cell(out, st):
+    def cell(out, st, cw):
         bd = last_body(out)
-        if len(bd) > 44:
-            bd = bd[:42] + "…"
+        if tw(bd, 20) > cw - 16:
+            while tw(bd + "…", 20) > cw - 16:
+                bd = bd[:-1]
+            bd += "…"
         return (e(first_status(out)) + "<br>" if st else "") + f'<span style="font-size:20px;color:{SUB}">{e(bd)}</span>'
-    trs.append([e(name), cell(a, st), cell(b, st)])
-colors = {(1, 2): RESP, (2, 1): RED, (2, 2): RED, (4, 1): RED, (4, 2): RED}
-o.append(table(96, 196, 1728, cols, trs, 24, 112, attrs=STAGGER(1, 110), colors=colors, mono_cols=(0, 1, 2)))
-o.append(caption(900, "주소와 메서드는 같아요. 오류 본문 키가 error에서 detail로, 형식 오류가 400·415에서 422로 바뀌었어요", 2, SUB, 26))
+    trs.append([e(name), cell(a, st, cols[1][1]), cell(b, st, cols[2][1])])
+colors = {(2, 1): RED, (2, 2): RED, (4, 1): RED, (4, 2): RED}
+o.append(table(96, 196, 1728, cols, trs, 24, 118, attrs=STAGGER(1, 110), colors=colors, mono_cols=(0, 1, 2)))
+o.append(caption(920, "주소와 메서드는 같아요. 오류 본문 키가 error에서 detail로, 형식 오류가 400·415에서 422로 바뀌었어요", 2, SUB, 26))
 W("x_lesson2", o, "2강에서 연습 서버에 보낸 curl을 우리 서버에 그대로 보내 봤어요. 주소와 메서드, 성공했을 때의 본문 모양은 같아요. 다른 점은 세 가지예요. 오류 본문의 키가 연습 서버는 error, FastAPI는 detail이에요. maxPrice에 글자를 보내거나 Content-Type 없이 본문을 보내면, 연습 서버는 직접 정한 400과 415를 보냈고 FastAPI는 검사에 걸렸다는 422를 보내요. 그리고 연습 서버는 2강에서 Location 헤더로 새 주문의 주소를 알려 줬는데, 우리 서버는 그 헤더를 넣지 않았어요. 성공한 응답의 JSON은 연습 서버가 띄어 쓴 모양이고 FastAPI는 붙여 쓴 모양이라 글자 사이 빈칸만 달라요. 왼쪽 칸은 2강 덱을 만들 때 실제로 받은 응답이고, 길어서 뒤를 줄였어요." + REALN)
 
 # =====================================================================================================================

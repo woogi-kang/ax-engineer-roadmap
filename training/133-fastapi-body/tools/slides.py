@@ -37,7 +37,7 @@ cov = [f'<section id="cover" data-transition="fade" style="background:{INK};colo
        '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">주문은 본문에 담아 보내고<br>서버는 모델로 검사해서 받아요</p>']
 cov.append(p(f"position:absolute;left:1180px;top:210px;width:560px;padding:18px 0;border-radius:14px;background:#252C3A;border:3px solid #F29AC6;text-align:center;font-family:{MONO};font-size:30px;font-weight:700;color:#F29AC6",
              e('{"menuId": 1, "qty": 2}'), rise(2)))
-cov.append(arrow(1460, 290, 1460, 420, "#E0B48A", 3, 5, 20))
+cov.append(arrow(1460, 306, 1460, 420, "#E0B48A", 3, 5, 20))
 cov.append(nbox(1180, 430, 560, 200, "OrderIn", "#E0B48A", "menuId: int · qty: 1~10", 3, fill="#252C3A", subc="#E8D2BC", fs=44))
 cov.append(arrow(1460, 640, 1460, 760, "#7EE787", 4, 5, 20))
 cov.append(p(f"position:absolute;left:1180px;top:772px;width:560px;padding:14px 0;border-radius:14px;background:#7EE787;text-align:center;font-family:{MONO};font-size:28px;font-weight:700;color:{INK}", "orders.append(new)", rise(4)))
@@ -164,16 +164,16 @@ W("big", o, "오늘의 큰 그림이에요. 손님이 보낸 본문은 처음에
 P2 = "2. BaseModel로 본문 받기"
 
 o = [sec("model")] + head(P2, "class OrderIn(BaseModel)로 본문의 모양을 적어요")
-em = ed(96, 196, 1060, "a", 1, 18, 23)
+em = ed(96, 196, 1060, "a", 1, 18, 24)
 o.append(em.html())
 o.append(em.tint(1, 1, 1, MDL, 0.30))
 o.append(tag(1200, em.cy(1), "pydantic: fastapi[standard]와 같이 깔렸어요", MDL, 1, 26, mono=False))
 o.append(em.lsp(2, 15, 1, MDL))
 o.append(tag(1200, em.cy(15), "BaseModel을 물려받은 틀이에요", MDL, 2, 26, mono=False))
-o.append(note(1240, em.cy(15) + 26, 580, "파이썬 13~16강의 클래스와 상속", SUB, 24, fade(2)))
+o.append(note(1240, em.cy(15) + 18, 580, "파이썬 13~16강의 클래스와 상속", SUB, 22, fade(2)))
 o.append(em.lsp(3, 16, 2, MDL))
-o.append(tag(1200, em.cy(16) + 30, "칸 이름: 타입", MDL, 3, 30, mono=False))
-o.append(note(1240, em.cy(16) + 78, 580, "1강의 타입 힌트 모양 그대로예요", SUB, 24, fade(3)))
+o.append(tag(1200, em.cy(17) + 6, "칸 이름: 타입", MDL, 3, 26, mono=False))
+o.append(note(1240, em.cy(17) + 24, 580, "1강의 타입 힌트 모양 그대로예요", SUB, 22, fade(3)))
 o.append(lspot_off(4))
 o.append(em.tint(4, 12, 1, SRV, 0.25))
 o.append(tag(1200, em.cy(12), "주문을 쌓을 빈 리스트", SRV, 4, 26, mono=False))
@@ -189,7 +189,7 @@ for k, (h_, t_, c) in enumerate(NM):
     k0 = t_.index("menuId")
     o.append(p(f"position:absolute;left:440px;top:{yk}px;padding:12px 26px;border-radius:12px;background:#FFFFFF;border:3px solid {c};font-family:{MONO};font-size:32px;font-weight:700;color:{INK};white-space:pre",
                e(t_[:k0]) + f'<span{MARK(2)} style="background:rgba(178,106,0,0.28);border-radius:4px">menuId</span>' + e(t_[k0 + 6:]), fade(1)))
-o.append(tag(1330, 340, "글자 하나까지 같아야 해요", OR, 2, 28, lead=False))
+o.append(tag(1330, 361, "글자 하나까지 같아야 해요", OR, 2, 28, lead=False))
 ts = cterm(96, 560, 1728, "snake", 0, 22, "터미널 · 손님 · 칸 이름을 menu_id로 바꿨다면", fade(3), keep=drop_headers)
 o.append(ts.html())
 i_b = ts.find('{"detail"')
@@ -210,8 +210,8 @@ o.append(ep.lsp(2, 5, 1, REQ))
 o.append(tag(1140, ep.cy(5), "POST /orders 요청을 받아요", REQ, 2, 26, mono=False))
 o.append(ep.lsp(3, 6, 1, MDL))
 x_, y_, w_, h_ = ep.word(6, "order: OrderIn")
-o.append(underline(3, x_, x_ + w_, y_ + h_ - 4, MDL, 5))
-o.append(tag(1140, ep.cy(6), "타입이 BaseModel → 본문 JSON", MDL, 3, 28, mono=False))
+o.append(underline(3, x_, x_ + w_, y_ + h_ - 4, lt(MDL), 5))
+o.append(tag(1140, ep.cy(6), "타입이 BaseModel → 본문 JSON", MDL, 3, 26, mono=False))
 o.append(lspot_off(4))
 o.append(f'<div{rise(4)} style="position:absolute;left:1140px;top:{ep.cy(9):.0f}px;width:684px;box-sizing:border-box;border-radius:14px;background:#FFFFFF;border:2px solid {LINE};padding:22px 26px">'
          + p(f"font-size:24px;font-weight:700;color:{SUB}", "FastAPI가 매개변수를 읽는 곳")
@@ -222,27 +222,27 @@ W("post_route", o, "이제 함수를 둘 더해요. 위의 GET /orders는 쌓인
 
 # first run
 o = [sec("first_run")] + head(P2, "2강 요청을 다시 보내면, 이번에는 새 주문이 와요")
-tc = cterm(96, 196, 1728, "a", 0, 26)
+tc = cterm(96, 196, 1728, "a", 0, 26, lh=1.8)
 o.append(tc.html())
 i_s = tc.find("200 OK")
 o.append(tc.box(1, i_s, "200 OK", RESP))
 i_b = tc.find('{"id"')
 o.append(tc.mark(2, i_b, tc.lines[i_b][1], SRV, 0, 0.3))
 o.append(tag(tc.xs(i_b, tc.lines[i_b][1]) + 30, tc.y(i_b), "함수가 돌려준 new", lt(SRV), 2, 28))
-ts = sterm(96, tc.top + tc.h + 30, 1728, slog("a", 0), 24, "서버 터미널 · uv run fastapi dev", fade(3))
+ts = sterm(96, tc.top + tc.h + 36, 1728, slog("a", 0), 26, "서버 터미널 · uv run fastapi dev", fade(3), lh=1.6)
 o.append(ts.html())
 o.append(ts.box(3, 0, '"POST /orders HTTP/1.1" 200 OK', SRV))
-o.append(caption(ts.top + ts.h + 44, "1장에서 404였던 요청과 글자 하나 다르지 않아요. 서버에 길이 생겼을 뿐이에요", 4, size=30))
-W("first_run", o, "코드를 저장하면 fastapi dev가 서버를 알아서 다시 켜요. 1장에서 404였던 요청을 글자 하나 바꾸지 않고 다시 보내 봐요. 이번에는 200 OK와 새 주문이 와요. id 1, menuId 1, qty 2, status 접수예요. 2강 연습 서버가 돌려준 주문과 같은 모양이에요. 다만 FastAPI는 JSON을 띄어쓰기 없이 붙여서 보내요. 뜻은 같아요. 헤더 이름이 소문자인 것도 Uvicorn이 그렇게 적을 뿐 같은 헤더예요. 상태 번호가 2강의 201이 아니라 200인 건 7파트에서 봐요." + CURLN)
+o.append(caption(ts.top + ts.h + 44, "1파트에서 404였던 요청과 글자 하나 다르지 않아요. 서버에 길이 생겼을 뿐이에요", 4, size=30))
+W("first_run", o, "코드를 저장하면 fastapi dev가 서버를 알아서 다시 켜요. 1파트에서 404였던 요청을 글자 하나 바꾸지 않고 다시 보내 봐요. 이번에는 200 OK와 새 주문이 와요. id 1, menuId 1, qty 2, status 접수예요. 2강 연습 서버가 돌려준 주문과 같은 모양이에요. 다만 FastAPI는 JSON을 띄어쓰기 없이 붙여서 보내요. 뜻은 같아요. 헤더 이름이 소문자인 것도 Uvicorn이 그렇게 적을 뿐 같은 헤더예요. 상태 번호가 2강의 201이 아니라 200인 건 7파트에서 봐요." + CURLN)
 
 # order.menuId
 o = [sec("dot")] + head(P2, "order.menuId처럼 점으로 꺼내서 새 주문을 만들어요")
-edd = ed(96, 196, 1000, "a", 46, 55, 28)
+edd = ed(96, 196, 1000, "a", 46, 55, 30, lh=1.6)
 o.append(edd.html())
 VALS = [(3, "len(orders) + 1", "1", SRV), (4, "order.menuId", "1", MDL), (5, "order.qty", "2", MDL)]
 for k, (i, w_, v, c) in enumerate(VALS):
     o.append(edd.lsp(1 + k, i, 1, c))
-    o.append(chip(1150, edd.ly(i) + 2, f"{w_} → {v}", c, fade(1 + k), 26))
+    o.append(tag(1150, edd.cy(i), f"{w_} → {v}", c, 1 + k, 28, lead=False, mono=True))
 o.append(edd.lsp(4, 8, 1, SRV))
 o.append(lspot_off(5))
 # the object and the list
@@ -258,7 +258,7 @@ W("dot", o, "함수 안을 한 줄씩 봐요. order에는 dict가 아니라 Orde
 
 # GET /orders
 o = [sec("get_orders")] + head(P2, "주문을 하나 더 넣고, GET /orders로 쌓인 것을 봐요")
-tm = multi(96, 196, 1728, [("a", 1), ("a", 2), ("a", 3)], 26)
+tm = multi(96, 196, 1728, [("a", 1), ("a", 2), ("a", 3)], 27, lh=1.8)
 o.append(tm.html())
 i1 = tm.find('"id":2')
 o.append(tm.box(2, i1, '"id":2', SRV))
@@ -266,7 +266,7 @@ o.append(tag(tm.xs(i1, tm.lines[i1][1]) + 30, tm.y(i1), "len(orders) + 1 = 2", l
 i3 = len(tm.lines) - 1
 o.append(tm.lsp(3, i3, 1, SRV))
 o.append(lspot_off(4))
-ts = sterm(96, tm.top + tm.h + 30, 1728, slog("a", 1) + slog("a", 2) + slog("a", 3), 24, "서버 터미널 · uv run fastapi dev", fade(4))
+ts = sterm(96, tm.top + tm.h + 36, 1728, slog("a", 1) + slog("a", 2) + slog("a", 3), 26, "서버 터미널 · uv run fastapi dev", fade(4), lh=1.7)
 o.append(ts.html())
 o.append(caption(ts.top + ts.h + 40, "같은 /orders 주소에 GET은 보기, POST는 만들기예요. 2강의 REST 모양 그대로예요", 5, size=30))
 W("get_orders", o, "GET /orders로 보면 방금 만든 주문 하나가 리스트에 들어 있어요. 이번에는 3번 모카 1잔을 주문해요. id가 2로 붙어요. 리스트에 하나가 있었으니 len(orders) + 1이 2예요. 다시 GET /orders를 보면 두 주문이 차례로 쌓여 있어요. 같은 /orders 주소에 GET을 보내면 보기, POST를 보내면 만들기예요. 서버 터미널에도 세 요청이 한 줄씩 찍혀요. 줄 수가 많아 이 장의 명령에는 -i를 붙이지 않았어요." + CURLN)
@@ -278,19 +278,19 @@ P3 = "3. 기본값과 Field"
 
 o = [sec("default")] + head(P3, "qty: int = 1이면, 잔 수를 빼먹어도 1잔이에요")
 CW_ = 840
-ea = ed(96, 196, CW_, "a", 16, 18, 28)
+ea = ed(96, 196, CW_, "a", 16, 18, 34, lh=1.6)
 o.append(ea.html())
 o.append(p(f"position:absolute;left:96px;top:{ea.top + ea.h + 16}px;font-size:24px;font-weight:700;color:{SUB}", "전: qty: int"))
-ta = cterm(96, ea.top + ea.h + 64, CW_, "a", 4, 21)
+ta = cterm(96, ea.top + ea.h + 64, CW_, "a", 4, 27, lh=1.65)
 o.append(ta.html())
 i_b = ta.find('"missing"')
 o.append(ta.box(1, i_b, '"missing"', RED))
-eb = ed(984, 196, CW_, "b", 16, 18, 28, attrs=fade(2))
+eb = ed(984, 196, CW_, "b", 16, 18, 34, attrs=fade(2), lh=1.6)
 o.append(eb.html())
 x_, y_, w_, h_ = eb.word(2, "= 1")
-o.append(tint(2, x_ - 4, y_ + 4, w_ + 8, h_ - 8, OR, 0.35))
+o.append(tint(2, x_ - 4, y_ + 4, w_ + 8, h_ - 8, OR, 0.35, dark=True))
 o.append(p(f"position:absolute;left:984px;top:{eb.top + eb.h + 16}px;font-size:24px;font-weight:700;color:{OR}", "후: qty: int = 1", fade(2)))
-tb = cterm(984, eb.top + eb.h + 64, CW_, "b", 0, 21, attrs=fade(3))
+tb = cterm(984, eb.top + eb.h + 64, CW_, "b", 0, 27, attrs=fade(3), lh=1.65)
 o.append(tb.html())
 i_b = tb.find('"qty":1')
 o.append(tb.box(4, i_b, '"qty":1', SRV))
@@ -298,7 +298,7 @@ o.append(why("손님이 자주 빼먹는 칸에 기본값을 정해 두면, 서�
 W("default", o, "녹차를 주문하면서 잔 수를 빼고 menuId만 보내 봐요. 왼쪽처럼 qty: int만 적은 모델은 422로 막아요. type이 missing, 칸이 없다는 뜻이에요. 한 잔짜리 주문이 제일 많다면 손님이 매번 qty를 적기는 번거로워요. 오른쪽처럼 qty: int = 1로 바꿔요. 함수 매개변수에 기본값을 주던 것과 같은 모양이에요. 이제 qty를 빼고 보내도 qty 1로 받아요. 기본값이 있는 칸은 빼도 되는 칸, 없는 칸은 꼭 와야 하는 칸이에요." + CURLN)
 
 o = [sec("hole_qty")] + head(P3, "그런데 50잔도, -3잔도 그대로 받아요")
-tm = multi(96, 196, 1728, [("b", 1), ("b", 2), ("b", 3)], 24)
+tm = multi(96, 196, 1728, [("b", 1), ("b", 2), ("b", 3)], 27, lh=2.1)
 o.append(tm.html())
 i50 = tm.find('"qty":50')
 o.append(tm.box(1, i50, '"qty":50', RED))
@@ -314,18 +314,18 @@ o = [sec("field")] + head(P3, "Field(ge=1, le=10)로 1잔부터 10잔까지만 �
 ei = ed(96, 196, 1728, "final", 1, 2, 30)
 o.append(ei.html())
 x_, y_, w_, h_ = ei.word(1, ", Field")
-o.append(tint(1, x_ - 2, y_ + 4, w_ + 6, h_ - 8, OR, 0.35))
+o.append(tint(1, x_ - 2, y_ + 4, w_ + 6, h_ - 8, OR, 0.35, dark=True))
 ef = ed(96, ei.top + ei.h + 28, 1728, "final", 16, 18, 38)
 o.append(ef.html())
 i_q = 2
-for k, (w_, c, t_) in enumerate([("default=1", SRV, "빼먹으면 1"), ("ge=1", MDL, "1 이상 (greater than or equal)"), ("le=10", MDL, "10 이하 (less than or equal)")]):
+for k, (w_, c, t_, tw_) in enumerate([("default=1", SRV, "빼먹으면 1", 108), ("ge=1", MDL, "1 이상 (greater than or equal)", 342), ("le=10", MDL, "10 이하 (less than or equal)", 316)]):
     x_, y_, ww, hh = ef.word(i_q, w_)
-    o.append(underline(2 + k, x_, x_ + ww, y_ + hh - 4, c, 6))
-    o.append(label(x_ + ww / 2, ef.top + ef.h + 40 + (k % 2) * 56, t_, c, 2 + k, 24, mono=False))
+    o.append(underline(2 + k, x_, x_ + ww, y_ + hh - 4, lt(c), 6))
+    o.append(label(x_ + tw_ / 2, ef.top + ef.h + 40 + (k % 2) * 56, t_, c, 2 + k, 24, mono=False))
 # the number line
 NY = ef.top + ef.h + 190
 NX0, STEP = 220, 120
-o.append(f'<div{fade(5)} style="position:absolute;left:{NX0 - 60}px;top:{NY}px;width:{STEP * 12 + 120}px;height:4px;background:{GRAY}"></div>')
+o.append(f'<div{fade(5)} style="position:absolute;left:{NX0 - 112}px;top:{NY}px;width:{STEP * 12 + 172}px;height:4px;background:{GRAY}"></div>')
 o.append(f'<div{fade(5)} style="position:absolute;left:{NX0 + STEP}px;top:{NY - 6}px;width:{STEP * 9}px;height:16px;border-radius:8px;background:{SRV}"></div>')
 for v in [-3, 0, 1, 5, 10, 11, 50]:
     xv = NX0 + {-3: -0.6, 0: 0, 1: 1, 5: 5, 10: 10, 11: 11, 50: 12.2}[v] * STEP
@@ -335,14 +335,14 @@ o.append(why("범위를 모델에 적어 두면 함수 안에 if를 쓰지 않�
 W("field", o, "범위는 pydantic의 Field로 적어요. 맨 위 import에 Field를 더해요. 그리고 qty: int = 1을 qty: int = Field(default=1, ge=1, le=10)으로 바꿔요. default=1은 앞 장의 = 1과 같은 기본값이에요. ge는 greater than or equal, 크거나 같다는 뜻이라 ge=1은 1 이상이에요. le는 less than or equal이라 le=10은 10 이하예요. 그래서 1부터 10까지만 받아요. 아래 수직선에서 초록 구간이 받는 값이에요. 앞 장의 50과 -3은 이제 막혀요. Field를 쓴 이 모양이 오늘 끝 코드의 OrderIn이에요.")
 
 o = [sec("field_run")] + head(P3, "범위 밖이면 422이고, 잔 수를 빼면 여전히 1잔이에요")
-tm = multi(96, 196, 1728, [("final", 0), ("final", 1), ("final", 2)], 23)
+tm = multi(96, 196, 1728, [("final", 0), ("final", 1), ("final", 2)], 26, lh=1.7)
 o.append(tm.html())
 for k, (nd, c) in enumerate([('"less_than_equal"', RED), ('"greater_than_equal"', RED)]):
     i_ = tm.find(nd)
     o.append(tm.box(1 + k, i_, nd, c))
 i_ = tm.find('"qty":1')
 o.append(tm.box(3, i_, '"qty":1', SRV))
-ts = sterm(96, tm.top + tm.h + 30, 1728, slog("final", 0) + slog("final", 1) + slog("final", 2), 23, "서버 터미널 · uv run fastapi dev", fade(4))
+ts = sterm(96, tm.top + tm.h + 30, 1728, slog("final", 0) + slog("final", 1) + slog("final", 2), 25, "서버 터미널 · uv run fastapi dev", fade(4), lh=1.6)
 o.append(ts.html())
 o.append(caption(ts.top + ts.h + 40, "422가 난 두 요청은 함수까지 오지 않아서 orders에도 쌓이지 않아요", 5, size=30))
 W("field_run", o, "Field를 넣은 모델로 다시 보내요. qty 50은 422이고 type은 less_than_equal, 10 이하여야 한다는 뜻이에요. msg에 Input should be less than or equal to 10이라고 적혀 있고, ctx에 le 10이 있어요. qty 0은 greater_than_equal, 1 이상이어야 해요. qty를 빼면 기본값 1로 받아서 이 서버의 첫 주문이 돼요. 막힌 두 요청은 함수가 불리지 않았으니 리스트에도 들어가지 않았어요. 그래서 세 번째 요청의 id가 1이에요." + CURLN)

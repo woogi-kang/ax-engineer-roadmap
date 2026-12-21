@@ -14,13 +14,9 @@ o.append(eq.under(1, 0, '"/menus"', QRYC))
 o.append(T(eq.left + eq.w + 24, eq.cy(0), "주소에 maxPrice 칸이 없어요", QRYC, 1, 26))
 o.append(eq.boxw(1, 1, "maxPrice", QRYC))
 o.append(T(eq.left + eq.w + 24, eq.cy(1), "그래서 쿼리에서 꺼내요", QRYC, 1, 26))
-xa, ya, wa, ha = eq.word(1, "int | None")
-xb, yb, wb, hb = eq.word(1, "= None")
 o.append(eq.under(2, 1, "int | None", HINT))
 o.append(eq.under(3, 1, "= None", HINT))
 cy_ = eq.top + eq.h + 70
-o.append(link(2, xa + wa / 2, ya + ha + 4, 300, cy_ - 4, HINT, 4))
-o.append(link(3, xb + wb / 2, yb + hb + 4, 1080, cy_ - 4, HINT, 4))
 o.append(f'<div{rise(2)} style="position:absolute;left:96px;top:{cy_}px;width:820px;height:92px;box-sizing:border-box;padding:0 26px;border-radius:14px;background:#FFFFFF;border:3px solid {HINT};display:flex;align-items:center;gap:18px">'
          + p(f"font-family:{MONO};font-size:28px;font-weight:700;color:{HINT};white-space:nowrap", "int | None") + p(f"font-size:26px;color:{INK};white-space:nowrap", "숫자이거나 없음 (1강의 X | None)") + '</div>')
 o.append(f'<div{rise(3)} style="position:absolute;left:956px;top:{cy_}px;width:868px;height:92px;box-sizing:border-box;padding:0 26px;border-radius:14px;background:#FFFFFF;border:3px solid {HINT};display:flex;align-items:center;gap:18px">'
@@ -146,13 +142,13 @@ def sw_op(y, path, summary, params, order, open_=True):
         body += (f'<div style="height:38px;display:flex;flex-direction:row;align-items:center;padding:0 22px;border-bottom:1px solid #D9DEE5">'
                  + p(f"width:340px;font-family:{SANS};font-size:19px;font-weight:700;color:#3B4151", "Name") + p(f"font-family:{SANS};font-size:19px;font-weight:700;color:#3B4151", "Description") + '</div>')
         for nm, req, typ, where in params:
-            body += (f'<div style="height:84px;display:flex;flex-direction:row;align-items:center;padding:0 22px">'
+            body += (f'<div style="height:108px;display:flex;flex-direction:row;align-items:center;padding:0 22px">'
                      + f'<div style="width:340px;display:flex;flex-direction:column;gap:2px">'
                      + p(f"font-family:{MONO};font-size:24px;font-weight:700;color:#3B4151;white-space:nowrap", e(nm) + (f'<span style="color:#F93E3E"> *</span><span style="font-size:16px;color:#F93E3E"> required</span>' if req else ""))
                      + p(f"font-family:{MONO};font-size:19px;color:#3B4151;white-space:nowrap", e(typ))
                      + p(f"font-family:{MONO};font-size:19px;font-style:italic;color:#909090;white-space:nowrap", e(f"({where})")) + '</div>'
                      + p(f"height:40px;width:300px;box-sizing:border-box;border:1px solid #D9DEE5;border-radius:4px;background:#FFFFFF;font-family:{SANS};font-size:19px;line-height:38px;padding-left:12px;color:#B0B0B0", e(nm)) + '</div>')
-        h = hh + 44 + 38 + 84 * len(params)
+        h = hh + 44 + 38 + 108 * len(params)
     return (f'<div{rise(order) if order else ""} style="position:absolute;left:136px;top:{y}px;width:1648px;height:{h}px;box-sizing:border-box;border:2px solid {SW_BLUE};border-radius:8px;background:{SW_BG};overflow:hidden">'
             + head_ + body + '</div>'), h
 
@@ -160,7 +156,7 @@ def sw_op(y, path, summary, params, order, open_=True):
 typ_m = " | ".join(x["type"] for x in pm["schema"]["anyOf"])
 typ_p = pp["schema"]["type"]
 y0 = 196 + 56 + 92
-br = [f'<div style="position:absolute;left:96px;top:196px;width:1728px;height:706px;border-radius:14px;overflow:hidden;background:#FFFFFF;box-shadow:0 2px 0 #D9D6CE, 0 18px 40px rgba(29,35,48,0.10)">'
+br = [f'<div style="position:absolute;left:96px;top:196px;width:1728px;height:754px;border-radius:14px;overflow:hidden;background:#FFFFFF;box-shadow:0 2px 0 #D9D6CE, 0 18px 40px rgba(29,35,48,0.10)">'
       f'<div style="height:56px;background:#DEE1E6;display:flex;flex-direction:row;align-items:center;gap:10px;padding:0 20px">'
       + "".join(f'<div style="width:16px;height:16px;flex:none;border-radius:50%;background:{c}"></div>' for c in ("#FF5F57", "#FEBC2E", "#28C840"))
       + p(f"margin-left:14px;flex:1;height:36px;border-radius:18px;background:#FFFFFF;font-family:{SANS};font-size:20px;line-height:36px;padding-left:20px;color:#3C4043", "localhost:8000/docs") + '</div>'
@@ -177,9 +173,9 @@ op3, hC = sw_op(y0 + hA + 14 + hB + 14, "/menus/{menu_id}", "Read Menu", [(pp["n
 o.append(op3)
 ybB = y0 + hA + 14 + 56 + 44 + 38
 ybC = y0 + hA + 14 + hB + 14 + 56 + 44 + 38
-o.append(T(860, ybB + 42, "(query): 쿼리 칸, 별표가 없어서 선택", QRYC, 1, 26))
-o.append(T(860, ybC + 42, "(path): 경로 칸, * required는 꼭 넣어야 해요", PATHC, 2, 26))
-o.append(p(f"position:absolute;left:96px;top:930px;width:1728px;font-size:24px;color:{GRAY}", "재구성 그림: 실제 /openapi.json의 parameters를 Swagger UI 모양으로 그렸어요", fade(3)))
+o.append(T(860, ybB + 54, "(query): 쿼리 칸, 별표가 없어서 선택", QRYC, 1, 26))
+o.append(T(860, ybC + 54, "(path): 경로 칸, * required는 꼭 넣어야 해요", PATHC, 2, 26))
+o.append(p(f"position:absolute;left:96px;top:970px;width:1728px;font-size:24px;color:{GRAY}", "재구성 그림: 실제 /openapi.json의 parameters를 Swagger UI 모양으로 그렸어요", fade(3)))
 W("docs", o, "3강에서 본 /docs를 다시 열어 봐요. 매개변수를 적었더니 칸이 생겼어요. GET /menus에는 maxPrice 칸이 있고 (query)라고 적혀 있어요. 별표가 없어서 비워 둬도 돼요. GET /menus/{menu_id}에는 menu_id 칸이 있고 (path), 빨간 별표와 required가 붙어요. 경로 칸은 꼭 채워야 하니까요. 타입 힌트에서 온 integer도 보여요. Try it out을 누르면 이 칸에 값을 넣어 직접 요청을 보낼 수 있어요. 이 환경에서는 브라우저를 띄울 수 없어서, 서버가 실제로 돌려준 /openapi.json의 parameters(이름, in, required, schema)를 Swagger UI 모양으로 다시 그렸어요. 실제 화면과 글꼴과 간격이 조금 달라요. maxPrice의 integer | null은 openapi.json의 anyOf 두 칸을 이어 적은 거예요.")
 
 # =====================================================================================================================
@@ -194,7 +190,7 @@ o.append(em.html())
 o.append(em.boxw(1, 0, "{id}", RED))
 o.append(em.boxw(1, 1, "menu_id", RED))
 o.append(T(em.end(0) + 30, em.cy(0), "이름이 달라요", lt(RED), 1, 28))
-tm = cterm(96, em.top + em.h + 36, 1100, "mismatch", "curl -i localhost:8000/menus/3", 23)
+tm = cterm(96, em.top + em.h + 36, 1100, "mismatch", "curl -i localhost:8000/menus/3", 26)
 o.append(tm.html())
 o.append(tm.box(2, 1, "422 Unprocessable Content", RED))
 il = tm.find('"loc":["query","menu_id"]')
@@ -209,15 +205,15 @@ o.append(p(f"position:absolute;left:1240px;top:{470 + tf.h + 20}px;width:584px;f
 W("e_name", o, "데코레이터에는 {id}, 매개변수에는 menu_id라고 이름을 다르게 적었어요. 서버는 오류 없이 켜져요. 그런데 /menus/3을 부르면 422가 와요. loc을 보면 query의 menu_id가 빠졌대요. FastAPI는 주소에 없는 이름 menu_id를 쿼리 매개변수로 보고, ?menu_id=를 기다린 거예요. 주소의 {id} 칸 값 3은 받을 매개변수가 없어서 버려졌어요. openapi.json에도 menu_id가 in query로 적혀 있어요. 실제로 ?menu_id=3을 붙이면 모카가 오긴 해요. 데코레이터를 {menu_id}로 고치면 바로 모카가 와요. 422의 loc에 query가 보이는데 경로 매개변수를 쓰려던 거라면 이름부터 맞춰 봐요." + ONELINE + CURLN)
 
 o = [sec("e_case")] + head(P7, "maxprice처럼 대소문자가 틀리면, 조건이 그냥 무시돼요")
-tl = cterm(96, 196, 840, "query", 'curl "localhost:8000/menus?maxprice=5000"', 22, "터미널 · 소문자 maxprice")
-trr = cterm(984, 196, 840, "query", 'curl "localhost:8000/menus?maxPrice=5000"', 22, "터미널 · 대문자 P maxPrice", fade(3))
+tl = cterm(96, 196, 840, "query", 'curl "localhost:8000/menus?maxprice=5000"', 26, "터미널 · 소문자 maxprice")
+trr = cterm(984, 196, 840, "query", 'curl "localhost:8000/menus?maxPrice=5000"', 26, "터미널 · 대문자 P maxPrice", fade(3))
 o.append(tl.html())
 o.append(trr.html())
 o.append(tl.box(1, 0, "maxprice", RED))
 o.append(tl.mark(2, tl.find("모카"), '"name":"모카"', RED, 0, 0.35))
 o.append(T(96, max(tl.top + tl.h, trr.top + trr.h) + 40, "오류도 422도 없이 200이에요. 모르는 쿼리 이름은 버리고, maxPrice는 기본값 None이에요", RED, 2, 26, lead=False))
 o.append(trr.box(3, 0, "maxPrice", GR))
-ts = sterm(96, max(tl.top + tl.h, trr.top + trr.h) + 100, 1728, step("query", 'curl "localhost:8000/menus?maxprice=5000"')["server"] + step("query", 'curl "localhost:8000/menus?maxPrice=5000"')["server"], 24, attrs=fade(4))
+ts = sterm(96, max(tl.top + tl.h, trr.top + trr.h) + 100, 1728, step("query", 'curl "localhost:8000/menus?maxprice=5000"')["server"] + step("query", 'curl "localhost:8000/menus?maxPrice=5000"')["server"], 28, attrs=fade(4))
 o.append(ts.html())
 W("e_case", o, "쿼리 이름을 소문자 maxprice로 보냈어요. 5000원 이하만 와야 하는데 모카까지 넷이 다 와요. 오류도 422도 없고 200이에요. 쿼리 이름은 대소문자를 가려요. FastAPI는 모르는 이름 maxprice를 그냥 버리고, maxPrice는 안 왔으니 기본값 None을 써요. 그래서 전체 목록이 와요. 결과가 이상한데 오류가 없으면 쿼리 이름의 철자와 대소문자부터 봐요. 오른쪽처럼 P를 대문자로 쓰면 셋만 와요." + ONELINE + CURLN)
 
@@ -240,13 +236,13 @@ W("e_slash", o, "주소 끝에 슬래시를 붙여 /menus/로 부르면 아무�
 
 o = [sec("e_zsh")] + head(P7, "Mac의 zsh에서는 ?가 든 주소를 큰따옴표로 감싸요")
 ZR = SC["zsh"]["rows"]
-zrows = [("cmd", ZR[0]["cmd"]), ("err", ZR[0]["out"]), ("cmd", ZR[1]["cmd"])] + out_rows(ZR[1]["out"], 1728, 24)
-tz = Term(96, 196, 1728, zrows, fit(zrows, 1728, 26), "터미널 · Mac(zsh)")
+zrows = [("cmd", ZR[0]["cmd"]), ("err", ZR[0]["out"]), ("cmd", ZR[1]["cmd"])] + out_rows(ZR[1]["out"], 1728, 32)
+tz = Term(96, 196, 1728, zrows, fit(zrows, 1728, 32), "터미널 · Mac(zsh)")
 o.append(tz.html())
 o.append(tz.box(1, 1, "zsh: no matches found", RED))
 o.append(T(tz.end(1) + 30, tz.y(1), "curl을 부르기도 전에 zsh가 막았어요", lt(RED), 1, 24))
 o.append(tz.under(2, 2, '"localhost:8000/menus?maxPrice=5000"', GR))
-ts = sterm(96, tz.top + tz.h + 40, 1728, SC["zsh"]["server"], 26, attrs=fade(3))
+ts = sterm(96, tz.top + tz.h + 40, 1728, SC["zsh"]["server"], 32, attrs=fade(3))
 o.append(ts.html())
 o.append(T(96, ts.top + ts.h + 40, "서버 터미널에는 따옴표를 붙인 요청 한 줄만 왔어요", GR, 3, 26, lead=False))
 W("e_zsh", o, "2강에서 본 함정이 우리 서버에서도 그대로예요. Mac의 기본 셸 zsh는 물음표를 파일 이름 패턴으로 읽어요. 따옴표 없이 치면 no matches found를 내고 curl을 실행하지도 않아요. 그래서 서버 터미널에는 아무것도 안 와요. 주소를 큰따옴표로 감싸면 잘 가요. 서버 터미널에도 따옴표를 붙인 요청 한 줄만 찍혔어요. Windows Git Bash는 따옴표 없이도 되지만 같은 습관으로 감싸 둬요. zsh 화면은 zsh 5.9로 실제로 실행한 결과예요." + ONELINE + CURLN)
@@ -259,9 +255,9 @@ P8 = "8. 실제 상황"
 o = [sec("x_cheap")] + head(P8, "5000원 이하 메뉴만: 2강의 curl을 그대로 보내요")
 r5 = R2["scenes"]["read"][5]
 rows2 = [("cmd", r5["cmd"])] + kinds(clean(r5["out"]).rstrip("\n"))
-t2_ = Term(96, 196, 1728, rows2, fit(rows2, 1728, 24), "터미널 · 2강 연습 서버(cafe_server.py)")
+t2_ = Term(96, 196, 1728, rows2, fit(rows2, 1728, 28), "터미널 · 2강 연습 서버(cafe_server.py)")
 o.append(t2_.html())
-tq = cterm(96, t2_.top + t2_.h + 30, 1728, "query", 'curl "localhost:8000/menus?maxPrice=5000"', 24, "터미널 · 4강 우리 서버(FastAPI)", fade(1))
+tq = cterm(96, t2_.top + t2_.h + 30, 1728, "query", 'curl "localhost:8000/menus?maxPrice=5000"', 28, "터미널 · 4강 우리 서버(FastAPI)", fade(1))
 o.append(tq.html())
 for k, nm in enumerate(("아메리카노", "라떼", "녹차")):
     o.append(t2_.mark(2, t2_.find(nm), nm, SRV, 0, 0.3))
@@ -308,8 +304,8 @@ o = [sec("x_mix")] + head(P8, "싼 메뉴를 고르고, 그 번호로 하나를 
 rows = []
 for c_ in ['curl "localhost:8000/menus?maxPrice=5000"', "curl localhost:8000/menus/4", 'curl "localhost:8000/menus/3?maxPrice=5000"']:
     c2, out_, _ = cmdout("query", c_)
-    rows += [("cmd", c2)] + out_rows(out_, 1728, 24)
-tx = Term(96, 196, 1728, rows, fit(rows, 1728, 26), "터미널 · 손님")
+    rows += [("cmd", c2)] + out_rows(out_, 1728, 32)
+tx = Term(96, 196, 1728, rows, fit(rows, 1728, 32), "터미널 · 손님")
 o.append(tx.html())
 i4 = tx.find("curl localhost:8000/menus/4")
 o.append(tx.under(1, i4, "/4", PATHC))

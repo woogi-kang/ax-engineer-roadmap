@@ -57,8 +57,10 @@ for k, (y, base_, part, c, prm, val, pid) in enumerate(CV):
     px = x0 + tw(base_, fs_) + tw(part, fs_) / 2
     cov += o_
     cov.append(p(f"position:absolute;left:{x0}px;top:{y + 170}px;width:720px;height:76px;box-sizing:border-box;padding:0 26px;border-radius:14px;background:#252C3A;border:3px solid {c};font-family:{MONO};font-size:34px;line-height:70px;font-weight:700;color:{c};white-space:nowrap", e(f"def …({prm}"), fade(2 + k)))
-    cov.append(svgpath(pid, f"M{px:.0f},{y + 60} L{px:.0f},{y + 150}"))
-    cov.append(p(f"position:absolute;left:{px - 70:.0f}px;top:{y + 128}px;width:140px;padding:4px 0;border-radius:12px;background:{c};text-align:center;font-family:{MONO};font-size:26px;font-weight:700;color:{INK}", e(val), PATH(3 + k, pid, 1100)))
+    name = prm.split(":")[0]
+    pc = x0 + 29 + tw("def …(", 34) + tw(name, 34) / 2      # the value lands on the parameter's name
+    cov.append(svgpath(pid, f"M{px:.0f},{y + 60} C{px:.0f},{y + 105} {pc:.0f},{y + 95} {pc:.0f},{y + 142}"))
+    cov.append(p(f"position:absolute;left:{pc - 70:.0f}px;top:{y + 120}px;width:140px;padding:4px 0;border-radius:12px;background:{c};text-align:center;font-family:{MONO};font-size:26px;font-weight:700;color:{INK}", e(val), PATH(3 + k, pid, 1100)))
 W("cover", cov, "오늘은 주소에 담긴 값을 함수가 받는 법을 배워요. 3강에서 만든 우리 카페 API는 메뉴 목록 하나만 돌려줬어요. 2강에서 연습 서버에 보내던 /menus/2나 ?maxPrice=5000 같은 주소를 우리 서버도 알아듣게 만들어요. 주소의 경로 칸에서 꺼내는 값은 경로 매개변수, 물음표 뒤에서 꺼내는 값은 쿼리 매개변수예요. 매개변수에 붙인 타입 힌트로 FastAPI가 값을 숫자로 바꾸고, 못 바꾸면 422로 막는 것도 봐요." + f" 기준 버전은 {VERS}예요.", ("intro", "들어가기"))
 ORDER.append("toc")
 
@@ -153,13 +155,13 @@ P2 = "2. 경로 매개변수"
 
 o = [sec("path_code")] + head(P2, "주소에 {menu_id}를 적고, 같은 이름을 매개변수로 받아요")
 a = lno("path", '@app.get("/menus/{menu_id}")')
-ep = ed(96, 196, 1180, "path", a, a + 5, 36)
+ep = ed(96, 196, 1180, "path", a, a + 5, 36, lh=1.9)
 o.append(ep.html())
 x0_, y0_, w0_, h0_ = ep.word(0, "{menu_id}")
-o.append(tint(1, x0_ - 3, y0_ + 4, w0_ + 6, h0_ - 8, PATHC, 0.45))
+o.append(tint(1, x0_ - 3, y0_ + 10, w0_ + 6, h0_ - 20, PATHC, 0.38, dark=True))
 x1_, y1_, w1_, h1_ = ep.word(1, "menu_id")
-o.append(tint(1, x1_ - 3, y1_ + 4, w1_ + 6, h1_ - 8, PATHC, 0.45))
-o.append(link(1, x0_ + w0_ / 2, y0_ + h0_ - 6, x1_ + w1_ / 2, y1_ + 6, lt(PATHC), 4))
+o.append(tint(1, x1_ - 3, y1_ + 10, w1_ + 6, h1_ - 20, PATHC, 0.38, dark=True))
+o.append(link(1, x0_ + w0_ / 2, y0_ + h0_ - 9, x1_ + w1_ / 2, y1_ + 9, lt(PATHC), 4))
 o.append(T(ep.left + ep.w + 24, ep.cy(0), "중괄호 안이 바뀌는 칸의 이름", PATHC, 1, 26))
 o.append(T(ep.left + ep.w + 24, ep.cy(1), "같은 이름이라 짝이 맞아요", PATHC, 2, 26))
 o.append(ep.under(3, 1, ": int", HINT))
@@ -176,10 +178,12 @@ W("path_code", o, "앞 장의 함수 여러 개를 지우고 이 함수 하나�
 o = [sec("path_in")] + head(P2, "/menus/3을 부르면 menu_id에 3이 들어와요")
 fsb = 60
 o.append(p(f"position:absolute;left:96px;top:206px;font-size:26px;font-weight:700;color:{GRAY}", "데코레이터의 주소"))
-o.append(p(f"position:absolute;left:96px;top:250px;font-family:{MONO};font-size:{fsb}px;font-weight:700;color:{INK};white-space:pre", e("/menus/") + f'<span style="color:{PATHC}">{{menu_id}}</span>'))
+o.append(p(f"position:absolute;left:96px;top:250px;font-family:{MONO};font-size:{fsb}px;font-weight:700;color:{INK};white-space:pre", "/menus/"))
+cx3 = 96 + tw("/menus/", fsb) + 14
+o.append(p(f"position:absolute;left:{cx3:.0f}px;top:250px;font-family:{MONO};font-size:{fsb}px;font-weight:700;color:{PATHC};white-space:pre", "{menu_id}"))
 o.append(p(f"position:absolute;left:96px;top:376px;font-size:26px;font-weight:700;color:{GRAY}", "손님이 부른 주소", fade(1)))
-o.append(p(f"position:absolute;left:96px;top:420px;font-family:{MONO};font-size:{fsb}px;font-weight:700;color:{INK};white-space:pre", e("/menus/") + f'<span style="color:{PATHC}">3</span>', fade(1)))
-cx3 = 96 + tw("/menus/", fsb)
+o.append(p(f"position:absolute;left:96px;top:420px;font-family:{MONO};font-size:{fsb}px;font-weight:700;color:{INK};white-space:pre", "/menus/", fade(1)))
+o.append(p(f"position:absolute;left:{cx3:.0f}px;top:420px;font-family:{MONO};font-size:{fsb}px;font-weight:700;color:{PATHC};white-space:pre", "3", fade(1)))
 o.append(outline(1, cx3 - 8, 250, tw("{menu_id}", fsb) + 16, 84, PATHC, 4, 12, dash=True))
 o.append(outline(1, cx3 - 8, 420, tw("3", fsb) + 16, 84, PATHC, 4, 12))
 o.append(T(cx3 + tw("{menu_id}", fsb) + 30, 292, "이 칸의 글자가 값이 돼요", PATHC, 1, 26))
@@ -188,10 +192,10 @@ o.append(svgpath("pin", f"M{cx3 + tw('3', fsb) / 2:.0f},510 C{cx3 + tw('3', fsb)
 o.append(f'<div{rise(2)} style="position:absolute;left:96px;top:690px;width:860px;height:100px;box-sizing:border-box;padding:0 30px;border-radius:14px;background:{ED_BG};display:flex;align-items:center">'
          + p(f"font-family:{MONO};font-size:36px;white-space:pre", py_line("def read_menu(menu_id: int):")) + '</div>')
 o.append(dot(dcx, 650, "menu_id = 3", PATHC, PATH(3, "pin", 1200), 24))
-tr = cterm(1100, 206, 724, "hint", "curl localhost:8000/menus/3", 24, "터미널 · 손님", fade(4), nth=2)
+tr = cterm(1100, 206, 724, "hint", "curl localhost:8000/menus/3", 30, "터미널 · 손님", fade(4), nth=2)
 o.append(tr.html())
 o.append(tr.mark(4, 1, '"name":"모카"', SRV, 0, 0.3))
-t4 = cterm(1100, tr.top + tr.h + 24, 724, "query", "curl localhost:8000/menus/4", 24, "터미널 · 손님", fade(5))
+t4 = cterm(1100, tr.top + tr.h + 24, 724, "query", "curl localhost:8000/menus/4", 30, "터미널 · 손님", fade(5))
 o.append(t4.html())
 o.append(t4.mark(5, 1, '"name":"녹차"', SRV, 0, 0.3))
 o.append(caption(900, "주소의 숫자만 바꾸면 같은 함수가 다른 메뉴를 찾아요", 5, size=28))
@@ -200,7 +204,7 @@ W("path_in", o, "주소가 어떻게 짝지어지는지 봐요. 위는 데코레
 # the for loop
 o = [sec("path_loop")] + head(P2, "for 문이 메뉴를 하나씩 보며 번호가 같은 것을 찾아요")
 a = lno("path", "for m in menus:")
-el = ed(96, 210, 1080, "path", a - 1, a + 3, 34)
+el = ed(96, 210, 1080, "path", a - 1, a + 3, 36, lh=1.9)
 o.append(el.html())
 bx, by, bw, bh = el.band(1)
 run_y = [el.ly(2), el.ly(2), el.ly(2), el.ly(3)]
@@ -214,17 +218,17 @@ o.append(run_off(6))
 MN = [(1, "아메리카노"), (2, "라떼"), (3, "모카"), (4, "녹차")]
 o.append(p(f"position:absolute;left:1240px;top:206px;font-size:26px;font-weight:700;color:{GRAY}", 'm["id"] == menu_id (menu_id = 3)'))
 for k, (i_, nm) in enumerate(MN):
-    y = 260 + k * 96
+    y = 260 + k * 116
     if k < 3:
         res_ = "True" if i_ == 3 else "False"
         cmp_ = p(f"font-family:{MONO};font-size:26px;font-weight:700;color:{GR if i_ == 3 else GRAY};white-space:nowrap", f"{i_} == 3 → {res_}", fade(2 + k))
     else:
         cmp_ = p(f"font-size:24px;color:{GRAY};white-space:nowrap", "안 봐요", fade(5))
-    o.append(f'<div style="position:absolute;left:1240px;top:{y}px;width:584px;height:80px;box-sizing:border-box;display:flex;flex-direction:row;align-items:center;gap:20px;padding:0 24px;border-radius:12px;background:#FFFFFF;border:2px solid {LINE}">'
+    o.append(f'<div style="position:absolute;left:1240px;top:{y}px;width:584px;height:96px;box-sizing:border-box;display:flex;flex-direction:row;align-items:center;gap:20px;padding:0 24px;border-radius:12px;background:#FFFFFF;border:2px solid {LINE}">'
              + p(f"width:70px;flex:none;font-family:{MONO};font-size:30px;font-weight:700;color:{INK}", str(i_)) + p(f"width:170px;flex:none;font-size:28px;color:{INK}", nm) + cmp_ + '</div>')
-o.append(f'<div{fade(4)} style="position:absolute;left:1240px;top:{260 + 2 * 96 - 4}px;width:584px;height:88px;box-sizing:border-box;border:4px solid {GR};border-radius:14px"></div>')
-o.append(p(f"position:absolute;left:1240px;top:{260 + 4 * 96 + 6}px;width:584px;font-size:24px;line-height:1.5;color:{SUB}", "3번에서 return으로 함수가 끝나서 4번은 안 봐요", fade(5)))
-o.append(f'<div{rise(5)} style="position:absolute;left:96px;top:{el.top + el.h + 40}px;width:1080px;height:84px;box-sizing:border-box;padding:0 28px;border-radius:14px;background:#FFFFFF;border:3px solid {RESP};display:flex;align-items:center;gap:20px">'
+o.append(f'<div{fade(4)} style="position:absolute;left:1240px;top:{260 + 2 * 116 - 4}px;width:584px;height:104px;box-sizing:border-box;border:4px solid {GR};border-radius:14px"></div>')
+o.append(p(f"position:absolute;left:1240px;top:{260 + 4 * 116 + 6}px;width:584px;font-size:24px;line-height:1.5;color:{SUB}", "3번에서 return으로 함수가 끝나서 4번은 안 봐요", fade(5)))
+o.append(f'<div{rise(5)} style="position:absolute;left:96px;top:{el.top + el.h + 40}px;width:1080px;height:100px;box-sizing:border-box;padding:0 28px;border-radius:14px;background:#FFFFFF;border:3px solid {RESP};display:flex;align-items:center;gap:20px">'
          + p(f"font-size:26px;font-weight:900;color:{RESP};white-space:nowrap", "응답") + p(f"font-family:{MONO};font-size:26px;color:{INK};white-space:pre", e('{"id":3,"name":"모카","price":5500,"soldOut":false}')) + '</div>')
 o.append(why("찾자마자 return으로 끝내면, 남은 메뉴를 더 보지 않아요.", 6))
 W("path_loop", o, "함수 안을 한 줄씩 따라가요. menu_id에는 3이 들어 있어요. for 문이 menus에서 메뉴를 하나씩 꺼내 m에 담아요. 첫 메뉴의 id는 1이라 1 == 3은 False, 다음은 2라 False, 세 번째 모카에서 3 == 3이 True예요. 그러면 return m으로 모카를 돌려주고 함수가 바로 끝나요. 4번 녹차는 보지도 않아요. 응답 칸의 글자는 앞 장에서 curl로 받은 실제 응답이고, 오른쪽 비교 칸은 코드가 도는 순서를 그린 그림이에요.")
@@ -236,13 +240,13 @@ def no_headers(rows):
     return [r for r in rows if r[0] != "hdr" and r[1].strip()]
 
 
-t9 = cterm(96, 230, 1728, "hint", "curl -i localhost:8000/menus/9", 28, "터미널 · 4강 우리 서버", keep=no_headers)
+t9 = cterm(96, 230, 1728, "hint", "curl -i localhost:8000/menus/9", 34, "터미널 · 4강 우리 서버", keep=no_headers)
 o.append(t9.html())
 o.append(t9.box(1, 1, "200 OK", OR))
 o.append(t9.mark(1, len(t9.lines) - 1, "9번 메뉴는 없어요", RESP, 0, 0.35))
 r2 = R2["scenes"]["read"][4]
 rows2 = no_headers([("cmd", r2["cmd"])] + kinds(clean(r2["out"]).rstrip("\n")))
-t2_ = Term(96, t9.top + t9.h + 60, 1728, rows2, fit(rows2, 1728, 28), "터미널 · 2강 연습 서버(cafe_server.py)", fade(2))
+t2_ = Term(96, t9.top + t9.h + 60, 1728, rows2, fit(rows2, 1728, 34), "터미널 · 2강 연습 서버(cafe_server.py)", fade(2))
 o.append(t2_.html())
 o.append(t2_.box(2, 1, "404 Not Found", RED))
 o.append(T(t9.end(1) + 26, t9.y(1), "없다는 말은 본문에만 있어요", lt(OR), 1, 26))
@@ -301,7 +305,7 @@ for k, (i_, nm) in enumerate(MN):
     o.append(p(f"position:absolute;left:700px;top:{y + 24}px;width:440px;text-align:center;font-family:{MONO};font-size:34px;font-weight:700;color:{RED}", f'{i_} == "3" → False', rise(1) + DELAY(k * 160)))
     o.append(f'<div style="position:absolute;left:1180px;top:{y}px;width:400px;height:96px;box-sizing:border-box;display:flex;align-items:center;gap:22px;padding:0 26px;border-radius:14px;background:#FFFFFF;border:2px solid {LINE}">'
              + p(f"font-family:{MONO};font-size:40px;font-weight:700;color:#A31515", '"3"') + p(f"font-size:26px;color:{SUB}", "str") + '</div>')
-o.append(ring(2, 96, 270 + 2 * 118, 1484, 96, RED, 5))
+o.append(box(2, 85, 270 + 2 * 118 - 11, 1506, 118, RED, 5, 18))
 o.append(T(1620, 270 + 2 * 118 + 48, "생긴 건 같아도 종류가 달라요", RED, 2, 26, w=240))
 o.append(caption(790, "넷 다 False라 for 문이 끝나고, 마지막 줄 \"3번 메뉴는 없어요\"가 나가요", 3, size=28))
 o.append(note(96, 870, 1728, "파이썬 프로그래밍 1강의 type()과 int(), str()을 떠올려요. 3과 \"3\"은 종류가 달라서 서로 같은지 물으면 False예요.", None, 26, fade(3)))
@@ -311,7 +315,7 @@ W("hint_why", o, "왜 없다고 했는지 for 문 안의 비교를 펼쳐 봐요
 o, eh, tr, ts = hint_slide("hint_int", "int_print", "menu_id: int를 붙이면 FastAPI가 숫자로 바꿔 줘요",
                            ["curl localhost:8000/menus/3", "curl localhost:8000/menus/9"], [1, 0], ["curl localhost:8000/menus/3", "curl localhost:8000/menus/9"], None, None, None, "", transition="magic")
 xh, yh, wh, hh = eh.word(1, ": int")
-o.append(f'<span{MARK(1)} style="position:absolute;left:{xh - 3:.0f}px;top:{yh + 4:.0f}px;width:{wh + 6:.0f}px;height:{hh - 8:.0f}px;border-radius:6px;background:rgba(162,59,114,0.45)"></span>')
+o.append(f'<span{MARK(1)} style="position:absolute;left:{xh - 3:.0f}px;top:{yh + 4:.0f}px;width:{wh + 6:.0f}px;height:{hh - 8:.0f}px;border-radius:6px;background:rgba(162,59,114,0.55);mix-blend-mode:screen"></span>')
 o.append(T(eh.end(1) + 20, eh.cy(1), "타입 힌트", lt(HINT), 1, 24))
 o.append(tr.mark(2, 1, '"name":"모카"', SRV, 0, 0.3))
 i_s = ts.find("menu_id: 3")
@@ -322,7 +326,7 @@ W("hint_int", o, "같은 코드에 : int 하나만 붙였어요. 저장하고 �
 
 # compare the three kinds of hints
 o = [sec("hint_cmp")] + head(P3, "같은 타입 힌트인데, FastAPI는 바꾸고 검사까지 해요")
-cols = [("", 300), ("파이썬 백엔드 1강 · 파이썬 함수", 476), ("오늘 · FastAPI 매개변수", 476), ("React 4강 · TypeScript", 476)]
+cols = [("", 290), ("파이썬 백엔드 1강 · 파이썬 함수", 476), ("오늘 · FastAPI 매개변수", 500), ("React 4강 · TypeScript", 462)]
 CR = [("모양", C("price: int", HINT), C("menu_id: int", HINT), C("price: number", BL)),
       ("언제 검사하나요", "검사하지 않아요", "요청이 올 때마다", "실행 전에 tsc와 VS Code가"),
       ("틀린 값이 오면", "그대로 실행돼요", "422로 막아요. 함수는 안 불려요", "빨간 밑줄과 빌드 오류"),
@@ -330,8 +334,8 @@ CR = [("모양", C("price: int", HINT), C("menu_id: int", HINT), C("price: numbe
       ("그 밖에", "VS Code 말풍선, 자동 완성", "/docs의 칸 설명", "말풍선, 자동 완성")]
 colors = {(r, 2): HINT for r in (1, 2, 3)}
 o.append(table(96, 200, 1728, cols, [list(r) for r in CR], 26, 104, attrs=STAGGER(1, 110), colors=colors))
-o.append(f'<div{fade(2)} style="position:absolute;left:{96 + 300 + 476 - 10}px;top:192px;width:{476 + 4}px;height:{92 + 5 * 104 + 16}px;box-sizing:border-box;border:4px solid {HINT};border-radius:16px"></div>')
-o.append(caption(830, "파이썬은 힌트를 읽지 않지만, FastAPI는 힌트를 읽고 일해요", 3, size=28))
+o.append(f'<div{fade(2)} style="position:absolute;left:{96 + 290 + 476 - 26}px;top:192px;width:{500 + 2}px;height:{92 + 5 * 104 + 16}px;box-sizing:border-box;border:4px solid {HINT};border-radius:16px"></div>')
+o.append(caption(856, "파이썬은 힌트를 읽지 않지만, FastAPI는 힌트를 읽고 일해요", 3, size=28))
 W("hint_cmp", o, "1강에서 파이썬 함수에 타입 힌트를 붙였을 때는, 다른 타입을 넣어도 파이썬이 그대로 실행했어요. 힌트는 사람과 VS Code가 읽는 메모였어요. React 4강의 TypeScript는 실행하기 전에 tsc와 VS Code가 검사해서 빨간 밑줄을 그어 줬고, 실행할 때는 타입이 사라졌어요. FastAPI는 둘과 달라요. 요청이 올 때마다 매개변수의 힌트를 읽고, 주소의 글자를 그 타입으로 바꿔요. 바꿀 수 없으면 함수를 부르지도 않고 422로 막아요. 앞 장의 print 코드에 /menus/abc를 보냈더니 서버 터미널에 menu_id 줄 없이 422 한 줄만 찍혔어요. 함수가 불리지 않았다는 증거예요. 다음 파트에서 그 422를 읽어요.")
 
 # =====================================================================================================================
@@ -340,13 +344,13 @@ W("hint_cmp", o, "1강에서 파이썬 함수에 타입 힌트를 붙였을 때�
 P4 = "4. 422 읽기"
 
 o = [sec("e422")] + head(P4, "숫자 자리에 abc를 보내면 422가 와요")
-te = cterm(96, 200, 1728, "hint", "curl -i localhost:8000/menus/abc", 26, "터미널 · 손님", nth=0)
+te = cterm(96, 200, 1728, "hint", "curl -i localhost:8000/menus/abc", 30, "터미널 · 손님", nth=0)
 o.append(te.html())
 o.append(te.box(1, 1, "422 Unprocessable Content", RED))
 o.append(T(te.end(1) + 26, te.y(1), "처리할 수 없는 내용이에요", lt(RED), 1, 26))
 o.append(te.mark(2, te.find('"detail"'), '"detail"', RED, 0, 0.35))
 o.append(T(te.end(te.find('"detail"')) + 26, te.y(te.find('"detail"')), "무엇이 틀렸는지 적힌 목록", lt(RED), 2, 26))
-ts = sterm(96, te.top + te.h + 36, 1728, step("hint", "curl -i localhost:8000/menus/abc", 0)["server"], 26, "서버 터미널 · uv run fastapi dev", fade(3))
+ts = sterm(96, te.top + te.h + 36, 1728, step("hint", "curl -i localhost:8000/menus/abc", 0)["server"], 28, "서버 터미널 · uv run fastapi dev", fade(3))
 o.append(ts.html())
 o.append(T(ts.x + 20, ts.top + ts.h + 40, "서버 터미널에도 422가 찍혀요. 함수에 들어가기 전에 막혔어요", RED, 3, 26, lead=False))
 W("e422", o, "menu_id가 int라고 했으니 숫자가 아닌 abc를 보내 봐요. 상태 줄이 422 Unprocessable Content예요. 요청은 받았는데 안에 든 내용을 처리할 수 없다는 뜻이에요. 본문에는 detail이라는 이름 아래 무엇이 틀렸는지가 적혀 있어요. 2.5처럼 소수를 보내도 같은 422가 와요. 서버 터미널에도 422가 찍혀요. 3파트의 print를 넣은 코드로 같은 요청을 보냈을 때는 menu_id 줄 없이 422 한 줄만 찍혔어요. FastAPI가 함수를 부르기 전에 막았기 때문이에요." + ONELINE + CURLN)
@@ -357,20 +361,20 @@ _, out_abc, _ = cmdout("hint", "curl localhost:8000/menus/abc", 1)
 d = json.loads(out_abc)["detail"][0]
 PRETTY = ['{', '  "detail": [', '    {', f'      "type": "{d["type"]}",', f'      "loc": ["{d["loc"][0]}", "{d["loc"][1]}"],',
           f'      "msg": "{d["msg"]}",', f'      "input": "{d["input"]}"', '    }', '  ]', '}']
-fsd = 25
+fsd = 31
 lhd = fsd * 1.62
 cw_ = int(max(tw(l, fsd) for l in PRETTY) + 64)
 o.append(f'<div id="dcard" style="position:absolute;left:96px;top:206px;width:{cw_}px;height:{int(len(PRETTY) * lhd + 48)}px;box-sizing:border-box;padding:24px 32px;border-radius:16px;background:#FFFFFF;border:3px solid {RED}">'
          + "".join(p(f"height:{lhd:.0f}px;font-family:{MONO};font-size:{fsd}px;line-height:{lhd:.0f}px;color:{INK};white-space:pre", e(l)) for l in PRETTY) + '</div>')
 dy = lambda i: 206 + 24 + i * lhd + lhd / 2
-dx = lambda s: 96 + 32 + tw(s, fsd)
+dx = lambda s: 96 + 3 + 32 + tw(s, fsd)
 TAGS = [(3, f'"type": "{d["type"]}",', "어떤 검사: 정수로 바꾸기 실패", 1), (4, PRETTY[4].strip(), "어디: 경로 칸의 menu_id", 2),
         (6, PRETTY[6].strip(), "보낸 값: abc", 4)]
 tx_ = max(dx("      " + t_) for _, t_, _, _ in TAGS) + 40
 for i, t_, txt, od in TAGS:
-    o.append(underline(od, dx("      "), dx("      " + t_.rstrip(",")), dy(i) + 15, RED, 4))
+    o.append(underline(od, dx("      "), dx("      " + t_.rstrip(",")), dy(i) + 19, RED, 4))
     o.append(T(tx_, dy(i), txt, RED, od, 26))
-o.append(underline(3, dx("      "), dx(PRETTY[5].rstrip(",")), dy(5) + 15, RED, 4))
+o.append(underline(3, dx("      "), dx(PRETTY[5].rstrip(",")), dy(5) + 19, RED, 4))
 o.append(p(f"position:absolute;left:96px;top:{206 + len(PRETTY) * lhd + 48 + 24:.0f}px;width:1728px;font-size:26px;line-height:1.5;color:{RED};font-weight:700",
            "msg: 정수여야 하는데, 글자를 정수로 바꿀 수 없어요", fade(3)))
 o.append(note(96, 206 + len(PRETTY) * lhd + 48 + 74, 1728, "틀린 곳이 여럿이면 detail 목록에 칸이 여러 개 와요. loc의 첫 칸은 어디서 꺼낸 값인지(path는 경로), 둘째 칸은 매개변수 이름이에요.", None, 26, fade(5)))

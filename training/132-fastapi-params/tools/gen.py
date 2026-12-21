@@ -186,7 +186,7 @@ class Term:
 
     def mark(self, order, i, w, color, nth=0, alpha=0.38):
         x, y, ww, h = self.word(i, w, nth)
-        return tint(order, x - 4, y + 3, ww + 8, h - 6, color, alpha)
+        return tint(order, x - 4, y + 3, ww + 8, h - 6, color, alpha, dark=True)
 
     def lsp(self, order, i, n=1, bar=None):
         return lspot(order, self.x, self.top + 52, self.w, self.h - 52, self.ly(i), n * self.fs * self.lh, TERM_BG, bar or RC)

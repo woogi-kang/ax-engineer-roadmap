@@ -58,13 +58,13 @@ exec(open(os.path.join(HERE, "base.py")).read())
 
 def tw(s, fs):
     """Rendered width of a JetBrains Mono string, measured in Chromium: ASCII 0.6 em, Hangul (Noto Sans KR) 0.92 em,
-    emoji about 1.25 em (counted wide on purpose)."""
+    emoji 1.2 em (two terminal cells; Term.html draws them in a box that wide)."""
     w = 0
     for ch in s:
         if '가' <= ch <= '힣':
             w += 0.92
         elif ord(ch) >= 0x1F000 or ch in "⚡":
-            w += 1.25
+            w += 1.2
         elif ch == "\ufe0f":
             w += 0
         else:
@@ -181,7 +181,7 @@ class Term:
 
     def mark(self, order, i, w, color, nth=0, alpha=0.38):
         x, y, ww, h = self.word(i, w, nth)
-        return tint(order, x - 4, y + 3, ww + 8, h - 6, color, alpha)
+        return tint(order, x - 4, y + 3, ww + 8, h - 6, color, alpha, dark=True)
 
     def lsp(self, order, i, n=1, bar=None):
         return lspot(order, self.x, self.top + 52, self.w, self.h - 52, self.ly(i), n * self.fs * self.lh, TERM_BG, bar or RC)
@@ -200,6 +200,7 @@ class Term:
             if kind in BAR and "▕" in text:
                 a, b = text.split("▕", 1)
                 body = e(a).replace(" ", "&#160;") + f'<span style="color:{BAR[kind]}">▕</span>' + e(b).replace(" ", "&#160;")
+            body = re.sub("([\U0001F000-\U0001FAFF⚡]\ufe0f?)", r'<span style="display:inline-block;width:1.2em;text-align:center">\1</span>', body)
             rows.append(f'<div style="display:flex;flex-direction:row;height:{lh:.1f}px;align-items:center">' + pre
                         + p(f"font-family:{MONO};font-size:{self.fs}px;line-height:{lh:.1f}px;white-space:pre;color:{TC[kind]}", body) + "</div>")
         return (f'<div{idt}{self.attrs} style="position:absolute;left:{self.x}px;top:{self.top}px;width:{self.w}px;height:{self.h}px;background:{TERM_BG};border-radius:16px;overflow:hidden">'

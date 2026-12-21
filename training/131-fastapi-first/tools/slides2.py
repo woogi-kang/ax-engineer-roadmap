@@ -25,8 +25,8 @@ P5 = "5. curl로 응답 읽기"
 
 o = [sec("curl_i")] + H(P5, "-i로 보면 2강에서 읽은 네 칸이 그대로 있어요")
 ci = step_of(S5, "curl -i localhost:8000/menus")
-rows = ROWS(ci["cmd"], scene_out(ci), wrap_keep(scene_out(ci), ['"soldOut":true']))
-tc = tterm(96, 196, 1728, rows, 24, "터미널 2 · 손님")
+rows = ROWS(ci["cmd"], scene_out(ci), wrap_keep(scene_out(ci), ['"soldOut":true'], 76, 94))
+tc = tterm(96, 196, 1728, rows, 29, "터미널 2 · 손님")
 o.append(tc.html())
 o.append(tc.box(1, 1, "200 OK", RESP))
 i_h0 = 2
@@ -44,7 +44,7 @@ o += bracket(1, 1, 1, "상태 줄", RESP, "HTTP 버전, 번호, 이유")
 o += bracket(2, i_h0, i_blank - 1, "헤더", HDR, "본문에 대한 설명")
 o.append(tc.mark(2, next(k for k, r in enumerate(rows) if r[1].startswith("server:")), "server: uvicorn", HDR))
 o.append(tc.mark(2, next(k for k, r in enumerate(rows) if r[1].startswith("content-type:")), "content-type: application/json", HDR))
-o.append(tint(3, tc.x + 16, tc.ly(i_blank + 1), tc.w - 32, (len(rows) - i_blank - 1) * tc.fs * tc.lh, BODY, 0.22))
+o.append(tint(3, tc.x + 16, tc.ly(i_blank + 1), tc.w - 32, (len(rows) - i_blank - 1) * tc.fs * tc.lh, BODY, 0.22, dark=True))
 o.append(tag(tc.x + 24, tc.top + tc.h + 36, "본문: read_menus가 return한 리스트. 터미널 폭에서 접혀 보여요", BODY, 3, 26, lead=False))
 o.append(caption(tc.top + tc.h + 100, "server: uvicorn이 이 요청을 받은 프로그램이에요. 헤더 이름은 소문자로 와요", 4))
 W("curl_i", o, "2강에서 배운 -i를 붙여 /menus를 다시 불러요. 맨 위 HTTP/1.1 200 OK가 상태 줄, 그 아래 이름: 값 줄들이 헤더, 빈 줄 하나, 그리고 본문이에요. 2강의 네 칸 그대로예요. server: uvicorn은 이 요청을 받아 준 프로그램이 uvicorn이라는 뜻이에요. content-type: application/json은 FastAPI가 본문을 JSON으로 바꿔 보냈다고 알려 주는 헤더예요. content-length 225는 본문이 225바이트라는 뜻이에요. 2강 연습 서버는 Content-Type처럼 첫 글자를 대문자로 썼는데, uvicorn은 소문자로 보내요. 2강에서 본 것처럼 헤더 이름은 대소문자를 가리지 않아서 뜻은 같아요. 본문은 한 줄이지만 터미널 폭보다 길어서 접혀 보여요." + CURLN)
@@ -59,6 +59,8 @@ parts = [("▕", "막대 색: 청록은 INFO(알림)", "#39C5CF", 1), (ln.split(
 ly0 = big.top + big.h + 40
 for k, (wd, txt, c, od) in enumerate(parts):
     x_, y_, w_, h_ = big.word(0, wd)
+    if wd == "▕":      # the glyph draws its bar on the right edge of the cell
+        x_, w_ = x_ + w_ - 12, 20
     o.append(underline(od, x_, x_ + w_, y_ + h_ - 2, c if c != "#39C5CF" else TEAL, 6))
     ty = ly0 + (len(parts) - 1 - k) * 58
     o.append(poly([(x_ + w_ / 2, y_ + h_ + 4), (x_ + w_ / 2, ty + 18)], c if c != "#39C5CF" else TEAL, od, 3, 10))
@@ -101,14 +103,14 @@ W("nf", o, "2강 연습 서버에서는 /menus/2가 라떼를 줬어요. 오늘 
 o = [sec("na")] + H(P5, "주소는 있는데 메서드가 다르면 405와 allow 헤더가 와요")
 na = step_of(S5, "curl -i -X POST localhost:8000/menus")
 rows = ROWS(na["cmd"], scene_out(na))
-t1 = tterm(96, 196, 1728, rows, 28, "터미널 2 · 손님")
+t1 = tterm(96, 196, 1728, rows, 32, "터미널 2 · 손님")
 o.append(t1.html())
 o.append(t1.under(1, 0, "-X POST", REQ))
 o.append(t1.box(2, 1, "405 Method Not Allowed", RED))
 i_al = next(k for k, r in enumerate(rows) if r[1].startswith("allow:"))
 o.append(t1.box(3, i_al, "allow: GET", HDR))
 o.append(tag(t1.xs(i_al, rows[i_al][1]) + 40, t1.y(i_al), "이 주소에 쓸 수 있는 메서드", lt(HDR), 3, 28))
-ed = py_ed(96, t1.top + t1.h + 40, 1100, ['@app.get("/menus")'], start=17, fs=40, attrs=fade(4))
+ed = py_ed(96, t1.top + t1.h + 40, 1100, ['@app.get("/menus")'], start=18, fs=40, attrs=fade(4))
 o.append(ed.html())
 o.append(ed.boxw(4, 0, "get", RED))
 o.append(tag(1240, ed.cy(0), "GET만 달았어요. POST는 5강의 @app.post", INK, 4, 28, w=584))
@@ -173,18 +175,18 @@ inner = (p(f"position:absolute;left:40px;top:34px;font-family:{SANS};font-size:4
          + p(f"position:absolute;left:40px;top:104px;font-family:{SANS};font-size:22px;color:#4990E2;text-decoration:underline", "/openapi.json")
          + p(f"position:absolute;left:40px;top:180px;width:1080px;padding-bottom:14px;border-bottom:1px solid #D8DDE4;font-family:{SANS};font-size:30px;font-weight:700;color:{SW_INK}", "default"))
 for k, (pth, sm) in enumerate(ops):
-    inner += opblock(40, 250 + k * 84, 1080, pth, sm, tid=f"op{k}")
-o.append(bframe(96, 196, 1160, 520, "127.0.0.1:8000/docs", inner))
-o.append(note(96, 730, 1160, "재구성 그림: 이 서버의 실제 /openapi.json으로 Swagger UI 화면을 다시 그렸어요", GRAY, 22))
+    inner += opblock(40, 250 + k * 112, 1080, pth, sm, tid=f"op{k}", h=84)
+o.append(bframe(96, 196, 1160, 560, "127.0.0.1:8000/docs", inner))
+o.append(note(96, 772, 1160, "재구성 그림: 이 서버의 실제 /openapi.json으로 Swagger UI 화면을 다시 그렸어요", GRAY, 22))
 fx_ = 1300
 o.append(p(f"position:absolute;left:{fx_}px;top:200px;font-size:26px;font-weight:700;color:{SUB}", "main.py의 함수 이름", fade(1)))
 for k, (fn_, deco) in enumerate([("home", '@app.get("/")'), ("read_menus", '@app.get("/menus")')]):
-    yk = 196 + 56 + 250 + k * 84 + 32
+    yk = 196 + 56 + 250 + k * 112 + 42
     o.append(p(f"position:absolute;left:{fx_}px;top:{yk - 50}px;font-family:{MONO};font-size:24px;color:{GRAY};white-space:nowrap", e(deco), fade(1)))
     o.append(p(f"position:absolute;left:{fx_}px;top:{yk - 14}px;font-family:{MONO};font-size:30px;font-weight:700;color:{FN};white-space:nowrap", f"def {fn_}()", fade(1)))
     o.append(arrow(fx_ - 10, yk + 4, 96 + 40 + 1080 + 10, yk + 4, FN, 2, 4, 14))
-o.append(tag(fx_, 690, "함수 이름이 설명 글자가 돼요", FN, 2, 26, lead=False))
-o.append(caption(800, "브라우저 주소창에 127.0.0.1:8000/docs를 열면, 서버가 이 문서 화면을 내줘요", 3))
+o.append(tag(fx_, 722, "함수 이름이 설명 글자가 돼요", FN, 2, 26, lead=False))
+o.append(caption(838, "브라우저 주소창에 127.0.0.1:8000/docs를 열면, 서버가 이 문서 화면을 내줘요", 3))
 o.append(why("코드에 주소를 달기만 하면 문서가 저절로 생겨서, 화면을 만드는 사람이 따로 묻지 않아도 돼요.", 4))
 W("docs", o, "서버를 켠 채로 브라우저에서 http://127.0.0.1:8000/docs를 열어요. fastapi dev가 Documentation at으로 알려 준 주소예요. Swagger UI라는 문서 화면이 열리고, 우리가 단 두 주소가 GET 상자 두 개로 보여요. 오른쪽 글자 Home과 Read Menus는 함수 이름 home과 read_menus에서 왔어요. 밑줄을 띄어쓰기로, 첫 글자를 대문자로 바꿨어요. 코드에 주소를 하나 더 달면 이 화면에도 저절로 한 줄이 늘어요. 2강에서 손으로 쓴 API 표가 여기서는 코드에서 바로 만들어져요. 이 환경에는 브라우저가 없어서, 화면은 이 서버의 실제 openapi.json으로 다시 그린 재구성 그림이에요. 실제 화면은 색과 간격이 조금 달라요.")
 
@@ -278,22 +280,22 @@ o.append(p(f"position:absolute;left:96px;top:262px;font-size:26px;color:{SUB}", 
 o.append(nbox(96, 320, 300, 130, "GET /menu/", CLI, None, 1, fs=28))
 o.append(arrow(404, 385, 540, 385, REQ, 1, 5, 16))
 o.append(nbox(548, 320, 330, 130, "index.html", GRAY, "폴더에 있는 파일", 1, fs=28))
-o.append(p(f"position:absolute;left:96px;top:478px;width:800px;font-size:28px;line-height:1.45;font-weight:700;color:{INK}", "있는 파일을 찾아 그대로 보내요. 카운터에서 진열된 빵을 집어 주는 일이에요", fade(1)))
+o.append(p(f"position:absolute;left:96px;top:478px;width:800px;font-size:28px;line-height:1.45;font-weight:700;color:{INK};word-break:keep-all", "있는 파일을 찾아 그대로 보내요. 카운터에서 진열된 빵을 집어 주는 일이에요", fade(1)))
 o.append(f'<div{fade(2)} style="position:absolute;left:960px;top:210px;width:2px;height:400px;background:{LINE}"></div>')
 o.append(p(f"position:absolute;left:1024px;top:210px;font-size:34px;font-weight:900;color:{SRV}", "앱 서버", fade(2)))
 o.append(p(f"position:absolute;left:1024px;top:262px;font-size:26px;color:{SUB}", "FastAPI와 uvicorn, 2강 연습 서버", fade(2)))
 o.append(nbox(1024, 320, 300, 130, "GET /menus", CLI, None, 2, fs=28))
 o.append(arrow(1332, 385, 1468, 385, REQ, 2, 5, 16))
 o.append(nbox(1476, 320, 348, 130, "read_menus()", FN, "코드를 실행해 답을 만들어요", 2, fs=28))
-o.append(p(f"position:absolute;left:1024px;top:478px;width:800px;font-size:28px;line-height:1.45;font-weight:700;color:{INK}", "요청이 올 때마다 코드를 실행해 답을 만들어요. 주문받은 음료를 만드는 주방이에요", fade(2)))
+o.append(p(f"position:absolute;left:1024px;top:478px;width:800px;font-size:28px;line-height:1.45;font-weight:700;color:{INK};word-break:keep-all", "요청이 올 때마다 코드를 실행해 답을 만들어요. 주문받은 음료를 만드는 주방이에요", fade(2)))
 yy = 680
 o.append(nbox(96, yy, 260, 120, "손님", CLI, None, 3, fs=30))
 o.append(arrow(364, yy + 60, 520, yy + 60, REQ, 3, 5, 16))
 o.append(nbox(528, yy, 330, 120, "nginx :80", GRAY, "앞에서 받아 나눠요", 3, fs=30))
 o.append(poly([(866, yy + 40), (1040, yy - 10), (1180, yy - 10)], GRAY, 3, 4, 14))
 o.append(poly([(866, yy + 80), (1040, yy + 130), (1180, yy + 130)], SRV, 3, 4, 14))
-o.append(p(f"position:absolute;left:1190px;top:{yy - 34}px;font-family:{MONO};font-size:26px;color:{GRAY};white-space:nowrap", "/        → 화면 파일 (nginx가 바로)", fade(3)))
-o.append(p(f"position:absolute;left:1190px;top:{yy + 106}px;font-family:{MONO};font-size:26px;font-weight:700;color:{SRV};white-space:nowrap", "/api/... → FastAPI :8000", fade(3)))
+o.append(p(f"position:absolute;left:1190px;top:{yy - 28}px;font-family:{MONO};font-size:26px;color:{GRAY};white-space:pre", "/        → 화면 파일 (nginx가 바로)", fade(3)))
+o.append(p(f"position:absolute;left:1190px;top:{yy + 112}px;font-family:{MONO};font-size:26px;font-weight:700;color:{SRV};white-space:nowrap", "/api/... → FastAPI :8000", fade(3)))
 o.append(caption(890, "실제 서비스는 둘을 같이 써요. 배포는 이 과목에서 다루지 않아요", 4, SUB, 28))
 W("cmp_roles", o, "Docker와 데이터베이스 3강에서 nginx를 웹 서버라고 부르고, FastAPI 같은 것을 앱 서버라고 이름만 말했어요. 오늘 그 앱 서버를 직접 만든 거예요. 웹 서버는 요청이 오면 폴더에서 파일을 찾아 그대로 보내요. React 13강의 http.server도 같은 일을 했어요. 앱 서버는 요청이 올 때마다 코드를 실행해서 그때그때 답을 만들어요. 그날의 메뉴, 품절, 주문처럼 바뀌는 답은 앱 서버의 일이에요. 실제 서비스에서는 nginx를 앞에 두고 화면 파일은 nginx가 바로 주고, /api 같은 주소는 뒤의 FastAPI에 넘겨요. Docker와 데이터베이스 3강의 리버스 프록시예요. 그렇게 묶어 배포하는 일은 이 과목에서 다루지 않아요. 아래 그림은 설명을 위한 그림이고 실행한 결과가 아니에요.")
 
@@ -304,11 +306,11 @@ P8 = "8. 자주 나는 오류"
 
 o = [sec("e_conn")] + H(P8, "서버를 켜지 않고 curl을 보내면 Failed to connect예요")
 st = srv_lines(DEV["stopped"])
-ts = tterm(96, 196, 1728, st[-2:] + [("cmd", "")], 26, "터미널 1 · 서버 (꺼진 뒤)")
+ts = tterm(96, 196, 1728, st[-2:] + [("cmd", "")], 30, "터미널 1 · 서버 (꺼진 뒤)")
 o.append(ts.html())
-o.append(tag(ts.x + 260, ts.y(2), "프롬프트가 돌아왔으면 서버는 꺼져 있어요", lt(SUB), 1, 26, lead=False))
+o.append(tag(ts.xs(2, "") + 40, ts.y(2), "프롬프트가 돌아왔으면 서버는 꺼져 있어요", lt(SUB), 1, 26))
 oc_ = SC["off"][0]
-tc = tterm(96, ts.top + ts.h + 40, 1728, ROWS(oc_["cmd"], scene_out(oc_)), 26, "터미널 2 · 손님", tid="offterm")
+tc = tterm(96, ts.top + ts.h + 40, 1728, ROWS(oc_["cmd"], scene_out(oc_)), 30, "터미널 2 · 손님", tid="offterm")
 o.append(tc.html())
 o.append(tc.box(2, 1, "curl: (7) Failed to connect", RED))
 
@@ -319,7 +321,7 @@ W("e_conn", o, "가장 자주 만나는 오류예요. 서버 터미널을 보면
 o = [sec("e_port")] + H(P8, "같은 서버를 두 번 켜면 Address already in use예요")
 sec_ = srv_lines(DEV["second"])
 rows = [("cmd", "uv run fastapi dev")] + sec_
-t2 = tterm(96, 196, 1728, rows, 23, "터미널 3 · 서버를 하나 더 켜 봄", tid="portterm")
+t2 = tterm(96, 196, 1728, rows, 28, "터미널 3 · 서버를 하나 더 켜 봄", tid="portterm")
 o.append(t2.html())
 i_e = next(k for k, r in enumerate(rows) if "Errno" in r[1])
 o.append(t2.box(1, i_e, rows[i_e][1].split("▕", 1)[1].strip(), RED))
@@ -354,9 +356,9 @@ o.append(caption(t3.top + t3.h + 80, "fastapi dev는 main.py, app.py, api.py 순
 W("e_find", o, "main.py 이름을 server.py로 바꾸고 uv run fastapi dev를 치면 Could not find a default file to run이 나와요. fastapi dev는 이름을 적지 않으면 main.py, app.py, api.py 순서로 파일을 찾는데 셋 다 없어서예요. uv run fastapi dev server.py처럼 파일 이름을 적어 주면 server.py의 app을 찾아 켜요. 반대로 app 이름을 cafe로 바꾸는 건 괜찮아요. fastapi dev가 app을 먼저 찾고, 없으면 파일 안의 FastAPI 앱을 찾아 main:cafe로 켜요. 그래도 다른 강의와 자료가 모두 main.py와 app을 쓰니 그대로 둬요." + DEVN)
 
 o = [sec("e_null")] + H(P8, "return을 빼먹으면 200인데 본문이 null이에요")
-NR = S131[16:19]
+NR = S131[17:20]
 NR = [NR[0], NR[1], "    menus"]
-ed = py_ed(96, 196, 1100, NR, start=17, fs=40)
+ed = py_ed(96, 196, 1100, NR, start=18, fs=40)
 o.append(ed.html())
 o.append(ed.boxw(1, 2, "menus", RED))
 o.append(tag(1240, ed.cy(2), "return이 빠졌어요", RED, 1, 30))
@@ -373,7 +375,7 @@ W("e_null", o, "read_menus 안에 return을 빼고 menus만 적었어요. 파이
 o = [sec("e_syntax")] + H(P8, "문법 오류가 있으면 저장해도 앱이 뜨지 않아요")
 ed = py_ed(96, 196, 1000, ["def read_menus()"], start=19, fs=36)
 o.append(ed.html())
-o.append(ed.boxw(1, 0, ")", RED))
+o.append(ed.boxw(1, 0, "()", RED))
 o.append(tag(1140, ed.cy(0), "줄 끝의 : 를 빼먹었어요", RED, 1, 28))
 sr = srv_lines(DEV["syntax_reload"])
 i_tb = next(k for k, r in enumerate(sr) if r[1].startswith("Traceback"))
@@ -415,16 +417,16 @@ W("x_same", o, "2강에서 연습 서버에 보낸 명령을 오늘 서버에 �
 
 o = [sec("x_change")] + H(P9, "라떼 품절이 풀렸어요. True를 False로 바꾸고 저장해요")
 LT_ = [l.replace('"soldOut": True', '"soldOut": False') if "라떼" in l else l for l in S131[5:7]]
-ed = py_ed(96, 196, 1728, LT_, start=6, fs=28)
+ed = py_ed(96, 196, 1728, LT_, start=6, fs=30)
 o.append(ed.html())
 o.append(ed.boxw(1, 1, "False", SRV))
 o.append(tag(ed.end(1) + 60, ed.cy(1), "True → False, 저장", lt(SRV), 1, 26, lead=False))
 lr = srv_lines(DEV["latte_reload"])
-ts = tterm(96, ed.top + ed.h + 24, 1728, [lr[0], lr[-1]], 24, "터미널 1 · 서버 (가운데 줄은 줄였어요)", fade(2))
+ts = tterm(96, ed.top + ed.h + 24, 1728, [lr[0], lr[-1]], 26, "터미널 1 · 서버 (가운데 줄은 줄였어요)", fade(2))
 o.append(ts.html())
 lc = DEV["latte"][0]
 rows = ROWS(lc["cmd"], scene_out(lc), wrap_keep(scene_out(lc), ['"라떼","price":5000,"soldOut":false'], 76, 110))
-tl = tterm(96, ts.top + ts.h + 24, 1728, rows, 24, "터미널 2 · 손님", fade(3))
+tl = tterm(96, ts.top + ts.h + 24, 1728, rows, 25, "터미널 2 · 손님", fade(3))
 o.append(tl.html())
 i_l = next(k for k, r in enumerate(rows) if '"name":"라떼"' in r[1])
 seg = '"soldOut":false'
@@ -480,7 +482,7 @@ for when, what, code_, c in RCP:
 o.append(f'<div{STAGGER(1, 70)} style="position:absolute;left:96px;top:200px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
 o.append(f'<div{rise(2)} style="position:absolute;left:96px;top:760px;width:1728px;height:150px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:2px solid {LINE};display:flex;flex-direction:row;align-items:center;gap:28px;padding:0 36px">'
          + p(f"font-size:28px;font-weight:700;color:{RC};white-space:nowrap", "다음 강의")
-         + p(f"font-size:28px;line-height:1.45;color:{INK}", "4강에서는 /menus/2로 메뉴 하나만 꺼내고, ?maxPrice=5000으로 가격을 걸러요. 오늘 404가 났던 /menus/2와 조건을 그냥 지나치던 maxPrice가 제대로 답해요.") + '</div>')
+         + p(f"font-size:28px;line-height:1.45;color:{INK};word-break:keep-all", "4강에서는 /menus/2로 메뉴 하나만 꺼내고, ?maxPrice=5000으로 가격을 걸러요. 오늘 404가 났던 /menus/2와 조건을 그냥 지나치던 maxPrice가 제대로 답해요.") + '</div>')
 W("recap", o, "오늘 배운 것을 언제 쓰는지로 정리해요. 새 API 프로젝트는 uv init --no-package와 큰따옴표로 감싼 uv add로 시작해요. app = FastAPI()로 앱 하나를 만들고, 주소마다 @app.get을 단 함수가 return으로 답해요. 서버는 uv run fastapi dev로 켜고 Ctrl+C로 꺼요. 답은 curl -i와 서버 터미널의 줄로 확인하고, 문서는 /docs에서 봐요. 4강에서는 주소의 번호로 메뉴 하나를 꺼내는 경로 매개변수와, 가격으로 거르는 쿼리 매개변수를 함수에 받아요. 오늘 404였던 /menus/2와 네 개가 다 왔던 maxPrice 요청이 제대로 답하게 돼요.")
 
 o = [sec("cheatsheet", bg="#FFFFFF")] + H("한 장 요약", "첫 FastAPI 서버를 만들고 켜고 확인할 때 쓰는 것")

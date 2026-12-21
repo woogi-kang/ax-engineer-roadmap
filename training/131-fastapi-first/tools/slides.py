@@ -99,7 +99,7 @@ W("why", o, "React 13강에서 menus.json을 내주던 파이썬 서버를 다�
 o = [sec("why2")] + H(P1, "2강 연습 서버는 주문을 받지만, 그 191줄은 읽은 적이 없어요")
 pr = SC["practice"]
 p201 = step_of(pr["steps"], POST1)
-k201 = kinds(clean(p201["out"]))
+k201 = kinds(scene_out(p201))
 rows = [("cmd", "cd ~/http-lab"), ("cmd", POST1), k201[0], k201[-1], ("cmd", SC["wc_practice"]["cmd"]), ("out", scene_out(SC["wc_practice"]))]
 tp = tterm(96, 196, 1728, rows, 24, "터미널 · 손님 (연습 서버를 켜 둔 채로)")
 o.append(tp.html())
@@ -175,13 +175,13 @@ o = [sec("init")] + H(P2, "1강처럼 uv init --no-package로 cafe-api를 만들
 m0 = scene_out(SC["cat_main0"]).split("\n")
 rows = [("cmd", "cd ~"), ("cmd", SC["init"]["cmd"]), ("out", scene_out(SC["init"])), ("cmd", "cd cafe-api"), ("cmd", "ls"),
         ("out", scene_out(SC["ls"])), ("cmd", "cat main.py")] + [("out", l) for l in m0]
-ti = tterm(96, 196, 1728, rows, 26, "터미널 · 홈 폴더")
+ti = tterm(96, 196, 1728, rows, 30, "터미널 · 홈 폴더")
 o.append(ti.html())
 o.append(ti.under(1, 1, "--no-package", REQ))
 o.append(tag(ti.xs(1, rows[1][1]) + 40, ti.y(1), "src/ 폴더 없이 main.py 하나로 시작해요", lt(REQ), 1, 26))
 o.append(ti.mark(2, 5, "main.py", SRV))
 o.append(ti.mark(2, 5, "pyproject.toml", SRV))
-o.append(tint(3, ti.x + 16, ti.ly(7), ti.w - 32, len(m0) * ti.fs * ti.lh, "#FFFFFF", 0.06))
+o.append(tint(3, ti.x + 16, ti.ly(7), ti.w - 32, len(m0) * ti.fs * ti.lh, "#FFFFFF", 0.06, dark=True))
 o.append(tag(ti.x + 760, ti.y(9), "uv가 넣어 둔 연습 코드예요. 지우고 FastAPI 코드를 써요", lt(SUB), 3, 26, w=900))
 o.append(caption(ti.top + ti.h + 36, "cafe-api는 이번 과목 9강까지 계속 키우는 프로젝트예요", 4))
 W("init", o, "파이썬 백엔드 1강에서 cafe-orders를 만든 것과 같은 방법으로 시작해요. 홈 폴더에서 uv init --no-package cafe-api를 치면 cafe-api 폴더가 생겨요. uv 0.12부터는 그냥 uv init이 src 폴더가 있는 패키지 모양을 만들어서, main.py 하나로 시작하려고 --no-package를 붙여요. 폴더로 들어가 ls를 치면 README.md, main.py, pyproject.toml이 보여요. .python-version과 .gitignore, .git은 이름이 점으로 시작해서 ls에 안 보여요. main.py에는 uv가 넣어 둔 연습 코드가 있는데, 오늘은 이 내용을 지우고 FastAPI 코드를 써요. 이 폴더를 이번 과목 9강까지 계속 키워요." + UVN)
@@ -218,7 +218,7 @@ KEEP = [("fastapi==", "주소와 함수를 잇는 틀", SRV), ("fastapi-cli==", 
         ("starlette==", "FastAPI의 밑바탕", GRAY), ("uvicorn==", "8000번에서 요청을 받는 서버", SRV), ("watchfiles==", "저장하면 다시 켜기", GRAY)]
 kept = [next(l for l in plus if l.startswith(" + " + k)) for k, _, _ in KEEP]
 rows = [("cmd", SC["add"]["cmd"])] + [("out", l) for l in al[:4]] + [("out", l) for l in kept] + [("dim", f"(+ 줄 {len(plus)}개 중 {len(kept)}개만 남겼어요)")]
-ta = tterm(96, 196, 1728, rows, 26, "터미널 · cafe-api")
+ta = tterm(96, 196, 1728, rows, 30, "터미널 · cafe-api")
 o.append(ta.html())
 o.append(ta.mark(1, 4, al[3].split(" in ")[0], SRV, 0, 0.3))
 for k, (pkg, what, c) in enumerate(KEEP):
@@ -310,12 +310,12 @@ W("dev", o, "cafe-api 폴더에서 uv run fastapi dev를 쳐요. fastapi dev는 
 # the first request
 o = [sec("first_curl")] + H(P3, "새 터미널에서 curl을 보내면, 서버 터미널에 한 줄이 쌓여요")
 hm = DEV["home"][0]
-tc = tterm(96, 196, 1728, [("cmd", hm["cmd"]), ("out", scene_out(hm))], 34, "터미널 2 · 손님")
+tc = tterm(96, 196, 1728, [("cmd", hm["cmd"]), ("out", scene_out(hm))], 48, "터미널 2 · 손님")
 o.append(tc.html())
 o.append(tc.mark(1, 1, scene_out(hm), RESP, 0, 0.3))
 o.append(tag(tc.xs(1, scene_out(hm)) + 40, tc.y(1), "home()이 return한 딕셔너리", lt(RESP), 1, 28))
 srows = [r for r in srv_lines(DEV["start"]) if "startup complete" in r[1]] + srv_lines(hm["server"])
-ts = tterm(96, tc.top + tc.h + 90, 1728, srows, 30, "터미널 1 · 서버 (켜 둔 그대로)", fade(2))
+ts = tterm(96, tc.top + tc.h + 100, 1728, srows, 36, "터미널 1 · 서버 (켜 둔 그대로)", fade(2))
 o.append(ts.html())
 o.append(arrow(1500, tc.top + tc.h + 10, 1500, ts.top - 10, REQ, 2, 5, 16))
 o.append(ts.box(3, 1, '"GET / HTTP/1.1"', REQ))
@@ -328,10 +328,10 @@ W("first_curl", o, "서버를 켠 터미널은 요청을 기다리느라 다른 
 o = [sec("stop")] + H(P3, "서버는 서버 터미널에서 Ctrl+C로 꺼요")
 st = srv_lines(DEV["stopped"])
 rows = [("info", srv_lines(DEV["start"])[-1][1])] + [(("fa", "^C") if r[1].strip() == "^C" else r) for r in st]
-tk = tterm(96, 300, 1728, rows, 30, "터미널 1 · 서버")
+tk = tterm(96, 300, 1728, rows, 38, "터미널 1 · 서버")
 o.append(tk.html())
 o.append(keys(1, 96, 210, "Ctrl+C", 34))
-o.append(p(f"position:absolute;left:330px;top:218px;font-size:28px;font-weight:700;color:{SUB}", "Mac도 control+C예요 (⌘ 아니에요)", fade(1)))
+o.append(p(f"position:absolute;left:352px;top:218px;font-size:28px;font-weight:700;color:{SUB}", "Mac도 control+C예요 (⌘ 아니에요)", fade(1)))
 i_sd = next(k for k, r in enumerate(rows) if "Shutting down" in r[1])
 i_rl = next(k for k, r in enumerate(rows) if "Stopping reloader" in r[1])
 o.append(tk.lsp(2, i_sd, i_rl - i_sd + 1))

@@ -153,17 +153,17 @@ class Term:
             k = l.index(w, k + 1)
         return self.xs(i, l[:k]), self.ly(i), tw(w, self.fs), self.fs * self.lh
 
-    def box(self, order, i, w, color=RED, pad=1, nth=0, width=3):
+    def box(self, order, i, w, color=RED, pad=2, nth=0, width=3):
         x, y, ww, h = self.word(i, w, nth)
-        return box(order, x - pad, y + 2, ww + 2 * pad, h - 4, color, width, 8)
+        return box(order, x - pad, y + 2, ww + 2 * pad, h - 4, lt(color), width, 8)
 
     def under(self, order, i, w, color=OR, nth=0, width=5):
         x, y, ww, h = self.word(i, w, nth)
-        return underline(order, x, x + ww, y + h - 3, color, width)
+        return underline(order, x, x + ww, y + h - 3, lt(color), width)
 
     def mark(self, order, i, w, color, nth=0, alpha=0.38):
         x, y, ww, h = self.word(i, w, nth)
-        return tint(order, x - 4, y + 3, ww + 8, h - 6, color, alpha)
+        return tint(order, x - 4, y + 3, ww + 8, h - 6, color, alpha, dark=True)
 
     def lsp(self, order, i, n=1, bar=None):
         return lspot(order, self.x, self.top + 52, self.w, self.h - 52, self.ly(i), n * self.fs * self.lh, TERM_BG, bar or RC)
@@ -192,22 +192,22 @@ def drop_headers(rows):
     return [r for r in rows if r[0] != "hdr"]
 
 
-def cterm(x, y, w, scene, i, fs=24, title="터미널 · 손님", attrs="", tid=None, keep=None, cmd=None):
+def cterm(x, y, w, scene, i, fs=24, title="터미널 · 손님", attrs="", tid=None, keep=None, cmd=None, lh=1.5):
     """A terminal with one real command and its output, soft-wrapped at the window's width."""
     c, out, _ = cmdout(scene, i)
     rows = [("cmd", cmd or c)] + (kinds(out) if out else [])
     if keep:
         rows = keep(rows)
-    return Term(x, y, w, wrap(rows, w, fs), fs, title, attrs, tid)
+    return Term(x, y, w, wrap(rows, w, fs), fs, title, attrs, tid, lh)
 
 
-def multi(x, y, w, items, fs=22, title="터미널 · 손님", attrs="", tid=None):
+def multi(x, y, w, items, fs=22, title="터미널 · 손님", attrs="", tid=None, lh=1.5):
     """One terminal with several real commands one after another. items: (scene, i) or ('blank',)."""
     rows = []
     for it in items:
         c, out, _ = cmdout(*it)
         rows += [("cmd", c)] + (kinds(out) if out else [])
-    return Term(x, y, w, wrap(rows, w, fs), fs, title, attrs, tid)
+    return Term(x, y, w, wrap(rows, w, fs), fs, title, attrs, tid, lh)
 
 
 def logkind(l):
@@ -218,10 +218,10 @@ def logkind(l):
     return "log" if '" 2' in l else "out"
 
 
-def sterm(x, y, w, lines, fs=22, title="서버 터미널 · uv run fastapi dev", attrs="", tid=None):
+def sterm(x, y, w, lines, fs=22, title="서버 터미널 · uv run fastapi dev", attrs="", tid=None, lh=1.5):
     """The server's terminal: each request shows up as one log line."""
     rows = [(logkind(l), l) for l in lines]
-    return Term(x, y, w, wrap(rows, w, fs), fs, title, attrs, tid)
+    return Term(x, y, w, wrap(rows, w, fs), fs, title, attrs, tid, lh)
 
 
 def slog(scene, i):
@@ -234,16 +234,16 @@ class Card:
         self.x, self.top, self.w, self.lines, self.fs, self.lh = x, y, w, lines, fs, lh
         self.title, self.color, self.attrs, self.tid, self.jc, self.bg = title, color, attrs, tid, json_colors, bg
         self.th = 50 if title else 0
-        self.h = int(self.th + 22 + len(lines) * fs * lh + 22)
+        self.h = int(self.th + 22 + len(lines) * fs * lh + 22) + 6   # the 3px border is inside the box
 
     def ly(self, i):
-        return self.top + self.th + 22 + i * self.fs * self.lh
+        return self.top + 3 + self.th + 22 + i * self.fs * self.lh
 
     def y(self, i):
         return self.ly(i) + self.fs * self.lh / 2
 
     def xs(self, i, prefix):
-        return self.x + 30 + tw(prefix, self.fs)
+        return self.x + 33 + tw(prefix, self.fs)
 
     def find(self, needle, nth=0):
         return [k for k, t in enumerate(self.lines) if needle in t][nth]
@@ -362,12 +362,12 @@ def code_of(key):
     return RES["code"][key].rstrip("\n").split("\n")
 
 
-def ed(x, y, w, key_or_lines, a, b=None, fs=26, attrs="", tid=None, unsaved=False, squig=None, h=None, fname="main.py"):
+def ed(x, y, w, key_or_lines, a, b=None, fs=26, attrs="", tid=None, unsaved=False, squig=None, h=None, fname="main.py", lh=1.5):
     """VS Code with lines a..b (1-based, inclusive) of one main.py version. Line numbers are the file's own."""
     lines = code_of(key_or_lines) if isinstance(key_or_lines, str) else key_or_lines
     b = b or len(lines)
     return Ed(x, y, w, lines[a - 1:b], fname=fname, fs=fs, start=a, tid=tid, attrs=attrs, path="cafe-api › " + fname, lang="PY",
-              unsaved=unsaved, squig=squig, h=h, min_fs=18)
+              unsaved=unsaved, squig=squig, h=h, min_fs=18, lh=lh)
 
 
 def line_no(key, needle, nth=0):
