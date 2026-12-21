@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>참가 신청 - 골목 플리마켓</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <ul>
+          <li><a href="index.html">행사 소개</a></li>
+          <li><a href="index.html#sellers">판매자</a></li>
+          <li><a href="index.html#schedule">시간표</a></li>
+          <li><a href="index.html#contact">오시는 길</a></li>
+          <li><a href="apply.html">참가 신청</a></li>
+        </ul>
+      </nav>
+      <h1>참가 신청</h1>
+      <p class="hello">팔고 싶은 물건이 있으면 누구나 신청할 수 있어요.</p>
+    </header>
+    <main>
+      <section>
+        <h2>참가 방법</h2>
+        <ol>
+          <li>아래 신청서를 채워 보내요.</li>
+          <li>일주일 안에 운영팀이 메일로 자리 번호를 알려 드려요.</li>
+          <li>장날 오전 10시 30분까지 와서 자리를 꾸려요.</li>
+        </ol>
+      </section>
+      <section>
+        <h2>신청서</h2>
+        <form action="index.html">
+          <p>
+            <label for="team">팀 이름</label>
+            <input type="text" id="team" name="team" required />
+          </p>
+          <p>
+            <label for="owner">대표자 이름</label>
+            <input type="text" id="owner" name="owner" required />
+          </p>
+          <p>
+            <label for="email">이메일</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="seller@example.com"
+              required
+            />
+          </p>
+          <p>
+            <label for="kind">파는 물건</label>
+            <select id="kind" name="kind">
+              <option value="clothes">옷과 잡화</option>
+              <option value="books">책</option>
+              <option value="handmade">손으로 만든 물건</option>
+              <option value="food">먹을거리</option>
+              <option value="etc">그 밖의 것</option>
+            </select>
+          </p>
+          <p>
+            자리 크기
+            <label>
+              <input type="radio" name="size" value="one" checked />
+              한 칸
+            </label>
+            <label>
+              <input type="radio" name="size" value="two" />
+              두 칸
+            </label>
+          </p>
+          <p>
+            빌릴 것
+            <label>
+              <input type="checkbox" name="rent" value="table" />
+              탁자
+            </label>
+            <label>
+              <input type="checkbox" name="rent" value="chair" />
+              의자
+            </label>
+            <label>
+              <input type="checkbox" name="rent" value="tent" />
+              천막
+            </label>
+          </p>
+          <p>
+            <label for="people">함께 오는 사람</label>
+            <input
+              type="number"
+              id="people"
+              name="people"
+              min="1"
+              max="4"
+              value="1"
+            />
+            명
+          </p>
+          <p>
+            <label for="day">참가할 날</label>
+            <input type="date" id="day" name="day" required />
+          </p>
+          <p><label for="msg">하고 싶은 말</label></p>
+          <textarea id="msg" name="msg" rows="4" cols="40"></textarea>
+          <p><button>신청하기</button></p>
+        </form>
+      </section>
+    </main>
+    <aside>
+      <h2>챙겨 오면 좋은 것</h2>
+      <ul>
+        <li>거스름돈</li>
+        <li>가격표</li>
+        <li>물건 담을 봉투</li>
+      </ul>
+    </aside>
+    <footer>
+      <p>
+        &copy; 2026 골목 플리마켓 ·
+        <a href="mailto:market@example.com">market@example.com</a>
+      </p>
+    </footer>
+  </body>
+</html>

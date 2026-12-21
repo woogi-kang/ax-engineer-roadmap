@@ -36,8 +36,9 @@ pre > code { background: none; padding: 0; border: 0; border-radius: 0; font-siz
 .body { min-width: 0; display: flex; flex-direction: column; min-height: calc(100vh - var(--top-h)); }
 .main { margin-inline: auto; padding: var(--sp-10) 0 var(--sp-20); width: min(var(--w-page), 100% - 48px); flex: 1; }
 .main:has(.chapter-reading) { width: min(var(--w-lesson), 100% - 64px); padding-top: var(--sp-8); }
+.main:has(.proj-page) { width: min(1240px, 100% - 64px); padding-top: var(--sp-8); }
 @media (max-width: 860px) {
-  .main, .main:has(.chapter-reading) { width: calc(100% - 32px); padding: var(--sp-6) 0 var(--sp-14); }
+  .main, .main:has(.chapter-reading), .main:has(.proj-page) { width: calc(100% - 32px); padding: var(--sp-6) 0 var(--sp-14); }
 }
 
 /* ===== 글자 ===== */

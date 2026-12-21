@@ -122,9 +122,9 @@ for (const { slug, hex, path: shape } of [siHtml5, siReact, siNextdotjs, siSupab
 for (const c of cur.chapters) if (!fs.existsSync(path.join(SITE, "assets", "covers", `${c.dir.split("-")[0]}.jpg`))) console.warn(`copy-assets: ${c.dir} 표지가 없어요. node scripts/shoot-covers.mjs ${c.dir}`);
 
 
-// 미니 프로젝트의 시작 파일과 예시 답안을 내려받게 해요(README와 제작 메모는 빼요).
+// 미니 프로젝트의 시작 파일과 예시 답안을 내려받게 하고, README 그림(img/)도 함께 옮겨요(README와 제작 메모는 빼요).
 for (const p of cur.projects ?? []) {
-  for (const kind of ["starter", "solution"]) {
+  for (const kind of ["starter", "solution", "img"]) {
     const from = path.join(ROOT, "projects", p.dir, kind);
     if (!fs.existsSync(from)) continue;
     for (const f of fs.readdirSync(from)) {

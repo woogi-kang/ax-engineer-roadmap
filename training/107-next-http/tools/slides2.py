@@ -101,7 +101,7 @@ for k, (a_, b_, c_) in enumerate(CMP):
                  + p(f"flex:1;font-size:28px;color:{INK}", e(c_)) + '</div>')
 o.append(f'<div{STAGGER(1, 80)} style="position:absolute;left:96px;top:196px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
 o.append(caption(890, "관리 화면 버튼은 Server Action 그대로, 키오스크와 주방 화면은 /api/orders를 불러요", 2, SUB, 30))
-W("cmp1", o, "두 가지를 나란히 놓아 봐요. Server Action은 우리 앱의 폼과 컴포넌트가 부르는 함수예요. 주소는 페이지 주소이고, 어느 함수인지는 Next-Action 헤더의 번호로 정해요. 본문과 응답 모양도 Next가 정해요. 그래서 우리 앱 안에서 쓰기에는 가장 편해요. Route Handler는 내가 주소와 메서드를 정하고 본문과 응답도 JSON으로 정해요. 누구나 부를 수 있어요. 관리 화면의 품절 버튼과 메뉴 추가는 Server Action 그대로 두고, 16강의 키오스크와 17강, 18강의 주방 화면처럼 다른 화면이나 다른 앱이 부를 일은 /api/orders로 해요.")
+W("cmp1", o, "두 가지를 나란히 놓아 봐요. Server Action은 우리 앱의 폼과 컴포넌트가 부르는 함수예요. 주소는 페이지 주소이고, 어느 함수인지는 Next-Action 헤더의 번호로 정해요. 본문과 응답 모양도 Next가 정해요. 그래서 우리 앱 안에서 쓰기에는 가장 편해요. Route Handler는 내가 주소와 메서드를 정하고 본문과 응답도 JSON으로 정해요. 누구나 부를 수 있어요. 관리 화면의 품절 버튼과 메뉴 추가는 Server Action 그대로 두고, 6강의 키오스크와 17강, 18강의 주방 화면처럼 다른 화면이나 다른 앱이 부를 일은 /api/orders로 해요.")
 
 o = [sec("cmp2")] + head(P6, "참고 · axios는 JSON 바꾸기와 400 확인을 대신 해 줘요")
 AX = RES["axios"]["code"].split("\n")

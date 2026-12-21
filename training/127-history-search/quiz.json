@@ -1,0 +1,183 @@
+{
+  "parts": [
+    {
+      "part": "파일의 기록",
+      "questions": [
+        {
+          "id": "h1",
+          "q": "레포 전체 커밋은 10개인데 `git log --oneline -- menu.json`을 치면 5개만 나와요. 왜인가요?",
+          "choices": [
+            "최근 커밋 5개만 보여 주는 옵션이라서요",
+            "menu.json을 바꾼 커밋만 남고, Merge 줄과 README 커밋은 빠져서요",
+            "park이 만든 커밋만 골라 보여 줘서요",
+            "push한 커밋만 보여 줘서요"
+          ],
+          "answer": 1,
+          "explain": "`--` 뒤에 적은 파일을 바꾼 커밋만 남아요. 그래서 README만 바꾼 커밋과 Merge 줄이 빠져서 10개가 5개로 줄어요.",
+          "page": 4
+        },
+        {
+          "id": "h2",
+          "q": "`git log -p -- menu.json`을 쳤더니 화면 맨 아래에 `:`만 보이고 명령이 안 먹어요. 어떻게 하나요?",
+          "choices": [
+            "`Ctrl+Z`를 눌러 터미널을 다시 열어요",
+            "`:wq`를 치고 Enter를 눌러요",
+            "`q`를 눌러 나와요. Space는 다음 쪽이에요",
+            "터미널 창을 닫았다가 다시 열어요"
+          ],
+          "answer": 2,
+          "explain": "맨 아래 `:`은 아래가 더 있는 pager 화면이라는 뜻이에요. Space로 다음 쪽을 보고 `q`로 나가요.",
+          "page": 5
+        },
+        {
+          "id": "h3",
+          "q": "`git log -S \"4500\" --oneline` 결과가 아래와 같아요. 들여쓰기만 바꾼 `79e8147`은 왜 안 나오나요?",
+          "code": "dbe17f0 feat: 겨울 할인 아메리카노 4300원\n1f8d735 fix: 아메리카노 4500원으로",
+          "choices": [
+            "그 커밋에서는 \"4500\" 글자가 생기거나 사라지지 않았어요",
+            "`style:` 커밋은 `git log`가 숨겨요",
+            "`-S`는 Merge 커밋만 찾아요",
+            "`79e8147`은 다른 파일을 바꾼 커밋이에요"
+          ],
+          "answer": 0,
+          "explain": "`-S`는 그 글자가 생기거나 사라진 커밋을 찾아요. `79e8147`은 들여쓰기만 바꿔서 4500이 그대로라 안 나와요.",
+          "page": 6
+        }
+      ]
+    },
+    {
+      "part": "한 줄의 마지막 손",
+      "questions": [
+        {
+          "id": "b1",
+          "q": "`git blame`에는 `dbe17f0e`, `git log --oneline`에는 `dbe17f0`이 보여요. 둘은 어떤 사이인가요?",
+          "choices": [
+            "같은 커밋이에요. blame은 8자리, log는 7자리로 보여 줄 뿐이에요",
+            "다른 커밋이에요. blame은 줄마다 새 해시를 만들어요",
+            "`dbe17f0e`는 Merge 커밋이고 `dbe17f0`은 그 안의 커밋이에요",
+            "`git show`에는 7자리만 넣을 수 있어요"
+          ],
+          "answer": 0,
+          "explain": "`git log --oneline`은 7자리, `git blame`은 8자리로 보여 줘요. 앞부분이 같으면 같은 커밋이고 `git show`에는 어느 쪽을 넣어도 돼요.",
+          "page": 7
+        },
+        {
+          "id": "b2",
+          "q": "VS Code 왼쪽 줄 번호로 3번 줄 `\"vanilla_latte\": 5500,`만 보고 싶어요. 맞는 명령은 무엇인가요?",
+          "choices": [
+            "`git blame -L 3, 3 menu.json`",
+            "`git log --oneline -3 -- menu.json`",
+            "`git blame -w menu.json`",
+            "`git blame -L 3,3 menu.json`"
+          ],
+          "answer": 3,
+          "explain": "`-L 시작,끝`으로 줄 범위를 적어요. 쉼표 뒤에는 띄어쓰기를 넣지 않아요.",
+          "page": 8
+        },
+        {
+          "id": "b3",
+          "q": "`git blame menu.json`에서 3, 4번 줄이 모두 `79e81471`(style: 들여쓰기 4칸으로)으로 나와요. 그 줄을 처음 쓴 커밋을 보려면 무엇을 치나요?",
+          "choices": [
+            "`git log -S \"5500\" --oneline`",
+            "`git blame -w menu.json`",
+            "`git show 79e81471`",
+            "`git blame -L 3,4 menu.json`"
+          ],
+          "answer": 1,
+          "explain": "`-w`는 공백 변화를 건너뛰어요. 그러면 3번 줄은 `a38ac62c`(park), 4번 줄은 `de956f12`(kim)로 나와요.",
+          "page": 9
+        }
+      ]
+    },
+    {
+      "part": "커밋에서 PR까지",
+      "questions": [
+        {
+          "id": "p1",
+          "q": "`git show dbe17f0`에 아래 본문이 보여요. park은 커밋할 때 본문을 어떻게 적었을까요?",
+          "code": "    feat: 겨울 할인 아메리카노 4300원\n\n    12월 31일까지만 할인해요. 1월 1일에 4500원으로 돌려요.",
+          "choices": [
+            "`git commit -m \"제목\" -m \"본문\"`",
+            "`git commit -m \"제목 본문\"`",
+            "`git show -m \"본문\" dbe17f0`",
+            "`git blame -m \"본문\" menu.json`"
+          ],
+          "answer": 0,
+          "explain": "`-m`을 한 번 더 붙이면 두 번째 것이 본문이 돼요. 제목은 무엇을, 본문은 왜를 적어요.",
+          "page": 10
+        },
+        {
+          "id": "p2",
+          "q": "`dbe17f0`이 어느 PR로 들어왔는지 알고 싶어요. 아래 기록으로 보면 PR 번호는 무엇인가요?",
+          "code": "1c2b140 docs: README 문장 다듬기\n8fbc9d7 Merge pull request #15 from kim/feature/park-sale\ndbe17f0 feat: 겨울 할인 아메리카노 4300원\n79e8147 style: menu.json 들여쓰기 4칸으로\nd2379c9 docs: README에 영업시간 추가\n0269725 Merge pull request #12 from kim/feature/lee-price",
+          "choices": [
+            "#12",
+            "알 수 없어요. PR 번호는 GitHub에만 있어요",
+            "#15",
+            "#8"
+          ],
+          "answer": 2,
+          "explain": "찾은 커밋 바로 위의 Merge 줄이 그 커밋을 합친 PR이에요. Merge 줄이 안 보이면 GitHub Pull requests 검색칸에 커밋 해시 7자리를 넣어요.",
+          "page": 11
+        },
+        {
+          "id": "p3",
+          "q": "터미널을 안 쓰는 팀원이 GitHub에서 menu.json을 열었어요. Blame 버튼은 어떤 명령과 같은 기록을 보여 주나요?",
+          "choices": [
+            "`git log -- menu.json`",
+            "`git blame menu.json`",
+            "`git show 해시`",
+            "`git log -S \"글자\" --oneline`"
+          ],
+          "answer": 1,
+          "explain": "Blame은 `git blame menu.json`, History는 `git log -- menu.json`과 같은 기록이에요. Blame 화면에서 커밋 메시지를 누르면 `git show`와 같은 커밋 화면이 열려요.",
+          "page": 12
+        }
+      ]
+    },
+    {
+      "part": "함정과 실제 상황",
+      "questions": [
+        {
+          "id": "t1",
+          "q": "`git log --oneline -- menu.jsn`을 쳤더니 오류 없이 아무것도 안 나와요. 무엇부터 하나요?",
+          "choices": [
+            "이 파일은 기록이 없다는 뜻이니 그대로 둬요",
+            "`git fetch origin`으로 기록을 새로 받아요",
+            "`git blame -w menu.jsn`으로 다시 찾아요",
+            "`ls`로 파일 이름부터 확인해요"
+          ],
+          "answer": 3,
+          "explain": "`--` 뒤 이름은 틀려도 오류가 안 나서, 기록이 없는 건지 오타인지 구분이 안 돼요. 결과가 비면 `ls`로 이름을 보고 Tab 자동 완성을 써요.",
+          "page": 13
+        },
+        {
+          "id": "t2",
+          "q": "손님이 \"아메리카노 4500원 아니었어요?\"라고 물었어요. `git blame -L 2,2`, `git show --stat dbe17f0`, `git log --oneline -3`으로 따라간 뒤 보낼 답으로 맞는 것은 무엇인가요?",
+          "choices": [
+            "lee가 12월 3일에 4300원으로 내렸어요",
+            "들여쓰기를 정리하다가 실수로 바뀌었어요",
+            "PR #12에서 4300원으로 정했어요",
+            "12월 31일까지 겨울 할인이라 4300원이고, 1월 1일에 4500원으로 돌아가요"
+          ],
+          "answer": 3,
+          "explain": "blame으로 줄을 바꾼 park의 `dbe17f0`을 찾고, show의 본문에서 까닭을 읽어요. 바로 위 Merge 줄을 보면 PR #15로 들어왔어요.",
+          "page": 14
+        },
+        {
+          "id": "t3",
+          "q": "README에서 영업시간 줄이 사라졌는데 `git blame README.md`에는 그 줄이 안 나와요. 지운 커밋을 찾으려면 무엇을 치나요?",
+          "choices": [
+            "`git blame -w README.md`",
+            "`git log -S 영업시간 --oneline -- README.md`",
+            "`git blame -L 2,2 README.md`",
+            "`git log --oneline -3`"
+          ],
+          "answer": 1,
+          "explain": "blame은 지금 남아 있는 줄만 보여 줘요. `-S`는 그 글자가 생긴 커밋과 사라진 커밋을 찾아서, 위가 지운 커밋 `1c2b140`, 아래가 쓴 커밋 `d2379c9`로 나와요.",
+          "page": 15
+        }
+      ]
+    }
+  ]
+}

@@ -313,7 +313,7 @@ wca = win(1240, 184, 584, "cart-a", HOST + "/cart", 60, 300, x1=480)
 o.append(up(wca.html(), 4))
 o.append(say(1240, 184 + wca.h + 40, 584, "a로 로그인하고 아메리카노 2잔을 주문했어요", INK, 26, 4))
 o.append(why("폼에는 메뉴와 수량만 있어요. user는 서버가 쿠키로 확인한 값이에요", 5))
-W("p3action", o, "장바구니의 Server Action placeOrder예요. Next.js 11강에서 만든 모양에 맨 앞 네 줄이 생겼어요. 먼저 getUser로 쿠키를 확인하고, 사람이 없으면 로그인하고 주문해 주세요와 needLogin을 돌려줘요. 앞 장의 메시지와 링크가 여기서 나와요. 사람이 있으면 zod로 장바구니 내용을 검사해요. 이제 검사할 것은 items뿐이에요. 그리고 addOrder에 첫 인자로 user를 넘겨요. 예전에는 폼의 customer를 넘기던 자리예요. user의 uid와 이름은 쿠키를 서버가 확인해서 얻은 값이라 손님이 바꿀 수 없어요. 오른쪽은 a로 로그인해서 아메리카노 2잔을 주문한 실제 화면이에요. Next.js 14강의 POST /api/orders에도 같은 getUser 확인을 넣었어요." + PRET + SHOT)
+W("p3action", o, "장바구니의 Server Action placeOrder예요. Next.js 19강에서 만든 모양에 맨 앞 네 줄이 생겼어요. 먼저 getUser로 쿠키를 확인하고, 사람이 없으면 로그인하고 주문해 주세요와 needLogin을 돌려줘요. 앞 장의 메시지와 링크가 여기서 나와요. 사람이 있으면 zod로 장바구니 내용을 검사해요. 이제 검사할 것은 items뿐이에요. 그리고 addOrder에 첫 인자로 user를 넘겨요. 예전에는 폼의 customer를 넘기던 자리예요. user의 uid와 이름은 쿠키를 서버가 확인해서 얻은 값이라 손님이 바꿀 수 없어요. 오른쪽은 a로 로그인해서 아메리카노 2잔을 주문한 실제 화면이에요. Next.js 14강의 POST /api/orders에도 같은 getUser 확인을 넣었어요." + PRET + SHOT)
 
 o = [sec("p3data")] + head(P3, "주문은 orders 컬렉션에 uid와 함께 들어가요", NXS)
 fd = ed("f119", "data/orders.ts", 96, 184, 1100, 19, 49, 64)
