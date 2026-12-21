@@ -1,0 +1,58 @@
+{
+  "scene": "table",
+  "lang": "sql",
+  "slide": 18,
+  "title": "COMMIT을 쳤는데 왜 취소가 풀렸을까?",
+  "why": "트랜잭션 안에서 오류가 한 번 나면 그 트랜잭션은 실패 상태가 돼요. 그 뒤의 COMMIT은 확정이 아니라 전체 되돌리기로 끝나요.",
+  "setup": [
+    "CREATE TABLE applications (id INT PRIMARY KEY, status TEXT, amount INT)",
+    "INSERT INTO applications VALUES (184, '신청', 150000), (187, '신청', 90000)"
+  ],
+  "start": {
+    "applications": { "cols": ["id", "status", "amount"], "rows": [[184, "신청", 150000], [187, "신청", 90000]] }
+  },
+  "intro": "184번 신청을 취소하고, 같은 트랜잭션에서 신청 한 건을 더 넣으려 해요. 프롬프트의 *와 !를 같이 보세요.",
+  "steps": [
+    { "run": "BEGIN;", "note": "트랜잭션을 시작했어요. 프롬프트에 *가 붙어요.", "out": "BEGIN" },
+    {
+      "run": "UPDATE applications SET status = '취소' WHERE id = 184;",
+      "note": "내 화면에서는 184번이 취소로 보여요. 아직 확정 전이에요.",
+      "out": "UPDATE 1",
+      "tables": { "applications": { "cols": ["id", "status", "amount"], "rows": [[184, "취소", 150000], [187, "신청", 90000]] } }
+    },
+    {
+      "run": "INSERT INTO applications VALUES (187, '신청', 90000);",
+      "note": "이미 있는 187번을 또 넣어 기본 키 오류가 났어요. 트랜잭션이 실패 상태(!)가 됐어요.",
+      "out": "ERROR:  duplicate key value violates unique constraint \"applications_pkey\""
+    },
+    {
+      "run": "COMMIT;",
+      "note": "실패한 트랜잭션을 끝내자 PostgreSQL이 ROLLBACK으로 답했어요. 앞의 취소도 함께 되돌아갔어요.",
+      "out": "ROLLBACK",
+      "tables": { "applications": { "cols": ["id", "status", "amount"], "rows": [[184, "신청", 150000], [187, "신청", 90000]] } }
+    },
+    {
+      "run": "SELECT id, status FROM applications WHERE id = 184;",
+      "note": "처음 상태 그대로예요.",
+      "result": { "cols": ["id", "status"], "rows": [[184, "신청"]] }
+    }
+  ],
+  "predict": {
+    "after": 4,
+    "ask": "187번 중복 오류가 난 뒤 바로 COMMIT을 치면 184번은 어떤 상태로 남을까요?",
+    "options": ["신청", "취소"],
+    "answer": "신청",
+    "expr": "SELECT status FROM applications WHERE id = 184",
+    "why": "오류 뒤의 트랜잭션은 확정할 수 없어요. COMMIT을 쳐도 ROLLBACK이 돼서 같은 트랜잭션의 취소도 사라져요."
+  },
+  "again": {
+    "run": "UPDATE applications SET status = '취소' WHERE id = 184;",
+    "out": "UPDATE 1",
+    "tables": { "applications": { "cols": ["id", "status", "amount"], "rows": [[184, "취소", 150000], [187, "신청", 90000]] } },
+    "ask": "마지막 화면에서 BEGIN 없이 UPDATE만 치면 184번은 어떤 상태로 확정될까요?",
+    "options": ["신청", "취소"],
+    "answer": "취소",
+    "expr": "SELECT status FROM applications WHERE id = 184",
+    "why": "BEGIN이 없으면 문장 하나가 곧 하나의 트랜잭션이라 성공하자마자 확정돼요."
+  }
+}

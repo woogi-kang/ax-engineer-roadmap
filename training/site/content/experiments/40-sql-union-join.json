@@ -1,0 +1,48 @@
+{
+  "scene": "table",
+  "lang": "sql",
+  "slide": 19,
+  "title": "회원은 두 명인데 왜 세 줄일까?",
+  "why": "JOIN은 짝이 맞는 행끼리 한 줄씩 만들어요. 짝이 둘이면 두 줄이 되고, LEFT JOIN은 짝이 없는 왼쪽 행도 NULL을 붙여 남겨요.",
+  "setup": [
+    "CREATE TABLE members (id INT PRIMARY KEY, name TEXT)",
+    "CREATE TABLE applications (member_id INT, class TEXT)",
+    "INSERT INTO members VALUES (1, '민지'), (2, '준호')",
+    "INSERT INTO applications VALUES (1, '수영'), (1, '요가')"
+  ],
+  "start": {
+    "members": { "cols": ["id", "name"], "rows": [[1, "민지"], [2, "준호"]] },
+    "applications": { "cols": ["member_id", "class"], "rows": [[1, "수영"], [1, "요가"]] }
+  },
+  "intro": "회원은 민지와 준호 두 명이고, 신청 두 건은 모두 민지 것이에요.",
+  "steps": [
+    {
+      "run": "SELECT m.name, a.class FROM members m JOIN applications a ON a.member_id = m.id ORDER BY m.id, a.class;",
+      "note": "민지는 짝이 둘이라 두 줄이 돼요. 짝이 없는 준호는 빠져요.",
+      "result": { "cols": ["name", "class"], "rows": [["민지", "수영"], ["민지", "요가"]] }
+    },
+    {
+      "run": "SELECT m.name, a.class FROM members m LEFT JOIN applications a ON a.member_id = m.id ORDER BY m.id, a.class;",
+      "note": "왼쪽 회원은 모두 남겨요. 준호는 신청 칸이 NULL인 한 줄로 붙어요.",
+      "result": { "cols": ["name", "class"], "rows": [["민지", "수영"], ["민지", "요가"], ["준호", null]] }
+    }
+  ],
+  "predict": {
+    "after": 2,
+    "ask": "회원 표에서 신청 표를 LEFT JOIN하면 결과는 몇 줄일까요?",
+    "options": ["2줄", "3줄", "4줄"],
+    "answer": "3줄",
+    "expr": "SELECT count(*) || '줄' FROM members m LEFT JOIN applications a ON a.member_id = m.id",
+    "why": "민지의 두 줄에, 짝이 없어도 남는 준호 한 줄이 더해져 세 줄이에요."
+  },
+  "again": {
+    "run": "INSERT INTO applications VALUES (2, '요가');",
+    "out": "INSERT 0 1",
+    "tables": { "applications": { "cols": ["member_id", "class"], "rows": [[1, "수영"], [1, "요가"], [2, "요가"]] } },
+    "ask": "마지막 화면에서 준호도 요가를 신청하면 LEFT JOIN 결과는 몇 줄일까요?",
+    "options": ["3줄", "4줄"],
+    "answer": "3줄",
+    "expr": "SELECT count(*) || '줄' FROM members m LEFT JOIN applications a ON a.member_id = m.id",
+    "why": "줄 수는 그대로 3줄이에요. 준호의 NULL 자리가 요가로 채워질 뿐이에요. 이제 INNER JOIN도 3줄이 돼요."
+  }
+}
