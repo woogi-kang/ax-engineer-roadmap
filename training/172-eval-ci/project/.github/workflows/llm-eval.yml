@@ -1,0 +1,25 @@
+name: LLM 평가
+
+on:
+  pull_request:
+    paths:
+      - "prompts/**"
+      - "config.py"
+      - "data/**"
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    services:
+      ollama:
+        image: ollama/ollama:0.40.25
+        ports:
+          - 11434:11434
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+      - name: 모델 받기
+        run: |
+          curl -s http://localhost:11434/api/pull -d '{"model": "qwen3:4b-instruct-2507-q4_K_M", "stream": false}'
+      - name: 평가 돌리기
+        run: uv run --with ollama run_eval.py
