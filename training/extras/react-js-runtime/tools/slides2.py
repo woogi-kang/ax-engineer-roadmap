@@ -234,8 +234,8 @@ o.append(eB.html()); o.append(eG.html())
 o.append(eB.boxw(1, 0, "async", ERR))
 yB = 196 + eB.h + 30
 o.append(f'<div{rise(1)} style="position:absolute;left:96px;top:{yB}px;width:850px;box-sizing:border-box;padding:22px 28px;border-radius:14px;background:#FFFFFF;border:2px solid {LINE}">'
-         + p(f"font-size:26px;font-weight:700;line-height:1.5;color:{INK}", "useEffect는 할 일이 돌려준 값을 <b style='color:" + STK + "'>정리 함수</b>로 받아 두었다가 나중에 불러요. React 9강의 clearInterval 자리예요")
-         + p(f"margin-top:12px;font-size:26px;font-weight:700;line-height:1.5;color:{INK}", "async 함수는 늘 <b style='color:" + MQ + "'>Promise</b>를 돌려줘요. 정리 함수 자리에 Promise가 들어가요") + '</div>')
+         + p(f"font-size:26px;font-weight:700;line-height:1.5;color:{INK};word-break:keep-all", "useEffect는 할 일이 돌려준 값을 <b style='color:" + STK + "'>정리 함수</b>로 받아 두었다가 나중에 불러요. React 9강의 clearInterval 자리예요")
+         + p(f"margin-top:12px;font-size:26px;font-weight:700;line-height:1.5;color:{INK};word-break:keep-all", "async 함수는 늘 <b style='color:" + MQ + "'>Promise</b>를 돌려줘요. 정리 함수 자리에 Promise가 들어가요") + '</div>')
 o.append(hover(96, yB + 260, 850, "Argument of type '() => Promise<void>' is not assignable\nto parameter of type 'EffectCallback'.", "ts(2345) · React 14강에서 본 메시지", 3, 20))
 o.append(sat_label(974, 196 + eG.h + 12, "React 14강의 모양: 안에서 만들고 바로 불러요", GR, fade(4), 24))
 W("a6", o, "React의 useEffect에 async 함수를 바로 넘기지 않는 이유도 같은 그림에서 나와요. React 9강에서 useEffect의 할 일이 함수를 돌려주면, React는 그 함수를 정리 함수로 받아 두었다가 다음 실행 전이나 화면에서 빠질 때 부른다고 배웠어요. 그런데 async 함수는 무엇을 return하든 늘 Promise를 돌려줘요. 그러면 정리 함수 자리에 Promise가 들어가요. 그래서 TypeScript가 React 14강에서 본 EffectCallback 오류를 내요. 오른쪽처럼 할 일은 보통 함수로 두고, 그 안에서 async 함수를 만들어 바로 불러요. 이때 5파트에서 본 대로 try와 catch는 loadMenus 안, await 둘레에 둬요. 오른쪽 코드는 React 14강의 MenuList를 줄여서 옮겼어요.")

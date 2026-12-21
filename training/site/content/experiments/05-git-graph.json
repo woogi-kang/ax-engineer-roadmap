@@ -1,0 +1,87 @@
+{
+  "scene": "git",
+  "slide": 14,
+  "title": "fetch했는데 파일이 그대로인 이유는?",
+  "why": "fetch는 GitHub의 기록을 받아 origin/main 이름표만 옮겨요. 내 main과 작업 폴더는 merge나 pull을 해야 바뀌어요.",
+  "start": {
+    "commits": [
+      {
+        "id": "A",
+        "msg": "메뉴 제목",
+        "files": {
+          "menu.md": "# 메뉴"
+        }
+      },
+      {
+        "id": "B",
+        "msg": "제목 바꾸기",
+        "parents": [
+          "A"
+        ],
+        "files": {
+          "menu.md": "# 오늘의 메뉴"
+        }
+      }
+    ],
+    "branches": {
+      "main": "A"
+    },
+    "head": "main",
+    "remote": {
+      "main": "B"
+    },
+    "tracking": {
+      "origin/main": "A"
+    }
+  },
+  "view": [
+    "areas",
+    "graph"
+  ],
+  "intro": "팀원이 제목을 '오늘의 메뉴'로 바꾼 커밋을 GitHub에 올렸어요. 내 컴퓨터는 아직 그 커밋을 몰라요.",
+  "steps": [
+    {
+      "run": "git fetch origin",
+      "note": "GitHub의 새 커밋을 받아 왔어요. 옮겨 간 건 origin/main 이름표뿐이에요."
+    },
+    {
+      "run": "cat menu.md",
+      "note": "작업 폴더의 파일은 아직 옛 제목이에요."
+    },
+    {
+      "run": "git merge origin/main",
+      "note": "내 main을 origin/main까지 옮겼어요(fast-forward). 이제 파일에도 새 제목이 보여요."
+    }
+  ],
+  "predict": {
+    "after": 1,
+    "ask": "git fetch origin만 한 직후, 작업 폴더의 menu.md 제목은 무엇일까요?",
+    "options": [
+      "# 메뉴",
+      "# 오늘의 메뉴"
+    ],
+    "answer": "# 메뉴",
+    "expect": {
+      "file": "menu.md",
+      "in": "work"
+    },
+    "why": "fetch는 기록만 받아 와요. 작업 폴더를 바꾸는 건 merge예요. pull은 이 둘을 한 번에 해요."
+  },
+  "again": {
+    "run": "git push origin main",
+    "ask": "마지막 화면에서 git push를 치면 GitHub에 새로 올라가는 커밋이 있을까요?",
+    "options": [
+      "없어요",
+      "있어요"
+    ],
+    "answer": "없어요",
+    "expect": {
+      "result": true,
+      "map": {
+        "noop": "없어요",
+        "ok": "있어요"
+      }
+    },
+    "why": "내 main과 GitHub main이 같은 커밋을 가리켜요. 그래서 Everything up-to-date만 나와요."
+  }
+}

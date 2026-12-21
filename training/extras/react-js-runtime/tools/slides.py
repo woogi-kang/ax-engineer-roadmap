@@ -158,7 +158,7 @@ o.append(chipbox(1320, 756, 200, 70, "클릭", TQ, "#FFFFFF", 24, rise(3), mono=
 o.append(arrow(616, 300, 752, 300, HOST, 2, 5, 18))
 o.append(p(f"position:absolute;left:622px;top:252px;font-size:22px;font-weight:700;color:{HOST}", "맡기기", fade(2)))
 o.append(arrow(1700, 486, 1700, 552, HOST, 3, 5, 18))
-o.append(p(f"position:absolute;left:1716px;top:500px;font-size:22px;font-weight:700;color:{HOST};white-space:nowrap", "다 되면 줄 서기", fade(3)))
+o.append(p(f"position:absolute;left:1540px;top:500px;font-size:22px;font-weight:700;color:{HOST};white-space:nowrap", "다 되면 줄 서기", fade(3)))
 o.append(loop_icon(688, 468, 38, LOOP, fade(4)))
 o.append(p(f"position:absolute;left:628px;top:522px;width:120px;text-align:center;font-size:22px;font-weight:900;line-height:1.3;color:{LOOP}", "이벤트<br>루프", fade(4)))
 o.append(arrow(752, 625, 626, 625, LOOP, 4, 5, 18))
@@ -278,7 +278,7 @@ HR = [("타이머", "setTimeout", "JS 4, 12강"), ("네트워크", "fetch", "Rea
 for k, (t, api, ch) in enumerate(HR):
     y = 300 + k * 110
     o.append(f'<div{rise(1)}{DELAY(k * 80)} style="position:absolute;left:1326px;top:{y}px;width:472px;height:94px;box-sizing:border-box;border-radius:12px;background:#FFFFFF;border:2px solid {soft(HOST, 0.5)};display:flex;flex-direction:row;align-items:center;gap:16px;padding:0 20px">'
-             + p(f"width:150px;flex:none;font-size:26px;font-weight:700;color:{HOST};white-space:nowrap", t)
+             + p(f"width:138px;flex:none;font-size:26px;font-weight:700;color:{HOST};white-space:nowrap", t)
              + p(f"flex:1;font-family:{MONO};font-size:21px;color:{INK};white-space:nowrap", api)
              + p(f"font-size:19px;color:{GRAY};white-space:nowrap", ch) + '</div>')
 for k in (1, 2):

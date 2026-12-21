@@ -315,7 +315,7 @@ for k, ((ax, ay), (bx, by)) in enumerate(zip(ca, cb)):
     x1 = 96 + (520 if k == 0 else 520) + 6
     x2 = 1000 + (0 if k == 0 else 70) - 6
     o.append(link(2 + k, x1, ay, x2, by, VERD[k][1], 4))
-    o.append(p(f"position:absolute;left:1540px;top:{by - 18}px;font-size:24px;font-weight:700;color:{VERD[k][1]};white-space:nowrap", ("✓ " if k < 3 else "→ ") + VERD[k][0], fade(2 + k)))
+    o.append(p(f"position:absolute;left:1530px;top:{by - 18}px;font-size:24px;font-weight:700;color:{VERD[k][1]};white-space:nowrap", ("✓ " if k < 3 else "→ ") + VERD[k][0], fade(2 + k)))
 o.append(caption(900, "견줘서 다른 곳만 커밋 목록에 올려요. 이번에는 button 글자 하나예요", 6, color=CMP))
 W("c1", o, "React가 바뀐 곳을 찾는 방법을 재조정이라고 해요. 지난 렌더에서 받은 나무와 이번 렌더의 새 나무를 위에서부터 같은 자리끼리 견줘요. 맨 위 div는 둘 다 div라서 그대로 둬요. h1과 p는 종류도 글자도 같아요. button은 종류가 같고 글자만 0잔에서 1잔으로 달라요. 그래서 커밋할 일은 button 글자 바꾸기 하나뿐이에요. 앞 장의 MutationObserver 기록이 정확히 이 한 줄이었어요. 다음 장에서 같은 자리에 다른 종류가 오면 어떻게 되는지 봐요.")
 
@@ -398,7 +398,7 @@ o.append(chip(860 + 310, pb[1][1] + 18, "얼음 적게", STC, fly(4, "memo1"), 2
 o.append(tag(200, 640, "입력칸이 아메리카노와 함께 움직여요", STC, 4, 27, lead=False))
 before = img_uri(os.path.join(SHOTS, "keys-index-2.png"), (0, 0, 300, 144))
 after = img_uri(os.path.join(SHOTS, "keys-id-2.png"), (0, 0, 300, 144))
-o.append(p(f"position:absolute;left:1350px;top:476px;font-size:22px;font-weight:700;color:{GRAY}", "끌어서 비교: 왼쪽 key={index}, 오른쪽 key={m.id}", fade(5)))
+o.append(p(f"position:absolute;left:1333px;top:476px;font-size:22px;font-weight:700;color:{GRAY}", "끌어서 비교: 왼쪽 key={index}, 오른쪽 key={m.id}", fade(5)))
 o.append(f'<div{rise(5)} style="position:absolute;left:1350px;top:516px;width:474px;height:256px;box-sizing:border-box;padding:12px;border-radius:14px;background:#FFFFFF;border:2px solid {LINE}">'
          + compare("c4cmp", 12, 12, 450, 228, f'<img src="{before}" style="width:450px;height:228px;display:block">', f'<img src="{after}" style="width:450px;height:228px;display:block">', 50).replace("position:absolute;left:12px;top:12px", "position:absolute;left:12px;top:12px") + '</div>')
 o.append(caption(880, "key는 '이 줄이 지난번의 어느 줄인가'를 알려 주는 이름이에요", 6, color=KEY))
@@ -737,7 +737,7 @@ hc, cc = code(96, 280, 820, '''useEffect(() => {
   setCount(count + 1);
 });''', 26)
 o.append(cc)
-o.append(box(1, 96 + 40 + tw("})", 26), ly(280, 2, 26) - 2, tw(";", 26) + 30, 26 * LH + 4, RED, 4, 6))
+o.append(box(1, 96 + 30 + tw("});", 26) + 4, ly(280, 2, 26) - 2, 36, 26 * LH + 4, RED, 4, 6))
 o.append(tag(96 + 40 + tw("});", 26) + 40, ly(280, 2, 26) + 20, "대괄호가 없어요: 렌더할 때마다 effect", RED, 1, 26))
 CY_ = [("렌더", RND), ("커밋", CMT), ("effect", FX), ("set", STC)]
 for k, (t, c) in enumerate(CY_):

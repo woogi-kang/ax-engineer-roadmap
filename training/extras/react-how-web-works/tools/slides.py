@@ -123,7 +123,7 @@ W("big", o, "오늘 볼 전체 지도예요. 왼쪽은 내 컴퓨터의 브라�
 # =====================================================================================================================
 o = [sec("url")] + head(P2, "주소(URL) 한 줄에 '어디의, 무엇을'이 다 적혀 있어요")
 URLP = [("https", "://", CLIENT, "프로토콜", "어떤 규칙으로 말할지"), ("shop.example.com", "", OR, "호스트", "어느 컴퓨터인지 (이름)"), (":443", "", SLATE, "포트", "그 컴퓨터의 몇 번 문인지"),
-        ("/menu/latte.html", "", BL, "경로", "어떤 파일·자원인지"), ("?size=L", "", MAG, "쿼리", "덧붙이는 값 (HTML과 CSS 5강의 폼)"), ("#price", "", GR, "조각", "페이지 안의 자리 (HTML과 CSS 3강의 id)")]
+        ("/menu/latte.html", "", BL, "경로", "어떤 파일·자원인지"), ("?size=L", "", MAG, "쿼리", "덧붙이는 값<br>(HTML과 CSS 5강의 폼)"), ("#price", "", GR, "조각", "페이지 안의 자리<br>(HTML과 CSS 3강의 id)")]
 UF = 50
 ux = 96 + (1728 - tw("".join(a + b for a, b, *_ in URLP), UF)) / 2
 o.append(f'<div style="position:absolute;left:96px;top:300px;width:1728px;text-align:center;font-family:{MONO};font-size:{UF}px;font-weight:700;white-space:nowrap">'
@@ -261,7 +261,7 @@ W("status", o, "응답 첫 줄의 세 자리 숫자를 상태 코드라고 해�
 o = [sec("method")] + head(P2, "메서드는 '무엇을 해 달라'예요. 그리고 서버는 앞 요청을 기억하지 않아요")
 o.append(tbl(96, 214, 1000, ["메서드", "뜻", "어디서 봤나"], [["GET", "가져와 줘", "주소창, 링크, React 13강의 fetch"], ["POST", "보내 줘 (내용은 본문에)", "HTML과 CSS 5강의 method=\"post\" 폼"],
                                                        ["PUT · PATCH", "고쳐 줘", "백엔드 수업에서"], ["DELETE", "지워 줘", "백엔드 수업에서"]],
-             [230, 430, 340], 1, fs=27, mono_cols=(), colors={"row": REQ}))
+             [205, 300, 495], 1, fs=26, mono_cols=(), colors={"row": REQ}))
 SX = 1180
 o.append(p(f"position:absolute;left:{SX}px;top:214px;font-size:30px;font-weight:700;color:{SERVER}", "서버가 받는 요청 두 개", rise(2)))
 for k, (who, txt) in enumerate((("첫 요청", "GET /  ·  Host: localhost:8000"), ("두 번째 요청", "GET /  ·  Host: localhost:8000"))):

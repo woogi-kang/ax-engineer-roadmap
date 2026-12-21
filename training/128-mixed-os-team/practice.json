@@ -1,0 +1,507 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "128-mixed-os-team 덱의 터미널 화면(챕터 도구로 실제 실행한 출력)",
+ "cells": [
+  {
+   "id": "why-1",
+   "page": 3,
+   "title": "lee는 한 줄을 고쳤는데 git은 다섯 줄이 바뀌었대요",
+   "part": "들어가기",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "lee · Windows (Git Bash)"
+     ]
+    },
+    {
+     "cmd": "git diff --stat",
+     "out": [
+      " README.md | 10 +++++-----",
+      " 1 file changed, 5 insertions(+), 5 deletions(-)"
+     ],
+     "cwd": "~/practice/team-intro"
+    },
+    {
+     "cmd": "git diff",
+     "out": [
+      "@@ -1,5 +1,5 @@",
+      "-# team-intro",
+      "-",
+      "-- kim: 메뉴 화면",
+      "-- lee: 주문 화면",
+      "-- park: 결제 화면",
+      "+# team-intro",
+      "+",
+      "+- kim: 메뉴 화면",
+      "+- lee: 주문 화면, 영수증",
+      "+- park: 결제 화면"
+     ],
+     "cwd": "~/practice/team-intro"
+    }
+   ]
+  },
+  {
+   "id": "why-2",
+   "page": 3,
+   "title": "lee는 한 줄을 고쳤는데 git은 다섯 줄이 바뀌었대요",
+   "part": "들어가기",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "lee · Windows"
+     ]
+    },
+    {
+     "cmd": "git add lee.md",
+     "out": [
+      "warning: in the working copy",
+      "of 'lee.md', LF will be replaced",
+      "by CRLF the next time Git",
+      "touches it"
+     ],
+     "cwd": "~/practice/team-intro"
+    }
+   ]
+  },
+  {
+   "id": "picture-3",
+   "page": 4,
+   "title": "줄 끝에는 보이지 않는 글자가 숨어 있어요",
+   "part": "1. 줄 끝 문자 LF와 CRLF",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "lee · Windows (Git Bash)"
+     ]
+    },
+    {
+     "cmd": "file README.md",
+     "out": [
+      "README.md: Unicode text, UTF-8 text, with CRLF line terminators"
+     ],
+     "cwd": "~/practice/team-intro"
+    },
+    {
+     "cmd": "cat -A README.md",
+     "out": [
+      "# team-intro^M$",
+      "^M$",
+      "…"
+     ],
+     "cwd": "~/practice/team-intro"
+    }
+   ]
+  },
+  {
+   "id": "autocrlf-1",
+   "page": 5,
+   "title": "Windows는 true, Mac은 input으로 맞춰요",
+   "part": "1. 줄 끝 문자 LF와 CRLF",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "lee · Windows (Git Bash)"
+     ]
+    },
+    {
+     "cmd": "git config --global core.autocrlf true",
+     "out": [],
+     "cwd": "~"
+    },
+    {
+     "cmd": "git diff --stat",
+     "out": [
+      " README.md | 2 +-",
+      " 1 file changed, 1 insertion(+), 1 deletion(-)"
+     ],
+     "cwd": "~/practice/team-intro"
+    }
+   ]
+  },
+  {
+   "id": "autocrlf-2",
+   "page": 5,
+   "title": "Windows는 true, Mac은 input으로 맞춰요",
+   "part": "1. 줄 끝 문자 LF와 CRLF",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "kim · Mac 터미널"
+     ]
+    },
+    {
+     "cmd": "git config --global core.autocrlf input",
+     "out": [],
+     "cwd": "~"
+    }
+   ]
+  },
+  {
+   "id": "warn-1",
+   "page": 6,
+   "title": "경고는 다음에 줄 끝을 바꾸겠다는 알림이에요",
+   "part": "1. 줄 끝 문자 LF와 CRLF",
+   "steps": [
+    {
+     "cmd": "echo \"안녕하세요, lee예요\" > lee.md",
+     "out": [],
+     "cwd": "~/practice/team-intro"
+    },
+    {
+     "cmd": "git add lee.md",
+     "out": [
+      "warning: in the working copy of 'lee.md', LF will be replaced by CRLF the next time Git touches it"
+     ],
+     "cwd": "~/practice/team-intro"
+    }
+   ]
+  },
+  {
+   "id": "warn-2",
+   "page": 6,
+   "title": "경고는 다음에 줄 끝을 바꾸겠다는 알림이에요",
+   "part": "1. 줄 끝 문자 LF와 CRLF",
+   "steps": [
+    {
+     "cmd": "file menu.txt",
+     "out": [
+      "menu.txt: Unicode text, UTF-8 text, with CRLF line terminators"
+     ],
+     "cwd": "~/practice/team-intro"
+    },
+    {
+     "cmd": "git add menu.txt",
+     "out": [
+      "warning: in the working copy of 'menu.txt', CRLF will be replaced by LF the next time Git touches it"
+     ],
+     "cwd": "~/practice/team-intro"
+    }
+   ]
+  },
+  {
+   "id": "renorm-1",
+   "page": 9,
+   "title": "이미 올라간 파일은 git add --renormalize .로 고쳐요",
+   "part": "2. 레포에서 줄 끝 맞추기",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "kim · Mac 터미널"
+     ]
+    },
+    {
+     "cmd": "git ls-files --eol",
+     "out": [
+      "i/crlf  w/crlf  attr/                     README.md"
+     ],
+     "cwd": "~/practice/team-intro"
+    },
+    {
+     "cmd": "git add .gitattributes",
+     "out": [],
+     "cwd": "~/practice/team-intro"
+    },
+    {
+     "cmd": "git add --renormalize .",
+     "out": [],
+     "cwd": "~/practice/team-intro"
+    },
+    {
+     "cmd": "git status",
+     "out": [
+      "…",
+      "Changes to be committed:",
+      "    new file:   .gitattributes",
+      "    modified:   README.md"
+     ],
+     "cwd": "~/practice/team-intro"
+    },
+    {
+     "cmd": "git commit -m \"chore: 줄 끝을 LF로 맞추기\"",
+     "out": [
+      "[main 722e686] chore: 줄 끝을 LF로 맞추기",
+      "…"
+     ],
+     "cwd": "~/practice/team-intro"
+    },
+    {
+     "cmd": "git ls-files --eol",
+     "out": [
+      "i/lf    w/lf    attr/text=auto eol=lf     .gitattributes",
+      "i/lf    w/crlf  attr/text=auto eol=lf     README.md"
+     ],
+     "cwd": "~/practice/team-intro"
+    }
+   ]
+  },
+  {
+   "id": "lee-after-1",
+   "page": 10,
+   "title": "팀원은 pull만 하면 줄 끝이 맞춰져요",
+   "part": "2. 레포에서 줄 끝 맞추기",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "lee · Windows (Git Bash)"
+     ]
+    },
+    {
+     "cmd": "git pull origin main",
+     "out": [
+      "…",
+      "Fast-forward",
+      " .gitattributes |  3 +++",
+      " README.md      | 10 +++++-----"
+     ],
+     "cwd": "~/practice/team-intro"
+    },
+    {
+     "cmd": "git ls-files --eol",
+     "out": [
+      "i/lf    w/lf    attr/text=auto eol=lf     .gitattributes",
+      "i/lf    w/lf    attr/text=auto eol=lf     README.md"
+     ],
+     "cwd": "~/practice/team-intro"
+    },
+    {
+     "cmd": "git diff --stat",
+     "out": [
+      "warning: in the working copy of 'README.md',",
+      "  CRLF will be replaced by LF the next time Git touches it",
+      " README.md | 2 +-",
+      " 1 file changed, 1 insertion(+), 1 deletion(-)"
+     ],
+     "cwd": "~/practice/team-intro"
+    }
+   ]
+  },
+  {
+   "id": "case-1",
+   "page": 11,
+   "title": "Mac과 Windows는 Menu.tsx와 menu.tsx를 같은 파일로 봐요",
+   "part": "3. 파일 이름 대소문자",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "kim · Mac 터미널"
+     ]
+    },
+    {
+     "cmd": "git config core.ignorecase",
+     "out": [
+      "true"
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "git status",
+     "out": [
+      "…",
+      "Changes not staged for commit:",
+      "    modified:   app/page.tsx",
+      "…"
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "git ls-files components",
+     "out": [
+      "components/Menu.tsx"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "deploy-fail-1",
+   "page": 12,
+   "title": "Linux 배포 서버에서는 대문자 하나 때문에 빌드가 멈춰요",
+   "part": "3. 파일 이름 대소문자",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "배포 서버 · Linux"
+     ]
+    },
+    {
+     "cmd": "npm run build",
+     "out": [
+      "▲ Next.js 16.4.6 (Turbopack)",
+      "…",
+      "> Build error occurred",
+      "Error: Turbopack build failed with 1 error:",
+      "./app/page.tsx:1:1",
+      "Error: Module not found: Can't resolve '@/components/menu'",
+      "> 1 | import Menu from \"@/components/menu\";"
+     ],
+     "cwd": "~/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "case-fix-1",
+   "page": 13,
+   "title": "git mv로 바꿔야 git도 이름이 바뀐 걸 알아요",
+   "part": "3. 파일 이름 대소문자",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "kim · Mac 터미널"
+     ]
+    },
+    {
+     "cmd": "git mv components/Menu.tsx components/menu.tsx",
+     "out": [],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "git status",
+     "out": [
+      "…",
+      "    renamed:    components/Menu.tsx -> components/menu.tsx"
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "git commit -m \"fix: Menu.tsx 이름을 menu.tsx로 바꾸기\"",
+     "out": [
+      "[main 4415f97] fix: Menu.tsx 이름을 menu.tsx로 바꾸기",
+      " 1 file changed, 0 insertions(+), 0 deletions(-)",
+      " rename components/{Menu.tsx => menu.tsx} (100%)"
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "git ls-files components",
+     "out": [
+      "components/menu.tsx"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "case-fix-2",
+   "page": 13,
+   "title": "git mv로 바꿔야 git도 이름이 바뀐 걸 알아요",
+   "part": "3. 파일 이름 대소문자",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "배포 서버 · Linux"
+     ]
+    },
+    {
+     "cmd": "npm run build",
+     "out": [
+      "▲ Next.js 16.4.6 (Turbopack)",
+      "✓ Compiled successfully in 3.9s"
+     ],
+     "cwd": "~/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "chmod-1",
+   "page": 15,
+   "title": "Windows에서 올린 스크립트는 실행 권한이 빠져요",
+   "part": "4. 경로와 실행 권한",
+   "steps": [
+    {
+     "cmd": "git add setup.sh",
+     "out": [],
+     "cwd": "~/practice/team-intro"
+    },
+    {
+     "cmd": "git commit -m \"chore: 준비 스크립트 추가\"",
+     "out": [
+      "[main 1e6fc49] chore: 준비 스크립트 추가",
+      " 1 file changed, 2 insertions(+)",
+      " create mode 100644 setup.sh"
+     ],
+     "cwd": "~/practice/team-intro"
+    }
+   ]
+  },
+  {
+   "id": "chmod-2",
+   "page": 15,
+   "title": "Windows에서 올린 스크립트는 실행 권한이 빠져요",
+   "part": "4. 경로와 실행 권한",
+   "steps": [
+    {
+     "cmd": "git pull origin main",
+     "out": [
+      "…",
+      " create mode 100644 setup.sh"
+     ],
+     "cwd": "~/practice/team-intro"
+    },
+    {
+     "cmd": "./setup.sh",
+     "out": [
+      "bash: ./setup.sh: Permission denied"
+     ],
+     "cwd": "~/practice/team-intro"
+    }
+   ]
+  },
+  {
+   "id": "chmod-3",
+   "page": 15,
+   "title": "Windows에서 올린 스크립트는 실행 권한이 빠져요",
+   "part": "4. 경로와 실행 권한",
+   "steps": [
+    {
+     "cmd": "git update-index --chmod=+x setup.sh",
+     "out": [],
+     "cwd": "~/practice/team-intro"
+    },
+    {
+     "cmd": "git commit -m \"fix: setup.sh에 실행 권한 주기\"",
+     "out": [
+      "[main c043d97] fix: setup.sh에 실행 권한 주기",
+      " 1 file changed, 0 insertions(+), 0 deletions(-)",
+      " mode change 100644 => 100755 setup.sh"
+     ],
+     "cwd": "~/practice/team-intro"
+    }
+   ]
+  },
+  {
+   "id": "chmod-4",
+   "page": 15,
+   "title": "Windows에서 올린 스크립트는 실행 권한이 빠져요",
+   "part": "4. 경로와 실행 권한",
+   "steps": [
+    {
+     "cmd": "git pull origin main",
+     "out": [
+      "…",
+      " mode change 100644 => 100755 setup.sh"
+     ],
+     "cwd": "~/practice/team-intro"
+    },
+    {
+     "cmd": "./setup.sh",
+     "out": [
+      "준비 끝"
+     ],
+     "cwd": "~/practice/team-intro"
+    }
+   ]
+  }
+ ]
+}
