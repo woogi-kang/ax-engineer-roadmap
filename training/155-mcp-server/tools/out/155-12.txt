@@ -1,0 +1,7 @@
+      "name": "get_price",
+        "readOnlyHint": true
+      "name": "get_hours",
+        "readOnlyHint": true
+      "name": "place_order",
+      "name": "find_order",
+        "readOnlyHint": true

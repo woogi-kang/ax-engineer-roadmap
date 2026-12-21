@@ -29,18 +29,16 @@
 
 ## 구성
 
-슬라이드는 응답을 채운 뒤 만들어요. 쪽 번호는 계획이에요.
-
 | 파트 | 쪽 | 내용 |
 | --- | :---: | --- |
-| 들어가기 | 3~5 | 에이전트 안이 안 보이는 문제, LangSmith가 하는 일 세 가지 |
-| 1 · 실행 기록 | 6~11 | trace와 run, 콜백, 나무 모양으로 찍기, 시간과 토큰 읽기 |
-| 2 · LangSmith로 보내기 | 12~15 | 환경 변수 네 개, 화면에서 같은 나무 보기 |
-| 3 · 평가 | 16~22 | 데이터셋 모양, 평가 함수, 내 컴퓨터에서 채점, 틀린 예 읽기 |
-| 4 · LangSmith로 평가 | 23~25 | `create_dataset`, `evaluate`, 실험 비교 화면 |
-| 5 · 개인정보 가리기 | 26~29 | 기록에 남는 곳 세 군데, `create_anonymizer`, 입력 숨기기 |
-| 6 · 실제 상황 | 30~32 | 프롬프트 바꾸기 전후 비교, 회사 데이터가 밖으로 나가는 문제 |
-| 정리 | 33 | 한 장 요약 |
+| 1 · 들어가기 | 3~5 | 결과만 보이는 그래프, LangSmith가 하는 일과 오늘 내 컴퓨터에서 할 일, 콜백 그림 |
+| 2 · 실행 기록 | 6~10 | `BaseTracer`와 `_persist_run`, `callbacks`로 넘기기와 `show()`, 좋은 리뷰와 나쁜 리뷰의 실행 나무, 모델 호출 실행 하나의 칸 |
+| 3 · LangSmith로 보내기 | 11 | 환경 변수 네 개와 `uv run --env-file .env` |
+| 4 · 평가 | 12~15 | 데이터셋 모양, 평가 함수 둘, 내 컴퓨터에서 채점, 틀린 예 두 개 |
+| 5 · LangSmith로 평가 | 16~17 | `create_dataset`, `client.evaluate`, 실험을 쌓아 비교하기 |
+| 6 · 개인정보 가리기 | 18~20 | 기록에 전화번호가 남는 세 군데, `create_anonymizer`, 정규식이 못 가리는 모양 |
+| 7 · 실제 상황 | 21~22 | 섞임 예시 한 줄을 더하고 다시 채점, 회사 밖으로 보낼 것 정하기 |
+| 정리 | 23~25 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
 
 ## 핵심 개념
 
@@ -291,6 +289,18 @@ python3 ../tools/fill_llm_responses.py 164-langsmith
 - LLM이 채점하는 평가 함수(LLM-as-judge)는 RAG 7강에서 했으니 여기서는 규칙 검사 두 개만 써요. 프롬프트 관리(Prompt Hub), 사용자 피드백, 온라인 평가는 다루지 않아요.
 - `LocalTracer`는 수업용으로 줄인 코드예요. 실제로는 LangSmith를 쓰거나, 6과목 2강의 추적과 로그로 이어 가요.
 - "현업에서는" 링크: /ax/operations
+
+슬라이드에만 쓰는 출력(모델 호출 실행 하나의 칸, 섞임 예시를 더한 뒤의 분류 채점, 전화번호가 남은 칸, 평가 함수의 `KeyError`)은 `tools/gen_slides_extra.py`가 `tools/out/164-07.txt`~`164-10.txt`로 받아요. 이미 받은 칸은 건너뛰어요. LangSmith 계정은 쓰지 않아요. 덱에는 LangSmith 화면과 164-05, 164-06의 결과를 넣지 않았고, 3·5파트는 코드와 흐름 그림만 보여 줘요. 계정이 생기면 그 장에 캡처를 더해요. 첫 장은 5강의 실제 출력(5강 폴더의 `tools/out/162-01.txt`)을 다시 써요. 슬라이드 원본은 `tools/gen.py`가 만들어요.
+
+```bash
+uv run --with langchain==1.7.0 --with langchain-ollama==1.2.0 tools/gen_slides_extra.py
+python3 tools/gen.py slides
+python3 ../tools/blindcheck.py slides   # 브라우저 없이 겹침을 어림으로 봐요
+node ../tools/build_player.js slides langsmith-slides.html
+node ../tools/export.js slides langsmith-slides.pdf
+```
+
+- 164-07의 걸린 시간 405672ms는 같은 Ollama에 다른 요청이 몰려 차례를 기다린 시간까지 들어간 실제 값이에요. 덱은 실행 기록의 시간에 기다린 시간도 들어간다는 예로 써요.
 
 </details>
 

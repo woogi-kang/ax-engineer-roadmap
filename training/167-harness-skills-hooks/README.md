@@ -29,17 +29,15 @@
 
 ## 구성
 
-슬라이드는 출력을 채운 뒤 만들어요. 쪽 번호는 계획이에요.
-
 | 파트 | 쪽 | 내용 |
 | --- | :---: | --- |
-| 들어가기 | 3~5 | 2강에서 놓친 규칙, 부탁과 강제 |
-| 1 · 훅 | 6~11 | 훅 스크립트, 직접 시험하기, 에이전트가 `rm -rf`를 부를 때 |
-| 2 · 권한 | 12~17 | `allow`, `deny`, 평가 순서, 작업 폴더 신뢰, 너무 넓은 `allow` |
-| 3 · MCP 서버 연결 | 18~22 | `.mcp.json`, 권한이 없을 때 지어낸 값, 권한을 준 뒤 |
-| 4 · 스킬 | 23~28 | `SKILL.md`, 스스로 고르기, `/order-check`, 예시를 베낀 답 |
-| 5 · 어디에 둘까 | 29~31 | 규칙 파일, 스킬, MCP, 권한, 훅 고르기 |
-| 정리 | 32 | 한 장 요약 |
+| 1 · 들어가기 | 3~5 | 2강에서 놓친 말투 규칙, 부탁(규칙 파일·스킬)과 강제(권한·훅), 오늘의 `cafe-app` 폴더 |
+| 2 · 훅 | 6~10 | `block_rm.py`와 종료 코드 2, `settings.json`의 `PreToolUse`, JSON으로 훅만 시험하기, 에이전트의 `rm -rf build`를 막은 실행, 막힌 뒤의 흐름 |
+| 3 · 권한 | 11~14 | `allow`와 `deny`, deny·ask·allow 순서, `Read(.env)` 거부, 작업 폴더 신뢰 경고, 넓은 `Bash(git *)`가 부른 `git init` |
+| 4 · MCP 서버 연결 | 15~17 | `.mcp.json`과 `mcp__서버__도구`, 권한 없이 지어낸 3,000원, `--allowedTools`로 받은 5000원 |
+| 5 · 스킬 | 18~22 | `SKILL.md`, 스스로 고르지 못한 스킬, `/order-check`가 베낀 9,500원, 다시 돌려 맞힌 13,000원, 검사로 확인하기 |
+| 6 · 어디에 둘까 | 23~24 | 여섯 가지 고르기, 부탁과 강제가 일하는 자리 |
+| 정리 | 25~27 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
 
 ## 핵심 개념
 
@@ -367,6 +365,17 @@ python3 ../tools/fill_llm_responses.py 167-harness-skills-hooks
 - 167-03은 `git push`의 deny를 보여 주려던 칸인데, 모델이 `git push`를 부르지 않아 "넓은 allow" 이야기로 바꿨어요. "다른 명령은 실행하지 말고 git push만"이라고 다시 시켰을 때는 질문을 그대로 되풀이하고 아무것도 실행하지 않았어요.
 - 167-08과 167-09는 같은 명령이에요. 처음 만든 스킬 예시("예: 9500 → 9,500")로 실행했을 때도 9,500을 베낀 답이 나왔어요. 같은 날 `CLAUDE.md`의 금액 예가 "13,000원"이던 때는 `/order-check`가 아무것도 실행하지 않고 "13,000원이에요"라고 답한 적이 있어요. 예시와 답이 같으면 베꼈는지 알 수 없어서, 예시 금액을 9,500으로 바꿨어요.
 - 사용자 설정(`~/.claude/settings.json`), 회사가 거는 관리 설정, PostToolUse 훅으로 포매터 돌리기, 권한 모드(`plan`, `acceptEdits`)는 다루지 않아요. 번외 덱의 "훅이 rm -rf를 막은 실제 실행"은 Claude 모델로 같은 장면을 보여 줘요.
+
+슬라이드 원본은 `tools/gen.py`가 `tools/out/167-01.txt`~`167-09.txt`와 `project/`의 파일로 만들어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.
+
+```bash
+python3 tools/gen.py slides
+python3 ../tools/blindcheck.py slides   # 브라우저 없이 겹침을 어림으로 봐요
+node ../tools/build_player.js slides harness-skills-hooks-slides.html
+node ../tools/export.js slides harness-skills-hooks-slides.pdf
+```
+
+- 작업 폴더 신뢰 경고(`[경고]` 줄)는 13쪽에만 전체를 싣고, 다른 장에서는 "… (줄였어요)"로 줄였어요. 3쪽의 2강 답은 166-02의 마지막 답 줄이에요. 22쪽의 검사 흐름과 24쪽은 설명용 그림이에요.
 
 </details>
 

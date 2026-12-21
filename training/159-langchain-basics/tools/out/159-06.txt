@@ -1,0 +1,1 @@
+KeyError: Input to ChatPromptTemplate is missing variables {'review'}.  Expected: ['review'] Received: ['text']

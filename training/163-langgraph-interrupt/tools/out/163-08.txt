@@ -1,0 +1,2 @@
+values: {'review': '주문하고 20분을 기다렸어요.', 'reply': '20분을 기다리게 해서 죄송해요.  \n다음엔 빠르게 준비해 드릴게요.'}
+next: ('review_by_owner',)

@@ -1,0 +1,2 @@
+>>> type(prompt | model).__name__
+'RunnableSequence'

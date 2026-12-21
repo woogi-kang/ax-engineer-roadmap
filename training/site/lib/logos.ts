@@ -61,6 +61,12 @@ const BY_CHAPTER: Record<string, LogoKey> = {
   "81": "vite",
   "83": "ts",
   "84": "tailwind",
+  "148": "postgresql",
+  "152": "database",
+  "166": "claude",
+  "167": "claude",
+  "168": "claude",
+  "169": "claude",
 };
 
 // 강의 번호가 달라지거나 새 강의가 들어와도 폴더 이름으로 세부 기술을 식별해요.
@@ -90,6 +96,7 @@ const BY_TRACK: Record<TrackName, LogoKey> = {
   "Next.js": "nextjs",
   Supabase: "supabase",
   Firebase: "firebase",
+  AI: "python",
 };
 
 /** 챕터의 로고(대표 하나, 있으면 둘째) */

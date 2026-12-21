@@ -1,0 +1,4 @@
+user      |  | 라떼 두 잔이면 얼마예요?
+assistant | get_price({'menu': '라떼'}) | ''
+tool      | get_price | 라떼은(는) 4500원이에요.
+assistant |  | '라떼 한 잔은 4500원이에요. 따라서 두 잔은 4500원 × 2 = 9000원입니다.'

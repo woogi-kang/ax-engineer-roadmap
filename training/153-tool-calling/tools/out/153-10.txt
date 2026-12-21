@@ -1,0 +1,1 @@
+TypeError: get_price() got an unexpected keyword argument 'name'

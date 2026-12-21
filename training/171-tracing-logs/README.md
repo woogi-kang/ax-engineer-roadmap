@@ -34,16 +34,14 @@ docker start vdb
 
 ## 구성
 
-슬라이드는 응답을 채운 뒤 만들어요. 쪽 번호는 계획이에요.
-
 | 파트 | 쪽 | 내용 |
 | --- | :---: | --- |
-| 들어가기 | 3~5 | "늦어요" 문의를 받은 날, 추적과 로그의 차이 |
-| 1 · 구간 재기 | 6~11 | OpenTelemetry 구간, 속성, 부모와 자식, 오류 표시 |
-| 2 · 요청 기록 | 12~16 | JSON 한 줄, 요청 번호와 추적 번호, 남기지 않을 것 |
-| 3 · 기록 읽기 | 17~20 | 실패율, 느린 요청, 확인할 답 찾기 |
-| 4 · 실제 상황 | 21~24 | Jaeger·Grafana로 보내기, LangSmith와 비교, 보관 기간 |
-| 정리 | 25 | 한 장 요약 |
+| 1 · 들어가기 | 3~5 | 전체 시간만 남긴 기록 한 줄, 추적과 로그의 차이, 큰 그림 |
+| 2 · 구간 재기 | 6~12 | `telemetry.py` 준비, 부모와 자식 구간, 4,143ms 중 4,103ms, `set_attribute`, 두 질문 비교, 오류 표시, `try`/`except`가 없을 때 |
+| 3 · 요청 기록 | 13~16 | JSON 한 줄 덧붙이기, 세 줄의 기록, 남기지 않을 값, 요청 번호와 추적 번호 |
+| 4 · 기록 읽기 | 17~19 | `analyze.py`, 실패율과 가장 느린 값, 평균과 가운데 값 |
+| 5 · 실제 상황 | 20~21 | Jaeger·Grafana로 보내기, LangSmith와 비교 |
+| 정리 | 22~24 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
 
 ## 핵심 개념
 
@@ -191,6 +189,16 @@ uv run analyze.py
 docker start vdb
 uv run --with ollama --with "psycopg[binary]" --with pgvector --with pydantic --with opentelemetry-sdk tools/gen_responses.py
 python3 ../tools/fill_llm_responses.py 171-tracing-logs
+```
+
+슬라이드에만 쓰는 출력(`try`/`except` 없이 받지 않은 모델을 불렀을 때)은 `tools/gen_slides_extra.py`가 `tools/out/171-03.txt`로 받아요. 슬라이드 원본은 `tools/gen.py`가 만들어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요. 구간 막대 그림과 평균 2,664ms는 출력의 숫자로 그리고 셈한 값이에요.
+
+```bash
+uv run --with ollama tools/gen_slides_extra.py
+python3 tools/gen.py slides
+python3 ../tools/blindcheck.py slides   # 브라우저 없이 겹침을 어림으로 봐요
+node ../tools/build_player.js slides tracing-logs-slides.html
+node ../tools/export.js slides tracing-logs-slides.pdf
 ```
 
 - 응답은 2026-12-21 클라우드 작업 컴퓨터의 Ollama 0.40.25 컨테이너와 `pgvector/pgvector:pg18` 컨테이너에서 받았어요. 앞선 시험에서는 첫 요청의 `embed`가 1,316ms였어요. 임베딩 모델을 메모리에 올리는 시간이에요.

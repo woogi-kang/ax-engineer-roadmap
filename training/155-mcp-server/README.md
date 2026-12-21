@@ -30,18 +30,16 @@ MCP Inspector는 Node.js의 `npx`로 실행해요(자바스크립트 과목에�
 
 ## 구성
 
-슬라이드는 출력을 채운 뒤 만들어요. 쪽 번호는 계획이에요.
-
 | 파트 | 쪽 | 내용 |
 | --- | :---: | --- |
-| 들어가기 | 3~5 | 열 줄 서버에서 카페 서버로, 도구 네 개 지도 |
-| 1 · 읽기 도구 | 6~10 | `get_price`, `get_hours`, `Literal`, `read_only_hint` |
-| 2 · 쓰기 도구 | 11~16 | `place_order`, `Field`로 범위 막기, `orders.json`, Pydantic 결과 |
-| 3 · 실패 알리기 | 17~20 | `ToolError`, `isError`, 인자 검사 실패 |
-| 4 · Inspector로 불러 보기 | 21~26 | CLI로 `tools/call`, 브라우저 화면, 직접 클라이언트와 비교 |
-| 5 · Claude Code에 붙이기 | 27~31 | `claude mcp add`, `claude mcp list`, local과 project 범위, `.mcp.json` |
-| 6 · 실제 상황 | 32~34 | 사내 주문 시스템을 MCP로, 쓰기 도구는 적게 |
-| 정리 | 35 | 한 장 요약 |
+| 1 · 들어가기 | 3~4 | 도구 네 개 지도(읽기만 셋, 쓰기 하나), 시험 클라이언트로 한 번 훑기 |
+| 2 · 읽기 도구 | 5~7 | `ToolError`와 `Literal`, `enum`과 '토요일' 거절, `readOnlyHint` |
+| 3 · 쓰기 도구 | 8~12 | `Order`와 `place_order`, `Field`가 만든 `minimum`·`maximum`, `outputSchema`와 `structuredContent`, `orders.json`, `find_order` |
+| 4 · 실패 알리기 | 13~15 | 없는 메뉴의 `isError: true`, 0잔 거절, 1강 `KeyError`와 비교 |
+| 5 · Inspector로 불러 보기 | 16~17 | Inspector 명령 세 덩어리, 시험 클라이언트·Inspector·호스트 고르기 |
+| 6 · Claude Code에 붙이기 | 18~19 | `claude mcp add`와 `list`, `--scope project`의 `.mcp.json`과 허락 대기 |
+| 7 · 실제 상황 | 20~21 | 상대 경로로 엉뚱한 폴더에 생긴 `orders.json`, 사내 시스템에서 열 도구 고르기 |
+| 정리 | 22~24 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
 
 ## 핵심 개념
 
@@ -260,6 +258,16 @@ cafe: python cafe_server.py - √ Connected
 ```bash
 uv run --with "mcp==2.4.0" tools/gen_responses.py
 python3 ../tools/fill_llm_responses.py 155-mcp-server
+```
+
+슬라이드에만 쓰는 출력(Inspector의 도구 목록, 주문 두 번과 `find_order`, `orders.json` 내용, '토요일' 거절, `--scope project` 등록과 `.mcp.json`, 이름과 힌트 줄만 고른 목록, 상대 경로로 바꾼 사본)은 `tools/gen_slides_extra.py`가 임시 폴더에서 `tools/out/155-06.txt`~`155-13.txt`로 받아요. `src/`와 그 안의 `orders.json`은 건드리지 않아요. 슬라이드 원본은 `tools/gen.py`가 만들어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.
+
+```bash
+uv run --with "mcp==2.4.0" tools/gen_slides_extra.py
+python3 tools/gen.py slides
+python3 ../tools/blindcheck.py slides   # 브라우저 없이 겹침을 어림으로 봐요
+node ../tools/build_player.js slides mcp-server-slides.html
+node ../tools/export.js slides mcp-server-slides.pdf
 ```
 
 - `gen_responses.py`는 Claude Code 장면을 임시 폴더(`~/cafe-mcp`로 바꿔 적음)에서 등록했다가 지워요. 실행하는 컴퓨터의 `~/.claude.json`에 잠깐 기록이 생겼다가 사라져요.

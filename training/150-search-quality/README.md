@@ -31,18 +31,16 @@
 
 ## 구성
 
-슬라이드는 응답을 채운 뒤 만들어요. 쪽 번호는 계획이에요.
-
 | 파트 | 쪽 | 내용 |
 | --- | :---: | --- |
-| 들어가기 | 3~5 | "스콘"을 못 찾는 벡터 검색, 오늘 붙일 네 장치 |
-| 1 · 거르기 | 6~9 | `WHERE source = …`, 꼬리표를 언제 쓰나 |
-| 2 · 글자로 찾기 | 10~14 | `pg_trgm`, `word_similarity()`, 한국어에서 잘 되는 것과 아닌 것 |
-| 3 · 섞기 | 15~20 | 두 검색의 1등이 다를 때, RRF 계산, 같은 점수가 나올 때 |
-| 4 · 다시 고르기 | 21~26 | 모델이 0~3점 매기기, 후보 5개 → 3개, 느려지는 만큼 |
-| 5 · 비교와 오류 | 27~30 | 모두 0점일 때, 거르기가 너무 좁을 때, 확장을 안 켰을 때 |
-| 6 · 실제 상황 | 31~33 | 상품 코드와 사람 이름, 부서별 문서, 리랭크 전용 모델 |
-| 정리 | 34 | 한 장 요약 |
+| 1 · 들어가기 | 3~4 | "스콘"을 못 찾는 뜻으로 찾기, 오늘 붙일 장치 네 개 |
+| 2 · 거르기 | 5~7 | `WHERE source = …`, 알레르기 안내 안에서만 찾기, 범위를 확실히 알 때만 |
+| 3 · 글자로 찾기 | 8~11 | `pg_trgm`과 `word_similarity()`, 글자 세 개 묶음(`show_trgm`), "라스트 오더"의 0.14, `keyword_search()` |
+| 4 · 섞기 | 12~15 | 여섯 질문 비교, `rrf()`, "10분"의 RRF 점수, 거리와 글자 점수의 단위 |
+| 5 · 다시 고르기 | 16~19 | `rerank()`와 `Literal[0, 1, 2, 3]`, 세 질문의 점수, "10분"의 1등 바뀜, 모델을 부르는 횟수 |
+| 6 · 비교와 오류 | 20~22 | 모두 0점일 때, 틀린 `source` 이름, `pg_trgm`을 안 켰을 때 |
+| 7 · 실제 상황 | 23~24 | 질문 모양별로 꺼낼 장치, 부서와 권한으로 거르기 |
+| 정리 | 25~27 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
 
 ## 핵심 개념
 
@@ -231,6 +229,20 @@ python3 ../tools/fill_llm_responses.py 150-search-quality
 - 응답은 2026-12-21 클라우드 작업 컴퓨터의 Ollama 0.40.25 컨테이너에서 받았어요. 모델 파일은 Ollama 라이브러리 대신 Docker Hub `ai/qwen3:4b-instruct-2507-q4_K_M`(같은 Qwen3 4B Instruct 2507 Q4_K_M GGUF)이에요. Mac에서 라이브러리 모델로 다시 돌리면 답 글자가 조금 다를 수 있어요.
 - 임베딩은 Docker Hub `ai/qwen3-embedding:0.6b-q8_0` GGUF로 만든 `qwen3-embedding:0.6b`, 저장소는 `pgvector/pgvector:pg18`(pgvector 1.0.0, PostgreSQL 18.7, `pg_trgm` 포함)이에요.
 - PostgreSQL 전문 검색(`to_tsvector`)은 한국어 형태소를 나누지 못해서 쓰지 않았어요. 한국어 형태소 분석기, BM25, 리랭크 전용 모델(크로스 인코더), 질문 바꿔 쓰기(쿼리 확장)는 6강에서 다루지 않아요. 덱의 "실제 상황"에서 이름만 소개해요.
+
+슬라이드에만 쓰는 출력(`show_trgm`과 "라스트 오더" 점수, "10분"의 RRF 점수, 거리와 글자 점수, 틀린 `source` 이름, `pg_trgm`이 없는 데이터베이스의 오류, 저장된 `source` 이름)은 `tools/gen_slides_extra.py`가 `tools/out/150-05.txt`~`150-11.txt`로 받아요(150-08은 비워 뒀어요). 슬라이드 원본은 `tools/gen.py`가 만들어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.
+
+```bash
+uv run --with ollama --with "psycopg[binary]" --with pgvector --with pydantic tools/gen_slides_extra.py
+python3 tools/gen.py slides
+python3 ../tools/blindcheck.py slides   # 브라우저 없이 겹침을 어림으로 봐요
+node ../tools/build_player.js slides search-quality-slides.html
+node ../tools/export.js slides search-quality-slides.pdf
+```
+
+- 150-06에서 "10분"의 RRF 점수는 단체 주문 조각 0.03252, 환불 조각 0.03202로 같지 않았어요(뜻으로 1등·글자로 2등과 뜻으로 4등·글자로 1등). 덱은 실제 점수대로 설명해요.
+- 리랭크에 걸리는 시간은 다른 작업이 같은 Ollama를 함께 쓰는 중이라 재지 않았어요. 덱은 질문 하나에 부르는 횟수(임베딩 1번, SQL 2번, 모델 5번)로 보여 줘요. Mac에서 `time uv run rerank_demo.py`로 재서 숫자를 더할 수 있어요.
+- 150-10은 `pg_trgm`을 켜지 않은 임시 데이터베이스 `tmp150_notrgm`을 만들어 받고, 받은 뒤 지웠어요.
 
 </details>
 

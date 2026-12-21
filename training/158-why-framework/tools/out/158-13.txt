@@ -1,0 +1,2 @@
+>>> type(model).__name__
+'ChatOllama'

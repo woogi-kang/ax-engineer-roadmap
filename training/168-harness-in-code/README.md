@@ -30,17 +30,15 @@
 
 ## 구성
 
-슬라이드는 출력을 채운 뒤 만들어요. 쪽 번호는 계획이에요.
-
 | 파트 | 쪽 | 내용 |
 | --- | :---: | --- |
-| 들어가기 | 3~5 | 파일 하네스와 코드 하네스, SDK는 Claude Code를 부르는 도구 |
-| 1 · 띄우기 | 6~11 | `query()`, `ClaudeAgentOptions`, 명령줄 옵션과 짝, 시스템 프롬프트 두 가지 |
-| 2 · 내 도구 | 12~16 | `@tool`, `create_sdk_mcp_server`, 3과목 서버와 비교 |
-| 3 · 코드 훅 | 17~20 | `HookMatcher`, `permissionDecision: deny` |
-| 4 · 사람 승인 | 21~25 | `can_use_tool`, 승인과 거절, 묻지 않고 지나가는 명령 |
-| 5 · 실제 상황 | 26~28 | 사내 봇에 넣기, 승인 화면과 잇기 |
-| 정리 | 29 | 한 장 요약 |
+| 1 · 들어가기 | 3~5 | 파일 하네스와 코드 하네스, SDK 안에 든 Claude Code, 명령줄 옵션과 `ClaudeAgentOptions`의 짝 |
+| 2 · 띄우기 | 6~11 | 레포 밖에 복사하기, `query()`와 옵션, `show()`의 메시지 종류, 시스템 프롬프트 두 가지 실행과 비교, `setting_sources` |
+| 3 · 내 도구 | 12~14 | `@tool`과 `create_sdk_mcp_server`, 도구 두 번 부르기, 도구를 쓰라고 분명히 말하기 |
+| 4 · 코드 훅 | 15~17 | `HookMatcher`와 `permissionDecision: deny`, 막힌 `rm -rf build`, 스크립트 훅과 비교 |
+| 5 · 사람 승인 | 18~20 | `can_use_tool`, 승인과 거절, 승인 함수를 거치지 않는 읽기 명령 |
+| 6 · 실제 상황 | 21~22 | 사내 봇에 넣기, 서비스에 넣기 전에 정할 옵션 여섯 개 |
+| 정리 | 23~25 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
 
 ## 핵심 개념
 
@@ -284,6 +282,17 @@ python3 ../tools/fill_llm_responses.py 168-harness-in-code
 - 1절의 두 설정 비교와 4절의 "합계는 20원"은 같은 날 여러 번 실행하며 본 결과예요. 작은 모델의 행동은 매번 달라서, 덱에는 받은 결과를 그대로 옮기고 "실행마다 다르다"는 것을 수업 재료로 써요.
 - `ClaudeSDKClient`(여러 번 주고받는 대화), 세션 이어 가기, 샌드박스, 비용 한도(`max_budget_usd`)는 다루지 않아요. 결과 메시지의 `total_cost_usd`는 SDK가 Claude 가격표로 셈한 값이라 로컬 모델에서는 뜻이 없어요.
 - 5강 서브에이전트에서 `AgentDefinition`으로 에이전트를 나눠요.
+
+슬라이드 원본은 `tools/gen.py`가 `tools/out/168-01.txt`~`168-04.txt`와 `src/`의 코드로 만들어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.
+
+```bash
+python3 tools/gen.py slides
+python3 ../tools/blindcheck.py slides   # 브라우저 없이 겹침을 어림으로 봐요
+node ../tools/build_player.js slides harness-in-code-slides.html
+node ../tools/export.js slides harness-in-code-slides.pdf
+```
+
+- 10쪽 표의 둘째 줄(앞선 시험), 11쪽의 레포 안 실행, 14쪽 왼쪽(도구를 안 부르고 되물음), 20쪽의 "합계는 20원"은 위에 적은 같은 날 실행 기록이에요. 3·4·21쪽은 설명용 그림이에요.
 
 </details>
 

@@ -32,18 +32,16 @@ Docker와 데이터베이스 6강의 `pg` 컨테이너가 켜져 있으면 5432�
 
 ## 구성
 
-슬라이드는 출력을 채운 뒤 만들어요. 쪽 번호는 계획이에요.
-
 | 파트 | 쪽 | 내용 |
 | --- | :---: | --- |
-| 들어가기 | 3~5 | 벡터를 어디에 둘까, 리스트에서 데이터베이스로, 오늘 만들 것 |
-| 1 · pgvector 켜기 | 6~10 | pgvector 이미지, `CREATE EXTENSION`, 확장 없이 만들 때 오류 |
-| 2 · 3차원으로 연습 | 11~16 | `vector(3)`, `<=>`와 `<->`, 차원이 다를 때 오류 |
-| 3 · 파이썬에서 저장 | 17~22 | `psycopg.connect()`, `register_vector()`, 조각 18개 넣기 |
-| 4 · 파이썬에서 찾기 | 23~28 | `Vector()`로 감싸기, `ORDER BY … LIMIT 3`, 결과 읽기 |
-| 5 · 인덱스 | 29~33 | HNSW, `vector_cosine_ops`, `EXPLAIN`, 거리 방식이 다르면 |
-| 6 · 오류와 실제 상황 | 34~37 | 포트 겹침, 리스트를 그대로 넘길 때, 사내 문서 수만 건 |
-| 정리 | 38 | 한 장 요약 |
+| 1 · 들어가기 | 3~4 | 실행할 때마다 다시 임베딩하던 2·3강, 저장해 두고 질문만 임베딩하는 큰 그림 |
+| 2 · pgvector 켜기 | 5~6 | `pgvector/pgvector:pg18` 컨테이너 `vdb`, `installed_version`이 빈 확장, `type "vector" does not exist`, `CREATE EXTENSION` |
+| 3 · 3차원으로 연습 | 7~10 | `toy.sql`의 `vector(3)`, `ORDER BY`와 `LIMIT`, `<->`와 `<=>`, `expected 3 dimensions, not 2` |
+| 4 · 파이썬에서 저장 | 11~13 | `psycopg`와 `pgvector` 패키지, `store.py`의 `register_vector()`·`%s`·`Vector()`, 표의 줄 18개 |
+| 5 · 파이썬에서 찾기 | 14~17 | `search()`, 세 질문의 1등, 거리 0.510과 3강의 유사도 0.490, 애기 질문의 붙어 있는 거리 |
+| 6 · 인덱스 | 18~21 | 다 훑기와 HNSW, `vector_cosine_ops`, 18줄에서는 `Seq Scan`, `<=>`는 `Index Scan`이고 `<->`는 `Disabled: true` |
+| 7 · 오류와 실제 상황 | 22~23 | 리스트를 그대로 넘긴 `UndefinedFunction`, 문서가 수만 건일 때 챙길 것 |
+| 정리 | 24~26 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
 
 ## 핵심 개념
 
@@ -319,6 +317,16 @@ Limit  (cost=1.46..1.47 rows=3 width=16)
 docker run -d --name vdb -e POSTGRES_PASSWORD=cafe1234 -p 5432:5432 -v vdb-data:/var/lib/postgresql pgvector/pgvector:pg18
 uv run --with ollama --with "psycopg[binary]" --with pgvector tools/gen_responses.py
 python3 ../tools/fill_llm_responses.py 148-pgvector
+```
+
+슬라이드에만 쓰는 출력(`\d chunks`와 앞 네 줄, 거리와 1 - 거리, 다 훑기를 끄지 않은 `EXPLAIN`, `docker ps`)은 `tools/gen_slides_extra.py`가 `tools/out/148-10.txt`~`148-13.txt`로 받아요. `store.py`가 만든 `chunks` 표를 읽기만 해요. 슬라이드 원본은 `tools/gen.py`가 만들어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.
+
+```bash
+uv run --with ollama --with "psycopg[binary]" --with pgvector tools/gen_slides_extra.py
+python3 tools/gen.py slides
+python3 ../tools/blindcheck.py slides   # 브라우저 없이 겹침을 어림으로 봐요
+node ../tools/build_player.js slides pgvector-slides.html
+node ../tools/export.js slides pgvector-slides.pdf
 ```
 
 - `gen_responses.py`는 연습용 데이터베이스 `toydb`를 새로 만들어 SQL 장면을 찍고 지워요. `store.py`, `search.py`, `explain.py`는 `postgres` 데이터베이스에 `chunks` 표를 만들어요.

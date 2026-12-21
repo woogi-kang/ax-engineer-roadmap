@@ -1,0 +1,87 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-21T06:00:00Z"
+  },
+  "lists": "js",
+  "title": "찾은 조각으로 출처 달아 답하기",
+  "order": [
+    "cover",
+    "toc",
+    "search_only",
+    "loop",
+    "wrap",
+    "prompt",
+    "noid",
+    "rules",
+    "schema",
+    "raw",
+    "four",
+    "four_check",
+    "nf_const",
+    "nf_removed",
+    "nf_eq",
+    "check_code",
+    "cases",
+    "saturday",
+    "oat",
+    "shape",
+    "dist",
+    "e_vec",
+    "x_link",
+    "x_handoff",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "들어가기",
+      "start": "search_only"
+    },
+    "p2": {
+      "description": "자료 칸 만들기",
+      "start": "wrap"
+    },
+    "p3": {
+      "description": "답과 출처 받기",
+      "start": "schema"
+    },
+    "p4": {
+      "description": "없을 때의 답",
+      "start": "nf_const"
+    },
+    "p5": {
+      "description": "코드로 다시 보기",
+      "start": "check_code"
+    },
+    "p6": {
+      "description": "비교와 오류",
+      "start": "dist"
+    },
+    "p7": {
+      "description": "실제 상황",
+      "start": "x_link"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

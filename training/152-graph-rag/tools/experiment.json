@@ -1,0 +1,17 @@
+{
+  "page": 10,
+  "name": "같은 점을 CREATE로 두 번 만들면 몇 개가 될까?",
+  "why": "CREATE는 칠 때마다 새 점을 만들어요. MERGE는 같은 라벨과 속성의 점이 있으면 그 점을 써요.",
+  "labels": ["명령", "우유 점 수"],
+  "frames": [
+    ["CREATE 한 번", ["CREATE (:Practice {name: '우유'})", "1"], "점이 하나 생겨요."],
+    ["CREATE 두 번", ["CREATE (:Practice {name: '우유'})", "2"], "같은 이름이어도 새 점이 하나 더 생겨요."],
+    ["MERGE 두 번", ["MERGE (:Practice {name: '우유'})", "1"], "두 번째 MERGE는 있는 점을 찾아서 새로 만들지 않아요."]
+  ],
+  "ask": "CREATE (:Practice {name: '우유'});를 두 번 치고 이름이 우유인 Practice 점을 세면 몇 개일까요?",
+  "answer": "2개",
+  "wrong": "1개",
+  "hint": "CREATE가 이미 있는 점을 찾아보는지 떠올려 보세요.",
+  "try": "같은 문장을 CREATE 대신 MERGE로 두 번 치면 몇 개일까요?",
+  "check": "1개예요. MERGE는 같은 라벨과 속성의 점이 있으면 새로 만들지 않아서, 사실을 넣을 때 우유 점이 하나로 남아요."
+}

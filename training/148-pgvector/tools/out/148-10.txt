@@ -1,0 +1,20 @@
+                                Table "public.chunks"
+  Column   |     Type     | Collation | Nullable |              Default               
+-----------+--------------+-----------+----------+------------------------------------
+ id        | bigint       |           | not null | nextval('chunks_id_seq'::regclass)
+ source    | text         |           |          | 
+ title     | text         |           |          | 
+ no        | integer      |           |          | 
+ content   | text         |           |          | 
+ embedding | vector(1024) |           |          | 
+Indexes:
+    "chunks_pkey" PRIMARY KEY, btree (id)
+    "chunks_embedding_idx" hnsw (embedding vector_cosine_ops)
+
+ id |   source   | no |              content              | dims 
+----+------------+----+-----------------------------------+------
+  1 | allergy.md |  1 | 라떼와 바닐라 라떼에는 우유가 들  | 1024
+  2 | allergy.md |  2 | 치즈 케이크와 스콘에는 밀과 달걀  | 1024
+  3 | allergy.md |  3 | 레몬 에이드와 아메리카노에는 주요 | 1024
+  4 | groups.md  |  1 | 음료 10잔 이상은 하루 전까지      | 1024
+(4 rows)

@@ -683,7 +683,7 @@ class Deck:
             x, y = 96 + (i // per) * 884, 210 + (i % per) * 132
             if sw(h, 34, True) > 844 - 56 - 44 - 48 - 150:
                 warn("toc", f"part title '{h}' is long for the toc row")
-            rng = f"{page[a_]}–{page[b_]}쪽" if page[a_] != page[b_] else f"{page[a_]}쪽"
+            rng = f"{page[a_]}~{page[b_]}쪽" if page[a_] != page[b_] else f"{page[a_]}쪽"
             t.append(f'<div{rise(1)}{DELAY(i * 60)} style="position:absolute;left:{x}px;top:{y}px;width:844px;height:112px;display:flex;flex-direction:row;align-items:center;gap:24px;border-bottom:2px solid {LINE}">'
                      f'<p style="width:56px;font-size:56px;font-weight:900;color:{c}">{i + 1}</p><x-icon name="{ic}" style="width:44px;height:44px;color:{c}"></x-icon>'
                      f'<p style="flex:1;font-size:34px;font-weight:700;color:{INK}">{e(h)}</p><p style="font-size:26px;color:{GRAY};white-space:nowrap">{rng}</p></div>')
@@ -691,7 +691,7 @@ class Deck:
             col = 1 if len(parts) > 5 else 0
             ty = 210 + (len(parts) - per) * 132 + 30 if col else 210 + len(parts) * 132 + 30
             tx = 980 if col else 96
-            t.append(f'<p style="position:absolute;left:{tx}px;top:{ty}px;width:844px;font-size:28px;line-height:1.5;color:{SUB}">{page[wrap[0]]}–{page[wrap[1]]}쪽은 {e(wrap_label)}</p>')
+            t.append(f'<p style="position:absolute;left:{tx}px;top:{ty}px;width:844px;font-size:28px;line-height:1.5;color:{SUB}">{page[wrap[0]]}~{page[wrap[1]]}쪽은 {e(wrap_label)}</p>')
         with open(os.path.join(self.out, "toc.html"), "w") as f:
             f.write("\n".join(t) + "\n<aside>" + e(toc_notes) + "</aside>\n</section>\n")
         deck = {"v": 4, "createdOnFiles": {"v": 1, "at": self.created}, "lists": "js", "title": self.title, "order": order, "sections": self.sections,

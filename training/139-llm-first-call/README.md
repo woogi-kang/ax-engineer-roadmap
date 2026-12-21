@@ -30,18 +30,16 @@
 
 ## 구성
 
-슬라이드는 응답을 채운 뒤 만들어요. 쪽 번호는 계획이에요.
-
 | 파트 | 쪽 | 내용 |
 | --- | :---: | --- |
-| 들어가기 | 3~5 | 터미널에서 메뉴 30개 소개를 하나씩 묻다 지치는 장면, 큰 그림, 다섯 줄짜리 첫 예제 |
-| 1 · 준비 | 6~8 | `uv add ollama`, 서버 주소 `localhost:11434`, `import ollama` |
-| 2 · messages | 9~12 | 역할과 내용, 딕셔너리 리스트, `role`이 `user`인 까닭 |
-| 3 · 응답 꺼내기 | 13~17 | `message.content`, 토큰 수, 나노초 단위 시간 |
-| 4 · options | 18~20 | `temperature`, `seed`, `num_predict`로 답 길이 막기 |
-| 5 · 비교와 오류 | 21~26 | curl과 파이썬 비교, 서버 꺼짐, 없는 모델, 패키지 이름 오타 |
-| 6 · 실제 상황 | 27~30 | 메뉴 소개 세 줄 한 번에, 토큰 영수증, 클라우드 API로 바꿀 때(참고) |
-| 정리 | 31 | 한 장 요약 |
+| 1 · 들어가기 | 3~5 | 메뉴 세 개 소개를 한 번에 받는 `ask.py`, 큰 그림, 열 줄짜리 첫 예제 |
+| 2 · 준비 | 6~7 | `uv add ollama`, 서버 주소 `localhost:11434` |
+| 3 · messages | 8~9 | 역할과 내용을 담은 딕셔너리 리스트, 3강에서 더할 `assistant`와 `system` |
+| 4 · 응답 꺼내기 | 10~12 | `print(response)`, 토큰 수와 나노초, `response.content`의 `AttributeError` |
+| 5 · options | 13~14 | `temperature` 0과 1, `num_predict`와 `done_reason` |
+| 6 · 함수와 오류 | 15~18 | `ask()`, 없는 모델, 서버 꺼짐, `python3`로 실행 |
+| 7 · 실제 상황 | 19~21 | 1강 curl과 칸 맞추기, 토큰 영수증, 클라우드 API(참고) |
+| 정리 | 22~24 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
 
 ## 핵심 개념
 
@@ -221,6 +219,16 @@ python3 ../tools/fill_llm_responses.py 139-llm-first-call
 - `ConnectionError` 문구는 클라우드 작업 컴퓨터에서 `ollama` 0.6.5로 서버 없는 주소에 직접 요청해 옮겼어요(2026-12-21). Mac에서 한 번 더 확인해요.
 - 버전: `ollama`(파이썬) 0.6.5, 서버 Ollama 0.40.25.
 - 응답은 2026-12-21 클라우드 작업 컴퓨터의 Ollama 0.40.25 컨테이너에서 받았어요. 모델 파일은 Ollama 라이브러리 대신 Docker Hub `ai/qwen3:4b-instruct-2507-q4_K_M`(같은 Qwen3 4B Instruct 2507 Q4_K_M GGUF)이에요. Mac에서 라이브러리 모델로 다시 돌리면 답 글자가 조금 다를 수 있어요.
+
+슬라이드에만 쓰는 출력(서버 주소 확인, `print(response)`, `num_predict`, `temperature` 0과 1, 서버 꺼짐, `python3`로 실행, `response.content`)은 `tools/gen_slides_extra.py`가 `tools/out/139-07.txt`~`139-14.txt`로 받아요. 서버 꺼짐 화면은 서버를 끄는 대신 `OLLAMA_HOST`를 아무도 없는 주소(`localhost:11999`)로 바꿔 받았어요. 슬라이드 원본은 `tools/gen.py`가 만들어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.
+
+```bash
+uv run --with ollama tools/gen_slides_extra.py
+python3 tools/gen.py slides
+python3 ../tools/blindcheck.py slides   # 브라우저 없이 겹침을 어림으로 봐요
+node ../tools/build_player.js slides llm-first-call-slides.html
+node ../tools/export.js slides llm-first-call-slides.pdf
+```
 
 </details>
 

@@ -37,18 +37,16 @@ uv add pydantic
 
 ## 구성
 
-슬라이드는 응답을 채운 뒤 만들어요. 쪽 번호는 계획이에요.
-
 | 파트 | 쪽 | 내용 |
 | --- | :---: | --- |
-| 들어가기 | 3~5 | `json.loads()`가 터지는 장면, 큰 그림, 말 → 클래스 → 데이터 |
-| 1 · 모양 정하기 | 6~10 | `BaseModel`, 칸과 타입, `Literal`, `Field(ge=1, le=20)`, 기본값 |
-| 2 · 모델에 넘기기 | 11~14 | `model_json_schema()`가 만드는 JSON 스키마, `format=` |
-| 3 · 검사하기 | 15~18 | `model_validate_json()`, `ValidationError` 읽기, `error_count()` |
-| 4 · 다시 묻기 | 19~22 | 오류를 붙여 한 번 더, 횟수 제한, 사람에게 넘기기 |
-| 5 · 비교와 함정 | 23~27 | 4강의 글자 형식과 비교, 메뉴에 없는 주문이 '라떼'로 바뀌는 함정 |
-| 6 · 실제 상황 | 28~30 | 주문 합계 계산, 리뷰 분류를 Pydantic으로, 연락처 뽑기 |
-| 정리 | 31 | 한 장 요약 |
+| 1 · 들어가기 | 3~5 | `json.loads()`가 멈추는 장면, 모델이 지은 칸 이름, 큰 그림 |
+| 2 · 모양 정하기 | 6~7 | `BaseModel`, `Literal`, `Field(ge=1, le=20)`, 막아 둔 값을 넣었을 때의 `ValidationError` |
+| 3 · 모델에 넘기기 | 8~10 | `model_json_schema()`가 만든 스키마, `format=`, `format`을 뺐을 때 |
+| 4 · 검사하기 | 11~12 | `model_validate_json()`으로 객체 만들기, 모델 답의 실제 `ValidationError` |
+| 5 · 다시 묻기 | 13~14 | 오류를 붙여 한 번 더, `None`과 직원에게 넘기기 |
+| 6 · 비교와 함정 | 15~18 | 4강 글자 형식과 비교, 녹차 라떼가 라떼로 바뀌는 함정, `"없음"` 자리와 규칙 한 줄 |
+| 7 · 실제 상황 | 19~20 | `PRICES`로 합계 계산, 연락처 뽑기 |
+| 정리 | 21~23 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
 
 ## 핵심 개념
 
@@ -269,6 +267,16 @@ python3 ../tools/fill_llm_responses.py 142-structured-output
 - 버전: `pydantic` 2.14.4, `ollama`(파이썬) 0.6.5, 서버 Ollama 0.40.25.
 - 응답은 2026-12-21 클라우드 작업 컴퓨터의 Ollama 0.40.25 컨테이너에서 받았어요. 모델 파일은 Ollama 라이브러리 대신 Docker Hub `ai/qwen3:4b-instruct-2507-q4_K_M`(같은 Qwen3 4B Instruct 2507 Q4_K_M GGUF)이에요. Mac에서 라이브러리 모델로 다시 돌리면 답 글자가 조금 다를 수 있어요.
 - "현업에서는" 링크: /ax/models
+
+슬라이드에만 쓰는 출력(`format`을 붙여 받은 글자와 객체, `format` 없이 받은 답과 검사 오류, 손으로 넣은 틀린 JSON의 오류, `"없음"`을 더한 스키마, 규칙 한 줄을 더한 system, 연락처 뽑기)은 `tools/gen_slides_extra.py`가 `tools/out/142-06.txt`~`142-11.txt`로 받아요. 슬라이드 원본은 `tools/gen.py`가 만들어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.
+
+```bash
+uv run --with ollama --with pydantic tools/gen_slides_extra.py
+python3 tools/gen.py slides
+python3 ../tools/blindcheck.py slides   # 브라우저 없이 겹침을 어림으로 봐요
+node ../tools/build_player.js slides structured-output-slides.html
+node ../tools/export.js slides structured-output-slides.pdf
+```
 
 </details>
 

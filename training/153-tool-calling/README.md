@@ -29,18 +29,15 @@
 
 ## 구성
 
-슬라이드는 응답을 채운 뒤 만들어요. 쪽 번호는 계획이에요.
-
 | 파트 | 쪽 | 내용 |
 | --- | :---: | --- |
-| 들어가기 | 3~5 | 가격을 지어내는 모델, 도구를 쥐여 주면, 오늘 만들 것 |
-| 1 · 도구 알려 주기 | 6~10 | 함수와 docstring, 모델이 받는 스키마, 설명이 곧 사용법 |
-| 2 · 한 번 묻기 | 11~14 | `tool_calls`, 빈 답 글자, 모델은 실행하지 않아요 |
-| 3 · 루프 짜기 | 15~21 | 결과 돌려주기, 다시 묻기, 한 번에 두 도구, 끝나는 조건 |
-| 4 · 막아 두기 | 22~25 | `max_steps`, 없는 도구, 잘못된 인자 |
-| 5 · 비교와 오류 | 26~28 | 도구가 필요 없을 때, 함수 이름 틀림, 인자 타입 |
-| 6 · 실제 상황 | 29~31 | 주문 조회, 일정 잡기, 사내 검색. 2강 MCP로 |
-| 정리 | 32 | 한 장 요약 |
+| 1 · 들어가기 | 3~4 | 도구 없이 지어낸 라떼 값, 부탁과 실행이 나뉜 큰 그림 |
+| 2 · 도구 알려 주기 | 5~8 | 타입 힌트와 docstring, 모델이 받는 JSON 스키마, 함수 몸통은 안 가요, 설명 없는 도구 |
+| 3 · 한 번 묻기 | 9~11 | 빈 답 글자와 `tool_calls`, 응답 메시지 통째로, `TOOLS[name](**args)` |
+| 4 · 루프 짜기 | 12~16 | `run()` 한 줄씩, 쌓인 메시지 네 개, 질문 네 개의 결과, 한 번에 도구 두 개, 도구가 필요 없을 때 |
+| 5 · 막아 두기 | 17~19 | `max_steps`, 표에 없는 도구, 틀린 인자 이름 |
+| 6 · 실제 상황 | 20~22 | 합계 도구를 줘도 직접 곱한 모델, 도구를 쓸 일과 안 쓸 일, 다른 앱에서도 쓰려면 |
+| 정리 | 23~25 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
 
 ## 핵심 개념
 
@@ -202,6 +199,16 @@ uv run agent_loop.py
 ```bash
 uv run --with ollama tools/gen_responses.py
 python3 ../tools/fill_llm_responses.py 153-tool-calling
+```
+
+슬라이드에만 쓰는 출력(도구 없이 물은 답, `get_hours` 스키마, 응답 메시지 통째로, 대화 리스트, `max_steps=1`, 표에 없는 도구, 틀린 인자 이름, 설명 없는 도구, 합계 도구)은 `tools/gen_slides_extra.py`가 `tools/out/153-04.txt`~`153-12.txt`로 받아요. 슬라이드 원본은 `tools/gen.py`가 만들어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.
+
+```bash
+uv run --with ollama tools/gen_slides_extra.py
+python3 tools/gen.py slides
+python3 ../tools/blindcheck.py slides   # 브라우저 없이 겹침을 어림으로 봐요
+node ../tools/build_player.js slides tool-calling-slides.html
+node ../tools/export.js slides tool-calling-slides.pdf
 ```
 
 - `convert_function_to_tool`은 `ollama` 0.6.5의 안쪽 함수(`ollama._utils`)예요. 버전이 바뀌면 `schema.py`를 먼저 확인해요.

@@ -31,18 +31,16 @@
 
 ## 구성
 
-슬라이드는 응답을 채운 뒤 만들어요. 쪽 번호는 계획이에요.
-
 | 파트 | 쪽 | 내용 |
 | --- | :---: | --- |
-| 들어가기 | 3~5 | 찾기만 해서는 답이 아니에요, 한 바퀴 그림, 오늘 만들 것 |
-| 1 · 자료 칸 만들기 | 6~10 | `<doc id>`로 감싸기, 출처 이름 정하기, 프롬프트 모양 |
-| 2 · 답과 출처 받기 | 11~15 | `Answer(answer, sources)`, 네 질문의 결과 |
-| 3 · 없을 때의 답 | 16~19 | 정해 둔 문장, 규칙을 뺐을 때, 직원 연결로 이어 주기 |
-| 4 · 코드로 다시 보기 | 20~25 | `check()`, 없다면서 답하기, 출처 빠뜨리기, 답에 섞인 칸 이름 |
-| 5 · 비교와 오류 | 26~28 | 4강에서 본 거리와 답의 관계, 연결 오류 |
-| 6 · 실제 상황 | 29~31 | 사내 규정 도우미의 출처 링크, 고객 상담의 "상담원 연결" |
-| 정리 | 32 | 한 장 요약 |
+| 1 · 들어가기 | 3~4 | `search()`가 준 조각 3개와 거리, 질문·찾기·붙이기·답하기·확인 한 바퀴 |
+| 2 · 자료 칸 만들기 | 5~8 | `<doc id>`로 감싸기, 실제로 만든 프롬프트, id를 뺐을 때의 출처, 지시 네 줄 |
+| 3 · 답과 출처 받기 | 9~12 | `Answer(answer, sources)`와 `format=`, JSON 글자와 `model_validate_json()`, 네 질문의 결과, 출처 문단과 맞춰 보기 |
+| 4 · 없을 때의 답 | 13~15 | `NOT_FOUND` 문장과 주차 질문, 규칙 두 줄을 뺐을 때, `== NOT_FOUND` |
+| 5 · 코드로 다시 보기 | 16~20 | `check()` 네 규칙, 까다로운 질문 셋, 없다면서 답하기, 답에 섞인 `sources:`, 스키마와 코드가 보는 것 |
+| 6 · 비교와 오류 | 21~22 | 거리가 멀어도 넘어오는 조각 3개, `vector type not found` |
+| 7 · 실제 상황 | 23~24 | 출처를 링크로 바꾸기, 확인 필요와 "없음"을 사람에게 넘기기 |
+| 정리 | 25~27 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
 
 ## 핵심 개념
 
@@ -220,6 +218,18 @@ python3 ../tools/fill_llm_responses.py 149-rag-answer
 - 임베딩은 Docker Hub `ai/qwen3-embedding:0.6b-q8_0` GGUF로 만든 `qwen3-embedding:0.6b`, 저장소는 `pgvector/pgvector:pg18`(pgvector 1.0.0)이에요.
 - 거리 기준으로 조각을 거르기(예: 0.6보다 멀면 버리기), 대화 이어 가며 답하기, 스트리밍, FastAPI에 붙이기는 5강에서 다루지 않아요. 거리 거르기는 6강, 화면에 붙이기는 1과목 7강과 미니 프로젝트에서 해요.
 - "현업에서는" 링크: /ax/knowledge
+
+슬라이드에만 쓰는 출력(`search()`가 준 조각과 거리, `build_prompt()`가 만든 글, 날 JSON, id를 뺀 프롬프트의 출처, 확장이 없는 데이터베이스의 오류, `== NOT_FOUND` 비교)은 `tools/gen_slides_extra.py`가 `tools/out/149-04.txt`~`149-09.txt`로 받아요. 슬라이드 원본은 `tools/gen.py`가 만들어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.
+
+```bash
+uv run --with ollama --with "psycopg[binary]" --with pgvector --with pydantic tools/gen_slides_extra.py
+python3 tools/gen.py slides
+python3 ../tools/blindcheck.py slides   # 브라우저 없이 겹침을 어림으로 봐요
+node ../tools/build_player.js slides rag-answer-slides.html
+node ../tools/export.js slides rag-answer-slides.pdf
+```
+
+- 149-08(`vector type not found in the database`)은 `search_path`를 빈 스키마로 바꿔 확장이 없는 데이터베이스처럼 붙여서 받았어요. 새로 만든 컨테이너에서 `store.py` 없이 `rag.py`를 돌릴 때와 같은 메시지예요. Mac의 새 컨테이너에서 한 번 확인해요.
 
 </details>
 

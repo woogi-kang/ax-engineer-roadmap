@@ -30,18 +30,15 @@
 
 ## 구성
 
-슬라이드는 응답을 채운 뒤 만들어요. 쪽 번호는 계획이에요.
-
 | 파트 | 쪽 | 내용 |
 | --- | :---: | --- |
-| 들어가기 | 3~5 | 방금 말한 이름을 모르는 모델, 큰 그림, 대화 리스트 한 장 |
-| 1 · 모델은 기억하지 않아요 | 6~8 | 따로 두 번 보내기, 서버는 매번 처음 보는 요청으로 받아요 |
-| 2 · 세 역할 | 9~13 | `user`, `assistant`로 쌓기, `system` 규칙, 순서가 중요한 까닭 |
-| 3 · 쌓을수록 늘어나는 토큰 | 14~17 | 턴마다 `prompt_eval_count`, 컨텍스트 창과 만나는 지점 |
-| 4 · 잘라 내기 | 18~21 | `trim()`, 시스템 규칙은 남기기, 너무 많이 자르면 잊는 것 |
-| 5 · 비교와 오류 | 22~26 | 채팅 앱과 비교, 역할 이름 오타, `assistant` 말을 안 쌓은 경우 |
-| 6 · 실제 상황 | 27~30 | 주문 도우미 세 턴, 메뉴에 없는 것을 물었을 때, 대화 요약해서 줄이기(맛보기) |
-| 정리 | 31 | 한 장 요약 |
+| 1 · 들어가기 | 3~5 | 방금 말한 이름을 모르는 모델, 매번 새 리스트를 보내는 `once()`, 큰 그림 |
+| 2 · 세 역할 | 6~9 | `talk()`로 `user`와 `assistant` 쌓기, 세 번째 턴의 이름, 틀린 합계, `system` 규칙을 뺐을 때 |
+| 3 · 쌓을수록 늘어나는 토큰 | 10~12 | 턴마다 `prompt_eval_count`, 규칙이 없을 때 더 빨리 느는 토큰, 컨텍스트 창 4096 |
+| 4 · 잘라 내기 | 13~15 | `trim()`과 `KEEP`, `KEEP = 2`로 잊는 이름, 토큰과 기억 맞바꾸기 |
+| 5 · 비교와 오류 | 16~18 | 채팅 앱과 비교, 역할 이름 오타(`bot`), `assistant` 답을 안 쌓은 경우 |
+| 6 · 실제 상황 | 19~20 | 메뉴에 없는 주문, 대화 요약해서 줄이기(맛보기) |
+| 정리 | 21~23 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
 
 ## 핵심 개념
 
@@ -207,6 +204,16 @@ python3 ../tools/fill_llm_responses.py 140-llm-conversation
 - 대화 요약해서 줄이기는 6파트에서 맛보기만 하고, LangChain과 LangGraph 과목의 메모리에서 다시 다뤄요.
 - 버전: `ollama`(파이썬) 0.6.5, 서버 Ollama 0.40.25.
 - 응답은 2026-12-21 클라우드 작업 컴퓨터의 Ollama 0.40.25 컨테이너에서 받았어요. 모델 파일은 Ollama 라이브러리 대신 Docker Hub `ai/qwen3:4b-instruct-2507-q4_K_M`(같은 Qwen3 4B Instruct 2507 Q4_K_M GGUF)이에요. Mac에서 라이브러리 모델로 다시 돌리면 답 글자가 조금 다를 수 있어요.
+
+슬라이드에만 쓰는 출력(역할 이름 오타, `assistant`를 안 쌓은 `talk()`, 메뉴에 없는 주문, 요약해서 줄이기, 같은 말을 `user`로 보낼 때와 `system`만 보낼 때의 토큰 수)은 `tools/gen_slides_extra.py`가 `tools/out/140-05.txt`~`140-09.txt`로 받아요. 슬라이드 원본은 `tools/gen.py`가 만들어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.
+
+```bash
+uv run --with ollama tools/gen_slides_extra.py
+python3 tools/gen.py slides
+python3 ../tools/blindcheck.py slides   # 브라우저 없이 겹침을 어림으로 봐요
+node ../tools/build_player.js slides llm-conversation-slides.html
+node ../tools/export.js slides llm-conversation-slides.pdf
+```
 
 </details>
 

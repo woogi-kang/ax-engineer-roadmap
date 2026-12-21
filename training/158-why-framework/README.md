@@ -31,18 +31,16 @@ uv add ollama "langchain==1.7.0" "langchain-ollama==1.2.0"
 
 ## 구성
 
-슬라이드는 응답을 채운 뒤 만들어요. 쪽 번호는 계획이에요.
-
 | 파트 | 쪽 | 내용 |
 | --- | :---: | --- |
-| 들어가기 | 3~5 | 직접 짠 것들 돌아보기, 회사 코드에서 만나는 LangChain |
-| 1 · 같은 일, 두 코드 | 6~11 | 루프 20줄과 `create_agent`, 같은 결과, 메시지 네 종류 |
-| 2 · 대신해 주는 것과 가리는 것 | 12~16 | 도구 설명, 루프, 모델 바꾸기 / 안 보이는 프롬프트와 호출 횟수 |
-| 3 · 세 도구의 지도 | 17~21 | LangChain(부품과 에이전트), LangGraph(흐름과 기억), LangSmith(추적과 평가) |
-| 4 · 1.0에서 바뀐 것 | 22~26 | 옛 import가 깨지는 모습, `langchain-classic`, 문서 날짜 보기 |
-| 5 · 언제 무엇을 | 27~29 | 직접 짜기가 나을 때, 프레임워크가 나을 때 |
-| 6 · 실제 상황 | 30~32 | 사내 챗봇 코드 읽기, 버전 고정 |
-| 정리 | 33 | 한 장 요약 |
+| 1 · 들어가기 | 3~5 | 직접 짠 루프 다시 돌리기, 같은 일을 11줄로, 대신해 주는 것과 가려지는 것 |
+| 2 · 같은 일, 두 코드 | 6~9 | 같은 답과 대화 전체, 메시지 네 종류, `init_chat_model`, `create_agent`와 `invoke` |
+| 3 · 대신해 주는 것 | 10~13 | docstring으로 만든 도구 설명, 안에서 도는 루프(`stream_mode="updates"`), 칸 두 개짜리 그래프, 모델 회사 바꾸기 |
+| 4 · 가려지는 것 | 14~16 | 콜백으로 센 모델 호출 두 번, 안 보이는 멈춤 조건, 프레임워크를 지나는 Traceback |
+| 5 · 세 도구의 지도 | 17~18 | LangChain·LangGraph·LangSmith가 맡는 일, langchain이 같이 받아 오는 패키지 |
+| 6 · 1.0에서 바뀐 것 | 19~21 | 옛 import가 깨지는 모습, 옛 이름이 간 곳, 옛 예제 알아보기 |
+| 7 · 언제 무엇을 | 22~23 | 직접 짜기와 프레임워크, 버전 고정 |
+| 정리 | 24~26 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
 
 ## 핵심 개념
 
@@ -164,6 +162,16 @@ python3 ../tools/fill_llm_responses.py 158-why-framework
 - `langchain-classic`의 사용법, LCEL(`|`로 잇기), LangChain 바깥의 다른 프레임워크(LlamaIndex, Pydantic AI 등)는 1강에서 다루지 않아요. 다른 프레임워크는 /ax/agent-frameworks로 연결해요.
 - 문제 해결의 두 오류 문구는 같은 날 실제로 확인했어요(패키지를 숨긴 채 불러 보기, 닫힌 포트로 불러 보기).
 - "현업에서는" 링크: /ax/agent-frameworks
+
+슬라이드에만 쓰는 출력(도구 설명 JSON, `stream_mode="updates"` 순서, 콜백으로 센 모델 호출, 그래프의 길, 회사 패키지가 없을 때와 Ollama가 꺼졌을 때의 오류, 설치된 버전과 함께 받는 패키지, 모델 객체 종류)은 `tools/gen_slides_extra.py`가 `tools/out/158-04.txt`~`158-13.txt`로 받아요. 슬라이드 원본은 `tools/gen.py`가 만들어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.
+
+```bash
+uv run --with ollama --with langchain==1.7.0 --with langchain-ollama==1.2.0 tools/gen_slides_extra.py
+python3 tools/gen.py slides
+python3 ../tools/blindcheck.py slides   # 브라우저 없이 겹침을 어림으로 봐요
+node ../tools/build_player.js slides why-framework-slides.html
+node ../tools/export.js slides why-framework-slides.pdf
+```
 
 </details>
 

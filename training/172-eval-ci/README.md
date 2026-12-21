@@ -33,16 +33,14 @@ ollama list   # qwen3:4b-instruct-2507-q4_K_M이 있어야 해요
 
 ## 구성
 
-슬라이드는 응답을 채운 뒤 만들어요. 쪽 번호는 계획이에요.
-
 | 파트 | 쪽 | 내용 |
 | --- | :---: | --- |
-| 들어가기 | 3~5 | 고친 프롬프트가 옛 문제를 틀리는 날, 손으로 재기의 한계 |
-| 1 · 점수로 막기 | 6~11 | 평가셋, 기준 점수, 지난 판과 비교, 종료 코드 |
-| 2 · 나빠진 프롬프트 | 12~14 | v3가 막히는 모습, 틀린 항목 읽기 |
-| 3 · PR마다 돌리기 | 15~20 | GitHub Actions 파일 읽기, 서비스 컨테이너, paths |
-| 4 · 심판 맞춰 보기 | 21~25 | 사람 판정과 일치율, 다른 두 건 읽기, 기준 고치기 |
-| 정리 | 26 | 한 장 요약 |
+| 1 · 들어가기 | 3~5 | 한 줄로 줄인 v3, 손으로 써 볼 때와 열 개를 다 돌릴 때, 큰 그림 |
+| 2 · 점수로 막기 | 6~10 | 평가셋, `config.py`의 판과 바닥 점수, `run_eval.py`, v2 통과와 `echo $?`, 종료 코드 0과 1 |
+| 3 · 나빠진 프롬프트 | 11~12 | v3가 바닥에 걸려 1로 끝나는 모습, 틀린 항목 읽기 |
+| 4 · PR마다 돌리기 | 13~15 | `on`과 `paths`, `services`, `steps`, PR에 빨간 X가 붙는 흐름(그림) |
+| 5 · 심판 맞춰 보기 | 16~20 | 사람 판정, `judge_vs_human.py`, 일치율 75%, 다른 두 건 읽기, 심판 점수를 쓰는 때 |
+| 정리 | 21~23 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
 
 ## 핵심 개념
 
@@ -270,6 +268,15 @@ uv run judge_vs_human.py
 ```bash
 uv run --with ollama --with pydantic tools/gen_responses.py
 python3 ../tools/fill_llm_responses.py 172-eval-ci
+```
+
+슬라이드 원본은 `tools/gen.py`가 만들어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요. 슬라이드의 출력은 모두 `tools/out/172-01.txt`~`172-03.txt`에서 가져와요. GitHub Actions 장은 실행 화면 없이 파일과 그린 흐름만 보여 줘요.
+
+```bash
+python3 tools/gen.py slides
+python3 ../tools/blindcheck.py slides   # 브라우저 없이 겹침을 어림으로 봐요
+node ../tools/build_player.js slides eval-ci-slides.html
+node ../tools/export.js slides eval-ci-slides.pdf
 ```
 
 - 응답은 2026-12-21 클라우드 작업 컴퓨터의 Ollama 0.40.25 컨테이너에서 받았어요. `gen_responses.py`는 `project`를 임시 폴더에 복사해 돌리고, 172-02는 그 복사본의 `config.py`만 v3로 바꿔요.

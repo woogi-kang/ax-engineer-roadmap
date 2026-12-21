@@ -29,18 +29,17 @@
 
 ## 구성
 
-슬라이드는 응답을 채운 뒤 만들어요. 쪽 번호는 계획이에요.
-
 | 파트 | 쪽 | 내용 |
 | --- | :---: | --- |
-| 들어가기 | 3~5 | "모두 알려 주세요"가 어려운 까닭, 표와 그래프, 오늘 만들 것 |
-| 1 · Neo4j 켜기 | 6~9 | 공식 이미지, 비밀번호, 7474와 7687, 브라우저 화면 |
-| 2 · Cypher 맛보기 | 10~15 | 노드와 관계, `CREATE`, `MATCH` 패턴, `DETACH DELETE` |
-| 3 · 모델로 사실 뽑기 | 16~20 | `Fact(menu, relation, ingredient)`, 관계 세 가지, 뽑은 결과 확인 |
-| 4 · 그래프에 넣고 묻기 | 21~25 | `MERGE`, 관계에 출처 달기, "모두"와 "둘 다" 질문 |
-| 5 · 그래프 RAG와 비교 | 26~31 | 사실로 답하기, 벡터 RAG와 나란히, 지어낸 판단 막기 |
-| 6 · 실제 상황 | 32~34 | 사람과 부서, 부품과 공급처, 규정끼리의 연결 |
-| 정리 | 35 | 한 장 요약 |
+| 1 · 들어가기 | 3~5 | "모두 알려 주세요"와 조각 3개, 표와 그래프, 오늘 만들 흐름 |
+| 2 · Neo4j 켜기 | 6~7 | 공식 이미지와 `NEO4J_AUTH`, 7474와 7687(`curl`로 본 정보) |
+| 3 · Cypher 맛보기 | 8~10 | 점·라벨·속성·선 읽기, `toy.cypher`의 `CREATE`와 `MATCH`, `CREATE`와 `MERGE` 두 번씩 |
+| 4 · 모델로 사실 뽑기 | 11~13 | `Fact(menu, relation, ingredient)`, 뽑은 사실 11개, 매뉴얼과 맞춰 보기 |
+| 5 · 그래프에 넣고 묻기 | 14~17 | `MERGE`와 `$` 값, 관계에 출처 달기, 그래프 전체 그림, "모두"와 "둘 다" 질문 |
+| 6 · 벡터 RAG와 비교 | 18~21 | `OPTIONAL MATCH`, 벡터 RAG와 나란히, 선이 없는 치즈 케이크, 규칙을 뺐을 때 지어낸 판단 |
+| 7 · 막히는 곳 | 22~23 | `AuthError`, 소문자 관계 이름의 0줄 |
+| 8 · 실제 상황 | 24~25 | 사람과 부서·부품과 공급처·규정끼리의 연결, 벡터 RAG와 언제 나눠 쓰나 |
+| 정리 | 26~28 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
 
 ## 핵심 개념
 
@@ -326,6 +325,19 @@ python3 ../tools/fill_llm_responses.py 152-graph-rag
 - 응답은 2026-12-21 클라우드 작업 컴퓨터의 Ollama 0.40.25 컨테이너에서 받았어요. 모델 파일은 Ollama 라이브러리 대신 Docker Hub `ai/qwen3:4b-instruct-2507-q4_K_M`(같은 Qwen3 4B Instruct 2507 Q4_K_M GGUF)이에요. Mac에서 라이브러리 모델로 다시 돌리면 답 글자가 조금 다를 수 있어요.
 - 모델이 질문을 Cypher로 바꾸게 하기(Text2Cypher), 커뮤니티 요약을 만드는 Microsoft GraphRAG 방식, 그래프와 벡터를 한 데이터베이스에 두기(Neo4j 벡터 인덱스), LangChain의 그래프 도구는 8강에서 다루지 않아요. Text2Cypher는 모델이 쓴 쿼리를 그대로 실행하는 위험이 있어서 도구 호출과 MCP 과목에서 권한과 함께 다뤄요.
 - "현업에서는" 링크: /ax/graph-rag
+
+슬라이드에만 쓰는 출력(그래프의 사실 11개와 출처, `CREATE`와 `MERGE` 두 번씩, 치즈 케이크의 선, 소문자 관계 이름, `curl localhost:7474`, `docker ps`)은 `tools/gen_slides_extra.py`가 `tools/out/152-08.txt`~`152-13.txt`로 받아요. 모델은 부르지 않아요. 그래프는 읽기만 하고, `CREATE`와 `MERGE` 비교는 연습용 라벨 `Practice`로 만든 뒤 `Practice` 노드만 지워요. 슬라이드 원본은 `tools/gen.py`가 만들어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.
+
+```bash
+python3 tools/gen_slides_extra.py   # gen_responses.py로 그래프를 채운 뒤
+python3 tools/gen.py slides
+python3 ../tools/blindcheck.py slides   # 브라우저 없이 겹침을 어림으로 봐요
+node ../tools/build_player.js slides graph-rag-slides.html
+node ../tools/export.js slides graph-rag-slides.pdf
+```
+
+- 덱의 "브라우저 화면"은 7474에 `curl`로 물은 정보로 대신했어요. Mac에서 `http://localhost:7474` 화면을 캡처하면 2파트에 넣을 수 있어요.
+- 덱의 그래프 그림(점과 선)은 152-08에서 읽은 사실 11개로 그렸어요. 152-06에서 옮긴 줄은 이모지와 마크다운 표시를 빼고 글자만 옮겼어요.
 
 </details>
 

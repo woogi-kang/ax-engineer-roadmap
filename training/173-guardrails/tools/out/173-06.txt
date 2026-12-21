@@ -1,0 +1,3 @@
+영수증은 minji@example.com으로 보내 주세요.  → []
+Send the receipt to minji@example.com please.  → ['minji@example.com']
+기본 패턴: \b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b

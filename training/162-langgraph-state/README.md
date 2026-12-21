@@ -29,18 +29,16 @@
 
 ## 구성
 
-슬라이드는 응답을 채운 뒤 만들어요. 쪽 번호는 계획이에요.
-
 | 파트 | 쪽 | 내용 |
 | --- | :---: | --- |
-| 들어가기 | 3~5 | 에이전트는 정해진 반복, 흐름을 내가 정하고 싶을 때 |
-| 1 · 상태와 노드 | 6~10 | `TypedDict` 상태, 노드는 함수, 바꾼 키만 돌려주기 |
-| 2 · 엣지와 분기 | 11~15 | `START`, `END`, `add_edge`, `add_conditional_edges`, 그림으로 보기 |
-| 3 · 한 걸음씩 보기 | 16~18 | `stream_mode="updates"` |
-| 4 · 대화 기억 | 19~24 | `MessagesState`, 체크포인터, `thread_id`로 나누기 |
-| 5 · 비교와 오류 | 25~28 | 에이전트와 그래프, 틀린 키, 없는 노드 이름, `thread_id` 빠짐 |
-| 6 · 실제 상황 | 29~31 | 문의 분류 뒤 담당 나누기, 상담 기록 |
-| 정리 | 32 | 한 장 요약 |
+| 1 · 들어가기 | 3~5 | 4강 에이전트 안의 그래프, 순서가 정해진 리뷰 답글, 상태가 노드를 지나는 큰 그림 |
+| 2 · 상태와 노드 | 6~9 | `TypedDict` 상태, 바꾼 키만 돌려주는 노드, 모델을 부르지 않는 노드, `invoke`가 돌려준 상태 |
+| 3 · 엣지와 분기 | 10~13 | `add_node`와 `add_edge`, 고르는 함수와 `add_conditional_edges`, 리뷰 세 개 실행, `draw_mermaid()` |
+| 4 · 한 걸음씩 보기 | 14~15 | `stream_mode="updates"`, `"values"`와 비교 |
+| 5 · 대화 기억 | 16~19 | `MessagesState`, `InMemorySaver`와 `thread_id`, 자리마다 다른 기록, 쌓인 메시지 |
+| 6 · 비교와 오류 | 20~23 | `create_agent`와 비교, 틀린 키 `lable`, `KeyError: 'thanks'`, START 엣지와 `thread_id` 빠짐 |
+| 7 · 실제 상황 | 24~25 | 문의를 담당 노드로 나누기, 분류가 틀려 엉뚱한 담당으로 간 문의 |
+| 정리 | 26~28 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
 
 ## 핵심 개념
 
@@ -265,6 +263,19 @@ python3 ../tools/fill_llm_responses.py 162-langgraph-state
 - 문제 해결의 오류 문구는 같은 날 실제로 낸 문구예요. 틀린 키(`lable`)는 오류 없이 버려지는 것을 확인했어요.
 - 리듀서(`Annotated[list, add]`), 병렬 노드, 하위 그래프, `Send`는 다루지 않아요. `MessagesState`가 덧붙이는 방식으로 정해져 있다는 것만 말해요.
 - 그래프 그림을 PNG로 뽑는 `draw_mermaid_png()`는 바깥 서비스에 그림을 요청해서 쓰지 않았어요.
+
+슬라이드에만 쓰는 출력(4강 에이전트의 그래프, `invoke`와 `stream`의 상태, 오류 네 가지, 문의 나누기, 상담 기록)은 `tools/gen_slides_extra.py`가 `tools/out/162-05.txt`~`162-14.txt`로 받아요. 이미 받은 칸은 건너뛰어요. 4강 에이전트 그래프는 4강 폴더의 `src/cafe_tools.py` 도구를 불러와 그려요. 슬라이드 원본은 `tools/gen.py`가 만들어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.
+
+```bash
+uv run --with langchain==1.7.0 --with langchain-ollama==1.2.0 tools/gen_slides_extra.py
+python3 tools/gen.py slides
+python3 ../tools/blindcheck.py slides   # 브라우저 없이 겹침을 어림으로 봐요
+node ../tools/build_player.js slides langgraph-state-slides.html
+node ../tools/export.js slides langgraph-state-slides.pdf
+```
+
+- 슬라이드 출력은 2026-12-21 같은 작업 컴퓨터에서 받았어요. 문의 나누기(162-12)에서 주차 문의가 주문으로 분류된 것은 실제 결과이고, 덱은 이 틀린 분류를 7강 평가로 잇는 장면으로 써요.
+- 브라우저가 없는 컴퓨터에서 만들어서 `check.js`, `boxcheck.js`, 원본 크기 검수는 아직 하지 않았어요. 강사 Mac에서 플레이어와 PDF를 만들 때 해요.
 
 </details>
 

@@ -31,18 +31,16 @@
 
 ## 구성
 
-슬라이드는 출력을 채운 뒤 만들어요. 쪽 번호는 계획이에요.
-
 | 파트 | 쪽 | 내용 |
 | --- | :---: | --- |
-| 들어가기 | 3~5 | 같은 부탁을 매번 하는 문제, 하네스 여섯 칸(번외 다시 보기) |
-| 0 · 준비 | 6~9 | 32K 대화 창 모델 만들기, 환경 변수 세 개, `ollama launch claude` |
-| 1 · 규칙 없이, 규칙 넣고 | 10~15 | 같은 부탁 두 번, 고른 명령과 답 비교, 지킨 규칙과 놓친 규칙 |
-| 2 · 규칙 파일 이름 | 16~19 | 규칙 없이 묻기, `AGENTS.md`만, `@AGENTS.md` 불러오기 |
-| 3 · 대화 창 | 20~25 | 도구 0개와 22개, 300줄 규칙 파일, 대화가 차면 요약 |
-| 4 · 좋은 규칙 | 26~29 | 짧게, 확인할 수 있게, 명령은 그대로 적기 |
-| 5 · 실제 상황 | 30~32 | 팀 레포의 `AGENTS.md`, 이 레포의 `CLAUDE.md` 읽어 보기 |
-| 정리 | 33 | 한 장 요약 |
+| 1 · 들어가기 | 3~4 | 같은 부탁을 매번 하는 문제와 `CLAUDE.md`, 하네스 여섯 칸 |
+| 2 · 준비 | 5~7 | 32K 대화 창 모델 만들기, 환경 변수 셋과 `ollama launch claude`, `show_run.py`가 찍는 다섯 가지 |
+| 3 · 규칙 없이, 규칙 넣고 | 8~12 | 규칙 없이 `python3`와 "13000", 규칙 세 줄, `uv run`과 "13,000원"을 지키고 말투를 놓친 실행, 비교 표, 규칙 파일은 부탁 |
+| 4 · 규칙 파일 이름 | 13~15 | 도구 없이 묻기, `AGENTS.md`만과 `@AGENTS.md`, 어느 파일에 둘까 |
+| 5 · 대화 창 | 16~19 | 같은 인사의 입력 토큰 1,949·11,897·12,946, 막대로 나눠 보기, 요청마다 다시 보내기, 요약(compact) |
+| 6 · 좋은 규칙 | 20~21 | 명령 그대로·예·확인할 수 있게·짧게, 긴 자료는 길만 적기 |
+| 7 · 실제 상황 | 22~23 | 팀 레포의 `AGENTS.md`, 이 레포의 규칙 파일 크기 |
+| 정리 | 24~26 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
 
 ## 핵심 개념
 
@@ -297,6 +295,18 @@ python3 ../tools/fill_llm_responses.py 166-harness-rules
 - 작은 로컬 모델은 Claude 모델보다 규칙과 도구 사용이 훨씬 자주 흔들려요. 번외 덱의 Claude 모델 실행 장면과 나란히 보여 주면 "같은 하네스, 다른 모델"을 비교할 수 있어요.
 - 대화 창 요약 뒤 다시 읽는 파일 목록은 Claude Code 문서 "Explore the context window"의 "What survives compaction" 표에서 확인했어요(2026-12-21).
 - 사용자 폴더의 `~/.claude/CLAUDE.md`, `.claude/rules/`, 하위 폴더의 `CLAUDE.md`, 자동 메모리는 다루지 않아요.
+
+슬라이드에만 쓰는 출력(이 레포의 `AGENTS.md`와 `training/CLAUDE.md` 줄 수와 크기)은 `tools/gen_slides_extra.py`가 모델 없이 재서 `tools/out/166-09.txt`로 받아요. 슬라이드 원본은 `tools/gen.py`가 만들어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.
+
+```bash
+python3 tools/gen_slides_extra.py
+python3 tools/gen.py slides
+python3 ../tools/blindcheck.py slides   # 브라우저 없이 겹침을 어림으로 봐요
+node ../tools/build_player.js slides harness-rules-slides.html
+node ../tools/export.js slides harness-rules-slides.pdf
+```
+
+- 17쪽의 칸별 숫자(도구 설명 +9,948, 규칙 300줄 +10,997)는 실행끼리의 차이로 어림한 값이고, 18·19쪽의 띠는 흐름을 보여 주는 그림이에요(18쪽의 11,584만 실제 기록). 3쪽 말풍선과 21·22쪽의 `docs/menu.md`, 폴더 구조는 설명용 예시예요.
 
 </details>
 

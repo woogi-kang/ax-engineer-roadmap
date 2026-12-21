@@ -35,18 +35,16 @@ ollama pull qwen3-embedding:0.6b
 
 ## 구성
 
-슬라이드는 응답을 채운 뒤 만들어요. 쪽 번호는 계획이에요.
-
 | 파트 | 쪽 | 내용 |
 | --- | :---: | --- |
-| 들어가기 | 3~5 | 낱말 검색이 놓친 질문, 큰 그림, 문장 → 숫자 1,024개 |
-| 1 · 임베딩 만들기 | 6~9 | `ollama pull qwen3-embedding:0.6b`, `ollama.embed()`, `embeddings[0]`, 숫자 개수 |
-| 2 · 가깝다는 뜻 | 10~14 | 화살표 두 개의 방향, 곱해서 더하기, 길이로 나누기, 1·0·-1 |
-| 3 · 문장 찾기 | 15~19 | 질문 하나와 문장 여섯 개, 점수 줄 세우기, 위에서 세 개 |
-| 4 · 낱말 검색과 비교 | 20~23 | 같은 질문 세 개를 두 방법으로, 이긴 곳과 진 곳 |
-| 5 · 함정과 오류 | 24~27 | 주제만 비슷한 문장, 모델을 바꾸면 벡터도 바뀜, 임베딩 모델과 대화 모델 혼동 |
-| 6 · 실제 상황 | 28~30 | 자주 묻는 질문 연결, 비슷한 리뷰 묶기, 중복 문의 찾기 |
-| 정리 | 31 | 한 장 요약 |
+| 1 · 들어가기 | 3~4 | 낱말 검색이 놓친 애기와 강아지 질문, 문장에서 숫자 1,024개와 코사인까지 큰 그림 |
+| 2 · 임베딩 만들기 | 5~8 | `ollama pull`과 `ollama show`의 `embedding length 1024`, `ollama.embed()`와 `embeddings[0]`, 앞 다섯 개, 대화 모델과 비교 |
+| 3 · 가깝다는 뜻 | 9~12 | 2차원 화살표 네 쌍(1, 0.96, 0, -1), `cosine()` 한 줄씩, 길이가 1인 qwen3 벡터, 실제 점수가 몰리는 곳 |
+| 4 · 문장 찾기 | 13~15 | `similarity.py`의 줄 세우기, 질문 세 개의 위에서 세 개, 애기 질문의 1등과 2등 0.013 차이 |
+| 5 · 낱말 검색과 비교 | 16~17 | 같은 질문 세 개를 두 방법으로, 강아지와 반려동물 |
+| 6 · 함정과 오류 | 18~19 | "달"만 닮은 휴무 문장 2등, 이름 오타 404와 대화 모델 501 |
+| 7 · 실제 상황 | 20~21 | 자주 묻는 질문 연결, 비슷한 리뷰 묶기, 중복 문의 찾기, 3·4강으로 가는 길 |
+| 정리 | 22~24 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
 
 ## 핵심 개념
 
@@ -153,6 +151,16 @@ uv run similarity.py
 ```bash
 uv run --with ollama tools/gen_responses.py
 python3 ../tools/fill_llm_responses.py 146-embeddings
+```
+
+슬라이드에만 쓰는 출력(`ollama show`, 2차원 벡터의 `cosine()`, 애기 질문의 중간값, 여섯 문장 점수 전부, 같은 문장에 낱말 검색, `ollama list`)은 `tools/gen_slides_extra.py`가 `tools/out/146-05.txt`~`146-10.txt`로 받아요. 슬라이드 원본은 `tools/gen.py`가 만들어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.
+
+```bash
+uv run --with ollama tools/gen_slides_extra.py
+python3 tools/gen.py slides
+python3 ../tools/blindcheck.py slides   # 브라우저 없이 겹침을 어림으로 봐요
+node ../tools/build_player.js slides embeddings-slides.html
+node ../tools/export.js slides embeddings-slides.pdf
 ```
 
 - 146-04는 `qwen3:4b-instruct-2507-q4_K_M`가 임베딩을 지원하면 오류 대신 벡터가 나올 수 있어요. 그때는 이 줄을 "대화 모델의 벡터는 검색에 맞게 학습되지 않았어요"로 바꾸고, 같은 질문의 순위를 두 모델로 비교해요.

@@ -29,15 +29,14 @@
 
 ## 구성
 
-슬라이드는 응답을 채운 뒤 만들어요. 쪽 번호는 계획이에요.
-
 | 파트 | 쪽 | 내용 |
 | --- | :---: | --- |
-| 들어가기 | 3~5 | "어제는 됐는데", 바뀔 수 있는 것 네 가지 |
-| 1 · 판 고정 | 6~10 | 설정 파일, 모델 이름과 ID, 시작할 때 확인 |
-| 2 · 대비책 | 11~16 | 없는 모델, 시간 초과, 정해 둔 문장, `with_fallbacks()` |
-| 3 · 나눠 내보내기 | 17~22 | 카나리, 손님을 판에 묶기, 판별 기록, 되돌리기 |
-| 4 · 6과목 정리 | 23~25 | 비용, 추적, 평가, 가드레일, 배포를 한 그림으로 |
+| 1 · 들어가기 | 3~5 | 이름은 같은데 파일이 다른 모델, 바뀔 수 있는 것 네 가지, 큰 그림 |
+| 2 · 판 고정 | 6~9 | `config.py`, `ollama list`의 이름과 ID, `check_pins.py`, 0과 1로 끝나는 확인 |
+| 3 · 대비책 | 10~13 | `ask_with_fallback()`, 없는 모델과 시간 초과, 정해 둔 문장, `with_fallbacks()` |
+| 4 · 나눠 내보내기 | 14~18 | 카나리, `zlib.crc32`로 손님을 칸에 묶기, 판별 기록, 비율 0으로 되돌리기, 판별로 비교할 숫자 |
+| 5 · LLM 운영 정리 | 19~20 | 다섯 강의를 요청 하나의 길 위에, 내보내기 전 확인 일곱 가지 |
+| 정리 | 21~23 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
 
 ## 핵심 개념
 
@@ -257,6 +256,16 @@ v2: 손님 0명, 맞힘 0
 ```bash
 uv run --with ollama --with langchain --with langchain-ollama tools/gen_responses.py
 python3 ../tools/fill_llm_responses.py 174-versioning-deploy
+```
+
+슬라이드에만 쓰는 출력(`ollama list`, 손님마다 `zlib.crc32` 칸 번호)은 `tools/gen_slides_extra.py`가 `tools/out/174-07.txt`, `174-08.txt`로 받아요. 모델에 묻지는 않아요. 슬라이드 원본은 `tools/gen.py`가 만들어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.
+
+```bash
+uv run tools/gen_slides_extra.py
+python3 tools/gen.py slides
+python3 ../tools/blindcheck.py slides   # 브라우저 없이 겹침을 어림으로 봐요
+node ../tools/build_player.js slides versioning-deploy-slides.html
+node ../tools/export.js slides versioning-deploy-slides.pdf
 ```
 
 - 응답은 2026-12-21 클라우드 작업 컴퓨터의 Ollama 0.40.25 컨테이너에서 받았어요. `gen_responses.py`는 `src`를 임시 폴더에 복사해서 돌리고, 174-02는 `MODEL_ID`를, 174-06은 `CANARY_PERCENT`를 바꿔요.

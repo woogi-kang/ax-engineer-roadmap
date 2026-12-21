@@ -1,0 +1,2 @@
+KeyError: 'thanks'
+During task with name 'classify' and id 'c124c073-6c47-a233-3fcc-7987475fe012'

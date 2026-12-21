@@ -1,0 +1,81 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-21T06:00:00Z"
+  },
+  "lists": "js",
+  "title": "비용과 토큰",
+  "order": [
+    "cover",
+    "toc",
+    "bill",
+    "what",
+    "big",
+    "ask_code",
+    "log_out",
+    "prices",
+    "cost_calc",
+    "split",
+    "short_code",
+    "short_out",
+    "cut",
+    "cache_idea",
+    "cache_out",
+    "cache_cloud",
+    "cache_order",
+    "route",
+    "route_cost",
+    "month",
+    "agent_tokens",
+    "limit",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "들어가기",
+      "start": "bill"
+    },
+    "p2": {
+      "description": "기록하기",
+      "start": "ask_code"
+    },
+    "p3": {
+      "description": "답 짧게 받기",
+      "start": "short_code"
+    },
+    "p4": {
+      "description": "캐시",
+      "start": "cache_idea"
+    },
+    "p5": {
+      "description": "모델 나눠 쓰기",
+      "start": "route"
+    },
+    "p6": {
+      "description": "실제 상황",
+      "start": "month"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

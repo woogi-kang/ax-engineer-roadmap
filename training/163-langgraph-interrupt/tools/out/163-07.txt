@@ -1,0 +1,1 @@
+[Interrupt(value={'review': '주문하고 20분을 기다렸어요.', 'draft': '20분을 기다리게 해서 죄송해요.  \n다음엔 빠르게 준비해 드릴게요.'}, id='b28931f8fcb20215ffbb32d329b11663', response_schema=None)]

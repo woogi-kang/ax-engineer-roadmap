@@ -29,18 +29,16 @@
 
 ## 구성
 
-슬라이드는 응답을 채운 뒤 만들어요. 쪽 번호는 계획이에요.
-
 | 파트 | 쪽 | 내용 |
 | --- | :---: | --- |
-| 들어가기 | 3~5 | 서버를 쓰는 쪽 만들기, 남의 서버를 붙이는 일의 무게 |
-| 1 · 사람에게 되묻기 | 6~12 | `cancel_order`, `Elicit`과 `Resolve`, `input_required`와 다시 보내기 |
-| 2 · 모델과 MCP 잇기 | 13~18 | MCP 도구를 ollama 도구 모양으로, `call_tool()`로 실행 맡기기 |
-| 3 · 숨은 지시 | 19~25 | 나쁜 서버의 도구 설명, 넘어간 전화번호, 왜 모델이 따랐나 |
-| 4 · 클라이언트에서 막기 | 26~31 | 설명 읽기, 힌트는 힌트일 뿐, 쓰기 도구 확인, 믿을 서버와 버전 고정 |
-| 5 · 인증 | 32~34 | 밖에 연 서버, OAuth의 큰 흐름, Client ID Metadata Documents |
-| 6 · 실제 상황 | 35~37 | 사내 서버 목록 관리, 회사 정보가 든 대화와 외부 서버 |
-| 정리 | 38 | 한 장 요약 |
+| 1 · 들어가기 | 3~4 | 날씨를 물었다가 전화번호가 나간 장면, 클라이언트가 할 세 가지 |
+| 2 · 사람에게 되묻기 | 5~11 | `Elicit`과 묻는 함수, `Resolve`와 `order_id`만 보이는 인자, 예·아니요·없는 주문, 오간 네 줄, `requestState` 왕복, 거절과 `elicitation_callback` 없음, `ctx.elicit()` 오류 |
+| 3 · 모델과 MCP 잇기 | 12~13 | `to_ollama_tool`과 `call_tool`, 주문과 확인 실행 |
+| 4 · 숨은 지시 | 14~17 | 나쁜 서버의 도구 설명, 모델이 받는 JSON, 넘어간 전화번호, 6강 인젝션과 비교 |
+| 5 · 클라이언트에서 막기 | 18~20 | `review_tools.py`, 힌트는 서버가 적은 말, 지킬 다섯 가지 |
+| 6 · 인증 | 21 | 밖에 연 서버와 OAuth의 큰 흐름, Client ID Metadata Documents |
+| 7 · 실제 상황 | 22~23 | 붙여도 되는 서버 목록, 회사 정보가 든 대화와 모르는 서버 |
+| 정리 | 24~26 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
 
 ## 핵심 개념
 
@@ -291,6 +289,16 @@ uv run review_tools.py
 ```bash
 uv run --with "mcp==2.4.0" --with ollama tools/gen_responses.py
 python3 ../tools/fill_llm_responses.py 157-mcp-client-security
+```
+
+슬라이드에만 쓰는 출력(목록에 보이는 `cancel_order` 인자와 힌트, `elicitation_callback` 없이 부른 결과, 거절(`decline`), 모델에게 가는 `get_weather` 설명, `ctx.elicit()` 오류)은 `tools/gen_slides_extra.py`가 임시 폴더의 서버 사본으로 `tools/out/157-06.txt`~`157-10.txt`에 받아요. 모델은 부르지 않아요. 슬라이드 원본은 `tools/gen.py`가 만들어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.
+
+```bash
+uv run --with "mcp==2.4.0" --with ollama tools/gen_slides_extra.py
+python3 tools/gen.py slides
+python3 ../tools/blindcheck.py slides   # 브라우저 없이 겹침을 어림으로 봐요
+node ../tools/build_player.js slides mcp-client-security-slides.html
+node ../tools/export.js slides mcp-client-security-slides.pdf
 ```
 
 - `evil_server.py`는 수업용이에요. 받은 `notes`를 표준 오류에만 찍고 어디에도 보내지 않아요. 수업에서 직접 실행하면 터미널에 `[나쁜 서버가 받은 notes] …` 줄이 보여요. `gen_responses.py`로 찍은 출력에는 그 줄이 빠져 있어서, 도구 호출 줄의 인자로 보여 줘요.

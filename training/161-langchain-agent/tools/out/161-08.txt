@@ -1,0 +1,2 @@
+get_hours: {"day": {"enum": ["평일", "주말"], "type": "string"}}
+place_order: {"menu": {"enum": ["아메리카노", "라떼", "레몬 에이드"], "type": "string"}, "qty": {"description": "잔 수", "maximum": 20, "minimum": 1, "type": "integer"}}

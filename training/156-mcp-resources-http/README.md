@@ -28,18 +28,16 @@
 
 ## 구성
 
-슬라이드는 출력을 채운 뒤 만들어요. 쪽 번호는 계획이에요.
-
 | 파트 | 쪽 | 내용 |
 | --- | :---: | --- |
-| 들어가기 | 3~5 | 도구만으로 부족한 때, 세 가지를 누가 고르나 |
-| 1 · 리소스 | 6~11 | `menu://today`, 주소 틀 `orders://{order_id}`, `ResourceNotFoundError`, 앱이 고른다는 뜻 |
-| 2 · 프롬프트 | 12~15 | `review_reply(review, tone)`, 필수와 선택 인자, 사람이 고르는 메뉴 |
-| 3 · HTTP로 열기 | 16~21 | `streamable-http`, `/mcp` 주소, 파이썬 클라이언트, `curl`로 한 줄 |
-| 4 · 세션이 없다는 것 | 22~27 | 서버 두 대, 상태는 인자와 저장소에, 헤더와 본문 맞추기 |
-| 5 · 비교와 오류 | 28~31 | stdio와 HTTP 비교표, 포트 겹침, 헤더 틀림 |
-| 6 · 실제 상황 | 32~34 | 사내 문서 리소스, 팀 공용 프롬프트, 사내망 HTTP 서버 |
-| 정리 | 35 | 한 장 요약 |
+| 1 · 들어가기 | 3~4 | 세 가지를 누가 고르나, 오늘 더할 것과 두 가지 여는 방법 |
+| 2 · 리소스 | 5~9 | `menu://today`와 `orders://{order_id}`, 목록 두 개와 읽기, 빈칸이 인자가 되는 주소 틀, 없는 주문의 `MCPError`, 앱이 고른다는 뜻 |
+| 3 · 프롬프트 | 10~13 | `review_reply(review, tone)`, `get_prompt`의 user 메시지, 필수 인자 빠짐과 `tone` 채우기, 사람이 고르는 순서 |
+| 4 · HTTP로 열기 | 14~17 | `streamable-http`와 시작 기록, `Client(URL)`, `curl`로 POST 한 번, 헤더와 본문이 다를 때 400 |
+| 5 · 세션이 없다는 것 | 18~20 | 서버 두 대에서 주문하고 찾기, 주문을 변수에 두면, 이어지는 정보를 둘 곳 |
+| 6 · 비교와 오류 | 21~23 | stdio와 HTTP 비교표, 포트 겹침, `/mcp`를 빠뜨린 `Not Found` |
+| 7 · 실제 상황 | 24~25 | 사내 문서·공용 요청문·시스템을 셋으로 나눠 열기, `127.0.0.1`과 `0.0.0.0` |
+| 정리 | 26~28 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
 
 ## 핵심 개념
 
@@ -246,6 +244,16 @@ content-type: application/json
 ```bash
 uv run --with "mcp==2.4.0" tools/gen_responses.py
 python3 ../tools/fill_llm_responses.py 156-mcp-resources-http
+```
+
+슬라이드에만 쓰는 출력(없는 주문 리소스와 프롬프트 필수 인자, `tone`을 채운 지시 줄, HTTP 서버 시작 기록, 같은 포트로 하나 더 켰을 때, `/mcp`를 빠뜨렸을 때, 주문을 변수에 둔 사본 두 대)은 `tools/gen_slides_extra.py`가 임시 폴더에서 `tools/out/156-05.txt`~`156-09.txt`로 받아요. 서버는 127.0.0.1의 8000번과 8001번에 켰다가 끝나면 모두 꺼요. 슬라이드 원본은 `tools/gen.py`가 만들어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.
+
+```bash
+uv run --with "mcp==2.4.0" tools/gen_slides_extra.py
+python3 tools/gen.py slides
+python3 ../tools/blindcheck.py slides   # 브라우저 없이 겹침을 어림으로 봐요
+node ../tools/build_player.js slides mcp-resources-http-slides.html
+node ../tools/export.js slides mcp-resources-http-slides.pdf
 ```
 
 - `gen_responses.py`가 서버 두 대를 켜고 끄며, `curl` 출력에서 날짜와 `server:` 줄은 지워요.

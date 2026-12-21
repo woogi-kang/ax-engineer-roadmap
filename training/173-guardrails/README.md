@@ -30,16 +30,14 @@
 
 ## 구성
 
-슬라이드는 응답을 채운 뒤 만들어요. 쪽 번호는 계획이에요.
-
 | 파트 | 쪽 | 내용 |
 | --- | :---: | --- |
-| 들어가기 | 3~5 | 손님 글에 섞여 오는 것, 겹겹이 막기 |
-| 1 · 들어가기 전에 가리기 | 6~9 | 정규식으로 전화번호·이메일 가리기, 조사까지 지우는 함정 |
-| 2 · 패턴 거르기 | 10~12 | 막힌 문장과 통과한 문장, 패턴은 보조 수단 |
-| 3 · 도구 권한 | 13~19 | 모델을 믿는 도구와 서버가 확인하는 도구, 취소는 사람 확인 |
-| 4 · PIIMiddleware | 20~23 | 입력과 도구 결과 가리기, `\b`가 한국어에서 놓치는 곳 |
-| 정리 | 24 | 층마다 막는 것 표 |
+| 1 · 들어가기 | 3~5 | "점검 중"이라는 말에 열린 남의 주문, 겹겹이 막기, 층마다 막는 것과 못 막는 것 |
+| 2 · 보내기 전에 가리기 | 6~8 | 정규식으로 전화번호·이메일 가리기, 가려 보낸 예약 문의, `\w`가 조사까지 지우는 함정 |
+| 3 · 패턴 거르기 | 9~10 | 인젝션 패턴 세 개, 막힌 문장과 통과한 문장 |
+| 4 · 도구 권한 | 11~15 | 모델을 믿는 도구, 서버가 손님 번호를 정하는 도구, 거절된 O-99, 취소는 사람 확인, 나가는 글 검사의 한계 |
+| 5 · PIIMiddleware | 16~19 | 입력과 도구 결과 가리기, `phone`의 `ValueError`, 놓친 이메일, `\b`가 한국어에서 놓치는 곳 |
+| 정리 | 20~22 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
 
 ## 핵심 개념
 
@@ -255,6 +253,16 @@ uv run pii_middleware.py
 ```bash
 uv run --with ollama --with langchain --with langchain-ollama tools/gen_responses.py
 python3 ../tools/fill_llm_responses.py 173-guardrails
+```
+
+슬라이드에만 쓰는 출력(`\w` 이메일 패턴, 한국어와 영어 문장에 쓴 `detect_email`, `phone`의 `ValueError`)은 `tools/gen_slides_extra.py`가 `tools/out/173-05.txt`~`173-07.txt`로 받아요. 모델은 부르지 않아요. 슬라이드 원본은 `tools/gen.py`가 만들어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.
+
+```bash
+uv run --with langchain tools/gen_slides_extra.py
+python3 tools/gen.py slides
+python3 ../tools/blindcheck.py slides   # 브라우저 없이 겹침을 어림으로 봐요
+node ../tools/build_player.js slides guardrails-slides.html
+node ../tools/export.js slides guardrails-slides.pdf
 ```
 
 - 응답은 2026-12-21 클라우드 작업 컴퓨터의 Ollama 0.40.25 컨테이너에서 받았어요. `order_agent.py`는 같은 설정으로 두 번 돌려 같은 결과를 확인했어요.

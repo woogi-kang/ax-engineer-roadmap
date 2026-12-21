@@ -1,0 +1,11 @@
+    46   4863 AGENTS.md
+   320 286860 training/CLAUDE.md
+   366 291723 total
+     3072 AGENTS.md (글자 수)
+   183410 training/CLAUDE.md (글자 수)
+## 작업 방식 (Claude와 강사 공통)
+## 폴더 규칙
+## 수업 규칙 (자료 내용)
+## 덱 만들기 흐름 (준비부터 배포까지)
+## 학습 사이트와 실습 칸
+## 한국어 글쓰기 지침 (korean-humanizer)

@@ -30,18 +30,16 @@
 
 ## 구성
 
-슬라이드는 응답을 채운 뒤 만들어요. 쪽 번호는 계획이에요.
-
 | 파트 | 쪽 | 내용 |
 | --- | :---: | --- |
-| 들어가기 | 3~5 | 1과목 코드와 나란히, 모양을 통일하는 까닭 |
-| 1 · 모델과 메시지 | 6~11 | `init_chat_model`, 메시지 객체, `AIMessage`, `usage_metadata`, 회사 바꾸기 |
-| 2 · 스트리밍 | 12~14 | `stream()`, 조각 단위, 화면에 흘려 보이기(1과목 7강으로) |
-| 3 · 프롬프트 틀 | 15~20 | `ChatPromptTemplate`, 빈칸, `prompt \| model`, `batch()` |
-| 4 · 구조화 출력 | 21~25 | `with_structured_output`, 1과목 5강과 비교, 검사 실패 |
-| 5 · 비교와 오류 | 26~29 | 1과목 코드와 줄 수, 빈칸 이름 틀림, 회사 패키지 빠짐 |
-| 6 · 실제 상황 | 30~32 | 모델을 설정 파일로 바꾸기, 팀 공용 프롬프트 틀 |
-| 정리 | 33 | 한 장 요약 |
+| 1 · 들어가기 | 3~4 | 1과목 `ollama.chat`과 나란히, 오늘의 부품 다섯 개 |
+| 2 · 모델과 메시지 | 5~7 | `AIMessage`, `SystemMessage`와 `HumanMessage`, `usage_metadata`와 `response_metadata` |
+| 3 · 스트리밍 | 8~9 | `stream()`의 조각, `AIMessageChunk`를 더해 답 하나로 |
+| 4 · 프롬프트 틀 | 10~13 | `ChatPromptTemplate`과 빈칸, 채운 메시지, `prompt \| model`, `batch()` |
+| 5 · 구조화 출력 | 14~16 | `with_structured_output`, 1과목 5강과 비교, 검사를 통과했지만 손님 말과 다른 주문 |
+| 6 · 비교와 오류 | 17~20 | 1과목 코드와 나란히, 빈칸 이름 틀림, 틀 안의 JSON 중괄호, 회사 패키지 빠짐 |
+| 7 · 실제 상황 | 21~22 | 모델 이름을 환경 변수로, 팀이 같이 쓰는 틀의 빈칸 확인 |
+| 정리 | 23~25 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
 
 ## 핵심 개념
 
@@ -189,6 +187,16 @@ python3 ../tools/fill_llm_responses.py 159-langchain-basics
 - 다른 회사 모델 이름은 덱을 만들 때 공식 문서에서 확인해 적어요. README에는 `모델 이름`으로 비워 뒀어요.
 - `MessagesPlaceholder`, 출력 파서, 비동기(`ainvoke`, `astream`), 캐시, 콜백은 2강에서 다루지 않아요. 추적은 7강에서 해요.
 - 문제 해결의 `KeyError`는 같은 날 실제로 낸 문구예요. 뒤에 중괄호를 두 번 쓰라는 안내와 문서 주소가 이어져요.
+
+슬라이드에만 쓰는 출력(채운 틀, 빈칸 이름과 중괄호의 `KeyError`, `response_metadata`, 조각을 더한 결과, 서른 잔 주문, 회사 패키지가 없을 때, `prompt | model`의 종류, 환경 변수로 고른 모델, `input_variables`)은 `tools/gen_slides_extra.py`가 `tools/out/159-05.txt`~`159-14.txt`로 받아요. 서른 잔 주문은 `ValidationError`를 보려던 실험인데, 모델이 3잔으로 읽어 검사를 통과했어요. 슬라이드 원본은 `tools/gen.py`가 만들고, 1과목 2강과 5강 코드는 그 강의 폴더에서 읽어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.
+
+```bash
+uv run --with langchain==1.7.0 --with langchain-ollama==1.2.0 tools/gen_slides_extra.py
+python3 tools/gen.py slides
+python3 ../tools/blindcheck.py slides   # 브라우저 없이 겹침을 어림으로 봐요
+node ../tools/build_player.js slides langchain-basics-slides.html
+node ../tools/export.js slides langchain-basics-slides.pdf
+```
 
 </details>
 

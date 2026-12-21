@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/tmp/rag/src/keyword.py", line 1, in <module>
+    from common import load_manual
+  File "/tmp/rag/src/common.py", line 1, in <module>
+    from pathlib import Path
+  File "/usr/lib/python3.13/pathlib/__init__.py", line 8, in <module>
+    from ._abc import *
+  File "/usr/lib/python3.13/pathlib/_abc.py", line 14, in <module>
+    import functools
+  File "/usr/lib/python3.13/functools.py", line 18, in <module>
+    from collections import namedtuple
+  File "/usr/lib/python3.13/collections/__init__.py", line 38, in <module>
+    from keyword import iskeyword as _iskeyword
+  File "/tmp/rag/src/keyword.py", line 1, in <module>
+    from common import load_manual
+ImportError: cannot import name 'load_manual' from 'common' (consider renaming '/tmp/rag/src/common.py' if it has the same name as a library you intended to import)

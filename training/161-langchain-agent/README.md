@@ -30,18 +30,16 @@
 
 ## 구성
 
-슬라이드는 응답을 채운 뒤 만들어요. 쪽 번호는 계획이에요.
-
 | 파트 | 쪽 | 내용 |
 | --- | :---: | --- |
-| 들어가기 | 3~5 | 1강 에이전트 다시 보기, 실제로 쓰려면 빠진 것 세 가지 |
-| 1 · `@tool` | 6~9 | 도구 객체, 이름·설명·입력, 직접 불러 보기 |
-| 2 · 에이전트 | 10~13 | `system_prompt`, 한 번에 도구 두 개, 메시지 기록 읽기 |
-| 3 · MCP 도구 불러오기 | 14~19 | `MultiServerMCPClient`, 서버는 따로 띄우기, 버전이 달라도 되는 까닭 |
-| 4 · 횟수 제한 | 20~24 | 미들웨어란, `run_limit`, `end`와 `continue` |
-| 5 · 사람 승인 | 25~30 | `interrupt_on`, 멈춤과 이어 가기, 승인과 거절, `orders.json` 확인 |
-| 6 · 실제 상황 | 31~33 | 결제·환불 도구, 승인 화면, 비용 폭주 막기 |
-| 정리 | 34 | 한 장 요약 |
+| 1 · 들어가기 | 3 | 1강 에이전트에 빠진 세 가지 |
+| 2 · `@tool` | 4~6 | 도구 객체, 이름·설명·입력, `invoke`로 부르기 |
+| 3 · 에이전트 | 7~9 | `system_prompt`, 한 번에 도구 두 개, 메시지 기록 읽기 |
+| 4 · MCP 도구 불러오기 | 10~13 | `MultiServerMCPClient`와 `ainvoke`, 불러온 도구 네 개, 따라온 스키마, 버전이 달라도 되는 까닭 |
+| 5 · 횟수 제한 | 14~17 | 미들웨어가 끼는 자리, `run_limit`, `end`와 `continue` |
+| 6 · 사람 승인 | 18~23 | `interrupt_on`과 체크포인터, `__interrupt__` 값, 결정 네 가지, 승인과 거절, `orders.json` 확인 |
+| 7 · 오류와 실제 상황 | 24~25 | 체크포인터 없이 이어 가기, 승인을 걸 도구 고르기 |
+| 정리 | 26~28 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
 
 ## 핵심 개념
 
@@ -306,6 +304,16 @@ python3 ../tools/fill_llm_responses.py 161-langchain-agent
 - 문제 해결의 오류 네 줄은 같은 날 실제로 낸 문구예요. 의존성 충돌 문구는 `uv pip compile`로 냈어요.
 - 3과목 5강의 도구 오염(tool poisoning) 이야기는 여기서도 그대로예요. 불러온 MCP 도구의 설명은 모델에 그대로 들어가니, 믿는 서버만 연결해요.
 - 그 밖의 미들웨어(개인정보 가리기 `PIIMiddleware`, 요약, 모델 바꾸기)는 6과목에서 다뤄요.
+
+슬라이드에만 쓰는 출력(`StructuredTool`과 함수처럼 부를 때의 오류, 불러온 MCP 도구의 스키마, 체크포인터 없이 이어 갈 때의 오류, `interrupt_on`이 붙이는 결정 목록, 멈췄을 때의 `__interrupt__` 값, 어댑터와 `mcp` 2.4.0의 의존성 충돌)은 `tools/gen_slides_extra.py`가 `tools/out/161-07.txt`~`161-12.txt`로 받아요. 주문은 승인 전에 멈춰서 `orders.json`은 생기지 않아요. 작업 컴퓨터에서는 `MCP_PYTHON`에 `mcp` 2.4.0이 설치된 가상 환경의 파이썬을 줘서 서버를 띄웠어요. 의존성 충돌 문구는 uv 0.11.32의 `uv pip compile`로 받았어요. 슬라이드 원본은 `tools/gen.py`가 만들어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.
+
+```bash
+uv run --with langchain==1.7.0 --with langchain-ollama==1.2.0 --with langchain-mcp-adapters==0.3.2 tools/gen_slides_extra.py
+python3 tools/gen.py slides
+python3 ../tools/blindcheck.py slides   # 브라우저 없이 겹침을 어림으로 봐요
+node ../tools/build_player.js slides langchain-agent-slides.html
+node ../tools/export.js slides langchain-agent-slides.pdf
+```
 
 </details>
 

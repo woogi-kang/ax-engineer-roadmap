@@ -1,0 +1,85 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-21T06:00:00Z"
+  },
+  "lists": "js",
+  "title": "LangSmith로 추적하고 평가하기",
+  "order": [
+    "cover",
+    "toc",
+    "blind",
+    "three",
+    "big",
+    "tracer",
+    "use",
+    "tree1",
+    "tree2",
+    "run_fields",
+    "env",
+    "dataset",
+    "evaluators",
+    "local_run",
+    "wrong",
+    "ls_eval",
+    "compare",
+    "pii_where",
+    "anonymizer",
+    "hidden",
+    "again",
+    "outside",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "들어가기",
+      "start": "blind"
+    },
+    "p2": {
+      "description": "실행 기록",
+      "start": "tracer"
+    },
+    "p3": {
+      "description": "LangSmith로 보내기",
+      "start": "env"
+    },
+    "p4": {
+      "description": "평가",
+      "start": "dataset"
+    },
+    "p5": {
+      "description": "LangSmith로 평가",
+      "start": "ls_eval"
+    },
+    "p6": {
+      "description": "개인정보 가리기",
+      "start": "pii_where"
+    },
+    "p7": {
+      "description": "실제 상황",
+      "start": "again"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

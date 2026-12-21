@@ -1,0 +1,3 @@
+rel, ingredient
+"CONTAINS", "밀"
+"CONTAINS", "달걀"

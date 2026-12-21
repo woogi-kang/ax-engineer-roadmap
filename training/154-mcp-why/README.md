@@ -31,18 +31,16 @@ uv add "mcp==2.4.0"
 
 ## 구성
 
-슬라이드는 출력을 채운 뒤 만들어요. 쪽 번호는 계획이에요.
-
 | 파트 | 쪽 | 내용 |
 | --- | :---: | --- |
-| 들어가기 | 3~6 | 같은 도구를 앱마다 다시 짜는 장면, N×M, USB-C 비유와 그 한계 |
-| 1 · 세 역할 | 7~11 | 호스트, 클라이언트, 서버. Claude Code가 호스트일 때 |
-| 2 · 서버가 주는 세 가지 | 12~16 | 도구(모델이 고름), 리소스(앱이 고름), 프롬프트(사람이 고름) |
-| 3 · 열 줄짜리 서버 | 17~21 | `MCPServer`, `@mcp.tool()`, stdio, 파이썬 클라이언트로 불러 보기 |
-| 4 · 오가는 말 보기 | 22~28 | JSON-RPC 한 줄, `server/discover`, `tools/list`, `tools/call`, `_meta` 봉투 |
-| 5 · 2026-07-28판 | 29~32 | 연결 절차와 세션이 없어진 까닭, 옛 방식으로 말을 걸면 |
-| 6 · 실제 상황 | 33~35 | GitHub·Slack·데이터베이스 서버, 회사 안 도구를 MCP로 열기 |
-| 정리 | 36 | 한 장 요약 |
+| 1 · 들어가기 | 3~5 | 앱마다 다시 짜는 연결 코드(3×3), 약속 하나로 3+3, MCP가 맞춰 주는 것과 아닌 것 |
+| 2 · 세 역할 | 6~7 | 호스트, 클라이언트, 서버, stdio로 서버를 하위 프로그램으로 켜기 |
+| 3 · 서버가 주는 세 가지 | 8~9 | 도구(모델), 리소스(앱), 프롬프트(사람), `server/discover`의 `capabilities` |
+| 4 · 열 줄짜리 서버 | 10~12 | `MCPServer`와 `@mcp.tool()`, `Client`로 목록 받고 부르기, 1.x `FastMCP` 오류 |
+| 5 · 오가는 말 보기 | 13~18 | `tee`로 엿보기, JSON-RPC 여섯 줄, `server/discover`, `tools/list`, `tools/call`, 서버의 `print()` |
+| 6 · 2026-07-28판 | 19~21 | 봉투 열쇠가 빠진 요청, `_meta` 없는 옛 요청과 `initialize`, 세션이 없어진 까닭 |
+| 7 · 실제 상황 | 22~23 | 쓰는 서비스마다 서버 붙이기, 회사 주문 시스템을 MCP로 열기 |
+| 정리 | 24~26 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
 
 ## 핵심 개념
 
@@ -194,6 +192,16 @@ echo '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}' | uv run serve
 ```bash
 uv run --with "mcp==2.4.0" tools/gen_responses.py
 python3 ../tools/fill_llm_responses.py 154-mcp-why
+```
+
+슬라이드에만 쓰는 출력(옛 방식 `initialize` 뒤의 답, 서버에서 `print()`를 했을 때와 `stderr`로 보냈을 때, 1.x `FastMCP` 불러오기 오류)은 `tools/gen_slides_extra.py`가 `tools/out/154-05.txt`~`154-08.txt`로 받아요. 고친 서버는 임시 폴더의 사본이라 `src/`는 그대로예요. 슬라이드 원본은 `tools/gen.py`가 만들어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.
+
+```bash
+uv run --with "mcp==2.4.0" tools/gen_slides_extra.py
+python3 tools/gen.py slides
+python3 ../tools/blindcheck.py slides   # 브라우저 없이 겹침을 어림으로 봐요
+node ../tools/build_player.js slides mcp-why-slides.html
+node ../tools/export.js slides mcp-why-slides.pdf
 ```
 
 - 출력은 2026-12-21 클라우드 작업 컴퓨터에서 `mcp` 2.4.0(지원 판: 2024-11-05~2025-11-25 연결 절차 방식, 2026-07-28 봉투 방식)으로 실제로 실행해 옮겼어요. `clientInfo`의 `"name":"mcp","version":"0.1.0"`은 SDK가 붙이는 기본값이에요.

@@ -1,0 +1,84 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-21T06:00:00Z"
+  },
+  "lists": "js",
+  "title": "임베딩과 유사도",
+  "order": [
+    "cover",
+    "toc",
+    "miss",
+    "big",
+    "show",
+    "embed_code",
+    "embed_out",
+    "two_models",
+    "arrows2d",
+    "cosine_code",
+    "dot_steps",
+    "scale",
+    "sim_code",
+    "sim_out",
+    "rank_all",
+    "vs_table",
+    "dog",
+    "trap",
+    "e_models",
+    "x_cases",
+    "x_next",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "들어가기",
+      "start": "miss"
+    },
+    "p2": {
+      "description": "임베딩 만들기",
+      "start": "show"
+    },
+    "p3": {
+      "description": "가깝다는 뜻",
+      "start": "arrows2d"
+    },
+    "p4": {
+      "description": "문장 찾기",
+      "start": "sim_code"
+    },
+    "p5": {
+      "description": "낱말 검색과 비교",
+      "start": "vs_table"
+    },
+    "p6": {
+      "description": "함정과 오류",
+      "start": "trap"
+    },
+    "p7": {
+      "description": "실제 상황",
+      "start": "x_cases"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

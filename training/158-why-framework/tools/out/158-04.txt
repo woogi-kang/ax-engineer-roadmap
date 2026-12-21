@@ -1,0 +1,19 @@
+{
+  "type": "function",
+  "function": {
+    "name": "get_price",
+    "description": "메뉴 이름을 받아 가격을 알려 줘요.",
+    "parameters": {
+      "properties": {
+        "menu": {
+          "description": "메뉴 이름. 아메리카노, 라떼, 레몬 에이드 중 하나예요.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "menu"
+      ],
+      "type": "object"
+    }
+  }
+}

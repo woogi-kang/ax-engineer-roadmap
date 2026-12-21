@@ -1,0 +1,12 @@
+주문 내용 요약:
+
+- 메뉴: 라떼 (2잔), 레몬 에이드 (1잔)  
+- 옵션: 라떼는 얼음 적게  
+
+이 메뉴는 아메리카노, 라떼, 레몬 에이드 중에서 제시된 항목에 모두 포함되어 있어 올바릅니다.
+---
+1 validation error for Order
+  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='주문 내용 요약:\n\...있어 올바릅니다.', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid
+---
+error_count: 1

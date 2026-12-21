@@ -36,18 +36,16 @@ docker start vdb
 
 ## 구성
 
-슬라이드는 응답을 채운 뒤 만들어요. 쪽 번호는 계획이에요.
-
 | 파트 | 쪽 | 내용 |
 | --- | :---: | --- |
-| 들어가기 | 3~5 | RAG 과목 코드 다시 보기, 부품 세 개(저장소, 리트리버, 체인) |
-| 1 · 넣기 | 6~11 | `PGEngine`, 표 만들기, `Document`, `add_documents` |
-| 2 · 표 열어 보기 | 12~14 | `\d lc_chunks`, RAG 4강 표와 비교, 인덱스 |
-| 3 · 찾기 | 15~20 | `similarity_search_with_score`, 같은 거리, `filter` |
-| 4 · 답하기 | 21~26 | `as_retriever`, 자료 칸 만들기, 구조화 출력 |
-| 5 · 비교와 오류 | 27~30 | 직접 짠 코드와 나란히, 표 없음 오류, 해요체 이탈 |
-| 6 · 실제 상황 | 31~33 | 저장소 바꿔 끼우기, 손으로 짠 SQL이 나은 때 |
-| 정리 | 34 | 한 장 요약 |
+| 1 · 들어가기 | 3~4 | RAG 4강 코드 다시 보기, 부품 세 개(저장소, 리트리버, 체인) |
+| 2 · 넣기 | 5~7 | `store.py`의 연결과 표 만들기, `Document`, `add_documents` |
+| 3 · 표 열어 보기 | 8~10 | `\d lc_chunks`, `SELECT`로 읽은 줄, RAG 4강 표와 비교 |
+| 4 · 찾기 | 11~15 | `similarity_search_with_score`, RAG 4강과 같은 거리, 애기 질문, `filter`와 `WHERE`, 칸이 아닌 꼬리표로 거르기 |
+| 5 · 답하기 | 16~20 | `as_retriever`, 자료 칸 만들기, 모델이 받는 글, 네 질문의 답, 해요체 이탈 |
+| 6 · 비교와 오류 | 21~23 | RAG 과목 코드와 나란히, 표 없음, `vdb` 꺼짐 |
+| 7 · 실제 상황 | 24~25 | 저장소 바꿔 끼우기(`InMemoryVectorStore`), 손으로 짠 SQL이 나은 때 |
+| 정리 | 26~28 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
 
 ## 핵심 개념
 
@@ -272,6 +270,17 @@ python3 ../tools/fill_llm_responses.py 160-langchain-rag
 - `langchain-postgres` 0.0.19는 `pgvector` 파이썬 패키지 0.3.6을 함께 설치해요. RAG 과목에서 쓴 0.5.1과 다르니 같은 프로젝트에 섞지 말고 강의 폴더마다 따로 설치해요.
 - 문제 해결의 `ValueError`와 `OperationalError`는 같은 날 실제로 낸 문구예요. 꼬리표 칸에 없는 이름으로 거르면 빈 목록이 나오는 것, `add_documents`를 두 번 하면 같은 글자가 두 줄 들어가는 것도 확인했어요.
 - 문서 불러오기(loader)와 글자 나누기(text splitter) 부품은 다루지 않아요. 조각 나누기는 RAG 3강의 `chunks.py`를 그대로 써서 결과를 비교하기 쉽게 했어요.
+
+슬라이드에만 쓰는 출력(표가 없을 때와 `vdb`가 꺼졌을 때의 오류, `psql`로 읽은 줄, 리트리버 종류와 주차 질문의 조각, 칸이 아닌 꼬리표로 거르기, 채운 프롬프트, `InMemoryVectorStore`로 바꾼 결과)은 `tools/gen_slides_extra.py`가 `tools/out/160-05.txt`~`160-11.txt`로 받아요. `lc_chunks` 표는 읽기만 해요. 슬라이드 원본은 `tools/gen.py`가 만들고, RAG 4·5·6강의 코드와 출력은 그 강의 폴더에서 읽어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.
+
+```bash
+docker start vdb
+uv run --with langchain==1.7.0 --with langchain-ollama==1.2.0 --with langchain-postgres==0.0.19 --with "psycopg[binary]" tools/gen_slides_extra.py
+python3 tools/gen.py slides
+python3 ../tools/blindcheck.py slides   # 브라우저 없이 겹침을 어림으로 봐요
+node ../tools/build_player.js slides langchain-rag-slides.html
+node ../tools/export.js slides langchain-rag-slides.pdf
+```
 
 </details>
 

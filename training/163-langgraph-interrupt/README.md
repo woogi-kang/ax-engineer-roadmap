@@ -34,18 +34,16 @@ uv add langgraph-checkpoint-postgres "psycopg[binary]"
 
 ## 구성
 
-슬라이드는 응답을 채운 뒤 만들어요. 쪽 번호는 계획이에요.
-
 | 파트 | 쪽 | 내용 |
 | --- | :---: | --- |
-| 들어가기 | 3~5 | 5강 답글의 말투 문제, 사람이 끼어들 자리 |
-| 1 · 멈추기 | 6~10 | `interrupt()`, 넘기는 값, `__interrupt__`, `get_state().next` |
-| 2 · 이어 가기 | 11~15 | `Command(resume=…)`, 승인·고치기·거절, 게시 기록 |
-| 3 · DB에 저장 | 16~21 | `PostgresSaver`, `setup()`, 두 프로그램으로 나눠 실행, 저장 표 열어 보기 |
-| 4 · 다시 실행 함정 | 22~25 | 노드가 처음부터 다시 실행, 알림 두 번, 노드 나누기 |
-| 5 · 비교와 오류 | 26~28 | 4강 미들웨어와 비교, `thread_id` 틀림, DB 꺼짐 |
-| 6 · 실제 상황 | 29~31 | 결재 흐름, 환불 승인, 며칠 뒤 이어 가기 |
-| 정리 | 32 | 한 장 요약 |
+| 1 · 들어가기 | 3~5 | 5강 답글의 말투 문제, 사장님이 고를 노드, 멈추고 이어 가는 큰 그림 |
+| 2 · 멈추기 | 6~9 | 노드 셋과 `build(checkpointer)`, `interrupt()`, `__interrupt__`의 값, `get_state()`의 `values`와 `next` |
+| 3 · 이어 가기 | 10~12 | `Command(resume=…)`와 결정마다 돌려주는 값, 승인과 고치기, 거절과 `posted.json` |
+| 4 · DB에 저장 | 13~16 | 새 프로그램에서 비는 메모리 체크포인터, `PostgresSaver`와 `setup()`, 다른 프로그램에서 이어 가기, 저장 표 네 개 |
+| 5 · 다시 실행 함정 | 17~19 | 멈춘 노드를 첫 줄부터 다시 실행, 알림 두 번, 노드 나누기 |
+| 6 · 비교와 오류 | 20~22 | 4강 미들웨어와 비교, 멈춘 적 없는 `thread_id`의 `KeyError`, DB 연결 실패 |
+| 7 · 실제 상황 | 23~24 | 환불 요청마다 `thread_id`, 다른 프로그램의 승인함에서 하나만 승인 |
+| 정리 | 25~27 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
 
 ## 핵심 개념
 
@@ -283,6 +281,17 @@ python3 ../tools/fill_llm_responses.py 163-langgraph-interrupt
 - 문제 해결의 오류 문구는 같은 날 실제로 낸 문구예요.
 - 한 노드에 `interrupt()`를 여러 번 쓰는 경우, 비동기 `AsyncPostgresSaver`, 오래된 기록 지우기, 시간 되돌리기(`get_state_history`)는 다루지 않아요. 실제 승인 화면은 FastAPI 과목 뒤 미니 프로젝트에서 붙여요.
 - "현업에서는" 링크: /ax/workflow
+
+슬라이드에만 쓰는 출력(`__interrupt__`와 `get_state()` 그대로 찍기, 새 프로그램의 빈 메모리 체크포인터, 오류 두 가지, 환불 승인함)은 `tools/gen_slides_extra.py`가 `tools/out/163-07.txt`~`163-13.txt`로 받아요. 이미 받은 칸은 건너뛰어요. 환불 예제는 `refund-1`~`refund-3` 기록만 쓰고 받은 뒤 지워서, 163-06의 표 출력이 그대로 나와요. DB 연결 실패(163-11)는 다른 사람이 쓰는 `vdb`를 끄지 않으려고 아무 서버도 없는 5433번 포트로 받았어요. 첫 장은 5강의 실제 출력(5강 폴더의 `tools/out/162-01.txt`)을 다시 써요. 슬라이드 원본은 `tools/gen.py`가 만들어요.
+
+```bash
+docker start vdb
+uv run --with langchain==1.7.0 --with langchain-ollama==1.2.0 --with langgraph-checkpoint-postgres==3.3.0 --with "psycopg[binary]" tools/gen_slides_extra.py
+python3 tools/gen.py slides
+python3 ../tools/blindcheck.py slides   # 브라우저 없이 겹침을 어림으로 봐요
+node ../tools/build_player.js slides langgraph-interrupt-slides.html
+node ../tools/export.js slides langgraph-interrupt-slides.pdf
+```
 
 </details>
 
