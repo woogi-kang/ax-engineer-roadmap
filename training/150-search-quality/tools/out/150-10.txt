@@ -1,0 +1,4 @@
+psycopg.errors.UndefinedFunction: function word_similarity(unknown, text) does not exist
+LINE 2:              WHERE word_similarity($1, content) > 0.3
+                           ^
+HINT:  No function matches the given name and argument types. You might need to add explicit type casts.

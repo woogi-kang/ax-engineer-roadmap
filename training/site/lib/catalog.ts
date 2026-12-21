@@ -19,6 +19,7 @@ export const subjects: { key: Subject; name: string; logo?: LogoKey }[] = [
   { key: "supabase", name: "Supabase", logo: "supabase" },
   { key: "firebase", name: "Firebase", logo: "firebase" },
   { key: "fastapi", name: "FastAPI", logo: "fastapi" },
+  { key: "ai", name: "AI · LLM", logo: "python" },
 ];
 
 const aliases: Record<LogoKey, string> = {
@@ -45,7 +46,7 @@ function inSubject(c: Chapter, tools: LogoKey[], key: Subject) {
     case "html": return c.trackKey === "web" && !tools.includes("js");
     case "js": return tools.includes("js");
     case "db": return c.trackKey === "db" || tools.includes("postgresql") || tools.includes("mysql");
-    case "py": return c.trackKey === "py" || tools.includes("python");
+    case "py": return c.trackKey === "py" || (tools.includes("python") && c.trackKey !== "ai");
     case "gh": return c.trackKey === "gh" || tools.includes("github");
     case "fastapi": return c.stageTitle === "FastAPI" || tools.includes("fastapi");
     default: return key === c.trackKey;

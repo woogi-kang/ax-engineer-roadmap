@@ -1,0 +1,7 @@
+질문 | 뜻으로 1등 | 글자로 1등 | 섞어서 1~3등
+스콘 | seats.md#1 | allergy.md#2 | allergy.md#2, seats.md#1, points.md#1
+2만 원 | allergy.md#1 | groups.md#3 | groups.md#3, allergy.md#1, groups.md#2
+테라스 | seats.md#1 | seats.md#3 | seats.md#3, seats.md#1, allergy.md#1
+10분 | groups.md#1 | refund.md#1 | groups.md#1, refund.md#1, hours.md#2
+라스트 오더 | hours.md#2 | (없음) | hours.md#2, groups.md#1, points.md#2
+영수증 없어도 환불 | refund.md#2 | seats.md#1 | refund.md#2, seats.md#1, refund.md#3

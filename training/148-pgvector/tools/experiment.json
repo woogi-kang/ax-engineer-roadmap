@@ -1,0 +1,17 @@
+{
+  "page": 21,
+  "name": "코사인용 인덱스로 직선 거리(<->)를 찾으면 어떻게 될까?",
+  "why": "HNSW 인덱스는 만들 때 고른 거리(vector_cosine_ops면 <=>)로 찾을 때만 쓸 수 있어요.",
+  "labels": ["찾는 연산자", "EXPLAIN의 찾는 방법"],
+  "frames": [
+    ["다 훑기를 그대로 둘 때", ["<=>", "Seq Scan, Sort"], "줄이 18개뿐이라 다 훑는 쪽이 더 싸요."],
+    ["다 훑기를 끈 뒤", ["<=>", "Index Scan using chunks_embedding_idx"], "만든 인덱스를 써요."],
+    ["다 훑기를 끈 뒤", ["<->", "Seq Scan, Disabled: true"], "쓸 수 있는 인덱스가 없어서 꺼 둔 방법으로 다 훑어요."]
+  ],
+  "ask": "chunks 표에 vector_cosine_ops로 HNSW 인덱스를 만들고 다 훑기를 껐어요. ORDER BY embedding <-> 질문 벡터로 찾으면 EXPLAIN에 무엇이 나올까요?",
+  "answer": "Seq Scan (Disabled: true)",
+  "wrong": "Index Scan",
+  "hint": "vector_cosine_ops는 코사인 거리 <=>를 위한 인덱스예요. <->는 직선 거리예요.",
+  "try": "다 훑기를 끄지 않고 <=>로 찾으면, 줄이 18개뿐인 표에서 PostgreSQL은 인덱스를 쓸까요?",
+  "check": "쓰지 않아요. Seq Scan으로 18줄을 다 읽고 Sort로 세워요. 다 읽는 비용(cost 1.22)이 더 싸서예요. 줄이 많아지면 같은 SQL이 저절로 인덱스를 골라요."
+}

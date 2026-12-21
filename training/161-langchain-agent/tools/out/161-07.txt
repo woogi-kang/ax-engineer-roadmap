@@ -1,0 +1,4 @@
+>>> type(get_price).__name__
+'StructuredTool'
+>>> get_price("라떼")
+TypeError: 'StructuredTool' object is not callable

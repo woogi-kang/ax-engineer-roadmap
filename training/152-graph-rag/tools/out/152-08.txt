@@ -1,0 +1,12 @@
+menu, rel, ingredient, source
+"라떼", "CAN_SWAP", "귀리 음료", "allergy.md#1"
+"바닐라 라떼", "CAN_SWAP", "귀리 음료", "allergy.md#1"
+"라떼", "CONTAINS", "우유", "allergy.md#1"
+"바닐라 라떼", "CONTAINS", "우유", "allergy.md#1"
+"스콘", "CONTAINS", "달걀", "allergy.md#2"
+"스콘", "CONTAINS", "밀", "allergy.md#2"
+"아몬드 쿠키", "CONTAINS", "견과류", "allergy.md#2"
+"치즈 케이크", "CONTAINS", "달걀", "allergy.md#2"
+"치즈 케이크", "CONTAINS", "밀", "allergy.md#2"
+"레몬 에이드", "MAY_CONTAIN", "우유", "allergy.md#3"
+"아메리카노", "MAY_CONTAIN", "우유", "allergy.md#3"

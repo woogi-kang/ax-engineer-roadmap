@@ -1,0 +1,12 @@
+Model
+    architecture        qwen3
+    parameters          4.0B
+    context length      262144
+    embedding length    2560
+    quantization        Q4_K_M
+    template source     gguf_chat_template
+
+  Capabilities
+    tools
+    thinking
+    completion

@@ -1,0 +1,86 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-21T06:00:00Z"
+  },
+  "lists": "js",
+  "title": "왜 프레임워크인가",
+  "order": [
+    "cover",
+    "toc",
+    "raw",
+    "two_codes",
+    "bigpic",
+    "run_agent",
+    "msg_types",
+    "init",
+    "agent_call",
+    "schema",
+    "loop_inside",
+    "graph",
+    "swap",
+    "calls",
+    "limits",
+    "deep_error",
+    "map",
+    "deps",
+    "old",
+    "moved",
+    "spot_old",
+    "when",
+    "pin",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "들어가기",
+      "start": "raw"
+    },
+    "p2": {
+      "description": "같은 일, 두 코드",
+      "start": "run_agent"
+    },
+    "p3": {
+      "description": "대신해 주는 것",
+      "start": "schema"
+    },
+    "p4": {
+      "description": "가려지는 것",
+      "start": "calls"
+    },
+    "p5": {
+      "description": "세 도구의 지도",
+      "start": "map"
+    },
+    "p6": {
+      "description": "1.0에서 바뀐 것",
+      "start": "old"
+    },
+    "p7": {
+      "description": "언제 무엇을",
+      "start": "when"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

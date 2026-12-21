@@ -1,0 +1,13 @@
+                  List of tables
+ Schema |         Name          | Type  |  Owner   
+--------+-----------------------+-------+----------
+ public | checkpoint_blobs      | table | postgres
+ public | checkpoint_migrations | table | postgres
+ public | checkpoint_writes     | table | postgres
+ public | checkpoints           | table | postgres
+(4 rows)
+
+ thread_id | count 
+-----------+-------
+ review-42 |     5
+(1 row)

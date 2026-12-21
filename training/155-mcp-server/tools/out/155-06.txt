@@ -1,0 +1,159 @@
+{
+  "tools": [
+    {
+      "name": "get_price",
+      "description": "메뉴 이름을 받아 가격을 알려 줘요. 메뉴는 아메리카노, 라떼, 레몬 에이드예요.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "menu": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "menu"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_hours",
+      "description": "평일 또는 주말의 영업시간을 알려 줘요.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "day": {
+            "enum": [
+              "평일",
+              "주말"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "day"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "place_order",
+      "description": "주문을 하나 받아 저장하고, 주문 번호와 합계를 돌려줘요.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "menu": {
+            "enum": [
+              "아메리카노",
+              "라떼",
+              "레몬 에이드"
+            ],
+            "type": "string"
+          },
+          "qty": {
+            "description": "잔 수",
+            "maximum": 20,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "menu",
+          "qty"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string"
+          },
+          "menu": {
+            "type": "string"
+          },
+          "qty": {
+            "type": "integer"
+          },
+          "total": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "order_id",
+          "menu",
+          "qty",
+          "total"
+        ],
+        "title": "Order"
+      }
+    },
+    {
+      "name": "find_order",
+      "description": "주문 번호(예: A1)로 주문을 찾아요.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "order_id"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string"
+          },
+          "menu": {
+            "type": "string"
+          },
+          "qty": {
+            "type": "integer"
+          },
+          "total": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "order_id",
+          "menu",
+          "qty",
+          "total"
+        ],
+        "title": "Order"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    }
+  ]
+}

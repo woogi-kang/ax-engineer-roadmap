@@ -1,0 +1,2 @@
+== traces_plain.jsonl: 전화번호 3번, <전화번호> 0번
+== traces_hidden.jsonl: 전화번호 0번, <전화번호> 3번

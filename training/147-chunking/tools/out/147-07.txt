@@ -1,0 +1,3 @@
+'\n\n' in text: True
+조각 수: 3
+replace 뒤 조각 수: 3

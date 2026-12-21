@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "~/llm-cafe/main.py", line 1, in <module>
+    import ollama
+ModuleNotFoundError: No module named 'ollama'

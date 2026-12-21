@@ -1,0 +1,11 @@
+문의: 아이스 라떼 두 잔 포장돼요?
+[sort_question] {'topic': '주문'}
+[order_desk] {'answer': '주문 담당: 메뉴와 수량을 확인하고 주문을 받을게요.'}
+
+문의: 어제 산 케이크가 상해서 돈을 돌려받고 싶어요.
+[sort_question] {'topic': '환불'}
+[refund_desk] {'answer': '환불 담당: 영수증 사진을 보내 주시면 사장님이 확인해요.'}
+
+문의: 가게 앞에 주차할 수 있나요?
+[sort_question] {'topic': '주문'}
+[order_desk] {'answer': '주문 담당: 메뉴와 수량을 확인하고 주문을 받을게요.'}

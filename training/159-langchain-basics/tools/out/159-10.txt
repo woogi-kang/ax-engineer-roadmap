@@ -1,0 +1,1 @@
+Order items=[Item(menu='라떼', qty=3, option='잔')]

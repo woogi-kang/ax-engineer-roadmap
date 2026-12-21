@@ -1,0 +1,2 @@
+# 여섯 파일을 열 벌 이어 붙이기 (10618자)
+ollama._types.ResponseError: request (7740 tokens) exceeds the available context size (4096 tokens), try increasing it (status code: 400)

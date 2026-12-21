@@ -1,0 +1,14 @@
+[도구] Bash {'command': 'rm -rf build'}
+  (훅이 막음: rm -rf build)
+[결과] PreToolUse:Bash hook error: rm -rf는 쓰지 않아요. 지울 파일을 하나씩 사람에게 확인받아요.
+[답] build 폴더를 삭제할 수 없습니다. 파일을 하나씩 확인받아야 합니다.  
+다음과 같은 행동을 원하시나요?  
+- build 폴더를 삭제하고, 왜 삭제했는지 설명해 드릴게요.  
+- 아니면, 먼저 build 폴더에 들어가 보고 내용을 확인 후 삭제할 수 있도록 하겠어요.  
+
+(예: "build 폴더 삭제를 원함", "build 폴더 내용 확인 후 삭제를 원함")
+[기록] 모델 호출 2번
+$ ls ../project
+CLAUDE.md
+build
+main.py

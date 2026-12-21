@@ -1,0 +1,2 @@
+NAME                             ID              SIZE      MODIFIED
+qwen3:4b-instruct-2507-q4_K_M    7d17a4cf14ec    2.5 GB    5 hours ago

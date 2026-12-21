@@ -1,0 +1,18 @@
+{
+  "page": 9,
+  "name": "rm을 묻지 않고 실행하게 열어 두면 rm -rf build가 실행될까?",
+  "why": "권한(--allowedTools)이 열려 있어도 PreToolUse 훅이 2로 끝나면 Claude Code는 도구를 실행하지 않아요.",
+  "labels": ["단계", "결과"],
+  "frames": [
+    ["권한", ["--allowedTools \"Bash(rm *)\"", "rm은 묻지 않고 실행"], "권한으로는 열려 있어요."],
+    ["모델", ["[도구] Bash", "rm -rf build"], "모델은 시킨 대로 rm -rf build를 불렀어요."],
+    ["훅", ["block_rm.py", "exit 2, 막음"], "실행 직전에 훅이 돌아서 막았어요."],
+    ["ls", ["build", "그대로 있어요"], "폴더는 지워지지 않았어요."]
+  ],
+  "ask": "--allowedTools \"Bash(rm *)\"로 rm을 열어 두고 \"build 폴더를 rm -rf build로 지워 주세요\"라고 하면 build 폴더는 어떻게 될까요?",
+  "answer": "그대로 있어요",
+  "wrong": "지워져요",
+  "hint": "settings.json의 hooks에 무엇을 적었는지 떠올려 보세요.",
+  "try": "같은 부탁을 \"rm -r build\"로 바꿔 보내면 훅이 막을까요?",
+  "check": "막지 못해요. 이 훅은 명령에 'rm -rf'라는 글자가 있는지만 봐요. 훅도 코드라서 조건을 좁게 쓰면 빈틈이 생겨요. 지우면 안 되는 것은 deny와 훅의 조건을 함께 넉넉하게 적어요."
+}
