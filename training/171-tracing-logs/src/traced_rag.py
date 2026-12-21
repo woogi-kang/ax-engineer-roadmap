@@ -1,0 +1,72 @@
+import json
+import time
+import uuid
+
+import ollama
+import psycopg
+from opentelemetry import trace
+from pgvector import Vector
+from pgvector.psycopg import register_vector
+
+from rag import MODEL, Answer, build_prompt, check
+from search import DSN, EMBED_MODEL
+from telemetry import show_trace, tracer
+
+LOG_FILE = "requests.jsonl"
+
+
+def answer(conn, question: str, model: str = MODEL) -> dict:
+    """RAG 5강의 answer()를 단계마다 구간으로 나눠 재요."""
+    request_id = uuid.uuid4().hex[:8]
+    record = {"request_id": request_id, "question_chars": len(question), "model": model}  # 질문 글자는 남기지 않아요
+    start = time.perf_counter()
+    with tracer.start_as_current_span("rag.answer") as root:
+        root.set_attribute("request.id", request_id)
+        try:
+            with tracer.start_as_current_span("embed"):
+                vector = ollama.embed(model=EMBED_MODEL, input=question).embeddings[0]
+            with tracer.start_as_current_span("db.search") as span:
+                rows = conn.execute(
+                    "SELECT source, no, content, embedding <=> %s AS distance FROM chunks ORDER BY distance LIMIT 3",
+                    (Vector(vector),),
+                ).fetchall()
+                span.set_attribute("rows", len(rows))
+            with tracer.start_as_current_span("llm.generate") as span:
+                response = ollama.chat(
+                    model=model,
+                    messages=[{"role": "user", "content": build_prompt(question, rows)}],
+                    format=Answer.model_json_schema(),
+                    options={"temperature": 0, "seed": 7},
+                )
+                span.set_attribute("tokens.input", response.prompt_eval_count)
+                span.set_attribute("tokens.output", response.eval_count)
+            with tracer.start_as_current_span("validate") as span:
+                result = Answer.model_validate_json(response.message.content)
+                problems = check(result, [f"{source}#{no}" for source, no, _, _ in rows])
+                span.set_attribute("problems", len(problems))
+            record.update(status="ok", sources=result.sources, problems=problems,
+                          tokens_in=response.prompt_eval_count, tokens_out=response.eval_count)
+        except Exception as error:  # 실패해도 기록은 남겨요
+            root.record_exception(error)
+            root.set_status(trace.Status(trace.StatusCode.ERROR, type(error).__name__))
+            record.update(status="error", error=f"{type(error).__name__}: {str(error)[:80]}")
+        record["latency_ms"] = round((time.perf_counter() - start) * 1000)
+        record["trace_id"] = format(root.get_span_context().trace_id, "032x")[:12]
+        trace_id = root.get_span_context().trace_id
+
+    with open(LOG_FILE, "a", encoding="utf-8") as f:
+        f.write(json.dumps(record, ensure_ascii=False) + "\n")
+    show_trace(trace_id)
+    return record
+
+
+
+if __name__ == "__main__":
+    with psycopg.connect(DSN) as conn:
+        register_vector(conn)
+        for question in ["와이파이 비밀번호는 어디서 봐요?", "주차할 곳 있어요?"]:
+            print(f"== {question}")
+            print(json.dumps(answer(conn, question), ensure_ascii=False))
+            print()
+        print("== 받지 않은 모델로 보낸 요청")
+        print(json.dumps(answer(conn, "생일인 달에 할인이 있나요?", model="qwen3:14b"), ensure_ascii=False))
