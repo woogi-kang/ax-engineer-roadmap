@@ -163,6 +163,7 @@ python3 ../tools/fill_llm_responses.py 158-why-framework
 - 응답은 2026-12-21 클라우드 작업 컴퓨터의 Ollama 0.40.25 컨테이너에서 받았어요. 모델 파일은 Ollama 라이브러리 대신 Docker Hub `ai/qwen3:4b-instruct-2507-q4_K_M`(같은 Qwen3 4B Instruct 2507 Q4_K_M GGUF)이에요. Mac에서 라이브러리 모델로 다시 돌리면 답 글자가 조금 다를 수 있어요.
 - `langchain-classic`의 사용법, LCEL(`|`로 잇기), LangChain 바깥의 다른 프레임워크(LlamaIndex, Pydantic AI 등)는 1강에서 다루지 않아요. 다른 프레임워크는 /ax/agent-frameworks로 연결해요.
 - 문제 해결의 두 오류 문구는 같은 날 실제로 확인했어요(패키지를 숨긴 채 불러 보기, 닫힌 포트로 불러 보기).
+- "현업에서는" 링크: /ax/agent-frameworks
 
 </details>
 

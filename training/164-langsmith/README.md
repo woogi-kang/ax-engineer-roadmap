@@ -290,6 +290,7 @@ python3 ../tools/fill_llm_responses.py 164-langsmith
 - 화면 이름, 요금, 무료 한도는 자주 바뀌어서 README에 적지 않았어요. 덱을 만들 때 공식 문서와 맞춰요.
 - LLM이 채점하는 평가 함수(LLM-as-judge)는 RAG 7강에서 했으니 여기서는 규칙 검사 두 개만 써요. 프롬프트 관리(Prompt Hub), 사용자 피드백, 온라인 평가는 다루지 않아요.
 - `LocalTracer`는 수업용으로 줄인 코드예요. 실제로는 LangSmith를 쓰거나, 6과목 2강의 추적과 로그로 이어 가요.
+- "현업에서는" 링크: /ax/operations
 
 </details>
 

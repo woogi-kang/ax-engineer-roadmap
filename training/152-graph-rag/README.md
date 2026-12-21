@@ -325,6 +325,7 @@ python3 ../tools/fill_llm_responses.py 152-graph-rag
 - 버전: 이미지 `neo4j:2026.11`(Neo4j Community 2026.11.0, 공식 이미지), 파이썬 `neo4j` 6.4.1, `pgvector/pgvector:pg18`, `ollama` 0.6.5, 서버 Ollama 0.40.25(2026-12-21).
 - 응답은 2026-12-21 클라우드 작업 컴퓨터의 Ollama 0.40.25 컨테이너에서 받았어요. 모델 파일은 Ollama 라이브러리 대신 Docker Hub `ai/qwen3:4b-instruct-2507-q4_K_M`(같은 Qwen3 4B Instruct 2507 Q4_K_M GGUF)이에요. Mac에서 라이브러리 모델로 다시 돌리면 답 글자가 조금 다를 수 있어요.
 - 모델이 질문을 Cypher로 바꾸게 하기(Text2Cypher), 커뮤니티 요약을 만드는 Microsoft GraphRAG 방식, 그래프와 벡터를 한 데이터베이스에 두기(Neo4j 벡터 인덱스), LangChain의 그래프 도구는 8강에서 다루지 않아요. Text2Cypher는 모델이 쓴 쿼리를 그대로 실행하는 위험이 있어서 도구 호출과 MCP 과목에서 권한과 함께 다뤄요.
+- "현업에서는" 링크: /ax/graph-rag
 
 </details>
 

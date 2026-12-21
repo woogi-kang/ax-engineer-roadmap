@@ -326,6 +326,7 @@ python3 ../tools/fill_llm_responses.py 148-pgvector
 - pgvector 이미지는 공식 이미지가 아니라 pgvector 개발진이 올린 이미지예요. training/CLAUDE.md에 예외로 적어요(31강의 `traefik/whoami`와 같은 방식).
 - 임베딩 모델 문서는 검색 질문 앞에 지시 문장을 붙이라고 권하지만, 이 과목은 2강부터 질문을 그대로 넣어요. 6강에서 결과를 비교할 때 한 번 보여 줄 수 있어요.
 - 데이터 관리(백업, 마이그레이션), IVFFlat 인덱스, `halfvec`, 여러 조건으로 거르기(6강), FastAPI에 붙이기는 4강에서 다루지 않아요.
+- "현업에서는" 링크: /ax/vector-rag
 
 </details>
 

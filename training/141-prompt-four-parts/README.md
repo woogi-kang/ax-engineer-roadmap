@@ -214,6 +214,7 @@ python3 ../tools/fill_llm_responses.py 141-prompt-four-parts
 - 응답은 2026-12-21 클라우드 작업 컴퓨터의 Ollama 0.40.25 컨테이너에서 받았어요. 모델 파일은 Ollama 라이브러리 대신 Docker Hub `ai/qwen3:4b-instruct-2507-q4_K_M`(같은 Qwen3 4B Instruct 2507 Q4_K_M GGUF)이에요. Mac에서 라이브러리 모델로 다시 돌리면 답 글자가 조금 다를 수 있어요.
 - 141-02는 141-01 결과에서 `분류:` 줄을 읽어 만든 표예요(gen_responses.py가 만들어요).
 - 프롬프트 패턴의 근거는 Anthropic과 OpenAI의 공식 프롬프트 가이드(역할, 명확한 지시, 구분 표시, 예시)예요. 덱을 만들 때 각 문서의 최신 판을 다시 열어 확인하고 링크를 덱 노트에 적어요.
+- "현업에서는" 링크: /ax/prompting
 
 </details>
 

@@ -219,6 +219,7 @@ python3 ../tools/fill_llm_responses.py 149-rag-answer
 - 응답은 2026-12-21 클라우드 작업 컴퓨터의 Ollama 0.40.25 컨테이너에서 받았어요. 모델 파일은 Ollama 라이브러리 대신 Docker Hub `ai/qwen3:4b-instruct-2507-q4_K_M`(같은 Qwen3 4B Instruct 2507 Q4_K_M GGUF)이에요. Mac에서 라이브러리 모델로 다시 돌리면 답 글자가 조금 다를 수 있어요.
 - 임베딩은 Docker Hub `ai/qwen3-embedding:0.6b-q8_0` GGUF로 만든 `qwen3-embedding:0.6b`, 저장소는 `pgvector/pgvector:pg18`(pgvector 1.0.0)이에요.
 - 거리 기준으로 조각을 거르기(예: 0.6보다 멀면 버리기), 대화 이어 가며 답하기, 스트리밍, FastAPI에 붙이기는 5강에서 다루지 않아요. 거리 거르기는 6강, 화면에 붙이기는 1과목 7강과 미니 프로젝트에서 해요.
+- "현업에서는" 링크: /ax/knowledge
 
 </details>
 

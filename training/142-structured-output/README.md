@@ -268,6 +268,7 @@ python3 ../tools/fill_llm_responses.py 142-structured-output
 - `ValidationError` 두 줄은 클라우드 작업 컴퓨터에서 Pydantic 2.14.4로 직접 검사해 옮겼어요(2026-12-21).
 - 버전: `pydantic` 2.14.4, `ollama`(파이썬) 0.6.5, 서버 Ollama 0.40.25.
 - 응답은 2026-12-21 클라우드 작업 컴퓨터의 Ollama 0.40.25 컨테이너에서 받았어요. 모델 파일은 Ollama 라이브러리 대신 Docker Hub `ai/qwen3:4b-instruct-2507-q4_K_M`(같은 Qwen3 4B Instruct 2507 Q4_K_M GGUF)이에요. Mac에서 라이브러리 모델로 다시 돌리면 답 글자가 조금 다를 수 있어요.
+- "현업에서는" 링크: /ax/models
 
 </details>
 

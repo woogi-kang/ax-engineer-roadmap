@@ -142,6 +142,7 @@ python3 ../tools/fill_llm_responses.py 147-chunking
 - `data/manual`은 1강과 같은 파일이에요. 1강 쪽을 고치면 여기도 맞춰요.
 - 응답은 2026-12-21 클라우드 작업 컴퓨터의 Ollama 0.40.25 컨테이너에서 받았어요. 모델 파일은 Ollama 라이브러리 대신 Docker Hub `ai/qwen3:4b-instruct-2507-q4_K_M`(같은 Qwen3 4B Instruct 2507 Q4_K_M GGUF)이에요. Mac에서 라이브러리 모델로 다시 돌리면 답 글자가 조금 다를 수 있어요.
 - 임베딩은 Docker Hub `ai/qwen3-embedding:0.6b-q8_0` GGUF로 만든 `qwen3-embedding:0.6b`로 받았어요. 라이브러리 모델과 숫자가 조금 다를 수 있어요.
+- "현업에서는" 링크: /ax/ingestion
 
 </details>
 

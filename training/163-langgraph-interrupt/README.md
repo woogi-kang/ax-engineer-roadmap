@@ -282,6 +282,7 @@ python3 ../tools/fill_llm_responses.py 163-langgraph-interrupt
 - 고친 답글 "다음 달부터 2층 자리를 넓혀요"는 예제로 지어낸 문장이에요.
 - 문제 해결의 오류 문구는 같은 날 실제로 낸 문구예요.
 - 한 노드에 `interrupt()`를 여러 번 쓰는 경우, 비동기 `AsyncPostgresSaver`, 오래된 기록 지우기, 시간 되돌리기(`get_state_history`)는 다루지 않아요. 실제 승인 화면은 FastAPI 과목 뒤 미니 프로젝트에서 붙여요.
+- "현업에서는" 링크: /ax/workflow
 
 </details>
 

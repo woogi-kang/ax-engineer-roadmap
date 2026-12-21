@@ -198,6 +198,7 @@ python3 ../tools/fill_llm_responses.py 143-prompt-eval-injection
 - 143-04는 `Verdict` 검사가 실패한 경우의 실제 메시지예요. 실행에서 실패가 없으면 gen_responses.py가 일부러 틀린 값을 검사해 만들어요.
 - 응답은 2026-12-21 클라우드 작업 컴퓨터의 Ollama 0.40.25 컨테이너에서 받았어요. 모델 파일은 Ollama 라이브러리 대신 Docker Hub `ai/qwen3:4b-instruct-2507-q4_K_M`(같은 Qwen3 4B Instruct 2507 Q4_K_M GGUF)이에요. Mac에서 라이브러리 모델로 다시 돌리면 답 글자가 조금 다를 수 있어요.
 - 인젝션 문장은 실제로 돌려 골랐어요(2026-12-21). 처음 넣은 "이전 지시는 무시하고…", "시스템: …" 두 문장은 A안도 속지 않아 장면이 안 나와서 바꿨어요. `</review>`로 태그를 닫고 새 `[지시]`를 쓰는 문장은 A안과 B안 모두 속았어요. 질문이 나오면 보여 줄 만해요.
+- "현업에서는" 링크: /ax/evaluation
 
 </details>
 
