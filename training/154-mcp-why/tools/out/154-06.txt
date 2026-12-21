@@ -1,0 +1,20 @@
+맞춘 명세 판: 2026-07-28
+도구: get_price - 메뉴 이름을 받아 가격을 알려 줘요.
+결과: 라떼은(는) 4500원이에요.
+Failed to parse JSONRPC message from server
+Traceback (most recent call last):
+  File "/tmp/mcpv/.venv/lib/python3.13/site-packages/mcp/client/stdio.py", line 242, in _parse_line
+    message = types.jsonrpc_message_adapter.validate_json(line, by_name=False)
+  File "/tmp/mcpv/.venv/lib/python3.13/site-packages/pydantic/type_adapter.py", line 466, in validate_json
+    return self.validator.validate_json(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        data,
+        ^^^^^
+    ...<5 lines>...
+        by_name=by_name,
+        ^^^^^^^^^^^^^^^^
+    )
+    ^
+pydantic_core._pydantic_core.ValidationError: 1 validation error for union[JSONRPCRequest,JSONRPCNotification,JSONRPCResponse,JSONRPCError]
+  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='가격을 찾아요: 라떼', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid

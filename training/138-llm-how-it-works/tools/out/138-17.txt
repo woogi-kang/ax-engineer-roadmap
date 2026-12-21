@@ -1,0 +1,6 @@
+temperature 1.5 · 1번째: 13500
+temperature 1.5 · 2번째: 13500
+temperature 1.5 · 3번째: 13500
+temperature 0 · 1번째: 13500
+temperature 0 · 2번째: 13500
+temperature 0 · 3번째: 13500

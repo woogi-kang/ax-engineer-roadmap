@@ -1,0 +1,7 @@
++------+
+| menu |
++------+
++------+
+
+0 rows
+ready to start consuming query after 11 ms, results consumed after another 1 ms

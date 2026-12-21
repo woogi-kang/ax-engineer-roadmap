@@ -1,0 +1,3 @@
+{ "items": [ { "menu": "라떼", "qty": 3 } ] }
+---
+Order2(items=[Item2(menu='라떼', qty=3, option='')])

@@ -1,0 +1,9 @@
+CREATE EXTENSION
+   source   | no | score 
+------------+----+-------
+ allergy.md |  2 |  0.67
+ allergy.md |  3 |  0.00
+ allergy.md |  1 |  0.00
+(3 rows)
+
+NOTICE:  extension "pg_trgm" already exists, skipping

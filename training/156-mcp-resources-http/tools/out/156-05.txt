@@ -1,0 +1,4 @@
+orders://A9 → MCPError: A9 주문이 없어요.
+review_reply 인자 없이 → MCPError: Missing required arguments: {'review'}
+tone을 채우면 →
+아래 손님 리뷰에 정중하게 사과하며 두 문장으로 답글을 써요. 메뉴 가격은 menu://today 자료만 보고 말해요.

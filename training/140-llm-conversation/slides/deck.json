@@ -1,0 +1,79 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-21T06:00:00Z"
+  },
+  "lists": "js",
+  "title": "대화 이어 가기",
+  "order": [
+    "cover",
+    "toc",
+    "forget",
+    "forget_code",
+    "big",
+    "talk",
+    "chat_run",
+    "chat_wrong",
+    "system",
+    "tokens",
+    "tokens_long",
+    "window",
+    "trim",
+    "keep2",
+    "keep_cmp",
+    "app",
+    "e_role",
+    "e_noanswer",
+    "x_menu",
+    "x_summary",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "들어가기",
+      "start": "forget"
+    },
+    "p2": {
+      "description": "세 역할",
+      "start": "talk"
+    },
+    "p3": {
+      "description": "쌓을수록 늘어나는 토큰",
+      "start": "tokens"
+    },
+    "p4": {
+      "description": "잘라 내기",
+      "start": "trim"
+    },
+    "p5": {
+      "description": "비교와 오류",
+      "start": "app"
+    },
+    "p6": {
+      "description": "실제 상황",
+      "start": "x_menu"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

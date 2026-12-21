@@ -1,0 +1,16 @@
+== 주문 1 ==
+멈춤: place_order {'menu': '라떼', 'qty': 2}
+사장님 결정: approve
+[tool] {"order_id":"A1","menu":"라떼","qty":2,"total":9000}
+[ai] 주문이 완료되었습니다!  
+주문 번호: A1  
+메뉴: 라떼 2잔  
+합계: 9000원  
+
+주문 확인이 완료되었습니다. 😊
+
+== 주문 2 ==
+멈춤: place_order {'menu': '라떼', 'qty': 2}
+사장님 결정: reject
+[tool] User rejected the tool call for `place_order` with reason: 지금은 재료가 떨어졌어요.
+[ai] 재료가 부족해서 라떼를 주문할 수 없네요. 다른 메뉴로 변경해도 돼요? 아메리카노나 레몬 에이드이면 도와드릴게요!

@@ -1,0 +1,10 @@
+{
+  "place_order": {
+    "allowed_decisions": [
+      "approve",
+      "edit",
+      "reject",
+      "respond"
+    ]
+  }
+}

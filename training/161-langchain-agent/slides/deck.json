@@ -1,0 +1,88 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-21T06:00:00Z"
+  },
+  "lists": "js",
+  "title": "에이전트와 도구",
+  "order": [
+    "cover",
+    "toc",
+    "gaps",
+    "tool_deco",
+    "show_tools",
+    "not_callable",
+    "system_prompt",
+    "agent_run",
+    "read_log",
+    "mcp_code",
+    "mcp_run",
+    "mcp_schema",
+    "versions",
+    "middleware",
+    "limits_code",
+    "limit_end",
+    "limit_continue",
+    "hitl_code",
+    "interrupt_value",
+    "decisions",
+    "approve_run",
+    "reject_run",
+    "orders_json",
+    "e_checkpointer",
+    "x_readonly",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "들어가기",
+      "start": "gaps"
+    },
+    "p2": {
+      "description": "@tool",
+      "start": "tool_deco"
+    },
+    "p3": {
+      "description": "에이전트",
+      "start": "system_prompt"
+    },
+    "p4": {
+      "description": "MCP 도구 불러오기",
+      "start": "mcp_code"
+    },
+    "p5": {
+      "description": "횟수 제한",
+      "start": "middleware"
+    },
+    "p6": {
+      "description": "사람 승인",
+      "start": "hitl_code"
+    },
+    "p7": {
+      "description": "오류와 실제 상황",
+      "start": "e_checkpointer"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

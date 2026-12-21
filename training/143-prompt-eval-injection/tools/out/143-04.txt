@@ -1,0 +1,1 @@
+`1 validation error for Verdict label   Input should be '좋음', '나쁨' or '섞임' [type=literal_error, input_value='긍정', input_type=str]`

@@ -1,0 +1,5 @@
+ollama version is 0.40.25
+pulling b72accf9724e: 100% ▕██████████████████▏  487 B
+verifying sha256 digest
+writing manifest
+success

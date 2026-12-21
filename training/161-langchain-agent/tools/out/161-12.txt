@@ -1,0 +1,6 @@
+  × No solution found when resolving dependencies:
+  ╰─▶ Because langchain-mcp-adapters>=0.3.2 depends on mcp>=1.24.0,<2.0.0
+      and you require langchain-mcp-adapters==0.3.2, we can conclude that you
+      require mcp>=1.24.0,<2.0.0.
+      And because you require mcp==2.4.0, we can conclude that your
+      requirements are unsatisfiable.

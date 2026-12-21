@@ -1,0 +1,14 @@
+{
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+    {
+      "function": {
+        "name": "get_price",
+        "arguments": {
+          "menu": "라떼"
+        }
+      }
+    }
+  ]
+}

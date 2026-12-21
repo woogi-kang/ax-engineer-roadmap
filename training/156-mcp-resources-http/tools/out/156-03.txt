@@ -1,0 +1,5 @@
+HTTP/1.1 200 OK
+content-length: 353
+content-type: application/json
+
+{"jsonrpc":"2.0","id":1,"result":{"cacheScope":"private","contents":[{"mimeType":"application/json","text":"{\"\uc544\uba54\ub9ac\uce74\ub178\": 4000, \"\ub77c\ub5bc\": 4500, \"\ub808\ubaac \uc5d0\uc774\ub4dc\": 5000}","uri":"menu://today"}],"resultType":"complete","ttlMs":0,"_meta":{"io.modelcontextprotocol/serverInfo":{"name":"cafe","version":""}}}}

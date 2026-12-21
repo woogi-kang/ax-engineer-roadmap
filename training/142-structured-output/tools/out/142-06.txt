@@ -1,0 +1,18 @@
+{
+  "items": [
+    {
+      "menu": "라떼",
+      "qty": 2,
+      "option": "얼음 적게"
+    },
+    {
+      "menu": "레몬 에이드",
+      "qty": 1,
+      "option": ""
+    }
+  ]
+}
+---
+Order(items=[Item(menu='라떼', qty=2, option='얼음 적게'), Item(menu='레몬 에이드', qty=1, option='')])
+---
+라떼 2

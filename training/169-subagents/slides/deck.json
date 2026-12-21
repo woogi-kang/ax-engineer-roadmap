@@ -1,0 +1,79 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-21T06:00:00Z"
+  },
+  "lists": "js",
+  "title": "서브에이전트와 멀티 에이전트",
+  "order": [
+    "cover",
+    "toc",
+    "fill",
+    "picture",
+    "job",
+    "agent_md",
+    "env",
+    "mark",
+    "solo",
+    "delegate",
+    "windows",
+    "tokens",
+    "when",
+    "fix",
+    "fix_why",
+    "agent_def",
+    "sdk_run",
+    "evidence",
+    "shapes",
+    "path",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "들어가기",
+      "start": "fill"
+    },
+    "p2": {
+      "description": "서브에이전트 만들기",
+      "start": "agent_md"
+    },
+    "p3": {
+      "description": "혼자와 맡기기",
+      "start": "solo"
+    },
+    "p4": {
+      "description": "권한 줄이기",
+      "start": "fix"
+    },
+    "p5": {
+      "description": "코드로 정하기",
+      "start": "agent_def"
+    },
+    "p6": {
+      "description": "나눌까 말까",
+      "start": "shapes"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

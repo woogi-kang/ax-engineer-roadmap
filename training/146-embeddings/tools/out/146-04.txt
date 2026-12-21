@@ -1,0 +1,1 @@
+`` ollama._types.ResponseError: This server does not support embeddings. Start it with `--embeddings` (status code: 501) ``

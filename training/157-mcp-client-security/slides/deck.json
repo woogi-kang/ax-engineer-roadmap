@@ -1,0 +1,86 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-21T06:00:00Z"
+  },
+  "lists": "js",
+  "title": "클라이언트와 보안",
+  "order": [
+    "cover",
+    "toc",
+    "hook",
+    "big",
+    "ask_code",
+    "cancel_tool",
+    "cancel_run",
+    "wire",
+    "round_trip",
+    "no_answer",
+    "old_elicit",
+    "to_ollama",
+    "agent_run",
+    "evil_code",
+    "model_sees",
+    "poisoned",
+    "why_follow",
+    "review",
+    "hints",
+    "rules",
+    "oauth",
+    "x_list",
+    "x_mix",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "들어가기",
+      "start": "hook"
+    },
+    "p2": {
+      "description": "사람에게 되묻기",
+      "start": "ask_code"
+    },
+    "p3": {
+      "description": "모델과 MCP 잇기",
+      "start": "to_ollama"
+    },
+    "p4": {
+      "description": "숨은 지시",
+      "start": "evil_code"
+    },
+    "p5": {
+      "description": "클라이언트에서 막기",
+      "start": "review"
+    },
+    "p6": {
+      "description": "인증",
+      "start": "oauth"
+    },
+    "p7": {
+      "description": "실제 상황",
+      "start": "x_list"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

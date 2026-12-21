@@ -1,0 +1,6 @@
+[경고] Ignoring 2 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["~/cafe-app"].hasTrustDialogAccepted: true in ~/.claude.json.
+[시작] 쓸 수 있는 도구 4개
+[도구] mcp__cafe__get_price {"menu": "레몬 에이드"}
+[결과] {"result":"레몬 에이드은(는) 5000원이에요."}
+[답] 레몬 에이드은(는) 5000원이에요.
+[기록] 모델 호출 2번, 마지막 입력 4,883토큰

@@ -1,0 +1,17 @@
+<section id="cover" data-transition="fade" style="background:#1D2330;color:#F6F5F1;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">
+<p style="font-size:28px;font-weight:700;color:#7FD3D9;letter-spacing:2px">풀스택 AI/AX 엔지니어 · LLM 운영 2강</p>
+<h1 id="cov-h1" data-build-in="slam order 1" style="max-width:900px;font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1;word-break:keep-all">추적과 로그</h1>
+<p style="max-width:900px;font-size:38px;line-height:1.45;color:#BFC6D4;word-break:keep-all">요청 하나는 구간으로 나눠 재고,<br>모든 요청은 한 줄씩 남겨요</p>
+<p data-build-in="rise order 1" data-delay="0" style="position:absolute;left:1120px;top:290px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;font-weight:700;color:#DCE6FF;white-space:pre">rag.answer</p>
+<div data-build-in="wipe order 2" data-delay="0" style="position:absolute;left:1120px;top:334px;width:539px;height:20px;border-radius:6px;background:#C4B2FF"></div>
+<p data-build-in="rise order 1" data-delay="80" style="position:absolute;left:1150px;top:382px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;font-weight:700;color:#DCE6FF;white-space:pre">embed</p>
+<div data-build-in="wipe order 2" data-delay="90" style="position:absolute;left:1120px;top:426px;width:6px;height:20px;border-radius:6px;background:#8B949E"></div>
+<p data-build-in="rise order 1" data-delay="160" style="position:absolute;left:1150px;top:474px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;font-weight:700;color:#DCE6FF;white-space:pre">db.search</p>
+<div data-build-in="wipe order 2" data-delay="180" style="position:absolute;left:1125px;top:518px;width:6px;height:20px;border-radius:6px;background:#8B949E"></div>
+<p data-build-in="rise order 1" data-delay="240" style="position:absolute;left:1150px;top:566px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;font-weight:700;color:#DCE6FF;white-space:pre">llm.generate</p>
+<div data-build-in="wipe order 2" data-delay="270" style="position:absolute;left:1125px;top:610px;width:533px;height:20px;border-radius:6px;background:#C4B2FF"></div>
+<p data-build-in="rise order 1" data-delay="320" style="position:absolute;left:1150px;top:658px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;font-weight:700;color:#DCE6FF;white-space:pre">validate</p>
+<div data-build-in="wipe order 2" data-delay="360" style="position:absolute;left:1659px;top:702px;width:6px;height:20px;border-radius:6px;background:#8B949E"></div>
+<p data-build-in="fade order 3" style="position:absolute;left:1120px;top:770px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;font-weight:700;color:#C4B2FF">4,143ms 중 4,103ms</p>
+<aside>손님이 답이 너무 늦다고 하거나 엉뚱한 답이 나왔다고 하면, 그 요청 한 번에 무슨 일이 있었는지 다시 볼 수 있어야 해요. 오늘은 RAG 5강에서 만든 답하기를 임베딩, 찾기, 모델, 검사 네 단계로 나눠 시간을 재요. 오른쪽 막대가 오늘 실제로 잰 요청 하나예요. 4초 남짓 중 거의 전부가 모델 부르기였어요. 그리고 요청마다 JSON 한 줄을 남겨서 실패율과 느린 요청을 셈하고, 그 기록에 손님 글을 남기지 않는 방법도 봐요.</aside>
+</section>

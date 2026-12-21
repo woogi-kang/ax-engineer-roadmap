@@ -1,0 +1,11 @@
+          show_trgm           
+------------------------------
+ {0xd906aa,0xebdfe8,0x06f4a2}
+(1 row)
+
+   source   | no | score 
+------------+----+-------
+ allergy.md |  1 |  0.14
+ hours.md   |  1 |  0.14
+ seats.md   |  2 |  0.14
+(3 rows)

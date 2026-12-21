@@ -1,0 +1,76 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-21T06:00:00Z"
+  },
+  "lists": "js",
+  "title": "추적과 로그",
+  "order": [
+    "cover",
+    "toc",
+    "slow",
+    "trace_vs_log",
+    "big",
+    "setup",
+    "span_code",
+    "tree",
+    "attrs",
+    "two_req",
+    "error_span",
+    "no_try",
+    "record_code",
+    "jsonl",
+    "keep_out",
+    "ids",
+    "analyze_code",
+    "analyze_out",
+    "median",
+    "exporters",
+    "tools_cmp",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "들어가기",
+      "start": "slow"
+    },
+    "p2": {
+      "description": "구간 재기",
+      "start": "setup"
+    },
+    "p3": {
+      "description": "요청 기록",
+      "start": "record_code"
+    },
+    "p4": {
+      "description": "기록 읽기",
+      "start": "analyze_code"
+    },
+    "p5": {
+      "description": "실제 상황",
+      "start": "exporters"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

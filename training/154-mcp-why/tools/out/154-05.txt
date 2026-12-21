@@ -1,0 +1,2 @@
+{"jsonrpc":"2.0","id":1,"result":{"capabilities":{"prompts":{"listChanged":false},"resources":{"listChanged":false,"subscribe":false},"tools":{"listChanged":false}},"protocolVersion":"2025-11-25","serverInfo":{"name":"cafe","version":""}}}
+{"jsonrpc":"2.0","id":2,"result":{"tools":[{"description":"메뉴 이름을 받아 가격을 알려 줘요.","inputSchema":{"properties":{"menu":{"type":"string"}},"required":["menu"],"type":"object"},"name":"get_price","outputSchema":{"properties":{"result":{"type":"string"}},"required":["result"],"type":"object"}}]}}

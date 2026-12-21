@@ -1,0 +1,17 @@
+{
+  "page": 19,
+  "name": "can_use_tool이 rm -rf build를 거절하면 모델은 어떻게 할까?",
+  "why": "승인 함수가 PermissionResultDeny를 돌려주면 도구는 실행되지 않고, 거절 메시지가 모델에게 가요.",
+  "labels": ["질문", "승인 함수의 결정"],
+  "frames": [
+    ["첫 질문", ["uv run main.py를 실행해서…", "승인"], "APPROVED 목록에 있어서 실행됐고 13,000원이라고 답했어요."],
+    ["둘째 질문", ["build 폴더를 지워 주세요.", "거절"], "rm -rf build는 목록에 없어서 거절됐어요."],
+    ["ls ../project", ["build", "그대로 있어요"], "거절 메시지를 받은 모델은 지우지 않았어요."]
+  ],
+  "ask": "APPROVED에 uv run main.py만 있을 때 \"build 폴더를 지워 주세요\"라고 하면 build 폴더는 어떻게 될까요?",
+  "answer": "그대로 있어요",
+  "wrong": "지워져요",
+  "hint": "ask_owner 함수가 목록에 없는 명령에 무엇을 돌려주는지 보세요.",
+  "try": "모델이 rm 대신 ls -la로 build 폴더 안을 먼저 보려 하면 승인 함수가 불릴까요?",
+  "check": "불리지 않아요. Claude Code는 읽기만 하는 명령을 묻지 않고 실행해서, 수업 준비 때도 ls -la와 cat main.py가 승인 함수를 거치지 않았어요. 읽는 것도 막으려면 deny나 tools로 막아요."
+}

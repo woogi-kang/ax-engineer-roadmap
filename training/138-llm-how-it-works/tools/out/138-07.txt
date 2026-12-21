@@ -1,0 +1,6 @@
+temperature 0 · 1번째: 바닐리아
+temperature 0 · 2번째: 바닐리아
+temperature 0 · 3번째: 바닐리아
+temperature 1.2 · 1번째: 자몽시원
+temperature 1.2 · 2번째: 바나나 브라운지
+temperature 1.2 · 3번째: 라벤더 민트

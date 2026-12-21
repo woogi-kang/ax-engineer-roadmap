@@ -1,0 +1,13 @@
+== 우유가 들어가거나 섞일 수 있는 메뉴 ==
+  {'menu': '라떼', 'relation': 'CONTAINS', 'source': 'allergy.md#1'}
+  {'menu': '바닐라 라떼', 'relation': 'CONTAINS', 'source': 'allergy.md#1'}
+  {'menu': '레몬 에이드', 'relation': 'MAY_CONTAIN', 'source': 'allergy.md#3'}
+  {'menu': '아메리카노', 'relation': 'MAY_CONTAIN', 'source': 'allergy.md#3'}
+
+== 우유 대신 바꿀 수 있는 메뉴 ==
+  {'menu': '라떼', 'swap': '귀리 음료', 'source': 'allergy.md#1'}
+  {'menu': '바닐라 라떼', 'swap': '귀리 음료', 'source': 'allergy.md#1'}
+
+== 밀과 달걀이 모두 들어간 메뉴 ==
+  {'menu': '치즈 케이크'}
+  {'menu': '스콘'}
