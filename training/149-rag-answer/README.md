@@ -200,7 +200,7 @@ def check(result: Answer, given: list[str]) -> list[str]:
 | 출처에 `seats.md` 대신 `자리와 편의 시설`처럼 다른 이름이 와요 | 자료 칸에 `id`를 안 붙였거나, 지시에서 무엇을 적을지 말하지 않았어요 | `<doc id="파일#번호">`로 감싸고 "자료의 id를 sources에 적어요"라고 써요 |
 | 매뉴얼에 있는 내용인데 "없다"고 해요 | `search()`가 맞는 조각을 3등 안에 못 가져왔어요 | 4강 `search.py`로 그 질문의 조각을 먼저 확인해요. 찾기 문제면 6강에서 고쳐요 |
 | 답에 모델이 원래 알던 내용이 섞여요 | "자료만 보고"가 없어요 | 지시 칸 첫 줄에 넣어요 |
-| `psycopg.errors.UndefinedTable: relation "chunks" does not exist` | 4강의 `chunks` 표를 만들지 않았거나 컨테이너를 새로 만들었어요 | `uv run store.py`를 먼저 실행해요 |
+| `psycopg.ProgrammingError: vector type not found in the database` | 컨테이너를 새로 만들어 `vector` 확장과 4강의 `chunks` 표가 없어요 | 4강대로 확장을 켜고 `uv run store.py`를 먼저 실행해요 |
 
 ## 강사용
 

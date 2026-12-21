@@ -140,7 +140,6 @@ uv run similarity.py
 | --- | --- | --- |
 | `ollama._types.ResponseError: model 'qwen9-embedding:0.6b' not found (status code: 404)` | 임베딩 모델을 받지 않았어요 | `ollama pull qwen3-embedding:0.6b` |
 | `` ollama._types.ResponseError: This server does not support embeddings. Start it with `--embeddings` (status code: 501) `` | 대화 모델(`qwen3:4b-instruct-2507-q4_K_M`)에 `embed()`를 불렀어요 | 임베딩은 `qwen3-embedding:0.6b`로 만들어요 |
-| `ZeroDivisionError: float division by zero` | 빈 문장을 임베딩해서 벡터 길이가 0이에요 | 빈 문장을 빼고 보내요 |
 | 저장해 둔 벡터와 점수가 이상하게 낮아요 | 저장할 때와 질문할 때 임베딩 모델이 달라요 | 같은 모델로 다시 만들어요 |
 
 ## 강사용

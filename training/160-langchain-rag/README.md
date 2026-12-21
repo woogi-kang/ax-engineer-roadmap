@@ -202,7 +202,7 @@ def answer(question: str) -> Answer:
     return chain.invoke({"docs": text, "question": question, "not_found": NOT_FOUND})
 ```
 
-프롬프트 틀의 지시 세 줄은 RAG 5강과 같아요. "없음" 문장은 `{not_found}` 빈칸으로 넣었어요.
+프롬프트 틀의 지시는 RAG 5강과 거의 같아요. 역할 줄은 system 메시지로 옮겼어요. "없음" 문장은 `{not_found}` 빈칸으로 넣었어요.
 
 ```bash
 uv run rag_chain.py
