@@ -1,6 +1,6 @@
 // 챕터마다 다루는 도구의 로고를 정해요. 브라우저 쪽 컴포넌트도 쓰니 node 모듈을 쓰지 않아요.
 // assets/logos/ 원본은 devicon(MIT), uv는 Simple Icons(CC0), 데이터베이스는 Lucide(ISC)예요.
-// scripts/copy-assets.mjs에서 HTML5, React, Next.js, Supabase, Firebase 로고도 Simple Icons로 만들어요.
+// scripts/copy-assets.mjs에서 HTML5, React, Next.js, Supabase, Firebase, FastAPI 로고도 Simple Icons로 만들어요.
 // 도구를 가리키는 데만 쓰고 모양과 색을 바꾸지 않아요(이용 안내에 적어 둬요).
 
 import type { TrackName } from "./meta";
@@ -33,6 +33,7 @@ export const LOGOS = {
   nextjs: { title: "Next.js", file: "nextdotjs" },
   supabase: { title: "Supabase", file: "supabase" },
   firebase: { title: "Firebase", file: "firebase" },
+  fastapi: { title: "FastAPI", file: "fastapi" },
   claude: { title: "Claude Code", file: "claude" },
 } as const;
 export type LogoKey = keyof typeof LOGOS;
@@ -65,7 +66,7 @@ const BY_CHAPTER: Record<string, LogoKey> = {
 
 // 강의 번호가 달라지거나 새 강의가 들어와도 폴더 이름으로 세부 기술을 식별해요.
 const BY_PREFIX: Record<string, LogoKey> = {
-  html: "html", css: "css", js: "js", vite: "vite", ts: "ts", tailwind: "tailwind", react: "react", next: "nextjs", nextjs: "nextjs", supabase: "supabase", firebase: "firebase",
+  html: "html", css: "css", js: "js", vite: "vite", ts: "ts", tailwind: "tailwind", react: "react", next: "nextjs", nextjs: "nextjs", supabase: "supabase", firebase: "firebase", fastapi: "fastapi",
 };
 export function extraLogos(dir: string): LogoKey[] {
   if (dir === "terminal-path-help") return ["terminal"];
@@ -90,6 +91,7 @@ const BY_TRACK: Record<TrackName, LogoKey> = {
   "Next.js": "nextjs",
   Supabase: "supabase",
   Firebase: "firebase",
+  FastAPI: "fastapi",
 };
 
 /** 챕터의 로고(대표 하나, 있으면 둘째) */

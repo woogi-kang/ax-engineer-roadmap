@@ -78,7 +78,7 @@
     {
       "id": "backend",
       "title": "백엔드",
-      "summary": "데이터 저장, 로그인, 파일 보관을 붙이고, 파이썬으로 API 서버를 만들 준비를 해요.",
+      "summary": "데이터 저장, 로그인, 파일 보관을 붙이고, FastAPI로 API 서버를 만들어요.",
       "courses": [
         {
           "stage": 11,
@@ -90,7 +90,7 @@
         },
         {
           "stage": 13,
-          "logo": "python"
+          "logo": "fastapi"
         }
       ]
     }
