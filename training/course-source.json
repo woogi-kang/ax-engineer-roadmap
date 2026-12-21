@@ -130,6 +130,13 @@
     "127-history-search": "2026-12-17",
     "128-mixed-os-team": "2026-12-17",
     "129-python-errors-files": "2026-12-20",
-    "130-http-rest": "2026-12-20"
+    "130-http-rest": "2026-12-20",
+    "131-fastapi-first": "2026-12-21",
+    "132-fastapi-params": "2026-12-21",
+    "133-fastapi-body": "2026-12-21",
+    "134-fastapi-errors": "2026-12-21",
+    "135-fastapi-crud": "2026-12-21",
+    "136-fastapi-postgres": "2026-12-21",
+    "137-fastapi-frontend": "2026-12-21"
   }
 }

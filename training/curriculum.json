@@ -25,8 +25,8 @@
      "groups": [{"title": "시작하기", "from": "113", "to": "113"}, {"title": "데이터베이스", "from": "114", "to": "114"}, {"title": "로그인과 파일", "from": "115", "to": "116"}]},
     {"title": "Firebase", "summary": "Next.js 카페 앱을 Firebase에 붙여 메뉴를 Firestore 문서로 옮기고, 로그인한 손님이 자기 주문만 보게 하고, 주문 현황을 실시간으로 받아요.",
      "groups": [{"title": "시작하기", "from": "117", "to": "117"}, {"title": "데이터베이스", "from": "118", "to": "118"}, {"title": "로그인과 실시간", "from": "119", "to": "120"}]},
-    {"title": "파이썬 백엔드", "summary": "예외 처리와 파일, 타입 힌트를 채우고, curl로 HTTP 요청과 응답을 읽으며 API 서버를 만들 준비를 해요.",
-     "groups": [{"title": "API 서버 준비", "from": "129", "to": "130"}]}
+    {"title": "파이썬 백엔드", "summary": "예외 처리와 파일, 타입 힌트를 채우고 HTTP를 읽은 뒤, FastAPI로 카페 API 서버를 만들어 PostgreSQL에 저장하고 React와 Next.js에 붙여요.",
+     "groups": [{"title": "API 서버 준비", "from": "129", "to": "130"}, {"title": "FastAPI 기초", "from": "131", "to": "134"}, {"title": "CRUD와 데이터베이스", "from": "135", "to": "136"}, {"title": "화면에 붙이기", "from": "137", "to": "137"}]}
   ],
   "chapters": [
     {"dir": "01-linux-terminal", "title": "터미널 기본 명령어", "short": "터미널 기본 명령어", "track": "터미널",
@@ -357,7 +357,28 @@
      "commands": "`uv init --no-package cafe-orders` `except FileNotFoundError:` `with open(\"orders.json\", encoding=\"utf-8\") as f:` `json.dump(data, f, ensure_ascii=False, indent=2)` `def total(price: int, qty: int) -> int:`", "slides": "python-errors-files-slides.html", "level": "기초", "keyword": "try · except"},
     {"dir": "130-http-rest", "title": "HTTP와 REST 기초", "short": "HTTP와 REST 기초", "track": "웹",
      "goal": "curl로 연습용 카페 서버에 요청을 보내 메서드, 주소, 상태 코드, 헤더, JSON 본문을 읽고, React 13강과 Next.js 6강의 fetch가 같은 요청을 보낸다는 것을 확인해요",
-     "commands": "`curl -i 주소` `curl -X POST -H \"Content-Type: application/json\" -d '{...}' 주소` `curl -v 주소`", "slides": "http-rest-slides.html", "level": "응용", "keyword": "curl -i"}
+     "commands": "`curl -i 주소` `curl -X POST -H \"Content-Type: application/json\" -d '{...}' 주소` `curl -v 주소`", "slides": "http-rest-slides.html", "level": "응용", "keyword": "curl -i"},
+    {"dir": "131-fastapi-first", "title": "첫 FastAPI 서버", "short": "첫 FastAPI 서버", "track": "파이썬",
+     "goal": "uv로 cafe-api 프로젝트를 만들고 FastAPI 20줄로 메뉴를 JSON으로 내주는 서버를 켠 뒤, curl과 /docs로 응답을 확인해요",
+     "commands": "`uv init --no-package cafe-api` `uv add \"fastapi[standard]\"` `@app.get(\"/menus\")` `uv run fastapi dev` `curl -i localhost:8000/menus`", "slides": "fastapi-first-slides.html", "level": "응용", "keyword": "@app.get"},
+    {"dir": "132-fastapi-params", "title": "경로와 쿼리 매개변수", "short": "경로와 쿼리 매개변수", "track": "파이썬",
+     "goal": "주소의 경로 칸과 쿼리 칸에 든 값을 함수 매개변수로 받고, 타입 힌트로 숫자로 바꾸며, 422 응답의 detail을 읽어 무엇이 틀렸는지 찾아요",
+     "commands": "`@app.get(\"/menus/{menu_id}\")` `def read_menu(menu_id: int):` `def read_menus(maxPrice: int | None = None):` `curl \"localhost:8000/menus?maxPrice=5000\"`", "slides": "fastapi-params-slides.html", "level": "응용", "keyword": "{menu_id}"},
+    {"dir": "133-fastapi-body", "title": "POST와 Pydantic으로 주문 받기", "short": "POST와 Pydantic으로 주문 받기", "track": "파이썬",
+     "goal": "Pydantic BaseModel과 Field로 주문 본문의 칸, 기본값, 범위를 적어 2강의 주문 요청을 POST /orders로 받고, 막힌 본문의 422에서 type과 loc를 읽어요",
+     "commands": "`class OrderIn(BaseModel):` `qty: int = Field(default=1, ge=1, le=10)` `@app.post(\"/orders\")` `def create_order(order: OrderIn):` `curl --json '{\"menuId\": 1, \"qty\": 2}' localhost:8000/orders`", "slides": "fastapi-body-slides.html", "level": "응용", "keyword": "BaseModel"},
+    {"dir": "134-fastapi-errors", "title": "응답 모델과 상태 코드", "short": "응답 모델과 상태 코드", "track": "파이썬",
+     "goal": "없는 메뉴와 품절 주문을 raise HTTPException으로 404와 400으로 돌려보내고, POST 성공에 201을 붙이고, 응답 모델로 나가는 모양을 정해요",
+     "commands": "`raise HTTPException(status_code=404, detail=\"...\")` `@app.post(\"/orders\", status_code=201)` `class Menu(BaseModel):` `def read_menu(menu_id: int) -> Menu:`", "slides": "fastapi-errors-slides.html", "level": "응용", "keyword": "HTTPException"},
+    {"dir": "135-fastapi-crud", "title": "메뉴 CRUD와 REST", "short": "메뉴 CRUD와 REST", "track": "파이썬",
+     "goal": "POST, PUT, DELETE로 메뉴를 더하고 바꾸고 내리는 API를 만들고, 받는 모델과 돌려주는 모델을 나누며, 지운 뒤에도 겹치지 않는 번호를 붙여요",
+     "commands": "`@app.post(\"/menus\", status_code=201)` `body.model_dump()` `menu.update(body.model_dump())` `@app.delete(\"/menus/{menu_id}\", status_code=204)` `curl -i -X DELETE localhost:8000/menus/4`", "slides": "fastapi-crud-slides.html", "level": "응용", "keyword": "CRUD"},
+    {"dir": "136-fastapi-postgres", "title": "PostgreSQL에 저장하기", "short": "PostgreSQL에 저장하기", "track": "파이썬",
+     "goal": "메뉴와 주문을 my-pg의 shop_demo 표에 저장해서 서버를 껐다 켜도 남게 하고, get_conn과 Depends로 요청마다 연결을 빌려 SELECT, INSERT, UPDATE, DELETE를 RETURNING과 %s로 보내요",
+     "commands": "`uv add \"psycopg[binary]\"` `docker exec -i my-pg psql -U postgres -d shop_demo < cafe.sql` `yield conn` `conn=Depends(get_conn)` `conn.execute(sql, (값,)).fetchone()`", "slides": "fastapi-postgres-slides.html", "level": "응용", "keyword": "Depends · psycopg"},
+    {"dir": "137-fastapi-frontend", "title": "React와 Next.js에 붙이기", "short": "React와 Next.js에 붙이기", "track": "파이썬",
+     "goal": "React 앱이 FastAPI를 부를 때 브라우저가 CORS로 막는 까닭을 출처와 허락 표시로 설명하고, Vite proxy와 CORSMiddleware 두 길로 풀어 메뉴 카드의 주문 버튼에서 POST를 보내요",
+     "commands": "`curl -i localhost:8000/menus -H 'Origin: http://localhost:5173'` `\"/api\": { target: \"http://localhost:8000\", rewrite: (path) => path.replace(\"/api\", \"\") }` `app.add_middleware(CORSMiddleware, allow_origins=[\"http://localhost:5173\"], allow_methods=[\"*\"], allow_headers=[\"*\"])` `fetch(\"/api/orders\", { method: \"POST\", headers, body })`", "slides": "fastapi-frontend-slides.html", "level": "응용", "keyword": "CORSMiddleware"}
   ],
   "extras": [
     {"dir": "terminal-path-help", "title": "터미널 환경에 적응하기", "related": ["01-linux-terminal", "02-git-basics", "09-python-uv"],
