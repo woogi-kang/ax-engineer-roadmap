@@ -1,0 +1,5 @@
+[human] 토요일엔 몇 시까지 해요? 레몬 에이드 가격도 알려 주세요.
+[ai] [{'name': 'get_hours', 'args': {'day': '주말'}, 'id': '73f04080-5c77-403a-a6bb-487d846f3f6c', 'type': 'tool_call'}, {'name': 'get_price', 'args': {'menu': '레몬 에이드'}, 'id': 'e34fe6aa-6d89-4f9e-b0c6-9b682085d792', 'type': 'tool_call'}]
+[tool] 오전 10시부터 오후 8시까지
+[tool] 레몬 에이드은(는) 5000원이에요.
+[ai] 토요일은 오전 10시부터 오후 8시까지 영업해요. 레몬 에이드는 5000원이에요.

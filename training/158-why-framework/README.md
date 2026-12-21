@@ -1,0 +1,175 @@
+# LangChain과 LangGraph 1강 · 왜 프레임워크인가
+
+> 1~3과목에서 모델 부르기, RAG, 도구 호출 루프를 모두 직접 짰어요. 이제 같은 일을 LangChain으로 옮겨 보면서, 프레임워크가 대신해 주는 것과 가려 버리는 것을 봐요. 도구 호출과 MCP 1강의 루프 20줄이 `create_agent()` 한 줄이 되는 장면, 인터넷의 옛 예제가 1.0 이후 왜 돌아가지 않는지, LangChain·LangGraph·LangSmith가 각각 무엇을 맡는지를 정리해요.
+
+<!-- curriculum:top -->
+
+(python3 tools/build_readme.py가 채워요)
+
+<!-- /curriculum:top -->
+
+> 모델 응답 칸은 Ollama 0.40.25와 Qwen3 4B Instruct 2507(Q4_K_M), `langchain` 1.7.0, `langchain-ollama` 1.2.0으로 실제로 받은 결과예요. 같은 모델이라도 버전과 컴퓨터에 따라 답 글자는 조금씩 달라요.
+
+## 학습 목표
+
+- 직접 짠 도구 호출 루프와 `create_agent()`가 같은 일을 한다는 것을 결과로 확인해요.
+- 프레임워크가 대신해 주는 것(메시지 모양, 도구 설명 만들기, 루프, 모델 바꾸기)과 가려 버리는 것(무슨 일이 일어나는지)을 말해요.
+- LangChain, LangGraph, LangSmith가 각각 맡는 일을 나눠요.
+- 1.0에서 바뀐 점(`create_agent`, 옛 체인과 `AgentExecutor`는 `langchain-classic`으로)을 알고, 옛 예제를 만났을 때 알아봐요.
+- 언제 직접 짜고 언제 프레임워크를 쓸지 기준을 세워요.
+
+## 시작하기 전에
+
+| 할 일 | 강의 |
+| --- | :---: |
+| 대화 리스트, `role` | LLM API와 프롬프팅 3강 |
+| 도구 호출 루프, `tool_calls` | 도구 호출과 MCP 1강 |
+
+```bash
+uv add ollama "langchain==1.7.0" "langchain-ollama==1.2.0"
+```
+
+## 구성
+
+슬라이드는 응답을 채운 뒤 만들어요. 쪽 번호는 계획이에요.
+
+| 파트 | 쪽 | 내용 |
+| --- | :---: | --- |
+| 들어가기 | 3~5 | 직접 짠 것들 돌아보기, 회사 코드에서 만나는 LangChain |
+| 1 · 같은 일, 두 코드 | 6~11 | 루프 20줄과 `create_agent`, 같은 결과, 메시지 네 종류 |
+| 2 · 대신해 주는 것과 가리는 것 | 12~16 | 도구 설명, 루프, 모델 바꾸기 / 안 보이는 프롬프트와 호출 횟수 |
+| 3 · 세 도구의 지도 | 17~21 | LangChain(부품과 에이전트), LangGraph(흐름과 기억), LangSmith(추적과 평가) |
+| 4 · 1.0에서 바뀐 것 | 22~26 | 옛 import가 깨지는 모습, `langchain-classic`, 문서 날짜 보기 |
+| 5 · 언제 무엇을 | 27~29 | 직접 짜기가 나을 때, 프레임워크가 나을 때 |
+| 6 · 실제 상황 | 30~32 | 사내 챗봇 코드 읽기, 버전 고정 |
+| 정리 | 33 | 한 장 요약 |
+
+## 핵심 개념
+
+| 이름 | 맡는 일 | 이 과목에서 |
+| --- | --- | --- |
+| LangChain | 모델, 메시지, 프롬프트, 검색기, 도구 같은 부품과 `create_agent` | 2~4강 |
+| LangGraph | 상태, 노드, 엣지로 흐름을 그리고, 멈췄다가 이어 가고, 대화를 기억하는 실행기 | 5~6강 |
+| LangSmith | 실행 기록(추적)을 남겨 보고, 데이터셋으로 평가하는 서비스 | 7강 |
+
+- `create_agent()`는 안에서 LangGraph로 만든 흐름을 써요. 1강의 루프(모델 부르기 → 도구 실행 → 다시 부르기)가 그래프 하나로 들어 있어요.
+- 프레임워크는 **모델을 바꾸기 쉽게** 해 줘요. `"ollama:…"`를 `"anthropic:…"`로 바꾸면 나머지 코드는 그대로예요. 대신 **무슨 일이 일어나는지 가려요.** 모델을 몇 번 불렀는지, 어떤 글이 모델에게 갔는지는 직접 찍어 보거나 7강의 추적으로 봐야 해요.
+- 1~3과목을 먼저 직접 짠 까닭이 여기 있어요. 안에서 무슨 일이 일어나는지 알면, 프레임워크가 이상하게 굴 때 어디를 봐야 할지 알아요.
+
+## 실습
+
+이 강의 폴더의 [src](./src)를 프로젝트 폴더에 복사해요. `cafe_tools.py`는 도구 호출과 MCP 1강과 같은 파일이에요.
+
+### 1. 직접 짠 루프
+
+[src/raw_loop.py](./src/raw_loop.py)는 도구 호출과 MCP 1강의 루프예요.
+
+```bash
+uv run raw_loop.py
+```
+
+```
+토요일은 오전 10시부터 오후 8시까지 영업해요. 레몬 에이드는 5000원이에요.
+```
+
+### 2. 같은 일을 LangChain으로
+
+[src/lc_agent.py](./src/lc_agent.py)예요.
+
+```python
+from langchain.agents import create_agent
+from langchain.chat_models import init_chat_model
+
+from cafe_tools import get_hours, get_price
+
+model = init_chat_model("ollama:qwen3:4b-instruct-2507-q4_K_M", temperature=0, seed=7)
+agent = create_agent(model, tools=[get_price, get_hours])
+
+result = agent.invoke({"messages": [{"role": "user", "content": "토요일엔 몇 시까지 해요? 레몬 에이드 가격도 알려 주세요."}]})
+for message in result["messages"]:
+    print(f"[{message.type}]", message.content or message.tool_calls)
+```
+
+```bash
+uv run lc_agent.py
+```
+
+```
+[human] 토요일엔 몇 시까지 해요? 레몬 에이드 가격도 알려 주세요.
+[ai] [{'name': 'get_hours', 'args': {'day': '주말'}, 'id': '73f04080-5c77-403a-a6bb-487d846f3f6c', 'type': 'tool_call'}, {'name': 'get_price', 'args': {'menu': '레몬 에이드'}, 'id': 'e34fe6aa-6d89-4f9e-b0c6-9b682085d792', 'type': 'tool_call'}]
+[tool] 오전 10시부터 오후 8시까지
+[tool] 레몬 에이드은(는) 5000원이에요.
+[ai] 토요일은 오전 10시부터 오후 8시까지 영업해요. 레몬 에이드는 5000원이에요.
+```
+
+- 최종 답은 1번과 같아요. 같은 모델, 같은 도구, 같은 루프라서예요.
+- `result["messages"]`에 대화 전체가 남아 있어요. `human`(사람), `ai`(모델), `tool`(도구 결과) 메시지가 1강에서 우리가 `messages`에 쌓던 순서 그대로예요.
+- 루프, 도구 이름으로 함수 찾기, 도구 결과 메시지 만들기를 우리가 쓰지 않았어요. 함수의 docstring으로 도구 설명을 만드는 것도 LangChain이 했어요.
+- 대신 루프를 몇 번까지 돌지, 없는 도구가 오면 어떻게 할지도 우리 코드에서 안 보여요. 4강에서 미들웨어로 다시 정해요.
+
+### 3. 옛 예제가 안 도는 까닭
+
+LangChain은 2025년 10월 1.0에서 크게 바뀌었어요. 그 전에 쓰인 블로그와 책의 코드를 그대로 쓰면 이렇게 돼요.
+
+```
+>>> from langchain.chains import RetrievalQA
+ModuleNotFoundError: No module named 'langchain.chains'
+>>> from langchain.agents import AgentExecutor
+ImportError: cannot import name 'AgentExecutor' from 'langchain.agents'
+>>> from langchain.llms import Ollama
+ModuleNotFoundError: No module named 'langchain.llms'
+```
+
+- 옛 체인(`RetrievalQA`, `LLMChain`)과 `AgentExecutor`는 `langchain-classic`이라는 별도 패키지로 옮겨졌어요. 새 코드는 `create_agent`와 LangGraph로 써요.
+- 모델 연결은 `langchain.llms` 대신 회사별 패키지(`langchain-ollama`, `langchain-anthropic`, `langchain-openai`)로 나뉘었어요.
+- 예제를 찾을 때는 날짜와 버전을 먼저 봐요. 공식 문서(docs.langchain.com)를 기준으로 삼아요.
+
+### 4. 언제 무엇을 쓸까
+
+| 직접 짜기가 나을 때 | 프레임워크가 나을 때 |
+| --- | --- |
+| 모델 한 번 부르고 끝나는 기능 | 모델을 여러 회사 것으로 바꿔 가며 써야 할 때 |
+| 무엇이 오가는지 하나하나 다뤄야 할 때 | 도구가 많고, 멈췄다가 이어 가고, 대화를 기억해야 할 때 |
+| 의존 패키지를 줄여야 할 때 | 팀이 이미 LangChain으로 짜 둔 코드가 있을 때 |
+
+## 명령어 요약
+
+| 코드 | 하는 일 |
+| --- | --- |
+| `init_chat_model("ollama:모델 이름")` | 회사와 모델을 글자 하나로 골라 모델 만들기 |
+| `create_agent(model, tools=[함수, …])` | 도구 호출 루프를 가진 에이전트 |
+| `agent.invoke({"messages": [...]})` | 에이전트 실행, 대화 전체를 돌려줘요 |
+| `message.type` | `human`, `ai`, `tool`, `system` |
+
+## 문제 해결
+
+| 메시지 | 원인 | 해결 |
+| --- | --- | --- |
+| `ModuleNotFoundError: No module named 'langchain.chains'` | 1.0 전의 예제예요 | 새 코드는 `create_agent`로, 꼭 옛 코드가 필요하면 `langchain-classic` |
+| ``ImportError: Initializing ChatOllama requires the langchain-ollama package. Please install it with `pip install langchain-ollama` `` | 회사별 패키지를 안 넣었어요 | `uv add langchain-ollama` |
+| `httpx.ConnectError: [Errno 111] Connection refused` | Ollama 서버가 꺼져 있어요 | LLM 1강처럼 Ollama를 켜요 |
+
+## 강사용
+
+<details>
+<summary>응답 채우기와 파일 구조</summary>
+
+```bash
+uv run --with ollama --with langchain==1.7.0 --with langchain-ollama==1.2.0 tools/gen_responses.py
+python3 ../tools/fill_llm_responses.py 158-why-framework
+```
+
+- 버전(2026-12-21 PyPI): `langchain` 1.7.0, `langchain-core` 1.9.5, `langchain-ollama` 1.2.0, `langgraph` 1.3.5, `langchain-classic` 1.1.0.
+- 응답은 2026-12-21 클라우드 작업 컴퓨터의 Ollama 0.40.25 컨테이너에서 받았어요. 모델 파일은 Ollama 라이브러리 대신 Docker Hub `ai/qwen3:4b-instruct-2507-q4_K_M`(같은 Qwen3 4B Instruct 2507 Q4_K_M GGUF)이에요. Mac에서 라이브러리 모델로 다시 돌리면 답 글자가 조금 다를 수 있어요.
+- `langchain-classic`의 사용법, LCEL(`|`로 잇기), LangChain 바깥의 다른 프레임워크(LlamaIndex, Pydantic AI 등)는 1강에서 다루지 않아요. 다른 프레임워크는 /ax/agent-frameworks로 연결해요.
+- 문제 해결의 두 오류 문구는 같은 날 실제로 확인했어요(패키지를 숨긴 채 불러 보기, 닫힌 포트로 불러 보기).
+
+</details>
+
+---
+
+<!-- curriculum:nav -->
+
+(python3 tools/build_readme.py가 채워요)
+
+<!-- /curriculum:nav -->
