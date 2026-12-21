@@ -1,0 +1,81 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-09T12:00:00Z"
+  },
+  "lists": "js",
+  "title": "웹은 어떻게 동작하는가",
+  "order": [
+    "cover",
+    "toc",
+    "why",
+    "big",
+    "url",
+    "dns",
+    "cs",
+    "req",
+    "res",
+    "status",
+    "method",
+    "https",
+    "crp",
+    "dom",
+    "cssom",
+    "layout",
+    "paint",
+    "order",
+    "js",
+    "redraw",
+    "sync",
+    "timeline",
+    "static",
+    "ssr",
+    "spa",
+    "compare",
+    "walls",
+    "recap",
+    "glossary"
+  ],
+  "sections": {
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "p1": {
+      "description": "질문에서 시작",
+      "start": "why"
+    },
+    "p2": {
+      "description": "요청과 응답",
+      "start": "url"
+    },
+    "p3": {
+      "description": "브라우저가 그리는 과정",
+      "start": "crp"
+    },
+    "p4": {
+      "description": "JS가 화면을 바꾸는 원리",
+      "start": "js"
+    },
+    "p5": {
+      "description": "정적 사이트에서 SPA까지",
+      "start": "timeline"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "recap"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

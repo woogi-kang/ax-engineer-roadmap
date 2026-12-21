@@ -1,0 +1,19 @@
+{
+ "name": "spa_nojs",
+ "url": "http://localhost:5173/",
+ "console": [],
+ "requests": [
+  {
+   "url": "http://localhost:5173/",
+   "status": 200,
+   "type": "document"
+  }
+ ],
+ "error": null,
+ "eval": {
+  "rootHTML": 0,
+  "rootKids": 0,
+  "text": ""
+ },
+ "title": "우리 카페"
+}

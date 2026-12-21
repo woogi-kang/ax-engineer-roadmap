@@ -1,0 +1,117 @@
+{
+ "name": "spa",
+ "url": "http://localhost:5173/",
+ "console": [
+  {
+   "type": "debug",
+   "text": "[vite] connecting..."
+  },
+  {
+   "type": "info",
+   "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+  },
+  {
+   "type": "debug",
+   "text": "[vite] connected."
+  }
+ ],
+ "requests": [
+  {
+   "url": "http://localhost:5173/",
+   "status": 200,
+   "type": "document"
+  },
+  {
+   "url": "http://localhost:5173/src/main.tsx",
+   "status": 200,
+   "type": "script"
+  },
+  {
+   "url": "http://localhost:5173/node_modules/.vite/deps/react.js?v=765fba3f",
+   "status": 200,
+   "type": "script"
+  },
+  {
+   "url": "http://localhost:5173/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=765fba3f",
+   "status": 200,
+   "type": "script"
+  },
+  {
+   "url": "http://localhost:5173/@react-refresh",
+   "status": 200,
+   "type": "script"
+  },
+  {
+   "url": "http://localhost:5173/src/index.css",
+   "status": 200,
+   "type": "script"
+  },
+  {
+   "url": "http://localhost:5173/src/App.tsx",
+   "status": 200,
+   "type": "script"
+  },
+  {
+   "url": "http://localhost:5173/node_modules/.vite/deps/react-DgVJeC5g.js?v=765fba3f",
+   "status": 200,
+   "type": "script"
+  },
+  {
+   "url": "http://localhost:5173/@vite/client",
+   "status": 200,
+   "type": "script"
+  },
+  {
+   "url": "http://localhost:5173/src/components/Header.tsx",
+   "status": 200,
+   "type": "script"
+  },
+  {
+   "url": "http://localhost:5173/src/components/Footer.tsx",
+   "status": 200,
+   "type": "script"
+  },
+  {
+   "url": "http://localhost:5173/src/components/MenuList.tsx",
+   "status": 200,
+   "type": "script"
+  },
+  {
+   "url": "http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=765fba3f",
+   "status": 200,
+   "type": "script"
+  },
+  {
+   "url": "http://localhost:5173/node_modules/vite/dist/client/env.mjs",
+   "status": 200,
+   "type": "script"
+  },
+  {
+   "url": "http://localhost:5173/src/components/MenuCard.tsx",
+   "status": 200,
+   "type": "script"
+  },
+  {
+   "url": "http://localhost:5173/node_modules/.vite/deps/react-dom-CFuoV50Q.js?v=765fba3f",
+   "status": 200,
+   "type": "script"
+  },
+  {
+   "url": "http://localhost:5173/api/menus.json",
+   "status": 200,
+   "type": "fetch"
+  },
+  {
+   "url": "http://localhost:5173/api/menus.json",
+   "status": 200,
+   "type": "fetch"
+  }
+ ],
+ "error": null,
+ "eval": {
+  "rootHTML": 1856,
+  "rootKids": 1,
+  "text": "우리 카페 메뉴\n\n매일 9시부터 21시까지 열어요\n\n장바구니 0잔\n\n아메리카노\n\n4500원\n\n담기\n라떼품절\n\n5000원\n\n오늘은 품절이에요\n\n모카\n\n5500원\n\n담기\n녹차\n\n4800원\n\n담기\n우리구 커피로 1 · 전화 02-123-4567"
+ },
+ "title": "우리 카페"
+}

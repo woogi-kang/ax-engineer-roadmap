@@ -1,0 +1,56 @@
+{
+ "blockMid": {
+  "askedAt": 901,
+  "gotAt": 2053,
+  "ok": true
+ },
+ "blockClicks": [
+  300,
+  600,
+  900
+ ],
+ "block": [
+  {
+   "t": 2860,
+   "type": "log",
+   "text": "계산 끝 2855"
+  },
+  {
+   "t": 2861,
+   "type": "log",
+   "text": "누른 때 1151 처리한 때 2857"
+  },
+  {
+   "t": 2862,
+   "type": "log",
+   "text": "누른 때 1451 처리한 때 2858"
+  },
+  {
+   "t": 2866,
+   "type": "log",
+   "text": "누른 때 1751 처리한 때 2858"
+  }
+ ],
+ "reject": [
+  {
+   "t": 17,
+   "type": "log",
+   "text": "1. try 끝"
+  },
+  {
+   "t": 17,
+   "type": "log",
+   "text": "2. 다음 줄"
+  },
+  {
+   "t": 518,
+   "type": "uncaught",
+   "text": "Uncaught (in promise)",
+   "desc": "Error: 서버 응답 500\n    at loadMenus (http://127.0.0.1:3000/main.js:5:9)",
+   "url": "http://127.0.0.1:3000/main.js",
+   "line": 5,
+   "col": 9
+  }
+ ],
+ "chromium": "158.0.8127.88"
+}
