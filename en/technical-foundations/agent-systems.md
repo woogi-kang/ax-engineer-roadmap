@@ -64,13 +64,13 @@ Persist the task identifier, current state, and last verified external result. M
 ```mermaid
 stateDiagram-v2
     [*] --> SUBMITTED
-    SUBMITTED --> WORKING : "Worker assigned · run started"
-    WORKING --> INPUT_REQUIRED : "Awaiting user input or human approval"
-    INPUT_REQUIRED --> WORKING : "Input/approval received (version & TTL rechecked)"
-    INPUT_REQUIRED --> CANCELLED : "Rejected · TTL expired · stop confirmed"
-    WORKING --> COMPLETED : "Final source-system state reconciled"
-    WORKING --> FAILED : "Budget/loop exceeded or unrecoverable error"
-    WORKING --> CANCELLED : "Cancellation requested and actual stop confirmed"
+    SUBMITTED --> WORKING : Worker assigned · run started
+    WORKING --> INPUT_REQUIRED : Awaiting user input or human approval
+    INPUT_REQUIRED --> WORKING : Input/approval received (version & TTL rechecked)
+    INPUT_REQUIRED --> CANCELLED : Rejected · TTL expired · stop confirmed
+    WORKING --> COMPLETED : Final source-system state reconciled
+    WORKING --> FAILED : Budget/loop exceeded or unrecoverable error
+    WORKING --> CANCELLED : Cancellation requested and actual stop confirmed
     COMPLETED --> [*]
     FAILED --> [*]
     CANCELLED --> [*]

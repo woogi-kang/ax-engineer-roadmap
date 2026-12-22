@@ -64,13 +64,13 @@ Agent Loop를 사용하기 전에 묻는다.
 ```mermaid
 stateDiagram-v2
     [*] --> SUBMITTED
-    SUBMITTED --> WORKING : "워커 할당 · 실행 시작"
-    WORKING --> INPUT_REQUIRED : "추가 입력 또는 담당자 승인 대기"
-    INPUT_REQUIRED --> WORKING : "승인·입력 수신 (버전·만료 재검증 통과)"
-    INPUT_REQUIRED --> CANCELLED : "승인 거절 · TTL 만료 · 취소 확인"
-    WORKING --> COMPLETED : "원본 최종 상태 대사 완료"
-    WORKING --> FAILED : "예산·루프 초과 또는 복구 불가 오류"
-    WORKING --> CANCELLED : "취소 요청 후 실제 중단 확인"
+    SUBMITTED --> WORKING : 워커 할당 · 실행 시작
+    WORKING --> INPUT_REQUIRED : 추가 입력 또는 담당자 승인 대기
+    INPUT_REQUIRED --> WORKING : 승인·입력 수신 (버전·만료 재검증 통과)
+    INPUT_REQUIRED --> CANCELLED : 승인 거절 · TTL 만료 · 취소 확인
+    WORKING --> COMPLETED : 원본 최종 상태 대사 완료
+    WORKING --> FAILED : 예산·루프 초과 또는 복구 불가 오류
+    WORKING --> CANCELLED : 취소 요청 후 실제 중단 확인
     COMPLETED --> [*]
     FAILED --> [*]
     CANCELLED --> [*]
