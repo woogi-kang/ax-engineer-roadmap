@@ -545,7 +545,7 @@
     {
      "cmd": "git commit -m \"docs: lee 자기소개 추가\"",
      "out": [
-      "[feature/lee-intro 6fb7cc2] docs: lee 자기소개 추가",
+      "[feature/lee-intro 60a70ff] docs: lee 자기소개 추가",
       " 1 file changed, 1 insertion(+)",
       " create mode 100644 lee.md"
      ]
@@ -581,8 +581,8 @@
     {
      "cmd": "git pull origin main",
      "out": [
-      "   93715e4..ec7283e  main       -> origin/main",
-      "Updating 93715e4..ec7283e",
+      "   b3c10b9..baaf87d  main       -> origin/main",
+      "Updating b3c10b9..baaf87d",
       "Fast-forward",
       " lee.md | 1 +"
      ]
@@ -590,7 +590,7 @@
     {
      "cmd": "git branch -d feature/lee-intro",
      "out": [
-      "Deleted branch feature/lee-intro (was 6fb7cc2)."
+      "Deleted branch feature/lee-intro (was 60a70ff)."
      ]
     },
     {
@@ -602,7 +602,7 @@
     {
      "cmd": "git log --oneline",
      "out": [
-      "ec7283e (HEAD -> feature/lee-hobby, ..., main) Merge pull request #1 from lee/feature/lee-intro"
+      "baaf87d (HEAD -> feature/lee-hobby, ..., main) Merge pull request #1 from kim/feature/lee-intro"
      ]
     }
    ]
@@ -628,7 +628,7 @@
     {
      "cmd": "git pull origin main",
      "out": [
-      "Updating ec7283e..09e7497",
+      "Updating baaf87d..fe01e60",
       "Fast-forward",
       " kim.md | 1 +",
       " lee.md | 1 +",
@@ -638,8 +638,8 @@
     {
      "cmd": "git log --oneline",
      "out": [
-      "09e7497 (HEAD -> main, origin/main, origin/HEAD) Merge pull request #3 from lee/feature/lee-hobby",
-      "4da19b6 Merge pull request #2 from kim/feature/kim-intro"
+      "fe01e60 (HEAD -> main, origin/main, origin/HEAD) Merge pull request #3 from kim/feature/lee-hobby",
+      "d3c72b9 Merge pull request #2 from kim/feature/kim-intro"
      ]
     }
    ]
@@ -660,7 +660,7 @@
     {
      "cmd": "git pull origin main",
      "out": [
-      "   09e7497..66421a6  main       -> origin/main",
+      "   fe01e60..3d5f808  main       -> origin/main",
       "Auto-merging README.md",
       "CONFLICT (content): Merge conflict in README.md"
      ]
@@ -674,7 +674,7 @@
       "소개: 매주 화요일 스터디",
       "=======",
       "소개: 깃 공부 모임",
-      ">>>>>>> 66421a6213c2e39598e99a657405f57421cbd26d",
+      ">>>>>>> 3d5f808dda836f7ec7500375d92dee60b1d8033f",
       "",
       "## 멤버"
      ]
@@ -702,14 +702,14 @@
     {
      "cmd": "git commit -m \"fix: 팀 소개 충돌 해결\"",
      "out": [
-      "[feature/team-about-lee da0214b] fix: 팀 소개 충돌 해결"
+      "[feature/team-about-lee 57ee1d9] fix: 팀 소개 충돌 해결"
      ]
     },
     {
      "cmd": "git push origin feature/team-about-lee",
      "out": [
       "To https://github.com/kim/team-intro.git",
-      "   af3284d..da0214b  feature/team-about-lee -> feature/team-about-lee",
+      "   7d2d977..57ee1d9  feature/team-about-lee -> feature/team-about-lee",
       "# PR #5가 다시 초록색이 되면 Merge, 그다음 모두 main에서 pull"
      ]
     }
@@ -735,7 +735,7 @@
     {
      "cmd": "git pull origin main",
      "out": [
-      "   2647d0e..1ef2620  main       -> origin/main",
+      "   65aa394..e5b4340  main       -> origin/main",
       "error: Your local changes to the following files would be overwritten by merge:",
       "        README.md",
       "Please commit your changes or stash them before you merge.",
@@ -770,7 +770,7 @@
     {
      "cmd": "git commit -m \"docs: 멤버에 lee 추가\"",
      "out": [
-      "[feature/lee-member 2e4ddbd] docs: 멤버에 lee 추가"
+      "[feature/lee-member f0e2c0f] docs: 멤버에 lee 추가"
      ]
     },
     {
@@ -816,7 +816,7 @@
     {
      "cmd": "git commit -m \"docs: kim 좋아하는 음식 추가\"",
      "out": [
-      "[feature/kim-hobby 1cd6246] docs: kim 좋아하는 음식 추가"
+      "[feature/kim-hobby c905071] docs: kim 좋아하는 음식 추가"
      ]
     },
     {
@@ -843,7 +843,7 @@
     {
      "cmd": "git commit -m \"docs: 다음 모임 날짜 추가\"",
      "out": [
-      "[main 0af5f5a] docs: 다음 모임 날짜 추가"
+      "[main 308f513] docs: 다음 모임 날짜 추가"
      ]
     },
     {
@@ -862,7 +862,7 @@
     {
      "cmd": "git reset --hard HEAD~1",
      "out": [
-      "HEAD is now at 1ef2620 Merge pull request #6 from kim/feature/kim-member"
+      "HEAD is now at e5b4340 Merge pull request #6 from kim/feature/kim-member"
      ]
     },
     {
@@ -872,8 +872,8 @@
     {
      "cmd": "git log --oneline",
      "out": [
-      "0af5f5a (HEAD -> feature/next-meeting) docs: 다음 모임 날짜 추가",
-      "1ef2620 (origin/main, origin/HEAD, main) Merge pull request #6 ..."
+      "308f513 (HEAD -> feature/next-meeting) docs: 다음 모임 날짜 추가",
+      "e5b4340 (origin/main, origin/HEAD, main) Merge pull request #6 ..."
      ]
     }
    ]

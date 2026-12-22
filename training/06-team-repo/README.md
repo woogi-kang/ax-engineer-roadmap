@@ -1,6 +1,6 @@
 # 터미널과 Git 6강 · 함께 작업하고 충돌 해결하기
 
-> 2~3명이 팀을 짜서 GitHub에 레포 하나를 만들고, 각자 clone해서 커밋, push, pull을 해요. push가 거절되는 장면, pull로 저절로 합쳐지는 장면, 같은 줄을 고쳐 충돌이 나는 장면을 일부러 만들고 풀어요. 마지막 5부에는 브랜치와 Pull Request로 일할 때 자주 만나는 경우 8가지를 모았어요.
+> 2~3명이 팀을 짜서 GitHub에 레포 하나를 만들고, 각자 clone해서 커밋, push, pull을 해요. 혼자라면 폴더 세 개로 세 사람 몫을 해요. push가 거절되는 장면, pull로 저절로 합쳐지는 장면, 같은 줄을 고쳐 충돌이 나는 장면을 일부러 만들고 풀어요. 마지막 5부에는 브랜치와 Pull Request로 일할 때 자주 만나는 경우 8가지를 모았어요.
 
 <!-- curriculum:top -->
 
@@ -47,6 +47,31 @@ pull은 GitHub 커밋을 받아 와서(fetch) 내 main과 합쳐요(merge). 이 
 ## 실습
 
 팀원 이름을 kim, lee, park 자리에 넣어요. 2인 팀이면 park 차례는 건너뛰어요.
+
+### 혼자라면
+
+폴더 세 개를 세 사람의 컴퓨터로 삼으면 혼자서도 2번과 3번 실습을 모두 해 볼 수 있어요. 1번 표에서 첫 줄의 레포 만들기만 하고, 초대와 수락은 건너뛰어요. 그다음 같은 레포를 세 번 clone해요. 주소의 `kim` 자리에는 내 GitHub 아이디를 넣어요. 주소 뒤에 적은 이름으로 폴더가 생겨요.
+
+```bash
+mkdir -p ~/practice/team
+cd ~/practice/team
+git clone https://github.com/kim/team-intro.git kim
+git clone https://github.com/kim/team-intro.git lee
+git clone https://github.com/kim/team-intro.git park
+```
+
+커밋에 적힐 이름을 폴더마다 다르게 정해요. `--global`을 빼면 그 저장소에만 적용돼요.
+
+```bash
+cd ~/practice/team/kim
+git config user.name "kim"
+cd ~/practice/team/lee
+git config user.name "lee"
+cd ~/practice/team/park
+git config user.name "park"
+```
+
+2번 실습부터는 사람이 바뀔 때마다 그 사람 폴더로 먼저 가요. lee 차례라면 `cd ~/practice/team/lee`를 치고 이어서 쳐요. push는 모두 내 GitHub 계정으로 올라가요. 그래서 초대를 수락하지 않은 팀원이 보는 403은 겪을 수 없어요. 슬라이드 6쪽에서 읽고 넘어가요.
 
 ### 1. 팀 레포 준비
 
