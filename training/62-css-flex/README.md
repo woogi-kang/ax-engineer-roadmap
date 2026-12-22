@@ -16,13 +16,14 @@
 - 주축(줄 서는 방향)과 교차축(직각 방향)을 그림으로 가리키고, 기본값 세 가지(`flex-start`, `nowrap`, `stretch`)를 말할 수 있어요.
 - `gap`, `justify-content`, `align-items`로 간격과 위치를 정할 수 있어요.
 - `flex-direction: column`과 `flex-wrap: wrap`이 언제 필요한지 고를 수 있어요.
-- 자식에 `flex: 1`을 줘서 남는 자리를 똑같이 나눌 수 있어요.
+- 자식마다 `flex: 1`을 줘서 부모 폭을 똑같이 나눌 수 있어요.
 - 화면만 이상하고 오류 메시지가 없는 문제 네 가지(자식에 건 flex, 높이 없는 부모의 세로 가운데, 속성 이름 오타, column에서 `justify-content`)를 알아봐요.
 
 ## 시작하기 전에
 
 - 1강의 `~/profile` 폴더, Live Preview(`http://127.0.0.1:3000/index.html`), Prettier(저장할 때 정리)를 그대로 써요.
-- 8강이 끝난 `style.css`를 이어서 써요. 시작 모양은 [tools/stages/s0.css](tools/stages/s0.css)이고, 오늘 완성한 모양은 [examples/profile/style.css](examples/profile/style.css)예요.
+- 8강이 끝난 `index.html`과 `style.css`를 이어서 써요. 앞 강의 파일이 없거나 다르면 [시작 파일](./start/)을 받아 `~/profile` 폴더에 덮어써요.
+- 오늘 완성한 모양은 [examples/profile](examples/profile)이에요. 슬라이드 화면에는 메뉴가 세 개인데, 내 페이지에는 6강에서 더한 "메시지 보내기"까지 네 개예요. 규칙은 똑같이 써요.
 - 4강에서 메뉴를 `ul`과 `li`로 바꿔 둔 모양, 6강의 `div`(뜻 없는 상자), 7강의 `.class` 선택자와 띄어 쓴 선택자(`nav a`), 8강의 `margin`과 `padding`을 그대로 써요.
 - 연습용 짧은 페이지(`flex.html`)의 화면은 [tools/samples](tools/samples)에 있어요. 따라 치고 싶으면 `~/practice/flex.html`을 만들어 같은 코드를 넣고 Live Preview로 열어요.
 
@@ -53,14 +54,14 @@
 - `justify-content`는 주축에서 어디에 모을지(`flex-start`, `center`, `space-between`, `flex-end`), `align-items`는 교차축에서 어디에 맞출지(`stretch`, `flex-start`, `center`) 정해요.
 - `flex-direction: column`이면 주축이 세로가 돼요. 그래서 `justify-content`가 세로, `align-items`가 가로를 맡아요.
 - 기본은 자리가 모자라면 자식을 줄여서 한 줄에 넣어요. 카드처럼 크기를 지켜야 하면 `flex-wrap: wrap`으로 다음 줄로 보내요.
-- 자식에 `flex: 1`을 주면 남는 자리를 똑같이 나눠 가져요. 같은 폭 카드를 만들 때 써요.
+- 자식마다 `flex: 1`을 주면 내용 폭은 잊고 0에서 시작해 부모 폭을 똑같이 나눠 가져요. 같은 폭 카드를 만들 때 써요. 한 자식에만 주면 그 자식이 남는 자리를 다 가져요.
 - 메뉴의 `ul`에 flex를 걸어도 글머리 점과 목록 기본 여백은 남아요. `list-style: none`, `margin: 0`, `padding: 0`으로 모양만 지우고 `ul`과 `li`는 그대로 둬요.
 
 ## 실습
 
 과제: 8강까지 만든 `~/profile`의 메뉴를 한 줄로, 소개의 사진과 글을 옆으로, 공부 일기 카드 세 장을 같은 폭 한 줄로 만들어요. 규칙을 하나 더할 때마다 저장하고 Live Preview 화면이 어떻게 바뀌는지 봐요.
 
-1. `index.html`에서 소개의 사진과 글을 `div class="intro"`로, 공부 일기 `article`들을 `div class="cards"`로 감싸요. 공부 일기 글은 세 개가 되게 하나 더 써요.
+1. `index.html`에서 소개의 사진과 글을 `div class="intro"`로, 공부 일기 `article`들을 `div class="cards"`로 감싸요. 공부 일기에는 글이 하나뿐이니 `article` 두 개를 더 써서 세 개로 만들어요.
 
    ```html
    <div class="intro">
@@ -71,9 +72,18 @@
 
    ```html
    <div class="cards">
-     <article>…</article>
-     <article>…</article>
-     <article>…</article>
+     <article>
+       <h3>처음 만든 웹 페이지</h3>
+       <p>오늘 HTML로 내 프로필 페이지를 만들었어요.</p>
+     </article>
+     <article>
+       <h3>색과 글꼴</h3>
+       <p>CSS로 제목 색을 바꿨어요.</p>
+     </article>
+     <article>
+       <h3>상자 모델</h3>
+       <p>여백을 주니 읽기 편해졌어요.</p>
+     </article>
    </div>
    ```
 
@@ -99,7 +109,7 @@
    }
    ```
 
-4. 카드 묶음을 한 줄로 세우고, 카드마다 `flex: 1`을 줘서 폭을 같게 해요. 8강에서 카드 사이를 띄우던 `margin-bottom`은 0으로 바꿔요.
+4. 카드 묶음을 한 줄로 세우고, 카드마다 `flex: 1`을 줘서 폭을 같게 해요. `.cards` 규칙만 먼저 저장하면 글이 긴 첫 카드가 가장 넓어요. 그다음 `flex: 1`을 더해 셋이 같아지는 것을 봐요. 8강에서 카드 사이를 띄우던 `margin-bottom`은 0으로 바꿔요.
 
    ```css
    .cards {
@@ -112,7 +122,7 @@
    }
    ```
 
-5. F12를 누르고 Elements에서 `<ul>` 옆의 `flex` 배지를 눌러 봐요. 화면에 부모 테두리(점선), 자식 테두리, `gap`(빗금)이 그려져요.
+5. F12를 누르고 Elements에서 `<ul>` 옆의 `flex` 배지를 눌러 봐요. 화면에 부모 테두리(점선), 자식 테두리, `gap`과 남는 자리(빗금)가 그려져요. 메뉴 사이 빗금이 `gap`이고, 마지막 메뉴 오른쪽 빗금은 남는 자리예요.
 
 완성한 모양은 [examples/profile/style.css](examples/profile/style.css)예요. 단계마다 화면이 어떻게 바뀌는지는 [tools/stages](tools/stages)의 `s0.css`부터 `s5.css`를 같은 순서로 열어 보면 돼요. 카페 하루(머리말 `space-between`, 줄 바꾸는 메뉴판, 세로로 선 메뉴 카드)는 [examples/cafe-site/style.css](examples/cafe-site/style.css)에 있어요.
 
@@ -126,7 +136,7 @@
 | `align-items: center;` | 교차축에서 가운데에 맞춰요 |
 | `flex-direction: column;` | 주축을 세로로 바꿔요 |
 | `flex-wrap: wrap;` | 넘치는 자식을 다음 줄로 보내요 |
-| `flex: 1;` | 자식에 써요. 남는 자리를 나눠 가져요 |
+| `flex: 1;` | 자식에 써요. 부모 폭을 똑같이 나눠 가져요 |
 | `list-style: none;` | 목록의 글머리 점을 지워요 |
 
 ## 문제 해결
@@ -149,6 +159,7 @@
 <summary>파일 구조와 다시 만드는 법</summary>
 
 ```
+start/           8강이 끝난 모양(index.html, style.css, 메뉴에 이어진 페이지들, 그림)
 examples/
   profile/       오늘 완성한 프로필 페이지 (index.html은 8강에 div 두 개와 공부 일기 글 두 개를 더했어요)
   cafe-site/     카페 하루, 메뉴를 ul li로 바꾸고 메뉴판 카드 네 장
@@ -170,7 +181,7 @@ css-flex-slides.pdf    슬라이드 PDF
 - 큰 그림과 한 장 요약의 상자 그림은 슬라이드 안에 같은 flex 규칙으로 직접 그렸어요. F12 Elements의 flex 배지 화면과 Styles 칸은 크롬 화면을 보고 그린 그림이에요.
 - 기본값과 값 목록은 2026-12 MDN "Basic concepts of flexbox" 문서(2026-08-27 수정본)와 맞췄어요. `start` `end` `space-around` `space-evenly`, `order`, `align-self`, `align-content`, `flex-basis` 자세히는 다루지 않고 노트에 이름만 적었어요.
 - 20장(프로필 전후)과 29장(카페 하루 전후)은 가운데 막대를 끄는 눌러 보기 장이에요. PDF에는 막대가 가운데 놓인 처음 화면이 들어가요.
-- 63(grid)은 이 챕터의 끝 모양(`.cards`, 카페 `.menu-list`의 카드 width 200px)에서 시작해요.
+- 10강(grid)은 이 강의의 끝 모양(`.cards`, 카페 `.menu-list`의 카드 width 200px)에서 시작해요.
 
 검사, HTML, PDF를 만드는 공용 도구(`check.js`, `build_player.js`, `export.js`)는 맨 위 [tools/](../tools)에 한 벌만 있어요. 명령은 이 폴더에서 쳐요.
 
