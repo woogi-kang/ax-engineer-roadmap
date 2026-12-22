@@ -478,18 +478,18 @@ o.append(h_)
 LX = L + tw_ + 60
 mi = next(i for i, l in enumerate(cl) if "Merge branch" in l[1])
 wi = next(i for i, l in enumerate(cl) if l[1].endswith(" wip"))
-for k, (ri, txt, col) in enumerate([(mi, "pull하다 생긴 합치기 커밋", OR), (wi, "무엇을 했는지 모르는 메시지", RED)], 1):
+for k, (ri, txt, col) in enumerate([(mi, "pull하다 생긴 merge 커밋", OR), (wi, "무엇을 했는지 모르는 메시지", RED)], 1):
     ln = ltext(cl[ri])
     o.append(pen_box(k, L + 18, ty(TY, ri, S) + 2, min(tw_ - 36, tw(ln, S) + 28), lh(S) - 4, col, 4))
     o.append(lab(LX, ty(TY, ri, S) + 4, txt, col, 28, order=k, at=DELAY(200)))
-pl = T("why-main", "git push origin main", 2)[:3]
+pl = T("why-main", "git push origin main", 3)[:3]  # park의 두 번째 push (거절)
 ph, pw, phh = term(pl, 0, 0, size=24, tid="t-park")
 PX, PY = RIGHT - pw, TY + th_ + 50
 ph, pw, phh = term(pl, PX, PY, size=24, tid="t-park", title="park의 터미널", shadow=SH_SAT, attrs=SLIDE(3, 300, 0))
 o.append(ph)
 o.append(lab(L, PY + 30, "park의 \"fix: 급하게 고침\"은<br>pull부터 하라며 거절됐어요", PARK, 30, order=3, at=DELAY(300)))
 o.append(caption("규칙이 없으면 서로 기다리지 않고 main에 바로 올려요.", 956))
-W("why-main", o, "두 번째 장면이에요. 규칙 없이 셋이 main에 바로 push했어요. park이 wip라는 커밋을 먼저 올렸고, lee는 push가 거절되자 git pull origin main으로 합친 뒤 다시 올렸어요. 이때 Merge branch 'main' of ... 커밋이 생겼어요. 그 사이 park의 급한 수정은 fetch first로 거절돼 아직 못 올라갔어요. 누가 무엇을 바꿨는지 보려면 커밋을 하나씩 열어 봐야 해요. 이번 자료의 뒷부분에서 main을 PR로만 바꾸게 막아서 이 장면을 없애요. 합치기 커밋이 왜 생기는지는 6강과 8강에서 봤어요. " + HOW)
+W("why-main", o, "두 번째 장면이에요. 규칙 없이 셋이 main에 바로 push했어요. park이 wip라는 커밋을 먼저 올렸고, lee는 push가 거절되자 git pull origin main으로 합친 뒤 다시 올렸어요. 이때 Merge branch 'main' of ... 커밋이 생겼어요. 그 사이 park의 급한 수정은 fetch first로 거절돼 아직 못 올라갔어요. 누가 무엇을 바꿨는지 보려면 커밋을 하나씩 열어 봐야 해요. 이번 자료의 뒷부분에서 main을 PR로만 바꾸게 막아서 이 장면을 없애요. merge 커밋이 왜 생기는지는 6강과 8강에서 봤어요. " + HOW)
 
 # ============================== map ==============================
 o = [sec("map")] + head("들어가기", "첫 세팅은 레포를 만든 사람이 한 번에 해요", INK)

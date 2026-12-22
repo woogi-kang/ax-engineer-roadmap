@@ -83,7 +83,7 @@ create-next-app이 만든 `.gitignore`에는 `.env*`가 있지만 `certs/`가 �
 
 ### `.env.example`
 
-```bash
+```dotenv
 # 이름만 적고 값은 비워 둬요. cp .env.example .env.local 뒤 값을 채워요.
 
 # 데이터베이스 연결 주소 (서버에서만 읽어요. NEXT_PUBLIC_을 붙이지 않아요)
