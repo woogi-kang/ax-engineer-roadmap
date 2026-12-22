@@ -432,7 +432,7 @@
     "htmlSha256": "ad2ad820d9ceee296de14020b57e1dd04a53bee2c22fd2b4558ac979c16d771e"
   },
   "149-rag-answer/rag-answer-slides.pdf": {
-    "htmlSha256": "5f4e32742f8b1ec1593d96e09cda7f428e465c2c6790d59d1a2ba6f9cad342d1"
+    "htmlSha256": "b53f98b62e41e7cef42170d8c970c0c08c8617d45d17179f87f7de1d1326b4d2"
   },
   "150-search-quality/search-quality-slides.pdf": {
     "htmlSha256": "97b6ca03dd52942941076ceb1e7e86d5fd3123600c1b0c8d0515b98ec96e2697"
@@ -441,7 +441,7 @@
     "htmlSha256": "3cc1d4e3e1b7086e691e33a7edfeeec50ca64458b57a481a8d95d31164664ca4"
   },
   "152-graph-rag/graph-rag-slides.pdf": {
-    "htmlSha256": "2ae07848ef662aa7ae4948363863c598967aa764d169a521779b294787c5bee7"
+    "htmlSha256": "67d29277d5c90c8e2ecf2e96fc0f809133a1eced2641d7733a80edd90676065a"
   },
   "153-tool-calling/tool-calling-slides.pdf": {
     "htmlSha256": "ac82ec260b9cf063f355a3470fabf7e9745f53fc22fa94e6391df746a7c29196"
