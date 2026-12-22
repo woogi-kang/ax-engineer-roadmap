@@ -22,6 +22,19 @@ def tlines(text):
     return out
 
 
+def cells(t, n):
+    """t를 화면 폭 n칸마다 꺾어요. 한글은 두 칸이에요."""
+    import unicodedata
+    out, cur, w = [], "", 0
+    for ch in t:
+        c = 2 if unicodedata.east_asian_width(ch) in "WF" else 1
+        if w + c > n:
+            out.append(cur)
+            cur, w = "", 0
+        cur, w = cur + ch, w + c
+    return out + [cur]
+
+
 def sec_s(s):
     return f"{s / 1000:.1f}초"
 
@@ -55,16 +68,16 @@ o = [sec("why")] + head(P1, "관리자가 완료로 바꿔도 손님 화면은 �
 WC = (20, 90, 960, 160)
 sa = Shot(96, 196, 1300, "f119-admin-after", ADM, WC, tid="w-a")
 o.append(sa.html())
-o.append(box(1, *sa.rect((898, 178, 50, 36), 8), BRW, 4, 8))
+o.append(box(1, *sa.rect((909, 183, 35, 28), 8), BRW, 4, 8))
 o.append(tag(1440, 196 + sa.h / 2, "관리자: 1번을 완료로 바꿨어요", BRW, 1, 30, lead=False, w=384))
 sc = Shot(96, 500, 1300, "f119-my-after10s", MY, WC, tid="w-c")
 o.append(sc.html())
-o.append(box(2, *sc.rect((296, 180, 58, 30), 8), ERRC, 4, 8))
+o.append(box(2, *sc.rect((302, 182, 52, 26), 8), ERRC, 4, 8))
 o.append(tag(1440, 500 + 100, "손님: 10초 뒤에도 준비 중", ERRC, 2, 30, lead=False, w=384))
 o.append(shake(2, "w-c"))
 sr = Shot(96, 500, 1300, "f119-my-reload", MY, WC, tid="w-r", attrs=fade(3))
 o.append(sr.html())
-o.append(box(3, *sr.rect((292, 180, 40, 30), 8), BRW, 4, 8))
+o.append(box(3, *sr.rect((302, 182, 31, 26), 8), BRW, 4, 8))
 o.append(tag(1440, 500 + 200, "새로 고쳐야 완료가 보여요", BRW, 3, 30, lead=False, w=384))
 o.append(note(96, 830, 1728, "3강의 MyOrders는 화면을 열 때 getDocs로 한 번만 읽어요. 그 뒤에 바뀐 것은 몰라요.", INK, 30, fade(4)))
 W("why", o, "3강까지 만든 카페에서 두 창을 나란히 열어 봤어요. 왼쪽은 관리자 owner@example.com의 /admin/orders, 오른쪽은 손님 a@example.com의 /my-orders예요. 관리자가 1번 주문을 완료로 바꿨는데, 10초를 기다려도 손님 화면은 준비 중이에요. 손님이 새로 고쳐야 완료가 보여요. 3강의 MyOrders는 화면을 열 때 getDocs로 주문을 한 번 읽고 끝이라서, 그 뒤에 바뀐 것은 몰라요. 반대로 손님이 새 주문을 넣어도 관리자 화면에 바로 뜨지 않아요. 카페에서는 음료가 나왔는지, 새 주문이 들어왔는지 바로 알아야 해요." + LOCAL, ("p1", "왜 필요한가"))
@@ -220,7 +233,7 @@ o.append(ea.under(2, kq, 'orderBy("id", "desc")', DATA, 4))
 o.append(ea.tint(3, ea.find("mutationFn"), 1, NXS, 0.3))
 o.append(note(96, 820, 1728, "완료로 바꾸기는 지금처럼 PATCH로 서버가 해요. invalidateQueries가 빠진 자리는 onSnapshot이 채워요.", INK, 28, fade(4)))
 o.append(why('orderBy("id", "desc"): 번호가 큰 주문부터 받아요.'))
-W("admin1", o, "components/OrderAdmin.tsx예요. 왼쪽 3강은 useQuery로 /api/orders를 받고, 완료로 바꾸면 invalidateQueries로 다시 받았어요. 오른쪽 4강은 useEffect 안에서 orders 컬렉션 전체를 orderBy id desc로 지켜봐요. 번호가 큰 주문, 즉 새 주문이 위에 와요. 여기서는 useEffect가 onSnapshot이 돌려준 끊는 함수를 그대로 돌려줘요. 그래서 화면을 떠나면 구독이 끊겨요. 완료로 바꾸기는 그대로 useMutation과 PATCH예요. 서버의 Admin SDK가 문서를 고치면 onSnapshot이 바뀐 문서를 받아서 화면을 다시 그려요. 그래서 invalidateQueries가 필요 없어졌어요. /admin/orders page의 prefetchQuery와 HydrationBoundary도 지웠어요." + PRET)
+W("admin1", o, "components/OrderAdmin.tsx예요. 왼쪽 3강은 useQuery로 /api/orders를 받고, 완료로 바꾸면 invalidateQueries로 다시 받았어요. 오른쪽 4강은 useEffect 안에서 orders 컬렉션 전체를 orderBy id desc로 지켜봐요. 번호가 큰 주문, 즉 새 주문이 위에 와요. 여기서는 useEffect가 onSnapshot이 돌려준 끊는 함수를 그대로 돌려줘요. 그래서 화면을 떠나면 구독이 끊겨요. 완료로 바꾸기는 그대로 useMutation과 PATCH예요. 서버의 Admin SDK가 문서를 고치면 onSnapshot이 바뀐 문서를 받아서 화면을 다시 그려요. 그래서 invalidateQueries가 필요 없어졌어요. 3강에서는 누구나 여는 화면이라 주문한 사람을 뺐는데, 4강은 관리자만 읽으니 다시 보여 줘요. /admin/orders page의 prefetchQuery와 HydrationBoundary도 지웠어요." + PRET)
 
 o = [sec("live")] + head(P3, "관리자가 누르면 두 화면이 새로 고치지 않고 바뀌어요")
 sa0 = rows_shot(96, 196, 840, "f120-admin-before", ADM, 330, tid="l-a0")
@@ -373,16 +386,17 @@ W("api", o, "proxy는 화면을 열 때 막아요. 하지만 Server Action과 AP
 o = [sec("get")] + head(P3, "누구나 모든 주문을 받던 GET /api/orders를 지웠어요")
 g1 = tlines(R["curl119"])
 g1 = [("ok", t) if k == "err" or t == "200" else (k, t) for k, t in g1]
+g1 = [(k, l) for k, t in g1 for l in (cells(t, 106) if k == "out" else [t])]  # 한 줄짜리 JSON을 터미널 폭에서 꺾어요
 th, hh, tc = term(96, 196, 1728, [("dim", "# 3강, 로그인 없이")] + g1, 26, "터미널 · 3강", tid="g-t")
 o.append(th)
-o.append(box(1, 96 + 18, tc(4) - 22, 1200, 2 * 39 + 4, ERRC, 4, 8))
-o.append(tag(96, 196 + hh + 50, "로그인하지 않아도 모든 손님의 이메일과 주문이 나왔어요.", ERRC, 1, 30, lead=False, w=1728))
+o.append(box(1, 96 + 18, tc(4) - 22, 1692, 3 * 39 + 4, ERRC, 4, 8))
+o.append(tag(96, 196 + hh + 50, "로그인하지 않아도 모든 주문이 나왔어요. 이메일은 뺐지만 무엇이 몇 잔 팔렸는지 누구나 봐요.", ERRC, 1, 30, lead=False, w=1728))
 g2 = [("ok", t) if k == "err" else (k, t) for k, t in tlines(R["curl120"])]
 th2, hh2, tc2 = term(96, 196 + hh + 120, 1290, [("dim", "# 4강, 같은 명령")] + g2, 26, "터미널 · 4강", attrs=rise(2))
 o.append(th2)
 o.append(tag(1420, tc2(2), "405: 이 주소에 GET이 없어요", BRW, 2, 30, w=404))
 o.append(note(96, 196 + hh + 150 + hh2, 1728, "관리자 화면은 이제 브라우저가 규칙을 거쳐 직접 읽어요. fetchOrders도 지웠어요.", SUB, 28, fade(3)))
-W("get", o, "Next.js 17강부터 주문 목록은 GET /api/orders로 받았어요. 3강에서 이 주소를 로그인 없이 curl로 열어 봤어요. 상태 코드는 200이고, jq로 번호, 손님 이메일, 금액, 상태만 골라 보니 모든 손님의 주문이 나왔어요. 실제 응답에는 손님 uid와 담은 메뉴, 주문 시각도 들어 있어요. 화면은 proxy로 막아도 API 주소가 열려 있으면 누구나 볼 수 있었던 거예요. 4강에서는 관리자 화면이 브라우저에서 규칙을 거쳐 orders를 직접 읽으니 이 GET이 필요 없어요. GET 함수와 lib/order-api.ts의 fetchOrders를 지웠어요. 같은 명령에 405가 와요. 405는 그 주소에 그 메서드가 없다는 뜻이에요. 주문 넣기 POST는 남아 있어요." + LOCAL)
+W("get", o, "Next.js 17강부터 주문 목록은 GET /api/orders로 받았어요. 3강에서 이 주소를 로그인 없이 curl로 열어 봤어요. 상태 코드는 200이고 모든 손님의 주문이 나왔어요. 3강에서 손님 이메일과 uid는 빼 두었지만, 무엇이 몇 잔 팔렸고 어떤 주문이 밀려 있는지는 그대로 보여요. 화면은 proxy로 막아도 API 주소가 열려 있으면 누구나 볼 수 있었던 거예요. 4강에서는 관리자 화면이 브라우저에서 규칙을 거쳐 orders를 직접 읽으니 이 GET이 필요 없어요. GET 함수와 lib/order-api.ts의 fetchOrders를 지웠어요. 같은 명령에 405가 와요. 405는 그 주소에 그 메서드가 없다는 뜻이에요. 주문 넣기 POST는 남아 있어요." + LOCAL)
 
 o = [sec("storage")] + head(P3, "메뉴 사진은 Storage 대신 public/images에 둬요")
 o.append(pending(96, 196, 1000, 640, "console-storage-blaze.png", "console.firebase.google.com/project/…/storage", "Spark 프로젝트에서 빌드 > Storage를 눌렀을 때 Blaze로 업그레이드하라는 화면"))

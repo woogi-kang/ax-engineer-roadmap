@@ -27,7 +27,8 @@
 - Next.js 11강의 Server Action, Next.js 12강의 useActionState, Next.js 14강의 `/api/orders`와 Route Handler, Supabase 3강의 `proxy.ts`와 내 주문을 배운 것으로 써요.
 - 예시 계정은 `a@example.com`과 `b@example.com`이에요. 비밀번호는 6자 이상 아무 값이나 넣어요.
 - 슬라이드의 출력과 화면은 모두 에뮬레이터에 붙인 앱에서 받았어요. 실제 Google 계정이 있어야 찍을 수 있는 콘솔 화면 두 장은 자리만 두었어요.
-- 다루지 않아요: 이메일 인증 메일, 비밀번호 재설정, `/admin`과 `/admin/orders`의 관리자 권한, 커스텀 클레임, App Check, 실시간 주문 현황(4강).
+- 다루지 않아요: 이메일 인증 메일, 비밀번호 재설정, 관리자 권한과 커스텀 클레임(4강), App Check, 실시간 주문 현황(4강).
+- `/admin`, `/admin/orders`, 주문 상태를 바꾸고 지우는 API는 이번 강의가 끝나도 누구나 쓸 수 있어요. 관리자 확인은 4강에서 넣어요. 그 전에는 배포하지 않아요.
 
 ## 구성
 
@@ -386,6 +387,40 @@ export async function addOrder(
 
 이메일 가입에는 이름이 없어서 `customer`에는 이메일이 들어가요. a로 아메리카노 2잔을 주문하면 에뮬레이터의 `orders/1`에 `userId`(a의 uid), `customer: "a@example.com"`, `total: 9000`, `status: "준비 중"`이 들어가요.
 
+주문에 이메일과 uid가 생겼으니 밖으로 나가는 길도 고쳐요. `GET /api/orders`와 주문 관리 화면 `/admin/orders`는 로그인하지 않아도 열리고, 둘 다 `getOrders`가 준 주문을 그대로 내보내요. `data/orders.ts`에서 두 값을 뺀 모양만 돌려줘요.
+
+```ts
+// 화면과 API로 내보내는 모양이에요. 누구 주문인지(userId, customer)는 넣지 않아요
+export type OrderSummary = Omit<Order, "userId" | "customer">;
+
+function toSummary({ id, items, total, status, createdAt }: Order): OrderSummary {
+  return { id, items, total, status, createdAt };
+}
+
+export async function getOrders(): Promise<OrderSummary[]> {
+  const snap = await ordersRef.orderBy("id").get();
+  return snap.docs.map((doc) => toSummary(doc.data() as Order));
+}
+```
+
+상태를 바꾸는 `updateOrderStatus`도 `toSummary(order)`를 돌려줘요. `lib/order-api.ts`의 `Order` 타입은 `OrderSummary`로 바꾸고, `components/OrderAdmin.tsx`에서 `{o.customer} 님`이 있던 자리에는 주문한 메뉴를 넣어요.
+
+```tsx
+{o.items.map((i) => `${i.name} ${i.qty}잔`).join(", ")} · {o.total}원
+```
+
+로그인하지 않고 불러 봐요.
+
+```bash
+curl -s localhost:3000/api/orders
+```
+
+```
+[{"id":1,"items":[{"menuId":1,"name":"아메리카노","price":4500,"qty":2}],"total":9000,"status":"준비 중","createdAt":"2026-12-22T13:24:56.092Z"}]
+```
+
+이메일과 uid는 나오지 않아요. 무엇을 주문했는지는 아직 누구나 볼 수 있어요. 4강에서 이 GET을 지워요.
+
 ### 9. 규칙과 내 주문
 
 `firestore.rules`의 `menus` 아래에 더해요.
@@ -528,8 +563,7 @@ firebase-auth-slides.pdf    슬라이드 PDF (커밋하지 않아요)
   - `MESSAGES`에 에뮬레이터의 `auth/wrong-password`, `auth/user-not-found`가 없어서 영어 메시지가 그대로 나와요(27쪽).
   - `proxy.ts`는 쿠키가 있는지만 봐요. 진짜인지는 페이지와 액션의 `getUser()`가 확인해요.
   - 웹 SDK 로그인과 5일짜리 세션 쿠키가 어긋날 수 있어요(30쪽).
-  - `GET /api/orders`는 로그인 확인 없이 모든 주문(`userId`, `customer` 이메일 포함)을 돌려줘요. 코드로 확인했고 덱에서는 다루지 않았어요.
-  - `/admin`과 `/admin/orders`는 그대로 열려 있어요.
+  - `GET /api/orders`, 주문 상태를 바꾸는 `PATCH`, 지우는 `DELETE`, `/admin`, `/admin/orders`는 로그인 확인 없이 열려 있어요. 이메일과 uid는 `OrderSummary`에서 빼요. 관리자 확인은 4강에서 넣어요.
 - 콘솔 화면 두 장은 실제 Google 계정이 있어야 찍을 수 있어서 자리만 두었어요. 찍으면 같은 이름으로 `tools/out/shots/`에 넣고 `gen.py`를 다시 실행해요. 목록은 `tools/out/pending_shots.json`에 있어요.
   - `console_signin_method.png` (6쪽): Authentication › Sign-in method에서 이메일/비밀번호와 Google을 켠 화면
   - `console_google_popup.png` (28쪽): 배포한 `/login`에서 구글로 로그인을 눌러 뜬 계정 선택 창

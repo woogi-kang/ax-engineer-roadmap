@@ -25,7 +25,7 @@ export default function OrderAdmin() {
         >
           <span className="text-2xl font-bold">{o.id}번</span>
           <span className="flex-1">
-            {o.customer} 님 · {o.total}원
+            {o.items.map((i) => `${i.name} ${i.qty}잔`).join(", ")} · {o.total}원
           </span>
           {o.status === "완료" ? (
             <span className="font-bold text-green-800">완료</span>

@@ -327,8 +327,9 @@ rws = [("문서", "orders/" + doc["name"].split("/")[-1]), ("userId", e(short(fl
 o.append(say(1240, 184, 584, "에뮬레이터에 저장된 1번 주문", FSC, 26, 3))
 o.append(f'<div{rise(3)}>' + rows_table(1240, 236, 584, [("", 200), ("", 384)], rws, 23, 62, 20, {(1, 1): AUTH, (2, 1): AUTH}, mono_cols=(0, 1)) + '</div>')
 o.append(say(1240, 600, 584, "userId가 a의 uid예요. customer에는 a의 이메일이 들어가요", INK, 26, 4))
+o.append(say(1240, 710, 584, "getOrders는 userId와 customer를 빼고 돌려줘요. 로그인하지 않고 GET /api/orders를 불러도 이메일이 나오지 않아요", "#2459C9", 26, 5))
 o.append(why("문서 ID는 2강의 메뉴처럼 주문 번호예요. 다음 번호는 트랜잭션으로 정해요", 5))
-W("p3data", o, "data/orders.ts는 Next.js 19강에서 JSON 파일을 읽고 쓰던 곳이에요. 오늘 2강의 메뉴처럼 Firestore의 orders 컬렉션으로 옮겼어요. 서버에서 쓰니 Admin SDK예요. addOrder는 트랜잭션 안에서 가장 큰 주문 번호를 읽고 1을 더해 새 번호를 정해요. 54번째 줄 주석이 오늘의 규칙이에요. userId에는 user.uid를, customer에는 user.name을 넣어요. 둘 다 쿠키에서 확인한 값이에요. 이름이 없는 이메일 가입이라 customer에는 이메일이 들어가요. tx.create는 같은 ID의 문서가 이미 있으면 실패해요. 오른쪽은 주문 뒤 에뮬레이터에서 읽은 실제 1번 문서예요. userId가 a의 uid예요. 이 값이 다음 장의 보안 규칙이 비교하는 값이에요. 에뮬레이터의 REST 주소로 읽었고 uid는 앞 여섯 자만 적었어요." + PRET)
+W("p3data", o, "data/orders.ts는 Next.js 19강에서 JSON 파일을 읽고 쓰던 곳이에요. 오늘 2강의 메뉴처럼 Firestore의 orders 컬렉션으로 옮겼어요. 서버에서 쓰니 Admin SDK예요. addOrder는 트랜잭션 안에서 가장 큰 주문 번호를 읽고 1을 더해 새 번호를 정해요. 54번째 줄 주석이 오늘의 규칙이에요. userId에는 user.uid를, customer에는 user.name을 넣어요. 둘 다 쿠키에서 확인한 값이에요. 이름이 없는 이메일 가입이라 customer에는 이메일이 들어가요. tx.create는 같은 ID의 문서가 이미 있으면 실패해요. 오른쪽은 주문 뒤 에뮬레이터에서 읽은 실제 1번 문서예요. userId가 a의 uid예요. 이 값이 다음 장의 보안 규칙이 비교하는 값이에요. 주문에 이메일이 들어갔으니 밖으로 나가는 길도 고쳤어요. GET /api/orders와 /admin/orders는 로그인하지 않아도 열리는데, 둘 다 getOrders를 써요. 그래서 getOrders가 userId와 customer를 뺀 모양만 돌려주게 했어요. 에뮬레이터의 REST 주소로 읽었고 uid는 앞 여섯 자만 적었어요." + PRET)
 
 o = [sec("p3rules")] + head(P3, "보안 규칙: 내 주문만 읽게 해요", RUL)
 fz = ed("f119", "firestore.rules", 96, 184, 1200, 25, 10, 23, min_fs=25)
@@ -371,7 +372,7 @@ o.append(outline(2, *w2.rect(20, 165, 920, 60), AUTH))
 o.append(caption(620, "코드는 하나인데, 로그인한 사람마다 규칙이 허락하는 문서가 달라요", 3, INK, 30))
 o.append(caption(700, "orders 컬렉션에는 1번과 2번이 다 있어요. 각자 userId가 같은 문서만 읽어요", 4, SUB, 28))
 o.append(why("화면에서 숨기는 게 아니라 Firestore가 남의 문서를 내주지 않아요", 5))
-W("p3ab", o, "두 계정으로 확인해요. a로 아메리카노 2잔을 주문하고 로그아웃한 뒤, b@example.com으로 가입해 모카 1잔을 주문했어요. a의 내 주문에는 1번만, b의 내 주문에는 2번만 보여요. 컬렉션에는 두 문서가 다 있어요. 같은 MyOrders 코드가 돌지만 웹 SDK가 실어 보내는 로그인이 다르니, 규칙이 허락하는 문서도 달라요. Supabase 3강에서는 서버가 where user_id로 골라 줬다면, 오늘은 Firestore가 규칙으로 남의 문서를 내주지 않아요. 1파트의 민수 두 명 문제가 여기서 풀려요." + SHOT)
+W("p3ab", o, "두 계정으로 확인해요. a로 아메리카노 2잔을 주문하고 로그아웃한 뒤, b@example.com으로 가입해 모카 1잔을 주문했어요. a의 내 주문에는 1번만, b의 내 주문에는 2번만 보여요. 컬렉션에는 두 문서가 다 있어요. 같은 MyOrders 코드가 돌지만 웹 SDK가 실어 보내는 로그인이 다르니, 규칙이 허락하는 문서도 달라요. Supabase 3강에서는 서버가 where user_id로 골라 줬다면, 오늘은 Firestore가 규칙으로 남의 문서를 내주지 않아요. 서버의 Admin SDK는 규칙을 건너뛰니, GET /api/orders처럼 서버가 내보내는 주문에서는 서버 코드가 이메일과 uid를 빼요. 1파트의 민수 두 명 문제가 여기서 풀려요." + SHOT)
 
 # =====================================================================================================================
 # Part 4: compare
@@ -459,8 +460,9 @@ o.append(tint(3, 112, cy(7) - 16, 1696, 33, GR, 0.25))
 fo2 = ed("f119", "app/api/orders/route.ts", 96, 184 + thh + 30, 1100, 20, 22, 28)
 o.append(up(fo2.html(), 4))
 o.append(say(1240, 184 + thh + 50, 584, "가짜 쿠키도 verifySessionCookie에서 걸려 401이에요", INK, 26, 4))
+o.append(say(1240, 184 + thh + 160, 584, "목록을 받는 GET은 로그인하지 않아도 열려요. 이메일과 uid는 빼고 내보내요. 4강에서 지워요", INK, 26, 5))
 o.append(why("화면 말고 다른 길로 들어와도 같은 getUser()를 지나요", 5))
-W("er3", o, "주문은 화면의 폼 말고도 Next.js 14강에서 만든 POST /api/orders로도 들어올 수 있어요. 그래서 이 route에도 getUser 확인을 넣었어요. curl로 확인해요. 쿠키 없이 보내면 401과 로그인이 필요해요가 와요. __session에 아무 글자나 넣어 보내도 401이에요. verifySessionCookie가 가짜 쿠키를 받아 주지 않으니 getUser가 null을 돌려준 거예요. a로 로그인해서 받은 진짜 쿠키를 넣으면 201과 함께 주문이 만들어져요. 본문의 userId가 a의 uid이고 customer는 a의 이메일이에요. 본문에 누구인지 적는 칸은 없어요. 쿠키 값은 화면에 싣지 않았어요." + TERM + PRET)
+W("er3", o, "주문은 화면의 폼 말고도 Next.js 14강에서 만든 POST /api/orders로도 들어올 수 있어요. 그래서 이 route에도 getUser 확인을 넣었어요. curl로 확인해요. 쿠키 없이 보내면 401과 로그인이 필요해요가 와요. __session에 아무 글자나 넣어 보내도 401이에요. verifySessionCookie가 가짜 쿠키를 받아 주지 않으니 getUser가 null을 돌려준 거예요. a로 로그인해서 받은 진짜 쿠키를 넣으면 201과 함께 주문이 만들어져요. 본문의 userId가 a의 uid이고 customer는 a의 이메일이에요. 본문에 누구인지 적는 칸은 없어요. 쿠키 값은 화면에 싣지 않았어요. 주문을 넣는 POST만 로그인을 확인해요. 목록을 받는 GET, 상태를 바꾸는 PATCH, 지우는 DELETE는 아직 확인하지 않아요. GET에서는 이메일과 uid를 뺐고, 나머지는 4강에서 관리자만 쓰게 막아요." + TERM + PRET)
 
 o = [sec("er4")] + head(P5, "httpOnly 쿠키는 자바스크립트가 못 읽어요", ERRC)
 rows = [("dim", "> document.cookie"), ("err", json.dumps(TX["doc_cookie"]))]
@@ -503,11 +505,12 @@ o.append(fg.html())
 o.append(fg.boxw(1, li(fg, 85), "signInWithPopup(auth, new GoogleAuthProvider())", BRW))
 o.append(say(96, fg.top + fg.h + 40, 1000, "끝나면 이메일 로그인과 같은 finish()로 세션 쿠키를 받아요", INK, 28, 2))
 o.append(say(96, fg.top + fg.h + 150, 1000, "배포한 주소는 콘솔 Authentication › 설정 › 승인된 도메인에 더해요. localhost는 처음부터 있어요", AUTH, 26, 3))
+o.append(say(96, fg.top + fg.h + 260, 1000, "배포는 4강까지 마친 뒤에 해요. 지금은 /admin과 주문 상태 바꾸기를 누구나 쓸 수 있어요", "#A33131", 26, 4))
 o.append(console_shot("rt1", 1240, 184, 584, 560, "console_google_popup", "구글로 로그인을 누르면 뜨는 계정 선택 팝업",
                       "클라우드 프로젝트에 배포한 /login에서 구글로 로그인을 눌러 뜬 Google 계정 선택 창을 찍어요. 계정 이메일은 가려요"))
 o.append(say(1240, 780, 584, "이 팝업은 이 수업 환경에서 실행하지 못했어요. 코드와 자리만 실었어요", SUB, 24, 4, 400))
 o.append(why("공급자를 바꿔도 세션 쿠키 흐름은 같아요. ID 토큰만 있으면 돼요", 5))
-W("rt1", o, "구글로 로그인 버튼은 signInWithPopup에 GoogleAuthProvider를 넣는 한 줄이에요. 팝업에서 Google 계정을 고르면 이메일 로그인처럼 user가 오고, 같은 finish로 ID 토큰을 세션 쿠키로 바꿔요. 서버 코드는 한 줄도 다르지 않아요. 준비는 콘솔에서 해요. 2파트에서 본 Sign-in method 탭에서 Google을 켜고 프로젝트 지원 이메일을 고른 뒤 저장해요. 그리고 Vercel처럼 배포한 주소가 있으면 Authentication 설정의 승인된 도메인에 그 주소를 더해요. 문서에 따르면 승인된 도메인에 없는 주소에서는 이 로그인이 동작하지 않아요. 오른쪽은 계정 선택 팝업을 찍어 넣을 자리예요. 이 수업 자료를 만든 환경에서는 Google 서버에 닿을 수 없어서 팝업을 실행하지 못했어요. 에뮬레이터는 팝업 대신 자기만의 가짜 로그인 화면을 띄운다고 문서에 적혀 있어요. firebase.google.com/docs/auth/web/google-signin을 2026년 12월에 본 기준이에요.")
+W("rt1", o, "구글로 로그인 버튼은 signInWithPopup에 GoogleAuthProvider를 넣는 한 줄이에요. 팝업에서 Google 계정을 고르면 이메일 로그인처럼 user가 오고, 같은 finish로 ID 토큰을 세션 쿠키로 바꿔요. 서버 코드는 한 줄도 다르지 않아요. 준비는 콘솔에서 해요. 2파트에서 본 Sign-in method 탭에서 Google을 켜고 프로젝트 지원 이메일을 고른 뒤 저장해요. 그리고 Vercel처럼 배포한 주소가 있으면 Authentication 설정의 승인된 도메인에 그 주소를 더해요. 다만 3강까지 만든 앱은 아직 배포하지 않아요. /admin과 주문 상태 바꾸기를 누구나 쓸 수 있어서, 4강에서 관리자 확인을 넣은 뒤에 배포해요. 문서에 따르면 승인된 도메인에 없는 주소에서는 이 로그인이 동작하지 않아요. 오른쪽은 계정 선택 팝업을 찍어 넣을 자리예요. 이 수업 자료를 만든 환경에서는 Google 서버에 닿을 수 없어서 팝업을 실행하지 못했어요. 에뮬레이터는 팝업 대신 자기만의 가짜 로그인 화면을 띄운다고 문서에 적혀 있어요. firebase.google.com/docs/auth/web/google-signin을 2026년 12월에 본 기준이에요.")
 
 o = [sec("rt2")] + head(P6, "비밀번호가 새었다면: 세션을 모두 끊어요", GR)
 cr = T["curl-revoke.txt"]

@@ -161,7 +161,7 @@ node --env-file=.env.local scripts/change-price.mjs 1 5200
 구독을 끊었어요
 ```
 
-3. `components/MyOrders.tsx`의 `getDocs`를 핵심 개념의 `onSnapshot`으로 바꾸고, `components/OrderAdmin.tsx`의 `useQuery`를 `onSnapshot`으로 바꿔요. `useMutation`은 남기고 `onSuccess`의 `invalidateQueries`는 지워요. `/admin/orders`의 `page.tsx`에서 `prefetchQuery`와 `HydrationBoundary`도 지워요.
+3. `components/MyOrders.tsx`의 `getDocs`를 핵심 개념의 `onSnapshot`으로 바꾸고, `components/OrderAdmin.tsx`의 `useQuery`를 `onSnapshot`으로 바꿔요. `useMutation`은 남기고 `onSuccess`의 `invalidateQueries`는 지워요. `/admin/orders`의 `page.tsx`에서 `prefetchQuery`와 `HydrationBoundary`도 지워요. 3강에서는 누구나 여는 화면이라 주문한 사람을 뺐어요. 이제 규칙이 관리자에게만 모든 주문을 내주니 `{o.customer} 님 · {o.total}원`으로 되돌려요.
 4. `firestore.rules`의 orders 읽기 조건에 `|| request.auth.token.admin == true`를 더해요. 에뮬레이터는 저장하면 규칙을 다시 읽어요.
 5. `scripts/make-admin.mjs`를 만들고 사장님 계정에 표시를 붙여요.
 
@@ -176,17 +176,16 @@ owner@example.com 계정을 관리자로 표시했어요 (uid: 2SxvVtaCaSmqwrVTH
 
 6. `lib/auth.ts`에 `admin`과 `requireAdmin()`을 더하고, `proxy.ts`가 `verifySessionCookie`로 쿠키를 확인해 `/admin`에서 `admin`이 없으면 403을 돌려주게 해요. matcher는 `["/my-orders", "/admin/:path*"]`예요. 사장님으로 `/admin/orders`를 열면 "관리자만 볼 수 있어요"(403)가 나와요. 5번 뒤에 새로 고쳐도 403이에요. 로그아웃하고 다시 로그인하면 200이 되고 주문 관리 화면이 나와요.
 7. 창 두 개를 나란히 열어요. 왼쪽은 사장님의 `/admin/orders`, 오른쪽은 손님 a의 `/my-orders`예요. 왼쪽에서 완료로 바꾸기를 누르면 두 화면이 새로 고치지 않고 같이 완료로 바뀌어요. 손님 a가 새로 주문하면 왼쪽 맨 위에 새 줄이 생겨요.
-8. `app/api/orders/route.ts`에서 GET과 `lib/order-api.ts`의 `fetchOrders`를 지워요. 3강에서는 로그인 없이도 모든 주문이 나왔어요.
+8. `app/api/orders/route.ts`에서 GET과 `lib/order-api.ts`의 `fetchOrders`를 지워요. 관리자 화면이 `onSnapshot`으로 읽으니 쓰는 곳이 없어요. 지우기 전에는 로그인하지 않아도 모든 주문이 나와요. 3강에서 이메일과 uid는 뺐지만 무엇이 몇 잔 팔렸는지는 그대로 보여요.
 
 ```bash
 curl -s -o /dev/null -w '%{http_code}\n' localhost:3000/api/orders
-curl -s localhost:3000/api/orders | jq -c '.[] | {id, customer, total, status}'
+curl -s localhost:3000/api/orders
 ```
 
 ```
 200
-{"id":1,"customer":"a@example.com","total":9000,"status":"완료"}
-{"id":2,"customer":"a@example.com","total":5500,"status":"준비 중"}
+[{"id":1,"items":[{"menuId":1,"name":"아메리카노","price":4500,"qty":2}],"total":9000,"status":"완료","createdAt":"2026-12-22T13:24:56.092Z"},{"id":2,"items":[{"menuId":3,"name":"모카","price":5500,"qty":1}],"total":5500,"status":"준비 중","createdAt":"2026-12-22T13:24:57.424Z"}]
 ```
 
 지운 뒤에는 같은 주소에 GET이 없어요.
