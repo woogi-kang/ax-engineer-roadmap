@@ -148,7 +148,7 @@ W("api", o, "연습 서버가 받는 요청을 표 하나로 정리했어요. �
 P7 = "7. fetch로 보내기"
 
 o = [sec("fetch")] + head(P7, "fetch에도 메서드, 헤더, 본문 칸이 있어요")
-ef = Ed(96, 196, 1100, code_lines("post"), fname="main.js", fs=23, start=1, path="http-lab › node › main.js", lang="JS")
+ef = Ed(96, 196, 1100, code_lines("post"), fname="main.js", fs=23, start=1, path="http-lab › main.js", lang="JS")
 o.append(ef.html())
 iM, iH, iB = ef.find("method"), ef.find("headers"), ef.find("body")
 o.append(ef.tint(1, iM, 1, REQ, 0.3))
@@ -200,7 +200,7 @@ W("e_json", o, "본문의 JSON이 틀리면 서버가 읽지 못하고 400을 �
 
 o = [sec("e_body")] + head(P8, "fetch는 stringify와 Content-Type을 빼먹어도 그냥 보내요")
 for k, (key, x, label_, need, col_) in enumerate([("nostr", 96, "JSON.stringify를 빼면", "body", RED), ("noheader", 984, "headers를 빼면", "method", RED)]):
-    ee = Ed(x, 250, 840, code_lines(key), fname="main.js", fs=21, start=1, path="http-lab › node › main.js", lang="JS", attrs=fade(1 + 2 * k) if k else "")
+    ee = Ed(x, 250, 840, code_lines(key), fname="main.js", fs=21, start=1, path="http-lab › main.js", lang="JS", attrs=fade(1 + 2 * k) if k else "")
     o.append(p(f"position:absolute;left:{x}px;top:196px;font-size:30px;font-weight:900;color:{col_}", label_, fade(1 + 2 * k) if k else ""))
     o.append(ee.html())
     if key == "nostr":
@@ -214,7 +214,7 @@ o.append(caption(940, "객체를 그대로 넣으면 \"[object Object]\" 글자�
 W("e_body", o, "fetch로 보낼 때 자주 빠뜨리는 두 가지예요. 왼쪽은 body에 객체를 그대로 넣은 경우예요. fetch는 오류를 내지 않고 객체를 글자로 바꿔 보내는데, 자바스크립트 7강에서 본 것처럼 [object Object]라는 글자가 돼요. 서버는 JSON이 아니라서 400을 줘요. 오른쪽은 JSON.stringify는 했지만 headers를 빼먹은 경우예요. fetch는 글자 본문에 text/plain이라는 Content-Type을 붙여서, 서버는 415로 답해요. 둘 다 코드는 멀쩡히 끝나고 번호만 실패예요." + NODEN)
 
 o = [sec("e_404")] + head(P8, "fetch는 404를 받아도 멈추지 않아요")
-ee = Ed(96, 196, 1000, code_lines("notfound"), fname="main.js", fs=23, start=1, path="http-lab › node › main.js", lang="JS")
+ee = Ed(96, 196, 1000, code_lines("notfound"), fname="main.js", fs=23, start=1, path="http-lab › main.js", lang="JS")
 o.append(ee.html())
 tm = Term(1140, 196, 684, [("cmd", "node main.js")] + out_rows("notfound"), 26, "터미널 · node", fade(1))
 o.append(tm.html())
@@ -292,11 +292,12 @@ o.append(tt_.box(1, 1, '"id": 1', REQ))
 o.append(tt_.box(1, 3, '"id": 2', RED))
 cols = [("메서드", 260), ("같은 요청을 두 번 보내면", 760), ("그래서", 708)]
 TR = [("POST", "주문이 두 개 생겨요 (1번, 2번)", "버튼은 요청이 끝날 때까지 막아 둬요"),
-      ("PATCH", "두 번 다 완료, 결과가 같아요", "다시 보내도 괜찮아요"),
+      ("PUT", "두 번 다 보낸 값으로 바뀌어서 결과가 같아요", "다시 보내도 괜찮아요"),
+      ("PATCH", "상태를 완료로 정하는 요청이면 결과가 같아요", "1 늘리기처럼 더하는 요청이면 달라져요"),
       ("DELETE", "처음 204, 두 번째 404", "지운 결과는 같고 번호만 달라요")]
-colors = {(0, 0): REQ, (1, 0): REQ, (2, 0): REQ, (0, 1): RED}
+colors = {(0, 0): REQ, (1, 0): REQ, (2, 0): REQ, (3, 0): REQ, (0, 1): RED}
 o.append(table(96, tt_.top + tt_.h + 40, 1728, cols, [[e(c) for c in r] for r in TR], 26, 76, attrs=STAGGER(2, 120), colors=colors, mono_cols=(0,)))
-W("x_twice", o, "손님이 주문 버튼을 빠르게 두 번 누르면 같은 POST가 두 번 가요. 서버는 매번 새 주문을 만들어서 1번과 2번, 똑같은 주문이 두 개 생겨요. 같은 PATCH를 두 번 보내면 두 번 다 완료라서 결과가 같아요. 같은 DELETE를 두 번 보내면 처음은 204, 두 번째는 이미 없어서 404인데, 주문이 지워진 결과는 같아요. 그래서 POST를 보내는 버튼은 요청이 끝날 때까지 다시 못 누르게 막아 둬요. 표의 PATCH와 DELETE 줄도 같은 서버에서 실제로 두 번씩 보낸 결과예요." + CURLN)
+W("x_twice", o, "손님이 주문 버튼을 빠르게 두 번 누르면 같은 POST가 두 번 가요. 서버는 매번 새 주문을 만들어서 1번과 2번, 똑같은 주문이 두 개 생겨요. 같은 PUT을 두 번 보내면 두 번 다 보낸 값으로 통째로 바뀌어서 결과가 같아요. 상태를 완료로 바꾸는 PATCH도 값을 정해 주는 요청이라 두 번 보내도 같아요. 수량을 1 늘리기처럼 지금 값에 더하는 PATCH는 두 번 보내면 2가 늘어요. HTTP 표준도 PUT과 DELETE는 여러 번 보내도 결과가 같은 메서드로 정하지만 PATCH는 그렇게 정하지 않아요. 같은 DELETE를 두 번 보내면 처음은 204, 두 번째는 이미 없어서 404인데, 주문이 지워진 결과는 같아요. 그래서 POST를 보내는 버튼은 요청이 끝날 때까지 다시 못 누르게 막아 둬요. 표의 PUT, PATCH, DELETE 줄도 같은 서버에 두 번씩 보내 확인했어요." + CURLN)
 
 o = [sec("x_members")] + head(P9, "회원 API 주소를 REST로 짜 봐요")
 cols = [("하고 싶은 일", 520), ("동사로 지은 주소", 560), ("REST 모양", 648)]

@@ -57,6 +57,7 @@
 - 요청과 응답은 같은 네 칸이에요. 시작 줄(요청은 메서드와 경로, 응답은 상태 번호), 헤더(본문에 대한 설명), 빈 줄, 본문이에요.
 - 메서드는 할 일이에요. GET 보기, POST 만들기, PUT 통째로 바꾸기, PATCH 일부 바꾸기, DELETE 지우기예요.
 - 상태 코드는 앞자리로 읽어요. 2xx 됐어요, 3xx 다른 데 보세요, 4xx 손님이 고칠 것, 5xx 서버가 고칠 것이에요.
+- 같은 요청을 두 번 보내면 메서드마다 결과가 달라요. POST는 주문이 두 개 생기고, PUT과 DELETE는 한 번 보낸 것과 결과가 같아요. PATCH는 상태를 완료로 정하는 요청이면 같고, 1 늘리기처럼 더하는 요청이면 달라요([RFC 9110 9.2.2](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2), [RFC 5789 2](https://www.rfc-editor.org/rfc/rfc5789.html#section-2), 2026-12-22 확인).
 - REST는 주소에 무엇(명사)만 적고 할 일은 메서드에 맡기는 규칙이에요. 모음은 `/orders`, 하나는 `/orders/1`이에요.
 
 | 메서드 | 주소 | 성공 | 하는 일 | SQL로 치면 (SQL 1강) |
@@ -196,11 +197,11 @@ main();
 
 ```
 201 Created
-/orders/1
-{ id: 1, menuId: 3, qty: 1, status: '접수' }
+/orders/2
+{ id: 2, menuId: 3, qty: 1, status: '접수' }
 ```
 
-주문은 서버 메모리에만 있어서 서버를 껐다 켜면 비어요. 그래서 주문 번호는 서버를 켠 뒤 처음 만든 주문부터 1이에요.
+3번에서 주문을 하나 만들었다가 지웠어요. 지운 번호는 다시 쓰지 않아서 이번 주문은 2번이에요. 주문은 서버 메모리에만 있어서 서버를 껐다 켜면 비고, 번호도 1부터 다시 세요.
 
 ## 명령어 요약
 
@@ -248,6 +249,7 @@ slides/
 tools/
   demo.py             curl, fetch, zsh 장면을 실제로 실행해 out/res.json에 모아요
   gen.py              장 생성(base.py, slides.py, slides2.py를 읽어요)
+  practice.py         실습 칸 정의. cafe_server.py의 처리 코드로 실행해 practice.json을 써요
 http-rest-slides.html 배포용 HTML
 http-rest-slides.pdf  슬라이드 PDF
 ```

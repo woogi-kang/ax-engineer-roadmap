@@ -21,12 +21,14 @@ cov = [f'<section id="cover" data-transition="fade" style="background:{INK};colo
        '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">손님은 요청을 보내고<br>서버는 번호와 함께 답해요</p>']
 cov.append(nbox(1120, 190, 300, 130, "curl", "#7FA6F2", "손님", 2, fill="#252C3A", subc="#C9D2E3"))
 cov.append(nbox(1480, 190, 300, 130, "서버", "#5BC48A", ":8000", 2, fill="#252C3A", subc="#C9D2E3"))
-cov.append(arrow(1270, 330, 1270, 760, "#E79A2C", 3, 5, 20))
-cov.append(arrow(1630, 760, 1630, 330, "#4FC1C8", 4, 5, 20, dash=True))
-cov.append(svgpath("cov-req", "M1270,340 L1270,520"))
-cov.append(svgpath("cov-res", "M1630,750 L1630,600"))
-cov.append(p(f"position:absolute;left:1120px;top:500px;width:300px;padding:8px 0;border-radius:12px;background:#E79A2C;text-align:center;font-family:{MONO};font-size:26px;font-weight:700;color:{INK}", "POST /orders", PATH(3, "cov-req", 1300)))
-cov.append(p(f"position:absolute;left:1480px;top:580px;width:300px;padding:8px 0;border-radius:12px;background:#4FC1C8;text-align:center;font-family:{MONO};font-size:26px;font-weight:700;color:{INK}", "201 Created", PATH(4, "cov-res", 1300)))
+for x_ in (1270, 1630):
+    cov.append(f'<div{fade(2)} style="position:absolute;left:{x_ - 2}px;top:330px;width:4px;height:440px;background:#3A4356"></div>')
+cov.append(arrow(1284, 500, 1616, 500, "#E79A2C", 3, 5, 20))
+cov.append(arrow(1616, 690, 1284, 690, "#4FC1C8", 4, 5, 20, dash=True))
+cov.append(svgpath("cov-req", "M1330,450 L1450,450"))
+cov.append(svgpath("cov-res", "M1570,640 L1450,640"))
+cov.append(p(f"position:absolute;left:1325px;top:422px;width:250px;padding:8px 0;border-radius:12px;background:#E79A2C;text-align:center;font-family:{MONO};font-size:26px;font-weight:700;color:{INK}", "POST /orders", PATH(3, "cov-req", 1300)))
+cov.append(p(f"position:absolute;left:1325px;top:612px;width:250px;padding:8px 0;border-radius:12px;background:#4FC1C8;text-align:center;font-family:{MONO};font-size:26px;font-weight:700;color:{INK}", "201 Created", PATH(4, "cov-res", 1300)))
 W("cover", cov, "오늘은 손님과 서버가 주고받는 말, HTTP를 배워요. Docker와 데이터베이스 3강에서 curl로 nginx를 불렀고, React 13강에서 fetch로 menus.json을 받았고, Next.js 6강에서는 Next 서버가 파이썬 서버에 물었어요. 그때마다 오간 것이 HTTP 요청과 응답이에요. 오늘은 그 안을 열어서 메서드, 상태 코드, 헤더, 본문을 하나씩 읽고, 주소를 짜는 약속인 REST까지 봐요. 다음 챕터부터 FastAPI로 서버를 직접 만들 때 이 말들을 그대로 써요.")
 ORDER.append("toc")
 
@@ -350,4 +352,4 @@ rows5 = "".join(f'<div style="height:118px;display:flex;flex-direction:row;align
 o.append(f'<div{STAGGER(3, 120)} style="position:absolute;left:1124px;top:260px;width:700px;display:flex;flex-direction:column">' + rows5 + '</div>')
 o.append(f'<div{fade(3)} style="position:absolute;left:1040px;top:200px;width:2px;height:720px;background:{LINE}"></div>')
 o.append(caption(880, "번호부터 보고, 내 요청을 고칠지 서버를 볼지 정해요", 4))
-W("who", o, "4로 시작하는 번호는 보낸 요청을 고치면 풀려요. 오늘 이 서버가 낸 400, 404, 405, 415를 모았어요. 본문을 채우고, 주소의 번호를 보고, 메서드를 바꾸고, Content-Type 헤더를 붙이면 돼요. 415는 5파트에서 직접 만나요. 5로 시작하는 번호는 같은 요청을 다시 보내도 그대로예요. 서버 코드나 서버 설정을 고쳐야 해요. 다음 챕터부터는 우리가 서버를 만드는 쪽이라, 우리 서버가 손님에게 알맞은 번호를 돌려주는 것도 우리 일이 돼요.")
+W("who", o, "4로 시작하는 번호는 보낸 요청을 고치면 풀려요. 오늘 이 서버가 낸 400, 404, 405, 415를 모았어요. 본문을 채우고, 주소의 번호를 보고, 메서드를 바꾸고, Content-Type 헤더를 붙이면 돼요. 415는 5파트에서 직접 만나요. 5로 시작하는 번호는 서버 쪽에서 풀어야 해요. 500은 서버 코드를 고치기 전에는 다시 보내도 같을 때가 많아요. 503처럼 서버가 잠깐 바쁘거나 점검 중일 때 오는 번호는 조금 뒤에 다시 보내면 풀릴 수 있어요. 다음 챕터부터는 우리가 서버를 만드는 쪽이라, 우리 서버가 손님에게 알맞은 번호를 돌려주는 것도 우리 일이 돼요.")

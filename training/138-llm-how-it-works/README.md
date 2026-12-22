@@ -57,6 +57,8 @@ writing manifest
 success
 ```
 
+이미 받은 컴퓨터에서 다시 친 결과예요. 처음 받을 때는 2.5GB짜리 줄이 먼저 나오고 몇 분 걸려요.
+
 ## 구성
 
 | 파트 | 쪽 | 내용 |
@@ -94,6 +96,8 @@ success
 - 모델은 "모른다"보다 "그럴듯한 다음 토큰"을 먼저 골라요. 학습에 없는 우리 카페 메뉴를 물으면 있어 보이는 답을 지어내요. 이걸 **환각**이라고 불러요. 2과목 RAG가 이 문제를 푸는 방법이에요.
 
 ## 실습
+
+명령은 macOS 터미널에서 친 모양이에요. Windows는 Git Bash에서 쳐요. PowerShell에서는 여러 줄 `curl`이 그대로 돌지 않아요.
 
 ### 1. 처음 물어보기
 
@@ -209,7 +213,7 @@ uv run top_tokens.py
 
 ### 4. temperature 바꿔 보기
 
-`ollama run`에는 temperature를 바꾸는 옵션이 없어서, Ollama 서버에 직접 요청을 보내요. Docker와 데이터베이스 3강에서 쓴 `curl`이에요. 끝의 `python3 -m json.tool --no-ensure-ascii`는 한 줄로 온 JSON을 줄을 나눠 보기 좋게 찍고, 한글을 `\uC6B0`처럼 바꾸지 않고 그대로 보여 줘요.
+`ollama run`에는 temperature를 바꾸는 옵션이 없어서, Ollama 서버에 직접 요청을 보내요. Docker와 데이터베이스 3강에서 쓴 `curl`이에요. 끝의 `uv run python -m json.tool --no-ensure-ascii`는 한 줄로 온 JSON을 줄을 나눠 보기 좋게 찍고, 한글을 `\uC6B0`처럼 바꾸지 않고 그대로 보여 줘요.
 
 ```bash
 curl -s http://localhost:11434/api/chat -d '{
@@ -217,7 +221,7 @@ curl -s http://localhost:11434/api/chat -d '{
   "messages": [{"role": "user", "content": "우리 카페 새 메뉴 이름을 하나만 지어 주세요. 이름만 답하세요."}],
   "stream": false,
   "options": {"temperature": 0, "seed": 7}
-}' | python3 -m json.tool --no-ensure-ascii
+}' | uv run python -m json.tool --no-ensure-ascii
 ```
 
 ```
@@ -283,6 +287,23 @@ ollama run qwen3:4b-instruct-2507-q4_K_M "합정동 우리 카페 영업시간�
 
 한 줄 덧붙여서 모른다고 답하게 할 수는 있어요. 하지만 그렇다고 맞는 답을 알게 되지는 않아요. 맞는 답을 하게 하려면 매뉴얼을 찾아서 프롬프트에 넣어 줘야 해요. 그게 RAG 과목이에요.
 
+### 6. 컨텍스트 창 크기 보기
+
+5번에서 물어본 뒤 몇 분 안에 쳐 보세요. 모델이 메모리에서 내려가면 목록이 비어요.
+
+```bash
+ollama ps
+```
+
+```
+NAME                             ID              SIZE      PROCESSOR          CONTEXT    RUNNER      UNTIL
+qwen3:4b-instruct-2507-q4_K_M    7d17a4cf14ec    3.6 GB    29%/71% CPU/GPU    4096       llamacpp    4 minutes from now
+```
+
+`CONTEXT`가 지금 열어 둔 창이에요. 이 컴퓨터에서는 질문, 앞 대화, 자료, 답을 모두 합쳐 4096토큰까지 볼 수 있어요. Ollama는 그래픽 메모리가 크면 창을 더 크게 열어요. 24GB부터 32768, 48GB부터 262144예요([Ollama 문서](https://docs.ollama.com/context-length), 2026-12-22 확인). 내 숫자가 4096이 아니어도 괜찮아요. 이 과목에서 말하는 4096 자리에 내 값을 넣어 읽어요.
+
+`ollama show qwen3:4b-instruct-2507-q4_K_M`의 `context length`는 이 모델이 가장 크게 열 수 있는 창이고 262144예요. 창을 크게 열수록 메모리를 많이 써서, 받은 컴퓨터에 맞춰 작게 여는 거예요.
+
 ## 명령어 요약
 
 | 명령 | 하는 일 |
@@ -291,7 +312,8 @@ ollama run qwen3:4b-instruct-2507-q4_K_M "합정동 우리 카페 영업시간�
 | `ollama run 모델 "질문"` | 한 번 묻고 답을 받아요. 따옴표를 빼면 대화 창이 열려요(`/bye`로 나가기) |
 | `ollama run 모델 --verbose "질문"` | 토큰 수와 속도를 함께 보여 줘요 |
 | `ollama list` | 받아 둔 모델 목록 |
-| `ollama ps` | 지금 메모리에 올라온 모델 |
+| `ollama ps` | 지금 메모리에 올라온 모델과 열어 둔 창 크기(`CONTEXT`) |
+| `ollama show 모델` | 모델 크기와 가장 크게 열 수 있는 창 |
 | `curl http://localhost:11434/api/chat -d '...'` | 서버에 직접 요청해서 `temperature` 같은 옵션을 정해요 |
 
 ## 문제 해결
@@ -300,7 +322,7 @@ ollama run qwen3:4b-instruct-2507-q4_K_M "합정동 우리 카페 영업시간�
 | --- | --- | --- |
 | `Error: could not connect to ollama server, run 'ollama serve' to start it` | Ollama 서버가 꺼져 있어요 | macOS는 `brew services start ollama`, Windows는 시작 메뉴에서 Ollama를 켜요 |
 | `Error: pull model manifest: file does not exist` | 받지 않은 모델 이름이에요 | `ollama list`로 이름을 확인하고 `ollama pull`로 받아요 |
-| 답이 아주 느려요 | 메모리가 모자라 디스크를 같이 써요 | 다른 프로그램을 닫거나 더 작은 모델(`qwen3:1.7b`)을 받아요 |
+| 답이 아주 느려요 | 메모리가 모자라 디스크를 같이 써요 | 다른 프로그램을 닫아요. 그래도 느리면 더 작은 `qwen3:1.7b`를 받아요. 답하기 전에 생각 글을 쓰는 판이라 `ollama run --think=false qwen3:1.7b "질문"`으로 꺼요. 답과 토큰 수는 교안과 달라지고, 다음 강의부터 코드의 `MODEL`도 이 이름으로 바꿔야 해요 |
 
 ## 강사용
 
@@ -316,7 +338,7 @@ python3 ../tools/fill_llm_responses.py 138-llm-how-it-works
 
 `gen_responses.py`가 `tools/out/138-NN.txt`를 만들고, `fill_llm_responses.py`가 README의 `⟦응답 대기: 138-NN⟧` 줄을 그 내용으로 바꿔요.
 
-슬라이드에만 쓰는 출력(`ollama list`, `ps`, `show`, 소개 문구 세 벌, 계산 질문, 답의 토큰 조각)은 `tools/gen_slides_extra.py`가 `tools/out/138-13.txt`~`138-18.txt`로 받아요. 슬라이드 원본은 `tools/gen.py`가 만들어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.
+슬라이드에만 쓰는 출력(`ollama list`, `ps`, `show`, 소개 문구 세 벌, 계산 질문, 답의 토큰 조각)은 `tools/gen_slides_extra.py`가 `tools/out/138-13.txt`~`138-18.txt`로 받아요. 슬라이드 원본은 `tools/gen.py`가, 실습 칸은 `tools/practice.py`가 만들어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.
 
 ```bash
 uv run --with ollama tools/gen_slides_extra.py

@@ -1,0 +1,81 @@
+{
+ "v": 1,
+ "kind": "python",
+ "source": "모델 답과 토큰 수는 Ollama 0.40.25와 qwen3:4b-instruct-2507-q4_K_M으로 받은 실제 기록이에요. 출력은 tools/practice.py의 맞는 답을 실제 파이썬(CPython 3.14)으로 실행했고, 모델은 부르지 않아요.",
+ "cells": [
+  {
+   "id": "s1",
+   "chain": "s1",
+   "page": 6,
+   "title": "모델 답도 리스트에 쌓기",
+   "part": "2 · 세 역할",
+   "code": "# 모델 대신, 수업에서 받은 답을 차례로 돌려줘요.\nanswers = ['지민이, 라떼 두 잔이에요. 총 9,000원이에요.', '하나는 레몬 에이드로 바꿨어요. 총 5,500원이에요.']\n\n\ndef talk(history, text):\n    history.append({\"role\": \"user\", \"content\": text})\n    answer = answers[len([m for m in history if m[\"role\"] == \"user\"]) - 1]\n    return answer\n\n\nhistory = [{\"role\": \"system\", \"content\": \"우리 카페 주문 도우미예요.\"}]\ntalk(history, \"저는 지민이에요. 라떼 두 잔 주세요.\")\ntalk(history, \"하나는 레몬 에이드로 바꿀게요.\")\nprint(*(m[\"role\"] for m in history))",
+   "expect": [
+    "system user assistant user assistant"
+   ],
+   "diff": "고쳐 보는 칸이에요. 지금은 손님 말만 쌓여요. 받은 답도 쌓아서 system user assistant user assistant가 나오면 돼요."
+  },
+  {
+   "id": "s2",
+   "chain": "s2",
+   "page": 9,
+   "title": "규칙을 맨 앞에 두기",
+   "part": "2 · 세 역할",
+   "code": "history = [\n    {\"role\": \"user\", \"content\": \"저는 지민이에요. 라떼 두 잔 주세요.\"},\n    {\"role\": \"assistant\", \"content\": \"지민이, 라떼 두 잔이에요.\"},\n]\nrule = {\"role\": \"system\", \"content\": \"우리 카페 주문 도우미예요.\"}\n\nhistory.append(rule)\nprint(*(m[\"role\"] for m in history))",
+   "expect": [
+    "system user assistant"
+   ],
+   "diff": "고쳐 보는 칸이에요. append는 맨 끝에 붙여요. system user assistant 순서가 되게 고쳐요. 답은 여러 가지예요."
+  },
+  {
+   "id": "k1",
+   "chain": "k1",
+   "page": 10,
+   "title": "세 턴을 모두 더해 비교하기",
+   "part": "3 · 쌓을수록 늘어나는 토큰",
+   "code": "# 수업에서 턴마다 읽은 토큰 수예요.\nkeep6 = [111, 170, 217]\nkeep2 = [111, 145, 136]\n\nsaved = keep6[-1] - keep2[-1]\nprint(\"세 턴에서 아낀 토큰\", saved)",
+   "expect": [
+    "세 턴에서 아낀 토큰 106"
+   ],
+   "diff": "고쳐 보는 칸이에요. 지금은 마지막 턴만 비교해요. 읽은 토큰은 보낼 때마다 드니까 세 턴을 모두 더해서 빼요. 106이 나오면 돼요."
+  },
+  {
+   "id": "t1",
+   "chain": "t1",
+   "page": 13,
+   "title": "규칙은 남기고 최근 말만 자르기",
+   "part": "4 · 잘라 내기",
+   "code": "KEEP = 3\n\n\ndef trim(history):\n    return history[-KEEP:]\n\n\nprint(trim([\"규칙\", \"손님 1\"]))\nprint(trim([\"규칙\", \"손님 1\", \"답 1\", \"손님 2\", \"답 2\", \"손님 3\"]))",
+   "expect": [
+    "['규칙', '손님 1']",
+    "['규칙', '손님 2', '답 2', '손님 3']"
+   ],
+   "diff": "고쳐 보는 칸이에요. 둘째 줄은 규칙과 최근 말 세 개, 모두 네 칸이 나와야 해요. 첫째 줄에 규칙이 두 번 들어가지 않는지도 봐요."
+  },
+  {
+   "id": "t2",
+   "chain": "t2",
+   "page": 14,
+   "title": "이름이 남는 가장 작은 KEEP 찾기",
+   "part": "4 · 잘라 내기",
+   "code": "KEEP = 2\n\nhistory = [\n    \"규칙\",\n    \"안녕하세요, 저는 지민이에요. 라떼 두 잔 주세요.\",\n    '지민이, 라떼 두 잔이에요. 총 9,000원이에요.',\n    \"하나는 레몬 에이드로 바꿀게요. 모두 얼마예요?\",\n    '하나는 레몬 에이드로 바꿨어요. 총 5,500원이에요.',\n    \"제 이름이 뭐였죠?\",\n]\nsent = [history[0]] + history[1:][-KEEP:]\nprint(\"KEEP\", KEEP, \"/ 보낸 말\", len(sent), \"개\")\nprint(\"이름이 있어요\" if any(\"지민\" in m for m in sent) else \"이름이 없어요\")",
+   "expect": [
+    "KEEP 4 / 보낸 말 5 개",
+    "이름이 있어요"
+   ],
+   "diff": "고쳐 보는 칸이에요. KEEP만 바꿔서 \"이름이 있어요\"가 나오는 가장 작은 수를 찾아요. 이름은 손님 말에만 있지 않아요."
+  },
+  {
+   "id": "e1",
+   "chain": "e1",
+   "page": 17,
+   "title": "없는 역할 이름을 보내기 전에 찾기",
+   "part": "5 · 비교와 오류",
+   "code": "def check(history):\n    for i, m in enumerate(history):\n        if m[\"role\"] in (\"system\", \"user\", \"assistant\"):\n            print(i, \"번째 말의 역할이 틀렸어요:\", m[\"role\"])\n\n\ncheck([\n    {\"role\": \"system\", \"content\": \"우리 카페 주문 도우미예요.\"},\n    {\"role\": \"bot\", \"content\": \"라떼 두 잔 주세요.\"},\n    {\"role\": \"user\", \"content\": \"얼마예요?\"},\n])",
+   "expect": [
+    "1 번째 말의 역할이 틀렸어요: bot"
+   ],
+   "diff": "고쳐 보는 칸이에요. Ollama는 없는 역할을 알려 주지 않으니 우리가 먼저 봐요. 1 번째 말의 bot만 찍히면 돼요."
+  }
+ ]
+}
