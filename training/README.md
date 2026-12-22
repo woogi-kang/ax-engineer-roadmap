@@ -324,6 +324,7 @@ PDF는 애니메이션이 모두 끝난 화면을 한 장에 한 쪽씩 담았�
 ├── pdf-manifest.json             R2에 올린 PDF와 슬라이드 버전 정보
 ├── curriculum.json               챕터, 번외, 릴리스 노트 목록 (README 표의 원본)
 ├── NOTICE.md                     라이선스와 사용한 오픈 소스(제3자 고지)
+├── DECK-GUIDE.md                 덱 만들기 흐름 (버전 표, 설계 틀, 검수 목록)
 └── CLAUDE.md                     자료 작성 규칙
 ```
 
