@@ -124,6 +124,18 @@
       ]
     },
     {
+      "id": "j77k",
+      "chain": "j77k",
+      "page": 26,
+      "part": "5 · 오류와 함정",
+      "title": "?. 뒤에 점이 더 이어질 때",
+      "code": "const members = [\n  { name: \"하늘\", address: { city: \"서울\" } },\n  { name: \"바다\" },\n];\n// 바다는 address가 없어요.\n// .length에서 오류가 날까요?\nfor (const m of members) {\n  console.log(m.name, m.address?.city.length);\n}\n// 이제 이 회원도 배열에 더해요.\n// { name: \"구름\", address: {} }",
+      "expect": [
+        "하늘 2",
+        "바다 undefined"
+      ]
+    },
+    {
       "id": "j77j",
       "chain": "j77j",
       "page": 30,

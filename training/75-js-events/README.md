@@ -43,19 +43,6 @@
 
 ## 핵심 개념
 
-```
-사람이 누르기 · 치기 · 보내기
-        │
-        ▼
-브라우저: "click"이 났어요            ← 이벤트
-        │  맡겨 둔 목록을 봐요
-        ▼
-button.addEventListener("click", 함수)   ← 우리가 미리 적어 둔 한 줄
-        │
-        ▼
-함수 실행 → 화면이 바뀌어요
-```
-
 - `main.js`는 페이지를 열 때 위에서 아래로 한 번 실행되고 끝나요. 누를 때마다 실행할 코드는 함수에 담아 `addEventListener`로 브라우저에 맡겨요.
 - 함수를 부르는 건 브라우저예요. 4강의 `setTimeout`이 시간이 지나면 불렀다면, `addEventListener`는 그 일이 일어나면 불러요.
 - 이벤트 이름은 브라우저가 정해 둔 소문자 글자예요. 오늘은 `"click"`, `"input"`, `"submit"` 세 가지를 써요. `on`은 붙이지 않아요.
@@ -90,11 +77,7 @@ countText.textContent = `${count}잔`;
 console.log("count:", count);
 ```
 
-페이지를 열면 벌써 `1잔`이고, 버튼을 눌러도 그대로예요. Console에도 한 줄뿐이에요.
-
-```
-count: 1
-```
+페이지를 열면 벌써 `1잔`이고, 버튼을 눌러도 그대로예요. Console에도 `count: 1` 한 줄뿐이에요.
 
 ### 2. 누를 때 할 일을 맡기기
 
@@ -108,13 +91,7 @@ button.addEventListener("click", () => {
 });
 ```
 
-버튼을 세 번 누르면 Console에 같은 줄이 세 번 찍히고, Console은 이것을 한 줄로 접어 앞에 `3`을 붙여 보여 줘요.
-
-```
-눌렀어요
-눌렀어요
-눌렀어요
-```
+버튼을 세 번 누르면 Console에 `눌렀어요`가 세 번 찍히고, Console은 이것을 한 줄로 접어 앞에 `3`을 붙여 보여 줘요.
 
 ### 3. 실행 순서
 
@@ -201,14 +178,7 @@ for (const button of buttons) {
 }
 ```
 
-라떼, 모카를 차례로 누른 결과예요.
-
-```
-라떼
-모카
-```
-
-`querySelector`는 맞는 태그 중 첫 하나만 찾아요. 여러 개를 모두 찾을 때는 `querySelectorAll`을 쓰고 `for...of`로 하나씩 꺼내요.
+라떼, 모카를 차례로 누르면 Console에 `라떼`, `모카`가 찍혀요. `querySelector`는 맞는 태그 중 첫 하나만 찾아요. 여러 개를 모두 찾을 때는 `querySelectorAll`을 쓰고 `for...of`로 하나씩 꺼내요.
 
 ### 6. 칸에 칠 때마다
 
@@ -228,16 +198,7 @@ nickInput.addEventListener("input", () => {
 });
 ```
 
-칸에 `haneul`을 친 결과예요.
-
-```
-h
-ha
-han
-hane
-haneu
-haneul
-```
+칸에 `haneul`을 치면 Console에 `h`, `ha`, `han`, `hane`, `haneu`, `haneul`이 차례로 찍혀요.
 
 ### 7. 페이지 이동 없이 주문서 받기
 
@@ -269,17 +230,60 @@ form.addEventListener("submit", (event) => {
 });
 ```
 
-모카, 2를 넣고 주문하기를 누르면 주소는 `http://127.0.0.1:3000/index.html` 그대로이고, 아래에 `모카 2잔 주문 받았어요`가 나와요.
-
-```
-모카 2
-```
+모카, 2를 넣고 주문하기를 누르면 주소는 `http://127.0.0.1:3000/index.html` 그대로이고, 아래에 `모카 2잔 주문 받았어요`가 나와요. Console에는 `모카 2`가 찍혀요.
 
 `event.preventDefault()` 줄을 지우면 주소가 `index.html?menu=모카&qty=2`로 바뀌며 페이지가 새로 열리고, 고른 값과 Console 줄이 사라져요. 잔 수를 비우고 주문하기를 누르면 Chrome이 `이 입력란을 작성하세요.`를 띄우고 `submit` 함수는 불리지 않아요.
 
 ### 8. 장바구니 합계
 
-담기 버튼 셋(`class="add"`)과 마지막 빼기 버튼으로 만든 장바구니는 슬라이드 27쪽에 전체 코드가 있어요. 누른 버튼의 글자로 6강의 `find`를 써서 메뉴를 찾아 `push`하고, 합계는 6강의 `reduce`로 구해요. 아메리카노, 모카, 녹차를 담으면 `합계: 14800원`, 마지막 빼기를 누르면 `합계: 10000원`이에요.
+`index.html`에서 `h1`과 `script` 줄 사이를 이렇게 바꿔요.
+
+```html
+<button class="add">아메리카노</button>
+<button class="add">모카</button>
+<button class="add">녹차</button>
+<button id="undo">마지막 빼기</button>
+<p id="items">담은 메뉴: 없음</p>
+<p id="total">합계: 0원</p>
+```
+
+`main.js`는 전체를 바꿔요. 맨 위는 8강의 `menus` 배열이에요.
+
+```javascript
+const menus = [
+  { name: "아메리카노", price: 4500, soldOut: false },
+  { name: "라떼", price: 5000, soldOut: true },
+  { name: "모카", price: 5500, soldOut: false },
+  { name: "녹차", price: 4800, soldOut: false },
+];
+const cart = [];
+const itemsText = document.querySelector("#items");
+const totalText = document.querySelector("#total");
+
+function render() {
+  const names = cart.map((m) => m.name);
+  const total = cart.reduce((sum, m) => sum + m.price, 0);
+  itemsText.textContent = `담은 메뉴: ${cart.length ? names.join(", ") : "없음"}`;
+  totalText.textContent = `합계: ${total}원`;
+}
+
+for (const button of document.querySelectorAll(".add")) {
+  button.addEventListener("click", (event) => {
+    const menu = menus.find((m) => m.name === event.target.textContent);
+    cart.push(menu);
+    render();
+  });
+}
+
+document.querySelector("#undo").addEventListener("click", () => {
+  cart.pop();
+  render();
+});
+```
+
+누른 버튼의 글자로 6강의 `find`를 써서 메뉴를 찾아 `push`하고, `render`가 6강의 `reduce`로 합계를 다시 구해요. 아메리카노, 모카, 녹차를 담으면 `담은 메뉴: 아메리카노, 모카, 녹차`와 `합계: 14800원`이 나와요. 마지막 빼기를 누르면 녹차가 빠지고 `합계: 10000원`이에요.
+
+슬라이드 28쪽의 주문서도 따라 해 볼 수 있어요. 실습 7의 `index.html`에서 `<p id="result"></p>` 아래에 `<ol id="orders"></ol>` 한 줄을 더하고, `main.js`는 `menus` 배열만 남기고 그 아래에 28쪽 코드를 적어요. 모카 2잔, 녹차 1잔을 차례로 보내면 목록에 `모카 2잔 11000원`, `녹차 1잔 4800원`이 쌓여요.
 
 ### 9. 메뉴 검색
 
@@ -358,20 +362,7 @@ show(menus);
 <details>
 <summary>파일 구조와 다시 만드는 법</summary>
 
-```
-75-js-events/
-  README.md
-  js-events-slides.html   배포용 HTML
-  js-events-slides.pdf    슬라이드 PDF
-  tools/
-    samples/         예제마다 index.html과 main.js (저장 전 모양)
-    style.css        8강의 style.css (.soldout)
-    demo.js          Prettier로 저장한 뒤 실제 Chromium에서 누르고 치고 보내며 화면과 Console을 받아요
-    bubble.js        required 말풍선을 한국어 Chromium 창째로 찍어요
-    out/             만든 화면(png), Prettier 결과, console.json
-    gen.py           이 챕터의 장 생성
-```
-
+- `tools/`: `samples/`(예제마다 저장 전 `index.html`과 `main.js`), `style.css`(8강의 `.soldout`), `demo.js`(Prettier로 저장한 뒤 실제 Chromium에서 누르고 치고 보내며 화면과 Console을 받아요), `bubble.js`(`required` 말풍선을 한국어 Chromium 창째로 찍어요), `out/`(만든 화면, Prettier 결과, `console.json`), `gen.py`(이 챕터의 장 생성)
 - 브라우저 화면은 `python3 -m http.server`로 Live Preview와 같은 주소(`127.0.0.1:3000`)에 띄운 페이지를 xvfb 위의 실제 Chromium(한국어)에서 누르고 쳐서 찍었어요. 리눅스 글꼴이라 수강생 화면과 글꼴이 다를 수 있어요.
 - Console 칸은 그때 DevTools 프로토콜(`Runtime.consoleAPICalled`, `exceptionThrown`)로 받은 값으로 그린 그림이에요. 같은 줄이 이어지면 Chrome처럼 한 줄로 접고 숫자를 붙였어요.
 - 9쪽은 눌러 보기 장이에요. 슬라이드 안의 진짜 버튼에 `addEventListener`가 붙어 있고, PDF에는 처음 화면만 들어가요.

@@ -69,13 +69,13 @@ o.append(con.html())
 o.append(box(1, con.left + 10, con.ly(0) - 4, 200, con.lh + 8, GR, 4, 8))
 o.append(ed.ringw(2, 2, "console.log(sea?.address", ".city", RED))
 o.append(box(2, con.left + 10, con.ly(1, 4) - 4, con.w - 20, con.lh + 8, RED, 4, 8))
-RWS = [("sea?.address?.city", "address 뒤에도 ? 가 있어서 멈춰요", "undefined", GR, 1), ("sea?.address.city", "sea는 있어요. 없는 건 address예요", "TypeError", RED, 2)]
+RWS = [("sea?.address?.city", "address가 없으니 뒤의 .city를 건너뛰어요", "undefined", GR, 1), ("sea?.address.city", "sea는 있어요. 없는 건 address예요", "TypeError", RED, 2)]
 for k, (c_, m_, r_, col, od) in enumerate(RWS):
     y = 300 + k * 190
     o.append(f'<div{rise(od)} style="position:absolute;left:1140px;top:{y}px;width:684px;box-sizing:border-box;border-left:8px solid {col};padding:8px 0 8px 24px;display:flex;flex-direction:column;gap:8px">'
              + p(f"font-family:{MONO};font-size:30px;font-weight:700;color:{col}", e(c_)) + p(f"font-size:26px;color:{INK}", e(m_)) + p(f"font-family:{MONO};font-size:26px;font-weight:700;color:{col}", "→ " + e(r_)) + '</div>')
-o.append(note(1140, 720, 684, "?. 하나는 바로 뒤의 점 하나만 지켜요. 비어 있을 수 있는 값이 address라면, address 뒤에 ?.를 붙여요.", INK, 26, rise(3)))
-W("e-opt", o, "?.를 아무 데나 붙이면 안 돼요. sea?.address.city에서 물음표는 sea 뒤에 있어요. sea는 있으니 address까지 꺼내는데, address가 undefined라서 .city에서 다시 TypeError가 나요. 물음표 하나는 바로 뒤의 점 하나만 지켜요. 비어 있을 수 있는 건 address이니 address 뒤에 ?.를 붙여야 해요. 오류의 reading 'city'를 보면 어디 앞이 비었는지 알 수 있어요." + REAL + " 오류 아래 Node 안쪽 at 줄은 한 줄만 남기고 줄였어요." + PRET)
+o.append(note(1140, 720, 684, "?.는 바로 앞의 값이 없는지만 봐요. 없으면 뒤에 이어진 점을 모두 건너뛰어요. sea는 있어서 그냥 지나갔고, 없는 address 뒤에는 ?.가 없어서 TypeError가 났어요.", INK, 26, rise(3)))
+W("e-opt", o, "?.를 아무 데나 붙이면 안 돼요. sea?.address.city에서 물음표는 sea 뒤에 있어요. ?.는 바로 앞의 값이 없는지만 보고, 없을 때는 뒤에 이어진 점과 호출을 모두 건너뛰어요. 그런데 sea는 있으니 건너뛰지 않고 address까지 꺼내요. 그 address가 undefined라서 .city에서 TypeError가 나요. 비어 있을 수 있는 건 address이니 address 뒤에 ?.를 붙여야 해요. 오류의 reading 'city'를 보면 어디 앞이 비었는지 알 수 있어요. sea.address?.city.length처럼 점이 더 이어져도 address가 없으면 city도 length도 꺼내지 않아요. 그래서 오류 없이 undefined예요." + REAL + " 오류 아래 Node 안쪽 at 줄은 한 줄만 남기고 줄였어요." + PRET)
 
 # ---- e-mix
 err_slide("e-mix", "emix", "|| 와 ?? 를 괄호 없이 섞어 쓰면 SyntaxError예요", (1, "const qty = order.qty || order.count ", "??", RED),
