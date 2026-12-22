@@ -1,0 +1,4 @@
+~ % grep -c sudo check.sh
+0
+~ % grep -c install check.sh
+0

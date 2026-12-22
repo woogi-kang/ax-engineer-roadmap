@@ -1,0 +1,2 @@
+~ % nvm -v
+zsh: command not found: nvm

@@ -75,7 +75,7 @@ const BY_PREFIX: Record<string, LogoKey> = {
   html: "html", css: "css", js: "js", vite: "vite", ts: "ts", tailwind: "tailwind", react: "react", next: "nextjs", nextjs: "nextjs", supabase: "supabase", firebase: "firebase", fastapi: "fastapi",
 };
 export function extraLogos(dir: string): LogoKey[] {
-  if (dir === "terminal-path-help") return ["terminal"];
+  if (dir === "terminal-path-help" || dir === "dev-setup") return ["terminal"];
   if (dir === "agent-harness") return ["claude"];
   return [];
 }

@@ -1,0 +1,16 @@
+$ wc -l nvm-install.sh
+     620 nvm-install.sh
+$ grep -c sudo nvm-install.sh
+0
+$ grep -n "Appending nvm" nvm-install.sh
+566:      nvm_echo "=> Appending nvm source string to $NVM_PROFILE"
+$ grep -n "Profile not found" nvm-install.sh
+555:    nvm_echo "=> Profile not found. Tried ${TRIED_PROFILE-}~/.bashrc, ~/.bash_profile, ~/.bash_login, ~/.zprofile, ~/.zshrc, and ~/.profile."
+
+# no ~/.zshrc: which file would it write to?
+$ NVM_ENV=testing; . ./nvm-install.sh; nvm_detect_profile
+
+# after touch ~/.zshrc
+$ touch ~/.zshrc
+$ NVM_ENV=testing; . ./nvm-install.sh; nvm_detect_profile
+~/.zshrc

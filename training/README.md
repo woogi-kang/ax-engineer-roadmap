@@ -208,6 +208,7 @@
 
 | 제&#8288;목 | 다루는 내용 | 슬&#8288;라&#8288;이&#8288;드 | P&#8288;D&#8288;F |
 | --- | --- | --- | --- |
+| [개발 환경 한 번에 준비하기](./extras/dev-setup) | 첫 강의 전에 보는 준비 자료. 어느 강의 전에 무엇까지 깔면 되는지, 점검 스크립트 `check.sh`를 읽고 돌리기, Git과 VS Code, GitHub 첫 로그인, `~/.zshrc`와 nvm, JDK 25 | [열&#8288;기](https://axroadmap.com/decks/extras/dev-setup/dev-setup-slides.html) | [받&#8288;기](https://axroadmap.com/decks/extras/dev-setup/dev-setup-slides.pdf) |
 | [터미널 환경에 적응하기](./extras/terminal-path-help) | 탐색기와 터미널 맞춰 보기(`cd ..` `cd -` `cd ~`), 위치에 따라 달라지는 명령, `-h`와 `--help`, origin과 main 이름의 관례, git과 uv 도움말 읽기 | [열&#8288;기](https://axroadmap.com/decks/extras/terminal-path-help/terminal-path-help-slides.html) | [받&#8288;기](https://axroadmap.com/decks/extras/terminal-path-help/terminal-path-help-slides.pdf) |
 | [AI 에이전트 하네스 만들기](./extras/agent-harness) | Claude Code로 보는 규칙 파일(CLAUDE.md, AGENTS.md), 도구와 MCP, 권한과 훅, 검사, 스킬, 서브에이전트. 프롬프트, 컨텍스트, 루프, 그래프로 넓어진 AI 엔지니어링의 흐름 | [열&#8288;기](https://axroadmap.com/decks/extras/agent-harness/agent-harness-slides.html) | [받&#8288;기](https://axroadmap.com/decks/extras/agent-harness/agent-harness-slides.pdf) |
 | [AI로 서비스 로고 만들기](./extras/ai-branding) | 디자이너 없이 팀 프로젝트 로고 만들기. 브리프 여섯 줄, 로고 종류와 네 가지 테스트, Claude Code와 로고 스킬로 흑백 시안 받기, 고칠 곳 말하기, 시안 열두 개 비교하기, 탭 아이콘과 공유 카드, 색과 글꼴을 Next.js에 넣기, 상표와 저작권 확인 | [열&#8288;기](https://axroadmap.com/decks/extras/ai-branding/ai-branding-slides.html) | [받&#8288;기](https://axroadmap.com/decks/extras/ai-branding/ai-branding-slides.pdf) |
