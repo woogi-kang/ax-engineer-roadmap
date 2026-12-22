@@ -87,7 +87,11 @@ main에 새 커밋이 없으면 main 이름표만 앞으로 옮겨져요. 이 �
 
 ### 되돌리기 (git reset)
 
-push 전에 커밋을 없던 일로 할 땐 `git reset 옵션 HEAD~1`을 써요. 지금 브랜치 이름표를 한 칸 아래 커밋으로 옮겨요. 일반 커밋이든 merge 커밋이든 명령은 같아요. 옵션은 빠진 커밋의 변경을 어디에 남길지 정해요. `--soft`는 대기실에, 기본값인 `--mixed`는 작업 폴더에 남기고 `--hard`는 지워요. merge를 되돌려도 합쳤던 브랜치는 그대로예요.
+push 전에 커밋을 없던 일로 할 땐 `git reset 옵션 HEAD~1`을 써요. 지금 브랜치 이름표를 한 칸 아래 커밋으로 옮겨요. 일반 커밋이든 merge 커밋이든 명령은 같아요. merge를 되돌려도 합쳤던 브랜치는 그대로예요. 옵션은 빠진 커밋의 변경을 어디에 남길지 정해요.
+
+- `--soft`: 대기실에 남아요
+- `--mixed`(기본값): 작업 폴더에 남아요
+- `--hard`: 지워져요
 
 > **주의** `--hard`는 커밋하지 않은 다른 변경까지 지우고 되찾을 수 없어요. 쓰기 전에 `git status`가 깨끗한지 봐요.
 
@@ -377,9 +381,7 @@ git status
 <details>
 <summary>파일 구조와 다시 만드는 법</summary>
 
-`slides/`에는 한 장에 한 파일이 있고, 순서와 파트는 `slides/deck.json`이 정해요. 슬라이드 HTML을 직접 고치지 말고 스크립트를 고친 뒤 다시 만들어요. `tools/gen_branch.py`는 커밋 그래프 장면(g, b, d, r, u, c, p로 시작하는 장)을, `tools/gen_pages.py`는 표지, 목차, 개념, 충돌 시나리오, PR, 에러 장을 만들어요.
-
-명령은 이 폴더에서 쳐요. `python3 tools/gen_branch.py slides`와 `python3 tools/gen_pages.py slides`로 장을 만들고 `node ../tools/check.js slides shots`로 검사해요. HTML은 `node ../tools/build_player.js slides git-branch-slides.html`, PDF는 `node ../tools/export.js slides git-branch-slides.pdf`로 만들어요. 공용 도구는 맨 위 [tools/](../tools)에 한 벌만 있어요.
+`slides/`에는 한 장에 한 파일이 있고, 순서와 파트는 `slides/deck.json`이 정해요. 슬라이드 HTML을 직접 고치지 말고 스크립트를 고친 뒤 다시 만들어요. `tools/gen_branch.py`는 커밋 그래프 장면(g, b, d, r, u, c, p로 시작하는 장)을, `tools/gen_pages.py`는 표지, 목차, 개념, 충돌 시나리오, PR, 에러 장을 만들어요. 명령은 이 폴더에서 쳐요. `python3 tools/gen_branch.py slides`와 `python3 tools/gen_pages.py slides`로 장을 만들고 `node ../tools/check.js slides shots`로 검사해요. HTML은 `node ../tools/build_player.js slides git-branch-slides.html`, PDF는 `node ../tools/export.js slides git-branch-slides.pdf`로 만들어요. 공용 도구는 맨 위 [tools/](../tools)에 한 벌만 있어요.
 
 강조는 [tools/HIGHLIGHT.md](../tools/HIGHLIGHT.md)의 기법을 써요. 그래프 장면은 그래프 하나만 크게 두고, 터미널은 처음부터 보이고, 한 번 누르면 바뀐 이름표나 커밋 옆에 지시선과 짧은 라벨이 그려져요. 타자 애니메이션은 넘기는 횟수가 늘어서 쓰지 않아요. 라벨 글과 위치는 `gen_branch.py`의 `NOTE` 표에서 정해요. 설명 카드를 나란히 늘어놓지 않고 표, 타임라인, 구분선으로 묶어요. 충돌과 에러 메시지에는 빨간 펜 상자를 그려요. 새 merge 커밋은 라벨과 함께 톡톡 튀고(펄스, `gen_branch.py`의 `PULSE`), 목차와 정리 표는 한 번 누르면 줄이 차례로 나와요. push가 거절되는 장 하나만 그 줄이 흔들리고, PR 충돌 장 하나만 경고 상자로 다가가요. 에러 장의 상자 위치(`gen_pages.py`의 `ERR_BOX`)는 만든 HTML에서 잰 값이라, 에러 문구를 고치면 다시 재요.
 
