@@ -119,7 +119,8 @@
       "code": "const text = '{\"shop\": \"우리 카페\"}';\ntry {\n  const config = JSON.prase(text);\n  console.log(config.shop);\n} catch (error) {\n  // error.message를 같이 찍고\n  // 까닭을 읽어 틀린 줄을 고쳐요\n  console.log(\"설정 파일이 깨졌어요\");\n}",
       "expect": [
         "설정 파일이 깨졌어요"
-      ]
+      ],
+      "diff": "고친 뒤에는 \"수업 출력과 달라요\"가 뜨는 것이 맞아요. 우리 카페가 나오면 다 고친 거예요."
     },
     {
       "id": "j76i",
@@ -141,7 +142,8 @@
       "code": "// saved는 파일 대신 쓰는 글자예요\n// 맨 끝 ]가 지워져 있어요\nlet saved = '[\"모카\", \"녹차\"';\n\nfunction loadCart(text) {\n  if (text === \"\") {\n    return [];\n  }\n  try {\n    return JSON.parse(text);\n  } catch (error) {\n    // 넘기지 말고 다시 던져요\n    return [];\n  }\n}\n\ntry {\n  const cart = loadCart(saved);\n  cart.push(\"라떼\");\n  saved = JSON.stringify(cart);\n} catch (error) {\n  console.log(\"저장하지 않았어요\");\n}\nconsole.log(saved);",
       "expect": [
         "[\"라떼\"]"
-      ]
+      ],
+      "diff": "고친 뒤에는 \"수업 출력과 달라요\"가 뜨는 것이 맞아요. \"저장하지 않았어요\"가 나오고 모카와 녹차가 그대로 남으면 다 고친 거예요."
     },
     {
       "id": "j76j",
