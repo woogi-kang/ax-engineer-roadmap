@@ -1,0 +1,325 @@
+{
+  "scenes": [
+    {
+      "scene": "react",
+      "slide": 5,
+      "name": "버튼 한 번의 네 단계",
+      "title": "count가 1이 된 순간, 화면의 글자도 1잔일까요?",
+      "why": "버튼을 한 번 누른 뒤 count, 새로 만든 엘리먼트, 화면의 글자, 탭 제목이 저마다 언제 바뀌는지 나눠서 봐요.",
+      "intro": "처음에는 count가 0이고 탭 제목은 ‘0잔 담음’이에요. 이제 담기를 한 번 눌러요.",
+      "file": "Counter.tsx",
+      "mount": "Counter",
+      "code": [
+        "function Counter() {",
+        "  const [count, setCount] = useState(0);",
+        "  const label = <p>%text%</p>;",
+        "",
+        "  useEffect(() => {",
+        "    document.title = `${count}잔 담음`;",
+        "  }, [count]);",
+        "",
+        "  return (",
+        "    <main>",
+        "      {label}",
+        "      <button onClick={() => setCount(count + 1)}>담기</button>",
+        "    </main>",
+        "  );",
+        "}"
+      ],
+      "read": [
+        "count",
+        "label.props.children"
+      ],
+      "view": [
+        "screen",
+        "vars"
+      ],
+      "foot": "label.props.children은 방금 만든 엘리먼트에 적힌 글자예요. 브라우저가 화면을 칠하는 때는 여기에 없어요. 커밋 다음이라는 것만 정해져 있고, useEffect보다 앞일 때도 뒤일 때도 있어요.",
+      "knobs": [
+        {
+          "id": "text",
+          "label": "p에 적을 글자",
+          "options": [
+            {
+              "id": "count",
+              "label": "{`${count}잔`}"
+            },
+            {
+              "id": "fixed",
+              "label": "우리 카페"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "do": [
+            {
+              "click": "담기"
+            }
+          ],
+          "at": "event",
+          "line": 12,
+          "label": "① 계기: 담기를 눌러요",
+          "note": "onClick이 setCount(count + 1)을 불러 다음 렌더를 부탁해요. 이 렌더의 count는 아직 {count}이에요."
+        },
+        {
+          "at": 2,
+          "label": "② 렌더: Counter를 다시 불러요",
+          "note": "useState가 새 값 {count}을 꺼내 줬어요. 새 엘리먼트는 아직 만들기 전이에요."
+        },
+        {
+          "at": 3,
+          "label": "② 렌더: 새 엘리먼트를 만들어요",
+          "note": {
+            "by": "text",
+            "count": "새 엘리먼트에는 {label.props.children}이라고 적혀 있어요. 화면은 아직 0잔이에요. 렌더는 메모리 안에서 계산만 해요.",
+            "fixed": "엘리먼트를 새로 만들었지만 적힌 글자는 지난번과 같은 {label.props.children}예요."
+          }
+        },
+        {
+          "at": "commit",
+          "line": 11,
+          "label": "③ 커밋: 다른 곳만 고쳐요",
+          "note": {
+            "by": "text",
+            "count": "지난 엘리먼트와 견줘 보니 글자가 달라요. 화면의 글자를 1잔으로 고쳤어요. 탭 제목은 아직 옛값이에요.",
+            "fixed": "지난 엘리먼트와 견줘 보니 글자가 같아요. 그래서 화면은 손대지 않았어요. 탭 제목은 아직 옛값이에요."
+          }
+        },
+        {
+          "at": "end",
+          "line": 6,
+          "label": "④ effect: 탭 제목을 맞춰요",
+          "note": "대괄호의 count가 0에서 {count}로 바뀌었으니 useEffect가 돌아요. 탭 제목이 이제야 바뀌어요."
+        }
+      ],
+      "predict": {
+        "after": 3
+      },
+      "cases": [
+        {
+          "set": {
+            "text": "count"
+          },
+          "ask": "Counter가 다시 불려서 count는 1이고, 1잔이라고 적힌 새 엘리먼트도 만들었어요. 바로 이때 화면에는 무엇이 보일까요?",
+          "options": [
+            "0잔",
+            "1잔"
+          ],
+          "answer": "0잔",
+          "expect": {
+            "screen": "0잔"
+          },
+          "why": "렌더는 새 화면을 계산만 해요. 화면의 글자는 다음 단계인 커밋에서 바뀌어요."
+        },
+        {
+          "set": {
+            "text": "fixed"
+          },
+          "after": 5,
+          "ask": "화면에는 count를 쓰지 않고 늘 ‘우리 카페’만 적었어요. 담기를 한 번 누르고 모두 끝난 뒤 탭 제목은 무엇일까요?",
+          "options": [
+            "0잔 담음",
+            "1잔 담음"
+          ],
+          "answer": "1잔 담음",
+          "expect": {
+            "title": "1잔 담음"
+          },
+          "why": "화면 글자가 그대로여도 count는 바뀌었어요. Counter를 다시 불렀고, 대괄호의 count가 달라져서 useEffect도 돌아요."
+        }
+      ]
+    },
+    {
+      "scene": "react",
+      "slide": 19,
+      "name": "set을 세 번 부르면",
+      "title": "한 번 눌러 set을 세 번 부르면 몇 잔이 될까요?",
+      "why": "값으로 넘긴 set과 함수로 넘긴 set을 섞어 보면서, React가 부탁을 어떤 순서로 처리하는지 봐요.",
+      "intro": "0잔에서 +3 버튼을 한 번 눌러요. addThree는 setCount를 세 번 불러요.",
+      "file": "Counter.tsx",
+      "mount": "Counter",
+      "code": [
+        "function Counter() {",
+        "  const [count, setCount] = useState(0);",
+        "",
+        "  function addThree() {",
+        "    %side%;",
+        "    %mid%;",
+        "    %side%;",
+        "  }",
+        "",
+        "  return (",
+        "    <main>",
+        "      <p>{count}잔</p>",
+        "      <button onClick={addThree}>+3</button>",
+        "    </main>",
+        "  );",
+        "}"
+      ],
+      "read": [
+        "count"
+      ],
+      "view": [
+        "screen",
+        "vars",
+        "queue"
+      ],
+      "knobs": [
+        {
+          "id": "side",
+          "label": "첫째 줄과 셋째 줄",
+          "options": [
+            {
+              "id": "value",
+              "label": "setCount(count + 1)"
+            },
+            {
+              "id": "fn",
+              "label": "setCount((c) => c + 1)"
+            }
+          ]
+        },
+        {
+          "id": "mid",
+          "label": "둘째 줄",
+          "options": [
+            {
+              "id": "value",
+              "label": "setCount(count + 1)"
+            },
+            {
+              "id": "fn",
+              "label": "setCount((c) => c + 1)"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "do": [
+            {
+              "click": "+3"
+            }
+          ],
+          "at": "event",
+          "line": 4,
+          "label": "+3을 한 번 눌러요",
+          "note": "addThree가 불려요. 이 함수가 보는 count는 {count}이에요."
+        },
+        {
+          "at": 5,
+          "label": "첫째 줄",
+          "note": {
+            "by": "side",
+            "value": "지금 count {count}에 1을 더해서 ‘1로 바꿔 주세요’라고 부탁했어요.",
+            "fn": "‘앞 값에 1을 더해 주세요’라는 계산을 부탁했어요. count는 아직 {count}이에요."
+          }
+        },
+        {
+          "at": 6,
+          "label": "둘째 줄",
+          "note": {
+            "by": "mid",
+            "value": "count는 아직 {count}이에요. 그래서 둘째 부탁도 ‘1로 바꿔 주세요’예요.",
+            "fn": "‘앞 값에 1을 더해 주세요’라는 계산을 부탁했어요. 여기서 앞 값은 첫째 부탁의 결과예요."
+          }
+        },
+        {
+          "at": 7,
+          "label": "셋째 줄",
+          "note": {
+            "by": "side",
+            "value": "셋째 줄도 count {count}을 읽어요. 부탁이 셋 쌓였고 렌더는 아직 하지 않았어요.",
+            "fn": "계산이 하나 더 쌓였어요. 부탁이 셋이고 렌더는 아직 하지 않았어요."
+          }
+        },
+        {
+          "at": 2,
+          "label": "부탁을 차례로 처리해요",
+          "note": "addThree가 끝난 뒤 React가 부탁 셋을 앞에서부터 처리하고 Counter를 한 번 불러요. 새 count는 {count}이에요."
+        },
+        {
+          "at": "commit",
+          "line": 12,
+          "label": "화면이 바뀌어요",
+          "note": "새 엘리먼트와 다른 글자만 고쳐요. 화면은 {count}잔이에요."
+        }
+      ],
+      "predict": {
+        "after": 6
+      },
+      "cases": [
+        {
+          "set": {
+            "side": "value",
+            "mid": "value"
+          },
+          "ask": "세 줄 모두 setCount(count + 1)이에요. 0잔에서 한 번 누르면 몇 잔이 보일까요?",
+          "options": [
+            "1잔",
+            "2잔",
+            "3잔"
+          ],
+          "answer": "1잔",
+          "expect": {
+            "screen": "1잔"
+          },
+          "why": "세 줄 모두 count 0을 읽어서 ‘1로 바꿔 주세요’를 세 번 부탁했어요."
+        },
+        {
+          "set": {
+            "side": "fn",
+            "mid": "value"
+          },
+          "ask": "첫째와 셋째 줄은 함수로, 둘째 줄은 값으로 넘겨요. 0잔에서 한 번 누르면 몇 잔이 보일까요?",
+          "options": [
+            "1잔",
+            "2잔",
+            "3잔"
+          ],
+          "answer": "2잔",
+          "expect": {
+            "screen": "2잔"
+          },
+          "why": "첫째 계산으로 1이 되고, 둘째 줄은 앞 결과를 보지 않고 1로 바꿔요. 셋째 계산이 그 1을 받아 2가 돼요."
+        },
+        {
+          "set": {
+            "side": "value",
+            "mid": "fn"
+          },
+          "ask": "첫째와 셋째 줄은 값으로, 둘째 줄은 함수로 넘겨요. 0잔에서 한 번 누르면 몇 잔이 보일까요?",
+          "options": [
+            "1잔",
+            "2잔",
+            "3잔"
+          ],
+          "answer": "1잔",
+          "expect": {
+            "screen": "1잔"
+          },
+          "why": "둘째 계산에서 2가 되지만, 셋째 줄이 처음 읽은 count 0으로 만든 값 1로 다시 바꿔요."
+        },
+        {
+          "set": {
+            "side": "fn",
+            "mid": "fn"
+          },
+          "ask": "세 줄 모두 setCount((c) => c + 1)이에요. 0잔에서 한 번 누르면 몇 잔이 보일까요?",
+          "options": [
+            "1잔",
+            "2잔",
+            "3잔"
+          ],
+          "answer": "3잔",
+          "expect": {
+            "screen": "3잔"
+          },
+          "why": "0을 받아 1, 그 1을 받아 2, 그 2를 받아 3이 돼요. 렌더는 이번에도 한 번이에요."
+        }
+      ]
+    }
+  ]
+}
