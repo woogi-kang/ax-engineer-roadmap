@@ -708,6 +708,10 @@
    "part": "8. 충돌 시나리오",
    "steps": [
     {
+     "cmd": "printf \"이메일\\n비밀번호 (8자 이상)\\n\" > login.md",
+     "out": []
+    },
+    {
      "cmd": "git add login.md",
      "out": []
     },
@@ -747,6 +751,18 @@
       "  (use \"git add/rm <file>...\" as appropriate to mark resolution)",
       "    deleted by them: old-login.md"
      ]
+    },
+    {
+     "cmd": "git rm old-login.md",
+     "out": [
+      "rm 'old-login.md'"
+     ]
+    },
+    {
+     "cmd": "git commit -m \"chore: 옛 로그인 화면 삭제 반영\"",
+     "out": [
+      "[main 7e68b90] chore: 옛 로그인 화면 삭제 반영"
+     ]
     }
    ]
   },
@@ -771,6 +787,14 @@
    "title": "목록이면 둘 다 살려요",
    "part": "8. 충돌 시나리오",
    "steps": [
+    {
+     "cmd": "echo \"- 이메일\" > signup.md",
+     "out": []
+    },
+    {
+     "cmd": "echo \"- 전화번호\" >> signup.md",
+     "out": []
+    },
     {
      "cmd": "git add signup.md",
      "out": []
@@ -823,6 +847,10 @@
    "title": "다시 pull하면 익숙한 충돌이에요",
    "part": "8. 충돌 시나리오",
    "steps": [
+    {
+     "cmd": "printf \"# 로그인하기\\n아이디\\n\" > login.md",
+     "out": []
+    },
     {
      "cmd": "git add login.md",
      "out": []

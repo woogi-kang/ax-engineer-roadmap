@@ -71,7 +71,7 @@ for i, (ic, c, h, sub, pg) in enumerate(parts, 1):
              f'<div style="display:flex;flex-direction:column;gap:8px"><h3 style="font-size:36px;font-weight:700;line-height:1.2;color:#1D2330">{h}</h3>'
              f'<p style="font-size:26px;line-height:1.4;color:#4A5262">{sub}</p><p style="font-size:24px;color:#9AA0AB">{pg}</p></div></div>')
 t += ['</div>', '<p style="font-size:26px;color:#4A5262">마지막 72쪽은 한 장 요약이에요.</p>',
-      '<aside>2강과 같은 hello-git 저장소로 이어서 실습해요. 2~6부는 커밋 그래프 하나가 계속 자라는 이야기예요. 8부는 충돌이 나는 다른 상황을 따로 모았어요.</aside>', '</section>']
+      '<aside>2강과 같은 hello-git 저장소로 이어서 실습해요. 2~6부는 커밋 그래프 하나가 계속 자라는 이야기예요. 8부는 충돌이 나는 다른 상황을 따로 모았어요. 시나리오 2, 3, 4는 README 실습 7에서 새 연습 폴더를 만들어 해 보고, 5와 6은 보기만 해요.</aside>', '</section>']
 W("toc", "\n".join(t))
 
 # ---------- why ----------
@@ -436,13 +436,19 @@ def takeaway(text, top=900, color="#1D2330", order=None):
     return f'<p data-build-in="rise{o}" style="position:absolute;left:96px;top:{top}px;width:1728px;font-size:34px;font-weight:700;line-height:1.4;color:{color}">{text}</p>'
 
 
+def hint(text, top):
+    """Small line under the takeaway: where to try the page, or that it is only for reading."""
+    return f'<p style="position:absolute;left:96px;top:{top}px;width:1728px;font-size:26px;line-height:1.4;color:#4A5262">{text}</p>'
+
+
 def page(i, eyebrow, title, body, aside, color=RED, bg="#F6F5F1"):
     W(i, "\n".join([sec(i, bg), head(eyebrow, title, color)] + body + [f'<aside>{aside}</aside></section>']))
 
 
-def scen(i, eyebrow, title, left, right, lines, take, aside, err=1, jolt=None):
+def scen(i, eyebrow, title, left, right, lines, take, aside, err=1, jolt=None, more=None):
     """Two file cards and the terminal, then the error line gets a red box, then the takeaway.
-    jolt: index of a failing line that shakes on the first click (shake: once a deck)."""
+    jolt: index of a failing line that shakes on the first click (shake: once a deck).
+    more: small line under the takeaway, on screen from the start."""
     t = term(96, 610, 1728, lines, build=1, ids={jolt: f"{i}-jolt"} if jolt is not None else None)
     n = term.last + 1
     body = [filecard(96, 250, 840, 320, *left), filecard(984, 250, 840, 320, *right), t]
@@ -450,6 +456,8 @@ def scen(i, eyebrow, title, left, right, lines, take, aside, err=1, jolt=None):
         body.append(shake(n, f"{i}-jolt"))
         n += 1
     body += [errbox(n, err), takeaway(take, order=n + 1)]
+    if more:
+        body.append(hint(more, 966))
     page(i, eyebrow, title, body, aside)
 
 
@@ -514,7 +522,8 @@ scen("sc-adjacent", EBS + " 2 · 바로 옆 줄", "다른 줄인데도 충돌이
      ("feature/login-email", "green", "login.md", [("이메일", "g"), ("비밀번호", "o")]),
      [("$", "git merge feature/login-email"), ("r", "CONFLICT (content): Merge conflict in login.md"), ("o", "Automatic merge failed; fix conflicts and then commit the result.")],
      "붙어 있는 줄을 각자 고치면 Git은 한 덩어리로 봐요.",
-     "main은 둘째 줄에 (8자 이상) 안내를 붙였고, feature/login-email은 첫째 줄 아이디를 이메일로 바꿨어요. 서로 다른 줄이지만 바로 붙어 있어서 Git이 어떻게 섞을지 정하지 못해요. 출력 중 Auto-merging 줄은 뺐어요.")
+     "main은 둘째 줄에 (8자 이상) 안내를 붙였고, feature/login-email은 첫째 줄 아이디를 이메일로 바꿨어요. 서로 다른 줄이지만 바로 붙어 있어서 Git이 어떻게 섞을지 정하지 못해요. 출력 중 Auto-merging 줄은 뺐어요. 시나리오 2, 3, 4(57–62쪽)는 README 실습 7에 준비부터 해결까지 명령이 있어요. hello-git에는 feature/login-email이 없어서, 화면의 merge만 치면 not something we can merge가 나와요.",
+     more="시나리오 2, 3, 4는 README 실습 7에서 새 연습 폴더를 만들어 직접 해 봐요.")
 page("rs-adjacent", EBS + " 2 · 바로 옆 줄", "둘 다 남기면 돼요", [
     markers(96, 250, 800, 440, "login.md (충돌 표시)", [("&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD", "m"), ("아이디", "b"), ("비밀번호 (8자 이상)", "b"), ("=======", "m"),
                                                     ("이메일", "g"), ("비밀번호", "g"), ("&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature/login-email", "m")], size=32),
@@ -570,7 +579,8 @@ scen("sc-pull", EBP, "팀원이 먼저 같은 줄을 push했어요",
      [("$", "git push origin main"), ("r", " ! [rejected]        main -&gt; main (fetch first)"),
       ("$", "git pull origin main"), ("r", "fatal: Need to specify how to reconcile divergent branches.")],
      "갈라진 상태에서 pull하면 어떻게 합칠지 정해 달라며 멈춰요.",
-     "push가 거절돼서 pull했더니 fatal로 멈췄어요. 내 main과 GitHub main에 서로 모르는 커밋이 하나씩 있어서예요. 출력 중 error, hint 줄과 From 줄은 뺐어요. git 2.33.1부터 이렇게 멈춰요.", err=3, jolt=1)
+     "push가 거절돼서 pull했더니 fatal로 멈췄어요. 내 main과 GitHub main에 서로 모르는 커밋이 하나씩 있어서예요. 출력 중 error, hint 줄과 From 줄은 뺐어요. git 2.33.1부터 이렇게 멈춰요. 시나리오 5와 6(63–67쪽)은 보기만 하는 장이에요. 팀원이 GitHub에 먼저 올려야 나는 충돌이라 터미널과 Git 6강에서 팀 레포로 해 봐요. 다음 장의 설정만 지금 한 번 쳐 둬요.", err=3, jolt=1,
+     more="시나리오 5와 6은 보기만 해요. 터미널과 Git 6강에서 팀원과 직접 해 봐요.")
 page("pull-config", EBP, "처음 한 번만 설정해요", [
     f'<div style="position:absolute;left:96px;top:250px;width:1728px;height:180px;background:#1D2330;border-radius:24px;display:flex;flex-direction:row;align-items:center;padding:0 48px">'
     f'<p style="font-family:{MONO};font-size:48px;font-weight:700;color:#F2C46D">git config --global pull.rebase false</p></div>',
@@ -588,10 +598,10 @@ page("rs-pull", EBP, "다시 pull하면 익숙한 충돌이에요", [
     markers(96, 400, 860, 320, "login.md (충돌 표시)", [("&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD", "m"), ("# 로그인하기", "b"), ("=======", "m"), ("# Login", "g"),
                                                     ("&gt;&gt;&gt;&gt;&gt;&gt;&gt; 82b872cd8ac7e79ce6c6eb09ee3531e9108dff77", "m")], size=26),
     underline(1, 132 + round(8 * 15.6), 132 + round(48 * 15.6), 400 + 28 + 34 + 6 + 4 * 42 + 38, OR),
-    term(980, 250, 844, [("$", "git add login.md"), ("$", 'git commit -m "fix: 팀원과 로그인 제목 충돌 해결"'), ("$", "git push origin main"),
+    term(980, 250, 844, [("$", 'printf "# 로그인하기\\n아이디\\n" &gt; login.md'), ("$", "git add login.md"), ("$", 'git commit -m "fix: 팀원과 로그인 제목 충돌 해결"'), ("$", "git push origin main"),
                           ("g", "   82b872c..1ebdd15  main -&gt; main")], size=26, build=2),
     takeaway("pull 충돌은 아래쪽 이름이 브랜치 대신 커밋 해시예요. 푸는 법은 같아요.", 780, order=3)],
-    "GitHub에서 받아 온 커밋은 브랜치 이름이 없어서 &gt;&gt;&gt;&gt;&gt;&gt;&gt; 뒤에 해시가 나와요. 위쪽 HEAD가 내 것, 아래쪽이 팀원 것이에요. 고치고 add, commit 한 다음 push하면 이번엔 올라가요. pull, commit, push 출력 일부는 뺐어요.")
+    "GitHub에서 받아 온 커밋은 브랜치 이름이 없어서 &gt;&gt;&gt;&gt;&gt;&gt;&gt; 뒤에 해시가 나와요. 위쪽 HEAD가 내 것, 아래쪽이 팀원 것이에요. printf는 충돌 표시를 지운 두 줄로 파일을 새로 쓰는 명령이고, 에디터로 고쳐도 돼요. 이어서 add, commit, push를 하면 이번엔 올라가요. pull, commit, push 출력 일부는 뺐어요.")
 
 # ---------- 시나리오 6: PR 충돌 ----------
 EBR = EBS + " 6 · Pull Request"
@@ -610,9 +620,10 @@ pr = ['<div style="position:absolute;left:96px;top:250px;width:1728px;height:600
       zoom(2, 144, 450, 1632, 340),
       underline(2, 252, 1044, 576, RED),
       zoom_off(3),
-      takeaway("내가 PR을 올린 사이 main이 같은 줄을 바꿨어요. Merge 버튼이 막혀요.", 916, order=3)]
+      takeaway("내가 PR을 올린 사이 main이 같은 줄을 바꿨어요. Merge 버튼이 막혀요.", 900, order=3),
+      hint("이 시나리오도 보기만 해요. 터미널과 Git 6강에서 팀원과 직접 해 봐요.", 966)]
 page("sc-pr", EBR, "PR 화면에 충돌이 떠요", pr,
-     "feature/login-title을 push하고 PR을 만들었는데, 그 사이 팀원이 main의 같은 줄을 # 로그인 페이지로 바꿔 합쳤어요. GitHub 화면 문구와 모양은 업데이트에 따라 조금 다를 수 있어요. GitHub에서 Resolve conflicts 버튼으로 웹에서 풀 수도 있지만, 수업에서는 내 컴퓨터에서 푸는 법을 써요.")
+     "feature/login-title을 push하고 PR을 만들었는데, 그 사이 팀원이 main의 같은 줄을 # 로그인 페이지로 바꿔 합쳤어요. GitHub 화면 문구와 모양은 업데이트에 따라 조금 다를 수 있어요. GitHub에서 Resolve conflicts 버튼으로 웹에서 풀 수도 있지만, 수업에서는 내 컴퓨터에서 푸는 법을 써요. feature/login-title은 6부에서 지웠고 PR도 없어서 67쪽 명령은 hello-git에서 되지 않아요. 순서만 보고, 터미널과 Git 6강에서 팀 레포로 해 봐요.")
 page("rs-pr", EBR, "내 브랜치에서 main을 받아 풀고, 다시 push", [
     term(96, 250, 1728, [("$", "git checkout feature/login-title"), ("$", "git pull origin main"), ("r", "CONFLICT (content): Merge conflict in login.md"),
                          ("$", 'printf "# 로그인하기\\n아이디\\n비밀번호\\n" &gt; login.md'), ("$", "git add login.md"), ("$", 'git commit -m "fix: main과 로그인 제목 충돌 해결"'),
