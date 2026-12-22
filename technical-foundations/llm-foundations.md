@@ -19,6 +19,12 @@ LLM은 확률적으로 결과를 생성한다. 입력 형식과 모델 이름만
 
 ## 선택할 조건
 
+### 토큰과 생성 제어
+
+모델은 글을 토큰 단위로 읽고 쓴다. 요금, 컨텍스트 창, 출력 한도를 모두 토큰 수로 계산한다. 같은 문장도 모델마다 토큰 수가 다르므로 글자 수로 어림하지 않고 응답의 사용량으로 잰다.
+
+답은 다음 토큰 후보마다 확률을 매기고 하나씩 골라 이어 붙인 결과다. 그래서 입력이 같아도 답이 달라질 수 있다. `temperature`를 낮추면 확률이 높은 후보에 몰리지만, 0으로 두어도 같은 답이 보장되지는 않는다([Claude 용어집](https://platform.claude.com/docs/en/about-claude/glossary), 확인일 2026-12-22). 이 값을 아예 받지 않는 API도 있다([API·SDK 변경](./software-and-api.md#apisdk-변경)). 재현성은 설정값 하나에 맡기지 않고 모델 버전 고정, 같은 입력의 반복 평가, 스키마 검증으로 관리한다.
+
 ### 규칙, 분류, 검색, 생성
 
 - 값이 명확한 조건이면 규칙 기반 처리를 우선한다.
@@ -31,6 +37,16 @@ LLM은 확률적으로 결과를 생성한다. 입력 형식과 모델 이름만
 ### RAG와 원본 조회
 
 정책·매뉴얼처럼 문서 근거가 필요한 질문에는 RAG를 고려할 수 있다. 주문 상태, 재고, 승인 상태처럼 현재 값이 중요한 정보는 원본 시스템에서 먼저 조회한다. 검색 인덱스를 최신 업무 상태를 확인하는 원본으로 사용하지 않는다.
+
+### 프롬프트, 검색, 미세조정
+
+| 방법 | 바꾸는 것 | 맞는 문제 | 반품 업무의 예 | 한계 |
+|---|---|---|---|---|
+| 프롬프트 | 요청에 넣는 지시와 예시 | 할 일이나 출력 형식이 모호함 | "규정에 없는 요청은 `검토`로 답한다"를 지시에 추가 | 모델이 모르는 사실은 지시를 고쳐도 생기지 않음 |
+| 검색(RAG) | 요청에 넣는 자료 | 최신 규정이나 사내 사실을 모름 | 시행 중인 반품 규정 조항을 찾아 함께 넣음 | 검색이 놓친 자료는 답에 반영되지 않음. 자료를 넣은 만큼 입력 토큰이 늘어남 |
+| 미세조정(fine-tuning) | 모델 자체(학습으로 가중치를 바꿈) | 지시와 예시를 넣어도 형식이나 말투가 일정하지 않음 | 검수를 마친 답변으로 상담 말투를 학습 | 규정이 바뀌면 다시 학습해야 하고 답의 출처를 보여 주지 못함. 학습 자료의 개인정보도 검토해야 함 |
+
+먼저 프롬프트로 기준선을 잰 뒤, 틀린 사례의 원인을 보고 고른다. 사실이 모자라면 검색을, 사실은 맞는데 형식과 말투가 들쭉날쭉하면 미세조정을 검토한다. 둘은 단계가 아니라 다른 문제를 푸는 방법이므로 함께 쓸 수도 있다. 바꿀 때마다 같은 평가 세트로 비교한다. [OpenAI 정확도 개선 안내](https://developers.openai.com/api/docs/guides/optimizing-llm-accuracy) (확인일 2026-12-22).
 
 ### 컨텍스트 선택과 압축
 
@@ -54,6 +70,8 @@ LLM은 확률적으로 결과를 생성한다. 입력 형식과 모델 이름만
 | 4 | 현재 작업 상태 + 최근 턴 | 500~2,000 토큰 | 동적 | 승인 범위·금지 행동·미완료 ID는 압축 대상에서 제외 |
 | 5 | 출력 + 추론(reasoning) 예비량 | 800~2,000 토큰 | 예약 | `max_output_tokens` 명시, 초과 시 보류·재시도 분기 |
 
+공급자마다 캐시할 수 있는 최소 길이가 있다. Claude API는 모델에 따라 512, 1,024, 2,048, 4,096토큰이고, OpenAI는 GPT-5.6 이후 모델이 1,024토큰이다. 모자라면 오류 없이 처리되고 캐시만 되지 않는다. 1번 슬롯을 800토큰으로 잡고 거기까지만 캐시로 표시하면, 최소 길이가 1,024토큰 이상인 모델에서는 비용이 그대로다. 1번과 2번을 합친 길이가 쓰는 모델의 최소 길이를 넘는지 보고, 응답의 캐시 토큰 수로 확인한다. Claude API에서는 `cache_creation_input_tokens`와 `cache_read_input_tokens`가 둘 다 0이면 캐시되지 않은 것이다. [Claude 프롬프트 캐시](https://platform.claude.com/docs/en/build-with-claude/prompt-caching), [OpenAI 프롬프트 캐시](https://developers.openai.com/api/docs/guides/prompt-caching) (확인일 2026-12-22).
+
 ### 구조화 출력과 결정론적 검증 루프
 
 업무 시스템에 넘길 값은 자유 문장이 아니라 JSON Schema로 계약한다. 공급자가 `strict` 제약 디코딩(constrained decoding)을 지원하면 문법 오류를 생성 단계에서 줄일 수 있지만, **스키마 일치만으로 사실 정확성과 근거성이 보장되지는 않는다.** 따라서 스키마 검증 뒤에 원문 근거 확인과 제한된 복구 루프(최대 1~2회 재시도 후 담당자 검토로 폴백)를 둔다.
@@ -74,7 +92,8 @@ LLM은 확률적으로 결과를 생성한다. 입력 형식과 모델 이름만
 }
 ```
 
-- **제약 디코딩 (`strict: true`)**: 필수 키 누락, 타입 불일치, enum 이탈을 원천 차단할 때 우선 선택한다.
+- **보내기 전에 공급자별 제약 확인**: 위 스키마는 우리 쪽 검증 기준이며 그대로 보내면 거절될 수 있다. Claude API의 구조화 출력은 `minimum`이나 `maximum`이 있으면 `400`을 돌려주고, `minLength`와 `maxLength`는 받기만 하고 지키지 않는다. OpenAI의 구조화 출력은 이 조건들을 지원한다. 공급자가 받지 않는 조건은 빼고 보내고, 받은 답은 원래 스키마 전체로 코드에서 다시 검사한다. 지원 목록은 모델에 따라서도 다르므로 모델을 바꿀 때 다시 확인한다. [Claude 스키마 규칙](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules), [OpenAI 구조화 출력](https://developers.openai.com/api/docs/guides/structured-outputs) (확인일 2026-12-22). 공급자마다 스키마를 넣는 칸은 [LLM 엔지니어링 강의](https://axroadmap.com/ax/models/)의 표에서 비교한다.
+- **제약 디코딩 (`strict: true`)**: 필수 키 누락, 타입 불일치, enum 이탈을 크게 줄이므로 우선 선택한다. 거절(refusal)이나 출력 길이 초과로 끝난 답은 스키마와 맞지 않을 수 있다. 종료 사유를 먼저 확인하고 이런 답은 따로 처리한다.
 - **사후 검증 + 결정론적 복구**: `evidence_quote`가 실제 입력·검색 문서의 부분 문자열인지 코드로 대조한다. 불일치하거나 JSON 파싱이 반복 실패하면 자동 안내 대신 `검토`로 안전하게 내린다(`fallback_reason` 기록).
 
 ### 하이브리드 RAG와 사전 권한·시행일 필터
@@ -159,5 +178,7 @@ KV 캐시 VRAM (GB)     = (2 × 레이어 수 × KV 헤드 수 × 헤드 차원 
 ## 출처
 
 - [`PRIMARY_OFFICIAL` Anthropic, Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) (발행일 2025-09-29, 2026-12-17 재확인)
+- [`PRIMARY_OFFICIAL` Claude API, Glossary](https://platform.claude.com/docs/en/about-claude/glossary) · [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) · [Structured outputs, Schema rules](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules) (2026-12-22 확인)
+- [`PRIMARY_OFFICIAL` OpenAI API, Optimizing LLM accuracy](https://developers.openai.com/api/docs/guides/optimizing-llm-accuracy) · [Prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching) · [Structured outputs](https://developers.openai.com/api/docs/guides/structured-outputs) (2026-12-22 확인)
 - [`PRIMARY_OFFICIAL` roadmap.sh, AI Agents Roadmap](https://roadmap.sh/ai-agents) (2026-12-17 재확인)
 - [`PRIMARY_REPOSITORY` AI Agents content: tokens, context, RAG, model controls](https://github.com/nilbuild/developer-roadmap/tree/master/roadmaps/ai-agents/content)
