@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "license": "MIT",
   "scripts": {
-    "prebuild": "python3 ../tools/build_readme.py --check && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-try.mjs && node scripts/check-markdown.mjs && node --test scripts/pdf-route.test.mjs scripts/course-pdfs.test.mjs && node scripts/copy-assets.mjs && node scripts/copy-engines.mjs",
+    "prebuild": "python3 ../tools/build_readme.py --check && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-try.mjs && node scripts/check-markdown.mjs && node --experimental-strip-types --test scripts/pdf-route.test.mjs scripts/course-pdfs.test.mjs scripts/react-scene.test.mjs && node scripts/copy-assets.mjs && node scripts/copy-engines.mjs",
     "build": "next build",
     "postbuild": "node scripts/check-build.mjs && node scripts/check-quiz.mjs && node scripts/practice-check.mjs && node scripts/check-ax.mjs && node scripts/check-seo.mjs",
     "predev": "node scripts/copy-assets.mjs && node scripts/copy-engines.mjs",

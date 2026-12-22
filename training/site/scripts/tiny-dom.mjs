@@ -99,12 +99,15 @@ class Document extends Node {
     this.activeElement = this.body;
   }
   createElement(tag) { return this.createElementNS("http://www.w3.org/1999/xhtml", tag); }
-  createElementNS(ns, tag) { return new (tag === "input" ? HTMLInputElement : HTMLElement)(this, tag, ns); }
+  createElementNS(ns, tag) {
+    if (tag === "select" || tag === "textarea") throw new Error(`<${tag}>은 아직 장면에서 쓸 수 없어요.`);
+    return new (tag === "input" ? HTMLInputElement : HTMLElement)(this, tag, ns);
+  }
   createTextNode(v) { return new Text(this, String(v)); }
 }
 
-/** 전역에 document와 window를 두어요. react-dom을 불러오기 전에 한 번만 불러요. */
-export function installDom() {
+/** 전역에 document와 window를 두어요. react-dom을 불러오기 전에 한 번만 불러요. onError는 이벤트 함수에서 난 오류를 받아요. */
+export function installDom(onError) {
   const document = new Document();
   const window = globalThis;
   document.defaultView = window;
@@ -112,6 +115,7 @@ export function installDom() {
   Object.assign(globalThis, { window, document, HTMLElement, HTMLIFrameElement, HTMLInputElement, Node, Element });
   globalThis.addEventListener ??= () => {};
   globalThis.removeEventListener ??= () => {};
+  globalThis.reportError = onError; // React는 이벤트 함수의 오류를 여기로 보내요.
   return document;
 }
 
@@ -124,12 +128,4 @@ export const click = (el) => fire(el, "click");
 export function type(el, value) {
   Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(el, value);
   fire(el, "input");
-}
-
-/** 조건에 맞는 요소를 문서 순서로 모아요. */
-export function all(root, test) {
-  const out = [];
-  const walk = (n) => { if (n.nodeType === 1 && test(n)) out.push(n); n.childNodes.forEach(walk); };
-  walk(root);
-  return out;
 }

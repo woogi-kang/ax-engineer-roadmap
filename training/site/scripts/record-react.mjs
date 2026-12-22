@@ -11,7 +11,7 @@ const OUT = path.join(DIR, "recorded");
 const print = process.argv.includes("--print");
 const only = process.argv.slice(2).find((a) => !a.startsWith("--")) ?? "";
 const all = {};
-for (const file of fs.readdirSync(DIR).filter((f) => f.endsWith(".json") && f.includes(only))) {
+for (const file of fs.readdirSync(DIR, { recursive: true }).filter((f) => f.endsWith(".json") && !f.startsWith("recorded" + path.sep) && f.includes(only))) {
   const data = JSON.parse(fs.readFileSync(path.join(DIR, file), "utf8"));
   const scenes = data.scenes ?? [data];
   if (!scenes.some((s) => s.scene === "react")) continue;
@@ -24,10 +24,11 @@ for (const file of fs.readdirSync(DIR).filter((f) => f.endsWith(".json") && f.in
   }
   all[file.replace(/\.json$/, "")] = out;
 }
+if (!print && !Object.keys(all).length) { console.error(`React 장면이 있는 수업을 찾지 못했어요 → ${only || DIR}`); process.exit(1); }
 if (print) fs.writeSync(1, JSON.stringify(all));
 else {
   for (const [dir, out] of Object.entries(all)) {
-    fs.mkdirSync(OUT, { recursive: true });
+    fs.mkdirSync(path.dirname(path.join(OUT, dir)), { recursive: true });
     // 단계 하나를 한 줄에 써요. 값이 바뀌면 diff에서 어느 단계인지 바로 보여요.
     const text = "[\n" + out.map((s) => (s ? "{\n" + Object.entries(s).map(([k, frames]) => `${JSON.stringify(k)}: [\n${frames.map((f) => JSON.stringify(f)).join(",\n")}\n]`).join(",\n") + "\n}" : "null")).join(",\n") + "\n]\n";
     fs.writeFileSync(path.join(OUT, dir + ".json"), text);

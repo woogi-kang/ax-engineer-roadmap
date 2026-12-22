@@ -42,25 +42,49 @@ let madeAll;
 function rerun() {
   if (madeAll) return madeAll;
   const strip = process.execArgv.includes("--experimental-strip-types") ? ["--experimental-strip-types", "--disable-warning=ExperimentalWarning"] : [];
-  const r = spawnSync(process.execPath, [...strip, "--disable-warning=MODULE_TYPELESS_PACKAGE_JSON", path.join(SITE, "scripts/record-react.mjs"), "--print"], { encoding: "utf8", maxBuffer: 1 << 28 });
-  if (r.status !== 0) { errors.push("React 기록 실패: " + r.stderr); return (madeAll = {}); }
+  const r = spawnSync(process.execPath, [...strip, "--disable-warning=MODULE_TYPELESS_PACKAGE_JSON", path.join(SITE, "scripts/record-react.mjs"), "--print"], { encoding: "utf8", maxBuffer: 1 << 28, timeout: 180_000 });
+  if (r.status !== 0) { errors.push("React 기록 실패: " + (r.error?.message ?? r.stderr)); return (madeAll = {}); }
   return (madeAll = JSON.parse(r.stdout));
 }
+// 잘못 적은 이름은 조용히 무시되기 쉬워요. 여기 없는 이름은 오류로 알려요.
+const REACT_KEYS = {
+  scene: ["scene", "slide", "name", "title", "why", "intro", "file", "code", "setup", "mount", "fetch", "storage", "read", "view", "foot", "knobs", "steps", "predict", "again", "cases"],
+  step: ["only", "do", "at", "line", "label", "note"],
+  case: ["set", "ask", "options", "answer", "why", "expect", "after", "again"],
+};
 function checkReact(name, dir, i, data, saved) {
-  const { caseKey, fill, mismatch } = rsim;
+  const { caseKey, codeOf, fill, lineOf, mismatch, stepsOf } = rsim;
   const before = errors.length;
+  const known = (o, kind, where) => { for (const k of Object.keys(o)) if (!REACT_KEYS[kind].includes(k)) fail(name, `${where}에 모르는 이름 ${k}가 있어요.`); };
+  known(data, "scene", "장면");
   for (const key of ["title", "why", "intro", "file", "mount"]) if (!text(data[key])) fail(name, key + "가 비었어요.");
-  if (!Number.isInteger(data.slide) || data.slide < 1) fail(name, "slide는 슬라이드 쪽 번호예요.");
+  if (!Array.isArray(data.code) || !data.code.length || !Array.isArray(data.steps) || data.steps.length < 2 || !Array.isArray(data.cases)) return fail(name, "code, 두 개 이상의 steps, cases가 있어야 해요.");
+  if (!Array.isArray(data.knobs)) return fail(name, "바꿔 볼 조건 knobs가 있어야 해요. 없으면 []로 적어요.");
+  if (!data.view?.length || data.view.some((v) => !["screen", "vars", "queue", "comps"].includes(v))) fail(name, "view에는 screen, vars, queue, comps만 적어요.");
+  if (!!data.read?.length !== !!data.view?.includes("vars")) fail(name, "read와 view의 vars는 같이 있어야 해요.");
+  const steps = [...data.steps, ...(data.again ? [data.again] : [])];
+  for (const [i, s] of steps.entries()) {
+    known(s, "step", `${i + 1}단계`);
+    for (const [k, v] of Object.entries(s.only ?? {})) if (!data.knobs.find((x) => x.id === k)?.options.some((o) => o.id === v)) fail(name, `${i + 1}단계 only의 ${k}: ${v}는 없는 조건이에요.`);
+    if (s === data.again && s.only) fail(name, "again에는 only를 쓸 수 없어요.");
+    for (const key of ["do", "line", "label", "note"]) {
+      if (!s[key]?.by) continue;
+      const k = data.knobs.find((x) => x.id === s[key].by);
+      const want = k?.options.map((o) => o.id).sort().join();
+      if (!k || Object.keys(s[key]).filter((x) => x !== "by").sort().join() !== want) fail(name, `${i + 1}단계 ${key}의 by는 조건 이름이고, 고르는 값마다 하나씩 적어야 해요.`);
+    }
+  }
   const combos = (data.knobs ?? []).reduce((all, k) => all.flatMap((c) => k.options.map((o) => ({ ...c, [k.id]: o.id }))), [{}]);
   const keys = (data.cases ?? []).map((c) => caseKey(data, c.set));
   for (const c of combos) if (keys.filter((k) => k === caseKey(data, c)).length !== 1) fail(name, `조건 ${caseKey(data, c)}의 질문이 cases에 꼭 하나 있어야 해요.`);
   if (keys.length !== combos.length) fail(name, "knobs에 없는 조건이 cases에 있어요.");
   for (const c of data.cases) {
+    known(c, "case", `cases ${caseKey(data, c.set)}`);
     question(name, c, `cases ${caseKey(data, c.set)}`);
     if (!!c.again !== !!data.again) fail(name, "again 단계와 cases의 again 질문은 같이 있어야 해요.");
     if (c.again) question(name, c.again, `cases ${caseKey(data, c.set)}의 again`);
     const after = c.after ?? data.predict?.after;
-    if (!Number.isInteger(after) || after < 1 || after > data.steps.length) fail(name, "predict.after는 1부터 단계 수까지예요.");
+    if (!Number.isInteger(after) || after < 1 || after > stepsOf(data, c.set).length) fail(name, `조건 ${caseKey(data, c.set)}의 after는 1부터 단계 수까지예요.`);
   }
   if (errors.length > before) return;
   const made = rerun()[dir]?.[i];
@@ -69,35 +93,42 @@ function checkReact(name, dir, i, data, saved) {
   for (const c of data.cases) {
     const key = caseKey(data, c.set);
     const frames = made[key];
-    for (const [i, s] of [...data.steps, ...(data.again ? [data.again] : [])].entries()) {
+    const code = codeOf(data, c.set);
+    for (const [i, s] of [...stepsOf(data, c.set), ...(data.again ? [data.again] : [])].entries()) {
+      const line = lineOf(s, c.set);
+      if (line !== 0 && !text(code[line - 1])) fail(name, `조건 ${key} ${i + 1}단계의 line ${line}은 빈 줄이거나 없는 줄이에요(코드는 ${code.length}줄).`);
       for (const part of ["label", "note"]) {
         const got = fill(s[part], c.set, frames[i + 1], frames[i]);
         if (!text(got) || /[{}]/.test(got)) fail(name, `조건 ${key} ${i + 1}단계 ${part}를 채우지 못했어요 → ${got}`);
       }
     }
-    const bad = mismatch(c, frames[c.after ?? data.predict.after]);
+    const after = c.after ?? data.predict.after;
+    const bad = mismatch(c, frames[after], frames[after - 1]);
     if (bad) fail(name, `조건 ${key} 정답이 기록과 달라요 → ${bad}`);
-    const more = c.again && mismatch(c.again, frames.at(-1));
+    const more = c.again && mismatch(c.again, frames.at(-1), frames.at(-2));
     if (more) fail(name, `조건 ${key} again 정답이 기록과 달라요 → ${more}`);
     reactCount++;
   }
 }
 
 let reactCount = 0;
-const files = fs.existsSync(DIR) ? fs.readdirSync(DIR).filter((f) => f.endsWith(".json")) : [];
+const listed = fs.readdirSync(DIR, { recursive: true }).filter((f) => f.endsWith(".json")); // 번외는 extras/주제.json이에요.
+const files = listed.filter((f) => !f.startsWith("recorded" + path.sep));
+for (const f of listed) if (f.startsWith("recorded" + path.sep) && !files.includes(f.slice(9))) fail(f, "장면 파일이 없는 기록이에요. 지우세요.");
 const scenes = files.flatMap((file) => {
   const dir = file.replace(/\.json$/, "");
   const data = JSON.parse(fs.readFileSync(path.join(DIR, file), "utf8"));
   if (Object.hasOwn(old, dir)) fail(dir, "experiments.json에도 같은 수업이 있어요. 한쪽만 두세요.");
   return data.scenes ? data.scenes.map((d, i) => ({ dir, i, name: `${dir} ${i + 1}번 장면`, data: d })) : [{ dir, i: 0, name: dir, data }];
 });
+const slideCount = (dir) => { const f = path.join(SITE, "..", dir, "slides/deck.json"); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")).order.length : 0; };
 for (const { dir, i, name, data } of scenes) {
+  if (!Number.isInteger(data.slide) || data.slide < 1 || data.slide > slideCount(dir)) fail(name, `slide는 1~${slideCount(dir)}쪽 중 하나예요.`);
   if (data.scene === "react") {
     const file = path.join(DIR, "recorded", dir + ".json");
     checkReact(name, dir, i, data, fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8"))[i] : null);
     continue;
   }
-  if (!Number.isInteger(data.slide) || data.slide < 1) fail(name, "slide는 슬라이드 쪽 번호예요.");
   for (const key of ["title", "why", "intro"]) if (!text(data[key])) fail(name, key + "가 비었어요.");
   if (!Array.isArray(data.steps) || data.steps.length < 2) { fail(name, "단계가 두 개 이상 있어야 해요."); continue; }
   for (const [i, step] of data.steps.entries()) if (!text(step.note)) fail(name, `${i + 1}단계 note가 비었어요.`);
