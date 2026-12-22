@@ -130,7 +130,7 @@ o.append(why("앱이 손님이 어느 화면에서 물었는지 알면, 다른 �
 d.save("filter_code", o, "4강의 검색 함수에 source 매개변수를 더했어요. 기본값은 빈 글자라서, 아무것도 안 주면 4강과 똑같이 전체에서 찾아요. source를 주면 WHERE source = %s를 붙여요. 3강에서 조각마다 붙인 파일 이름 꼬리표가 여기서 쓰여요. 먼저 그 파일의 조각만 남기고, 남은 조각을 거리 순서로 줄 세워요. 값은 4강처럼 %s 자리에 따로 넘겨요. 질문 글을 SQL에 직접 끼우지 않아요.", part=("p2", "거르기"))
 
 o = d.page("filter_run", "2. 거르기", "알레르기 안내 안에서만 찾으면 맞는 조각이 1등이에요")
-t = Term(96, 200, 1728, [("cmd", "uv run filter.py")] + out_rows(O("150-01")), fs=34, lh=1.6, title="터미널 · 질문: 케이크 괜찮을까요?", sid="filter_run")
+t = Term(96, 200, 1728, [("cmd", "uv run src/filter.py")] + out_rows(O("150-01")), fs=34, lh=1.6, title="터미널 · 질문: 케이크 괜찮을까요?", sid="filter_run")
 o.append(t.html())
 o.append(t.mark(1, 2, "refund.md#3", ERR))
 o.append(t.tag(1, 2, "\"케이크\"에 끌렸어요", ERR))
@@ -222,7 +222,7 @@ d.save("keyword_code", o, "글자로 찾기를 함수로 만들었어요. WHERE�
 # part 4: 섞기
 # =====================================================================================================================
 o = d.page("compare", "4. 섞기", "두 검색의 1등이 다르면 섞은 결과는 어느 쪽일까요")
-t = Term(96, 200, 1728, [("cmd", "uv run compare.py")] + out_rows(O("150-03")), fs=30, lh=1.75, title="터미널", sid="compare")
+t = Term(96, 200, 1728, [("cmd", "uv run src/compare.py")] + out_rows(O("150-03")), fs=30, lh=1.75, title="터미널", sid="compare")
 o.append(t.html())
 for nm in ("스콘", "2만 원", "테라스"):
     i = t.find(nm + " |")
@@ -323,7 +323,7 @@ o.append(c.tag(3, isrt + 1, "점수 높은 keep개만", SC))
 d.save("rerank_code", o, "리랭크는 후보를 질문과 하나씩 짝지어 모델에게 다시 점수를 받는 거예요. 점수는 LLM API와 프롬프팅 5강의 Literal로 0, 1, 2, 3 네 값만 오게 막았어요. 지시에 점수마다 뜻을 적어 줘서 모델이 기준을 알고 매겨요. for 문이 후보마다 모델을 한 번씩 불러요. 후보가 5개면 5번이에요. 마지막에 점수가 높은 순서로 줄 세워 keep개, 기본 3개만 남겨요. 질문과 자료를 넣는 칸은 화면에서 줄였어요. 파일에는 질문 칸과 doc 칸이 있어요.", part=("p5", "다시 고르기"))
 
 o = d.page("rerank_run", "5. 다시 고르기", "모델이 매긴 점수로 세 질문 중 둘의 1등이 바뀌었어요")
-t = Term(96, 196, 1728, [("cmd", "uv run rerank_demo.py")] + out_rows(O("150-04")), fs=24, title="터미널", sid="rerank_run")
+t = Term(96, 196, 1728, [("cmd", "uv run src/rerank_demo.py")] + out_rows(O("150-04")), fs=24, title="터미널", sid="rerank_run")
 o.append(t.html())
 i = t.find("3점  refund.md#1")
 o.append(t.rows_band(1, i, i, A, 0.25))

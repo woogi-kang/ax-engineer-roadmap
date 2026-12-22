@@ -62,7 +62,25 @@ allergy.md 조각 ──모델이 뽑기──▶ (라떼)-[들어감]->(우유)
 
 ## 실습
 
-이 강의 폴더의 [src](./src)와 [data/manual](./data/manual)을 프로젝트 폴더에 복사해요. `rag.py`, `search.py`는 5강과 같은 파일이에요.
+파일은 [1강](../145-why-rag)에서 정한 대로 둬요. `llm-cafe` 안에 `src`와 `data`를 나란히 두고, `llm-cafe` 폴더에서 `uv run src/파일.py`로 쳐요.
+
+이 강의 폴더의 [src](./src)에 든 파일을 모두 `llm-cafe/src`에 넣고, 같은 이름은 덮어써요. [data](./data)는 1강에서 받은 것과 같아서 없을 때만 넣어요. 이 강의에서 쓰는 파일만 그리면 이런 모양이에요.
+
+```
+llm-cafe/
+├── data/
+│   └── manual/          매뉴얼 여섯 개
+└── src/
+    ├── chunks.py        4강과 같아요
+    ├── store.py         4강과 같아요
+    ├── rag.py           5강과 같아요. 덮어쓰면 7강에서 고친 지시 한 줄은 빠져요
+    ├── search.py        5강과 같아요
+    ├── toy.cypher       실습 2
+    ├── extract.py       실습 3
+    ├── load.py          실습 4
+    ├── graph_ask.py     실습 4
+    └── graph_rag.py     실습 5
+```
 
 ```bash
 uv add neo4j
@@ -127,7 +145,7 @@ class Facts(BaseModel):
 ```
 
 ```bash
-uv run extract.py
+uv run src/extract.py
 ```
 
 ```
@@ -169,7 +187,7 @@ driver.execute_query(
 - f-string 안의 `{{ }}`는 중괄호 글자 그대로를 뜻해요. Cypher의 `{name: $menu}`가 f-string의 `{ }`로 읽히지 않게 두 번 써요.
 
 ```bash
-uv run load.py
+uv run src/load.py
 ```
 
 ```
@@ -186,7 +204,7 @@ RETURN m.name AS menu
 "밀에서 들어오는 선과 달걀로 가는 선을 둘 다 가진 메뉴"를 그림 모양 그대로 썼어요.
 
 ```bash
-uv run graph_ask.py
+uv run src/graph_ask.py
 ```
 
 ```
@@ -223,7 +241,7 @@ cypher = """
 `OPTIONAL MATCH`는 바꿀 재료가 없는 메뉴도 빼지 않고 남겨요.
 
 ```bash
-uv run graph_rag.py
+uv run src/graph_rag.py
 ```
 
 ```
@@ -309,6 +327,8 @@ uv run graph_rag.py
 | 같은 메뉴가 두 개씩 생겨요 | `MERGE` 대신 `CREATE`로 넣었어요 | 다 지우고 `MERGE`로 다시 넣어요 |
 | "라떼"와 "카페 라떼"가 다른 점이 돼요 | 모델이 이름을 다르게 뽑았어요 | 뽑기 지시에 "자료에 적힌 낱말 그대로"를 넣고, 같은 것을 하나로 맞추는 표를 둬요 |
 | 우유 선이 없는 메뉴를 "우유 없음"이라고 답해요 | 선이 없는 것과 재료가 없는 것을 같게 봤어요 | "매뉴얼에 적힌 것만 말해요"라고 답하기 지시에 넣어요 |
+| `error: Failed to spawn: extract.py` | `src/`를 빼고 쳤거나 `llm-cafe`가 아닌 폴더에서 쳤어요 | `llm-cafe` 폴더에서 `uv run src/extract.py`로 쳐요 |
+| `extract.py`나 `load.py`가 `FileNotFoundError: … data/manual/allergy.md`로 멈춰요 | `src`의 한 칸 위에 `data/manual`이 없어요 | `llm-cafe` 안에 `src`와 `data`를 나란히 둬요 |
 
 ## 강사용
 

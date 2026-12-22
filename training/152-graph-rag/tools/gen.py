@@ -261,7 +261,7 @@ o.append(c.band(3, c.find("메뉴 이름과 재료 이름은"), c.find("메뉴 �
 d.save("fact_code", o, "LLM API와 프롬프팅 5강의 구조화 출력으로 사실을 받아요. Fact는 menu, relation, ingredient 세 칸이에요. relation은 Literal로 들어감, 섞일 수 있음, 바꿀 수 있음 셋만 고르게 막았어요. 관계 이름이 자유로우면 모델이 포함, 함유, 들어 있음처럼 매번 다르게 써서 그래프에서 찾기 어려워져요. 조각 하나에 사실이 여럿이라 Facts가 Fact 리스트를 받아요. 지시 칸의 칠한 줄은 이름을 자료에 적힌 낱말 그대로 쓰라는 규칙이에요. 라떼와 카페 라떼가 다른 점이 되는 걸 막아요.", part=("p4", "모델로 사실 뽑기"))
 
 o = d.page("extract_run", "4. 모델로 사실 뽑기", "알레르기 안내 세 조각에서 사실 11개를 뽑았어요")
-t = Term(96, 190, 1728, [("cmd", "uv run extract.py")] + out_rows(O("152-02")), fs=28, title="터미널", sid="extract_run")
+t = Term(96, 190, 1728, [("cmd", "uv run src/extract.py")] + out_rows(O("152-02")), fs=28, title="터미널", sid="extract_run")
 o.append(t.html())
 for k, nm in enumerate(("allergy.md#1", "allergy.md#2", "allergy.md#3")):
     i = t.find("== " + nm)
@@ -311,7 +311,7 @@ for m, (x, y) in mp.items():
 for nm, (x, y) in ip.items():
     o.append(gnode(x, y, nm, "Ingredient", rise(1), fs=32, tid="milk" if nm == "우유" else None))
 o.extend(legend(1380, 260, 1))
-t = Term(1380, 500, 444, [("cmd", "uv run load.py")] + out_rows(O("152-03")), fs=26, title="터미널", sid="graph_view")
+t = Term(1380, 500, 444, [("cmd", "uv run src/load.py")] + out_rows(O("152-03")), fs=26, title="터미널", sid="graph_view")
 o.append(t.html())
 o.append(pulse(3, "milk"))
 d.save("graph_view", o, "load.py를 돌린 뒤의 그래프 전체를 그렸어요. 왼쪽 흰 점이 메뉴 7개, 오른쪽 초록 점이 재료 5개예요. 선 11개가 뽑은 사실 11개예요. 실선은 들어감, 긴 점선은 섞일 수 있음, 짧은 점선은 바꿀 수 있음이에요. 우유 점으로 들어오는 선을 진하게 칠했어요. 라떼, 바닐라 라떼에서 실선 둘, 레몬 에이드, 아메리카노에서 긴 점선 둘이에요. 질문이 오면 이 선만 따라가면 돼요. 점과 선은 그래프에 든 것을 그대로 읽어 그렸어요." + RUNG)
@@ -326,7 +326,7 @@ c = Code(96, 190, 1728, Q1, title="graph_ask.py · 첫 질문", lang="txt", fs=2
 o.append(c.html())
 o.append(c.mark(1, 0, "CONTAINS|MAY_CONTAIN", NODE))
 o.append(c.tag(1, 0, "둘 중 하나", NODE))
-t = Term(96, 190 + c.h + 30, 1728, [("cmd", "uv run graph_ask.py")] + out_rows(r4[0]), fs=28, title="터미널 (첫 질문만)", sid="ask_milk")
+t = Term(96, 190 + c.h + 30, 1728, [("cmd", "uv run src/graph_ask.py")] + out_rows(r4[0]), fs=28, title="터미널 (첫 질문만)", sid="ask_milk")
 o.append(t.html())
 o.append(t.rows_band(2, 2, 5, NODE, 0.18))
 for k in range(2, 6):

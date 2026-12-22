@@ -29,7 +29,7 @@
 | `format=스키마`, `Literal` | LLM API와 프롬프팅 5강 |
 | pgvector 컨테이너, `chunks` 표, `<=>` | 4강 |
 
-4강의 `vdb` 컨테이너를 켜 둬요(`docker start vdb`). `chunks` 표가 없으면 이 폴더의 `store.py`를 먼저 실행해요.
+4강의 `vdb` 컨테이너를 켜 둬요(`docker start vdb`). `chunks` 표가 없으면 실습 첫머리대로 파일을 둔 뒤 `uv run src/store.py`를 먼저 실행해요.
 
 ## 구성
 
@@ -60,7 +60,24 @@
 
 ## 실습
 
-이 강의 폴더의 [src](./src)와 [data/manual](./data/manual)을 프로젝트 폴더에 복사해요. 네 가지 장치는 모두 [src/hybrid.py](./src/hybrid.py)에 함수로 들어 있어요.
+파일은 [1강](../145-why-rag)에서 정한 대로 둬요. `llm-cafe` 안에 `src`와 `data`를 나란히 두고, `llm-cafe` 폴더에서 `uv run src/파일.py`로 쳐요.
+
+이 강의 폴더의 [src](./src)에 든 파일을 모두 `llm-cafe/src`에 넣고, 같은 이름은 덮어써요. [data](./data)는 1강에서 받은 것과 같아서 없을 때만 넣어요. 이 강의에서 쓰는 파일만 그리면 이런 모양이에요.
+
+```
+llm-cafe/
+├── data/
+│   └── manual/            매뉴얼 여섯 개
+└── src/
+    ├── chunks.py          4강과 같아요
+    ├── store.py           4강과 같아요
+    ├── hybrid.py          오늘 붙일 네 가지 장치가 함수로 들어 있어요
+    ├── filter.py          실습 1
+    ├── compare.py         실습 3. 3강의 compare.py와 이름만 같고 하는 일이 달라요. 덮어써요
+    └── rerank_demo.py     실습 4
+```
+
+5강에서 받은 `rag.py`와 `search.py`는 그대로 둬요. 네 가지 장치의 코드는 [src/hybrid.py](./src/hybrid.py)에서 볼 수 있어요.
 
 ### 1. 꼬리표로 거르기
 
@@ -75,7 +92,7 @@ sql = """SELECT id, source, no, content FROM chunks
 손님이 앱의 알레르기 안내 화면에서 "케이크 괜찮을까요?"라고 물었다고 해 봐요.
 
 ```bash
-uv run filter.py
+uv run src/filter.py
 ```
 
 ```
@@ -138,7 +155,7 @@ def rrf(*result_lists: list[tuple], k: int = 60) -> list[tuple]:
 `*result_lists`는 검색 결과 리스트를 몇 개든 받아요. 두 검색 모두에서 앞에 있는 조각은 점수를 두 번 받아 위로 올라가요.
 
 ```bash
-uv run compare.py
+uv run src/compare.py
 ```
 
 ```
@@ -168,7 +185,7 @@ prompt = f"""[지시]
 ```
 
 ```bash
-uv run rerank_demo.py
+uv run src/rerank_demo.py
 ```
 
 ```
@@ -215,6 +232,8 @@ uv run rerank_demo.py
 | 거른 뒤로 맞는 조각이 하나도 안 나와요 | 범위를 너무 좁혔거나 `source` 이름이 틀렸어요(`allergy` 대신 `allergy.md`) | `SELECT DISTINCT source FROM chunks;`로 이름을 확인해요 |
 | 글자로 찾기 결과가 늘 비어 있어요 | 기준 0.3이 너무 높거나, 질문이 길어 글자가 흩어졌어요 | 기준을 낮추거나 질문에서 핵심 낱말만 넘겨요 |
 | 리랭크가 너무 느려요 | 후보 수만큼 모델을 불러요 | 후보를 5개 안으로 줄이고, 꼭 필요한 질문에만 써요 |
+| `error: Failed to spawn: filter.py` | `src/`를 빼고 쳤거나 `llm-cafe`가 아닌 폴더에서 쳤어요 | `llm-cafe` 폴더에서 `uv run src/filter.py`로 쳐요 |
+| `store.py`가 `IndexError: list index out of range`로 멈춰요 | `src`의 한 칸 위에 `data/manual`이 없어서 조각을 하나도 못 읽었어요 | `llm-cafe` 안에 `src`와 `data`를 나란히 둬요 |
 
 ## 강사용
 
@@ -243,7 +262,7 @@ node ../tools/export.js slides search-quality-slides.pdf
 ```
 
 - 150-06에서 "10분"의 RRF 점수는 단체 주문 조각 0.03252, 환불 조각 0.03202로 같지 않았어요(뜻으로 1등·글자로 2등과 뜻으로 4등·글자로 1등). 덱은 실제 점수대로 설명해요.
-- 리랭크에 걸리는 시간은 다른 작업이 같은 Ollama를 함께 쓰는 중이라 재지 않았어요. 덱은 질문 하나에 부르는 횟수(임베딩 1번, SQL 2번, 모델 5번)로 보여 줘요. Mac에서 `time uv run rerank_demo.py`로 재서 숫자를 더할 수 있어요.
+- 리랭크에 걸리는 시간은 다른 작업이 같은 Ollama를 함께 쓰는 중이라 재지 않았어요. 덱은 질문 하나에 부르는 횟수(임베딩 1번, SQL 2번, 모델 5번)로 보여 줘요. Mac에서 `time uv run src/rerank_demo.py`로 재서 숫자를 더할 수 있어요.
 - 150-10은 `pg_trgm`을 켜지 않은 임시 데이터베이스 `tmp150_notrgm`을 만들어 받고, 받은 뒤 지웠어요.
 
 </details>

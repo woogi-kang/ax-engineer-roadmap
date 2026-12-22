@@ -185,7 +185,7 @@ o.append(lspot_off(5))
 d.save("search_code", o, "찾기 재기 함수예요. 정답이 빈 글자인 없는 질문 셋은 찾기에서 빼서 17개만 세요. 각 질문을 찾기 함수 find에 넣고, 돌려받은 조각 3개의 이름을 found 리스트로 만들어요. found의 첫 칸이 정답이면 1등, found 안에 정답이 있으면 3등 안이에요. 1등이 아닌 질문은 따로 모아 뒀다가 끝에 찍어요. 숫자만 보지 않고 틀린 질문을 꼭 열어 보려고요. find 자리에 4강의 뜻으로 찾기와 6강의 섞어 찾기를 번갈아 넣어요.", part=("p3", "찾기 재기"))
 
 o = d.page("search_run", "3. 찾기 재기", "두 방법 모두 1등 16/17, 3등 안 17/17이에요")
-t = Term(96, 200, 1728, [("cmd", "uv run eval_search.py")] + out_rows(O("151-01")), fs=28, lh=1.65, title="터미널", sid="search_run")
+t = Term(96, 200, 1728, [("cmd", "uv run src/eval_search.py")] + out_rows(O("151-01")), fs=28, lh=1.65, title="터미널", sid="search_run")
 o.append(t.html())
 for k in range(2):
     i = t.find("1등이 정답", k)
@@ -390,7 +390,7 @@ d.recap([("정답을 붙인 질문 모음", "EVAL_SET", "[(\"와이파이 비번
          ("출처가 맞는지", "출처", "gold in result.sources", SRC),
          ("없는 질문에 없음인지", "없음", "result.answer == NOT_FOUND", A),
          ("내용이 자료에 있는지", "judge()", "judge(rows, reply).label", SC),
-         ("고친 뒤", "다시 재기", "uv run eval_search.py; uv run eval_answer.py", SET)],
+         ("고친 뒤", "다시 재기", "uv run src/eval_search.py; uv run src/eval_answer.py", SET)],
         "8강에서는 \"모두 알려 주세요\" 같은 질문을 위해 사실을 그래프로 저장하는 그래프 RAG를 만들어요.",
         "오늘 쓴 것을 언제 쓰는지로 모았어요. 평가셋은 손님 말투의 질문과 사람이 정한 정답 조각 묶음이에요. 찾기는 3등 안에 정답이 들었는지, 답하기는 출처와 없음과 근거를 따로 세요. 근거는 모델 심판에게 맡기되 아니요를 받은 줄은 사람이 읽어요. 한 줄 고칠 때마다 같은 평가셋으로 다시 재요. 다음 강의에서는 벡터 검색이 약한 모두 알려 주세요 질문을 그래프로 풀어요.")
 d.cheatsheet("RAG 평가하기 한 장 요약",

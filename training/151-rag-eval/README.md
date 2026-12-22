@@ -28,7 +28,7 @@
 | `answer()`, `check()`, 정해 둔 "없음" 문장 | 5강 |
 | `vector_search()`, `keyword_search()`, `rrf()` | 6강 |
 
-4강의 `vdb` 컨테이너를 켜 둬요(`docker start vdb`). `chunks` 표가 없으면 이 폴더의 `store.py`를 먼저 실행해요.
+4강의 `vdb` 컨테이너를 켜 둬요(`docker start vdb`). `chunks` 표가 없으면 실습 첫머리대로 파일을 둔 뒤 `uv run src/store.py`를 먼저 실행해요.
 
 ## 구성
 
@@ -63,7 +63,24 @@
 
 ## 실습
 
-이 강의 폴더의 [src](./src)와 [data/manual](./data/manual)을 프로젝트 폴더에 복사해요. `rag.py`와 `search.py`는 5강, `hybrid.py`는 6강과 같은 파일이에요.
+파일은 [1강](../145-why-rag)에서 정한 대로 둬요. `llm-cafe` 안에 `src`와 `data`를 나란히 두고, `llm-cafe` 폴더에서 `uv run src/파일.py`로 쳐요.
+
+이 강의 폴더의 [src](./src)에 든 파일을 모두 `llm-cafe/src`에 넣고, 같은 이름은 덮어써요. [data](./data)는 1강에서 받은 것과 같아서 없을 때만 넣어요. 이 강의에서 쓰는 파일만 그리면 이런 모양이에요.
+
+```
+llm-cafe/
+├── data/
+│   └── manual/            매뉴얼 여섯 개
+└── src/
+    ├── chunks.py          4강과 같아요
+    ├── store.py           4강과 같아요
+    ├── rag.py             5강과 같아요
+    ├── search.py          5강과 같아요
+    ├── hybrid.py          6강과 같아요
+    ├── eval_set.py        실습 1. 질문 20개와 정답 조각
+    ├── eval_search.py     실습 2
+    └── eval_answer.py     실습 3, 실습 5
+```
 
 ### 1. 평가셋 만들기
 
@@ -90,7 +107,7 @@ EVAL_SET = [
 [src/eval_search.py](./src/eval_search.py)는 정답이 있는 질문 17개를 4강의 뜻으로 찾기와 6강의 섞어 찾기로 각각 돌려요.
 
 ```bash
-uv run eval_search.py
+uv run src/eval_search.py
 ```
 
 ```
@@ -127,7 +144,7 @@ def judge(rows: list[tuple], reply: str) -> Grounded:
 질문마다 모델을 두 번(답하기, 심판) 불러서 몇 분 걸려요.
 
 ```bash
-uv run eval_answer.py
+uv run src/eval_answer.py
 ```
 
 ```
@@ -188,7 +205,7 @@ check()가 확인 필요로 잡은 답: 5/20
 같은 평가셋으로 다시 재요.
 
 ```bash
-uv run eval_answer.py
+uv run src/eval_answer.py
 ```
 
 ```
@@ -242,6 +259,8 @@ check()가 확인 필요로 잡은 답: 0/20
 | 숫자가 돌릴 때마다 조금씩 달라요 | `temperature`나 `seed`를 고정하지 않았어요 | 평가할 때는 `temperature` 0과 같은 `seed`로 맞춰요 |
 | 심판이 거의 다 "아니요"예요 | 지시가 너무 엄격하거나 말투 차이까지 틀렸다고 봐요 | "표현이 달라도 뜻이 같으면 있는 것"을 지시에 넣고, 판정 몇 개를 사람이 확인해요 |
 | 평가가 너무 오래 걸려요 | 질문마다 모델을 두 번 불러요 | 찾기 평가로 먼저 거르고, 답 평가는 바꾼 뒤에만 돌려요 |
+| `error: Failed to spawn: eval_search.py` | `src/`를 빼고 쳤거나 `llm-cafe`가 아닌 폴더에서 쳤어요 | `llm-cafe` 폴더에서 `uv run src/eval_search.py`로 쳐요 |
+| `store.py`가 `IndexError: list index out of range`로 멈춰요 | `src`의 한 칸 위에 `data/manual`이 없어서 조각을 하나도 못 읽었어요 | `llm-cafe` 안에 `src`와 `data`를 나란히 둬요 |
 
 ## 강사용
 

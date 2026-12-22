@@ -217,7 +217,7 @@ o.append(caption(210 + t.h + 50, "model_validate_json()을 거쳐야 result.sour
 d.save("raw", o, "와이파이 질문에 모델이 보낸 내용을 열어 봤어요. response.message.content는 작은따옴표로 감싼 글자예요. JSON 모양이지만 아직 파이썬에게는 글자 한 줄일 뿐이에요. Answer.model_validate_json()에 넣으면 두 칸을 검사해서 Answer 객체로 바꿔 줘요. 그다음부터 result.answer는 글자, result.sources는 리스트로 꺼내 써요. 칸 이름이 틀리거나 sources가 리스트가 아니면 여기서 오류가 나서 바로 알 수 있어요." + RUNN)
 
 o = d.page("four", "3. 답과 출처 받기", "네 질문 중 셋은 맞는 출처를, 하나는 없음 문장을 받았어요")
-r1 = [("cmd", "uv run rag.py")] + out_rows(O("149-01"))
+r1 = [("cmd", "uv run src/rag.py")] + out_rows(O("149-01"))
 t = Term(96, 196, 1728, r1, fs=24, title="터미널", sid="four")
 o.append(t.html())
 for nm in ("seats.md#1", "points.md#3", "refund.md#3"):
@@ -227,7 +227,7 @@ ip = t.find("질문: 주차")
 o.append(t.rows_band(2, ip, ip + 2, A, 0.2))
 o.append(t.tag(2, ip + 1, "정해 둔 문장 그대로", A))
 o.append(caption(196 + t.h + 36, "출처가 하나씩 붙어서, 답이 맞는지 매뉴얼 문단 하나만 열어 보면 돼요.", 3))
-d.save("four", o, "uv run rag.py로 README의 네 질문을 차례로 물었어요. 와이파이, 생일 할인, 케이크 교환 질문은 답과 함께 출처가 하나씩 붙었어요. search()는 조각 3개를 넘겼는데, 모델은 실제로 답에 쓴 조각 하나만 골라 적었어요. 매뉴얼에 주차 이야기는 없어서 마지막 질문에는 지시에 적은 문장이 글자 그대로 왔고 출처는 비었어요. 다음 장에서 출처를 열어 답과 맞춰 봐요." + RUNN)
+d.save("four", o, "uv run src/rag.py로 README의 네 질문을 차례로 물었어요. 와이파이, 생일 할인, 케이크 교환 질문은 답과 함께 출처가 하나씩 붙었어요. search()는 조각 3개를 넘겼는데, 모델은 실제로 답에 쓴 조각 하나만 골라 적었어요. 매뉴얼에 주차 이야기는 없어서 마지막 질문에는 지시에 적은 문장이 글자 그대로 왔고 출처는 비었어요. 다음 장에서 출처를 열어 답과 맞춰 봐요." + RUNN)
 
 o = d.page("four_check", "3. 답과 출처 받기", "출처 문단을 열어 답과 나란히 놓고 맞춰 봐요")
 a1 = O("149-01").split("\n")
@@ -258,7 +258,7 @@ o.append(t1.html())
 for k in range(1, 4):
     o.append(t1.mark(2, k, t1.rows[k][1].split()[1], DIST))
 o.append(t1.tag(2, 1, "가장 가까운 것도 0.694", DIST))
-t2 = Term(96, 196 + c.h + 28 + t1.h + 24, 1728, [("cmd", "uv run rag.py")] + out_rows(block(O("149-01"), "질문: 주차")), fs=28, title="터미널", sid="nf_const")
+t2 = Term(96, 196 + c.h + 28 + t1.h + 24, 1728, [("cmd", "uv run src/rag.py")] + out_rows(block(O("149-01"), "질문: 주차")), fs=28, title="터미널", sid="nf_const")
 o.append(t2.html())
 o.append(t2.mark(3, 2, NF, A))
 o.append(t2.tag(3, 3, "출처도 비웠어요", A))
@@ -272,7 +272,7 @@ x_, y_, w_, h_ = c.word(0, "아래 [자료]만 보고")
 o.append(f'<div{fade(1)} style="position:absolute;left:{x_:.0f}px;top:{y_ + h_ / 2 - 2:.0f}px;width:{w_:.0f}px;height:4px;background:#FF7B72"></div>')
 o.append(c.band(1, 1, 1, ERR, 0.3))
 o.append(c.tag(1, 0, "이 부분만 지움", ERR))
-t = Term(96, 200 + c.h + 40, 1728, [("cmd", "uv run rag.py")] + out_rows(O("149-02")), fs=36, title="터미널 · 주차 질문만", sid="nf_removed")
+t = Term(96, 200 + c.h + 40, 1728, [("cmd", "uv run src/rag.py")] + out_rows(O("149-02")), fs=36, title="터미널 · 주차 질문만", sid="nf_removed")
 o.append(t.html())
 o.append(t.box(2, 2, "주차 관련 정보가 제공되지 않았어요.", ERR, pad=8, width=4))
 o.append(t.tag(3, 4, "check()가 잡았어요", ERR))
@@ -318,7 +318,7 @@ o.append(why("스키마가 막지 못하는 실수를 손님에게 가기 전에
 d.save("check_code", o, "check()는 모델이 보낸 Answer와 우리가 넘긴 조각 이름 목록을 받아, 문제마다 한 줄씩 적은 리스트를 돌려줘요. 첫째, 출처에 우리가 넘기지 않은 이름이 있으면 모델이 지어낸 출처예요. 둘째, 답에 NOT_FOUND 문장이 들어 있는데 답 전체가 그 문장은 아니면, 없다고 하면서 다른 말도 한 거예요. 셋째, 없다는 답이 아닌데 출처가 비었으면 근거 없는 답이에요. 넷째, 답 글자 안에 sources라는 칸 이름이 보이면 칸이 섞인 거예요. 빈 리스트가 오면 통과예요.", part=("p5", "코드로 다시 보기"))
 
 o = d.page("cases", "5. 코드로 다시 보기", "까다로운 질문 셋 중 둘을 check()가 잡았어요")
-t = Term(96, 196, 1728, [("cmd", "uv run rag.py")] + out_rows(O("149-03")), fs=26, title="터미널 · questions만 바꿈", sid="cases")
+t = Term(96, 196, 1728, [("cmd", "uv run src/rag.py")] + out_rows(O("149-03")), fs=26, title="터미널 · questions만 바꿈", sid="cases")
 o.append(t.html())
 o.append(t.rows_band(1, 1, 3, A, 0.18))
 o.append(t.tag(1, 3, "통과", A))
@@ -401,7 +401,7 @@ o.append(c0.html())
 t = Term(96, 200 + c0.h + 24, 1728, out_rows(O("149-08")), fs=32, title="출력", sid="e_vec")
 o.append(t.html())
 o.append(t.box(1, 0, "vector type not found in the database", ERR, pad=8))
-fx = Code(96, 200 + c0.h + 24 + t.h + 44, 1728, "docker start vdb      # 4강 컨테이너를 켜요\nuv run store.py       # 확장, chunks 표, 조각 18개를 다시 넣어요\nuv run rag.py", title="고치기", lang="sh", fs=32, sid="e_vec")
+fx = Code(96, 200 + c0.h + 24 + t.h + 44, 1728, "docker start vdb      # 4강 컨테이너를 켜요\nuv run src/store.py   # 확장, chunks 표, 조각 18개를 다시 넣어요\nuv run src/rag.py", title="고치기", lang="sh", fs=32, sid="e_vec")
 o.append(f'<div{rise(2)}>' + fx.html() + '</div>')
 d.save("e_vec", o, "vdb 컨테이너를 지우고 새로 만들었거나, 다른 데이터베이스에 붙으면 이 오류가 나요. rag.py는 시작하자마자 register_vector()로 vector 타입을 찾는데, 새 데이터베이스에는 vector 확장도 chunks 표도 없어요. 그래서 표가 없다는 말보다 vector type not found가 먼저 나와요. 고치는 법은 4강에서 쓴 store.py를 한 번 더 돌리는 거예요. store.py가 확장을 켜고 표를 만들고 조각 18개를 넣어요. 이 출력은 확장이 없는 스키마로 붙여서 받았고, Traceback 앞줄은 뺐어요.")
 
@@ -445,7 +445,7 @@ d.trouble([["출처에 \"2\", \"자리와 편의 시설\" 같은 이름", "&lt;d
            ["매뉴얼에 있는데 \"없다\"고 해요", "search()가 맞는 조각을 3등 안에 못 가져왔어요", "4강 search.py로 그 질문의 조각부터 봐요"],
            ["답에 원래 알던 내용이 섞여요", "지시에 \"자료만 보고\"가 없어요", "지시 칸 첫 줄에 넣어요"],
            ["답 글자에 sources: [...]가 보여요", "칸 안의 글자는 스키마가 못 막아요", "check()로 잡고, 7강처럼 지시 한 줄 더하기"],
-           ["psycopg.ProgrammingError: vector type not found in the database", "확장과 chunks 표가 없는 데이터베이스예요", "docker start vdb, uv run store.py"]],
+           ["psycopg.ProgrammingError: vector type not found in the database", "확장과 chunks 표가 없는 데이터베이스예요", "docker start vdb, uv run src/store.py"]],
           "오늘 만난 증상과 오류를 모았어요. 위 네 줄은 오류는 아니지만 답이 이상할 때 먼저 볼 곳이에요. 답이 이상하면 찾기 문제인지 답하기 문제인지부터 나눠요. search.py로 조각을 찍어 보면 바로 나뉘어요. 마지막 줄은 실제 오류 메시지라 그대로 찾으면 돼요.", cols=(("메시지·증상", 620), ("원인", 560), ("해결", 548)), fs=26, rowh=120)
 d.recap([("조각에 이름표를 붙여요", "<doc id>", "f'<doc id=\"{source}#{no}\">…</doc>'", SRC),
          ("답과 출처를 같이 받아요", "Answer", "class Answer(BaseModel): answer: str; sources: list[str]", A),

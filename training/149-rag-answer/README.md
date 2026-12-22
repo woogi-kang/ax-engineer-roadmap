@@ -29,7 +29,7 @@
 | 자료 안의 지시 막기 | LLM API와 프롬프팅 6강 |
 | pgvector 컨테이너, `chunks` 표, `search()` | 4강 |
 
-4강의 `vdb` 컨테이너를 켜 둬요(`docker start vdb`). `chunks` 표가 없으면 이 폴더의 `store.py`를 먼저 실행해요. 4강과 같은 파일이에요.
+4강의 `vdb` 컨테이너를 켜 둬요(`docker start vdb`). `chunks` 표가 없으면 실습 첫머리대로 파일을 둔 뒤 `uv run src/store.py`를 먼저 실행해요. 4강과 같은 파일이에요.
 
 ## 구성
 
@@ -62,7 +62,22 @@
 
 ## 실습
 
-이 강의 폴더의 [src](./src)와 [data/manual](./data/manual)을 프로젝트 폴더에 복사해요. `search.py`는 4강의 `search()` 함수만 남긴 파일이에요.
+파일은 [1강](../145-why-rag)에서 정한 대로 둬요. `llm-cafe` 안에 `src`와 `data`를 나란히 두고, `llm-cafe` 폴더에서 `uv run src/파일.py`로 쳐요.
+
+이 강의 폴더의 [src](./src)에 든 파일을 모두 `llm-cafe/src`에 넣고, 같은 이름은 덮어써요. [data](./data)는 1강에서 받은 것과 같아서 없을 때만 넣어요. 이 강의에서 쓰는 파일만 그리면 이런 모양이에요.
+
+```
+llm-cafe/
+├── data/
+│   └── manual/        매뉴얼 여섯 개
+└── src/
+    ├── chunks.py      4강과 같아요
+    ├── store.py       4강과 같아요
+    ├── search.py      4강 파일을 덮어써요. search() 함수만 남아서 혼자 실행하면 아무것도 안 나와요
+    └── rag.py         이 강의에서 처음 써요
+```
+
+`chunks.py`는 `src`의 한 칸 위에서 `data/manual`을 찾아요. 파이썬 파일만 `llm-cafe`에 꺼내 놓으면 매뉴얼을 못 찾아요.
 
 ```bash
 uv add pydantic
@@ -106,7 +121,7 @@ class Answer(BaseModel):
 `answer()`는 `search()`로 조각 3개를 찾고, `format=Answer.model_json_schema()`로 묻고, 받은 답을 검사해요.
 
 ```bash
-uv run rag.py
+uv run src/rag.py
 ```
 
 ```
@@ -202,7 +217,9 @@ def check(result: Answer, given: list[str]) -> list[str]:
 | 출처에 `seats.md` 대신 `자리와 편의 시설`처럼 다른 이름이 와요 | 자료 칸에 `id`를 안 붙였거나, 지시에서 무엇을 적을지 말하지 않았어요 | `<doc id="파일#번호">`로 감싸고 "자료의 id를 sources에 적어요"라고 써요 |
 | 매뉴얼에 있는 내용인데 "없다"고 해요 | `search()`가 맞는 조각을 3등 안에 못 가져왔어요 | 4강 `search.py`로 그 질문의 조각을 먼저 확인해요. 찾기 문제면 6강에서 고쳐요 |
 | 답에 모델이 원래 알던 내용이 섞여요 | "자료만 보고"가 없어요 | 지시 칸 첫 줄에 넣어요 |
-| `psycopg.ProgrammingError: vector type not found in the database` | 컨테이너를 새로 만들어 `vector` 확장과 4강의 `chunks` 표가 없어요 | 4강대로 확장을 켜고 `uv run store.py`를 먼저 실행해요 |
+| `psycopg.ProgrammingError: vector type not found in the database` | 컨테이너를 새로 만들어 `vector` 확장과 4강의 `chunks` 표가 없어요 | 4강대로 확장을 켜고 `uv run src/store.py`를 먼저 실행해요 |
+| `error: Failed to spawn: rag.py` | `src/`를 빼고 쳤거나 `llm-cafe`가 아닌 폴더에서 쳤어요 | `llm-cafe` 폴더에서 `uv run src/rag.py`로 쳐요 |
+| `store.py`가 `IndexError: list index out of range`로 멈춰요 | `src`의 한 칸 위에 `data/manual`이 없어서 조각을 하나도 못 읽었어요 | `llm-cafe` 안에 `src`와 `data`를 나란히 둬요 |
 
 ## 강사용
 
