@@ -112,6 +112,8 @@ class TraceRecorder:
         Return {"resourceSpans": [{"resource": ..., "scopeSpans": [{"scope": ..., "spans": [...]}]}]}
         where each span has traceId, spanId, name, startTimeUnixNano, endTimeUnixNano,
         and typed attributes: [{"key": ..., "value": {"stringValue" | "doubleValue": ...}}].
+        Use "gen_ai.provider.name" (not the deprecated "gen_ai.system") and "gen_ai.request.model",
+        plus "ax_desk.outcome", "ax_desk.fallback_reason", "ax_desk.latency_ms", "ax_desk.cost_usd".
         """
         raise NotImplementedError("Lab 10 starter TODO: implement TraceRecorder.export_otlp_dict()")
 

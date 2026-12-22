@@ -15,5 +15,27 @@
 .control input { width: 100%; margin: 0; accent-color: var(--ac); cursor: pointer; height: 42px; }
 .control button { background:none; cursor: pointer; border:0; height:44px; display:grid; place-items:center; color:var(--sub); }
 .compare p { margin: 3px 0 0; color: var(--sub); }
-@media (max-width: 550px) { .legend b { flex: 0 0 100%; } .note { gap: 7px; } }
+.replay { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line2); display: grid; gap: 14px; }
+.heading { font-size: 16px; }
+.replay small { color: var(--sub); font-size: 14px; }
+.inputs { display: grid; gap: 10px; }
+.inputs > div, .nav, .resume { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.inputs span { flex: 0 0 190px; font-size: 14px; color: var(--sub); }
+.replay button { min-height: 44px; padding: 8px 12px; border: 1px solid var(--line2); border-radius: var(--r-s); background: var(--card); color: var(--ink); font-size: 14px; cursor: pointer; }
+.replay button:hover:enabled { border-color: var(--ac); }
+.replay button[aria-pressed="true"] { border-color: var(--ac); background: var(--ac-s); font-weight: 600; }
+.replay button:disabled { cursor: default; color: var(--mute); }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.steps li { display: grid; gap: 2px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-s); font-size: 14px; }
+.steps li > b { font-weight: 600; color: var(--sub); }
+.steps li[data-now="true"] { border-color: var(--ac); background: var(--ac-s); }
+.steps li[data-now="true"] > b { color: var(--ink); }
+.steps li[data-open="true"] { border-color: var(--err-line); background: var(--err-s); }
+.resume label { display: flex; align-items: center; gap: 6px; min-height: 44px; margin-right: 8px; cursor: pointer; }
+.resume input { width: 18px; height: 18px; margin: 0; accent-color: var(--ac); }
+.state { display: grid; gap: 2px; padding: 12px 14px; border: 1px solid var(--ok-line); border-radius: var(--r-s); background: var(--ok-s); }
+.state b { color: var(--ok); }
+.state[data-open="true"] { border-color: var(--err-line); background: var(--err-s); }
+.state[data-open="true"] b { color: var(--err); }
+@media (max-width: 550px) { .legend b, .inputs span { flex: 0 0 100%; } .note { gap: 7px; } }
 @media (prefers-reduced-motion:no-preference) { .bar span { transition: width var(--t-ui) cubic-bezier(.25,.8,.25,1); } }
