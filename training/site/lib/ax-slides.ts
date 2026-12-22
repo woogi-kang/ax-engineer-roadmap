@@ -812,7 +812,7 @@ export const axSlides: Record<string, AxSlide[]> = {
       kind: "cover",
       title: "에이전트 프레임워크: LangChain·LangGraph·LangSmith",
       subtitle: "프레임워크는 루프와 상태 저장을 덜어 주지만 업무 규칙과 권한은 덜어 주지 않아요.",
-      points: ["세 도구가 각각 하는 일", "직접 짠 승인 흐름을 LangGraph로 옮기면", "직접 API로 남을 때"],
+      points: ["세 도구가 각각 하는 일", "직접 짠 도구 루프와 승인 흐름을 옮기면", "직접 API로 남을 때"],
     },
     {
       kind: "cards",
@@ -824,6 +824,21 @@ export const axSlides: Record<string, AxSlide[]> = {
         { badge: "LangSmith", title: "추적과 평가", desc: "트레이스, 데이터셋, 평가자. 어떤 프레임워크와도 쓰고 OpenTelemetry로도 받아요." },
         { badge: "1.0", title: "PyPI 2025-10-17", desc: "create_agent가 create_react_agent를 대신하고 예전 체인은 langchain-classic으로 옮겨졌어요." },
       ],
+    },
+    {
+      kind: "compare",
+      kicker: "create_agent로 옮기면",
+      title: "루프는 사라지고 확인은 남아요",
+      left: {
+        title: "LangChain이 대신해요",
+        tone: "accent",
+        points: ["응답과 도구 결과를 messages에 이어 붙이기", "도구 요청과 결과의 짝 맞추기", "함수에서 도구 정의 만들기"],
+      },
+      right: {
+        title: "그래도 직접 짜요",
+        tone: "warn",
+        points: ["주문 주인과 로그인한 고객 대조", "잘린 답 거르기(stop_reason)", "모델 호출 상한과 넘었을 때 할 일"],
+      },
     },
     {
       kind: "compare",
