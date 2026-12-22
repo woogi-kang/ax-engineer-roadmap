@@ -697,18 +697,19 @@ def build():
     o += o2 + [selbar(28, pos["m-rules"][0], pos["m-rules"][1]), '</div>']
     for i, (tid, t) in enumerate([("mr-0", "가로줄"), ("mr-1", "작은 제목"), ("mr-2", "목록")]):
         o += lead(1, tid, t, side="l", edge=640, gap=36, color=NAVY)
+    o.append(caption("변수는 값에 붙이는 이름이에요.<br>x = 10이면 10에 x라는 이름을 붙여요.", 222, width=570, size=28, cid="var-def"))
     o.append(caption("기호 뒤에는 한 칸 띄워요.", 480, width=544, size=26, color=SUB, order=1))
     vy = RY + pos["m-rules"][0] + pos["m-rules"][1] + 40
     o.append(f'<div id="mr-view"{bi("fly", 2)} data-from="m-rules-box" style="position:absolute;left:300px;top:{vy}px;width:700px;background:#FFFFFF;border-radius:20px;box-shadow:{SH_SAT};padding:22px 34px;display:flex;flex-direction:column">'
              + p(f"font-size:22px;font-weight:700;color:{GRAY};margin-bottom:4px", "Shift+Enter 뒤") + "".join(md_render(l, 30) for l in RULES) + '</div>')
-    W("md-rules", o, "노트북은 코드와 설명을 한 파일에 같이 둘 수 있어요. 수업에서 배운 변수 이름 규칙을 마크다운 셀에 적어 봐요. 세 줄 빼기는 위 내용과 나누는 가로줄, 샵 세 개는 1강에서 본 # 제목보다 작은 제목, 빼기 하나는 목록이에요. 1강과 같이 기호 뒤에는 한 칸을 띄워요. 적은 뒤 Shift+Enter를 치면 아래처럼 꾸며져요. 다음 장에서 규칙을 어기면 실제로 어떤 오류가 나는지 봐요.", ("rules", "노트북에 수업 내용 정리하기"))
+    W("md-rules", o, "노트북은 코드와 설명을 한 파일에 같이 둘 수 있어요. 변수는 값에 붙이는 이름이에요. x = 10이면 10에 x라는 이름을 붙여요. 이름을 지을 때 지킬 규칙 네 가지를 마크다운 셀에 적어 봐요. 변수로 계산하는 법은 파이썬 1강에서 배워요. 세 줄 빼기는 위 내용과 나누는 가로줄, 샵 세 개는 1강에서 본 # 제목보다 작은 제목, 빼기 하나는 목록이에요. 1강과 같이 기호 뒤에는 한 칸을 띄워요. 적은 뒤 Shift+Enter를 치면 아래처럼 꾸며져요. 다음 장에서 규칙을 어기면 실제로 어떤 오류가 나는지 봐요.", ("rules", "노트북에 수업 내용 정리하기"))
 
     o = [sec("name-err")] + head(EBM, "규칙을 어기면 SyntaxError가 나요", NAVY)
     bad = [("숫자로 시작", '1st_name = "kim"', "SyntaxError: invalid decimal literal", "first_name"),
            ("공백", 'my name = "kim"', "SyntaxError: invalid syntax", "my_name"),
-           ("하이픈", 'my-name = "kim"', "SyntaxError: cannot assign to expression here.", "my_name"),
+           ("하이픈", 'my-name = "kim"', "SyntaxError: cannot assign to expression here.\nMaybe you meant '==' instead of '='?", "my_name"),
            ("예약어", 'class = "kim"', "SyntaxError: invalid syntax", "class_name")]
-    o2, pos, _, G = scene([{"id": f"ne{i}", "lines": [code], "n": i + 1, "out": [err], "err": True} for i, (_, code, err, _) in enumerate(bad)], toolbar=False, fs=32, gap=26)
+    o2, pos, _, G = scene([{"id": f"ne{i}", "lines": [code], "n": i + 1, "out": err.split("\n"), "err": True} for i, (_, code, err, _) in enumerate(bad)], toolbar=False, fs=32, gap=26)
     o += o2 + ['</div>']
     for i, (lbl, _, _, fix) in enumerate(bad):
         y_ = RY + pos[f"ne{i}"][0] + 6
@@ -716,7 +717,7 @@ def build():
                  + p(f"font-size:24px;font-weight:700;color:{RED}", e(lbl))
                  + '<div style="display:flex;flex-direction:row;align-items:center;gap:12px">' + p(f"font-size:24px;font-weight:700;color:{GR}", "이렇게")
                  + p(f"font-family:{MONO};font-size:30px;font-weight:700;color:{GR};background:#E6F4EC;border-radius:10px;padding:2px 14px", e(fix)) + '</div></div>')
-    W("name-err", o, "네 셀을 hello-uv 커널로 실제로 실행한 오류의 마지막 줄이에요. 괄호 안의 임시 파일 이름과 줄 번호는 빼고 옮겼어요. 띄어쓰기와 하이픈 자리에는 밑줄을 써요. 하이픈 오류는 뒤에 Maybe you meant '==' instead of '='? 가 더 붙어요. 파이썬이 my-name을 my 빼기 name이라는 계산으로 읽어서 나는 오류예요. 예약어는 class, True, None처럼 파이썬이 이미 쓰는 단어예요. 예약어는 뒤에 단어를 붙여서 피해요. 오류 메시지 글자는 파이썬 버전에 따라 조금 다를 수 있어요.")
+    W("name-err", o, "네 셀을 hello-uv 커널로 실제로 실행한 오류의 마지막 줄이에요. 괄호 안의 임시 파일 이름과 줄 번호는 빼고 옮겼어요. 띄어쓰기와 하이픈 자리에는 밑줄을 써요. 하이픈 오류는 파이썬이 my-name을 my 빼기 name이라는 계산으로 읽어서 나요. 뒤에 붙는 Maybe you meant는 파이썬이 짐작한 말이라, = 를 == 로 고치지 말고 하이픈을 밑줄로 바꿔요. 이 메시지는 원래 한 줄인데 화면 폭 때문에 두 줄로 나눴어요. 예약어는 class, True, None처럼 파이썬이 이미 쓰는 단어예요. 예약어는 뒤에 단어를 붙여서 피해요. 오류 메시지 글자는 파이썬 버전에 따라 조금 다를 수 있어요.")
 
     CONV = ["### 컨벤션", "- 스네이크 표기법: user_name", "- 파스칼 표기법: UserProfile", "- 카멜 표기법: userName"]
     o = [sec("conv")] + head(EBM, "예제 2 · 이름 짓는 표기법 세 가지를 적어요", NAVY)
@@ -756,7 +757,7 @@ def build():
     for i, (t, k, d, c) in enumerate(TYPES):
         o += lead(i + 1, f"ty-{VAL[i]}", f'<span style="color:{c}">{k}</span> <span style="font-family:{MONO};font-size:24px;color:{GRAY}">{t}</span><br><span style="font-size:22px;font-weight:400;color:{SUB}">{d}</span>',
                   side="l", edge=640, gap=34, size=28, dy=14)
-    W("types", o, "수업에서 보여 주는 기본 자료형 다섯 가지를 한 셀에 적었어요. 줄마다 # 주석으로 무슨 자료형인지 적어 두면 노트북만 다시 열어도 복습이 돼요. # 뒤는 설명이라 실행하지 않아요. 변수 이름은 앞 장의 스네이크 표기법을 따라 is_alive, user_name, grade_type처럼 적었어요. 대괄호로 묶은 [1, 2, 3, 4, 5]는 파이썬에서 리스트라고 불러요. 다른 언어에서 배열이라고 부르는 것과 비슷해요. True와 False는 첫 글자를 대문자로 써요. 이 셀은 값을 기억만 해서 출력이 없어요.")
+    W("types", o, "기본 자료형 다섯 가지를 한 셀에 적었어요. 자료형은 값의 종류예요. 줄마다 # 주석으로 무슨 자료형인지 적어 두면 노트북만 다시 열어도 복습이 돼요. # 뒤는 설명이라 실행하지 않아요. 변수 이름은 앞 장의 스네이크 표기법을 따라 is_alive, user_name, grade_type처럼 적었어요. 대괄호로 묶은 [1, 2, 3, 4, 5]는 파이썬에서 리스트라고 불러요. 다른 언어에서 배열이라고 부르는 것과 비슷해요. True와 False는 첫 글자를 대문자로 써요. 이 셀은 값을 기억만 해서 출력이 없어요.")
 
     o = [sec("type-check")] + head(EBM, "type()으로 자료형을 물어봐요", NAVY)
     o2, pos, _, G = scene([{"id": "c-types-s", "lines": ["age = 25", "...", "grade_type = [1, 2, 3, 4, 5]"], "n": 1},
@@ -839,7 +840,7 @@ def build():
     t.append(p(f"position:absolute;left:96px;top:960px;width:1728px;font-size:26px;color:{SUB}",
                f"{page['why']}–{page['first']}쪽은 노트북이 왜 필요한지와 첫 실행, {page['cheatsheet']}쪽은 한 장 요약이에요."))
     with open(os.path.join(OUT, "toc.html"), "w") as f:
-        f.write("\n".join(t) + f"\n<aside>{e('9강에서 만든 hello-uv 폴더와 notebook.ipynb를 그대로 써요. 들어가기에서 노트북이 왜 필요한지 보고 첫 셀을 실행해요. 1파트는 화면을 읽는 법, 2파트부터 직접 키를 눌러 봐요. 5파트는 수업에서 배운 이름 규칙과 자료형을 노트북에 정리해요. 6파트 표는 수업 중에 옆에 띄워 두고 봐도 돼요.')}</aside>\n</section>\n")
+        f.write("\n".join(t) + f"\n<aside>{e('9강에서 만든 hello-uv 폴더와 notebook.ipynb를 그대로 써요. 들어가기에서 노트북이 왜 필요한지 보고 첫 셀을 실행해요. 1파트는 화면을 읽는 법, 2파트부터 직접 키를 눌러 봐요. 5파트는 변수 이름 규칙과 자료형을 노트북에 정리해요. 6파트 표는 수업 중에 옆에 띄워 두고 봐도 돼요.')}</aside>\n</section>\n")
 
     deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-10-30T05:00:00Z"}, "lists": "css", "title": "Jupyter 노트북 사용하기", "order": ORDER,
             "sections": SECTIONS,
