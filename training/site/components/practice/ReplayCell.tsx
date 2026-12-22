@@ -1,6 +1,7 @@
 "use client";
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { RotateCcw, Presentation, Lightbulb, ListChecks } from "lucide-react";
+import { renderInline } from "@/lib/inline";
 
 export type Step = { cmd: string; out: string[]; cwd?: string; note?: string; ps?: string };
 export type ReplayView = { id: string; page?: number; title?: string; steps: Step[]; diff?: string };
@@ -214,7 +215,7 @@ export default function ReplayCell({ cell }: { cell: ReplayView }) {
           </span>
         </div>
       </div>
-      {cell.diff && <p className="pc-diff">{cell.diff}</p>}
+      {cell.diff && <p className="pc-diff" dangerouslySetInnerHTML={{ __html: renderInline(cell.diff) }} />}
     </article>
   );
 }

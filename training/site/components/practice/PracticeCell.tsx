@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Play, RotateCcw, Square, GitCompareArrows, LoaderCircle, Check, TriangleAlert, Presentation } from "lucide-react";
 import Editor from "./Editor";
 import { norm } from "../../engines/compare.mjs";
+import { renderInline } from "@/lib/inline";
 import { engine, type Kind, type Status } from "./engine";
 
 export type ViewCell = { id: string; code: string; expect: string[]; page?: number; title?: string; diff?: string; err?: boolean; cut?: number };
@@ -187,7 +188,7 @@ export default function PracticeCell({ dir, kind, cell, size }: { dir: string; k
           )}
         </span>
       </div>
-      {cell.diff && <p className="pc-diff">{cell.diff}</p>}
+      {cell.diff && <p className="pc-diff" dangerouslySetInnerHTML={{ __html: renderInline(cell.diff) }} />}
       {note && <p className="pc-note" role="status">{note}</p>}
       {(out !== null || cmp) && (
         <div className={`pc-res${cmp ? " two" : ""}`}>

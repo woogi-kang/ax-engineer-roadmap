@@ -4,6 +4,7 @@ import html
 import json
 import os
 import re
+import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 
@@ -95,6 +96,8 @@ def parts_of(chapter):
 def write(chapter, data):
     """practice.json을 써요. 전에 적어 둔 diff 메모(같은 id, 같은 코드)는 그대로 옮겨요."""
     p = os.path.join(ROOT, chapter, "practice.json")
+    if os.path.exists(p) and "--force" not in sys.argv:
+        raise SystemExit(f"{chapter}: 이미 practice.json이 있어요. 손으로 넣거나 고친 칸이 지워지니, 처음부터 다시 만들 때만 --force를 붙여요")
     if os.path.exists(p):
         old = {c["id"]: c for c in json.load(open(p, encoding="utf8")).get("cells", [])}
         for c in data["cells"]:
