@@ -23,6 +23,7 @@
 - 이름이 정해진 팀 프로젝트가 있어야 해요. 화면은 덜 만들었어도 괜찮아요.
 - Claude Code에 로그인돼 있어야 해요. 못 쓰면 아래 "Claude Code 없이 하기"로 따라와요.
 - 로고 스킬은 파이썬 3을 쓰고, 그림을 확인할 때 크롬을 써요.
+- 프로젝트 폴더에 튜터가 켜져 있고 Level1이면 수업에서 받은 Level2 코드가 있어야 해요.
 - 5파트의 `globals.css`와 `opengraph-image.png`는 [Next.js 8강](../../101-next-metadata)에서 다뤘어요. CSS 변수는 [HTML과 CSS 12강](../../65-css-finish)에 있어요.
 
 예시로 나오는 "모임콕"은 친구들이 모일 날짜를 정하는 앱이에요. 설명하려고 지어낸 서비스라 실제로는 없어요.
@@ -34,10 +35,10 @@
 | 시작 | 1–2 | 표지와 순서 |
 | 1. 왜 필요한가 | 3–5 | 한 줄 부탁과 브리프를 준 부탁의 차이, 우리와 AI가 나눠 하는 여섯 단계 |
 | 2. 브랜딩 기초 여섯 가지 | 6–13 | 브랜드, 브리프, 로고 종류, 네 가지 테스트, 색과 글꼴, SVG와 PNG |
-| 3. AI에게 시안 받기 | 14–19 | 작업 폴더, 로고 스킬 설치, 부탁 문장, 되묻기, 흑백 시안, 스킬 없이 하기 |
-| 4. 고르고 고치기 | 20–22 | 시안 고르기, 고칠 곳 말하기, 고친 뒤 잃은 것 확인 |
-| 5. 서비스에 넣기 | 23–26 | 파일 뽑기, 아이콘과 공유 카드, 색과 글꼴, 전후 비교 |
-| 6. 조심할 것과 정리 | 27–29 | 상표와 저작권, 막힐 때, 오늘 남길 것 |
+| 3. AI에게 시안 받기 | 14–23 | brand 폴더, 튜터 단계, 스킬이 무엇이고 왜 설치하는지, 설치되는 것, 부탁 문장, 되묻기, 흑백 시안, AI 채팅으로 하기 |
+| 4. 고르고 고치기 | 24–26 | 시안 고르기, 고칠 곳 말하기, 고친 뒤 잃은 것 확인 |
+| 5. 서비스에 넣기 | 27–30 | 파일 뽑기, 아이콘과 공유 카드, 색과 글꼴, 전후 비교 |
+| 6. 조심할 것과 정리 | 31–33 | 상표와 저작권, 막힐 때, 오늘 남길 것 |
 
 ## 핵심 개념
 
@@ -70,6 +71,34 @@
 | 합친 형 | 그림 옆에 이름을 붙여요 | 처음 나온 서비스 |
 
 처음이면 합친 형으로 만들어요. 이름을 알릴 수 있고, 좁은 자리에는 그림만 떼어 쓸 수 있어요.
+
+### 스킬은 무엇이고 왜 설치하나요?
+
+스킬은 AI가 읽는 작업 안내서예요. AI는 SVG를 이미 그릴 줄 알지만, 로고를 만들 때 무엇부터 하고 무엇을 검사할지는 부탁할 때마다 달라져요. 로고 스킬에는 빠진 정보를 묻고, 흑백으로 셋을 그리고, 16px로 줄여 보고, 우리가 고를 때까지 멈추는 순서가 적혀 있어요. 로고를 부탁하면 AI가 스스로 펴서 읽어요.
+
+같은 프로젝트 폴더에서 같은 브리프와 같은 문장으로 한 번씩 부탁해 봤어요.
+
+| | 스킬 없이 | 스킬과 함께 |
+| --- | --- | --- |
+| 빠진 정보 | 묻지 않고 바로 그렸어요 | 그리기 전에 네 가지를 물었어요 |
+| 시안 | 흑백 세 개 | 흑백 세 개 |
+| 작은 크기 | 두 개는 이름까지 통째로 줄여서 안 보여요 | 탭에 넣을 그림만 64, 32, 16px로 줄여요 |
+
+그림 솜씨는 크게 다르지 않아요. 스킬이 없어도 로고는 나오고, 다시 실행하면 결과가 달라질 수 있어요.
+
+### 설치하면 내 컴퓨터에 무엇이 들어오나요?
+
+| 파일, 폴더 | 들어 있는 것 |
+| --- | --- |
+| `SKILL.md` | AI가 따라 하는 일하는 순서 |
+| `references/` | 브리프 질문, 로고 종류, 색과 글꼴을 적은 참고서 14권 |
+| `scripts/` | 시안을 한 장에 모으고, SVG를 검사하고, PNG로 뽑는 파이썬 도구 |
+| `templates/` | 브랜드 규칙 문서와 발표 자료 양식 |
+| `assets/` | 비슷한 모양을 피하려고 AI가 찾아보는 회사 로고 1,400여 개 |
+
+내 컴퓨터의 `~/.claude/plugins`에 40MB쯤 받아요. 프로젝트 폴더에는 들어가지 않아서 git으로 나눠지지 않아요. 스킬을 쓸 팀원은 각자 설치해요. 회사 로고는 각 회사의 상표라서 우리 로고에 옮겨 쓰지 않아요.
+
+남이 만든 스킬은 AI가 그대로 따라 하는 지시문이에요. 다른 스킬을 설치할 때도 누가 만들었고 무엇이 들었는지 먼저 봐요.
 
 ### 셋 중 무엇이 좋은지 어떻게 정하나요?
 
@@ -107,18 +136,17 @@ SVG를 원본으로 보관해요. SVG는 선을 그리는 방법을 글자로 �
 
 로고는 실행할 때마다 다르게 나와요. 슬라이드와 그림이 달라도 잘못된 게 아니에요. "모임콕"과 C, ㅋ 같은 말은 우리 팀 이름과 시안에 맞게 바꿔요.
 
-### 1. 작업 폴더를 만들고 브리프 쓰기 (14쪽)
+### 1. 프로젝트 폴더에서 브리프 쓰기 (14쪽)
 
-수업 폴더에 설치한 튜터는 AI가 파일을 못 만들게 막아요. 로고 파일은 AI가 만들어야 하니 수업 폴더 밖에서 해요.
+지금 하는 팀 프로젝트 폴더에서 해요. `my-team-app`은 우리 프로젝트 폴더로 바꿔요. 로고 작업은 모두 `brand` 폴더에 모아서 코드와 섞이지 않게 해요.
 
 ```bash
-cd ~
-mkdir my-brand
-cd my-brand
+cd ~/my-team-app
+mkdir brand
 code .
 ```
 
-VS Code에서 `brief.md`를 만들고 팀이 직접 채워요.
+VS Code에서 `brand/brief.md`를 만들고 팀이 직접 채워요.
 
 ```markdown
 # 브리프
@@ -132,11 +160,25 @@ VS Code에서 `brief.md`를 만들고 팀이 직접 채워요.
 
 팀원 모두가 읽고 같은 서비스를 떠올리면 다음으로 가요.
 
-### 2. 로고 스킬 설치하기 (15쪽)
+### 2. 튜터 단계 올리기 (15쪽)
+
+프로젝트 폴더에서 `claude`를 켜고 시작 줄을 봐요. `claude-tutor`가 없거나 Level2 이상이면 3번으로 가요. `Level1 견습생`이면 로고를 만들어 달라는 말을 돌려보내고 파일도 만들지 않으니 단계를 올려요. `수업코드` 자리에는 수업에서 받은 코드를 적어요.
+
+```text
+/level 2 수업코드
+```
+
+`/exit`로 나갔다가 `claude`를 다시 켜요. 시작 줄에 `Level2 주니어`가 보이면 됐어요. Level2는 명령을 실행하거나 파일을 만들기 전에 물어봐요. 무엇을 하는지 읽고 허락해요. 로고 작업이 끝나면 `/level 1`로 내려요.
+
+### 3. 로고 스킬 설치하기 (16~19쪽)
+
+Claude Code 밖의 터미널에서 쳐요. 첫 줄은 스킬이 있는 GitHub 레포를 등록해요.
 
 ```bash
 claude plugin marketplace add kaankiziltug/logo-design-skill
 ```
+
+둘째 줄은 거기서 로고 스킬을 내려받아요.
 
 ```bash
 claude plugin install logo-design@logo-design-skill
@@ -148,25 +190,35 @@ claude plugin install logo-design@logo-design-skill
 √ Successfully installed plugin: logo-design@logo-design-skill
 ```
 
+무엇이 들어왔는지 확인해요.
+
+```bash
+claude plugin details logo-design@logo-design-skill
+```
+
+스킬이 하나 있고 `Hooks (0)`, `MCP servers (0)`, `Nothing pre-approved`가 보여요. 저절로 실행되거나 바깥 서비스에 연결하는 것이 없고, 미리 허락된 명령도 없다는 뜻이에요.
+
+프로젝트 폴더에서 Claude Code를 켜요. 이미 켜 뒀다면 나갔다가 다시 켜요.
+
 ```bash
 claude
 ```
 
-[logo-design-skill](https://github.com/kaankiziltug/logo-design-skill)은 kaankiziltug가 MIT 라이선스로 공개한 스킬이에요. 안에 든 회사 로고는 각 회사의 상표라서 가져다 쓰지 않아요.
+[logo-design-skill](https://github.com/kaankiziltug/logo-design-skill)은 kaankiziltug가 MIT 라이선스로 공개한 스킬이에요.
 
-### 3. 흑백 시안 세 개 받기 (16~18쪽)
+### 4. 흑백 시안 세 개 받기 (20~22쪽)
 
 Claude Code에 그대로 보내요.
 
 ```text
-brief.md를 읽고 우리 서비스 로고를 만들어 줘.
+brand/brief.md를 읽고 우리 서비스 로고를 brand 폴더에 만들어 줘.
 빠진 정보가 있으면 먼저 물어봐 줘.
 서로 다른 종류로 시안 세 개를 흑백으로 보여 주고 멈춰 줘.
 ```
 
-AI가 되물으면 팀에서 정해서 답해요. 새로 정한 내용은 `brief.md`에도 한 줄 더해요. 시안이 나오면 파일을 열어 16px로 줄인 모습까지 봐요.
+AI가 되물으면 팀에서 정해서 답해요. 새로 정한 내용은 `brand/brief.md`에도 한 줄 더해요. 시안이 나오면 파일을 열어 16px로 줄인 모습까지 봐요.
 
-### 4. 하나 고르고 고치기 (20~22쪽)
+### 5. 하나 고르고 고치기 (24~26쪽)
 
 위의 네 가지 테스트 표를 팀에서 채워요. 하나를 고르면 고칠 곳을 적어요. 모임콕은 이렇게 부탁했어요.
 
@@ -185,26 +237,25 @@ C로 할게. 그런데 ㅋ이 아니라 ㄱ이나 숫자 7로 읽혀.
 [그대로 둘 것]은 그대로 두고, 고치기 전과 후를 16px, 32px, 128px로 나란히 보여 줘.
 ```
 
-### 5. 파일로 뽑기 (23쪽)
+### 6. 파일로 뽑기 (27쪽)
 
 ```text
 이 모양으로 확정할게.
 대표색 하나와 보조색 하나를 고르고 이유를 말해 줘. 화면 글꼴은 Pretendard로 할게.
-kit 폴더에 로고 SVG(흰 바탕용, 어두운 바탕용), 파비콘, icon.png(512x512), opengraph-image.png(1200x630)를 만들어 줘.
-마지막으로 색, 글꼴, 로고 둘레 여백, 하지 말 것을 한 쪽짜리 kit/brand.md로 정리해 줘.
+brand/kit 폴더에 로고 SVG(흰 바탕용, 어두운 바탕용), 파비콘, icon.png(512x512), opengraph-image.png(1200x630)를 만들어 줘.
+마지막으로 색, 글꼴, 로고 둘레 여백, 하지 말 것을 한 쪽짜리 brand/kit/brand.md로 정리해 줘.
 ```
 
 받은 SVG는 브라우저로 크게 열어 봐요. 모임콕 로고도 처음에는 ㅋ 꼬리 끝이 잘려 있어서 한 번 더 고쳤어요.
 
-### 6. 팀 프로젝트에 넣기 (24~26쪽)
+### 7. 화면에 넣기 (28~30쪽)
 
-여기부터는 팀 프로젝트 폴더에서 손으로 해요. `~/my-team-app`은 우리 프로젝트 폴더로 바꿔요. `app` 폴더가 `src` 안에 있으면 `src/app`으로 적어요.
+여기부터는 같은 프로젝트 폴더에서 손으로 해요. `app` 폴더가 `src` 안에 있으면 `src/app`으로 적어요.
 
 ```bash
-cd ~/my-team-app
-cp ~/my-brand/kit/icon.png app/icon.png
-cp ~/my-brand/kit/opengraph-image.png app/opengraph-image.png
-cp ~/my-brand/kit/logo-light.svg public/logo.svg
+cp brand/kit/icon.png app/icon.png
+cp brand/kit/opengraph-image.png app/opengraph-image.png
+cp brand/kit/logo-light.svg public/logo.svg
 rm app/favicon.ico
 npm install pretendard
 ```
@@ -215,7 +266,7 @@ npm install pretendard
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 ```
 
-`app/globals.css`에서 아래 줄을 더하거나 바꿔요. 색 값은 `kit/brand.md`에서 옮겨 적어요.
+`app/globals.css`에서 아래 줄을 더하거나 바꿔요. 색 값은 `brand/kit/brand.md`에서 옮겨 적어요.
 
 ```css
 :root {
@@ -245,16 +296,16 @@ create-next-app이 넣어 둔 `@media (prefers-color-scheme: dark)` 묶음은 �
 npm run dev
 ```
 
-탭 아이콘, 머리의 로고, 버튼 색이 바뀌었는지 봐요. 다 되면 직접 커밋해요. 팀 브랜치에서 일한다면 `main` 자리에 그 브랜치 이름을 적어요.
+탭 아이콘, 머리의 로고, 버튼 색이 바뀌었는지 봐요. 다 되면 직접 커밋해요. `brand` 폴더도 같이 올려서 로고를 어떻게 정했는지 남겨요. 팀 브랜치에서 일한다면 `main` 자리에 그 브랜치 이름을 적어요.
 
 ```bash
-git add app public
+git add brand app public
 git add package.json package-lock.json
 git commit -m "feat: 로고 추가"
 git push origin main
 ```
 
-### Claude Code 없이 하기 (19쪽)
+### Claude Code 없이 하기 (23쪽)
 
 쓰던 AI 채팅에 브리프 여섯 줄을 붙여 넣고 아래처럼 보내요.
 
@@ -272,9 +323,12 @@ git push origin main
 | --- | --- |
 | `claude plugin marketplace add kaankiziltug/logo-design-skill` | 로고 스킬이 있는 곳 등록하기 |
 | `claude plugin install logo-design@logo-design-skill` | 로고 스킬 설치하기 |
+| `claude plugin details logo-design@logo-design-skill` | 설치된 것 확인하기 |
+| `claude plugin uninstall logo-design@logo-design-skill` | 로고 스킬 지우기 |
+| `/level 2 수업코드` | 튜터를 Level2로 올리기 |
 | `npm install pretendard` | 프리텐다드 글꼴 설치하기 |
-| `brief.md` | 팀이 쓴 브리프 여섯 줄 |
-| `kit/brand.md` | 색, 글꼴, 여백, 하지 말 것 |
+| `brand/brief.md` | 팀이 쓴 브리프 여섯 줄 |
+| `brand/kit/brand.md` | 색, 글꼴, 여백, 하지 말 것 |
 | `app/icon.png` | 브라우저 탭 아이콘 |
 | `app/opengraph-image.png` | 링크를 보내면 뜨는 공유 카드 |
 | `bg-main` | 대표색을 바탕에 칠하기 |
@@ -283,7 +337,9 @@ git push origin main
 
 | 보이는 것 | 원인 | 해결 |
 | --- | --- | --- |
-| AI가 파일을 못 만들어요 | 튜터가 있는 수업 폴더에서 켰어요 | `~/my-brand`에서 다시 켜요 |
+| "직접 만들어 볼 수 있게 도와드릴게요"가 떠요 | 튜터가 Level1이에요 | `/level 2 수업코드`를 치고 나갔다가 다시 켜요 |
+| "튜터 설정이 있는 .claude 폴더"라며 명령이 막혀요 | 튜터가 스킬의 검사 도구를 막았어요 | 시안은 그대로 나와요. 브라우저로 열어 16px로 줄인 모습을 직접 봐요 |
+| 그리지 않고 스킬도 안 읽어요 | 설치하기 전에 켠 Claude Code예요 | `/exit`로 나갔다가 다시 켜요 |
 | 뻔한 그림만 나와요 | 하는 일이 두루뭉술해요 | 우리 서비스만의 동작 하나를 브리프에 더해요 |
 | 한글이 어색해요 | AI가 글자를 선으로 그렸어요 | 이름만 프리텐다드 글자를 도형으로 바꿔 넣어 달라고 해요 |
 | 탭 아이콘이 안 바뀌어요 | `favicon.ico`가 남았거나 브라우저가 예전 아이콘을 기억해요 | 파일을 지우고 탭을 닫았다가 다시 열어요 |
@@ -298,11 +354,12 @@ git push origin main
 
 90분 수업이면 기초(1~2파트) 25분, 실습(3~5파트) 50분, 팀 발표와 6파트 15분이에요. 팀마다 세 문장으로 발표해요. 서비스가 하는 일, 그래서 그린 것, 다른 둘을 버린 까닭이에요.
 
-수업 전에 확인할 것이 세 가지 있어요.
+수업 전에 확인할 것이 네 가지 있어요.
 
+- 튜터를 쓰는 팀에 Level2 코드를 알려 줘요. Level1에서는 로고 부탁이 바로 막혀요.
 - Windows와 Mac에서 스킬 설치와 시안 받기를 한 번 해 봐요. 자료는 리눅스에서만 실행했어요.
-- 한국저작권위원회 안내서와 키프리스 화면을 열어 봐요. 27쪽은 검색 결과 요약으로 확인했고 원문은 열지 못했어요.
-- Claude Code를 못 쓰는 팀이 쓸 AI 채팅으로 19쪽 방법을 한 번 해 봐요. 다른 AI 채팅에서는 실행하지 않았어요.
+- 한국저작권위원회 안내서와 키프리스 화면을 열어 봐요. 31쪽은 검색 결과 요약으로 확인했고 원문은 열지 못했어요.
+- Claude Code를 못 쓰는 팀이 쓸 AI 채팅으로 23쪽 방법을 한 번 해 봐요. 다른 AI 채팅에서는 실행하지 않았어요.
 
 ```
 slides/
@@ -316,7 +373,7 @@ tools/
   assets/          받은 로고와 예제 화면
 ```
 
-로고, 답, 예제 화면은 Claude Code 2.1.355(`--model sonnet`), logo-design 스킬 1.4.5, Next.js 16.5.1, Tailwind CSS 4.3.3, pretendard 1.3.9로 2026-12-22에 실행한 결과예요. 되묻기부터 파일 뽑기까지 AI가 일한 시간은 단계마다 11초에서 70초였어요. `demo.sh`를 다시 실행하면 다른 로고가 나와요.
+로고, 답, 예제 화면은 Claude Code 2.1.355(`--model sonnet`), logo-design 스킬 1.4.5, Next.js 16.5.1, Tailwind CSS 4.3.3, pretendard 1.3.9로 2026-12-22에 실행한 결과예요. 17쪽 비교와 튜터 단계별 실행은 Next.js 프로젝트 폴더에서 따로 했고, 슬라이드의 모임콕 로고는 빈 폴더에서 먼저 받은 것이에요. 프로젝트 폴더에서 파일 뽑기까지 해 봤을 때 바뀐 것은 `brand` 폴더뿐이었어요. 튜터 Level2에서는 시안 셋을 받는 동안 허락을 두 번 눌렀어요. 되묻기부터 파일 뽑기까지 AI가 일한 시간은 단계마다 11초에서 70초였어요. `demo.sh`를 다시 실행하면 다른 로고가 나와요.
 
 명령은 이 폴더에서 쳐요.
 

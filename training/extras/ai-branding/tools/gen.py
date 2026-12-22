@@ -491,43 +491,127 @@ W("files", o, "로고 원본은 SVG로 보관해요. 왼쪽은 32px짜리 PNG를
 # =====================================================================================================
 # part 3
 # =====================================================================================================
-o = [sec("folder")] + head(EB[2], "수업 폴더 밖에 my-brand 폴더를 만들어요", EC[2])
-t = Term([("$", "~", "mkdir my-brand"), ("$", "~", "cd my-brand"), ("$", "~/my-brand", "code .")], L, 214, 40, w=1040, tid="mk")
+APP = "~/my-team-app"
+o = [sec("folder")] + head(EB[2], "프로젝트 폴더 안에 brand 폴더를 만들어요", EC[2])
+t = Term([("$", "~", "cd my-team-app"), ("$", APP, "mkdir brand"), ("$", APP, "code .")], L, 214, 40, w=1040, tid="mk")
 o.append(t.html())
 o.append(run(1, t.x + 10, t.top(0), t.w - 20, t.lp * 2))
 o.append(run(2, t.x + 10, t.top(2), t.w - 20, t.lp))
 o.append(run_off(3))
-o.append(p(f"position:absolute;left:{L}px;top:532px;width:1080px;font-size:35px;font-weight:500;line-height:1.6;color:{INK};white-space:nowrap", f"VS Code에서 {code('brief.md', BL, 33)}를 만들고 팀 브리프 여섯 줄을 적어요.", bi("rise", 2)))
+o.append(p(f"position:absolute;left:{L}px;top:532px;width:1080px;font-size:35px;font-weight:500;line-height:1.6;color:{INK};white-space:nowrap", f"VS Code에서 {code('brand/brief.md', BL, 33)}를 만들고 브리프 여섯 줄을 적어요.", bi("rise", 2)))
 o.append(panel(L, 612, 1040, 238, "".join(p(f"position:absolute;left:{36 + (k_ // 3) * 500}px;top:{24 + (k_ % 3) * 64}px;font-family:{MONO};font-size:32px;font-weight:700;line-height:1.5;color:{BL};white-space:pre", f"- {n_}:")
                                                for k_, n_ in enumerate(["이름", "하는 일", "쓰는 사람", "느낌", "피할 것", "쓸 곳"])), "tmpl", attrs=bi("rise", 2) + DELAY(150)))
 TX = 1220
-o.append(panel(TX, 214, 604, 562,
+o.append(panel(TX, 214, 604, 520,
                "".join(p(f"position:absolute;left:{x}px;top:{y}px;font-family:{MONO};font-size:32px;font-weight:{wt};line-height:1.4;color:{c};white-space:pre", tt)
-                       for x, y, tt, c, wt in [(40, 32, "~", GRAY, 700), (80, 96, "수업 폴더", GRAY, 400), (120, 156, "튜터 설정", GRAY, 400), (80, 280, "my-brand", INK, 700), (120, 344, "brief.md", BL, 700)]), "tree"))
-o.append(box(3, TX + 56, 476, 440, 156, GR, 5, 14))
-o.append(lab(TX + 56, 666, "여기서 AI를 켜요", GR, 36, 3))
-wb, _ = whybox(["튜터가 설치된 수업 폴더에서는 AI가 파일을 못 만들게 막아 뒀어요. 로고 파일은 AI가 만들어야 하니 밖에서 해요."], 3)
+                       for x, y, tt, c, wt in [(40, 32, "my-team-app/", INK, 700), (88, 102, "app/", GRAY, 400), (88, 162, "public/", GRAY, 400), (88, 222, "package.json", GRAY, 400), (88, 312, "brand/", INK, 700), (136, 376, "brief.md", BL, 700)]), "tree"))
+o.append(box(3, TX + 66, 506, 440, 158, GR, 5, 14))
+o.append(lab(TX, 762, "로고 작업은 모두 여기에 모아요", GR, 34, 3))
+wb, _ = whybox(["브리프와 시안이 코드와 같은 레포에 남아서 팀원도 받아 볼 수 있어요. AI도 우리 프로젝트를 읽고 물어봐요."], 3)
 o.append(wb)
-W("folder", o, "로고 작업은 수업 폴더 밖에 새 폴더를 만들어서 해요. 수업 폴더에 설치한 튜터는 숙제를 대신 하지 않도록 파일 만들기를 막아 뒀어요. 그 안에서 로고를 부탁하면 파일을 만들지 못해요. 홈에 my-brand 폴더를 만들고 VS Code로 열어요. brief.md를 만들어 앞에서 다듬은 브리프를 팀이 직접 적어요. 완성된 로고 파일은 마지막에 팀 프로젝트로 옮겨요.", ("p3", "시안 받기"))
+W("folder", o, "로고 작업은 새 프로젝트를 만들지 않고 지금 하는 팀 프로젝트 폴더에서 해요. my-team-app은 우리 팀 폴더 이름으로 바꿔서 쳐요. 그 안에 brand 폴더를 하나 만들어요. 브리프, 시안, 완성된 로고를 모두 brand에 모으면 app 폴더의 코드와 섞이지 않아요. brand 폴더에 brief.md를 만들고 앞에서 다듬은 브리프를 팀이 직접 적어요. 프로젝트 폴더에서 해 보니 AI가 package.json을 읽고 거기 적힌 영문 이름을 써도 되는지 물었어요. 같은 순서로 로고 파일까지 만들어 봤을 때 바뀐 것은 brand 폴더뿐이었어요.", ("p3", "시안 받기"))
+
+o = [sec("level")] + head(EB[2], "튜터가 Level1이면 단계부터 올려요", EC[2])
+o.append(p(f"position:absolute;left:{L}px;top:214px;height:80px;padding:0 32px;border-radius:40px 40px 8px 40px;background:{INK};font-size:34px;font-weight:700;line-height:80px;color:#FFFFFF;white-space:nowrap", "우리 서비스 로고를 만들어 줘."))
+t = Term([("o", "직접 만들어 볼 수 있게 도와드릴게요."), ("o", "아래 세 줄을 채워서 보내 주세요."), ("d", "1) 내가 해 본 것:"), ("d", "2) 기대한 결과:"), ("d", "3) 실제로 나온 결과나 오류:")], L, 330, 30, w=800, tid="gate")
+o.append(t.html())
+o.append(lab(L, 690, "Level1에서는 AI가 파일을 만들지 않아요", RED, 36))
+SX = 1010
+o.append(lab(SX, 214, "Claude Code 안에서", GRAY, 30, 1))
+for i, (c_, d_) in enumerate([("/level 2 수업코드", "선생님이 알려 주는 코드를 적어요"), ("/exit", "한 번 나가요"), ("claude", "프로젝트 폴더에서 다시 켜요")]):
+    y = 268 + i * 130
+    o.append(f'<div{bi("rise", 1)}{DELAY(i * 160)} style="position:absolute;left:{SX}px;top:{y}px;width:814px;height:128px;border-top:2px solid {LINE}">'
+             + p(f"position:absolute;left:0;top:28px;font-size:52px;font-weight:900;line-height:1.2;color:{PUR}", str(i + 1))
+             + p(f"position:absolute;left:70px;top:16px;font-family:{MONO};font-size:36px;font-weight:700;line-height:1.4;color:{INK};white-space:nowrap", c_)
+             + p(f"position:absolute;left:70px;top:70px;font-size:29px;line-height:1.4;color:{SUB};white-space:nowrap", d_) + '</div>')
+o.append(hair(SX, 268 + 390, 814))
+o.append(lab(SX, 690, "시작 줄에 ‘Level2 주니어’가 보이면 됐어요", GR, 36, 2))
+o.append(lab(L, 800, "시작 줄에 claude-tutor가 없으면 튜터가 없는 폴더예요. 이 장은 건너뛰어요.", INK, 32, 2, weight=500))
+wb, _ = whybox(["Level2는 파일을 만들기 전에 먼저 물어봐요. 읽고 허락해요. 로고가 끝나면 /level 1로 돌아와요."], 3)
+o.append(wb)
+W("level", o, "프로젝트 폴더에 튜터가 켜져 있고 Level1이면 먼저 Level2로 올려요. Level1은 숙제를 대신 하지 않도록 만들어 달라는 말을 돌려보내고 파일 만들기도 막아요. 왼쪽 글은 Level1 폴더에서 로고를 부탁했을 때 실제로 나온 답이에요. /level 뒤에 2와 수업에서 받은 코드를 적고, /exit로 나갔다가 다시 켜요. Level2에서는 AI가 명령을 실행하거나 파일을 만들기 전에 물어봐요. 시안 세 개를 받는 동안 허락을 두 번 눌렀어요. 튜터가 로고 스킬의 검사 도구를 막는 때가 있는데, 그래도 시안은 나와요. 그때는 16px로 줄인 모습을 직접 봐요. 로고 작업이 끝나면 /level 1로 내려요. 내릴 때는 코드가 필요 없어요. 강사용 메모: 수업 전에 Level2 코드를 팀에 알려 주세요.")
+
+o = [sec("skill-what")] + head(EB[2], "스킬은 AI에게 건네는 작업 안내서예요", EC[2])
+DOC = ["빠진 정보가 있으면 먼저 물어요", "종류가 다른 아이디어를 여럿 내고 셋만 골라요", "색 없이 검은색 SVG로 그려요", "그린 것을 눈으로 보고, 16px로 줄여 봐요", "시안 셋을 보여 주고 멈춰서 기다려요", "고른 뒤에 색을 입히고 파일을 뽑아요"]
+o.append(panel(L, 214, 960, 600,
+               f'<div style="position:absolute;left:0;top:0;width:960px;height:84px;background:#ECE8F8"></div>'
+               + p(f"position:absolute;left:40px;top:18px;font-family:{MONO};font-size:34px;font-weight:700;line-height:1.4;color:{PUR}", "SKILL.md")
+               + p(f"position:absolute;right:40px;top:24px;font-size:27px;line-height:1.4;color:{SUB}", "우리말로 줄여 옮겼어요")
+               + "".join(p(f"position:absolute;left:40px;top:{112 + i * 78}px;width:880px;font-size:34px;font-weight:500;line-height:1.5;color:{INK};white-space:nowrap", f'<span style="color:{PUR};font-weight:900">{i + 1}</span>&#160;&#160;&#160;{e(x)}', f' id="d{i}"')
+                         for i, x in enumerate(DOC)), "doc"))
+o.append(lspot(1, L, 298, 960, 498, 214 + 104, 78, bg=CARD, bar=PUR))
+o.append(lspot(2, L, 298, 960, 498, 214 + 104 + 4 * 78, 78, bg=CARD, bar=PUR))
+o.append(lspot_off(3))
+o.append(lab(1130, 224, "AI가 이미 아는 것", GRAY, 30))
+o.append(lab(1130, 270, "SVG를 그리는 법", INK, 42))
+o.append(lab(1130, 372, "안내서가 알려 주는 것", PUR, 30))
+o.append(lab(1130, 418, "일하는 순서와 검사할 것", INK, 42))
+o.append(hair(1130, 516, 694))
+o.append(lab(1130, 546, "로고를 부탁하면 AI가 스스로 펴서 읽어요", INK, 32, 3))
+t = Term([("g", "● Skill(logo-design:logo-design)"), ("o", "  ⎿  Loaded skill")], 1130, 612, 30, w=694, tid="load", bar=False, attrs=bi("rise", 3))
+o.append(t.html())
+wb, _ = whybox(["이 순서를 우리가 매번 채팅에 적지 않아도 돼요. 로고를 여러 번 만들어 본 사람이 적어 둔 순서를 그대로 빌려 써요."], 3)
+o.append(wb)
+W("skill-what", o, "스킬은 AI가 읽는 작업 안내서예요. 처음 온 아르바이트생에게 매장 안내서를 건네는 것과 비슷해요. 커피를 내릴 줄 아는 사람도 우리 매장에서 무엇을 먼저 하고 무엇을 검사하는지는 안내서를 봐야 알아요. AI도 SVG는 이미 그릴 줄 알아요. 스킬은 되묻기, 흑백으로 그리기, 작게 줄여 보기, 셋을 보여 주고 멈추기 같은 순서를 알려 줘요. 부탁할 때 스킬 이름을 적지 않아도 로고 이야기가 나오면 AI가 알아서 읽어요. 오른쪽 두 줄이 읽었다는 표시예요. 왼쪽 여섯 줄은 영어로 된 SKILL.md에서 뼈대만 골라 우리말로 줄였어요.")
+
+o = [sec("skill-why")] + head(EB[2], "같은 부탁인데 스킬이 있으면 먼저 묻고 작게도 봐요", EC[2])
+for x, t_, c_ in [(L, "스킬 없이", INK), (984, "스킬과 함께", PUR)]:
+    o.append(lab(x, 204, t_, c_, 38))
+o.append(panel(L, 264, 840, 440, f'<img src="{uri("without-skill.png")}" alt="스킬 없이 받은 시안 세 개" style="position:absolute;left:174px;top:7px;width:492px;height:426px;display:block">', "wo", color="#FFFFFF"))
+o.append(panel(984, 264, 840, 440, f'<img src="{uri("with-skill.png")}" alt="스킬과 함께 받은 시안 세 개" style="position:absolute;left:18px;top:4px;width:804px;height:431px;display:block">', "wi", color="#F7F7F3"))
+o.append(box(2, L + 174 + 402, 264 + 60, 78, 334, RED, 4, 12))
+o.append(box(2, 984 + 30, 264 + 279, 780, 55, GR, 4, 12))
+for i, (k_, a_, b_) in enumerate([("빠진 정보", "묻지 않고 바로 그렸어요", "그리기 전에 네 가지를 물었어요"), ("작은 크기", "A와 B는 이름까지 줄여서 안 보여요", "탭에 넣을 그림만 64, 32, 16px로 봐요")]):
+    y = 728 + i * 58
+    o.append(lab(L, y, a_, RED, 34, i + 1))
+    o.append(lab(984, y, b_, GR, 34, i + 1))
+wb, _ = whybox(["브리프와 부탁 문장은 똑같이 보냈어요. 시안 수도 셋으로 같아요. 달라진 건 묻기와 검사예요."], 3)
+o.append(wb)
+W("skill-why", o, "스킬을 설치하는 까닭은 우리가 빠뜨리기 쉬운 되묻기와 검사를 AI가 챙기게 하려는 거예요. 같은 프로젝트 폴더에서 같은 브리프와 같은 문장으로 한 번씩 부탁했어요. 빠진 정보가 있으면 물어보라고 적었는데도 스킬이 없을 때는 정보가 다 있다며 바로 그렸어요. 스킬이 있을 때는 표기, 콕의 뜻, 비교할 서비스, 더 피할 그림을 먼저 물었어요. 작은 크기도 달랐어요. 왼쪽은 A와 B에서 이름까지 통째로 줄여서 무엇인지 안 보여요. 오른쪽은 탭에 들어갈 그림만 줄여서 비교하기 쉬워요. 그림 솜씨는 크게 다르지 않아요. 스킬이 없어도 로고는 나와요. 한 번씩 실행한 결과라 다시 하면 달라질 수 있어요.")
+
+o = [sec("skill-inside")] + head(EB[2], "설치하면 안내서와 도구, 참고 로고가 들어와요", EC[2])
+IN_ = [("SKILL.md", "일하는 순서", "앞 장에서 본 안내서", PUR), ("references/", "참고서 14권", "브리프 질문, 로고 종류, 색과 글꼴", INK), ("scripts/", "파이썬 도구", "시안을 한 장에 모으기, SVG 검사, PNG로 뽑기", INK), ("templates/", "양식 두 개", "브랜드 규칙 문서와 발표 자료", INK), ("assets/", "회사 로고 1,400여 개", "비슷한 로고를 피하려고 AI가 찾아봐요", OR)]
+for i, (f_, a_, b_, c_) in enumerate(IN_):
+    y = 214 + i * 104
+    o.append(hair(L, y, 1130))
+    o.append(p(f"position:absolute;left:{L}px;top:{y + 28}px;font-family:{MONO};font-size:34px;font-weight:700;line-height:1.4;color:{c_};white-space:nowrap", f_))
+    o.append(f'<div{bi("rise", 1)}{DELAY(i * 130)} style="position:absolute;left:{L + 310}px;top:{y}px;width:820px;height:102px">'
+             + p(f"position:absolute;left:0;top:10px;font-size:34px;font-weight:700;line-height:1.3;color:{INK};white-space:nowrap", a_)
+             + p(f"position:absolute;left:0;top:60px;font-size:27px;line-height:1.3;color:{SUB};white-space:nowrap", b_) + '</div>')
+o.append(hair(L, 214 + 5 * 104, 1130))
+o.append(underline(2, L, L + 142, 214 + 4 * 104 + 78, OR))
+o.append(lab(L, 756, "회사 로고는 각 회사의 상표예요. 우리 로고에 옮겨 쓰지 않아요.", OR, 32, 2))
+o.append(lab(1320, 224, "들어가는 곳", GRAY, 30, 3))
+o.append(lab(1320, 270, "~/.claude/plugins", INK, 36, 3, mono=True))
+o.append(lab(1320, 332, "내 컴퓨터에 40MB쯤 받아요", SUB, 30, 3, weight=500))
+o.append(hair(1320, 408, 504, order=3))
+o.append(lab(1320, 432, "들어가지 않는 곳", GRAY, 30, 3))
+o.append(lab(1320, 478, "프로젝트 폴더", INK, 40, 3))
+o.append(p(f"position:absolute;left:1320px;top:544px;width:504px;font-size:30px;font-weight:500;line-height:1.5;color:{SUB}", "git으로 나눠지지 않으니<br>쓸 팀원은 각자 설치해요", bi("fade", 3)))
+wb, _ = whybox(["남이 만든 스킬은 AI가 그대로 따라 하는 지시문이에요. 누가 만들었고 무엇이 들었는지 보고 설치해요."], 3)
+o.append(wb)
+W("skill-inside", o, "설치하면 안내서 한 장만이 아니라 참고서, 파이썬 도구, 양식, 회사 로고 모음까지 다섯 가지가 들어와요. references에는 브리프 질문이나 로고 종류를 자세히 적은 문서 14개가 있고, AI가 필요할 때만 펴 봐요. scripts는 시안을 한 장에 모으거나 PNG로 뽑는 파이썬 파일이에요. 그래서 컴퓨터에 파이썬 3이 있어야 해요. assets에는 실제 회사 로고 1,400여 개가 있어요. 흔한 모양을 피하려고 AI가 찾아보는 자료라서 우리가 가져다 쓰지 않아요. 파일은 홈 폴더의 .claude/plugins에 들어가고 프로젝트에는 들어가지 않아요. 스킬을 만든 사람은 kaankiziltug이고 MIT 라이선스예요. 쓴 버전은 1.4.5예요. 크기는 받은 폴더를 재 본 값이에요.")
 
 o = [sec("install")] + head(EB[2], "로고 스킬은 두 줄로 설치해요", EC[2])
-t = Term([("$", "~/my-brand", "claude plugin marketplace add kaankiziltug/logo-design-skill"), ("d", "…"), ("g", "√ Successfully added marketplace: logo-design-skill"),
-          ("$", "~/my-brand", "claude plugin install logo-design@logo-design-skill"), ("g", "√ Successfully installed plugin: logo-design@logo-design-skill"), ("$", "~/my-brand", "claude")], L, 206, 32, w=1728, tid="inst")
+t = Term([("$", APP, "claude plugin marketplace add kaankiziltug/logo-design-skill"), ("d", "…"), ("g", "√ Successfully added marketplace: logo-design-skill"),
+          ("$", APP, "claude plugin install logo-design@logo-design-skill"), ("g", "√ Successfully installed plugin: logo-design@logo-design-skill")], L, 206, 32, w=1728, tid="inst")
 o.append(t.html())
 o.append(run(1, t.x + 10, t.top(0), t.w - 20, t.lp * 3))
 o.append(run(2, t.x + 10, t.top(3), t.w - 20, t.lp * 2))
-o.append(run(3, t.x + 10, t.top(5), t.w - 20, t.lp))
-y0 = 606
-o.append(lab(L, y0, "스킬이 AI에게 알려 주는 것", PUR, 32, 3))
-o.append(f'<div{STAGGER(3, 130)} style="position:absolute;left:{L}px;top:{y0 + 60}px;width:1728px;height:200px">'
-         + "".join(p(f"position:absolute;left:0;top:{i * 58}px;font-size:33px;line-height:1.4;color:{INK};white-space:nowrap", f'<span style="color:{PUR};font-weight:900">{i + 1}</span>&#160;&#160;{e(tx)}')
-                   for i, tx in enumerate(["그리기 전에 빠진 정보를 먼저 물어봐요", "흑백 시안 세 개를 그린 뒤 멈추고, 우리가 고르기를 기다려요", "고른 뒤에 색을 입히고 아이콘과 공유 카드 파일을 뽑아요"])) + '</div>')
-wb, _ = whybox(["같은 순서를 매번 채팅에 적지 않아도 돼요. 스킬은 일하는 순서와 검사 방법을 적어 둔 파일이에요."], 3)
+o.append(run_off(3))
+o += tag(t, 2, "스킬이 있는 곳을 등록했어요", BL, 1, at=t.end(2) + 26)
+o += tag(t, 4, "스킬을 내려받았어요", BL, 2, at=t.end(4) + 26)
+y0 = t.y + t.h + 34
+t3 = Term([("$", APP, "claude plugin details logo-design@logo-design-skill"), ("o", "  Skills (1)  logo-design"), ("o", "  Hooks (0)"), ("o", "  MCP servers (0)"), ("d", "Permissions"), ("o", "  Nothing pre-approved")], L, y0, 28, w=1210, tid="det", attrs=bi("rise", 3), bar=False)
+o.append(t3.html())
+o.append(p(f"position:absolute;left:1350px;top:{y0 + 20}px;width:474px;font-size:34px;font-weight:700;line-height:1.45;color:{INK}", "무엇이 들어왔는지<br>한 번 확인해요", bi("rise", 3)))
+o.append(p(f"position:absolute;left:1350px;top:{y0 + 136}px;width:474px;font-size:29px;font-weight:500;line-height:1.5;color:{SUB}", "스킬 하나뿐이에요. 미리 허락된 것도 없어서 AI가 실행하기 전에 물어봐요.", bi("rise", 3)))
+wb, _ = whybox(["플러그인은 스킬을 담아 나르는 상자예요. 그래서 명령에는 plugin이라고 적고, 안에서 로고 스킬이 나와요."], 3)
 o.append(wb)
-W("install", o, "스킬은 AI에게 일하는 순서를 알려 주는 파일 묶음이에요. 두 줄을 차례로 실행하면 설치가 끝나고, 셋째 줄에서 Claude Code를 켜요. 이미 켰다면 그 안에서 /plugin marketplace add와 /plugin install로 쳐도 같아요. 이 스킬은 kaankiziltug가 만들어 MIT 라이선스로 공개한 것이고, 쓴 버전은 1.4.5예요. 파이썬 3이 필요하고, 그림을 확인할 때 크롬을 써요. 스킬 안에 들어 있는 회사 로고는 각 회사의 상표라 참고만 해요. 첫 명령의 출력은 중간 여섯 줄을 줄였어요. 리눅스에서 Claude Code 2.1.355로 실행한 결과라 Windows와 Mac에서는 문구가 조금 다를 수 있어요.")
+W("install", o, "명령 두 줄이면 설치가 끝나고, 한 사람이 한 번만 하면 돼요. 첫 줄은 스킬이 올라와 있는 GitHub 레포를 등록하고, 둘째 줄은 거기서 로고 스킬을 내려받아요. 셋째 명령은 안에 무엇이 들었는지 보여 줘요. 스킬 하나만 있고, 저절로 실행되는 훅이나 바깥 서비스에 연결하는 MCP 서버는 없어요. 확인했으면 프로젝트 폴더에서 claude를 켜요. 이미 켜 둔 Claude Code가 있으면 나갔다가 다시 켜요. 지우고 싶으면 claude plugin uninstall logo-design@logo-design-skill을 쳐요. 첫 명령과 셋째 명령의 출력은 줄여서 옮겼어요. 리눅스에서 Claude Code 2.1.355로 실행한 결과라 Windows와 Mac에서는 문구가 조금 다를 수 있어요.")
 
 o = [sec("prompt")] + head(EB[2], "부탁에는 다섯 가지를 담아요", EC[2])
-seg = [("brief.md를 읽고", BL, "#DCE6FA", "브리프를 읽게 해요"), ("빠진 정보가 있으면 먼저 물어봐 줘", PUR, "#E6DFF8", "짐작을 막아요"), ("서로 다른 종류로", OR, "#F6E6CC", "비슷한 셋을 막아요"), ("시안 세 개를 흑백으로", GR, "#D9EFE1", "모양만 보고 골라요"), ("멈춰 줘", RED, "#F7DAD6", "고르는 건 우리예요")]
+seg = [("brand/brief.md를 읽고", BL, "#DCE6FA", "브리프를 읽게 해요"), ("빠진 정보가 있으면 먼저 물어봐 줘", PUR, "#E6DFF8", "짐작을 막아요"), ("서로 다른 종류로", OR, "#F6E6CC", "비슷한 셋을 막아요"), ("시안 세 개를 흑백으로", GR, "#D9EFE1", "모양만 보고 골라요"), ("멈춰 줘", RED, "#F7DAD6", "고르는 건 우리예요")]
 
 
 def sg(i):
@@ -537,14 +621,14 @@ def sg(i):
 
 o.append(panel(L, 216, 1728, 330,
                p(f"position:absolute;left:52px;top:34px;width:1624px;font-size:46px;font-weight:700;line-height:1.85;color:{INK}",
-                 f"{sg(0)} 우리 서비스 로고를 만들어 줘.<br>{sg(1)}.<br>{sg(2)} {sg(3)} 보여 주고 {sg(4)}."), "ask"))
+                 f"{sg(0)} 우리 서비스 로고를 brand 폴더에 만들어 줘.<br>{sg(1)}.<br>{sg(2)} {sg(3)} 보여 주고 {sg(4)}."), "ask"))
 for i, (t_, c_, _, w_) in enumerate(seg):
     y = 584 + i * 64
     o.append(f'<div{bi("rise", i + 1)} style="position:absolute;left:{L}px;top:{y}px;width:1500px;height:60px">'
              + p(f"position:absolute;left:0;top:8px;width:700px;font-size:32px;font-weight:700;line-height:1.35;color:{c_};white-space:nowrap", t_)
              + p(f"position:absolute;left:740px;top:8px;font-size:32px;font-weight:500;line-height:1.35;color:{INK};white-space:nowrap", w_) + '</div>')
-o.append(lab(L, 930, "Claude Code를 켜고 이 세 줄을 그대로 보내요.", GRAY, 28))
-W("prompt", o, "부탁할 때는 무엇을 읽고, 어떻게 그리고, 어디서 멈출지까지 적어요. 브리프를 읽게 하면 짐작이 줄어요. 먼저 물어보라고 적으면 빠진 정보를 AI가 찾아 줘요. 서로 다른 종류라고 적지 않으면 비슷한 그림 셋이 나오기 쉬워요. 흑백으로 받는 까닭은 색이 예쁘면 모양의 흠이 안 보이기 때문이에요. 멈춰 달라고 적으면 우리가 고르기 전에 색과 파일까지 다 만들어 버리지 않아요. 부탁 문장은 챕터 README 실습에 복사할 수 있게 적어 뒀어요.")
+o.append(lab(L, 930, "프로젝트 폴더에서 Claude Code를 켜고 이 세 줄을 그대로 보내요.", GRAY, 28))
+W("prompt", o, "부탁할 때는 무엇을 읽고, 어떻게 그리고, 어디서 멈출지까지 적어요. 브리프를 읽게 하면 짐작이 줄어요. brand 폴더에 만들어 달라고 적으면 코드 사이에 파일이 흩어지지 않아요. 먼저 물어보라고 적으면 빠진 정보를 AI가 찾아 줘요. 서로 다른 종류라고 적지 않으면 비슷한 그림 셋이 나오기 쉬워요. 흑백으로 받는 까닭은 색이 예쁘면 모양의 흠이 안 보이기 때문이에요. 멈춰 달라고 적으면 우리가 고르기 전에 색과 파일까지 다 만들어 버리지 않아요. 부탁 문장은 챕터 README 실습에 복사할 수 있게 적어 뒀어요.")
 
 o = [sec("ask-back")] + head(EB[2], "AI가 되물으면 팀이 답해요", EC[2])
 o.append(lab(L, 222, "AI가 물었어요", PUR, 30))
@@ -580,20 +664,19 @@ o.append(box(4, L + 12, 572, 1100, 72, OR, 5, 12))
 o.append(caption("시안마다 64, 32, 16px로 줄인 모습이 같이 나와요. 두 번째 테스트를 바로 할 수 있어요.", 850, 4))
 W("concepts", o, "흑백 시안 세 개가 한 장으로 나와요. A는 이름 글자 속에 점을 찍은 글자형이에요. B는 원 세 개가 겹친 그림형이고, C는 ㅋ 하나만 쓴 이니셜형이에요. 셋 다 앞에서 답한 콕 찍기와 겹치기에서 나왔어요. 아래쪽에는 64, 32, 16px로 줄인 모습이 같이 있어요. AI는 C를 추천한다고 적었어요. 추천은 참고만 하고 다음 파트에서 우리가 골라요. 로고는 실행할 때마다 다르게 나와서, 같은 브리프를 써도 화면과 다른 그림이 나와요. 이 단계는 1분 남짓 걸렸어요.")
 
-o = [sec("no-skill")] + head(EB[2], "스킬이 없어도 브리프가 있으면 시작할 수 있어요", EC[2])
-o.append(lab(L + 470, 222, "브리프만", INK, 38))
-o.append(lab(L + 1090, 222, "브리프와 스킬", PUR, 38))
-NS = [("빠진 정보", "우리가 스스로 찾아요", "세 가지를 되물었어요"), ("시안", "흑백 SVG 세 개", "흑백 SVG 세 개"), ("비교 그림", "없어요. 하나씩 열어 봐요", "세 개를 한 장에, 16px까지"), ("그다음", "하나하나 부탁해요", "색, 아이콘, 공유 카드로 이어져요")]
-for i, (k_, a_, b_) in enumerate(NS):
-    y = 290 + i * 112
-    o.append(hair(L, y, 1728))
-    o.append(lab(L, y + 34, k_, GRAY, 32))
-    o.append(lab(L + 470, y + 30, a_, INK, 34, weight=500))
-    o.append(lab(L + 1090, y + 30, b_, INK, 34, 1, kind="rise", at=DELAY(i * 120)))
-o.append(hair(L, 290 + 4 * 112, 1728))
-o.append(lab(L, 780, "Claude Code를 못 쓰면", OR, 32, 2))
-o.append(p(f"position:absolute;left:{L}px;top:832px;width:1600px;font-size:34px;font-weight:500;line-height:1.5;color:{INK}", "쓰던 AI 채팅에 브리프 여섯 줄을 붙여 넣고, 앞의 부탁 문장 끝에 <b>“SVG 코드로 줘”</b>를 더해요.<br>받은 코드는 " + code("logo.svg", BL, 32) + "로 저장해서 브라우저로 열어요.", bi("rise", 2)))
-W("no-skill", o, "스킬보다 브리프가 먼저예요. 스킬 없이 브리프만 줬을 때도 콕 점, 겹친 원, ㅋ이라는 비슷한 아이디어가 나왔어요. 스킬은 되묻기, 비교 그림, 파일 뽑기처럼 앞뒤 과정을 챙겨 줘요. 그래서 다른 AI 채팅을 쓰는 사람도 오늘 순서를 그대로 따라올 수 있어요. SVG는 글자로 된 코드라서 채팅으로도 받을 수 있어요. 그림 파일을 만들어 주는 AI는 PNG로 주는 일이 많아서, 키우면 깨지고 고치기 어려워요. 두 방식 모두 한 번씩 실제로 실행해서 비교했어요. 다른 AI 채팅에서는 직접 실행해 보지 않았어요.")
+o = [sec("no-skill")] + head(EB[2], "Claude Code를 못 쓰면 AI 채팅으로 해요", EC[2])
+o.append(f'<div id="chat" style="position:absolute;left:{L}px;top:214px;width:900px;height:584px;border-radius:32px 32px 8px 32px;background:{INK};box-shadow:{SH_HERO}">'
+         + p("position:absolute;left:44px;top:36px;font-size:32px;font-weight:500;line-height:1.55;color:#BFC6D4;white-space:nowrap", "- 이름: 모임콕<br>- 하는 일: 친구들이 모일 날짜를 정해 주는 앱<br>- 쓰는 사람: 단톡방에서 약속을 잡는 20~30대<br>…")
+         + p("position:absolute;left:44px;top:270px;width:812px;font-size:34px;font-weight:700;line-height:1.6;color:#FFFFFF", "위 브리프로 우리 서비스 로고를 만들어 줘.<br>빠진 정보가 있으면 먼저 물어봐 줘.<br>서로 다른 종류로 시안 세 개를<br>흑백으로 보여 주고 멈춰 줘.")
+         + p("position:absolute;left:44px;top:492px;font-size:36px;font-weight:900;line-height:1.3;color:#F2C46D;white-space:nowrap", "SVG 코드로 줘.") + '</div>')
+o.append(underline(2, L + 44, L + 280, 214 + 548, "#F2C46D"))
+for i, (a_, b_, y) in enumerate([("브리프 여섯 줄을 붙여 넣어요", "채팅은 우리 폴더를 못 읽어요", 240), ("앞의 부탁 문장을 이어 적어요", "묻고, 셋을 그리고, 멈추게 해요", 440), ("SVG 코드로 달라고 해요", "logo.svg로 저장해서 브라우저로 열어요", 640)]):
+    od = [None, 1, 2][i]
+    o.append(lab(1080, y, str(i + 1), PUR, 56, od, weight=900))
+    o.append(lab(1150, y + 2, a_, INK, 40, od))
+    o.append(lab(1150, y + 66, b_, SUB, 31, od, weight=500))
+o.append(caption("비교 그림과 작은 크기 확인은 스킬이 챙겨 주던 일이라, 여기서는 직접 부탁해요.", 850, 3))
+W("no-skill", o, "스킬이 없어도 브리프가 있으면 오늘 순서를 그대로 따라올 수 있어요. 쓰던 AI 채팅에 브리프 여섯 줄을 붙여 넣고 부탁 문장을 이어서 보내요. 마지막에 SVG 코드로 달라고 적어요. SVG는 글자로 된 코드라서 채팅으로도 받을 수 있어요. 그림 파일을 만들어 주는 AI는 PNG로 주는 일이 많아서, 키우면 깨지고 고치기 어려워요. 받은 코드는 brand 폴더에 logo.svg로 저장해서 브라우저로 열어요. 16px로 줄인 모습과 셋을 나란히 놓은 그림은 따로 부탁해요. 다른 AI 채팅에서는 직접 실행해 보지 않았어요.")
 
 # =====================================================================================================
 # part 4
@@ -668,9 +751,9 @@ W("tradeoff", o, "하나를 고치면 다른 하나를 잃을 때가 있으니 �
 # =====================================================================================================
 o = [sec("kit")] + head(EB[4], "모양이 정해지면 파일로 뽑아 달라고 해요", EC[4])
 o.append(p(f"position:absolute;left:{L}px;top:216px;width:700px;padding:26px 34px;border-radius:32px 32px 8px 32px;background:{INK};font-size:31px;font-weight:500;line-height:1.6;color:#FFFFFF",
-           "이 모양으로 확정할게. 대표색 하나와 보조색 하나를 고르고 이유를 말해 줘. 화면 글꼴은 Pretendard로 할게. kit 폴더에 로고 SVG, 파비콘, icon.png(512x512), <span style=\"white-space:nowrap\">opengraph-image.png(1200x630)</span>를 만들어 줘. 색, 글꼴, 여백, 하지 말 것은 kit/brand.md로 정리해 줘."))
+           "이 모양으로 확정할게. 대표색 하나와 보조색 하나를 고르고 이유를 말해 줘. 화면 글꼴은 Pretendard로 할게. brand/kit 폴더에 로고 SVG, 파비콘, icon.png(512x512), <span style=\"white-space:nowrap\">opengraph-image.png(1200x630)</span>를 만들어 줘. 색, 글꼴, 여백, 하지 말 것은 brand/kit/brand.md로 정리해 줘."))
 KF = [("logo-light.svg", "밝은 바탕에 놓을 로고"), ("logo-dark.svg", "어두운 바탕에 놓을 로고"), ("icon.png", "브라우저 탭과 앱 아이콘"), ("opengraph-image.png", "링크를 보내면 뜨는 공유 카드"), ("brand.md", "한 쪽짜리 브랜드 규칙")]
-o.append(lab(880, 216, "kit/", GR, 36, mono=True))
+o.append(lab(880, 216, "brand/kit/", GR, 36, mono=True))
 for i, (f_, d_) in enumerate(KF):
     y = 280 + i * 116
     o.append(hair(880, y, 944))
@@ -766,7 +849,7 @@ o.append(p(f"position:absolute;left:{L}px;top:864px;width:1728px;font-size:31px;
 W("rights", o, "로고를 만들었다고 바로 우리 것이 되는 건 아니라서, 공개하기 전에 상표와 저작권을 확인해요. 상표는 남이 먼저 등록하거나 출원한 이름과 로고를 쓰지 않으려고 봐요. 키프리스는 무료로 검색할 수 있어요. 저작권은 문화체육관광부와 한국저작권위원회가 2025년에 낸 생성형 인공지능 활용 저작물의 저작권 등록 안내서를 바탕으로 했어요. 사람이 고치거나 골라 배열한 데 창작성이 있으면 그 부분은 등록될 수 있고, 크기나 색만 조금 바꾼 정도는 인정되기 어렵다고 해요. 이 장은 법률 자문이 아니에요. 강사용 메모: 안내서 원문과 키프리스 화면은 검색 결과 요약으로만 확인했어요. 수업 전에 두 사이트를 한 번 열어 보세요.", ("p6", "조심할 것과 정리"))
 
 o = [sec("trouble")] + head(EB[5], "막히면 여기부터 봐요", EC[5])
-TR_ = [("AI가 파일을 못 만들어요", "튜터가 있는 수업 폴더에서 켰어요", "my-brand 폴더에서 다시 켜요"), ("뻔한 그림만 나와요", "하는 일이 두루뭉술해요", "서비스만의 동작 하나를 브리프에 더해요"),
+TR_ = [("‘직접 만들어 볼 수 있게’가 떠요", "튜터가 Level1이에요", "/level 2로 올리고 다시 켜요"), ("뻔한 그림만 나와요", "하는 일이 두루뭉술해요", "서비스만의 동작 하나를 브리프에 더해요"),
        ("한글이 어색해요", "AI가 글자를 선으로 그렸어요", "이름만 프리텐다드로 바꿔 달라고 해요"), ("탭 아이콘이 안 바뀌어요", "favicon.ico가 남았어요", "지우고 탭을 닫았다가 다시 열어요"),
        ("로고 끝이 잘려 보여요", "SVG의 틀이 그림보다 작아요", "잘린 곳을 짚어서 고쳐 달라고 해요"), ("그림을 확인 못 했다고 해요", "파이썬이나 크롬이 없어요", "SVG를 브라우저로 열어 직접 봐요")]
 for x, t_ in [(L, "보이는 것"), (L + 560, "까닭"), (L + 1130, "할 일")]:
@@ -777,11 +860,11 @@ for i, (a_, b_, c_) in enumerate(TR_):
     for x, w_, t_, s_ in [(L, 540, a_, f"font-weight:700;color:{RED}"), (L + 560, 550, b_, f"color:{SUB}"), (L + 1130, 598, c_, f"font-weight:700;color:{INK}")]:
         o.append(p(f"position:absolute;left:{x}px;top:{y + 31}px;width:{w_}px;font-size:32px;line-height:1.4;white-space:nowrap;{s_}", t_, bi("rise", 1) + DELAY(i * 110)))
 o.append(hair(L, 266 + 6 * 108, 1728))
-W("trouble", o, "막혔을 때 왼쪽에서 맞는 줄을 찾고 오른쪽을 해 봐요. 첫 줄이 가장 자주 나올 거예요. 튜터 설정이 있는 폴더 안에서는 AI가 파일을 만들지 못해요. 두 번째는 브리프 문제예요. 모임콕은 되는 날을 콕콕 찍는다는 동작이 그림이 됐어요. 세 번째는 스킬이 한글 글자 그리는 법까지는 알려 주지 않아서 생겨요. 이름을 직접 그리지 말고 프리텐다드 글자를 도형으로 바꿔 달라고 하면 돼요. 네 번째는 브라우저가 예전 아이콘을 기억하고 있어서 그럴 때도 있어요. 다섯 번째는 우리 로고에서도 생긴 일이에요. 여섯 번째도 처음 실행했을 때 실제로 나온 말이에요. 파일은 만들어져 있으니 직접 열어 보면 돼요.")
+W("trouble", o, "막혔을 때 왼쪽에서 맞는 줄을 찾고 오른쪽을 해 봐요. 첫 줄이 가장 자주 나올 거예요. 튜터가 Level1이면 만들어 달라는 말을 돌려보내요. 수업에서 받은 코드로 Level2로 올려요. 두 번째는 브리프 문제예요. 모임콕은 되는 날을 콕콕 찍는다는 동작이 그림이 됐어요. 세 번째는 스킬이 한글 글자 그리는 법까지는 알려 주지 않아서 생겨요. 이름을 직접 그리지 말고 프리텐다드 글자를 도형으로 바꿔 달라고 하면 돼요. 네 번째는 브라우저가 예전 아이콘을 기억하고 있어서 그럴 때도 있어요. 다섯 번째는 우리 로고에서도 생긴 일이에요. 여섯 번째도 처음 실행했을 때 실제로 나온 말이에요. 파일은 만들어져 있으니 직접 열어 보면 돼요.")
 
 o = [f'<section id="wrap" data-transition="fade" style="background:{BG};color:{INK};font-family:{SANS};font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">',
      f'<h2 style="position:absolute;left:{L}px;top:80px;font-size:60px;font-weight:700;line-height:1.15;color:{INK}">오늘 남길 것 네 가지</h2>']
-WR = [("brief.md", "팀이 직접 쓴 여섯 줄", BL), ("시안 세 개와 고른 이유", "네 가지 테스트 표", PUR), ("kit 폴더", "로고, 아이콘, 공유 카드, brand.md", OR), ("로고가 들어간 서비스 화면", "전과 후 두 장", GR)]
+WR = [("brand/brief.md", "팀이 직접 쓴 여섯 줄", BL), ("시안 세 개와 고른 이유", "네 가지 테스트 표", PUR), ("brand/kit 폴더", "로고, 아이콘, 공유 카드, brand.md", OR), ("로고가 들어간 서비스 화면", "전과 후 두 장", GR)]
 o.append(f'<div{STAGGER(1, 140)} style="position:absolute;left:{L}px;top:214px;width:1010px;height:520px">'
          + "".join(f'<div style="position:absolute;left:0;top:{i * 130}px;width:1010px;height:126px;border-top:2px solid {LINE}">'
                    + p(f"position:absolute;left:0;top:28px;font-size:52px;font-weight:900;line-height:1.2;color:{c_}", str(i + 1))
@@ -791,15 +874,15 @@ o.append(lab(1160, 220, "팀 발표는 세 문장으로", GRAY, 30, 2))
 for i, s_ in enumerate(["우리 서비스는 ___를 해요.", "그래서 로고에 ___를 그렸어요.", "___ 때문에 다른 둘을 버렸어요."]):
     o.append(lab(1160, 290 + i * 90, s_, INK, 40, 2, at=DELAY(i * 150)))
 gt = Term([("$", "", "")] * 4, 1160, 566, 24, w=664, tid="git", attrs=bi("rise", 3), bar=False)
-gt.rows = [("$", c_, f'<span style="color:#8FB3FF">$</span> {e(c_)}', TCOL["y"]) for c_ in ["git add app public", "git add package.json package-lock.json", 'git commit -m "feat: 로고 추가"', "git push origin main"]]
+gt.rows = [("$", c_, f'<span style="color:#8FB3FF">$</span> {e(c_)}', TCOL["y"]) for c_ in ["git add brand app public", "git add package.json package-lock.json", 'git commit -m "feat: 로고 추가"', "git push origin main"]]
 o.append(gt.html())
 o.append(caption("브랜드를 정하는 사람은 우리 팀이에요. AI는 그리는 손을 빌려줘요.", 830, 3))
 o.append(lab(L, 890, "서비스가 바뀌면 브리프부터 고치고 같은 순서를 한 번 더 돌아요.", SUB, 32, 3, weight=500))
-W("wrap", o, "오늘이 끝나면 팀마다 파일 네 묶음이 남아요. 발표는 세 문장이면 충분해요. 서비스가 하는 일, 그래서 그린 것, 다른 둘을 버린 까닭이에요. 버린 까닭을 말할 수 있으면 디자인을 배우지 않았어도 스스로 고른 거예요. 화면이 잘 나오면 팀 프로젝트에 직접 커밋하고 push해요. 프리텐다드를 설치했다면 package.json과 package-lock.json도 같이 올려요. 빼먹으면 팀원 컴퓨터에서 글꼴을 찾지 못해요. 팀 브랜치에서 일한다면 main 자리에 그 브랜치 이름을 적고 PR을 열어요. my-brand 폴더도 지우지 말고 팀 레포나 드라이브에 보관해요. 로고를 어떻게 정했는지 보여 주는 기록이 돼요.")
+W("wrap", o, "오늘이 끝나면 팀마다 파일 네 묶음이 남아요. 발표는 세 문장이면 충분해요. 서비스가 하는 일, 그래서 그린 것, 다른 둘을 버린 까닭이에요. 버린 까닭을 말할 수 있으면 디자인을 배우지 않았어도 스스로 고른 거예요. 화면이 잘 나오면 팀 프로젝트에 직접 커밋하고 push해요. 프리텐다드를 설치했다면 package.json과 package-lock.json도 같이 올려요. 빼먹으면 팀원 컴퓨터에서 글꼴을 찾지 못해요. 팀 브랜치에서 일한다면 main 자리에 그 브랜치 이름을 적고 PR을 열어요. brand 폴더도 같이 올려요. 로고를 어떻게 정했는지 보여 주는 기록이 돼요. 튜터를 쓴다면 /level 1로 되돌려요.")
 
 # ---------- toc ----------
 page = {sid: i + 1 for i, sid in enumerate(ORDER)}
-PT_ = [("왜 필요한가", "한 줄 부탁과 브리프의 차이, 여섯 단계", "why", "map"), ("브랜딩 기초 여섯 가지", "브랜드, 브리프, 종류, 테스트, 색과 글꼴, 파일", "brand", "files"), ("AI에게 시안 받기", "스킬 설치, 부탁 문장, 되묻기, 흑백 시안 세 개", "folder", "no-skill"),
+PT_ = [("왜 필요한가", "한 줄 부탁과 브리프의 차이, 여섯 단계", "why", "map"), ("브랜딩 기초 여섯 가지", "브랜드, 브리프, 종류, 테스트, 색과 글꼴, 파일", "brand", "files"), ("AI에게 시안 받기", "brand 폴더, 스킬이란, 설치, 부탁 문장, 흑백 시안 세 개", "folder", "no-skill"),
        ("고르고 고치기", "네 가지 테스트 표, 콕 집어 말하기", "choose", "tradeoff"), ("서비스에 넣기", "탭 아이콘, 공유 카드, 색과 글꼴", "kit", "result"), ("조심할 것과 정리", "상표와 저작권, 막힐 때, 남길 것", "rights", "wrap")]
 t = [f'<section id="toc" data-transition="fade" style="background:{BG};color:{INK};font-family:{SANS};word-break:keep-all;padding:96px;display:flex;flex-direction:column">',
      f'<h2 style="position:absolute;left:{L}px;top:80px;font-size:60px;font-weight:700;line-height:1.15;color:{INK}">오늘의 순서</h2>']
