@@ -110,11 +110,17 @@
    ]
   },
   {
-   "id": "main-7",
+   "id": "main-6",
    "page": 12,
    "title": "미분은 그 자리에 댄 자가 얼마나 기울었는지예요",
    "part": "2 · 손실과 경사",
    "steps": [
+    {
+     "cmd": "def loss(w):\n    pred = w * df[\"hours\"] + 35\n    return mean_squared_error(y, pred)\n\nprint(loss(8), loss(10), loss(12))",
+     "out": [
+      "47.2 3.2 47.2"
+     ]
+    },
     {
      "cmd": "for w in [8, 10, 12]:\n    slope = (loss(w + 0.001) - loss(w)) / 0.001\n    print(\"w =\", w, \"| 손실의 기울기 =\", round(slope, 1))",
      "out": [
@@ -126,21 +132,7 @@
    ]
   },
   {
-   "id": "main-6",
-   "page": 14,
-   "title": "손으로 다섯 걸음: w가 8에서 9.42로, MSE가 47.2에서 6.87로",
-   "part": "2 · 손실과 경사",
-   "steps": [
-    {
-     "cmd": "def loss(w):\n    pred = w * df[\"hours\"] + 35\n    return mean_squared_error(y, pred)\n\nprint(loss(8), loss(10), loss(12))",
-     "out": [
-      "47.2 3.2 47.2"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "main-8",
+   "id": "main-7",
    "page": 14,
    "title": "손으로 다섯 걸음: w가 8에서 9.42로, MSE가 47.2에서 6.87로",
    "part": "2 · 손실과 경사",
@@ -158,7 +150,7 @@
    ]
   },
   {
-   "id": "main-9",
+   "id": "main-8",
    "page": 15,
    "title": "학습률은 한 걸음의 크기예요: 0.002, 0.01, 0.1로 다섯 걸음",
    "part": "3 · 학습률",
@@ -228,7 +220,7 @@
    ]
   },
   {
-   "id": "main-10",
+   "id": "main-9",
    "page": 19,
    "title": "괄호 안의 값 다섯 개: 손실, 학습률 방식, 학습률, 순서, 시드",
    "part": "4 · SGDRegressor로 학습하기",
@@ -242,7 +234,7 @@
    ]
   },
   {
-   "id": "main-11",
+   "id": "main-10",
    "page": 21,
    "title": "1000번 반복하며 epoch마다 w, b, MSE를 딕셔너리로 기록해요",
    "part": "4 · SGDRegressor로 학습하기",
@@ -269,7 +261,7 @@
    ]
   },
   {
-   "id": "main-12",
+   "id": "main-11",
    "page": 22,
    "title": "기록에서 epoch 8개만 골라 보면 MSE가 1369.8에서 3.25로 줄어요",
    "part": "4 · SGDRegressor로 학습하기",
@@ -291,7 +283,7 @@
    ]
   },
   {
-   "id": "main-13",
+   "id": "main-12",
    "page": 23,
    "title": "학습 곡선: epoch마다 MSE가 줄어드는 그래프",
    "part": "4 · SGDRegressor로 학습하기",
@@ -389,7 +381,7 @@
    ]
   },
   {
-   "id": "main-14",
+   "id": "main-13",
    "page": 24,
    "title": "w는 지나쳤다 돌아오고, b는 천천히 올라와요",
    "part": "4 · SGDRegressor로 학습하기",
@@ -402,7 +394,7 @@
    ]
   },
   {
-   "id": "main-15",
+   "id": "main-14",
    "page": 25,
    "title": "1000 epoch 뒤 6시간 예측은 95.52점, LinearRegression은 95.00점",
    "part": "4 · SGDRegressor로 학습하기",
@@ -439,7 +431,7 @@
      ]
     },
     {
-     "cmd": "sgd = SGDRegressor(loss=\"mse\")\nsgd.partial_fit(X, y)",
+     "cmd": "bad = SGDRegressor(loss=\"mse\")\nbad.partial_fit(X, y)",
      "out": [
       "InvalidParameterError: The 'loss' parameter of SGDRegressor must be a str among {'squared_epsilon_insensitive', 'huber', 'epsilon_insensitive', 'squared_error'}. Got 'mse' instead."
      ]
@@ -468,7 +460,7 @@
      ]
     },
     {
-     "cmd": "sgd = SGDRegressor(loss=\"squared_error\", eta0=0.01, shuffle=False, random_state=42)\nfor epoch in range(1000):\n    sgd.partial_fit(X, y)\nprint(sgd.learning_rate)\nprint(\"w =\", round(sgd.coef_[0], 2), \"| b =\", round(sgd.intercept_[0], 2))\nprint(\"MSE =\", round(mean_squared_error(y, sgd.predict(X)), 2))",
+     "cmd": "slow = SGDRegressor(loss=\"squared_error\", eta0=0.01, shuffle=False, random_state=42)\nfor epoch in range(1000):\n    slow.partial_fit(X, y)\nprint(slow.learning_rate)\nprint(\"w =\", round(slow.coef_[0], 2), \"| b =\", round(slow.intercept_[0], 2))\nprint(\"MSE =\", round(mean_squared_error(y, slow.predict(X)), 2))",
      "out": [
       "invscaling",
       "w = 12.13 | b = 27.26",
@@ -499,7 +491,7 @@
      ]
     },
     {
-     "cmd": "sgd = SGDRegressor(loss=\"squared_error\", learning_rate=\"constant\", eta0=0.01,\n                   max_iter=1000, shuffle=False, random_state=42)\nfor epoch in range(3):\n    sgd.fit(X, y)\n    print(epoch + 1, \"| w =\", round(sgd.coef_[0], 2), \"| b =\", round(sgd.intercept_[0], 2), \"| n_iter_ =\", sgd.n_iter_)",
+     "cmd": "again = SGDRegressor(loss=\"squared_error\", learning_rate=\"constant\", eta0=0.01,\n                     max_iter=1000, shuffle=False, random_state=42)\nfor epoch in range(3):\n    again.fit(X, y)\n    print(epoch + 1, \"| w =\", round(again.coef_[0], 2), \"| b =\", round(again.intercept_[0], 2), \"| n_iter_ =\", again.n_iter_)",
      "out": [
       "1 | w = 10.31 | b = 34.04 | n_iter_ = 427",
       "2 | w = 10.31 | b = 34.04 | n_iter_ = 427",
@@ -507,20 +499,20 @@
      ]
     },
     {
-     "cmd": "sgd = SGDRegressor(loss=\"squared_error\", learning_rate=\"constant\", eta0=0.01,\n                   max_iter=1, shuffle=False, random_state=42)\nfor epoch in range(3):\n    sgd.fit(X, y)\n    print(epoch + 1, \"| w =\", round(sgd.coef_[0], 2), \"| b =\", round(sgd.intercept_[0], 2))",
+     "cmd": "again = SGDRegressor(loss=\"squared_error\", learning_rate=\"constant\", eta0=0.01,\n                     max_iter=1, shuffle=False, random_state=42)\nfor epoch in range(3):\n    again.fit(X, y)\n    print(epoch + 1, \"| w =\", round(again.coef_[0], 2), \"| b =\", round(again.intercept_[0], 2))",
      "out": [
       "1 | w = 8.46 | b = 2.73",
       "2 | w = 8.46 | b = 2.73",
       "3 | w = 8.46 | b = 2.73",
       "",
-      "…/site-packages/sklearn/linear_model/_stochastic_gradient.py:1620: ConvergenceWarning: Maximum number of iteration reached before convergence. Consider increasing max_iter to improve the fit.",
+      "…/site-packages/sklearn/linear_model/_stochastic_gradient.py:1602: ConvergenceWarning: Maximum number of iteration reached before convergence. Consider increasing max_iter to improve the fit.",
       "  warnings.warn("
      ]
     }
    ]
   },
   {
-   "id": "main-16",
+   "id": "main-15",
    "page": 31,
    "title": "MSE가 3.3 밑으로 처음 내려간 epoch는 504예요",
    "part": "6 · 실제 상황",

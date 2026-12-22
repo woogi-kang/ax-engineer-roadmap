@@ -194,9 +194,9 @@ array([20095.21121907, 32202.72370413])
 오차 제곱 평균: 17697258.786302574
 그 제곱근: 4206.810999593703
 
---- [26] 'base = np.full(len(y), y.mean())\nprint("평균만 찍은 R2:", r2_score(y, base))\nprint("1 - 모델 오차 / 평균 오차:", 1 - (errors ** 2).sum() / ((y - y.mean()) ** 2).sum())'
+--- [26] 'base = np.full(len(y), y.mean())\nprint("평균만 찍은 R2:", r2_score(y, base))\nprint("1 - 모델 오차² 합 / 평균 오차² 합:", 1 - (errors ** 2).sum() / ((y - y.mean()) ** 2).sum())'
 평균만 찍은 R2: 0.0
-1 - 모델 오차 / 평균 오차: 0.8041321769128468
+1 - 모델 오차² 합 / 평균 오차² 합: 0.8041321769128468
 
 --- [27] 'print("상관계수:", office["area"].corr(office["price"]))\nprint("상관계수 제곱:", office["area"].corr(office["price"]) ** 2)'
 상관계수: 0.8967341729369117
@@ -237,7 +237,7 @@ Name: 오차, dtype: float64
 === notfit: fit 전에 predict
 --- [1] 'import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt'
 --- [2] 'office = pd.read_csv("datasets/office.csv")'
---- [3] 'from sklearn.linear_model import LinearRegression\n\nmodel = LinearRegression()\nnew = pd.DataFrame({"area": [33, 59]})\nmodel.predict(new)'
+--- [3] 'from sklearn.linear_model import LinearRegression\n\nempty = LinearRegression()\nnew = pd.DataFrame({"area": [33, 59]})\nempty.predict(new)'
 NotFittedError: This LinearRegression instance is not fitted yet. Call 'fit' with appropriate arguments before using this estimator.
 === e-1d: X를 1차원으로
 --- [1] 'import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt'
@@ -245,9 +245,9 @@ NotFittedError: This LinearRegression instance is not fitted yet. Call 'fit' wit
 --- [3] 'office = pd.read_csv("datasets/office.csv")'
 --- [4] 'from sklearn.linear_model import LinearRegression\n\nmodel = LinearRegression()\n\nX = office[["area"]]\ny = office["price"]\nmodel.fit(X, y)'
 LinearRegression()
---- [5] 'model.fit(office["area"], office["price"])'
+--- [5] 'LinearRegression().fit(office["area"], office["price"])'
 ValueError: Expected a 2-dimensional container but got <class 'pandas.Series'> instead. Pass a DataFrame containing a single row (i.e. single sample) or a single column (i.e. single feature) instead.
---- [6] 'model.fit(y, X)'
+--- [6] 'LinearRegression().fit(y, X)'
 ValueError: Expected a 2-dimensional container but got <class 'pandas.Series'> instead. Pass a DataFrame containing a single row (i.e. single sample) or a single column (i.e. single feature) instead.
 === e-pred: predict에 숫자만, 리스트로
 --- [1] 'import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt'
@@ -333,7 +333,7 @@ LinearRegression()
 10채 R2: 0.8
 10채 직선으로 300채: -0.85
 
---- [6] 'line = house[["SquareFeet"]].sort_values("SquareFeet")\n\nplt.figure(figsize=(8, 5))\nplt.scatter(house["SquareFeet"], house["Price"], alpha=0.4, label="전체 300채")\nplt.scatter(small["SquareFeet"], small["Price"], color="red", s=50, label="2015 이후 건축 10채")\nplt.plot(line["SquareFeet"], hm.predict(line), color="blue", label="300채로 배운 직선")\nplt.plot(line["SquareFeet"], sm.predict(line), color="red", label="10채로 배운 직선")\nplt.xlabel("면적")\nplt.ylabel("가격")\nplt.legend()\nplt.show()'
+--- [6] 'line = house[["SquareFeet"]].sort_values("SquareFeet")\n\nplt.figure(figsize=(8, 5))\nplt.scatter(house["SquareFeet"], house["Price"], alpha=0.4, label="전체 300채")\nplt.scatter(small["SquareFeet"], small["Price"], color="red", s=50, label="2015년 뒤, 범죄율 45 미만 10채")\nplt.plot(line["SquareFeet"], hm.predict(line), color="blue", label="300채로 배운 직선")\nplt.plot(line["SquareFeet"], sm.predict(line), color="red", label="10채로 배운 직선")\nplt.xlabel("면적")\nplt.ylabel("가격")\nplt.legend()\nplt.show()'
 <image saved tools/img/xhouse-1.png>
 <Figure size 1600x1000 with 1 Axes>
 === x-quote: 오피스텔 견적표
@@ -354,3 +354,6 @@ LinearRegression()
 1    40  23350.0  20840.0  25860.0
 2    60  32670.0  30160.0  35180.0
 3    80  41980.0  39470.0  44490.0
+--- [7] 'print(((y - model.predict(X)).abs() <= mae).sum())'
+128
+

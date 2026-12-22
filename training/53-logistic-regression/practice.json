@@ -517,13 +517,13 @@
      ]
     },
     {
-     "cmd": "from sklearn.linear_model import LogisticRegression\n\ny_score = df[\"score\"]\nX_train, X_test, s_train, s_test = train_test_split(X, y_score, test_size=0.3, random_state=42)\nX_train_scaled = scaler.fit_transform(X_train)\n\nwrong = LogisticRegression(max_iter=1000)\nwrong.fit(X_train_scaled, s_train)\nprint(\"클래스 :\", wrong.classes_)",
+     "cmd": "from sklearn.linear_model import LogisticRegression\n\ny_score = df[\"score\"]\nXs_train, Xs_test, s_train, s_test = train_test_split(X, y_score, test_size=0.3, random_state=42)\nscaler_s = StandardScaler()\nXs_train_scaled = scaler_s.fit_transform(Xs_train)\n\nwrong = LogisticRegression(max_iter=1000)\nwrong.fit(Xs_train_scaled, s_train)\nprint(\"클래스 :\", wrong.classes_)",
      "out": [
       "클래스 : [47 52 60 73 76 77 87]"
      ]
     },
     {
-     "cmd": "new = pd.DataFrame([[4, 7, 5]], columns=X.columns)\nprint(wrong.predict(scaler.transform(new)))",
+     "cmd": "new = pd.DataFrame([[4, 7, 5]], columns=X.columns)\nprint(wrong.predict(scaler_s.transform(new)))",
      "out": [
       "[52]"
      ]
@@ -743,7 +743,7 @@
   {
    "id": "x-practice",
    "page": 35,
-   "title": "연습을 몇 번 더 하면",
+   "title": "문제를 몇 개 풀면",
    "part": "6 · 실제 상황",
    "steps": [
     {
@@ -774,14 +774,14 @@
      ]
     },
     {
-     "cmd": "for practice in range(5, 11):\n    one = pd.DataFrame([[4, 7, practice]], columns=X.columns)\n    p = model.predict_proba(scaler.transform(one))[0, 1]\n    print(f\"연습 {practice:2}번: {p:.2%}\", \"합격\" if p >= 0.5 else \"불합격\")",
+     "cmd": "for practice in range(5, 11):\n    one = pd.DataFrame([[4, 7, practice]], columns=X.columns)\n    p = model.predict_proba(scaler.transform(one))[0, 1]\n    print(f\"문제 {practice:2}개: {p:.2%}\", \"합격\" if p >= 0.5 else \"불합격\")",
      "out": [
-      "연습  5번: 48.37% 불합격",
-      "연습  6번: 50.96% 합격",
-      "연습  7번: 53.54% 합격",
-      "연습  8번: 56.11% 합격",
-      "연습  9번: 58.64% 합격",
-      "연습 10번: 61.13% 합격"
+      "문제  5개: 48.37% 불합격",
+      "문제  6개: 50.96% 합격",
+      "문제  7개: 53.54% 합격",
+      "문제  8개: 56.11% 합격",
+      "문제  9개: 58.64% 합격",
+      "문제 10개: 61.13% 합격"
      ]
     }
    ]
@@ -828,12 +828,12 @@
      ]
     },
     {
-     "cmd": "for practice in [8, 32, 60, 100]:\n    one = pd.DataFrame([[4, 7, practice]], columns=X.columns)\n    p = model.predict_proba(scaler.transform(one))[0, 1]\n    print(f\"연습 {practice:3}번: {p:.2%}\")",
+     "cmd": "for practice in [8, 32, 60, 100]:\n    one = pd.DataFrame([[4, 7, practice]], columns=X.columns)\n    p = model.predict_proba(scaler.transform(one))[0, 1]\n    print(f\"문제 {practice:3}개: {p:.2%}\")",
      "out": [
-      "연습   8번: 56.11%",
-      "연습  32번: 93.89%",
-      "연습  60번: 99.64%",
-      "연습 100번: 99.99%"
+      "문제   8개: 56.11%",
+      "문제  32개: 93.89%",
+      "문제  60개: 99.64%",
+      "문제 100개: 99.99%"
      ]
     }
    ]

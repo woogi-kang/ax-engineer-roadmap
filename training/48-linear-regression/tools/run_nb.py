@@ -140,7 +140,7 @@ table.head()''',
 print("그 제곱근:", ((errors ** 2).mean()) ** 0.5)''',
      '''base = np.full(len(y), y.mean())
 print("평균만 찍은 R2:", r2_score(y, base))
-print("1 - 모델 오차 / 평균 오차:", 1 - (errors ** 2).sum() / ((y - y.mean()) ** 2).sum())''',
+print("1 - 모델 오차² 합 / 평균 오차² 합:", 1 - (errors ** 2).sum() / ((y - y.mean()) ** 2).sum())''',
      'print("상관계수:", office["area"].corr(office["price"]))\nprint("상관계수 제곱:", office["area"].corr(office["price"]) ** 2)',
      'print(normal[14:20])',
      'office.loc[special]',
@@ -164,12 +164,12 @@ plt.show()''',
 print("=== notfit: fit 전에 predict", flush=True)
 run([IMPORTS, 'office = pd.read_csv("datasets/office.csv")', '''from sklearn.linear_model import LinearRegression
 
-model = LinearRegression()
+empty = LinearRegression()
 new = pd.DataFrame({"area": [33, 59]})
-model.predict(new)'''])
+empty.predict(new)'''])
 
 print("=== e-1d: X를 1차원으로", flush=True)
-run(CORE + ['model.fit(office["area"], office["price"])', 'model.fit(y, X)'])
+run(CORE + ['LinearRegression().fit(office["area"], office["price"])', 'LinearRegression().fit(y, X)'])
 
 print("=== e-pred: predict에 숫자만, 리스트로", flush=True)
 run(CORE + ['model.predict(33)', 'model.predict([[33], [59]])', 'model.predict(pd.DataFrame({"size": [33, 59]}))'])
@@ -214,7 +214,7 @@ print("10채 직선으로 300채:", round(r2_score(house["Price"], p_all), 2))''
 
 plt.figure(figsize=(8, 5))
 plt.scatter(house["SquareFeet"], house["Price"], alpha=0.4, label="전체 300채")
-plt.scatter(small["SquareFeet"], small["Price"], color="red", s=50, label="2015 이후 건축 10채")
+plt.scatter(small["SquareFeet"], small["Price"], color="red", s=50, label="2015년 뒤, 범죄율 45 미만 10채")
 plt.plot(line["SquareFeet"], hm.predict(line), color="blue", label="300채로 배운 직선")
 plt.plot(line["SquareFeet"], sm.predict(line), color="red", label="10채로 배운 직선")
 plt.xlabel("면적")
@@ -230,4 +230,5 @@ quote''',
 mae = mean_absolute_error(y, model.predict(X))
 quote["아래"] = (quote["예상 가격"] - mae).round(-1)
 quote["위"] = (quote["예상 가격"] + mae).round(-1)
-quote'''])
+quote''',
+            'print(((y - model.predict(X)).abs() <= mae).sum())'])

@@ -36,20 +36,6 @@
    ]
   },
   {
-   "id": "main-7",
-   "page": 3,
-   "title": "ml-basics에 scikit-learn을 넣고 새 노트북을 열어요",
-   "part": "들어가기",
-   "steps": [
-    {
-     "cmd": "model",
-     "out": [
-      "LinearRegression()"
-     ]
-    }
-   ]
-  },
-  {
    "id": "main-1",
    "page": 4,
    "title": "맨 위 세 셀: 불러오기, 한글 글꼴, office.csv 읽기",
@@ -105,6 +91,20 @@
      "cmd": "model.intercept_",
      "out": [
       "np.float64(4727.983834181516)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "main-7",
+   "page": 11,
+   "title": "model을 셀에 치면 어떤 모델인지 이름이 나와요",
+   "part": "2 · 학습하고 예측하기",
+   "steps": [
+    {
+     "cmd": "model",
+     "out": [
+      "LinearRegression()"
      ]
     }
    ]
@@ -376,13 +376,13 @@
      ]
     },
     {
-     "cmd": "model.fit(office[\"area\"], office[\"price\"])",
+     "cmd": "LinearRegression().fit(office[\"area\"], office[\"price\"])",
      "out": [
       "ValueError: Expected a 2-dimensional container but got <class 'pandas.Series'> instead. Pass a DataFrame containing a single row (i.e. single sample) or a single column (i.e. single feature) instead."
      ]
     },
     {
-     "cmd": "model.fit(y, X)",
+     "cmd": "LinearRegression().fit(y, X)",
      "out": [
       "ValueError: Expected a 2-dimensional container but got <class 'pandas.Series'> instead. Pass a DataFrame containing a single row (i.e. single sample) or a single column (i.e. single feature) instead."
      ]
@@ -460,7 +460,7 @@
      "out": []
     },
     {
-     "cmd": "from sklearn.linear_model import LinearRegression\n\nmodel = LinearRegression()\nnew = pd.DataFrame({\"area\": [33, 59]})\nmodel.predict(new)",
+     "cmd": "from sklearn.linear_model import LinearRegression\n\nempty = LinearRegression()\nnew = pd.DataFrame({\"area\": [33, 59]})\nempty.predict(new)",
      "out": [
       "NotFittedError: This LinearRegression instance is not fitted yet. Call 'fit' with appropriate arguments before using this estimator."
      ]
@@ -564,6 +564,12 @@
       "2    60  32670.0  30160.0  35180.0",
       "3    80  41980.0  39470.0  44490.0"
      ]
+    },
+    {
+     "cmd": "print(((y - model.predict(X)).abs() <= mae).sum())",
+     "out": [
+      "128"
+     ]
     }
    ]
   },
@@ -664,7 +670,7 @@
      ]
     },
     {
-     "cmd": "line = house[[\"SquareFeet\"]].sort_values(\"SquareFeet\")\n\nplt.figure(figsize=(8, 5))\nplt.scatter(house[\"SquareFeet\"], house[\"Price\"], alpha=0.4, label=\"전체 300채\")\nplt.scatter(small[\"SquareFeet\"], small[\"Price\"], color=\"red\", s=50, label=\"2015 이후 건축 10채\")\nplt.plot(line[\"SquareFeet\"], hm.predict(line), color=\"blue\", label=\"300채로 배운 직선\")\nplt.plot(line[\"SquareFeet\"], sm.predict(line), color=\"red\", label=\"10채로 배운 직선\")\nplt.xlabel(\"면적\")\nplt.ylabel(\"가격\")\nplt.legend()\nplt.show()",
+     "cmd": "line = house[[\"SquareFeet\"]].sort_values(\"SquareFeet\")\n\nplt.figure(figsize=(8, 5))\nplt.scatter(house[\"SquareFeet\"], house[\"Price\"], alpha=0.4, label=\"전체 300채\")\nplt.scatter(small[\"SquareFeet\"], small[\"Price\"], color=\"red\", s=50, label=\"2015년 뒤, 범죄율 45 미만 10채\")\nplt.plot(line[\"SquareFeet\"], hm.predict(line), color=\"blue\", label=\"300채로 배운 직선\")\nplt.plot(line[\"SquareFeet\"], sm.predict(line), color=\"red\", label=\"10채로 배운 직선\")\nplt.xlabel(\"면적\")\nplt.ylabel(\"가격\")\nplt.legend()\nplt.show()",
      "out": [],
      "note": "그림이 그려져요. 그림은 슬라이드에서 봐요."
     }

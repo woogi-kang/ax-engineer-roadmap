@@ -34,7 +34,7 @@
   {
    "id": "main-2",
    "page": 5,
-   "title": "학생 10명의 공부, 수면, 문제 풀이 수와 점수예요",
+   "title": "학생 10명의 공부 시간, 수면 시간, 푼 문제 수와 점수예요",
    "part": "들어가기",
    "steps": [
     {
@@ -367,14 +367,20 @@
   {
    "id": "main-15",
    "page": 25,
-   "title": "수면은 혼자 R² 0.08이지만, 세 열에 넣으면 0.94가 0.99로 올라요",
+   "title": "수면을 더하면 R²가 올라요. 그런데 뜻 없는 난수를 더해도 올라요",
    "part": "4 · 한 열 모델과 비교",
    "steps": [
     {
-     "cmd": "two_cols = [\"study_hours\", \"practice_count\"]\nm2 = LinearRegression()\nm2.fit(df[two_cols], y)\nprint(f\"수면 뺀 두 열 R2 {r2_score(y, m2.predict(df[two_cols])):.2f}\")\nprint(f\"세 열 R2 {r2_score(y, y_pred):.2f}\")",
+     "cmd": "two_cols = [\"study_hours\", \"practice_count\"]\nm2 = LinearRegression()\nm2.fit(df[two_cols], y)\nprint(f\"수면 뺀 두 열 R2 {r2_score(y, m2.predict(df[two_cols])):.4f}\")\nprint(f\"세 열 R2 {r2_score(y, y_pred):.4f}\")",
      "out": [
-      "수면 뺀 두 열 R2 0.94",
-      "세 열 R2 0.99"
+      "수면 뺀 두 열 R2 0.9383",
+      "세 열 R2 0.9900"
+     ]
+    },
+    {
+     "cmd": "import numpy as np\n\nrng = np.random.default_rng(42)\njunk = df[two_cols].copy()\njunk[\"random\"] = rng.normal(0, 1, 10)\nm3 = LinearRegression()\nm3.fit(junk, y)\nprint(f\"난수 더한 세 열 R2 {r2_score(y, m3.predict(junk)):.4f}\")",
+     "out": [
+      "난수 더한 세 열 R2 0.9449"
      ]
     }
    ]

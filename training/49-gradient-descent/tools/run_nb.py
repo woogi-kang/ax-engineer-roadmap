@@ -214,27 +214,27 @@ print("=== train: 학습률 비교", flush=True)
 run([IMPORTS, FONTCELL, DATA, TRAIN, ETAS, ETACHART, BIG], "eta")
 
 print("=== err-loss", flush=True)
-run([IMPORTS, DATA, 'sgd = SGDRegressor(loss="mse")\nsgd.partial_fit(X, y)'], "eloss")
+run([IMPORTS, DATA, 'bad = SGDRegressor(loss="mse")\nbad.partial_fit(X, y)'], "eloss")
 
 print("=== err-default: learning_rate를 빼면", flush=True)
-run([IMPORTS, DATA, '''sgd = SGDRegressor(loss="squared_error", eta0=0.01, shuffle=False, random_state=42)
+run([IMPORTS, DATA, '''slow = SGDRegressor(loss="squared_error", eta0=0.01, shuffle=False, random_state=42)
 for epoch in range(1000):
-    sgd.partial_fit(X, y)
-print(sgd.learning_rate)
-print("w =", round(sgd.coef_[0], 2), "| b =", round(sgd.intercept_[0], 2))
-print("MSE =", round(mean_squared_error(y, sgd.predict(X)), 2))'''], "edef")
+    slow.partial_fit(X, y)
+print(slow.learning_rate)
+print("w =", round(slow.coef_[0], 2), "| b =", round(slow.intercept_[0], 2))
+print("MSE =", round(mean_squared_error(y, slow.predict(X)), 2))'''], "edef")
 
 print("=== err-fit: partial_fit 대신 fit", flush=True)
-run([IMPORTS, DATA, '''sgd = SGDRegressor(loss="squared_error", learning_rate="constant", eta0=0.01,
-                   max_iter=1000, shuffle=False, random_state=42)
+run([IMPORTS, DATA, '''again = SGDRegressor(loss="squared_error", learning_rate="constant", eta0=0.01,
+                     max_iter=1000, shuffle=False, random_state=42)
 for epoch in range(3):
-    sgd.fit(X, y)
-    print(epoch + 1, "| w =", round(sgd.coef_[0], 2), "| b =", round(sgd.intercept_[0], 2), "| n_iter_ =", sgd.n_iter_)''',
-     '''sgd = SGDRegressor(loss="squared_error", learning_rate="constant", eta0=0.01,
-                   max_iter=1, shuffle=False, random_state=42)
+    again.fit(X, y)
+    print(epoch + 1, "| w =", round(again.coef_[0], 2), "| b =", round(again.intercept_[0], 2), "| n_iter_ =", again.n_iter_)''',
+     '''again = SGDRegressor(loss="squared_error", learning_rate="constant", eta0=0.01,
+                     max_iter=1, shuffle=False, random_state=42)
 for epoch in range(3):
-    sgd.fit(X, y)
-    print(epoch + 1, "| w =", round(sgd.coef_[0], 2), "| b =", round(sgd.intercept_[0], 2))'''], "efit")
+    again.fit(X, y)
+    print(epoch + 1, "| w =", round(again.coef_[0], 2), "| b =", round(again.intercept_[0], 2))'''], "efit")
 
 print("=== err-twice: 반복 셀을 두 번 실행", flush=True)
 run([IMPORTS, FONTCELL, DATA, SGD, LOOP, LOOP, 'history_df.head(3)', CURVE], "etwice")

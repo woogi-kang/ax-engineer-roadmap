@@ -132,31 +132,31 @@
     "htmlSha256": "2620d9e520b69f23b24ec28f76026d3e80831f7ee0f22151433d1f33be6939cb"
   },
   "45-numpy-pandas/numpy-pandas-slides.pdf": {
-    "htmlSha256": "2814d315640d9311a8002a3a29d54a0cb859d10fe7df2b8b16b427450b2b8be4"
+    "htmlSha256": "cc5bb2712cc2c599c05a3c79496a0d302cfa233e4cf9f5fdd596304fd42f7cd1"
   },
   "46-data-cleaning/data-cleaning-slides.pdf": {
-    "htmlSha256": "a5d11aacbbf65c9a30889692d3b0558d1e929034a1dc59765b7c9e91f7c07e02"
+    "htmlSha256": "f7cebe826a69aecf766a12d0921de273394584461e304d22c8361e16a094acd5"
   },
   "47-plot-data/plot-data-slides.pdf": {
-    "htmlSha256": "c16cd895209cb0ba68427eb5ae1eff8d151c2bd9bee2aa73a9603939c10fb61e"
+    "htmlSha256": "3979cc7ba062b5066fbc6effb1accdb2a5a7811fe6d1e816d36b2c4e36b898ce"
   },
   "48-linear-regression/linear-regression-slides.pdf": {
-    "htmlSha256": "63b9d9631773291ded04c70609497811fe0f4a11cb5da1ae6d4660a275f5c607"
+    "htmlSha256": "e4fbb12a8be3c2971256739d2f72cebf69c8c0738446ec3705dd1715b340240b"
   },
   "49-gradient-descent/gradient-descent-slides.pdf": {
-    "htmlSha256": "fee39bf989eb424cef9600d3aaeb06915eebac9946fe58f4993e6cf436a4f96b"
+    "htmlSha256": "df27f3ce93edd40d85d27fbe62f4ccd0e7703827dc1aa3f2e98ce69d32559e2f"
   },
   "50-multiple-regression/multiple-regression-slides.pdf": {
-    "htmlSha256": "aedafd6a40118fee1fa21d3891ea3077ce014094a4c68e475c26a911f874e422"
+    "htmlSha256": "587976fc2f9f139bf2e1627c5500c342e9e7ebcc4072ed5c8fd4317d973f77a9"
   },
   "51-train-test-split/train-test-split-slides.pdf": {
-    "htmlSha256": "818435e7e4b58a125541846c3a837afcf1c471a8393d4b28b464fce5c50b01e7"
+    "htmlSha256": "4d2101a1c9fa24e996eaedfca126c908ed6c72d271fcb81d1cc586fc44485c2e"
   },
   "52-face-knn/face-knn-slides.pdf": {
-    "htmlSha256": "abab116e46da297a659201a43f5f6461d37db603dc78f2dcd37467a7f58883fe"
+    "htmlSha256": "84bbbeb4db30aa7e1e395ad54bd926eda465493ab5afae88c4ec942f2cc40d15"
   },
   "53-logistic-regression/logistic-regression-slides.pdf": {
-    "htmlSha256": "65917da73d25eaf5f9634917fb6f8d1a5770f5e315e09e984ac192b27b3d6075"
+    "htmlSha256": "c90ff05ef1611edce79f7d0389c674a6ced7d114cddf296902ec91e5220529df"
   },
   "54-html-basics/html-basics-slides.pdf": {
     "htmlSha256": "59a4024f275a8876d8cf38bccf4f11245b08d4967b1fdd896a5764017c21eaeb"

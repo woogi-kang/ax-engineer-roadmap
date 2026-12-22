@@ -158,34 +158,37 @@ study_hours     혼자 기울기  8.90 | R2 0.87
 sleep_hours     혼자 기울기  3.29 | R2 0.08
 practice_count  혼자 기울기  1.54 | R2 0.87
 
---- [17] 'two_cols = ["study_hours", "practice_count"]\nm2 = LinearRegression()\nm2.fit(df[two_cols], y)\nprint(f"수면 뺀 두 열 R2 {r2_score(y, m2.predict(df[two_cols])):.2f}")\nprint(f"세 열 R2 {r2_score(y, y_pred):.2f}")'
-수면 뺀 두 열 R2 0.94
-세 열 R2 0.99
+--- [17] 'two_cols = ["study_hours", "practice_count"]\nm2 = LinearRegression()\nm2.fit(df[two_cols], y)\nprint(f"수면 뺀 두 열 R2 {r2_score(y, m2.predict(df[two_cols])):.4f}")\nprint(f"세 열 R2 {r2_score(y, y_pred):.4f}")'
+수면 뺀 두 열 R2 0.9383
+세 열 R2 0.9900
 
---- [18] 'plan = pd.DataFrame({\n    "study_hours":    [2, 3, 2, 2],\n    "sleep_hours":    [6, 6, 7, 6],\n    "practice_count": [15, 15, 15, 25]\n})\npred = model.predict(plan)\nplan["예상 점수"] = pred.round(1)\nplan'
+--- [18] 'import numpy as np\n\nrng = np.random.default_rng(42)\njunk = df[two_cols].copy()\njunk["random"] = rng.normal(0, 1, 10)\nm3 = LinearRegression()\nm3.fit(junk, y)\nprint(f"난수 더한 세 열 R2 {r2_score(y, m3.predict(junk)):.4f}")'
+난수 더한 세 열 R2 0.9449
+
+--- [19] 'plan = pd.DataFrame({\n    "study_hours":    [2, 3, 2, 2],\n    "sleep_hours":    [6, 6, 7, 6],\n    "practice_count": [15, 15, 15, 25]\n})\npred = model.predict(plan)\nplan["예상 점수"] = pred.round(1)\nplan'
    study_hours  sleep_hours  practice_count  예상 점수
 0            2            6              15   54.8
 1            3            6              15   60.6
 2            2            7              15   57.5
 3            2            6              25   61.2
---- [19] 'table = df.copy()\ntable["예측"] = y_pred.round(1)\ntable["오차"] = (table["score"] - table["예측"]).round(1)\ntable["오차 크기"] = table["오차"].abs()\ntable.sort_values(by="오차 크기", ascending=False).head(3)'
+--- [20] 'table = df.copy()\ntable["예측"] = y_pred.round(1)\ntable["오차"] = (table["score"] - table["예측"]).round(1)\ntable["오차 크기"] = table["오차"].abs()\ntable.sort_values(by="오차 크기", ascending=False).head(3)'
    study_hours  sleep_hours  practice_count  score    예측   오차  오차 크기
 1            2            8              15     58  60.2 -2.2    2.2
 9            1            8               8     52  50.0  2.0    2.0
 8            4            6              32     79  77.2  1.8    1.8
---- [20] 'print("공부 1시간:", model.coef_[0].round(2))\nprint("수면 1시간:", model.coef_[1].round(2))\nprint("문제 1개:", model.coef_[2].round(2))'
+--- [21] 'print("공부 1시간:", model.coef_[0].round(2))\nprint("수면 1시간:", model.coef_[1].round(2))\nprint("문제 1개:", model.coef_[2].round(2))'
 공부 1시간: 5.8
 수면 1시간: 2.68
 문제 1개: 0.63
 
---- [21] 'X.head(3)'
+--- [22] 'X.head(3)'
    study_hours  sleep_hours  practice_count
 0            1            6              10
 1            2            8              15
 2            3            5              20
---- [22] 'model.coef_.shape'
+--- [23] 'model.coef_.shape'
 (3,)
---- [23] 'new'
+--- [24] 'new'
    study_hours  sleep_hours  practice_count
 0            3            7              20
 === heat-nov: vmin, vmax 없이

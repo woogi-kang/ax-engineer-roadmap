@@ -147,8 +147,16 @@ for col in cols:
 NOSLEEP = '''two_cols = ["study_hours", "practice_count"]
 m2 = LinearRegression()
 m2.fit(df[two_cols], y)
-print(f"수면 뺀 두 열 R2 {r2_score(y, m2.predict(df[two_cols])):.2f}")
-print(f"세 열 R2 {r2_score(y, y_pred):.2f}")'''
+print(f"수면 뺀 두 열 R2 {r2_score(y, m2.predict(df[two_cols])):.4f}")
+print(f"세 열 R2 {r2_score(y, y_pred):.4f}")'''
+RANDOM = '''import numpy as np
+
+rng = np.random.default_rng(42)
+junk = df[two_cols].copy()
+junk["random"] = rng.normal(0, 1, 10)
+m3 = LinearRegression()
+m3.fit(junk, y)
+print(f"난수 더한 세 열 R2 {r2_score(y, m3.predict(junk)):.4f}")'''
 PLAN = '''plan = pd.DataFrame({
     "study_hours":    [2, 3, 2, 2],
     "sleep_hours":    [6, 6, 7, 6],
@@ -174,7 +182,7 @@ model.predict(more).round(2)'''
 # Same order as the pages of the deck, so the cell numbers on the slides are the numbers a student gets.
 # The last four cells are not numbered on the slides.
 print("=== main: multi.ipynb, 덱의 쪽 순서 그대로", flush=True)
-run([IMPORTS, FONTCELL, DATA, ONE, AXES, SCATTER, CORR, HEAT, XY, FIT, MORE, PRED, HAND, SCORE, TRUEPRED, EACH, NOSLEEP, PLAN, ERRT,
+run([IMPORTS, FONTCELL, DATA, ONE, AXES, SCATTER, CORR, HEAT, XY, FIT, MORE, PRED, HAND, SCORE, TRUEPRED, EACH, NOSLEEP, RANDOM, PLAN, ERRT,
      COEF, 'X.head(3)', 'model.coef_.shape', 'new'], "main", first=0)
 
 print("=== heat-nov: vmin, vmax 없이", flush=True)
