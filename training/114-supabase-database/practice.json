@@ -134,6 +134,7 @@
    "steps": [
     {
      "cmd": "git diff --stat s112 s114-move",
+     "note": "s112와 s114-move는 강의 저장소에만 있는 태그예요. 내 폴더에서는 git status --short로 바뀐 파일을 봐요.",
      "out": [
       " .env.example      |   4 ++",
       " data/menus.json   |   6 --",

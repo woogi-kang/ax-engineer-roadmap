@@ -1,6 +1,6 @@
 -- Storage 정책. 버킷 두 개(menu-images 공개, receipts 비공개)는 대시보드 Storage에서 먼저 만들어요.
 
--- 로그인한 사람은 menu-images에 사진을 올려요
+-- 로그인한 사람은 menu-images에 사진을 올려요. 손님도 들어가니 실습 4에서 사장님만으로 좁혀요
 create policy "로그인하면 메뉴 사진을 올려요"
 on storage.objects for insert to authenticated
 with check (bucket_id = 'menu-images');

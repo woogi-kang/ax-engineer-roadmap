@@ -196,7 +196,7 @@ o.append(tag(170, tcy(1), "rowCount: 줄 수", GR, 3, 24))
 o.append(tint(4, 96 + 20, tcy(3) - 15, 920, 30, DATC, 0.25))
 o.append(tag(1040, tcy(3), "열 이름 그대로 sold_out", DATC, 4, 24))
 o.append(why("--env-file=.env.local은 Node가 이 파일 값을 process.env에 넣게 해요"))
-W("min5", o, "Next에 넣기 전에 연결이 되는지 작은 스크립트로 먼저 봐요. next-cafe 맨 위에 try.mjs를 만들어요. 3번째 줄에서 pg의 Pool을 만들고 connectionString으로 process.env.DATABASE_URL을 줘요. 5번째 줄의 pool.query가 SQL을 보내고 결과를 기다려요. 결과의 rowCount는 줄 수이고 rows는 줄마다 객체 하나인 배열이에요. 마지막 pool.end는 연결을 닫아서 스크립트가 끝나게 해요. node는 Next와 달리 .env.local을 저절로 읽지 않아서 --env-file=.env.local을 붙여 실행해요. 4가 찍히고 네 줄이 나왔어요. 객체의 키는 SQL의 열 이름 그대로라서 sold_out이에요. 이 점이 잠시 뒤에 문제가 돼요. 확인이 끝나면 try.mjs는 지워도 돼요." + TERM)
+W("min5", o, "Next에 넣기 전에 연결이 되는지 작은 스크립트로 먼저 봐요. next-cafe 맨 위에 try.mjs를 만들어요. 3번째 줄에서 pg의 Pool을 만들고 connectionString으로 process.env.DATABASE_URL을 줘요. 5번째 줄의 pool.query가 SQL을 보내고 결과를 기다려요. 결과의 rowCount는 줄 수이고 rows는 줄마다 객체 하나인 배열이에요. 마지막 pool.end는 연결을 닫아서 스크립트가 끝나게 해요. node는 Next와 달리 .env.local을 저절로 읽지 않아서 --env-file=.env.local을 붙여 실행해요. 4가 찍히고 네 줄이 나왔어요. 객체의 키는 SQL의 열 이름 그대로라서 sold_out이에요. 이 점이 잠시 뒤에 문제가 돼요. try.mjs는 19쪽과 27쪽에서 한 번씩 더 실행하니 이 강의를 마칠 때 지워요." + TERM)
 
 o = [sec("min6")] + head(P2, "lib/db.ts: 서버 전용 Pool을 하나만 만들어 나눠 써요")
 E = ed(code("s114_lib_db.ts"), 96, 196, 1120, 24, "db.ts", path="next-cafe › lib › db.ts")
@@ -225,7 +225,7 @@ o.append(f'<div{rise(4)} style="position:absolute;left:1150px;top:{196 + bh + 34
          + p(f"font-size:26px;color:{INK}", f'DB가 준 키 {mono("sold_out: true", DATC)}')
          + p(f"font-size:26px;color:{INK}", f'화면이 읽는 키 {mono("menu.soldOut", NXS)} 는 {mono("undefined", ERRC)}') + '</div>')
 o.append(why("pool.query&lt;Menu&gt;는 타입을 붙여 줄 뿐, 열 이름이 맞는지는 보지 않아요"))
-W("min7", o, "data/menus.ts에서 getMenus의 마지막 줄만 바꿔 봤어요. menus.json을 읽던 자리에 pool.query로 select를 보내고, pool.query 옆에 <Menu>를 붙여 rows를 Menu 배열로 돌려줘요. tsc --noEmit은 아무 오류도 내지 않아요. 그런데 /menu를 열면 라떼가 품절인데도 주문 버튼이 보여요. try.mjs에서 봤듯이 DB가 주는 키는 sold_out이에요. 화면은 menu.soldOut을 읽는데 그런 키는 없어서 undefined가 되고, 품절이 아닌 것으로 보여요. pool.query<Menu>의 <Menu>는 TypeScript에게 이렇게 믿으라고 알려 줄 뿐이고, 실제 열 이름을 확인하지 않아요. 그래서 타입 검사는 통과하고 화면만 틀려요. 이런 잘못은 실제 화면을 열어 봐야 찾을 수 있어요." + SHOT + TERM)
+W("min7", o, "data/menus.ts에서 getMenus의 마지막 줄만 바꿔 봤어요. 화면은 파일의 가운데부터예요. 맨 위에서 pool과 cacheLife, cacheTag를 가져오는 줄까지 든 전체 코드는 README 실습 5에 있어요. menus.json을 읽던 자리에 pool.query로 select를 보내고, pool.query 옆에 <Menu>를 붙여 rows를 Menu 배열로 돌려줘요. tsc --noEmit은 아무 오류도 내지 않아요. 그런데 /menu를 열면 라떼가 품절인데도 주문 버튼이 보여요. try.mjs에서 봤듯이 DB가 주는 키는 sold_out이에요. 화면은 menu.soldOut을 읽는데 그런 키는 없어서 undefined가 되고, 품절이 아닌 것으로 보여요. pool.query<Menu>의 <Menu>는 TypeScript에게 이렇게 믿으라고 알려 줄 뿐이고, 실제 열 이름을 확인하지 않아요. 그래서 타입 검사는 통과하고 화면만 틀려요. 이런 잘못은 실제 화면을 열어 봐야 찾을 수 있어요." + SHOT + TERM)
 
 o = [sec("min8")] + head(P2, "toMenu 한 곳에서 sold_out을 soldOut으로 옮겨 담아요")
 E = ed(code("s114_data_menus.ts", 12, 30), 96, 196, 900, 22, "menus.ts", path="next-cafe › data › menus.ts", start=13)
@@ -302,7 +302,7 @@ xh, ys, xhh = explorer(1160, 196, 664, EXP, 24, title="바뀌지 않은 파일",
 o.append(f'<div{rise(3)}>{xh}</div>')
 o.append(note(1160, 196 + xhh + 30, 664, f'모두 {mono("getMenus", NXS)}, {mono("addMenu", NXS)}, {mono("toggleMenuSoldOut", NXS)}를 이름 그대로 불러요.', INK, 26, rise(3)))
 o.append(caption(196 + tth + 40, "함수 이름과 돌려주는 Menu 모양을 지켰더니, 저장하는 곳이 바뀐 것을 부르는 쪽은 몰라요", 4, INK, 30, 96, 1000))
-W("p3pages", o, "Next.js 19강과 2강을 git diff --stat으로 비교했어요. 바뀐 파일은 .env.example, data/menus.ts, 새로 만든 db/menus.sql과 lib/db.ts, 그리고 설치 때문에 바뀐 package.json과 package-lock.json이에요. data/menus.json은 이제 쓰지 않아서 지웠어요. app 아래 파일은 목록에 하나도 없어요. /menu 페이지, 메뉴 상세, /admin 화면과 서버 액션, /api/menus Route Handler, 키오스크 화면 모두 getMenus, addMenu, toggleMenuSoldOut을 예전 이름 그대로 불러요. 함수 이름과 돌려주는 Menu 모양을 지켰기 때문에, 데이터가 파일에서 데이터베이스로 옮겨 간 것을 부르는 쪽은 알 필요가 없어요. 데이터를 다루는 코드를 data 폴더에 모아 둔 덕분이에요. 주문은 이번 강의에서 그대로 JSON 파일에 둬요." + TERM + " package-lock.json 줄의 + 표시는 길어서 잘라 옮겼어요.")
+W("p3pages", o, "Next.js 19강과 2강을 git diff --stat으로 비교했어요. s112와 s114-move는 강의 저장소에만 있는 태그라서 내 폴더에서는 없는 이름이라는 오류가 나요. 내가 바꾼 파일은 git status --short로 봐요. 바뀐 파일은 .env.example, data/menus.ts, 새로 만든 db/menus.sql과 lib/db.ts, 그리고 설치 때문에 바뀐 package.json과 package-lock.json이에요. data/menus.json은 이제 쓰지 않아서 지웠어요. app 아래 파일은 목록에 하나도 없어요. /menu 페이지, 메뉴 상세, /admin 화면과 서버 액션, /api/menus Route Handler, 키오스크 화면 모두 getMenus, addMenu, toggleMenuSoldOut을 예전 이름 그대로 불러요. 함수 이름과 돌려주는 Menu 모양을 지켰기 때문에, 데이터가 파일에서 데이터베이스로 옮겨 간 것을 부르는 쪽은 알 필요가 없어요. 데이터를 다루는 코드를 data 폴더에 모아 둔 덕분이에요. 주문은 이번 강의에서 그대로 JSON 파일에 둬요." + TERM + " package-lock.json 줄의 + 표시는 길어서 잘라 옮겼어요.")
 
 o = [sec("p3del")] + head(P3, "메뉴 지우기: deleteMenu는 delete 한 문장, 버튼은 form 하나예요")
 E = ed(code("s114_data_menus.ts", 61, 69), 96, 196, 1000, 22, "menus.ts", path="next-cafe › data › menus.ts", start=62)

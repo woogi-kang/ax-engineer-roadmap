@@ -162,7 +162,7 @@ DATABASE_URL=postgresql://postgres.[PROJECT-REF]:[YOUR-PASSWORD]@[POOLER-HOST]:6
 
 ### 5. `try.mjs`로 먼저 읽고, `lib/db.ts`와 `data/menus.ts` 바꾸기
 
-Next에 넣기 전에 next-cafe 맨 위에 `try.mjs`를 만들어 연결을 확인해요. 확인이 끝나면 지워요.
+Next에 넣기 전에 next-cafe 맨 위에 `try.mjs`를 만들어 연결을 확인해요. 19쪽과 27쪽에서 한 번씩 더 실행하니 이 강의를 마칠 때 지워요.
 
 ```js
 import { Pool } from "pg";
@@ -261,7 +261,7 @@ export async function toggleMenuSoldOut(id: number): Promise<Menu> {
 
 `/menu`에서 라떼에 품절 표시가 붙는지 보고, `/admin`에서 바닐라라떼(6000원)를 추가해요. SQL Editor에서 `select id, name, price, sold_out from menus order by id;`를 실행하면 5번 줄에 바닐라라떼가 있어요.
 
-`/admin`에서 모카의 품절 버튼을 누르면 3번 줄의 `sold_out`이 `t`로 바뀌어요. 같은 표를 publishable 키로 Data API에 물어볼 수도 있어요. 따라 치지 않아도 돼요.
+`/admin`에서 모카의 품절 버튼을 누르면 3번 줄의 `sold_out`이 `t`로 바뀌어요. 확인했으면 한 번 더 눌러 `판매 중`으로 되돌려요. 다음 강의에서 모카를 주문해요. 같은 표를 publishable 키로 Data API에 물어볼 수도 있어요. 따라 치지 않아도 돼요.
 
 ```bash
 URL=https://[PROJECT-REF].supabase.co
@@ -368,7 +368,7 @@ Error: Failed to collect page data for /api/menus
 - SQL Editor와 Table Editor 화면(6~7쪽)은 로컬 Studio예요. 프로젝트 이름 자리와 왼쪽 메뉴 일부가 클라우드 대시보드와 달라요.
 - 데이터베이스 비밀번호와 키는 로컬 기본값이어도 앞부분만 남기고 가렸어요(`pos•••••`, `sb_publishable_…`). `capture.sh` 10단계의 sed가 `tools/out/`으로 옮기면서 가려요. 비밀번호는 `DBPW` 환경 변수로 넘겨요.
 - 터미널 장면은 실제 출력에서 필요한 줄만 옮겼어요. `npm install`의 `npm warn` 줄, 긴 오류의 나머지 줄, `git diff --stat`의 `package-lock.json` 줄의 `+` 표시는 잘랐고, `NEXT_PUBLIC_` 장면의 grep 결과는 한 줄을 두 줄로 나눠 옮겼어요.
-- 18쪽의 Pool 개수는 `lib/db.ts`에 `console.log("새 Pool을 만들어요")`를 잠깐 넣고, dev를 켠 채 파일을 네 번 저장하며 `/admin`의 품절 버튼을 누른 로그예요(없을 때 10번, 있을 때 2번). 있을 때도 2번인 것은 dev 서버가 주 스레드와 작업 스레드에서 `lib/db.ts`를 한 번씩 불러오고, `globalThis`가 스레드마다 따로 있기 때문이에요(Next.js 16.5.1에서 `threadId`를 찍어 확인, 2026-12-23). `console.log`를 넣은 자리는 기록하지 않았어요. 있을 때도 0이 아니라 2번인 까닭은 확인하지 않았어요.
+- 18쪽의 Pool 개수는 `lib/db.ts`에 `console.log("새 Pool을 만들어요")`를 잠깐 넣고, dev를 켠 채 파일을 네 번 저장하며 `/admin`의 품절 버튼을 누른 로그예요(없을 때 10번, 있을 때 2번). 있을 때도 2번인 것은 dev 서버가 주 스레드와 작업 스레드에서 `lib/db.ts`를 한 번씩 불러오고, `globalThis`가 스레드마다 따로 있기 때문이에요(Next.js 16.5.1에서 `threadId`를 찍어 확인, 2026-12-23). `console.log`를 넣은 자리는 기록하지 않았어요.
 - 23쪽의 틀린 비밀번호는 dev를 켠 채 값만 바꾸면 옛 Pool이 남아 그대로 저장돼서, dev를 다시 켠 뒤의 로그와 화면을 썼어요.
 - 로컬 Data API는 키를 검사하지 않아서 키 없이 물어도 `[]`가 와요. 19쪽은 publishable 키를 붙인 요청만 보여 줘요.
 - 28쪽의 Connect 창은 강사 계정에서 2026-12-15에 찍었어요. 프로젝트 ID는 모자이크로 가렸어요.

@@ -165,7 +165,7 @@ location: /login
 - [components/LoginForm.tsx](./src/components/LoginForm.tsx): Next.js 12강처럼 `useActionState`를 두 번 쓰고, 로그인 버튼과 가입하기 버튼에 각각 `formAction`을 달아요. 폼은 하나인데 버튼마다 다른 Action이 불려요. [app/login/page.tsx](./src/app/login/page.tsx)가 이 폼을 보여 줘요.
 - [components/UserMenu.tsx](./src/components/UserMenu.tsx): `getClaims`의 `email`이 있으면 이메일과 로그아웃 버튼을, 없으면 로그인 링크를 보여 줘요. [app/layout.tsx](./src/app/layout.tsx)의 메뉴 줄에 `내 주문` 링크와 `<Suspense fallback={null}><UserMenu /></Suspense>`를 더해요.
 
-`/login`에서 `a@example.com`과 6자 이상 비밀번호로 가입하면 바로 로그인되고 `/my-orders`로 가요. 위쪽 메뉴에 이메일과 로그아웃 버튼이 보여요.
+`/login`에서 `a@example.com`과 6자 이상 비밀번호로 가입하면 바로 로그인되고 `/my-orders`로 가요. 그 화면은 실습 6에서 만들어서 지금은 404 화면("없는 주소예요.")이 나와요. 위쪽 메뉴에 이메일과 로그아웃 버튼이 보이면 로그인된 거예요.
 
 ### 5. 주문 표와 `data/orders.ts`
 
