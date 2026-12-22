@@ -107,7 +107,7 @@ margin      바깥 여백: 색이 없고, 위아래는 겹쳐요
    }
    ```
 
-4. 머리, 본문, 바닥을 가운데 좁은 칼럼으로 놓고, width 계산을 padding과 border까지 포함해요.
+4. 머리, 본문, 바닥을 가운데 좁은 칼럼으로 놓고, width 계산을 padding과 border까지 포함해요. F5로 연 Chrome 창을 900px보다 넓게 두고 봐요. 창이 720px보다 좁으면 칼럼이 창을 꽉 채워서 가운데로 온 것이 안 보여요.
 
    ```css
    * {
@@ -138,7 +138,7 @@ margin      바깥 여백: 색이 없고, 위아래는 겹쳐요
    }
    ```
 
-6. Live Preview 화면에서 F12를 누르고 Elements에서 `article`을 골라 오른쪽 아래 박스 그림의 숫자를 읽어 봐요. 위 규칙대로면 테두리 2, 안쪽 여백 위아래 16 좌우 20, 아래 바깥 여백 16이에요.
+6. F5로 연 Chrome에서 F12를 누르고 Elements에서 `article`을 골라 오른쪽 아래 박스 그림의 숫자를 읽어 봐요. 위 규칙대로면 테두리 2, 안쪽 여백 위아래 16 좌우 20, 아래 바깥 여백 16이에요.
 
 완성한 모양은 [examples/profile/style.css](examples/profile/style.css)이고, 같은 규칙에 색만 바꾼 카페 하루는 [examples/cafe-site/style.css](examples/cafe-site/style.css)예요. 단계마다 화면이 어떻게 바뀌는지는 [tools/stages](tools/stages)의 `s0.css`부터 `s6.css`를 같은 순서로 열어 보면 돼요.
 

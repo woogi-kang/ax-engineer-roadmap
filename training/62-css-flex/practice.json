@@ -97,7 +97,7 @@
       "part": "4 · 프로필에 적용하기",
       "title": "사진 옆 글을 가운데로",
       "goal": "글이 동그라미 위쪽에 붙어 있어요. .intro에 align-items: center;를 더해 보세요. 글이 동그라미 가운데 높이로 내려와요.",
-      "code": "<style>\n  .intro {\n    display: flex;\n    gap: 24px;\n  }\n  .photo {\n    width: 120px;\n    height: 120px;\n    flex: none;\n    border-radius: 50%;\n    background-color: #2459c9;\n  }\n</style>\n<div class=\"intro\">\n  <div class=\"photo\"></div>\n  <p>파이썬과 SQL을 배우고 있어요.</p>\n</div>\n"
+      "code": "<style>\n  .intro {\n    display: flex;\n    gap: 24px;\n  }\n  .photo {\n    width: 120px;\n    height: 120px;\n    flex: none; /* 자리가 좁아도 줄어들지 않게 해요 */\n    border-radius: 50%;\n    background-color: #2459c9;\n  }\n</style>\n<div class=\"intro\">\n  <div class=\"photo\"></div>\n  <p>파이썬과 SQL을 배우고 있어요.</p>\n</div>\n"
     },
     {
       "id": "c62m",
