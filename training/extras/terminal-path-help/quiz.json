@@ -25,21 +25,21 @@
         },
         {
           "id": "m2",
-          "q": "`~/Documents`에서 `cd ~/practice/hello-uv`로 한 번에 옮겼어요. 이어서 `cd -`를 두 번 치면 어디에 있나요?",
+          "q": "`~/practice/hello-uv`에서 `cd ~/Documents`로 한 번에 옮겼어요. 이어서 `cd -`를 두 번 치면 어디에 있나요?",
           "choices": [
             "`~/practice/hello-uv`",
             "`~/Documents`",
             "`~/practice`",
             "`~`"
           ],
-          "answer": 0,
+          "answer": 1,
           "notes": [
-            "",
             "한 번만 쳤을 때의 위치예요. 두 번째 `cd -`가 다시 돌려보내요.",
+            "",
             "바로 위 폴더로 가는 건 `cd ..`이에요. `cd -`는 방금 있던 폴더로 가요.",
             "`cd -`는 더 옛날 자리로 거슬러 가지 않아요. 바로 전 한 곳만 기억해요."
           ],
-          "explain": "`cd -`는 바로 전 폴더 한 곳만 기억해요. 첫 번째에 `~/Documents`로, 두 번째에 `~/practice/hello-uv`로 돌아와 두 폴더를 오가요.",
+          "explain": "`cd -`는 바로 전 폴더 한 곳만 기억해요. 첫 번째에 `~/practice/hello-uv`로, 두 번째에 `~/Documents`로 돌아와 두 폴더를 오가요.",
           "page": 9
         },
         {
@@ -72,7 +72,7 @@
           "code": "~ $ uv run report.py\nerror: Failed to spawn: report.py\n  cause: No such file or directory (os error 2)",
           "choices": [
             "`uv add report.py`로 파일을 넣어요",
-            "`pwd`와 `ls`로 `report.py`가 있는 폴더인지 봐요",
+            "`pwd`와 `ls`로 지금 폴더부터 봐요",
             "uv를 지우고 다시 설치해요",
             "`git init`으로 저장소를 만들어요"
           ],
@@ -83,7 +83,7 @@
             "uv는 실행됐어요. 파일을 못 찾았다고 uv가 알려 준 거예요.",
             "저장소인지는 상관없어요. uv는 지금 폴더에서 `report.py`를 찾아요."
           ],
-          "explain": "프롬프트가 `~`라 홈 폴더에서 쳤어요. 명령 뒤의 파일 이름은 지금 폴더에서 찾아요. 명령을 고치기 전에 위치와 안에 든 것부터 보고, 파일이 있는 폴더로 `cd`해요.",
+          "explain": "프롬프트가 `~`이니 홈 폴더에서 친 거예요. 명령 뒤의 파일 이름은 지금 폴더에서 찾아요. 명령을 고치기 전에 위치와 안에 든 것부터 보고, 파일이 있는 폴더로 `cd`해요.",
           "page": 13
         },
         {

@@ -8,7 +8,7 @@
           "q": "lee가 kim의 프로젝트를 clone해서 `python3 main.py`로 바로 실행했더니 `ModuleNotFoundError`가 났어요. 왜 그런가요?",
           "choices": [
             "clone할 때 main.py가 빠졌어요",
-            "fastapi는 kim 컴퓨터의 가상환경에만 있고 GitHub에는 올라가지 않아요",
+            "fastapi는 kim 컴퓨터의 가상환경에만 있어요",
             "lee 컴퓨터의 파이썬이 main.py를 읽지 못해요",
             ".gitignore가 main.py를 막았어요"
           ],
@@ -27,7 +27,7 @@
           "q": "report.py를 실행했더니 아래 오류가 나왔어요. 무엇을 알려 주나요?",
           "code": "Traceback (most recent call last):\n  File \"/home/park/sales/report.py\", line 3, in <module>\n    import requests\nModuleNotFoundError: No module named 'requests'",
           "choices": [
-            "3번 줄에서 쓰려는 `requests`가 이 파이썬에 없어요",
+            "3번 줄의 `requests`가 이 파이썬에 없어요",
             "report.py 파일을 찾지 못했어요",
             "report.py의 1번 줄이 잘못됐어요",
             "이 컴퓨터에 파이썬이 없어요"
@@ -180,7 +180,7 @@
             "`uv init`으로 프로젝트 만들기",
             "`git init`으로 저장소 만들기",
             "`cd`로 폴더에 들어오기",
-            "`uv run`이나 `uv add`를 한 번이라도 치기"
+            "`uv run`이나 `uv add` 치기"
           ],
           "answer": 3,
           "notes": [
@@ -519,7 +519,7 @@
             "`uv sync`가 requests를 설치해서 잘 실행돼요",
             "`git pull origin main`부터 거절돼요",
             "`uv run`이 `import requests`를 보고 저절로 설치해요",
-            "`ModuleNotFoundError: No module named 'requests'`가 나요"
+            "requests를 찾지 못해 `ModuleNotFoundError`가 나요"
           ],
           "answer": 3,
           "notes": [

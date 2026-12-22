@@ -29,7 +29,7 @@
           "choices": [
             "`git config --global pull.rebase false`를 쳐요",
             "`git pull origin main` 뒤에 다시 push해요",
-            "`github.com/kim/team-intro/invitations`에서 Accept invitation을 눌러요",
+            "초대 페이지에서 Accept invitation을 눌러요",
             "kim에게 레포를 Public으로 바꿔 달라고 해요"
           ],
           "answer": 2,
@@ -136,7 +136,7 @@
           "choices": [
             "pull 설정이 없어서 멈췄어요",
             "초대를 수락하지 않아서 거절됐어요",
-            "같은 줄을 둘 다 고쳐서 Git이 하나를 고를 수 없어요",
+            "같은 줄을 둘 다 고쳐서 합치다 멈췄어요",
             "kim의 커밋이 GitHub에서 지워졌어요"
           ],
           "answer": 2,
@@ -216,7 +216,7 @@
           "id": "r2",
           "q": "한 번 작업할 때 도는 순서로 맞는 것은 무엇인가요?",
           "choices": [
-            "`git push origin main`, 파일 고치기, `git add 파일`, `git commit -m \"...\"`",
+            "`git push origin main`, 파일 고치기, `git add 파일`, `git commit -m \"...\"`, `git pull origin main`",
             "파일 고치기, `git commit -m \"...\"`, `git add 파일`, `git pull origin main`",
             "`git pull origin main`, 파일 고치기, `git add 파일`, `git commit -m \"...\"`, `git push origin main`",
             "`git clone 주소`, `git push origin main`, `git pull origin main`"

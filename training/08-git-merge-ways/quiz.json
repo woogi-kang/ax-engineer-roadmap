@@ -89,7 +89,7 @@
           "id": "g3",
           "q": "squash로 합친 뒤 `git branch -d feature/login-button`을 치면 `error: the branch 'feature/login-button' is not fully merged.`가 나와요. 왜 그런가요?",
           "choices": [
-            "S가 D, E와 선으로 이어지지 않아서 Git이 합쳐지지 않았다고 봐요",
+            "S가 D, E와 선으로 이어져 있지 않아요",
             "squash가 실패해서 변경이 main에 들어가지 않았어요",
             "브랜치에 아직 커밋하지 않은 파일이 남아 있어요",
             "main이 아니라 지우려는 브랜치에 서 있어서요"
@@ -134,7 +134,7 @@
           "choices": [
             "login.md 파일 내용",
             "브랜치 이름",
-            "기록 모양(`git log --oneline` 줄 수)",
+            "기록 모양과 커밋 수",
             "main에 들어간 변경 내용"
           ],
           "answer": 2,
@@ -265,7 +265,7 @@
           "choices": [
             "merge로 합칠 때만 나요",
             "rebase로 합칠 때만 나요",
-            "merge, rebase, squash 모두 나요",
+            "세 방법 모두 `CONFLICT`가 나요",
             "squash로 합치면 충돌 없이 끝나요"
           ],
           "answer": 2,
@@ -303,9 +303,9 @@
           "q": "PR을 올린 `feature/search`를 습관처럼 rebase했더니 push가 `(non-fast-forward)`로 거절됐어요. 그 뒤로 새 커밋은 없고 `git status`도 깨끗해요. 무엇을 하나요?",
           "choices": [
             "힌트대로 `git pull origin feature/search`를 친 뒤 push해요",
-            "`git rebase --abort`로 rebase를 취소한 뒤 push해요",
-            "`git branch -D feature/search`로 지우고 main에서 같은 이름으로 만들어요",
-            "`git reset --hard origin/feature/search`, `git pull origin main`, `git push origin feature/search` 순서로 쳐요"
+            "`git rebase --abort`로 rebase를 취소하고 `git push origin feature/search`를 쳐요",
+            "`git branch -D feature/search`로 지우고 main에서 같은 이름으로 만들어 다시 push해요",
+            "`git reset --hard origin/feature/search`로 되돌리고 main을 pull한 뒤 push해요"
           ],
           "answer": 3,
           "notes": [
@@ -314,7 +314,7 @@
             "main에는 아직 내 커밋이 없어요. 새로 만든 브랜치에도 없어서 올린 작업이 빠져요.",
             ""
           ],
-          "explain": "GitHub에 있는 모습으로 되돌리면 옛 해시의 커밋으로 돌아가요. 최신 main은 pull로 받아 합치면 거절 없이 올라가요. `reset --hard`는 커밋하지 않은 변경과 rebase 뒤에 만든 커밋을 지우니, 둘 다 없을 때만 쳐요. rebase는 push 전, 나만 가진 커밋에만 써요.",
+          "explain": "GitHub에 있는 모습으로 되돌리면 옛 해시의 커밋으로 돌아가요. 이어서 `git pull origin main`으로 최신 main을 받아 합치면 거절 없이 올라가요. `reset --hard`는 커밋하지 않은 변경과 rebase 뒤에 만든 커밋을 지우니, 둘 다 없을 때만 쳐요. rebase는 push 전, 나만 가진 커밋에만 써요.",
           "page": 29
         }
       ]
@@ -348,7 +348,7 @@
             "브랜치를 한 번 더 push해요",
             "브랜치에서 `git rebase main`을 친 뒤 다시 `-d`로 지워요",
             "브랜치를 지우지 않고 그 위에서 다음 작업을 이어 가요",
-            "PR 화면의 Merged 표시를 확인하고 `git branch -D feature/login-button`으로 지워요"
+            "Merged 표시를 확인하고 `git branch -D`로 지워요"
           ],
           "answer": 3,
           "notes": [

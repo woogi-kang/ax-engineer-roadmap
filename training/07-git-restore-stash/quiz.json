@@ -199,10 +199,10 @@
           "id": "v2",
           "q": "고치던 게 있는데 버릴지 남길지 아직 정하지 못했어요. 나중에 어느 쪽으로든 갈 수 있는 방법은 무엇인가요?",
           "choices": [
-            "`git restore 파일`",
-            "`git stash`로 치웠다가 `git stash pop`",
-            "`git restore .`",
-            "`git reset --hard HEAD~1`"
+            "`git restore 파일`로 되돌리기",
+            "`git stash`로 서랍에 넣기",
+            "`git restore .`로 모두 되돌리기",
+            "`git reset --hard HEAD~1`로 되돌리기"
           ],
           "answer": 1,
           "notes": [
