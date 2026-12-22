@@ -514,26 +514,6 @@ wb, _ = whybox(["브리프와 시안이 코드와 같은 레포에 남아서 팀
 o.append(wb)
 W("folder", o, "로고 작업은 새 프로젝트를 만들지 않고 지금 하는 팀 프로젝트 폴더에서 해요. my-team-app은 우리 팀 폴더 이름으로 바꿔서 쳐요. 그 안에 brand 폴더를 하나 만들어요. 브리프, 시안, 완성된 로고를 모두 brand에 모으면 app 폴더의 코드와 섞이지 않아요. brand 폴더에 brief.md를 만들고 앞에서 다듬은 브리프를 팀이 직접 적어요. 프로젝트 폴더에서 해 보니 AI가 package.json을 읽고 거기 적힌 영문 이름을 써도 되는지 물었어요. 같은 순서로 로고 파일까지 만들어 봤을 때 바뀐 것은 brand 폴더뿐이었어요.", ("p3", "시안 받기"))
 
-o = [sec("level")] + head(EB[2], "튜터가 Level1이면 단계부터 올려요", EC[2])
-o.append(p(f"position:absolute;left:{L}px;top:214px;height:80px;padding:0 32px;border-radius:40px 40px 8px 40px;background:{INK};font-size:34px;font-weight:700;line-height:80px;color:#FFFFFF;white-space:nowrap", "우리 서비스 로고를 만들어 줘."))
-t = Term([("o", "직접 만들어 볼 수 있게 도와드릴게요."), ("o", "아래 세 줄을 채워서 보내 주세요."), ("d", "1) 내가 해 본 것:"), ("d", "2) 기대한 결과:"), ("d", "3) 실제로 나온 결과나 오류:")], L, 330, 30, w=800, tid="gate")
-o.append(t.html())
-o.append(lab(L, 690, "Level1에서는 AI가 파일을 만들지 않아요", RED, 36))
-SX = 1010
-o.append(lab(SX, 214, "Claude Code 안에서", GRAY, 30, 1))
-for i, (c_, d_) in enumerate([("/level 2 수업코드", "선생님이 알려 주는 코드를 적어요"), ("/exit", "한 번 나가요"), ("claude", "프로젝트 폴더에서 다시 켜요")]):
-    y = 268 + i * 130
-    o.append(f'<div{bi("rise", 1)}{DELAY(i * 160)} style="position:absolute;left:{SX}px;top:{y}px;width:814px;height:128px;border-top:2px solid {LINE}">'
-             + p(f"position:absolute;left:0;top:28px;font-size:52px;font-weight:900;line-height:1.2;color:{PUR}", str(i + 1))
-             + p(f"position:absolute;left:70px;top:16px;font-family:{MONO};font-size:36px;font-weight:700;line-height:1.4;color:{INK};white-space:nowrap", c_)
-             + p(f"position:absolute;left:70px;top:70px;font-size:29px;line-height:1.4;color:{SUB};white-space:nowrap", d_) + '</div>')
-o.append(hair(SX, 268 + 390, 814))
-o.append(lab(SX, 690, "시작 줄에 ‘Level2 주니어’가 보이면 됐어요", GR, 36, 2))
-o.append(lab(L, 800, "시작 줄에 claude-tutor가 없으면 튜터가 없는 폴더예요. 이 장은 건너뛰어요.", INK, 32, 2, weight=500))
-wb, _ = whybox(["Level2는 파일을 만들기 전에 먼저 물어봐요. 읽고 허락해요. 로고가 끝나면 /level 1로 돌아와요."], 3)
-o.append(wb)
-W("level", o, "프로젝트 폴더에 튜터가 켜져 있고 Level1이면 먼저 Level2로 올려요. Level1은 숙제를 대신 하지 않도록 만들어 달라는 말을 돌려보내고 파일 만들기도 막아요. 왼쪽 글은 Level1 폴더에서 로고를 부탁했을 때 실제로 나온 답이에요. /level 뒤에 2와 수업에서 받은 코드를 적고, /exit로 나갔다가 다시 켜요. Level2에서는 AI가 명령을 실행하거나 파일을 만들기 전에 물어봐요. 시안 세 개를 받는 동안 허락을 두 번 눌렀어요. 튜터가 로고 스킬의 검사 도구를 막는 때가 있는데, 그래도 시안은 나와요. 그때는 16px로 줄인 모습을 직접 봐요. 로고 작업이 끝나면 /level 1로 내려요. 내릴 때는 코드가 필요 없어요. 강사용 메모: 수업 전에 Level2 코드를 팀에 알려 주세요.")
-
 o = [sec("skill-what")] + head(EB[2], "스킬은 AI에게 건네는 작업 안내서예요", EC[2])
 DOC = ["빠진 정보가 있으면 먼저 물어요", "종류가 다른 아이디어를 여럿 내고 셋만 골라요", "색 없이 검은색 SVG로 그려요", "그린 것을 눈으로 보고, 16px로 줄여 봐요", "시안 셋을 보여 주고 멈춰서 기다려요", "고른 뒤에 색을 입히고 파일을 뽑아요"]
 o.append(panel(L, 214, 960, 600,
@@ -933,7 +913,7 @@ o.append(p(f"position:absolute;left:{L}px;top:864px;width:1728px;font-size:31px;
 W("rights", o, "로고를 만들었다고 바로 우리 것이 되는 건 아니라서, 공개하기 전에 상표와 저작권을 확인해요. 상표는 남이 먼저 등록하거나 출원한 이름과 로고를 쓰지 않으려고 봐요. 키프리스는 무료로 검색할 수 있어요. 저작권은 문화체육관광부와 한국저작권위원회가 2025년에 낸 생성형 인공지능 활용 저작물의 저작권 등록 안내서를 바탕으로 했어요. 사람이 고치거나 골라 배열한 데 창작성이 있으면 그 부분은 등록될 수 있고, 크기나 색만 조금 바꾼 정도는 인정되기 어렵다고 해요. 이 장은 법률 자문이 아니에요. 강사용 메모: 안내서 원문과 키프리스 화면은 검색 결과 요약으로만 확인했어요. 수업 전에 두 사이트를 한 번 열어 보세요.", ("p6", "조심할 것과 정리"))
 
 o = [sec("trouble")] + head(EB[5], "막히면 여기부터 봐요", EC[5])
-TR_ = [("‘직접 만들어 볼 수 있게’가 떠요", "튜터가 Level1이에요", "/level 2로 올리고 다시 켜요"), ("뻔한 그림만 나와요", "하는 일이 두루뭉술해요", "서비스만의 동작 하나를 브리프에 더해요"),
+TR_ = [("스킬을 안 읽고 답해요", "설치 전에 켠 Claude Code예요", "/exit로 나갔다가 다시 켜요"), ("뻔한 그림만 나와요", "하는 일이 두루뭉술해요", "서비스만의 동작 하나를 브리프에 더해요"),
        ("한글이 어색해요", "AI가 글자를 선으로 그렸어요", "프리텐다드를 도형으로 바꿔 달라고 해요"), ("탭 아이콘이 안 바뀌어요", "favicon.ico가 남았어요", "지우고 탭을 닫았다가 다시 열어요"),
        ("로고 끝이 잘려 보여요", "SVG의 틀이 그림보다 작아요", "잘린 곳을 짚어서 고쳐 달라고 해요"), ("그림을 확인 못 했다고 해요", "파이썬이나 크롬이 없어요", "SVG를 브라우저로 열어 직접 봐요")]
 for x, t_ in [(L, "보이는 것"), (L + 560, "까닭"), (L + 1130, "할 일")]:
@@ -944,7 +924,7 @@ for i, (a_, b_, c_) in enumerate(TR_):
     for x, w_, t_, s_ in [(L, 540, a_, f"font-weight:700;color:{RED}"), (L + 560, 550, b_, f"color:{SUB}"), (L + 1130, 598, c_, f"font-weight:700;color:{INK}")]:
         o.append(p(f"position:absolute;left:{x}px;top:{y + 31}px;width:{w_}px;font-size:32px;line-height:1.4;white-space:nowrap;{s_}", t_, bi("rise", 1) + DELAY(i * 110)))
 o.append(hair(L, 266 + 6 * 108, 1728))
-W("trouble", o, "막혔을 때 왼쪽에서 맞는 줄을 찾고 오른쪽을 해 봐요. 첫 줄이 가장 자주 나올 거예요. 튜터가 Level1이면 만들어 달라는 말을 돌려보내요. 수업에서 받은 코드로 Level2로 올려요. 두 번째는 브리프 문제예요. 모임콕은 되는 날을 콕콕 찍는다는 동작이 그림이 됐어요. 세 번째는 스킬이 한글 글자 그리는 법까지는 알려 주지 않아서 생겨요. 4파트에서 한 것처럼 프리텐다드 글자를 도형으로 바꿔 달라고 하면 돼요. 네 번째는 브라우저가 예전 아이콘을 기억하고 있어서 그럴 때도 있어요. 다섯 번째는 처음 고친 로고에서 실제로 생긴 일이에요. 여섯 번째도 처음 실행했을 때 실제로 나온 말이에요. 파일은 만들어져 있으니 직접 열어 보면 돼요.")
+W("trouble", o, "막혔을 때 왼쪽에서 맞는 줄을 찾고 오른쪽을 해 봐요. 첫 줄은 스킬을 설치하기 전에 Claude Code를 켜 둔 경우예요. 나갔다가 다시 켜면 스킬을 읽어요. 두 번째는 브리프 문제예요. 모임콕은 되는 날을 콕콕 찍는다는 동작이 그림이 됐어요. 세 번째는 스킬이 한글 글자 그리는 법까지는 알려 주지 않아서 생겨요. 4파트에서 한 것처럼 프리텐다드 글자를 도형으로 바꿔 달라고 하면 돼요. 네 번째는 브라우저가 예전 아이콘을 기억하고 있어서 그럴 때도 있어요. 다섯 번째는 처음 고친 로고에서 실제로 생긴 일이에요. 여섯 번째도 처음 실행했을 때 실제로 나온 말이에요. 파일은 만들어져 있으니 직접 열어 보면 돼요.")
 
 o = [f'<section id="wrap" data-transition="fade" style="background:{BG};color:{INK};font-family:{SANS};font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">',
      f'<h2 style="position:absolute;left:{L}px;top:80px;font-size:60px;font-weight:700;line-height:1.15;color:{INK}">오늘 남길 것 네 가지</h2>']
@@ -962,7 +942,7 @@ gt.rows = [("$", c_, f'<span style="color:#8FB3FF">$</span> {e(c_)}', TCOL["y"])
 o.append(gt.html())
 o.append(caption("브랜드를 정하는 사람은 우리 팀이에요. AI는 그리는 손을 빌려줘요.", 830, 3))
 o.append(lab(L, 890, "서비스가 바뀌면 브리프부터 고치고 같은 순서를 한 번 더 돌아요.", SUB, 32, 3, weight=500))
-W("wrap", o, "오늘이 끝나면 팀마다 파일 네 묶음이 남아요. 발표는 세 문장이면 충분해요. 서비스가 하는 일, 그래서 그린 것, 다른 둘을 버린 까닭이에요. 버린 까닭을 말할 수 있으면 디자인을 배우지 않았어도 스스로 고른 거예요. 화면이 잘 나오면 팀 프로젝트에 직접 커밋하고 push해요. 프리텐다드를 설치했다면 package.json과 package-lock.json도 같이 올려요. 빼먹으면 팀원 컴퓨터에서 글꼴을 찾지 못해요. 팀 브랜치에서 일한다면 main 자리에 그 브랜치 이름을 적고 PR을 열어요. brand 폴더도 같이 올려요. 로고를 어떻게 정했는지 보여 주는 기록이 돼요. 튜터를 쓴다면 /level 1로 되돌려요.")
+W("wrap", o, "오늘이 끝나면 팀마다 파일 네 묶음이 남아요. 발표는 세 문장이면 충분해요. 서비스가 하는 일, 그래서 그린 것, 다른 둘을 버린 까닭이에요. 버린 까닭을 말할 수 있으면 디자인을 배우지 않았어도 스스로 고른 거예요. 화면이 잘 나오면 팀 프로젝트에 직접 커밋하고 push해요. 프리텐다드를 설치했다면 package.json과 package-lock.json도 같이 올려요. 빼먹으면 팀원 컴퓨터에서 글꼴을 찾지 못해요. 팀 브랜치에서 일한다면 main 자리에 그 브랜치 이름을 적고 PR을 열어요. brand 폴더도 같이 올려요. 로고를 어떻게 정했는지 보여 주는 기록이 돼요.")
 
 # ---------- toc ----------
 page = {sid: i + 1 for i, sid in enumerate(ORDER)}
