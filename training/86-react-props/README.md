@@ -22,7 +22,7 @@
 
 ## 시작하기 전에
 
-- 6강에서 만든 `~/my-cafe`(`src/components`의 `Header`, `MenuList`, `OrderButton`, `Footer`)가 있어야 해요.
+- 6강에서 만든 `~/my-cafe`(`src/components`의 `Header`, `MenuList`, `OrderButton`, `Footer`)가 있어야 해요. 앞 강의 파일이 없거나 다르면 [시작 파일](./start/)을 받아 `my-cafe` 폴더에 덮어써요. `my-cafe`부터 새로 만든다면 [2강 실습 1~2번](../81-vite-react)을 하고 `npm install tailwindcss @tailwindcss/vite`를 친 다음에 덮어써요.
 - HTML과 CSS 1강의 HTML 속성, 자바스크립트 4강의 매개변수와 기본값, 자바스크립트 6강의 구조 분해, 4강의 객체 type을 다시 써요.
 
 ## 구성
@@ -42,7 +42,7 @@
 - 넘길 때는 HTML 속성처럼 `이름=값`으로 적어요. 글자는 `name="라떼"`, 숫자처럼 JS 값은 `price={5000}`이에요. `price="5000"`은 글자 5000이 넘어가고, `price=5000`은 문법 오류예요.
 - 자식은 넘어온 값을 객체 하나로 받아요. `{ name: "라떼", price: 5000 }`이 `props`에 들어가요.
 - 받을 값의 모양은 `type MenuCardProps`로 적어요. 타입을 적어 두면 빠뜨리거나 잘못 넘긴 값을 VS Code가 바로 빨간 밑줄로 알려 줘요.
-- 값은 부모에서 자식으로 한 방향으로만 흘러요. 자식은 받은 값을 읽기만 하고, 바꾼 값이 필요하면 `const salePrice = price - 500;`처럼 새 변수에 계산해요.
+- 값은 부모에서 자식으로 한 방향으로만 흘러요. 자식은 받은 값을 읽기만 하고, 바꾼 값이 필요하면 `const salePrice = price - 500;`처럼 새 변수에 계산해요. `{ price }`로 꺼내 받은 값은 `price = price - 500;`이라고 적어도 오류가 안 나지만, 원래 가격이 사라져서 나중에 헷갈려요.
 
 ## 실습
 
@@ -156,7 +156,7 @@ function MenuList() {
   return (
     <MenuSection title="커피">
       <MenuCard name="아메리카노" price={4500} />
-      <MenuCard name="라떼" price={5000} />
+      <MenuCard name="라떼" price={5000} size="L" />
       <MenuCard name="모카" price={5500} />
     </MenuSection>
   );
@@ -167,18 +167,111 @@ export default MenuList;
 
 ### 6. console.log로 props 보기
 
-`MenuCard` 함수 첫 줄에 `console.log(props);`를 넣고(props로 받은 모양일 때) F12의 Console 탭을 열어요.
+지금 `MenuCard`는 중괄호로 꺼내 받아서 `props`라는 이름이 없어요. 꺼낸 값을 중괄호로 다시 묶어 찍어요. `MenuCard` 함수의 `return` 위에 이 줄을 넣고 F12의 Console 탭을 열어요.
+
+```tsx
+console.log({ name, price, size });
+```
 
 ```
-{name: '아메리카노', price: 4500}
-{name: '아메리카노', price: 4500}
-{name: '라떼', price: 5000}
-{name: '라떼', price: 5000}
-{name: '모카', price: 5500}
-{name: '모카', price: 5500}
+{name: '아메리카노', price: 4500, size: 'M'}
+{name: '아메리카노', price: 4500, size: 'M'}
+{name: '라떼', price: 5000, size: 'L'}
+{name: '라떼', price: 5000, size: 'L'}
+{name: '모카', price: 5500, size: 'M'}
+{name: '모카', price: 5500, size: 'M'}
 ```
+
+사이즈를 안 넘긴 두 카드에는 기본값 M이 들어 있어요. 9쪽처럼 `props`로 받는 모양이라면 `console.log(props);`를 적어요.
 
 카드 한 장에 두 줄씩 찍혀요. 개발 중에만 React가 한 번 더 그려 보며 실수를 찾기 때문이에요. 확인했으면 이 줄은 지워요.
+
+### 7. 더 해 보기: 디저트, 할인, 예약 버튼
+
+23~25쪽의 요청 세 가지를 모두 넣은 코드예요. 디저트에는 사이즈가 없으니 `size`는 뺐어요.
+
+<details>
+<summary>전체 코드 보기</summary>
+
+`src/components/OrderButton.tsx`
+
+```tsx
+type OrderButtonProps = {
+  text: string;
+};
+
+function OrderButton({ text }: OrderButtonProps) {
+  return (
+    <button className="mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white">
+      {text}
+    </button>
+  );
+}
+
+export default OrderButton;
+```
+
+`src/components/MenuCard.tsx`
+
+```tsx
+import OrderButton from "./OrderButton";
+
+type MenuCardProps = {
+  name: string;
+  price: number;
+  discount?: number;
+  buttonText?: string;
+};
+
+function MenuCard({
+  name,
+  price,
+  discount = 0,
+  buttonText = "담기",
+}: MenuCardProps) {
+  const salePrice = price - discount;
+  return (
+    <div className="mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100">
+      <h2 className="text-2xl font-bold text-amber-900">{name}</h2>
+      <p className="mt-2 text-lg text-amber-700">{salePrice}원</p>
+      <OrderButton text={buttonText} />
+    </div>
+  );
+}
+
+export default MenuCard;
+```
+
+`src/components/MenuList.tsx`
+
+```tsx
+import MenuCard from "./MenuCard";
+import MenuSection from "./MenuSection";
+
+function MenuList() {
+  return (
+    <>
+      <MenuSection title="커피">
+        <MenuCard name="아메리카노" price={4500} discount={500} />
+        <MenuCard name="라떼" price={5000} discount={500} />
+        <MenuCard name="모카" price={5500} discount={500} />
+      </MenuSection>
+      <MenuSection title="디저트">
+        <MenuCard name="치즈케이크" price={6000} buttonText="예약" />
+        <MenuCard name="쿠키" price={3000} buttonText="예약" />
+      </MenuSection>
+    </>
+  );
+}
+
+export default MenuList;
+```
+
+</details>
+
+커피는 4000원, 4500원, 5000원에 담기 버튼이 나오고, 디저트는 6000원, 3000원 그대로 예약 버튼이 나와요.
+
+8강은 5번까지 한 모양에서 시작해요. 해 봤으면 세 파일을 되돌려 두거나 [8강 시작 파일](../87-react-lists/start)을 덮어써요.
 
 ## 명령어 요약
 
@@ -204,8 +297,9 @@ export default MenuList;
 | `Property 'price' is missing in type ...` | 꼭 넘길 값을 빠뜨렸어요. 화면에는 "원"만 나와요 | 빠진 props를 넘기거나, 안 넘겨도 되는 값이면 type에 `?`를 붙여요 |
 | `Property 'nmae' does not exist on type ...` | props 이름 오타예요. 이름 없는 카드가 그려져요 | type에 적은 이름과 똑같이 적어요 |
 | `Objects are not valid as a React child (found: object with keys {name, price})` | `MenuCard(name: string, price: number)`처럼 매개변수 두 개로 받았어요 | `({ name, price }: MenuCardProps)`로 꺼내 받아요 |
+| `props is not defined`(Console, 화면이 하얘요) | `{ name, price }`로 꺼내 받아 놓고 `props`를 썼어요 | `props.price` 대신 `price`라고 적어요 |
 | `Cannot assign to read only property 'price' of object`(화면이 하얘요) | 받은 props를 고쳤어요 | 새 변수(`const salePrice = ...`)에 계산해요 |
-| `'children' is declared but its value is never read.` | children을 받고 `{children}`을 안 적었어요. 제목만 남고 카드가 사라져요 | 그릴 자리에 `{children}`을 적어요 |
+| `'children' is declared but its value is never read.` | children을 받고 `{children}`을 안 적었어요. 제목만 남고 카드가 사라져요. `npm run build`는 이 메시지로 멈춰요 | 그릴 자리에 `{children}`을 적어요 |
 
 ## 강사용
 
@@ -223,6 +317,7 @@ tools/
   gen.py           장 생성 (slides.py, slides2.py를 차례로 실행)
 react-props-slides.html   배포용 HTML
 react-props-slides.pdf    슬라이드 PDF
+start/                    실습을 시작할 때의 my-cafe 파일 (6강 끝)
 ```
 
 - 화면 캡처, Console, Vite 빨간 화면, VS Code 빨간 밑줄 메시지는 모두 `demo.js`가 실제로 실행한 값이에요. Node.js v22.23.5, Vite 8.4.1, React 19.3.1, TypeScript 7.0.2, Tailwind CSS 4.3.5, Prettier 3.8.1, Chromium 158을 썼어요. 수업 기준 Node.js는 26이지만 이 덱이 보여 주는 출력은 Node 버전과 상관없어요.
