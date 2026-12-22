@@ -106,6 +106,16 @@ node "$COURSE/tools/playshots.js" "$HTML" "$REVIEW/played"
 | `## 명령어 요약` · `## 문제 해결` | 언제 쓸지, 실제 오류 문구, 원인, 수정 후 확인할 결과를 적습니다. |
 | `## 강사용` | 재현 명령과 환경을 마지막에 둡니다. 이 제목부터 웹 교안에서 빠지지만 공개 Git에서는 읽을 수 있습니다. |
 
+### 내려받는 폴더
+
+README에서 `[시작 파일](./start/)`처럼 폴더를 가리키면 사이트에서는 zip을 받는 링크가 됩니다. 폴더 이름은 `start`, `src`, `project`, `data`(`data/manual`처럼 바로 아래 폴더 포함) 네 가지만 됩니다. 파일 하나를 가리키는 링크와 다른 폴더 링크는 그대로입니다. 번외는 `training/extras/<이름>/` 아래에 같은 이름으로 둡니다.
+
+- `start`는 풀면 `src/App.tsx`처럼 앱 안의 경로가 바로 나옵니다. 앱 폴더에 덮어쓸 파일만 넣습니다.
+- `src`, `data`, `project`는 `src/…`처럼 폴더째 나옵니다. `project`도 폴더째인 것은 교안이 `cp -r project ~/cafe-app`처럼 통째로 옮기기 때문입니다.
+- Git에 올라간 파일만 담으므로 새 파일은 `git add`를 해야 들어갑니다. 한글 이름과 `.gitignore`, `.github/`도 담습니다. `node_modules`, `.venv`, `__pycache__`는 뺍니다.
+- 폴더가 없거나 비었을 때, `.env`나 `.env.local`처럼 비밀 값을 담는 파일이 있을 때 빌드가 멈춥니다. 이름만 적은 `.env.example`은 넣어도 됩니다.
+- 받은 파일 이름은 `90-react-filter-start.zip`처럼 강의 폴더 이름으로 시작합니다. 점으로 시작하는 파일은 Finder에 보이지 않으므로, 그런 파일이 있으면 교안에 `unzip -o ~/Downloads/123-issue-planning-start.zip -d ~/practice/cafe-app`처럼 푸는 명령을 적습니다.
+
 ### 직접 해 보기
 
 [experiments.json](site/content/experiments.json)에 강의마다 예측 문제를 하나 연결합니다. 88강의 20쪽 실험은 ‘검색 결과 계산과 탭 제목 변경 중 어느 쪽이 먼저일까?’를 다룹니다. 11~12쪽의 수량 예제와 구분합니다.

@@ -107,6 +107,16 @@ node "$COURSE/tools/playshots.js" "$HTML" "$REVIEW/played"
 | `## 명령어 요약` and `## 문제 해결` | When to use a command, actual error message, cause, fix and how to confirm success. |
 | `## 강사용` | Put reproduction details last. Everything from this heading onward stays out of the web lesson but remains public in Git. |
 
+### Folders students download
+
+When a README links to a folder, as in `[시작 파일](./start/)`, the site turns the link into a zip download. Only four folder names work: `start`, `src`, `project`, and `data` (including a folder directly under it, such as `data/manual`). Links to a single file or to any other folder stay as they are. Extras use the same names under `training/extras/<name>/`.
+
+- `start` unpacks straight to paths inside the app, such as `src/App.tsx`. Include only the files students copy over their app folder.
+- `src`, `data`, and `project` unpack with the folder itself, as in `src/…`. `project` keeps its folder because the lessons move it as a whole, for example `cp -r project ~/cafe-app`.
+- The zip holds only files tracked by Git, so run `git add` on new files. Korean names, `.gitignore`, and `.github/` are included. `node_modules`, `.venv`, and `__pycache__` are left out.
+- The build stops when the folder is missing or empty, or when it contains a file for secret values such as `.env` or `.env.local`. A `.env.example` that lists only names is allowed.
+- The downloaded file name starts with the lesson folder, as in `90-react-filter-start.zip`. Finder hides files that start with a dot, so if there are any, give students a command such as `unzip -o ~/Downloads/123-issue-planning-start.zip -d ~/practice/cafe-app`.
+
 ### Prediction exercise
 
 Add one entry per lesson to [experiments.json](site/content/experiments.json). Lesson 88’s page 20 exercise asks whether filtering or updating the browser tab title comes first. It covers a different question from pages 11–12.

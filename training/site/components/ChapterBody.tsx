@@ -4,7 +4,7 @@ import { projects } from "@/lib/ax";
 import { chapterInfo } from "@/lib/chapter";
 import { deckUrl, pdfUrl, slidesOf, type ChapterRef } from "@/lib/content";
 import { rehypeLesson } from "@/lib/lesson";
-import { lessonFiles, rehypeSlideLinks, renderReadme } from "@/lib/markdown";
+import { lessonFiles, rehypeSlideLinks, renderReadme, zipName } from "@/lib/markdown";
 import { chapterTopics } from "@/lib/links";
 import { topicBySlug } from "@/lib/roadmap";
 import ChapterExperiment, { hasExperiment } from "./ChapterExperiment";
@@ -25,7 +25,7 @@ function Materials({ dir, files }: { dir: string; files: string[] }) {
       const name = file.replace(/^(examples?|datasets|tools)\//, "").replace(/^(samples|stages)\//, "");
       const loop = dir === "68-js-loops" && ["infinite.js", "e-wrong.js"].includes(name);
       return <li key={file}>
-        <a href={`/decks/${dir}/${encodeURI(file)}`} {...(page ? { target: "_blank", rel: "noopener" } : { download: true })}>
+        <a href={`/decks/${dir}/${encodeURI(file)}`} {...(page ? { target: "_blank", rel: "noopener" } : { download: file.endsWith(".zip") ? zipName(`/decks/${dir}/${file}`) : true })}>
           {page ? <ArrowUpRight aria-hidden size={16} /> : <Download aria-hidden size={15} />}
           <span className="sr-only">{page ? "예제 열기 " : "파일 받기 "}</span>
           {name}{loop && " (무한 반복 예제)"}

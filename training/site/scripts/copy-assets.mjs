@@ -2,6 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { siHtml5, siReact, siNextdotjs, siSupabase, siFirebase, siFastapi } from "simple-icons";
+import { folderZip, linkedFolders, zipPath } from "./folder-zip.mjs";
 
 const SITE = path.resolve(import.meta.dirname, "..");
 const ROOT = path.resolve(SITE, "..");
@@ -47,7 +48,7 @@ function deck(srcDir, destDir, slides) {
   }
   // 예제끼리 참조하는 CSS·그림·스크립트도 같은 상대 경로로 옮겨요.
   const dir = path.basename(srcDir);
-  const materials = ["example", "examples", "datasets", "sports.sql"];
+  const materials = ["example", "examples", "datasets", "data", "sports.sql"];
   if (dir === "35-docker-cli") materials.push("tools/shop_demo.sql");
   if (dir === "61-css-box-model") materials.push("tools/stages");
   if (["62-css-flex", "63-css-grid", "64-css-responsive", "65-css-finish"].includes(dir)) materials.push("tools/stages");
@@ -87,6 +88,14 @@ function deck(srcDir, destDir, slides) {
 
 for (const c of cur.chapters) deck(path.join(ROOT, c.dir), path.join(PUB, "decks", c.dir), c.slides);
 for (const e of cur.extras) deck(path.join(ROOT, "extras", e.dir), path.join(PUB, "decks", "extras", e.dir), e.slides);
+// 교안이 가리키는 start, src, data, project 폴더는 zip 하나로 받게 해요(scripts/folder-zip.mjs).
+const courses = [...cur.chapters.map((c) => c.dir), ...cur.extras.map((e) => `extras/${e.dir}`)];
+for (const rel of linkedFolders(ROOT, [...courses, ...(cur.projects ?? []).map((p) => `projects/${p.dir}`)])) {
+  const to = path.join(PUB, "decks", zipPath(rel));
+  fs.mkdirSync(path.dirname(to), { recursive: true });
+  fs.writeFileSync(to, folderZip(ROOT, rel));
+  files++;
+}
 for (const u of cur.updates) {
   const img = path.join(ROOT, "updates", u.dir, "img");
   if (!fs.existsSync(img)) continue;
