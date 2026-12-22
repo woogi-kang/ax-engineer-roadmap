@@ -1,6 +1,6 @@
 # Lab 05 · AX Desk `v0.5` — 로컬 LLM 서빙, VRAM 설계 및 TCO 분석
 
-> 대응 강의: [05강 · 오픈 모델과 로컬 LLM](https://axroadmap.com/ax/local/) (Tier 2 · Engineering Track)
+> 대응 강의: [로컬 LLM과 인프라](https://axroadmap.com/ax/local/) (Tier 2 · Engineering Track)
 
 ## 목표
 

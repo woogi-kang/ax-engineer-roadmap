@@ -43,7 +43,7 @@ flowchart TD
     P4 -->|허용| P5["5. RBAC 응답 캐시\n여럿이 같이 봐도 되는 답만 저장\n꺼낼 때 역할 재확인"]
 ```
 
-도해의 Egress는 데이터가 사내망 밖으로 나가는 전송을 말해요. 감사 로그에서 차단된 요청을 찾을 때는 `security_violation`과 `egress_blocked`를 둘 다 검색해요. 외부 주소 차단은 `security_violation`이 `False`로 남아요.
+도해의 Egress는 데이터가 사내망 밖으로 나가는 전송을 말해요. 감사 로그에서 차단된 요청을 찾을 때는 사유 칸(`reason`)이 `security_violation`으로 시작하는 줄과 `egress_blocked`로 시작하는 줄을 둘 다 찾아요. 응답에 있는 `security_violation` 값만 모으면 외부 주소 차단은 `False`라서 빠져요.
 
 ### 배포·보안 구성별 트레이드오프
 
