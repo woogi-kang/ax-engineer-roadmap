@@ -44,7 +44,8 @@ npm run qa:click # 찾기, 거르기, 플레이어, 실습 칸, 확인 문제, �
 | AX 강의, 에이전트 심화, 실무 프로젝트 | `content/ax/`, `content/harness/`, `public/ax/` (목차, 퀴즈와 연결 정보는 `lib/ax.ts`) |
 | 강의 단계, 묶음, 레벨, 챕터, 꿀팁, 소식 | `training/curriculum.json` |
 | 목록의 단계별 표시와 짧은 목표 | `content/course-display.json` |
-| 슬라이드 쪽 번호, 예측 문제, 해설 | `content/experiments.json` |
+| 직접 해 보기 장면 | `content/experiments/<폴더>.json`. React 장면의 단계별 값은 `scripts/record-react.mjs`가 실제 React로 돌려 `content/experiments/recorded/`에 써요 |
+| 아직 장면으로 옮기지 않은 강의의 예측 문제 | `content/experiments.json` |
 | 챕터 교안, 학습 목표, 구성(파트와 쪽) | 챕터 `README.md` (`lib/chapter.ts`) |
 | 슬라이드, PDF | 빌드할 때 HTML을 `public/decks/`로 복사해요. PDF는 `pdf-manifest.json`에 등록한 버전만 R2에서 불러와요. |
 | 로드맵 5단계, 주제 문서, 업무 사례, 공개 사례, 실패·중단 사례, 템플릿, 채용 현황, 용어 사전 | [저장소 루트](../../README.md) (다른 작업본은 `ROADMAP_DIR`로 지정) |
@@ -114,6 +115,7 @@ npm run qa:click # 찾기, 거르기, 플레이어, 실습 칸, 확인 문제, �
           "code": "word = \"python\"\nprint(word[2:5])",
           "choices": ["`yth`", "`tho`", "`thon`"],
           "answer": 1,
+          "notes": ["`yth`는 1번 선부터 자른 `word[1:4]`예요.", "", "`thon`은 끝까지 자른 `word[2:6]`이에요."],
           "explain": "`[2:5]`는 2번 선부터 5번 선까지 잘라요.",
           "page": 7,
           "verify": "py"
@@ -125,6 +127,7 @@ npm run qa:click # 찾기, 거르기, 플레이어, 실습 칸, 확인 문제, �
 ```
 
 - `part`는 챕터 README 구성 표의 파트 이름에서 앞 번호를 뺀 것이에요. 들어가기와 정리 파트에는 문제를 두지 않아요.
+- `notes`는 보기마다 왜 틀렸는지 적는 칸이에요. 틀린 보기를 고르면 그 줄이 먼저 나와요. 보기와 개수를 맞추고 정답 자리는 `""`로 비워요. 없어도 되지만, 새 문제에는 적어요.
 - `answer`는 정답 보기 번호(0부터), `page`는 다시 볼 슬라이드 쪽이에요. 그 파트 쪽 안이어야 해요.
 - 문제, 정답, 해설은 교안과 덱의 실제 출력에만 근거해요. 그 챕터까지 배운 범위(`training/scope/`의 범위 파일)를 넘지 않아요.
 - `verify: "py"`를 붙이면 점검할 때 `code`를 python3로 실행해서 출력이 정답 보기와 같은지 봐요.

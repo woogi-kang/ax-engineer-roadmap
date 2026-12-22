@@ -108,11 +108,35 @@ node "$COURSE/tools/playshots.js" "$HTML" "$REVIEW/played"
 
 ### 직접 해 보기
 
-[experiments.json](site/content/experiments.json)에 강의마다 예측 문제를 하나 연결합니다. 88강의 20쪽 실험은 ‘검색 결과 계산과 탭 제목 변경 중 어느 쪽이 먼저일까?’를 다룹니다. 11~12쪽의 수량 예제와 구분합니다.
+상태가 단계마다 바뀌는 내용은 ‘장면’으로 만듭니다. 강의마다 `site/content/experiments/<폴더>.json` 파일을 하나 둡니다. 장면은 터미널, 코드, Git, 표, React 다섯 가지이고, 한 강의에 여러 개를 넣으려면 `scenes` 배열에 담습니다. 기준은 [88강의 장면 파일](site/content/experiments/88-react-state-effect.json)입니다. 1번 장면은 `setQty`를 두 번 부른 클릭 한 번, 2번은 다시 불리는 함수, 3번은 `useEffect`의 순서를 다룹니다.
+
+#### React 장면
+
+화면에 보일 값을 손으로 적지 않습니다. 장면 파일에는 코드와 설명만 쓰고, 단계별 화면·state·요청·Console은 실제 React로 돌려 기록합니다.
+
+1. `code`에 그 강의에서 배운 문법으로 짧은 컴포넌트를 씁니다. 바꿔 볼 자리는 `%이름%`으로 비우고 `knobs`에 선택지를 적습니다.
+2. `steps`에 멈출 곳을 적습니다. `at`은 줄 번호, `event`(누르거나 입력한 순간), `commit`(화면을 고친 순간), `end`(모두 끝난 뒤) 가운데 하나입니다. 줄 번호로 멈추려면 그 줄이 `;`로 끝나야 합니다.
+3. `cases`에 선택지 조합마다 `ask`, `options`, `answer`, `why`를 씁니다. `expect`에는 정답의 근거가 되는 마지막 화면이나 탭 제목을 적습니다.
+4. 설명에 들어갈 값은 숫자 대신 `{qty}`처럼 씁니다. 기록한 값이 들어갑니다. 앞 단계의 값은 `{앞.qty}`, 그 단계의 Console은 `{로그}`입니다.
+5. 아래 명령으로 기록하고 검사합니다. 코드나 단계를 고치면 다시 기록합니다. 기록 파일은 `site/content/experiments/recorded/`에 생기고 Git에 함께 올립니다.
+
+```bash
+cd "$COURSE/site"
+node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/record-react.mjs "${LESSON##*/}"
+node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-try.mjs
+```
+
+StrictMode를 끄고 기록합니다. 개발 중에 두 번 불리는 것과 다르면 장면의 `foot`에 밝힙니다.
+
+#### 아직 장면으로 옮기지 않은 강의
+
+[experiments.json](site/content/experiments.json)에 예측 문제를 하나 연결합니다. 장면 파일을 만들면 이 파일의 항목은 지웁니다.
 
 - `page`는 근거가 되는 쪽입니다. `name`과 `why`에는 관찰할 변화와 이유를 씁니다. `frames`는 두 단계 이상으로 나누고 각 단계의 값 배열 길이를 `labels`와 맞춥니다.
 - `ask`, `answer`, `wrong`, `hint`로 예상과 오답 피드백을 만듭니다. `try`와 `check`에는 조건을 바꾼 질문과 정답의 근거를 씁니다. 원본과 조건이 다르면 무엇을 바꿨는지도 밝힙니다.
-- 직접 조작할 기능이 구현된 경우에만 `lab`을 연결합니다. 정규 강의의 [코드 실습](site/scripts/practice/README.md)과 [확인 문제](site/README.md#확인-문제)는 필요할 때 각각 `practice.json`, `quiz.json`으로 추가합니다.
+- 직접 조작할 기능이 구현된 경우에만 `lab`을 연결합니다.
+
+정규 강의의 [코드 실습](site/scripts/practice/README.md)과 [확인 문제](site/README.md#확인-문제)는 각각 `practice.json`, `quiz.json`에 씁니다. 확인 문제는 본문에서 이미 답을 본 장면을 다시 묻지 말고 값이나 상황을 바꿉니다. `notes`에 오답마다 왜 틀렸는지 적습니다.
 
 ## 4. 사이트에 등록하고 1차로 내용을 검토합니다
 
@@ -121,7 +145,7 @@ node "$COURSE/tools/playshots.js" "$HTML" "$REVIEW/played"
 | [curriculum.json](curriculum.json) | 정규는 `chapters`에 폴더·파일명·제목·분류·난이도·목표를 적고 `stages[].groups` 범위에 포함합니다. 번외는 `extras`에 폴더·파일명·제목·요약·관련 강의를 적습니다. |
 | [course-display.json](site/content/course-display.json) | 목록의 `shortGoals`와 단계별 표시 범위를 확인합니다. 같은 순번의 `stages`가 있으면 사이트가 이쪽을 우선합니다. |
 | [course-source.json](course-source.json) | 정규 강의만 `published`에 최초 공개일을 `YYYY-MM-DD`로 기록합니다. 수정일로 덮어쓰지 않습니다. |
-| [experiments.json](site/content/experiments.json) | 정규는 폴더명, 번외는 `extras/주제`를 키로 씁니다. 슬라이드 순서가 바뀌면 문제와 다시 보기 링크도 재확인합니다. |
+| `site/content/experiments/<폴더>.json` 또는 [experiments.json](site/content/experiments.json) | 정규는 폴더명, 번외는 `extras/주제`를 키로 씁니다. 슬라이드 순서가 바뀌면 문제와 다시 보기 링크도 재확인합니다. |
 
 새 강의이거나 슬라이드·구성 표를 바꿨다면 표지와 파트 첫 장을 다시 찍습니다. 번외도 촬영할 때는 마지막 폴더명만 씁니다. 해설만 바꿨다면 촬영 명령 두 줄은 건너뛰고 개발 서버를 실행합니다.
 

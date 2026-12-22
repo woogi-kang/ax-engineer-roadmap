@@ -109,11 +109,35 @@ node "$COURSE/tools/playshots.js" "$HTML" "$REVIEW/played"
 
 ### Prediction exercise
 
-Add one entry per lesson to [experiments.json](site/content/experiments.json). Lesson 88’s page 20 exercise asks whether filtering or updating the browser tab title comes first. It covers a different question from pages 11–12.
+Turn anything whose state changes step by step into a scene. Each lesson has one file, `site/content/experiments/<folder>.json`. There are five scene types: terminal, code, Git, table and React. Put several scenes in a `scenes` array. Use [lesson 88’s scene file](site/content/experiments/88-react-state-effect.json) as the model: scene 1 follows one click that calls `setQty` twice, scene 2 shows which functions run again, and scene 3 shows when `useEffect` runs.
+
+#### React scenes
+
+Never type the on-screen values by hand. The scene file holds only code and explanations. The screen, state, queued updates and Console for each step are recorded from real React.
+
+1. Write a short component in `code` using syntax the learner already knows. Mark the parts learners can change as `%name%` and list the choices in `knobs`.
+2. List the stopping points in `steps`. `at` is a line number, `event` (the moment of the click or input), `commit` (the moment the screen changes) or `end` (after everything finishes). A line you stop at must end with `;`.
+3. Write `ask`, `options`, `answer` and `why` in `cases` for every combination of choices. Put the final screen or tab title that proves the answer in `expect`.
+4. In explanations, write `{qty}` instead of a number so the recorded value is filled in. Use `{앞.qty}` for the previous step’s value and `{로그}` for that step’s Console output.
+5. Record and check with the commands below. Record again after changing code or steps. Recordings go to `site/content/experiments/recorded/` and are committed to Git.
+
+```bash
+cd "$COURSE/site"
+node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/record-react.mjs "${LESSON##*/}"
+node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-try.mjs
+```
+
+Scenes are recorded without StrictMode. If learners will see double calls in development, say so in the scene’s `foot`.
+
+#### Lessons not yet moved to scenes
+
+Add one prediction exercise to [experiments.json](site/content/experiments.json). Delete that entry once the lesson has a scene file.
 
 - Set `page` to the relevant slide. Explain what to watch and why in `name` and `why`. Provide at least two `frames`, with one value per label in `labels`.
 - Supply `ask`, `answer`, `wrong` and `hint`. Use `try` and `check` for a variation and the reasoning behind its answer. Identify any changed assumptions.
-- Use `lab` only for an implemented interaction. Numbered lessons can add [practice](site/scripts/practice/README.md) and [quizzes](site/README.md#확인-문제) via `practice.json` and `quiz.json` as appropriate.
+- Use `lab` only for an implemented interaction.
+
+Numbered lessons keep [practice](site/scripts/practice/README.md) in `practice.json` and [quizzes](site/README.md#확인-문제) in `quiz.json`. Quiz questions should change the values or the situation instead of repeating a case the lesson already answered. Explain each wrong choice in `notes`.
 
 ## 4. Register the lesson and review its content
 
@@ -122,7 +146,7 @@ Add one entry per lesson to [experiments.json](site/content/experiments.json). L
 | [curriculum.json](curriculum.json) | Regular lessons use `chapters` and `stages[].groups` ranges. Check titles, tracks, levels, goals, folder and deck filenames. Supplementary lessons use `extras` with a folder, filename, title, summary and related lessons. |
 | [course-display.json](site/content/course-display.json) | Update `shortGoals` and display ranges. Entries at the same `stages` index take precedence. |
 | [course-source.json](course-source.json) | Record the first publication date of numbered lessons under `published` as `YYYY-MM-DD`. Preserve dates when editing. |
-| [experiments.json](site/content/experiments.json) | Use the lesson folder or `extras/topic` as the key. Recheck question and review links after reordering slides. |
+| `site/content/experiments/<folder>.json` or [experiments.json](site/content/experiments.json) | Use the lesson folder or `extras/topic` as the key. Recheck question and review links after reordering slides. |
 
 Refresh covers and part images for new lessons and changed decks or outlines. Both capture commands take only the last folder name, including for extras. Skip those two commands for commentary-only changes.
 
