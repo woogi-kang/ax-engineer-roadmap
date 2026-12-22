@@ -2,12 +2,13 @@
 
 import asyncio
 import json
+import shlex
 import sys
 
 from mcp import Client, StdioServerParameters
 from mcp.types import ElicitResult
 
-SPY = f"tee -a wire.log | {sys.executable} cafe_server.py | tee -a wire.log"
+SPY = f"tee -a wire.log | {shlex.quote(sys.executable)} cafe_server.py | tee -a wire.log"
 
 
 async def yes(context, params) -> ElicitResult:
