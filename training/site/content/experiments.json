@@ -5209,8 +5209,8 @@
       [
         "pull 뒤 다시 push",
         [
-          "합치기 커밋",
-          "합치기 커밋",
+          "merge 커밋",
+          "merge 커밋",
           "올라가요"
         ],
         "git pull origin feature/meeting-rules로 웹 커밋을 받아 합쳤어요. 서로 다른 줄을 고쳐서 자동으로 합쳐지고, 다시 push하면 올라가요."
@@ -5221,7 +5221,7 @@
     "wrong": "그대로 올라가요",
     "hint": "웹에서 만든 커밋이 지금 GitHub과 kim 컴퓨터 가운데 어디에 있는지 보세요.",
     "try": "순서를 바꿔 Commit suggestion 뒤에 git pull origin feature/meeting-rules부터 하고, 커밋한 다음 push하면 어떻게 될까요?",
-    "check": "거절 없이 올라가요. 웹 커밋을 먼저 받아 와서 합치기 커밋 없이 기록이 깔끔하게 이어져요. 3파트의 push 장면이 이 순서예요."
+    "check": "거절 없이 올라가요. 웹 커밋을 먼저 받아 와서 merge 커밋 없이 기록이 깔끔하게 이어져요. 3파트의 push 장면이 이 순서예요."
   },
   "123-issue-planning": {
     "page": 16,
