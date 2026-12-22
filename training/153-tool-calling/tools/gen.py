@@ -152,7 +152,7 @@ o.append(t.mark(3, t.find('"string"'), '"string"', DESC))
 o.append(t.mark(4, t.find('"required"') + 1, '"menu"', Q))
 o.append(t.tag(4, t.find('"required"') + 1, "꼭 넣어야 하는 인자", Q))
 o.append(why("JSON 스키마를 손으로 쓰지 않아도, 함수를 고치면 설명도 같이 바뀌어요", 5))
-d.save("schema", o, "ollama.chat에 tools=[get_price]처럼 함수를 넘기면 ollama 패키지가 함수를 읽어 오른쪽 같은 JSON 설명을 만들어요. 이 모양을 JSON 스키마라고 불러요. schema.py는 패키지가 안에서 쓰는 convert_function_to_tool로 그 JSON을 꺼내 찍어요. 같은 색끼리 짝이에요. 함수 이름이 name, docstring 첫 줄이 description, 타입 힌트 str이 string이 됐어요. 기본값이 없는 매개변수라 menu는 required에 들어갔어요. 이름 앞에 밑줄이 붙은 함수는 패키지 안쪽 것이라 버전이 바뀌면 이름이 달라질 수 있어요." + RUNP)
+d.save("schema", o, "ollama.chat에 tools=[get_price]처럼 함수를 넘기면 ollama 패키지가 함수를 읽어 오른쪽 같은 JSON 설명을 만들어요. 이 모양을 JSON 스키마라고 불러요. schema.py는 패키지가 안에서 쓰는 convert_function_to_tool로 그 JSON을 꺼내 찍어요. 같은 색끼리 짝이에요. 함수 이름이 name, docstring 첫 줄이 description, 타입 힌트 str이 string이 됐어요. required에는 매개변수 이름이 모두 들어가요. ollama 0.6.5는 기본값이 있는 매개변수도 여기에 넣어요. 이름 앞에 밑줄이 붙은 함수는 패키지 안쪽 것이라 버전이 바뀌면 이름이 달라질 수 있어요." + RUNP)
 
 o = d.page("body", "2. 도구 알려 주기", "함수 몸통은 모델에게 가지 않아요")
 c = Code(96, 200, 930, lines_of(TOOLS_PY, 2, 2) + "\n\n" + lines_of(TOOLS_PY, 16, 22), title="cafe_tools.py", fs=20, lh=2.3, sid="body")
