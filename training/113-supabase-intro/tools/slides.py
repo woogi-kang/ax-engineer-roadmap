@@ -97,16 +97,18 @@ o = [sec("min1")] + head(P2, "supabase.com에서 next-cafe 프로젝트를 만�
 STEPS = [("Start your project", "supabase.com에서 GitHub 계정으로 가입해요"),
          ("New project", "프로젝트 이름은 next-cafe로 적어요"),
          ("Region", "손님과 가까운 서울 근처 지역을 골라요"),
-         ("Database password", "Generate로 만들고 따로 적어 둬요")]
+         ("Database password", "Generate로 만들고 따로 적어 둬요"),
+         ("Data access", "Grant API access to new tables automatically의 체크를 풀어요")]
 for k, (a_, b_) in enumerate(STEPS):
-    y0 = 220 + k * 170
+    y0 = 212 + k * 146
     o.append(badge(96, y0, k + 1, SUPA, k + 1 if k else None))
     o.append(p(f"position:absolute;left:176px;top:{y0 - 2}px;font-family:{MONO};font-size:30px;font-weight:700;color:{INK};white-space:nowrap", e(a_), fade(k + 1) if k else ""))
     o.append(p(f"position:absolute;left:176px;top:{y0 + 48}px;width:640px;font-size:26px;line-height:1.45;color:{SUB};word-break:keep-all", e(b_), fade(k + 1) if k else ""))
 h_, hh = shot(900, 200, 924, 700, "cloud-new-project", "New project 화면: 이름 next-cafe, 데이터베이스 비밀번호, 지역을 고르는 칸", "cloud")
 o.append(h_)
+o.append(outline(5, 1408, 678, 300, 56, SUPA, 4, 8))
 o.append(why("데이터베이스 비밀번호는 2강의 DATABASE_URL에 들어가요. 만들 때 따로 적어 둬요"))
-W("min1", o, "supabase.com에 들어가 Start your project를 눌러요. GitHub 계정으로 가입하면 따로 비밀번호를 만들 필요가 없어요. New project를 누르고 이름을 next-cafe로 적어요. 지역은 손님과 가까운 곳을 고르는데, 우리는 서울 근처를 골라요. 데이터베이스 비밀번호는 Generate로 만들고 비밀번호 관리 앱이나 메모에 따로 적어 둬요. 2강에서 next-cafe 서버가 데이터베이스에 붙을 때 이 비밀번호를 연결 문자열에 넣어요. Create new project를 누르고 잠시 기다리면 프로젝트 화면이 열려요. 무료 계정은 프로젝트를 2개까지 만들 수 있어요. Data access 칸은 기본값 그대로 둬요. RLS는 2강에서 SQL로 직접 켜요. 오른쪽은 클라우드의 New project 화면이고, 조직 이름은 가렸어요.")
+W("min1", o, "supabase.com에 들어가 Start your project를 눌러요. GitHub 계정으로 가입하면 따로 비밀번호를 만들 필요가 없어요. New project를 누르고 이름을 next-cafe로 적어요. 지역은 손님과 가까운 곳을 고르는데, 우리는 서울 근처를 골라요. 데이터베이스 비밀번호는 Generate로 만들고 비밀번호 관리 앱이나 메모에 따로 적어 둬요. 2강에서 next-cafe 서버가 데이터베이스에 붙을 때 이 비밀번호를 연결 문자열에 넣어요. Create new project를 누르고 잠시 기다리면 프로젝트 화면이 열려요. 무료 계정은 프로젝트를 2개까지 만들 수 있어요. Data access 칸에서는 Grant API access to new tables automatically의 체크를 풀어요. 켜 두면 새 표를 만들 때마다 Data API로 읽고 쓸 권한이 저절로 붙어요. 이 과정은 표를 서버에서 pg로만 읽어서 필요 없고, 화면에도 끄기를 권한다고 적혀 있어요. 켜 둔 채 만든 프로젝트를 이미 쓰고 있어도 괜찮아요. 2강에서 표마다 RLS를 켜서 막아요. 오른쪽은 체크를 풀기 전의 클라우드 New project 화면이고(2026-12-15), 조직 이름은 가렸어요.")
 
 o = [sec("min2")] + head(P2, "프로젝트를 열면 왼쪽 막대에 메뉴가 모여 있어요")
 h_, hh, XS, YS = pic(96, 230, 110, "studio-home", (0, 100, 96, 566))
@@ -202,15 +204,16 @@ o.append(underline(2, xe, xe + mw('"PGRST205"', 23), c1(1) + 15, ERRC, 5))
 xe2 = tx(96, R[1][1], "Could not find", 23, False)
 o.append(underline(2, xe2, xe2 + mw("Could not find the table 'public.menus'", 23), c1(1) + 15, ERRC, 5))
 o.append(tag(96, 200 + h1 + 130, "아직 menus 표가 없어요. 주소와 키는 통했어요", ERRC, 2, 28, lead=False))
-o.append(p(f"position:absolute;left:96px;top:540px;font-size:26px;font-weight:700;color:{SUB}", "2강에서 menus 표를 만들고 RLS를 켠 뒤 같은 주소에 물으면", fade(3)))
+o.append(p(f"position:absolute;left:96px;top:540px;font-size:26px;font-weight:700;color:{SUB}", "2강에서 menus 표를 만들고 RLS를 켠 뒤 같은 주소에 물으면 (표 권한이 있는 프로젝트)", fade(3)))
 R2 = T("curl_pub")
 t2, h2, c2 = term(96, 590, 1240, R2, 23)
 o.append(f'<div{rise(3)}>' + t2 + '</div>')
 o.append(box(3, 112, c2(1) - 20, mw("[]", 23) + 24, 40, BRW, 4))
-o.append(note(1380, 610, 444, "빈 목록이에요. 정책이 없으면 publishable 키로는 한 줄도 못 읽어요", INK, 26, fade(3)))
-o.append(caption(820, "이 과정은 표를 Data API로 읽지 않아요. 서버에서 pg로 읽어요 (2강)", 4, size=28))
+o.append(note(1380, 610, 444, "빈 목록이에요. 권한은 있지만 정책이 없어서 보여 줄 줄이 없어요", INK, 26, fade(3)))
+o.append(tag(96, 795, "표 권한(GRANT)부터 없으면 42501 permission denied for table menus 오류가 와요", ERRC, 4, 28, lead=False))
+o.append(caption(850, "둘 다 정상이에요. 이 과정은 표를 Data API로 읽지 않고 서버에서 pg로 읽어요 (2강)", 5, size=28))
 o.append(why("/rest/v1/표이름: 프로젝트 주소 뒤에 붙이면 그 표를 읽는 주소가 돼요"))
-W("p3api", o, "Supabase는 표를 만들면 그 표를 읽고 쓰는 주소를 저절로 만들어 줘요. 이것을 Data API라고 해요. 주소는 프로젝트 주소 뒤에 /rest/v1/과 표 이름을 붙인 모양이고, apikey 헤더에 키를 실어 보내요. curl로 menus 주소에 물어보면 PGRST205, menus 표를 찾지 못했다는 JSON이 와요. 아직 표가 없으니 맞는 대답이고, 주소와 키는 통했다는 뜻이에요. 아래는 2강에서 할 일을 미리 해 본 결과예요. menus 표를 만들고 RLS를 켠 뒤 정책을 하나도 두지 않으면, 같은 주소가 빈 목록을 돌려줘요. 이 과정은 브라우저가 표를 바로 읽지 않게 이렇게 막아 두고, 표는 서버 코드가 pg로 읽어요. 이 장의 curl은 따라 치지 않아도 돼요." + TERM + LOCAL)
+W("p3api", o, "Supabase에는 표마다 읽고 쓰는 주소가 있어요. 이것을 Data API라고 해요. 주소는 프로젝트 주소 뒤에 /rest/v1/과 표 이름을 붙인 모양이고, apikey 헤더에 키를 실어 보내요. curl로 menus 주소에 물어보면 PGRST205, menus 표를 찾지 못했다는 JSON이 와요. 아직 표가 없으니 맞는 대답이고, 주소와 키는 통했다는 뜻이에요. 아래는 2강에서 할 일을 미리 해 본 결과예요. Data API로 표를 읽으려면 먼저 그 역할에 표 권한, 곧 GRANT가 있어야 하고, 그다음 RLS 정책이 보여 줄 줄을 골라요. 화면은 새 표에 권한을 저절로 주는 로컬 프로젝트에서 받은 출력이라, RLS를 켜고 정책을 하나도 두지 않으니 빈 목록이 와요. 앞에서 Grant API access 칸의 체크를 푼 프로젝트라면 권한부터 없어서 42501, permission denied for table menus 오류가 와요. 어느 쪽이든 브라우저는 표를 읽지 못해요. 이 과정은 브라우저가 표를 바로 읽지 않게 이렇게 막아 두고, 표는 서버 코드가 pg로 읽어요. 이 장의 curl은 따라 치지 않아도 돼요." + TERM + LOCAL)
 
 o = [sec("p3connect")] + head(P3, "Connect 창: 붙이는 방법이 탭으로 나뉘어요")
 h_, hh, X, Y = pic(96, 196, 710, "studio-connect-framework", (1440, 0, 2880, 1560))
@@ -349,10 +352,11 @@ t2, h2, c2 = term(984, 250, 840, R2, 18)
 o.append(f'<div{rise(2)}>' + t2 + '</div>')
 o.append(p(f"position:absolute;left:96px;top:560px;font-size:72px;font-weight:900;color:{BRW}", "0줄", fade(1)))
 o.append(p(f"position:absolute;left:984px;top:560px;font-size:72px;font-weight:900;color:{ERRC}", "4줄", COUNT(2, 900)))
-o.append(note(96, 680, 820, "RLS를 켜고 정책을 하나도 두지 않았어요. 정책이 없으면 publishable 키로는 아무것도 못 읽어요.", INK, 27, fade(1)))
+o.append(note(96, 680, 820, "표 권한은 있고 RLS 정책이 하나도 없어요. 그래서 publishable 키에는 보여 줄 줄이 없어요.", INK, 27, fade(1)))
 o.append(note(984, 680, 840, "secret 키는 RLS를 건너뛰어요. 그래서 서버 밖에 두면 안 돼요.", INK, 27, fade(2)))
-o.append(caption(860, "2강의 next-cafe는 두 키 모두 쓰지 않고, 서버에서 pg로 읽어요", 3, size=30))
-W("cmp3", o, "두 키의 차이를 같은 표로 봐요. 2강에서 만들 menus 표를 미리 만들어 두고 같은 주소에 두 키로 물어봤어요. 이 표는 RLS를 켜고 정책을 하나도 두지 않았어요. publishable 키로 물으면 빈 목록이 와요. 정책이 없으면 아무 줄도 보여 주지 않기 때문이에요. secret 키로 물으면 메뉴 네 줄이 다 와요. secret 키는 RLS를 건너뛰는 키라서 브라우저나 GitHub에 절대 두면 안 돼요. next-cafe는 둘 다 쓰지 않고 서버가 pg로 postgres 역할로 읽어요. 그래서 누가 무엇을 읽고 쓸지는 서버 코드에서 직접 가려요. 이 장은 미리 보기라 따라 치지 않아도 돼요." + TERM + LOCAL + " secret 키 줄의 SECRET에는 그 프로젝트의 secret 키를 넣었고, 확인한 뒤 표를 지웠어요.")
+o.append(note(96, 810, 1728, "두 키 모두 표 권한이 있는 프로젝트에서 받은 화면이에요. 표 권한이 없으면 두 키 모두 42501 오류가 와요.", SUB, 27, fade(3)))
+o.append(caption(890, "2강의 next-cafe는 두 키 모두 쓰지 않고, 서버에서 pg로 읽어요", 4, size=30))
+W("cmp3", o, "두 키의 차이를 같은 표로 봐요. 2강에서 만들 menus 표를 미리 만들어 두고 같은 주소에 두 키로 물어봤어요. 이 프로젝트는 새 표의 권한을 두 키의 역할에 저절로 줘요. 표에는 RLS를 켜고 정책을 하나도 두지 않았어요. publishable 키로 물으면 빈 목록이 와요. 정책이 없으면 아무 줄도 보여 주지 않기 때문이에요. secret 키로 물으면 메뉴 네 줄이 다 와요. secret 키는 RLS를 건너뛰는 키라서 브라우저나 GitHub에 절대 두면 안 돼요. RLS는 건너뛰어도 표 권한은 건너뛰지 못해요. 표 권한이 없는 프로젝트라면 두 키 모두 42501 오류를 받아요. next-cafe는 둘 다 쓰지 않고 서버가 pg로 postgres 역할로 읽어요. 그래서 누가 무엇을 읽고 쓸지는 서버 코드에서 직접 가려요. 이 장은 미리 보기라 따라 치지 않아도 돼요." + TERM + LOCAL + " secret 키 줄의 SECRET에는 그 프로젝트의 secret 키를 넣었고, 확인한 뒤 표를 지웠어요.")
 
 o = [sec("cmp4")] + head(P4, "무료 플랜으로 이 과정 끝까지 가요")
 FP = [("가격", "$0", "월 $25부터"),
@@ -421,8 +425,9 @@ for k, (a_, b_, c, od) in enumerate(LST):
 h_, hh, X, Y = pic(1150, 570, 674, "studio-connect-direct", (2080, 880, 2816, 1100))
 o.append(f'<div{rise(3)}>' + h_ + '</div>')
 o.append(note(1150, 570 + hh + 24, 674, "Connect 창도 특수문자는 percent-encode 하라고 알려 줘요", SUB, 24, fade(3)))
+o.append(note(1150, 570 + hh + 80, 674, "맥에서는 Name or service not known 자리에 nodename nor servname provided, or not known이 나와요", SUB, 24, fade(3)))
 o.append(why("%40은 @를 주소 안에 글자로 넣는 방법이에요. #은 %23, /는 %2F예요"))
-W("er2", o, "연결 문자열을 복사한 뒤 자주 하는 실수 두 가지를 내 컴퓨터의 데이터베이스로 재현했어요. 첫째, 비밀번호 자리의 [YOUR-DATABASE-PASSWORD]를 그대로 두면 그 글자를 비밀번호로 보내서 password authentication failed가 나와요. 대괄호까지 지우고 프로젝트를 만들 때 적어 둔 비밀번호를 넣어요. 둘째, 비밀번호에 @ 같은 특수문자가 있으면 문자열이 어디서 끝나는지 헷갈려요. ab@cd를 그대로 넣었더니 첫 @ 뒤의 cd@127.0.0.1을 서버 주소로 읽다가 실패했어요. @를 %40으로 바꾸면 주소를 제대로 읽어요. 마지막 줄의 비밀번호는 예시라 틀렸다고 나왔지만, 이번에는 주소를 제대로 찾았다는 뜻이에요. 비밀번호를 잊었다면 대시보드의 데이터베이스 설정에서 새 비밀번호를 만들어요. 그러면 DATABASE_URL도 새 비밀번호로 바꿔야 해요. Generate로 만든 비밀번호는 특수문자가 없어서 이 문제를 피하기 쉬워요." + TERM + " psql은 수업 컴퓨터에 띄운 로컬 Supabase의 데이터베이스(55322번 포트)에 붙였어요." + STUDIO)
+W("er2", o, "연결 문자열을 복사한 뒤 자주 하는 실수 두 가지를 내 컴퓨터의 데이터베이스로 재현했어요. 첫째, 비밀번호 자리의 [YOUR-DATABASE-PASSWORD]를 그대로 두면 그 글자를 비밀번호로 보내서 password authentication failed가 나와요. 대괄호까지 지우고 프로젝트를 만들 때 적어 둔 비밀번호를 넣어요. 둘째, 비밀번호에 @ 같은 특수문자가 있으면 문자열이 어디서 끝나는지 헷갈려요. ab@cd를 그대로 넣었더니 첫 @ 뒤의 cd@127.0.0.1을 서버 주소로 읽다가 실패했어요. 화면은 리눅스에서 받은 문장이고, 맥에서는 뒷부분이 nodename nor servname provided, or not known으로 나와요. @를 %40으로 바꾸면 주소를 제대로 읽어요. 마지막 줄의 비밀번호는 예시라 틀렸다고 나왔지만, 이번에는 주소를 제대로 찾았다는 뜻이에요. 비밀번호를 잊었다면 대시보드의 데이터베이스 설정에서 새 비밀번호를 만들어요. 그러면 DATABASE_URL도 새 비밀번호로 바꿔야 해요. Generate로 만든 비밀번호는 특수문자가 없어서 이 문제를 피하기 쉬워요." + TERM + " psql은 수업 컴퓨터에 띄운 로컬 Supabase의 데이터베이스(55322번 포트)에 붙였어요." + STUDIO)
 
 o = [sec("er3")] + head(P5, "Direct 문자열은 IPv6로만 붙어요")
 o.append(nbox(96, 300, 460, 150, "내 노트북", NXS, "IPv4만 되는 곳이 많아요", fs=32))
@@ -496,18 +501,19 @@ o = [sec("trouble")] + head("막힐 때", "이런 장면이 보이면 여기를 
 TR = [("새 프로젝트가 만들어지지 않아요", "무료 프로젝트 2개를 다 썼어요", "안 쓰는 프로젝트를 지워요"),
       ("프로젝트가 멈춰 있어요", "무료 프로젝트를 1주일 안 썼어요", "멈춘 화면에서 Resume project"),
       ("PGRST205 Could not find the table", "아직 그 표가 없어요", "2강에서 표를 만들어요"),
-      ("publishable 키로 물었더니 []", "RLS를 켜고 정책이 없어요", "정상이에요. 표는 pg로 읽어요"),
+      ("42501 permission denied for table menus", "표 권한(GRANT)이 없어요", "정상이에요. 표는 pg로 읽어요"),
+      ("publishable 키로 물었더니 []", "권한은 있고 RLS 정책이 없어요", "정상이에요. 표는 pg로 읽어요"),
       ("password authentication failed", "비밀번호 자리를 안 바꿨거나 틀렸어요", "적어 둔 비밀번호를 넣어요"),
       ("could not translate host name", "비밀번호의 특수문자를 그대로 넣었어요", "@는 %40처럼 바꿔요"),
       ("Direct 문자열로 붙지 않아요", "내 네트워크가 IPv4만 돼요", "Transaction pooler를 써요")]
 rows_ = []
 for k, (a_, b_, c_) in enumerate(TR):
-    rows_.append(f'<div style="height:104px;box-sizing:border-box;padding:0 12px;display:flex;flex-direction:row;align-items:center;border-top:2px solid {LINE}">'
+    rows_.append(f'<div style="height:96px;box-sizing:border-box;padding:0 12px;display:flex;flex-direction:row;align-items:center;border-top:2px solid {LINE}">'
                  + p(f"width:640px;font-size:26px;font-weight:700;color:{ERRC}", e(a_))
                  + p(f"width:560px;font-size:26px;color:{SUB}", e(b_))
                  + p(f"flex:1;font-size:26px;font-weight:700;color:{INK}", e(c_)) + '</div>')
 o.append(f'<div{STAGGER(1, 60)} style="position:absolute;left:96px;top:200px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
-W("trouble", o, "실습하다 막히면 이 표를 봐요. 왼쪽에서 지금 보이는 장면을 찾고, 가운데에서 원인을, 오른쪽에서 고치는 법을 봐요. 위의 둘은 프로젝트를 만들고 다시 열 때, 가운데 둘은 Data API를 물어볼 때, 아래 셋은 2강에서 DATABASE_URL로 붙을 때 만나는 장면이에요.")
+W("trouble", o, "실습하다 막히면 이 표를 봐요. 왼쪽에서 지금 보이는 장면을 찾고, 가운데에서 원인을, 오른쪽에서 고치는 법을 봐요. 위의 둘은 프로젝트를 만들고 다시 열 때, 가운데 셋은 Data API를 물어볼 때, 아래 셋은 2강에서 DATABASE_URL로 붙을 때 만나는 장면이에요.")
 
 o = [sec("recap")] + head("정리", "이럴 때 이렇게 해요")
 RCP = [("같이 보는 저장소, 로그인, 사진이 필요해요", "Supabase 프로젝트", "Postgres · Auth · Storage", SUPA),

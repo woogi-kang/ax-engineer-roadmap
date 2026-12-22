@@ -5,28 +5,37 @@
       "questions": [
         {
           "id": "w1",
-          "q": "Next.js 19강 앱에서 주문을 하나 넣고 `git status`를 쳤더니 `modified:   data/orders.json`이 떴어요. 이 장면이 알려 주는 문제는 무엇인가요?",
+          "q": "사장님 노트북과 직원 노트북이 같은 저장소를 받아 각각 next-cafe를 켰어요. 두 곳 모두 주문은 0건이에요. 손님이 사장님 노트북 앱에 주문을 세 건 넣었어요. 직원 노트북의 주문 현황에는 몇 건이 보일까요?",
           "choices": [
-            "주문이 GitHub에 바로 올라갔어요",
-            "주문이 내 노트북의 파일 하나에만 적혀서 손님 휴대폰이나 주방 태블릿은 볼 수 없어요",
-            "`data/orders.json`이 고장 나서 주문이 저장되지 않았어요",
-            "주문을 넣을 때마다 커밋을 해야 해요"
+            "0건",
+            "3건",
+            "새로고침하면 3건"
           ],
-          "answer": 1,
-          "explain": "주문은 내 노트북 안의 `data/orders.json`에만 쌓여요. 다른 컴퓨터가 같은 주문을 보려면 모두가 닿는 저장소가 필요해요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "두 앱은 같은 코드를 쓰지만 `data/orders.json`은 노트북마다 따로 있어요. 직원 노트북의 파일에는 아무것도 적히지 않았어요.",
+            "새로고침해도 직원 노트북의 파일을 다시 읽을 뿐이에요. 다른 노트북의 파일은 읽지 못해요."
+          ],
+          "explain": "주문은 앱을 켠 컴퓨터의 `data/orders.json`에만 쌓여요. 여러 사람이 같은 주문을 보려면 모두가 닿는 저장소가 있어야 해요.",
           "page": 3
         },
         {
           "id": "w2",
-          "q": "`grep -n \"new.jpg\" data/menus.ts`의 결과가 아래처럼 나왔어요. 이걸 보고 카페 앱에 더 필요하다고 정리한 것은 무엇인가요?",
+          "q": "관리 화면에서 메뉴를 두 개 더했더니 두 카드의 사진이 똑같아요. 아래 줄을 보면 카페 앱에 무엇이 없어서인가요?",
           "code": "31:  const menu = { id, name, price, soldOut: false, image: \"/images/new.jpg\" };",
           "choices": [
-            "사진 저장. 올릴 곳이 없어서 새 메뉴 사진이 늘 `/images/new.jpg`예요",
-            "로그인. `new.jpg`는 관리자만 볼 수 있어요",
-            "Data API. 사진 주소를 `/rest/v1/`로 바꿔야 해요"
+            "관리자를 가려내는 로그인",
+            "올린 사진을 담아 둘 저장소",
+            "메뉴 이름을 적어 둘 표"
           ],
-          "answer": 0,
-          "explain": "사진을 올릴 곳이 없어서 메뉴를 더하면 사진이 늘 같은 주소예요. 이 사진 저장은 4강에서 붙여요.",
+          "answer": 1,
+          "notes": [
+            "로그인이 없으면 누구나 메뉴를 더할 수 있어요. 사진이 똑같은 것과는 다른 문제예요.",
+            "",
+            "메뉴 이름과 가격은 `name`, `price`로 잘 적혔어요. 사진 주소만 `/images/new.jpg`로 박혀 있어요."
+          ],
+          "explain": "사진을 올릴 곳이 없어서 새 메뉴의 사진 주소가 늘 `/images/new.jpg`예요. 4강에서 Storage를 붙여 바꿔요.",
           "page": 4
         },
         {
@@ -39,7 +48,13 @@
             "Data API"
           ],
           "answer": 3,
-          "explain": "next-cafe는 Postgres(2강), Auth(3강), Storage(4강) 셋을 써요. 표마다 주소가 생기는 Data API는 RLS로 닫아 두고, 표는 서버에서 `pg`로 읽어요.",
+          "notes": [
+            "2강에서 메뉴를, 3강에서 주문을 Postgres 표에 적어요.",
+            "3강의 가입과 로그인을 Auth가 맡아요.",
+            "4강에서 메뉴 사진과 영수증을 Storage에 올려요.",
+            ""
+          ],
+          "explain": "next-cafe는 Postgres, Auth, Storage 셋을 써요. 표마다 주소가 생기는 Data API는 닫아 두고, 표는 서버에서 `pg`로 읽어요.",
           "page": 5
         }
       ]
@@ -49,38 +64,53 @@
       "questions": [
         {
           "id": "m1",
-          "q": "New project에서 Database password를 Generate로 만든 뒤 따로 적어 두라고 하는 까닭은 무엇인가요?",
+          "q": "프로젝트를 만들 때 데이터베이스 비밀번호를 적어 두지 않았어요. 이 과정에서 처음 막히는 때는 언제인가요?",
           "choices": [
-            "publishable 키를 만들 때 이 비밀번호가 필요해서요",
-            "2강의 `DATABASE_URL`에 이 비밀번호가 들어가서요",
-            "Supabase에 로그인할 때 이 비밀번호를 쳐야 해서요"
+            "supabase.com에 다시 로그인할 때",
+            "2강에서 `DATABASE_URL`을 채울 때",
+            "Table Editor에서 표를 열 때"
           ],
           "answer": 1,
-          "explain": "데이터베이스 비밀번호는 2강에서 연결 문자열의 비밀번호 자리에 넣어요. 가입은 GitHub 계정으로 해요.",
+          "notes": [
+            "supabase.com에는 GitHub 계정으로 로그인해요. 데이터베이스 비밀번호는 묻지 않아요.",
+            "",
+            "대시보드에 들어와 있으면 Table Editor는 비밀번호 없이 열려요."
+          ],
+          "explain": "데이터베이스 비밀번호는 연결 문자열의 비밀번호 자리에 들어가요. 잊었다면 대시보드의 데이터베이스 설정에서 새로 만들어요.",
           "page": 6
         },
         {
           "id": "m2",
-          "q": "연결 문자열과 키를 찾으려면 프로젝트 화면 어디를 눌러야 하나요?",
+          "q": "New project 화면에서 `Grant API access to new tables automatically`의 체크를 풀고 프로젝트를 만들었어요. 2강에서 만들 `menus` 표는 어떻게 되나요?",
           "choices": [
-            "왼쪽 막대의 Table Editor",
-            "왼쪽 막대의 Storage",
-            "화면 맨 위의 Connect"
+            "SQL Editor에서도 이 표를 읽을 수 없어요",
+            "publishable 키로 물으면 `[]`이 와요",
+            "publishable 키로 물으면 `42501` 오류가 와요"
           ],
           "answer": 2,
-          "explain": "맨 위 Connect를 누르면 연결 문자열과 키가 있는 창이 열려요. Get connected 칸도 같은 창으로 가는 바로가기예요.",
-          "page": 7
+          "notes": [
+            "SQL Editor는 표를 만든 `postgres` 역할로 돌아요. 체크를 풀어도 이 역할의 권한은 그대로예요.",
+            "`[]`은 표 권한은 있고 정책이 없을 때 와요. 체크를 풀면 권한부터 없어요.",
+            ""
+          ],
+          "explain": "체크를 풀면 publishable 키의 역할에 표 권한이 붙지 않아서 `permission denied for table menus`가 와요. 이 과정은 표를 서버의 `pg`로 읽어서 괜찮아요.",
+          "page": 6
         },
         {
           "id": "m3",
           "q": "SQL Editor에서 `select current_user, version();`를 돌리면 `current_user`가 `postgres`로 나와요. 이 역할은 무엇인가요?",
           "choices": [
-            "모든 표를 다루는 관리자 역할이고, 2강의 `pg`도 이 역할로 붙어요",
-            "로그인하지 않은 손님 역할이라 표를 읽지 못해요",
-            "publishable 키로 붙은 역할이에요"
+            "로그인하지 않은 손님이 쓰는 역할이에요",
+            "모든 표를 다루는 관리자 역할이에요",
+            "publishable 키로 물을 때 쓰는 역할이에요"
           ],
-          "answer": 0,
-          "explain": "SQL Editor의 Role은 `postgres`예요. 모든 표를 다루는 관리자 역할이고, 2강에서 next-cafe 서버도 이 역할로 붙어요.",
+          "answer": 1,
+          "notes": [
+            "손님의 요청은 서버가 대신 받아 처리해요. SQL Editor를 연 사람은 프로젝트를 만든 나예요.",
+            "",
+            "publishable 키로 물으면 Data API가 권한이 적은 다른 역할로 표를 읽어요."
+          ],
+          "explain": "SQL Editor의 Role은 `postgres`예요. 2강에서 next-cafe 서버의 `pg`도 이 역할로 붙어요. RLS를 거치지 않아서 누가 무엇을 읽을지는 서버 코드가 가려야 해요.",
           "page": 8
         }
       ]
@@ -93,38 +123,53 @@
           "q": "아직 표를 만들지 않은 프로젝트에서 Data API에 물었더니 아래 응답이 왔어요. 어떻게 읽어야 하나요?",
           "code": "{\"code\":\"PGRST205\",\"details\":null,\"hint\":null,\"message\":\"Could not find the table 'public.menus' in the schema cache\"}",
           "choices": [
-            "publishable 키가 틀렸어요. secret 키로 바꿔요",
-            "주소와 키는 통했고, 아직 `menus` 표가 없다는 뜻이에요",
+            "publishable 키가 틀렸어요",
             "프로젝트가 1주일 쉬어서 멈췄어요",
-            "RLS 정책이 없어서 막혔어요"
+            "`menus` 표에 읽을 권한이 없어요",
+            "`menus` 표가 아직 없어요"
           ],
-          "answer": 1,
-          "explain": "`PGRST205`는 그 표를 찾지 못했다는 뜻이에요. 대답이 왔으니 주소와 키는 통했고, 표는 2강에서 만들어요.",
+          "answer": 3,
+          "notes": [
+            "`PGRST205`는 표 이름을 찾다가 나온 오류예요. 요청이 표를 찾는 데까지 갔다는 뜻이에요.",
+            "멈춘 프로젝트는 표를 찾아보지 못해요. 이 응답은 켜져 있는 프로젝트가 보냈어요.",
+            "권한이 없으면 `42501`과 `permission denied for table menus`가 와요.",
+            ""
+          ],
+          "explain": "`Could not find the table`이라고 적혀 있어요. 주소와 키는 통했고, 표는 2강에서 만들어요.",
           "page": 12
         },
         {
           "id": "d2",
-          "q": "2강에서 `menus` 표를 만들고 RLS를 켠 뒤 정책을 두지 않았어요. publishable 키로 같은 주소에 물으면 무엇이 오나요?",
+          "q": "`menus` 표에 권한을 주고(`GRANT SELECT`) RLS를 켰어요. 정책은 하나도 없어요. publishable 키로 이 표를 읽으면 무엇이 오나요?",
           "choices": [
-            "빈 목록 `[]`이 와요. 정책이 없으면 한 줄도 못 읽어요",
-            "메뉴 4줄이 모두 와요",
-            "`PGRST205`가 다시 와요"
+            "빈 목록 `[]`",
+            "`42501` 권한 오류",
+            "메뉴 4줄"
           ],
           "answer": 0,
-          "explain": "RLS를 켜고 정책이 없으면 publishable 키로는 아무것도 못 읽어요. 이 과정은 표를 Data API가 아니라 서버의 `pg`로 읽어서 이게 정상이에요.",
+          "notes": [
+            "",
+            "표 권한이 없을 때 오는 오류예요. 여기서는 권한을 줬어요.",
+            "권한이 있어도 RLS가 줄마다 다시 골라요. 통과시킬 정책이 없어서 한 줄도 나오지 않아요."
+          ],
+          "explain": "Postgres는 표 권한을 먼저 보고, 그다음 RLS 정책으로 줄을 골라요. 권한은 있고 정책이 없으면 오류 없이 0줄이에요.",
           "page": 12
         },
         {
           "id": "d3",
           "q": "Connect 창과 API Keys에서 찾은 값을 둘 곳으로 맞게 짝지은 것은 무엇인가요?",
           "choices": [
-            "secret 키는 `NEXT_PUBLIC_SECRET_KEY`로 `.env.local`에 넣어요",
-            "`DATABASE_URL`은 브라우저에서도 써야 하니 `NEXT_PUBLIC_`을 붙여요",
-            "`DATABASE_URL`은 서버에만 두고, 프로젝트 주소와 publishable 키는 `NEXT_PUBLIC_`을 붙여 3강에서 넣어요",
-            "publishable 키는 서버 전용이라 어디에도 넣지 않아요"
+            "secret 키는 `NEXT_PUBLIC_`을 붙여 `.env.local`에 넣어요",
+            "`DATABASE_URL`은 `NEXT_PUBLIC_`을 붙여 `.env.local`에 넣어요",
+            "publishable 키는 `NEXT_PUBLIC_`을 붙여 `.env.local`에 넣어요"
           ],
           "answer": 2,
-          "explain": "`DATABASE_URL`은 `NEXT_PUBLIC_` 없이 서버에만 둬요. secret 키는 모든 규칙을 건너뛰어서 이 과정에서는 어디에도 넣지 않아요.",
+          "notes": [
+            "`NEXT_PUBLIC_`이 붙은 값은 브라우저로 가요. secret 키는 RLS를 건너뛰어서 브라우저에 가면 안 되고, 이 과정에서는 아예 넣지 않아요.",
+            "`DATABASE_URL`에는 데이터베이스 비밀번호가 들어 있어요. `NEXT_PUBLIC_` 없이 서버에만 둬요.",
+            ""
+          ],
+          "explain": "publishable 키와 프로젝트 주소는 브라우저에 보여도 되는 값이라 3강에서 `NEXT_PUBLIC_`을 붙여 넣어요.",
           "page": 16
         }
       ]
@@ -134,38 +179,53 @@
       "questions": [
         {
           "id": "c1",
-          "q": "Vercel에 올릴 next-cafe의 `DATABASE_URL`로 Connect 창에서 고르는 연결 문자열은 무엇인가요?",
+          "q": "가게 컴퓨터에 하루 종일 켜 두는 주문 출력 프로그램을 만들어요. 가게 인터넷은 IPv4만 돼요. 무료 플랜에서 어느 연결 문자열이 맞나요?",
           "choices": [
             "Direct (5432)",
             "Session pooler (5432)",
             "Transaction pooler (6543)"
           ],
-          "answer": 2,
-          "explain": "Vercel 서버는 요청마다 켜졌다 꺼져서 연결을 나눠 쓰는 Transaction pooler를 써요. 포트 하나 차이라 복사할 때 6543인지 꼭 봐요.",
+          "answer": 1,
+          "notes": [
+            "무료 플랜의 Direct는 IPv6로만 붙어서 이 가게 인터넷에서는 연결되지 않아요.",
+            "",
+            "IPv4로 붙기는 해요. 하지만 Vercel처럼 요청마다 켜졌다 꺼지는 서버에 맞춘 문자열이에요."
+          ],
+          "explain": "IPv4로 붙고 오래 켜 둔 프로그램에는 Session pooler가 맞아요. Vercel에 올리는 next-cafe는 Transaction pooler를 써요.",
           "page": 18
         },
         {
           "id": "c2",
-          "q": "같은 `menus` 표에 publishable 키로 물으면 `[]`인데 secret 키로 물으면 4줄이 와요. 왜 그런가요?",
+          "q": "`menus` 표에 메뉴가 6줄 있어요. 두 키 모두 표 권한은 있고, RLS는 켜져 있고, 정책은 없어요. publishable 키와 secret 키로 물으면 각각 몇 줄이 올까요?",
           "choices": [
-            "secret 키가 더 새 키라서 캐시가 없어요",
-            "secret 키는 RLS를 건너뛰어요. 그래서 서버 밖에 두면 안 돼요",
-            "publishable 키는 `select=`를 쓸 수 없어요"
+            "publishable 6줄, secret 6줄",
+            "publishable 0줄, secret 6줄",
+            "publishable 0줄, secret 0줄"
           ],
           "answer": 1,
-          "explain": "RLS를 켜고 정책이 없으면 publishable 키로는 못 읽어요. secret 키는 RLS를 건너뛰는 키라서 브라우저에 가면 안 돼요.",
+          "notes": [
+            "publishable 키의 역할은 RLS를 거쳐요. 통과시킬 정책이 없어서 0줄이에요.",
+            "",
+            "secret 키의 역할은 RLS를 건너뛰어요. 정책이 없어도 6줄이 다 와요."
+          ],
+          "explain": "secret 키는 RLS를 건너뛰어서 표 전체를 읽어요. 그래서 브라우저나 GitHub에 두면 안 돼요.",
           "page": 19
         },
         {
           "id": "c3",
           "q": "Next.js 19강의 JSON 파일에서 2강, 3강의 Supabase 표로 옮길 때 그대로 두는 것은 무엇인가요?",
           "choices": [
-            "화면 코드가 부르는 함수 이름(`getOrders`, `addOrder`)",
-            "주문을 저장하는 곳(`data/orders.json`)",
-            "누가 주문했는지 적는 이름 칸 `customer`"
+            "화면이 부르는 함수 이름 `getOrders`, `addOrder`",
+            "주문을 저장하는 곳 `data/orders.json`",
+            "누가 주문했는지 적는 칸 `customer`"
           ],
           "answer": 0,
-          "explain": "함수 이름은 그대로 두고 `data` 폴더 안의 속만 SQL로 바꿔요. 저장하는 곳은 `orders` 표로, 누가 주문했는지는 `user_id`로 바뀌어요.",
+          "notes": [
+            "",
+            "주문은 Postgres의 `orders` 표에 적어요.",
+            "이름 대신 로그인한 사람의 아이디를 `user_id` 칸에 적어요."
+          ],
+          "explain": "함수 이름은 그대로 두고 `data` 폴더 안에서 파일을 읽던 코드만 SQL로 바꿔요.",
           "page": 17
         }
       ]
@@ -175,16 +235,19 @@
       "questions": [
         {
           "id": "e1",
-          "q": "비밀번호가 `ab@cd`인데 연결 문자열에 그대로 넣었더니 아래 오류가 났어요. 어떻게 고치나요?",
-          "code": "psql: error: could not translate host name \"cd@127.0.0.1\" to address: Name or service not known",
+          "q": "비밀번호를 `cafe/24`로 정했어요. 연결 문자열의 비밀번호 자리에 어떻게 적어야 하나요?",
           "choices": [
-            "비밀번호의 `@`를 `%40`으로 바꿔요",
-            "포트를 5432로 바꿔요",
-            "Resume project를 눌러요",
-            "비밀번호를 대괄호로 감싸요"
+            "`cafe%2F24`",
+            "`cafe/24`",
+            "`[cafe/24]`"
           ],
           "answer": 0,
-          "explain": "`@`가 그대로 있으면 첫 `@` 뒤를 서버 주소로 읽어요. `%40`으로 바꾸면 주소를 제대로 읽어요. `#`은 `%23`, `/`는 `%2F`예요.",
+          "notes": [
+            "",
+            "`/` 뒤를 데이터베이스 이름으로 읽어서 주소가 깨져요. `pg`는 `Invalid URL` 오류를 내요.",
+            "대괄호는 `[YOUR-DATABASE-PASSWORD]`처럼 바꿀 자리를 알려 주는 표시예요. 넣어도 `/`는 그대로라 주소가 깨져요."
+          ],
+          "explain": "주소에서 뜻이 있는 글자는 `%`로 시작하는 표기로 바꿔요. `/`는 `%2F`, `@`는 `%40`, `#`은 `%23`이에요.",
           "page": 22
         },
         {
@@ -196,6 +259,11 @@
             "`PGRST205`"
           ],
           "answer": 1,
+          "notes": [
+            "비밀번호에 `@` 같은 글자를 그대로 넣어서 서버 주소를 잘못 읽을 때 나와요.",
+            "",
+            "Data API가 표를 찾지 못할 때 보내는 코드예요. 데이터베이스에 붙을 때는 나오지 않아요."
+          ],
           "explain": "그 글자를 비밀번호로 보내서 비밀번호가 틀렸다고 해요. 대괄호까지 지우고 적어 둔 비밀번호를 넣어요.",
           "page": 22
         },
@@ -203,12 +271,17 @@
           "id": "e3",
           "q": "무료 플랜에서 Direct 문자열로 내 노트북이나 Vercel에서 붙지 않아요. 왜 그런가요?",
           "choices": [
-            "Direct는 포트가 6543이라서요",
-            "Direct는 유료 플랜에서만 보여서요",
-            "무료 플랜의 Direct는 IPv6로만 붙고, 내 노트북이나 Vercel은 IPv4만 되는 곳이 많아서요"
+            "Direct는 유료 플랜에서만 쓸 수 있어서요",
+            "Direct는 6543 포트가 막히면 안 돼서요",
+            "Direct는 무료 플랜에서 IPv6로만 붙어서요"
           ],
           "answer": 2,
-          "explain": "Direct(5432)는 IPv6만 돼요. 그래서 이 과정은 IPv4로 붙는 Transaction pooler를 `DATABASE_URL`에 넣어요.",
+          "notes": [
+            "무료 플랜에도 Direct 문자열이 있어요. 붙는 길이 IPv6뿐이에요.",
+            "6543은 Transaction pooler의 포트예요. Direct는 5432를 써요.",
+            ""
+          ],
+          "explain": "내 노트북이나 Vercel에서는 IPv4만 되는 곳이 많아요. 그래서 이 과정은 IPv4로 붙는 Transaction pooler를 `DATABASE_URL`에 넣어요.",
           "page": 23
         }
       ]
@@ -218,26 +291,36 @@
       "questions": [
         {
           "id": "r1",
-          "q": "오늘 1강을 마친 next-cafe의 코드는 어떤 상태인가요?",
+          "q": "친구가 1강을 마쳤는데 `.env.local`에 `DATABASE_URL`이 없다고 걱정해요. 뭐라고 알려 줄까요?",
           "choices": [
-            "`pg`를 설치하고 `lib/db.ts`를 만들었어요",
-            "npm 패키지를 설치하지 않았고 코드도 그대로예요(태그 `s112`)",
-            "`.env.local`에 `DATABASE_URL`을 넣었어요"
+            "2강에서 `pg`를 설치하면서 넣어요. 지금은 없는 게 맞아요",
+            "Connect 창을 열 때 저절로 들어가요. 창을 다시 열어 봐요",
+            "프로젝트를 만들 때 넣었어야 해요. 프로젝트를 새로 만들어요"
           ],
-          "answer": 1,
-          "explain": "1강은 프로젝트를 만들고 둘러보기만 해요. `pg`와 `DATABASE_URL`은 2강, supabase-js는 3강에서 넣어요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "Connect 창은 문자열을 보여 주기만 해요. `.env.local`에는 내가 복사해 넣어요.",
+            "프로젝트를 만든 뒤에도 Connect 창에서 언제든 문자열을 볼 수 있어요. 새로 만들 까닭이 없어요."
+          ],
+          "explain": "1강은 프로젝트를 만들고 둘러보기만 해요. 코드와 `.env.local`은 Next.js 19강 끝 그대로예요.",
           "page": 24
         },
         {
           "id": "r2",
           "q": "2주 만에 수업에 왔더니 Supabase 프로젝트에 붙지 않아요. 2강 전에 무엇을 하나요?",
           "choices": [
-            "새 프로젝트를 하나 더 만들어요",
-            "멈춘 화면에서 Resume project를 눌러 다시 켜요",
-            "secret 키로 바꿔서 붙어요"
+            "새 프로젝트를 만들어 처음부터 다시 해요",
+            "secret 키를 복사해서 다시 붙어 봐요",
+            "대시보드에서 Resume project를 눌러요"
           ],
-          "answer": 1,
-          "explain": "무료 프로젝트는 1주일 넘게 쉬면 멈춰요. Resume project로 다시 켜요. 무료 계정은 프로젝트를 2개까지만 만들어요.",
+          "answer": 2,
+          "notes": [
+            "멈춘 프로젝트에는 데이터가 남아 있어요. 무료 계정은 프로젝트가 2개까지라 새로 만들면 자리도 줄어요.",
+            "프로젝트가 멈춰 있으면 어떤 키로도 붙지 않아요.",
+            ""
+          ],
+          "explain": "무료 프로젝트는 1주일 동안 안 쓰면 멈춰요. Resume project로 다시 켜면 돼요.",
           "page": 26
         }
       ]
