@@ -35,9 +35,9 @@ page counts, links and any failed or unrun checks separately.
 
 ## 1. Choose the topic and number
 
-- Check `git status` for work in progress and start a branch from the latest `main` of `ax-engineer-roadmap`. Assign numbers and folders before working in parallel. Have one editor reconcile shared catalogs.
-- Read the [course rules](CLAUDE.md) and neighboring lessons. Identify prerequisites, the goal and what to defer. A testable goal might be “Fix the button so one click adds two drinks and explain why it works.”
-- Append numbered lessons without changing existing paths. Record the scope and boundaries in the course rules. Use `extras/topic` for supplementary material. For both types, copy the [README template](templates/chapter-README.md) as `README.md` into the new folder. Paths below are relative to `training/` unless stated otherwise.
+- Check `git status` for work in progress and start a branch from the latest `dev` of `ax-engineer-roadmap`. Open the PR into `dev` as well; after it merges, check the result on dev.axroadmap.com. Assign numbers and folders before working in parallel. Have one editor reconcile shared catalogs.
+- Read the [course rules](CLAUDE.md), the [chapter scopes](scope/README.md) and neighboring lessons. Identify prerequisites, the goal and what to defer. A testable goal might be “Fix the button so one click adds two drinks and explain why it works.”
+- Append numbered lessons without changing existing paths. Record the scope and boundaries in `scope/<folder-name>.md`. Use `extras/topic` for supplementary material. For both types, copy the [README template](templates/chapter-README.md) as `README.md` into the new folder. Paths below are relative to `training/` unless stated otherwise.
 
 ### Setup
 
@@ -195,7 +195,7 @@ npm run qa:click
 ## 7. Release and verify student URLs
 
 1. Check `git diff --cached --stat` and include the source, explanations, images, catalogs and both review results in one PR. Exclude PDF binaries, tokens and temporary screenshots. Use Git tags for cohort releases if useful.
-2. Check `Validate training site` and the Pages preview. For PR-only work, hand over the preview and test results here. For an authorized production release, merge the instructor-reviewed version into `main` and confirm the deployment result.
+2. Check `Validate training site` and the Pages preview. For PR-only work, hand over the preview and test results here. For an authorized production release, merge the instructor-reviewed `dev` into `main` and confirm the deployment result.
 3. Open the [catalog](https://axroadmap.com/lectures/) signed out. Test `/chapters/folder/` or `/extras/topic/`, search, deep links, lesson, exercises and both PDF buttons before announcing the update.
 4. On failure, roll back to the previous healthy deployment and restore matching source and manifest versions. Retain the previous R2 objects under `v1/<PDF SHA-256>/<filename>`.
 
