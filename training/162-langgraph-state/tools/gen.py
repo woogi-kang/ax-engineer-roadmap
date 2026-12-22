@@ -263,7 +263,7 @@ rows_ = [["좋음", '"thank"', "thank"], ["나쁨", '"apologize"', "apologize"],
 o.append(table(96, c.top + c.h + 36, 1728, [("label", 420), ("route()가 돌려준 값", 560), ("다음 노드", 748)], rows_, fs=28, rowh=66,
                colors={(0, 2): ST, (1, 2): A, (2, 2): A}, mono_cols=(1, 2), attrs=STAGGER(4, 80)))
 o.append(why("갈림길을 노드 안의 if로 숨기지 않고 그래프에 적어 두면 그림에서 바로 보여요", 4))
-d.save("route", o, "조건부 엣지예요. route는 상태를 받아 다음에 갈 노드의 이름을 글자로 돌려주는 함수예요. label이 좋음이면 \"thank\", 아니면 \"apologize\"를 돌려줘요. add_conditional_edges에는 어느 노드 뒤에서 고를지, 고르는 함수, 갈 수 있는 노드 목록을 넘겨요. 같은 색끼리 짝이에요. 돌려준 글자와 add_node에 적은 이름이 정확히 같아야 해요. 세 번째 칸의 목록은 그래프 그림을 그릴 때 점선을 어디로 그을지 알려 주는 용도예요.")
+d.save("route", o, "조건부 엣지예요. route는 상태를 받아 다음에 갈 노드의 이름을 글자로 돌려주는 함수예요. label이 좋음이면 \"thank\", 아니면 \"apologize\"를 돌려줘요. add_conditional_edges에는 어느 노드 뒤에서 고를지, 고르는 함수, 갈 수 있는 노드 목록을 넘겨요. 같은 색끼리 짝이에요. 세 번째 칸의 목록은 고르는 함수가 돌려줘도 되는 이름을 정해요. 여기에 없는 이름을 돌려주면, 노드를 만들어 뒀어도 KeyError가 나요. 그래서 노드를 새로 넣을 때는 add_node와 이 목록에 같은 이름을 적어요. 그래프 그림의 점선도 이 목록으로 그려요.")
 
 o = d.page("run3", "3. 엣지와 분기", "세 리뷰가 각자 맞는 길로 갔어요")
 t = Term(96, 200, 1728, [("cmd", "uv run review_graph.py")] + out_rows(O("162-01"), "ai"), fs=26, title="터미널", sid="run3")
@@ -449,7 +449,7 @@ RT = '''def route(state: ReviewState) -> str:
     if state["label"] == "좋음":
         return "thanks"
     return "apologize"'''
-o = d.page("e_name", "6. 비교와 오류", "없는 노드 이름을 돌려주면 KeyError가 나요")
+o = d.page("e_name", "6. 비교와 오류", "목록에 없는 이름을 돌려주면 KeyError가 나요")
 c = Code(96, 200, 1728, RT, title="오타가 있는 고르는 함수", fs=36, sid="e_name")
 o.append(c.html())
 o.append(c.ring(1, 2, '"thanks"', ERR))
@@ -459,7 +459,7 @@ o.append(shake(2, "ename_t"))
 o.append(t.box(3, t.find("KeyError"), "KeyError: 'thanks'", ERR))
 o.append(t.mark(4, t.find("During task"), "'classify'", ST))
 o.append(caption(t.top + t.h + 50, "고르는 함수는 classify 노드 뒤에 돌아서, 오류 메모에 classify가 찍혀요.", 4))
-d.save("e_name", o, "이번에는 route가 thank 대신 thanks를 돌려줬어요. 그런 이름의 노드는 없어서 KeyError: 'thanks'가 나요. 아래 줄은 LangGraph가 붙인 메모로, classify 작업을 하는 동안 났다는 뜻이에요. 고르는 함수는 classify가 끝난 직후에 classify 차례로 돌기 때문이에요. 그래서 classify 함수만 들여다봐서는 원인을 못 찾아요. KeyError에 찍힌 글자를 add_node에 적은 이름과 맞춰 봐요. 이 장도 모델을 부르지 않게 줄였고, 위에는 오류의 마지막 두 줄만 옮겼어요." + RUN0)
+d.save("e_name", o, "이번에는 route가 thank 대신 thanks를 돌려줬어요. add_conditional_edges에 넘긴 목록에는 thank와 apologize만 있어서 KeyError: 'thanks'가 나요. 아래 줄은 LangGraph가 붙인 메모로, classify 작업을 하는 동안 났다는 뜻이에요. 고르는 함수는 classify가 끝난 직후에 classify 차례로 돌기 때문이에요. 그래서 classify 함수만 들여다봐서는 원인을 못 찾아요. KeyError에 찍힌 글자를 그 목록, 그리고 add_node에 적은 이름과 맞춰 봐요. 노드는 넣었는데 목록에 빠뜨려도 같은 오류가 나요. 목록을 아예 빼면 경고 한 줄만 찍히고 답글 없이 끝나서 더 찾기 어려워요. 이 장도 모델을 부르지 않게 줄였고, 위에는 오류의 마지막 두 줄만 옮겼어요." + RUN0)
 
 o = d.page("e_two", "6. 비교와 오류", "START 엣지나 thread_id가 빠지면 ValueError가 나요")
 NOSTART = '''builder = StateGraph(ReviewState)
@@ -526,7 +526,7 @@ d.save("desk_run", o, "문의 세 개를 stream의 updates로 넣었어요. 아�
 # wrap
 # =====================================================================================================================
 d.trouble([["노드가 값을 돌려줬는데 상태에 없어요", "돌려준 키가 상태에 없는 이름(lable)이에요", "상태 클래스의 키 이름과 맞추기"],
-           ["KeyError: 'thanks'", "고르는 함수가 없는 노드 이름을 돌려줬어요", "add_node에 적은 이름과 맞추기"],
+           ["KeyError: 'thanks'", "고르는 함수가 add_conditional_edges 목록에 없는 이름을 돌려줬어요", "그 목록과 add_node에 적은 이름을 둘 다 맞추기"],
            ["ValueError: Graph must have an entrypoint", "START에서 나가는 엣지가 없어요", 'builder.add_edge(START, "첫 노드")'],
            ["ValueError: Checkpointer requires … thread_id", "체크포인터가 있는데 config 없이 불렀어요", '{"configurable": {"thread_id": …}}'],
            ["대화를 기억하지 못해요", "부를 때마다 thread_id가 달라요", "같은 대화는 같은 thread_id"],

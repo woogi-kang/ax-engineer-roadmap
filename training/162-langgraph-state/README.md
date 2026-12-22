@@ -109,6 +109,12 @@ builder.add_edge("apologize", END)
 graph = builder.compile()
 ```
 
+`add_conditional_edges()`의 셋째 칸 `["thank", "apologize"]`는 `route()`가 돌려줘도 되는 이름이에요.
+
+- 여기에 없는 이름을 돌려주면 `KeyError`가 나요. 노드를 `add_node()`로 넣어 뒀어도 마찬가지예요. 그래서 노드를 새로 만들면 `add_node()`와 이 목록에 같은 이름을 적어요.
+- 목록을 빼면 이름에 오타가 나도 그래프가 멈추지 않아요. 경고 한 줄만 찍히고 답글 없이 끝나요.
+- 2절에서 보는 그림의 점선도 이 목록으로 그려요.
+
 ```bash
 uv run review_graph.py
 ```
@@ -245,7 +251,8 @@ uv run memory_chat.py
 | 메시지·증상 | 원인 | 해결 |
 | --- | --- | --- |
 | 노드가 값을 돌려줬는데 상태에 없어요 | 돌려준 키 이름이 상태에 없는 이름이에요(`lable`). 오류 없이 버려져요 | 상태의 키 이름과 맞춰요 |
-| `KeyError: 'thanks'` | 고르는 함수가 없는 노드 이름을 돌려줬어요 | `add_node`의 이름과 맞춰요 |
+| `KeyError: 'thanks'` | 고르는 함수가 `add_conditional_edges` 셋째 칸 목록에 없는 이름을 돌려줬어요. 노드를 넣었어도 목록에 빠져 있으면 나요 | 고르는 함수, 셋째 칸 목록, `add_node` 세 곳에 같은 이름을 적어요 |
+| `wrote to unknown channel branch:to:thanks, ignoring it` 경고가 찍히고 `KeyError: 'reply'`가 나요 | 셋째 칸 목록 없이, 없는 노드 이름을 돌려줬어요. 그래프가 답글 노드를 건너뛰고 끝나서 결과에 `reply`가 없어요 | 셋째 칸 목록을 넣고 이름을 맞춰요 |
 | `ValueError: Graph must have an entrypoint: add at least one edge from START to another node` | `START`에서 나가는 엣지가 없어요 | `builder.add_edge(START, "첫 노드")` |
 | `ValueError: Checkpointer requires one or more of the following 'configurable' keys: thread_id, checkpoint_ns, checkpoint_id` | 체크포인터가 있는데 `thread_id` 없이 불렀어요 | `{"configurable": {"thread_id": …}}`를 넘겨요 |
 | 대화를 기억하지 못해요 | 부를 때마다 `thread_id`가 달라요 | 같은 대화는 같은 `thread_id`로 불러요 |
@@ -263,6 +270,7 @@ python3 ../tools/fill_llm_responses.py 162-langgraph-state
 - 응답은 2026-12-21 클라우드 작업 컴퓨터의 Ollama 0.40.25 컨테이너에서 받았어요. 모델 파일은 Docker Hub `ai/qwen3:4b-instruct-2507-q4_K_M`이에요. 같은 날 같은 설정으로 다시 돌렸을 때 둘째 사과 답글이 해요체로 나온 적도 있어요. 답글 글자는 매번 달라질 수 있다고 미리 말해 둬요.
 - 예시 없는 사과 프롬프트와 기록 없을 때 문장이 없던 시스템 프롬프트의 결과(4절 마지막 줄)는 같은 날 실제로 본 결과예요.
 - 문제 해결의 오류 문구는 같은 날 실제로 낸 문구예요. 틀린 키(`lable`)는 오류 없이 버려지는 것을 확인했어요.
+- 셋째 칸 목록에 이름을 빠뜨리거나 목록을 뺐을 때의 결과는 2026-12-22에 `langgraph` 1.3.5와 답을 고정한 가짜 모델로 확인했어요.
 - 리듀서(`Annotated[list, add]`), 병렬 노드, 하위 그래프, `Send`는 다루지 않아요. `MessagesState`가 덧붙이는 방식으로 정해져 있다는 것만 말해요.
 - 그래프 그림을 PNG로 뽑는 `draw_mermaid_png()`는 바깥 서비스에 그림을 요청해서 쓰지 않았어요.
 
