@@ -1,0 +1,78 @@
+{
+ "v": 1,
+ "kind": "python",
+ "source": "파이썬 3.14로 실행한 출력. 도구와 미들웨어를 작게 흉내 냈고, 실행된 도구 수와 결정별 저장 결과, 오류 문구는 langchain 1.7.0을 가짜 모델로 돌린 결과와 맞춰 봤어요(2026-12-23)",
+ "cells": [
+  {
+   "id": "r2a",
+   "chain": "tool",
+   "code": "import inspect\n\nclass Tool:\n    \"\"\"@tool이 돌려주는 도구 객체를 작게 흉내 냈어요. 함수가 아니라 객체예요.\"\"\"\n    def __init__(self, func):\n        self.func = func\n        self.name = func.__name__\n        self.description = inspect.getdoc(func)\n        self.args = list(inspect.signature(func).parameters)\n\n    def invoke(self, args):\n        return self.func(**args)\n\nPRICES = {\"아메리카노\": 4000, \"라떼\": 4500, \"레몬 에이드\": 5000}\n\n@Tool\ndef total_price(menu, qty):\n    \"\"\"메뉴와 잔 수를 받아 합계를 알려 줘요.\"\"\"\n    return f\"{menu} {qty}잔은 {PRICES[menu] * qty}원이에요.\"\n\nprint(total_price.name, total_price.args)\nprint(total_price.description)\nprint(total_price(\"라떼\", 3))  # 이 줄을 고쳐요",
+   "expect": [
+    "total_price ['menu', 'qty']",
+    "메뉴와 잔 수를 받아 합계를 알려 줘요.",
+    "라떼 3잔은 13500원이에요."
+   ],
+   "page": 6,
+   "title": "함수처럼 불러서 난 오류 고치기",
+   "part": "2. @tool",
+   "diff": "고쳐 보는 칸이에요. 도구 객체는 함수처럼 부르면 TypeError가 나요. 마지막 줄을 고쳐서 라떼 세 잔의 합계가 나오게 해 보세요. 인자 이름은 첫째 줄에 찍혀요."
+  },
+  {
+   "id": "r5a",
+   "chain": "limit",
+   "code": "def run(batches, run_limit, behavior):\n    \"\"\"batches는 모델이 한 번에 고른 메뉴 묶음들이에요. 실행된 것과 막힌 것을 나눠요.\"\"\"\n    count, done, blocked = 0, [], []\n    for batch in batches:\n        room = max(run_limit - count, 0)\n        count += len(batch)\n        if len(batch) > room and behavior == \"end\":\n            return done, blocked + batch, \"미들웨어가 실행을 끝냄\"\n        done += batch[:room]\n        blocked += batch[room:]\n    return done, blocked, \"모델이 받은 결과로 답함\"\n\nONCE = [[\"아메리카노\", \"라떼\", \"레몬 에이드\", \"바닐라 라떼\"]]\nONE_BY_ONE = [[\"아메리카노\"], [\"라떼\"], [\"레몬 에이드\"], [\"바닐라 라떼\"]]\n\n# run_limit을 바꾸고 몇 개가 실행될지 먼저 맞혀 봐요\nfor name, batches in [(\"한꺼번에 고름\", ONCE), (\"하나씩 고름\", ONE_BY_ONE)]:\n    for behavior in [\"end\", \"continue\"]:\n        done, blocked, last = run(batches, run_limit=3, behavior=behavior)\n        print(f\"{name} / {behavior}: 실행 {len(done)}개, 막힘 {len(blocked)}개, {last}\")",
+   "expect": [
+    "한꺼번에 고름 / end: 실행 0개, 막힘 4개, 미들웨어가 실행을 끝냄",
+    "한꺼번에 고름 / continue: 실행 3개, 막힘 1개, 모델이 받은 결과로 답함",
+    "하나씩 고름 / end: 실행 3개, 막힘 1개, 미들웨어가 실행을 끝냄",
+    "하나씩 고름 / continue: 실행 3개, 막힘 1개, 모델이 받은 결과로 답함"
+   ],
+   "page": 17,
+   "title": "고르는 방식과 exit_behavior에 따라 실행 수를 세요",
+   "part": "5. 횟수 제한"
+  },
+  {
+   "id": "r6a",
+   "chain": "decide",
+   "code": "PRICES = {\"아메리카노\": 4000, \"라떼\": 4500, \"레몬 에이드\": 5000}\n\ndef place_order(orders, menu, qty):\n    order_id = f\"A{len(orders) + 1}\"\n    orders[order_id] = {\"menu\": menu, \"qty\": qty, \"total\": PRICES[menu] * qty}\n    return f\"{order_id} {menu} {qty}잔 {PRICES[menu] * qty}원\"\n\ndef resume(orders, requests, decisions):\n    \"\"\"멈춘 도구마다 결정을 하나씩 짝지어, 모델에게 갈 tool 메시지를 만들어요.\"\"\"\n    if len(decisions) != len(requests):\n        raise ValueError(f\"Number of human decisions ({len(decisions)}) does not match number of hanging tool calls ({len(requests)}).\")\n    messages = []\n    for request, decision in zip(requests, decisions):\n        if decision[\"type\"] == \"approve\":\n            messages.append(place_order(orders, **request))\n        elif decision[\"type\"] == \"edit\":\n            messages.append(place_order(orders, **decision[\"args\"]))\n        elif decision[\"type\"] == \"reject\":\n            messages.append(\"거절: \" + decision[\"message\"])\n        elif decision[\"type\"] == \"respond\":\n            messages.append(decision[\"message\"])\n    return messages\n\nrequest = {\"menu\": \"아메리카노\", \"qty\": 2}\n# 결정마다 orders가 어떻게 될지 먼저 맞혀 봐요\nfor decision in [\n    {\"type\": \"approve\"},\n    {\"type\": \"edit\", \"args\": {\"menu\": \"아메리카노\", \"qty\": 5}},\n    {\"type\": \"reject\", \"message\": \"원두가 떨어졌어요.\"},\n    {\"type\": \"respond\", \"message\": \"주문은 계산대에서 받아요.\"},\n]:\n    orders = {}\n    print(decision[\"type\"], \"|\", resume(orders, [request], [decision])[0], \"| 저장된 주문\", len(orders))",
+   "expect": [
+    "approve | A1 아메리카노 2잔 8000원 | 저장된 주문 1",
+    "edit | A1 아메리카노 5잔 20000원 | 저장된 주문 1",
+    "reject | 거절: 원두가 떨어졌어요. | 저장된 주문 0",
+    "respond | 주문은 계산대에서 받아요. | 저장된 주문 0"
+   ],
+   "page": 20,
+   "title": "네 가지 결정이 주문 목록에 남기는 것을 봐요",
+   "part": "6. 사람 승인"
+  },
+  {
+   "id": "r6b",
+   "chain": "decide",
+   "code": "# resume()은 앞 칸의 것을 써요. 모델이 주문 둘을 한꺼번에 골랐어요.\nrequests = [{\"menu\": \"라떼\", \"qty\": 2}, {\"menu\": \"레몬 에이드\", \"qty\": 1}]\ndecisions = [{\"type\": \"approve\"}]  # 이 줄을 고쳐요\n\norders = {}\nfor message in resume(orders, requests, decisions):\n    print(\"[tool]\", message)\nprint(\"저장된 주문:\", [order[\"menu\"] for order in orders.values()])",
+   "expect": [
+    "[tool] A1 라떼 2잔 9000원",
+    "[tool] 거절: 레몬이 떨어졌어요.",
+    "저장된 주문: ['라떼']"
+   ],
+   "page": 21,
+   "title": "주문 둘에 결정을 하나만 보낸 오류 고치기",
+   "part": "6. 사람 승인",
+   "diff": "고쳐 보는 칸이에요. 멈춘 주문이 둘인데 결정이 하나라서 ValueError가 나요. 라떼는 승인하고 레몬 에이드는 ‘레몬이 떨어졌어요.’라는 이유로 거절해 보세요. 순서가 바뀌면 엉뚱한 주문이 저장돼요."
+  },
+  {
+   "id": "r7a",
+   "chain": "gate",
+   "code": "# 카페 서버에 주문 취소 도구가 하나 더 생겼다고 해 봐요. 값은 read_only_hint예요.\nTOOLS = {\"get_price\": True, \"find_order\": True, \"place_order\": False, \"cancel_order\": False}\ninterrupt_on = {\"place_orders\": True}  # 이 줄을 고쳐요\n\nfor name, read_only in TOOLS.items():\n    waits = interrupt_on.get(name, False)\n    warning = \"\" if read_only or waits else \"  <- 쓰기 도구인데 안 멈춰요\"\n    print(f\"{name}: {'사람을 기다려요' if waits else '바로 실행해요'}{warning}\")",
+   "expect": [
+    "get_price: 바로 실행해요",
+    "find_order: 바로 실행해요",
+    "place_order: 사람을 기다려요",
+    "cancel_order: 사람을 기다려요"
+   ],
+   "page": 25,
+   "title": "승인을 걸었는데 안 멈추는 쓰기 도구 고치기",
+   "part": "7. 오류와 실제 상황",
+   "diff": "고쳐 보는 칸이에요. interrupt_on의 이름이 도구 이름과 한 글자 달라서 주문이 그냥 실행돼요. 쓰기 도구 두 개는 사람을 기다리고, 읽기 도구 두 개는 바로 실행되게 고쳐 보세요."
+  }
+ ]
+}

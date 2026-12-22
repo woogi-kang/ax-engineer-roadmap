@@ -3,16 +3,17 @@
 Story: the create_agent of 1강 gets what it needs to be used for real. Part 1 names the three gaps (making tools, tools
 from another server, limits and approval). Part 2 makes tools with @tool and looks inside the tool object. Part 3 gives
 the agent a system_prompt and reads the message log of two tool calls in one turn. Part 4 loads the cafe MCP server's
-four tools with MultiServerMCPClient, reads the schemas that came along, and explains why the server runs with its own mcp
-version. Part 5 is middleware: ToolCallLimitMiddleware with end and continue. Part 6 is HumanInTheLoopMiddleware: where
+four tools with MCPAdapter (langchain.mcp, beta), reads the schemas that came along, and shows how to read old examples that
+use MultiServerMCPClient. Part 5 is middleware: ToolCallLimitMiddleware with end and continue. Part 6 is HumanInTheLoopMiddleware: where
 it stops, what __interrupt__ holds, approve and reject, and orders.json holding only the approved order. Part 7 is the
-errors (the dependency conflict, resuming without a checkpointer) and choosing which tools need approval.
+errors (resuming without a checkpointer) and choosing which tools need approval.
 
 Every terminal line is real: tools/gen_responses.py (161-01..06, README answers) and tools/gen_slides_extra.py (161-07..12:
 the StructuredTool type and its not-callable error, the MCP tool schemas, resuming without a checkpointer, the decisions
-interrupt_on allows, the __interrupt__ value, the uv dependency conflict) ran Ollama 0.40.25 with
-qwen3:4b-instruct-2507-q4_K_M, langchain 1.7.0, langchain-ollama 1.2.0, langgraph 1.3.5, langchain-mcp-adapters 0.3.2
-(mcp 1.30.0 on the client) and the cafe server on mcp 2.4.0. Code cards are the real files in src/.
+interrupt_on allows, the __interrupt__ value, the langchain.mcp beta warning) ran Ollama 0.40.25 with
+qwen3:4b-instruct-2507-q4_K_M, langchain 1.7.0, langchain-ollama 1.2.0, langgraph 1.3.5 and the cafe server on
+mcp 2.4.0. The model answers came through langchain-mcp-adapters 0.3.2; on 2026-12-22 the MCPAdapter code sent the model the
+same six requests, character for character. Code cards are the real files in src/.
 
 Colors (shared with LangChain과 LangGraph 1~3·5~7강): user input orange OR, model answer teal TEAL, messages and prompt template
 blue BL, tools and tool calls purple PUR, graph state and nodes green GR, errors red RED, settings and middleware magenta MAG.
@@ -40,7 +41,7 @@ O = lambda k: read_out(HERE, k)  # noqa: E731
 SRC = os.path.join(HERE, "..", "src")
 Q, A, MSG, TOOL, NODE, ERR, SET = OR, TEAL, BL, PUR, GR, RED, MAG
 RUNN = " 출력은 Ollama 0.40.25, qwen3:4b-instruct-2507-q4_K_M, langchain 1.7.0, langchain-ollama 1.2.0으로 실제로 받은 결과예요."
-RUNM = " 출력은 Ollama 0.40.25, qwen3:4b-instruct-2507-q4_K_M, langchain-mcp-adapters 0.3.2와 mcp 2.4.0 카페 서버로 실제로 받은 결과예요."
+RUNM = " 출력은 Ollama 0.40.25, qwen3:4b-instruct-2507-q4_K_M, mcp 2.4.0 카페 서버로 실제로 받은 결과예요. 받을 때는 옛 어댑터로 이었고, MCPAdapter로 바꿔도 모델에게 가는 글은 똑같아요."
 NORUN = " 모델을 부르지 않는 출력이라 langchain 1.7.0이면 누구나 같게 나와요."
 
 
@@ -92,7 +93,7 @@ for k, (h, s, c, x) in enumerate(GAP):
     o.append(f'<div{rise(2 + k)} style="position:absolute;left:{x}px;top:600px;width:560px;height:170px;box-sizing:border-box;border-radius:16px;border:4px dashed {c};'
              f'display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px">'
              + p(f"font-size:34px;font-weight:700;color:{c};white-space:nowrap", e(h)) + p(f"font-size:24px;color:{GRAY}", e(s)) + '</div>')
-o.append(caption(830, "1강의 에이전트는 도구 두 개를 받아 끝없이 돌 수 있었어요. 오늘 이 셋을 채워요.", 4))
+o.append(caption(830, "1강의 에이전트는 모델을 5,000번 부르고서야 멈출 수도 있었어요. 오늘 이 셋을 채워요.", 4))
 d.save("gaps", o, "1강의 에이전트를 다시 봐요. 모델과 도구 두 칸이 도는 그래프였어요. 실제로 쓰려면 세 가지가 빠졌어요. 첫째, 도구는 그냥 함수였는데 이름과 설명을 우리가 확인할 길이 없었어요. 둘째, 도구 호출과 MCP 과목에서 만든 카페 서버의 도구를 쓸 수 없었어요. 셋째, 몇 번까지 돌지, 주문 같은 쓰기 도구를 그냥 실행해도 되는지 정하지 않았어요. 도구 호출과 MCP 5강에서 쓰기 도구는 사람이 확인한다고 말로 정한 규칙이 오늘 코드가 돼요.", part=("p1", "들어가기"))
 
 # =====================================================================================================================
@@ -174,16 +175,17 @@ d.save("read_log", o, "앞 장의 기록을 칸으로 다시 그렸어요. 오�
 # =====================================================================================================================
 # part 4: MCP 도구 불러오기
 # =====================================================================================================================
-o = d.page("mcp_code", "4. MCP 도구 불러오기", "MultiServerMCPClient가 서버의 도구를 LangChain 도구로 바꿔요")
-c = Code(96, 196, 1728, src("mcp_agent.py", 8, 26), title="mcp_agent.py", lang="py", fs=21, sid="mcp_code")
+o = d.page("mcp_code", "4. MCP 도구 불러오기", "MCPAdapter가 서버의 도구를 LangChain 도구로 바꿔요")
+c = Code(96, 196, 1728, src("mcp_agent.py", 8, 21), title="mcp_agent.py", lang="py", fs=21, sid="mcp_code")
 o.append(c.html())
-o.append(c.band(1, 1, 5, SET, 0.22))
-o.append(c.tag(1, 3, "서버를 띄우는 명령", SET))
-o.append(c.mark(2, 12, "await client.get_tools()", TOOL))
-o.append(c.mark(3, 16, "await agent.ainvoke(", NODE))
-o.append(c.tag(3, 16, "MCP 도구는 await로 불러요", NODE))
+o.append(c.mark(1, 1, 'Path("cafe_server.py")', SET))
+o.append(c.tag(1, 1, "띄울 서버 파일", SET))
+o.append(c.mark(2, 6, "MCPAdapter(SERVER)", TOOL))
+o.append(c.mark(2, 7, "await adapter.list_tools()", TOOL))
+o.append(c.mark(3, 11, "await agent.ainvoke(", NODE))
+o.append(c.tag(3, 11, "MCP 도구는 await로 불러요", NODE))
 o.append(caption(196 + c.h + 30, "이 코드는 서버를 만들지 않아요. 도구 호출과 MCP 3강의 cafe_server.py를 따로 띄워서 붙어요.", 4))
-d.save("mcp_code", o, "도구 호출과 MCP 3강에서 만든 카페 서버를 써요. 주문 번호 짓는 법만 그 과목 5강처럼 바꿨어요. SERVERS에 서버 이름과 띄우는 방법을 적어요. stdio 방식이라 이 프로그램이 uv run으로 서버를 직접 띄우고, 표준 입출력으로 이야기해요. get_tools는 서버에 도구 목록을 물어서 LangChain 도구 객체 리스트로 바꿔 줘요. 3과목 4강에서 Client로 list_tools를 부르고 모양을 바꾸던 일을 한 줄로 해요. MCP 도구는 await로 부르는 함수라서 에이전트도 invoke 대신 ainvoke로 불러요. 그래서 전체를 async 함수에 넣고 asyncio.run으로 돌려요.", part=("p4", "MCP 도구 불러오기"))
+d.save("mcp_code", o, "도구 호출과 MCP 3강에서 만든 카페 서버를 써요. 주문 번호 짓는 법만 그 과목 5강처럼 바꿨어요. MCPAdapter에 서버 파일의 Path를 주면, 이 프로젝트의 파이썬으로 서버를 띄우고 표준 입출력으로 이야기해요. list_tools는 서버에 도구 목록을 물어서 LangChain 도구 객체 리스트로 바꿔 줘요. async with가 끝난 뒤에도 이 도구들은 쓸 수 있어요. 3과목 4강에서 Client로 list_tools를 부르고 모양을 바꾸던 일을 한 줄로 해요. MCP 도구는 await로 부르는 함수라서 에이전트도 invoke 대신 ainvoke로 불러요. 그래서 전체를 async 함수에 넣고 asyncio.run으로 돌려요.", part=("p4", "MCP 도구 불러오기"))
 
 o = d.page("mcp_run", "4. MCP 도구 불러오기", "서버의 도구 네 개가 그대로 에이전트의 도구가 됐어요")
 t = Term(96, 210, 1728, [("cmd", "uv run mcp_agent.py")] + out_rows(O("161-03")), fs=36, title="터미널", sid="mcp_run")
@@ -193,7 +195,7 @@ o.append(t.mark(2, t.find("'day': '주말'"), "'day': '주말'", TOOL))
 o.append(t.mark(3, len(t.rows) - 1, "주말에는 오전 10시부터 오후 8시까지 열어요!", A))
 o.append(t.box(4, len(t.rows) - 1, "!", ERR, pad=-1, width=3))
 o.append(caption(210 + t.h + 50, "도구를 쓰는 쪽 코드는 1강과 같아요. 도구가 어디서 왔는지만 달라졌어요.", 4))
-d.save("mcp_run", o, "실행하면 먼저 불러온 도구 이름 네 개가 찍혀요. 카페 서버의 get_price, get_hours, place_order, find_order예요. 주말 영업시간을 물었더니 모델이 get_hours를 골랐고, 인자로 주말을 넣었어요. 서버가 돌려준 결과로 답했어요. 다만 끝에 느낌표가 붙었어요. 해요체로 답하라는 규칙은 지켰지만, 말투 규칙을 더 세게 걸려면 6과목의 검사가 필요해요. 이 질문에서는 쓰기 도구인 place_order를 고르지 않았어요." + RUNM)
+d.save("mcp_run", o, "실행하면 베타라는 경고 두 줄이 먼저 나오는데 오류는 아니에요. 화면에서는 뺐어요. 그다음 불러온 도구 이름 네 개가 찍혀요. 카페 서버의 get_price, get_hours, place_order, find_order예요. 주말 영업시간을 물었더니 모델이 get_hours를 골랐고, 인자로 주말을 넣었어요. 서버가 돌려준 결과로 답했어요. 다만 끝에 느낌표가 붙었어요. 해요체로 답하라는 규칙은 지켰지만, 말투 규칙을 더 세게 걸려면 6과목의 검사가 필요해요. 이 질문에서는 쓰기 도구인 place_order를 고르지 않았어요." + RUNM)
 
 o = d.page("mcp_schema", "4. MCP 도구 불러오기", "서버의 Literal과 Field도 도구 스키마에 따라와요")
 c = Code(96, 200, 1728, src("cafe_server.py", 51, 51) + "\n" + src("cafe_server.py", 57, 57), title="cafe_server.py · 도구 호출과 MCP 3강", lang="py", fs=28, sid="mcp_schema")
@@ -207,22 +209,27 @@ o.append(t.mark(2, None, '"maximum": 20, "minimum": 1', SET))
 o.append(caption(200 + c.h + 40 + t.h + 40, "모델은 이 스키마를 보고 인자를 골라요. 서버에서 정한 제약이 모델 앞까지 와요.", 3))
 d.save("mcp_schema", o, "불러온 도구의 args를 찍어 서버 코드와 나란히 놓았어요. get_hours의 Literal은 enum이 되어 평일과 주말 두 값만 고를 수 있어요. place_order의 qty는 Field의 ge, le가 minimum 1, maximum 20이 됐어요. 서버에서 정한 제약이 어댑터를 거쳐도 그대로 모델에게 가요. 모델은 이 목록을 보고 두 값 중 하나를 골라요. 도구 설명도 같이 오니, 도구 호출과 MCP 5강처럼 믿는 서버만 붙여요." + NORUN)
 
-VER = [("우리 프로젝트", "langchain-mcp-adapters 0.3.2", "mcp 1.30.0 (어댑터가 골라요)", SET, 96), ("카페 서버", "uv run --with mcp==2.4.0", "cafe_server.py", TOOL, 1124)]
-o = d.page("versions", "4. MCP 도구 불러오기", "서버와 클라이언트는 각자 자기 mcp 버전을 써요")
-for k, (h, a_, b_, c_, x) in enumerate(VER):
-    o.append(f'<div{rise(1 + k)} style="position:absolute;left:{x}px;top:220px;width:700px;height:230px;box-sizing:border-box;border-radius:18px;background:#FFFFFF;border:4px solid {c_};'
-             f'display:flex;flex-direction:column;justify-content:center;gap:12px;padding:0 36px">'
-             + p(f"font-size:30px;font-weight:900;color:{c_}", e(h)) + p(f"font-family:{MONO};font-size:26px;font-weight:700;color:{INK};white-space:nowrap", e(a_))
-             + p(f"font-family:{MONO};font-size:24px;color:{SUB};white-space:nowrap", e(b_)) + '</div>')
-o.append(arrow(804, 320, 1116, 320, TOOL, 3))
-o.append(arrow(1116, 370, 804, 370, A, 3))
-o.append(label(960, 290, "stdio", GRAY, 3, size=26))
-o.append(label(960, 410, "2025-11-25판으로 인사", GRAY, 3, size=22, mono=False))
-t = Term(96, 520, 1728, out_rows(O("161-12")), fs=30, title="터미널 · 한 프로젝트에 같이 넣으려 하면", sid="versions")
-o.append(f'<div{rise(4)}>' + t.html() + '</div>')
-o.append(t.mark(4, t.find("mcp>=1.24.0,<2.0.0"), "mcp>=1.24.0,<2.0.0", ERR))
-o.append(t.mark(4, t.find("unsatisfiable"), "unsatisfiable", ERR))
-d.save("versions", o, "어댑터 langchain-mcp-adapters 0.3.2는 mcp 2보다 낮은 판만 받아요. 그래서 우리 프로젝트에는 mcp 1.30.0이 깔리고, 도구 호출과 MCP 과목에서 쓴 mcp 2.4.0과 한 프로젝트에 같이 넣으면 아래처럼 풀 수 없다는 오류가 나요. 그런데 서버와 클라이언트는 서로 다른 프로그램이에요. 서버는 uv run --with mcp==2.4.0으로 자기 버전을 따로 들고 떠요. 둘은 옛 2025-11-25판 방식으로 인사하고, 2.4.0 서버가 그 판에 맞춰 답해서 도구 목록과 호출이 다 돼요. 아래 오류는 uv pip compile로 두 패키지를 같이 풀어 보게 해서 받은 실제 메시지예요.")
+OLD = '''from langchain_mcp_adapters.client import MultiServerMCPClient
+
+client = MultiServerMCPClient({
+    "cafe": {"transport": "stdio", "command": "python", "args": ["cafe_server.py"]}
+})
+tools = await client.get_tools()'''
+NEW = src("mcp_agent.py", 6, 6) + "\n\n" + src("mcp_agent.py", 14, 15).replace("    async", "async").replace("        tools", "    tools").replace("(SERVER)", '(Path("cafe_server.py"))')
+o = d.page("old_client", "4. MCP 도구 불러오기", "옛 예제의 MultiServerMCPClient는 MCPAdapter로 바꿔 읽어요")
+c = Code(96, 196, 1728, OLD, title="옛 예제 · langchain-mcp-adapters", lang="py", fs=25, sid="old_client")
+o.append(c.html())
+o.append(c.mark(1, 2, "MultiServerMCPClient(", GRAY))
+o.append(c.mark(2, 5, "client.get_tools()", GRAY))
+c2 = Code(96, 196 + c.h + 28, 1728, NEW, title="이 강의 · langchain[mcp]", lang="py", fs=25, sid="old_client")
+o.append(f'<div{rise(1)}>' + c2.html() + '</div>')
+o.append(c2.mark(1, 2, "MCPAdapter(", TOOL))
+o.append(c2.mark(2, 3, "adapter.list_tools()", TOOL))
+t = Term(96, 196 + c.h + 28 + c2.h + 28, 1728, out_rows(O("161-12")), fs=24, title="터미널 · 불러올 때 나오는 경고", sid="old_client")
+o.append(f'<div{rise(3)}>' + t.html() + '</div>')
+o.append(t.mark(3, t.find("is in beta"), "is in beta", ERR))
+o.append(caption(196 + c.h + 28 + c2.h + 28 + t.h + 26, "옛 패키지는 더 관리하지 않아요. 새 이름은 아직 베타라서 설치할 때 버전을 적어요.", 4))
+d.save("old_client", o, "인터넷에서 LangChain과 MCP를 찾으면 위쪽 코드가 많이 나와요. langchain-mcp-adapters라는 옛 패키지예요. 이 저장소의 첫머리에는 더는 관리하지 않는다고 적혀 있고, 공식 문서는 langchain 안의 langchain.mcp로 옮기라고 안내해요. 바꿔 읽을 곳은 두 군데예요. MultiServerMCPClient를 만들던 줄은 async with MCPAdapter로, get_tools는 list_tools로 바꿔요. 돌려받는 것은 똑같이 LangChain 도구 목록이라 그 아래 에이전트 코드는 그대로예요. 새 이름을 불러오면 베타라는 경고가 나와요. 오류는 아니지만 이름이 바뀔 수 있다는 뜻이니, pyproject.toml에 버전을 적어 둬요. 관리 중단과 베타 안내는 2026년 12월 22일에 확인했어요.")
 
 # =====================================================================================================================
 # part 5: 횟수 제한
@@ -276,14 +283,14 @@ d.save("limit_continue", o, "continue로 바꿔 같은 질문을 보냈어요. �
 # part 6: 사람 승인
 # =====================================================================================================================
 o = d.page("hitl_code", "6. 사람 승인", "interrupt_on에 적은 도구 앞에서 에이전트가 멈춰요")
-c = Code(96, 200, 1728, src("approval.py", 24, 42), title="approval.py", lang="py", fs=23, sid="hitl_code")
+c = Code(96, 200, 1728, src("approval.py", 19, 39), title="approval.py", lang="py", fs=21, sid="hitl_code")
 o.append(c.html())
-o.append(c.mark(1, 5, 'HumanInTheLoopMiddleware(interrupt_on={"place_order": True})', SET))
-o.append(c.mark(2, 6, "checkpointer=InMemorySaver()", NODE))
-o.append(c.mark(3, 10, '{"thread_id": f"order-{n}"}', NODE))
-o.append(c.mark(4, 14, 'result["__interrupt__"]', SET))
-o.append(c.mark(5, 18, 'Command(resume={"decisions": [decision]})', SET))
-d.save("hitl_code", o, "approval.py는 카페 서버의 도구 네 개를 받되, place_order만 사람 승인을 거치게 해요. interrupt_on에 적지 않은 도구는 묻지 않고 실행해요. 멈춘 자리를 기억해 두려면 체크포인터가 필요해서 InMemorySaver를 줬어요. thread_id는 어느 대화를 이어 가는지 가리키는 이름이라, 멈출 때와 이어 갈 때 같은 config를 넘겨요. 멈추면 결과에 __interrupt__가 담겨 오고, 사람의 결정을 Command의 resume에 담아 다시 ainvoke해요. 체크포인터와 Command는 6강에서 직접 써 봐요.", part=("p6", "사람 승인"))
+o.append(c.mark(1, 6, 'HumanInTheLoopMiddleware(interrupt_on={"place_order": True})', SET))
+o.append(c.mark(2, 7, "checkpointer=InMemorySaver()", NODE))
+o.append(c.mark(3, 11, '{"thread_id": f"order-{n}"}', NODE))
+o.append(c.mark(4, 15, 'result["__interrupt__"]', SET))
+o.append(c.mark(5, 20, 'Command(resume={"decisions": [decision]})', SET))
+d.save("hitl_code", o, "approval.py는 카페 서버의 도구 네 개를 받되, place_order만 사람 승인을 거치게 해요. interrupt_on에 적지 않은 도구는 묻지 않고 실행해요. 멈춘 자리를 기억해 두려면 체크포인터가 필요해서 InMemorySaver를 줬어요. thread_id는 어느 대화를 이어 가는지 가리키는 이름이라, 멈출 때와 이어 갈 때 같은 config를 넘겨요. 멈추면 결과에 __interrupt__가 담겨 오고, 사람의 결정을 Command의 resume에 담아 다시 ainvoke해요. 결정은 멈춘 도구 수만큼 같은 순서로 넣어요. 모델이 주문 둘을 한꺼번에 골랐는데 하나만 보내면 ValueError로 멈춰요. 체크포인터와 Command는 6강에서 직접 써 봐요.", part=("p6", "사람 승인"))
 
 iv = json.loads(O("161-11"))
 o = d.page("interrupt_value", "6. 사람 승인", "__interrupt__에는 무엇을 실행하려는지와 고를 수 있는 결정이 와요")
@@ -303,7 +310,7 @@ for k, (w, txt, col) in enumerate(DEC):
     y = 230 + k * 130
     o.append(p(f"position:absolute;left:1060px;top:{y}px;font-family:{MONO};font-size:32px;font-weight:700;color:{col};white-space:nowrap", e(w), rise(1 + (k > 1))))
     o.append(p(f"position:absolute;left:1260px;top:{y + 4}px;width:564px;font-size:26px;line-height:1.4;color:{INK};word-break:keep-all", e(txt), rise(1 + (k > 1))))
-c = Code(96, 760, 1728, src("approval.py", 20, 20), title="approval.py", lang="py", fs=28, sid="decisions")
+c = Code(96, 760, 1728, src("approval.py", 15, 15), title="approval.py", lang="py", fs=28, sid="decisions")
 o.append(f'<div{rise(3)}>' + c.html() + '</div>')
 o.append(c.mark(3, 0, '"approve"', NODE))
 o.append(c.mark(3, 0, '"reject"', ERR))
@@ -333,13 +340,13 @@ o.append(t.html())
 o.append(t.mark(1, t.find('"A1": {'), '"A1"', TOOL))
 o.append(t.tag(2, t.find('"A1": {'), "A2는 없어요", ERR, size=34))
 o.append(caption(220 + t.h + 50, "말로 정한 규칙은 모델이 어길 수 있어요. 미들웨어는 승인 없이는 도구를 실행하지 않아요.", 3))
-d.save("orders_json", o, "서버가 쓰는 orders.json을 열었어요. 승인한 A1 주문 하나만 있어요. 거절한 둘째 주문은 서버까지 가지 않았어요. 도구 호출과 MCP 5강에서는 쓰기 도구는 사람이 확인한다고 규칙으로만 정했어요. 프롬프트에 적은 규칙은 모델이 지킬 수도 어길 수도 있어요. 미들웨어는 모델이 뭐라고 하든 승인 없이는 place_order를 실행하지 않아요. 부탁이 아니라 강제예요." + RUNM)
+d.save("orders_json", o, "서버가 쓰는 orders.json을 열었어요. 승인한 A1 주문 하나만 있어요. 전에 돌린 주문이 남아 있으면 번호가 그다음부터 붙으니, 돌리기 전에 이 파일을 지우고 시작해요. 거절한 둘째 주문은 서버까지 가지 않았어요. 도구 호출과 MCP 5강에서는 쓰기 도구는 사람이 확인한다고 규칙으로만 정했어요. 프롬프트에 적은 규칙은 모델이 지킬 수도 어길 수도 있어요. 미들웨어는 모델이 뭐라고 하든 승인 없이는 place_order를 실행하지 않아요. 부탁이 아니라 강제예요." + RUNM)
 
 # =====================================================================================================================
 # part 7: 오류와 실제 상황
 # =====================================================================================================================
 o = d.page("e_checkpointer", "7. 오류와 실제 상황", "체크포인터 없이 이어 가면 RuntimeError가 나요")
-c = Code(96, 210, 1728, src("approval.py", 25, 31).replace("        checkpointer=InMemorySaver(),  # 멈춘 자리를 기억해 두는 곳이에요.\n", ""), title="checkpointer 줄을 뺀 코드", lang="py", fs=22, sid="e_checkpointer")
+c = Code(96, 210, 1728, src("approval.py", 21, 27).replace("        checkpointer=InMemorySaver(),  # 멈춘 자리를 기억해 두는 곳이에요.\n", ""), title="checkpointer 줄을 뺀 코드", lang="py", fs=22, sid="e_checkpointer")
 o.append(c.html())
 t = Term(96, 210 + c.h + 40, 1728, out_rows(O("161-09")), fs=28, title="터미널", sid="e_checkpointer")
 o.append(t.html())
@@ -347,8 +354,8 @@ o.append(t.box(1, 0, "without checkpointer", ERR))
 fx = Code(96, 210 + c.h + 40 + t.h + 40, 1728, "        checkpointer=InMemorySaver(),  # 멈춘 자리를 기억해 두는 곳이에요.", title="고치기", lang="py", fs=24, sid="e_checkpointer")
 o.append(f'<div{rise(2)}>' + fx.html() + '</div>')
 o.append(fx.mark(2, 0, "checkpointer=InMemorySaver()", NODE))
-o.append(caption(210 + c.h + 40 + t.h + 40 + fx.h + 40, "thread_id가 멈출 때와 다르면 오류 없이 처음부터 다시 물어요. 같은 config를 넘겨요.", 3))
-d.save("e_checkpointer", o, "체크포인터 줄을 빼고 Command로 이어 가려고 하면 이 RuntimeError가 나요. 멈춘 자리를 적어 둔 곳이 없으니 이어 갈 수가 없다는 뜻이에요. InMemorySaver를 다시 넣으면 돼요. 이름처럼 메모리에만 적어 두니까 프로그램을 끄면 사라져요. 오래 기다리는 승인은 6강에서 PostgresSaver로 데이터베이스에 적어요. thread_id가 다르면 오류도 없이 새 대화로 시작하니 더 헷갈려요. 이 오류는 모델을 부르기 전에 나서, 모델 호출 없이 받은 메시지예요." + NORUN, part=("p7", "오류와 실제 상황"))
+o.append(caption(210 + c.h + 40 + t.h + 40 + fx.h + 40, "thread_id가 멈출 때와 다르면 주문은 안 되고 엉뚱한 답이 와요. 같은 config를 넘겨요.", 3))
+d.save("e_checkpointer", o, "체크포인터 줄을 빼고 Command로 이어 가려고 하면 이 RuntimeError가 나요. 멈춘 자리를 적어 둔 곳이 없으니 이어 갈 수가 없다는 뜻이에요. InMemorySaver를 다시 넣으면 돼요. 이름처럼 메모리에만 적어 두니까 프로그램을 끄면 사라져요. 오래 기다리는 승인은 6강에서 PostgresSaver로 데이터베이스에 적어요. thread_id가 다르면 이어 갈 대화가 없는 새 대화가 돼요. 모델은 손님 질문도 없이 답을 쓰고 주문은 실행되지 않아요. 에이전트는 오류를 안 내고, approval.py는 도구 결과를 꺼내다가 IndexError로 멈춰요. 이 오류는 모델을 부르기 전에 나서, 모델 호출 없이 받은 메시지예요." + NORUN, part=("p7", "오류와 실제 상황"))
 
 o = d.page("x_readonly", "7. 오류와 실제 상황", "read_only_hint가 없는 도구가 승인을 걸 후보예요")
 c = Code(96, 200, 1728, "\n".join([src("cafe_server.py", 42, 43), src("cafe_server.py", 50, 51), src("cafe_server.py", 56, 57), src("cafe_server.py", 66, 67)]),
@@ -368,31 +375,31 @@ d.save("x_readonly", o, "카페 서버의 도구 네 개를 다시 보면, 세 �
 # =====================================================================================================================
 # wrap
 # =====================================================================================================================
-d.trouble([["Because langchain-mcp-adapters>=0.3.2 depends on mcp>=1.24.0,<2.0.0 …", "어댑터와 mcp 2.x를 한 프로젝트에", "서버는 uv run --with mcp==2.4.0으로 따로"],
+d.trouble([["FileNotFoundError: Script not found: …/cafe_server.py", "다른 폴더에서 쳤어요", "langchain-agent 폴더에서 다시"],
            ["TypeError: 'StructuredTool' object is not callable", "도구 객체를 함수처럼 불렀어요", "도구.invoke({\"menu\": \"라떼\"})"],
            ["RuntimeError: Cannot use Command(resume=...) without checkpointer", "체크포인터가 없어요", "create_agent(…, checkpointer=InMemorySaver())"],
-           ["이어 갔더니 처음부터 다시 물어요", "thread_id가 달라요", "멈출 때와 같은 config"],
+           ["승인했는데 주문이 안 되고 엉뚱한 답이 와요", "thread_id가 달라요", "멈출 때와 같은 config"],
            ["승인 없이 주문이 실행돼요", "interrupt_on 이름이 도구 이름과 달라요", "[t.name for t in tools]로 확인"]],
           "오늘 만난 오류와 증상을 모았어요. 위 세 줄은 실제 메시지예요. 아래 두 줄은 오류 없이 이상하게 도는 경우라 더 찾기 어려워요. 특히 마지막 줄은 승인 미들웨어를 걸었다고 믿었는데 이름이 달라 아무것도 막지 않는 경우라서, 도구 이름을 꼭 찍어서 맞춰요. README에는 서버가 뜨자마자 꺼질 때의 Connection closed도 있어요.", fs=26, rowh=116, cols=(("메시지·증상", 664), ("원인", 500), ("해결", 564)))
 d.recap([("함수를 도구로", "@tool", "@tool\ndef get_price(menu: str) -> str:".replace("\n", " "), TOOL),
          ("규칙을 걸어요", "system_prompt", 'create_agent(model, tools=[…], system_prompt="…")', MSG),
-         ("MCP 서버 도구를 써요", "get_tools", "await MultiServerMCPClient(SERVERS).get_tools()", TOOL),
+         ("MCP 서버 도구를 써요", "MCPAdapter", "tools = await adapter.list_tools()", TOOL),
          ("끝없이 도는 걸 막아요", "CallLimit", "ToolCallLimitMiddleware(run_limit=2)", SET),
          ("쓰기 도구 앞에서 멈춰요", "HumanInTheLoop", 'interrupt_on={"place_order": True}', SET),
          ("결정을 넘겨 이어 가요", "Command", 'Command(resume={"decisions": [...]})', NODE)],
         "다음 강의에서는 create_agent 안에 있던 그래프를 StateGraph로 직접 그려요. 상태, 칸, 조건 길을 우리가 정해요.",
-        "오늘 쓴 것을 언제 쓰는지로 정리해요. 함수는 @tool로 도구 객체로 만들고, 에이전트 전체 규칙은 system_prompt에 적어요. 다른 서버의 도구는 MultiServerMCPClient로 불러와요. 끝없이 도는 것은 호출 제한 미들웨어로, 쓰기 도구는 사람 승인 미들웨어로 막아요. 멈춘 에이전트는 Command로 결정을 넘겨 이어 가요. 다음 강의는 그 에이전트의 그래프를 직접 그려요.")
+        "오늘 쓴 것을 언제 쓰는지로 정리해요. 함수는 @tool로 도구 객체로 만들고, 에이전트 전체 규칙은 system_prompt에 적어요. 다른 서버의 도구는 MCPAdapter로 불러와요. 끝없이 도는 것은 호출 제한 미들웨어로, 쓰기 도구는 사람 승인 미들웨어로 막아요. 멈춘 에이전트는 Command로 결정을 넘겨 이어 가요. 다음 강의는 그 에이전트의 그래프를 직접 그려요.")
 d.cheatsheet("에이전트 부품과 미들웨어",
              ("도구와 에이전트", TOOL, [("@tool", "함수를 도구 객체로"), ("도구.invoke({…})", "도구 직접 부르기"), ("create_agent(…, system_prompt=)", "규칙을 건 에이전트"),
-                                    ("MultiServerMCPClient", "MCP 서버 도구 불러오기"), ("await agent.ainvoke(…)", "MCP 도구가 있으면"), ("message.type", "human, ai, tool로 기록 읽기")]),
+                                    ("MCPAdapter(Path(…))", "MCP 서버 도구 불러오기"), ("await agent.ainvoke(…)", "MCP 도구가 있으면"), ("message.type", "human, ai, tool로 기록 읽기")]),
              ("미들웨어와 이어 가기", SET, [("ToolCallLimitMiddleware", "run_limit, end 또는 continue"), ("ModelCallLimitMiddleware", "모델 호출 횟수"), ("HumanInTheLoopMiddleware", "interrupt_on={이름: True}"),
                                       ("checkpointer=", "InMemorySaver(), 멈춘 자리 기억"), ("__interrupt__", "action_requests, 고를 결정"), ("Command(resume=)", "approve, edit, reject, respond")]),
              "왼쪽은 도구와 에이전트, 오른쪽은 미들웨어와 이어 가기예요. 오른쪽 아래 세 줄은 5강과 6강에서 그래프를 직접 그릴 때 다시 만나요.", kw=(440, 400))
 
 PARTS = [("Lightbulb", Q, "들어가기", "gaps", "gaps"), ("Tool", TOOL, "@tool", "tool_deco", "not_callable"), ("Chat", MSG, "에이전트", "system_prompt", "read_log"),
-         ("Link", TOOL, "MCP 도구 불러오기", "mcp_code", "versions"), ("Settings", SET, "횟수 제한", "middleware", "limit_continue"), ("Lock", SET, "사람 승인", "hitl_code", "orders_json"),
+         ("Link", TOOL, "MCP 도구 불러오기", "mcp_code", "old_client"), ("Settings", SET, "횟수 제한", "middleware", "limit_continue"), ("Lock", SET, "사람 승인", "hitl_code", "orders_json"),
          ("Warning", ERR, "오류와 실제 상황", "e_checkpointer", "x_readonly")]
-WANT = ["cover", "toc", "gaps", "tool_deco", "show_tools", "not_callable", "system_prompt", "agent_run", "read_log", "mcp_code", "mcp_run", "mcp_schema", "versions",
+WANT = ["cover", "toc", "gaps", "tool_deco", "show_tools", "not_callable", "system_prompt", "agent_run", "read_log", "mcp_code", "mcp_run", "mcp_schema", "old_client",
         "middleware", "limits_code", "limit_end", "limit_continue", "hitl_code", "interrupt_value", "decisions", "approve_run", "reject_run", "orders_json",
         "e_checkpointer", "x_readonly", "trouble", "recap", "cheatsheet"]
 d.finish(WANT, PARTS, "1파트는 1강 에이전트에 빠진 세 가지예요. 2파트는 @tool로 도구 객체를 만들고, 3파트는 system_prompt를 건 에이전트의 기록을 읽어요. 4파트는 카페 MCP 서버의 도구를 불러와요. 5파트는 미들웨어로 횟수를 막고, 6파트는 주문 앞에서 사람 승인을 받아요. 7파트는 오류와 어떤 도구에 승인을 걸지예요.")

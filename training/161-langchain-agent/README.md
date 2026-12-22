@@ -10,13 +10,13 @@
 
 <!-- /curriculum:top -->
 
-> 모델 응답 칸은 Ollama 0.40.25와 Qwen3 4B Instruct 2507(Q4_K_M), `langchain` 1.7.0, `langchain-ollama` 1.2.0, `langchain-mcp-adapters` 0.3.2로 실제로 받은 결과예요. 같은 모델이라도 버전과 컴퓨터에 따라 답 글자는 조금씩 달라요.
+> 모델 응답 칸은 Ollama 0.40.25와 Qwen3 4B Instruct 2507(Q4_K_M), `langchain` 1.7.0, `langchain-ollama` 1.2.0으로 실제로 받은 결과예요. 같은 모델이라도 버전과 컴퓨터에 따라 답 글자는 조금씩 달라요.
 
 ## 학습 목표
 
 - `@tool`로 도구를 만들고, 이름, 설명, 입력 스키마가 어디서 오는지 확인해요.
 - `create_agent()`에 도구와 `system_prompt`를 주고, 메시지 기록에서 모델이 도구를 고른 과정을 읽어요.
-- `MultiServerMCPClient`로 MCP 서버의 도구를 LangChain 도구로 불러와 에이전트에 줘요.
+- `MCPAdapter`로 MCP 서버의 도구를 LangChain 도구로 불러와 에이전트에 줘요.
 - `ToolCallLimitMiddleware`, `ModelCallLimitMiddleware`로 에이전트가 멈추지 않고 도는 일을 막아요.
 - `HumanInTheLoopMiddleware`로 쓰기 도구 앞에서 멈추고, 승인이나 거절로 이어 가요.
 
@@ -37,7 +37,7 @@
 | 1 · 들어가기 | 3 | 1강 에이전트에 빠진 세 가지 |
 | 2 · `@tool` | 4~6 | 도구 객체, 이름·설명·입력, `invoke`로 부르기 |
 | 3 · 에이전트 | 7~9 | `system_prompt`, 한 번에 도구 두 개, 메시지 기록 읽기 |
-| 4 · MCP 도구 불러오기 | 10~13 | `MultiServerMCPClient`와 `ainvoke`, 불러온 도구 네 개, 따라온 스키마, 버전이 달라도 되는 까닭 |
+| 4 · MCP 도구 불러오기 | 10~13 | `MCPAdapter`와 `ainvoke`, 불러온 도구 네 개, 따라온 스키마, 옛 예제의 `MultiServerMCPClient` 바꿔 읽기 |
 | 5 · 횟수 제한 | 14~17 | 미들웨어가 끼는 자리, `run_limit`, `end`와 `continue` |
 | 6 · 사람 승인 | 18~23 | `interrupt_on`과 체크포인터, `__interrupt__` 값, 결정 네 가지, 승인과 거절, `orders.json` 확인 |
 | 7 · 오류와 실제 상황 | 24~25 | 체크포인터 없이 이어 가기, 승인을 걸 도구 고르기 |
@@ -51,22 +51,24 @@
 
 | 3과목 (직접) | LangChain |
 | --- | --- |
-| `Client(…)`로 `list_tools()`, `call_tool()` 뒤 Ollama 도구 모양으로 바꾸기 | `await MultiServerMCPClient(…).get_tools()` |
+| `Client(…)`로 `list_tools()`, `call_tool()` 뒤 Ollama 도구 모양으로 바꾸기 | `async with MCPAdapter(…) as adapter:` 안에서 `await adapter.list_tools()` |
 | `while` 반복, 횟수 세는 변수 | `ToolCallLimitMiddleware(run_limit=…)` |
 | "쓰기 도구는 사람이 확인한다"(규칙) | `HumanInTheLoopMiddleware(interrupt_on={"place_order": True})` |
 
 ## 실습
 
-이 강의도 프로젝트를 새로 만들어요. 3과목에서 쓰던 `llm-cafe`에는 `mcp` 2.4.0이 있어서, 거기에 설치하면 오류 없이 옛 어댑터 0.3.1이 깔리고 3번 실습이 `ImportError`로 멈춰요. `cafe_tools.py`는 1강 파일과 이름이 같아서, 한 폴더에 넣으면 1강의 `raw_loop.py`도 안 돌아요. 다른 프로젝트 폴더 안에 있다면 홈 폴더로 나온 뒤 만들어요.
+이 강의도 프로젝트를 새로 만들어요. `cafe_tools.py`가 1강 파일과 이름은 같고 내용이 달라서, `llm-cafe`에 넣으면 1강의 `raw_loop.py`가 안 돌아요. 다른 프로젝트 폴더 안에 있다면 홈 폴더로 나온 뒤 만들어요.
 
 ```bash
 cd ~
 uv init --no-package langchain-agent
 cd langchain-agent
-uv add "langchain==1.7.0" "langchain-ollama==1.2.0" "langchain-mcp-adapters==0.3.2"
+uv add "langchain[mcp]==1.7.0" "langchain-ollama==1.2.0" "mcp==2.4.0"
 ```
 
-이 강의 폴더의 [src](./src)에 든 파이썬 파일 일곱 개를 `langchain-agent` 폴더에 바로 넣어요. 3강과 달리 `src` 폴더를 따로 두지 않아요. `mcp_agent.py`와 `approval.py`가 지금 폴더에서 `cafe_server.py`를 찾으니, 명령은 모두 `langchain-agent` 폴더에서 쳐요.
+`langchain[mcp]`의 대괄호는 MCP에 쓰는 패키지까지 함께 받으라는 뜻이에요. `mcp`는 `cafe_server.py`가 써요. 3과목과 같은 판이에요.
+
+이 강의 폴더의 [src](./src)를 받아 풀면 `src` 폴더가 나와요. 그 안의 파이썬 파일 일곱 개를 꺼내 `langchain-agent` 폴더에 바로 넣어요. `pyproject.toml`과 같은 자리예요. 3강과 달리 `src` 폴더째 두지 않아요. `mcp_agent.py`와 `approval.py`가 지금 폴더에서 `cafe_server.py`를 찾으니, 명령은 모두 `langchain-agent` 폴더에서 쳐요.
 
 `cafe_server.py`는 3과목 3강 서버에서 주문 번호 짓는 법만 바꿨어요. 3과목 3강 서버는 저장된 주문 수에 1을 더해요. 3과목 5강처럼 A1을 취소해 A2만 남은 `orders.json`이 있으면 새 주문도 A2가 되어 남은 주문을 덮어써요. 그래서 남은 번호 가운데 가장 큰 수에 1을 더해요.
 
@@ -140,18 +142,12 @@ uv run agent.py
 [src/mcp_agent.py](./src/mcp_agent.py)는 3과목 3강의 카페 서버를 띄우고 그 도구를 에이전트에 줘요.
 
 ```python
-SERVERS = {
-    "cafe": {
-        "transport": "stdio",
-        "command": "uv",
-        "args": ["run", "--quiet", "--with", "mcp==2.4.0", "cafe_server.py"],
-    }
-}
+SERVER = Path("cafe_server.py")
 
 
 async def main() -> None:
-    client = MultiServerMCPClient(SERVERS)
-    tools = await client.get_tools()
+    async with MCPAdapter(SERVER) as adapter:
+        tools = await adapter.list_tools()
     agent = create_agent(model, tools=tools, system_prompt="…")
     result = await agent.ainvoke({"messages": [...]})
 ```
@@ -159,6 +155,8 @@ async def main() -> None:
 ```bash
 uv run mcp_agent.py
 ```
+
+맨 앞에 파일 이름과 함께 ``LangChainBetaWarning: `langchain.mcp` is in beta.``라는 경고가 두 줄 나와요. 오류가 아니에요. 아직 다듬는 중이라 이름이 바뀔 수 있다는 뜻이니, 설치할 때 버전을 꼭 적어요. 그 아래부터가 우리 출력이에요.
 
 ```
 불러온 도구: ['get_price', 'get_hours', 'place_order', 'find_order']
@@ -170,8 +168,15 @@ uv run mcp_agent.py
 
 - 서버의 도구 네 개가 그대로 LangChain 도구가 됐어요. `get_hours`의 `Literal["평일", "주말"]`도 스키마에 따라와서 모델이 "주말"로 골랐어요.
 - MCP 함수가 `await`로 부르는 함수라서 에이전트도 `invoke` 대신 `ainvoke`로 불러요.
-- 서버는 `uv run --with mcp==2.4.0`으로 따로 띄워요. 이 프로젝트에 설치된 `langchain-mcp-adapters` 0.3.2는 `mcp` 1.x만 받아서, 3과목의 `mcp` 2.4.0과 한 프로젝트에 같이 설치할 수 없어요. 서버와 클라이언트는 서로 다른 프로그램이니 각자 자기 버전을 쓰면 돼요. 어댑터 쪽 `mcp` 1.x는 3과목 2강의 2026-07-28판 봉투 대신 옛 2025-11-25판 방식으로 인사하고, `mcp` 2.4.0 서버가 그 판에 맞춰 답해요.
-- `--quiet`는 uv가 설치 과정을 찍지 않게 해요. stdio 서버의 화면 출력은 클라이언트와 주고받는 통로라서 조용한 편이 좋아요.
+- `MCPAdapter`에 파이썬 파일의 `Path`를 주면 이 프로젝트의 파이썬으로 서버를 따로 띄우고 stdio로 이야기해요. 서버 주소(`"http://…/mcp"`)를 글자로 주면 이미 켜져 있는 서버에 붙어요.
+- `async with`가 끝난 뒤에도 도구를 쓸 수 있어요. 도구마다 서버에 다시 붙는 방법을 들고 있어요.
+
+인터넷 예제에는 `MultiServerMCPClient`가 많아요. `langchain-mcp-adapters`라는 옛 패키지의 이름인데, 저장소 첫머리에 더는 관리하지 않는다고 적혀 있어요(2026-12-22 확인). 이런 예제를 만나면 두 군데를 바꿔 읽어요. 옮기는 법은 [공식 문서](https://docs.langchain.com/oss/python/migrate/langchain-mcp-adapters)에 있어요.
+
+| 옛 예제 | 이 강의 |
+| --- | --- |
+| `client = MultiServerMCPClient({"cafe": {"transport": "stdio", …}})` | `async with MCPAdapter(Path("cafe_server.py")) as adapter:` |
+| `tools = await client.get_tools()` | `tools = await adapter.list_tools()` |
 
 ### 4. 도구 호출 횟수 막기
 
@@ -230,9 +235,13 @@ result = await agent.ainvoke(Command(resume={"decisions": [decision]}), config)
 
 - `interrupt_on`에 없는 도구(`get_price` 등)는 묻지 않고 실행해요.
 - `config`의 `thread_id`는 "어느 대화를 이어 가는지"를 가리키는 이름이에요. 멈출 때와 이어 갈 때 같은 값을 줘요.
+- `decisions`에는 `action_requests`의 수만큼, 같은 순서로 결정을 넣어요. 손님이 "라떼 두 잔이랑 아메리카노 한 잔이요"라고 해서 모델이 주문 둘을 한꺼번에 고르면 결정도 둘을 보내요. 하나만 보내면 `ValueError`로 멈추고 두 주문 모두 실행되지 않아요.
 - 실제 화면이라면 버튼으로 받을 결정을 이 예제에서는 `DECISIONS` 목록에 미리 적어 뒀어요. 첫 주문은 승인, 둘째는 거절이에요.
 
+앞에서 만든 주문이 남아 있으면 번호가 A1이 아니라 그다음부터 붙어요. 아래와 같은 결과를 보려면 `orders.json`을 지우고 시작해요. 다시 돌릴 때도 마찬가지예요.
+
 ```bash
+rm -f orders.json
 uv run approval.py
 ```
 
@@ -279,7 +288,8 @@ uv run approval.py
 | `@tool` | 함수를 도구 객체로 만들기 |
 | `도구.name`, `도구.description`, `도구.args`, `도구.invoke({…})` | 도구 정보 보기, 직접 부르기 |
 | `create_agent(model, tools=[…], system_prompt=…, middleware=[…], checkpointer=…)` | 에이전트 만들기 |
-| `await MultiServerMCPClient({이름: 설정}).get_tools()` | MCP 서버 도구 불러오기 |
+| `async with MCPAdapter(Path("서버.py")) as adapter:` | MCP 서버 띄우고 붙기 |
+| `await adapter.list_tools()` | MCP 서버 도구 불러오기 |
 | `await agent.ainvoke(…)` | 비동기로 실행 |
 | `ToolCallLimitMiddleware(run_limit=2, exit_behavior="end")` | 도구 호출 횟수 제한 |
 | `ModelCallLimitMiddleware(run_limit=5)` | 모델 호출 횟수 제한 |
@@ -290,11 +300,15 @@ uv run approval.py
 
 | 메시지·증상 | 원인 | 해결 |
 | --- | --- | --- |
-| `Because langchain-mcp-adapters>=0.3.2 depends on mcp>=1.24.0,<2.0.0 … your requirements are unsatisfiable.` | 어댑터와 `mcp` 2.x를 한 프로젝트에 설치하려 했어요 | 서버는 `uv run --with mcp==2.4.0`으로 따로 띄우고, 이 프로젝트에는 `mcp`를 직접 설치하지 않아요 |
-| `ImportError: cannot import name 'RequestContext' from 'mcp.shared.context'` | `mcp` 2.x가 있는 프로젝트에 설치해서 옛 어댑터(0.3.1)가 깔렸어요 | 새 프로젝트 `langchain-agent`에서 해요. 쓰던 프로젝트를 고치려면 `uv remove mcp`를 치고 `uv add "langchain-mcp-adapters==0.3.2"`를 쳐요. 이러면 `mcp`가 1.x로 내려가서 3과목 코드는 그 프로젝트에서 안 돌아요 |
-| `mcp.shared.exceptions.McpError: Connection closed` | 서버가 뜨자마자 꺼졌어요. 파일 이름이 틀렸거나, 서버 쪽 패키지 설치가 실패했어요 | 터미널에서 `uv run --with mcp==2.4.0 cafe_server.py`를 직접 실행해 오류를 봐요 |
+| ``LangChainBetaWarning: `langchain.mcp` is in beta. …`` | 오류가 아니라 경고예요 | 그대로 둬요. 버전을 올릴 때는 문서를 다시 봐요 |
+| `ModuleNotFoundError: No module named 'fastmcp'` | `[mcp]`를 빼고 `langchain`만 설치했어요 | `uv add "langchain[mcp]==1.7.0"` |
+| `ModuleNotFoundError: No module named 'langchain_mcp_adapters'` | 옛 패키지를 쓰는 예제를 옮겨 왔어요 | 실습 3의 표처럼 `MCPAdapter`로 바꿔요 |
+| `FileNotFoundError: Script not found: …/cafe_server.py` | 다른 폴더에서 쳤거나 서버 파일을 안 옮겼어요 | `cafe_server.py`가 있는 `langchain-agent` 폴더에서 쳐요 |
+| `mcp.shared.exceptions.ConnectionClosedError: Connection closed` | 서버가 뜨자마자 꺼졌어요. 서버 파일 안에서 오류가 났어요 | 터미널에서 `uv run cafe_server.py`를 직접 실행해 오류를 봐요. 오류 없이 가만히 있으면 잘 뜬 거예요. `Ctrl+C`로 꺼요 |
 | `RuntimeError: Cannot use Command(resume=...) without checkpointer` | 체크포인터 없이 이어 가려고 했어요 | `create_agent(…, checkpointer=InMemorySaver())` |
-| 이어 갔더니 처음부터 다시 물어요 | 멈출 때와 이어 갈 때 `thread_id`가 달라요 | 같은 `config`를 넘겨요 |
+| 승인했는데 주문이 안 되고 엉뚱한 답이 와요. `approval.py`에서는 `IndexError: list index out of range`로 멈춰요 | 멈출 때와 이어 갈 때 `thread_id`가 달라요. 앞의 대화가 없는 새 대화에서 모델이 답한 거예요 | 같은 `config`를 넘겨요 |
+| `ValueError: Number of human decisions (1) does not match number of hanging tool calls (2).` | 멈춘 도구는 둘인데 결정을 하나만 보냈어요 | `action_requests`의 수만큼 같은 순서로 결정을 보내요 |
+| 주문 번호가 A1이 아니에요 | 앞에서 돌린 주문이 `orders.json`에 남아 있어요 | `rm -f orders.json`으로 지우고 다시 돌려요 |
 | 승인 없이 주문이 실행돼요 | `interrupt_on`의 이름이 도구 이름과 달라요 | `[t.name for t in tools]`로 이름을 확인해요 |
 
 ## 강사용
@@ -303,22 +317,22 @@ uv run approval.py
 <summary>응답 채우기와 파일 구조</summary>
 
 ```bash
-uv run --with langchain==1.7.0 --with langchain-ollama==1.2.0 --with langchain-mcp-adapters==0.3.2 tools/gen_responses.py
+uv run --with "langchain[mcp]==1.7.0" --with langchain-ollama==1.2.0 --with mcp==2.4.0 tools/gen_responses.py
 python3 ../tools/fill_llm_responses.py 161-langchain-agent
 ```
 
 - 응답은 2026-12-21 클라우드 작업 컴퓨터의 Ollama 0.40.25 컨테이너에서 받았어요. 모델 파일은 Docker Hub `ai/qwen3:4b-instruct-2507-q4_K_M`이에요. 같은 날 같은 설정으로 두 번 돌렸을 때 `agent.py`의 마지막 답 줄바꿈이 달랐어요. `temperature=0`, `seed=7`이어도 글자 하나까지 같다고 약속하지 않아요.
-- 작업 컴퓨터는 프록시 설정이 있어야 uv가 패키지를 받아요. MCP stdio 클라이언트는 서버에 `PATH`, `HOME` 같은 몇 개 환경 변수만 넘겨서, `gen_responses.py`는 실행용 복사본에만 `"env"`를 붙여 돌려요. 수강생 컴퓨터에서는 필요 없어요. 수강생이 회사 프록시 뒤에 있으면 같은 이유로 `Connection closed`가 날 수 있어요.
-- `langchain-mcp-adapters` 0.3.2(2026-12-21 최신)는 `mcp<2`를 요구해요. 클라이언트 쪽 `mcp`는 1.30.0으로 설치됐고, `mcp` 2.4.0 서버와 연결해 도구 목록과 호출이 모두 됐어요. `ClientSession.initialize()`로 확인한 연결 판은 `2025-11-25`예요. 어댑터가 `mcp` 2.x를 받게 되면 서버 띄우는 줄을 `uv run cafe_server.py`로 줄여요.
-- `mcp` 2.4.0이 있는 프로젝트에 버전 없이 `uv add langchain-mcp-adapters`를 치면 0.3.1이 깔리는 것과, 두 명령으로 0.3.2와 `mcp` 1.30.0으로 바뀌는 것은 2026-12-22에 가짜 모델로 확인했어요.
-- 문제 해결의 오류 네 줄은 2026-12-21에 실제로 낸 문구예요. 의존성 충돌 문구는 `uv pip compile`로 냈어요.
+- 실습 3과 5의 응답은 옛 `langchain-mcp-adapters` 0.3.2로 이어서 받은 것이에요. 2026-12-22에 가짜 모델로 옛 코드와 `MCPAdapter` 코드를 나란히 돌려, 모델에게 가는 요청 여섯 개와 도구 결과가 글자까지 같은 것을 확인하고 그대로 뒀어요.
+- `langchain.mcp`는 `langchain[mcp]` 1.4.0부터 있고 아직 베타예요. 2026-12-22에 `langchain[mcp]` 1.7.0을 설치하니 `mcp` 2.4.0과 `fastmcp` 4.2.11이 함께 왔어요. 수업 전에 [공식 문서](https://docs.langchain.com/oss/python/langchain/mcp)에서 이름이 그대로인지 봐요.
+- 서버가 여럿이면 `MCPAdapter`는 도구 이름 앞에 서버 이름을 붙여요(`cafe_get_price`). 그때는 `interrupt_on`의 이름도 맞춰요.
+- 문제 해결의 `StructuredTool`과 체크포인터 오류는 2026-12-21에, MCP와 결정 수, `thread_id` 오류는 2026-12-22에 실제로 낸 문구예요.
 - 3과목 5강의 도구 오염(tool poisoning) 이야기는 여기서도 그대로예요. 불러온 MCP 도구의 설명은 모델에 그대로 들어가니, 믿는 서버만 연결해요.
 - 그 밖의 미들웨어(개인정보 가리기 `PIIMiddleware`, 요약, 모델 바꾸기)는 6과목에서 다뤄요.
 
-슬라이드에만 쓰는 출력(`StructuredTool`과 함수처럼 부를 때의 오류, 불러온 MCP 도구의 스키마, 체크포인터 없이 이어 갈 때의 오류, `interrupt_on`이 붙이는 결정 목록, 멈췄을 때의 `__interrupt__` 값, 어댑터와 `mcp` 2.4.0의 의존성 충돌)은 `tools/gen_slides_extra.py`가 `tools/out/161-07.txt`~`161-12.txt`로 받아요. 주문은 승인 전에 멈춰서 `orders.json`은 생기지 않아요. 작업 컴퓨터에서는 `MCP_PYTHON`에 `mcp` 2.4.0이 설치된 가상 환경의 파이썬을 줘서 서버를 띄웠어요. 의존성 충돌 문구는 uv 0.11.32의 `uv pip compile`로 받았어요. 슬라이드 원본은 `tools/gen.py`가 만들어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.
+슬라이드에만 쓰는 출력(`StructuredTool`과 함수처럼 부를 때의 오류, 불러온 MCP 도구의 스키마, 체크포인터 없이 이어 갈 때의 오류, `interrupt_on`이 붙이는 결정 목록, 멈췄을 때의 `__interrupt__` 값, `langchain.mcp`의 베타 경고)은 `tools/gen_slides_extra.py`가 `tools/out/161-07.txt`~`161-12.txt`로 받아요. 주문은 승인 전에 멈춰서 `orders.json`은 생기지 않아요. 슬라이드 원본은 `tools/gen.py`가 만들어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.
 
 ```bash
-uv run --with langchain==1.7.0 --with langchain-ollama==1.2.0 --with langchain-mcp-adapters==0.3.2 tools/gen_slides_extra.py
+uv run --with "langchain[mcp]==1.7.0" --with langchain-ollama==1.2.0 --with mcp==2.4.0 tools/gen_slides_extra.py
 python3 tools/gen.py slides
 python3 ../tools/blindcheck.py slides   # 브라우저 없이 겹침을 어림으로 봐요
 node ../tools/build_player.js slides langchain-agent-slides.html
