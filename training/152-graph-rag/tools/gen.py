@@ -238,16 +238,16 @@ d.save("toy", o, "toy.cypher를 cypher-shell에 붙여 넣었어요. 첫 문장�
 o = d.page("merge", "3. Cypher 맛보기", "CREATE는 칠 때마다 새로 만들고, MERGE는 없을 때만 만들어요")
 r9 = O("152-09").split("\n")
 c1 = Code(96, 200, 840, "CREATE (:Practice {name: '우유'});\nCREATE (:Practice {name: '우유'});\nMATCH (n:Practice {name: '우유'})\nRETURN count(n) AS nodes;", title="CREATE 두 번", lang="txt", fs=34, sid="merge")
-c2 = Code(984, 200, 840, "MERGE (:Practice {name: '우유'});\nMERGE (:Practice {name: '우유'});\nMATCH (n:Practice {name: '우유'})\nRETURN count(n) AS nodes;", title="MERGE 두 번", lang="txt", fs=34, sid="merge")
+c2 = Code(984, 200, 840, "MATCH (n:Practice) DETACH DELETE n;\nMERGE (:Practice {name: '우유'});\nMERGE (:Practice {name: '우유'});\nMATCH (n:Practice {name: '우유'})\nRETURN count(n) AS nodes;", title="연습 점을 지우고 MERGE 두 번", lang="txt", fs=34, sid="merge")
 o += [c1.html(), c2.html()]
-ty = 200 + c1.h + 36
+ty = 200 + c2.h + 36
 for k, (x, blk, col) in enumerate(((96, r9[1:3], ERR), (984, r9[4:6], A))):
     t = Term(x, ty, 840, out_rows("\n".join(blk)), fs=44, title="출력", sid="merge")
     o.append(f'<div{rise(1 + k)}>' + t.html() + '</div>')
     o.append(t.mark(1 + k, 1, blk[1], col))
     o.append(t.tag(1 + k, 1, "우유 점이 둘" if k == 0 else "우유 점은 하나", col, size=34))
 o.append(caption(ty + 270, "사실을 넣을 때는 MERGE를 써요. \"우유\"가 여러 조각에서 나와도 점은 하나로 남아요.", 3, size=34))
-d.save("merge", o, "같은 우유 점을 CREATE로 두 번 만들고 세면 2개, MERGE로 두 번 만들고 세면 1개예요. MERGE는 같은 라벨과 속성의 점이 이미 있으면 그걸 쓰고, 없을 때만 만들어요. 사실을 뽑아 넣다 보면 우유가 라떼에서도, 바닐라 라떼에서도, 레몬 에이드에서도 나와요. CREATE로 넣으면 우유 점이 여러 개로 갈라져서, 우유로 들어오는 선을 찾을 때 일부만 나와요. 실제 그래프를 건드리지 않으려고 연습용 라벨 Practice로 만들고, 센 뒤 Practice 점만 지웠어요." + RUNG)
+d.save("merge", o, "같은 우유 점을 CREATE로 두 번 만들고 세면 2개, MERGE로 두 번 만들고 세면 1개예요. 오른쪽 첫 줄은 왼쪽에서 만든 점 둘을 먼저 지워요. 지우지 않으면 MERGE가 이미 있는 두 점을 찾아 쓰니, 새로 만들지 않아도 2로 나와요. MERGE는 같은 라벨과 속성의 점이 이미 있으면 그걸 쓰고, 없을 때만 만들어요. 사실을 뽑아 넣다 보면 우유가 라떼에서도, 바닐라 라떼에서도, 레몬 에이드에서도 나와요. CREATE로 넣으면 우유 점이 여러 개로 갈라져서, 우유로 들어오는 선을 찾을 때 일부만 나와요. 실제 그래프를 건드리지 않으려고 연습용 라벨 Practice로 만들었어요. 다 봤으면 오른쪽 첫 줄을 한 번 더 쳐서 Practice 점만 지워요." + RUNG)
 
 # =====================================================================================================================
 # part 4: 모델로 사실 뽑기

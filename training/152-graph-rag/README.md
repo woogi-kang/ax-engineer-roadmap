@@ -105,10 +105,10 @@ docker run -d --name graph -p 7474:7474 -p 7687:7687 \
 
 ### 2. Cypher 맛보기
 
-[src/toy.cypher](./src/toy.cypher)를 `cypher-shell`에 붙여 넣어요.
+[src/toy.cypher](./src/toy.cypher)를 `cypher-shell`에 붙여 넣어요. `--format plain`을 빼면 같은 결과가 표 모양으로 나와요.
 
 ```bash
-docker exec -it graph cypher-shell -u neo4j -p cafe12345
+docker exec -it graph cypher-shell -u neo4j -p cafe12345 --format plain
 ```
 
 ```
