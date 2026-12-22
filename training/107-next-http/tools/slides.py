@@ -405,8 +405,9 @@ x2 = tword(1130, FS, wr, tl, '"price":4800')
 o.append(box(5, x2[0] - 4, x2[1] + 2, x2[2] + 8, x2[3] - 4, OKC, 4, 8))
 o.append(tag(1130, 196 + thh + 40, "100원을 보내도 4800원", SRV, 5, 26, lead=False))
 o.append(sat_label(1130, 196 + thh + 84, "zod의 z.object는 정하지 않은 칸(price)을 버려요", GRAY, fade(5), 22))
+o.append(sat_label(1130, 196 + thh + 124, "id는 남아 있는 주문의 가장 큰 번호에 1을 더한 값이에요", GRAY, fade(5), 22))
 o.append(why("가격과 합계를 서버가 메뉴에서 채워야 아무나 값을 바꿔 보내도 소용없어요", 5))
-W("fill", o, "검사를 통과한 주문은 data/orders.ts의 addOrder로 가요. 손님이 보낸 것은 메뉴 번호와 수량뿐이에요. addOrder는 getMenus로 메뉴를 읽어 번호에 맞는 메뉴를 찾아요. 없는 번호면 OrderError를 던지고, 품절이면 역시 OrderError를 던져요. OrderError는 Error를 이어받은 우리 오류예요. 이름과 가격은 메뉴에서 채워요. 오른쪽은 가격을 100원으로 몰래 보낸 주문이에요. zod의 z.object는 스키마에 없는 칸을 버려서 price는 서버에 닿지도 않고, 메뉴의 4800원이 들어갔어요. 가격과 합계를 손님이 보낸 값으로 정하면 누구나 100원에 살 수 있어요." + TERM + HCUT)
+W("fill", o, "검사를 통과한 주문은 data/orders.ts의 addOrder로 가요. 손님이 보낸 것은 메뉴 번호와 수량뿐이에요. addOrder는 getMenus로 메뉴를 읽어 번호에 맞는 메뉴를 찾아요. 없는 번호면 OrderError를 던지고, 품절이면 역시 OrderError를 던져요. OrderError는 Error를 이어받은 우리 오류예요. 이름과 가격은 메뉴에서 채워요. 이 장에는 가운데 부분만 보이고, data/orders.ts 전체는 이 챕터 README의 실습 1에 있어요. 오른쪽은 가격을 100원으로 몰래 보낸 주문이에요. zod의 z.object는 스키마에 없는 칸을 버려서 price는 서버에 닿지도 않고, 메뉴의 4800원이 들어갔어요. 가격과 합계를 손님이 보낸 값으로 정하면 누구나 100원에 살 수 있어요. 주문 번호는 남아 있는 주문의 가장 큰 번호에 1을 더해요. 이 장면은 1번 주문이 남아 있을 때라 2번이고, 1번을 지운 뒤에 보냈다면 다시 1번이에요." + TERM + HCUT)
 
 o = [sec("r201")] + head(P4, "잘되면 201, 우리가 던진 OrderError는 400이에요")
 er_ = ed("app/api/orders/route.ts", left=96, top=196, w=1300, fs=24, a=32, b=41, name="route.ts")
@@ -435,7 +436,7 @@ for n_ in ("patch_200", "patch_400", "patch_404"):
     rows += http_rows(n_, keep=(), blank=False) + [("out", "")]
 th, thh, tl, idx, wr = T(1030, 196, 794, rows[:-1], FS, "터미널", rise(4))
 o.append(th)
-W("patch", o, "주문 번호가 붙은 주소는 app/api/orders/[id]/route.ts가 받아요. 3강에서 배운 [id] 폴더예요. PATCH는 주문의 일부만 바꾸는 메서드예요. 우리 PATCH는 상태 하나만 받아요. zod의 z.enum으로 준비 중이나 완료만 통과시키고, 다른 값이면 400이에요. 주소의 번호는 await params로 꺼내요. 주소에서 온 값은 글자라서 Number로 바꿔 찾아요. 그런 주문이 없으면 404, 있으면 바꾼 주문을 200으로 돌려줘요. 오른쪽은 1번을 완료로 바꾼 200, 배달 중이라는 없는 상태의 400, 없는 99번의 404예요. 이 주소는 17강과 18강의 주방 화면이 그대로 써요." + TERM + " 응답 헤더는 상태 줄만 남겼어요." + " RouteContext는 Next가 폴더 이름을 보고 params의 모양을 알려 주는 타입이에요.")
+W("patch", o, "주문 번호가 붙은 주소는 app/api/orders/[id]/route.ts가 받아요. 3강에서 배운 [id] 폴더예요. PATCH는 주문의 일부만 바꾸는 메서드예요. 우리 PATCH는 상태 하나만 받아요. zod의 z.enum으로 준비 중이나 완료만 통과시키고, 다른 값이면 400이에요. 주소의 번호는 await params로 꺼내요. 주소에서 온 값은 글자라서 Number로 바꿔 찾아요. 그런 주문이 없으면 404, 있으면 바꾼 주문을 200으로 돌려줘요. 오른쪽은 1번을 완료로 바꾼 200, 배달 중이라는 없는 상태의 400, 없는 99번의 404예요. 이 주소는 17강과 18강의 주방 화면이 그대로 써요." + TERM + " 응답 헤더는 상태 줄만 남겼어요." + " RouteContext는 Next가 폴더 이름을 보고 params의 모양을 알려 주는 타입이에요. 위쪽 import 두 줄과 아래쪽 DELETE까지 든 파일 전체는 README의 실습 3에 있어요.")
 
 o = [sec("delete")] + head(P4, "DELETE는 본문 없는 204로 답해요")
 eD = ed("app/api/orders/[id]/route.ts", left=96, top=196, w=900, fs=28, a=28, b=39, name="route.ts", path="next-cafe › app › api › orders › [id] › route.ts")
@@ -448,5 +449,6 @@ rows = [("cmd", C("delete_204")["cmd"]), ("ok2", d2[0]), ("dim", "(content-type 
 th, thh, tl, idx, wr = T(1040, 196, 784, rows, FS, "터미널", rise(2))
 o.append(th)
 o.append(tag(1040, 196 + thh + 40, "같은 번호를 한 번 더 지우면 404", ERRC, 3, 26, lead=False))
+o.append(sat_label(1040, 196 + thh + 84, "주소 끝에는 201 응답에서 받은 id를 넣어요. 1번을 먼저 지웠다면 여기도 1번이에요", GRAY, fade(3), 22))
 o.append(why("204는 '했고, 줄 본문은 없어요'라서 new Response(null)로 보내요", 4))
-W("delete", o, "DELETE는 지우기예요. deleteOrder가 그 번호를 찾아 지우고, 없으면 false를 돌려줘요. 없으면 404, 지웠으면 204 No Content예요. 204는 했고, 줄 본문은 없다는 뜻이에요. 그래서 Response.json이 아니라 new Response(null, { status: 204 })로 본문 없이 보내요. curl -i로 보면 상태 줄만 있고 content-type 줄도 본문도 없어요. 같은 번호를 한 번 더 지우면 이미 없어서 404예요. DELETE 함수의 첫 인자는 쓰지 않아서 이름 앞에 _를 붙였어요. 쓰지 않는 값이라는 표시예요." + TERM + " 204 응답의 Vary, Date 같은 헤더 줄은 줄였어요.")
+W("delete", o, "DELETE는 지우기예요. deleteOrder가 그 번호를 찾아 지우고, 없으면 false를 돌려줘요. 없으면 404, 지웠으면 204 No Content예요. 204는 했고, 줄 본문은 없다는 뜻이에요. 그래서 Response.json이 아니라 new Response(null, { status: 204 })로 본문 없이 보내요. curl -i로 보면 상태 줄만 있고 content-type 줄도 본문도 없어요. 같은 번호를 한 번 더 지우면 이미 없어서 404예요. 주소 끝의 번호는 내가 넣은 주문의 201 응답에서 본 id로 바꿔요. 실습처럼 1번을 먼저 지우고 새로 넣었다면 1번이에요. DELETE 함수의 첫 인자는 쓰지 않아서 이름 앞에 _를 붙였어요. 쓰지 않는 값이라는 표시예요." + TERM + " 204 응답의 Vary, Date 같은 헤더 줄은 줄였어요.")

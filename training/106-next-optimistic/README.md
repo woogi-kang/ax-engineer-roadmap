@@ -22,6 +22,7 @@
 ## 시작하기 전에
 
 - 2강의 `~/next-cafe`(Next.js 16.5.1, React 19.3.1)에 12강까지 고친 모양을 써요. `/admin`에는 메뉴 추가 폼(`components/MenuForm.tsx`의 `useActionState`, `components/SubmitButton.tsx`의 `useFormStatus`)과 메뉴 목록이 있어요. 메뉴는 `data/menus.json` 파일에 있고 `data/menus.ts`의 `getMenus()`(`"use cache"`, `cacheTag("menus")`)로 읽어요.
+- 앞 강의 파일이 없거나 다르면 [시작 파일](./start/)을 받아 `~/next-cafe` 폴더에 덮어써요. 폴더부터 없으면 `npx create-next-app@latest next-cafe`(추천 기본값)로 먼저 만들어요. 덮어쓴 뒤 `cp .env.example .env.local`과 `npm install zod`를 쳐요. 메뉴 사진은 들어 있지 않으니 `public/images`에 아무 사진이나 `americano.jpg`, `latte.jpg`, `mocha.jpg`, `greentea.jpg`, `new.jpg`라는 이름으로 넣어요.
 - 11강의 `"use server"`, Server Action, `updateTag("menus")`와 12강의 `useActionState`를 배운 것으로 써요. 5강의 `'use client'`, React 9강의 `useState`, 자바스크립트 10강의 `try`와 `catch`, 자바스크립트 12강의 `async`와 `await`도 써요.
 - `npm run dev`(`http://localhost:3000/admin`)를 켜 두고 터미널 로그를 같이 봐요. 공지를 묻는 React 13강의 `~/cafe-server` 파이썬 서버도 켜 둬요.
 - 화면이 바뀌는 순서는 브라우저로 직접 눌러 보고, 이 교안에서는 실제로 누른 화면과 서버 로그 시간으로 같이 설명해요.
@@ -54,7 +55,7 @@
 - 관리 화면의 버튼은 서버 컴포넌트가 넘긴 `soldOut` props를 그려요. Server Action이 저장을 마치고 `updateTag("menus")`로 새 목록을 보내 줘야 props가 바뀌어요. 그래서 서버가 2초 걸리면 버튼도 2초 동안 그대로예요.
 - `startTransition(async () => { ... })`으로 감싸면 React가 그 일이 끝날 때까지 `isPending`을 `true`로 둬요. 기다리는 중이라는 것은 알릴 수 있지만, 버튼 글자는 여전히 props라서 그대로예요.
 - `useOptimistic(soldOut)`은 props 대신 그릴 값을 줘요. transition 안에서 `setOptimisticSoldOut(!optimisticSoldOut)`을 부르면 버튼이 누른 순간 바뀌어요. 이 값은 transition이 끝나면 사라지고 그때의 props로 돌아가요.
-- 성공하면 새 props가 이미 바뀐 값이라 화면이 그대로 이어져요. 실패하면 props가 옛 값 그대로라 버튼이 원래대로 돌아가요. 되돌리는 코드를 따로 쓰지 않아도 돼요.
+- 성공하면 새 props가 이미 바뀐 값이라 화면이 그대로 이어져요. 실패하면 props가 옛 값 그대로라 버튼이 원래대로 돌아가요. 버튼 값을 되돌리는 코드는 따로 쓰지 않아요. 그래도 오류를 받는 `catch`는 꼭 있어야 해요. `catch`가 없으면 버튼이 돌아오는 대신 화면 전체가 오류 화면으로 바뀌어요.
 
 ### 왜 눌러도 바로 안 바뀔까요?
 
@@ -101,7 +102,7 @@ menus.json에서 메뉴를 읽어요
 | 기다리는 동안 | 아무 표시 없음 | "저장하는 중" | "저장하는 중" |
 | 서버 로그 | 2.3s | 2.2s | 2.2s |
 | 답이 온 뒤 | 2.43초에 바뀌어요 | 2.32초에 바뀌어요 | 그대로 이어져요 |
-| 실패하면 | 그대로 | 그대로 | 원래 값으로 돌아가요 |
+| 실패하면 | 버튼은 그대로, 오류는 Console과 왼쪽 아래 빨간 `1 Issue`에만 떠요 | 화면 전체가 오류 화면으로 바뀌어요 | `catch`가 있으면 원래 값으로 돌아가고 안내가 떠요. 없으면 여기도 화면 전체가 오류 화면이에요 |
 
 ## 실습
 
@@ -273,7 +274,7 @@ menus.json에서 메뉴를 읽어요
   └─ ƒ toggleSoldOut(2) in 2007ms app/admin/actions.ts
 ```
 
-실패도 확인해요. `toggleSoldOut`의 `toggleMenuSoldOut` 앞에 `throw` 한 줄을 넣어요(아래 두 줄은 실행되지 않아 VS Code에서 흐리게 보여요).
+실패도 확인해요. 앞에서 여러 번 눌러 라떼가 `판매 중`이면 한 번 더 눌러 `품절`로 맞춰요. 그다음 `toggleSoldOut`의 `toggleMenuSoldOut` 앞에 `throw` 한 줄을 넣어요(아래 두 줄은 실행되지 않아 VS Code에서 흐리게 보여요).
 
 ```ts
   await new Promise((resolve) => setTimeout(resolve, 2000)); // 일부러 2초 늦춰요
@@ -301,6 +302,8 @@ menus.json에서 메뉴를 읽어요
   └─ ƒ toggleSoldOut(2) in 2005ms app/admin/actions.ts
 ```
 
+`throw`를 그대로 둔 채 `catch`도 빼 봐요. `SoldOutToggle.tsx`에서 `try {`부터 `catch` 묶음의 `}`까지를 `await toggleSoldOut(id);` 한 줄로 바꾸고 라떼를 다시 눌러요. `판매 중`으로 바뀐 버튼이 돌아오지 않고, 2초 뒤에 오류 창이 떠요. `Esc`로 창을 닫으면 메뉴 목록도 폼도 없이 `This page couldn’t load`만 남아 있어요. `startTransition` 안에서 `catch`로 받지 않은 오류는 가장 가까운 `error.tsx`로 가요(4강). `/admin`에는 `error.tsx`가 없어서 Next의 기본 오류 화면이 떠요. `Ctrl+Z`(Mac `Cmd+Z`)로 `try`와 `catch`를 되돌리고 새로고침해요.
+
 확인이 끝나면 `throw` 줄, 지연 줄, `console.log` 두 줄을 지워 처음 모양으로 돌려요. 모카를 눌러 보면 지연 없이 금방 끝나요.
 
 ```
@@ -308,7 +311,7 @@ menus.json에서 메뉴를 읽어요
   └─ ƒ toggleSoldOut(3) in 2ms app/admin/actions.ts
 ```
 
-손님용 `http://localhost:3000/menu`를 새로고침하면 모카에도 `품절`과 `오늘은 품절이에요`가 보여요. `updateTag("menus")`가 `getMenus()`의 캐시를 지웠기 때문이에요(7강, 11강).
+손님용 `http://localhost:3000/menu`를 새로고침하면 모카에도 `품절`과 `오늘은 품절이에요`가 보여요. `updateTag("menus")`가 `getMenus()`의 캐시를 지웠기 때문이에요(7강, 11강). 확인했으면 `/admin`에서 모카를 한 번 더 눌러 `판매 중`으로 돌려놔요. 라떼도 처음처럼 `품절`로 둬요. 14강이 이 상태에서 시작해요.
 
 ## 명령어 요약
 

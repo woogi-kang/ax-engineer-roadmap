@@ -121,7 +121,7 @@ o.append(em.html())
 RX = 1290
 tc, tch, _ = term2(RX, 196, 534, [("cmd", "cd ~/next-cafe"), ("cmd", "cp ~/cafe-server/api/menus.json data/menus.json")], 16, "터미널")
 o.append(tc)
-for k, (needle, n, t, c) in enumerate([("async function readMenus", 4, "readFile로 읽어 JSON.parse해요 (5강의 fs)", FILEC),
+for k, (needle, n, t, c) in enumerate([("async function readMenus", 4, "readFile로 읽어 JSON.parse해요. 안 보이는 1~12번 줄은 README 실습 3에 있어요", FILEC),
                                         ("export async function getMenus", 7, "이름도 태그(menus)도 10강과 같아요. 메뉴를 쓰는 페이지는 안 고쳐요", CACHE),
                                         ("export async function addMenu", 7, "새 번호를 정하고 writeFile로 파일 전체를 다시 써요", FILEC)]):
     i = em.find(needle)
@@ -129,7 +129,7 @@ for k, (needle, n, t, c) in enumerate([("async function readMenus", 4, "readFile
     o.append(tag(RX, em.cy(i + n // 2) - 20, t, c, k + 1, 25, lead=True, w=534))
 o.append(lspot_off(4))
 o.append(why("읽기와 쓰기를 data/menus.ts 한 곳에 두면 페이지는 getMenus()만 부르면 돼요", 4))
-W("move", o, "먼저 메뉴 파일을 Next 쪽으로 옮겨요. cp로 파이썬 서버의 menus.json을 next-cafe의 data 폴더에 복사해요. 9강에서 image 칸을 더한 그 파일 그대로예요. data/menus.ts는 fetch 대신 5강에서 본 fs의 readFile로 이 파일을 읽어요. getMenus는 이름도, \"use cache\"도, cacheTag(\"menus\")도 10강과 같아서 /menu, /menu/[id], /api/menus는 한 줄도 안 고쳐요. 쓰는 함수 addMenu가 하나 늘었어요. 지금 메뉴를 읽어서 가장 큰 번호에 1을 더해 새 번호를 정하고, 메뉴를 하나 붙인 배열을 writeFile로 다시 써요. 사진은 모두 public/images/new.jpg를 써요." + EDIT + " 위쪽 12줄(import와 Menu 타입)은 줄였어요.")
+W("move", o, "먼저 메뉴 파일을 Next 쪽으로 옮겨요. cp로 파이썬 서버의 menus.json을 next-cafe의 data 폴더에 복사해요. 9강에서 image 칸을 더한 그 파일 그대로예요. data/menus.ts는 fetch 대신 readFile로 이 파일을 읽어요. 5강에서 쓴 fs의 readFileSync와 달리 node:fs/promises에서 가져오고 await로 기다려요. getMenus는 이름도, \"use cache\"도, cacheTag(\"menus\")도 10강과 같아서 /menu, /menu/[id], /api/menus는 한 줄도 안 고쳐요. 쓰는 함수 addMenu가 하나 늘었어요. 지금 메뉴를 읽어서 가장 큰 번호에 1을 더해 새 번호를 정하고, 메뉴를 하나 붙인 배열을 writeFile로 다시 써요. 사진은 모두 public/images/new.jpg를 써요." + EDIT + " 위쪽 12줄(import 세 줄과 Menu 타입)은 안 보여요. 파일 전체는 이 챕터 README의 실습 3에 있어요.")
 
 # actions.ts and the form
 o = [sec("action")] + head(P2, "actions.ts의 createMenu를 폼의 action에 넣어요")
