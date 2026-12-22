@@ -754,7 +754,7 @@ W("r-menu", o, "2파트와 3파트를 합친 예제예요. 카페 메뉴판 페�
 
 o = frame("r-friend", EB6, "예제 2 · 친구는 clone하고 compose up 한 줄이면 돼요", OR)
 o.append(p(f"position:absolute;left:96px;top:222px;font-size:26px;font-weight:700;color:{GRAY}", "내가 할 일"))
-mine = [("compose.yaml, site 폴더 커밋", "git add 파일 뒤 git commit -m"), ("git push origin main", "터미널과 Git 2강에서 배운 그대로")]
+mine = [("cafe 폴더를 저장소로 만들고 커밋", "git init 뒤 git add compose.yaml site, git commit -m"), ("GitHub의 빈 저장소 cafe에 올리기", "git remote add origin 주소 뒤 git push origin main (터미널과 Git 2강)")]
 o.append(f'<div{STAGGER(1, 100)} style="position:absolute;left:96px;top:270px;width:1100px;display:flex;flex-direction:column;gap:14px">'
          + "".join(f'<div style="display:flex;flex-direction:column;gap:6px;background:{CARD};border:2px solid {LINE};border-left:8px solid {BL};border-radius:16px;padding:20px 28px">'
                    + p(f"{'font-family:' + MONO + ';' if a_.isascii() else ''}font-size:28px;font-weight:700;color:{INK};white-space:nowrap", e(a_)) + p(f"font-size:22px;color:{SUB}", e(b_)) + '</div>' for a_, b_ in mine) + '</div>')
@@ -773,7 +773,7 @@ o.append(p(f"position:absolute;left:1260px;top:630px;width:564px;font-size:28px;
 o.append(f'<div{STAGGER(5, 100)} style="position:absolute;left:1260px;top:700px;width:564px;display:flex;flex-direction:column;gap:18px">'
          + "".join(f'<div style="display:flex;flex-direction:row;align-items:center;gap:18px">{file_chip(n, c_, bg_, size=26)}' + p(f"font-size:26px;color:{SUB};white-space:nowrap", e(d_)) + '</div>'
                    for n, c_, bg_, d_ in [("Docker Desktop", GR, "#E4F3EA", "이것만 설치해요"), ("nginx", GRAY, "#F0EFEA", "Hub에서 받아 와요"), ("docker run 옵션", GRAY, "#F0EFEA", "yaml에 적혀 있어요")]) + '</div>')
-W("r-friend", o, "compose.yaml과 site 폴더를 코드처럼 커밋해서 GitHub에 올려요. 터미널과 Git 2강에서 배운 대로 git add 파일, git commit -m, git push origin main 순서예요. 친구는 clone하고 폴더에 들어가 docker compose up -d 한 줄만 치면 같은 메뉴판을 봐요. 친구 컴퓨터에 nginx 이미지가 없으면 Image nginx Pulled 줄처럼 Docker Hub에서 먼저 받아요. 친구는 docker run 옵션을 몰라도 돼요. compose.yaml에 다 적혀 있어요. 레포 주소는 예시라 kim 자리에 내 아이디를 적어요. clone 출력은 터미널과 Git 2강과 같아서 뺐어요." + REAL)
+W("r-friend", o, "compose.yaml과 site 폴더를 코드처럼 커밋해서 GitHub에 올려요. cafe는 아직 보통 폴더라서 git init부터 하고, git add와 git commit -m으로 커밋해요. 그다음 GitHub에 cafe라는 빈 저장소를 만들고, git remote add origin 뒤에 그 주소를 적어 이은 뒤 git push origin main으로 올려요. 모두 터미널과 Git 2강에서 배운 순서예요. 친구는 clone하고 폴더에 들어가 docker compose up -d 한 줄만 치면 같은 메뉴판을 봐요. 친구 컴퓨터에 nginx 이미지가 없으면 Image nginx Pulled 줄처럼 Docker Hub에서 먼저 받아요. 친구는 docker run 옵션을 몰라도 돼요. compose.yaml에 다 적혀 있어요. 레포 주소는 예시라 kim 자리에 내 아이디를 적어요. clone 출력은 터미널과 Git 2강과 같아서 뺐어요." + REAL)
 
 o = frame("r-clean", EB6, "예제 3 · 다 쓴 컨테이너와 볼륨을 정리해요", OR)
 cl_ = D["clean"]

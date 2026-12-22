@@ -112,12 +112,12 @@
   },
   {
    "id": "foreground",
-   "page": 22,
-   "title": "docker ps -a에는 꺼진 컨테이너도 남아 있어요",
+   "page": 21,
+   "title": "docker run nginx는 터미널을 붙잡고 끝나지 않아요",
    "part": "4 · 컨테이너 켜고 끄기",
    "steps": [
     {
-     "cmd": "docker run nginx   (3초 뒤 Ctrl+C)",
+     "cmd": "docker run nginx",
      "out": [
       "/docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration",
       "/docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/",
@@ -156,7 +156,8 @@
       "2026/11/12 00:33:32 [notice] 1#1: signal 17 (SIGCHLD) received from 22",
       "2026/11/12 00:33:32 [notice] 1#1: worker process 22 exited with code 0",
       "2026/11/12 00:33:32 [notice] 1#1: exit"
-     ]
+     ],
+     "note": "켜고 3초 뒤에 Ctrl+C를 눌러 멈춘 화면이에요. Ctrl+C를 누르기 전에는 프롬프트가 돌아오지 않아요."
     },
     {
      "cmd": "docker ps -a",
@@ -541,7 +542,7 @@
    "part": "6 · 실습",
    "steps": [
     {
-     "cmd": "docker run python:3.11 python -c menu = {\"latte\": 4500}; print(f\"라떼: {menu[\"latte\"]}원\")",
+     "cmd": "docker run python:3.11 python -c 'menu = {\"latte\": 4500}; print(f\"라떼: {menu[\"latte\"]}원\")'",
      "out": [
       "Unable to find image 'python:3.11' locally",
       "3.11: Pulling from library/python",
@@ -577,7 +578,7 @@
      ]
     },
     {
-     "cmd": "docker run python:3.12 python -c menu = {\"latte\": 4500}; print(f\"라떼: {menu[\"latte\"]}원\")",
+     "cmd": "docker run python:3.12 python -c 'menu = {\"latte\": 4500}; print(f\"라떼: {menu[\"latte\"]}원\")'",
      "out": [
       "Unable to find image 'python:3.12' locally",
       "3.12: Pulling from library/python",

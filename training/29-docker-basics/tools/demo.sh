@@ -5,6 +5,8 @@
 # Usage (in 29-docker-basics): bash tools/demo.sh > tools/demo-output.txt 2>&1
 set -u
 run() { echo "\$ $*"; "$@" 2>&1; echo "[exit $?]"; echo; }
+# run_line: for a command with quotes. $* in run() drops them, so the line is read from a here-document as typed.
+run_line() { local c; IFS= read -r c; echo "\$ $c"; bash -c "$c" </dev/null 2>&1; echo "[exit $?]"; echo; }
 step() { echo "### $1"; }
 
 if [ "${1:-}" != extra ]; then   # `bash tools/demo.sh extra` runs only the part at the end
@@ -22,8 +24,8 @@ step pull
 run docker pull nginx
 run docker images
 
-step foreground
-echo '$ docker run nginx   (3초 뒤 Ctrl+C)'
+step foreground   # Ctrl+C after 3 seconds
+echo '$ docker run nginx'
 timeout -s INT 3 docker run nginx 2>&1; echo "[exit $?]"; echo
 run docker ps -a
 
@@ -87,8 +89,12 @@ run docker rmi nginx hello-world
 run docker images
 
 step python
-run docker run python:3.11 python -c 'menu = {"latte": 4500}; print(f"라떼: {menu["latte"]}원")'
-run docker run python:3.12 python -c 'menu = {"latte": 4500}; print(f"라떼: {menu["latte"]}원")'
+run_line <<'CMD'
+docker run python:3.11 python -c 'menu = {"latte": 4500}; print(f"라떼: {menu["latte"]}원")'
+CMD
+run_line <<'CMD'
+docker run python:3.12 python -c 'menu = {"latte": 4500}; print(f"라떼: {menu["latte"]}원")'
+CMD
 run docker images
 fi
 

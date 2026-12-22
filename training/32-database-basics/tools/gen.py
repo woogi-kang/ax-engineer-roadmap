@@ -737,10 +737,10 @@ o.append(html_)
 o.append(ring(3, g2["cx"][0] + 30, row_y(g2, 1) + 14, 90, 64, VO))
 o.append(p(f"position:absolute;left:1000px;top:{g2['y'] + g2['h'] + 36:.0f}px;width:824px;font-size:32px;font-weight:700;line-height:1.5;color:{VO}", "2번 주문을 지우면 돼요.", bi("fade", 3)))
 o.append(f'<div style="position:absolute;left:96px;top:780px;width:1728px;height:1px;background:{LINE}"></div>')
-rules = ["다른 행과 겹치면 안 돼요", "비워 둘 수 없어요", "카페 진동벨 번호처럼, 이 번호만 보면 행 하나가 정해져요"]
+rules = ["다른 행과 겹치면 안 돼요", "비워 둘 수 없어요", "영수증의 주문 번호처럼, 이 번호만 보면 행 하나가 정해져요"]
 o.append(f'<div{STAGGER(4, 100)} style="position:absolute;left:96px;top:812px;width:1728px;display:flex;flex-direction:column;gap:12px">'
          + "".join(p(f"font-size:30px;line-height:1.45;color:{INK}", f'<span style="color:{VO};font-weight:700">{i + 1}</span>&#160;&#160;{e(r)}') for i, r in enumerate(rules)) + '</div>')
-W("f-pk", o, "기본 키는 행마다 다른 번호예요. 영어로 Primary Key라고 해요. 왼쪽 표처럼 두 손님이 똑같이 라테 2잔을 주문하면 두 행이 완전히 같아져요. 한 분이 취소하면 어느 행을 지워야 할지 알 수 없어요. 그래서 행마다 겹치지 않는 번호 칸을 하나 둬요. 오른쪽 표의 id가 기본 키예요. 2번 주문을 취소한다고 말하면 행 하나가 정확히 정해져요. 카페 진동벨 번호와 같아요. 기본 키는 다른 행과 겹치면 안 되고, 비워 둘 수도 없어요. 같은 번호를 넣으면 서버가 막아요. 3파트에서 실제로 봐요.")
+W("f-pk", o, "기본 키는 행마다 다른 번호예요. 영어로 Primary Key라고 해요. 왼쪽 표처럼 두 손님이 똑같이 라테 2잔을 주문하면 두 행이 완전히 같아져요. 한 분이 취소하면 어느 행을 지워야 할지 알 수 없어요. 그래서 행마다 겹치지 않는 번호 칸을 하나 둬요. 오른쪽 표의 id가 기본 키예요. 2번 주문을 취소한다고 말하면 행 하나가 정확히 정해져요. 영수증에 찍힌 주문 번호처럼 한 번 쓰면 다시 쓰지 않는 번호로 정해요. 카페 진동벨 번호는 돌려받아 다음 손님에게 또 주니까 기본 키로 쓰면 겹쳐요. 기본 키는 다른 행과 겹치면 안 되고, 비워 둘 수도 없어요. 같은 번호를 넣으면 서버가 막아요. 3파트에서 실제로 봐요.")
 
 o = frame("f-tree", EB1, "서버 안에 데이터베이스가, 그 안에 표가 있어요", C1)
 o.append(f'<div id="ft-srv" style="position:absolute;left:96px;top:214px;width:1140px;height:760px;box-sizing:border-box;background:{MYBG};border:3px solid {MY};border-radius:24px"></div>')
@@ -1038,7 +1038,7 @@ slips = [("4", "latte", "1잔"), ("5", "tea", "2잔")]
 for k, (n_, m_, q_) in enumerate(slips):
     y = 230 + k * 210
     o.append(f'<div id="rd-s{k}" style="position:absolute;left:96px;top:{y}px;width:520px;height:180px;box-sizing:border-box;background:#FFFDF6;border:2px solid #E4DCC8;border-radius:14px;box-shadow:{SHADOW};padding:26px 32px">'
-             + p(f"font-size:24px;font-weight:700;color:{GRAY}", f"주문서 · 진동벨 {n_}번")
+             + p(f"font-size:24px;font-weight:700;color:{GRAY}", f"주문서 · 주문 번호 {n_}")
              + p(f"margin-top:14px;font-family:{MONO};font-size:40px;font-weight:700;color:{INK};white-space:nowrap", f'{e(m_)} <span style="font-family:{SANS};font-size:32px;color:{SUB}">{q_}</span>') + '</div>')
 lm = Q("r-day", "my")
 t1 = DT("my", lm, 680, 214, size=22, w=1144, lh=1.5, tid="rd-my")
@@ -1056,7 +1056,7 @@ allrows = [("1", "latte", "2"), ("2", "americano", "1"), ("3", "cake", "1"), ("4
 lat = {(i, j): f' style="color:{OR};font-weight:700"' + MARK(2) for i in (0, 3) for j in range(3)}
 html_, g = sheet(96, 660, COLS, allrows, "rd-tab", [110, 250, 160], size=22, rh=46, name="orders 지금 모습", pk=True, cell_attrs=lat)
 o.append(html_)
-W("r-day", o, "오늘 들어온 주문서 두 장을 표에 넣고, 라테 주문만 골라 봐요. 진동벨 번호를 id로 쓰면 기본 키가 겹치지 않아요. INSERT 한 문장에 괄호 묶음 두 개를 이어 적어서 4번, 5번 주문을 한 번에 넣었어요. 그다음 WHERE menu = latte로 메뉴가 라테인 행만 골랐어요. 글자 값이라 작은따옴표로 감쌌어요. 아침에 넣은 1번과 지금 넣은 4번이 나와요. 오른쪽 아래는 PostgreSQL에 같은 두 문장을 보낸 결과에서 SELECT 부분만 옮긴 거예요. 결과가 같아요." + REAL, ("p4", "실제 상황 예제"))
+W("r-day", o, "오늘 들어온 주문서 두 장을 표에 넣고, 라테 주문만 골라 봐요. 주문서에 찍힌 주문 번호를 id로 써요. 새 주문마다 다음 번호가 붙어서 기본 키가 겹치지 않아요. INSERT 한 문장에 괄호 묶음 두 개를 이어 적어서 4번, 5번 주문을 한 번에 넣었어요. 그다음 WHERE menu = latte로 메뉴가 라테인 행만 골랐어요. 글자 값이라 작은따옴표로 감쌌어요. 아침에 넣은 1번과 지금 넣은 4번이 나와요. 오른쪽 아래는 PostgreSQL에 같은 두 문장을 보낸 결과에서 SELECT 부분만 옮긴 거예요. 결과가 같아요." + REAL, ("p4", "실제 상황 예제"))
 
 o = frame("r-menu", EB4, "예제 2 · 메뉴판을 보고 menu 표를 설계해요", C4)
 o.append(f'<div id="rm-board" style="position:absolute;left:96px;top:214px;width:480px;height:330px;box-sizing:border-box;background:#2B3A33;border:10px solid #7A5A3A;border-radius:16px;padding:28px 36px;display:flex;flex-direction:column;gap:18px">'
