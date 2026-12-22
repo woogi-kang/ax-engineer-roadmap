@@ -367,8 +367,10 @@ export const axSlides: Record<string, AxSlide[]> = {
       steps: [
         { step: "01", title: "마감 상태 확인", desc: "cutoff_closed=False면 0원 발행 없이 DEFERRED로 미뤄요." },
         { step: "02", title: "멱등성 키 조회", desc: "이미 PUBLISHED면 기존 검증 보고서를 돌려줘 이중 발행을 막아요." },
-        { step: "03", title: "중복 · 충돌 검사", desc: "완전히 같은 행은 지우고, 금액이 충돌하면 바로 DLQ로 격리해요." },
-        { step: "04", title: "원장 대조 · 원자적 발행", desc: "취소를 뺀 합계가 원장과 같을 때만 SQLite 트랜잭션으로 발행해요." },
+        { step: "03", title: "영업일 · 건수 검증", desc: "다른 날짜 행을 빼고, 남은 행 수가 마감 알림과 다르면 DLQ로 격리해요." },
+        { step: "04", title: "중복 · 충돌 검사", desc: "완전히 같은 행은 지우고, 금액이 충돌하면 바로 DLQ로 격리해요." },
+        { step: "05", title: "원장 대조", desc: "취소를 뺀 합계가 결제 시스템의 확정 합계와 같은지 확인해요." },
+        { step: "06", title: "원자적 발행", desc: "실행 기록과 보고서를 SQLite 트랜잭션 하나로 함께 저장해요." },
       ],
     },
     {
