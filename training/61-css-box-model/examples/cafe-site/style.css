@@ -1,4 +1,4 @@
-/* 60 챕터까지: 글꼴과 색 */
+/* 7강까지: 글꼴과 색 */
 body {
   font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
   line-height: 1.7;
@@ -23,7 +23,7 @@ footer {
   text-align: center;
 }
 
-/* 61: 상자 모델 */
+/* 8강: 상자 모델 */
 * {
   box-sizing: border-box;
 }
