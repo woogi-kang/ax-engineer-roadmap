@@ -43,7 +43,7 @@
    "page": 14,
    "part": "4. 낱말로 찾기",
    "title": "질문을 바꾸면 어느 파일이 뽑힐까요",
-   "code": "# 바꿔 보기: 아래 셋은 어느 파일이 뽑힐까요? 하나는 못 찾아요\n# \"콘센트 있는 자리 있어요?\" \"케이크 환불 돼요?\" \"주말에는 몇 시에 닫아요?\"\nquestions = [\"생일인 달에 할인이 있나요?\", \"애기 데리고 가도 되나요?\"]\n\ndef search(q):\n    words = q.replace(\"?\", \"\").split()\n    scores = []\n    for name, text in manual.items():  # 매뉴얼 여섯 파일\n        hit = [w for w in words if w in text]\n        scores.append((len(hit), name, hit))\n    return max(scores)\n\nfor q in questions:\n    count, name, hit = search(q)\n    print(\"질문:\", q)\n    print(f\"  {name} {hit}\" if count > 0 else \"  못 찾았어요\")",
+   "code": "# 바꿔 보기: 어느 파일이 뽑힐까요? 하나는 못 찾아요\n# \"콘센트 있는 자리 있어요?\"\n# \"케이크 환불 돼요?\"\n# \"주말에는 몇 시에 닫아요?\"\nquestions = [\"생일인 달에 할인이 있나요?\", \"애기 데리고 가도 되나요?\"]\n\ndef search(q):\n    words = q.replace(\"?\", \"\").split()\n    scores = []\n    for name, text in manual.items():  # 매뉴얼 여섯 파일\n        hit = [w for w in words if w in text]\n        scores.append((len(hit), name, hit))\n    return max(scores)\n\nfor q in questions:\n    count, name, hit = search(q)\n    print(\"질문:\", q)\n    print(f\"  {name} {hit}\" if count > 0 else \"  못 찾았어요\")",
    "expect": [
     "질문: 생일인 달에 할인이 있나요?",
     "  points.md ['달에']",

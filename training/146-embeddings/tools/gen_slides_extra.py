@@ -12,25 +12,20 @@
 있는 파일은 덮지 않아요. 다시 받으려면 그 파일을 지우고 돌려요.
 """
 
-import ast
 import math
 import subprocess
+import sys
 from pathlib import Path
 
 import ollama
 
 HERE = Path(__file__).resolve().parent
-SRC = HERE.parent / "src" / "similarity.py"
+SRC = HERE.parent / "src"
 OUT = HERE / "out"
 OUT.mkdir(exist_ok=True)
 
-# similarity.py는 불러오면 바로 실행되니, cosine 함수와 두 목록만 꺼내 써요.
-tree = ast.parse(SRC.read_text(encoding="utf-8"))
-ns = {"math": math}
-for node in tree.body:
-    if isinstance(node, ast.FunctionDef) and node.name == "cosine" or isinstance(node, ast.Assign) and node.targets[0].id in ("SENTENCES", "QUESTIONS", "EMBED_MODEL"):
-        exec(compile(ast.Module([node], []), str(SRC), "exec"), ns)
-cosine, SENTENCES, QUESTIONS, EMBED_MODEL = ns["cosine"], ns["SENTENCES"], ns["QUESTIONS"], ns["EMBED_MODEL"]
+sys.path.insert(0, str(SRC))
+from similarity import EMBED_MODEL, QUESTIONS, SENTENCES, cosine  # noqa: E402
 
 
 def save(case_id: str, text: str) -> None:
