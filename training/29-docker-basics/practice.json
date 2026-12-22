@@ -5,7 +5,7 @@
  "cells": [
   {
    "id": "daemon-off",
-   "page": 1,
+   "page": 33,
    "title": "컨테이너 실행하기",
    "part": "",
    "steps": [
@@ -215,7 +215,7 @@
   },
   {
    "id": "restart",
-   "page": 23,
+   "page": 25,
    "title": "-d로 뒤에서 켜고, --name으로 이름을 붙여요",
    "part": "4 · 컨테이너 켜고 끄기",
    "steps": [
@@ -350,7 +350,7 @@
   },
   {
    "id": "port",
-   "page": 35,
+   "page": 29,
    "title": "Conflict. The container name이 나오면 이름이 겹친 거예요",
    "part": "5 · 자주 나는 오류",
    "steps": [
@@ -452,7 +452,7 @@
   },
   {
    "id": "two",
-   "page": 36,
+   "page": 30,
    "title": "port is already allocated가 나오면 내 컴퓨터 문이 이미 쓰이고 있어요",
    "part": "5 · 자주 나는 오류",
    "steps": [
@@ -618,7 +618,7 @@
   },
   {
    "id": "logs",
-   "page": 39,
+   "page": 31,
    "title": "컨테이너를 지우면 안에 쌓인 기록도 같이 사라져요",
    "part": "6 · 실습",
    "steps": [

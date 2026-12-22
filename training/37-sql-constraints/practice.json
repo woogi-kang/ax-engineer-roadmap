@@ -99,7 +99,7 @@
     "  2 | lee  |    500 | 2026-11-17 00:48:51.847456+00",
     "(2 rows)"
    ],
-   "page": 6,
+   "page": 7,
    "title": "NOT NULL을 붙인 열은 비워 둘 수 없어요",
    "part": "1. 빈칸과 기본값",
    "diff": "now()는 실행한 그 순간의 시각이라 수업 화면과 달라요."
@@ -123,7 +123,7 @@
     "shop_demo=# INSERT INTO member VALUES (2, 'lee', 'lee@mail.com');",
     "INSERT 0 1"
    ],
-   "page": 6,
+   "page": 9,
    "title": "NOT NULL을 붙인 열은 비워 둘 수 없어요",
    "part": "1. 빈칸과 기본값"
   },
@@ -175,7 +175,7 @@
     "shop_demo=# INSERT INTO product VALUES (1, 'tumbler', 15000, 12000);",
     "INSERT 0 1"
    ],
-   "page": 10,
+   "page": 11,
    "title": "CHECK는 괄호 안 조건이 맞는 값만 받아요",
    "part": "2. 겹침과 범위"
   },
@@ -221,7 +221,7 @@
     "  2 | lee",
     "(2 rows)"
    ],
-   "page": 13,
+   "page": 14,
    "title": "PRIMARY KEY는 NOT NULL과 UNIQUE를 합친 규칙이에요",
    "part": "3. 기본 키와 자동 번호"
   },
@@ -519,7 +519,7 @@
     "  3 |         2 | 15000",
     "(1 row)"
    ],
-   "page": 25,
+   "page": 23,
    "title": "만들 때는 부모부터, 지울 때는 자식부터예요",
    "part": "4. 표끼리 잇기"
   },
@@ -546,7 +546,7 @@
     "ERROR:  update or delete on table \"member\" violates RESTRICT setting of foreign key constraint \"orders_member_id_fkey\" on table \"orders\"",
     "DETAIL:  Key (id)=(1) is referenced from table \"orders\"."
    ],
-   "page": 25,
+   "page": 24,
    "title": "만들 때는 부모부터, 지울 때는 자식부터예요",
    "part": "4. 표끼리 잇기"
   },
@@ -577,7 +577,7 @@
     "  1 |           | 104000",
     "(1 row)"
    ],
-   "page": 25,
+   "page": 24,
    "title": "만들 때는 부모부터, 지울 때는 자식부터예요",
    "part": "4. 표끼리 잇기"
   },
@@ -608,7 +608,7 @@
     "shop_demo=# ALTER TABLE member ADD CONSTRAINT member_email_key UNIQUE (email);",
     "ALTER TABLE"
    ],
-   "page": 26,
+   "page": 28,
    "title": "TRUNCATE로 비우고 RESTART IDENTITY로 번호를 1부터 세요",
    "part": "4. 표끼리 잇기"
   },
@@ -723,7 +723,7 @@
     "shop_demo=# INSERT INTO member (id, email) VALUES (1, 'kim@mail.com');",
     "INSERT 0 1"
    ],
-   "page": 32,
+   "page": 33,
    "title": "NULL은 UNIQUE, CHECK, DEFAULT를 그냥 지나가요",
    "part": "6. 오류와 실제 상황"
   },
@@ -753,7 +753,7 @@
     "shop_demo(# );",
     "CREATE TABLE"
    ],
-   "page": 32,
+   "page": 35,
    "title": "NULL은 UNIQUE, CHECK, DEFAULT를 그냥 지나가요",
    "part": "6. 오류와 실제 상황"
   },
@@ -920,7 +920,7 @@
     "----+------",
     "(0 rows)"
    ],
-   "page": 26,
+   "page": 27,
    "title": "TRUNCATE로 비우고 RESTART IDENTITY로 번호를 1부터 세요",
    "part": "4. 표끼리 잇기"
   },

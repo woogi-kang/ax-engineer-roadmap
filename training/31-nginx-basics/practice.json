@@ -5,7 +5,7 @@
  "cells": [
   {
    "id": "p-order0",
-   "page": 1,
+   "page": 18,
    "title": "웹 서버와 리버스 프록시 (nginx)",
    "part": "들어가기",
    "steps": [
@@ -26,7 +26,7 @@
   },
   {
    "id": "p-reload",
-   "page": 1,
+   "page": 18,
    "title": "웹 서버와 리버스 프록시 (nginx)",
    "part": "들어가기",
    "steps": [
@@ -397,7 +397,7 @@
   },
   {
    "id": "p-closed",
-   "page": 14,
+   "page": 19,
    "title": "연습용 앱 whoami는 받은 요청을 글자로 돌려줘요",
    "part": "2. 리버스 프록시",
    "steps": [
@@ -450,7 +450,7 @@
   },
   {
    "id": "p-curl",
-   "page": 19,
+   "page": 17,
    "title": "밖으로 열린 문은 nginx의 80번 하나예요",
    "part": "2. 리버스 프록시",
    "steps": [
@@ -725,7 +725,7 @@
   },
   {
    "id": "x-local",
-   "page": 24,
+   "page": 22,
    "title": "proxy_pass 끝의 / 하나로 앱이 받는 경로가 달라져요",
    "part": "3. 자주 나는 오류",
    "steps": [
@@ -792,7 +792,7 @@
   },
   {
    "id": "x-port",
-   "page": 27,
+   "page": 25,
    "title": "예제 2 · 이벤트 앱을 붙여도 다른 주소는 그대로예요",
    "part": "4. 실제 상황 예제",
    "steps": [
@@ -852,7 +852,7 @@
   },
   {
    "id": "r-site",
-   "page": 27,
+   "page": 26,
    "title": "예제 2 · 이벤트 앱을 붙여도 다른 주소는 그대로예요",
    "part": "4. 실제 상황 예제",
    "steps": [
@@ -979,7 +979,7 @@
   },
   {
    "id": "x-local-log",
-   "page": 29,
+   "page": 22,
    "title": "한 장 요약",
    "part": "정리",
    "steps": [
@@ -1086,7 +1086,7 @@
   },
   {
    "id": "r-down",
-   "page": 29,
+   "page": 27,
    "title": "한 장 요약",
    "part": "정리",
    "steps": [

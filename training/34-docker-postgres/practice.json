@@ -102,7 +102,7 @@
   },
   {
    "id": "early",
-   "page": 9,
+   "page": 27,
    "title": "docker exec -it로 컨테이너 안의 psql을 열어요",
    "part": "1. PostgreSQL 컨테이너 켜기",
    "steps": [
@@ -169,7 +169,7 @@
   },
   {
    "id": "du",
-   "page": 9,
+   "page": 16,
    "title": "docker exec -it로 컨테이너 안의 psql을 열어요",
    "part": "1. PostgreSQL 컨테이너 켜기",
    "steps": [
@@ -192,7 +192,7 @@
   },
   {
    "id": "g-gone",
-   "page": 12,
+   "page": 21,
    "title": "\\c shop으로 옮기면 앞의 이름이 shop=#로 바뀌어요",
    "part": "2. 데이터베이스와 표 만들기",
    "steps": [
@@ -206,7 +206,7 @@
   },
   {
    "id": "g-gone2",
-   "page": 12,
+   "page": 21,
    "title": "\\c shop으로 옮기면 앞의 이름이 shop=#로 바뀌어요",
    "part": "2. 데이터베이스와 표 만들기",
    "steps": [
@@ -448,7 +448,7 @@
   },
   {
    "id": "s-db",
-   "page": 21,
+   "page": 11,
    "title": "-v 없이 켠 pg를 지웠다 켜면 예전 데이터베이스가 안 보여요",
    "part": "4. 볼륨과 compose",
    "steps": [
@@ -479,7 +479,7 @@
   },
   {
    "id": "s-c",
-   "page": 21,
+   "page": 12,
    "title": "-v 없이 켠 pg를 지웠다 켜면 예전 데이터베이스가 안 보여요",
    "part": "4. 볼륨과 compose",
    "steps": [
@@ -498,7 +498,7 @@
   },
   {
    "id": "s-table",
-   "page": 21,
+   "page": 13,
    "title": "-v 없이 켠 pg를 지웠다 켜면 예전 데이터베이스가 안 보여요",
    "part": "4. 볼륨과 compose",
    "steps": [
@@ -534,7 +534,7 @@
   },
   {
    "id": "s-insert",
-   "page": 21,
+   "page": 14,
    "title": "-v 없이 켠 pg를 지웠다 켜면 예전 데이터베이스가 안 보여요",
    "part": "4. 볼륨과 compose",
    "steps": [
@@ -569,7 +569,7 @@
   },
   {
    "id": "s-semi",
-   "page": 21,
+   "page": 29,
    "title": "-v 없이 켠 pg를 지웠다 켜면 예전 데이터베이스가 안 보여요",
    "part": "4. 볼륨과 compose",
    "steps": [
@@ -594,7 +594,7 @@
   },
   {
    "id": "s-typo",
-   "page": 21,
+   "page": 29,
    "title": "-v 없이 켠 pg를 지웠다 켜면 예전 데이터베이스가 안 보여요",
    "part": "4. 볼륨과 compose",
    "steps": [
@@ -614,7 +614,7 @@
   },
   {
    "id": "s-drop",
-   "page": 21,
+   "page": 15,
    "title": "-v 없이 켠 pg를 지웠다 켜면 예전 데이터베이스가 안 보여요",
    "part": "4. 볼륨과 compose",
    "steps": [
@@ -652,7 +652,7 @@
   },
   {
    "id": "u-app",
-   "page": 21,
+   "page": 16,
    "title": "-v 없이 켠 pg를 지웠다 켜면 예전 데이터베이스가 안 보여요",
    "part": "4. 볼륨과 compose",
    "steps": [
@@ -717,7 +717,7 @@
   },
   {
    "id": "logs",
-   "page": 23,
+   "page": 8,
    "title": "-v pg-data:/var/lib/postgresql을 붙이면 지웠다 켜도 남아요",
    "part": "4. 볼륨과 compose",
    "steps": [
@@ -981,7 +981,7 @@
   },
   {
    "id": "ps",
-   "page": 26,
+   "page": 6,
    "title": "비밀번호 -e를 빠뜨리면 켜지자마자 꺼져요",
    "part": "5. 자주 나는 오류",
    "steps": [
@@ -1061,7 +1061,7 @@
   },
   {
    "id": "g-rerun",
-   "page": 27,
+   "page": 21,
    "title": "켜자마자 들어가면 아직 준비 중이라 접속이 안 돼요",
    "part": "5. 자주 나는 오류",
    "steps": [
@@ -1164,7 +1164,7 @@
   },
   {
    "id": "c-up",
-   "page": 32,
+   "page": 25,
    "title": "compose down 하고 다음 날 up 해도 어제 주문이 남아 있어요",
    "part": "6. 실제 상황 예제",
    "steps": [
@@ -1367,7 +1367,7 @@
   },
   {
    "id": "g-make",
-   "page": 34,
+   "page": 21,
    "title": "5강 MySQL과 컨테이너 쪽에서 다른 점이에요",
    "part": "정리",
    "steps": [
@@ -1394,7 +1394,7 @@
   },
   {
    "id": "e-down",
-   "page": 37,
+   "page": 32,
    "title": "한 장 요약",
    "part": "정리",
    "steps": [
@@ -1412,7 +1412,7 @@
   },
   {
    "id": "i-up",
-   "page": 37,
+   "page": 33,
    "title": "한 장 요약",
    "part": "정리",
    "steps": [
@@ -1430,7 +1430,7 @@
   },
   {
    "id": "i-down",
-   "page": 37,
+   "page": 33,
    "title": "한 장 요약",
    "part": "정리",
    "steps": [

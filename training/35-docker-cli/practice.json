@@ -5,7 +5,7 @@
  "cells": [
   {
    "id": "c-load",
-   "page": 1,
+   "page": 27,
    "title": "Docker 명령어 정리",
    "part": "들어가기",
    "steps": [
@@ -40,7 +40,7 @@
   },
   {
    "id": "conflict",
-   "page": 5,
+   "page": 31,
    "title": "docker 다음은 할 일, 그 뒤에 옵션과 이름이 와요",
    "part": "1. 명령 읽는 법",
    "steps": [
@@ -384,7 +384,7 @@
   },
   {
    "id": "i-redirect",
-   "page": 18,
+   "page": 17,
    "title": "< 로 넘길 때 -it를 쓰면 거절돼요",
    "part": "3. 컨테이너 안에서 작업하기",
    "steps": [
@@ -425,7 +425,7 @@
   },
   {
    "id": "enter",
-   "page": 20,
+   "page": 15,
    "title": "볼륨을 붙이면 컨테이너를 지워도 상품이 남아요",
    "part": "4. 볼륨",
    "steps": [
@@ -848,7 +848,7 @@
   },
   {
    "id": "n-up",
-   "page": 29,
+   "page": 30,
    "title": "down은 컨테이너를 지우고 볼륨은 남겨요. down -v는 볼륨까지 지워요",
    "part": "5. YAML과 compose",
    "steps": [
@@ -929,7 +929,7 @@
   },
   {
    "id": "four-config",
-   "page": 31,
+   "page": 26,
    "title": "오늘 만난 오류 여덟 가지를 한 장에 모았어요",
    "part": "6. 오류와 실제 상황",
    "steps": [
@@ -986,7 +986,7 @@
   },
   {
    "id": "y-tab",
-   "page": 33,
+   "page": 24,
    "title": "예제 2. compose로 같은 일을 해요: 파일 두 개, 명령 세 줄",
    "part": "6. 오류와 실제 상황",
    "steps": [
@@ -1001,7 +1001,7 @@
   },
   {
    "id": "y-mix",
-   "page": 33,
+   "page": 24,
    "title": "예제 2. compose로 같은 일을 해요: 파일 두 개, 명령 세 줄",
    "part": "6. 오류와 실제 상황",
    "steps": [
@@ -1016,7 +1016,7 @@
   },
   {
    "id": "y-colon",
-   "page": 33,
+   "page": 24,
    "title": "예제 2. compose로 같은 일을 해요: 파일 두 개, 명령 세 줄",
    "part": "6. 오류와 실제 상황",
    "steps": [
@@ -1107,7 +1107,7 @@
   },
   {
    "id": "c-down",
-   "page": 34,
+   "page": 29,
    "title": "예제 3. 다 쓴 것은 컨테이너, 볼륨, 이미지 순서로 지워요",
    "part": "6. 오류와 실제 상황",
    "steps": [
@@ -1124,7 +1124,7 @@
   },
   {
    "id": "c-vol",
-   "page": 34,
+   "page": 29,
    "title": "예제 3. 다 쓴 것은 컨테이너, 볼륨, 이미지 순서로 지워요",
    "part": "6. 오류와 실제 상황",
    "steps": [
@@ -1251,7 +1251,7 @@
   },
   {
    "id": "bash",
-   "page": 35,
+   "page": 15,
    "title": "인터넷 자료에는 같은 명령의 긴 이름도 나와요",
    "part": "정리",
    "steps": [
@@ -1302,7 +1302,7 @@
   },
   {
    "id": "restart",
-   "page": 37,
+   "page": 10,
    "title": "docker 명령 한 장",
    "part": "정리",
    "steps": [
@@ -1317,7 +1317,7 @@
   },
   {
    "id": "psa-up",
-   "page": 37,
+   "page": 10,
    "title": "docker 명령 한 장",
    "part": "정리",
    "steps": [
@@ -1333,7 +1333,7 @@
   },
   {
    "id": "logs-tail",
-   "page": 37,
+   "page": 11,
    "title": "docker 명령 한 장",
    "part": "정리",
    "steps": [
@@ -1350,7 +1350,7 @@
   },
   {
    "id": "run3",
-   "page": 37,
+   "page": 7,
    "title": "docker 명령 한 장",
    "part": "정리",
    "steps": [
@@ -1365,7 +1365,7 @@
   },
   {
    "id": "runsp",
-   "page": 37,
+   "page": 7,
    "title": "docker 명령 한 장",
    "part": "정리",
    "steps": [
@@ -1383,7 +1383,7 @@
   },
   {
    "id": "v-create",
-   "page": 37,
+   "page": 19,
    "title": "docker 명령 한 장",
    "part": "정리",
    "steps": [
@@ -1398,7 +1398,7 @@
   },
   {
    "id": "v-ls",
-   "page": 37,
+   "page": 19,
    "title": "docker 명령 한 장",
    "part": "정리",
    "steps": [
@@ -1414,7 +1414,7 @@
   },
   {
    "id": "v-inspect",
-   "page": 37,
+   "page": 19,
    "title": "docker 명령 한 장",
    "part": "정리",
    "steps": [
@@ -1439,7 +1439,7 @@
   },
   {
    "id": "c-up2",
-   "page": 38,
+   "page": 29,
    "title": "docker compose 명령 한 장",
    "part": "정리",
    "steps": [

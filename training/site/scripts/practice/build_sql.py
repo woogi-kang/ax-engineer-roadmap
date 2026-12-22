@@ -111,8 +111,9 @@ def main():
                 if o.get("pre"):
                     cells.append({"id": name + "-pre", "chain": chain, "code": o["pre"], "hidden": True})
             src = "\n".join(code)
-            first = next((l for l in code if l.strip()), "")
-            p = deck.find(first, last) or deck.find(first)
+            # 첫 줄이 덱에 없는 장면은 앞 장면 준비용이라 숨겨요
+            seen = deck.find(next((l for l in code if l.strip()), ""))
+            p = seen and deck.best(name, code, [l for l in shown if not PROMPT.match(l)], last)
             if p:
                 last = p["no"]
             cell = {"id": name + (f"-{k + 1}" if len(runs) > 1 else ""), "chain": chain, "code": src, "expect": shown}

@@ -51,7 +51,7 @@
   },
   {
    "id": "early",
-   "page": 9,
+   "page": 27,
    "title": "docker exec -it로 컨테이너 안의 mysql 프로그램에 들어가요",
    "part": "1. MySQL 컨테이너 켜기",
    "steps": [
@@ -170,7 +170,7 @@
   },
   {
    "id": "u-root",
-   "page": 19,
+   "page": 11,
    "title": "-e로 SQL 한 문장만 실행하고 바로 나와요",
    "part": "3. 계정과 접속 방법",
    "steps": [
@@ -201,7 +201,7 @@
   },
   {
    "id": "u-bash",
-   "page": 19,
+   "page": 18,
    "title": "-e로 SQL 한 문장만 실행하고 바로 나와요",
    "part": "3. 계정과 접속 방법",
    "steps": [
@@ -290,7 +290,7 @@
   },
   {
    "id": "q-db",
-   "page": 19,
+   "page": 11,
    "title": "-e로 SQL 한 문장만 실행하고 바로 나와요",
    "part": "3. 계정과 접속 방법",
    "steps": [
@@ -339,7 +339,7 @@
   },
   {
    "id": "q-tables",
-   "page": 19,
+   "page": 13,
    "title": "-e로 SQL 한 문장만 실행하고 바로 나와요",
    "part": "3. 계정과 접속 방법",
    "steps": [
@@ -470,7 +470,7 @@
   },
   {
    "id": "vsql",
-   "page": 20,
+   "page": 22,
    "title": "-v 없이 켠 db를 지웠다 켜면 예전 표가 안 보여요",
    "part": "4. 볼륨과 compose",
    "steps": [
@@ -755,7 +755,7 @@
   },
   {
    "id": "logs",
-   "page": 26,
+   "page": 8,
    "title": "비밀번호 -e를 빠뜨리면 켜지자마자 꺼져요",
    "part": "5. 자주 나는 오류",
    "steps": [
@@ -813,7 +813,7 @@
   },
   {
    "id": "vlogs",
-   "page": 26,
+   "page": 8,
    "title": "비밀번호 -e를 빠뜨리면 켜지자마자 꺼져요",
    "part": "5. 자주 나는 오류",
    "steps": [
@@ -904,7 +904,7 @@
   },
   {
    "id": "enter",
-   "page": 27,
+   "page": 9,
    "title": "켜지자마자 들어가면 아직 준비 중이라 접속이 안 돼요",
    "part": "5. 자주 나는 오류",
    "steps": [
@@ -932,7 +932,7 @@
   },
   {
    "id": "wrongpw",
-   "page": 27,
+   "page": 28,
    "title": "켜지자마자 들어가면 아직 준비 중이라 접속이 안 돼요",
    "part": "5. 자주 나는 오류",
    "steps": [
@@ -948,7 +948,7 @@
   },
   {
    "id": "env",
-   "page": 28,
+   "page": 7,
    "title": "비밀번호를 잘못 치면 Access denied가 나와요",
    "part": "5. 자주 나는 오류",
    "steps": [
@@ -970,7 +970,7 @@
   },
   {
    "id": "show",
-   "page": 28,
+   "page": 10,
    "title": "비밀번호를 잘못 치면 Access denied가 나와요",
    "part": "5. 자주 나는 오류",
    "steps": [
@@ -1348,7 +1348,7 @@
   },
   {
    "id": "sql",
-   "page": 35,
+   "page": 15,
    "title": "한 장 요약",
    "part": "정리",
    "steps": [
@@ -1394,7 +1394,7 @@
   },
   {
    "id": "semi",
-   "page": 35,
+   "page": 30,
    "title": "한 장 요약",
    "part": "정리",
    "steps": [
@@ -1435,7 +1435,7 @@
   },
   {
    "id": "typo",
-   "page": 35,
+   "page": 30,
    "title": "한 장 요약",
    "part": "정리",
    "steps": [
@@ -1470,7 +1470,7 @@
   },
   {
    "id": "dup",
-   "page": 35,
+   "page": 14,
    "title": "한 장 요약",
    "part": "정리",
    "steps": [
@@ -1503,7 +1503,7 @@
   },
   {
    "id": "type",
-   "page": 35,
+   "page": 14,
    "title": "한 장 요약",
    "part": "정리",
    "steps": [
@@ -1536,7 +1536,7 @@
   },
   {
    "id": "kept",
-   "page": 35,
+   "page": 22,
    "title": "한 장 요약",
    "part": "정리",
    "steps": [

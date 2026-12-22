@@ -43,6 +43,30 @@ class Deck:
                 return p
         return None
 
+    def best(self, name, code, out=(), near=None):
+        """칸의 코드와 화면이 가장 많이 보이는 쪽. 없으면 None
+        첫 줄만 보면 uv run main.py나 BEGIN;처럼 여러 쪽에 나오는 줄 때문에 엉뚱한 쪽이 걸려요.
+        그래서 코드와 출력의 모든 줄을 보고, 한 쪽에만 나오는 줄일수록 크게 쳐요.
+        장 이름이 칸 이름과 같으면(칸 vol, 장 vol이나 x-vol) 그 장이 먼저예요.
+        near(앞 칸이 나온 쪽)를 주면, 비슷하게 맞는 쪽이 여럿일 때 거기서 가장 가까운 쪽을 골라요."""
+        want = {}
+        for lines, weight in ((code, 2), (out, 1)):
+            for line in lines:
+                key = re.sub(r"\s+", "", line)
+                if len(re.findall(r"\w", key)) > 1:
+                    want[key] = max(weight, want.get(key, 0))
+        seen = {k: sum(k in p["flat"] for p in self.pages) for k in want}
+        score = {p["no"]: sum(w / seen[k] for k, w in want.items() if k in p["flat"]) for p in self.pages}
+        hit = [p for p in self.pages if score[p["no"]]]
+        # 표지와 한 장 요약은 다른 쪽에 없을 때만 골라요
+        hit = [p for p in hit if not re.match(r"cover|toc|cheat", p["id"])] or hit
+        if not hit:
+            return None
+        top = max(score[p["no"]] for p in hit)
+        own = [p for p in hit if name in (p["id"], p["id"].split("-", 1)[-1]) and score[p["no"]] >= top * 0.3]
+        good = [p for p in hit if score[p["no"]] >= top * 0.7]
+        return (own or sorted(good, key=lambda p: (abs(p["no"] - near) if near else 0, -score[p["no"]], p["no"])))[0]
+
     def page(self, no):
         return self.pages[no - 1] if no and 0 < no <= len(self.pages) else None
 

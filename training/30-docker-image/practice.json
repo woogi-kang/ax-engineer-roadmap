@@ -106,7 +106,7 @@
   },
   {
    "id": "exec-stopped",
-   "page": 9,
+   "page": 17,
    "title": "컨테이너를 지우면 안에서 바꾼 것도 같이 사라져요",
    "part": "1. 컨테이너 안에 들어가기",
    "steps": [
@@ -191,7 +191,7 @@
   },
   {
    "id": "bind",
-   "page": 14,
+   "page": 13,
    "title": "남길 때는 볼륨, 고치면서 볼 때는 폴더 연결을 써요",
    "part": "2. 볼륨으로 남기기",
    "steps": [
@@ -230,7 +230,7 @@
   },
   {
    "id": "compose-none",
-   "page": 16,
+   "page": 17,
    "title": "docker compose up -d로 켜고 down으로 지워요",
    "part": "3. docker compose 맛보기",
    "steps": [
@@ -268,7 +268,7 @@
   },
   {
    "id": "cafe-ls",
-   "page": 18,
+   "page": 20,
    "title": "-v에서 ./를 빼면 폴더가 아니라 새 볼륨이 생겨요",
    "part": "4. 자주 나는 오류",
    "steps": [
@@ -284,7 +284,7 @@
   },
   {
    "id": "friend",
-   "page": 18,
+   "page": 20,
    "title": "-v에서 ./를 빼면 폴더가 아니라 새 볼륨이 생겨요",
    "part": "4. 자주 나는 오류",
    "steps": [
@@ -327,7 +327,7 @@
   },
   {
    "id": "compose-up",
-   "page": 19,
+   "page": 16,
    "title": "예제 1 · 카페 메뉴판을 compose로 띄우고 고쳐요",
    "part": "5. 실제 상황 예제",
    "steps": [
@@ -391,7 +391,7 @@
   },
   {
    "id": "compose-ps",
-   "page": 23,
+   "page": 16,
    "title": "한 장 요약",
    "part": "정리",
    "steps": [

@@ -23,7 +23,7 @@
     " 수영 고급반      |   0",
     "(4 rows)"
    ],
-   "page": 1,
+   "page": 3,
    "title": "트랜잭션",
    "part": ""
   },
@@ -54,7 +54,7 @@
     " 수영 중급 새벽반 | 80000",
     "(3 rows)"
    ],
-   "page": 1,
+   "page": 5,
    "title": "트랜잭션",
    "part": ""
   },
@@ -122,7 +122,7 @@
     " 아쿠아로빅  | 65000",
     "(1 row)"
    ],
-   "page": 8,
+   "page": 9,
    "title": "BEGIN을 치면 프롬프트에 *가 붙고, COMMIT하면 사라져요",
    "part": "1 · BEGIN, COMMIT, ROLLBACK"
   },
@@ -151,7 +151,7 @@
     "    64",
     "(1 row)"
    ],
-   "page": 8,
+   "page": 10,
    "title": "BEGIN을 치면 프롬프트에 *가 붙고, COMMIT하면 사라져요",
    "part": "1 · BEGIN, COMMIT, ROLLBACK"
   },
@@ -188,7 +188,7 @@
     "       30",
     "(1 row)"
    ],
-   "page": 8,
+   "page": 11,
    "title": "BEGIN을 치면 프롬프트에 *가 붙고, COMMIT하면 사라져요",
    "part": "1 · BEGIN, COMMIT, ROLLBACK"
   },
@@ -208,7 +208,7 @@
     "WARNING:  there is no transaction in progress",
     "ROLLBACK"
    ],
-   "page": 8,
+   "page": 23,
    "title": "BEGIN을 치면 프롬프트에 *가 붙고, COMMIT하면 사라져요",
    "part": "1 · BEGIN, COMMIT, ROLLBACK"
   },
@@ -264,7 +264,7 @@
     "           184 |        11 |        13 | 2026-11      | 신청   |     150000",
     "(1 row)"
    ],
-   "page": 16,
+   "page": 17,
    "title": "두 문장 모두 성공하면 COMMIT으로 한꺼번에 확정해요",
    "part": "3 · 모두 되거나 모두 안 되거나"
   },
@@ -288,7 +288,7 @@
     "           184 | 신청   |     150000",
     "(1 row)"
    ],
-   "page": 16,
+   "page": 18,
    "title": "두 문장 모두 성공하면 COMMIT으로 한꺼번에 확정해요",
    "part": "3 · 모두 되거나 모두 안 되거나"
   },
@@ -325,7 +325,7 @@
     "   187",
     "(1 row)"
    ],
-   "page": 16,
+   "page": 19,
    "title": "두 문장 모두 성공하면 COMMIT으로 한꺼번에 확정해요",
    "part": "3 · 모두 되거나 모두 안 되거나"
   },
@@ -386,7 +386,7 @@
     "   187",
     "(1 row)"
    ],
-   "page": 20,
+   "page": 21,
    "title": "지우기 전에 줄 수를 세고, BEGIN 안에서 지운 뒤 숫자를 맞춰 봐요",
    "part": "4 · 지우기 전에 확인하기"
   },
@@ -415,7 +415,7 @@
     " 요가 중급   | 75000",
     "(2 rows)"
    ],
-   "page": 20,
+   "page": 25,
    "title": "지우기 전에 줄 수를 세고, BEGIN 안에서 지운 뒤 숫자를 맞춰 봐요",
    "part": "4 · 지우기 전에 확인하기"
   },
@@ -448,7 +448,7 @@
     "shop_demo=*# COMMIT;",
     "COMMIT"
    ],
-   "page": 20,
+   "page": 26,
    "title": "지우기 전에 줄 수를 세고, BEGIN 안에서 지운 뒤 숫자를 맞춰 봐요",
    "part": "4 · 지우기 전에 확인하기"
   },
@@ -487,7 +487,7 @@
     "shop_demo=*# COMMIT;",
     "COMMIT"
    ],
-   "page": 20,
+   "page": 27,
    "title": "지우기 전에 줄 수를 세고, BEGIN 안에서 지운 뒤 숫자를 맞춰 봐요",
    "part": "4 · 지우기 전에 확인하기"
   }

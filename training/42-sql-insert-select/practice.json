@@ -75,7 +75,7 @@
     "          9 |        38 | 진우성 | 이메일 미등록 | 2026-11-19",
     "(9 rows)"
    ],
-   "page": 3,
+   "page": 6,
    "title": "SELECT 결과를 보고 INSERT에 손으로 옮겨 적으면 느리고 틀려요",
    "part": "들어가기"
   },
@@ -146,7 +146,7 @@
     "                                                 ^",
     "HINT:  You will need to rewrite or cast the expression."
    ],
-   "page": 9,
+   "page": 10,
    "title": "VALUES 열 줄이 SELECT 세 줄로 줄어요",
    "part": "1. 다른 표에서 골라 넣기"
   },
