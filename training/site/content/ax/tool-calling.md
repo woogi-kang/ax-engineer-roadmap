@@ -107,7 +107,7 @@ def run(question: str, tools: list[dict], execute) -> str:
 
 ### 답이 도중에 잘리면 어떻게 될까요?
 
-`max_tokens=1024`에 걸려 모델의 글이 “반품 C는 7월 4일에 수거하고, 시간은”에서 끊겼어요. 루프가 `stop_reason != "tool_use"`면 모두 답으로 본다면 고객은 무엇을 받을까요? 먼저 예상한 뒤, `loop.py` 옆에 아래 파일을 `try_loop.py`로 저장하고 `python3 try_loop.py`로 돌려 보세요. 정해 둔 응답을 차례로 내는 가짜 클라이언트를 끼워서 API 키가 없어도 돌아가요. `anthropic` 패키지는 가상 환경을 켠 터미널에서 `python -m pip install anthropic`으로 설치해요.
+`max_tokens=1024`에 걸려 모델의 글이 “반품 C는 7월 4일에 수거하고, 시간은”에서 끊겼어요. 루프가 `stop_reason != "tool_use"`면 모두 답으로 본다면 고객은 무엇을 받을까요? 먼저 예상한 뒤, `loop.py` 옆에 아래 파일을 `try_loop.py`로 저장하고 `python3 try_loop.py`로 돌려 보세요. 정해 둔 응답을 차례로 내는 가짜 클라이언트를 끼워서 API 키가 없어도 돌아가요. `anthropic` 패키지는 가상 환경을 켠 터미널에서 `uv pip install anthropic`으로 설치해요. uv 없이 준비했다면 `python -m pip install anthropic`을 쳐요.
 
 ```python
 from types import SimpleNamespace as Fake
@@ -292,7 +292,7 @@ print(json.dumps(tools[1], ensure_ascii=False, indent=2))
                     seen.add(guard.canonical_key(call))
 ```
 
-파일 맨 위에 `from agent_loop import ToolCallRequest, ToolGuard`를, `messages`를 만든 다음 줄에 `guard, seen = ToolGuard(), set()`을 더해요. `cancel_return`을 부르는 응답을 넣으면 `blocked_allowlist`, 같은 조회를 두 번 부르는 응답을 넣으면 `blocked_duplicate`로 멈춰요.
+`agent_loop.py`를 불러와야 하니 `loop.py`와 `try_loop.py`를 `labs/07-agents-and-mcp/solution/` 폴더에 복사해 거기서 고치고 돌려요. `loop.py` 맨 위에 `from agent_loop import ToolCallRequest, ToolGuard`를, `messages`를 만든 다음 줄에 `guard, seen = ToolGuard(), set()`을 더해요. `cancel_return`을 부르는 응답을 넣으면 `blocked_allowlist`, 같은 조회를 두 번 부르는 응답을 넣으면 `blocked_duplicate`로 멈춰요.
 
 </details>
 

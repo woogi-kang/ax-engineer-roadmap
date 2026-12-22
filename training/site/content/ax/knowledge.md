@@ -138,7 +138,7 @@ RRF(Reciprocal Rank Fusion)는 두 검색의 점수 대신 순위를 더하는 �
 ### 구현 과제 (`labs/06-enterprise-rag/starter/rag_engine.py`)
 
 - `filter_accessible_docs`: 검색 점수 계산 전 `user_role` ACL 및 `effective_from` / `effective_until` 시점 필터링 강제
-- `hybrid_search`: 한국어 단어 + 2-gram 토큰화 기반 BM25와 TF-IDF 코사인 유사도를 RRF(`k=60`)로 결합
+- `hybrid_search`: 한국어 단어 + 2-gram 토큰화 기반 BM25와 TF-IDF 코사인 유사도를 RRF(`k=60`)로 결합. TF-IDF 값은 `(1 + ln(빈도)) × (ln((N + 1) / (df + 1)) + 1)`로 계산(`N`은 문서 수, `df`는 그 토큰이 든 문서 수). `answer_query`의 기준값 0.12는 이 식의 점수에 맞춘 값이라, 식을 바꾸면 기준값도 다시 정해야 해요
 - `answer_query`: 관련도 미달(`low_relevance`)·미인가(`no_authorized_policy`)·같은 `policy_group` 안의 충돌(`conflicting_policies`) 시 보류(`abstain`)하고, 정상 답변에는 원문 일치 인용(`Citation`)을 강제. 충돌은 시행일이나 판이 다르거나 `mutually_exclusive`가 `true`일 때만이고, 보완 조항에는 답변
 
 ### 실행 및 검증 명령어
