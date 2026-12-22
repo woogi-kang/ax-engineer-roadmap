@@ -1060,7 +1060,7 @@ export const axSlides: Record<string, AxSlide[]> = {
         { badge: "교육", title: "승인 위치를 몰라요", desc: "권한과 화면은 있어요. 한 쪽 안내와 R09 연습 문의를 줘요." },
         { badge: "신뢰", title: "결과를 전부 다시 읽어요", desc: "90점 시범 운영 때 R09가 오안내됐어요. 분류와 점수를 보여 주고 분모를 밝힌 오안내 결과를 공유해요." },
         { badge: "접근성", title: "검토 큐가 안 열려요", desc: "교대조 계정에 권한을 주고 회수 절차도 같이 적어요." },
-        { badge: "절차 충돌", title: "SOP가 옛 방식을 요구해요", desc: "업무 책임자가 SOP 개정과 이중 운영 기간을 승인해요." },
+        { badge: "절차 충돌", title: "절차서가 옛 방식을 요구해요", desc: "상담 책임자가 표준 작업 절차서(SOP) 개정과 이중 운영 기간을 승인해요." },
       ],
     },
     {
@@ -1098,7 +1098,7 @@ export const axSlides: Record<string, AxSlide[]> = {
         { value: "36분", label: "새 흐름", note: "95점 기준 · 오안내 0건" },
         { value: "96분", label: "모든 건을 두 번", note: "수작업만 할 때보다 36분 더 들어요" },
       ],
-      takeaway: "종료일과 다음 검토일을 정하고, 종료 조건 3개를 채우면 옛 절차를 SOP에서 빼요.",
+      takeaway: "수용 테스트, 이중 운영 결과, 절차와 책임. 세 조건을 기록으로 모두 채우면 옛 절차를 SOP에서 빼요.",
     },
   ],
   discovery: [
