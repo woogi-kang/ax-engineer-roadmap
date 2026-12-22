@@ -195,7 +195,7 @@ git diff HEAD@{1} -- .env.example
 echo "NEXT_PUBLIC_SHOP_PHONE=02-123-4567" >> .env.local
 ```
 
-`git diff`의 `+` 줄이 새로 생긴 이름이에요. `.env.local`에 같은 이름을 더하면 개발 서버가 `Reload env: .env.local`을 찍고, 새로고침한 화면이 `전화 02-123-4567`로 바뀌어요. 이미 쓰던 `.env.local`이 있으면 `cp .env.example .env.local`을 치지 않아요. 내 값이 예시 값으로 덮여요. 비밀 값이면 예시 값 대신 팀 공유 볼트에서 받아요(16강).
+`git diff`의 `+` 줄이 새로 생긴 이름이에요. `-` 줄에도 똑같이 있는 이름은 줄 끝만 바뀐 거예요. `.env.local`에 같은 이름을 더하면 개발 서버가 `Reload env: .env.local`을 찍고, 새로고침한 화면이 `전화 02-123-4567`로 바뀌어요. 이미 쓰던 `.env.local`이 있으면 `cp .env.example .env.local`을 치지 않아요. 내 값이 예시 값으로 덮여요. 비밀 값이면 예시 값 대신 팀 공유 볼트에서 받아요(16강).
 
 ### 4. Node 버전 맞추기 (kim)
 
