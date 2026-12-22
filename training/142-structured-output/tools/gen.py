@@ -61,7 +61,7 @@ art.append(p(f"position:absolute;left:1440px;top:395px;font-family:{MONO};font-s
 art.append(p(f"position:absolute;left:1120px;top:490px;padding:14px 24px;border-radius:14px;background:#252C3A;border:3px solid #7EE787;"
              f"font-family:{MONO};font-size:28px;font-weight:700;color:#7EE787;white-space:pre", e("order.items[0].qty  # 2"), rise(3)))
 d.cover(["구조화", "출력"], ["답의 모양을 클래스로 정하고", "받은 글자를 검사해요"], art,
-        "4강에서는 출력 형식 칸에 답의 모양을 글로 부탁했어요. 부탁이라서 모델이 가끔 어겼죠. 오늘은 답의 모양을 파이썬 클래스로 정해서 모델에 넘기고, 받은 글자가 그 모양인지 검사해요. 오른쪽 위가 모델이 쓴 JSON 글자, 아래가 검사를 통과해 파이썬 객체가 된 모습이에요. 객체가 되면 order.items[0].qty처럼 점으로 값을 꺼내 바로 계산에 써요.")
+        "4강에서는 출력 형식 칸에 답의 모양을 글로 부탁했어요. 부탁이라서 모델이 가끔 어겼죠. 오늘은 답의 모양을 파이썬 클래스로 정해서 Ollama에 넘기고, 받은 글자가 그 모양인지 검사해요. 오른쪽 위가 모델이 쓴 JSON 글자, 아래가 검사를 통과해 파이썬 객체가 된 모습이에요. 객체가 되면 order.items[0].qty처럼 점으로 값을 꺼내 바로 계산에 써요.")
 
 # =====================================================================================================================
 # part 1: 들어가기
@@ -94,7 +94,7 @@ for k, (a_, b_) in enumerate((('"order"', '"items"'), ('"item"', '"menu"'), ('"q
     o.append(c1.mark(2 + k, c1.find(a_), a_, ERR))
     o.append(c2.mark(2 + k, c2.find(b_), b_, OBJ))
 o.append(caption(230 + max(c1.h, c2.h) + 50, "다음에 물으면 menu, count가 올 수도 있어요. 칸 이름이 바뀌면 order[\"items\"]에서 KeyError가 나요.", 5))
-d.save("keys", o, "백틱을 떼어 내도 문제가 하나 더 있어요. 왼쪽은 모델이 지은 칸 이름이에요. 맨 바깥은 order, 메뉴는 item, 개수는 quantity예요. 오른쪽은 우리 계산 코드가 읽으려는 이름이에요. items, menu, qty예요. 말로 부탁하면 이름을 정해 줘도 모델이 다르게 쓸 수 있고, 같은 질문도 다음에는 count처럼 또 다른 이름이 올 수 있어요. 그래서 모양을 글이 아니라 코드로 정해 모델에 넘겨요. 오른쪽은 오늘 만들 Order의 모양을 보여 주려고 적은 예예요." + RUNN)
+d.save("keys", o, "백틱을 떼어 내도 문제가 하나 더 있어요. 왼쪽은 모델이 지은 칸 이름이에요. 맨 바깥은 order, 메뉴는 item, 개수는 quantity예요. 오른쪽은 우리 계산 코드가 읽으려는 이름이에요. items, menu, qty예요. 말로 부탁하면 이름을 정해 줘도 모델이 다르게 쓸 수 있고, 같은 질문도 다음에는 count처럼 또 다른 이름이 올 수 있어요. 그래서 모양을 글이 아니라 코드로 정해 Ollama에 넘겨요. 오른쪽은 오늘 만들 Order의 모양을 보여 주려고 적은 예예요." + RUNN)
 
 o = d.page("big", "1. 들어가기", "모양을 정하고, 넘기고, 검사하고, 틀리면 다시 물어요")
 NODES = [("모양 정하기", "class Order(BaseModel)", OBJ, 96), ("넘기기", "format=스키마", FMT, 536), ("검사하기", "model_validate_json()", OBJ, 976), ("쓰기", "order.items → 합계", OBJ, 1416)]
@@ -123,7 +123,7 @@ o.append(c.mark(3, c.find("qty:"), "Field(ge=1, le=20)", FMT))
 o.append(c.tag(3, c.find("qty:"), "1 이상 20 이하", FMT))
 o.append(c.tag(4, c.find("option:"), "안 오면 빈 글자", GRAY))
 o.append(c.tag(4, c.find("items:"), "Item의 리스트", OBJ))
-o.append(why("모양을 한곳에 적어 두면 모델에 넘길 때와 검사할 때 같은 틀을 써요", 5))
+o.append(why("모양을 한곳에 적어 두면 Ollama에 넘길 때와 검사할 때 같은 틀을 써요", 5))
 d.save("model_cls", o, "uv add pydantic으로 넣은 Pydantic의 BaseModel을 물려받아 클래스를 만들어요. 파이썬 프로그래밍 15강의 상속이에요. 칸마다 이름과 타입 힌트를 적어요. menu는 Literal로 아메리카노, 라떼, 레몬 에이드 셋 중 하나만 받아요. qty는 정수이고 Field로 1부터 20까지만 받아요. option은 기본값이 빈 글자라 안 와도 돼요. Order는 Item의 리스트 하나를 items라는 칸에 담아요. 이 클래스 두 개가 오늘 모든 일의 기준이에요.", part=("p2", "모양 정하기"))
 
 o = d.page("verr_hand", "2. 모양 정하기", "막아 둔 값을 넣으면 어느 칸이 왜 틀렸는지 알려 줘요")
@@ -141,11 +141,11 @@ o.append(t.mark(4, len(t.rows) - 1, X8[1], SET))
 d.save("verr_hand", o, "모델 없이 손으로 틀린 JSON을 넣어 봤어요. 메뉴는 녹차 라떼, 개수는 0이에요. 두 칸 다 막아 둔 값이라 ValidationError가 나요. 첫 줄의 2 validation errors는 틀린 곳이 두 군데라는 뜻이에요. items.0.menu는 items 리스트의 0번째 Item의 menu 칸이에요. 그 아래 줄에 고를 수 있는 세 값을 보여 줘요. items.0.qty는 1 이상이어야 한다고 해요. error_count로 틀린 곳의 수만 숫자로 받을 수도 있어요. 4파트에서 이 오류를 모델의 답에 써요." + RUNN.replace("ollama 파이썬 패키지 0.6.5, pydantic 2.14.4와 Ollama 0.40.25, qwen3:4b-instruct-2507-q4_K_M에 temperature 0, seed 7로 실제로 받은 결과예요. 컴퓨터가 다르면 답 글자는 조금 달라질 수 있어요.", "pydantic 2.14.4로 실제로 실행한 결과예요."))
 
 # =====================================================================================================================
-# part 3: 모델에 넘기기
+# part 3: Ollama에 넘기기
 # =====================================================================================================================
 sch = O("142-02").split("\n")
 s0, s1 = sch.index('    "Item": {'), sch.index('    }')
-o = d.page("schema", "3. 모델에 넘기기", "model_json_schema()가 클래스를 JSON 스키마로 바꿔요")
+o = d.page("schema", "3. Ollama에 넘기기", "model_json_schema()가 클래스를 JSON 스키마로 바꿔요")
 part_ = sch[s0:s1 + 1]
 mid = [i for i, l in enumerate(part_) if '"qty"' in l][0]
 c1 = Code(96, 200, 840, "\n".join(l[4:] for l in part_[:mid]), title="Order.model_json_schema() · Item 앞", lang="json", fs=23, sid="schema")
@@ -159,10 +159,10 @@ o.append(c2.tag(2, c2.find('"maximum"'), "Field(ge=1, le=20)", FMT))
 o.append(c2.tag(3, c2.find('"default"'), 'option: str = ""', FMT))
 o.append(c2.band(4, c2.find('"required"'), c2.find('"required"') + 3, FMT, 0.30))
 o.append(c2.tag(4, c2.find('"required"'), "기본값이 없는 칸", FMT))
-d.save("schema", o, "Order.model_json_schema()를 찍으면 이런 JSON이 나와요. JSON 스키마라는 정해진 형식으로 데이터의 모양을 적은 거예요. 화면에는 Item 부분만 두 칸으로 나눠 옮겼어요. 칠한 줄 옆의 글씨가 파이썬 쪽 원래 코드예요. Literal의 세 값은 enum이 되고, Field의 ge와 le는 minimum과 maximum이 돼요. 기본값이 없는 menu와 qty는 required, 반드시 있어야 하는 칸이 돼요. 우리가 파이썬으로 적은 규칙이 모델에게 넘길 수 있는 글자로 바뀐 거예요." + RUNN.replace("ollama 파이썬 패키지 0.6.5, pydantic 2.14.4와 Ollama 0.40.25, qwen3:4b-instruct-2507-q4_K_M에 temperature 0, seed 7로 실제로 받은 결과예요. 컴퓨터가 다르면 답 글자는 조금 달라질 수 있어요.", "pydantic 2.14.4로 실제로 찍은 결과예요."), part=("p3", "모델에 넘기기"))
+d.save("schema", o, "Order.model_json_schema()를 찍으면 이런 JSON이 나와요. JSON 스키마라는 정해진 형식으로 데이터의 모양을 적은 거예요. 화면에는 Item 부분만 두 칸으로 나눠 옮겼어요. 칠한 줄 옆의 글씨가 파이썬 쪽 원래 코드예요. Literal의 세 값은 enum이 되고, Field의 ge와 le는 minimum과 maximum이 돼요. 기본값이 없는 menu와 qty는 required, 반드시 있어야 하는 칸이 돼요. 우리가 파이썬으로 적은 규칙이 Ollama에 넘길 수 있는 글자로 바뀐 거예요." + RUNN.replace("ollama 파이썬 패키지 0.6.5, pydantic 2.14.4와 Ollama 0.40.25, qwen3:4b-instruct-2507-q4_K_M에 temperature 0, seed 7로 실제로 받은 결과예요. 컴퓨터가 다르면 답 글자는 조금 달라질 수 있어요.", "pydantic 2.14.4로 실제로 찍은 결과예요."), part=("p3", "Ollama에 넘기기"))
 
 CALL = cut(ORDER, "        response = ollama.chat(", "        raw = response")
-o = d.page("format", "3. 모델에 넘기기", "format=에 스키마를 넘기면 모델이 그 모양으로만 써요")
+o = d.page("format", "3. Ollama에 넘기기", "format=에 스키마를 넘기면 모델이 그 모양으로만 써요")
 c = Code(96, 200, 860, CALL, title="order.py · read_order() 안", fs=26, sid="format", path="~/llm-cafe")
 o.append(c.html())
 o.append(c.mark(1, c.find("format="), "format=Order.model_json_schema()", FMT))
@@ -172,9 +172,10 @@ o.append(f'<div{rise(2)}>' + t.html() + '</div>')
 for k_ in ('"items"', '"menu"', '"qty"'):
     o.append(t.mark(3, t.find(k_), k_, FMT))
 o.append(caption(200 + c.h + 50, "백틱도 설명도 없이 JSON만 왔어요.<br>칸 이름도 우리가 정한 items, menu, qty예요.", 4, w=860))
-d.save("format", o, "read_order 안의 ollama.chat에 format이라는 칸이 하나 더 있어요. 여기에 앞 장의 스키마를 넘기면 Ollama는 모델이 다음 토큰을 고를 때 스키마에 맞는 토큰만 고르게 막아요. 1강의 확률표에서 맞지 않는 후보를 미리 지우는 셈이에요. 그래서 오른쪽처럼 백틱도 설명도 없이 JSON만 오고, 칸 이름도 items, menu, qty예요. 들어가기에서 모델이 마음대로 지은 이름과 비교해 보세요. 오른쪽은 같은 설정으로 따로 받아 모델이 쓴 글자를 그대로 찍은 거예요." + RUNN)
+o.append(caption(200 + c.h + 177, "모델이 스키마를 읽는 건 아니에요.<br>칸의 뜻과 규칙은 프롬프트에 적어요.", 5, color=FMT, w=860))
+d.save("format", o, "read_order 안의 ollama.chat에 format이라는 칸이 하나 더 있어요. 여기에 앞 장의 스키마를 넘기면 Ollama는 모델이 다음 토큰을 고를 때 스키마에 맞는 토큰만 고르게 막아요. 1강의 확률표에서 맞지 않는 후보를 미리 지우는 셈이에요. 그래서 오른쪽처럼 백틱도 설명도 없이 JSON만 오고, 칸 이름도 items, menu, qty예요. 들어가기에서 모델이 마음대로 지은 이름과 비교해 보세요. 모델이 스키마를 읽고 따른 건 아니에요. 스키마는 Ollama가 후보를 지우는 데만 쓰고, 모델이 읽는 글에는 넣지 않아요. 그래서 클래스에 칸 설명을 적어 둬도 모델에게는 전해지지 않아요. 칸의 뜻과 규칙은 system 규칙처럼 프롬프트에 적어요. 오른쪽은 같은 설정으로 따로 받아 모델이 쓴 글자를 그대로 찍은 거예요." + RUNN)
 
-o = d.page("format_off", "3. 모델에 넘기기", "format을 빼면 같은 질문에도 모양이 달라져요")
+o = d.page("format_off", "3. Ollama에 넘기기", "format을 빼면 같은 질문에도 모양이 달라져요")
 r7 = X7[0].split("\n")
 rows = [("you", "손님: 라떼 두 잔이랑 레몬 에이드 하나요. 라떼는 얼음 적게요.")] + [("ai", l) for l in r7]
 t = Term(96, 200, 1728, rows, fs=fit_fs(rows, 1728, 36), lh=1.7, title="손님 말과 format 없이 모델이 쓴 글자", sid="format_off", max_h=760)
@@ -236,18 +237,18 @@ o.append(t.html())
 o.append(t.mark(1, 2, "1곳", ERR))
 o.append(t.mark(2, 3, "1곳", ERR))
 o.append(t.box(3, 4, r4[3], GRAY))
-o.append(caption(200 + t.h + 50, "세 손님 모두 같아요. 다시 묻기만으로는 잘 안 고쳐져요. 모양은 format=으로 막고, 다시 묻기는 안전장치로 둬요.", 4))
-d.save("retry_run", o, "다시 묻기가 일하는 모습을 보려고 order.py에서 format 줄을 지우고 돌렸어요. 첫 답은 검사에서 1곳이 틀렸어요. 오류를 붙여 한 번 더 물었지만 두 번째도 1곳이 틀렸어요. 그래서 None이 돌아오고 직원이 다시 여쭙는다는 안내가 찍혀요. 나머지 두 손님도 똑같았어요. 오류 문장을 돌려줘도 작은 모델은 잘 못 고쳐요. 그래서 모양은 처음부터 format으로 막고, 검사와 다시 묻기는 그래도 틀렸을 때를 위한 장치로 둬요. 마지막에는 꼭 사람에게 넘기는 길을 남겨요." + RUNN)
+o.append(caption(200 + t.h + 50, "세 손님 모두 같아요. 바라는 모양을 알려 주지 않고 틀렸다고만 했으니 맞히기 어려워요.<br>모양은 format=으로 막고, 다시 묻기는 안전장치로 둬요.", 4))
+d.save("retry_run", o, "다시 묻기가 일하는 모습을 보려고 order.py에서 format 줄을 지우고 돌렸어요. 첫 답은 검사에서 1곳이 틀렸어요. 오류를 붙여 한 번 더 물었지만 두 번째도 1곳이 틀렸어요. 그래서 None이 돌아오고 직원이 다시 여쭙는다는 안내가 찍혀요. 나머지 두 손님도 똑같았어요. 두 번째도 틀린 까닭은 모델이 읽은 글에 있어요. system 규칙에는 JSON으로 쓰라는 말도, items, menu, qty라는 칸 이름도 없어요. 돌려준 오류 문장도 JSON이 아니라고만 해요. 바라는 모양을 알려 주지 않고 틀렸다고만 하면 맞히기 어려워요. 그래서 모양은 처음부터 format으로 막고, 검사와 다시 묻기는 그래도 틀렸을 때를 위한 장치로 둬요. 마지막에는 꼭 사람에게 넘기는 길을 남겨요." + RUNN)
 
 # =====================================================================================================================
 # part 6: 비교와 함정
 # =====================================================================================================================
 o = d.page("vs141", "6. 비교와 함정", "4강의 출력 형식 칸은 부탁이고, format=은 막는 장치예요")
-rows_ = [["모양을 정하는 곳", "프롬프트의 [출력 형식] 칸", "Pydantic 클래스"], ["모델에게 주는 것", "글로 쓴 부탁", "JSON 스키마 (format=)"], ["어기면", "무난 중립처럼 모양이 흔들려요", "고를 수 없는 토큰이라 못 어겨요"],
+rows_ = [["모양을 정하는 곳", "프롬프트의 [출력 형식] 칸", "Pydantic 클래스"], ["넘기는 것", "글로 쓴 부탁. 모델이 읽어요", "JSON 스키마. Ollama가 토큰을 거르는 데 써요"], ["어기면", "무난 중립처럼 모양이 흔들려요", "고를 수 없는 토큰이라 못 어겨요"],
          ["받은 뒤", "분류: 줄을 글자로 찾아요", "model_validate_json()으로 검사, 객체로"], ["내용이 맞는지", "보장 못 해요", "보장 못 해요"]]
 o.append(table(96, 210, 1728, [("", 360), ("4강 글자 형식", 640), ("5강 구조화 출력", 728)], rows_, fs=28, rowh=110, colors={(2, 2): OBJ, (3, 2): OBJ, (4, 1): ERR, (4, 2): ERR}, attrs=STAGGER(1, 90)))
 o.append(caption(210 + table_h(rows_, 110) + 40, "마지막 줄이 이 파트의 함정이에요. 모양이 맞아도 내용은 틀릴 수 있어요.", 2))
-d.save("vs141", o, "4강의 출력 형식 칸과 오늘 방법을 비교해요. 4강에서는 프롬프트에 분류:와 까닭: 두 줄로 써 달라고 글로 부탁했어요. 그래서 무난 중립처럼 모양이 가끔 흔들렸어요. 오늘은 클래스로 모양을 정해 스키마로 넘기니, 모델이 그 모양을 벗어나는 토큰을 아예 고를 수 없어요. 받은 뒤에도 글자를 찾는 대신 검사해서 객체로 바꿔요. 그런데 마지막 줄을 보세요. 둘 다 내용이 맞는지는 보장하지 못해요. 다음 장이 그 장면이에요.", part=("p6", "비교와 함정"))
+d.save("vs141", o, "4강의 출력 형식 칸과 오늘 방법을 비교해요. 4강에서는 프롬프트에 분류:와 까닭: 두 줄로 써 달라고 글로 부탁했어요. 그래서 무난 중립처럼 모양이 가끔 흔들렸어요. 오늘은 클래스로 모양을 정해 스키마로 넘기니, 모델이 그 모양을 벗어나는 토큰을 아예 고를 수 없어요. 모델이 스키마를 읽고 따르는 게 아니라 Ollama가 스키마로 토큰을 걸러요. 받은 뒤에도 글자를 찾는 대신 검사해서 객체로 바꿔요. 그런데 마지막 줄을 보세요. 둘 다 내용이 맞는지는 보장하지 못해요. 다음 장이 그 장면이에요.", part=("p6", "비교와 함정"))
 
 r3 = O("142-03").split("\n\n")
 g = r3[2].split("\n")
@@ -274,12 +275,12 @@ rows = [("you", "손님: 녹차 라떼 세 잔이요"), ("ai", X9[0]), ("ok", X9
 t = Term(96, ty, 1728, rows, fs=fit_fs(rows, 1728, 40), lh=1.7, title="손님 말, 모델이 쓴 글자, 검사한 객체", sid="trap_fix")
 o.append(f'<div{rise(2)}>' + t.html() + '</div>')
 o.append(t.box(3, 1, '"menu": "라떼"', ERR))
-o.append(caption(ty + t.h + 50, "고를 자리는 생겼지만, 언제 그 자리를 고르는지는 아무도 알려 주지 않았어요.", 4))
-d.save("trap_fix", o, "메뉴에 없다는 뜻의 값 없음을 Literal에 하나 더 두고 같은 손님 말을 보냈어요. 이제 녹차 라떼를 담을 자리가 생겼는데도 모델은 또 라떼 세 잔을 골랐어요. 스키마의 enum에 없음이 들어 있을 뿐, 녹차 라떼 같은 주문이 오면 없음을 고르라는 말은 어디에도 없으니까요. 4강에서 배운 것처럼 모델은 적힌 것만 알아요. 다음 장에서 그 한 줄을 system 규칙에 더해 봐요." + RUNN)
+o.append(caption(ty + t.h + 50, "고를 자리는 생겼지만, 모델은 스키마를 읽지 않아서 그 자리가 생긴 줄도 몰라요.", 4))
+d.save("trap_fix", o, "메뉴에 없다는 뜻의 값 없음을 Literal에 하나 더 두고 같은 손님 말을 보냈어요. 이제 녹차 라떼를 담을 자리가 생겼는데도 모델은 또 라떼 세 잔을 골랐어요. 없음은 스키마의 enum에만 있어요. 모델은 스키마를 읽지 않으니 없음이라는 값이 생긴 것도, 언제 골라야 하는지도 몰라요. 4강에서 배운 것처럼 모델은 프롬프트에 적힌 것만 알아요. 다음 장에서 그 한 줄을 system 규칙에 더해 봐요." + RUNN)
 
 X11 = O("142-11").split("\n---\n")
 TRAP_CAP = "규칙까지 적어도 이 모델은 라떼를 골랐어요. 이런 실수는 손님에게 주문을 다시 보여 주고 확인받아요."
-TRAP_NOTE = ("이번에는 스키마의 없음에 더해 system 규칙 끝에 메뉴에 없는 것을 주문하면 menu를 없음으로 적으라고 한 줄 적었어요. 그래도 결과는 라떼 세 잔이에요. "
+TRAP_NOTE = ("이번에는 스키마의 없음에 더해 system 규칙 끝에 메뉴에 없는 것을 주문하면 menu를 없음으로 적으라고 한 줄 적었어요. 이제 없음이라는 말이 모델이 읽는 글에도 들어가요. 그래도 결과는 라떼 세 잔이에요. "
              "녹차 라떼라는 말에 라떼가 들어 있어서, 작은 모델에게는 라떼를 고르는 쪽이 훨씬 그럴듯한 다음 토큰이었던 거예요. 모양을 막는 장치도, 규칙 한 줄도 뜻까지 맞게 해 주지는 못해요. "
              "그래서 돈이 오가는 주문은 마지막에 사람이 확인해요. 키오스크가 라떼 3잔, 13,500원 맞으세요?라고 다시 보여 주는 것처럼요. 6강에서는 이런 실수가 몇 번 나는지 숫자로 재요.")
 o = d.page("trap_rule", "6. 비교와 함정", "규칙에 \"없음\"을 고를 때를 적어도 라떼를 골랐어요")
@@ -334,7 +335,7 @@ d.trouble([["json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (cha
           cols=(("메시지·증상", 780), ("원인", 470), ("해결", 478)), fs=24, rowh=126)
 d.recap([("답의 모양을 정해요", "BaseModel", "class Order(BaseModel): items: list[Item]", OBJ),
          ("고를 값과 범위를 막아요", "Literal, Field", 'Literal["라떼", ...], Field(ge=1, le=20)', FMT),
-         ("모델에 모양을 넘겨요", "format=", "format=Order.model_json_schema()", FMT),
+         ("Ollama에 모양을 넘겨요", "format=", "format=Order.model_json_schema()", FMT),
          ("받은 글자를 검사해요", "model_validate_json", "Order.model_validate_json(raw)", OBJ),
          ("틀리면 다시, 안 되면 사람", "ValidationError", "except ValidationError as error:", ERR)],
         "다음 강의에서는 정답을 붙인 리뷰 20개로 프롬프트를 채점하고, 리뷰 안에 숨은 지시를 막아요.",
@@ -344,9 +345,9 @@ d.cheatsheet("구조화 출력 코드",
                                 ('= ""', "기본값, 안 와도 돼요"), ("list[Item]", "Item 여러 개"), ("주문 확인", "뜻은 검사가 못 잡아요")]),
              ("넘기고 검사하기", FMT, [("model_json_schema()", "클래스를 JSON 스키마로"), ("format=스키마", "그 모양으로만 답하게"), ("model_validate_json()", "검사하고 객체로"),
                                     ("ValidationError", "어디가 왜 틀렸는지"), ("error_count()", "틀린 곳의 수"), ("None을 돌려주기", "직원에게 넘겨요")]),
-             "왼쪽은 클래스로 모양을 정하는 문법, 오른쪽은 모델에 넘기고 검사하는 함수예요. 다음 강의의 평가 코드도 이 Verdict 같은 클래스로 답을 받아요.", kw=(330, 360))
+             "왼쪽은 클래스로 모양을 정하는 문법, 오른쪽은 Ollama에 넘기고 검사하는 함수예요. 다음 강의의 평가 코드도 이 Verdict 같은 클래스로 답을 받아요.", kw=(330, 360))
 
-PARTS = [("Lightbulb", Q, "들어가기", "plain", "big"), ("Code", OBJ, "모양 정하기", "model_cls", "verr_hand"), ("Link", FMT, "모델에 넘기기", "schema", "format_off"),
+PARTS = [("Lightbulb", Q, "들어가기", "plain", "big"), ("Code", OBJ, "모양 정하기", "model_cls", "verr_hand"), ("Link", FMT, "Ollama에 넘기기", "schema", "format_off"),
          ("Search", OBJ, "검사하기", "validate", "verr_model"), ("Activity", ERR, "다시 묻기", "retry_code", "retry_run"), ("Warning", ERR, "비교와 함정", "vs141", "trap_rule"),
          ("Star", A, "실제 상황", "x_total", "x_contact")]
 WANT = ["cover", "toc", "plain", "keys", "big", "model_cls", "verr_hand", "schema", "format", "format_off", "validate", "verr_model", "retry_code", "retry_run",

@@ -41,7 +41,7 @@
       "start": "model_cls"
     },
     "p3": {
-      "description": "모델에 넘기기",
+      "description": "Ollama에 넘기기",
       "start": "schema"
     },
     "p4": {
