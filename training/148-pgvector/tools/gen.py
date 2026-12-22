@@ -234,7 +234,7 @@ d.save("store_code", o, "store.py의 뒷부분이에요. 앞에서 조각 18개�
 
 T10 = O("148-10").split("\n\n")
 o = d.page("store_out", "4. 파이썬에서 저장", "조각 18개가 chunks 표의 줄 18개가 됐어요")
-t1 = Term(96, 200, 1728, [("cmd", "uv run store.py")] + out_rows(O("148-05")), fs=30, title="터미널", sid="store_out")
+t1 = Term(96, 200, 1728, [("cmd", "uv run src/store.py")] + out_rows(O("148-05")), fs=30, title="터미널", sid="store_out")
 sel = T10[1]
 t2 = Term(96, 200 + t1.h + 30, 1728, [("cmd", "SELECT id, source, no, left(content, 18) AS content, vector_dims(embedding) AS dims FROM chunks ORDER BY id LIMIT 4;")] + sql_rows(sel), fs=24, title="psql로 들여다보기", sid="store_out")
 o += [t1.html(), t2.html()]
@@ -264,7 +264,7 @@ o.append(c.tag(4, i_t, "첫 %s에 질문 벡터, 둘째 %s에 k", VEC))
 d.save("search_code", o, "search 함수는 질문 하나를 받아요. 질문만 임베딩해요. 조각들은 이미 표에 있으니까요. SELECT에서 embedding <=> %s로 표의 벡터와 질문 벡터의 코사인 거리를 재고, distance라는 이름을 붙여요. ORDER BY distance로 거리가 작은 줄부터 세우고 LIMIT으로 k개만 가져와요. %s 두 자리에는 Vector로 감싼 질문 벡터와 k가 차례로 들어가요. 2강에서 파이썬으로 직접 짠 cosine, sorted, [:3]을 SQL 한 문장이 대신해요.", part=("p5", "파이썬에서 찾기"))
 
 o = d.page("search_out", "5. 파이썬에서 찾기", "세 질문 모두 맞는 조각이 1등이에요")
-rows = [("cmd", "uv run search.py")] + [("you" if l.startswith("질문") else "out", l.rstrip()) for l in O("148-06").split("\n")]
+rows = [("cmd", "uv run src/search.py")] + [("you" if l.startswith("질문") else "out", l.rstrip()) for l in O("148-06").split("\n")]
 t = Term(96, 200, 1728, rows, fs=27, title="터미널", sid="search_out")
 o.append(t.html())
 for k, needle in enumerate(("seats.md 1번", "points.md 3번", "0.673")):
@@ -394,7 +394,7 @@ d.save("idx_seq", o, "인덱스를 만든 표에 다 훑기를 끄지 않고 EXP
 
 E7 = O("148-07").split("\n\n")
 o = d.page("idx_ops", "6. 인덱스", "&lt;=&gt;는 인덱스를 쓰고, &lt;-&gt;는 못 써서 다 훑어요")
-t1 = Term(96, 200, 1728, out_rows(E7[0]), fs=26, lh=1.6, title="uv run explain.py · 앞부분", sid="idx_ops")
+t1 = Term(96, 200, 1728, out_rows(E7[0]), fs=26, lh=1.6, title="uv run src/explain.py · 앞부분", sid="idx_ops")
 t2 = Term(96, 200 + t1.h + 26, 1728, out_rows(E7[1]), fs=26, lh=1.6, title="뒷부분", sid="idx_ops")
 o += [t1.html(), t2.html()]
 o.append(t1.box(1, t1.find("Index Scan"), "Index Scan using chunks_embedding_idx", DIST))

@@ -136,7 +136,7 @@ o.append(why("문서 모양을 몰라도 어떤 글이든 같은 크기로 자�
 d.save("fixed_code", o, "먼저 가장 단순한 방법, 글자 수로 자르기예요. start를 0에서 시작해서 text[start:start + size]로 size글자를 잘라 담아요. 파이썬 프로그래밍 2강의 슬라이싱이에요. 그다음 start를 size에서 overlap을 뺀 만큼 옮겨요. overlap이 0이면 딱 붙여서, 15면 앞 조각의 끝 15글자를 다음 조각이 다시 가져가요. while은 start가 글 길이를 넘으면 멈춰요. 문서 모양을 몰라도 되니 PDF에서 꺼낸 글처럼 문단이 없는 글에도 쓸 수 있어요.", part=("p2", "글자 수로 자르기"))
 
 o = d.page("fixed_out", "2. 글자 수로 자르기", "60자씩 자르면 \"영수증 아\"에서 문장이 끊겨요")
-rows = [("cmd", "uv run chunks.py"), ("dim", f"== {K_FIX} ==")] + [("out", l) for l in B2[K_FIX]]
+rows = [("cmd", "uv run src/chunks.py"), ("dim", f"== {K_FIX} ==")] + [("out", l) for l in B2[K_FIX]]
 t = Term(96, 200, 1728, rows, fs=fit_fs(rows, 1728, 32), title="터미널 · 앞부분", sid="fixed_out")
 o.append(t.html())
 o.append(t.box(1, 2, "영수증 아'", ERR))
@@ -157,7 +157,7 @@ o.append(caption(zy + 210, "자른 자리가 문장과 상관없어서, 1번 조
 d.save("fixed_out", o, "seats.md를 60자씩 겹침 없이 자른 결과예요. repr로 찍어서 줄바꿈이 \\n으로 보여요. 첫 조각은 비밀번호는 영수증 아에서 끝나고, 둘째 조각이 래쪽에 적혀 있어요로 시작해요. 둘째와 셋째 사이에서는 주말 낮에는 자, 리가 붐벼서로 낱말이 쪼개졌어요. 셋째와 넷째 사이에서는 1층, 어디든이 갈라졌어요. 글자 수만 보고 자르니까 문장이 어디서 끝나는지 상관하지 않아요. 검색은 조각 단위로 하니까, 첫 조각만 찾으면 비밀번호가 영수증 어디에 있는지 끝내 알 수 없어요." + PYRUN)
 
 ov = B2[K_OVL]
-o = d.page("fixed_overlap", "2. 글자 수로 자르기", "15자 겹치면 끊긴 문장이 다음 조각에 온전히 들어가요")
+o = d.page("fixed_overlap", "2. 글자 수로 자르기", "15자 겹치면 끊긴 낱말은 이어지지만 문장은 여전히 끊겨요")
 rows = [("dim", f"== {K_OVL} ==")] + [("out", l) for l in ov]
 t = Term(96, 200, 1728, rows, fs=32, title="터미널 · 이어서", sid="fixed_overlap")
 o.append(t.html())
@@ -176,8 +176,8 @@ o.append(p(f"position:absolute;left:96px;top:{zy}px;font-family:{MONO};font-size
 o.append(p(f"position:absolute;left:{x1:.0f}px;top:{zy + 100}px;font-family:{MONO};font-size:50px;font-weight:700;color:{DOC};white-space:pre", e(r2), rise(4)))
 o.append(tint(4, x1 - 6, zy - 4, tw(o1, 50) + 12, 178, DIST, 0.22, 10))
 o.append(tag(x1, zy + 215, "겹친 15자는 두 조각에 다 들어가요", DIST, 4, lead=False))
-o.append(caption(zy + 285, "끊긴 자리가 어느 한 조각에는 온전히 남아요.", 4))
-d.save("fixed_overlap", o, "이번에는 60자씩 자르되 15자를 겹쳤어요. 첫 조각의 끝 15자, 카페, 비밀번호는 영수증 아가 둘째 조각의 앞에 다시 들어가요. 그래서 둘째 조각에는 비밀번호는 영수증 아래쪽에 적혀 있어요가 온전히 들어 있어요. 둘째와 셋째 사이도 마찬가지로 15자가 겹쳐요. 끊긴 문장이 생겨도 어느 한 조각에는 앞뒤가 붙어 있게 하는 방법이에요. 출력은 앞 세 조각만 찍었어요." + PYRUN)
+o.append(caption(zy + 285, '둘째 조각에 "와이파이 이름은 우리"가 없어요. 문장 전체가 남으려면 겹침이 문장 길이만큼 필요해요.', 4))
+d.save("fixed_overlap", o, "15자를 겹치면 끊긴 낱말은 이어지지만 문장 전체가 남지는 않아요. 첫 조각의 끝 15자, 카페, 비밀번호는 영수증 아가 둘째 조각의 앞에 다시 들어가요. 그래서 영수증 아와 래쪽에로 갈라졌던 자리가 둘째 조각에서는 영수증 아래쪽에로 이어져요. 하지만 둘째 조각은 카페부터 시작해서 와이파이 이름은 우리가 빠졌어요. 노트북 문장도 둘째 조각에서는 하실에서 끊기고, 셋째 조각에는 뒷부분만 있어요. 와이파이 문장은 37자예요. 어디서 잘려도 이 문장이 통째로 남게 하려면 겹침도 37자쯤 필요해요. 출력은 앞 세 조각만 찍었어요." + PYRUN)
 
 cnt = {"60자, 겹침 없이": (sum(len(split_fixed(f.read_text(encoding="utf-8"), 60, 0)) for f in FILES), sum(len(x) for f in FILES for x in split_fixed(f.read_text(encoding="utf-8"), 60, 0))),
        "60자, 15자 겹치기": (sum(len(split_fixed(f.read_text(encoding="utf-8"), 60, 15)) for f in FILES), sum(len(x) for f in FILES for x in split_fixed(f.read_text(encoding="utf-8"), 60, 15))),
@@ -191,7 +191,7 @@ o.append(p(f"position:absolute;left:96px;top:{290 + 3 * 110 + 40}px;font-size:28
 for k, (lab, (n, chars)) in enumerate(cnt.items()):
     y = 290 + 3 * 110 + 110 + k * 90
     o.append(bar(560, y, chars * 0.8, 56, DOC if lab == "문단" else (ERR if "겹치기" in lab else GRAY), 3, label_=lab, value=f"{chars:,}자", fs=28))
-d.save("overlap_cost", o, f"겹치기에는 값이 있어요. 매뉴얼 여섯 파일을 60자씩 겹침 없이 자르면 조각이 {cnt['60자, 겹침 없이'][0]}개, 15자씩 겹치면 {cnt['60자, 15자 겹치기'][0]}개예요. 같은 글을 두 번씩 넣으니 임베딩하고 저장할 글자도 {cnt['60자, 겹침 없이'][1]:,}자에서 {cnt['60자, 15자 겹치기'][1]:,}자로 늘어요. 우리 매뉴얼은 작아서 괜찮지만, 문서가 수천 개면 임베딩 시간과 저장 공간이 그만큼 늘어요. 그리고 같은 문장이 두 조각에 들어가니 찾을 때 비슷한 조각 둘이 함께 올라올 수 있어요. 비교를 위해 다음 파트의 문단 자르기도 같이 그렸어요. 숫자는 chunks.py의 함수로 직접 센 값이에요.")
+d.save("overlap_cost", o, f"겹치기에는 값이 있어요. 매뉴얼 여섯 파일을 60자씩 겹침 없이 자르면 조각이 {cnt['60자, 겹침 없이'][0]}개, 15자씩 겹치면 {cnt['60자, 15자 겹치기'][0]}개예요. 같은 글을 두 번씩 넣으니 임베딩하고 저장할 글자도 {cnt['60자, 겹침 없이'][1]:,}자에서 {cnt['60자, 15자 겹치기'][1]:,}자로 늘어요. 우리 매뉴얼은 작아서 괜찮지만, 문서가 수천 개면 임베딩 시간과 저장 공간이 그만큼 늘어요. 겹침을 40자로 늘리면 조각은 55개까지 늘어요. 그리고 겹친 글이 두 조각에 다 들어가니 찾을 때 비슷한 조각 둘이 함께 올라올 수 있어요. 비교를 위해 다음 파트의 문단 자르기도 같이 그렸어요. 숫자는 chunks.py의 함수로 직접 센 값이에요.")
 
 # =====================================================================================================================
 # part 3: 문단으로 자르기
@@ -313,7 +313,7 @@ o.append(c.tag(3, i_m, "점수가 가장 높은 조각 하나", DIST))
 d.save("cmp_code", o, "compare.py는 같은 질문 하나로 두 조각 묶음을 각각 찾아요. 여섯 파일을 split_fixed로 60자씩 자른 묶음과, split_paragraphs로 자른 문단 18개의 content 묶음이에요. top1 함수는 조각들을 한 번에 임베딩하고, 질문도 임베딩해서, 2강의 cosine으로 점수를 매긴 뒤 max로 1등 하나를 돌려줘요. 1강의 max처럼 튜플의 첫 칸, 점수로 비교해요. 바꾼 것은 조각 묶음 하나뿐이라, 결과가 다르면 자른 방법 때문이에요.", part=("p5", "검색 결과 비교"))
 
 o = d.page("cmp_out", "5. 검색 결과 비교", "60자 조각은 끊긴 문장을, 문단 조각은 온전한 문장을 찾아요")
-rows = [("cmd", "uv run compare.py")] + [("you" if l.startswith("질문") else "out", l) for l in O("147-01").split("\n")]
+rows = [("cmd", "uv run src/compare.py")] + [("you" if l.startswith("질문") else "out", l) for l in O("147-01").split("\n")]
 t = Term(96, 200, 1728, rows, fs=33, title="터미널", sid="cmp_out", lh=2.0)
 o.append(t.html())
 o.append(t.mark(1, t.find("60자 조각"), "(0.445)", DIST))
@@ -376,7 +376,7 @@ d.save("x_units", o, "회사 문서도 같은 원칙으로 잘라요. 사내 규
 # =====================================================================================================================
 d.trouble([["split_fixed()가 끝나지 않아요", "overlap이 size보다 크거나 같아서 start가 앞으로 안 가요", "overlap을 size보다 작게"],
            ["제목 한 줄만 든 조각이 생겨요", "제목 줄을 첫 문단으로 셌어요", "blocks[1:]로 제목 뒤부터"],
-           ["찾은 조각에 답이 반쯤 잘려 있어요", "글자 수로 잘라 문장이 끊겼어요", "문단으로 자르거나 겹치기 두기"],
+           ["찾은 조각에 답이 반쯤 잘려 있어요", "글자 수로 잘라 문장이 끊겼어요", "문단으로 자르거나 겹침을 문장 길이만큼 늘리기"],
            ["엉뚱한 문서의 조각이 끼어요", "다른 문서에 비슷한 낱말이 있어요", "source 꼬리표로 먼저 거르기"]],
           "오늘 만난 문제를 모았어요. 첫 줄 말고는 오류 메시지가 나지 않아서 알아차리기 어려워요. 자른 다음에는 조각 수와 앞 몇 개를 repr로 꼭 찍어 봐요.", fs=28, rowh=150)
 d.recap([("문서 모양을 모르는 긴 글", "split_fixed()", "split_fixed(text, 60, 15)", ERR),

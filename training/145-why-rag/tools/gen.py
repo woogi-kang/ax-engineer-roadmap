@@ -248,7 +248,7 @@ o.append(c.mark(3, c.find("매뉴얼에 없으면"), "매뉴얼에 없으면 모
 d.save("stuff_code", o, "가장 단순한 방법부터 해요. load_manual로 읽은 여섯 파일 내용을 빈 줄 두 개로 이어서 문자열 하나로 만들어요. 그 문자열을 프롬프트의 manual 태그 안에 넣어요. LLM API와 프롬프팅 4강에서 배운 구분 태그예요. 태그가 있으면 모델이 어디까지가 자료이고 어디부터가 질문인지 헷갈리지 않아요. 지시에는 매뉴얼만 보고 답하고, 없으면 모른다고 하라는 한 줄을 넣었어요. 질문과 ask 호출은 2파트와 똑같아요.")
 
 o = d.page("stuff_out", "3. 통째로 붙이기", "통째로 붙이면 세 질문 다 매뉴얼대로 답해요")
-rows = [("cmd", "uv run stuff_all.py")] + block_rows(B02[0]) + [("out", "")] + block_rows(B02[1])
+rows = [("cmd", "uv run src/stuff_all.py")] + block_rows(B02[0]) + [("out", "")] + block_rows(B02[1])
 t1 = Term(96, 200, 1728, rows, fs=24, title="터미널", sid="stuff_out")
 t2 = Term(96, 200 + t1.h + 28, 1728, block_rows(B03[1]), fs=24, title="영업시간도 같은 방법으로", sid="stuff_out")
 o += [t1.html(), t2.html()]
@@ -319,7 +319,7 @@ KWOUT = """질문: 생일인 달에 할인이 있나요?
 
 질문: 애기 데리고 가도 되나요?
 겹친 낱말이 있는 파일이 없어요."""
-rows = [("cmd", "uv run keyword_search.py")] + [("you" if l.startswith("질문") else "out", l) for l in KWOUT.split("\n")]
+rows = [("cmd", "uv run src/keyword_search.py")] + [("you" if l.startswith("질문") else "out", l) for l in KWOUT.split("\n")]
 t = Term(96, 200, 1728, rows, fs=36, lh=1.7, title="터미널", sid="kw_out")
 o.append(t.html())
 o.append(t.mark(1, 2, "points.md", DOC))
@@ -450,14 +450,14 @@ d.save("compare", o, "모델에게 우리 카페를 가르치는 방법은 RAG �
 
 E6 = O("145-06").split("\n")
 o = d.page("e_import", "6. 비교와 오류", "파일 이름이 파이썬 모듈과 같으면 ImportError가 나요")
-t = Term(96, 200, 1728, [("cmd", "uv run keyword.py")] + out_rows("\n".join(E6)), fs=19, title="터미널 · 파일 이름을 keyword.py로 지었을 때", sid="e_import")
+t = Term(96, 200, 1728, [("cmd", "uv run src/keyword.py")] + out_rows("\n".join(E6)), fs=19, title="터미널 · 파일 이름을 keyword.py로 지었을 때", sid="e_import")
 o.append(t.html())
 o.append(t.mark(1, t.find("from keyword import"), "from keyword import iskeyword", ERR))
 o.append(t.tag(1, t.find("from keyword import"), "표준 keyword 대신 내 파일을 불러요", ERR, size=19))
 o.append(t.box(2, t.find("consider renaming"), "consider renaming", ERR))
-fx = Code(96, 200 + t.h + 28, 1728, "mv keyword.py keyword_search.py\nrm -rf __pycache__", title="고치기", lang="sh", fs=22, sid="e_import")
+fx = Code(96, 200 + t.h + 28, 1728, "mv src/keyword.py src/keyword_search.py\nrm -rf src/__pycache__", title="고치기", lang="sh", fs=22, sid="e_import")
 o.append(f'<div{rise(3)}>' + fx.html() + '</div>')
-d.save("e_import", o, "낱말 검색 파일을 처음에 keyword.py라고 지으면 이런 오류가 나요. common.py가 pathlib을 불러오고, pathlib이 collections를 거쳐 파이썬 표준 모듈 keyword를 찾아요. 그런데 파이썬은 지금 폴더를 먼저 보니까 표준 모듈 대신 내 keyword.py를 불러와요. 내 파일은 다시 common을 부르는데 common은 아직 다 읽히지 않았으니 load_manual이 없다고 해요. 메시지 끝의 consider renaming이 바로 이름을 바꾸라는 힌트예요. keyword_search.py처럼 겹치지 않는 이름으로 바꾸고 __pycache__ 폴더를 지워요. 경로는 수업 준비 컴퓨터의 임시 폴더예요." + PYRUN)
+d.save("e_import", o, "낱말 검색 파일을 처음에 keyword.py라고 지으면 이런 오류가 나요. common.py가 pathlib을 불러오고, pathlib이 collections를 거쳐 파이썬 표준 모듈 keyword를 찾아요. 그런데 파이썬은 실행한 파일이 있는 폴더, 곧 src를 먼저 보니까 표준 모듈 대신 내 keyword.py를 불러와요. 내 파일은 다시 common을 부르는데 common은 아직 다 읽히지 않았으니 load_manual이 없다고 해요. 메시지 끝의 consider renaming이 바로 이름을 바꾸라는 힌트예요. keyword_search.py처럼 겹치지 않는 이름으로 바꾸고 src 안의 __pycache__ 폴더를 지워요. 경로는 수업 준비 컴퓨터의 임시 폴더예요." + PYRUN)
 
 # =====================================================================================================================
 # part 7: 실제 상황
@@ -487,10 +487,10 @@ d.save("x_choose", o, "오늘 본 방법을 언제 쓰는지로 정리해요. �
 # =====================================================================================================================
 d.trouble([["ImportError: cannot import name 'load_manual' from 'common' (consider renaming …)", "내 파일 이름이 표준 모듈(keyword 등)과 같아요", "keyword_search.py처럼 이름을 바꾸고 __pycache__ 지우기"],
            ["request (7740 tokens) exceeds the available context size (4096 tokens)", "붙인 글이 컨텍스트 창보다 길어요", "통째로 말고 필요한 문서만 찾아 붙이기"],
-           ["FileNotFoundError, 빈 딕셔너리", "data/manual 폴더를 복사하지 않았어요", "common.py가 있는 폴더 한 칸 위에 data/manual"],
+           ["ValueError: max() iterable argument is empty", "data 폴더가 src 옆에 없어서 매뉴얼을 0개 읽었어요", "src와 data를 llm-cafe 안에 나란히 두기"],
            ["그럴듯하지만 매뉴얼과 다른 답", "매뉴얼을 붙이지 않았어요", "프롬프트에 매뉴얼 넣기"],
            ["겹친 낱말이 있는 파일이 없어요", "질문과 매뉴얼의 글자가 달라요 (애기, 생일인)", "RAG 2강의 임베딩으로 뜻으로 찾기"]],
-          "오늘 만난 오류와 이상한 결과를 모았어요. 위 두 줄은 실제 오류 메시지라 그대로 찾으면 돼요. 컨텍스트 오류는 Ollama 옵션으로 창을 키워서 넘길 수도 있지만, 메모리를 더 쓰고 느려져요. 아래 세 줄은 오류는 아니지만 처음에 자주 만나는 결과예요.", fs=23, rowh=126, cols=(("메시지·증상", 660), ("원인", 500), ("해결", 568)))
+          "오늘 만난 오류와 이상한 결과를 모았어요. 위 세 줄은 실제 오류 메시지라 그대로 찾으면 돼요. 컨텍스트 오류는 Ollama 옵션으로 창을 키워서 넘길 수도 있지만, 메모리를 더 쓰고 느려져요. 셋째 줄은 낱말 검색에서 나요. 통째로 붙이기는 매뉴얼을 못 찾아도 오류 없이 빈 매뉴얼을 보내니 폴더 자리를 먼저 확인해요. 아래 두 줄은 오류는 아니지만 처음에 자주 만나는 결과예요.", fs=23, rowh=126, cols=(("메시지·증상", 660), ("원인", 500), ("해결", 568)))
 d.recap([("우리 문서를 모델이 몰라요", "그냥 묻기", "ask(f\"…질문: {q}\")", ERR),
          ("문서가 몇 쪽뿐이에요", "통째로 붙이기", "\"\\n\\n\".join(manual.values())", DOC),
          ("읽는 토큰이 궁금해요", "prompt_eval_count", "response.prompt_eval_count", TOK),

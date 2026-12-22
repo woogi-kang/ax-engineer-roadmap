@@ -29,6 +29,8 @@
 | `sum(x * x for x in a)` (컴프리헨션과 같은 결과) | 파이썬 프로그래밍 12·17강 |
 | 낱말 검색의 한계 | 1강 |
 
+파일은 [1강](../145-why-rag#파일을-놓는-자리)에서 정한 대로 둬요. `llm-cafe` 안에 `src`와 `data`를 나란히 두고, `llm-cafe` 폴더에서 `uv run src/파일.py`로 쳐요.
+
 임베딩 모델을 받아요. `qwen3-embedding:0.6b`는 한국어를 포함한 여러 언어를 다루는 임베딩 모델이에요(약 640MB). 1과목에서 쓴 대화 모델과 같은 Qwen3 집안이지만 하는 일이 달라요.
 
 ```bash
@@ -66,7 +68,7 @@ ollama pull qwen3-embedding:0.6b
 
 ## 실습
 
-[src/embed.py](./src/embed.py)와 [src/similarity.py](./src/similarity.py)를 프로젝트 폴더에 복사해요.
+[src/embed.py](./src/embed.py)와 [src/similarity.py](./src/similarity.py)를 받아 `llm-cafe`의 `src` 폴더에 넣어요.
 
 ### 1. 문장 하나를 벡터로
 
@@ -80,7 +82,7 @@ print("앞 다섯 개:", vector[:5])
 ```
 
 ```bash
-uv run embed.py
+uv run src/embed.py
 ```
 
 ```
@@ -103,7 +105,7 @@ def cosine(a: list[float], b: list[float]) -> float:
 ### 3. 질문마다 가까운 문장 세 개
 
 ```bash
-uv run similarity.py
+uv run src/similarity.py
 ```
 
 ```

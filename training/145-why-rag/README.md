@@ -28,7 +28,45 @@
 | 파일 읽기 | FastAPI 1강 |
 | `ollama.chat()`, 네 칸 프롬프트, 구분 태그 | LLM API와 프롬프팅 2·4강 |
 
-이 과목은 [data/manual](./data/manual)의 '우리 카페' 운영 매뉴얼 여섯 개를 계속 써요. 프로젝트 폴더 안에 `data/manual` 폴더째 복사해 둬요.
+### 파일을 놓는 자리
+
+이 과목 여덟 강의는 LLM API와 프롬프팅 2강에서 만든 `llm-cafe` 프로젝트를 이어 써요. 그 폴더가 없으면 새로 만들어요.
+
+```bash
+uv init --no-package llm-cafe
+cd llm-cafe
+uv add ollama
+```
+
+[src](./src)와 [data](./data) 폴더를 통째로 받아 `llm-cafe` 안에 나란히 둬요. `src`에는 이 강의의 파이썬 파일이, `data/manual`에는 과목 내내 쓰는 '우리 카페' 운영 매뉴얼 여섯 개가 들어 있어요.
+
+```
+llm-cafe/
+├── pyproject.toml
+├── data/
+│   └── manual/            매뉴얼 여섯 개
+│       ├── allergy.md
+│       └── …
+└── src/
+    ├── common.py
+    ├── keyword_search.py
+    ├── no_rag.py
+    └── stuff_all.py
+```
+
+`llm-cafe` 폴더에서 자리를 확인해요. `.md` 파일 여섯 개와 `.py` 파일 네 개가 보이면 돼요.
+
+```bash
+ls src data/manual
+```
+
+`data/manual`이 없다고 나오면 `data` 안에 `data`가 한 번 더 들어 있는지 봐요. 그럴 때는 안쪽 `data`를 `llm-cafe`로 옮겨요.
+
+- 명령은 `src` 안으로 들어가지 않고 `llm-cafe` 폴더에서 `uv run src/파일.py`로 쳐요.
+- 파이썬 파일만 `llm-cafe`에 꺼내 놓지 않아요. `common.py`가 자기 폴더(`src`)의 한 칸 위에서 `data/manual`을 찾아서, 꺼내 놓으면 매뉴얼을 하나도 못 읽어요.
+- 2강부터도 강의마다 받은 파이썬 파일을 `src`에 넣어요. 같은 이름의 파일이 있으면 새 강의 것으로 덮어써요. `data`는 여덟 강의가 똑같아서 한 번만 받아요.
+
+매뉴얼 여섯 개의 내용이에요.
 
 | 파일 | 내용 |
 | --- | --- |
@@ -67,12 +105,12 @@
 
 ## 실습
 
-[src/](./src)의 네 파일을 프로젝트 폴더에 복사해요. `common.py`에는 매뉴얼을 읽는 `load_manual()`과 질문을 보내는 `ask()`가 있어요.
+'시작하기 전에'대로 `src`와 `data`를 `llm-cafe` 안에 두고, `llm-cafe` 폴더에서 명령을 쳐요. `src/common.py`에는 매뉴얼을 읽는 `load_manual()`과 질문을 보내는 `ask()`가 있어요.
 
 ### 1. 그냥 묻기
 
 ```bash
-uv run no_rag.py
+uv run src/no_rag.py
 ```
 
 ```
@@ -110,7 +148,7 @@ uv run no_rag.py
 ### 2. 매뉴얼 통째로 붙이기
 
 ```bash
-uv run stuff_all.py
+uv run src/stuff_all.py
 ```
 
 ```
@@ -130,7 +168,7 @@ uv run stuff_all.py
 질문을 띄어쓰기로 자르고, 그 낱말이 든 파일을 세요. 모델을 부르지 않으니 누구나 같은 결과가 나와요.
 
 ```bash
-uv run keyword_search.py
+uv run src/keyword_search.py
 ```
 
 ```
@@ -158,8 +196,10 @@ uv run keyword_search.py
 
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |
-| `ImportError: cannot import name 'load_manual' from 'common' (consider renaming '…/common.py' if it has the same name as a library you intended to import)` | 내 파일 이름이 파이썬 표준 모듈과 같아요. 처음에 `keyword.py`로 만들었더니 파이썬이 표준 `keyword` 대신 내 파일을 불러왔어요 | `keyword_search.py`처럼 겹치지 않는 이름으로 바꾸고 `__pycache__` 폴더를 지워요 |
-| `FileNotFoundError`나 빈 딕셔너리 | `data/manual` 폴더를 프로젝트에 복사하지 않았어요 | `common.py`가 있는 폴더의 한 칸 위에 `data/manual`이 있어야 해요 |
+| `ImportError: cannot import name 'load_manual' from 'common' (consider renaming '…/common.py' if it has the same name as a library you intended to import)` | 내 파일 이름이 파이썬 표준 모듈과 같아요. 처음에 `keyword.py`로 만들었더니 파이썬이 표준 `keyword` 대신 내 파일을 불러왔어요 | `keyword_search.py`처럼 겹치지 않는 이름으로 바꾸고 `src/__pycache__` 폴더를 지워요 |
+| `ValueError: max() iterable argument is empty` | `data` 폴더가 `src` 옆에 없어서 매뉴얼을 하나도 못 읽었어요. 2번 실습(`stuff_all.py`)은 이때도 오류 없이 빈 매뉴얼을 보내요 | `ls src data/manual`로 자리를 확인하고, `src`와 `data`를 `llm-cafe` 안에 나란히 둬요 |
+| ``error: Failed to spawn: `keyword_search.py` `` 아래에 `No such file or directory (os error 2)` | 명령에서 `src/`를 뺐어요. `src/keyword_search.py`라고 쳤는데도 나오면 지금 있는 폴더가 `llm-cafe`가 아니에요 | `llm-cafe` 폴더로 가서 `uv run src/keyword_search.py`로 쳐요 |
+| `ModuleNotFoundError: No module named 'ollama'` | 새로 만든 프로젝트에 `ollama` 패키지를 안 넣었어요 | `uv add ollama` |
 | 통째로 붙였는데 다른 파일 내용을 섞어 답해요 | 붙인 글이 길어 모델이 헷갈려요 | 문서가 늘수록 심해져요. 필요한 조각만 붙이는 것이 RAG예요 |
 
 ## 강사용

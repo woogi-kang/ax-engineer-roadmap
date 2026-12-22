@@ -2,7 +2,7 @@
 
     uv run --with ollama tools/gen_slides_extra.py
 
-    147-02  uv run chunks.py (모델을 부르지 않아요)
+    147-02  uv run src/chunks.py (모델을 부르지 않아요)
     147-03  파일 하나에 벡터 하나: 와이파이 질문과 여섯 파일 통째로, seats.md의 문단 셋 (점수)
     147-04  조각 크기 20, 60, 120, 300자 (겹침 없이)와 문단: 조각 수와 와이파이 질문의 1등 조각
     147-05  꼬리표 쓰기: 강아지 질문의 위에서 세 조각을 꼬리표와 함께, allergy.md만 남기고 찾기

@@ -145,7 +145,7 @@ d.save("embed_code", o, "embed.py예요. ollama.chat 대신 ollama.embed를 불�
 E1 = O("146-01").split("\n")
 nums = [float(x) for x in E1[1].split("[")[1].rstrip("]").split(",")]
 o = d.page("embed_out", "2. 임베딩 만들기", "문장 하나가 소수 1,024개짜리 리스트가 돼요")
-t = Term(96, 200, 1728, [("cmd", "uv run embed.py")] + out_rows(O("146-01")), fs=34, title="터미널", sid="embed_out")
+t = Term(96, 200, 1728, [("cmd", "uv run src/embed.py")] + out_rows(O("146-01")), fs=34, title="터미널", sid="embed_out")
 o.append(t.html())
 o.append(t.mark(1, 1, "1024", VEC))
 o.append(t.mark(2, 2, E1[1].split(": ", 1)[1], VEC, alpha=0.25))
@@ -272,7 +272,7 @@ o.append(lspot_off(5))
 d.save("sim_code", o, "similarity.py의 뒷부분이에요. 매뉴얼에서 고른 문장 여섯 개와 질문 세 개가 있어요. 문장 여섯 개는 리스트째 embed에 넘겨서 한 번에 벡터로 바꿔요. 질문은 하나씩 같은 임베딩 모델로 바꿔요. 질문 벡터와 문장 벡터마다 cosine을 계산해서 점수와 문장을 튜플로 모아요. 1강의 max처럼 튜플은 첫 칸부터 비교하니, sorted에 reverse=True를 주면 점수가 높은 순으로 서요. 그중 위에서 세 개만 찍어요.", part=("p4", "문장 찾기"))
 
 o = d.page("sim_out", "4. 문장 찾기", "생일과 강아지는 1등이 맞고, 애기는 2등에 있어요")
-rows = [("cmd", "uv run similarity.py")] + [("you" if l.startswith("질문") else "out", l) for l in O("146-02").split("\n")]
+rows = [("cmd", "uv run src/similarity.py")] + [("you" if l.startswith("질문") else "out", l) for l in O("146-02").split("\n")]
 t = Term(96, 200, 1728, rows, fs=27, title="터미널", sid="sim_out")
 o.append(t.html())
 o.append(t.mark(1, t.find("0.623"), "0.623  " + TOP[BDAY][0][1], DOC))
