@@ -146,7 +146,7 @@ cov.append(nbox(CX, 150, 520, 150, "&lt;head&gt;", "#E6EDF7", "title · descript
 for k, (t, c) in enumerate([("탭 이름", "#7FA6F2"), ("검색 결과", "#B9A6F2"), ("공유 카드", "#E79A2C")]):
     cov.append(nbox(CX + k * 180, 560, 160, 110, t, c, None, 3 + k, fs=28, fill="#252C3A"))
     cov.append(arrow(CX + 260, 312, CX + k * 180 + 80, 548, c, 3 + k, 4, 18))
-W("cover", cov, "오늘은 Next.js의 메타데이터를 배워요. 메타데이터는 페이지 화면에는 안 보이지만 HTML의 head에 들어가는 정보예요. 브라우저 탭 이름, 검색 결과의 제목과 설명, 메신저에 링크를 보냈을 때 뜨는 미리보기 카드가 모두 여기서 나와요. 6강에서 만든 next-cafe를 이어서 고쳐요. 이 덱은 수업 내용을 복습하도록 정리했어요. Next.js 16.5.1과 공식 문서(nextjs.org/docs) 기준이에요.")
+W("cover", cov, "오늘은 Next.js의 메타데이터를 배워요. 메타데이터는 페이지 화면에는 안 보이지만 HTML의 head에 들어가는 정보예요. 브라우저 탭 이름, 검색 결과의 제목과 설명, 메신저에 링크를 보냈을 때 뜨는 미리보기 카드가 모두 여기서 나와요. 7강까지 만든 next-cafe를 이어서 고쳐요. 이 덱은 수업 내용을 복습하도록 정리했어요. Next.js 16.5.1과 공식 문서(nextjs.org/docs) 기준이에요.")
 ORDER.append("toc")
 
 # =====================================================================================================================
@@ -162,8 +162,8 @@ for k, u in enumerate(URLS):
     cx = tr(k)[0] + tr(k)[2] / 2
     o.append(label(cx, 200 + shh + 50, u, SUB, 2, 26))
 o.append(caption(200 + shh + 110, "주소는 넷인데 탭 이름은 하나라서, 탭만 보고는 어느 페이지인지 몰라요", 3))
-o.append(note(96, 200 + shh + 170, 1728, "6강까지 만든 next-cafe 그대로예요. 탭 이름은 2강에서 layout.tsx에 적은 title 한 줄에서 나와요.", SUB, 26, fade(3)))
-W("why", o, "6강까지 만든 next-cafe에서 홈, 메뉴, 모카 상세, 가게 소개를 탭 네 개로 열었어요. 주소는 모두 다른데 탭 이름은 모두 우리 카페예요. 탭을 여러 개 띄우면 어느 탭이 메뉴인지 하나씩 눌러 봐야 알아요. 탭 이름은 2강에서 layout.tsx의 metadata에 적은 title 한 줄에서 나와요. layout은 모든 페이지가 같이 쓰니 모든 탭이 같은 이름이 된 거예요." + TABS)
+o.append(note(96, 200 + shh + 170, 1728, "7강까지 만든 next-cafe 그대로예요. 탭 이름은 2강에서 layout.tsx에 적은 title 한 줄에서 나와요.", SUB, 26, fade(3)))
+W("why", o, "7강까지 만든 next-cafe에서 홈, 메뉴, 모카 상세, 가게 소개를 탭 네 개로 열었어요. 주소는 모두 다른데 탭 이름은 모두 우리 카페예요. 탭을 여러 개 띄우면 어느 탭이 메뉴인지 하나씩 눌러 봐야 알아요. 탭 이름은 2강에서 layout.tsx의 metadata에 적은 title 한 줄에서 나와요. layout은 모든 페이지가 같이 쓰니 모든 탭이 같은 이름이 된 거예요." + TABS)
 
 o = [sec("why2")] + head(P1, "모카 링크를 친구에게 보내면, 카드에 영어 안내문이 떠요")
 S0 = hd("s0", "/menu/3")
@@ -334,7 +334,8 @@ NY = 196 + e1.h + 50 + th1 + 50
 o.append(p(f"position:absolute;left:96px;top:{NY}px;font-size:30px;color:{SUB}", f'getMenus() 부른 횟수 <span{COUNT(3)} style="font-size:64px;font-weight:900;color:{PAG}">2</span>', fade(3)))
 o.append(p(f"position:absolute;left:964px;top:{NY}px;font-size:30px;color:{SUB}", f'파이썬 서버가 받은 요청 <span{COUNT(3)} style="font-size:64px;font-weight:900;color:{BOT}">1</span>', fade(3)))
 o.append(caption(NY + 110, "한 번 그리는 동안 같은 주소로 보낸 fetch는 Next가 한 번만 보내고 결과를 나눠 줘요", 4, INK, 28))
-W("p3memo", o, "generateMetadata와 page가 둘 다 getMenus를 불러요. 파이썬 서버에 두 번 묻는 걸까요? 두 함수에 console.log를 하나씩 넣고 모카 상세를 새로고침했어요. npm run dev 터미널에는 두 줄이 다 찍혀요. 그런데 파이썬 서버 터미널에는 GET /api/menus.json이 한 줄뿐이에요. 페이지 하나를 그리는 동안 같은 주소로 보낸 fetch는 Next가 한 번만 보내고 결과를 나눠 주기 때문이에요. 공식 문서는 이것을 요청 메모이제이션이라고 불러요. 그래서 metadata 때문에 데이터를 따로 받는 함수를 만들 필요가 없어요. 터미널 줄은 끝의 시간 설명만 줄였어요." + PRET + TERM)
+o.append(note(96, NY + 170, 1728, '7강의 "use cache"를 잠깐 지우고 잰 값이에요. 캐시가 있으면 새로고침해도 요청이 0번이에요.', SUB, 24, fade(4)))
+W("p3memo", o, "generateMetadata와 page가 둘 다 getMenus를 불러요. 파이썬 서버에 두 번 묻는 걸까요? 두 함수에 console.log를 하나씩 넣고 모카 상세를 새로고침했어요. npm run dev 터미널에는 두 줄이 다 찍혀요. 그런데 파이썬 서버 터미널에는 GET /api/menus.json이 한 줄뿐이에요. 페이지 하나를 그리는 동안 같은 주소로 보낸 fetch는 Next가 한 번만 보내고 결과를 나눠 주기 때문이에요. 공식 문서는 이것을 요청 메모이제이션이라고 불러요. 그래서 metadata 때문에 데이터를 따로 받는 함수를 만들 필요가 없어요. 이 장은 7강에서 더한 use cache를 잠깐 지우고 잰 값이에요. use cache가 있으면 새로고침해도 파이썬 서버에 새 요청이 없어서 이 차이가 안 보여요. 둘은 나눠 쓰는 범위가 달라요. 7강의 캐시는 여러 손님이 같은 메모를 나눠 쓰고, 요청 메모이제이션은 페이지를 한 번 그리는 동안만 나눠 써요. 터미널 줄은 끝의 시간 설명만 줄였어요." + PRET + TERM)
 
 o = [sec("p3og")] + head(P3, "app 폴더에 opengraph-image.png를 두면 카드 그림이 생겨요")
 ex, eys, exh = explorer(96, 196, 470, [(0, "app", "open"), (1, "about", "dir"), (1, "menu", "dir"), (1, "favicon.ico", "file"), (1, "layout.tsx", "tsx"), (1, "opengraph-image.png", "file", OGC), (1, "page.tsx", "tsx")], 24)
@@ -359,10 +360,10 @@ def cardchat(state, url):
 
 
 o.append(compare("ogcmp", 410, 196, CWW, CHH, cardchat("s0", "/menu/3"), cardchat("og", "/menu/3")))
-o.append(p(f"position:absolute;left:96px;top:{196 + CHH // 2 - 80}px;width:280px;font-size:30px;font-weight:900;line-height:1.4;color:{GRAY}", "전<br><span style=\"font-size:24px;font-weight:400\">6강 끝 모양</span>"))
+o.append(p(f"position:absolute;left:96px;top:{196 + CHH // 2 - 80}px;width:280px;font-size:30px;font-weight:900;line-height:1.4;color:{GRAY}", "전<br><span style=\"font-size:24px;font-weight:400\">7강 끝 모양</span>"))
 o.append(p(f"position:absolute;left:1550px;top:{196 + CHH // 2 - 80}px;width:274px;font-size:30px;font-weight:900;line-height:1.4;color:{OGC}", "후<br><span style=\"font-size:24px;font-weight:400;color:#1D2330\">template<br>generateMetadata<br>opengraph-image</span>"))
 o.append(caption(930, "가운데 막대를 끌면 카드가 바뀌어요", None, SUB, 26, 410, 1100))
-W("p3card", o, "같은 모카 링크를 보냈을 때 카드가 어떻게 달라졌는지 비교해요. 가운데 파란 막대를 좌우로 끌어 봐요. 왼쪽은 6강 끝 모양이에요. 우리 카페와 영어 안내문뿐이에요. 오른쪽은 지금까지 더한 세 가지가 모인 카드예요. template과 generateMetadata로 모카 | 우리 카페가 제목이 되고, 설명에 가격이 들어가고, opengraph-image로 그림이 붙었어요. PDF에는 반반 나눈 모습만 들어가요." + CARD)
+W("p3card", o, "같은 모카 링크를 보냈을 때 카드가 어떻게 달라졌는지 비교해요. 가운데 파란 막대를 좌우로 끌어 봐요. 왼쪽은 7강 끝 모양이에요. 우리 카페와 영어 안내문뿐이에요. 오른쪽은 지금까지 더한 세 가지가 모인 카드예요. template과 generateMetadata로 모카 | 우리 카페가 제목이 되고, 설명에 가격이 들어가고, opengraph-image로 그림이 붙었어요. PDF에는 반반 나눈 모습만 들어가요." + CARD)
 
 o = [sec("p3icon")] + head(P3, "favicon.ico를 지우고 icon.png를 두면 탭 그림이 바뀌어요")
 ex, eys, exh = explorer(96, 196, 470, [(0, "app", "open"), (1, "favicon.ico", "file", RED), (1, "icon.png", "file", OGC), (1, "layout.tsx", "tsx"), (1, "opengraph-image.png", "file"), (1, "page.tsx", "tsx")], 24)

@@ -13,7 +13,7 @@
      "cmd": "curl -s http://localhost:3000/about | grep -oE '<title>[^<]+</title>|<meta name=\"description\"[^>]+>'",
      "cwd": "~/next-cafe",
      "out": [
-      "<title>가게 소개 | 우리 카페</title>",
+      "<title>가게 소개</title>",
       "<meta name=\"description\" content=\"작은 동네 카페예요. 원두는 매일 아침 볶아요\"/>"
      ]
     }
@@ -57,8 +57,9 @@
      "out": [
       "<meta property=\"og:title\" content=\"모카 | 우리 카페\"/>",
       "<meta property=\"og:description\" content=\"모카 5500원이에요\"/>",
-      "<meta property=\"og:image\" content=\"http://localhost:3000/opengraph-image.png\"/>"
-     ]
+      "<meta property=\"og:image\" content=\"http://localhost:3000/opengraph-image.png?…\"/>"
+     ],
+     "note": "그림 주소의 물음표 뒤에는 긴 글자가 붙어요. 그림을 바꾸면 이 글자도 바뀌어요. 여기서는 …로 줄였어요."
     }
    ]
   },
