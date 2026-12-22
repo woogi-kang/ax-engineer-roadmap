@@ -2,7 +2,8 @@
 
 Story: one made-up service, 모임콕 (friends pick a date together). A one-line request gives a map pin,
 so the deck writes a brief first, learns six basics, gets three concepts from the logo-design skill,
-picks one with four tests, asks for one concrete fix, exports the files and puts them in a Next.js page.
+picks one with four tests, asks for one concrete fix, sees what the fix lost, asks again with a direction and
+a real font, lines up twelve results (six directions, two each) and picks number 10, exports the files and puts them in a Next.js page.
 Every logo, reply and screen is a real run (tools/demo.sh, tools/demo-output.md); the files are in tools/assets.
 Browser tab and chat card frames are drawn; what is inside them is the real file.
 
@@ -29,7 +30,7 @@ SANS = "'Noto Sans KR', Arial, sans-serif"
 MONO = "'JetBrains Mono', 'Noto Sans KR', monospace"
 BG, INK, SUB, LINE, CARD = "#F6F5F1", "#1D2330", "#4A5262", "#DCD8CE", "#FFFFFF"
 BL, GR, OR, PUR, RED, GRAY = "#2459C9", "#1F8A4C", "#B26A00", "#5A3BB8", "#A33131", "#6A7180"
-MAIN, NIGHT = "#D93D26", "#1E2140"      # 모임콕 brand colors, from kit/brand.md
+MAIN, NIGHT = "#FF4B26", "#141414"      # 모임콕 brand colors, from kit/brand.md
 T_BG = "#1B2029"
 TCOL = {"o": "#D8DEE9", "e": "#FF9C94", "g": "#7FD18B", "d": "#7D8696", "y": "#F2C46D", "c": "#F2C46D"}
 SH_HERO = "0 18px 40px rgba(29,35,48,.16), 0 2px 6px rgba(29,35,48,.08)"
@@ -293,10 +294,12 @@ o = [f'<section id="cover" data-transition="fade" style="background:{INK};color:
      '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 번외</p>',
      f'<h1{SLAM(1)} style="font-size:100px;font-weight:900;line-height:1.12;color:#F6F5F1">AI로 서비스<br>로고 만들기</h1>',
      '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">디자이너 없이 브리프부터<br>우리 서비스 화면까지</p>']
-o.append(img("icon.png", 1090, 210, 560, 560, alt="모임콕 앱 아이콘", iid="cov-icon", style="border-radius:124px"))
-o.append(img("logo-dark.svg", 1170, 826, 400, 104, alt="모임콕 로고"))
-o.append(shine(2, "cov-icon"))
-W("cover", o, "오늘은 우리 서비스의 로고를 AI와 같이 만들어요. 오른쪽은 이 자료를 만들면서 AI에게 실제로 받은 로고예요. 모임콕은 친구들이 모일 날짜를 정해 주는 앱으로, 설명하려고 지어낸 서비스예요. 디자인 도구는 쓰지 않아요. 우리가 할 일은 무엇을 만들지 적고, 고르고, 고칠 곳을 말하는 거예요.", ("intro", "들어가기"))
+for i in range(12):
+    x, y = 1090 + i % 3 * 232, 96 + i // 3 * 232
+    o.append(img(f"v{i + 1}-icon.svg", x, y, 192, 192, alt=f"모임콕 시안 {i + 1}번", iid=f"cov{i + 1}", style="border-radius:42px"))
+o.append(box(2, 1090 - 14, 96 + 3 * 232 - 14, 220, 220, "#F2B27A", 6, 52))
+o.append(shine(2, "cov10"))
+W("cover", o, "오늘은 우리 서비스의 로고를 AI와 같이 만들어요. 오른쪽 열두 개는 이 자료를 만들면서 AI에게 실제로 받은 로고 시안이고, 동그라미 친 10번을 골랐어요. 모임콕은 친구들이 모일 날짜를 정해 주는 앱으로, 설명하려고 지어낸 서비스예요. 디자인 도구는 쓰지 않아요. 우리가 할 일은 무엇을 만들지 적고, 고르고, 고칠 곳을 말하는 거예요.", ("intro", "들어가기"))
 ORDER.append("toc")
 
 # =====================================================================================================
@@ -338,7 +341,7 @@ W("why-brief", o, "같은 AI에게 설명 몇 줄을 더 줬을 뿐인데 그림
 o = [sec("map")] + head(EB[0], "우리가 정하고, AI가 그려요", EC[0])
 YA, YB = 380, 690
 o.append(f'<div style="position:absolute;left:{L}px;top:{YA - 110}px;width:1728px;height:220px;background:rgba(36,89,201,.07);border-radius:20px"></div>')
-o.append(f'<div style="position:absolute;left:{L}px;top:{YB - 110}px;width:1728px;height:220px;background:rgba(217,61,38,.07);border-radius:20px"></div>')
+o.append(f'<div style="position:absolute;left:{L}px;top:{YB - 110}px;width:1728px;height:220px;background:rgba(255,75,38,.08);border-radius:20px"></div>')
 o.append(lab(L + 34, YA - 26, "우리", BL, 38))
 o.append(lab(L + 34, YB - 26, "AI", MAIN, 38))
 st = [(360, YA, "브리프 쓰기", BL), (610, YB, "시안 세 개", MAIN), (860, YA, "하나 고르기", BL), (1090, YA, "고칠 곳 말하기", BL), (1340, YB, "고치고 파일 뽑기", MAIN), (1640, YA, "서비스에 넣기", BL)]
@@ -409,8 +412,8 @@ o.append(caption("‘힙하게’는 사람마다 다르게 읽어요. AI도 마
 W("brief-words", o, "브리프는 짧아도 되지만 뜻이 하나로 읽혀야 해요. 세련되고 힙하게는 팀원 넷이 네 가지로 떠올려요. 가벼운, 또렷한, 다정한처럼 형용사 세 개로 줄이면 선을 굵게 할지, 끝을 둥글게 할지 정할 수 있어요. 모두가 쓰는 앱도 마찬가지예요. 우리 서비스를 가장 먼저 쓸 한 사람을 떠올리고 그 사람을 적어요. 팀마다 자기 브리프에서 왼쪽 같은 말을 하나씩 찾아 오른쪽처럼 바꿔 보게 해 주세요.")
 
 o = [sec("types")] + head(EB[1], "로고는 네 종류에서 골라요", EC[1])
-TY = [("a-wordmark.svg", 400, 155, "글자형", "이름을 그대로 써요", "이름이 짧을 때"), ("c-symbol-v2.svg", 250, 250, "이니셜형", "글자 하나만 써요", "이름이 길거나 탭에 넣을 때"),
-      ("b-symbol.svg", 270, 270, "그림형", "뜻을 도형으로 그려요", "이름이 이미 알려졌을 때"), ("c-lockup-v2.svg", 400, 119, "합친 형", "그림 옆에 이름을 붙여요", "처음 나온 서비스")]
+TY = [("v1-lockup.svg", 400, 148, "글자형", "이름을 그대로 써요", "이름이 짧을 때"), ("v10-symbol.svg", 290, 290, "이니셜형", "글자 하나만 써요", "이름이 길거나 탭에 넣을 때"),
+      ("v5-symbol.svg", 260, 260, "그림형", "뜻을 도형으로 그려요", "이름이 이미 알려졌을 때"), ("v4-lockup.svg", 400, 134, "합친 형", "그림 옆에 이름을 붙여요", "처음 나온 서비스")]
 for i, (f_, w_, h_, t, d1, d2) in enumerate(TY):
     x = L + i * 440
     cx = x + 200
@@ -422,7 +425,7 @@ for i, (f_, w_, h_, t, d1, d2) in enumerate(TY):
     o.append(p(f"position:absolute;left:{x}px;top:772px;width:400px;font-size:32px;font-weight:700;line-height:1.35;color:{INK}", d2))
 o.append(pulse(2, "ty3"))
 o.append(caption("처음이면 합친 형으로 만들어요. 그림만 떼어 탭 아이콘으로 써요.", 910, 2))
-W("types", o, "로고 종류를 고르는 일은 화면 틀을 먼저 정하는 일과 비슷해요. 글자형은 이름 자체가 로고예요. 이니셜형은 한 글자만 남긴 거예요. 그림형은 글자 없이 도형만 써서, 이름을 모르는 사람에게는 무엇인지 전해지지 않아요. 합친 형은 그림과 이름을 나란히 두는 방식이에요. 새 서비스는 이름부터 알려야 하니 합친 형이 무난하고, 좁은 자리에는 그림만 떼어 써요. 네 그림은 모두 뒤에서 AI에게 받을 모임콕 시안이에요.")
+W("types", o, "로고 종류를 고르는 일은 화면 틀을 먼저 정하는 일과 비슷해요. 글자형은 이름 자체가 로고예요. 이니셜형은 한 글자만 남긴 거예요. 두 번째 그림은 콕의 ㅋ이에요. 그림형은 글자 없이 도형만 써서, 이름을 모르는 사람에게는 무엇인지 전해지지 않아요. 합친 형은 그림과 이름을 나란히 두는 방식이에요. 새 서비스는 이름부터 알려야 하니 합친 형이 무난하고, 좁은 자리에는 그림만 떼어 써요. 네 그림은 모두 뒤에서 AI에게 받을 모임콕 시안이에요.")
 
 o = [sec("criteria")] + head(EB[1], "좋은 로고는 네 가지 테스트를 통과해요", EC[1])
 CR = [("한 문장으로 설명돼요", "그림을 보고 ‘왜 이 모양이야?’에 한 문장으로 답해 봐요"), ("16px에서도 보여요", "브라우저 탭 크기로 줄여 봐요"), ("흑백이어도 알아봐요", "색을 빼고 봐요"), ("다른 서비스와 헷갈리지 않아요", "팀 밖 사람에게 무엇으로 보이는지 물어봐요")]
@@ -435,16 +438,16 @@ for i, (t, how) in enumerate(CR):
              + p(f"position:absolute;left:110px;top:90px;font-size:30px;line-height:1.35;color:{SUB};white-space:nowrap", how) + '</div>')
 o.append(hair(L, 226 + 4 * 164, 1728))
 VX = 1640
-o.append(img("logo-light.svg", VX - 170, 226 + 38, 340, 88, 1))
+o.append(img("v10-lockup.svg", VX - 150, 226 + 34, 300, 96, 1))
 o.append(img("favicon.svg", VX - 8, 390 + 74, 16, 16, 2))
 o.append(ring(2, VX - 8, 390 + 74, 16, 16, OR, 4))
-o.append(img("c-lockup-v2.svg", VX - 160, 554 + 34, 320, 95, 3))
+o.append(img("v10-mono.svg", VX - 150, 554 + 34, 300, 96, 3))
 o.append(img("b-symbol.svg", VX - 120, 718 + 34, 96, 96, 4))
-o.append(img("c-symbol-v2.svg", VX + 24, 718 + 34, 96, 96, 4))
+o.append(img("v10-symbol.svg", VX + 14, 718 + 24, 116, 116, 4))
 W("criteria", o, "예쁜지 묻기 전에 네 가지를 통과하는지 봐요. 코드가 테스트를 통과하는지 보는 것과 같아요. 첫째, 한 문장으로 설명돼야 해요. 생각이 두 개 들어가면 설명이 길어져요. 둘째, 브라우저 탭에 들어가는 16px에서도 보여야 해요. 오른쪽 동그라미 안의 작은 점이 실제 16px 크기예요. 셋째, 색을 빼도 알아볼 수 있어야 해요. 그래서 시안은 흑백으로 받아요. 넷째, 다른 서비스와 헷갈리지 않아야 해요. 이건 만든 사람 눈에는 잘 안 보이니 팀 밖 사람에게 물어봐요. 4파트에서 이 네 줄로 시안을 골라요.")
 
 o = [sec("small")] + head(EB[1], "16px로 줄이면 남는 것과 사라지는 것이 보여요", EC[1])
-SM = [("a-wordmark", "이름 전체", "글자가 뭉개져요", RED), ("b-symbol", "겹친 원 셋", "겹친 자리가 흐려져요", OR), ("c-symbol-v2", "굵은 ㅋ", "모양이 남아요", GR)]
+SM = [("v1-lockup", "이름 전체", "글자가 뭉개져요", RED), ("v11-icon", "두 친구 얼굴", "표정이 사라져요", OR), ("v10-icon", "굵은 ㄱ과 점", "모양이 남아요", GR)]
 for i, (f_, t, v, c) in enumerate(SM):
     x = L + i * 600
     o.append(f'<div style="position:absolute;left:{x}px;top:216px;width:528px;height:500px;background:#FFFFFF;border-radius:18px;box-shadow:{SH_HERO}"></div>')
@@ -453,37 +456,37 @@ for i, (f_, t, v, c) in enumerate(SM):
     o.append(lab(x + 40, 738, f"실제 크기 · {t}", GRAY, 28))
     o.append(lab(x, 790, v, c, 42, i + 1, kind="rise"))
 o.append(caption("가로로 긴 이름은 탭에 넣지 않아요. 그림만 떼어서 넣어요.", 910, 3))
-W("small", o, "큰 화면에서 멋진 그림이 탭 크기에서는 알아볼 수 없을 때가 많아요. 흰 칸은 세 시안을 가로세로 16칸으로 줄인 뒤 다시 28배 키운 모습이에요. 이름 전체는 글자가 무너졌어요. 겹친 원은 덩어리만 남고 겹친 자리가 흐려요. 굵은 획 하나로 된 ㅋ은 모양이 남아요. 요즘 노트북 화면은 16px 자리에 점을 더 촘촘히 찍어서 이보다 또렷하게 보이지만, 여기서 읽히면 어디서든 읽혀요. 크롬으로 실제로 줄여서 찍은 그림이에요.")
+W("small", o, "큰 화면에서 멋진 그림이 탭 크기에서는 알아볼 수 없을 때가 많아요. 흰 칸은 세 시안을 가로세로 16칸으로 줄인 뒤 다시 28배 키운 모습이에요. 이름 전체는 글자가 무너졌어요. 두 친구 얼굴은 색 덩어리만 남고 눈과 입이 흩어져요. 굵은 도형 둘로 된 ㅋ은 모양이 남아요. 요즘 노트북 화면은 16px 자리에 점을 더 촘촘히 찍어서 이보다 또렷하게 보이지만, 여기서 읽히면 어디서든 읽혀요. 크롬으로 실제로 줄여서 찍은 그림이에요.")
 
 o = [sec("color")] + head(EB[1], "색 둘, 글꼴 하나로 시작해요", EC[1])
 o.append(f'<div{bi("pop", 1)} style="position:absolute;left:{L}px;top:220px;width:560px;height:320px;background:{MAIN};border-radius:20px">'
-         + p("position:absolute;left:34px;top:28px;font-size:30px;font-weight:700;color:#FFFFFF", "대표색") + p(f"position:absolute;left:34px;top:216px;font-family:{MONO};font-size:46px;font-weight:700;color:#FFFFFF", "#D93D26", ' id="hex1"') + '</div>')
+         + p(f"position:absolute;left:34px;top:28px;font-size:30px;font-weight:700;color:{NIGHT}", "대표색") + p(f"position:absolute;left:34px;top:216px;font-family:{MONO};font-size:46px;font-weight:700;color:{NIGHT}", "#FF4B26", ' id="hex1"') + '</div>')
 o.append(f'<div{bi("pop", 1)}{DELAY(150)} style="position:absolute;left:{L}px;top:564px;width:560px;height:180px;background:{NIGHT};border-radius:20px">'
-         + p("position:absolute;left:34px;top:24px;font-size:30px;font-weight:700;color:#FFFFFF", "보조색") + p(f"position:absolute;left:34px;top:92px;font-family:{MONO};font-size:38px;font-weight:700;color:#FFFFFF", "#1E2140", ' id="hex2"') + '</div>')
+         + p("position:absolute;left:34px;top:24px;font-size:30px;font-weight:700;color:#FFFFFF", "보조색") + p(f"position:absolute;left:34px;top:92px;font-family:{MONO};font-size:38px;font-weight:700;color:#FFFFFF", "#141414", ' id="hex2"') + '</div>')
 o.append(p(f"position:absolute;left:{L}px;top:764px;width:560px;font-size:46px;font-weight:700;line-height:1.3;font-family:Pretendard,{SANS};color:{INK}", "프리텐다드 Pretendard", bi("rise", 1) + DELAY(300)))
-KT = ["/* app/globals.css */", ":root {", "  --main: #D93D26;", "  --foreground: #1E2140;", "}"]
-t = Term([("d", KT[0]), ("o", KT[1]), ("o", KT[2], f'  <span style="color:#FFB4A6">--main</span>: <span style="color:#FFB4A6" data-build-in="fly order 2" data-from="hex1">#D93D26</span>;'),
-          ("o", KT[3], f'  <span style="color:#A9B5FF">--foreground</span>: <span style="color:#A9B5FF" data-build-in="fly order 2" data-from="hex2">#1E2140</span>;'), ("o", KT[4])], 780, 220, 40, w=1044, tid="css")
+KT = ["/* app/globals.css */", ":root {", "  --main: #FF4B26;", "  --foreground: #141414;", "}"]
+t = Term([("d", KT[0]), ("o", KT[1]), ("o", KT[2], f'  <span style="color:#FFB4A6">--main</span>: <span style="color:#FFB4A6" data-build-in="fly order 2" data-from="hex1">#FF4B26</span>;'),
+          ("o", KT[3], f'  <span style="color:#C9D3FF">--foreground</span>: <span style="color:#C9D3FF" data-build-in="fly order 2" data-from="hex2">#141414</span>;'), ("o", KT[4])], 780, 220, 40, w=1044, tid="css")
 o.append(t.html())
 y0 = t.y + t.h + 40
 o.append(lab(780, y0, "대표색", MAIN, 32, 3))
 o.append(lab(910, y0, "버튼, 고른 날짜처럼 눈이 먼저 가야 할 곳에만 써요", INK, 32, 3, weight=500))
 o.append(lab(780, y0 + 64, "보조색", NIGHT, 32, 3, at=DELAY(120)))
-o.append(lab(910, y0 + 64, "글자와 어두운 바탕에 써요", INK, 32, 3, weight=500, at=DELAY(120)))
+o.append(lab(910, y0 + 64, "글자와 어두운 바탕, 주홍 버튼 위 글자에 써요", INK, 32, 3, weight=500, at=DELAY(120)))
 wb, wy = whybox(["화면마다 색을 직접 적으면 바꿀 때 모두 찾아 고쳐야 해요. 한 줄로 모으면 그 줄만 고쳐요."], 3)
 o.append(wb)
-W("color", o, "색과 글꼴은 적게 정할수록 화면이 한 서비스처럼 보여요. 대표색 하나, 보조색 하나, 글꼴 하나면 시작할 수 있어요. 대표색은 버튼처럼 눈이 먼저 가야 할 곳에만 써요. 곳곳에 다 쓰면 어디를 봐야 할지 알 수 없어요. 정한 색은 CSS 변수로 옮겨요. HTML과 CSS 12강에서 쓴 :root와 var()예요. 글꼴은 한글과 영문이 다 들어 있고 누구나 무료로 쓸 수 있는 프리텐다드를 골랐어요. 흰 글자를 올린 대표색의 명암비는 4.52 대 1이에요. 웹 접근성 지침이 본문 글자에 권하는 4.5 대 1을 넘어요.")
+W("color", o, "색과 글꼴은 적게 정할수록 화면이 한 서비스처럼 보여요. 대표색 하나, 보조색 하나, 글꼴 하나면 시작할 수 있어요. 대표색은 버튼처럼 눈이 먼저 가야 할 곳에만 써요. 곳곳에 다 쓰면 어디를 봐야 할지 알 수 없어요. 정한 색은 CSS 변수로 옮겨요. HTML과 CSS 12강에서 쓴 :root와 var()예요. 글꼴은 한글과 영문이 다 들어 있고 누구나 무료로 쓸 수 있는 프리텐다드를 골랐어요. 주홍 위에는 흰 글자 대신 먹색 글자를 올려요. 명암비가 흰 글자는 3.3 대 1, 먹색 글자는 5.5 대 1이라서 먹색만 웹 접근성 지침이 본문 글자에 권하는 4.5 대 1을 넘어요. 이 계산은 AI가 색을 정하면서 알려 줬어요.")
 
 o = [sec("files")] + head(EB[1], "SVG는 원본 코드, PNG는 빌드 결과예요", EC[1])
 o.append(f'<div style="position:absolute;left:{L}px;top:216px;width:1728px;height:540px;background:#FFFFFF;border-radius:18px;box-shadow:{SH_HERO}"></div>')
-o.append(f'<img src="{uri("px32-c-symbol-v2.png")}" alt="32px PNG를 키운 모습" style="position:absolute;left:250px;top:246px;width:480px;height:480px;image-rendering:pixelated;display:block">')
-o.append(img("c-symbol-v2.svg", 1190, 246, 480, 480, alt="같은 크기로 키운 SVG"))
+o.append(f'<img src="{uri("px32-v10-symbol.png")}" alt="32px PNG를 키운 모습" style="position:absolute;left:250px;top:246px;width:480px;height:480px;image-rendering:pixelated;display:block">')
+o.append(img("v10-symbol.svg", 1190, 246, 480, 480, alt="같은 크기로 키운 SVG"))
 o.append(hair(960, 256, 2, LINE, h=460))
 o.append(lab(L, 780, "PNG", RED, 40, 1))
 o.append(lab(L + 110, 786, "점을 찍어 저장해요. 키우면 계단이 보여요", INK, 32, 1, weight=500))
 o.append(lab(984, 780, "SVG", GR, 40, 1))
 o.append(lab(984 + 110, 786, "그리는 방법을 저장해요. 얼마든지 키워요", INK, 32, 1, weight=500))
-o.append(zoom(2, 560, 250, 170, 200, pad=60, max_scale=3))
+o.append(zoom(2, 330, 450, 170, 200, pad=60, max_scale=3))
 o.append(zoom_off(3))
 o.append(caption("SVG를 보관하고, 탭 아이콘과 공유 카드에 넣을 PNG는 그때그때 뽑아요.", 900, 3))
 W("files", o, "로고 원본은 SVG로 보관해요. 왼쪽은 32px짜리 PNG를 15배 키운 모습이고, 오른쪽은 같은 로고의 SVG예요. SVG는 여기서 저기까지 선을 그으라는 글자로 된 파일이라 얼마로 키워도 다시 그려져요. VS Code로 열면 코드가 보이고, 색도 글자를 고쳐서 바꿀 수 있어요. PNG는 정해진 크기로 구워 낸 결과라서, 탭 아이콘이나 공유 카드처럼 크기가 정해진 곳에 넣어요. PNG를 고치지 말고 SVG를 고친 뒤 다시 뽑아요.")
@@ -727,32 +730,113 @@ o.append(lab(RX_, 822, "획 굵기와 둥근 끝은 그대로예요", SUB, 32, 2
 W("request", o, "고쳐 달라는 말에는 문제, 바꿀 곳, 그대로 둘 것을 담아요. 왼쪽은 더 예쁘게 고쳐 달라고만 했을 때예요. AI는 무엇이 문제인지 몰라서 모서리까지 바꾼 후보 셋을 새로 그려 왔어요. 우리는 다시 고르는 일부터 해야 해요. 오른쪽은 어디가 문제이고 무엇을 바꿀지 적었을 때예요. 말한 곳만 바뀐 그림 하나가 왔어요. 그대로 둘 것을 적지 않으면 마음에 들던 부분까지 바뀌기도 해요. 버그를 알릴 때 증상과 위치를 적는 것과 같아요. 둘 다 같은 시안에서 실제로 부탁한 결과예요. 오른쪽 부탁 문장은 조금 줄였어요.")
 
 o = [sec("tradeoff")] + head(EB[3], "고친 뒤에는 잃은 것도 확인해요", EC[3])
-o.append(img("c-symbol.svg", L + 40, 250, 240, 240, alt="점이 있는 ㅋ"))
-o.append(img("c-symbol-v2.svg", 540, 250, 240, 240, 1, "가로획 ㅋ"))
-o.append(path_svg("M400,370 L500,370", "#A9AEBB", 1, 5))
-o.append(lab(L + 40, 520, "콕 찍은 느낌", GR, 32))
-o.append(lab(L + 40, 566, "ㄱ이나 7로 읽힘", RED, 32))
-o.append(lab(540, 520, "ㅋ으로 읽힘", GR, 32, 1))
-o.append(lab(540, 566, "콕 찍은 느낌이 사라짐", RED, 32, 1))
-o.append(path_svg("M850,370 L940,370", "#A9AEBB", 2, 5))
-o.append(img("logo-light.svg", 990, 270, 820, 213, 2, "완성한 로고", iid="final"))
-fx, fk = 990, 820 / 818
-d1x, d1y = fx + (300 + .86 * 100 - 26) * fk, 270 + (34 + .86 * 144 - 26) * fk
-d2x, d2y = fx + (300 + .86 * (428 + 100) - 26) * fk, 270 + (34 + .86 * 93 - 26) * fk
-for dx_, dy_, rr in [(d1x, d1y, 36), (d2x, d2y, 32)]:
-    o.append(f'<svg{bi("draw", 3)} viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="{OR}" stroke-width="6"><circle cx="{dx_:.0f}" cy="{dy_:.0f}" r="{rr}"/></g></svg>')
-o.append(lab(1290, 520, "이름의 ㅗ에 점을 옮겨 심었어요", OR, 36, 3))
-o.append(p(f"position:absolute;left:{L}px;top:720px;width:1728px;font-size:36px;font-weight:500;line-height:1.55;color:{INK}", f"<b>AI가 알려 준 것</b>&#160;&#160;점이 없어지면서 “콕 찍었다”는 느낌이 사라졌어요.<br><b>우리가 정한 것</b>&#160;&#160;그림은 ㅋ으로 또렷하게, 콕은 이름 글자에 남기기로 했어요.", bi("rise", 3)))
-o.append(caption("두세 번이면 멈춰요. 계속 고치면 처음 생각이 흐려져요.", 890, 3))
-W("tradeoff", o, "하나를 고치면 다른 하나를 잃을 때가 있으니 고친 뒤에 다시 네 가지를 봐요. 점을 가로획으로 바꾸니 ㅋ으로 잘 읽혀요. 대신 콕 찍은 느낌이 사라졌어요. 시안 A에서는 이름의 ㅗ에 점을 찍었던 게 좋았으니 그 점을 이름으로 옮겼어요. 시안을 하나만 고르더라도 다른 시안의 좋은 점을 가져올 수 있어요. 고치기는 두세 번이면 충분해요. 네 테스트를 통과하면 거기서 멈추고 서비스에 넣어요. AI의 말은 뜻을 바꾸지 않고 해요체로 옮겼어요.")
+o.append(img("c-symbol.svg", L + 40, 240, 240, 240, alt="점이 있는 ㅋ"))
+o.append(img("c-symbol-v2.svg", 540, 240, 240, 240, 1, "가로획 ㅋ"))
+o.append(path_svg("M400,360 L500,360", "#A9AEBB", 1, 5))
+o.append(lab(L + 40, 514, "콕 찍은 느낌", GR, 34))
+o.append(lab(L + 40, 562, "ㄱ이나 7로 읽힘", RED, 34))
+o.append(lab(540, 514, "ㅋ으로 읽힘", GR, 34, 1))
+o.append(lab(540, 562, "콕 찍은 느낌이 사라짐", RED, 34, 1))
+o.append(hair(960, 226, 2, LINE, h=390))
+o.append(img("c-lockup-v2.svg", 1030, 262, 740, 220, 2, "고친 그림과 이름"))
+o.append(lab(1030, 514, "이름은 AI가 선으로 그렸어요", INK, 34, 2))
+o.append(lab(1030, 562, "획 사이가 고르지 않아서 어설퍼요", RED, 34, 2))
+o.append(p(f"position:absolute;left:{L}px;top:690px;width:1728px;font-size:38px;font-weight:500;line-height:1.6;color:{INK}", "<b>한 군데가 문제면</b>&#160;&#160;그곳을 짚어서 두세 번까지 고쳐요.<br><b>전체가 마음에 안 들면</b>&#160;&#160;고치기를 멈추고 방향부터 다시 적어요.", bi("rise", 3)))
+o.append(caption("모임콕은 다시 받기로 했어요. ‘콕 찍은 점’이라는 생각은 가져가요.", 890, 3))
+W("tradeoff", o, "하나를 고치면 다른 하나를 잃을 때가 있으니 고친 뒤에 전체를 다시 봐요. 점을 가로획으로 바꾸니 ㅋ으로 잘 읽혀요. 대신 콕 찍은 느낌이 사라졌어요. 이건 AI도 답에 적어 줬어요. 이름과 같이 놓고 보니 다른 문제도 보였어요. AI가 한글을 선으로 하나하나 그려서 글자가 어설펐어요. 이런 건 한 군데를 고쳐서 나아지지 않아요. 우리도 이 로고를 버리고 다시 받았어요. 버린 시간이 아까워 보여도 1분 남짓이에요. 남길 것은 그림이 아니라 생각이에요. 콕 찍은 점은 다음 시안에서 다시 나와요.")
+
+o = [sec("redo")] + head(EB[3], "방향과 글꼴을 적어 다시 부탁해요", EC[3])
+seg2 = [("흑백에 가깝게, 차분하고 세련되게", OR, "#F6E6CC"), ("굵은 도형 하나에 포인트 색 하나", OR, "#F6E6CC"), ("손으로 그리지 말고", PUR, "#E6DFF8"), ("글꼴을 도형(path)으로 바꿔 줘", PUR, "#E6DFF8")]
+
+
+def s2(i, od):
+    t_, c_, b_ = seg2[i]
+    return f'<span{MARK(od)} style="background:{b_};color:{c_};border-radius:8px;padding:2px 6px">{t_}</span>'
+
+
+o.append(panel(L, 210, 900, 466,
+               p(f"position:absolute;left:40px;top:26px;width:826px;font-size:33px;font-weight:700;line-height:1.78;color:{INK}",
+                 f"brand/brief.md를 읽고 로고 시안을 brand 폴더에 새로 만들어 줘.<br>방향은 {s2(0, 1)}.<br>{s2(1, 1)}만 써 줘.<br>이름은 {s2(2, 2)}<br>node_modules/pretendard에 있는<br>{s2(3, 2)}."), "again"))
+o.append(lab(1070, 214, "처음 받은 이름", GRAY, 30))
+o.append(img("c-lockup-v2.svg", 1070, 262, 420, 125, alt="선으로 그린 이름"))
+o.append(hair(1070, 416, 754))
+o.append(lab(1070, 440, "다시 받은 시안 두 개", GR, 30, 3))
+o.append(img("r1-lockup.svg", 1070, 496, 560, 188, 3, "다시 받은 시안 하나", kind="rise"))
+o.append(img("r2-lockup.svg", 1070, 712, 560, 187, 3, "다시 받은 시안 둘", kind="rise", attrs=DELAY(200)))
+o.append(lab(L, 712, "먼저 npm install pretendard로 글꼴을 받아 둬요", INK, 32, 2, weight=500))
+wb, _ = whybox(["한글은 획이 많아서 선으로 그리면 간격이 어긋나기 쉬워요.", "글꼴을 도형으로 바꾸면 글꼴이 없는 컴퓨터에서도 똑같이 보여요."], 3)
+o.append(wb)
+W("redo", o, "다시 부탁할 때는 방향 한 줄과 글꼴 한 줄을 더 적어요. 방향에는 색을 얼마나 쓸지, 도형을 몇 개 쓸지처럼 그림으로 옮길 수 있는 말을 적어요. 글꼴은 이미 잘 만들어진 것을 쓰게 해요. 도형으로 바꾼다는 말은 글자를 그림으로 만든다는 뜻이에요. 프리텐다드는 5파트에서 화면 글꼴로도 쓰니 여기서 먼저 설치해요. 오른쪽 위는 처음 받은 이름이고 아래 두 개는 이 문장으로 받은 시안이에요. 글자부터 단단해졌어요. 이 부탁에는 57초가 걸렸어요. 끝에 시안 두 개를 앱 아이콘과 가로 로고까지 만들고 멈춰 달라는 말이 더 있는데 화면에서는 줄였어요. 전체 문장은 README에 있어요.")
+
+DIRS = [("글자 로고", "이름이 주인공"), ("캐릭터", "표정이 있는 얼굴"), ("도형", "겹치는 색"), ("손끝", "누르는 동작"), ("흑백과 점 하나", "차분하고 또렷하게"), ("통통한 글씨", "밝고 장난스럽게")]
+VR = {1: 2.696, 2: 2.551, 3: 3.106, 4: 2.985, 5: 2.809, 6: 2.738, 7: 2.952, 8: 2.764, 9: 3.025, 10: 3.132, 11: 3.601, 12: 2.419}
+o = [sec("twelve")] + head(EB[3], "방향을 바꿔 가며 받으면 고를 것이 생겨요", EC[3])
+CW2 = 288
+EDGE = "outline:2px solid #DCD8CE;outline-offset:-2px;"   # 9 has a pale ground
+for i, (t_, d_) in enumerate(DIRS):
+    x = L + i * CW2
+    o.append(lab(x + 4, 196, t_, OR, 32, i // 2 + 1 if i else 1))
+    o.append(lab(x + 4, 240, d_, SUB, 25, i // 2 + 1 if i else 1, weight=500))
+    for j in range(2):
+        n = i * 2 + j + 1
+        y = 296 + j * 304
+        od = i // 2 + 1
+        o.append(img(f"v{n}-icon.svg", x + 4, y, 180, 180, od, f"시안 {n}번", attrs=DELAY(i % 2 * 160 + j * 80), iid=f"tw{n}", style="border-radius:40px;" + EDGE * (n == 9)))
+        o.append(lab(x + 200, y + 4, str(n), INK, 40, od, weight=900, kind="fade"))
+        hh = min(68, 236 / VR[n])
+        o.append(img(f"v{n}-lockup.svg", x + 4, y + 192 + (68 - hh) / 2, hh * VR[n], hh, od, f"시안 {n}번 로고", kind="fade"))
+o.append(box(4, L + 4 * CW2 - 14, 296 + 304 - 14, 282, 290, GR, 6, 28))
+o.append(caption("크기와 자리를 똑같이 맞춰서 한 장에 놓아야 로고끼리 비교돼요.", 920, 4))
+W("twelve", o, "방향을 여섯 가지로 바꿔 두 개씩 받았더니 서로 다른 로고 열두 개가 나왔어요. 브리프는 모두 같아요. 바뀐 것은 방향을 적은 한 줄과 고르게 해 준 글꼴이에요. 같은 서비스도 방향에 따라 장난스럽게도, 차분하게도 보여요. 비교할 때는 아이콘 크기를 맞추고 한 장에 모아 번호를 붙여요. 번호가 있으면 팀에서 4번 모양에 9번 색처럼 말하기 쉬워요. 우리는 10번을 골랐어요. 다음 장에서 까닭을 봐요. 방향마다 새 대화로 부탁했고, 한 번에 2분에서 4분쯤 걸렸어요. 여기서는 무료 글꼴 여러 개를 폴더에 넣어 주고 AI가 고르게 했어요. 수업에서는 팀마다 방향 두 개면 충분해요.")
+
+o = [sec("pick")] + head(EB[3], "10번과 나머지를 같은 조건으로 줄 세워요", EC[3])
+PK = [(10, "둘 다 남아요", GR, "이름이 없으면 ㄱ처럼 보여요"), (4, "둘 다 남아요", GR, "10번보다 장난스러워요"), (1, "작으면 글자가 빽빽해요", OR, "콕으로 읽기 어려워요"), (5, "흑백에서 색이 비슷해요", OR, "겹친 색이 이 로고의 재미예요"), (11, "작으면 표정이 사라져요", RED, "친근함이 얼굴에서 나와요")]
+XW = 316
+for t_, y in [("원래", 262), ("16px", 460), ("흑백", 658)]:
+    o.append(lab(L, y + 46, t_, GRAY, 30))
+o.append(f'<div style="position:absolute;left:{L + 130}px;top:196px;width:{XW - 12}px;height:730px;background:#FFFFFF;border-radius:20px;box-shadow:{SH_HERO}"></div>')
+for i, (n, v_, c_, d_) in enumerate(PK):
+    x = L + 150 + i * XW
+    o.append(lab(x, 208, f"{n}번", GR if n == 10 else INK, 34, weight=900))
+    o.append(img(f"v{n}-icon.svg", x, 264, 176, 176, alt=f"시안 {n}번", style="border-radius:39px"))
+    o.append(f'<img{bi("pop", 1)}{DELAY(i * 100)} src="{uri(f"px16-v{n}-icon.png")}" alt="16px로 줄인 {n}번" style="position:absolute;left:{x}px;top:460px;width:176px;height:176px;image-rendering:pixelated;display:block">')
+    o.append(img(f"v{n}-icon.svg", x, 656, 176, 176, 2, f"흑백으로 바꾼 {n}번", attrs=DELAY(i * 100), style="border-radius:39px;filter:grayscale(1)"))
+    o.append(p(f"position:absolute;left:{x}px;top:846px;width:{XW - 20}px;font-size:28px;font-weight:700;line-height:1.35;color:{c_};white-space:nowrap", v_, bi("rise", 3) + DELAY(i * 100)))
+    o.append(p(f"position:absolute;left:{x}px;top:886px;width:{XW - 40}px;font-size:21px;line-height:1.35;color:{SUB};white-space:nowrap", d_, bi("rise", 3) + DELAY(i * 100)))
+o.append(caption("둘이 남으면 팀이 정해요. 모임콕은 더 또렷한 10번을 골랐어요.", 952, 4, w=1500))
+W("pick", o, "번호를 정하기 전에 후보를 같은 크기, 같은 조건으로 줄 세워요. 10번을 맨 앞에 두고, 느낌이 서로 다른 네 개를 비교 상대로 놓았어요. 가운데 줄은 16칸으로 줄인 뒤 11배 키운 모습이에요. 1번은 획이 많아서 콕으로 읽기 어렵고, 11번은 눈과 입이 흩어져요. 아래 줄은 색을 뺀 모습이에요. 5번은 겹친 색끼리 비슷해져서 재미가 줄어요. 10번과 4번은 두 조건에서 모두 모양이 남아요. 여기까지가 테스트로 거르는 일이고, 남은 둘 가운데 고르는 일은 팀이 해요. 우리는 브리프의 또렷한이라는 말에 맞고 포인트 색이 하나뿐인 10번을 골랐어요. 다정한을 더 중요하게 보는 팀이라면 4번을 골라도 돼요. 10번에는 약점도 있어요. 이름 없이 보면 ㅋ보다 ㄱ이나 추상 도형으로 읽힐 수 있다고 AI가 적었어요. 그래서 처음에는 그림 옆에 이름을 꼭 붙여요.")
+
+TRY_JS = """
+const $ = id => sec.querySelector('#' + id);
+const show = n => {
+  const b = $('ty-b' + n);
+  $('ty-img').src = b.dataset.shot;
+  $('ty-name').textContent = n + '번';
+  for (let i = 1; i <= 12; i++) $('ty-b' + i).style.outline = i === n ? '6px solid #2459C9' : 'none';
+};
+for (let i = 1; i <= 12; i++) $('ty-b' + i).addEventListener('click', ev => { ev.stopPropagation(); ev.currentTarget.blur(); show(i); });
+return { enter() { show(7); } };
+"""
+o = [sec("tryon")] + head(EB[3], "로고만 보지 말고 화면에 넣어서 비교해요", EC[3])
+for x, t_, i_, n in [(L, "10번", "", 10), (984, "7번", ' id="ty-img"', 7)]:
+    o.append(p(f"position:absolute;left:{x}px;top:200px;width:400px;font-size:36px;font-weight:900;line-height:1.35;color:{GR if n == 10 else BL}", t_, ' id="ty-name"' if n == 7 else ""))
+    o.append(panel(x, 258, 840, 473, f'<img{i_} src="{uri(f"s{n}.png")}" alt="{n}번 로고를 넣은 화면" style="position:absolute;left:0;top:0;width:840px;height:473px;display:block">', f"ty-p{n}", color="#FFFFFF"))
+o.append(p(f"position:absolute;left:{L}px;top:764px;width:1100px;font-size:32px;font-weight:700;line-height:1.35;color:{BL}", "아이콘을 누르면 오른쪽 화면이 그 로고로 바뀌어요"))
+for i in range(12):
+    n = i + 1
+    ol = "outline:6px solid #2459C9;" if n == 7 else ""
+    o.append(f'<button id="ty-b{n}" data-shot="{uri(f"s{n}.png")}" aria-label="{n}번 보기" style="position:absolute;left:{L + i * 146}px;top:830px;width:112px;height:112px;padding:0;border:0;border-radius:25px;overflow:hidden;cursor:pointer;background:none;outline-offset:4px;{ol}"><img src="{uri(f"v{n}-icon.svg")}" alt="" style="width:112px;height:112px;display:block;border-radius:25px;{EDGE * (n == 9)}"></button>')
+    o.append(p(f"position:absolute;left:{L + i * 146}px;top:954px;width:112px;font-size:26px;font-weight:700;line-height:1.3;text-align:center;color:{GR if n == 10 else SUB}", str(n)))
+o.append(f'<script type="text/slide-js">{TRY_JS}</script>')
+W("tryon", o, "로고는 혼자 있을 때와 화면에 들어갔을 때 느낌이 달라서, 마지막에는 우리 화면에 넣어 봐요. 아래 아이콘을 누르면 오른쪽 화면이 바뀌어요. 왼쪽은 10번으로 고정돼 있어요. 바꾼 것은 로고 파일, 대표색, 글자 색뿐이고 나머지 코드는 같아요. 버튼 색을 정하기 쉬운 로고와 어려운 로고를 찾아보게 해 주세요. 색이 여러 개인 5번과 6번은 어떤 색을 버튼에 쓸지부터 정해야 해요. 3번은 버튼 글자가 덜 또렷해요. 열두 화면 모두 Next.js 예제에 로고를 넣고 실제로 찍었어요. PDF에서는 누를 수 없고 7번 화면만 보여요. 우리 팀도 후보가 둘 남으면 이렇게 넣어 보고 정해요.")
 
 # =====================================================================================================
 # part 5
 # =====================================================================================================
 o = [sec("kit")] + head(EB[4], "모양이 정해지면 파일로 뽑아 달라고 해요", EC[4])
 o.append(p(f"position:absolute;left:{L}px;top:216px;width:700px;padding:26px 34px;border-radius:32px 32px 8px 32px;background:{INK};font-size:31px;font-weight:500;line-height:1.6;color:#FFFFFF",
-           "이 모양으로 확정할게. 대표색 하나와 보조색 하나를 고르고 이유를 말해 줘. 화면 글꼴은 Pretendard로 할게. brand/kit 폴더에 로고 SVG, 파비콘, icon.png(512x512), <span style=\"white-space:nowrap\">opengraph-image.png(1200x630)</span>를 만들어 줘. 색, 글꼴, 여백, 하지 말 것은 brand/kit/brand.md로 정리해 줘."))
-KF = [("logo-light.svg", "밝은 바탕에 놓을 로고"), ("logo-dark.svg", "어두운 바탕에 놓을 로고"), ("icon.png", "브라우저 탭과 앱 아이콘"), ("opengraph-image.png", "링크를 보내면 뜨는 공유 카드"), ("brand.md", "한 쪽짜리 브랜드 규칙")]
+           "두 번째 시안으로 확정할게. 대표색 하나와 보조색 하나를 고르고 이유를 말해 줘. 화면 글꼴은 Pretendard로 할게. brand/kit 폴더에 로고 SVG, 파비콘, icon.png(512x512), <span style=\"white-space:nowrap\">opengraph-image.png(1200x630)</span>를 만들어 줘. 색, 글꼴, 여백, 하지 말 것은 brand/kit/brand.md로 정리해 줘."))
+KF = [("logo-on-white.svg", "밝은 바탕에 놓을 로고"), ("logo-on-dark.svg", "어두운 바탕에 놓을 로고"), ("icon.png", "브라우저 탭과 앱 아이콘"), ("opengraph-image.png", "링크를 보내면 뜨는 공유 카드"), ("brand.md", "한 쪽짜리 브랜드 규칙")]
 o.append(lab(880, 216, "brand/kit/", GR, 36, mono=True))
 for i, (f_, d_) in enumerate(KF):
     y = 280 + i * 116
@@ -761,11 +845,11 @@ for i, (f_, d_) in enumerate(KF):
              + p(f"position:absolute;left:0;top:32px;font-family:{MONO};font-size:31px;font-weight:700;line-height:1.5;color:{INK};white-space:nowrap", f_)
              + p(f"position:absolute;left:460px;top:33px;font-size:31px;line-height:1.5;color:{SUB};white-space:nowrap", d_) + '</div>')
 o.append(hair(880, 280 + 5 * 116, 944))
-o.append(img("logo-light.svg", L + 20, 728, 330, 86, 1))
+o.append(img("logo-light.svg", L + 6, 706, 358, 130, 1))
 o.append(f'<div{bi("fade", 1)} style="position:absolute;left:{L + 390}px;top:706px;width:310px;height:130px;background:{NIGHT};border-radius:16px"></div>')
-o.append(img("logo-dark.svg", L + 420, 739, 250, 65, 1))
-o.append(caption("받은 파일은 크게 열어 봐요. 우리 로고도 처음에는 ㅋ 꼬리 끝이 잘려 있었어요.", 910, 2))
-W("kit", o, "모양을 정한 뒤에야 색과 파일을 부탁해요. 순서를 바꾸면 모양을 고칠 때마다 파일을 전부 다시 만들어요. 로고는 밝은 바탕용과 어두운 바탕용 두 벌이 필요해요. 남색 글자가 어두운 바탕에서는 안 보이기 때문이에요. icon.png와 opengraph-image.png는 Next.js가 정해 둔 이름이라 그대로 적었어요. brand.md는 다음 장에서 쓸 색과 글꼴, 하지 말 것을 적은 문서예요. 받은 로고를 크게 열어 보니 ㅋ 꼬리 끝이 잘려 있어서, 잘리지 않게 고쳐 달라고 한 번 더 부탁했어요. 화면의 로고는 고친 뒤 모습이에요. 파비콘 파일 두 개도 같이 나왔는데 화면에는 줄였어요. 부탁 문장도 조금 줄여 옮겼고, 전체는 README에 있어요.", ("p5", "서비스에 넣기"))
+o.append(img("logo-dark.svg", L + 402, 720, 281, 102, 1))
+o.append(caption("함께 온 설명도 읽어요. 주홍 버튼에는 먹색 글자가 더 잘 읽힌다고 알려 줬어요.", 910, 2))
+W("kit", o, "모양을 정한 뒤에야 색과 파일을 부탁해요. 순서를 바꾸면 모양을 고칠 때마다 파일을 전부 다시 만들어요. 로고는 밝은 바탕용과 어두운 바탕용 두 벌이 필요해요. 먹색 글자가 어두운 바탕에서는 안 보이기 때문이에요. 두 번째 시안이라고 적은 까닭은 10번이 그 대화에서 두 번째로 나온 시안이라서예요. icon.png와 opengraph-image.png는 Next.js가 정해 둔 이름이라 그대로 적었어요. brand.md는 다음 장에서 쓸 색과 글꼴, 하지 말 것을 적은 문서예요. 받은 로고는 크게 열어서 끝이 잘린 곳이 없는지도 봐요. 그림만 있는 로고 두 개와 파비콘 두 개도 같이 나왔는데 화면에는 줄였어요. 파일 이름은 실행할 때마다 조금 달라요. 부탁 문장도 조금 줄여 옮겼고, 전체는 README에 있어요.", ("p5", "서비스에 넣기"))
 
 o = [sec("place")] + head(EB[4], "Next.js에서는 정해진 이름으로 놓으면 끝나요", EC[4])
 TRX = [("app/", INK, 0, None), ("favicon.ico", RED, 1, "지워요"), ("icon.png", GR, 1, "탭 아이콘"), ("opengraph-image.png", GR, 1, "공유 카드"), ("layout.tsx", GRAY, 1, None), ("public/", INK, 0, None), ("logo.svg", GR, 1, "화면 머리에 넣을 로고")]
@@ -789,7 +873,7 @@ W("place", o, "Next.js는 app 폴더에서 icon과 opengraph-image라는 이름�
 
 o = [sec("css")] + head(EB[4], "색과 글꼴은 globals.css에서 한 번만 바꿔요", EC[4])
 A_ = Term([("d", "/* app/globals.css */"), ("o", ":root {"), ("o", "  --foreground: #171717;", f"  --foreground: {tok('fg1', '#171717')};"), ("o", "}"), ("o", "@theme inline {"), ("o", "  --color-foreground: var(--foreground);"), ("o", "}"), ("o", "body {"), ("o", "  font-family: Arial, sans-serif;", f"  font-family: {tok('ff1', 'Arial')}, sans-serif;"), ("o", "}")], L, 210, 30, w=1010, tid="css-a", attrs=MORPH_FROM())
-B_ = Term([("d", "/* app/globals.css */"), ("o", ":root {"), ("o", "  --foreground: #1E2140;", f"  --foreground: {tok('fg2', '#1E2140', 'color:#A9B5FF')};"), ("o", "  --main: #D93D26;", f"  {tok('mn', '--main: #D93D26', 'color:#FFB4A6')};"), ("o", "}"), ("o", "@theme inline {"), ("o", "  --color-foreground: var(--foreground);"),
+B_ = Term([("d", "/* app/globals.css */"), ("o", ":root {"), ("o", "  --foreground: #141414;", f"  --foreground: {tok('fg2', '#141414', 'color:#C9D3FF')};"), ("o", "  --main: #FF4B26;", f"  {tok('mn', '--main: #FF4B26', 'color:#FFB4A6')};"), ("o", "}"), ("o", "@theme inline {"), ("o", "  --color-foreground: var(--foreground);"),
            ("o", "  --color-main: var(--main);", f"  {tok('cm', '--color-main: var(--main)', 'color:#FFB4A6')};"), ("o", "}"), ("o", "body {"), ("o", '  font-family: "Pretendard Variable", sans-serif;', f"  font-family: {tok('ff2', '&quot;Pretendard Variable&quot;', 'color:#7FD18B')}, sans-serif;"), ("o", "}")], L, 210, 30, w=1010, tid="css-b", attrs=MORPH(1, "css-a"))
 A_.h = B_.h   # same box, so only the changed pieces move
 o.append(A_.html())
@@ -797,7 +881,7 @@ o.append(B_.html())
 RX_ = 1160
 o.append(lab(RX_, 214, "화면에서는", GRAY, 28, 2))
 o.append(lab(RX_, 258, "bg-main", MAIN, 40, 2, mono=True))
-o.append(p(f"position:absolute;left:{RX_}px;top:326px;width:320px;height:84px;border-radius:16px;background:{MAIN};font-size:32px;font-weight:700;line-height:84px;text-align:center;color:#FFFFFF;font-family:Pretendard,{SANS}", "되는 날 찍기", bi("pop", 2)))
+o.append(p(f"position:absolute;left:{RX_}px;top:326px;width:320px;height:84px;border-radius:16px;background:{MAIN};font-size:32px;font-weight:700;line-height:84px;text-align:center;color:{NIGHT};font-family:Pretendard,{SANS}", "되는 날 찍기", bi("pop", 2)))
 o.append(lab(RX_, 468, "글꼴은 한 번 설치하고", GRAY, 28, 3))
 t2 = Term([("$", "", "npm install pretendard", "npm install pretendard")], RX_, 512, 28, w=664, tid="npm", bar=False, attrs=bi("rise", 3))
 t2.rows = [("$", "$ npm install pretendard", '<span style="color:#8FB3FF">$</span> npm install pretendard', TCOL["y"])]
@@ -806,7 +890,7 @@ o.append(lab(RX_, 624, "layout.tsx 맨 위에서 불러와요", GRAY, 28, 3))
 o.append(p(f"position:absolute;left:{RX_}px;top:668px;width:664px;font-family:{MONO};font-size:25px;font-weight:700;line-height:1.55;color:{INK};background:#ECEAE3;border-radius:14px;padding:18px 24px", 'import "pretendard/dist/web/<br>variable/pretendardvariable-<br>dynamic-subset.css";', bi("rise", 3)))
 wb, _ = whybox(["bg-blue-600을 화면마다 적으면 색을 바꿀 때 전부 찾아야 해요. bg-main으로 적으면 한 줄만 고쳐요."], 3)
 o.append(wb)
-W("css", o, "brand.md의 색과 글꼴을 globals.css에 한 번만 옮겨 적어요. :root에 --main을 만들고 @theme inline에 이어 주면 Tailwind에서 bg-main, text-main을 쓸 수 있어요. 그다음 화면의 bg-blue-600 같은 이름을 bg-main으로 바꿔요. create-next-app이 넣어 둔 어두운 화면용 색 규칙은 예제에서 지웠어요. 남겨 두면 어두운 설정을 쓰는 컴퓨터에서 바탕이 까맣게 바뀌어요. Tailwind를 쓰지 않는 팀은 var(--main)으로 바로 불러요. import 문장은 길어서 화면에서 세 줄로 나눴지만 실제로는 한 줄이에요. 한 줄로 된 문장은 README에 있어요. 쓴 버전은 pretendard 1.3.9, Tailwind CSS 4.3.3이에요.")
+W("css", o, "brand.md의 색과 글꼴을 globals.css에 한 번만 옮겨 적어요. :root에 --main을 만들고 @theme inline에 이어 주면 Tailwind에서 bg-main, text-main을 쓸 수 있어요. 그다음 화면의 bg-blue-600 같은 이름을 bg-main으로 바꿔요. 주홍 바탕에서는 먹색 글자가 잘 읽혀서 버튼의 text-white는 지웠어요. create-next-app이 넣어 둔 어두운 화면용 색 규칙은 예제에서 지웠어요. 남겨 두면 어두운 설정을 쓰는 컴퓨터에서 바탕이 까맣게 바뀌어요. Tailwind를 쓰지 않는 팀은 var(--main)으로 바로 불러요. import 문장은 길어서 화면에서 세 줄로 나눴지만 실제로는 한 줄이에요. 한 줄로 된 문장은 README에 있어요. 쓴 버전은 pretendard 1.3.9, Tailwind CSS 4.3.3이에요.")
 
 o = [sec("result")] + head(EB[4], "같은 화면인데 이제 우리 서비스로 보여요", EC[4])
 RW, RH = 1180, 60 + round(1180 * 1080 / 1920)
@@ -850,7 +934,7 @@ W("rights", o, "로고를 만들었다고 바로 우리 것이 되는 건 아니
 
 o = [sec("trouble")] + head(EB[5], "막히면 여기부터 봐요", EC[5])
 TR_ = [("‘직접 만들어 볼 수 있게’가 떠요", "튜터가 Level1이에요", "/level 2로 올리고 다시 켜요"), ("뻔한 그림만 나와요", "하는 일이 두루뭉술해요", "서비스만의 동작 하나를 브리프에 더해요"),
-       ("한글이 어색해요", "AI가 글자를 선으로 그렸어요", "이름만 프리텐다드로 바꿔 달라고 해요"), ("탭 아이콘이 안 바뀌어요", "favicon.ico가 남았어요", "지우고 탭을 닫았다가 다시 열어요"),
+       ("한글이 어색해요", "AI가 글자를 선으로 그렸어요", "프리텐다드를 도형으로 바꿔 달라고 해요"), ("탭 아이콘이 안 바뀌어요", "favicon.ico가 남았어요", "지우고 탭을 닫았다가 다시 열어요"),
        ("로고 끝이 잘려 보여요", "SVG의 틀이 그림보다 작아요", "잘린 곳을 짚어서 고쳐 달라고 해요"), ("그림을 확인 못 했다고 해요", "파이썬이나 크롬이 없어요", "SVG를 브라우저로 열어 직접 봐요")]
 for x, t_ in [(L, "보이는 것"), (L + 560, "까닭"), (L + 1130, "할 일")]:
     o.append(lab(x, 214, t_, GRAY, 28))
@@ -860,7 +944,7 @@ for i, (a_, b_, c_) in enumerate(TR_):
     for x, w_, t_, s_ in [(L, 540, a_, f"font-weight:700;color:{RED}"), (L + 560, 550, b_, f"color:{SUB}"), (L + 1130, 598, c_, f"font-weight:700;color:{INK}")]:
         o.append(p(f"position:absolute;left:{x}px;top:{y + 31}px;width:{w_}px;font-size:32px;line-height:1.4;white-space:nowrap;{s_}", t_, bi("rise", 1) + DELAY(i * 110)))
 o.append(hair(L, 266 + 6 * 108, 1728))
-W("trouble", o, "막혔을 때 왼쪽에서 맞는 줄을 찾고 오른쪽을 해 봐요. 첫 줄이 가장 자주 나올 거예요. 튜터가 Level1이면 만들어 달라는 말을 돌려보내요. 수업에서 받은 코드로 Level2로 올려요. 두 번째는 브리프 문제예요. 모임콕은 되는 날을 콕콕 찍는다는 동작이 그림이 됐어요. 세 번째는 스킬이 한글 글자 그리는 법까지는 알려 주지 않아서 생겨요. 이름을 직접 그리지 말고 프리텐다드 글자를 도형으로 바꿔 달라고 하면 돼요. 네 번째는 브라우저가 예전 아이콘을 기억하고 있어서 그럴 때도 있어요. 다섯 번째는 우리 로고에서도 생긴 일이에요. 여섯 번째도 처음 실행했을 때 실제로 나온 말이에요. 파일은 만들어져 있으니 직접 열어 보면 돼요.")
+W("trouble", o, "막혔을 때 왼쪽에서 맞는 줄을 찾고 오른쪽을 해 봐요. 첫 줄이 가장 자주 나올 거예요. 튜터가 Level1이면 만들어 달라는 말을 돌려보내요. 수업에서 받은 코드로 Level2로 올려요. 두 번째는 브리프 문제예요. 모임콕은 되는 날을 콕콕 찍는다는 동작이 그림이 됐어요. 세 번째는 스킬이 한글 글자 그리는 법까지는 알려 주지 않아서 생겨요. 4파트에서 한 것처럼 프리텐다드 글자를 도형으로 바꿔 달라고 하면 돼요. 네 번째는 브라우저가 예전 아이콘을 기억하고 있어서 그럴 때도 있어요. 다섯 번째는 처음 고친 로고에서 실제로 생긴 일이에요. 여섯 번째도 처음 실행했을 때 실제로 나온 말이에요. 파일은 만들어져 있으니 직접 열어 보면 돼요.")
 
 o = [f'<section id="wrap" data-transition="fade" style="background:{BG};color:{INK};font-family:{SANS};font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">',
      f'<h2 style="position:absolute;left:{L}px;top:80px;font-size:60px;font-weight:700;line-height:1.15;color:{INK}">오늘 남길 것 네 가지</h2>']
@@ -883,7 +967,7 @@ W("wrap", o, "오늘이 끝나면 팀마다 파일 네 묶음이 남아요. 발�
 # ---------- toc ----------
 page = {sid: i + 1 for i, sid in enumerate(ORDER)}
 PT_ = [("왜 필요한가", "한 줄 부탁과 브리프의 차이, 여섯 단계", "why", "map"), ("브랜딩 기초 여섯 가지", "브랜드, 브리프, 종류, 테스트, 색과 글꼴, 파일", "brand", "files"), ("AI에게 시안 받기", "brand 폴더, 스킬이란, 설치, 부탁 문장, 흑백 시안 세 개", "folder", "no-skill"),
-       ("고르고 고치기", "네 가지 테스트 표, 콕 집어 말하기", "choose", "tradeoff"), ("서비스에 넣기", "탭 아이콘, 공유 카드, 색과 글꼴", "kit", "result"), ("조심할 것과 정리", "상표와 저작권, 막힐 때, 남길 것", "rights", "wrap")]
+       ("고르고 고치기", "네 가지 테스트, 콕 집어 말하기, 시안 열두 개 비교", "choose", "tryon"), ("서비스에 넣기", "탭 아이콘, 공유 카드, 색과 글꼴", "kit", "result"), ("조심할 것과 정리", "상표와 저작권, 막힐 때, 남길 것", "rights", "wrap")]
 t = [f'<section id="toc" data-transition="fade" style="background:{BG};color:{INK};font-family:{SANS};word-break:keep-all;padding:96px;display:flex;flex-direction:column">',
      f'<h2 style="position:absolute;left:{L}px;top:80px;font-size:60px;font-weight:700;line-height:1.15;color:{INK}">오늘의 순서</h2>']
 for i, (h_, s_, a, b) in enumerate(PT_):

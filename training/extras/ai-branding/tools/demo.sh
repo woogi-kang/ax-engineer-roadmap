@@ -56,6 +56,15 @@ ask concepts my-team-app "$(sid questions)" "1번은 (가)야. 각자 되는 날
 ask vague my-team-app "$(sid concepts)" "C로 할게. 더 예쁘게 고쳐 줘."
 ask fix my-team-app "$(sid concepts)" "C로 할게. 그런데 ㅋ이 아니라 ㄱ이나 숫자 7로 읽혀. 가운데 점을 짧은 가로획으로 바꿔서 ㅋ으로 읽히게 해 줘. 획 굵기와 둥근 끝은 그대로 두고, 고치기 전과 후를 16px, 32px, 128px로 나란히 보여 줘."
 
-# Slide 27
+# The first logo's files. The deck no longer shows them, but slide 36 uses the clipped end it had
 ask kit my-team-app "$(sid fix)" "이 모양으로 확정할게. 이름은 A처럼 ㅗ에 점을 찍은 글자로 붙여 줘. 대표색 하나와 보조색 하나를 고르고 이유를 말해 줘. 화면 글꼴은 Pretendard로 할게. brand/kit 폴더에 로고 SVG(흰 바탕용, 어두운 바탕용), 파비콘, icon.png(512x512), opengraph-image.png(1200x630)를 만들어 줘. 마지막으로 색, 글꼴, 로고 둘레 여백, 하지 말 것을 한 쪽짜리 brand/kit/brand.md로 정리해 줘."
 ask clip my-team-app "$(sid kit)" "brand/kit/logo-light.svg를 크게 열어 보니 ㅋ 꼬리의 둥근 아래 끝이 잘려 있어. logo-light.svg와 logo-dark.svg 모두 잘리지 않게 고쳐 줘. 모양과 색은 그대로 둬."
+
+# Slide 27: ask again with a direction and a real font (npm install pretendard in my-team-app first)
+ask redo my-team-app - "brand/brief.md를 읽고 로고 시안을 brand 폴더에 새로 만들어 줘.
+방향은 흑백에 가깝게, 차분하고 세련되게. 굵은 도형 하나에 포인트 색 하나만 써 줘.
+이름은 손으로 그리지 말고 node_modules/pretendard에 있는 글꼴을 도형(path)으로 바꿔 줘.
+이 방향으로 서로 다른 시안 두 개를 앱 아이콘과 가로 로고까지 만들고 멈춰 줘."
+
+# Slides 28 to 31: the twelve options and the files of number 10 came from --model opus with free fonts in brand/fonts.
+# The six directions and the exact prompts are in tools/demo-output.md.
