@@ -28,9 +28,9 @@ type Item = { q: ViewQ; part: number };
 /**
  * 확인 문제를 한 문제씩 풀어요. 고르면 바로 맞았는지와 해설이 나오고, 다음 문제로 넘어가요.
  * 다 풀면 틀린 문제만 모아 다시 풀 수 있어요. 고른 답은 이 화면에만 있고 어디에도 저장하지 않아요.
- * 키보드: 1~4로 고르고 Enter로 다음 문제.
+ * 키보드: 1~4로 고르고 Enter로 다음 문제. 문제가 화면에 보이면 초점이 어디에 있어도 들어요(글자를 치는 칸은 빼고).
  */
-export default function QuizBox({ parts, no }: { parts: ViewPart[]; no: string }) {
+export default function QuizBox({ parts }: { parts: ViewPart[] }) {
   const all = useMemo<Item[]>(() => parts.flatMap((p, part) => p.questions.map((q) => ({ q, part }))), [parts]);
   const [queue, setQueue] = useState<number[]>(() => all.map((_, i) => i));
   const [pos, setPos] = useState(0);
@@ -56,6 +56,23 @@ export default function QuizBox({ parts, no }: { parts: ViewPart[]; no: string }
   useEffect(() => {
     if (answered) next.current?.focus({ preventScroll: true });
   }, [answered]);
+
+  const digit = useRef<(e: KeyboardEvent) => void>(() => {});
+  useEffect(() => {
+    digit.current = (e) => {
+      const t = e.target instanceof HTMLElement ? e.target : null;
+      if (!item || answered || e.altKey || e.ctrlKey || e.metaKey || t?.isContentEditable || t?.closest("input, textarea, select")) return;
+      const r = card.current?.getBoundingClientRect();
+      if (!r?.height || r.bottom < 0 || r.top > innerHeight || !/^[1-9]$/.test(e.key) || Number(e.key) > item.q.choices.length) return;
+      e.preventDefault();
+      choose(Number(e.key) - 1);
+    };
+  });
+  useEffect(() => {
+    const on = (e: KeyboardEvent) => digit.current(e);
+    addEventListener("keydown", on);
+    return () => removeEventListener("keydown", on);
+  }, []);
 
   const move = (to: number) => {
     moved.current = true;
@@ -84,16 +101,7 @@ export default function QuizBox({ parts, no }: { parts: ViewPart[]; no: string }
   const partStart = (k: number) => queue.findIndex((i) => all[i].part === k);
 
   return (
-    <div
-      className="qz"
-      onKeyDown={(e) => {
-        if (e.target instanceof HTMLSelectElement || e.altKey || e.ctrlKey || e.metaKey) return;
-        if (item && !answered && /^[1-9]$/.test(e.key) && Number(e.key) <= item.q.choices.length) {
-          e.preventDefault();
-          choose(Number(e.key) - 1);
-        }
-      }}
-    >
+    <div className="qz">
       <div className="qz-top">
         <div className="qz-prog" aria-hidden="true">
           <i style={{ width: `${(Math.min(doneCount, queue.length) / queue.length) * 100}%` }} />
@@ -104,7 +112,7 @@ export default function QuizBox({ parts, no }: { parts: ViewPart[]; no: string }
         </span>
         {parts.length > 1 && round === 1 && (
           <label className="qz-jump">
-            <span className="sr-only">{no} 확인 문제 파트로 건너뛰기</span>
+            <span className="sr-only">다른 파트의 확인 문제로 건너뛰기</span>
             <select
               value={item ? item.part : ""}
               onChange={(e) => {

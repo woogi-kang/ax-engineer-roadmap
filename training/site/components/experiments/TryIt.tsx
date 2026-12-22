@@ -12,7 +12,7 @@ import { runAllGit, runGit, type GitExpect, type GitStart, type GitState, type G
 import GitView, { type GitPanel } from "./GitView";
 import TableView, { type Tbl } from "./TableView";
 import ReactView from "./ReactView";
-import { caseKey, fill, josa, type ReactData, type ReactFrame, type ReactStep, type Recorded } from "@/lib/react-scene";
+import { caseKey, fill, josa, lineOf, stepsOf, type ReactData, type ReactFrame, type ReactStep, type Recorded } from "@/lib/react-scene";
 
 type Question = { ask: string; options: string[]; answer: string; why: string };
 type Row = { name: string; value: string };
@@ -129,12 +129,12 @@ function codeFrames(data: CodeData, painted: string[]): Frame[] {
 
 /** 조건 하나의 단계들. 한 번 더(again)가 있으면 맨 끝에 붙어 나와요. */
 function reactFrames(data: ReactData, set: Record<string, string>, recorded: ReactFrame[], lines: string[]): Frame[] {
-  const steps: ReactStep[] = data.again ? [...data.steps, data.again] : data.steps;
+  const steps: ReactStep[] = [...stepsOf(data, set), ...(data.again ? [data.again] : [])];
   const start: Frame = { label: "시작", note: data.intro, react: { now: recorded[0], lines, line: 0 } };
   return [start, ...steps.map((s, i) => {
     const now = recorded[i + 1];
     const prev = recorded[i];
-    return { label: fill(s.label, set, now, prev), note: fill(s.note, set, now, prev), react: { now, prev, lines, line: s.line ?? (typeof s.at === "number" ? s.at : 0) } };
+    return { label: fill(s.label, set, now, prev), note: fill(s.note, set, now, prev), react: { now, prev, lines, line: lineOf(s, set) } };
   })];
 }
 
@@ -347,6 +347,7 @@ function Options({ q, pick, onPick }: { q: Question; pick: string; onPick: (v: s
 /** 수업 하나의 장면 묶음. 장면이 둘 이상이면 위에서 골라요. */
 export default function TryIt({ scenes }: { scenes: TryScene[] }) {
   const [at, setAt] = useState(0);
+  const [done, setDone] = useState<Record<number, string[]>>({}); // 장면마다 끝까지 본 조건
   const names = scenes.map((s) => (s.data.scene === "react" && s.data.name) || s.data.title);
   return (
     <section id="interactive" aria-labelledby="experiment-title" className="tt">
@@ -360,12 +361,12 @@ export default function TryIt({ scenes }: { scenes: TryScene[] }) {
           ))}
         </div>
       )}
-      <Scene key={at} {...scenes[at]} />
+      <Scene key={at} {...scenes[at]} done={done[at] ?? []} onDone={(k) => setDone((d) => (d[at]?.includes(k) ? d : { ...d, [at]: [...(d[at] ?? []), k] }))} />
     </section>
   );
 }
 
-function Scene({ data, painted, recorded }: TryScene) {
+function Scene({ data, painted, recorded, done, onDone }: TryScene & { done: string[]; onDone: (key: string) => void }) {
   const rx = data.scene === "react" ? data : null;
   const [set, setSet] = useState<Record<string, string>>(rx?.cases[0].set ?? {});
   const kase = rx?.cases.find((c) => caseKey(rx, c.set) === caseKey(rx, set));
@@ -373,15 +374,15 @@ function Scene({ data, painted, recorded }: TryScene) {
   const all = useMemo(() => (rx ? reactFrames(rx, set, recorded![now], painted.cases![now]) : []), [rx, set, now, recorded, painted]);
   const base = useMemo(
     () =>
-      data.scene === "react" ? all.slice(0, data.steps.length + 1) : data.scene === "terminal" ? termFrames(data) : data.scene === "git" ? gitFrames(data) : data.scene === "table" ? tableFrames(data) : codeFrames(data, painted.main),
-    [all, data, painted],
+      data.scene === "react" ? all.slice(0, stepsOf(data, set).length + 1) : data.scene === "terminal" ? termFrames(data) : data.scene === "git" ? gitFrames(data) : data.scene === "table" ? tableFrames(data) : codeFrames(data, painted.main),
+    [all, data, painted, set],
   );
   const [phase, setPhase] = useState<"predict" | "run">("predict");
   const [guess, setGuess] = useState(""); // 비어 있으면 예측 없이 바로 봤어요
   const [step, setStep] = useState(0);
   const [seen, setSeen] = useState(0); // 가장 멀리 가 본 단계
   const [again, setAgain] = useState("");
-  const [done, setDone] = useState<string[]>([]); // 끝까지 본 조건
+  const knobs = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const asking = useRef<HTMLHeadingElement>(null);
   const check = useRef<HTMLDivElement>(null);
@@ -422,18 +423,20 @@ function Scene({ data, painted, recorded }: TryScene) {
   const left = rx ? rx.cases.filter((c) => caseKey(rx, c.set) !== now && !done.includes(caseKey(rx, c.set))) : [];
   const termTitle = data.scene === "table" ? (data.lang === "sql" ? "psql" : "Python") : "터미널";
 
-  // 다음 조건으로 넘어가면 누른 버튼이 사라져요. 초점을 새 질문으로 옮겨요.
+  // 다음 조건으로 넘어가거나 처음으로 돌아가면 누른 버튼이 사라져요. 초점은 질문으로 옮기고, 화면은 바뀐 조건과 코드부터 보여 줘요.
   useEffect(() => {
     if (!jump.current) return;
     jump.current = false;
-    asking.current?.focus();
-  }, [set]);
+    asking.current?.focus({ preventScroll: Boolean(rx) });
+    if (rx) (knobs.current ?? stage.current)?.scrollIntoView({ block: "start" });
+  }, [set, phase, rx]);
 
   function go(i: number) {
     const to = Math.max(0, Math.min(last, i));
     setStep(to);
     setSeen((s) => Math.max(s, to));
-    if (rx && to >= base.length - 1) setDone((d) => (d.includes(now) ? d : [...d, now]));
+    if (rx && to >= base.length - 1) onDone(now);
+    if (to === 0) stage.current?.focus({ preventScroll: true }); // '이전' 버튼이 꺼지면 초점을 잃어요.
   }
   /** 화살표 키를 쓰게 초점을 옮겨요. React 장면은 길어서 그림의 맨 위가 고정 머리글 바로 아래에 오게 해요. */
   function toStage() {
@@ -462,6 +465,10 @@ function Scene({ data, painted, recorded }: TryScene) {
     setStep(0);
     setSeen(0);
     setAgain("");
+  }
+  function restart() {
+    jump.current = true;
+    reset();
   }
   function change(to: Record<string, string>, move = false) {
     jump.current = move;
@@ -497,9 +504,10 @@ function Scene({ data, painted, recorded }: TryScene) {
         <a href={`#slide-${data.slide}`}>슬라이드 {data.slide}쪽</a>
       </div>
       <p>{data.why}</p>
+      {rx && <p>{rx.intro}</p>}
 
-      {rx && (
-        <div className="rx-knobs">
+      {rx && rx.knobs.length > 0 && (
+        <div className="rx-knobs" ref={knobs}>
           {rx.knobs.map((k) => (
             <div key={k.id} role="group" aria-label={k.label}>
               <span className="rx-knob">{k.label}</span>
@@ -521,11 +529,12 @@ function Scene({ data, painted, recorded }: TryScene) {
         <li aria-current={reached ? "step" : undefined}>확인</li>
       </ol>
 
+      {/* 화살표 키는 그림이나 아래 버튼 어디에 초점이 있어도 들어요 */}
+      <div onKeyDown={key}>
       <div
         className={"tt-stage " + data.scene}
         ref={stage}
         tabIndex={phase === "run" ? 0 : -1}
-        onKeyDown={key}
         aria-label={phase === "run" ? "실행 화면. 왼쪽, 오른쪽 화살표로 단계를 넘겨요." : "시작 화면"}
       >
         <div className="tt-run">
@@ -551,8 +560,8 @@ function Scene({ data, painted, recorded }: TryScene) {
       </div>
 
       {phase === "predict" ? (
-        <div className="question">
-          <p className="tt-lead">{data.intro}</p>
+        <div className={rx ? "question rx-dock" : "question"}>
+          {!rx && <p className="tt-lead">{data.intro}</p>}
           <h3 ref={asking} tabIndex={-1}>{predict.ask}</h3>
           <Options q={predict} pick="" onPick={startRun} />
           <button type="button" className="link tt-skip" onClick={() => startRun("")}>
@@ -583,8 +592,9 @@ function Scene({ data, painted, recorded }: TryScene) {
                 </button>
               )}
               <span className="tt-count">{step} / {last}</span>
+              <span className="tt-keys" aria-hidden="true">← → 키로도 넘겨요</span>
             </div>
-            <button type="button" className="link" aria-label="처음부터" title="처음부터" onClick={reset}>
+            <button type="button" className="link" aria-label="처음부터" title="처음부터" onClick={restart}>
               <RotateCcw size={17} aria-hidden="true" />
             </button>
           </div>
@@ -615,7 +625,7 @@ function Scene({ data, painted, recorded }: TryScene) {
               )}
 
               {!finished ? (
-                <p className="tt-hint">{rx ? "끝까지 넘기면" : "마지막 줄까지 실행하면"} 조건을 바꾼 문제가 하나 더 나와요.</p>
+                (againQ || left.length > 0) && <p className="tt-hint">{rx ? "끝까지 넘기면" : "마지막 줄까지 실행하면"} 조건을 바꾼 문제가 하나 더 나와요.</p>
               ) : againQ ? (
                 <div className="tt-again">
                   <h3>한 번 더</h3>
@@ -637,6 +647,7 @@ function Scene({ data, painted, recorded }: TryScene) {
           )}
         </>
       )}
+      </div>
     </>
   );
 }

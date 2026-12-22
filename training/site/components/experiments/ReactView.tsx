@@ -1,8 +1,8 @@
-// React 장면의 오른쪽 그림이에요. 화면, 지금 함수 안의 값, 쌓인 요청, 불린 함수 네 칸 중 장면이 고른 것만 그려요.
+// React 장면의 오른쪽 그림이에요. 화면, 지금 함수 안의 값, 쌓인 부탁, 불린 함수 네 칸 중 장면이 고른 것만 그려요.
 // 값은 모두 실제 React를 돌려 기록한 것(content/experiments/recorded)이고, 앞 단계와 달라진 칸만 칠해요.
 import { josa, type Comp, type ReactFrame, type ReactPanel, type ScreenItem } from "@/lib/react-scene";
 
-type Row = { id: number; kind: "text" | "input" | "button"; text: string; buttons: string[] };
+type Row = ScreenItem & { buttons: string[] };
 
 /** 글자 옆에 붙은 버튼은 한 줄로 모아요. */
 function rowsOf(items: ScreenItem[]): Row[] {
@@ -45,13 +45,13 @@ function Screen({ now, prev }: { now: ReactFrame; prev?: ReactFrame }) {
           return (
             <li key={item.id} className={cls}>
               {item.kind === "input" ? (
-                <span className="rx-input"><span className="sr-only">검색창 </span>{item.text || <i>빈칸</i>}</span>
+                <span className="rx-input"><span className="sr-only">검색창 </span>{item.text || <i>{item.hint ?? "빈칸"}</i>}</span>
               ) : item.kind === "button" ? (
                 <span className="rx-btn">{item.text}</span>
               ) : (
                 <>
                   <span className="rx-text">{item.text}</span>
-                  {!gone && item.buttons.map((b) => <span className="rx-btn" key={b}>{b}</span>)}
+                  {!gone && item.buttons.map((b, i) => <span className="rx-btn" key={i}>{b}</span>)}
                 </>
               )}
               {cls === "new" && <em>새로 생김</em>}
@@ -131,7 +131,7 @@ function Comps({ now, prev }: { now: ReactFrame; prev?: ReactFrame }) {
   );
 }
 
-const CAPTION: Record<ReactPanel, string> = { screen: "화면", vars: "지금 함수 안의 값", queue: "React에 쌓인 요청", comps: "불린 함수와 React가 기억한 값" };
+const CAPTION: Record<ReactPanel, string> = { screen: "화면", vars: "지금 함수 안의 값", queue: "React에 쌓인 부탁", comps: "불린 함수와 React가 기억한 값" };
 const VIEW = { screen: Screen, vars: Vars, queue: Queue, comps: Comps };
 
 export default function ReactView({ now, prev, panels }: { now: ReactFrame; prev?: ReactFrame; panels: ReactPanel[] }) {

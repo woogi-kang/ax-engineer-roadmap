@@ -220,6 +220,8 @@
 #interactive button.right { background: var(--ok-s); color: var(--ok); border-color: var(--ok); opacity: 1; }
 #interactive button.wrong:disabled { opacity: 1; }
 #interactive .tt-ctl { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 14px; }
+#interactive .tt-keys { color: var(--mute); font-size: var(--fs-xs); margin-left: 4px; }
+@media (hover: none) { #interactive .tt-keys { display: none; } }
 #interactive .tt-count { color: var(--mute); font-size: var(--fs-ui); font-variant-numeric: tabular-nums; margin-left: 4px; }
 #interactive .tt-note { min-height: 3.4em; border-left: 3px solid var(--ac); padding-left: 12px; margin-top: 12px; }
 #interactive .tt-check { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
@@ -293,10 +295,13 @@
 
 #interactive .rx-pic .tt-vars tbody th { width: 1%; white-space: nowrap; }
 
-/* 장면이 화면보다 길면 버튼과 설명을 화면 아래에 붙여서 그림을 보면서 넘기게 해요. 좁은 화면에서는 지금 줄도 같이 보여 줘요. */
-#interactive :is(.tt-stage.react, .tt-check) { scroll-margin-top: 40px; } /* 탭 줄 높이. 머리글 높이는 html의 scroll-padding-top이 맡아요 */
+/* 장면이 화면보다 길면 질문, 버튼, 설명을 화면 아래에 붙여서 코드와 그림을 보면서 고르고 넘기게 해요. 좁은 화면에서는 지금 줄도 같이 보여 줘요. */
+#interactive :is(.rx-knobs, .tt-stage.react, .tt-check) { scroll-margin-top: 40px; } /* 탭 줄 높이. 머리글 높이는 html의 scroll-padding-top이 맡아요 */
 #interactive .rx-dock { position: sticky; bottom: 0; z-index: 2; margin-top: 12px; padding-bottom: 12px; background: var(--bg); border-top: 1px solid var(--line2); }
 #interactive .rx-dock .tt-note { min-height: 0; margin-top: 10px; }
+#interactive .rx-dock.question { margin-bottom: 0; }
+#interactive .rx-dock.question h3 { margin-top: 12px; }
+@media (max-height: 560px) { #interactive .rx-dock { position: static; } }
 #interactive .tt-check:focus:not(:focus-visible) { outline: none; }
 #interactive .rx-line { display: none; }
 @container (width <= 620px) {
@@ -340,7 +345,7 @@
 #interactive .rx-pic li.new em { color: var(--ok); }
 #interactive .rx-pic li.gone { color: var(--mute); }
 #interactive .rx-pic li.gone :is(.rx-text, .rx-name, .rx-state) { color: var(--mute); text-decoration: line-through; }
-#interactive .rx-pic li.gone em { color: var(--err); background: var(--err-s); }
+#interactive .rx-pic li.gone em { color: var(--err); border: 1px solid currentColor; }
 #interactive h3:focus { outline: none; }
 #interactive h3:focus-visible { outline: 2px solid var(--ac); outline-offset: 3px; border-radius: var(--r-s); }
 

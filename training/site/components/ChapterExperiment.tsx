@@ -26,11 +26,13 @@ export function hasExperiment(dir: string) {
 
 /** 줄마다 따로 칠해요. 화면이 줄 단위로 강조하거든요. */
 const paint = (lines: string[], lang: string) => Promise.all(lines.map((l) => highlightCode(l, lang)));
+/** TSX는 한 줄만 떼어 칠하면 세미콜론이 오류 색이 돼요. 전체를 칠한 다음 줄로 나눠요. */
+const paintTsx = async (lines: string[]) => (await highlightCode(lines.join("\n"), "tsx")).split("\n");
 
 async function sceneOf(dir: string, data: TryData, i: number): Promise<TryScene> {
   if (data.scene === "react") {
     const recorded = JSON.parse(fs.readFileSync(path.join(TRY_DIR, "recorded", dir + ".json"), "utf8"))[i];
-    const cases = Object.fromEntries(await Promise.all(data.cases.map(async (c) => [caseKey(data, c.set), await paint(codeOf(data, c.set), "tsx")] as const)));
+    const cases = Object.fromEntries(await Promise.all(data.cases.map(async (c) => [caseKey(data, c.set), await paintTsx(codeOf(data, c.set))] as const)));
     return { data, recorded, painted: { main: [], again: [], cases } };
   }
   const painted =
