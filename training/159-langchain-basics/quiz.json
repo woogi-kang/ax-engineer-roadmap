@@ -5,7 +5,7 @@
       "questions": [
         {
           "id": "a1",
-          "q": "1과목 코드를 옮기다가 아래 줄에서 `AttributeError: 'AIMessage' object has no attribute 'message'`가 났어요. 어떻게 고칠까요?",
+          "q": "LLM API 과목 코드를 옮기다가 아래 줄에서 `AttributeError: 'AIMessage' object has no attribute 'message'`가 났어요. 어떻게 고칠까요?",
           "code": "reply = model.invoke(\"라떼를 소개해 주세요.\")\nprint(reply.message.content)",
           "choices": [
             "`print(reply.content)`",
@@ -18,7 +18,7 @@
             "`AIMessage`는 dict가 아니라 객체예요. `TypeError: 'AIMessage' object is not subscriptable`이 나요.",
             "그런 칸은 없어요. 돌려받은 것 자체가 메시지라서 한 겹 더 들어갈 필요가 없어요."
           ],
-          "explain": "`invoke`가 돌려준 `AIMessage`가 곧 메시지예요. 1과목의 `response.message.content`에서 가운데 `message`가 빠졌다고 보면 돼요.",
+          "explain": "`invoke`가 돌려준 `AIMessage`가 곧 메시지예요. LLM API 과목의 `response.message.content`에서 가운데 `message`가 빠졌다고 보면 돼요.",
           "page": 5
         },
         {

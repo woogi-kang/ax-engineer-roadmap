@@ -5,7 +5,7 @@ from langchain.agents import create_agent
 from langchain.chat_models import init_chat_model
 from langchain.mcp import MCPAdapter
 
-# 3과목 3강의 카페 서버예요. 어댑터가 이 파일을 파이썬으로 띄워 stdio로 이야기해요.
+# 도구 호출과 MCP 3강의 카페 서버예요. 어댑터가 이 파일을 파이썬으로 띄워 stdio로 이야기해요.
 SERVER = Path("cafe_server.py")
 model = init_chat_model("ollama:qwen3:4b-instruct-2507-q4_K_M", temperature=0, seed=7)
 

@@ -1,6 +1,6 @@
 # LangChain과 LangGraph 2강 · LangChain 기초
 
-> LLM API와 프롬프팅 과목에서 `ollama.chat()`으로 했던 일을 LangChain의 부품으로 다시 해요. `init_chat_model()`로 모델을 만들고, 메시지 객체로 묻고, 답을 조각으로 받고(스트리밍), 네 칸 프롬프트를 틀(`ChatPromptTemplate`)로 만들어 여러 리뷰에 한 번에 쓰고, Pydantic 모델로 구조화 출력을 받아요. 하는 일은 1과목과 같아요. 다른 점은 어느 회사 모델이든 같은 모양의 코드로 부른다는 거예요.
+> LLM API와 프롬프팅 과목에서 `ollama.chat()`으로 했던 일을 LangChain의 부품으로 다시 해요. `init_chat_model()`로 모델을 만들고, 메시지 객체로 묻고, 답을 조각으로 받고(스트리밍), 네 칸 프롬프트를 틀(`ChatPromptTemplate`)로 만들어 여러 리뷰에 한 번에 쓰고, Pydantic 모델로 구조화 출력을 받아요. 하는 일은 LLM API 과목과 같아요. 다른 점은 어느 회사 모델이든 같은 모양의 코드로 부른다는 거예요.
 
 <!-- curriculum:top -->
 
@@ -34,23 +34,23 @@
 
 | 파트 | 쪽 | 내용 |
 | --- | :---: | --- |
-| 1 · 들어가기 | 3~4 | 1과목 `ollama.chat`과 나란히, 오늘의 부품 다섯 개 |
+| 1 · 들어가기 | 3~4 | LLM API 과목 `ollama.chat`과 나란히, 오늘의 부품 다섯 개 |
 | 2 · 모델과 메시지 | 5~7 | `AIMessage`, `SystemMessage`와 `HumanMessage`, `usage_metadata`와 `response_metadata` |
 | 3 · 스트리밍 | 8~9 | `stream()`의 조각, `AIMessageChunk`를 더해 답 하나로 |
 | 4 · 프롬프트 틀 | 10~13 | `ChatPromptTemplate`과 빈칸, 채운 메시지, `prompt \| model`, `batch()` |
-| 5 · 구조화 출력 | 14~16 | `with_structured_output`, 1과목 5강과 비교, 검사를 통과했지만 손님 말과 다른 주문 |
-| 6 · 비교와 오류 | 17~20 | 1과목 코드와 나란히, 빈칸 이름 틀림, 틀 안의 JSON 중괄호, 회사 패키지 빠짐 |
+| 5 · 구조화 출력 | 14~16 | `with_structured_output`, LLM API와 프롬프팅 5강과 비교, 검사를 통과했지만 손님 말과 다른 주문 |
+| 6 · 비교와 오류 | 17~20 | LLM API 과목 코드와 나란히, 빈칸 이름 틀림, 틀 안의 JSON 중괄호, 회사 패키지 빠짐 |
 | 7 · 실제 상황 | 21~22 | 모델 이름을 환경 변수로, 팀이 같이 쓰는 틀의 빈칸 확인 |
 | 정리 | 23~25 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
 
 ## 핵심 개념
 
-| 1과목 (`ollama`) | LangChain |
+| LLM API 과목 (`ollama`) | LangChain |
 | --- | --- |
 | `ollama.chat(model="…", messages=[{"role": "user", …}])` | `init_chat_model("ollama:…").invoke([HumanMessage(…)])` |
 | `response.message.content` | `reply.content` |
 | `prompt_eval_count`, `eval_count` | `reply.usage_metadata` (`input_tokens`, `output_tokens`) |
-| `stream=True` (1과목에서는 안 썼어요) | `model.stream(…)` |
+| `stream=True` (LLM API 과목에서는 안 썼어요) | `model.stream(…)` |
 | f-string 프롬프트 함수 | `ChatPromptTemplate` |
 | `format=Order.model_json_schema()` 뒤 `model_validate_json()` | `model.with_structured_output(Order)` |
 
@@ -87,8 +87,8 @@ uv run chat_basics.py
 토큰: {'input_tokens': 52, 'output_tokens': 40, 'total_tokens': 92}
 ```
 
-- `init_chat_model`의 `temperature`, `seed`는 1과목의 `options`에 넣던 값이에요.
-- 토큰 수 이름이 `input_tokens`, `output_tokens`로 통일됐어요. 어느 회사 모델이든 같은 이름이라 6과목에서 비용을 셀 때 편해요.
+- `init_chat_model`의 `temperature`, `seed`는 LLM API 과목의 `options`에 넣던 값이에요.
+- 토큰 수 이름이 `input_tokens`, `output_tokens`로 통일됐어요. 어느 회사 모델이든 같은 이름이라 LLM 운영 과목에서 비용을 셀 때 편해요.
 
 ### 2. 스트리밍
 
@@ -253,7 +253,7 @@ python3 ../tools/fill_llm_responses.py 159-langchain-basics
 - 20쪽 코드의 `gpt-6.1-terra`는 2026-12-22 [OpenAI 모델 종료 안내](https://developers.openai.com/api/docs/deprecations)에서 `gpt-5-mini`(2026-12-11 종료)를 바꿀 모델로 적힌 이름이에요. 수업 전에 지금도 쓸 수 있는지 봐요. 실습 5의 PowerShell 명령은 맥에서 돌려 보지 못했어요.
 - 문제 해결의 빈칸 이름 `KeyError`는 2026-12-21에 실제로 낸 문구예요. 뒤에 중괄호를 두 번 쓰라는 안내와 문서 주소가 이어져요.
 
-슬라이드에만 쓰는 출력(채운 틀, 빈칸 이름과 중괄호의 `KeyError`, `response_metadata`, 조각을 더한 결과, 서른 잔 주문, 회사 패키지가 없을 때, `prompt | model`의 종류, 환경 변수로 고른 모델, `input_variables`)은 `tools/gen_slides_extra.py`가 `tools/out/159-05.txt`~`159-14.txt`로 받아요. 서른 잔 주문은 검사 오류를 보려던 실험인데, 모델이 3잔으로 읽어 검사를 통과했어요. 슬라이드 원본은 `tools/gen.py`가 만들고, 1과목 2강과 5강 코드는 그 강의 폴더에서 읽어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.
+슬라이드에만 쓰는 출력(채운 틀, 빈칸 이름과 중괄호의 `KeyError`, `response_metadata`, 조각을 더한 결과, 서른 잔 주문, 회사 패키지가 없을 때, `prompt | model`의 종류, 환경 변수로 고른 모델, `input_variables`)은 `tools/gen_slides_extra.py`가 `tools/out/159-05.txt`~`159-14.txt`로 받아요. 서른 잔 주문은 검사 오류를 보려던 실험인데, 모델이 3잔으로 읽어 검사를 통과했어요. 슬라이드 원본은 `tools/gen.py`가 만들고, LLM API와 프롬프팅 2강과 5강 코드는 그 강의 폴더에서 읽어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.
 
 ```bash
 uv run --with langchain==1.7.0 --with langchain-ollama==1.2.0 tools/gen_slides_extra.py

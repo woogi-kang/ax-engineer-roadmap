@@ -1,7 +1,7 @@
 """Generates every slide of "LangChain 기초" (LangChain과 LangGraph 2강) and slides/deck.json.
 
 Story: what we did with ollama.chat() in LLM API와 프롬프팅 2~5강 is done again with LangChain parts, and the answers come
-back in one shape whatever company makes the model. Part 1 puts the 1과목 call beside the LangChain call and draws the five
+back in one shape whatever company makes the model. Part 1 puts the LLM API 과목 call beside the LangChain call and draws the five
 parts of the day. Part 2 is the model and messages (AIMessage, SystemMessage and HumanMessage, usage_metadata beside the
 old response fields). Part 3 streams one answer in chunks and adds the chunks back into one message. Part 4 is
 ChatPromptTemplate: the blank, the filled messages, prompt | model and batch(). Part 5 is with_structured_output beside
@@ -73,12 +73,12 @@ art.append(p(f"position:absolute;left:1120px;top:460px;width:660px;height:96px;b
 art.append(p(f"position:absolute;left:1120px;top:620px;width:660px;height:96px;box-sizing:border-box;border-radius:14px;border:3px solid #F29AC6;"
              f"display:flex;align-items:center;padding:0 24px;font-family:{MONO};font-size:30px;font-weight:700;color:#F29AC6;white-space:nowrap", e("Item(menu='라떼', qty=2)"), rise(3) + DELAY(120)))
 d.cover(["LangChain", "부품 다섯 개"], ["모델, 메시지, 조각, 틀, 구조화 출력을", "한 모양으로 다뤄요"], art,
-        "오늘은 LLM API와 프롬프팅 과목에서 ollama 패키지로 한 일을 LangChain 부품으로 다시 해요. 오른쪽 위 칸들은 답을 조각으로 받은 실제 조각이에요. 가운데 줄은 빈칸이 있는 프롬프트 틀, 아래 줄은 검사까지 끝난 주문 객체예요. 하는 일은 1과목과 같아요. 달라지는 것은 모델 회사가 바뀌어도 코드 모양이 그대로라는 점이에요. 1강에서 본 create_agent가 안에서 쓰는 부품도 이것들이에요.")
+        "오늘은 LLM API와 프롬프팅 과목에서 ollama 패키지로 한 일을 LangChain 부품으로 다시 해요. 오른쪽 위 칸들은 답을 조각으로 받은 실제 조각이에요. 가운데 줄은 빈칸이 있는 프롬프트 틀, 아래 줄은 검사까지 끝난 주문 객체예요. 하는 일은 LLM API 과목과 같아요. 달라지는 것은 모델 회사가 바뀌어도 코드 모양이 그대로라는 점이에요. 1강에서 본 create_agent가 안에서 쓰는 부품도 이것들이에요.")
 
 # =====================================================================================================================
 # part 1: 들어가기
 # =====================================================================================================================
-o = d.page("same_job", "1. 들어가기", "1과목의 ollama.chat과 하는 일이 같아요")
+o = d.page("same_job", "1. 들어가기", "LLM API 과목의 ollama.chat과 하는 일이 같아요")
 c1 = Code(96, 200, 1728, src("139-llm-first-call/src/main.py", 5, 10), title="LLM API와 프롬프팅 2강 · main.py", lang="py", fs=22, sid="same_job")
 c2 = Code(96, 200 + c1.h + 30, 1728, src(ME + "chat_basics.py", 4, 11), title="chat_basics.py", lang="py", fs=22, sid="same_job")
 o += [c1.html(), c2.html()]
@@ -117,7 +117,7 @@ o.append(c.mark(2, 10, "reply.content", A))
 o.append(t.rows_band(2, 2, 2, A, 0.30))
 o.append(c.mark(3, 11, "reply.usage_metadata", SET))
 o.append(t.rows_band(3, 3, 3, SET, 0.26))
-d.save("run_basic", o, "chat_basics.py를 실행했어요. invoke가 돌려준 reply는 AIMessage 객체예요. 1강에서 대괄호로 찍은 ai가 바로 이 객체의 type이었어요. 답 글자는 content에, 토큰 수는 usage_metadata에 있어요. system 메시지에서 한 문장으로 해요체로 답하라고 했더니 그대로 따랐어요. 1과목 2강의 response.message.content와 같은 자리예요. 토큰 수는 다음 장에서 1과목 이름과 나란히 봐요." + RUNN, part=("p2", "모델과 메시지"))
+d.save("run_basic", o, "chat_basics.py를 실행했어요. invoke가 돌려준 reply는 AIMessage 객체예요. 1강에서 대괄호로 찍은 ai가 바로 이 객체의 type이었어요. 답 글자는 content에, 토큰 수는 usage_metadata에 있어요. system 메시지에서 한 문장으로 해요체로 답하라고 했더니 그대로 따랐어요. LLM API와 프롬프팅 2강의 response.message.content와 같은 자리예요. 토큰 수는 다음 장에서 LLM API 과목 이름과 나란히 봐요." + RUNN, part=("p2", "모델과 메시지"))
 
 o = d.page("messages", "2. 모델과 메시지", "SystemMessage와 HumanMessage가 role 칸을 대신해요")
 c = Code(96, 220, 1728, src(ME + "chat_basics.py", 6, 9), title="chat_basics.py", lang="py", fs=26, sid="messages")
@@ -129,9 +129,9 @@ o.append(c.tag(2, 2, 'role "user"', Q))
 ry = 220 + c.h + 60
 rows_ = [["SystemMessage(\"…\")", '{"role": "system", "content": "…"}', "규칙, 말투"], ["HumanMessage(\"…\")", '{"role": "user", "content": "…"}', "사람의 질문"],
          ["AIMessage", '{"role": "assistant", "content": "…"}', "모델의 답 (invoke가 돌려줘요)"]]
-o.append(table(96, ry, 1728, [("LangChain", 460), ("1과목 dict", 760), ("무엇", 508)], rows_, fs=26, rowh=84, colors={(0, 0): MSG, (1, 0): Q, (2, 0): A}, mono_cols=(0, 1), attrs=STAGGER(3, 80)))
+o.append(table(96, ry, 1728, [("LangChain", 460), ("LLM API 과목 dict", 760), ("무엇", 508)], rows_, fs=26, rowh=84, colors={(0, 0): MSG, (1, 0): Q, (2, 0): A}, mono_cols=(0, 1), attrs=STAGGER(3, 80)))
 o.append(caption(ry + table_h(rows_, 84) + 40, "질문 하나만 보낼 때는 model.invoke(\"글자\")처럼 글자만 넘겨도 돼요. HumanMessage 하나로 바꿔 보내요.", 4))
-d.save("messages", o, "메시지 객체는 1과목의 dict를 감싼 것이에요. SystemMessage는 role이 system인 dict, HumanMessage는 user인 dict예요. 모델의 답은 AIMessage로 와요. 대화를 이어 가려면 LLM API와 프롬프팅 3강처럼 이 AIMessage를 리스트에 붙이고 다음 HumanMessage를 붙여요. 객체로 쓰면 회사마다 조금씩 다른 메시지 모양을 LangChain이 맞춰 줘요. 질문 하나뿐이면 다음 파트의 stream.py처럼 글자만 넘겨도 돼요.")
+d.save("messages", o, "메시지 객체는 LLM API 과목의 dict를 감싼 것이에요. SystemMessage는 role이 system인 dict, HumanMessage는 user인 dict예요. 모델의 답은 AIMessage로 와요. 대화를 이어 가려면 LLM API와 프롬프팅 3강처럼 이 AIMessage를 리스트에 붙이고 다음 HumanMessage를 붙여요. 객체로 쓰면 회사마다 조금씩 다른 메시지 모양을 LangChain이 맞춰 줘요. 질문 하나뿐이면 다음 파트의 stream.py처럼 글자만 넘겨도 돼요.")
 
 meta = [l for l in O("159-08").split("\n") if not any(k in l for k in ("duration", "created_at"))]
 o = d.page("usage", "2. 모델과 메시지", "토큰 수는 usage_metadata에 회사와 상관없는 이름으로 와요")
@@ -146,9 +146,9 @@ for k, key in enumerate(("prompt_eval_count", "eval_count")):
     hits = [i for i, (_, s_) in enumerate(t2.rows) if s_.startswith(key + ":")]
     if hits:
         o.append(t2.mark(1 + k, hits[0], key, GRAY))
-o.append(t2.tag(3, t2.find("prompt_eval_count"), "1과목에서 본 Ollama의 칸 이름 그대로", GRAY))
-o.append(caption(200 + t1.h + 40 + t2.h + 36, "6과목에서 비용을 셀 때는 위 이름만 보면 돼요. 아래 칸은 회사마다 달라요.", 4))
-d.save("usage", o, "토큰 수는 usage_metadata에 input_tokens, output_tokens, total_tokens로 와요. 어느 회사 모델이든 이 세 이름이에요. 아래는 같은 질문을 한 번 더 보내고 response_metadata를 찍은 결과예요. 여기에는 1과목 2강에서 본 Ollama의 칸 이름이 그대로 들어 있어요. prompt_eval_count가 input_tokens, eval_count가 output_tokens가 된 거예요. 회사를 바꾸면 아래 칸의 이름은 바뀌지만 위 세 이름은 그대로라서, 6과목 LLM 운영에서 비용을 셀 때 위만 봐요." + RUNN)
+o.append(t2.tag(3, t2.find("prompt_eval_count"), "LLM API 과목에서 본 Ollama의 칸 이름 그대로", GRAY))
+o.append(caption(200 + t1.h + 40 + t2.h + 36, "LLM 운영 과목에서 비용을 셀 때는 위 이름만 보면 돼요. 아래 칸은 회사마다 달라요.", 4))
+d.save("usage", o, "토큰 수는 usage_metadata에 input_tokens, output_tokens, total_tokens로 와요. 어느 회사 모델이든 이 세 이름이에요. 아래는 같은 질문을 한 번 더 보내고 response_metadata를 찍은 결과예요. 여기에는 LLM API와 프롬프팅 2강에서 본 Ollama의 칸 이름이 그대로 들어 있어요. prompt_eval_count가 input_tokens, eval_count가 output_tokens가 된 거예요. 회사를 바꾸면 아래 칸의 이름은 바뀌지만 위 세 이름은 그대로라서, LLM 운영 과목에서 비용을 셀 때 위만 봐요." + RUNN)
 
 # =====================================================================================================================
 # part 3: 스트리밍
@@ -202,7 +202,7 @@ o.append(c.ring(2, 7, "{review}", Q))
 o.append(c.tag(2, 7, "빈칸", Q))
 o.append(c.tag(3, 2, "LLM API와 프롬프팅 4강의 네 칸", MSG))
 o.append(why("리뷰마다 f-string 함수를 새로 짜지 않고, 틀 하나를 여러 코드에서 같이 써요", 4))
-d.save("template", o, "LLM API와 프롬프팅 4강에서 만든 네 칸 프롬프트를 틀로 만들었어요. from_messages에 역할과 글을 짝으로 적은 목록을 넘겨요. system과 human이 1과목의 role이에요. 테두리 친 중괄호 review가 빈칸이에요. f-string처럼 보이지만 f가 없어요. 틀을 만들 때는 비워 두고, 쓸 때 채워요. 4강에서는 섞임 기준을 6강에서 더했는데, 이 틀에는 처음부터 넣었어요.", part=("p4", "프롬프트 틀"))
+d.save("template", o, "LLM API와 프롬프팅 4강에서 만든 네 칸 프롬프트를 틀로 만들었어요. from_messages에 역할과 글을 짝으로 적은 목록을 넘겨요. system과 human이 LLM API 과목의 role이에요. 테두리 친 중괄호 review가 빈칸이에요. f-string처럼 보이지만 f가 없어요. 틀을 만들 때는 비워 두고, 쓸 때 채워요. 4강에서는 섞임 기준을 6강에서 더했는데, 이 틀에는 처음부터 넣었어요.", part=("p4", "프롬프트 틀"))
 
 o = d.page("filled", "4. 프롬프트 틀", "invoke에 빈칸 값을 주면 메시지 두 개가 채워져요")
 c = Code(96, 200, 1728, src(ME + "template.py", 21, 21), title="template.py", lang="py", fs=28, sid="filled")
@@ -303,17 +303,17 @@ d.save("validation", o, VALID_NOTES + RUNN)
 # =====================================================================================================================
 # part 6: 비교와 오류
 # =====================================================================================================================
-o = d.page("compare", "6. 비교와 오류", "1과목 코드의 자리마다 LangChain 이름이 하나씩 있어요")
+o = d.page("compare", "6. 비교와 오류", "LLM API 과목 코드의 자리마다 LangChain 이름이 하나씩 있어요")
 rows_ = [['ollama.chat(model="…", messages=[…])', 'init_chat_model("ollama:…").invoke([…])'],
          ["response.message.content", "reply.content"],
          ["prompt_eval_count, eval_count", "reply.usage_metadata"],
          ["stream=True", "model.stream(…)"],
          ["f-string 프롬프트 함수", "ChatPromptTemplate"],
          ["format=스키마 뒤 model_validate_json()", "model.with_structured_output(Order)"]]
-o.append(table(96, 210, 1728, [("1과목 (ollama)", 864), ("LangChain", 864)], rows_, fs=26, rowh=96,
+o.append(table(96, 210, 1728, [("LLM API 과목 (ollama)", 864), ("LangChain", 864)], rows_, fs=26, rowh=96,
                colors={(i, 1): (A if i in (1, 3) else MSG) for i in range(6)}, mono_cols=(0, 1), attrs=STAGGER(1, 80)))
 o.append(caption(210 + table_h(rows_, 96) + 40, "다른 회사 모델로 옮길 때는 init_chat_model 줄의 회사 글자와 설정, 그리고 패키지를 고쳐요.", 2))
-d.save("compare", o, "오늘 본 것을 1과목 코드와 한 표에 놓았어요. 넷째 줄의 stream=True만 1과목에서 안 써 본 값이에요. 왼쪽은 ollama 패키지에서만 맞는 이름이고, 오른쪽은 LangChain이 회사마다 맞춰 주는 이름이에요. 하는 일은 줄마다 같아요. 그래서 1과목에서 배운 내용은 하나도 버리지 않아요. 프롬프트를 어떻게 쓰는지, 왜 검사하는지는 그대로예요. 오른쪽으로 짜 두면 Ollama에서 연습한 코드를 회사의 클라우드 모델로 옮길 때 첫 줄과 패키지만 고쳐요. 첫 줄에서는 회사 글자를 바꾸고, seed처럼 그 회사가 안 받는 설정을 빼요. seed를 남기면 Anthropic은 모델을 부르는 순간 TypeError로 멈춰요.", part=("p6", "비교와 오류"))
+d.save("compare", o, "오늘 본 것을 LLM API 과목 코드와 한 표에 놓았어요. 넷째 줄의 stream=True만 LLM API 과목에서 안 써 본 값이에요. 왼쪽은 ollama 패키지에서만 맞는 이름이고, 오른쪽은 LangChain이 회사마다 맞춰 주는 이름이에요. 하는 일은 줄마다 같아요. 그래서 LLM API 과목에서 배운 내용은 하나도 버리지 않아요. 프롬프트를 어떻게 쓰는지, 왜 검사하는지는 그대로예요. 오른쪽으로 짜 두면 Ollama에서 연습한 코드를 회사의 클라우드 모델로 옮길 때 첫 줄과 패키지만 고쳐요. 첫 줄에서는 회사 글자를 바꾸고, seed처럼 그 회사가 안 받는 설정을 빼요. seed를 남기면 Anthropic은 모델을 부르는 순간 TypeError로 멈춰요.", part=("p6", "비교와 오류"))
 
 o = d.page("e_key", "6. 비교와 오류", "빈칸 이름이 틀리면 missing variables가 나와요")
 c = Code(96, 200, 1728, 'prompt.invoke({"text": "라떼는 고소한데 자리가 너무 좁아요."})', title="빈칸 이름을 틀린 코드", lang="py", fs=34, lh=1.7, sid="e_key")
@@ -402,16 +402,16 @@ d.recap([("모델을 만들어요", "init_chat_model", 'init_chat_model("ollama:
          ("객체로 받아요", "구조화 출력", "model.with_structured_output(Order)", MSG)],
         "다음 강의에서는 RAG 과목의 검색을 LangChain으로 옮겨요. 매뉴얼을 pgvector에 넣고 검색기로 꺼내요.",
         "오늘 쓴 것을 언제 쓰는지로 정리해요. 모델은 init_chat_model로 만들고, 메시지 객체로 규칙과 질문을 보내요. 채팅 화면처럼 답을 흘려 보여 줄 때는 stream을 써요. 같은 프롬프트에 값만 바꿔 쓸 때는 틀을 만들고, 여러 입력은 batch로 보내요. 객체가 필요하면 with_structured_output이에요. 다음 강의는 RAG 과목에서 직접 짠 검색을 LangChain 부품으로 옮겨요.")
-d.cheatsheet("LangChain 부품과 1과목 이름",
+d.cheatsheet("LangChain 부품과 LLM API 과목 이름",
              ("코드", MSG, [("init_chat_model(\"ollama:…\")", "모델 만들기"), ("model.invoke([…])", "한 번 묻기, AIMessage"), ("reply.usage_metadata", "input_tokens, output_tokens"),
                            ("model.stream(…)", "조각(AIMessageChunk)으로"), ("prompt | model", "틀을 채워 바로 묻기"), ("with_structured_output", "검사까지 끝난 객체")]),
-             ("1과목에서는", GRAY, [("ollama.chat(…)", "model.invoke"), ("role: system/user", "SystemMessage, HumanMessage"), ("eval_count", "output_tokens"),
+             ("LLM API 과목에서는", GRAY, [("ollama.chat(…)", "model.invoke"), ("role: system/user", "SystemMessage, HumanMessage"), ("eval_count", "output_tokens"),
                                  ("stream=True", "model.stream"), ("f-string 함수", "ChatPromptTemplate, {빈칸}"), ("format= + validate", "with_structured_output")]),
-             "왼쪽은 오늘 쓴 코드, 오른쪽은 1과목에서 같은 일을 하던 이름이에요. 1과목 코드를 읽을 때와 LangChain 코드를 읽을 때 이 표로 서로 옮겨 봐요.", kw=(420, 330))
+             "왼쪽은 오늘 쓴 코드, 오른쪽은 LLM API 과목에서 같은 일을 하던 이름이에요. LLM API 과목 코드를 읽을 때와 LangChain 코드를 읽을 때 이 표로 서로 옮겨 봐요.", kw=(420, 330))
 
 PARTS = [("Lightbulb", Q, "들어가기", "same_job", "bigpic"), ("Chat", MSG, "모델과 메시지", "run_basic", "usage"), ("Activity", A, "스트리밍", "stream", "chunk_add"),
          ("Code", MSG, "프롬프트 틀", "template", "batch"), ("Database", MSG, "구조화 출력", "structured", "validation"), ("Warning", ERR, "비교와 오류", "compare", "e_pkg"),
          ("Star", SET, "실제 상황", "x_config", "x_team")]
 WANT = ["cover", "toc", "same_job", "bigpic", "run_basic", "messages", "usage", "stream", "chunk_add", "template", "filled", "pipe", "batch",
         "structured", "vs_format", "validation", "compare", "e_key", "e_brace", "e_pkg", "x_config", "x_team", "trouble", "recap", "cheatsheet"]
-d.finish(WANT, PARTS, "1파트는 1과목 코드와 나란히 놓고 오늘의 부품 다섯 개를 봐요. 2파트는 모델과 메시지, 3파트는 답을 조각으로 받기, 4파트는 프롬프트 틀과 batch예요. 5파트는 구조화 출력, 6파트는 1과목과 비교하고 오류를 봐요. 7파트는 모델 이름을 밖에서 받기와 팀이 같이 쓰는 틀이에요.")
+d.finish(WANT, PARTS, "1파트는 LLM API 과목 코드와 나란히 놓고 오늘의 부품 다섯 개를 봐요. 2파트는 모델과 메시지, 3파트는 답을 조각으로 받기, 4파트는 프롬프트 틀과 batch예요. 5파트는 구조화 출력, 6파트는 LLM API 과목과 비교하고 오류를 봐요. 7파트는 모델 이름을 밖에서 받기와 팀이 같이 쓰는 틀이에요.")

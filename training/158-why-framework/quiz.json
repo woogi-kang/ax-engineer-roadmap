@@ -15,7 +15,7 @@
           "notes": [
             "모델이 도구를 고른 답도 메시지예요. 글 대신 `tool_calls`가 든 `ai` 한 줄이 빠졌어요.",
             "",
-            "1과목에서 dict에 적던 `role` 이름이에요. LangChain의 `type`은 `human`과 `ai`예요."
+            "LLM API 과목에서 dict에 적던 `role` 이름이에요. LangChain의 `type`은 `human`과 `ai`예요."
           ],
           "explain": "질문, 도구를 고른 답, 도구 결과, 최종 답이 한 줄씩 쌓여요. 도구를 하나만 골랐으니 `tool`도 한 줄이에요.",
           "page": 7

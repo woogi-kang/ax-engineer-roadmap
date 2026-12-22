@@ -1,6 +1,6 @@
 # LangChain과 LangGraph 4강 · 에이전트와 도구
 
-> 1강에서 `create_agent()`로 도구 고르기 반복을 한 줄로 줄였어요. 이번에는 그 에이전트를 실제로 쓸 만하게 만들어요. `@tool`로 도구를 만들고, 3과목에서 만든 카페 MCP 서버의 도구를 그대로 불러와 쓰고, 미들웨어로 도구 호출 횟수를 막고, 주문 같은 쓰기 도구는 사람이 승인해야 실행되게 해요. 3과목 5강에서 "쓰기 도구는 사람이 확인한다"고 말로 정한 규칙이 여기서 코드가 돼요.
+> 1강에서 `create_agent()`로 도구 고르기 반복을 한 줄로 줄였어요. 이번에는 그 에이전트를 실제로 쓸 만하게 만들어요. `@tool`로 도구를 만들고, 도구 호출과 MCP 과목에서 만든 카페 MCP 서버의 도구를 그대로 불러와 쓰고, 미들웨어로 도구 호출 횟수를 막고, 주문 같은 쓰기 도구는 사람이 승인해야 실행되게 해요. 도구 호출과 MCP 5강에서 "쓰기 도구는 사람이 확인한다"고 말로 정한 규칙이 여기서 코드가 돼요.
 
 <!-- curriculum:top -->
 
@@ -45,11 +45,11 @@
 
 ## 핵심 개념
 
-- **도구(tool) 객체**: `@tool`을 붙이면 함수가 이름(`name`), 설명(`description`), 입력 스키마(`args`)를 가진 객체가 돼요. 3과목 1강에서 `convert_function_to_tool`로 손수 만들던 설명을 LangChain이 만들어 줘요.
+- **도구(tool) 객체**: `@tool`을 붙이면 함수가 이름(`name`), 설명(`description`), 입력 스키마(`args`)를 가진 객체가 돼요. 도구 호출과 MCP 1강에서 `convert_function_to_tool`로 손수 만들던 설명을 LangChain이 만들어 줘요.
 - **미들웨어(middleware)**: 에이전트 반복의 앞뒤에 끼워 넣는 부품이에요. 모델을 부르기 전, 도구를 실행하기 전 같은 자리에서 검사하고, 막고, 멈춰요. 에이전트 코드를 고치지 않고 `middleware=[…]` 목록에 넣기만 해요.
 - **멈춤(interrupt)과 이어 가기**: 사람 승인 미들웨어는 도구를 실행하기 직전에 에이전트를 멈추고 결과에 `__interrupt__`를 담아 돌려줘요. 사람이 정하면 `Command(resume=…)`로 멈춘 자리부터 이어 가요. 멈춘 자리를 기억하려면 체크포인터가 있어야 해요. 체크포인터는 5강에서 자세히 봐요.
 
-| 3과목 (직접) | LangChain |
+| 도구 호출과 MCP 과목 (직접) | LangChain |
 | --- | --- |
 | `Client(…)`로 `list_tools()`, `call_tool()` 뒤 Ollama 도구 모양으로 바꾸기 | `async with MCPAdapter(…) as adapter:` 안에서 `await adapter.list_tools()` |
 | `while` 반복, 횟수 세는 변수 | `ToolCallLimitMiddleware(run_limit=…)` |
@@ -66,11 +66,11 @@ cd langchain-agent
 uv add "langchain[mcp]==1.7.0" "langchain-ollama==1.2.0" "mcp==2.4.0"
 ```
 
-`langchain[mcp]`의 대괄호는 MCP에 쓰는 패키지까지 함께 받으라는 뜻이에요. `mcp`는 `cafe_server.py`가 써요. 3과목과 같은 판이에요.
+`langchain[mcp]`의 대괄호는 MCP에 쓰는 패키지까지 함께 받으라는 뜻이에요. `mcp`는 `cafe_server.py`가 써요. 도구 호출과 MCP 과목과 같은 판이에요.
 
 이 강의 폴더의 [src](./src)를 받아 풀면 `src` 폴더가 나와요. 그 안의 파이썬 파일 일곱 개를 꺼내 `langchain-agent` 폴더에 바로 넣어요. `pyproject.toml`과 같은 자리예요. 3강과 달리 `src` 폴더째 두지 않아요. `mcp_agent.py`와 `approval.py`가 지금 폴더에서 `cafe_server.py`를 찾으니, 명령은 모두 `langchain-agent` 폴더에서 쳐요.
 
-`cafe_server.py`는 3과목 3강 서버에서 주문 번호 짓는 법만 바꿨어요. 3과목 3강 서버는 저장된 주문 수에 1을 더해요. 3과목 5강처럼 A1을 취소해 A2만 남은 `orders.json`이 있으면 새 주문도 A2가 되어 남은 주문을 덮어써요. 그래서 남은 번호 가운데 가장 큰 수에 1을 더해요.
+`cafe_server.py`는 도구 호출과 MCP 3강 서버에서 주문 번호 짓는 법만 바꿨어요. 3강 서버는 저장된 주문 수에 1을 더해요. 같은 과목 5강처럼 A1을 취소해 A2만 남은 `orders.json`이 있으면 새 주문도 A2가 되어 남은 주문을 덮어써요. 그래서 남은 번호 가운데 가장 큰 수에 1을 더해요.
 
 ### 1. `@tool`로 도구 만들기
 
@@ -107,7 +107,7 @@ uv run show_tools.py
 직접 불러 보기: 라떼은(는) 4500원이에요.
 ```
 
-- 이름은 함수 이름, 설명은 docstring, 입력은 타입 힌트에서 와요. 3과목 1강과 같은 규칙이에요.
+- 이름은 함수 이름, 설명은 docstring, 입력은 타입 힌트에서 와요. 도구 호출과 MCP 1강과 같은 규칙이에요.
 - 도구 객체는 함수처럼 바로 부르지 않고 `invoke({"menu": …})`로 불러요. 모델이 고른 인자가 딕셔너리로 오기 때문이에요.
 
 ### 2. 에이전트에 도구 주기
@@ -135,11 +135,11 @@ uv run agent.py
 총 금액은 4500 + 5000 = 9500원이에요.
 ```
 
-모델이 첫 `[ai]` 줄에서 `get_price`를 두 번 한꺼번에 골랐어요. 두 결과(`[tool]` 두 줄)를 받은 뒤 마지막 `[ai]` 줄에서 더했어요. 3과목 1강에서 `while`로 짠 반복을 `create_agent`가 대신 돌았어요.
+모델이 첫 `[ai]` 줄에서 `get_price`를 두 번 한꺼번에 골랐어요. 두 결과(`[tool]` 두 줄)를 받은 뒤 마지막 `[ai]` 줄에서 더했어요. 도구 호출과 MCP 1강에서 `while`로 짠 반복을 `create_agent`가 대신 돌았어요.
 
 ### 3. MCP 서버 도구 불러오기
 
-[src/mcp_agent.py](./src/mcp_agent.py)는 3과목 3강의 카페 서버를 띄우고 그 도구를 에이전트에 줘요.
+[src/mcp_agent.py](./src/mcp_agent.py)는 도구 호출과 MCP 3강의 카페 서버를 띄우고 그 도구를 에이전트에 줘요.
 
 ```python
 SERVER = Path("cafe_server.py")
@@ -278,7 +278,7 @@ uv run approval.py
 ```
 
 - 승인한 첫 주문은 실행돼서 `A1`이 저장됐어요. 거절한 둘째 주문은 실행되지 않았고, 모델은 거절 이유를 받아 손님에게 다른 메뉴를 권했어요.
-- 첫 답이 "완료되었습니다"로 해요체를 벗어나고 이모지까지 붙었어요. 도구가 돌려준 JSON을 읽고 답을 만들면서 말투가 흔들렸어요. 6과목에서 이런 답을 자동으로 잡는 검사를 만들어요.
+- 첫 답이 "완료되었습니다"로 해요체를 벗어나고 이모지까지 붙었어요. 도구가 돌려준 JSON을 읽고 답을 만들면서 말투가 흔들렸어요. LLM 운영 과목에서 이런 답을 자동으로 잡는 검사를 만들어요.
 - 결정은 `approve`, `reject` 말고도 인자를 고쳐서 실행하는 `edit`, 도구를 실행하지 않고 사장님이 직접 답을 주는 `respond`가 있어요(langchain 1.7.0). 손님이 "세 잔"을 말했는데 모델이 두 잔으로 고른 경우 사장님이 고쳐서 승인하는 식이에요.
 
 ## 명령어 요약
@@ -326,8 +326,8 @@ python3 ../tools/fill_llm_responses.py 161-langchain-agent
 - `langchain.mcp`는 `langchain[mcp]` 1.4.0부터 있고 아직 베타예요. 2026-12-22에 `langchain[mcp]` 1.7.0을 설치하니 `mcp` 2.4.0과 `fastmcp` 4.2.11이 함께 왔어요. 수업 전에 [공식 문서](https://docs.langchain.com/oss/python/langchain/mcp)에서 이름이 그대로인지 봐요.
 - 서버가 여럿이면 `MCPAdapter`는 도구 이름 앞에 서버 이름을 붙여요(`cafe_get_price`). 그때는 `interrupt_on`의 이름도 맞춰요.
 - 문제 해결의 `StructuredTool`과 체크포인터 오류는 2026-12-21에, MCP와 결정 수, `thread_id` 오류는 2026-12-22에 실제로 낸 문구예요.
-- 3과목 5강의 도구 오염(tool poisoning) 이야기는 여기서도 그대로예요. 불러온 MCP 도구의 설명은 모델에 그대로 들어가니, 믿는 서버만 연결해요.
-- 그 밖의 미들웨어(개인정보 가리기 `PIIMiddleware`, 요약, 모델 바꾸기)는 6과목에서 다뤄요.
+- 도구 호출과 MCP 5강의 도구 오염(tool poisoning) 이야기는 여기서도 그대로예요. 불러온 MCP 도구의 설명은 모델에 그대로 들어가니, 믿는 서버만 연결해요.
+- 그 밖의 미들웨어(개인정보 가리기 `PIIMiddleware`, 요약, 모델 바꾸기)는 LLM 운영 과목에서 다뤄요.
 
 슬라이드에만 쓰는 출력(`StructuredTool`과 함수처럼 부를 때의 오류, 불러온 MCP 도구의 스키마, 체크포인터 없이 이어 갈 때의 오류, `interrupt_on`이 붙이는 결정 목록, 멈췄을 때의 `__interrupt__` 값, `langchain.mcp`의 베타 경고)은 `tools/gen_slides_extra.py`가 `tools/out/161-07.txt`~`161-12.txt`로 받아요. 주문은 승인 전에 멈춰서 `orders.json`은 생기지 않아요. 슬라이드 원본은 `tools/gen.py`가 만들어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.
 
