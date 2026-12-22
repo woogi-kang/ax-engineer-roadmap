@@ -170,8 +170,8 @@ PR을 Create a merge commit으로 합친 것과 같은 모양을 터미널에서
 
 ```bash
 git checkout -b feature/menu-board
-echo "# 메뉴판" > menu.md
-git add menu.md
+echo "# 메뉴판" > menu-board.md
+git add menu-board.md
 git commit -m "feat: 메뉴판 추가"
 git checkout main
 git merge --no-ff --no-edit feature/menu-board
@@ -194,7 +194,7 @@ ls
 git push origin main
 ```
 
-`ls`에서 `menu.md`가 사라져요. 나중에 메뉴판을 다시 넣기로 했다면, 다시 merge해도 들어오지 않아요. 되돌린 커밋을 한 번 더 되돌려요.
+`ls`에서 `menu-board.md`가 사라져요. 나중에 메뉴판을 다시 넣기로 했다면, 다시 merge해도 들어오지 않아요. 되돌린 커밋을 한 번 더 되돌려요.
 
 ```bash
 git merge feature/menu-board
@@ -204,7 +204,7 @@ ls
 git push origin main
 ```
 
-`git merge`는 `Already up to date.`라고만 답하고, 되돌린 커밋을 revert하면 `menu.md`가 돌아와요.
+`git merge`는 `Already up to date.`라고만 답하고, 되돌린 커밋을 revert하면 `menu-board.md`가 돌아와요.
 
 GitHub에서는 합쳐진 PR 화면 아래쪽 **Revert** 버튼을 눌러요. 되돌리는 새 PR이 만들어지고, 그 PR을 합쳐야 main이 바뀌어요. 쓰기 권한(write)이 있어야 버튼이 보여요.
 

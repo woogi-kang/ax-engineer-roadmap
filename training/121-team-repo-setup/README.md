@@ -167,7 +167,7 @@ git check-ignore -v .env.local .env.example certs/x.cert
 VS Code에서 파일 네 개를 만들거나 고쳐요.
 
 - `.gitignore`: 내용을 모두 지우고 위 핵심 개념의 `.gitignore`로 바꿔요.
-- `.env.example`: 위 핵심 개념의 `.env.example`을 넣어요.
+- `.env.example`: 위 핵심 개념의 `.env.example`을 넣고, 마지막 줄 끝에서 Enter를 한 번 친 뒤 저장해요. 15강에서 이 파일 맨 아래에 줄을 더해요.
 - `README.md`: 내용을 모두 지우고 앱 이름과 실행 방법을 적어요. 받은 사람이 칠 명령은 `npm install`, `cp .env.example .env.local`, `npm run dev` 세 줄이에요. 그 아래에 "`.env.local`의 값과 인증서 파일은 팀 공유 볼트에서 받아요"도 적어요.
 - `.github/pull_request_template.md`: PR을 열면 본문 칸에 미리 들어갈 글이에요. 아래를 그대로 넣어요.
 

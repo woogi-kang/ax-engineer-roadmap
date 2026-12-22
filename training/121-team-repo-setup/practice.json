@@ -235,12 +235,10 @@
     {
      "cmd": "git status --short",
      "out": [
-      "?? .env.local",
-      "?? .next/",
+      "?? .env.example",
+      "?? .gitignore",
       "?? app/",
-      "?? certs/",
       "?? next.config.ts",
-      "?? node_modules/",
       "?? package-lock.json",
       "?? package.json"
      ],
