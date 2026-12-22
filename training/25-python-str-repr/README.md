@@ -226,12 +226,15 @@ print([d for d in menu if d.price < 5000])
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |
 | `<__main__.Bread object at 0x...>` | `__str__`, `__repr__`이 없거나 밑줄이 하나예요 | 앞뒤 밑줄 두 개로 `__repr__` 만들기 |
+| 이름을 고쳤는데도 주소가 그대로예요 | 고치기 전 틀로 찍은 붕어빵이거나, `def`가 클래스 밖에 있어요 | 클래스 셀을 실행한 뒤 붕어빵을 다시 찍어요. `def`가 클래스 안에 4칸 들어가 있는지도 봐요 |
 | 리스트 안만 `<... object ...>` | `__str__`만 만들었어요 | `__repr__`도 만들어요 |
 | `TypeError: __str__ returned non-string (type NoneType)` | 안에서 print했어요 | `return`으로 글자를 돌려줘요 |
 | `TypeError: __str__ returned non-string (type int)` | 숫자를 돌려줬어요 | `str()`이나 f-string으로 감싸요 |
 | `TypeError: can only concatenate str (not "Bread") to str` | 글자에 붕어빵을 바로 더했어요 | `str(a)`, `f"{a}"`, `print("주문:", a)` |
 | `TypeError: '<' not supported between instances of 'Bread' and 'Bread'` | 붕어빵끼리 비교할 기준이 없어요 | `key=lambda b: b.price` |
 | 재고가 마이너스가 돼요 | 메서드에서 값을 확인하지 않았어요 | `if`와 `return`으로 막아요 |
+
+파이썬 3.15부터는 `returned non-string` 오류의 글자가 `Bread.__str__() must return a str, not NoneType`으로 바뀌었어요. 원인과 해결은 같아요.
 
 낯선 글자가 나오면 "지금 파이썬이 어느 메서드를 찾았을까"부터 생각해요.
 
