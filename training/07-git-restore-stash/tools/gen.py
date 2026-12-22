@@ -648,7 +648,7 @@ T = Term([("$", "git stash"), ("$", "git stash list"), ("H", f"stash@{{0}}: WIP 
          96, 640, 1728, 300, maxsize=32, lh=1.5)
 rd += T.html()
 rd.append(label(96, 640 + T.h + 28, 1728, "또 넣으면 새 것이 {0}, 예전 것은 {1}로 밀려요. pop은 맨 위 {0}부터 꺼내요.", C_SH, 5, size=30))
-W("st-read", rd, "stash list 한 줄은 서랍 번호, 작업 중 표시, 넣은 브랜치, 그때의 마지막 커밋 네 부분이에요. 맨 앞 stash@{0}이 서랍 번호예요. WIP는 Work In Progress, 작업 중이라는 뜻이에요. 아래 터미널은 실습을 다 끝낸 뒤 stash를 두 번 한 모습이에요. 새로 넣은 게 늘 0번이에요. 여러 개가 쌓이면 무엇이 무엇인지 헷갈리니, 넣으면 바로 꺼내는 습관을 들여요.")
+W("st-read", rd, "stash list 한 줄은 서랍 번호, 작업 중 표시, 넣은 브랜치, 그때의 마지막 커밋 네 부분이에요. 맨 앞 stash@{0}이 서랍 번호예요. WIP는 Work In Progress, 작업 중이라는 뜻이에요. 아래 터미널은 실습을 다 끝낸 뒤 stash를 두 번 한 모습이에요. git stash를 치면 나오는 Saved working directory 줄은 뺐어요. 새로 넣은 게 늘 0번이에요. 여러 개가 쌓이면 무엇이 무엇인지 헷갈리니, 넣으면 바로 꺼내는 습관을 들여요.")
 
 o = stash_frame("st2", "작업 폴더가 깨끗하니 pull이 돼요", transition="fade")
 o.append(doc("wd-doc", "wd", VL + [" "], "받음", "gray", marks={0: "add"}))

@@ -268,7 +268,9 @@
    "steps": [
     {
      "cmd": "git stash",
-     "out": []
+     "out": [
+      "Saved working directory and index state WIP on main: dd746b3 feat: 비밀번호 재설정에 이메일 안내 추가"
+     ]
     },
     {
      "cmd": "git stash list",
