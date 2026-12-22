@@ -134,7 +134,7 @@ ai | 반품 C는 7월 4일 오후 1시~4시에 수거해요.
 | 고객 번호 넘기기, 주문 주인 확인 | 직접 짜요. `context`는 값을 나르는 길이고, 대조는 `read()`가 해요 |
 | `stop_reason`으로 잘린 답 거르기 | 직접 짜요. 잘린 응답도 마지막 메시지로 그대로 돌아와요 |
 
-마지막 두 줄이 중요해요. `context=Login("C-200")`으로 바꿔 돌리면 `read()`가 `PermissionError: forbidden`으로 멈춰요. 고객 번호는 `runtime`으로 들어와서 모델이 보는 도구 정의에는 `order_id`만 나와요. Anthropic 모델을 쓴다면 답을 내보내기 전에 `result["messages"][-1].response_metadata["stop_reason"]`이 `end_turn`인지도 봐요.
+마지막 두 줄은 옮긴 뒤에도 그대로 있어야 해요. `context=Login("C-200")`으로 바꿔 돌리면 `read()`가 `PermissionError: forbidden`으로 멈춰요. 고객 번호는 `runtime`으로 들어와서 모델이 보는 도구 정의에는 `order_id`만 나와요. Anthropic 모델을 쓴다면 답을 내보내기 전에 `result["messages"][-1].response_metadata["stop_reason"]`이 `end_turn`인지도 봐요.
 
 횟수 제한은 두 가지를 구분해요. `ToolCallLimitMiddleware`는 기본값으로 두면 넘친 도구 호출만 막고 모델은 계속 불러요. 모델 호출을 멈추려면 `ModelCallLimitMiddleware`를 써요. 이것도 기본값이면 `Model call limits exceeded: run limit (4/4)`라는 글을 마지막 답으로 돌려줘요. 고객에게 그대로 나가지 않게 위 코드처럼 `exit_behavior="error"`로 두고 인계로 넘겨요.
 
