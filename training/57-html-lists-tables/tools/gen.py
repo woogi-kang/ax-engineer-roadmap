@@ -403,11 +403,11 @@ ORDER.append("toc")
 # =====================================================================
 o = [sec("setup")] + head("들어가기", "2강에서 만든 practice.html을 비우고 오늘 연습에 써요", K1)
 TX, TY = 96, 240
-tree = [("profile/", INK, 0, "3강까지 만든 폴더"), (".vscode/", GRAY, 1, None), ("images/", GRAY, 1, None), ("index.html", GRAY, 1, "프로필 첫 페이지"), ("about.html", GRAY, 1, None), ("practice.html", K1, 1, "오늘 연습 파일")]
+tree = [("profile/", INK, 0, "3강까지 만든 폴더"), (".vscode/", GRAY, 1, None), ("blog/", GRAY, 1, None), ("images/", GRAY, 1, None), ("index.html", GRAY, 1, "프로필 첫 페이지"), ("about.html", GRAY, 1, None), ("practice.html", K1, 1, "오늘 연습 파일")]
 o.append(f'<div style="position:absolute;left:{TX}px;top:{TY}px;width:700px;height:520px;background:#FFFFFF;border:1px solid {LINE};border-radius:16px"></div>')
 o.append(label(TX + 36, TY + 30, "VS Code 탐색기", GRAY, 24))
 for i, (n_, c_, d, t_) in enumerate(tree):
-    y = TY + 92 + i * 66
+    y = TY + 92 + i * 58
     at = rise(1) if n_ == "practice.html" else ""
     o.append(p(f"position:absolute;left:{TX + 40 + d * 44}px;top:{y}px;font-family:{MONO};font-size:30px;font-weight:700;color:{c_};white-space:nowrap", e(n_), at + (' id="t-new"' if n_ == "practice.html" else "")))
     if t_:

@@ -462,10 +462,11 @@ ORDER.append("toc")
 
 # ---------- setup ----------
 o = [sec("setup")] + head("들어가기", "5강까지 만든 profile 폴더를 VS Code로 열어요", WEB)
-TREE = [("profile/", INK, 0, True, None), (".vscode/", GRAY, 1, True, "1강 실행 설정"), ("about.html", GRAY, 1, False, "3강"), ("blog/", GRAY, 1, True, None),
-        ("first.html", GRAY, 2, False, "3강에서 쓴 글"), ("images/", GRAY, 1, True, None), ("me.png", GRAY, 2, False, "3강 사진"), ("index.html", WEB, 1, False, "오늘 고칠 파일")]
+TREE = [("profile/", INK, 0, True, None), (".vscode/", GRAY, 1, True, "1강 실행 설정"), ("blog/", GRAY, 1, True, None), ("first.html", GRAY, 2, False, "3강에서 쓴 글"),
+        ("images/", GRAY, 1, True, None), ("me.png", GRAY, 2, False, "3강 사진"), ("about.html", GRAY, 1, False, "3강"), ("contact.html", GRAY, 1, False, "5강"),
+        ("index.html", WEB, 1, False, "오늘 고칠 파일"), ("thanks.html", GRAY, 1, False, "5강")]
 for i, (n_, c_, d, folder, t_) in enumerate(TREE):
-    y = 220 + i * 74
+    y = 220 + i * 68
     s_ = ("▸ " if folder else "") + n_
     o.append(p(f"position:absolute;left:{96 + d * 56}px;top:{y}px;font-family:{MONO};font-size:32px;font-weight:700;line-height:64px;color:{c_};white-space:nowrap", e(s_), (rise(1) + DELAY(i * 60)) if i else ""))
     if t_:
@@ -476,7 +477,7 @@ for i, (t_, s2) in enumerate(STEPS):
     o.append(f'<div{rise(2 + i)} style="position:absolute;left:1010px;top:{y}px;width:810px;display:flex;flex-direction:row;align-items:center;gap:26px">'
              + num(i + 1, WEB, 40) + '<div style="display:flex;flex-direction:column;gap:4px">' + p(f"font-size:32px;font-weight:700;color:{INK}", e(t_)) + p(f"font-size:24px;color:{GRAY}", e(s2)) + '</div></div>')
 o.append(caption("오늘 고칠 파일은 index.html 하나예요. 먼저 실습 0번으로 시작 모양을 맞춰요.", 940, 6))
-W("setup", o, "1강에서 만든 profile 폴더를 그대로 써요. VS Code에서 폴더 열기로 profile 폴더를 열고, index.html을 Live Preview로 띄워 둬요. 주소는 127.0.0.1:3000/index.html이에요. 저장할 때마다 Prettier가 들여쓰기를 맞춰 줘서, 오늘처럼 태그로 감싸는 일이 많을 때 특히 편해요. about.html과 blog/first.html, images/me.png는 3강에서 만든 파일이에요. 오늘 고칠 파일은 index.html 하나예요. 5강까지 만든 파일에는 소개, 공부 일기, 요즘 듣는 노래 칸이 아직 없어서, README 실습 0번에서 먼저 넣고 시작해요. 그다음부터는 화면이 끝까지 그대로예요. 수업 과제처럼 CSS 없이 HTML 태그만 써요.")
+W("setup", o, "1강에서 만든 profile 폴더를 그대로 써요. VS Code에서 폴더 열기로 profile 폴더를 열고, index.html을 Live Preview로 띄워 둬요. 주소는 127.0.0.1:3000/index.html이에요. 저장할 때마다 Prettier가 들여쓰기를 맞춰 줘서, 오늘처럼 태그로 감싸는 일이 많을 때 특히 편해요. about.html과 blog/first.html, images/me.png는 3강에서, contact.html과 thanks.html은 5강에서 만든 파일이에요. 연습에 쓴 practice.html이 더 보여도 괜찮아요. 오늘 고칠 파일은 index.html 하나예요. 5강까지 만든 파일에는 소개, 공부 일기, 요즘 듣는 노래 칸이 아직 없어서, README 실습 0번에서 먼저 넣고 시작해요. 그다음부터는 화면이 끝까지 그대로예요. 수업 과제처럼 CSS 없이 HTML 태그만 써요.")
 
 # ---------- start ----------
 o = [sec("start")] + head("들어가기", "오늘 시작할 index.html이에요. 모양은 다 갖췄어요", WEB)

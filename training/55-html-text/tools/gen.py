@@ -355,7 +355,9 @@ ORDER.append("toc")
 
 # setup
 o = [sec("setup")] + head("들어가기", "1강의 ~/profile 폴더를 그대로 열고, Live Preview를 켜 둬요", K1)
-lines, start = body_of(src("min"))
+# the file as lesson 1 leaves it: start/index.html (one p; the min slide adds the second p)
+with open(os.path.join(HERE, "..", "start", "index.html")) as f:
+    lines, start = body_of(f.read())
 TREE = [("profile/", INK, 0, True, None), (".vscode/", GRAY, 1, True, "1강의 launch.json"), ("index.html", BL, 1, False, "오늘 채울 프로필"), ("practice.html", BL, 1, False, "오늘 새로 만드는 연습 파일")]
 o.append(label(96, 220, "폴더 모양", INK, 30))
 for i, (n_, c_, d, folder, t_) in enumerate(TREE):
