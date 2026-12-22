@@ -118,6 +118,18 @@
       ]
     },
     {
+      "id": "p5f1",
+      "chain": "p5f1",
+      "page": 25,
+      "title": "고쳐 보기: 주문 줄의 크기를 대문자로 찍어요",
+      "part": "5. 문자열 다루기",
+      "code": "const size = \"m\";\nsize.toUpperCase();\nconsole.log(`아메리카노 ${size}`);",
+      "expect": [
+        "아메리카노 M"
+      ],
+      "diff": "처음 코드는 아메리카노 m이 나와요. 첫 줄은 그대로 두고 아메리카노 M이 나오게 고쳐 보세요."
+    },
+    {
       "id": "p6c1",
       "chain": "p6c1",
       "page": 29,
