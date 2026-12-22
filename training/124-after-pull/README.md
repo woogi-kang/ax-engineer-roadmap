@@ -110,7 +110,9 @@ echo 26 > .nvmrc
 echo "NEXT_PUBLIC_SHOP_PHONE=02-123-4567" >> .env.example
 ```
 
-`npm pkg set`은 `package.json`의 값을 고치는 명령이에요. 여기서는 이 앱이 Node 26 이상에서 돈다고 적어요. `npm install`에서 `npm warn`으로 시작하는 긴 경고가 나와도 마지막에 `added 1 package`가 보이면 설치된 거예요. 이어서 `app/page.tsx`를 아래처럼 고쳐요. dayjs로 쉬는 날을 적고, 전화번호는 환경 변수에서 읽어요.
+`npm pkg set`은 `package.json`의 값을 고치는 명령이에요. 여기서는 이 앱이 Node 26 이상에서 돈다고 적어요. `npm install`에서 `npm warn`으로 시작하는 긴 경고가 나와도 마지막에 `added 1 package`가 보이면 설치된 거예요.
+
+`.env.example`을 VS Code로 열어 새 이름이 새 줄에 있는지 봐요. 앞줄 `certs/x.cert` 뒤에 붙어 있으면 그 사이에서 Enter를 치고 저장해요. 원래 파일이 줄바꿈 없이 끝나면 그렇게 붙어요. 이어서 `app/page.tsx`를 아래처럼 고쳐요. dayjs로 쉬는 날을 적고, 전화번호는 환경 변수에서 읽어요.
 
 ```tsx
 import dayjs from "dayjs";
@@ -148,7 +150,7 @@ git pull origin main
 git diff --stat HEAD@{1}
 ```
 
-`git diff --stat HEAD@{1}`은 pull 바로 다음에 쳐야 맞아요. 바뀐 파일이 다섯 개 보여요.
+`git diff --stat HEAD@{1}`은 pull 바로 다음에 쳐야 맞아요. 바뀐 파일이 다섯 개 보여요. 앞에서 `.env.example`의 줄을 나눴다면 그 줄과 합계의 숫자는 조금 달라요.
 
 ```
  .env.example      |  1 +
