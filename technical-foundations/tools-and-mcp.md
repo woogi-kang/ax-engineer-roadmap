@@ -90,7 +90,7 @@ flowchart LR
     SRV --> AUD["결과 정제 + 감사 기록"]
 ```
 
-아래는 `2026-07-28` 요청별 `_meta`와 `additionalProperties: false` 스키마를 따르는 JSON-RPC 2.0 `tools/call` 요청·응답 계약 예시다.
+아래는 `2026-07-28` 요청별 `_meta`와 `additionalProperties: false` 스키마를 따르는 JSON-RPC 2.0 `tools/call` 요청과 응답이다. `mcp` 2.4.0으로 만든 시험 서버와 stdio로 주고받은 값이다(2026-12-22 실행).
 
 ```json
 {
@@ -103,13 +103,51 @@ flowchart LR
       "order_id": "O-17"
     },
     "_meta": {
-      "protocolVersion": "2026-07-28",
-      "callerId": "C-100",
-      "idempotencyKey": "O-17:list_returns:1"
+      "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+      "io.modelcontextprotocol/clientInfo": {
+        "name": "ax-desk",
+        "version": "0.7.0"
+      },
+      "io.modelcontextprotocol/clientCapabilities": {}
     }
   }
 }
 ```
+
+서버가 돌려준 응답이다.
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": "req-20261217-01",
+  "result": {
+    "resultType": "complete",
+    "content": [
+      {
+        "type": "text",
+        "text": "[\"A\", \"B\"]"
+      }
+    ],
+    "structuredContent": {
+      "return_ids": ["A", "B"]
+    },
+    "isError": false,
+    "_meta": {
+      "io.modelcontextprotocol/serverInfo": {
+        "name": "returns",
+        "version": "1.0.0"
+      }
+    }
+  }
+}
+```
+
+- `_meta`의 키는 `io.modelcontextprotocol/` 접두사까지 적는다. `protocolVersion`과 `clientCapabilities`는 필수, `clientInfo`는 권장이다. 필수 키가 빠지면 서버는 `-32602`로 거절한다. 접두사 없이 `protocolVersion`만 적어도 필수 키가 없는 요청이 된다.
+- 호출자 신원은 클라이언트가 본문에 적은 값으로 정하지 않는다. HTTP에서는 서버가 `Authorization` 헤더의 액세스 토큰을 검증해 정하고, stdio에서는 서버를 실행한 환경의 자격증명을 쓴다. `clientInfo`도 클라이언트가 스스로 적은 값이라 권한 판단에 쓰지 않는다.
+- 쓰기 도구의 중복 방지 키는 입력 스키마에 정의한 인자(예: `idempotency_key`)로 받고, 값은 모델이 아니라 Host 코드가 업무 식별자로 만든다. 위 시험 서버는 `_meta`에 넣은 `idempotencyKey`를 오류 없이 무시했다. 명세에 없는 키를 `_meta`에 적는 것만으로는 중복을 막지 못한다.
+- HTTP로 보낼 때는 `MCP-Protocol-Version`, `Mcp-Method`, `Mcp-Name` 헤더도 본문과 같은 값으로 넣는다. 다르거나 빠지면 `400`으로 거절된다.
+
+근거는 명세의 [`_meta`](https://modelcontextprotocol.io/specification/2026-07-28/basic), [인증](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization), [Streamable HTTP](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http)다(명세일 2026-07-28, 확인일 2026-12-22).
 
 MCP를 채택하지 않았다면 MCP 명세·확장·Host·Server 지원 항목은 `해당 없음`으로 표시하고 직접 연결을 선택한 근거를 남긴다. 도구의 권한·승인·결과 확인·중복 방지 기준은 연결 방식과 관계없이 적용한다.
 
@@ -158,7 +196,7 @@ MCP를 채택하지 않았다면 MCP 명세·확장·Host·Server 지원 항목�
 - [`PRIMARY_OFFICIAL` Model Context Protocol Specification 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28) (명세일 2026-07-28, 2026-12-17 확인)
 - [`PRIMARY_OFFICIAL` Model Context Protocol 2026-07-28 Changelog](https://modelcontextprotocol.io/specification/2026-07-28/changelog) (명세일 2026-07-28, 2026-12-17 확인)
 - [`PRIMARY_OFFICIAL` Model Context Protocol Versioning & Architecture](https://modelcontextprotocol.io/docs/learn/architecture) · [Versioning](https://modelcontextprotocol.io/specification/versioning) (2026-12-17 확인)
-- [`PRIMARY_OFFICIAL` Model Context Protocol 2026-07-28, Discovery](https://modelcontextprotocol.io/specification/2026-07-28/server/discover) · [Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) · [Local Server Security](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/local-server-security) (명세일 2026-07-28, 2026-12-22 확인)
+- [`PRIMARY_OFFICIAL` Model Context Protocol 2026-07-28, Base Protocol](https://modelcontextprotocol.io/specification/2026-07-28/basic) · [Authorization](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization) · [Streamable HTTP](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http) · [Discovery](https://modelcontextprotocol.io/specification/2026-07-28/server/discover) · [Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) · [Local Server Security](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/local-server-security) (명세일 2026-07-28, 2026-12-22 확인)
 - [`PRIMARY_OFFICIAL` Model Context Protocol Tasks Extension](https://modelcontextprotocol.io/extensions/tasks/overview) (2026-12-17 확인)
 - [`PRIMARY_OFFICIAL` OWASP, Excessive Agency](https://owasp.org/www-project-top-10-for-large-language-model-applications/2_0_vulns/LLM06_ExcessiveAgency.html) (2026-12-17 재확인)
 - 저장소 내부 검토 목록: [표준과 제안의 검토 목록](../research/standards-watchlist.md)

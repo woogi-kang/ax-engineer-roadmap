@@ -90,7 +90,7 @@ flowchart LR
     SRV --> AUD["Sanitize output + audit log"]
 ```
 
-Example JSON-RPC 2.0 `tools/call` contract with `2026-07-28` per-request `_meta` metadata and strict arguments:
+The following JSON-RPC 2.0 `tools/call` request and response use `2026-07-28` per-request `_meta` metadata and an `additionalProperties: false` schema. They were exchanged over stdio with a test server built with `mcp` 2.4.0 (run 2026-12-22).
 
 ```json
 {
@@ -103,13 +103,51 @@ Example JSON-RPC 2.0 `tools/call` contract with `2026-07-28` per-request `_meta`
       "order_id": "O-17"
     },
     "_meta": {
-      "protocolVersion": "2026-07-28",
-      "callerId": "C-100",
-      "idempotencyKey": "O-17:list_returns:1"
+      "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+      "io.modelcontextprotocol/clientInfo": {
+        "name": "ax-desk",
+        "version": "0.7.0"
+      },
+      "io.modelcontextprotocol/clientCapabilities": {}
     }
   }
 }
 ```
+
+The server returned this response:
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": "req-20261217-01",
+  "result": {
+    "resultType": "complete",
+    "content": [
+      {
+        "type": "text",
+        "text": "[\"A\", \"B\"]"
+      }
+    ],
+    "structuredContent": {
+      "return_ids": ["A", "B"]
+    },
+    "isError": false,
+    "_meta": {
+      "io.modelcontextprotocol/serverInfo": {
+        "name": "returns",
+        "version": "1.0.0"
+      }
+    }
+  }
+}
+```
+
+- Write `_meta` keys with the full `io.modelcontextprotocol/` prefix. `protocolVersion` and `clientCapabilities` are required; `clientInfo` is recommended. A server rejects a request that lacks a required key with `-32602`. A bare `protocolVersion` without the prefix counts as a missing key.
+- Do not take caller identity from a value the client writes in the body. Over HTTP, the server derives it by validating the access token in the `Authorization` header; over stdio, it uses credentials from the environment that launched the server. `clientInfo` is also self-reported, so do not use it for authorization.
+- Accept a write tool's deduplication key as an argument defined in the input schema (for example, `idempotency_key`), and have Host code, not the model, build the value from workflow identifiers. The test server above ignored an `idempotencyKey` placed in `_meta` without raising an error. Adding a key that the specification does not define to `_meta` does not by itself prevent duplicates.
+- Over HTTP, also send `MCP-Protocol-Version`, `Mcp-Method`, and `Mcp-Name` headers with the same values as the body. A missing or mismatched header is rejected with `400`.
+
+Based on the specification pages for [`_meta`](https://modelcontextprotocol.io/specification/2026-07-28/basic), [authorization](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization), and [Streamable HTTP](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http) (revision 2026-07-28; checked 2026-12-22).
 
 If MCP is not adopted, mark MCP specification, extension, Host, and Server support checks as `not applicable` and record why a direct integration was selected. Tool permissions, approval, outcome verification, and deduplication still apply regardless of the connection method.
 
@@ -158,7 +196,7 @@ Runnable repository code labs and skill pack:
 - [`PRIMARY_OFFICIAL` Model Context Protocol Specification 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28) (revision 2026-07-28; verified 2026-12-17)
 - [`PRIMARY_OFFICIAL` Model Context Protocol 2026-07-28 Changelog](https://modelcontextprotocol.io/specification/2026-07-28/changelog) (revision 2026-07-28; verified 2026-12-17)
 - [`PRIMARY_OFFICIAL` Model Context Protocol Architecture & Versioning](https://modelcontextprotocol.io/docs/learn/architecture) · [Versioning](https://modelcontextprotocol.io/specification/versioning) (verified 2026-12-17)
-- [`PRIMARY_OFFICIAL` Model Context Protocol 2026-07-28, Discovery](https://modelcontextprotocol.io/specification/2026-07-28/server/discover) · [Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) · [Local Server Security](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/local-server-security) (revision 2026-07-28; verified 2026-12-22)
+- [`PRIMARY_OFFICIAL` Model Context Protocol 2026-07-28, Base Protocol](https://modelcontextprotocol.io/specification/2026-07-28/basic) · [Authorization](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization) · [Streamable HTTP](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http) · [Discovery](https://modelcontextprotocol.io/specification/2026-07-28/server/discover) · [Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) · [Local Server Security](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/local-server-security) (revision 2026-07-28; verified 2026-12-22)
 - [`PRIMARY_OFFICIAL` Model Context Protocol Tasks Extension](https://modelcontextprotocol.io/extensions/tasks/overview) (verified 2026-12-17)
 - [`PRIMARY_OFFICIAL` OWASP, Excessive Agency](https://owasp.org/www-project-top-10-for-large-language-model-applications/2_0_vulns/LLM06_ExcessiveAgency.html) (rechecked 2026-12-17)
 - Internal watchlist: [Standards and Proposals Review List](../research/standards-watchlist.md)
