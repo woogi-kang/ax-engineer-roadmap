@@ -29,9 +29,13 @@
 | LLM 심판과 심판 다시 보기 | RAG 7강 |
 | 브랜치, PR | 터미널과 Git |
 
+Ollama를 켜고, 앞 과목에서 받은 모델이 있는지 봐요.
+
 ```bash
-ollama list   # qwen3:4b-instruct-2507-q4_K_M이 있어야 해요
+ollama list
 ```
+
+목록에 `qwen3:4b-instruct-2507-q4_K_M`이 있어야 해요. 없으면 `ollama pull qwen3:4b-instruct-2507-q4_K_M`으로 받아요.
 
 ## 구성
 
@@ -312,10 +316,12 @@ python3 ../tools/fill_llm_responses.py 172-eval-ci
 
 ```bash
 python3 tools/gen.py slides
-python3 ../tools/blindcheck.py slides   # 브라우저 없이 겹침을 어림으로 봐요
+python3 ../tools/blindcheck.py slides
 node ../tools/build_player.js slides eval-ci-slides.html
 node ../tools/export.js slides eval-ci-slides.pdf
 ```
+
+`blindcheck.py`는 브라우저 없이 글자 겹침을 어림으로 봐요.
 
 - 응답은 2026-12-21 클라우드 작업 컴퓨터의 Ollama 0.40.25 컨테이너에서 받았어요. `gen_responses.py`는 `project`를 임시 폴더에 복사해 돌리고, 172-02는 그 복사본의 `config.py`만 v3로 바꿔요.
 - `llm-eval.yml`은 이 저장소의 워크플로가 아니라 강의 폴더 안의 예시라서 이 저장소에서는 돌지 않아요. 문법은 `actionlint`로 보고, `git diff` 단계는 합친 커밋을 `--depth 2`로 받은 연습 저장소에서, 모델 받기와 평가 단계는 가짜 Ollama 서버로 돌려 확인했어요(2026-12-22). GitHub에서는 아직 돌리지 않았어요. 수업 전에 강사 저장소에 올려 한 번 돌려 보고, 걸린 시간과 화면을 덱에 넣어요.
