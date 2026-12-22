@@ -1249,9 +1249,9 @@ PY_ = t.y + t.h + 50
 segs = [("ORDER BY", PG, None), ("level,", C3, "작은 것부터"), ("fee DESC", OR, "큰 것부터")]
 o += parts(96, PY_, [(s_, c_, l_, None) for s_, c_, l_ in segs], size=40, order=2, lab=26, drop=30, lw=520)
 RX = 1150
-o.append(note(RX, PY_ - 4, 1824 - RX, "글자 기준은 가나다 순이라 고급, 중급, 초급(ㄱ, ㅈ, ㅊ) 순서로 서요.", INK, 26, 3))
+o.append(note(RX, PY_ - 4, 1824 - RX, "이 세 낱말은 가나다 순(ㄱ, ㅈ, ㅊ)으로 서요. 한글이 늘 가나다 순은 아니에요(28쪽).", INK, 26, 3))
 o.append(note(RX, PY_ + 100, 1824 - RX, "초급끼리는 수강료가 큰 것부터 섰어요. 방향을 안 적은 level은 ASC예요.", SUB, 25, 3))
-W("o-dir", o, "DESC는 바로 앞 기준 하나에만 붙어요. ORDER BY level, fee DESC는 level을 작은 것부터, fee를 큰 것부터 세워요. level 뒤에 아무것도 안 적으면 ASC로 읽어요. 그래서 level이 먼저 세워지고, 같은 level 안에서 fee가 큰 것부터 서요. 초급 세 줄이 7만, 7만, 6만 원 순서예요. 그런데 level이 고급, 중급, 초급 순서로 섰어요. 글자는 가나다 순으로 세우니까 고급의 ㄱ, 중급의 ㅈ, 초급의 ㅊ 순서예요. 난이도 순서로 세우려면 다음 장의 방법을 써요." + REAL)
+W("o-dir", o, "DESC는 바로 앞 기준 하나에만 붙어요. ORDER BY level, fee DESC는 level을 작은 것부터, fee를 큰 것부터 세워요. level 뒤에 아무것도 안 적으면 ASC로 읽어요. 그래서 level이 먼저 세워지고, 같은 level 안에서 fee가 큰 것부터 서요. 초급 세 줄이 7만, 7만, 6만 원 순서예요. 그런데 level이 고급, 중급, 초급 순서로 섰어요. 이 세 낱말은 가나다 순으로 서서 고급의 ㄱ, 중급의 ㅈ, 초급의 ㅊ 순서예요. 한글이 늘 가나다 순으로 서는 것은 아니에요. 어긋나는 때는 28쪽에서 봐요. 난이도 순서로 세우려면 다음 장의 방법을 써요." + REAL)
 
 # =====================================================================
 # part 3: ORDER BY CASE
@@ -1273,9 +1273,9 @@ for tt, rr, od in ((ta, ra, 1), (tb, rb, 2)):
             tt.band(ix[0], ix[-1], order=od, color=[ROW_BAD, ROW_HI, ROW_OK][k])
 o.append(ta.html())
 o.append(tb.html())
-o.append(f'<div{bi("rise", 1)} style="position:absolute;left:96px;top:{ta.y + ta.h + 24}px;font-size:26px;font-weight:700;color:{RED}">가나다 순이라 고급이 맨 앞</div>')
+o.append(f'<div{bi("rise", 1)} style="position:absolute;left:96px;top:{ta.y + ta.h + 24}px;font-size:26px;font-weight:700;color:{RED}">글자로 세우면 고급이 맨 앞</div>')
 o.append(f'<div{bi("rise", 2)} style="position:absolute;left:1004px;top:{tb.y + tb.h + 24}px;font-size:26px;font-weight:700;color:{GR}">초급 1, 중급 2, 고급 3 순서</div>')
-W("o-case", o, "난이도 순서는 CASE로 번호를 매겨서 세워요. 수영과 테니스 강좌 8개를 세웠어요. 왼쪽처럼 level로 세우면 가나다 순이라 고급이 맨 앞에 와요. 오른쪽은 ORDER BY에 CASE를 적었어요. 초급이면 1, 중급이면 2, 나머지는 3이라는 번호를 줄마다 매기고 그 번호로 세워요. 번호는 화면에 나오지 않고 순서를 정할 때만 써요. 같은 난이도 안에서는 수강료, 그다음 이름 순서예요. CASE는 SELECT뿐 아니라 ORDER BY에도 쓸 수 있어요." + REAL)
+W("o-case", o, "난이도 순서는 CASE로 번호를 매겨서 세워요. 수영과 테니스 강좌 8개를 세웠어요. 왼쪽처럼 level로 세우면 글자 순서라 고급이 맨 앞에 와요. 오른쪽은 ORDER BY에 CASE를 적었어요. 초급이면 1, 중급이면 2, 나머지는 3이라는 번호를 줄마다 매기고 그 번호로 세워요. 번호는 화면에 나오지 않고 순서를 정할 때만 써요. 같은 난이도 안에서는 수강료, 그다음 이름 순서예요. CASE는 SELECT뿐 아니라 ORDER BY에도 쓸 수 있어요." + REAL)
 
 # =====================================================================
 # part 3: NULL is the largest
@@ -1449,31 +1449,35 @@ o.append(note(RX, AY + 170, 1824 - RX, "점 하나가 강좌 하나예요. 12시
 W("e-time", o, "두 번째 실제 상황이에요. 센터 게시판에 붙일 시간표를 만들어요. 시작 시각으로 7시 전은 새벽, 12시 전은 오전, 18시 전은 오후, 나머지는 저녁을 붙였어요. WHEN을 위에서부터 따지니까 두 번째 WHEN에 7시보다 크거나 같다는 조건을 따로 적지 않아도 돼요. 첫 WHEN에서 7시 전은 이미 걸러졌어요. 시작 시각 순서로 세웠어요. 오른쪽 그림은 이 결과를 시간 줄 위에 점으로 찍은 거예요. 12시부터 18시 사이에는 강좌가 하나도 없어요. 오후 반을 새로 열면 좋겠다는 걸 바로 알 수 있어요." + REAL)
 
 o = frame("e-sms", EB5, "문자 보낼 명단: 할인이나 청소년 회원 중 전화번호가 있는 사람만", C5)
-es = Q("e-sms")
-t = term_q(es, 96, 200, size=19, tid="t-esms", lh=1.48)
-i_1960 = [i for i, l in enumerate(es) if "| 1960 |" in l.replace("       1960", "1960")]
+es = Q("e-sms", 0)
+t = term_q(es, 96, 200, size=18, w=1000, tid="t-esms", lh=1.6)
 o.append(t.html())
 o.append(hbox(t, at(es, "WHERE (birth"), "(birth_year <= 1960 OR birth_year >= 2000)", OR, 1, which="box"))
 o.append(hbox(t, at(es, "phone IS NOT NULL"), "phone IS NOT NULL", C2, 2))
-o.append(hbox(t, at(es, "ORDER BY birth_year DESC, name"), "birth_year DESC, name", C3, 3))
-i_k = rowi(es, "강시우")
-o.append(f'<div{bi("fade", 3)} style="position:absolute;left:{t.x + 22}px;top:{t.top(i_k):.0f}px;width:{t.w - 44}px;height:{2 * t.lp:.0f}px;border-radius:8px;background:rgba(127,209,139,.20)"></div>')
-RX = t.x + t.w + 56
+en = out_rows(Q("e-sms", 1))
+RX = 1144
+o.append(f'<div{bi("rise", 3)} style="position:absolute;left:{RX}px;top:200px;font-size:26px;font-weight:700;color:{RED}">괄호만 빼면 7줄이에요</div>')
+h1, g1 = sqlcard("sms-c", RX, 248, 680, ["WHERE birth_year <= 1960 OR birth_year >= 2000", "  AND region = '마포구' AND phone IS NOT NULL"], size=20, attrs=bi("rise", 3))
+o.append(h1)
+t2 = term_q(en, RX, 248 + g1["h"] + 16, size=18, w=680, tid="t-esmn", lh=1.6, bar=False, attrs=bi("rise", 3))
+for a_, b_ in (("강시우", "한수아"), ("장예린", "신유찬")):
+    t2.band(rowi(en, a_), rowi(en, b_), order=4, color=ROW_BAD)
+o.append(t2.html())
 notes_ = [("1", "괄호로 OR를 먼저 묶어서 할인이나 청소년 중에서 골라요.", OR, 1),
-          ("2", "전화번호가 없는 황민서, 고은채는 빠졌어요.", C2, 2),
-          ("3", "어린 회원부터, 1960년생 둘은 이름순이에요.", C3, 3)]
+          ("2", "마포구 청소년 중 전화번호가 없는 황민서, 고은채는 빠졌어요.", C2, 2),
+          ("3", "괄호가 없으면 1960년 이전 출생은 구와 전화번호를 안 따져요. 다른 구 회원 네 명에게도 문자가 가요.", RED, 4)]
 for k, (n_, txt, col, od) in enumerate(notes_):
-    y = 240 + k * 200
-    o.append(p(f"position:absolute;left:{RX}px;top:{y}px;width:52px;height:52px;border-radius:26px;background:{col};font-size:28px;font-weight:900;line-height:52px;text-align:center;color:#FFFFFF", n_, bi("pop", od)))
-    o.append(note(RX + 72, y + 4, 1824 - RX - 72, e(txt), INK, 25, od))
-W("e-sms", o, "세 번째 실제 상황이에요. 할인이나 청소년 요금을 받는 회원에게 문자로 안내하려고 해요. 문자를 보내려면 전화번호가 있어야 해요. WHERE에서 괄호로 OR를 먼저 묶어서 1960년 이전이거나 2000년 이후인 회원을 고르고, AND로 phone IS NOT NULL을 이었어요. 괄호가 없으면 AND가 먼저 묶여서 전화번호 없는 할인 회원까지 섞여요. 황민서와 고은채는 2000년 이후 출생이지만 전화번호가 없어서 빠졌어요. 어린 회원부터 세우고, 1960년생 강시우와 한수아는 이름순으로 섰어요. 1, 2, 3파트에서 배운 걸 한 문장에 다 썼어요." + REAL)
+    y = t.y + t.h + 40 + k * 84
+    o.append(p(f"position:absolute;left:96px;top:{y}px;width:52px;height:52px;border-radius:26px;background:{col};font-size:28px;font-weight:900;line-height:52px;text-align:center;color:#FFFFFF", n_, bi("pop", od)))
+    o.append(note(168, y + 6, 1656, e(txt), INK, 26, od))
+W("e-sms", o, "세 번째 실제 상황이에요. 마포구 회원 중에 할인이나 청소년 요금을 받는 사람에게 문자로 안내하려고 해요. 문자를 보내려면 전화번호가 있어야 해요. WHERE에서 괄호로 OR를 먼저 묶어서 1960년 이전이거나 2000년 이후인 회원을 고르고, AND로 region = '마포구'와 phone IS NOT NULL을 이었어요. 세 명이 나와요. 황민서와 고은채는 2000년 이후 출생이지만 전화번호가 없어서 빠졌어요. 오른쪽은 괄호만 뺀 결과예요. AND가 먼저 묶여서 1960년 이전 출생은 어느 구에 살든 모두 들어와요. 강시우, 한수아, 장예린, 신유찬은 마포구가 아닌데 명단에 섞였어요. 1, 2, 3파트에서 배운 걸 한 문장에 다 썼어요. 터미널 출력은 이 사이트의 실습 칸에서 쓰는 PGlite로 실행한 결과예요.")
 
 # =====================================================================
 # wrap-up
 # =====================================================================
 o = frame("n-next", "정리", "4강에서는 줄을 묶어서 세고 더해요", INK)
 today = [("요금 등급별로 몇 명인지 세고 싶어요", "COUNT(*) · GROUP BY"), ("이번 달 매출 합계와 평균 수강료가 궁금해요", "SUM · AVG · ROUND"), ("신청이 10건 넘는 강좌만 보고 싶어요", "HAVING"),
-         ("회원 이름과 신청한 강좌 이름을 한 줄에 보고 싶어요", "JOIN (40)"), ("평균보다 비싼 강좌만 고르고 싶어요", "서브쿼리 (41)")]
+         ("회원 이름과 신청한 강좌 이름을 한 줄에 보고 싶어요", "JOIN (5강)"), ("평균보다 비싼 강좌만 고르고 싶어요", "서브쿼리 (6강)")]
 o.append(hd(96, 214, "오늘 결과를 보고 생긴 궁금증", GRAY, 24))
 o.append(hd(1100, 214, "다음에 배울 것", GRAY, 24))
 for k, (a_, b_) in enumerate(today):
