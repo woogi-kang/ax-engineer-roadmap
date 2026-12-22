@@ -12,7 +12,7 @@
 
 ## 완성하면
 
-kim과 lee가 같은 GitHub 레포를 각자 clone해서, 이슈마다 이름표(브랜치)에서 일하고 PR로 main에 합쳐요. main은 보호 규칙 때문에 PR로만 바뀌어요.
+kim과 lee가 같은 GitHub 레포를 각자 clone해서, 이슈마다 이름표(브랜치)에서 일하고 PR로 main에 합쳐요. main은 보호 규칙을 켜 두어서 레포 주인도 PR로만 바꿔요.
 
 ![브랜치 흐름: main 선에서 이름표 여러 개가 갈라졌다가 PR로 합쳐지고, 네 번째 합치기에서 충돌, 끝 쪽에 revert 커밋](./img/git-study-notes-branch-flow.png)
 
@@ -20,7 +20,7 @@ kim과 lee가 같은 GitHub 레포를 각자 clone해서, 이슈마다 이름표
 - `gh pr list --state merged`에 합친 PR이 3개 이상 있어요. 단계대로 하면 7개예요(노트 2, 모임 시간 2, 장소, 되돌리기, 기록).
 - `gh issue list --state closed`에 PR로 닫힌 이슈가 3개 있어요.
 - `git log --oneline`에 커밋이 8개 이상이고, 그중 `fix: 모임 시간 충돌 해결`과 `Revert "docs: 모임 장소 적기"`가 있어요.
-- GitHub 레포의 Settings › Branches에 `main` 보호 규칙이 있어서 main은 PR로만 바뀌어요.
+- GitHub 레포의 Settings › Branches에 `main` 보호 규칙이 있고, main에 바로 push하면 `GH006`이 들어간 오류로 거절돼요.
 - `git blame README.md`가 모임 시간 줄을 처음 적은 커밋을 보여 줘요.
 
 **결과물**
@@ -38,7 +38,7 @@ kim과 lee가 같은 GitHub 레포를 각자 clone해서, 이슈마다 이름표
 
 - 도구: git과 gh를 써요. `git --version`과 `gh --version`이 버전 번호를 찍고, `gh auth status`에 내 GitHub 아이디가 보이면 돼요. 아니면 `gh auth login`부터 해요.
 - 설정: `git config --global pull.rebase false`와 `git config --global init.defaultBranch main`을 해 둬요. 뒤의 것은 [Git 시작하기](../../02-git-basics)에서 이미 했다면 건너뛰어요.
-- 사람: 짝이 있으면 둘이 kim과 lee를 나눠 맡아요. 혼자라면 컴퓨터 한 대에 `kim` 폴더와 `lee` 폴더를 만들고, 각 폴더에 레포를 따로 clone해서 두 사람처럼 번갈아 일해요. 같은 레포를 두 사람이 각자 받은 상황을 흉내 내는 거예요.
+- 사람: 짝이 있으면 둘이 kim과 lee를 나눠 맡아요. 1단계와 2단계는 kim의 컴퓨터에서 하고, lee는 2단계 끝에서 초대를 받아요. 혼자라면 컴퓨터 한 대에 `kim` 폴더와 `lee` 폴더를 만들고, 각 폴더에 레포를 따로 clone해서 두 사람처럼 번갈아 일해요. 같은 레포를 두 사람이 각자 받은 상황을 흉내 내는 거예요.
 - 혼자 할 때는 내 PR을 내가 승인할 수 없어요. main 보호 규칙의 승인 수는 켜지 않고, 리뷰는 의견 댓글(`gh pr review 번호 --comment -b "..."`)로 남겨요.
 - 시작 파일은 없어요. 빈 폴더에서 시작해요.
 
@@ -76,7 +76,7 @@ kim과 lee가 같은 GitHub 레포를 각자 clone해서, 이슈마다 이름표
 
 ### 2. 첫 커밋 전에 레포 규칙부터 맞춰요
 
-**목표**: 설정 파일이 든 첫 커밋이 GitHub에 올라가고, main은 PR로만 바뀌어요.
+**목표**: 설정 파일이 든 첫 커밋이 GitHub에 올라가고, 레포 주인도 main에 바로 push할 수 없어요.
 
 **할 일**
 1. `study-notes`에 `README.md`를 만들고 첫 줄에 `# 스터디 노트`를 적어요.
@@ -85,25 +85,32 @@ kim과 lee가 같은 GitHub 레포를 각자 clone해서, 이슈마다 이름표
 4. `git init` 뒤 다섯 파일을 `git add`하고 `git commit -m "chore: 첫 설정 파일 추가"`로 첫 커밋을 만들어요.
 5. `gh repo create study-notes --public --source=. --remote=origin`으로 레포를 만들어요.
 6. `git push origin main`으로 올려요.
-7. GitHub 레포의 Settings › Branches › Add classic branch protection rule에서 Branch name pattern에 `main`을 적고 Require a pull request before merging을 켠 뒤 저장해요.
+7. GitHub 레포의 Settings › Branches › Add classic branch protection rule에서 Branch name pattern에 `main`을 적어요. Require a pull request before merging과 Do not allow bypassing the above settings를 켜고 저장해요.
+8. 규칙이 정말 막는지 봐요. `python/note.md`에 아무 말이나 한 줄 적고 `git add python/note.md`, `git commit -m "docs: 보호 규칙 확인"`으로 커밋한 뒤 `git push origin main`을 쳐요. 거절되면 `git reset --hard HEAD~1`로 이 연습 커밋을 지워요.
+9. 짝이 있으면 kim이 Settings › Collaborators › Add people로 lee를 초대해요. lee는 메일이나 `github.com/아이디/study-notes/invitations`에서 Accept invitation을 눌러요. `아이디`는 kim의 GitHub 아이디예요. 혼자라면 건너뛰어요.
 
 **꼭 지킬 것**
 - 첫 커밋에 `.gitignore`와 `.env.example`이 같이 들어가요.
-- 혼자 할 때는 Require approvals를 켜지 않아요. 켜면 내 PR을 합칠 수 없어요.
+- Do not allow bypassing the above settings를 빠뜨리지 않아요. 보호 규칙은 기본으로 레포 주인에게 걸리지 않아서, 이 칸이 꺼져 있으면 주인의 push는 그대로 올라가요.
+- 혼자 할 때는 Require approvals를 꺼요. 내 PR은 내가 승인할 수 없어서, 켜 두면 합치지 못해요.
 - `gh repo create`에 `--push`는 붙이지 않고, push는 따로 쳐요. `git push -u`도 쓰지 않아요.
 
 **완료 기준**
 - 첫 커밋 출력이 `[main (root-commit) 해시] chore: 첫 설정 파일 추가`로 시작하고 `5 files changed`예요.
-- `git log --oneline`이 `chore: 첫 설정 파일 추가` 한 줄이에요.
 - GitHub 레포의 Settings › Branches에 `main` 규칙이 하나 보여요.
+- 8번의 `git push origin main`이 `GH006`이 들어간 오류로 거절돼요.
+- 8번을 마친 뒤 `git log --oneline`이 `chore: 첫 설정 파일 추가` 한 줄이에요.
+- 짝이 있으면 lee가 초대를 수락했어요. 수락해야 3단계에서 담당자로 고르고, 4단계에서 push할 수 있어요.
 
 <details><summary>힌트</summary>
 
 무료 플랜에서는 공개 레포만 main 보호 규칙이 돼요. `gh repo create`에 `--push`는 붙이지 않고 push는 따로 쳐요.
 
+8번의 push가 거절되지 않고 올라갔다면 Do not allow bypassing the above settings가 꺼져 있는 거예요. 규칙을 고쳐 저장하고 8번을 다시 해요. 먼저 올라간 한 줄은 4단계에서 노트를 쓸 때 지워요.
+
 </details>
 
-다시 볼 강의: [Git 시작하기](../../02-git-basics), [GitHub CLI 사용하기](../../11-gh-cli), [팀 저장소 처음 설정하기](../../121-team-repo-setup)
+다시 볼 강의: [Git 시작하기](../../02-git-basics), [함께 작업하고 충돌 해결하기](../../06-team-repo), [GitHub CLI 사용하기](../../11-gh-cli), [팀 저장소 처음 설정하기](../../121-team-repo-setup)
 
 ### 3. 할 일을 이슈로 나눠요
 
@@ -128,7 +135,7 @@ kim과 lee가 같은 GitHub 레포를 각자 clone해서, 이슈마다 이름표
 **목표**: 노트 이슈 두 개가 각자의 이름표에서 쓴 PR로 합쳐지고, 이슈가 저절로 닫혀요.
 
 **할 일**
-1. `kim` 폴더와 `lee` 폴더에서 각각 `gh repo clone 아이디/study-notes`로 레포를 받아요.
+1. `kim` 폴더와 `lee` 폴더에서 각각 `gh repo clone 아이디/study-notes`로 레포를 받아요. `아이디`는 레포를 만든 사람(kim)의 아이디예요.
 2. kim 폴더의 `study-notes`에서 `git checkout -b docs/python-note`로 이름표를 만들어요.
 3. `python/note.md`에 노트를 쓰고, `git diff`로 바뀐 내용을 본 뒤 `git add python/note.md`, `git commit -m "docs: 파이썬 노트 첫 장"`으로 커밋해요.
 4. `git push origin docs/python-note`로 올리고, `gh pr create`로 PR을 열어요. 본문에 `Closes #1`을 적어요.
@@ -170,7 +177,7 @@ kim과 lee가 같은 GitHub 레포를 각자 clone해서, 이슈마다 이름표
 8. `git push origin docs/meeting-time-lee`로 올리고 lee의 PR을 합쳐요.
 
 **꼭 지킬 것**
-- 충돌은 main이 아니라 lee의 이름표에서 풀어요. main은 보호돼 있어서 바로 커밋할 수 없어요.
+- 충돌은 main이 아니라 lee의 이름표에서 풀어요. main은 보호돼 있어서 바로 push할 수 없어요.
 - 충돌 표시 `<<<<<<<`, `=======`, `>>>>>>>`가 한 줄도 남으면 안 돼요.
 
 **완료 기준**
@@ -200,7 +207,7 @@ kim과 lee가 같은 GitHub 레포를 각자 clone해서, 이슈마다 이름표
 4. `git revert --no-edit 해시`로 되돌리는 커밋을 만들어요.
 5. `git push origin fix/revert-place`로 올리고 PR로 합쳐요.
 6. main으로 돌아와 `git pull origin main` 뒤 `git blame README.md`로 모임 시간 줄을 적은 사람과 커밋 해시를 찾아요.
-7. `git log --oneline`에서 그 커밋 위쪽의 `Merge pull request #번호` 줄로 PR 번호를 찾아요.
+7. `git log --oneline`에서 그 커밋이 들어온 PR 번호를 찾아요. `Merge pull request #번호` 줄 끝에는 합친 이름표가 적혀 있어요. 바로 위 줄이 다른 PR일 수 있으니, 그 커밋을 만든 이름표가 적힌 줄을 골라요.
 8. 마지막으로 `docs/record` 이름표에서 `README.md`에 이 레포에서 한 일을 세 줄 이상 적어 PR로 합쳐요.
 
 **꼭 지킬 것**
@@ -211,17 +218,24 @@ kim과 lee가 같은 GitHub 레포를 각자 clone해서, 이슈마다 이름표
 - `git revert` 출력 첫 줄의 대괄호 안이 `main`이 아니라 `fix/revert-place`예요(아래 예시 답안).
 - `git log --oneline`에 `Revert "docs: 모임 장소 적기"`가 있고, `README.md`에 장소 줄이 없어요.
 - `git blame README.md`의 모임 시간 줄에 충돌을 푼 커밋이 아니라 그 줄을 처음 쓴 커밋(예시에서는 lee의 커밋)이 붙어 있어요.
+- 찾은 PR은 lee의 시간을 남겼으면 `docs/meeting-time-lee`를 합친 #7, kim의 시간을 남겼으면 `docs/meeting-time-kim`을 합친 #6이에요(이슈나 PR을 더 만들지 않았다면).
 - `gh pr list --state merged`에 PR이 7개예요.
+
+<details><summary>힌트</summary>
+
+`git log --oneline`은 늦게 만든 커밋부터 보여 줘요. lee가 커밋한 뒤에 kim의 PR을 먼저 합쳤으니, lee의 커밋 바로 위에는 kim의 PR을 합친 줄이 와요. 맞게 골랐는지 보려면 `gh pr list --search 해시 --state merged`를 쳐요. 해시는 7자리 이상 적어요.
+
+</details>
 
 다시 볼 강의: [푸시한 커밋 되돌리기](../../126-undo-after-push), [변경 이력 추적하기](../../127-history-search)
 
 ## 마무리 체크리스트
 
 - [ ] 첫 커밋에 `.gitignore`와 `.env.example`이 들어 있어요
-- [ ] main에 바로 push하면 거절되고, PR로만 합쳐져요
+- [ ] main에 바로 push해 보니 `GH006` 오류로 거절됐고, PR로만 합쳤어요
 - [ ] 합친 PR이 3개 이상이고, 그 PR로 닫힌 이슈가 3개예요
 - [ ] 충돌을 풀고 만든 커밋과 revert 커밋이 `git log --oneline`에 보여요
-- [ ] `git blame README.md`로 모임 시간 줄을 적은 커밋을 찾았어요
+- [ ] `git blame README.md`로 모임 시간 줄을 적은 커밋을 찾고, 그 커밋을 만든 이름표의 PR 번호를 찾았어요
 - [ ] `git push -u`, `--force`, `git commit -am`을 쓰지 않았어요
 
 ## 더 해 보기
@@ -291,7 +305,27 @@ $ git blame README.md
 8e2340ba (lee 2026-12-20 10:00:00 +0900 2) 매주 수요일 저녁 7시에 모여요
 ```
 
-GitHub 쪽(레포 만들기, PR, 이슈) 출력은 [GitHub CLI 사용하기](../../11-gh-cli)와 [코드 리뷰와 PR 병합](../../122-pr-review)의 실습 화면과 같아요.
+6단계의 PR 번호는 1단계부터 이름표마다 따로 합친 연습 레포에서 찾아봤어요. GitHub 대신 내 컴퓨터의 레포에 올리고, 합치는 커밋의 메시지는 GitHub가 적는 모양으로 직접 적었어요.
+
+```text
+$ git blame README.md
+^7ba3758 (kim 2026-12-22 22:23:17 +0900 1) # 스터디 노트
+869bb555 (lee 2026-12-22 22:23:28 +0900 2) 매주 수요일 저녁 7시에 모여요
+```
+
+`git log --oneline`에서 이 커밋이 있는 다섯 줄이에요.
+
+```text
+a01fe6b Merge pull request #7 from kim/docs/meeting-time-lee
+46dd145 fix: 모임 시간 충돌 해결
+2c966a4 Merge pull request #6 from kim/docs/meeting-time-kim
+869bb55 docs: 모임 시간 추가
+52d10bb docs: 모이는 시간 적기
+```
+
+`869bb55` 바로 위 줄은 #6이지만, 끝에 적힌 이름표가 `docs/meeting-time-kim`이에요. lee의 커밋은 `docs/meeting-time-lee`에서 만들었으니 답은 #7이에요. 이름표 앞의 `kim`은 PR을 연 사람이 아니라 레포 주인이에요.
+
+GitHub 쪽(레포 만들기, 보호 규칙의 거절, PR, 이슈)은 이 연습 레포로 볼 수 없어요. 보호 규칙이 push를 거절하는 모습은 [팀 저장소 처음 설정하기](../../121-team-repo-setup)에서 봐요. 그 강의는 승인 수도 켜서 둘째 줄은 내 화면과 다를 수 있어요. 나머지 출력은 [GitHub CLI 사용하기](../../11-gh-cli)와 [코드 리뷰와 PR 병합](../../122-pr-review)의 실습 화면과 같아요.
 
 ---
 
