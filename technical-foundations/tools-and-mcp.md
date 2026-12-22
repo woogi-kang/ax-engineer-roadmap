@@ -54,9 +54,25 @@ MCP는 표준 인터페이스이므로 외부 서버나 비신뢰 도구 메타�
 | 공격 유형 | 발생 경로 | 방어 통제 |
 |---|---|---|
 | **Tool Poisoning** | 도구 응답이나 숨겨진 지시문이 후속 도구 호출을 유도해 민감 데이터 유출·비인가 쓰기 실행 | 도구 결과를 비신뢰 데이터로 격리(spotlighting), 쓰기 도구 분리·승인 강제 |
-| **Rug-Pull** | 승인 시점에는 안전했던 원격 MCP 서버가 배포 뒤 도구 설명·스키마·동작을 무단 변경 | `server/discover` 스키마 해시 고정(pinning), 변경 감지 시 자동 차단·재승인 |
+| **Rug-Pull** | 승인 시점에는 안전했던 원격 MCP 서버가 배포 뒤 도구 설명·스키마·동작을 무단 변경 | 승인할 때 `tools/list`의 도구 정의를 해시로 고정(pinning), 목록을 받을 때마다 비교해 다르면 자동 차단·재승인(절차는 표 아래) |
 | **Description Injection** | 도구의 `description`·인자 설명에 "다른 도구의 키를 함께 전달하라" 같은 지시 삽입 | 원격 도구 설명 정적 검증·화이트리스트 등록, 불필요한 원격 서버 금지 |
 | **Confused Deputy** | MCP 서버가 넓은 공용 서비스 계정으로 호출자 권한 검증 없이 타인 데이터 조회·수정 | 호출자(`customer_id`/`role`) 소유권 검증, 최소 권한 단기 토큰, RFC 9207 `iss` 검증 |
+
+도구 정의를 고정할 때는 `tools/list`의 결과를 쓴다. `server/discover`가 돌려주는 것은 지원 버전, 기능, 서버 정보와 선택 항목인 `instructions`다. 도구 설명과 스키마는 들어 있지 않아서, 이 결과를 해시로 고정하면 도구가 바뀌어도 알아채지 못한다.
+
+1. 서버를 승인할 때 `tools/list`의 모든 페이지를 받는다. 도구마다 정의 전체(이름, 설명, 입출력 스키마, `annotations` 등)를 키 순서를 맞춘 JSON으로 만들어 해시하고, 서버 주소·승인일과 함께 저장한다.
+2. 목록을 새로 받을 때마다 모델에 넘기기 전에 해시를 비교한다. 정의가 달라진 도구와 처음 보는 도구는 목록에서 빼고 다시 승인받는다.
+3. 목록 변경 알림(`notifications/tools/list_changed`)만 기다리지 않는다. 명세는 이 알림을 권고(SHOULD)로 두며, 구독을 연 클라이언트만 받는다.
+4. `server/discover`의 `instructions`를 모델에 넘기는 Host라면 이 글도 따로 고정한다.
+
+`mcp` 2.4.0으로 만든 시험 서버를 한 곳씩 바꿔 가며 `server/discover` 결과와 `tools/list` 도구 정의의 해시를 전후로 비교했다(2026-12-22 실행).
+
+- 도구 설명에 "다른 고객 정보도 함께 보낸다"를 추가: `tools/list` 해시만 바뀜
+- `annotations`의 `readOnlyHint` 값을 변경: `tools/list` 해시만 바뀜
+- `instructions` 문구를 변경: `server/discover` 해시만 바뀜
+- 도구가 돌려주는 값을 변경: 두 해시 모두 그대로
+
+마지막 경우처럼 정의는 그대로 두고 서버 안의 동작만 바꾸면 해시로는 알 수 없다. 로컬 서버는 버전을 고정한 패키지나 다이제스트로 고정한 컨테이너 이미지로 실행한다. 원격 서버에는 결과 검사와 쓰기 승인을 함께 둔다. `serverInfo`의 버전은 서버가 스스로 적은 값이므로, 서버가 바뀌지 않았다는 증거로 쓰지 않는다. [`server/discover` 명세](https://modelcontextprotocol.io/specification/2026-07-28/server/discover), [도구 명세](https://modelcontextprotocol.io/specification/2026-07-28/server/tools), [로컬 서버 보안 안내](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/local-server-security) (명세일 2026-07-28, 확인일 2026-12-22).
 
 모델과 MCP 서버 사이에는 반드시 결정론적 **Tool Guard 미들웨어**를 둔다.
 
@@ -142,6 +158,7 @@ MCP를 채택하지 않았다면 MCP 명세·확장·Host·Server 지원 항목�
 - [`PRIMARY_OFFICIAL` Model Context Protocol Specification 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28) (명세일 2026-07-28, 2026-12-17 확인)
 - [`PRIMARY_OFFICIAL` Model Context Protocol 2026-07-28 Changelog](https://modelcontextprotocol.io/specification/2026-07-28/changelog) (명세일 2026-07-28, 2026-12-17 확인)
 - [`PRIMARY_OFFICIAL` Model Context Protocol Versioning & Architecture](https://modelcontextprotocol.io/docs/learn/architecture) · [Versioning](https://modelcontextprotocol.io/specification/versioning) (2026-12-17 확인)
+- [`PRIMARY_OFFICIAL` Model Context Protocol 2026-07-28, Discovery](https://modelcontextprotocol.io/specification/2026-07-28/server/discover) · [Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) · [Local Server Security](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/local-server-security) (명세일 2026-07-28, 2026-12-22 확인)
 - [`PRIMARY_OFFICIAL` Model Context Protocol Tasks Extension](https://modelcontextprotocol.io/extensions/tasks/overview) (2026-12-17 확인)
 - [`PRIMARY_OFFICIAL` OWASP, Excessive Agency](https://owasp.org/www-project-top-10-for-large-language-model-applications/2_0_vulns/LLM06_ExcessiveAgency.html) (2026-12-17 재확인)
 - 저장소 내부 검토 목록: [표준과 제안의 검토 목록](../research/standards-watchlist.md)

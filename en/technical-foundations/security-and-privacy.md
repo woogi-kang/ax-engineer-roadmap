@@ -66,7 +66,7 @@ When models gain tools, persistent memory, and multi-step autonomy, risks extend
 | `ASI01` | Agent Goal Hijack | Plan-then-Execute separation, spotlighting untrusted data, goal-drift detection |
 | `ASI02` | Tool Misuse and Exploitation | Separate read/write tools, `additionalProperties: false` schema checks, Tool Guard |
 | `ASI03` | Identity and Privilege Abuse | Separate user, agent, and service identities; short-lived tokens; monotonic scope narrowing |
-| `ASI04` | Agentic Supply Chain Vulnerabilities | Pin MCP `server/discover` schema hashes (block Rug-Pull); inspect Skill scripts and licenses pre-install |
+| `ASI04` | Agentic Supply Chain Vulnerabilities | Pin hashes of the MCP `tools/list` tool definitions (name, description, input and output schemas, and so on) and re-approve on change ([Rug-Pull procedure](./tools-and-mcp.md)); inspect Skill scripts and licenses pre-install |
 | `ASI05` | Unexpected Code Execution (RCE) | MicroVM/kernel isolation (gVisor/Firecracker), read-only root FS, no raw shell invocation |
 | `ASI06` | Memory and Context Poisoning | Separate source systems from agent memory; tag provenance/version; verify deletion propagation |
 | `ASI07` | Insecure Inter-Agent Communication | Signed handoff envelopes, caller authentication, and schema validation between hops |
@@ -151,5 +151,6 @@ Runnable repository code labs and reference app:
 - [`PRIMARY_OFFICIAL` PIPC generative AI privacy guidance summary](https://m.pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS212&mCode=C040030000&nttId=11360) — rechecked 2026-12-17
 - [`PRIMARY_OFFICIAL` Korean Law Information Center, AI Basic Act Enforcement Decree Article 23](https://www.law.go.kr/lsLinkCommonInfo.do?lspttninfSeq=198075) (current decree effective 2026-08-20; rechecked 2026-12-17)
 - [`PRIMARY_OFFICIAL` OWASP GenAI Security Project (Top 10 for Agentic Applications 2026, ASI01–ASI10)](https://genai.owasp.org/) — verified 2026-12-17
+- [`PRIMARY_OFFICIAL` Model Context Protocol 2026-07-28, Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) · [Discovery](https://modelcontextprotocol.io/specification/2026-07-28/server/discover) — verified 2026-12-22
 - [`PRIMARY_OFFICIAL` OWASP Top 10 for LLM Applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/) — rechecked 2026-12-17
 - [`PRIMARY_OFFICIAL` NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework) — rechecked 2026-12-17
