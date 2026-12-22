@@ -16,7 +16,7 @@
 
 - 모델이 모르는 사실(우리 카페 규칙)을 물으면 지어낸다는 것을 다시 확인해요.
 - 매뉴얼을 통째로 붙여 넣으면 맞게 답하지만 읽는 토큰이 크게 는다는 것을 숫자로 봐요.
-- 질문과 같은 낱말이 든 파일을 찾는 낱말 검색이 "아기"와 "애기", "생일인"과 "생일이"에서 왜 놓치는지 설명해요.
+- 질문과 같은 낱말이 든 파일을 찾는 낱말 검색이 "애기"와 "유모차", "생일인"과 "생일이"에서 왜 놓치는지 설명해요.
 - 질문 → 찾기 → 붙이기 → 답하기, RAG의 큰 그림을 그려요.
 
 ## 시작하기 전에
@@ -103,9 +103,50 @@ ls src data/manual
 - 통째로 붙이기는 문서가 적을 때만 돼요. 문서가 늘면 컨텍스트 창을 넘고, 느리고, 클라우드 API라면 매번 그만큼 돈이 들어요.
 - 낱말 검색은 글자가 같아야 찾아요. 한국어는 조사와 어미가 붙어 같은 뜻도 글자가 달라지고, "아기"와 "유모차"처럼 뜻만 가까운 낱말은 못 이어요. 2강의 임베딩이 이 문제를 풀어요.
 
+### `load_manual()`이 매뉴얼을 찾는 법
+
+`src/common.py`에는 매뉴얼을 읽는 함수 `load_manual()`이 있어요. 자기 파일이 있는 자리에서 출발해 매뉴얼 폴더를 찾아요. 파일 경로를 다루는 파이썬 표준 모듈 `pathlib`을 써요.
+
+```python
+from pathlib import Path
+
+MANUAL = Path(__file__).resolve().parent.parent / "data" / "manual"
+
+
+def load_manual() -> dict[str, str]:
+    """매뉴얼 폴더의 .md 파일을 {파일 이름: 내용}으로 읽어요."""
+    docs = {}
+    for path in sorted(MANUAL.glob("*.md")):
+        docs[path.name] = path.read_text(encoding="utf-8")
+    return docs
+```
+
+`common.py`에서 위로 두 칸 올라갔다가 `data/manual`로 내려가요.
+
+```
+llm-cafe/                  2. 한 번 더 올라가면 llm-cafe
+├── data/
+│   └── manual/            3. data, manual로 내려가요
+│       ├── allergy.md     4. .md 파일을 모두 읽어요
+│       └── …
+└── src/                   1. 한 칸 올라가면 src
+    └── common.py          여기서 출발해요
+```
+
+| 코드 | 하는 일 |
+| --- | --- |
+| `Path(__file__).resolve()` | `__file__`은 이 코드가 적힌 파일이에요. `resolve()`는 맨 위 폴더부터 다 적은 경로로 바꿔요. 여기서는 `…/llm-cafe/src/common.py`예요 |
+| `.parent` | 한 칸 위 폴더예요. 두 번 쓰면 `src`를 지나 `llm-cafe`까지 올라가요 |
+| `/ "data" / "manual"` | 그 아래 폴더로 내려가요. `Path`에서는 `/`가 나누기가 아니라 경로 잇기예요 |
+| `MANUAL.glob("*.md")` | 이름이 `.md`로 끝나는 파일을 모두 모아요. `sorted()`로 이름 순서를 맞춰요 |
+| `path.name` | 폴더를 뺀 파일 이름이에요. `hours.md`처럼 나와요 |
+| `path.read_text(encoding="utf-8")` | 파일을 열어 내용을 읽고 닫아요. FastAPI 1강의 `open()`과 `read()`를 한 번에 해요 |
+
+`common.py`만 `llm-cafe`에 꺼내 놓으면 두 칸 위가 `llm-cafe` 바깥이 돼서 `data`를 못 찾아요. `glob()`은 폴더가 없어도 오류 없이 빈 결과를 줘요. 그래서 여기서는 조용히 지나가고, 나중에 낱말을 세다가 `max()`에서 오류가 나요.
+
 ## 실습
 
-'시작하기 전에'대로 `src`와 `data`를 `llm-cafe` 안에 두고, `llm-cafe` 폴더에서 명령을 쳐요. `src/common.py`에는 매뉴얼을 읽는 `load_manual()`과 질문을 보내는 `ask()`가 있어요.
+'시작하기 전에'대로 `src`와 `data`를 `llm-cafe` 안에 두고, `llm-cafe` 폴더에서 명령을 쳐요. `src/common.py`에는 매뉴얼을 읽는 `load_manual()`과 질문을 보내는 `ask()`가 있어요. `load_manual()`은 [핵심 개념](#load_manual이-매뉴얼을-찾는-법)에서 한 줄씩 풀었어요.
 
 ### 1. 그냥 묻기
 
@@ -188,6 +229,8 @@ uv run src/keyword_search.py
 
 | 코드 | 하는 일 |
 | --- | --- |
+| `Path(__file__).resolve().parent` | 지금 파일이 있는 폴더 |
+| `폴더.glob("*.md")` | 폴더에서 `.md` 파일만 모아요 |
 | `load_manual()` | 매뉴얼 파일을 `{파일 이름: 내용}`으로 읽어요 |
 | `"\n\n".join(manual.values())` | 모든 파일 내용을 한 글로 이어요 |
 | `[w for w in words if w in text]` | 질문 낱말 중 파일에 든 것만 골라요 |
@@ -200,6 +243,7 @@ uv run src/keyword_search.py
 | `ValueError: max() iterable argument is empty` | `data` 폴더가 `src` 옆에 없어서 매뉴얼을 하나도 못 읽었어요. 2번 실습(`stuff_all.py`)은 이때도 오류 없이 빈 매뉴얼을 보내요 | `ls src data/manual`로 자리를 확인하고, `src`와 `data`를 `llm-cafe` 안에 나란히 둬요 |
 | ``error: Failed to spawn: `keyword_search.py` `` 아래에 `No such file or directory (os error 2)` | 명령에서 `src/`를 뺐어요. `src/keyword_search.py`라고 쳤는데도 나오면 지금 있는 폴더가 `llm-cafe`가 아니에요 | `llm-cafe` 폴더로 가서 `uv run src/keyword_search.py`로 쳐요 |
 | `ModuleNotFoundError: No module named 'ollama'` | 새로 만든 프로젝트에 `ollama` 패키지를 안 넣었어요 | `uv add ollama` |
+| `request (7740 tokens) exceeds the available context size (4096 tokens)` | 붙인 글이 컨텍스트 창보다 길어요. 창의 기본 크기는 그래픽 메모리가 24GiB보다 작으면 4K, 24~48GiB면 32K, 48GiB부터는 256K예요([Ollama 문서](https://docs.ollama.com/context-length), 확인일 2026-12-22). 큰 컴퓨터에서는 같은 글을 보내도 오류가 안 나요 | 모델을 부른 뒤 `ollama ps`의 `CONTEXT`에서 내 창 크기를 봐요. 넘으면 필요한 파일만 붙여요 |
 | 통째로 붙였는데 다른 파일 내용을 섞어 답해요 | 붙인 글이 길어 모델이 헷갈려요 | 문서가 늘수록 심해져요. 필요한 조각만 붙이는 것이 RAG예요 |
 
 ## 강사용
