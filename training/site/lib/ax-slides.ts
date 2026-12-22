@@ -1240,10 +1240,11 @@ export const axSlides: Record<string, AxSlide[]> = {
     {
       kind: "cards",
       kicker: "데이터 계약서",
-      title: "orders.csv가 지켜야 할 네 가지",
+      title: "orders.csv가 지켜야 할 다섯 가지",
       items: [
         { badge: "스키마", title: "열과 형식", desc: "date,order_id,status,amount 순서. 날짜는 YYYY-MM-DD, 금액은 원 단위 양의 정수예요." },
         { badge: "키", title: "중복 규칙", desc: "같은 주문 번호는 날짜·상태·금액이 모두 같을 때만 같은 줄로 보고 첫 줄만 세요." },
+        { badge: "완전성", title: "원천과 대조", desc: "주문 시스템에서 확인한 주문 번호 수와 결제 합계가 파일과 같아야 해요." },
         { badge: "신선도", title: "마감 뒤 파일", desc: "영업일 다음 날 9시 7분 마감 뒤에 받은 파일만 써요." },
         { badge: "위반", title: "멈추고 기록", desc: "몇 행이 왜 틀렸는지 남기고 기존 보고서는 덮어쓰지 않아요." },
       ],
@@ -1253,7 +1254,7 @@ export const axSlides: Record<string, AxSlide[]> = {
       kicker: "위반이 났을 때",
       title: "파생 데이터를 손으로 고치지 않아요",
       steps: [
-        { step: "01", title: "계약 검사", desc: "집계 전에 스키마, 중복, 신선도를 확인해요." },
+        { step: "01", title: "계약 검사", desc: "집계 전에 스키마와 중복을 확인해요. 신선도와 완전성 검사는 아직 report.py에 없어요." },
         { step: "02", title: "멈추고 이유 남기기", desc: "예: 5행의 A103 주문이 앞선 기록과 달라요." },
         { step: "03", title: "원천 확인", desc: "담당자가 주문 시스템에서 어느 값이 맞는지 봐요." },
         { step: "04", title: "다시 받아 실행", desc: "원천을 고치거나 다시 내려받은 파일로 집계하고 정정 근거를 남겨요." },
@@ -1268,7 +1269,7 @@ export const axSlides: Record<string, AxSlide[]> = {
         { value: "26,000원", label: "A104 한 줄이 빠짐", note: "지금 report.py는 한 줄 누락을 알아채지 못해요" },
         { value: "32,000원", label: "A105가 -7000", note: "report.py는 금액 검사로 멈춰요" },
       ],
-      takeaway: "오류 없이 나온 숫자가 맞는 숫자는 아니에요. 계약에 적은 규칙만 코드가 지켜요.",
+      takeaway: "오류 없이 나온 숫자가 맞는 숫자는 아니에요. 계약에 적었어도 코드에 검사가 있어야 지켜져요.",
     },
   ],
   integration: [
