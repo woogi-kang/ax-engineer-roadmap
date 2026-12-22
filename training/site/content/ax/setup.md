@@ -136,6 +136,7 @@ pytest skills/tests capstone/tests
 | `source: no such file or directory: .venv/bin/activate` | 지금 폴더에 `.venv`가 없어요 | `pwd`로 `labs` 폴더인지 봐요. `labs`인데도 없으면 `uv run pytest`를 한 번 쳐서 만들어요 |
 | `ModuleNotFoundError: No module named 'shared'` | 저장소 맨 위 폴더에서 `pytest`를 쳤어요 | `cd labs`로 옮겨 다시 쳐요. `shared`는 `labs` 안에 있는 폴더라 따로 설치하지 않아요 |
 | `cd: no such file or directory: labs` | 앞 강의에 이어서 이미 `labs` 폴더에 있어요. AX 강의의 명령은 저장소 맨 위 폴더에서 시작해요 | `pwd`로 `labs`인지 보고, 맞으면 `cd labs` 줄만 건너뛰어요 |
+| `No module named pip` | uv로 만든 가상 환경에는 pip이 없어요 | `python -m pip install` 자리에 `uv pip install`을 쳐요 |
 | `externally-managed-environment` | 시스템 파이썬에 직접 설치하려 했어요 | `labs/.venv`를 켜고 그 안에 설치해요 |
 | 가상 환경에서 `python3 --version`이 3.11보다 낮게 나와요 | uv 없이 낮은 버전으로 가상 환경을 만들었어요. 3.9에서도 랩 테스트는 통과해서 알아차리기 어려워요 | 3.11 이상을 설치하고 `.venv`를 지운 뒤 다시 만들어요. 이 과정은 3.11 이상을 기준으로 해요 |
 | PowerShell이 `AX_LAB_TARGET=starter`를 명령으로 알아듣고 멈춰요 | PowerShell에는 명령 앞에 `이름=값`을 붙이는 문법이 없어요 | 2절의 PowerShell 명령 세 줄로 나눠 쳐요 |
