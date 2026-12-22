@@ -544,7 +544,7 @@ th, thh, cy = term(96, 184, 852, rows, 19, "값이 있을 때")
 o.append(th)
 bn = LOG["build-noenv"]
 n0 = next(i for i, l in enumerate(bn) if l.startswith("Error: Failed to collect configuration"))
-rows2 = [("cmd", "npm run build"), ("dim", bn[n0 - 1]), ("err", bn[n0]), ("err", cut(bn[n0 + 2].strip(), 74)), ("dim", "…"),
+rows2 = [("cmd", "npm run build"), ("dim", bn[n0 - 1]), ("err", bn[n0]), ("err", cut(bn[n0 + 2].strip(), 74)[:61].rstrip()), ("err", cut(bn[n0 + 2].strip(), 74)[61:]), ("dim", "…"),
          ("err", next(l for l in bn if l.startswith("> Build error"))), ("err", next(l for l in bn if l.startswith("Error: Failed to collect page data")))]
 th2, thh2, cy2 = term(972, 184, 852, rows2, 19, "세 값을 빼먹었을 때")
 o.append(up(th2, 1))

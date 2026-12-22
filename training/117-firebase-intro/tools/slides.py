@@ -3,9 +3,9 @@ P1, P2, P3, P4, P5, P6 = "1. 왜 필요한가", "2. 가장 작은 예제", "3. �
 F17 = RES["files"]["f117"]
 
 
-def termw(x, y, w, rows_, fs=20, title="터미널", attrs=""):
+def termw(x, y, w, rows_, fs=20, title="터미널", attrs="", n=0):
     """term() whose long lines wrap at the window's width, like a real terminal."""
-    n = int((w - 48 - mw("$ ", fs)) / round(fs * 0.6))
+    n = n or int((w - 48 - mw("$ ", fs)) / round(fs * 0.6))
     out = []
     for kind, l in rows_:
         if mw(l, fs) <= n * round(fs * 0.6):
@@ -451,7 +451,7 @@ CR = [("error", c.split(": ", 1)[1], "") for c in cons if c.startswith("error:")
 CR = [(k_, stamp(t_).split("\n")[0], s_) for k_, t_, s_ in CR][:3]
 o.append(console(1000, 196, 824, CR, 19, rise(2)))
 R = [("cmd", "node scripts/hello-firestore.mjs")] + [(k_, stamp(l).split(" Resolution note")[0]) for k_, l in rows("hello-noemu")[:1]] + [("dim", "(같은 줄이 20초 동안 7번 찍히고 끝나지 않아요)")]
-t4, h4, c4, rows4 = termw(96, 560, 1728, R, 19)
+t4, h4, c4, rows4 = termw(96, 560, 1728, R, 19, n=145)  # 19px 글꼴은 한 글자가 11.4px이라 145자까지 들어가요
 o.append(f'<div{rise(3)}>' + t4 + '</div>')
 xs = tx(96, rows4[1][1], "ECONNREFUSED 127.0.0.1:8080", 19, False) if "ECONNREFUSED" in rows4[1][1] else None
 if xs:
@@ -467,7 +467,7 @@ o.append(tw_.tint(2, 9, 2, BRW, 0.24))
 o.append(tw_.tint(3, 12, 2, ERRC, 0.26))
 R = [("cmd", "node scripts/hello-twice.mjs")] + err_rows("twice")
 R = [(k_, l) for k_, l in R if "Host has been set" not in l]
-t5, h5, c5, rows5 = termw(96, 196 + tw_.h + 24, 1728, R, 19)
+t5, h5, c5, rows5 = termw(96, 196 + tw_.h + 24, 1728, R, 19, n=145)
 o.append(f'<div{rise(2)}>' + t5 + '</div>')
 i_fe = next(i for i, (k_, l) in enumerate(rows5) if l.startswith("[FirebaseError"))
 o.append(tint(3, 112, c5(i_fe) - 14, 1696, 28 * 2 + 2, ERRC, 0.25, 4))
