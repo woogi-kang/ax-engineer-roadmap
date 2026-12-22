@@ -175,7 +175,7 @@ o.append(chipbox(1044, SY_, 520, 68, "loadMenus 뒷부분", MQ, soft(MQ, 0.12), 
 o.append(f'<div{fade(3)} style="position:absolute;left:1044px;top:{SY_ + 84}px;width:520px;height:152px;box-sizing:border-box;border-radius:12px;border:3px dashed #C9C4BA;display:flex;align-items:center;justify-content:center">'
          + p(f"font-size:26px;font-weight:700;color:{GRAY};text-align:center;line-height:1.4", "main.js와 try는<br>이미 끝났어요") + '</div>')
 o.append(rule(96, SY_ + 270, 1728, "await 다음 줄은 마이크로태스크로 새로 시작해서, 처음 부른 곳이 콜 스택에 남아 있지 않아요", MQ, rise(4), 30))
-W("a3", o, "실제 오류의 at 줄을 나란히 놓으면 돌아온 함수 밑에 아무도 없다는 게 보여요. 왼쪽은 2파트의 오류예요. makeCoffee 아래 order, 그 아래 main.js(Object.<anonymous>)까지 세 칸이 적혀 있어요. 오른쪽은 1파트의 try 밖 코드를 Node로 실행한 오류예요. at 줄이 loadMenus 하나뿐이에요. throw가 일어난 때는 await 다음 줄을 실행할 때라서, 콜 스택에는 마이크로태스크로 올라온 loadMenus 뒷부분만 있었어요. loadMenus를 부른 main.js와 그 try 블록은 0.5초 전에 이미 끝났어요. 보통 함수라면 아래 칸으로 내려가며 catch를 찾지만, async 함수에서 난 오류는 앞서 돌려준 Promise로 가요. 다음 장에서 봐요." + RUN + " 두 출력에서 Error 줄과 at 줄만 옮겼고, 회색 Node 안쪽 줄은 뺐어요.")
+W("a3", o, "실제 오류의 at 줄을 나란히 놓으면 돌아온 함수 밑에 아무도 없다는 게 보여요. 왼쪽은 2파트의 오류예요. makeCoffee 아래 order, 그 아래 main.js(Object.<anonymous>)까지 세 칸이 적혀 있어요. 오른쪽은 1파트의 try 밖 코드를 Node로 실행한 오류예요. at 줄이 loadMenus 하나뿐이에요. throw가 일어난 때는 await 다음 줄을 실행할 때라서, 콜 스택에는 마이크로태스크로 올라온 loadMenus 뒷부분만 있었어요. 다른 async 함수가 await로 loadMenus를 불렀다면 at async로 시작하는 줄이 하나 더 붙어요. 그 줄은 스택에 있던 칸이 아니라 await로 기다리던 함수예요. loadMenus를 부른 main.js와 그 try 블록은 0.5초 전에 이미 끝났어요. 보통 함수라면 아래 칸으로 내려가며 catch를 찾지만, async 함수에서 난 오류는 앞서 돌려준 Promise로 가요. 다음 장에서 봐요." + RUN + " 두 출력에서 Error 줄과 at 줄만 옮겼고, 회색 Node 안쪽 줄은 뺐어요.")
 
 o = [sec("a4")] + head(P5, "await 없이 부르면 밖의 try는 catch를 못 해요")
 ed = jsed("try-outside", 96, 196, 680, 20, lines=code("try-outside")[2:], start=3)
