@@ -243,7 +243,7 @@
      "goal": "계산하고 비교한 결과(true, false)로 if, else if, 삼항 연산자, switch를 골라 주문마다 다른 금액을 내요",
      "commands": "`+=` `Number()` `===` `&&` `||` `!` `if (조건) { }` `else if` `조건 ? A : B` `switch` `break`", "slides": "js-conditions-slides.html", "level": "입문", "keyword": "=== · if"},
     {"dir": "68-js-loops", "title": "반복문", "short": "반복문", "track": "웹",
-     "goal": "18의 파이썬 반복을 자바스크립트 for와 while로 옮기고 break, continue, 반복 안의 반복으로 카페 시간표와 가격표를 찍어요",
+     "goal": "파이썬 프로그래밍 7강의 반복을 자바스크립트 for와 while로 옮기고 break, continue, 반복 안의 반복으로 카페 시간표와 가격표를 찍어요",
      "commands": "`for (let i = 0; i < 5; i++) { }` `while (조건) { }` `break;` `continue;`", "slides": "js-loops-slides.html", "level": "입문", "keyword": "for · while"},
     {"dir": "69-js-functions", "title": "함수", "short": "함수", "track": "웹",
      "goal": "같은 계산을 함수로 묶고 매개변수, 기본값, return, 화살표 함수, 호이스팅, 변수가 보이는 범위, 함수를 값으로 넘기기를 파이썬 함수와 비교하며 써요",
