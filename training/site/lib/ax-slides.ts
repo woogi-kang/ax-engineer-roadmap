@@ -1470,7 +1470,7 @@ export const axSlides: Record<string, AxSlide[]> = {
       left: {
         title: "거르면서 k건이 찰 때까지 더 찾기",
         tone: "accent",
-        points: ["TR-02, TR-04, TR-07 세 건을 채워요", "pgvector의 반복 스캔(hnsw.iterative_scan)이에요. HNSW는 1.0부터 기본으로 켜져 있고, 0.8.x에서는 직접 켜요. 상한(기본 20,000행)에 닿으면 덜 채우고 멈춰요", "가까운 문서가 없으면 먼 문서까지 끌려와 거리 상한이 필요해요. 상한은 새 임베딩으로 다시 재요"],
+        points: ["TR-02, TR-04, TR-07 세 건을 채워요", "pgvector의 반복 스캔(hnsw.iterative_scan)이에요. HNSW는 1.0부터 기본으로 켜져 있고, 0.8.x에서는 직접 켜요. 상한(기본 20,000행)에 닿으면 덜 채우고 멈춰요", "가까운 문서가 없으면 먼 문서까지 끌려와 거리 상한이 필요해요. 이 값은 새 임베딩으로 다시 재요"],
       },
       right: {
         title: "가까운 k건을 고른 뒤 거르기",
