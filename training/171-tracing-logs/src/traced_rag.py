@@ -7,6 +7,7 @@ import psycopg
 from opentelemetry import trace
 from pgvector import Vector
 from pgvector.psycopg import register_vector
+from pydantic import ValidationError
 
 from rag import MODEL, Answer, build_prompt, check
 from search import DSN, EMBED_MODEL
@@ -41,7 +42,7 @@ def answer(conn, question: str, model: str = MODEL) -> dict:
                 span.set_attribute("tokens.input", response.prompt_eval_count)
                 span.set_attribute("tokens.output", response.eval_count)
             with tracer.start_as_current_span("validate") as span:
-                result = Answer.model_validate_json(response.message.content)
+                result = parse(response.message.content)
                 problems = check(result, [f"{source}#{no}" for source, no, _, _ in rows])
                 span.set_attribute("problems", len(problems))
             record.update(status="ok", sources=result.sources, problems=problems,
@@ -59,6 +60,13 @@ def answer(conn, question: str, model: str = MODEL) -> dict:
     show_trace(trace_id)
     return record
 
+
+def parse(text: str) -> Answer:
+    """모델의 답을 읽어요. 깨진 답이면 답 글자를 뺀 오류로 바꿔요."""
+    try:
+        return Answer.model_validate_json(text)
+    except ValidationError as error:
+        raise ValueError(f"답이 약속한 모양이 아니에요 ({error.errors()[0]['type']})") from None
 
 
 if __name__ == "__main__":

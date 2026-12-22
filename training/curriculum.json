@@ -477,7 +477,7 @@
      "commands": "`re.sub(패턴, \"<전화번호>\", 글)` `looks_like_injection()` `make_guarded_tools(customer_id)` `PIIMiddleware`", "slides": "guardrails-slides.html", "level": "응용", "keyword": "가드레일"},
     {"dir": "174-versioning-deploy", "title": "버전과 배포", "short": "버전과 배포", "track": "AI",
      "goal": "모델 ID와 프롬프트 판을 고정하고, 모델이 없거나 느릴 때 대비책으로 넘기고, 새 판을 일부 손님에게 먼저 내보냈다가 되돌려요",
-     "commands": "`ollama list` `MODEL_ID` `ollama.Client(timeout=…)` `with_fallbacks()` `zlib.crc32()` `CANARY_PERCENT`", "slides": "versioning-deploy-slides.html", "level": "응용", "keyword": "버전 · 카나리"}
+     "commands": "`ollama list` `MODEL_ID` `ollama.Client(timeout=…)` `with_fallbacks()` `zlib.crc32()` `load_percent()`", "slides": "versioning-deploy-slides.html", "level": "응용", "keyword": "버전 · 카나리"}
   ],
   "extras": [
     {"dir": "dev-setup", "title": "개발 환경 한 번에 준비하기", "related": ["01-linux-terminal", "02-git-basics", "05-git-graph", "80-nvm-npm", "117-firebase-intro"],

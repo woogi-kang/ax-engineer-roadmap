@@ -4,7 +4,7 @@ import ollama
 
 MODEL = "qwen3:4b-instruct-2507-q4_K_M"
 
-# 클라우드 모델 단가(달러, 100만 토큰당). Anthropic 가격 페이지, 2026-12-21 확인. 쓰기 전에 다시 확인해요.
+# 클라우드 모델 단가(달러, 100만 토큰당). Anthropic 가격 페이지, 2026-12-22 확인. 쓰기 전에 다시 확인해요.
 PRICES = {
     "Haiku 5.5": {"input": 0.10, "output": 0.50, "cache_write": 0.125, "cache_read": 0.01},
     "Sonnet 5.5": {"input": 2.00, "output": 10.00, "cache_write": 2.50, "cache_read": 0.10},

@@ -1,6 +1,6 @@
 """174강 README의 응답 칸을 실제로 실행해서 만들어요.
 
-이 폴더에서 실행해요. src를 임시 폴더로 복사해서 돌려요(174-02와 174-06은 config.py 한 줄을 바꿔요).
+이 폴더에서 실행해요. src를 임시 폴더로 복사해서 돌려요(174-02는 config.py 한 줄을, 174-06은 canary.json의 비율을 바꿔요).
 
     uv run --with ollama --with langchain --with langchain-ollama tools/gen_responses.py
 
@@ -18,12 +18,12 @@ OUT = HERE / "out"
 OUT.mkdir(exist_ok=True)
 
 
-def run(script: str, old: str = "", new: str = "") -> str:
+def run(script: str, old: str = "", new: str = "", name: str = "config.py") -> str:
     work = Path(tempfile.mkdtemp(prefix="deploy-")) / "src"
     shutil.copytree(HERE.parent / "src", work)
     if old:
-        config = work / "config.py"
-        config.write_text(config.read_text(encoding="utf-8").replace(old, new), encoding="utf-8")
+        target = work / name
+        target.write_text(target.read_text(encoding="utf-8").replace(old, new), encoding="utf-8")
     done = subprocess.run([sys.executable, script], capture_output=True, text=True, cwd=work, timeout=900)
     shutil.rmtree(work.parent)
     return (done.stdout + done.stderr).rstrip() + f"\n$ echo $?\n{done.returncode}"
@@ -39,4 +39,4 @@ save("174-02", run("check_pins.py", 'MODEL_ID = "7d17a4cf14ec"', 'MODEL_ID = "a8
 save("174-03", run("fallback.py").rsplit("\n$ echo", 1)[0])
 save("174-04", run("fallback_lc.py").rsplit("\n$ echo", 1)[0])
 save("174-05", run("canary.py").rsplit("\n$ echo", 1)[0])
-save("174-06", run("canary.py", "CANARY_PERCENT = 50", "CANARY_PERCENT = 0").rsplit("\n$ echo", 1)[0])
+save("174-06", run("canary.py", '"percent": 50', '"percent": 0', "canary.json").rsplit("\n$ echo", 1)[0])

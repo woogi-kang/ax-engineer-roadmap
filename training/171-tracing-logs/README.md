@@ -49,19 +49,19 @@ docker start vdb
 
 - **구간(span)**: 일 하나의 시작과 끝이에요. 이름, 걸린 시간, 속성(토큰 수 같은 값), 상태(정상, 오류)를 가져요.
 - **추적(trace)**: 요청 하나에 속한 구간들의 나무예요. 맨 위 구간 아래 단계 구간들이 매달려요. LangChain과 LangGraph 7강의 실행 기록과 같은 생각이에요.
-- **로그(log)**: 요청이 끝났을 때 남기는 한 줄이에요. 추적이 "한 요청을 자세히" 보는 것이라면, 로그는 "많은 요청을 모아" 셈하는 데 써요. 둘은 추적 번호로 이어요.
+- **로그(log)**: 요청이 끝났을 때 남기는 한 줄이에요. 추적이 "한 요청을 자세히" 보는 것이라면, 로그는 "많은 요청을 모아" 셈하는 데 써요. 둘은 요청 번호나 추적 번호로 이어요.
 - **OpenTelemetry**: 구간과 추적을 만드는 표준 도구예요. 어느 회사 화면(Jaeger, Grafana, Datadog 등)으로 보낼지는 내보내는 부품(exporter)으로 정하고, 구간을 여는 코드는 그대로 둬요. LangSmith는 LLM에 맞춘 화면이고, OpenTelemetry는 서비스 전체(웹 서버, DB, LLM)를 같은 방식으로 재요.
 
 | 남겨요 | 남기지 않아요 |
 | --- | --- |
 | 요청 번호, 추적 번호, 모델 이름 | 질문 글자, 답 글자 |
 | 걸린 시간, 단계별 시간, 토큰 수 | 전화번호, 이름, 주소 |
-| 상태, 실패 까닭(오류 종류와 짧은 문장) | API 키, 비밀번호 |
+| 상태, 실패 까닭(오류 종류와, 손님 글이 없는 짧은 문장) | API 키, 비밀번호 |
 | 출처 id, 검사에서 나온 문제 | 손님을 알아볼 수 있는 값 |
 
 ## 실습
 
-이 강의 폴더의 [src](./src)를 통째로 복사해 새 프로젝트 폴더로 써요. `search.py`, `rag.py`는 RAG 5강과 같아요. 강의 폴더에서 아래 명령을 차례로 쳐요.
+이 강의 폴더의 [src](./src)를 통째로 복사해 새 프로젝트 폴더로 써요. `search.py`, `rag.py`는 RAG 5강과 같아요. 강의 폴더에서 아래 명령을 차례로 쳐요. 사이트에서 zip으로 받았다면 zip을 푼 폴더에서 쳐요.
 
 ```bash
 cp -r src ~/tracing-logs
@@ -135,6 +135,29 @@ rag.answer 174ms  request.id=75cc7de0  [오류] ResponseError
 - 세 번째 요청은 `llm.generate`에서 실패했어요. 구간과 맨 위 구간에 `[오류]`가 붙었고, JSON 줄에 `status: error`와 까닭이 남았어요. `try`/`except`로 감싸지 않았다면 프로그램이 멈추고 기록도 남지 않았을 거예요.
 - 실패한 요청에서도 임베딩과 찾기는 돌았어요. 비용은 이미 썼다는 뜻이에요.
 
+질문과 답 글자를 적지 않아도 오류 문장으로 새어 나갈 수 있어요. 모델이 약속한 모양과 다른 답을 주면 Pydantic은 오류 문장에 그 답을 옮겨 적고, `with` 블록은 오류 문장을 구간에 그대로 남겨요. [src/broken_answer.py](./src/broken_answer.py)로 확인해요. 모델은 부르지 않아요.
+
+```bash
+uv run broken_answer.py
+```
+
+```
+== Answer.model_validate_json()
+ValidationError: 1 validation error for Answer
+sources
+  Field required [type=missing, input_value={'answer': '010-1234-5678로 연락드릴게요'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/missing
+전화번호가 구간에 남았어요
+
+== parse()
+ValueError: 답이 약속한 모양이 아니에요 (missing)
+전화번호가 구간에 없어요
+```
+
+- `traced_rag.py`의 `parse()`는 Pydantic 오류를 잡아, 어떤 종류로 깨졌는지만 적은 `ValueError`로 바꿔요.
+- `raise … from None`은 원래 오류를 붙이지 말라는 뜻이에요. `from None`을 빼면 오류 기록에 원래 문장이 따라와서 전화번호가 다시 남아요.
+- 깨진 답의 글자가 꼭 필요하면 기록에 넣지 말고, 볼 수 있는 사람과 지울 날을 정한 곳에 따로 둬요.
+
 ### 2. 기록 모아 읽기
 
 [src/analyze.py](./src/analyze.py)는 `requests.jsonl`을 읽어 셈해요.
@@ -151,7 +174,7 @@ uv run analyze.py
 ```
 
 - 실패율, 가장 느린 요청, 가운데 값(절반이 이보다 빨라요)을 봐요. 평균은 아주 느린 몇 개에 끌려가서, 운영에서는 가운데 값과 느린 쪽 값을 함께 봐요.
-- 실패한 요청의 추적 번호로 1절의 나무를 찾아가요. 로그로 "몇 개가 왜 실패했나"를 보고, 추적으로 "그 하나에서 무슨 일이 있었나"를 봐요.
+- 실패한 요청은 요청 번호로 1절의 나무를 찾아가요. 나무 첫 줄에 `request.id=75cc7de0`이 찍혀 있어요. 로그로 "몇 개가 왜 실패했나"를 보고, 추적으로 "그 하나에서 무슨 일이 있었나"를 봐요.
 - `check()`가 낸 문제가 있으면 "확인 필요"로 찍혀요. 이번 실행에서는 없었어요. RAG 7강처럼 이런 요청을 모아 평가 질문으로 옮겨요.
 
 ### 3. 실제 서비스에서는
@@ -160,7 +183,7 @@ uv run analyze.py
 | --- | --- |
 | 화면에서 추적 보기 | OTLP 내보내기를 하나 더 붙여 Jaeger, Grafana Tempo 등에 보내요. 코드는 아래에 있어요 |
 | LLM 단계만 자세히 | LangChain과 LangGraph 7강의 LangSmith, 또는 OpenTelemetry를 받는 LLM 전용 도구 |
-| 웹 서버까지 한 추적으로 | FastAPI 과목 뒤 미니 프로젝트에서 요청 처리에 같은 추적 번호를 이어요 |
+| 웹 서버까지 한 추적으로 | 요청을 받는 함수에서 맨 바깥 구간을 열고 그 안에서 `answer()`를 불러요. 안쪽 구간이 모두 같은 추적 번호를 받아요 |
 | 기록 보관 | 기간을 정해 지우고, 접근할 수 있는 사람을 정해요 |
 
 추적 화면으로 보내는 부품은 패키지를 하나 더 넣고 붙여요.
@@ -179,6 +202,7 @@ provider.add_span_processor(BatchSpanProcessor(OTLPSpanExporter()))
 
 - `MemoryExporter`는 지우지 않아요. `show_trace()`가 그 안의 `spans` 목록을 읽어요. `exporter = MemoryExporter()`를 `exporter = OTLPSpanExporter()`로 바꾸면 첫 요청에서 프로그램이 멈춰요.
 - `SimpleSpanProcessor`는 구간이 끝날 때마다 하나씩 보내고, 다 보낼 때까지 요청이 기다려요. 목록에 담는 수업에서는 괜찮지만, 밖으로 보낼 때는 모아서 보내는 `BatchSpanProcessor`를 써요.
+- 추적 화면에서는 추적 번호로 찾아요. 화면은 32자리 번호를 모두 넣어야 찾으니, 이때는 `traced_rag.py`에서 `[:12]`를 지우고 기록해요.
 - 주소를 적지 않으면 내 컴퓨터의 `http://localhost:4318/v1/traces`로 보내요. 받는 프로그램이 없으면 끝날 때 몇 초 더 걸리면서 `Transient error … Connection refused`가 찍혀요. 구간 나무와 `requests.jsonl`은 그대로 나와요. Jaeger를 띄우는 실습은 이 강의에서 하지 않아요.
 
 ## 명령어 요약
@@ -199,7 +223,7 @@ provider.add_span_processor(BatchSpanProcessor(OTLPSpanExporter()))
 | 메시지·증상 | 원인 | 해결 |
 | --- | --- | --- |
 | `ollama._types.ResponseError: model 'qwen3:14b' not found (status code: 404)` | 받지 않은 모델 이름이에요 | `ollama list`로 이름을 확인해요. 운영에서는 5강처럼 다른 모델로 넘겨요 |
-| 구간이 하나도 안 찍혀요 | `set_tracer_provider()` 전에 `get_tracer()`를 불렀거나 내보내기를 붙이지 않았어요 | `telemetry.py`처럼 준비를 먼저 해요 |
+| 구간이 하나도 안 찍혀요 | `set_tracer_provider()` 전에 구간을 열었거나 내보내기를 붙이지 않았어요 | `telemetry.py`처럼 준비를 먼저 하고 구간을 열어요 |
 | `AttributeError: 'OTLPSpanExporter' object has no attribute 'spans'` | `MemoryExporter`를 지우고 그 자리에 넣었어요 | `MemoryExporter`는 두고 `add_span_processor()`로 하나 더 붙여요 |
 | 자식 구간이 맨 위로 따로 나와요 | `with` 블록 밖에서 구간을 열었어요 | 단계 구간을 `rag.answer` 블록 안에서 열어요 |
 | 실패한 요청의 기록이 없어요 | 예외가 나서 기록 줄까지 가지 못했어요 | `try`/`except`로 감싸고, 기록은 `except` 뒤에서 남겨요 |
@@ -221,10 +245,12 @@ python3 ../tools/fill_llm_responses.py 171-tracing-logs
 ```bash
 uv run --with ollama tools/gen_slides_extra.py
 python3 tools/gen.py slides
-python3 ../tools/blindcheck.py slides   # 브라우저 없이 겹침을 어림으로 봐요
+python3 ../tools/blindcheck.py slides
 node ../tools/build_player.js slides tracing-logs-slides.html
 node ../tools/export.js slides tracing-logs-slides.pdf
 ```
+
+`blindcheck.py`는 브라우저 없이 글자 겹침을 어림으로 봐요.
 
 - 응답은 2026-12-21 클라우드 작업 컴퓨터의 Ollama 0.40.25 컨테이너와 `pgvector/pgvector:pg18` 컨테이너에서 받았어요. 앞선 시험에서는 첫 요청의 `embed`가 1,316ms였어요. 임베딩 모델을 메모리에 올리는 시간이에요.
 - 처음에는 모델 이름을 "qwen3:없는-모델"로 줬는데 `invalid model name (status code: 400)`이 나왔어요. 실제로 자주 보는 "받지 않은 모델"(404)이 나오도록 `qwen3:14b`로 바꿨어요.

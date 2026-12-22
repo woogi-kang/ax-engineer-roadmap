@@ -219,7 +219,7 @@ o.append(why("화면 글자만 고친 PR에서도 모델을 받고 평가하면 
 d.save("yaml_on", o, "GitHub Actions는 저장소의 .github/workflows 폴더에 있는 YAML 파일을 읽어요. 이 파일은 강의 폴더 안의 예시라서 이 저장소에서는 돌지 않아요. on: pull_request는 PR이 올라올 때 돌라는 뜻이에요. 일을 job이라고 부르고, 이 파일에는 job이 두 개 있어요. 이 장은 첫 번째 changes예요. fetch-depth 2로 PR을 합친 결과와 합치기 전 커밋을 받고, git diff로 둘을 비교해요. 프롬프트, 설정, 평가셋, run_eval.py가 그대로면 no, 바뀌었으면 yes를 남겨요. runs-on은 GitHub가 빌려주는 리눅스 컴퓨터에서 돌라는 뜻이에요. 빌린 컴퓨터에는 그래픽 카드가 없어서 평가가 오래 걸려요. 그래서 꼭 필요한 PR에서만 다음 장의 eval을 돌려요.", part=("p4", "PR마다 돌리기"))
 
 o = d.page("yaml_steps", "4. PR마다 돌리기", "steps가 차례로 돌고, 하나라도 1로 끝나면 실패예요")
-c = Code(96, 200, 1728, src(".github/workflows/llm-eval.yml", 23, 39), title="llm-eval.yml", path="project/.github/workflows/", lang="yml", fs=22, sid="yaml_steps")
+c = Code(96, 200, 1728, src(".github/workflows/llm-eval.yml", 23, 40), title="llm-eval.yml", path="project/.github/workflows/", lang="yml", fs=22, sid="yaml_steps")
 o.append(c.html())
 o.append(c.band(1, 1, 2, Q, 0.2))
 o.append(c.tag(1, 2, "changes가 yes를 남겼을 때만 돌아요", Q))
@@ -229,13 +229,13 @@ o.append(c.mark(3, 10, "actions/checkout@v7", TIME))
 o.append(c.tag(3, 10, "저장소 파일 받기", TIME))
 o.append(c.mark(3, 11, "astral-sh/setup-uv@v10.4.2", TIME))
 o.append(c.tag(3, 11, "uv 설치", TIME))
-o.append(c.band(4, 12, 14, A, 0.2))
-o.append(c.tag(4, 12, "모델 받기", A))
-o.append(c.band(5, 15, 16, OK, 0.2))
-o.append(c.mark(5, 16, "run_eval.py", OK))
-o.append(c.tag(5, 15, "여기서 1이 나오면 PR에 빨간 X", ERR))
+o.append(c.band(4, 12, 15, A, 0.2))
+o.append(c.tag(4, 12, "Ollama가 답할 때까지 기다렸다가 모델 받기", A))
+o.append(c.band(5, 16, 17, OK, 0.2))
+o.append(c.mark(5, 17, "run_eval.py", OK))
+o.append(c.tag(5, 16, "여기서 1이 나오면 PR에 빨간 X", ERR))
 o.append(caption(200 + c.h + 40, "uses는 남이 만든 단계를 가져다 쓰는 것, run은 터미널 명령이에요.", 6))
-d.save("yaml_steps", o, "두 번째 job인 eval이에요. needs는 changes가 끝난 뒤에 돌라는 뜻이고, if는 changes가 yes를 남겼을 때만 돌라는 조건이에요. services는 빌린 컴퓨터 옆에 컨테이너를 같이 띄워요. Docker와 데이터베이스 과목에서 띄운 것과 같은 Ollama 공식 이미지에, 오늘 쓴 0.40.25 판을 붙였어요. steps는 위에서부터 차례로 돌아요. uses는 남이 만들어 둔 단계를 가져다 쓰는 줄이에요. actions/checkout이 저장소 파일을 받고, astral-sh/setup-uv가 uv를 설치해요. 골뱅이 뒤는 판이에요. setup-uv에는 v10처럼 앞자리만 적은 판이 없어서 v10.4.2까지 다 적어요. run은 그 아래 줄을 터미널 명령으로 돌려요. 모델 받기 단계는 옆에 띄운 Ollama에 curl로 모델을 받으라고 보내요. 평가 돌리기 단계가 run_eval.py를 돌리고, 이 단계가 1로 끝나면 이 일 전체가 실패예요. 판 번호는 2026-12-22에 확인했어요. 이 파일은 아직 GitHub에서 돌려 보지 않았어요. 수업 전에 강사 저장소에서 한 번 돌려 걸린 시간을 확인해요.")
+d.save("yaml_steps", o, "두 번째 job인 eval이에요. needs는 changes가 끝난 뒤에 돌라는 뜻이고, if는 changes가 yes를 남겼을 때만 돌라는 조건이에요. services는 빌린 컴퓨터 옆에 컨테이너를 같이 띄워요. Docker와 데이터베이스 과목에서 띄운 것과 같은 Ollama 공식 이미지에, 오늘 쓴 0.40.25 판을 붙였어요. steps는 위에서부터 차례로 돌아요. uses는 남이 만들어 둔 단계를 가져다 쓰는 줄이에요. actions/checkout이 저장소 파일을 받고, astral-sh/setup-uv가 uv를 설치해요. 골뱅이 뒤는 판이에요. setup-uv에는 v10처럼 앞자리만 적은 판이 없어서 v10.4.2까지 다 적어요. run은 그 아래 줄을 터미널 명령으로 돌려요. 모델 받기 단계의 첫 줄은 Ollama가 답할 때까지 2초 간격으로 다시 물어봐요. 컨테이너가 떠도 그 안의 Ollama는 몇 초 늦게 답하거든요. 둘째 줄이 모델을 받으라고 보내요. 평가 돌리기 단계가 run_eval.py를 돌리고, 이 단계가 1로 끝나면 이 일 전체가 실패예요. 판 번호는 2026-12-22에 확인했어요. 이 파일은 아직 GitHub에서 돌려 보지 않았어요. 수업 전에 강사 저장소에서 한 번 돌려 걸린 시간을 확인해요.")
 
 o = d.page("ci_flow", "4. PR마다 돌리기", "실패 검사를 병합 조건으로 걸면 점수를 떨어뜨린 PR은 못 들어와요")
 STEPS_ = [("PR 열기", "v3로 바꾼 config.py", SET), ("changes", "config.py가 바뀜 → yes", Q), ("컴퓨터 + Ollama", "services", TIME),
@@ -321,7 +321,7 @@ d.save("use_judge", o, "75%짜리 심판 점수를 PR을 막는 기준으로 쓰
 d.trouble([["돌릴 때마다 점수가 달라요", "temperature가 0이 아니거나 seed가 없어요", "둘 다 고정하고, 모델과 Ollama 판도 적어 둬요"],
            ["맞는 답인데 틀렸다고 나와요", "모델이 \"섞임.\"처럼 마침표나 빈칸을 붙였어요", ".strip().strip(\".\")으로 다듬고 비교해요"],
            ["검사가 Pending에서 안 끝나고 병합이 막혀요", "병합 조건으로 건 워크플로에 paths를 적었어요", "paths를 빼고 changes처럼 job 안에서 가려요"],
-           ["Actions에서 Connection refused", "모델 받기 전에 Ollama가 덜 떴어요", "앞에 잠깐 기다리는 줄을 넣고 다시 돌려요"],
+           ["curl: (7) Failed to connect to localhost port 11434", "Ollama가 아직 답하지 않아요", "버전이 이어서 찍히면 정상, 끝까지 안 나오면 이미지 이름을 확인"],
            ["심판 결과에서 ValidationError", "format=을 빠뜨려 JSON이 아니에요", "format=Verdict.model_json_schema()"]],
           "오늘 만날 수 있는 증상이에요. 점수가 흔들리면 평가가 아무것도 막지 못해서, 첫 줄을 먼저 확인해요. 세 번째와 네 번째 줄은 Actions에서 생기는 일이라, 강사 저장소에서 처음 돌릴 때 같이 봐요.", cols=(("메시지·증상", 500), ("원인", 620), ("해결", 608)), fs=27, rowh=118)
 d.recap([("정답이 있는 일을 재요", "평가셋", 'data/reviews.json의 review와 label', SET),

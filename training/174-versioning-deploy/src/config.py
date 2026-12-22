@@ -5,4 +5,3 @@ BACKUP_MODEL = MODEL  # 큰 모델이 안 될 때 쓸 모델
 
 STABLE_PROMPT = "v1"  # 지금 모두가 쓰는 판
 CANARY_PROMPT = "v2"  # 일부 손님에게 먼저 내보내는 새 판
-CANARY_PERCENT = 50  # 새 판을 받는 손님 비율(0이면 되돌리기). 실제로는 5~10에서 시작해요
