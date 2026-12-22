@@ -78,7 +78,7 @@
   {
    "id": "r3-1",
    "page": 7,
-   "title": "git restore로 마지막 커밋 모습으로 돌려요",
+   "title": "git restore로 ② 대기실 모습으로 돌려요",
    "part": "1. git restore",
    "steps": [
     {
@@ -187,6 +187,49 @@
       " 비밀번호",
       " 로그인 버튼",
       "+아이디 저장"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3-2",
+   "page": 11,
+   "title": "add까지 한 줄은 --staged부터 쳐요",
+   "part": "2. git restore --staged",
+   "steps": [
+    {
+     "cmd": "git add login.md",
+     "out": []
+    },
+    {
+     "cmd": "git restore login.md",
+     "out": []
+    },
+    {
+     "cmd": "cat login.md",
+     "out": [
+      "# 로그인",
+      "아이디",
+      "비밀번호",
+      "로그인 버튼",
+      "아이디 저장"
+     ]
+    },
+    {
+     "cmd": "git restore --staged login.md",
+     "out": []
+    },
+    {
+     "cmd": "git restore login.md",
+     "out": []
+    },
+    {
+     "cmd": "cat login.md",
+     "out": [
+      "# 로그인",
+      "아이디",
+      "비밀번호",
+      "로그인 버튼"
      ]
     }
    ]

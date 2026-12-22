@@ -72,7 +72,7 @@
             "서랍(stash)으로 들어가요"
           ],
           "answer": 0,
-          "explain": "`--staged`가 붙으면 대기실만 바꿔요. `git diff`에 `+아이디 저장`이 그대로 나와요. `--staged`를 빼면 이 줄까지 사라져요.",
+          "explain": "`--staged`가 붙으면 대기실만 바꿔요. `git diff`에 `+아이디 저장`이 그대로 나와요. 이 줄까지 버리려면 이어서 `git restore login.md`를 한 번 더 쳐요.",
           "page": 11
         }
       ]

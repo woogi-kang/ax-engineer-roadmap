@@ -171,7 +171,15 @@ gh repo delete kim/my-notes           # ✓ Deleted repository kim/my-notes
 gh repo list
 ```
 
-> **주의** 지운 레포는 되돌릴 수 없어요. 연습용 `my-notes`만 지우고, `team-intro`처럼 팀이 쓰는 레포는 지우지 않아요. 내 컴퓨터의 `~/practice/my-notes` 폴더는 남아요.
+> **주의** 레포를 지우면 커밋 기록, 이슈, PR이 GitHub에서 모두 사라져요. 연습용 `my-notes`만 지우고, `team-intro`처럼 팀이 쓰는 레포는 지우지 않아요. 내 컴퓨터의 `~/practice/my-notes` 폴더는 남아요.
+
+실수로 지웠다면 90일 안에 GitHub 웹에서 되살려요.
+
+1. 오른쪽 위 프로필 사진을 누르고 Settings를 열어요.
+2. 왼쪽에서 Repositories를 누르고 Deleted repositories를 눌러요.
+3. 지운 레포 옆의 Restore를 눌러요. 경고를 읽고 I understand, restore this repository를 눌러요.
+
+지운 뒤 목록에 나올 때까지 한 시간쯤 걸리기도 해요. 포크가 있는 레포는 되살리지 못할 수 있고, 되살려도 팀 권한은 돌아오지 않아요. 이 내용은 GitHub 공식 문서 [Restoring a deleted repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/restoring-a-deleted-repository)에서 확인했어요(2026-12-22 확인).
 
 ## 명령어 요약
 
@@ -200,6 +208,7 @@ gh repo list
 | `failed to run git: fatal: not a git repository` | 레포 폴더 밖에서 `gh repo view`, `gh pr list`를 쳤어요. `pwd`로 보고 레포 폴더로 `cd` |
 | `? Where should we push the 'feature/…' branch?` | 브랜치를 push하기 전에 `gh pr create`를 쳤어요. Cancel을 고르고 `git push origin 브랜치` 뒤 다시 해요 |
 | 브라우저가 저절로 안 열려요 | 터미널의 코드를 보고 `github.com/login/device`를 직접 열어요 |
+| 레포를 실수로 지웠어요 | 90일 안이면 GitHub 웹의 Settings, Repositories, Deleted repositories에서 Restore를 눌러요 (실습 5) |
 | `fatal: repository '…' not found` | GitHub에서 지운 레포에 push했어요. 레포 이름과 `git remote -v`를 확인해요 |
 
 ## 강사용

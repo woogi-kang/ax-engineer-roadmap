@@ -40,10 +40,15 @@
 
 | 명령 | 바꾸는 곳 | 커밋 | 언제 |
 | --- | --- | --- | --- |
-| `git restore 파일` | ① 작업 폴더를 마지막 커밋 모습으로 | 그대로 | 고친 게 필요 없을 때 |
-| `git restore --staged 파일` | ② 대기실에서 내리기. ① 내용은 그대로 | 그대로 | add를 취소할 때 |
+| `git restore 파일` | ① 작업 폴더를 ② 대기실 모습으로 | 그대로 | 고친 게 필요 없을 때 |
+| `git restore --staged 파일` | ② 대기실을 ③ 마지막 커밋 모습으로. ① 내용은 그대로 | 그대로 | add를 취소할 때 |
 | `git stash` | ① ② 변경을 서랍에 넣고 마지막 커밋 모습으로 | 그대로 | 덜 끝났는데 pull, checkout 해야 할 때 |
 | `git reset HEAD~1` | ③ 이름표를 한 칸 뒤로 (2강, 3강) | 커밋 취소 | push 전에 커밋을 없앨 때 |
+
+`git restore`는 ② 대기실에 있는 모습을 가져와요. add한 게 없으면 대기실은 마지막 커밋과 같아서, 고친 파일이 커밋한 모습으로 돌아와요. 잘못 고친 파일을 이미 `git add` 했다면 대기실에도 잘못 고친 모습이 있어요. 그래서 `git restore 파일`만 치면 파일이 그대로예요. 이때는 아래 순서로 쳐요.
+
+1. `git restore --staged 파일`로 대기실을 마지막 커밋 모습으로 돌려요.
+2. `git restore 파일`로 작업 폴더를 대기실 모습으로 돌려요.
 
 서랍(stash)은 내 컴퓨터에만 있어요. push해도 GitHub에 올라가지 않아요.
 
@@ -98,6 +103,38 @@ git push origin main
 rm memo.md
 ```
 
+이번에는 add까지 한 줄을 버려요. 먼저 `--staged` 없이 쳐요.
+
+```bash
+echo "아이디 저장" >> login.md
+git add login.md
+git restore login.md
+cat login.md
+```
+
+```
+# 로그인
+아이디
+비밀번호
+로그인 버튼
+아이디 저장
+```
+
+`아이디 저장`이 그대로 있어요. 대기실에도 이 줄이 있어서 바뀐 게 없어요. 대기실부터 돌리고 다시 쳐요.
+
+```bash
+git restore --staged login.md
+git restore login.md
+cat login.md
+```
+
+```
+# 로그인
+아이디
+비밀번호
+로그인 버튼
+```
+
 ### 3. pull이 막힐 때 stash 쓰기
 
 팀원이 `login.md` 첫 줄을 `# 로그인 페이지`로 고쳐 push해 둬요. 혼자 연습할 땐 GitHub 웹에서 `login.md`를 직접 고쳐 커밋해도 돼요.
@@ -137,8 +174,8 @@ git push origin main
 
 | 명령 | 하는 일 |
 | --- | --- |
-| `git restore 파일` | 작업 폴더의 변경 버리기 (되찾을 수 없어요) |
-| `git restore --staged 파일` | add 취소. 고친 내용은 그대로 |
+| `git restore 파일` | 작업 폴더를 대기실 모습으로. 버린 변경은 되찾을 수 없어요 |
+| `git restore --staged 파일` | 대기실을 마지막 커밋 모습으로(add 취소). 고친 내용은 그대로 |
 | `git stash` | 고치던 걸 서랍에 넣기 |
 | `git stash list` | 서랍 안 보기. `stash@{0}`이 가장 최근 |
 | `git stash pop` | 맨 위 서랍을 꺼내 다시 얹기 |
@@ -155,6 +192,7 @@ git push origin main
 | `CONFLICT ... The stash entry is kept in case you need it again.` | 같은 줄을 둘 다 고쳤어요. 실습 4처럼 풀고 `git stash drop` |
 | `error: pathspec '...' did not match any file(s) known to git` | 파일 이름이 틀렸어요. `git status`로 이름을 확인하고 Tab으로 자동 완성해요 |
 | `fatal: Need to specify how to reconcile divergent branches.` | pull 설정이 없는 컴퓨터에서 내 main과 GitHub main이 갈라졌어요. 6강에서 친 `git config --global pull.rebase false`를 한 번 치고 다시 pull 해요 |
+| `git restore 파일`을 쳤는데 고친 내용이 그대로예요 | 이미 `git add` 한 파일이에요. `git restore --staged 파일`을 먼저 치고 `git restore 파일`을 다시 쳐요 (실습 2) |
 | restore로 버린 걸 되찾고 싶어요 | 되찾을 수 없어요. 다음엔 `git diff`로 먼저 보고, 남길 게 있으면 커밋부터 해요 |
 
 ## 강사용

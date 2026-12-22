@@ -391,15 +391,14 @@ for k in FULL:
              f'<x-icon name="{z["icon"]}" style="width:34px;height:34px;color:{z["tc"]}"></x-icon>'
              + p(f"font-size:32px;font-weight:700;color:{z['tc']}", z["title"]) + '</div>'
              + p(f"font-size:26px;line-height:1.4;color:{z['sc']}", desc) + '</div>')
-# arrows above the zones; both land on 작업 폴더
-ARCS = [("st", "git restore --staged", C_UN, 330, 300), ("lr", "git restore", C_RS, 250, 210)]
-for src, lab, col, y, xin in ARCS:
-    x1 = zl("wd") + xin
-    x2 = zl(src) + zw(src) // 2
+# arrows above the zones, one step to the left each: 대기실 → 작업 폴더, 내 저장소 → 대기실
+ARCS = [(zl("st") + 80, zl("wd") + 210, "git restore", C_RS), (zl("lr") + 440, zl("st") + 160, "git restore --staged", C_UN)]
+for x2, x1, lab, col in ARCS:
+    y = 290
     m.append(f'<div style="position:absolute;left:{x1 - 3}px;top:{y}px;width:{x2 - x1 + 6}px;height:{MT - y - 4}px;border:6px solid {col};border-bottom:none;border-radius:16px 16px 0 0"></div>')
     m.append(f'<x-connector x1="{x1}" y1="{MT - 30}" x2="{x1}" y2="{MT - 4}" head="end" style="color:{col};border-width:6px"></x-connector>')
     lw = round(em_width(lab) * 26 + 36)
-    m.append(p(f"position:absolute;left:{x2 - lw // 2}px;top:{y - 22}px;width:{lw}px;font-family:{MONO};font-size:26px;font-weight:700;line-height:44px;text-align:center;border-radius:10px;background:{col};color:#FFFFFF", lab))
+    m.append(p(f"position:absolute;left:{(x1 + x2 - lw) // 2}px;top:{y - 19}px;width:{lw}px;font-family:{MONO};font-size:26px;font-weight:700;line-height:44px;text-align:center;border-radius:10px;background:{col};color:#FFFFFF", lab))
 # drawer under 작업 폴더
 DT = MT + MH + 110
 m.append(f'<div style="position:absolute;left:{zl("wd")}px;top:{DT}px;width:{zw("wd")}px;height:{1024 - DT}px;background:{DRAWER_BG};border-radius:20px;padding:24px {IN}px;display:flex;flex-direction:column;gap:14px">'
@@ -415,20 +414,20 @@ m.append(p(f"position:absolute;left:{ax2 + 20}px;top:{MT + MH + 34}px;width:300p
 # what each one does, written beside the drawing in one column
 ex = zl("st")
 m.append(hair(ex, DT, 1824 - ex))
-rows = [(C_RS, "git restore 파일", "③ 마지막 커밋 모습으로 ①을 덮어요"), (C_UN, "git restore --staged 파일", "②에서 내려요. ① 내용은 그대로예요"),
+rows = [(C_RS, "git restore 파일", "② 대기실 모습으로 ①을 덮어요.<br>add한 게 없으면 ②는 ③ 마지막 커밋과 같아요"), (C_UN, "git restore --staged 파일", "③ 마지막 커밋 모습으로 ②를 되돌려요.<br>①에 고친 내용은 그대로예요"),
         (C_SH, "git stash", "①의 변경을 서랍에 넣고, pop으로 다시 꺼내요")]
 for i, (c, lab, d) in enumerate(rows):
     y = DT + i * 104
     m.append(f'<div style="position:absolute;left:{ex}px;top:{y}px;width:{1824 - ex}px;height:104px;display:flex;flex-direction:row;align-items:center;gap:24px;padding:0 8px">'
              + p(f"width:500px;flex:none;font-family:{MONO};font-size:28px;font-weight:700;color:{c}", lab)
-             + p(f"flex:1;font-size:28px;color:{INK}", d) + '</div>')
+             + p(f"flex:1;font-size:28px;line-height:1.4;color:{INK}", d) + '</div>')
     m.append(hair(ex, y + 104, 1824 - ex))
-# spotlight walk: restore arc + ① ③, then --staged arc + ① ②, then the drawer
-m.append(spot(1, zl("wd"), 200, zl("lr") + zw("lr") - zl("wd"), MT + MH - 200, pad=14, r=24))
-m.append(spot(2, zl("wd"), 280, zl("st") + zw("st") - zl("wd"), MT + MH - 280, pad=14, r=24))
+# spotlight walk: restore arc + ① ②, then --staged arc + ② ③, then the drawer
+m.append(spot(1, zl("wd"), 256, zl("st") + zw("st") - zl("wd"), MT + MH - 256, pad=14, r=24))
+m.append(spot(2, zl("st"), 256, zl("lr") + zw("lr") - zl("st"), MT + MH - 256, pad=14, r=24))
 m.append(spot(3, zl("wd"), MT + MH, zw("wd"), 1024 - MT - MH, pad=14, r=24))
 m.append(spot_off(4))
-W("map", m, "오늘 배우는 명령은 모두 ① 작업 폴더나 ② 대기실을 바꾸고, ③ 내 저장소의 커밋은 건드리지 않아요. 2강의 네 칸 그림이에요. git restore는 빨간 화살표처럼 ③의 마지막 커밋 모습을 ①로 가져와요. git restore --staged는 초록 화살표처럼 ②에 올린 것을 내려요. git stash는 ①의 변경을 아래 서랍에 넣었다가 git stash pop으로 다시 꺼내요. 서랍도 내 컴퓨터 안에 있어서 GitHub에는 올라가지 않아요.")
+W("map", m, "오늘 배우는 명령은 모두 ① 작업 폴더나 ② 대기실을 바꾸고, ③ 내 저장소의 커밋은 건드리지 않아요. 2강의 네 칸 그림이에요. git restore는 빨간 화살표처럼 ② 대기실의 모습을 ①로 가져와요. add한 게 없으면 대기실은 ③ 마지막 커밋과 같은 모습이라서, 고친 파일이 커밋한 모습으로 돌아와요. git restore --staged는 초록 화살표처럼 ③의 모습을 ②로 가져와서 add를 취소해요. git stash는 ①의 변경을 아래 서랍에 넣었다가 git stash pop으로 다시 꺼내요. 서랍도 내 컴퓨터 안에 있어서 GitHub에는 올라가지 않아요.")
 
 # ======================================================================
 # part 1: git restore (LOCAL layout)
@@ -441,7 +440,7 @@ RLW = 1824 - IN - RLX
 o = frame("r1", "실습 1 · 고친 걸 버리기", "실수로 login.md를 덮어썼어요")
 o.append(doc("wd-doc", "wd", ["로그인 버튼"], "덮어씀", "red", marks={0: "add"}, w=360))
 o.append(zlabel("wd", CARD_TOP + doc_h(1) + 16, "세 줄이 사라지고<br>한 줄만 남았어요", RED))
-o.append(placeholder("st", "비어 있음"))
+o.append(placeholder("st", "add한 것 없음"))
 o += LR0()
 T = Term([("$", 'echo "로그인 버튼" > login.md'), ("$", "git status"), ("o", "On branch main"), ("o", "Changes not staged for commit:"), ("#", HINT_ADD),
           ("Y", HINT_RS), ("r", "\tmodified:   login.md"), ("o", ""), ("o", NO_ADD)], 96, zbot() + 32, 1728, 1024 - zbot() - 32)
@@ -454,7 +453,7 @@ W("r1", o, "status의 괄호 안 안내가 다음에 칠 명령을 알려 줘요
 o = frame("r2", "실습 1 · 고친 걸 버리기", "버리기 전에 무엇이 사라질지 봐요")
 o.append(doc("wd-doc", "wd", ["로그인 버튼"], "덮어씀", "red", marks={0: "add"}, w=360))
 o.append(zlabel("wd", CARD_TOP + doc_h(1) + 16, "+ 줄: 버리면 사라져요", "#14532D"))
-o.append(placeholder("st", "비어 있음"))
+o.append(placeholder("st", "add한 것 없음"))
 o += LR0({0: "del", 1: "del", 2: "del"})
 o.append(label(RLX, 356 + 50, RLW, "- 줄: 버리면<br>돌아와요", RED, size=26))
 T = Term([("$", "git diff")] + diff_lines(DIFF_OOPS), 96, zbot() + 32, 1728, 1024 - zbot() - 32)
@@ -470,18 +469,19 @@ o.append(label(x + w9 + 48, round(y9 - 2), 700, "이 줄은 사라져요", "#7EE
 o.append(lspot_off(3))
 W("r2", o, "restore는 되돌릴 수 없으니, 4강에서 배운 git diff로 사라질 줄부터 봐요. - 세 줄이 원래 있던 줄, + 한 줄이 새로 생긴 줄이에요. restore를 치면 + 줄은 사라지고 - 줄이 돌아와요. 사라지는 + 줄 중에 남길 게 있는지 꼭 확인하고 넘어가요.")
 
-o = frame("r3", "실습 1 · 고친 걸 버리기", "git restore로 마지막 커밋 모습으로 돌려요")
+o = frame("r3", "실습 1 · 고친 걸 버리기", "git restore로 ② 대기실 모습으로 돌려요")
 o.append(doc("wd-doc", "wd", ["로그인 버튼"], "덮어씀", "red", marks={0: "add"}, w=360))
 o.append(cover("wd-cov", "wd", CARD_TOP, doc_h(3) + 60, ' data-build-in="fade order 1"'))
-o.append(doc("wd-new", "wd", V0, "되돌림", "gray", w=360, attrs=' data-build-in="fly order 1" data-from="lr-doc"'))
-o.append(placeholder("st", "비어 있음"))
+o.append(doc("wd-new", "wd", V0, "되돌림", "gray", w=360, attrs=' data-build-in="fly order 1" data-from="st-doc"'))
+o.append(doc("st-doc", "st", V0, "③과 같음", "green"))
+o.append(zlabel("st", CARD_TOP + doc_h(3) + 16, "add한 게 없으면<br>③과 같은 모습이에요"))
 o += LR0()
 o.append(label(RLX, 356 + 50, RLW, "커밋은 그대로예요", ZSTYLE["lr"]["tc"], 2, size=26))
-o.append(label(zl("wd") + IN, CARD_TOP + doc_h(3) + 16, zw("wd") - 2 * IN, "③ 모습으로 덮었어요", ZSTYLE["lr"]["tc"], 2))
+o.append(label(zl("wd") + IN, CARD_TOP + doc_h(3) + 16, zw("wd") - 2 * IN, "② 모습으로 덮었어요", ZSTYLE["st"]["tc"], 2))
 T = Term([("$", "git restore login.md"), ("$", "cat login.md")] + [("o", l) for l in V0] + [("$", "git status"), ("o", "On branch main"), ("o", "nothing to commit, working tree clean")],
          96, zbot() + 32, 1728, 1024 - zbot() - 32)
 o += T.html()
-W("r3", o, "git restore 파일은 ③ 마지막 커밋의 모습을 ① 작업 폴더에 덮어써요. 아무 출력 없이 끝나요. cat으로 보면 세 줄이 돌아왔고, git status도 깨끗해요. 커밋 기록은 하나도 바뀌지 않았어요. 정확히는 ② 대기실의 모습으로 돌아가요. 대기실이 비어 있으면 마지막 커밋과 같은 모습이에요.")
+W("r3", o, "git restore 파일은 ② 대기실의 모습을 ① 작업 폴더에 덮어써요. 이번엔 add한 게 없어서 대기실이 ③ 마지막 커밋과 같은 모습이에요. 그래서 세 줄이 돌아왔어요. 명령은 아무 출력 없이 끝나니 cat과 git status로 확인해요. 커밋 기록은 하나도 바뀌지 않았어요. 잘못 고친 파일을 이미 git add 했다면 대기실에도 잘못 고친 모습이 있어서 git restore만으로는 돌아오지 않아요. 그때는 11쪽처럼 git restore --staged부터 쳐요.")
 
 # r-warn: the statement is the hero; three habits in a ruled list; the dangerous one is circled
 wr = [sec("r-warn")] + head("실습 1 · 주의", "restore로 버린 줄은 되찾을 수 없어요", C_RS)
@@ -543,8 +543,8 @@ W("s2", o, "git restore --staged는 대기실에서만 내리고, 파일은 작�
 # s3: the two restores in a ruled table, then the proof in the terminal
 c3 = [sec("s3")] + head("실습 2 · restore 두 가지", "--staged가 붙으면 대기실만 바꿔요", C_UN)
 c3.append(hair(96, 200, 1728, INK))
-rows = [("git restore 파일", C_RS, "③ → ①", "①의 고친 내용을 버려요", "되찾을 수 없어요"),
-        ("git restore --staged 파일", C_UN, "② → ①", "②에서 ①로 내려요", "고친 내용은 그대로예요")]
+rows = [("git restore 파일", C_RS, "② → ①", "①을 ② 모습으로 덮어요", "되찾을 수 없어요"),
+        ("git restore --staged 파일", C_UN, "③ → ②", "②를 ③ 모습으로 되돌려요", "① 내용은 그대로예요")]
 for i, (lab, col, arrow_, desc, sub) in enumerate(rows):
     y = 202 + i * 120
     c3.append(f'<div style="position:absolute;left:96px;top:{y}px;width:1728px;height:120px;display:flex;flex-direction:row;align-items:center;gap:32px;padding:0 10px">'
@@ -560,8 +560,10 @@ xk, yk, wk, hk = T.line_box(len(T.lines) - 1)
 c3.append(box(1, xk - 4, yk - 4, wk + 8, hk + 8, GR))
 lx = round(xk + wk + 36)
 c3.append(label(lx, round(yk + hk / 2) - 22, 96 + 1000 - 32 - lx, "add를 취소해도 남아요", "#7EE2A8", 1, size=28))
-c3.append(label(1144, round(yk + hk) - 96, 680, "--staged를 빼면<br>이 줄까지 사라져요", SUB, 2, size=32, kind="fade"))
-W("s3", c3, "--staged가 붙으면 대기실만 고치고, 붙지 않으면 작업 폴더의 파일을 덮어써요. 두 명령은 이름이 비슷해서 헷갈려요. 아래 터미널은 login.md를 add한 뒤 --staged로 내린 장면이에요. git diff에 아이디 저장이 그대로 나와요. 다시 올리려면 git add만 치면 돼요. 확인한 뒤 실습에서는 git restore login.md로 이 줄을 버리고 넘어가요.")
+c3.append(label(1144, 690, 680, "이 줄까지 버리려면 한 번 더 쳐요", INK, 2, size=32, kind="fade"))
+c3.append(p(f"position:absolute;left:1144px;top:748px;width:680px;font-family:{MONO};font-size:32px;font-weight:700;color:{C_RS}", "git restore login.md", ' data-build-in="fade order 2"'))
+c3.append(label(1144, round(yk + hk) - 126, 680, "add한 채로 이것만 치면 바뀌는 게 없어요.<br>② 대기실에도 이 줄이 있으니<br>--staged로 먼저 내려요", SUB, 3, size=28, kind="fade"))
+W("s3", c3, "--staged가 붙으면 대기실만 고치고, 붙지 않으면 작업 폴더의 파일을 덮어써요. 두 명령은 이름이 비슷해서 헷갈려요. 아래 터미널은 login.md를 add한 뒤 --staged로 내린 장면이에요. git diff에 아이디 저장이 그대로 나와요. 다시 올리려면 git add만 치면 돼요. 이 줄까지 버리려면 git restore login.md를 한 번 더 쳐요. 실습에서도 이렇게 버리고 넘어가요. add한 채로 git restore login.md만 치면 대기실에도 아이디 저장이 있어서 파일이 그대로예요. 그래서 add까지 한 파일은 --staged로 먼저 내리고 그다음에 git restore를 쳐요.")
 
 # ======================================================================
 # part 3: git stash (FULL layout with the drawer)

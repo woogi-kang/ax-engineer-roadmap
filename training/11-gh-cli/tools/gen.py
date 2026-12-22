@@ -663,7 +663,7 @@ W("create-ask", o, "옵션이 기억나지 않으면 gh repo create만 쳐도 �
 
 # ---------- part 4: delete and scope ----------
 EB4 = "4. 레포 지우기와 권한 추가"
-o = frame("del-warn", EB4, "지운 레포는 되돌릴 수 없어요", RED)
+o = frame("del-warn", EB4, "지우면 레포 안의 것이 모두 사라져요", RED)
 ITEMS = (("Database", "커밋 기록과 README", "레포 안의 파일과 기록"), ("Chat", "이슈와 PR", "토론과 리뷰 기록"), ("Star", "스타와 포크 연결", "다른 사람이 누른 것"))
 RH, WY, WH = 116, 226, 52 + 84 + 3 * 116
 gin = "".join(f'<div style="display:flex;flex-direction:row;align-items:center;gap:22px;height:{RH}px;border-top:1px solid #E6E2D9;padding:0 36px">'
@@ -678,12 +678,14 @@ for k, (_, t_, _) in enumerate(ITEMS):
     y = WY + 52 + 84 + k * RH + RH // 2 + 2
     x0 = 96 + 36 + 34 + 22
     o.append(underline(1, x0 - 6, round(x0 + tw(t_, 36, mono=False) + 6), y, RED, 5))
-o.append(p(f"position:absolute;left:96px;top:{WY + WH + 30}px;font-size:32px;font-weight:700;color:{RED}", "모두 사라지고, GitHub에는 휴지통이 없어요.", bi("fade", 1)))
+o.append(p(f"position:absolute;left:96px;top:{WY + WH + 30}px;font-size:32px;font-weight:700;color:{RED}", "GitHub에서 모두 사라져요.", bi("fade", 1)))
 o.append(f'<div{bi("rise", 2)} style="position:absolute;left:1280px;top:{WY + 52 + 84}px;width:544px;height:{3 * RH}px;background:#E9F6EE;border-radius:20px;padding:34px 40px;display:flex;flex-direction:column;gap:18px">'
          f'<div style="display:flex;flex-direction:row;gap:14px;align-items:center"><x-icon name="Home" style="width:32px;height:32px;color:{GR}"></x-icon>' + p(f"font-size:28px;font-weight:700;color:#2D5E40", "내 컴퓨터") + '</div>'
          + p(f"font-family:{MONO};font-size:34px;font-weight:700;color:{INK}", "~/practice/my-notes") + p(f"font-size:32px;font-weight:700;color:{GR}", "폴더는 남아요") + '</div>')
-o.append(caption("연습용으로 만든 my-notes만 지워요. team-intro처럼 팀이 쓰는 레포는 지우지 않아요.", 900, 3, size=32))
-W("del-warn", o, "지우는 명령을 치기 전에 무엇이 사라지는지 먼저 봐요. GitHub에 있는 레포, 그 안의 이슈와 PR, 다른 사람이 누른 스타까지 모두 사라져요. 내 컴퓨터의 my-notes 폴더는 남아요. GitHub에는 휴지통이 없어서 지운 레포를 다시 꺼낼 수 없어요. 그래서 오늘은 방금 만든 연습용 my-notes만 지워요. 팀 레포는 절대 지우지 않아요.", ("delete", "레포 지우기"))
+o.append(caption("실수로 지웠다면 90일 안에 Settings, Repositories, Deleted repositories에서 되살려요.", 812, 3, size=30))
+o.append(caption("포크가 있으면 못 되살릴 수 있고 팀 권한은 돌아오지 않아요. (GitHub 공식 문서, 2026-12-22 확인)", 862, 3, size=26, color=SUB))
+o.append(caption("연습용으로 만든 my-notes만 지워요. team-intro처럼 팀이 쓰는 레포는 지우지 않아요.", 940, 4, size=30))
+W("del-warn", o, "지우는 명령을 치기 전에 무엇이 사라지는지 먼저 봐요. GitHub에 있는 레포, 그 안의 이슈와 PR, 다른 사람이 누른 스타까지 모두 사라져요. 내 컴퓨터의 my-notes 폴더는 남아요. 실수로 지웠다면 90일 안에 되살릴 수 있어요. GitHub 오른쪽 위 프로필 사진에서 Settings, Repositories, Deleted repositories를 차례로 누르고, 지운 레포 옆의 Restore를 눌러요. 지우고 나서 목록에 나올 때까지 한 시간쯤 걸리기도 해요. 포크가 있는 레포는 못 되살릴 수 있고, 되살려도 팀 권한은 돌아오지 않아요. 그래서 오늘은 방금 만든 연습용 my-notes만 지우고, 팀 레포는 지우지 않아요. 되살리는 방법은 GitHub 공식 문서에서 2026년 12월 22일에 확인했어요.", ("delete", "레포 지우기"))
 
 o = frame("del-try", EB4, "처음 gh repo delete는 권한이 없어서 막혀요", RED)
 t = Term([("$", P_HOME, "gh repo delete kim/my-notes"), ("o", ""), ("o", CONFIRM), ("e", DEL_403), ("o", DEL_HINT[0]), ("y", DEL_HINT[1])], 96, 214, size=24, w=1728, lh=1.8, tid="t-del")
@@ -854,7 +856,7 @@ for i, (t_, c, rows) in enumerate(groups):
         o.append(p(f"position:absolute;left:{x}px;top:{y}px;width:560px;font-family:{MONO};font-size:26px;font-weight:700;color:{INK};white-space:nowrap", e(k)))
         o.append(p(f"position:absolute;left:{x}px;top:{y + 42}px;width:540px;font-size:23px;color:{SUB}", e(d)))
 o.append(caption("커밋과 push는 git으로, 웹 버튼은 gh로 해요.", 860, None, size=32))
-o.append(caption("레포 지우기는 되돌릴 수 없어요. 지우기 전에 주인/이름을 한 번 더 확인해요.", 914, None, size=28, color=SUB))
+o.append(caption("지우기 전에 주인/이름을 한 번 더 확인해요. 실수로 지웠다면 90일 안에 GitHub 웹의 Deleted repositories에서 되살려요.", 914, None, size=28, color=SUB))
 W("cheatsheet", o, "오늘 쓴 명령을 세 묶음으로 모았어요. 로그인 세 개, 레포 다섯 개, 이슈와 PR 다섯 개예요. 커밋과 push, pull은 계속 git으로 하고, 웹사이트에서 누르던 버튼은 gh로 해요. 다음 수업부터 팀 레포를 만들 때 gh repo create로 시작해 봐요.")
 
 # ---------- toc ----------
