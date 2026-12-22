@@ -85,9 +85,9 @@ Q4는 메모리와 시간을 아껴 주지만 숫자를 거칠게 줄여 저장�
 
 ---
 
-## 4. 실제 벤치마크 결과 (`labs/05-local-llm-serving`)
+## 4. 랩으로 계산한 결과 (`labs/05-local-llm-serving`)
 
-아래 수치는 `labs/05-local-llm-serving/solution/run_benchmark.py`를 실행해 얻은 실제 계산 결과예요(`seq_len=4096`, 활성화 여유 `1.5GB`, `prompt=1024`, `output=256`, `SLA <= 3,000ms`, `efficiency=0.65`).
+아래 수치는 `labs/05-local-llm-serving/solution/run_benchmark.py`를 실행해 얻은 계산값이에요(`seq_len=4096`, 활성화 여유 `1.5GB`, `prompt=1024`, `output=256`, `SLA <= 3,000ms`, `efficiency=0.65`). GPU에서 직접 잰 값은 아니에요.
 
 > **가정값 안내** · 모델명(`Llama-3.1-8B`, `Qwen2.5-32B`), GPU 사양, 월 비용(`$450`, `$500`)과 API 단가(`$2.50` / `$10.00` per 1M tokens)는 랩 계산을 위해 넣은 가정값이에요. 공급사의 실제 가격을 확인한 값이 아니니, 도입 전에는 최신 가격과 모델 라이선스를 직접 확인해요. GPU 용량은 제품 이름의 GB를 GiB로 보고 바꾼 값이에요. NVIDIA 문서의 `nvidia-smi` 출력에서도 40GB 제품이 `40537MiB`(42.5GB)로 나와요([MIG 안내서](https://docs.nvidia.com/datacenter/tesla/mig-user-guide/latest/getting-started-with-mig.html), 2026-12-22 확인). 장비가 있으면 `nvidia-smi` 값을 넣어 다시 계산해요.
 
