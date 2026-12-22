@@ -203,7 +203,7 @@ YT = 196 + eb.h + 40
 o.append(p(f"position:absolute;left:980px;top:{YT}px;width:844px;font-size:26px;line-height:1.5;color:{INK}", f'<b style="color:{WRITE};font-family:{MONO}">isPending</b>  지금 무언가 바꾸는 중이에요', fade(1)))
 o.append(p(f"position:absolute;left:980px;top:{YT + 50}px;width:844px;font-size:26px;line-height:1.5;color:{INK}", f'<b style="color:{READ};font-family:{MONO}">variables</b>  mutate에 넘긴 값, 지금은 1이에요', fade(2)))
 o.append(p(f"position:absolute;left:980px;top:{YT + 110}px;width:844px;font-size:24px;line-height:1.5;color:{SUB};word-break:keep-all", "isPending만 보면 세 버튼이 모두 회색이 돼요. 같은 조건을 disabled와 글자에 두 번 써요", fade(3)))
-W("pending", o, "mutation 하나를 세 줄이 같이 써요. isPending은 지금 무언가 바꾸는 중이라는 뜻이라, 이것만 보면 1번을 눌렀는데 세 버튼이 다 회색이 돼요. variables는 mutate에 넘긴 값이에요. 1번을 눌렀으면 1이에요. 둘을 같이 봐서 isPending이고 variables가 이 줄의 o.id일 때만 disabled와 바꾸는 중을 보여 줘요. 그래서 1번만 회색이고, 2번과 3번은 그대로 누를 수 있어요. disabled 덕분에 바꾸는 중에 1번을 또 눌러 PATCH를 두 번 보내는 일도 막아요." + PRET + SHOT + HOLD.format(what="PATCH", ms="1.5"))
+W("pending", o, "mutation 하나를 세 줄이 같이 써요. isPending은 지금 무언가 바꾸는 중이라는 뜻이라, 이것만 보면 1번을 눌렀는데 세 버튼이 다 회색이 돼요. variables는 mutate에 넘긴 값이에요. 1번을 눌렀으면 1이에요. 둘을 같이 봐서 isPending이고 variables가 이 줄의 o.id일 때만 disabled와 바꾸는 중을 보여 줘요. 그래서 1번만 회색이고, 2번과 3번은 그대로 누를 수 있어요. 한 번에 한 줄만 누를 때는 disabled 덕분에 1번을 또 눌러 PATCH를 두 번 보내는 일도 막아요. 1번이 끝나기 전에 2번을 누르면 variables가 2로 바뀌어서 1번 버튼이 다시 풀려요. 줄마다 따로 기다리게 하려면 주문 한 줄을 컴포넌트로 나눠 그 안에서 useMutation을 불러요." + PRET + SHOT + HOLD.format(what="PATCH", ms="1.5"))
 
 o = [sec("order")] + head(P3, "한 번 누르면 PATCH, 다시 받기 GET, 새 목록 순서로 일어나요")
 TL0 = tl(T0["log"])
