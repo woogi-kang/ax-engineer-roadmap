@@ -202,7 +202,7 @@
 
 #interactive .tt-vars { border: 1px solid var(--line2); border-radius: var(--r-s); border-collapse: separate; border-spacing: 0; overflow: hidden; }
 #interactive .tt-vars thead th { background: var(--tbl-head); color: var(--ink); font-weight: var(--fw-semibold); }
-#interactive .tt-vars tbody th { font-weight: var(--fw-regular); width: 32%; }
+#interactive .tt-vars tbody th { font-weight: var(--fw-regular); width: 38%; }
 #interactive .tt-vars tbody tr:last-child > * { border-bottom: none; }
 #interactive .tt-vars tr.chg > * { background: var(--ac-s); }
 #interactive .tt-vars small { color: var(--sub); white-space: nowrap; }
