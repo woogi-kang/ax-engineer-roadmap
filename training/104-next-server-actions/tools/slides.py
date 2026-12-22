@@ -77,7 +77,7 @@ o.append(chip(96, GY, "GET  /api/menus.json", PYC, rise(2), 26))
 o.append(p(f"position:absolute;left:520px;top:{GY + 8}px;font-size:28px;color:{INK}", "200  있는 파일을 내줘요 (6강부터 이렇게 받았어요)", fade(2)))
 o.append(chip(96, GY + 90, "POST /api/menus.json", ERRC, rise(3), 26))
 o.append(p(f"position:absolute;left:520px;top:{GY + 98}px;font-size:28px;color:{INK}", "501  받아서 파일에 쓰는 일은 할 줄 몰라요", fade(3)))
-o.append(why("31의 웹 서버처럼 http.server는 파일을 내주기만 해요. 쓰기는 다른 서버가 맡아야 해요", 4))
+o.append(why("Docker와 데이터베이스 3강의 웹 서버처럼 http.server는 파일을 내주기만 해요. 쓰기는 다른 서버가 맡아야 해요", 4))
 W("post501", o, "그럼 화면에서 메뉴를 보내면 파이썬 서버가 받아서 파일에 적어 줄까요? 다른 터미널에서 curl로 POST를 보내 봤어요. -X POST는 보내는 방법을 POST로, -d는 보낼 내용이에요. 첫 줄이 HTTP/1.0 501 Unsupported method ('POST')예요. 501은 그 방법은 할 줄 모른다는 뜻이에요. 파이썬 http.server는 Docker와 데이터베이스 3강에서 본 웹 서버처럼 폴더의 파일을 GET으로 내주기만 해요. 그래서 쓰기는 다른 서버가 맡아야 하는데, 마침 우리에게는 Next 서버가 있어요." + TERM.replace("Next.js 16.5.1", "Python 3.13.18 http.server"))
 
 # big picture
@@ -375,9 +375,9 @@ TR = [[C(lab) if k else lab] + [cell(CMP[key][c]) for c in ("/admin", "/menu", "
 o.append(table(96, 200, 1728, ["createMenu 끝 줄", "/admin", "/menu", "/api/menus", "menus.json"], TR, [640, 272, 272, 272, 272], rh=104, hh=70, fs=28,
                attrs=STAGGER(1, 120)))
 o.append(outline(2, 96, 200 + 70 + 104 * 3, 1728, 104, SRV, 4, 10))
-o.append(note(96, 760, 1728, "npm run build와 npm start로 띄우고 바닐라라떼를 넣은 뒤 각 주소를 다시 열어 셌어요(tools/compare.sh). npm run dev는 메모를 한 벌만 써서 revalidatePath(\"/admin\") 뒤에 /menu도 바뀌어 보일 수 있어요.", SUB, 25, fade(3)))
+o.append(note(96, 760, 1728, "npm run build와 npm start로 띄우고 바닐라라떼를 넣은 뒤 각 주소를 다시 열어 셌어요. npm run dev는 메모를 한 벌만 써서 revalidatePath(\"/admin\") 뒤에 /menu도 바뀌어 보일 수 있어요.", SUB, 25, fade(3)))
 o.append(card(96, 860, 1728, 100, p(f"font-size:27px;line-height:1.5;color:{INK};word-break:keep-all", f"{C('refresh()')}는 메모는 두고 화면만, {C('revalidatePath')}는 그 주소만, {C('updateTag')}는 태그를 단 메모 모두를 버려요"), 3, LINE).replace("padding:24px 30px", "padding:22px 30px"))
-W("refresh", o, "createMenu의 끝 줄만 바꿔 가며 npm run build, npm start로 띄우고 메뉴를 하나 넣은 뒤 세 주소를 다시 열어 바닐라라떼가 보이는지 셌어요. 파일에는 넷 다 들어가요. refresh()는 메모는 그대로 두고 지금 화면만 다시 그려서 옛 메뉴예요. 매번 받는 대기 번호처럼 캐시를 쓰지 않는 값이 바뀌었을 때 써요. revalidatePath(\"/admin\")은 그 주소 하나의 메모만 버려서 /admin만 바뀌고, 같은 메뉴를 쓰는 /menu와 /api/menus는 옛 목록이에요. updateTag(\"menus\")는 태그를 단 메모를 모두 버려서 셋 다 바뀌어요. 여러 페이지가 같이 쓰는 메뉴에는 태그가 맞아요. npm run dev에서는 메모를 한 벌만 써서 차이가 잘 안 보이니 build와 start에서 비교해요. 표의 값은 tools/compare.sh가 실제로 센 결과예요.")
+W("refresh", o, "createMenu의 끝 줄만 바꿔 가며 npm run build, npm start로 띄우고 메뉴를 하나 넣은 뒤 세 주소를 다시 열어 바닐라라떼가 보이는지 셌어요. 파일에는 넷 다 들어가요. refresh()는 메모는 그대로 두고 지금 화면만 다시 그려서 옛 메뉴예요. 매번 받는 대기 번호처럼 캐시를 쓰지 않는 값이 바뀌었을 때 써요. revalidatePath(\"/admin\")은 그 주소 하나의 메모만 버려서 /admin만 바뀌고, 같은 메뉴를 쓰는 /menu와 /api/menus는 옛 목록이에요. updateTag(\"menus\")는 태그를 단 메모를 모두 버려서 셋 다 바뀌어요. 여러 페이지가 같이 쓰는 메뉴에는 태그가 맞아요. npm run dev에서는 메모를 한 벌만 써서 차이가 잘 안 보이니 build와 start에서 비교해요. 표의 값은 실제로 띄워 놓고 센 결과예요.")
 
 # redirect
 o = [sec("redir")] + head(P4, "redirect로 넣은 메뉴의 상세 페이지로 보내요")
