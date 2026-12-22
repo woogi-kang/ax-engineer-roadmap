@@ -225,11 +225,11 @@ o.append(c.tag(2, c.find("with open"), "여기까지 오지 못해요", GRAY))
 rows = [("cmd", "uv run no_try.py")] + out_rows(O("171-03"))
 rows = [(("cmd" if r[1].startswith("$ ") else r[0]), r[1][2:] if r[1].startswith("$ ") else r[1]) for r in rows]
 ty = 200 + c.h + 24
-t = Term(96, ty, 1728, rows, fs=fit_fs(rows, 1728, 24), title="터미널", sid="no_try")
+t = Term(96, ty, 1728, rows, fs=fit_fs(rows, 1728, 24), title="터미널 (빈 폴더에서)", sid="no_try")
 o.append(t.html())
 o.append(t.mark(3, t.find("No such file"), "No such file or directory", ERR))
 o.append(why("실패한 요청이야말로 기록이 필요해서, try로 감싸고 기록은 except 뒤에서 남겨요", 4))
-d.save("no_try", o, "try/except가 없으면 어떻게 되는지 짧은 파일로 확인했어요. 받지 않은 모델을 부르는 줄에서 ResponseError가 나면 파이썬은 거기서 프로그램을 멈춰요. 그 아래 기록을 남기는 줄까지 가지 못해서 requests.jsonl 파일이 아예 생기지 않았어요. 정작 문제가 된 요청의 기록이 없는 거예요. 서버라면 이 요청 하나가 실패해도 다음 요청은 받아야 하니, 더더욱 감싸서 처리해야 해요. traced_rag.py는 try 안에서 단계를 돌리고, 성공이든 실패든 with 블록이 끝난 뒤에 한 줄을 남겨요. 트레이스백 가운데 줄은 줄였고, ls 오류 문장은 리눅스 것이라 Mac에서는 조금 달라요. 이 출력은 슬라이드용으로 tools/gen_slides_extra.py에서 받았어요." + RUNN)
+d.save("no_try", o, "try/except가 없으면 어떻게 되는지 짧은 파일로 확인했어요. 받지 않은 모델을 부르는 줄에서 ResponseError가 나면 파이썬은 거기서 프로그램을 멈춰요. 그 아래 기록을 남기는 줄까지 가지 못해서 requests.jsonl 파일이 아예 생기지 않았어요. 정작 문제가 된 요청의 기록이 없는 거예요. 서버라면 이 요청 하나가 실패해도 다음 요청은 받아야 하니, 더더욱 감싸서 처리해야 해요. traced_rag.py는 try 안에서 단계를 돌리고, 성공이든 실패든 with 블록이 끝난 뒤에 한 줄을 남겨요. 화면은 빈 폴더에서 돌린 거예요. 앞에서 traced_rag.py를 돌린 폴더라면 ls가 파일 이름을 찍어요. 그때는 줄 수를 세는 wc -l requests.jsonl을 앞뒤로 쳐서 숫자가 그대로인지 봐요. 트레이스백 가운데 줄은 줄였고, ls 오류 문장은 리눅스 것이라 Mac에서는 조금 달라요. 이 출력은 슬라이드용으로 tools/gen_slides_extra.py에서 받았어요." + RUNN)
 
 # =====================================================================================================================
 # part 3: 요청 기록
