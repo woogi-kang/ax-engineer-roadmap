@@ -148,9 +148,9 @@ Runnable repository code labs and reference app:
 
 ## Sources
 
-- [`PRIMARY_OFFICIAL` PIPC, guide to processing personal data when developing and using generative AI (2025.8., Korean)](https://www.pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS217&mCode=D010030000&nttId=11439) (posted 2025-08-22, PDF attached) · [press release](https://www.pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=C020010000&nttId=11410) (Korean, 2025-08-06) — verified 2026-12-22
+- [`PRIMARY_OFFICIAL` PIPC, guide to processing personal data when developing and using generative AI (2025.8., Korean)](https://www.pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS217&mCode=D010030000&nttId=11439) (posted 2025-08-22, PDF attached) · [press release](https://www.pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=C020010000&nttId=11410) (Korean, 2025-08-06) (verified 2026-12-22)
 - [`PRIMARY_OFFICIAL` Korean Law Information Center, AI Basic Act Enforcement Decree Article 23](https://www.law.go.kr/lsLinkCommonInfo.do?lspttninfSeq=198075) (current decree effective 2026-08-20; rechecked 2026-12-17)
-- [`PRIMARY_OFFICIAL` OWASP Top 10 for Agentic Applications for 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/) · [ASI01–ASI10 list](https://genai.owasp.org/top-10-for-agentic-applications-2026/) — verified 2026-12-22
-- [`PRIMARY_OFFICIAL` Model Context Protocol 2026-07-28, Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) · [Discovery](https://modelcontextprotocol.io/specification/2026-07-28/server/discover) — verified 2026-12-22
+- [`PRIMARY_OFFICIAL` OWASP Top 10 for Agentic Applications for 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/) · [ASI01–ASI10 list](https://genai.owasp.org/top-10-for-agentic-applications-2026/) (verified 2026-12-22)
+- [`PRIMARY_OFFICIAL` Model Context Protocol 2026-07-28, Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) · [Discovery](https://modelcontextprotocol.io/specification/2026-07-28/server/discover) (verified 2026-12-22)
 - [`PRIMARY_OFFICIAL` OWASP Top 10 for LLM Applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/) — rechecked 2026-12-17
 - [`PRIMARY_OFFICIAL` NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework) — rechecked 2026-12-17

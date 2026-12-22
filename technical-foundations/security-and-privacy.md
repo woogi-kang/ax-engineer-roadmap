@@ -148,9 +148,9 @@ flowchart LR
 
 ## 출처
 
-- [`PRIMARY_OFFICIAL` 개인정보보호위원회, 생성형 인공지능(AI) 개발·활용을 위한 개인정보 처리 안내서(2025.8.)](https://www.pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS217&mCode=D010030000&nttId=11439) (2025-08-22 게시, PDF 첨부) · [공개 보도자료](https://www.pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=C020010000&nttId=11410) (2025-08-06) — 2026-12-22 확인
+- [`PRIMARY_OFFICIAL` 개인정보보호위원회, 생성형 인공지능(AI) 개발·활용을 위한 개인정보 처리 안내서(2025.8.)](https://www.pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS217&mCode=D010030000&nttId=11439) (2025-08-22 게시, PDF 첨부) · [공개 보도자료](https://www.pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=C020010000&nttId=11410) (2025-08-06) (2026-12-22 확인)
 - [`PRIMARY_OFFICIAL` 국가법령정보센터, 인공지능기본법 시행령 제23조](https://www.law.go.kr/lsLinkCommonInfo.do?lspttninfSeq=198075) (현행 시행일 2026-08-20, 2026-12-17 재확인)
-- [`PRIMARY_OFFICIAL` OWASP Top 10 for Agentic Applications for 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/) · [ASI01–ASI10 항목 목록](https://genai.owasp.org/top-10-for-agentic-applications-2026/) — 2026-12-22 확인
-- [`PRIMARY_OFFICIAL` Model Context Protocol 2026-07-28, Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) · [Discovery](https://modelcontextprotocol.io/specification/2026-07-28/server/discover) — 2026-12-22 확인
+- [`PRIMARY_OFFICIAL` OWASP Top 10 for Agentic Applications for 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/) · [ASI01–ASI10 항목 목록](https://genai.owasp.org/top-10-for-agentic-applications-2026/) (2026-12-22 확인)
+- [`PRIMARY_OFFICIAL` Model Context Protocol 2026-07-28, Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) · [Discovery](https://modelcontextprotocol.io/specification/2026-07-28/server/discover) (2026-12-22 확인)
 - [`PRIMARY_OFFICIAL` OWASP Top 10 for LLM Applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/) — 2026-12-17 재확인
 - [`PRIMARY_OFFICIAL` NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework) — 2026-12-17 재확인
