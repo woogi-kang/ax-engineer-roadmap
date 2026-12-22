@@ -80,8 +80,8 @@ Mac 터미널을 새로 열 때마다 읽는 글자 파일이에요. 안에 적�
 연습 폴더를 만들고 스크립트를 받아요. `mkdir -p`는 폴더 만들기, `cd`는 들어가기, `curl -O`(대문자 오)는 주소의 파일을 같은 이름으로 받기예요.
 
 ```bash
-mkdir -p ~/practice/setup
-cd ~/practice/setup
+mkdir -p ~/setup
+cd ~/setup
 curl -O https://axroadmap.com/decks/extras/dev-setup/examples/check.sh
 ```
 
@@ -160,7 +160,7 @@ git --version
 
 [code.visualstudio.com](https://code.visualstudio.com)에서 내 컴퓨터에 맞는 파일을 받아요. Mac은 받은 `.dmg`를 열고 `Visual Studio Code`를 Applications(응용 프로그램) 폴더로 끌어요. `.dmg` 창 안에서 바로 열지 않아요. Windows는 받은 `.exe`를 실행하고 안내대로 넘겨요.
 
-`~/practice/setup`에서 `bash check.sh`를 다시 쳐서 처음 결과와 견줘요. `[첫날]` 묶음에서 달라진 줄이 방금 채운 것이에요.
+`~/setup`에서 `bash check.sh`를 다시 쳐서 처음 결과와 견줘요. `[첫날]` 묶음에서 달라진 줄이 방금 채운 것이에요.
 
 | | 처음 | 지금 |
 | --- | --- | --- |
@@ -198,8 +198,8 @@ git credential-manager --version
 **4. 커밋 하나 만들기** `echo ... > 파일`은 글자를 파일로 저장해요.
 
 ```bash
-mkdir -p ~/practice/first-push
-cd ~/practice/first-push
+mkdir -p ~/first-push
+cd ~/first-push
 git init
 echo "hello" > hello.md
 git add hello.md
@@ -215,7 +215,7 @@ git remote add origin https://github.com/kim/first-push.git
 git push origin main
 ```
 
-`Connect to GitHub` 창이 뜨면 `Sign in with your browser`를 누르고, 브라우저에서 로그인한 뒤 허용해요. 터미널로 돌아오면 push가 이어져 있어요. 창이 뜨지 않고 바로 올라가면 이 컴퓨터에 이미 로그인 정보가 있는 거예요.
+`Connect to GitHub` 창이 뜨면 `Sign in with your browser`를 누르고, 브라우저에서 로그인한 뒤 허용해요. 터미널로 돌아오면 push가 이어져 있어요. 창이 뜨지 않고 바로 올라가면 이 컴퓨터에 이미 로그인 정보가 있는 거예요. `Enumerating objects`로 시작하는 진행 상황이 몇 줄 지나가요. 마지막 두 줄이 이렇게 나오면 올라간 거예요.
 
 ```
 To https://github.com/kim/first-push.git
@@ -256,7 +256,7 @@ open -a "Visual Studio Code" ~/.zshrc
 **macOS** 공식 설치 스크립트를 먼저 받아서 봐요. `-o`(소문자)는 내가 정한 이름으로 저장하는 옵션이에요.
 
 ```bash
-cd ~/practice/setup
+cd ~/setup
 curl -o nvm-install.sh https://raw.githubusercontent.com/nvm-sh/nvm/v0.42.0/install.sh
 grep -c sudo nvm-install.sh
 grep -n "Appending nvm" nvm-install.sh
@@ -326,7 +326,7 @@ java -version
 새 과목을 시작하기 전에 한 번 돌려요. 스크립트는 몇 번을 돌려도 아무것도 바꾸지 않아요.
 
 ```bash
-cd ~/practice/setup
+cd ~/setup
 bash check.sh
 ```
 
@@ -353,7 +353,7 @@ bash check.sh
 | --- | --- | --- |
 | `command not found: nvm` | 설치 전에 열어 둔 터미널이거나 `~/.zshrc`에 줄이 없어요 | 터미널을 새로 열어요. 그래도 나오면 `touch ~/.zshrc` 뒤에 설치 줄을 다시 쳐요 |
 | `=> Profile not found.` | nvm이 줄을 적을 설정 파일이 없었어요 | `touch ~/.zshrc`를 치고 설치 줄을 한 번 더 쳐요 |
-| `check.sh: No such file or directory` | 파일이 다른 폴더에 있어요 | `cd ~/practice/setup` 뒤에 다시 쳐요 |
+| `check.sh: No such file or directory` | 파일이 다른 폴더에 있어요 | `cd ~/setup` 뒤에 다시 쳐요 |
 | `Username for 'https://github.com':` | 브라우저 로그인 준비가 안 됐어요 | Ctrl+C로 나와서 실습 3의 GCM 준비부터 해요 |
 | `Password authentication is not supported for Git operations.` | 비밀번호 자리에 GitHub 비밀번호를 넣었어요 | GCM을 준비하고 다시 push해요 |
 | `firebase-tools no longer supports Java version before 25` | Java가 낮아요 | 실습 6대로 25를 깔고 새 터미널을 열어요 |

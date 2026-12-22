@@ -10,7 +10,7 @@ import fcntl, http.server, os, pty, re, select, shutil, struct, subprocess, sys,
 HERE = os.path.dirname(os.path.abspath(__file__))
 CHECK = os.path.join(HERE, "..", "examples", "check.sh")
 OUT = os.path.join(HERE, "out")
-WORK = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else tempfile.mkdtemp()
+WORK = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.realpath(tempfile.mkdtemp())
 BASE = "/usr/bin:/bin:/usr/sbin:/sbin"
 STUBS = {
     "git-credential-manager": "#!/bin/sh\necho 3.0.2\n",
@@ -139,12 +139,12 @@ env = {**box("push", config=True), "GIT_CONFIG_NOSYSTEM": "1", "GIT_AUTHOR_DATE"
 GH = "https://github.com/kim/first-push.git"
 github = os.path.join(WORK, "push", "github.git")
 subprocess.run(["git", "init", "-q", "--bare", "-b", "main", github], env=env, check=True)
-save("push", session(env, ["git config --global init.defaultBranch main", "mkdir -p practice/first-push", "cd practice/first-push", "git init",
+save("push", session(env, ["git config --global init.defaultBranch main", "mkdir -p first-push", "cd first-push", "git init",
                            'echo "hello" > hello.md', "git add hello.md", 'git commit -m "feat: 인사 파일 추가"', f"git remote add origin {GH}"]))
 subprocess.run(["git", "config", "--global", f"url.{github}.insteadOf", GH], env=env, check=True)
-first = env["HOME"] + "/practice/first-push"
+first = env["HOME"] + "/first-push"
 r = subprocess.run(["git", "push", "origin", "main"], env=env, cwd=first, capture_output=True, text=True)
-save("push-ok", "~/practice/first-push % git push origin main\n" + r.stderr.replace(github, GH))
+save("push-ok", "~/first-push % git push origin main\n" + r.stderr.replace(github, GH))
 save("log", subprocess.run(["git", "log"], env=env, cwd=first, capture_output=True, text=True).stdout)
 
 
@@ -169,7 +169,7 @@ threading.Thread(target=server.serve_forever, daemon=True).start()
 port = server.server_port
 subprocess.run(["git", "config", "--global", "--remove-section", f"url.{github}"], env=env, check=True)
 subprocess.run(["git", "remote", "set-url", "origin", f"http://127.0.0.1:{port}/kim/first-push.git"], env=env, cwd=first, check=True)
-text = session(env, ["cd practice/first-push", "git push origin main", "kim", "my-password"])
+text = session(env, ["cd first-push", "git push origin main", "kim", "my-password"])
 server.shutdown()
 save("push-denied", text.replace(f"http://kim@127.0.0.1:{port}", "https://kim@github.com").replace(f"http://127.0.0.1:{port}", "https://github.com"))
 

@@ -14,7 +14,7 @@
      "out": [
       "0"
      ],
-     "cwd": "~/practice/setup",
+     "cwd": "~/setup",
      "note": "관리자 권한으로 실행하는 줄이 없어요."
     },
     {
@@ -22,7 +22,7 @@
      "out": [
       "0"
      ],
-     "cwd": "~/practice/setup",
+     "cwd": "~/setup",
      "note": "설치하는 줄도 없어요. 보기만 하는 스크립트예요."
     }
    ]
@@ -53,7 +53,7 @@
       "",
       "첫날 준비에서 1개가 빠졌어요. [첫날]의 없음부터 채워요."
      ],
-     "cwd": "~/practice/setup",
+     "cwd": "~/setup",
      "note": "맨 위 [첫날] 묶음의 없음부터 봐요. Git이 없는 Mac에서 나오는 결과예요."
     }
    ],
@@ -70,7 +70,7 @@
      "out": [
       "git version 2.54.0 (Apple Git-157)"
      ],
-     "cwd": "~/practice/setup",
+     "cwd": "~/setup",
      "note": "버전이 나오면 터미널이 Git을 찾은 거예요."
     },
     {
@@ -93,7 +93,7 @@
       "",
       "첫날 준비가 끝났어요. 나머지는 적힌 강의 전에 채워요."
      ],
-     "cwd": "~/practice/setup",
+     "cwd": "~/setup",
      "note": "Git 줄이 있음으로 바뀌고 맨 아래 문장도 바뀌었어요."
     }
    ],
@@ -108,19 +108,19 @@
     {
      "cmd": "git init",
      "out": [
-      "Initialized empty Git repository in /Users/kim/practice/first-push/.git/"
+      "Initialized empty Git repository in /Users/kim/first-push/.git/"
      ],
-     "cwd": "~/practice/first-push"
+     "cwd": "~/first-push"
     },
     {
      "cmd": "echo \"hello\" > hello.md",
      "out": [],
-     "cwd": "~/practice/first-push"
+     "cwd": "~/first-push"
     },
     {
      "cmd": "git add hello.md",
      "out": [],
-     "cwd": "~/practice/first-push"
+     "cwd": "~/first-push"
     },
     {
      "cmd": "git commit -m \"feat: 인사 파일 추가\"",
@@ -129,12 +129,12 @@
       " 1 file changed, 1 insertion(+)",
       " create mode 100644 hello.md"
      ],
-     "cwd": "~/practice/first-push"
+     "cwd": "~/first-push"
     },
     {
      "cmd": "git remote add origin https://github.com/kim/first-push.git",
      "out": [],
-     "cwd": "~/practice/first-push"
+     "cwd": "~/first-push"
     },
     {
      "cmd": "git push origin main",
@@ -142,7 +142,7 @@
       "To https://github.com/kim/first-push.git",
       " * [new branch]      main -> main"
      ],
-     "cwd": "~/practice/first-push"
+     "cwd": "~/first-push"
     }
    ],
    "diff": "커밋 번호는 내 화면과 달라요"
@@ -185,7 +185,7 @@
      "out": [
       "0"
      ],
-     "cwd": "~/practice/setup",
+     "cwd": "~/setup",
      "note": "0줄이에요. 관리자 권한을 쓰지 않아요."
     },
     {
@@ -193,7 +193,7 @@
      "out": [
       "566:      nvm_echo \"=> Appending nvm source string to $NVM_PROFILE\""
      ],
-     "cwd": "~/practice/setup",
+     "cwd": "~/setup",
      "note": "설정 파일에 nvm을 부르는 줄을 더한다는 안내예요."
     }
    ]
@@ -224,7 +224,7 @@
       "",
       "모두 준비됐어요."
      ],
-     "cwd": "~/practice/setup"
+     "cwd": "~/setup"
     }
    ],
    "diff": "버전과 있음, 없음은 컴퓨터마다 달라요"

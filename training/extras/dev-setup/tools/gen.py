@@ -284,7 +284,7 @@ def m(text, color=INK, size=30):
 REAL = "출력은 tools/demo.py에서 실제로 실행한 결과예요."
 CHECK_URL = "https://axroadmap.com/decks/extras/dev-setup/examples/check.sh"
 NVM_URL = "https://raw.githubusercontent.com/nvm-sh/nvm/v0.42.0/install.sh"
-SETUP = "~/practice/setup"
+SETUP = "~/setup"
 
 # ---------- cover ----------
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px;overflow:hidden">',
@@ -510,7 +510,7 @@ W("again", o, "하나를 설치할 때마다 같은 점검을 다시 돌려서 �
 # ---------- part 4: the GitHub login ----------
 EB4 = "4. GitHub 첫 로그인"
 o = [sec("denied")] + head(EB4, "GitHub 비밀번호를 넣으면 push가 거절돼요", OR)
-DP = "~/practice/first-push"
+DP = "~/first-push"
 dl = [("$", DP, "git push origin main"), ("o", "Username for 'https://github.com': kim"), ("o", "Password for 'https://kim@github.com':"),
       ("e", "remote: Invalid username or token. Password authentication is"), ("e", "not supported for Git operations."),
       ("e", "fatal: Authentication failed for"), ("e", "'https://github.com/kim/first-push.git/'")]
@@ -565,7 +565,7 @@ W("gcm", o, "Git Credential Manager(GCM)는 git push 때 브라우저 로그인 
 o = [sec("connect")] + head(EB4, "처음 push하면 로그인 창이 한 번 떠요", OR)
 o.append(num(1, L, 214, OR))
 o.append(lab(L + 72, 220, "터미널에서 push", INK, 32))
-o.append(term([("$", "~/.../first-push", "git push origin main")], L, 290, 760, size=28, tid="t-conn", title="터미널", h=470))
+o.append(term([("$", "~/first-push", "git push origin main")], L, 290, 760, size=28, tid="t-conn", title="터미널", h=470))
 body = (p(f"position:absolute;left:0;top:96px;width:560px;text-align:center;font-size:36px;font-weight:700;color:{INK}", "Connect to GitHub") + bar_(150, 160, 260)
         + btn(60, 220, 440, "Sign in with your browser", bid="b-sign", color=OR) + bar_(90, 330, 380) + bar_(90, 366, 300))
 o.append(num(2, 700, 214, OR, order=1))
@@ -590,7 +590,7 @@ o.append(lab(1346, PY(2) - 18, "내 main이<br>GitHub의 main으로", GR, 34, or
 o.append(term([("$", SETUP, "bash check.sh"), ("d", "...")] + chk("push-ready", 4, 7), L, 540, 1180, size=34, tid="t-pr", title="터미널", attrs=bi("rise", 2)))
 o.append(lab(1346, 660, "둘째 묶음도<br>모두 있음", OR, 40, order=2, at=DELAY(250)))
 o.append(lab(L, 930, "GitHub 페이지를 새로 고치면 hello.md가 보여요. 다음 push부터는 로그인 창이 뜨지 않아요.", INK, 34, order=3))
-W("pushed", o, "push가 되면 어느 주소로, 어느 브랜치가 올라갔는지 두 줄이 나와요. To 줄은 보낸 저장소 주소예요. main -> main은 내 컴퓨터의 main이 GitHub의 main으로 올라갔다는 뜻이에요. new branch는 GitHub에 처음 생긴 브랜치라서 붙은 말이고, 다음 push부터는 나오지 않아요. 로그인은 GCM이 기억해 둬서 두 번째 push부터는 창이 뜨지 않아요. 점검을 다시 돌리면 둘째 묶음도 있음이에요. 둘째 묶음 위쪽은 …로 줄였어요. GitHub 자리는 이 컴퓨터의 빈 저장소로 대신하고 주소만 맞췄어요. GCM 줄은 설치하지 않으려고 버전만 답하는 가짜 명령으로 돌렸어요. 나머지는 실제 출력이에요.")
+W("pushed", o, "push가 되면 어느 주소로, 어느 브랜치가 올라갔는지 마지막 두 줄에 나와요. 그 앞에 지나가는 Enumerating objects 같은 줄은 진행 상황이라 화면에서는 뺐어요. To 줄은 보낸 저장소 주소예요. main -> main은 내 컴퓨터의 main이 GitHub의 main으로 올라갔다는 뜻이에요. new branch는 GitHub에 처음 생긴 브랜치라서 붙은 말이고, 다음 push부터는 나오지 않아요. 로그인은 GCM이 기억해 둬서 두 번째 push부터는 창이 뜨지 않아요. 점검을 다시 돌리면 둘째 묶음도 있음이에요. 둘째 묶음 위쪽은 …로 줄였어요. GitHub 자리는 이 컴퓨터의 빈 저장소로 대신하고 주소만 맞췄어요. GCM 줄은 설치하지 않으려고 버전만 답하는 가짜 명령으로 돌렸어요. 나머지는 실제 출력이에요.")
 
 # ---------- part 5: ~/.zshrc, Node, JDK ----------
 EB5 = "5. ~/.zshrc, Node, JDK"
@@ -738,7 +738,7 @@ EB6 = "정리"
 o = [sec("trouble")] + head(EB6, "막히면 보이는 문장을 이 표에서 찾아요", RED)
 tr = [("command not found: nvm", "옛 터미널이거나 설정 줄이 없어요", "새 터미널, touch 뒤 재설치"), ("=> Profile not found.", "~/.zshrc가 없었어요", "touch ~/.zshrc 뒤 재설치"),
       ("Username for 'https://github.com':", "로그인 창 준비가 안 됐어요", "Ctrl+C 뒤 GCM 준비"), ("Password authentication is not supported", "GitHub 비밀번호를 넣었어요", "GCM 준비 뒤 다시 push"),
-      ("check.sh: No such file or directory", "파일이 다른 폴더에 있어요", "cd ~/practice/setup"), ("설치했는데 그대로 없음", "터미널이 옛 목록을 봐요", "터미널 닫고 새로 열기")]
+      ("check.sh: No such file or directory", "파일이 다른 폴더에 있어요", "cd ~/setup"), ("설치했는데 그대로 없음", "터미널이 옛 목록을 봐요", "터미널 닫고 새로 열기")]
 o += [lab(L, 212, "보이는 것", GRAY, 26), lab(L + 740, 212, "원인", GRAY, 26), lab(L + 1290, 212, "할 일", GRAY, 26)]
 cols = [(0, 730, ""), (740, 540, f"font-size:30px;color:{SUB}"), (1290, 438, f"font-size:30px;font-weight:700;color:{INK}")]
 data = [[(m(q, RED, 27) if q.isascii() else f'<span style="font-size:32px;font-weight:700;color:{INK}">{e(q)}</span>'), e(a_), e(c_)] for q, a_, c_ in tr]
