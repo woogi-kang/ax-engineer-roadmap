@@ -8,7 +8,7 @@ export default function OrderAdmin() {
   const { data = [] } = useQuery({
     queryKey: ["orders"],
     queryFn: fetchOrders,
-    refetchInterval: 5000, // 110처럼 5초마다 다시 받아요
+    refetchInterval: 5000, // Next.js 17강처럼 5초마다
   });
 
   const mutation = useMutation({
