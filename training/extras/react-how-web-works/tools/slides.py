@@ -405,8 +405,8 @@ o.append(p(f"position:absolute;left:1024px;top:196px;font-size:28px;font-weight:
 for k, (t, d, c) in enumerate((("레이아웃", "상자의 자리와 크기", LAYOUT), ("페인트", "글자, 색, 테두리를 픽셀로", PAINT), ("합성", "여러 겹을 포개 화면에 내보내기", SLATE))):
     o.append(f'<div{rise(k + 1)} style="position:absolute;left:{96 + k * 584}px;top:680px;width:560px;height:110px;border-left:8px solid {c};padding-left:26px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center">'
              + p(f"font-size:30px;font-weight:900;color:{c}", t) + p(f"font-size:25px;color:{SUB}", d) + '</div>')
-o.append(card(96, 830, 1728, p(f"font-size:27px;line-height:1.5;color:{INK}", f"이 페이지의 첫 페인트는 {PAINT_T['first-paint']:.0f}ms였어요. 그 순간 사람 눈에 처음으로 무언가가 보여요. 움직이는 부분은 겹(레이어)으로 따로 칠해 두고, 마지막에 겹을 포개는 합성만 다시 하기도 해요."), 4, left=PAINT))
-W("paint", o, "레이아웃이 끝나면 자리와 크기만 정해진 빈 상자들이에요. 왼쪽 그림처럼요. 이제 그 자리에 글자를 쓰고 색을 칠하고 테두리를 그려서 실제 픽셀로 만드는데, 이 단계가 페인트예요. 왼쪽의 레이아웃만 끝난 상태와 오른쪽의 페인트까지 끝난 화면을 비교해 보세요. 상자 자리는 똑같고, 칠한 것만 달라요. 이 페이지는 60밀리초에 첫 페인트를 했어요. 사람 눈에 처음 무언가 보이는 순간이에요. 복잡한 페이지는 화면을 여러 겹(레이어)으로 나눠 칠한 뒤 마지막에 포개서 내보내는데, 이것을 합성이라고 해요. 움직이는 메뉴처럼 자주 바뀌는 부분은 따로 겹으로 두고 합성만 다시 해서 빨라요." + SHOT + " 레이아웃 상자 그림은 실제 상자 값으로 그린 그림이고, 첫 페인트 시각은 performance API의 실제 값이에요.")
+o.append(card(96, 830, 1728, p(f"font-size:27px;line-height:1.5;color:{INK}", f"이 페이지의 첫 페인트는 {PAINT_T['first-paint']:.0f}ms였어요. 그 순간 사람 눈에 처음으로 무언가가 보여요. 움직이는 부분은 겹(레이어)으로 따로 칠해 두면, 다시 칠하지 않고 겹만 다시 포갤 수 있어요."), 4, left=PAINT))
+W("paint", o, "레이아웃이 끝나면 자리와 크기만 정해진 빈 상자들이에요. 왼쪽 그림처럼요. 이제 그 자리에 글자를 쓰고 색을 칠하고 테두리를 그려서 실제 픽셀로 만드는데, 이 단계가 페인트예요. 왼쪽의 레이아웃만 끝난 상태와 오른쪽의 페인트까지 끝난 화면을 비교해 보세요. 상자 자리는 똑같고, 칠한 것만 달라요. 이 페이지는 60밀리초에 첫 페인트를 했어요. 사람 눈에 처음 무언가 보이는 순간이에요. 복잡한 페이지는 화면을 여러 겹(레이어)으로 나눠 칠한 뒤 마지막에 포개서 내보내는데, 이것을 합성이라고 해요. 움직이는 메뉴처럼 자주 바뀌는 부분은 따로 겹으로 두면, 다시 칠하지 않고 겹만 다시 포개서 빨라요." + SHOT + " 레이아웃 상자 그림은 실제 상자 값으로 그린 그림이고, 첫 페인트 시각은 performance API의 실제 값이에요.")
 
 # ---------- resource order ----------
 o = [sec("order")] + head(P3, "HTML을 먼저 받아 읽어야 CSS와 JS가 필요하다는 걸 알아요")

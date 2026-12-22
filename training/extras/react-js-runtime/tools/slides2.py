@@ -158,7 +158,7 @@ o.append(tl.put(4, "tq", ["타이머 콜백"])); o.append(lspot_off(5))
 o.append(tl.put(5, "stk", ["타이머 콜백"], TQ)); o.append(tl.put(5, "mq", ["load 뒷부분"]))
 o.append(tl.put(6, "stk", ["load 뒷부분"], MQ)); o.append(tl.put(6, "out", ["4. await 다음"])); o.append(ed.lsp(7, ed.find("4. await"), bar=MQ))
 o.append(ring(8, tl.cx(6) + 24, tl.ly["stk"][0] + 130 - 8 - 21 * 1.75 - 6, tl.colw - 54, 21 * 1.75, STK, 5))
-W("a2", o, "await를 만난 함수는 콜 스택에서 빠져나가고, 기다리던 일이 끝나면 혼자 다시 올라와요. main.js가 1. 시작을 찍고 load를 부르면 load 칸이 쌓여 2. load 시작을 찍어요. await wait(1000)에서 타이머를 맡기고, load는 뒷부분을 남겨 둔 채 스택에서 빠져요. 그래서 main.js로 돌아와 3. load 밖을 찍어요. 1초 뒤 타이머 콜백이 resolve를 부르면 load 뒷부분이 마이크로태스크 큐에 서고, 이어서 스택에 올라 4. await 다음을 찍어요. 마지막 칸을 보세요. load 뒷부분 아래에는 main.js가 없어요. 처음 load를 부른 곳은 이미 끝났어요. 이게 React 14강의 catch 문제를 푸는 열쇠예요." + RUN + FLOW + " 코드는 3번째 줄부터 보여 줘요. 1번째 줄은 앞 장의 wait 함수예요.")
+W("a2", o, "await를 만난 함수는 콜 스택에서 빠져나가고, 기다리던 일이 끝나면 혼자 다시 올라와요. main.js가 1. 시작을 찍고 load를 부르면 load 칸이 쌓여 2. load 시작을 찍어요. await wait(1000)에서 타이머를 맡기고, load는 뒷부분을 남겨 둔 채 스택에서 빠져요. 그래서 main.js로 돌아와 3. load 밖을 찍어요. 1초 뒤 타이머 콜백이 resolve를 부르면 load 뒷부분이 마이크로태스크 큐에 서고, 이어서 스택에 올라 4. await 다음을 찍어요. 마지막 칸을 보세요. load 뒷부분 아래에는 main.js가 없어요. 처음 load를 부른 곳은 이미 끝났어요. 그러면 뒷부분에서 난 오류는 어디로 갈까요? 다음 두 장에서 봐요." + RUN + FLOW + " 코드는 3번째 줄부터 보여 줘요. 1번째 줄은 앞 장의 wait 함수예요.")
 
 so = out_lines("stack")
 to = out_lines("try-outside")
@@ -175,9 +175,9 @@ o.append(chipbox(1044, SY_, 520, 68, "loadMenus 뒷부분", MQ, soft(MQ, 0.12), 
 o.append(f'<div{fade(3)} style="position:absolute;left:1044px;top:{SY_ + 84}px;width:520px;height:152px;box-sizing:border-box;border-radius:12px;border:3px dashed #C9C4BA;display:flex;align-items:center;justify-content:center">'
          + p(f"font-size:26px;font-weight:700;color:{GRAY};text-align:center;line-height:1.4", "main.js와 try는<br>이미 끝났어요") + '</div>')
 o.append(rule(96, SY_ + 270, 1728, "await 다음 줄은 마이크로태스크로 새로 시작해서, 처음 부른 곳이 콜 스택에 남아 있지 않아요", MQ, rise(4), 30))
-W("a3", o, "실제 오류의 at 줄을 나란히 놓으면 돌아온 함수 밑에 아무도 없다는 게 보여요. 왼쪽은 2파트의 오류예요. makeCoffee 아래 order, 그 아래 main.js(Object.<anonymous>)까지 세 칸이 적혀 있어요. 오른쪽은 1파트의 try 밖 코드를 Node로 실행한 오류예요. at 줄이 loadMenus 하나뿐이에요. throw가 일어난 때는 await 다음 줄을 실행할 때라서, 콜 스택에는 마이크로태스크로 올라온 loadMenus 뒷부분만 있었어요. loadMenus를 부른 main.js와 그 try 블록은 0.5초 전에 이미 끝났어요. 2파트에서 catch는 오류가 난 순간 콜 스택에 있는 칸에서만 찾는다고 했어요. 찾을 칸이 없으니 catch가 불릴 수 없어요." + RUN + " 두 출력에서 Error 줄과 at 줄만 옮겼고, 회색 Node 안쪽 줄은 뺐어요.")
+W("a3", o, "실제 오류의 at 줄을 나란히 놓으면 돌아온 함수 밑에 아무도 없다는 게 보여요. 왼쪽은 2파트의 오류예요. makeCoffee 아래 order, 그 아래 main.js(Object.<anonymous>)까지 세 칸이 적혀 있어요. 오른쪽은 1파트의 try 밖 코드를 Node로 실행한 오류예요. at 줄이 loadMenus 하나뿐이에요. throw가 일어난 때는 await 다음 줄을 실행할 때라서, 콜 스택에는 마이크로태스크로 올라온 loadMenus 뒷부분만 있었어요. loadMenus를 부른 main.js와 그 try 블록은 0.5초 전에 이미 끝났어요. 보통 함수라면 아래 칸으로 내려가며 catch를 찾지만, async 함수에서 난 오류는 앞서 돌려준 Promise로 가요. 다음 장에서 봐요." + RUN + " 두 출력에서 Error 줄과 at 줄만 옮겼고, 회색 Node 안쪽 줄은 뺐어요.")
 
-o = [sec("a4")] + head(P5, "그래서 async 함수 밖의 try는 catch를 못 해요")
+o = [sec("a4")] + head(P5, "await 없이 부르면 밖의 try는 catch를 못 해요")
 ed = jsed("try-outside", 96, 196, 680, 20, lines=code("try-outside")[2:], start=3)
 o.append(ed.html())
 tl = TL(816, 196, 146, 6, [("stk", "콜 스택", STK, 150, "stack"), ("mq", "마이크로\n태스크 큐", MQ, 62, "queue"), ("out", "출력", INK, 90, "out")],
@@ -197,32 +197,42 @@ o.append(p(f"position:absolute;left:{tl.cx(3)}px;top:{tl.ly['stk'][0] + 60}px;wi
 o.append(tl.put(3, "mq", ["뒷부분"])); o.append(lspot_off(4))
 o.append(tl.put(4, "stk", ["뒷부분"], MQ)); o.append(ed.lsp(5, ed.find("throw"), bar=ERR))
 o.append(tl.put(5, "out", ["Uncaught", "(in promise)"], tcolor=ERR)); o.append(lspot_off(6))
-o.append(chipbox(tl.cx(5) + 4, tl.ly["stk"][0] + 150 - 8 - 17 * 1.75 - 6, tl.colw - 14, 17 * 1.75, "catch 없음", ERR, "#FCEBEB", 17, fade(6), mono=False))
+o.append(chipbox(tl.cx(5) + 4, tl.ly["stk"][0] + 150 - 8 - 17 * 1.75 - 6, tl.colw - 14, 17 * 1.75, "거부된 Promise", ERR, "#FCEBEB", 16, fade(6), mono=False))
 o.append(p(f"position:absolute;left:816px;top:{196 + tl.h + 16}px;font-size:22px;color:{GR};white-space:nowrap", "초록 점선 = try 블록 안을 실행 중", fade(1)))
-o.append(rule(816, 196 + tl.h + 70, 1008, "오류가 났을 때 try는 이미 끝나 콜 스택에 없어요", ERR, rise(7), 30,
-              "그래서 Promise가 거부된 채 남고, 받는 곳이 없으니 Uncaught (in promise)가 찍혀요"))
-W("a4", o, "async 함수 밖에 둔 try는 오류가 나기 전에 이미 끝나서 catch를 할 수 없어요. 한 칸씩 볼게요. try 안에서 loadMenus를 부르면 초록 점선, 곧 try 블록 안에서 main.js가 실행 중이에요. loadMenus는 await에서 타이머를 맡기고 스택을 떠나요. 이때 loadMenus는 Promise를 돌려줄 뿐 오류는 아직 없어요. 그래서 try 블록은 문제없이 1. try 끝까지 실행하고 끝나요. 2. 다음 줄을 찍으면 main.js도 끝나요. 0.5초 뒤 loadMenus 뒷부분이 마이크로태스크로 올라와 throw를 해요. 콜 스택을 내려가며 catch를 찾지만 아무도 없어요. 그러면 오류는 loadMenus가 돌려준 Promise를 rejected로 만들어요. 그 Promise에 catch를 붙인 곳도 없으니 브라우저는 Uncaught (in promise)를 찍고, Node는 프로그램을 멈춰요. React 14강에서 막혔던 장면이 이렇게 일어났어요." + BROWSER + FLOW + " 코드는 3번째 줄부터 보여 줘요.")
+o.append(rule(816, 196 + tl.h + 70, 1008, "async 함수는 오류를 던지지 않고, 거부된 Promise로 돌려줘요", ERR, rise(7), 30,
+              "await가 없으면 try는 그 Promise를 기다리지 않고 끝나요"))
+# the same call with the await line gone: the try is still running, and the catch is still not called
+tf = out_lines("throw-first")
+o.append(sat_label(96, 700, "await 줄을 지우고 바로 throw해도 못 잡아요", ERR, fade(8), 24))
+e2 = jsed("throw-first", 96, 744, 680, 20, lines=code("throw-first")[:3], attrs=rise(8))
+o.append(e2.html())
+t2 = Term(816, 800, 1008, tf[:2] + [l for l in tf if plain(l).strip().startswith(("Error", "at loadMenus", "at Object.<anonymous>"))], 18, attrs=rise(8), lh=1.45)
+o.append(t2.html())
+o.append(tag(816 + 22 + tw(plain(t2.lines[-1][0]), 18) + 14, t2.cy(5), "main.js가 아직 스택에 있어요", "#E7A64C", 8, 19))
+W("a4", o, "await 없이 부르면 밖의 try는 async 함수의 오류를 잡지 못해요. 한 칸씩 볼게요. try 안에서 loadMenus를 부르면 초록 점선, 곧 try 블록 안에서 main.js가 실행 중이에요. loadMenus는 await에서 타이머를 맡기고 스택을 떠나요. 이때 try가 돌려받은 것은 Promise예요. 오류는 아직 없으니 1. try 끝까지 찍고 try 블록이 끝나요. 2. 다음 줄을 찍으면 main.js도 끝나요. 0.5초 뒤 loadMenus 뒷부분이 마이크로태스크로 올라와 throw를 해요. async 함수는 안에서 난 오류를 부른 곳으로 던지지 않아요. 앞서 돌려준 Promise를 rejected로 만들어요. 그 Promise에 catch를 붙인 곳이 없으니 브라우저는 Uncaught (in promise)를 찍고, Node는 프로그램을 멈춰요. try가 먼저 끝나서 못 잡는 걸까요? 왼쪽 아래처럼 await 줄을 지우고 바로 throw해 보면 알 수 있어요. at 줄에 main.js를 뜻하는 Object.<anonymous>가 있으니, try가 아직 실행 중일 때 난 오류예요. 그래도 1. try 끝이 찍히고 catch는 불리지 않아요. 언제 났든 오류는 Promise에 담겨요. React 14강에서 막혔던 장면도 이렇게 일어났어요." + BROWSER + FLOW + " 코드는 3번째 줄부터 보여 줘요. 아래쪽 출력은 Node.js v26.14.0에서 실행했고, Error 줄과 at 줄 두 개만 옮겼어요.")
 
 ti = out_lines("try-inside")
 dc = out_lines("dot-catch")
-o = [sec("a5")] + head(P5, "고치는 두 가지: await를 try 안에 두거나, .catch를 붙여요")
+o = [sec("a5")] + head(P5, "고치는 세 가지: 안에서 잡거나, await로 부르거나, .catch를 붙여요")
 CW = 560
-cols_ = [("try 밖", code("try-outside")[7:13], 8, out_lines("try-outside")[:2] + ["Error: 서버 응답 500 (멈춤)"], False, "못 잡아요"),
-         ("await를 try 안에", code("try-inside")[2:13], 3, ti, True, "잡아요"),
+cols_ = [("함수 안에 try", code("try-inside")[2:13], 3, ti, True, "잡아요"),
+         ("부르는 쪽에서 await", code("await-caller")[7:], 8, out_lines("await-caller"), True, "잡아요"),
          (".catch 붙이기", code("dot-catch")[2:11], 3, dc, True, "잡아요")]
 for k, (ttl, ls, st, outl, ok, vd) in enumerate(cols_):
     x = 96 + k * (CW + 24)
     o.append(p(f"position:absolute;left:{x}px;top:196px;font-size:28px;font-weight:900;color:{GR if ok else ERR}", e(ttl), rise(k + 1)))
     eK = Ed(x, 246, CW, ls, fname="main.js", fs=19, start=st, path="js-basics", h=412, min_fs=19, attrs=rise(k + 1))
     o.append(eK.html())
-    if k == 1:
+    if k == 0:
         o.append(eK.tint(k + 1, eK.find("try {"), 6, GR, 0.18))
+    if k == 1:
+        o.append(eK.boxw(k + 1, eK.find("await loadMenus"), "await", GR))
     if k == 2:
         o.append(eK.boxw(k + 1, eK.find(".catch"), ".catch", GR))
     tK = Term(x, 678, CW, outl, 20, attrs=rise(k + 1))
     o.append(tK.html())
     o.append(verdict(x, 896, CW, vd, ok, rise(k + 1)))
-W("a5", o, "고치는 법은 두 가지예요. 가운데처럼 try와 catch를 async 함수 안, await 둘레로 옮기거나, 오른쪽처럼 함수가 돌려준 Promise에 catch를 붙여요. 가운데가 되는 이유는 await가 함수를 나눌 때 try 블록 한가운데서 나누기 때문이에요. 뒷부분이 마이크로태스크로 돌아올 때 try 안으로 돌아오니, 그때 난 오류를 그 try의 catch가 받아요. 오른쪽의 catch는 Promise가 rejected가 되면 넘긴 함수를 마이크로태스크로 불러요. React 14강의 MenuList는 가운데 모양이에요. loadMenus 안에서 await fetch를 try로 감싸고, catch에서 setError를, finally에서 setLoading(false)를 불렀어요. 왼쪽의 세 번째 줄은 Node가 찍은 오류를 한 줄로 줄인 거예요." + RUN)
+W("a5", o, "고치는 법은 세 가지예요. 왼쪽은 try와 catch를 async 함수 안, await 둘레로 옮겨요. await가 함수를 try 블록 한가운데서 나누기 때문에, 뒷부분도 try 안으로 돌아와요. 그때 난 오류를 그 try의 catch가 받아요. 가운데는 try를 밖에 그대로 두고 부르는 쪽에서 await를 붙여요. await는 기다리던 Promise가 rejected가 되면 그 자리에서 오류를 던져요. 그래서 start의 try가 받아요. await를 쓰려면 부르는 쪽도 async 함수여야 해서 start를 만들었어요. 1번째부터 7번째 줄은 앞 장과 같아요. 오른쪽은 함수가 돌려준 Promise에 catch를 붙여요. Promise가 rejected가 되면 넘긴 함수를 마이크로태스크로 불러요. React 14강의 MenuList는 왼쪽 모양이에요. loadMenus 안에서 await fetch를 try로 감싸고, catch에서 setError를, finally에서 setLoading(false)를 불렀어요." + RUN + " 가운데 코드는 Node.js v26.14.0에서 실행했어요.")
 
 o = [sec("a6")] + head(P5, "useEffect에 async 함수를 바로 넣지 않는 이유")
 BAD = ["useEffect(async () => {", '  const res = await fetch("/api/menus.json");', "  setMenus(await res.json());", "}, []);"]
@@ -287,15 +297,15 @@ tl = TL(96, 196, 262, 6, [("stk", "콜 스택", STK, 120, "stack"), ("host", "�
         labw=150, fs=20, heads=["클릭", "다시 그리기", "effect", "기다림", "응답 도착", "다시 그리기"])
 o.append(tl.frame())
 o.append(tl.put(0, "q", ["클릭 (태스크)"], TQ)); o.append(tl.put(0, "stk", ["onClick"]))
-o.append(tl.put(1, "stk", ["MenuList"])); o.append(tl.put(1, "paint", ["불러오는 중"], tcolor=PAINT))
+o.append(tl.put(1, "stk", ["MenuList"]))
 o.append(tl.put(2, "stk", ["effect", "loadMenus"])); o.append(tl.put(2, "host", ["fetch 요청"]))
-o.append(p(f"position:absolute;left:{tl.cx(3)}px;top:{tl.ly['stk'][0] + 44}px;width:{tl.colw - 10}px;text-align:center;font-size:22px;font-weight:700;color:{GRAY}", "비었어요", fade(4)))
-o.append(tl.put(3, "host", ["답 기다림"])); o.append(tl.put(3, "paint", ["(다른 클릭 받음)"], tcolor=GRAY))
+o.append(p(f"position:absolute;left:{tl.cx(3)}px;top:{tl.ly['stk'][0] + 44}px;width:{tl.colw - 10}px;text-align:center;font-size:22px;font-weight:700;line-height:1.4;color:{GRAY}", "비었어요<br>다른 클릭도 받아요", fade(4)))
+o.append(tl.put(3, "host", ["답 기다림"])); o.append(tl.put(3, "paint", ["불러오는 중"], tcolor=PAINT))
 o.append(tl.put(4, "q", ["loadMenus 뒷부분"], MQ)); o.append(tl.put(4, "stk", ["loadMenus 뒷부분"], MQ))
 o.append(tl.put(5, "stk", ["MenuList"])); o.append(tl.put(5, "paint", ["메뉴판"], tcolor=PAINT))
 o.append(rule(96, 196 + tl.h + 40, 1728, "React 앱도 이벤트 루프 위에서 돌아요. 기다리는 동안 스택이 비어 있어서 화면이 멈추지 않아요", LOOP, rise(7), 30,
               "setTryCount, setMenus처럼 state를 바꾸면 React가 컴포넌트 함수를 다시 불러 그려요(React 9강)"))
-W("r2", o, "React 14강의 카페 앱에서 다시 시도 버튼을 한 번 누르면 이 길을 지나가요. 클릭은 태스크로 줄을 서고, 스택에 올라 onClick이 tryCount를 하나 올려요. state가 바뀌었으니 React가 MenuList 함수를 다시 불러 그리고, 화면에 불러오는 중이 보여요. 그린 뒤 React가 useEffect의 할 일을 실행해요. loadMenus가 fetch를 맡기고 await에서 스택을 떠나요. 답을 기다리는 동안 스택은 비어 있어서 다른 클릭도 받고 화면도 그릴 수 있어요. 응답이 도착하면 loadMenus 뒷부분이 마이크로태스크로 돌아와 setMenus와 setLoading(false)를 불러요. React가 다시 그리면 메뉴판이 나와요. 이 그림은 흐름을 보여 주려고 줄였어요. React가 다시 그리는 정확한 때와 res.json()의 기다림은 생략했어요.")
+W("r2", o, "React 14강의 카페 앱에서 다시 시도 버튼을 한 번 누르면 이 길을 지나가요. 클릭은 태스크로 줄을 서고, 스택에 올라 onClick이 tryCount를 하나 올려요. state가 바뀌었으니 React가 MenuList 함수를 다시 불러요. React는 화면의 HTML을 고친 다음에 useEffect의 할 일을 실행해요. 거기서 부른 loadMenus가 setLoading(true)를 불러 불러오는 중이 보이게 하고, fetch를 맡긴 뒤 await에서 스택을 떠나요. 답을 기다리는 동안 스택은 비어 있어서 다른 클릭도 받고 화면도 그릴 수 있어요. 응답이 도착하면 loadMenus 뒷부분이 마이크로태스크로 돌아와 setMenus와 setLoading(false)를 불러요. React가 다시 그리면 메뉴판이 나와요. 이 그림은 흐름을 보여 주려고 줄였어요. React가 다시 그리는 정확한 때와 res.json()의 기다림은 생략했어요.")
 
 o = [sec("recap")] + head("정리", "이런 질문이 생기면 이 그림을 떠올려요", INK)
 cols = [("이런 질문", 700), ("떠올릴 그림", 1028)]
@@ -303,10 +313,10 @@ rows = [["setTimeout 0이 왜 아래 줄보다 늦나요?", f"<b style='color:{T
         ["then이 왜 setTimeout보다 먼저인가요?", f"<b style='color:{MQ}'>마이크로태스크 큐</b>: 스택이 비면 먼저, 빌 때까지 전부 실행해요"],
         ["화면과 버튼이 왜 멈췄나요?", f"<b style='color:{STK}'>콜 스택</b>: 한 함수가 오래 붙잡으면 다른 일과 화면 그리기가 기다려요"],
         ["오류의 at 줄은 무엇인가요?", f"<b style='color:{STK}'>콜 스택</b>: 오류가 난 순간 쌓여 있던 칸, 위에서부터 읽어요"],
-        ["try가 왜 catch를 못 했나요?", f"<b style='color:{MQ}'>await</b>: 뒷부분은 혼자 돌아와서, 밖의 try는 이미 끝났어요. try를 함수 안에 둬요"],
+        ["try가 왜 catch를 못 했나요?", f"<b style='color:{MQ}'>Promise</b>: async 함수의 오류는 던져지지 않고 여기 담겨요. await로 기다려야 try가 받아요"],
         ["useEffect에 async를 왜 안 넣나요?", f"<b style='color:{MQ}'>Promise</b>: async는 늘 Promise를 돌려주는데, 그 자리는 정리 함수 자리예요"]]
 o.append(table(96, 196, cols, rows, 25, attrs=rise(1), rowh=96))
-W("recap", o, "오늘 본 내용을 질문과 그림으로 모았어요. setTimeout 0이 늦는 건 태스크 큐 때문이고, then이 먼저인 건 마이크로태스크 큐가 먼저 비워지기 때문이에요. 화면과 버튼이 멈추는 건 콜 스택이 하나뿐이라서예요. 오류의 at 줄은 그 순간의 콜 스택이에요. async 함수 밖의 try가 catch를 못 한 건 await 뒷부분이 혼자 돌아왔을 때 try가 이미 끝났기 때문이에요. useEffect에 async를 바로 넣지 않는 건 async 함수가 늘 Promise를 돌려주기 때문이에요. 백엔드 수업에서 Node.js 서버를 만들 때도 같은 이벤트 루프 위에서 요청을 받아요. 더 깊이 보고 싶으면 MDN의 이벤트 루프 문서와 Node.js 공식 문서의 이벤트 루프 설명을 찾아보세요.")
+W("recap", o, "오늘 본 내용을 질문과 그림으로 모았어요. setTimeout 0이 늦는 건 태스크 큐 때문이고, then이 먼저인 건 마이크로태스크 큐가 먼저 비워지기 때문이에요. 화면과 버튼이 멈추는 건 콜 스택이 하나뿐이라서예요. 오류의 at 줄은 그 순간의 콜 스택이에요. 밖의 try가 catch를 못 한 건 async 함수가 오류를 던지지 않고 거부된 Promise로 돌려줬기 때문이에요. await로 기다리면 그 자리에서 오류가 던져져 try가 받아요. useEffect에 async를 바로 넣지 않는 건 async 함수가 늘 Promise를 돌려주기 때문이에요. 백엔드 수업에서 Node.js 서버를 만들 때도 같은 이벤트 루프 위에서 요청을 받아요. 더 깊이 보고 싶으면 MDN의 이벤트 루프 문서와 Node.js 공식 문서의 이벤트 루프 설명을 찾아보세요.")
 # =====================================================================================================================
 # order and toc
 # =====================================================================================================================

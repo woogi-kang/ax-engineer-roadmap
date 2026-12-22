@@ -48,13 +48,13 @@ for r, (nm, ex, skip) in enumerate(CASES):
         elif skip == 2:
             on = k in (0, 1, 3, 4)
         else:
-            on = k in (0, 4)
+            on = k in (0, 1, 4)
         cc = c.lstrip("#")
         bg = f"rgba({int(cc[0:2], 16)},{int(cc[2:4], 16)},{int(cc[4:6], 16)},0.85)" if on else "#ECEAE3"
         o.append(f'<div{rise(r + 1)}{DELAY(k * 60)} style="position:absolute;left:{GX + k * (GW + GG)}px;top:{y + 25}px;width:{GW}px;height:80px;border-radius:12px;background:{bg};display:flex;align-items:center;justify-content:center">'
                  + p(f"font-size:26px;font-weight:700;color:{'#FFFFFF' if on else '#A0A4AD'}", "다시 해요" if on else "건너뛰어요") + '</div>')
 o.append(card(96, 830, 1728, p(f"font-size:28px;line-height:1.5;color:{INK}", "레이아웃을 다시 하면 그 뒤 단계도 모두 다시 해요. 그래서 많이 바꿀수록, 자주 바꿀수록 느려져요."), 4, left=LAYOUT))
-W("redraw", o, "JS가 DOM이나 스타일을 바꾸면 브라우저는 3파트의 단계를 다시 해요. 다만 무엇을 바꿨느냐에 따라 다시 하는 범위가 달라요. 글자나 너비를 바꾸면 상자 크기가 달라질 수 있어서 레이아웃부터 다시 하고, 그 뒤의 페인트와 합성도 다시 해요. 색만 바꾸면 자리와 크기는 그대로라서 레이아웃은 건너뛰고 페인트부터 해요. transform으로 움직이거나 opacity로 투명도를 바꾸면 이미 칠한 겹을 옮기기만 하면 돼서 합성만 다시 해요. 레이아웃을 다시 할수록 일이 많아요. 그래서 화면을 많이, 자주 바꿀수록 느려지고, 이 문제가 다음 장으로 이어져요." + DRAW + " 단계 이름은 Chromium의 렌더링 단계를 따랐어요.")
+W("redraw", o, "JS가 DOM이나 스타일을 바꾸면 브라우저는 3파트의 단계를 다시 해요. 다만 무엇을 바꿨느냐에 따라 다시 하는 범위가 달라요. 글자나 너비를 바꾸면 상자 크기가 달라질 수 있어서 레이아웃부터 다시 하고, 그 뒤의 페인트와 합성도 다시 해요. 색만 바꾸면 자리와 크기는 그대로라서 레이아웃은 건너뛰고 페인트부터 해요. transform으로 움직이거나 opacity로 투명도를 바꾸면 스타일 계산은 다시 하지만 레이아웃과 페인트는 건너뛰어요. 이미 칠한 겹을 옮겨서 합성만 하면 돼요. 레이아웃을 다시 할수록 일이 많아요. 그래서 화면을 많이, 자주 바꿀수록 느려지고, 이 문제가 다음 장으로 이어져요." + DRAW + " 단계 이름은 Chromium의 렌더링 단계를 따랐어요.")
 
 # ---------- keeping many places in step ----------
 o = [sec("sync")] + head(P4, "값 하나가 화면 세 곳에 보이면, 세 곳을 모두 손으로 고쳐야 해요")
