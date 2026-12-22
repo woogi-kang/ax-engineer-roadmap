@@ -61,11 +61,11 @@ git push origin main
 | 1. diff란? | 3–4 | status는 파일 이름만, diff는 바뀐 줄까지. 네 칸 중 어느 두 칸을 비교하나 |
 | 2. git diff | 5–8 | add 전에 고친 줄 보기, 출력 읽는 법(`-`, `+`, `@@`), add 뒤엔 빈 화면 |
 | 3. git diff --staged | 9–12 | 커밋될 내용 확인, add 뒤에 또 고쳤을 때, 커밋하고 나면 |
-| 4. git show와 브랜치 비교 | 13–15 | 커밋 하나 들여다보기, merge 전에 점 세 개로 미리 보기, 순서를 바꾸면 뒤집히는 기호 |
-| 5. .gitignore | 16–18 | `.env` 숨기기, 자주 적는 이름 |
-| 6. 비교와 막힐 때 | 19–22 | status를 보고 명령 고르기, 아무것도 안 나올 때, 화면이 안 끝날 때, 이미 커밋한 파일 |
-| 7. 실제 상황 | 23–26 | merge 전에 충돌 미리 보고 풀기, 커밋 전에 빠진 파일 찾기 |
-| 요약 | 27 | 한 장 요약 |
+| 4. git show와 브랜치 비교 | 13–16 | 커밋 하나 들여다보기, 비교할 브랜치 만들기, merge 전에 점 세 개로 미리 보기, 순서를 바꾸면 뒤집히는 기호 |
+| 5. .gitignore | 17–19 | `.env` 숨기기, 자주 적는 이름 |
+| 6. 비교와 막힐 때 | 20–23 | status를 보고 명령 고르기, 아무것도 안 나올 때, 화면이 안 끝날 때, 이미 커밋한 파일 |
+| 7. 실제 상황 | 24–28 | merge 전에 충돌 미리 보고 풀기, 커밋 전에 빠진 파일 찾기 |
+| 요약 | 29 | 한 장 요약 |
 
 ## 핵심 개념
 
@@ -172,7 +172,53 @@ git branch -d feature/login
 
 `ls`에 `notice.md`가 그대로 있어요.
 
-### 3. 커밋 전에 빠진 파일 찾기
+### 3. 충돌 난 곳을 git diff로 찾기
+
+이번에는 같은 줄을 양쪽에서 다르게 고쳐서 일부러 충돌을 내요. 합치기 전에 먼저 두 방향으로 비교해요.
+
+```bash
+git checkout -b feature/login-title
+printf "# 로그인 화면\n아이디\n비밀번호 (8자 이상)\n로그인 버튼\n비밀번호 찾기\n" > login.md
+git add login.md
+git commit -m "feat: 로그인 제목 다듬기"
+git checkout main
+printf "# 로그인 페이지\n아이디\n비밀번호 (8자 이상)\n로그인 버튼\n비밀번호 찾기\n" > login.md
+git add login.md
+git commit -m "feat: 로그인 제목을 페이지로 바꾸기"
+git diff main...feature/login-title
+git diff feature/login-title...main
+git merge feature/login-title
+git diff
+```
+
+두 비교에 `-# 로그인하기`가 똑같이 나와요. 같은 줄을 양쪽에서 고쳤다는 뜻이라 merge가 `CONFLICT`로 멈춰요. 그 상태에서 치는 마지막 `git diff`는 충돌 난 곳만 보여 줘요.
+
+```
+@@@ -1,4 -1,4 +1,8 @@@
+++<<<<<<< HEAD
+ +# 로그인 페이지
+++=======
++ # 로그인 화면
+++>>>>>>> feature/login-title
+  아이디
+```
+
+기호가 두 칸인 것은 두 브랜치와 각각 비교해서예요. `++`는 Git이 넣은 충돌 표시이고, 위쪽이 지금 있는 main, 아래쪽이 feature/login-title의 줄이에요.
+
+`login.md`를 에디터로 열어 표시 세 줄과 `# 로그인 화면`을 지우고 저장해요. 아래 첫 줄은 같은 내용으로 파일을 새로 쓰는 명령이라, 에디터로 고쳤으면 빼고 쳐요.
+
+```bash
+printf "# 로그인 페이지\n아이디\n비밀번호 (8자 이상)\n로그인 버튼\n비밀번호 찾기\n" > login.md
+git add login.md
+git diff
+git diff --staged
+git commit -m "fix: 로그인 제목 충돌 해결"
+git branch -d feature/login-title
+```
+
+`git add`를 하고 나면 두 `git diff` 모두 아무것도 안 나와요. main의 제목을 그대로 남겨서 main에 들어올 변경이 없기 때문이에요. feature/login-title의 제목을 골랐다면 `--staged`에 그 줄이 나와요.
+
+### 4. 커밋 전에 빠진 파일 찾기
 
 ```bash
 echo "회원가입 링크" >> login.md
@@ -187,7 +233,7 @@ git commit -m "feat: 회원가입 화면과 링크 추가"
 
 두 파일을 만들었는데 첫 번째 `--stat`에는 `1 file changed`가 나와요. `git status`를 보면 `signup.md`가 Untracked로 남아 있어요. `signup.md`를 add한 뒤에는 `2 files changed`가 나와요.
 
-### 4. .gitignore 만들기
+### 5. .gitignore 만들기
 
 ```bash
 echo "API_KEY=abc123" > .env
@@ -196,10 +242,28 @@ echo ".env" > .gitignore
 git status
 git add .gitignore
 git commit -m "chore: .env를 gitignore에 추가"
-git push origin main
 ```
 
 첫 번째 `git status`에는 `.env`가 빨간 글씨로 나와요. 두 번째에는 `.env`가 사라지고 `.gitignore`만 나와요.
+
+`.gitignore`는 Git이 아직 모르는 파일에만 통해요. 로그 파일을 먼저 커밋한 뒤에 규칙을 적어서 확인해요.
+
+```bash
+echo "start" > app.log
+git add app.log
+git commit -m "chore: 로그 파일 추가"
+echo "*.log" >> .gitignore
+echo "error" >> app.log
+git status
+git rm --cached app.log
+git status
+git add .gitignore
+git commit -m "chore: 로그 파일을 기록에서 빼기"
+ls
+git push origin main
+```
+
+첫 번째 `git status`에는 `*.log`를 적었는데도 `app.log`가 나와요. 이미 커밋해서 Git이 아는 파일이기 때문이에요. `git rm --cached`를 치면 `deleted: app.log`로 바뀌고, 커밋한 뒤 `ls`를 치면 파일은 폴더에 그대로 있어요.
 
 마지막 줄은 오늘 만든 커밋을 GitHub에 올려요. 혼자 쓰는 연습 저장소라 main에 바로 올려요. 5강은 이 상태에서 이어져요.
 
@@ -214,7 +278,7 @@ __pycache__/
 .DS_Store
 ```
 
-> **주의** `.gitignore`는 Git이 아직 모르는 파일에만 통해요. 이미 커밋한 파일은 `git rm --cached 파일`로 기록 대상에서 뺀 뒤 commit 해요. 내 폴더의 파일은 그대로 있어요. 비밀 값을 이미 push했다면 키를 새로 발급받아요.
+> **주의** 비밀 값을 이미 push했다면 `git rm --cached`로는 부족해요. 예전 커밋에 값이 남아 있으니 키를 새로 발급받아요.
 
 ## 명령어 요약
 
