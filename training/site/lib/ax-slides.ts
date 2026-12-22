@@ -613,7 +613,7 @@ export const axSlides: Record<string, AxSlide[]> = {
       kind: "cover",
       title: "AI 에이전트와 도구 호출",
       subtitle: "에이전트는 ‘자율’이 아니라 ‘최소 권한과 예산 안에서 도구를 고르는 통제된 실행기’예요.",
-      points: ["고정 워크플로우와 에이전트 중 고르기", "MCP(도구 연결 규약)의 호스트 · 클라이언트 · 서버", "Allowlist(허용 목록) · 루프 차단 · 예산 상한"],
+      points: ["고정 워크플로우와 에이전트 중 고르기", "MCP(도구 연결 규약)의 호스트 · 클라이언트 · 서버", "허용 목록 · 루프 차단 · 예산 상한"],
     },
     {
       kind: "compare",
@@ -625,7 +625,7 @@ export const axSlides: Record<string, AxSlide[]> = {
         points: [
           "다음 단계가 코드로 분명히 정해진 반복 절차",
           "포장 안내 · 수거 일정 조회 같은 정해진 경로",
-          "비용·지연·오류 경로를 100% 예측 가능",
+          "순서가 정해져 있어 비용과 지연의 상한을 잡기 쉬움",
           "중간 요약에만 LLM을 써도 순서는 고정",
         ],
       },
@@ -635,8 +635,8 @@ export const axSlides: Record<string, AxSlide[]> = {
         points: [
           "앞선 조회 결과에 따라 다음 도구가 달라질 때",
           "허용 도구 목록·권한·예산은 앱이 엄격히 관리",
-          "쓰기·결제·취소 도구는 기본 Allowlist에서 제외",
-          "모호함이 남으면 바로 멈추고 사람에게 핸드오프(인계)",
+          "쓰기·결제·취소 도구는 기본 허용 목록에서 제외",
+          "모호함이 남으면 바로 멈추고 담당자에게 인계",
         ],
       },
     },
@@ -645,10 +645,11 @@ export const axSlides: Record<string, AxSlide[]> = {
       kicker: "MCP + ToolGuard 구조",
       title: "모델이 도구를 요청해도 앱과 서버가 두 번 검증해요",
       steps: [
-        { step: "01", title: "Allowlist · 스키마 검사", desc: "읽기 전용 목록에 없는 쓰기 도구(cancel_return 등)와 잘못된 인자를 막아요." },
-        { step: "02", title: "중복 루프 · 예산 제한", desc: "같은 입력으로 반복 호출하는 걸 막고 max_steps(2회)와 비용 상한을 강제해요." },
-        { step: "03", title: "MCP 서버 소유권 검증", desc: "호출자(customer_id)가 그 주문의 주인인지 서버에서 다시 확인해요." },
-        { step: "04", title: "구조화 핸드오프", desc: "확인된 사실(verified_facts)과 남은 질문(open_questions)을 나눠 넘겨요." },
+        { step: "01", title: "예산 확인", desc: "도구 실행 횟수(max_steps 2회)와 비용 상한을 넘기 전에 멈춰요." },
+        { step: "02", title: "허용 목록 · 인자 검사", desc: "읽기 전용 목록에 없는 쓰기 도구(cancel_return 등)와 잘못된 인자를 막아요." },
+        { step: "03", title: "반복 호출 차단", desc: "이미 성공한 조회를 같은 입력으로 다시 부르면 멈춰요." },
+        { step: "04", title: "서버 소유권 검증", desc: "호출자(customer_id)가 그 주문의 주인인지 서버에서 다시 확인해요." },
+        { step: "05", title: "구조화 인계", desc: "확인된 사실(verified_facts)과 남은 질문(open_questions)을 나눠 넘겨요." },
       ],
     },
     {
@@ -666,7 +667,7 @@ export const axSlides: Record<string, AxSlide[]> = {
       kicker: "O-17 중복 반품 시나리오",
       title: "도구 호출을 멈출 순간을 코드로 정해요",
       stats: [
-        { value: "2회", label: "최대 조회 횟수 상한", note: "무한 루프 · 토큰 폭주 원천 차단" },
+        { value: "2회", label: "도구 실행 상한", note: "세 번째 조회 앞에서 멈춰요. 모델 토큰은 따로 세요" },
         { value: "-32003", label: "남의 주문 접근 차단", note: "서버 쪽 소유권 검증 오류 코드" },
         { value: "Read-Only", label: "기본 허용 도구 권한(읽기만)", note: "취소·변경은 사람 승인 경로로 분리" },
       ],
