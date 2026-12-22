@@ -30,6 +30,10 @@
 /* 그림 칸. 파일이 아직 없으면 점선 자리로 보여요. */
 .proj-fig { margin: var(--sp-4) 0; }
 .proj-fig img { display: block; width: 100%; height: auto; border-radius: var(--r-m); border: 1px solid var(--line); background: var(--card); }
+.proj-fig .proj-fig-open { display: block; color: var(--ac); font-size: var(--fs-sm); text-decoration: none; cursor: zoom-in; }
+.proj-fig-open span { display: block; margin-top: var(--sp-2); }
+.proj-fig-open:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.proj-fig-open:hover img { border-color: var(--ac-line); }
 .proj-fig figcaption { margin-top: var(--sp-2); font-size: var(--fs-sm); color: var(--mute); line-height: 1.5; }
 .proj-slot-box { aspect-ratio: 16 / 9; display: grid; place-content: center; gap: 6px; text-align: center; border: 2px dashed var(--ac-line); border-radius: var(--r-m); color: var(--ac); background: repeating-linear-gradient(135deg, var(--ac-s) 0 14px, transparent 14px 28px); padding: var(--sp-4); }
 .proj-slot-box b { font-size: var(--fs-ui); }
@@ -67,6 +71,7 @@
 .step-hint details { border: 1px solid var(--line); border-radius: var(--r-m); background: var(--surface-subtle); margin: 0; }
 .step-hint summary { cursor: pointer; padding: var(--sp-2) var(--sp-3); min-height: 44px; display: flex; align-items: center; font-size: var(--fs-ui); font-weight: var(--fw-semibold); color: var(--sub); }
 .step-hint details > :not(summary) { padding: 0 var(--sp-3); }
+.step-hint details > :is(ol, ul) { padding-left: calc(var(--sp-3) + var(--sp-6)); }
 .step-hint details[open] { padding-bottom: var(--sp-2); }
 .step-f { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: baseline; padding: var(--sp-3) var(--sp-5); border-top: 1px solid var(--line); background: var(--surface-subtle); font-size: var(--fs-sm); }
 .step-f > span { color: var(--mute); font-weight: var(--fw-semibold); }
