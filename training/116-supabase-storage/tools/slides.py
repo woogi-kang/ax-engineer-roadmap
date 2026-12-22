@@ -203,11 +203,11 @@ o.append(tag(1440, 300, "storage.objects 표에", SUPA, 1, 28, lead=False))
 o.append(tag(1440, 360, "넣기(insert)를", BRW, 2, 28, lead=False))
 o.append(tag(1440, 420, "로그인한 사람에게(손님도)", AUTH, 3, 28, lead=False))
 o.append(tag(1440, 480, "menu-images일 때만", DATA, 4, 28, lead=False))
-th, hh, tc = term(96, 196 + shh + 50, 1300, [("out", l) for l in R["storage-sql"].split("\n")], 24, "storage.sql 전체를 실행한 결과", attrs=rise(5))
+th, hh, tc = term(96, 196 + shh + 50, 1300, [("out", l) for l in R["storage-sql"].split("\n")], 24, "psql로 storage.sql 전체를 실행한 결과", attrs=rise(5))
 o.append(th)
 o.append(tag(1440, tc(1), "나머지 둘은 영수증 정책(3파트)", GRAY, 5, 24))
 o.append(why("with check (…): 새로 넣는 줄이 이 조건에 맞을 때만 들어가요."))
-W("policy", o, "db/storage.sql을 대시보드의 SQL Editor에 붙여 넣고 Run을 눌러요. 첫 정책은 storage.objects 표에 insert를, 로그인한 사람(authenticated)에게, bucket_id가 menu-images일 때만 허락해요. 로그인한 사람에는 손님도 들어가요. 그래서 3파트에서 사장님만 올리게 좁혀요. with check 괄호 안은 새로 들어가는 줄이 맞아야 하는 조건이에요. 파일에는 정책이 셋 있어서 CREATE POLICY가 세 번 나와요. 나머지 둘은 영수증 버킷의 정책이라 3파트에서 봐요. menus나 orders 표에는 정책을 만들지 않았어요. 표는 서버가 pg로 쓰니까요. Storage는 supabase-js가 로그인 세션으로 요청하니 이 정책이 실제로 열고 막아요. 로컬에서는 같은 파일을 psql로 실행했어요." + PRET)
+W("policy", o, "db/storage.sql을 대시보드의 SQL Editor에 붙여 넣고 Run을 눌러요. 첫 정책은 storage.objects 표에 insert를, 로그인한 사람(authenticated)에게, bucket_id가 menu-images일 때만 허락해요. 로그인한 사람에는 손님도 들어가요. 그래서 3파트에서 사장님만 올리게 좁혀요. with check 괄호 안은 새로 들어가는 줄이 맞아야 하는 조건이에요. SQL Editor에는 Success. No rows returned가 나와요. 아래 터미널은 같은 파일을 psql로 실행한 결과예요. 파일에 정책이 셋 있어서 CREATE POLICY가 세 번 나와요. 나머지 둘은 영수증 버킷의 정책이라 3파트에서 봐요. menus나 orders 표에는 정책을 만들지 않았어요. 표는 서버가 pg로 쓰니까요. Storage는 supabase-js가 로그인 세션으로 요청하니 이 정책이 실제로 열고 막아요." + PRET)
 
 o = [sec("ok")] + head(P2, "다시 올리면 메뉴가 추가되고 파일이 한 줄 생겨요")
 sh = form_shot(96, 196, 1728, "s116-policy-login", tid="ok-s")
@@ -233,12 +233,12 @@ th, hh, tc = term(96, 190, 1240, [("cmd", TRY), ("err", DENY), ("cmd", TRY + " b
 o.append(th)
 o.append(tag(1380, tc(1), "로그인하지 않으면 anon이라 막혀요", ERRC, 1, 24, lead=False, w=444))
 o.append(tag(1380, tc(3), "손님 b는 authenticated라 올라가요", ERRC, 2, 26, lead=False, w=444))
-NARROW = ['create policy "사장님만 메뉴 사진을 올려요"', "on storage.objects for insert to authenticated", "with check (", "  bucket_id = 'menu-images'", "  and (select auth.uid()) = '사장님 UID'", ");"]
+NARROW = ['drop policy "로그인하면 메뉴 사진을 올려요" on storage.objects;', 'create policy "사장님만 메뉴 사진을 올려요"', "on storage.objects for insert to authenticated", "with check (", "  bucket_id = 'menu-images'", "  and (select auth.uid()) = '사장님 UID'", ");"]
 y2 = 190 + hh + 32
 sq, sqh, sqc = sql_box(96, y2, 1240, NARROW, 24, "SQL Editor · 첫 정책을 지우고 다시 만들어요", attrs=rise(3))
 o.append(sq)
-o.append(underline(3, 124 + tw("  and ", 24), 124 + tw("  and (select auth.uid()) = '사장님 UID'", 24), sqc(4) + 19, AUTH, 5))
-o.append(tag(1380, sqc(4), "사장님 번호와 같을 때만 받아요", AUTH, 3, 26, lead=False, w=444))
+o.append(underline(3, 124 + tw("  and ", 24), 124 + tw("  and (select auth.uid()) = '사장님 UID'", 24), sqc(5) + 19, AUTH, 5))
+o.append(tag(1380, sqc(5), "사장님 번호와 같을 때만 받아요", AUTH, 3, 26, lead=False, w=444))
 th2, hh2, tc2 = term(96, y2 + sqh + 32, 1240, [("cmd", TRY + " b@example.com ••••••"), ("err", DENY)], 22, "터미널 · 정책을 좁힌 뒤", attrs=rise(4))
 o.append(th2)
 o.append(tag(1380, tc2(1), "이제 손님 b도 막혀요", BRW, 4, 26, lead=False, w=444))
@@ -294,7 +294,7 @@ th, hh, tc = psql(96, 196 + ea.h + 40, 1728, "\n".join(short), 20, "psql · menu
 o.append(th)
 o.append(tag(96, 196 + ea.h + 40 + hh + 44, "createMenu는 addMenu(이름, 가격, image)로 넘겨요. 표 쓰기는 늘 pg예요.", DATA, 3, 26, lead=False))
 o.append(why("image = \"/images/new.jpg\": 값을 안 넘기면 이 기본값을 써요."))
-W("addmenu", o, "주소를 표에 적는 건 supabase-js가 아니라 지금까지 쓰던 pg예요. data/menus.ts의 addMenu에 세 번째 매개변수 image를 더했어요. 기본값이 /images/new.jpg라서 사진을 안 고르면 Next.js 19강과 똑같이 동작해요. insert 문에도 image 칸과 $3을 더했어요. createMenu는 addMenu(result.data.name, result.data.price, image)로 넘겨요. psql로 보면 6번 줄의 image 칸에 Storage의 공개 주소가 들어 있어요. 5번은 처음 정책 없이 해 본 줄을 지워서 비었어요. 함수 이름과 Menu 타입은 그대로예요." + PRET + LOCAL)
+W("addmenu", o, "주소를 표에 적는 건 supabase-js가 아니라 지금까지 쓰던 pg예요. data/menus.ts의 addMenu에 세 번째 매개변수 image를 더했어요. 기본값이 /images/new.jpg라서 사진을 안 고르면 Next.js 19강과 똑같이 동작해요. insert 문에도 image 칸과 $3을 더했어요. createMenu는 addMenu(result.data.name, result.data.price, image)로 넘겨요. psql로 보면 6번 줄의 image 칸에 Storage의 공개 주소가 들어 있어요. 5번은 3쪽에서 기본 사진으로 넣어 본 줄을 지워서 비었어요. 함수 이름과 Menu 타입은 그대로예요." + PRET + LOCAL)
 
 o = [sec("remote")] + head(P3, "next/image는 next.config에 적은 주소의 사진만 그려요")
 ea = ed("s116", "next.config.ts", left=96, top=196, w=1100, fs=24, a=14, b=27)

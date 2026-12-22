@@ -239,7 +239,7 @@ o.append(up(th, 2))
 th2, thh2, cy2 = term(96, 500 + thh + 24, 1728, [("cmd", "psql \"$DB\" -c \"select id, email, created_at from auth.users\"")] + psql_rows(T["auth-users.txt"]), 22, "psql · 로컬 Supabase")
 o.append(up(th2, 3))
 o.append(tint(4, 112, cy2(3) - 17, 1696, 34, AUTH, 0.25))
-W("min9", o, "이제 /login에서 a@example.com과 6자 이상 비밀번호를 넣고 가입하기를 눌러요. 비밀번호는 화면에 적지 않았어요. 로컬 Supabase는 메일 확인이 꺼져 있어서 가입하자마자 로그인돼요. 위쪽 메뉴의 로그인 자리에 a@example.com과 로그아웃 버튼이 생기고, /my-orders로 넘어가서 아직 주문이 없어요가 보여요. 가운데는 next dev 터미널이에요. POST /login 줄 아래에 signUp이 불렸다는 줄이 찍혀요. 아래는 Supabase의 auth.users 표예요. 가입한 사람은 Supabase Auth가 이 표에 적어요. 맨 앞 id가 이 사람의 번호이고, 곧 주문 표의 user_id에 들어갈 값이에요. 클라우드에서는 대시보드의 Authentication 메뉴에서 같은 목록을 볼 수 있어요." + SHOT + TERM)
+W("min9", o, "이제 /login에서 a@example.com과 6자 이상 비밀번호를 넣고 가입하기를 눌러요. 비밀번호는 화면에 적지 않았어요. 로컬 Supabase는 메일 확인이 꺼져 있어서 가입하자마자 로그인돼요. 위쪽 메뉴의 로그인 자리에 a@example.com과 로그아웃 버튼이 생기고, /my-orders로 넘어가서 아직 주문이 없어요가 보여요. 이 화면은 다 만든 뒤에 찍었어요. 내 주문 페이지는 실습 6에서 만드니 지금은 없는 주소예요가 나와요. 위쪽 메뉴에 이메일이 보이면 로그인된 거예요. 가운데는 next dev 터미널이에요. POST /login 줄 아래에 signUp이 불렸다는 줄이 찍혀요. 아래는 Supabase의 auth.users 표예요. 가입한 사람은 Supabase Auth가 이 표에 적어요. 맨 앞 id가 이 사람의 번호이고, 곧 주문 표의 user_id에 들어갈 값이에요. 클라우드에서는 대시보드의 Authentication 메뉴에서 같은 목록을 볼 수 있어요." + SHOT + TERM)
 
 # =====================================================================================================================
 # Part 3: one at a time

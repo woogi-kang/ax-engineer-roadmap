@@ -157,7 +157,7 @@ export async function addMenu(
 사진을 못 올렸어요: new row violates row-level security policy
 ```
 
-3. `db/storage.sql`을 SQL Editor에 붙여 넣고 Run을 눌러요. `CREATE POLICY`가 세 번 나와요. 다시 올리면 "바닐라 라떼 메뉴를 추가했어요"가 나오고 `storage.objects`에 한 줄이 생겨요.
+3. `db/storage.sql`을 SQL Editor에 붙여 넣고 Run을 눌러요. SQL Editor에는 `Success. No rows returned`가 나와요(11쪽처럼 `psql`로 실행하면 `CREATE POLICY`가 세 번 나와요). 다시 올리면 "바닐라 라떼 메뉴를 추가했어요"가 나오고 `storage.objects`에 한 줄이 생겨요.
 
 ```
   bucket_id  |       name        |               owner_id
