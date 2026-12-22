@@ -38,7 +38,7 @@ kim과 lee가 같은 GitHub 레포를 각자 clone해서, 이슈마다 이름표
 
 - 도구: git과 gh를 써요. `git --version`과 `gh --version`이 버전 번호를 찍고, `gh auth status`에 내 GitHub 아이디가 보이면 돼요. 아니면 `gh auth login`부터 해요.
 - 설정: `git config --global pull.rebase false`와 `git config --global init.defaultBranch main`을 해 둬요. 뒤의 것은 [Git 시작하기](../../02-git-basics)에서 이미 했다면 건너뛰어요.
-- 사람: 짝이 있으면 둘이 kim과 lee를 나눠 맡아요. 1단계와 2단계는 kim의 컴퓨터에서 하고, lee는 2단계 끝에서 초대를 받아요. 혼자라면 컴퓨터 한 대에 `kim` 폴더와 `lee` 폴더를 만들고, 각 폴더에 레포를 따로 clone해서 두 사람처럼 번갈아 일해요. 같은 레포를 두 사람이 각자 받은 상황을 흉내 내는 거예요.
+- 사람: 짝이 있으면 둘이 kim과 lee를 나눠 맡아요. 1단계와 2단계는 kim의 컴퓨터에서 하고, lee는 2단계 끝에서 초대를 받아요. 혼자라면 4단계에서 컴퓨터 한 대에 `kim` 폴더와 `lee` 폴더를 만들고, 각 폴더에 레포를 따로 clone해서 두 사람처럼 번갈아 일해요. 같은 레포를 두 사람이 각자 받은 상황을 흉내 내는 거예요.
 - 혼자 할 때는 내 PR을 내가 승인할 수 없어요. main 보호 규칙의 승인 수는 켜지 않고, 리뷰는 의견 댓글(`gh pr review 번호 --comment -b "..."`)로 남겨요.
 - 시작 파일은 없어요. 빈 폴더에서 시작해요.
 
@@ -86,7 +86,7 @@ kim과 lee가 같은 GitHub 레포를 각자 clone해서, 이슈마다 이름표
 5. `gh repo create study-notes --public --source=. --remote=origin`으로 레포를 만들어요.
 6. `git push origin main`으로 올려요.
 7. GitHub 레포의 Settings › Branches › Add classic branch protection rule에서 Branch name pattern에 `main`을 적어요. Require a pull request before merging과 Do not allow bypassing the above settings를 켜고 저장해요.
-8. 규칙이 정말 막는지 봐요. `python/note.md`에 아무 말이나 한 줄 적고 `git add python/note.md`, `git commit -m "docs: 보호 규칙 확인"`으로 커밋한 뒤 `git push origin main`을 쳐요. 거절되면 `git reset --hard HEAD~1`로 이 연습 커밋을 지워요.
+8. 규칙이 정말 막는지 봐요. `python/note.md`에 아무 말이나 한 줄 적고 `git add python/note.md`, `git commit -m "docs: 보호 규칙 확인"`으로 커밋한 뒤 `git push origin main`을 쳐요. 거절되면 `git status`가 `working tree clean`인 것을 보고 `git reset --hard HEAD~1`로 이 연습 커밋을 지워요. 커밋하지 않은 변경이 있으면 함께 지워져요.
 9. 짝이 있으면 kim이 Settings › Collaborators › Add people로 lee를 초대해요. lee는 메일이나 `github.com/아이디/study-notes/invitations`에서 Accept invitation을 눌러요. `아이디`는 kim의 GitHub 아이디예요. 혼자라면 건너뛰어요.
 
 **꼭 지킬 것**
@@ -135,14 +135,16 @@ kim과 lee가 같은 GitHub 레포를 각자 clone해서, 이슈마다 이름표
 **목표**: 노트 이슈 두 개가 각자의 이름표에서 쓴 PR로 합쳐지고, 이슈가 저절로 닫혀요.
 
 **할 일**
-1. `kim` 폴더와 `lee` 폴더에서 각각 `gh repo clone 아이디/study-notes`로 레포를 받아요. `아이디`는 레포를 만든 사람(kim)의 아이디예요.
-2. kim 폴더의 `study-notes`에서 `git checkout -b docs/python-note`로 이름표를 만들어요.
-3. `python/note.md`에 노트를 쓰고, `git diff`로 바뀐 내용을 본 뒤 `git add python/note.md`, `git commit -m "docs: 파이썬 노트 첫 장"`으로 커밋해요.
-4. `git push origin docs/python-note`로 올리고, `gh pr create`로 PR을 열어요. 본문에 `Closes #1`을 적어요.
-5. lee 폴더에서 같은 순서로 `docs/git-note` 이름표에 `git/note.md`를 쓰고, 본문에 `Closes #2`를 적어 PR을 열어요.
-6. 상대 역할로 PR마다 `gh pr review 번호 --comment -b "..."`로 의견을 남기고, 고칠 곳이 있으면 같은 이름표에서 고쳐 다시 push해요.
-7. `gh pr merge 번호 --merge`로 두 PR을 합쳐요.
-8. 두 폴더 모두 `git checkout main` 뒤 `git pull origin main`으로 최신을 받아요.
+1. `cd ..`로 `study-notes` 밖으로 나와 `mkdir kim lee`로 폴더 두 개를 만들어요. 짝이 있으면 각자 자기 이름의 폴더만 만들어요. 1단계에서 만든 `study-notes` 폴더는 이제 쓰지 않아요.
+2. `kim` 폴더와 `lee` 폴더에서 각각 `gh repo clone 아이디/study-notes`로 레포를 받아요. `아이디`는 레포를 만든 사람(kim)의 아이디예요.
+3. 혼자라면 `lee/study-notes`에서 `git config user.name lee`를 쳐요. 이 폴더에서 만든 커밋에만 lee라는 이름이 붙어서, 6단계에서 누가 쓴 줄인지 구별돼요.
+4. kim 폴더의 `study-notes`에서 `git checkout -b docs/python-note`로 이름표를 만들어요.
+5. `python/note.md`에 노트를 쓰고, `git diff`로 바뀐 내용을 본 뒤 `git add python/note.md`, `git commit -m "docs: 파이썬 노트 첫 장"`으로 커밋해요.
+6. `git push origin docs/python-note`로 올리고, `gh pr create`로 PR을 열어요. 본문에 `Closes #1`을 적어요.
+7. lee 폴더에서 같은 순서로 `docs/git-note` 이름표에 `git/note.md`를 쓰고, 본문에 `Closes #2`를 적어 PR을 열어요.
+8. 상대 역할로 PR마다 `gh pr review 번호 --comment -b "..."`로 의견을 남기고, 고칠 곳이 있으면 같은 이름표에서 고쳐 다시 push해요.
+9. `gh pr merge 번호 --merge`로 두 PR을 합쳐요.
+10. 두 폴더 모두 `git checkout main` 뒤 `git pull origin main`으로 최신을 받아요.
 
 **꼭 지킬 것**
 - 이름표 이름은 `docs/짧은-이름` 모양이에요. 이 단계는 `docs/python-note`, `docs/git-note`예요. 4~6단계의 흐름은 완성하면의 브랜치 그림을 봐요.
@@ -152,7 +154,7 @@ kim과 lee가 같은 GitHub 레포를 각자 clone해서, 이슈마다 이름표
 **완료 기준**
 - `gh pr list --state merged`에 PR 2개가 보여요.
 - `gh issue list --state closed`에 #1과 #2가 보이고, `gh issue list`에는 #3만 남아요.
-- 두 폴더에서 `ls python git`을 치면 노트 파일에 쓴 내용이 둘 다 들어와 있어요.
+- 두 폴더에서 `cat python/note.md git/note.md`를 치면 kim과 lee가 쓴 노트가 모두 나와요.
 
 <details><summary>힌트</summary>
 
@@ -172,13 +174,14 @@ kim과 lee가 같은 GitHub 레포를 각자 clone해서, 이슈마다 이름표
 3. lee는 같은 둘째 줄에 `매주 수요일 저녁 7시에 모여요`를 적고 `docs: 모임 시간 추가`로 커밋해 push하고 PR을 열어요. 본문에 `Closes #3`을 적어요.
 4. kim의 PR을 먼저 `gh pr merge 번호 --merge`로 합쳐요.
 5. lee 폴더에서 `docs/meeting-time-lee` 이름표에 있는 채로 `git pull origin main`을 쳐요. 충돌이 나요.
-6. `README.md`를 열어 둘이 정한 시간 한 줄만 남기고 충돌 표시 세 줄을 모두 지워요.
+6. `README.md`를 열어 두 시간 가운데 한 줄만 남기고 충돌 표시 세 줄을 모두 지워요.
 7. `git add README.md` 뒤 `git commit -m "fix: 모임 시간 충돌 해결"`로 마무리해요.
 8. `git push origin docs/meeting-time-lee`로 올리고 lee의 PR을 합쳐요.
 
 **꼭 지킬 것**
 - 충돌은 main이 아니라 lee의 이름표에서 풀어요. main은 보호돼 있어서 바로 push할 수 없어요.
 - 충돌 표시 `<<<<<<<`, `=======`, `>>>>>>>`가 한 줄도 남으면 안 돼요.
+- 남기는 줄은 글자를 고치지 않아요. 새 시간으로 바꿔 적으면 그 줄은 충돌을 푼 커밋이 쓴 줄이 돼서, 6단계에서 처음 쓴 커밋을 찾을 수 없어요.
 
 **완료 기준**
 - `git pull` 출력에 `CONFLICT (content): Merge conflict in README.md`가 나와요(아래 예시 답안).
@@ -201,14 +204,15 @@ kim과 lee가 같은 GitHub 레포를 각자 clone해서, 이슈마다 이름표
 **목표**: 이미 합친 실수 커밋을 기록을 지우지 않고 되돌리고, 모임 시간 줄을 누가 어느 PR에서 적었는지 찾아요.
 
 **할 일**
-1. 한 폴더에서 `docs/meeting-place` 이름표를 만들어 `README.md`에 모임 장소 한 줄을 틀리게 적고, `docs: 모임 장소 적기`로 커밋해 PR로 합쳐요. 장소 내용은 자유예요.
-2. main으로 돌아와 `git pull origin main`을 치고, `git log --oneline`에서 `docs: 모임 장소 적기` 커밋의 해시를 찾아요.
-3. `git checkout -b fix/revert-place`로 되돌리기용 이름표를 만들어요.
-4. `git revert --no-edit 해시`로 되돌리는 커밋을 만들어요.
-5. `git push origin fix/revert-place`로 올리고 PR로 합쳐요.
-6. main으로 돌아와 `git pull origin main` 뒤 `git blame README.md`로 모임 시간 줄을 적은 사람과 커밋 해시를 찾아요.
-7. `git log --oneline`에서 그 커밋이 들어온 PR 번호를 찾아요. `Merge pull request #번호` 줄 끝에는 합친 이름표가 적혀 있어요. 바로 위 줄이 다른 PR일 수 있으니, 그 커밋을 만든 이름표가 적힌 줄을 골라요.
-8. 마지막으로 `docs/record` 이름표에서 `README.md`에 이 레포에서 한 일을 세 줄 이상 적어 PR로 합쳐요.
+1. 두 폴더 가운데 하나를 골라 `git checkout main`, `git pull origin main`을 쳐요. 5단계가 끝난 폴더는 아직 자기 이름표에 있어서, 그대로 이름표를 만들면 옛 `README.md`에서 시작해 PR이 다시 충돌할 수 있어요.
+2. `git checkout -b docs/meeting-place`로 이름표를 만들어요. `README.md`에 모임 장소 한 줄을 틀리게 적고, `docs: 모임 장소 적기`로 커밋해 PR로 합쳐요. 장소 내용은 자유예요.
+3. main으로 돌아와 `git pull origin main`을 치고, `git log --oneline`에서 `docs: 모임 장소 적기` 커밋의 해시를 찾아요.
+4. `git checkout -b fix/revert-place`로 되돌리기용 이름표를 만들어요.
+5. `git revert --no-edit 해시`로 되돌리는 커밋을 만들어요.
+6. `git push origin fix/revert-place`로 올리고 PR로 합쳐요.
+7. main으로 돌아와 `git pull origin main` 뒤 `git blame README.md`로 모임 시간 줄을 적은 사람과 커밋 해시를 찾아요.
+8. `git log --oneline`에서 그 커밋이 들어온 PR 번호를 찾아요. `Merge pull request #번호` 줄 끝에는 합친 이름표가 적혀 있어요. 바로 위 줄이 다른 PR일 수 있으니, 그 커밋을 만든 이름표가 적힌 줄을 골라요.
+9. 마지막으로 main에서 `docs/record` 이름표를 만들고, `README.md`에 이 레포에서 한 일을 세 줄 이상 적어 PR로 합쳐요.
 
 **꼭 지킬 것**
 - 이미 push한 커밋이라 `git reset`과 `--force`는 쓰지 않아요.
@@ -325,7 +329,7 @@ a01fe6b Merge pull request #7 from kim/docs/meeting-time-lee
 
 `869bb55` 바로 위 줄은 #6이지만, 끝에 적힌 이름표가 `docs/meeting-time-kim`이에요. lee의 커밋은 `docs/meeting-time-lee`에서 만들었으니 답은 #7이에요. 이름표 앞의 `kim`은 PR을 연 사람이 아니라 레포 주인이에요.
 
-GitHub 쪽(레포 만들기, 보호 규칙의 거절, PR, 이슈)은 이 연습 레포로 볼 수 없어요. 보호 규칙이 push를 거절하는 모습은 [팀 저장소 처음 설정하기](../../121-team-repo-setup)에서 봐요. 그 강의는 승인 수도 켜서 둘째 줄은 내 화면과 다를 수 있어요. 나머지 출력은 [GitHub CLI 사용하기](../../11-gh-cli)와 [코드 리뷰와 PR 병합](../../122-pr-review)의 실습 화면과 같아요.
+GitHub 쪽(레포 만들기, 보호 규칙의 거절, PR, 이슈)은 이 연습 레포로 볼 수 없어요. 보호 규칙이 push를 거절하는 화면은 [팀 저장소 처음 설정하기](../../121-team-repo-setup)의 GitHub 설정 파트에 있어요. 그 레포는 승인 수를 1로 둬서 둘째 줄은 내 화면과 다를 수 있어요. 나머지 출력은 [GitHub CLI 사용하기](../../11-gh-cli)와 [코드 리뷰와 PR 병합](../../122-pr-review)의 실습 화면과 같아요.
 
 ---
 

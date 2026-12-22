@@ -40,7 +40,7 @@
 3  빨리 팔릴 차  LogisticRegression  정확도  96.67%
 ```
 
-고른 열과 `random_state`가 같으면 숫자도 똑같이 나와요. 다른 열이나 다른 K를 골랐다면 숫자는 달라도 괜찮아요. 왜 그렇게 골랐는지 노트북에 적어 두면 돼요.
+고른 열과 `random_state`가 같으면 숫자도 똑같이 나와요. 4단계에서 학습률 0.5로 터진 숫자만 컴퓨터마다 달라요. 다른 열을 골랐다면 점수는 달라도 괜찮아요. 왜 그렇게 골랐는지 노트북에 적어 두면 돼요.
 
 노트북 맨 끝 마크다운 셀에는 쓴 열, 점수, 새 차 한 대의 예상 가격과 30일 안에 팔릴 확률을 몇 줄로 정리해요. 예시는 예시 답안 맨 끝에 있어요.
 
@@ -99,13 +99,13 @@
 - `corr["price"]`에서 `engine 0.84`가 가장 크고, `age -0.40`, `mileage -0.35`, `accidents -0.07`, `owner_age -0.05`예요.
 - 마크다운 셀에 쓸 열과 뺀 열이 상관계수 숫자와 함께 적혀 있어요.
 
-![산점도 다섯 칸: age, mileage, engine, accidents, owner_age를 가로에 두고 price를 세로에 둔 그래프](./img/used-car-ml-scatter.png)
+![산점도 다섯 칸: age, mileage, engine, accidents, owner_age를 가로에 두고 price를 세로에 둔 그래프. 노트북에는 한 줄로 나오는데, 글자가 보이게 세 줄로 나눠 그렸어요](./img/used-car-ml-scatter.png)
 
 ![상관계수 히트맵: engine과 price가 0.84로 가장 진하고, age와 mileage가 서로 0.91이에요](./img/used-car-ml-heatmap.png)
 
 <details><summary>힌트</summary>
 
-칸 다섯 개는 `for i in range(len(columns)):` 안에서 `ax=axes[i]`로 골라요. 히트맵은 `vmin=-1, vmax=1`을 적어야 0이 가운데 색이에요. 상관계수가 0에 가까운 열은 빼도 돼요. 0.1보다 작아도 정답 규칙에 들어 있을 수 있으니, 애매하면 넣어 보고 3단계 기울기와 점수로 다시 판단해요.
+칸 다섯 개는 `for i in range(len(columns)):` 안에서 `ax=axes[i]`로 골라요. 히트맵은 `vmin=-1, vmax=1`을 적어야 0이 가운데 색이에요. 상관계수가 0에 가까운 열은 빼도 돼요. 0.1보다 작아도 가격에 영향을 줄 수 있으니, 애매하면 넣어 보고 3단계의 기울기가 말이 되는지 봐요. 채점용 점수를 보면서 열을 고르지는 않아요. 고르는 데 쓰면 채점용이 처음 보는 데이터가 아니게 돼요.
 
 </details>
 
@@ -120,7 +120,7 @@
 2. `train_test_split`으로 4분의 1을 채점용으로 떼어 놔요.
 3. 학습용과 채점용의 `shape`를 찍어요.
 4. `StandardScaler`를 만들고 학습용은 `fit_transform`, 채점용은 `transform`해요.
-5. 바꾼 학습용 표의 열마다 평균과 표준편차를 `mean(axis=0)`, `std(axis=0)`로 찍어요.
+5. 바꾼 학습용 표의 열마다 평균과 표준편차를 `mean(axis=0).round(2)`, `std(axis=0).round(2)`로 찍어요.
 
 **꼭 지킬 것**
 - `test_size=0.25`, `random_state=42`를 적어요. 그래야 숫자가 예시 답안과 같아요.
@@ -134,7 +134,7 @@
 
 <details><summary>힌트</summary>
 
-돌려받는 순서는 X 학습, X 채점, y 학습, y 채점이에요. 순서를 바꿔 적으면 `Found input variables with inconsistent numbers of samples`가 나요. 평균이 `-0.`으로 찍혀도 0이에요.
+돌려받는 순서는 X 학습, X 채점, y 학습, y 채점이에요. 순서를 바꿔 적으면 `Found input variables with inconsistent numbers of samples`가 나요. `round(2)`를 빼면 평균이 `9.4e-17`처럼 나와요. 소수점 아래로 0이 16개 이어지는 수라 0으로 봐도 돼요.
 
 </details>
 
@@ -162,7 +162,7 @@
 
 <details><summary>힌트</summary>
 
-`coef_`의 칸 순서는 `features`에 적은 열 순서예요. `for i in range(len(features)):`로 이름과 같이 찍으면 읽기 쉬워요. 새 차 표는 학습 때와 같은 열, 같은 순서로 만들어요. 채점용 R²가 학습용보다 높게 나올 수도 있어요. 채점용이 30대뿐이라 어떤 차가 뽑혔는지에 따라 흔들려요.
+`coef_`의 칸 순서는 `features`에 적은 열 순서예요. `for i in range(len(features)):`로 이름과 같이 찍으면 읽기 쉬워요. 채점용 R²가 학습용보다 높게 나올 수도 있어요. 채점용이 30대뿐이라 어떤 차가 뽑혔는지에 따라 흔들려요.
 
 </details>
 
@@ -176,7 +176,7 @@
 1. 크기를 맞춘 표로 `SGDRegressor`를 만들고, `partial_fit`을 100번 부르며 epoch마다 MSE를 기록하는 함수 `train(eta)`를 만들어요.
 2. `eta0`를 0.0001, 0.001, 0.01, 0.5로 바꿔 마지막 MSE와 채점용 R²를 찍어요.
 3. 0.0001, 0.001, 0.01 세 개의 학습 곡선을 한 그래프에 그려요. 가로축은 epoch, 세로축은 MSE예요.
-4. 어떤 학습률이 알맞은지 마크다운 셀에 한 줄로 적어요.
+4. 학습 곡선을 보고 어떤 학습률이 알맞은지 마크다운 셀에 한 줄로 적어요.
 
 **꼭 지킬 것**
 - `SGDRegressor`의 인자는 `loss="squared_error"`, `learning_rate="constant"`, `eta0=eta`, `shuffle=False`, `random_state=42`예요.
@@ -184,14 +184,18 @@
 
 **완료 기준**
 - 채점용 R²가 0.0001은 0.149, 0.001은 0.953, 0.01은 0.954예요.
-- 0.5는 마지막 MSE가 `993722772897578618978304`처럼 터지고, R²가 큰 음수예요.
+- 0.5는 마지막 MSE가 `993722772897578618978304`처럼 스무 자리가 넘게 터지고, R²가 큰 음수예요. 이 숫자는 컴퓨터마다 달라요.
 - 곡선 세 줄이 한 그래프에 있고, 0.01 곡선은 몇 epoch 만에 바닥에 닿아요.
 
 ![학습 곡선: eta0 0.0001은 천천히 내려가고, 0.001은 40 epoch쯤 바닥에 닿고, 0.01은 몇 epoch 만에 바닥에 닿아요](./img/used-car-ml-learning-curve.png)
 
 <details><summary>힌트</summary>
 
-학습률마다 모델을 새로 만들어야 처음부터 배워요. 그래서 `SGDRegressor(...)`를 함수 안에 둬요. 인자는 `loss="squared_error"`, `learning_rate="constant"`, `eta0=eta`, `shuffle=False`, `random_state=42`예요. 0.5에서는 오류 없이 숫자가 터져요. 그래프에 넣으면 다른 곡선이 바닥에 깔려 안 보이니 숫자로만 봐요.
+`train(eta)` 안에서는 먼저 `SGDRegressor`를 새로 만들고, MSE를 모을 빈 리스트 `losses`를 만들어요. 모델을 함수 밖에서 만들면 앞 학습률로 배운 것에 이어서 배워요.
+
+그다음 `for` 안에서 `partial_fit`을 부르고, 그때 학습용 표로 잰 MSE를 `losses`에 `append`해요. 다 돌면 모델과 `losses`를 함께 돌려줘요. 모델은 채점용 R²에, `losses`는 마지막 MSE와 그래프에 써요.
+
+0.5는 오류 없이 숫자만 터져요. 그래프에 넣으면 나머지 곡선이 바닥에 깔려 안 보여요.
 
 </details>
 
@@ -205,13 +209,14 @@
 1. `y_fast = cars["days"] <= 30`으로 True와 False 정답을 만들고 `value_counts()`를 찍어요.
 2. 같은 `X`와 `y_fast`를 다시 나누고, 채점용 중 True가 몇 대인지 찍어요.
 3. 새 `StandardScaler`(`fast_scaler`)로 크기를 맞춰요.
-4. `KNeighborsClassifier`의 K를 1, 3, 5, 7, 9로 바꿔 채점용 정확도를 찍고 K 하나를 골라요.
-5. 고른 K로 KNN을 다시 학습하고 정확도를 `knn_acc`에 담아요.
+4. K를 7로 정해 `KNeighborsClassifier`를 학습하고, 채점용 정확도를 `knn_acc`에 담아요.
+5. K가 1, 3, 5, 7, 9일 때의 채점용 정확도도 찍어 봐요. 구경만 하고, 4번의 K는 바꾸지 않아요.
 6. `LogisticRegression(max_iter=1000)`으로 학습하고 `classes_`, 가중치, 정확도를 찍어요.
 7. 새 차를 `fast_scaler.transform`한 뒤 두 모델의 `predict`와 로지스틱 회귀의 30일 안에 팔릴 확률을 찍어요.
 
 **꼭 지킬 것**
 - 다시 나눌 때 `test_size=0.25`, `random_state=42`, `stratify=y_fast`를 적어요.
+- 채점용 점수를 보고 K를 고르지 않아요. 고르는 데 쓴 30대는 처음 보는 데이터가 아니라서 점수가 실제보다 좋게 나와요. 그래서 K는 점수를 보기 전에 정해 둬요.
 - 2단계의 `scaler`를 다시 쓰지 않아요. 나눔이 바뀌었으니 새로 `fit_transform`해요.
 
 **완료 기준**
@@ -222,7 +227,7 @@
 
 <details><summary>힌트</summary>
 
-정답이 바뀌었으니 나누기와 크기 맞추기를 새로 해요. 2단계와 같은 이름(`X_train` 등)을 쓰면 회귀용 나눔이 덮이니, 3~4단계를 다시 돌리려면 2단계 셀부터 실행해요. KNN은 거리를 재서 다수결하니 크기를 맞춘 표를 그대로 써요. 확률은 `predict_proba(new_scaled)[0, 1]`이에요. `[0]`만 적으면 두 칸이 남아 f-string에서 `TypeError`가 나요.
+정답이 바뀌었으니 나누기와 크기 맞추기를 새로 해요. 2단계와 같은 이름(`X_train` 등)을 쓰면 회귀용 나눔이 덮이니, 3~4단계를 다시 돌리려면 2단계 셀부터 실행해요. KNN은 거리를 재서 다수결하니 크기를 맞춘 표를 그대로 써요. 5번에서 모델 이름을 또 `knn`으로 적으면 4번에서 학습한 K=7 모델이 덮이니 다른 이름을 써요. 확률은 `predict_proba(new_scaled)[0, 1]`이에요. `[0]`만 적으면 두 칸이 남아 f-string에서 `TypeError`가 나요.
 
 </details>
 
@@ -268,11 +273,12 @@
 
 - `owner_age`까지 다섯 열로 다시 학습해 채점용 R²가 어떻게 바뀌는지 보세요.
 - `random_state`를 0, 1, 2로 바꿔 가격 예측의 R²와 로지스틱 회귀 정확도가 얼마나 흔들리는지 표로 모아 보세요.
+- [make_data.py](./solution/make_data.py)로 새 차 1,000대를 만들어 두 분류 모델을 다시 채점해 보세요. `default_rng(42)`를 `default_rng(7)`로, `n = 120`을 `n = 1000`으로, 저장 이름을 `new_cars.csv`로 바꿔요. 모델은 다시 학습하지 않고 `fast_scaler.transform`만 해요. KNN(K=7)은 83.70%, 로지스틱 회귀는 84.80%가 나와요. 30대로 잰 점수가 얼마나 흔들리는지 볼 수 있어요.
 - 크기를 맞추지 않은 표로 KNN을 학습해 정확도를 비교해 보세요. 숫자가 큰 `engine`이 거리를 거의 다 차지해요.
 
 ## 예시 답안
 
-다 해 본 뒤에 비교해 보세요. 고른 열이나 K가 다르면 숫자는 달라도 괜찮아요. 출력과 그래프가 든 노트북과 데이터를 만든 코드(`make_data.py`, 정답 규칙이 들어 있어요)는 [solution](./solution) 폴더에 있어요. 아래는 그 노트북의 주요 셀과 실제로 실행한 출력이에요.
+다 해 본 뒤에 비교해 보세요. 고른 열이 다르면 숫자는 달라도 괜찮아요. 출력과 그래프가 든 노트북과 데이터를 만든 코드(`make_data.py`, 정답 규칙이 들어 있어요)는 [solution](./solution) 폴더에 있어요. 아래는 그 노트북의 주요 셀과 실제로 실행한 출력이에요.
 
 1단계, 가격 줄의 상관계수
 
@@ -292,7 +298,7 @@ days         0.09
 Name: price, dtype: float64
 ```
 
-`owner_age`는 가격과 상관없어서 뺐어요. `accidents`는 0에 가깝지만 넣어 보니 기울기가 -95로 나와서 남겼어요.
+`owner_age`는 가격과 상관없어서 뺐어요. `accidents`는 0에 가깝지만 넣어 보니 기울기가 -95예요. 사고가 한 번 늘 때마다 값이 95만 원쯤 내려간다는 뜻이라 말이 돼서 남겼어요.
 
 2단계와 3단계, 나누고 선형 회귀로 채점하기
 
@@ -399,10 +405,16 @@ X_train_scaled = fast_scaler.fit_transform(X_train)
 X_test_scaled = fast_scaler.transform(X_test)
 print("채점용 중 빨리 팔린 차:", y_test.sum(), "/", len(y_test))
 
+# K는 점수를 보기 전에 7로 정해 뒀어요
+knn = KNeighborsClassifier(n_neighbors=7)
+knn.fit(X_train_scaled, y_train)
+knn_acc = knn.score(X_test_scaled, y_test)
+
+# 다른 K는 구경만 해요
 for K in [1, 3, 5, 7, 9]:
-    knn = KNeighborsClassifier(n_neighbors=K)
-    knn.fit(X_train_scaled, y_train)
-    print(f"K={K} 정확도: {knn.score(X_test_scaled, y_test):.2%}")
+    other = KNeighborsClassifier(n_neighbors=K)
+    other.fit(X_train_scaled, y_train)
+    print(f"K={K} 정확도: {other.score(X_test_scaled, y_test):.2%}")
 ```
 
 ```text
@@ -418,13 +430,11 @@ K=7 정확도: 93.33%
 K=9 정확도: 93.33%
 ```
 
-7과 9가 같아서 작은 7을 골랐어요. 채점용이 30대라 한 대만 더 맞혀도 3.33%p가 오르니, 비슷한 K끼리는 큰 차이로 보지 않아요.
+이 표를 보고 K를 고르면 안 돼요. 같은 규칙으로 데이터를 300벌 만들어 재 봤어요. 채점용 점수가 가장 높은 K를 고르면 채점용 정확도는 평균 86%인데, 새 차로 다시 재면 81%였어요. K를 7로 미리 정하면 둘 다 82%였어요.
+
+채점용이 30대라 한 대만 더 맞혀도 3.33%p가 올라요. 그래서 비슷한 점수끼리는 큰 차이로 보지 않아요. 새 차가 많으면 점수가 어떻게 달라지는지는 더 해 보기에서 확인해요.
 
 ```python
-knn = KNeighborsClassifier(n_neighbors=7)
-knn.fit(X_train_scaled, y_train)
-knn_acc = knn.score(X_test_scaled, y_test)
-
 logi = LogisticRegression(max_iter=1000)
 logi.fit(X_train_scaled, y_train)
 logi_acc = logi.score(X_test_scaled, y_test)

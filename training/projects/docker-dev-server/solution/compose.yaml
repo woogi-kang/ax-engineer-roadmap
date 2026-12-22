@@ -3,7 +3,7 @@ services:
     image: nginx
     ports:
       - "80:80"
-      - "8081:8081"
+      - "127.0.0.1:8081:8081"
     volumes:
       - ./html:/usr/share/nginx/html
       - ./conf:/etc/nginx/conf.d
