@@ -412,8 +412,8 @@
    }
   },
   "xcart": {
-   "raw": "const fs = require(\"fs\");\nlet cart = [];\ntry {\n  cart = JSON.parse(fs.readFileSync(\"cart.json\", \"utf8\"));\n  console.log(\"장바구니를 이어서 써요\");\n} catch (error) {\n  console.log(\"새 장바구니로 시작해요\");\n  console.log(error.message);\n}\ncart.push({ name: \"라떼\", qty: 1 });\nfs.writeFileSync(\"cart.json\", JSON.stringify(cart, null, 2));\nconsole.log(`담은 메뉴 ${cart.length}개`);\n",
-   "code": "const fs = require(\"fs\");\nlet cart = [];\ntry {\n  cart = JSON.parse(fs.readFileSync(\"cart.json\", \"utf8\"));\n  console.log(\"장바구니를 이어서 써요\");\n} catch (error) {\n  console.log(\"새 장바구니로 시작해요\");\n  console.log(error.message);\n}\ncart.push({ name: \"라떼\", qty: 1 });\nfs.writeFileSync(\"cart.json\", JSON.stringify(cart, null, 2));\nconsole.log(`담은 메뉴 ${cart.length}개`);\n",
+   "raw": "const fs = require(\"fs\");\nlet cart = [];\ntry {\n  cart = JSON.parse(fs.readFileSync(\"cart.json\", \"utf8\"));\n  console.log(\"장바구니를 이어서 써요\");\n} catch (error) {\n  if (error.code !== \"ENOENT\") {\n    throw error;\n  }\n  console.log(\"새 장바구니로 시작해요\");\n  console.log(error.message);\n}\ncart.push({ name: \"라떼\", qty: 1 });\nfs.writeFileSync(\"cart.json\", JSON.stringify(cart, null, 2));\nconsole.log(`담은 메뉴 ${cart.length}개`);\n",
+   "code": "const fs = require(\"fs\");\nlet cart = [];\ntry {\n  cart = JSON.parse(fs.readFileSync(\"cart.json\", \"utf8\"));\n  console.log(\"장바구니를 이어서 써요\");\n} catch (error) {\n  if (error.code !== \"ENOENT\") {\n    throw error;\n  }\n  console.log(\"새 장바구니로 시작해요\");\n  console.log(error.message);\n}\ncart.push({ name: \"라떼\", qty: 1 });\nfs.writeFileSync(\"cart.json\", JSON.stringify(cart, null, 2));\nconsole.log(`담은 메뉴 ${cart.length}개`);\n",
    "changed": false,
    "prettierError": null,
    "runs": [

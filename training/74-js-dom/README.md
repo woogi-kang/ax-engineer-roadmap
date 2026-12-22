@@ -23,7 +23,7 @@
 
 ## 시작하기 전에
 
-- HTML과 CSS 1강의 VS Code 확장 Live Preview와 Prettier, 저장할 때 정리 설정을 그대로 써요. HTML과 CSS 1강에서 만든 `launch.json`(F5로 Chrome 창 열기)도 필요할 때 써요.
+- HTML과 CSS 1강의 VS Code 확장 Live Preview와 Prettier, 저장할 때 정리 설정을 그대로 써요. F5로 Chrome 창을 열고 싶으면 HTML과 CSS 1강에서 만든 `~/profile/.vscode` 폴더를 `~/js-web` 안에 복사해요. `launch.json`이 없는 폴더에서 F5를 누르면 디버거를 고르는 목록만 떠요.
 - 실습 폴더는 새로 만드는 `~/js-web`이에요. 1강의 `~/js-basics`와 따로 둬요.
 - HTML과 CSS 7강의 CSS 선택자(태그, `.class`, `#id`), 2강의 `if`, 3강의 `for`, 5강의 객체와 배열, `filter`를 이어서 써요.
 - 개발자 도구는 F12(Mac `Cmd+Option+I`)로 열어요.
@@ -36,7 +36,7 @@
 | 1 · 브라우저에서 JS 돌리기 | 3~9 | HTML 안에 넣은 코드를 두 페이지에서 고치다 어긋나는 장면, `main.js`로 나누기, `node main.js`의 `document is not defined`, 큰 그림(HTML, DOM, 화면), 실습 준비(7쪽), 가장 짧은 한 줄, 소스 보기와 Elements 비교 |
 | 2 · 요소 찾기 | 10~13 | DOM 나무와 요소, `querySelector`와 CSS 선택자, 첫 번째 하나와 `null`, Console에 직접 쳐 보기 |
 | 3 · 글자와 class 바꾸기 | 14~17 | `textContent` 읽기와 바꾸기, `classList.add`, `classList.remove` |
-| 4 · 요소 만들어 붙이기 | 18~22 | `createElement`, `append`, 배열로 메뉴판 그리기, `if`로 품절 표시, 손으로 적은 목록과 비교 |
+| 4 · 요소 만들어 붙이기 | 18~22 | `createElement`, `append`, `index.html`의 `body` 바꾸기와 배열로 메뉴판 그리기(20쪽), `if`로 품절 표시, 손으로 적은 목록과 비교 |
 | 5 · 오류와 함정 | 23~27 | head에 둔 script, `#` 빠짐, append 빠짐, class 이름의 점, script 파일 이름 오타(404) |
 | 6 · 실제 상황 | 28~30 | 주문 가능한 메뉴 수, 오늘의 메뉴 바꾸기, 메뉴판 페이지 완성 |
 | 정리 | 31~34 | node와 브라우저 비교, 막힐 때, 언제 무엇을 쓰는지, 한 장 요약 |
@@ -44,9 +44,9 @@
 ## 핵심 개념
 
 ```
-index.html ──읽어서──▶  DOM (document)  ──그대로──▶  화면
-style.css  ───────────────────────────── 모양 ──▶
-main.js    ──찾고, 바꾸고, 붙여요──▶ DOM
+index.html -- 읽어서 만들어요 -->  DOM (document) -- 그려요 -->  화면
+main.js    -- 찾고, 바꾸고, 붙여요 -->  DOM
+style.css  -- 모양을 입혀요 ------------------------------->  화면
 ```
 
 - 브라우저는 `index.html`을 위에서부터 읽어서 태그마다 칸(요소)을 만들고 나무 모양으로 이어 둬요. 이 나무가 DOM이고, JS에서는 `document`로 꺼내요.
@@ -54,6 +54,7 @@ main.js    ──찾고, 바꾸고, 붙여요──▶ DOM
 - `node`로 돌리면 화면도 HTML도 없어서 `document`가 없어요. DOM을 바꾸는 코드는 브라우저에서 돌려요.
 - JS가 바꾸는 것은 브라우저 안의 DOM이에요. `index.html` 파일은 그대로라서 새로고침하면 처음부터 다시 돌아요.
 - `querySelector`에는 HTML과 CSS 7강의 CSS 선택자를 그대로 넣어요. 태그는 이름만, class는 점, id는 `#`이에요. 여럿이면 첫 번째 하나, 없으면 `null`이에요.
+- 코드를 `main.js` 한 파일에 두고 여러 페이지가 `script`로 불러오면, 가격을 고칠 때 그 파일만 고치면 돼요. HTML마다 코드를 적어 두면 한쪽만 고치고 다른 쪽을 잊기 쉬워요.
 - `script` 태그는 `body` 맨 끝에 둬요. 위의 태그를 브라우저가 다 읽은 뒤에 JS가 돌아요.
 
 ## 실습
@@ -64,7 +65,7 @@ main.js    ──찾고, 바꾸고, 붙여요──▶ DOM
 mkdir ~/js-web
 ```
 
-2. File > Open Folder로 `js-web`을 열고 `index.html`, `style.css`, `main.js` 세 파일을 만들어요.
+2. File > Open Folder로 `js-web`을 열고 `index.html`, `style.css`, `main.js` 세 파일을 만들어요. `main.js`는 아직 비워 둬요. 처음 `index.html`은 7쪽과 같아요.
 
 ```html
 <!doctype html>
@@ -76,10 +77,13 @@ mkdir ~/js-web
   </head>
   <body>
     <h1>우리 카페</h1>
-    <p id="today">오늘의 메뉴: 준비 중</p>
-    <h2>메뉴판</h2>
-    <ul id="menu"></ul>
-    <p id="count"></p>
+    <p class="notice">매일 아침 9시에 열어요</p>
+    <p id="today">오늘의 메뉴: 라떼</p>
+    <ul id="menu">
+      <li>아메리카노 4500원</li>
+      <li id="latte">라떼 5000원</li>
+      <li>모카 5500원</li>
+    </ul>
     <script src="main.js"></script>
   </body>
 </html>
@@ -97,9 +101,46 @@ body {
 }
 ```
 
-3. `index.html`을 열고 Show Preview를 눌러요. 개발자 도구가 필요하면 미리보기 메뉴의 Open in Browser나 HTML과 CSS 1강의 F5로 브라우저를 열고 F12를 눌러요.
+3. `index.html`을 열고 Show Preview를 눌러요. 개발자 도구를 쓰려면 미리보기 메뉴의 Open in External Browser(예전 판은 Open in Browser)를 누르거나, Chrome 주소창에 `http://127.0.0.1:3000/index.html`을 직접 치고 F12를 눌러요.
 
-4. `main.js`에 메뉴판 코드를 적고 저장해요. Live Preview가 페이지를 다시 불러요.
+4. `main.js`에서 요소를 찾아 글자와 class를 바꿔요. 저장하면 Live Preview가 페이지를 다시 불러요.
+
+```javascript
+const today = document.querySelector("#today");
+today.textContent = "오늘의 메뉴: 모카";
+
+const latte = document.querySelector("#latte");
+latte.classList.add("soldout");
+```
+
+오늘의 메뉴가 모카로 바뀌고, 라떼 줄이 회색에 가운데 줄로 그어져요. `add`를 `remove`로 바꾸면 떼는 것인데, 라떼에 처음부터 `soldout`이 없으면 아무 변화가 없어요. `index.html`의 라떼 줄을 `<li id="latte" class="soldout">`으로 바꾸고 `remove`를 돌리면 떼어지는 것이 보여요.
+
+5. 새 태그를 만들어 붙여요. `main.js` 아래에 이어 적어요.
+
+```javascript
+const li = document.createElement("li");
+li.textContent = "녹차 4800원";
+
+const menuList = document.querySelector("#menu");
+menuList.append(li);
+```
+
+목록 맨 끝에 `녹차 4800원`이 생겨요. 마지막 줄을 지우면 오류 없이 녹차만 사라져요. 확인하고 다시 넣어요.
+
+6. 이제 목록을 배열로 그려요. `index.html`의 `body`를 이렇게 바꿔요. 손으로 적은 `li`를 지우고, 글자를 채워 넣을 빈 줄 `count`를 미리 만들어요.
+
+```html
+  <body>
+    <h1>우리 카페</h1>
+    <p id="today">오늘의 메뉴: 준비 중</p>
+    <h2>메뉴판</h2>
+    <ul id="menu"></ul>
+    <p id="count"></p>
+    <script src="main.js"></script>
+  </body>
+```
+
+7. `main.js`는 모두 지우고 새로 적어요. `#latte`가 없어졌으니 4번 코드를 남겨 두면 `latte`가 `null`이라 오류가 나요.
 
 ```javascript
 const menus = [
@@ -143,7 +184,7 @@ today.textContent = `오늘의 메뉴: ${pick.name} ${pick.price}원`;
 주문 가능 3개 · 품절 1개
 ```
 
-5. F12 Console에 한 줄씩 쳐서 찾아 봐요. 새로고침하면 처음으로 돌아가요.
+8. F12 Console에 한 줄씩 쳐서 찾아 봐요. 새로고침하면 처음으로 돌아가요.
 
 ```javascript
 document.querySelector("#today").textContent
@@ -151,6 +192,12 @@ document.querySelector("#today").textContent
 
 ```
 '오늘의 메뉴: 모카 5500원'
+```
+
+9. `ul`에 `textContent`로 글자를 넣으면 어떻게 되는지 Console에서 봐요. 안에 있던 `li`가 모두 지워지고 글자만 남아요. 새로고침하면 돌아와요.
+
+```javascript
+document.querySelector("#menu").textContent = "준비 중"
 ```
 
 ## 명령어 요약
@@ -161,7 +208,7 @@ document.querySelector("#today").textContent
 | `document.querySelector(".notice")` | class로 찾기 (점을 붙여요) |
 | `document.querySelector("#today")` | id로 찾기 (`#`을 붙여요), 없으면 `null` |
 | `today.textContent` | 태그 안의 글자 읽기 |
-| `today.textContent = "오늘의 메뉴: 모카";` | 태그 안의 글자 바꾸기 |
+| `today.textContent = "오늘의 메뉴: 모카";` | 태그 안의 글자 바꾸기 (안에 든 태그는 지워져요) |
 | `li.classList.add("soldout");` | class 붙이기 (점 없이 이름만) |
 | `li.classList.remove("soldout");` | class 떼기 |
 | `document.createElement("li")` | 새 태그 만들기 (아직 화면에 없어요) |
@@ -173,9 +220,11 @@ document.querySelector("#today").textContent
 | --- | --- | --- |
 | `ReferenceError: document is not defined` | `node main.js`로 실행했어요 | Live Preview로 `index.html`을 열어요 |
 | `Uncaught TypeError: Cannot set properties of null (setting 'textContent')` | `querySelector`가 못 찾았어요. script가 head에 있거나 선택자에 `#` `.`이 빠졌어요 | script를 body 맨 끝으로 옮기고 선택자를 봐요. Console에 선택자를 쳐서 `null`인지 확인해요 |
-| `Failed to load resource: the server responded with a status of 404 (Not Found)` | script `src`의 파일 이름이 틀렸어요 | 파일 목록의 이름과 한 글자씩 맞춰요 |
+| `Failed to load resource: the server responded with a status of 404 (Not Found)`, F12를 켜 둔 채 새로고침하면 `GET …/mian.js net::ERR_ABORTED 404 (Not Found)` | script `src`의 파일 이름이 틀렸어요 | 파일 목록의 이름과 한 글자씩 맞춰요 |
 | 오류 없이 목록이 비어요 | `append`를 빼먹었어요 | Elements에서 ul 안을 열어 보고 `menuList.append(li);`를 넣어요 |
 | class를 붙였는데 모양이 그대로예요 | `classList.add(".soldout")`처럼 점을 넣었어요 | `classList.add("soldout")`으로 점 없이 적어요 |
+| 목록의 `li`가 모두 사라졌어요 | `ul`의 `textContent`에 글자를 넣었어요. 안에 든 태그까지 지워져요 | 목록에는 `li`를 만들어 `append`로 붙여요 |
+| 고친 내용이 안 나와요 | 다른 폴더의 `main.js`를 고쳤거나 저장 전이에요 | VS Code에 연 폴더가 `js-web`인지 보고, 저장하고 새로고침해요 |
 | Console에서 바꾼 게 사라져요 | 새로고침하면 처음부터 다시 돌아요 | 남길 코드는 `main.js`에 적어요 |
 
 ## 강사용

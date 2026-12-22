@@ -49,19 +49,19 @@ o.append(tag(con.left + 1000, con.ly(3, 2) + con.lh / 2, "통째로 찍으면 at
 W("errobj", o, "catch 옆 괄호 안의 error에는 무슨 오류가 났는지 담긴 값이 들어와요. typeof로 물어보면 object, 5강에서 배운 객체예요. name에는 오류 종류 SyntaxError가, message에는 무엇이 틀렸는지 설명이 들어 있어요. 1번 글자에서 큰따옴표 키를 기대했는데 작은따옴표가 나왔다는 7강의 그 메시지예요. error를 통째로 찍으면 오류 이름과 설명에 at 줄까지 길게 나와요. 사람에게 보여 줄 안내에는 보통 error.message만 써요." + REAL + PRET + FOLD)
 
 # three kinds
-o = [sec("kinds")] + head(P2, "어떤 오류든 catch가 잡아요. error.name으로 종류를 알아요")
+o = [sec("kinds")] + head(P2, "실행 중에 난 오류는 종류를 가리지 않고 catch가 잡아요")
 ed = eds("kinds", 96, 186, 1000, 21, lh=1.32)
 o.append(ed.html())
 con = Term(96, ed.top + ed.h + 16, 1728, term_rows("kinds"), 22)
 o.append(con.html())
-KD = [(1, 0, "SyntaxError", "JSON 규칙에 안 맞는 글자를 parse했어요", "72"), (6, 1, "TypeError", "undefined에서 값을 꺼내려 했어요", "70"), (11, 2, "ReferenceError", "만든 적 없는 이름을 썼어요", "66")]
+KD = [(1, 0, "SyntaxError", "JSON 규칙에 안 맞는 글자를 parse했어요", "7강"), (6, 1, "TypeError", "undefined에서 값을 꺼내려 했어요", "5강"), (11, 2, "ReferenceError", "만든 적 없는 이름을 썼어요", "1강")]
 for k, (li, ri, nm, ds, ch) in enumerate(KD):
     o.append(bracket(ed, k + 1, li, li + 2, TRY))
     y = ed.ly(li)
     o.append(f'<div{rise(k + 1)} style="position:absolute;left:1140px;top:{y - 6:.0f}px;width:684px;display:flex;flex-direction:column;gap:6px">'
              + p(f"font-family:{MONO};font-size:32px;font-weight:700;color:{RED}", nm) + p(f"font-size:26px;line-height:1.4;color:{INK};word-break:keep-all", e(ds) + f' <span style="color:{GRAY}">({ch}에서 봤어요)</span>') + '</div>')
     o.append(trow(con, k + 1, ri, RED, ttw(plain(con.rows[ri][1][0]), 22) + 30))
-W("kinds", o, "지금까지 만난 오류 세 가지를 try 상자 세 개에 하나씩 넣었어요. 빈 글자를 parse하면 7강에서 본 SyntaxError, 없는 칸 size에서 length를 꺼내면 5강에서 본 TypeError, 만든 적 없는 price를 쓰면 1강에서 본 ReferenceError예요. 셋 다 catch가 잡아서 프로그램이 끝까지 돌았어요. catch는 오류 종류를 가리지 않고 잡아요. 무슨 오류인지는 error.name과 error.message를 찍어 보면 알아요." + REAL + PRET)
+W("kinds", o, "지금까지 만난 오류 세 가지를 try 상자 세 개에 하나씩 넣었어요. 빈 글자를 parse하면 7강에서 본 SyntaxError, 없는 칸 size에서 length를 꺼내면 5강에서 본 TypeError, 만든 적 없는 price를 쓰면 1강에서 본 ReferenceError예요. 셋 다 catch가 잡아서 프로그램이 끝까지 돌았어요. try 안을 실행하다 난 오류라면 catch는 종류를 가리지 않고 잡아요. 무슨 오류인지는 error.name과 error.message를 찍어 보면 알아요." + REAL + PRET)
 
 # finally
 o = [sec("finally")] + head(P2, "finally { }는 성공해도 실패해도 마지막에 꼭 실행돼요")

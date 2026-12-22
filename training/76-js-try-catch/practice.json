@@ -39,7 +39,8 @@
         "SyntaxError | Unexpected end of JSON input",
         "TypeError | Cannot read properties of undefined (reading 'length')",
         "ReferenceError | price is not defined"
-      ]
+      ],
+      "diff": "사파리에서는 오류 설명 문구가 달라서 \"수업 출력과 달라요\"가 떠요. 앞의 SyntaxError, TypeError, ReferenceError는 같아요."
     },
     {
       "id": "j76d",
@@ -53,7 +54,8 @@
         "읽기 끝",
         "못 읽었어요: Unexpected end of JSON input",
         "읽기 끝"
-      ]
+      ],
+      "diff": "사파리에서는 \"못 읽었어요\" 뒤의 오류 문구가 달라서 \"수업 출력과 달라요\"가 떠요. \"읽기 끝\"이 두 번 찍히는 것은 같아요."
     },
     {
       "id": "j76e",
@@ -89,12 +91,12 @@
       "page": 16,
       "part": "3 · throw로 직접 오류 내기",
       "title": "throw new Error()로 직접 오류 내기",
-      "err": true,
       "code": "function orderPrice(price, qty) {\n  if (qty < 1) {\n    throw new Error(\"수량은 1 이상이어야 해요\");\n  }\n  return price * qty;\n}\nconsole.log(orderPrice(5000, 2));\nconsole.log(orderPrice(5000, 0));\nconsole.log(\"다음 주문\");",
       "expect": [
         "10000",
         "Error: 수량은 1 이상이어야 해요"
-      ]
+      ],
+      "err": true
     },
     {
       "id": "j76h",
@@ -109,6 +111,18 @@
       ]
     },
     {
+      "id": "j76k",
+      "chain": "j76k",
+      "page": 21,
+      "part": "4 · 오류와 함정",
+      "title": "진짜 까닭을 숨기는 catch 고치기",
+      "code": "const text = '{\"shop\": \"우리 카페\"}';\ntry {\n  const config = JSON.prase(text);\n  console.log(config.shop);\n} catch (error) {\n  // error.message를 같이 찍고\n  // 까닭을 읽어 틀린 줄을 고쳐요\n  console.log(\"설정 파일이 깨졌어요\");\n}",
+      "expect": [
+        "설정 파일이 깨졌어요"
+      ],
+      "diff": "고친 뒤에는 \"수업 출력과 달라요\"가 뜨는 것이 맞아요. 우리 카페가 나오면 다 고친 거예요."
+    },
+    {
       "id": "j76i",
       "chain": "j76i",
       "page": 22,
@@ -118,6 +132,18 @@
       "expect": [
         "주문 실패: undefined"
       ]
+    },
+    {
+      "id": "j76l",
+      "chain": "j76l",
+      "page": 25,
+      "part": "5 · 실제 상황",
+      "title": "깨진 장바구니를 덮어쓰지 않게 고치기",
+      "code": "// saved는 파일 대신 쓰는 글자예요\n// 맨 끝 ]가 지워져 있어요\nlet saved = '[\"모카\", \"녹차\"';\n\nfunction loadCart(text) {\n  if (text === \"\") {\n    return [];\n  }\n  try {\n    return JSON.parse(text);\n  } catch (error) {\n    // 넘기지 말고 다시 던져요\n    return [];\n  }\n}\n\ntry {\n  const cart = loadCart(saved);\n  cart.push(\"라떼\");\n  saved = JSON.stringify(cart);\n} catch (error) {\n  console.log(\"저장하지 않았어요\");\n}\nconsole.log(saved);",
+      "expect": [
+        "[\"라떼\"]"
+      ],
+      "diff": "고친 뒤에는 \"수업 출력과 달라요\"가 뜨는 것이 맞아요. \"저장하지 않았어요\"가 나오고 모카와 녹차가 그대로 남으면 다 고친 거예요."
     },
     {
       "id": "j76j",

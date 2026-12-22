@@ -189,6 +189,29 @@ test("JS engine runs prelude, async/await, and formats values/errors/circular ob
   assert.equal(formatValue(new Map([["a", 1]])), "Map(1) { 'a' => 1 }");
 });
 
+test("JS engine waits for leftover timers and stops at an error inside a timer", async () => {
+  const js = makeJs();
+  const run = (code) => js.run({ prelude: [], code });
+
+  const later = await run("setTimeout(() => console.log('B'), 0); Promise.resolve('p').then((v) => console.log(v)); console.log('A');");
+  assert.equal(later.status, "ok");
+  assert.deepEqual(later.out, ["A", "p", "B"]);
+
+  const cleared = await run("let n = 0; const id = setInterval(() => { n++; console.log(n); if (n === 2) clearInterval(id); }, 5);");
+  assert.deepEqual(cleared.out, ["1", "2"]);
+
+  // node:test fails on any unhandled rejection by itself, so only a thrown error is checked here.
+  const thrown = await run("setTimeout(() => { null.x; }, 5); setTimeout(() => console.log('late'), 50); console.log('first');");
+  assert.equal(thrown.status, "err");
+  assert.equal(thrown.out.length, 2);
+  assert.equal(thrown.out[0], "first");
+  assert.match(thrown.out[1], /^TypeError:/);
+
+  const flood = await run("setInterval(() => { for (let i = 0; i < 500; i++) console.log(i); }, 1);");
+  assert.equal(flood.status, "long");
+  assert.equal(flood.out.length, 3000);
+});
+
 test("makePython wires PYTHONHASHSEED, packages, streaming chunks, and prelude cleanup", async () => {
   let receivedOpts = null;
   let loadedPackages = null;
