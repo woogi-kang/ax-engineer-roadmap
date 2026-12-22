@@ -36,10 +36,12 @@
 
 | | push 전 (내 컴퓨터에만) | push 뒤 (GitHub과 팀원에게도) |
 | --- | --- | --- |
-| 혼자 쓰는 레포 | `git reset --hard HEAD~1` 뒤 다시 커밋 (2강) | `git revert --no-edit 해시`, `git push origin main` |
-| 팀 레포 | `git branch 이름` 뒤 `git reset --hard HEAD~1` (6강 케이스 8) | `git revert --no-edit 해시`, PR이면 `-m 1`이나 Revert 버튼 |
+| 혼자 쓰는 레포 | `git reset HEAD~1` 뒤 고쳐서 다시 커밋 (2강). 고친 내용은 파일에 남아요 | `git revert --no-edit 해시`, `git push origin main` |
+| 팀 레포 | `git status`가 깨끗한지 보고 `git branch 이름` 뒤 `git reset --hard HEAD~1` (6강 케이스 8) | `git revert --no-edit 해시`, PR이면 `-m 1`이나 Revert 버튼 |
 
 push한 커밋은 GitHub과 팀원 컴퓨터에도 있어요. reset으로 내 컴퓨터에서만 지우면 push가 거절되고, `--force`로 밀어 올리면 그사이 팀원이 올린 커밋까지 지워져요. revert는 실수한 커밋을 그대로 두고, 그 커밋이 한 일을 거꾸로 하는 새 커밋을 만들어요. 기록이 어긋나지 않아서 팀원은 평소처럼 pull만 하면 돼요.
+
+> **주의** `git reset --hard`는 커밋하지 않은 변경까지 지워요. 고쳐서 다시 커밋할 때는 `--hard`를 붙이지 않아요. 팀 레포에서도 치기 전에 `git status`로 커밋하지 않은 변경이 없는지 봐요.
 
 ### revert 커밋이 남기는 기록
 

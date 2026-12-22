@@ -737,7 +737,7 @@ CBY, CLH = CY + 230, 48
 o.append(f'<div style="position:absolute;left:{CX}px;top:{CBY}px;width:{BW - 2 * CX}px;height:{len(CMDS) * CLH + 40}px;background:#F2F1EC;border-radius:12px"></div>')
 for i, c in enumerate(CMDS):
     o.append(at(CX + 28, CBY + 20 + i * CLH, gtext(e(c), 28, INK, 700, True)))
-NOTES_R = ["1. .env.local의 값은 팀 채널에서 받아 채워요.", "2. 인증서는 certs/x.cert에 둬요.", "3. http://localhost:3000 을 열어요."]
+NOTES_R = ["1. .env.local의 값은 팀 공유 볼트에서 받아 채워요.", "2. 인증서 파일도 볼트에서 받아 certs/x.cert에 둬요.", "3. http://localhost:3000 을 열어요."]
 for i, t in enumerate(NOTES_R):
     o.append(at(CX, CBY + len(CMDS) * CLH + 70 + i * 42, gtext(e(t), 24)))
 o.append('</div></div>')
@@ -749,7 +749,7 @@ for i, (t, c) in enumerate(RL):
     o.append(lab(RLX, yy + 6, t, INK, 26, order=i + 1, at=DELAY(200) + DIM("rd")))
 o.append(run_off(4))
 o.append(caption("받은 사람이 README만 보고 화면까지 띄우면 세팅이 끝난 거예요.", 930))
-W("readme", o, "README에는 레포를 받은 사람이 순서대로 칠 명령 세 줄을 적어요. npm install로 node_modules를 다시 만들고, .env.example을 복사해 .env.local을 만든 뒤, npm run dev로 띄워요. 레포에 올리지 않은 것이 무엇이고 어떻게 다시 만드는지가 README에 다 있어야 해요. 아래 번호 목록에는 값은 어디서 받는지, 인증서는 어디에 두는지 적었어요. 클릭할 때마다 명령 한 줄씩 짚어요. GitHub 첫 화면에 README가 이렇게 바로 보여요. 화면은 다시 그렸고, 내용은 tools/start/readme.txt 그대로예요.")
+W("readme", o, "README에는 레포를 받은 사람이 순서대로 칠 명령 세 줄을 적어요. npm install로 node_modules를 다시 만들고, .env.example을 복사해 .env.local을 만든 뒤, npm run dev로 띄워요. 레포에 올리지 않은 것이 무엇이고 어떻게 다시 만드는지가 README에 다 있어야 해요. 아래 번호 목록에는 값과 인증서를 어디서 받아 어디에 두는지 적었어요. 볼트는 초대한 팀원만 여는 비밀번호 관리 도구의 공유 칸이에요. 고르는 법은 16강에서 봐요. 클릭할 때마다 명령 한 줄씩 짚어요. GitHub 첫 화면에 README가 이렇게 바로 보여요. 화면은 다시 그렸고, 내용은 tools/start/readme.txt 그대로예요.")
 
 # ============================== pr-template ==============================
 o = [sec("pr-template")] + head(EB3, "PR 템플릿을 넣어 두면 PR 본문이 미리 채워져요", BL)
@@ -1043,10 +1043,10 @@ for i in pls:
 o.append(zoom(1, L, ty(TY, pls[0], S) - 10, tw_ * 0.6, lh(S) * len(pls) + 20, pad=50, max_scale=2.4))
 o.append(zoom_off(2))
 LX = L + tw_ + 60
-o.append(lab(LX, ty(TY, pls[0], S) - 20, "이름과 주석만 더했어요.<br>값은 팀 채널로 보내요", GR, 28, order=1, w=RIGHT - LX, at=DELAY(500)))
+o.append(lab(LX, ty(TY, pls[0], S) - 20, "이름과 주석만 더했어요.<br>비밀 값은 볼트에 넣어요", GR, 28, order=1, w=RIGHT - LX, at=DELAY(500)))
 o.append(lab(LX, ty(TY, len(cl) - 2, S) - 30, "리뷰하는 사람은 이 줄을 보고<br>자기 .env.local에도 더해요", INK, 26, order=3, w=RIGHT - LX))
 o.append(caption("코드가 새 값을 읽기 시작한 PR에 .env.example도 같이 넣어요.", 956))
-W("new-env", o, "실제 상황 하나예요. park이 Next.js 9강에서 본 메뉴 서버 주소 MENU_API_URL을 쓰는 코드를 만들었어요. 코드만 올리면 다른 팀원은 pull한 뒤 값이 없어서 화면이 깨져요. 그래서 같은 PR에 .env.example 두 줄을 같이 넣어요. git diff의 + 줄이 바로 그 두 줄이에요. 첫 클릭에 + 줄을 확대하고 둘째 클릭에 돌아와요. 값은 레포가 아니라 팀 채널로 따로 보내요. PR 템플릿에 넣어 둔 .env.example 체크 칸이 이걸 떠올리게 해 줘요. 이름표는 git checkout -b feature/park-menu-api로 만들었어요. " + HOW)
+W("new-env", o, "실제 상황 하나예요. park이 Next.js 9강에서 본 메뉴 서버 주소 MENU_API_URL을 쓰는 코드를 만들었어요. 코드만 올리면 다른 팀원은 pull한 뒤 값이 없어서 화면이 깨져요. 그래서 같은 PR에 .env.example 두 줄을 같이 넣어요. git diff의 + 줄이 바로 그 두 줄이에요. 첫 클릭에 + 줄을 확대하고 둘째 클릭에 돌아와요. MENU_API_URL은 비밀이 아니라서 PR 설명에 값을 적어도 돼요. DB 주소나 키 같은 비밀 값이면 팀 공유 볼트에 넣고, PR에는 볼트에 넣었다고만 적어요. PR 템플릿에 넣어 둔 .env.example 체크 칸이 이걸 떠올리게 해 줘요. 이름표는 git checkout -b feature/park-menu-api로 만들었어요. " + HOW)
 
 # ============================== trouble ==============================
 o = [sec("trouble")] + head(EB5, "막히면 이 표를 봐요", OR)
@@ -1080,7 +1080,7 @@ o = [f'<section id="checklist" data-transition="fade" style="background:{BG};col
 CUR[0] = "checklist"
 CK = [("kim 컴퓨터에서", KIM, ["Public 빈 레포 만들기", ".gitignore에 .env* !.env.example certs/", ".env.example에 이름만", "README에 실행 명령 세 줄", ".github/pull_request_template.md", "git status 보고 push origin main"]),
       ("GitHub 설정에서", GH, ["Collaborators로 팀원 초대", "main: PR 필요, 승인 1명", "관리자도 막을지 팀이 정하기", "합치기 버튼 하나만 켜기", "Automatically delete head branches"]),
-      ("팀원과 같이", LEE, ["clone 뒤 cp .env.example .env.local", "값은 팀 채널에서 받기", "npm install, npm run dev", "변경은 이름표에서 PR로", "새 값은 .env.example도 같이"])]
+      ("팀원과 같이", LEE, ["clone 뒤 cp .env.example .env.local", "값은 팀 공유 볼트에서 받기", "npm install, npm run dev", "변경은 이름표에서 PR로", "새 값은 .env.example도 같이"])]
 for i, (t, c, items) in enumerate(CK):
     x = L + i * 600
     if i:

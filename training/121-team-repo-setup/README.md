@@ -52,6 +52,8 @@
 | `README.md` (실행 방법) | `.next/` (`npm run dev`, `build`가 만들어요) |
 | `.github/pull_request_template.md` | |
 
+팀원에게 건넬 `.env.local`의 값과 인증서 파일은 팀 공유 볼트(비밀번호 관리 도구의 공유 칸)에 넣어요. 단체방이나 채널에 붙이면 방에 있는 사람이 모두 보고 대화 기록에도 남아요. 볼트를 고르고 쓰는 법은 [터미널과 Git 16강 · API 키와 환경 변수 관리](../125-secrets-sharing)에서 봐요. `MENU_API_URL=http://localhost:8000`처럼 비밀이 아닌 값은 PR 설명에 적어도 돼요.
+
 ### 우리 팀 `.gitignore`
 
 ```gitignore
@@ -173,7 +175,7 @@ cd ~/practice
 git clone https://github.com/kim/cafe-app.git
 cd cafe-app
 ls -a                                  # .env.example은 있고 .env.local은 없어요
-cp .env.example .env.local             # 값은 팀 채널에서 받아 채워요
+cp .env.example .env.local             # 값은 팀 공유 볼트에서 받아 채워요
 git status                             # working tree clean
 npm install
 npm run dev                            # - Environments: .env.local 줄을 확인해요

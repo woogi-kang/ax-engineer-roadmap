@@ -267,7 +267,7 @@
     {
      "cmd": "git commit -m \"chore: 팀 프로젝트 첫 세팅\"",
      "out": [
-      "[main (root-commit) 9ae01b1] chore: 팀 프로젝트 첫 세팅",
+      "[main (root-commit) 050759e] chore: 팀 프로젝트 첫 세팅",
       " 8 files changed, 56 insertions(+)",
       " create mode 100644 .env.example",
       " create mode 100644 .github/pull_request_template.md",
@@ -315,7 +315,7 @@
     {
      "cmd": "git commit -m \"feat: 메뉴 페이지 추가\"",
      "out": [
-      "[main db0e055] feat: 메뉴 페이지 추가",
+      "[main 8055413] feat: 메뉴 페이지 추가",
       " 1 file changed, 1 insertion(+)",
       " create mode 100644 app/menu.tsx"
      ],
@@ -354,7 +354,7 @@
     {
      "cmd": "git reset --hard HEAD~1",
      "out": [
-      "HEAD is now at 9ae01b1 chore: 팀 프로젝트 첫 세팅"
+      "HEAD is now at 050759e chore: 팀 프로젝트 첫 세팅"
      ],
      "cwd": "~/practice/cafe-app"
     },
@@ -535,7 +535,7 @@
     {
      "cmd": "git commit -m \"chore: .env.example에 MENU_API_URL 추가\"",
      "out": [
-      "[feature/park-menu-api f38d0b2] chore: .env.example에 MENU_API_URL 추가",
+      "[feature/park-menu-api 21a174d] chore: .env.example에 MENU_API_URL 추가",
       " 1 file changed, 3 insertions(+)"
      ],
      "cwd": "~/practice/cafe-app"

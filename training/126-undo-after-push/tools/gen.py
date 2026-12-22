@@ -441,8 +441,8 @@ o.append(dot(330, LY, LEE, label="d683da1"))
 o.append(dot(500, LY, KIM, "x", label="1d726d0", lcolor=RED))
 o.append(f'<div{bi("fade", 1)} style="position:absolute;left:466px;top:{LY - 34}px;width:68px;height:68px;border-radius:50%;background:{BG}"></div>')
 o.append(dot(500, LY, GRAY, "g", attrs=bi("fade", 1)))
-o.append(lab(L, 640, "git reset --hard HEAD~1", INK, 28, mono=True, order=1))
-o.append(lab(L, 690, "커밋을 지우고 다시 만들어요 (2강, 6강 케이스 8)", SUB, 26, order=1))
+o.append(lab(L, 640, "git reset HEAD~1", INK, 28, mono=True, order=1))
+o.append(lab(L, 690, "커밋만 취소하고, 고쳐서 다시 커밋해요 (2강)", SUB, 26, order=1))
 # right: three lanes, R travels kim -> GitHub -> lee
 RY = {"kim": 400, "gh": 540, "lee": 680}
 RX0, RX1 = 1000, 1824
@@ -463,7 +463,7 @@ o.append(lab(RXR + 40, (RY["gh"] + RY["lee"]) // 2 - 18, "pull", LEE, 26, mono=T
 o.append(lab(1380, RY["lee"] + 40, "1d726d0을 거꾸로 한 새 커밋", KIM, 24, order=4))
 o.append(lab(1000, 800, "지우지 않으니 세 곳의 기록이 계속 같아요.", INK, 30, order=5))
 o.append(why("누구의 기록도 지우지 않아서, 다른 사람은 평소처럼 pull만 하면 돼요", 5))
-W("bigpic", o, "push 전에는 고쳐 쓰고, push 뒤에는 되돌리는 커밋을 하나 더 써요. 이게 이 덱 전체의 규칙이에요. 왼쪽은 6강 케이스 8에서 본 장면이에요. 커밋이 내 컴퓨터에만 있으면 reset으로 지우고 다시 만들어도 아무도 몰라요. 오른쪽은 이미 push한 경우예요. GitHub과 lee 컴퓨터에도 1d726d0이 있어요. 이때는 git revert로 1d726d0이 한 일을 거꾸로 하는 새 커밋을 만들고, 평소처럼 push해요. lee는 평소처럼 pull만 하면 돼요. 점 색은 6강처럼 커밋한 사람이에요. 빨간 고리는 실수한 커밋, 화살표 점은 되돌리는 커밋이에요. 그림은 개념을 보여 주려고 그린 것이고, 해시는 tools/demo.sh의 실제 값이에요.")
+W("bigpic", o, "push 전에는 고쳐 쓰고, push 뒤에는 되돌리는 커밋을 하나 더 써요. 이게 이 덱 전체의 규칙이에요. 왼쪽은 2강에서 본 장면이에요. 커밋이 내 컴퓨터에만 있으면 git reset HEAD~1로 커밋만 취소하고, 고쳐서 다시 커밋해요. 고친 내용은 파일에 그대로 남아요. --hard를 붙이면 내용까지 지워지니 여기서는 붙이지 않아요. 오른쪽은 이미 push한 경우예요. GitHub과 lee 컴퓨터에도 1d726d0이 있어요. 이때는 git revert로 1d726d0이 한 일을 거꾸로 하는 새 커밋을 만들고, 평소처럼 push해요. lee는 평소처럼 pull만 하면 돼요. 점 색은 6강처럼 커밋한 사람이에요. 빨간 고리는 실수한 커밋, 화살표 점은 되돌리는 커밋이에요. 그림은 개념을 보여 주려고 그린 것이고, 해시는 tools/demo.sh의 실제 값이에요.")
 
 # ======================================================================================
 # part 1: one revert
@@ -962,7 +962,7 @@ o.append(f'<div{bi("fade", 3)} style="position:absolute;left:{BXR}px;top:{ty(KY2
 o.append(lab(BXR + 30, ty(KY2, 3, KS2) + 30, "여기부터: GitHub에도 → revert", RED, 28, order=3))
 o.append(lab(L, KY2 + theight(len(kk), KS2) + 50, "먼저 git fetch origin으로 origin/main 표시를 새로 받아 와요.", INK, 32, order=4))
 o.append(lab(L, KY2 + theight(len(kk), KS2) + 104, "push 전이면 2강과 6강 케이스 8처럼 reset으로 고쳐도 돼요.", SUB, 28, order=4))
-W("pushed", o, "push했는지 헷갈리면 git fetch origin 뒤에 git log --oneline에서 origin/main 표시를 찾아요. origin/main은 마지막으로 받아 온 GitHub main의 위치예요. 그보다 위에 있는 커밋은 아직 내 컴퓨터에만 있어요. 이 커밋은 2강이나 6강 케이스 8처럼 reset으로 고쳐도 아무도 몰라요. origin/main이 붙은 커밋과 그 아래는 이미 GitHub에 있으니 revert해요. fetch를 먼저 하는 까닭은 다른 컴퓨터에서 push했을 수도 있어서예요. 질문: 0b7deba를 지우고 싶다면 무엇을 칠까요? git reset --hard HEAD~1이에요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.")
+W("pushed", o, "push했는지 헷갈리면 git fetch origin 뒤에 git log --oneline에서 origin/main 표시를 찾아요. origin/main은 마지막으로 받아 온 GitHub main의 위치예요. 그보다 위에 있는 커밋은 아직 내 컴퓨터에만 있어요. 이 커밋은 2강이나 6강 케이스 8처럼 reset으로 고쳐도 아무도 몰라요. origin/main이 붙은 커밋과 그 아래는 이미 GitHub에 있으니 revert해요. fetch를 먼저 하는 까닭은 다른 컴퓨터에서 push했을 수도 있어서예요. 질문: 0b7deba를 고쳐서 다시 커밋하고 싶다면 무엇을 칠까요? git reset HEAD~1이에요. 적어 둔 영업시간은 README.md에 남아요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.")
 
 # summary table
 o = [sec("summary")] + head("정리", "push 전에는 reset, push 뒤에는 revert예요", INK)
@@ -970,8 +970,8 @@ o.append(lab(L + 300, 230, "push 전", BL, 34))
 o.append(lab(L + 300, 278, "내 컴퓨터에만", SUB, 24))
 o.append(lab(L + 1040, 230, "push 뒤", RED, 34))
 o.append(lab(L + 1040, 278, "GitHub에도", SUB, 24))
-cells = [("혼자 쓰는 레포", [("git reset --hard HEAD~1", "지우고 다시 커밋 (2강)"), ("git revert --no-edit 해시", "+ git push origin main")]),
-         ("팀 레포", [("git branch 이름 → git reset", "6강 케이스 8"), ("git revert --no-edit 해시", "PR이면 -m 1이나 Revert 버튼")])]
+cells = [("혼자 쓰는 레포", [("git reset HEAD~1", "고쳐서 다시 커밋해요 (2강). 내용은 남아요"), ("git revert --no-edit 해시", "+ git push origin main")]),
+         ("팀 레포", [("git branch 이름 → git reset --hard", "6강 케이스 8. git status가 깨끗할 때만 쳐요"), ("git revert --no-edit 해시", "PR이면 -m 1이나 Revert 버튼")])]
 for r, (rn, cc) in enumerate(cells):
     y = 360 + r * 230
     o.append(hair(L, y, 1728))
@@ -983,7 +983,7 @@ for r, (rn, cc) in enumerate(cells):
 o.append(hair(L, 360 + 2 * 230, 1728))
 o.append(f'<div{bi("fade", 3)} style="position:absolute;left:{L + 1020}px;top:362px;width:708px;height:456px;background:{tint(RED, .06)};border-left:6px solid {RED}"></div>')
 o.append(lab(L, 870, "혼자 쓰는 레포여도 push 뒤에는 revert예요. --force는 이 과정에서 쓰지 않아요.", INK, 32, order=3))
-W("summary", o, "push 전이면 고쳐 쓰고, push 뒤면 되돌리는 커밋을 하나 더 써요. 혼자 쓰는 레포에서 push 전이면 2강의 reset으로 지우고 다시 커밋해요. 팀 레포에서 main에 잘못 커밋했는데 아직 push 전이면 6강 케이스 8처럼 이름표를 만들어 두고 reset해요. push 뒤에는 혼자든 팀이든 git revert --no-edit 해시를 치고 push해요. PR을 합친 merge 커밋이면 -m 1을 붙이거나 GitHub의 Revert 버튼을 써요. 혼자 쓰는 레포에서는 --force가 덜 위험하지만, 다른 컴퓨터에서 받아 둔 기록과 어긋나니 이 과정에서는 쓰지 않아요.")
+W("summary", o, "push 전이면 고쳐 쓰고, push 뒤면 되돌리는 커밋을 하나 더 써요. 혼자 쓰는 레포에서 push 전이면 2강의 git reset HEAD~1로 커밋만 취소하고 고쳐서 다시 커밋해요. 고친 내용은 파일에 남아요. 팀 레포에서 main에 잘못 커밋했는데 아직 push 전이면 6강 케이스 8처럼 이름표를 만들어 두고 git reset --hard HEAD~1을 쳐요. --hard는 커밋하지 않은 변경까지 지우니 git status가 깨끗한지 먼저 봐요. push 뒤에는 혼자든 팀이든 git revert --no-edit 해시를 치고 push해요. PR을 합친 merge 커밋이면 -m 1을 붙이거나 GitHub의 Revert 버튼을 써요. 혼자 쓰는 레포에서는 --force가 덜 위험하지만, 다른 컴퓨터에서 받아 둔 기록과 어긋나니 이 과정에서는 쓰지 않아요.")
 
 # trouble
 o = [sec("trouble")] + head("정리", "되돌리다 막히면 이 표를 봐요", RED)
