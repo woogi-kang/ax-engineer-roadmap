@@ -44,7 +44,7 @@ Choose repetition counts and samples for the workflow's risk and cost. First ver
 | **Holdout set** | Final pre-release gate adjudication | Held out during tuning; refreshed periodically with newly discovered production failures under version control |
 
 When using an LLM-as-a-Judge as an auxiliary scorer, calibrate it against human judgment before trusting its output:
-- **Inter-rater agreement**: Compare against a double-annotated human sample (at least 30–50 cases) and verify **Cohen's κ ≥ 0.75** before enabling the judge in CI.
+- **Inter-rater agreement**: Compare against a double-annotated human sample (at least 30–50 cases) and verify **Cohen's κ ≥ 0.75** before enabling the judge in CI. The 30–50 cases and 0.75 are starting criteria set by this roadmap, not values taken from an external standard. Adjust them to the workflow's risk and record why. κ removes the agreement expected by chance (`p_e`) from the observed agreement (`p_o`): `κ = (p_o − p_e) ÷ (1 − p_e)`. The [evaluation design lesson](https://axroadmap.com/ax/evaluation/) (Korean) works through an example.
 - **Bias mitigation**: Flip A/B order in pairwise comparisons to catch position bias, control verbosity bias explicitly in the rubric, and separate judge and generator model families when feasible to limit self-preference.
 
 ### CI release gates and evaluation harnesses
@@ -61,9 +61,75 @@ release_gate:
     min_schema_compliance: 0.98    # JSON Schema validity rate
     min_evidence_grounding: 1.00   # Verbatim source-evidence match rate
     max_fallback_rate: 0.05        # Cap on parse/timeout fallbacks
-    max_p95_latency_ms: 1500       # p95 latency ceiling
+    max_p95_latency_ms: 1500       # Ceiling on the full time of one classification call (p95)
     min_pass_pow_3: 0.95           # All-3-of-3 trial consistency
 ```
+
+`max_p95_latency_ms` is the time until one classification call finishes. It measures a different span from the [p95 time to first token of 1.5 s and end-to-end latency of 8.0 s](./production-operations.md#quantitative-slos-cost-controls-and-automatic-rollback) in the operations document. Time to first token ends when the answer starts to appear, and end-to-end latency covers the whole request including retrieval and tool calls. Do not swap them even when the numbers match.
+
+`ReleaseGate` in [`labs/shared/eval_runner.py`](../../labs/shared/eval_runner.py) has only the first five criteria. Passing the last two (`max_p95_latency_ms`, `min_pass_pow_3`) as they are raises `TypeError`. The labs also have no code that reads the YAML or runs the same case several times. The `gate.py` below reads the YAML, runs the evaluation three times, and judges the last two criteria as well. Save the YAML above as `release_gate.yaml` and put both files in `labs/04-llm-engineering-eval/solution/`.
+
+```python
+import sys
+from pathlib import Path
+
+import yaml
+
+LABS = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(LABS))
+from classifier import classify_ticket
+from shared.eval_runner import ReleaseGate, load_tickets, run_eval
+from shared.providers import MockProvider
+
+gate_file, model = sys.argv[1:3]
+conf = yaml.safe_load(Path(gate_file).read_text(encoding="utf-8"))["release_gate"]
+limits = conf["thresholds"]
+max_p95 = limits.pop("max_p95_latency_ms")  # not in ReleaseGate, handled separately
+min_pass3 = limits.pop("min_pass_pow_3")
+
+split = conf["dataset_split"]
+tickets = load_tickets(LABS / "shared/datasets/ax_desk_tickets.jsonl", split=split)
+correct = {t.ticket_id: [] for t in tickets}
+provider = MockProvider(model)
+
+
+def classify(ticket):
+    out = classify_ticket(ticket, provider)
+    correct[ticket.ticket_id].append(out.predicted_label == ticket.expected_label)
+    return out
+
+
+reasons = []
+for n in (1, 2, 3):  # run the same cases three times
+    report = run_eval(model_name=model, tickets=tickets, classify_fn=classify, split_label=split)
+    failed = report.check_gate(ReleaseGate(**limits))[1]
+    if report.p95_latency_ms > max_p95:
+        failed.append(f"p95_latency_ms={report.p95_latency_ms} exceeds max {max_p95}")
+    reasons += [f"trial {n}: {reason}" for reason in failed]
+
+pass3 = sum(all(results) for results in correct.values()) / len(correct)  # count only cases correct in all three
+if pass3 < min_pass3:
+    reasons.append(f"pass^3={pass3:.2%} below min {min_pass3:.2%}")
+
+print("\n".join(reasons) or f"Passed: pass^3={pass3:.2%}")
+sys.exit(1 if reasons else 0)
+```
+
+```bash
+cd labs/04-llm-engineering-eval/solution
+uv run --no-project --with pyyaml python gate.py release_gate.yaml mock-aggressive-v1
+echo $?
+```
+
+```text
+trial 1: false_auto_guide=2 exceeds max 0
+trial 2: false_auto_guide=2 exceeds max 0
+trial 3: false_auto_guide=2 exceeds max 0
+pass^3=90.00% below min 95.00%
+1
+```
+
+With `mock-safe-v1` it prints `Passed: pass^3=100.00%` and the exit code is `0` (PyYAML 6.0.5, run 2026-12-22). The mock model gives the same answer every time, so here `pass^3` equals the accuracy of a single run. Connect a real model to see cases whose answers change. CI marks the check as failed when the exit code is not `0`. The [automated evaluation lesson](https://axroadmap.com/chapters/172-eval-ci/) (Korean) covers attaching it to pull requests.
 
 OpenAI's hosted Evals platform shut down on `2026-11-30`, and the legacy `openai/evals` repository alone no longer reflects modern agent and CI evaluation workflows. Select actively maintained open-source harnesses by use case:
 
@@ -91,7 +157,7 @@ Record model, API, SDK, prompt, tool, execution-code (harness), context-policy, 
 
 Runnable repository code labs and eval runner:
 - Golden/Holdout split, structured output and source-grounding verification, 3-mode provider eval: [`labs/04-llm-engineering-eval/`](../../labs/04-llm-engineering-eval/README.md)
-- Explicit-denominator `false_auto_guide_rate` and `ReleaseGate` reference implementation: [`labs/shared/eval_runner.py`](../../labs/shared/eval_runner.py)
+- Explicit-denominator `false_auto_guide_rate` and `ReleaseGate` (first five criteria in the YAML above) reference implementation: [`labs/shared/eval_runner.py`](../../labs/shared/eval_runner.py)
 
 ## Evidence
 
