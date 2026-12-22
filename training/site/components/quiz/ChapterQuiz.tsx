@@ -44,6 +44,7 @@ export default async function ChapterQuiz({ dir, no, parts }: { dir: string; no:
           codeHtml: q.code ? await highlightCode(q.code, q.verify === "py" ? "python" : fb) : undefined,
           choices: q.choices.map(renderInline),
           answer: q.answer,
+          notes: q.notes?.map(renderInline),
           explain: renderInline(q.explain),
           page: q.page,
         }))),

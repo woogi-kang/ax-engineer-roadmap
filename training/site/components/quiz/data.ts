@@ -9,6 +9,7 @@ export type QuizQ = {
   code?: string; // 문제에 붙는 코드나 명령(여러 줄)
   choices: string[]; // 2~4개
   answer: number; // 정답 번호(0부터)
+  notes?: string[]; // 보기마다 왜 틀렸는지. 보기와 개수가 같고, 정답 자리는 빈 글자예요
   explain: string; // 해설. 교안과 실제 출력에만 근거해요
   page: number; // 다시 볼 슬라이드 쪽
   verify?: "py"; // "py": check-quiz가 code를 파이썬으로 실행해서 출력이 정답과 같은지 봐요

@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, X, RotateCcw, Presentation, ArrowRight, ArrowLeft } from "lucide-react";
 
-export type ViewQ = { id: string; q: string; code?: string; codeHtml?: string; choices: string[]; answer: number; explain: string; page: number };
+export type ViewQ = { id: string; q: string; code?: string; codeHtml?: string; choices: string[]; answer: number; notes?: string[]; explain: string; page: number };
 export type ViewPart = { name: string; range: string; questions: ViewQ[] };
 
 const go = (page: number) => dispatchEvent(new CustomEvent("deck-go", { detail: page }));
@@ -157,6 +157,9 @@ export default function QuizBox({ parts, no }: { parts: ViewPart[]; no: string }
           {answered ? (
             <div className={`qz-fb ${pick === item.q.answer ? "ok" : "no"}`} role="status">
               <b>{pick === item.q.answer ? "맞았어요" : `정답은 ${item.q.answer + 1}번이에요`}</b>
+              {pick !== undefined && pick !== item.q.answer && item.q.notes?.[pick] && (
+                <p className="qz-why"><span>고른 {pick + 1}번</span> <span dangerouslySetInnerHTML={{ __html: item.q.notes[pick] }} /></p>
+              )}
               <p dangerouslySetInnerHTML={{ __html: item.q.explain }} />
             </div>
           ) : (
