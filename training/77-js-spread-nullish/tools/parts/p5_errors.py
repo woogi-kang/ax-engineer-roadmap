@@ -4,7 +4,7 @@
 P5 = "5. 오류와 함정"
 
 
-def err_slide(sid, name, title, ring, fix_lines, fix_note, notes, section=None, prettier=None, err_line=4, fs_ed=28):
+def err_slide(sid, name, title, ring, fix_lines, fix_note, notes, section=None, prettier=None, err_line=4, fs_ed=28, prettier_dy=150):
     fold_err(name)
     o = [sec(sid)] + head(P5, title, RED)
     ed = eds(name, 96, 196, 1000, fs_ed)
@@ -20,7 +20,7 @@ def err_slide(sid, name, title, ring, fix_lines, fix_note, notes, section=None, 
     y = fx.top + fx.h + 30
     o.append(note(1140, y, 684, fix_note, INK, 26, rise(3)))
     if prettier:
-        o.append(note(1140, y + 150, 684, prettier, GRAY, 22, rise(3)))
+        o.append(note(1140, y + prettier_dy, 684, prettier, GRAY, 22, rise(3)))
     W(sid, o, notes, section)
     return ed, fx
 
@@ -79,7 +79,8 @@ W("e-opt", o, "?.를 아무 데나 붙이면 안 돼요. sea?.address.city에서
 
 # ---- e-mix
 err_slide("e-mix", "emix", "|| 와 ?? 를 괄호 없이 섞어 쓰면 SyntaxError예요", (1, "const qty = order.qty || order.count ", "??", RED),
-          ["const qty = order.qty ?? order.count ?? 1;", "// || 와 섞을 때는 괄호로 묶어요", 'const who = (m.nick || m.name) ?? "손님";'],
-          "어느 쪽을 먼저 계산할지 헷갈리는 식이라 JS가 막아요. ?? 끼리는 이어 써도 되고, || 와 섞을 때는 괄호로 묶어요.",
+          ["const order = { qty: 0 };", "const qty = order.qty ?? order.count ?? 1;", "console.log(qty);"],
+          "모두 ?? 로 이으면 0이 그대로 나와요. 괄호로 묶은 (order.qty || order.count) ?? 1은 오류는 없어도 0을 1로 바꿔요. 괄호는 빈 글자나 0도 버리고 싶어서 || 가 꼭 필요할 때만 써요.",
+          prettier_dy=200,
           prettier="저장할 때 Prettier도 Nullish coalescing operator(??) requires parens when mixing with logical operators를 띄워요.",
-          notes="|| 와 ?? 를 괄호 없이 한 식에 섞으면 SyntaxError: Unexpected token '??'가 나요. 어느 쪽을 먼저 계산할지 사람마다 다르게 읽을 수 있어서 JS가 아예 막아 둔 거예요. ?? 끼리는 왼쪽부터 차례로 이어 써도 돼요. order.qty가 없으면 order.count, 그것도 없으면 1이에요. || 와 섞어야 하면 괄호로 먼저 계산할 쪽을 묶어요. 저장할 때 Prettier도 괄호가 필요하다는 오류를 띄워요." + REAL + " 오류 아래 Node 안쪽 at 줄은 한 줄만 남기고 줄였어요. Prettier 메시지는 Prettier 3.8.1을 실제로 실행한 결과예요.")
+          notes="|| 와 ?? 를 괄호 없이 한 식에 섞으면 SyntaxError: Unexpected token '??'가 나요. 어느 쪽을 먼저 계산할지 사람마다 다르게 읽을 수 있어서 JS가 아예 막아 둔 거예요. 고칠 때는 먼저 모두 ?? 로 이어요. order.qty가 없으면 order.count, 그것도 없으면 1이에요. qty가 0이면 0이 그대로 나와요. 괄호로 묶기만 하면 오류는 사라지지만 || 가 0을 없는 값으로 봐서 1이 나와요. 4파트에서 본 그 함정이에요. 별명이 빈 글자일 때 이름을 쓰는 것처럼 || 가 꼭 필요하면 (m.nick || m.name) ?? \"손님\"처럼 괄호로 묶어요. 저장할 때 Prettier도 괄호가 필요하다는 오류를 띄워요." + REAL + " 오류 아래 Node 안쪽 at 줄은 한 줄만 남기고 줄였어요. Prettier 메시지는 Prettier 3.8.1을 실제로 실행한 결과예요.")
