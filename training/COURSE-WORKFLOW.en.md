@@ -107,6 +107,8 @@ node "$COURSE/tools/playshots.js" "$HTML" "$REVIEW/played"
 | `## 명령어 요약` and `## 문제 해결` | When to use a command, actual error message, cause, fix and how to confirm success. |
 | `## 강사용` | Put reproduction details last. Everything from this heading onward stays out of the web lesson but remains public in Git. |
 
+In a bash block that students paste into a terminal, do not put a note after a command, as in `ls -a # hidden files too`. On macOS, zsh reads everything after `#` as part of the command. Put the note in the text or a table outside the block. The build stops when `check-markdown.mjs` finds such a line. For a block that shows the contents of a file such as `.env.example` or `.gitignore`, use that file's language, such as `dotenv` or `gitignore`, instead of bash.
+
 ### Folders students download
 
 When a README links to a folder, as in `[시작 파일](./start/)`, the site turns the link into a zip download. Only four folder names work: `start`, `src`, `project`, and `data` (including a folder directly under it, such as `data/manual`). Links to a single file or to any other folder stay as they are. Extras use the same names under `training/extras/<name>/`.
