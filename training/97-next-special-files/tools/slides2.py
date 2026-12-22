@@ -28,7 +28,7 @@ o.append(tag(en.left + 40, en.top + en.h + 40, "↑ Next.js가 다시 시도할 
 bu = ovcut(1020, 196, 804, "err_nouse", "localhost:3000/menu", h_css=118, attrs=rise(2))
 o.append(bu.html())
 o.append(note(1020, 196 + bu.h + 30, 804, f'<b style="color:{ER}">must be a Client Component</b>: 이 파일은 브라우저에서도 돌아야 한다는 뜻이에요. 맨 위에 "use client" 한 줄을 붙여요', INK, 28, fade(3)))
-W("er2", o, "app/menu 폴더에 error.tsx를 만들어요. 안내 글과 다시 시도 버튼을 그리는 컴포넌트예요. Next.js가 매개변수로 retry라는 함수를 넘겨 줘서, 버튼을 누르면 그 함수를 불러요. 그런데 저장하자마자 Build Error가 떠요. error.tsx는 Client Component여야 하니 맨 위에 use client를 붙이라고 해요. 버튼을 누르는 일은 브라우저에서 일어나니 이 파일은 브라우저에서도 돌아야 해요. 서버 컴포넌트와 클라이언트 컴포넌트는 5강에서 자세히 배워요. 매개변수 모양은 Next.js 16.5.1 공식 문서 error.md를 따랐어요." + PRET + OVL)
+W("er2", o, "app/menu 폴더에 error.tsx를 만들어요. 안내 글과 다시 시도 버튼을 그리는 컴포넌트예요. Next.js가 매개변수로 retry라는 함수를 넘겨 줘서, 버튼을 누르면 그 함수를 불러요. 그런데 저장하자마자 Build Error가 떠요. error.tsx는 Client Component여야 하니 맨 위에 use client를 붙이라고 해요. 오류를 받아 대신 그리는 일은 브라우저에서도 해야 해요. 그래서 버튼이 없는 error.tsx에도 늘 붙여요. 서버 컴포넌트와 클라이언트 컴포넌트는 5강에서 자세히 배워요. 매개변수 모양은 Next.js 16.5.1 공식 문서 error.md를 따랐어요." + PRET + OVL)
 
 o = [sec("er3")] + head(P4, "'use client'를 붙이면 메뉴 줄은 남고, 아래만 안내로 바뀌어요")
 eu = ed("err_use", "app/menu/error.tsx", left=96, top=196, w=860, fs=20)

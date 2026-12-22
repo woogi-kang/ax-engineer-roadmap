@@ -135,7 +135,7 @@ o.append(imgi)
 o.append(ovbox(2, "foldimport", 924, 196, OWi, (44, 188, 556, 234), ERR))
 o.append(ovbox(3, "foldimport", 924, 196, OWi, (136, 758, 922, 824), CLI))
 o.append(tline(96, eF2.top + eF2.h + 30, "\"use client\" 파일이 import한 것은 모두 브라우저용이 돼요. 브라우저에는 fs가 없어요", ERR, 3, 26, w=780))
-W("b7", o, "children 대신 Fold 안에서 Notice를 직접 import하면 어떻게 될까요? Build Error가 나요. Module not found, fs를 찾을 수 없다는 내용이에요. 아래 Import traces를 보면 Notice.tsx 옆에 Client Component Browser라고 적혀 있어요. c2에서 본 것처럼 use client 파일이 import한 모듈은 모두 브라우저로 가는 묶음에 들어가요. Notice도 브라우저용이 됐는데 브라우저에는 fs가 없어서 멈췄어요. 서버 컴포넌트를 클라이언트 컴포넌트 안에 두려면 import하지 말고 children으로 받아요." + PRET + OVL + CLIP)
+W("b7", o, "children 대신 Fold 안에서 Notice를 직접 import하면 어떻게 될까요? Build Error가 나요. Module not found, fs를 찾을 수 없다는 내용이에요. 아래 Import traces를 보면 Notice.tsx 옆에 Client Component Browser라고 적혀 있어요. 12쪽에서 본 것처럼 use client 파일이 import한 모듈은 모두 브라우저로 가는 묶음에 들어가요. Notice도 브라우저용이 됐는데 브라우저에는 fs가 없어서 멈췄어요. 서버 컴포넌트를 클라이언트 컴포넌트 안에 두려면 import하지 말고 children으로 받아요." + PRET + OVL + CLIP)
 
 # b8: decide
 o = [sec("b8")] + head(P4, "컴포넌트마다 이 질문 하나로 정해요")
@@ -213,13 +213,14 @@ tlw = term_lines("window", n=4)
 tw_ = Term(96, ew.top + ew.h + 30, 900, [(l, tk(l)) for l in tlw], fs=21, attrs=rise(1))
 o.append(tw_.html())
 o.append(tline(96, tw_.top + tw_.h + 20, "\"use client\"인데도 서버가 첫 HTML을 그릴 때 실행돼서 서버 터미널에 나요", ERR, 2, 24, w=900))
-ex = ed("windowfix", "components/QtyButton.tsx", a=8, b=15, left=1040, top=196, w=784, fs=24)
+ex = ed("windowfix", "components/QtyButton.tsx", a=8, b=20, left=1040, top=196, w=784, fs=24)
 o.append(ex.html().replace('<div style="position:absolute;left:1040px', '<div' + rise(3) + ' style="position:absolute;left:1040px', 1))
 i_e = ex.find("useEffect")
 o.append(ex.tint(3, i_e, 4, GR, 0.25))
 o.append(tag(1040, ex.top + ex.h + 40, "useEffect는 브라우저에서 화면을 그린 다음에만 실행돼요(React 9강)", GR, 4, 24, lead=False, w=784))
-o.append(tag(1040, ex.top + ex.h + 120, "고친 뒤 터미널 오류도, Issue 표시도 없어요", GRAY, 4, 24, lead=False, w=784))
-W("e3", o, "React 12강처럼 localStorage에 저장한 잔 수를 처음 값으로 읽으려고 함수 몸통에서 window.localStorage를 불렀어요. QtyButton은 use client인데도 터미널에 ReferenceError, window is not defined가 나요. c3에서 본 것처럼 클라이언트 컴포넌트도 첫 HTML은 서버에서 그리는데, 서버에는 window가 없기 때문이에요. 브라우저 화면은 Recoverable Error로 다시 그려지지만 오류는 남아요. localStorage 읽기를 React 9강의 useEffect 안으로 옮기면 해결돼요. useEffect는 브라우저에서 화면을 그린 다음에만 실행되니까요." + PRET + TERM)
+o.append(tag(1040, ex.top + ex.h + 96, "−와 +는 save를 불러 잔 수를 저장해요. 새로고침해도 남아요", GR, 4, 24, lead=False, w=784))
+o.append(tag(1040, ex.top + ex.h + 168, "npm run lint는 14번 줄을 오류로 알려요. 저장한 값은 브라우저에만 있어서 첫 화면을 그린 뒤에 한 번 더 그려요", GRAY, 4, 24, lead=False, w=784))
+W("e3", o, "React 12강처럼 localStorage에 저장한 잔 수를 처음 값으로 읽으려고 함수 몸통에서 window.localStorage를 불렀어요. QtyButton은 use client인데도 터미널에 ReferenceError, window is not defined가 나요. 13쪽에서 본 것처럼 클라이언트 컴포넌트도 첫 HTML은 서버에서 그리는데, 서버에는 window가 없기 때문이에요. 브라우저 화면은 Recoverable Error로 다시 그려지지만 오류는 남아요. localStorage 읽기를 React 9강의 useEffect 안으로 옮기면 해결돼요. useEffect는 브라우저에서 화면을 그린 다음에만 실행되니까요. 저장하는 줄도 있어야 해요. save는 잔 수를 바꾸면서 localStorage에도 적어요. 빼기와 더하기가 setQty 대신 save를 불러요. 카드 세 장이 같은 이름 qty를 써서 새로고침하면 세 장이 같은 잔 수로 보여요. npm run lint를 치면 useEffect 안에서 바로 setQty를 부른 줄이 react-hooks/set-state-in-effect 오류로 나와요. 화면을 한 번 더 그리게 되니 다른 방법이 있는지 보라는 규칙이에요. 여기서는 서버가 저장한 값을 모르니 까닭을 알고 그대로 둬요. 검사를 건너뛰는 줄은 README의 문제 해결에 있어요." + PRET + TERM)
 
 o = [sec("e4")] + head(P5, "오류 문장으로 바로 찾아가요")
 MSG = [("You're importing a module that depends on `useState` into a React Server Component module.", "서버 컴포넌트에서 useState", "버튼 부분을 떼어 \"use client\""),
@@ -266,14 +267,14 @@ o = [sec("r2")] + head(P6, "4강의 error.tsx에 \"use client\"가 있던 까닭
 ee = ed("errnouse", "app/menu/error.tsx", a=0, b=12, left=96, top=196, w=860, fs=23)
 o.append(ee.html())
 o.append(ee.boxw(1, ee.find("onClick"), "onClick={() => retry()}", CLI))
-o.append(tag(96, ee.top + ee.h + 40, "\"use client\"를 지워 봤어요. 다시 시도 버튼에 onClick이 있어요", GRAY, 1, 24, lead=False))
+o.append(tag(96, ee.top + ee.h + 40, "\"use client\"를 지워 봤어요. 버튼과 onClick을 빼도 같은 오류가 나요", GRAY, 1, 24, lead=False))
 OWe = 830
 he, imge = ov(996, 196, OWe, "errnouse", attrs=rise(2), h_max=380)
 o.append(imge)
 o.append(ovbox(2, "errnouse", 996, 196, OWe, (44, 188, 1890, 232), ERR))
 o.append(f'<div{rise(3)} style="position:absolute;left:996px;top:{196 + he + 40}px;width:828px;box-sizing:border-box;padding:24px 30px;border-radius:16px;background:#FFFFFF;border:2px solid {LINE}">'
-         + p(f"font-size:28px;line-height:1.5;color:{INK}", "오류 화면은 브라우저에서 다시 시도를 눌러야 하니 " + hl("늘 클라이언트 컴포넌트", CLI) + "예요. Next.js가 먼저 알려 줘요") + '</div>')
-W("r2", o, "4강에서 만든 error.tsx는 맨 위에 use client가 있었어요. 그 까닭을 이제 알 수 있어요. use client를 지우고 저장하면 Build Error가 나요. error.tsx는 Client Component여야 하니 use client를 맨 위에 추가하라는 내용이에요. 오류 화면에는 다시 시도 버튼이 있고, 이 버튼은 브라우저에서 눌려야 해요. 그래서 Next.js는 error.tsx를 늘 클라이언트 컴포넌트로 만들게 해요." + PRET + OVL)
+         + p(f"font-size:28px;line-height:1.5;color:{INK}", "오류를 받아 대신 그리는 일은 브라우저에서도 해서 " + hl("늘 클라이언트 컴포넌트", CLI) + "예요. Next.js가 먼저 알려 줘요") + '</div>')
+W("r2", o, "4강에서 만든 error.tsx는 맨 위에 use client가 있었어요. 그 까닭을 이제 알 수 있어요. use client를 지우고 저장하면 Build Error가 나요. error.tsx는 Client Component여야 하니 use client를 맨 위에 추가하라는 내용이에요. 오류를 받아 대신 그리는 일은 브라우저에서도 해야 해요. 그래서 Next.js는 error.tsx를 늘 클라이언트 컴포넌트로 만들게 해요. 다시 시도 버튼을 빼고 글만 남겨도 똑같이 Build Error가 나요." + PRET + OVL)
 
 o = [sec("r3")] + head(P6, "지금까지 만든 파일을 둘로 나눠 보면")
 FILES = [("app/layout.tsx", SRV, "위쪽 메뉴 막대"), ("app/page.tsx", SRV, "첫 화면 글"), ("app/about/page.tsx", SRV, "소개 글 (지도도 같아요)"), ("app/menu/page.tsx", SRV, "await getMenus()"),

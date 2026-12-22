@@ -19,18 +19,37 @@
      "out": [
       "▲ Next.js 16.5.1 (Turbopack)",
       "- Environments: .env.local",
+      "…",
       "✓ Compiled successfully in 3.1s",
+      "  Running TypeScript ...",
       "  Finished TypeScript in 2.6s ...",
+      "…",
       "✓ Generating static pages using 3 workers (15/15) in 555ms",
+      "  Finalizing page optimization ...",
       "",
       "Route (app)                 Revalidate  Expire",
       "┌ ○ /",
+      "├ ○ /_not-found",
       "├ ○ /about",
+      "├ ○ /about/map",
       "├ ○ /api/menus                      1h      1d",
       "├ ƒ /api/revalidate/menus",
+      "├ ƒ /api/revalidate/notice",
+      "├ ○ /icon.png",
+      "├ ○ /kiosk",
       "├ ○ /menu                           1h      1d",
-      "└ ◐ /menu/[id]"
-     ]
+      "├   /menu/[id]",
+      "│ └ ◐ /menu/[id]",
+      "├ ○ /opengraph-image.png",
+      "├ ○ /robots.txt",
+      "└ ○ /sitemap.xml                    1h      1d",
+      "",
+      "",
+      "○  (Static)             prerendered as static content",
+      "◐  (Partial Prerender)  prerendered as static HTML with dynamic server-streamed content",
+      "ƒ  (Dynamic)            server-rendered on demand"
+     ],
+     "note": "…는 줄인 자리예요. 걸린 시간은 컴퓨터마다 달라요."
     }
    ]
   },
@@ -55,9 +74,14 @@
      "cwd": "~/next-cafe",
      "out": [
       "HTTP/1.1 200 OK",
+      "…",
+      "X-Powered-By: Next.js",
+      "Cache-Control: s-maxage=3600, stale-while-revalidate=82800",
+      "…",
       "Content-Type: text/html; charset=utf-8",
-      "X-Powered-By: Next.js"
-     ]
+      "…"
+     ],
+     "note": "…는 줄인 자리예요. 3600초가 Route 표의 1h예요."
     }
    ]
   },
@@ -80,11 +104,26 @@
      "cmd": "git status --short",
      "cwd": "~/next-cafe",
      "out": [
-      "M  .gitignore",
+      " M .gitignore",
+      " D app/favicon.ico",
+      " M app/layout.tsx",
+      " M app/page.tsx",
+      " M next.config.ts",
       "?? .env.example",
+      "?? app/about/",
+      "?? app/api/",
+      "?? app/icon.png",
+      "?? app/kiosk/",
+      "?? app/menu/",
+      "?? app/not-found.tsx",
+      "?? app/opengraph-image.png",
+      "?? app/robots.ts",
+      "?? app/sitemap.ts",
       "?? components/",
-      "?? data/"
-     ]
+      "?? data/",
+      "?? public/images/"
+     ],
+     "note": "아직 git add를 하기 전이에요. .env.local, .next, node_modules는 목록에 없어요."
     }
    ]
   },
@@ -111,13 +150,20 @@
      ]
     },
     {
-     "cmd": "git checkout -b new-menu && git push origin new-menu",
+     "cmd": "git switch -c new-menu",
      "cwd": "~/next-cafe",
      "out": [
-      "Switched to a new branch 'new-menu'",
+      "Switched to a new branch 'new-menu'"
+     ]
+    },
+    {
+     "cmd": "git push origin new-menu",
+     "cwd": "~/next-cafe",
+     "out": [
       "To https://github.com/haneul/next-cafe.git",
       " * [new branch]      new-menu -> new-menu"
-     ]
+     ],
+     "note": "main이 아닌 브랜치라서 Preview 배포가 돼요."
     }
    ]
   },
@@ -145,10 +191,15 @@
      "cwd": "~/next-cafe",
      "out": [
       "▲ Next.js 16.5.1 (Turbopack)",
+      "…",
       "✓ Compiled successfully in 2.9s",
+      "  Running TypeScript ...",
       "  Finished TypeScript in 2.4s ...",
-      "✓ Generating static pages using 3 workers (15/15) in 512ms"
-     ]
+      "…",
+      "✓ Generating static pages using 3 workers (15/15) in 512ms",
+      "…"
+     ],
+     "note": "Route 표까지 나오면 build가 끝난 거예요. …는 줄인 자리예요."
     }
    ]
   }

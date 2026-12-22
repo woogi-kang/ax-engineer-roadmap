@@ -24,6 +24,7 @@
 ## 시작하기 전에
 
 - 2강의 `~/next-cafe`(create-next-app 추천 기본값, Next.js 16.5.1, App Router, TypeScript, Tailwind)를 그대로 써요. `npm run dev`로 켜고 `http://localhost:3000`을 열어 둬요.
+- 앞 강의 파일이 없거나 다르면 [시작 파일](./start/)을 받아 `next-cafe` 폴더에 덮어써요. `next-cafe` 폴더부터 없으면 2강의 `npx create-next-app@latest next-cafe`(추천 기본값)를 먼저 해요.
 - React 6강의 컴포넌트와 `export default`, React 8강의 `map`과 `key`, 자바스크립트 6강의 `find`와 자바스크립트 2강의 `if`, 자바스크립트 12강의 `async`와 `await`, 자바스크립트 6강의 구조 분해, HTML과 CSS 3강의 HTML 링크와 상대 경로를 배운 것으로 써요.
 - 1파트의 React 앱 장면은 React 6~10강의 `~/my-cafe`로 만든 화면이에요. 따라 칠 필요는 없어요.
 - 수업 기준은 Node.js 26이에요. 덱은 Node.js v26.14.0, Next.js 16.5.1, React 19.3.1로 실제로 실행해서 만들었어요.
@@ -243,6 +244,8 @@ export default function Loading() {
 | `Number(id)` | 주소에서 온 글자 id를 숫자로 바꿔요 |
 
 ## 문제 해결
+
+오류 창의 버전 옆에 `(stale)`이 보이면 더 새 버전의 Next.js가 나왔다는 표시예요. 수업은 그대로 해도 돼요.
 
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |

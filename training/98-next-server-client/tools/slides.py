@@ -86,7 +86,7 @@ for od, a, txt, c in [(1, (44, 192, 1890, 226), "① useState를 서버 컴포�
     o.append(tline(1330, 236 + (od - 1) * 150, txt, c, od, 28, w=494))
 o.append(f'<div{rise(4)} style="position:absolute;left:1330px;top:700px;width:494px;box-sizing:border-box;padding:26px 30px;border-radius:16px;background:#FFFFFF;border:2px solid {LINE}">'
          + p(f"font-size:28px;font-weight:700;line-height:1.5;color:{INK}", "처음 보는 말이 둘이에요.<br>" + hl("Server Component", SRV) + "와 " + hl("Client Component", CLI)) + '</div>')
-W("why2", o, "오류 창에서 읽을 곳은 세 군데예요. 첫째, useState에 의존하는 모듈을 React Server Component 모듈에 가져왔다는 문장이에요. 둘째, 고치려면 파일이나 그 부모에 use client 지시어를 붙이라는 문장이에요. 셋째, 맨 아래 Import trace예요. page.tsx가 MenuCard.tsx를 불러왔고, 두 파일 모두 Server Component라고 적혀 있어요. 그렇다면 서버 컴포넌트와 클라이언트 컴포넌트가 무엇인지부터 알아야 해요." + OVL)
+W("why2", o, "오류 창에서 읽을 곳은 세 군데예요. 첫째, useState에 의존하는 모듈을 React Server Component 모듈에 가져왔다는 문장이에요. 둘째, 고치려면 파일이나 그 부모에 use client 지시어를 붙이라는 문장이에요. 셋째, 맨 아래 Import trace예요. page.tsx가 MenuCard.tsx를 불러왔고, 두 파일 모두 Server Component라고 적혀 있어요. 그렇다면 서버 컴포넌트와 클라이언트 컴포넌트가 무엇인지부터 알아야 해요. 지금 열어 보면 오류 창의 버전 옆에 (stale)이 붙어 있을 수 있어요. 더 새 버전의 Next.js가 나왔다는 표시라서 수업은 그대로 해도 돼요." + OVL)
 
 # big picture
 o = [sec("big")] + head(P1, "Next.js는 컴포넌트를 서버에서 먼저 실행해요")

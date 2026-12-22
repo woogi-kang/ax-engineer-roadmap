@@ -261,19 +261,19 @@
     "htmlSha256": "55ee8264ff9a03b2d4af441a315e6f0ef185a803696b31c2254b2ceb5d9cbf2b"
   },
   "94-why-nextjs/why-nextjs-slides.pdf": {
-    "htmlSha256": "8358ed167094cd8c670761f016712e2d8c9602874de6eca4c44cf467a781ac31"
+    "htmlSha256": "609b859a3dfc88cdb0a517f6438090af77c979bf7d20650e2f7a4b66e2d80bc4"
   },
   "95-nextjs-setup/nextjs-setup-slides.pdf": {
-    "htmlSha256": "64c6e84f17480f038820b2d81dd3b544d9151d6e19f6187bdbd23a887d71c6ea"
+    "htmlSha256": "2e62835bbef06cf97decc0642edffbe58cd57c1351211a52bd0b85265802d97f"
   },
   "96-next-routing/next-routing-slides.pdf": {
-    "htmlSha256": "407c694f97f02758ece21502f9a3d6ccf033731a15d6b54d0bd693a68f937f0e"
+    "htmlSha256": "172633ccfc0eb914f7ec0710809886ca8b2b644a3985489f617097d74a36fab7"
   },
   "97-next-special-files/next-special-files-slides.pdf": {
-    "htmlSha256": "46f5c068fb1c24d84d3201d4a1a8c968d90a70ed957a311f00b8206fee13acbf"
+    "htmlSha256": "36a25baaf5229b210bd8c0fe00b397286efcf15054ab9193bb3eaf04607e785b"
   },
   "98-next-server-client/next-server-client-slides.pdf": {
-    "htmlSha256": "ebac9198ee896eb1e887494929249b9a8b6a69dc257b9fc5a254fc43698b3f7c"
+    "htmlSha256": "0a4ffcda3ae22ae1eac9b0c1922baec540232aa45023e7d00e754e1301ccab4e"
   },
   "99-next-fetch/next-fetch-slides.pdf": {
     "htmlSha256": "3e0ff58be0129270e9c397b66d28c90a908a936061580022f484e1d332c29b70"
@@ -285,16 +285,16 @@
     "htmlSha256": "c47f71f71e7aecfc1b99caa83ab6632256bcb09438cac03d6d806185fe186069"
   },
   "100-next-cache/next-cache-slides.pdf": {
-    "htmlSha256": "653cd03a0705e2bfcfdd2104b118b55d62d6c37a2d7ca0cae15135c10ac47982"
+    "htmlSha256": "13392d40e4d54b9e8098be4b79d24d61af399e8db486abc0e6602077f0c9a45c"
   },
   "101-next-metadata/next-metadata-slides.pdf": {
-    "htmlSha256": "e51701ea57437df0629d03b25f26c0926bfea77d43f07d395bc66ca399069694"
+    "htmlSha256": "ee0ebe5b61b7d6cd2dddcc847f84527a42bc1be92936a5e5f783f8edd42ba372"
   },
   "102-next-assets-env/next-assets-env-slides.pdf": {
     "htmlSha256": "c003b2328f745170f3d874b3aeae3742bcda53e43b636ab0bafccc108d798fd0"
   },
   "103-next-deploy/next-deploy-slides.pdf": {
-    "htmlSha256": "18f6b57ef9f910ac234d3f68609495f312f7e7e703b0b60158ca76e33ce6fd4b"
+    "htmlSha256": "989fc95ae1aee1b66eaa0fd562fc453f073773ba97217e3f5d6e86425b906553"
   },
   "104-next-server-actions/next-server-actions-slides.pdf": {
     "htmlSha256": "37f461e9622ed014ae5bdfd800aeaee8f1a09bedc92861f991fc077213a492e8"

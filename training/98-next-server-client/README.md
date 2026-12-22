@@ -23,6 +23,7 @@
 ## 시작하기 전에
 
 - 4강까지 만든 `~/next-cafe`(Next.js 16.5.1, 위쪽 메뉴 막대가 있는 `app/layout.tsx`, `<main className="p-10">` 안에서 `await getMenus()`를 하는 `app/menu/page.tsx`, `app/menu/loading.tsx`와 `error.tsx`)를 그대로 써요. 메뉴 카드는 React 9강의 `MenuCard`에서 수량 버튼 자리를 비운 모양으로 시작해요. 코드는 실습 0번에 있어요. VS Code에서 `next-cafe` 폴더를 열고 `npm run dev`를 켜 둔 채 `http://localhost:3000/menu`를 봐요.
+- 앞 강의 파일이 없거나 다르면 [시작 파일](./start/)을 받아 `next-cafe` 폴더에 덮어써요. `next-cafe` 폴더부터 없으면 2강의 `npx create-next-app@latest next-cafe`(추천 기본값)를 먼저 해요.
 - React 9강의 `useState`와 `useEffect`, 자바스크립트 9강의 `onClick`, React 7강의 props와 `children`, React 10강의 함수 props, React 12강의 `localStorage`, 자바스크립트 7강의 `fs`, React 3강의 소스 보기(`Ctrl+U`, Mac `Cmd+Option+U`)를 배운 것으로 써요.
 - Node.js는 수업 기준 26이에요. Next.js 16은 Node.js 20.9 이상이 있어야 켜져요.
 - 파일은 저장할 때 Prettier가 정리해요(큰따옴표와 세미콜론).
@@ -51,23 +52,19 @@ app/menu/page.tsx         서버 컴포넌트 (await getMenus())
    └─ components/QtyButton.tsx   "use client" (− 잔 수 +)
 ```
 
-```tsx
-"use client";
+페이지 하나를 열면 이런 순서로 일이 생겨요.
 
-import { useState } from "react";
+1. 브라우저가 서버에 `/menu`를 달라고 해요.
+2. 서버가 `page.tsx`와 `MenuCard`를 실행해요. 이 두 코드는 서버에서만 돌아요.
+3. 서버가 `QtyButton`도 한 번 실행해서 `0잔`과 버튼을 HTML에 적어요.
+4. 브라우저가 받은 HTML을 바로 보여 줘요. 버튼은 보이지만 아직 안 눌려요.
+5. `QtyButton` 코드가 든 자바스크립트가 도착해요.
+6. React가 브라우저에서 `QtyButton`을 실행하고 버튼에 `onClick`을 붙여요. 이 단계를 하이드레이션이라고 불러요.
+7. 버튼을 누르면 브라우저가 `QtyButton`만 다시 그려요.
 
-type QtyButtonProps = {
-  price: number;
-};
-
-export default function QtyButton({ price }: QtyButtonProps) {
-  const [qty, setQty] = useState(0);
-  // … React 9강과 같은 − 와 + 버튼
-}
-```
+[Next.js 공식 문서](https://nextjs.org/docs/app/getting-started/server-and-client-components)도 같은 순서로 설명해요(2026-12-23 확인). 실습 4번에서 로그로 확인해요.
 
 - `"use client"` 파일과 그 파일이 `import`한 모듈은 모두 브라우저로 가요. 경계 아래 파일마다 다시 적지 않아요.
-- 클라이언트 컴포넌트도 첫 HTML은 서버가 그려요. 브라우저에 자바스크립트가 오면 React가 버튼에 `onClick`을 붙여 깨워요. 이 단계를 하이드레이션이라고 불러요.
 - 서버 컴포넌트가 클라이언트 컴포넌트에 넘기는 props는 글자로 바꿀 수 있는 값(숫자, 글자, 참거짓, `null`, 배열, 객체)이어야 해요. 함수는 못 넘겨요.
 - 클라이언트 컴포넌트 안에 서버 컴포넌트를 두려면 `import`하지 않고 `children`으로 받아요.
 
@@ -145,11 +142,7 @@ export default async function MenuPage() {
 
 저장하고 `http://localhost:3000/menu`를 열면 카드 네 장이 보여요. 품절인 라떼를 뺀 세 장에 "수량 버튼 자리"가 적혀 있어요.
 
-1. `npm run dev`를 켠 터미널을 보이게 두고 `components/MenuCard.tsx`의 함수 첫 줄에 로그를 넣어요. 저장하고 `http://localhost:3000/menu`를 새로고침해요.
-
-```tsx
-console.log("MenuCard를 그려요:", name);
-```
+1. `npm run dev`를 켠 터미널을 보이게 두고 `components/MenuCard.tsx`의 함수 첫 줄에 `console.log("MenuCard를 그려요:", name);`를 넣어요. 저장하고 `http://localhost:3000/menu`를 새로고침해요.
 
 ```
 MenuCard를 그려요: 아메리카노
@@ -204,14 +197,40 @@ export default function QtyButton({ price }: QtyButtonProps) {
 }
 ```
 
-`MenuCard.tsx`는 맨 위에서 `QtyButton`을 가져오고, "수량 버튼 자리" 줄을 `<QtyButton price={price} />`로 바꿔요. `MenuCard.tsx`에는 `"use client"`를 적지 않아요.
+`MenuCard.tsx`는 맨 위에서 `import QtyButton from "./QtyButton";`으로 가져오고, "수량 버튼 자리" 줄을 `<QtyButton price={price} />`로 바꿔요. `MenuCard.tsx`에는 `"use client"`를 적지 않아요.
 
-```tsx
-import Link from "next/link";
-import QtyButton from "./QtyButton";
+4. 핵심 개념에 적은 순서를 로그로 확인해요. `QtyButton`의 `useState` 줄 바로 아래에도 `console.log("QtyButton을 그려요:", price, qty);`를 넣고, `MenuCard`의 로그는 1번 것을 그대로 둬요.
+
+먼저 아래 두 가지를 하면 어디에 몇 줄이 찍힐지 적어 봐요. 품절인 라떼 카드에는 `QtyButton`이 없어요.
+
+| 할 일 | `npm run dev` 터미널 | 브라우저 Console |
+| --- | --- | --- |
+| `/menu` 새로고침 | `MenuCard` ?줄, `QtyButton` ?줄 | `QtyButton` ?줄 |
+| 아메리카노 더하기 두 번 | ?줄 | ?줄 |
+
+<details>
+<summary>실제로 찍힌 줄과 비교해요</summary>
+
+새로고침하면 터미널에 이렇게 찍혀요. 서버가 두 컴포넌트를 모두 실행했어요. 개발 서버에서는 `GET` 줄 뒤에 `QtyButton` 세 줄이 한 번 더 나와요.
+
+```
+MenuCard를 그려요: 아메리카노
+MenuCard를 그려요: 라떼
+MenuCard를 그려요: 모카
+MenuCard를 그려요: 녹차
+QtyButton을 그려요: 4500 0
+QtyButton을 그려요: 5500 0
+QtyButton을 그려요: 4800 0
+ GET /menu 200 in 2.0s (next.js: 0.9ms, application-code: 2.0s)
 ```
 
-4. `QtyButton` 함수 첫 줄에도 `console.log("QtyButton을 그려요:", price);`를 넣고, 아메리카노의 더하기를 두 번 눌러 `2잔`과 `9000원`이 되는지 봐요. 누를 때마다 브라우저 Console에 `QtyButton` 로그가 새로 찍혀요. `MenuCard` 로그는 앞에 `Server` 표시를 달고 처음에만 나와요. 다 봤으면 두 파일의 로그를 지워요.
+Console에는 `QtyButton` 로그가 여섯 줄 나와요. 브라우저가 버튼 세 개를 실행했고, React 9강의 StrictMode 때문에 두 줄씩이에요. `MenuCard` 줄에는 `Server` 표시가 붙어 있어요. 서버에서 찍힌 로그를 개발 서버가 옮겨 보여 준 거예요.
+
+더하기를 두 번 누르면 터미널은 그대로예요. Console에만 `4500 1` 두 줄과 `4500 2` 두 줄이 늘고, 화면은 `2잔`과 `9000원`이 돼요.
+
+</details>
+
+버튼이 보이지만 안 눌리는 순간도 직접 봐요. F12의 Network 탭에서 `Disable cache`를 켜고 속도를 `Slow 4G`로 바꿔요. 새로고침한 뒤 아메리카노의 `+`가 보이자마자 계속 눌러요. 처음에는 눌러도 `0잔`이다가 자바스크립트가 다 온 뒤부터 늘어나요. 수업 컴퓨터에서는 버튼이 2.4초에 보였고 7.3초부터 눌렸어요. 다 봤으면 속도를 `No throttling`으로 되돌리고 두 파일의 로그를 지워요.
 
 5. 공지 파일을 읽는 서버 컴포넌트를 만들어요. `data/notice.txt`에 `이번 주는 모카 원두를 바꿨어요.` 한 줄을 적고 `components/Notice.tsx`를 만들어요.
 
@@ -263,13 +282,7 @@ export default function Fold({ children }: FoldProps) {
 }
 ```
 
-`app/menu/page.tsx`에서 `import Fold from "@/components/Fold";`로 가져와 `Notice`를 `Fold` 태그 사이에 넣어요. 공지 펼치기를 누르면 서버가 읽은 공지가 나와요.
-
-```tsx
-<Fold>
-  <Notice />
-</Fold>
-```
+`app/menu/page.tsx`에서 `import Fold from "@/components/Fold";`로 가져와 `<Notice />`를 `<Fold>`와 `</Fold>` 사이에 넣어요. 공지 펼치기를 누르면 서버가 읽은 공지가 나와요.
 
 7. 검색칸 `components/MenuSearch.tsx`를 만들어요(28쪽). 메뉴는 page가 받아 props로 넘기고, 거르기만 브라우저가 해요.
 
@@ -327,6 +340,8 @@ export default function MenuSearch({ menus }: MenuSearchProps) {
 
 ## 문제 해결
 
+오류 창의 버전 옆에 `(stale)`이 보이면 더 새 버전의 Next.js가 나왔다는 표시예요. 수업은 그대로 해도 돼요.
+
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |
 | ``You're importing a module that depends on `useState` into a React Server Component module.`` | 서버 컴포넌트 파일에서 `useState`를 불렀어요 | 버튼 부분을 떼어 낸 파일 맨 위에 `"use client";`를 적어요 |
@@ -335,6 +350,7 @@ export default function MenuSearch({ menus }: MenuSearchProps) {
 | `Module not found: Can't resolve 'fs'` | `"use client"` 파일이 `fs`를 쓰는 서버 컴포넌트를 `import`했어요 | `import`하지 말고 `children`으로 받아요 |
 | `The "use client" directive must be placed before other expressions.` | `import` 아래에 적었어요. 저장하면 Prettier가 `("use client");`로 감싸요 | 파일 맨 첫 줄로 옮겨요 |
 | `ReferenceError: window is not defined` | 클라이언트 컴포넌트도 첫 HTML은 서버에서 그리는데, 함수 몸통에서 `window`를 읽었어요 | `useEffect` 안에서 읽어요 |
+| `npm run lint`에서 `react-hooks/set-state-in-effect` | `useEffect` 안에서 바로 `set` 함수를 부르면 화면을 한 번 더 그려서 알려 줘요 | 저장한 값을 처음에 한 번 읽는 줄이면 그 윗줄에 `// eslint-disable-next-line react-hooks/set-state-in-effect`를 적어요 |
 | `"use client"`를 붙였는데 `useState` 오류가 그대로예요 | `"use clinet"`처럼 철자가 틀리면 아무 말 없이 서버 컴포넌트가 돼요 | 따옴표 안 철자를 봐요 |
 
 ## 강사용

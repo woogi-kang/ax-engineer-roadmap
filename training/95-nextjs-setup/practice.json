@@ -29,9 +29,11 @@
       "Creating a new Next.js app in /Users/haneul/next-cafe.",
       "Initializing project with template: app-tw",
       "added 349 packages, and audited 350 packages in 19s",
+      "found 0 vulnerabilities",
       "✓ Types generated successfully",
       "Success! Created next-cafe at /Users/haneul/next-cafe"
-     ]
+     ],
+     "note": "설치하는 패키지 이름과 npm warn 같은 줄은 뺐어요. 내려받은 개수와 초는 다를 수 있어요"
     }
    ]
   },
@@ -45,10 +47,13 @@
      "cmd": "cd ~/next-cafe && ls",
      "out": [
       "AGENTS.md",
+      "README.md",
       "app",
       "eslint.config.mjs",
+      "next-env.d.ts",
       "next.config.ts",
       "node_modules",
+      "package-lock.json",
       "package.json",
       "public",
       "tsconfig.json"
@@ -95,17 +100,23 @@
       "- Local:         http://localhost:3000",
       "- Network:       http://192.0.2.2:3000",
       "✓ Ready in 211ms",
-      "- Cache Components enabled"
-     ]
+      "✓ Running next.config.ts took 34ms",
+      "- Cache Components enabled",
+      "- Partial Prefetching enabled",
+      "- Experiments (use with caution):",
+      "  ✓ agentFeedback"
+     ],
+     "note": "끄려면 Ctrl+C를 눌러요. Network의 숫자와 초는 컴퓨터마다 달라요"
     },
     {
      "cmd": "curl -I http://localhost:3000",
      "cwd": "~/next-cafe",
      "out": [
       "HTTP/1.1 200 OK",
-      "Content-Type: text/html; charset=utf-8",
-      "X-Powered-By: Next.js"
-     ]
+      "X-Powered-By: Next.js",
+      "Content-Type: text/html; charset=utf-8"
+     ],
+     "note": "머리말 가운데 세 줄만 옮겼어요. curl -I는 화면 글 없이 상태와 머리말만 보여 줘요"
     }
    ]
   },
@@ -119,23 +130,43 @@
      "cmd": "npm run build",
      "cwd": "~/next-cafe",
      "out": [
+      "> next-cafe@0.1.0 build",
+      "> next build",
+      "",
       "▲ Next.js 16.5.1 (Turbopack)",
-      "✓ Compiled successfully in 2.6s",
+      "✓ Running next.config.ts took 33ms",
+      "- Cache Components enabled",
+      "- Partial Prefetching enabled",
+      "- Experiments (use with caution):",
+      "  ✓ agentFeedback",
+      "",
+      "  Creating an optimized production build ...",
+      "✓ Compiled successfully in 1863ms",
+      "  Finished TypeScript in 1321ms ...",
+      "✓ Generating static pages using 3 workers (4/4) in 109ms",
+      "",
       "Route (app)",
       "┌ ○ /",
       "└ ○ /_not-found",
       "",
+      "",
       "○  (Static)  prerendered as static content"
-     ]
+     ],
+     "note": "중간에 지나가는 줄 몇 개는 뺐어요. 초와 workers 숫자는 컴퓨터마다 달라요"
     },
     {
      "cmd": "npm start",
      "cwd": "~/next-cafe",
      "out": [
+      "> next-cafe@0.1.0 start",
+      "> next start",
+      "",
       "▲ Next.js 16.5.1",
       "- Local:         http://localhost:3000",
-      "✓ Ready in 79ms"
-     ]
+      "✓ Ready in 96ms",
+      "✓ Running next.config.ts took 28ms"
+     ],
+     "note": "Network 줄은 뺐어요. 끄려면 Ctrl+C를 눌러요"
     }
    ]
   },

@@ -24,10 +24,19 @@
 ## 시작하기 전에
 
 - 2강의 `~/next-cafe`(`npx create-next-app@latest next-cafe`의 추천 기본값, Next.js 16.5.1)에 7~9강에서 고친 모양을 써요. 메뉴와 공지는 `${process.env.MENU_API_URL}/api/...json`으로 받아요(`use cache`, `cacheLife("hours")`). `.env.local`에는 `MENU_API_URL`과 `NEXT_PUBLIC_SHOP_PHONE`이 있어요. 사이트 주소는 `data/site.ts`의 `siteUrl` 한 곳에 있어요.
-- React 13강의 `~/cafe-server`와 파이썬 서버(`uv run python -m http.server 8000`)를 켜 둬요. build할 때 메뉴를 물어요.
+- 앞 강의 파일이 없거나 다르면 [시작 파일](./start/)을 받아 `~/next-cafe` 폴더에 덮어써요. 폴더부터 없으면 `npx create-next-app@latest next-cafe`(추천 기본값)로 먼저 만들어요. 점으로 시작하는 파일도 들어 있어서 터미널에서 풀어요.
+
+```bash
+unzip -o ~/Downloads/103-next-deploy-start.zip -d ~/next-cafe
+cd ~/next-cafe
+cp .env.example .env.local
+```
+
+- 시작 파일에 메뉴 사진은 없어요. `public/images`에 아무 사진이나 `americano.jpg`, `latte.jpg`, `mocha.jpg`, `greentea.jpg`라는 이름으로 넣어요. `app/favicon.ico`가 있으면 지워요(8강).
+- React 13강의 `~/cafe-server`와 파이썬 서버(`uv run python -m http.server 8000`)를 켜 둬요. build할 때 메뉴를 물어요. `api/menus.json`의 메뉴마다 9강에서 더한 `image` 칸이 있어야 사진이 나와요.
 - 터미널과 Git 2강의 `git add`, `git commit -m`, `git push origin main`과 11강의 `gh repo create`를 배운 것으로 써요.
 - Vercel 배포는 vercel.com의 무료 Hobby 요금제와 GitHub 계정이 있어야 해요. 슬라이드의 Vercel 화면은 공식 문서의 순서대로 그린 그림이고, 주소의 `haneul`은 예시 계정 이름이에요.
-- 다루지 않아요: 도메인 연결, Vercel CLI 배포, 다른 호스팅(Netlify, Cloudflare 등), `output: "export"` 정적 내보내기, Docker로 배포, revalidate 주소 막기, 모니터링과 로그 분석.
+- 다루지 않아요: 도메인 연결, Vercel CLI 배포, 다른 호스팅(Netlify, Cloudflare 등), `output: "export"` 정적 내보내기, Docker로 배포, revalidate 주소에 비밀 값 확인을 넣는 코드, 모니터링과 로그 분석.
 
 ## 구성
 
@@ -171,14 +180,42 @@ gh repo create next-cafe --public --source=. --remote=origin
 git push origin main
 ```
 
+메뉴와 공지 파일도 인터넷에 둬야 해요. Vercel 서버는 내 노트북의 파이썬 서버에 닿지 못해요. `cafe-server` 폴더를 공개 레포로 올려요. 누구나 볼 수 있으니 메뉴와 공지만 든 `api` 폴더만 담아요.
+
+```bash
+cd ~/cafe-server
+git init
+git add api
+git commit -m "feat: 메뉴와 공지 파일"
+gh repo create cafe-server --public --source=. --remote=origin
+git push origin main
+```
+
+`https://raw.githubusercontent.com/계정/cafe-server/main/api/menus.json`을 브라우저로 열어요(`계정`은 내 GitHub 이름). 메뉴 JSON이 그대로 보이면 돼요.
+
 Vercel에서는 이 순서로 눌러요.
 
-1. vercel.com에 GitHub 계정으로 가입해요(Hobby, 무료).
+1. vercel.com에 GitHub 계정으로 가입해요. Hobby 요금제는 연습과 개인 용도로만 무료예요. 실제 가게 사이트라면 유료 요금제를 확인해요([이용 약관](https://vercel.com/legal/terms), 확인일 2026-12-23).
 2. Add New에서 Project를 골라요.
 3. 레포 목록에서 next-cafe 옆의 Import를 눌러요.
 4. Configure Project에서 Framework Preset이 Next.js인지 보고 Deploy를 눌러요.
-5. build가 `MENU_API_URL` 때문에 멈추면 Settings, Environment Variables에 `MENU_API_URL`과 `NEXT_PUBLIC_SHOP_PHONE`을 넣고 Save해요. `MENU_API_URL`에는 `localhost`가 아니라 누구나 닿는 https 주소(예: GitHub에 올린 cafe-server의 `https://raw.githubusercontent.com/계정/cafe-server/main`)를 넣어요.
+5. build가 `MENU_API_URL` 때문에 멈추면 Settings, Environment Variables에 `MENU_API_URL`과 `NEXT_PUBLIC_SHOP_PHONE`을 넣고 Save해요. `MENU_API_URL`에는 `localhost`가 아니라 누구나 닿는 https 주소(예: GitHub에 올린 cafe-server의 `https://raw.githubusercontent.com/계정/cafe-server/main`)를 넣어요. 뒤의 `/api/menus.json`은 코드가 붙이니 적지 않아요.
 6. Deployments에서 실패한 배포의 점 세 개를 눌러 Redeploy해요.
+7. 배포 주소가 생겼으니 `data/site.ts`의 `siteUrl`을 그 주소로 바꿔 push해요. 그대로 두면 공유 카드 그림과 사이트맵 주소가 `http://localhost:3000`이라 다른 사람은 열 수 없어요.
+
+```ts
+// data/site.ts
+export const siteUrl = "https://next-cafe-haneul.vercel.app";
+```
+
+```bash
+cd ~/next-cafe
+git add data/site.ts
+git commit -m "fix: 사이트 주소를 배포 주소로"
+git push origin main
+```
+
+   새 배포가 Ready가 되면 `배포 주소/sitemap.xml`을 열어요. `<loc>` 일곱 개가 모두 배포 주소로 시작하면 돼요.
 
 그다음부터는 고치고 push만 하면 다시 배포돼요.
 
@@ -187,6 +224,10 @@ git add app/page.tsx
 git commit -m "feat: 영업시간을 8시부터 22시까지로"
 git push origin main
 ```
+
+### 배포하면 버리는 주소도 같이 열려요
+
+7강에서 만든 `/api/revalidate/menus`와 `/api/revalidate/notice`도 함께 배포돼요. 로그인을 확인하지 않아서 이 주소는 누구나 부를 수 있어요. 비밀 값이 새지는 않지만, 부를 때마다 메모가 비워져서 다음 손님이 메뉴 서버에 다시 물어요. 연습 사이트는 그대로 둬도 돼요. 손님을 받는 사이트라면 배포 전에 `app/api/revalidate` 폴더를 지우거나 비밀 값을 확인한 요청만 받아요. Supabase 3강에서는 로그인한 사장님만 부르게 막아요.
 
 ## 명령어 요약
 
@@ -209,6 +250,8 @@ git push origin main
 | `Could not find a production build in the '.next' directory.` | build 없이 `npm start`를 쳤어요 | `npm run build`부터 쳐요 |
 | 고쳤는데 화면이 그대로(`npm start`) | start는 build한 `.next`를 실행해요 | 다시 build하거나 push해요 |
 | 가격을 바꿨는데 그대로(○ 1h) | build 때 받아 둔 메뉴를 1시간 동안 써요(7강) | `/api/revalidate/menus`를 열어요 |
+| 가격을 안 고쳤는데 메뉴 서버에 요청이 자꾸 와요 | 누군가 버리는 주소를 불러요. 누구나 부를 수 있는 주소예요 | 배포 전에 `app/api/revalidate`를 지우거나 비밀 값을 확인해요 |
+| 공유 카드에 그림이 안 나와요 | `siteUrl`이 `http://localhost:3000` 그대로예요 | `data/site.ts`를 배포 주소로 고쳐 push해요 |
 | 환경 변수를 바꿨는데 그대로 | 환경 변수는 새 배포부터 적용돼요 | Redeploy해요 |
 | 친구가 Preview 주소를 열면 Vercel 로그인 화면이 나와요 | Preview는 기본 설정에서 로그인한 나와 허락한 사람에게만 열려요 | 그 배포의 Share에서 Anyone with the link를 골라 공유 링크를 보내요 |
 

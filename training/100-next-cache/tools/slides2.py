@@ -129,14 +129,14 @@ W("er5", o, "캐시를 붙였는데 매번 파이썬 서버에 묻는다면 개�
 # =====================================================================================================================
 # Part 6: real cases
 # =====================================================================================================================
-o = [sec("rt1")] + head(P6, "모카가 품절되면 주소 하나로 세 화면에 바로 보여요")
+o = [sec("rt1")] + head(P6, "모카가 품절되면 주소 하나로 세 화면에 알려요")
 o.append(p(f"position:absolute;left:96px;top:196px;font-size:28px;font-weight:900;color:{PYC}", "① menus.json에서 모카를 품절로"))
 jc2, jh2, _ = code_card(96, 244, 760, ["  { " + S("str", '"id"') + ": " + S("num", "3") + ", " + S("str", '"name"') + ": " + S("str", '"모카"') + ",",
                                          "    " + S("str", '"price"') + ": " + S("num", "5500") + ", " + S("str", '"soldOut"') + ": " + f'<span{MARK(1)} style="background:rgba(178,106,0,.35);border-radius:6px">' + S("kw", "true") + "</span> },"], 23, title="menus.json", lang="{ }", path="cafe-server › api")
 o.append(jc2)
 o.append(p(f"position:absolute;left:96px;top:{244 + jh2 + 30}px;font-size:28px;font-weight:900;color:{REVC}", "② 주소를 열어요", rise(2)))
 o.append(chip(96, 244 + jh2 + 80, "localhost:3000/api/revalidate/menus", REVC, rise(2), 24))
-o.append(note(96, 244 + jh2 + 150, 760, "이 route.ts는 { expire: 0 }이에요. 품절은 한 명이라도 옛 화면을 보면 곤란해서예요.", SUB, 24, fade(2)))
+o.append(note(96, 244 + jh2 + 150, 760, "이 route.ts는 { expire: 0 }이라 다음에 여는 손님부터 품절이 보여요. 이미 열어 둔 화면은 새로고침해야 바뀌어요.", SUB, 24, fade(2)))
 RX = 920
 o.append(p(f"position:absolute;left:{RX}px;top:196px;font-size:28px;font-weight:900;color:{BRW}", "③ 다음 손님들이 보는 화면", rise(3)))
 mc, mch = shot_img(RX, 244, 904, "final_v2", (80, 1112, 1040, 1396), rise(3))
@@ -150,7 +150,7 @@ o.append(tag(RX + 464, 244 + mch + 60 + bk2.h + 30, "키오스크에서는 모�
 pt6, pth6, ptl6 = pyterm(96, 760, 760, ["final_v2"], 16, "cafe-server · 파이썬 서버", fade(4))
 o.append(pt6)
 o.append(tag(96, 760 + pth6 + 36, "세 화면을 위해 한 번만 물었어요", PYC, 4, 24, lead=False))
-W("rt1", o, "실제 상황 첫 번째, 품절 표시예요. 메뉴, 메뉴 상세, 키오스크가 모두 getMenus를 쓰고, getMenus의 메모에는 menus 태그가 달려 있어요. 사장님이 menus.json에서 모카를 품절로 바꾸고 revalidate 주소를 한 번 열어요. 품절은 한 명이라도 옛 화면을 보고 주문하면 곤란해서 이 route.ts는 expire 0으로 만들었어요. 그 뒤로 메뉴 목록의 모카 카드에 품절이 붙고, /menu/3에는 오늘은 품절이에요가 나오고, 키오스크 목록에서는 모카가 빠져요. 파이썬 서버에는 한 번만 물었어요. 세 화면이 같은 메모를 쓰기 때문이에요. 화면은 실제로 고치고 주소를 연 뒤 차례로 찍었어요." + SHOT + TERM)
+W("rt1", o, "실제 상황 첫 번째, 품절 표시예요. 메뉴, 메뉴 상세, 키오스크가 모두 getMenus를 쓰고, getMenus의 메모에는 menus 태그가 달려 있어요. 사장님이 menus.json에서 모카를 품절로 바꾸고 revalidate 주소를 한 번 열어요. 품절은 다음 손님부터 바로 보여야 해서 이 route.ts는 expire 0으로 만들었어요. 그 뒤로 메뉴 목록의 모카 카드에 품절이 붙고, /menu/3에는 오늘은 품절이에요가 나오고, 키오스크 목록에서는 모카가 빠져요. 파이썬 서버에는 한 번만 물었어요. 세 화면이 같은 메모를 쓰기 때문이에요. 다만 버려지는 것은 Next 서버의 메모예요. npm run build와 npm start로 띄운 손님용 사이트에서는 이미 메뉴를 열어 둔 손님의 브라우저가 받은 화면을 따로 들고 있어서, 링크로 메뉴에 다시 들어가도 새로고침하거나 5분이 지나기 전까지 옛 화면이 보여요. 그래서 품절된 메뉴의 주문을 막는 일은 주문을 받는 서버에서 한 번 더 확인해야 해요. 개발 서버에서는 바로 바뀌어서 이 차이가 안 보여요. 화면은 실제로 고치고 주소를 연 뒤 차례로 찍었어요." + SHOT + TERM)
 
 o = [sec("rt2")] + head(P6, "공지는 하루 동안 적어 두고, 고치면 \"max\"로 알려요")
 en = ed("final", "components/Notice.tsx", left=96, top=196, w=860, fs=20, a=2, b=9)
@@ -232,7 +232,7 @@ RCP = [("자주 안 바뀌는 데이터를 적어 둬요", "\"use cache\"", '"us
        ("얼마 동안 쓸지 정해요", "cacheLife", 'cacheLife("hours");', CACHEC),
        ("바뀌면 알릴 수 있게 태그를 달아요", "cacheTag", 'cacheTag("menus");', REVC),
        ("바뀌었을 때 버려요 (조금 늦어도 돼요)", "revalidateTag, \"max\"", 'revalidateTag("menus", "max");', REVC),
-       ("한 명도 옛 값을 보면 안 돼요", "{ expire: 0 }", 'revalidateTag("menus", { expire: 0 });', REVC),
+       ("다음 손님부터 새 값이어야 해요", "{ expire: 0 }", 'revalidateTag("menus", { expire: 0 });', REVC),
        ("주소 하나의 메모를 모두 버려요", "revalidatePath", 'revalidatePath("/menu");', REVC)]
 rows_ = []
 for k, (when, what, code_, c) in enumerate(RCP):
@@ -241,7 +241,7 @@ for k, (when, what, code_, c) in enumerate(RCP):
                  + p(f"width:400px;flex:none;font-size:27px;font-weight:700;color:{c}", e(what))
                  + p(f"flex:1;font-family:{MONO};font-size:23px;color:{SUB};white-space:pre", light(code_)) + '</div>')
 o.append(f'<div{STAGGER(1, 70)} style="position:absolute;left:96px;top:200px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
-W("recap", o, "오늘 배운 것을 언제 쓰는지로 정리해요. 자주 안 바뀌는 데이터는 use cache로 적어 두고, cacheLife로 얼마 동안 쓸지 정해요. 바뀌었을 때 바로 알리려면 cacheTag로 태그를 달고, route.ts에서 revalidateTag로 버려요. 조금 늦어도 되면 max, 한 명도 옛 값을 보면 안 되면 expire 0이에요. 주소 하나의 메모를 모두 버릴 때는 revalidatePath를 써요. 폼에서 바로 고치고 버리는 Server Action과, 만든 앱을 배포하는 일은 다음에 배워요.")
+W("recap", o, "오늘 배운 것을 언제 쓰는지로 정리해요. 자주 안 바뀌는 데이터는 use cache로 적어 두고, cacheLife로 얼마 동안 쓸지 정해요. 바뀌었을 때 바로 알리려면 cacheTag로 태그를 달고, route.ts에서 revalidateTag로 버려요. 조금 늦어도 되면 max, 다음 손님부터 바로 새 값이어야 하면 expire 0이에요. 주소 하나의 메모를 모두 버릴 때는 revalidatePath를 써요. 폼에서 바로 고치고 버리는 Server Action과, 만든 앱을 배포하는 일은 다음에 배워요.")
 
 o = [sec("cheatsheet", bg="#FFFFFF")] + head("한 장 요약", "적어 두고, 바뀌면 버리는 줄")
 CA = [("menus.ts", 'import { cacheLife, cacheTag } from "next/cache";\n\nexport async function getMenus() {\n  "use cache";\n  cacheLife("hours");\n  cacheTag("menus");\n  const res = await fetch(url);\n  return res.json();\n}'),
