@@ -272,10 +272,10 @@ async function walk(p, w, errs) {
   const added = await app.getByText("수박주스 메뉴를 추가했어요").waitFor({ timeout: 5000 }).then(() => true, () => false);
   ok(w, "React 실습 칸의 폼 보내기", added && await app.locator("form").count() === 1);
 
-  // 폴더 링크는 zip으로 받아요.
+  // 폴더 링크는 zip으로 받아요. 링크가 든 탭부터 열어요.
   await open(BASE + "/chapters/145-why-rag/");
-  await openTab("steps");
-  const zipLink = p.locator('#panel-steps .prose a[href$="/src.zip"]').first();
+  const zipLink = p.locator('[id^="panel-"] a[href$="/src.zip"]').first();
+  await openTab(await zipLink.evaluate((e) => e.closest('[id^="panel-"]').id.slice(6)));
   const [file, head] = await Promise.all([p.waitForEvent("download", { timeout: 10000 }), zipLink.click()])
     .then(async ([d]) => [d.suggestedFilename(), require("fs").readFileSync(await d.path()).subarray(0, 4).toString("latin1")], () => [])
     .catch((e) => [e.message]);
