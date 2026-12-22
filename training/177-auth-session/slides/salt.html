@@ -1,0 +1,24 @@
+<section id="salt" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:44px;width:1728px;font-size:26px;font-weight:700;color:#1F8A4C">5. 쿠키와 비밀번호 지키기</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:56px;font-weight:700;line-height:1.2;color:#1D2330">비밀번호가 같아도 소금이 다르면 해시가 달라요</h2>
+<p style="position:absolute;left:96px;top:212px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#6A7180;text-align:left;">아이디</p>
+<p style="position:absolute;left:336px;top:212px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#6A7180;text-align:left;">비밀번호</p>
+<p style="position:absolute;left:656px;top:212px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#6A7180;text-align:left;">소금 (무작위)</p>
+<p style="position:absolute;left:1216px;top:212px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#6A7180;text-align:left;">해시</p>
+<div style="position:absolute;left:96px;top:262px;width:1728px;height:2px;background:#DCD8CE"></div>
+<p style="position:absolute;left:96px;top:262px;width:220px;height:140px;display:flex;align-items:center;font-size:40px;font-weight:700;color:#1D2330"><span>a</span></p>
+<p style="position:absolute;left:336px;top:262px;width:300px;height:140px;display:flex;align-items:center;"><span><span style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:38px;font-weight:700;color:#1D2330;white-space:nowrap">pw-a</span></span></p>
+<p style="position:absolute;left:656px;top:262px;width:540px;height:140px;display:flex;align-items:center;"><span><span style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:34px;font-weight:700;color:#B26A00;white-space:nowrap">369b879f8625…</span></span></p>
+<p style="position:absolute;left:1216px;top:262px;width:608px;height:140px;display:flex;align-items:center;"><span><span style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:34px;font-weight:700;color:#1F8A4C;white-space:nowrap">be6c1167543ca33f…</span></span></p>
+<div style="position:absolute;left:96px;top:402px;width:1728px;height:2px;background:#DCD8CE"></div>
+<p style="position:absolute;left:96px;top:402px;width:220px;height:140px;display:flex;align-items:center;font-size:40px;font-weight:700;color:#1D2330"><span>c</span></p>
+<p style="position:absolute;left:336px;top:402px;width:300px;height:140px;display:flex;align-items:center;"><span><span style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:38px;font-weight:700;color:#1D2330;white-space:nowrap">pw-a</span></span></p>
+<p style="position:absolute;left:656px;top:402px;width:540px;height:140px;display:flex;align-items:center;"><span><span style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:34px;font-weight:700;color:#B26A00;white-space:nowrap">015f378df762…</span></span></p>
+<p style="position:absolute;left:1216px;top:402px;width:608px;height:140px;display:flex;align-items:center;"><span><span style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:34px;font-weight:700;color:#1F8A4C;white-space:nowrap">b832b3b2e8fd1540…</span></span></p>
+<div style="position:absolute;left:96px;top:542px;width:1728px;height:2px;background:#DCD8CE"></div>
+<p data-build-in="fade order 1" style="position:absolute;left:96px;top:612px;white-space:nowrap;font-size:40px;font-weight:700;line-height:1.35;color:#A33131;text-align:left;">소금이 없으면 두 줄이 똑같아져요.</p>
+<p data-build-in="fade order 1" style="position:absolute;left:96px;top:682px;white-space:nowrap;font-size:32px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">a의 비밀번호를 맞히면 c의 비밀번호도 알게 되고, 흔한 비밀번호의 해시를 미리 적어 둔 표로도 찾아져요.</p>
+<p data-build-in="fade order 2" style="position:absolute;left:96px;top:790px;white-space:nowrap;font-size:40px;font-weight:700;line-height:1.35;color:#B26A00;text-align:left;">소금은 비밀이 아니에요. 해시 옆에 그대로 적어 둬요.</p>
+<p data-build-in="fade order 2" style="position:absolute;left:96px;top:860px;white-space:nowrap;font-size:32px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">사람마다 달라서, 맞히려면 한 사람씩 처음부터 다시 계산해야 해요.</p>
+<aside>비밀번호가 같아도 저장한 글은 사람마다 달라요. a와 똑같은 비밀번호로 사용자 c를 하나 더 만들어 봤어요. 해시가 전혀 달라요. 저장할 때마다 무작위 글자를 하나 만들어 비밀번호와 함께 계산하기 때문이에요. 이 글자를 소금, 영어로 salt라고 해요. 소금이 없으면 비밀번호가 같은 사람은 해시도 같아서, 한 명을 맞히면 여러 명이 뚫려요. 소금은 로그인할 때 다시 써야 하니까 해시 옆에 그대로 적어 둬요. 숨기는 값이 아니라 사람마다 다르게 만드는 값이에요. 출력은 tools/demo.mjs로 실제로 실행한 결과예요.</aside>
+</section>

@@ -1,0 +1,4 @@
+$ curl -b "session=a" http://localhost:4100/my-orders
+[{"id":1,"userId":"a","menu":"라떼","price":5000},{"id":3,"userId":"a","menu":"녹차","price":4800}]
+$ curl -b "session=b" http://localhost:4100/my-orders
+[{"id":2,"userId":"b","menu":"모카","price":5500}]

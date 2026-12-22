@@ -20,7 +20,7 @@
     {"title": "React", "summary": "nvm과 Vite로 프로젝트를 만들고, TypeScript와 Tailwind로 컴포넌트를 나눠 props와 state로 카페 앱을 만들고, 서버에서 데이터를 불러와요.",
      "groups": [{"title": "프로젝트 준비", "from": "80", "to": "84"}, {"title": "컴포넌트와 props", "from": "85", "to": "87"}, {"title": "state와 이벤트", "from": "88", "to": "91"}, {"title": "서버 데이터", "from": "92", "to": "93"}]},
     {"title": "Next.js", "summary": "React로 만든 카페 앱을 Next.js로 옮기고, 폴더와 파일로 페이지 주소와 로딩 화면을 정한 뒤, 캐시와 메타데이터를 다듬어 배포한 뒤, 폼과 상태 관리로 주문 앱을 완성해요.",
-     "groups": [{"title": "프로젝트 시작", "from": "94", "to": "95"}, {"title": "페이지와 경로", "from": "96", "to": "97"}, {"title": "컴포넌트와 데이터", "from": "98", "to": "99"}, {"title": "캐싱, SEO, 배포", "from": "100", "to": "103"}, {"title": "폼으로 데이터 바꾸기", "from": "104", "to": "106"}, {"title": "HTTP와 상태 어디에 둘까", "from": "107", "to": "112"}]},
+     "groups": [{"title": "프로젝트 시작", "from": "94", "to": "95"}, {"title": "페이지와 경로", "from": "96", "to": "97"}, {"title": "컴포넌트와 데이터", "from": "98", "to": "99"}, {"title": "캐싱, SEO, 배포", "from": "100", "to": "103"}, {"title": "폼으로 데이터 바꾸기", "from": "104", "to": "106"}, {"title": "HTTP와 상태 어디에 둘까", "from": "107", "to": "112"}, {"title": "로그인과 권한", "from": "177", "to": "177"}]},
     {"title": "Supabase", "summary": "Next.js 카페 앱에 Supabase를 붙여 메뉴를 데이터베이스에서 읽고, 로그인한 사람만 자기 주문을 보게 하고, 메뉴 사진을 올려요.",
      "groups": [{"title": "시작하기", "from": "113", "to": "113"}, {"title": "데이터베이스", "from": "114", "to": "114"}, {"title": "로그인과 파일", "from": "115", "to": "116"}]},
     {"title": "Firebase", "summary": "Next.js 카페 앱을 Firebase에 붙여 메뉴를 Firestore 문서로 옮기고, 로그인한 손님이 자기 주문만 보게 하고, 주문 현황을 실시간으로 받아요.",
@@ -483,7 +483,10 @@
      "commands": "`argparse` `--help` `cat mon.txt | uv run report.py -` `print(..., file=sys.stderr)` `sys.exit(1)` `echo $?` `os.environ.get()`", "slides": "python-cli-slides.html", "level": "응용", "keyword": "argparse"},
     {"dir": "176-pytest", "title": "pytest로 코드 확인하기", "short": "pytest로 코드 확인하기", "track": "파이썬",
      "goal": "할인 계산 함수의 약속을 테스트로 적어 경계에서 틀린 값을 잡고, 실패 화면을 읽어 동료가 망가뜨린 코드를 고쳐요",
-     "commands": "`uv add --dev pytest` `uv run pytest -q` `assert pay(10000) == 9000` `@pytest.mark.parametrize` `with pytest.raises(ValueError):`", "slides": "pytest-slides.html", "level": "응용", "keyword": "pytest"}
+     "commands": "`uv add --dev pytest` `uv run pytest -q` `assert pay(10000) == 9000` `@pytest.mark.parametrize` `with pytest.raises(ValueError):`", "slides": "pytest-slides.html", "level": "응용", "keyword": "pytest"},
+    {"dir": "177-auth-session", "title": "로그인과 권한", "short": "로그인과 권한", "track": "Next.js",
+     "goal": "Node.js 표준 기능만으로 만든 서버에서 쿠키를 고쳐 다른 손님이 되어 보고, 서명으로 막은 다음, 남의 주문 번호로 온 요청을 서버에서 주인을 확인해 막아요",
+     "commands": "`Set-Cookie` `createHmac()` `node --env-file=.env` `curl -b a.txt` `401` `403` `404` `HttpOnly` `SameSite=Lax` `scryptSync()`", "slides": "auth-session-slides.html", "level": "응용", "keyword": "쿠키 · 권한"}
   ],
   "extras": [
     {"dir": "terminal-path-help", "title": "터미널 환경에 적응하기", "related": ["01-linux-terminal", "02-git-basics", "09-python-uv"],

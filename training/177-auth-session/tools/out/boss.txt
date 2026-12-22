@@ -1,0 +1,11 @@
+$ curl -w "%{http_code}\n" http://localhost:4100/orders
+{"error":"로그인해 주세요"}
+401
+$ curl -w "%{http_code}\n" -b a.txt http://localhost:4100/orders
+{"error":"사장님만 할 수 있어요"}
+403
+$ curl -c boss.txt -d "user=boss&password=pw-boss" http://localhost:4100/login
+{"ok":true}
+$ curl -w "%{http_code}\n" -b boss.txt http://localhost:4100/orders
+[{"id":1,"userId":"a","menu":"라떼","price":5000},{"id":2,"userId":"b","menu":"모카","price":5500},{"id":3,"userId":"a","menu":"녹차","price":4800}]
+200

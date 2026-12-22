@@ -1,0 +1,35 @@
+<section id="order" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:44px;width:1728px;font-size:26px;font-weight:700;color:#0B7285">4. 권한 확인</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:56px;font-weight:700;line-height:1.2;color:#1D2330">로그인부터 묻고, 그다음에 권한을 물어요</h2>
+<p style="position:absolute;left:196px;top:204px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#6A7180;text-align:left;">묻는 것</p>
+<p style="position:absolute;left:756px;top:204px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#6A7180;text-align:left;">코드</p>
+<p style="position:absolute;left:1256px;top:204px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#6A7180;text-align:left;">아니면 보내는 것</p>
+<div style="position:absolute;left:96px;top:254px;width:1728px;height:2px;background:#DCD8CE"></div>
+<p data-build-in="rise order 1" style="position:absolute;left:96px;top:254px;width:90px;height:128px;display:flex;align-items:center;font-size:52px"><span><span style="color:#2459C9;font-weight:900">1</span></span></p>
+<p data-build-in="rise order 1" style="position:absolute;left:196px;top:254px;width:540px;height:128px;display:flex;align-items:center;font-size:36px;font-weight:700;color:#1D2330"><span>로그인한 사람인가요?</span></p>
+<p data-build-in="rise order 1" style="position:absolute;left:756px;top:254px;width:480px;height:128px;display:flex;align-items:center;"><span><span style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;color:#1D2330;white-space:nowrap">getUser(req)</span></span></p>
+<p data-build-in="rise order 1" style="position:absolute;left:1256px;top:254px;width:140px;height:128px;display:flex;align-items:center;"><span><span style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:48px;font-weight:700;color:#A33131;white-space:nowrap">401</span></span></p>
+<p data-build-in="rise order 1" style="position:absolute;left:1406px;top:254px;width:418px;height:128px;display:flex;align-items:center;font-size:32px;color:#4A5262"><span>로그인해 주세요</span></p>
+<div style="position:absolute;left:96px;top:382px;width:1728px;height:2px;background:#DCD8CE"></div>
+<p data-build-in="rise order 2" style="position:absolute;left:96px;top:382px;width:90px;height:128px;display:flex;align-items:center;font-size:52px"><span><span style="color:#0B7285;font-weight:900">2</span></span></p>
+<p data-build-in="rise order 2" style="position:absolute;left:196px;top:382px;width:540px;height:128px;display:flex;align-items:center;font-size:36px;font-weight:700;color:#1D2330"><span>사장님인가요? (사장님 주소)</span></p>
+<p data-build-in="rise order 2" style="position:absolute;left:756px;top:382px;width:480px;height:128px;display:flex;align-items:center;"><span><span style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;color:#1D2330;white-space:nowrap">user !== ADMIN_USER_ID</span></span></p>
+<p data-build-in="rise order 2" style="position:absolute;left:1256px;top:382px;width:140px;height:128px;display:flex;align-items:center;"><span><span style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:48px;font-weight:700;color:#A33131;white-space:nowrap">403</span></span></p>
+<p data-build-in="rise order 2" style="position:absolute;left:1406px;top:382px;width:418px;height:128px;display:flex;align-items:center;font-size:32px;color:#4A5262"><span>사장님만 할 수 있어요</span></p>
+<div style="position:absolute;left:96px;top:510px;width:1728px;height:2px;background:#DCD8CE"></div>
+<p data-build-in="rise order 3" style="position:absolute;left:96px;top:510px;width:90px;height:128px;display:flex;align-items:center;font-size:52px"><span><span style="color:#0B7285;font-weight:900">3</span></span></p>
+<p data-build-in="rise order 3" style="position:absolute;left:196px;top:510px;width:540px;height:128px;display:flex;align-items:center;font-size:36px;font-weight:700;color:#1D2330"><span>내 주문인가요? (주문 하나)</span></p>
+<p data-build-in="rise order 3" style="position:absolute;left:756px;top:510px;width:480px;height:128px;display:flex;align-items:center;"><span><span style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;color:#1D2330;white-space:nowrap">order.userId !== user</span></span></p>
+<p data-build-in="rise order 3" style="position:absolute;left:1256px;top:510px;width:140px;height:128px;display:flex;align-items:center;"><span><span style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:48px;font-weight:700;color:#A33131;white-space:nowrap">404</span></span></p>
+<p data-build-in="rise order 3" style="position:absolute;left:1406px;top:510px;width:418px;height:128px;display:flex;align-items:center;font-size:32px;color:#4A5262"><span>없는 주문이에요</span></p>
+<div style="position:absolute;left:96px;top:638px;width:1728px;height:2px;background:#DCD8CE"></div>
+<p data-build-in="rise order 4" style="position:absolute;left:96px;top:638px;width:90px;height:128px;display:flex;align-items:center;font-size:52px"><span><span style="color:#1F8A4C;font-weight:900">4</span></span></p>
+<p data-build-in="rise order 4" style="position:absolute;left:196px;top:638px;width:540px;height:128px;display:flex;align-items:center;font-size:36px;font-weight:700;color:#1D2330"><span>모두 지나면 답을 보내요</span></p>
+<p data-build-in="rise order 4" style="position:absolute;left:756px;top:638px;width:480px;height:128px;display:flex;align-items:center;"><span></span></p>
+<p data-build-in="rise order 4" style="position:absolute;left:1256px;top:638px;width:140px;height:128px;display:flex;align-items:center;"><span><span style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:48px;font-weight:700;color:#1F8A4C;white-space:nowrap">200</span></span></p>
+<p data-build-in="rise order 4" style="position:absolute;left:1406px;top:638px;width:418px;height:128px;display:flex;align-items:center;font-size:32px;color:#4A5262"><span>주문 내용</span></p>
+<div style="position:absolute;left:96px;top:766px;width:1728px;height:2px;background:#DCD8CE"></div>
+<p data-build-in="fade order 4" style="position:absolute;left:96px;top:820px;white-space:nowrap;font-size:38px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">누구인지 모르면 주인인지 물을 수도 없어요. 그래서 401이 먼저예요.</p>
+<p data-build-in="fade order 4" style="position:absolute;left:96px;top:888px;white-space:nowrap;font-size:38px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">하나라도 아니면 거기서 끝내고, 답을 보내는 줄은 맨 마지막에 둬요.</p>
+<aside>확인하는 순서를 한 표로 모았어요. 먼저 로그인한 사람인지 봐요. 누구인지 모르면 그다음 질문을 할 수가 없어요. 사장님만 쓰는 주소면 사장님인지, 주문 하나를 보는 주소면 내 것인지 물어요. 하나라도 아니면 거기서 return으로 끝내고, 답을 보내는 줄은 맨 끝에 하나만 둬요. 이렇게 두면 새 주소를 만들 때도 같은 자리에 같은 질문을 넣으면 돼요. 읽기뿐 아니라 고치기와 지우기에도 똑같이 물어야 해요.</aside>
+</section>

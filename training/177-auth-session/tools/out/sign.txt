@@ -1,0 +1,5 @@
+$ node try-sign.mjs
+cafe-key a uv1eYJJci0iwx7hOE5bKRCZghWbthHV2vocfCl3CAM4
+cafe-key a uv1eYJJci0iwx7hOE5bKRCZghWbthHV2vocfCl3CAM4
+cafe-key b aXE6YShRCfemCE6U4nxzTTl9-vRPl7dIK-yONM6UU4k
+other-key a 1P870w9YyjSVhoptqYFELH8hHel46yfeGDC98aYbWQU

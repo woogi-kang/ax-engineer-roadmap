@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/112-next-cafe-order/next-cafe-order-slides.html) · [PDF 받기](https://axroadmap.com/decks/112-next-cafe-order/next-cafe-order-slides.pdf) | [Next.js 18강 · TanStack Query: 변경과 미리 불러오기](../111-next-query-mutation) | [Supabase 1강 · Supabase 소개](../113-supabase-intro) |
+| [브라우저로 열기](https://axroadmap.com/decks/112-next-cafe-order/next-cafe-order-slides.html) · [PDF 받기](https://axroadmap.com/decks/112-next-cafe-order/next-cafe-order-slides.pdf) | [Next.js 18강 · TanStack Query: 변경과 미리 불러오기](../111-next-query-mutation) | [Next.js 20강 · 로그인과 권한](../177-auth-session) |
 
 <!-- /curriculum:top -->
 
@@ -391,6 +391,6 @@ node ../tools/export.js slides next-cafe-order-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: Next.js 18강 · TanStack Query: 변경과 미리 불러오기](../111-next-query-mutation) · [커리큘럼](../README.md) · [다음: Supabase 1강 · Supabase 소개 →](../113-supabase-intro)
+[← 이전: Next.js 18강 · TanStack Query: 변경과 미리 불러오기](../111-next-query-mutation) · [커리큘럼](../README.md) · [다음: Next.js 20강 · 로그인과 권한 →](../177-auth-session)
 
 <!-- /curriculum:nav -->
