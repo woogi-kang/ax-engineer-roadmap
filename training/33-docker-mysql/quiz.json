@@ -5,42 +5,55 @@
       "questions": [
         {
           "id": "m1",
-          "q": "MySQL 컨테이너를 켤 때 꼭 있어야 하는 `-e` 환경 변수는 무엇인가요?",
+          "q": "이렇게 켠 컨테이너에 관리자로 들어가려고 해요. 어떤 명령을 치고, 비밀번호로 무엇을 치나요?",
+          "code": "docker run -d --name library -e MYSQL_ROOT_PASSWORD=book77 -e MYSQL_DATABASE=books -p 3306:3306 mysql:8.4",
           "choices": [
-            "`MYSQL_ROOT_PASSWORD`",
-            "`MYSQL_DATABASE`",
-            "`MYSQL_PORT`",
-            "`MYSQL_USER`"
+            "`docker exec -it db mysql -u root -p`, 비밀번호 `book77`",
+            "`docker exec -it library mysql -u root -p`, 비밀번호 `book77`",
+            "`docker exec -it library mysql -u books -p`, 비밀번호 `book77`"
           ],
-          "answer": 0,
-          "explain": "`MYSQL_ROOT_PASSWORD`는 관리자 root의 비밀번호라 꼭 있어야 해요. `MYSQL_DATABASE`는 처음 켤 때 만들 데이터베이스 이름이에요.",
-          "page": 6
+          "answer": 1,
+          "notes": [
+            "컨테이너 이름을 `library`로 지었어요. `db`라는 컨테이너는 없어요.",
+            "",
+            "`books`는 데이터베이스 이름이에요. 관리자 계정 이름은 `root`예요."
+          ],
+          "explain": "`exec -it` 뒤에는 `--name`으로 지은 이름을, `-u` 뒤에는 계정 이름을 적어요. 비밀번호는 `MYSQL_ROOT_PASSWORD`에 준 값이에요.",
+          "page": 9
         },
         {
           "id": "m2",
-          "q": "`docker logs db`에 `ready for connections`가 두 번 나와요. 언제 들어가도 되나요?",
-          "code": "… ready for connections. Version: '8.4.13'  socket: '/var/run/mysqld/mysqld.sock'  port: 0  MySQL Community Server - GPL.\n… ready for connections. Version: '8.4.13'  socket: '/var/run/mysqld/mysqld.sock'  port: 3306  MySQL Community Server - GPL.",
+          "q": "`docker logs db`를 쳤더니 마지막 줄이 이래요. 지금 들어가도 되나요?",
+          "code": "… ready for connections. Version: '8.4.13'  socket: '/var/run/mysqld/mysqld.sock'  port: 0  MySQL Community Server - GPL.",
           "choices": [
-            "`port: 0` 줄이 나오면 바로",
-            "`Initializing database files` 줄이 나오면",
-            "`port: 3306` 줄이 나온 뒤",
-            "logs와 상관없이 언제든"
+            "네. `ready for connections`가 나왔어요",
+            "아니요. 오류로 꺼진 거라 지우고 다시 켜요",
+            "아니요. 몇 초 뒤에 logs를 다시 봐요"
           ],
           "answer": 2,
-          "explain": "`port: 0`은 cafe를 만들려고 잠깐 켠 임시 서버예요. 마지막에 `port: 3306`이 보이면 진짜 서버가 켜진 거예요. 처음 켤 때는 10초쯤 걸려요.",
+          "notes": [
+            "`port: 0`은 cafe를 만들려고 잠깐 켠 임시 서버예요. 곧 꺼졌다가 다시 켜져요.",
+            "처음 켤 때 늘 지나가는 단계예요. 오류가 아니에요.",
+            ""
+          ],
+          "explain": "`port: 3306`이 적힌 `ready for connections` 줄이 한 번 더 나와야 다 켜진 거예요.",
           "page": 8
         },
         {
           "id": "m3",
-          "q": "`docker exec -it db mysql -u root -p`에서 `-p`는 무엇을 하나요?",
+          "q": "친구가 `Enter password:`에서 비밀번호를 치는데 화면에 아무 글자도 안 나온다며 창을 닫으려고 해요. 뭐라고 말해 줄까요?",
           "choices": [
-            "비밀번호를 물어보게 해요",
-            "프롬프트를 바꿔요",
-            "포트를 열어요",
-            "데이터베이스를 골라요"
+            "치고 있는 게 맞으니 끝까지 치고 Enter를 누르라고 해요",
+            "`-p`를 빼고 다시 치라고 해요",
+            "키보드가 안 먹으니 터미널을 새로 열라고 해요"
           ],
           "answer": 0,
-          "explain": "`-u`는 사용자 이름, `-p`는 비밀번호를 물어보라는 뜻이에요. `Enter password:`가 나오면 cafe1234를 쳐요. 쳐도 화면에 안 보이는 게 정상이에요.",
+          "notes": [
+            "",
+            "`-p`를 빼면 비밀번호 없이 들어가려 해서 `Access denied`가 나와요.",
+            "글자를 일부러 안 보여 주는 거예요. 새로 열어도 같아요."
+          ],
+          "explain": "비밀번호는 옆 사람이 못 보게 화면에 찍지 않아요. 별표도 안 나와요.",
           "page": 9
         }
       ]
@@ -50,41 +63,55 @@
       "questions": [
         {
           "id": "d1",
-          "q": "`CREATE TABLE`로 만든 orders 표의 열 이름, 타입, 기본 키를 한 줄씩 보여 주는 명령은 무엇인가요?",
+          "q": "이렇게 만든 표를 `DESCRIBE books;`로 봤어요. Key 칸에 `PRI`가 적힌 줄은 어느 열인가요?",
+          "code": "CREATE TABLE books (isbn VARCHAR(13) PRIMARY KEY, title VARCHAR(20), stock INT);",
           "choices": [
-            "`DESCRIBE orders;`",
-            "`SHOW TABLES;`",
-            "`SHOW DATABASES;`",
-            "`SELECT * FROM orders;`"
+            "`stock`",
+            "`isbn`",
+            "`title`"
           ],
-          "answer": 0,
-          "explain": "`DESCRIBE orders;`는 Field, Type, Null, Key를 보여 줘요. Key의 PRI가 기본 키예요. `SHOW TABLES;`는 표 목록만 보여 줘요.",
+          "answer": 1,
+          "notes": [
+            "정수라고 해서 기본 키가 되는 건 아니에요. `PRIMARY KEY`를 적은 열이 기본 키예요.",
+            "",
+            "`title`에는 타입만 적었어요. 그래서 Key 칸이 비어 있어요."
+          ],
+          "explain": "`PRIMARY KEY`를 붙인 열에 `PRI`가 나와요. 글자 열도 기본 키로 쓸 수 있어요.",
           "page": 13
         },
         {
           "id": "d2",
-          "q": "`USE shop;`으로 막 만든 shop에 들어가서 `SHOW TABLES;`를 쳤어요. 무엇이 나오나요?",
+          "q": "`docker exec -it db mysql -u root -p cafe`로 들어와서 아래 두 줄을 쳤어요. `books` 표는 어디에 생기나요?",
+          "code": "CREATE DATABASE library;\nCREATE TABLE books (id INT PRIMARY KEY, title VARCHAR(20));",
           "choices": [
-            "orders 표",
-            "`Empty set (0.00 sec)`",
-            "`Database changed`",
-            "`ERROR 1146`"
+            "`cafe`",
+            "`library`",
+            "`No database selected`가 나와서 안 생겨요"
           ],
-          "answer": 1,
-          "explain": "방금 만든 shop은 비어 있어서 `Empty set`이 나와요. `Database changed`는 `USE shop;`을 쳤을 때 나오는 글이에요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "`CREATE DATABASE`는 만들기만 해요. 들어가려면 `USE library;`를 쳐야 해요.",
+            "들어올 때 끝에 `cafe`를 적어서 이미 골라 둔 상태예요."
+          ],
+          "explain": "표는 지금 들어가 있는 데이터베이스에 생겨요. 다른 곳에 만들고 싶으면 먼저 `USE`로 옮겨요.",
           "page": 11
         },
         {
           "id": "d3",
-          "q": "`DROP DATABASE shop;`에 대한 설명으로 맞는 것은 무엇인가요?",
+          "q": "cafe 안에 진짜 주문이 든 `orders`와 연습용 `test` 표가 있어요. `test`만 지우려면 무엇을 치나요?",
           "choices": [
-            "정말 지울지 한 번 물어봐요",
-            "안의 표까지 통째로 지우고 되돌릴 수 없어요",
-            "다음에 켤 때 다시 생겨요",
-            "표는 남기고 데이터베이스 이름만 지워요"
+            "`DROP DATABASE cafe;`",
+            "`USE test;`",
+            "`DROP TABLE test;`"
           ],
-          "answer": 1,
-          "explain": "DROP은 묻지 않고 바로 지워요. 안에 든 표와 행까지 다 사라지니 연습할 때는 지워도 되는 것에만 쳐요.",
+          "answer": 2,
+          "notes": [
+            "cafe를 통째로 지워서 `orders`의 주문도 사라져요. 되돌릴 수 없어요.",
+            "`USE`는 데이터베이스에 들어가는 명령이에요. 아무것도 지우지 않아요.",
+            ""
+          ],
+          "explain": "DROP은 묻지 않고 바로 지워요. 치기 전에 `TABLE`인지 `DATABASE`인지, 이름이 맞는지 봐요.",
           "page": 16
         }
       ]
@@ -94,42 +121,54 @@
       "questions": [
         {
           "id": "a1",
-          "q": "`-e MYSQL_USER=cafe -e MYSQL_PASSWORD=cafe5678`로 만든 cafe 계정으로 `CREATE DATABASE shop;`을 치면 어떻게 되나요?",
+          "q": "블로그 앱용으로 `-e MYSQL_DATABASE=blog -e MYSQL_USER=writer -e MYSQL_PASSWORD=pen123`을 더해 켰어요. writer로 들어가서 할 수 있는 일은 무엇인가요?",
           "choices": [
-            "`ERROR 1045`로 접속이 끊겨요",
-            "shop이 만들어져요",
-            "`ERROR 1044 (42000): Access denied for user 'cafe'@'%' to database 'shop'`",
-            "root로 바뀌어요"
+            "`CREATE DATABASE logs;`로 새 데이터베이스 만들기",
+            "`mysql` 데이터베이스에 들어가 다른 계정 보기",
+            "`blog` 안에 `posts` 표 만들기"
           ],
           "answer": 2,
-          "explain": "cafe 계정은 `MYSQL_DATABASE`로 만든 cafe만 쓸 수 있어요. 표는 만들 수 있지만 새 데이터베이스는 막혀요. 앱에는 root 대신 이 계정을 줘요.",
+          "notes": [
+            "`ERROR 1044`로 막혀요. 새 데이터베이스는 root로 만들어요.",
+            "writer에게는 `mysql` 데이터베이스가 보이지도 않아요.",
+            ""
+          ],
+          "explain": "`MYSQL_USER`로 만든 계정은 `MYSQL_DATABASE`에 적은 데이터베이스만 쓸 수 있어요. 앱에 이 계정을 주면 실수해도 다른 데이터는 안 건드려요.",
           "page": 17
         },
         {
           "id": "a2",
-          "q": "`docker exec -it db bash`로 들어간 뒤 그 안에서 `mysql -u root -p cafe`로 접속했어요. 내 터미널로 돌아오려면 `exit`를 몇 번 치나요?",
+          "q": "`docker exec -it db bash` 안에서 mysql을 열었어요. `mysql>`에서 `exit`를 쳤더니 `bash-5.1#`이 보여요. 이제 `docker stop db`를 치려고 해요. 무엇을 먼저 하나요?",
           "choices": [
-            "한 번",
-            "두 번",
-            "세 번",
-            "치지 않아도 저절로 나와요"
+            "`exit`를 한 번 더 쳐요",
+            "`mysql -u root -p`로 다시 들어가요",
+            "바로 쳐도 돼요"
           ],
-          "answer": 1,
-          "explain": "상자 안에 상자로 들어간 거라서 mysql에서 `exit`하면 bash로, bash에서 한 번 더 `exit`하면 내 터미널로 돌아와요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "더 안으로 들어가는 거예요. 거기서는 SQL만 칠 수 있어요.",
+            "아직 컨테이너 안이에요. `docker` 명령은 내 터미널에서 쳐요."
+          ],
+          "explain": "`bash-5.1#`은 컨테이너 안이라는 표시예요. `exit`를 한 번 더 치면 `~ $`로 돌아와요.",
           "page": 18
         },
         {
           "id": "a3",
-          "q": "아래 명령에 `-it`를 붙이지 않은 까닭은 무엇인가요?",
-          "code": "docker exec db mysql -u root -pcafe1234 cafe -e \"SHOW TABLES;\"",
+          "q": "아래 명령을 쳤더니 `No database selected`가 나와요. 무엇을 더하나요?",
+          "code": "docker exec db mysql -u root -pcafe1234 -e \"SELECT * FROM orders;\"",
           "choices": [
-            "결과를 받기만 하고 키보드로 칠 일이 없어서",
-            "MySQL이 `-it`를 모르는 옵션이라서",
-            "`-e`와 같이 쓰면 오류가 나서",
-            "비밀번호를 붙여 써서"
+            "`exec` 뒤에 `-it`를 더해요",
+            "`-e` 앞에 `cafe`를 적어요",
+            "`-p` 뒤를 한 칸 띄워요"
           ],
-          "answer": 0,
-          "explain": "`-e`로 한 문장만 실행하고 결과만 받으니 키보드 입력이 필요 없어요. 3강의 `docker exec 이름 명령`과 같은 모양이에요. `-p` 뒤에 비밀번호를 붙이면 Warning이 나오니 연습할 때만 써요.",
+          "answer": 1,
+          "notes": [
+            "`-it`는 키보드로 칠 때 필요해요. 어느 데이터베이스인지는 여전히 몰라요.",
+            "",
+            "띄우면 비밀번호를 붙인 게 아니게 돼서 `cafe1234`를 데이터베이스 이름으로 읽어요."
+          ],
+          "explain": "한 문장만 실행할 때도 어느 데이터베이스에서 찾을지 알려 줘야 해요. 명령 끝의 `cafe`가 `USE cafe;`를 대신해요.",
           "page": 19
         }
       ]
@@ -139,41 +178,53 @@
       "questions": [
         {
           "id": "v1",
-          "q": "`-v` 없이 켠 db를 stop, rm으로 지우고 같은 명령으로 다시 켰어요. `SELECT * FROM orders;`를 치면 어떻게 되나요?",
+          "q": "`-v` 없이 켠 db에 친구들 전화번호를 넣고 연습했어요. `docker stop db`, `docker rm db`로 지웠어요. 전화번호는 어떻게 됐나요?",
           "choices": [
-            "`Empty set`",
-            "`ERROR 2002`",
-            "`ERROR 1146 (42S02): Table 'cafe.orders' doesn't exist`",
-            "주문이 그대로 나와요"
+            "`mysql:8.4` 이미지 안에 저장됐어요",
+            "이름 없는 볼륨에 남아 있어요",
+            "컨테이너와 같이 지워졌어요"
           ],
-          "answer": 2,
-          "explain": "예전 표는 지워진 게 아니라 이름 없는 볼륨에 남아 있어요. 새로 켠 db는 새 볼륨을 받아서 그 표를 못 찾아요. cafe 데이터베이스는 `-e MYSQL_DATABASE`로 다시 만들어졌지만 안은 비어 있어요.",
-          "page": 20
+          "answer": 1,
+          "notes": [
+            "이미지는 바뀌지 않아요. 같은 이미지로 새로 켜면 늘 처음 상태예요.",
+            "",
+            "`docker rm`은 컨테이너만 지워요. 볼륨은 따로 지워야 해요."
+          ],
+          "explain": "남기면 안 되는 데이터라면 `docker volume ls`에서 긴 이름을 찾아 `docker volume rm`으로 지워요.",
+          "page": 21
         },
         {
           "id": "v2",
-          "q": "지웠다 켜도 표가 남게 하려면 `docker run`에 무엇을 붙이나요?",
+          "q": "어제는 `-v shop-data:/var/lib/mysql`로 켰고, 오늘은 `-v shopdata:/var/lib/mysql`로 켰어요. 어제 만든 표가 안 보여요. 왜 그런가요?",
           "choices": [
-            "`-v cafe-data:/var/lib/mysql`",
-            "`-e MYSQL_KEEP=1`",
-            "`-v ./site:/usr/share/nginx/html`",
-            "`-p 3307:3306`"
+            "볼륨은 하루가 지나면 비워져요",
+            "컨테이너를 지울 때 볼륨도 지워졌어요",
+            "볼륨 이름이 달라서 새 볼륨이 생겼어요"
           ],
-          "answer": 0,
-          "explain": "MySQL은 표를 `/var/lib/mysql`에 파일로 남겨요. 그 자리에 이름 있는 볼륨을 붙이면 새 컨테이너에 같은 볼륨을 붙였을 때 예전 표를 그대로 읽어요.",
+          "answer": 2,
+          "notes": [
+            "볼륨은 직접 지우기 전까지 남아 있어요.",
+            "`docker rm`은 볼륨을 지우지 않아요. `shop-data`는 그대로 있어요.",
+            ""
+          ],
+          "explain": "없는 이름을 적으면 Docker가 새 볼륨을 만들어요. db를 지우고 `shop-data`로 다시 켜면 어제 표가 보여요.",
           "page": 22
         },
         {
           "id": "v3",
-          "q": "compose.yaml에서 `-e MYSQL_ROOT_PASSWORD=cafe1234`는 어느 칸에 적나요?",
+          "q": "`docker run`의 `-p 3307:3306 -e MYSQL_USER=cafe`를 `compose.yaml`로 옮겨요. 맞는 것은 무엇인가요?",
           "choices": [
-            "`environment`",
-            "`ports`",
-            "`image`",
-            "`volumes`"
+            "`ports`에 `- \"3307:3306\"`, `environment`에 `MYSQL_USER: cafe`",
+            "`ports`에 `- \"3306:3307\"`, `environment`에 `MYSQL_USER: cafe`",
+            "`ports`에 `- \"3307:3306\"`, `volumes`에 `MYSQL_USER: cafe`"
           ],
           "answer": 0,
-          "explain": "`-e`는 `environment` 아래에 `이름: 값` 모양으로 적어요. 이름 있는 볼륨을 쓰려면 맨 아래 `volumes:` 칸에도 `cafe-data:`를 한 번 적어요.",
+          "notes": [
+            "",
+            "앞뒤가 바뀌었어요. 앞이 내 컴퓨터, 뒤가 컨테이너 안이에요.",
+            "`volumes`는 `-v`를 옮겨 적는 칸이에요. `-e`는 `environment`에 적어요."
+          ],
+          "explain": "`-p`는 `ports`에 그대로, `-e 이름=값`은 `environment`에 `이름: 값`으로 적어요.",
           "page": 23
         }
       ]
@@ -183,41 +234,53 @@
       "questions": [
         {
           "id": "e1",
-          "q": "`docker run -d --name db mysql:8.4`로 켰더니 `docker ps -a`에 `Exited (1)`이 보여요. 까닭은 무엇인가요?",
+          "q": "`docker run`은 긴 ID를 보여 주고 끝났는데 `docker ps`에 db가 없어요. `docker ps -a`에는 `Exited (1)`로 나와요. 다음에 무엇을 하나요?",
           "choices": [
-            "볼륨이 없어서",
-            "이미지가 오래돼서",
-            "비밀번호 `-e`를 빠뜨려서",
-            "포트를 안 열어서"
+            "`docker logs db`로 꺼진 까닭을 읽어요",
+            "`docker pull mysql:8.4`로 이미지를 다시 받아요",
+            "같은 `docker run`을 한 번 더 쳐요"
           ],
-          "answer": 2,
-          "explain": "`docker logs db`에 `password option is not specified`가 나와요. `docker rm db`로 꺼진 컨테이너를 지우고 `-e MYSQL_ROOT_PASSWORD`를 붙여 다시 켜요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "이미지가 잘못됐다면 컨테이너가 만들어지지도 않아요. 까닭부터 읽어요.",
+            "꺼진 db가 이름을 쓰고 있어서 이름이 겹친다는 오류가 하나 더 나와요."
+          ],
+          "explain": "켜지자마자 꺼진 컨테이너도 logs는 남아요. 비밀번호를 빠뜨렸으면 `password option is not specified`가 보여요.",
           "page": 26
         },
         {
           "id": "e2",
-          "q": "`docker run` 바로 뒤에 들어갔더니 `ERROR 2002 (HY000): Can't connect to local MySQL server`가 나와요. 어떻게 하나요?",
+          "q": "db를 켰더니 `address already in use`가 나와요. `docker ps`에는 켜진 컨테이너가 하나도 없어요. 직접 설치한 MySQL은 계속 써야 해요. 어떻게 하나요?",
           "choices": [
-            "비밀번호를 바꿔요",
-            "`docker logs db`에 `port: 3306` 줄이 보일 때 다시 들어가요",
-            "볼륨을 지워요",
-            "3307번으로 바꿔요"
+            "`-p 3306:3307`로 켜요",
+            "`-p 3307:3306`으로 켜요",
+            "`docker volume rm`으로 볼륨을 지워요"
           ],
           "answer": 1,
-          "explain": "처음 켤 때 10초쯤 준비하는 동안에는 서버를 못 찾아요. logs에서 `port: 3306`이 나오면 다시 들어가요.",
-          "page": 27
+          "notes": [
+            "내 컴퓨터 쪽이 그대로 3306이라 또 겹쳐요. 컨테이너 안 MySQL이 기다리는 번호도 안 맞아요.",
+            "",
+            "포트가 겹친 것과 볼륨은 상관없어요. 표만 잃어요."
+          ],
+          "explain": "3306번은 직접 설치한 MySQL이 쓰고 있어요. 앞쪽인 내 컴퓨터 번호만 바꾸면 둘 다 켜 둘 수 있어요.",
+          "page": 29
         },
         {
           "id": "e3",
-          "q": "cafe-data 볼륨을 그대로 붙인 채 `-e MYSQL_ROOT_PASSWORD=new5678`로 다시 켰더니 new5678로는 `Access denied`가 나와요. 까닭은 무엇인가요?",
+          "q": "주문이 쌓인 볼륨을 붙여 쓰고 있어요. `compose.yaml`의 `MYSQL_DATABASE: cafe`를 `bakery`로 바꾸고 `docker compose up -d`를 쳤는데 `SHOW DATABASES;`에 bakery가 없어요. 주문을 지키면서 bakery를 만들려면 어떻게 하나요?",
           "choices": [
-            "비밀번호를 잘못 쳐서",
-            "MySQL 버전이 바뀌어서",
-            "볼륨에 데이터가 이미 있어서 처음 준비를 건너뛰고 예전 비밀번호를 그대로 써서",
-            "컨테이너 이름이 겹쳐서"
+            "`docker compose down -v` 뒤 `up -d`를 쳐요",
+            "`docker compose restart`를 쳐요",
+            "root로 들어가 `CREATE DATABASE bakery;`를 쳐요"
           ],
           "answer": 2,
-          "explain": "MySQL은 볼륨에 데이터가 있으면 `-e`의 비밀번호와 데이터베이스 이름을 읽지 않아요. 예전 비밀번호 cafe1234로 들어가면 표가 그대로 있어요. 처음부터 다시 할 때만 `docker volume rm`으로 지워요.",
+          "notes": [
+            "bakery는 생기지만 볼륨이 지워져서 주문도 사라져요.",
+            "볼륨에 데이터가 있으면 몇 번을 다시 켜도 `MYSQL_DATABASE`를 읽지 않아요.",
+            ""
+          ],
+          "explain": "`MYSQL_`로 시작하는 값은 볼륨이 빈 채로 처음 켤 때만 읽어요. 그 뒤에 바꿀 것은 들어가서 SQL로 바꿔요.",
           "page": 31
         }
       ]
@@ -227,28 +290,36 @@
       "questions": [
         {
           "id": "s1",
-          "q": "월요일에 주문을 넣고 `docker compose down`으로 껐다가 화요일에 `up -d`로 켰어요. 월요일 주문은 어떻게 되나요?",
+          "q": "월요일에 주문 두 개를 넣고 `docker compose down -v`로 껐어요. 화요일에 `up -d`로 켜고 `SELECT * FROM orders;`를 치면 무엇이 나오나요?",
           "choices": [
-            "다시 INSERT해야 보여요",
-            "절반만 남아요",
-            "사라져요",
-            "볼륨에 남아 있어서 그대로 보여요"
+            "월요일 주문 두 개",
+            "`Empty set`",
+            "`Table 'cafe.orders' doesn't exist`"
           ],
-          "answer": 3,
-          "explain": "`down`은 컨테이너와 네트워크만 지우고 볼륨은 남겨 둬요. compose.yaml에 볼륨만 적어 두면 매일 껐다 켜도 데이터가 이어져요.",
+          "answer": 2,
+          "notes": [
+            "`-v` 없이 `down`만 쳤을 때의 결과예요.",
+            "`Empty set`은 표는 있고 행이 없을 때 나와요. 여기서는 표까지 없어졌어요.",
+            ""
+          ],
+          "explain": "`-v`를 붙이면 볼륨도 지워요. 매일 쓰는 데이터는 `docker compose down`으로만 꺼요.",
           "page": 32
         },
         {
           "id": "s2",
-          "q": "`./init:/docker-entrypoint-initdb.d`를 더하고 `up -d`만 했더니 menu 표가 생기지 않았어요. 까닭은 무엇인가요?",
+          "q": "메뉴에 tea를 더하려고 `init/menu.sql`에 INSERT 한 줄을 더 적었어요. 볼륨에는 이미 쌓인 주문이 있고, 지우면 안 돼요. 어떻게 하나요?",
           "choices": [
-            "menu.sql 이름이 틀려서",
-            "MySQL은 SQL 파일을 못 읽어서",
-            "init 폴더의 SQL 파일은 볼륨이 빈 채로 처음 켤 때 한 번만 실행되는데, 볼륨에 예전 데이터가 있어서",
-            "포트가 겹쳐서"
+            "mysql로 들어가 그 INSERT 문장을 직접 쳐요",
+            "`docker compose restart`로 다시 켜요",
+            "`docker compose down -v` 뒤 `up -d`를 쳐요"
           ],
-          "answer": 2,
-          "explain": "볼륨에 데이터가 이미 있으면 처음 준비를 건너뛰어서 이 파일도 안 돌아요. `docker compose down -v`로 볼륨까지 지우고 켜면 실행돼요. 쌓인 주문도 같이 지워지니 연습할 때만 써요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "볼륨에 데이터가 있어서 `menu.sql`을 다시 읽지 않아요.",
+            "`menu.sql`은 다시 실행되지만 쌓인 주문이 지워져요."
+          ],
+          "explain": "`init` 폴더의 파일은 볼륨이 빈 채로 처음 켤 때 한 번만 실행돼요. 쓰던 데이터베이스는 SQL로 고치고, 파일에도 적어 두면 새로 만들 때 같은 메뉴가 들어가요.",
           "page": 33
         }
       ]
