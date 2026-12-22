@@ -1,0 +1,233 @@
+{
+  "parts": [
+    {
+      "part": "요청과 응답 (HTTP)",
+      "questions": [
+        {
+          "id": "r1",
+          "q": "파일 서버에 `menu.json`을 달라고 했어요. 날짜 줄과 연결 안내 줄은 뺐어요. 서버가 본문의 종류를 알려 준 줄은 어느 것일까요?",
+          "code": "curl -v http://127.0.0.1:5541/menu.json\n> GET /menu.json HTTP/1.1\n> Host: 127.0.0.1:5541\n> User-Agent: curl/8.7.1\n> Accept: */*\n>\n< HTTP/1.0 200 OK\n< Server: SimpleHTTP/0.6 Python/3.13.7\n< Content-type: application/json\n< Content-Length: 33\n<\n[{\"name\":\"라떼\",\"price\":5000}]",
+          "choices": [
+            "`> Accept: */*`",
+            "`< Content-type: application/json`",
+            "`< HTTP/1.0 200 OK`"
+          ],
+          "answer": 1,
+          "notes": [
+            "`>`로 시작하니 curl이 보낸 줄이에요. 어떤 종류든 받겠다는 뜻이에요.",
+            "",
+            "서버가 보낸 줄은 맞지만, 요청이 잘됐는지만 알려 줘요."
+          ],
+          "explain": "`<`로 시작하는 줄이 받은 응답이에요. 그 가운데 `Content-type`이 본문이 JSON이라고 알려 줘요.",
+          "page": 9
+        },
+        {
+          "id": "r2",
+          "q": "새로고침했더니 F12 Network 탭에서 `logo.png`의 상태 코드가 304예요. 무슨 일이 있었을까요?",
+          "choices": [
+            "서버에서 파일을 못 찾아 예전 그림을 보여 줬어요",
+            "서버에 묻지 않고 저장해 둔 그림을 바로 썼어요",
+            "서버가 그대로라고 답해서 저장해 둔 그림을 썼어요"
+          ],
+          "answer": 2,
+          "notes": [
+            "파일을 못 찾았다면 404예요.",
+            "묻지 않았다면 상태 코드도 오지 않아요. 304는 서버가 보낸 답이에요.",
+            ""
+          ],
+          "explain": "브라우저가 이 시각 뒤로 고쳤는지 물었고, 서버가 그대로라고 답했어요. 본문 없이 와서 빨라요.",
+          "page": 10
+        },
+        {
+          "id": "r3",
+          "q": "주소창에 `http://cafe.example.com/event?day=3#map`을 쳤어요. 서버로 보내지 않는 부분은 어디일까요?",
+          "choices": [
+            "`#map`",
+            "`?day=3`",
+            "`/event`"
+          ],
+          "answer": 0,
+          "notes": [
+            "",
+            "쿼리는 요청 첫 줄에 경로와 함께 들어가요.",
+            "경로가 없으면 서버는 무엇을 줄지 몰라요."
+          ],
+          "explain": "`#` 뒤의 조각은 페이지 안의 자리예요. 브라우저만 쓰고, 요청에는 `GET /event?day=3`까지만 적혀요.",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "part": "브라우저가 그리는 과정",
+      "questions": [
+        {
+          "id": "p1",
+          "q": "품절 카드를 CSS로 숨겼어요. Console에는 무엇이 찍힐까요?",
+          "code": "<style>\n  .sold { display: none; }\n</style>\n<p class=\"sold\">모카</p>\n<script>\n  const card = document.querySelector(\".sold\");\n  console.log(card && card.textContent);\n</script>",
+          "choices": [
+            "`null`",
+            "`모카`",
+            "빈 줄"
+          ],
+          "answer": 1,
+          "notes": [
+            "`null`은 그 가지가 DOM에 없을 때 나와요.",
+            "",
+            "숨겨도 가지 안의 글자는 그대로 있어요."
+          ],
+          "explain": "`display: none`인 카드는 렌더 트리에서만 빠져요. DOM에는 그대로 있어서 JS로 찾고 글자도 읽을 수 있어요.",
+          "page": 15
+        },
+        {
+          "id": "p2",
+          "q": "페이지를 열자마자 `button`에는 무엇이 들어 있을까요?",
+          "code": "<head>\n  <script>\n    const button = document.querySelector(\"button\");\n  </script>\n</head>\n<body>\n  <button>주문</button>\n</body>",
+          "choices": [
+            "`<button>` 요소",
+            "빈 글자",
+            "`null`"
+          ],
+          "answer": 2,
+          "notes": [
+            "브라우저는 위에서부터 읽어요. 스크립트를 실행할 때 `<button>`은 아직 읽지 않았어요.",
+            "못 찾았을 때 `querySelector`는 글자가 아니라 `null`을 돌려줘요.",
+            ""
+          ],
+          "explain": "브라우저는 `<script>`를 만나면 읽기를 멈추고 먼저 실행해요. 그때 DOM에는 버튼이 없어요. 스크립트를 `body` 맨 끝으로 옮기면 찾아요.",
+          "page": 18
+        },
+        {
+          "id": "p3",
+          "q": "HTML과 CSS는 그대로 두고 창 너비만 줄였더니 긴 문장이 두 줄이 됐어요. 어느 단계부터 다시 해야 할까요?",
+          "choices": [
+            "레이아웃부터",
+            "DOM 만들기부터",
+            "페인트부터"
+          ],
+          "answer": 0,
+          "notes": [
+            "",
+            "HTML 글자가 그대로라서 나무 모양도 그대로예요.",
+            "칠하기 전에 두 줄이 된 상자의 높이부터 정해야 해요."
+          ],
+          "explain": "창 너비가 바뀌면 상자의 자리와 크기를 다시 계산해요. 레이아웃을 다시 하면 그 뒤의 페인트도 다시 해요.",
+          "page": 16
+        }
+      ]
+    },
+    {
+      "part": "JS가 화면을 바꾸는 원리",
+      "questions": [
+        {
+          "id": "j1",
+          "q": "버튼을 누르면 `padding`을 8px에서 16px로 키워요. 브라우저가 다시 하는 일은 무엇일까요?",
+          "choices": [
+            "합성만 다시 해요",
+            "레이아웃부터 끝까지 다시 해요",
+            "페인트와 합성만 다시 해요"
+          ],
+          "answer": 1,
+          "notes": [
+            "합성만 하면 되는 것은 `transform`이나 `opacity`처럼 이미 칠한 겹을 옮길 때예요.",
+            "",
+            "`padding`이 커지면 상자도 커져요. 자리와 크기를 먼저 다시 정해야 해요."
+          ],
+          "explain": "표에 없는 속성은 상자의 크기나 자리가 달라지는지 물어보면 돼요. `padding`은 상자 크기를 바꾸니까 레이아웃부터 해요.",
+          "page": 20
+        },
+        {
+          "id": "j2",
+          "q": "화면의 `#count`에는 무엇이 보일까요?",
+          "code": "const label = document.querySelector(\"#count\");\nlet count = 0;\nlabel.textContent = count;\ncount = 5;",
+          "choices": [
+            "`5`",
+            "아무것도 없어요",
+            "`0`"
+          ],
+          "answer": 2,
+          "notes": [
+            "`count`에는 5가 들어 있지만, 그 값을 화면에 적는 줄이 없어요.",
+            "둘째 줄이 `0`을 적었어요.",
+            ""
+          ],
+          "explain": "변수를 바꿔도 DOM은 그대로예요. 화면을 바꾸려면 `label.textContent = count;`를 다시 적어야 해요.",
+          "page": 21
+        },
+        {
+          "id": "j3",
+          "q": "메뉴 카드를 옆으로 미끄러지게 하려고 해요. 레이아웃과 페인트를 건너뛰려면 무엇을 바꿔야 할까요?",
+          "choices": [
+            "`transform`",
+            "`margin-left`",
+            "`width`"
+          ],
+          "answer": 0,
+          "notes": [
+            "",
+            "`margin-left`를 바꾸면 카드와 옆 상자의 자리를 다시 계산해요.",
+            "`width`를 바꾸면 카드의 크기부터 다시 계산해요."
+          ],
+          "explain": "`transform`은 자리 계산은 그대로 두고 이미 칠한 겹을 옮겨요. 그래서 스타일 계산과 합성만 다시 해요.",
+          "page": 20
+        }
+      ]
+    },
+    {
+      "part": "정적 사이트에서 SPA까지",
+      "questions": [
+        {
+          "id": "s1",
+          "q": "`curl`로 받은 HTML이에요. 브라우저로 열면 책 목록이 가득 보여요. 어떤 방식의 사이트일까요?",
+          "code": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <title>동네 책방</title>\n  </head>\n  <body>\n    <div id=\"app\"></div>\n    <script src=\"/assets/index.js\"></script>\n  </body>\n</html>",
+          "choices": [
+            "정적 사이트",
+            "서버 렌더링",
+            "SPA"
+          ],
+          "answer": 2,
+          "notes": [
+            "정적 사이트라면 책 목록이 이 HTML 안에 있어요.",
+            "서버가 만들었어도 책 목록이 이 HTML 안에 들어서 와요.",
+            ""
+          ],
+          "explain": "받은 HTML에는 빈 `#app`만 있어요. 책 목록은 브라우저가 `index.js`를 실행해서 만들었어요.",
+          "page": 25
+        },
+        {
+          "id": "s2",
+          "q": "같은 주소로 `curl`을 두 번 보냈더니 본문이 `<p>1024번째 손님</p>`, `<p>1025번째 손님</p>`이었어요. 무엇을 알 수 있을까요?",
+          "choices": [
+            "서버가 요청마다 HTML을 만들어요",
+            "브라우저의 JS가 숫자를 채워요",
+            "서버가 저장된 파일을 그대로 줘요"
+          ],
+          "answer": 0,
+          "notes": [
+            "",
+            "`curl`은 받은 글자를 보여 주기만 하고 JS를 실행하지 않아요.",
+            "같은 파일을 그대로 줬다면 두 번 모두 같은 글자가 와요."
+          ],
+          "explain": "숫자가 이미 받은 HTML 안에 있고, 요청할 때마다 달라요. 24쪽의 시각처럼 서버 코드가 그때그때 만든 거예요.",
+          "page": 24
+        },
+        {
+          "id": "s3",
+          "q": "정적 사이트로 올린 메뉴 페이지에 누르면 잔 수가 올라가는 버튼을 넣으려고 해요. 어떻게 하면 될까요?",
+          "choices": [
+            "잔 수마다 HTML 파일을 만들어 옮겨 가요",
+            "JS로 그 자리의 글자를 바꿔요",
+            "서버 렌더링으로 바꿔서 다시 올려요"
+          ],
+          "answer": 1,
+          "notes": [
+            "옮겨 갈 필요가 없어요. 19쪽의 버튼도 정적 파일로 연 페이지에서 바뀌었어요.",
+            "",
+            "잔 수는 브라우저 안에서만 바뀌면 돼요. 서버가 새 HTML을 만들 까닭이 없어요."
+          ],
+          "explain": "정적이라는 말은 서버가 파일을 그대로 준다는 뜻이에요. 받은 뒤에는 브라우저에서 JS가 화면을 바꿀 수 있어요.",
+          "page": 26
+        }
+      ]
+    }
+  ]
+}
