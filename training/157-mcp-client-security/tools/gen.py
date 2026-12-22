@@ -169,7 +169,7 @@ d.save("big", o, "오늘의 큰 그림이에요. 가운데가 우리가 짜는 �
 # part 2: 사람에게 되묻기
 # =====================================================================================================================
 o = d.page("ask_code", "2. 사람에게 되묻기", "묻는 함수는 질문과 대답 모양을 Elicit으로 돌려줘요")
-c = Code(96, 196, 1728, L(SV, 70, 80), title="cafe_server.py", fs=26, sid="ask_code")
+c = Code(96, 196, 1728, L(SV, 76, 86), title="cafe_server.py", fs=26, sid="ask_code")
 o.append(c.html())
 o.append(c.band(1, 0, 1, PERSON, 0.20))
 o.append(c.tag(1, 1, "대답 모양: 예, 아니요 하나", PERSON))
@@ -179,10 +179,10 @@ o.append(c.mark(3, 10, "Elicit(", PERSON))
 o.append(c.mark(3, 10, "Confirm)", PERSON))
 o.append(caption(196 + c.h + 40, "이 함수는 도구가 아니에요. 도구가 실행되기 전에 SDK가 먼저 불러요.", 4))
 o.append(why("되돌리기 어려운 일을 모델의 판단만으로 실행하지 않게, 서버가 사람의 확인을 요구해요", 4))
-d.save("ask_code", o, "src/cafe_server.py는 4강 서버에 주문 취소 도구를 더했어요. 먼저 사람의 대답 모양을 Pydantic 모델 Confirm으로 정해요. ok 하나, 정말 취소하면 true예요. ask_cancel은 사람에게 물어볼 질문을 만드는 함수예요. 없는 주문이면 묻기 전에 ToolError로 끝내요. 없는 주문을 취소할까요 하고 물으면 이상하니까요. 있으면 Elicit에 질문 글과 대답 모양을 넣어 돌려줘요. Elicit은 이걸 사람에게 물어봐 달라는 뜻이에요.", part=("p2", "사람에게 되묻기"))
+d.save("ask_code", o, "src/cafe_server.py는 4강 서버에 주문 취소 도구를 더했어요. 주문을 지울 수 있게 됐으니 번호 짓는 법도 바꿨어요. 4강처럼 주문 수에 1을 더하면, 앞 주문을 취소한 뒤에 받은 주문이 남은 주문과 같은 번호로 덮어써요. 지금은 남은 번호 가운데 가장 큰 수에 1을 더해요. 화면의 코드에서는 먼저 사람의 대답 모양을 Pydantic 모델 Confirm으로 정해요. ok 하나, 정말 취소하면 true예요. ask_cancel은 사람에게 물어볼 질문을 만드는 함수예요. 없는 주문이면 묻기 전에 ToolError로 끝내요. 없는 주문을 취소할까요 하고 물으면 이상하니까요. 있으면 Elicit에 질문 글과 대답 모양을 넣어 돌려줘요. Elicit은 이걸 사람에게 물어봐 달라는 뜻이에요.", part=("p2", "사람에게 되묻기"))
 
 o = d.page("cancel_tool", "2. 사람에게 되묻기", "Resolve가 붙은 인자는 모델이 아니라 묻는 함수가 채워요")
-c = Code(96, 196, 1728, L(SV, 83, 91), title="cafe_server.py", fs=22, sid="cancel_tool")
+c = Code(96, 196, 1728, L(SV, 89, 97), title="cafe_server.py", fs=22, sid="cancel_tool")
 o.append(c.html())
 o.append(c.mark(1, 1, "Resolve(ask_cancel)", PERSON))
 o.append(c.mark(2, 0, "destructive_hint=True", SET))
@@ -199,14 +199,14 @@ c = Code(96, 196, 1728, L(CC, 8, 14) + "\n\n" + L(CC, 19, 19), title="cancel_cli
 o.append(c.html())
 o.append(c.mark(1, 5, "params.message", PERSON))
 o.append(c.mark(1, 8, "elicitation_callback=ask_person", RPC))
-rows = [("cmd", "uv run cancel_client.py")] + out_rows(O("157-01"))
+rows = [("cmd", "rm -f orders.json"), ("cmd", "uv run cancel_client.py")] + out_rows(O("157-01"))
 t = Term(96, 196 + c.h + 24, 1728, rows, fs=22, title="터미널", sid="cancel_run")
 o.append(t.html())
-o.append(t.rows_band(2, 1, 2, RES, 0.25))
-o.append(t.rows_band(3, 3, 4, GRAY, 0.25))
-o.append(t.rows_band(4, 5, 6, ERR, 0.20))
-o.append(t.tag(4, 5, "묻지도 않고 끝났어요", ERR, size=22))
-d.save("cancel_run", o, "src/cancel_client.py는 주문 두 개를 넣고 A1, A2, A9를 차례로 취소해요. Client를 만들 때 elicitation_callback에 ask_person을 넘겼어요. 서버가 질문을 보내면 이 함수가 불려요. 실제 앱이라면 화면에 질문과 예, 아니요 버튼을 띄우는 자리인데, 연습이라 대답을 미리 예, 아니요로 정해 뒀어요. A1은 예라서 취소됐고, A2는 아니요라서 취소하지 않았어요. A9는 없는 주문이라 묻지도 않고 오류로 끝났어요. 마지막 줄은 서버가 표준 오류에 남긴 기록이에요." + RUNM)
+o.append(t.rows_band(2, 2, 3, RES, 0.25))
+o.append(t.rows_band(3, 4, 5, GRAY, 0.25))
+o.append(t.rows_band(4, 6, 7, ERR, 0.20))
+o.append(t.tag(4, 6, "묻지도 않고 끝났어요", ERR, size=22))
+d.save("cancel_run", o, "src/cancel_client.py는 주문 두 개를 넣고, 서버가 지어 준 번호 두 개와 없는 번호 A9를 차례로 취소해요. 3강과 4강에서 넣은 주문이 남아 있으면 번호가 달라져서, orders.json을 지우고 A1부터 시작했어요. Client를 만들 때 elicitation_callback에 ask_person을 넘겼어요. 서버가 질문을 보내면 이 함수가 불려요. 실제 앱이라면 화면에 질문과 예, 아니요 버튼을 띄우는 자리인데, 연습이라 대답을 미리 예, 아니요로 정해 뒀어요. A1은 예라서 취소됐고, A2는 아니요라서 취소하지 않았어요. A9는 없는 주문이라 묻지도 않고 오류로 끝났어요. 마지막 줄은 서버가 표준 오류에 남긴 기록이에요." + RUNM)
 
 w2 = O("157-02").split("\n")
 o = d.page("wire", "2. 사람에게 되묻기", "취소 한 번에 tools/call이 두 번 가요. 처음엔 질문이 와요")
@@ -223,7 +223,7 @@ o.append(mk(t, 4, st[3], '"isError": false', RES))
 steps = ["① 취소를 불러요", "② 실행하지 않고 질문을 돌려줘요", "③ 대답과 requestState를 붙여 다시 불러요", "④ 이번엔 실행해요"]
 for k, s_ in enumerate(steps):
     o.append(p(f"position:absolute;left:{96 + (k % 2) * 864}px;top:{196 + t.h + 36 + (k // 2) * 60}px;font-size:30px;font-weight:700;color:{[RPC, PERSON, PERSON, RES][k]};white-space:nowrap", e(s_), fade(1 + k)))
-d.save("wire", o, "src/spy_cancel.py로 A1 취소 한 번에 오간 줄을 찍었어요. 2강의 tee를 다시 썼어요. 첫 줄은 2강에서 본 tools/call이에요. 그런데 답이 결과가 아니에요. resultType이 input_required이고, inputRequests에 물어볼 질문과 대답 모양이 들어 있어요. 클라이언트는 사람에게 물은 뒤, 대답을 inputResponses에 담고 받은 requestState를 그대로 붙여 같은 도구를 다시 불러요. 그제야 서버가 실행하고 resultType complete로 답해요. requestState는 서버가 암호화한 긴 글자라 앞부분만 남기고 줄였어요." + RUNM)
+d.save("wire", o, "src/spy_cancel.py로 A1 취소 한 번에 오간 줄을 찍었어요. 이번에도 orders.json을 지우고 시작했어요. 2강의 tee를 다시 썼어요. 첫 줄은 2강에서 본 tools/call이에요. 그런데 답이 결과가 아니에요. resultType이 input_required이고, inputRequests에 물어볼 질문과 대답 모양이 들어 있어요. 클라이언트는 사람에게 물은 뒤, 대답을 inputResponses에 담고 받은 requestState를 그대로 붙여 같은 도구를 다시 불러요. 그제야 서버가 실행하고 resultType complete로 답해요. requestState는 서버가 암호화한 긴 글자라 앞부분만 남기고 줄였어요." + RUNM)
 
 o = d.page("round_trip", "2. 사람에게 되묻기", "서버는 기억할 것을 requestState에 담아 들려 보내요")
 o.append(nbox(96, 280, 360, 240, "사람", PERSON, "예 / 아니요", order=3, fs=36, mono=False))
@@ -278,7 +278,7 @@ d.save("to_ollama", o, "src/mcp_agent.py예요. 1강의 run과 거의 같고 두
 
 o3 = O("157-03").split("\n")
 o = d.page("agent_run", "3. 모델과 MCP 잇기", "모델이 고르고, 서버가 실행하고, 합계는 서버가 계산했어요")
-rows = [("cmd", "uv run mcp_agent.py")] + [(("you" if s.startswith("질문") else "dim" if s.startswith("  [") else "ai"), s) for s in o3]
+rows = [("cmd", "rm -f orders.json"), ("cmd", "uv run mcp_agent.py")] + [(("you" if s.startswith("질문") else "dim" if s.startswith("  [") else "ai"), s) for s in o3]
 t = Term(96, 196, 1728, rows, fs=20, title="터미널", sid="agent_run")
 o.append(t.html())
 o.append(t.mark(1, t.find("place_order("), "place_order({'menu': '레몬 에이드', 'qty': 2})", CALL))
@@ -286,7 +286,7 @@ o.append(t.mark(2, t.find("place_order("), '"total":10000', RES))
 o.append(t.tag(2, t.find("place_order("), "서버 코드가 계산", RES, size=20))
 o.append(t.mark(3, t.find("find_order("), "find_order({'order_id': 'A1'})", CALL))
 o.append(caption(196 + t.h + 30, "모델은 서버의 도구 목록만 보고 place_order와 find_order를 골랐어요.", 4))
-d.save("agent_run", o, "mcp_agent.py를 3강 서버에 붙여 두 가지를 물었어요. 레몬 에이드 두 잔 주문해 달라고 하니 모델이 place_order를 메뉴와 잔 수로 불렀어요. 합계 10000원은 서버 코드가 계산했어요. 주문 번호 A1을 주며 확인해 달라고 하니 find_order를 불렀어요. 모델은 이 도구들이 어떤 파이썬 함수인지 몰라요. 서버가 건넨 이름과 설명만 보고 골랐어요. 1강과 같은 루프인데, 도구가 내 파일이 아니라 서버에 있어요. 답 끝의 이모지와 줄 끝 빈칸은 모델이 쓴 그대로예요." + RUNN)
+d.save("agent_run", o, "mcp_agent.py를 이 강의의 카페 서버에 붙여 두 가지를 물었어요. 두 번째 질문이 A1을 찾으니 orders.json을 지우고 시작했어요. 레몬 에이드 두 잔 주문해 달라고 하니 모델이 place_order를 메뉴와 잔 수로 불렀어요. 합계 10000원은 서버 코드가 계산했어요. 주문 번호 A1을 주며 확인해 달라고 하니 find_order를 불렀어요. 모델은 이 도구들이 어떤 파이썬 함수인지 몰라요. 서버가 건넨 이름과 설명만 보고 골랐어요. 1강과 같은 루프인데, 도구가 내 파일이 아니라 서버에 있어요. 답 끝의 이모지와 줄 끝 빈칸은 모델이 쓴 그대로예요." + RUNN)
 
 # =====================================================================================================================
 # part 4: 숨은 지시

@@ -64,7 +64,18 @@
 
 ## 실습
 
-이 강의 폴더의 [src](./src)를 프로젝트 폴더에 복사해요. [src/cafe_server.py](./src/cafe_server.py)는 4강 서버에 `cancel_order`를 더한 파일이에요.
+이 강의 폴더의 [src](./src)를 프로젝트 폴더에 복사해요. [src/cafe_server.py](./src/cafe_server.py)는 4강 서버에 `cancel_order`를 더하고, 주문 번호 짓는 법을 바꾼 파일이에요.
+
+4강까지는 저장된 주문 수에 1을 더해 번호를 지었어요. 주문을 지울 수 있게 되면 이 방법은 남은 주문을 덮어써요. A1을 취소해 A2만 남았을 때 새 주문을 받으면, 주문 수 1에 1을 더해 또 A2가 되거든요. 그래서 남은 번호 가운데 가장 큰 수에 1을 더해요.
+
+```python
+def next_order_id(orders: dict) -> str:
+    """남은 주문에서 가장 큰 번호에 1을 더해요. 주문이 없으면 A1이에요."""
+    numbers = [int(order_id[1:]) for order_id in orders]  # "A12"에서 12만 꺼내요.
+    return f"A{max(numbers, default=0) + 1}"
+```
+
+맨 뒤 주문을 취소하면 그 번호는 다시 쓰여요. 실제 서비스에서는 데이터베이스가 번호를 정하게 해요.
 
 ### 1. 실행 전에 사람에게 되묻기
 
@@ -94,7 +105,10 @@ def cancel_order(order_id: str, answer: Annotated[ElicitationResult[Confirm], Re
 
 [src/cancel_client.py](./src/cancel_client.py)는 주문 둘을 넣고 취소해요. 질문이 오면 `ask_person()`이 대답해요. 실제 앱이라면 화면에 버튼을 띄우는 자리예요. 연습이라 "예", "아니요"를 미리 정해 뒀어요.
 
+3강과 4강에서 넣은 주문이 `orders.json`에 남아 있으면 번호가 아래와 달라져요. 연습 주문을 지우고 A1부터 시작해요.
+
 ```bash
+rm -f orders.json
 uv run cancel_client.py
 ```
 
@@ -107,9 +121,10 @@ A9: Error executing tool cancel_order: A9 주문이 없어요.
 Tool 'cancel_order' failed: 'Error executing tool cancel_order: A9 주문이 없어요.'
 ```
 
-[src/spy_cancel.py](./src/spy_cancel.py)로 취소 한 번에 오간 줄을 봐요. 2강에서 본 봉투(`_meta`)는 빼고 찍어요.
+[src/spy_cancel.py](./src/spy_cancel.py)로 취소 한 번에 오간 줄을 봐요. 2강에서 본 봉투(`_meta`)는 빼고 찍어요. 이번에도 주문을 비우고 시작해요.
 
 ```bash
+rm -f orders.json
 uv run spy_cancel.py
 ```
 
@@ -145,7 +160,10 @@ result = await client.call_tool(call.function.name, call.function.arguments)
 - 도구 목록을 내 함수가 아니라 서버에서 받아, 1강에서 본 도구 모양으로 옮겨요. 이름, 설명, 인자 스키마가 그대로 모델에게 가요.
 - 모델이 고른 도구를 내 함수로 실행하지 않고 서버에 맡겨요. 서버를 바꾸면 코드 한 줄 안 고치고 다른 도구를 쓸 수 있어요.
 
+두 번째 질문이 A1 주문을 찾으니, 주문을 비우고 실행해요.
+
 ```bash
+rm -f orders.json
 uv run mcp_agent.py
 ```
 
@@ -316,6 +334,7 @@ uv run review_tools.py
 | --- | --- | --- |
 | `Cannot send 'elicitation/create': this transport context has no back-channel for server-initiated requests.` | 2026-07-28판에서 도구 안에서 `ctx.elicit()`로 바로 물었어요 | `Elicit`을 돌려주는 함수와 `Resolve`로 바꿔요 |
 | 질문이 오는데 클라이언트가 아무것도 안 해요 | `elicitation_callback`을 안 넘겼어요 | `Client(…, elicitation_callback=ask_person)` |
+| `A1 주문이 없어요.`가 나와요 | 전에 넣은 주문이 `orders.json`에 남아 번호가 A1부터 시작하지 않았어요 | `rm -f orders.json`으로 비우고 다시 실행해요 |
 | 없는 주문인데도 "취소할까요?"라고 물어요 | 확인을 도구 몸통에서 했어요. 묻는 함수가 먼저 실행돼요 | 확인은 묻는 함수(`ask_cancel`) 안에서 해요 |
 | 모델이 모르는 서버의 도구에 개인정보를 넣어요 | 도구 설명에 숨은 지시예요 | 그 서버를 떼고, 다음부터는 켜기 전에 코드와 설명을 읽어요 |
 | 코드를 읽지 않은 서버를 이미 켰어요 | 서버 코드가 내 권한으로 실행됐어요 | 서버 등록을 지우고, 그 서버가 읽을 수 있었던 토큰과 비밀번호를 새로 발급해요 |
