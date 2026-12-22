@@ -8,7 +8,7 @@
    "page": 14,
    "part": "3 · 이벤트 루프와 태스크 큐",
    "title": "계산 중 글자가 보이게 고치기",
-   "goal": "계산하기를 누르면 1초 동안 멈췄다가 바로 끝이 보여요. 계산을 다른 태스크로 미뤄서, 계산 중이 먼저 보이고 1초 뒤에 끝으로 바뀌게 해 보세요. setTimeout에 50ms를 적으면 브라우저가 그릴 틈이 생겨요.",
+   "goal": "계산하기를 누르면 1초 동안 멈췄다가 바로 ‘끝’이 보여요. 계산을 다른 태스크로 미뤄서, ‘계산 중’이 먼저 보이고 1초 뒤에 ‘끝’으로 바뀌게 해 보세요. setTimeout에 50ms를 적으면 브라우저가 그릴 틈이 생겨요.",
    "code": "<button id=\"go\">계산하기</button>\n<p id=\"msg\">아직 안 눌렀어요</p>\n<script>\n  const msg = document.querySelector(\"#msg\");\n\n  function calculate() {\n    const start = Date.now();\n    while (Date.now() - start < 1000) {}\n  }\n\n  document.querySelector(\"#go\").addEventListener(\"click\", () => {\n    msg.textContent = \"계산 중\";\n    calculate();\n    msg.textContent = \"끝\";\n  });\n</script>\n"
   },
   {
@@ -24,7 +24,7 @@
    "page": 20,
    "part": "5 · async와 await가 하는 일",
    "title": "메뉴 undefined개 고치기",
-   "goal": "화면에 메뉴 undefined개라고 나와요. show 함수가 메뉴를 기다리게 고쳐서, 0.5초 뒤에 메뉴 3개가 보이게 해 보세요.",
+   "goal": "화면에 ‘메뉴 undefined개’라고 나와요. show 함수가 메뉴를 기다리게 고쳐서, 0.5초 뒤에 ‘메뉴 3개’가 보이게 해 보세요.",
    "code": "<p id=\"count\">불러오는 중</p>\n<script>\n  const count = document.querySelector(\"#count\");\n  const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));\n\n  async function loadMenus() {\n    await wait(500);\n    return [\"아메리카노\", \"라떼\", \"모카\"];\n  }\n\n  function show() {\n    const menus = loadMenus();\n    count.textContent = `메뉴 ${menus.length}개`;\n  }\n\n  show();\n</script>\n"
   },
   {
@@ -32,7 +32,7 @@
    "page": 24,
    "part": "5 · async와 await가 하는 일",
    "title": "catch가 오류를 받게 고치기",
-   "goal": "1. try 끝이 찍히고 0.5초 뒤 빨간 오류가 남아요. 24쪽의 방법 하나로 고쳐서, 오류 대신 잡았어요: 서버 응답 500이 찍히게 해 보세요. loadMenus 안에서 오류를 던지는 줄은 그대로 둬요.",
+   "goal": "‘1. try 끝’이 찍히고 0.5초 뒤 빨간 오류가 남아요. 24쪽의 방법 하나로 고쳐서, 오류 대신 ‘잡았어요: 서버 응답 500’이 찍히게 해 보세요. loadMenus 안에서 오류를 던지는 줄은 그대로 둬요.",
    "code": "<script>\n  const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));\n\n  async function loadMenus() {\n    await wait(500);\n    throw new Error(\"서버 응답 500\");\n  }\n\n  function start() {\n    try {\n      loadMenus();\n      console.log(\"1. try 끝\");\n    } catch (error) {\n      console.log(\"잡았어요:\", error.message);\n    }\n  }\n\n  start();\n</script>\n"
   },
   {
