@@ -1,6 +1,6 @@
 # Lab 04 · AX Desk `v0.4` — LLM 엔지니어링과 Eval-Driven Development
 
-> 대응 강의: [04강 · LLM 엔지니어링](https://axroadmap.com/ax/models/) (Tier 2 · Engineering Track)
+> 대응 강의: [LLM 엔지니어링](https://axroadmap.com/ax/models/) (Tier 2 · Engineering Track)
 
 ## 목표
 

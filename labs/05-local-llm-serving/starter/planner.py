@@ -142,6 +142,7 @@ def compare_tco(
     1. Validate non-negative daily_requests, positive token counts, gpu_count >= 1, days_per_month >= 1.
     2. Compute monthly_requests, external_api_monthly_usd, self_hosted_monthly_usd, monthly_savings_usd.
     3. Compute cost_per_1k_api_usd and cost_per_1k_self_hosted_usd.
+       With zero monthly requests, cost_per_1k_self_hosted_usd is 0.0.
     4. Compute break_even_daily_requests using math.ceil and set recommendation to
        "SELF_HOSTED" if self_hosted_monthly_usd <= external_api_monthly_usd else "EXTERNAL_API".
     """

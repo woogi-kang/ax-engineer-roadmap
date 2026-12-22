@@ -154,6 +154,7 @@ def compare_canary(
       fewer than min_labeled_auto_guide reviewed auto-guided answers ("canary_unverified").
     - Reject if canary has any false auto-guide (fagr > target.max_fagr),
       fails composite SLO, or regresses p95 latency beyond max_p95_regression_ratio.
+      Start those reasons with "canary_fagr_breach" and "p95_latency_regression".
     """
     raise NotImplementedError("Lab 10 starter TODO: implement compare_canary()")
 
@@ -189,9 +190,17 @@ class CircuitBreakerRollbackManager:
 
         Error rate is visible right away. False guidance is visible only for spans a human has
         reviewed (expected_outcome), so callers run this again after every record_review().
+
+        TODO:
+        affected_count covers what the broken version already sent: every "auto_guide" span when
+        false guidance tripped it, every "error" span when the error rate did (both if both did).
         """
         raise NotImplementedError("Lab 10 starter TODO: implement evaluate_and_protect()")
 
     def resume(self, approver: str, *, validation_passed: bool) -> None:
-        """Close kill-switch only when validation_passed=True and approver is non-empty."""
+        """Close kill-switch only when validation_passed=True and approver is non-empty.
+
+        TODO:
+        Otherwise raise ValueError and name the missing condition (validation_passed or approver).
+        """
         raise NotImplementedError("Lab 10 starter TODO: implement resume()")

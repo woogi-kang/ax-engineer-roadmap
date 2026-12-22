@@ -1,6 +1,6 @@
 # Lab 02 · AX Desk `v0.2` — 프로세스 재설계와 상태 머신(State Machine)
 
-> 대응 강의: [02강 · 업무 분석과 프로세스 재설계](https://axroadmap.com/ax/analysis/) (Tier 2 · Engineering Track)
+> 대응 강의: [업무 분석과 재설계](https://axroadmap.com/ax/analysis/) (Tier 2 · Engineering Track)
 
 ## 목표
 

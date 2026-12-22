@@ -1,6 +1,6 @@
 # Lab 08 · AX Desk `v0.8` — 내구성 HITL 워크플로우와 멱등성 엔진
 
-> 대응 강의: [08강 · 워크플로우 설계](https://axroadmap.com/ax/workflow/) (Tier 2 · Engineering Track)
+> 대응 강의: [워크플로우 설계](https://axroadmap.com/ax/workflow/) (Tier 2 · Engineering Track)
 
 ## 목표
 

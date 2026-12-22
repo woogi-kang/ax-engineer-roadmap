@@ -110,7 +110,8 @@ def check_egress_allowed(endpoint: str, allow_external_egress: bool) -> bool:
     - `https` to `intranet.internal` or `*.intranet.internal`
     Block all other endpoints (including `http://localhost.evil.com`,
     `http://127.0.0.1.attacker.com`, `https://intranet.internal.evil.com`,
-    and `http://localhost@evil.com`) when allow_external_egress=False.
+    `http://localhost@evil.com`, and `https://.intranet.internal` with an empty first label)
+    when allow_external_egress=False.
     """
     raise NotImplementedError("Lab 09 starter TODO: implement check_egress_allowed()")
 
@@ -177,6 +178,7 @@ class EnterpriseSecurityGateway:
         1. Redact Korean PII first.
         2. Block prompt injection / tool-call injection with status="BLOCKED", security_violation=True.
         3. Enforce egress boundary on BOTH target_endpoint and telemetry_endpoint.
+           Use "egress_blocked:target_endpoint" or "egress_blocked:telemetry_endpoint" as the reason.
         4. Enforce RBAC (`req.required_role in req.user.roles`); otherwise return status="HOLD".
         5. Build the cache key with build_cache_key(). If it is not None, check RBACResponseCache
            with role re-validation. On a miss, call answer_fn(redacted_query) and store the answer.
