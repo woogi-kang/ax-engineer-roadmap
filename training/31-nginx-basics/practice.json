@@ -94,6 +94,12 @@
    "part": "들어가기",
    "steps": [
     {
+     "cmd": "",
+     "out": [
+      "# menu, order, web을 docker run으로 따로 켜 둔 화면이에요. 켜는 명령은 14쪽에 있어요."
+     ]
+    },
+    {
      "cmd": "docker ps",
      "out": [
       "CONTAINER ID   IMAGE            COMMAND                  CREATED         STATUS         PORTS                  NAMES",
@@ -332,28 +338,17 @@
    ]
   },
   {
-   "id": "p-ls",
-   "page": 12,
-   "title": "내 설정 파일을 conf 폴더에 두고 -v로 연결해요",
-   "part": "1. nginx로 파일 내주기",
-   "steps": [
-    {
-     "cmd": "ls",
-     "out": [
-      "compose.yaml",
-      "conf",
-      "site"
-     ],
-     "cwd": "~/cafe"
-    }
-   ]
-  },
-  {
    "id": "why",
    "page": 14,
    "title": "연습용 앱 whoami는 받은 요청을 글자로 돌려줘요",
    "part": "2. 리버스 프록시",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# 앞의 web은 stop, rm으로 지운 다음이에요."
+     ]
+    },
     {
      "cmd": "docker run -d --name menu -p 8001:80 traefik/whoami --name menu",
      "out": [
@@ -432,6 +427,47 @@
    ]
   },
   {
+   "id": "p-ls",
+   "page": 16,
+   "title": "compose.yaml이 conf, site 옆에 있는지 봐요",
+   "part": "2. 리버스 프록시",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# compose.yaml을 ~/cafe에 저장한 다음이에요."
+     ]
+    },
+    {
+     "cmd": "ls",
+     "out": [
+      "compose.yaml",
+      "conf",
+      "site"
+     ],
+     "cwd": "~/cafe"
+    }
+   ]
+  },
+  {
+   "id": "p-ps",
+   "page": 19,
+   "title": "밖으로 열린 문은 nginx의 80번 하나예요",
+   "part": "2. 리버스 프록시",
+   "steps": [
+    {
+     "cmd": "docker compose ps",
+     "out": [
+      "NAME           IMAGE            COMMAND                  SERVICE   CREATED         STATUS         PORTS",
+      "cafe-menu-1    traefik/whoami   \"/whoami --name menu\"    menu      3 seconds ago   Up 2 seconds   80/tcp",
+      "cafe-order-1   traefik/whoami   \"/whoami --name order\"   order     3 seconds ago   Up 2 seconds   80/tcp",
+      "cafe-web-1     nginx            \"/docker-entrypoint.…\"   web       3 seconds ago   Up 2 seconds   0.0.0.0:80->80/tcp"
+     ],
+     "cwd": "~/cafe"
+    }
+   ]
+  },
+  {
    "id": "p-closed",
    "page": 19,
    "title": "8001번은 밖으로 열지 않아서 연결이 안 돼요",
@@ -467,24 +503,6 @@
       " ✔ Container cafe-order-1 Started                                           0.4s",
       " ✔ Container cafe-menu-1  Started                                           0.2s",
       " ✔ Container cafe-web-1   Started                                           0.5s"
-     ],
-     "cwd": "~/cafe"
-    }
-   ]
-  },
-  {
-   "id": "p-ps",
-   "page": 19,
-   "title": "밖으로 열린 문은 nginx의 80번 하나예요",
-   "part": "2. 리버스 프록시",
-   "steps": [
-    {
-     "cmd": "docker compose ps",
-     "out": [
-      "NAME           IMAGE            COMMAND                  SERVICE   CREATED         STATUS         PORTS",
-      "cafe-menu-1    traefik/whoami   \"/whoami --name menu\"    menu      3 seconds ago   Up 2 seconds   80/tcp",
-      "cafe-order-1   traefik/whoami   \"/whoami --name order\"   order     3 seconds ago   Up 2 seconds   80/tcp",
-      "cafe-web-1     nginx            \"/docker-entrypoint.…\"   web       3 seconds ago   Up 2 seconds   0.0.0.0:80->80/tcp"
      ],
      "cwd": "~/cafe"
     }
@@ -929,10 +947,16 @@
   },
   {
    "id": "x-port2",
-   "page": 27,
-   "title": "예제 2 · 이벤트 앱을 붙여도 다른 주소는 그대로예요",
-   "part": "4. 실제 상황 예제",
+   "page": 25,
+   "title": "80번이 비면 down으로 정리하고 다시 켜요",
+   "part": "3. 자주 나는 오류",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# 80번을 쓰던 old는 지웠어요. 남은 컨테이너를 down으로 정리해요."
+     ]
+    },
     {
      "cmd": "docker compose down",
      "out": [
@@ -1062,9 +1086,9 @@
   },
   {
    "id": "r-add-ps",
-   "page": 28,
-   "title": "막히면 이렇게 풀어요",
-   "part": "정리",
+   "page": 27,
+   "title": "이벤트 앱까지 네 개가 켜졌는지 봐요",
+   "part": "4. 실제 상황 예제",
    "steps": [
     {
      "cmd": "docker compose ps",
