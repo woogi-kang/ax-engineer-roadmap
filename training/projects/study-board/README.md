@@ -279,7 +279,7 @@ Route (app)
 2. `app/new/page.tsx`에는 `metadata`로 `title: "모집 글 쓰기"`를 적어요.
 3. 상세 페이지에는 `generateMetadata({ params })`로 글 제목을 탭 제목으로, 주제와 모일 곳과 인원을 설명으로 넣어요. 없는 글이면 `title: "없는 글"`이에요.
 4. `npm run build`를 쳐요.
-5. `npm start`로 띄우고 `/posts/p3`, `/posts/p99`, `/new`를 열어요.
+5. 켜 둔 `npm run dev`를 Ctrl+C로 끄고 `npm start`로 띄워요. `/posts/p3`, `/posts/p99`, `/new`를 열어요.
 6. 커밋하고 GitHub에 올린 뒤 Vercel에서 Import, Deploy 해요. 이 프로젝트는 환경 변수가 없어요.
 7. Vercel 주소에서 목록, 상세, 검색을 열어요.
 

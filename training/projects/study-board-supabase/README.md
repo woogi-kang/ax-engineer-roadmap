@@ -162,6 +162,7 @@ Vercel의 Next 서버가 글은 `pg`로 Supabase Postgres의 `posts` 표에서 �
 **꼭 지킬 것**
 - `proxy.ts`는 `app` 폴더가 아니라 `package.json` 옆에 둬요.
 - 두 값의 이름은 `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` 그대로예요. 3강 파일이 이 이름으로 읽어요.
+- 이 단계에서는 글쓰기 화면만 막혀요. 마감 버튼은 로그아웃한 사람도 누를 수 있고, 5단계에서 막아요. 그 전에는 배포하지 않아요.
 
 **완료 기준**
 - 6번 출력이 `HTTP/1.1 307 Temporary Redirect`와 `location: /login` 두 줄이에요.
@@ -247,7 +248,7 @@ Vercel의 Next 서버가 글은 `pg`로 Supabase Postgres의 `posts` 표에서 �
 
 **할 일**
 1. `git status`로 `.env.local`이 커밋 목록에 없는지 봐요.
-2. 게시판을 GitHub에 올리고 Vercel에 연결해요. 연결하자마자 도는 첫 배포는 값이 없어서 멈추는 게 맞아요.
+2. 게시판을 GitHub에 올리고 Vercel에 연결해요. 스터디 모집 게시판에서 이미 연결한 폴더라면 커밋하고 `git push origin main`만 쳐요. 어느 쪽이든 바로 도는 배포는 값이 없어서 멈추는 게 맞아요.
 3. Vercel의 Settings › Environment Variables에 `DATABASE_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` 세 값을 넣고 다시 배포해요.
 4. 배포한 주소에서 a로 로그인해 사진과 함께 글을 써요.
 5. SQL Editor의 `posts` 표와 Storage의 `post-images`를 열어요.

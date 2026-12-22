@@ -106,7 +106,7 @@ JSON을 붙여 넣으면 키에 큰따옴표가 붙어 있어요. TypeScript에�
 
 **할 일**
 1. `src/components/BookList.tsx`를 만들고 `books`를 가져와 `books.map`으로 카드를 그려요. 카드마다 `key={b.id}`를 붙여요.
-2. `App.tsx`의 손으로 적은 카드 두 줄을 지우고 `<BookList />` 한 줄로 바꿔요.
+2. `App.tsx`의 손으로 적은 카드 두 줄을 지우고 `<BookList />` 한 줄로 바꿔요. 맨 위의 `BookCard` import도 `BookList` import로 바꿔요. 안 쓰는 import가 남으면 다음 단계의 build가 멈춰요.
 3. 다 읽은 책 표시를 연습해요. `BookList` 안에 잠깐 `const doneIds = [1, 3];`을 두고, 카드에 `done={doneIds.includes(b.id)}`를 넘겨요.
 4. `BookCard`가 `done: boolean`을 받아 `{done && ...}`로 제목 옆에 `다 읽음` 배지를 그리게 해요.
 
