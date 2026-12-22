@@ -1,0 +1,8 @@
+$ uv run send_all.py
+k1-0001 {'menuId': 1, 'qty': 2}
+  1번째: 201 {"id": 1, "menuId": 1, "qty": 2}
+k1-0002 {'menuId': 9, 'qty': 1}
+  1번째: 400 {"error": "9번 메뉴는 없어요"}
+  dead_letter에 남겼어요
+k1-0003 {'menuId': 3, 'qty': 1}
+  1번째: 201 {"id": 5, "menuId": 3, "qty": 1}

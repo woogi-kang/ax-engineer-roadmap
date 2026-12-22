@@ -1,0 +1,36 @@
+<section id="cheatsheet" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">
+<h2 style="position:absolute;left:96px;top:72px;font-size:60px;font-weight:700;line-height:1.15;color:#1D2330">한 장 요약</h2>
+<p style="position:absolute;left:96px;top:186px;white-space:nowrap;font-size:40px;font-weight:700;line-height:1.35;color:#1F8A4C;text-align:left;">한 번만 저장</p>
+<p style="position:absolute;left:96px;top:268px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">ON CONFLICT (열)</p>
+<p style="position:absolute;left:96px;top:314px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">UNIQUE를 건 열이 겹치면</p>
+<p style="position:absolute;left:96px;top:398px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">DO NOTHING</p>
+<p style="position:absolute;left:96px;top:444px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">넣지 않고 0줄</p>
+<p style="position:absolute;left:96px;top:528px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">DO UPDATE SET ...</p>
+<p style="position:absolute;left:96px;top:574px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">있던 줄을 고쳐요</p>
+<p style="position:absolute;left:96px;top:658px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">excluded.열</p>
+<p style="position:absolute;left:96px;top:704px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">넣으려던 값</p>
+<div style="position:absolute;left:664px;top:190px;width:2px;height:590px;background:#DCD8CE"></div>
+<p style="position:absolute;left:696px;top:186px;white-space:nowrap;font-size:40px;font-weight:700;line-height:1.35;color:#5A3BB8;text-align:left;">키 붙이기</p>
+<p style="position:absolute;left:696px;top:268px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">Idempotency-Key</p>
+<p style="position:absolute;left:696px;top:314px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">주문 하나에 키 하나</p>
+<p style="position:absolute;left:696px;top:398px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">uuid.uuid4()</p>
+<p style="position:absolute;left:696px;top:444px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">겹치지 않는 키 만들기</p>
+<p style="position:absolute;left:696px;top:528px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">422</p>
+<p style="position:absolute;left:696px;top:574px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">같은 키, 다른 내용</p>
+<p style="position:absolute;left:696px;top:658px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">같은 키로 다시</p>
+<p style="position:absolute;left:696px;top:704px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">내용이 그대로일 때</p>
+<div style="position:absolute;left:1264px;top:190px;width:2px;height:590px;background:#DCD8CE"></div>
+<p style="position:absolute;left:1296px;top:186px;white-space:nowrap;font-size:40px;font-weight:700;line-height:1.35;color:#B26A00;text-align:left;">다시 보내기</p>
+<p style="position:absolute;left:1296px;top:268px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">timeout=1</p>
+<p style="position:absolute;left:1296px;top:314px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">답을 기다리는 한도</p>
+<p style="position:absolute;left:1296px;top:398px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">5xx 408 429 답 없음</p>
+<p style="position:absolute;left:1296px;top:444px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">다시 보내 볼 것</p>
+<p style="position:absolute;left:1296px;top:528px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">random.uniform(0, wait)</p>
+<p style="position:absolute;left:1296px;top:574px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">흔들어서 기다리기</p>
+<p style="position:absolute;left:1296px;top:658px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">dead_letter</p>
+<p style="position:absolute;left:1296px;top:704px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">네 번 안 되면 적어 두기</p>
+<div style="position:absolute;left:96px;top:816px;width:1728px;height:2px;background:#DCD8CE"></div>
+<p style="position:absolute;left:96px;top:846px;white-space:nowrap;font-size:38px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">답이 안 왔다고 저장이 안 된 것은 아니에요.</p>
+<p style="position:absolute;left:96px;top:912px;white-space:nowrap;font-size:38px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">다시 보내기 전에, 두 번 와도 괜찮은지부터 봐요.</p>
+<aside>왼쪽은 받는 쪽, 가운데는 둘 사이의 약속, 오른쪽은 보내는 쪽이에요. 셋이 함께 있어야 답이 끊겨도 주문이 한 건이에요. 앞으로 값을 저장하는 POST를 만들 때마다 오늘의 키를 떠올려 봐요.</aside>
+</section>

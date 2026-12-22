@@ -1,0 +1,22 @@
+shop_demo=# INSERT INTO dead_letter (idem_key, body, reason, tries)
+shop_demo-# VALUES ('t-1', '{}', '503', 4)
+shop_demo-# ON CONFLICT (idem_key) DO UPDATE
+shop_demo-# SET reason = excluded.reason, tries = dead_letter.tries + excluded.tries
+shop_demo-# RETURNING id, reason, tries;
+ id | reason | tries
+----+--------+-------
+  1 | 503    |     4
+(1 row)
+
+INSERT 0 1
+shop_demo=# INSERT INTO dead_letter (idem_key, body, reason, tries)
+shop_demo-# VALUES ('t-1', '{}', 'timed out', 4)
+shop_demo-# ON CONFLICT (idem_key) DO UPDATE
+shop_demo-# SET reason = excluded.reason, tries = dead_letter.tries + excluded.tries
+shop_demo-# RETURNING id, reason, tries;
+ id |  reason   | tries
+----+-----------+-------
+  1 | timed out |     8
+(1 row)
+
+INSERT 0 1

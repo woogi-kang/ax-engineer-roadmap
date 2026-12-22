@@ -1,0 +1,373 @@
+{
+ "nounique": [
+  {
+   "burst": [
+    "$ uv run burst.py",
+    "201 답 10번, 주문 번호 [1, 2, 3]"
+   ],
+   "log": [
+    "$ uv run order_server.py",
+    "주문 서버를 켰어요: http://localhost:8000/orders (멈추기: Ctrl+C)",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 2, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 3, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "^C",
+    "서버를 껐어요.",
+    ""
+   ],
+   "rows": 3
+  },
+  {
+   "burst": [
+    "$ uv run burst.py",
+    "201 답 10번, 주문 번호 [1, 2, 3, 4]"
+   ],
+   "log": [
+    "$ uv run order_server.py",
+    "주문 서버를 켰어요: http://localhost:8000/orders (멈추기: Ctrl+C)",
+    "201 {\"id\": 2, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 3, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 4, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "^C",
+    "서버를 껐어요.",
+    ""
+   ],
+   "rows": 4
+  },
+  {
+   "burst": [
+    "$ uv run burst.py",
+    "201 답 10번, 주문 번호 [1, 2, 3]"
+   ],
+   "log": [
+    "$ uv run order_server.py",
+    "주문 서버를 켰어요: http://localhost:8000/orders (멈추기: Ctrl+C)",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 2, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 3, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "^C",
+    "서버를 껐어요.",
+    ""
+   ],
+   "rows": 3
+  },
+  {
+   "burst": [
+    "$ uv run burst.py",
+    "201 답 10번, 주문 번호 [1, 2, 3]"
+   ],
+   "log": [
+    "$ uv run order_server.py",
+    "주문 서버를 켰어요: http://localhost:8000/orders (멈추기: Ctrl+C)",
+    "201 {\"id\": 2, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 3, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 2, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 2, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 2, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 2, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 2, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 2, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 2, \"menuId\": 3, \"qty\": 1}",
+    "^C",
+    "서버를 껐어요.",
+    ""
+   ],
+   "rows": 3
+  },
+  {
+   "burst": [
+    "$ uv run burst.py",
+    "201 답 10번, 주문 번호 [1, 2, 3]"
+   ],
+   "log": [
+    "$ uv run order_server.py",
+    "주문 서버를 켰어요: http://localhost:8000/orders (멈추기: Ctrl+C)",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 3, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 2, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "^C",
+    "서버를 껐어요.",
+    ""
+   ],
+   "rows": 3
+  }
+ ],
+ "unique": [
+  {
+   "burst": [
+    "$ uv run burst.py",
+    "201 답 9번, 주문 번호 [1]",
+    "500 답 1번, 주문 번호 []"
+   ],
+   "log": [
+    "$ uv run order_server.py",
+    "주문 서버를 켰어요: http://localhost:8000/orders (멈추기: Ctrl+C)",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "500 UniqueViolation: duplicate key value violates unique constraint \"cafe_order_idem_key_key\"",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "^C",
+    "서버를 껐어요.",
+    ""
+   ],
+   "rows": 1
+  },
+  {
+   "burst": [
+    "$ uv run burst.py",
+    "201 답 8번, 주문 번호 [1]",
+    "500 답 2번, 주문 번호 []"
+   ],
+   "log": [
+    "$ uv run order_server.py",
+    "주문 서버를 켰어요: http://localhost:8000/orders (멈추기: Ctrl+C)",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "500 UniqueViolation: duplicate key value violates unique constraint \"cafe_order_idem_key_key\"",
+    "500 UniqueViolation: duplicate key value violates unique constraint \"cafe_order_idem_key_key\"",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "^C",
+    "서버를 껐어요.",
+    ""
+   ],
+   "rows": 1
+  },
+  {
+   "burst": [
+    "$ uv run burst.py",
+    "201 답 8번, 주문 번호 [1]",
+    "500 답 2번, 주문 번호 []"
+   ],
+   "log": [
+    "$ uv run order_server.py",
+    "주문 서버를 켰어요: http://localhost:8000/orders (멈추기: Ctrl+C)",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "500 UniqueViolation: duplicate key value violates unique constraint \"cafe_order_idem_key_key\"",
+    "500 UniqueViolation: duplicate key value violates unique constraint \"cafe_order_idem_key_key\"",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "^C",
+    "서버를 껐어요.",
+    ""
+   ],
+   "rows": 1
+  },
+  {
+   "burst": [
+    "$ uv run burst.py",
+    "201 답 8번, 주문 번호 [1]",
+    "500 답 2번, 주문 번호 []"
+   ],
+   "log": [
+    "$ uv run order_server.py",
+    "주문 서버를 켰어요: http://localhost:8000/orders (멈추기: Ctrl+C)",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "500 UniqueViolation: duplicate key value violates unique constraint \"cafe_order_idem_key_key\"",
+    "500 UniqueViolation: duplicate key value violates unique constraint \"cafe_order_idem_key_key\"",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "^C",
+    "서버를 껐어요.",
+    ""
+   ],
+   "rows": 1
+  },
+  {
+   "burst": [
+    "$ uv run burst.py",
+    "201 답 8번, 주문 번호 [1]",
+    "500 답 2번, 주문 번호 []"
+   ],
+   "log": [
+    "$ uv run order_server.py",
+    "주문 서버를 켰어요: http://localhost:8000/orders (멈추기: Ctrl+C)",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "500 UniqueViolation: duplicate key value violates unique constraint \"cafe_order_idem_key_key\"",
+    "500 UniqueViolation: duplicate key value violates unique constraint \"cafe_order_idem_key_key\"",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "^C",
+    "서버를 껐어요.",
+    ""
+   ],
+   "rows": 1
+  }
+ ],
+ "conflict": [
+  {
+   "burst": [
+    "$ uv run burst.py",
+    "201 답 10번, 주문 번호 [2]"
+   ],
+   "log": [
+    "$ uv run order_server.py",
+    "주문 서버를 켰어요: http://localhost:8000/orders (멈추기: Ctrl+C)",
+    "201 {\"id\": 2, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 2, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 2, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 2, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 2, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 2, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 2, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 2, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 2, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 2, \"menuId\": 3, \"qty\": 1}",
+    "^C",
+    "서버를 껐어요.",
+    ""
+   ],
+   "rows": 1
+  },
+  {
+   "burst": [
+    "$ uv run burst.py",
+    "201 답 10번, 주문 번호 [1]"
+   ],
+   "log": [
+    "$ uv run order_server.py",
+    "주문 서버를 켰어요: http://localhost:8000/orders (멈추기: Ctrl+C)",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "^C",
+    "서버를 껐어요.",
+    ""
+   ],
+   "rows": 1
+  },
+  {
+   "burst": [
+    "$ uv run burst.py",
+    "201 답 10번, 주문 번호 [1]"
+   ],
+   "log": [
+    "$ uv run order_server.py",
+    "주문 서버를 켰어요: http://localhost:8000/orders (멈추기: Ctrl+C)",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "^C",
+    "서버를 껐어요.",
+    ""
+   ],
+   "rows": 1
+  },
+  {
+   "burst": [
+    "$ uv run burst.py",
+    "201 답 10번, 주문 번호 [2]"
+   ],
+   "log": [
+    "$ uv run order_server.py",
+    "주문 서버를 켰어요: http://localhost:8000/orders (멈추기: Ctrl+C)",
+    "201 {\"id\": 2, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 2, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 2, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 2, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 2, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 2, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 2, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 2, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 2, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 2, \"menuId\": 3, \"qty\": 1}",
+    "^C",
+    "서버를 껐어요.",
+    ""
+   ],
+   "rows": 1
+  },
+  {
+   "burst": [
+    "$ uv run burst.py",
+    "201 답 10번, 주문 번호 [1]"
+   ],
+   "log": [
+    "$ uv run order_server.py",
+    "주문 서버를 켰어요: http://localhost:8000/orders (멈추기: Ctrl+C)",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "201 {\"id\": 1, \"menuId\": 3, \"qty\": 1}",
+    "^C",
+    "서버를 껐어요.",
+    ""
+   ],
+   "rows": 1
+  }
+ ]
+}

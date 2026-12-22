@@ -1,0 +1,3 @@
+$ uv run newkey.py
+1 72d5885a (None, '답을 못 받았어요: timed out')
+2 b61cc601 (201, '{"id": 2, "menuId": 1, "qty": 2}')

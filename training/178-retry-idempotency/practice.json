@@ -1,0 +1,311 @@
+{
+ "v": 1,
+ "kind": "sql",
+ "source": "178-retry-idempotency/tools/practice.py. SQL은 PostgreSQL 17.8 psql, 파이썬은 3.14.1, 터미널은 tools/demo.py의 화면이에요.",
+ "prompt": "shop_demo",
+ "setup": "DROP TABLE IF EXISTS cafe_order, dead_letter;\nCREATE TABLE cafe_order (\n    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n    menu_id INTEGER NOT NULL,\n    qty INTEGER NOT NULL CHECK (qty > 0),\n    idem_key TEXT NOT NULL UNIQUE\n);\nCREATE TABLE dead_letter (\n    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n    idem_key TEXT NOT NULL UNIQUE,\n    body TEXT NOT NULL,\n    reason TEXT NOT NULL,\n    tries INTEGER NOT NULL,\n    resent_at TIMESTAMPTZ\n);\n",
+ "cells": [
+  {
+   "id": "lost",
+   "kind": "replay",
+   "page": 7,
+   "part": "답만 잃어버린 주문",
+   "title": "답이 안 와서 한 번 더 보낸 주문, 표에는 몇 건일까",
+   "steps": [
+    {
+     "cmd": "curl --max-time 1 localhost:8000/orders --json '{\"menuId\": 1, \"qty\": 2}'",
+     "out": [
+      "curl: (28) Operation timed out after 1003 milliseconds with 0 bytes received"
+     ],
+     "cwd": "~/retry-lab"
+    },
+    {
+     "cmd": "curl --max-time 1 localhost:8000/orders --json '{\"menuId\": 1, \"qty\": 2}'",
+     "out": [
+      "{\"id\": 2, \"menuId\": 1, \"qty\": 2}"
+     ],
+     "cwd": "~/retry-lab",
+     "note": "첫 줄은 실패로 보여요. 표를 열어 몇 건인지 세어 봐요."
+    },
+    {
+     "cmd": "SELECT * FROM cafe_order;",
+     "out": [
+      " id | menu_id | qty",
+      "----+---------+-----",
+      "  1 |       1 |   2",
+      "  2 |       1 |   2",
+      "(2 rows)"
+     ],
+     "ps": "shop_demo=#",
+     "note": "두 건이에요. 첫 주문은 저장됐고 답만 못 받았어요."
+    }
+   ]
+  },
+  {
+   "id": "target",
+   "kind": "sql",
+   "chain": "target",
+   "page": 13,
+   "part": "ON CONFLICT",
+   "title": "오류가 나는 ON CONFLICT 고치기",
+   "code": "INSERT INTO cafe_order (idem_key, menu_id, qty)\nVALUES ('k-1', 1, 2);\nINSERT INTO cafe_order (idem_key, menu_id, qty)\nVALUES ('k-1', 1, 2)\nON CONFLICT (menu_id) DO NOTHING;\nSELECT count(*) FROM cafe_order;",
+   "expect": [
+    "shop_demo=# INSERT INTO cafe_order (idem_key, menu_id, qty)",
+    "shop_demo-# VALUES ('k-1', 1, 2);",
+    "INSERT 0 1",
+    "shop_demo=# INSERT INTO cafe_order (idem_key, menu_id, qty)",
+    "shop_demo-# VALUES ('k-1', 1, 2)",
+    "shop_demo-# ON CONFLICT (idem_key) DO NOTHING;",
+    "INSERT 0 0",
+    "shop_demo=# SELECT count(*) FROM cafe_order;",
+    " count",
+    "-------",
+    "     1",
+    "(1 row)"
+   ],
+   "diff": "고쳐 보는 칸이에요. 두 번째 INSERT의 ON CONFLICT 괄호 안만 바꿔서 오류 없이 INSERT 0 0이 나오게 해요. 어느 열에 UNIQUE가 걸려 있는지 생각해 봐요."
+  },
+  {
+   "id": "return",
+   "kind": "sql",
+   "chain": "return",
+   "page": 10,
+   "part": "ON CONFLICT",
+   "title": "RETURNING으로 넣었는지 알아보기",
+   "code": "INSERT INTO cafe_order (idem_key, menu_id, qty)\nVALUES ('k-1', 1, 2)\nON CONFLICT (idem_key) DO NOTHING\nRETURNING id;\nINSERT INTO cafe_order (idem_key, menu_id, qty)\nVALUES ('k-1', 1, 2)\nON CONFLICT (idem_key) DO NOTHING\nRETURNING id;\nINSERT INTO cafe_order (idem_key, menu_id, qty)\nVALUES ('k-2', 1, 2)\nON CONFLICT (idem_key) DO NOTHING\nRETURNING id;",
+   "expect": [
+    "shop_demo=# INSERT INTO cafe_order (idem_key, menu_id, qty)",
+    "shop_demo-# VALUES ('k-1', 1, 2)",
+    "shop_demo-# ON CONFLICT (idem_key) DO NOTHING",
+    "shop_demo-# RETURNING id;",
+    " id",
+    "----",
+    "  1",
+    "(1 row)",
+    "",
+    "INSERT 0 1",
+    "shop_demo=# INSERT INTO cafe_order (idem_key, menu_id, qty)",
+    "shop_demo-# VALUES ('k-1', 1, 2)",
+    "shop_demo-# ON CONFLICT (idem_key) DO NOTHING",
+    "shop_demo-# RETURNING id;",
+    " id",
+    "----",
+    "(0 rows)",
+    "",
+    "INSERT 0 0",
+    "shop_demo=# INSERT INTO cafe_order (idem_key, menu_id, qty)",
+    "shop_demo-# VALUES ('k-2', 1, 2)",
+    "shop_demo-# ON CONFLICT (idem_key) DO NOTHING",
+    "shop_demo-# RETURNING id;",
+    " id",
+    "----",
+    "  3",
+    "(1 row)",
+    "",
+    "INSERT 0 1"
+   ]
+  },
+  {
+   "id": "three",
+   "kind": "replay",
+   "page": 16,
+   "part": "멱등 키",
+   "title": "답을 두 번 잃어버려도 같은 키로 다시 보내기",
+   "steps": [
+    {
+     "cmd": "curl --max-time 1 localhost:8000/orders -H 'Idempotency-Key: \"lab-1\"' --json '{\"menuId\": 1, \"qty\": 2}'",
+     "out": [
+      "curl: (28) Operation timed out after 1011 milliseconds with 0 bytes received"
+     ],
+     "cwd": "~/retry-lab"
+    },
+    {
+     "cmd": "curl --max-time 1 localhost:8000/orders -H 'Idempotency-Key: \"lab-1\"' --json '{\"menuId\": 1, \"qty\": 2}'",
+     "out": [
+      "curl: (28) Operation timed out after 1002 milliseconds with 0 bytes received"
+     ],
+     "cwd": "~/retry-lab"
+    },
+    {
+     "cmd": "curl --max-time 1 localhost:8000/orders -H 'Idempotency-Key: \"lab-1\"' --json '{\"menuId\": 1, \"qty\": 2}'",
+     "out": [
+      "{\"id\": 1, \"menuId\": 1, \"qty\": 2}"
+     ],
+     "cwd": "~/retry-lab",
+     "note": "셋째에야 답이 왔어요. 처음 저장한 주문의 번호예요."
+    },
+    {
+     "cmd": "SELECT * FROM cafe_order;",
+     "out": [
+      " id | menu_id | qty | idem_key",
+      "----+---------+-----+----------",
+      "  1 |       1 |   2 | lab-1",
+      "(1 row)"
+     ],
+     "ps": "shop_demo=#",
+     "note": "세 번 보냈지만 한 건이에요."
+    }
+   ]
+  },
+  {
+   "id": "newkey0",
+   "kind": "python",
+   "chain": "newkey",
+   "page": 20,
+   "part": "멱등 키",
+   "title": "준비",
+   "code": "table = {}  # 키마다 주문 하나\nanswers = []\nmade = []\n\ndef new_key():\n    made.append(f\"k-{len(made) + 1}\")\n    return made[-1]\n\ndef post_order(key, order):\n    status = answers.pop(0) if answers else 201\n    if status in (None, 201):\n        table.setdefault(key, order)\n    return status\n\nanswers[:] = [None, None, 201]",
+   "hidden": true
+  },
+  {
+   "id": "newkey",
+   "kind": "python",
+   "chain": "newkey",
+   "page": 20,
+   "part": "멱등 키",
+   "title": "다시 보낼 때마다 주문이 늘어나는 코드 고치기",
+   "code": "order = {\"menuId\": 1, \"qty\": 2}\n\nfor n in range(1, 4):\n    key = new_key()\n    status = post_order(key, order)\n    print(n, key, status)\n\nprint(\"표에 남은 주문:\", len(table))",
+   "expect": [
+    "1 k-1 None",
+    "2 k-1 None",
+    "3 k-1 201",
+    "표에 남은 주문: 1"
+   ],
+   "diff": "고쳐 보는 칸이에요. 가짜 서버는 처음 두 번을 저장만 하고 답을 잃어버려요(None). 한 줄을 옮겨서 세 번 보내도 한 건만 남게 해요. new_key()는 부를 때마다 k-1, k-2처럼 새 키를 줘요."
+  },
+  {
+   "id": "which",
+   "kind": "python",
+   "chain": "which",
+   "page": 23,
+   "part": "기다렸다 다시 하기",
+   "title": "다시 보낼 것만 고르기",
+   "code": "def worth_retry(status):\n    return status is None or status >= 400\n\nfor status in (None, 503, 429, 408, 400, 422):\n    print(status, \"다시\" if worth_retry(status) else \"그만\")",
+   "expect": [
+    "None 다시",
+    "503 다시",
+    "429 다시",
+    "408 다시",
+    "400 그만",
+    "422 그만"
+   ],
+   "diff": "고쳐 보는 칸이에요. 지금은 400과 422도 다시 보내요. return 줄을 고쳐 앞의 네 개만 다시 보내게 해요. status is None을 맨 앞에 두지 않으면 오류가 나요. None은 숫자와 견줄 수 없어요."
+  },
+  {
+   "id": "stop0",
+   "kind": "python",
+   "chain": "stop",
+   "page": 24,
+   "part": "기다렸다 다시 하기",
+   "title": "준비",
+   "code": "table = {}  # 키마다 주문 하나\nanswers = []\nmade = []\n\ndef new_key():\n    made.append(f\"k-{len(made) + 1}\")\n    return made[-1]\n\ndef post_order(key, order):\n    status = answers.pop(0) if answers else 201\n    if status in (None, 201):\n        table.setdefault(key, order)\n    return status\n\nanswers[:] = [503] * 10",
+   "hidden": true
+  },
+  {
+   "id": "stop",
+   "kind": "python",
+   "chain": "stop",
+   "page": 24,
+   "part": "기다렸다 다시 하기",
+   "title": "네 번째에도 안 되면 결과를 돌려주고 끝내기",
+   "code": "def send(order, tries=4):\n    wait = 1\n    for n in range(1, tries + 1):\n        status = post_order(\"k-1\", order)\n        print(f\"{n}번째: {status}\")\n        if status == 201:\n            return status, n\n        print(f\"  길어야 {wait}초 쉬어요\")\n        wait = wait * 2\n\nstatus, n = send({\"menuId\": 1, \"qty\": 2})\nprint(f\"{n}번 보내고 끝: {status}\")",
+   "expect": [
+    "1번째: 503",
+    "  길어야 1초 쉬어요",
+    "2번째: 503",
+    "  길어야 2초 쉬어요",
+    "3번째: 503",
+    "  길어야 4초 쉬어요",
+    "4번째: 503",
+    "4번 보내고 끝: 503"
+   ],
+   "diff": "고쳐 보는 칸이에요. 가짜 서버는 503만 보내요. 네 번을 다 쓰면 쉬지 않고 바로 결과를 돌려주게 if 줄을 고쳐요. 실제로 쉬는 time.sleep은 빼 뒀어요."
+  },
+  {
+   "id": "upsert",
+   "kind": "sql",
+   "chain": "upsert",
+   "page": 30,
+   "part": "끝까지 안 된 주문 모으기",
+   "title": "보낸 횟수를 더해서 남기기",
+   "code": "INSERT INTO dead_letter (idem_key, body, reason, tries)\nVALUES ('k1-0001', '{}', '503', 4);\nINSERT INTO dead_letter (idem_key, body, reason, tries)\nVALUES ('k1-0001', '{}', 'timed out', 4)\nON CONFLICT (idem_key) DO UPDATE\nSET reason = excluded.reason, tries = excluded.tries;\nSELECT idem_key, reason, tries FROM dead_letter;",
+   "expect": [
+    "shop_demo=# INSERT INTO dead_letter (idem_key, body, reason, tries)",
+    "shop_demo-# VALUES ('k1-0001', '{}', '503', 4);",
+    "INSERT 0 1",
+    "shop_demo=# INSERT INTO dead_letter (idem_key, body, reason, tries)",
+    "shop_demo-# VALUES ('k1-0001', '{}', 'timed out', 4)",
+    "shop_demo-# ON CONFLICT (idem_key) DO UPDATE",
+    "shop_demo-# SET reason = excluded.reason, tries = dead_letter.tries + excluded.tries;",
+    "INSERT 0 1",
+    "shop_demo=# SELECT idem_key, reason, tries FROM dead_letter;",
+    " idem_key |  reason   | tries",
+    "----------+-----------+-------",
+    " k1-0001  | timed out |     8",
+    "(1 row)"
+   ],
+   "diff": "고쳐 보는 칸이에요. 네 번씩 두 번 보냈으니 tries가 8이어야 하는데 4예요. SET의 tries = 뒤를 고쳐요. 표에 있던 값은 dead_letter.tries, 새로 온 값은 excluded.tries예요."
+  },
+  {
+   "id": "resend",
+   "kind": "replay",
+   "page": 34,
+   "part": "끝까지 안 된 주문 모으기",
+   "title": "모아 둔 주문을 다시 보내고, 틀린 주문은 고쳐서 새 키로",
+   "steps": [
+    {
+     "cmd": "uv run resend.py",
+     "out": [
+      "dead_letter 1번 k1-0001 {\"menuId\": 1, \"qty\": 2}",
+      "  1번째: 201 {\"id\": 1, \"menuId\": 1, \"qty\": 2}",
+      "dead_letter 2번 k1-0002 {\"menuId\": 9, \"qty\": 1}",
+      "  1번째: 400 {\"error\": \"9번 메뉴는 없어요\"}"
+     ],
+     "cwd": "~/retry-lab",
+     "note": "첫 주문은 처음 저장한 1번을 받았어요. 둘째는 고치지 않아서 또 400이에요."
+    },
+    {
+     "cmd": "UPDATE dead_letter\nSET body = '{\"menuId\": 4, \"qty\": 1}', idem_key = 'k1-0002-2'\nWHERE id = 2 RETURNING idem_key, body;",
+     "out": [
+      " idem_key  |          body",
+      "-----------+-------------------------",
+      " k1-0002-2 | {\"menuId\": 4, \"qty\": 1}",
+      "(1 row)",
+      "",
+      "UPDATE 1"
+     ],
+     "ps": "shop_demo=#",
+     "note": "내용을 고쳤으니 키도 새로 적었어요."
+    },
+    {
+     "cmd": "uv run resend.py",
+     "out": [
+      "dead_letter 2번 k1-0002-2 {\"menuId\": 4, \"qty\": 1}",
+      "  1번째: 201 {\"id\": 7, \"menuId\": 4, \"qty\": 1}"
+     ],
+     "cwd": "~/retry-lab"
+    },
+    {
+     "cmd": "uv run resend.py",
+     "out": [
+      "다시 보낼 주문이 없어요"
+     ],
+     "cwd": "~/retry-lab"
+    },
+    {
+     "cmd": "SELECT * FROM cafe_order ORDER BY id;",
+     "out": [
+      " id | menu_id | qty | idem_key",
+      "----+---------+-----+-----------",
+      "  1 |       1 |   2 | k1-0001",
+      "  5 |       3 |   1 | k1-0003",
+      "  7 |       4 |   1 | k1-0002-2",
+      "(3 rows)"
+     ],
+     "ps": "shop_demo=#",
+     "note": "주문 세 개가 한 줄씩 있어요."
+    }
+   ]
+  }
+ ]
+}

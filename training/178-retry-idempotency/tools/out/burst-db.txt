@@ -1,0 +1,5 @@
+shop_demo=# SELECT count(*) FROM cafe_order WHERE idem_key = 'burst-1';
+ count
+-------
+     1
+(1 row)

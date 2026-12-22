@@ -1,0 +1,7 @@
+shop_demo=# INSERT INTO cafe_order (idem_key, menu_id, qty)
+shop_demo-# VALUES ('k-1', 1, 2);
+INSERT 0 1
+shop_demo=# INSERT INTO cafe_order (idem_key, menu_id, qty)
+shop_demo-# VALUES ('k-1', 1, 2);
+ERROR:  duplicate key value violates unique constraint "cafe_order_idem_key_key"
+DETAIL:  Key (idem_key)=(k-1) already exists.

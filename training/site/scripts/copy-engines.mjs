@@ -108,7 +108,7 @@ copy(nm("@electric-sql/pglite/LICENSE"), path.join(PUB, "engines/pglite/LICENSE.
 for (const [dir, data] of practice) {
   // 수업 출력은 이미 화면에 있어요. 실행기에 전달할 코드만 복사해요.
   const { kind, setup, packages, prompt } = data;
-  const cells = data.cells.map(({ id, chain, code, noseed }) => ({ id, chain, code, noseed }));
+  const cells = data.cells.map(({ id, kind, chain, code, noseed }) => ({ id, kind, chain, code, noseed }));
   const dest = path.join(PUB, "practice", dir + ".json");
   fs.mkdirSync(path.dirname(dest), { recursive: true });
   fs.writeFileSync(dest, JSON.stringify({ kind, setup, packages, prompt, cells }));
