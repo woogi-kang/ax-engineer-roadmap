@@ -351,7 +351,9 @@ for job in json.load(sys.stdin):
     tag = job["name"] + " " + job["where"]
     env = {}
     try:
-        exec("\n".join(job["code"][: job["line"] - 1]), env)
+        # 앞줄이 찍은 글이 결과 JSON에 섞이지 않게 따로 받아 버려요.
+        with contextlib.redirect_stdout(io.StringIO()):
+            exec("\n".join(job["code"][: job["line"] - 1]), env)
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
             exec(job["code"][job["line"] - 1], env)

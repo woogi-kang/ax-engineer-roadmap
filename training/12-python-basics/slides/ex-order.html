@@ -15,7 +15,8 @@
 <p data-build-in="fade order 2" style="position:absolute;left:1230px;top:313px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.45;color:#9A5B13">← 이름으로 읽히는 식</p>
 <p data-build-in="fade order 2" style="position:absolute;left:1230px;top:535px;white-space:nowrap;font-size:26px;font-weight:700;line-height:1.45;color:#6A7180">← 앞의 숫자 식과 같은 답</p>
 <div data-build-in="fade order 4" style="position:absolute;left:183px;top:648px;width:1011px;height:44px;background:rgba(178,106,0,.16);border-radius:6px"></div>
-<p data-build-in="fade order 4" style="position:absolute;left:1230px;top:650px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.45;color:#B26A00">← 가격이 오르면 이 줄만</p>
-<p data-build-in="fade order 5" style="position:absolute;left:1230px;top:870px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.45;color:#B26A00">← 합계와 잔돈이 같이 바뀌어요</p>
-<aside>처음 장에서 숫자로만 적었던 카페 계산을 변수로 다시 적었어요. 아메리카노와 라떼 가격을 맨 위에서 한 번만 넣고, 합계는 americano * 2 + latte처럼 이름으로 계산해요. 3파트의 계산 순서대로 곱하기를 먼저 해서 9000에 5000을 더해 14000이에요. 잔돈은 낸 돈 paid에서 합계를 빼요. 아메리카노가 4800원으로 오르면 2번 셀처럼 가격 줄만 다시 넣고 합계 식을 다시 실행해요. latte와 paid는 1번 셀에서 넣은 값이 그대로 남아 있어요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요. 출력은 hello-uv 커널에서 실제로 실행한 결과예요.</aside>
+<p data-build-in="fade order 4" style="position:absolute;left:1230px;top:650px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.45;color:#B26A00">← 가격은 이 줄만 고쳐요</p>
+<p data-build-in="fade order 5" style="position:absolute;left:1230px;top:693px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.45;color:#B26A00">← 식을 다시 실행해야 합계가 바뀌어요</p>
+<p data-build-in="fade order 5" style="position:absolute;left:1230px;top:872px;white-space:nowrap;font-size:26px;font-weight:700;line-height:1.45;color:#6A7180">← 새 가격으로 계산한 값</p>
+<aside>처음 장에서 숫자로만 적었던 카페 계산을 변수로 다시 적었어요. 아메리카노와 라떼 가격을 맨 위에서 한 번만 넣고, 합계는 americano * 2 + latte처럼 이름으로 계산해요. 3파트의 계산 순서대로 곱하기를 먼저 해서 9000에 5000을 더해 14000이에요. 잔돈은 낸 돈 paid에서 합계를 빼요. 아메리카노가 4800원으로 오르면 고칠 곳은 가격 줄 하나예요. 다만 total에는 앞에서 계산한 14000이 들어 있어요. 가격 줄만 실행하고 total을 보면 14000 그대로예요. 2번 셀처럼 합계 식도 다시 실행해야 14600이 돼요. latte와 paid는 1번 셀에서 넣은 값이 그대로 남아 있어요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요. 출력은 hello-uv 커널에서 실제로 실행한 결과예요.</aside>
 </section>

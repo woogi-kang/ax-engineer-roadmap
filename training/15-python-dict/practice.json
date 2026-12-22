@@ -261,20 +261,20 @@
     "{'name': 'kim'}"
    ],
    "page": 18,
-   "title": "get은 없을 수도 있는 키에 써요",
+   "title": "get은 없어도 되는 값에 써요",
    "part": "3. 둘러보기"
   },
   {
    "id": "r3c8",
    "chain": "r3",
-   "code": "cart = {\"coffee\": 2, \"tea\": 1}\ntotal = 0\nfor name, qty in cart.items():\n    price = menu.get(name, 0)\n    print(name, qty, price * qty)\n    total += price * qty\nprint(\"합계:\", total)",
+   "code": "cart = {\"coffee\": 2, \"tea\": 1}\ntotal = 0\nfor name, qty in cart.items():\n    price = menu.get(name, 0)\n    print(name, name in menu, price * qty)\n    total += price * qty\nprint(\"합계:\", total)",
    "expect": [
-    "coffee 2 9000",
-    "tea 1 0",
+    "coffee True 9000",
+    "tea False 0",
     "합계: 9000"
    ],
    "page": 18,
-   "title": "get은 없을 수도 있는 키에 써요",
+   "title": "get은 없어도 되는 값에 써요",
    "part": "3. 둘러보기"
   },
   {
@@ -382,10 +382,10 @@
   {
    "id": "r4c7",
    "chain": "r4",
-   "code": "print(\"=\" * 33)\nprint(f\"{'우리 카페':^31}\")\nprint(f\"{'2026-11-03  14:30':^33}\")\nprint(\"=\" * 33)\nprint(f\"{'메뉴명':<7}{'단가':>6}{'수량':>3}{'금액':>8}\")\nprint(\"-\" * 33)\ntotal = 0\ncount = 0\nfor order in orders:\n    amount = order[\"price\"] * order[\"qty\"]\n    print(f\"{order['menu']:<10}{order['price']:>8,}{order['qty']:>5}{amount:>10,}\")\n    total += amount\n    count += order[\"qty\"]\nprint(\"-\" * 33)\nprint(f\"{'수량':<6}{count:>15}\")\nprint(f\"{'합계':<6}{total:>25,}\")\nprint(\"=\" * 33)\nprint(f\"{'감사합니다':^28}\")",
+   "code": "print(\"=\" * 33)\nprint(f\"{'우리 카페':^29}\")\nprint(f\"{'2026-11-03  14:30':^33}\")\nprint(\"=\" * 33)\nprint(f\"{'메뉴명':<7}{'단가':>6}{'수량':>3}{'금액':>8}\")\nprint(\"-\" * 33)\ntotal = 0\ncount = 0\nfor order in orders:\n    amount = order[\"price\"] * order[\"qty\"]\n    print(f\"{order['menu']:<10}{order['price']:>8,}{order['qty']:>5}{amount:>10,}\")\n    total += amount\n    count += order[\"qty\"]\nprint(\"-\" * 33)\nprint(f\"{'수량':<6}{count:>15}\")\nprint(f\"{'합계':<6}{total:>25,}\")\nprint(\"=\" * 33)\nprint(f\"{'감사합니다':^28}\")",
    "expect": [
     "=================================",
-    "             우리 카페             ",
+    "            우리 카페            ",
     "        2026-11-03  14:30        ",
     "=================================",
     "메뉴명        단가 수량      금액",
@@ -428,6 +428,30 @@
    "page": 27,
    "title": "주문 목록에서 메뉴별로 몇 개 팔렸는지 세요",
    "part": "5. 실제로 써 보기"
+  },
+  {
+   "id": "r5c1",
+   "chain": "r5",
+   "code": "menu = {\"coffee\": 4500, \"latte\": 5000, \"cake\": 6500}\nfor name, price in menu:\n    print(name, price)",
+   "expect": [
+    "ValueError: too many values to unpack (expected 2)"
+   ],
+   "err": true,
+   "page": 16,
+   "title": "for로 한 쌍씩 꺼내요",
+   "part": "3. 둘러보기"
+  },
+  {
+   "id": "r6c1",
+   "chain": "r6",
+   "code": "orders = [{\"menu\": \"coffee\", \"qty\": 2},\n          {\"menu\": \"latte\", \"qty\": 1},\n          {\"menu\": \"coffee\", \"qty\": 3}]\nsold = {}\nfor order in orders:\n    name = order[\"menu\"]\n    sold[name] = order[\"qty\"]\nprint(sold)",
+   "expect": [
+    "{'coffee': 5, 'latte': 1}"
+   ],
+   "page": 27,
+   "title": "주문 목록에서 메뉴별로 몇 개 팔렸는지 세요",
+   "part": "5. 실제로 써 보기",
+   "diff": "coffee는 모두 5잔 팔렸는데 3잔만 남아요. 뒤에 온 주문이 앞 주문을 덮어쓰지 않고 더해지도록 sold[name] 줄을 고쳐 보세요."
   }
  ]
 }

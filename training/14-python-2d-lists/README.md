@@ -121,7 +121,7 @@ print("cake" in orders[2])           # True
 
 ```python
 print(menu.count("juice"))   # 0
-menu.index("juice")          # ValueError: 'juice' is not in list
+menu.index("juice")          # ValueError: list.index(x): x not in list
 ```
 
 ### 2. 2차원 리스트
@@ -211,13 +211,30 @@ print("latte:", latte, "합계:", sum(latte))   # latte: [8, 9, 11] 합계: 28
 
 다 했으면 `Ctrl+S`(Mac `Cmd+S`)로 저장해요.
 
+## 명령어 요약
+
+| 코드 | 하는 일 |
+| --- | --- |
+| `"latte" in menu` | 들어 있으면 `True` |
+| `"juice" not in menu` | 없으면 `True` |
+| `"cake" in orders[2]` | 한 겹 꺼낸 뒤 안쪽에서 찾아요 |
+| `scores[1]` | 1행을 통째로 꺼내요 |
+| `scores[1][2]` | 1행 2열 칸을 꺼내요 |
+| `len(scores)` | 행 수를 세요 |
+| `len(scores[0])` | 열 수를 세요 |
+| `scores.append([80, 70, 60])` | 맨 아래에 행 하나를 더해요 |
+| `for row in scores:` | 한 행씩 꺼내 아래 줄을 되풀이해요 |
+| `eng.append(row[1])` | `for` 안에서 1열을 모아요 |
+| `menu.index("latte")` | latte가 몇 번째 열인지 찾아요 |
+
 ## 문제 해결
 
 | 증상 | 원인과 해결 |
 | --- | --- |
 | `TypeError: 'in <string>' requires string as left operand, not int` | 문자열 안에 숫자가 있는지 물었어요. `"3" in word`처럼 글자로 물어요 |
 | `IndexError: list index out of range` | 행이나 열 번호가 넘쳤어요. 행 수는 `len(scores)`, 열 수는 `len(scores[0])`로 확인해요 |
-| `ValueError: too many values to unpack (expected 3)` | 행의 값 개수보다 변수가 적어요. 변수 개수를 값 개수에 맞춰요 |
+| `ValueError: too many values to unpack (expected 3, got 4)` | 변수는 세 개인데 행의 값은 네 개예요. 변수 개수를 값 개수에 맞춰요. 파이썬 3.13까지는 `got 4`가 안 보여요 |
+| `ValueError: list.index(x): x not in list` | 리스트에 없는 값의 번호를 물었어요. `"juice" in menu`로 먼저 확인해요. 파이썬 3.13까지는 `'juice' is not in list`로 나와요 |
 | 한 칸만 바꿨는데 모든 행이 바뀌어요 | `[[0] * 3] * 3`으로 만들었어요. 행을 하나씩 직접 적어요 |
 | `90 in students`가 `False`예요 | `in`은 바깥 한 겹만 봐요. `90 in students[0]`처럼 행을 꺼낸 뒤 물어요 |
 | `"P" in word`가 `False`예요 | 대문자와 소문자가 달라요 |

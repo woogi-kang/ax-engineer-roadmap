@@ -6,44 +6,56 @@
         {
           "id": "s1",
           "q": "아래 코드를 실행하면 무엇이 찍히나요?",
-          "code": "word = \"python\"\nprint(word[2:5])",
+          "code": "word = \"coffee\"\nprint(word[1:4], word[-2:])",
           "choices": [
-            "`tho`",
-            "`yth`",
-            "`thon`",
-            "`ytho`"
+            "`coff ee`",
+            "`offe ee`",
+            "`off ee`"
           ],
-          "answer": 0,
-          "explain": "`[2:5]`는 2번 선부터 5번 선까지 잘라요. 2, 3, 4번 글자 `t`, `h`, `o` 세 글자예요. 5번 글자 `n`은 들어가지 않아요.",
+          "answer": 2,
+          "notes": [
+            "번호를 1부터 센 결과예요. `c`가 0번이라 `[1:4]`는 `o`부터 시작해요.",
+            "끝 번호 4의 글자 `e`까지 넣었어요. 끝 번호의 글자는 들어가지 않아요.",
+            ""
+          ],
+          "explain": "`[1:4]`는 1, 2, 3번 글자 `off`예요. `[-2:]`는 뒤에서 두 글자 `ee`예요.",
           "page": 7,
           "verify": "py"
         },
         {
           "id": "s2",
-          "q": "아래 코드는 무엇을 찍나요?",
-          "code": "pi = 3.141592\nprint(f\"{pi:.2f}\")",
+          "q": "세 번 산 금액의 평균을 찍어요. 무엇이 나오나요?",
+          "code": "avg = 13700 / 3\nprint(f\"[{avg:10,.1f}]\")",
           "choices": [
-            "`3.14`",
-            "`3.141592`",
-            "`3.1416`",
-            "`3`"
+            "`[   4,566.7]`",
+            "`[4,566.7]`",
+            "`[   4,566.6]`"
           ],
           "answer": 0,
-          "explain": "콜론 뒤 `.2f`는 소수점 아래 두 자리까지 보여 줘요. 네 자리를 보려면 `.4f`를 써서 `3.1416`이 나와요.",
-          "page": 13,
+          "notes": [
+            "",
+            "콜론 뒤 `10`이 없을 때 모양이에요. 전체 열 칸을 잡아서 앞에 빈칸 세 개가 붙어요.",
+            "소수점 아래를 자르지 않고 반올림해요. 4566.666…은 4,566.7이 돼요."
+          ],
+          "explain": "`10`은 전체 칸 수, `,`는 천 단위 콤마, `.1f`는 소수점 아래 한 자리예요. 콤마와 점도 한 칸씩 차지해요.",
+          "page": 14,
           "verify": "py"
         },
         {
           "id": "s3",
-          "q": "`\"%,d\" % price`로 천 단위 콤마를 넣으려다 `ValueError: unsupported format character ','`가 났어요. 어떻게 고치나요?",
+          "q": "주문서에서 읽은 수량이 글자 `qty = \"3\"`이에요. `f\"[{qty:5d}]\"`를 실행하니 `ValueError: Unknown format code 'd' for object of type 'str'`가 났어요. `[    3]`처럼 오른쪽에 맞추려면 어떻게 고치나요?",
           "choices": [
-            "`\"%d,\" % price`",
-            "`\"%s\" % price`",
-            "`f\"{price:,}\"`",
-            "`f\"{price}\" + \",\"`"
+            "`f\"[{qty:5}]\"`",
+            "`f\"[{int(qty):5d}]\"`",
+            "`\"[%5d]\" % qty`"
           ],
-          "answer": 2,
-          "explain": "% 방식에는 콤마 옵션이 없어요. f-string에서 콜론 뒤에 쉼표를 적은 `f\"{price:,}\"`가 세 자리마다 콤마를 넣어요.",
+          "answer": 1,
+          "notes": [
+            "오류는 사라지지만 글자는 왼쪽 맞춤이라 `[3    ]`이 나와요.",
+            "",
+            "`%d` 자리에도 글자는 못 들어가요. `TypeError`가 나요."
+          ],
+          "explain": "`d`는 정수 모양이에요. `int()`로 숫자로 바꾸면 다섯 칸 오른쪽에 맞춰 찍혀요.",
           "page": 17
         }
       ]
@@ -54,43 +66,57 @@
         {
           "id": "l1",
           "q": "아래 코드를 실행하면 무엇이 찍히나요?",
-          "code": "cart = [\"coffee\", \"latte\"]\ncart.append(\"cake\")\nlast = cart.pop()\nprint(cart, last)",
+          "code": "cart = [\"tea\", \"latte\", \"tea\", \"cake\"]\ncart.remove(\"tea\")\nfirst = cart.pop(0)\nprint(cart, first)",
           "choices": [
-            "`['coffee', 'latte', 'cake'] cake`",
-            "`['latte', 'cake'] coffee`",
-            "`['coffee'] latte`",
-            "`['coffee', 'latte'] cake`"
+            "`['cake'] latte`",
+            "`['tea', 'cake'] latte`",
+            "`['latte', 'tea'] cake`"
           ],
-          "answer": 3,
-          "explain": "`append`로 맨 뒤에 `cake`가 들어가고, 괄호를 비운 `pop()`은 맨 뒤 값을 빼서 돌려줘요. 그래서 `cart`에는 두 개가 남고 `last`에는 `cake`가 담겨요.",
+          "answer": 1,
+          "notes": [
+            "`remove(\"tea\")`가 tea를 모두 지웠다고 본 결과예요. 맨 앞 하나만 지워요.",
+            "",
+            "괄호를 비운 `pop()`일 때 결과예요. `pop(0)`은 0번을 빼요."
+          ],
+          "explain": "`remove(\"tea\")`는 맨 앞 tea 하나만 지워서 `['latte', 'tea', 'cake']`가 돼요. `pop(0)`이 latte를 빼서 `first`에 담아요.",
           "page": 21,
           "verify": "py"
         },
         {
           "id": "l2",
-          "q": "튜플 `order = (\"coffee\", 4500, 2)`에서 `order[1] = 5000`을 치면 어떻게 되나요?",
+          "q": "오늘 주문을 백업해 두고 하나를 더했어요. 무엇이 찍히나요?",
+          "code": "today = [\"coffee\", \"latte\"]\nbackup = today\ntoday.append(\"cake\")\nprint(len(today), len(backup))",
           "choices": [
-            "`order`가 `('coffee', 5000, 2)`로 바뀌어요",
-            "`IndexError: tuple index out of range`가 나요",
-            "맨 뒤에 5000이 하나 더 붙어요",
-            "`TypeError: 'tuple' object does not support item assignment`가 나요"
+            "`3 2`",
+            "`2 2`",
+            "`3 3`"
           ],
-          "answer": 3,
-          "explain": "튜플은 만든 뒤에 못 바꿔요. 꺼내고 자르는 건 리스트와 같지만, 자리에 새 값을 넣으면 `TypeError`가 나요. 고쳐야 하면 `list()`로 바꿔서 써요.",
-          "page": 28
+          "answer": 2,
+          "notes": [
+            "`backup = today.copy()`로 적었을 때 결과예요. `=`는 리스트를 복사하지 않아요.",
+            "`append`는 새 리스트를 만들지 않고 원래 리스트에 더해요. 그래서 `today`의 개수가 늘어요.",
+            ""
+          ],
+          "explain": "`backup = today`는 같은 리스트에 이름을 하나 더 붙여요. `today`로 더한 값이 `backup`에서도 보여요.",
+          "page": 25,
+          "verify": "py"
         },
         {
           "id": "l3",
-          "q": "아래 코드의 마지막 줄은 무엇을 찍나요?",
-          "code": "orders = [(\"coffee\", 4500, 2), (\"latte\", 5000, 1), (\"cake\", 6500, 3)]\ntotal = 0\nfor menu, price, qty in orders:\n    total += price * qty\nprint(\"합계:\", total)",
+          "q": "합계를 구하려던 코드예요. 실행하면 무엇이 찍히나요?",
+          "code": "orders = [(\"tea\", 3000, 2), (\"cake\", 6500, 1)]\nfor menu, price, qty in orders:\n    total = 0\n    total += price * qty\nprint(\"합계:\", total)",
           "choices": [
-            "`합계: 16000`",
-            "`합계: 19500`",
-            "`합계: 33500`",
-            "`합계: 6`"
+            "`합계: 6500`",
+            "`합계: 12500`",
+            "`합계: 6000`"
           ],
-          "answer": 2,
-          "explain": "`for`가 주문마다 `price * qty`를 더해요. 9000, 5000, 19500을 차례로 쌓아서 33500이에요. `print`는 `for` 밖에 있어서 다 돈 뒤 한 번만 찍혀요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "`total = 0`이 for 앞에 있을 때 결과예요. 여기서는 주문마다 0으로 돌아가요.",
+            "첫 주문까지만 더한 값이에요. 둘째 주문에서 0으로 돌아간 뒤 6500을 더해요."
+          ],
+          "explain": "`total = 0`이 for 안에 있어서 주문마다 다시 0이 돼요. 마지막 주문 금액만 남아요. 12500을 얻으려면 `total = 0`을 for 앞으로 옮겨요.",
           "page": 33,
           "verify": "py"
         }
@@ -101,29 +127,37 @@
       "questions": [
         {
           "id": "r1",
-          "q": "영수증 머리글에서 `{'메뉴명':<10}` 대신 `{'메뉴명':<7}`로 칸 수를 줄인 까닭은 무엇인가요?",
+          "q": "영수증에서 메뉴 이름 칸은 `{menu:<10}`이에요. 이름이 `치즈케이크`일 때 영어 메뉴 줄과 가격 자리를 맞추려면 어떻게 적나요?",
           "choices": [
-            "한글은 f-string에 넣을 수 없어서",
-            "파이썬은 한글을 한 칸으로 세지만 화면에서는 두 칸을 차지해서",
-            "메뉴명이 영어 메뉴 이름보다 짧아서",
-            "`<`가 한글에서는 오른쪽 맞춤이 돼서"
+            "`{menu:<10}`",
+            "`{menu:<15}`",
+            "`{menu:<5}`"
           ],
-          "answer": 1,
-          "explain": "파이썬은 한글 한 글자를 한 칸으로 세는데 화면에서는 두 칸이에요. 그래서 한글 머리글만 밀려요. 한글 글자 수만큼 칸 수를 빼서 세 글자인 메뉴명은 `<10` 대신 `<7`로 맞춰요.",
+          "answer": 2,
+          "notes": [
+            "파이썬은 다섯 글자에 빈칸 다섯 개를 더해요. 한글이 화면에서 두 칸씩이라 열다섯 칸을 차지해요.",
+            "빈칸을 더 붙이는 쪽이라 가격이 오른쪽으로 더 밀려요.",
+            ""
+          ],
+          "explain": "한글 글자 수만큼 칸 수를 빼요. 다섯 글자라 10에서 5를 빼면 화면에서 딱 열 칸을 차지해요.",
           "page": 36
         },
         {
           "id": "r2",
-          "q": "아래 코드를 실행하면 무엇이 찍히나요?",
-          "code": "memo = \"latte,cake,latte,coffee,latte\"\nitems = memo.split(\",\")\nitems.remove(\"coffee\")\nprint(len(items), items.count(\"latte\"))",
+          "q": "쉼표 뒤에 빈칸이 들어간 메모예요. 무엇이 찍히나요?",
+          "code": "memo = \"tea, cake, tea\"\nitems = memo.split(\",\")\nprint(items.count(\"tea\"))",
           "choices": [
-            "`5 3`",
-            "`4 3`",
-            "`4 2`",
-            "`1 3`"
+            "`2`",
+            "`1`",
+            "`3`"
           ],
           "answer": 1,
-          "explain": "`split(\",\")`이 쉼표에서 잘라 다섯 칸짜리 리스트를 만들어요. `remove`로 `coffee`를 지우면 네 칸이 남고, 그 안에 `latte`는 세 개예요.",
+          "notes": [
+            "눈에는 tea가 두 번 보이지만 뒤쪽 값은 빈칸이 붙은 `\" tea\"`라서 `\"tea\"`와 달라요.",
+            "",
+            "`len(items)`의 값이에요. `count(\"tea\")`는 `\"tea\"`와 똑같은 값만 세요."
+          ],
+          "explain": "`split(\",\")`은 쉼표에서만 잘라서 `['tea', ' cake', ' tea']`가 돼요. 빈칸까지 기준에 넣어 `memo.split(\", \")`으로 자르면 2가 나와요.",
           "page": 38,
           "verify": "py"
         }
