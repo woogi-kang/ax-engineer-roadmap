@@ -354,7 +354,7 @@ SELECT에서 본 줄 수와 `DELETE` 뒤의 숫자가 같은지 봐요.
 <summary>파일 구조와 다시 만드는 법</summary>
 
 ```
-sports.sql         수강생이 받는 스포츠 센터 데이터 (38과 같은 파일)
+sports.sql         수강생이 받는 스포츠 센터 데이터 (SQL 3강과 같은 파일)
 slides/
   deck.json        슬라이드 순서와 파트 구분
   *.html           한 장에 한 파일 (1920×1080, 발표자 노트는 <aside>)
