@@ -10,8 +10,8 @@
 | Storage가 Blaze 요금제인 까닭, 402·403 오류, `PROJECT_ID.firebasestorage.app` | FAQs about changes to Cloud Storage for Firebase announced in September 2024 | 2026-12-17 |
 | API 키는 코드에 넣어도 돼요, 데이터는 보안 규칙이 지켜요 | Learn about using and managing API keys (2026-12-14 갱신본) | 2026-12-16 |
 | 에뮬레이터 기본 포트, Node.js와 JDK 요구 사항(JDK 25 이상) | [Install, configure and integrate Local Emulator Suite](https://firebase.google.com/docs/emulator-suite/install_and_configure) (2026-12-18 갱신본) | 2026-12-22 |
-| macOS의 JDK 25 패키지 `temurin@25` | [Homebrew Formulae](https://formulae.brew.sh/cask/temurin@25) | 2026-12-22 |
-| Windows의 JDK 25 패키지 `EclipseAdoptium.Temurin.25.JDK` | [microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs/tree/master/manifests/e/EclipseAdoptium/Temurin/25/JDK) | 2026-12-22 |
+| macOS의 JDK 25 패키지 `temurin@25`(25.0.5.1) | [Homebrew Formulae](https://formulae.brew.sh/cask/temurin@25), homebrew-cask 저장소의 `temurin@25.rb` | 2026-12-23 |
+| Windows의 JDK 25 패키지 `EclipseAdoptium.Temurin.25.JDK`(25.0.5.102) | [microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs/tree/master/manifests/e/EclipseAdoptium/Temurin/25/JDK) | 2026-12-23 |
 | 콘솔 메뉴 Databases & Storage > Firestore > Create database | [Get started with Cloud Firestore](https://firebase.google.com/docs/firestore/quickstart) (2026-12-18 갱신본) | 2026-12-22 |
 | 정해 둔 필드만 받는 `keys().hasOnly([...])` | [Control access to specific fields](https://firebase.google.com/docs/firestore/security/rules-fields) | 2026-12-22 |
 | 테스트 모드와 프로덕션 모드 설명 | Get started with Cloud Firestore | 2026-12-16 |
