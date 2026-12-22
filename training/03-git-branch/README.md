@@ -109,7 +109,7 @@ push 전에 커밋을 없던 일로 할 땐 `git reset 옵션 HEAD~1`을 써요.
 
 > **주의** `--hard`는 커밋하지 않은 다른 변경까지 지우고 되찾을 수 없어요. 쓰기 전에 `git status`가 깨끗한지 봐요.
 
-일반 커밋을 `--hard`로 지우면 그 변경은 남는 곳이 없어요. merge는 브랜치가 남아 있으면 `git merge 브랜치`로 다시 합칠 수 있어요. 그래서 브랜치는 되돌릴 일이 없는지 확인한 뒤에 지워요. 이미 push한 커밋은 `git revert`로 되돌리고, push한 merge는 팀에 먼저 알려요.
+일반 커밋을 `--hard`로 지우면 그 변경은 어느 브랜치에도 남지 않아요. 한 번 커밋한 것이면 2강에서 본 `git reflog`로 해시를 찾아 되돌아갈 수 있어요. merge는 브랜치가 남아 있으면 `git merge 브랜치`로 다시 합칠 수 있어요. 그래서 브랜치는 되돌릴 일이 없는지 확인한 뒤에 지워요. 이미 push한 커밋은 `git revert`로 되돌리고, push한 merge는 팀에 먼저 알려요.
 
 ### 브랜치 이름
 
@@ -136,6 +136,9 @@ git checkout feature/login
 printf "# 로그인\n아이디\n" > login.md
 git add login.md
 git commit -m "feat: 로그인 화면 추가"
+echo "비밀번호" >> login.md
+git add login.md
+git commit -m "feat: 비밀번호 입력 추가"
 ```
 
 | 명령 | 하는 일 |
@@ -143,6 +146,8 @@ git commit -m "feat: 로그인 화면 추가"
 | `git branch` | 브랜치 목록을 봐요. `*`가 지금 있는 브랜치예요 |
 | `git branch feature/login` | 브랜치를 만들기만 해요. 아직 main에 있어요 |
 | `git checkout feature/login` | 만든 브랜치로 옮겨 가요 |
+| `printf "# 로그인\n아이디\n" > login.md` | 두 줄짜리 파일을 만들어요. `\n`이 있는 자리에서 줄이 바뀌어요 |
+| `echo "비밀번호" >> login.md` | 파일 끝에 한 줄을 더해요 |
 
 만들고 옮기는 두 줄은 `git checkout -b feature/login` 한 줄로도 쳐요.
 
@@ -157,11 +162,104 @@ git branch -d feature/login
 git log --oneline
 ```
 
-`git branch -d`는 다 합친 브랜치를 지워요. 커밋은 main에 그대로 있어요.
+main에 새 커밋이 없었으니 `Fast-forward`가 나와요. `git branch -d`는 다 합친 브랜치를 지워요. 커밋은 main에 그대로 있어요.
 
-### 3. Pull Request로 합치기
+### 3. 갈라진 길 합치기
+
+새 브랜치와 main에서 커밋을 하나씩 해서 길을 두 갈래로 만들고 합쳐요.
 
 ```bash
+git checkout -b docs/login-guide
+echo "로그인 방법은 login.md를 봐요" >> README.md
+git add README.md
+git commit -m "docs: README에 로그인 안내 추가"
+git checkout main
+echo "nice to meet you" >> hello.md
+git add hello.md
+git commit -m "feat: 반가움 인사 추가"
+git merge docs/login-guide
+```
+
+메시지 편집기가 열리면 그대로 저장하고 닫아요. vim이면 `:wq`를 치고 Enter를 눌러요. 이번에는 `Fast-forward` 대신 `Merge made by the 'ort' strategy.`가 나와요. 브랜치는 4번에서 또 쓰니 아직 지우지 않아요.
+
+### 4. reset 세 가지 비교하기
+
+실수한 커밋을 하나 만들고 옵션만 바꿔 가며 되돌려요. 아직 push하지 않은 커밋이라 되돌려도 괜찮아요. 한 줄씩 치고 `git status`마다 멈춰서 봐요.
+
+```bash
+echo "oops" >> hello.md
+git add hello.md
+git commit -m "feat: 실수한 커밋"
+git reset --soft HEAD~1
+git status
+git commit -m "feat: 실수한 커밋"
+git reset HEAD~1
+git status
+git add hello.md
+git commit -m "feat: 실수한 커밋"
+git reset --hard HEAD~1
+git status
+```
+
+| 옵션 | `git status`에서 볼 것 | 처음 상태로 돌아가기 |
+| --- | --- | --- |
+| `--soft` | `Changes to be committed` 아래 hello.md | 대기실에 있으니 commit만 다시 해요 |
+| `--mixed` (옵션 없음) | `Changes not staged for commit` 아래 hello.md | add부터 다시 해요 |
+| `--hard` | `nothing to commit, working tree clean` | oops 줄이 파일에서도 사라졌어요. 여기서 끝내요 |
+
+이제 맨 위 커밋은 3번의 merge 커밋이에요. 같은 명령으로 되돌리고, 브랜치가 남아 있으니 다시 합쳐요. 확인이 끝났으니 브랜치도 지워요.
+
+```bash
+git reset --hard HEAD~1
+git log --oneline
+git merge docs/login-guide
+git branch -d docs/login-guide
+```
+
+### 5. 충돌 만들고 풀기
+
+`login.md` 첫 줄을 두 브랜치에서 다르게 고쳐서 일부러 충돌을 내요.
+
+```bash
+git checkout -b feature/login-title
+printf "# 로그인하기\n아이디\n비밀번호\n" > login.md
+git add login.md
+git commit -m "feat: 로그인 제목 바꾸기"
+git checkout main
+printf "# 로그인 페이지\n아이디\n비밀번호\n" > login.md
+git add login.md
+git commit -m "feat: 로그인 제목 다듬기"
+git merge feature/login-title
+cat login.md
+```
+
+`CONFLICT (content): Merge conflict in login.md`가 나오고, 파일에 충돌 표시가 생겨요.
+
+```
+<<<<<<< HEAD
+# 로그인 페이지
+=======
+# 로그인하기
+>>>>>>> feature/login-title
+아이디
+비밀번호
+```
+
+`login.md`를 에디터로 열어 `# 로그인하기`, `아이디`, `비밀번호` 세 줄만 남기고 저장해요. 아래 첫 줄은 같은 세 줄로 파일을 새로 쓰는 명령이라, 에디터로 고쳤으면 빼고 쳐요.
+
+```bash
+printf "# 로그인하기\n아이디\n비밀번호\n" > login.md
+git add login.md
+git commit -m "fix: 로그인 제목 충돌 해결"
+git branch -d feature/login-title
+```
+
+### 6. Pull Request로 합치기
+
+여기까지는 혼자 쓰던 저장소라 main을 직접 올려요. 그다음부터는 브랜치를 올리고 PR로 합쳐요.
+
+```bash
+git push origin main
 git checkout -b feature/login-button
 echo "로그인 버튼" >> login.md
 git add login.md

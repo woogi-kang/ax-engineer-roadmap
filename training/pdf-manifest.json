@@ -1,18 +1,18 @@
 {
   "01-linux-terminal/linux-terminal-slides.pdf": {
-    "htmlSha256": "9f53592c6e217d1f07da9893b3e244d8a9126ba0f55d8236a40a2d0e01d92707"
+    "htmlSha256": "f501b451ad46ca5b691acc4ebe374ef39901f72e40eb59adca0c8ec1c68873a6"
   },
   "02-git-basics/git-basics-slides.pdf": {
-    "htmlSha256": "67abe3ae2ed7dd2d34e807abbbee0b8d0f5ddf963bcffb64d29d7ef0bfc19638"
+    "htmlSha256": "60ee412b512f4a7d60dbf785e2ddfb8b3e0d74967eecd255b308cbbbaee18686"
   },
   "03-git-branch/git-branch-slides.pdf": {
-    "htmlSha256": "114b8220fa7c94358aed219c3fadfb67e598d6c2db55109a0f303288ce4d891d"
+    "htmlSha256": "9e5fe041ab2718960212512e05f61c31cf9554b7560529d30a3f94078e014867"
   },
   "04-git-diff/git-diff-slides.pdf": {
-    "htmlSha256": "3440b7004b7daf401c157ddb1132a7d1c7cb137a06efec127bd02dfe79587249"
+    "htmlSha256": "69168d9b4ead503b2797dedbd9a2cdadf52a20bea5cb5ecec4b195d0edf66e40"
   },
   "05-git-graph/git-graph-slides.pdf": {
-    "htmlSha256": "e5ca129d60fac04810594dd33d284fbfe16a89670991f0c2633411dd5d815e68"
+    "htmlSha256": "6482a5ef634cf68fd409073a8e6f0855fc3fcc5e840e0a0456c78a922e65bbaf"
   },
   "06-team-repo/team-repo-slides.pdf": {
     "htmlSha256": "45d26ae368d6d3e067431ab6d146d65727e0f94068fe99a9a6a748f5a910badc"

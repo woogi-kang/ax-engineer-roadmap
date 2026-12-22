@@ -369,7 +369,7 @@ o = head("s6-echo", "make", "실습 6 · 파일 만들기", 'echo "# hello" &gt;
 o += terminal([("$", '~/practice|echo "# hello" > memo.md'), ("$", "~/practice|cat memo.md"), ("o", "# hello")])
 o += explain("파일에 글자를 쓰고 읽어요", f"{code('>')} 는 파일 내용을 지우고 새로 써요. {code('cat')}은 내용을 화면에 보여 줘요.")
 o += tree(MEMO, cwd="practice", hot=False, badges={"memo": [("# hello", "text", 1, ' data-build-in="fly order 1" data-from="tl2"')]})
-write("s6-echo", o, "echo는 글자를 화면에 그대로 출력하는 명령이에요. 뒤에 > 파일이름을 붙이면 화면 대신 파일로 보내요. > 는 기존 내용을 덮어쓰니 중요한 파일에는 쓰지 않아요. # 은 마크다운에서 제목을 뜻하는 기호예요. 다음 장에서 봐요. 실제 수업에서는 파일 내용을 VS Code 같은 에디터로 고치는 일이 더 많아요.")
+write("s6-echo", o, "echo는 글자를 화면에 그대로 출력하는 명령이에요. 뒤에 > 파일이름을 붙이면 화면 대신 파일로 보내요. > 는 기존 내용을 덮어쓰니 중요한 파일에는 쓰지 않아요. 원래 내용 뒤에 한 줄을 더하려면 >> 를 써요. # 은 마크다운에서 제목을 뜻하는 기호예요. 다음 장에서 봐요. 실제 수업에서는 파일 내용을 VS Code 같은 에디터로 고치는 일이 더 많아요.")
 
 o = head("s7-mkdir2", "make", "실습 7 · 파일 만들기", "mkdir notes")
 o += terminal([("$", "~/practice|mkdir notes"), ("$", "~/practice|ls"), ("o", "memo.md  notes")])
@@ -504,7 +504,7 @@ o = head("err-cd", "help", "막힐 때 1", "No such file or directory")
 o += terminal([("$", "~/practice|cd notse"), ("r", "bash: cd: notse: No such file or directory"), ("$", "~/practice|ls"), ("o", "notes  todo.md")])
 o += explain("그 이름이 지금 위치에 없어요", "오타인지, 다른 폴더에 있는지 ls로 확인해요.")
 o += tree(RENAMED, cwd="practice", badges={"notes": [("진짜 이름", "info")]})
-write("err-cd", o, "가장 많이 보는 에러예요. 원인은 둘 중 하나예요. 이름 오타이거나, 지금 위치가 생각과 달라요. pwd와 ls로 위치와 이름을 확인하고, 이름은 Tab으로 자동 완성해요.")
+write("err-cd", o, "가장 많이 보는 에러예요. 원인은 둘 중 하나예요. 이름 오타이거나, 지금 위치가 생각과 달라요. pwd와 ls로 위치와 이름을 확인하고, 이름은 Tab으로 자동 완성해요. 31~33쪽은 notes 폴더와 todo.md가 있는 practice에서 시작해요. 따라 치려면 먼저 rm README.md로 앞에서 만든 파일을 지우고, mkdir notes와 touch todo.md를 쳐요.")
 
 o = head("err-cmd", "help", "막힐 때 2", "command not found")
 o += terminal([("$", "~/practice|sl"), ("r", "bash: sl: command not found"), ("$", "~/practice|ls"), ("o", "notes  todo.md")])
@@ -517,9 +517,10 @@ SPACE = WORK + [("folder", "folder", "dir", 4), ("my", "my", "dir", 4), ("notes"
                 ("memo", "memo.md", "file", 5), ("plan", "todo.md", "file", 4)]
 o = head("err-space", "help", "막힐 때 3", "mkdir my folder")
 o += terminal([("$", "~/practice|mkdir my folder"), ("$", "~/practice|ls"), ("o", "folder  my  notes  todo.md"),
-               ("#", ""), ("#", "# 이렇게 고쳐요"), ("$", '~/practice|mkdir "my folder"'), ("$", "~/practice|ls"), ("o", "'my folder'")])
+               ("#", "# 이렇게 고쳐요"), ("$", "~/practice|rm -r my folder"), ("$", '~/practice|mkdir "my folder"'),
+               ("$", '~/practice|touch "my folder/a.md"'), ("$", '~/practice|ls "my folder"'), ("o", "a.md")])
 STATE["n"] = 1
 o += explain("띄어쓰기는 이름을 둘로 나눠요", "따옴표로 묶거나, 처음부터 my-folder처럼 띄어쓰기 없이 지어요.")
 o += tree(SPACE, cwd="practice", badges={"folder": [("따로 생김", "del")], "my": [("따로 생김", "del")]})
 o.append(term_box(1, 2, 2, 0, 10, color="#A33131"))
-write("err-space", o, "터미널은 띄어쓰기를 기준으로 단어를 나눠요. 그래서 my와 folder 두 폴더가 생겨요. 아래 고친 예시는 잘못 만든 두 폴더를 지운 뒤 실행한 결과예요. 이름에 띄어쓰기를 넣지 않는 게 가장 편해요. 하이픈이나 밑줄을 써요.")
+write("err-space", o, "터미널은 띄어쓰기를 기준으로 단어를 나눠요. 그래서 my와 folder 두 폴더가 생겨요. rm -r my folder도 같은 까닭으로 두 폴더를 한꺼번에 지워요. 따옴표로 묶으면 my folder가 이름 하나가 돼요. 그 폴더를 쓸 때도 ls \"my folder\"처럼 계속 따옴표로 묶어야 해요. 이름에 띄어쓰기를 넣지 않는 게 가장 편해요. 하이픈이나 밑줄을 써요.")

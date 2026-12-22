@@ -3,7 +3,7 @@
 덱의 터미널 칸(어두운 상자 안의 "$ 명령"과 그 아래 출력 줄)을 장마다 읽어요. 덱의 터미널 화면은 챕터의
 demo.sh, demo.py로 실제로 실행한 출력을 옮긴 것이라, 지어낸 출력 없이 수업 화면 그대로 보여 줘요.
 수강생이 친 명령이 수업 명령과 같으면 그 출력을 보여 줘요(실제로 실행하지는 않아요)."""
-import html
+import json
 import os
 import re
 import sys
@@ -41,7 +41,8 @@ class Term(HTMLParser):
             self.stack.append((tag, box, st))
         elif tag == "p" or tag == "span" and self.p is None and "white-space:pre" in st:
             inherited = any(MONO.search(s or "") for _, _, s in self.stack)
-            if MONO.search(st) or inherited:
+            # 글꼴을 따로 정한 줄(설명 글)은 상자의 고정폭 글꼴을 물려받지 않아요
+            if MONO.search(st) or (inherited and "font-family" not in st):
                 box = next((b for _, b, _ in reversed(self.stack) if b), None)
                 aside = any(t == "aside" for t, _, _ in self.stack)
                 if box and not aside:
@@ -108,13 +109,12 @@ def steps_of(lines):
 
 def main():
     chapter = sys.argv[1]
-    if os.path.exists(os.path.join(ROOT, chapter, "practice.json")) and "--force" not in sys.argv:
-        import json
-
-        if json.load(open(os.path.join(ROOT, chapter, "practice.json"))).get("kind") != "replay":
-            raise SystemExit(f"{chapter}: 이미 실행형 practice.json이 있어요")
+    old_file = os.path.join(ROOT, chapter, "practice.json")
+    old = json.load(open(old_file, encoding="utf8")) if os.path.exists(old_file) else {}
+    if old and "--force" not in sys.argv:
+        raise SystemExit(f"{chapter}: 이미 practice.json이 있어요. 손으로 고친 칸이 지워지니, 처음부터 다시 만들 때만 --force를 붙여요")
     deck = Deck(chapter)
-    cells, seen = [], set()
+    cells, seen = [], {}
     for pg in deck.pages:
         raw = open(os.path.join(ROOT, chapter, "slides", pg["id"] + ".html"), encoding="utf8").read()
         t = Term()
@@ -124,14 +124,14 @@ def main():
             if not st:
                 continue
             key = tuple((s["cmd"], tuple(s["out"])) for s in st)
-            if key in seen:
-                continue  # 같은 화면이 다음 장에 또 나오면 한 번만
-            seen.add(key)
+            before, seen[key] = seen.get(key), pg["no"]
+            if before is not None and pg["no"] - before <= 1:
+                continue  # 같은 화면이 바로 다음 장에 또 나오면 한 번만
             cells.append({"id": f"{pg['id']}-{k + 1}", "page": pg["no"], "title": pg["title"], "part": deck.part(pg["no"]), "steps": st})
     data = {
         "v": 1,
         "kind": "replay",
-        "source": SOURCE.get(chapter, f"{chapter} 덱의 터미널 화면(챕터 도구로 실제 실행한 출력)"),
+        "source": old.get("source") or SOURCE.get(chapter, f"{chapter} 덱의 터미널 화면(챕터 도구로 실제 실행한 출력)"),
         "cells": cells,
     }
     n = sum(len([s for s in c["steps"] if s["cmd"]]) for c in cells)

@@ -26,5 +26,5 @@
 </div>
 </div>
 <p data-build-in="fade order 3" style="position:absolute;left:696px;top:816px;width:1128px;font-size:30px;line-height:1.5;color:#4A5262">HEAD가 움직인 기록이 최신순으로 남아요.<br>reflog는 내 컴퓨터에만 있고 GitHub에는 없어요.</p>
-<aside>앞 장의 reset HEAD~1로 b81d4e2가 log에서 사라졌어요. 그래도 커밋은 바로 지워지지 않고 .git 안에 남아 있어요. reflog는 HEAD가 지나간 자리를 최신순으로 보여 주는 기록이라, reset 직전 커밋(HEAD@{1})의 해시를 찾을 수 있어요. 그 해시로 reset --hard 하면 main이 다시 그 커밋을 가리켜요. --hard는 작업 폴더의 고친 내용을 지우니, 실행 전에 git status로 남은 변경이 없는지 확인하세요. reflog 기록은 기본 90일 정도 지나면 정리돼요. clone 받은 팀원 컴퓨터에는 내 reflog가 없어요.</aside>
+<aside>앞 장의 reset HEAD~1로 b81d4e2가 log에서 사라졌어요. 그래도 커밋은 바로 지워지지 않고 .git 안에 남아 있어요. reflog는 HEAD가 지나간 자리를 최신순으로 보여 주는 기록이라, reset 직전 커밋(HEAD@{1})의 해시를 찾을 수 있어요. 그 해시로 reset --hard 하면 main이 다시 그 커밋을 가리켜요. --hard는 작업 폴더의 고친 내용을 지우니, 실행 전에 git status로 남은 변경이 없는지 확인하세요. reflog 기록은 기본 90일이 지나면 정리돼요. reset으로 떨어져 나온 커밋의 기록은 더 짧은 30일이라 일찍 찾아야 해요. clone 받은 팀원 컴퓨터에는 내 reflog가 없어요.</aside>
 </section>
