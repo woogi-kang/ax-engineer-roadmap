@@ -247,6 +247,7 @@ git push origin main
 | `Failed to parse URL from undefined/api/menus.json` | Vercel에 `MENU_API_URL`이 없어요(`.env.local`은 안 올라가요) | Settings의 Environment Variables에 넣고 Redeploy해요 |
 | `connect ECONNREFUSED 127.0.0.1:8000` | build할 때 파이썬 서버가 꺼져 있었거나, Vercel에 localhost 주소를 넣었어요 | 내 컴퓨터는 서버를 켜고, Vercel에는 누구나 닿는 https 주소를 넣어요 |
 | `error TS2367` 뒤 `Failed to type check.` | dev에서는 지나친 타입 오류를 build가 잡았어요 | 고치고 push 전에 `npm run build`를 쳐 봐요 |
+| `components/MenuList.tsx`에서 `error TS2741: Property 'image' is missing` | 6강 10번에서 만든 파일이 남아 있어요. 9강에서 카드에 더한 `image`를 이 파일은 넘기지 않아요 | `components/MenuList.tsx`를 지우고 다시 build해요 |
 | `Could not find a production build in the '.next' directory.` | build 없이 `npm start`를 쳤어요 | `npm run build`부터 쳐요 |
 | 고쳤는데 화면이 그대로(`npm start`) | start는 build한 `.next`를 실행해요 | 다시 build하거나 push해요 |
 | 가격을 바꿨는데 그대로(○ 1h) | build 때 받아 둔 메뉴를 1시간 동안 써요(7강) | `/api/revalidate/menus`를 열어요 |

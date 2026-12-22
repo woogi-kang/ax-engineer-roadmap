@@ -122,7 +122,7 @@ npm run dev
 ```
 
 4. `~/cafe-server/api/menus.json`의 아메리카노 값을 4300으로 바꾸고 저장한 뒤 새로고침해요. 4300원이 나오면 4500으로 되돌려요.
-5. 파이썬 서버를 `Ctrl+C`로 끄고 새로고침해 `error.tsx` 화면을 봐요. 서버를 켜고 다시 시도를 눌러요.
+5. 옮겨 둔 `error.tsx`도 `app/menu`로 되돌려요. 파이썬 서버를 `Ctrl+C`로 끄고 새로고침해 `error.tsx` 화면을 봐요. 서버를 켜고 다시 시도를 눌러요.
 6. `res.ok` 확인과 `throw`를 넣고 주소를 `menu.json`으로 틀려서 `error.tsx`가 뜨는지 봐요. 확인하면 주소를 되돌려요.
 7. `data/menus.ts`를 아래처럼 바꿔요. 연습용 `menus` 배열과 `serverOn`은 지워요. 목록 page는 5강 모양(`const list = await getMenus();`)으로 되돌려요.
 
@@ -247,7 +247,7 @@ export default function MenuPage() {
 }
 ```
 
-파이썬 서버가 빨리 답해서 차이가 안 보여요. `getMenus`의 첫 줄에 4강처럼 `await new Promise((resolve) => setTimeout(resolve, 3000));`을 잠깐 넣고 새로고침해요. 제목과 공지가 먼저 뜨고, 3초 뒤에 카드가 나와요. 다 봤으면 이 줄을 지우고 `app/menu/page.tsx`를 7번 모양으로 되돌려요. 다음 강의가 그 모양에서 시작해요.
+파이썬 서버가 빨리 답해서 차이가 안 보여요. `getMenus`의 첫 줄에 4강처럼 `await new Promise((resolve) => setTimeout(resolve, 3000));`을 잠깐 넣고 새로고침해요. 제목과 공지가 먼저 뜨고, 3초 뒤에 카드가 나와요. 다 봤으면 이 줄을 지우고 `app/menu/page.tsx`를 7번 모양으로 되돌려요. `components/MenuList.tsx`도 지워요. 남겨 두면 9강에서 카드에 사진을 더한 뒤 `npm run build`가 이 파일에서 멈춰요. 다음 강의가 이 모양에서 시작해요.
 
 ## 명령어 요약
 

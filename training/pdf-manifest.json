@@ -264,7 +264,7 @@
     "htmlSha256": "609b859a3dfc88cdb0a517f6438090af77c979bf7d20650e2f7a4b66e2d80bc4"
   },
   "95-nextjs-setup/nextjs-setup-slides.pdf": {
-    "htmlSha256": "2e62835bbef06cf97decc0642edffbe58cd57c1351211a52bd0b85265802d97f"
+    "htmlSha256": "e03367aee4dbf0d193a6f65d9a097e8d28c886d7fb22e2824da292c7da531f5d"
   },
   "96-next-routing/next-routing-slides.pdf": {
     "htmlSha256": "172633ccfc0eb914f7ec0710809886ca8b2b644a3985489f617097d74a36fab7"
@@ -273,10 +273,10 @@
     "htmlSha256": "36a25baaf5229b210bd8c0fe00b397286efcf15054ab9193bb3eaf04607e785b"
   },
   "98-next-server-client/next-server-client-slides.pdf": {
-    "htmlSha256": "0a4ffcda3ae22ae1eac9b0c1922baec540232aa45023e7d00e754e1301ccab4e"
+    "htmlSha256": "0c9a113989b1de42c3009dc93fec77967c45d4aff87758c9db2eb94141c60641"
   },
   "99-next-fetch/next-fetch-slides.pdf": {
-    "htmlSha256": "3e0ff58be0129270e9c397b66d28c90a908a936061580022f484e1d332c29b70"
+    "htmlSha256": "6c83f9cd101cd4fc9b635a63c332b7c90b19b1b22a18d001a3ac3f04c0063d0c"
   },
   "extras/terminal-path-help/terminal-path-help-slides.pdf": {
     "htmlSha256": "62a04f87336ed70a1f73bc39930f7e6b1ca0c827ed458bbfa3a5ecae1598d755"
@@ -291,7 +291,7 @@
     "htmlSha256": "ee0ebe5b61b7d6cd2dddcc847f84527a42bc1be92936a5e5f783f8edd42ba372"
   },
   "102-next-assets-env/next-assets-env-slides.pdf": {
-    "htmlSha256": "c003b2328f745170f3d874b3aeae3742bcda53e43b636ab0bafccc108d798fd0"
+    "htmlSha256": "083b1a7febb15eb56394c51054b449a488d4c3f1f3ce2a57818ad63dc17e7815"
   },
   "103-next-deploy/next-deploy-slides.pdf": {
     "htmlSha256": "989fc95ae1aee1b66eaa0fd562fc453f073773ba97217e3f5d6e86425b906553"

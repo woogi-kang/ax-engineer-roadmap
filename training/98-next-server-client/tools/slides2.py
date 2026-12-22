@@ -291,7 +291,7 @@ o.append(p(f"position:absolute;left:96px;top:196px;font-size:28px;font-weight:90
 o.append(p(f"position:absolute;left:1120px;top:196px;font-size:28px;font-weight:900;color:{CLI}", "\"use client\"", fade(2)))
 o.append(f'<div{rise(3)} style="position:absolute;left:1120px;top:470px;width:704px;box-sizing:border-box;padding:26px 30px;border-radius:16px;background:#FFF8EE;border:2px solid {CLI}">'
          + p(f"font-size:28px;line-height:1.5;color:{INK}", "이 중 2개만 브라우저로 가요.<br>둘 다 " + hl("누르는 버튼", CLI) + "이 있어요") + '</div>')
-W("r3", o, "오늘까지 만든 next-cafe 파일을 서버와 클라이언트로 나눠 봐요. layout, 홈과 소개 페이지, 메뉴 페이지, loading과 not-found, MenuCard, Notice는 모두 아무것도 적지 않은 서버 컴포넌트예요. 화면을 그리기만 하고 누르는 것이 없어요. use client가 붙은 건 error.tsx와 QtyButton 둘뿐이에요. 둘 다 브라우저에서 눌러야 하는 버튼이 있어요. 대부분을 서버에 두고 버튼만 브라우저로 보내는 것이 Next.js에서 컴포넌트를 나누는 기본 모양이에요. 4강에서 만든 app/about/map/page.tsx도 서버 컴포넌트예요. 자리가 모자라 소개 줄에 같이 적었어요.")
+W("r3", o, "오늘까지 만든 next-cafe 파일을 서버와 클라이언트로 나눠 봐요. layout, 홈과 소개 페이지, 메뉴 페이지, loading과 not-found, MenuCard, Notice는 모두 아무것도 적지 않은 서버 컴포넌트예요. 화면을 그리기만 하고 누르는 것이 없어요. use client가 붙은 건 error.tsx와 QtyButton 둘뿐이에요. 둘 다 브라우저에서 눌러야 하는 버튼이 있어요. 대부분을 서버에 두고 버튼만 브라우저로 보내는 것이 Next.js에서 컴포넌트를 나누는 기본 모양이에요. 3강에서 만든 app/about/map/page.tsx도 서버 컴포넌트예요. 자리가 모자라 소개 줄에 같이 적었어요.")
 
 # =====================================================================================================================
 # wrap up

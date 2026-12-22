@@ -42,8 +42,8 @@ ep = ed("e_port", ".env.local", left=96, top=196, w=860, fs=26, path="next-cafe 
 o.append(ep.html())
 o.append(ep.boxw(1, 0, "8001", ENVC))
 o.append(tag(ep.end(0) + 30, ep.cy(0), "8000 → 8001", ENVC, 1, 26))
-dv = [("warn", "  Reload env: .env.local"), ("ok", "✓ Compiled in 19ms"), ("out", " GET /menu 200 in 91ms")]
-td, tdh, tdf = term(96, 196 + ep.h + 50, 860, dv, 21, "npm run dev", rise(2))
+dv = [("out", "- Environments: .env.local"), ("ok", "✓ Ready in 161ms"), ("out", "파이썬 서버에 메뉴를 물어요"), ("out", "파이썬 서버에 공지를 물어요"), ("out", " GET /menu 200 in 192ms")]
+td, tdh, tdf = term(96, 196 + ep.h + 50, 860, dv, 21, "npm run dev · 껐다가 다시 켬", rise(2))
 o.append(td)
 o.append(box(2, 116, tdf(0) - 18, 820, 36, ENVC, 4, 8))
 pyl = [("cmd", "uv run python -m http.server 8001")] + [("out", l.replace("127.0.0.1 - - ", "127.0.0.1 ")) for l in SH["e_port"]["py"].strip().split("\n")][:2]
@@ -52,7 +52,7 @@ o.append(tp)
 bp_, hp_ = bshot(1100, 196, 724, "e_port", url="localhost:3000/menu", h_css=500, attrs=rise(4))
 o.append(hp_)
 o.append(tag(1100, 196 + bp_.h + 36, "data/menus.ts와 Notice.tsx는 한 글자도 안 고쳤어요", BRW, 4, 24, lead=False, w=724))
-W("env2", o, "친구 컴퓨터처럼 파이썬 서버를 8001번에서 켰다고 해 봐요. 파이썬 서버는 uv run python -m http.server 8001로 켜요. next-cafe에서는 .env.local의 8000을 8001로만 바꿔요. 저장하면 개발 서버가 Reload env: .env.local이라고 찍고 값을 다시 읽어요. 메뉴판을 새로고침하면 파이썬 서버 터미널에 8001번으로 들어온 요청 두 줄이 찍히고, 메뉴와 공지가 그대로 나와요. 코드 두 파일은 한 글자도 고치지 않았어요. 사람마다, 컴퓨터마다 다른 값은 이렇게 .env.local에만 적어요. 연습 화면은 python3 -m http.server로 켠 서버로 찍었고, 수업처럼 uv run으로 켜도 같아요." + PRET + TERM + SHOT)
+W("env2", o, "친구 컴퓨터처럼 파이썬 서버를 8001번에서 켰다고 해 봐요. 파이썬 서버는 uv run python -m http.server 8001로 켜요. next-cafe에서는 .env.local의 8000을 8001로만 바꿔요. 저장하면 개발 서버가 Reload env: .env.local이라고 찍고 값을 다시 읽지만, 새로고침만 하면 7강의 use cache가 저장해 둔 메뉴가 나와서 8001번에 요청이 가지 않아요. 그래서 npm run dev를 껐다가 다시 켜고 메뉴판을 열어요. 파이썬 서버 터미널에 8001번으로 들어온 요청 두 줄이 찍히고, 메뉴와 공지가 그대로 나와요. 코드 두 파일은 한 글자도 고치지 않았어요. 사람마다, 컴퓨터마다 다른 값은 이렇게 .env.local에만 적어요. 연습 화면은 python3 -m http.server로 켠 서버로 찍었고, 수업처럼 uv run으로 켜도 같아요." + PRET + TERM + SHOT)
 
 o = [sec("env3")] + head(P4, "'use client' 컴포넌트에서는 이 값이 undefined예요")
 ecl = ed("e_client", "components/CallButton.tsx", left=96, top=196, w=1000, fs=17, a=0, b=25)

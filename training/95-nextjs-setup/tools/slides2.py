@@ -54,7 +54,7 @@ barh = (f'<div style="position:absolute;left:0;top:0;width:{SHOT_W}px;height:56p
         + p(f"margin-left:14px;flex:1;height:36px;border-radius:18px;background:#FFFFFF;font-family:{SANS};font-size:20px;line-height:36px;padding-left:20px;color:#3C4043", "localhost:3000") + '</div>')
 o.append(compare("rf-cmp", 1040, 196, CW, CH, barh + im_b, barh + im_a, 50))
 o.append(p(f"position:absolute;left:1040px;top:{196 + CH + 20}px;width:{CW}px;font-size:24px;line-height:1.5;color:{SUB};word-break:keep-all", "가운데 막대를 끌어서 저장 전과 후를 비교해요. 왼쪽이 전, 오른쪽이 후예요.", rise(3)))
-W("refresh", o, "page.tsx의 h1 글자를 우리 카페에 어서 오세요로 바꾸고 저장했어요. 브라우저는 새로고침하지 않았는데 제목이 바로 바뀌어요. React 2강에서 Vite의 HMR로 보던 것과 같은 일이고, Next.js에서는 Fast Refresh라고 불러요. 터미널에는 Compiled in 16ms 줄과 GET 빗금 200 줄이 새로 찍혀요. 저장하자마자 다시 번역하고 화면에 보냈다는 뜻이에요. 오른쪽 그림은 가운데 막대를 끌어 저장 전과 후를 비교하는 눌러 보기예요. 실제로 바꾼 것은 제목 한 줄뿐이라 나머지는 그대로예요." + PRET + REAL + " 브라우저는 처음 연 뒤 한 번도 새로 불러오지 않았어요(Playwright로 셌어요)." + SHOT)
+W("refresh", o, "page.tsx의 h1 글자를 우리 카페에 어서 오세요로 바꾸고 저장했어요. 브라우저는 새로고침하지 않았는데 제목이 바로 바뀌어요. React 2강에서 Vite의 HMR로 보던 것과 같은 일이고, Next.js에서는 Fast Refresh라고 불러요. 터미널에는 Compiled in 17ms 줄과 GET 빗금 200 줄이 새로 찍혀요. 저장하자마자 다시 번역하고 화면에 보냈다는 뜻이에요. 오른쪽 그림은 가운데 막대를 끌어 저장 전과 후를 비교하는 눌러 보기예요. 실제로 바꾼 것은 제목 한 줄뿐이라 나머지는 그대로예요." + PRET + REAL + " 브라우저는 처음 연 뒤 한 번도 새로 불러오지 않았어요(Playwright로 셌어요)." + SHOT)
 
 # ---- build and start ----
 o = [sec("build")] + head(P4, "올릴 때는 npm run build 뒤 npm start")
