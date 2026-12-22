@@ -29,7 +29,7 @@ flowchart TD
     CTL --> TG{"1. ToolGuard 검문소\n읽기 Allowlist · 인자 스키마 · 중복 루프"}
     TG -->|쓰기 도구 · 스키마 오류 · 루프| HAND["구조화 핸드오프 (HandoffSummary)\nverified_facts + open_questions"]
     TG -->|허용| MCP{"2. MCP JSON-RPC 2.0 서버\n소유권 검증 (owner == caller)"}
-    MCP -->|타인 주문 (-32003)| HAND
+    MCP -->|"타인 주문 (-32003)"| HAND
     MCP -->|정상 조회| DEC{"3. 해결 가능 여부"}
     DEC -->|명확| ANS["최종 안내 (answered)"]
     DEC -->|모호 · 예산 도달| HAND
@@ -47,7 +47,7 @@ flowchart TD
 
 ## 3. 프로덕션 스펙: MCP JSON-RPC 2.0과 Tool Guard 계약
 
-공급사 API에서 도구 호출이 어떻게 오가는지는 [도구 호출 API로 직접 짜기](/ax/tool-calling/)에서 먼저 봤어요. **MCP(Model Context Protocol)**는 호스트(상담 앱), 클라이언트(`tools/list`, `tools/call` 요청), 서버(권한 검증과 실행) 사이의 표준 통신 규약이에요. 상담 앱과 사내 관리 앱이 같은 반품 MCP 서버를 재사용할 수 있어요. 요청은 아래처럼 JSON-RPC 2.0(JSON으로 함수 호출을 주고받는 형식)으로 보내요.
+공급사 API에서 도구 호출이 어떻게 오가는지는 [도구 호출 API로 직접 짜기](/ax/tool-calling/)에서 먼저 봤어요. **MCP**(Model Context Protocol)는 호스트(상담 앱), 클라이언트(`tools/list`, `tools/call` 요청), 서버(권한 검증과 실행) 사이의 표준 통신 규약이에요. 상담 앱과 사내 관리 앱이 같은 반품 MCP 서버를 재사용할 수 있어요. 요청은 아래처럼 JSON-RPC 2.0(JSON으로 함수 호출을 주고받는 형식)으로 보내요.
 
 ```json
 // 클라이언트 → MCP 서버 (JSON-RPC 2.0 tools/call)
@@ -139,7 +139,7 @@ MCP는 2025-12-09에 Linux Foundation 산하 Agentic AI Foundation으로 옮겨�
    - **예산 상한**: 문의 1건당 최대 도구 호출 횟수(예: 2회)와 최대 비용 상한
    - **중단 조건**: 중복 조회, 결과 모호성(예: 동일 상품 2건), 권한 오류 발생 시 즉시 정지 규칙
    - **인계 양식**: 담당자 화면에 표시할 `확인한 사실` / `남은 질문` 필수 필드
-3. 에이전트가 읽을 팀 공통 지침과 스킬로 도구 사용 범위와 멈출 지점을 고정하는 실전 패턴은 **[팀 지침과 스킬로 반품 초안 만들기](/tips/harness/start/)**에서 이어서 확인해요.
+3. 에이전트가 읽을 팀 공통 지침과 스킬로 도구 사용 범위와 멈출 지점을 고정하는 실전 패턴은 [**팀 지침과 스킬로 반품 초안 만들기**](/tips/harness/start/)에서 이어서 확인해요.
 
 ---
 

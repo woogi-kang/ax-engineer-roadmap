@@ -7,7 +7,6 @@ import AxQuiz from "@/components/AxQuiz";
 import AxSlideDeck from "@/components/AxSlideDeck";
 import ChapterTabs, { type ChapterTab } from "@/components/ChapterTabs";
 import JsonLd from "@/components/JsonLd";
-import MermaidRenderer from "@/components/MermaidRenderer";
 import { advanced, axNumber, coverOf, lessons, parts, projects } from "@/lib/ax";
 import { axSlides } from "@/lib/ax-slides";
 import { REPO_URL, breadcrumbJsonLd, learningResourceJsonLd, pageMeta } from "@/lib/seo";
@@ -170,8 +169,6 @@ export default async function Lesson({params}: Props) {
       <div id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz">
         <AxQuiz key={lesson.slug} quizzes={lesson.quizzes}/>
       </div>
-
-      <MermaidRenderer dep={lesson.slug} />
 
       <nav className="pn ax-pager" aria-label="이전, 다음 강의">
         <Link href={prev.href}><span><small>{prev.label}</small><b>{prev.title}</b></span></Link>
