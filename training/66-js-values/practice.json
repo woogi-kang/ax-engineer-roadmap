@@ -50,7 +50,8 @@
       "expect": [
         "우리 카페",
         "TypeError: Assignment to constant variable."
-      ]
+      ],
+      "diff": "오류 문구는 브라우저마다 달라요. Safari에서는 \"TypeError: Attempted to assign to readonly property.\"라고 나와요."
     },
     {
       "id": "p4c1",
@@ -139,7 +140,8 @@
       "err": true,
       "expect": [
         "ReferenceError: prise is not defined"
-      ]
+      ],
+      "diff": "오류 문구는 브라우저마다 달라요. Safari에서는 \"ReferenceError: Can't find variable: prise\"라고 나와요."
     },
     {
       "id": "p6c2",

@@ -103,7 +103,7 @@
         "감사합니다",
         "ReferenceError: message is not defined"
       ],
-      "diff": "둘째 줄 오류 문구는 브라우저마다 달라요. Safari에서는 ReferenceError: Can't find variable: message예요."
+      "diff": "둘째 줄 오류 문구는 브라우저마다 달라요. Safari에서는 \"ReferenceError: Can't find variable: message\"라고 나와요."
     },
     {
       "id": "p5c1",
