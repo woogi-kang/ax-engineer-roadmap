@@ -368,8 +368,10 @@ export const axSlides: Record<string, AxSlide[]> = {
       steps: [
         { step: "01", title: "마감 상태 확인", desc: "cutoff_closed=False면 0원 발행 없이 DEFERRED로 미뤄요." },
         { step: "02", title: "멱등성 키 조회", desc: "이미 PUBLISHED면 기존 검증 보고서를 돌려줘 이중 발행을 막아요." },
-        { step: "03", title: "중복 · 충돌 검사", desc: "완전히 같은 행은 지우고, 금액이 충돌하면 바로 DLQ로 격리해요." },
-        { step: "04", title: "원장 대조 · 원자적 발행", desc: "취소를 뺀 합계가 원장과 같을 때만 SQLite 트랜잭션으로 발행해요." },
+        { step: "03", title: "영업일 · 건수 검증", desc: "다른 날짜 행을 빼고, 남은 행 수가 마감 알림과 다르면 DLQ로 격리해요." },
+        { step: "04", title: "중복 · 충돌 검사", desc: "완전히 같은 행은 지우고, 금액이 충돌하면 바로 DLQ로 격리해요." },
+        { step: "05", title: "원장 대조", desc: "취소를 뺀 합계가 결제 시스템의 확정 합계와 같은지 확인해요." },
+        { step: "06", title: "원자적 발행", desc: "실행 기록과 보고서를 SQLite 트랜잭션 하나로 함께 저장해요." },
       ],
     },
     {
@@ -501,7 +503,7 @@ export const axSlides: Record<string, AxSlide[]> = {
       stats: [
         { value: "6.44 → 9.12GB", label: "8B Q4 필요 메모리 (1명 vs 동시 6명)", note: "8GB GPU는 약 8.59GB라 6명이면 용량을 넘어요" },
         { value: "2.5s vs 4.5s", label: "RTX 4090 동시 4명 (Q4 vs Q8)", note: "3초 SLA 기준 Q4만 통과" },
-        { value: "6,185건/일", label: "자체 호스팅 TCO 손익분기", note: "월 $950(GPU+운영)과 API 비교" },
+        { value: "6,185건/일", label: "자체 호스팅 TCO 손익분기", note: "API 단가 $2.50/$10.00 가정. $0.10/$0.50이면 약 13만 7천 건" },
       ],
       takeaway: "요청량이 적은 초기에는 보안이 꼭 필요한 구간만 로컬로 두고, 나머지는 API를 쓰는 하이브리드가 유리해요.",
     },
@@ -514,7 +516,7 @@ export const axSlides: Record<string, AxSlide[]> = {
         tone: "accent",
         points: [
           "외부 전송이 허용된 비식별·공개 문의",
-          "하루 요청량이 손익분기(하루 수천 건) 미만",
+          "하루 요청량이 손익분기 미만 (같은 평가셋을 통과한 API의 단가로 계산)",
           "트래픽 변동이 크고 초기 고정비를 줄여야 할 때",
           "최신 최상위(Frontier) 모델의 높은 판별력이 필요할 때",
         ],
@@ -548,7 +550,7 @@ export const axSlides: Record<string, AxSlide[]> = {
       kind: "cover",
       title: "사내 지식 시스템 (RAG)",
       subtitle: "유사도 1위 문서가 정답은 아니에요. 권한과 시행일을 먼저 거르고, 근거가 분명하지 않으면 답을 미뤄요.",
-      points: ["검색 전(Pre-Retrieval) ACL(접근 권한) · 시행일 필터", "BM25(키워드) + 벡터 하이브리드 검색 + RRF(순위 합치기)", "원문 인용 강제와 답변 보류(Abstention)"],
+      points: ["검색 전(Pre-Retrieval) ACL(접근 권한) · 시행일 필터", "키워드 점수와 글자 겹침 점수의 순위를 합치는 하이브리드 검색(RRF)", "원문 인용 강제와 답변 보류(Abstention)"],
     },
     {
       kind: "cards",
@@ -557,7 +559,7 @@ export const axSlides: Record<string, AxSlide[]> = {
       items: [
         { badge: "01", title: "구판 · 내년 규정 혼선", desc: "유사도가 높다는 이유로 만료된 규정이나 내년에 시행할 규정을 답해요." },
         { badge: "02", title: "권한 밖 문서 유출", desc: "재무·인사 전용 문서를 검색해 일반 직원 답변에 내용을 섞어 보내요." },
-        { badge: "03", title: "키워드·동의어 편향", desc: "규정 코드(TR-02)는 벡터가 놓치고, 구어체(“밥값”)는 키워드가 놓쳐요." },
+        { badge: "03", title: "키워드·동의어 편향", desc: "규정 코드(TR-02)는 임베딩 검색이 놓치고, 규정에 없는 말(“밥값”)은 키워드 검색이 놓쳐요." },
         { badge: "04", title: "충돌하는 규정을 마음대로 절충", desc: "서로 다른 두 조항이 충돌할 때 평균을 내거나 하나를 마음대로 골라요." },
       ],
     },
@@ -567,8 +569,8 @@ export const axSlides: Record<string, AxSlide[]> = {
       title: "점수 계산 전에 권한과 날짜부터 잘라요",
       steps: [
         { step: "01", title: "검색 전 필터", desc: "로그인 역할(user_role)과 기준일(as_of_date)에 맞는 문서만 남겨요." },
-        { step: "02", title: "하이브리드 검색 + RRF", desc: "BM25(코드·정확한 용어)와 코사인 유사도(동의어)를 RRF로 합쳐요." },
-        { step: "03", title: "관련도 · 상충 검증", desc: "유효 문서가 없거나 같은 그룹에 충돌하는 조항이 2개 이상이면 보류해요." },
+        { step: "02", title: "하이브리드 검색 + RRF", desc: "BM25와 TF-IDF 코사인(글자 겹침)의 순위를 RRF로 합쳐요." },
+        { step: "03", title: "관련도 · 상충 검증", desc: "유효 문서가 없거나, 같은 묶음의 규정끼리 시행일이나 판이 어긋나면 보류해요." },
         { step: "04", title: "필수 원문 인용", desc: "문서 ID · 시행일 · 원문 그대로의 인용구를 함께 돌려줘요." },
       ],
     },
@@ -613,7 +615,7 @@ export const axSlides: Record<string, AxSlide[]> = {
       kind: "cover",
       title: "AI 에이전트와 도구 호출",
       subtitle: "에이전트는 ‘자율’이 아니라 ‘최소 권한과 예산 안에서 도구를 고르는 통제된 실행기’예요.",
-      points: ["고정 워크플로우와 에이전트 중 고르기", "MCP(도구 연결 규약)의 호스트 · 클라이언트 · 서버", "Allowlist(허용 목록) · 루프 차단 · 예산 상한"],
+      points: ["고정 워크플로우와 에이전트 중 고르기", "MCP(도구 연결 규약)의 호스트 · 클라이언트 · 서버", "허용 목록 · 루프 차단 · 예산 상한"],
     },
     {
       kind: "compare",
@@ -625,7 +627,7 @@ export const axSlides: Record<string, AxSlide[]> = {
         points: [
           "다음 단계가 코드로 분명히 정해진 반복 절차",
           "포장 안내 · 수거 일정 조회 같은 정해진 경로",
-          "비용·지연·오류 경로를 100% 예측 가능",
+          "순서가 정해져 있어 비용과 지연의 상한을 잡기 쉬움",
           "중간 요약에만 LLM을 써도 순서는 고정",
         ],
       },
@@ -635,8 +637,8 @@ export const axSlides: Record<string, AxSlide[]> = {
         points: [
           "앞선 조회 결과에 따라 다음 도구가 달라질 때",
           "허용 도구 목록·권한·예산은 앱이 엄격히 관리",
-          "쓰기·결제·취소 도구는 기본 Allowlist에서 제외",
-          "모호함이 남으면 바로 멈추고 사람에게 핸드오프(인계)",
+          "쓰기·결제·취소 도구는 기본 허용 목록에서 제외",
+          "모호함이 남으면 바로 멈추고 담당자에게 인계",
         ],
       },
     },
@@ -645,10 +647,11 @@ export const axSlides: Record<string, AxSlide[]> = {
       kicker: "MCP + ToolGuard 구조",
       title: "모델이 도구를 요청해도 앱과 서버가 두 번 검증해요",
       steps: [
-        { step: "01", title: "Allowlist · 스키마 검사", desc: "읽기 전용 목록에 없는 쓰기 도구(cancel_return 등)와 잘못된 인자를 막아요." },
-        { step: "02", title: "중복 루프 · 예산 제한", desc: "같은 입력으로 반복 호출하는 걸 막고 max_steps(2회)와 비용 상한을 강제해요." },
-        { step: "03", title: "MCP 서버 소유권 검증", desc: "호출자(customer_id)가 그 주문의 주인인지 서버에서 다시 확인해요." },
-        { step: "04", title: "구조화 핸드오프", desc: "확인된 사실(verified_facts)과 남은 질문(open_questions)을 나눠 넘겨요." },
+        { step: "01", title: "예산 확인", desc: "도구 실행 횟수(max_steps 2회)와 비용 상한을 넘기 전에 멈춰요." },
+        { step: "02", title: "허용 목록 · 인자 검사", desc: "읽기 전용 목록에 없는 쓰기 도구(cancel_return 등)와 잘못된 인자를 막아요." },
+        { step: "03", title: "반복 호출 차단", desc: "이미 성공한 조회를 같은 입력으로 다시 부르면 멈춰요." },
+        { step: "04", title: "서버 소유권 검증", desc: "호출자(customer_id)가 그 주문의 주인인지 서버에서 다시 확인해요." },
+        { step: "05", title: "구조화 인계", desc: "확인된 사실(verified_facts)과 남은 질문(open_questions)을 나눠 넘겨요." },
       ],
     },
     {
@@ -666,7 +669,7 @@ export const axSlides: Record<string, AxSlide[]> = {
       kicker: "O-17 중복 반품 시나리오",
       title: "도구 호출을 멈출 순간을 코드로 정해요",
       stats: [
-        { value: "2회", label: "최대 조회 횟수 상한", note: "무한 루프 · 토큰 폭주 원천 차단" },
+        { value: "2회", label: "도구 실행 상한", note: "세 번째 조회 앞에서 멈춰요. 모델 토큰은 따로 세요" },
         { value: "-32003", label: "남의 주문 접근 차단", note: "서버 쪽 소유권 검증 오류 코드" },
         { value: "Read-Only", label: "기본 허용 도구 권한(읽기만)", note: "취소·변경은 사람 승인 경로로 분리" },
       ],
@@ -826,7 +829,7 @@ export const axSlides: Record<string, AxSlide[]> = {
         { value: "재시도 횟수", label: "일시 장애", note: "앱이 정한 만큼만 다시 하고 넘으면 멈춰요" },
         { value: "멈춰요", label: "권한·쓰기 도구", note: "다른 번호로 바꿔 보는 시도를 막고 인계해요" },
       ],
-      takeaway: "루프 상한, 권한 검사, 인계는 프롬프트가 아니라 코드에 둬요.",
+      takeaway: "루프 상한, 권한 검사, 인계는 코드에 둬요. 답은 stop_reason이 end_turn일 때만 내보내요.",
     },
   ],
   "agent-frameworks": [
@@ -834,7 +837,7 @@ export const axSlides: Record<string, AxSlide[]> = {
       kind: "cover",
       title: "에이전트 프레임워크: LangChain·LangGraph·LangSmith",
       subtitle: "프레임워크는 루프와 상태 저장을 덜어 주지만 업무 규칙과 권한은 덜어 주지 않아요.",
-      points: ["세 도구가 각각 하는 일", "직접 짠 승인 흐름을 LangGraph로 옮기면", "직접 API로 남을 때"],
+      points: ["세 도구가 각각 하는 일", "직접 짠 도구 루프와 승인 흐름을 옮기면", "직접 API로 남을 때"],
     },
     {
       kind: "cards",
@@ -846,6 +849,21 @@ export const axSlides: Record<string, AxSlide[]> = {
         { badge: "LangSmith", title: "추적과 평가", desc: "트레이스, 데이터셋, 평가자. 어떤 프레임워크와도 쓰고 OpenTelemetry로도 받아요." },
         { badge: "1.0", title: "PyPI 2025-10-17", desc: "create_agent가 create_react_agent를 대신하고 예전 체인은 langchain-classic으로 옮겨졌어요." },
       ],
+    },
+    {
+      kind: "compare",
+      kicker: "create_agent로 옮기면",
+      title: "루프는 사라지고 확인은 남아요",
+      left: {
+        title: "LangChain이 대신해요",
+        tone: "accent",
+        points: ["응답과 도구 결과를 messages에 이어 붙이기", "도구 요청과 결과의 짝 맞추기", "함수에서 도구 정의 만들기"],
+      },
+      right: {
+        title: "그래도 직접 짜요",
+        tone: "warn",
+        points: ["주문 주인과 로그인한 고객 대조", "잘린 답 거르기(stop_reason)", "모델 호출 상한과 넘었을 때 할 일"],
+      },
     },
     {
       kind: "compare",
@@ -911,7 +929,8 @@ export const axSlides: Record<string, AxSlide[]> = {
         { badge: "서브에이전트", title: "도구처럼 부르기", desc: "주 에이전트가 최종 답을 책임져요. 하위 작업이 서로 독립일 때." },
         { badge: "핸드오프", title: "대화 넘기기", desc: "넘겨받은 쪽이 대화를 맡아요. 사용자가 영역별 담당과 이어서 말할 때." },
         { badge: "스킬", title: "지시를 불러오기", desc: "에이전트를 늘리지 않고 전문 지시만 필요할 때 불러와요." },
-        { badge: "라우터", title: "분류해 보내기", desc: "도구가 많아 고르기를 틀릴 때. 먼저 도구 설명과 겹침을 정리해요." },
+        { badge: "라우터", title: "분류해 보내기", desc: "분류한 뒤 전문 에이전트로 보내고 결과를 합쳐요. 영역마다 맥락이 크고 서로 독립적일 때." },
+        { badge: "직접 짠 흐름", title: "코드와 섞기", desc: "LangGraph로 고정 단계와 에이전트 단계를 섞어요. 위 넷으로 표현이 안 될 때." },
       ],
     },
     {
@@ -921,8 +940,8 @@ export const axSlides: Record<string, AxSlide[]> = {
       steps: [
         { step: "01", title: "맥락·비용 증폭", desc: "대화 전문 대신 확인한 사실, 남은 질문, 원본 ID만 넘겨요." },
         { step: "02", title: "실수 전파", desc: "넘길 때마다 스키마와 근거를 검사하고, 쓰기 전에 원본을 다시 조회해요." },
-        { step: "03", title: "순환", desc: "max_hops와 거친 에이전트 목록으로 막고, 넘으면 사람에게 인계해요." },
-        { step: "04", title: "권한 확대", desc: "하위 에이전트의 도구는 넘긴 쪽보다 넓히지 않아요." },
+        { step: "03", title: "순환", desc: "max_hops와 거친 에이전트 목록으로 막아요. 고객이 새로 물으면 두 값을 새로 시작해요." },
+        { step: "04", title: "권한 확대", desc: "받는 쪽 도구는 달라도 돼요. 맡긴 사람과 승인이 허락한 범위는 넓히지 않아요." },
       ],
     },
     {
@@ -962,12 +981,13 @@ export const axSlides: Record<string, AxSlide[]> = {
     {
       kind: "steps",
       kicker: "5단계 AI 보안 게이트웨이",
-      title: "모든 요청과 응답이 지나는 방어선 하나",
+      title: "모든 요청이 모델보다 먼저 지나는 검사 다섯 가지",
       steps: [
         { step: "01", title: "한국어 PII 5종 마스킹", desc: "주민번호·카드·계좌·전화·이메일을 로그 저장 전에 [REDACTED]로 바꿔요." },
         { step: "02", title: "인젝션 · 도구 호출 유도 탐지", desc: "한/영 지시 무시 패턴이 보이면 바로 BLOCKED(security_violation)로 처리해요." },
-        { step: "03", title: "이중 Egress 경계 검사", desc: "모델 엔드포인트와 텔레메트리 목적지가 둘 다 내부 허용 목록에 있는지 확인해요." },
-        { step: "04", title: "RBAC 캐시 · 원문 없는 감사", desc: "캐시 히트 때도 현재 역할을 다시 확인하고, 원문 없이 결정 기록만 남겨요." },
+        { step: "03", title: "이중 Egress 경계 검사", desc: "설정에 적힌 모델 주소와 수집기 주소가 둘 다 사내인지 확인해요. 밖이면 BLOCKED(egress_blocked)예요." },
+        { step: "04", title: "RBAC 권한 검증", desc: "문서에 필요한 역할이 지금 없으면 답을 만들지 않고 HOLD(rbac_denied)로 보류해요." },
+        { step: "05", title: "RBAC 응답 캐시", desc: "여럿이 같이 봐도 되는 답만 저장하고, 꺼낼 때 현재 역할을 다시 확인해요." },
       ],
     },
     {
@@ -1000,7 +1020,7 @@ export const axSlides: Record<string, AxSlide[]> = {
       stats: [
         { value: "5종", label: "한국어 PII 자동 마스킹", note: "주민·카드·계좌·전화·이메일" },
         { value: "2경로", label: "Egress 동시 검증", note: "모델 + 오류/텔레메트리 목적지" },
-        { value: "0건", label: "감사 로그 평문 PII", note: "결정·사유·마스킹 건수만 기록" },
+        { value: "0건", label: "감사 로그 평문 PII", note: "시각·요청 번호·정책 버전·역할·판정·사유·가린 건수·캐시 여부만 기록" },
       ],
       takeaway: "보안 정책은 문서로 선언하는 게 아니라 게이트웨이 미들웨어와 회귀 테스트로 강제해요.",
     },
@@ -1020,7 +1040,7 @@ export const axSlides: Record<string, AxSlide[]> = {
       items: [
         { badge: "01", title: "분모를 숨긴 지표 보고", desc: "전체 대비 5% 오안내가 자동 안내 고객 중에서는 10% 이상일 수 있어요." },
         { badge: "02", title: "속도만 보고 품질을 놓침", desc: "09시 전 전달률이 80%여도 원장 불일치 날을 빼면 실제 SLO는 60%예요." },
-        { badge: "03", title: "원인 추적 불가", desc: "요청별 모델 버전·지연·비용·폴백(대체 경로) 사유가 Trace에 남지 않아 회고가 막혀요." },
+        { badge: "03", title: "비교 없는 일괄 배포", desc: "새 버전을 한꺼번에 올리면 고객 항의로 문제를 알아요. 요청별 버전이 Trace에 없으면 원인도 못 찾아요." },
         { badge: "04", title: "수동 대응 지연", desc: "자동 킬스위치가 없어 오안내를 발견한 뒤에도 수십 건이 계속 나가요." },
       ],
     },
@@ -1477,7 +1497,7 @@ export const axSlides: Record<string, AxSlide[]> = {
       left: {
         title: "거르면서 k건이 찰 때까지 더 찾기",
         tone: "accent",
-        points: ["TR-02, TR-04, TR-07 세 건을 채워요", "pgvector의 반복 스캔(hnsw.iterative_scan)이에요. HNSW는 1.0부터 기본으로 켜져 있고, 0.8.x에서는 직접 켜요", "가까운 문서가 없으면 먼 문서까지 끌려와 거리 상한이 필요해요"],
+        points: ["TR-02, TR-04, TR-07 세 건을 채워요", "pgvector의 반복 스캔(hnsw.iterative_scan)이에요. HNSW는 1.0부터 기본으로 켜져 있고, 0.8.x에서는 직접 켜요. 상한(기본 20,000행)에 닿으면 덜 채우고 멈춰요", "가까운 문서가 없으면 먼 문서까지 끌려와 거리 상한이 필요해요. 이 값은 새 임베딩으로 다시 재요"],
       },
       right: {
         title: "가까운 k건을 고른 뒤 거르기",
@@ -1530,9 +1550,9 @@ export const axSlides: Record<string, AxSlide[]> = {
       kicker: "여러 문서를 잇는 질문",
       title: "‘카드 내역 장애는 어디에 연락해요?’",
       left: {
-        title: "그래프 로컬 검색",
+        title: "관계 따라가기 (3단계)",
         tone: "accent",
-        points: ["카드 내역에서 경비 시스템, IT 서비스데스크, 내선 번호로 관계를 따라가요", "SYS-01~03을 모두 모아요", "숙박비처럼 한 문서 질문에는 근거가 길어져요"],
+        points: ["카드 내역에서 경비 시스템, IT 서비스데스크, 내선 번호까지 따라가 SYS-01~03을 모두 모아요", "GraphRAG 로컬 검색은 한 단계 이웃까지라 SYS-01만 남을 수 있어요", "숙박비처럼 한 문서 질문에는 근거가 길어져요"],
       },
       right: {
         title: "벡터 검색 (가까운 2건)",
@@ -1558,7 +1578,7 @@ export const axSlides: Record<string, AxSlide[]> = {
       items: [
         { badge: "비용", title: "색인 비용", desc: "청크마다 추출, 커뮤니티마다 요약. GraphRAG 저장소는 작게 시작하라고 경고해요." },
         { badge: "추출", title: "틀린 관계", desc: "원문과 다른 관계는 검색과 답변이 그대로 따라가요. 추출 단계에서 고치고 다시 색인해요." },
-        { badge: "권한", title: "섞이는 요약", desc: "커뮤니티 요약에 재무 전용 내용이 섞일 수 있어요. 권한별로 나누거나 관계마다 열람자를 붙여요." },
+        { badge: "권한·시행일", title: "섞이는 요약", desc: "재무 전용 내용이나 폐지된 금액이 섞일 수 있어요. 관계마다 열람자와 시행 기간을 붙여 먼저 걸러요." },
         { badge: "질의", title: "Text2Cypher", desc: "LLM이 쓴 그래프 질의는 문법이 맞다는 보장이 없어요." },
       ],
     },
@@ -1570,7 +1590,7 @@ export const axSlides: Record<string, AxSlide[]> = {
         { step: "01", title: "유형 나누기", desc: "평가셋 질문에 한 문서·여러 관계·전체 요약·코드·집계를 붙여요." },
         { step: "02", title: "벡터로 먼저 재기", desc: "실패가 어느 유형에 몰리는지 봐요. 한 문서 유형이면 청킹과 필터부터 고쳐요." },
         { step: "03", title: "그래프 덧붙이기", desc: "여러 관계는 이웃 확장, 전체 요약은 글로벌 검색. 나머지는 기존 검색으로 보내요." },
-        { step: "04", title: "권한·비용 기록", desc: "노드와 관계에 출처와 열람자를 붙이고, 색인 호출 수와 질문당 토큰을 기록해요." },
+        { step: "04", title: "권한·시행일·비용", desc: "노드와 관계에 출처, 열람자, 시행 기간을 붙이고, 색인 호출 수와 질문당 토큰을 기록해요." },
       ],
     },
   ],
@@ -1620,11 +1640,11 @@ export const axSlides: Record<string, AxSlide[]> = {
     {
       kind: "metrics",
       kicker: "도해의 계산",
-      title: "위험 요청 4개를 역할 4개로 보내 봤어요",
+      title: "위험 요청 5개를 역할 4개로 보내 봤어요",
       stats: [
-        { value: "16조합", label: "위험 요청 × 역할", note: "가상 예시" },
-        { value: "4조합", label: "패턴 필터가 막음", note: "직접 인젝션 한 문장" },
-        { value: "16조합", label: "서버 권한 검사가 막음", note: "필터를 꺼도 모두" },
+        { value: "20조합", label: "위험 요청 × 역할", note: "가상 예시" },
+        { value: "4조합", label: "패턴 필터가 막음", note: "직접 인젝션 한 문장. 문서에 숨은 지시는 못 봐요" },
+        { value: "20조합", label: "서버 권한 검사가 막음", note: "필터를 꺼도 모두" },
       ],
       takeaway: "위험 요청은 패턴 필터를 꺼도 서버 검사에서 모두 막혀야 해요. 필터에 걸린 요청도 서버 판정을 감사 로그에 같이 남겨요.",
     },

@@ -9,7 +9,7 @@ type Feature = { id: string; label: string; direct: string; framework: string; t
 const features: Feature[] = [
   { id: "loop", label: "도구 호출 루프", tool: "LangChain",
     direct: "while 루프 30줄 남짓. 보낸 프롬프트와 응답이 모두 보여요.",
-    framework: "create_agent가 루프를 돌려요. 스텝 제한은 ToolCallLimitMiddleware 같은 미들웨어로 걸어요." },
+    framework: "create_agent가 루프를 돌려요. 모델 호출 횟수는 ModelCallLimitMiddleware, 도구 실행 횟수는 ToolCallLimitMiddleware로 제한해요." },
   { id: "swap", label: "공급사를 바꿔 가며 비교", tool: "LangChain",
     direct: "공급사마다 tool_use와 function_call 형식을 따로 맞춰요.",
     framework: "같은 코드에서 모델 이름만 바꿔요. 다만 공급사 전용 기능은 문서마다 지원 여부를 확인해요." },
@@ -49,13 +49,17 @@ export default function AgentFrameworks() {
   const needsGraph = picked.some((f) => f.tool === "LangGraph");
   const onlyLoop = on.has("loop") && picked.every((f) => f.id === "loop" || f.own);
   const onlyOwn = picked.every((f) => f.own);
+  const onlyTrace = on.has("trace") && picked.every((f) => f.id === "trace" || f.own);
 
   let verdict: string;
   if (picked.length === 0) verdict = "기능을 하나 이상 골라 보세요.";
   else if (onlyOwn) verdict = "고른 기능은 모두 프레임워크가 해 주지 않는 일이에요. 어느 방식을 고르든 직접 짜요. 도구 호출 루프나 상태 저장이 필요한지부터 더 골라 보세요.";
   else if (onlyLoop) verdict = "도구 호출 루프만 필요해요. 직접 API로 짜도 코드가 짧고, 모델에 무엇이 들어갔는지 모두 보여요.";
-  else if (needsGraph) verdict = "멈췄다 이어 가기나 상태 저장이 필요해요. LangGraph의 체크포인터와 interrupt가 맞는 자리예요. 「워크플로우 설계」처럼 상태 테이블을 직접 둬도 되고, 어느 쪽이든 아래 직접 짜는 칸은 남아요.";
-  else verdict = "루프와 공급사 교체, 추적이 중심이에요. LangChain이나 LangSmith가 일을 덜어 주지만, 직접 API에 OpenTelemetry를 붙여도 같은 목표에 닿아요.";
+  else if (needsGraph) verdict = "멈췄다 이어 가기나 상태 저장이 필요해요. LangGraph의 체크포인터와 interrupt가 맞는 자리예요. 「워크플로우 설계」처럼 상태 테이블을 직접 둬도 돼요."
+    + (own ? " 어느 쪽이든 위 표에서 ‘어느 쪽이든 직접’이라고 적힌 줄은 남아요." : "");
+  else if (onlyTrace) verdict = "추적과 평가만 필요해요. 직접 짠 코드에 LangSmith를 붙이거나 OpenTelemetry로 남기면 돼요. 루프를 LangChain으로 옮기지 않아도 돼요.";
+  else if (on.has("swap")) verdict = "같은 코드로 여러 모델을 비교하는 일이 중심이에요. LangChain이 공급사마다 다른 메시지 형식을 맞춰 줘요. 두 곳만 비교한다면 직접 API로 형식을 맞춰도 돼요.";
+  else verdict = "도구 호출 루프와 추적이 필요해요. 직접 짠 루프에 LangSmith나 OpenTelemetry를 붙여도 되고, LangChain으로 옮겨도 돼요.";
 
   return (
     <div className={styles.visual}>

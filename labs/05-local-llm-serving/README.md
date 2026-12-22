@@ -28,15 +28,16 @@ AX Desk의 민감 문의(외부 API 전송 불가)를 사내 GPU 서버에서 �
 
 ## 실행 방법
 
+레퍼런스 구현(`solution`)을 검증하고 VRAM, 동시성 SLA, TCO 표를 출력한다.
+
 ```bash
 cd labs
-
-# 1) 레퍼런스 구현(solution) 검증
 pytest 05-local-llm-serving/tests
-
-# 2) 직접 구현(starter) 검증 — TODO를 채워 테스트를 하나씩 통과시킨다
-AX_LAB_TARGET=starter pytest 05-local-llm-serving/tests
-
-# 3) VRAM · 동시성 SLA · TCO 벤치마크 리포트 출력
 python3 05-local-llm-serving/solution/run_benchmark.py
+```
+
+직접 구현할 때는 `starter`의 TODO를 채우며 같은 테스트를 하나씩 통과시킨다. `labs` 폴더에서 실행한다.
+
+```bash
+AX_LAB_TARGET=starter pytest 05-local-llm-serving/tests
 ```

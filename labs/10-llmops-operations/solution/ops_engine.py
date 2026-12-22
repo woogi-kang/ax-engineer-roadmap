@@ -163,7 +163,9 @@ class TraceRecorder:
                     "startTimeUnixNano": str(start_ns),
                     "endTimeUnixNano": str(end_ns),
                     "attributes": [
-                        _otlp_attribute("gen_ai.system", "ax_desk"),
+                        # gen_ai.system is deprecated. "ax_desk" is a custom value for the in-house model;
+                        # use a well-known value such as "openai" or "anthropic" for a hosted provider.
+                        _otlp_attribute("gen_ai.provider.name", "ax_desk"),
                         _otlp_attribute("gen_ai.request.model", s.model_version),
                         _otlp_attribute("ax_desk.outcome", s.outcome),
                         _otlp_attribute("ax_desk.fallback_reason", s.fallback_reason or ""),

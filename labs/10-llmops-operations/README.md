@@ -1,6 +1,6 @@
 # Lab 10 · AX Desk `v1.0` — LLMOps 관측성, 카나리 게이트와 킬스위치 롤백
 
-> 대응 강의: [10강 · 운영, LLMOps와 거버넌스](https://axroadmap.com/ax/operations/) (Tier 2 · Engineering Track)
+> 대응 강의: [AX 서비스 운영](https://axroadmap.com/ax/operations/) (Tier 2 · Engineering Track)
 
 ## 목표
 
@@ -11,9 +11,9 @@ AX Desk `v1.0` 프로덕션 운영을 위한 **관측성(Observability)·분모 
 1. **OpenTelemetry 호환 Trace/Span 기록 (`TraceRecorder`)**
    - `trace_id`(32-hex), `span_id`(16-hex), `operation`, `model_version`, `latency_ms`, `cost_usd`, `outcome`(`auto_guide` | `human_review` | `error`), `fallback_reason`을 기록한다.
    - 오안내는 시스템이 스스로 알 수 없다. 표본 검수, 고객 재문의, 담당자 정정으로 확인한 결과를 `record_review(span_id, expected_outcome)`로 나중에 붙인다. `expected_outcome`은 원래 나왔어야 할 처리(`auto_guide` | `human_review`)이고, `None`은 아직 확인하지 않았다는 뜻이다.
-   - `export_otlp_dict()`로 OpenTelemetry OTLP/JSON 구조(`resourceSpans[].scopeSpans[].spans[]`, `startTimeUnixNano`/`endTimeUnixNano`, 타입별 `attributes`)를 내보낸다.
+   - `export_otlp_dict()`로 OpenTelemetry OTLP/JSON 구조(`resourceSpans[].scopeSpans[].spans[]`, `startTimeUnixNano`/`endTimeUnixNano`, 타입별 `attributes`)를 내보낸다. 모델 제공자는 `gen_ai.provider.name`에 적는다. 옛 이름 `gen_ai.system`은 폐기됐다. OpenTelemetry의 GenAI 규약은 아직 개발 중(Development, v0.1.0)이라 이름이 더 바뀔 수 있다(2026-12-22 확인).
 2. **분모 명시형 SLI/SLO 계산기 (`calculate_slo`)**
-   - **오안내율(FAGR)**은 전체 문의 건수가 아니라 **자동 안내 건수**를 분모로 계산한다. 일부만 검수했다면 검수한 자동 안내 건수(`labeled_auto_guide_count`)로 나눈다(`false_auto_guide_count / labeled_auto_guide_count`).
+   - **오안내율**(FAGR)은 전체 문의 건수가 아니라 **자동 안내 건수**를 분모로 계산한다. 일부만 검수했다면 검수한 자동 안내 건수(`labeled_auto_guide_count`)로 나눈다(`false_auto_guide_count / labeled_auto_guide_count`).
    - 검수한 자동 안내가 없으면 `fagr`은 0이 아니라 `None`이다. 자동 안내가 있는데 검수가 없으면 `fagr_unverified`, 정답이 하나도 없으면 `accuracy_unverified`를 위반으로 적어 SLO를 통과시키지 않는다.
    - 전체 대비 오안내 비율(`overall_false_auto_guide_rate`), 전체 정확도(`accuracy`), 오류율(`error_rate`), `p95_latency_ms`, 1천 건당 비용(`cost_per_1k_usd`), 그리고 복합 SLO 통과 여부(`slo_passed`, `breached_checks`)를 함께 산출한다.
 3. **카나리 vs 안정 버전 비교기 (`compare_canary`)**
@@ -27,12 +27,16 @@ AX Desk `v1.0` 프로덕션 운영을 위한 **관측성(Observability)·분모 
 
 ## 실행 방법
 
+레퍼런스 구현(`solution`)은 테스트 13개를 모두 통과한다. `run_ops_demo.py`는 내보낸 Span 하나와, 카나리 하루를 조건별로 돌린 결과를 표로 출력한다.
+
 ```bash
 cd labs
-
-# 1) 레퍼런스 구현(solution) 검증 (13개 테스트 통과)
 pytest 10-llmops-operations/tests
+python3 10-llmops-operations/solution/run_ops_demo.py
+```
 
-# 2) 직접 구현(starter) 검증 — TODO를 채워 테스트를 하나씩 통과시킨다
+직접 구현할 때는 `starter`의 TODO를 채우며 같은 테스트를 하나씩 통과시킨다. `labs` 폴더에서 실행한다.
+
+```bash
 AX_LAB_TARGET=starter pytest 10-llmops-operations/tests
 ```

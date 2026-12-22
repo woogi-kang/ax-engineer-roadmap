@@ -115,6 +115,8 @@ def test_trace_recorder_generates_otel_compatible_spans_and_exports() -> None:
     assert exported["name"] == "ax_desk.classify"
     assert int(exported["endTimeUnixNano"]) > int(exported["startTimeUnixNano"])
     attrs = {a["key"]: a["value"] for a in exported["attributes"]}
+    assert attrs["gen_ai.provider.name"] == {"stringValue": "ax_desk"}
+    assert "gen_ai.system" not in attrs  # deprecated name
     assert attrs["gen_ai.request.model"] == {"stringValue": "v1.0-stable"}
     assert attrs["ax_desk.outcome"] == {"stringValue": "auto_guide"}
     assert attrs["ax_desk.latency_ms"] == {"doubleValue": 85.5}

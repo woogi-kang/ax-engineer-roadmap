@@ -1,10 +1,10 @@
 # Lab 07 · AX Desk `v0.7` — 에이전트 루프, Tool Guard 및 MCP를 흉내 낸 학습용 JSON-RPC 2.0 서버
 
-> 대응 강의: [07강 · 에이전트와 도구 연결(MCP)](https://axroadmap.com/ax/agents/) (Tier 2 · Engineering Track)
+> 대응 강의: [AI 에이전트와 도구 호출](https://axroadmap.com/ax/agents/) (Tier 2 · Engineering Track)
 
 ## 목표
 
-AX Desk 고객 문의 에이전트를 위한 **프로세스 안에서 도는 학습용 JSON-RPC 2.0 도구 서버(읽기 전용 도구 3종 + 고객 소유권 검증 + MCP의 `content`/`structuredContent` 응답 모양)**와 **Tool Guard & 에이전트 루프 컨트롤러(허용 목록, 인자 검증, 중복 호출 차단, 스텝·비용 예산, 구조화 인계 요약)**를 구현한다.
+AX Desk 고객 문의 에이전트를 위한 **프로세스 안에서 도는 학습용 JSON-RPC 2.0 도구 서버**(읽기 전용 도구 3종 + 고객 소유권 검증 + MCP의 `content`/`structuredContent` 응답 모양)와 **Tool Guard & 에이전트 루프 컨트롤러**(허용 목록, 인자 검증, 중복 호출 차단, 스텝·비용 예산, 구조화 인계 요약)를 구현한다.
 
 이 서버는 MCP 명세의 `tools/list`와 `tools/call`만 흉내 낸다. 소유권 검사와 Tool Guard를 연습하는 랩이라 명세의 나머지는 뺐고, 실제 MCP 서버로 쓸 수 없다.
 

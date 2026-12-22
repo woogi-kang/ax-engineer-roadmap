@@ -1,6 +1,6 @@
 # Lab 09 · AX Desk `v0.9` — AI Gateway, 한국어 PII 마스킹 및 RBAC 캐시
 
-> 대응 강의: [09강 · 기업 환경과 보안](https://axroadmap.com/ax/enterprise/) (Tier 2 · Engineering Track)
+> 대응 강의: [기업 환경과 보안](https://axroadmap.com/ax/enterprise/) (Tier 2 · Engineering Track)
 
 ## 목표
 
@@ -23,17 +23,23 @@ AX Desk 기업용 AI Gateway 미들웨어를 구현한다. 한국어 민감 정�
    - 어제 `finance` 팀에서 조회해 캐시된 응답이라도, 오늘 `sales` 팀으로 이동한 직원은 절대 읽을 수 없으며 `status="HOLD"`(`rbac_denied`)를 반환한다.
    - 이 랩은 캐시 만료(TTL)와 삭제를 구현하지 않는다. 실제 서비스에서는 원문이나 문서 권한이 바뀔 때 관련 답을 지우고 보관 시간을 정한다.
 5. **Append-Only 구조화 감사 로그 (`AuditTrail`)**
-   - 처리 시각, `request_id`, `policy_version`, 판정 결과(`ALLOWED` / `BLOCKED` / `HOLD`), 사유, 마스킹 건수, 캐시 히트 여부만 기록한다.
+   - 처리 시각, `request_id`, `policy_version`, 요청자의 역할(`role_snapshot`), 판정 결과(`ALLOWED` / `BLOCKED` / `HOLD`), 사유, 마스킹 건수, 캐시 히트 여부만 기록한다.
    - 원문 질의, 마스킹 전 PII, 인증 토큰은 어떤 경우에도 감사 로그에 남기지 않는다.
+
+6. **이 랩이 검사하지 않는 것**
+   - 정해진 모양이 아닌 PII(하이픈 없는 주민번호·계좌번호, `+82`나 점으로 적은 전화번호, 이름, 주소), 모델이 만든 답, 검색 문단, 앱에 붙은 수집기가 따로 보내는 전송은 막지 못한다. 외부로 보낼 필드를 먼저 고르고, 실제 송출은 방화벽이나 프록시의 허용 목록으로 막는다.
 
 ## 실행 방법
 
+레퍼런스 구현(`solution`)은 테스트 14개를 모두 통과한다.
+
 ```bash
 cd labs
-
-# 1) 레퍼런스 구현(solution) 검증 (14개 테스트 통과)
 pytest 09-enterprise-security/tests
+```
 
-# 2) 직접 구현(starter) 검증 — TODO를 채워 테스트를 하나씩 통과시킨다
+직접 구현할 때는 `starter`의 TODO를 채우며 같은 테스트를 하나씩 통과시킨다. `labs` 폴더에서 실행한다.
+
+```bash
 AX_LAB_TARGET=starter pytest 09-enterprise-security/tests
 ```

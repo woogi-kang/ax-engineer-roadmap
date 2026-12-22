@@ -26,9 +26,19 @@ const docs: Doc[] = [
   { id: "SEC-01", title: "외부 AI 전송 금지", readers: ["staff", "support", "finance", "hr"], from: "2026-01-01", until: null, x: 0.72, y: 0.86 },
 ];
 
+// 가까이 모인 점은 이름표를 다른 쪽에 놓아요. 적지 않은 점은 오른쪽에 놓아요.
+const labelAt: Record<string, { dx: number; dy: number; anchor: "start" | "middle" | "end" }> = {
+  "TR-01": { dx: 0, dy: 18, anchor: "middle" },
+  "TR-03": { dx: -8, dy: 0, anchor: "end" },
+  "TR-05": { dx: 8, dy: 0, anchor: "start" },
+  "TR-06": { dx: 8, dy: 8, anchor: "start" },
+  "FIN-01": { dx: -8, dy: 10, anchor: "end" },
+  "RET-01": { dx: -8, dy: 4, anchor: "end" },
+};
+
 const queries = [
-  { label: "국내 출장 식비는 하루 얼마까지예요?", x: 0.21, y: 0.28 },
-  { label: "마감일 지난 영수증은 어떻게 정산해요?", x: 0.54, y: 0.58 },
+  { label: "국내 출장 식비는 하루 얼마까지예요?", x: 0.21, y: 0.28, dx: 2, dy: -14, anchor: "start" as const },
+  { label: "마감일 지난 영수증은 어떻게 정산해요?", x: 0.54, y: 0.58, dx: -7, dy: -8, anchor: "end" as const },
 ];
 
 const roles = [
@@ -81,7 +91,7 @@ export default function VectorRag() {
   }
 
   const sx = (x: number) => 20 + x * 360;
-  const sy = (y: number) => 14 + y * 252;
+  const sy = (y: number) => 14 + y * 360; // 가로와 같은 비율이라 그림의 길이가 목록의 거리와 맞아요.
 
   return (
     <div className={styles.visual}>
@@ -129,24 +139,25 @@ export default function VectorRag() {
         </div>
       </div>
 
-      <svg className={styles.map} viewBox="0 0 400 280" role="img" aria-label="문서와 질문의 가상 2차원 위치">
-        <rect x="1" y="1" width="398" height="278" rx="10" className={styles.frame} />
+      <svg className={styles.map} viewBox="0 0 400 350" role="img" aria-label="문서와 질문의 가상 2차원 위치">
+        <rect x="1" y="1" width="398" height="348" rx="10" className={styles.frame} />
         {candidates.map((r) => (
           <line key={r.doc.id} x1={sx(query.x)} y1={sy(query.y)} x2={sx(r.doc.x)} y2={sy(r.doc.y)}
             className={keptIds.has(r.doc.id) ? styles.linkOk : styles.linkCut} />
         ))}
         {docs.map((d) => {
+          const at = labelAt[d.id] ?? { dx: 8, dy: 4, anchor: "start" as const };
           const state = keptIds.has(d.id) ? "kept" : shownIds.has(d.id) ? "cut" : "idle";
           return (
             <g key={d.id} data-state={state} className={styles.dot}>
-              <circle cx={sx(d.x)} cy={sy(d.y)} r={state === "idle" ? 4 : 6} />
-              <text x={sx(d.x) + 8} y={sy(d.y) + 4}>{d.id}</text>
+              <circle cx={sx(d.x)} cy={sy(d.y)} r={state === "idle" ? 4 : 5} />
+              <text x={sx(d.x) + at.dx} y={sy(d.y) + at.dy} textAnchor={at.anchor}>{d.id}</text>
             </g>
           );
         })}
         <g className={styles.query}>
-          <rect x={sx(query.x) - 6} y={sy(query.y) - 6} width="12" height="12" transform={`rotate(45 ${sx(query.x)} ${sy(query.y)})`} />
-          <text x={sx(query.x) - 8} y={sy(query.y) - 12} textAnchor="end">질문</text>
+          <rect x={sx(query.x) - 4} y={sy(query.y) - 4} width="8" height="8" transform={`rotate(45 ${sx(query.x)} ${sy(query.y)})`} />
+          <text x={sx(query.x) + query.dx} y={sy(query.y) + query.dy} textAnchor={query.anchor}>질문</text>
         </g>
       </svg>
 

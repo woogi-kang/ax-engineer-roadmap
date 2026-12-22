@@ -50,7 +50,7 @@ class SettlementReport:
 
 @dataclass(frozen=True)
 class PipelineResult:
-    status: str  # "PUBLISHED" | "DEFERRED" | "FAILED_DLQ"
+    status: str  # "PUBLISHED" | "DEFERRED" | "SUPERSEDED" | "FAILED_DLQ"
     published: bool
     from_cache: bool
     reason: str | None
@@ -90,6 +90,8 @@ class SettlementPipeline:
            to prevent TOCTOU races between concurrent triggers.
            Check settlement_runs by batch.idempotency_key where status="PUBLISHED".
            If found -> return cached SettlementReport with published=False, from_cache=True, reason="idempotent_cache_hit".
+           Otherwise, if published_reports already holds a newer revision for this report_date
+           -> return SUPERSEDED (published=False, reason="newer_revision_published", report=None).
         3. Filter orders to o.business_date == batch.report_date.
            If len(date_orders) != batch.expected_row_count -> write DLQ ("row_count_mismatch") and return FAILED_DLQ.
         4. Group date_orders by order_id:

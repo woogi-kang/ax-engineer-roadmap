@@ -1,6 +1,6 @@
 # Lab 03 · AX Desk `v0.3` — 멱등성·DLQ·원본 대조 기반 일일 정산 파이프라인
 
-> 대응 강의: [03강 · 신뢰할 수 있는 자동화 파이프라인](https://axroadmap.com/ax/automation/) (Tier 2 · Engineering Track)
+> 대응 강의: [업무 자동화](https://axroadmap.com/ax/automation/) (Tier 2 · Engineering Track)
 
 ## 목표
 
@@ -14,6 +14,8 @@
 2. **SQLite 기반 멱등성 (`idempotency_key = f"{report_date}:rev{revision}"`)**
    - 스케줄(09:10)과 웹훅(09:12)이 같은 `(report_date, revision)`으로 두 번 들어오면, 첫 번째 요청만 `published_reports`에 기록하고 `published=True`를 반환한다.
    - 두 번째 요청은 DB에서 캐시된 보고서를 읽어 `published=False`, `from_cache=True`, `reason="idempotent_cache_hit"`를 반환한다.
+   - 조회와 저장을 `BEGIN IMMEDIATE` 트랜잭션 하나로 묶는다. 두 트리거가 동시에 와도 하나만 발행하고 나머지는 캐시를 받는다.
+   - 더 높은 정정본이 이미 발행된 날짜에 옛 정정본이 늦게 도착하면 `status="SUPERSEDED"`, `published=False`, `reason="newer_revision_published"`를 반환하고 저장된 보고서를 그대로 둔다.
 3. **영업일 필터링 및 원본 행 수 검증 (`row_count_mismatch`)**
    - `order.business_date == batch.report_date`인 행만 집계 대상으로 삼는다.
    - 필터링된 행 수가 `batch.expected_row_count`와 다르면 발행을 중단하고 `dlq_events`에 `reason="row_count_mismatch"`를 기록한다.
@@ -26,7 +28,7 @@
 
 ## 통과 기준
 
-- `pytest 03-reliable-automation/tests` 전체 통과 (8개 테스트)
+- `pytest 03-reliable-automation/tests` 전체 통과 (9개 테스트)
 - 마감 미완료 보류 → 마감 완료 정상 발행 → 중복 트리거 캐시 반환 → 정정본(`revision=2`) 충돌 시 DLQ 격리 및 `revision=1` 보존 검증
 - 취소 주문 제외, 타 영업일 행 제외, 행 수 불일치 및 원장 합계 불일치 DLQ 격리 검증
 
