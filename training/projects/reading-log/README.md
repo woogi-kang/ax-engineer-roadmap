@@ -215,7 +215,7 @@ JSON을 붙여 넣으면 키에 큰따옴표가 붙어 있어요. TypeScript에�
 1. `mkdir -p ~/book-server/api`로 서버 폴더를 만들고 `books.json`을 `api` 폴더에 넣어요.
 2. `~/book-server`에서 `uv run python -m http.server 8000`을 켜고, 브라우저로 `http://localhost:8000/api/books.json`을 먼저 열어요.
 3. `src/data/book.ts`에서 `books` 배열을 지우고 `Book` 타입만 남겨요. 책 정보는 이제 서버 파일 한 곳에만 있어요.
-4. `BookList`의 `books`를 `useState<Book[]>([])`로 바꾸고, `useEffect(..., [])` 안에 `async function loadBooks()`를 만들어 `fetch("/api/books.json")`과 `await res.json()`으로 받아 와요.
+4. `BookList`의 `books`를 `useState<Book[]>([])`로 바꾸고, `useEffect(..., [])` 안에 `async function loadBooks()`를 만들어 `fetch("/api/books.json", { cache: "no-cache" })`와 `await res.json()`으로 받아 와요.
 5. `vite.config.ts`의 `defineConfig` 안에 `server.proxy`로 `"/api"`를 `"http://localhost:8000"`에 넘겨요.
 6. `loading`(`useState(true)`)과 `error`(`useState<string | null>(null)`) state를 더해요. `loadBooks` 안의 `await` 둘레를 `try` `catch` `finally`로 감싸고, `res.ok`가 아니면 `throw new Error(...)`로 `catch`에 보내요. `catch`에서는 `setError("책 목록을 불러오지 못했어요")`, `setLoading(false)`는 `finally`에 한 번만 적어요.
 7. 화면을 세 갈래로 나눠요. 기다리는 중에는 `책 목록을 불러오는 중이에요`, 오류면 오류 글과 `다시 시도` 버튼, 오류가 없으면 `n권`과 카드예요.
@@ -224,10 +224,11 @@ JSON을 붙여 넣으면 키에 큰따옴표가 붙어 있어요. TypeScript에�
 
 **꼭 지킬 것**
 - 주소는 `http://localhost:8000/...`이 아니라 `"/api/books.json"`으로 부르고, 8000번으로 넘기는 일은 `vite.config.ts`의 proxy가 맡아요.
+- `fetch`에 붙인 `{ cache: "no-cache" }`는 빼지 않아요. 브라우저가 받아 둔 답이 있어도 바뀌었는지 서버에 먼저 묻게 하는 설정이에요. 없으면 서버를 꺼도 받아 둔 책 10권이 그대로 나올 수 있어요.
 - `src/data/book.ts`에는 `Book` 타입만 남겨요.
 
 **완료 기준**
-- `http://localhost:8000/api/books.json`에 책 10권 JSON이 보이고, 앱을 새로고침하면 서버 터미널에 `"GET /api/books.json HTTP/1.1" 200 -` 줄이 찍혀요.
+- `http://localhost:8000/api/books.json`에 책 10권 JSON이 보여요. 앱이 책을 처음 받으면 서버 터미널에 `"GET /api/books.json HTTP/1.1" 200 -` 줄이 찍히고, 새로고침하면 번호가 `304`인 줄이 찍혀요. `304`는 파일이 그대로라서 내용을 다시 보내지 않았다는 뜻이에요.
 - 앱에 `책 목록을 불러오는 중이에요`가 잠깐 보인 뒤 `10권`과 카드 10장이 나와요.
 - 서버를 끄고 새로고침하면 `책 목록을 불러오지 못했어요`와 `다시 시도`가 나오고, 카드와 `n권`은 보이지 않아요.
 - 서버를 켜고 `다시 시도`를 누르면 오류 글이 사라지고 `10권`이 돌아와요.
@@ -238,7 +239,7 @@ JSON을 붙여 넣으면 키에 큰따옴표가 붙어 있어요. TypeScript에�
 
 <details><summary>힌트</summary>
 
-Console에 `Unexpected token '<'`가 나오면 `proxy`가 없어서 앱의 HTML이 온 거예요. `useEffect(async () => ...)`처럼 effect 함수에 바로 `async`를 붙이지 말고, 안에 함수를 만들어 불러요. `try`를 `loadBooks();`를 부르는 바깥에 두면 `catch`가 불리지 않아요. 다시 시도할 때 오류 글과 카드가 같이 보이면 `loadBooks` 맨 앞에서 `setError(null)`을 불렀는지 봐요.
+Console에 `Unexpected token '<'`가 나오면 `proxy`가 없어서 앱의 HTML이 온 거예요. 서버를 껐는데도 카드가 그대로 나오면 `fetch`에 `{ cache: "no-cache" }`를 붙였는지 봐요. `useEffect(async () => ...)`처럼 effect 함수에 바로 `async`를 붙이지 말고, 안에 함수를 만들어 불러요. `try`를 `loadBooks();`를 부르는 바깥에 두면 `catch`가 불리지 않아요. 다시 시도할 때 오류 글과 카드가 같이 보이면 `loadBooks` 맨 앞에서 `setError(null)`을 불렀는지 봐요.
 
 </details>
 
@@ -351,7 +352,7 @@ function BookList({ doneIds, onToggle }: BookListProps) {
       setLoading(true);
       setError(null);
       try {
-        const res = await fetch("/api/books.json");
+        const res = await fetch("/api/books.json", { cache: "no-cache" });
         if (!res.ok) {
           throw new Error(`서버 응답 오류: ${res.status}`);
         }
@@ -492,7 +493,7 @@ export default defineConfig({
 
 `Header.tsx`와 `book.ts`는 [solution](./solution) 폴더에서 봐요.
 
-이 답안으로 실제로 `npm run build`를 친 결과예요. 이 기록은 Node.js 22와 Vite 8.4.4로 돌렸어요. 수업의 Node.js 26에서는 판 번호와 시간이 조금 다르고, 파일 이름 뒤의 글자는 사람마다 달라요.
+이 답안으로 실제로 `npm run build`를 친 결과예요. 이 기록은 Node.js 26과 Vite 8.4.5로 돌렸어요. 판 번호와 시간, 파일 이름 뒤의 글자는 사람마다 달라요.
 
 ```text
 $ npm run build
@@ -500,25 +501,30 @@ $ npm run build
 > reading-log@0.0.0 build
 > tsc -b && vite build
 
-vite v8.4.4 building client environment for production...
+vite v8.4.5 building client environment for production...
 transforming...
 ✓ 19 modules transformed.
 rendering chunks...
 computing gzip size...
 dist/index.html                   0.46 kB │ gzip:  0.29 kB
 dist/assets/index-rffEIk53.css   10.89 kB │ gzip:  2.85 kB
-dist/assets/index-DV-qBym4.js   221.70 kB │ gzip: 69.53 kB
+dist/assets/index-5xrGkvWg.js   221.72 kB │ gzip: 69.54 kB
 
-✓ built in 130ms
+✓ built in 489ms
 ```
 
-서버 쪽 터미널이에요. 켜면 첫 줄이 나오고, `/api/books.json` 요청이 Vite proxy를 거쳐 올 때마다 요청 줄이 하나씩 찍혀요.
+서버 쪽 터미널이에요. 켜면 첫 줄이 나오고, `/api/books.json` 요청이 Vite proxy를 거쳐 올 때마다 요청 줄이 하나씩 찍혀요. 앱을 처음 열었을 때와 새로고침했을 때 두 줄씩이에요. 개발 중에는 StrictMode가 effect를 한 번 더 실행해서 그래요.
 
 ```text
 $ uv run python -m http.server 8000
-Serving HTTP on 0.0.0.0 port 8000 (http://0.0.0.0:8000/) ...
-127.0.0.1 - - [20/Dec/2026 10:43:51] "GET /api/books.json HTTP/1.1" 200 -
+Serving HTTP on :: port 8000 (http://[::]:8000/) ...
+::1 - - [22/Dec/2026 22:27:29] "GET /api/books.json HTTP/1.1" 200 -
+::1 - - [22/Dec/2026 22:27:29] "GET /api/books.json HTTP/1.1" 304 -
+::1 - - [22/Dec/2026 22:27:32] "GET /api/books.json HTTP/1.1" 304 -
+::1 - - [22/Dec/2026 22:27:32] "GET /api/books.json HTTP/1.1" 304 -
 ```
+
+맥에서 돌린 기록이에요. 컴퓨터에 따라 `::`는 `0.0.0.0`, `::1`은 `127.0.0.1`로 나와요.
 
 서버를 끈 채로 `/api/books.json`을 부르면 `npm run dev`를 켠 터미널에 이렇게 찍혀요. 앱은 502 응답을 받아 오류 안내를 보여 줘요.
 
