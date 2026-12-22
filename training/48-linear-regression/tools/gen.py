@@ -536,7 +536,7 @@ o.append(caption("어느 선이 가장 잘 맞는지 계산해서 하나로 정�
 W("why", o, "데이터 분석 3강에서 만든 오피스텔 시세 200건이에요. 이 점들 위에 자를 대고 직선을 그어 보라고 하면 사람마다 조금씩 다른 선을 그어요. 가, 나, 다 세 사람의 선처럼요. 어느 선이 가장 잘 맞는지 말로는 정하기 어려워요. 머신러닝 모델은 가장 잘 맞는다는 기준을 숫자로 정해 두고, 계산해서 선 하나를 골라요. 빨간 선이 오늘 모델이 고를 선이에요. 이 선이 있으면 처음 보는 면적의 가격도 읽을 수 있어요. 점과 빨간 선은 office.csv로 그렸어요.", ("p1", "왜 필요한가"))
 
 o = [sec("big")] + head(EB1, "데이터 분석 3강은 그래프와 연습 데이터, 오늘은 학습과 채점이에요", K1)
-ST5 = [("표 준비", "pandas", "45, 46", GRAY, False), ("그래프로 보기", "matplotlib", "47", GRAY, False), ("연습 데이터", "NumPy 난수", "47", GRAY, False), ("학습하고 예측", "scikit-learn", "48", K2, True), ("채점", "scikit-learn", "48", K3, True)]
+ST5 = [("표 준비", "pandas", "데이터 분석 1, 2강", GRAY, False), ("그래프로 보기", "matplotlib", "데이터 분석 3강", GRAY, False), ("연습 데이터", "NumPy 난수", "데이터 분석 3강", GRAY, False), ("학습하고 예측", "scikit-learn", "1강", K2, True), ("채점", "scikit-learn", "1강", K3, True)]
 BW, GAP_, Y0 = 280, 77, 300
 BH5 = 430
 for i, (h_, lib, ch, c_, on) in enumerate(ST5):
@@ -552,7 +552,7 @@ for i, (h_, lib, ch, c_, on) in enumerate(ST5):
 o.append(f'<div data-build-in="fade order 3" style="position:absolute;left:{96 + 3 * (BW + GAP_) - 20}px;top:{Y0 - 30}px;width:{2 * BW + GAP_ + 40}px;height:{BH5 + 110}px;border-radius:26px;border:4px solid {K2};"></div>')
 o.append(label(96 + 3 * (BW + GAP_) - 20, Y0 - 76, "오늘", K2, 30, fade(3)))
 o.append(caption("정답(450, 5000)을 알고 만든 데이터라서 모델이 얼마나 가깝게 찾았는지 바로 맞춰 볼 수 있어요.", 920, 4))
-W("big", o, "머신러닝 기초 수업의 다섯 단계를 다시 봐요. 데이터 분석 1강과 2강에서 표를 준비했고, 3강에서 그래프를 그리고 연습 데이터를 만들었어요. 오늘은 마지막 두 단계예요. scikit-learn으로 모델을 학습해서 예측하고, 그 예측이 얼마나 맞는지 채점해요. 데이터 분석 3강에서 가격을 면적 곱하기 450 더하기 5000으로 만들었으니, 모델이 찾은 숫자를 정답과 바로 비교할 수 있어요.")
+W("big", o, "첫 모델을 만들기까지의 다섯 단계를 다시 봐요. 데이터 분석 1강과 2강에서 표를 준비했고, 3강에서 그래프를 그리고 연습 데이터를 만들었어요. 오늘은 마지막 두 단계예요. scikit-learn으로 모델을 학습해서 예측하고, 그 예측이 얼마나 맞는지 채점해요. 데이터 분석 3강에서 가격을 면적 곱하기 450 더하기 5000으로 만들었으니, 모델이 찾은 숫자를 정답과 바로 비교할 수 있어요.")
 
 o = [sec("wxb")] + head(EB1, "직선 하나는 숫자 두 개, 기울기 w와 절편 b로 정해져요", K1)
 o.append(strip_code(96, 200, 1728, 130, [("가격 = ", W_, None), ("w", "#F2C46D", "f-w"), (" × 면적 + ", W_, None), ("b", "#8FD8DE", "f-b")], 52))
@@ -573,7 +573,7 @@ W("wxb", o, "직선은 숫자 두 개만 알면 그릴 수 있어요. 기울기 
 
 o = [sec("sklearn")] + head(EB1, "scikit-learn은 머신러닝 모델을 모아 둔 패키지예요", K1)
 o += plain_rows(96, 210, 1728, [("설치할 때", "uv add scikit-learn", "패키지 이름 그대로"), ("불러올 때", "import sklearn", "줄여 쓴 이름. 짧게 sklearn으로 불러요")], [300, 620, 760], 1, 100, ["", "적는 이름", "메모"], 34, mono_cols=(1,))
-DRW = [("linear_model", "직선 모델", "LinearRegression", K2, True), ("metrics", "채점 함수", "mean_absolute_error ...", K3, True), ("tree", "나무 모델", "다음 수업", GRAY, False), ("neighbors", "이웃 모델", "다음 수업", GRAY, False)]
+DRW = [("linear_model", "직선 모델", "LinearRegression", K2, True), ("metrics", "채점 함수", "mean_absolute_error ...", K3, True), ("neighbors", "이웃 모델", "머신러닝 기초 5강", GRAY, False), ("tree", "나무 모델", "이 과목에서는 안 써요", GRAY, False)]
 BX0, BY0 = 96, 520
 o.append(f'<div data-build-in="rise order 2" style="position:absolute;left:{BX0}px;top:{BY0}px;width:1728px;height:360px;border-radius:22px;border:3px solid {INK};background:#FFFFFF"></div>')
 o.append(label(BX0 + 30, BY0 + 20, "sklearn", INK, 32, rise(2), True))
@@ -583,7 +583,7 @@ for i, (m, k, c, col, on) in enumerate(DRW):
              + p(f"font-family:{MONO};font-size:30px;font-weight:700;color:{col}", e(m)) + p(f"font-size:28px;font-weight:700;color:{INK if on else GRAY}", e(k))
              + p(f"font-family:{MONO};font-size:{22 if on else 24}px;color:{SUB if on else GRAY};white-space:nowrap", e(c)) + '</div>')
 o.append(caption("오늘은 linear_model과 metrics 두 서랍만 열어요.", 930, 4))
-W("sklearn", o, "scikit-learn은 머신러닝 모델과 채점 함수를 모아 둔 파이썬 패키지예요. 설치할 때는 scikit-learn이라고 적고, 코드에서 불러올 때는 줄인 이름 sklearn으로 적어요. 이름이 달라서 처음에 많이 헷갈려요. 패키지 안에는 모듈이 서랍처럼 나뉘어 있어요. 직선 모델은 linear_model 서랍에, 채점 함수는 metrics 서랍에 있어요. 나무 모델이나 이웃 모델 같은 다른 서랍도 있지만 다음 수업에서 봐요. 어느 서랍의 모델이든 만들기, fit, predict 세 줄로 쓰는 방법이 같아서 오늘 익힌 모양을 그대로 써요.")
+W("sklearn", o, "scikit-learn은 머신러닝 모델과 채점 함수를 모아 둔 파이썬 패키지예요. 설치할 때는 scikit-learn이라고 적고, 코드에서 불러올 때는 줄인 이름 sklearn으로 적어요. 이름이 달라서 처음에 많이 헷갈려요. 패키지 안에는 모듈이 서랍처럼 나뉘어 있어요. 직선 모델은 linear_model 서랍에, 채점 함수는 metrics 서랍에 있어요. 이웃 모델이 든 neighbors 서랍은 머신러닝 기초 5강에서 열어요. 나무 모델 서랍도 있지만 이 과목에서는 안 써요. 어느 서랍의 모델이든 만들기, fit, predict 세 줄로 쓰는 방법이 같아서 오늘 익힌 모양을 그대로 써요.")
 
 # ---------- minimal example ----------
 o = [sec("min")] + head(EB1, "가장 짧은 학습: 만들고, 문제와 정답을 넣고, fit", K1)
@@ -682,14 +682,15 @@ o.append(arrow(140, K2, WIPE(2), f"position:absolute;left:640px;top:{FY + 130}px
 MX = 830
 o.append(f'<div style="position:absolute;left:{MX}px;top:{FY - 20}px;width:520px;height:340px;border-radius:24px;border:4px solid {K2};background:#FFFFFF"></div>')
 o.append(label(MX + 30, FY + 4, "model", K2, 30, "", True))
-o.append(p(f"position:absolute;left:{MX + 30}px;top:{FY + 70}px;width:460px;font-size:28px;line-height:1.5;color:{SUB}", "선을 조금씩 바꿔 보며 오차가 가장 작은 w와 b를 계산해요", rise(2)))
+o.append(p(f"position:absolute;left:{MX + 30}px;top:{FY + 70}px;width:460px;font-size:28px;line-height:1.5;color:{SUB}", "오차 제곱 합이 가장 작은 w와 b를 한 번에 계산해요", rise(2)))
 o.append(vbox(MX + 30, FY + 190, 220, 100, "w = ?", "#C9CED8", "#F6F5F1", 32, "", True))
 o.append(vbox(MX + 270, FY + 190, 220, 100, "b = ?", "#C9CED8", "#F6F5F1", 32, "", True))
 o.append(vbox(MX + 30, FY + 190, 220, 100, "465.67", K2, K2BG, 34, rise(3)))
 o.append(vbox(MX + 270, FY + 190, 220, 100, "4727.98", K3, K3BG, 34, rise(3) + DELAY(150)))
 o.append(note(1420, FY - 10, 400, "fit은 '맞추다'예요. 점들에 선을 맞춰요.", INK, 30, fade(4)))
 o.append(note(1420, FY + 150, 400, "순서를 바꿔 fit(y, X)로 쓰면 오류가 나요. 정답이 한 줄이어야 해서예요.", SUB, 26, fade(4)))
-W("fit", o, "fit이 학습하는 함수예요. 영어로 맞추다라는 뜻이라 점들에 직선을 맞춘다고 기억해요. 괄호 안 순서가 정해져 있어요. 첫째 자리에 문제 X, 둘째 자리에 정답 y를 넣어요. 파이썬 프로그래밍 9강에서 배운 위치 인자라서 이름 없이 순서로 짝이 정해져요. 바꿔 적으면 첫째 자리에 한 줄이 들어가서 오류가 나요. 5파트에서 그 오류 메시지를 봐요. fit을 실행하면 모델이 안에서 직선을 조금씩 바꿔 보며 오차가 가장 작은 w와 b를 계산해서 자기 안에 저장해요. 빈칸이었던 자리에 465.67과 4727.98이 들어가요. 표의 숫자는 office.head()의 앞 세 줄을 줄여 적었어요.")
+o.append(note(MX, FY + 350, 994, "조금씩 고쳐 가며 찾는 방법도 있어요. 그 방법은 2강(경사 하강법)에서 봐요.", GRAY, 26, fade(4)))
+W("fit", o, "fit이 학습하는 함수예요. 영어로 맞추다라는 뜻이라 점들에 직선을 맞춘다고 기억해요. 괄호 안 순서가 정해져 있어요. 첫째 자리에 문제 X, 둘째 자리에 정답 y를 넣어요. 파이썬 프로그래밍 9강에서 배운 위치 인자라서 이름 없이 순서로 짝이 정해져요. 바꿔 적으면 첫째 자리에 한 줄이 들어가서 오류가 나요. 5파트에서 그 오류 메시지를 봐요. fit을 실행하면 모델이 오차 제곱 합이 가장 작은 w와 b를 한 번에 계산해서 자기 안에 저장해요. 선을 조금씩 고쳐 가며 찾는 방법은 다음 강의에서 봐요. LinearRegression은 그렇게 하지 않아요. 빈칸이었던 자리에 465.67과 4727.98이 들어가요. 표의 숫자는 office.head()의 앞 세 줄을 줄여 적었어요.")
 
 o = [sec("best")] + head(EB2, "가장 잘 맞는 직선은 오차를 제곱해서 더한 값이 가장 작은 선이에요", K2)
 idx = [51, 31, 4, 99, 1, 64, 2, 120, 60, 7]
@@ -872,10 +873,10 @@ W("metrics", o, "채점 함수 넷은 괄호 안 순서가 같아요. 첫째 자
 
 o = [sec("compare4")] + head(EB3, "점수 넷 한눈에: 작을수록 좋은 셋과 클수록 좋은 하나", K3)
 C4 = [("MAE", "|오차|의 평균", "2,510", "만 원", "작을수록 좋아요", "평균 얼마나 틀리나"), ("MSE", "오차²의 평균", "17,697,259", "만 원²", "작을수록 좋아요", "모델끼리 비교할 때"),
-      ("RMSE", "√MSE", "4,207", "만 원", "작을수록 좋아요", "큰 실수를 더 크게 볼 때"), ("R²", "1 - 모델 오차 / 평균 오차", "0.80", "없음", "1에 가까울수록 좋아요", "같은 데이터로 모델 비교")]
-o += plain_rows(96, 220, 1728, C4, [150, 440, 270, 140, 330, 300], 1, 118, ["점수", "계산", "오늘 값", "단위", "좋은 방향", "언제 봐요"], 30, mono_cols=(0, 2))
+      ("RMSE", "√MSE", "4,207", "만 원", "작을수록 좋아요", "큰 실수를 더 크게 볼 때"), ("R²", "1 - 모델 오차² 합 / 평균 오차² 합", "0.80", "없음", "1에 가까울수록 좋아요", "같은 데이터로 모델 비교")]
+o += plain_rows(96, 220, 1728, C4, [120, 490, 230, 130, 320, 330], 1, 118, ["점수", "계산", "오늘 값", "단위", "좋은 방향", "언제 봐요"], 30, mono_cols=(0, 2))
 o.append(caption("보통 MAE로 '얼마나 틀리나'를 말하고, R²로 '얼마나 설명하나'를 함께 적어요.", 900, 5))
-W("compare4", o, "오늘 본 점수 넷을 한 표로 모았어요. MAE, MSE, RMSE는 오차를 재는 점수라 작을수록 좋아요. R제곱만 클수록 좋고 1이 가장 좋아요. 단위도 달라요. MAE와 RMSE는 가격과 같은 만 원이고, MSE는 만 원의 제곱, R제곱은 단위가 없어요. R제곱은 같은 데이터로 배운 모델끼리 견줄 때 봐요. 사람에게 설명할 때는 MAE가 편해요. 평균 2,510만 원쯤 틀린다고 말할 수 있으니까요. RMSE가 MAE보다 많이 크면 크게 틀린 줄이 섞여 있다는 신호예요. 오늘도 4,207과 2,510으로 차이가 커요.")
+W("compare4", o, "오늘 본 점수 넷을 한 표로 모았어요. MAE, MSE, RMSE는 오차를 재는 점수라 작을수록 좋아요. R제곱만 클수록 좋고 1이 가장 좋아요. 단위도 달라요. MAE와 RMSE는 가격과 같은 만 원이고, MSE는 만 원의 제곱, R제곱은 단위가 없어요. R제곱은 모델의 오차 제곱 합을 평균만 찍을 때의 오차 제곱 합으로 나눠서 1에서 뺀 값이에요. 제곱하지 않은 오차로 계산하면 다른 숫자가 나와요. 같은 데이터로 배운 모델끼리 견줄 때 봐요. 사람에게 설명할 때는 MAE가 편해요. 평균 2,510만 원쯤 틀린다고 말할 수 있으니까요. RMSE가 MAE보다 많이 크면 크게 틀린 줄이 섞여 있다는 신호예요. 오늘도 4,207과 2,510으로 차이가 커요.")
 
 # ---------- part 4 ----------
 o = [sec("mask")] + head(EB4, "np.ones로 True 200개를 만들고 특이 매물만 False로", K4)
@@ -938,14 +939,14 @@ W("corr", o, "데이터 분석 3강에서 office의 상관계수가 0.90이라�
 # ---------- part 5 ----------
 o = [sec("e-1d")] + head(EB5, "fit에 X를 한 줄로 넣으면: Expected a 2-dimensional container", K5)
 CFS[0] = 26
-EC = ['model.fit(office["area"], office["price"])']
+EC = ['LinearRegression().fit(office["area"], office["price"])']
 EO = ["ValueError: Expected a 2-dimensional container but got <class 'pandas.Series'>", "instead. Pass a DataFrame containing a single row (i.e. single sample) or a", "single column (i.e. single feature) instead."]
 o += cell({"id": "c-e1", "lines": EC, "n": 5, "out": EO, "err": True}, 96, 210, 1700, sel="c-e1")
 o.append(underline(1, cx(96, "ValueError: ", True), cx(96, "ValueError: Expected a 2-dimensional container", True), oy(210, 1, 0) + LH() / 2 + 2, RED, 5))
 o.append(reading(96, 560, "2차원(표)이 와야 하는데 Series(한 줄)가 왔다는 뜻이에요. 열 하나짜리 DataFrame을 넣으래요.", INK, 2))
 o.append(fix(96, 680, 'model.fit(office["area"], ...)', 'model.fit(office[["area"]], ...)', 3, 32))
 o.append(note(96, 810, 1728, "fit(y, X)처럼 순서를 바꿔도 첫째 자리에 한 줄이 들어가서 같은 오류가 나요.", SUB, 28, fade(4)))
-W("e-1d", o, "가장 자주 나는 오류예요. fit 첫째 자리에 대괄호 한 겹으로 꺼낸 Series를 넣었어요. 메시지의 첫 줄을 읽으면 2차원 컨테이너, 곧 표가 와야 하는데 pandas Series가 왔다고 해요. 뒤에는 열 하나짜리 DataFrame을 넣으라고 알려 줘요. 고치는 법은 대괄호를 두 겹으로 바꾸는 거예요. fit의 X와 y 순서를 바꿔 적어도 첫째 자리에 한 줄이 들어가서 같은 오류가 나요. 메시지가 길면 첫 줄의 Expected 뒤만 읽어도 돼요. 오류 메시지는 화면 폭에 맞춰 세 줄로 나눠 적었어요." + REAL)
+W("e-1d", o, "가장 자주 나는 오류예요. 앞에서 학습한 model이 달라지지 않게 새 모델로 시험해요. fit 첫째 자리에 대괄호 한 겹으로 꺼낸 Series를 넣었어요. 메시지의 첫 줄을 읽으면 2차원 컨테이너, 곧 표가 와야 하는데 pandas Series가 왔다고 해요. 뒤에는 열 하나짜리 DataFrame을 넣으라고 알려 줘요. 고치는 법은 대괄호를 두 겹으로 바꾸는 거예요. fit의 X와 y 순서를 바꿔 적어도 첫째 자리에 한 줄이 들어가서 같은 오류가 나요. 메시지가 길면 첫 줄의 Expected 뒤만 읽어도 돼요. 오류 메시지는 화면 폭에 맞춰 세 줄로 나눠 적었어요." + REAL)
 
 o = [sec("e-pred")] + head(EB5, "predict(33)처럼 숫자만 넣으면: Expected 2D array, got scalar", K5)
 CFS[0] = 24
@@ -971,14 +972,14 @@ W("e-name", o, "표를 넣었는데 열 이름을 area가 아닌 size로 적으�
 
 o = [sec("e-notfit")] + head(EB5, "fit 전에 predict하면: is not fitted yet", K5)
 CFS[0] = 26
-NFC = ["from sklearn.linear_model import LinearRegression", "", "model = LinearRegression()", 'new = pd.DataFrame({"area": [33, 59]})', "model.predict(new)"]
+NFC = ["from sklearn.linear_model import LinearRegression", "", "empty = LinearRegression()", 'new = pd.DataFrame({"area": [33, 59]})', "empty.predict(new)"]
 NFO = ["NotFittedError: This LinearRegression instance is not fitted yet. Call 'fit' with", "appropriate arguments before using this estimator."]
 o += cell({"id": "c-e5", "lines": NFC, "n": 3, "out": NFO, "err": True}, 96, 200, 1700, sel="c-e5")
 o.append(underline(1, cx(96, "NotFittedError: This LinearRegression instance ", True), cx(96, "NotFittedError: This LinearRegression instance is not fitted yet", True), oy(200, 5, 0) + LH() / 2 + 2, RED, 5))
 o.append(reading(96, 610, "아직 학습(fit)하지 않은 모델이에요. 빈 모델에는 w와 b가 없어서 예측할 수 없어요.", INK, 2))
-o.append(fix(96, 710, "model.predict(new)", "model.fit(X, y)  # 먼저", 3, 32))
+o.append(fix(96, 710, "empty.predict(new)", "empty.fit(X, y)  # 먼저", 3, 32))
 o.append(note(96, 830, 1728, "노트북을 다시 열면 모델도 처음부터예요. 맨 위 셀부터 차례로 실행해요.", SUB, 28, fade(4)))
-W("e-notfit", o, "모델을 만들자마자 predict하면 NotFittedError가 나요. 이 LinearRegression 객체는 아직 학습되지 않았으니 fit을 먼저 부르라는 뜻이에요. 2파트에서 본 빈 모델 그림처럼 기울기와 절편 자리가 비어 있어서 계산할 수 없어요. 노트북을 껐다 켜거나 커널을 다시 시작하면 변수가 모두 사라지니 모델도 다시 학습해야 해요. 맨 위 셀부터 차례로 실행하면 돼요." + NEW1 + REAL)
+W("e-notfit", o, "모델을 만들자마자 predict하면 NotFittedError가 나요. model이라는 이름을 다시 쓰면 앞에서 학습한 모델이 사라지니, 여기서는 empty라는 이름을 썼어요. 이 LinearRegression 객체는 아직 학습되지 않았으니 fit을 먼저 부르라는 뜻이에요. 2파트에서 본 빈 모델 그림처럼 기울기와 절편 자리가 비어 있어서 계산할 수 없어요. 노트북을 껐다 켜거나 커널을 다시 시작하면 변수가 모두 사라지니 모델도 다시 학습해야 해요. 맨 위 셀부터 차례로 실행하면 돼요." + NEW1 + REAL)
 
 o = [sec("e-mask")] + head(EB5, "수업 코드의 함정: normal 자리에 special을 넣으면 R²가 -2.55", K5)
 CFS[0] = 24
@@ -1005,7 +1006,7 @@ Q2T = cbot(196, 3) + 30
 o += cell({"id": "c-q", "lines": QC2, "n": 6}, 96, Q2T, 1100, sel="c-q")
 o.append(tag(cx(96, QC2[1]) + 30, ly(Q2T, 1), "평균 오차 2,510", K3, 2, 22))
 QV = [("25", "16370.0", "13860.0", "18880.0"), ("40", "23350.0", "20840.0", "25860.0"), ("60", "32670.0", "30160.0", "35180.0"), ("80", "41980.0", "39470.0", "44490.0")]
-o.append(df("q-t", 96 + 105, cbot(Q2T, 5) + 30, ["area", "예상 가격", "아래", "위"], QV, [120, 200, 200, 200], fs=30, rh=62, iw=40, attrs=rise(3),
+o.append(df("q-t", 96 + 105, cbot(Q2T, 5) + 30, ["area", "예상 가격", "아래", "위"], QV, [120, 200, 200, 200], fs=30, rh=54, iw=40, attrs=rise(3),
             cs={(i, 1): f"font-weight:700;color:{K6}" for i in range(4)}))
 RX = 1280
 QS = Plot(RX + 40, 260, 480, 520, (20, 85), (10000, 50000))
@@ -1013,8 +1014,13 @@ o += QS.axes("면적", "가격", (25, 40, 60, 80), (), 20)
 for a, pv, lo, hi in [(25, 16370, 13860, 18880), (40, 23350, 20840, 25860), (60, 32670, 30160, 35180), (80, 41980, 39470, 44490)]:
     o.append(QS.svg(f'<line x1="{QS.X(a):.0f}" y1="{QS.Y(lo):.0f}" x2="{QS.X(a):.0f}" y2="{QS.Y(hi):.0f}" stroke="{K6}" stroke-width="10" stroke-linecap="round" stroke-opacity="0.35"/><circle cx="{QS.X(a):.0f}" cy="{QS.Y(pv):.0f}" r="10" fill="{K6}"/>', rise(4)))
 o.append(QS.svg(QS.line(WFIT, BFIT, RED, 3, "10 8"), fade(4)))
-o.append(note(RX, 860, 560, "점이 예상 가격, 막대가 ±2,510 범위예요.", SUB, 26, fade(4)))
-W("x-quote", o, "부동산 중개소에서 면적별 견적표를 만든다고 해 봐요. 25, 40, 60, 80제곱미터를 표로 만들어 predict에 넣고, 결과를 새 열 예상 가격에 담아요. 숫자 하나만 주면 그대로 믿기 쉬우니 MAE만큼 아래와 위 범위도 같이 적어요. 평균 2,510만 원쯤 틀리는 모델이니까요. 40제곱미터는 23,350만 원이고 대략 20,840에서 25,860 사이예요. 오른쪽 그림은 표를 점과 막대로 그린 거예요. 범위 계산은 평균 오차를 쓴 간단한 방법이고, 정확한 예측 구간은 이 수업에서 다루지 않아요." + REAL, None)
+QC3 = ["print(((y - model.predict(X)).abs() <= mae).sum())"]
+Q3T = cbot(Q2T, 5) + 30 + 54 * 5 + 24
+o += cell({"id": "c-q3", "lines": QC3, "n": 7, "out": ["128"]}, 96, Q3T, 1100)
+o.append(tag(cx(96, "128", True) + 30, oy(Q3T, 1, 0), "200건 중 이 범위 안에 든 매물", RED, 5, 22))
+o.append(note(RX, 850, 560, "점이 예상 가격, 막대가 ±2,510 범위예요.", SUB, 26, fade(4)))
+o.append(note(RX, 910, 560, "막대는 한계가 아니에요. 학습에 쓴 200건 중 128건만 이 안에 들어요.", RED, 26, fade(5)))
+W("x-quote", o, "부동산 중개소에서 면적별 견적표를 만든다고 해 봐요. 25, 40, 60, 80제곱미터를 표로 만들어 predict에 넣고, 결과를 새 열 예상 가격에 담아요. 숫자 하나만 주면 그대로 믿기 쉬우니 MAE만큼 아래와 위 범위도 같이 적어요. 평균 2,510만 원쯤 틀리는 모델이니까요. 40제곱미터는 23,350만 원이고 평균만큼 틀린다고 보면 20,840에서 25,860 사이예요. 그런데 MAE는 평균이라 이 범위를 벗어나는 매물도 많아요. 마지막 셀로 세어 보면 학습에 쓴 200건 가운데 128건만 안에 들고 72건은 밖이에요. 견적서에 적을 때 가격이 이 밖으로 안 나간다고 말하면 안 돼요. 오른쪽 그림은 표를 점과 막대로 그린 거예요. 범위 계산은 평균 오차를 쓴 간단한 방법이고, 정확한 예측 구간은 이 수업에서 다루지 않아요." + REAL, None)
 
 o = [sec("x-find")] + head(EB6, "오차가 1만이 넘는 줄을 고르면 데이터 분석 3강의 특이 매물 5건이 나와요", K6)
 CFS[0] = 26
@@ -1054,7 +1060,7 @@ o.append(note(1150, 196 + 674 * 926 / 1380 + 20, 674, "세로축 1e6은 ×1,000,
 o.append(box(2, cx(96, "300채 R2: ", True) - 8, oy(186, 7, 0) - LH() / 2 - 2, tw("0.007") + 16, LH() + 4, RED, 4))
 o.append(box(3, cx(96, "10채 직선으로 300채: ", True) - 16, oy(H2T, 6, 1) - LH() / 2 - 2, tw("-0.85") + 24, LH() + 4, RED, 4))
 o.append(note(1150, 196 + 674 * 926 / 1380 + 80, 674, "데이터 분석 3강의 상관계수 0.08과 0.89를 제곱한 것과 같은 이야기예요. 골라낸 10채로 배운 빨간 직선은 300채에서 평균보다도 못해요.", INK, 26, fade(3)))
-W("x-house", o, "데이터 분석 3강에서 본 미국 집값 300채로도 학습해 봐요. 면적으로 가격을 예측하면 R제곱이 0.007이에요. 데이터 분석 3강에서 상관계수가 0.08이었으니 제곱하면 거의 0이죠. 파란 직선이 거의 누워 있어요. 이 데이터는 면적만으로는 가격을 설명할 수 없어요. 2015년 이후에 지은 10채만 골라서 학습하면 R제곱이 0.8로 좋아 보여요. 그런데 그 빨간 직선으로 300채 전체를 예측하면 마이너스 0.85, 평균만 찍는 것보다 못해요. 일부만 골라서 배운 모델은 전체에서 맞지 않을 수 있어요. 그래서 다음 수업에서는 학습용과 채점용 데이터를 나눠요. 이 노트북은 house와 small을 데이터 분석 3강처럼 먼저 만들었어요." + REAL + IMGN)
+W("x-house", o, "데이터 분석 3강에서 본 미국 집값 300채로도 학습해 봐요. 면적으로 가격을 예측하면 R제곱이 0.007이에요. 데이터 분석 3강에서 상관계수가 0.08이었으니 제곱하면 거의 0이죠. 파란 직선이 거의 누워 있어요. 이 데이터는 면적만으로는 가격을 설명할 수 없어요. 2015년 뒤에 짓고 범죄율이 45보다 낮은 10채만 골라서 학습하면 R제곱이 0.8로 좋아 보여요. 그런데 그 빨간 직선으로 300채 전체를 예측하면 마이너스 0.85, 평균만 찍는 것보다 못해요. 일부만 골라서 배운 모델은 전체에서 맞지 않을 수 있어요. 그래서 머신러닝 기초 4강에서는 학습용과 채점용 데이터를 나눠요. 이 노트북은 house와 small을 데이터 분석 3강처럼 먼저 만들었어요." + REAL + IMGN)
 
 # ---------- wrap up ----------
 o = [sec("trouble")] + head("정리", "막히면 출력의 마지막 줄을 봐요", RED)
@@ -1081,8 +1087,8 @@ for i, (k, d, c) in enumerate(CH):
     x, y = 96 + (i // 5) * 884, 190 + (i % 5) * 124
     o.append(f'<div style="position:absolute;left:{x}px;top:{y}px;width:844px;height:110px;display:flex;flex-direction:column;justify-content:center;gap:4px;border-bottom:2px solid {LINE}">'
              + p(f"font-size:26px;font-weight:700;color:{c}", e(k)) + p(f"font-family:{MONO};font-size:{24 if len(d) > 42 else 28}px;font-weight:700;color:{INK};white-space:pre", e(d)) + '</div>')
-o.append(p(f"position:absolute;left:96px;top:850px;width:1728px;font-size:32px;font-weight:700;line-height:1.5;color:{INK}", "만들고, fit(문제, 정답), predict(같은 모양 표), 채점(정답, 예측).<br>" + f'<span style="color:{GRAY}">다음: 학습용과 채점용 데이터를 나누고, 입력 열을 늘려 봐요.</span>'))
-W("cheatsheet", o, "오늘 쓴 코드를 한 장에 모았어요. 왼쪽은 학습과 예측, 오른쪽은 채점이에요. 순서는 네 박자예요. 모델을 만들고, fit에 문제와 정답을 넣고, predict에 학습 때와 같은 모양의 표를 넣고, 채점 함수에 정답과 예측을 넣어요. 다음 수업에서는 학습에 쓴 데이터와 채점에 쓰는 데이터를 나누고, 면적 말고 다른 열도 입력으로 넣어 봐요.")
+o.append(p(f"position:absolute;left:96px;top:850px;width:1728px;font-size:32px;font-weight:700;line-height:1.5;color:{INK}", "만들고, fit(문제, 정답), predict(같은 모양 표), 채점(정답, 예측).<br>" + f'<span style="color:{GRAY}">다음: 직선을 조금씩 고쳐 가며 찾는 경사 하강법(2강)이에요.</span>'))
+W("cheatsheet", o, "오늘 쓴 코드를 한 장에 모았어요. 왼쪽은 학습과 예측, 오른쪽은 채점이에요. 순서는 네 박자예요. 모델을 만들고, fit에 문제와 정답을 넣고, predict에 학습 때와 같은 모양의 표를 넣고, 채점 함수에 정답과 예측을 넣어요. 다음 강의에서는 직선을 조금씩 고쳐 가며 찾는 경사 하강법을 봐요. 입력 열을 늘리는 것은 3강, 학습용과 채점용 데이터를 나누는 것은 4강이에요.")
 
 # ---------- order and toc ----------
 want = ["cover", "toc", "setup", "read", "why", "big", "wxb", "sklearn", "min", "import", "model", "xy", "fit", "best", "coef", "predict", "draw", "ypred",
