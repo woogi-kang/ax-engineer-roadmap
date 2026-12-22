@@ -263,6 +263,7 @@ k.login(5678)
 | `AttributeError: 'VipCard' object has no attribute '_VipCard__stamps'` | 자식 틀에서 부모의 `__stamps`를 썼어요. 자식 안에서는 `_VipCard__stamps`로 바뀌어요 | 부모와 자식이 같이 쓰는 칸은 `self._stamps`로 둬요 |
 | `TypeError: 'int' object is not callable` | property에 괄호를 붙였어요 (`kim.stamps()`) | 괄호를 빼요 (`kim.stamps`) |
 | `AttributeError: property 'stamps' of 'Card' object has no setter` | setter 없는 property에 `=`로 넣었어요 | 바꿔야 하면 `@stamps.setter`나 `add()` 같은 메서드를 만들어요 |
+| `RecursionError: maximum recursion depth exceeded` | `@property`나 setter 안에서 `self.password`처럼 문 이름을 다시 불렀어요 | `self.__password`로 감춘 칸을 꺼내고 넣어요 |
 | 밖에서 `mypass.__password = 0`을 했는데 비밀번호가 그대로예요 | 클래스 밖에서는 이름이 안 바뀌어서 새 칸 `__password`가 하나 더 생겼어요 | `print(mypass.__dict__)`로 칸 이름을 확인하고 setter로 바꿔요 |
 | `_stamps`를 밖에서 바꿨는데 오류가 안 나요 | 밑줄 하나는 약속일 뿐이에요 | 밖에서는 메서드로만 바꿔요 |
 
