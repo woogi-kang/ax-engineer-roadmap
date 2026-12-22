@@ -2,8 +2,9 @@
 import { useEffect, useRef, useState } from "react";
 import { Play, RotateCcw, Square, GitCompareArrows, LoaderCircle, Check, TriangleAlert, Presentation } from "lucide-react";
 import Editor from "./Editor";
-import { norm, results } from "../../engines/compare.mjs";
+import { norm } from "../../engines/compare.mjs";
 import { engine, type Kind, type Status } from "./engine";
+import { results } from "../../engines/compare.mjs";
 
 export type ViewCell = { id: string; code: string; expect: string[]; page?: number; title?: string; diff?: string; err?: boolean; cut?: number };
 
