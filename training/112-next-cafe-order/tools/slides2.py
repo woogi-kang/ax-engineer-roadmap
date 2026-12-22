@@ -216,7 +216,7 @@ TR = [("not allowed to define inline \"use cache\"…", "actions.ts에 \"use ser
       ("장바구니 내용을 읽지 못했어요", "items가 JSON 배열이 아니에요", "JSON.stringify(...)"),
       ("장바구니가 비어 있어요 · 이름을 적어 주세요", "zod 검사에 걸렸어요", "담고 오기, 이름 적기"),
       ("모카는 지금 품절이에요", "담아 둔 메뉴가 품절", "빼고 다시 주문"),
-      ("주문했는데 장바구니가 그대로", "orderId나 useEffect가 없어요", "성공 때 orderId, clear()")]
+      ("주문했는데 장바구니가 그대로", "sendOrder가 clear()를 안 불러요", "orderId가 있으면 clear()")]
 rows_ = []
 for k, (a_, b_, c_) in enumerate(TR):
     rows_.append(f'<div style="height:104px;display:flex;flex-direction:row;align-items:center;border-top:2px solid {LINE}">'
@@ -231,7 +231,7 @@ RCP = [("폼으로 서버의 값을 바꿔요", "Server Action", "\"use server\"
        ("보낸 결과와 기다리는 중을 보여 줘요", "useActionState", "[state, formAction, pending]", ACT),
        ("브라우저의 배열을 폼에 실어요", "숨은 칸 + JSON.stringify", "서버에서 JSON.parse와 zod", ACT),
        ("가격과 품절은 서버가 정해요", "addOrder가 메뉴에서 다시 읽기", "번호와 잔 수만 받아요", SRV),
-       ("성공한 뒤 브라우저 상태를 정리해요", "orderId + useEffect", "clear()", CART),
+       ("성공한 뒤 브라우저 상태를 정리해요", "orderId를 보고 비워요", "sendOrder 안에서 clear()", CART),
        ("새 상태를 둘 곳을 골라요", "질문 다섯 개", "서버, URL, Zustand, Action, Query", INK)]
 rows_ = []
 for k, (when, what, code_, c) in enumerate(RCP):
@@ -240,11 +240,11 @@ for k, (when, what, code_, c) in enumerate(RCP):
                  + p(f"width:560px;font-size:28px;font-weight:700;color:{c}", e(what))
                  + p(f"flex:1;font-family:{MONO};font-size:22px;color:{SUB}", e(code_)) + '</div>')
 o.append(f'<div{STAGGER(1, 70)} style="position:absolute;left:96px;top:200px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
-W("recap", o, "오늘 만든 것을 언제 쓰는지로 정리해요. 폼으로 서버의 값을 바꿀 때는 \"use server\" 파일의 async 함수, 결과와 기다리는 중은 useActionState예요. 브라우저에 있는 배열은 JSON.stringify로 숨은 칸에 싣고 서버에서 JSON.parse와 zod로 되돌려요. 가격과 품절은 손님이 보낸 값이 아니라 서버가 메뉴에서 다시 읽어요. 성공한 뒤 브라우저 상태는 orderId를 보고 useEffect에서 정리해요. 다음 챕터에서는 data 파일의 안쪽을 Supabase 데이터베이스로 바꿔서 Vercel에서도 주문이 저장되게 해요.")
+W("recap", o, "오늘 만든 것을 언제 쓰는지로 정리해요. 폼으로 서버의 값을 바꿀 때는 \"use server\" 파일의 async 함수, 결과와 기다리는 중은 useActionState예요. 브라우저에 있는 배열은 JSON.stringify로 숨은 칸에 싣고 서버에서 JSON.parse와 zod로 되돌려요. 가격과 품절은 손님이 보낸 값이 아니라 서버가 메뉴에서 다시 읽어요. 성공한 뒤 브라우저 상태는 답을 받은 sendOrder가 orderId를 보고 정리해요. 다음 챕터에서는 data 파일의 안쪽을 Supabase 데이터베이스로 바꿔서 Vercel에서도 주문이 저장되게 해요.")
 
 o = [sec("cheatsheet", bg="#FFFFFF")] + head("한 장 요약", "주문 한 번에 지나가는 코드")
 CA = [("actions.ts", "\"use server\";\nexport async function placeOrder(prevState, formData)\n  OrderSchema.safeParse({ customer, items: readItems(formData) })\n  await addOrder(customer, items) → { message, orderId }"),
-      ("OrderForm.tsx", "const [state, formAction, pending] =\n  useActionState(placeOrder, initialState);\n<input type=\"hidden\" name=\"items\" value={JSON.stringify(…)} />\nuseEffect: state.orderId → clear()")]
+      ("OrderForm.tsx", "const [state, formAction, pending] =\n  useActionState(sendOrder, initialState);\n<input type=\"hidden\" name=\"items\" value={JSON.stringify(…)} />\nsendOrder: placeOrder → orderId가 있으면 clear()")]
 CB = [("확인", "npm run dev → /menu → /cart → /orders\ncurl -s localhost:3000/api/orders\necho \"[]\" > data/orders.json"),
       ("하지 않기", "숨은 칸에 가격 싣고 믿기\nactions.ts에서 async 아닌 함수 export\n\"use server\" 빠뜨리기")]
 

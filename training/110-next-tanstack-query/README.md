@@ -178,7 +178,7 @@ export async function fetchOrders(): Promise<Order[]> {
 `components/OrderBoard.tsx`에서 `useQuery`로 받아요. 받는 중, 실패, 성공 세 갈래로 나눠 그려요.
 
 ```tsx
-// components/OrderBoard.tsx (위쪽)
+// components/OrderBoard.tsx
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
@@ -210,7 +210,29 @@ export default function OrderBoard() {
       {data.length === 0 && (
         <p className="mt-4 text-lg text-amber-700">아직 주문이 없어요</p>
       )}
-      {/* data.map으로 주문 번호, 손님, 메뉴와 잔 수, 상태를 한 줄씩 그려요 */}
+      <ul className="mt-4 space-y-3">
+        {data.map((o) => (
+          <li
+            key={o.id}
+            className="flex items-center gap-4 rounded-xl border border-amber-200 bg-white p-4 text-lg text-amber-900"
+          >
+            <span className="text-2xl font-bold">{o.id}번</span>
+            <span className="flex-1">
+              {o.customer} 님 ·{" "}
+              {o.items.map((i) => `${i.name} ${i.qty}잔`).join(", ")}
+            </span>
+            <span
+              className={`rounded-full px-3 py-1 text-sm font-bold ${
+                o.status === "완료"
+                  ? "bg-green-100 text-green-800"
+                  : "bg-amber-100 text-amber-800"
+              }`}
+            >
+              {o.status}
+            </span>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -239,20 +261,7 @@ export default function OrdersPage() {
 
 `npm run dev`를 켜고 브라우저로 `http://localhost:3000/orders`를 열어요.
 
-```
-▲ Next.js 16.5.1 (Turbopack)
-- Local:         http://localhost:3000
-- Network:       http://192.0.2.2:3000
-- Environments: .env.local
-✓ Ready in 211ms
-✓ Running next.config.ts took 31ms
-```
-
-```
- GET /orders 200 in 239ms (next.js: 92ms, application-code: 147ms)
-```
-
-이 줄은 페이지 HTML을 준 기록이에요. 브라우저에서는 이어서 `useQuery`가 `/api/orders`를 따로 받아요. 같은 주소를 curl로 불러 보면 빈 배열이 와요.
+dev 터미널에는 페이지 HTML을 준 `GET /orders 200` 줄이 찍혀요. 이어서 브라우저의 `useQuery`가 `/api/orders`를 따로 받아서 `GET /api/orders 200` 줄도 찍혀요. 같은 주소를 curl로 불러 보면 빈 배열이 와요.
 
 ```bash
 curl -s localhost:3000/api/orders
@@ -262,11 +271,7 @@ curl -s localhost:3000/api/orders
 []
 ```
 
-```
- GET /api/orders 200 in 146ms (next.js: 93ms, application-code: 53ms)
-```
-
-dev 터미널에 찍히는 `GET /api/orders` 줄도 이 모양이에요. 주문이 없으니 화면에는 받은 시각과 "아직 주문이 없어요"가 보여요. 시각은 `toLocaleTimeString("ko-KR")`이라 "오후 2:09:44에 받아 왔어요" 모양이고, 내 컴퓨터 시계로 찍혀요.
+주문이 없으니 화면에는 받은 시각과 "아직 주문이 없어요"가 보여요. 시각은 `toLocaleTimeString("ko-KR")`이라 "오후 2:09:44에 받아 왔어요" 모양이고, 내 컴퓨터 시계로 찍혀요.
 
 화면을 열어 둔 채 다른 터미널에서 14강처럼 주문을 넣어요.
 
@@ -278,15 +283,7 @@ curl -s -X POST localhost:3000/api/orders -H "Content-Type: application/json" -d
 {"id":1,"customer":"하늘","items":[{"menuId":1,"name":"아메리카노","price":4500,"qty":2}],"total":9000,"status":"준비 중","createdAt":"2026-12-15T05:09:50.131Z"}
 ```
 
-새로 고침하지 않아도 5초 안에 "1번 하늘 님 · 아메리카노 2잔 준비 중" 줄이 나타나요. `useQuery`가 5초마다 같은 주소를 다시 받기 때문이에요. 브라우저가 받는 것과 같은 응답을 curl로 받아 보면 이래요.
-
-```bash
-curl -s localhost:3000/api/orders
-```
-
-```
-[{"id":1,"customer":"하늘","items":[{"menuId":1,"name":"아메리카노","price":4500,"qty":2}],"total":9000,"status":"준비 중","createdAt":"2026-12-15T05:09:50.131Z"}]
-```
+새로 고침하지 않아도 5초 안에 "1번 하늘 님 · 아메리카노 2잔 준비 중" 줄이 나타나요. `useQuery`가 5초마다 같은 주소를 다시 받기 때문이에요.
 
 주문을 하나 더 넣고 1번을 완료로 바꿔요.
 
@@ -379,19 +376,14 @@ next-tanstack-query-slides.pdf
 
 출력은 실제 Next.js 16.5.1, React 19.3.1, @tanstack/react-query 5.108.7, @tanstack/react-query-devtools 5.108.7, zod 4.6.7, zustand 5.1.0, TypeScript 5.9.3을 Node.js v26.14.0에서 실행해 옮겼고 경로는 ~/next-cafe로 바꿔 적었어요. 같은 기계에서 여러 강의를 함께 돌려서 dev 서버는 3110번 포트로 띄웠고, 출력과 명령의 포트는 수강생이 쓰는 3000으로 바꿔 적었어요. 화면은 `tools/demo.js`가 Chromium으로 `/orders`를 열어 찍은 실제 캡처이고 시각은 Asia/Seoul이에요. 주문은 화면을 연 채 curl로 넣었어요. 5초 간격 다시 받기(dev 터미널에 `GET /api/orders`가 약 5.0초 간격), 같은 키를 쓰는 두 컴포넌트(16초 동안 `useEffect` 버전은 `GET /api/orders` 10번, `useQuery` 버전은 4번), `staleTime` 60초(`refetchInterval`을 뺀 뒤 10.9초에 돌아오면 다시 받지 않고 61.2초에 돌아오면 다시 받음), 실패 뒤 세 번 더 시도(주소를 `/api/order`로 틀리면 404가 0.0, 1.0, 3.2, 7.3초에 찍히고 약 7초 뒤 `isError`)는 `tools/variants`의 코드로 바꿔 돌린 뒤 되돌려 확인했어요. Devtools가 build에서 빠지는 것은 dev 화면에는 TanStack 로고 버튼이 있고 `npm run start` 화면에는 없으며, build한 `.next/static`에 Devtools 코드가 한 파일도 없는 것으로 확인했어요. 받은 시각 문구는 `toLocaleTimeString("ko-KR")`을 Asia/Seoul 시간대에서 실행한 값이에요. build 때 Noto Sans KR 글꼴은 Google Fonts에서 실제로 받았어요.
 
+16강 끝 모양에서 시작해 17강 파일을 넣어요. 켠 뒤에는 "실습"의 curl을 그대로 쳐요.
+
 ```bash
-# 16강 끝 모양에서 시작해 17강 파일을 넣어요
 cp -r tools/start/app tools/start/components tools/start/lib ~/next-cafe/
 cd ~/next-cafe
 npm install @tanstack/react-query @tanstack/react-query-devtools
 echo "[]" > data/orders.json
 npm run dev
-# 다른 터미널
-curl -s localhost:3000/api/orders
-curl -s -X POST localhost:3000/api/orders -H "Content-Type: application/json" -d '{"customer":"하늘","items":[{"menuId":1,"qty":2}]}'
-curl -s -X PATCH localhost:3000/api/orders/1 -H "Content-Type: application/json" -d '{"status":"완료"}'
-curl -s localhost:3000/orders | grep -o "주문을 불러오는 중이에요"
-npm run build
 ```
 
 </details>

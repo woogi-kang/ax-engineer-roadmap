@@ -34,7 +34,7 @@
       "questions": [
         {
           "id": "m1",
-          "q": "`components/OrderForm.tsx`에서 `useActionState(placeOrder, initialState)`가 돌려주는 `pending`으로 버튼을 막는 까닭은 무엇인가요?",
+          "q": "`components/OrderForm.tsx`에서 `useActionState(sendOrder, initialState)`가 돌려주는 `pending`으로 버튼을 막는 까닭은 무엇인가요?",
           "choices": [
             "`pending`을 쓰지 않으면 `formAction`이 동작하지 않기 때문이에요",
             "장바구니를 비우는 타이밍을 정하기 위해서예요",
@@ -87,14 +87,14 @@
         },
         {
           "id": "d3",
-          "q": "주문이 성공했을 때 장바구니를 서버의 `placeOrder`가 직접 비우지 않고 `OrderForm`의 `useEffect`가 `state.orderId`를 보고 `clear()`를 부르는 까닭은 무엇인가요?",
+          "q": "주문이 성공했을 때 장바구니를 서버의 `placeOrder`가 직접 비우지 않고 `OrderForm`의 `sendOrder`가 `orderId`를 보고 `clear()`를 부르는 까닭은 무엇인가요?",
           "choices": [
             "장바구니는 손님 브라우저의 Zustand/`localStorage`에 있어 서버가 만질 수 없으므로, 성공 시 `orderId`를 돌려받아 브라우저가 비우고 실패 시에는 그대로 남겨요",
-            "`useEffect` 안에서만 `placeOrder`를 부를 수 있기 때문이에요",
+            "`sendOrder` 안에서만 `placeOrder`를 부를 수 있기 때문이에요",
             "`clear()` 함수가 비동기 함수이기 때문이에요"
           ],
           "answer": 0,
-          "explain": "이름 빈칸이나 품절로 실패하면 `orderId`가 없어서 장바구니가 그대로 남아 손님이 고쳐서 다시 주문할 수 있어요.",
+          "explain": "이름 빈칸이나 품절로 실패하면 `orderId`가 없어서 장바구니가 그대로 남아요. 비우는 일을 `useEffect`에 두면 `/cart`로 돌아올 때 또 돌아서 새로 담은 커피까지 지워져요.",
           "page": 14
         }
       ]
