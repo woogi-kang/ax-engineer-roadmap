@@ -601,8 +601,8 @@
   },
   {
    "id": "vsql",
-   "page": 20,
-   "title": "-v 없이 켠 db를 지웠다 켜면 예전 표가 안 보여요",
+   "page": 22,
+   "title": "볼륨을 붙인 db에 표와 주문 한 줄을 넣어요",
    "part": "4. 볼륨과 compose",
    "steps": [
     {
@@ -646,8 +646,8 @@
   },
   {
    "id": "vrm",
-   "page": 20,
-   "title": "-v 없이 켠 db를 지웠다 켜면 예전 표가 안 보여요",
+   "page": 22,
+   "title": "주문을 넣은 db를 지워요. cafe-data 볼륨은 남아요",
    "part": "4. 볼륨과 compose",
    "steps": [
     {
