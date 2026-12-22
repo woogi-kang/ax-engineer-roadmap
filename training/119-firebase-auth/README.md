@@ -22,7 +22,7 @@
 ## 시작하기 전에
 
 - 2강의 끝 상태를 써요. `~/next-cafe`에 웹 SDK(`firebase`), Admin SDK(`firebase-admin`), `lib/firebase/client.ts`, `lib/firebase/admin.ts`, `menus` 컬렉션, `firestore.rules`, `firebase.json`이 있어요. 주문은 아직 `data/orders.json`에 있어요.
-- 2강 폴더가 없으면 [1강 실습 0](../117-firebase-intro)처럼 새 앱을 만들고, 그 강의의 시작 파일 대신 이 강의의 [시작 파일](./start/)을 덮어써요. 그다음 1강 실습 2와 2강 실습 2의 설치를 하고, 1강 실습 5의 `.env.local` 다섯 줄을 넣고, `node scripts/make-demo-key.mjs`로 연습용 키를 만들어요.
+- 2강 폴더가 없으면 [1강 실습 0](../117-firebase-intro)처럼 새 앱을 만들고, 그 강의의 시작 파일 대신 이 강의의 [시작 파일](./start/)을 받아 `unzip -o ~/Downloads/119-firebase-auth-start.zip -d ~/next-cafe`로 덮어써요. 그다음 1강 실습 2와 2강 실습 2의 설치를 하고, 1강 실습 5의 `.env.local` 다섯 줄을 넣고, `node scripts/make-demo-key.mjs`로 연습용 키를 만들어요.
 - 이번 강의를 마친 모양은 [완성 파일](../120-firebase-realtime/start/)에 있어요. 실습에는 새로 배우는 줄만 싣고, 파일 이름에 전체 코드 링크를 달았어요. 새 파일은 링크를 열어 통째로 옮기고, 있던 파일은 달라진 줄만 고쳐요.
 - 새로 설치할 패키지는 없어요. 로그인은 이미 설치한 `firebase`의 `firebase/auth`, 서버 쪽은 `firebase-admin`의 `firebase-admin/auth`를 써요.
 - Firebase Emulator Suite를 1강, 2강처럼 써요. 끄면 메뉴와 계정, 주문이 모두 사라지니 실습이 끝날 때까지 켜 둬요. 새로 켰으면 `scripts/seed-menus.mjs`로 메뉴를 다시 넣고, 계정도 다시 가입해요.
