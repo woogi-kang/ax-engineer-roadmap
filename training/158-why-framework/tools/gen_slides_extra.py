@@ -69,7 +69,7 @@ edges = [f"{e.source} → {e.target}" + ("  (조건)" if e.conditional else "") 
 save("158-07", "\n".join(edges))
 
 # 08 모델 회사만 바꿨을 때 (회사 패키지를 아직 안 넣었어요)
-save("158-08", last_line("from langchain.chat_models import init_chat_model\ninit_chat_model('anthropic:claude-sonnet-4-5')"))
+save("158-08", last_line("from langchain.chat_models import init_chat_model\ninit_chat_model('anthropic:claude-sonnet-4-6')"))
 
 # 09 Ollama가 꺼진 주소로 부를 때
 save("158-09", last_line("from langchain.chat_models import init_chat_model\n"

@@ -255,12 +255,12 @@ o.append(caption(870, "점선이 조건 길이에요. 모델의 답을 보고 �
 d.save("graph", o, "에이전트가 어떤 모양인지 get_graph로 꺼내 봤어요. 칸은 model과 tools 두 개, 그리고 시작과 끝 표시예요. 시작하면 model로 가요. model에서 나가는 길은 조건 길이라, 모델 답에 tool_calls가 있으면 tools로, 없으면 끝으로 가요. tools를 마치면 결과를 들고 다시 model로 와요. tools에서 나가는 길에도 조건이 찍힌 것은 도구가 바로 끝내라고 할 때를 위한 판단이 들어 있어서인데, 지금은 갈 곳이 model 하나뿐이에요. 이렇게 칸과 길로 흐름을 그리는 도구가 LangGraph이고, create_agent는 LangGraph로 만든 그래프를 돌려줘요." + NORUN)
 
 o = d.page("swap", "3. 대신해 주는 것", "모델 회사를 바꿀 때는 글자 하나와 패키지 하나를 바꿔요")
-SW = 'model = init_chat_model("ollama:qwen3:4b-instruct-2507-q4_K_M", temperature=0, seed=7)\nmodel = init_chat_model("anthropic:claude-sonnet-4-5", temperature=0)'
+SW = 'model = init_chat_model("ollama:qwen3:4b-instruct-2507-q4_K_M", temperature=0, seed=7)\nmodel = init_chat_model("anthropic:claude-sonnet-4-6", temperature=0)'
 c = Code(96, 200, 1728, SW, title="바꾼 줄", lang="py", fs=30, lh=1.7, sid="swap")
 o.append(c.html())
 o.append(c.mark(1, 0, "ollama", SLATE))
 o.append(c.mark(1, 1, "anthropic", SLATE))
-t = Term(96, 200 + c.h + 40, 1728, [("py", "init_chat_model('anthropic:claude-sonnet-4-5')")] + out_rows(O("158-08")), fs=28, lh=1.6, title="파이썬 · langchain-anthropic을 넣기 전", sid="swap")
+t = Term(96, 200 + c.h + 40, 1728, [("py", "init_chat_model('anthropic:claude-sonnet-4-6')")] + out_rows(O("158-08")), fs=28, lh=1.6, title="파이썬 · langchain-anthropic을 넣기 전", sid="swap")
 o.append(t.html())
 o.append(t.box(2, 1, "requires the langchain-anthropic package", ERR))
 fx = Code(96, 200 + c.h + 40 + t.h + 40, 1728, "uv add langchain-anthropic", title="고치기", lang="sh", fs=30, lh=1.7, sid="swap")
