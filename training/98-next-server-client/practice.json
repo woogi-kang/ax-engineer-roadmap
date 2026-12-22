@@ -1,47 +1,342 @@
 {
  "v": 1,
- "kind": "react",
- "source": "98-next-server-client 덱의 React·TS 실습",
+ "kind": "replay",
+ "source": "98-next-server-client 덱의 터미널 화면",
  "cells": [
   {
-   "id": "c1-server-component-sim",
+   "id": "s1-usestate-server",
+   "page": 3,
+   "title": "서버 컴포넌트에 useState를 쓰고 build해 보기",
+   "part": "1. 왜 필요한가",
+   "steps": [
+    {
+     "cmd": "grep -n \"useState\" components/MenuCard.tsx",
+     "cwd": "~/next-cafe",
+     "out": [
+      "1:import { useState } from \"react\";",
+      "12:  const [qty, setQty] = useState(0);"
+     ],
+     "note": "React 9강의 수량 버튼을 카드에 그대로 옮긴 상태예요. \"use client\"는 없어요"
+    },
+    {
+     "cmd": "npm run build",
+     "cwd": "~/next-cafe",
+     "out": [
+      "> next-cafe@0.1.0 build",
+      "> next build",
+      "",
+      "▲ Next.js 16.5.1 (Turbopack)",
+      "✓ Running next.config.ts took 22ms",
+      "- Cache Components enabled",
+      "- Partial Prefetching enabled",
+      "",
+      "  Creating an optimized production build ...",
+      "",
+      "> Build error occurred",
+      "Error: Turbopack build failed with 1 error:",
+      "./components/MenuCard.tsx:1:10",
+      "Error: You're importing a module that depends on `useState` into a React Server Component module. This API is only available in Client Components. To fix, mark the file (or its parent) with the `\"use client\"` directive.",
+      "    Learn more: https://nextjs.org/docs/app/api-reference/directives/use-client",
+      "> 1 | import { useState } from \"react\";",
+      "    |          ^^^^^^^^",
+      "  2 | import Link from \"next/link\";",
+      "  3 |",
+      "  4 | type MenuCardProps = {",
+      "",
+      "Ecmascript file had an error",
+      "",
+      "Import trace:",
+      "  Server Component:",
+      "    ./components/MenuCard.tsx",
+      "    ./app/menu/page.tsx"
+     ],
+     "note": "1번 줄에서 멈췄어요. at으로 시작하는 줄은 뺐어요"
+    }
+   ]
+  },
+  {
+   "id": "s2-server-log",
    "page": 6,
-   "title": "서버 컴포넌트가 HTML을 미리 그려 보내는 흐름",
+   "title": "서버 컴포넌트의 로그가 터미널에 찍히는지 보기",
    "part": "2. 서버 컴포넌트",
-   "goal": "서버 컴포넌트가 서버에서 메뉴 데이터를 읽어 HTML로 그려 보내는 구조를 확인해 보세요.",
-   "code": "interface Menu {\n  id: number;\n  name: string;\n  price: number;\n  soldOut: boolean;\n}\n\nconst serverMenus: Menu[] = [\n  { id: 1, name: \"아메리카노\", price: 4500, soldOut: false },\n  { id: 2, name: \"라떼\", price: 5000, soldOut: true },\n  { id: 3, name: \"모카\", price: 5500, soldOut: false },\n  { id: 4, name: \"녹차\", price: 4800, soldOut: false },\n];\n\nconst serverNotice = \"오늘 원두는 아침 8시에 볶았어요.\";\n\nfunction MenuCard({ name, price, soldOut }: Omit<Menu, \"id\">) {\n  return (\n    <div className=\"flex items-center justify-between rounded-lg border border-gray-200 bg-white p-3\">\n      <div>\n        <span className=\"font-semibold text-gray-900\">{name}</span>\n        {soldOut && (\n          <span className=\"ml-2 rounded bg-red-50 px-2 py-1 text-xs font-medium text-red-600\">\n            품절\n          </span>\n        )}\n      </div>\n      <span className=\"text-sm font-medium text-gray-700\">{price.toLocaleString()}원</span>\n    </div>\n  );\n}\n\nfunction App() {\n  const [showSource, setShowSource] = useState(false);\n\n  const htmlPreview = serverMenus\n    .map((m) => `<div><span>${m.name}</span><span>${m.price}원</span></div>`)\n    .join(\"\\n\");\n\n  return (\n    <div className=\"max-w-md flex flex-col gap-3\">\n      <div className=\"flex items-center justify-between\">\n        <h2 className=\"text-lg font-bold text-gray-900\">서버 컴포넌트 미리보기</h2>\n        <button\n          type=\"button\"\n          className=\"rounded border border-gray-200 bg-gray-100 px-3 py-1 text-xs font-medium cursor-pointer\"\n          onClick={() => setShowSource((v) => !v)}\n        >\n          {showSource ? \"화면 보기\" : \"소스 보기 (HTML)\"}\n        </button>\n      </div>\n\n      <p className=\"rounded-lg bg-amber-50 p-3 text-sm text-amber-600\">\n        [서버 파일 공지] {serverNotice}\n      </p>\n\n      {showSource ? (\n        <pre className=\"rounded-lg bg-gray-100 p-3 text-xs text-gray-700\" style={{ overflowX: \"auto\", margin: 0 }}>\n          {htmlPreview}\n        </pre>\n      ) : (\n        <div className=\"flex flex-col gap-2\">\n          {serverMenus.map((m) => (\n            <MenuCard key={m.id} name={m.name} price={m.price} soldOut={m.soldOut} />\n          ))}\n        </div>\n      )}\n    </div>\n  );\n}\n"
+   "steps": [
+    {
+     "cmd": "grep -n \"console.log\" components/MenuCard.tsx",
+     "cwd": "~/next-cafe",
+     "out": [
+      "11:  console.log(\"MenuCard를 그려요:\", name);"
+     ]
+    },
+    {
+     "cmd": "npm run dev",
+     "cwd": "~/next-cafe",
+     "out": [
+      "> next-cafe@0.1.0 dev",
+      "> next dev",
+      "",
+      "▲ Next.js 16.5.1 (Turbopack)",
+      "- Local:         http://localhost:3000",
+      "✓ Ready in 226ms",
+      "✓ Running next.config.ts took 78ms",
+      "- Cache Components enabled",
+      "- Partial Prefetching enabled",
+      "",
+      "MenuCard를 그려요: 아메리카노",
+      "MenuCard를 그려요: 라떼",
+      "MenuCard를 그려요: 모카",
+      "MenuCard를 그려요: 녹차",
+      " GET /menu 200 in 2.1s (next.js: 61ms, application-code: 2.0s)"
+     ],
+     "note": "서버를 켜고 브라우저에서 /menu를 한 번 연 뒤예요. Network 줄은 뺐어요"
+    },
+    {
+     "cmd": "curl -s http://localhost:3000/menu | grep -oE \"아메리카노|라떼|모카|녹차\" | sort -u",
+     "cwd": "~/next-cafe",
+     "out": [
+      "녹차",
+      "라떼",
+      "모카",
+      "아메리카노"
+     ],
+     "note": "다른 터미널에서 쳐요. 메뉴가 이미 HTML에 들어 있어요"
+    }
+   ]
   },
   {
-   "id": "c2-use-client-qty",
-   "page": 11,
-   "title": "'use client' 수량 버튼(QtyButton) 만들기",
+   "id": "s3-html-before-js",
+   "page": 13,
+   "title": "하이드레이션 전의 HTML에 무엇이 있는지 세어 보기",
    "part": "3. 'use client'",
-   "goal": "useState와 onClick이 필요한 QtyButton을 클릭해 수량과 합계 금액이 바뀌는지 확인해 보세요.",
-   "code": "type QtyButtonProps = {\n  name: string;\n  price: number;\n};\n\n// 실제 Next.js에서는 이 파일 맨 첫 줄에 \"use client\"; 를 적어요.\nfunction QtyButton({ name, price }: QtyButtonProps) {\n  const [qty, setQty] = useState(0);\n\n  const change = (next: number) => {\n    const clamped = Math.max(0, next);\n    setQty(clamped);\n    console.log(`[Client] ${name} 수량 변경 -> ${clamped}잔 (${(clamped * price).toLocaleString()}원)`);\n  };\n\n  return (\n    <div className=\"flex items-center justify-between rounded-lg border border-blue-500 bg-blue-50 p-3\">\n      <div>\n        <div className=\"font-semibold text-gray-900\">{name}</div>\n        <div className=\"text-xs text-gray-600\">개당 {price.toLocaleString()}원</div>\n      </div>\n      <div className=\"flex items-center gap-2\">\n        <button\n          type=\"button\"\n          className=\"rounded border border-gray-200 bg-white px-3 py-1 font-bold cursor-pointer\"\n          onClick={() => change(qty - 1)}\n        >\n          −\n        </button>\n        <span className=\"text-sm font-semibold\" style={{ minWidth: 40, textAlign: \"center\" }}>\n          {qty}잔\n        </span>\n        <button\n          type=\"button\"\n          className=\"rounded bg-blue-600 px-3 py-1 font-bold text-white cursor-pointer\"\n          onClick={() => change(qty + 1)}\n        >\n          +\n        </button>\n      </div>\n      <div className=\"text-sm font-bold text-blue-600\" style={{ minWidth: 72, textAlign: \"right\" }}>\n        {(qty * price).toLocaleString()}원\n      </div>\n    </div>\n  );\n}\n\nfunction App() {\n  return (\n    <div className=\"max-w-md flex flex-col gap-3\">\n      <h2 className=\"text-lg font-bold text-gray-900\">클라이언트 컴포넌트 (QtyButton)</h2>\n      <QtyButton name=\"아메리카노\" price={4500} />\n      <QtyButton name=\"모카\" price={5500} />\n    </div>\n  );\n}\n"
+   "steps": [
+    {
+     "cmd": "head -n 1 components/QtyButton.tsx",
+     "cwd": "~/next-cafe",
+     "out": [
+      "\"use client\";"
+     ]
+    },
+    {
+     "cmd": "curl -s http://localhost:3000/menu | grep -oE '0<!-- -->잔' | wc -l",
+     "cwd": "~/next-cafe",
+     "out": [
+      "       3"
+     ],
+     "note": "클라이언트 컴포넌트도 서버가 한 번 그려서 0잔 세 개가 HTML에 있어요"
+    },
+    {
+     "cmd": "curl -s http://localhost:3000/menu | grep -o 'onClick' | wc -l",
+     "cwd": "~/next-cafe",
+     "out": [
+      "       0"
+     ],
+     "note": "누르면 할 일은 HTML에 없어요. 자바스크립트가 와야 붙어요"
+    }
+   ]
   },
   {
-   "id": "c3-boundary-island",
-   "page": 16,
-   "title": "경계를 작게 긋기: 서버 카드 안의 클라이언트 아일랜드",
+   "id": "s4-import-or-children",
+   "page": 21,
+   "title": "import하면 끌려가고 children이면 서버에 남는지 보기",
    "part": "4. 경계를 어디에 긋나요",
-   "goal": "경계 표시를 켜서 서버 컴포넌트(카드 모양)와 클라이언트 아일랜드(수량 버튼)의 역할을 비교해 보세요.",
-   "code": "type Menu = { id: number; name: string; price: number };\n\nconst MENUS: Menu[] = [\n  { id: 1, name: \"아메리카노\", price: 4500 },\n  { id: 3, name: \"모카\", price: 5500 },\n  { id: 4, name: \"녹차\", price: 4800 },\n];\n\nfunction QtyIsland({ price, showBoundary }: { price: number; showBoundary: boolean }) {\n  const [qty, setQty] = useState(0);\n  return (\n    <div\n      className={`inline-flex items-center gap-2 rounded p-2 ${showBoundary ? \"border border-blue-500 bg-blue-50\" : \"\"}`}\n    >\n      {showBoundary && <span className=\"text-xs font-bold text-blue-600\">Client</span>}\n      <button\n        type=\"button\"\n        className=\"rounded border border-gray-200 bg-white px-2 py-1 text-xs cursor-pointer\"\n        onClick={() => setQty((q) => Math.max(0, q - 1))}\n      >\n        −\n      </button>\n      <span className=\"text-sm font-semibold\">{qty}잔</span>\n      <button\n        type=\"button\"\n        className=\"rounded bg-blue-600 px-2 py-1 text-xs text-white cursor-pointer\"\n        onClick={() => setQty((q) => q + 1)}\n      >\n        +\n      </button>\n      <span className=\"text-xs text-gray-600\">({(qty * price).toLocaleString()}원)</span>\n    </div>\n  );\n}\n\nfunction MenuCardServer({ menu, showBoundary }: { menu: Menu; showBoundary: boolean }) {\n  return (\n    <div\n      className={`flex items-center justify-between rounded-lg border p-3 ${showBoundary ? \"border-gray-200 bg-amber-50\" : \"border-gray-200 bg-white\"}`}\n    >\n      <div>\n        {showBoundary && <span className=\"text-xs font-bold text-amber-600\">Server </span>}\n        <span className=\"font-semibold text-gray-900\">{menu.name}</span>\n        <div className=\"text-xs text-gray-500\">{menu.price.toLocaleString()}원</div>\n      </div>\n      <QtyIsland price={menu.price} showBoundary={showBoundary} />\n    </div>\n  );\n}\n\nfunction App() {\n  const [showBoundary, setShowBoundary] = useState(true);\n  return (\n    <div className=\"max-w-lg flex flex-col gap-3\">\n      <div className=\"flex items-center justify-between\">\n        <h2 className=\"text-lg font-bold text-gray-900\">메뉴판 경계 보기</h2>\n        <button\n          type=\"button\"\n          className=\"rounded border border-gray-200 bg-gray-100 px-3 py-1 text-xs font-medium cursor-pointer\"\n          onClick={() => setShowBoundary((v) => !v)}\n        >\n          경계 표시: {showBoundary ? \"켜짐\" : \"꺼짐\"}\n        </button>\n      </div>\n      <p className=\"text-xs text-gray-600\">\n        브라우저로 가는 JS는 파란색 Client(QtyIsland)와 숫자 price props뿐이에요.\n      </p>\n      <div className=\"flex flex-col gap-2\">\n        {MENUS.map((m) => (\n          <MenuCardServer key={m.id} menu={m} showBoundary={showBoundary} />\n        ))}\n      </div>\n    </div>\n  );\n}\n"
+   "steps": [
+    {
+     "cmd": "grep -n \"import\" components/Fold.tsx",
+     "cwd": "~/next-cafe",
+     "out": [
+      "3:import { useState } from \"react\";",
+      "4:import Notice from \"./Notice\";"
+     ],
+     "note": "Fold.tsx의 첫 줄은 \"use client\"예요"
+    },
+    {
+     "cmd": "npm run build",
+     "cwd": "~/next-cafe",
+     "out": [
+      "> next-cafe@0.1.0 build",
+      "> next build",
+      "",
+      "▲ Next.js 16.5.1 (Turbopack)",
+      "✓ Running next.config.ts took 22ms",
+      "- Cache Components enabled",
+      "- Partial Prefetching enabled",
+      "",
+      "  Creating an optimized production build ...",
+      "",
+      "> Build error occurred",
+      "Error: Turbopack build failed with 1 error:",
+      "./components/Notice.tsx:1:1",
+      "Error: Module not found: Can't resolve 'fs'",
+      "> 1 | import { readFileSync } from \"fs\";",
+      "    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "  2 |",
+      "  3 | export default function Notice() {",
+      "  4 |   const text = readFileSync(\"data/notice.txt\", \"utf8\");",
+      "",
+      "Import traces:",
+      "  Client Component Browser:",
+      "    ./components/Notice.tsx [Client Component Browser]",
+      "    ./components/Fold.tsx [Client Component Browser]",
+      "    ./components/Fold.tsx [Server Component]",
+      "    ./app/menu/page.tsx [Server Component]",
+      "",
+      "  Client Component SSR:",
+      "    ./components/Notice.tsx [Client Component SSR]",
+      "    ./components/Fold.tsx [Client Component SSR]",
+      "    ./components/Fold.tsx [Server Component]",
+      "    ./app/menu/page.tsx [Server Component]",
+      "",
+      "https://nextjs.org/docs/messages/module-not-found"
+     ],
+     "note": "fs를 쓰는 Notice까지 브라우저 쪽으로 끌려갔어요. at으로 시작하는 줄은 뺐어요"
+    },
+    {
+     "cmd": "grep -n \"Fold\\|Notice\" app/menu/page.tsx",
+     "cwd": "~/next-cafe",
+     "out": [
+      "2:import Fold from \"@/components/Fold\";",
+      "3:import Notice from \"@/components/Notice\";",
+      "12:        <Fold>",
+      "13:          <Notice />",
+      "14:        </Fold>"
+     ],
+     "note": "Fold.tsx에서 Notice를 지우고, page.tsx에서 children으로 넘긴 뒤예요"
+    },
+    {
+     "cmd": "npm run build",
+     "cwd": "~/next-cafe",
+     "out": [
+      "✓ Generating static pages using 9 workers (8/8) in 139ms",
+      "",
+      "Route (app)",
+      "┌ ○ /",
+      "├ ○ /_not-found",
+      "├ ○ /about",
+      "├ ○ /about/map",
+      "├ ◐ /menu",
+      "└   /menu/[id]",
+      "  └ ◐ /menu/[id]",
+      "",
+      "○  (Static)             prerendered as static content",
+      "◐  (Partial Prerender)  prerendered as static HTML with dynamic server-streamed content"
+     ],
+     "note": "앞부분은 뺐어요. 이번에는 끝까지 돼요"
+    }
+   ]
   },
   {
-   "id": "c4-children-pattern",
-   "page": 20,
-   "title": "클라이언트 래퍼 안에 children으로 서버 컴포넌트 품기",
-   "part": "4. 경계를 어디에 긋나요",
-   "goal": "열고 닫는 Client 래퍼(NoticeToggle) 안에 서버에서 만든 Notice를 children으로 넘기는 패턴을 확인해 보세요.",
-   "code": "function NoticeToggle({ title, children }: { title: string; children: React.ReactNode }) {\n  const [open, setOpen] = useState(true);\n  return (\n    <section className=\"rounded-lg border border-blue-500 bg-blue-50 p-3\">\n      <div className=\"flex items-center justify-between\">\n        <span className=\"text-sm font-bold text-blue-600\">[Client] {title}</span>\n        <button\n          type=\"button\"\n          className=\"rounded bg-blue-600 px-3 py-1 text-xs font-medium text-white cursor-pointer\"\n          onClick={() => setOpen((v) => !v)}\n        >\n          {open ? \"접기\" : \"펼치기\"}\n        </button>\n      </div>\n      {open && <div className=\"mt-3\">{children}</div>}\n    </section>\n  );\n}\n\nfunction ServerNotice() {\n  const fileContent = \"[Server] data/notice.txt에서 읽은 글: 이번 주는 에티오피아 원두를 볶았어요.\";\n  return (\n    <p className=\"rounded border border-gray-200 bg-amber-50 p-3 text-sm text-gray-900\" style={{ margin: 0 }}>\n      {fileContent}\n    </p>\n  );\n}\n\nfunction App() {\n  return (\n    <div className=\"max-w-md flex flex-col gap-3\">\n      <h2 className=\"text-lg font-bold text-gray-900\">children으로 서버 컴포넌트 품기</h2>\n      <NoticeToggle title=\"오늘의 공지\">\n        <ServerNotice />\n      </NoticeToggle>\n      <p className=\"text-xs text-gray-600\">\n        NoticeToggle이 ServerNotice를 직접 import하지 않고 children으로 받아서 서버 코드를 브라우저로 끌고 가지 않아요.\n      </p>\n    </div>\n  );\n}\n"
+   "id": "s5-typo",
+   "page": 25,
+   "title": "철자가 틀린 \"use client\"를 오류에서 찾아내기",
+   "part": "5. 오류와 함정",
+   "steps": [
+    {
+     "cmd": "head -n 1 components/QtyButton.tsx",
+     "cwd": "~/next-cafe",
+     "out": [
+      "\"use clinet\";"
+     ]
+    },
+    {
+     "cmd": "npm run build",
+     "cwd": "~/next-cafe",
+     "out": [
+      "> next-cafe@0.1.0 build",
+      "> next build",
+      "",
+      "▲ Next.js 16.5.1 (Turbopack)",
+      "✓ Running next.config.ts took 20ms",
+      "- Cache Components enabled",
+      "- Partial Prefetching enabled",
+      "",
+      "  Creating an optimized production build ...",
+      "",
+      "> Build error occurred",
+      "Error: Turbopack build failed with 1 error:",
+      "./components/QtyButton.tsx:3:10",
+      "Error: You're importing a module that depends on `useState` into a React Server Component module. This API is only available in Client Components. To fix, mark the file (or its parent) with the `\"use client\"` directive.",
+      "    Learn more: https://nextjs.org/docs/app/api-reference/directives/use-client",
+      "  1 | \"use clinet\";",
+      "  2 |",
+      "> 3 | import { useState } from \"react\";",
+      "    |          ^^^^^^^^",
+      "  4 |",
+      "  5 | type QtyButtonProps = {",
+      "  6 |   price: number;",
+      "",
+      "Ecmascript file had an error",
+      "",
+      "Import trace:",
+      "  Server Component:",
+      "    ./components/QtyButton.tsx",
+      "    ./components/MenuCard.tsx",
+      "    ./app/menu/page.tsx"
+     ],
+     "note": "철자가 틀렸다는 말은 없고 useState 오류만 나와요. at으로 시작하는 줄은 뺐어요"
+    },
+    {
+     "cmd": "head -n 1 components/QtyButton.tsx",
+     "cwd": "~/next-cafe",
+     "out": [
+      "\"use client\";"
+     ],
+     "note": "철자를 고쳐 저장한 뒤예요"
+    },
+    {
+     "cmd": "npm run build",
+     "cwd": "~/next-cafe",
+     "out": [
+      "✓ Generating static pages using 9 workers (8/8) in 159ms",
+      "",
+      "Route (app)",
+      "┌ ○ /",
+      "├ ○ /_not-found",
+      "├ ○ /about",
+      "├ ○ /about/map",
+      "├ ◐ /menu",
+      "└   /menu/[id]",
+      "  └ ◐ /menu/[id]",
+      "",
+      "○  (Static)             prerendered as static content",
+      "◐  (Partial Prerender)  prerendered as static HTML with dynamic server-streamed content"
+     ],
+     "note": "앞부분은 뺐어요"
+    }
+   ]
   },
   {
-   "id": "c5-menu-search",
-   "page": 28,
-   "title": "서버가 준 메뉴를 브라우저에서 거르는 검색칸",
+   "id": "s6-client-files",
+   "page": 30,
+   "title": "\"use client\"가 붙은 파일만 골라 보기",
    "part": "6. 실제 상황",
-   "goal": "서버에서 내려준 initialMenus props를 클라이언트 검색칸(MenuSearch)에서 실시간으로 걸러 보세요.",
-   "code": "type Menu = { id: number; name: string; price: number; soldOut: boolean };\n\nconst INITIAL_MENUS: Menu[] = [\n  { id: 1, name: \"아메리카노\", price: 4500, soldOut: false },\n  { id: 2, name: \"라떼\", price: 5000, soldOut: true },\n  { id: 3, name: \"모카\", price: 5500, soldOut: false },\n  { id: 4, name: \"녹차\", price: 4800, soldOut: false },\n];\n\nfunction MenuSearch({ initialMenus }: { initialMenus: Menu[] }) {\n  const [query, setQuery] = useState(\"\");\n  const [hideSoldOut, setHideSoldOut] = useState(false);\n\n  const filtered = initialMenus.filter((m) => {\n    const matchName = m.name.includes(query.trim());\n    const matchStock = hideSoldOut ? !m.soldOut : true;\n    return matchName && matchStock;\n  });\n\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <div className=\"flex items-center gap-2\">\n        <input\n          type=\"text\"\n          value={query}\n          onChange={(e) => setQuery(e.target.value)}\n          placeholder=\"메뉴 이름 검색 (예: 모카)\"\n          className=\"w-full rounded border border-gray-200 bg-white px-3 py-2 text-sm\"\n        />\n        <label className=\"inline-flex items-center gap-1 text-xs text-gray-700\" style={{ whiteSpace: \"nowrap\" }}>\n          <input\n            type=\"checkbox\"\n            checked={hideSoldOut}\n            onChange={(e) => setHideSoldOut(e.target.checked)}\n          />\n          품절 제외\n        </label>\n      </div>\n      <div className=\"text-xs text-gray-500\">검색 결과: {filtered.length}개</div>\n      <div className=\"flex flex-col gap-2\">\n        {filtered.map((m) => (\n          <div key={m.id} className=\"flex items-center justify-between rounded-lg border border-gray-200 bg-white p-3\">\n            <span className=\"font-medium text-gray-900\">\n              {m.name} {m.soldOut && <span className=\"text-xs text-red-600\">(품절)</span>}\n            </span>\n            <span className=\"text-sm text-gray-700\">{m.price.toLocaleString()}원</span>\n          </div>\n        ))}\n      </div>\n    </div>\n  );\n}\n\nfunction App() {\n  return (\n    <div className=\"max-w-md flex flex-col gap-3\">\n      <h2 className=\"text-lg font-bold text-gray-900\">메뉴 검색 (Client Island)</h2>\n      <MenuSearch initialMenus={INITIAL_MENUS} />\n    </div>\n  );\n}\n"
+   "steps": [
+    {
+     "cmd": "grep -rl '\"use client\"' app components | sort",
+     "cwd": "~/next-cafe",
+     "out": [
+      "app/menu/error.tsx",
+      "components/Fold.tsx",
+      "components/MenuSearch.tsx",
+      "components/QtyButton.tsx"
+     ],
+     "note": "Fold와 MenuSearch는 실습 6번과 7번에서 만든 파일이에요. 나머지는 모두 서버 컴포넌트예요"
+    },
+    {
+     "cmd": "ls components",
+     "cwd": "~/next-cafe",
+     "out": [
+      "Fold.tsx",
+      "Footer.tsx",
+      "Header.tsx",
+      "MenuCard.tsx",
+      "MenuList.tsx",
+      "MenuSearch.tsx",
+      "Notice.tsx",
+      "OrderButton.tsx",
+      "QtyButton.tsx"
+     ],
+     "note": "아홉 개 가운데 세 개에만 붙었어요"
+    }
+   ]
   }
  ]
 }
