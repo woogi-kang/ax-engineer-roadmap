@@ -630,7 +630,7 @@ for b, j, txt, col, od in [(0, 0, "22라고만 쓰면 22번대 최신", V22, 1),
     o.append(tag(TX, sh.cy(b, j), txt, col, od, 24))
 o.append(sh.under(2, 0, 5, "Now using node ", "v22.23.5", V22))
 o.append(sh.under(4, 1, 6, "Now using node ", "v26.14.0", V26))
-o.append(caption("받을 때마다 '지금 쓰는 버전'이 방금 받은 버전으로 바뀌어요.", 960, 5))
+o.append(caption("받을 때마다 '지금 쓰는 버전'이 방금 받은 버전으로 바뀌어요. 1파트의 18은 nvm install 18로 먼저 받아 뒀어요.", 960, 5))
 W("nvm-install-node", o, "nvm install 뒤에 버전을 적으면 Node를 받아요. --lts는 LTS, Long Term Support의 줄임말이에요. 오래 고쳐 주는 버전 가운데 가장 새 버전을 받아요. 지금은 26번대가 LTS예요. 22처럼 큰 번호만 적으면 22번대 가운데 가장 새 버전을 받아요. 받고 나면 Now using 줄이 나오고, 지금 쓰는 Node가 방금 받은 버전으로 바뀌어요. 괄호 안의 npm은 그 Node와 함께 온 npm 버전이에요. 수업에서는 26을 기준으로 써요. 1파트의 Node 18도 nvm install 18로 먼저 받아 둔 상태예요." + REAL + LINUX + " 다운로드 막대는 마지막 모습만 남겼고, 터미널 폭 80칸일 때의 길이로 옮겼어요.")
 
 o = [sec("nvm-ls")] + head(P2, "nvm ls로 깔아 둔 버전을 봐요. 화살표가 지금 쓰는 버전이에요")

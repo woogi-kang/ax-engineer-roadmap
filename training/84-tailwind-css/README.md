@@ -149,7 +149,7 @@ function App() {
 export default App;
 ```
 
-가격을 굵게 하고 싶은데 이름이 기억나지 않으면 공식 문서 검색창에 `font-weight`를 쳐요. 표에서 `font-bold`(700)를 골라 가격 `p`의 `className`에 붙여요.
+가격을 굵게 하고 싶은데 이름이 기억나지 않으면 공식 문서 검색창에 `font-weight`를 쳐요. 표에서 `font-bold`(700)를 골라 가격 `p`의 `className`에 붙여요. 굵어지는 것을 봤으면 다시 지워요. 아래 완성 코드에는 없어요.
 
 ### 3. 메뉴판 완성
 
