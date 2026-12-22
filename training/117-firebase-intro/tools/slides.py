@@ -221,7 +221,7 @@ o.append(why("NEXT_PUBLIC_: 브라우저 코드가 읽어야 하는 값이라 �
 W("p3con2", o, "콘솔 프로젝트에 웹 앱을 등록하면 firebaseConfig라는 객체가 나와요. 프로젝트 설정의 내 앱에서 언제든 다시 볼 수 있어요. next-cafe는 그중 apiKey, authDomain, projectId, appId 넷을 써요. 콘솔에는 칸이 몇 개 더 보이는데 이 과정에서는 쓰지 않아요. 값은 .env.local에 NEXT_PUBLIC_FIREBASE_로 시작하는 이름으로 넣어요. 오른쪽은 f117의 .env.example이에요. 팀원에게 어떤 이름이 필요한지 알려 주려고 값 없이 이름만 적었어요. 맨 아래 NEXT_PUBLIC_FIREBASE_EMULATOR는 에뮬레이터로 연습할 때만 1을 넣어요. 진짜 프로젝트에 붙일 때는 비워 둬요. Next.js 9강에서 배운 대로 브라우저 코드가 읽는 값이라 NEXT_PUBLIC_을 붙여요." + CONSOLE)
 
 o = [sec("p3con3")] + head(P3, "Firestore 데이터베이스를 만들 때 규칙 모드를 골라요")
-o.append(console_slot(96, 200, 820, 640, "console-firestore-create", "데이터베이스 만들기 창: 위치를 고르고, 프로덕션 모드와 테스트 모드 중 하나를 고르는 단계", "빌드 > Firestore Database > 데이터베이스 만들기"))
+o.append(console_slot(96, 200, 820, 640, "console-firestore-create", "데이터베이스 만들기 창: 위치를 고르고, 프로덕션 모드와 테스트 모드 중 하나를 고르는 단계", "Databases & Storage > Firestore > Create database ([TK: 콘솔의 한국어 메뉴 이름])"))
 MD = [("프로덕션 모드", BRW, "Denies all reads and writes from mobile and web clients.", "브라우저의 읽기와 쓰기를 모두 막고 시작해요. 이 과정은 이쪽을 골라요"),
       ("테스트 모드", ERRC, "allows anyone to read and overwrite your data.", "누구나 읽고 덮어써요. 5파트에서 왜 위험한지 봐요")]
 for k, (t_, c, q, d_) in enumerate(MD):
@@ -231,7 +231,7 @@ for k, (t_, c, q, d_) in enumerate(MD):
              + p(f"margin-top:14px;font-family:{MONO};font-size:21px;line-height:1.5;color:{INK}", e('"' + q + '"'))
              + p(f"margin-top:14px;font-size:25px;line-height:1.5;color:{SUB};word-break:keep-all", e(d_)) + '</div>')
 o.append(say(980, 740, 844, "영어 문장은 Firebase 문서(Firestore 빠른 시작, 2026-12-16에 읽음)의 설명이에요", GRAY, 22, 2, 400))
-W("p3con3", o, "콘솔의 Firestore Database에서 데이터베이스 만들기를 누르면 위치를 고르고 규칙 모드를 골라요. 프로덕션 모드는 문서에 적힌 대로 모바일과 웹 클라이언트의 읽기와 쓰기를 모두 막고 시작해요. 테스트 모드는 누구나 데이터를 읽고 덮어쓸 수 있어요. 처음에는 테스트 모드가 편해 보이지만, 주소만 알면 아무나 손님 한마디를 지우거나 이상한 글을 넣을 수 있어요. 이 과정은 프로덕션 모드로 만들고, 허락할 일을 firestore.rules에 하나씩 적어요. 테스트 모드 규칙이 어떻게 생겼고 무슨 일이 나는지는 5파트에서 에뮬레이터로 직접 봐요. 영어 문장은 Firebase 문서의 Cloud Firestore 빠른 시작 페이지를 2026-12-16에 읽고 옮겼어요." + CONSOLE)
+W("p3con3", o, "콘솔 왼쪽 메뉴의 Databases & Storage에서 Firestore를 열고 Create database를 누르면 위치를 고르고 규칙 모드를 골라요. 영문 메뉴 이름은 Firestore 빠른 시작 문서를 2026-12-22에 보고 적었어요. 한국어 콘솔에서는 이름이 다를 수 있어요. 프로덕션 모드는 문서에 적힌 대로 모바일과 웹 클라이언트의 읽기와 쓰기를 모두 막고 시작해요. 테스트 모드는 누구나 데이터를 읽고 덮어쓸 수 있어요. 처음에는 테스트 모드가 편해 보이지만, 주소만 알면 아무나 손님 한마디를 지우거나 이상한 글을 넣을 수 있어요. 이 과정은 프로덕션 모드로 만들고, 허락할 일을 firestore.rules에 하나씩 적어요. 테스트 모드 규칙이 어떻게 생겼고 무슨 일이 나는지는 5파트에서 에뮬레이터로 직접 봐요. 영어 문장은 Firebase 문서의 Cloud Firestore 빠른 시작 페이지를 2026-12-16에 읽고 옮겼어요." + CONSOLE)
 
 o = [sec("p3cl1")] + head(P3, "client.ts ①: 설정 값은 비밀이 아니라 주소예요")
 cl = ed("f117", "lib/firebase/client.ts", 96, 196, 1180, 22, 0, 10)
@@ -400,8 +400,12 @@ xs = tx(96, rows1[1][1], "21.0.13.1", 22, False)
 o.append(box(1, xs - 6, c1(1) - 18, mw("21.0.13.1", 22) + 12, 36, ERRC, 4))
 xs = tx(96, rows1[-1][1], "25.0.5.1", 22, False)
 o.append(box(2, xs - 6, c1(len(rows1) - 1) - 18, mw("25.0.5.1", 22) + 12, 36, BRW, 4))
-o.append(say(96, 196 + h1 + 40, 1728, 'Firebase 문서의 설치 안내에는 아직 "JDK version 11 or higher"라고 적혀 있어요(2026-12-14 갱신본). firebase-tools 16은 25부터 받아요.', INK, 27, 2, 400))
-W("er1", o, "에뮬레이터는 Java로 돌아요. 그래서 컴퓨터에 JDK가 있어야 해요. Java 21이 깔린 컴퓨터에서 에뮬레이터를 켜면 바로 꺼지면서 firebase-tools no longer supports Java version before 25라는 오류가 나와요. firebase-tools 16은 Java 25 이상만 받는다는 뜻이에요. JDK 25 이상을 설치하고 터미널을 새로 연 뒤 java -version으로 버전을 확인해요. 그러고 나서 같은 명령을 다시 치면 켜져요. Firebase 문서의 설치 안내 페이지에는 아직 JDK 11 이상이라고 적혀 있어요. 이럴 때는 지금 쓰는 도구가 내는 메시지를 따라요. 수업 전에 각자 java -version을 쳐서 25 이상인지 먼저 확인해 두면 좋아요." + TERM + " Java 21과 25가 같이 깔린 강의 준비 컴퓨터에서 JAVA_HOME만 바꿔 실행했어요.")
+o.append(say(96, 196 + h1 + 40, 1728, 'Firebase 문서의 설치 안내도 JDK 25 이상이라고 적어요(2026-12-18 갱신본).', INK, 27, 2, 400))
+for k, (os_, cmd_) in enumerate([("macOS", "brew install --cask temurin@25"), ("Windows", "winget install --id EclipseAdoptium.Temurin.25.JDK -e")]):
+    y0 = 728 + k * 58
+    o.append(p(f"position:absolute;left:96px;top:{y0}px;width:180px;font-size:26px;font-weight:900;color:{BRW}", e(os_), fade(2)))
+    o.append(p(f"position:absolute;left:290px;top:{y0}px;width:1500px;font-family:{MONO};font-size:26px;color:{INK}", e(cmd_), fade(2)))
+W("er1", o, "에뮬레이터는 Java로 돌아요. 그래서 컴퓨터에 JDK가 있어야 해요. Java 21이 깔린 컴퓨터에서 에뮬레이터를 켜면 바로 꺼지면서 firebase-tools no longer supports Java version before 25라는 오류가 나와요. firebase-tools 16은 Java 25 이상만 받는다는 뜻이에요. JDK 25 이상을 설치하고 터미널을 새로 연 뒤 java -version으로 버전을 확인해요. 그러고 나서 같은 명령을 다시 치면 켜져요. 설치 명령은 macOS가 brew install --cask temurin@25, Windows가 winget install --id EclipseAdoptium.Temurin.25.JDK -e예요. 패키지 이름은 2026-12-22에 Homebrew와 winget 공개 목록에서 확인했어요. 수업 전에 각자 java -version을 쳐서 25 이상인지 먼저 확인해 두면 좋아요." + TERM + " Java 21과 25가 같이 깔린 강의 준비 컴퓨터에서 JAVA_HOME만 바꿔 실행했어요.")
 
 o = [sec("er2")] + head(P5, "101자를 남기면 규칙이 막아요: PERMISSION_DENIED")
 we = Win(96, 196, 1000, "about-101", "localhost:3000/about", 610, 760)

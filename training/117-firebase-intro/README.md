@@ -22,8 +22,9 @@
 
 ## 시작하기 전에
 
-- Next.js 19강 끝 모양의 `~/next-cafe`에서 시작해요. Supabase 1강~4강에서 Supabase를 붙인 폴더가 아니라 Next.js 19강 끝 모양이에요. `npm run dev`로 메뉴, 장바구니, 주문 현황, 가게 소개, 관리 화면이 열려야 해요.
-- JDK 25 이상이 있어야 해요. 에뮬레이터는 Java로 돌아요. `java -version`으로 먼저 확인해요.
+- Next.js 19강 끝 모양의 `~/next-cafe`에서 시작해요. Supabase를 붙인 폴더가 있거나 앞 강의 파일이 없으면 실습 0에서 [시작 파일](./start/)로 새로 만들어요.
+- JDK 25 이상이 있어야 해요. 에뮬레이터는 Java로 돌아요. 설치는 실습 0에서 해요.
+- React 13강의 `~/cafe-server`에서 `uv run python -m http.server 8000`을 켜 둬요. 메뉴 화면의 공지를 여기서 받아요.
 - Next.js 9강의 `.env.local`과 `NEXT_PUBLIC_`, Next.js 5강의 `"use client"`와 React 9강의 `useEffect`를 배운 것으로 써요.
 - Google 계정과 Firebase 콘솔은 집에서 따라 할 때만 필요해요. 수업은 콘솔 없이 에뮬레이터로 해요. 카드는 등록하지 않아요.
 - 다루지 않아요: 메뉴를 Firestore로 옮기기와 Admin SDK(2강), 주문 옮기기(3강), 가입과 로그인(3강), 실시간으로 받기(4강), 규칙을 콘솔 프로젝트에 올리기, Storage, Hosting, App Hosting, Functions, Blaze 요금제.
@@ -59,19 +60,9 @@ Next 서버 ── Admin SDK `firebase-admin` (규칙을 건너뛰어요) ──
 - Firestore는 컬렉션 안에 문서를 둬요. 컬렉션은 첫 문서를 쓸 때 저절로 생기고, `addDoc`은 20글자 자동 ID를 만들어요. 시각은 `serverTimestamp()`로 Firestore가 적게 해요.
 - 연습은 에뮬레이터로 해요. 프로젝트 ID를 `demo-`로 시작하게 주면 콘솔 프로젝트 없이 켜지고, 에뮬레이터 밖의 진짜 서비스에는 닿지 않아요.
 
-Supabase와 Firestore
+Supabase의 표와 Firestore의 문서를 견준 표는 슬라이드 19쪽과 20쪽에 있어요.
 
-| | Supabase 2강 | Firestore |
-| --- | --- | --- |
-| 어디에 담나요 | 표 (열을 먼저 정해요) | 컬렉션 (첫 문서를 쓸 때 생겨요) |
-| 하나를 부르는 이름 | 줄 (row) | 문서 (document) |
-| ID | 1, 2, 3 (identity) | 20글자 자동 ID |
-| 시각 | `default now()` | `serverTimestamp()` |
-| 묻는 방법 | SQL | SDK 함수 (`query`, `orderBy`, `limit`) |
-| 누가 데이터에 닿나요 | Next 서버가 `pg`로 | 브라우저가 웹 SDK로, 서버는 Admin SDK로 (2강) |
-| 무엇이 지키나요 | 서버 코드 (표는 RLS로 닫아 둠) | 보안 규칙 `firestore.rules` |
-
-Spark와 Blaze (firebase.google.com/pricing, 2026-12-17에 읽은 값)
+Spark와 Blaze ([firebase.google.com/pricing](https://firebase.google.com/pricing), 2026-12-22에 읽은 값)
 
 | 항목 | Spark | Blaze |
 | --- | --- | --- |
@@ -82,11 +73,42 @@ Spark와 Blaze (firebase.google.com/pricing, 2026-12-17에 읽은 값)
 | Authentication | 월 사용자 50,000명 (전화번호 로그인은 안 돼요) | 같은 무료량이 들어 있어요 |
 | Hosting | 저장 10 GB, 하루 360 MB 전송 | 같은 무료량이 들어 있어요 |
 | Storage · Functions · App Hosting | 쓸 수 없어요 | 쓸 수 있어요 |
-| 새 계정 | | 조건이 맞으면 Google Cloud 크레딧 $300 |
 
 Storage는 2024년 9월에 발표된 변경으로 이제 Blaze 요금제가 있어야 해요. Firebase 문서에 "Cloud Storage for Firebase (even default buckets) now requires projects to be on the pay-as-you-go Blaze pricing plan."이라고 적혀 있어요. Spark 프로젝트는 버킷에 접근할 수 없고 버킷 API가 402나 403 오류를 돌려줘요. 그래서 이 과정은 카드를 등록하지 않고, 메뉴 사진은 `public/images`에 둬요(4강). 요금과 한도는 바뀔 수 있으니 수업 전에 한 번 더 확인해요.
 
 ## 실습
+
+### 0. 시작 폴더와 JDK 준비하기
+
+Supabase 1강~4강을 따라 했다면 `~/next-cafe`에 Supabase가 붙어 있어요. 그 폴더는 이름을 바꿔 남겨 두고 새로 만들어요. `create-next-app`이 묻는 말에는 추천 기본값을 골라요.
+
+```bash
+cd ~
+mv next-cafe next-cafe-supabase
+npx create-next-app@latest next-cafe
+```
+
+[시작 파일](./start/)을 받아 `~/next-cafe`에 덮어써요. Next.js 19강 끝 모양이에요. 메뉴 사진은 들어 있지 않아서 앞 폴더에서 가져와요.
+
+```bash
+cd ~/next-cafe
+cp -r ../next-cafe-supabase/public/images public/
+cp .env.example .env.local
+npm install zod zustand @tanstack/react-query @tanstack/react-query-devtools
+git add .
+git commit -m "feat: Next.js 19강 끝 모양에서 시작하기"
+```
+
+앞 폴더가 없으면 `public/images`에 아무 사진이나 `americano.jpg`, `latte.jpg`, `mocha.jpg`, `greentea.jpg`, `new.jpg`라는 이름으로 넣어요. `npm run dev`를 켜서 메뉴, 장바구니, 주문 현황, 가게 소개, 관리 화면이 열리는지 봐요.
+
+JDK는 아래 명령으로 설치해요. 도중에 컴퓨터 암호를 물을 수 있어요.
+
+| 컴퓨터 | 명령 |
+| --- | --- |
+| macOS | `brew install --cask temurin@25` |
+| Windows | `winget install --id EclipseAdoptium.Temurin.25.JDK -e` |
+
+터미널을 새로 열고 `java -version`을 쳐요. 첫 줄이 `openjdk version "25.0.5.1"`처럼 25 이상이면 돼요. 더 낮으면 에뮬레이터가 켜지지 않아요.
 
 ### 1. Next.js 19강 앱에 무엇이 빠졌는지 보기
 
@@ -111,17 +133,7 @@ npm install -D firebase-tools
 
 `firebase`는 웹 SDK예요. `firebase-tools`는 `firebase` 명령을 주는 개발용 도구라서 `-D`로 devDependencies에 넣어요.
 
-```bash
-npm ls firebase firebase-tools
-npx firebase --version
-```
-
-```
-next-cafe@0.1.0 ~/next-cafe
-+-- firebase-tools@16.0.0
-`-- firebase@13.5.1
-16.0.0
-```
+`npm ls firebase firebase-tools`를 치면 설치한 버전이 나와요. 이 강의의 출력은 firebase 13.5.1, firebase-tools 16.0.0으로 받았어요.
 
 ### 3. 에뮬레이터 켜기
 
@@ -161,32 +173,26 @@ service cloud.firestore {
 이 파일 없이 켜면 `Cloud Firestore rules file … does not exist.` 경고가 나오고, 에뮬레이터가 모든 읽기와 쓰기를 허락해요. 나중에 파일을 만들어도 다시 읽지 않아요.
 
 ```bash
-java -version
 npx firebase emulators:start --project demo-next-cafe
 ```
 
 ```
-i  emulators: Starting emulators: auth, firestore
 i  emulators: Detected demo project ID "demo-next-cafe", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
-i  firestore: Firestore Emulator logging to firestore-debug.log
-✔  firestore: Firestore Emulator was started in standard edition.
-✔  firestore: Firestore Emulator UI websocket is running on 9150.
-┌─────────────────────────────────────────────────────────────┐
-│ ✔  All emulators ready! It is now safe to connect your app. │
-│ i  View Emulator UI at http://127.0.0.1:4000/               │
-└─────────────────────────────────────────────────────────────┘
-┌────────────────┬────────────────┬─────────────────────────────────┐
-│ Emulator       │ Host:Port      │ View in Emulator UI             │
-├────────────────┼────────────────┼─────────────────────────────────┤
-│ Authentication │ 127.0.0.1:9099 │ http://127.0.0.1:4000/auth      │
-├────────────────┼────────────────┼─────────────────────────────────┤
-│ Firestore      │ 127.0.0.1:8080 │ http://127.0.0.1:4000/firestore │
-└────────────────┴────────────────┴─────────────────────────────────┘
-  Emulator Hub host: 127.0.0.1 port: 4400
-  Other reserved ports: 4500, 9150
+✔  All emulators ready! It is now safe to connect your app.
+i  View Emulator UI at http://127.0.0.1:4000/
 ```
 
-이 터미널은 켜 둔 채로 두고, 다른 명령은 새 터미널에서 쳐요. `.gitignore`에는 `firebase-debug.log`, `firestore-debug.log`, `ui-debug.log`, `.firebase/`를 더해 두었어요.
+중요한 세 줄만 옮겼어요. Authentication은 9099번, Firestore는 8080번 포트에서 떠요.
+
+이 터미널은 켜 둔 채로 두고, 다른 명령은 새 터미널에서 쳐요. 에뮬레이터가 남기는 파일은 커밋하지 않게 `.gitignore` 끝에 더해요.
+
+```
+# firebase
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+.firebase/
+```
 
 ### 4. 스크립트로 첫 문서 쓰기
 
@@ -230,21 +236,9 @@ ID는 실행할 때마다 달라요. 브라우저에서 http://127.0.0.1:4000 �
 
 1. Google 계정으로 console.firebase.google.com에 들어가 새 프로젝트를 만들고 이름을 `next-cafe`로 적어요. 요금제는 Spark 그대로 둬요.
 2. 프로젝트 설정의 내 앱에서 웹 앱을 등록하면 `firebaseConfig`가 나와요. apiKey, authDomain, projectId, appId 넷을 `.env.local`에 옮겨요.
-3. Firestore Database에서 데이터베이스를 만들 때 프로덕션 모드를 골라요. 테스트 모드는 누구나 읽고 덮어쓰는 규칙으로 시작해요.
+3. 왼쪽 메뉴의 Databases & Storage > Firestore([TK: 콘솔의 한국어 메뉴 이름])에서 Create database를 눌러 데이터베이스를 만들고, 프로덕션 모드를 골라요. 영문 이름은 [Firestore 빠른 시작](https://firebase.google.com/docs/firestore/quickstart) 문서를 2026-12-22에 보고 적었어요. 테스트 모드는 누구나 읽고 덮어쓰는 규칙으로 시작해요.
 
-`.env.example`에는 이름만 적어 둬요.
-
-```
-# Firebase 콘솔 > 프로젝트 설정 > 내 앱에서 복사해요
-NEXT_PUBLIC_FIREBASE_API_KEY=
-NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=
-NEXT_PUBLIC_FIREBASE_PROJECT_ID=
-NEXT_PUBLIC_FIREBASE_APP_ID=
-# 에뮬레이터로 연습할 때만 1
-NEXT_PUBLIC_FIREBASE_EMULATOR=
-```
-
-수업에서는 에뮬레이터용 값을 `.env.local`에 넣어요. 데모 프로젝트라 apiKey와 appId는 아무 글자나 돼요.
+수업에서는 에뮬레이터용 값을 `.env.local` 끝에 넣어요. 데모 프로젝트라 apiKey와 appId는 아무 글자나 돼요. `.env.example`에는 같은 이름을 값 없이 적어 둬요.
 
 ```
 NEXT_PUBLIC_FIREBASE_API_KEY=demo-key
@@ -286,42 +280,66 @@ if (process.env.NEXT_PUBLIC_FIREBASE_EMULATOR === "1" && !g.__emulatorConnected)
 
 ### 7. 손님 한마디 (`components/Reviews.tsx`, `/about`)
 
-쓰기는 `addDoc`으로 해요.
+`components/Reviews.tsx`를 새로 만들어요. 읽기와 쓰기를 맡는 부분이에요. import, state, 화면까지 있는 전체 코드는 [Reviews.tsx](../118-firebase-firestore/start/components/Reviews.tsx)에 있어요. 그대로 옮겨요.
 
 ```tsx
-await addDoc(collection(db, "reviews"), {
-  text,
-  createdAt: serverTimestamp(),
-});
+async function load() {
+  const q = query(collection(db, "reviews"), orderBy("createdAt", "desc"), limit(5));
+  const snap = await getDocs(q);
+  setReviews(snap.docs.map((d) => ({ id: d.id, text: d.data().text })));
+}
+
+useEffect(() => {
+  load().catch((e) => setError(e.message));
+}, []);
+
+async function submit(e: React.FormEvent) {
+  e.preventDefault();
+  setError("");
+  try {
+    await addDoc(collection(db, "reviews"), {
+      text,
+      createdAt: serverTimestamp(),
+    });
+    setText("");
+    await load();
+  } catch (err) {
+    setError((err as Error).message);
+  }
+}
 ```
 
-읽기는 최근 다섯 개를 한 번 읽어요.
+- `load`는 `createdAt`이 최근인 것부터 다섯 개를 한 번 읽어요.
+- `submit`은 `addDoc`으로 문서를 더하고 목록을 다시 읽어요. 규칙에 막히면 오류 글을 입력 칸 아래에 보여 줘요.
+
+`app/about/page.tsx`에는 두 줄을 더해요. 한 줄은 맨 위 import이고, 한 줄은 `</main>` 바로 앞이에요.
 
 ```tsx
-const q = query(collection(db, "reviews"), orderBy("createdAt", "desc"), limit(5));
-const snap = await getDocs(q);
-setReviews(snap.docs.map((d) => ({ id: d.id, text: d.data().text })));
+import Reviews from "@/components/Reviews";
+```
+
+```tsx
+      <Reviews />
 ```
 
 `npm run dev`로 개발 서버를 켜고 http://localhost:3000/about 에서 한마디를 남겨요. 새 글이 목록 맨 위에 붙어요. 스크립트로 쓴 문서도 같은 목록에 보여요.
 
 ### 8. `firestore.rules`가 쓰기를 막는 장면
 
-실습 3에서 만든 규칙은 `reviews`를 누구나 읽게 하고, `text`가 글자이면서 1자부터 100자까지일 때만 새로 쓰게 해요. 101자를 남기면 입력 칸 아래에 `PERMISSION_DENIED: false for 'create' @ L7`이 떠요. 스크립트로 보내도 같아요.
-
-```
-[FirebaseError: 7 PERMISSION_DENIED: 
-false for 'create' @ L7] {
-  code: 'permission-denied',
-```
-
-`@ L7`은 `firestore.rules`의 7번째 줄이에요. 그 줄에서 시작하는 `allow create`가 거짓이 됐어요.
+실습 3에서 만든 규칙은 `reviews`를 누구나 읽게 하고, `text`가 글자이면서 1자부터 100자까지일 때만 새로 쓰게 해요. 101자를 남기면 입력 칸 아래에 `PERMISSION_DENIED: false for 'create' @ L7`이 떠요. 스크립트로 보내도 같아요. `@ L7`은 `firestore.rules`의 7번째 줄이에요. 그 줄에서 시작하는 `allow create`가 거짓이 됐어요.
 
 규칙도 바꿔 봐요. `100`을 `5`로 고쳐 저장하면 에뮬레이터 터미널에 아래 두 줄이 뜨고, 그때부터 여섯 글자만 돼도 막혀요. 앞에서 쓴 한마디는 그대로 있어요. 확인한 뒤 `100`으로 되돌려 저장해요.
 
 ```
 i  firestore: Change detected, updating rules...
 ✔  firestore: Rules updated.
+```
+
+이 규칙은 `text`만 봐요. 다른 필드를 덧붙이거나 `createdAt`에 엉뚱한 시각을 넣어도 통과해요. 실제로 쓸 서비스라면 `allow create: if` 뒤에 두 조건을 더해요. 연습 앱에서는 넣지 않고 넘어가요.
+
+```
+request.resource.data.keys().hasOnly(['text', 'createdAt'])
+&& request.resource.data.createdAt == request.time
 ```
 
 ### 9. 에뮬레이터 데이터 남기기
@@ -332,15 +350,10 @@ i  firestore: Change detected, updating rules...
 npx firebase emulators:start --project demo-next-cafe --export-on-exit=./emulator-data
 ```
 
-`Ctrl+C`로 끄면 `./emulator-data`에 써 둬요. 다음에는 그 폴더를 읽으면서 켜요.
+`Ctrl+C`로 끄면 `./emulator-data`에 써 두고 `✔  Export complete`를 찍어요. 다음에는 그 폴더를 읽으면서 켜요.
 
 ```bash
 npx firebase emulators:start --project demo-next-cafe --import=./emulator-data --export-on-exit
-```
-
-```
-i  Automatically exporting data using --export-on-exit "./emulator-data" please wait for the export to finish...
-✔  Export complete
 ```
 
 `git status --short`에 `?? emulator-data/`가 보이면 `.gitignore`에 `emulator-data/`를 더해요.
@@ -362,7 +375,7 @@ i  Automatically exporting data using --export-on-exit "./emulator-data" please 
 
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |
-| `firebase-tools no longer supports Java version before 25` | JDK가 25보다 낮아요 | JDK 25 이상을 설치하고 새 터미널을 열어요 |
+| `firebase-tools no longer supports Java version before 25` | JDK가 25보다 낮아요 | 실습 0의 명령으로 JDK 25를 설치하고 새 터미널을 열어요 |
 | 목록이 비어 있고 오류 글도 없어요, Console에 `Could not reach Cloud Firestore backend` | 에뮬레이터가 꺼져 있어요 | 에뮬레이터 터미널에 `All emulators ready!`가 있는지 봐요 |
 | 스크립트가 `UNAVAILABLE … ECONNREFUSED 127.0.0.1:8080`만 찍고 끝나지 않아요 | 에뮬레이터가 꺼져 있어요 | Ctrl+C로 멈추고 에뮬레이터부터 켜요 |
 | `PERMISSION_DENIED … false for 'create' @ L7` | 규칙의 조건을 넘었어요 | 글자 수와 필드 이름을 확인해요 |
@@ -371,70 +384,9 @@ i  Automatically exporting data using --export-on-exit "./emulator-data" please 
 | `Firestore has already been started and its settings can no longer be changed` | 첫 요청 뒤에 다른 주소로 다시 연결했어요 | 연결은 `client.ts` 한 곳에서만 해요 |
 | 다시 켰더니 데이터가 없어요 | 에뮬레이터는 데이터를 메모리에만 둬요 | `--export-on-exit`와 `--import`를 붙여요 |
 
-## 출처
-
-| 내용 | 출처 | 읽은 날 |
-| --- | --- | --- |
-| Spark와 Blaze의 한도, Blaze에서만 쓰는 제품, $300 크레딧 | firebase.google.com/pricing | 2026-12-17 |
-| Storage가 Blaze 요금제인 까닭, 402·403 오류, `PROJECT_ID.firebasestorage.app` | FAQs about changes to Cloud Storage for Firebase announced in September 2024 | 2026-12-17 |
-| API 키는 코드에 넣어도 돼요, 데이터는 보안 규칙이 지켜요 | Learn about using and managing API keys (2026-12-14 갱신본) | 2026-12-16 |
-| 에뮬레이터 기본 포트, Node.js와 JDK 요구 사항 | Install, configure and integrate Local Emulator Suite (2026-12-14 갱신본) | 2026-12-16 |
-| 테스트 모드와 프로덕션 모드 설명 | Get started with Cloud Firestore | 2026-12-16 |
-| 문서와 컬렉션, 저절로 생기는 컬렉션 | Cloud Firestore Data model | 2026-12-16 |
-| `allow read, write: if true;`를 쓰지 말 것, 콘솔의 기본 규칙 | Avoid insecure rules | 2026-12-16 |
-
 ## 강사용
 
-<details>
-<summary>파일 구조와 다시 만드는 법</summary>
-
-```
-slides/
-  deck.json        슬라이드 순서와 파트 구분
-  *.html           한 장에 한 파일 (1920×1080, 발표자 노트는 <aside>)
-tools/
-  capture.sh       next-cafe 클론에서 태그를 바꿔 가며 명령, 에뮬레이터, 개발 서버를 실제로 돌리고 출력을 모아요
-  shots.js         Playwright로 앱 화면과 Emulator UI를 찍어요
-  collect.py       capture.sh의 출력을 정리해 tools/out/res.json과 tools/out/shots/를 만들어요
-  variants/        함정 장면에만 쓰는 파일 (e_test_open, e_test_expired, e_twice)
-  base.py          편집기, 터미널, 브라우저 창 그림
-  gen.py           장 생성 (도우미를 정의하고 slides.py를 실행)
-  slides.py        33장의 내용
-  out/pending_shots.json   아직 못 찍은 콘솔 화면 목록
-firebase-intro-slides.html   배포용 HTML
-firebase-intro-slides.pdf    슬라이드 PDF (커밋하지 않아요)
-```
-
-- 코드는 next-cafe 태그 `f117`의 파일 그대로예요. 1장의 화면과 `git status`는 태그 `f112`예요.
-- 출력은 `capture.sh`가 Node.js 26.14.0, Next.js 16.5.1, firebase 13.5.1(로그에는 `Firestore (13.5.0)`로 찍혀요), firebase-tools 16.0.0, OpenJDK 25.0.5.1로 받았어요. Java 21 오류 장면만 OpenJDK 21.0.13.1로 `JAVA_HOME`을 바꿔 받았어요.
-- 개발 서버는 다른 작업과 겹치지 않게 3117번 포트에서 켰고, 슬라이드와 README에는 수업 포트 3000으로 바꿔 적었어요. 에뮬레이터는 기본 포트(Firestore 8080, Auth 9099, UI 4000) 그대로예요.
-- 에뮬레이터 출력에서 강의 준비 컴퓨터에서만 나온 줄은 뺐어요. 공지 문구를 받아 오지 못했다는 줄(`Unable to fetch the CLI MOTD`), IPv6(`::1`) 포트 경고, 같은 데모 ID로 다른 에뮬레이터가 떠 있다는 경고예요. 슬라이드의 에뮬레이터 표는 글꼴 때문에 테두리 선을 뺐고, README에는 그대로 옮겼어요.
-- 경로 `/home/claude/w/r117`은 `~/next-cafe`로 바꿔 적었어요. 문서 ID와 시각은 실행할 때마다 달라요.
-- 함정 장면은 `tools/variants`의 파일을 클론 위에 잠깐 덮어 받았어요. 테스트 모드 규칙 두 개는 콘솔의 테스트 모드 규칙과 같은 모양(`request.time < timestamp.date(…)`)으로 쓴 것이고 날짜만 2027-01-16과 2026-12-01로 정했어요. 콘솔이 실제로 넣는 날짜와 주석은 확인하지 못했어요. 다른 주소로 다시 연결하는 장면은 `hello-twice.mjs`로 받았어요. 같은 주소로 다시 연결하면 SDK가 그냥 넘어간다는 것은 firebase 13.5.1의 소스와 실행 결과로 확인했어요.
-- 에뮬레이터가 꺼진 장면의 Console에서는 오류 줄만 옮겼고, 강의 준비 컴퓨터의 네트워크 때문에 사진 한 장을 못 받은 `ERR_TUNNEL_CONNECTION_FAILED` 줄은 뺐어요.
-- `.env.local`은 throwaway 값이라도 Firebase 줄(`NEXT_PUBLIC_FIREBASE_…`)만 옮겼고, 2강용 서버 키 줄은 넣지 않았어요.
-- 콘솔 화면 세 장(11~13쪽)은 Google 계정이 있어야 해서 회색 점선 칸으로 두었어요. 찍을 화면과 메뉴는 `tools/out/pending_shots.json`에 있어요. `tools/out/shots/`에 같은 이름으로 넣고 `gen.py`를 다시 실행하면 칸 대신 그림이 들어가요.
-- Firebase 문서의 설치 안내에는 JDK 11 이상이라고 적혀 있지만(2026-12-14 갱신본), firebase-tools 16.0.0은 25 미만에서 멈춰요. 23쪽은 실제 오류를 따랐어요.
-- `demo-`로 시작하는 프로젝트 ID 설명은 문서 대신 CLI가 찍는 `Detected demo project ID` 줄을 따랐어요.
-
-다시 만들기(이 챕터 폴더에서):
-
-```bash
-export PATH=/usr/lib/jvm/java-25-openjdk-amd64/bin:/tmp/n26/node_modules/node/bin:$PATH JAVA_HOME=/usr/lib/jvm/java-25-openjdk-amd64
-export PLAYWRIGHT_BROWSERS_PATH=/home/claude/pw-browsers NODE_PATH=/home/claude/ax-engineer-roadmap/training/site/node_modules
-bash tools/capture.sh                          # 클론 /home/claude/w/r117에서 출력과 화면을 받아요 (끝나면 f117로 돌아가요)
-python3 tools/collect.py /tmp/fb/cap117 /home/claude/w/r117   # tools/out/res.json과 shots
-python3 tools/gen.py slides                    # slides/*.html, deck.json, pending_shots.json
-node ../tools/build_player.js slides firebase-intro-slides.html
-node ../tools/export.js slides firebase-intro-slides.pdf
-node ../tools/check.js slides /tmp/review117/raw
-node ../tools/boxcheck.js slides
-node ../tools/playshots.js firebase-intro-slides.html /tmp/review117/played
-```
-
-`capture.sh`를 돌리기 전에 Next.js 19강의 공지 서버(127.0.0.1:8000)가 켜져 있어야 하고, 8080·9099·4000·3117번 포트가 비어 있어야 해요. 다 받은 뒤에는 개발 서버와 에뮬레이터를 꺼요.
-
-</details>
+출처와 확인한 날, 파일 구조, 덱을 다시 만드는 법은 [tools/README.md](./tools/README.md)에 있어요.
 
 ---
 
