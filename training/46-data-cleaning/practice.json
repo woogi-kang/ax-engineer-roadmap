@@ -1,32 +1,154 @@
 {
  "v": 1,
- "kind": "replay",
- "source": "46-data-cleaning 덱의 터미널 화면(챕터 도구로 실제 실행한 출력)",
+ "kind": "python",
+ "source": "작은 표로 만든 칸을 Python 3.14.1, pandas 3.1.2에서 실행한 출력(고쳐 보는 칸은 고친 코드의 출력)",
+ "packages": [
+  "numpy",
+  "pandas"
+ ],
  "cells": [
   {
-   "id": "setup-1",
-   "page": 3,
-   "title": "1강의 ml-basics에 seaborn과 matplotlib을 더해요",
-   "part": "들어가기",
-   "steps": [
-    {
-     "cmd": "cd ml-basics",
-     "out": []
-    },
-    {
-     "cmd": "uv add seaborn matplotlib",
-     "out": [
-      "Resolved 44 packages in 15ms",
-      "Installed 8 packages in 7ms",
-      " + contourpy==1.4.0",
-      "…",
-      " + matplotlib==3.11.2",
-      " + pillow==13.0.0",
-      " + pyparsing==3.3.3",
-      " + seaborn==0.13.2"
-     ]
-    }
-   ]
+   "id": "c1",
+   "chain": "t",
+   "code": "import pandas as pd\n\ndf = pd.DataFrame({\n    \"name\": [\"가람\", \"나래\", \"다온\", \"라온\", \"마루\", \"바다\"],\n    \"age\": [22.0, None, 26.0, 35.0, None, 28.0],\n    \"fare\": [8.0, 71.0, 8.0, 53.0, 9.0, 512.0],\n    \"town\": [\"Southampton\", \"Cherbourg\", \"Southampton\", \"Southampton\", None, \"Southampton\"]\n})\ndf.isnull().sum()",
+   "expect": [
+    "name    0",
+    "age     2",
+    "fare    0",
+    "town    1",
+    "dtype: int64"
+   ],
+   "page": 9,
+   "title": "작은 승객 표를 만들고 열마다 빈칸 수를 세요",
+   "part": "2 · 훑어보고 빈칸 찾기"
+  },
+  {
+   "id": "c2",
+   "chain": "t",
+   "code": "df.loc[df[\"age\"].isnull(), [\"name\", \"age\"]]",
+   "expect": [
+    "  name  age",
+    "1   나래  NaN",
+    "4   마루  NaN"
+   ],
+   "page": 10,
+   "title": "나이가 빈 승객이 누구인지 봐요. age를 town으로 바꿔서도 찾아봐요",
+   "part": "2 · 훑어보고 빈칸 찾기"
+  },
+  {
+   "id": "c3",
+   "chain": "t",
+   "code": "ticket = pd.DataFrame({\"fare\": [8, 8, 9, 53, 71, 512]})\nprint(\"평균:\", round(ticket[\"fare\"].mean(), 1))\nprint(\"중앙값:\", ticket[\"fare\"].median())",
+   "expect": [
+    "평균: 110.2",
+    "중앙값: 31.0"
+   ],
+   "page": 11,
+   "title": "512를 60으로 바꾸면 평균과 중앙값 가운데 무엇이 움직일까요",
+   "part": "3 · 빈칸 채우기"
+  },
+  {
+   "id": "c4",
+   "chain": "t",
+   "code": "df[\"age\"].fillna(df[\"age\"].mean())\ndf[\"age\"].tolist()",
+   "expect": [
+    "[22.0, 27.75, 26.0, 35.0, 27.75, 28.0]"
+   ],
+   "page": 12,
+   "title": "fillna를 했는데 nan이 그대로예요. 평균으로 채워지게 고쳐 봐요",
+   "part": "3 · 빈칸 채우기",
+   "diff": "고쳐 보는 칸이에요. 처음 코드는 nan이 두 개 남아요. 채운 결과를 다시 담으면 그 자리에 27.75가 나와요."
+  },
+  {
+   "id": "c5",
+   "chain": "t",
+   "code": "town = df[\"town\"].mode()\ndf[\"town\"] = df[\"town\"].fillna(town)\ndf[\"town\"].tolist()",
+   "expect": [
+    "['Southampton', 'Cherbourg', 'Southampton', 'Southampton', 'Southampton', 'Southampton']"
+   ],
+   "page": 14,
+   "title": "최빈값으로 채웠는데 nan이 남아요. 도시 이름으로 채워지게 고쳐 봐요",
+   "part": "3 · 빈칸 채우기",
+   "diff": "고쳐 보는 칸이에요. mode()는 값 하나가 아니라 번호가 붙은 줄을 돌려줘요. 거기서 값 하나를 꺼내면 nan 자리에 Southampton이 나와요."
+  },
+  {
+   "id": "c6",
+   "chain": "t",
+   "code": "ticket = pd.DataFrame({\"fare\": [7, 8, 8, 9, 13, 20, 22, 60, 512]})\nq1 = ticket[\"fare\"].quantile(0.25)\nq3 = ticket[\"fare\"].quantile(0.75)\nupper = q3 + 1.5 * (q3 - q1)\nprint(\"위 기준:\", upper)\nticket[ticket[\"fare\"] > upper]",
+   "expect": [
+    "위 기준: 43.0",
+    "   fare",
+    "7    60",
+    "8   512"
+   ],
+   "page": 18,
+   "title": "1.5를 3으로 바꾸면 튀는 값 후보가 몇 줄로 줄어들까요",
+   "part": "4 · 튀는 값과 중복"
+  },
+  {
+   "id": "c7",
+   "chain": "t",
+   "code": "ticket[(ticket[\"fare\"] < 8) & (ticket[\"fare\"] > upper)]",
+   "expect": [
+    "   fare",
+    "0     7",
+    "7    60",
+    "8   512"
+   ],
+   "page": 19,
+   "title": "8보다 작거나 위 기준보다 큰 요금을 고르게 고쳐 봐요",
+   "part": "4 · 튀는 값과 중복",
+   "diff": "고쳐 보는 칸이에요. 처음 코드는 빈 표가 나와요. 둘 중 하나만 맞아도 고르게 바꾸면 세 줄이 나와요."
+  },
+  {
+   "id": "c8",
+   "chain": "t",
+   "code": "visit = pd.DataFrame({\n    \"who\": [\"민지\", \"준호\", \"민지\", \"민지\"],\n    \"day\": [1, 1, 1, 2]\n})\nprint(\"중복 행:\", visit.duplicated().sum())\nvisit[visit.duplicated(keep=False)]",
+   "expect": [
+    "중복 행: 1",
+    "  who  day",
+    "0  민지    1",
+    "2  민지    1"
+   ],
+   "page": 21,
+   "title": "keep=False를 지우면 몇 줄이 보일까요",
+   "part": "4 · 튀는 값과 중복"
+  },
+  {
+   "id": "c9",
+   "chain": "t",
+   "code": "room = pd.DataFrame({\"deck\": [\"C\", None, \"E\"]})\nroom[\"deck\"] = room[\"deck\"].astype(\"category\")  # category 열로 바꾸는 줄이에요\nroom[\"deck\"] = room[\"deck\"].fillna(\"Unknown\")\nroom[\"deck\"].tolist()",
+   "expect": [
+    "['C', 'Unknown', 'E']"
+   ],
+   "page": 26,
+   "title": "category 열에 없는 값을 넣어서 오류가 나요. 칸부터 늘려 봐요",
+   "part": "5 · 그래프와 오류",
+   "diff": "고쳐 보는 칸이에요. 처음 코드는 TypeError가 나요. fillna 앞에서 칸을 늘리면 세 값이 모두 나와요."
+  },
+  {
+   "id": "c10",
+   "chain": "t",
+   "code": "rider = pd.DataFrame({\n    \"pclass\": [3, 3, 1, 3],\n    \"age\": [28.0, None, 40.0, 22.0],\n    \"fare\": [8, 8, 71, 8]\n})\nprint(\"채우기 전:\", rider.duplicated().sum())\nrider[\"age\"] = rider[\"age\"].fillna(28.0)\nprint(\"채운 뒤:\", rider.duplicated().sum())",
+   "expect": [
+    "채우기 전: 0",
+    "채운 뒤: 1"
+   ],
+   "page": 29,
+   "title": "28 대신 30으로 채우면 중복이 생길까요",
+   "part": "5 · 그래프와 오류"
+  },
+  {
+   "id": "c11",
+   "chain": "t",
+   "code": "df[\"age\"] = df[\"age\"].fillna(df[\"age\"].mean())\ndf[\"town\"] = df[\"town\"].fillna(df[\"town\"].mode()[0])\nprint(\"남은 빈칸:\", df.isnull().sum().sum())\nprint(\"크기:\", df.shape)",
+   "expect": [
+    "남은 빈칸: 0",
+    "크기: (6, 4)"
+   ],
+   "page": 32,
+   "title": "첫 칸의 표를 한 셀로 정리해요",
+   "part": "6 · 실제 상황"
   }
  ]
 }

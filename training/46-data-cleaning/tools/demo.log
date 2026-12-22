@@ -279,16 +279,12 @@ Text(0.5, 0, '나이(세)')
 === e-dup: 채우는 값에 따라 중복이 달라져요
 --- [1] 'import pandas as pd\nimport seaborn as sns\n\ndf = sns.load_dataset("titanic")\ndf.shape'
 (891, 15)
---- [2] 'print("채우기 전:", df.duplicated().sum())'
+--- [2] 'df = sns.load_dataset("titanic")\nprint("채우기 전:", df.duplicated().sum())\n\na = df.copy()\na["age"] = a["age"].fillna(a["age"].mean())\nprint("평균으로:", a.duplicated().sum())\n\nb = df.copy()\nb["age"] = b["age"].fillna(b["age"].median())\nprint("중앙값으로:", b.duplicated().sum())'
 채우기 전: 107
-
---- [3] 'a = df.copy()\na["age"] = a["age"].fillna(a["age"].mean())\nprint("평균으로:", a.duplicated().sum())'
 평균으로: 107
-
---- [4] 'b = df.copy()\nb["age"] = b["age"].fillna(b["age"].median())\nprint("중앙값으로:", b.duplicated().sum())'
 중앙값으로: 110
 
---- [5] 'new = b.duplicated() & ~df.duplicated()\nb[new][["pclass", "sex", "age", "fare"]]'
+--- [3] 'new = b.duplicated() & ~df.duplicated()\nb[new][["pclass", "sex", "age", "fare"]]'
      pclass   sex   age     fare
 105       3  male  28.0   7.8958
 826       3  male  28.0  56.4958
@@ -296,15 +292,15 @@ Text(0.5, 0, '나이(세)')
 === e-cat
 --- [1] 'import pandas as pd\nimport seaborn as sns\n\ndf = sns.load_dataset("titanic")\ndf.shape'
 (891, 15)
---- [2] 'df["deck"] = df["deck"].fillna("Unknown")'
+--- [2] 'df = sns.load_dataset("titanic")\ndf["deck"] = df["deck"].fillna("Unknown")'
 TypeError: Cannot setitem on a Categorical with a new category (Unknown), set the categories first
 === e-assign
 --- [1] 'import pandas as pd\nimport seaborn as sns\n\ndf = sns.load_dataset("titanic")\ndf.shape'
 (891, 15)
---- [2] 'df["age"].fillna(29.7)\ndf["age"].isnull().sum()'
+--- [2] 'df = sns.load_dataset("titanic")\ndf["age"].fillna(29.7)\ndf["age"].isnull().sum()'
 np.int64(177)
---- [3] 'df["age"].fillna(29.7, inplace=True)\ndf["age"].isnull().sum()'
-<stderr>/tmp/ipykernel_3650/197582984.py:1: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+--- [3] 'df = sns.load_dataset("titanic")\ndf["age"].fillna(29.7, inplace=True)\ndf["age"].isnull().sum()'
+<stderr>/tmp/ipykernel_8194/2683018515.py:2: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
 Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
 
 For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
@@ -318,7 +314,7 @@ np.int64(0)
 === e-mode
 --- [1] 'import pandas as pd\nimport seaborn as sns\n\ndf = sns.load_dataset("titanic")\ndf.shape'
 (891, 15)
---- [2] 'df.loc[:, "embark_town"] = df["embark_town"].fillna(df["embark_town"].mode())\ndf["embark_town"].value_counts(dropna=False)'
+--- [2] 'df = sns.load_dataset("titanic")\ndf.loc[:, "embark_town"] = df["embark_town"].fillna(df["embark_town"].mode())\ndf["embark_town"].value_counts(dropna=False)'
 embark_town
 Southampton    644
 Cherbourg      168
@@ -372,14 +368,14 @@ Text(0.5, 0, '나이(세)')
 Text(0.5, 0, '나이(세)')
 <image saved ~/ml-basics-demo/46-data-cleaning/tools/img/xhist-1.png>
 <Figure size 1200x800 with 1 Axes>
---- [4] '(df["age"].round(1) == 29.7).sum()'
+--- [4] 'df = sns.load_dataset("titanic")\n(df["age"].round(1) == 29.7).sum()'
 np.int64(0)
---- [5] 'df.loc[:, "age"] = df["age"].fillna(df["age"].mean())\nfig, ax = plt.subplots(figsize=(6, 4))\nax.hist(df["age"], bins=20, color="blue", edgecolor="black")\nax.set_title("나이 분포 (평균으로 채운 뒤)")\nax.set_xlabel("나이(세)")'
+--- [5] 'df["age"] = df["age"].fillna(df["age"].mean())\n(df["age"].round(1) == 29.7).sum()'
+np.int64(177)
+--- [6] 'fig, ax = plt.subplots(figsize=(6, 4))\nax.hist(df["age"], bins=20, color="blue", edgecolor="black")\nax.set_title("나이 분포 (평균으로 채운 뒤)")\nax.set_xlabel("나이(세)")'
 Text(0.5, 0, '나이(세)')
 <image saved ~/ml-basics-demo/46-data-cleaning/tools/img/xhist-2.png>
 <Figure size 1200x800 with 1 Axes>
---- [6] '(df["age"].round(1) == 29.7).sum()'
-np.int64(177)
 --- [7] 'import numpy as np\nraw = sns.load_dataset("titanic")["age"].dropna()\nprint(np.histogram(raw, bins=20)[0][7], np.histogram(df["age"], bins=20)[0][7])'
 84 261
 
