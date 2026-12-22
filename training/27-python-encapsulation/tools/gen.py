@@ -324,7 +324,7 @@ def finish(parts, toc_note, title):
 
 def cover(lines, h1, sub, note, accent="#F2B27A", h1size=92):
     cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-           f'<p style="font-size:28px;font-weight:700;color:{accent};letter-spacing:2px">풀스택 AI/AX 엔지니어 · 보충 학습 자료</p>',
+           f'<p style="font-size:28px;font-weight:700;color:{accent};letter-spacing:2px">풀스택 AI/AX 엔지니어 · 파이썬 프로그래밍 16강</p>',
            f'<h1{SLAM(1)} style="font-size:{h1size}px;font-weight:900;line-height:1.1;color:#F6F5F1">{h1}</h1>',
            f'<p style="font-size:40px;line-height:1.4;color:#BFC6D4">{sub}</p>']
     cov.append('<div id="cov-code" style="position:absolute;left:880px;top:290px;width:920px;height:500px;background:#252B36;border-radius:24px;padding:44px 52px;display:flex;flex-direction:column;justify-content:center;gap:16px">')
@@ -467,6 +467,7 @@ o.append(p(f"position:absolute;left:96px;top:{BY + 20}px;font-size:30px;font-wei
 o.append(code_big(96, DY - 110, "kim.stamps = 100", 36, RED, at(3)))
 o.append(harrow(560, DY - 100, 400, RED, WIPE(3)))
 o.append(p(f"position:absolute;left:{BX - 60}px;top:{DY - 128}px;font-size:56px;font-weight:900;color:{RED}", "✕", at(3, "fade") + DELAY(400)))
+o.append(tag(96, DY - 28, "속 칸은 안 바뀌어요", RED, 3, lead=False, ex=DELAY(400)))
 o.append(code_big(96, DY + 50, "kim.add()", 36, GR, at(4)))
 o.append(harrow(340, DY + 60, 600, GR, WIPE(4)))
 o.append(pulse(4, "wb-slot"))
@@ -476,7 +477,7 @@ LG = [("_stamps", "2파트: 밑줄 하나, 손대지 말자는 약속"), ("__sta
 for i, (k, d) in enumerate(LG):
     o.append(f'<div{at(5 + i)}{DIM("lg")} style="position:absolute;left:96px;top:{830 + i * 70}px;width:1728px;height:70px;display:flex;flex-direction:row;align-items:center;gap:30px;border-bottom:2px solid {LINE}">'
              + p(f"width:400px;flex:none;font-family:{MONO};font-size:30px;font-weight:700;color:{CD}", e(k)) + p(f"font-size:30px;font-weight:700;color:{INK}", e(d)) + '</div>')
-W("w-big", o, "그림으로 먼저 봐요. 카드의 도장 칸을 안에 감춰서 밖에서 바로 손대지 못하게 하고, 메서드라는 문을 하나 열어 둬요. 밖의 코드는 kim.stamps = 100처럼 칸을 바로 바꾸지 않고 kim.add()처럼 문으로 들어와요. 문 안에서는 값이 맞는지 검사한 뒤에 칸을 바꿀 수 있어요. 이렇게 칸과 그 칸을 다루는 메서드를 한 덩어리로 묶고, 밖에는 문만 보여 주는 걸 캡슐화라고 해요. 아래 세 가지를 차례로 배워요.")
+W("w-big", o, "그림으로 먼저 봐요. 카드의 도장 칸을 안에 감춰서 밖에서 바로 손대지 못하게 하고, 메서드라는 문을 하나 열어 둬요. 밖의 코드는 kim.stamps = 100처럼 칸을 바로 바꾸지 않고 kim.add()처럼 문으로 들어와요. 칸 이름만 __stamps로 감춘 카드에 kim.stamps = 100을 적으면 오류 없이 stamps라는 새 칸이 생기고, 속 칸은 2 그대로예요. 막히는 오류는 5파트에서 봐요. 문 안에서는 값이 맞는지 검사한 뒤에 칸을 바꿀 수 있어요. 이렇게 칸과 그 칸을 다루는 메서드를 한 덩어리로 묶고, 밖에는 문만 보여 주는 걸 캡슐화라고 해요. 아래 세 가지를 차례로 배워요.")
 
 # ---------- part 2 ----------
 o = [sec("u-basic")] + head(EB2, "밑줄 하나로 시작하는 칸은 안에서만 써요", K2)
@@ -879,17 +880,18 @@ TR = [("AttributeError: 'Secret' object has no attribute '__password'", "밑줄 
       ("AttributeError: ... no attribute '_VipCard__stamps'", "자식 틀에서 부모의 __칸을 썼어요", "밑줄 하나 _stamps"),
       ("TypeError: 'int' object is not callable", "property에 괄호를 붙였어요", "kim.stamps"),
       ("AttributeError: property 'stamps' of 'Card' object has no setter", "읽기만 연 property에 넣었어요", "@stamps.setter, 메서드"),
+      ("RecursionError: maximum recursion depth exceeded", "문 안에서 문 이름을 다시 불렀어요 (return self.password)", "self.__password"),
       ("밖에서 __password = 0 했는데 안 바뀌어요", "밖에서는 이름이 안 바뀌어서 새 칸이 생겼어요", "setter로 바꾸기"),
       ("_stamps를 밖에서 바꿨더니 값이 이상해요", "약속을 어기고 검사를 건너뛰었어요", "add() 같은 메서드로")]
 o.append(f'<div{STAGGER(1, 90)} style="position:absolute;left:0;top:0;width:1920px;height:1080px">')
 for i, (q, a_, cmd) in enumerate(TR):
-    o.append(f'<div style="position:absolute;left:96px;top:{T + i * 110}px;width:1728px;height:110px;display:flex;flex-direction:row;align-items:center;gap:28px;border-bottom:2px solid {LINE}">'
+    o.append(f'<div style="position:absolute;left:96px;top:{T + i * 98}px;width:1728px;height:98px;display:flex;flex-direction:row;align-items:center;gap:28px;border-bottom:2px solid {LINE}">'
              + p(f"width:40px;flex:none;font-size:30px;font-weight:900;color:{RED}", str(i + 1))
              + '<div style="flex:1;display:flex;flex-direction:column;gap:2px">' + p(f"{'font-family:' + MONO + ';' if q.isascii() else ''}font-size:26px;font-weight:700;color:{INK};white-space:nowrap", e(q)) + p(f"font-size:24px;color:{SUB}", e(a_)) + '</div>'
              + p(f"{'font-family:' + MONO + ';font-size:24px;' if cmd.replace(',', '').replace(' ', '').isascii() else 'font-size:25px;'}font-weight:700;line-height:1.4;color:{INK};background:#E6F4EC;padding:6px 18px;border-radius:12px;white-space:pre", e(cmd)) + '</div>')
 o.append('</div>')
 o.append(caption("헷갈리면 __dict__로 실제 저장된 이름을 들여다봐요.", 920, 2))
-W("trouble", o, "이번 챕터에서 자주 만나는 일을 모았어요. 1번은 감춘 칸을 밖에서 찾을 때예요. getter나 property를 만들어 꺼내요. 2번은 자식 틀에서 부모의 밑줄 두 개짜리 칸을 쓸 때예요. 같이 쓰는 칸은 밑줄 하나로 둬요. 3번과 4번은 property에서 나요. 5번과 6번은 오류가 없어서 더 찾기 어려워요. 헷갈리면 __dict__로 실제로 어떤 이름이 저장됐는지 들여다봐요.", ("trouble", "정리"))
+W("trouble", o, "이번 챕터에서 자주 만나는 일을 모았어요. 1번은 감춘 칸을 밖에서 찾을 때예요. getter나 property를 만들어 꺼내요. 2번은 자식 틀에서 부모의 밑줄 두 개짜리 칸을 쓸 때예요. 같이 쓰는 칸은 밑줄 하나로 둬요. 3번부터 5번은 property에서 나요. 5번은 문 안에서 감춘 칸이 아니라 문 이름을 다시 적어서 끝없이 자기를 부르는 오류예요. 6번과 7번은 오류가 없어서 더 찾기 어려워요. 헷갈리면 __dict__로 실제로 어떤 이름이 저장됐는지 들여다봐요.", ("trouble", "정리"))
 
 o = [f'<section id="cheatsheet" data-transition="fade" style="background:#F6F5F1;color:{INK};font-family:{SANS};font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">',
      f'<h2 style="position:absolute;left:96px;top:80px;font-size:64px;font-weight:700;line-height:1.15;color:{INK}">한 장 요약</h2>']

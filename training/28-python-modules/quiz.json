@@ -5,28 +5,34 @@
       "questions": [
         {
           "id": "w1",
-          "q": "장바구니 프로젝트에서 `cart.py` 맨 위의 `from product import Product`는 무슨 일을 하나요?",
+          "q": "상품마다 적립금을 계산하는 메서드 `point()`를 더하려고 해요. 어느 파일을 열까요?",
           "choices": [
-            "`product.py`에 있는 `Product` 틀을 `cart.py`에서 쓸 수 있게 불러와요",
-            "`Product` 틀을 새로 만들어요",
-            "`product.py` 파일을 지워요",
-            "`cart.py`를 `product.py`로 복사해요"
+            "`cart.py`",
+            "`main.py`",
+            "`product.py`"
           ],
-          "answer": 0,
-          "explain": "상품 틀은 `product.py`에, 장바구니는 `cart.py`에 나눠 적었어요. `import`가 두 파일을 이어서 `cart.py`에서도 `Product`를 쓰게 해요.",
+          "answer": 2,
+          "notes": [
+            "`cart.py`는 담은 상품을 모아서 계산하는 틀이에요. 상품 하나가 스스로 하는 일은 상품 틀에 적어요.",
+            "`main.py`는 틀을 불러와서 주문하는 곳이에요. 여기에 적으면 다른 파일에서 같이 쓰기 어려워요.",
+            ""
+          ],
+          "explain": "`Product` 틀은 `product.py`에 있어요. 여기에 메서드를 더하면 `cart.py`와 `main.py`에서 모두 쓸 수 있어요.",
           "page": 5
         },
         {
           "id": "w2",
-          "q": "장바구니 프로젝트의 세 파일 중 `cart = Cart()`처럼 장바구니를 만들어 주문하는 코드를 두는 파일은 어디인가요?",
+          "q": "`cart.py` 맨 위의 `from product import Product`를 지우고 `uv run cart.py`를 쳤어요. 어떻게 되나요?",
           "choices": [
-            "`product.py`",
-            "`cart.py`의 `class Cart` 안",
-            "`main.py`",
-            "`pyproject.toml`"
+            "같은 폴더에 `product.py`가 있어서 그대로 돌아요",
+            "`NameError`가 나요"
           ],
-          "answer": 2,
-          "explain": "상품은 `product.py`, 장바구니 틀은 `cart.py`가 맡고, `main.py`가 둘을 import해서 주문해요.",
+          "answer": 1,
+          "notes": [
+            "같은 폴더에 있어도 저절로 불러오지 않아요. `import`로 적은 이름만 쓸 수 있어요.",
+            ""
+          ],
+          "explain": "맨 아래 테스트 코드가 `Product(\"텀블러\", ...)`를 부를 때 그 이름이 없어서 `NameError`가 나요. 파일마다 자기가 쓰는 이름을 맨 위에서 불러와야 해요.",
           "page": 5
         }
       ]
@@ -36,45 +42,59 @@
       "questions": [
         {
           "id": "b1",
-          "q": "아래 코드를 실행하면 무엇이 찍히나요?",
-          "code": "for name in [\"텀블러\", \"이어폰\"]:\n    print(name, end=\" \")\nprint(\"끝\")",
+          "q": "80점 이상을 세는 코드예요. 무엇이 찍히나요?",
+          "code": "scores = [80, 95, 70]\ncount = 0\nfor s in scores:\n    if s >= 80:\n        count = count + 1\n    print(count, end=\" \")\nprint(\"명\")",
           "choices": [
-            "`텀블러 끝 이어폰 끝`",
-            "`텀블러 이어폰 끝`",
-            "`끝`",
-            "`텀블러 이어폰`"
+            "`1 2 2 명`",
+            "`1 2 명`",
+            "`2 명`"
           ],
-          "answer": 1,
-          "explain": "4칸 들어간 `print(name, ...)`만 `for` 상자 안이라 두 번 돌아요. 왼쪽으로 나온 `print(\"끝\")`은 `for`가 끝난 뒤 한 번만 실행돼요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "`print(count, ...)`는 `if`와 같은 칸이라 `if` 밖이에요. 70점일 때도 한 번 찍혀요.",
+            "`print(count, ...)`는 `for` 안에 있어서 한 바퀴에 한 번씩 찍혀요."
+          ],
+          "explain": "`count + 1`은 `if` 안, `print(count, ...)`는 `for` 안이면서 `if` 밖이에요. 세 바퀴 동안 1, 2, 2가 찍히고 맨 왼쪽의 `print(\"명\")`은 마지막에 한 번 실행돼요.",
           "page": 7,
           "verify": "py"
         },
         {
           "id": "b2",
-          "q": "`add`에서 `return`을 `if product.is_sold_out():`와 같은 칸으로 내렸어요. 품절이 아닌 텀블러를 담으면 어떻게 되나요?",
-          "code": "def add(self, product, qty):\n    if product.is_sold_out():\n        print(\"품절된 상품입니다.\")\n    return\n    self.items[product] = self.items.get(product, 0) + qty\n    print(f\"{product.name} {qty}개를 담았습니다.\")",
+          "q": "처음 나오는 짝수를 찾으려고 했어요. 무엇이 찍히나요?",
+          "code": "def first_even(nums):\n    for n in nums:\n        if n % 2 == 0:\n            return n\n        return 0\nprint(first_even([3, 8, 5]))",
           "choices": [
-            "`텀블러 1개를 담았습니다.`가 찍혀요",
-            "`품절된 상품입니다.`가 찍혀요",
-            "`IndentationError`가 나요",
-            "아무것도 담기지 않아요"
+            "`8`",
+            "`None`",
+            "`0`"
           ],
-          "answer": 3,
-          "explain": "`return`이 `if` 밖으로 나와서 조건과 상관없이 언제나 실행돼요. 아래 담는 줄까지 못 가서 장바구니가 비어 있어요. `return`을 `if` 안으로 4칸 더 넣어요.",
-          "page": 8
+          "answer": 2,
+          "notes": [
+            "8까지 가지 못해요. 첫 바퀴의 3에서 함수가 끝나요.",
+            "`None`은 `return`을 한 번도 만나지 않았을 때 돌아와요. 여기서는 `return 0`을 만나요.",
+            ""
+          ],
+          "explain": "`return 0`이 `for` 안에 있어서 첫 바퀴에 실행돼요. 3은 짝수가 아니라 `if`를 건너뛰고 바로 0을 돌려줘요. `return 0`을 `for`와 같은 칸으로 꺼내면 8이 나와요.",
+          "page": 8,
+          "verify": "py"
         },
         {
           "id": "b3",
-          "q": "`uv run cart.py`에서 `IndentationError: expected an indented block after function definition on line 42`가 났어요. 무엇을 고치나요?",
+          "q": "4번과 5번 줄을 고르고 `Shift+Tab`을 눌렀더니 `IndentationError: expected an indented block after 'for' statement on line 3`이 나요. 무엇을 할까요?",
+          "code": "def total(prices):\n    won = 0\n    for price in prices:\n    print(price)\n    won = won + price\n    return won",
           "choices": [
-            "42번 줄 `def` 다음 줄을 4칸 더 안으로 넣어요",
-            "42번 줄 끝의 콜론을 지워요",
-            "파일 맨 위에 `import`를 더해요",
-            "43번 줄을 왼쪽 끝으로 붙여요"
+            "3번 줄을 고르고 `Tab`을 눌러요",
+            "4번과 5번 줄을 다시 고르고 `Tab`을 눌러요",
+            "4번과 5번 줄을 고르고 `Shift+Tab`을 한 번 더 눌러요"
           ],
-          "answer": 0,
-          "explain": "콜론 다음 줄은 4칸 더 들어가야 하는데, 42번 줄 `def` 다음 줄이 안으로 안 들어갔다는 뜻이에요. 43번 줄 앞에 4칸을 더 넣어요.",
-          "page": 10
+          "answer": 1,
+          "notes": [
+            "`for`가 안으로 들어가면 위 줄과 칸이 안 맞아서 다른 `IndentationError`가 나요. 옮길 것은 `for` 아래 두 줄이에요.",
+            "",
+            "왼쪽으로 더 나가면 함수 밖이 돼요. `for` 안은 여전히 비어 있어요."
+          ],
+          "explain": "두 줄이 `for` 밖으로 나와서 `for` 안이 비었어요. 두 줄을 같이 고르고 `Tab`을 한 번 누르면 4칸씩 들어가서 처음 모양으로 돌아와요.",
+          "page": 11
         }
       ]
     },
@@ -83,46 +103,59 @@
       "questions": [
         {
           "id": "t1",
-          "q": "아래 코드를 실행하면 무엇이 찍히나요?",
-          "code": "cart_items = {\"텀블러\": 1, \"무선 이어폰\": 2}\nprint(list(cart_items.items()))",
+          "q": "`for` 옆에 적은 이름의 순서를 잘 봐요. 무엇이 찍히나요?",
+          "code": "rooms = {\"101호\": \"kim\", \"102호\": \"lee\"}\nfor name, room in rooms.items():\n    print(name, end=\" \")",
           "choices": [
-            "`['텀블러', '무선 이어폰']`",
-            "`[1, 2]`",
-            "`[('텀블러', 1), ('무선 이어폰', 2)]`",
-            "`{'텀블러': 1, '무선 이어폰': 2}`"
+            "`101호 102호`",
+            "`kim lee`",
+            "`101호 kim 102호 lee`"
           ],
-          "answer": 2,
-          "explain": "`items()`는 키와 값을 튜플 한 쌍씩 묶어 줘요. 한 쌍이 튜플이라 `for name, qty in ...`처럼 두 칸에 나눠 담을 수 있어요.",
-          "page": 13,
-          "verify": "py"
-        },
-        {
-          "id": "t2",
-          "q": "아래 코드를 실행하면 무엇이 찍히나요?",
-          "code": "cart_items = {\"텀블러\": 1, \"무선 이어폰\": 2}\ntotal = 0\nfor name, qty in cart_items.items():\n    total = total + qty\nprint(total)",
-          "choices": [
-            "`2`",
-            "`3`",
-            "`텀블러무선 이어폰`",
-            "`12`"
+          "answer": 0,
+          "notes": [
+            "",
+            "이름을 `name`이라고 지어도 첫 칸에는 언제나 키가 담겨요. 이 딕셔너리의 키는 방 번호예요.",
+            "한 쌍을 두 칸에 나눠 담았지만 찍은 것은 `name` 하나예요."
           ],
-          "answer": 1,
-          "explain": "`for`가 한 쌍씩 꺼내 `name`과 `qty`에 나눠 담아요. 값인 수량 1과 2를 차례로 더해서 3이에요.",
+          "explain": "`items()`의 한 쌍은 키, 값 순서예요. 이름과 상관없이 첫 칸 `name`에 키 `101호`가 담겨요. 헷갈리지 않게 `room, name`으로 적는 편이 좋아요.",
           "page": 14,
           "verify": "py"
         },
         {
           "id": "t3",
-          "q": "`for p, q in cart.items:`라고 적었더니 `TypeError: cannot unpack non-iterable Product object`가 났어요. 어떻게 고치나요?",
+          "q": "도서관 틀 `Library`에 책 이름과 권수를 담았어요. 책을 한 권씩 도는 줄은 무엇인가요?",
+          "code": "class Library:\n    def __init__(self):\n        self.books = {\"파이썬\": 2, \"리눅스\": 1}\nlib = Library()",
           "choices": [
-            "`for p, q in cart.items():`",
-            "`for p in cart.items:`에 `q = 1`을 더해요",
-            "`for p, q in Cart.items:`",
-            "`for p, q in cart.items.items():`"
+            "`for title, count in lib.items():`",
+            "`for title, count in lib.books:`",
+            "`for title, count in lib.books.items():`"
           ],
-          "answer": 3,
-          "explain": "`cart.items`는 `Cart` 안의 딕셔너리 칸이에요. 딕셔너리를 그냥 돌면 키인 `Product` 하나씩 나와서 둘로 못 나눠요. 딕셔너리 메서드 `.items()`를 붙여야 한 쌍씩 나와요.",
-          "page": 18
+          "answer": 2,
+          "notes": [
+            "`lib`은 딕셔너리가 아니라 `Library`로 만든 객체예요. `items()`라는 메서드가 없어서 `AttributeError`가 나요.",
+            "딕셔너리를 그냥 돌면 키만 나와요. 글자 `파이썬`이 세 글자로 나뉘어서 `ValueError`가 나요.",
+            ""
+          ],
+          "explain": "`lib.books`까지가 딕셔너리예요. 그 뒤에 딕셔너리 메서드 `.items()`를 붙여야 이름과 권수가 한 쌍으로 나와요.",
+          "page": 16
+        },
+        {
+          "id": "t2",
+          "q": "`.items()`를 빠뜨렸어요. 무엇이 찍히나요?",
+          "code": "box = {\"연필\": 3, \"가위\": 1}\nfor a, b in box:\n    print(a, b, end=\" \")",
+          "choices": [
+            "`연필 3 가위 1`",
+            "`연 필 가 위`",
+            "`ValueError`가 나요"
+          ],
+          "answer": 1,
+          "notes": [
+            "`.items()`가 없어서 값 3과 1은 나오지 않아요.",
+            "",
+            "키가 세 글자였다면 `ValueError`가 나요. 여기 키는 두 글자라 두 칸에 딱 맞아요."
+          ],
+          "explain": "딕셔너리를 그냥 돌면 키만 나와요. 두 글자 키는 `a`와 `b`에 한 글자씩 나뉘어 담겨요. 오류가 안 나서 더 늦게 알아채는 실수예요.",
+          "page": 18,
+          "verify": "py"
         }
       ]
     },
@@ -131,41 +164,53 @@
       "questions": [
         {
           "id": "m1",
-          "q": "`main.py` 맨 위에 `import product`만 적고 `tumbler = Product(\"텀블러\", 15_000, 10)`을 쳤어요. 무엇이 나오나요?",
+          "q": "영수증 찍는 함수를 `order.py`와 `refund.py`에 똑같이 붙여 넣었어요. 모양을 바꿀 때마다 한쪽을 빠뜨려요. 어떻게 나눌까요?",
           "choices": [
-            "`ModuleNotFoundError: No module named 'Product'`",
-            "`NameError: name 'Product' is not defined. Did you mean: 'product'?`",
-            "`ImportError: cannot import name 'Product'`",
-            "오류 없이 상품이 만들어져요"
+            "함수 이름을 `order_receipt`, `refund_receipt`로 다르게 지어요",
+            "함수를 `receipt.py`에 한 번만 적고 두 파일에서 import해요",
+            "`order.py`를 고친 뒤 파일을 복사해서 `refund.py`로 써요"
           ],
           "answer": 1,
-          "explain": "`import product`는 모듈을 통째로 불러와서 `product.Product(...)`처럼 점을 찍어 써요. 아니면 맨 위를 `from product import Product`로 바꿔요.",
-          "page": 27
+          "notes": [
+            "이름이 달라도 코드는 여전히 두 벌이에요. 고칠 곳도 두 곳 그대로예요.",
+            "",
+            "고칠 때마다 다시 복사해야 해요. 그 한 번을 잊으면 또 달라져요."
+          ],
+          "explain": "코드를 한 파일에 두고 같이 쓰는 것이 파일을 나누는 이유 가운데 하나예요. `receipt.py`만 고치면 두 파일에 모두 반영돼요.",
+          "page": 19
         },
         {
           "id": "m2",
-          "q": "`coupon.py` 안의 `COUPONS`와 `discount` 두 개만 이름 그대로 쓰고 싶어요. 어떻게 적나요?",
+          "q": "`receipt.py`에 함수 `show`가 있어요. `main.py` 맨 위에 `import receipt as rc`라고 적었어요. 함수를 어떻게 부르나요?",
           "choices": [
-            "`from coupon import *`",
-            "`import COUPONS, discount`",
-            "`from coupon import COUPONS, discount`",
-            "`import coupon.COUPONS, coupon.discount`"
+            "`rc.show()`",
+            "`receipt.show()`",
+            "`show()`"
           ],
-          "answer": 2,
-          "explain": "`from 모듈 import 이름1, 이름2`처럼 쉼표로 이어서 필요한 것만 꺼내요. `*`는 무엇이 들어왔는지 안 보여서 쓰지 않아요.",
-          "page": 23
+          "answer": 0,
+          "notes": [
+            "",
+            "`as`로 별명을 붙이면 `main.py`에는 `rc`라는 이름만 생겨요. `receipt`는 `NameError`가 나요.",
+            "이름만 바로 쓰려면 `from receipt import show`로 꺼내 와야 해요."
+          ],
+          "explain": "`import 모듈 as 별명`은 모듈을 별명으로 묶어 둬요. 그 안의 이름은 `별명.이름`으로 꺼내요.",
+          "page": 24
         },
         {
           "id": "m3",
-          "q": "`from product import product`를 쳤더니 `ImportError: cannot import name 'product' from 'product' ... Did you mean: 'Product'?`가 났어요. 원인은 무엇인가요?",
+          "q": "`receipt.py`는 폴더에 있고, 그 안에는 함수 `show` 하나뿐이에요. `from receipt import total`을 실행하면 어떤 오류가 나나요?",
           "choices": [
-            "`product.py` 파일이 없어요",
-            "`product.py` 안의 이름은 대문자 `Product`인데 소문자로 적었어요",
-            "`import`를 두 번 적었어요",
-            "`product.py`를 먼저 실행하지 않았어요"
+            "`ModuleNotFoundError`",
+            "`NameError`",
+            "`ImportError`"
           ],
-          "answer": 1,
-          "explain": "파일은 찾았지만 그 안에 소문자 `product`라는 이름이 없어요. 대소문자를 맞춰 `from product import Product`로 적어요. 파일 이름이 틀리면 `ModuleNotFoundError`가 나요.",
+          "answer": 2,
+          "notes": [
+            "이 오류는 `receipt.py` 파일을 못 찾았을 때 나요. 파일은 폴더에 있어요.",
+            "이 오류는 불러온 적 없는 이름을 코드에서 쓸 때 나요. 여기서는 불러오는 줄에서 먼저 멈춰요.",
+            ""
+          ],
+          "explain": "파일은 찾았지만 그 안에 `total`이라는 이름이 없어서 `ImportError: cannot import name 'total'`이 나요. 파일을 열어 이름을 확인해요.",
           "page": 26
         }
       ]
@@ -175,28 +220,38 @@
       "questions": [
         {
           "id": "n1",
-          "q": "`cart.py` 안에 `print(\"cart.py의 __name__:\", __name__)`이 있어요. `main.py`가 `from cart import Cart`로 불러서 `uv run main.py`를 치면 이 줄은 무엇을 찍나요?",
+          "q": "두 파일이 같은 폴더에 있어요. `uv run main.py`를 치면 무엇이 차례로 찍히나요?",
+          "code": "# greet.py\nprint(\"A\", __name__)\n\n# main.py\nimport greet\nprint(\"B\", __name__)",
           "choices": [
-            "`cart.py의 __name__: __main__`",
-            "`cart.py의 __name__: main`",
-            "`cart.py의 __name__: cart`",
-            "아무것도 찍지 않아요"
+            "`A __main__`, `B main`",
+            "`A greet`, `B main`",
+            "`A greet`, `B __main__`"
           ],
           "answer": 2,
-          "explain": "직접 실행한 파일만 `__name__`이 `\"__main__\"`이에요. 다른 파일이 import로 부르면 `__name__`은 모듈 이름 `cart`예요.",
+          "notes": [
+            "`__main__`은 직접 실행한 파일이 받는 이름이에요. 직접 실행한 파일은 `main.py`예요.",
+            "직접 실행한 파일의 `__name__`은 파일 이름이 아니라 언제나 `__main__`이에요.",
+            ""
+          ],
+          "explain": "`import greet`가 `greet.py`를 먼저 실행해요. 불려 온 파일의 `__name__`은 모듈 이름 `greet`이고, 직접 실행한 `main.py`는 `__main__`이에요.",
           "page": 29
         },
         {
           "id": "n2",
-          "q": "`cart.py` 맨 아래의 테스트 코드를 `if __name__ == \"__main__\":` 안에 넣었어요. 어떻게 달라지나요?",
+          "q": "`uv run timer.py`와 `uv run main.py`를 차례로 쳤어요. 각각 무엇이 나오나요?",
+          "code": "# timer.py\nif __name__ == \"__main__\":\n    print(\"시험\")\n\n# main.py\nimport timer\nprint(\"시작\")",
           "choices": [
-            "`uv run cart.py`로 직접 실행할 때만 테스트가 돌고, import할 때는 안 돌아요",
-            "import할 때만 테스트가 돌아요",
-            "테스트 코드가 어느 때도 안 돌아요",
-            "`main.py`에서 `Cart`를 못 불러와요"
+            "처음에는 `시험`, 다음에는 `시작`",
+            "처음에는 `시험`, 다음에는 `시험`과 `시작`",
+            "처음에는 아무것도 안 나오고, 다음에는 `시작`"
           ],
           "answer": 0,
-          "explain": "직접 실행하면 `__name__`이 `\"__main__\"`이라 조건이 True예요. `main.py`가 import하면 `\"cart\"`라서 테스트 출력이 섞이지 않아요.",
+          "notes": [
+            "",
+            "`main.py`가 부를 때 `timer.py`의 `__name__`은 `timer`예요. `if`가 False라서 `시험`은 건너뛰어요.",
+            "`timer.py`를 직접 실행하면 `__name__`이 `__main__`이라 `if` 안이 실행돼요."
+          ],
+          "explain": "`if __name__ == \"__main__\":` 안의 코드는 그 파일을 직접 실행할 때만 돌아요. 그래서 시험 코드를 지우지 않고 남겨 둘 수 있어요.",
           "page": 30
         }
       ]
@@ -206,29 +261,36 @@
       "questions": [
         {
           "id": "p1",
-          "q": "재고가 0인 마우스패드를 `cart.add(pad, 1)`로 담으려 하면 무엇이 찍히나요?",
+          "q": "텀블러를 담고 `cart.checkout()`을 두 번 이어서 불렀어요. 두 번째에는 무엇이 찍히나요?",
           "choices": [
-            "`마우스패드 1개를 담았습니다.`",
-            "`품절된 상품입니다.`",
-            "`재고가 부족합니다. (담을 수 있는 수량:0개)`",
-            "`IndentationError`가 나요"
+            "같은 영수증이 한 번 더 찍혀요",
+            "아무것도 찍히지 않아요",
+            "`장바구니 비어있습니다.`가 찍혀요"
           ],
           "answer": 1,
-          "explain": "`add` 첫 부분에서 `product.is_sold_out()`이 True라서 안내를 찍고 `return`으로 바로 끝나요. 그래서 영수증에도 마우스패드는 없어요.",
+          "notes": [
+            "첫 결제 끝에 `self.items.clear()`가 장바구니를 비워요. 다시 찍을 상품이 없어요.",
+            "",
+            "이 문구는 `show()`가 찍어요. `checkout()`은 비어 있으면 `show()`를 부르기 전에 끝나요."
+          ],
+          "explain": "`checkout()`의 첫 줄이 `if self.is_empty(): return`이에요. 첫 결제에서 비웠으니 두 번째는 바로 끝나요.",
           "page": 31
         },
         {
           "id": "p2",
-          "q": "`coupon.py`의 `discount`를 불러 쓰는 코드예요. 15,000원 텀블러 3개를 담고 `pay = cart.total() - discount(\"VIP\")`를 찍으면 무엇이 나오나요?",
-          "code": "# coupon.py\nCOUPONS = {\"WELCOME\": 3_000, \"VIP\": 5_000}\ndef discount(code):\n    return COUPONS.get(code, 0)",
+          "q": "10,000원짜리 머그컵 2개를 담았어요. `cart.total() - discount(\"WELCOME\")`은 얼마인가요? `WELCOME`은 3,000원 쿠폰이에요.",
           "choices": [
-            "`결제할 금액: 45,000원`",
-            "`결제할 금액: 42,000원`",
-            "`결제할 금액: 40,000원`",
-            "`결제할 금액: 5,000원`"
+            "`17000`",
+            "`20000`",
+            "`23000`"
           ],
-          "answer": 2,
-          "explain": "텀블러 3개는 45,000원이고 `discount(\"VIP\")`가 5,000을 돌려줘서 40,000원이에요. 없는 쿠폰을 넣으면 `get`의 기본값 0이 나와요.",
+          "answer": 1,
+          "notes": [
+            "`total()`에는 배송비가 들어 있어요. 상품 합계가 3만 원보다 적어서 3,000원이 붙어요.",
+            "",
+            "23,000원은 배송비까지 더한 `total()`이에요. 여기서 쿠폰 3,000원을 빼야 해요."
+          ],
+          "explain": "상품 합계 20,000원에 배송비 3,000원이 붙어 `total()`은 23,000이에요. 쿠폰 3,000원을 빼면 20,000이에요.",
           "page": 32
         }
       ]

@@ -639,7 +639,7 @@ o.append(tag(OX, oy(T, 7, 0), "Animal의 eat가 찍은 줄", GR, 3, ex=DELAY(200
 o.append(tag(OX, oy(T, 7, 1), "Dog가 더한 줄", BL, 3, ex=DELAY(200)))
 RY = int(T + cell_h({"lines": IS3, "out": OUTS})) + 50
 o += rows_list(96, RY, 1728, [["eat", "super().eat()", "부모의 eat 부르기"], ["__init__", "super().__init__(name)", "부모의 __init__ 부르기 (다음 장)"]], [200, 760, 700], order0=4, rh=72, fs=28)
-W("in-supm", o, "앞 장처럼 메서드를 통째로 다시 적으면 부모 것은 안 쓰여요. 부모의 eat를 그대로 쓰고 한 줄만 더하고 싶을 땐 super().eat()를 써요. super()는 부모 클래스를 가리켜요. 이렇게 하면 밥 먹는 문구는 Animal에만 있어서, Animal을 고치면 Dog도 같이 바뀌어요. 1파트에서 본 두 군데 고치기 문제가 풀려요. 같은 모양으로 __init__도 부를 수 있어요. 다음 장에서 봐요." + REAL)
+W("in-supm", o, "앞 장처럼 메서드를 통째로 다시 적으면 부모 것은 안 쓰여요. 부모의 eat를 그대로 쓰고 한 줄만 더하고 싶을 땐 super().eat()를 써요. super()는 부모 클래스를 가리켜요. 이렇게 하면 밥 먹는 문구는 Animal에만 있어서, Animal을 고치면 Dog도 같이 바뀌어요. 1파트에서 본 두 군데 고치기 문제가 풀려요. 노트북에서는 Animal 셀을 고쳐 실행한 뒤 Dog 셀과 d를 만드는 셀도 다시 실행해야 바뀐 문구가 나와요. 같은 모양으로 __init__도 부를 수 있어요. 다음 장에서 봐요." + REAL)
 
 o = [sec("in-super")] + head(EB3, "칸을 더할 땐 super().__init__으로 부모에게 맡겨요", K3)
 IS = ["class Dog(Animal):", "    def __init__(self, name, breed):", "        super().__init__(name)", "        self.breed = breed", "", "    def speak(self):", '        print(f"{self.name}가 멍멍 짖어요")', "",
@@ -781,7 +781,8 @@ o.append(tag(978 + 20, int(CT + cell_h({"lines": LI})) + 40, "__init__과 eat는
 CFS[0] = 30
 o += rows_list(96, 680, 1728, [["eat를 고치면", "Dog, Cat 다 고쳐야 해요", "Animal 한 곳만 고쳐요"], ["적는 것", "모든 줄", "다른 점만"]], [340, 664, 664], order0=3, rh=90,
                head_=["", "복사", "상속"], fs=30, colors=[None, GRAY, CR])
-W("cmp-copy", o, "상속하면 다른 점만 적어서 코드가 짧고, 고칠 곳이 한 군데예요. 1파트에서 복사해 만든 Cat과 3파트에서 물려받은 Cat을 나란히 놓았어요. 복사한 Cat은 __init__과 eat를 Dog와 똑같이 다시 적었어요. 물려받은 Cat은 speak만 적고 나머지는 Animal에게 맡겼어요. 밥 먹는 문구를 바꾸면 Animal 한 곳만 고치면 돼요.")
+o.append(caption("Animal 셀을 고쳤으면 Dog, Cat 셀과 객체를 만드는 셀도 차례로 다시 실행해요.", 944, 5))
+W("cmp-copy", o, "상속하면 다른 점만 적어서 코드가 짧고, 고칠 곳이 한 군데예요. 1파트에서 복사해 만든 Cat과 3파트에서 물려받은 Cat을 나란히 놓았어요. 복사한 Cat은 __init__과 eat를 Dog와 똑같이 다시 적었어요. 물려받은 Cat은 speak만 적고 나머지는 Animal에게 맡겼어요. 밥 먹는 문구를 바꿀 때 고칠 곳은 Animal 한 곳이에요. 다만 노트북에서는 Animal 셀만 다시 실행하면 이미 만든 Dog가 옛 Animal을 계속 물려받아요. Dog, Cat 셀과 객체를 만드는 셀까지 위에서부터 차례로 다시 실행해요. 교안 실습 4번에서 직접 해 봐요.")
 
 o = [sec("cmp-when")] + head(EB4, "\"~는 ~의 한 종류\"일 때 상속해요", K4)
 o.append(f'<div{STAGGER(1, 120)} style="position:absolute;left:0;top:0;width:1920px;height:1080px">')
@@ -906,7 +907,7 @@ CFS[0] = 28
 XC = ["class Card:", '    shop = "우리 카페"', "    goal = 10", "", "    def __init__(self, name):", "        self.name = name", "        self.stamps = 0", "", "    def add(self):", "        self.stamps = self.stamps + 1", "", "    def __str__(self):", "        left = Card.goal - self.stamps", '        return f"[{Card.shop}] {self.name}: 도장 {self.stamps}개, {left}개 남음"', "", "class VipCard(Card):", "    def add(self):", "        self.stamps = self.stamps + 2"]
 XT = 200
 o += cell({"id": "c-x1", "lines": XC, "n": 1}, 96, XT, 1728)
-for k, (i, n, kind, ti, t_, col) in enumerate([(1, 2, "mark", 1, "모든 카드가 같은 값: 클래스 변수", BL), (11, 3, "run", 11, "남은 도장 수까지 글자로 (25)", GR), (15, 3, "err", 15, "도장 카드의 한 종류, add만 두 개씩", RED)]):
+for k, (i, n, kind, ti, t_, col) in enumerate([(1, 2, "mark", 1, "모든 카드가 같은 값: 클래스 변수", BL), (11, 3, "run", 11, "남은 도장 수까지 글자로 (14강)", GR), (15, 3, "err", 15, "도장 카드의 한 종류, add만 두 개씩", RED)]):
     o.append(hl(96, XT, 1728, i, n, kind, k + 1))
     o.append(lspot(k + 1, 96 + 87, XT, 1728 - 87, cell_h({"lines": XC}), XT + 10 + i * LHf(), n * LHf(), bar=col))
     o.append(tag(tx(96, [XC[ti]], 30), ly(XT, ti), t_, col, k + 1))
@@ -957,14 +958,14 @@ OX = tx(96, XO, 40)
 o.append(hl(96, T, 1728, 2, 1, "run", 1))
 y1, y2 = out_span(T, 5, 0, 4)
 o.append(bracket(OX - 4, y1, y2, GR, 1))
-o.append(tag(OX + 26, (y1 + y2) / 2, "붕어빵마다 자기 틀의 __str__ (25)", GR, 1, lead=False))
+o.append(tag(OX + 26, (y1 + y2) / 2, "붕어빵마다 자기 틀의 __str__ (14강)", GR, 1, lead=False))
 o.append(hl(96, T, 1728, 3, 1, "mark", 2))
 o.append(tag(OX, oy(T, 5, 4), "미니도 부모 __init__을 거쳐서 4개", BL, 2, ex=DELAY(300)))
 o.append(hl(96, T, 1728, 4, 1, "err", 3))
-o.append(tag(OX, oy(T, 5, 5), "isinstance와 컴프리헨션(23)으로 미니만", RED, 3, ex=DELAY(300)))
+o.append(tag(OX, oy(T, 5, 5), "isinstance와 컴프리헨션(12강)으로 미니만", RED, 3, ex=DELAY(300)))
 CFS[0] = 30
 o.append(caption("13강부터 15강까지 배운 클래스를 한 셀에서 다 썼어요.", 880, 4))
-W("x-mini2", o, "보통 붕어빵과 미니 붕어빵을 섞어 메뉴판 리스트에 담았어요. for로 print하면 붕어빵마다 자기 틀의 __str__이 불려서 미니는 묶음 가격이 나와요. 찍은 붕어빵은 미니까지 4개로 세졌어요. 미니도 super().__init__으로 부모의 __init__을 거쳤기 때문이에요. 마지막 줄은 12강의 컴프리헨션과 isinstance로 미니 붕어빵의 맛만 골랐어요. 13강부터 15강까지 배운 클래스를 한 셀에서 다 썼어요." + REAL)
+W("x-mini2", o, "보통 붕어빵과 미니 붕어빵을 섞어 메뉴판 리스트에 담았어요. for로 print하면 붕어빵마다 자기 틀의 __str__이 불려서 미니는 묶음 가격이 나와요. 찍은 붕어빵은 미니까지 4개로 세졌어요. 미니도 super().__init__으로 부모의 __init__을 거쳤기 때문이에요. 마지막 줄은 12강의 컴프리헨션과 isinstance로 미니 붕어빵의 맛만 골랐어요. 13강부터 15강까지 배운 클래스를 한 셀에서 다 썼어요. 이 셀만 한 번 더 실행하면 찍은 붕어빵이 8, 12로 계속 늘어요. 틀의 count가 남아 있어서예요. 다시 4부터 보려면 클래스 셀부터 실행해요." + REAL)
 
 # ---------- wrap up ----------
 o = [sec("trouble")] + head("정리", "막히면 오류의 마지막 줄을 봐요", RED)
@@ -974,16 +975,17 @@ TR = [("AttributeError: 'Dog' object has no attribute 'name'", "자식 __init__�
       ("NameError: name 'Anmal' is not defined", "괄호 안 부모 이름 오타이거나 부모를 아직 안 만들었어요", "부모 셀 먼저 실행"),
       ("한 붕어빵만 값이 달라요", "a.shop = 으로 바꿨어요", "Bread.shop ="),
       ("개수가 0에서 안 늘어요", "self.count로 셌어요", "Bread.count"),
-      ("부모 메서드를 고쳤는데 자식은 그대로예요", "자식이 같은 이름으로 덮어썼어요", "super().메서드()")]
+      ("부모 메서드를 고쳤는데 자식은 그대로예요", "자식이 같은 이름으로 덮어썼어요", "super().메서드()"),
+      ("부모 셀을 고쳐 실행했는데 그대로예요", "부모 셀만 다시 실행했어요. 자식은 아직 옛 부모를 물려받아요", "아래 셀도 차례로 실행")]
 o.append(f'<div{STAGGER(1, 90)} style="position:absolute;left:0;top:0;width:1920px;height:1080px">')
 for i, (q, a_, cmd) in enumerate(TR):
-    o.append(f'<div style="position:absolute;left:96px;top:{T + i * 100}px;width:1728px;height:100px;display:flex;flex-direction:row;align-items:center;gap:28px;border-bottom:2px solid {LINE}">'
+    o.append(f'<div style="position:absolute;left:96px;top:{T + i * 90}px;width:1728px;height:90px;display:flex;flex-direction:row;align-items:center;gap:28px;border-bottom:2px solid {LINE}">'
              + p(f"width:40px;flex:none;font-size:30px;font-weight:900;color:{RED}", str(i + 1))
              + '<div style="flex:1;display:flex;flex-direction:column;gap:2px">' + p(f"{'font-family:' + MONO + ';' if q.isascii() else ''}font-size:26px;font-weight:700;color:{INK};white-space:nowrap", e(q)) + p(f"font-size:24px;color:{SUB}", e(a_)) + '</div>'
              + p(f"{'font-family:' + MONO + ';font-size:24px;' if cmd.isascii() else 'font-size:25px;'}font-weight:700;line-height:1.4;color:{INK};background:#E6F4EC;padding:6px 18px;border-radius:12px;white-space:pre", e(cmd)) + '</div>')
 o.append('</div>')
-o.append(caption("헷갈리면 \"자식 클래스에서 먼저 찾고, 없으면 부모 클래스\" 순서로 따라가 봐요.", 940, 2))
-W("trouble", o, "이번 챕터에서 자주 만나는 일을 모았어요. 1번부터 3번은 자식 __init__과 super에서 생겨요. 4번은 부모 틀 이름을 틀렸거나 부모 틀 셀을 아직 실행하지 않았을 때 나요. 5번과 6번은 오류가 없어서 더 찾기 어려워요. 클래스 변수는 틀 이름으로 바꾼다는 것만 기억하세요. 7번은 자식이 덮어쓴 메서드라서 부모를 고쳐도 안 바뀌는 경우예요. super로 부모 것을 부르면 같이 바뀌어요.", ("trouble", "정리"))
+o.append(caption("헷갈리면 \"자식 클래스에서 먼저 찾고, 없으면 부모 클래스\" 순서로 따라가 봐요.", 956, 2))
+W("trouble", o, "이번 챕터에서 자주 만나는 일을 모았어요. 1번부터 3번은 자식 __init__과 super에서 생겨요. 4번은 부모 틀 이름을 틀렸거나 부모 틀 셀을 아직 실행하지 않았을 때 나요. 5번과 6번은 오류가 없어서 더 찾기 어려워요. 클래스 변수는 틀 이름으로 바꾼다는 것만 기억하세요. 7번은 자식이 덮어쓴 메서드라서 부모를 고쳐도 안 바뀌는 경우예요. super로 부모 것을 부르면 같이 바뀌어요. 8번은 부모 셀만 다시 실행했을 때예요. 자식 셀과 객체를 만드는 셀도 차례로 다시 실행해요.", ("trouble", "정리"))
 
 o = [f'<section id="cheatsheet" data-transition="fade" style="background:#F6F5F1;color:{INK};font-family:{SANS};font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">',
      f'<h2 style="position:absolute;left:96px;top:80px;font-size:64px;font-weight:700;line-height:1.15;color:{INK}">한 장 요약</h2>']
