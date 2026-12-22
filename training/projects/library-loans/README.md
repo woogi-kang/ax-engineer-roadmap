@@ -99,7 +99,9 @@
 
 <details><summary>힌트</summary>
 
-`ModuleNotFoundError: No module named 'books'`가 나오면 프로젝트 폴더가 아닌 곳에서 실행한 거예요. `pwd`로 위치를 확인하고 `cd library` 뒤 다시 쳐요.
+`ModuleNotFoundError: No module named 'books'`가 나오면 `main.py`가 있는 폴더에 `books.py`가 없는 거예요. 파이썬은 실행한 파일이 있는 폴더에서 `books.py`를 찾아요. `library` 폴더에서 `ls`를 쳐서 두 파일이 같이 보이는지 확인해요. 안 보이면 받은 `books.py`를 옮겨 오고, `books (1).py`처럼 이름이 바뀌었으면 `books.py`로 고쳐요.
+
+`Failed to spawn: main.py`가 나오면 지금 있는 폴더에 `main.py`가 없는 거예요. `pwd`로 위치를 확인하고 `library` 폴더로 들어가 다시 쳐요.
 
 </details>
 
