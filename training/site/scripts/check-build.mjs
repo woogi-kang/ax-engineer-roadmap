@@ -113,7 +113,7 @@ const tryDir = path.join(SITE, "content/experiments");
 for (const file of fs.existsSync(tryDir) ? fs.readdirSync(tryDir) : []) {
   if (!file.endsWith(".json")) continue;
   const data = JSON.parse(fs.readFileSync(path.join(tryDir, file), "utf8"));
-  experiments[file.replace(/\.json$/, "")] = { page: data.slide };
+  experiments[file.replace(/\.json$/, "")] = { page: (data.scenes?.[0] ?? data).slide };
 }
 const folders = new Set(routes.map(route => route.replace(/^chapters\//, "")));
 for (const dir of Object.keys(experiments)) {

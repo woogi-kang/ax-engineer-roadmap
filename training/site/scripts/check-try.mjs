@@ -1,5 +1,6 @@
 // 직접 해 보기 새 장면(content/experiments/*.json)을 검사해요.
 // 형식, 정답이 보기 안에 있는지, 터미널·Git 흉내나 실제 파이썬, PGlite(SQL), pandas로 계산한 결과가 데이터와 같은지 봐요.
+// React 장면은 강의 코드를 실제 React로 다시 돌려서, 기록(content/experiments/recorded)과 정답이 그대로인지 봐요.
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
@@ -7,9 +8,11 @@ import { fileURLToPath } from "node:url";
 // Node 22.18 이전(Cloudflare Pages 기본 22.16)은 .ts를 바로 읽지 못해요. 그때는 타입 지우기를 켜고 이 검사를 다시 실행해요.
 let sim;
 let gsim;
+let rsim;
 try {
   sim = await import("../lib/term-sim.ts");
   gsim = await import("../lib/git-sim.ts");
+  rsim = await import("../lib/react-scene.ts");
 } catch (e) {
   if (e?.code !== "ERR_UNKNOWN_FILE_EXTENSION" || process.execArgv.includes("--experimental-strip-types")) throw e;
   const again = spawnSync(process.execPath, ["--experimental-strip-types", "--disable-warning=ExperimentalWarning", ...process.execArgv, fileURLToPath(import.meta.url)], { stdio: "inherit" });
@@ -34,11 +37,66 @@ function question(name, q, where) {
   if (!q.options?.includes(q.answer)) fail(name, `${where} 정답이 보기 안에 없어요.`);
 }
 
+// React 장면: 조건 조합마다 질문이 있고, 다시 돌린 기록이 파일과 같고, 글의 {값}이 모두 채워지고, 정답이 기록에 있어야 해요.
+let madeAll;
+function rerun() {
+  if (madeAll) return madeAll;
+  const strip = process.execArgv.includes("--experimental-strip-types") ? ["--experimental-strip-types", "--disable-warning=ExperimentalWarning"] : [];
+  const r = spawnSync(process.execPath, [...strip, "--disable-warning=MODULE_TYPELESS_PACKAGE_JSON", path.join(SITE, "scripts/record-react.mjs"), "--print"], { encoding: "utf8", maxBuffer: 1 << 28 });
+  if (r.status !== 0) { errors.push("React 기록 실패: " + r.stderr); return (madeAll = {}); }
+  return (madeAll = JSON.parse(r.stdout));
+}
+function checkReact(name, dir, i, data, saved) {
+  const { caseKey, fill, mismatch } = rsim;
+  const before = errors.length;
+  for (const key of ["title", "why", "intro", "file", "mount"]) if (!text(data[key])) fail(name, key + "가 비었어요.");
+  if (!Number.isInteger(data.slide) || data.slide < 1) fail(name, "slide는 슬라이드 쪽 번호예요.");
+  const combos = (data.knobs ?? []).reduce((all, k) => all.flatMap((c) => k.options.map((o) => ({ ...c, [k.id]: o.id }))), [{}]);
+  const keys = (data.cases ?? []).map((c) => caseKey(data, c.set));
+  for (const c of combos) if (keys.filter((k) => k === caseKey(data, c)).length !== 1) fail(name, `조건 ${caseKey(data, c)}의 질문이 cases에 꼭 하나 있어야 해요.`);
+  if (keys.length !== combos.length) fail(name, "knobs에 없는 조건이 cases에 있어요.");
+  for (const c of data.cases) {
+    question(name, c, `cases ${caseKey(data, c.set)}`);
+    if (!!c.again !== !!data.again) fail(name, "again 단계와 cases의 again 질문은 같이 있어야 해요.");
+    if (c.again) question(name, c.again, `cases ${caseKey(data, c.set)}의 again`);
+    const after = c.after ?? data.predict?.after;
+    if (!Number.isInteger(after) || after < 1 || after > data.steps.length) fail(name, "predict.after는 1부터 단계 수까지예요.");
+  }
+  if (errors.length > before) return;
+  const made = rerun()[dir]?.[i];
+  if (!made || made.error) return fail(name, `React로 돌리지 못했어요 → ${made?.error ?? "결과가 없어요"}`);
+  if (JSON.stringify(made) !== JSON.stringify(saved)) return fail(name, `기록이 실제 실행과 달라요. node scripts/record-react.mjs ${dir}을 돌리고 바뀐 값에 맞춰 설명도 고치세요.`);
+  for (const c of data.cases) {
+    const key = caseKey(data, c.set);
+    const frames = made[key];
+    for (const [i, s] of [...data.steps, ...(data.again ? [data.again] : [])].entries()) {
+      for (const part of ["label", "note"]) {
+        const got = fill(s[part], c.set, frames[i + 1], frames[i]);
+        if (!text(got) || /[{}]/.test(got)) fail(name, `조건 ${key} ${i + 1}단계 ${part}를 채우지 못했어요 → ${got}`);
+      }
+    }
+    const bad = mismatch(c, frames[c.after ?? data.predict.after]);
+    if (bad) fail(name, `조건 ${key} 정답이 기록과 달라요 → ${bad}`);
+    const more = c.again && mismatch(c.again, frames.at(-1));
+    if (more) fail(name, `조건 ${key} again 정답이 기록과 달라요 → ${more}`);
+    reactCount++;
+  }
+}
+
+let reactCount = 0;
 const files = fs.existsSync(DIR) ? fs.readdirSync(DIR).filter((f) => f.endsWith(".json")) : [];
-for (const file of files) {
-  const name = file.replace(/\.json$/, "");
+const scenes = files.flatMap((file) => {
+  const dir = file.replace(/\.json$/, "");
   const data = JSON.parse(fs.readFileSync(path.join(DIR, file), "utf8"));
-  if (Object.hasOwn(old, name)) fail(name, "experiments.json에도 같은 수업이 있어요. 한쪽만 두세요.");
+  if (Object.hasOwn(old, dir)) fail(dir, "experiments.json에도 같은 수업이 있어요. 한쪽만 두세요.");
+  return data.scenes ? data.scenes.map((d, i) => ({ dir, i, name: `${dir} ${i + 1}번 장면`, data: d })) : [{ dir, i: 0, name: dir, data }];
+});
+for (const { dir, i, name, data } of scenes) {
+  if (data.scene === "react") {
+    const file = path.join(DIR, "recorded", dir + ".json");
+    checkReact(name, dir, i, data, fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8"))[i] : null);
+    continue;
+  }
   if (!Number.isInteger(data.slide) || data.slide < 1) fail(name, "slide는 슬라이드 쪽 번호예요.");
   for (const key of ["title", "why", "intro"]) if (!text(data[key])) fail(name, key + "가 비었어요.");
   if (!Array.isArray(data.steps) || data.steps.length < 2) { fail(name, "단계가 두 개 이상 있어야 해요."); continue; }
@@ -102,7 +160,7 @@ for (const file of files) {
     for (const [i, step] of data.steps.entries()) if (!text(step.run)) fail(name, `${i + 1}단계 run이 비었어요.`);
     if (!text(data.predict.expr) || !text(data.again.expr) || !text(data.again.run)) fail(name, "predict.expr, again.run, again.expr가 있어야 해요.");
     tables.push({ name, data });
-  } else fail(name, "scene은 terminal, code, git, table 중 하나예요.");
+  } else fail(name, "scene은 terminal, code, git, table, react 중 하나예요.");
 }
 
 // 표 장면: 단계마다 적힌 표·결과·명령 결과 글자를 실제로 실행한 값과 맞춰 봐요. 바뀐 표만 적고 나머지는 앞 단계를 이어받아요.
@@ -313,4 +371,4 @@ if (errors.length) {
   console.error(errors.join("\n"));
   process.exit(1);
 }
-console.log(`직접 해 보기 새 장면 ${files.length}개 검사 통과 (파이썬 확인 ${jobs.length}건, SQL 장면 ${sqlCount}개, pandas 장면 ${pandasJobs.length}개${pandasNote})`);
+console.log(`직접 해 보기 새 장면 ${scenes.length}개 검사 통과 (파이썬 확인 ${jobs.length}건, SQL 장면 ${sqlCount}개, pandas 장면 ${pandasJobs.length}개${pandasNote}, React 조건 ${reactCount}개)`);
