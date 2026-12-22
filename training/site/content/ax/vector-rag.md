@@ -28,9 +28,9 @@
 
 ## 2. 벡터 DB로 옮길 때 생기는 실패 네 가지
 
-1. **필터가 근사 검색 뒤에 적용돼 결과가 줄어요** · pgvector 문서는 근사 인덱스를 쓰면 "필터가 인덱스를 훑은 뒤에 적용된다"고 적어 둬요. HNSW는 가까운 후보를 `hnsw.ef_search`개(기본 40) 먼저 모으고, 그 후보에 `WHERE`를 건 뒤 `LIMIT`으로 잘라요. 문서에 나온 예로는 조건에 맞는 행이 전체의 10%면 평균 4건만 남아요. 도해의 "가까운 k건을 고른 뒤 거르기"는 이 후보 수를 k로 줄여 보여 주는 그림이에요. 권한 필터를 빼먹은 게 아니라 순서 때문에 생기는 문제라서, 테스트에서 건수를 세지 않으면 잘 안 보여요.
+1. **필터가 근사 검색 뒤에 적용돼 결과가 줄어요** · HNSW는 가까운 후보를 `hnsw.ef_search`개(기본 40) 먼저 모으고, 그 후보에 `WHERE`를 건 뒤 `LIMIT`으로 잘라요. pgvector 0.8.x는 여기서 끝내는 것이 기본이라, 조건에 맞는 행이 전체의 10%면 평균 4건만 남아요(0.8.7 문서의 예). 1.0부터는 모자란 만큼 인덱스를 더 훑는 반복 스캔이 기본으로 켜져 있어요. 그래도 정해진 상한에 닿으면 덜 올 수 있어요. 도해의 "가까운 k건을 고른 뒤 거르기"는 이 후보 수를 k로 줄여 보여 주는 그림이에요. 권한 필터를 빼먹은 게 아니라 순서 때문에 생기는 문제라서, 테스트에서 건수를 세지 않으면 잘 안 보여요.
 2. **인덱스를 만들면 결과가 조금 달라져요** · pgvector는 인덱스가 없으면 정확 최근접 이웃 검색을 해서 재현율(찾아야 할 것을 찾은 비율)이 완전해요. 근사 인덱스를 더하면 속도를 얻는 대신 재현율 일부를 내주고, 문서에도 "근사 인덱스를 추가하면 결과가 달라진다"고 적혀 있어요. 인덱스를 만든 날 평가셋 결과가 바뀌었다면 정확 검색 결과와 비교해 얼마나 달라졌는지부터 재요.
-3. **거리가 먼 문서로 건수를 채워요** · 거르면서 계속 찾으면 k건은 채워지지만, 가까운 문서가 없을 때는 상관없는 문서가 근거로 들어와요. `labs/06-enterprise-rag`의 `answer_query()`는 최상위 문서의 점수가 `min_vector_score`(기본 0.12)보다 낮으면 `low_relevance`로 답을 보류해요. 벡터 DB로 옮겨도 이 보류 규칙은 그대로 둬야 해요.
+3. **거리가 먼 문서로 건수를 채워요** · 거르면서 계속 찾으면 건수는 더 채워지지만, 가까운 문서가 없을 때는 상관없는 문서가 근거로 들어와요. `labs/06-enterprise-rag`의 `answer_query()`는 최상위 문서의 점수가 `min_vector_score`(기본 0.12)보다 낮으면 `low_relevance`로 답을 보류해요. 벡터 DB로 옮겨도 이 보류 규칙은 그대로 둬야 해요.
 4. **임베딩 모델을 바꾸면 벡터를 다시 만들어야 해요** · 거리는 같은 모델이 만든 벡터끼리만 비교할 수 있어요. 차원 수가 다르면 pgvector의 `vector(n)` 칸에 들어가지도 않아요. 모델을 바꿀 때는 모든 문서를 새 모델로 다시 임베딩하고, 평가셋으로 바꾸기 전과 후를 비교한 뒤 교체해요.
 
 ---
@@ -53,12 +53,12 @@ HNSW는 Malkov와 Yashunin의 논문에서 나온 방법으로, 근접 그래프
 
 | 방법 | 동작 | 맞는 경우 | 출처 |
 | :--- | :--- | :--- | :--- |
-| 검색 후 거르기 | 인덱스가 가까운 후보(HNSW는 `hnsw.ef_search`개, 기본 40)를 고르고 `WHERE`를 그 뒤에 적용해요. 결과가 k보다 적을 수 있어요 | 필터가 거의 안 걸러질 때만 | pgvector 기본 동작 |
-| 반복 스캔 | 결과가 모자라면 인덱스를 더 훑어 채워요. pgvector 0.8.0부터 쓸 수 있어요. HNSW는 `hnsw.iterative_scan`에 `strict_order`나 `relaxed_order`를, IVFFlat은 `ivfflat.iterative_scan`에 `relaxed_order`를 줘요 | 필터가 많이 걸러질 때 | pgvector |
+| 검색 후 거르기 | 인덱스가 가까운 후보(HNSW는 `hnsw.ef_search`개, 기본 40)를 고르고 `WHERE`를 그 뒤에 적용해요. 결과가 k보다 적을 수 있어요 | 필터가 거의 안 걸러질 때만 | pgvector 0.8.x의 기본 동작. 1.0부터는 `hnsw.iterative_scan = off`일 때 |
+| 반복 스캔 | 결과가 모자라면 상한 안에서 인덱스를 더 훑어 채워요. HNSW는 1.0부터 기본으로 켜져 있고, 0.8.x에서는 `hnsw.iterative_scan`에 `strict_order`나 `relaxed_order`를 줘야 켜져요. IVFFlat은 1.0에서도 `ivfflat.iterative_scan`에 `relaxed_order`를 줘야 켜져요 | 필터가 많이 걸러질 때 | pgvector |
 | 부분 인덱스 · 파티션 | 필터 값마다 따로 인덱스를 두거나 테이블을 나눠요 | 값 종류가 적으면 부분 인덱스, 많으면 파티션 | pgvector |
 | 필터 칸 인덱스 | 벡터와 함께 저장한 메타데이터(Qdrant는 "페이로드", JSON 객체)에 인덱스를 만들어 필터 검색을 빠르게 해요 | 전용 벡터 DB를 쓸 때 | Qdrant 필터링 문서 |
 
-pgvector로 규정을 저장하면 아래처럼 써요. 문법은 pgvector README를 따랐고, 이 강의에서 실제 DB에 실행해 보지는 않았어요. 3차원 벡터는 설명용이에요.
+pgvector로 규정을 저장하면 아래처럼 써요. 문법은 pgvector README를 따랐고, 실행 결과는 싣지 않았어요. 3차원 벡터는 설명용이에요.
 
 ```sql
 CREATE EXTENSION vector;
@@ -74,7 +74,7 @@ CREATE TABLE policies (
 
 CREATE INDEX ON policies USING hnsw (embedding vector_cosine_ops);
 
--- 결과가 모자라면 인덱스를 더 훑게 해요(pgvector 0.8.0부터).
+-- 결과가 모자라면 인덱스를 더 훑게 해요. 0.8.x에서는 꼭 필요하고, 1.0부터는 기본값이에요.
 SET hnsw.iterative_scan = strict_order;
 
 SELECT doc_id, body, embedding <=> '[0.2,0.3,0.1]' AS distance
@@ -87,6 +87,30 @@ LIMIT 3;
 ```
 
 `<=>`는 코사인 거리, `<->`는 L2(직선) 거리, `<#>`는 내적에 음수를 붙인 값이에요. 반복 스캔을 켜도 [사내 지식 시스템](/ax/knowledge/)의 `low_relevance` 보류처럼 거리 상한은 애플리케이션에서 따로 확인해요.
+
+### 설치된 pgvector 버전부터 확인해요
+
+2026-12-08에 나온 pgvector 1.0.0부터 HNSW 반복 스캔의 기본값이 바뀌었어요. 같은 SQL도 버전에 따라 받는 건수가 달라지니, 건수가 이상하면 버전과 설정을 먼저 봐요.
+
+```sql
+SELECT extversion FROM pg_extension WHERE extname = 'vector';
+
+-- 새로 연결했다면 벡터를 한 번 써야 아래 설정 값이 보여요.
+SELECT '[1,2,3]'::vector;
+SHOW hnsw.iterative_scan;
+```
+
+| 확인할 것 | 0.8.x | 1.0부터 |
+| :--- | :--- | :--- |
+| `hnsw.iterative_scan` 기본값 | `off` | `strict_order` |
+| 10건을 요청했고 조건에 맞는 행이 10%일 때 | 평균 4건 (0.8.7 문서의 예) | 평균 10.0건 (아래 실행 결과) |
+
+1.0에서 4건만 남는 장면을 보고 싶다면 `SET hnsw.iterative_scan = off;`로 꺼요. 20,000행 중 10%만 조건에 맞는 테이블에 10건씩 50번 물었을 때, 기본값에서는 평균 10.0건, 끈 뒤에는 평균 4.16건이 왔어요(PostgreSQL 17.8, pgvector 1.0.0, 인덱스를 쓰도록 `enable_seqscan`을 끄고 실행).
+
+1.0을 쓰더라도 두 가지는 계속 확인해요.
+
+- **상한** · 반복 스캔은 `hnsw.max_scan_tuples`(기본 20,000)만큼 훑었거나 메모리 상한(`work_mem` × `hnsw.scan_mem_multiplier`)에 닿으면 멈춰요. 볼 수 있는 문서가 드물고 질문에서 멀리 있으면 k건을 못 채울 수 있어요.
+- **거리 조건** · `WHERE`에 거리 조건을 넣은 질의는 1.0으로 올린 뒤 느려질 수 있어요. pgvector 문서는 가까운 문서를 `MATERIALIZED` CTE로 먼저 뽑고, 거리 조건은 그 바깥에 두라고 안내해요.
 
 ---
 
@@ -142,10 +166,10 @@ LIMIT 3;
 
 2. 답은 팀마다 달라요. 규정 코드 질문은 하이브리드로, 관계·전체 요약 질문은 그래프 RAG 강의의 방법으로, 개수·합계 질문은 원천 DB의 SQL로 보내요.
 3. 상황마다 아래처럼 답해요.
-   - pgvector예요. 권한과 시행일이 같은 테이블에 있어서 동기화 작업이 없어요. 반복 스캔을 켜고 평가셋으로 재현율과 건수를 재요.
+   - pgvector예요. 권한과 시행일이 같은 테이블에 있어서 동기화 작업이 없어요. 반복 스캔이 켜져 있는지 버전과 설정으로 확인하고, 평가셋으로 재현율과 건수를 재요.
    - Chroma나 Milvus Lite처럼 로컬에서 바로 띄우는 도구예요. 시제품이 운영으로 가면 필터 칸 동기화와 백업 계획을 그때 다시 정해요.
    - 하이브리드 검색이 필요해요. Weaviate처럼 DB 안에서 섞거나, pgvector에 키워드 검색을 더해 [사내 지식 시스템](/ax/knowledge/)의 RRF(여러 검색 결과의 순위를 합치는 방법)로 합쳐요.
-4. HNSW가 모은 가까운 후보 40개(기본 `hnsw.ef_search`)가 대부분 재무 전용 문서라면, 권한 필터가 그 뒤에 빼서 일반 직원이 받는 결과가 요청한 건수보다 적거나 0건이 될 수 있어요. 문서 내용은 새지 않지만 답에 쓸 근거가 줄어요. 실습처럼 7건뿐인 테이블에서는 PostgreSQL이 인덱스 대신 전부 비교하는 쪽을 고를 수 있어서 이 차이가 잘 드러나지 않아요.
+4. 반복 스캔을 껐으니 HNSW는 후보를 한 번만 모아요. 그 가까운 후보 40개(기본 `hnsw.ef_search`)가 대부분 재무 전용 문서라면, 권한 필터가 그 뒤에 빼서 일반 직원이 받는 결과가 요청한 건수보다 적거나 0건이 될 수 있어요. 문서 내용은 새지 않지만 답에 쓸 근거가 줄어요. pgvector 0.8.x에서는 끄지 않아도 이게 기본 동작이에요. 실습처럼 7건뿐인 테이블에서는 PostgreSQL이 인덱스 대신 전부 비교하는 쪽을 고를 수 있어서 이 차이가 잘 드러나지 않아요.
 
 </details>
 
@@ -156,7 +180,7 @@ LIMIT 3;
 이 강의에는 새 코드 랩이 없어요. `labs/06-enterprise-rag` 코드를 읽고 벡터 DB로 옮길 때 바뀌는 곳을 정해요.
 
 1. `labs/06-enterprise-rag/solution/rag_engine.py`의 `hybrid_search()` 설명 문자열을 읽어요. 이 랩의 두 번째 검색기는 밀집 임베딩이 아니라 TF-IDF 코사인(단어 빈도로 만든 성긴 벡터)이고, 운영에서는 임베딩 코사인으로 바꾸되 RRF와 검색 전 필터는 그대로 두라고 적혀 있어요. 이 함수가 받는 `docs`가 이미 거른 목록이라는 점을 `answer_query()`에서 확인해요.
-2. 같은 흐름을 pgvector HNSW로 옮긴다고 가정하고, `filter_accessible_docs()`가 하던 일을 SQL의 어느 부분이 맡는지, 반복 스캔이 꺼져 있으면 `answer_query()`의 어느 분기로 빠질 수 있는지 적어요.
+2. 같은 흐름을 pgvector HNSW로 옮긴다고 가정하고, `filter_accessible_docs()`가 하던 일을 SQL의 어느 부분이 맡는지, 반복 스캔이 꺼져 있으면(0.8.x의 기본값이거나 1.0에서 `off`로 바꾼 경우) `answer_query()`의 어느 분기로 빠질 수 있는지 적어요.
 3. 근사 인덱스의 재현율을 재는 함수를 표준 라이브러리만으로 써요. 정확 검색 상위 k건 중 근사 검색 상위 k건에 들어간 비율이에요.
 
    ```python
@@ -182,6 +206,8 @@ LIMIT 3;
 ## 공식 문서
 
 - [pgvector: 정확·근사 검색, HNSW·IVFFlat, 필터와 반복 스캔](https://github.com/pgvector/pgvector)
+- [pgvector 변경 기록 (1.0.0에서 HNSW 반복 스캔이 기본값이 됨)](https://github.com/pgvector/pgvector/blob/master/CHANGELOG.md)
+- [pgvector 0.8.7 문서 (반복 스캔을 직접 켜던 버전)](https://github.com/pgvector/pgvector/tree/v0.8.7#iterative-index-scans)
 - [HNSW 논문 (Malkov, Yashunin)](https://arxiv.org/abs/1603.09320)
 - [Qdrant 필터링과 페이로드 인덱스](https://qdrant.tech/documentation/concepts/filtering/)
 - [Milvus 소개와 배포 형태](https://milvus.io/docs/overview.md)

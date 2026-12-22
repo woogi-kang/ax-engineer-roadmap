@@ -12,29 +12,32 @@ MODELS = [
 ]
 
 GPUS = [
-    GpuSpec("RTX 4060 8GB", vram_gb=8.0, memory_bandwidth_gb_s=272.0, compute_tflops_fp16=121.0, monthly_cost_usd=150.0),
-    GpuSpec("RTX 4090 24GB", vram_gb=24.0, memory_bandwidth_gb_s=1008.0, compute_tflops_fp16=330.0, monthly_cost_usd=450.0),
-    GpuSpec("L40S 48GB", vram_gb=48.0, memory_bandwidth_gb_s=864.0, compute_tflops_fp16=362.0, monthly_cost_usd=1100.0),
+    GpuSpec("RTX 4060 8GB", vram_gib=8.0, memory_bandwidth_gb_s=272.0, compute_tflops_fp16=121.0, monthly_cost_usd=150.0),
+    GpuSpec("RTX 4090 24GB", vram_gib=24.0, memory_bandwidth_gb_s=1008.0, compute_tflops_fp16=330.0, monthly_cost_usd=450.0),
+    GpuSpec("L40S 48GB", vram_gib=48.0, memory_bandwidth_gb_s=864.0, compute_tflops_fp16=362.0, monthly_cost_usd=1100.0),
 ]
 
 
 def main() -> int:
     print("=== 1. VRAM Planning (seq_len=4096) ===")
-    print("| 모델 | GPU | 동시요청 | 가중치(GB) | KV캐시(GB) | 여유(GB) | 총합(GB) | 사용률 | 판정 |")
-    print("| --- | --- | --- | --- | --- | --- | --- | --- | --- |")
+    print("| 모델 | GPU | 동시요청 | 가중치(GB) | KV캐시(GB) | 여유(GB) | 총합(GB) | GPU 용량(GB) | 사용률 | 판정 |")
+    print("| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |")
     scenarios = [
         (MODELS[0], GPUS[0], 1),
         (MODELS[0], GPUS[0], 4),
+        (MODELS[0], GPUS[0], 6),
         (MODELS[1], GPUS[0], 1),
+        (MODELS[0], GPUS[1], 4),
         (MODELS[1], GPUS[1], 4),
         (MODELS[2], GPUS[1], 4),
+        (MODELS[2], GPUS[2], 4),
         (MODELS[2], GPUS[2], 8),
     ]
     for model, gpu, conc in scenarios:
         plan = plan_vram(model, gpu, seq_len=4096, concurrency=conc)
         print(
             f"| {model.name} | {gpu.name} | {conc} | {plan.model_weights_gb} | {plan.kv_cache_gb} "
-            f"| {plan.activation_headroom_gb} | {plan.total_required_gb} | {plan.utilization_pct}% | {plan.verdict} |"
+            f"| {plan.activation_headroom_gb} | {plan.total_required_gb} | {plan.available_vram_gb} | {plan.utilization_pct}% | {plan.verdict} |"
         )
 
     print("\n=== 2. Concurrency & SLA Latency (prompt=1024, output=256, SLA<=3000ms) ===")
@@ -42,6 +45,7 @@ def main() -> int:
     print("| --- | --- | --- | --- | --- | --- | --- | --- |")
     lat_scenarios = [
         (MODELS[0], GPUS[0], 1),
+        (MODELS[0], GPUS[0], 4),
         (MODELS[0], GPUS[1], 4),
         (MODELS[1], GPUS[1], 4),
         (MODELS[2], GPUS[2], 4),

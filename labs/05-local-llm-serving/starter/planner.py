@@ -26,7 +26,7 @@ class ModelSpec:
 @dataclass(frozen=True)
 class GpuSpec:
     name: str
-    vram_gb: float
+    vram_gib: float  # "8GB" on the box is 8 GiB. Use nvidia-smi MiB / 1024 for a real card.
     memory_bandwidth_gb_s: float
     compute_tflops_fp16: float
     monthly_cost_usd: float
@@ -80,14 +80,15 @@ def plan_vram(
     """Calculate VRAM breakdown and FIT/TIGHT/OOM verdict.
 
     TODO:
-    1. Validate positive params_b, quant_bits in {4, 8, 16}, seq_len > 0, concurrency >= 1, gpu.vram_gb > 0.
+    1. Validate positive params_b, quant_bits in {4, 8, 16}, seq_len > 0, concurrency >= 1, gpu.vram_gib > 0.
     2. Compute:
        - model_weights_gb = model.params_b * (model.quant_bits / 8.0) * model.weight_overhead_factor
        - kv_cache_gb = (2 * model.num_layers * model.num_kv_heads * model.head_dim
                         * seq_len * concurrency * model.kv_bytes) / 1e9
        - total_required_gb = model_weights_gb + kv_cache_gb + model.activation_headroom_gb
+       - available_vram_gb = gpu.vram_gib * 1024**3 / 1e9  (same 1e9-byte GB as the lines above)
     3. Compute headroom_gb, utilization_pct, fits, and verdict:
-       - "OOM" if total_required_gb > gpu.vram_gb
+       - "OOM" if total_required_gb > available_vram_gb
        - "TIGHT" if utilization_pct > 85.0
        - "FIT" otherwise
     4. Round float fields to 2 decimal places.

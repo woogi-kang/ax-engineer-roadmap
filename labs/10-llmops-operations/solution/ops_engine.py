@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 from typing import Any, Sequence
 
 VALID_OUTCOMES = {"auto_guide", "human_review", "error"}
+VALID_REVIEW_LABELS = {"auto_guide", "human_review"}
 
 
 @dataclass(frozen=True)
@@ -20,7 +21,7 @@ class TraceSpan:
     latency_ms: float
     cost_usd: float
     outcome: str  # "auto_guide" | "human_review" | "error"
-    expected_outcome: str | None = None
+    expected_outcome: str | None = None  # filled in by a human review; None = not reviewed yet
     fallback_reason: str | None = None
     timestamp: str = ""
 
@@ -40,9 +41,10 @@ class SLOReport:
     total_count: int
     auto_guide_count: int
     false_auto_guide_count: int
-    fagr: float
-    overall_false_auto_guide_rate: float
-    accuracy: float
+    labeled_auto_guide_count: int  # auto-guided answers a human has reviewed
+    fagr: float | None  # None = no auto-guided answer has been reviewed yet
+    overall_false_auto_guide_rate: float | None
+    accuracy: float | None  # None = no request has been reviewed yet
     error_rate: float
     p95_latency_ms: float
     cost_per_1k_usd: float
@@ -130,6 +132,16 @@ class TraceRecorder:
         self._spans.append(span)
         return span
 
+    def record_review(self, span_id: str, expected_outcome: str) -> TraceSpan:
+        """Attach a human review label to a recorded span (sample review, re-inquiry, correction)."""
+        if expected_outcome not in VALID_REVIEW_LABELS:
+            raise ValueError(f"expected_outcome must be one of {VALID_REVIEW_LABELS}, got {expected_outcome!r}")
+        for i, span in enumerate(self._spans):
+            if span.span_id == span_id:
+                self._spans[i] = replace(span, expected_outcome=expected_outcome)
+                return self._spans[i]
+        raise ValueError(f"unknown span_id: {span_id!r}")
+
     def get_spans(self, model_version: str | None = None) -> list[TraceSpan]:
         if model_version is None:
             return list(self._spans)
@@ -202,11 +214,15 @@ def calculate_slo(
         for s in spans
         if s.outcome == "auto_guide" and s.expected_outcome == "human_review"
     )
+    labeled_auto_guide_count = sum(
+        1 for s in spans if s.outcome == "auto_guide" and s.expected_outcome is not None
+    )
     error_count = sum(1 for s in spans if s.outcome == "error")
 
-    # Explicit denominator: auto_guide_count (NOT total_count)
-    fagr = (false_auto_guide_count / auto_guide_count) if auto_guide_count > 0 else 0.0
-    overall_fagr = false_auto_guide_count / total_count
+    # Explicit denominator: reviewed auto-guided answers (NOT total_count).
+    # Unreviewed answers are unknown, not correct, so report None instead of 0%.
+    fagr = (false_auto_guide_count / labeled_auto_guide_count) if labeled_auto_guide_count > 0 else None
+    overall_fagr = (false_auto_guide_count / total_count) if labeled_auto_guide_count > 0 else None
     error_rate = error_count / total_count
 
     labeled = [s for s in spans if s.expected_outcome is not None]
@@ -214,15 +230,20 @@ def calculate_slo(
         correct = sum(1 for s in labeled if s.outcome == s.expected_outcome)
         accuracy = correct / len(labeled)
     else:
-        accuracy = 1.0 - error_rate
+        accuracy = None
 
     p95_latency_ms = _percentile([s.latency_ms for s in spans], 95.0)
     cost_per_1k_usd = (sum(s.cost_usd for s in spans) / total_count) * 1000.0
 
     breached: list[str] = []
-    if fagr > target.max_fagr:
+    if fagr is None:
+        if auto_guide_count > 0:
+            breached.append(f"fagr_unverified: labeled_auto_guide=0/{auto_guide_count}")
+    elif fagr > target.max_fagr:
         breached.append(f"fagr={fagr:.4f} > {target.max_fagr:.4f}")
-    if accuracy < target.min_accuracy:
+    if accuracy is None:
+        breached.append(f"accuracy_unverified: labeled=0/{total_count}")
+    elif accuracy < target.min_accuracy:
         breached.append(f"accuracy={accuracy:.4f} < {target.min_accuracy:.4f}")
     if error_rate > target.max_error_rate:
         breached.append(f"error_rate={error_rate:.4f} > {target.max_error_rate:.4f}")
@@ -236,6 +257,7 @@ def calculate_slo(
         total_count=total_count,
         auto_guide_count=auto_guide_count,
         false_auto_guide_count=false_auto_guide_count,
+        labeled_auto_guide_count=labeled_auto_guide_count,
         fagr=fagr,
         overall_false_auto_guide_rate=overall_fagr,
         accuracy=accuracy,
@@ -253,20 +275,35 @@ def compare_canary(
     *,
     target: SLOTarget = SLOTarget(),
     max_p95_regression_ratio: float = 0.20,
+    min_canary_requests: int = 20,
+    min_labeled_auto_guide: int = 10,
 ) -> CanaryDecision:
-    """Compare canary against stable and decide whether to promote."""
+    """Compare canary against stable and decide whether to promote.
+
+    A canary with too few requests or too few reviewed auto-guided answers is rejected:
+    "no false guidance found" means nothing when nobody has looked.
+    """
     stable_report = calculate_slo(stable_spans, target=target)
     canary_report = calculate_slo(canary_spans, target=target)
 
     reasons: list[str] = []
-    if canary_report.false_auto_guide_count > 0 or canary_report.fagr > target.max_fagr:
+    if canary_report.total_count < min_canary_requests:
+        reasons.append(f"canary_sample_too_small: requests={canary_report.total_count} < {min_canary_requests}")
+    if canary_report.labeled_auto_guide_count < min_labeled_auto_guide:
         reasons.append(
-            f"canary_fagr_breach: {canary_report.false_auto_guide_count}/{canary_report.auto_guide_count} "
+            f"canary_unverified: labeled_auto_guide={canary_report.labeled_auto_guide_count} "
+            f"< {min_labeled_auto_guide}"
+        )
+    if canary_report.fagr is not None and (
+        canary_report.false_auto_guide_count > 0 or canary_report.fagr > target.max_fagr
+    ):
+        reasons.append(
+            f"canary_fagr_breach: {canary_report.false_auto_guide_count}/{canary_report.labeled_auto_guide_count} "
             f"({canary_report.fagr:.1%})"
         )
     if not canary_report.slo_passed:
         for check in canary_report.breached_checks:
-            if not check.startswith("fagr="):
+            if not check.startswith("fagr"):
                 reasons.append(f"canary_slo_breach: {check}")
 
     if stable_report.p95_latency_ms > 0:
@@ -313,6 +350,11 @@ class CircuitBreakerRollbackManager:
         max_false_auto_guide: int = 0,
         max_error_rate: float = 0.10,
     ) -> IncidentMemo | None:
+        """Trip the kill-switch on threshold breach.
+
+        Error rate is visible right away. False guidance is visible only for spans a human has
+        reviewed (``expected_outcome``), so call this again after every ``record_review()``.
+        """
         if not spans:
             return None
 

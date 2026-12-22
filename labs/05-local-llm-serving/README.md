@@ -12,8 +12,9 @@ AX Desk의 민감 문의(외부 API 전송 불가)를 사내 GPU 서버에서 �
    - 가중치 용량(GB): `params_b * (quant_bits / 8) * weight_overhead_factor` (SI 기준 `10억 바이트 = 1GB`).
    - KV 캐시(GB): `(2 * num_layers * num_kv_heads * head_dim * seq_len * concurrency * kv_bytes) / 1e9`.
    - 활성화·워크스페이스 여유(`activation_headroom_gb`)를 더해 `total_required_gb`를 산출한다.
-   - `utilization_pct = total_required_gb / gpu.vram_gb * 100` 기준으로 판정한다:
-     - `total_required_gb > gpu.vram_gb` → `fits=False`, `verdict="OOM"`
+   - GPU 용량도 같은 단위로 바꾼다: `available_vram_gb = gpu.vram_gib * 1024**3 / 1e9`. 제품 이름의 8GB는 8GiB라서 8.59GB다. 실제 장비는 `nvidia-smi`가 보여 주는 MiB를 1024로 나눠 `vram_gib`에 넣는다.
+   - `utilization_pct = total_required_gb / available_vram_gb * 100` 기준으로 판정한다:
+     - `total_required_gb > available_vram_gb` → `fits=False`, `verdict="OOM"`
      - `utilization_pct > 85.0` → `fits=True`, `verdict="TIGHT"`
      - 그 외 → `fits=True`, `verdict="FIT"`
 2. **동시성·SLA 지연 추정 (`estimate_latency`)**

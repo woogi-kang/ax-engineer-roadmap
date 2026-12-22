@@ -19,7 +19,7 @@ class TraceSpan:
     latency_ms: float
     cost_usd: float
     outcome: str  # "auto_guide" | "human_review" | "error"
-    expected_outcome: str | None = None
+    expected_outcome: str | None = None  # filled in by a human review; None = not reviewed yet
     fallback_reason: str | None = None
     timestamp: str = ""
 
@@ -39,9 +39,10 @@ class SLOReport:
     total_count: int
     auto_guide_count: int
     false_auto_guide_count: int
-    fagr: float
-    overall_false_auto_guide_rate: float
-    accuracy: float
+    labeled_auto_guide_count: int  # auto-guided answers a human has reviewed
+    fagr: float | None  # None = no auto-guided answer has been reviewed yet
+    overall_false_auto_guide_rate: float | None
+    accuracy: float | None  # None = no request has been reviewed yet
     error_rate: float
     p95_latency_ms: float
     cost_per_1k_usd: float
@@ -92,6 +93,15 @@ class TraceRecorder:
         """Record a TraceSpan (auto-generating 32-hex trace_id and 16-hex span_id if omitted)."""
         raise NotImplementedError("Lab 10 starter TODO: implement TraceRecorder.record()")
 
+    def record_review(self, span_id: str, expected_outcome: str) -> TraceSpan:
+        """Attach a human review label to a recorded span (sample review, re-inquiry, correction).
+
+        TODO:
+        Accept only "auto_guide" or "human_review". Replace the stored span with a copy whose
+        expected_outcome is set. Raise ValueError for an unknown span_id or label.
+        """
+        raise NotImplementedError("Lab 10 starter TODO: implement TraceRecorder.record_review()")
+
     def get_spans(self, model_version: str | None = None) -> list[TraceSpan]:
         raise NotImplementedError("Lab 10 starter TODO: implement TraceRecorder.get_spans()")
 
@@ -114,7 +124,11 @@ def calculate_slo(
 
     TODO:
     - Report model_version as "mixed" if spans contain multiple distinct model_version values.
-    - FAGR denominator MUST be `auto_guide_count` (NOT total_count).
+    - FAGR denominator MUST be `labeled_auto_guide_count`, the auto-guided answers a human has
+      reviewed (NOT total_count). When every answer is labeled this equals auto_guide_count.
+    - With no reviewed auto-guided answer, fagr and overall_false_auto_guide_rate are None. If
+      auto_guide_count > 0, add "fagr_unverified: ..." to breached_checks so slo_passed is False.
+    - With no label at all, accuracy is None and "accuracy_unverified: ..." is a breach.
     - Compute overall_false_auto_guide_rate, accuracy, error_rate, nearest-rank p95 latency,
       and cost_per_1k_usd.
     - Check all thresholds in `target` and return SLOReport.
@@ -128,10 +142,14 @@ def compare_canary(
     *,
     target: SLOTarget = SLOTarget(),
     max_p95_regression_ratio: float = 0.20,
+    min_canary_requests: int = 20,
+    min_labeled_auto_guide: int = 10,
 ) -> CanaryDecision:
     """Compare canary against stable and decide whether to promote.
 
     TODO:
+    - Reject if canary has fewer than min_canary_requests requests ("canary_sample_too_small") or
+      fewer than min_labeled_auto_guide reviewed auto-guided answers ("canary_unverified").
     - Reject if canary has any false auto-guide (fagr > target.max_fagr),
       fails composite SLO, or regresses p95 latency beyond max_p95_regression_ratio.
     """
@@ -165,7 +183,11 @@ class CircuitBreakerRollbackManager:
         max_false_auto_guide: int = 0,
         max_error_rate: float = 0.10,
     ) -> IncidentMemo | None:
-        """Trip kill-switch, roll back active_version, and emit IncidentMemo on threshold breach."""
+        """Trip kill-switch, roll back active_version, and emit IncidentMemo on threshold breach.
+
+        Error rate is visible right away. False guidance is visible only for spans a human has
+        reviewed (expected_outcome), so callers run this again after every record_review().
+        """
         raise NotImplementedError("Lab 10 starter TODO: implement evaluate_and_protect()")
 
     def resume(self, approver: str, *, validation_passed: bool) -> None:

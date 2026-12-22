@@ -26,12 +26,12 @@ Every module shares the same workflow problem and architecture, branching by rol
 | 02 | `v0.2` | [`02-process-redesign/`](./02-process-redesign/) | 24 tests | Explicit ticket state machine (blocks illegal transitions, auto-guiding of tickets that are not low risk, and approvals by actors not on the approver list), AS-IS/TO-BE bottleneck analyzer (with approver active time) |
 | 03 | `v0.3` | [`03-reliable-automation/`](./03-reliable-automation/) | 9 tests | SQLite atomic (`BEGIN IMMEDIATE`) idempotent settlement pipeline, cutoff-delay hold, conflicting duplicate DLQ isolation, source-of-truth reconciliation |
 | 04 | `v0.4` | [`04-llm-engineering-eval/`](./04-llm-engineering-eval/) | 9 tests | Structured output, source-grounding verification, live/offline provider layer (`mock`/`ollama`/`openai`/`anthropic`/`gemini`), Golden/Holdout Release Gate |
-| 05 | `v0.5` | [`05-local-llm-serving/`](./05-local-llm-serving/) | 8 tests | VRAM & KV-cache capacity sizing, concurrency TTFT/TPOT SLA estimator, Build-vs-Buy TCO model |
+| 05 | `v0.5` | [`05-local-llm-serving/`](./05-local-llm-serving/) | 9 tests | VRAM & KV-cache capacity sizing, concurrency TTFT/TPOT SLA estimator, Build-vs-Buy TCO model |
 | 06 | `v0.6` | [`06-enterprise-rag/`](./06-enterprise-rag/) | 10 tests | 18-policy Hybrid Search (BM25 + sparse TF-IDF cosine + RRF), pre-retrieval ACL & effective-date filters, conflict-aware grounded abstention |
 | 07 | `v0.7` | [`07-agents-and-mcp/`](./07-agents-and-mcp/) | 9 tests | In-process MCP-style JSON-RPC 2.0 read-only harness (teaching subset), Tool Guard (allowlist, loop detection, step/cost budgets), human handoff |
 | 08 | `v0.8` | [`08-hitl-workflows/`](./08-hitl-workflows/) | 9 tests | SQLite Durable HITL engine, idempotency-key (`K1→B-71`) & crash recovery (`IN_PROGRESS` reconciliation), approval queue, optimistic versioning, compensating transactions |
 | 09 | `v0.9` | [`09-enterprise-security/`](./09-enterprise-security/) | 14 tests | AI Gateway: 5-type Korean PII redaction (incl. foreign RRN), prompt-injection blocking, URL-parsed dual-egress boundary, RBAC cache isolation, audit logging |
-| 10 | `v1.0` | [`10-llmops-operations/`](./10-llmops-operations/) | 9 tests | OTLP/JSON tracing (`resourceSpans`), explicit-denominator SLI/SLO, canary comparison, circuit breaker, automatic rollback & incident memo |
+| 10 | `v1.0` | [`10-llmops-operations/`](./10-llmops-operations/) | 13 tests | OTLP/JSON tracing (`resourceSpans`), explicit-denominator SLI/SLO, canary comparison, circuit breaker, automatic rollback & incident memo |
 
 ## Quickstart (Runs in Under 1 Minute — No API Keys or GPU Required)
 

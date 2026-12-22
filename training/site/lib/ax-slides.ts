@@ -484,7 +484,7 @@ export const axSlides: Record<string, AxSlide[]> = {
     {
       kind: "cards",
       kicker: "인프라 함정",
-      title: "“8B 모델이 8GB GPU에 들어가는데 왜 죽죠?”",
+      title: "“8B 모델이 8GB GPU에 들어가는데 왜 느려지죠?”",
       items: [
         { badge: "01", title: "KV 캐시 메모리 빠뜨리기", desc: "문맥이 길고 동시 요청이 늘면 KV 캐시(문맥을 담는 메모리)가 VRAM을 빠르게 채워요." },
         { badge: "02", title: "양자화 품질 검증 빠뜨리기", desc: "4비트 양자화(숫자 정밀도 줄이기)로 메모리는 줄지만 분류·인용 정확도가 떨어질 수 있어요." },
@@ -494,10 +494,10 @@ export const axSlides: Record<string, AxSlide[]> = {
     },
     {
       kind: "metrics",
-      kicker: "Llama-3.1-8B 실측 용량 · TCO",
+      kicker: "Llama-3.1-8B 계산 용량 · TCO",
       title: "숫자로 보는 사내 서빙 한계와 손익분기점",
       stats: [
-        { value: "6.44 → 8.05GB", label: "8B Q4 (1명 vs 동시 4명)", note: "8GB GPU에서 동시 4명이면 OOM(메모리 부족)" },
+        { value: "6.44 → 9.12GB", label: "8B Q4 필요 메모리 (1명 vs 동시 6명)", note: "8GB GPU는 약 8.59GB라 6명이면 용량을 넘어요" },
         { value: "2.5s vs 4.5s", label: "RTX 4090 동시 4명 (Q4 vs Q8)", note: "3초 SLA 기준 Q4만 통과" },
         { value: "6,185건/일", label: "자체 호스팅 TCO 손익분기", note: "월 $950(GPU+운영)과 API 비교" },
       ],
@@ -1013,13 +1013,13 @@ export const axSlides: Record<string, AxSlide[]> = {
     {
       kind: "metrics",
       kicker: "카나리와 자동 킬스위치 기준",
-      title: "사람이 눈치채기 전에 시스템이 먼저 멈춰요",
+      title: "오류율은 시스템이 재고, 오안내는 사람이 검수해서 찾아요",
       stats: [
-        { value: "FAGR = 0%", label: "카나리 승격 품질 게이트", note: "자동 안내 중 오안내 비율 · 분모 = 자동 안내 건수" },
+        { value: "FAGR = 0%", label: "카나리 승격 품질 게이트", note: "분모 = 검수한 자동 안내 건수 · 검수가 없으면 0%가 아니라 모름" },
         { value: "≤ +20%", label: "p95(느린 쪽 5%) 지연 회귀 상한", note: "넘으면 promote=False로 자동 거부" },
-        { value: "≥ 1건 / > 10%", label: "자동 킬스위치 발동", note: "오안내 1건 또는 오류율 10% 초과" },
+        { value: "≥ 1건 / > 10%", label: "자동 킬스위치 발동", note: "검수로 확인한 오안내 1건 또는 오류율 10% 초과" },
       ],
-      takeaway: "잘 만든 AX 서비스는 오류가 0인 서비스가 아니라, 오류가 났을 때 피해 반경을 1건에서 멈추는 서비스예요.",
+      takeaway: "검수가 늦어지는 만큼 오안내가 더 나가요. 표본 검수 간격과 담당자를 중단 기준과 함께 정해요.",
     },
     {
       kind: "compare",
@@ -1450,12 +1450,12 @@ export const axSlides: Record<string, AxSlide[]> = {
       left: {
         title: "거르면서 k건이 찰 때까지 더 찾기",
         tone: "accent",
-        points: ["TR-02, TR-04, TR-07 세 건을 채워요", "pgvector의 반복 스캔(hnsw.iterative_scan)이 이 방식이에요", "가까운 문서가 없으면 먼 문서까지 끌려와 거리 상한이 필요해요"],
+        points: ["TR-02, TR-04, TR-07 세 건을 채워요", "pgvector의 반복 스캔(hnsw.iterative_scan)이에요. HNSW는 1.0부터 기본으로 켜져 있고, 0.8.x에서는 직접 켜요", "가까운 문서가 없으면 먼 문서까지 끌려와 거리 상한이 필요해요"],
       },
       right: {
         title: "가까운 k건을 고른 뒤 거르기",
         tone: "warn",
-        points: ["TR-01(폐지)과 TR-03(시행 전)이 빠져 TR-02 한 건만 남아요", "pgvector HNSW는 후보 ef_search개(기본 40)를 모은 뒤 필터를 걸어요. 도해는 후보를 k건으로 줄여 보여 줘요", "인사팀 역할로 정산을 물으면 0건이 돼요"],
+        points: ["TR-01(폐지)과 TR-03(시행 전)이 빠져 TR-02 한 건만 남아요", "pgvector 0.8.x의 HNSW 기본 동작이에요. 후보 ef_search개(기본 40)를 모은 뒤 필터를 걸고 끝내요. 도해는 후보를 k건으로 줄여 보여 줘요", "인사팀 역할로 정산을 물으면 0건이 돼요"],
       },
     },
     {

@@ -22,7 +22,7 @@ class ModelSpec:
 @dataclass(frozen=True)
 class GpuSpec:
     name: str
-    vram_gb: float
+    vram_gib: float  # "8GB" on the box is 8 GiB. Use nvidia-smi MiB / 1024 for a real card.
     memory_bandwidth_gb_s: float
     compute_tflops_fp16: float
     monthly_cost_usd: float
@@ -67,6 +67,7 @@ class TcoComparison:
 
 
 VALID_QUANT_BITS = {4, 8, 16}
+BYTES_PER_GIB = 1024**3
 
 
 def plan_vram(
@@ -85,8 +86,8 @@ def plan_vram(
         raise ValueError("seq_len must be positive")
     if concurrency < 1:
         raise ValueError("concurrency must be >= 1")
-    if gpu.vram_gb <= 0:
-        raise ValueError("gpu.vram_gb must be positive")
+    if gpu.vram_gib <= 0:
+        raise ValueError("gpu.vram_gib must be positive")
 
     model_weights_gb = model.params_b * (model.quant_bits / 8.0) * model.weight_overhead_factor
     kv_cache_gb = (
@@ -100,9 +101,11 @@ def plan_vram(
     ) / 1e9
     activation_gb = model.activation_headroom_gb
     total_required_gb = model_weights_gb + kv_cache_gb + activation_gb
-    headroom_gb = gpu.vram_gb - total_required_gb
-    utilization_pct = (total_required_gb / gpu.vram_gb) * 100.0
-    fits = total_required_gb <= gpu.vram_gb
+    # Weights and KV cache are counted in 1e9-byte GB, so convert the GPU capacity to the same unit.
+    available_vram_gb = gpu.vram_gib * BYTES_PER_GIB / 1e9
+    headroom_gb = available_vram_gb - total_required_gb
+    utilization_pct = (total_required_gb / available_vram_gb) * 100.0
+    fits = total_required_gb <= available_vram_gb
 
     if not fits:
         verdict = "OOM"
@@ -116,7 +119,7 @@ def plan_vram(
         kv_cache_gb=round(kv_cache_gb, 2),
         activation_headroom_gb=round(activation_gb, 2),
         total_required_gb=round(total_required_gb, 2),
-        available_vram_gb=round(gpu.vram_gb, 2),
+        available_vram_gb=round(available_vram_gb, 2),
         headroom_gb=round(headroom_gb, 2),
         utilization_pct=round(utilization_pct, 2),
         fits=fits,
