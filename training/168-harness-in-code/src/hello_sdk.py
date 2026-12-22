@@ -19,7 +19,7 @@ async def main() -> None:
             cwd="../project",                  # 에이전트가 일할 폴더
             setting_sources=["project"],       # 그 폴더의 CLAUDE.md와 .claude/ 설정을 읽어요
             tools=["Read", "Bash"],            # 기본 도구 중 이 둘만
-            allowed_tools=["Bash(uv run *)"],  # 묻지 않고 실행할 명령
+            allowed_tools=["Bash(uv run main.py)"],  # 묻지 않고 실행할 명령
         )
         print(f"== 시스템 프롬프트: {name}")
         async for message in query(prompt="main.py를 실행하고, 출력된 합계를 알려 주세요.", options=options):

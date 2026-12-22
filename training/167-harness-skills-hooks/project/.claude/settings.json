@@ -1,6 +1,6 @@
 {
   "permissions": {
-    "allow": ["Bash(uv run *)", "mcp__cafe__get_price"],
+    "allow": ["Bash(uv run main.py)", "mcp__cafe__get_price"],
     "deny": ["Bash(git push *)", "Read(.env)"]
   },
   "hooks": {

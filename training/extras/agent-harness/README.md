@@ -61,8 +61,19 @@
 ### 부탁과 강제는 달라요
 
 - 규칙 파일은 부탁이에요. 모델이 잊을 수 있어요.
-- 권한의 deny와 훅은 강제예요. 코드가 늘 돌아서 모델이 잊어도 막혀요.
+- 권한의 deny와 훅은 강제예요. 모델이 잊어도 프로그램이 검사해요. 대신 적어 둔 모양만 막아요.
 - 검사 스크립트는 확인이에요. "다 했어요"를 믿지 않고 기계가 봐요.
+
+`rm -rf`를 막아 두어도 폴더를 지우는 다른 명령은 지나가요. 22쪽 훅에 명령을 하나씩 넣어 본 결과예요.
+
+| 명령 | 22쪽 훅 | deny `Bash(rm -rf *)` |
+| --- | --- | --- |
+| `rm -rf build` | 막아요 (종료 코드 2) | 막아요 |
+| `rm -fr build`, `rm -r -f build` | 지나가요 (종료 코드 0) | 못 막아요 |
+| `find build -delete` | 지나가요 (종료 코드 0) | 못 막아요 |
+| `uv run python -c "import shutil; shutil.rmtree('build')"` | 지나가요 (종료 코드 0) | 못 막아요 |
+
+지우면 안 되는 파일은 일을 맡기기 전에 커밋하거나 다른 곳에 복사하고, 연습은 빈 폴더에서 해요. 더 막으려면 `/sandbox`로 샌드박스를 켜요(macOS, Linux, WSL2). 명령이 작업 폴더 밖에 쓰지 못하게 해 주지만, 작업 폴더 안의 파일을 지우는 일은 막지 않아요. 규칙과 샌드박스의 한계는 Claude Code 문서 [Configure permissions](https://code.claude.com/docs/en/permissions)와 [샌드박스](https://code.claude.com/docs/en/sandboxing)에서 확인했어요(2026-12-22).
 
 ### 다른 도구에서도 같아요
 
@@ -111,6 +122,8 @@ uv run main.py            # 합계: 5000 (원래는 14500이어야 해요)
 claude
 ```
 
+켜지면 화면 아래 상태 줄에서 지금 모드를 봐요. Claude Code 2.1.283부터는 보통 `auto mode on`으로 시작해서, 안전해 보이는 명령과 파일 고치기를 묻지 않고 해요. 하나씩 확인하려면 `Shift+Tab`을 눌러 `manual mode on`으로 바꿔요. manual도 작업 폴더 안의 파일 읽기는 묻지 않아요([Permission modes](https://code.claude.com/docs/en/permission-modes), 2026-12-22 확인).
+
 `main.py를 실행하면 합계가 이상해. 고쳐 줘.`라고 적어요. 모델이 무엇으로 실행하려는지 봐요. `python3 main.py`로 실행하려고 하면 규칙이 없어서예요.
 
 ### 3. CLAUDE.md 다섯 줄 쓰기
@@ -156,7 +169,7 @@ Shift+Tab                 # 권한 모드 바꾸기
 | --- | --- |
 | AGENTS.md를 고쳤는데 모르는 척해요 | CLAUDE.md가 있으면 AGENTS.md는 안 읽어요. CLAUDE.md 첫 줄에 `@AGENTS.md` |
 | 고치고 확인 없이 끝내요 | 실행 명령을 모르거나 허락이 없어요. 규칙에 명령을 적고 allow에 더해요 |
-| "지우지 마"라고 적었는데 지웠어요 | 규칙은 부탁이에요. deny나 훅으로 막아요 |
+| "지우지 마"라고 적었는데 지웠어요 | 규칙은 부탁이고, deny와 훅도 적어 둔 모양만 막아요. 맡기기 전에 커밋하거나 다른 곳에 복사해 둬요 |
 | 앞에서 정한 걸 잊어요 | 창이 차서 대화가 요약됐어요. 오래 지킬 약속은 CLAUDE.md에 적어요 |
 | `This command requires approval` | allow에 없는 명령이에요. 맞는 명령이면 allow에 더해요 |
 | `PreToolUse:Bash hook error` | 훅이 막았어요. 뒤에 붙은 이유를 읽고 다른 방법으로 해요 |

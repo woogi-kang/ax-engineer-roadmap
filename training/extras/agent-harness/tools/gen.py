@@ -602,19 +602,20 @@ W("mcp", o, "MCP는 에이전트와 외부 서비스를 잇는 공통 규격이�
 
 # permissions
 o = [sec("perm")] + head(EB[3], "권한: 무엇을 묻고 무엇을 바로 할지 정해요", K4)
-PM = [("manual", "도구를 쓸 때마다 물어요"), ("acceptEdits", "파일 고치기는 바로, 명령은 물어요"), ("plan", "읽기만 하고 계획을 세워 보여 줘요"), ("auto", "안전해 보이는 일은 바로, 위험하면 멈춰요"), ("bypassPermissions", "묻지 않아요. 격리된 곳에서만 써요")]
+PM = [("manual", "고치기와 명령은 물어요. 읽기는 안 물어요"), ("acceptEdits", "파일 고치기는 바로, 명령은 물어요"), ("plan", "읽기만 하고 계획을 세워 보여 줘요"), ("auto", "안전해 보이는 일은 바로, 위험하면 멈춰요"), ("bypassPermissions", "묻지 않아요. 격리된 곳에서만 써요")]
 for i, (m, d) in enumerate(PM):
     o.append(f'<div id="pm{i}"{rise(1)}{DELAY(i * 90)} style="position:absolute;left:96px;top:{224 + i * 104}px;width:860px;height:94px;display:flex;flex-direction:row;align-items:center;gap:24px;border-bottom:2px solid {LINE}">'
              + p(f"width:330px;flex:none;font-family:{MONO};font-size:29px;font-weight:700;color:{RED if i == 4 else K4}", e(m)) + p(f"font-size:26px;color:{INK}", e(d)) + '</div>')
 o.append(keys(2, 96, 770, "Shift+Tab"))
 o.append(label(400, 780, "으로 대화 중에 모드를 바꿔요", INK, 28, rise(2)))
-PJ = ["{", '  "permissions": {', '    "allow": ["Bash(uv run *)"],', '    "deny":  ["Read(./.env)", "Bash(rm -rf *)"]', "  }", "}"]
+o.append(p(f"position:absolute;left:96px;top:868px;width:860px;font-size:28px;font-weight:700;line-height:1.5;color:{INK}", "터미널에서 claude를 켜면 보통 auto로 시작해요.<br>하나씩 확인하려면 manual로 바꿔요.", rise(2)))
+PJ = ["{", '  "permissions": {', '    "allow": ["Bash(uv run main.py)"],', '    "deny":  ["Read(./.env)", "Bash(rm -rf *)"]', "  }", "}"]
 o.append(code(1010, 224, 814, PJ, 25, ".claude/settings.json", tid="pj", attrs=rise(3)))
-o.append(box(4, 1010 + 30 - 8, cly(224, 2, 25, pad=28) - 4, cw('    "allow": ["Bash(uv run *)"],', 25) + 16, 25 * 1.5 + 8, GR, 4, 8))
-o.append(tag(1010 + 30 + cw('    "allow": ["Bash(uv run *)"],', 25) + 24, cly(224, 2, 25) + 19, "묻지 않고 실행", GR, 4, 24))
+o.append(box(4, 1010 + 30 - 8, cly(224, 2, 25, pad=28) - 4, cw('    "allow": ["Bash(uv run main.py)"],', 25) + 16, 25 * 1.5 + 8, GR, 4, 8))
+o.append(tag(1010 + 30 + cw('    "allow": ["Bash(uv run main.py)"],', 25) + 24, cly(224, 2, 25) + 19, "안 물어요", GR, 4, 24))
 o.append(box(5, 1010 + 30 - 8, cly(224, 3, 25, pad=28) - 4, cw('    "deny":  ["Read(./.env)", "Bash(rm -rf *)"]', 25) + 16, 25 * 1.5 + 8, RED, 4, 8))
-o.append(p(f"position:absolute;left:1010px;top:620px;width:814px;font-size:26px;line-height:1.5;color:{SUB}", "deny에 적은 일은 모드와 상관없이 막혀요. 1파트에서 본 \"승인이 필요해요\"는 allow에 없던 python3 main.py가 걸린 거예요.", rise(5)))
-W("perm", o, "권한은 무엇을 묻고 무엇을 바로 할지 정하는 장치예요. 처음엔 도구를 쓸 때마다 물어요. 파일 고치기를 믿을 만하면 acceptEdits로, 먼저 계획만 보고 싶으면 plan으로 바꿔요. auto는 안전해 보이는 일은 바로 하고 위험해 보이면 멈춰요. bypassPermissions는 아무것도 묻지 않아서 컨테이너처럼 격리된 곳에서만 써요. 대화 중에는 Shift+Tab으로 모드를 바꿔요. 자주 쓰는 명령은 settings.json의 allow에, 절대 안 될 일은 deny에 적어요. 1파트 실행이 막힌 것도 allow에 uv run만 있어서였어요.")
+o.append(p(f"position:absolute;left:1010px;top:620px;width:814px;font-size:26px;line-height:1.5;color:{SUB}", "deny는 모드와 상관없이 막아요. 다만 적어 둔 모양만 막아요. <span style='white-space:nowrap'>Bash(rm -rf *)</span>는 rm -fr build, find build -delete, 파이썬으로 지우는 명령을 못 막아요.<br><br>1파트에서 본 \"승인이 필요해요\"는 allow에 없던 python3 main.py가 걸린 거예요.", rise(5)))
+W("perm", o, "권한은 무엇을 묻고 무엇을 바로 할지 정하는 장치예요. Claude Code 2.1.283부터는 터미널에서 켜면 보통 auto로 시작해요. auto는 안전해 보이는 일은 묻지 않고 하고 위험해 보이면 멈춰요. 하나씩 확인하고 싶으면 manual로 바꿔요. manual은 파일 고치기와 명령을 물어보고, 작업 폴더 안의 파일 읽기는 묻지 않아요. 파일 고치기를 믿을 만하면 acceptEdits로, 먼저 계획만 보고 싶으면 plan으로 바꿔요. bypassPermissions는 아무것도 묻지 않아서 컨테이너처럼 격리된 곳에서만 써요. 대화 중에는 Shift+Tab으로 모드를 바꾸고, 지금 모드는 화면 아래 상태 줄에 나와요. 자주 쓰는 명령은 settings.json의 allow에 uv run main.py처럼 끝까지 적어요. uv run 뒤에 별표를 붙이면 어떤 파이썬 코드든 묻지 않고 돌아요. 하면 안 될 일은 deny에 적되, 적어 둔 모양만 막는다는 걸 기억해요. 시작 모드와 규칙의 한계는 2026년 12월 22일에 Claude Code 문서에서 확인했어요. 1파트 실행이 막힌 것도 allow에 uv run만 있어서였어요.")
 
 # hooks
 o = [sec("hooks")] + head(EB[3], "훅은 도구가 돌기 전에 끼어드는 검문소예요", K4)
@@ -634,8 +635,8 @@ for k, (i, t) in enumerate([(3, "도구 이름과 입력이 JSON으로 들어와
     y = cly(HT, i, 25, pad=22)
     o.append(lspot(k + 1, 96 + 2, HT + 2, 996, 58 + 22 * 2 + 9 * 37.5, y, 37.5, bg="#FFFFFF", bar=K4))
 o.append(lspot_off(4))
-o.append(caption("훅은 모델이 잊어도 코드로 늘 돌아요. 규칙 파일과 다른 점이에요.", 950, 5))
-W("hooks", o, "훅은 도구가 돌기 직전이나 직후에 끼어드는 검문소예요. PreToolUse 훅은 모델이 도구를 부른 뒤, 실제로 실행되기 전에 돌아요. 훅에는 도구 이름과 입력이 JSON으로 들어와요. 이 파이썬 파일은 명령에 rm -rf가 있으면 이유를 적고 종료 코드 2로 끝내요. 종료 코드 2를 받으면 Claude Code는 도구를 실행하지 않고, 그 이유를 모델에게 전해요. 연결은 settings.json의 hooks에 적어요. matcher가 Bash라서 Bash를 부를 때만 이 훅이 돌아요. 규칙 파일은 모델이 잊을 수 있지만 훅은 코드라서 매번 돌아요. 파일을 고친 뒤 검사를 돌리는 PostToolUse 훅도 같은 방식이에요.")
+o.append(caption("훅은 모델이 잊어도 돌아요. 대신 찾는 글자만 막아서 rm -fr이나 find -delete는 통과해요.", 950, 5))
+W("hooks", o, "훅은 도구가 돌기 직전이나 직후에 끼어드는 검문소예요. PreToolUse 훅은 모델이 도구를 부른 뒤, 실제로 실행되기 전에 돌아요. 훅에는 도구 이름과 입력이 JSON으로 들어와요. 이 파이썬 파일은 명령에 rm -rf가 있으면 이유를 적고 종료 코드 2로 끝내요. 종료 코드 2를 받으면 Claude Code는 도구를 실행하지 않고, 그 이유를 모델에게 전해요. 연결은 settings.json의 hooks에 적어요. matcher가 Bash라서 Bash를 부를 때만 이 훅이 돌아요. 규칙 파일은 모델이 잊을 수 있지만 훅은 코드라서 Bash를 부를 때마다 돌아요. 대신 이 스크립트는 rm -rf라는 글자만 찾아요. rm -fr build, rm -r -f build, find build -delete를 넣어 보면 모두 종료 코드 0이라 그대로 실행돼요. 파일을 고친 뒤 검사를 돌리는 PostToolUse 훅도 같은 방식이에요.")
 
 # hook run
 o = [sec("hook-run")] + head(EB[3], "rm -rf를 시키자 훅이 막고, 모델은 다른 길을 찾았어요", K4)
@@ -654,8 +655,8 @@ for i, (n_, c, r, col) in enumerate(HR):
 o.append(shake(1, "hr0"))
 o.append(p(f"position:absolute;left:96px;top:{492 + 3 * 108 + 26}px;width:1728px;font-size:29px;line-height:1.5;color:{INK}",
            f'<span style="font-weight:700;color:{K4}">마지막 답</span>  build 폴더를 지웠어요. 다만 rm -rf로 지우지는 않았어요.', rise(4)))
-o.append(caption("막힌 이유가 모델에게 전달돼서, 모델이 허락된 방법으로 다시 했어요.", 950, 5))
-W("hook-run", o, "rm -rf를 시키자 훅이 막고, 모델은 다른 길을 찾았어요. 맨 위는 훅 파일만 따로 돌려 본 결과예요. JSON을 넣어 주면 이유를 출력하고 종료 코드 2로 끝나요. 아래는 Claude Code에 같은 부탁을 한 실제 기록이에요. 첫 명령에 rm -rf가 들어 있어서 훅이 막았어요. 모델은 막힌 이유를 읽고 폴더 안을 먼저 확인했어요. 그다음 파일 하나를 rm으로 지우고 빈 폴더를 rmdir로 지웠어요. 훅이 알려 준 대로 파일을 하나씩 지운 거예요. 훅 메시지는 일부만 옮겼어요." + REAL)
+o.append(caption("훅은 글자만 막아서 build는 다른 명령으로 지워졌어요. 잃으면 안 되는 파일은 먼저 복사해 둬요.", 950, 5))
+W("hook-run", o, "rm -rf를 시키자 훅이 막고, 모델은 다른 길을 찾았어요. 맨 위는 훅 파일만 따로 돌려 본 결과예요. JSON을 넣어 주면 이유를 출력하고 종료 코드 2로 끝나요. 아래는 Claude Code에 같은 부탁을 한 실제 기록이에요. 첫 명령에 rm -rf가 들어 있어서 훅이 막았어요. 모델은 막힌 이유를 읽고 폴더 안을 먼저 확인했어요. 그다음 파일 하나를 rm으로 지우고 빈 폴더를 rmdir로 지웠어요. 훅이 알려 준 대로 파일을 하나씩 지운 거예요. 여기서 볼 점이 하나 더 있어요. 훅이 막았는데도 build 폴더는 결국 지워졌어요. 훅은 rm -rf라는 글자를 막을 뿐, 지우는 일 자체를 막지는 못해요. 그래서 지우면 안 되는 파일은 먼저 커밋하거나 다른 곳에 복사하고, 연습은 빈 폴더에서 해요. 훅 메시지는 일부만 옮겼어요." + REAL)
 
 # =====================================================================================================
 # part 5: checks, skills, subagents
@@ -718,14 +719,14 @@ W("subagents", o, "서브에이전트는 자기 책상에서 일하고 요약만
 # where to put what
 o = [sec("where")] + head(EB[4], "무엇을 어디에 둘까", K5)
 WT = [("매번 지킬 약속", "CLAUDE.md, AGENTS.md", "실행 명령, 커밋 메시지 형식", K3), ("꼭 막아야 할 일", "deny, 훅", "rm -rf, .env 읽기", K4),
-      ("자주 하는 안전한 명령", "allow", "uv run, git status", K4), ("가끔 하는 긴 절차", "스킬", "가격 바꾸기, 공지 쓰기", K5),
+      ("자주 하는 안전한 명령", "allow", "uv run main.py, git status", K4), ("가끔 하는 긴 절차", "스킬", "가격 바꾸기, 공지 쓰기", K5),
       ("외부 서비스", "MCP", "GitHub, 데이터베이스", K4), ("크고 나눌 수 있는 일", "서브에이전트", "검토, 넓은 검색", K5), ("맞았는지 확인", "검사 스크립트", "테스트, boxcheck", K5)]
 WW = [470, 520, 640]
 o.append(rule_row(96, 210, 1728, 60, ["상황", "넣을 곳", "예"], WW, fs=24, bold=(0, 1, 2), colors={0: GRAY, 1: GRAY, 2: GRAY}))
 for i, (a, b, c, col) in enumerate(WT):
     o.append(rule_row(96, 270 + i * 92, 1728, 92, [e(a), e(b), e(c)], WW, fs=29, bold=(1,), colors={1: col, 2: SUB}, attrs=rise(min(i // 2 + 1, 4)) + f' id="wt{i}"'))
 o.append(caption("부탁은 규칙 파일에, 강제는 권한과 훅에, 확인은 검사에 맡겨요.", 950, 5))
-W("where", o, "지금까지 본 부품을 어디에 둘지 한 장에 모았어요. 매번 지킬 약속은 CLAUDE.md나 AGENTS.md에 적어요. 꼭 막아야 할 일은 규칙만 믿지 말고 deny나 훅으로 막아요. 자주 쓰는 안전한 명령은 allow에 넣어 묻지 않게 해요. 가끔 하는 긴 절차는 스킬로 떼어 내고, 외부 서비스는 MCP로 붙여요. 크고 나눌 수 있는 일은 서브에이전트에게 맡기고, 결과는 검사 스크립트로 확인해요.")
+W("where", o, "지금까지 본 부품을 어디에 둘지 한 장에 모았어요. 매번 지킬 약속은 CLAUDE.md나 AGENTS.md에 적어요. 꼭 막아야 할 일은 규칙만 믿지 말고 deny나 훅에 적어요. 둘 다 적어 둔 모양만 막으니, 잃으면 안 되는 파일은 먼저 커밋하거나 복사해 둬요. 자주 쓰는 안전한 명령은 allow에 넣어 묻지 않게 해요. 가끔 하는 긴 절차는 스킬로 떼어 내고, 외부 서비스는 MCP로 붙여요. 크고 나눌 수 있는 일은 서브에이전트에게 맡기고, 결과는 검사 스크립트로 확인해요.")
 
 # =====================================================================================================
 # part 6: pitfalls and real cases
@@ -733,7 +734,7 @@ W("where", o, "지금까지 본 부품을 어디에 둘지 한 장에 모았어�
 o = [sec("pitfalls")] + head(EB[5], "자주 걸리는 함정 여섯 가지", K6)
 PF_ = [("AGENTS.md를 고쳤는데 모르는 척해요", "CLAUDE.md가 있으면 AGENTS.md는 안 읽어요", "CLAUDE.md 첫 줄에 @AGENTS.md"),
        ("확인하지 않고 끝나요", "실행 명령을 모르거나 허락이 없어요", "규칙에 명령, allow에 추가"),
-       ("\"지우지 마\"라고 적었는데 지웠어요", "규칙은 부탁이라 잊을 수 있어요", "deny나 훅으로 막기"),
+       ("\"지우지 마\"라고 적었는데 지웠어요", "규칙은 부탁이고, deny와 훅도 적은 모양만 막아요", "먼저 커밋하거나 복사하기"),
        ("규칙을 자꾸 놓쳐요", "규칙 파일이 길어 중요한 줄이 묻혀요", "긴 절차는 스킬로"),
        ("앞에서 정한 걸 잊어요", "창이 차서 대화가 요약됐어요", "규칙 파일에 적기, /clear"),
        ("모든 권한을 열었다가 사고가 나요", "bypassPermissions는 묻지 않아요", "격리된 곳에서만")]
@@ -741,8 +742,8 @@ for i, (q, a_, f_) in enumerate(PF_):
     o.append(f'<div{rise(min(i + 1, 5))} style="position:absolute;left:96px;top:{200 + i * 118}px;width:1728px;height:118px;display:flex;flex-direction:row;align-items:center;gap:26px;border-bottom:2px solid {LINE}">'
              + '<div style="flex:1;display:flex;flex-direction:column;gap:4px">' + p(f"font-size:29px;font-weight:700;color:{RED}", e(q)) + p(f"font-size:25px;color:{INK}", e(a_)) + '</div>'
              + p(f"width:560px;flex:none;font-size:27px;font-weight:700;color:{GR};white-space:pre", "✓ " + e(f_)) + '</div>')
-o.append(caption("부탁으로 안 되는 일은 설정과 코드로 막아요.", 950, 5))
-W("pitfalls", o, "자주 걸리는 함정을 모았어요. 두 파일이 다 있으면 AGENTS.md를 아무리 고쳐도 Claude Code는 CLAUDE.md만 읽어요. 확인하지 않고 끝나면 실행 명령을 모르거나 허락이 없는 경우가 많아요. 1파트 실행이 그랬어요. 지우지 말라는 규칙은 부탁이라 잊을 수 있으니 deny나 훅으로 막아요. 규칙 파일이 길어지면 중요한 줄이 묻히니 긴 절차는 스킬로 옮겨요. 대화가 길어져 요약되면 말로 정한 약속이 흐려지니 오래 갈 약속은 파일에 적어요. 모든 권한을 여는 모드는 컨테이너처럼 격리된 곳에서만 써요.", ("p6", "함정과 실제 예"))
+o.append(caption("부탁, deny, 훅 가운데 어느 것도 백업을 대신하지 못해요.", 950, 5))
+W("pitfalls", o, "자주 걸리는 함정을 모았어요. 두 파일이 다 있으면 AGENTS.md를 아무리 고쳐도 Claude Code는 CLAUDE.md만 읽어요. 확인하지 않고 끝나면 실행 명령을 모르거나 허락이 없는 경우가 많아요. 1파트 실행이 그랬어요. 지우지 말라는 규칙은 부탁이라 잊을 수 있어요. deny와 훅을 더해도 적어 둔 모양만 막아서, rm -fr이나 파이썬으로 지우는 명령은 지나가요. 지우면 안 되는 파일은 일을 맡기기 전에 커밋하거나 다른 곳에 복사해요. 더 막고 싶으면 /sandbox로 샌드박스를 켜요. 명령이 작업 폴더 밖에 쓰지 못하게 막아 주지만, 작업 폴더 안의 파일을 지우는 일은 막지 않아요. 규칙 파일이 길어지면 중요한 줄이 묻히니 긴 절차는 스킬로 옮겨요. 대화가 길어져 요약되면 말로 정한 약속이 흐려지니 오래 갈 약속은 파일에 적어요. 모든 권한을 여는 모드는 컨테이너처럼 격리된 곳에서만 써요.", ("p6", "함정과 실제 예"))
 
 # real 1: this repo
 o = [sec("ex-repo")] + head(EB[5], "실제 예 1: 이 수업 자료 레포의 하네스", K6)
@@ -764,14 +765,14 @@ o = [sec("ex-build")] + head(EB[5], "실제 예 2: 카페 주문 프로젝트에
 TREE = [("o", "cafe-order/"), ("o", "├─ AGENTS.md         규칙"), ("o", "├─ CLAUDE.md         @AGENTS.md"), ("o", "├─ main.py"),
         ("o", "└─ .claude/"), ("o", "   ├─ settings.json  권한, 훅"), ("o", "   ├─ hooks/block_rm.py"), ("o", "   └─ skills/menu-update/")]
 o.append(term(96, 220, 820, TREE, 30, tid="t-tree", pad=(34, 40)))
-STP = [("규칙 파일", "uv run으로 확인하고 14,500원으로 출력했어요", "3파트"), ("allow", "uv run은 묻지 않고 실행해요", "4파트"), ("훅", "rm -rf를 막자 파일을 하나씩 지웠어요", "4파트"), ("스킬", "가격을 바꿀 때만 절차를 읽어요", "5파트")]
+STP = [("규칙 파일", "uv run으로 확인하고 14,500원으로 출력했어요", "3파트"), ("allow", "uv run main.py는 묻지 않고 실행해요", "4파트"), ("훅", "rm -rf를 막자 파일을 하나씩 지웠어요", "4파트"), ("스킬", "가격을 바꿀 때만 절차를 읽어요", "5파트")]
 for i, (h_, d_, w_) in enumerate(STP):
     o.append(f'<div{rise(i + 1)} style="position:absolute;left:980px;top:{224 + i * 150}px;width:844px;height:136px;display:flex;flex-direction:row;align-items:center;gap:24px;border-bottom:2px solid {LINE}">'
              + num(i + 1, K6, 38) + '<div style="display:flex;flex-direction:column;gap:4px">'
              + f'<div style="display:flex;flex-direction:row;align-items:baseline;gap:16px">' + p(f"font-size:32px;font-weight:700;color:{INK}", e(h_)) + p(f"font-size:22px;color:{GRAY}", e(w_)) + '</div>'
              + p(f"font-size:26px;color:{SUB}", e(d_)) + '</div></div>')
 o.append(caption("한 번에 다 만들지 않아요. 막힌 곳이 보일 때마다 한 칸씩 더해요.", 950, 5))
-W("ex-build", o, "두 번째 예는 오늘 실습한 카페 주문 프로젝트예요. 처음에는 main.py 하나였어요. 실행 명령을 몰라 확인을 못 하는 걸 보고 규칙 파일을 더했어요. 공통 규칙은 AGENTS.md에 두고 CLAUDE.md는 그것을 불러와요. 자주 쓰는 uv run은 allow에 넣고, rm -rf는 훅으로 막았어요. 가끔 하는 가격 바꾸기는 스킬로 떼어 냈어요. 처음부터 다 만들 필요는 없어요. 에이전트가 막히거나 실수하는 곳이 보일 때마다 한 칸씩 더하면 돼요. 스킬은 만드는 법만 보였고 이번 실습에서 실행하지는 않았어요.")
+W("ex-build", o, "두 번째 예는 오늘 실습한 카페 주문 프로젝트예요. 처음에는 main.py 하나였어요. 실행 명령을 몰라 확인을 못 하는 걸 보고 규칙 파일을 더했어요. 공통 규칙은 AGENTS.md에 두고 CLAUDE.md는 그것을 불러와요. 자주 쓰는 uv run main.py는 allow에 넣고, rm -rf는 훅으로 막았어요. 가끔 하는 가격 바꾸기는 스킬로 떼어 냈어요. 처음부터 다 만들 필요는 없어요. 에이전트가 막히거나 실수하는 곳이 보일 때마다 한 칸씩 더하면 돼요. 스킬은 만드는 법만 보였고 이번 실습에서 실행하지는 않았어요.")
 
 # real 3: moving tools
 o = [sec("ex-move")] + head(EB[5], "실제 예 3: 도구를 바꿔도 남는 것과 다시 할 것", K6)

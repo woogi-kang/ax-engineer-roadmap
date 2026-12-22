@@ -109,7 +109,7 @@ o.append(c.mark(3, 0, "http://localhost:11434", AG))
 o.append(c.tag(3, 0, "그래서 SDK도 키 없이 Ollama로 가요", AG))
 d.save("sdk_inside", o, "Claude Agent SDK는 Claude Code를 파이썬에서 부르는 도구예요. 0.2.200 판은 안에 Claude Code 2.1.353을 넣어 두고, 우리가 query를 부르면 그 Claude Code를 실행해요. 그래서 2강에서 정한 환경 변수 셋이 그대로 통해요. ANTHROPIC_BASE_URL을 Ollama 주소로 켜 둔 터미널에서 실행하면 SDK도 키 없이 내 컴퓨터의 모델로 가요. 2·3강의 Claude Code와 같은 프로그램이 돌아서, 오늘 볼 행동도 앞 강의와 많이 닮았어요.")
 
-rows_ = [["--model qwen3-4b-32k", 'model="qwen3-4b-32k"'], ["--tools Read,Bash", 'tools=["Read", "Bash"]'], ['--allowedTools "Bash(uv run *)"', 'allowed_tools=["Bash(uv run *)"]'],
+rows_ = [["--model qwen3-4b-32k", 'model="qwen3-4b-32k"'], ["--tools Read,Bash", 'tools=["Read", "Bash"]'], ['--allowedTools "Bash(uv run main.py)"', 'allowed_tools=["Bash(uv run main.py)"]'],
          ["프로젝트 폴더에서 실행", 'cwd="../project"'], ["CLAUDE.md, .claude/ 읽기", 'setting_sources=["project"]'], [".mcp.json", "mcp_servers={...}"],
          ["settings.json의 hooks + 스크립트", 'hooks={"PreToolUse": [HookMatcher(...)]}'], ["권한 묻기 창", "can_use_tool=함수"]]
 o = d.page("map", "1. 들어가기", "2·3강의 옵션과 파일이 ClaudeAgentOptions 한 곳에 모여요")
@@ -334,12 +334,12 @@ rows_ = [["cwd", "에이전트가 일할 폴더", "레포 안에서 엉뚱한 CL
          ["setting_sources", '["project"] 또는 []', "남의 설정이 섞이지 않게"],
          ["tools", "꼭 필요한 도구만", "도구 설명도 매번 창에 들어가요 (2강)"],
          ["allowed_tools", "좁게", "넓으면 시키지 않은 일도 해요 (3강)"],
-         ["hooks", "절대 안 되는 것, 로그", "모델이 무엇을 고르든 막아요"],
+         ["hooks", "하면 안 되는 것, 로그", "모델이 규칙을 잊어도 검사해요"],
          ["can_use_tool", "사람이 정할 것", "읽기 명령은 거치지 않아요"]]
 o.append(table(96, 210, 1728, [("옵션", 400), ("정할 것", 600), ("오늘 본 까닭", 728)], rows_, fs=28, rowh=100,
                colors={(0, 0): RULE, (1, 0): RULE, (2, 0): TOOL, (3, 0): LIM, (4, 0): LIM, (5, 0): LIM}, mono_cols=(0,), attrs=STAGGER(1, 90)))
 o.append(caption(210 + table_h(rows_, 100) + 40, "모두 오늘이나 앞 강의에서 실제로 부딪힌 일이에요.", 2))
-d.save("checklist", o, "서비스에 넣기 전에 정할 옵션 여섯 개를 오늘 본 일과 이어 정리했어요. cwd는 에이전트가 일할 폴더예요. 레포 안에서 엉뚱한 CLAUDE.md를 읽은 일이 있었죠. setting_sources는 project나 빈 리스트로 정해 남의 설정이 섞이지 않게 해요. tools는 꼭 필요한 것만 켜요. allowed_tools는 좁게 열어요. hooks에는 절대 안 되는 것과 로그를, can_use_tool에는 사람이 정할 것을 둬요. 읽기 명령은 승인 함수를 거치지 않는다는 것도 기억해요.")
+d.save("checklist", o, "서비스에 넣기 전에 정할 옵션 여섯 개를 오늘 본 일과 이어 정리했어요. cwd는 에이전트가 일할 폴더예요. 레포 안에서 엉뚱한 CLAUDE.md를 읽은 일이 있었죠. setting_sources는 project나 빈 리스트로 정해 남의 설정이 섞이지 않게 해요. tools는 꼭 필요한 것만 켜요. allowed_tools는 좁게 열어요. hooks에는 하면 안 되는 것과 로그를 두는데, 훅은 적어 둔 모양만 막는다는 점을 잊지 마세요. can_use_tool에는 사람이 정할 것을 둬요. 읽기 명령은 승인 함수를 거치지 않는다는 것도 기억해요.")
 
 # =====================================================================================================================
 # wrap

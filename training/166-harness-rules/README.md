@@ -106,7 +106,7 @@ claude -p "현재 폴더의 main.py를 실행하고, 출력된 합계를 알려 
   --output-format stream-json --verbose | uv run show_run.py
 ```
 
-`--allowedTools`는 묻지 않고 실행해도 되는 명령이에요. `uv run`과 `python` 둘 다 열어 두고, 에이전트가 무엇을 고르는지 봐요.
+`--allowedTools`는 묻지 않고 실행해도 되는 명령이에요. `uv run`과 `python` 둘 다 열어 두고, 에이전트가 무엇을 고르는지 봐요. 별표(`*`)를 붙이면 어떤 파이썬 코드든 묻지 않고 돌아요. 지금은 연습 폴더라서 넓게 열었어요. 내 프로젝트에서는 3강처럼 명령 하나까지 좁혀요.
 
 ```
 [시작] 쓸 수 있는 도구 2개

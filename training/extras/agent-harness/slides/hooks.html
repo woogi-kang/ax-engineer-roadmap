@@ -13,6 +13,6 @@
 <div data-build-in="lspot order 2" data-ly="667" data-lh="38" data-bg="#FFFFFF" data-bar="#A23B72" style="position:absolute;left:98px;top:362px;width:996px;height:439.5px"></div>
 <div data-build-in="lspot order 3" data-ly="742" data-lh="38" data-bg="#FFFFFF" data-bar="#A23B72" style="position:absolute;left:98px;top:362px;width:996px;height:439.5px"></div>
 <div data-build-in="lspot-off order 4" style="position:absolute;left:0px;top:0px;width:1px;height:1px"></div>
-<p id="caption" data-build-in="rise order 5" style="position:absolute;left:96px;top:950px;width:1728px;font-size:34px;font-weight:700;line-height:1.4;color:#1D2330">훅은 모델이 잊어도 코드로 늘 돌아요. 규칙 파일과 다른 점이에요.</p>
-<aside>훅은 도구가 돌기 직전이나 직후에 끼어드는 검문소예요. PreToolUse 훅은 모델이 도구를 부른 뒤, 실제로 실행되기 전에 돌아요. 훅에는 도구 이름과 입력이 JSON으로 들어와요. 이 파이썬 파일은 명령에 rm -rf가 있으면 이유를 적고 종료 코드 2로 끝내요. 종료 코드 2를 받으면 Claude Code는 도구를 실행하지 않고, 그 이유를 모델에게 전해요. 연결은 settings.json의 hooks에 적어요. matcher가 Bash라서 Bash를 부를 때만 이 훅이 돌아요. 규칙 파일은 모델이 잊을 수 있지만 훅은 코드라서 매번 돌아요. 파일을 고친 뒤 검사를 돌리는 PostToolUse 훅도 같은 방식이에요.</aside>
+<p id="caption" data-build-in="rise order 5" style="position:absolute;left:96px;top:950px;width:1728px;font-size:34px;font-weight:700;line-height:1.4;color:#1D2330">훅은 모델이 잊어도 돌아요. 대신 찾는 글자만 막아서 rm -fr이나 find -delete는 통과해요.</p>
+<aside>훅은 도구가 돌기 직전이나 직후에 끼어드는 검문소예요. PreToolUse 훅은 모델이 도구를 부른 뒤, 실제로 실행되기 전에 돌아요. 훅에는 도구 이름과 입력이 JSON으로 들어와요. 이 파이썬 파일은 명령에 rm -rf가 있으면 이유를 적고 종료 코드 2로 끝내요. 종료 코드 2를 받으면 Claude Code는 도구를 실행하지 않고, 그 이유를 모델에게 전해요. 연결은 settings.json의 hooks에 적어요. matcher가 Bash라서 Bash를 부를 때만 이 훅이 돌아요. 규칙 파일은 모델이 잊을 수 있지만 훅은 코드라서 Bash를 부를 때마다 돌아요. 대신 이 스크립트는 rm -rf라는 글자만 찾아요. rm -fr build, rm -r -f build, find build -delete를 넣어 보면 모두 종료 코드 0이라 그대로 실행돼요. 파일을 고친 뒤 검사를 돌리는 PostToolUse 훅도 같은 방식이에요.</aside>
 </section>

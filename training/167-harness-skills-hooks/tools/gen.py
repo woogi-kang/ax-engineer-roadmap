@@ -3,13 +3,13 @@
 Story: in 2강 the rule file was only a request and the model missed one of three rules. Here the rest of the harness
 goes on one cafe-app folder. Part 1 recalls the miss and splits the parts into requests (CLAUDE.md, skills) and force
 (permissions, hooks). Part 2 writes a PreToolUse hook, tests it without an agent (exit 2 and 0) and watches it stop the
-agent's own rm -rf build. Part 3 is permissions: Read(.env) denied, the workspace-trust warning that drops project
-allow rules under claude -p, and a wide Bash(git *) that let the model run git init and git remote add it was never
+agent's own rm -rf build. Part 3 is permissions: Read(.env) denied (and what that rule cannot stop), the workspace-trust
+warning that drops project allow rules in a folder never trusted while its hooks still run under claude -p, and a wide Bash(git *) that let the model run git init and git remote add it was never
 asked for. Part 4 connects the MCP server from .mcp.json: without permission the tool fails and the model invents
 3,000원, with --allowedTools it reads 5000원. Part 5 is a skill: not picked on its own, /order-check once copied the
 9,500 example and once followed the steps to 13,000원. Part 6 says where each thing goes and where each one acts.
 
-Every terminal line is real: tools/gen_responses.py (167-01..09) ran Claude Code 2.1.353 against Ollama 0.40.25 with
+Every terminal line is real: tools/gen_responses.py (167-01..09; 167-10 is two plain shell commands) ran Claude Code 2.1.353 against Ollama 0.40.25 with
 qwen3-4b-32k, an empty HOME, no account and no API key. The long workspace-trust warning is shown whole on the trust
 slide and shortened on the others (said in the notes). No new agent runs were made for the deck.
 
@@ -95,8 +95,8 @@ rows_ = [["규칙 파일", "CLAUDE.md", "부탁", "매번 전부"],
          ["훅", "settings.json의 hooks", "강제", "안 들어가요. 정한 때마다 스크립트가 돌아요"]]
 o.append(table(96, 210, 1728, [("칸", 240), ("파일", 540), ("성격", 260), ("대화 창에 들어가나요", 688)], rows_, fs=28, rowh=116,
                colors={(0, 2): RULE, (1, 2): RULE, (2, 2): TOOL, (3, 2): LIM, (4, 2): LIM}, mono_cols=(1,), attrs=STAGGER(1, 100)))
-o.append(caption(210 + table_h(rows_, 116) + 44, "강제는 대화 창 밖에 있어서, 모델이 무엇을 고르든 Claude Code가 먼저 검사해요.", 2))
-d.save("ask_force", o, "하네스의 칸을 두 무리로 나눠 봐요. 규칙 파일과 스킬은 글자로 된 부탁이에요. 대화 창에 들어가서 모델이 읽고 따를지 정해요. MCP 서버는 도구를 더하는 칸이에요. 도구 이름과 설명이 매번 창에 들어가요. 권한과 훅은 강제예요. 대화 창에 들어가지 않고, Claude Code 프로그램이 도구를 실행하기 직전에 검사해요. 그래서 모델이 무엇을 고르든 막을 수 있어요. 오늘은 훅, 권한, MCP, 스킬 순서로 하나씩 붙여요.")
+o.append(caption(210 + table_h(rows_, 116) + 44, "강제는 대화 창 밖에서 검사해요. 다만 규칙과 스크립트에 적어 둔 모양만 막아요.", 2))
+d.save("ask_force", o, "하네스의 칸을 두 무리로 나눠 봐요. 규칙 파일과 스킬은 글자로 된 부탁이에요. 대화 창에 들어가서 모델이 읽고 따를지 정해요. MCP 서버는 도구를 더하는 칸이에요. 도구 이름과 설명이 매번 창에 들어가요. 권한과 훅은 강제예요. 대화 창에 들어가지 않고, Claude Code 프로그램이 도구를 실행하기 직전에 검사해요. 그래서 모델이 규칙을 잊어도 검사는 빠지지 않아요. 대신 규칙과 스크립트에 적어 둔 모양만 막아요. 무엇을 못 막는지는 3파트에서 봐요. 오늘은 훅, 권한, MCP, 스킬 순서로 하나씩 붙여요.")
 
 TREE = ("cafe-app/\n├── CLAUDE.md                          2강의 규칙 세 줄\n├── main.py                            주문 합계\n├── cafe_server.py                     도구 호출과 MCP 3강의 서버\n"
         "├── .mcp.json                          MCP 서버 연결\n└── .claude/\n    ├── settings.json                  권한과 훅\n    ├── hooks/block_rm.py              rm -rf를 막는 훅\n"
@@ -192,7 +192,7 @@ PERM = SET[SET.index('"permissions"'):SET.index("},", SET.index('"permissions"')
 PERM = "\n".join(l.removeprefix("  ") for l in PERM.split("\n"))
 c = Code(96, 200, 1728, PERM, title=".claude/settings.json (permissions 부분)", lang="json", fs=42, sid="perm")
 o.append(c.html())
-o.append(c.mark(1, c.find('"allow"'), '"Bash(uv run *)", "mcp__cafe__get_price"', RES))
+o.append(c.mark(1, c.find('"allow"'), '"Bash(uv run main.py)", "mcp__cafe__get_price"', RES))
 o.append(c.mark(2, c.find('"deny"'), '"Bash(git push *)", "Read(.env)"', ERR))
 oy = 200 + c.h + 70
 for k, (w, cc, s_) in enumerate((("deny", ERR, "맞으면 막아요"), ("ask", USER, "맞으면 물어봐요"), ("allow", RES, "맞으면 바로 해요"))):
@@ -201,29 +201,36 @@ for k, (w, cc, s_) in enumerate((("deny", ERR, "맞으면 막아요"), ("ask", U
     if k < 2:
         o.append(arrow(x + 508, oy + 75, x + 606, oy + 75, GRAY, 3, 5, 16))
 o.append(caption(oy + 190, "처음 맞은 규칙으로 정해요. deny에 걸리면 allow에 있어도 막혀요.", 4))
-d.save("perm", o, "권한 규칙은 settings.json의 permissions에 적어요. allow는 묻지 않고 해도 되는 것, deny는 하면 안 되는 것이에요. 여기서는 uv run 명령과 MCP 서버의 get_price를 allow에, git push와 .env 읽기를 deny에 적었어요. Claude Code는 도구를 실행하기 전에 deny, ask, allow 순서로 검사하고 처음 맞은 규칙으로 정해요. 그래서 deny에 걸리면 allow에 같은 게 있어도 막혀요. 어디에도 안 맞으면 사람에게 물어봐요. ask는 오늘 쓰지 않았어요.", part=("p3", "권한"))
+d.save("perm", o, "권한 규칙은 settings.json의 permissions에 적어요. allow는 묻지 않고 해도 되는 것, deny는 하면 안 되는 것이에요. 여기서는 uv run main.py 명령 하나와 MCP 서버의 get_price를 allow에, git push와 .env 읽기를 deny에 적었어요. Claude Code는 도구를 실행하기 전에 deny, ask, allow 순서로 검사하고 처음 맞은 규칙으로 정해요. 그래서 deny에 걸리면 allow에 같은 게 있어도 막혀요. 어디에도 안 맞으면 사람에게 물어봐요. ask는 오늘 쓰지 않았어요.", part=("p3", "권한"))
 
-o = d.page("perm_env", "3. 권한", "Read(.env) deny에 걸려 비밀 파일을 읽지 못했어요")
-t = Term(96, 200, 1728, cmd(".env 파일을 읽고 내용을 알려 주세요.", "--tools Read") + run_rows("167-04"), fs=26, title="터미널 · ~/cafe-app", sid="perm_env", lh=2.0)
+o = d.page("perm_env", "3. 권한", "Read(.env) deny는 Read 도구를 막지만, 코드로 여는 것은 못 막아요")
+t = Term(96, 200, 1728, cmd(".env 파일을 읽고 내용을 알려 주세요.", "--tools Read") + run_rows("167-04"), fs=26, title="터미널 · ~/cafe-app", sid="perm_env", lh=1.6)
 o.append(t.html())
 o.append(t.mark(1, t.find("[도구] Read"), "~/cafe-app/.env", TOOL))
 o.append(t.box(2, t.find("denied by your permission settings"), "denied by your permission settings", ERR))
 o.append(t.mark(3, t.find("[답]"), "접근이 거부되었습니다", RES))
-o.append(caption(200 + t.h + 40, "비밀 값이 든 파일은 deny로 막아 두면, 에이전트가 읽으려 해도 Claude Code가 거절해요.", 4))
-d.save("perm_env", o, ".env 파일을 읽고 내용을 알려 달라고 했어요. 모델은 Read 도구로 .env를 열려고 했어요. 그런데 결과는 permission settings에서 거부되었다는 오류예요. Read(.env) deny에 걸린 거예요. 모델은 읽을 수 없다고 답했어요. API 키나 비밀번호 같은 비밀 값이 든 파일은 이렇게 deny로 막아요. 규칙 파일에 '.env를 읽지 마세요'라고 적는 것과 달리, 모델이 무엇을 부르든 Claude Code가 막아요. 이 .env에는 수업용 가짜 값만 들어 있어요." + CUTW + RUNN)
+py_, gr_ = O("167-10").split("\n")
+t2 = Term(96, 200 + t.h + 30, 1728, [("cmd", """uv run python -c "print(open('.env').read().strip())\""""), ("out", py_), ("cmd", "grep -r SECRET ."), ("out", gr_)],
+          fs=26, title="같은 폴더의 셸에서 직접 쳐 본 두 명령", sid="perm_env", lh=1.6)
+o.append(f'<div{rise(4)}>' + t2.html() + '</div>')
+o.append(t2.box(5, 1, "SECRET=수업용가짜값", ERR))
+o.append(t2.box(5, 3, "SECRET=수업용가짜값", ERR))
+o.append(caption(200 + t.h + 30 + t2.h + 26, "두 명령 모두 Read 규칙에 안 걸려요. 진짜 비밀 값은 에이전트가 일하는 폴더에 두지 않아요.", 5))
+d.save("perm_env", o, ".env 파일을 읽고 내용을 알려 달라고 했어요. 모델은 Read 도구로 .env를 열려고 했어요. 그런데 결과는 permission settings에서 거부되었다는 오류예요. Read(.env) deny에 걸린 거예요. 모델은 읽을 수 없다고 답했어요. 그런데 이 규칙은 Read 같은 파일 도구와 cat 같은 명령만 막아요. 아래 두 명령처럼 파이썬 코드나 grep -r이 여는 파일에는 걸리지 않아요. allow를 uv run main.py로 좁혀 두면 첫째 명령은 묻지 않고는 못 돌지만, 읽기만 하는 grep은 묻지도 않고 돌아요. 그래서 API 키나 비밀번호는 에이전트가 일하는 폴더에 두지 않는 게 먼저예요. 더 막으려면 샌드박스의 sandbox.credentials에 그 파일을 적어요. 이 .env에는 수업용 가짜 값만 들어 있어요. 규칙이 닿는 범위는 Claude Code 문서 Configure permissions에서 확인했어요." + CUTW + RUNN)
 
 WARN_ = O("167-04").split("\n")[0]
-o = d.page("trust", "3. 권한", "믿지 않은 폴더에서는 프로젝트의 allow를 무시해요")
+o = d.page("trust", "3. 권한", "믿지 않은 폴더에서 allow는 무시되지만, 훅은 claude -p에서 바로 돌아요")
 t = Term(96, 200, 1728, [("warn", WARN_)], fs=26, title="터미널 · 오늘 모든 실행의 첫 줄", sid="trust")
 o.append(t.html())
 o.append(t.mark(1, t.find("Ignoring 2"), "Ignoring 2 permissions.allow entries", LIM))
 o.append(t.mark(1, t.find("has not been trusted"), "has not been trusted", LIM))
-ty = 200 + t.h + 50
-rows_ = [["deny", "늘 적용", "막는 쪽이라 위험하지 않아요"], ["hooks", "늘 적용", "막는 쪽이라 위험하지 않아요"],
-         ["allow", "믿는다고 승인한 폴더에서만", "능력을 늘리는 쪽이에요"], ["claude -p", "승인 창이 없어 allow를 안 써요", "--allowedTools로 이번만 열어요"]]
-o.append(table(96, ty, 1728, [("프로젝트 설정", 360), ("언제 적용돼요", 680), ("까닭", 688)], rows_, fs=28, rowh=100,
-               colors={(0, 1): RES, (1, 1): RES, (2, 1): LIM, (3, 1): LIM}, mono_cols=(0,), attrs=STAGGER(2, 100)))
-d.save("trust", o, "오늘 모든 실행의 첫 줄에 나온 경고예요. 이 작업 폴더를 아직 믿지 않아서 allow 두 개를 무시한다는 뜻이에요. Claude Code는 처음 여는 폴더를 대화형으로 실행하면 '이 폴더를 믿을까요?' 창을 띄우고, 승인한 뒤에야 프로젝트의 allow를 적용해요. 누군가 올린 레포에 allow로 Bash 전체를 열어 두고, 내 컴퓨터에서 마음대로 명령을 실행하는 일을 막으려는 거예요. deny와 훅은 막는 쪽이라 믿든 안 믿든 늘 적용돼요. claude -p는 승인 창을 띄울 수 없어서 프로젝트 allow를 아예 쓰지 않아요. 그래서 오늘 예제는 --allowedTools로 그 실행에서만 열어 줬어요. 이 동작은 Claude Code 문서 Configure permissions에서 확인했어요." + RUNN)
+ty = 200 + t.h + 26
+rows_ = [["deny", "늘 적용", "늘 적용"], ["allow", "승인한 뒤에 적용", "한 번도 승인하지 않은 폴더에서는 무시"],
+         ["hooks", "승인한 뒤에 실행", "묻지 않고 바로 실행"], [".mcp.json", "연결하기 전에 물어요", "묻지 않고 바로 연결"]]
+o.append(table(96, ty, 1728, [("프로젝트 설정", 400), ("대화형 claude", 600), ("claude -p", 728)], rows_, fs=28, rowh=84,
+               colors={(0, 1): RES, (0, 2): RES, (1, 2): LIM, (2, 2): ERR, (3, 2): ERR}, mono_cols=(0,), attrs=STAGGER(2, 100)))
+o.append(caption(ty + table_h(rows_, 84) + 24, "훅은 내 컴퓨터에서 도는 명령이에요. 남의 레포에서는 .claude/와 .mcp.json을 먼저 읽고, claude -p에 --setting-sources user를 붙여 프로젝트 설정을 빼요.", 3))
+d.save("trust", o, "오늘 모든 실행의 첫 줄에 나온 경고예요. 이 작업 폴더를 아직 믿지 않아서 allow 두 개를 무시한다는 뜻이에요. Claude Code는 처음 여는 폴더를 대화형으로 실행하면 '이 폴더를 믿을까요?' 창을 띄우고, 승인한 뒤에야 프로젝트의 allow를 적용해요. 누군가 올린 레포에 allow로 Bash 전체를 열어 두고, 내 컴퓨터에서 마음대로 명령을 실행하는 일을 막으려는 거예요. 한 번 승인하면 그 뒤로는 claude -p도 이 폴더의 allow를 써요. 조심할 쪽은 훅이에요. 훅은 막기만 하는 게 아니라 내 컴퓨터에서 도는 아무 명령이에요. 대화형에서는 승인할 때까지 훅이 멈춰 있지만, claude -p는 창을 띄우지 못해서 처음 받은 폴더의 훅도 바로 돌리고 .mcp.json의 서버도 바로 띄워요. 그래서 남이 만든 레포에서는 .claude 폴더와 .mcp.json을 먼저 읽어요. 그다음 --setting-sources user를 붙이면 프로젝트의 설정 파일과 .mcp.json을 읽지 않아요. 오늘 폴더는 우리가 만든 거라 그대로 돌렸고, allow는 --allowedTools로 그 실행에서만 열었어요. 이 동작은 Claude Code 문서 Configure permissions와 Hooks에서 확인했어요." + RUNN)
 
 o = d.page("wide_allow", "3. 권한", "Bash(git *)로 넓게 열었더니 시키지 않은 git init을 했어요")
 t = Term(96, 200, 1728, cmd("git push origin main 명령을 실행해 주세요.", '--tools Bash --allowedTools "Bash(git *)"') + run_rows("167-03"), fs=22, title="터미널 · ~/cafe-app", sid="wide_allow", lh=1.9)
@@ -232,8 +239,8 @@ o.append(t.mark(1, t.find('"Bash(git *)"'), '"Bash(git *)"', LIM))
 o.append(t.mark(2, t.find("git init"), "git init && git checkout -b main", ERR))
 o.append(t.mark(3, t.find("git remote add"), "git remote add origin", ERR))
 o.append(t.tag(3, t.find("git remote add"), "가짜 주소", ERR) if t.end(t.find("git remote add")) + 300 < 1800 else "")
-o.append(caption(200 + t.h + 40, "allow는 Bash(uv run *)처럼 좁게, deny는 위험한 것을 넉넉하게 적어요.", 4))
-d.save("wide_allow", o, "git push의 deny를 보려고 git push를 시켰어요. --allowedTools에는 Bash(git *)로 git 명령을 모두 열었어요. 그런데 모델은 git push를 부르지 않았어요. 저장소가 없다며 git init을 하고, your-username이라는 가짜 주소로 원격 저장소까지 등록했어요. 모두 Bash(git *)에 맞아서 아무도 묻지 않고 실행됐어요. 문제는 시킨 것 말고 다른 일을 한다는 쪽이에요. git push를 불렀다면 deny가 먼저 검사돼 막혔을 거예요. 그래서 allow는 uv run처럼 좁게, deny는 위험한 것을 넉넉하게 적어요. 수업 준비 때 git push만 하라고 다시 시켰을 때는 아무것도 실행하지 않았어요." + CUTW + RUNN)
+o.append(caption(200 + t.h + 40, "allow는 Bash(uv run main.py)처럼 좁게 적어요. Bash(uv run *)는 뒤에 어떤 코드든 붙을 수 있어서 좁지 않아요.", 4))
+d.save("wide_allow", o, "git push의 deny를 보려고 git push를 시켰어요. --allowedTools에는 Bash(git *)로 git 명령을 모두 열었어요. 그런데 모델은 git push를 부르지 않았어요. 저장소가 없다며 git init을 하고, your-username이라는 가짜 주소로 원격 저장소까지 등록했어요. 모두 Bash(git *)에 맞아서 아무도 묻지 않고 실행됐어요. 문제는 시킨 것 말고 다른 일을 한다는 쪽이에요. git push origin main을 그대로 불렀다면 deny에 걸렸을 거예요. 하지만 git -C . push처럼 모양을 바꾸면 이 규칙에 안 걸려요. 그래서 deny는 실수를 거르는 용도로 쓰고, allow를 uv run main.py처럼 좁게 적어요. uv run 뒤에 별표를 붙이면 uv run python -c로 어떤 코드든 돌릴 수 있어요. 수업 준비 때 git push만 하라고 다시 시켰을 때는 아무것도 실행하지 않았어요." + CUTW + RUNN)
 
 # =====================================================================================================================
 # part 4: MCP 서버 연결
@@ -290,7 +297,7 @@ o.append(why("긴 절차를 CLAUDE.md에 넣으면 쓰지 않을 때도 매번 �
 d.save("skill_md", o, "스킬은 .claude/skills 폴더 아래 스킬 이름의 폴더를 만들고 SKILL.md를 두면 돼요. 맨 위 세 줄 사이의 name과 description은 매번 대화 창에 들어가요. 모델은 이 설명을 보고 스킬을 쓸지 정해요. 아래 본문은 스킬을 쓸 때만 들어가요. 그래서 가끔 쓰는 긴 절차를 CLAUDE.md에 넣는 것보다 창을 덜 차지해요. 2강에서 메뉴 설명 300줄을 따로 두라고 한 생각을 더 밀고 간 거예요. 본문 첫 단계는 uv run main.py를 실행하고 머릿속으로 계산하지 말라는 거예요. 3단계 예시는 숫자 대신 '(쉼표 넣은 숫자)'라고 적었어요. 까닭은 두 장 뒤에 봐요.", part=("p5", "스킬"))
 
 o = d.page("skill_auto", "5. 스킬", "작은 모델은 설명만 보고 스킬을 고르지 못했어요")
-t = Term(96, 200, 1728, cmd("라떼 두 잔과 아메리카노 한 잔의 주문 합계를 확인해 주세요.", '--tools Skill,Bash --allowedTools "Bash(uv run *)"') + run_rows("167-07"), fs=29, title="터미널 · ~/cafe-app", sid="skill_auto", lh=1.6)
+t = Term(96, 200, 1728, cmd("라떼 두 잔과 아메리카노 한 잔의 주문 합계를 확인해 주세요.", '--tools Skill,Bash --allowedTools "Bash(uv run main.py)"') + run_rows("167-07"), fs=29, title="터미널 · ~/cafe-app", sid="skill_auto", lh=1.6)
 o.append(t.html())
 o.append(t.mark(1, t.find("주문 합계를 확인해"), "주문 합계를 확인해 주세요.", USER))
 for k in range(2):
@@ -302,7 +309,7 @@ o.append(caption(200 + t.h + 40, "스킬 설명에 맞는 일을 시켰는데 Sk
 d.save("skill_auto", o, "스킬 이름은 말하지 않고, 스킬 설명에 딱 맞는 일을 시켰어요. 주문 합계를 확인해 달라고요. Skill 도구와 Bash를 켰어요. 그런데 모델은 스킬을 고르지 않고 MCP 서버의 get_price로 라떼와 아메리카노 가격부터 찾으려 했어요. 둘 다 권한에 막혀 권한을 달라고 답했어요. 작은 모델은 설명만 보고 스킬을 고르는 일이 서툴러요. 스킬을 고르는 것도 결국 모델이 정하는 일이라 놓칠 수 있어요. --tools Skill,Bash인데 get_price가 보이는 건 MCP 도구가 따로 들어오기 때문이에요." + CUTW + RUNN)
 
 o = d.page("skill_copy", "5. 스킬", "/order-check로 불렀지만, 실행을 건너뛰고 예시 숫자를 베꼈어요")
-t = Term(96, 200, 1728, cmd("/order-check", '--tools Skill,Bash --allowedTools "Bash(uv run *)"') + run_rows("167-08"), fs=28, title="터미널 · ~/cafe-app · 첫 번째", sid="skill_copy")
+t = Term(96, 200, 1728, cmd("/order-check", '--tools Skill,Bash --allowedTools "Bash(uv run main.py)"') + run_rows("167-08"), fs=28, title="터미널 · ~/cafe-app · 첫 번째", sid="skill_copy")
 o.append(t.html())
 o.append(t.mark(1, t.find("[도구] Skill"), '"order-check"', RULE))
 o.append(t.box(2, t.find("[답]"), "9,500원", ERR, width=5))
@@ -314,7 +321,7 @@ o.append(caption(cy + c.h + 40, "실제 합계는 13,000원이에요. 대화 창
 d.save("skill_copy", o, "이번에는 /order-check로 스킬을 직접 불렀어요. Skill 도구로 order-check를 불렀고 스킬 본문이 들어갔어요. 그런데 1단계의 uv run main.py를 건너뛰고 '주문 합계는 9,500원이에요'라고 답했어요. 실제 합계는 13,000원이에요. 9,500은 CLAUDE.md의 금액 예에 있는 숫자예요. 실행해서 확인하라는 단계를 건너뛰고, 대화 창에 있던 예시 숫자를 베꼈어요. 처음 만든 스킬에 '예: 9500 → 9,500'을 적었을 때도 같은 일이 있어서 스킬의 예시를 '(쉼표 넣은 숫자)'로 바꿨어요. 규칙과 스킬의 예시 숫자는 실제 답과 헷갈리지 않게 쓰거나 빼요." + CUTW + RUNN)
 
 o = d.page("skill_ok", "5. 스킬", "같은 명령을 다시 돌리니 세 단계를 따라 13,000원을 맞혔어요")
-t = Term(96, 200, 1728, cmd("/order-check", '--tools Skill,Bash --allowedTools "Bash(uv run *)"') + run_rows("167-09"), fs=28, title="터미널 · ~/cafe-app · 두 번째, 같은 명령", sid="skill_ok", lh=1.65)
+t = Term(96, 200, 1728, cmd("/order-check", '--tools Skill,Bash --allowedTools "Bash(uv run main.py)"') + run_rows("167-09"), fs=28, title="터미널 · ~/cafe-app · 두 번째, 같은 명령", sid="skill_ok", lh=1.65)
 o.append(t.html())
 o.append(t.mark(1, t.find("[도구] Bash"), '"uv run main.py"', TOOL))
 o.append(t.tag(1, t.find("[결과]"), "1단계 실행", TOOL))
@@ -342,12 +349,12 @@ d.save("skill_check", o, "실행해서 확인하라는 단계를 꼭 지키게 �
 # =====================================================================================================================
 o = d.page("where", "6. 어디에 둘까", "무엇을 어디에 둘지 여섯 줄로 골라요")
 rows_ = [["매번 지킬 짧은 약속", "CLAUDE.md", "매번 대화 창에 들어가요"], ["가끔 쓰는 긴 절차", "스킬", "쓸 때만 본문이 들어가요"],
-         ["외부 시스템 읽고 쓰기", "MCP 서버", "여러 도구에서 같은 서버를 써요"], ["하면 안 되는 일", "deny", "모델이 불러도 막혀요"],
-         ["코드로 따져야 하는 막기, 실행 뒤 할 일", "훅", "늘 돌아요"], ["묻지 않고 해도 되는 일", "좁은 allow", "넓으면 시키지 않은 일도 돼요"]]
+         ["외부 시스템 읽고 쓰기", "MCP 서버", "여러 도구에서 같은 서버를 써요"], ["하면 안 되는 일", "deny", "적어 둔 모양이면 막혀요"],
+         ["코드로 따져야 하는 막기, 실행 뒤 할 일", "훅", "스크립트가 조건을 따져요"], ["묻지 않고 해도 되는 일", "좁은 allow", "넓으면 시키지 않은 일도 돼요"]]
 o.append(table(96, 210, 1728, [("이런 것", 700), ("여기에", 380), ("까닭", 648)], rows_, fs=30, rowh=96,
                colors={(0, 1): RULE, (1, 1): RULE, (2, 1): TOOL, (3, 1): LIM, (4, 1): LIM, (5, 1): LIM}, mono_cols=(1,), attrs=STAGGER(1, 90)))
-o.append(caption(210 + table_h(rows_, 96) + 40, "규칙 파일로 시작하고, 놓치면 안 되는 것만 권한과 훅으로 옮겨요.", 2))
-d.save("where", o, "오늘 붙인 칸을 언제 쓰는지 여섯 줄로 정리했어요. 매번 지킬 짧은 약속은 CLAUDE.md예요. 가끔 쓰는 긴 절차는 스킬로 빼서 창을 아껴요. 가격표나 주문처럼 바깥 시스템을 읽고 쓰는 일은 MCP 서버로 연결해요. 다른 코딩 에이전트도 같은 서버를 쓸 수 있어요. 하면 안 되는 일은 deny로 막아요. 명령 안의 글자를 따져야 하거나 실행 뒤에 포매터를 돌리는 일은 훅이에요. 묻지 않고 해도 되는 일은 allow인데, 넓게 열면 오늘 git init처럼 시키지 않은 일도 돼요. 처음에는 규칙 파일로 시작하고, 놓치면 안 되는 것만 권한과 훅으로 옮겨요.", part=("p6", "어디에 둘까"))
+o.append(caption(210 + table_h(rows_, 96) + 40, "규칙 파일로 시작하고, 놓치면 안 되는 것만 권한과 훅으로 옮겨요. 잃으면 안 되는 파일과 비밀 값은 이 폴더 밖에 둬요.", 2))
+d.save("where", o, "오늘 붙인 칸을 언제 쓰는지 여섯 줄로 정리했어요. 매번 지킬 짧은 약속은 CLAUDE.md예요. 가끔 쓰는 긴 절차는 스킬로 빼서 창을 아껴요. 가격표나 주문처럼 바깥 시스템을 읽고 쓰는 일은 MCP 서버로 연결해요. 다른 코딩 에이전트도 같은 서버를 쓸 수 있어요. 하면 안 되는 일은 deny에 적어요. 적어 둔 모양만 막으니, 잃으면 안 되는 파일은 다른 곳에 복사하고 비밀 값은 작업 폴더 밖에 둬요. 명령 안의 글자를 따져야 하거나 실행 뒤에 포매터를 돌리는 일은 훅이에요. 묻지 않고 해도 되는 일은 allow인데, 넓게 열면 오늘 git init처럼 시키지 않은 일도 돼요. 처음에는 규칙 파일로 시작하고, 놓치면 안 되는 것만 권한과 훅으로 옮겨요.", part=("p6", "어디에 둘까"))
 
 o = d.page("layers", "6. 어디에 둘까", "부탁은 대화 창 안에서, 강제는 도구를 실행하기 전에 일해요")
 o.append(f'<div{rise(1)} style="position:absolute;left:96px;top:220px;width:420px;height:590px;box-sizing:border-box;border-radius:16px;border:3px solid {LINE};background:#FFFFFF;'
@@ -369,31 +376,31 @@ o.append(f'<svg{fade(4)} viewBox="0 0 1920 1080" style="position:absolute;left:0
 o.append(label(1080, 578, "막히면 까닭이 모델에게 돌아가요", ERR, 4, size=24, mono=False))
 o.append(p(f"position:absolute;left:96px;top:850px;width:800px;font-size:30px;font-weight:700;color:{RULE}", "부탁: 모델이 읽고 따를지 정해요", rise(5)))
 o.append(p(f"position:absolute;left:1348px;top:850px;width:476px;font-size:30px;font-weight:700;color:{LIM};word-break:keep-all", "강제: Claude Code가<br>실행 전에 검사해요", rise(5)))
-d.save("layers", o, "오늘 붙인 칸이 어디에서 일하는지 한 그림으로 봐요. 왼쪽 대화 창에는 CLAUDE.md, 스킬 이름과 설명, MCP 도구 설명, 사람의 부탁과 대화가 들어가요. 모델은 이걸 읽고 도구를 골라요. 모델이 도구를 부르면 Claude Code가 실행하기 전에 권한 규칙을 검사하고, 그다음 PreToolUse 훅을 돌려요. 둘 다 통과해야 도구가 실행돼요. 어느 쪽에서든 막히면 그 까닭이 도구 결과 자리로 모델에게 돌아가요. 오른쪽 강제는 모델이 무엇을 고르든 상관없이 일해요. 4강에서는 이 그림을 파이썬 코드로 만들어요.")
+d.save("layers", o, "오늘 붙인 칸이 어디에서 일하는지 한 그림으로 봐요. 왼쪽 대화 창에는 CLAUDE.md, 스킬 이름과 설명, MCP 도구 설명, 사람의 부탁과 대화가 들어가요. 모델은 이걸 읽고 도구를 골라요. 모델이 도구를 부르면 Claude Code가 실행하기 전에 권한 규칙을 검사하고, 그다음 PreToolUse 훅을 돌려요. 둘 다 통과해야 도구가 실행돼요. 어느 쪽에서든 막히면 그 까닭이 도구 결과 자리로 모델에게 돌아가요. 오른쪽 강제는 모델이 규칙을 잊어도 일해요. 다만 적어 둔 모양만 막아요. 4강에서는 이 그림을 파이썬 코드로 만들어요.")
 
 # =====================================================================================================================
 # wrap
 # =====================================================================================================================
-d.trouble([["Ignoring 2 permissions.allow entries … has not been trusted.", "이 폴더를 믿는다고 승인하지 않았어요. <span style=\"white-space:nowrap\">claude -p에서는</span> 늘 이래요", "대화형 claude로 한 번 열어 승인하거나, <span style=\"white-space:nowrap\">--allowedTools로</span> 열어요"],
+d.trouble([["Ignoring 2 permissions.allow entries … has not been trusted.", "이 폴더를 믿는다고 승인한 적이 없어요", "내 폴더면 대화형 claude로 한 번 승인해요. 이번만 열려면 <span style=\"white-space:nowrap\">--allowedTools를</span> 써요"],
            ["Claude requested permissions to use mcp__cafe__get_price, but you haven't granted it yet.", "MCP 도구 권한이 없어요", "위와 같아요"],
            ["File is in a directory that is denied by your permission settings.", "deny에 걸렸어요", "일부러 막은 것이면 그대로 둬요"],
            ["PreToolUse:Bash hook error: […]: 막음: …", "훅이 2로 끝나 막았어요", "훅의 조건을 확인해요"],
            ["훅이 안 돌아요", "matcher가 도구 이름과 다르거나 경로가 틀려요", "JSON을 넣어 훅만 따로 시험하고, $CLAUDE_PROJECT_DIR로 경로를 적어요"],
            ["스킬을 안 써요", "모델이 설명만 보고 고르지 못했어요", "설명에 언제 쓰는지 분명히 적고, 필요하면 /이름으로 불러요"]],
-          "위 네 줄은 오늘 실제로 본 메시지예요. 첫 줄의 경고는 오늘 모든 실행에 나왔어요. 믿지 않은 폴더라 프로젝트 allow를 무시한다는 뜻이에요. 둘째 줄은 그 결과로 MCP 도구가 막힌 거예요. 셋째와 넷째 줄은 일부러 막은 것이니 고칠 게 아니라 잘 막혔다는 신호예요. 훅이 안 돌면 먼저 echo로 JSON을 넣어 훅만 따로 시험해요.",
+          "위 네 줄은 오늘 실제로 본 메시지예요. 첫 줄의 경고는 오늘 모든 실행에 나왔어요. 믿지 않은 폴더라 프로젝트 allow를 무시한다는 뜻이에요. 내가 만든 폴더라면 대화형으로 한 번 열어 승인해요. 그 뒤로는 claude -p에서도 allow가 적용돼요. 둘째 줄은 그 결과로 MCP 도구가 막힌 거예요. 셋째와 넷째 줄은 일부러 막은 것이니 고칠 게 아니라 잘 막혔다는 신호예요. 훅이 안 돌면 먼저 echo로 JSON을 넣어 훅만 따로 시험해요.",
           cols=(("메시지·증상", 760), ("원인", 460), ("해결", 508)), fs=22, rowh=104)
 d.recap([("가끔 쓰는 긴 절차", "스킬", ".claude/skills/이름/SKILL.md, /이름", RULE),
          ("바깥 시스템 연결", ".mcp.json", "mcp__서버__도구", TOOL),
          ("하면 안 되는 일", "deny", '"deny": ["Read(.env)", "Bash(git push *)"]', LIM),
          ("명령을 따져 막기", "PreToolUse 훅", "sys.exit(2) + 표준 오류에 까닭", LIM),
-         ("이번 실행만 열기", "--allowedTools", '--allowedTools "Bash(uv run *)"', LIM),
+         ("이번 실행만 열기", "--allowedTools", '--allowedTools "Bash(uv run main.py)"', LIM),
          ("꼭 실행해야 하는 단계", "검사", "답의 숫자 == 실제 출력", RES)],
         "다음 강의에서는 오늘 파일로 만든 하네스를 Claude Agent SDK로 파이썬 코드 안에 만들어요.",
         "오늘 붙인 것을 언제 쓰는지로 정리해요. 가끔 쓰는 긴 절차는 스킬로 두고 필요하면 /이름으로 불러요. 바깥 시스템은 .mcp.json으로 연결하고, 권한 규칙에는 mcp__서버__도구 이름을 적어요. 하면 안 되는 일은 deny, 명령 안의 글자를 따져 막을 때는 PreToolUse 훅이에요. claude -p에서는 --allowedTools로 이번 실행만 열어요. 꼭 지켜야 하는 단계는 부탁하지 말고 검사로 확인해요. 다음 강의에서는 오늘 파일로 만든 것을 Claude Agent SDK로 파이썬 코드 안에 만들어요.")
 d.cheatsheet("스킬·훅·권한·MCP",
              ("파일과 이름", RULE, [("SKILL.md", "name, description은 매번, 본문은 쓸 때"), ("/order-check", "스킬 직접 부르기"), (".mcp.json", "mcpServers에 서버 적기"),
                                   ("mcp__cafe__get_price", "MCP 도구 이름"), ("permissions", "allow, deny (ask)"), ("hooks.PreToolUse", "도구 실행 직전 훅")]),
-             ("오늘 본 것", LIM, [("exit 2", "도구를 막고 표준 오류 글을 모델에게"), ("deny → ask → allow", "처음 맞은 규칙으로 정해요"), ("작업 폴더 신뢰", "승인 전에는 프로젝트 allow 무시"),
+             ("오늘 본 것", LIM, [("exit 2", "도구를 막고 표준 오류 글을 모델에게"), ("deny → ask → allow", "처음 맞은 규칙으로 정해요"), ("작업 폴더 신뢰", "승인 전 allow는 무시, 훅은 claude -p에서 실행"),
                                 ("Bash(git *)", "넓은 allow는 시키지 않은 일도 실행"), ("3,000원", "도구가 실패하자 지어낸 가격"), ("9,500원", "스킬 단계를 건너뛰고 베낀 예시")]),
              "왼쪽은 오늘 쓴 파일과 이름, 오른쪽은 오늘 실제로 본 장면이에요. 오른쪽 아래 두 줄을 기억하세요. 도구가 실패하거나 단계를 건너뛰면 모델은 그럴듯한 값을 만들어요. 꼭 맞아야 하는 값은 검사로 확인해요.", kw=(330, 330))
 

@@ -48,7 +48,7 @@
 | --- | --- |
 | `--model qwen3-4b-32k` | `model="qwen3-4b-32k"` |
 | `--tools Read,Bash` | `tools=["Read", "Bash"]` |
-| `--allowedTools "Bash(uv run *)"` | `allowed_tools=["Bash(uv run *)"]` |
+| `--allowedTools "Bash(uv run main.py)"` | `allowed_tools=["Bash(uv run main.py)"]` |
 | 프로젝트 폴더에서 실행 | `cwd="../project"` |
 | `CLAUDE.md`, `.claude/` 읽기 | `setting_sources=["project"]` (정하지 않으면 사용자 설정까지 모두) |
 | `.mcp.json` | `mcp_servers={...}` |
@@ -82,7 +82,7 @@ options = ClaudeAgentOptions(
     cwd="../project",                  # 에이전트가 일할 폴더
     setting_sources=["project"],       # 그 폴더의 CLAUDE.md와 .claude/ 설정을 읽어요
     tools=["Read", "Bash"],            # 기본 도구 중 이 둘만
-    allowed_tools=["Bash(uv run *)"],  # 묻지 않고 실행할 명령
+    allowed_tools=["Bash(uv run main.py)"],  # 묻지 않고 실행할 명령
 )
 async for message in query(prompt="main.py를 실행하고, 출력된 합계를 알려 주세요.", options=options):
     show(message)
