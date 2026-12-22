@@ -459,10 +459,10 @@
     "htmlSha256": "6173d44d6d1f35be2de20ab02f90282bd8bf71304dab15a5827f5337bdbc7779"
   },
   "158-why-framework/why-framework-slides.pdf": {
-    "htmlSha256": "38eb6b7d8e6ce7ecdb16d041698696aa5114915b25459d896365b05762d8be14"
+    "htmlSha256": "0f7f564b43296433a444ec72f62e8f0c27a8b5d9657521af53812633ff53a7a9"
   },
   "159-langchain-basics/langchain-basics-slides.pdf": {
-    "htmlSha256": "9693197b4fe69cd5bf2005b3c70bfd969a96c63d6dc7ac2637efa716f25805e2"
+    "htmlSha256": "1b4d3299e6d8e5483893085b4ce7a9202203d6f76be75c5dc29ed8bd62721cd6"
   },
   "160-langchain-rag/langchain-rag-slides.pdf": {
     "htmlSha256": "f5f0476183e6a3d9bbd0488b83f98bd3de1b50a6a5641fb8c965d48d8087a6b8"

@@ -95,7 +95,7 @@ from langchain.chat_models import init_chat_model
 model = init_chat_model(os.environ["LLM_MODEL"], temperature=0)
 print(type(model).__name__, model.model)'''
 out = []
-for value in ("ollama:qwen3:4b-instruct-2507-q4_K_M", "anthropic:claude-sonnet-4-5"):
+for value in ("ollama:qwen3:4b-instruct-2507-q4_K_M", "anthropic:claude-sonnet-4-6"):
     done = subprocess.run([sys.executable, "-c", CONFIG], capture_output=True, text=True, cwd=SRC, timeout=120,
                           stdin=subprocess.DEVNULL, env={**__import__("os").environ, "LLM_MODEL": value})
     out.append(f"# LLM_MODEL={value}")
