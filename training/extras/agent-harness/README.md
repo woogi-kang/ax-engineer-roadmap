@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 관련 챕터 | 번외 목록 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/extras/agent-harness/agent-harness-slides.html) · [PDF 받기](https://axroadmap.com/decks/extras/agent-harness/agent-harness-slides.pdf) | [터미널과 Git 9강 · 파이썬 개발 환경 만들기 (uv)](../../09-python-uv) | [번외 목록](../README.md) |
+| [브라우저로 열기](https://axroadmap.com/decks/extras/agent-harness/agent-harness-slides.html) · [PDF 받기](https://axroadmap.com/decks/extras/agent-harness/agent-harness-slides.pdf) | [터미널과 Git 9강 · 파이썬 개발 환경 만들기 (uv)](../../09-python-uv), [AI 에이전트와 하네스 2강 · 하네스 1: 규칙과 컨텍스트](../../166-harness-rules), [AI 에이전트와 하네스 3강 · 하네스 2: 스킬·훅·권한·MCP](../../167-harness-skills-hooks), [AI 에이전트와 하네스 5강 · 서브에이전트와 멀티 에이전트](../../169-subagents) | [번외 목록](../README.md) |
 
 <!-- /curriculum:top -->
 
