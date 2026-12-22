@@ -257,8 +257,8 @@ o.append(caption(200 + t.h + 36, "규칙이 없으니 흔한 python 명령을 �
 d.save("no_tools", o, "규칙 파일이 정말 대화 창에 들어가는지 확인하는 방법이 있어요. 도구를 하나도 주지 않고 물어보는 거예요. --tools에 빈 글자를 주면 모델은 파일을 열어 볼 수 없어요. 그래도 규칙대로 답한다면 규칙 파일이 처음부터 창에 들어 있다는 뜻이에요. 먼저 9쪽에서 만든 CLAUDE.md를 지우고 물었어요. 원본은 CLAUDE.md.example에 남아 있어요. 흔한 python filename.py를 길게 설명했어요. 마지막 줄의 '규칙에 따라'는 질문에 있던 말을 따라 한 것일 뿐이에요. 입력은 1,812토큰이었어요. 가운데 줄은 화면에 맞게 줄였어요." + RUNN, part=("p4", "규칙 파일 이름"))
 
 o = d.page("agents_md", "4. 규칙 파일 이름", "AGENTS.md만 있어도, @AGENTS.md로 불러와도 규칙대로 답해요")
-t1 = Term(96, 200, 1728, [("dim", "# 폴더: AGENTS.md (규칙 세 줄), CLAUDE.md 없음"), ("cmd", "cp CLAUDE.md.example AGENTS.md")] + out_rows(O("166-04"), "ai"), fs=30, title="터미널 · 같은 질문, 도구 0개", sid="agents_md")
-t2 = Term(96, 200 + t1.h + 30, 1728, [("dim", "# 폴더: AGENTS.md (규칙 세 줄), CLAUDE.md에는 @AGENTS.md 한 줄"), ("cmd", 'echo "@AGENTS.md" > CLAUDE.md')] + out_rows(O("166-05"), "ai"), fs=30, title="터미널 · 같은 질문, 도구 0개", sid="agents_md")
+t1 = Term(96, 200, 1728, [("dim", "# 폴더: AGENTS.md (규칙 세 줄), CLAUDE.md 없음"), ("cmd", "cp CLAUDE.md.example AGENTS.md"), ("dim", "# 13쪽의 claude -p 명령을 다시 쳐요")] + out_rows(O("166-04"), "ai"), fs=30, title="터미널 · 같은 질문, 도구 0개", sid="agents_md")
+t2 = Term(96, 200 + t1.h + 30, 1728, [("dim", "# 폴더: AGENTS.md (규칙 세 줄), CLAUDE.md에는 @AGENTS.md 한 줄"), ("cmd", 'echo "@AGENTS.md" > CLAUDE.md'), ("dim", "# 13쪽의 claude -p 명령을 다시 쳐요")] + out_rows(O("166-05"), "ai"), fs=30, title="터미널 · 같은 질문, 도구 0개", sid="agents_md")
 o += [t1.html(), f'<div{rise(2)}>' + t2.html() + '</div>']
 o.append(t1.mark(1, t1.find("[답]"), "`uv run 파일이름`", RES))
 o.append(t2.mark(2, t2.find("[답]"), "`uv run 파일이름`", RES))
