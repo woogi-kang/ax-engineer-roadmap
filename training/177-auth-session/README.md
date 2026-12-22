@@ -71,11 +71,12 @@ sha256은 아주 빨라서, 저장한 글이 새면 흔한 비밀번호를 빠�
 
 ### 1. 주소의 이름을 믿는 서버
 
-새 폴더를 만들고, 받은 시작 파일을 모두 이 폴더에 넣어요. 그리고 VS Code로 이 폴더를 열어요.
+새 폴더를 만들고 받은 시작 파일을 풀어요. 점으로 시작하는 `.gitignore`와 `.env.example`은 Finder에 안 보여서, 끌어다 놓지 않고 명령으로 풀어요. 그리고 VS Code로 이 폴더를 열어요.
 
 ```bash
 mkdir -p ~/practice/login-lab
 cd ~/practice/login-lab
+unzip -o ~/Downloads/177-auth-session-start.zip
 ```
 
 `server.mjs`가 요청을 받고 `auth.mjs`가 누구인지 알아내요. 파일 이름이 `.mjs`로 끝나면 `package.json` 없이도 `import`를 쓸 수 있어요. 지금 `auth.mjs`의 `getUser`는 주소에 적힌 이름을 그대로 돌려줘요.
@@ -300,7 +301,7 @@ curl -w "%{http_code}\n" http://localhost:4100/orders
   return `session=${makeToken(id)}; Path=/; Max-Age=${LIFE}; HttpOnly; SameSite=Lax`;
 ```
 
-이제 `document.cookie`는 `''`이에요. 주문은 전과 똑같이 나와요.
+이제 `document.cookie`는 `''`이에요. 주문은 전과 똑같이 나와요. 연습은 http라서 `Secure`를 뺐어요. https로 인터넷에 올릴 때는 끝에 `; Secure`도 붙여요.
 
 다음은 비밀번호예요. 시작 파일의 `password.mjs`에 해시를 만드는 `hashPassword`와 견주는 `checkPassword`가 있어요. `auth.mjs`에서 `const users`와 `login`을 지우고 아래 `login`을 넣어요. 그 위의 `import` 두 줄은 맨 위로 올려요.
 

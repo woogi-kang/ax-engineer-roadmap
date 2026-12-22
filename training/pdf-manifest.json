@@ -516,10 +516,10 @@
     "htmlSha256": "12c1a8f7c45e846d73f913753afb94ae1b2bd9822fc3d82ee83ffd2cf96f8d9d"
   },
   "176-pytest/pytest-slides.pdf": {
-    "htmlSha256": "23050f0ed18731a52ddec069445edf1b2039181966b8815008787f44e9edb79b"
+    "htmlSha256": "edf639e1163d5b0bc3fedea0cde8f2d2f686136f187d3fad6ca6fdc512593bfd"
   },
   "177-auth-session/auth-session-slides.pdf": {
-    "htmlSha256": "a7a2c6c309de2c1d6bd0c750a7821c9db77c706c8de7b571368d6068176642a0"
+    "htmlSha256": "4ba0292453a75ee46f23d1c948b4d606addb721ac5b91a41acf44260ae7e9862"
   },
   "178-retry-idempotency/retry-idempotency-slides.pdf": {
     "htmlSha256": "5718b69c8a4f2443d67022ec92814d590d0c7b43613e4427cc18fdb509c9b32c"
