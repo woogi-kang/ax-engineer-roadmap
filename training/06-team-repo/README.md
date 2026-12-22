@@ -81,9 +81,11 @@ git config user.name "park"
 | kim (팀장) | 레포 Settings > Collaborators > Add people로 lee, park 초대 |
 | lee, park | 메일이나 `github.com/kim/team-intro/invitations`에서 Accept invitation |
 
-셋 다 clone해요. 주소는 레포 화면의 초록색 Code 버튼에서 복사해요.
+셋 다 clone해요. 주소는 레포 화면의 초록색 Code 버튼에서 복사해요. `hello-git` 폴더 안에서 치면 저장소가 겹치니 `~/practice`로 먼저 가요.
 
 ```bash
+mkdir -p ~/practice
+cd ~/practice
 git clone https://github.com/kim/team-intro.git
 cd team-intro
 git log --oneline

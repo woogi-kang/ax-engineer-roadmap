@@ -1,6 +1,6 @@
 # 터미널과 Git 7강 · 변경 취소와 임시 저장 (restore, stash)
 
-> 커밋하기 전의 변경을 다루는 명령 세 가지를 배워요. 고친 걸 버리는 `git restore`, add를 취소하는 `git restore --staged`, 고치던 걸 잠깐 치워 두는 `git stash`예요. 2강의 네 칸 그림을 다시 쓰고, 세 줄짜리 `login.md`가 있는 새 저장소에서 연습해요.
+> 커밋하기 전의 변경을 다루는 명령 세 가지를 배워요. 고친 걸 버리는 `git restore`, add를 취소하는 `git restore --staged`, 고치던 걸 잠깐 치워 두는 `git stash`예요. 2강의 네 칸 그림과 `hello-git` 저장소의 `login.md`를 그대로 써요.
 
 <!-- curriculum:top -->
 
@@ -20,6 +20,42 @@
 - restore는 파일을, reset은 이름표를 옮긴다는 차이를 말해요.
 - pull이나 checkout이 막혔을 때 `git stash`, `git stash list`, `git stash pop`으로 풀어요.
 - pop에서 충돌이 나면 3강처럼 풀고 `git stash drop`으로 서랍을 비워요.
+
+## 시작하기 전에
+
+5강까지 쓴 `hello-git`을 이어서 써요. 먼저 상태를 봐요.
+
+```bash
+cd ~/hello-git
+git status
+git branch
+```
+
+`On branch main`과 `nothing to commit, working tree clean`이 나오고 브랜치 목록에 `* main`만 있어야 해요. 고친 파일이 나오면 add, commit 하고, 다른 브랜치에 있으면 `git checkout main`을 쳐요.
+
+`login.md`에는 앞 강의에서 적은 줄이 남아 있어요. 이번 강의의 첫 모습인 세 줄로 맞춰요.
+
+```bash
+printf "# 로그인\n아이디\n비밀번호\n" > login.md
+git add login.md
+git commit -m "chore: 7강 시작 상태로 맞추기"
+git push origin main
+```
+
+커밋할 때 `nothing to commit`이 나오면 이미 같은 모습이에요. 앞 강의에서 한 커밋이 쌓여 있어서 `git log`는 슬라이드보다 길게 나와요. 파일 내용과 나머지 결과는 같아요.
+
+폴더가 없거나 상태가 많이 다르면 새 저장소로 시작해요. GitHub에 `hello-git-7`이라는 빈 저장소를 만들고 아래 명령을 쳐요. 그다음부터 나오는 `hello-git`은 `hello-git-7`로 바꿔 읽어요.
+
+```bash
+cd ~
+mkdir hello-git-7 && cd hello-git-7
+git init
+printf "# 로그인\n아이디\n비밀번호\n" > login.md
+git add login.md
+git commit -m "feat: 로그인 화면 추가"
+git remote add origin https://github.com/kim/hello-git-7.git
+git push origin main
+```
 
 ## 구성
 
@@ -75,27 +111,6 @@ pull이나 checkout이 `Please commit your changes or stash them`으로 멈추�
 > **주의** `git restore`로 버린 변경은 되찾을 수 없어요. 커밋하지 않은 변경은 Git에 기록이 없어서 reflog에도 남지 않아요. 버리기 전에 `git diff`로 보고, 파일 이름을 꼭 적어요. `git restore .`은 모든 파일의 변경을 한 번에 버려요.
 
 ## 실습
-
-### 준비. 연습용 저장소 만들기
-
-앞에서 쓰던 `hello-git`에는 커밋이 여러 개 쌓여 있어서 결과가 다르게 나와요. 커밋이 하나뿐인 저장소를 새로 만들어요. GitHub에서 `hello-restore`라는 빈 저장소를 먼저 만들어요. README 추가는 체크하지 않아요. 주소의 `kim`은 내 GitHub 아이디로 바꿔요.
-
-```bash
-mkdir -p ~/practice
-cd ~/practice
-mkdir hello-restore
-cd hello-restore
-git init
-echo "# 로그인" > login.md
-echo "아이디" >> login.md
-echo "비밀번호" >> login.md
-git add login.md
-git commit -m "feat: 로그인 화면 추가"
-git remote add origin https://github.com/kim/hello-restore.git
-git push origin main
-```
-
-슬라이드 화면에는 저장소 이름이 `hello-git`으로 나와요. 파일 내용과 명령은 같아요.
 
 ### 1. 망친 파일 되돌리기
 
@@ -207,15 +222,15 @@ git push origin main
 
 ### 4. pop에서 충돌이 나면
 
-팀원과 내가 같은 줄을 고쳤으면 `git stash pop`에서 충돌이 나요. 같은 저장소를 옆 폴더에 한 번 더 clone해서 팀원 몫까지 해 봐요.
+팀원과 내가 같은 줄을 고쳤으면 `git stash pop`에서 충돌이 나요. 같은 저장소를 `lee-7` 폴더에 한 번 더 clone해서 팀원 몫까지 해 봐요.
 
 ```bash
-cd ~/practice
-git clone https://github.com/kim/hello-restore.git hello-lee
-cd hello-lee
+cd ~
+git clone https://github.com/kim/hello-git.git lee-7
+cd lee-7
 ```
 
-`hello-lee` 폴더의 `login.md`를 편집기로 열어 마지막 줄 `비밀번호 찾기`를 `비밀번호 재설정`으로 고치고 저장해요. 그다음 올려요.
+`lee-7` 폴더의 `login.md`를 편집기로 열어 마지막 줄 `비밀번호 찾기`를 `비밀번호 재설정`으로 고치고 저장해요. 그다음 올려요.
 
 ```bash
 git add login.md
@@ -223,10 +238,10 @@ git commit -m "fix: 비밀번호 찾기를 재설정으로 바꾸기"
 git push origin main
 ```
 
-이제 내 차례예요. `hello-restore` 폴더의 `login.md`에서 같은 마지막 줄을 `비밀번호 찾기 (이메일)`로 고치고 저장해요. 커밋하지 않고 서랍에 넣었다가 꺼내요.
+이제 내 차례예요. `hello-git` 폴더의 `login.md`에서 같은 마지막 줄을 `비밀번호 찾기 (이메일)`로 고치고 저장해요. 커밋하지 않고 서랍에 넣었다가 꺼내요.
 
 ```bash
-cd ~/practice/hello-restore
+cd ~/hello-git
 git stash
 git pull origin main
 git stash pop
