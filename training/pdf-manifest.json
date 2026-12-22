@@ -105,16 +105,16 @@
     "htmlSha256": "145c26e9e82a9944fba18f1b04ffa32f43a6bf8bff6965279d39a5af0557ee28"
   },
   "36-sql-basics/sql-basics-slides.pdf": {
-    "htmlSha256": "e6062c2045fefaa52afb68b7b603f0ca66b99e6c2806b5c41b8663b45cbb2f05"
+    "htmlSha256": "93525c9c105c43fff3bf4aa4dd2c7f9cecaf90ab447ea7ba7406f453290a48e4"
   },
   "37-sql-constraints/sql-constraints-slides.pdf": {
-    "htmlSha256": "d4f4136acc7a9af80898393d5f23740f941461bf984c4da14d7cf6f87555859c"
+    "htmlSha256": "7a1cbe86ced7dcda619859f79eebc6ebd1719aa72515e321e1747dc468d4f394"
   },
   "38-sql-case/sql-case-slides.pdf": {
-    "htmlSha256": "dd272d725ad2f6da36f5fc2037f2cee0e7cae0f744e9e723b32db05d065ef6c0"
+    "htmlSha256": "9174fd43f5704b165d27387de02ddffbf70a0024c7c4e6452807a1b3eef6ce1c"
   },
   "39-sql-aggregate/sql-aggregate-slides.pdf": {
-    "htmlSha256": "0190923203b9c683322b534ae3412387e67d17b33a6b533156468f0a1b3b90e4"
+    "htmlSha256": "d6c277e5eb2534d3288b964bf875d969b2845b832b9a0a500d05056622401611"
   },
   "40-sql-union-join/sql-union-join-slides.pdf": {
     "htmlSha256": "6f05993cc89bdf652c62575e1efafc2f8ee46317a2083fc7dee936219151db43"
@@ -123,13 +123,13 @@
     "htmlSha256": "684c8857a6aab638fa0630b2e578638ca9153d28e1b68d54c902ee1befb6a209"
   },
   "42-sql-insert-select/sql-insert-select-slides.pdf": {
-    "htmlSha256": "bed0e73fd0e08876caf8b6639bbc11ebc53864b10fda2c764c3bc62dec77bbc6"
+    "htmlSha256": "8c7ff1c366aef61987ca8ec440062944492fd8a473b2da6ea641df6b05003f52"
   },
   "43-sql-transaction/sql-transaction-slides.pdf": {
-    "htmlSha256": "7cddbbd1efa56a6e195499a68587c179a53272bad641524e15e4a88afe5b9f60"
+    "htmlSha256": "299b464edf7e48486d6dfc9cba1c17d2fb3e0ebbd96f332d683f0d43ed5739af"
   },
   "44-python-postgres/python-postgres-slides.pdf": {
-    "htmlSha256": "c673b722158b0536313f909f758f1392e855f4649c773ea4239c7e0e838c6ee2"
+    "htmlSha256": "2620d9e520b69f23b24ec28f76026d3e80831f7ee0f22151433d1f33be6939cb"
   },
   "45-numpy-pandas/numpy-pandas-slides.pdf": {
     "htmlSha256": "2814d315640d9311a8002a3a29d54a0cb859d10fe7df2b8b16b427450b2b8be4"
