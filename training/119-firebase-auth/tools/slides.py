@@ -149,7 +149,7 @@ W("big2", o, "로그인하고 나면 로그인 상태가 두 곳에 생겨요. �
 # =====================================================================================================================
 o = [sec("min1")] + head(P2, "로그인 방법을 켜요", BL)
 o.append(console_shot("min1", 96, 196, 900, 470, "console_signin_method", "Sign-in method에서 이메일/비밀번호와 Google을 켠 화면",
-                      "Firebase 콘솔 › 보안 › Authentication › Sign-in method 탭. 이메일/비밀번호와 Google이 사용 설정됨으로 보이게 찍어요"))
+                      "Firebase 콘솔의 Security > Authentication([TK: 콘솔의 한국어 메뉴 이름]), Sign-in method 탭. 이메일/비밀번호와 Google이 켜진 모습으로 찍어요"))
 o.append(say(96, 700, 900, "클라우드 프로젝트는 콘솔에서 두 가지를 켜고 저장해요", INK, 28))
 fj = ed("f119", "firebase.json", 1040, 196, 784, 22)
 o.append(up(fj.html(), 1))
@@ -157,12 +157,12 @@ o.append(fj.tint(2, li(fj, 6), 1, AUTH, 0.3))
 em = LOG["emu-f119"]
 i0 = next(i for i, l in enumerate(em) if l.startswith("│ Emulator"))
 tab = [l for l in em[i0:i0 + 6] if not l.startswith(("┌", "├", "└"))]
-rows = [("cmd", "npx firebase emulators:start")] + [("out", l) for l in tab]
+rows = [("cmd", "npx firebase emulators:start --project demo-next-cafe")] + [("out", l) for l in tab]
 th, thh, cy = term(1040, 196 + fj.h + 30, 784, rows, 17, "터미널 · ~/next-cafe")
 o.append(up(th, 2))
 o.append(tint(3, 1056, cy(1 + next(i for i, l in enumerate(tab) if "Authentication" in l)) - 13, 752, 27, AUTH, 0.35))
 o.append(why("에뮬레이터는 콘솔 설정 없이 이메일 가입을 받아요. 연습은 에뮬레이터로 해요", 4))
-W("min1", o, "Firebase에서 로그인을 쓰려면 먼저 어떤 방법으로 로그인할지 켜야 해요. 클라우드 프로젝트라면 Firebase 콘솔의 보안 아래 Authentication 메뉴, Sign-in method 탭에서 이메일/비밀번호와 Google을 각각 사용 설정하고 저장해요. 왼쪽은 그 화면을 찍어 넣을 자리예요. 실제 Google 계정과 프로젝트가 있어야 찍을 수 있어서 비워 뒀어요. 오늘 실습은 1강부터 쓴 에뮬레이터로 해요. firebase.json의 emulators에 auth 9099번이 있어서, emulators:start를 하면 Firestore와 함께 Authentication 에뮬레이터가 떠요. 에뮬레이터는 콘솔 설정 없이 바로 이메일 가입을 받아요. 실제로 그렇게 가입했어요. 콘솔 메뉴 이름은 firebase.google.com/docs/auth/web/password-auth를 2026년 12월에 본 기준이에요." + TERM)
+W("min1", o, "Firebase에서 로그인을 쓰려면 먼저 어떤 방법으로 로그인할지 켜야 해요. 클라우드 프로젝트라면 Firebase 콘솔의 Security 아래 Authentication 메뉴, Sign-in method 탭에서 Email/Password와 Google을 각각 켜고 저장해요. 메뉴 이름은 영문 콘솔 기준이에요. 왼쪽은 그 화면을 찍어 넣을 자리예요. 실제 Google 계정과 프로젝트가 있어야 찍을 수 있어서 비워 뒀어요. 오늘 실습은 1강부터 쓴 에뮬레이터로 해요. firebase.json의 emulators에 auth 9099번이 있어서, emulators:start를 하면 Firestore와 함께 Authentication 에뮬레이터가 떠요. 에뮬레이터는 콘솔 설정 없이 바로 이메일 가입을 받아요. 실제로 그렇게 가입했어요. 명령 뒤의 --project demo-next-cafe는 앱의 프로젝트 ID와 맞추는 옵션이에요. 빼면 다른 이름으로 켜져요. 콘솔 메뉴 이름은 firebase.google.com/docs/auth/web/password-auth를 2026년 12월에 본 기준이에요." + TERM)
 
 o = [sec("min2")] + head(P2, "브라우저와 서버에 Auth를 하나씩 만들어요", BL)
 fc = ed("f119", "lib/firebase/client.ts", 96, 184, 1100, 18, 13, 24)
@@ -209,7 +209,7 @@ o.append(lspot_off(5))
 o.append(say(96, ff.top + ff.h + 40, 760, "브라우저: getIdToken으로 ID 토큰을 꺼내 /api/session에 보내요", BRW, 26, 2))
 o.append(say(890, fr.top + fr.h + 30, 934, "서버: createSessionCookie로 5일짜리 세션을 만들고 httpOnly 쿠키로 내려 줘요", NXS, 26, 5))
 o.append(why("ID 토큰은 금방 끝나요. 오래 쓸 로그인은 서버가 만든 쿠키로 들고 다녀요", 5))
-W("min4", o, "왼쪽은 LoginForm의 finish 함수예요. 로그인이 끝나면 user.getIdToken으로 ID 토큰을 꺼내고, fetch로 /api/session에 POST해요. 본문은 idToken 하나예요. 오른쪽이 그 요청을 받는 Route Handler예요. Next.js 14강에서 만든 route.ts 모양과 같아요. idToken이 없으면 400을 돌려줘요. 있으면 adminAuth.createSessionCookie에 넣고 expiresIn으로 5일을 줘요. 이 값은 밀리초라서 1000을 곱해요. Firebase 문서에 따르면 세션 쿠키 기간은 5분부터 2주까지 정할 수 있어요. 만들어진 값을 cookies().set으로 __session 쿠키에 담아요. maxAge는 초 단위 5일, httpOnly, secure, sameSite lax, path는 사이트 전체예요. ID 토큰이 이상하면 createSessionCookie가 실패해서 401을 돌려줘요. 쿠키 이름 __session은 Firebase Hosting이 지우지 않고 넘겨 주는 이름이라 많이 써요. 쿠키 옵션은 firebase.google.com/docs/auth/admin/manage-cookies의 예제와 같아요." + PRET)
+W("min4", o, "왼쪽은 LoginForm의 finish 함수예요. 로그인이 끝나면 user.getIdToken으로 ID 토큰을 꺼내고, fetch로 /api/session에 POST해요. 본문은 idToken 하나예요. 오른쪽이 그 요청을 받는 Route Handler예요. Next.js 14강에서 만든 route.ts 모양과 같아요. idToken이 없으면 400을 돌려줘요. 있으면 adminAuth.createSessionCookie에 넣고 expiresIn으로 5일을 줘요. 이 값은 밀리초라서 1000을 곱해요. Firebase 문서에 따르면 세션 쿠키 기간은 5분부터 2주까지 정할 수 있어요. 만들어진 값을 cookies().set으로 __session 쿠키에 담아요. maxAge는 초 단위 5일, httpOnly, secure, sameSite lax, path는 사이트 전체예요. ID 토큰이 이상하면 createSessionCookie가 실패해서 401을 돌려줘요. 쿠키 이름 __session은 Firebase Hosting이 지우지 않고 넘겨 주는 이름이라 많이 써요. 쿠키 옵션은 firebase.google.com/docs/auth/admin/manage-cookies 예제의 maxAge, httpOnly, secure에 sameSite와 path를 더했어요. 같은 예제에 있는 CSRF 토큰 확인과 5분 안에 로그인했는지 보는 auth_time 확인은 수업을 짧게 하려고 뺐어요. 실제 서비스에는 둘 다 넣는 편이 좋아요." + PRET)
 
 o = [sec("min5")] + head(P2, "lib/auth.ts: 쿠키로 누구인지 확인해요", BL)
 fu = ed("f119", "lib/auth.ts", 96, 184, 1100, 22)
@@ -504,18 +504,18 @@ fg = ed("f119", "components/LoginForm.tsx", 96, 184, 1100, 20, 83, 89, min_fs=20
 o.append(fg.html())
 o.append(fg.boxw(1, li(fg, 85), "signInWithPopup(auth, new GoogleAuthProvider())", BRW))
 o.append(say(96, fg.top + fg.h + 40, 1000, "끝나면 이메일 로그인과 같은 finish()로 세션 쿠키를 받아요", INK, 28, 2))
-o.append(say(96, fg.top + fg.h + 150, 1000, "배포한 주소는 콘솔 Authentication › 설정 › 승인된 도메인에 더해요. localhost는 처음부터 있어요", AUTH, 26, 3))
+o.append(say(96, fg.top + fg.h + 150, 1000, "콘솔의 Authorized domains에 배포한 주소를 더해요. 2025-04-28 뒤에 만든 프로젝트는 localhost도 직접 더해요", AUTH, 26, 3))
 o.append(say(96, fg.top + fg.h + 260, 1000, "배포는 4강까지 마친 뒤에 해요. 지금은 /admin과 주문 상태 바꾸기를 누구나 쓸 수 있어요", "#A33131", 26, 4))
 o.append(console_shot("rt1", 1240, 184, 584, 560, "console_google_popup", "구글로 로그인을 누르면 뜨는 계정 선택 팝업",
                       "클라우드 프로젝트에 배포한 /login에서 구글로 로그인을 눌러 뜬 Google 계정 선택 창을 찍어요. 계정 이메일은 가려요"))
 o.append(say(1240, 780, 584, "이 팝업은 이 수업 환경에서 실행하지 못했어요. 코드와 자리만 실었어요", SUB, 24, 4, 400))
 o.append(why("공급자를 바꿔도 세션 쿠키 흐름은 같아요. ID 토큰만 있으면 돼요", 5))
-W("rt1", o, "구글로 로그인 버튼은 signInWithPopup에 GoogleAuthProvider를 넣는 한 줄이에요. 팝업에서 Google 계정을 고르면 이메일 로그인처럼 user가 오고, 같은 finish로 ID 토큰을 세션 쿠키로 바꿔요. 서버 코드는 한 줄도 다르지 않아요. 준비는 콘솔에서 해요. 2파트에서 본 Sign-in method 탭에서 Google을 켜고 프로젝트 지원 이메일을 고른 뒤 저장해요. 그리고 Vercel처럼 배포한 주소가 있으면 Authentication 설정의 승인된 도메인에 그 주소를 더해요. 다만 3강까지 만든 앱은 아직 배포하지 않아요. /admin과 주문 상태 바꾸기를 누구나 쓸 수 있어서, 4강에서 관리자 확인을 넣은 뒤에 배포해요. 문서에 따르면 승인된 도메인에 없는 주소에서는 이 로그인이 동작하지 않아요. 오른쪽은 계정 선택 팝업을 찍어 넣을 자리예요. 이 수업 자료를 만든 환경에서는 Google 서버에 닿을 수 없어서 팝업을 실행하지 못했어요. 에뮬레이터는 팝업 대신 자기만의 가짜 로그인 화면을 띄운다고 문서에 적혀 있어요. firebase.google.com/docs/auth/web/google-signin을 2026년 12월에 본 기준이에요.")
+W("rt1", o, "구글로 로그인 버튼은 signInWithPopup에 GoogleAuthProvider를 넣는 한 줄이에요. 팝업에서 Google 계정을 고르면 이메일 로그인처럼 user가 오고, 같은 finish로 ID 토큰을 세션 쿠키로 바꿔요. 서버 코드는 한 줄도 다르지 않아요. 준비는 콘솔에서 해요. 2파트에서 본 Sign-in method 탭에서 Google을 켜고 프로젝트 지원 이메일을 고른 뒤 저장해요. 그리고 Vercel처럼 배포한 주소가 있으면 Authentication의 Settings 탭, Authorized domains에 그 주소를 더해요. 한국어 문서에서는 승인된 도메인이라고 불러요. 2025년 4월 28일 뒤에 만든 프로젝트는 localhost도 처음에 빠져 있어요. 클라우드 프로젝트를 내 컴퓨터에서 써 보려면 localhost도 직접 더해요. 이 말은 firebase.google.com/docs/auth/web/email-link-auth에 있어요. 다만 3강까지 만든 앱은 아직 배포하지 않아요. /admin과 주문 상태 바꾸기를 누구나 쓸 수 있어서, 4강에서 관리자 확인을 넣은 뒤에 배포해요. 문서에 따르면 승인된 도메인에 없는 주소에서는 이 로그인이 동작하지 않아요. 오른쪽은 계정 선택 팝업을 찍어 넣을 자리예요. 이 수업 자료를 만든 환경에서는 Google 서버에 닿을 수 없어서 팝업을 실행하지 못했어요. 에뮬레이터는 팝업 대신 자기만의 가짜 로그인 화면을 띄운다고 문서에 적혀 있어요. firebase.google.com/docs/auth/web/google-signin과 email-link-auth를 2026년 12월에 본 기준이에요.")
 
 o = [sec("rt2")] + head(P6, "비밀번호가 새었다면: 세션을 모두 끊어요", GR)
 cr = T["curl-revoke.txt"]
 rows = [("cmd", "curl … POST /api/orders  (a의 쿠키)")] + [(k, jcut(v, 70)) for k, v in http(section(cr, "before"))] + \
-       [("cmd", "node --env-file=.env.local tools/revoke.cjs a@example.com")] + [("ok", l) for l in section(cr, "revoke")] + \
+       [("cmd", "node --env-file=.env.local scripts/revoke.cjs a@example.com")] + [("ok", l) for l in section(cr, "revoke")] + \
        [("cmd", "curl … POST /api/orders  (같은 쿠키)")] + http(section(cr, "after"))
 th, thh, cy = term(96, 184, 1100, rows, 20, "터미널 · 같은 쿠키, revokeRefreshTokens 전과 후")
 o.append(th)
@@ -527,7 +527,7 @@ o.append(up(wr.html(), 4))
 o.append(outline(4, *wr.rect(40, 390, 180, 55), ERRC))
 o.append(say(96, 184 + thh + 40, 1100, "verifySessionCookie의 두 번째 인자 true가 끊긴 세션을 알아봐요", NXS, 28, 5))
 o.append(why("쿠키는 이미 손님 브라우저에 있어요. 그래서 서버가 끊긴 세션인지 물어봐요", 5))
-W("rt2", o, "손님 비밀번호가 새었다면 가게 쪽에서 그 사람의 로그인을 모두 끊어야 해요. Admin SDK의 revokeRefreshTokens가 그 일을 해요. 위 터미널이 실험이에요. a의 쿠키로 주문하면 201이에요. 이어서 수업 도구 tools/revoke.cjs로 a의 토큰을 끊었어요. 이 스크립트는 getUserByEmail로 uid를 찾아 revokeRefreshTokens를 부르는 열 줄짜리예요. 그다음 같은 쿠키로 다시 주문하면 401이에요. 오른쪽은 같은 쿠키를 가진 브라우저의 장바구니예요. 주문하기를 누르면 로그인하고 주문해 주세요가 나와요. lib/auth.ts에서 verifySessionCookie에 true를 넘겼기 때문이에요. Firebase 문서에 따르면 이 확인은 요청이 한 번 더 들어가지만, 끊긴 세션과 지우거나 막은 계정을 바로 알아봐요. true를 빼면 쿠키 기간 5일이 끝날 때까지 그대로 통과해요. 이 경우는 실행해 보지 않았고 문서로 적었어요." + TERM + SHOT)
+W("rt2", o, "손님 비밀번호가 새었다면 가게 쪽에서 그 사람의 로그인을 모두 끊어야 해요. Admin SDK의 revokeRefreshTokens가 그 일을 해요. 위 터미널이 실험이에요. a의 쿠키로 주문하면 201이에요. 이어서 scripts/revoke.cjs로 a의 토큰을 끊었어요. 이 스크립트는 getUserByEmail로 uid를 찾아 revokeRefreshTokens를 부르는 열 줄짜리예요. 그다음 같은 쿠키로 다시 주문하면 401이에요. 오른쪽은 같은 쿠키를 가진 브라우저의 장바구니예요. 주문하기를 누르면 로그인하고 주문해 주세요가 나와요. lib/auth.ts에서 verifySessionCookie에 true를 넘겼기 때문이에요. Firebase 문서에 따르면 이 확인은 요청이 한 번 더 들어가지만, 끊긴 세션과 지우거나 막은 계정을 바로 알아봐요. true를 빼면 쿠키 기간 5일이 끝날 때까지 그대로 통과해요. 다만 에뮬레이터에서는 true를 빼도 401이에요. Admin SDK가 에뮬레이터에 붙으면 true가 없어도 늘 확인하기 때문이에요. 그래서 이 차이는 클라우드 프로젝트에서만 보이고, 여기에는 문서로 적었어요." + TERM + SHOT)
 
 o = [sec("rt3")] + head(P6, "쿠키만 사라지면 로그아웃처럼 보이지 않아요", GR)
 wd = win(96, 184, 900, "desync", HOST + "/login", 0, 330, x1=640)
