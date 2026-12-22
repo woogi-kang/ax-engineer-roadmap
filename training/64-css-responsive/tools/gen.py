@@ -214,14 +214,14 @@ for i, (a_, b_, c_, bg, t_) in enumerate(BANDS):
     o.append(f'<div style="position:absolute;left:{x1:.0f}px;top:{RY - 64}px;width:{x2 - x1:.0f}px;height:44px;border-radius:10px;background:{bg};border:2px solid {c_}"></div>')
     o.append(p(f"position:absolute;left:{x1:.0f}px;top:{RY - 60}px;width:{x2 - x1:.0f}px;text-align:center;font-size:24px;font-weight:700;line-height:36px;color:{c_};white-space:nowrap", e(t_)))
 # 세 화면은 처음부터 보여요. 손잡이를 먼저 끌어도 바뀌는 게 보이게, 카드가 있는 곳(전체 캡처의 y0)부터 잘라요.
-ph = Phone(250, 196, 270, 580, "s5-phone", 1290, tid="big-ph")
+ph = Phone(250, 210, 270, 580, "s5-phone", 1290, tid="big-ph")
 o.append(ph.html())
-tb = Br(720, 196, 480, 580, "s5-700-full", PROF, 1140, tid="big-tb", cw=700)
+tb = Br(720, 210, 480, 580, "s5-700-full", PROF, 1140, tid="big-tb", cw=700)
 o.append(tb.html())
-pc = Br(1290, 196, 500, 580, "s5-1280-full", PROF, 246, tid="big-pc", cw=1280)
+pc = Br(1290, 210, 500, 580, "s5-1280-full", PROF, 246, tid="big-pc", cw=1280)
 o.append(pc.html())
 o.append(f'<div id="big-h" style="position:absolute;left:{RX0 + 700 * sc - 24:.0f}px;top:{RY - 21}px;width:48px;height:48px;border-radius:50%;background:{CSSC};color:#FFFFFF;font-size:24px;font-weight:900;line-height:48px;text-align:center;cursor:ew-resize;touch-action:none">&#8646;</div>')
-o.append(f'<p id="big-t" style="position:absolute;left:{RX0}px;top:{RY + 88}px;width:{RX1 - RX0}px;text-align:center;font-size:28px;font-weight:700;line-height:1.35;color:{INK};white-space:nowrap">동그란 손잡이를 끌어 창 폭을 바꿔 보세요</p>')
+o.append(f'<p id="big-t" style="position:absolute;left:96px;top:160px;width:1728px;font-size:28px;font-weight:700;line-height:1.35;color:{INK};white-space:nowrap">동그란 손잡이를 끌어 창 폭을 바꿔 보세요</p>')
 o.append("""<script type="text/slide-js">const h=sec.querySelector('#big-h'),t=sec.querySelector('#big-t'),P=['big-ph','big-tb','big-pc'].map(i=>sec.querySelector('#'+i));
 const X0=%d,K=%s,first=t.textContent,T=['기본 규칙만 켜져서 카드 1칸','기본 규칙 + 600px 규칙, 카드 2칸','기본 규칙 + 600px 규칙 + 900px 규칙, 카드 3칸과 aside'];
 const put=w=>{h.style.left=(X0+w*K-24)+'px';};

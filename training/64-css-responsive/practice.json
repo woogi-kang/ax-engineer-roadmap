@@ -129,7 +129,7 @@
       "part": "6 · 실제 상황",
       "title": "넓을 때만 사진 옆에 글 놓기",
       "goal": "휴대폰 모양은 사진 아래에 글이에요. 빈 @media 상자 안에 .intro { flex-direction: row; align-items: center; }를 적어 보세요. 사진 옆에 글이 나란히 서요.",
-      "code": "<style>\n  .intro {\n    display: flex;\n    flex-direction: column;\n    gap: 16px;\n  }\n  .me {\n    width: 80px;\n    height: 80px;\n    flex: none;\n    border-radius: 50%;\n    background-color: #bfd3e6;\n  }\n  @media (width >= 200px) {\n    \n  }\n</style>\n<div class=\"intro\">\n  <div class=\"me\"></div>\n  <p>안녕하세요. 김하늘이에요. 파이썬을 배우고 있어요.</p>\n</div>\n"
+      "code": "<style>\n  .intro {\n    display: flex;\n    flex-direction: column;\n    gap: 16px;\n  }\n  .me {\n    width: 80px;\n    height: 80px;\n    flex: none; /* 자리가 좁아도 줄어들지 않게 해요 */\n    border-radius: 50%;\n    background-color: #bfd3e6;\n  }\n  @media (width >= 200px) {\n    \n  }\n</style>\n<div class=\"intro\">\n  <div class=\"me\"></div>\n  <p>안녕하세요. 김하늘이에요. 파이썬을 배우고 있어요.</p>\n</div>\n"
     },
     {
       "id": "c64q",
