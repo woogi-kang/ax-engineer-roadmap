@@ -296,91 +296,6 @@
    ]
   },
   {
-   "id": "err-twice",
-   "page": 23,
-   "title": "반복 셀을 두 번 실행",
-   "part": "4 · SGDRegressor로 학습하기",
-   "steps": [
-    {
-     "cmd": "import pandas as pd\nimport matplotlib.pyplot as plt\n\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.linear_model import SGDRegressor\nfrom sklearn.metrics import mean_squared_error",
-     "out": []
-    },
-    {
-     "cmd": "import platform\n\nos_name = platform.system()\nif os_name == \"Windows\":\n    plt.rcParams[\"font.family\"] = \"Malgun Gothic\"\nelif os_name == \"Darwin\":\n    plt.rcParams[\"font.family\"] = \"AppleGothic\"\n\nplt.rcParams[\"axes.unicode_minus\"] = False",
-     "out": []
-    },
-    {
-     "cmd": "df = pd.DataFrame({\n    \"hours\": [1, 2, 3, 4, 5],\n    \"scores\": [47, 53, 65, 73, 87]\n})\n\nX = df[[\"hours\"]]\ny = df[\"scores\"]\ndf",
-     "out": [
-      "   hours  scores",
-      "0      1      47",
-      "1      2      53",
-      "2      3      65",
-      "3      4      73",
-      "4      5      87"
-     ]
-    },
-    {
-     "cmd": "sgd = SGDRegressor(\n    loss=\"squared_error\",      # 손실 함수: 오차 제곱 평균(MSE)\n    learning_rate=\"constant\",  # 학습률을 처음 값 그대로\n    eta0=0.01,                 # 학습률: 한 번에 고치는 보폭\n    shuffle=False,             # 데이터 순서를 섞지 않음\n    random_state=42            # 난수 시드\n)\nsgd",
-     "out": [
-      "SGDRegressor(learning_rate='constant', random_state=42, shuffle=False)"
-     ]
-    },
-    {
-     "cmd": "epochs = 1000\nhistory = []\n\nfor epoch in range(epochs):\n    sgd.partial_fit(X, y)\n\n    y_pred = sgd.predict(X)\n    mse = mean_squared_error(y, y_pred)\n\n    history.append({\n        \"epoch\": epoch + 1,\n        \"weight\": sgd.coef_[0],\n        \"bias\": sgd.intercept_[0],\n        \"mse\": mse\n    })\n\nhistory_df = pd.DataFrame(history)\nhistory_df",
-     "out": [
-      "     epoch     weight       bias          mse",
-      "0        1   8.455225   2.731163  1369.816039",
-      "1        2  12.813586   4.270770   515.808449",
-      "2        3  15.045308   5.190714   269.417813",
-      "3        4  16.173242   5.787904   193.744630",
-      "4        5  16.728403   6.216494   167.673523",
-      "..     ...        ...        ...          ...",
-      "995    996  10.129378  34.741070     3.250171",
-      "996    997  10.129367  34.741113     3.250168",
-      "997    998  10.129357  34.741155     3.250165",
-      "998    999  10.129346  34.741197     3.250162",
-      "999   1000  10.129335  34.741238     3.250159",
-      "",
-      "[1000 rows x 4 columns]"
-     ]
-    },
-    {
-     "cmd": "epochs = 1000\nhistory = []\n\nfor epoch in range(epochs):\n    sgd.partial_fit(X, y)\n\n    y_pred = sgd.predict(X)\n    mse = mean_squared_error(y, y_pred)\n\n    history.append({\n        \"epoch\": epoch + 1,\n        \"weight\": sgd.coef_[0],\n        \"bias\": sgd.intercept_[0],\n        \"mse\": mse\n    })\n\nhistory_df = pd.DataFrame(history)\nhistory_df",
-     "out": [
-      "     epoch     weight       bias       mse",
-      "0        1  10.129325  34.741279  3.250156",
-      "1        2  10.129314  34.741320  3.250153",
-      "2        3  10.129304  34.741360  3.250150",
-      "3        4  10.129294  34.741400  3.250147",
-      "4        5  10.129284  34.741439  3.250144",
-      "..     ...        ...        ...       ...",
-      "995    996  10.128128  34.745945  3.249819",
-      "996    997  10.128128  34.745946  3.249819",
-      "997    998  10.128128  34.745946  3.249819",
-      "998    999  10.128128  34.745946  3.249819",
-      "999   1000  10.128128  34.745946  3.249819",
-      "",
-      "[1000 rows x 4 columns]"
-     ]
-    },
-    {
-     "cmd": "history_df.head(3)",
-     "out": [
-      "   epoch     weight       bias       mse",
-      "0      1  10.129325  34.741279  3.250156",
-      "1      2  10.129314  34.741320  3.250153",
-      "2      3  10.129304  34.741360  3.250150"
-     ]
-    },
-    {
-     "cmd": "plt.figure(figsize=(10, 5))\nplt.plot(history_df[\"epoch\"], history_df[\"mse\"], color=\"blue\", label=\"학습 손실(Training Loss)\")\nplt.title(\"epoch마다 MSE가 줄어요\")\nplt.xlabel(\"Epoch\")\nplt.ylabel(\"MSE\")\nplt.grid(alpha=0.3)\nplt.legend()\nplt.show()",
-     "out": [],
-     "note": "그림이 그려져요. 그림은 슬라이드에서 봐요."
-    }
-   ]
-  },
-  {
    "id": "main-13",
    "page": 24,
    "title": "w는 지나쳤다 돌아오고, b는 천천히 올라와요",
@@ -512,6 +427,91 @@
    ]
   },
   {
+   "id": "err-twice",
+   "page": 30,
+   "title": "반복 셀을 두 번 실행",
+   "part": "5 · 오류와 함정",
+   "steps": [
+    {
+     "cmd": "import pandas as pd\nimport matplotlib.pyplot as plt\n\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.linear_model import SGDRegressor\nfrom sklearn.metrics import mean_squared_error",
+     "out": []
+    },
+    {
+     "cmd": "import platform\n\nos_name = platform.system()\nif os_name == \"Windows\":\n    plt.rcParams[\"font.family\"] = \"Malgun Gothic\"\nelif os_name == \"Darwin\":\n    plt.rcParams[\"font.family\"] = \"AppleGothic\"\n\nplt.rcParams[\"axes.unicode_minus\"] = False",
+     "out": []
+    },
+    {
+     "cmd": "df = pd.DataFrame({\n    \"hours\": [1, 2, 3, 4, 5],\n    \"scores\": [47, 53, 65, 73, 87]\n})\n\nX = df[[\"hours\"]]\ny = df[\"scores\"]\ndf",
+     "out": [
+      "   hours  scores",
+      "0      1      47",
+      "1      2      53",
+      "2      3      65",
+      "3      4      73",
+      "4      5      87"
+     ]
+    },
+    {
+     "cmd": "sgd = SGDRegressor(\n    loss=\"squared_error\",      # 손실 함수: 오차 제곱 평균(MSE)\n    learning_rate=\"constant\",  # 학습률을 처음 값 그대로\n    eta0=0.01,                 # 학습률: 한 번에 고치는 보폭\n    shuffle=False,             # 데이터 순서를 섞지 않음\n    random_state=42            # 난수 시드\n)\nsgd",
+     "out": [
+      "SGDRegressor(learning_rate='constant', random_state=42, shuffle=False)"
+     ]
+    },
+    {
+     "cmd": "epochs = 1000\nhistory = []\n\nfor epoch in range(epochs):\n    sgd.partial_fit(X, y)\n\n    y_pred = sgd.predict(X)\n    mse = mean_squared_error(y, y_pred)\n\n    history.append({\n        \"epoch\": epoch + 1,\n        \"weight\": sgd.coef_[0],\n        \"bias\": sgd.intercept_[0],\n        \"mse\": mse\n    })\n\nhistory_df = pd.DataFrame(history)\nhistory_df",
+     "out": [
+      "     epoch     weight       bias          mse",
+      "0        1   8.455225   2.731163  1369.816039",
+      "1        2  12.813586   4.270770   515.808449",
+      "2        3  15.045308   5.190714   269.417813",
+      "3        4  16.173242   5.787904   193.744630",
+      "4        5  16.728403   6.216494   167.673523",
+      "..     ...        ...        ...          ...",
+      "995    996  10.129378  34.741070     3.250171",
+      "996    997  10.129367  34.741113     3.250168",
+      "997    998  10.129357  34.741155     3.250165",
+      "998    999  10.129346  34.741197     3.250162",
+      "999   1000  10.129335  34.741238     3.250159",
+      "",
+      "[1000 rows x 4 columns]"
+     ]
+    },
+    {
+     "cmd": "epochs = 1000\nhistory = []\n\nfor epoch in range(epochs):\n    sgd.partial_fit(X, y)\n\n    y_pred = sgd.predict(X)\n    mse = mean_squared_error(y, y_pred)\n\n    history.append({\n        \"epoch\": epoch + 1,\n        \"weight\": sgd.coef_[0],\n        \"bias\": sgd.intercept_[0],\n        \"mse\": mse\n    })\n\nhistory_df = pd.DataFrame(history)\nhistory_df",
+     "out": [
+      "     epoch     weight       bias       mse",
+      "0        1  10.129325  34.741279  3.250156",
+      "1        2  10.129314  34.741320  3.250153",
+      "2        3  10.129304  34.741360  3.250150",
+      "3        4  10.129294  34.741400  3.250147",
+      "4        5  10.129284  34.741439  3.250144",
+      "..     ...        ...        ...       ...",
+      "995    996  10.128128  34.745945  3.249819",
+      "996    997  10.128128  34.745946  3.249819",
+      "997    998  10.128128  34.745946  3.249819",
+      "998    999  10.128128  34.745946  3.249819",
+      "999   1000  10.128128  34.745946  3.249819",
+      "",
+      "[1000 rows x 4 columns]"
+     ]
+    },
+    {
+     "cmd": "history_df.head(3)",
+     "out": [
+      "   epoch     weight       bias       mse",
+      "0      1  10.129325  34.741279  3.250156",
+      "1      2  10.129314  34.741320  3.250153",
+      "2      3  10.129304  34.741360  3.250150"
+     ]
+    },
+    {
+     "cmd": "plt.figure(figsize=(10, 5))\nplt.plot(history_df[\"epoch\"], history_df[\"mse\"], color=\"blue\", label=\"학습 손실(Training Loss)\")\nplt.title(\"epoch마다 MSE가 줄어요\")\nplt.xlabel(\"Epoch\")\nplt.ylabel(\"MSE\")\nplt.grid(alpha=0.3)\nplt.legend()\nplt.show()",
+     "out": [],
+     "note": "그림이 그려져요. 그림은 슬라이드에서 봐요."
+    }
+   ]
+  },
+  {
    "id": "main-15",
    "page": 31,
    "title": "MSE가 3.3 밑으로 처음 내려간 epoch는 504예요",
@@ -522,7 +522,8 @@
      "out": [
       "     epoch     weight       bias       mse",
       "503    504  10.220602  34.385449  3.299564"
-     ]
+     ],
+     "note": "30쪽처럼 반복 셀을 두 번 실행했다면 sgd를 만드는 셀과 반복 셀을 다시 실행한 다음 봐요."
     },
     {
      "cmd": "history_df[history_df[\"mse\"] < 3.5].head(1)",

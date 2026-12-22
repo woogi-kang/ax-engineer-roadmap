@@ -135,13 +135,13 @@
     "htmlSha256": "cc5bb2712cc2c599c05a3c79496a0d302cfa233e4cf9f5fdd596304fd42f7cd1"
   },
   "46-data-cleaning/data-cleaning-slides.pdf": {
-    "htmlSha256": "f7cebe826a69aecf766a12d0921de273394584461e304d22c8361e16a094acd5"
+    "htmlSha256": "78fba7424f194e7ef9159cb973afc7e5a1107923b189ddb5224a6c7c71c19807"
   },
   "47-plot-data/plot-data-slides.pdf": {
-    "htmlSha256": "3979cc7ba062b5066fbc6effb1accdb2a5a7811fe6d1e816d36b2c4e36b898ce"
+    "htmlSha256": "74e1fc0325e7e949737e4933efa20221693eff1e4cd075fb1494626364807b89"
   },
   "48-linear-regression/linear-regression-slides.pdf": {
-    "htmlSha256": "e4fbb12a8be3c2971256739d2f72cebf69c8c0738446ec3705dd1715b340240b"
+    "htmlSha256": "43f341f4c75a79077a799c7b1dc25208e195ddb06779800bac253c3749a5f96d"
   },
   "49-gradient-descent/gradient-descent-slides.pdf": {
     "htmlSha256": "df27f3ce93edd40d85d27fbe62f4ccd0e7703827dc1aa3f2e98ce69d32559e2f"
@@ -150,10 +150,10 @@
     "htmlSha256": "587976fc2f9f139bf2e1627c5500c342e9e7ebcc4072ed5c8fd4317d973f77a9"
   },
   "51-train-test-split/train-test-split-slides.pdf": {
-    "htmlSha256": "4d2101a1c9fa24e996eaedfca126c908ed6c72d271fcb81d1cc586fc44485c2e"
+    "htmlSha256": "3b1c427d5536a8a2636079077526d37538bb3ff17221e243b844d947dd073c0a"
   },
   "52-face-knn/face-knn-slides.pdf": {
-    "htmlSha256": "84bbbeb4db30aa7e1e395ad54bd926eda465493ab5afae88c4ec942f2cc40d15"
+    "htmlSha256": "b49775e8df993dc5eee2eda950a5079c1233eb4fa250090577b4fdf87d61fbf6"
   },
   "53-logistic-regression/logistic-regression-slides.pdf": {
     "htmlSha256": "c90ff05ef1611edce79f7d0389c674a6ced7d114cddf296902ec91e5220529df"

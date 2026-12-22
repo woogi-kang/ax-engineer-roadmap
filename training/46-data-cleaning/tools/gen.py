@@ -443,6 +443,7 @@ HR = [(0, 3, "male", "22.0", "7.2500", "Third", "NaN", "Southampton"), (1, 1, "f
 HW = [136, 116, 116, 92, 130, 104, 90, 196]
 TY = cbot(T, 1) + 20
 cs = {(i, 6): nan_style() for i in (0, 2, 4)}
+o.append(tag(cx(96, "df.head()") + 30, ly(T, 0), "df는 6쪽 셀에서 만들어요. 6쪽 셀을 먼저 실행해요", GRAY, None, 24))
 o.append(df("why-df", 96 + 85, TY, HC, HR, HW, fs=27, rh=74, iw=40, cs=cs))
 o.append(p(f"position:absolute;left:{96 + 85}px;top:{TY + 74 * 6 + 20}px;width:900px;font-size:24px;color:{GRAY}", "열 15개 중 8개만 옮겼어요. NaN은 값이 비어 있다는 표시예요."))
 DX = dfx(96 + 85, 40, HW, 6)
@@ -458,7 +459,7 @@ for i, (h_, n_, u_, d_, c_) in enumerate(PR):
              + p(f"font-family:{MONO};font-size:84px;font-weight:700;line-height:1.05;color:{INK}", e(n_) + (f'<span style="font-family:{SANS};font-size:34px;color:{SUB}"> {e(u_)}</span>' if u_ else ""))
              + p(f"font-size:26px;color:{SUB}", e(d_)) + '</div>')
 o.append(caption("이대로 머신러닝 모델에 넣으면 빈칸에서 멈추거나 튀는 값에 끌려가요.", 930, 3))
-W("why", o, "실제 데이터는 처음부터 깨끗하지 않아요. df.head()로 앞 다섯 줄만 봐도 deck 열에 NaN이 세 개 보여요. NaN은 값이 비어 있다는 표시예요. 표 전체로 넓히면 나이를 모르는 승객이 177명, 혼자 512를 낸 요금, 15칸이 모두 같은 행 107줄이 있어요. 머신러닝 모델은 대부분 빈칸이 있으면 학습을 못 하고, 튀는 값이 있으면 그쪽으로 끌려가요. 그래서 넣기 전에 정리해요." + REAL, ("p1", "왜 필요한가"))
+W("why", o, "실제 데이터는 처음부터 깨끗하지 않아요. df.head()로 앞 다섯 줄만 봐도 deck 열에 NaN이 세 개 보여요. NaN은 값이 비어 있다는 표시예요. 표 이름 df는 6쪽 셀에서 만들어요. 따라 칠 때는 6쪽 셀을 먼저 실행하고 이 셀을 쳐요. 표 전체로 넓히면 나이를 모르는 승객이 177명, 혼자 512를 낸 요금, 15칸이 모두 같은 행 107줄이 있어요. 머신러닝 모델은 대부분 빈칸이 있으면 학습을 못 하고, 튀는 값이 있으면 그쪽으로 끌려가요. 그래서 넣기 전에 정리해요." + REAL, ("p1", "왜 필요한가"))
 
 o = [sec("big")] + head(EB1, "훑기, 빈칸, 튀는 값, 중복, 그래프 순서로 정리해요", K1)
 ST5 = [("훑어보기", "info()\ndescribe()", K2, "2"), ("빈칸 채우기", "isnull()\nfillna()", K3, "2, 3"), ("튀는 값", "quantile()\nIQR", K4, "4"), ("중복 찾기", "duplicated()", K5, "4"), ("그래프", "ax.hist()", K6, "5")]
@@ -711,7 +712,7 @@ CFS[0] = 28
 o += cell({"id": "c-emb0", "lines": ['df.loc[df["embark_town"].isnull(), ["embarked", "embark_town"]]'], "n": 11}, 96, T, 1728)
 ET = cbot(T, 1) + 16
 o.append(df("emb-df", 96 + 85, ET, ["embarked", "embark_town"], [("NaN", "NaN"), ("NaN", "NaN")], [170, 210], fs=28, rh=56, idx=[61, 829], iw=80, cs={(i, j): nan_style() for i in range(2) for j in range(2)}))
-o.append(tag(96 + 85 + 80 + 380 + 40, ET + 56 * 2, "빈칸이 같은 두 행이에요 (채우기 전)", GRAY, None, 26))
+o.append(tag(96 + 85 + 80 + 380 + 40, ET + 56 * 2, "14쪽에서 채우기 전에 본 두 행이에요. 지금 치면 빈 표가 나와요", GRAY, None, 26))
 T2 = 520
 EM = ['df.loc[:, "embarked"] = df["embark_town"].str[0]', 'df[["embarked", "embark_town"]].isnull().sum()']
 o += cell({"id": "c-emb", "lines": EM, "n": 14, "out": ["embarked       0", "embark_town    0", "dtype: int64"]}, 96, T2, 1000, sel="c-emb")
@@ -724,7 +725,7 @@ for k, (town, ch) in enumerate([("Southampton", "S"), ("Cherbourg", "C"), ("Quee
     o.append(arrow(60, "#C9CED8", fade(2), f"position:absolute;left:{LX + 300}px;top:{y + 30}px"))
     o.append(vbox(LX + 400, y, 90, 90, ch, K3, K3BG, 38, fly(2, f"ch-{k}", DELAY(k * 120))))
 o.append(label(LX, 500, ".str[0]: 글자마다 0번 칸", K3, 28, rise(2)))
-W("embarked", o, "embarked와 embark_town은 같은 정보를 다르게 적은 열이에요. 위 셀처럼 두 열은 61번과 829번 행이 똑같이 비어 있었어요. embark_town은 앞 장에서 채웠으니 그 첫 글자를 따오면 embarked도 채워져요. .str은 글자 열의 값마다 글자 기능을 쓰게 해 주고, [0]은 파이썬 프로그래밍 2강의 문자열 인덱스처럼 0번 글자예요. Southampton은 S, Cherbourg는 C, Queenstown은 Q가 돼요. 다시 세어 보면 두 열 모두 빈칸이 0이에요." + REAL)
+W("embarked", o, "embarked와 embark_town은 같은 정보를 다르게 적은 열이에요. 위 셀은 14쪽에서 채우기 전에 실행한 결과예요. 두 열은 61번과 829번 행이 똑같이 비어 있었어요. 14쪽 셀까지 실행한 노트북에서 치면 비어 있는 행이 없어서 빈 표가 나와요. embark_town은 앞 장에서 채웠으니 그 첫 글자를 따오면 embarked도 채워져요. .str은 글자 열의 값마다 글자 기능을 쓰게 해 주고, [0]은 파이썬 프로그래밍 2강의 문자열 인덱스처럼 0번 글자예요. Southampton은 S, Cherbourg는 C, Queenstown은 Q가 돼요. 다시 세어 보면 두 열 모두 빈칸이 0이에요." + REAL)
 
 o = [sec("deck")] + head(EB3, "category 열은 칸을 먼저 늘리고 채워요", K3)
 T = 196
@@ -812,7 +813,7 @@ OL = ['outliers = df[(df["fare"] < lower) | (df["fare"] > upper)]', 'print("튀�
 o += cell({"id": "c-ol", "lines": OL, "n": 19, "out": ["튀는 요금: 116 명"]}, 96, T, 1728, sel="c-ol")
 bx = cx(96, 'outliers = df[(df["fare"] < lower) ')
 o.append(box(1, bx - 8, ly(T, 0) - LH() / 2 - 2, tw("|") + 16, LH() + 4, K4, 4, 6))
-o.append(tag(cx(96, OL[0]) + 40, ly(T, 0), "둘 중 하나만 맞아도 골라요 (45는 &)", K4, 1, 26))
+o.append(tag(cx(96, OL[0]) + 40, ly(T, 0), "둘 중 하나만 맞아도 골라요 (1강은 &)", K4, 1, 26))
 OT = oy(T, 3, 0) + 60
 OW = [130, 230, 170]
 o.append(df("ol-df", 96 + 85, OT, ["pclass", "age", "fare"], [(1, "38.000000", "71.2833"), (1, "19.000000", "263.0000"), (1, "29.699118", "146.5208"), (1, "28.000000", "82.1708"), (1, "49.000000", "76.7292")],

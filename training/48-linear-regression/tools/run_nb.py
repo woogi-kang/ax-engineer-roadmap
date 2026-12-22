@@ -180,7 +180,8 @@ run(CORE + ['y_pred = model.predict(X)', METRIC.split("\n")[0], NORMAL, CASES_BU
 print("=== e-order: 인자 순서를 바꾸면", flush=True)
 run(CORE + ['y_pred = model.predict(X)', METRIC.split("\n")[0],
             '''print("MAE", mean_absolute_error(y, y_pred), mean_absolute_error(y_pred, y))
-print("R2 ", r2_score(y, y_pred), r2_score(y_pred, y))'''])
+print("R2 ", r2_score(y, y_pred), r2_score(y_pred, y))''',
+            METRIC.split("\n\n")[1]])
 
 print("=== x-normal: 특이 매물 빼고 다시 학습", flush=True)
 run(CORE + [NORMAL.replace('\nprint("특이 매물:", special)\nprint("정상 매물:", normal.sum())', ''),

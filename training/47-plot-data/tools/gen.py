@@ -580,8 +580,9 @@ for k, (w_, h_, t_, x0) in enumerate([(6, 5, "(6, 5) 선 그래프", 96), (8, 5,
     o.append(f'<div data-build-in="rise order 3"{DELAY(k * 120)} style="position:absolute;left:{x0}px;top:{y0}px;width:{w_ * S_}px;height:{h_ * S_}px;border-radius:8px;border:3px solid {K2 if k == 0 else "#C9CED8"};background:#FFFFFF">'
              + f'<div style="position:absolute;left:12%;top:10%;width:80%;height:76%;border:2px dashed {"#9AA0AB"}"></div></div>')
     o.append(p(f"position:absolute;left:{x0}px;top:{y0 + h_ * S_ + 16}px;width:{w_ * S_ + 60}px;font-family:{MONO};font-size:26px;font-weight:700;color:{K2 if k == 0 else GRAY};white-space:nowrap", e(t_), rise(3) + DELAY(k * 120)))
-o.append(note(96, 930, 1728, "바깥 실선이 fig, 안쪽 점선이 ax예요. 1인치가 100픽셀이라 (6, 5)는 600×500 그림이에요.", INK, 30, fade(4)))
-W("subplots", o, "plt.subplots는 그림판 fig와 그래프 칸 ax를 한 번에 만들어 두 개를 돌려줘요. 파이썬 프로그래밍 8강에서 배운 x, y = 함수()처럼 왼쪽에 이름 두 개를 적어 받아요. figsize는 그림 크기예요. 괄호 안 앞이 가로, 뒤가 세로이고 단위는 인치예요. 노트북은 1인치를 100픽셀로 그려서 (6, 5)는 가로 600, 세로 500 픽셀이에요. 수업 셀 출력의 Figure size 600x500이 이 숫자예요. 수업에서는 선 그래프에 (6, 5), 오피스텔 산점도에 (8, 5), 미국 집값에 (6, 3)을 썼어요. 크기는 보기 좋게 고르면 돼요.")
+o.append(note(96, 890, 1728, "바깥 실선이 fig, 안쪽 점선이 ax예요. 1인치가 100픽셀이라 (6, 5)는 600×500 그림이에요.", INK, 30, fade(4)))
+o.append(note(96, 955, 1728, "새 셀에 이 줄만 적어 두고 아직 실행하지 않아요. 11쪽과 12쪽의 줄을 바로 아래에 이어 적어요.", K2, 28))
+W("subplots", o, "plt.subplots는 그림판 fig와 그래프 칸 ax를 한 번에 만들어 두 개를 돌려줘요. 파이썬 프로그래밍 8강에서 배운 x, y = 함수()처럼 왼쪽에 이름 두 개를 적어 받아요. figsize는 그림 크기예요. 괄호 안 앞이 가로, 뒤가 세로이고 단위는 인치예요. 노트북은 1인치를 100픽셀로 그려서 (6, 5)는 가로 600, 세로 500 픽셀이에요. 수업 셀 출력의 Figure size 600x500이 이 숫자예요. 이 줄은 선 그래프 셀의 첫 줄이에요. 새 셀에 적어 두고, 11쪽과 12쪽의 줄까지 이어 적은 다음 한 번에 실행해요. 수업에서는 선 그래프에 (6, 5), 오피스텔 산점도에 (8, 5), 미국 집값에 (6, 3)을 썼어요. 크기는 보기 좋게 고르면 돼요.")
 
 o = [sec("plot")] + head(EB2, "ax.plot(x, y, marker, label): 자리마다 하는 일이 달라요", K2)
 o.append(strip_code(96, 200, 1728, 130, [("ax.plot(", W_, None), ("months", "#9DC3F2", None), (", ", W_, None), ("sales", "#F2A7CF", None), (", ", W_, None), ('marker="o"', CF, None), (", ", W_, None), ('label="매출"', "#F2C46D", None), (")", W_, None)], 44))
@@ -605,24 +606,28 @@ for k, (t_, kind) in enumerate(MK):
              + p(f"font-family:{MONO};font-size:26px;font-weight:700;color:{INK}", e(t_)) + '</div>')
 o.append(note(MKX, 600, 640, "marker를 안 적으면 점 없이 선만 그려요(8쪽의 가장 짧은 그래프).", GRAY, 24, rise(3)))
 o.append(note(96, 850, 1728, "앞 두 자리는 이름 없이 순서로, 뒤 두 자리는 이름=값으로 넣어요(파이썬 프로그래밍 9강의 키워드 인자). 그래서 marker와 label은 순서를 바꿔 적어도 돼요.", INK, 28, fade(5)))
-W("plot", o, "ax.plot의 괄호 안 네 자리를 하나씩 봐요. 첫째 자리는 가로축에 놓을 값, 둘째 자리는 세로축에 놓을 값이에요. 이 둘은 이름 없이 순서로 넣어서 바꾸면 그래프가 옆으로 누워요. marker는 점 모양이에요. 동그라미 o, 네모 s, 세모 ^, 엑스 x 같은 글자를 넣어요. label은 이 선의 이름이에요. 범례에 쓰려고 미리 붙여 두는 이름이라 legend를 부르기 전에는 화면에 안 나와요. 뒤 두 자리는 파이썬 프로그래밍 9강에서 배운 키워드 인자라서 서로 순서를 바꿔도 돼요.")
+o.append(note(96, 955, 1728, "10쪽 줄 바로 아래에 이어 적어요. months와 sales는 8쪽 셀에서 만들었어요. 실행은 12쪽에서 해요.", K2, 28))
+W("plot", o, "ax.plot의 괄호 안 네 자리를 하나씩 봐요. 첫째 자리는 가로축에 놓을 값, 둘째 자리는 세로축에 놓을 값이에요. 이 둘은 이름 없이 순서로 넣어서 바꾸면 그래프가 옆으로 누워요. marker는 점 모양이에요. 동그라미 o, 네모 s, 세모 ^, 엑스 x 같은 글자를 넣어요. label은 이 선의 이름이에요. 범례에 쓰려고 미리 붙여 두는 이름이라 legend를 부르기 전에는 화면에 안 나와요. 뒤 두 자리는 파이썬 프로그래밍 9강에서 배운 키워드 인자라서 서로 순서를 바꿔도 돼요. 이 줄은 10쪽 줄과 같은 셀에 이어 적어요. months와 sales는 8쪽 셀에서 만든 리스트예요.")
 
 o = [sec("legend")] + head(EB2, "set_으로 이름을 붙이고, legend()로 범례를 켜요", K2)
-CFS[0] = 28
-LG = ['ax.set_title("My Mall 월 매출")', 'ax.set_xlabel("월")', 'ax.set_ylabel("매출(만원)")', "ax.legend()", "plt.show()"]
-o += cell({"id": "c-lg", "lines": LG, "n": 3}, 96, 210, 860, sel="c-lg")
+CFS[0] = 26
+LG = ['fig, ax = plt.subplots(figsize=(6, 5))', 'ax.plot(months, sales, marker="o", label="매출")', 'ax.set_title("My Mall 월 매출")', 'ax.set_xlabel("월")', 'ax.set_ylabel("매출(만원)")', "ax.legend()", "plt.show()"]
+o += cell({"id": "c-lg", "lines": LG, "n": 3}, 96, 190, 1040, sel="c-lg")
+for i in range(2):
+    o.append(tag(cx(96, LG[i]) + 30, ly(190, i), f"{10 + i}쪽", GRAY, None, 24))
 for i, (t_, c_) in enumerate([("그래프 위 제목", K2), ("가로축 아래 이름", K1), ("세로축 왼쪽 이름", K1), ("label을 모아 범례 상자로", K4)]):
-    o.append(tag(cx(96, LG[i]) + 30, ly(210, i), t_, c_, 1 if i < 3 else 2, 24))
-IW2, IY2 = 520, 480
+    o.append(tag(cx(96, LG[i + 2]) + 30, ly(190, i + 2), t_, c_, 1 if i < 3 else 2, 24))
+o.append(note(1190, 200, 634, "10쪽과 11쪽의 줄까지 모두 한 셀이에요. 여기까지 적고 실행해요. months와 sales는 8쪽 셀에서 만들었어요.", INK, 28))
+IW2, IY2 = 480, 504
 o.append(img(96, IY2, IW2, "nolegend-1.png", rise(3), "lg-no"))
-o.append(img(676, IY2, IW2, "main-1.png", rise(3), "lg-yes"))
+o.append(img(636, IY2, IW2, "main-1.png", rise(3), "lg-yes"))
 o.append(p(f"position:absolute;left:96px;top:{IY2 + IW2 * 941 / 1079 + 14:.0f}px;width:{IW2}px;text-align:center;font-family:{MONO};font-size:26px;font-weight:700;color:{GRAY}", "legend() 없음", rise(3)))
-o.append(p(f"position:absolute;left:676px;top:{IY2 + IW2 * 941 / 1079 + 14:.0f}px;width:{IW2}px;text-align:center;font-family:{MONO};font-size:26px;font-weight:700;color:{K4}", "legend() 있음", rise(3)))
+o.append(p(f"position:absolute;left:636px;top:{IY2 + IW2 * 941 / 1079 + 14:.0f}px;width:{IW2}px;text-align:center;font-family:{MONO};font-size:26px;font-weight:700;color:{K4}", "legend() 있음", rise(3)))
 LS = IW2 / 1079
-o.append(ring(4, 676 + 135 * LS, IY2 + 70 * LS, 175 * LS, 70 * LS, K4, 5))
-o.append(note(1270, IY2 + 20, 554, "label을 적었는데 범례가 없다면 legend()를 빠뜨린 거예요.", INK, 32, fade(5)))
-o.append(note(1270, IY2 + 200, 554, "set_은 '정하다'라는 뜻이에요. 넣는 글자는 큰따옴표 안에 적어요.", GRAY, 26, fade(1)))
-W("legend", o, "그래프 칸 ax에 이름을 붙이는 명령은 set_으로 시작해요. set_title은 위 제목, set_xlabel은 가로축 이름, set_ylabel은 세로축 이름이에요. 넣는 값은 화면에 보일 글자라서 큰따옴표로 감싸요. legend는 앞에서 붙인 label들을 모아 범례 상자를 그려요. 아래 두 그림은 legend 한 줄만 다른 셀의 결과예요. label을 적어도 legend를 부르지 않으면 범례가 안 나와요. 선이 하나일 때는 범례를 빼도 되지만, 6파트처럼 선이 둘 이상이면 꼭 켜요." + REAL)
+o.append(ring(4, 636 + 135 * LS, IY2 + 70 * LS, 175 * LS, 70 * LS, K4, 5))
+o.append(note(1190, IY2 + 20, 634, "label을 적었는데 범례가 없다면 legend()를 빠뜨린 거예요.", INK, 32, fade(5)))
+o.append(note(1190, IY2 + 200, 634, "set_은 '정하다'라는 뜻이에요. 넣는 글자는 큰따옴표 안에 적어요.", GRAY, 26, fade(1)))
+W("legend", o, "10쪽의 fig, ax 줄부터 plt.show까지 모두 한 셀이에요. 셀을 셋으로 나눠 치면 10쪽 셀에서 빈 칸만 그려지고, 12쪽 셀에서는 그래프가 안 나와요. 그래프 칸 ax에 이름을 붙이는 명령은 set_으로 시작해요. set_title은 위 제목, set_xlabel은 가로축 이름, set_ylabel은 세로축 이름이에요. 넣는 값은 화면에 보일 글자라서 큰따옴표로 감싸요. legend는 앞에서 붙인 label들을 모아 범례 상자를 그려요. 아래 두 그림은 legend 한 줄만 다른 셀의 결과예요. label을 적어도 legend를 부르지 않으면 범례가 안 나와요. 선이 하나일 때는 범례를 빼도 되지만, 6파트처럼 선이 둘 이상이면 꼭 켜요." + REAL)
 
 o = [sec("styles")] + head(EB2, "plt.으로 바로 그리기와 ax.로 그리기, 두 방식은 결과가 같아요", K2)
 STY = [("plt.figure(figsize=(8, 5))", "fig, ax = plt.subplots(figsize=(8, 5))"), ("plt.scatter(x, y)", "ax.scatter(x, y)"), ("plt.plot(x, y)", "ax.plot(x, y)"),

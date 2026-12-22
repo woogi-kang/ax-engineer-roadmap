@@ -995,7 +995,7 @@ for u in [-2, -1, 0, 1, 2]:
     o.append(label(AX1 + (u + 2) * s1 - 12, RY + 358, str(u), GRAY, 24, fade(3)))
 o.append(note(1400, RY + 60, 420, "describe()로 보면 std가 1.08로 나와요. 7로 나누지 않고 6(7 - 1)으로 나누는 방법이라서예요. 둘 다 맞아요.", SUB, 26, fade(4)))
 o.append(caption("세 열이 같은 자 위에 올라왔어요. 이제 같은 보폭으로 고쳐도 돼요.", 950, 5))
-W("check", o, "바꾼 학습용 표가 정말 평균 0, 표준편차 1인지 확인해요. X_train_scaled는 NumPy 배열이라서 데이터 분석 1강에서 본 mean을 쓸 수 있어요. axis=0은 위아래 방향, 곧 열마다 계산하라는 뜻이에요. 빼면 9칸 전체의 평균 하나가 나와요. 세 열 모두 평균 0, 표준편차 1이에요. 아래 막대처럼 세 열이 비슷한 범위에 모였어요. scaled_df에 describe를 쓰면 std가 1.08로 나와요. pandas의 std는 개수에서 1을 뺀 6으로 나누고, StandardScaler는 7로 나눠서 생기는 차이예요. 둘 다 맞는 계산이니 신경 쓰지 않아도 돼요. 이 셀은 이해를 도우려고 더했어요." + REAL)
+W("check", o, "바꾼 학습용 표가 정말 평균 0, 표준편차 1인지 확인해요. X_train_scaled는 NumPy 배열이라서 데이터 분석 1강에서 본 mean을 쓸 수 있어요. axis=0은 위아래 방향, 곧 열마다 계산하라는 뜻이에요. 빼면 21칸 전체의 평균 하나가 나와요. 세 열 모두 평균 0, 표준편차 1이에요. 아래 막대처럼 세 열이 비슷한 범위에 모였어요. scaled_df에 describe를 쓰면 std가 1.08로 나와요. pandas의 std는 개수에서 1을 뺀 6으로 나누고, StandardScaler는 7로 나눠서 생기는 차이예요. 둘 다 맞는 계산이니 신경 쓰지 않아도 돼요. 이 셀은 이해를 도우려고 더했어요." + REAL)
 
 # ---------- part 4 ----------
 o = [sec("sgd")] + head(EB4, "크기를 맞춘 표로 SGD를 학습하면 채점용 R²가 0.95예요", K4)
@@ -1060,18 +1060,19 @@ W("curve", o, "수업 셀 58이에요. 그래프 칸 하나에 plot을 세 번 �
 
 o = [sec("barh")] + head(EB4, "가로 막대로 기울기 비교: 크기를 맞춰야 나란히 볼 수 있어요", K4)
 BP = [("plt.barh(", W_), ('coef_df["feature"]', "#9CC2F5"), (", ", W_), ('coef_df["weight"]', "#F2C46D"), (", ", W_), ('color="blue"', "#C7B5F5"), (")", W_)]
-o.append(strip_parts(96, 196, 1728, 100, BP, 36))
-xs, _ = sline(96, 196, BP, 36)
+BP0 = [('coef_df = pd.DataFrame({"feature": ', W_), ("features", "#9CC2F5"), (', "weight": ', W_), ("sgd_curve.coef_", "#F2C46D"), ("})", W_)]
+o.append(strip(96, 186, 1728, 150, [seg(BP0, 36), seg(BP, 36)]))
+xs, _ = sline(96, 186, BP, 36)
 for k, (i, t_, c_) in enumerate([(1, "막대 이름 (세로로 늘어서요)", CS), (3, "막대 길이", OR), (5, "막대 색", PUR)]):
-    o.append(lead_down(1 + k, xs[i] + tw(BP[i][0], 36) / 2, 280, 320, c_, t_, 24))
-IW = 760
-o.append(label(96, 400, "LinearRegression, 원래 단위", SUB, 26, fade(4)))
-o.append(img(96, 444, IW, "main-4.png", fade(4), tid="im-raw"))
-o.append(label(960, 400, "SGD 500 epoch, 크기를 맞춘 열", K4, 26, fade(5)))
-o.append(img(960, 444, IW, "main-3.png", fade(5), tid="im-sc"))
+    o.append(lead_down(1 + k, xs[i] + tw(BP[i][0], 36) / 2, 316, 352, c_, t_, 24))
+IW = 730
+o.append(label(96, 416, "LinearRegression, 원래 단위", SUB, 26, fade(4)))
+o.append(img(96, 460, IW, "main-4.png", fade(4), tid="im-raw"))
+o.append(label(960, 416, "SGD 500 epoch, 크기를 맞춘 열", K4, 26, fade(5)))
+o.append(img(960, 460, IW, "main-3.png", fade(5), tid="im-sc"))
 o.append(grow(6, "im-sc"))
 o.append(caption("푼 문제 수: 0.41(문제 1개에) → 3.29(표준편차 7.89개에). 같은 자로 재야 막대를 비교할 수 있어요.", 950, 6))
-W("barh", o, "기울기를 가로 막대로 비교해 봐요. barh는 가로 막대 그래프를 그려요. 첫째 칸은 막대 이름, 둘째 칸은 막대 길이, color는 색이에요. coef_df는 열 이름과 기울기를 데이터 분석 1강처럼 딕셔너리로 묶은 표예요. 왼쪽은 크기를 안 맞춘 LinearRegression의 기울기예요. 푼 문제 수는 0.41로 아주 작아 보여요. 문제 1개당 0.41점이라서 그래요. 오른쪽은 크기를 맞춘 SGD의 기울기예요. 이번에는 푼 문제 수가 3.29로 수면 시간과 비슷해요. 표준편차 하나, 곧 문제 7.89개만큼 늘 때 3.29점이라는 뜻이에요. 크기를 맞춰야 같은 자로 잰 기울기가 돼서 막대를 나란히 비교할 수 있어요. 오른쪽 그래프는 500 epoch를 마친 sgd_curve로 그려서, 21쪽의 197 epoch 숫자와 조금 달라요. 이 장의 두 그래프는 이해를 도우려고 더했어요." + IMGN)
+W("barh", o, "기울기를 가로 막대로 비교해 봐요. barh는 가로 막대 그래프를 그려요. 첫째 칸은 막대 이름, 둘째 칸은 막대 길이, color는 색이에요. coef_df는 열 이름과 기울기를 데이터 분석 1강처럼 딕셔너리로 묶은 표예요. 두 줄을 한 셀에 적으면 오른쪽 파란 막대가 나와요. 왼쪽은 크기를 안 맞춘 LinearRegression의 기울기예요. sgd_curve.coef_ 자리에 13쪽에서 만든 test_model.coef_를 넣어 그렸어요. 푼 문제 수는 0.41로 아주 작아 보여요. 문제 1개당 0.41점이라서 그래요. 오른쪽은 크기를 맞춘 SGD의 기울기예요. 이번에는 푼 문제 수가 3.29로 수면 시간과 비슷해요. 표준편차 하나, 곧 문제 7.89개만큼 늘 때 3.29점이라는 뜻이에요. 크기를 맞춰야 같은 자로 잰 기울기가 돼서 막대를 나란히 비교할 수 있어요. 오른쪽 그래프는 500 epoch를 마친 sgd_curve로 그려서, 21쪽의 197 epoch 숫자와 조금 달라요. 이 장의 두 그래프는 이해를 도우려고 더했어요." + IMGN)
 
 o = [sec("vs")] + head(EB4, "LinearRegression과 SGDRegressor 나란히 보기", K4)
 VR = [("찾는 방법", "공식으로 한 번에 계산", "조금씩 고쳐 가며 (경사 하강법)"), ("스케일링", "없어도 돼요", "꼭 해요"), ("fit에 넣는 표", "X_train", "X_train_scaled"),
