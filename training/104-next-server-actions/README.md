@@ -68,9 +68,7 @@
 
 ### 가장 작은 메뉴 추가 폼은 어떻게 생겼나요?
 
-파일 세 개가 한 묶음이에요. 전체 코드는 실습 3~5에 있어요. `data/menus.ts`는 `fetch` 대신 `readFile`로 `data/menus.json`을 읽고, 쓰는 함수 `addMenu`가 하나 늘어요. `app/admin/actions.ts`의 `createMenu`는 폼 값을 받아 `addMenu`와 `updateTag("menus")`를 불러요. `app/admin/page.tsx`는 `<form action={createMenu}>`와 메뉴 목록을 그려요.
-
-`getMenus()`는 이름도 태그(`menus`)도 10강과 같아서 `/menu`, `/menu/[id]`, `/api/menus`는 한 줄도 안 고쳐요. `createMenu`는 `async`이고 파일 맨 위에 `"use server";`가 있어요. 이 두 가지가 Server Action의 조건이에요. 바닐라라떼, 5800을 넣고 누르면 개발 서버 터미널에 이렇게 찍혀요.
+파일 세 개가 한 묶음이에요. 전체 코드는 실습 3~5에 있어요. `data/menus.ts`는 `fetch` 대신 `readFile`로 `data/menus.json`을 읽고, 쓰는 함수 `addMenu`가 하나 늘어요. `app/admin/actions.ts`의 `createMenu`는 폼 값을 받아 `addMenu`와 `updateTag("menus")`를 불러요. `app/admin/page.tsx`는 `<form action={createMenu}>`와 메뉴 목록을 그려요. `getMenus()`는 이름도 태그(`menus`)도 10강과 같아서 `/menu`, `/menu/[id]`, `/api/menus`는 한 줄도 안 고쳐요. `createMenu`는 `async`이고 파일 맨 위에 `"use server";`가 있어요. 이 두 가지가 Server Action의 조건이에요. 바닐라라떼, 5800을 넣고 누르면 개발 서버 터미널에 이렇게 찍혀요.
 
 ```
  GET /admin 200 in 71ms (next.js: 18ms, application-code: 53ms)
@@ -80,7 +78,7 @@ menus.json에서 메뉴를 읽어요
   └─ ƒ createMenu({}) in 4ms app/admin/actions.ts
 ```
 
-따로 주소를 만들지 않았는데 지금 페이지 주소로 POST가 갔어요. 그 아래 `└─ ƒ createMenu` 줄은 어떤 Server Action이 얼마나 걸렸는지 알려 줘요. 회색 `Cache`가 없는 `menus.json에서 메뉴를 읽어요`는 메모를 버리고 파일을 진짜로 다시 읽은 줄이에요. 목록 맨 아래에 `바닐라라떼 5800원`이 생기고 파일 끝에 `"id": 5` 칸이 붙어요. `JSON.stringify(..., null, 2)`로 다시 써서 한 줄이던 메뉴가 칸마다 줄이 바뀌지만 내용은 같아요.
+따로 주소를 만들지 않았는데 지금 페이지 주소로 POST가 갔어요. 회색 `Cache`가 없는 `menus.json에서 메뉴를 읽어요`는 메모를 버리고 파일을 진짜로 다시 읽은 줄이에요. 목록 맨 아래에 `바닐라라떼 5800원`이 생기고 파일 끝에 `"id": 5` 칸이 붙어요. `JSON.stringify(..., null, 2)`로 다시 써서 한 줄이던 메뉴가 칸마다 줄이 바뀌지만 내용은 같아요.
 
 ### HTML과 CSS 5강의 폼과 무엇이 달라졌나요?
 
@@ -97,13 +95,23 @@ menus.json에서 메뉴를 읽어요
 
 ### 저장했는데 왜 목록에 안 보이나요?
 
-`updateTag("menus")` 줄을 지우고 같은 메뉴를 넣으면, 파일에는 5번이 들어가는데 `/admin` 목록은 녹차에서 끝나요. 새로고침해도 그대로예요. 개발 서버 터미널에도 메뉴를 읽은 줄은 ` Cache  menus.json에서 메뉴를 읽어요`뿐이에요. 파일을 다시 읽지 않았어요. 7강에서 `getMenus()`에 `"use cache"`와 `cacheLife("hours")`를 달았으니 Next 서버는 처음 읽은 메뉴 네 개를 한 시간 동안 꺼내 써요. 파일이 바뀐 것은 몰라요. `updateTag("menus")`를 다시 넣으면 그 메모를 버려서 `/admin`, `/menu`, `/menu/5`, `/api/menus`가 같이 새 메뉴를 보여요.
+메뉴 목록은 세 곳에 있어요. 메뉴가 네 개일 때 바닐라라떼를 넣고, `createMenu`가 한 줄 돌 때마다 몇 개인지 셌어요.
+
+| 차례 | 하는 일 | `menus.json` | 서버의 메모 | 브라우저 화면 |
+| --- | --- | --- | --- | --- |
+| 1 | 브라우저가 `POST /admin`을 보내고, `createMenu`가 이름과 가격을 꺼내요 | 4개 | 4개 | 4개 |
+| 2 | `addMenu`가 파일에 써요 | 5개 | 4개 | 4개 |
+| 3 | `updateTag("menus")`가 메모를 버려요 | 5개 | 없음 | 4개 |
+| 4 | 서버가 파일을 다시 읽어 응답에 실을 목록을 그려요 | 5개 | 5개 | 4개 |
+| 5 | 브라우저가 응답을 받아 목록을 바꿔요 | 5개 | 5개 | 5개 |
+
+`updateTag("menus")` 줄을 지우면 3번이 없어져요. 서버는 4번에서 옛 메모 네 개로 목록을 그려요. 그래서 파일에는 5번이 들어가는데 `/admin` 목록은 녹차에서 끝나고, 새로고침해도 그대로예요. 개발 서버 터미널에도 메뉴를 읽은 줄은 ` Cache  menus.json에서 메뉴를 읽어요`뿐이에요. 7강에서 `getMenus()`에 `"use cache"`와 `cacheLife("hours")`를 달았으니 Next 서버는 처음 읽은 메뉴 네 개를 한 시간 동안 꺼내 써요. 파일이 바뀐 것은 몰라요. `updateTag("menus")`를 다시 넣으면 그 메모를 버려서 `/admin`, `/menu`, `/menu/5`, `/api/menus`가 같이 새 메뉴를 보여요.
 
 7강의 `revalidateTag("menus", "max")`는 다음 손님에게 옛 메모를 먼저 주고 뒤에서 새로 받지만, `updateTag`는 새로 읽을 때까지 기다리고 지금 화면도 같은 응답에서 바꿔요. 그래서 방금 넣은 사람이 바로 봐야 하는 Server Action에서만 써요.
 
 ### refresh()와 revalidatePath는 무엇이 다른가요?
 
-`createMenu` 끝 줄만 바꿔 `npm run build`, `npm start`로 띄우고, 메뉴를 하나 넣은 뒤 세 주소를 다시 열어 바닐라라떼가 보이는지 셌어요(`tools/compare.sh`).
+`createMenu` 끝 줄만 바꿔 `npm run build`, `npm start`로 띄우고, 메뉴를 하나 넣은 뒤 세 주소를 다시 열어 바닐라라떼가 보이는지 셌어요.
 
 | 끝 줄 | `/admin` | `/menu` | `/api/menus` | `menus.json` |
 | --- | --- | --- | --- | --- |
@@ -113,10 +121,8 @@ menus.json에서 메뉴를 읽어요
 | `updateTag("menus")` | 1 | 1 | 1 | 1 |
 
 - `refresh()`는 메모는 두고 지금 화면만 다시 그려요. 그래서 옛 메뉴예요. 캐시를 쓰지 않는 값(예: 매번 받는 대기 번호)이 바뀌었을 때 써요.
-- `revalidatePath("/admin")`은 그 주소 하나의 메모만 버려요. 같은 메뉴를 쓰는 `/menu`와 `/api/menus`는 옛 목록이에요.
-- `updateTag("menus")`는 태그를 단 메모를 모두 버려요. 여러 페이지가 같이 쓰는 메뉴에는 태그가 맞아요.
-
-`npm run dev`에서는 메모를 한 벌만 써서 `revalidatePath("/admin")` 뒤에 `/menu`도 바뀌어 보일 수 있어요. 차이는 build와 start에서 분명하게 보여요.
+- `revalidatePath("/admin")`은 그 주소 하나의 메모만 버려요. 여러 페이지가 같이 쓰는 메뉴에는 `updateTag("menus")`가 맞아요.
+- `npm run dev`에서는 메모를 한 벌만 써서 `revalidatePath("/admin")` 뒤에 `/menu`도 바뀌어 보일 수 있어요. 차이는 build와 start에서 분명하게 보여요.
 
 ### 넣은 뒤 다른 페이지로 보내려면요?
 
@@ -138,15 +144,11 @@ redirect(`/menu/${menu.id}`); // JavaScript 없이 보내면 응답: HTTP/1.1 30
 
 ### Route Handler와는 무엇이 다른가요?
 
-Route Handler는 내가 정한 주소(`/api/menus`)로 데이터를 돌려줘요. Server Action은 주소를 따로 만들지 않아요. 폼이 지금 페이지로 POST를 보내고 다시 그린 화면을 받아요(24쪽 표).
-
-같은 앱의 폼에서 데이터를 바꿀 때는 Server Action을 써요. 다른 프로그램이 부를 쓰기 주소가 필요하면 14강에서 Route Handler로 만들어요.
+Route Handler는 내가 정한 주소(`/api/menus`)로 데이터를 돌려줘요. Server Action은 주소를 따로 만들지 않아요. 폼이 지금 페이지로 POST를 보내고 다시 그린 화면을 받아요(24쪽 표). 같은 앱의 폼에서 데이터를 바꿀 때는 Server Action을 써요. 다른 프로그램이 부를 쓰기 주소가 필요하면 14강에서 Route Handler로 만들어요.
 
 ### 실제 상황
 
-메뉴 줄의 관리 링크로 `/admin`을 열고 바닐라라떼를 넣으면 같은 `getMenus()`와 `menus` 태그를 쓰는 화면이 한 번에 바뀌어요. `/menu`에는 `new.jpg` 사진이 붙은 카드가 생기고(공지는 그대로 파이썬 서버에서), `/menu/5`의 탭 제목은 `바닐라라떼 | 우리 카페`, `/kiosk`가 받는 `/api/menus`에도 바닐라라떼가 들어 있어요.
-
-`npm run build`의 Route 표에는 `/admin`이 10강에서 본 ○ `1h 1d`로 생겨요. build 때 만든 목록을 한 시간 동안 쓰지만, 메뉴를 넣으면 `updateTag("menus")`가 메모를 버려서 바로 바뀌어요.
+메뉴 줄의 관리 링크로 `/admin`을 열고 바닐라라떼를 넣으면 같은 `getMenus()`와 `menus` 태그를 쓰는 화면이 한 번에 바뀌어요. `/menu`에는 `new.jpg` 사진이 붙은 카드가 생기고(공지는 그대로 파이썬 서버에서), `/menu/5`의 탭 제목은 `바닐라라떼 | 우리 카페`, `/kiosk`가 받는 `/api/menus`에도 바닐라라떼가 들어 있어요. `npm run build`의 Route 표에는 `/admin`이 10강에서 본 ○ `1h 1d`로 생겨요. build 때 만든 목록을 한 시간 동안 쓰지만, 메뉴를 넣으면 `updateTag("menus")`가 메모를 버려서 바로 바뀌어요.
 
 내 컴퓨터의 `npm run dev`와 `npm start`에서는 `data/menus.json`에 잘 써져요. 10강에서 올린 Vercel에서는 안 돼요. Vercel 문서(Runtimes)는 함수의 파일 시스템이 읽기 전용이고 `/tmp`만 최대 500MB까지 잠깐 쓸 수 있다고 적어요. `/tmp`의 파일도 그 함수가 꺼지면 사라지고 다른 인스턴스에서는 보이지 않아요. 그래서 실제 가게는 메뉴를 데이터베이스에 둬요. 뒤의 Supabase 강의에서 `getMenus`와 `addMenu`의 속만 데이터베이스로 바꾸고, 이 챕터의 폼과 `createMenu`는 그대로 써요.
 
@@ -327,11 +329,13 @@ curl -s -o /dev/null -w "%{http_code}\n" http://localhost:3000/admin \
   --form-string "price=5800"
 ```
 
-첫 명령은 `$ACTION_ID_4054…`를, 둘째 명령은 `200`을 찍고 `data/menus.json` 끝에 바닐라라떼 칸이 하나 더 붙어요. `-H "Origin: ..."`은 브라우저가 늘 붙이는 "어느 사이트에서 보냈는지" 머리말이에요. 빼면 개발 서버에 ``⚠ Missing `origin` header from a forwarded Server Actions request.`` 경고가 찍혀요. `tools/post.sh 바닐라라떼 5800`은 이 두 단계를 한 번에 해요.
+첫 명령은 `$ACTION_ID_4054…`를, 둘째 명령은 `200`을 찍고 `data/menus.json` 끝에 바닐라라떼 칸이 하나 더 붙어요. `-H "Origin: ..."`은 브라우저가 늘 붙이는 "어느 사이트에서 보냈는지" 머리말이에요. 빼면 개발 서버에 ``⚠ Missing `origin` header from a forwarded Server Actions request.`` 경고가 찍혀요.
 
 ### 9. 한 가지 바꿔 보기
 
-`actions.ts`에서 `updateTag("menus");` 줄을 지우고 메뉴를 하나 더 넣어요. 파일에는 들어가는데 목록에는 안 보이고, 터미널에는 `Cache`가 없는 `menus.json에서 메뉴를 읽어요` 줄이 찍히지 않아요. 확인했으면 줄을 다시 넣고, `data/menus.json`에서 연습으로 넣은 칸을 지워 처음 네 개로 되돌려요.
+`actions.ts`에서 `updateTag("menus");` 줄을 지우고 메뉴를 하나 더 넣어요. 파일에는 들어가는데 목록에는 안 보이고, 터미널에는 `Cache`가 없는 `menus.json에서 메뉴를 읽어요` 줄이 찍히지 않아요. 확인했으면 줄을 다시 넣어요.
+
+마지막으로 `data/menus.json`에서 연습으로 넣은 칸을 지워 처음 네 개로 되돌려요. 파일만 고치면 서버의 메모에는 옛 목록이 남아 있어요. `http://localhost:3000/api/revalidate/menus`(7강)를 한 번 열고 `/admin`을 새로고침하면 목록도 네 개예요.
 
 ## 명령어 요약
 
@@ -378,12 +382,7 @@ tools/
 
 출력은 실제 Next.js 16.5.1(Turbopack, Cache Components), React 19.3.1, TypeScript 5.9.3, Tailwind 4.3.3, Python 3.13.18 `http.server`를 Node.js v26.14.0에서 실행해 옮겼고 경로는 `~/next-cafe`로 바꿔 적었어요. 작업용 프로젝트는 포트 3104로 띄웠고, README의 명령과 출력은 수강생 기본값인 3000으로 바꿔 적었어요. 액션 ID는 그 실행에서 받은 값이고 개발 서버를 다시 켤 때마다 달라졌어요. 브라우저 장면은 `tools/demo.js`가 Playwright Chromium(글꼴은 리눅스의 나눔고딕)으로 `/admin` 폼을 실제로 눌러 찍은 것이고, JavaScript를 켜고 끈 응답(`text/x-component` 10,270바이트, `text/html` 18,428바이트)과 개발 서버 로그도 그 실행에서 받은 값이에요. 다른 사이트의 `Origin`과 값 검사가 없는 장면은 `tools/public.js`가 같은 개발 서버에 curl로 보내고 받은 값이에요. `refresh()`, `revalidatePath`, `updateTag` 표는 `tools/compare.sh`로 `next build`와 `next start`에서 잰 값이고, `next dev`에서는 `revalidatePath("/admin")` 뒤에도 `/menu`가 바뀌어 보였어요. `Object.fromEntries`에 `$ACTION_` 칸이 섞인다는 말은 공식 문서(Forms 가이드)의 문장이고, 16.5.1에서 Chromium으로 보낸 폼은 `$ACTION_ID_…` 칸이 같이 나왔어요. curl로 JavaScript 없이 보냈을 때는 `name`과 `price`만 나왔어요. Vercel에서 파일을 쓸 수 없다는 내용은 Vercel 문서 Runtimes 쪽(vercel.com/docs/functions/runtimes, 2026년 8월 12일 갱신)의 "read-only filesystem with writable /tmp scratch space up to 500 MB" 문장으로 확인했고, 배포해 보지는 않았어요. Google Fonts는 작업 환경에서 받을 수 없어서 `NEXT_FONT_GOOGLE_MOCKED_RESPONSES`로 가짜 글꼴을 주고 build했고, 개발 서버의 글꼴 경고 줄은 빼고 적었어요.
 
-```bash
-T=~/ax-engineer-roadmap/training/104-next-server-actions/tools   # tools/start, tools/root를 ~/next-cafe에 둔 뒤
-cd ~/next-cafe && python3 $T/make_images.py public/images
-npm run dev                          # 다른 터미널에서 bash $T/post.sh 바닐라라떼 5800
-bash $T/compare.sh                   # npm run dev를 끈 뒤
-```
+`tools/start`와 `tools/root`를 `~/next-cafe`에 두고, `python3 tools/make_images.py ~/next-cafe/public/images`로 그림을 그린 뒤 `npm run dev`를 켜요. `~/next-cafe`에서 `tools/post.sh 바닐라라떼 5800`을 `bash`로 돌리면 폼을 보내고, 개발 서버를 끈 뒤 `tools/compare.sh`를 돌리면 표를 다시 재요.
 
 </details>
 

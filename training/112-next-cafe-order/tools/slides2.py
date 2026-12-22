@@ -23,9 +23,9 @@ o.append(f'<div style="position:absolute;left:96px;top:196px;width:1728px;displa
 W("states", o, "이 앱에 나온 상태를 한 표로 모았어요. 메뉴와 가격, 품절은 서버의 파일에 있어서 서버 컴포넌트가 getMenus()로 읽고, 가게가 바꾸면 updateTag로 캐시를 새로 해요. 검색어와 정렬은 주소에 둬서 주소를 보내면 같은 화면이 나와요. 장바구니는 이 손님의 브라우저에서만 쓰고 페이지를 옮겨도 남아야 해서 Zustand와 localStorage에 둬요. 주문 넣기는 폼 하나를 보내고 결과만 보여 주면 되니 Server Action과 useActionState로 해요. 주문 목록은 서버에 있고 가게가 바꾸니, 브라우저가 TanStack Query로 계속 새로 받아요.")
 
 o = [sec("where")] + head(P5, "새 상태가 생기면 위에서부터 물어봐요")
-QS = [("서버의 파일이나 데이터베이스에 있어야 하나요?", "서버 컴포넌트", SRV), ("주소를 보내면 같은 화면이 나와야 하나요?", "URL", URLC),
-      ("이 브라우저에서만 쓰고, 페이지를 옮겨도 남아야 하나요?", "Zustand", CART), ("폼 하나를 보내고 그 결과만 보여 주나요?", "Server Action", ACT),
-      ("서버의 목록을 브라우저가 계속 새로 받아야 하나요?", "TanStack Query", QRY)]
+QS = [("서버에 있고, 화면을 열어 둔 채 계속 새로 받아야 하나요?", "TanStack Query", QRY), ("서버에 있고, 화면을 열 때 한 번 읽으면 되나요?", "서버 컴포넌트", SRV),
+      ("주소를 보내면 같은 화면이 나와야 하나요?", "URL", URLC), ("이 브라우저에서만 쓰고, 페이지를 옮겨도 남아야 하나요?", "Zustand", CART),
+      ("폼 하나를 보내고 그 결과만 보여 주나요?", "Server Action", ACT)]
 for k, (q, a_, c) in enumerate(QS):
     y = 200 + k * 140
     o.append(f'<div{rise(k + 1)}{DIM("q")} style="position:absolute;left:96px;top:{y}px;width:1728px;height:112px;display:flex;flex-direction:row;align-items:center;gap:28px">'
@@ -34,7 +34,7 @@ for k, (q, a_, c) in enumerate(QS):
              + p(f"font-size:30px;color:{GRAY}", "예 →")
              + p(f"padding:8px 22px;border-radius:12px;border:3px solid {c};font-size:32px;font-weight:900;color:{c};white-space:nowrap", e(a_)) + '</div>')
 o.append(caption(920, "아니오면 다음 질문으로 내려가요. 다섯 번 다 아니면 컴포넌트 안의 useState로 충분해요", 6, SUB, 28))
-W("where", o, "새 상태가 생기면 이 질문을 위에서부터 차례로 해 봐요. 처음 예가 나오는 곳에 둬요. 서버에 저장해야 하는 값이면 서버 컴포넌트에서 읽어요. 주소로 공유해야 하면 URL, 이 손님 브라우저에서만 쓰고 페이지를 옮겨도 남아야 하면 Zustand예요. 폼을 보내고 결과만 보여 주면 Server Action과 useActionState, 서버 목록을 계속 새로 받아야 하면 TanStack Query예요. 다섯 번 다 아니면, 예를 들어 열고 닫는 메뉴 하나처럼 그 컴포넌트에서만 쓰는 값이면 React 9강에서 배운 useState로 충분해요.")
+W("where", o, "새 상태가 생기면 이 질문을 위에서부터 차례로 해 봐요. 처음 예가 나오는 곳에 둬요. 서버에 있는 값은 둘로 나뉘어요. 주문 목록처럼 화면을 열어 둔 채 계속 새로 받아야 하면 TanStack Query예요. 메뉴처럼 화면을 열 때 한 번 읽으면 되면 서버 컴포넌트에서 읽어요. 주소로 공유해야 하면 URL, 이 손님 브라우저에서만 쓰고 페이지를 옮겨도 남아야 하면 Zustand예요. 폼을 보내고 결과만 보여 주면 Server Action과 useActionState예요. 다섯 번 다 아니면, 예를 들어 열고 닫는 메뉴 하나처럼 그 컴포넌트에서만 쓰는 값이면 React 9강에서 배운 useState로 충분해요.")
 
 # =====================================================================================================================
 # Part 6: compare
@@ -166,8 +166,8 @@ x_, y_, w_, h_ = bm.rect(rnv, 6)
 o.append(ring(4, x_, y_, w_, h_, CART, 5))
 o.append(tag(96, 250 + amh + 50, "장바구니는 브라우저에 있어서 품절을 몰라요", CART, 4, 26, lead=False))
 o.append(tag(96, 250 + amh + 100, "addOrder가 새로 읽은 메뉴에서 품절을 봐요", SRV, 4, 26, lead=False))
-o.append(tag(96, 250 + amh + 150, "orderId가 없으니 1잔이 남아요. 빼고 다시 주문해요", ERRC, 4, 26, lead=False))
-W("rt1", o, "하늘이 모카 1잔을 담아 두었어요. 그 사이에 가게가 /admin에서 모카를 품절로 바꿨어요(13강의 toggleSoldOut과 updateTag(\"menus\")). 장바구니는 하늘 브라우저에 있으니 모카가 그대로 남아 있어요. 그대로 주문하면 addOrder가 getMenus()로 새로 읽은 메뉴에서 품절을 보고 OrderError를 던지고, placeOrder가 모카는 지금 품절이에요를 돌려줘요. orderId가 없으니 장바구니는 비지 않아요. 하늘은 모카만 빼고 다시 주문하면 돼요. 품절 검사를 브라우저의 카드에만 맡겼다면 이 주문이 그대로 들어갔을 거예요." + SHOT)
+o.append(tag(96, 250 + amh + 150, "orderId가 없으니 1잔이 남아요. 빼기 버튼을 달아 모카만 빼요", ERRC, 4, 26, lead=False))
+W("rt1", o, "하늘이 모카 1잔을 담아 두었어요. 그 사이에 가게가 /admin에서 모카를 품절로 바꿨어요(13강의 toggleSoldOut과 updateTag(\"menus\")). 장바구니는 하늘 브라우저에 있으니 모카가 그대로 남아 있어요. 그대로 주문하면 addOrder가 getMenus()로 새로 읽은 메뉴에서 품절을 보고 OrderError를 던지고, placeOrder가 모카는 지금 품절이에요를 돌려줘요. orderId가 없으니 장바구니는 비지 않아요. 지금 /cart에는 비우기만 있으니, CartList의 줄마다 store의 remove를 부르는 빼기 버튼을 달아요. 그러면 모카만 빼고 다시 주문할 수 있어요. 품절 검사를 브라우저의 카드에만 맡겼다면 이 주문이 그대로 들어갔을 거예요." + SHOT)
 
 o = [sec("rt2")] + head(P8, "숨은 칸의 가격을 100원으로 고쳐 보내도 4500원으로 저장돼요")
 tb = json.loads(RES["tamperBefore"])
@@ -215,7 +215,7 @@ TR = [("not allowed to define inline \"use cache\"…", "actions.ts에 \"use ser
       ("error TS2322 … readonly string[]", "숨은 칸에 배열 그대로", "JSON.stringify(...)"),
       ("장바구니 내용을 읽지 못했어요", "items가 JSON 배열이 아니에요", "JSON.stringify(...)"),
       ("장바구니가 비어 있어요 · 이름을 적어 주세요", "zod 검사에 걸렸어요", "담고 오기, 이름 적기"),
-      ("모카는 지금 품절이에요", "담아 둔 메뉴가 품절", "빼고 다시 주문"),
+      ("모카는 지금 품절이에요", "담아 둔 메뉴가 품절", "빼기를 누르고 다시 주문"),
       ("주문했는데 장바구니가 그대로", "sendOrder가 clear()를 안 불러요", "orderId가 있으면 clear()")]
 rows_ = []
 for k, (a_, b_, c_) in enumerate(TR):
@@ -232,7 +232,7 @@ RCP = [("폼으로 서버의 값을 바꿔요", "Server Action", "\"use server\"
        ("브라우저의 배열을 폼에 실어요", "숨은 칸 + JSON.stringify", "서버에서 JSON.parse와 zod", ACT),
        ("가격과 품절은 서버가 정해요", "addOrder가 메뉴에서 다시 읽기", "번호와 잔 수만 받아요", SRV),
        ("성공한 뒤 브라우저 상태를 정리해요", "orderId를 보고 비워요", "sendOrder 안에서 clear()", CART),
-       ("새 상태를 둘 곳을 골라요", "질문 다섯 개", "서버, URL, Zustand, Action, Query", INK)]
+       ("새 상태를 둘 곳을 골라요", "질문 다섯 개", "Query, 서버, URL, Zustand, Action", INK)]
 rows_ = []
 for k, (when, what, code_, c) in enumerate(RCP):
     rows_.append(f'<div style="height:116px;display:flex;flex-direction:row;align-items:center;border-top:2px solid {LINE}">'

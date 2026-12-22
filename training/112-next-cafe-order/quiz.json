@@ -5,26 +5,36 @@
       "questions": [
         {
           "id": "w1",
-          "q": "18강까지 만든 카페 앱에서 장바구니에 3잔을 담았는데 서버가 이 장바구니 내용을 모르는 까닭은 무엇인가요?",
+          "q": "집 컴퓨터에서 3잔을 담고, 휴대폰으로 같은 `/cart`를 열었어요. 휴대폰 화면에는 무엇이 보이나요?",
           "choices": [
-            "장바구니는 16강에서 만든 Zustand 저장소로 손님 브라우저 메모리와 `localStorage`에만 있기 때문이에요",
-            "`data/orders.json`이 읽기 전용이기 때문이에요",
-            "Next.js가 `/cart` 페이지를 캐시했기 때문이에요"
+            "아메리카노 2잔과 모카 1잔",
+            "\"장바구니가 비어 있어요\"",
+            "오류 화면"
           ],
-          "answer": 0,
-          "explain": "브라우저에만 있는 장바구니를 서버로 보내려면 폼(`OrderForm`)에 실어 Server Action(`placeOrder`)으로 보내야 해요.",
+          "answer": 1,
+          "notes": [
+            "장바구니는 담은 브라우저의 localStorage에만 있어요. 휴대폰은 다른 브라우저예요.",
+            "",
+            "localStorage에 `cart`가 없으면 빈 장바구니로 시작해요. 오류는 안 나요."
+          ],
+          "explain": "16강의 장바구니는 손님 브라우저 안에만 있고 서버는 몰라요. 그래서 주문할 때 폼에 실어 보내야 해요.",
           "page": 4
         },
         {
           "id": "w2",
-          "q": "11~18강의 조각들을 손님 한 명의 주문 흐름으로 잇기 위해 19강에서 새로 작성하는 핵심 파일 두 개는 무엇인가요?",
+          "q": "\"주문할 때 요청 사항도 적게 해 주세요\"라는 부탁을 받았어요. 이 흐름에서 가장 먼저 고칠 두 파일은 무엇인가요?",
           "choices": [
-            "`app/api/orders/route.ts`와 `stores/cart-store.ts`",
-            "`app/cart/actions.ts`(`placeOrder`)와 `components/OrderForm.tsx`",
-            "`app/menu/page.tsx`와 `components/OrderBoard.tsx`"
+            "`menu/page.tsx`와 `MenuFilter.tsx`",
+            "`OrderBoard.tsx`와 `api/orders/route.ts`",
+            "`OrderForm.tsx`와 `cart/actions.ts`"
           ],
-          "answer": 1,
-          "explain": "기존의 검색(15강), 장바구니(16강), 주문 API·`addOrder`(14강), 현황(17강), 완료(18강) 사이에 `placeOrder`와 `OrderForm` 두 파일만 끼워 넣어요.",
+          "answer": 2,
+          "notes": [
+            "메뉴를 읽고 검색하는 자리예요. 주문 폼은 여기에 없어요.",
+            "저장된 주문을 보여 주는 자리예요. 적는 칸과 받는 함수가 먼저 있어야 해요.",
+            ""
+          ],
+          "explain": "손님이 적는 칸은 `OrderForm`에, 받아서 검사하는 일은 `placeOrder`에 있어요. 그다음 `addOrder`가 새 값을 저장하게 고쳐요.",
           "page": 5
         }
       ]
@@ -34,26 +44,37 @@
       "questions": [
         {
           "id": "m1",
-          "q": "`components/OrderForm.tsx`에서 `useActionState(sendOrder, initialState)`가 돌려주는 `pending`으로 버튼을 막는 까닭은 무엇인가요?",
+          "q": "이 코드에서 주문하기를 누른 순간부터 응답이 올 때까지 버튼은 어떤 모습인가요?",
+          "code": "const [state, formAction, pending] = useActionState(sendOrder, initialState);\n// ...\n<button disabled={pending}>\n  {pending ? \"주문하는 중...\" : \"주문하기\"}\n</button>",
           "choices": [
-            "`pending`을 쓰지 않으면 `formAction`이 동작하지 않기 때문이에요",
-            "장바구니를 비우는 타이밍을 정하기 위해서예요",
-            "보내는 동안 버튼을 회색 `주문하는 중...`으로 막아 손님이 두 번 눌러 같은 주문이 중복 접수되는 걸 막기 위해서예요"
+            "막혀 있고 \"주문하는 중...\"",
+            "막혀 있고 \"주문하기\"",
+            "눌리고 \"주문하는 중...\""
           ],
-          "answer": 2,
-          "explain": "`disabled={pending}`으로 제출 중 중복 클릭을 막고, 성공 시 돌려받은 `orderId`로 장바구니를 비워요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "글자도 `pending`을 보고 바뀌어요.",
+            "`disabled={pending}`이라 그동안은 눌리지 않아요."
+          ],
+          "explain": "보내는 동안 `pending`이 `true`예요. 버튼을 막아 두면 손님이 두 번 눌러도 주문이 한 번만 들어가요.",
           "page": 7
         },
         {
           "id": "m2",
-          "q": "`/cart`에서 하늘 이름으로 주문한 뒤 `npm run dev` 터미널에 찍히는 요청과 첫 번째 인자 설명으로 맞는 것은 무엇인가요?",
+          "q": "이름을 비우고 한 번, 이름을 적고 한 번 주문하기를 눌렀어요. 두 번째 `placeOrder`가 받는 첫 번째 인자는 무엇인가요?",
           "choices": [
-            "`POST /cart 200` 아래에 `placeOrder(prevState, {})`가 찍히며, 첫 인자는 지난번 `state`이고 `FormData`는 `{}`로 표시돼요",
-            "`POST /api/orders 201`이 찍혀요",
-            "`GET /cart 200`만 찍혀요"
+            "`{\"message\":\"\"}`",
+            "첫 번째 결과인 `{\"message\":\"주문 내용을 확인해 주세요\", …}`",
+            "이름과 장바구니가 든 FormData"
           ],
-          "answer": 0,
-          "explain": "`placeOrder`는 `/cart` 페이지의 Server Action이므로 `POST /cart`로 전송되고 `addOrder`가 `data/orders.json`에 주문을 저장해요.",
+          "answer": 1,
+          "notes": [
+            "처음 부를 때의 값이에요. 두 번째에는 앞의 결과가 와요.",
+            "",
+            "FormData는 두 번째 인자예요."
+          ],
+          "explain": "`useActionState`는 바로 앞의 결과를 첫 인자(`prevState`)로 넘겨요. dev 터미널의 `placeOrder(...)` 줄에서 볼 수 있어요.",
           "page": 8
         }
       ]
@@ -63,38 +84,54 @@
       "questions": [
         {
           "id": "d1",
-          "q": "`OrderForm.tsx`에서 Zustand의 `items`를 `<input type=\"hidden\" name=\"items\" ... />`에 실을 때 `JSON.stringify`로 바꾸고 `menuId`와 `qty`만 골라 담는 까닭은 무엇인가요?",
+          "q": "누가 숨은 칸을 고쳐서 이 값을 보냈어요. zod 검사를 지난 `items`는 어떻게 되나요?",
+          "code": "[{ \"menuId\": 4, \"qty\": 3, \"name\": \"물\", \"price\": 0 }]\n\n// 검사하는 모양\nz.object({\n  menuId: z.number().int(),\n  qty: z.number().int().positive(),\n})",
           "choices": [
-            "한글 메뉴 이름은 `input` 태그의 `value`에 넣을 수 없기 때문이에요",
-            "`FormData`에는 글자만 담겨서 배열을 JSON 글자로 바꾸고, 이름과 가격은 숨은 칸을 누구나 고칠 수 있어 서버가 메뉴에서 다시 채우기 때문이에요",
-            "`price`를 함께 보내면 `JSON.stringify`가 오류를 내기 때문이에요"
+            "`[{ menuId: 4, qty: 3, name: \"물\", price: 0 }]`",
+            "`[{ menuId: 4, qty: 3 }]`",
+            "검사에서 걸려 \"장바구니 내용을 읽지 못했어요\"가 떠요"
           ],
           "answer": 1,
-          "explain": "누군가 개발자 도구로 `price: 100`을 끼워 넣어도 Zod가 모르는 칸을 버리고 `addOrder`가 `getMenus()`에서 진짜 가격을 채워요.",
-          "page": 9
+          "notes": [
+            "`z.object`는 모양에 적지 않은 칸을 버려요.",
+            "",
+            "배열이고 `menuId`와 `qty`도 맞는 숫자라 검사를 지나요."
+          ],
+          "explain": "모르는 칸은 오류 없이 빠져요. 이름과 가격은 `addOrder`가 메뉴에서 다시 채워요.",
+          "page": 10
         },
         {
           "id": "d2",
-          "q": "`app/cart/actions.ts`의 `readItems(formData)`가 `JSON.parse`를 `try / catch`로 감싸 실패 시 `null`을 돌려주는 까닭은 무엇인가요?",
+          "q": "이번에는 `items`에 `[{\"menuId\":1,\"qty\":0}]`을 넣어 보냈어요. 어떻게 되나요?",
           "choices": [
-            "`JSON.parse`가 성공해도 항상 `null`을 반환하기 때문이에요",
-            "빈 배열 `[]`을 `null`로 바꾸기 위해서예요",
-            "JSON이 아닌 글자가 와도 Server Action이 터지지 않고 `null`이 Zod 검사에 걸려 손님에게 `장바구니 내용을 읽지 못했어요` 문구로 알려 주기 위해서예요"
+            "0원짜리 주문이 저장돼요",
+            "`JSON.parse`가 오류를 던져 오류 화면이 떠요",
+            "zod 검사에 걸려 주문이 안 들어가요"
           ],
           "answer": 2,
-          "explain": "예외를 `null`로 바꿔 Zod 스키마로 넘기면 모든 입력 오류를 일관된 `errors` 형태로 화면에 보여 줄 수 있어요.",
+          "notes": [
+            "`qty`가 `positive()`에 걸려서 `addOrder`까지 가지 못해요.",
+            "JSON으로는 맞는 글자예요. `JSON.parse`는 문제없이 지나요.",
+            ""
+          ],
+          "explain": "`readItems`는 글자가 JSON인지만 봐요. 값이 말이 되는지는 zod가 봐요. 0은 0보다 큰 수가 아니라서 걸려요.",
           "page": 10
         },
         {
           "id": "d3",
-          "q": "주문이 성공했을 때 장바구니를 서버의 `placeOrder`가 직접 비우지 않고 `OrderForm`의 `sendOrder`가 `orderId`를 보고 `clear()`를 부르는 까닭은 무엇인가요?",
+          "q": "장바구니를 비우는 일을 `placeOrder` 안에 두지 않고 `sendOrder`에 둔 까닭은 무엇인가요?",
           "choices": [
-            "장바구니는 손님 브라우저의 Zustand/`localStorage`에 있어 서버가 만질 수 없으므로, 성공 시 `orderId`를 돌려받아 브라우저가 비우고 실패 시에는 그대로 남겨요",
-            "`sendOrder` 안에서만 `placeOrder`를 부를 수 있기 때문이에요",
-            "`clear()` 함수가 비동기 함수이기 때문이에요"
+            "장바구니가 손님 브라우저에 있어서 서버가 손댈 수 없어요",
+            "`placeOrder`가 `async` 함수라서 비울 수 없어요",
+            "서버에서 비우면 주문 번호가 1번부터 다시 시작해요"
           ],
           "answer": 0,
-          "explain": "이름 빈칸이나 품절로 실패하면 `orderId`가 없어서 장바구니가 그대로 남아요. 비우는 일을 `useEffect`에 두면 `/cart`로 돌아올 때 또 돌아서 새로 담은 커피까지 지워져요.",
+          "notes": [
+            "",
+            "`sendOrder`도 `async` 함수예요.",
+            "주문 번호는 `orders.json`에 있는 번호로 정해요. 장바구니와는 상관없어요."
+          ],
+          "explain": "서버는 `orderId`만 돌려줘요. 답을 받은 브라우저의 `sendOrder`가 `orderId`를 보고 `clear()`를 불러요.",
           "page": 14
         }
       ]
@@ -104,27 +141,37 @@
       "questions": [
         {
           "id": "fl1",
-          "q": "손님이 `/menu?q=카`에서 아메리카노 2잔과 모카 1잔을 담아 주문한 뒤 `/orders`에서 기다릴 때, 가게가 `/admin/orders`에서 완료를 누르면 손님 화면은 어떻게 바뀌나요?",
+          "q": "3잔을 담고 이름을 비운 채 주문했다가, 이름을 적고 다시 주문했어요. 메뉴줄의 잔 수는 차례로 어떻게 바뀌나요?",
           "choices": [
-            "손님이 `F5`를 눌러야 완료로 바뀌어요",
-            "가게 화면은 `useMutation` + `invalidateQueries`로 바로 완료가 되고, 손님의 `/orders`는 새로고침 없이 `refetchInterval: 5000`으로 5초 안에 완료로 바뀌어요",
-            "가게가 완료를 누르면 손님의 `/cart` 장바구니가 다시 채워져요"
+            "3잔, 0잔, 0잔",
+            "3잔, 3잔, 3잔",
+            "3잔, 3잔, 0잔"
           ],
-          "answer": 1,
-          "explain": "검색(URL) → 담기(Zustand) → 주문(Server Action) → 현황(TanStack Query) → 완료(`useMutation`)가 한 흐름으로 이어져요.",
-          "page": 19
+          "answer": 2,
+          "notes": [
+            "이름이 비어 실패했을 때는 `orderId`가 없어서 비우지 않아요.",
+            "두 번째 주문은 들어갔으니 `sendOrder`가 비워요.",
+            ""
+          ],
+          "explain": "주문이 들어갔을 때만 비워요. 실패하면 담은 것이 그대로 남아서 이름만 고쳐 다시 보내면 돼요.",
+          "page": 17
         },
         {
           "id": "fl2",
-          "q": "`/cart`에서 이름을 비운 채 주문하기를 눌렀을 때와, 이름을 적어 주문에 성공했을 때 장바구니 상태는 각각 어떻게 되나요?",
+          "q": "가게가 완료를 눌렀는데 손님의 `/orders`는 아직 \"준비 중\"이에요. 1초쯤 지났어요. 손님은 어떻게 하면 되나요?",
           "choices": [
-            "실패해도 장바구니가 바로 0잔으로 비워져요",
-            "성공해도 장바구니 3잔이 그대로 남아요",
-            "이름이 비어 실패하면 오류 문구가 뜨고 장바구니 3잔은 그대로 남고, 성공하면 `1번 주문을 받았어요` 문구와 함께 장바구니가 0잔이 돼요"
+            "그대로 5초쯤 기다려요",
+            "주문을 한 번 더 넣어요",
+            "장바구니를 비우고 다시 열어요"
           ],
-          "answer": 2,
-          "explain": "성공 응답에만 `orderId`가 실려 오므로 성공할 때만 `clear()`가 실행돼요.",
-          "page": 18
+          "answer": 0,
+          "notes": [
+            "",
+            "주문이 두 건이 돼요. 화면이 늦게 바뀌는 것뿐이에요.",
+            "장바구니와 주문 목록은 따로예요. 비워도 목록이 바뀌지 않아요."
+          ],
+          "explain": "`/orders`는 5초마다 다시 받아요. 길어야 5초 안에 완료로 바뀌고, 새로고침하면 바로 보여요.",
+          "page": 19
         }
       ]
     },
@@ -133,26 +180,53 @@
       "questions": [
         {
           "id": "st1",
-          "q": "카페 주문 앱의 상태 다섯 가지가 사는 곳으로 바르게 짝지어진 것은 무엇인가요?",
+          "q": "\"오늘 남은 좌석 수\"를 손님 화면에 보여 줘요. 좌석 수는 서버에 있고, 화면을 켜 둔 동안에도 계속 바뀌는 대로 따라와야 해요. 어디에 두나요?",
           "choices": [
-            "메뉴·가격: 서버 컴포넌트, 검색·정렬: URL, 장바구니: Zustand, 주문 넣기·결과: Server Action + `useActionState`, 주문 목록: TanStack Query",
-            "메뉴·가격: Zustand, 검색·정렬: `localStorage`, 장바구니: URL, 주문 목록: `useState`",
-            "다섯 가지 모두 `app/layout.tsx`의 `useState`"
+            "서버 컴포넌트",
+            "TanStack Query",
+            "Zustand"
           ],
-          "answer": 0,
-          "explain": "각 상태의 주인, 공유 필요 여부, 유지 범위에 맞춰 다섯 도구를 나눠 썼어요.",
-          "page": 21
+          "answer": 1,
+          "notes": [
+            "화면을 열 때 한 번 읽으면 되는 값에 맞아요. 켜 둔 화면은 따라오지 않아요.",
+            "",
+            "주인이 서버인 값이에요. Zustand에 옮겨 담으면 낡는 것을 직접 챙겨야 해요."
+          ],
+          "explain": "서버에 있는 값은 둘로 나뉘어요. 켜 둔 채 계속 새로 받아야 하면 TanStack Query, 열 때 한 번 읽으면 되면 서버 컴포넌트예요.",
+          "page": 22
         },
         {
           "id": "st2",
-          "q": "새 상태가 생겼을 때 다섯 가지 질문(서버 저장 / URL 공유 / 브라우저 유지 / 폼 결과 / 서버 목록 갱신)이 모두 '아니요'라면 어디에 두면 충분한가요?",
+          "q": "메뉴 화면에 \"품절 숨기기\"를 넣어요. 이 화면의 주소를 친구에게 보내면 친구도 품절이 빠진 목록을 봐야 해요. 켜고 끈 값은 어디에 두나요?",
           "choices": [
-            "무조건 Zustand store",
-            "그 컴포넌트 안의 `useState`",
-            "무조건 URL 쿼리 문자열"
+            "URL",
+            "Zustand",
+            "컴포넌트 안의 `useState`"
           ],
-          "answer": 1,
-          "explain": "열고 닫는 메뉴 하나처럼 그 컴포넌트 안에서만 쓰는 일시적인 상태는 `useState`로 충분해요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "내 브라우저에만 남아서 친구에게 주소를 보내도 전해지지 않아요.",
+            "새로고침만 해도 사라지고 주소에도 안 남아요."
+          ],
+          "explain": "주소를 보내면 같은 화면이 나와야 하는 값은 `?hide=soldout`처럼 URL에 둬요. 15강의 검색어와 같아요.",
+          "page": 22
+        },
+        {
+          "id": "st3",
+          "q": "카드마다 있는 \"설명 더 보기\"가 열렸는지 기억하려고 해요. 다른 화면은 이 값을 안 쓰고, 다시 열면 닫혀 있어도 돼요. 어디에 두나요?",
+          "choices": [
+            "Zustand",
+            "Server Action",
+            "그 카드의 `useState`"
+          ],
+          "answer": 2,
+          "notes": [
+            "페이지를 옮겨도 남아야 하거나 여러 곳이 같이 볼 때 써요.",
+            "서버에 보낼 폼이 없어요.",
+            ""
+          ],
+          "explain": "질문 다섯 개가 모두 아니면 컴포넌트 안의 `useState`로 충분해요.",
           "page": 22
         }
       ]
@@ -162,26 +236,36 @@
       "questions": [
         {
           "id": "c1",
-          "q": "`placeOrder`(Server Action)와 `POST /api/orders`(Route Handler)의 공통점과 차이점으로 맞는 것은 무엇인가요?",
+          "q": "`placeOrder`의 zod 검사를 지웠어요. 우리 화면의 폼은 늘 바른 값만 보내요. 그래도 문제가 되는 까닭은 무엇인가요?",
           "choices": [
-            "`placeOrder`는 `addOrder`를 쓰지 않고 직접 `menus.json`에 써요",
-            "`POST /api/orders`는 우리 앱의 `<form action={...}>`에서만 부를 수 있어요",
-            "둘 다 같은 Zod 검사와 `addOrder`를 써요. `placeOrder`는 우리 앱의 폼이 쓰라고 만들어 결과를 `state`로 돌려주고, `POST /api/orders`는 JSON을 받아 `201`/`400` 상태 코드로 답해요"
+            "검사가 없으면 Server Action이 build되지 않아서",
+            "우리 폼을 거치지 않고도 `placeOrder`를 부를 수 있어서",
+            "`POST /api/orders`가 `placeOrder`의 검사를 빌려 써서"
           ],
-          "answer": 2,
-          "explain": "핵심 저장 로직(`addOrder`)을 한 곳에 두어 두 입구 모두 같은 검사와 가격 계산을 거쳐요. `placeOrder`도 번호를 알면 누구나 POST로 부를 수 있으니 검사를 빼면 안 돼요.",
+          "answer": 1,
+          "notes": [
+            "zod는 우리가 넣은 검사예요. 없어도 build는 돼요.",
+            "",
+            "두 입구는 저마다 검사해요. 같이 쓰는 것은 `addOrder`예요."
+          ],
+          "explain": "Server Action도 공개된 POST 주소예요. 주소와 번호를 알면 누구나 아무 값이나 보낼 수 있으니 검사는 서버에 있어야 해요.",
           "page": 23
         },
         {
           "id": "c2",
-          "q": "`OrderForm`에서는 `useActionState`를, `OrderAdmin`에서는 `useMutation`을 쓴 기준으로 맞는 것은 무엇인가요?",
+          "q": "`/orders` 목록의 줄마다 \"주문 취소\" 버튼을 달아요. 목록은 `[\"orders\"]`로 받고 있어요. 어느 쪽이 잘 맞나요?",
           "choices": [
-            "폼 하나를 보내고 결과 문구 하나를 보여 줄 때는 `useActionState`, 이미 TanStack Query(`[\"orders\"]`)로 관리 중인 목록의 버튼은 `useMutation`이 잘 맞아요",
-            "`useActionState`는 `PATCH`를 보낼 수 없고 `useMutation`은 `POST`를 보낼 수 없어서예요",
-            "`useMutation`은 `pending` 상태를 제공하지 않아서예요"
+            "`useMutation`과 `invalidateQueries`",
+            "`useActionState`와 폼",
+            "`prefetchQuery`"
           ],
           "answer": 0,
-          "explain": "둘 다 서버 값을 바꾸지만, 폼 결과 중심이면 `useActionState`, TanStack Query 캐시 갱신 중심이면 `useMutation`이 자연스러워요.",
+          "notes": [
+            "",
+            "폼 하나를 보내고 결과 문구를 보여 줄 때 맞아요. 목록을 다시 받는 일은 따로 해야 해요.",
+            "서버에서 미리 읽는 함수예요. 취소를 보내지 않아요."
+          ],
+          "explain": "목록이 이미 TanStack Query에 있으니, 취소한 뒤 같은 칸을 다시 받게 하면 화면이 맞아요. 18강의 완료 버튼과 같은 모양이에요.",
           "page": 24
         }
       ]
@@ -191,38 +275,54 @@
       "questions": [
         {
           "id": "e1",
-          "q": "`app/cart/actions.ts` 맨 위의 `\"use server\";`를 빠뜨리고 빌드하면 엉뚱하게 `data/menus.ts`의 `\"use cache\"` 오류가 뜨는 까닭은 무엇인가요?",
+          "q": "`npm run build`가 `data/menus.ts`의 `\"use cache\"`를 탓하며 멈췄어요. 그런데 오늘 이 파일은 고치지 않았어요. 어디부터 볼까요?",
           "choices": [
-            "`data/menus.ts`의 문법이 잘못됐기 때문이에요",
-            "`\"use client\"`인 `OrderForm`이 `actions.ts`를 불렀는데 `\"use server\"`가 없어 `actions.ts`와 그 아래 `data/orders.ts`·`data/menus.ts`까지 브라우저 코드로 끌려갔기 때문이에요",
-            "`OrderForm`에 `\"use server\"`를 적어야 하기 때문이에요"
+            "`data/menus.ts`에서 `\"use cache\"`를 지워요",
+            "`node_modules`를 지우고 다시 설치해요",
+            "`app/cart/actions.ts` 첫 줄에 `\"use server\";`가 있는지 봐요"
           ],
-          "answer": 1,
-          "explain": "Import trace를 따라 시작점인 `actions.ts` 첫 줄에 `\"use server\";`를 적으면 4개 오류가 한 번에 사라져요.",
+          "answer": 2,
+          "notes": [
+            "7강부터 잘 되던 파일이에요. 지우면 메뉴를 매번 다시 읽게 돼요.",
+            "패키지 문제가 아니에요. 오늘 만든 파일부터 봐요.",
+            ""
+          ],
+          "explain": "`\"use server\"`가 빠지면 `OrderForm`이 부른 `actions.ts`와 그 아래 `data` 파일까지 브라우저 코드가 돼요. 그래서 엉뚱한 파일에서 오류가 나요.",
           "page": 25
         },
         {
           "id": "e2",
-          "q": "`\"use server\";`가 적힌 `app/cart/actions.ts`에서 일반(동기) 함수 `export function emptyState()`를 내보내면 왜 빌드가 멈추나요?",
+          "q": "`\"use server\"`가 적힌 `actions.ts`에서 build를 멈추게 하는 줄은 무엇인가요?",
+          "code": "1  export type OrderFormState = { message: string };\n2  export function formatPrice(n: number) { return `${n}원`; }\n3  export async function cancelOrder(id: number) { /* ... */ }",
           "choices": [
-            "`actions.ts`에는 함수를 하나만 둘 수 있기 때문이에요",
-            "`emptyState`라는 이름이 예약어이기 때문이에요",
-            "`\"use server\"` 파일에서 `export`한 함수는 모두 Server Action이 되며, Server Action은 반드시 `async` 함수여야 하기 때문이에요 (`type`만 예외예요)"
+            "1번 줄",
+            "2번 줄",
+            "3번 줄"
           ],
-          "answer": 2,
-          "explain": "`initialState` 같은 일반 상수·함수는 `OrderForm.tsx` 안에 두고, `\"use server\"` 파일에서는 `async` 함수와 `type`만 `export`해요.",
+          "answer": 1,
+          "notes": [
+            "`type`은 build할 때 사라져서 괜찮아요.",
+            "",
+            "`async` 함수라 Server Action이 될 수 있어요."
+          ],
+          "explain": "이 파일에서 export한 함수는 모두 Server Action이 되고, Server Action은 `async`여야 해요. 2번 줄은 다른 파일로 옮겨요.",
           "page": 26
         },
         {
           "id": "e3",
-          "q": "숨은 칸 `<input type=\"hidden\" name=\"items\" value={...} />`에 `JSON.stringify` 대신 `String(배열)`을 넣으면 어떤 일이 생기나요?",
+          "q": "숨은 칸의 `value`를 `String(items)`로 적었어요. 장바구니에 2가지 메뉴가 있어요. 서버의 `formData.get(\"items\")`는 무엇인가요?",
           "choices": [
-            "빌드는 지나가지만 값이 `\"[object Object]\"`가 되어 `readItems`가 `null`을 돌려주고, 화면에 `장바구니 내용을 읽지 못했어요`가 떠요",
-            "정상적으로 JSON 배열이 전송돼요",
-            "타입 검사(`TS2322`)에서 막혀 빌드가 안 돼요"
+            "`\"[object Object],[object Object]\"`",
+            "`\"[{\\\"menuId\\\":1,\\\"qty\\\":2},…]\"`",
+            "`null`"
           ],
           "answer": 0,
-          "explain": "배열을 그대로 넣으면 `TS2322`, `String()`으로 바꾸면 `\"[object Object]\"`가 되므로 반드시 `JSON.stringify(...)`로 감싸야 해요.",
+          "notes": [
+            "",
+            "이 글자는 `JSON.stringify(items)`가 만들어요.",
+            "칸은 있으니 값이 와요. `null`은 `readItems`가 읽지 못했을 때 돌려주는 값이에요."
+          ],
+          "explain": "배열을 `String()`으로 바꾸면 안에 든 값이 사라져요. JSON이 아니라서 손님에게는 \"장바구니 내용을 읽지 못했어요\"가 떠요.",
           "page": 27
         }
       ]
@@ -232,26 +332,36 @@
       "questions": [
         {
           "id": "s1",
-          "q": "손님이 모카를 장바구니에 담아 둔 사이 가게가 `/admin`에서 모카를 품절로 바꾼 뒤 손님이 주문하기를 누르면 어떻게 되나요?",
+          "q": "녹차 1잔과 모카 1잔을 담아 둔 사이에 모카가 품절됐어요. 그대로 주문하면 어떻게 되나요?",
           "choices": [
-            "이미 장바구니에 담았으므로 주문이 그대로 성공해요",
-            "`addOrder`가 새로 읽은 메뉴에서 품절을 확인해 `OrderError`를 던지고, `모카는 지금 품절이에요` 안내가 뜨며 `orderId`가 없어 장바구니는 그대로 남아요",
-            "장바구니가 자동으로 비워져요"
+            "녹차 1잔만 주문이 들어가요",
+            "두 잔 모두 주문이 들어가요",
+            "주문이 안 들어가고, 두 잔 다 장바구니에 남아요"
           ],
-          "answer": 1,
-          "explain": "품절 검사를 브라우저에만 맡기지 않고 서버 `addOrder`에서 다시 확인하므로 품절 주문이 들어가지 않아요.",
+          "answer": 2,
+          "notes": [
+            "`addOrder`는 하나라도 품절이면 오류를 던지고 아무것도 저장하지 않아요.",
+            "`addOrder`가 메뉴를 새로 읽어서 품절을 알아요.",
+            ""
+          ],
+          "explain": "`orderId`가 없으니 비우지 않아요. 모카의 빼기를 누르고 다시 주문하면 녹차만 들어가요.",
           "page": 28
         },
         {
           "id": "s2",
-          "q": "Vercel에 배포할 때 `data/orders.json` 파일 쓰기가 막히는 문제를 다음 챕터에서 데이터베이스(Supabase)로 옮길 때, `placeOrder`·`OrderForm`·`/api/orders`를 고치지 않아도 되는 까닭은 무엇인가요?",
+          "q": "주문을 `data/orders.json` 대신 데이터베이스에 저장하게 바꾸려고 해요. 어떤 파일을 고치면 되나요?",
           "choices": [
-            "Vercel이 자동으로 JSON 파일을 Supabase로 바꿔 주기 때문이에요",
-            "`OrderForm`이 브라우저에서 직접 데이터베이스에 접속하기 때문이에요",
-            "`data/orders.ts`와 `data/menus.ts`의 함수 이름(`getOrders`, `addOrder` 등)은 그대로 두고 함수 안쪽 구현만 파일에서 데이터베이스로 바꾸면 되기 때문이에요"
+            "`OrderForm.tsx`",
+            "`data/orders.ts`",
+            "`app/cart/actions.ts`"
           ],
-          "answer": 2,
-          "explain": "데이터 읽고 쓰는 함수들을 `data/` 파일로 분리해 둔 덕분에 부르는 쪽 코드를 건드리지 않고 저장소만 교체할 수 있어요.",
+          "answer": 1,
+          "notes": [
+            "주문을 어디에 저장하는지 몰라도 되는 파일이에요.",
+            "",
+            "`addOrder`를 이름으로만 불러요. 안쪽이 바뀌어도 그대로 써요."
+          ],
+          "explain": "읽고 쓰는 일이 `data/orders.ts`의 함수 안에 모여 있어요. 함수 이름을 그대로 두면 부르는 쪽은 고치지 않아도 돼요.",
           "page": 30
         }
       ]

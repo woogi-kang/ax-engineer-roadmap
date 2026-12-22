@@ -243,7 +243,7 @@ for g, (d_, mean, c_, items_) in enumerate(GR3):
                       + p(f"margin-top:16px;font-family:{MONO if ex_.startswith('{') else SANS};font-size:22px;line-height:1.4;color:{SUB};word-break:break-all", e(ex_)), None, c_, at + f' id="st{n_}"'))
 o.append(card(96 + 2 * 586, 484, 556, 422, p(f"font-size:28px;font-weight:700;line-height:1.5;color:{INK};word-break:keep-all", "4로 시작하면 보내는 쪽을, 5로 시작하면 서버 코드를 고쳐요")
               + p(f"margin-top:14px;font-size:24px;line-height:1.5;color:{SUB};word-break:keep-all", "fetch와 curl은 어느 번호든 응답이 오면 받아요. 번호는 우리가 읽어야 해요"), 4, GRAY))
-W("status", o, "응답의 첫 칸은 상태 코드예요. 31에서 200과 404를 봤어요. 오늘은 여섯 개와 405를 써요. 2로 시작하면 잘된 거예요. GET과 PATCH는 200, 새로 만든 POST는 201, 지운 DELETE는 줄 본문이 없어서 204예요. 4로 시작하면 보낸 쪽이 틀린 거예요. 품절 메뉴나 형식이 틀린 주문은 400, 없는 주문 번호는 404, 만들지 않은 메서드는 405예요. 5로 시작하면 서버 코드가 터진 거예요. 첫 자리만 봐도 손님 쪽과 서버 쪽 중 어디를 고칠지 알아요. 카드 아래의 예시는 오늘 만든 API에서 실제로 받은 응답이에요.")
+W("status", o, "응답의 첫 칸은 상태 코드예요. Docker와 데이터베이스 3강에서 200과 404를 봤어요. 오늘은 여섯 개와 405를 써요. 2로 시작하면 잘된 거예요. GET과 PATCH는 200, 새로 만든 POST는 201, 지운 DELETE는 줄 본문이 없어서 204예요. 4로 시작하면 보낸 쪽이 틀린 거예요. 품절 메뉴나 형식이 틀린 주문은 400, 없는 주문 번호는 404, 만들지 않은 메서드는 405예요. 5로 시작하면 서버 코드가 터진 거예요. 첫 자리만 봐도 손님 쪽과 서버 쪽 중 어디를 고칠지 알아요. 카드 아래의 예시는 오늘 만든 API에서 실제로 받은 응답이에요.")
 
 o = [sec("ctype")] + head(P3, "Content-Type은 본문이 무슨 글자인지 알려 줘요")
 FS = 21
@@ -417,7 +417,10 @@ o.append(er_.lsp(3, er_.find("instanceof"), 3, ERRC))
 o.append(er_.lsp(4, er_.find("throw error"), 1, GRAY))
 o.append(lspot_off(5))
 FS = 22
-rows = http_rows("post_soldout", keep=(), blank=False) + http_rows("post_nomenu", keep=(), blank=False)
+rows = []
+for k, l in http_rows("post_soldout", keep=(), blank=False) + http_rows("post_nomenu", keep=(), blank=False):
+    a, d, b = l.partition(" -d ")
+    rows += [(k, a + " \\"), ("cmdc", "  -d " + b)] if d else [(k, l)]
 th, thh, tl, idx, wr = T(96, 196 + er_.h + 28, 1728, rows, FS, "터미널", rise(2))
 o.append(th)
 o.append(tag(1440, er_.cy(er_.find("throw error")) - 20, "그 밖의 오류는 다시 던져서 500으로", GRAY, 4, 26, lead=False, w=384))

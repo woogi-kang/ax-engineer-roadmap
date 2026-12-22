@@ -297,31 +297,31 @@
     "htmlSha256": "989fc95ae1aee1b66eaa0fd562fc453f073773ba97217e3f5d6e86425b906553"
   },
   "104-next-server-actions/next-server-actions-slides.pdf": {
-    "htmlSha256": "37f461e9622ed014ae5bdfd800aeaee8f1a09bedc92861f991fc077213a492e8"
+    "htmlSha256": "4d2a534e8178488eee8d7e58fae29d1aa472fdf5e52a07287c582a68b55a8b58"
   },
   "105-next-action-state/next-action-state-slides.pdf": {
     "htmlSha256": "be38b9887af2bfc11845753b1d35e40dd90b015bf8e18a9973bcbb543043dd68"
   },
   "106-next-optimistic/next-optimistic-slides.pdf": {
-    "htmlSha256": "cf93a4d3d635675d72be157699b8ac6ec236de1dc6f0517f909a56a61dfe17c9"
+    "htmlSha256": "0b16db297632da6a38d643c4211822ed8d6c6b3f7c7c113e23393674ac758bfc"
   },
   "107-next-http/next-http-slides.pdf": {
-    "htmlSha256": "e78926b319fd552793521bc02e9bef6934859710ac002df76a964803cf53384c"
+    "htmlSha256": "cdea4fec32f5daf19bda52b9d60d441cbeb7bd395ce8c5a782517f0613822871"
   },
   "108-next-url-state/next-url-state-slides.pdf": {
-    "htmlSha256": "7f9fc35f7c90d17d08758e6bbfc742a365e35212be8eec54c9a0eaaaa2e599f2"
+    "htmlSha256": "218e39426f882378ff23c2e4f4ec521b661ec87aa04a21ad1462db6d36afee81"
   },
   "109-next-zustand/next-zustand-slides.pdf": {
-    "htmlSha256": "2b67adbd711e406dac1ae0146220546f389e803ba74485ebab40fb2bd91d8f60"
+    "htmlSha256": "0733453e06c2edcbd908d7b6d0577134b4e7795f0b6543c47a47b1e271740a92"
   },
   "110-next-tanstack-query/next-tanstack-query-slides.pdf": {
-    "htmlSha256": "f03a3c5f9eee739d0936446137e9dff6528c9838d169b8a29f0683b9c8223a89"
+    "htmlSha256": "58068a6fa9d4a8a5d4311dbf4453e586d6b636a5db0c847a6c27c6accec5a87e"
   },
   "111-next-query-mutation/next-query-mutation-slides.pdf": {
-    "htmlSha256": "12f46540853b0dddafa88e17c4c43288636d5a448614d02ac172dcc4671ad3dc"
+    "htmlSha256": "11a5f2ab8eae367e061a221331b99d739f427bf77425134f38bd4db5f192feb7"
   },
   "112-next-cafe-order/next-cafe-order-slides.pdf": {
-    "htmlSha256": "b1e78dfb9bf203f5cf892326191a6e18053eff7cccf6c1fcbf16893742fc56a7"
+    "htmlSha256": "d7e0248a73e17f6c6a4375d046418d1ea3f0a6b1bbf48e6bd6c91a8c4caacc26"
   },
   "113-supabase-intro/supabase-intro-slides.pdf": {
     "htmlSha256": "301ddb6850f9950b4047763f16a080093f14d6ad3727c1b4ce8aa51e9428b5b1"

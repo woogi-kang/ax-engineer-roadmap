@@ -143,6 +143,8 @@ export async function addOrder(
 }
 ```
 
+`class OrderError extends Error {}`는 `Error`를 이어받아 우리가 따로 이름 붙인 오류예요. 파이썬 프로그래밍 15강에서 본 상속과 같은 생각이에요. 실습 2의 `error instanceof OrderError`는 잡은 오류가 이 오류인지 물어요. 그래서 손님이 고칠 일과 서버 고장을 나눌 수 있어요.
+
 넷째 토막은 상태 바꾸기와 지우기예요. 그 번호의 주문이 없으면 `undefined`나 `false`를 돌려줘요.
 
 ```ts

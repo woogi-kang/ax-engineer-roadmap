@@ -275,7 +275,7 @@ FIX = """useCartStore(
 fx, fxh, _ = tsx_card(96, 196 + obh + 30 + ceh + 30, 1040, FIX, 22, rise(4), title="고치기", path="zustand/react/shallow")
 o.append(fx)
 o.append(note(1200, 196 + och + 100, 624, "값마다 따로 고르거나(13쪽), 객체로 고르고 싶으면 useShallow로 감싸요", INK, 26, fade(4)))
-W("er2", o, "세 값을 한 번에 고르려고 selector가 { qty, add, remove } 객체를 돌려주게 하면 어떨까요? 객체 리터럴은 부를 때마다 새 객체라서, 값이 같아도 ===로 비교하면 늘 달라요. React는 고른 값이 또 바뀌었다고 보고 다시 그리고, 다시 그리면 또 새 객체가 나와요. Console에 The result of getServerSnapshot should be cached to avoid an infinite loop와 Maximum update depth exceeded가 찍히고, 메뉴 page는 15강의 error.tsx 화면이 돼요. 13쪽처럼 값마다 따로 고르거나, zustand/react/shallow의 useShallow로 감싸면 객체 안의 칸을 하나씩 비교해서 멈춰요. useShallow로 고친 버전은 +를 누르면 1잔이 돼요." + CONS + " 두 번째 메시지는 첫 문장만 옮겼어요." + SHOT)
+W("er2", o, "세 값을 한 번에 고르려고 selector가 { qty, add, remove } 객체를 돌려주게 하면 어떨까요? 객체 리터럴은 부를 때마다 새 객체라서, 값이 같아도 ===로 비교하면 늘 달라요. React는 고른 값이 또 바뀌었다고 보고 다시 그리고, 다시 그리면 또 새 객체가 나와요. Console에 The result of getServerSnapshot should be cached to avoid an infinite loop와 Maximum update depth exceeded가 찍히고, 메뉴 page는 4강의 error.tsx 화면이 돼요. 13쪽처럼 값마다 따로 고르거나, zustand/react/shallow의 useShallow로 감싸면 객체 안의 칸을 하나씩 비교해서 멈춰요. useShallow로 고친 버전은 +를 누르면 1잔이 돼요." + CONS + " 두 번째 메시지는 첫 문장만 옮겼어요." + SHOT)
 
 o = [sec("er3")] + head(P7, "rehydrate()를 빼먹으면 F5 뒤 0잔이고, 담으면 저장한 3잔이 덮여요")
 NR = """const [store] = useState(() => createCartStore());
@@ -397,7 +397,7 @@ o = [sec("cheatsheet", bg="#FFFFFF")] + head("한 장 요약", "store를 만들�
 CA_ = [("설치", "npm install zustand"),
        ("store", "createStore<CartStore>()(\n  persist((set) => ({ … }),\n    { name: \"cart\", skipHydration: true }))"),
        ("바꾸기", "set((state) => ({ items: … }))")]
-CB_ = [("Provider", "useState(() => createCartStore())\nuseEffect(() => store.persist.rehydrate())"),
+CB_ = [("Provider", "useState(() => createCartStore())\nuseEffect(() => {\n  store.persist.rehydrate();\n}, [store])"),
        ("읽기", "useStore(store, (s) => s.값)"),
        ("하지 않기", "selector 없이 통째로 받기\n객체를 돌려주는 selector\n그리는 중에 localStorage 읽기")]
 

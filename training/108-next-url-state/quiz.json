@@ -5,26 +5,36 @@
       "questions": [
         {
           "id": "w1",
-          "q": "`useState`로 만든 메뉴 검색(`MenuSearch`)에서 `'라'`를 친 뒤 `F5`(새로고침)를 누르면 검색어가 사라지는 까닭은 무엇인가요?",
+          "q": "메뉴판에 `품절 빼기` 체크 상자를 만들고 값을 `useState`에 두었어요. 체크한 뒤 주소를 복사해 새 탭에서 열면 어떻게 보이나요?",
           "choices": [
-            "Next.js가 `input` 태그의 값을 자동으로 지우기 때문이에요",
-            "`menus.json`에 라떼가 없기 때문이에요",
-            "검색어가 브라우저 탭의 메모리(`useState`)에만 있고 주소창은 그대로 `/menu`이기 때문이에요"
+            "체크된 채 품절 메뉴가 빠져 있어요",
+            "체크가 풀려 있고 품절 메뉴도 보여요",
+            "체크는 됐는데 품절 메뉴도 보여요"
           ],
-          "answer": 2,
-          "explain": "검색어와 정렬을 주소(`?q=라&sort=price-asc`)에 두면 새로고침해도, 새 탭에서 열어도, 친구에게 보내도 같은 화면이 나와요.",
+          "answer": 1,
+          "notes": [
+            "그러려면 주소에 체크 여부가 실려 있어야 해요. 복사한 주소는 그냥 `/menu`예요.",
+            "",
+            "체크 상자와 목록은 같은 state를 봐요. 새 탭에서는 둘 다 처음 값으로 시작해요."
+          ],
+          "explain": "`useState`의 값은 그 탭의 메모리에만 있어요. 새 탭에도 이어지게 하려면 `?hide=soldout`처럼 주소에 둬요.",
           "page": 3
         },
         {
           "id": "w2",
-          "q": "URL에 상태를 둘 때 브라우저(`MenuFilter`)와 서버(`app/menu/page.tsx`)의 역할 나누기로 맞는 것은 무엇인가요?",
+          "q": "주소는 `/menu?q=녹`이고 입력칸에도 `녹`이 있어요. 그런데 목록에 라떼가 섞여 나와요. 어느 파일부터 보나요?",
           "choices": [
-            "`MenuFilter`는 `router.replace`로 주소만 바꾸고, `page.tsx`가 `await searchParams`로 읽어 거르고 정렬해 HTML을 그려요",
-            "`MenuFilter`가 메뉴를 직접 `filter`하고 `page.tsx`는 주소를 읽지 않아요",
-            "둘 다 `useState`로 검색어를 따로 관리해요"
+            "`app/menu/page.tsx`",
+            "`components/MenuFilter.tsx`",
+            "`app/menu/loading.tsx`"
           ],
           "answer": 0,
-          "explain": "바꾸는 건 브라우저, 거르고 그리는 건 서버 한 곳에서 맡아 어디서 들어오든 같은 주소면 같은 화면이 나와요.",
+          "notes": [
+            "",
+            "입력칸의 글자를 주소에 옮기는 파일이에요. 주소가 맞으니 이 일은 끝났어요.",
+            "메뉴가 올 때까지 보여 줄 문장만 있는 파일이에요. 메뉴를 고르지 않아요."
+          ],
+          "explain": "주소를 읽어 메뉴를 거르는 일은 서버의 page가 해요. `filter`에 넣은 조건을 확인해요.",
           "page": 5
         }
       ]
@@ -34,27 +44,36 @@
       "questions": [
         {
           "id": "m1",
-          "q": "`app/menu/page.tsx`에서 `searchParams`를 받는 타입 `PageProps<\"/menu\">`에 대한 설명으로 맞는 것은 무엇인가요?",
-          "code": "export default async function MenuPage({ searchParams }: PageProps<\"/menu\">) {\n  const { q, sort } = await searchParams;\n}",
+          "q": "`/menu?drink=tea`로 열었을 때 page에서 `tea`를 꺼내는 줄은 무엇인가요?",
           "choices": [
-            "`react` 패키지에서 직접 `import`해야 해요",
-            "Next.js가 폴더 구조를 보고 주소마다 만들어 주는 타입이라 따로 `import`하지 않아도 돼요",
-            "클라이언트 컴포넌트에서만 쓸 수 있어요"
+            "`const { drink } = searchParams;`",
+            "`const drink = searchParams.get(\"drink\");`",
+            "`const { drink } = await searchParams;`"
           ],
-          "answer": 1,
-          "explain": "`searchParams`는 `Promise`이므로 `await`로 꺼내 쓰고, `PageProps<\"/menu\">`는 별도 `import` 없이 써요.",
+          "answer": 2,
+          "notes": [
+            "`searchParams`는 Promise예요. 기다리지 않고 꺼내면 `undefined`예요.",
+            "`get`은 브라우저 쪽 `useSearchParams()`가 준 값에서 써요. page가 받는 값에는 없어요.",
+            ""
+          ],
+          "explain": "`await`로 기다리면 `{ drink: \"tea\" }` 객체가 나와요. 이름은 `?` 뒤에 적은 이름과 같아야 해요.",
           "page": 6
         },
         {
           "id": "m2",
-          "q": "`/menu?q=빙수`처럼 맞는 메뉴가 하나도 없을 때 `list.length === 0` 조건으로 안내 문구를 그리는 까닭은 무엇인가요?",
+          "q": "입력칸에 실수로 빈칸을 먼저 쳐서 ` 라`로 찾았어요. 목록은 어떻게 되나요?",
           "choices": [
-            "`list`가 비어 있으면 React가 오류를 던지기 때문이에요",
-            "`searchParams`를 비우기 위해서예요",
-            "아무것도 안 보이면 화면이 고장 난 것처럼 보이기 때문이에요"
+            "라떼만 나와요",
+            "맞는 메뉴가 없다고 나와요",
+            "메뉴 넷이 다 나와요"
           ],
-          "answer": 2,
-          "explain": "빈 상태 문구를 그려 주면 검색 결과가 없다는 사실을 손님이 바로 알 수 있어요.",
+          "answer": 1,
+          "notes": [
+            "`includes`는 빈칸도 글자로 봐요. `라떼`에는 ` 라`가 들어 있지 않아요.",
+            "",
+            "검색어가 빈 글자일 때의 모습이에요. 빈칸 하나와 빈 글자는 달라요."
+          ],
+          "explain": "이름에 ` 라`가 그대로 든 메뉴가 없어요. 빈칸을 무시하려면 `q.trim()`으로 자른 뒤 걸러요.",
           "page": 8
         }
       ]
@@ -63,40 +82,38 @@
       "part": "하나씩 보기",
       "questions": [
         {
-          "id": "d1",
-          "q": "`await searchParams`로 꺼낸 `q`의 값이 될 수 있는 세 가지 모양은 무엇인가요?",
+          "id": "p1",
+          "q": "누가 주소에 정렬을 두 번 적어 `/menu?sort=price-asc&sort=price-desc`로 열었어요. 목록은 어떤 순서인가요?",
           "choices": [
-            "`string`(`?q=라`), `string[]`(`?q=라&q=모`), `undefined`(없을 때)",
-            "`string`, `number`, `boolean`",
-            "항상 `string` 하나뿐이에요"
+            "가격이 낮은 메뉴부터",
+            "가격이 높은 메뉴부터",
+            "파일에 적힌 순서대로"
           ],
-          "answer": 0,
-          "explain": "같은 이름이 두 번 오면 배열(`string[]`)이 되므로 `typeof q === \"string\" ? q : \"\"`처럼 글자일 때만 검색어로 써요.",
+          "answer": 2,
+          "notes": [
+            "첫 번째 값만 쓰지 않아요. 같은 이름이 두 번 오면 둘을 배열로 담아요.",
+            "나중 값이 앞의 값을 덮지 않아요. `sort`에는 두 글자가 든 배열이 와요.",
+            ""
+          ],
+          "explain": "`sort`가 배열이라 `\"price-asc\"`와도 `\"price-desc\"`와도 같지 않아요. 두 조건을 모두 지나쳐 정렬하지 않아요.",
           "page": 9
         },
         {
-          "id": "d2",
-          "q": "`const list = menus.filter(...);` 뒤에 `list.sort((a, b) => a.price - b.price);`를 해도 `getMenus()`가 준 원본 `menus` 배열이 바뀌지 않는 까닭은 무엇인가요?",
+          "id": "p2",
+          "q": "지금 주소는 `/menu?q=라`예요. 주소창에서 낮은 가격순까지 붙이려면 어떻게 적나요?",
           "choices": [
-            "`sort`는 원래 새 배열을 만들어 돌려주기 때문이에요",
-            "`filter`가 이미 새 배열 `list`를 만들어 주었고 그 `list`를 정렬했기 때문이에요",
-            "`menus`는 숫자가 아니라서 정렬되지 않기 때문이에요"
+            "`/menu?q=라&sort=price-asc`",
+            "`/menu?q=라?sort=price-asc`",
+            "`/menu?q=라/sort=price-asc`"
           ],
-          "answer": 1,
-          "explain": "`sort`는 배열 자체를 바꾸는 메서드지만, `filter`가 만든 새 배열을 정렬하므로 캐시된 원본 `menus`는 안전해요.",
-          "page": 11
-        },
-        {
-          "id": "d3",
-          "q": "`/menu?q=라&sort=price-asc`를 `curl`로 받았을 때 응답 HTML 안에 라떼 카드와 `<input ... value=\"라\" />`가 이미 들어 있는 까닭은 무엇인가요?",
-          "choices": [
-            "`curl`이 브라우저 JavaScript를 실행해 채워 넣었기 때문이에요",
-            "`localStorage`에 저장된 값이 HTML에 들어갔기 때문이에요",
-            "서버가 주소를 읽고 거르고 정렬해 다 그린 HTML을 보내기 때문이에요"
+          "answer": 0,
+          "notes": [
+            "",
+            "`?`는 처음 한 번만 써요. 이렇게 적으면 검색어가 `라?sort=price-asc`가 돼요.",
+            "`/`는 주소의 폴더를 나눠요. `?` 뒤에서는 검색어의 한 글자로 들어가요."
           ],
-          "answer": 2,
-          "explain": "JS가 실행되기 전에도 검색 결과와 입력칸 값이 HTML에 이미 들어 있어요.",
-          "page": 13
+          "explain": "`?` 뒤의 `이름=값`은 `&`로 이어요. page는 `q`와 `sort`를 따로 꺼내요.",
+          "page": 12
         }
       ]
     },
@@ -105,39 +122,55 @@
       "questions": [
         {
           "id": "f1",
-          "q": "`MenuFilter.tsx`에서 `useSearchParams()`로 받은 값을 `new URLSearchParams(searchParams)`로 복사해 고치는 까닭은 무엇인가요?",
+          "q": "무엇이 찍히나요?",
+          "code": "const params = new URLSearchParams(\"q=녹&sort=price-desc&page=2\");\nparams.set(\"q\", \"모카\");\nparams.delete(\"page\");\nconsole.log(params.get(\"page\"), params.get(\"sort\"));",
           "choices": [
-            "`useSearchParams()`가 돌려주는 값은 읽기 전용이라 직접 `set`이나 `delete`를 할 수 없기 때문이에요",
-            "`URLSearchParams`를 쓰지 않으면 한글을 읽지 못하기 때문이에요",
-            "`router.replace`가 `URLSearchParams` 객체만 받기 때문이에요"
+            "`2 price-desc`",
+            "`null price-desc`",
+            "`undefined null`"
           ],
-          "answer": 0,
-          "explain": "복사본에서 값이 있으면 `set`, 비었으면 `delete`로 이름째 지워 `?q=` 같은 빈 칸이 남지 않게 해요.",
-          "page": 14
+          "answer": 1,
+          "notes": [
+            "`delete`가 `page`를 이름째 지웠어요. 지운 뒤에는 옛 값을 꺼낼 수 없어요.",
+            "",
+            "`get`은 없는 이름에 `undefined`가 아니라 `null`을 줘요. `sort`는 건드리지 않았어요."
+          ],
+          "explain": "`set`은 `q`만 바꾸고 `delete`는 `page`만 지워요. 나머지 값은 그대로 남아요.",
+          "page": 15
         },
         {
           "id": "f2",
-          "q": "검색 입력칸에서 주소를 바꿀 때 `router.push` 대신 `router.replace`를 쓰는 까닭은 무엇인가요?",
+          "q": "홈에서 메뉴로 와서 검색칸에 `ab`를 한 글자씩 쳤어요. 검색칸은 `router.push`를 써요. 뒤로 가기를 두 번 누르면 어디인가요?",
           "choices": [
-            "`router.push`는 쿼리 문자열(`?q=...`)을 붙일 수 없기 때문이에요",
-            "`router.push`는 글자마다 브라우저 기록을 쌓아 뒤로 가기가 불편해지지만, `router.replace`는 현재 기록만 바꿔 뒤로 가기 한 번으로 이전 페이지로 가요",
-            "`router.replace`는 서버 `page.tsx`를 다시 실행하지 않기 때문이에요"
+            "`/menu?q=a`",
+            "`/`",
+            "`/menu`"
           ],
-          "answer": 1,
-          "explain": "검색·필터 변경은 `replace`, 다른 페이지로 이동할 때는 `Link`나 `push`가 어울려요.",
+          "answer": 2,
+          "notes": [
+            "한 번 눌렀을 때의 주소예요. 두 글자를 쳤으니 기록이 두 칸 쌓였어요.",
+            "세 번 눌러야 홈이에요. `replace`를 썼다면 한 번 만에 홈으로 갔어요.",
+            ""
+          ],
+          "explain": "기록은 `/`, `/menu`, `/menu?q=a`, `/menu?q=ab` 순서로 쌓였어요. 두 칸 돌아가면 `/menu`예요.",
           "page": 17
         },
         {
           "id": "f3",
-          "q": "`<Link href={{ pathname: \"/menu\", query: { q: \"모카\" } }}>`처럼 `href`를 객체로 적으면 좋은 점은 무엇인가요?",
+          "q": "검색칸에 `defaultValue={q}`만 적었어요. `/menu?q=모카`에서 메뉴 줄의 `메뉴`를 눌러 `/menu`로 갔어요. 검색칸에는 무엇이 있나요?",
           "choices": [
-            "클라이언트 컴포넌트에서만 쓸 수 있어요",
-            "뒤로 가기 기록을 남기지 않아요",
-            "Next.js가 한글 `\"모카\"`를 `%EB%AA%A8%EC%B9%B4`로 알아서 인코딩해 주소를 만들어 줘요"
+            "`모카`",
+            "빈칸",
+            "`메뉴 이름으로 찾기`"
           ],
-          "answer": 2,
-          "explain": "객체로 `pathname`과 `query`를 넘기면 한글 검색어도 안전하게 인코딩된 링크가 만들어져요.",
-          "page": 19
+          "answer": 0,
+          "notes": [
+            "",
+            "주소를 따라오게 하는 코드가 없어요. 칸이 새로 그려지지 않으니 비워지지도 않아요.",
+            "칸이 비어 있을 때 흐리게 보이는 안내예요. 지금은 글자가 들어 있어요."
+          ],
+          "explain": "`defaultValue`는 칸을 처음 만들 때 한 번만 쓰여요. 주소가 밖에서 바뀌면 `useEffect`로 칸에 다시 넣어요.",
+          "page": 18
         }
       ]
     },
@@ -145,27 +178,37 @@
       "part": "요청마다 만드는 페이지",
       "questions": [
         {
-          "id": "p1",
-          "q": "`app/menu/page.tsx`가 `await searchParams`를 읽게 바꾼 뒤 `npm run build` Route 표에서 `/menu`의 기호가 `○`에서 `◐`로 바뀐 까닭은 무엇인가요?",
+          "id": "r1",
+          "q": "`app/search/page.tsx`를 만들어 `await searchParams`로 검색어를 읽고, `loading.tsx`도 뒀어요. build 표에서 `/search` 앞의 기호는 무엇인가요?",
           "choices": [
-            "손님마다 주소 뒤쪽(`?q=...`)이 달라 메뉴 목록을 미리 하나로 만들 수 없어, 틀만 빌드 때 만들고 메뉴는 요청 때 이어 보내기(Partial Prerender) 때문이에요",
-            "`/menu`에 오류가 생겨 정적 빌드에 실패했기 때문이에요",
-            "`getMenus()`의 `\"use cache\"`를 지웠기 때문이에요"
+            "`○`",
+            "`ƒ`",
+            "`◐`"
           ],
-          "answer": 0,
-          "explain": "빌드 때 만든 틀(`loading.tsx` 문구)이 먼저 가고, 요청 때 만든 메뉴 목록이 숨긴 칸(`S:0`)으로 뒤따라와 자리를 바꿔 끼워요.",
+          "answer": 2,
+          "notes": [
+            "미리 다 만들어 둘 수 있는 페이지의 기호예요. 검색어는 요청이 와야 알 수 있어요.",
+            "통째로 요청 때 도는 `/api/orders` 같은 주소의 기호예요. 여기는 틀을 미리 만들 수 있어요.",
+            ""
+          ],
+          "explain": "`loading.tsx`까지의 틀은 build 때 만들고, 검색 결과는 요청마다 만들어 이어 보내요.",
           "page": 20
         },
         {
-          "id": "p2",
-          "q": "`/menu`가 요청마다 다시 실행되는데도 `data/menus.json` 파일을 매번 다시 읽지 않는 까닭은 무엇인가요?",
+          "id": "r2",
+          "q": "메모가 없는 서버에 세 손님이 `?q=라`, `?q=모`, `?sort=price-asc`를 차례로 열었어요. `menus.json` 파일은 몇 번 읽나요?",
           "choices": [
-            "브라우저가 `menus.json`을 캐시해 보내 주기 때문이에요",
-            "`searchParams`는 `page.tsx`에서만 읽고, `getMenus()`는 주소를 모른 채 `\"use cache\"`로 메뉴 배열을 캐시해 꺼내 쓰기 때문이에요",
-            "요청마다 실행되면 `readFile`이 건너뛰어지기 때문이에요"
+            "한 번",
+            "두 번",
+            "세 번"
           ],
-          "answer": 1,
-          "explain": "메뉴 읽기는 `getMenus()` 캐시에서 꺼내고, 주소에 따라 거르고 정렬하는 일만 `page.tsx`가 요청마다 해요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "검색어가 있는지 없는지로 나뉘지 않아요. `getMenus()`에는 검색어를 넘기지 않아요.",
+            "page는 세 번 실행돼요. 그 안의 `getMenus()`는 메모해 둔 목록을 돌려줘요."
+          ],
+          "explain": "`getMenus()`는 주소를 모르니 메모도 하나예요. 거르고 정렬하는 일만 손님마다 새로 해요.",
           "page": 22
         }
       ]
@@ -175,26 +218,36 @@
       "questions": [
         {
           "id": "c1",
-          "q": "`useState`, `localStorage`, URL(주소) 중 URL에 두기에 가장 어울리는 상태와 절대 넣지 말아야 할 것은 무엇인가요?",
+          "q": "장바구니에 담은 메뉴는 새로 고쳐도 남아야 하지만, 친구에게 보내는 주소에는 없어야 해요. 어디에 두나요?",
           "choices": [
-            "어울리는 것: 비밀번호·토큰, 넣지 말 것: 검색어",
-            "어울리는 것: 장바구니, 넣지 말 것: 정렬 기준",
-            "어울리는 것: 검색어·정렬·고른 분류, 넣지 말 것: 비밀번호나 개인 정보"
+            "`useState`",
+            "localStorage",
+            "주소의 `?cart=`"
           ],
-          "answer": 2,
-          "explain": "주소는 그대로 보이고 방문 기록에도 남으므로 남에게 공유해도 되는 검색·정렬 상태만 둬요.",
+          "answer": 1,
+          "notes": [
+            "새로 고치면 처음 값으로 돌아가요. 담은 메뉴가 사라져요.",
+            "",
+            "주소를 받은 친구의 화면에도 내 장바구니가 그대로 나와요."
+          ],
+          "explain": "localStorage는 그 브라우저에만 남아요. 남에게 보여 주고 싶은 상태만 주소에 둬요.",
           "page": 23
         },
         {
           "id": "c2",
-          "q": "서버 컴포넌트(`page.tsx`)와 클라이언트 컴포넌트(`MenuFilter.tsx`)에서 쿼리 문자열을 읽는 방법이 바르게 짝지어진 것은 무엇인가요?",
+          "q": "`\"use client\"`를 적은 `SortBadge.tsx`에서 지금 정렬 값을 보여 주려고 해요. 어떻게 읽나요?",
           "choices": [
-            "서버: `await searchParams`, 브라우저: `useSearchParams().get(\"q\")`",
-            "서버: `useSearchParams()`, 브라우저: `await searchParams`",
-            "양쪽 모두 `window.location.search`"
+            "`(await searchParams).sort`",
+            "`useRouter().sort`",
+            "`useSearchParams().get(\"sort\")`"
           ],
-          "answer": 0,
-          "explain": "서버는 매개변수 `searchParams`를 `await`해 객체로 읽고, 브라우저는 `useSearchParams` 훅의 `.get()`으로 읽어요.",
+          "answer": 2,
+          "notes": [
+            "서버의 page가 읽는 방법이에요. 브라우저 컴포넌트는 `searchParams`를 props로 받지 않아요.",
+            "`useRouter()`는 주소를 바꾸는 도구예요. 지금 값을 담고 있지 않아요.",
+            ""
+          ],
+          "explain": "브라우저 컴포넌트는 `useSearchParams()`로 `?` 뒤쪽을 읽어요. 주소가 바뀌면 다시 그려져요.",
           "page": 24
         }
       ]
@@ -204,38 +257,53 @@
       "questions": [
         {
           "id": "e1",
-          "q": "`const { q, sort } = await searchParams;` 뒤에 `const keyword = q ?? \"\";`라고 쓰면 `npm run build`에서 `TS2345` 오류가 나는 까닭은 무엇인가요?",
+          "q": "page에 `if (sort?.startsWith(\"price\"))`를 적었더니 build에서 타입 오류가 났어요. 어떻게 고치나요?",
           "choices": [
-            "`??` 연산자는 서버 컴포넌트에서 쓸 수 없기 때문이에요",
-            "`??`는 `null`과 `undefined`만 바꿔 주고 `string[]` 배열은 그대로 남아 `includes(keyword)`에 넣을 수 없기 때문이에요",
-            "`q`가 숫자 타입이기 때문이에요"
+            "`if (typeof sort === \"string\" && sort.startsWith(\"price\"))`",
+            "`if (sort!.startsWith(\"price\"))`",
+            "`if (sort !== undefined && sort.startsWith(\"price\"))`"
           ],
-          "answer": 1,
-          "explain": "`typeof q === \"string\" ? q : \"\"`로 글자일 때만 남겨야 타입이 `string` 하나로 좁혀져요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "`!`는 `undefined`가 아니라고 알릴 뿐이에요. `string[]`일 수 있다는 것은 그대로예요.",
+            "`undefined`만 걸러요. 배열에는 `startsWith`가 없어서 같은 오류가 남아요."
+          ],
+          "explain": "`sort`는 글자, 배열, `undefined` 셋 중 하나예요. `typeof`로 글자일 때만 들어가게 해요.",
           "page": 26
         },
         {
           "id": "e2",
-          "q": "`app/menu/loading.tsx`를 지운 채로 `npm run build`를 실행하면 `/menu`에서 빌드가 멈추는 까닭은 무엇인가요?",
+          "q": "300ms 기다리는 검색칸에 0, 200, 400, 1000, 1100ms에 한 글자씩 쳤어요. 서버로 가는 `GET`은 몇 번인가요?",
           "choices": [
-            "`loading.tsx`가 없으면 `MenuFilter`가 import되지 않기 때문이에요",
-            "`searchParams`를 쓰는 폴더에는 `error.tsx`와 `loading.tsx`가 모두 필수 문법이기 때문이에요",
-            "`searchParams` 같은 요청 시점 값을 `<Suspense>` 밖에서 읽으면 미리 그릴 수 없는데, `loading.tsx`가 `page`를 `<Suspense>`로 감싸는 역할을 하기 때문이에요"
+            "한 번",
+            "다섯 번",
+            "두 번"
           ],
           "answer": 2,
-          "explain": "Cache Components 설정에서는 `searchParams` 접근을 `<Suspense>`(또는 `loading.tsx`)로 감싸야 빌드가 통과해요.",
-          "page": 28
+          "notes": [
+            "400ms와 1000ms 사이가 300ms보다 길어요. 그 사이에 예약 하나가 실행돼요.",
+            "기다리지 않을 때의 횟수예요. 다음 글자가 300ms 안에 오면 앞의 예약을 지워요.",
+            ""
+          ],
+          "explain": "700ms에 한 번, 1400ms에 한 번 가요. 300ms 동안 새 글자가 없을 때마다 실행돼요.",
+          "page": 29
         },
         {
           "id": "e3",
-          "q": "한글로 `아메`를 칠 때 `ㅇ → 아 → 암 → 아메`마다 GET 요청이 4번 나가는 문제를 줄이기 위해 `MenuFilter`에서 쓰는 방법은 무엇인가요?",
+          "q": "예약한 함수가 글자를 친 순간의 `searchParams`로 주소를 만들어요. `카`를 치고 0.1초 뒤 `높은 가격순`을 골랐어요. 마지막 주소는 무엇인가요?",
           "choices": [
-            "`clearTimeout`과 `setTimeout(..., 300)`으로 300ms 기다렸다 마지막 한 번만 `update(\"q\", value)`를 불러요",
-            "`onChange`를 지우고 `F5`를 누르게 해요",
-            "`router.push`로 바꿔요"
+            "`/menu?sort=price-desc&q=카`",
+            "`/menu?q=카`",
+            "`/menu?sort=price-desc`"
           ],
-          "answer": 0,
-          "explain": "다음 글자가 들어오면 앞의 예약을 지우고 300ms 뒤 한 번만 주소를 바꿔 불필요한 요청을 줄여요.",
+          "answer": 1,
+          "notes": [
+            "바라던 주소예요. 예약이 실행될 때 `window.location.search`를 다시 읽으면 이렇게 돼요.",
+            "",
+            "0.1초에는 이 주소였어요. 0.3초에 예약이 실행되면서 한 번 더 바뀌었어요."
+          ],
+          "explain": "글자를 친 순간에는 정렬이 없었어요. 그때의 값으로 만든 주소가 나중에 와서 정렬을 지워요.",
           "page": 29
         }
       ]
@@ -245,26 +313,36 @@
       "questions": [
         {
           "id": "s1",
-          "q": "`/menu?q=모카&sort=price-asc` 주소를 복사해 새 탭에 붙여 넣었을 때 입력칸, 정렬 상자, 메뉴 목록이 모두 똑같이 열리는 까닭은 무엇인가요?",
+          "q": "친구가 보낸 `/menu?q=녹&sort=price-asc`를 열었어요. 그 뒤 친구가 자기 화면에서 검색어를 지웠어요. 내 화면은 어떻게 되나요?",
           "choices": [
-            "크롬이 이전 탭의 `useState`를 새 탭으로 자동 복사하기 때문이에요",
-            "새 탭이 주소만 들고 서버에 물으면 서버가 주소대로 거르고 정렬해 HTML을 만들고, `MenuFilter`가 `defaultValue`로 입력칸과 정렬 상자를 채우기 때문이에요",
-            "`localStorage`에 마지막 검색어가 저장되어 있기 때문이에요"
+            "그대로 `녹`으로 찾은 결과예요",
+            "검색어가 함께 지워져요",
+            "새로고침하면 메뉴 넷이 나와요"
           ],
-          "answer": 1,
-          "explain": "새 탭은 아무 기억도 없지만 상태가 주소에 들어 있어 같은 화면을 그대로 복원해요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "주소는 보낼 때 적힌 글자예요. 두 화면이 서로 이어져 있지는 않아요.",
+            "새로고침해도 내 주소창의 `q=녹`으로 다시 물어요. 친구가 바꾼 것은 친구의 주소예요."
+          ],
+          "explain": "상태는 내 주소창에 있어요. 같은 주소로 시작했을 뿐, 그 뒤로는 따로 바뀌어요.",
           "page": 30
         },
         {
           "id": "s2",
-          "q": "`curl \"http://localhost:3000/menu?q=라\"`처럼 주소에 한글을 그대로 넣으면 `400 Bad Request`가 오는 까닭과 올바른 `curl` 옵션은 무엇인가요?",
+          "q": "`curl -s http://localhost:3000/menu --data-urlencode \"q=녹차\"`처럼 `-G`를 빠뜨렸어요. 어떤 요청이 가나요?",
           "choices": [
-            "`curl`은 한글 응답을 받을 수 없어서 `-H \"Accept-Language: ko\"`를 붙여야 해요",
-            "`POST`로 보내야 한글이 들어가요",
-            "HTTP 요청 주소 줄에는 영어·숫자·기호만 들어가야 해서, `-G --data-urlencode \"q=라\"`로 `%EB%9D%BC`처럼 인코딩해 보내요"
+            "주소에 `?q=`가 붙은 `GET`",
+            "`q=`를 본문에 담은 `POST`",
+            "`q=`가 빠진 `GET`"
           ],
-          "answer": 2,
-          "explain": "브라우저 주소창과 `Link`는 알아서 인코딩하지만, `curl`에서는 `-G`와 `--data-urlencode`를 함께 써야 해요.",
+          "answer": 1,
+          "notes": [
+            "`-G`가 있을 때의 요청이에요. `-G`가 값을 주소 뒤로 옮겨 줘요.",
+            "",
+            "값은 본문에 실려 가요. `--data`로 시작하는 옵션을 쓰면 메서드도 바뀌어요."
+          ],
+          "explain": "`--data-urlencode`만 쓰면 `POST`가 돼요. page는 주소에서만 검색어를 읽으니 `-G`를 함께 적어요.",
           "page": 31
         }
       ]

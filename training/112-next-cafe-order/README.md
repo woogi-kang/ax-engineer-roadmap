@@ -27,6 +27,7 @@
   - `/orders`: `OrderBoard`가 `useQuery`의 `refetchInterval: 5000`으로 `/api/orders`를 5초마다 다시 받아요(17강).
   - `/admin/orders`: `OrderAdmin`이 `useMutation`으로 `PATCH /api/orders/:id`를 보내 완료로 바꿔요(18강).
   - `data/orders.ts`: 14강에서 만든 `addOrder`, `getOrders`, `updateOrderStatus`, `OrderError`가 `data/orders.json`에 주문을 적어요.
+- 앞 강의 파일이 없거나 다르면 [시작 파일](./start/)을 받아 `~/next-cafe` 폴더에 덮어써요. 점으로 시작하는 파일은 Finder에 안 보이니 `unzip -o ~/Downloads/112-next-cafe-order-start.zip -d ~/next-cafe`로 풀어요. 폴더부터 없으면 `npx create-next-app@latest next-cafe`(추천 기본값)로 먼저 만들어요. 덮어쓴 뒤 `cp .env.example .env.local`과 `npm install zod zustand @tanstack/react-query @tanstack/react-query-devtools`를 쳐요. 메뉴 사진은 들어 있지 않으니 `public/images`에 아무 사진이나 `americano.jpg`, `latte.jpg`, `mocha.jpg`, `greentea.jpg`, `new.jpg`라는 이름으로 넣어요.
 - React 13강의 `~/cafe-server`와 파이썬 서버(`uv run python -m http.server 8000`)를 켜 둬요. `/menu`의 공지를 물어요.
 - 11강의 `"use server"`와 Server Action, 12강의 `useActionState`와 zod `safeParse`, `z.flattenError`, 자바스크립트 7강의 `JSON.stringify`와 `JSON.parse`를 배운 것으로 써요.
 - 다루지 않아요: 로그인과 회원, 결제, 실시간 알림(WebSocket), 데이터베이스(다음 챕터).
@@ -59,7 +60,7 @@
 /admin/orders   ─ useMutation PATCH ────────▶  /api/orders/1: updateOrderStatus()  (18강)
 ```
 
-**새로 쓰는 코드는 두 파일이에요.** 18강과 19강의 끝 모양을 비교하면 `app/cart/actions.ts`와 `components/OrderForm.tsx`가 새로 생기고, `app/cart/page.tsx`에는 `<OrderForm />` 두 줄만 더해져요. 나머지는 11~18강에서 만든 것을 그대로 불러요.
+**새로 쓰는 코드는 두 파일이에요.** 18강과 19강의 끝 모양을 비교하면 `app/cart/actions.ts`와 `components/OrderForm.tsx`가 새로 생기고, `app/cart/page.tsx`에는 `<OrderForm />` 두 줄만 더해져요. 끝에서 `CartList`에 빼기 버튼을 달아요. 나머지는 11~18강에서 만든 것을 그대로 불러요.
 
 **장바구니는 브라우저에만 있어요.** Zustand 장바구니는 손님 브라우저의 메모리와 `localStorage`의 `cart`에 있어요. 그래서 서버로 보내려면 폼에 실어야 해요. FormData의 값은 글자만 되니 배열을 `JSON.stringify`로 글자로 바꿔 숨은 칸 `items`에 넣고, 서버에서 `JSON.parse`로 되돌려요.
 
@@ -73,11 +74,11 @@
 | --- | --- | --- | --- |
 | 메뉴 목록, 가격, 품절 | 서버 컴포넌트(`getMenus()`, 7강의 `use cache`) | 가게(`/admin`, `updateTag("menus")`) | `/menu`, `/admin`, `addOrder` |
 | 검색어와 정렬 | URL(`/menu?q=카&sort=price-asc`) | 손님 입력, `router.replace` | `MenuFilter`(15강) |
-| 장바구니 | Zustand(`localStorage`의 `cart`) | 손님의 `+` `−` 버튼, 주문 성공 뒤 `clear` | `QtyButton`, `CartCount`, `CartList`(16강) |
+| 장바구니 | Zustand(`localStorage`의 `cart`) | 손님의 `+` `−` `빼기` 버튼, 주문 성공 뒤 `clear` | `QtyButton`, `CartCount`, `CartList`(16강) |
 | 주문 넣기와 그 결과 | Server Action(`placeOrder`)과 `useActionState` | 주문하기 버튼 | `OrderForm`(19강) |
 | 주문 목록과 상태 | TanStack Query(`["orders"]`, 5초마다) | 서버의 `data/orders.json`, 가게의 PATCH | `OrderBoard`(17강), `OrderAdmin`(18강) |
 
-**새 상태는 질문 순서로 둘 곳을 골라요.** 서버의 파일이나 데이터베이스에 있어야 하는 값이면 서버 컴포넌트에서 읽어요. 주소를 보내면 같은 화면이 나와야 하는 값이면 URL에 둬요. 이 손님의 브라우저에서만 쓰고 페이지를 옮겨도 남아야 하면 Zustand에 둬요. 폼 하나를 보내고 그 결과만 보여 주면 Server Action과 `useActionState`를 써요. 서버에 있는 목록을 브라우저가 계속 새로 받아야 하면 TanStack Query를 써요.
+**새 상태는 질문 순서로 둘 곳을 골라요.** 서버에 있는 값인데 화면을 열어 둔 채 계속 새로 받아야 하면 TanStack Query를 써요. 서버에 있지만 화면을 열 때 한 번 읽으면 되면 서버 컴포넌트에서 읽어요. 주소를 보내면 같은 화면이 나와야 하는 값이면 URL에 둬요. 이 손님의 브라우저에서만 쓰고 페이지를 옮겨도 남아야 하면 Zustand에 둬요. 폼 하나를 보내고 그 결과만 보여 주면 Server Action과 `useActionState`를 써요. 모두 아니면 그 컴포넌트의 `useState`로 충분해요.
 
 | | `placeOrder`(Server Action) | `POST /api/orders`(14강 Route Handler) | `OrderAdmin`(18강 `useMutation`) |
 | --- | --- | --- | --- |
@@ -291,7 +292,25 @@ curl -s localhost:3000/api/orders
 
 `curl -s localhost:3000/api/orders`를 다시 쳐요. 2번 주문은 `"price":4500`, `"total":9000`이에요. 숨은 칸에 적은 100원은 쓰이지 않았어요.
 
-담아 둔 사이에 품절이 되면 어떻게 될까요? 하늘이 모카 1잔을 담아 둔 사이에 가게가 `/admin`에서 모카를 품절로 바꿨어요(13강의 `toggleSoldOut`, `updateTag("menus")`). 장바구니는 브라우저에 있으니 모카가 그대로 남아 있어요. 그대로 주문하면 `addOrder`가 새로 읽은 메뉴에서 품절을 보고 `OrderError`를 던져요. `placeOrder`는 그 문구를 `{"message":"모카는 지금 품절이에요","customer":"하늘"}`로 돌려줘요. `orderId`가 없으니 장바구니는 비지 않아요. 손님이 모카만 빼고 다시 주문하면 돼요. 품절 검사를 브라우저의 카드에만 맡기면 이 주문이 그대로 들어갔을 거예요.
+담아 둔 사이에 품절이 되면 어떻게 될까요? 하늘이 모카 1잔을 담아 둔 사이에 가게가 `/admin`에서 모카를 품절로 바꿨어요(13강의 `toggleSoldOut`, `updateTag("menus")`). 장바구니는 브라우저에 있으니 모카가 그대로 남아 있어요. 그대로 주문하면 `addOrder`가 새로 읽은 메뉴에서 품절을 보고 `OrderError`를 던져요. `placeOrder`는 그 문구를 `{"message":"모카는 지금 품절이에요","customer":"하늘"}`로 돌려줘요. `orderId`가 없으니 장바구니는 비지 않아요. 품절 검사를 브라우저의 카드에만 맡기면 이 주문이 그대로 들어갔을 거예요.
+
+이제 모카만 빼고 다시 주문해야 하는데, `/cart`에는 비우기 버튼뿐이에요. 16강에서 만든 store에는 한 잔을 빼는 `remove`가 이미 있어요. `components/CartList.tsx`에서 `remove`를 꺼내고, 줄마다 빼기 버튼을 달아요.
+
+```tsx
+  const remove = useCartStore((s) => s.remove);
+```
+
+```tsx
+            <span>{i.price * i.qty}원</span>
+            <button
+              className="ml-4 text-base text-amber-800 underline"
+              onClick={() => remove(i.menuId)}
+            >
+              빼기
+            </button>
+```
+
+첫 줄은 `clear`를 꺼내는 줄 위에, 버튼은 `<span>` 바로 아래에 넣어요. 직접 해 봐요. 모카 1잔과 아메리카노 1잔을 담고, 새 탭의 `/admin`에서 모카의 "판매 중"을 눌러 품절로 바꾼 뒤 주문해요. "모카는 지금 품절이에요"가 나오면 모카의 빼기를 누르고 다시 주문하기를 눌러요. 아메리카노만 주문이 들어가요. 끝나면 `/admin`에서 모카를 되돌려요.
 
 올리기 전에 build로 타입을 확인해요(10강). 이 챕터에서 바뀐 페이지만 옮겼어요.
 
@@ -333,7 +352,7 @@ npm run build
 | `장바구니 내용을 읽지 못했어요`(빨간 글자) | `items`가 JSON 배열이 아니에요. 숨은 칸을 `String(배열)`로 감싸면 `"[object Object]"`가 가요 | `JSON.stringify(...)`로 감싸요 |
 | `장바구니가 비어 있어요`(빨간 글자) | `items`가 `[]`예요 | `/menu`에서 담고 와요 |
 | `주문하는 분 이름을 적어 주세요` | 이름이 비었거나 띄어쓰기만 있어요 | 이름을 적어요 |
-| `라떼는 지금 품절이에요` | 담아 둔 메뉴를 가게가 품절로 바꿨어요 | 장바구니에서 빼고 다시 주문해요 |
+| `라떼는 지금 품절이에요` | 담아 둔 메뉴를 가게가 품절로 바꿨어요 | `/cart`에서 그 메뉴의 빼기를 누르고 다시 주문해요 |
 | 주문했는데 장바구니가 그대로예요 | `sendOrder`에 `clear()`가 없거나, `placeOrder`가 `orderId`를 돌려주지 않아요 | 성공할 때 `orderId`를 돌려주고 `sendOrder`에서 `clear()`를 불러요 |
 | 두 번째로 담은 커피가 `/cart`에서 사라져요 | `useEffect`에서 `state.orderId`를 보고 비웠어요. `/cart`가 다시 보일 때 또 돌아요 | `sendOrder`에서 비우고, 완료 화면은 `items.length === 0`일 때만 보여 줘요 |
 | `/orders`에 새 주문이 바로 안 보여요 | 5초마다 다시 받아요(17강) | 5초 기다리거나 새로고침해요 |
@@ -343,31 +362,11 @@ npm run build
 <details>
 <summary>파일 구조와 다시 만드는 법</summary>
 
-```
-tools/
-  start/             18강 끝 모양에 app/cart/actions.ts, components/OrderForm.tsx를 더한 next-cafe 끝 모양
-                     (app, components, data, stores, lib. app/cart/page.tsx에 <OrderForm /> 두 줄)
-  root/              next.config.ts, .env.example, .gitignore (9강)
-  cafe-server/api/   notice.json
-  make_images.py     메뉴 그림 5장(아메리카노, 라떼, 모카, 녹차, 새 메뉴)을 그려요
-  action.sh          브라우저 JS와 같은 Next-Action 요청으로 placeOrder, toggleSoldOut을 불러 돌려받은 값을 봐요
-  demo.js            덱이 보여 주는 것을 실제 next-cafe에서 돌려 out/에 저장해요(dev 서버, Chromium 캡처, curl, 함정 build)
-  strip.cjs          터미널 출력의 색 코드를 지워요
-  out/               demo.js가 받은 값(res.json)과 화면 캡처(shots/)
-  gen.py             slides/*.html과 deck.json을 만들어요(base.py, slides.py, slides2.py를 불러요)
-```
+`start/`는 18강 끝 모양, `tools/start/`는 19강 끝 모양이에요. `tools/action.sh`는 브라우저와 같은 Next-Action 요청으로 `placeOrder`와 `toggleSoldOut`을 부르고, `tools/demo.js`는 실제 next-cafe를 돌려 값과 캡처를 `tools/out/`에 저장해요. 장은 `gen.py`(base.py, slides.py, slides2.py)가 만들어요. 28쪽의 `/cart` 화면은 빼기 버튼을 달기 전 모습이에요.
 
 출력은 실제 Next.js 16.5.1, React 19.3.1, zod 4.6.7, zustand 5.1.0, @tanstack/react-query 5.108.7을 Node.js v26.14.0에서 실행해 옮겼고 경로는 `~/next-cafe`로 바꿔 적었어요. 개발 서버는 3112번 포트로 띄웠고 README의 명령은 수강생 기준 3000번으로 적었어요(출력에 포트가 나오는 줄은 옮기지 않았어요). 만든 곳에서 Google Fonts에 닿지 않아 `NEXT_FONT_GOOGLE_MOCKED_RESPONSES`로 글꼴 응답만 바꿔 build했고, 옮긴 출력에는 영향이 없어요. 빈 장바구니, JSON이 아닌 items, 이름 빈칸, 품절(라떼) 결과는 `tools/action.sh place`로 받은 RSC 응답의 `1:` 줄이고, 정상 주문과 모카 품절 결과는 실제 Chromium에서 주문하기를 눌러 받은 응답이에요. 화면 모습은 `tools/demo.js`가 Playwright로 찍은 캡처예요(`tools/out/shots/`). `OrderForm`의 `sendOrder`(비우기)와 두 번째 주문은 2026-12-22에 같은 버전에서 dev 서버와 Chromium으로 다시 돌려 확인했어요. 장바구니가 브라우저에만 있어서 JS를 끄면 주문할 수 없어요. 오류와 함정의 메시지는 작업용 프로젝트에서 코드를 바꿔 `npx next build`로 받은 출력이에요. `createdAt` 값은 실제로 주문한 시각이에요.
 
-2강의 `~/next-cafe`(추천 기본값)에 19강 끝 모양을 덮어쓰고 켜요.
-
-```bash
-cp -r tools/start/app tools/start/components tools/start/data tools/start/stores tools/start/lib ~/next-cafe/
-cp tools/root/next.config.ts ~/next-cafe/ && cp tools/root/.env.example ~/next-cafe/.env.local
-python3 tools/make_images.py ~/next-cafe/public/images
-cd ~/next-cafe && npm install zod zustand @tanstack/react-query @tanstack/react-query-devtools
-npm run dev
-```
+19강 끝 모양은 2강의 `~/next-cafe`에 `tools/start`와 `tools/root`를 덮어쓰면 돼요. 메뉴 그림은 `python3 tools/make_images.py ~/next-cafe/public/images`로 그려요.
 
 폼을 거치지 않고 `placeOrder`를 바로 부르려면 `/cart`와 `/admin`을 한 번씩 연 뒤, 다른 터미널의 이 챕터 폴더에서 쳐요. 첫 인자는 `items`, 둘째는 이름이에요. `'[]'`, `'abc'`, 품절인 2번을 넣으면 실패한 결과를 볼 수 있고, `toggle 3`은 모카의 품절을 바꿔요.
 
