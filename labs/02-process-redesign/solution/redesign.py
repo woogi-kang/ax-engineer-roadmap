@@ -295,6 +295,9 @@ def compare_as_is_to_be(
     bottleneck_warning: str | None = None
     if net_monthly_saved <= 0:
         bottleneck_warning = "maintenance_erases_savings"
+    elif monthly_net_benefit_krw <= 0:
+        # Some hours are still saved, but the tool cost is worth more than those hours.
+        bottleneck_warning = "running_cost_erases_savings"
     elif active_saved > 0 and elapsed_saved <= 0 and to_be.approval_wait_min > as_is.approval_wait_min:
         bottleneck_warning = "approval_wait_dominates"
 

@@ -81,15 +81,18 @@ stateDiagram-v2
 
 ## 4. 실제 AS-IS vs TO-BE 병목 분석 검증 수치
 
-아래 수치는 `labs/02-process-redesign/solution/run_redesign.py`로 일일 결제 보고서(월 20일, 초기 개발 12시간, 시급 3만 원, 월 도구비 2만 원)의 3가지 시나리오를 실행한 결과예요. 시나리오마다 현재 흐름(AS-IS)과 개선 후 흐름(TO-BE)을 비교해요.
+아래 수치는 `labs/02-process-redesign/solution/run_redesign.py`로 일일 결제 보고서(월 20일, 초기 개발 12시간, 시급 3만 원, 월 도구비 2만 원)의 4가지 시나리오를 실행한 결과예요. 시나리오마다 현재 흐름(AS-IS)과 개선 후 흐름(TO-BE)을 비교해요.
 
 | 시나리오 | 경과 시간 (AS-IS → TO-BE) | 담당자 작업 (AS-IS → TO-BE) | 월 순절감 시간 | 월 순편익 | 회수 기간 | 6개월 ROI | 병목 경고 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **정상 TO-BE** (승인 대기 15분, 점검 60분/월) | 40분 → **27분** (-13분) | 25분 → **10분** (-15분) | **240분** (4시간) | **100,000원** | **3.6개월** | **50.0%** | 없음 |
 | **09:40 고정 승인** (승인 대기 28분) | 40분 → **40분** (0분) | 25분 → **10분** (-15분) | 240분 (4시간) | 100,000원 | 3.6개월 | 50.0% | `approval_wait_dominates` |
+| **손익분기 초과** (월 점검 280분) | 40분 → 27분 (-13분) | 25분 → 10분 (-15분) | 20분 | **-10,000원** | **회수 불가** | **-87.5%** | `running_cost_erases_savings` |
 | **점검 과다** (월 점검 300분) | 40분 → 27분 (-13분) | 25분 → 10분 (-15분) | **0분** | **-20,000원** | **회수 불가** | **-100.0%** | `maintenance_erases_savings` |
 
-확보한 시간을 다른 업무에 쓴다는 전제라서 실제 현금 지출 감소와는 구분해야 해요. 월 점검이 5시간(300분)으로 불어나는 순간 자동화는 적자가 돼요. 그래서 코드를 고치기 전에 원본 파일 양식부터 표준화해야 해요.
+확보한 시간을 다른 업무에 쓴다는 전제라서 실제 현금 지출 감소와는 구분해야 해요.
+
+이 보고서는 월 점검이 260분을 넘으면 적자예요. 월 도구비 2만 원이 담당자 시간 40분어치라서, 아낀 300분에서 40분을 뺀 260분이 손익분기점이에요. 순절감 시간이 0분이 되는 300분에는 이미 매달 2만 원씩 손해를 봐요. 그래서 코드를 고치기 전에 원본 파일 양식부터 표준화해야 해요.
 
 ### 문의 분류 자동화의 ROI 예시 (`labs/01-discovery`)
 
@@ -111,7 +114,7 @@ stateDiagram-v2
 2. 팀에서 반복하는 업무 하나를 골라 아래 3가지를 표로 정리해요.
    - **시간 분리**: 단계별 `담당자 직접 작업 시간`, `시스템 실행 시간`, `승인·회신 대기 시간`을 별도 열로 기록해요
    - **상태와 승인 경계**: 어떤 상태에서만 완료로 갈 수 있는지, 누가 어떤 사유를 남기고 승인하는지 1줄씩 정의해요
-   - **손익분기 점검**: 월간 점검 시간과 도구 비용을 뺀 뒤에도 6개월 안에 회수되는지 확인해요. 적자라면 입력 양식 표준화부터 먼저 해요
+   - **손익분기 점검**: 월간 점검 시간과 도구 비용을 뺀 뒤에도 6개월 안에 회수되는지 확인해요. 위 보고서는 월 점검이 140분 이하일 때만 6개월 안에 회수돼요. 적자라면 입력 양식 표준화부터 먼저 해요
 
 ---
 
@@ -123,7 +126,7 @@ stateDiagram-v2
 
 - `TicketStateMachine.transition()`: 허용 전이 테이블 검증, `RECEIVED -> COMPLETED` 및 `AUTO_GUIDED -> APPROVED` 등 불법 전이 차단, `risk_tier`가 `low`가 아닌 건의 `AUTO_GUIDED` 이동 차단, `COMPLETED` 재전이 차단, 불변 `audit_log` 기록
 - HITL 경계 검증: `approver_ids`에 없는 계정(`svc-returns`, `batch-job` 등)의 승인·반려 시도를 `ApprovalBoundaryError`로 차단하고 빈 사유 거부. 이름 검사 `passes_actor_name_check()`는 목록에 잘못 들어간 `ai_bot`, `system`을 거르는 보조 검사로만 사용
-- `analyze_process()` & `compare_as_is_to_be()`: 경과 시간·작업 시간·승인 대기 분리 집계, 고정 승인 병목(`approval_wait_dominates`) 및 유지보수 잠식(`maintenance_erases_savings`) 자동 감지
+- `analyze_process()` & `compare_as_is_to_be()`: 경과 시간·작업 시간·승인 대기 분리 집계, 고정 승인 병목(`approval_wait_dominates`) 및 유지보수 잠식(`maintenance_erases_savings`), 도구비까지 뺀 적자(`running_cost_erases_savings`) 자동 감지
 
 ### 실행 및 검증 명령어
 
@@ -133,7 +136,7 @@ cd labs
 # 1) 직접 구현(starter)을 대상으로 24개 테스트 실행
 AX_LAB_TARGET=starter pytest 02-process-redesign/tests
 
-# 2) 레퍼런스 구현(solution) 검증 및 3개 시나리오 비교 출력
+# 2) 레퍼런스 구현(solution) 검증 및 4개 시나리오 비교 출력
 pytest 02-process-redesign/tests
 python3 02-process-redesign/solution/run_redesign.py
 ```

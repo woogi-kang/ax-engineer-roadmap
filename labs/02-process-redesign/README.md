@@ -27,6 +27,7 @@
    - 경과 리드타임(`elapsed_min`), 담당자 직접 작업 시간(`operator_active_min`), 시스템 처리 시간(`system_active_min`), 승인 대기 시간(`approval_wait_min`)을 각각 분리 보고한다.
    - 담당자 작업 시간은 줄었지만 승인 대기가 늘어나 전체 종료 시각이 줄지 않는 **고정 승인 시각 병목**을 자동 감지해 `bottleneck_warning="approval_wait_dominates"`를 반환한다.
    - 월간 점검 시간(`monthly_maintenance_min`)과 월 도구 비용(`monthly_tool_cost_krw`)을 차감한 **월 순절감 시간·월 순편익·회수 기간·6개월 ROI**를 계산한다.
+   - 월 순절감 시간이 0분 이하이면 `bottleneck_warning="maintenance_erases_savings"`를 반환한다. 시간은 남아도 도구 비용을 빼고 월 순편익이 0원 이하이면 `"running_cost_erases_savings"`를 반환한다.
 
 ## 통과 기준
 

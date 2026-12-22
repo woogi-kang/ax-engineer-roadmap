@@ -52,13 +52,15 @@ def main() -> None:
 
     rep1 = compare_as_is_to_be(as_is, to_be_normal)
     rep2 = compare_as_is_to_be(as_is, to_be_fixed_approval)
-    rep3 = compare_as_is_to_be(as_is, to_be_normal, monthly_maintenance_min=300.0)
+    rep3 = compare_as_is_to_be(as_is, to_be_normal, monthly_maintenance_min=280.0)
+    rep4 = compare_as_is_to_be(as_is, to_be_normal, monthly_maintenance_min=300.0)
 
     print("\n=== AS-IS vs TO-BE Scenarios ===")
     for label, rep in [
         ("Normal TO-BE (15m wait, 60m/mo maint)", rep1),
         ("Fixed 09:40 Approval (28m wait)", rep2),
-        ("High Maintenance (300m/mo maint)", rep3),
+        ("Past Break-even (280m/mo maint)", rep3),
+        ("High Maintenance (300m/mo maint)", rep4),
     ]:
         print(
             f"- {label}: elapsed {rep.as_is.total_elapsed_min:.0f}m -> {rep.to_be.total_elapsed_min:.0f}m | "

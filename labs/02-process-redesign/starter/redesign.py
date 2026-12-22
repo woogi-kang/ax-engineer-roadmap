@@ -187,6 +187,7 @@ def compare_as_is_to_be(
     - six_month_roi_pct = round(((monthly_net_benefit_krw * 6 - initial_build_cost_krw) / (initial_build_cost_krw + monthly_tool_cost_krw * 6)) * 100.0, 2)
     - Set bottleneck_warning:
       - If net_monthly_saved_min <= 0 -> "maintenance_erases_savings"
+      - Else if monthly_net_benefit_krw <= 0 -> "running_cost_erases_savings"
       - Else if active_saved_min_per_run > 0 and elapsed_saved_min_per_run <= 0 and to_be.approval_wait_min > as_is.approval_wait_min -> "approval_wait_dominates"
       - Else -> None
     """

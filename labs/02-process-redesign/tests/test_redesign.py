@@ -190,6 +190,18 @@ def test_bottleneck_analyzer_flags_maintenance_erasing_savings() -> None:
     assert rep.payback_months is None
     assert rep.bottleneck_warning == "maintenance_erases_savings"
 
+    # The tool cost (20,000 KRW = 40 min) moves the break-even point from 300 to 260 min
+    for maintenance_min, benefit_krw, warning in [
+        (259.0, 500.0, None),
+        (260.0, 0.0, "running_cost_erases_savings"),
+        (280.0, -10_000.0, "running_cost_erases_savings"),
+        (299.0, -19_500.0, "running_cost_erases_savings"),
+    ]:
+        rep = redesign.compare_as_is_to_be(as_is, to_be, monthly_maintenance_min=maintenance_min)
+        assert rep.net_monthly_saved_min > 0
+        assert rep.monthly_net_benefit_krw == benefit_krw
+        assert rep.bottleneck_warning == warning
+
 
 @pytest.mark.parametrize(
     "bad_actor",
