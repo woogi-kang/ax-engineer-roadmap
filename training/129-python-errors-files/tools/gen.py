@@ -661,6 +661,7 @@ o.append(trow(2, tg, ix(2, 0), 1, RED))
 o.append(label(1220, gtop(tg, ix(0, 0)), "실행 전 두 줄", BL, 1, size=30))
 o.append(label(1220, gtop(tg, ix(2, 0)), "실행 뒤 한 줄", RED, 2, size=30))
 o.append(fix(96, 830, 'open("orders.txt", "w", ...)', 'open("orders.txt", "a", ...)', 3, size=30))
+o.append(label(96, 940, "먼저 orders.txt에 아메리카노 2, 라떼 1 두 줄을 적어 저장해요. 20쪽에서 지웠다면 새로 만들어요.", GRAY, 3, size=28))
 W("e-over", o, "가장 흔한 사고예요. 주문 한 줄을 더하려고 'w'로 열었더니 있던 아메리카노와 라떼가 사라지고 모카만 남았어요. 오류 메시지도 없어요. 'w'는 여는 순간 파일을 비워요. 끝에 이어 적으려면 'a'로 열어요. JSON 파일은 4파트처럼 먼저 읽고 더한 뒤 'w'로 전체를 다시 적어요. 연습할 때는 파일을 복사해 두고 시작하면 안전해요." + REAL, ("p6", "오류와 실제 상황"))
 
 o = [sec("e-file")] + head(EB6, "파일 오류는 마지막 줄의 이름과 설명으로 찾아요", RED)
