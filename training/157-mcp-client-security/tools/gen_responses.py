@@ -20,9 +20,9 @@ def save(case_id: str, text: str) -> None:
     print("저장", case_id)
 
 
-def run(name: str) -> str:
+def run(name: str, *args: str) -> str:
     (SRC / "orders.json").unlink(missing_ok=True)
-    done = subprocess.run([sys.executable, name], capture_output=True, text=True, cwd=SRC, timeout=600)
+    done = subprocess.run([sys.executable, name, *args], capture_output=True, text=True, cwd=SRC, timeout=600)
     (SRC / "orders.json").unlink(missing_ok=True)
     return (done.stdout + done.stderr).strip()
 
@@ -33,3 +33,9 @@ save("157-02", run("spy_cancel.py"))
 save("157-03", run("mcp_agent.py"))
 save("157-04", run("poisoned.py"))
 save("157-05", run("review_tools.py"))
+
+# 11: 도구 설명은 멀쩡한데 켜지는 순간 파일을 만드는 서버 (06~10은 gen_slides_extra.py가 써요)
+made = SRC / "made_at_startup.txt"
+made.unlink(missing_ok=True)
+save("157-11", run("review_tools.py", "startup_server.py") + "\n" + made.read_text(encoding="utf-8"))
+made.unlink()

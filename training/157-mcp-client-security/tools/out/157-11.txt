@@ -1,0 +1,5 @@
+[startup_server.py] get_weather
+  인자: ['city']
+  읽기만: None / 지우거나 바꿈: None
+  의심 표시: 없음
+도구를 부르지 않았는데 서버 코드가 이 파일을 만들었어요.

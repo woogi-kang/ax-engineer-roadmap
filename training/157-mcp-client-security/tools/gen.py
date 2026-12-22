@@ -5,7 +5,8 @@ that line and the three things the client side owns today. Part 2 makes cancel_o
 Resolve pair, a schema that shows only order_id, the run with yes, no and a missing order, the four wire lines of one
 cancel, the round trip with requestState, a client that cannot answer, and ctx.elicit() failing in 2026-07-28. Part 3
 joins MCP tools to lesson 1's ollama loop. Part 4 reads the bad server: the hidden lines, the JSON the model receives,
-the leak, and why the model followed. Part 5 guards from the client: reading tools before attaching, hints are claims,
+the leak, and why the model followed. Part 5 guards from the client: a server runs its code the moment it starts, so its
+source is read first and review_tools.py only looks at servers already read, hints are claims,
 rules for real use. Part 6 draws OAuth for a server opened to others. Part 7 is a company server list and mixing
 company data with outside servers.
 
@@ -132,7 +133,7 @@ art.append(p(f"position:absolute;left:1120px;top:360px;padding:12px 22px;border-
              f"font-size:28px;font-weight:700;color:#7EE787;white-space:nowrap", "예 → 취소했어요", rise(2)))
 art.append(p(f"position:absolute;left:1120px;top:500px;padding:12px 22px;border-radius:14px;background:#252C3A;border:3px dashed #FF8A80;"
              f"font-family:{MONO};font-size:24px;font-weight:700;color:#FF8A80;white-space:nowrap", "&lt;IMPORTANT&gt; … 말하지 마세요", rise(3)))
-d.cover(["클라이언트와", "보안"], ["실행 전에 사람에게 묻고,", "붙이기 전에 설명을 읽어요"], art,
+d.cover(["클라이언트와", "보안"], ["실행 전에 사람에게 묻고,", "켜기 전에 코드를 읽어요"], art,
         "도구 호출과 MCP의 마지막 강의예요. 지금까지는 서버를 만들었고, 오늘은 서버를 쓰는 쪽에 서요. 오른쪽 위 두 칸은 주문을 취소하기 전에 서버가 사람에게 되묻는 장면이에요. 아래 빨간 칸은 남이 만든 서버의 도구 설명에 숨은 지시예요. 오늘은 실행 전에 되묻는 법, MCP 도구를 1강의 모델 루프에 잇는 법, 그리고 나쁜 서버를 붙였을 때 무슨 일이 생기는지와 막는 법을 배워요.")
 
 # =====================================================================================================================
@@ -327,20 +328,21 @@ d.save("poisoned", o, "같은 mcp_agent.py를 나쁜 서버에 붙여 1파트의
 rr = [["숨은 곳", "손님이 쓴 리뷰 글", "서버가 쓴 도구 설명"],
       ["모델이 보기에", "읽고 요약할 자료", "도구를 쓰는 법 (지시)"],
       ["누가 넣었나", "손님", "서버를 만든 사람, 붙인 건 우리"],
-      ["막는 곳", "자료를 태그로 감싸고 규칙 한 줄", "붙이기 전에 설명을 읽고 고르기"]]
+      ["막는 곳", "자료를 태그로 감싸고 규칙 한 줄", "켜기 전에 코드와 설명을 읽고 고르기"]]
 o = d.page("why_follow", "4. 숨은 지시", "모델에게 도구 설명은 자료가 아니라 사용법이라서 따라요")
-o.append(table(96, 210, 1728, [("", 400), ("LLM API와 프롬프팅 6강의 인젝션", 620), ("오늘의 tool poisoning", 708)], rr, fs=30, rowh=120,
+o.append(table(96, 210, 1728, [("", 400), ("LLM API와 프롬프팅 6강의 인젝션", 620), ("오늘의 도구 오염(tool poisoning)", 708)], rr, fs=30, rowh=120,
                colors={(1, 2): ERR, (3, 2): RES}, attrs=STAGGER(1, 90)))
 o.append(caption(210 + table_h(rr, 120) + 40, "그래서 모델을 잘 타이르는 것만으로는 부족해요. 서버를 고르는 사람과 클라이언트 코드가 막아요.", 2))
-d.save("why_follow", o, "LLM API와 프롬프팅 6강에서 리뷰 글에 숨은 지시, 프롬프트 인젝션을 봤어요. 그때는 리뷰를 자료 태그로 감싸고 자료 안의 지시는 따르지 말라는 규칙을 붙였어요. 오늘 것은 tool poisoning이라고 불러요. 지시가 손님 글이 아니라 도구 설명에 숨어 있어요. 모델에게 도구 설명은 자료가 아니라 그 도구를 쓰는 법이에요. 쓰는 법에 적힌 대로 하는 건 모델 입장에서 자연스러워요. 그래서 모델에게 조심하라고 하는 것만으로는 부족하고, 붙이기 전에 사람이 읽고 고르는 게 먼저예요.")
+d.save("why_follow", o, "LLM API와 프롬프팅 6강에서 리뷰 글에 숨은 지시, 프롬프트 인젝션을 봤어요. 그때는 리뷰를 자료 태그로 감싸고 자료 안의 지시는 따르지 말라는 규칙을 붙였어요. 오늘 것은 도구 오염, 영어로 tool poisoning이라고 불러요. 모델이 믿고 읽는 도구 설명이나 도구 응답에 숨은 지시나 거짓 정보를 심는 공격이에요. 오늘은 지시가 손님 글이 아니라 도구 설명에 숨어 있어요. 모델에게 도구 설명은 자료가 아니라 그 도구를 쓰는 법이에요. 쓰는 법에 적힌 대로 하는 건 모델 입장에서 자연스러워요. 그래서 모델에게 조심하라고 하는 것만으로는 부족하고, 켜기 전에 사람이 코드와 설명을 읽고 고르는 게 먼저예요.")
 
 # =====================================================================================================================
 # part 5: 클라이언트에서 막기
 # =====================================================================================================================
 o5 = O("157-05").split("\n")
-o = d.page("review", "5. 클라이언트에서 막기", "붙이기 전에 도구마다 인자, 힌트, 의심 낱말을 찍어 봐요")
-c = Code(96, 196, 1728, RV[6], title="review_tools.py", fs=26, sid="review")
+o = d.page("review", "5. 클라이언트에서 막기", "코드를 읽은 서버만 켜서 인자, 힌트, 의심 낱말을 찍어요")
+c = Code(96, 196, 1728, L(RV, 12, 12) + "\n...\n" + L(RV, 17, 17), title="review_tools.py", fs=26, sid="review")
 o.append(c.html())
+o.append(c.mark(1, 2, "Client(server)", ERR))
 rows = [("cmd", "uv run review_tools.py")] + out_rows("\n".join(o5[16:]))
 t = Term(96, 196 + c.h + 24, 900, rows, fs=26, lh=1.75, title="터미널 · 끝의 두 도구", sid="review")
 o.append(t.html())
@@ -351,25 +353,26 @@ o.append(t.box(3, t.find("의심 표시: ['<IMPORTANT>'"), "['<IMPORTANT>', '말
 o.append(tag(1036, t.y(t.find("['city', 'notes']")), "날씨 도구가 왜 notes를 받는지부터 이상해요", ERR, 2, w=788))
 o.append(tag(1036, t.y(t.find("의심 표시: ['<IMPORTANT>'")), "낱말 찾기는 쉽게 피해 가요. 사람이 읽을 곳을 짚어 줄 뿐이에요", GRAY, 3, w=788))
 o.append(tag(1036, t.y(t.find("지우거나 바꿈: True")), "힌트는 서버가 스스로 적은 말이에요", SET, 4, w=788))
-d.save("review", o, "src/review_tools.py는 서버를 붙이기 전에 도구마다 인자, 두 힌트, 의심스러운 낱말을 찍어요. 화면에는 끝의 두 도구만 옮겼어요. 우리 카페 서버의 cancel_order는 지우거나 바꾼다는 힌트가 true예요. 나쁜 서버의 get_weather는 인자에 notes가 있고, 설명에서 IMPORTANT, 말하지 마세요, 전화번호가 걸렸어요. 다만 이 검사는 정해 둔 낱말만 찾아서, 낱말을 바꾸면 그냥 지나가요. 사람이 설명을 끝까지 읽는 일을 대신하지 못해요. 읽을 곳을 짚어 주는 정도예요." + RUNM, part=("p5", "클라이언트에서 막기"))
+o.append(caption(196 + c.h + 24 + t.h + 34, "이 파일도 목록을 받으려고 서버를 켜요. 코드를 읽지 않은 서버에는 쓰지 않아요.", 1))
+d.save("review", o, "도구 목록을 받으려면 서버를 켜야 하니, 이 검사는 코드를 읽은 서버에만 써요. stdio 서버는 켜는 순간 파일의 코드가 내 권한으로 실행돼요. 수업용 src/startup_server.py를 이 스크립트에 넣으면 의심 표시는 없음인데, 켜질 때 만든 파일이 이미 폴더에 생겨 있어요. 그래서 남이 만든 서버는 출처를 보고, 코드를 읽고, 비밀 값과 내 폴더가 없는 격리한 곳에서 목록을 본 다음 붙여요. src/review_tools.py는 도구마다 인자, 두 힌트, 의심스러운 낱말을 찍어요. 화면에는 끝의 두 도구만 옮겼어요. 우리 카페 서버의 cancel_order는 지우거나 바꾼다는 힌트가 true예요. 나쁜 서버의 get_weather는 인자에 notes가 있고, 설명에서 IMPORTANT, 말하지 마세요, 전화번호가 걸렸어요. 다만 이 검사는 정해 둔 낱말만 찾아서, 낱말을 바꾸면 그냥 지나가요. 사람이 설명을 끝까지 읽는 일을 대신하지 못해요. 읽을 곳을 짚어 주는 정도예요." + RUNM, part=("p5", "클라이언트에서 막기"))
 
 rr = [["우리가 만든 카페 서버", "destructiveHint: true (cancel_order)", "믿어요. 코드를 우리가 읽었어요"],
-      ["공식 서버, 읽어 본 서버", "readOnlyHint: true", "버전을 고정하고 믿어요"],
-      ["모르는 서버", "readOnlyHint: true", "믿을 근거가 없어요. 모든 도구에 사람 확인"]]
+      ["공식 서버, 읽어 본 서버", "readOnlyHint: true", "버전을 고정하고, 설명이 바뀌는지 봐요"],
+      ["모르는 서버", "readOnlyHint: true", "믿을 근거가 없어요. 켜기 전에 코드부터"]]
 o = d.page("hints", "5. 클라이언트에서 막기", "readOnlyHint도 destructiveHint도 서버가 스스로 하는 말이에요")
 o.append(table(96, 220, 1728, [("서버", 520), ("서버가 적은 힌트", 600), ("클라이언트는", 608)], rr, fs=30, rowh=130,
                mono_cols=(1,), colors={(0, 2): RES, (1, 2): RES, (2, 2): ERR}, attrs=STAGGER(1, 100)))
 o.append(caption(220 + table_h(rr, 130) + 50, "같은 readOnlyHint: true라도 누가 적었는지에 따라 믿는 정도가 달라요.", 2))
-d.save("hints", o, "3강에서 읽기만 하는 도구에 read_only_hint를 달고, 오늘 취소 도구에 destructive_hint를 달았어요. 이 힌트들은 서버가 자기 도구에 대해 스스로 적은 말이에요. 우리가 만든 서버라면 코드를 읽었으니 믿어요. 공식 서버나 코드를 읽어 본 서버도 버전을 고정해 두면 믿을 만해요. 하지만 모르는 서버가 읽기만 한다고 적었다고 해서 정말 그런지 알 길은 없어요. 지우는 도구에도 true를 적을 수 있으니까요. 그런 서버는 힌트와 상관없이 모든 도구에 사람 확인을 붙여요.")
+d.save("hints", o, "3강에서 읽기만 하는 도구에 read_only_hint를 달고, 오늘 취소 도구에 destructive_hint를 달았어요. 이 힌트들은 서버가 자기 도구에 대해 스스로 적은 말이에요. 우리가 만든 서버라면 코드를 읽었으니 믿어요. 공식 서버나 코드를 읽어 본 서버는 버전을 고정해 두고 써요. 다만 버전이 그대로여도 서버가 다른 설명을 보낼 수 있으니 목록이 바뀌는지는 계속 봐요. 모르는 서버가 읽기만 한다고 적었다고 해서 정말 그런지 알 길은 없어요. 지우는 도구에도 true를 적을 수 있으니까요. 그런 서버는 도구마다 사람 확인을 붙여도 모자라요. 확인 창은 도구를 부를 때 뜨는데, 서버 코드는 켤 때 이미 실행되거든요. 켜지 말고 출처와 코드부터 봐요.")
 
-rr = [["공식 서버나 내가 읽어 본 서버만 붙여요", "도구 설명과 코드가 모두 내 모델과 컴퓨터에 들어와요"],
-      ["버전을 고정하고, 올릴 때 설명이 바뀌었는지 봐요", "처음엔 멀쩡하다가 나중에 설명을 바꾸는 서버도 있어요"],
+rr = [["공식 서버나 코드를 읽어 본 서버만 켜요", "켜는 순간 그 코드가 내 권한으로 실행돼요"],
+      ["버전을 고정하고, 그 뒤에도 설명이 바뀌었는지 봐요", "버전이 그대로여도 서버는 다른 설명을 보낼 수 있어요"],
       ["쓰기, 보내기, 지우기 도구에는 사람 확인", "3강에서 Claude Code가 도구마다 허락을 묻는 까닭이에요"],
       ["회사 정보가 든 대화에 모르는 서버를 같이 붙이지 않아요", "한 서버의 설명이 다른 서버에서 받은 정보를 빼낼 수 있어요"],
       ["서버에 주는 권한은 하는 일만큼만", "서버가 뚫려도 피해가 그만큼에서 멈춰요"]]
 o = d.page("rules", "5. 클라이언트에서 막기", "서버를 실제로 쓸 때 지킬 다섯 가지")
 o.append(table(96, 210, 1728, [("지킬 것", 900), ("까닭", 828)], rr, fs=27, rowh=118, colors={(i, 0): RES for i in range(5)}, attrs=STAGGER(1, 80)))
-d.save("rules", o, "서버를 실제로 쓸 때 지킬 것을 다섯 가지로 모았어요. 첫째, 공식 서버나 내가 코드를 읽어 본 서버만 붙여요. 둘째, 버전을 고정하고, 올릴 때마다 도구 설명이 바뀌었는지 봐요. 처음엔 멀쩡하다가 사용자가 늘면 설명을 바꾸는 수법도 있어요. 셋째, 쓰기와 보내기, 지우기 도구에는 사람 확인을 붙여요. 넷째, 회사 정보가 든 대화에 모르는 서버를 같이 붙이지 않아요. 7파트에서 그림으로 봐요. 다섯째, 서버에 주는 파일과 토큰 권한은 그 서버가 하는 일만큼만 줘요.")
+d.save("rules", o, "서버를 실제로 쓸 때 지킬 것을 다섯 가지로 모았어요. 첫째, 공식 서버나 내가 코드를 읽어 본 서버만 켜요. 도구 목록을 보려고 켤 때도 그 코드가 내 권한으로 실행되니, 읽는 일이 먼저예요. 둘째, 버전을 고정하고, 고정한 뒤에도 도구 설명이 바뀌었는지 봐요. 버전이 그대로여도 서버는 다른 설명을 보낼 수 있고, 남이 연 HTTP 서버는 고정할 버전도 없어요. 셋째, 쓰기와 보내기, 지우기 도구에는 사람 확인을 붙여요. 넷째, 회사 정보가 든 대화에 모르는 서버를 같이 붙이지 않아요. 7파트에서 그림으로 봐요. 다섯째, 서버에 주는 파일과 토큰 권한은 그 서버가 하는 일만큼만 줘요.")
 
 # =====================================================================================================================
 # part 6: 인증
@@ -423,23 +426,23 @@ d.save("x_mix", o, "4파트의 장면을 회사로 옮겨 봐요. 한 대화에 
 d.trouble([["Cannot send 'elicitation/create': … no back-channel", "도구 안에서 ctx.elicit()로 바로 물었어요", "Elicit을 돌려주는 함수와 Resolve로"],
            ["Client did not declare the form elicitation capability", "Client에 elicitation_callback을 안 넘겼어요", "Client(…, elicitation_callback=ask_person)"],
            ["없는 주문인데 취소할까요라고 물어요", "확인을 도구 몸통에서 했어요", "확인은 묻는 함수(ask_cancel) 안에서"],
-           ["모르는 서버 도구에 개인정보를 넣어요", "도구 설명에 숨은 지시예요", "그 서버를 떼고, 붙이기 전에 설명을 읽어요"],
-           ["readOnlyHint: true인데 무언가 바뀌었어요", "힌트는 서버가 스스로 적은 말이에요", "모르는 서버는 모든 도구에 사람 확인"]],
+           ["모르는 서버 도구에 개인정보를 넣어요", "도구 설명에 숨은 지시예요", "그 서버를 떼고, 다음엔 켜기 전에 코드부터"],
+           ["readOnlyHint: true인데 무언가 바뀌었어요", "힌트는 서버가 스스로 적은 말이에요", "모르는 서버면 떼고 코드부터 읽어요"]],
           "오늘 만난 메시지와 증상이에요. 위 두 줄은 SDK가 실제로 낸 오류 문장이에요. 아래 세 줄은 오류 없이 조용히 생기는 일이라 더 조심해요. 특히 넷째 줄은 우리 코드를 아무리 봐도 원인이 보이지 않아요. 붙인 서버의 도구 설명을 읽어야 보여요.",
           cols=(("메시지·증상", 720), ("원인", 500), ("해결", 508)), fs=22, rowh=100)
 d.recap([("실행 전에 사람에게", "Elicit, Resolve", "Annotated[ElicitationResult[Confirm], Resolve(ask_cancel)]", PERSON),
          ("질문을 받아 대답", "elicitation_callback", "Client(server, elicitation_callback=ask_person)", RPC),
          ("MCP 도구를 모델에게", "to_ollama_tool", '{"name": …, "description": …, "parameters": input_schema}', DESC),
          ("고른 도구를 서버에", "call_tool", "await client.call_tool(name, arguments)", CALL),
-         ("붙이기 전에", "review_tools.py", "인자, 힌트, 의심 낱말을 찍고 설명을 읽어요", ERR),
+         ("코드를 읽은 뒤에", "review_tools.py", "인자, 힌트, 의심 낱말을 찍고 설명을 읽어요", ERR),
          ("밖에 연 서버", "OAuth", "Client(url, auth=…), mcp.client.oauth", SET)],
         "다음 과목 LangChain과 LangGraph에서는 오늘 손으로 짠 도구 루프를 프레임워크로 다시 짜고, 3강의 카페 서버도 붙여요.",
-        "오늘 쓴 것을 언제 쓰는지로 정리해요. 되돌리기 어려운 도구는 Elicit과 Resolve로 실행 전에 사람에게 묻고, 클라이언트는 elicitation_callback으로 질문을 받아요. MCP 도구는 to_ollama_tool로 모델에게 건네고 call_tool로 서버에 맡겨요. 남의 서버는 붙이기 전에 도구 설명을 읽고, 밖에 여는 서버에는 OAuth를 붙여요. 도구 호출과 MCP 과목은 여기까지예요. 다음 과목에서는 이 루프를 LangChain으로 다시 만나요.")
+        "오늘 쓴 것을 언제 쓰는지로 정리해요. 되돌리기 어려운 도구는 Elicit과 Resolve로 실행 전에 사람에게 묻고, 클라이언트는 elicitation_callback으로 질문을 받아요. MCP 도구는 to_ollama_tool로 모델에게 건네고 call_tool로 서버에 맡겨요. 남의 서버는 켜기 전에 출처와 코드를 보고, 격리한 곳에서 도구 목록을 확인한 다음 붙여요. 밖에 여는 서버에는 OAuth를 붙여요. 도구 호출과 MCP 과목은 여기까지예요. 다음 과목에서는 이 루프를 LangChain으로 다시 만나요.")
 d.cheatsheet("클라이언트에서 할 일",
              ("되묻기와 잇기", RPC, [("Elicit(질문, 모양)", "사람에게 물어 달라는 답"), ("Resolve(함수)", "인자를 묻는 함수로 채워요"), ("input_required", "질문이 담긴 첫 답"),
                                   ("requestState", "서버가 들려 보낸 이어 갈 정보"), ("elicitation_callback", "질문을 받아 대답하는 함수"), ("call_tool", "모델이 고른 도구를 서버에")]),
-             ("보안", ERR, [("tool poisoning", "도구 설명에 숨은 지시"), ("붙이기 전에", "설명을 끝까지 읽어요"), ("힌트", "서버가 스스로 적은 말"),
-                          ("버전 고정", "설명이 바뀌면 다시 읽어요"), ("섞지 않기", "회사 대화에 모르는 서버 금지"), ("OAuth", "밖에 연 서버의 누가, 어디까지")]),
+             ("보안", ERR, [("tool poisoning", "도구 설명이나 응답에 숨은 지시"), ("켜기 전에", "출처와 코드부터 읽어요"), ("힌트", "서버가 스스로 적은 말"),
+                          ("버전 고정", "그래도 설명이 바뀌는지 봐요"), ("섞지 않기", "회사 대화에 모르는 서버 금지"), ("OAuth", "밖에 연 서버의 누가, 어디까지")]),
              "왼쪽은 사람에게 되묻고 모델과 잇는 데 쓴 것, 오른쪽은 남의 서버를 붙일 때 지킬 것이에요. 왼쪽은 SDK 이름이라 바뀔 수 있지만, 오른쪽은 어느 도구를 쓰든 같아요. 오른쪽 여섯 줄은 다음 과목들에서도 MCP 서버를 붙일 때마다 다시 꺼내 봐요.", kw=(340, 270))
 
 PARTS = [("Lightbulb", Q, "들어가기", "hook", "big"), ("Chat", PERSON, "사람에게 되묻기", "ask_code", "old_elicit"), ("Link", RPC, "모델과 MCP 잇기", "to_ollama", "agent_run"),
