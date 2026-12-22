@@ -23,6 +23,7 @@
     "judge_reason",
     "ans_grid",
     "judge_four",
+    "right",
     "found_none",
     "mixed",
     "fix",
