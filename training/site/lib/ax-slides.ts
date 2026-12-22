@@ -1421,7 +1421,7 @@ export const axSlides: Record<string, AxSlide[]> = {
       title: "이벤트마다 인덱스가 할 일이 달라요",
       items: [
         { badge: "미래 시행", title: "개정판 등록", desc: "새 판을 넣고 구판의 effective_until을 채워요. 기준일로 하나만 남겨요." },
-        { badge: "즉시 시행", title: "구판 제외", desc: "구판은 지우지 않고 검색 대상에서만 빼요. 워크벤치 v2.0에서 v2.1로 교체가 이 경우예요." },
+        { badge: "즉시 시행", title: "구판 기간 닫기", desc: "구판의 effective_until을 시행일 전날로 채워요. 통째로 빼면 개정 전 날짜의 질문에 답하지 못해요." },
         { badge: "폐지", title: "기간만 닫기", desc: "후속 문서가 없으면 그 뒤 날짜의 질문은 보류해요. 실습의 숙박비 TR-04가 이 경우예요." },
         { badge: "잘못 올림", title: "철회 기록", desc: "새 판으로 덮지 말고 철회를 기록한 뒤 이전 판을 되살려요. 워크벤치에는 아직 없어요." },
       ],
@@ -1429,11 +1429,12 @@ export const axSlides: Record<string, AxSlide[]> = {
     {
       kind: "metrics",
       kicker: "워크벤치 코드에서 확인한 것",
-      title: "v2.1 교체는 되지만 두 가지가 빠져 있어요",
+      title: "v2.1 교체는 되지만 네 가지가 규칙과 달라요",
       stats: [
         { value: "0.15% → 0.09%", label: "지체상금률", note: "v2.1이 최신이 되면 사내 상한 0.10% 위반이 사라져요" },
-        { value: "업로드 순서", label: "최신 판 기준", note: "effective_date는 검색 필터·정렬에 쓰지 않아요" },
+        { value: "업로드 순서", label: "최신 판 기준", note: "시행일은 검색에 쓰지 않아요. 이전 판은 개정 전 날짜로 물어도 나오지 않아요" },
         { value: "1개 조항", label: "테스트의 v2.1 본문", note: "v2.0의 제2조·제3조까지 검색 후보에서 빠져요" },
+        { value: "직원까지 공개", label: "열람자를 비우고 올리면", note: "시행일도 2026-04-15로 채워져요. 빈칸이면 등록을 막아야 해요" },
       ],
       takeaway: "개정판이 전체본인지, 바뀐 조항만 담았는지 업로드할 때 확인해요.",
     },
