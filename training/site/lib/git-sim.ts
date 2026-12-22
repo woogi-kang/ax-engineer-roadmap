@@ -256,7 +256,7 @@ function fetch(s: GitState): string {
     if (old !== h) lines.push(old ? `   ${old}..${h}  ${b} -> origin/${b}` : ` * [new branch]      ${b} -> origin/${b}`);
     s.tracking["origin/" + b] = h;
   }
-  return lines.length ? "From github.com:team/" + s.repo + "\n" + lines.join("\n") : "";
+  return lines.length ? "From https://github.com/team/" + s.repo + "\n" + lines.join("\n") : "";
 }
 
 function diffText(a: Files, b: Files): string {
@@ -430,13 +430,13 @@ function git(s: GitState, args: string[]): GitStep {
     if (there && !isAncestor(s, there, tip) && !flags.includes("--force") && !flags.includes("-f")) {
       return {
         state: s,
-        out: ` ! [rejected]        ${branch} -> ${branch} (fetch first)\nerror: failed to push some refs to 'github.com:team/${s.repo}.git'`,
+        out: ` ! [rejected]        ${branch} -> ${branch} (fetch first)\nerror: failed to push some refs to 'https://github.com/team/${s.repo}.git'`,
         result: "rejected",
       };
     }
     s.remote[branch] = tip;
     s.tracking["origin/" + branch] = tip;
-    return ok(`To github.com:team/${s.repo}.git\n` + (there ? `   ${there}..${tip}  ${branch} -> ${branch}` : ` * [new branch]      ${branch} -> ${branch}`));
+    return ok(`To https://github.com/team/${s.repo}.git\n` + (there ? `   ${there}..${tip}  ${branch} -> ${branch}` : ` * [new branch]      ${branch} -> ${branch}`));
   }
   if (sub === "rebase") return rebase(s, plain[0]);
   if (sub === "log") {
