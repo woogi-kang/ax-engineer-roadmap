@@ -822,7 +822,7 @@ o.append(T.lspot(2, 7, 9, bar=GR))
 o += tag(T, 9, "웹 커밋을 받아 합쳐요", GR, order=2)
 o.append(lspot_off(3))
 o.append(lab(L, T.y + T.h + 36, "받아 온 뒤에 다시 push해요. 웹에서 무언가 눌렀다면 터미널로 돌아와 pull부터 해요.", INK, 30, w=1600, order=3))
-W("trap-push", o, "웹에서 Commit suggestion을 누른 뒤 pull 없이 push하면 거절돼요. GitHub의 PR 이름표에는 웹에서 만든 커밋이 있는데 kim의 컴퓨터에는 없어서예요. 메시지의 fetch first가 먼저 받아 오라는 뜻이에요. 6강에서 본 main의 push 거절과 같은 이유예요. git pull origin feature/meeting-rules로 받아 오면 서로 다른 줄을 고쳤으니 자동으로 합쳐져요. 이때 6강처럼 vim이 열리면 Esc, :wq, Enter로 닫아요. pull이 Need to specify how to reconcile divergent branches로 멈추면 6강의 git config --global pull.rebase false를 한 번 치고 다시 pull해요. 그다음 다시 push하면 돼요. 순서를 바꿔 앞 장처럼 pull부터 했으면 합치기 커밋 없이 깔끔하게 이어져요. 출력은 tools/demo.sh에서 kim 폴더를 복사한 곳에서 실제로 실행한 결과예요. 편집기는 데모에서 GIT_MERGE_AUTOEDIT=no로 건너뛰었어요. push 힌트 줄과 pull 출력 가운데는 …로 줄였어요.", ("traps", "4. 함정과 규칙"))
+W("trap-push", o, "웹에서 Commit suggestion을 누른 뒤 pull 없이 push하면 거절돼요. GitHub의 PR 이름표에는 웹에서 만든 커밋이 있는데 kim의 컴퓨터에는 없어서예요. 메시지의 fetch first가 먼저 받아 오라는 뜻이에요. 6강에서 본 main의 push 거절과 같은 이유예요. git pull origin feature/meeting-rules로 받아 오면 서로 다른 줄을 고쳤으니 자동으로 합쳐져요. 이때 6강처럼 vim이 열리면 Esc, :wq, Enter로 닫아요. pull이 Need to specify how to reconcile divergent branches로 멈추면 6강의 git config --global pull.rebase false를 한 번 치고 다시 pull해요. 그다음 다시 push하면 돼요. 순서를 바꿔 앞 장처럼 pull부터 했으면 merge 커밋 없이 깔끔하게 이어져요. 출력은 tools/demo.sh에서 kim 폴더를 복사한 곳에서 실제로 실행한 결과예요. 편집기는 데모에서 GIT_MERGE_AUTOEDIT=no로 건너뛰었어요. push 힌트 줄과 pull 출력 가운데는 …로 줄였어요.", ("traps", "4. 함정과 규칙"))
 
 # protected main: merge blocked until approved
 o = [sec("protect")] + head(EB4, "main에 승인 1개 규칙이 켜져 있으면 승인 전엔 합칠 수 없어요", RED)
