@@ -115,7 +115,7 @@ uv run main.py
 
 ### 3. 응답에 든 것 보기
 
-`print(response)`로 통째로 찍어 보면 답 말고도 많은 값이 들어 있어요.
+`main.py`의 마지막 줄을 `print(response)`로 바꿔 통째로 찍어 보면 답 말고도 많은 값이 들어 있어요. 필요한 값은 이름으로 꺼내요. 마지막 줄을 아래 두 줄로 바꾸고 다시 `uv run main.py`를 쳐요.
 
 ```python
 print(response.prompt_eval_count, response.eval_count)
@@ -196,7 +196,7 @@ uv run ask.py
 
 ### 5. 참고: 클라우드 API로 바꿀 때 (읽기만)
 
-회사에서는 Claude, GPT 같은 클라우드 모델을 API 키로 불러요. 모양은 거의 같고, 키를 코드에 적지 않고 `.env` 파일이나 환경 변수에 둔다는 점이 달라요. 이 과목은 키 없이 Ollama로 실습해요.
+회사에서는 Claude, GPT 같은 클라우드 모델을 API 키로 불러요. 누가 한 말인지와 내용을 담아 보내는 생각은 같아요. 칸 이름과 꼭 넣어야 하는 값은 회사마다 다르고, 키는 코드에 적지 않고 `.env` 파일이나 환경 변수에 둬요. 이 과목은 키 없이 Ollama로 실습해요.
 
 | | Ollama (이 과목) | 클라우드 API |
 | --- | --- | --- |
@@ -204,7 +204,9 @@ uv run ask.py
 | 주소 | `localhost:11434` | 회사 서버 |
 | 키 | 필요 없음 | 환경 변수(`.env`)에 두고 Git에 올리지 않기 |
 | 돈 | 전기와 내 컴퓨터 | 토큰 수만큼 |
-| 질문 모양 | `messages=[{"role": ..., "content": ...}]` | 같아요 |
+| 질문 모양 | `messages=[{"role": ..., "content": ...}]` | `role`과 `content`를 담는 생각은 같고, 칸 이름과 꼭 넣을 값은 회사마다 달라요 |
+
+OpenAI가 새 프로젝트에 권하는 Responses API는 `messages` 대신 `input`에 넣어요([OpenAI 문서](https://developers.openai.com/api/docs/guides/migrate-to-responses)). Claude의 Messages API는 `messages`를 쓰지만 답의 최대 길이 `max_tokens`를 꼭 넣고, 맨 앞 규칙은 `system` 칸에 따로 적어요([Claude 문서](https://platform.claude.com/docs/en/api/messages/create)). 두 문서 모두 2026-12-22에 확인했고, 직접 호출해 보지는 않았어요.
 
 ## 명령어 요약
 
@@ -239,7 +241,7 @@ python3 ../tools/fill_llm_responses.py 139-llm-first-call
 - 버전: `ollama`(파이썬) 0.6.5, 서버 Ollama 0.40.25.
 - 응답은 2026-12-21 클라우드 작업 컴퓨터의 Ollama 0.40.25 컨테이너에서 받았어요. 모델 파일은 Ollama 라이브러리 대신 Docker Hub `ai/qwen3:4b-instruct-2507-q4_K_M`(같은 Qwen3 4B Instruct 2507 Q4_K_M GGUF)이에요. Mac에서 라이브러리 모델로 다시 돌리면 답 글자가 조금 다를 수 있어요.
 
-슬라이드에만 쓰는 출력(서버 주소 확인, `print(response)`, `num_predict`, `temperature` 0과 1, 서버 꺼짐, `python3`로 실행, `response.content`)은 `tools/gen_slides_extra.py`가 `tools/out/139-07.txt`~`139-14.txt`로 받아요. 서버 꺼짐 화면은 서버를 끄는 대신 `OLLAMA_HOST`를 아무도 없는 주소(`localhost:11999`)로 바꿔 받았어요. 슬라이드 원본은 `tools/gen.py`가 만들어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.
+슬라이드에만 쓰는 출력(서버 주소 확인, `print(response)`, `num_predict`, `temperature` 0과 1, 서버 꺼짐, `python3`로 실행, `response.content`)은 `tools/gen_slides_extra.py`가 `tools/out/139-07.txt`~`139-14.txt`로 받아요. 서버 꺼짐 화면은 서버를 끄는 대신 `OLLAMA_HOST`를 아무도 없는 주소(`localhost:11999`)로 바꿔 받았어요. 슬라이드 원본은 `tools/gen.py`가, 실습 칸은 `tools/practice.py`가 만들어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.
 
 ```bash
 uv run --with ollama tools/gen_slides_extra.py
