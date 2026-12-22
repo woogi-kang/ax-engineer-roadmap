@@ -110,7 +110,7 @@ o.append(c.tag(3, 0, "그래서 SDK도 키 없이 Ollama로 가요", AG))
 d.save("sdk_inside", o, "Claude Agent SDK는 Claude Code를 파이썬에서 부르는 도구예요. 0.2.200 판은 안에 Claude Code 2.1.353을 넣어 두고, 우리가 query를 부르면 그 Claude Code를 실행해요. 그래서 2강에서 정한 환경 변수 셋이 그대로 통해요. ANTHROPIC_BASE_URL을 Ollama 주소로 켜 둔 터미널에서 실행하면 SDK도 키 없이 내 컴퓨터의 모델로 가요. 2·3강의 Claude Code와 같은 프로그램이 돌아서, 오늘 볼 행동도 앞 강의와 많이 닮았어요.")
 
 rows_ = [["--model qwen3-4b-32k", 'model="qwen3-4b-32k"'], ["--tools Read,Bash", 'tools=["Read", "Bash"]'], ['--allowedTools "Bash(uv run main.py)"', 'allowed_tools=["Bash(uv run main.py)"]'],
-         ["프로젝트 폴더에서 실행", 'cwd="../project"'], ["CLAUDE.md, .claude/ 읽기", 'setting_sources=["project"]'], [".mcp.json", "mcp_servers={...}"],
+         ["프로젝트 폴더에서 실행", 'cwd="../project"'], ["CLAUDE.md(위 폴더까지), .claude/ 읽기", 'setting_sources=["project"]'], [".mcp.json", "mcp_servers={...}"],
          ["settings.json의 hooks + 스크립트", 'hooks={"PreToolUse": [HookMatcher(...)]}'], ["권한 묻기 창", "can_use_tool=함수"]]
 o = d.page("map", "1. 들어가기", "2·3강의 옵션과 파일이 ClaudeAgentOptions 한 곳에 모여요")
 o.append(table(96, 200, 1728, [("2·3강 (파일, 명령줄)", 720), ("4강 (ClaudeAgentOptions)", 1008)], rows_, fs=26, rowh=80,
@@ -154,7 +154,7 @@ for k, (needle, txt, col) in enumerate((("isinstance(message, AssistantMessage)"
     o.append(c.mark(1 + k, i, needle.split("(")[1].split(",")[1].strip(" )") if "," in needle else needle, col))
     o.append(c.tag(1 + k, i, txt, col))
 o.append(caption(200 + c.h + 40, "명령줄에서 stream-json을 읽던 일을, SDK에서는 메시지 객체의 종류로 나눠요.", 5))
-d.save("show_py", o, "show 함수는 SDK가 흘려보내는 메시지를 2강의 show_run.py와 같은 모양으로 찍어요. 명령줄에서는 JSON 줄의 type을 읽었는데, SDK에서는 메시지가 파이썬 객체로 와서 isinstance로 종류를 나눠요. AssistantMessage는 모델이 보낸 메시지이고, 그 안에 ToolUseBlock이 있으면 도구를 부른 거예요. UserMessage에는 도구 결과가 돌아와요. ResultMessage가 마지막 결과라서 답과 모델 호출 수를 찍어요. 2강과 달리 입력 토큰 수는 찍지 않았어요.")
+d.save("show_py", o, "show 함수는 SDK가 흘려보내는 메시지를 2강의 show_run.py와 같은 모양으로 찍어요. 명령줄에서는 JSON 줄의 type을 읽었는데, SDK에서는 메시지가 파이썬 객체로 와서 isinstance로 종류를 나눠요. AssistantMessage는 모델이 보낸 메시지이고, 그 안에 ToolUseBlock이 있으면 도구를 부른 거예요. UserMessage에는 도구 결과가 돌아와요. ResultMessage가 마지막 결과라서 답과 주고받은 횟수 num_turns를 찍어요. 2강과 달리 입력 토큰 합계는 찍지 않았어요.")
 
 o = d.page("hello_run", "2. 띄우기", "시스템 프롬프트만 바꿨는데 한쪽은 읽고 계산, 한쪽은 파일이 없대요")
 t = Term(96, 200, 1728, [("cmd", "uv run hello_sdk.py")] + run_rows("168-01"), fs=22, title="터미널 · ~/harness/src", sid="hello_run", lh=1.9)
@@ -164,9 +164,9 @@ o.append(t.mark(1, t.find("[도구] Read"), "Read", TOOL))
 o.append(t.tag(1, t.find("[도구] Read"), "읽기만 하고 실행은 안 했어요", TOOL))
 o.append(t.mark(2, t.find("13,000원입니다"), "13,000원입니다.", AG))
 i = t.find("파일이 존재하지 않아요")
-o.append(t.rows_band(3, t.find("Claude Code와 같게"), t.find("모델 호출 1번"), ERR, 0.14))
+o.append(t.rows_band(3, t.find("Claude Code와 같게"), t.find("주고받기 1번"), ERR, 0.14))
 o.append(t.box(3, i, "파일이 존재하지 않아요.", ERR, width=4))
-o.append(t.tag(3, t.find("모델 호출 1번"), "도구를 한 번도 안 불렀어요", ERR))
+o.append(t.tag(3, t.find("주고받기 1번"), "도구를 한 번도 안 불렀어요", ERR))
 o.append(caption(200 + t.h + 36, "두 쪽 모두 \"실행하라\"는 부탁과 uv run 규칙은 지키지 않았어요.", 4))
 d.save("hello_run", o, "시스템 프롬프트만 바꿔 두 번 실행했어요. SDK 기본 쪽은 main.py를 Read로 읽고, 머릿속으로 계산해서 13,000원이라고 맞혔어요. 하지만 실행하라는 부탁과 uv run 규칙은 지키지 않았어요. Claude Code와 같게 한 쪽은 도구를 하나도 부르지 않고 파일이 없다고 답했어요. 파일은 있어요. 모델 호출도 한 번뿐이에요. 같은 날 앞선 시험에서는 반대로 기본 쪽이 13,500원, 5,900원처럼 틀리고 Claude Code 쪽이 맞힌 적도 있어요. 결과 줄의 탭은 화면에서 빈칸으로 바꿨어요." + RUNN)
 
@@ -184,16 +184,16 @@ o.append(caption(ry + table_h(rows_, 90) + 40, "설정을 비교할 때는 평�
 d.save("sys_prompt", o, "두 설정이 무엇인지 봐요. system_prompt를 정하지 않으면 SDK는 'You are a Claude agent, built on Anthropic's Claude Agent SDK.' 한 줄만 보내요. 요청을 기록하는 작은 프록시를 Ollama 앞에 두고 실제 요청을 열어 확인한 문장이에요. preset claude_code로 정하면 명령줄 Claude Code와 같은 긴 시스템 프롬프트를 써요. 어느 쪽이 나을까요. 이 화면의 실행과 앞선 시험의 결과가 정반대였어요. 작은 모델은 매번 다르게 움직여서, 실행 한 번으로는 알 수 없어요. 설정을 비교할 때는 LangChain과 LangGraph 7강처럼 평가 질문 여러 개를 돌려서 맞힌 비율로 재요. 아래 표의 둘째 줄은 README에 적어 둔 같은 날의 시험 기록이에요." + RUNN)
 
 o = d.page("setting_sources", "2. 띄우기", "setting_sources로 어느 설정 파일을 읽을지 정해요")
-rows_ = [["정하지 않음 (None)", "명령줄처럼 사용자 설정(~/.claude/)과 위 폴더 CLAUDE.md까지 모두", "서버 컴퓨터의 남의 설정이 섞여요"],
-         ['["project"]', "cwd 폴더의 CLAUDE.md와 .claude/ 설정", "오늘 hello_sdk.py, approve.py"],
-         ["[]", "아무 설정 파일도 읽지 않아요", "규칙을 모두 코드로 줄 때"]]
+rows_ = [["정하지 않음 (None)", "명령줄처럼 사용자, 프로젝트, 로컬 설정 모두", "서버 컴퓨터의 남의 설정이 섞여요"],
+         ['["project"]', "cwd와 그 위 폴더들의 CLAUDE.md, cwd의 .claude/ 설정", "오늘 hello_sdk.py, approve.py"],
+         ["[]", "위 셋을 읽지 않아요. 관리 정책, ~/.claude.json, 자동 기억은 읽어요", "규칙을 모두 코드로 줄 때"]]
 o.append(table(96, 220, 1728, [("setting_sources", 440), ("읽는 것", 760), ("언제", 528)], rows_, fs=28, rowh=130,
                colors={(0, 0): ERR, (1, 0): RES, (2, 0): RULE}, mono_cols=(0,), attrs=STAGGER(1, 100)))
 sy = 220 + table_h(rows_, 130) + 50
 o.append(f'<div{rise(2)} style="position:absolute;left:96px;top:{sy}px;width:1728px;height:150px;box-sizing:border-box;padding:0 32px;border-radius:16px;background:#FFFFFF;border:3px solid {ERR};display:flex;flex-direction:column;justify-content:center;gap:8px">'
          + p(f"font-size:22px;font-weight:700;color:{ERR}", "수업 준비 때 겪은 일")
          + p(f"font-size:28px;font-weight:700;color:{INK};word-break:keep-all", "custom_tool.py는 setting_sources를 정하지 않아요. 레포 안에서 돌렸더니 training/CLAUDE.md가 들어가 엉뚱한 인사만 했어요.") + '</div>')
-d.save("setting_sources", o, "setting_sources는 어느 설정 파일을 읽을지 정해요. 정하지 않으면 명령줄 Claude Code처럼 사용자 폴더의 설정과 위 폴더의 CLAUDE.md까지 모두 읽어요. 내 컴퓨터에서는 편하지만, 서버에 넣으면 그 서버 컴퓨터에 놓인 남의 설정이 섞여요. project로 주면 cwd 폴더의 CLAUDE.md와 .claude 설정만 읽어요. 빈 리스트로 주면 아무 설정 파일도 읽지 않아서, 규칙을 모두 코드로 줄 때 써요. 수업 준비 때 다음 파트의 custom_tool.py를 레포 안에서 돌렸더니, 이 레포의 아주 긴 training/CLAUDE.md가 대화 창에 들어가서 질문과 상관없는 인사만 했어요. 그래서 레포 밖에서 실행해요.")
+d.save("setting_sources", o, "setting_sources는 어느 설정 파일을 읽을지 정해요. 정하지 않으면 명령줄 Claude Code처럼 사용자 폴더의 설정과 위 폴더의 CLAUDE.md까지 모두 읽어요. 내 컴퓨터에서는 편하지만, 서버에 넣으면 그 서버 컴퓨터에 놓인 남의 설정이 섞여요. project로 주면 cwd의 .claude 설정과, cwd와 그 위 폴더들의 CLAUDE.md를 읽어요. 그래서 cwd만 정해서는 레포 안의 긴 CLAUDE.md를 막지 못해요. 빈 리스트로 주면 사용자, 프로젝트, 로컬 설정을 읽지 않아서, 규칙을 모두 코드로 줄 때 써요. 그래도 관리자가 넣은 정책과 홈 폴더의 .claude.json, 자동 기억은 읽어요. 서버에 넣을 때는 CLAUDE_CODE_DISABLE_AUTO_MEMORY를 1로 두고, 손님마다 파일을 나눠야 하면 컨테이너처럼 파일 시스템부터 나눠요. 수업 준비 때 다음 파트의 custom_tool.py를 레포 안에서 돌렸더니, 이 레포의 아주 긴 training/CLAUDE.md가 대화 창에 들어가서 질문과 상관없는 인사만 했어요. 그래서 레포 밖에서 실행해요.")
 
 # =====================================================================================================================
 # part 3: 내 도구
@@ -219,8 +219,8 @@ o.append(t.tag(1, 1, "한 번에 둘", TOOL))
 o.append(t.rows_band(2, 3, 4, TOOL, 0.12))
 o.append(t.mark(3, t.find("[답]"), "5000원", RES))
 o.append(t.mark(3, t.find("[답]"), "4500원", RES))
-o.append(caption(200 + t.h + 40, "모델 호출 3번: 도구 고르기, 결과 읽기 사이에 SDK 안의 Claude Code가 함수를 불러 줘요.", 4))
-d.save("tool_run", o, "실행하면 모델이 get_price를 레몬 에이드와 라떼로 한 번에 두 번 불렀어요. 결과 둘이 돌아왔고, 그 값대로 레몬 에이드 5000원, 라떼 4500원이라고 답했어요. 내 함수가 도구가 됐어요. 도구 이름은 3강처럼 mcp__서버__도구예요. 모델이 도구를 부르면 SDK 안의 Claude Code가 이 파이썬 프로그램의 get_price 함수를 불러 주고, 결과를 다시 모델에게 넘겨요." + RUNN)
+o.append(caption(200 + t.h + 40, "모델은 두 번 불렸어요: 도구 고르기, 결과 읽고 답하기. 주고받기 3은 도구 결과 2에 1을 더한 값이에요.", 4))
+d.save("tool_run", o, "실행하면 모델이 get_price를 레몬 에이드와 라떼로 한 번에 두 번 불렀어요. 결과 둘이 돌아왔고, 그 값대로 레몬 에이드 5000원, 라떼 4500원이라고 답했어요. 내 함수가 도구가 됐어요. 도구 이름은 3강처럼 mcp__서버__도구예요. 기록의 주고받기 3은 모델을 세 번 불렀다는 뜻이 아니에요. 도구 결과를 받은 횟수 2에 1을 더한 값이고, 모델은 두 번 불렸어요. 모델이 도구를 부르면 SDK 안의 Claude Code가 이 파이썬 프로그램의 get_price 함수를 불러 주고, 결과를 다시 모델에게 넘겨요." + RUNN)
 
 o = d.page("tool_ask", "3. 내 도구", "작은 모델에게는 도구를 쓰라고 분명히 말해요")
 tall = lambda b: b.replace("box-sizing:border-box;", "box-sizing:border-box;min-height:214px;", 1)  # noqa: E731  same height, so the two columns line up
@@ -330,8 +330,8 @@ o.append(caption(820, "막을 것은 훅에서 바로 막고, 사람이 정할 �
 d.save("bot", o, "사내 메신저 봇에 오늘 것을 넣으면 이런 모양이 돼요. 직원이 build 폴더를 정리해 달라고 하면, 내 서버가 query로 에이전트를 실행해요. 에이전트가 rm -rf build를 부르면 먼저 훅 함수가 돌아요. 절대 안 되는 것은 여기서 바로 막고 로그를 남겨요. 훅을 통과했지만 사람이 정해야 하는 도구는 can_use_tool 함수로 가서, 팀장에게 승인 버튼을 보내고 기다려요. 결정이 오면 모델에게 돌려줘요. 사람이 답하지 않을 때를 대비해 기다리는 시간도 정해 둬요. 이 그림은 오늘 코드를 서비스에 넣으면 어떤 모양인지 그린 설계예요.", part=("p6", "실제 상황"))
 
 o = d.page("checklist", "6. 실제 상황", "서비스에 넣기 전에 옵션 여섯 개를 정해요")
-rows_ = [["cwd", "에이전트가 일할 폴더", "레포 안에서 엉뚱한 CLAUDE.md를 읽었어요"],
-         ["setting_sources", '["project"] 또는 []', "남의 설정이 섞이지 않게"],
+rows_ = [["cwd", "에이전트가 일할 폴더", "레포 안에서는 위 폴더의 CLAUDE.md까지 읽어요"],
+         ["setting_sources", '["project"] 또는 []', "사용자 폴더의 설정이 섞이지 않게"],
          ["tools", "꼭 필요한 도구만", "도구 설명도 매번 창에 들어가요 (2강)"],
          ["allowed_tools", "좁게", "넓으면 시키지 않은 일도 해요 (3강)"],
          ["hooks", "하면 안 되는 것, 로그", "모델이 규칙을 잊어도 검사해요"],
@@ -339,17 +339,17 @@ rows_ = [["cwd", "에이전트가 일할 폴더", "레포 안에서 엉뚱한 CL
 o.append(table(96, 210, 1728, [("옵션", 400), ("정할 것", 600), ("오늘 본 까닭", 728)], rows_, fs=28, rowh=100,
                colors={(0, 0): RULE, (1, 0): RULE, (2, 0): TOOL, (3, 0): LIM, (4, 0): LIM, (5, 0): LIM}, mono_cols=(0,), attrs=STAGGER(1, 90)))
 o.append(caption(210 + table_h(rows_, 100) + 40, "모두 오늘이나 앞 강의에서 실제로 부딪힌 일이에요.", 2))
-d.save("checklist", o, "서비스에 넣기 전에 정할 옵션 여섯 개를 오늘 본 일과 이어 정리했어요. cwd는 에이전트가 일할 폴더예요. 레포 안에서 엉뚱한 CLAUDE.md를 읽은 일이 있었죠. setting_sources는 project나 빈 리스트로 정해 남의 설정이 섞이지 않게 해요. tools는 꼭 필요한 것만 켜요. allowed_tools는 좁게 열어요. hooks에는 하면 안 되는 것과 로그를 두는데, 훅은 적어 둔 모양만 막는다는 점을 잊지 마세요. can_use_tool에는 사람이 정할 것을 둬요. 읽기 명령은 승인 함수를 거치지 않는다는 것도 기억해요.")
+d.save("checklist", o, "서비스에 넣기 전에 정할 옵션 여섯 개를 오늘 본 일과 이어 정리했어요. cwd는 에이전트가 일할 폴더예요. 레포 안에서 엉뚱한 CLAUDE.md를 읽은 일이 있었죠. setting_sources는 project나 빈 리스트로 정해 사용자 폴더의 설정이 섞이지 않게 해요. project여도 위 폴더의 CLAUDE.md는 읽으니, 에이전트가 일할 폴더는 레포 밖에 둬요. tools는 꼭 필요한 것만 켜요. allowed_tools는 좁게 열어요. hooks에는 하면 안 되는 것과 로그를 두는데, 훅은 적어 둔 모양만 막는다는 점을 잊지 마세요. can_use_tool에는 사람이 정할 것을 둬요. 읽기 명령은 승인 함수를 거치지 않는다는 것도 기억해요.")
 
 # =====================================================================================================================
 # wrap
 # =====================================================================================================================
-d.trouble([["질문과 상관없는 인사만 해요", "위 폴더의 긴 CLAUDE.md가 대화 창에 들어갔어요", "레포 밖에서 실행하거나 cwd와 setting_sources를 정해요"],
+d.trouble([["질문과 상관없는 인사만 해요", "위 폴더의 긴 CLAUDE.md가 대화 창에 들어갔어요", "레포 밖에 복사해서 실행하거나, 규칙이 필요 없으면 setting_sources=[]로 줘요"],
            ["CLAUDE.md 규칙을 하나도 안 지켜요", "setting_sources=[]이거나 cwd가 다른 폴더예요", "cwd와 setting_sources=[\"project\"]를 확인해요"],
            ["도구를 안 불러요", "스키마에 설명이 없거나 질문이 모호해요", "인자 설명을 쓰고, 도구를 쓰라고 분명히 말해요"],
            ["승인 함수가 안 불려요", "읽기 명령, allowed_tools의 도구는 묻지 않아요", "막을 것은 deny나 훅으로 막아요"],
            ["ANTHROPIC_API_KEY가 없다는 오류", "2강 환경 변수 셋을 켜지 않은 터미널이에요", "export ANTHROPIC_BASE_URL=… 셋을 다시 켜요"]],
-          "오늘 만날 수 있는 문제를 증상으로 모았어요. 첫 줄은 수업 준비 때 실제로 겪은 일이에요. 둘째 줄은 반대로 설정을 너무 끈 경우예요. 셋째 줄은 14쪽에서 본 되묻기, 넷째 줄은 20쪽에서 본 읽기 명령이에요. 마지막 줄은 SDK를 다른 터미널에서 실행했을 때 나요. SDK도 안에서 Claude Code를 실행하니 2강의 환경 변수가 필요해요.",
+          "오늘 만날 수 있는 문제를 증상으로 모았어요. 첫 줄은 수업 준비 때 실제로 겪은 일이에요. cwd만 정해서는 위 폴더의 CLAUDE.md가 계속 들어와요. 둘째 줄은 반대로 설정을 너무 끈 경우예요. 셋째 줄은 14쪽에서 본 되묻기, 넷째 줄은 20쪽에서 본 읽기 명령이에요. 마지막 줄은 SDK를 다른 터미널에서 실행했을 때 나요. SDK도 안에서 Claude Code를 실행하니 2강의 환경 변수가 필요해요.",
           cols=(("메시지·증상", 480), ("원인", 610), ("해결", 638)), fs=26, rowh=120)
 d.recap([("에이전트 실행", "query()", "async for m in query(prompt=…, options=…)", AG),
          ("설정 모으기", "ClaudeAgentOptions", "model=, cwd=, setting_sources=, tools=", RULE),
@@ -363,7 +363,7 @@ d.cheatsheet("Claude Agent SDK로 하네스 만들기",
              ("옵션", RULE, [("model=", "Ollama 모델 이름"), ("cwd=", "에이전트가 일할 폴더"), ("setting_sources=", 'None, ["project"], []'),
                             ("tools= / allowed_tools=", "쓸 도구, 묻지 않을 도구"), ("mcp_servers=", '{"cafe": cafe}'), ("hooks= / can_use_tool=", "코드 훅, 사람 승인")]),
              ("함수와 메시지", LIM, [("@tool(이름, 설명, 스키마)", "내 함수를 도구로"), ("create_sdk_mcp_server", "프로그램 안의 MCP 서버"), ("HookMatcher(matcher=)", "어느 도구에 훅을 걸지"),
-                                  ("permissionDecision", '"deny"면 막고 까닭을 모델에게'), ("PermissionResultDeny", "승인 함수의 거절"), ("ResultMessage", "마지막 답과 호출 수")]),
+                                  ("permissionDecision", '"deny"면 막고 까닭을 모델에게'), ("PermissionResultDeny", "승인 함수의 거절"), ("ResultMessage", "마지막 답과 주고받은 횟수")]),
              "왼쪽은 ClaudeAgentOptions의 칸, 오른쪽은 오늘 쓴 함수와 메시지 이름이에요. 2강과 3강의 파일이 왼쪽 칸 하나하나에 들어갔다고 생각하면 돼요. 오른쪽의 permissionDecision과 PermissionResultDeny는 둘 다 막는 자리예요. 앞은 코드가, 뒤는 사람이 정해요.", kw=(350, 360))
 
 PARTS = [("Lightbulb", USER, "들어가기", "why_code", "map"), ("Code", AG, "띄우기", "setup", "setting_sources"), ("Tool", TOOL, "내 도구", "tool_code", "tool_ask"),

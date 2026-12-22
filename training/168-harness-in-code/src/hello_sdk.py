@@ -17,7 +17,7 @@ async def main() -> None:
             model="qwen3-4b-32k",
             system_prompt=system_prompt,
             cwd="../project",                  # 에이전트가 일할 폴더
-            setting_sources=["project"],       # 그 폴더의 CLAUDE.md와 .claude/ 설정을 읽어요
+            setting_sources=["project"],       # CLAUDE.md(위 폴더까지)와 .claude/ 설정을 읽어요
             tools=["Read", "Bash"],            # 기본 도구 중 이 둘만
             allowed_tools=["Bash(uv run main.py)"],  # 묻지 않고 실행할 명령
         )

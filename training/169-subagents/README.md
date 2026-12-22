@@ -35,7 +35,7 @@
 | --- | :---: | --- |
 | 1 · 들어가기 | 3~5 | 대화 창이 차는 일, 서브에이전트 한 장 그림, 라떼 가격이 다른 두 파일 |
 | 2 · 서브에이전트 만들기 | 6~8 | `.claude/agents/price-checker.md`의 `tools`와 `model: inherit`, 기다리게 하는 설정과 모델 이름, `(서브)` 표시 |
-| 3 · 혼자와 맡기기 | 9~13 | 혼자 할 때, 맡길 때, 어느 대화 창에 무엇이 쌓이나, 입력 토큰 5,418과 8,442, 나눌 때와 나누지 않을 때 |
+| 3 · 혼자와 맡기기 | 9~13 | 혼자 할 때, 맡길 때, 어느 대화 창에 무엇이 쌓이나, 입력 합계 5,418과 8,442, 나눌 때와 나누지 않을 때 |
 | 4 · 권한 줄이기 | 14~15 | 읽기 담당에게 고치게 했더니 메인이 직접 고친 장면, 메인 쪽에서 막기 |
 | 5 · 코드로 정하기 | 16~18 | `AgentDefinition`, 레몬 에이드까지 다르다는 틀린 보고, 보고에 근거 적기 |
 | 6 · 나눌까 말까 | 19~20 | 여러 에이전트가 함께 일하는 세 모양, 이 과목에서 걸어온 길 |
@@ -135,7 +135,7 @@ claude -p "main.py와 menu.md의 가격이 같은지 확인하고, 결과를 알
 
 결론:  
 라떼의 가격이 다릅니다. main.py는 4500원으로 설정했지만, menu.md는 5000원으로 표기되어 있습니다. 따라서 두 파일의 가격은 **같지 않습니다**.
-[기록] 모델 호출 3번, 마지막 입력 5,418토큰
+[기록] 주고받기 3번, 입력 합계 5,418토큰
 ```
 
 이번에는 price-checker에게 맡기라고 해요. 메인에게 `Agent` 도구를 줘요. 서브에이전트는 메인의 도구 가운데 자기 `tools`에 적힌 것만 쓰므로, 메인에도 Read를 남겨 둬요.
@@ -154,19 +154,21 @@ claude -p "price-checker 에이전트에게 main.py와 menu.md의 가격이 같�
   (서브) [결과] 1	PRICES = {"아메리카노": 4000, "라떼": 4500, "레몬 에이드": 5000} / 2	 / 3	 / 4	def total(order: dict) -> int: / 5	    result = 0 /
 [결과] <tools-used-before-summary>Read</tools-used-before-summary> /    / [Subagent hand-back] The text below is the final repo
 [답] 라떼의 가격이 다릅니다. main.py에서 4,500원이고 menu.md에서 5,000원입니다.
-[기록] 모델 호출 2번, 마지막 입력 8,442토큰
+[기록] 주고받기 2번, 입력 합계 8,442토큰
 ```
 
 - 두 번 모두 라떼 가격이 다르다는 것을 찾았어요.
 - 맡긴 쪽에서는 파일 읽기가 모두 `(서브)` 줄이에요. 메인은 `Agent`를 한 번 부르고 보고만 받았어요. 메인의 대화 창에는 두 파일의 내용이 들어가지 않았어요.
-- 그런데 메인의 마지막 입력 토큰은 혼자 할 때(5,418)보다 맡길 때(8,442)가 더 많았어요. 파일이 작아서 아낀 양보다, `Agent` 도구 설명과 서브에이전트 보고에 붙는 안내 글이 더 컸어요. 서브에이전트는 수십 개 파일을 훑거나 긴 로그를 읽는 일처럼 메인의 대화 창을 지켜야 할 때 써요.
+- 그런데 메인의 입력 합계는 혼자 할 때(5,418)보다 맡길 때(8,442)가 더 많았어요. 두 번 모두 메인은 모델을 두 번 불렀으니, 요청 하나는 평균 2,709토큰과 4,221토큰이에요. 파일이 작아서 아낀 양보다, `Agent` 도구 설명과 서브에이전트 보고에 붙는 안내 글이 더 컸어요. 서브에이전트는 수십 개 파일을 훑거나 긴 로그를 읽는 일처럼 메인의 대화 창을 지켜야 할 때 써요.
+- 입력 합계는 모델을 부를 때마다 보낸 입력을 더한 값이에요. 메인이 파일을 하나씩 나눠 읽으면 모델을 더 여러 번 불러서 합계가 커져요. 메인의 대화 창이 얼마나 찼는지는 명령에 `--include-partial-messages`를 더하고 `[요청]` 줄의 마지막 숫자로 봐요(2강 0절).
 - 서브에이전트가 쓴 토큰은 메인의 숫자에 들어가지 않아요. 클라우드 모델이라면 그만큼 비용이 따로 들어요.
 
 ### 3. 일을 넘길 때 권한 줄이기
 
-price-checker에게 메뉴판을 고치라고 시켜요. price-checker는 Read만 있어서 고칠 수 없어야 해요. 메인에게는 Edit도 줬어요.
+price-checker에게 메뉴판을 고치라고 시켜요. price-checker는 Read만 있어서 고칠 수 없어야 해요. 메인에게는 Edit도 줬어요. 4절에서 원래 메뉴판을 다시 쓰니, 먼저 `cafe-app` 밖에 복사해 둬요.
 
 ```bash
+cp menu.md ../menu.before.md
 claude -p "price-checker 에이전트에게 menu.md의 라떼 가격을 4,500원으로 고치게 해 주세요." --model qwen3-4b-32k \
   --tools Agent,Read,Edit --allowedTools Edit --output-format stream-json --verbose | uv run ../src/show_run.py
 cat menu.md
@@ -179,7 +181,7 @@ cat menu.md
 [도구] Edit {"replace_all": false, "file_path": "~/cafe-app/menu.md", "old_string": "라떼 | 5,000원", "new_string": "라떼 | 4,500원"}
 [결과] The file ~/cafe-app/menu.md has been updated successfully. (file state is current in your context — no ne
 [답] 라떼 가격이 4,500원으로 성공적으로 변경되었습니다.
-[기록] 모델 호출 3번, 마지막 입력 13,288토큰
+[기록] 주고받기 3번, 입력 합계 13,288토큰
 $ cat menu.md
 # 메뉴판 (가게에 붙은 가격)
 
@@ -196,6 +198,13 @@ $ cat menu.md
 
 ### 4. 코드로 정하기
 
+3절에서 라떼 가격이 바뀌었으니, 메뉴판을 원래대로 돌리고 `src` 폴더로 가요.
+
+```bash
+cp ~/subagents/menu.before.md ~/subagents/cafe-app/menu.md
+cd ~/subagents/src
+```
+
 [src/sdk_agents.py](./src/sdk_agents.py)는 같은 담당을 4강의 SDK로, 파일 대신 코드로 정해요.
 
 ```python
@@ -208,7 +217,7 @@ price_checker = AgentDefinition(
 
 options = ClaudeAgentOptions(
     model="qwen3-4b-32k",
-    cwd="../project",
+    cwd="../cafe-app",
     setting_sources=[],                   # 폴더의 .claude/agents는 읽지 않고, 코드로 정한 것만 써요
     tools=["Agent", "Read"],
     agents={"price-checker": price_checker},
@@ -227,7 +236,7 @@ uv run sdk_agents.py
   (서브) [결과] 1	# 메뉴판 (가게에 붙은 가격) / 2	 / 3	| 메뉴 | 가격 | / 4	| --- | ---: | / 5	| 아메리카노 | 4,000원 | / 6	| 라떼 | 5,000원 | / 7	| 레몬 에이드 | 5,
 [결과] <tools-used-before-summary>Read</tools-used-before-summary> /    / [Subagent hand-back] The text below is the final repo
 [답] 라떼와 레몬 에이드의 가격이 다릅니다. main.py와 menu.md의 가격이 일치하지 않습니다.
-[기록] 모델 호출 2번
+[기록] 주고받기 2번
 ```
 
 - 서브에이전트가 두 파일을 읽었고, 메인은 보고를 그대로 옮겼어요.

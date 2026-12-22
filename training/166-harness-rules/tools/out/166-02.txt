@@ -4,4 +4,4 @@
 [도구] Bash {"command": "uv run main.py", "timeout": 30000}
 [결과] 13000
 [답] The sum of the order is 13,000원.
-[기록] 모델 호출 3번, 마지막 입력 11,584토큰
+[기록] 주고받기 3번, 입력 합계 11,584토큰

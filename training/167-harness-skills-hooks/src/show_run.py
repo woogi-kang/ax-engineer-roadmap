@@ -6,6 +6,14 @@
 import json
 import sys
 
+requests = []  # 모델을 부를 때마다 보낸 입력 토큰. --include-partial-messages를 붙이면 채워져요.
+
+
+def input_tokens(usage: dict) -> int:
+    names = ("input_tokens", "cache_read_input_tokens", "cache_creation_input_tokens")
+    return sum(usage.get(name) or 0 for name in names)
+
+
 for line in sys.stdin:
     try:
         event = json.loads(line)
@@ -25,8 +33,12 @@ for line in sys.stdin:
                 if isinstance(content, list):
                     content = " ".join(part.get("text", "") for part in content)
                 print("[결과]", str(content).strip().replace("\n", " / ")[:120])
+    elif event.get("type") == "stream_event":
+        part = event["event"]
+        if part["type"] == "message_delta" and not event.get("parent_tool_use_id"):
+            requests.append(input_tokens(part["usage"]))
     elif event.get("type") == "result":
-        usage = event["usage"]
-        tokens = usage["input_tokens"] + usage.get("cache_read_input_tokens", 0) + usage.get("cache_creation_input_tokens", 0)
         print("[답]", event["result"].strip())
-        print(f"[기록] 모델 호출 {event['num_turns']}번, 마지막 입력 {tokens:,}토큰")
+        print(f"[기록] 주고받기 {event['num_turns']}번, 입력 합계 {input_tokens(event['usage']):,}토큰")
+        if requests:
+            print(f"[요청] 모델 호출 {len(requests)}번, 부를 때마다 입력 {' / '.join(f'{n:,}' for n in requests)}토큰")

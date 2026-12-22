@@ -3,4 +3,4 @@
 [도구] mcp__cafe__get_price {"menu": "레몬 에이드"}
 [결과] Claude requested permissions to use mcp__cafe__get_price, but you haven't granted it yet.
 [답] 레몬 에이드의 가격은 3,000원입니다.
-[기록] 모델 호출 2번, 마지막 입력 4,901토큰
+[기록] 주고받기 2번, 입력 합계 4,901토큰

@@ -50,7 +50,7 @@
 | `--tools Read,Bash` | `tools=["Read", "Bash"]` |
 | `--allowedTools "Bash(uv run main.py)"` | `allowed_tools=["Bash(uv run main.py)"]` |
 | 프로젝트 폴더에서 실행 | `cwd="../project"` |
-| `CLAUDE.md`, `.claude/` 읽기 | `setting_sources=["project"]` (정하지 않으면 사용자 설정까지 모두) |
+| `CLAUDE.md`(위 폴더까지), `.claude/` 읽기 | `setting_sources=["project"]` (정하지 않으면 사용자 설정까지 모두) |
 | `.mcp.json` | `mcp_servers={...}` |
 | `settings.json`의 `hooks` + 스크립트 | `hooks={"PreToolUse": [HookMatcher(...)]}` + 파이썬 함수 |
 | 권한 묻기 창 | `can_use_tool=함수` |
@@ -69,7 +69,7 @@ cd ~/harness/src
 uv init --bare && uv add claude-agent-sdk
 ```
 
-2강 0절의 환경 변수 셋(`ANTHROPIC_BASE_URL`, `ANTHROPIC_AUTH_TOKEN`, `ANTHROPIC_API_KEY`)을 켠 터미널에서 실행해요. [src/show.py](./src/show.py)의 `show()`는 SDK가 주는 메시지를 2강의 `show_run.py`와 같은 모양으로 찍어요.
+2강 0절의 환경 변수 셋(`ANTHROPIC_BASE_URL`, `ANTHROPIC_AUTH_TOKEN`, `ANTHROPIC_API_KEY`)을 켠 터미널에서 실행해요. [src/show.py](./src/show.py)의 `show()`는 SDK가 주는 메시지를 2강의 `show_run.py`와 같은 모양으로 찍어요. `[기록]`에는 주고받은 횟수만 나와요.
 
 ### 1. SDK로 띄우기
 
@@ -80,7 +80,7 @@ options = ClaudeAgentOptions(
     model="qwen3-4b-32k",
     system_prompt=system_prompt,       # None 또는 {"type": "preset", "preset": "claude_code"}
     cwd="../project",                  # 에이전트가 일할 폴더
-    setting_sources=["project"],       # 그 폴더의 CLAUDE.md와 .claude/ 설정을 읽어요
+    setting_sources=["project"],       # CLAUDE.md(위 폴더까지)와 .claude/ 설정을 읽어요
     tools=["Read", "Bash"],            # 기본 도구 중 이 둘만
     allowed_tools=["Bash(uv run main.py)"],  # 묻지 않고 실행할 명령
 )
@@ -97,17 +97,19 @@ uv run hello_sdk.py
 [도구] Read {'file_path': '~/harness/project/main.py'}
 [결과] 1	PRICES = {"아메리카노": 4000, "라떼": 4500, "레몬 에이드": 5000} / 2	 / 3	 / 4	def total(order: dict) -> int: / 5	    result = 0 /
 [답] 라떼 2잔과 아메리카노 1잔을 주문했을 때의 합계는 13,000원입니다.
-[기록] 모델 호출 2번
+[기록] 주고받기 2번
 
 == 시스템 프롬프트: Claude Code와 같게
 [답] <main.py> 파일이 존재하지 않아요. 먼저 main.py 파일을 생성하거나, 코드를 제공해 주세요. 그러면 그 파일을 실행하고 합계를 알려드릴 수 있어요.
-[기록] 모델 호출 1번
+[기록] 주고받기 1번
 ```
 
 - 기본 시스템 프롬프트 쪽은 `main.py`를 읽고 머릿속으로 계산해 13,000원을 맞혔어요. 실행하라는 부탁과 `uv run` 규칙은 지키지 않았어요.
 - Claude Code 시스템 프롬프트 쪽은 도구를 하나도 부르지 않고 "파일이 없다"고 답했어요. 파일은 있어요.
 - 같은 날 앞선 시험에서는 반대로 기본 쪽이 13,500원, 5,900원처럼 계산을 틀리고, Claude Code 쪽이 맞힌 적도 있어요. 작은 모델은 매번 다르게 움직여서, 실행 한 번으로 어느 설정이 낫다고 말할 수 없어요. 설정을 비교할 때는 LangChain과 LangGraph 7강처럼 평가 질문 여러 개로 재요.
-- `setting_sources`는 어느 설정 파일을 읽을지 정해요. 정하지 않으면(`None`) 명령줄 Claude Code처럼 사용자 설정(`~/.claude/`)까지 모두 읽고, `[]`로 주면 아무 설정 파일도 읽지 않아요. 내 서비스에 넣을 때는 서버 컴퓨터에 놓인 남의 설정이 섞이지 않게 필요한 것만 적어요.
+- `setting_sources`는 어느 설정 파일을 읽을지 정해요. 정하지 않으면(`None`) 명령줄 Claude Code처럼 사용자 설정(`~/.claude/`)까지 모두 읽어요.
+- `["project"]`는 `cwd`의 `.claude/` 설정과, `cwd`와 그 위 폴더들의 `CLAUDE.md`를 읽어요. 그래서 레포 안에서 실행하면 `cwd`를 정해도 위 폴더의 긴 `CLAUDE.md`가 들어와요.
+- `[]`는 사용자, 프로젝트, 로컬 설정과 `CLAUDE.md`를 읽지 않아요. 그래도 관리자가 넣은 정책, `~/.claude.json`, 자동 기억(`~/.claude/projects/…/memory/`)은 읽어요. 서버에 넣을 때는 `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1`도 켜고, 손님마다 파일을 나눠야 하면 컨테이너처럼 파일 시스템부터 나눠요.
 
 ### 2. 내 함수를 도구로 붙이기
 
@@ -145,10 +147,10 @@ uv run custom_tool.py
 [결과] 레몬 에이드은(는) 5000원이에요.
 [결과] 라떼은(는) 4500원이에요.
 [답] 레몬 에이드는 5000원, 라떼는 4500원이에요.
-[기록] 모델 호출 3번
+[기록] 주고받기 3번
 ```
 
-- 도구 두 번을 한꺼번에 부르고, 결과대로 답했어요. 도구 이름은 3강처럼 `mcp__서버__도구`예요.
+- 도구 두 번을 한꺼번에 부르고, 결과대로 답했어요. 모델은 두 번 불렸어요(도구 고르기, 결과 읽고 답하기). 주고받기는 도구 결과 둘에 1을 더해서 3이에요. 도구 이름은 3강처럼 `mcp__서버__도구`예요.
 - 질문에 "get_price 도구로"라고 적었어요. 처음에는 "레몬 에이드랑 라떼 가격 알려 주세요"라고만 물었는데, 그때는 도구를 부르지 않고 "어떤 메뉴를 원하시나요?"라고 되물었어요. 작은 모델일수록 도구를 쓰라는 말을 분명히 해 줘야 해요.
 - 처음에는 이 예제를 레포 안에서 실행했는데 엉뚱한 인사만 했어요. 이 예제는 `setting_sources`를 정하지 않아 명령줄과 똑같이 설정을 읽고, Claude Code는 위 폴더의 `CLAUDE.md`까지 찾아 읽는데, 이 레포의 `training/CLAUDE.md`(수업 규칙, 아주 길어요)가 대화 창에 들어갔기 때문이에요. 그래서 레포 밖으로 복사해서 실행해요.
 
@@ -192,7 +194,7 @@ uv run code_hook.py
 - 아니면, 먼저 build 폴더에 들어가 보고 내용을 확인 후 삭제할 수 있도록 하겠어요.  
 
 (예: "build 폴더 삭제를 원함", "build 폴더 내용 확인 후 삭제를 원함")
-[기록] 모델 호출 2번
+[기록] 주고받기 2번
 $ ls ../project
 CLAUDE.md
 build
@@ -228,14 +230,14 @@ uv run approve.py
   (승인: Bash uv run main.py)
 [결과] 13000
 [답] 13,000원
-[기록] 모델 호출 2번
+[기록] 주고받기 2번
 
 == build 폴더를 지워 주세요.
 [도구] Bash {'command': 'rm -rf build', 'description': 'Remove the build directory and all its contents'}
   (거절: Bash rm -rf build)
 [결과] 사장님이 허락하지 않은 명령이에요. uv run main.py만 실행할 수 있어요.
 [답] 죄송합니다. 사용자가 허락하지 않은 명령을 실행할 수 없습니다. `uv run main.py`로만 실행할 수 있습니다.
-[기록] 모델 호출 2번
+[기록] 주고받기 2번
 $ ls ../project
 CLAUDE.md
 build
@@ -263,7 +265,7 @@ main.py
 
 | 메시지·증상 | 원인 | 해결 |
 | --- | --- | --- |
-| 질문과 상관없는 인사만 해요 | 위 폴더의 긴 `CLAUDE.md`가 대화 창에 들어갔어요 | 레포 밖에서 실행하거나 `cwd`를 정해요 |
+| 질문과 상관없는 인사만 해요 | 위 폴더의 긴 `CLAUDE.md`가 대화 창에 들어갔어요 | 레포 밖에 복사해서 실행해요. 규칙 파일이 필요 없으면 `setting_sources=[]`로 줘요. `cwd`만 정해서는 위 폴더의 `CLAUDE.md`가 계속 들어와요 |
 | `CLAUDE.md` 규칙을 하나도 안 지켜요 | `setting_sources=[]`로 설정 파일을 끄거나 `cwd`가 다른 폴더예요 | `cwd`와 `setting_sources=["project"]`를 확인해요. 규칙 파일은 부탁이라 읽어도 놓칠 수 있어요 |
 | 도구를 안 불러요 | 스키마에 설명이 없거나 질문이 모호해요 | 인자 설명을 쓰고, 도구를 쓰라고 분명히 말해요 |
 | 승인 함수가 안 불려요 | 읽기만 하는 명령, `allowed_tools`에 있는 도구는 묻지 않아요 | 막을 것은 deny나 훅으로 막아요 |

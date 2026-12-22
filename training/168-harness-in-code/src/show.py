@@ -16,4 +16,4 @@ def show(message) -> None:
                 print("[결과]", str(content).strip().replace("\n", " / ")[:120])
     elif isinstance(message, ResultMessage):
         print("[답]", (message.result or "").strip())
-        print(f"[기록] 모델 호출 {message.num_turns}번")
+        print(f"[기록] 주고받기 {message.num_turns}번")

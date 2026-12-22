@@ -200,7 +200,7 @@ o.append(t.tag(2, t.find("[결과]", 1), "파일 내용이 메인 창에", TOOL)
 o.append(t.mark(3, t.find("라떼의 가격이 다릅니다"), "라떼의 가격이 다릅니다.", RES))
 o.append(t.mark(4, t.find("[기록]"), "5,418토큰", LIM))
 o.append(caption(200 + t.h + 36, "메인이 Read를 두 번 불렀고, 두 파일의 내용이 메인의 대화 창에 들어갔어요.", 4))
-d.save("solo", o, "먼저 메인 혼자 해요. 도구는 Read만 줬어요. 메인이 main.py와 menu.md를 Read로 읽었고, 두 결과가 메인의 대화 창에 들어왔어요. 메뉴마다 두 가격을 나란히 놓고, 라떼만 다르다고 맞게 답했어요. 모델을 세 번 불렀고 마지막 입력은 5,418토큰이에요. 답은 메뉴마다 줄을 나눠 길게 써서 가운데를 줄였어요. 아메리카노와 레몬 에이드는 같다고 썼어요." + RUNN, part=("p3", "혼자와 맡기기"))
+d.save("solo", o, "먼저 메인 혼자 해요. 도구는 Read만 줬어요. 메인이 main.py와 menu.md를 Read로 읽었고, 두 결과가 메인의 대화 창에 들어왔어요. 메뉴마다 두 가격을 나란히 놓고, 라떼만 다르다고 맞게 답했어요. 모델은 두 번 불렀고, 보낸 입력을 더하면 5,418토큰이에요. 기록의 주고받기 3은 도구 결과 둘에 1을 더한 값이에요. 답은 메뉴마다 줄을 나눠 길게 써서 가운데를 줄였어요. 아메리카노와 레몬 에이드는 같다고 썼어요." + RUNN, part=("p3", "혼자와 맡기기"))
 
 o = d.page("delegate", "3. 혼자와 맡기기", "맡기면 파일 읽기는 모두 (서브) 줄이고, 메인은 보고만 받아요")
 t = Term(96, 200, 1728, cmd(ASK_DEL, "--tools Agent,Read") + soft(run_rows(O("169-02")), 24), fs=24, title="터미널 · ~/subagents/cafe-app", sid="delegate")
@@ -213,7 +213,7 @@ o.append(t.rows_band(2, s0, s1, SUB_, 0.30))
 o.append(t.mark(3, t.find("Subagent hand-back"), "[Subagent hand-back]", RES))
 o.append(t.mark(4, t.find("[답]"), "라떼의 가격이 다릅니다.", RES))
 o.append(t.mark(4, t.find("[기록]"), "8,442토큰", LIM))
-d.save("delegate", o, "이번에는 price-checker에게 맡기라고 했어요. 메인에게는 Agent 도구와 Read를 줬어요. 서브에이전트는 메인의 도구 가운데 자기 tools에 적힌 것만 써서, 메인에도 Read를 남겨 둬야 해요. 메인은 Agent를 한 번 불러 price-checker에게 일을 넘겼어요. 그다음 줄들은 모두 (서브)가 붙은, 서브에이전트 안의 일이에요. 두 파일을 서브에이전트가 읽었어요. 메인에게는 hand-back, 즉 보고가 돌아왔고, 메인은 라떼가 다르다고 답했어요. 마지막 입력은 8,442토큰이에요." + RUNN)
+d.save("delegate", o, "이번에는 price-checker에게 맡기라고 했어요. 메인에게는 Agent 도구와 Read를 줬어요. 서브에이전트는 메인의 도구 가운데 자기 tools에 적힌 것만 써서, 메인에도 Read를 남겨 둬야 해요. 메인은 Agent를 한 번 불러 price-checker에게 일을 넘겼어요. 그다음 줄들은 모두 (서브)가 붙은, 서브에이전트 안의 일이에요. 두 파일을 서브에이전트가 읽었어요. 메인에게는 hand-back, 즉 보고가 돌아왔고, 메인은 라떼가 다르다고 답했어요. 이번에도 메인은 모델을 두 번 불렀고, 입력 합계는 8,442토큰이에요." + RUNN)
 
 o = d.page("windows", "3. 혼자와 맡기기", "맡긴 쪽은 파일 내용이 서브에이전트의 창에만 들어갔어요")
 o.append(window(96, 210, 540, 560, "혼자 · 메인의 창", AG, [("시스템 + Read 설명", GRAY, 80), ("부탁", USER, 70), ("main.py 내용", TOOL, 92), ("menu.md 내용", TOOL, 92), ("답", RES, 70)], 1))
@@ -224,7 +224,7 @@ d.save("windows", o, "무엇이 어느 대화 창에 들어갔는지 세 창으�
 
 o = d.page("tokens", "3. 혼자와 맡기기", "이번에는 맡긴 쪽 메인의 입력이 더 많았어요")
 SC = 1200 / 8442
-for k, (lab, n, col) in enumerate((("혼자 · 메인의 마지막 입력", 5418, AG), ("맡김 · 메인의 마지막 입력", 8442, SUB_))):
+for k, (lab, n, col) in enumerate((("혼자 · 메인의 입력 합계 (요청 두 번, 평균 2,709)", 5418, AG), ("맡김 · 메인의 입력 합계 (요청 두 번, 평균 4,221)", 8442, SUB_))):
     y = 250 + k * 190
     o.append(p(f"position:absolute;left:96px;top:{y}px;font-size:30px;font-weight:700;color:{INK}", e(lab), fade(1 + k)))
     o.append(f'<div{WIPE(1 + k)} style="position:absolute;left:96px;top:{y + 56}px;width:{n * SC:.0f}px;height:64px;border-radius:10px;background:{col}"></div>')
@@ -232,7 +232,7 @@ for k, (lab, n, col) in enumerate((("혼자 · 메인의 마지막 입력", 5418
 o.append(p(f"position:absolute;left:96px;top:700px;width:1728px;font-size:30px;line-height:1.5;font-weight:700;color:{INK};word-break:keep-all",
            "파일이 작아서 아낀 양보다 Agent 도구 설명과 보고의 안내 글이 더 컸어요. 서브에이전트가 쓴 토큰은 이 숫자에 들어 있지도 않아요.", rise(3)))
 o.append(caption(860, "서브에이전트는 수십 개 파일이나 긴 로그처럼 메인의 창을 지켜야 할 때 써요.", 4, color=SUB_))
-d.save("tokens", o, "마지막 입력 토큰을 막대로 옮겼어요. 혼자 할 때 5,418, 맡길 때 8,442예요. 맡긴 쪽이 더 많아요. 메인이 두 파일을 읽지 않았는데도요. 오늘 파일은 몇 줄짜리라 아낀 양이 아주 작았어요. 그보다 Agent 도구의 설명과 서브에이전트 보고에 붙는 안내 글이 더 컸어요. 게다가 서브에이전트가 자기 창에서 쓴 토큰은 메인의 숫자에 들어 있지도 않아요. 클라우드 모델이라면 그만큼 비용이 따로 들어요. 그래서 서브에이전트는 파일 두세 개로 끝나는 일이 아니라, 수십 개 파일을 훑거나 긴 로그를 읽는 일처럼 메인의 창을 지켜야 할 때 써요." + RUNN)
+d.save("tokens", o, "메인의 입력 합계를 막대로 옮겼어요. 혼자 할 때 5,418, 맡길 때 8,442예요. 합계는 모델을 부를 때마다 보낸 입력을 더한 값이에요. 두 번 모두 메인은 모델을 두 번 불렀으니, 요청 하나는 평균 2,709토큰과 4,221토큰이에요. 맡긴 쪽이 더 많아요. 메인이 두 파일을 읽지 않았는데도요. 오늘 파일은 몇 줄짜리라 아낀 양이 아주 작았어요. 그보다 Agent 도구의 설명과 서브에이전트 보고에 붙는 안내 글이 더 컸어요. 게다가 서브에이전트가 자기 창에서 쓴 토큰은 메인의 숫자에 들어 있지도 않아요. 클라우드 모델이라면 그만큼 비용이 따로 들어요. 그래서 서브에이전트는 파일 두세 개로 끝나는 일이 아니라, 수십 개 파일을 훑거나 긴 로그를 읽는 일처럼 메인의 창을 지켜야 할 때 써요." + RUNN)
 
 o = d.page("when", "3. 혼자와 맡기기", "나누면 좋은 때와 나누지 않는 게 나은 때가 있어요")
 rows_ = [["읽을 파일이 많아 메인 대화 창이 찰 때", "파일 두세 개로 끝나는 일"],
@@ -255,7 +255,7 @@ o.append(t.mark(2, t.find("[도구] Edit"), "[도구] Edit", ERR))
 o.append(t.tag(2, t.find("[도구] Read"), "(서브) 줄이 하나도 없어요", ERR))
 o.append(t.mark(3, t.find("| 라떼 | 4,500원 |"), "4,500원", ERR))
 o.append(t.tag(3, t.find("| 라떼 | 4,500원 |"), "메인이 고친 결과", ERR))
-d.save("fix", o, "price-checker에게 menu.md의 라떼 가격을 4,500원으로 고치게 해 달라고 했어요. price-checker는 Read만 있어서 고칠 수 없어요. 그런데 메인에게는 Edit도 줬어요. 결과를 보면 Agent를 부른 줄이 없고, (서브) 줄도 하나도 없어요. 메인이 price-checker를 부르지 않고 자기가 직접 menu.md를 읽고 Edit로 고쳤어요. 맡기라는 말을 건너뛴 거예요. 마지막 cat에 라떼가 4,500원으로 바뀌어 있어요. 이 실행은 임시 폴더에서 해서 수업 폴더의 menu.md는 바뀌지 않았어요. Edit 결과 줄의 끝은 화면에서 줄였어요." + RUNN, part=("p4", "권한 줄이기"))
+d.save("fix", o, "price-checker에게 menu.md의 라떼 가격을 4,500원으로 고치게 해 달라고 했어요. price-checker는 Read만 있어서 고칠 수 없어요. 그런데 메인에게는 Edit도 줬어요. 결과를 보면 Agent를 부른 줄이 없고, (서브) 줄도 하나도 없어요. 메인이 price-checker를 부르지 않고 자기가 직접 menu.md를 읽고 Edit로 고쳤어요. 맡기라는 말을 건너뛴 거예요. 마지막 cat에 라떼가 4,500원으로 바뀌어 있어요. 따라 했다면 다음 파트로 가기 전에, 복사해 둔 menu.before.md로 메뉴판을 원래대로 돌려요. 화면의 실행은 임시 폴더에서 해서 수업 폴더의 menu.md는 바뀌지 않았어요. Edit 결과 줄의 끝은 화면에서 줄였어요." + RUNN, part=("p4", "권한 줄이기"))
 
 o = d.page("fix_why", "4. 권한 줄이기", "tools: Read는 그 담당만 묶어요. 부르는 쪽도 막아야 해요")
 o.append(nbox(96, 300, 560, 170, "메인", AG, "Agent, Read, Edit", order=1, fs=40, mono=False))
@@ -354,7 +354,7 @@ d.recap([("서브에이전트 만들기", ".claude/agents/", "name, description,
 d.cheatsheet("서브에이전트",
              ("만들고 부르기", SUB_, [(".claude/agents/이름.md", "서브에이전트 파일"), ("tools: Read", "이 담당이 쓸 도구"), ("model: inherit", "메인과 같은 모델"),
                                   ("--tools Agent,Read", "메인이 맡길 수 있게"), ("AgentDefinition", "코드로 정하기"), ("parent_tool_use_id", "서브 안의 일인지")]),
-             ("오늘 본 것", LIM, [("5,418 / 8,442", "혼자 / 맡김, 메인의 마지막 입력"), ("(서브) 줄", "파일 읽기는 서브 창에서"), ("직접 Edit", "메인이 맡기지 않고 고침"),
+             ("오늘 본 것", LIM, [("5,418 / 8,442", "혼자 / 맡김, 메인의 입력 합계"), ("(서브) 줄", "파일 읽기는 서브 창에서"), ("직접 Edit", "메인이 맡기지 않고 고침"),
                                 ("레몬 에이드", "근거 없는 보고가 틀림"), ("DISABLE_BACKGROUND", "claude -p에서 기다리기"), ("나누기 기준", "창이 차거나 권한을 나눌 때")]),
              "왼쪽은 서브에이전트를 만들고 부르는 법, 오른쪽은 오늘 실제로 본 장면이에요. 오른쪽 위 두 숫자를 기억하세요. 작은 일은 나누면 오히려 커져요. 나누기 전에 에이전트 하나와 좋은 하네스로 먼저 해 봐요.", kw=(370, 330))
 
