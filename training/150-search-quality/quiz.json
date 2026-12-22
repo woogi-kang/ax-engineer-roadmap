@@ -238,8 +238,8 @@
      "q": "`vdb` 컨테이너를 새로 만들고 `uv run src/store.py`까지 돌렸어요. `filter.py`는 되는데 `compare.py`는 `function word_similarity(unknown, text) does not exist`로 멈춰요. 무엇을 하나요?",
      "choices": [
       "psql에서 `CREATE EXTENSION pg_trgm;`",
-      "`uv run src/store.py`를 한 번 더",
-      "`uv add pg_trgm`으로 꾸러미 넣기"
+      "`uv run src/store.py`를 처음부터 다시 돌리기",
+      "`uv add pg_trgm`으로 파이썬 꾸러미 넣기"
      ],
      "answer": 0,
      "notes": [
