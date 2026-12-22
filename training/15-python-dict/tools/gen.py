@@ -758,7 +758,7 @@ o.append(f'<div data-build-in="rise order 2" style="position:absolute;left:1250p
          + "".join(p(f"font-family:{MONO};font-size:24px;line-height:1.5;white-space:pre;color:{INK}", WIDE(e(l))) for l in RC_OUT) + '</div>')
 o.append(zoom(3, 1250, 250 + 34 + 6 * 36, 560, 6 * 36, pad=50, max_scale=2.2))
 o.append(zoom_off(4))
-W("x-receipt", o, "2강에서 찍은 우리 카페 영수증을 딕셔너리 리스트로 다시 찍어요. 머리글과 구분선은 2강과 같고, 바뀐 곳은 for 안쪽이에요. 2강에서는 for menu, price, qty in orders:로 튜플을 나눠 담았어요. 이번에는 order 하나에 딕셔너리가 통째로 들어가서 order[\"price\"]처럼 키로 꺼내요. f-string 중괄호 안에서 키를 적을 때는 바깥 큰따옴표와 겹치지 않게 작은따옴표로 적어요. 결과는 2강과 같은 영수증이에요. 영수증의 한글은 영어 두 칸 너비로 그렸어요. 출력은 실제로 실행한 결과예요.")
+W("x-receipt", o, "2강에서 찍은 우리 카페 영수증을 딕셔너리 리스트로 다시 찍어요. 머리글과 구분선은 2강과 같아요. for 안쪽이 바뀌었고, 날짜와 수량 합계, 감사합니다 줄을 더했어요. 2강에서는 for menu, price, qty in orders:로 튜플을 나눠 담았어요. 이번에는 order 하나에 딕셔너리가 통째로 들어가서 order[\"price\"]처럼 키로 꺼내요. f-string 중괄호 안에서 키를 적을 때는 바깥 큰따옴표와 겹치지 않게 작은따옴표로 적어요. 영수증의 한글은 영어 두 칸 너비로 그렸어요. 출력은 실제로 실행한 결과예요.")
 
 o = [sec("x-cart")] + head(EB5, "장바구니에는 수량만, 가격은 메뉴판에서 찾아요", K5)
 ct = {"id": "c-t", "lines": [MENU, 'cart = {"coffee": 2, "cake": 3}', "total = 0", "for name, qty in cart.items():", "    price = menu[name]", '    print(f"{name} {qty}개 {price * qty:,}원")', "    total += price * qty", 'print(f"합계 {total:,}원")'], "n": 8,
