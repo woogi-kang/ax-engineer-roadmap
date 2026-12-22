@@ -34,7 +34,7 @@
 | 파트 | 쪽 | 내용 |
 | --- | --- | --- |
 | 들어가기 | 1~2 | 표지, 순서 |
-| 1 · 왜 필요한가 | 3~5 | 13강까지의 앱에 주문을 보내면 405와 404가 나오는 장면, Server Action은 우리 폼만 부르는 것, 요청 한 통과 응답 한 통의 큰 그림 |
+| 1 · 왜 필요한가 | 3~5 | 13강까지의 앱에 주문을 보내면 405와 404가 나오는 장면, Server Action의 주소와 번호는 Next가 정하는 것, 요청 한 통과 응답 한 통의 큰 그림 |
 | 2 · 가장 작은 예제 | 6~8 | `curl -i`로 GET 하나(200, `[]`), Console `fetch`로 주문 하나 넣기(201), dev 서버 로그의 `POST /api/orders 201` |
 | 3 · 하나씩 보기 | 9~14 | 메서드 네 개, 상태 코드 여섯 개와 405, `Content-Type`과 JSON 본문, `fetch`의 `method` `headers` `body`, 400과 404에도 멈추지 않는 `fetch`와 `res.ok`, `curl`의 `-X` `-H` `-d` `-i` |
 | 4 · 쓰기 API 만들기 | 15~21 | `route.ts`의 함수 이름이 곧 메서드, `GET`과 `await connection()`, `POST`의 `request.json()`과 zod, 이름과 가격은 서버가 채우기와 `OrderError`, `201`로 돌려주기, `[id]`의 `PATCH`(상태만)와 404, `DELETE`의 204와 없는 메서드 405 |
@@ -60,7 +60,7 @@
 - `fetch`는 응답이 오기만 하면 400이나 404여도 멈추지 않아요. `res.ok`나 `res.status`로 직접 확인해요.
 - `Content-Type: application/json`은 "본문은 JSON 글자예요"라는 표시예요. `body`에는 객체가 아니라 `JSON.stringify`로 바꾼 글자를 넣어요. 이 Route Handler의 `request.json()`은 표시를 보지 않고 읽어서 헤더를 빠뜨려도 201이 나왔지만, 받는 쪽이 이 값을 보고 읽는 법을 정하는 서버도 많아서 늘 적어요. 응답 쪽은 `Response.json`이 `content-type: application/json`을 붙여 줘요.
 - `GET`의 `await connection()`은 "이 GET은 손님 요청이 올 때마다 실행해요"라는 한 줄이에요. `npm run build`의 Route 표에서 `/api/menus`는 `○ 1h 1d`(7강의 저장), `/api/orders`는 `ƒ`(요청마다)로 나와요. 지금 코드는 `readFile`만으로도 `ƒ`가 되지만(빼고 build해 봐도 `ƒ`였어요), 주문 목록은 늘 새로 읽는다는 뜻을 코드에 남겨 둬요.
-- 11강의 Server Action도 같은 HTTP 위에서 움직여요. 브라우저는 페이지 주소로 `POST`를 보내고, `Next-Action` 헤더에 어느 함수인지 적어요.
+- 11강의 Server Action도 같은 HTTP 위에서 움직여요. 브라우저는 페이지 주소로 `POST`를 보내고, `Next-Action` 헤더에 어느 함수인지 적어요. 주소와 번호를 Next가 정하고 번호는 build마다 바뀔 수 있어요. 다른 앱이 쓰기에 불편할 뿐, 막힌 것은 아니에요. 11강에서 본 것처럼 누구나 부를 수 있는 공개 POST 주소라서 들어온 값은 Server Action 안에서도 검사해요.
 
 | 메서드 | 하는 일 | 본문 | 우리 주소 | 잘되면 |
 | --- | --- | --- | --- | --- |
@@ -80,7 +80,7 @@
 
 | | Server Action (11~13강) | Route Handler (14강) |
 | --- | --- | --- |
-| 부르는 쪽 | 우리 앱의 폼과 컴포넌트 | 누구나: Console, curl, 다른 앱 |
+| 부르는 쪽 | 우리 앱의 폼과 컴포넌트가 쓰라고 만들어요. 번호를 알면 밖에서도 불려요 | 누구나: Console, curl, 다른 앱 |
 | 주소 | 페이지 주소(`POST /admin`) | 내가 정한 주소(`/api/orders`) |
 | 어느 일인지 | `Next-Action` 헤더의 함수 번호 | 메서드와 주소 |
 | 본문 | Next가 만들어요(`[3]`, `FormData`) | 내가 정해요(JSON) |

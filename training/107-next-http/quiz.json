@@ -19,12 +19,12 @@
           "id": "w2",
           "q": "키오스크나 다른 앱이 부를 쓰기 API를 Server Action 대신 Route Handler로 만드는 까닭은 무엇인가요?",
           "choices": [
-            "Server Action은 JSON 파일을 쓸 수 없어서예요",
+            "Server Action은 우리 앱 밖에서는 부를 수 없게 막혀 있어서예요",
             "Route Handler는 Zod 검사가 필요 없어서예요",
-            "Server Action은 함수 번호를 Next가 정하고 빌드마다 바뀔 수 있어 우리 앱 전용이지만, Route Handler는 우리가 주소와 메서드를 직접 정해 누구나 부를 수 있어요"
+            "Server Action의 번호는 Next가 정하고 build마다 바뀔 수 있어 다른 앱이 쓰기에 불편하지만, Route Handler는 주소와 메서드를 우리가 정해서예요"
           ],
           "answer": 2,
-          "explain": "우리 앱 폼·버튼은 Server Action, 외부 앱이나 다른 화면이 부를 고정 주소는 Route Handler(`route.ts`)로 만들어요.",
+          "explain": "Server Action도 번호를 알면 curl로 부를 수 있는 공개 POST 주소예요. 막혀 있어서가 아니라 번호가 바뀌어서, 다른 앱이 부를 주소는 Route Handler(`route.ts`)로 만들어요. 값 검사는 두 쪽 다 해요.",
           "page": 4
         }
       ]
@@ -177,7 +177,7 @@
           "q": "Server Action과 Route Handler의 차이를 바르게 설명한 것은 무엇인가요?",
           "choices": [
             "Route Handler는 `GET`만 가능하고, 쓰기는 Server Action만 가능해요",
-            "Server Action은 우리 앱의 폼·컴포넌트용이고 Next가 주소·응답 형식을 정하며, Route Handler는 주소·메서드·JSON 응답을 우리가 정해 누구나 부를 수 있어요",
+            "Server Action은 우리 앱의 폼·컴포넌트가 쓰기 좋게 Next가 번호와 응답 형식을 정하고, Route Handler는 주소·메서드·JSON 응답을 우리가 정해요",
             "Server Action은 HTTP 요청을 보내지 않고 함수만 직접 실행해요"
           ],
           "answer": 1,

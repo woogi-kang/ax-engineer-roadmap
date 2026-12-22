@@ -96,7 +96,7 @@ o.append(bw.html())
 o.append(tag(1330, 196 + bw.h + 40, "404 본문의 HTML은 이 페이지예요", SRV, 4, 24, lead=False, w=494))
 W("why", o, "13강까지 만든 next-cafe에 주문을 보내 볼게요. 6강에서 만든 /api/menus에 POST를 보내면 405 Method Not Allowed가 와요. 그 주소의 route.ts에는 GET 함수만 있어서 Next가 POST를 막아요. 주문용 주소라고 생각한 /api/orders로 보내면 404 Not Found가 오고, 본문은 JSON이 아니라 긴 HTML이에요. 그 주소에는 route.ts가 없어서 Next가 없는 페이지 화면을 돌려준 거예요. 같은 주소를 브라우저로 열면 오른쪽의 없는 주소예요 화면이 나와요. 지금 앱에는 밖에서 주문을 넣을 문이 없어요." + TERM + " 404 본문 HTML은 한 줄만 남기고 …로 줄였어요." + SHOT)
 
-o = [sec("why2")] + head(P1, "Server Action은 우리 앱의 폼과 버튼만 부를 수 있어요")
+o = [sec("why2")] + head(P1, "Server Action의 주소와 번호는 Next가 정해요")
 ba = Browser(96, 196, 560, "admin_before", url="localhost:3000/admin", h_css=470, tid="adm")
 o.append(ba.html())
 bt = RES["shots"]["admin_before"]["button"][3]["rect"]
@@ -104,15 +104,15 @@ cx_, cy_ = ba.pt(bt[0] + bt[2] / 2, bt[1] + bt[3] / 2)
 o.append(cursor(1, cx_, cy_))
 o.append(tag(96, 196 + ba.h + 40, "버튼을 누르면 toggleSoldOut(3)", ACTC, 1, 26, lead=False))
 RX = 760
-o.append(p(f"position:absolute;left:{RX}px;top:200px;font-size:28px;font-weight:900;color:{ACTC}", "toggleSoldOut을 부르는 이름표", rise(2)))
+o.append(p(f"position:absolute;left:{RX}px;top:200px;font-size:28px;font-weight:900;color:{ACTC}", "toggleSoldOut을 부르는 번호", rise(2)))
 for k, (lab, v) in enumerate([("npm run dev", RES["devActionId"]), ("npm run build", RES["buildActionId"])]):
     y = 270 + k * 150
     o.append(p(f"position:absolute;left:{RX}px;top:{y}px;font-size:24px;font-weight:700;color:{SUB}", lab, rise(2 + k)))
     o.append(chip(RX, y + 44, e(v), ACTC, rise(2 + k), fs=28))
 o.append(sat_label(RX, 590, "server-reference-manifest.json에서 찾은 실제 번호", GRAY, rise(3), 22))
-o.append(card(RX, 660, 1064, 250, p(f"font-size:30px;font-weight:700;line-height:1.5;color:{INK};word-break:keep-all", "주소도 이름표도 Next가 정해요. 키오스크, 주방 화면, 다른 앱은 이 번호를 몰라요")
-              + p(f"margin-top:14px;font-size:26px;line-height:1.5;color:{SUB};word-break:keep-all", "누구나 부를 수 있는 주소는 우리가 정해서 만들어야 해요. 그게 Route Handler예요"), 4, SRV))
-W("why2", o, "그럼 11강에서 만든 Server Action을 다른 앱에서 부르면 안 될까요? 관리 화면의 판매 중 버튼을 누르면 toggleSoldOut(3)이 불려요. 이때 브라우저는 함수 이름이 아니라 Next가 붙인 번호로 함수를 골라요. 이 프로젝트에서 그 번호를 찾아보니 npm run dev일 때와 npm run build 뒤가 서로 달랐어요. 코드를 고치거나 다시 build하면 바뀔 수 있는 번호라서, 우리 앱이 아닌 곳에서는 부를 이름이 없어요. 그래서 Server Action은 우리 폼과 버튼 전용이에요. 키오스크나 주방 화면처럼 밖에서 부를 주소는 우리가 정해서 만들고, 그게 6강에서 본 Route Handler예요." + SHOT + " 두 번호는 .next 폴더의 server-reference-manifest.json에서 읽은 실제 값이에요.")
+o.append(card(RX, 660, 1064, 250, p(f"font-size:30px;font-weight:700;line-height:1.5;color:{INK};word-break:keep-all", "번호가 바뀌어 키오스크나 주방 화면이 쓰기에 불편할 뿐, 막힌 것은 아니에요. 번호를 알면 누구나 불러요")
+              + p(f"margin-top:14px;font-size:26px;line-height:1.5;color:{SUB};word-break:keep-all", "그래서 값은 Server Action 안에서도 검사해요. 다른 앱이 쓸 주소는 우리가 정해서 만들고, 그게 Route Handler예요"), 4, SRV))
+W("why2", o, "Server Action을 부르는 주소와 번호는 우리가 아니라 Next가 정해요. 관리 화면의 판매 중 버튼을 누르면 toggleSoldOut(3)이 불려요. 이때 브라우저는 함수 이름이 아니라 Next가 붙인 번호로 함수를 골라요. 이 프로젝트에서 그 번호를 찾아보니 npm run dev일 때와 npm run build 뒤가 서로 달랐어요. 코드를 고치거나 다시 build하면 바뀔 수 있는 번호라서, 키오스크나 주방 화면 같은 다른 앱이 쓰기에는 불편해요. 그렇다고 막힌 것은 아니에요. Server Action은 누구나 부를 수 있는 공개 POST 주소라고 11강 22~23쪽에서 배웠어요. 이 번호를 알면 curl로도 불려요. 이따 23쪽에서 toggleSoldOut을 그렇게 불러 봐요. 그래서 들어온 값은 Server Action 안에서도 검사해요. 밖에서 부를 주소는 우리가 정해서 만들고, 그게 6강에서 본 Route Handler예요." + SHOT + " 두 번호는 .next 폴더의 server-reference-manifest.json에서 읽은 실제 값이에요.")
 
 # big picture
 o = [sec("big")] + head(P1, "요청 한 통과 응답 한 통이 오가요")
