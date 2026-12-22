@@ -61,66 +61,83 @@ pull은 GitHub 커밋을 받아 와서(fetch) 내 main과 합쳐요(merge). 이 
 ```bash
 git clone https://github.com/kim/team-intro.git
 cd team-intro
-git log --oneline                # Initial commit 하나
+git log --oneline
 ```
+
+`git log --oneline`에 `Initial commit` 하나가 보여요.
 
 ### 2. 다른 파일은 저절로 합쳐져요
 
-kim과 lee가 거의 같이 시작해요. kim이 먼저 push해요.
+kim과 lee가 거의 같이 시작해요. kim이 먼저 push해요. kim의 push는 바로 올라가요.
 
 ```bash
-# kim
 echo "안녕하세요, kim이에요" > kim.md
 git add kim.md
 git commit -m "docs: kim 자기소개 추가"
-git push origin main             # 올라가요
+git push origin main
 ```
 
+이제 lee가 쳐요. 마지막 push가 `! [rejected] ... (fetch first)`로 거절돼요.
+
 ```bash
-# lee
 echo "안녕하세요, lee예요" > lee.md
 git add lee.md
 git commit -m "docs: lee 자기소개 추가"
-git push origin main             # ! [rejected] ... (fetch first)
-git pull origin main             # Merge made by the 'ort' strategy. (vim이 열리면 Esc, :wq, Enter)
-git push origin main             # 이번엔 올라가요
+git push origin main
 ```
 
-```bash
-# kim
-git pull origin main             # Fast-forward, lee.md가 생겨요
-```
+lee가 kim의 커밋을 받아서 합치고 다시 push해요. pull에서 `Merge made by the 'ort' strategy.`가 나와요. vim이 열리면 `Esc`를 누르고 `:wq`를 친 뒤 `Enter`를 눌러요. 이번 push는 올라가요.
 
 ```bash
-# park: 작업 전에 먼저 보고 받아요
+git pull origin main
+git push origin main
+```
+
+kim이 받아요. `Fast-forward`가 나오고 `lee.md`가 생겨요.
+
+```bash
+git pull origin main
+```
+
+park은 작업 전에 무엇이 올라왔는지 먼저 보고 받아요. `origin/main`을 붙인 `git log`에는 팀원 커밋 세 개가 더 있어요. pull은 `Fast-forward`로 끝나요.
+
+```bash
 git fetch origin
 git log --oneline
-git log --oneline origin/main    # 팀원 커밋 세 개가 더 있어요
-git pull origin main             # Fast-forward
+git log --oneline origin/main
+git pull origin main
 ```
 
 ### 3. 같은 줄은 충돌
 
 README.md 첫 줄 `# team-intro`를 kim과 lee가 서로 다르게 고쳐요. VS Code로 고쳐도 돼요.
 
+kim이 먼저 고쳐서 올려요.
+
 ```bash
-# kim
 printf '# 깃벗 팀\n' > README.md
 git diff
 git add README.md
 git commit -m "docs: 팀 이름을 깃벗으로 정하기"
-git push origin main             # 올라가요
+git push origin main
 ```
 
+lee도 같은 줄을 고쳐서 올려요.
+
 ```bash
-# lee
 printf '# 커밋조 팀\n' > README.md
 git add README.md
 git commit -m "docs: 팀 이름을 커밋조로 정하기"
-git push origin main             # ! [rejected]
-git pull origin main             # CONFLICT (content): Merge conflict in README.md
-git status                       # both modified: README.md
+git push origin main
+git pull origin main
+git status
 ```
+
+| lee가 친 명령 | 화면에 나오는 말 |
+| --- | --- |
+| `git push origin main` | `! [rejected]` |
+| `git pull origin main` | `CONFLICT (content): Merge conflict in README.md` |
+| `git status` | `both modified:   README.md` |
 
 lee가 README.md를 열면 이렇게 보여요.
 
@@ -134,17 +151,19 @@ lee가 README.md를 열면 이렇게 보여요.
 
 위쪽 `HEAD` 아래가 lee 자기 것, 아래쪽이 GitHub에서 받아 온 kim의 것이에요. 팀이 말로 정한 내용만 남기고 표시 세 줄을 지워요. 해시는 사람마다 달라요.
 
+고친 뒤 lee가 이어서 쳐요.
+
 ```bash
-# lee
 git add README.md
 git commit -m "fix: 팀 이름 충돌 해결"
 git push origin main
 ```
 
+kim과 park이 받아요. pull은 `Fast-forward`로 끝나고, `깃벗`으로 정했다면 `cat`에 `# 깃벗 팀`이 나와요.
+
 ```bash
-# kim, park
-git pull origin main             # Fast-forward
-cat README.md                    # # 깃벗 팀
+git pull origin main
+cat README.md
 ```
 
 시간이 남으면 역할을 바꿔서 lee가 먼저 push하고 kim이 충돌을 풀어 봐요.

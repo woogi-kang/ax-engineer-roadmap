@@ -110,7 +110,7 @@
       "questions": [
         {
           "id": "k1",
-          "q": "`uv init hello-uv`로 만든 폴더를 `ls -a`로 보면 `.git`이 있어요. 왜 있나요?",
+          "q": "`uv init --no-package hello-uv`로 만든 폴더를 `ls -a`로 보면 `.git`이 있어요. 왜 있나요?",
           "choices": [
             "GitHub에서 clone한 폴더라서요",
             "uv init이 git init까지 해 줘서요",
@@ -213,7 +213,7 @@
           "id": "s2",
           "q": "lee가 kim의 프로젝트를 clone하고 `cd hello-uv`까지 했어요. 파이썬 받기, `.venv` 만들기, 패키지 설치를 한 번에 하는 명령은 무엇인가요?",
           "choices": [
-            "`uv init hello-uv`",
+            "`uv init --no-package hello-uv`",
             "`uv add fastapi`",
             "`uv sync`",
             "`python3 main.py`"
@@ -290,11 +290,11 @@
           "choices": [
             "`uv add`",
             "`uv sync`",
-            "`uv init 이름`",
+            "`uv init --no-package 이름`",
             "`uv run main.py`"
           ],
           "answer": 1,
-          "explain": "받은 프로젝트 맞추기는 `uv sync`예요. 패키지 넣기는 `uv add`, 가상환경 만들기는 `uv init 이름`, 실행은 `uv run main.py`로 바꿔요.",
+          "explain": "받은 프로젝트 맞추기는 `uv sync`예요. 패키지 넣기는 `uv add`, 가상환경 만들기는 `uv init --no-package 이름`, 실행은 `uv run main.py`로 바꿔요.",
           "page": 29
         },
         {

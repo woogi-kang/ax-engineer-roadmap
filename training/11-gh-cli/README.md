@@ -104,26 +104,49 @@ gh repo create my-notes --public --source=. --remote=origin
 
 ### 1. 설치하고 로그인
 
+Mac은 Homebrew로 설치해요.
+
 ```bash
-brew install gh                       # Mac
-winget install --id GitHub.cli -e     # Windows. 설치 뒤 Git Bash를 다시 열어요
-gh --version
-gh auth status                        # 아직 로그인 전
-gh auth login                         # GitHub.com, HTTPS, Yes, Login with a web browser
-gh auth status                        # Logged in to github.com account 내아이디
+brew install gh
 ```
+
+Windows는 winget으로 설치하고, 끝나면 Git Bash를 다시 열어요.
+
+```bash
+winget install --id GitHub.cli -e
+```
+
+설치됐는지 보고 로그인해요. `gh auth login`이 물으면 `GitHub.com`, `HTTPS`, `Yes`, `Login with a web browser`를 차례로 골라요.
+
+```bash
+gh --version
+gh auth status
+gh auth login
+gh auth status
+```
+
+첫 번째 `gh auth status`는 아직 로그인 전이라고 나와요. 로그인한 뒤에는 `Logged in to github.com account 내아이디`가 나와요.
 
 ### 2. 이미 있는 레포 받고 보기
 
+6강에서 받은 폴더가 이미 있으면 `gh repo clone` 줄은 건너뛰어요.
+
 ```bash
 cd ~/practice
-gh repo clone kim/team-intro          # 6강에서 받은 폴더가 이미 있으면 건너뛰어요
+gh repo clone kim/team-intro
 cd team-intro
-git remote -v                         # origin  https://github.com/kim/team-intro.git
-gh repo view                          # 레포 이름과 README
-gh browse                             # 브라우저로 열기
-gh repo list                          # 내 레포 목록
+git remote -v
+gh repo view
+gh browse
+gh repo list
 ```
+
+| 명령 | 볼 것 |
+| --- | --- |
+| `git remote -v` | `origin  https://github.com/kim/team-intro.git` |
+| `gh repo view` | 레포 이름과 README |
+| `gh browse` | 브라우저에서 레포가 열려요 |
+| `gh repo list` | 내 레포 목록 |
 
 ### 3. 새 레포 만들고 올리기
 
@@ -137,11 +160,15 @@ git add README.md
 git commit -m 'docs: README 추가'
 gh repo create my-notes --public --source=. --remote=origin
 git remote -v
-git push origin main                  # 로그인 창 없이 올라가요
-gh repo list                          # my-notes가 생겼어요
+git push origin main
+gh repo list
 ```
 
+push는 로그인 창 없이 올라가요. `gh repo list`에 `my-notes`가 생겼어요.
+
 ### 4. 이슈와 PR 만들고 합치기
+
+PR을 만들기 전에 브랜치를 먼저 push해요. 이슈가 1번이라 PR은 2번이에요.
 
 ```bash
 gh issue create --title "할 일 적기" --body "README에 할 일을 적어요"
@@ -150,26 +177,37 @@ git checkout -b feature/todo
 echo '- gh 연습하기' >> README.md
 git add README.md
 git commit -m 'docs: 할 일 추가'
-git push origin feature/todo          # PR 전에 브랜치를 먼저 올려요
+git push origin feature/todo
 gh pr create --title "docs: 할 일 추가" --body "README에 할 일을 적었어요"
 gh pr list
-gh pr view 2                          # 이슈가 1번이라 PR은 2번이에요
+gh pr view 2
 gh pr merge 2 --merge
 git checkout main
 git pull origin main
-git log --oneline                     # 맨 위에 Merge pull request #2
+git log --oneline
 ```
+
+`git log` 맨 위에 `Merge pull request #2`가 있어요.
 
 ### 5. 연습용 레포 지우기
 
+먼저 권한 없이 지워 봐요. 확인하려고 이름을 한 번 더 치면 `HTTP 403`으로 멈춰요.
+
 ```bash
 cd ~/practice
-gh repo delete kim/my-notes           # 이름을 한 번 더 치면 HTTP 403
+gh repo delete kim/my-notes
+```
+
+지우기 권한을 더하고 다시 지워요.
+
+```bash
 gh auth refresh -h github.com -s delete_repo
-gh auth status                        # Token scopes에 'delete_repo'
-gh repo delete kim/my-notes           # ✓ Deleted repository kim/my-notes
+gh auth status
+gh repo delete kim/my-notes
 gh repo list
 ```
+
+`gh auth status`의 `Token scopes`에 `'delete_repo'`가 보여요. 지워지면 `✓ Deleted repository kim/my-notes`가 나와요.
 
 > **주의** 레포를 지우면 커밋 기록, 이슈, PR이 GitHub에서 모두 사라져요. 연습용 `my-notes`만 지우고, `team-intro`처럼 팀이 쓰는 레포는 지우지 않아요. 내 컴퓨터의 `~/practice/my-notes` 폴더는 남아요.
 

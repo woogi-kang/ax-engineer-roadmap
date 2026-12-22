@@ -112,22 +112,31 @@ uv --version
 cd ~
 uv init --no-package hello-uv
 cd hello-uv
-ls -a                 # .git .gitignore .python-version README.md main.py pyproject.toml
-uv run main.py        # 처음엔 .venv를 만들고 Hello from hello-uv!
-ls -a                 # .venv, uv.lock이 생겼어요
-uv run main.py        # 두 번째는 바로 Hello from hello-uv!
+ls -a
+uv run main.py
+ls -a
+uv run main.py
 ```
+
+| 명령 | 볼 것 |
+| --- | --- |
+| 첫 번째 `ls -a` | `.git`, `.gitignore`, `.python-version`, `README.md`, `main.py`, `pyproject.toml` |
+| 첫 번째 `uv run main.py` | `.venv`를 만든 뒤 `Hello from hello-uv!` |
+| 두 번째 `ls -a` | `.venv`와 `uv.lock`이 생겼어요 |
+| 두 번째 `uv run main.py` | 바로 `Hello from hello-uv!` |
 
 `--no-package`는 꼭 붙여요. uv 0.12부터는 이 옵션 없이 치면 `main.py` 대신 `src/` 폴더가 생겨서 `uv run main.py`가 `error: Failed to spawn: main.py`로 멈춰요.
 
 가상환경을 직접 켜 봐요. Windows Git Bash는 `source .venv/Scripts/activate`예요.
 
 ```bash
-source .venv/bin/activate   # 프롬프트 앞에 (hello-uv)
-which python                # .../hello-uv/.venv/bin/python
-python main.py              # Hello from hello-uv!
-deactivate                  # 끄기
+source .venv/bin/activate
+which python
+python main.py
+deactivate
 ```
+
+켜면 프롬프트 앞에 `(hello-uv)`가 붙어요. `which python`은 `hello-uv/.venv/bin/python`으로 끝나는 경로를, `python main.py`는 `Hello from hello-uv!`를 보여 줘요. `deactivate`를 치면 꺼져요.
 
 ### 2. 패키지 넣고, 쓰고, 빼기
 
@@ -135,9 +144,11 @@ deactivate                  # 끄기
 
 ```bash
 uv add fastapi
-cat pyproject.toml        # dependencies에 "fastapi>=0.162.2"
-uv tree --depth 2         # fastapi와 따라온 패키지
+cat pyproject.toml
+uv tree --depth 2
 ```
+
+`pyproject.toml`의 `dependencies`에 `"fastapi>=0.162.2"`가 적혔어요. `uv tree`는 fastapi와 따라온 패키지를 보여 줘요.
 
 VS Code에서 `main.py`를 아래처럼 고쳐 저장해요.
 
@@ -147,20 +158,30 @@ import fastapi
 print("fastapi 버전:", fastapi.__version__)
 ```
 
+실행하고, 빼고, 다시 넣어 봐요.
+
 ```bash
-uv run main.py            # fastapi 버전: 0.162.2
-uv remove fastapi         # 11개가 함께 빠져요
-uv run main.py            # ModuleNotFoundError: No module named 'fastapi'
-uv add fastapi            # 캐시에 있어서 바로 들어가요
-uv run main.py            # fastapi 버전: 0.162.2
+uv run main.py
+uv remove fastapi
+uv run main.py
+uv add fastapi
+uv run main.py
 ```
+
+| 순서 | 명령 | 볼 것 |
+| :---: | --- | --- |
+| 1 | `uv run main.py` | `fastapi 버전: 0.162.2` |
+| 2 | `uv remove fastapi` | 11개가 함께 빠져요 |
+| 3 | `uv run main.py` | `ModuleNotFoundError: No module named 'fastapi'` |
+| 4 | `uv add fastapi` | 캐시에 있어서 바로 들어가요 |
+| 5 | `uv run main.py` | `fastapi 버전: 0.162.2` |
 
 ### 3. GitHub에 올리고 다른 컴퓨터에서 받기
 
-GitHub에서 빈 저장소 `hello-uv`를 만든 뒤 2강처럼 연결하고 올려요. `kim` 자리에 내 GitHub 아이디를 넣어요.
+GitHub에서 빈 저장소 `hello-uv`를 만든 뒤 2강처럼 연결하고 올려요. `kim` 자리에 내 GitHub 아이디를 넣어요. `git status --short` 목록에 `.venv`가 없는지 먼저 봐요.
 
 ```bash
-git status --short    # .venv가 목록에 없어요
+git status --short
 git add .
 git commit -m "feat: hello-uv 프로젝트 만들기"
 git remote add origin https://github.com/kim/hello-uv.git
@@ -172,9 +193,11 @@ git push origin main
 ```bash
 git clone https://github.com/kim/hello-uv.git
 cd hello-uv
-uv sync               # 파이썬, .venv, 패키지를 uv.lock대로
-uv run main.py        # fastapi 버전: 0.162.2
+uv sync
+uv run main.py
 ```
+
+`uv sync`가 파이썬, `.venv`, 패키지를 `uv.lock`대로 맞춰요. 실행하면 똑같이 `fastapi 버전: 0.162.2`가 나와요.
 
 팀원이 패키지를 넣고 push했으면 `git pull origin main` 뒤 `uv sync`로 내 `.venv`를 맞춰요.
 
@@ -188,8 +211,10 @@ uv run main.py        # fastapi 버전: 0.162.2
 
 ```bash
 cd ~/hello-uv
-uv add --dev ipykernel    # pyproject.toml의 [dependency-groups] dev에 적혀요
+uv add --dev ipykernel
 ```
+
+`pyproject.toml`의 `[dependency-groups]` 아래 `dev`에 적혀요. 이제 VS Code에서 노트북을 만들어요.
 
 1. VS Code에서 File > Open Folder로 `hello-uv` 폴더 자체를 열어요.
 2. 왼쪽 탐색기에서 새 파일 `notebook.ipynb`를 만들어요.
@@ -212,8 +237,10 @@ VS Code가 ipykernel을 설치하라는 알림을 띄우면 Install을 누르지
 cd ~
 uv init --no-package cafe-order
 cd cafe-order
-uv add requests           # requests와 따라온 4개, 모두 5개
+uv add requests
 ```
+
+requests와 따라온 4개, 모두 5개가 들어가요.
 
 `main.py`를 아래처럼 고쳐 저장하고 실행해요.
 
@@ -224,8 +251,10 @@ print("requests 버전:", requests.__version__)
 ```
 
 ```bash
-uv run main.py            # requests 버전: 2.34.2
+uv run main.py
 ```
+
+`requests 버전: 2.34.2`가 나와요.
 
 노트북 셀에서 `ModuleNotFoundError: No module named 'requests'`가 나면 VS Code 터미널에서 넣고 같은 셀을 다시 실행해요.
 
@@ -234,7 +263,7 @@ cd ~/hello-uv
 uv add requests
 ```
 
-넣은 패키지는 목록 파일 두 개를 커밋해서 올려요. 팀원은 pull 뒤 `uv sync`로 받아요.
+넣은 패키지는 목록 파일 두 개를 커밋해서 올려요.
 
 ```bash
 git add pyproject.toml uv.lock
@@ -242,10 +271,12 @@ git commit -m "feat: requests 패키지 넣기"
 git push origin main
 ```
 
+팀원(lee)은 자기 컴퓨터에서 pull 뒤 `uv sync`로 받아요. `uv tree`에 requests가 보여요.
+
 ```bash
-git pull origin main      # 팀원(lee) 컴퓨터
+git pull origin main
 uv sync
-uv tree --depth 1         # requests가 보여요
+uv tree --depth 1
 ```
 
 ## 명령어 요약

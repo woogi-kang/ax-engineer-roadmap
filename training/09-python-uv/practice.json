@@ -10,7 +10,7 @@
    "part": "들어가기",
    "steps": [
     {
-     "cmd": "uv init hello-uv",
+     "cmd": "uv init --no-package hello-uv",
      "out": [
       "Initialized project `hello-uv`"
      ]
@@ -112,7 +112,7 @@
      "out": []
     },
     {
-     "cmd": "uv init hello-uv",
+     "cmd": "uv init --no-package hello-uv",
      "out": [
       "Downloading cpython-3.14.6-linux-x86_64-gnu",
       "  (download) (34.3MiB)",
@@ -190,7 +190,7 @@
      "out": []
     },
     {
-     "cmd": "uv init --python 3.13 hello-313",
+     "cmd": "uv init --no-package --python 3.13 hello-313",
      "out": [
       "Initialized project `hello-313` at `/home/kim/hello-313`"
      ]
@@ -435,7 +435,7 @@
    "part": "10. 실제 상황 예제",
    "steps": [
     {
-     "cmd": "uv init cafe-order",
+     "cmd": "uv init --no-package cafe-order",
      "out": [
       "Initialized project `cafe-order` at `/home/kim/cafe-order`"
      ]

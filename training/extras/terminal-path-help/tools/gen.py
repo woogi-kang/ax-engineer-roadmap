@@ -240,7 +240,7 @@ cov = [f'<section id="cover" data-transition="fade" style="background:{INK};colo
 cov.append(term([("$", "~/practice", "pwd"), ("o", "/home/kim/practice"), ("$", "~/practice", "ls"), ("o", OUT_LS["practice"]), ("$", "~/practice", "uv --help"), ("o", "An extremely fast Python package manager."), ("d", "")],
                 1080, 300, 1000, size=30, tid="cov-term", extra="background:#262D3A"))
 cov.append(shine(2, "cov-term"))
-W("cover", cov, "터미널이 낯선 분을 위한 번외 자료예요. 수업에서 자주 나온 두 가지를 모았어요. 첫째, 터미널에서 지금 위치를 왜 계속 확인해야 하는지예요. 둘째, 명령을 잊었을 때 -h와 --help로 스스로 찾는 법이에요. 터미널과 Git 1강을 본 뒤라면 언제 봐도 돼요. git 장면은 6강, uv 장면은 9강에서 만든 폴더를 그대로 써요.", ("intro", "들어가기"))
+W("cover", cov, "터미널이 낯선 분을 위한 번외 자료예요. 수업에서 자주 나온 두 가지를 모았어요. 첫째, 터미널에서 지금 위치를 왜 계속 확인해야 하는지예요. 둘째, 명령을 잊었을 때 -h와 --help로 스스로 찾는 법이에요. 터미널과 Git 1강을 본 뒤라면 언제 봐도 돼요. git 장면은 6강, uv 장면은 9강의 폴더로 보여 줘요.", ("intro", "들어가기"))
 
 ORDER.append("toc")   # written last, after page numbers are known
 

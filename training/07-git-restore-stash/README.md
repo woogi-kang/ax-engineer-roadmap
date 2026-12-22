@@ -80,28 +80,39 @@ pull이나 checkout이 `Please commit your changes or stash them`으로 멈추�
 
 GitHub에 올라간 커밋이 하나 있는 `hello-git` 저장소에서 시작해요. `login.md`에는 `# 로그인`, `아이디`, `비밀번호` 세 줄이 있어요.
 
+첫 줄은 실수예요. `>>` 대신 `>`를 써서 파일을 통째로 덮어써요.
+
 ```bash
-echo "로그인 버튼" > login.md      # >> 대신 > 를 써서 덮어썼어요
-cat login.md                       # 한 줄만 남았어요
-git status                         # 안내 줄에 git restore가 보여요
-git diff                           # 사라질 줄 확인
+echo "로그인 버튼" > login.md
+cat login.md
+git status
+git diff
 git restore login.md
-cat login.md                       # 세 줄이 돌아왔어요
+cat login.md
 ```
+
+| 명령 | 볼 것 |
+| --- | --- |
+| 첫 번째 `cat login.md` | `로그인 버튼` 한 줄만 남았어요 |
+| `git status` | 안내 줄에 `git restore`가 보여요 |
+| `git diff` | 되돌리면 사라질 줄과 돌아올 줄을 봐요 |
+| 두 번째 `cat login.md` | 세 줄이 돌아왔어요 |
 
 ### 2. add 취소하기
 
 ```bash
 echo "로그인 버튼" >> login.md
 echo "내일 할 일: 디자인 묻기" > memo.md
-git add .                          # memo.md까지 올라갔어요
+git add .
 git status
-git restore --staged memo.md       # memo.md만 대기실에서 내려요
-git status                         # memo.md는 Untracked, 파일은 그대로
+git restore --staged memo.md
+git status
 git commit -m "feat: 로그인 버튼 추가"
 git push origin main
 rm memo.md
 ```
+
+`git add .`을 쳐서 `memo.md`까지 대기실에 올라갔어요. `git restore --staged memo.md`는 `memo.md`만 대기실에서 내려요. 두 번째 `git status`를 보면 `memo.md`가 Untracked로 나오고 파일은 그대로 있어요.
 
 이번에는 add까지 한 줄을 버려요. 먼저 `--staged` 없이 쳐요.
 
@@ -139,15 +150,35 @@ cat login.md
 
 팀원이 `login.md` 첫 줄을 `# 로그인 페이지`로 고쳐 push해 둬요. 혼자 연습할 땐 GitHub 웹에서 `login.md`를 직접 고쳐 커밋해도 돼요.
 
+나는 `login.md`를 고치던 중에 pull을 쳐요. pull이 `Please commit your changes or stash them`으로 멈춰요.
+
 ```bash
-echo "비밀번호 찾기" >> login.md   # 고치던 중
-git pull origin main               # Please commit your changes or stash them
-git stash                          # 서랍에 넣기
-git status                         # working tree clean
-git stash list                     # stash@{0}: WIP on main: ...
-git pull origin main               # 이제 받아져요
-git stash pop                      # 꺼내서 다시 얹기
-cat login.md                       # 받은 제목과 내 줄이 같이 있어요
+echo "비밀번호 찾기" >> login.md
+git pull origin main
+```
+
+고치던 걸 서랍에 넣고 받은 뒤 다시 꺼내요.
+
+```bash
+git stash
+git status
+git stash list
+git pull origin main
+git stash pop
+cat login.md
+```
+
+| 명령 | 볼 것 |
+| --- | --- |
+| `git status` | `working tree clean` |
+| `git stash list` | `stash@{0}: WIP on main: ...` |
+| `git pull origin main` | 이제 멈추지 않고 받아져요 |
+| `git stash pop` | 서랍에서 꺼내 다시 얹어요 |
+| `cat login.md` | 받은 제목과 내 줄이 같이 있어요 |
+
+이어서 커밋하고 올려요.
+
+```bash
 git add login.md
 git commit -m "feat: 비밀번호 찾기 추가"
 git push origin main

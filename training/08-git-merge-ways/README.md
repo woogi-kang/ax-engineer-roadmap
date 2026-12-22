@@ -116,51 +116,88 @@ git add login.md
 git commit -m "fix: 버튼 글자 고치기"
 git checkout main
 cd ..
-cp -r merge-lab ff-lab             # 갈라지기 전 모습 복사 (1부용)
+```
+
+갈라지기 전 모습을 두 벌 복사해요. 아래 2번에서 써요.
+
+```bash
+cp -r merge-lab ff-lab
 cp -r merge-lab noff-lab
+```
+
+main에 커밋 C를 더해요. 이제 main과 브랜치가 갈라졌어요.
+
+```bash
 cd merge-lab
 echo "# merge-lab" > README.md
 git add README.md
-git commit -m "docs: README 추가"   # main에 C, 이제 갈라졌어요
+git commit -m "docs: README 추가"
 cd ..
-cp -r merge-lab try-merge          # 갈라진 모습 복사 (2부용)
+```
+
+갈라진 모습을 세 벌 복사해요. 아래 3번에서 써요.
+
+```bash
+cp -r merge-lab try-merge
 cp -r merge-lab try-rebase
 cp -r merge-lab try-squash
 ```
 
 ### 2. 갈라지지 않았을 때
 
+`ff-lab`에서 합치면 `Fast-forward`가 나와요.
+
 ```bash
 cd ff-lab
-git merge feature/login-button              # Fast-forward
+git merge feature/login-button
 git log --oneline
+```
+
+`noff-lab`에서는 `--no-ff`를 붙여요. 편집기가 열리면 그대로 저장하고 닫아요. `git log` 맨 위에 `Merge branch 'feature/login-button'`이 있어요.
+
+```bash
 cd ../noff-lab
-git merge --no-ff feature/login-button      # 편집기가 열리면 그대로 저장하고 닫기
-git log --oneline                           # 맨 위에 Merge branch 'feature/login-button'
+git merge --no-ff feature/login-button
+git log --oneline
 cd ..
 ```
 
 ### 3. 갈라졌을 때
 
+merge부터 해요. 합치기 커밋이 생겨요. 편집기가 열리면 그대로 저장하고 닫아요.
+
 ```bash
 cd try-merge
-git merge feature/login-button              # 합치기 커밋, 편집기는 그대로 저장하고 닫기
+git merge feature/login-button
 git log --oneline
+```
 
+rebase는 브랜치에서 쳐요. 첫 번째 `git log`에서 D, E 해시를 적어 두고, 두 번째 `git log`와 비교해요. D, E 해시가 바뀌었어요. main에서 합치면 `Fast-forward`가 나와요.
+
+```bash
 cd ../try-rebase
 git checkout feature/login-button
-git log --oneline                           # D, E 해시를 적어 둬요
+git log --oneline
 git rebase main
-git log --oneline                           # D, E 해시가 바뀌었어요
+git log --oneline
 git checkout main
-git merge feature/login-button              # Fast-forward
+git merge feature/login-button
+```
 
+squash는 변경만 대기실에 올려요. `git status`에 `Changes to be committed`가 나오면 직접 커밋해요. `git log`에는 D, E 없이 커밋 하나만 늘어요.
+
+```bash
 cd ../try-squash
 git merge --squash feature/login-button
-git status                                  # Changes to be committed
+git status
 git commit -m "feat: 로그인 버튼 추가"
-git log --oneline                           # D, E 없이 커밋 하나
-git branch -d feature/login-button          # not fully merged
+git log --oneline
+```
+
+브랜치를 `-d`로 지우면 `not fully merged`라며 멈춰요. 변경이 main에 들어간 걸 봤으니 `-D`로 지워요.
+
+```bash
+git branch -d feature/login-button
 git branch -D feature/login-button
 cd ..
 ```
