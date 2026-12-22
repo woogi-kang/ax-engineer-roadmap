@@ -1,0 +1,36 @@
+<section id="cheatsheet" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">
+<h2 style="position:absolute;left:96px;top:72px;font-size:60px;font-weight:700;line-height:1.15;color:#1D2330">한 장 요약</h2>
+<p style="position:absolute;left:96px;top:186px;white-space:nowrap;font-size:40px;font-weight:700;line-height:1.35;color:#2459C9;text-align:left;">쓰기</p>
+<p style="position:absolute;left:96px;top:268px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">def test_이름():</p>
+<p style="position:absolute;left:96px;top:312px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">test로 시작해야 찾아요</p>
+<p style="position:absolute;left:96px;top:398px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">assert 함수(값) == 약속</p>
+<p style="position:absolute;left:96px;top:442px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">왼쪽은 나온 값, 오른쪽은 적은 값</p>
+<p style="position:absolute;left:96px;top:528px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">@pytest.mark.parametrize</p>
+<p style="position:absolute;left:96px;top:572px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">표의 줄마다 따로 돌려요</p>
+<p style="position:absolute;left:96px;top:658px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">with pytest.raises(오류):</p>
+<p style="position:absolute;left:96px;top:702px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">오류가 나야 통과해요</p>
+<div style="position:absolute;left:664px;top:190px;width:2px;height:590px;background:#DCD8CE"></div>
+<p style="position:absolute;left:696px;top:186px;white-space:nowrap;font-size:40px;font-weight:700;line-height:1.35;color:#1F8A4C;text-align:left;">돌리기</p>
+<p style="position:absolute;left:696px;top:268px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">uv add --dev pytest</p>
+<p style="position:absolute;left:696px;top:312px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">프로젝트마다 한 번</p>
+<p style="position:absolute;left:696px;top:398px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">uv run pytest</p>
+<p style="position:absolute;left:696px;top:442px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">폴더의 테스트를 모두 돌려요</p>
+<p style="position:absolute;left:696px;top:528px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">uv run pytest -q</p>
+<p style="position:absolute;left:696px;top:572px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">머리말을 빼고 짧게</p>
+<p style="position:absolute;left:696px;top:658px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">uv run pytest "파일::이름"</p>
+<p style="position:absolute;left:696px;top:702px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">하나만 골라서</p>
+<div style="position:absolute;left:1264px;top:190px;width:2px;height:590px;background:#DCD8CE"></div>
+<p style="position:absolute;left:1296px;top:186px;white-space:nowrap;font-size:40px;font-weight:700;line-height:1.35;color:#B26A00;text-align:left;">읽기</p>
+<p style="position:absolute;left:1296px;top:268px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">1 failed, 1 passed</p>
+<p style="position:absolute;left:1296px;top:312px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">마지막 줄에서 개수부터</p>
+<p style="position:absolute;left:1296px;top:398px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">FAILED 파일::이름</p>
+<p style="position:absolute;left:1296px;top:442px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">어느 테스트인가</p>
+<p style="position:absolute;left:1296px;top:528px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">&gt;</p>
+<p style="position:absolute;left:1296px;top:572px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">멈춘 줄</p>
+<p style="position:absolute;left:1296px;top:658px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">E</p>
+<p style="position:absolute;left:1296px;top:702px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">나온 값과 적은 값</p>
+<div style="position:absolute;left:96px;top:816px;width:1728px;height:2px;background:#DCD8CE"></div>
+<p style="position:absolute;left:96px;top:846px;white-space:nowrap;font-size:38px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">값은 경계 바로 아래, 딱 그 값, 한가운데에서 골라요.</p>
+<p style="position:absolute;left:96px;top:912px;white-space:nowrap;font-size:38px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">빨간 화면이 나오면 약속부터 보고, 함수와 테스트 중 무엇을 고칠지 정해요.</p>
+<aside>왼쪽은 테스트를 쓰는 네 가지, 가운데는 돌리는 명령, 오른쪽은 실패 화면을 읽는 순서예요. 아래 두 줄이 오늘 가장 오래 쓸 말이에요. 새 함수를 만들 때 경계 값 두 개짜리 테스트부터 적어 보세요. AX 과정의 코드 랩도 테스트가 먼저 준비되어 있고, 빨간 것을 하나씩 초록으로 바꾸면서 배워요.</aside>
+</section>

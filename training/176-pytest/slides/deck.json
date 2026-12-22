@@ -1,0 +1,85 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-23T09:00:00Z"
+  },
+  "lists": "css",
+  "title": "pytest로 코드 확인하기",
+  "order": [
+    "cover",
+    "toc",
+    "prep",
+    "look",
+    "edge",
+    "assert",
+    "add",
+    "first",
+    "names",
+    "fail",
+    "eline",
+    "fix",
+    "whowrong",
+    "lab",
+    "newrule",
+    "values",
+    "loop",
+    "param",
+    "paramrun",
+    "order",
+    "one",
+    "minus",
+    "plain",
+    "raises",
+    "didnot",
+    "wide",
+    "three",
+    "teammate",
+    "caught",
+    "repair",
+    "gate",
+    "trouble",
+    "cheatsheet"
+  ],
+  "sections": {
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "first": {
+      "description": "눈 대신 테스트로",
+      "start": "look"
+    },
+    "failread": {
+      "description": "실패 화면 읽기",
+      "start": "fail"
+    },
+    "params": {
+      "description": "값만 바꿔 여러 번",
+      "start": "newrule"
+    },
+    "raises": {
+      "description": "오류가 나야 맞을 때",
+      "start": "minus"
+    },
+    "find": {
+      "description": "고장 난 코드 찾기",
+      "start": "three"
+    },
+    "trouble": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

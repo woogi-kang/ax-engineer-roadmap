@@ -1,0 +1,228 @@
+{
+ "v": 1,
+ "kind": "python",
+ "packages": [
+  "pytest",
+  "packaging"
+ ],
+ "source": "176-pytest/tools/practice.py의 맞는 답을 실제 pytest 9.2.0로 실행한 출력이에요. 걸린 시간은 뺐어요.",
+ "cells": [
+  {
+   "id": "a01",
+   "chain": "a1",
+   "page": 9,
+   "title": "준비",
+   "part": "1. 눈 대신 테스트로",
+   "code": "import contextlib\nimport io\nimport os\nimport pathlib\nimport re\nimport sys\nimport tempfile\n\nimport pytest\n\nsys.dont_write_bytecode = True\nos.environ[\"COLUMNS\"] = \"64\"\n\n\ndef run_pytest(name=\"test_price.py\"):\n    frame = sys._getframe()\n    while \"src\" not in frame.f_locals:\n        frame = frame.f_back\n    code = frame.f_locals[\"src\"]\n    code = code[: code.rindex(\"run_pytest(\")].rstrip() + \"\\n\"\n    here, out = os.getcwd(), io.StringIO()\n    with tempfile.TemporaryDirectory() as folder:\n        pathlib.Path(folder, name).write_text(code, encoding=\"utf-8\")\n        os.chdir(folder)\n        sys.modules.pop(name[:-3], None)\n        try:\n            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):\n                pytest.main([\"-q\", \"-p\", \"no:cacheprovider\", name])\n        finally:\n            os.chdir(here)\n    print(re.sub(r\" in \\d+\\.\\d+s\", \"\", out.getvalue()).strip(\"\\n\"))",
+   "hidden": true
+  },
+  {
+   "id": "a1",
+   "chain": "a1",
+   "page": 9,
+   "title": "pytest가 찾는 이름으로 바꾸기",
+   "part": "1. 눈 대신 테스트로",
+   "code": "def pay(total):\n    if total >= 10000:\n        return total - 1000\n    return total\n\n\ndef check_small_order():\n    assert pay(4500) == 4500\n\nrun_pytest()",
+   "expect": [
+    ".                                                        [100%]",
+    "1 passed"
+   ],
+   "diff": "고쳐 보는 칸이에요. pytest가 테스트를 하나도 못 찾았어요. 함수 이름을 고쳐서 1 passed가 나오게 해요. 맨 아래 run_pytest()는 이 칸을 test_price.py로 저장하고 uv run pytest -q를 치는 일을 대신해요."
+  },
+  {
+   "id": "b01",
+   "chain": "b1",
+   "page": 12,
+   "title": "준비",
+   "part": "2. 실패 화면 읽기",
+   "code": "import contextlib\nimport io\nimport os\nimport pathlib\nimport re\nimport sys\nimport tempfile\n\nimport pytest\n\nsys.dont_write_bytecode = True\nos.environ[\"COLUMNS\"] = \"64\"\n\n\ndef run_pytest(name=\"test_price.py\"):\n    frame = sys._getframe()\n    while \"src\" not in frame.f_locals:\n        frame = frame.f_back\n    code = frame.f_locals[\"src\"]\n    code = code[: code.rindex(\"run_pytest(\")].rstrip() + \"\\n\"\n    here, out = os.getcwd(), io.StringIO()\n    with tempfile.TemporaryDirectory() as folder:\n        pathlib.Path(folder, name).write_text(code, encoding=\"utf-8\")\n        os.chdir(folder)\n        sys.modules.pop(name[:-3], None)\n        try:\n            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):\n                pytest.main([\"-q\", \"-p\", \"no:cacheprovider\", name])\n        finally:\n            os.chdir(here)\n    print(re.sub(r\" in \\d+\\.\\d+s\", \"\", out.getvalue()).strip(\"\\n\"))",
+   "hidden": true
+  },
+  {
+   "id": "b1",
+   "chain": "b1",
+   "page": 12,
+   "title": "실패 화면을 읽고 함수 고치기",
+   "part": "2. 실패 화면 읽기",
+   "code": "def pay(total):\n    if total > 10000:\n        return total - 1000\n    return total\n\n\ndef test_15000_gets_discount():\n    assert pay(15000) == 14000\n\n\ndef test_10000_gets_discount():\n    assert pay(10000) == 9000\n\nrun_pytest()",
+   "expect": [
+    "..                                                       [100%]",
+    "2 passed"
+   ],
+   "diff": "고쳐 보는 칸이에요. 먼저 그대로 실행해서 E로 시작하는 줄을 찾아요. 만 원 이상이면 1,000원을 깎는 것이 약속이에요. 테스트는 두고 pay만 고쳐서 2 passed가 나오게 해요."
+  },
+  {
+   "id": "b02",
+   "chain": "b2",
+   "page": 13,
+   "title": "준비",
+   "part": "2. 실패 화면 읽기",
+   "code": "import contextlib\nimport io\nimport os\nimport pathlib\nimport re\nimport sys\nimport tempfile\n\nimport pytest\n\nsys.dont_write_bytecode = True\nos.environ[\"COLUMNS\"] = \"64\"\n\n\ndef run_pytest(name=\"test_price.py\"):\n    frame = sys._getframe()\n    while \"src\" not in frame.f_locals:\n        frame = frame.f_back\n    code = frame.f_locals[\"src\"]\n    code = code[: code.rindex(\"run_pytest(\")].rstrip() + \"\\n\"\n    here, out = os.getcwd(), io.StringIO()\n    with tempfile.TemporaryDirectory() as folder:\n        pathlib.Path(folder, name).write_text(code, encoding=\"utf-8\")\n        os.chdir(folder)\n        sys.modules.pop(name[:-3], None)\n        try:\n            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):\n                pytest.main([\"-q\", \"-p\", \"no:cacheprovider\", name])\n        finally:\n            os.chdir(here)\n    print(re.sub(r\" in \\d+\\.\\d+s\", \"\", out.getvalue()).strip(\"\\n\"))",
+   "hidden": true
+  },
+  {
+   "id": "b2",
+   "chain": "b2",
+   "page": 13,
+   "title": "언제나 통과하는 테스트 고치기",
+   "part": "2. 실패 화면 읽기",
+   "code": "def pay(total):\n    if total >= 10000:\n        return total - 100\n    return total\n\n\ndef test_15000_gets_discount():\n    pay(15000) == 14000\n\nrun_pytest()",
+   "expect": [
+    "F                                                        [100%]",
+    "=========================== FAILURES ===========================",
+    "___________________ test_15000_gets_discount ___________________",
+    "",
+    "    def test_15000_gets_discount():",
+    ">       assert pay(15000) == 14000",
+    "E       assert 14900 == 14000",
+    "E        +  where 14900 = pay(15000)",
+    "",
+    "test_price.py:8: AssertionError",
+    "=================== short test summary info ====================",
+    "FAILED test_price.py::test_15000_gets_discount - assert 14900...",
+    "1 failed"
+   ],
+   "diff": "고쳐 보는 칸이에요. 100원만 깎는 틀린 함수인데도 1 passed가 나와요. 견주기만 하고 확인하지 않아서 그래요. 함수는 두고 테스트에 낱말 하나를 더해서, 틀린 함수가 실패로 드러나게 해요."
+  },
+  {
+   "id": "c01",
+   "chain": "c1",
+   "page": 18,
+   "title": "준비",
+   "part": "3. 값만 바꿔 여러 번 (parametrize)",
+   "code": "import contextlib\nimport io\nimport os\nimport pathlib\nimport re\nimport sys\nimport tempfile\n\nimport pytest\n\nsys.dont_write_bytecode = True\nos.environ[\"COLUMNS\"] = \"64\"\n\n\ndef run_pytest(name=\"test_price.py\"):\n    frame = sys._getframe()\n    while \"src\" not in frame.f_locals:\n        frame = frame.f_back\n    code = frame.f_locals[\"src\"]\n    code = code[: code.rindex(\"run_pytest(\")].rstrip() + \"\\n\"\n    here, out = os.getcwd(), io.StringIO()\n    with tempfile.TemporaryDirectory() as folder:\n        pathlib.Path(folder, name).write_text(code, encoding=\"utf-8\")\n        os.chdir(folder)\n        sys.modules.pop(name[:-3], None)\n        try:\n            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):\n                pytest.main([\"-q\", \"-p\", \"no:cacheprovider\", name])\n        finally:\n            os.chdir(here)\n    print(re.sub(r\" in \\d+\\.\\d+s\", \"\", out.getvalue()).strip(\"\\n\"))",
+   "hidden": true
+  },
+  {
+   "id": "c1",
+   "chain": "c1",
+   "page": 18,
+   "title": "버그를 잡는 값 한 줄 더하기",
+   "part": "3. 값만 바꿔 여러 번 (parametrize)",
+   "code": "import pytest\n\n\ndef pay(total):\n    if total > 10000:\n        return total - 1000\n    return total\n\n\n@pytest.mark.parametrize(\"total, want\", [\n    (4500, 4500),\n    (15000, 14000),\n])\ndef test_pay(total, want):\n    assert pay(total) == want\n\nrun_pytest()",
+   "expect": [
+    "..F                                                      [100%]",
+    "=========================== FAILURES ===========================",
+    "_____________________ test_pay[10000-9000] _____________________",
+    "",
+    "total = 10000, want = 9000",
+    "",
+    "    @pytest.mark.parametrize(\"total, want\", [",
+    "        (4500, 4500),",
+    "        (15000, 14000),",
+    "        (10000, 9000),",
+    "    ])",
+    "    def test_pay(total, want):",
+    ">       assert pay(total) == want",
+    "E       assert 10000 == 9000",
+    "E        +  where 10000 = pay(10000)",
+    "",
+    "test_price.py:16: AssertionError",
+    "=================== short test summary info ====================",
+    "FAILED test_price.py::test_pay[10000-9000] - assert 10000 == ...",
+    "1 failed, 2 passed"
+   ],
+   "diff": "고쳐 보는 칸이에요. pay에는 만 원 이상이어야 할 자리에 >가 적혀 있는데 두 값으로는 드러나지 않아요. 함수는 두고 표 맨 아래에 (금액, 낼 돈) 한 줄을 더해서 이 버그를 실패로 드러나게 해요."
+  },
+  {
+   "id": "c02",
+   "chain": "c2",
+   "page": 20,
+   "title": "준비",
+   "part": "3. 값만 바꿔 여러 번 (parametrize)",
+   "code": "import contextlib\nimport io\nimport os\nimport pathlib\nimport re\nimport sys\nimport tempfile\n\nimport pytest\n\nsys.dont_write_bytecode = True\nos.environ[\"COLUMNS\"] = \"64\"\n\n\ndef run_pytest(name=\"test_price.py\"):\n    frame = sys._getframe()\n    while \"src\" not in frame.f_locals:\n        frame = frame.f_back\n    code = frame.f_locals[\"src\"]\n    code = code[: code.rindex(\"run_pytest(\")].rstrip() + \"\\n\"\n    here, out = os.getcwd(), io.StringIO()\n    with tempfile.TemporaryDirectory() as folder:\n        pathlib.Path(folder, name).write_text(code, encoding=\"utf-8\")\n        os.chdir(folder)\n        sys.modules.pop(name[:-3], None)\n        try:\n            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):\n                pytest.main([\"-q\", \"-p\", \"no:cacheprovider\", name])\n        finally:\n            os.chdir(here)\n    print(re.sub(r\" in \\d+\\.\\d+s\", \"\", out.getvalue()).strip(\"\\n\"))",
+   "hidden": true
+  },
+  {
+   "id": "c2",
+   "chain": "c2",
+   "page": 20,
+   "title": "실패한 값 두 개로 원인 찾기",
+   "part": "3. 값만 바꿔 여러 번 (parametrize)",
+   "code": "import pytest\n\n\ndef pay(total):\n    if total >= 10000:\n        return total - 1000\n    if total >= 50000:\n        return total - 5000\n    return total\n\n\n@pytest.mark.parametrize(\"total, want\", [\n    (9999, 9999),\n    (10000, 9000),\n    (49999, 48999),\n    (50000, 45000),\n    (70000, 65000),\n])\ndef test_pay(total, want):\n    assert pay(total) == want\n\nrun_pytest()",
+   "expect": [
+    ".....                                                    [100%]",
+    "5 passed"
+   ],
+   "diff": "고쳐 보는 칸이에요. 실행하면 5만 원과 7만 원만 틀려요. 두 값이 어느 줄에서 return하는지 짚어 보고, if 두 개의 순서를 바꿔서 5 passed가 나오게 해요."
+  },
+  {
+   "id": "d01",
+   "chain": "d1",
+   "page": 24,
+   "title": "준비",
+   "part": "4. 오류가 나야 맞을 때 (pytest.raises)",
+   "code": "import contextlib\nimport io\nimport os\nimport pathlib\nimport re\nimport sys\nimport tempfile\n\nimport pytest\n\nsys.dont_write_bytecode = True\nos.environ[\"COLUMNS\"] = \"64\"\n\n\ndef run_pytest(name=\"test_price.py\"):\n    frame = sys._getframe()\n    while \"src\" not in frame.f_locals:\n        frame = frame.f_back\n    code = frame.f_locals[\"src\"]\n    code = code[: code.rindex(\"run_pytest(\")].rstrip() + \"\\n\"\n    here, out = os.getcwd(), io.StringIO()\n    with tempfile.TemporaryDirectory() as folder:\n        pathlib.Path(folder, name).write_text(code, encoding=\"utf-8\")\n        os.chdir(folder)\n        sys.modules.pop(name[:-3], None)\n        try:\n            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):\n                pytest.main([\"-q\", \"-p\", \"no:cacheprovider\", name])\n        finally:\n            os.chdir(here)\n    print(re.sub(r\" in \\d+\\.\\d+s\", \"\", out.getvalue()).strip(\"\\n\"))",
+   "hidden": true
+  },
+  {
+   "id": "d1",
+   "chain": "d1",
+   "page": 24,
+   "title": "오류가 나면 통과하게 만들기",
+   "part": "4. 오류가 나야 맞을 때 (pytest.raises)",
+   "code": "import pytest\n\n\ndef pay(total):\n    if total < 0:\n        raise ValueError(\"금액은 0 이상이어야 해요\")\n    if total >= 50000:\n        return total - 5000\n    if total >= 10000:\n        return total - 1000\n    return total\n\n\ndef test_minus_is_an_error():\n    pay(-500)\n\nrun_pytest()",
+   "expect": [
+    ".                                                        [100%]",
+    "1 passed"
+   ],
+   "diff": "고쳐 보는 칸이에요. 음수 금액에 ValueError를 내는 함수는 맞게 움직였는데 테스트가 실패로 끝나요. pay(-500)을 pytest.raises(ValueError)로 감싸서 1 passed가 나오게 해요."
+  },
+  {
+   "id": "d02",
+   "chain": "d2",
+   "page": 26,
+   "title": "준비",
+   "part": "4. 오류가 나야 맞을 때 (pytest.raises)",
+   "code": "import contextlib\nimport io\nimport os\nimport pathlib\nimport re\nimport sys\nimport tempfile\n\nimport pytest\n\nsys.dont_write_bytecode = True\nos.environ[\"COLUMNS\"] = \"64\"\n\n\ndef run_pytest(name=\"test_price.py\"):\n    frame = sys._getframe()\n    while \"src\" not in frame.f_locals:\n        frame = frame.f_back\n    code = frame.f_locals[\"src\"]\n    code = code[: code.rindex(\"run_pytest(\")].rstrip() + \"\\n\"\n    here, out = os.getcwd(), io.StringIO()\n    with tempfile.TemporaryDirectory() as folder:\n        pathlib.Path(folder, name).write_text(code, encoding=\"utf-8\")\n        os.chdir(folder)\n        sys.modules.pop(name[:-3], None)\n        try:\n            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):\n                pytest.main([\"-q\", \"-p\", \"no:cacheprovider\", name])\n        finally:\n            os.chdir(here)\n    print(re.sub(r\" in \\d+\\.\\d+s\", \"\", out.getvalue()).strip(\"\\n\"))",
+   "hidden": true
+  },
+  {
+   "id": "d2",
+   "chain": "d2",
+   "page": 26,
+   "title": "너무 넓게 받아서 숨은 오타 드러내기",
+   "part": "4. 오류가 나야 맞을 때 (pytest.raises)",
+   "code": "import pytest\n\n\ndef pay(total):\n    if total < 0:\n        raise ValueError(\"금액은 0 이상이어야 해요\")\n    if total >= 50000:\n        return total - 5000\n    if total >= 10000:\n        return total - 1000\n    return total\n\n\ndef test_minus_is_an_error():\n    with pytest.raises(Exception):\n        pya(-500)\n\nrun_pytest()",
+   "expect": [
+    "F                                                        [100%]",
+    "=========================== FAILURES ===========================",
+    "____________________ test_minus_is_an_error ____________________",
+    "",
+    "    def test_minus_is_an_error():",
+    "        with pytest.raises(ValueError):",
+    ">           pya(-500)",
+    "            ^^^",
+    "E           NameError: name 'pya' is not defined",
+    "",
+    "test_price.py:16: NameError",
+    "=================== short test summary info ====================",
+    "FAILED test_price.py::test_minus_is_an_error - NameError: nam...",
+    "1 failed"
+   ],
+   "diff": "고쳐 보는 칸이에요. pay를 pya로 잘못 적었는데도 통과해요. 오타는 그대로 두고 pytest.raises 괄호 안만 좁혀서, 이 오타가 실패로 드러나게 해요."
+  },
+  {
+   "id": "e01",
+   "chain": "e1",
+   "page": 29,
+   "title": "준비",
+   "part": "5. 고장 난 코드 찾기",
+   "code": "import contextlib\nimport io\nimport os\nimport pathlib\nimport re\nimport sys\nimport tempfile\n\nimport pytest\n\nsys.dont_write_bytecode = True\nos.environ[\"COLUMNS\"] = \"64\"\n\n\ndef run_pytest(name=\"test_price.py\"):\n    frame = sys._getframe()\n    while \"src\" not in frame.f_locals:\n        frame = frame.f_back\n    code = frame.f_locals[\"src\"]\n    code = code[: code.rindex(\"run_pytest(\")].rstrip() + \"\\n\"\n    here, out = os.getcwd(), io.StringIO()\n    with tempfile.TemporaryDirectory() as folder:\n        pathlib.Path(folder, name).write_text(code, encoding=\"utf-8\")\n        os.chdir(folder)\n        sys.modules.pop(name[:-3], None)\n        try:\n            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):\n                pytest.main([\"-q\", \"-p\", \"no:cacheprovider\", name])\n        finally:\n            os.chdir(here)\n    print(re.sub(r\" in \\d+\\.\\d+s\", \"\", out.getvalue()).strip(\"\\n\"))",
+   "hidden": true
+  },
+  {
+   "id": "e1",
+   "chain": "e1",
+   "page": 29,
+   "title": "동료가 고친 함수 두 개 되살리기",
+   "part": "5. 고장 난 코드 찾기",
+   "code": "# 메뉴마다 판 금액을 모두 더해요\ndef sales_by_menu(orders):\n    sales = {}\n    for menu, price, qty in orders:\n        sales[menu] = price * qty\n    return sales\n\n\n# 기준 금액 이상 판 메뉴만 남겨요\ndef at_least(sales, minimum):\n    return {menu: won for menu, won in sales.items() if won > minimum}\n\n\ndef test_same_menu_is_added_up():\n    orders = [(\"라떼\", 5000, 1), (\"모카\", 5500, 1), (\"라떼\", 5000, 2)]\n    assert sales_by_menu(orders) == {\"라떼\": 15000, \"모카\": 5500}\n\n\ndef test_same_amount_stays():\n    assert at_least({\"라떼\": 5000, \"모카\": 5500}, 5500) == {\"모카\": 5500}\n\nrun_pytest(\"test_report.py\")",
+   "expect": [
+    "..                                                       [100%]",
+    "2 passed"
+   ],
+   "diff": "고쳐 보는 칸이에요. 두 테스트의 E 줄을 읽고 함수마다 한 줄씩 고쳐요. 무엇이 맞는지는 함수 위 주석에 적혀 있어요. 2 passed가 나오게 해요."
+  }
+ ]
+}

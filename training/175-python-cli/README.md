@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/175-python-cli/python-cli-slides.html) · [PDF 받기](https://axroadmap.com/decks/175-python-cli/python-cli-slides.pdf) | [파이썬 프로그래밍 17강 · 미니 프로젝트: 장바구니 만들기](../28-python-modules) | [Docker와 데이터베이스 1강 · 컨테이너 실행하기](../29-docker-basics) |
+| [브라우저로 열기](https://axroadmap.com/decks/175-python-cli/python-cli-slides.html) · [PDF 받기](https://axroadmap.com/decks/175-python-cli/python-cli-slides.pdf) | [파이썬 프로그래밍 17강 · 미니 프로젝트: 장바구니 만들기](../28-python-modules) | [파이썬 프로그래밍 19강 · pytest로 코드 확인하기](../176-pytest) |
 
 <!-- /curriculum:top -->
 
@@ -394,6 +394,6 @@ python3 tools/practice.py
 
 <!-- curriculum:nav -->
 
-[← 이전: 파이썬 프로그래밍 17강 · 미니 프로젝트: 장바구니 만들기](../28-python-modules) · [커리큘럼](../README.md) · [다음: Docker와 데이터베이스 1강 · 컨테이너 실행하기 →](../29-docker-basics)
+[← 이전: 파이썬 프로그래밍 17강 · 미니 프로젝트: 장바구니 만들기](../28-python-modules) · [커리큘럼](../README.md) · [다음: 파이썬 프로그래밍 19강 · pytest로 코드 확인하기 →](../176-pytest)
 
 <!-- /curriculum:nav -->

@@ -1,0 +1,5 @@
+$ uv run pytest -q
+.........                                                                [100%]
+9 passed in 0.01s
+$ echo $?
+0

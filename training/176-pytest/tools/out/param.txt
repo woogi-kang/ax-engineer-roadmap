@@ -1,0 +1,41 @@
+$ uv run pytest -q
+...FF                                                                    [100%]
+=================================== FAILURES ===================================
+____________________________ test_pay[50000-45000] _____________________________
+
+total = 50000, want = 45000
+
+    @pytest.mark.parametrize("total, want", [
+        (9999, 9999),
+        (10000, 9000),
+        (49999, 48999),
+        (50000, 45000),
+        (70000, 65000),
+    ])
+    def test_pay(total, want):
+>       assert pay(total) == want
+E       assert 49000 == 45000
+E        +  where 49000 = pay(50000)
+
+test_price.py:14: AssertionError
+____________________________ test_pay[70000-65000] _____________________________
+
+total = 70000, want = 65000
+
+    @pytest.mark.parametrize("total, want", [
+        (9999, 9999),
+        (10000, 9000),
+        (49999, 48999),
+        (50000, 45000),
+        (70000, 65000),
+    ])
+    def test_pay(total, want):
+>       assert pay(total) == want
+E       assert 69000 == 65000
+E        +  where 69000 = pay(70000)
+
+test_price.py:14: AssertionError
+=========================== short test summary info ============================
+FAILED test_price.py::test_pay[50000-45000] - assert 49000 == 45000
+FAILED test_price.py::test_pay[70000-65000] - assert 69000 == 65000
+2 failed, 3 passed in 0.01s

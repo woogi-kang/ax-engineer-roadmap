@@ -1,0 +1,8 @@
+$ uv run try_price.py
+Traceback (most recent call last):
+  File "/Users/haneul/cafe-report/try_price.py", line 3, in <module>
+    print(pay(-500))
+          ~~~^^^^^^
+  File "/Users/haneul/cafe-report/price.py", line 3, in pay
+    raise ValueError("금액은 0 이상이어야 해요")
+ValueError: 금액은 0 이상이어야 해요

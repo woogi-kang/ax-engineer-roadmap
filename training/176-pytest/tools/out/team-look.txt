@@ -1,0 +1,4 @@
+$ uv run report.py tue.txt
+라떼 15000
+아메리카노 4500
+모카 11000

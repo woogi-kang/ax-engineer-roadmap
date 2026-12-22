@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/29-docker-basics/docker-basics-slides.html) · [PDF 받기](https://axroadmap.com/decks/29-docker-basics/docker-basics-slides.pdf) | [파이썬 프로그래밍 18강 · 파이썬 명령줄 도구](../175-python-cli) | [Docker와 데이터베이스 2강 · 볼륨과 Docker Compose](../30-docker-image) |
+| [브라우저로 열기](https://axroadmap.com/decks/29-docker-basics/docker-basics-slides.html) · [PDF 받기](https://axroadmap.com/decks/29-docker-basics/docker-basics-slides.pdf) | [파이썬 프로그래밍 19강 · pytest로 코드 확인하기](../176-pytest) | [Docker와 데이터베이스 2강 · 볼륨과 Docker Compose](../30-docker-image) |
 
 <!-- /curriculum:top -->
 
@@ -304,6 +304,6 @@ node ../tools/export.js slides docker-basics-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 파이썬 프로그래밍 18강 · 파이썬 명령줄 도구](../175-python-cli) · [커리큘럼](../README.md) · [다음: Docker와 데이터베이스 2강 · 볼륨과 Docker Compose →](../30-docker-image)
+[← 이전: 파이썬 프로그래밍 19강 · pytest로 코드 확인하기](../176-pytest) · [커리큘럼](../README.md) · [다음: Docker와 데이터베이스 2강 · 볼륨과 Docker Compose →](../30-docker-image)
 
 <!-- /curriculum:nav -->
