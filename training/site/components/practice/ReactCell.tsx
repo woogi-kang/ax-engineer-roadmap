@@ -68,6 +68,7 @@ button,input,select,textarea{font:inherit}
 .shadow{box-shadow:0 1px 3px rgba(0,0,0,.1)}.cursor-pointer{cursor:pointer}
 `;
 
+// allow-forms가 없으면 submit 이벤트와 입력 검사 말풍선까지 막혀요. 바깥 주소로 보내는 폼은 아래 CSP의 form-action 'none'이 막아요.
 function buildDoc(runtimeJs: string, userJs: string, hasApp: boolean, channel: string) {
   const safeChannel = JSON.stringify(channel);
   const bridge = `
@@ -93,7 +94,7 @@ function buildDoc(runtimeJs: string, userJs: string, hasApp: boolean, channel: s
     var r = ev.reason;
     send("err", [r && r.message ? (r.name ? r.name + ": " + r.message : r.message) : String(r || "Unhandled rejection")]);
   });
-  // sandbox="allow-scripts"에서는 localStorage 접근이 막히므로 메모리 저장소를 제공해요.
+  // allow-same-origin이 없는 프레임에서는 localStorage 접근이 막히므로 메모리 저장소를 제공해요.
   try { window.localStorage.getItem("__t"); } catch(e) {
     var store = Object.create(null);
     var mem = {
@@ -210,8 +211,8 @@ export default function ReactCell({ cell }: { cell: ReactView }) {
       {cell.goal && <p>{cell.goal}</p>}
       <div className={hasApp ? "pc-html" : ""}>
         <Editor lang="tsx" value={code} version={version} label={`${title} 코드`} onChange={setCode} onRun={run} />
-        {hasApp && doc && <iframe ref={frameRef} key={runId} sandbox="allow-scripts" referrerPolicy="no-referrer" title={`${title} 미리보기`} srcDoc={doc} />}
-        {!hasApp && doc && <iframe ref={frameRef} key={runId} sandbox="allow-scripts" referrerPolicy="no-referrer" title={`${title} 실행`} srcDoc={doc} hidden />}
+        {hasApp && doc && <iframe ref={frameRef} key={runId} sandbox="allow-scripts allow-forms" referrerPolicy="no-referrer" title={`${title} 미리보기`} srcDoc={doc} />}
+        {!hasApp && doc && <iframe ref={frameRef} key={runId} sandbox="allow-scripts allow-forms" referrerPolicy="no-referrer" title={`${title} 실행`} srcDoc={doc} hidden />}
       </div>
       <div className="pc-bar">
         <button type="button" className="btn pri" onClick={run} disabled={!runtime}>

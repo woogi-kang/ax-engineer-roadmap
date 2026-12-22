@@ -188,7 +188,7 @@ const ok = (w, name, pass, info = "") => {
     const preview = html.frameLocator("iframe");
     await preview.locator("#sample").waitFor();
     ok(w, "HTML 미리보기에서 외부 링크 차단", await preview.locator("a").getAttribute("href") === null &&
-      await html.locator("iframe").getAttribute("sandbox") === "" && await preview.locator("#sample").innerText() === "예제");
+      await html.locator("iframe").getAttribute("sandbox") === "allow-forms" && await preview.locator("#sample").innerText() === "예제");
     await html.getByRole("button", { name: "처음 코드로" }).click();
     await preview.locator("#sample").waitFor({ state: "detached" });
     ok(w, "HTML 처음 코드로", (await htmlEditor.innerText()) === original);
