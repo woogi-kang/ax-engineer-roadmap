@@ -781,7 +781,7 @@ o.append(lab(1400, ty(196, 6, 32), "저장됐어요", GR, 34, order=1))
 bv = ses("busy-srv", 2, 5)
 o.append(term(bv, L, 690, 1240, size=28, tid="t-bv", title="서버 터미널 (busy 2로 켰어요)", attrs=bi("rise", 1)))
 o.append(lab(1400, 760, "두 번은 저장하지<br>않고 돌려보냈어요", INK, 34, order=1))
-W("busy", o, "서버를 busy 2로 켜면 처음 두 번은 저장하지 않고 503을 보내요. 한 번 실행했을 뿐인데 프로그램이 알아서 세 번 보내고, 셋째에 저장됐어요. 기다린 시간은 할 때마다 달라요. 한도는 1초, 2초로 늘었는지 봐요. 키는 맨 위에 한 번만 찍혔어요. 세 번 모두 그 키예요. 여기서는 서버가 저장하지 않고 503을 보냈지만, 저장한 뒤에 503이 오는 서버도 있을 수 있어요. 같은 키라서 어느 쪽이든 괜찮아요. " + RUN)
+W("busy", o, "서버를 busy 2로 켜면 처음 두 번은 저장하지 않고 503을 보내요. 한 번 실행했을 뿐인데 프로그램이 알아서 세 번 보내고, 셋째에 저장됐어요. 기다린 시간은 할 때마다 달라요. 한도는 1초, 2초로 늘었는지 봐요. 키는 맨 위에 한 번만 찍혔어요. 세 번 모두 그 키예요. 여기서는 서버가 저장하지 않고 503을 보냈지만, 저장한 뒤에 503이 오는 서버도 있을 수 있어요. 같은 키라서 어느 쪽이든 괜찮아요. 주문 번호와 기다린 시간은 여러분 화면에서 다를 수 있어요. " + RUN)
 
 o = [sec("stop")] + head(EB4, "틀린 주문은 한 번, 꺼진 서버는 네 번에 멈춰요", OR)
 bd_, of_ = ses("bad", err=()), ses("off", err=())
@@ -853,7 +853,7 @@ for k, (x, c, t, why_, act, key_) in enumerate(((L, OR, "답이 없었어요, 50
     o.append(p(f"position:absolute;left:{x}px;top:460px;width:828px;height:170px;border-radius:18px;background:{tint(c, .10)};font-size:84px;font-weight:900;line-height:170px;text-align:center;color:{c}", key_, bi("rise", od)))
     rect(f"key{k}", x, 460, 828, 170)
 o.append(lab(L, 700, "내용을 고쳤으면 다른 주문이에요. 옛 키를 그대로 쓰면 서버가 둘을 헷갈려요.", INK, 38, order=2))
-o.append(lab(L, 766, "내용이 그대로면 키도 그대로 둬요. 키를 바꾸면 이미 저장된 주문이 하나 더 생겨요.", INK, 38, order=2))
+o.append(lab(L, 766, "답이 없었던 주문은 키도 그대로 둬요. 키를 바꾸면 이미 저장된 주문이 하나 더 생겨요.", INK, 38, order=2))
 o.append(lab(L, 860, f'이유를 적어 둔 {m("reason", TEAL, 34)} 칸을 보고 나눠요.', SUB, 34, order=2))
 W("sort", o, "이유를 보면 할 일이 갈려요. 답이 없었던 주문은 내용이 틀린 게 아니에요. 서버가 돌아온 뒤 그대로 다시 보내면 돼요. 이미 저장됐을 수도 있으니 꼭 같은 키로 보내요. 400이 온 주문은 서버가 내용을 보고 돌려보낸 거라 저장되지 않았어요. 그대로 다시 보내면 또 400이니까 내용을 고쳐야 해요. 고친 주문은 처음 것과 다른 주문이라 새 키를 붙여요. 422는 이미 다른 주문에 쓴 키를 붙였다는 뜻이에요. 메뉴와 수량은 그대로 두고 키만 새로 만들어요. 멱등 키 초안도 같은 키를 다른 내용에 다시 쓰지 말라고 해요. 거꾸로 하면 둘 다 사고예요.")
 
@@ -928,7 +928,7 @@ W("trouble", o, "막혔을 때 화면에 나온 글을 왼쪽 칸에서 찾아�
 o = [f'<section id="cheatsheet" data-transition="fade" style="background:{BG};color:{INK};font-family:{SANS};font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">',
      f'<h2 style="position:absolute;left:{L}px;top:72px;font-size:60px;font-weight:700;line-height:1.15;color:{INK}">한 장 요약</h2>']
 groups = [("한 번만 저장", GR, [("ON CONFLICT (열)", "UNIQUE를 건 열이 겹치면"), ("DO NOTHING", "넣지 않고 0줄"), ("DO UPDATE SET ...", "있던 줄을 고쳐요"), ("excluded.열", "넣으려던 값")]),
-          ("키 붙이기", PUR, [("Idempotency-Key", "주문 하나에 키 하나"), ("uuid.uuid4()", "겹치지 않는 키 만들기"), ("422", "같은 키, 다른 내용"), ("같은 키로 다시", "내용이 그대로일 때")]),
+          ("키 붙이기", PUR, [("Idempotency-Key", "주문 하나에 키 하나"), ("uuid.uuid4()", "겹치지 않는 키 만들기"), ("422", "같은 키, 다른 내용"), ("같은 키로 다시", "답이 없었을 때")]),
           ("다시 보내기", OR, [("timeout=1", "답을 기다리는 한도"), ("5xx 408 429 답 없음", "다시 보내 볼 것"), ("random.uniform(0, wait)", "흔들어서 기다리기"), ("dead_letter", "네 번 안 되면 적어 두기")])]
 for i, (t, c, rr) in enumerate(groups):
     x = L + i * 600
