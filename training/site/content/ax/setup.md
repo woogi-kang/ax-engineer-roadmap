@@ -117,12 +117,12 @@ pytest skills/tests capstone/tests
 | `02-process-redesign` | [업무 분석과 재설계](/ax/analysis/) | 24 |
 | `03-reliable-automation` | [업무 자동화](/ax/automation/) | 9 |
 | `04-llm-engineering-eval` | [LLM 엔지니어링](/ax/models/) | 9 |
-| `05-local-llm-serving` | [로컬 LLM과 인프라](/ax/local/) | 8 |
+| `05-local-llm-serving` | [로컬 LLM과 인프라](/ax/local/) | 9 |
 | `06-enterprise-rag` | [사내 지식 시스템](/ax/knowledge/) | 10 |
 | `07-agents-and-mcp` | [AI 에이전트와 도구 호출](/ax/agents/) | 9 |
 | `08-hitl-workflows` | [워크플로우 설계](/ax/workflow/) | 9 |
-| `09-enterprise-security` | [기업 환경과 보안](/ax/enterprise/) | 10 |
-| `10-llmops-operations` | [AX 서비스 운영](/ax/operations/) | 9 |
+| `09-enterprise-security` | [기업 환경과 보안](/ax/enterprise/) | 14 |
+| `10-llmops-operations` | [AX 서비스 운영](/ax/operations/) | 13 |
 
 `02-process-redesign`의 24개 중 15개는 한 테스트에 값만 바꿔 넣는 매개변수 테스트예요. 빈 값, `system`, 모델 이름처럼 승인을 막아야 할 행위자 값 15개를 하나씩 넣어 봐요. `04-llm-engineering-eval`은 한 테스트를 개발용 평가셋(`golden`)과 최종 확인용으로 떼어 둔 평가셋(`holdout`)에 한 번씩 돌려요.
 

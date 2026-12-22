@@ -220,7 +220,7 @@ python3 04-llm-engineering-eval/solution/run_eval.py
 
 **2번.** 기록하는 편이 좋아요. 과잉 검토는 고객에게 틀린 안내를 하지는 않지만 한 건에 3분씩 담당자 시간을 써요. 지금 칸(`ticket_id`, `type`, `category`, `message`, `evidence`)에 `confidence`와 `fallback_reason`을 더해요. 모델이 검토라고 답한 것인지, 신뢰도가 낮아 코드가 내린 것인지, 오류로 폴백된 것인지 구분할 수 있어요.
 
-**3번.** 새 10건을 jsonl에 넣을 때 `split`을 `review-v2`처럼 새 이름으로 적어요. `parse_args()`의 `--split` 선택지에 그 이름을 더하면 `load_tickets(dataset, split=split)`가 그 묶음만 골라요. 이 10건은 정답을 이미 봤고 기준 v2를 만드는 데도 썼어요. Holdout에 넣으면 맞히는 것이 당연한 문의로 마지막 확인을 하게 돼요. 기준을 고친 뒤에는 Golden에 넣어요.
+**3번.** 새 10건을 jsonl에 넣을 때 `split`을 `review-v2`처럼 새 이름으로 적어요. `parse_args()`의 `--split` 선택지에 그 이름을 더하면 `load_tickets(dataset, split=split)`가 그 묶음만 골라요. 이 10건은 정답을 이미 봤고 기준 v2를 만드는 데도 썼어요. Holdout에 넣으면 맞히는 것이 당연한 문의로 마지막 확인을 하게 돼요. 기준을 고친 뒤에는 Golden에 넣어요. 이 파일은 여러 랩이 함께 읽어요. 랩 01의 테스트는 문의를 60건으로 세고 있어서 10건을 더하면 하나가 실패해요. 연습이 끝나면 더한 줄을 지우고, 계속 쓸 거라면 `test_discovery.py`의 `60`을 `70`으로 고쳐요.
 
 **4번.** 표준 라이브러리만으로 쓴 예예요. `kappa.py`로 저장하고 `python3 kappa.py labels.csv`로 돌려요.
 
