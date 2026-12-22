@@ -1,5 +1,6 @@
 // 자바스크립트 실습 칸 실행 코어. 브라우저 워커(js-worker.mjs)와 자동 대조(practice-check.mjs)가 같이 써요.
 const MAX_LINES = 3000;
+const TAIL_MS = 10_000; // 마지막 줄까지 실행한 뒤 남은 타이머를 기다리는 시간. 끝나지 않는 setInterval은 여기서 멈춰요.
 const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
 
 /** 값을 Node.js/브라우저 콘솔과 비슷한 문자열로 바꿔요. */
@@ -45,6 +46,41 @@ function formatArgs(args) {
   return args.map((a) => formatValue(a, new WeakSet(), 0)).join(" ");
 }
 
+/** 칸에 넘길 타이머예요. 어떤 타이머가 남았는지 적어 두고, 콜백에서 난 오류는 onError로 보내요. */
+function trackTimers(onError) {
+  const left = new Set();
+  const wrap = (start, once) => (fn, ms, ...args) => {
+    if (typeof fn !== "function") return start(fn, ms);
+    const id = start(() => {
+      if (once) left.delete(id);
+      try {
+        fn(...args);
+      } catch (err) {
+        onError(err);
+      }
+    }, ms);
+    left.add(id);
+    return id;
+  };
+  const clear = (id) => {
+    left.delete(id);
+    clearTimeout(id);
+  };
+  return { left, clear, setTimeout: wrap(setTimeout, true), setInterval: wrap(setInterval, false) };
+}
+
+/** 받지 않은 Promise 실패를 받아요. 돌려주는 함수를 부르면 그만 받아요. */
+function onUnhandled(onError) {
+  const node = globalThis.process?.versions?.node ? globalThis.process : null;
+  const listen = node ? onError : (e) => {
+    e.preventDefault();
+    onError(e.reason);
+  };
+  if (node) node.on("unhandledRejection", listen);
+  else globalThis.addEventListener("unhandledrejection", listen);
+  return () => (node ? node.off("unhandledRejection", listen) : globalThis.removeEventListener("unhandledrejection", listen));
+}
+
 export function makeJs() {
   return {
     async run(cell, onChunk) {
@@ -85,11 +121,24 @@ export function makeJs() {
       const source = `"use strict";\n${bodyParts.join("\n")}`;
 
       let status = "ok";
+      // 타이머 콜백의 오류와 받지 않은 실패는 Node.js처럼 그 자리에서 실행을 끝내요.
+      let crash;
+      const crashed = new Promise((_, reject) => {
+        crash = reject;
+      });
+      crashed.catch(() => {});
+      const timers = trackTimers(crash);
+      const unlisten = onUnhandled(crash);
       try {
-        const fn = new AsyncFunction("console", "__enableCapture", source);
-        await fn(fakeConsole, () => {
+        const fn = new AsyncFunction("console", "__enableCapture", "setTimeout", "setInterval", "clearTimeout", "clearInterval", source);
+        const main = fn(fakeConsole, () => {
           capture = true;
-        });
+        }, timers.setTimeout, timers.setInterval, timers.clear, timers.clear);
+        await Promise.race([main, crashed]);
+        const until = performance.now() + TAIL_MS;
+        do {
+          await Promise.race([new Promise((resolve) => setTimeout(resolve, 5)), crashed]);
+        } while (timers.left.size && performance.now() < until);
       } catch (err) {
         if (err && err.message === "__JS_OUTPUT_LIMIT__") {
           status = "long";
@@ -104,6 +153,8 @@ export function makeJs() {
         }
       } finally {
         stopped = true;
+        timers.left.forEach(timers.clear);
+        unlisten();
       }
 
       return { out: lines, status, ms: Math.round(performance.now() - t0) };
