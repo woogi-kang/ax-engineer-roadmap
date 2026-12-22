@@ -1,0 +1,97 @@
+{
+ "v": 1,
+ "kind": "python",
+ "source": "tools/gen_practice.py",
+ "cells": [
+  {
+   "id": "ready",
+   "chain": "g",
+   "page": 7,
+   "title": "준비",
+   "part": "2 · 상태와 노드",
+   "hidden": true,
+   "code": "\"\"\"브라우저 실습 칸에서 쓰는 작은 LangGraph 흉내예요. Pyodide에는 langgraph가 없어요.\n\n5강과 6강에 나온 부분만 langgraph 1.3.5와 같은 순서, 같은 오류 문구로 움직여요.\ngen_practice.py가 이 파일을 practice.json의 숨은 칸에 넣고, 같은 칸을 진짜 langgraph로도 돌려 견줘요.\n\"\"\"\n\nimport sys\nimport types\n\nSTART, END = \"__start__\", \"__end__\"\n\n\nclass InvalidUpdateError(Exception):\n    pass\n\n\nclass _Stop(Exception):\n    pass\n\n\nclass Message:\n    KINDS = {\"user\": \"human\", \"assistant\": \"ai\"}\n\n    def __init__(self, role, content):\n        self.type, self.content = self.KINDS.get(role, role), content\n\n\nclass Interrupt:\n    def __init__(self, value):\n        self.value = value\n\n    def __repr__(self):\n        return f\"Interrupt(value={self.value!r})\"\n\n\nclass Command:\n    def __init__(self, resume=None):\n        self.resume = resume\n\n\nclass InMemorySaver:\n    def __init__(self):\n        self.box = {}\n\n\nclass MessagesState(dict):\n    __annotations__ = {\"messages\": list}\n\n\n_answers = []  # 지금 도는 노드가 받을 resume 값\n\n\ndef interrupt(value):\n    \"\"\"받을 값이 있으면 돌려주고, 없으면 노드를 여기서 멈춰요.\"\"\"\n    if _answers:\n        return _answers.pop(0)\n    raise _Stop(Interrupt(value))\n\n\nclass StateGraph:\n    def __init__(self, schema):\n        self.keys = list(schema.__annotations__)\n        self.nodes, self.edges, self.routes = {}, {}, {}\n\n    def add_node(self, name, func):\n        if name in self.nodes:\n            raise ValueError(f\"Node `{name}` already present.\")\n        self.nodes[name] = func\n\n    def add_edge(self, a, b):\n        self.edges[a] = b\n\n    def add_conditional_edges(self, a, func, names=None):\n        self.routes[a] = (func, names)\n\n    def compile(self, checkpointer=None):\n        for a in [*self.edges, *self.routes]:\n            if a != START and a not in self.nodes:\n                raise ValueError(f\"Found edge starting at unknown node '{a}'\")\n        if START not in self.edges and START not in self.routes:\n            raise ValueError(\"Graph must have an entrypoint: add at least one edge from START to another node\")\n        for b in self.edges.values():\n            if b != END and b not in self.nodes:\n                raise ValueError(f\"Found edge ending at unknown node `{b}`\")\n        for a, (func, names) in self.routes.items():\n            for b in names or []:\n                if b != END and b not in self.nodes:\n                    raise ValueError(f\"At '{a}' node, '{func.__name__}' branch found unknown target '{b}'\")\n        return Graph(self, checkpointer)\n\n\nclass Graph:\n    def __init__(self, builder, saver):\n        self.b, self.saver = builder, saver\n\n    def _merge(self, state, change):\n        for key, value in change.items():\n            if key not in self.b.keys:\n                continue  # 상태에 없는 키는 조용히 버려요\n            if key == \"messages\":\n                items = value if isinstance(value, list) else [value]\n                items = [Message(m[\"role\"], m[\"content\"]) if isinstance(m, dict) else m for m in items]\n                value = state.get(\"messages\", []) + items\n            state[key] = value\n\n    def _next(self, name, state):\n        if name in self.b.routes:\n            func, names = self.b.routes[name]\n            to = func(dict(state))\n            if names is not None and to not in names:\n                raise KeyError(to)\n            if to != END and to not in self.b.nodes:\n                print(f\"Task {name} with path ('__pregel_pull', '{name}') wrote to unknown channel branch:to:{to}, ignoring it.\", file=sys.stderr)\n                return END\n            return to\n        return self.b.edges.get(name, END)\n\n    def _thread(self, config):\n        if self.saver is None:\n            return None\n        thread = (config or {}).get(\"configurable\", {}).get(\"thread_id\")\n        if thread is None:\n            raise ValueError(\"Checkpointer requires one or more of the following 'configurable' keys: thread_id, checkpoint_ns, checkpoint_id\")\n        return thread\n\n    def _run(self, given, config):\n        thread = self._thread(config)\n        saved = self.saver.box.get(thread) if self.saver else None\n        state, at, done = dict(saved[0]) if saved else {}, None, []\n        if isinstance(given, Command):\n            if self.saver is None:\n                raise RuntimeError(\"Cannot use Command(resume=...) without checkpointer\")\n            if saved:\n                at, done = saved[1], saved[2] + [given.resume]\n            else:\n                done = [given.resume]\n        elif given is not None:\n            self._merge(state, given)\n        elif saved:\n            at, done = saved[1], saved[2]\n        if at is None:\n            at = self._next(START, state)\n        yield \"values\", dict(state)\n        while at != END:\n            _answers[:] = done\n            try:\n                change = self.b.nodes[at](dict(state))\n            except _Stop as stop:\n                self._save(thread, state, at, done)\n                yield \"stop\", stop.args[0]\n                return\n            finally:\n                _answers.clear()\n            if change is not None and not isinstance(change, dict):\n                raise InvalidUpdateError(f\"Expected dict, got {change}\")\n            done = []\n            self._merge(state, change or {})\n            known = {k: v for k, v in (change or {}).items() if k in self.b.keys}\n            now, at = at, self._next(at, state)\n            self._save(thread, state, at, [])\n            yield \"updates\", {now: known or None}\n            yield \"values\", dict(state)\n\n    def _save(self, thread, state, at, done):\n        if self.saver is not None:\n            self.saver.box[thread] = (dict(state), at, done)\n\n    def invoke(self, given, config=None):\n        result = {}\n        for kind, value in self._run(given, config):\n            if kind == \"values\":\n                result = value\n            if kind == \"stop\":\n                result = {**result, \"__interrupt__\": [value]}\n        return result\n\n    def stream(self, given, config=None, stream_mode=\"updates\"):\n        for kind, value in self._run(given, config):\n            if kind == stream_mode:\n                yield value\n            if kind == \"stop\":\n                yield {\"__interrupt__\": (value,)}\n\n    def get_state(self, config):\n        state, at, _ = self.saver.box.get(self._thread(config), ({}, END, []))\n        return types.SimpleNamespace(values=dict(state), next=() if at == END else (at,))\n\n\nfor _name, _things in {\n    \"langgraph\": {},\n    \"langgraph.graph\": {\"START\": START, \"END\": END, \"StateGraph\": StateGraph, \"MessagesState\": MessagesState},\n    \"langgraph.types\": {\"Command\": Command, \"interrupt\": interrupt, \"Interrupt\": Interrupt},\n    \"langgraph.checkpoint\": {},\n    \"langgraph.checkpoint.memory\": {\"InMemorySaver\": InMemorySaver},\n}.items():\n    _module = types.ModuleType(_name)\n    _module.__dict__.update(_things)\n    sys.modules[_name] = _module\n"
+  },
+  {
+   "id": "count",
+   "chain": "g",
+   "page": 7,
+   "title": "글자 수를 세는 노드 채우기",
+   "part": "2 · 상태와 노드",
+   "code": "# 할 일: count 노드를 채워서 length에 글자 수를 담아요.\n# 여기서는 작은 LangGraph 흉내로 돌아요. 내 컴퓨터의 langgraph에서도 같은 코드가 돌아요.\nfrom typing import TypedDict\n\nfrom langgraph.graph import END, START, StateGraph\n\n\nclass ReviewState(TypedDict):\n    review: str\n    label: str\n    length: int\n\n\ndef classify(state: ReviewState) -> dict:\n    # 모델 대신 낱말로 분류해요.\n    return {\"label\": \"나쁨\" if \"기다\" in state[\"review\"] else \"좋음\"}\n\n\ndef count(state: ReviewState) -> dict:\n    # 여기서 리뷰의 글자 수를 length에 담아 돌려줘요.\n    return {}\n\n\nbuilder = StateGraph(ReviewState)\nbuilder.add_node(\"classify\", classify)\nbuilder.add_node(\"count\", count)\nbuilder.add_edge(START, \"classify\")\nbuilder.add_edge(\"classify\", \"count\")\nbuilder.add_edge(\"count\", END)\ngraph = builder.compile()\n\nprint(graph.invoke({\"review\": \"주문하고 20분을 기다렸어요.\"}))",
+   "expect": [
+    "{'review': '주문하고 20분을 기다렸어요.', 'label': '나쁨', 'length': 16}"
+   ],
+   "diff": "count 노드가 리뷰의 글자 수를 length에 담아 돌려주게 고쳐요. 세 키가 모두 보이면 수업 출력과 같아져요."
+  },
+  {
+   "id": "mixed",
+   "chain": "g",
+   "page": 11,
+   "title": "섞인 리뷰를 전용 노드로 보내기",
+   "part": "3 · 엣지와 분기",
+   "code": "# 할 일: 섞임 리뷰가 mixed 노드로 가게 그래프를 고쳐요.\n# 여기서는 작은 LangGraph 흉내로 돌아요. 내 컴퓨터의 langgraph에서도 같은 코드가 돌아요.\nfrom typing import TypedDict\n\nfrom langgraph.graph import END, START, StateGraph\n\n\nclass ReviewState(TypedDict):\n    review: str\n    label: str\n    reply: str\n\n\ndef classify(state: ReviewState) -> dict:\n    # 모델 대신 낱말로 분류해요.\n    good = \"친절\" in state[\"review\"] or \"고소\" in state[\"review\"]\n    bad = \"기다\" in state[\"review\"] or \"좁아\" in state[\"review\"]\n    if good and bad:\n        return {\"label\": \"섞임\"}\n    return {\"label\": \"좋음\" if good else \"나쁨\"}\n\n\ndef thank(state: ReviewState) -> dict:\n    return {\"reply\": \"좋은 리뷰 감사해요!\"}\n\n\ndef apologize(state: ReviewState) -> dict:\n    return {\"reply\": \"불편을 드려 죄송해요.\"}\n\n\ndef mixed(state: ReviewState) -> dict:\n    return {\"reply\": \"좋게 봐 주신 점은 지키고 아쉬운 점은 고칠게요.\"}\n\n\ndef route(state: ReviewState) -> str:\n    if state[\"label\"] == \"좋음\":\n        return \"thank\"\n    return \"apologize\"\n\n\nbuilder = StateGraph(ReviewState)\nbuilder.add_node(\"classify\", classify)\nbuilder.add_node(\"thank\", thank)\nbuilder.add_node(\"apologize\", apologize)\nbuilder.add_edge(START, \"classify\")\nbuilder.add_conditional_edges(\"classify\", route, [\"thank\", \"apologize\"])\nbuilder.add_edge(\"thank\", END)\nbuilder.add_edge(\"apologize\", END)\ngraph = builder.compile()\n\nfor review in [\"직원분이 친절해요!\", \"20분을 기다렸어요.\", \"라떼는 고소한데 자리가 좁아요.\"]:\n    result = graph.invoke({\"review\": review})\n    print(result[\"label\"], \"→\", result[\"reply\"])",
+   "expect": [
+    "좋음 → 좋은 리뷰 감사해요!",
+    "나쁨 → 불편을 드려 죄송해요.",
+    "섞임 → 좋게 봐 주신 점은 지키고 아쉬운 점은 고칠게요."
+   ],
+   "diff": "mixed 함수는 만들어 뒀는데 그래프에 없어요. 섞임 리뷰가 mixed 노드로 가게 노드, 고르는 함수, 갈 수 있는 이름 목록을 고쳐요."
+  },
+  {
+   "id": "steps",
+   "chain": "g",
+   "page": 14,
+   "title": "노드가 끝날 때마다 진행 상황 찍기",
+   "part": "4 · 한 걸음씩 보기",
+   "code": "# 할 일: 맨 아래 반복문이 '노드 이름 끝 돌려준 값'을 한 줄에 찍게 고쳐요.\n# 여기서는 작은 LangGraph 흉내로 돌아요. 내 컴퓨터의 langgraph에서도 같은 코드가 돌아요.\nfrom typing import TypedDict\n\nfrom langgraph.graph import END, START, StateGraph\n\n\nclass ReviewState(TypedDict):\n    review: str\n    label: str\n    reply: str\n\n\ndef classify(state: ReviewState) -> dict:\n    # 모델 대신 낱말로 분류해요.\n    good = \"친절\" in state[\"review\"] or \"고소\" in state[\"review\"]\n    bad = \"기다\" in state[\"review\"] or \"좁아\" in state[\"review\"]\n    if good and bad:\n        return {\"label\": \"섞임\"}\n    return {\"label\": \"좋음\" if good else \"나쁨\"}\n\n\ndef thank(state: ReviewState) -> dict:\n    return {\"reply\": \"좋은 리뷰 감사해요!\"}\n\n\ndef apologize(state: ReviewState) -> dict:\n    return {\"reply\": \"불편을 드려 죄송해요.\"}\n\n\ndef route(state: ReviewState) -> str:\n    if state[\"label\"] == \"좋음\":\n        return \"thank\"\n    return \"apologize\"\n\n\nbuilder = StateGraph(ReviewState)\nbuilder.add_node(\"classify\", classify)\nbuilder.add_node(\"thank\", thank)\nbuilder.add_node(\"apologize\", apologize)\nbuilder.add_edge(START, \"classify\")\nbuilder.add_conditional_edges(\"classify\", route, [\"thank\", \"apologize\"])\nbuilder.add_edge(\"thank\", END)\nbuilder.add_edge(\"apologize\", END)\ngraph = builder.compile()\n\nfor update in graph.stream({\"review\": \"20분을 기다렸어요.\"}, stream_mode=\"updates\"):\n    print(update)",
+   "expect": [
+    "classify 끝 {'label': '나쁨'}",
+    "apologize 끝 {'reply': '불편을 드려 죄송해요.'}"
+   ],
+   "diff": "지금은 딕셔너리를 통째로 찍어요. 노드 이름, 끝, 노드가 돌려준 값을 한 줄에 찍게 반복문 안을 고쳐요. 노드 이름은 update의 키예요."
+  },
+  {
+   "id": "table",
+   "chain": "g",
+   "page": 18,
+   "title": "새 손님에게 앞 주문을 말하지 않기",
+   "part": "5 · 대화 기억",
+   "code": "# 할 일: 새 손님이 앞 손님의 주문을 듣지 않게 마지막 줄을 고쳐요.\n# 여기서는 작은 LangGraph 흉내로 돌아요. 내 컴퓨터의 langgraph에서도 같은 코드가 돌아요.\nfrom langgraph.checkpoint.memory import InMemorySaver\nfrom langgraph.graph import START, MessagesState, StateGraph\n\n\ndef chat(state: MessagesState) -> dict:\n    # 모델 대신 규칙으로 답해요. 지금까지의 기록에서 주문을 찾아요.\n    said = [m.content for m in state[\"messages\"] if m.type == \"human\"]\n    orders = [text for text in said if \"주세요\" in text]\n    if \"주세요\" in said[-1]:\n        reply = \"네, 준비할게요.\"\n    elif orders:\n        reply = f\"'{orders[-1]}'라고 하셨어요.\"\n    else:\n        reply = \"아직 주문하신 내용이 없어요.\"\n    return {\"messages\": [{\"role\": \"assistant\", \"content\": reply}]}\n\n\nbuilder = StateGraph(MessagesState)\nbuilder.add_node(\"chat\", chat)\nbuilder.add_edge(START, \"chat\")\ngraph = builder.compile(checkpointer=InMemorySaver())\n\n\ndef say(thread_id: str, text: str) -> None:\n    config = {\"configurable\": {\"thread_id\": thread_id}}\n    result = graph.invoke({\"messages\": [{\"role\": \"user\", \"content\": text}]}, config)\n    print(f\"{text} → {result['messages'][-1].content} (기록 {len(result['messages'])}개)\")\n\n\nsay(\"table-1\", \"라떼 한 잔 주세요.\")\n# 첫 손님이 나가고, 같은 자리에 새 손님이 앉았어요.\nsay(\"table-1\", \"방금 뭐 시켰죠?\")",
+   "expect": [
+    "라떼 한 잔 주세요. → 네, 준비할게요. (기록 2개)",
+    "방금 뭐 시켰죠? → 아직 주문하신 내용이 없어요. (기록 2개)"
+   ],
+   "diff": "새 손님이 앞 손님의 주문을 들었어요. 새 손님의 기록이 2개에서 시작하게 마지막 줄을 고쳐요."
+  },
+  {
+   "id": "bugs",
+   "chain": "g",
+   "page": 22,
+   "title": "오타 두 개 찾기",
+   "part": "6 · 비교와 오류",
+   "code": "# 할 일: 오타 두 개를 찾아 고쳐요.\n# 여기서는 작은 LangGraph 흉내로 돌아요. 내 컴퓨터의 langgraph에서도 같은 코드가 돌아요.\nfrom typing import TypedDict\n\nfrom langgraph.graph import END, START, StateGraph\n\n\nclass ReviewState(TypedDict):\n    review: str\n    label: str\n    reply: str\n\n\ndef classify(state: ReviewState) -> dict:\n    return {\"lable\": \"좋음\"}\n\n\ndef thank(state: ReviewState) -> dict:\n    return {\"reply\": \"좋은 리뷰 감사해요!\"}\n\n\ndef apologize(state: ReviewState) -> dict:\n    return {\"reply\": \"불편을 드려 죄송해요.\"}\n\n\ndef route(state: ReviewState) -> str:\n    if state[\"label\"] == \"좋음\":\n        return \"thanks\"\n    return \"apologize\"\n\n\nbuilder = StateGraph(ReviewState)\nbuilder.add_node(\"classify\", classify)\nbuilder.add_node(\"thank\", thank)\nbuilder.add_node(\"apologize\", apologize)\nbuilder.add_edge(START, \"classify\")\nbuilder.add_conditional_edges(\"classify\", route, [\"thank\", \"apologize\"])\ngraph = builder.compile()\n\nprint(graph.invoke({\"review\": \"직원분이 친절해요!\"}))",
+   "expect": [
+    "{'review': '직원분이 친절해요!', 'label': '좋음', 'reply': '좋은 리뷰 감사해요!'}"
+   ],
+   "diff": "글자 하나씩 틀린 곳이 두 군데예요. 실행하고, KeyError에 찍힌 이름을 단서로 한 곳씩 고쳐요. label과 reply가 모두 보이면 끝이에요."
+  },
+  {
+   "id": "desk",
+   "chain": "g",
+   "page": 25,
+   "title": "엉뚱한 담당으로 간 문의 고치기",
+   "part": "7 · 실제 상황",
+   "code": "# 할 일: sort_question만 고쳐서 5/5를 만들어요.\n# 여기서는 작은 LangGraph 흉내로 돌아요. 내 컴퓨터의 langgraph에서도 같은 코드가 돌아요.\nfrom typing import TypedDict\n\nfrom langgraph.graph import END, START, StateGraph\n\n\nclass AskState(TypedDict):\n    question: str\n    topic: str\n    answer: str\n\n\ndef sort_question(state: AskState) -> dict:\n    # 모델 대신 낱말로 분류해요. 이 함수만 고쳐요.\n    if \"돌려\" in state[\"question\"]:\n        return {\"topic\": \"환불\"}\n    return {\"topic\": \"주문\"}\n\n\ndef order_desk(state: AskState) -> dict:\n    return {\"answer\": \"주문 담당\"}\n\n\ndef refund_desk(state: AskState) -> dict:\n    return {\"answer\": \"환불 담당\"}\n\n\ndef other_desk(state: AskState) -> dict:\n    return {\"answer\": \"매장 안내\"}\n\n\ndef pick_desk(state: AskState) -> str:\n    return {\"주문\": \"order_desk\", \"환불\": \"refund_desk\"}.get(state[\"topic\"], \"other_desk\")\n\n\nbuilder = StateGraph(AskState)\nbuilder.add_node(\"sort_question\", sort_question)\nfor desk in [order_desk, refund_desk, other_desk]:\n    builder.add_node(desk.__name__, desk)\n    builder.add_edge(desk.__name__, END)\nbuilder.add_edge(START, \"sort_question\")\nbuilder.add_conditional_edges(\"sort_question\", pick_desk, [\"order_desk\", \"refund_desk\", \"other_desk\"])\ngraph = builder.compile()\n\n# 왼쪽은 손님 문의, 오른쪽은 답해야 하는 담당이에요.\nCASES = [\n    (\"아이스 라떼 두 잔 포장돼요?\", \"주문 담당\"),\n    (\"케이크가 상해서 돈을 돌려받고 싶어요.\", \"환불 담당\"),\n    (\"가게 앞에 주차할 수 있나요?\", \"매장 안내\"),\n    (\"일요일에는 몇 시에 닫아요?\", \"매장 안내\"),\n    (\"스콘 세 개 주문할게요.\", \"주문 담당\"),\n]\nright = 0\nfor question, want in CASES:\n    answer = graph.invoke({\"question\": question})[\"answer\"]\n    right += answer == want\n    print(\"O\" if answer == want else \"X\", question, \"→\", answer)\nprint(f\"{right}/{len(CASES)}\")",
+   "expect": [
+    "O 아이스 라떼 두 잔 포장돼요? → 주문 담당",
+    "O 케이크가 상해서 돈을 돌려받고 싶어요. → 환불 담당",
+    "O 가게 앞에 주차할 수 있나요? → 매장 안내",
+    "O 일요일에는 몇 시에 닫아요? → 매장 안내",
+    "O 스콘 세 개 주문할게요. → 주문 담당",
+    "5/5"
+   ],
+   "diff": "문의 두 개가 엉뚱한 담당으로 가요. sort_question만 고쳐서 5/5를 만들어요. 맞던 문의가 틀리지 않는지도 봐요."
+  }
+ ]
+}

@@ -23,7 +23,7 @@ import sys
 import traceback
 from contextlib import redirect_stdout
 from pathlib import Path
-from typing import Literal, TypedDict
+from typing import TypedDict
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "out"
@@ -34,7 +34,6 @@ from langchain.agents import create_agent  # noqa: E402
 from langchain.chat_models import init_chat_model  # noqa: E402
 from langgraph.checkpoint.memory import InMemorySaver  # noqa: E402
 from langgraph.graph import END, START, MessagesState, StateGraph  # noqa: E402
-from pydantic import BaseModel  # noqa: E402
 
 model = init_chat_model("ollama:qwen3:4b-instruct-2507-q4_K_M", temperature=0, seed=7)
 
@@ -161,58 +160,10 @@ except Exception as error:  # noqa: BLE001
         save("162-11", last_line(error))
 
 
-# 162-12: 문의를 분류해 담당 노드로 나누기
-class AskState(TypedDict):
-    question: str
-    topic: str
-    answer: str
-
-
-class Topic(BaseModel):
-    topic: Literal["주문", "환불", "기타"]
-
-
-topic_classifier = model.with_structured_output(Topic)
-
-
-def sort_question(state: AskState) -> dict:
-    result = topic_classifier.invoke(f"카페 손님 문의를 주문, 환불, 기타 중 하나로 분류해요.\n\n<question>\n{state['question']}\n</question>")
-    return {"topic": result.topic}
-
-
-def order_desk(state: AskState) -> dict:
-    return {"answer": "주문 담당: 메뉴와 수량을 확인하고 주문을 받을게요."}
-
-
-def refund_desk(state: AskState) -> dict:
-    return {"answer": "환불 담당: 영수증 사진을 보내 주시면 사장님이 확인해요."}
-
-
-def other_desk(state: AskState) -> dict:
-    return {"answer": "기타: 매장 안내 페이지를 보내 드릴게요."}
-
-
-def pick_desk(state: AskState) -> str:
-    if state["topic"] == "주문":
-        return "order_desk"
-    if state["topic"] == "환불":
-        return "refund_desk"
-    return "other_desk"
-
-
-builder = StateGraph(AskState)
-builder.add_node("sort_question", sort_question)
-builder.add_node("order_desk", order_desk)
-builder.add_node("refund_desk", refund_desk)
-builder.add_node("other_desk", other_desk)
-builder.add_edge(START, "sort_question")
-builder.add_conditional_edges("sort_question", pick_desk,
-                        ["order_desk", "refund_desk", "other_desk"])
-for desk in ["order_desk", "refund_desk", "other_desk"]:
-    builder.add_edge(desk, END)
-desk_graph = builder.compile()
-
+# 162-12: 문의를 분류해 담당 노드로 나누기 (src/desk_graph.py)
 if need("162-12"):
+    from desk_graph import graph as desk_graph
+
     lines = []
     for question in ["아이스 라떼 두 잔 포장돼요?", "어제 산 케이크가 상해서 돈을 돌려받고 싶어요.", "가게 앞에 주차할 수 있나요?"]:
         lines.append(f"문의: {question}")
