@@ -1662,7 +1662,7 @@ export const axSlides: Record<string, AxSlide[]> = {
       kicker: "단가와 기다리는 시간",
       title: "한도와 별개로 줄이는 방법",
       stats: [
-        { value: "읽기 0.1배", label: "프롬프트 캐싱 (Anthropic)", note: "쓰기는 1.25배. 고정 앞부분을 앞에 두고 순서를 지켜요" },
+        { value: "읽기 0.1배", label: "프롬프트 캐싱 (Anthropic)", note: "쓰기는 1.25배예요. 최신 모델은 읽기가 더 싸요. 바뀌지 않는 글을 앞에 둬요" },
         { value: "50% 할인", label: "배치 API (두 공급사)", note: "24시간 안 처리. 상담원이 기다리는 요청에는 못 써요" },
         { value: "같은 토큰", label: "스트리밍", note: "첫 글자를 빨리 보여 줄 뿐 과금은 같아요" },
       ],
