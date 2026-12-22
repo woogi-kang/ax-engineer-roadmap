@@ -21,7 +21,7 @@
 - `break`로 반복을 끝내고, `continue`로 이번 차례만 넘겨요. `while True`와 `break`를 같이 써요.
 - 합계, 개수 세기, 조건 맞는 값 모으기, 최댓값 찾기를 반복으로 직접 쓰고 `sum()`, `count()`, `max()`와 비교해요.
 - 반복 안에 반복을 넣어 표를 만들고, 안쪽 `break`는 안쪽만 멈춘다는 걸 알아요.
-- 돌면서 리스트 지우기, 들여쓰기 한 단계 차이, `range(len()) + 1` 같은 함정을 피해요.
+- 돌면서 리스트 지우기, 들여쓰기 한 단계 차이, `range(len(xs) + 1)` 같은 함정을 피해요.
 
 ## 시작하기 전에
 
@@ -30,11 +30,11 @@
 | 할 일 | 슬라이드 |
 | --- | :---: |
 | VS Code에 Python, Jupyter 확장 설치, `uv add --dev ipykernel`, 커널로 `.venv` 고르기 | 터미널과 Git 9강 · 25–27쪽 |
-| `+=`, `-=`, `//` | 1강 |
+| `+=`, `-=` | 1강 |
 | 리스트, `for`, f-string 칸 맞추기, `print`의 `end`, `sum` `max` `min` `count` | 2강 |
 | 2차원 리스트 `scores[i][j]` | 3강 |
-| 딕셔너리 `items()`, `stock[o] -= 1` | 4강 |
-| `if`, `elif`, `else`, `and`, `or` | 6강 |
+| 딕셔너리 값 바꾸기 `stock[o] -= 1` | 4강 |
+| `if`, `elif`, `else` | 6강 |
 
 ## 구성
 
@@ -79,6 +79,23 @@
 | `break` | 반복을 바로 끝내요. 가장 가까운 반복 하나만 끝내요 |
 | `continue` | 아래 줄을 건너뛰고 다음 차례로 가요. `if`, `else`로 길게 써도 결과가 같아요 |
 
+`for`는 다음 값을 알아서 꺼내지만 `while`은 번호를 직접 늘려야 해요. `continue` 아래에 `i += 1`이 있으면 그 줄도 건너뛰어서 같은 차례만 되풀이해요. `while`에서는 `continue`를 만나기 전에 값을 바꿔요.
+
+```python
+orders = [2, 9, 1]
+i = 0
+while i < len(orders):
+    if orders[i] > 5:
+        print(f"{i + 1}번 손님은 건너뛰어요")
+        i += 1               # 이 줄이 없으면 2번 손님만 끝없이 나와요
+        continue
+    print(f"{i + 1}번 손님 {orders[i]}잔")
+    i += 1
+# 1번 손님 2잔
+# 2번 손님은 건너뛰어요
+# 3번 손님 1잔
+```
+
 ### 반복으로 쌓기
 
 | 하는 일 | 원래 모양 | 줄인 방법 |
@@ -87,6 +104,25 @@
 | 같은 값 세기 | `n = 0`, `if p == 4500:` 안에서 `n += 1` | `prices.count(4500)` |
 | 조건 맞는 값 세기 | `if p >= 5000:` 안에서 `n += 1` | 없어요 |
 | 가장 큰 값 | `big = prices[0]`, 더 크면 바꾸기 | `max(prices)` |
+
+### 돌면서 지우면 안 되는 까닭
+
+```python
+orders = ["tea", "tea", "coffee", "tea", "cake"]
+for o in orders:
+    if o == "tea":
+        orders.remove(o)
+    print(o, orders)
+# tea ['tea', 'coffee', 'tea', 'cake']
+# coffee ['tea', 'coffee', 'tea', 'cake']
+# tea ['coffee', 'tea', 'cake']
+```
+
+1. 첫 차례에 0번 tea를 지우면 뒤의 값이 한 칸씩 당겨져요. 둘째 tea가 0번 칸으로 와요.
+2. 둘째 차례에는 1번 칸을 봐요. 거기에는 coffee가 있어서 당겨진 tea는 보지 못해요.
+3. 셋째 차례에는 2번 칸의 tea를 만나요. `remove`는 맨 앞의 tea부터 지워서 뒤쪽 tea가 남아요.
+
+돌고 있는 리스트는 그대로 두고, 남길 것만 새 리스트에 `append`해요.
 
 ## 실습
 
@@ -221,10 +257,11 @@ for g in guesses:
 | 증상 | 원인과 해결 |
 | --- | --- |
 | 셀이 끝나지 않고 출력이 계속 나와요 | `while` 조건이 늘 True예요. ■ 버튼이나 Interrupt로 멈추고 값 바꾸기 줄을 넣어요 |
+| 값 바꾸기 줄이 있는데도 끝나지 않아요 | `while` 안에서 `continue`가 아래의 `i += 1`까지 건너뛰었어요. `continue` 위에서 값을 바꿔요 |
 | `KeyboardInterrupt` | 직접 멈췄다는 표시예요. 오류가 아니에요 |
 | `IndexError: list index out of range` | `range(len(menus) + 1)`처럼 칸을 넘었어요. `range(len(menus))`가 딱 맞아요 |
 | 1부터 5까지 도는데 4에서 끝나요 | `range`의 끝 숫자는 빠져요. `range(1, 6)` |
-| 지웠는데 하나가 남아요 | 돌고 있는 리스트를 `remove`했어요. 남길 것만 새 리스트에 `append`해요 |
+| 지웠는데 하나가 남아요 | 돌고 있는 리스트를 `remove`해서 당겨진 값을 놓쳤어요. 남길 것만 새 리스트에 `append`해요 |
 | 합계가 마지막 값만 나와요 | `total = 0`을 `for` 안에 넣었어요. `for` 위로 옮겨요 |
 | 합계가 줄마다 찍혀요 | `print`가 `for` 안에 있어요. 들여쓰기를 빼요 |
 | 바깥 반복이 멈추지 않아요 | `break`는 가장 가까운 반복 하나만 끝내요 |
