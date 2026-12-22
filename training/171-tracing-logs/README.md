@@ -61,7 +61,7 @@ docker start vdb
 
 ## 실습
 
-이 강의 폴더의 [src](./src)를 통째로 복사해 새 프로젝트 폴더로 써요. `search.py`, `rag.py`는 RAG 5강과 같아요. 강의 폴더에서 아래 명령을 차례로 쳐요.
+이 강의 폴더의 [src](./src)를 통째로 복사해 새 프로젝트 폴더로 써요. `search.py`, `rag.py`는 RAG 5강과 같아요. 강의 폴더에서 아래 명령을 차례로 쳐요. 사이트에서 zip으로 받았다면 zip을 푼 폴더에서 쳐요.
 
 ```bash
 cp -r src ~/tracing-logs

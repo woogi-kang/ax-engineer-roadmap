@@ -59,7 +59,7 @@ ollama list
 
 ## 실습
 
-이 강의 폴더의 [project](./project)를 통째로 복사해요.
+이 강의 폴더의 [project](./project)를 통째로 복사해요. 사이트에서 zip으로 받았다면 zip을 푼 폴더에서 쳐요. 점으로 시작하는 `.github`는 Finder에 안 보이지만 함께 복사돼요. 복사한 뒤 `ls -a`로 볼 수 있어요.
 
 ```bash
 cp -r project ~/eval-ci
