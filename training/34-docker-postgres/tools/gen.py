@@ -1019,7 +1019,7 @@ W("v-gone", o, "-v 없이 켠 pg를 지웠다 켜면 예전 데이터베이스�
 
 o = frame("v-why", EB4, "데이터는 컨테이너 안 /var/lib/postgresql에 저장돼요", C4)
 vi = RA("v-inside")
-files_ = vi[3:]
+files_ = vi[4:]
 rows = [("$", P_HOME, "docker exec pg ls /var/lib/postgresql")] + [("o", vi[1])] + [("$", P_HOME, "docker exec pg ls /var/lib/postgresql/18/docker")] + [("o", "  ".join(files_[k:k + 5])) for k in range(0, len(files_), 5)]
 t = Term(rows, 96, 214, size=19, w=1020, lh=1.55, tid="t-vw")
 o.append(t.html())
@@ -1037,7 +1037,7 @@ o.append(line_arrow(BX + 327, 630, BX + 327, BY + 206, VO, 3))
 o.append(p(f"position:absolute;left:{BX}px;top:860px;width:654px;text-align:center;font-family:{MONO};font-size:26px;font-weight:700;color:{VO}", "-v pg-data:/var/lib/postgresql", bi("rise", 3)))
 o.append(f'<div{bi("rise", 4)} style="position:absolute;left:96px;top:800px;width:1020px;padding:20px 26px;border-radius:14px;background:{VOBG};border-left:6px solid {VO}">'
          + p(f"font-size:25px;line-height:1.5;color:{INK}", "18부터 자리가 바뀌었어요. 17까지는 /var/lib/postgresql/data였어요. 인터넷의 예전 글을 따라 할 때 버전을 같이 봐요.") + '</div>')
-W("v-why", o, "데이터는 컨테이너 안 /var/lib/postgresql에 저장돼요. docker exec로 ls를 실행해 그 폴더를 들여다봤어요. 안에 버전 번호인 18 폴더가 있고, 그 아래 docker 폴더에 PostgreSQL이 쓰는 파일이 잔뜩 있어요. 1파트에서 env로 본 PGDATA가 바로 이 폴더예요. 데이터베이스와 표가 여기에 파일로 저장돼요. -v를 안 붙이면 이 자리에 이름 없는 볼륨이 붙어요. docker rm 뒤에도 그 볼륨은 남지만, 새 컨테이너는 다른 볼륨을 받아요. 2강에서 배운 이름 있는 볼륨 pg-data를 /var/lib/postgresql 자리에 붙이면 데이터가 붕어빵 밖 보관함에 저장돼요. 새 컨테이너를 켤 때도 같은 이름을 적으면 같은 데이터를 열어요. 주의할 점이 있어요. PostgreSQL 18 이미지부터 이 자리가 바뀌었어요. 17까지는 /var/lib/postgresql/data였어요. 인터넷의 예전 글을 그대로 따라 하면 오류가 나는데, 5파트에서 실제로 봐요. ls는 두 폴더를 따로 실행했고, 두 번째 결과는 한 줄에 다섯 개씩 묶어 옮겼어요." + REAL)
+W("v-why", o, "데이터는 컨테이너 안 /var/lib/postgresql에 저장돼요. docker exec로 ls를 실행해 그 폴더를 들여다봤어요. 안에 버전 번호인 18 폴더가 있고, 그 아래 docker 폴더에 PostgreSQL이 쓰는 파일이 잔뜩 있어요. 1파트에서 env로 본 PGDATA가 바로 이 폴더예요. 데이터베이스와 표가 여기에 파일로 저장돼요. -v를 안 붙이면 이 자리에 이름 없는 볼륨이 붙어요. docker rm 뒤에도 그 볼륨은 남지만, 새 컨테이너는 다른 볼륨을 받아요. 2강에서 배운 이름 있는 볼륨 pg-data를 /var/lib/postgresql 자리에 붙이면 데이터가 붕어빵 밖 보관함에 저장돼요. 새 컨테이너를 켤 때도 같은 이름을 적으면 같은 데이터를 열어요. 주의할 점이 있어요. PostgreSQL 18 이미지부터 이 자리가 바뀌었어요. 17까지는 /var/lib/postgresql/data였어요. 인터넷의 예전 글을 그대로 따라 하면 오류가 나는데, 5파트에서 실제로 봐요. 두 폴더를 한 번에 본 결과를 폴더마다 나눠 옮겼고, 두 번째 결과는 한 줄에 다섯 개씩 묶었어요." + REAL)
 
 o = frame("v-keep", EB4, "-v pg-data:/var/lib/postgresql을 붙이면 지웠다 켜도 남아요", C4)
 vm = S("v-make")
