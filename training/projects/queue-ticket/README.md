@@ -90,15 +90,31 @@ $ TEST_PW=… node scripts/check-rules.mjs
 **할 일**
 1. `npm install firebase`와 `npm install -D firebase-tools`로 설치해요.
 2. 프로젝트 맨 위에 `firebase.json`을 [Firebase 1강](../../117-firebase-intro) 실습 3번의 파일과 똑같이 만들어요(Auth 9099, Firestore 8080, UI 4000, `singleProjectMode`).
-3. `npx firebase emulators:start --project demo-queue-ticket`으로 켜요. 이 터미널은 켜 둔 채로 두고, 다른 명령은 새 터미널에서 쳐요.
-4. `scripts/hello-queue.mjs`를 만들어요. 웹 SDK로 `tickets` 컬렉션에 `{ partySize }` 문서를 `addDoc`으로 하나 쓰고, `getDocs`로 모두 읽어 `문서 ID 2명`처럼 찍어요. 인원은 `process.argv[2]`로 받아요.
-5. `node scripts/hello-queue.mjs 2`, `node scripts/hello-queue.mjs 4`를 차례로 쳐요.
-6. `.gitignore`에 `firebase-debug.log`, `firestore-debug.log`, `ui-debug.log`를 더해요.
+3. `firestore.rules`를 같은 폴더에 만들어요. 지금은 `tickets`를 누구나 읽고 만들게 열어 두고, 인원 조건은 2단계에서 넣어요. 내 컴퓨터의 에뮬레이터에서만 쓰니 잠깐 열어 둬도 괜찮아요.
+
+   ```
+   rules_version = '2';
+   service cloud.firestore {
+     match /databases/{database}/documents {
+       // 번호표: 지금은 열어 둬요
+       match /tickets/{id} {
+         allow read: if true;
+         allow create: if true;
+       }
+     }
+   }
+   ```
+4. `npx firebase emulators:start --project demo-queue-ticket`으로 켜요. 이 터미널은 켜 둔 채로 두고, 다른 명령은 새 터미널에서 쳐요.
+5. `scripts/hello-queue.mjs`를 만들어요. 웹 SDK로 `tickets` 컬렉션에 `{ partySize }` 문서를 `addDoc`으로 하나 쓰고, `getDocs`로 모두 읽어 `문서 ID 2명`처럼 찍어요. 인원은 `process.argv[2]`로 받아요.
+6. `node scripts/hello-queue.mjs 2`, `node scripts/hello-queue.mjs 4`를 차례로 쳐요.
+7. `.gitignore`에 `firebase-debug.log`, `firestore-debug.log`, `ui-debug.log`를 더해요.
 
 **꼭 지킬 것**
 - 프로젝트 ID는 켤 때도, 스크립트의 `initializeApp`에서도 `demo-queue-ticket`이에요.
+- 에뮬레이터는 `firestore.rules`를 만든 뒤에 켜요. 파일 없이 켜면 모든 읽기와 쓰기를 허락하고, 나중에 만든 파일은 다시 켤 때까지 읽지 않아요.
 
 **완료 기준**
+- 에뮬레이터를 켤 때 `Cloud Firestore rules file … does not exist.` 경고가 나오지 않아요.
 - 첫 실행은 `새 번호표 ID: `와 20글자 ID 한 줄, `<그 ID> 2명` 한 줄을 찍어요.
 - 두 번째 실행은 새 ID 한 줄 뒤에 `2명`, `4명` 두 줄을 찍어요. 문서 ID는 실행할 때마다 달라요.
 
@@ -115,8 +131,8 @@ $ TEST_PW=… node scripts/check-rules.mjs
 **목표**: `firestore.rules`가 인원이 1~6명인 정수일 때만 번호표 만들기를 허락해요.
 
 **할 일**
-1. `firestore.rules`에 `tickets`를 적어요. 읽기는 누구나, 만들기는 `partySize`가 정수이고 1 이상 6 이하일 때만 허락해요.
-2. 파일을 저장해요.
+1. `firestore.rules`의 `allow create`에 조건을 넣어요. 읽기는 누구나 그대로 두고, 만들기는 `partySize`가 정수이고 1 이상 6 이하일 때만 허락해요.
+2. 파일을 저장하고 에뮬레이터 터미널을 봐요.
 3. `node scripts/hello-queue.mjs 9`, `0`, `2.5`를 차례로 쳐요.
 4. `node scripts/hello-queue.mjs 2`를 쳐요.
 5. 오류에 나온 `@ L` 뒤의 숫자가 규칙 파일의 어느 줄인지 찾아봐요.
@@ -129,7 +145,7 @@ $ TEST_PW=… node scripts/check-rules.mjs
 
 <details><summary>힌트</summary>
 
-1강의 `text is string`처럼 정수인지는 `is int`로 물어요. 크기 비교는 `>=`, `<=`이고 조건은 `&&`로 이어요. `2.5`는 정수가 아니라서 `is int`에서 걸려요.
+1강의 `text is string`처럼 정수인지는 `is int`로 물어요. 크기 비교는 `>=`, `<=`이고 조건은 `&&`로 이어요. `2.5`는 정수가 아니라서 `is int`에서 걸려요. 저장해도 `Rules updated.`가 안 뜨고 9명이 그대로 써지면 `firestore.rules` 없이 켠 거예요. 에뮬레이터를 `Ctrl+C`로 끄고 다시 켜요. 앞에서 쓴 문서는 사라져요.
 
 </details>
 
