@@ -56,6 +56,8 @@ def parse(path):
         if m:
             cur = {"cmd": ast.literal_eval(m.group(2)), "out": []}
             scenes[-1]["cells"].append(cur)
+        elif raw.startswith("$ "):  # 노트북 뒤에 친 셸 명령(ls 등)의 출력은 마지막 셀에 붙이지 않아요
+            cur = None
         elif cur is not None:
             cur["out"].append(raw)
     return setup, scenes
