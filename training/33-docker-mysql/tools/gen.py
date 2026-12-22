@@ -1035,7 +1035,7 @@ def short_id(scene, k=0):
     return ("d", RA(scene, k)[0][:12] + "…")
 
 
-o = frame("v-gone", EB4, "볼륨 없이 켠 컨테이너를 지우면 표도 같이 사라져요", C4)
+o = frame("v-gone", EB4, "-v 없이 켠 db를 지웠다 켜면 예전 표가 안 보여요", C4)
 rows = [("$", P_HOME, "docker stop db"), ("o", "db"), ("$", P_HOME, "docker rm db"), ("o", "db"), ("$", P_HOME, C("rerun")), short_id("rerun"),
         ("$", P_HOME, C("gone")), ("o", "Enter password:"), ("d", "…")] + sess_rows("gone")[1:]
 t = Term(rows, 96, 214, size=24, w=1728, lh=1.6, tid="t-gone")
@@ -1047,24 +1047,30 @@ o.append(underline(2, round(t.sx(4, "docker run")), round(t.end(4)), round(t.top
 o.append(underline(3, round(t.sx(len(t.rows) - 1, "Table")), round(t.end(len(t.rows) - 1)), round(t.top(len(t.rows) - 1) + t.lp - 4), RED))
 o.append(shake(3, "t-gone"))
 yb = t.y + t.h + 50
-o.append(p(f"position:absolute;left:96px;top:{yb}px;width:1728px;font-size:32px;font-weight:700;line-height:1.5;color:{INK}", "orders 표가 없대요. 표 안의 주문도 같이 사라졌어요.", bi("fade", 3)))
+o.append(p(f"position:absolute;left:96px;top:{yb}px;width:1728px;font-size:32px;font-weight:700;line-height:1.5;color:{INK}", "orders 표가 없대요. 넣어 둔 주문은 정말 지워졌을까요?", bi("fade", 3)))
 o.append(p(f"position:absolute;left:96px;top:{yb + 66}px;width:1728px;font-size:28px;line-height:1.6;color:{SUB}", "cafe 데이터베이스는 -e로 다시 만들어졌지만, 그 안은 텅 비어 있어요.", bi("fade", 3)))
-W("v-gone", o, "볼륨 없이 켠 컨테이너를 지우면 표도 같이 사라져요. orders 표를 만들어 둔 db를 docker stop, docker rm으로 지웠어요. 그리고 똑같은 docker run 명령으로 다시 켰어요. 들어가서 SELECT를 치면 ERROR 1146, orders 표가 없다는 오류가 나요. 표 안의 주문도 같이 없어졌어요. cafe 데이터베이스는 -e MYSQL_DATABASE 덕분에 새로 만들어졌지만 그 안은 비어 있어요. 실제 카페라면 하루 주문이 다 날아간 거예요. 왜 그런지 다음 장에서 그림으로 봐요." + REAL, ("p4", "볼륨과 compose"))
+W("v-gone", o, "-v 없이 켠 db를 지웠다 켜면 예전 표가 안 보여요. orders 표를 만들어 둔 db를 docker stop, docker rm으로 지웠어요. 그리고 똑같은 docker run 명령으로 다시 켰어요. 들어가서 SELECT를 치면 ERROR 1146, orders 표가 없다는 오류가 나요. cafe 데이터베이스는 -e MYSQL_DATABASE 덕분에 새로 만들어졌지만 그 안은 비어 있어요. 그럼 넣어 둔 주문은 지워졌을까요? 먼저 짐작해 보고, 다음 장에서 그림으로 봐요." + REAL, ("p4", "볼륨과 compose"))
 
 o = frame("v-why", EB4, "표는 컨테이너 안 /var/lib/mysql 폴더에 저장돼요", C4)
-for k, (head, col) in enumerate([("볼륨 없이", RED), ("볼륨을 붙이면", GR)]):
+for k, (head, col) in enumerate([("-v 없이", RED), ("-v cafe-data:/var/lib/mysql을 붙이면", GR)]):
     x = 96 + k * 884
     od = 1 if k == 0 else 3
     o.append(p(f"position:absolute;left:{x}px;top:220px;font-size:32px;font-weight:700;color:{col}", head, bi("fade", od) if k else ""))
-    o.append(f'<div id="vw-c{k}"{bi("rise", od) if k else ""} style="position:absolute;left:{x}px;top:280px;width:420px;height:340px;box-sizing:border-box;background:#EEF3FE;border:3px solid {DK};border-radius:20px"></div>')
-    o.append(p(f"position:absolute;left:{x + 26}px;top:300px;font-size:26px;font-weight:700;color:{DK}", "컨테이너 db", bi("rise", od) if k else ""))
     if k == 0:
-        o.append(f'<div style="position:absolute;left:{x + 26}px;top:370px;width:368px;height:220px;box-sizing:border-box;background:#FFFFFF;border:2px solid {VO};border-radius:14px;padding:20px 22px">'
-                 + p(f"font-family:{MONO};font-size:24px;font-weight:700;color:{VO}", "/var/lib/mysql") + p(f"margin-top:14px;font-size:24px;line-height:1.5;color:{INK}", "cafe 데이터베이스<br>orders 표와 주문") + '</div>')
-        o.append(f'<div{bi("fade", 2)} style="position:absolute;left:{x}px;top:280px;width:420px;height:340px;border-radius:20px;background:rgba(246,245,241,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px">'
-                 + p(f"font-family:{MONO};font-size:34px;font-weight:700;color:{RED}", "docker rm db") + p(f"font-size:26px;color:{SUB}", "폴더째 같이 지워져요") + '</div>')
-        o.append(p(f"position:absolute;left:{x}px;top:660px;width:820px;font-size:28px;line-height:1.6;color:{INK}", "2강에서 본 것처럼, 컨테이너 안에서 만든 파일은 컨테이너를 지울 때 같이 지워져요.", bi("fade", 2)))
+        # two rows: the removed db and its volume, the new db and its new volume
+        for r, (cn, vsub, ro) in enumerate([("예전 db", "orders 표와 주문이 그대로", None), ("새 db", "새것이라 비어 있어요", 2)]):
+            y = 280 + r * 180
+            at = bi("rise", ro) if ro else ""
+            o.append(f'<div id="vw-a{r}"{at} style="position:absolute;left:{x}px;top:{y}px;width:350px;height:160px;box-sizing:border-box;background:#EEF3FE;border:3px solid {DK};border-radius:20px;padding:20px 24px">'
+                     + p(f"font-size:26px;font-weight:700;color:{DK}", cn + " 컨테이너") + p(f"margin-top:12px;font-family:{MONO};font-size:24px;font-weight:700;color:{VO}", "/var/lib/mysql") + '</div>')
+            o.append(svg(arrow_path(f"M{x + 356},{y + 84} L{x + 436},{y + 84}", VO, 5) + head_at(x + 438, y + 84, 0, VO), ro))
+            o.append(cyl(x + 456, y, 344, 160, "이름 없는 볼륨", vsub, VO, VOBG, f"vw-an{r}", attrs=at, tsize=27, ssize=22))
+        o.append(f'<div{bi("fade", 1)} style="position:absolute;left:{x}px;top:280px;width:350px;height:160px;border-radius:20px;background:rgba(246,245,241,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px">'
+                 + p(f"font-family:{MONO};font-size:32px;font-weight:700;color:{RED}", "docker rm db") + p(f"font-size:25px;color:{SUB}", "컨테이너만 지워져요") + '</div>')
+        o.append(p(f"position:absolute;left:{x}px;top:660px;width:820px;font-size:28px;line-height:1.6;color:{INK}", "표는 이름 없는 볼륨에 남아 있어요.<br>새 db는 새 볼륨을 받아서 예전 표를 못 찾아요.", bi("fade", 2)))
     else:
+        o.append(f'<div id="vw-c{k}"{bi("rise", od)} style="position:absolute;left:{x}px;top:280px;width:420px;height:340px;box-sizing:border-box;background:#EEF3FE;border:3px solid {DK};border-radius:20px"></div>')
+        o.append(p(f"position:absolute;left:{x + 26}px;top:300px;font-size:26px;font-weight:700;color:{DK}", "컨테이너 db", bi("rise", od)))
         o.append(f'<div{bi("rise", od)} style="position:absolute;left:{x + 26}px;top:370px;width:368px;height:220px;box-sizing:border-box;border:3px dashed {VO};border-radius:14px;padding:20px 22px">'
                  + p(f"font-family:{MONO};font-size:24px;font-weight:700;color:{VO}", "/var/lib/mysql") + p(f"margin-top:14px;font-size:24px;line-height:1.5;color:{SUB}", "밖의 보관함과<br>연결된 자리") + '</div>')
         o.append(svg(arrow_path(f"M{x + 410},480 L{x + 520},480", VO, 5) + head_at(x + 522, 480, 0, VO), od))
@@ -1073,8 +1079,8 @@ for k, (head, col) in enumerate([("볼륨 없이", RED), ("볼륨을 붙이면",
                  + p(f"font-family:{MONO};font-size:34px;font-weight:700;color:{RED}", "docker rm db") + p(f"font-size:26px;color:{SUB}", "컨테이너만 지워져요") + '</div>')
         o.append(p(f"position:absolute;left:{x}px;top:660px;width:828px;font-size:28px;line-height:1.6;color:{INK}", "새 컨테이너에 같은 볼륨을 붙이면 예전 표를 그대로 읽어요.", bi("fade", 4)))
 o.append(f'<div style="position:absolute;left:96px;top:800px;width:1728px;height:1px;background:{LINE}"></div>')
-o.append(p(f"position:absolute;left:96px;top:830px;width:1728px;font-size:27px;line-height:1.6;color:{SUB}", "mysql 이미지는 -v를 안 붙여도 이름 없는 볼륨을 스스로 만들어요. 다만 새 컨테이너는 새 이름 없는 볼륨을 받아서 예전 표를 못 찾아요. docker volume ls에 긴 이름이 쌓이는 게 이 볼륨이에요.", bi("fade", 5)))
-W("v-why", o, "표는 컨테이너 안 /var/lib/mysql 폴더에 저장돼요. MySQL은 데이터베이스와 표를 이 폴더에 파일로 남겨요. 볼륨이 없으면 이 폴더가 컨테이너 안에만 있어서, docker rm으로 컨테이너를 지울 때 폴더째 같이 지워져요. 2강에서 nginx 안에서 고친 파일이 사라진 것과 같은 이유예요. 오른쪽처럼 2강에서 배운 이름 있는 볼륨 cafe-data를 /var/lib/mysql 자리에 붙이면, 표는 붕어빵 밖 보관함인 볼륨에 저장돼요. 컨테이너를 지워도 볼륨은 남고, 새 컨테이너에 같은 볼륨을 붙이면 예전 표를 그대로 읽어요. 사실 mysql 이미지는 -v를 안 붙여도 이름 없는 볼륨을 만들어요. 하지만 새 컨테이너는 새 볼륨을 받아서 예전 것을 못 찾아요. 그래서 꼭 이름을 붙여요.")
+o.append(p(f"position:absolute;left:96px;top:830px;width:1728px;font-size:27px;line-height:1.6;color:{SUB}", "mysql 이미지는 -v를 안 붙여도 볼륨을 스스로 만들어요. docker volume ls에 나오는 긴 이름이 이 볼륨이에요.<br>2강의 nginx 이미지는 볼륨을 만들지 않아서, 안에서 고친 파일이 컨테이너와 같이 지워졌어요.", bi("fade", 5)))
+W("v-why", o, "표는 컨테이너 안 /var/lib/mysql 폴더에 저장돼요. MySQL은 데이터베이스와 표를 이 폴더에 파일로 남겨요. mysql 이미지는 -v를 안 붙여도 이 자리에 이름 없는 볼륨을 만들어 붙여요. 그래서 docker rm으로 컨테이너를 지워도 주문은 그 볼륨에 남아 있어요. 하지만 새로 켠 db는 새 볼륨을 받아서 예전 표를 못 찾아요. 2강의 nginx는 달랐어요. nginx 이미지는 볼륨을 만들지 않아서 안에서 고친 파일이 컨테이너와 같이 지워졌어요. 오른쪽처럼 2강에서 배운 이름 있는 볼륨 cafe-data를 /var/lib/mysql 자리에 붙이면, 표는 붕어빵 밖 보관함인 볼륨에 저장돼요. 컨테이너를 지워도 볼륨은 남고, 새 컨테이너에 같은 볼륨을 붙이면 예전 표를 그대로 읽어요. docker volume ls를 치면 긴 이름이 여러 개 보여요. 이름 없는 볼륨이에요. 긴 이름만 봐서는 어느 것에 주문이 있는지 알기 어려우니 꼭 이름을 붙여요.")
 
 o = frame("v-keep", EB4, "-v cafe-data:/var/lib/mysql을 붙이면 지웠다 켜도 남아요", C4)
 o += parts(96, 214, [("docker run … -p 3306:3306", GRAY, None, None), ("-v cafe-data:/var/lib/mysql", VO, "이름 있는 볼륨을 MySQL 데이터 폴더에", "vk-v"), ("mysql:8.4", GRAY, None, None)], size=40, order=None, lw=620)
@@ -1314,7 +1320,7 @@ tr = [("Exited (1) · You need to specify …", "비밀번호 -e를 빠뜨렸어
       ("ERROR 1045 · Access denied", "비밀번호가 틀렸어요", "천천히 다시, 볼륨 함정 확인"),
       ("port is already allocated", "3306번을 다른 것이 써요", "\"3307:3306\"으로 바꾸기"),
       ("->  · ERROR 1064", "; 빠짐, SQL 문법 오류", "; 치기, near 뒤를 보기"),
-      ("ERROR 1146 · doesn't exist", "표가 없어요. 볼륨 없이 지웠나요", "-v 이름:/var/lib/mysql")]
+      ("ERROR 1146 · doesn't exist", "표가 없어요. -v 없이 켰던 db를 지웠나요", "-v 이름:/var/lib/mysql")]
 o.append(p(f"position:absolute;left:96px;top:214px;font-size:24px;font-weight:700;color:{GRAY}", "이런 글이 보이면"))
 o.append(p(f"position:absolute;left:1240px;top:214px;font-size:24px;font-weight:700;color:{GRAY}", "이렇게 해요"))
 for i, (q, a_, c_) in enumerate(tr):
@@ -1325,7 +1331,7 @@ for i, (q, a_, c_) in enumerate(tr):
     o.append(p(f"position:absolute;left:96px;top:{y + 64}px;width:1100px;font-size:24px;color:{SUB}", e(a_), ra_))
     o.append(p(f"position:absolute;left:1240px;top:{y + 38}px;width:584px;font-size:26px;font-weight:700;color:{INK};white-space:nowrap", e(c_), ra_))
 o.append(f'<div style="position:absolute;left:96px;top:{262 + 6 * 118}px;width:1728px;height:1px;background:{LINE}"></div>')
-W("trouble", o, "오늘 만난 오류를 모았어요. 컨테이너가 바로 꺼지면 docker ps -a와 docker logs부터 봐요. 접속이 안 되면 서버가 준비됐는지, 비밀번호가 맞는지 차례로 봐요. 바꾼 비밀번호가 안 먹으면 볼륨에 예전 데이터가 남아 있는지 생각해요. SQL에서 화살표가 나오면 세미콜론을 치고, ERROR 번호 뒤의 설명과 near 뒤의 위치를 읽어요. 표가 사라졌다면 볼륨 없이 컨테이너를 지운 거예요.", ("trouble", "정리"))
+W("trouble", o, "오늘 만난 오류를 모았어요. 컨테이너가 바로 꺼지면 docker ps -a와 docker logs부터 봐요. 접속이 안 되면 서버가 준비됐는지, 비밀번호가 맞는지 차례로 봐요. 바꾼 비밀번호가 안 먹으면 볼륨에 예전 데이터가 남아 있는지 생각해요. SQL에서 화살표가 나오면 세미콜론을 치고, ERROR 번호 뒤의 설명과 near 뒤의 위치를 읽어요. 있던 표가 안 보이면 -v 없이 켰던 컨테이너를 지우고 새로 켰는지 봐요.", ("trouble", "정리"))
 
 o = frame("cheatsheet", "정리", "한 장 요약", INK)
 groups = [("켜고 들어가기", DK, [("-e MYSQL_ROOT_PASSWORD=…", "비밀번호 · 꼭"), ("-e MYSQL_DATABASE=cafe", "처음 만들 데이터베이스"), ("docker logs db", "port: 3306이면 준비 끝"), ("docker exec -it db mysql -u root -p cafe", "접속, 나올 땐 exit")]),
@@ -1351,7 +1357,7 @@ page = {sid: i + 1 for i, sid in enumerate(ORDER)}
 plist = [(DK, "MySQL 컨테이너 켜기", "공식 이미지, -e 환경 변수, logs, exec로 접속", "r-pull", "r-enter"),
          (MAG, "데이터베이스와 표 만들기", "CREATE DATABASE, USE, CREATE TABLE, DESCRIBE, INSERT, SELECT, DROP", "s-show", "s-drop"),
          (TEAL, "계정과 접속 방법", "root와 앱 계정, bash로 들어가기, -e로 한 문장만", "u-user", "u-one"),
-         (GR, "볼륨과 compose", "지우면 날아가는 표, /var/lib/mysql에 볼륨, compose.yaml", "v-gone", "cmp"),
+         (GR, "볼륨과 compose", "이름 없는 볼륨, /var/lib/mysql, compose.yaml", "v-gone", "cmp"),
          (RED, "자주 나는 오류", "비밀번호, 준비 중, 포트 겹침, SQL 실수, 볼륨 함정", "x-nopw", "x-trap"),
          (OR, "실제 상황 예제", "다음 날에도 남는 주문, SQL 파일로 메뉴 채우기", "e-day", "e-init")]
 o = frame("toc", "", "오늘의 순서", INK)
@@ -1366,7 +1372,7 @@ o.append(f'<div style="position:absolute;left:96px;top:{214 + 6 * 112}px;width:1
 o.append(p(f"position:absolute;left:96px;top:{214 + 6 * 112 + 34}px;font-size:26px;color:{SUB}", f"{page['why']}–{page['big']}쪽은 들어가기, {page['trouble']}–{page['cheatsheet']}쪽은 막힐 때와 한 장 요약이에요."))
 o = [x for x in o if 'id="eyebrow"' not in x]
 with open(os.path.join(OUT, "toc.html"), "w") as f:
-    f.write("\n".join(o) + f"\n<aside>{e('여섯 파트로 나눴어요. 1파트에서 MySQL을 컨테이너로 켜고 들어가요. 2파트에서 데이터베이스와 표를 직접 만들고, 넣고, 꺼내고, 지워요. 3파트에서 root와 앱 계정, 여러 접속 방법을 봐요. 4파트에서 컨테이너를 지우면 표가 날아가는 걸 보고 볼륨으로 지켜요. 5파트는 자주 나는 오류, 6파트에서 앞의 것을 섞은 예제 두 개를 풀어요.')}</aside>\n</section>\n")
+    f.write("\n".join(o) + f"\n<aside>{e('여섯 파트로 나눴어요. 1파트에서 MySQL을 컨테이너로 켜고 들어가요. 2파트에서 데이터베이스와 표를 직접 만들고, 넣고, 꺼내고, 지워요. 3파트에서 root와 앱 계정, 여러 접속 방법을 봐요. 4파트에서 컨테이너를 지웠다 켜면 표가 왜 안 보이는지 보고, 이름 있는 볼륨으로 지켜요. 5파트는 자주 나는 오류, 6파트에서 앞의 것을 섞은 예제 두 개를 풀어요.')}</aside>\n</section>\n")
 
 deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-12T00:00:00Z"}, "lists": "css", "title": "MySQL 컨테이너 실행하기", "order": ORDER,
         "sections": SECTIONS,

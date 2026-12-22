@@ -821,7 +821,7 @@ o.append(t.html())
 o.append(underline(2, t.sx(4, "Exited (0)"), t.sx(4, "Exited (0)") + t.sw("Exited (0)"), t.top(4) + t.lp - 2, GRAY))
 o.append(underline(3, t.sx(10, "Up Less"), t.sx(10, "Up Less") + t.sw("Up Less than a second"), t.top(10) + t.lp - 2, GR))
 o.append(caption("꺼져도 ps -a에 남아 있어요. 다시 켜면 안의 데이터도 그대로예요.", t.y + t.h + 26, 4, size=27))
-W("i-state", o, "stop, start, restart는 상태만 바꾸고, rm이 컨테이너를 지워요. 위 그림처럼 컨테이너는 켜짐과 꺼짐 사이를 오가요. docker stop으로 끄면 docker ps에서는 안 보이지만 ps -a에는 STATUS가 Exited로 남아 있어요. docker start로 다시 켜면 Up이 돼요. docker restart는 껐다가 바로 켜는 명령이에요. 설정을 바꾼 뒤에 다시 읽게 할 때 써요. 꺼졌다 켜져도 컨테이너 안에 만든 데이터는 그대로 있어요. 지우는 건 docker rm뿐이에요. rm으로 지운 컨테이너는 다시 켤 수 없고, 안의 데이터도 같이 사라져요." + REAL)
+W("i-state", o, "stop, start, restart는 상태만 바꾸고, rm이 컨테이너를 지워요. 위 그림처럼 컨테이너는 켜짐과 꺼짐 사이를 오가요. docker stop으로 끄면 docker ps에서는 안 보이지만 ps -a에는 STATUS가 Exited로 남아 있어요. docker start로 다시 켜면 Up이 돼요. docker restart는 껐다가 바로 켜는 명령이에요. 설정을 바꾼 뒤에 다시 읽게 할 때 써요. 꺼졌다 켜져도 컨테이너 안에 만든 데이터는 그대로 있어요. 지우는 건 docker rm뿐이에요. rm으로 지운 컨테이너는 다시 켤 수 없어요. 지금처럼 -v 없이 켠 my-pg라면 데이터베이스는 이름 없는 볼륨에 남고, 새로 켠 컨테이너는 그 볼륨을 쓰지 않아요." + REAL)
 
 o = frame("i-logs", EB2, "logs --tail은 마지막 몇 줄만, -f는 새 기록을 계속 보여 줘요", C2)
 lt = [short_log(l) for l in RA("logs-tail")]
@@ -1006,7 +1006,7 @@ sel0 = 10
 o.append(spot(3, x=t.x + 10, y=round(t.top(sel0 + 1) - 6), w=900, h=round(8 * t.lp + 12)))
 o.append(spot_off(4))
 o.append(caption("붕어빵(컨테이너)은 새로 찍었지만 보관함(pgdata)은 그대로라 상품 다섯 개가 다시 보여요.", t.y + t.h + 30, 4, size=28))
-W("v-keep", o, "볼륨을 붙이면 컨테이너를 지워도 상품이 남아요. 수업 명령에 -v pgdata:/var/lib/postgresql을 붙여 켰어요. 6강에서 본 것처럼 PostgreSQL 18은 데이터를 /var/lib/postgresql에 둬요. 그 자리에 pgdata 볼륨을 붙였어요. 상품 다섯 개를 넣은 뒤 stop과 rm으로 컨테이너를 지웠어요. 같은 -v로 새 컨테이너를 켜고 SELECT를 하면 상품 다섯 개가 그대로 나와요. 붕어빵은 새로 찍었지만 보관함은 그대로 있어서 그래요. 볼륨 없이 지우면 shop_demo 데이터베이스도 같이 사라져요." + REAL)
+W("v-keep", o, "볼륨을 붙이면 컨테이너를 지워도 상품이 남아요. 수업 명령에 -v pgdata:/var/lib/postgresql을 붙여 켰어요. 6강에서 본 것처럼 PostgreSQL 18은 데이터를 /var/lib/postgresql에 둬요. 그 자리에 pgdata 볼륨을 붙였어요. 상품 다섯 개를 넣은 뒤 stop과 rm으로 컨테이너를 지웠어요. 같은 -v로 새 컨테이너를 켜고 SELECT를 하면 상품 다섯 개가 그대로 나와요. 붕어빵은 새로 찍었지만 보관함은 그대로 있어서 그래요. -v 없이 켰다면 shop_demo는 이름 없는 볼륨에 남아요. 새로 켠 my-pg는 새 볼륨을 받아서 상품을 못 찾아요." + REAL)
 
 o = frame("v-rm", EB4, "쓰고 있는 볼륨은 지울 수 없어요", C4)
 rows = [("$", P_KS, C("v-rm-used"))] + out_rows("v-rm-used", rew=110) + [("o", ""), ("d", "… docker stop my-pg, docker rm my-pg 뒤"), ("$", P_KS, C("v-rm"))] + out_rows("v-rm") + [("$", P_KS, C("v-ls2"))] + out_rows("v-ls2")

@@ -16,7 +16,7 @@
 - `docker exec -it db mysql -u root -p`로 들어가서 SQL을 치고 `exit`로 나와요.
 - `CREATE DATABASE`, `USE`, `CREATE TABLE`, `SHOW TABLES`, `DESCRIBE`, `INSERT`, `SELECT`, `DROP`으로 데이터베이스와 표를 만들고, 보고, 지워요.
 - 관리자 root와 `MYSQL_USER`로 만든 앱 계정이 어떻게 다른지 말해요.
-- 컨테이너를 지우면 표가 왜 사라지는지 말하고, `-v cafe-data:/var/lib/mysql`로 지켜요.
+- 컨테이너를 지웠다 켜면 표가 왜 안 보이는지 말하고, `-v cafe-data:/var/lib/mysql`로 같은 표를 다시 열어요.
 - 긴 `docker run`을 `compose.yaml`로 옮기고 `docker compose up -d`, `down`으로 켜고 꺼요.
 - 비밀번호 빠짐, 너무 빨리 접속, 3306 포트 겹침, SQL 실수, 볼륨이 남아 바뀌지 않는 비밀번호를 오류 메시지로 찾아 고쳐요.
 
@@ -39,7 +39,7 @@ Docker Desktop을 켜 두고 따라 쳐요. 터미널은 macOS 터미널이나 W
 | 1. MySQL 컨테이너 켜기 | 5–9 | `mysql:8.4` 받기, `docker run`, `-e` 환경 변수, `docker logs`, `docker exec -it db mysql` |
 | 2. 데이터베이스와 표 만들기 | 10–16 | `SHOW DATABASES`, `CREATE DATABASE`와 `USE`, `CREATE TABLE`, `SHOW TABLES`와 `DESCRIBE`, `INSERT`, `SELECT`, `DROP` |
 | 3. 계정과 접속 방법 | 17–19 | root와 앱 계정, bash로 먼저 들어가기, `-e`로 한 문장만 실행 |
-| 4. 볼륨과 compose | 20–25 | 지우면 사라지는 표, `/var/lib/mysql`, 이름 있는 볼륨, `compose.yaml`, `docker compose exec`, nginx와 비교 |
+| 4. 볼륨과 compose | 20–25 | 다시 켜면 안 보이는 표, `/var/lib/mysql`, 이름 없는 볼륨, 이름 있는 볼륨, `compose.yaml`, `docker compose exec`, nginx와 비교 |
 | 5. 자주 나는 오류 | 26–31 | 비밀번호 빠짐, 너무 빨리 접속, 비밀번호 틀림, 3306 겹침, SQL 실수, 볼륨이 남은 함정 |
 | 6. 실제 상황 예제 | 32–33 | 다음 날에도 남는 주문, SQL 파일로 메뉴 표 채우기 |
 | 정리 | 34–35 | 막힐 때, 한 장 요약 |
@@ -56,7 +56,7 @@ mysql:8.4 컨테이너 (이름 db)
     └── mysql, sys …  (MySQL이 스스로 쓰는 것)
 ```
 
-표는 컨테이너 안 `/var/lib/mysql` 폴더에 파일로 저장돼요. 이 폴더에 이름 있는 볼륨을 붙여야 컨테이너를 지워도 표가 남아요.
+표는 컨테이너 안 `/var/lib/mysql` 폴더에 파일로 저장돼요. `-v`를 안 붙이면 mysql 이미지가 이 자리에 이름 없는 볼륨을 만들어 붙여요. 이름 있는 볼륨을 붙여야 컨테이너를 지웠다 켜도 같은 표를 다시 열어요.
 
 ### -e 환경 변수
 
@@ -154,7 +154,7 @@ exit
 
 ### 3. 앱 계정과 여러 접속 방법
 
-db를 지우고 `-e` 두 개를 더해 다시 켜요. 이때 2번에서 만든 표가 사라져요. 왜 그런지는 4번에서 봐요.
+db를 지우고 `-e` 두 개를 더해 다시 켜요. 이때 2번에서 만든 표가 안 보여요. 왜 그런지는 4번에서 봐요.
 
 ```bash
 docker stop db
@@ -173,11 +173,7 @@ CREATE DATABASE shop;
 exit
 ```
 
-```
-ERROR 1044 (42000): Access denied for user 'cafe'@'%' to database 'shop'
-```
-
-cafe 계정에는 cafe 데이터베이스만 보이고, 새 데이터베이스는 못 만들어요. 앱에는 root 대신 이 계정을 줘요.
+cafe 계정에는 cafe 데이터베이스만 보여요. `CREATE DATABASE shop;`은 `ERROR 1044 (42000): Access denied for user 'cafe'@'%' to database 'shop'`으로 막혀요. 앱에는 root 대신 이 계정을 줘요.
 
 ```bash
 docker exec -it db bash
@@ -190,11 +186,7 @@ mysql -u root -p cafe
 docker exec db mysql -u root -pcafe1234 cafe -e "SHOW TABLES;"
 ```
 
-```
-Tables_in_cafe
-orders
-mysql: [Warning] Using a password on the command line interface can be insecure.
-```
+표 이름 `orders`와 함께 `[Warning] Using a password on the command line interface can be insecure.`가 나와요.
 
 ### 4. 지워도 남게 볼륨 붙이기
 
@@ -210,7 +202,13 @@ mysql> SELECT * FROM orders;
 ERROR 1146 (42S02): Table 'cafe.orders' doesn't exist
 ```
 
-볼륨 없이 켠 컨테이너를 지우면 `/var/lib/mysql`이 같이 지워져요. 이번에는 이름 있는 볼륨을 붙여요.
+orders 표가 없대요. 앞에서 넣은 주문은 정말 지워졌을까요? 지워지지 않았어요. 새로 켠 db가 못 찾는 거예요.
+
+- `mysql:8.4` 이미지는 `-v`를 안 붙여도 `/var/lib/mysql` 자리에 이름 없는 볼륨을 만들어 붙여요(공식 이미지의 Dockerfile, 2026-12-22 확인). 2강의 nginx 이미지에는 이 설정이 없어서, 안에서 고친 파일이 컨테이너와 같이 지워졌어요.
+- `docker rm`은 컨테이너만 지워요. 표와 주문은 볼륨에 남아 있어요.
+- 새로 켠 db는 새 볼륨을 받아요. 그래서 예전 표가 안 보여요.
+
+이번에는 이름 있는 볼륨을 붙여요.
 
 ```bash
 docker stop db
@@ -218,12 +216,24 @@ docker rm db
 docker run -d --name db -e MYSQL_ROOT_PASSWORD=cafe1234 -e MYSQL_DATABASE=cafe -p 3306:3306 -v cafe-data:/var/lib/mysql mysql:8.4
 ```
 
-10초쯤 기다렸다가 들어가서 2번처럼 orders 표를 만들고 `(1, 'latte', 2)`를 넣어요. 그다음 지우고 같은 명령으로 다시 켜요.
+10초쯤 기다렸다가 들어가서 2번처럼 orders 표를 만들고 `(1, 'latte', 2)`를 넣어요. 그다음 지우고 볼륨 목록을 봐요.
 
 ```bash
 docker stop db
 docker rm db
 docker volume ls
+```
+
+```
+DRIVER    VOLUME NAME
+local     92628abe6013a6625188bddb8a2fc5912a8d5b14d0e818eea83a71d84142cecb
+local     332072dcbc8da0c324da55f8d40acdae2b5fc620b481a400e4fc13ce17b79fa6
+local     cafe-data
+```
+
+긴 이름은 `-v` 없이 켰던 컨테이너가 남긴 볼륨이에요. 이름과 개수는 내 화면과 달라요. 같은 명령으로 다시 켜요.
+
+```bash
 docker run -d --name db -e MYSQL_ROOT_PASSWORD=cafe1234 -e MYSQL_DATABASE=cafe -p 3306:3306 -v cafe-data:/var/lib/mysql mysql:8.4
 docker exec -it db mysql -u root -p cafe
 ```
@@ -236,7 +246,7 @@ docker rm db
 docker volume rm cafe-data
 ```
 
-`docker volume ls`에 긴 이름의 볼륨이 보이면 볼륨 없이 켰던 컨테이너가 남긴 것이에요. `docker volume rm 이름`으로 지워도 돼요.
+긴 이름의 볼륨에도 앞에서 넣은 주문과 계정이 들어 있어요. 남기면 안 되는 데이터는 `docker volume rm 볼륨이름`으로 볼륨까지 지워요. 지운 볼륨은 되돌릴 수 없어요.
 
 ### 5. compose로 옮기기
 
@@ -337,7 +347,7 @@ logs에 `running /docker-entrypoint-initdb.d/menu.sql`이 보이고, `SELECT * F
 | `Bind for 0.0.0.0:3306 failed: port is already allocated` | 다른 컨테이너나 직접 설치한 MySQL이 3306을 써요 | `docker ps`로 찾아 끄거나 `-p 3307:3306` |
 | `mysql>` 대신 `->`가 나와요 | 끝의 `;`가 빠졌어요 | `;`를 치고 Enter |
 | `ERROR 1064 (42000): You have an error in your SQL syntax` | 철자나 문법이 틀렸어요(`order`는 SQL 낱말) | `near` 뒤에 적힌 곳 근처를 고쳐요 |
-| `ERROR 1146 (42S02): Table 'cafe.orders' doesn't exist` | 표가 없어요. 볼륨 없이 컨테이너를 지웠을 수도 있어요 | `SHOW TABLES;`로 보고, 지켜야 하면 볼륨을 붙여요 |
+| `ERROR 1146 (42S02): Table 'cafe.orders' doesn't exist` | 이 데이터베이스에 표가 없어요. `-v` 없이 켰던 컨테이너를 지우고 다시 켰을 수도 있어요 | `SHOW TABLES;`로 봐요. 예전 표는 `docker volume ls`의 긴 이름 볼륨에 남아 있어요. 다음부터 이름 있는 볼륨을 붙여요 |
 | `ERROR 1044 (42000): Access denied for user 'cafe'@'%' to database 'shop'` | 앱 계정은 cafe만 쓸 수 있어요 | 새 데이터베이스는 root로 만들어요 |
 | `ERROR 1062`, `ERROR 1366` | 같은 기본 키, 타입이 다른 값(32에서 봤어요) | id를 바꾸거나 타입에 맞는 값을 넣어요 |
 | `menu.sql`이 실행되지 않아요 | 볼륨에 데이터가 있어서 처음 준비를 건너뛰었어요 | `docker compose down -v` 뒤 `up -d` (연습할 때만) |
@@ -377,8 +387,6 @@ node ../tools/export.js slides docker-mysql-slides.pdf
 ```
 
 출력은 Docker 29.9.2, Compose v5.6.1, MySQL 8.4.13에서 `/home/kim`을 두고 실행한 결과예요.
-
-범위: `mysql:8.4`, `-e` 환경 변수 네 개, 처음 준비와 `port: 3306`, `docker exec -it db mysql -u root -p`와 bash, `-e "SQL"`, `-p비밀번호` 경고, root와 앱 계정, `SHOW DATABASES` `CREATE DATABASE` `USE` `SHOW TABLES` `CREATE TABLE` `DESCRIBE` `INSERT` `SELECT` `DROP TABLE` `DROP DATABASE`, `/var/lib/mysql`과 이름 있는 볼륨, 이름 없는 볼륨, `compose.yaml`의 `environment`와 맨 아래 `volumes:`, `docker compose exec`, `down -v`, `/docker-entrypoint-initdb.d`를 다뤄요. `WHERE`는 4강에서 읽은 것으로 두고, `UPDATE`, `DELETE`, JOIN, 인덱스, 트랜잭션, `CREATE USER`와 `GRANT`, `mysqldump` 백업, 파이썬에서 접속하기, GUI 도구는 다루지 않아요. PostgreSQL은 6강에서 다뤄요.
 
 </details>
 
