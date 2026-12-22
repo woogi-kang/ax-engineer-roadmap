@@ -70,7 +70,7 @@ export function classNamesIn(code) {
 }
 
 /** 슬라이드 HTML에서 화면에 보이는 글자만 남겨요. 글자마다 색을 입힌 코드도 한 줄로 이어져요. */
-const plain = (html) => html.replace(/<\/(?:p|div|td|li)>|<br\s*\/?>/g, "\n").replace(/<[^>]*>/g, "")
+const plain = (html) => [...html.replace(/<\/(?:p|div|td|li)>|<br\s*\/?>/g, "\n").matchAll(/(?:^|>)([^<]*)/g)].map((m) => m[1]).join("")
   .replace(/&#(\d+);/g, (_, code) => (code === "160" ? " " : String.fromCodePoint(code))).replace(/&(lt|gt|quot|amp);/g, (_, name) => ({ lt: "<", gt: ">", quot: '"', amp: "&" })[name]);
 
 /** Tailwind를 쓰는 강의의 교안, 슬라이드, 확인 문제, 실습 칸이에요. */
