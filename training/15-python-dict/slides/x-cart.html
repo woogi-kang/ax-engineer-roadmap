@@ -21,5 +21,5 @@
 <p data-build-in="fly order 2" data-from="tm2-v" style="position:absolute;left:1500px;top:796px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;font-weight:700;color:#1D2330;white-space:pre">6500</p>
 <p data-build-in="rise order 2" style="position:absolute;left:1590px;top:796px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;font-weight:700;color:#1D2330;white-space:pre">× 3 = 19,500</p>
 <p id="caption" data-build-in="rise order 3" style="position:absolute;left:96px;top:950px;width:1728px;font-size:32px;font-weight:700;line-height:1.4;color:#1D2330">가격이 바뀌면 메뉴판 한 곳만 고치면 돼요.</p>
-<aside>가게에서는 메뉴판과 주문을 따로 둬요. menu는 메뉴 이름으로 가격을 찾는 딕셔너리, cart는 메뉴 이름으로 수량을 찾는 딕셔너리예요. for로 cart의 items()를 돌면서, 메뉴 이름 name으로 menu[name]을 꺼내면 가격이 나와요. 가격과 수량을 곱해 줄마다 찍고 total에 쌓아요. 가격이 바뀌면 메뉴판 한 곳만 고치면 돼요. 출력은 실제로 실행한 결과예요.</aside>
+<aside>가게에서는 메뉴판과 주문을 따로 둬요. menu는 메뉴 이름으로 가격을 찾는 딕셔너리, cart는 메뉴 이름으로 수량을 찾는 딕셔너리예요. for로 cart의 items()를 돌면서, 메뉴 이름 name으로 menu[name]을 꺼내면 가격이 나와요. 메뉴판에 없는 메뉴가 들어오면 KeyError로 멈춰서, 가격이 빠진 걸 바로 알 수 있어요. 가격과 수량을 곱해 줄마다 찍고 total에 쌓아요. 가격이 바뀌면 메뉴판 한 곳만 고치면 돼요. 출력은 실제로 실행한 결과예요.</aside>
 </section>

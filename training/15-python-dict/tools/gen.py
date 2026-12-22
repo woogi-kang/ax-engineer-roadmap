@@ -358,13 +358,13 @@ for idx, ln, txt, y, col in labels:
     o.append(tick(mid, y + 2, mid, CT + 6, col, order, 3, dot=False))
 o.append(underline(1, cx(8), cx(16), CT + 50, K1, 4))
 o.append(underline(1, cx(18), cx(22), CT + 50, K1, 4))
-outs_tags = [(1, "dict는 dictionary(사전)의 줄임말"), (2, "키: 값 쌍이 3개"), (3, "빈 딕셔너리"), (4, "쌍이 0개")]
+outs_tags = [(0, "넣은 순서대로 나와요"), (1, "dict는 dictionary(사전)의 줄임말"), (2, "키: 값 쌍이 3개"), (3, "빈 딕셔너리"), (4, "쌍이 0개")]
 for j, t in outs_tags:
     o.append(tag(lx(CL, cm["out"][j]) + 40, oy(cm, CT, j), t, K1, 3, 26))
 for i, (k, v) in enumerate(M0):
     o.append(locker(f"mk{i}", k, v, 1380, 360 + i * 190, 444, 170, K1, K1BG, fs=44, kfs=28, attrs=bi("rise", 4)))
 o.append(name_label("menu", 1380, 310, K1, 4))
-W("d-make", o, "딕셔너리는 중괄호 안에 키: 값을 적고, 쌍과 쌍 사이를 쉼표로 이어요. 메뉴 이름이 키, 가격이 값이에요. 키와 값 사이에는 콜론을 적어요. print로 찍으면 적은 순서대로 나와요. type은 dict라고 알려 주는데, dictionary(사전)의 줄임말이에요. 사전에서 단어를 찾으면 뜻이 나오듯 키로 값을 찾아요. len은 쌍의 개수라 3이에요. 빈 중괄호는 빈 딕셔너리예요. 출력은 실제로 실행한 결과예요.")
+W("d-make", o, "딕셔너리는 중괄호 안에 키: 값을 적고, 쌍과 쌍 사이를 쉼표로 이어요. 메뉴 이름이 키, 가격이 값이에요. 키와 값 사이에는 콜론을 적어요. print로 찍거나 for로 꺼내면 넣은 순서대로 나와요. 파이썬 3.7부터 정해진 규칙이고, 값을 고쳐도 자리는 그대로예요. type은 dict라고 알려 주는데, dictionary(사전)의 줄임말이에요. 사전에서 단어를 찾으면 뜻이 나오듯 키로 값을 찾아요. len은 쌍의 개수라 3이에요. 빈 중괄호는 빈 딕셔너리예요. 출력은 실제로 실행한 결과예요.")
 
 # --- d-key: the value leaves its locker and lands in the output ---
 o = [sec("d-key")] + head(EB1, "대괄호에 키를 넣어 꺼내요", K1)
@@ -398,7 +398,7 @@ o.append(at(96, 830, mono('menu.get("tea", 0)', 34, GR), bi("rise", 5)))
 o.append(at(560, 830, mono("0", 34, GR), bi("rise", 5)))
 o.append(at(1060, 836, p(f"font-size:30px;font-weight:700;color:{INK}", "0을 받고 다음 줄로 넘어가요"), bi("rise", 5)))
 o.append(box(5, 80, 818, 1560, 84, GR, 4, 12))
-W("d-get", o, "get은 없는 키를 물어도 오류 없이 답해요. 키가 있으면 값을 돌려주고, 없으면 None을 돌려줘요. None은 값이 없다는 뜻의 파이썬 값이에요. 괄호 안에 쉼표 뒤로 값을 하나 더 적으면, 키가 없을 때 None 대신 그 값을 돌려줘요. 가격이나 개수처럼 숫자를 다룰 때는 0을 많이 적어요. 대괄호로 꺼내면 셀이 오류에서 멈추지만, get은 다음 줄로 넘어가요. 키가 꼭 있어야 하는 곳은 대괄호, 없을 수도 있는 곳은 get을 써요. 출력은 실제로 실행한 결과예요.")
+W("d-get", o, "get은 없는 키를 물어도 오류 없이 답해요. 키가 있으면 값을 돌려주고, 없으면 None을 돌려줘요. None은 값이 없다는 뜻의 파이썬 값이에요. 괄호 안에 쉼표 뒤로 값을 하나 더 적으면, 키가 없을 때 None 대신 그 값을 돌려줘요. 개수처럼 없으면 0으로 봐도 되는 값에는 0을 적어요. 대괄호로 꺼내면 셀이 오류에서 멈추지만, get은 다음 줄로 넘어가요. 메뉴 가격처럼 꼭 있어야 하는 값은 대괄호, 없어도 되는 값은 get으로 꺼내요. 출력은 실제로 실행한 결과예요.")
 
 # --- d-short: get beside the long original (read only) ---
 o = [sec("d-short")] + head(EB1, "get은 긴 코드를 한 줄로 줄인 거예요", K1)
@@ -558,7 +558,7 @@ for k, (nm, v) in enumerate([("name", '"coffee"'), ("price", "4500")]):
     o.append(f'<div id="f-v{k}" data-build-in="fly order 2" data-from="f-pair" style="position:absolute;left:{bx_}px;top:420px;width:340px;height:180px;background:{CARD};border:3px solid {K3};border-radius:20px;overflow:hidden;display:flex;flex-direction:column">'
              + p(f"height:58px;flex:none;background:{K3};color:#FFFFFF;font-family:{MONO};font-size:28px;font-weight:700;line-height:58px;padding:0 22px", nm)
              + '<div style="flex:1;display:flex;align-items:center;justify-content:center">' + p(f"font-family:{MONO};font-size:44px;font-weight:700;color:{INK}", e(v)) + '</div></div>')
-W("d-for", o, "for 뒤에 변수를 두 개 적고 items()를 넣으면 키와 값을 한 쌍씩 꺼내요. 딕셔너리를 for에 그대로 넣으면 키만 하나씩 나와요. items()의 값 하나는 (키, 값) 튜플이라서 name과 price에 나눠 담겨요. 2강에서 for menu, price, qty in orders:로 튜플을 나눠 담은 것과 같은 모양이에요. 출력의 칸 맞추기와 콤마는 2강의 1파트 f-string이에요. 출력은 실제로 실행한 결과예요.")
+W("d-for", o, "for 뒤에 변수를 두 개 적고 items()를 넣으면 키와 값을 한 쌍씩 꺼내요. 딕셔너리를 for에 그대로 넣으면 키만 하나씩 나와요. 그래서 items()를 빼고 for name, price in menu:로 적으면 글자 키 하나를 둘로 쪼개려다 ValueError가 나요. items()의 값 하나는 (키, 값) 튜플이라서 name과 price에 나눠 담겨요. 2강에서 for menu, price, qty in orders:로 튜플을 나눠 담은 것과 같은 모양이에요. 출력의 칸 맞추기와 콤마는 2강의 1파트 f-string이에요. 출력은 실제로 실행한 결과예요.")
 
 o = [sec("d-calc")] + head(EB3, "values()에도 sum, max, in을 써요", K3)
 cc = {"id": "c-c", "lines": ["print(sum(menu.values()))", "print(max(menu.values()))", "print(5000 in menu.values())", "print(sorted(menu))"], "n": 6,
@@ -578,21 +578,22 @@ o.append(at(800, 812, mono("sum(menu.values())", 34, K3), bi("rise", 5)))
 o.append(at(1300, 818, p(f"font-size:30px;font-weight:700;color:{INK}", "둘 다 16000"), bi("rise", 5)))
 W("d-calc", o, "values()로 모은 값에는 2강에서 리스트에 쓴 sum, max를 그대로 써요. 메뉴 가격을 모두 더하면 16000, 가장 비싼 값은 6500이에요. 2파트에서 in은 키만 본다고 했어요. 값에서 찾으려면 values()에 in을 써요. sorted에 딕셔너리를 그대로 넣으면 키만 abc 순으로 정렬한 리스트가 나와요. 딕셔너리 자체는 바뀌지 않아요. 출력은 실제로 실행한 결과예요.")
 
-o = [sec("d-getuse")] + head(EB3, "get은 없을 수도 있는 키에 써요", K3)
+o = [sec("d-getuse")] + head(EB3, "get은 없어도 되는 값에 써요", K3)
 cu1 = {"id": "c-u1", "lines": ['settings = {"name": "kim"}', 'print(settings.get("name", "guest"))', 'print(settings.get("lang", "ko"))', 'print(settings.get("theme", "light"))', "print(settings)"], "n": 7,
        "out": ["kim", "ko", "light", "{'name': 'kim'}"]}
-cu2 = {"id": "c-u2", "lines": ['cart = {"coffee": 2, "tea": 1}', "total = 0", "for name, qty in cart.items():", "    price = menu.get(name, 0)", "    print(name, qty, price * qty)", "    total += price * qty", 'print("합계:", total)'], "n": 8,
-       "out": ["coffee 2 9000", "tea 1 0", "합계: 9000"]}
+cu2 = {"id": "c-u2", "lines": ['cart = {"coffee": 2, "tea": 1}', "total = 0", "for name, qty in cart.items():", "    price = menu.get(name, 0)", "    print(name, name in menu, price * qty)", "    total += price * qty", 'print("합계:", total)'], "n": 8,
+       "out": ["coffee True 9000", "tea False 0", "합계: 9000"]}
 o += cell(cu1, 96, 200, 800)
 o.append(tag(lx(96, "light") + 40, oy(cu1, 200, 1), "lang이 없어서 기본값", K3, 1, 26))
 o.append(tag(lx(96, "{'name': 'kim'}") + 40, oy(cu1, 200, 3), "settings는 그대로예요", K3, 1, 26))
-o += cell(cu2, 960, 200, 864, sel=True, attrs=bi("rise", 2))
-o.append(tag(lx(960, "coffee 2 9000") + 40, oy(cu2, 200, 1), "메뉴판에 없으면 0원", K3, 2, 26))
+o += cell(cu2, 940, 200, 864, sel=True, attrs=bi("rise", 2))
+o.append(tag(lx(940, "coffee True 9000") + 40, oy(cu2, 200, 1), "메뉴판에 없는데 0원으로 지나가요", RED, 2, 26))
 o.append(hair(96, 760, 1728))
-HIT = f"background:#FBE7B5;border-radius:6px;color:{OR}"
-o.append(fix(96, 800, "price = menu[name]", "price = menu.get(name, 0)", 3, 32, "tea에서 KeyError로 멈추지 않아요",
-             good_html=f'price = menu<span{MARK(4)} style="{HIT}">.get(</span>name<span{MARK(4)} style="{HIT}">, 0)</span>'))
-W("d-getuse", o, "get은 키가 없을 수도 있는 곳에 써요. 첫째는 설정값이에요. 사용자가 이름만 적고 언어와 테마는 적지 않았으면, get의 두 번째 값으로 정해 둔 기본값을 써요. get은 꺼내기만 해서 settings는 바뀌지 않아요. 둘째는 장바구니예요. 메뉴판에 없는 tea가 들어와도 menu.get(name, 0)은 0을 줘서 for가 끝까지 돌아요. menu[name]으로 꺼냈다면 tea에서 KeyError가 나고 셀이 멈춰요. 출력은 실제로 실행한 결과예요.")
+for k, (code, why, note_) in enumerate([('settings.get("lang", "ko")', "없어도 되는 값", "정해 둔 값으로 채우고 계속해요"), ("menu[name]", "꼭 있어야 하는 값", "빠지면 KeyError로 멈춰서 바로 알 수 있어요")]):
+    o.append(f'<div{bi("rise", k + 3)} style="position:absolute;left:96px;top:{800 + k * 84}px;width:1728px;height:64px;display:flex;flex-direction:row;align-items:center">'
+             + p(f"width:300px;flex:none;font-size:30px;font-weight:700;color:{K3}", why) + f'<div style="width:560px;flex:none;display:flex">' + mono(code, 32, INK, K3BG) + '</div>'
+             + p(f"font-size:28px;font-weight:700;color:{SUB}", note_) + '</div>')
+W("d-getuse", o, "get은 없어도 되는 값에 쓰고, 꼭 있어야 하는 값은 대괄호로 꺼내요. 왼쪽은 설정값이에요. 사용자가 이름만 적고 언어와 테마는 적지 않았으면, get의 두 번째 값으로 정해 둔 기본값을 써요. get은 꺼내기만 해서 settings는 바뀌지 않아요. 오른쪽은 장바구니예요. tea는 메뉴판에 없어서 name in menu가 False예요. 그런데 menu.get(name, 0)이 0을 줘서 오류 없이 0원으로 더해져요. 가격을 빠뜨린 걸 모른 채 합계가 모자라게 나와요. 가격처럼 꼭 있어야 하는 값은 menu[name]으로 꺼내요. 그러면 tea에서 KeyError가 나서 메뉴판에 빠진 메뉴를 바로 알 수 있어요. 출력은 실제로 실행한 결과예요.")
 
 o = [sec("d-count")] + head(EB3, "get으로 개수를 세요", K3)
 cq = {"id": "c-q1", "lines": ['words = "coffee latte coffee cake coffee latte".split()', "count = {}", "for w in words:", "    count[w] = count.get(w, 0) + 1", "print(count)", 'print(count["coffee"])'], "n": 9,
@@ -740,10 +741,10 @@ o.append(shake(3, "e2-o"))
 o.append(spot_off(4))
 W("x-err", o, "오류 마지막 줄의 KeyError 뒤에는 찾던 키가 나와요. scores[0]은 리스트처럼 번호로 꺼낸 경우예요. 딕셔너리에는 번호가 없어서 0이라는 키를 찾다가 KeyError가 나요. scores[\"Lee\"]는 대문자 L로 적어서 lee와 다른 키예요. orders[\"menu\"]는 리스트에 키를 넣은 경우예요. orders는 바깥이 리스트라 번호부터 적고, 그다음에 키를 적어요. scores와 orders는 4파트에서 만든 것을 그대로 써서 셀 번호가 이어져요. 출력은 실제로 실행한 결과예요.")
 
-RECEIPT = ['print("=" * 33)', "print(f\"{'우리 카페':^31}\")", "print(f\"{'2026-11-03  14:30':^33}\")", 'print("=" * 33)', "print(f\"{'메뉴명':<7}{'단가':>6}{'수량':>3}{'금액':>8}\")", 'print("-" * 33)',
+RECEIPT = ['print("=" * 33)', "print(f\"{'우리 카페':^29}\")", "print(f\"{'2026-11-03  14:30':^33}\")", 'print("=" * 33)', "print(f\"{'메뉴명':<7}{'단가':>6}{'수량':>3}{'금액':>8}\")", 'print("-" * 33)',
            "total = 0", "count = 0", "for order in orders:", '    amount = order["price"] * order["qty"]', "    print(f\"{order['menu']:<10}{order['price']:>8,}{order['qty']:>5}{amount:>10,}\")",
            "    total += amount", '    count += order["qty"]', 'print("-" * 33)', "print(f\"{'수량':<6}{count:>15}\")", "print(f\"{'합계':<6}{total:>25,}\")", 'print("=" * 33)', "print(f\"{'감사합니다':^28}\")"]
-RC_OUT = ["=================================", "             우리 카페             ", "        2026-11-03  14:30        ", "=================================", "메뉴명        단가 수량      금액",
+RC_OUT = ["=================================", "            우리 카페            ", "        2026-11-03  14:30        ", "=================================", "메뉴명        단가 수량      금액",
           "---------------------------------", "coffee       4,500    2     9,000", "latte        5,000    1     5,000", "cake         6,500    3    19,500", "---------------------------------",
           "수량                  6", "합계                       33,500", "=================================", "           감사합니다            "]
 o = [sec("x-receipt")] + head(EB5, "우리 카페 영수증을 딕셔너리로 다시 찍어요", K5)
@@ -774,7 +775,7 @@ for i, (k, pr, q, src) in enumerate([("coffee", 4500, 2, "tm0-v"), ("cake", 6500
     o.append(p(f"position:absolute;left:1500px;top:{y}px;font-family:{MONO};font-size:30px;font-weight:700;color:{INK};white-space:pre", f"{pr}", f' data-build-in="fly order {i + 1}" data-from="{src}"'))
     o.append(p(f"position:absolute;left:1590px;top:{y}px;font-family:{MONO};font-size:30px;font-weight:700;color:{INK};white-space:pre", f"× {q} = {pr * q:,}", bi("rise", i + 1)))
 o.append(caption("가격이 바뀌면 메뉴판 한 곳만 고치면 돼요.", 950, 3))
-W("x-cart", o, "가게에서는 메뉴판과 주문을 따로 둬요. menu는 메뉴 이름으로 가격을 찾는 딕셔너리, cart는 메뉴 이름으로 수량을 찾는 딕셔너리예요. for로 cart의 items()를 돌면서, 메뉴 이름 name으로 menu[name]을 꺼내면 가격이 나와요. 가격과 수량을 곱해 줄마다 찍고 total에 쌓아요. 가격이 바뀌면 메뉴판 한 곳만 고치면 돼요. 출력은 실제로 실행한 결과예요.")
+W("x-cart", o, "가게에서는 메뉴판과 주문을 따로 둬요. menu는 메뉴 이름으로 가격을 찾는 딕셔너리, cart는 메뉴 이름으로 수량을 찾는 딕셔너리예요. for로 cart의 items()를 돌면서, 메뉴 이름 name으로 menu[name]을 꺼내면 가격이 나와요. 메뉴판에 없는 메뉴가 들어오면 KeyError로 멈춰서, 가격이 빠진 걸 바로 알 수 있어요. 가격과 수량을 곱해 줄마다 찍고 total에 쌓아요. 가격이 바뀌면 메뉴판 한 곳만 고치면 돼요. 출력은 실제로 실행한 결과예요.")
 
 o = [sec("x-sold")] + head(EB5, "주문 목록에서 메뉴별로 몇 개 팔렸는지 세요", K5)
 csd = {"id": "c-sd", "lines": ['orders = [{"menu": "coffee", "qty": 2},', '          {"menu": "latte", "qty": 1},', '          {"menu": "coffee", "qty": 1},', '          {"menu": "cake", "qty": 2},', '          {"menu": "latte", "qty": 3}]',
@@ -802,7 +803,7 @@ W("x-sold", o, "주문이 몇 번 들어왔든 sold[이름] = sold.get(이름, 0
 # wrap up
 # =====================================================================
 o = [sec("trouble")] + head("정리", "막히면 오류의 마지막 줄을 봐요", RED)
-tr = [("KeyError: 'tea'", "없는 키를 꺼냈어요", 'menu.get("tea", 0)'),
+tr = [("KeyError: 'tea'", "없는 키를 꺼냈어요", "철자 확인, 없어도 되면 get"),
       ("KeyError: 0", "딕셔너리에서 번호로 꺼냈어요", 'menu["coffee"]'),
       ("KeyError: 'Latte'", "키의 대문자와 소문자가 달라요", 'menu["latte"]'),
       ("TypeError: list indices must be integers ...", "리스트에 키를 넣었어요", 'orders[0]["menu"]'),
@@ -821,10 +822,10 @@ for i, (q, a_, cmd) in enumerate(tr):
              + p(f"flex:1;{'font-family:' + MONO + ';' if cmd.isascii() else ''}font-size:26px;font-weight:700;color:{GR};white-space:pre", e(cmd)) + '</div>')
 o.append('</div>')
 o.append(caption("오류가 안 나도 결과가 이상하면 키가 겹치지 않았는지 봐요.", 950, 2))
-W("trouble", o, "1번부터 3번은 모두 KeyError예요. 오류 마지막 줄의 KeyError 뒤에 찾던 키가 나와서, 어떤 키가 없는지 바로 알 수 있어요. 없을 수도 있는 키는 get으로 꺼내요. 4번은 바깥이 리스트인데 키부터 적은 경우예요. 5번과 6번은 오류는 안 나지만 결과가 생각과 다른 경우예요. 같은 키를 두 번 넣으면 마지막 값만 남고, in은 값이 아니라 키를 봐요. 오류 메시지는 hello-uv 커널에서 실제로 실행한 결과예요.", ("trouble", "정리"))
+W("trouble", o, "1번부터 3번은 모두 KeyError예요. 오류 마지막 줄의 KeyError 뒤에 찾던 키가 나와서, 어떤 키가 없는지 바로 알 수 있어요. 먼저 철자를 보고, 메뉴판에서 빠졌으면 키를 넣어요. 없어도 되는 값만 get으로 꺼내요. 4번은 바깥이 리스트인데 키부터 적은 경우예요. 5번과 6번은 오류는 안 나지만 결과가 생각과 다른 경우예요. 같은 키를 두 번 넣으면 마지막 값만 남고, in은 값이 아니라 키를 봐요. 오류 메시지는 hello-uv 커널에서 실제로 실행한 결과예요.", ("trouble", "정리"))
 
 o = [sec("cheatsheet")] + head("정리", "이럴 땐 이렇게 써요", RED)
-cheat = [("값을 이름으로 담기", '{"latte": 5000}'), ("이름으로 꺼내기", 'menu["latte"]'), ("없을 수도 있는 키 꺼내기", 'menu.get("tea", 0)'), ("더하거나 바꾸기", 'menu["tea"] = 4000'),
+cheat = [("값을 이름으로 담기", '{"latte": 5000}'), ("이름으로 꺼내기", 'menu["latte"]'), ("없어도 되는 값 꺼내기", 'count.get("tea", 0)'), ("더하거나 바꾸기", 'menu["tea"] = 4000'),
          ("지우기", 'del menu["tea"]   menu.pop("tea")'), ("키가 있는지 묻기", '"tea" in menu'), ("한 쌍씩 돌기", "for k, v in menu.items():"), ("개수 세기", "count[w] = count.get(w, 0) + 1")]
 o.append(f'<div{STAGGER(1, 80)} style="position:absolute;left:96px;top:220px;width:1728px;height:{132 * 4}px">')
 for i, (when, code) in enumerate(cheat):

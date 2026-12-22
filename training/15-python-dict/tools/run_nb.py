@@ -41,7 +41,7 @@ run([MENU + '\nprint(menu.keys())\nprint(menu.values())\nprint(menu.items())\npr
      'for name, price in menu.items():\n    print(f"{name:<8}{price:>6,}원")',
      'print(sum(menu.values()))\nprint(max(menu.values()))\nprint(5000 in menu.values())\nprint(sorted(menu))',
      'settings = {"name": "kim"}\nprint(settings.get("name", "guest"))\nprint(settings.get("lang", "ko"))\nprint(settings.get("theme", "light"))\nprint(settings)',
-     'cart = {"coffee": 2, "tea": 1}\ntotal = 0\nfor name, qty in cart.items():\n    price = menu.get(name, 0)\n    print(name, qty, price * qty)\n    total += price * qty\nprint("합계:", total)',
+     'cart = {"coffee": 2, "tea": 1}\ntotal = 0\nfor name, qty in cart.items():\n    price = menu.get(name, 0)\n    print(name, name in menu, price * qty)\n    total += price * qty\nprint("합계:", total)',
      'words = "coffee latte coffee cake coffee latte".split()\ncount = {}\nfor w in words:\n    count[w] = count.get(w, 0) + 1\nprint(count)\nprint(count["coffee"])',
      'votes = {}\nvotes["coffee"] = votes["coffee"] + 1'])
 SOLD = ('orders = [{"menu": "coffee", "qty": 2},\n          {"menu": "latte", "qty": 1},\n          {"menu": "coffee", "qty": 1},\n'
@@ -52,6 +52,12 @@ run(['scores = {"kim": [90, 85, 77],\n          "lee": [70, 95, 88],\n          
      'orders = [{"menu": "coffee", "price": 4500, "qty": 2},\n          {"menu": "latte", "price": 5000, "qty": 1},\n          {"menu": "cake", "price": 6500, "qty": 3}]\nprint(len(orders))\nprint(orders[1])\nprint(orders[1]["menu"])\nprint(orders[2]["price"] * orders[2]["qty"])',
      'for order in orders:\n    print(order["menu"], order["price"] * order["qty"])',
      'scores[0]', 'scores["Lee"]', 'orders["menu"]',
-     'print("=" * 33)\nprint(f"{\'우리 카페\':^31}")\nprint(f"{\'2026-11-03  14:30\':^33}")\nprint("=" * 33)\nprint(f"{\'메뉴명\':<7}{\'단가\':>6}{\'수량\':>3}{\'금액\':>8}")\nprint("-" * 33)\ntotal = 0\ncount = 0\nfor order in orders:\n    amount = order["price"] * order["qty"]\n    print(f"{order[\'menu\']:<10}{order[\'price\']:>8,}{order[\'qty\']:>5}{amount:>10,}")\n    total += amount\n    count += order["qty"]\nprint("-" * 33)\nprint(f"{\'수량\':<6}{count:>15}")\nprint(f"{\'합계\':<6}{total:>25,}")\nprint("=" * 33)\nprint(f"{\'감사합니다\':^28}")',
+     'print("=" * 33)\nprint(f"{\'우리 카페\':^29}")\nprint(f"{\'2026-11-03  14:30\':^33}")\nprint("=" * 33)\nprint(f"{\'메뉴명\':<7}{\'단가\':>6}{\'수량\':>3}{\'금액\':>8}")\nprint("-" * 33)\ntotal = 0\ncount = 0\nfor order in orders:\n    amount = order["price"] * order["qty"]\n    print(f"{order[\'menu\']:<10}{order[\'price\']:>8,}{order[\'qty\']:>5}{amount:>10,}")\n    total += amount\n    count += order["qty"]\nprint("-" * 33)\nprint(f"{\'수량\':<6}{count:>15}")\nprint(f"{\'합계\':<6}{total:>25,}")\nprint("=" * 33)\nprint(f"{\'감사합니다\':^28}")',
      MENU + '\ncart = {"coffee": 2, "cake": 3}\ntotal = 0\nfor name, qty in cart.items():\n    price = menu[name]\n    print(f"{name} {qty}개 {price * qty:,}원")\n    total += price * qty\nprint(f"합계 {total:,}원")',
      SOLD])
+print("=== 6. 실습 칸에만 있는 셀")
+run([MENU + '\nfor name, price in menu:\n    print(name, price)'])
+# 고쳐 보는 칸: 첫 셀이 처음 코드, 둘째 셀이 고친 답. practice.json의 expect는 고친 답의 출력이에요.
+AGAIN = ('orders = [{"menu": "coffee", "qty": 2},\n          {"menu": "latte", "qty": 1},\n          {"menu": "coffee", "qty": 3}]\n'
+         'sold = {}\nfor order in orders:\n    name = order["menu"]\n    sold[name] = ')
+run([AGAIN + 'order["qty"]\nprint(sold)', AGAIN + 'sold.get(name, 0) + order["qty"]\nprint(sold)'])
