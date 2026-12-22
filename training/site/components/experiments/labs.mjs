@@ -423,14 +423,14 @@ export function mountLab(panel, key) {
         pairs = [...fd.entries()];
       $("sent").innerHTML = formula(
         pairs.map(([k, v]) => k + "=" + v).join("&") || "전송할 필드가 없어요.",
-        `getAll("add") → ${JSON.stringify(fd.getAll("add"))}`,
+        `add로 받은 값 → ${JSON.stringify(fd.getAll("add"))}`,
       );
       say(
         a.type === "radio"
           ? a.name === b.name
             ? "같은 이름의 라디오 버튼은 하나만 선택돼요."
             : "이름이 달라지면 서로 다른 그룹으로 동작해요."
-          : "체크박스는 여러 개를 고를 수 있어요. 같은 키의 값을 모두 받을 때 getAll을 써요.",
+          : "체크박스는 여러 개를 고를 수 있어요. 고른 것마다 add=값이 한 짝씩 주소에 실려요.",
       );
     }
     function resetInputs() {
