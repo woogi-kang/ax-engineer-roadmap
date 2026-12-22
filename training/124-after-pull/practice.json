@@ -334,15 +334,15 @@
     {
      "cmd": "git commit -m \"fix: package-lock.json 충돌 해결\"",
      "out": [
-      "[main d5c3714] fix: package-lock.json 충돌 해결"
+      "[feature/open-date d5c3714] fix: package-lock.json 충돌 해결"
      ],
      "cwd": "~/practice/cafe-app"
     },
     {
-     "cmd": "git push origin main",
+     "cmd": "git push origin feature/open-date",
      "out": [
       "To https://github.com/kim/cafe-app.git",
-      "   3e13b06..d5c3714  main -> main"
+      " * [new branch]      feature/open-date -> feature/open-date"
      ],
      "cwd": "~/practice/cafe-app"
     }

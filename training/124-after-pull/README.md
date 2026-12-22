@@ -31,7 +31,7 @@ Next.js 1~10강과 6강 팀 저장소 수업을 본 뒤에 보면 좋아요. 예
 | --- | :---: | --- |
 | 들어가기 | 3–5 | pull 뒤 500 에러, 막혔을 때 보는 다섯 단계, `git diff --stat HEAD@{1}`로 바뀐 파일 읽기 |
 | 1. 패키지가 늘었을 때 | 6–10 | `package.json`과 `node_modules`, `Module not found`, `npm install`, `npm ci`, lock이 안 맞을 때의 `EUSAGE` |
-| 2. package-lock.json 충돌 | 11–14 | `pull.rebase false`, 두 파일 충돌과 `EJSONPARSE`, 충돌 표시 읽기, `git restore --theirs` 뒤 `npm install` |
+| 2. package-lock.json 충돌 | 11–14 | `pull.rebase false`, 두 파일 충돌과 `EJSONPARSE`, 충돌 표시 읽기, `git restore --theirs` 뒤 `npm install`, 내 이름표에서 풀어 push |
 | 3. 환경 변수가 늘었을 때 | 15–17 | `.env.example`과 `.env.local`, `Failed to parse URL from undefined`, 복사해서 채우기와 `Reload env` |
 | 4. Node 버전과 마지막 점검 | 18–21 | `.nvmrc`와 `engines`, `EBADENGINE`, `nvm use`, 포트 3000, `.next` 캐시 |
 | 실제 상황과 정리 | 22–25 | 여러 파일이 같이 바뀐 아침, 내가 바꿨을 때 같이 올릴 것, 막힐 때 표, 한 장 요약 |
@@ -46,7 +46,15 @@ Next.js 1~10강과 6강 팀 저장소 수업을 본 뒤에 보면 좋아요. 예
 4. Node 버전: `.nvmrc`, `engines`가 있으면 `nvm use`
 5. 캐시와 포트: 앞에서 안 풀렸을 때만 `rm -rf .next`
 
-앞 단계에서 풀리면 뒤는 안 해도 돼요. `HEAD@{1}`은 pull 바로 전의 내 main이라서, 지금과 비교하면 pull로 들어온 것만 보여요.
+앞 단계에서 풀리면 뒤는 안 해도 돼요.
+
+### HEAD@{1}은 바로 전 자리
+
+`HEAD@{1}`은 HEAD가 바로 전에 있던 자리예요. pull 바로 다음에 치면 pull 전의 main이라, 지금과 비교한 목록이 곧 pull로 들어온 파일이에요. 커밋하지 않은 내 변경도 섞여 나오니 `git status`에 나오는 파일은 빼고 봐요. checkout이나 commit을 하면 번호가 하나씩 밀려요. 다른 일을 한 뒤라면 이렇게 찾아요.
+
+1. `git reflog`를 쳐요. 맨 위가 `HEAD@{0}`, 지금이에요.
+2. `pull`이라고 적힌 줄의 번호를 봐요.
+3. 바로 아래 번호와 그 번호를 비교해요. pull이 `HEAD@{1}`이면 `git diff --stat HEAD@{2} HEAD@{1}`이에요.
 
 ### 목록과 실제 파일
 
@@ -71,7 +79,7 @@ pull 뒤에는 보통 `npm install`이면 돼요. `npm ci`는 lock에 적힌 그
 
 ### package-lock.json 충돌
 
-`package.json`은 충돌 표시를 읽고 두 패키지를 다 남겨요. `package-lock.json`은 손으로 고치지 않고, 한쪽을 고른 뒤 `npm install`로 다시 만들어요. `git restore`는 7강에서 배웠고, `--theirs`는 충돌 난 파일을 들어온 쪽 내용으로 되돌리는 옵션이에요.
+`package.json`은 충돌 표시를 읽고 두 패키지를 다 남겨요. `package-lock.json`은 손으로 고치지 않고, 한쪽을 고른 뒤 `npm install`로 다시 만들어요. main은 PR로만 바꾸니, 충돌은 내 이름표에서 `git pull origin main`을 받아 풀고 그 이름표를 push해요. `git restore`는 7강에서 배웠고, `--theirs`는 충돌 난 파일을 들어온 쪽 내용으로 되돌리는 옵션이에요.
 
 ## 실습
 
@@ -195,7 +203,7 @@ node -v
 nvm use
 ```
 
-`.nvmrc`가 26이고 `node -v`가 `v26`으로 시작하면 맞아요. Windows의 nvm-windows는 `nvm use 26`처럼 버전을 적어요. 버전이 다를 때 나오는 경고도 일부러 만들어 봐요. 있지도 않은 99 이상을 요구하게 바꾸고 `npm install`을 쳐요.
+`.nvmrc`가 26이고 `node -v`가 `v26`으로 시작하면 맞아요. Windows의 nvm-windows 2.x는 이 폴더에서 `.nvmrc`의 버전을 저절로 쓰니 `nvm use`는 빼고 `node -v`만 봐요. 버전이 다를 때 나오는 경고도 일부러 만들어 봐요. 있지도 않은 99 이상을 요구하게 바꾸고 `npm install`을 쳐요.
 
 ```bash
 npm pkg set engines.node=">=99"
@@ -221,13 +229,88 @@ git status
 
 `working tree clean`이면 끝이에요.
 
-> **주의** `package-lock.json`에 충돌이 나면 파일을 열어 손으로 고치지 않아요. `package.json`만 고친 뒤 `git restore --theirs package-lock.json`, `npm install`, `git add package.json package-lock.json`, `git commit -m "fix: package-lock.json 충돌 해결"` 순서로 해요.
+### 5. package-lock.json 충돌 풀기 (kim과 lee)
+
+kim이 자기 이름표에서 패키지를 넣는 사이에 lee도 패키지를 넣어 main에 먼저 합쳐요. kim부터 시작해요. 이름표를 옮긴 김에 `HEAD@{1}`이 밀리는 것도 봐요.
+
+```bash
+cd ~/practice/cafe-app
+git checkout -b feature/kim-clsx
+git diff --stat HEAD@{1}
+git reflog -3
+```
+
+`git diff`는 아무것도 보여 주지 않아요. pull 줄이 `HEAD@{1}`로 밀려서예요.
+
+```
+6638d47 HEAD@{0}: checkout: moving from main to feature/kim-clsx
+6638d47 HEAD@{1}: pull origin main: Fast-forward
+bcb44ee HEAD@{2}: checkout: moving from main to main
+```
+
+`git diff --stat HEAD@{2} HEAD@{1}`로 pull 앞뒤 두 자리를 비교하면 2번에서 본 파일 다섯 개가 다시 나와요. 번호는 내 화면의 pull 줄에 맞춰요. 이제 패키지를 넣고 커밋해요.
+
+```bash
+npm install clsx
+git add package.json package-lock.json
+git commit -m "chore: clsx 넣기"
+```
+
+lee는 최신 main에서 새 이름표를 만들어 다른 패키지를 넣고 먼저 합쳐요.
+
+```bash
+cd ~/practice/cafe-app-lee
+git checkout main
+git pull origin main
+git checkout -b feature/lee-query
+npm install @tanstack/react-query
+git add package.json package-lock.json
+git commit -m "chore: TanStack Query 넣기"
+git push origin feature/lee-query
+gh pr create --title "chore: TanStack Query 넣기" --body "메뉴를 받을 때 쓸 패키지예요"
+gh pr merge PR번호 --squash
+```
+
+kim이 PR을 열기 전에 main을 내 이름표로 받아요. main은 막혀 있으니 충돌은 내 이름표에서 풀어요.
+
+```bash
+cd ~/practice/cafe-app
+git pull origin main
+```
+
+`CONFLICT (content)` 줄이 `package-lock.json`과 `package.json`에 하나씩 나와요. VS Code로 `package.json`을 열어 표시 세 줄을 지우고 `"clsx"` 줄과 `"@tanstack/react-query"` 줄을 다 남겨요. 줄 끝 쉼표는 그대로 둬요.
+
+`package-lock.json`은 열지 않아요. 들어온 쪽으로 되돌린 뒤 `npm install`로 채워요. `grep -c`는 그 글자가 있는 줄을 세요.
+
+```bash
+git restore --theirs package-lock.json
+grep -c '"node_modules/clsx"' package-lock.json
+npm install
+grep -c '"node_modules/clsx"' package-lock.json
+```
+
+첫 숫자는 0, 다음 숫자는 1이에요. 들어온 쪽은 lee의 lock이라 clsx가 없었고, `npm install`이 `package.json`을 보고 채워 넣었어요. 두 파일을 같이 올리고 PR로 합쳐요.
+
+```bash
+git add package.json package-lock.json
+git commit -m "fix: package-lock.json 충돌 해결"
+git push origin feature/kim-clsx
+gh pr create --title "chore: clsx 넣기" --body "클래스 이름을 합칠 때 쓸 패키지예요"
+gh pr merge PR번호 --squash
+git checkout main
+git pull origin main
+```
+
+`npm ls clsx @tanstack/react-query`를 치면 두 패키지가 다 보여요.
+
+> **주의** `package.json`에 표시가 남은 채로 `npm install`을 치면 `EJSONPARSE`로 멈춰요. 풀다가 꼬이면 `git merge --abort`로 pull 전으로 돌아가 다시 해요.
 
 ## 명령어 요약
 
 | 명령 | 하는 일 |
 | --- | --- |
-| `git diff --stat HEAD@{1}` | pull로 바뀐 파일 목록 |
+| `git diff --stat HEAD@{1}` | pull로 바뀐 파일 목록 (pull 바로 다음에) |
+| `git reflog` | HEAD가 지나온 자리. pull 줄의 번호를 찾아요 |
 | `git diff HEAD@{1} -- 파일` | 그 파일에서 바뀐 줄 |
 | `npm install` | 목록에 있는데 없는 패키지 받기, lock 맞추기 |
 | `npm install 패키지이름` | 패키지 넣기 (`package.json`과 lock이 같이 바뀌어요) |
@@ -235,7 +318,7 @@ git status
 | `git config --global pull.rebase false` | pull할 때 merge로 합치기 (처음 한 번) |
 | `git restore --theirs 파일` | 충돌 난 파일을 들어온 쪽 내용으로 |
 | `cp .env.example .env.local` | 환경 변수 파일 만들기 |
-| `nvm use` | `.nvmrc`의 Node 버전으로 바꾸기 |
+| `nvm use` | `.nvmrc`의 Node 버전으로 바꾸기 (nvm-windows 2.x는 저절로) |
 | `npm run dev -- -p 3001` | 포트를 정해서 개발 서버 켜기 |
 | `rm -rf .next` | Next.js 캐시 지우기 (맨 마지막에) |
 
@@ -291,22 +374,16 @@ node ../tools/export.js slides after-pull-slides.pdf
 - 실행 환경: Node.js 22.23.5, npm 11.21.3, git 2.43.0. 수업의 Node 26은 이 환경에 없어서, Node 22를 팀의 Node 26과 다른 버전으로 두고 `EBADENGINE`을 보여 줬어요.
 - `nvm use` 출력(19쪽)은 React 1강에서 녹화한 실제 출력이고, 폴더 경로만 `cafe-app`으로 바꿨어요.
 - Next.js 16.5.3은 기본으로 Cache Components가 켜져 있어요. 그래서 `data/menus.ts`에 `"use cache"`를 넣었고, 날짜 예제는 고정 날짜를 썼어요. 안 그러면 개발 서버가 prerender 경고를 함께 찍어요.
+- 개발 서버는 `.env.local`이 생기자 `Reload env: .env.local`을 찍고 다음 요청부터 200을 줬어요. 그래서 꼭 다시 켜야 한다고 적지 않았어요.
 
-**공식 문서에서 확인한 것**
-
-이 환경에서는 docs.npmjs.com, nextjs.org, git-scm.com이 막혀 있어서, 같은 문서가 들어 있는 공식 패키지와 원본 저장소를 읽었어요.
+**공식 문서에서 확인한 것** (npm과 Next.js는 같은 문서가 들어 있는 공식 패키지를 읽었어요)
 
 - npm 11.21.3 패키지의 `docs/content/commands/npm-ci.md` (https://docs.npmjs.com/cli/v11/commands/npm-ci): lock 파일이 꼭 있어야 하고, package.json과 안 맞으면 에러로 멈추고, `node_modules`를 지우고 깔고, package.json과 lock을 고치지 않아요. 별명은 `clean-install`.
-- 같은 패키지의 `docs/content/configuring-npm/package-json.md` (https://docs.npmjs.com/cli/v11/configuring-npm/package-json#engines): `engines`는 권고이고 경고만 낸다고 적혀 있어요. 문서는 의존성으로 설치될 때를 말하지만, 실제로는 프로젝트 자체에서 `npm install`을 해도 `npm warn EBADENGINE`이 나왔어요.
-- 같은 패키지의 `docs/content/using-npm/config.md` (https://docs.npmjs.com/cli/v11/using-npm/config#engine-strict): `engine-strict`를 켜면 맞지 않는 버전에서 설치를 거부해요.
-- next 16.5.3 패키지의 `dist/docs/app/guides/environment-variables.md` (https://nextjs.org/docs/app/guides/environment-variables): `.env*` 파일을 `process.env`로 읽고, `NEXT_PUBLIC_` 값은 빌드할 때 코드에 들어가요.
-- 같은 패키지의 `dist/docs/app/api-reference/cli/next.md` (https://nextjs.org/docs/app/api-reference/cli/next): `next dev -p`, 기본 포트 3000, 환경 변수 `PORT`.
+- 같은 패키지의 `docs/content/configuring-npm/package-json.md` (https://docs.npmjs.com/cli/v11/configuring-npm/package-json#engines): `engines`는 권고이고 경고만 낸다고 적혀 있어요. 문서는 의존성으로 설치될 때를 말하지만, 실제로는 프로젝트 자체에서 `npm install`을 해도 `npm warn EBADENGINE`이 나왔어요. `docs/content/using-npm/config.md` (https://docs.npmjs.com/cli/v11/using-npm/config#engine-strict): `engine-strict`를 켜면 맞지 않는 버전에서 설치를 거부해요.
+- next 16.5.3 패키지의 `dist/docs/app/guides/environment-variables.md` (https://nextjs.org/docs/app/guides/environment-variables): `.env*` 파일을 `process.env`로 읽고, `NEXT_PUBLIC_` 값은 빌드할 때 코드에 들어가요. `dist/docs/app/api-reference/cli/next.md` (https://nextjs.org/docs/app/api-reference/cli/next): `next dev -p`, 기본 포트 3000, 환경 변수 `PORT`.
 - nvm README (https://github.com/nvm-sh/nvm#nvmrc): 프로젝트의 `.nvmrc`를 `nvm use`, `nvm install`이 버전을 안 적었을 때 읽어요.
-- `git diff --stat HEAD@{1}`, `git restore --theirs`는 git 2.43.0에서 실제로 실행해 결과를 확인했어요.
-
-**브리프와 다르게 옮긴 곳**
-
-- 환경 변수를 바꾼 뒤 개발 서버를 꼭 다시 켜야 한다고 하지 않았어요. Next.js 16.5.3 개발 서버는 `.env.local`이 생기자 `Reload env: .env.local`을 찍고 다음 요청부터 200을 줬어요. 그래서 "켤 때 읽고, 개발 중에는 파일이 바뀌면 다시 읽는다, 그래도 그대로면 껐다 켠다"로 적었어요.
+- nvm-windows 2.1.0 문서 (https://docs.nvm-windows.com/features/modes, https://docs.nvm-windows.com/command/nvm/use/, 2026-12-22 확인): 기본 방식(shim)은 `.nvmrc`에 적힌 버전을 저절로 쓰고, `nvm use`는 버전을 꼭 적어야 해요. Windows에서 돌려 보지는 않았어요.
+- 12~14쪽 장면은 2026-12-22에 맥(git 2.54.0)에서 이름표를 만들어 다시 해 봤어요. 커밋 해시는 이름표와 상관없어서 앞의 녹화 값을 그대로 뒀어요. `git diff --stat HEAD@{1}`, `git restore --theirs`는 git 2.43.0에서 실제로 실행해 결과를 확인했어요.
 
 </details>
 
