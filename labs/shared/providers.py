@@ -58,7 +58,7 @@ MODEL_PRICING_PER_1M: dict[str, tuple[float, float]] = {
     "mock-malformed-v1": (0.10, 0.40),
     "mock-timeout-v1": (0.25, 1.00),
     "gpt-4.1-mini": (0.40, 1.60),
-    "claude-sonnet-4-5": (3.00, 15.00),
+    "claude-sonnet-5-6": (2.00, 10.00),
     "gemini-2.5-flash": (0.15, 0.60),
     "ollama": (0.0, 0.0),
 }
@@ -368,10 +368,47 @@ class OpenAICompatibleProvider:
         )
 
 
+# Numeric range keywords return HTTP 400 on Anthropic strict tools. Callers must keep
+# validating the range themselves (Lab 04 does so in ``_parse_and_validate``).
+_ANTHROPIC_UNSUPPORTED_SCHEMA_KEYS = frozenset(
+    {"minimum", "maximum", "exclusiveMinimum", "exclusiveMaximum", "multipleOf"}
+)
+
+# Stop reasons whose content may be empty or cut short, so it must never be classified.
+_ANTHROPIC_INCOMPLETE_STOP_REASONS = frozenset(
+    {"max_tokens", "model_context_window_exceeded", "schema_enforcement_failed"}
+)
+
+
+def _strip_unsupported_anthropic_schema_keys(schema: dict[str, Any]) -> dict[str, Any]:
+    """Return a copy of a JSON schema without numeric constraints rejected by strict tools."""
+    cleaned: dict[str, Any] = {}
+    for key, value in schema.items():
+        if isinstance(value, dict):
+            # Also covers a *property* that happens to be named e.g. "minimum".
+            cleaned[key] = _strip_unsupported_anthropic_schema_keys(value)
+        elif key in _ANTHROPIC_UNSUPPORTED_SCHEMA_KEYS:
+            continue
+        elif isinstance(value, list):
+            cleaned[key] = [
+                _strip_unsupported_anthropic_schema_keys(item) if isinstance(item, dict) else item
+                for item in value
+            ]
+        else:
+            cleaned[key] = value
+    return cleaned
+
+
 class AnthropicProvider:
-    """Anthropic Messages API provider using Python stdlib ``urllib.request``."""
+    """Anthropic Messages API provider using Python stdlib ``urllib.request``.
+
+    Current Claude models reject sampling parameters and forced ``tool_choice``, so the
+    request asks for the tool in the prompt and the reply may legitimately contain no tool
+    call. In that case any reply text is returned as-is for the caller to validate.
+    """
 
     name = "anthropic"
+    tool_name = "ax_desk_classification"
 
     def __init__(
         self,
@@ -380,13 +417,15 @@ class AnthropicProvider:
         api_key: str,
         base_url: str = "https://api.anthropic.com/v1",
         api_version: str = "2023-06-01",
-        max_tokens: int = 1024,
+        max_tokens: int = 4096,  # Thinking tokens count toward this limit.
+        effort: str | None = "low",
     ) -> None:
         self.model = model
         self.api_key = api_key
         self.base_url = base_url.rstrip("/")
         self.api_version = api_version
         self.max_tokens = max_tokens
+        self.effort = effort
 
     def complete(
         self,
@@ -399,19 +438,25 @@ class AnthropicProvider:
         body: dict[str, Any] = {
             "model": self.model,
             "max_tokens": self.max_tokens,
-            "temperature": 0,
             "system": system_prompt,
             "messages": [{"role": "user", "content": user_prompt}],
         }
+        if self.effort is not None:
+            body["output_config"] = {"effort": self.effort}
         if json_schema is not None:
+            body["system"] = (
+                f"{system_prompt}\n\n"
+                f"Return the result by calling the {self.tool_name} tool once, not as text."
+            )
             body["tools"] = [
                 {
-                    "name": "ax_desk_classification",
+                    "name": self.tool_name,
                     "description": "Emit the structured AX Desk classification payload.",
-                    "input_schema": json_schema,
+                    "strict": True,
+                    "input_schema": _strip_unsupported_anthropic_schema_keys(json_schema),
                 }
             ]
-            body["tool_choice"] = {"type": "tool", "name": "ax_desk_classification"}
+            body["tool_choice"] = {"type": "auto", "disable_parallel_tool_use": True}
 
         req = urllib.request.Request(
             f"{self.base_url}/messages",
@@ -440,22 +485,34 @@ class AnthropicProvider:
             )
 
         latency_ms = (time.perf_counter() - t0) * 1000.0
+        stop_reason = raw.get("stop_reason")
         blocks = raw.get("content") or []
+        if not isinstance(blocks, list):
+            blocks = []
         content = ""
-        if isinstance(blocks, list):
+        error: str | None = None
+        if stop_reason in _ANTHROPIC_INCOMPLETE_STOP_REASONS:
+            error = f"IncompleteResponse: stop_reason={stop_reason}"
+        elif stop_reason == "tool_use":
             tool_block = next(
-                (b for b in blocks if isinstance(b, dict) and b.get("type") == "tool_use"),
+                (
+                    b
+                    for b in blocks
+                    if isinstance(b, dict)
+                    and b.get("type") == "tool_use"
+                    and b.get("name") == self.tool_name
+                ),
                 None,
             )
             if tool_block is not None:
                 content = json.dumps(tool_block.get("input", {}), ensure_ascii=False)
-            else:
-                content = "".join(
-                    str(b.get("text", ""))
-                    for b in blocks
-                    if isinstance(b, dict) and b.get("type") == "text"
-                )
-        stop_reason = raw.get("stop_reason")
+        elif stop_reason != "refusal":
+            # No tool call: hand over the text (thinking blocks are skipped).
+            content = "".join(
+                str(b.get("text", ""))
+                for b in blocks
+                if isinstance(b, dict) and b.get("type") == "text"
+            )
         usage = raw.get("usage") or {}
         in_tok = int(usage.get("input_tokens", 0))
         out_tok = int(usage.get("output_tokens", 0))
@@ -468,6 +525,7 @@ class AnthropicProvider:
             output_tokens=out_tok,
             cost_usd=estimate_cost(self.model, in_tok, out_tok),
             refused=(stop_reason == "refusal"),
+            error=error,
         )
 
 
@@ -592,9 +650,12 @@ def build_provider(
         api_key = os.getenv("ANTHROPIC_API_KEY", "")
         if not api_key:
             raise RuntimeError("ANTHROPIC_API_KEY is required when AX_PROVIDER=anthropic")
+        anthropic_model = model or os.getenv("AX_MODEL", "claude-sonnet-5-6")
         return AnthropicProvider(
-            model=model or os.getenv("AX_MODEL", "claude-sonnet-4-5"),
+            model=anthropic_model,
             api_key=api_key,
+            # Claude Haiku 4.5 is the one active model without the effort parameter.
+            effort=None if anthropic_model.startswith("claude-haiku-4-5") else "low",
             base_url=os.getenv("ANTHROPIC_BASE_URL", "https://api.anthropic.com/v1"),
             api_version=os.getenv("ANTHROPIC_VERSION", "2023-06-01"),
         )

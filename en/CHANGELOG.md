@@ -4,6 +4,10 @@ This project follows the intent of [Semantic Versioning](https://semver.org/) to
 
 ## [Unreleased]
 
+### Fixed
+
+- Moved the Lab 04 Anthropic provider default from `claude-sonnet-4-5`, retired on 2026-11-30, to `claude-sonnet-5-6`, and adapted the request parameters and the handling of replies with no tool call or cut-off output to the new model (verified with mocked replies only)
+
 ## [0.6.0] - 2026-12-17
 
 ### Added

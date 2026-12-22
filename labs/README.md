@@ -6,6 +6,7 @@ This directory is the **Tier 2 (Engineering Track)** codebase for the AX Enginee
 The 10 labs share the **AX Desk** commerce operations domain and a progressive `v0.1` → `v1.0` design, implemented as **self-contained, zero-dependency Python modules** rather than a monolithic cross-imported application so you can study, implement, and test each stage independently.
 
 - **Live LLM provider support**: Lab 04 (`04-llm-engineering-eval/`) connects to live providers via [`shared/providers.py`](./shared/providers.py) (`mock` by default, plus `ollama`, `openai`, `anthropic`, and `gemini` over Python stdlib `urllib.request`). All other labs are deterministic offline modules requiring no API keys or GPU.
+- **Default Anthropic model**: Without `AX_MODEL`, the provider calls `claude-sonnet-5-6` (checked against the official docs on 2026-12-22). This model rejects `temperature` and forced `tool_choice`, so a reply can arrive without a tool call. Lab 04 validates the text of such a reply against the same schema and routes it to `검토` (human review) if it fails. The automated tests use mocked replies only and never call the live API.
 - **MCP harness scope**: Lab 07 (`07-agents-and-mcp/`) implements an in-process MCP-compatible JSON-RPC 2.0 server and Tool Guard harness (`tools/list`, `tools/call` with spec-aligned `content` blocks and `structuredContent`) rather than a network/stdio transport daemon.
 
 ## 2-Tier Learning Structure
