@@ -42,6 +42,7 @@ def _fail_closed(
     cost_usd: float = 0.0,
     evidence: str = "",
     confidence: float = 0.0,
+    fallback_detail: str | None = None,
 ) -> ClassificationOutcome:
     return ClassificationOutcome(
         ticket_id=ticket.ticket_id,
@@ -53,6 +54,7 @@ def _fail_closed(
         fallback_reason=fallback_reason,
         latency_ms=latency_ms,
         cost_usd=cost_usd,
+        fallback_detail=fallback_detail,
     )
 
 
@@ -109,6 +111,7 @@ def classify_ticket(
         return _fail_closed(
             ticket,
             fallback_reason="provider_error",
+            fallback_detail=resp.error,
             schema_valid=False,
             evidence_grounded=False,
             latency_ms=resp.latency_ms,

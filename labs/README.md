@@ -50,6 +50,8 @@ AX_LAB_TARGET=starter pytest 04-llm-engineering-eval/tests
 AX_PROVIDER=ollama AX_MODEL=qwen2.5:7b python3 04-llm-engineering-eval/solution/run_eval.py
 ```
 
+If every ticket falls back on a commercial API, check the `폴백 이유` (fallback reasons) list under the table first. If it shows `CERTIFICATE_VERIFY_FAILED` on macOS with Python from python.org, run `/Applications/Python 3.x/Install Certificates.command` once, or put `SSL_CERT_FILE=/etc/ssl/cert.pem` before the command.
+
 ## License
 
 All code and tests in `labs/` are released under the [MIT License](../LICENSE).

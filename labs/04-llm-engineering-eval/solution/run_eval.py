@@ -51,6 +51,7 @@ def main() -> int:
         ]
 
     for split in ("golden", "holdout"):
+        fallback_lines: list[str] = []
         tickets = load_tickets(dataset, split=split)
         print(f"\n=== AX Desk Eval Report · split={split} (n={len(tickets)}) ===")
         print(
@@ -69,6 +70,13 @@ def main() -> int:
                 f"| {report.estimated_agent_minutes} / {report.baseline_agent_minutes} "
                 f"| {report.p95_latency_ms} | ${report.cost_per_1k_tickets_usd:.4f} | {verdict} |"
             )
+            reasons_seen = list(report.fallback_reasons.items())
+            fallback_lines += [f"- {name}: {reason} ({count}건)" for reason, count in reasons_seen[:5]]
+            if len(reasons_seen) > 5:
+                fallback_lines.append(f"- {name}: 그 밖의 이유 {len(reasons_seen) - 5}가지")
+        if fallback_lines:
+            print("\n폴백 이유")
+            print("\n".join(fallback_lines))
     return 0
 
 

@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import importlib.util
+import io
 import json
 import os
+import urllib.error
 from pathlib import Path
 from types import ModuleType
 from unittest.mock import patch
@@ -105,10 +107,20 @@ def test_hallucinated_evidence_is_rejected_even_when_json_is_valid() -> None:
 
 
 def test_timeout_fails_closed_as_provider_error() -> None:
-    ticket = load_tickets(DATASET_PATH, split="golden")[0]
-    out = classifier.classify_ticket(ticket, MockProvider("mock-timeout-v1"))
+    tickets = load_tickets(DATASET_PATH, split="golden")
+    provider = MockProvider("mock-timeout-v1")
+    out = classifier.classify_ticket(tickets[0], provider)
     assert out.predicted_label == "검토"
     assert out.fallback_reason == "provider_error"
+    assert out.fallback_detail
+
+    # The report keeps the upstream error, so a connection failure is not read as model quality.
+    report = run_eval(
+        model_name=provider.model,
+        tickets=tickets,
+        classify_fn=lambda t: classifier.classify_ticket(t, provider),
+    )
+    assert report.fallback_reasons == {f"provider_error: {out.fallback_detail}": len(tickets)}
 
 
 def test_low_confidence_auto_guide_is_demoted_to_review() -> None:
@@ -249,6 +261,18 @@ def test_providers_support_anthropic_gemini_ollama_and_empty_choices(monkeypatch
             out_reply = classifier.classify_ticket(ticket, anth)
         assert (out_reply.predicted_label, out_reply.fallback_reason) == (label, fallback), stop_reason
         assert out_reply.cost_usd > 0  # Unusable replies are still billed
+
+    # 3-3. ANTHROPIC_BASE_URL works with or without /v1, and the API's own error message is kept
+    for base_url in ("https://api.anthropic.com", "https://api.anthropic.com/v1/"):
+        monkeypatch.setenv("ANTHROPIC_BASE_URL", base_url)
+        api_error = urllib.error.HTTPError(
+            base_url, 400, "Bad Request", None, io.BytesIO(b'{"error": {"message": "credit balance is too low"}}')
+        )
+        with patch("urllib.request.urlopen", side_effect=api_error) as failed_call:
+            out_error = classifier.classify_ticket(ticket, build_provider("anthropic"))
+        assert failed_call.call_args.args[0].full_url == "https://api.anthropic.com/v1/messages"
+        assert out_error.fallback_reason == "provider_error"
+        assert "credit balance is too low" in (out_error.fallback_detail or "")
 
     # 4. Gemini provider via build_provider
     monkeypatch.setenv("GEMINI_API_KEY", "gem-test")
