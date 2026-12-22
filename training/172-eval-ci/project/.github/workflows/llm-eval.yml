@@ -34,6 +34,7 @@ jobs:
       - uses: astral-sh/setup-uv@v10.4.2
       - name: 모델 받기
         run: |
+          curl -sS --retry 10 --retry-delay 2 --retry-all-errors http://localhost:11434/api/version
           curl -s http://localhost:11434/api/pull -d '{"model": "qwen3:4b-instruct-2507-q4_K_M", "stream": false}'
       - name: 평가 돌리기
         run: uv run --with ollama run_eval.py

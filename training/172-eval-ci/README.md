@@ -212,6 +212,7 @@ jobs:
       - uses: astral-sh/setup-uv@v10.4.2
       - name: 모델 받기
         run: |
+          curl -sS --retry 10 --retry-delay 2 --retry-all-errors http://localhost:11434/api/version
           curl -s http://localhost:11434/api/pull -d '{"model": "qwen3:4b-instruct-2507-q4_K_M", "stream": false}'
       - name: 평가 돌리기
         run: uv run --with ollama run_eval.py
@@ -229,6 +230,7 @@ jobs:
 | `uses: actions/checkout@v7` | 저장소 파일을 받아요 |
 | `uses: astral-sh/setup-uv@v10.4.2` | uv를 설치해요. 골뱅이 뒤는 판이에요. setup-uv에는 `v10`처럼 앞자리만 적은 판이 없어서 끝까지 적어요 |
 | `run: |` | 아래 줄들을 터미널 명령으로 실행해요. 모델을 받고 평가를 돌려요 |
+| `curl … --retry 10 --retry-delay 2 --retry-all-errors` | 컨테이너는 떴어도 그 안의 Ollama는 몇 초 늦게 답해요. 답할 때까지 2초 간격으로 열 번 더 물어봐요 |
 
 - 평가 단계가 `sys.exit(1)`로 끝나면 이 PR은 실패로 표시돼요. 저장소 설정에서 `changes`와 `eval` 두 검사를 "통과해야 병합할 수 있음"으로 걸면, 점수를 떨어뜨린 프롬프트는 병합되지 않아요.
 - 빌린 컴퓨터에는 GPU가 없어서 모델 받기와 평가가 오래 걸릴 수 있어요. 그래서 프롬프트를 안 건드린 PR에서는 `eval`을 건너뛰어요. GitHub는 `if`로 건너뛴 job을 성공으로 쳐서 병합을 막지 않아요.
@@ -299,7 +301,7 @@ uv run judge_vs_human.py
 | `eval`이 건너뛴 것(Skipped)으로 나와요 | 평가할 파일을 바꾸지 않은 PR이에요 | 정상이에요. 평가할 파일이 더 있으면 `git diff` 줄 끝에 더해요 |
 | 검사가 `Pending`에서 안 끝나고 병합이 막혀요 | 병합 조건으로 건 워크플로에 `paths:`를 적었어요 | `paths:`를 빼고 `changes`처럼 job 안에서 가려요 |
 | `Unable to resolve action …, unable to find version …` | `uses:` 줄에 없는 판을 적었어요 | 그 액션의 릴리스 페이지에 있는 판을 끝까지 적어요 |
-| Actions에서 `Connection refused` | 모델 받기 전에 Ollama 컨테이너가 덜 떴어요 | 모델 받기 단계 앞에 잠깐 기다리는 줄을 넣고 다시 돌려요 |
+| Actions에서 `curl: (7) Failed to connect to localhost port 11434` | Ollama가 아직 답하지 않아요 | 몇 번 찍히다가 `{"version":…}`이 나오면 정상이에요. 끝까지 안 나오면 `services`의 이미지 이름과 포트를 확인해요 |
 | 심판 결과가 JSON이 아니라는 `ValidationError` | `format=`을 빠뜨렸어요 | `format=Verdict.model_json_schema()`를 넣어요 |
 
 ## 강사용
@@ -324,7 +326,7 @@ node ../tools/export.js slides eval-ci-slides.pdf
 `blindcheck.py`는 브라우저 없이 글자 겹침을 어림으로 봐요.
 
 - 응답은 2026-12-21 클라우드 작업 컴퓨터의 Ollama 0.40.25 컨테이너에서 받았어요. `gen_responses.py`는 `project`를 임시 폴더에 복사해 돌리고, 172-02는 그 복사본의 `config.py`만 v3로 바꿔요.
-- `llm-eval.yml`은 이 저장소의 워크플로가 아니라 강의 폴더 안의 예시라서 이 저장소에서는 돌지 않아요. 문법은 `actionlint`로 보고, `git diff` 단계는 합친 커밋을 `--depth 2`로 받은 연습 저장소에서, 모델 받기와 평가 단계는 가짜 Ollama 서버로 돌려 확인했어요(2026-12-22). GitHub에서는 아직 돌리지 않았어요. 수업 전에 강사 저장소에 올려 한 번 돌려 보고, 걸린 시간과 화면을 덱에 넣어요.
+- `llm-eval.yml`은 이 저장소의 워크플로가 아니라 강의 폴더 안의 예시라서 이 저장소에서는 돌지 않아요. 문법은 `actionlint`로 보고, `git diff` 단계는 합친 커밋을 `--depth 2`로 받은 연습 저장소에서, 모델 받기와 평가 단계는 가짜 Ollama 서버로 돌려 확인했어요(2026-12-22). 기다리는 줄은 3초 늦게 뜨는 서버와, 처음 3초 동안 연결만 받고 끊는 서버로 봤어요. `--retry-connrefused`만 쓰면 뒤의 경우에 멈춰서 `--retry-all-errors`를 썼어요. GitHub에서는 아직 돌리지 않았어요. 수업 전에 강사 저장소에 올려 한 번 돌려 보고, 걸린 시간과 화면을 덱에 넣어요.
 - 판(`actions/checkout@v7`, `astral-sh/setup-uv@v10.4.2`)은 2026-12-22에 각 저장소의 태그에서 확인했어요. [setup-uv는 v8.0.0부터](https://github.com/astral-sh/setup-uv/releases/tag/v8.0.0) `v8`, `v8.0` 같은 앞자리 태그를 만들지 않아요. 건너뛴 검사와 병합 조건은 [GitHub 문서](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/troubleshooting-required-status-checks)를 봤어요(2026-12-22 확인).
 - 2절의 v4 표는 v2와 답이 같고 "뷰는 예쁜데 커피가 너무 써요."만 나쁨으로 답하는 가짜 서버로 `run_eval.py`를 돌린 결과예요.
 - `replies.json`의 사람 판정은 교안을 만들며 제가 붙인 값이에요. 강사가 다시 판정해서 바꿔도 돼요. 바꾸면 일치율도 다시 받아요.
