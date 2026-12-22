@@ -686,10 +686,10 @@ html_, g = sheet(ax + 190, SY - 16, COLS, ORD, "fr-tab", [130, 300, 160], size=3
 o.append(html_)
 o.append(p(f"position:absolute;left:{g['x'] + g['w'] + 44}px;top:{SY + 90}px;width:{1824 - g['x'] - g['w'] - 44}px;font-size:28px;line-height:1.6;color:{SUB}", "시트 한 장을<br>데이터베이스에서는<br><b style=\"color:" + INK + "\">표(테이블)</b>라고 불러요.", bi("fade", 1) + DELAY(150)))
 o.append(f'<div style="position:absolute;left:96px;top:640px;width:1728px;height:1px;background:{LINE}"></div>')
-o.append(p(f"position:absolute;left:96px;top:676px;width:1728px;font-size:34px;font-weight:700;line-height:1.5;color:{INK}", "표끼리 번호로 이어서 쓸 수 있어서 관계형(Relational, RDB)이라고 불러요.", bi("fade", 2)))
-o.append(p(f"position:absolute;left:96px;top:750px;width:1728px;font-size:28px;line-height:1.6;color:{SUB}", "주문 표에 메뉴 번호만 적고, 가격은 메뉴 표에서 찾아오는 식이에요. 표를 잇는 방법(JOIN)은 이 챕터에서 다루지 않아요.", bi("fade", 2)))
+o.append(p(f"position:absolute;left:96px;top:676px;width:1728px;font-size:34px;font-weight:700;line-height:1.5;color:{INK}", "표를 수학에서 관계(relation)라고 불러서 관계형(Relational, RDB)이에요.", bi("fade", 2)))
+o.append(p(f"position:absolute;left:96px;top:750px;width:1728px;font-size:28px;line-height:1.6;color:{SUB}", "표를 여러 개 두고 이어서 쓸 수도 있어요. 주문 표에 메뉴 번호만 적고, 가격은 메뉴 표에서 찾아와요. 잇는 방법(JOIN)은 뒤의 SQL 강의에서 배워요.", bi("fade", 2)))
 o.append(p(f"position:absolute;left:96px;top:880px;width:1728px;font-size:28px;line-height:1.6;color:{GRAY}", "MySQL과 PostgreSQL은 둘 다 관계형이에요. 표가 아닌 모양으로 담는 데이터베이스는 NoSQL이라고 따로 불러요.", bi("fade", 3)))
-W("f-rdb", o, "관계형 데이터베이스는 데이터를 표에 담아요. 엑셀 시트를 떠올리면 쉬워요. 맨 위 줄에 항목 이름을 적고, 아래로 주문을 한 줄씩 적어요. 데이터베이스에서는 이런 시트 한 장을 표, 영어로 테이블이라고 불러요. 이 표의 이름은 orders예요. 표끼리 번호로 이어서 쓸 수 있어서 관계형 데이터베이스, 줄여서 RDB라고 불러요. 예를 들어 주문 표에 메뉴 번호만 적어 두고, 가격은 메뉴 표에서 찾아오는 식이에요. 표를 잇는 방법은 이 챕터에서 다루지 않아요. MySQL과 PostgreSQL은 둘 다 관계형이라서 오늘 배우는 낱말이 그대로 통해요.")
+W("f-rdb", o, "관계형 데이터베이스는 데이터를 표에 담아요. 엑셀 시트를 떠올리면 쉬워요. 맨 위 줄에 항목 이름을 적고, 아래로 주문을 한 줄씩 적어요. 데이터베이스에서는 이런 시트 한 장을 표, 영어로 테이블이라고 불러요. 이 표의 이름은 orders예요. 수학에서 이런 표를 관계, 영어로 릴레이션이라고 불러서 관계형 데이터베이스, 줄여서 RDB라고 해요. 3파트의 오류 글에 relation이라는 낱말이 나와요. 그때 표라고 읽으면 돼요. 표를 여러 개 두고 이어서 쓸 수도 있어요. 주문 표에 메뉴 번호만 적어 두고, 가격은 메뉴 표에서 찾아오는 식이에요. 잇는 방법은 뒤의 SQL 강의에서 배워요. MySQL과 PostgreSQL은 둘 다 관계형이라서 오늘 배우는 낱말이 그대로 통해요.")
 
 o = frame("f-rowcol", EB1, "가로 한 줄이 행(row), 세로 한 줄이 열(column)이에요", C1)
 html_, g = sheet(96, 230, COLS, ORD3, "rc", [180, 380, 220], size=46, rh=112, name="orders")
@@ -783,8 +783,8 @@ o.append(f'<div{bi("rise", 5)} style="position:absolute;left:1180px;top:226px;wi
          + p(f"font-size:29px;line-height:1.55;color:{INK}", f'문장은 <b style="font-family:{MONO};color:{OR}">;</b>로 끝나요.<br>;가 나와야 서버가 실행해요.')
          + p(f"font-size:29px;line-height:1.55;color:{INK}", "SQL 낱말은 대문자로 쓰는 게 약속이에요.<br>소문자로 써도 돌아가요.")
          + p(f"font-size:29px;line-height:1.55;color:{INK}", f'글자 값은 <b style="font-family:{MONO};color:{MAG}">\'latte\'</b>처럼<br>작은따옴표로 감싸요.')
-         + p(f"margin-top:auto;padding-top:26px;border-top:2px solid {LINE};font-size:26px;line-height:1.55;color:{SUB}", "이 챕터에서는 화면을 읽기만 해요.<br>서버를 켜고 직접 치는 건 5강, 6강에서 해요.") + '</div>')
-W("s-intro", o, "SQL은 서버에 보내는 부탁 문장이에요. 오늘은 네 문장만 봐요. CREATE DATABASE로 데이터베이스를 만들고, CREATE TABLE로 표를 만들어요. INSERT로 표에 행을 넣고, SELECT로 꺼내요. 이 네 문장은 MySQL과 PostgreSQL에서 글자 하나 안 바꾸고 똑같이 돌아요. 읽을 때 알아 둘 것이 세 가지 있어요. 문장은 세미콜론으로 끝나요. SQL 낱말은 대문자로 쓰는 게 약속이지만 소문자로 써도 돼요. 글자 값은 작은따옴표로 감싸요. 이 챕터에서는 실제로 실행한 화면을 읽기만 하고, 서버를 켜고 직접 치는 건 5강, 6강에서 해요.", ("p2", "SQL 네 문장 맛보기"))
+         + p(f"margin-top:auto;padding-top:26px;border-top:2px solid {LINE};font-size:26px;line-height:1.55;color:{SUB}", "실습 칸에서 이 문장들을 쳐 볼 수 있어요.<br>내 컴퓨터에 서버를 켜는 건 5강, 6강이에요.") + '</div>')
+W("s-intro", o, "SQL은 서버에 보내는 부탁 문장이에요. 오늘은 네 문장만 봐요. CREATE DATABASE로 데이터베이스를 만들고, CREATE TABLE로 표를 만들어요. INSERT로 표에 행을 넣고, SELECT로 꺼내요. 이 네 문장은 MySQL과 PostgreSQL에서 글자 하나 안 바꾸고 똑같이 돌아요. 읽을 때 알아 둘 것이 세 가지 있어요. 문장은 세미콜론으로 끝나요. SQL 낱말은 대문자로 쓰는 게 약속이지만 소문자로 써도 돼요. 글자 값은 작은따옴표로 감싸요. 화면은 모두 실제로 실행한 것이고, 사이트의 실습 칸에서 같은 문장을 쳐 볼 수 있어요. 내 컴퓨터에 서버를 켜고 치는 건 5강, 6강에서 해요.", ("p2", "SQL 네 문장 맛보기"))
 
 # --- CREATE DATABASE
 o = frame("s-db", EB2, "CREATE DATABASE로 cafe를 만들고, 그 안으로 들어가요", C2)
@@ -881,7 +881,7 @@ W("s-select", o, "SELECT 뒤에 열을 고르고, WHERE로 행을 골라요. 별
 # --- compare with Python
 o = frame("s-py", EB2, "파이썬 리스트로 하던 일을 SQL로 하면 이렇게 돼요", C2)
 o.append(p(f"position:absolute;left:96px;top:226px;width:250px;font-size:26px;font-weight:700;color:{GRAY}", "하는 일"))
-o.append(p(f"position:absolute;left:360px;top:226px;font-size:26px;font-weight:700;color:{PY}", "파이썬 (15, 23)"))
+o.append(p(f"position:absolute;left:360px;top:226px;font-size:26px;font-weight:700;color:{PY}", "파이썬 (4강, 12강)"))
 o.append(p(f"position:absolute;left:1180px;top:226px;font-size:26px;font-weight:700;color:{C2}", "SQL"))
 cmpr = [("담을 곳 만들기", "orders = []", "CREATE TABLE orders (…);"),
         ("하나 넣기", 'orders.append({"id": 1, …})', "INSERT INTO orders VALUES (1, …);"),
@@ -1027,8 +1027,8 @@ yb = t2.y + t2.h + 44
 o.append(p(f"position:absolute;left:96px;top:{yb}px;font-size:28px;font-weight:700;color:{GRAY}", "먼저 들어갈 데이터베이스를 골라요", bi("fade", 3)))
 o.append(code_line(96, yb + 56, f'<span style="color:{MY}">USE cafe;</span>', size=48, attrs=bi("rise", 3)))
 o.append(code_line(980, yb + 56, f'<span style="color:{PG}">\\c cafe</span>', size=48, attrs=bi("rise", 3)))
-o.append(p(f"position:absolute;left:96px;top:{yb + 156}px;width:1728px;font-size:28px;line-height:1.6;color:{SUB}", "표는 데이터베이스 안에 있어서, 어느 데이터베이스인지부터 정해야 해요.", bi("fade", 3)))
-W("x-nodb", o, "데이터베이스를 고르지 않으면 표를 못 찾아요. 서버에 막 들어온 상태에서 바로 SELECT를 쳤어요. MySQL은 No database selected, 고른 데이터베이스가 없다고 해요. PostgreSQL은 처음 들어가면 postgres 데이터베이스 안에 있어서, 거기서 orders를 찾다가 없다고 해요. 프롬프트가 postgres=#인 걸 보면 알 수 있어요. 1파트에서 본 것처럼 표는 데이터베이스 안에 있어요. 먼저 USE cafe; 나 역슬래시 c cafe로 들어간 다음 SELECT를 쳐요." + REAL)
+o.append(p(f"position:absolute;left:96px;top:{yb + 156}px;width:1728px;font-size:28px;line-height:1.6;color:{SUB}", "relation은 표라는 뜻이에요. 표는 데이터베이스 안에 있어서, 어느 데이터베이스인지부터 정해야 해요.", bi("fade", 3)))
+W("x-nodb", o, "데이터베이스를 고르지 않으면 표를 못 찾아요. 서버에 막 들어온 상태에서 바로 SELECT를 쳤어요. MySQL은 No database selected, 고른 데이터베이스가 없다고 해요. PostgreSQL은 처음 들어가면 postgres 데이터베이스 안에 있어서, 거기서 orders를 찾다가 없다고 해요. relation은 표라는 뜻이라서, orders라는 표가 없다는 말이에요. 프롬프트가 postgres=#인 걸 보면 알 수 있어요. 1파트에서 본 것처럼 표는 데이터베이스 안에 있어요. 먼저 USE cafe; 나 역슬래시 c cafe로 들어간 다음 SELECT를 쳐요." + REAL)
 
 # =====================================================================
 # part 4: real tasks
