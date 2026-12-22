@@ -5,6 +5,10 @@ export function norm(lines) {
   while (a.length && a[a.length - 1] === "") a.pop();
   return a;
 }
+/** SQL 칸에서 결과만 남겨요. 앞에 프롬프트가 붙은 줄은 내가 친 문장이라, 줄바꿈이나 띄어쓰기가 달라도 결과가 같으면 같다고 봐요. */
+export function results(lines) {
+  return lines.filter((l) => !/^\w+[=\-('"*$][*!]?#( |$)/.test(l));
+}
 /** 같으면 true. diff는 [{kind: "same"|"mine"|"class", text}] */
 export function compare(mine, cls) {
   const a = norm(mine);

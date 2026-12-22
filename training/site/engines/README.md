@@ -12,7 +12,7 @@ The same core modules run inside **Web Workers** in the browser and directly und
 | `./sql` | `sql-core.mjs` | PostgreSQL runner over PGlite with `psql`-compatible output: East-Asian wide-character column alignment (`dw`), dollar-quote/comment-aware statement splitter (`splitSql`), aligned table rendering (`formatTable`), transaction prompt states (`=` / `*` / `!`), and `libpq`-style error carets (`formatError`) |
 | `./js` | `js-core.mjs` | Sandboxed `AsyncFunction` JavaScript cell runner with console capture, circular-safe formatting (`formatValue`), silent preludes, output limits, and up to 10 seconds of waiting for timers left after the last line |
 | `./practice` | `practice.mjs` | Cell-chain resolver (`preludeOf`, `jobOf`) so editing one cell replays only preceding cells in the same chain |
-| `./compare` | `compare.mjs` | Deterministic line-by-line output normalizer (`norm`, `compare`, `marks`) ignoring trailing whitespace and dynamic memory addresses (`0x…`) |
+| `./compare` | `compare.mjs` | Deterministic line-by-line output normalizer (`norm`, `compare`, `marks`) ignoring trailing whitespace and dynamic memory addresses (`0x…`); `results` drops echoed `psql` statements so SQL cells compare results only |
 
 ## Quickstart & Tests (Zero Dependencies)
 

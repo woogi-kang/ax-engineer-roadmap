@@ -5,6 +5,7 @@ import Editor from "./Editor";
 import { norm } from "../../engines/compare.mjs";
 import { renderInline } from "@/lib/inline";
 import { engine, type Kind, type Status } from "./engine";
+import { results } from "../../engines/compare.mjs";
 
 export type ViewCell = { id: string; code: string; expect: string[]; page?: number; title?: string; diff?: string; err?: boolean; cut?: number };
 
@@ -126,7 +127,8 @@ export default function PracticeCell({ dir, kind, cell, size }: { dir: string; k
 
   const mine = out ? norm(out) : null;
   const cls = norm(cell.expect);
-  const same = mine && !note && state === "done" ? mine.length === cls.length && mine.every((l, i) => l === cls[i]) : null;
+  const only = kind === "sql" ? results : (l: string[]) => l;
+  const same = mine && !note && state === "done" ? only(mine).join("\n") === only(cls).join("\n") : null;
   const lm = mine && cmp && state === "done" ? lcsMarks(mine, cls) : null;
   const marksMine = lm?.ma;
   const marksCls = lm?.mb;
