@@ -10,26 +10,30 @@
    "part": "2. 폴더가 곧 주소",
    "steps": [
     {
-     "cmd": "curl -I http://localhost:3000/about",
+     "cmd": "curl -s -o /dev/null -w \"%{http_code}\\n\" http://localhost:3000/about",
      "cwd": "~/next-cafe",
      "out": [
-      "HTTP/1.1 404 Not Found",
-      "Content-Type: text/html; charset=utf-8"
-     ]
+      "404"
+     ],
+     "note": "화면 글은 버리고 상태 번호만 찍는 명령이에요"
     },
     {
-     "cmd": "mkdir -p app/about && ls app/about",
+     "cmd": "mkdir -p app/about && echo 'export default function AboutPage() { return <h1>가게 소개</h1>; }' > app/about/page.tsx",
+     "cwd": "~/next-cafe",
+     "out": []
+    },
+    {
+     "cmd": "ls app/about",
      "cwd": "~/next-cafe",
      "out": [
       "page.tsx"
      ]
     },
     {
-     "cmd": "curl -I http://localhost:3000/about",
+     "cmd": "curl -s -o /dev/null -w \"%{http_code}\\n\" http://localhost:3000/about",
      "cwd": "~/next-cafe",
      "out": [
-      "HTTP/1.1 200 OK",
-      "Content-Type: text/html; charset=utf-8"
+      "200"
      ]
     }
    ]
@@ -41,7 +45,7 @@
    "part": "2. 폴더가 곧 주소",
    "steps": [
     {
-     "cmd": "mkdir -p app/about/map",
+     "cmd": "mkdir -p app/about/map && echo 'export default function MapPage() { return <h1>찾아오는 길</h1>; }' > app/about/map/page.tsx",
      "cwd": "~/next-cafe",
      "out": []
     },
@@ -55,11 +59,10 @@
      ]
     },
     {
-     "cmd": "curl -I http://localhost:3000/about/map",
+     "cmd": "curl -s -o /dev/null -w \"%{http_code}\\n\" http://localhost:3000/about/map",
      "cwd": "~/next-cafe",
      "out": [
-      "HTTP/1.1 200 OK",
-      "Content-Type: text/html; charset=utf-8"
+      "200"
      ]
     }
    ]
@@ -86,13 +89,14 @@
      ]
     },
     {
-     "cmd": "curl -s http://localhost:3000/menu/2 | grep -oE \"라떼|5000원|오늘은 품절이에요\"",
+     "cmd": "curl -s http://localhost:3000/menu/2 | grep -oE \"라떼|5000|오늘은 품절이에요\" | sort -u",
      "cwd": "~/next-cafe",
      "out": [
+      "5000",
       "라떼",
-      "5000원",
       "오늘은 품절이에요"
-     ]
+     ],
+     "note": "HTML에는 5000<!-- -->원으로 적혀 있어서 숫자만 찾아요"
     }
    ]
   },
@@ -103,18 +107,27 @@
    "part": "5. 오류와 함정",
    "steps": [
     {
+     "cmd": "grep -n \"params.id\" \"app/menu/[id]/page.tsx\"",
+     "cwd": "~/next-cafe",
+     "out": [
+      "9:  const menu = menus.find((m) => m.id === Number(params.id));"
+     ]
+    },
+    {
      "cmd": "npx tsc --noEmit",
      "cwd": "~/next-cafe",
      "out": [
-      "app/menu/[id]/page.tsx(9,22): error TS2339: Property 'id' does not exist on type 'Promise<{ id: string; }>'."
-     ]
+      "app/menu/[id]/page.tsx(9,57): error TS2339: Property 'id' does not exist on type 'Promise<{ id: string; }>'."
+     ],
+     "note": "9번 줄 57번째 글자의 id를 못 찾았다는 말이에요"
     },
     {
      "cmd": "grep -n \"await params\" \"app/menu/[id]/page.tsx\"",
      "cwd": "~/next-cafe",
      "out": [
       "9:  const { id } = await params;"
-     ]
+     ],
+     "note": "파일을 고쳐 저장한 뒤예요"
     },
     {
      "cmd": "npx tsc --noEmit",
