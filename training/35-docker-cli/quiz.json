@@ -65,9 +65,9 @@
           "id": "c1",
           "q": "`docker run -d --name web -p 8080:80 nginx`로 켠 컨테이너를 9090번으로 바꾸려고 해요. 어떻게 하나요?",
           "choices": [
-            "`docker restart web`을 쳐요",
-            "`docker stop web`, `docker rm web` 뒤에 `-p 9090:80`으로 다시 `run` 해요",
-            "`docker stop web` 뒤에 `docker start web`을 쳐요"
+            "`docker restart web`을 쳐서 껐다가 바로 켜요",
+            "`web`을 `stop`, `rm`으로 지우고 `-p 9090:80`으로 다시 `run` 해요",
+            "`docker stop web`으로 끈 뒤 `docker start web`으로 다시 켜요"
           ],
           "answer": 1,
           "notes": [
@@ -99,15 +99,15 @@
           "id": "c3",
           "q": "`docker ps`에 아무것도 없는데 `docker rmi nginx`를 치면 `conflict`가 나와요. 어떻게 하나요?",
           "choices": [
-            "`docker ps -a`로 꺼진 컨테이너를 찾아 `docker rm`으로 지운 뒤 다시 쳐요",
-            "`docker pull nginx`로 다시 받은 뒤 지워요",
-            "`docker stop nginx`를 쳐요"
+            "`docker ps -a`로 꺼진 컨테이너를 찾아 먼저 지워요",
+            "`docker pull nginx`로 이미지를 다시 받은 뒤에 지워요",
+            "`docker stop nginx`로 이미지를 먼저 꺼요"
           ],
           "answer": 0,
           "notes": [
             "",
             "새로 받아도 그 이미지를 쓰는 컨테이너는 그대로 있어요.",
-            "`nginx`는 이미지 이름이에요. `stop`에는 컨테이너 이름을 적어요."
+            "`stop`에는 컨테이너 이름을 적어요. 이미지는 켜고 끄는 것이 아니에요."
           ],
           "explain": "꺼진 컨테이너도 이미지를 쓰고 있어요. `docker ps`에는 켜진 것만 나오니 `-a`를 붙여 찾아요.",
           "page": 12
@@ -292,13 +292,13 @@
           "q": "`~/book-shop` 폴더에서 켰어요. 서비스 이름은 `store`이고 `container_name`은 안 적었어요. `docker exec` 뒤에 적을 컨테이너 이름은 무엇인가요?",
           "choices": [
             "`store`",
-            "`book-shop`",
+            "`book-shop_store`",
             "`book-shop-store-1`"
           ],
           "answer": 2,
           "notes": [
             "서비스 이름이에요. `docker compose exec` 뒤에는 이 이름을 적어요.",
-            "폴더 이름이에요. 프로젝트 이름이 되지만 컨테이너 이름은 아니에요.",
+            "볼륨 이름은 `book-shop_pgdata`처럼 `_`로 이어요. 컨테이너 이름은 `-`로 잇고 끝에 번호가 붙어요.",
             ""
           ],
           "explain": "이름을 안 적으면 폴더, 서비스, 번호를 이어 붙여요. 헷갈리면 `docker compose ps`로 봐요.",

@@ -292,8 +292,8 @@
           "id": "s1",
           "q": "월요일에 주문 두 개를 넣고 `docker compose down -v`로 껐어요. 화요일에 `up -d`로 켜고 `SELECT * FROM orders;`를 치면 무엇이 나오나요?",
           "choices": [
-            "월요일 주문 두 개",
-            "`Empty set`",
+            "월요일에 넣은 주문 두 개가 그대로 나와요",
+            "`Empty set`, 표는 있고 주문만 없어요",
             "`Table 'cafe.orders' doesn't exist`"
           ],
           "answer": 2,
