@@ -189,7 +189,7 @@
     "(1 row)"
    ],
    "page": 11,
-   "title": "수업 코드처럼 BEGIN 없이 치면 ROLLBACK이 안 먹혀요",
+   "title": "BEGIN 없이 친 UPDATE에는 ROLLBACK이 안 먹혀요",
    "part": "1 · BEGIN, COMMIT, ROLLBACK"
   },
   {
@@ -449,7 +449,7 @@
     "COMMIT"
    ],
    "page": 26,
-   "title": "실제 상황 2 · 수업 코드를 BEGIN으로 감싸서 확인하고 확정해요",
+   "title": "실제 상황 2 · 정원 늘리기를 BEGIN으로 감싸서 확인하고 확정해요",
    "part": "6 · 실제 상황"
   },
   {
