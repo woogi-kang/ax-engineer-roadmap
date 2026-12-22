@@ -501,7 +501,7 @@ export const axSlides: Record<string, AxSlide[]> = {
       stats: [
         { value: "6.44 → 9.12GB", label: "8B Q4 필요 메모리 (1명 vs 동시 6명)", note: "8GB GPU는 약 8.59GB라 6명이면 용량을 넘어요" },
         { value: "2.5s vs 4.5s", label: "RTX 4090 동시 4명 (Q4 vs Q8)", note: "3초 SLA 기준 Q4만 통과" },
-        { value: "6,185건/일", label: "자체 호스팅 TCO 손익분기", note: "월 $950(GPU+운영)과 API 비교" },
+        { value: "6,185건/일", label: "자체 호스팅 TCO 손익분기", note: "API 단가 $2.50/$10.00 가정. $0.10/$0.50이면 약 13만 7천 건" },
       ],
       takeaway: "요청량이 적은 초기에는 보안이 꼭 필요한 구간만 로컬로 두고, 나머지는 API를 쓰는 하이브리드가 유리해요.",
     },
@@ -514,7 +514,7 @@ export const axSlides: Record<string, AxSlide[]> = {
         tone: "accent",
         points: [
           "외부 전송이 허용된 비식별·공개 문의",
-          "하루 요청량이 손익분기(하루 수천 건) 미만",
+          "하루 요청량이 손익분기 미만 (같은 평가셋을 통과한 API의 단가로 계산)",
           "트래픽 변동이 크고 초기 고정비를 줄여야 할 때",
           "최신 최상위(Frontier) 모델의 높은 판별력이 필요할 때",
         ],
