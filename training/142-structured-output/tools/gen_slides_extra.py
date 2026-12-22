@@ -2,7 +2,7 @@
 
     uv run --with ollama --with pydantic tools/gen_slides_extra.py
 
-src/order.py의 Item, Order와 같은 설정(temperature 0, seed 7)으로 묻고, 결과는 tools/out/142-06.txt~142-11.txt에 저장해요. 이미 있는 파일은 건너뛰어요. 다시 받으려면 그 파일을 지우고 실행해요.
+src/order.py의 Item, Order와 같은 설정(temperature 0, seed 7)으로 묻고, 결과는 tools/out/142-06.txt~142-13.txt에 저장해요. 이미 있는 파일은 건너뛰어요. 다시 받으려면 그 파일을 지우고 실행해요.
 """
 
 import sys
@@ -57,6 +57,14 @@ try:
     Order.model_validate_json('{"items": [{"menu": "녹차 라떼", "qty": 0}]}')
 except ValidationError as error:
     save("142-08", f"{error}\n---\nerror_count: {error.error_count()}")
+
+
+# 3-1. 답이 중간에서 잘린 JSON과 범위를 넘는 개수 (모델 호출 없음)
+for case_id, raw in (("142-12", '{"items": [{"menu": "라떼", "qty": 2, "opt'), ("142-13", '{"items": [{"menu": "라떼", "qty": 30}]}')):
+    try:
+        Order.model_validate_json(raw)
+    except ValidationError as error:
+        save(case_id, f"{raw}\n---\n{error}")
 
 
 # 4. 메뉴에 없는 것을 뜻하는 값 "없음"을 더하면

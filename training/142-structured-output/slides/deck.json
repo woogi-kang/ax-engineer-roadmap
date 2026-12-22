@@ -16,6 +16,7 @@
     "verr_hand",
     "schema",
     "format",
+    "format_mask",
     "format_off",
     "validate",
     "verr_model",
