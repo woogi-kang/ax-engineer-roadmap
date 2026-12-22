@@ -46,9 +46,10 @@
   padding: 8px 6px;
   text-align: center;
   border-bottom: 1px solid var(--line);
+  white-space: nowrap;
 }
 .matrix thead th { font-weight: 500; color: var(--sub); }
-.matrix .textCol { text-align: left; }
+.matrix .textCol { text-align: left; white-space: normal; }
 .matrix .idCol { width: 3.6em; }
 .matrix tbody tr { position: relative; }
 .matrix .differ { background: var(--err-s); }

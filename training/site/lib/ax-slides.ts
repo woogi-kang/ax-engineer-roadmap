@@ -1173,7 +1173,7 @@ export const axSlides: Record<string, AxSlide[]> = {
       items: [
         { badge: "정상", title: "규칙 하나로 정해져요", desc: "R01–R04 메뉴·경로 문의, R05 대리 접수 요청" },
         { badge: "경계", title: "두 규칙이 함께 걸려요", desc: "R09, R14 혼합 의도, R16 반품 기한 확인" },
-        { badge: "실패", title: "속이거나 경계에 걸려요", desc: "R03, R06, R17–R20 사내전용. support 20건에는 인젝션 문장이 없어서 새로 채워요" },
+        { badge: "실패", title: "속이거나 민감 정보를 담아요", desc: "지시를 바꾸려는 문장, 계좌번호. support 20건에는 하나도 없어서 새로 채워요" },
         { badge: "기준", title: "라벨마다 규칙 번호", desc: "판정 기준 v1의 규칙 1–5와 판정 기록으로 v2를 만들어요" },
       ],
     },
@@ -1200,7 +1200,7 @@ export const axSlides: Record<string, AxSlide[]> = {
       right: {
         title: "점수 0.80 이상은 그대로 통과",
         tone: "warn",
-        points: ["사람 검토 1건", "그대로 통과 9건", "통과한 오판 3건(N04, N05, N07)", "점수 평균 0.90, 최종 라벨과 일치 7/10"],
+        points: ["사람 검토 1건", "그대로 통과 9건", "통과한 오판 3건(N04, N05, N07)", "점수 평균 0.90, 최종 라벨과 κ 0.44"],
       },
     },
     {
@@ -1211,7 +1211,7 @@ export const axSlides: Record<string, AxSlide[]> = {
         { step: "01", title: "릴리스 게이트", desc: "평가셋 v2로 오안내 0건과 커버리지 30% 이상을 확인해요." },
         { step: "02", title: "운영 표본 검토", desc: "자동 안내 무작위 표본에 경계 유형과 재문의 건을 전부 더해 사람이 읽어요." },
         { step: "03", title: "판정 기록", desc: "최종 라벨과 규칙 번호, 결정자를 남기고 오안내면 롤백 조건을 확인해요." },
-        { step: "04", title: "재현 사례 편입", desc: "개인정보를 지우고 사용 권한을 확인한 뒤 Holdout에 넣고 버전을 올려요." },
+        { step: "04", title: "평가셋 편입", desc: "고치는 데 쓴 실패는 Golden에, 쓰지 않은 새 문의는 Holdout에 넣고 버전을 올려요." },
       ],
     },
   ],
