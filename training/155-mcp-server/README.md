@@ -24,7 +24,7 @@
 
 | 할 일 | 강의 |
 | --- | :---: |
-| 파일 읽고 쓰기, `pathlib`, `json` | FastAPI 1강 |
+| 파일 읽고 쓰기, `json` | FastAPI 1강 |
 | Pydantic 모델, `Literal`, `Field` | LLM API와 프롬프팅 5강 |
 | `MCPServer`, `@mcp.tool()`, stdio, `Client` | 2강 |
 
@@ -60,7 +60,7 @@ cafe_server.py
 
 ## 실습
 
-이 강의 폴더의 [src](./src)를 프로젝트 폴더에 복사해요.
+1강부터 쓴 `llm-cafe` 폴더를 이어 써요. [src](./src)에 든 파이썬 파일 두 개를 `llm-cafe` 바로 아래에 넣고, 명령도 그 폴더에서 쳐요.
 
 ### 1. 읽기 도구
 
@@ -86,6 +86,7 @@ def get_hours(day: Literal["평일", "주말"]) -> str:
 
 - `instructions`는 서버 전체의 안내문이에요. 호스트가 모델에게 함께 보여 줄 수 있어요.
 - 1강의 `get_price`는 없는 메뉴에 안내 문장을 돌려줬어요. 여기서는 `ToolError`를 던져 "실패한 결과"라는 것을 분명히 해요.
+- 모델에게 까닭까지 알리려면 꼭 `ToolError`여야 해요. `ValueError` 같은 다른 오류를 던져도 `isError`는 `true`지만, SDK가 내용을 가리고 `Error executing tool get_price`까지만 보내요. 까닭은 서버 쪽 기록에만 남아요.
 
 ### 2. 쓰기 도구
 
@@ -107,9 +108,30 @@ def place_order(menu: Menu, qty: Annotated[int, Field(ge=1, le=20, description="
     return order
 ```
 
+- 번호는 저장된 주문 수에 1을 더해 지어요. 이 서버에는 주문을 지우는 도구가 없어서 번호가 겹치지 않아요. 5강에서 취소 도구를 더할 때는 남은 번호 가운데 가장 큰 수에 1을 더하도록 바꿔요.
 - 합계는 모델이 아니라 서버 코드가 계산해요. LLM 3강에서 모델이 합계를 틀렸던 것을 도구로 막았어요.
 - `Annotated[int, Field(...)]`는 "정수인데 1 이상 20 이하"라는 뜻이에요. 범위 밖 값은 함수가 실행되기 전에 막혀요.
 - 주문은 서버 파일 옆의 `orders.json`에 저장해요. 서버를 껐다 켜도 남아요.
+
+파일을 읽고 쓰는 부분은 따로 함수로 뺐어요.
+
+```python
+ORDERS_FILE = Path(__file__).resolve().parent / "orders.json"
+
+
+def load_orders() -> dict:
+    if not ORDERS_FILE.exists():
+        return {}
+    return json.loads(ORDERS_FILE.read_text(encoding="utf-8"))
+
+
+def save_orders(orders: dict) -> None:
+    ORDERS_FILE.write_text(json.dumps(orders, ensure_ascii=False, indent=2), encoding="utf-8")
+```
+
+- `Path`는 파일 위치를 다루는 파이썬 기본 도구예요(`from pathlib import Path`). `open()`으로 열고 닫던 일을 `read_text()`와 `write_text()` 한 번으로 해요.
+- `__file__`은 지금 실행하는 파일의 위치예요. `.resolve()`로 전체 주소를 얻고, `.parent`로 그 파일이 든 폴더를 골라요.
+- 여기서 `/`는 나누기가 아니라 폴더 뒤에 파일 이름을 잇는 표시예요. 그래서 서버를 어느 폴더에서 켜든 같은 파일을 가리켜요.
 
 [src/test_client.py](./src/test_client.py)로 도구 목록, 스키마, 주문과 없는 주문 찾기를 확인해요.
 
@@ -149,11 +171,11 @@ npx -y @modelcontextprotocol/inspector --cli uv run cafe_server.py \
   "content": [
     {
       "type": "text",
-      "text": "{\"order_id\":\"A1\",\"menu\":\"레몬 에이드\",\"qty\":3,\"total\":15000}"
+      "text": "{\"order_id\":\"A2\",\"menu\":\"레몬 에이드\",\"qty\":3,\"total\":15000}"
     }
   ],
   "structuredContent": {
-    "order_id": "A1",
+    "order_id": "A2",
     "menu": "레몬 에이드",
     "qty": 3,
     "total": 15000
@@ -162,7 +184,7 @@ npx -y @modelcontextprotocol/inspector --cli uv run cafe_server.py \
 }
 ```
 
-같은 결과가 `content`에는 JSON 글자로, `structuredContent`에는 JSON 그대로 들어 있어요.
+같은 결과가 `content`에는 JSON 글자로, `structuredContent`에는 JSON 그대로 들어 있어요. 앞에서 `test_client.py`가 A1을 저장해 둬서 이번 주문은 A2예요. `test_client.py`를 두 번 돌렸다면 더 큰 번호가 나와요. A1부터 다시 하려면 `orders.json`을 지워요.
 
 범위 밖 값을 넣어 봐요.
 
