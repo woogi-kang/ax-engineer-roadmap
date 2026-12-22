@@ -162,6 +162,7 @@ o.append(label(1112, dy + 18, "approved", ST, 2, size=26))
 o.append(nbox(1234, dy, 300, 100, "post", ST, order=1, fs=32))
 o.append(arrow(1542, dy + 50, 1706, dy + 50, ST, 2))
 o.append(pill(1766, dy + 50, "END", SLATE, 2, fs=28))
+o.append(p(f"position:absolute;left:96px;top:{dy + 140}px;width:1728px;font-size:30px;color:{GRAY}", "전체 코드는 이 강의 폴더의 src/reply_graph.py예요. 화면은 볼 부분만 옮겼어요."))
 d.save("build", o, "5강처럼 노드를 넣고 엣지로 이어요. draft, review_by_owner, post 순서이고, review_by_owner 뒤에는 조건부 엣지가 있어요. after_review가 승인이면 post로, 아니면 END로 보내요. 갈 곳 목록에 END를 그대로 넣을 수 있어요. 오늘 새로운 건 체크포인터를 함수 인자로 받는 것뿐이에요. 같은 그래프를 2절에서는 메모리 체크포인터로, 4파트에서는 DB 체크포인터로 만들려고 함수로 감쌌어요.", part=("p2", "멈추기"))
 
 REVIEW = '''def review_by_owner(state: ReplyState) -> dict:
@@ -185,13 +186,15 @@ o.append(why("사장님을 기다리는 동안 프로그램을 켜 둘 필요 �
 d.save("interrupt", o, "멈추는 노드예요. interrupt()에 딕셔너리를 넘기면 그래프가 바로 그 줄에서 멈춰요. 넘긴 딕셔너리에는 리뷰와 초안을 담았어요. 사장님 화면에 보여 줄 내용이에요. 멈출 때 체크포인터가 상태를 저장하고 invoke가 돌아와요. 나중에 이어 가면 같은 interrupt() 줄이 이번에는 멈추지 않고 사장님이 보낸 값을 돌려줘서 decision에 들어가요. 고치기면 사장님 글로 reply를 바꾸고, 아니면 승인인지만 기록해요. 4강의 HumanInTheLoopMiddleware도 안에서는 이 interrupt()를 써요.")
 
 o = d.page("raw", "2. 멈추기", "멈춘 결과의 __interrupt__에 넘긴 값이 담겨 와요")
-rows = [("py", 'result = graph.invoke({"review": "주문하고 20분을 기다렸어요."}, config)'), ("py", 'print(result["__interrupt__"])')] + out_rows(O("163-07"), "ai")
-t = Term(96, 200, 1728, rows, fs=30, title="파이썬 · 메모리 체크포인터, thread_id review-1", sid="raw")
+rows = [("py", "from langgraph.checkpoint.memory import InMemorySaver"), ("py", "from reply_graph import build"), ("py", "graph = build(InMemorySaver())"), ("py", 'config = {"configurable": {"thread_id": "review-1"}}'),
+        ("py", 'result = graph.invoke({"review": "주문하고 20분을 기다렸어요."}, config)'), ("py", 'print(result["__interrupt__"])')] + out_rows(O("163-07"), "ai")
+t = Term(96, 196, 1728, rows, fs=28, title="파이썬 · reply_graph.py가 있는 폴더에서 uv run python", sid="raw")
 o.append(t.html())
-o.append(t.mark(1, 2, "Interrupt(value=", SET))
-o.append(t.mark(2, 2, "'review': '주문하고 20분을 기다렸어요.'", Q))
+i_out = t.find("[Interrupt(")
+o.append(t.mark(1, i_out, "Interrupt(value=", SET))
+o.append(t.mark(2, i_out, "'review': '주문하고 20분을 기다렸어요.'", Q))
 o.append(t.mark(2, t.find("'draft'"), "'draft'", A))
-my = t.top + t.h + 50
+my = t.top + t.h + 36
 card = (f'<div{rise(3)} style="position:absolute;left:96px;top:{my}px;width:1100px;box-sizing:border-box;padding:26px 34px;border-radius:16px;background:#FFFFFF;border:3px solid {LINE}">'
         + p(f"font-size:26px;font-weight:700;color:{GRAY}", "사장님 화면 (그림)")
         + p(f"margin-top:10px;font-size:33px;color:{Q};font-weight:700", "리뷰: 주문하고 20분을 기다렸어요.")

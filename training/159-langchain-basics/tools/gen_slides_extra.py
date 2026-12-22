@@ -93,7 +93,7 @@ save("159-12", f">>> type(prompt | model).__name__\n'{type(prompt | model).__nam
 CONFIG = '''import os
 from langchain.chat_models import init_chat_model
 
-model = init_chat_model(os.environ["LLM_MODEL"], temperature=0)
+model = init_chat_model(os.environ["LLM_MODEL"])
 print(type(model).__name__, model.model)'''
 out = []
 for value in ("ollama:qwen3:4b-instruct-2507-q4_K_M", "anthropic:claude-sonnet-4-6"):

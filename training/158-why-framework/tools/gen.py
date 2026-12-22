@@ -319,8 +319,9 @@ o.append(t.rows_band(2, i_oll, i_oll + 3, MSG, 0.14))
 o.append(t.tag(2, i_oll + 1, "langchain_ollama", MSG, size=22))
 o.append(t.rows_band(3, i_http, i_http + 4, GRAY, 0.20))
 o.append(t.box(4, len(t.rows) - 1, "httpx.ConnectError: [Errno 111] Connection refused", ERR))
-o.append(caption(196 + t.h + 26, "맨 아래 줄부터 읽어요. Connection refused는 Ollama 서버가 꺼졌다는 뜻이에요.", 4))
-d.save("deep_error", o, "Ollama가 없는 포트로 부르면 이런 Traceback이 나와요. 우리 코드는 맨 위 한 줄이고, 그 아래로 langchain_core 네 줄, langchain_ollama 네 줄, ollama 패키지, httpx를 지나 맨 아래 오류에 닿아요. 직접 짠 raw_loop.py라면 ollama 패키지가 Failed to connect to Ollama라는 말로 바꿔서 짧게 알려 줘요. LangChain을 거치면 그 말이 안 나오고 안쪽 httpx의 오류가 그대로 올라와요. 그래도 읽는 법은 같아요. 맨 아래 줄을 먼저 봐요. httpx.ConnectError와 Connection refused면 LLM API와 프롬프팅 1강처럼 Ollama를 켜요. 앞의 번호는 맥에서 61, 리눅스에서 111이에요. 화면은 마지막 Traceback 칸만 남기고, 파일 경로 앞부분과 코드 줄은 줄였어요." + NORUN)
+o.append(caption(196 + t.h + 18, "맨 아래 줄부터 읽어요. Connection refused는 Ollama 서버가 꺼졌다는 뜻이에요.", 4))
+o.append(p(f"position:absolute;left:96px;top:{196 + t.h + 74}px;width:1728px;font-size:28px;color:{GRAY}", "에이전트로 부르면 그 아래에 During task with name …이 한 줄 더 붙어요. 바로 윗줄을 읽어요."))
+d.save("deep_error", o, "Ollama가 없는 포트로 부르면 이런 Traceback이 나와요. 우리 코드는 맨 위 한 줄이고, 그 아래로 langchain_core 네 줄, langchain_ollama 네 줄, ollama 패키지, httpx를 지나 맨 아래 오류에 닿아요. 직접 짠 raw_loop.py라면 ollama 패키지가 Failed to connect to Ollama라는 말로 바꿔서 짧게 알려 줘요. LangChain을 거치면 그 말이 안 나오고 안쪽 httpx의 오류가 그대로 올라와요. 그래도 읽는 법은 같아요. 맨 아래 줄을 먼저 봐요. lc_agent.py처럼 에이전트로 부르면 그 아래에 During task with name 'model'로 시작하는 줄이 하나 더 붙어요. LangGraph가 어느 칸에서 났는지 적어 준 메모라서, 바로 윗줄을 읽으면 돼요. httpx.ConnectError와 Connection refused면 LLM API와 프롬프팅 1강처럼 Ollama를 켜요. 앞의 번호는 맥에서 61, 리눅스에서 111이에요. 화면은 마지막 Traceback 칸만 남기고, 파일 경로 앞부분과 코드 줄은 줄였어요." + NORUN)
 
 # =====================================================================================================================
 # part 5: 세 도구의 지도

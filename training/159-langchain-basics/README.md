@@ -189,7 +189,7 @@ print(read_order("라떼 서른 잔 주세요."))
 import os
 from langchain.chat_models import init_chat_model
 
-model = init_chat_model(os.environ["LLM_MODEL"], temperature=0)
+model = init_chat_model(os.environ["LLM_MODEL"])
 print(type(model).__name__, model.model)
 ```
 
