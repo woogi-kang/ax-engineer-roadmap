@@ -990,7 +990,7 @@ W("a-oneshot", o, "-c를 붙이면 SQL 한 문장만 실행하고 바로 나와�
 # =====================================================================
 # part 4: volume and compose
 # =====================================================================
-o = frame("v-gone", EB4, "볼륨 없이 켠 컨테이너를 지우면 데이터베이스도 같이 사라져요", C4)
+o = frame("v-gone", EB4, "-v 없이 켠 pg를 지웠다 켜면 예전 데이터베이스가 안 보여요", C4)
 gm = S("g-make")
 gm = [l for l in gm if not l.startswith("shop=# \\q")]
 gm_short = [gm[0], gm[1], gm[2], gm[3], "shop=# CREATE TABLE orders (…);", "CREATE TABLE"] + [l for l in gm if "INSERT" in l]
@@ -1005,11 +1005,17 @@ o.append(f'<div{SLIDE(1, 0, 40)} style="position:absolute;left:0;top:0;width:1px
 ge = next(i for i, r in enumerate(rows2) if r[0] == "e" and "does not exist" in r[1])
 gsub = 'database "shop" does not exist' if 'database "shop" does not exist' in rows2[ge][1] else "does not exist"
 o.append(underline(2, t2.sx(ge, gsub), t2.sx(ge, gsub) + t2.sw(gsub), t2.top(ge) + t2.lp - 2, RED))
-yb = max(t.y + t.h, t2.y + t2.h) + 50
-o.append(cyl(96, yb, 220, 170, "shop", "주문 2개", PG, PGBG, "vg-db", attrs=bi("fade", 3)))
-o.append(p(f"position:absolute;left:360px;top:{yb + 30}px;width:1460px;font-size:30px;font-weight:700;line-height:1.45;color:{INK}", "컨테이너를 지우면 그 안의 데이터 폴더도 같이 지워져요.", bi("rise", 3)))
-o.append(p(f"position:absolute;left:360px;top:{yb + 90}px;width:1460px;font-size:26px;line-height:1.5;color:{SUB}", "새로 켠 pg에는 처음부터 있던 postgres 데이터베이스만 있어요.", bi("rise", 3)))
-W("v-gone", o, "볼륨 없이 켠 컨테이너를 지우면 데이터베이스도 같이 사라져요. 왼쪽은 2파트에서 한 대로 shop 데이터베이스와 orders 표를 만들고 주문 두 개를 넣은 모습이에요. 오른쪽에서 pg를 docker stop, docker rm으로 지우고, 같은 docker run 명령으로 다시 켰어요. -d shop으로 들어가려 하면 database shop does not exist, shop이라는 데이터베이스가 없다는 오류가 나요. 표와 주문뿐 아니라 데이터베이스까지 통째로 사라졌어요. 새 컨테이너에는 처음부터 있던 postgres 데이터베이스만 있어요. 실제 카페라면 하루 주문이 다 날아간 거예요. 5강 MySQL에서 본 것과 같은 일이에요. 왼쪽 CREATE TABLE의 열 목록과 오른쪽 docker run의 옵션은 앞과 같아서 …로 줄였어요." + REAL, ("p4", "볼륨과 compose"))
+yb = max(t.y + t.h, t2.y + t2.h) + 36
+rows3 = [("$", P_HOME, C("v-anon"))] + [("o", l) for l in RA("v-anon")]
+t3 = Term(rows3, 96, yb, size=19, w=940, lh=1.5, tid="t-g3", attrs=bi("rise", 3))
+o.append(t3.html())
+o.append(p(f"position:absolute;left:96px;top:{t3.y + t3.h + 18}px;width:940px;font-size:23px;line-height:1.5;color:{SUB}", "-v 없이 켰던 컨테이너 네 개가 하나씩 남긴 볼륨이에요.", bi("rise", 3)))
+o.append(p(f"position:absolute;left:1080px;top:{yb + 8}px;width:744px;font-size:32px;font-weight:700;line-height:1.45;color:{VO}", "데이터는 이름 없는 볼륨에 남아 있어요.", bi("rise", 3)))
+o.append(p(f"position:absolute;left:1080px;top:{yb + 68}px;width:744px;font-size:25px;line-height:1.55;color:{INK}", "postgres 이미지는 -v를 안 붙여도 볼륨을 스스로 만들어요.", bi("rise", 3)))
+o.append(p(f"position:absolute;left:1080px;top:{yb + 112}px;width:744px;font-size:25px;line-height:1.55;color:{INK}", "docker rm은 컨테이너만 지우고, 새로 켠 pg는 새 볼륨을 받아요.", bi("rise", 3)))
+o.append(p(f"position:absolute;left:1080px;top:{yb + 184}px;width:744px;font-size:25px;line-height:1.55;color:{INK}", "남기면 안 되는 데이터는 볼륨까지 지워요.", bi("rise", 4)))
+o.append(p(f"position:absolute;left:1080px;top:{yb + 226}px;width:744px;font-family:{MONO};font-size:25px;font-weight:700;line-height:1.55;color:{RED}", "docker volume rm 볼륨이름", bi("rise", 4)))
+W("v-gone", o, "-v 없이 켠 pg를 지웠다 켜면 예전 데이터베이스가 안 보여요. 왼쪽은 2파트에서 한 대로 shop 데이터베이스와 orders 표를 만들고 주문 두 개를 넣은 모습이에요. 오른쪽에서 pg를 docker stop, docker rm으로 지우고, 같은 docker run 명령으로 다시 켰어요. -d shop으로 들어가려 하면 database shop does not exist, shop이라는 데이터베이스가 없다는 오류가 나요. 새 컨테이너에는 처음부터 있던 postgres 데이터베이스만 있어요. 주문이 지워진 것은 아니에요. postgres:18 이미지는 -v를 안 붙여도 /var/lib/postgresql 자리에 이름 없는 볼륨을 스스로 만들어요. docker rm은 컨테이너만 지우고 이 볼륨은 남겨요. 새로 켠 pg는 새 볼륨을 받아서 예전 shop을 못 찾아요. 아래는 다시 켠 pg까지 지운 뒤에 docker volume ls를 친 화면이에요. 앞에서 -v 없이 켰던 컨테이너 네 개가 볼륨을 하나씩 남겼어요. 긴 이름만 봐서는 어느 것이 shop인지 알 수 없어요. 컨테이너를 지웠다고 안의 주문까지 지워졌다고 생각하면 안 돼요. 남기면 안 되는 데이터는 docker volume rm 뒤에 볼륨 이름을 적어 볼륨까지 지워요. 지운 볼륨은 되돌릴 수 없어요. 5강 MySQL에서 본 것과 같은 일이에요. 왼쪽 CREATE TABLE의 열 목록과 오른쪽 docker run의 옵션은 앞과 같아서 …로 줄였어요." + REAL, ("p4", "볼륨과 compose"))
 
 o = frame("v-why", EB4, "데이터는 컨테이너 안 /var/lib/postgresql에 저장돼요", C4)
 vi = RA("v-inside")
@@ -1025,13 +1031,13 @@ o.append(f'<div style="position:absolute;left:{BX}px;top:{BY}px;width:654px;heig
 o.append(p(f"position:absolute;left:{BX + 28}px;top:{BY + 18}px;font-family:{MONO};font-size:24px;font-weight:700;color:{DK}", "컨테이너 pg"))
 o.append(f'<div id="vw-folder" style="position:absolute;left:{BX + 40}px;top:{BY + 86}px;width:574px;height:110px;background:{CARD};border:3px solid {PG};border-radius:16px;display:flex;flex-direction:column;justify-content:center;padding:0 24px">'
          + p(f"font-family:{MONO};font-size:26px;font-weight:700;color:{PG}", "/var/lib/postgresql") + p(f"font-size:21px;color:{SUB}", "└ 18/docker 안에 데이터베이스와 표") + '</div>')
-o.append(p(f"position:absolute;left:{BX + 40}px;top:{BY + 222}px;width:250px;font-size:22px;line-height:1.45;color:{RED}", "docker rm 하면 이 폴더도 같이 지워져요", bi("rise", 2)))
+o.append(p(f"position:absolute;left:{BX + 40}px;top:{BY + 222}px;width:250px;font-size:22px;line-height:1.45;color:{RED}", "-v가 없으면 여기에 이름 없는 볼륨이 붙어요", bi("rise", 2)))
 o.append(cyl(BX + 177, 640, 300, 200, "pg-data", "볼륨 · 붕어빵 밖 보관함", VO, VOBG, "vw-vol", attrs=bi("rise", 3)))
 o.append(line_arrow(BX + 327, 630, BX + 327, BY + 206, VO, 3))
 o.append(p(f"position:absolute;left:{BX}px;top:860px;width:654px;text-align:center;font-family:{MONO};font-size:26px;font-weight:700;color:{VO}", "-v pg-data:/var/lib/postgresql", bi("rise", 3)))
 o.append(f'<div{bi("rise", 4)} style="position:absolute;left:96px;top:800px;width:1020px;padding:20px 26px;border-radius:14px;background:{VOBG};border-left:6px solid {VO}">'
          + p(f"font-size:25px;line-height:1.5;color:{INK}", "18부터 자리가 바뀌었어요. 17까지는 /var/lib/postgresql/data였어요. 인터넷의 예전 글을 따라 할 때 버전을 같이 봐요.") + '</div>')
-W("v-why", o, "데이터는 컨테이너 안 /var/lib/postgresql에 저장돼요. docker exec로 ls를 실행해 그 폴더를 들여다봤어요. 안에 버전 번호인 18 폴더가 있고, 그 아래 docker 폴더에 PostgreSQL이 쓰는 파일이 잔뜩 있어요. 1파트에서 env로 본 PGDATA가 바로 이 폴더예요. 데이터베이스와 표가 여기에 파일로 저장돼요. 볼륨이 없으면 이 폴더가 컨테이너 안에만 있어서, docker rm으로 컨테이너를 지울 때 같이 지워져요. 2강에서 배운 이름 있는 볼륨 pg-data를 /var/lib/postgresql 자리에 붙이면 데이터가 붕어빵 밖 보관함에 저장돼요. 주의할 점이 있어요. PostgreSQL 18 이미지부터 이 자리가 바뀌었어요. 17까지는 /var/lib/postgresql/data였어요. 인터넷의 예전 글을 그대로 따라 하면 오류가 나는데, 5파트에서 실제로 봐요. ls는 두 폴더를 따로 실행했고, 두 번째 결과는 한 줄에 다섯 개씩 묶어 옮겼어요." + REAL)
+W("v-why", o, "데이터는 컨테이너 안 /var/lib/postgresql에 저장돼요. docker exec로 ls를 실행해 그 폴더를 들여다봤어요. 안에 버전 번호인 18 폴더가 있고, 그 아래 docker 폴더에 PostgreSQL이 쓰는 파일이 잔뜩 있어요. 1파트에서 env로 본 PGDATA가 바로 이 폴더예요. 데이터베이스와 표가 여기에 파일로 저장돼요. -v를 안 붙이면 이 자리에 이름 없는 볼륨이 붙어요. docker rm 뒤에도 그 볼륨은 남지만, 새 컨테이너는 다른 볼륨을 받아요. 2강에서 배운 이름 있는 볼륨 pg-data를 /var/lib/postgresql 자리에 붙이면 데이터가 붕어빵 밖 보관함에 저장돼요. 새 컨테이너를 켤 때도 같은 이름을 적으면 같은 데이터를 열어요. 주의할 점이 있어요. PostgreSQL 18 이미지부터 이 자리가 바뀌었어요. 17까지는 /var/lib/postgresql/data였어요. 인터넷의 예전 글을 그대로 따라 하면 오류가 나는데, 5파트에서 실제로 봐요. ls는 두 폴더를 따로 실행했고, 두 번째 결과는 한 줄에 다섯 개씩 묶어 옮겼어요." + REAL)
 
 o = frame("v-keep", EB4, "-v pg-data:/var/lib/postgresql을 붙이면 지웠다 켜도 남아요", C4)
 vm = S("v-make")
@@ -1362,7 +1368,7 @@ page = {sid: i + 1 for i, sid in enumerate(ORDER)}
 PL = [(C1, EB1[3:], "pull, run, -e, logs, psql로 들어가기", "r-pull", "r-psql"),
       (C2, EB2[3:], "CREATE DATABASE, \\c, \\l, CREATE TABLE, \\dt, \\d, INSERT, SELECT, DROP", "s-meta", "s-drop"),
       (C3, EB3[3:], "postgres와 일반 계정, POSTGRES_USER, bash로, 밖에서 비밀번호, -c 한 문장", "u-roles", "a-oneshot"),
-      (C4, EB4[3:], "지우면 사라지는 표, /var/lib/postgresql, compose.yaml", "v-gone", "c-up"),
+      (C4, EB4[3:], "이름 없는 볼륨, /var/lib/postgresql, compose.yaml", "v-gone", "c-up"),
       (C5, EB5[3:], "비밀번호 빠짐, 너무 빨리 접속, 5432 겹침, 세미콜론, 18의 볼륨 자리, 남은 볼륨", "x-nopw", "x-trap"),
       (C6, EB6[3:], "다음 날에도 남는 주문, init 폴더로 메뉴 채우기", "e-day", "e-init")]
 plist = [x for x in PL if x[3] in page and x[4] in page]

@@ -449,7 +449,7 @@
   {
    "id": "s-db",
    "page": 21,
-   "title": "볼륨 없이 켠 컨테이너를 지우면 데이터베이스도 같이 사라져요",
+   "title": "-v 없이 켠 pg를 지웠다 켜면 예전 데이터베이스가 안 보여요",
    "part": "4. 볼륨과 compose",
    "steps": [
     {
@@ -480,7 +480,7 @@
   {
    "id": "s-c",
    "page": 21,
-   "title": "볼륨 없이 켠 컨테이너를 지우면 데이터베이스도 같이 사라져요",
+   "title": "-v 없이 켠 pg를 지웠다 켜면 예전 데이터베이스가 안 보여요",
    "part": "4. 볼륨과 compose",
    "steps": [
     {
@@ -499,7 +499,7 @@
   {
    "id": "s-table",
    "page": 21,
-   "title": "볼륨 없이 켠 컨테이너를 지우면 데이터베이스도 같이 사라져요",
+   "title": "-v 없이 켠 pg를 지웠다 켜면 예전 데이터베이스가 안 보여요",
    "part": "4. 볼륨과 compose",
    "steps": [
     {
@@ -535,7 +535,7 @@
   {
    "id": "s-insert",
    "page": 21,
-   "title": "볼륨 없이 켠 컨테이너를 지우면 데이터베이스도 같이 사라져요",
+   "title": "-v 없이 켠 pg를 지웠다 켜면 예전 데이터베이스가 안 보여요",
    "part": "4. 볼륨과 compose",
    "steps": [
     {
@@ -570,7 +570,7 @@
   {
    "id": "s-semi",
    "page": 21,
-   "title": "볼륨 없이 켠 컨테이너를 지우면 데이터베이스도 같이 사라져요",
+   "title": "-v 없이 켠 pg를 지웠다 켜면 예전 데이터베이스가 안 보여요",
    "part": "4. 볼륨과 compose",
    "steps": [
     {
@@ -595,7 +595,7 @@
   {
    "id": "s-typo",
    "page": 21,
-   "title": "볼륨 없이 켠 컨테이너를 지우면 데이터베이스도 같이 사라져요",
+   "title": "-v 없이 켠 pg를 지웠다 켜면 예전 데이터베이스가 안 보여요",
    "part": "4. 볼륨과 compose",
    "steps": [
     {
@@ -615,7 +615,7 @@
   {
    "id": "s-drop",
    "page": 21,
-   "title": "볼륨 없이 켠 컨테이너를 지우면 데이터베이스도 같이 사라져요",
+   "title": "-v 없이 켠 pg를 지웠다 켜면 예전 데이터베이스가 안 보여요",
    "part": "4. 볼륨과 compose",
    "steps": [
     {
@@ -653,7 +653,7 @@
   {
    "id": "u-app",
    "page": 21,
-   "title": "볼륨 없이 켠 컨테이너를 지우면 데이터베이스도 같이 사라져요",
+   "title": "-v 없이 켠 pg를 지웠다 켜면 예전 데이터베이스가 안 보여요",
    "part": "4. 볼륨과 compose",
    "steps": [
     {
@@ -679,7 +679,7 @@
   {
    "id": "g-rm",
    "page": 21,
-   "title": "볼륨 없이 켠 컨테이너를 지우면 데이터베이스도 같이 사라져요",
+   "title": "-v 없이 켠 pg를 지웠다 켜면 예전 데이터베이스가 안 보여요",
    "part": "4. 볼륨과 compose",
    "steps": [
     {
@@ -693,6 +693,25 @@
      "out": [
       "pg"
      ]
+    }
+   ]
+  },
+  {
+   "id": "v-anon",
+   "page": 21,
+   "title": "-v 없이 켠 pg를 지웠다 켜면 예전 데이터베이스가 안 보여요",
+   "part": "4. 볼륨과 compose",
+   "steps": [
+    {
+     "cmd": "docker volume ls",
+     "out": [
+      "DRIVER    VOLUME NAME",
+      "local     42de0b89b0e320580f4387ca7dc5ba483ac1a96c2e0675781975ac4527949d4d",
+      "local     44c84e23a79b5f1ac385335ef62982d2fb257a6f2c5e0db344e9f1b8454338a2",
+      "local     a12db8fe090a303d0abe13150445236f54ec01fb4fe9481b5bfc98fe350f51ba",
+      "local     eff158e6f02c4f097e64c221486149974c9612e1b1981a00ae355d5cdcd93ddc"
+     ],
+     "note": "긴 이름은 -v 없이 켰던 컨테이너 네 개가 남긴 볼륨이에요. 컨테이너를 지워도 데이터는 여기 남아 있어요."
     }
    ]
   },
@@ -759,24 +778,6 @@
       "2026-11-12 05:22:42.983 UTC [1] LOG:  listening on Unix socket \"/var/run/postgresql/.s.PGSQL.5432\"",
       "2026-11-12 05:22:42.985 UTC [79] LOG:  database system was shut down at 2026-11-12 05:22:42 UTC",
       "2026-11-12 05:22:42.988 UTC [1] LOG:  database system is ready to accept connections"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "v-anon",
-   "page": 23,
-   "title": "-v pg-data:/var/lib/postgresql을 붙이면 지웠다 켜도 남아요",
-   "part": "4. 볼륨과 compose",
-   "steps": [
-    {
-     "cmd": "docker volume ls",
-     "out": [
-      "DRIVER    VOLUME NAME",
-      "local     42de0b89b0e320580f4387ca7dc5ba483ac1a96c2e0675781975ac4527949d4d",
-      "local     44c84e23a79b5f1ac385335ef62982d2fb257a6f2c5e0db344e9f1b8454338a2",
-      "local     a12db8fe090a303d0abe13150445236f54ec01fb4fe9481b5bfc98fe350f51ba",
-      "local     eff158e6f02c4f097e64c221486149974c9612e1b1981a00ae355d5cdcd93ddc"
      ]
     }
    ]

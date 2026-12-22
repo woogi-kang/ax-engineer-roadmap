@@ -18,7 +18,8 @@
 - SQL(`CREATE DATABASE`, `CREATE TABLE`, `INSERT`, `SELECT`, `DROP`)과 psql의 백슬래시 명령(`\l`, `\c`, `\dt`, `\d`, `\du`)을 구별해요.
 - 관리자 `postgres`와 일반 계정의 차이를 말하고, `POSTGRES_USER`가 MySQL의 `MYSQL_USER`와 어떻게 다른지 말해요.
 - 컨테이너 안에서는 비밀번호를 안 묻고, 밖에서 5432번으로 붙으면 묻는다는 것을 말해요.
-- 볼륨을 `/var/lib/postgresql`에 붙여 컨테이너를 지워도 데이터가 남게 하고, `compose.yaml`로 옮겨요.
+- `-v` 없이 켠 컨테이너를 지우면 데이터가 이름 없는 볼륨에 남는다는 것을 `docker volume ls`로 확인하고 지워요.
+- 이름 있는 볼륨을 `/var/lib/postgresql`에 붙여 컨테이너를 새로 만들어도 같은 데이터를 쓰고, `compose.yaml`로 옮겨요.
 - 자주 나는 오류(비밀번호 빠짐, 너무 빨리 접속, 5432 겹침, 18의 볼륨 자리, 남은 볼륨의 비밀번호)를 기록을 보고 고쳐요.
 
 ## 시작하기 전에
@@ -41,7 +42,7 @@ Docker Desktop을 켜 두고 따라 쳐요. 터미널은 macOS 터미널이나 W
 | 1. PostgreSQL 컨테이너 켜기 | 5–9 | `docker pull postgres:18`, `docker run`, `-e` 이름 세 개, `docker logs`, `psql`로 들어가기 |
 | 2. 데이터베이스와 표 만들기 | 10–15 | SQL과 백슬래시 명령, `CREATE DATABASE`와 `\l`, `\c`, `CREATE TABLE`과 `\dt` `\d`, `INSERT`와 `SELECT`, `DROP` |
 | 3. 계정과 접속 방법 | 16–20 | 관리자와 일반 계정(`=#`, `=>`), `POSTGRES_USER`, bash로 들어가기, 밖에서 비밀번호, `-c` 한 문장 |
-| 4. 볼륨과 compose | 21–25 | 지우면 사라지는 데이터베이스, `/var/lib/postgresql`, `-v pg-data:/var/lib/postgresql`, `compose.yaml`, `docker compose exec` |
+| 4. 볼륨과 compose | 21–25 | `-v` 없이 지웠다 켰을 때 남는 이름 없는 볼륨, `/var/lib/postgresql`, `-v pg-data:/var/lib/postgresql`, `compose.yaml`, `docker compose exec` |
 | 5. 자주 나는 오류 | 26–31 | 비밀번호 빠짐, 너무 빨리 접속, 5432 겹침, 세미콜론과 이름 오타, 18의 볼륨 자리, 남은 볼륨의 비밀번호 |
 | 6. 실제 상황 예제 | 32–33 | 다음 날에도 남는 주문, init 폴더로 메뉴 채우기 |
 | 정리 | 34–37 | MySQL과 비교, 명령 비교, 막힐 때, 한 장 요약 |
@@ -189,11 +190,33 @@ docker exec pg psql -U postgres -c "SELECT version();"
 
 ### 4. 볼륨으로 지키기
 
-앞의 `pg`를 지우고 볼륨을 붙여 다시 켜요.
+지금 켜 둔 `pg`는 `-v` 없이 켰어요. 컨테이너를 지우면 안의 데이터도 지워질까요? 지운 뒤 볼륨 목록을 봐요.
 
 ```bash
 docker stop pg
 docker rm pg
+docker volume ls
+```
+
+```
+DRIVER    VOLUME NAME
+local     42de0b89b0e320580f4387ca7dc5ba483ac1a96c2e0675781975ac4527949d4d
+local     44c84e23a79b5f1ac385335ef62982d2fb257a6f2c5e0db344e9f1b8454338a2
+local     a12db8fe090a303d0abe13150445236f54ec01fb4fe9481b5bfc98fe350f51ba
+local     eff158e6f02c4f097e64c221486149974c9612e1b1981a00ae355d5cdcd93ddc
+```
+
+위 화면은 `-v` 없이 켰던 컨테이너 네 개를 지운 뒤예요. 이름과 개수는 내 화면과 달라요. 5강에서 `-v` 없이 켰던 `db`의 볼륨도 여기 나올 수 있어요.
+
+- `postgres:18` 이미지는 `-v`를 안 붙여도 `/var/lib/postgresql`에 이름 없는 볼륨을 만들어 붙여요. 긴 이름이 그 볼륨이에요.
+- `docker rm`은 컨테이너만 지워요. 넣어 둔 표와 계정은 볼륨에 그대로 남아 있어요.
+- 같은 명령으로 다시 켜면 새 볼륨을 받아서 예전 데이터베이스가 안 보여요. 데이터가 지워진 게 아니라 못 찾는 거예요.
+
+남기면 안 되는 데이터는 볼륨까지 지워야 해요. 목록에서 긴 이름을 복사해 `docker volume rm 볼륨이름`을 쳐요. 지운 볼륨은 되돌릴 수 없어요. `cafe-data`처럼 이름을 붙여 둔 볼륨은 다른 실습의 데이터일 수 있으니 먼저 확인해요.
+
+이번에는 이름 있는 볼륨을 붙여 켜요.
+
+```bash
 docker run -d --name pg -e POSTGRES_PASSWORD=cafe1234 -p 5432:5432 -v pg-data:/var/lib/postgresql postgres:18
 ```
 
@@ -288,6 +311,8 @@ docker compose exec pg psql -U postgres -d cafe -c "SELECT * FROM menu;"
 | `\q` | psql 나가기 |
 | `CREATE USER app WITH PASSWORD '…';` | 일반 계정 만들기 |
 | `-v pg-data:/var/lib/postgresql` | 18부터 볼륨 자리 |
+| `docker volume ls` | 볼륨 목록. 긴 이름은 `-v` 없이 켠 컨테이너가 남긴 볼륨이에요 |
+| `docker volume rm 볼륨이름` | 볼륨과 안의 데이터 지우기 |
 | `docker compose exec pg psql -U postgres -d cafe` | compose 서비스로 들어가기 |
 | `docker compose down -v` | 볼륨까지 지우기 |
 
@@ -315,6 +340,7 @@ docker compose exec pg psql -U postgres -d cafe -c "SELECT * FROM menu;"
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |
 | `connection to server on socket … failed: No such file or directory` | 켜는 중이라 아직 서버가 없어요 | `docker logs pg`에서 `ready to accept connections`를 보고 다시 들어가요 |
+| `database "shop" does not exist` | `-v` 없이 지웠다 켜서 새 볼륨을 받았어요. 예전 데이터는 이름 없는 볼륨에 남아 있어요 | `shop`을 다시 만들고, 다음부터 `-v pg-data:/var/lib/postgresql`을 붙여 켜요 |
 | `Exited (1)`, logs에 `superuser password is not specified` | `-e POSTGRES_PASSWORD`가 빠졌어요 | `docker rm pg` 뒤 `-e`를 붙여 다시 켜요 |
 | `Error: in 18+, these Docker images are configured …` | 17까지 쓰던 `/var/lib/postgresql/data`에 볼륨을 붙였어요 | `docker rm pg` 뒤 `-v pg-data:/var/lib/postgresql`로 켜요 |
 | `port is already allocated` | 5432번을 다른 컨테이너나 설치한 PostgreSQL이 쓰고 있어요 | 하나를 끄거나 `-p 5433:5432`로 바꿔요 |
