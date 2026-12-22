@@ -517,5 +517,8 @@
   },
   "175-python-cli/python-cli-slides.pdf": {
     "htmlSha256": "12c1a8f7c45e846d73f913753afb94ae1b2bd9822fc3d82ee83ffd2cf96f8d9d"
+  },
+  "176-pytest/pytest-slides.pdf": {
+    "htmlSha256": "23050f0ed18731a52ddec069445edf1b2039181966b8815008787f44e9edb79b"
   }
 }

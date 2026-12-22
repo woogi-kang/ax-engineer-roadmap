@@ -480,7 +480,10 @@
      "commands": "`ollama list` `MODEL_ID` `ollama.Client(timeout=…)` `with_fallbacks()` `zlib.crc32()` `load_percent()`", "slides": "versioning-deploy-slides.html", "level": "응용", "keyword": "버전 · 카나리"},
     {"dir": "175-python-cli", "title": "파이썬 명령줄 도구", "short": "파이썬 명령줄 도구", "track": "파이썬",
      "goal": "주문 보고서 프로그램에 옵션, 파이프, 표준 오류, 종료 코드, 환경 변수를 하나씩 더해서 코드를 고치지 않고 명령만 바꿔 써요",
-     "commands": "`argparse` `--help` `cat mon.txt | uv run report.py -` `print(..., file=sys.stderr)` `sys.exit(1)` `echo $?` `os.environ.get()`", "slides": "python-cli-slides.html", "level": "응용", "keyword": "argparse"}
+     "commands": "`argparse` `--help` `cat mon.txt | uv run report.py -` `print(..., file=sys.stderr)` `sys.exit(1)` `echo $?` `os.environ.get()`", "slides": "python-cli-slides.html", "level": "응용", "keyword": "argparse"},
+    {"dir": "176-pytest", "title": "pytest로 코드 확인하기", "short": "pytest로 코드 확인하기", "track": "파이썬",
+     "goal": "할인 계산 함수의 약속을 테스트로 적어 경계에서 틀린 값을 잡고, 실패 화면을 읽어 동료가 망가뜨린 코드를 고쳐요",
+     "commands": "`uv add --dev pytest` `uv run pytest -q` `assert pay(10000) == 9000` `@pytest.mark.parametrize` `with pytest.raises(ValueError):`", "slides": "pytest-slides.html", "level": "응용", "keyword": "pytest"}
   ],
   "extras": [
     {"dir": "dev-setup", "title": "개발 환경 한 번에 준비하기", "related": ["01-linux-terminal", "02-git-basics", "05-git-graph", "80-nvm-npm", "117-firebase-intro"],

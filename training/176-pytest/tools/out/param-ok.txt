@@ -1,0 +1,18 @@
+$ uv run pytest -q
+.....                                                                    [100%]
+5 passed in 0.01s
+$ uv run pytest -v
+============================= test session starts ==============================
+platform darwin -- Python 3.15.3, pytest-9.2.0, pluggy-1.7.0 -- /Users/haneul/cafe-report/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/haneul/cafe-report
+configfile: pyproject.toml
+collected 5 items                                                              
+
+test_price.py::test_pay[9999-9999] PASSED                                [ 20%]
+test_price.py::test_pay[10000-9000] PASSED                               [ 40%]
+test_price.py::test_pay[49999-48999] PASSED                              [ 60%]
+test_price.py::test_pay[50000-45000] PASSED                              [ 80%]
+test_price.py::test_pay[70000-65000] PASSED                              [100%]
+
+============================== 5 passed in 0.01s ===============================

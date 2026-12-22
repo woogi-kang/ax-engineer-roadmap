@@ -1,0 +1,21 @@
+$ uv run pytest
+============================= test session starts ==============================
+platform darwin -- Python 3.15.3, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/haneul/cafe-report
+configfile: pyproject.toml
+collected 2 items                                                              
+
+test_price.py .F                                                         [100%]
+
+=================================== FAILURES ===================================
+___________________________ test_10000_gets_discount ___________________________
+
+    def test_10000_gets_discount():
+>       assert pay(10000) == 9000
+E       assert 10000 == 9000
+E        +  where 10000 = pay(10000)
+
+test_price.py:9: AssertionError
+=========================== short test summary info ============================
+FAILED test_price.py::test_10000_gets_discount - assert 10000 == 9000
+========================= 1 failed, 1 passed in 0.01s ==========================

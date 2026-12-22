@@ -1,0 +1,15 @@
+$ uv run pytest -q
+.....F                                                                   [100%]
+=================================== FAILURES ===================================
+____________________________ test_minus_is_an_error ____________________________
+
+    def test_minus_is_an_error():
+        with pytest.raises(ValueError):
+>           pya(-500)
+            ^^^
+E           NameError: name 'pya' is not defined
+
+test_price.py:19: NameError
+=========================== short test summary info ============================
+FAILED test_price.py::test_minus_is_an_error - NameError: name 'pya' is not defined
+1 failed, 5 passed in 0.01s
