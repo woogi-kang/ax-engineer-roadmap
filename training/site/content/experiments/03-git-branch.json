@@ -15,15 +15,15 @@
   "intro": "main의 '첫 화면' 커밋에서 login 브랜치를 만들고 '로그인 화면' 커밋을 하나 더 했어요. 지금 login에 있어요.",
   "steps": [
     { "run": "git switch main", "note": "HEAD가 main으로 옮겨 갔어요. 작업 폴더에서 login.html이 빠졌지만 커밋과 이름표는 그대로예요." },
-    { "run": "git merge login", "note": "main이 같은 길 위의 '로그인 화면'까지 따라왔어요(fast-forward). 새 합치기 커밋은 생기지 않아요." },
+    { "run": "git merge login", "note": "main이 같은 길 위의 '로그인 화면'까지 따라왔어요(fast-forward). 새 merge 커밋은 생기지 않아요." },
     { "run": "git branch", "note": "두 이름표가 같은 커밋을 가리켜요. 다 쓴 login은 git branch -d login으로 지워도 돼요." }
   ],
   "predict": {
     "after": 2,
     "ask": "main에서 git merge login을 치면 main 이름표는 어느 커밋을 가리킬까요?",
-    "options": ["첫 화면", "로그인 화면", "새로 생긴 합치기 커밋"],
+    "options": ["첫 화면", "로그인 화면", "새로 생긴 merge 커밋"],
     "answer": "로그인 화면",
-    "expect": { "tip": "main", "map": { "Merge branch 'login'": "새로 생긴 합치기 커밋" } },
+    "expect": { "tip": "main", "map": { "Merge branch 'login'": "새로 생긴 merge 커밋" } },
     "why": "main에는 login과 갈라진 새 커밋이 없어서, 이름표만 앞으로 옮기면 돼요. 이걸 fast-forward라고 해요."
   },
   "again": {
