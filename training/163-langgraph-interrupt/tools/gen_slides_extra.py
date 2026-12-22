@@ -21,7 +21,6 @@ import subprocess
 import sys
 import traceback
 from pathlib import Path
-from typing import TypedDict
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "out"
@@ -30,8 +29,7 @@ sys.path.insert(0, str(SRC))
 
 from langgraph.checkpoint.memory import InMemorySaver  # noqa: E402
 from langgraph.checkpoint.postgres import PostgresSaver  # noqa: E402
-from langgraph.graph import END, START, StateGraph  # noqa: E402
-from langgraph.types import Command, interrupt  # noqa: E402
+from langgraph.types import Command  # noqa: E402
 
 DB = "postgresql://postgres:cafe1234@localhost:5432/postgres"
 
@@ -52,81 +50,7 @@ def last_lines(error: Exception) -> str:
     return "".join(traceback.format_exception_only(type(error), error)).replace("\t", "    ").strip()
 
 
-# ---------------------------------------------------------------------------------------------------------------------
-# 환불 승인 그래프 (실제 상황)
-# ---------------------------------------------------------------------------------------------------------------------
-class RefundState(TypedDict):
-    order: str
-    amount: int
-    approved: bool
-
-
-def ask_owner(state: RefundState) -> dict:
-    decision = interrupt({"order": state["order"], "amount": state["amount"]})
-    return {"approved": decision["action"] == "approve"}
-
-
-def refund(state: RefundState) -> dict:
-    print(f"  환불 처리: {state['order']} {state['amount']:,}원")
-    return {}
-
-
-def after_ask(state: RefundState) -> str:
-    if state["approved"]:
-        return "refund"
-    return END
-
-
-def build_refund(checkpointer):
-    builder = StateGraph(RefundState)
-    builder.add_node("ask_owner", ask_owner)
-    builder.add_node("refund", refund)
-    builder.add_edge(START, "ask_owner")
-    builder.add_conditional_edges("ask_owner", after_ask, ["refund", END])
-    builder.add_edge("refund", END)
-    return builder.compile(checkpointer=checkpointer)
-
-
-REQUESTS = {"refund-1": ("케이크 1조각", 6500), "refund-2": ("라떼 2잔", 9000), "refund-3": ("스콘 1개", 3500)}
-
-
-def refund_start() -> None:
-    """첫째 프로그램: 환불 요청 세 건을 받아 사장님 확인에서 멈추고 끝나요."""
-    with PostgresSaver.from_conn_string(DB) as saver:
-        graph = build_refund(saver)
-        for thread_id, (order, amount) in REQUESTS.items():
-            config = {"configurable": {"thread_id": thread_id}}
-            graph.invoke({"order": order, "amount": amount}, config)
-            print(f"멈춤 {thread_id}: {order} {amount:,}원")
-
-
-def show_waiting(graph) -> None:
-    for thread_id in REQUESTS:
-        saved = graph.get_state({"configurable": {"thread_id": thread_id}})
-        if saved.next:
-            print(f"대기 {thread_id}: {saved.values['order']} {saved.values['amount']:,}원 {saved.next}")
-
-
-def refund_inbox() -> None:
-    """둘째 프로그램: 대기 중인 환불을 찾아 refund-2만 승인해요."""
-    with PostgresSaver.from_conn_string(DB) as saver:
-        graph = build_refund(saver)
-        print("== 대기 중인 환불")
-        show_waiting(graph)
-        print("== refund-2 승인")
-        graph.invoke(Command(resume={"action": "approve"}), {"configurable": {"thread_id": "refund-2"}})
-        print("== 남은 환불")
-        show_waiting(graph)
-
-
-def forget() -> None:
-    """새 프로그램에서 메모리 체크포인터로 앞 프로그램의 대화를 찾아요."""
-    from reply_graph import build
-
-    graph = build(InMemorySaver())
-    saved = graph.get_state({"configurable": {"thread_id": "review-1"}})
-    print("values:", saved.values)
-    print("next:", saved.next)
+REFUNDS = ["refund-1", "refund-2", "refund-3"]
 
 
 def clear_refunds() -> None:
@@ -134,11 +58,12 @@ def clear_refunds() -> None:
 
     with psycopg.connect(DB) as conn:
         for table in ["checkpoint_writes", "checkpoint_blobs", "checkpoints"]:
-            conn.execute(f"DELETE FROM {table} WHERE thread_id = ANY(%s)", (list(REQUESTS),))
+            conn.execute(f"DELETE FROM {table} WHERE thread_id = ANY(%s)", (REFUNDS,))
 
 
 def program(name: str) -> str:
-    done = subprocess.run([sys.executable, __file__, name], capture_output=True, text=True, cwd=SRC, timeout=900, stdin=subprocess.DEVNULL)
+    """수강생이 치는 것과 같은 src의 파일을 새 프로그램으로 돌려요."""
+    done = subprocess.run([sys.executable, name], capture_output=True, text=True, cwd=SRC, timeout=900, stdin=subprocess.DEVNULL)
     return (done.stdout + done.stderr).strip("\n").rstrip()
 
 
@@ -156,7 +81,7 @@ def main() -> None:
 
     # 163-09: 새 프로그램에서는 메모리 체크포인터가 비어 있어요
     if need("163-09"):
-        save("163-09", program("forget"))
+        save("163-09", program("forget.py"))
 
     # 163-10: 멈춘 적 없는 thread_id로 이어 가기
     if need("163-10"):
@@ -177,13 +102,10 @@ def main() -> None:
     # 163-12, 163-13: 환불 승인, 두 프로그램
     if need("163-12") or need("163-13"):
         clear_refunds()
-        save("163-12", program("refund-start"))
-        save("163-13", program("refund-inbox"))
+        save("163-12", program("refund_start.py"))
+        save("163-13", program("refund_inbox.py"))
         clear_refunds()  # 163-06의 표 출력(gen_responses.py)이 늘 review-42 한 줄로 나오게 지워 둬요.
 
 
 if __name__ == "__main__":
-    if len(sys.argv) > 1:
-        {"refund-start": refund_start, "refund-inbox": refund_inbox, "forget": forget}[sys.argv[1]]()
-    else:
-        main()
+    main()

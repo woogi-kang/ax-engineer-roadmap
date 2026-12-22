@@ -29,9 +29,12 @@
 | `HumanInTheLoopMiddleware`, `Command(resume=…)` | 4강 |
 | 상태, 노드, 조건부 엣지, 체크포인터, `thread_id` | 5강 |
 
+4강과 5강에서 쓰던 `langchain-agent` 폴더에서 이어 해요. DB를 켜고 저장용 패키지를 더해요.
+
 ```bash
+cd ~/langchain-agent
 docker start vdb
-uv add langgraph-checkpoint-postgres "psycopg[binary]"
+uv add "langgraph-checkpoint-postgres==3.3.0" "psycopg[binary]"
 ```
 
 ## 구성
@@ -53,6 +56,22 @@ uv add langgraph-checkpoint-postgres "psycopg[binary]"
 - **`Command(resume=값)`**: 같은 `thread_id`로 이 값을 넘기면 멈췄던 노드가 다시 실행되고, 이번에는 `interrupt()`가 멈추지 않고 `값`을 돌려줘요.
 - **다시 실행**: 이어 갈 때는 멈춘 줄부터가 아니라 멈춘 노드의 첫 줄부터 다시 실행해요. `interrupt()` 앞에 있는 코드는 두 번 실행돼요.
 
+```mermaid
+sequenceDiagram
+    participant P as 내 프로그램
+    participant N as 멈추는 노드
+    participant S as 체크포인터
+    P->>N: invoke(리뷰, thread_id)
+    Note over N: 첫 줄부터 실행
+    N->>S: interrupt()에서 멈추고 상태와 다음 노드 저장
+    S-->>P: __interrupt__에 담긴 값
+    Note over P,S: 몇 시간이 지나도, 프로그램을 껐다 켜도 저장된 채로 기다려요
+    P->>S: invoke(Command(resume=결정), 같은 thread_id)
+    S->>N: 저장한 상태를 꺼내 줘요
+    Note over N: 첫 줄부터 다시 실행
+    N-->>P: interrupt()가 결정을 돌려주고 끝까지 가요
+```
+
 | 4강 `HumanInTheLoopMiddleware` | 이번 강의 `interrupt()` |
 | --- | --- |
 | 에이전트가 도구를 실행하기 직전에 멈춰요 | 내가 정한 노드의 정한 줄에서 멈춰요 |
@@ -61,7 +80,7 @@ uv add langgraph-checkpoint-postgres "psycopg[binary]"
 
 ## 실습
 
-이 강의 폴더의 [src](./src)를 프로젝트 폴더에 복사해요.
+이 강의 폴더의 [src](./src)에 든 파이썬 파일 아홉 개를 `langchain-agent` 폴더에 바로 넣고, 명령도 모두 거기서 쳐요.
 
 ### 1. 답글 승인 그래프
 
@@ -126,7 +145,7 @@ uv run run_memory.py
 - 세 번 모두 `review_by_owner`에서 멈췄어요. `get_state(config).next`가 "다음에 실행할 노드"를 알려 줘요.
 - 둘째 초안은 리뷰를 따라 하듯 라떼 칭찬으로 시작해서, 사장님이 고친 답글로 바꿨어요. 셋째 초안은 리뷰 문장을 그대로 되풀이해서 거절했어요.
 
-`posted.json`에는 승인하거나 고친 두 개만 있어요.
+`posted.json`에는 승인하거나 고친 두 개만 있어요. `run_memory.py`를 여러 번 돌리면 두 개씩 계속 쌓여요. 처음부터 보려면 `posted.json`을 지우고 다시 돌려요.
 
 ```
 [
@@ -142,6 +161,17 @@ uv run run_memory.py
 ```
 
 ### 3. DB에 저장하고 다른 프로그램에서 이어 가기
+
+[src/forget.py](./src/forget.py)는 새 프로그램에서 2절의 `review-1`을 찾아요.
+
+```bash
+uv run forget.py
+```
+
+```
+values: {}
+next: ()
+```
 
 메모리 체크포인터는 프로그램이 끝나면 사라져요. 사장님이 몇 시간 뒤에 승인한다면 상태를 DB에 둬야 해요. [src/pg_start.py](./src/pg_start.py)는 멈출 때까지만 실행하고 끝나요.
 
@@ -242,9 +272,66 @@ uv run pitfall.py
 이어 가기:
 ```
 
-- 한 노드에 둔 그래프는 이어 갈 때 알림을 한 번 더 보냈어요. 멈춘 노드를 첫 줄부터 다시 실행했기 때문이에요.
+한 노드에 둔 그래프는 이어 갈 때 알림을 한 번 더 보냈어요. 어느 줄이 도는지 [src/which_line.py](./src/which_line.py)로 봐요. 첫째 그래프를 그대로 옮기고, 노드 안의 줄이 돌 때마다 VS Code에 보이는 줄 번호를 찍게 했어요.
+
+```bash
+uv run which_line.py
+```
+
+```
+== 처음 실행
+15번 줄
+  사장님께 알림 문자를 보냈어요.
+16번 줄
+저장된 값: {'review': '주문하고 20분을 기다렸어요.'}
+다음 노드: ('notify_and_wait',)
+
+== 이어 가기
+15번 줄
+  사장님께 알림 문자를 보냈어요.
+16번 줄
+17번 줄
+저장된 값: {'review': '주문하고 20분을 기다렸어요.', 'approved': True}
+다음 노드: ()
+```
+
+1. 처음에는 15번 줄에서 문자를 보내고 16번 줄의 `interrupt()`에서 멈춰요. 17번 줄은 돌지 않아요.
+2. 이때 체크포인터에는 리뷰와 다음 노드 이름, `interrupt()`에 넘긴 값이 남아요. 문자를 보냈다는 것이나 몇 번 줄에서 멈췄는지는 남지 않아요.
+3. 그래서 이어 갈 때는 16번이 아니라 15번 줄부터 다시 돌아 문자가 또 가요.
+4. 이번에는 16번 줄이 멈추지 않고 결정을 돌려줘요. 17번 줄까지 끝나야 `approved`가 저장되고 다음 노드가 비어요.
+
+고칠 때는 이 세 가지를 기억해요.
+
 - 알림 노드를 따로 둔 그래프는 이어 갈 때 `wait`만 다시 실행해서 알림이 한 번이에요. 끝난 노드는 다시 실행하지 않아요.
 - 문자 보내기, 결제, 주문 저장처럼 두 번 하면 안 되는 일은 `interrupt()` 앞에 두지 말고, 노드를 나눠 앞 노드에서 끝내거나 승인 뒤 노드로 옮겨요. 1절의 `draft`가 모델을 부르고 `review_by_owner`는 멈추기만 하는 것도 같은 까닭이에요. 둘을 한 노드에 두면 이어 갈 때 답글을 새로 써요.
+
+### 5. 환불 승인함
+
+배운 것을 모아 봐요. [src/refund_start.py](./src/refund_start.py)는 환불 요청 세 건을 받아 모두 사장님 확인에서 멈추고 끝나요. 요청마다 `refund-1`, `refund-2`, `refund-3`처럼 `thread_id`를 따로 줘요. 돈이 오가는 `refund` 노드는 4절에서 본 대로 `interrupt()` 앞이 아니라 승인 뒤에 둬요. 모델은 쓰지 않아요.
+
+[src/refund_inbox.py](./src/refund_inbox.py)는 나중에 따로 여는 승인함이에요. `get_state()`의 `next`가 남은 요청만 대기 중으로 찍고, `refund-2`를 승인해요.
+
+```bash
+uv run refund_start.py
+uv run refund_inbox.py
+```
+
+```
+멈춤 refund-1: 케이크 1조각 6,500원
+멈춤 refund-2: 라떼 2잔 9,000원
+멈춤 refund-3: 스콘 1개 3,500원
+== 대기 중인 환불
+대기 refund-1: 케이크 1조각 6,500원 ('ask_owner',)
+대기 refund-2: 라떼 2잔 9,000원 ('ask_owner',)
+대기 refund-3: 스콘 1개 3,500원 ('ask_owner',)
+== refund-2 승인
+  환불 처리: 라떼 2잔 9,000원
+== 남은 환불
+대기 refund-1: 케이크 1조각 6,500원 ('ask_owner',)
+대기 refund-3: 스콘 1개 3,500원 ('ask_owner',)
+```
+
+이번에는 `refund_inbox.py`를 고쳐 `refund-3`을 거절해 봐요. `thread_id`와 `action`(`"reject"`)을 바꾸고, 앞줄의 제목도 맞춰요. "환불 처리" 줄 없이 남은 환불이 `refund-1` 하나면 맞게 고쳤어요.
 
 ## 명령어 요약
 
@@ -263,8 +350,10 @@ uv run pitfall.py
 | --- | --- | --- |
 | 이어 갔더니 `KeyError: 'review'` | 멈춘 적 없는 `thread_id`로 이어 가서 그래프가 빈 상태로 처음부터 시작했어요 | 멈출 때 쓴 `thread_id`를 그대로 써요. `get_state(config).next`로 먼저 확인해요 |
 | `psycopg.OperationalError: connection failed: … Connection refused` | `vdb` 컨테이너가 꺼져 있어요 | `docker start vdb` |
+| `psycopg.errors.UndefinedTable: relation "checkpoints" does not exist` | 저장용 표를 만들기 전에 이어 가기나 승인함부터 돌렸어요 | `setup()`이 있는 `pg_start.py`나 `refund_start.py`를 먼저 돌려요 |
 | 이어 갈 때 문자·결제가 두 번 돼요 | `interrupt()` 앞의 코드가 다시 실행돼요 | 노드를 나눠요(4절) |
-| 승인 화면에 낡은 초안이 보여요 | 같은 `thread_id`를 다른 리뷰에도 썼어요 | 리뷰마다 다른 `thread_id`를 써요 |
+| 기다리던 리뷰가 오류 없이 승인 대기에서 사라졌어요 | 같은 `thread_id`로 다른 리뷰를 넣어서 앞 리뷰의 자리를 덮었어요 | 리뷰마다 다른 `thread_id`를 써요 |
+| 새 초안을 쓰는 동안 승인 화면에 앞 초안이 보여요 | 이것도 같은 `thread_id`를 다시 써서예요. 새 초안이 나올 때까지 앞 리뷰의 `reply`가 상태에 남아 있어요 | 리뷰마다 다른 `thread_id`를 써요 |
 
 ## 강사용
 
@@ -281,10 +370,11 @@ python3 ../tools/fill_llm_responses.py 163-langgraph-interrupt
 - `gen_responses.py`는 시작할 때 `review-42` 기록을 지워서 저장 횟수가 늘 같게 나오게 해요. 수강생이 `pg_start.py`를 여러 번 돌리면 숫자가 커져요.
 - 고친 답글 "다음 달부터 2층 자리를 넓혀요"는 예제로 지어낸 문장이에요.
 - 문제 해결의 오류 문구는 같은 날 실제로 낸 문구예요.
+- 2026-12-22에는 5강의 끝 폴더에서 1절부터 5절까지 차례로 돌려 봤어요(Python 3.14, `langchain` 1.7.0, `langgraph` 1.3.5, `langgraph-checkpoint-postgres` 3.3.0, `psycopg` 3.3.10). 답을 고정한 가짜 모델과 따로 띄운 PostgreSQL 17.8을 썼고, `docker` 명령은 돌리지 않았어요. `which_line.py`의 출력과 `UndefinedTable`은 이때 받은 결과예요. 2026-12-23에 4강부터 새로 만든 폴더(`langgraph` 1.3.6)에서도 출력이 같았어요.
 - 한 노드에 `interrupt()`를 여러 번 쓰는 경우, 비동기 `AsyncPostgresSaver`, 오래된 기록 지우기, 시간 되돌리기(`get_state_history`)는 다루지 않아요. 실제 승인 화면은 FastAPI 과목 뒤 미니 프로젝트에서 붙여요.
 - "현업에서는" 링크: /ax/workflow
 
-슬라이드에만 쓰는 출력(`__interrupt__`와 `get_state()` 그대로 찍기, 새 프로그램의 빈 메모리 체크포인터, 오류 두 가지, 환불 승인함)은 `tools/gen_slides_extra.py`가 `tools/out/163-07.txt`~`163-13.txt`로 받아요. 이미 받은 칸은 건너뛰어요. 환불 예제는 `refund-1`~`refund-3` 기록만 쓰고 받은 뒤 지워서, 163-06의 표 출력이 그대로 나와요. DB 연결 실패(163-11)는 다른 사람이 쓰는 `vdb`를 끄지 않으려고 아무 서버도 없는 5433번 포트로 받았어요. 첫 장은 5강의 실제 출력(5강 폴더의 `tools/out/162-01.txt`)을 다시 써요. 슬라이드 원본은 `tools/gen.py`가 만들어요.
+슬라이드와 3·5절에 쓰는 출력(`__interrupt__`와 `get_state()` 그대로 찍기, 새 프로그램의 빈 메모리 체크포인터, 오류 두 가지, 환불 승인함)은 `tools/gen_slides_extra.py`가 `src`의 파일을 돌려 `tools/out`의 `163-07.txt`부터 `163-13.txt`까지로 받아요. 이미 받은 칸은 건너뛰어요. 환불 예제는 `refund-1`, `refund-2`, `refund-3` 기록만 쓰고 받은 뒤 지워서, 163-06의 표 출력이 그대로 나와요. DB 연결 실패(163-11)는 다른 사람이 쓰는 `vdb`를 끄지 않으려고 아무 서버도 없는 5433번 포트로 받았어요. 첫 장은 5강의 실제 출력(5강 폴더의 `tools/out/162-01.txt`)을 다시 써요. 슬라이드 원본은 `tools/gen.py`가 만들어요.
 
 ```bash
 docker start vdb
@@ -293,7 +383,10 @@ python3 tools/gen.py slides
 python3 ../tools/blindcheck.py slides   # 브라우저 없이 겹침을 어림으로 봐요
 node ../tools/build_player.js slides langgraph-interrupt-slides.html
 node ../tools/export.js slides langgraph-interrupt-slides.pdf
+uv run --with langchain==1.7.0 tools/gen_practice.py
 ```
+
+- 실습 칸(`practice.json`)은 `tools/gen_practice.py`가 만들어요. 처음 코드, 틀린 답, 맞는 답을 진짜 `langgraph`와 5강의 흉내(`../162-langgraph-state/tools/mini_langgraph.py`)로 모두 돌려 출력이 같은지 봐요.
 
 </details>
 

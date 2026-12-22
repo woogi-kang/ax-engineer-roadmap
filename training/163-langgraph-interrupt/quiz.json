@@ -1,0 +1,294 @@
+{
+ "parts": [
+  {
+   "part": "멈추기",
+   "questions": [
+    {
+     "id": "a1",
+     "q": "체크포인터를 넣은 그래프의 노드예요. `invoke({\"menu\": \"라떼\"}, config)`를 한 번만 불렀어요. 무엇이 찍히나요?",
+     "code": "def check(state):\n    print(\"재료 확인\")\n    ok = interrupt({\"menu\": state[\"menu\"]})\n    print(\"주문 접수\")\n    return {\"ok\": ok}",
+     "choices": [
+      "`재료 확인`만",
+      "`재료 확인`과 `주문 접수`",
+      "아무것도 안 찍혀요"
+     ],
+     "answer": 0,
+     "notes": [
+      "",
+      "`주문 접수`는 이어 간 뒤에야 찍혀요. 첫 실행은 `interrupt()`에서 멈춰요.",
+      "멈추는 곳은 노드의 첫 줄이 아니라 `interrupt()`를 부른 줄이에요. 그 앞은 이미 돌았어요."
+     ],
+     "explain": "노드는 `interrupt()`를 만날 때까지 돌고 그 줄에서 멈춰요. 뒤의 줄은 `Command(resume=…)`로 이어 가야 돌아요.",
+     "page": 7
+    },
+    {
+     "id": "a2",
+     "q": "`order` → `pay` → `pack` 순서로 이은 그래프가 멈췄어요. `get_state(config).next`는 `('pack',)`이에요. 끝난 노드는 무엇인가요?",
+     "choices": [
+      "`order`",
+      "`order`, `pay`",
+      "`order`, `pay`, `pack`"
+     ],
+     "answer": 1,
+     "notes": [
+      "`pay`도 끝나야 다음이 `pack`이 돼요. `pay`에서 멈췄다면 `next`가 `('pay',)`예요.",
+      "",
+      "모두 끝났다면 `next`는 빈 튜플 `()`이에요."
+     ],
+     "explain": "`next`는 이어 갈 때 실행할 노드예요. `pack`은 안에서 멈춰서 아직 끝나지 않았고, 그 앞의 둘은 끝났어요.",
+     "page": 9
+    },
+    {
+     "id": "a3",
+     "q": "`builder.compile()`에 체크포인터를 안 넣었어요. 첫 `invoke()`는 `__interrupt__`를 돌려줬어요. 이제 `Command(resume=…)`로 이어 가면 어떻게 되나요?",
+     "choices": [
+      "결정을 받아 끝까지 가요",
+      "첫 노드부터 다시 돌고 또 멈춰요",
+      "`RuntimeError`가 나요"
+     ],
+     "answer": 2,
+     "notes": [
+      "멈출 때의 상태를 저장한 곳이 없어서 어디서 이어 갈지 몰라요.",
+      "처음부터 다시 돌지 않아요. LangGraph가 이어 가기를 바로 막아요.",
+      ""
+     ],
+     "explain": "멈추는 것은 체크포인터 없이도 돼요. 이어 가려면 저장된 상태가 있어야 해서 `Cannot use Command(resume=...) without checkpointer`라는 오류가 나요.",
+     "page": 6
+    }
+   ]
+  },
+  {
+   "part": "이어 가기",
+   "questions": [
+    {
+     "id": "b1",
+     "q": "노드가 이렇게 멈춰 있어요. `Command(resume=4000)`으로 이어 가면 상태의 `price`는 무엇이 되나요?",
+     "code": "def ask_price(state):\n    answer = interrupt(\"얼마에 팔까요?\")\n    return {\"price\": answer}",
+     "choices": [
+      "`{'action': 4000}`",
+      "`'얼마에 팔까요?'`",
+      "`4000`"
+     ],
+     "answer": 2,
+     "notes": [
+      "`action`은 우리 답글 그래프가 정한 약속이에요. LangGraph가 붙여 주는 이름이 아니에요.",
+      "멈출 때 밖으로 내보낸 값이에요. 이어 갈 때 `interrupt()`가 돌려주는 값은 `resume`에 넣은 값이에요.",
+      ""
+     ],
+     "explain": "`interrupt()`는 `resume`에 넣은 값을 그대로 돌려줘요. 숫자든 딕셔너리든 넘기는 쪽과 받는 쪽이 같은 모양으로 맞추면 돼요.",
+     "page": 10
+    },
+    {
+     "id": "b2",
+     "q": "승인 화면에 '나중에' 버튼을 더해 `Command(resume={\"action\": \"later\"})`를 보냈어요. `review_by_owner`는 고치지 않았어요. 어떻게 되나요?",
+     "code": "if decision[\"action\"] == \"edit\":\n    return {\"reply\": decision[\"reply\"], \"approved\": True}\nreturn {\"approved\": decision[\"action\"] == \"approve\"}",
+     "choices": [
+      "게시하지 않고 끝나요",
+      "다시 멈춰서 기다려요",
+      "`KeyError`로 멈춰요"
+     ],
+     "answer": 0,
+     "notes": [
+      "",
+      "결정을 받은 노드는 끝까지 가요. 더 기다리게 하려면 `later`일 때 할 일을 따로 만들어야 해요.",
+      "`action` 키는 있어서 오류가 나지 않아요. 값이 `approve`가 아닐 뿐이에요."
+     ],
+     "explain": "`edit`도 `approve`도 아니면 `approved`가 `False`예요. 거절한 것과 똑같이 끝나서, 나중에 보려던 리뷰가 대기 목록에서 빠져요.",
+     "page": 12
+    },
+    {
+     "id": "b3",
+     "q": "사장님이 거절한 리뷰를 잠시 뒤 마음을 바꿔 승인하려고, 같은 `thread_id`로 `Command(resume={\"action\": \"approve\"})`를 보냈어요. 어떻게 되나요?",
+     "choices": [
+      "`draft`부터 돌아 새 초안을 써요",
+      "아무 노드도 안 돌고 게시도 안 돼요",
+      "`review_by_owner`부터 돌아 게시돼요"
+     ],
+     "answer": 1,
+     "notes": [
+      "새 초안은 리뷰를 다시 넣어야 써요. `Command`만 보내면 새로 시작하지 않아요.",
+      "",
+      "거절할 때 이 노드는 이미 끝났어요. 기다리는 `interrupt()`가 없어서 결정을 받을 곳이 없어요."
+     ],
+     "explain": "거절하면 그래프가 `END`까지 가요. 끝난 대화를 이어 가면 오류 없이 마지막 상태만 돌려줘요. 다시 승인받으려면 새 `thread_id`로 리뷰를 넣어요.",
+     "page": 12
+    }
+   ]
+  },
+  {
+   "part": "DB에 저장",
+   "questions": [
+    {
+     "id": "c1",
+     "q": "어제 멈춰 둔 리뷰를 오늘 새 프로그램에서 승인해요. 상태는 PostgreSQL에 있어요. 어제와 똑같아야 하는 것은 무엇인가요?",
+     "choices": [
+      "`thread_id`",
+      "변수 `result`에 담긴 값",
+      "`setup()`을 부르는 줄"
+     ],
+     "answer": 0,
+     "notes": [
+      "",
+      "`result`는 어제 프로그램과 함께 사라졌어요. 필요한 값은 DB에서 `get_state()`로 꺼내요.",
+      "`setup()`은 표를 만드는 일이라 한 번이면 돼요. `pg_resume.py`에는 이 줄이 없어요."
+     ],
+     "explain": "`thread_id`가 DB에서 대화를 찾는 이름이에요. 이름이 같으면 다른 프로그램, 다른 날에도 그 상태에서 이어 가요.",
+     "page": 15
+    },
+    {
+     "id": "c2",
+     "q": "리뷰가 승인을 기다리는데 `pg_start.py`를 고쳐 `review-43`으로 한 번 더 돌렸어요. `setup()`도 또 불렸어요. 그 뒤 `pg_resume.py`로 `review-42`를 승인하면 어떻게 되나요?",
+     "choices": [
+      "`setup()`이 표를 비워서 둘 다 사라졌어요",
+      "둘 다 승인되고 끝나요",
+      "42는 끝나고 43은 계속 기다려요"
+     ],
+     "answer": 2,
+     "notes": [
+      "`setup()`은 표가 없을 때만 만들어요. 들어 있는 기록은 건드리지 않아요.",
+      "결정은 `config`에 적은 `thread_id` 하나에만 가요.",
+      ""
+     ],
+     "explain": "대화마다 따로 저장돼요. 42를 이어 가도 43의 다음 노드는 그대로 `review_by_owner`예요.",
+     "page": 14
+    }
+   ]
+  },
+  {
+   "part": "다시 실행 함정",
+   "questions": [
+    {
+     "id": "d1",
+     "q": "할인 쿠폰 번호를 사장님께 보여 주고 승인받는 노드예요. 사장님이 화면에서 `2073`을 보고 승인했어요. 저장되는 번호는 무엇인가요?",
+     "code": "def make_coupon(state):\n    number = random.randint(1000, 9999)\n    interrupt({\"number\": number})\n    return {\"number\": number}",
+     "choices": [
+      "사장님이 화면에서 본 `2073`",
+      "이어 갈 때 새로 뽑은 번호",
+      "번호 없이 빈 값"
+     ],
+     "answer": 1,
+     "notes": [
+      "`number`는 노드 안의 변수라 저장되지 않아요. 이어 갈 때 첫 줄이 다시 돌면서 번호를 또 뽑아요.",
+      "",
+      "마지막 줄까지 가서 번호는 저장돼요. 사장님이 본 것과 다를 뿐이에요."
+     ],
+     "explain": "멈춘 노드는 첫 줄부터 다시 돌아요. 번호를 앞 노드에서 뽑아 상태에 담으면, 본 번호와 저장된 번호가 같아요.",
+     "page": 18
+    },
+    {
+     "id": "d2",
+     "q": "초안 쓰기와 승인 기다리기를 한 노드에 넣었어요. 리뷰 10개를 하나씩 멈췄다가 모두 승인하면 모델을 몇 번 부르나요?",
+     "code": "def draft_and_wait(state):\n    reply = model.invoke(state[\"review\"]).content\n    decision = interrupt({\"draft\": reply})\n    return {\"reply\": reply, \"approved\": decision[\"action\"] == \"approve\"}",
+     "choices": [
+      "10번",
+      "11번",
+      "20번"
+     ],
+     "answer": 2,
+     "notes": [
+      "노드를 `draft`와 `review_by_owner`로 나눴을 때의 수예요. 한 노드에 있으면 이어 갈 때 또 불러요.",
+      "리뷰마다 따로 멈추고 따로 이어 가요. 다시 도는 것도 리뷰마다예요.",
+      ""
+     ],
+     "explain": "리뷰마다 처음에 한 번, 이어 갈 때 한 번 불러요. 돈과 시간이 두 배로 들고, 사장님이 본 초안과 다른 글이 저장될 수도 있어요.",
+     "page": 18
+    },
+    {
+     "id": "d3",
+     "q": "`save_order` → `notify` → `wait` 순서로 이었고 `interrupt()`는 `wait`에만 있어요. 이어 가면 어느 노드가 다시 도나요?",
+     "choices": [
+      "셋 모두",
+      "`wait`만",
+      "`notify`와 `wait`"
+     ],
+     "answer": 1,
+     "notes": [
+      "끝난 노드의 결과는 저장돼 있어서 처음부터 다시 돌지 않아요.",
+      "",
+      "`notify`는 멈추기 전에 끝났어요. 멈춘 노드 앞의 노드까지 되돌아가지 않아요."
+     ],
+     "explain": "다시 도는 것은 멈춘 노드 하나예요. 그래서 두 번 하면 안 되는 일을 앞 노드에 두면 한 번으로 끝나요.",
+     "page": 19
+    }
+   ]
+  },
+  {
+   "part": "비교와 오류",
+   "questions": [
+    {
+     "id": "e1",
+     "q": "이어 갔더니 `KeyError: 'review'`가 났어요. `get_state(config)`를 찍으니 `values`는 `{}`, `next`는 `()`예요. 무엇부터 볼까요?",
+     "choices": [
+      "DB 컨테이너가 켜져 있는지",
+      "`thread_id`를 똑같이 적었는지",
+      "`review_by_owner`가 돌려주는 키"
+     ],
+     "answer": 1,
+     "notes": [
+      "DB에 닿지 않으면 상태를 읽기 전에 `OperationalError`가 나요. 여기서는 읽었는데 비어 있어요.",
+      "",
+      "아직 그 노드까지 가지도 못했어요. 맨 앞의 `draft`가 빈 상태에서 `review`를 찾다가 멈췄어요."
+     ],
+     "explain": "`values`가 비었다면 그 이름으로 저장된 대화가 없어요. `review-42`를 `review42`로 적어도 오류 없이 빈 상태로 시작해요.",
+     "page": 21
+    },
+    {
+     "id": "e2",
+     "q": "주문 금액을 계산하는 노드와 할인 노드로 된 그래프예요. 에이전트도 도구도 없어요. 할인 전에 사장님이 할인율 숫자를 정하게 하려면 무엇을 쓰나요?",
+     "choices": [
+      "할인 노드 앞에 `interrupt()`를 부르는 노드",
+      "4강의 `HumanInTheLoopMiddleware`",
+      "`get_state(config).next`"
+     ],
+     "answer": 0,
+     "notes": [
+      "",
+      "이 미들웨어는 `create_agent`로 만든 에이전트가 도구를 부르기 직전에 멈춰요. 여기에는 멈출 도구 호출이 없어요.",
+      "어디서 멈췄는지 알려 줄 뿐 그래프를 멈추지는 않아요."
+     ],
+     "explain": "내가 정한 자리에서 멈추고 원하는 모양의 값을 받을 때는 `interrupt()`를 직접 써요. `Command(resume=15)`처럼 숫자만 넘겨도 돼요.",
+     "page": 20
+    }
+   ]
+  },
+  {
+   "part": "실제 상황",
+   "questions": [
+    {
+     "id": "f1",
+     "q": "환불 `refund-1`, `refund-2`, `refund-3`이 모두 기다려요. 1은 거절하고 3은 승인했어요. 승인함을 새로 열면 무엇이 남아 있나요?",
+     "choices": [
+      "`refund-1`과 `refund-2`",
+      "`refund-2`만",
+      "남은 것이 없어요"
+     ],
+     "answer": 1,
+     "notes": [
+      "거절도 결정이에요. `ask_owner`가 끝나고 `END`로 가서 `next`가 비어요.",
+      "",
+      "2에는 아직 아무 결정도 보내지 않아서 `next`가 `('ask_owner',)`예요."
+     ],
+     "explain": "승인함은 `next`가 남은 대화만 찍어요. 승인이든 거절이든 결정을 받은 대화는 끝까지 가서 빠져요.",
+     "page": 24
+    },
+    {
+     "id": "f2",
+     "q": "승인이 끝난 환불에 `Command(resume={\"action\": \"approve\"})`가 한 번 더 왔어요. `refund` 노드는 모두 몇 번 도나요?",
+     "choices": [
+      "1번",
+      "2번",
+      "0번"
+     ],
+     "answer": 0,
+     "notes": [
+      "",
+      "두 번째에는 그래프가 이미 끝나 있어요. 기다리는 노드가 없어서 `refund`까지 가지 않아요.",
+      "첫 승인에서 이미 한 번 돌았어요. 뒤에 온 요청이 앞의 일을 되돌리지는 않아요."
+     ],
+     "explain": "끝난 대화에 결정을 또 보내도 노드가 돌지 않아요. 다만 오류도 없으니, 화면에는 `next`를 먼저 보고 '이미 처리한 환불'이라고 알려 줘요.",
+     "page": 24
+    }
+   ]
+  }
+ ]
+}
