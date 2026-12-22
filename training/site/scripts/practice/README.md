@@ -52,6 +52,18 @@ python3 build_replay_db.py 32-database-basics   # tools/out.json의 mysql, psql 
 python3 build_replay_nb.py 53-logistic-regression   # tools/demo.log의 노트북 셀 출력(47~53)
 ```
 
+## React 실습 칸의 Tailwind
+
+React와 Next.js 칸(84~)의 클래스는 `engines/practice-tailwind.css`에서 와요. 사이트에는 Tailwind를 설치하지 않고, 진짜 Tailwind로 한 번 만든 CSS를 레포에 둬요. 교안, 슬라이드, 확인 문제, 실습 칸에 나온 이름과 그 옆의 값(`p-4`를 배웠으면 `p-5`도)이 들어 있어요.
+
+`practice-check.mjs`는 교안에 적힌 클래스가 이 CSS에 있는지도 봐요. 없는 이름이 나오면 Tailwind가 깔린 앱 폴더를 주고 다시 만들어요.
+
+```bash
+node scripts/practice/tailwind.mjs ~/my-cafe
+```
+
+직접 만든 CSS의 이름이거나 일부러 틀리게 적은 이름이면 `scripts/practice/tailwind.mjs`의 `NOT_TAILWIND`에 적어요.
+
 ## 수업 출력과 대조하기
 
 `npm run build` 뒤 `postbuild`가 `scripts/practice-check.mjs`로 파이썬, SQL 칸을 모두 실행해서 수업 출력과 견줘요. 다른 칸에 `diff` 메모가 없으면 빌드가 실패해요. 차이를 읽고 이유를 적을 때는 `node scripts/practice-check.mjs 36 --accept`로 메모 자리를 만든 뒤 문장을 고쳐요. 줄 끝 빈칸과 메모리 주소(`at 0x…`)는 보지 않아요.

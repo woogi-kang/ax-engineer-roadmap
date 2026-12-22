@@ -1,5 +1,6 @@
 // 실습 칸 엔진과 데이터를 public/에 복사해요(빌드와 dev 전에 실행).
 //  - engines/*.mjs              → public/engines/
+//  - engines/practice-tailwind.css → public/engines/ (줄여서)
 //  - Pyodide 코어(npm pyodide)   → public/engines/pyodide/
 //  - PGlite(npm @electric-sql/pglite) → public/engines/pglite/
 //  - 챕터 폴더의 practice.json   → public/practice/<폴더>.json
@@ -7,7 +8,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
-import { build as esbuild } from "esbuild";
+import { build as esbuild, transform } from "esbuild";
 
 const SITE = path.resolve(import.meta.dirname, "..");
 const ROOT = path.resolve(SITE, "..");
@@ -38,6 +39,9 @@ await esbuild({
   define: { "process.env.NODE_ENV": '"production"' },
   outfile: path.join(PUB, "engines/react-runtime.js"),
 });
+// React 실습 칸의 Tailwind예요. 만드는 법은 scripts/practice/tailwind.mjs에 있어요.
+const tailwind = await transform(fs.readFileSync(path.join(SITE, "engines/practice-tailwind.css"), "utf8"), { loader: "css", minify: true });
+fs.writeFileSync(path.join(PUB, "engines/practice-tailwind.css"), tailwind.code);
 
 const PY = ["pyodide.mjs", "pyodide.asm.mjs", "pyodide.asm.wasm", "python_stdlib.zip", "pyodide-lock.json"];
 for (const f of PY) copy(nm(`pyodide/${f}`), path.join(PUB, "engines/pyodide", f));

@@ -13,6 +13,7 @@ import { makeSql } from "../engines/sql-core.mjs";
 import { makeJs } from "../engines/js-core.mjs";
 import { jobOf } from "../engines/practice.mjs";
 import { compare } from "../engines/compare.mjs";
+import { missingClasses } from "./practice/tailwind.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..", "..");
 const args = process.argv.slice(2);
@@ -140,4 +141,11 @@ for (const { d, cell, c } of bad) {
 }
 console.log(`\n실습 칸 ${total}개: 같음 ${same}, 다름(메모 있음) ${noted}, 다름(메모 없음) ${bad.length}  ${((Date.now() - t0) / 1000).toFixed(1)}초`);
 if (skipped.length) console.warn(`경고: 파이썬 패키지를 받아 두지 못해서 건너뛴 챕터: ${skipped.join(", ")}`);
-if (bad.length && !accept) process.exit(1);
+const missing = missingClasses();
+if (missing.length) {
+  console.error(`\nReact 실습 칸의 CSS에 없는 클래스 ${missing.length}개\n  ${missing.join("\n  ")}
+고치는 법
+  Tailwind 이름이면: node scripts/practice/tailwind.mjs <Tailwind가 깔린 앱 폴더>로 engines/practice-tailwind.css를 다시 만들어요.
+  직접 만든 CSS의 이름이거나 일부러 틀리게 적은 이름이면: scripts/practice/tailwind.mjs의 NOT_TAILWIND에 더해요.`);
+}
+if ((bad.length || missing.length) && !accept) process.exit(1);
