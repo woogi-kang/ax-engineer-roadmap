@@ -70,7 +70,7 @@ export PATH=/usr/lib/jvm/java-25-openjdk-amd64/bin:/tmp/n26/node_modules/node/bi
 export NODE_PATH=/home/claude/ax-engineer-roadmap/training/site/node_modules PLAYWRIGHT_BROWSERS_PATH=/home/claude/pw-browsers
 PROJ=/home/claude/w/r119 CAP=/home/claude/w/r119/captures bash tools/capture.sh
 python3 tools/collect.py /home/claude/w/r119/captures /home/claude/w/r119
-python3 tools/gen.py slides                   # slides/*.html과 deck.json
+python3 tools/gen.py slides
 node ../tools/build_player.js slides firebase-auth-slides.html
 node ../tools/export.js slides firebase-auth-slides.pdf
 node ../tools/check.js slides /home/claude/review/119/raw
@@ -78,4 +78,4 @@ node ../tools/boxcheck.js slides
 node ../tools/playshots.js firebase-auth-slides.html /home/claude/review/119/played
 ```
 
-`capture.sh`를 돌리기 전에 Next.js 19강의 공지 서버(127.0.0.1:8000)가 켜져 있어야 해요. `capture.sh`는 끝나면 dev 서버와 에뮬레이터를 꺼요. 원본 출력은 `/home/claude/w/r119/captures/`에 있어요.
+`gen.py`는 `slides/*.html`과 `deck.json`을 만들어요. `capture.sh`를 돌리기 전에 Next.js 19강의 공지 서버(127.0.0.1:8000)가 켜져 있어야 해요. `capture.sh`는 끝나면 dev 서버와 에뮬레이터를 꺼요. 원본 출력은 `/home/claude/w/r119/captures/`에 있어요.
