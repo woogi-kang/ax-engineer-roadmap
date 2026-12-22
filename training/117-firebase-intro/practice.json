@@ -242,10 +242,8 @@
    "part": "6 · 실제 상황",
    "steps": [
     {
-     "cmd": "npx firebase emulators:start --project demo-next-cafe --export-on-exit=./emulat",
+     "cmd": "npx firebase emulators:start --project demo-next-cafe --export-on-exit=./emulator-data",
      "out": [
-      "",
-      "or-data",
       "… (Ctrl+C)",
       "i  Automatically exporting data using --export-on-exit \"./emulator-data\" please",
       " wait for the export to finish...",
@@ -253,10 +251,8 @@
      ]
     },
     {
-     "cmd": "npx firebase emulators:start --project demo-next-cafe --import=./emulator-data",
+     "cmd": "npx firebase emulators:start --project demo-next-cafe --import=./emulator-data --export-on-exit",
      "out": [
-      "",
-      "--export-on-exit",
       "i  firestore: Importing data from ~/next-cafe/emulator-data/firestore_export/fi",
       "restore_export.overall_export_metadata"
      ]

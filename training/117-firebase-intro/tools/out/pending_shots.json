@@ -18,6 +18,6 @@
   "id": "p3con3",
   "shot": "tools/out/shots/console-firestore-create.png",
   "what": "데이터베이스 만들기 창: 위치를 고르고, 프로덕션 모드와 테스트 모드 중 하나를 고르는 단계",
-  "where": "빌드 > Firestore Database > 데이터베이스 만들기"
+  "where": "Databases & Storage > Firestore > Create database ([TK: 콘솔의 한국어 메뉴 이름])"
  }
 ]

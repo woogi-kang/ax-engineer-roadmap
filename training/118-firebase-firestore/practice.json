@@ -56,7 +56,7 @@
    "part": "2 · 가장 작은 예제",
    "steps": [
     {
-     "cmd": "node --env-file=.env.local \\\n  scripts/seed-menus.mjs",
+     "cmd": "node --env-file=.env.local scripts/seed-menus.mjs",
      "out": [
       "The `credentials` option is deprecated. Ple…",
       "메뉴 4개를 옮겼어요"
@@ -86,7 +86,7 @@
    "part": "3 · 하나씩 보기",
    "steps": [
     {
-     "cmd": "node --env-file=.env.local race.mjs",
+     "cmd": "node --env-file=.env.local scripts/race.mjs",
      "out": [
       "[트랜잭션 없이]",
       "  실패: 6 ALREADY_EXISTS: entity already exists: En…",
@@ -105,7 +105,7 @@
    "part": "3 · 하나씩 보기",
    "steps": [
     {
-     "cmd": "node --env-file=.env.local try-delete.mjs",
+     "cmd": "node --env-file=.env.local scripts/try-delete.mjs",
      "out": [
       "99번 문서가 있나요? false",
       "99번을 지웠어요. 오류가 없어요"
@@ -120,18 +120,18 @@
    "part": "3 · 하나씩 보기",
    "steps": [
     {
-     "cmd": "git diff --stat f117 f118",
+     "cmd": "git status --short",
      "out": [
-      " .env.example           |   7 +",
-      " app/admin/actions.ts   |   7 +-",
-      " app/admin/page.tsx     |   4 +",
-      " data/menus.ts          |  53 ++---",
-      " firestore.rules        |   5 +",
-      " lib/firebase/admin.ts  |  17 ++",
-      " package-lock.json      | 516 ++++++++++++++++++++++++++++++++++++++++++++-----",
-      " package.json           |   2 +",
-      " scripts/seed-menus.mjs |  22 +++",
-      " 9 files changed, 556 insertions(+), 77 deletions(-)"
+      " M .env.example",
+      " M app/admin/actions.ts",
+      " M app/admin/page.tsx",
+      " M data/menus.ts",
+      " M firestore.rules",
+      " M package-lock.json",
+      " M package.json",
+      "?? lib/firebase/admin.ts",
+      "?? scripts/make-demo-key.mjs",
+      "?? scripts/seed-menus.mjs"
      ]
     }
    ]

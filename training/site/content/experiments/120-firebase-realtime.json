@@ -1,0 +1,557 @@
+{
+  "scenes": [
+    {
+      "scene": "react",
+      "slide": 11,
+      "name": "두 화면이 같이 바뀌는 순간",
+      "title": "문서가 바뀌면 손님 화면은 언제 바뀔까요?",
+      "why": "관리자가 완료로 바꾸기를 누른 뒤 문서, 관리자 화면, 손님 화면이 어떤 순서로 바뀌는지 넘겨 봐요. 손님 화면이 주문을 읽는 방법도 바꿔 봐요.",
+      "intro": "맨 윗줄은 Firestore에 있는 문서예요. 그 아래가 관리자 화면과 손님 화면이에요. 관리자 화면은 늘 onSnapshot으로 지켜봐요.",
+      "file": "MyOrders.tsx (줄인 모양)",
+      "mount": "Cafe",
+      "setup": [
+        "type Order = { id: number; name: string; status: string };",
+        "type Snap = { docs: { data: () => Order }[] };",
+        "let saved: Order[] = [{ id: 1, name: \"아메리카노 2잔\", status: \"준비 중\" }];",
+        "const watchers = new Set<() => void>();",
+        "const q = \"내 주문\";",
+        "const snapOf = (): Snap => { const now = saved.map((o) => ({ ...o })); return { docs: now.map((o) => ({ data: () => o })) }; };",
+        "const getDocs = async (_q: string) => snapOf();",
+        "const onSnapshot = (_q: string, next: (snap: Snap) => void) => { let on = true; const tell = () => { if (on) next(snapOf()); }; watchers.add(tell); Promise.resolve().then(tell); return () => { on = false; watchers.delete(tell); }; };",
+        "let drawDoc = () => {};",
+        "const patch = () => { setTimeout(() => { saved = [{ ...saved[0], status: \"완료\" }]; drawDoc(); setTimeout(() => watchers.forEach((tell) => tell()), 10); }, 100); };",
+        "function FirestoreDoc() { const [status, setStatus] = useState(saved[0].status); useEffect(() => { drawDoc = () => setStatus(saved[0].status); }, []); return <p>문서 orders/1 · {status}</p>; }",
+        "function AdminScreen() { const [list, setList] = useState<Order[]>([]); useEffect(() => onSnapshot(q, (snap) => setList(snap.docs.map((d) => d.data()))), []); return <section><h2>관리자 화면</h2>{list.map((o) => <p key={o.id}>{o.id}번 a@example.com 님 · {o.status}{o.status === \"준비 중\" && <button onClick={patch}>완료로 바꾸기</button>}</p>)}</section>; }",
+        "function Cafe() { return <main><FirestoreDoc /><AdminScreen /><MyOrders /></main>; }"
+      ],
+      "code": [
+        "function MyOrders() {",
+        "  const [orders, setOrders] = useState<Order[]>([]);",
+        "  const show = (snap: Snap) => setOrders(snap.docs.map((d) => d.data()));",
+        "  const load = () => getDocs(q).then(show);",
+        "",
+        "  useEffect(() => {",
+        "    %how%",
+        "  }, []);",
+        "",
+        "  return (",
+        "    <section>",
+        "      <h2>손님 화면</h2>",
+        "      {orders.map((o) => (",
+        "        <p key={o.id}>{o.id}번 {o.name} · {o.status}</p>",
+        "      ))}",
+        "    </section>",
+        "  );",
+        "}"
+      ],
+      "view": [
+        "screen"
+      ],
+      "foot": "브라우저 안에서 흉내 낸 Firestore예요. 에뮬레이터를 켜지 않아도 넘겨 볼 수 있어요. 요청에 0.1초가 걸린다고 정했고, 실제로 잰 시간은 11쪽에 있어요.",
+      "knobs": [
+        {
+          "id": "how",
+          "label": "손님 화면이 읽는 방법",
+          "options": [
+            {
+              "id": "snap",
+              "label": "지켜보기",
+              "code": "return onSnapshot(q, show);"
+            },
+            {
+              "id": "poll",
+              "label": "5초마다 읽기",
+              "code": "load(); const t = setInterval(load, 5000); return () => clearInterval(t);"
+            },
+            {
+              "id": "once",
+              "label": "열 때 한 번 읽기",
+              "code": "load();"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "do": [
+            {
+              "click": "완료로 바꾸기"
+            }
+          ],
+          "at": "end",
+          "label": "관리자가 완료로 바꾸기를 눌러요",
+          "note": "PATCH 요청이 Next 서버로 떠났어요. 문서도 두 화면도 아직 준비 중이에요."
+        },
+        {
+          "do": [
+            {
+              "wait": 100
+            }
+          ],
+          "at": "end",
+          "label": "서버가 문서를 고쳐요",
+          "note": "Admin SDK가 orders/1의 status를 완료로 바꿨어요. 화면은 아직 옛 내용이에요."
+        },
+        {
+          "do": [
+            {
+              "wait": 10
+            }
+          ],
+          "at": "end",
+          "line": {
+            "by": "how",
+            "snap": 3,
+            "poll": 7,
+            "once": 7
+          },
+          "label": "Firestore가 지켜보는 화면에 보내요",
+          "note": {
+            "by": "how",
+            "snap": "관리자 화면과 손님 화면이 같은 변경을 받았어요. 손님은 새로 고치지 않았어요.",
+            "poll": "관리자 화면은 지켜보고 있어서 바뀌었어요. 손님 화면은 다음 5초가 돌아올 때까지 옛 내용이에요.",
+            "once": "관리자 화면은 지켜보고 있어서 바뀌었어요. 손님 화면은 열 때 한 번 읽고 끝이라 바뀐 것을 몰라요."
+          }
+        },
+        {
+          "do": [
+            {
+              "wait": 5000
+            }
+          ],
+          "at": "end",
+          "line": {
+            "by": "how",
+            "snap": 7,
+            "poll": 4,
+            "once": 7
+          },
+          "label": "5초를 더 기다려요",
+          "note": {
+            "by": "how",
+            "snap": "그동안 바뀐 문서가 없어서 onSnapshot이 show를 다시 부르지 않았어요.",
+            "poll": "load가 다시 돌아서 이제 완료가 보여요. 바뀐 문서가 없어도 5초마다 읽기는 계속돼요.",
+            "once": "여전히 준비 중이에요. 새로 고쳐야 MyOrders가 다시 읽어요."
+          }
+        }
+      ],
+      "predict": {
+        "after": 3
+      },
+      "cases": [
+        {
+          "set": {
+            "how": "snap"
+          },
+          "ask": "손님 화면이 onSnapshot으로 지켜보고 있어요. 문서가 완료로 바뀐 바로 뒤, 손님 화면에는 무엇이 보일까요?",
+          "options": [
+            "준비 중",
+            "완료"
+          ],
+          "answer": "완료",
+          "expect": {
+            "screen": "1번 아메리카노 2잔 · 완료"
+          },
+          "why": "Firestore가 바뀐 문서를 지켜보는 화면 모두에 보내요. 두 화면이 같이 바뀌어요."
+        },
+        {
+          "set": {
+            "how": "poll"
+          },
+          "ask": "손님 화면이 5초마다 다시 읽어요. 문서가 완료로 바뀐 바로 뒤, 손님 화면에는 무엇이 보일까요?",
+          "options": [
+            "준비 중",
+            "완료"
+          ],
+          "answer": "준비 중",
+          "expect": {
+            "screen": "1번 아메리카노 2잔 · 준비 중"
+          },
+          "why": "다음에 읽을 때까지는 바뀐 것을 몰라요. 운이 나쁘면 5초 가까이 늦어요."
+        },
+        {
+          "set": {
+            "how": "once"
+          },
+          "after": 4,
+          "ask": "손님 화면이 열 때 한 번만 읽어요. 문서가 완료로 바뀌고 5초가 지나면 손님 화면에는 무엇이 보일까요?",
+          "options": [
+            "준비 중",
+            "완료"
+          ],
+          "answer": "준비 중",
+          "expect": {
+            "screen": "1번 아메리카노 2잔 · 준비 중"
+          },
+          "why": "getDocs는 부를 때 한 번 읽고 끝나요. 3강의 화면이 10초 뒤에도 준비 중이던 까닭이에요."
+        }
+      ]
+    },
+    {
+      "scene": "react",
+      "slide": 16,
+      "name": "표시와 쿠키",
+      "title": "관리자 표시를 붙이면 바로 들어갈 수 있을까요?",
+      "why": "사장님 계정에 admin 표시를 붙인 뒤 /admin/orders가 언제 403에서 200으로 바뀌는지 봐요.",
+      "intro": "사장님은 표시가 없을 때 로그인했어요. 계정 기록은 Firebase에 있고, 쿠키는 브라우저에 있어요.",
+      "file": "AdminOrders.tsx (흉내)",
+      "mount": "AdminOrders",
+      "code": [
+        "function AdminOrders() {",
+        "  const [account, setAccount] = useState({ admin: false }); // 계정 기록",
+        "  const [cookie, setCookie] = useState({ admin: false }); // __session 쿠키",
+        "  const [visits, setVisits] = useState(1);",
+        "",
+        "  const makeAdmin = () => setAccount({ admin: true });",
+        "  const takeAway = () => setAccount({ admin: false });",
+        "  const refresh = () => setVisits(visits + 1);",
+        "  const login = () => setCookie({ admin: account.admin });",
+        "",
+        "  return (",
+        "    <main>",
+        "      <p>/admin/orders {visits}번째 열기</p>",
+        "      <p>{cookie.admin ? \"200 주문 관리\" : \"403 관리자만 볼 수 있어요\"}</p>",
+        "      <button onClick={makeAdmin}>make-admin 실행</button>",
+        "      <button onClick={takeAway}>표시 빼기</button>",
+        "      <button onClick={refresh}>새로 고침</button>",
+        "      <button onClick={login}>다시 로그인</button>",
+        "    </main>",
+        "  );",
+        "}"
+      ],
+      "read": [
+        "account",
+        "cookie"
+      ],
+      "view": [
+        "screen",
+        "vars"
+      ],
+      "foot": "로그인, 쿠키, proxy.ts가 하는 일을 작은 컴포넌트 하나로 흉내 냈어요. 진짜 코드는 14쪽과 17쪽에 있어요.",
+      "knobs": [
+        {
+          "id": "then",
+          "label": "표시를 붙인 다음 할 일",
+          "options": [
+            {
+              "id": "refresh",
+              "label": "새로 고침"
+            },
+            {
+              "id": "login",
+              "label": "다시 로그인"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "do": [
+            {
+              "click": "make-admin 실행"
+            }
+          ],
+          "at": "end",
+          "line": 6,
+          "label": "make-admin을 실행해요",
+          "note": "계정 기록만 바뀌었어요. 쿠키는 로그인할 때 만든 그대로라서 아직 403이에요."
+        },
+        {
+          "do": {
+            "by": "then",
+            "refresh": [
+              {
+                "click": "새로 고침"
+              }
+            ],
+            "login": [
+              {
+                "click": "다시 로그인"
+              }
+            ]
+          },
+          "at": "end",
+          "line": {
+            "by": "then",
+            "refresh": 14,
+            "login": 9
+          },
+          "label": {
+            "by": "then",
+            "refresh": "화면을 새로 고쳐요",
+            "login": "로그아웃하고 다시 로그인해요"
+          },
+          "note": {
+            "by": "then",
+            "refresh": "화면을 다시 열어도 서버가 보는 것은 옛 쿠키예요. 쿠키의 admin은 여전히 false예요.",
+            "login": "새 ID 토큰에 admin이 실리고, 그 토큰으로 새 쿠키를 만들었어요."
+          }
+        }
+      ],
+      "predict": {
+        "after": 2
+      },
+      "again": {
+        "do": [
+          {
+            "click": "표시 빼기"
+          },
+          {
+            "click": "새로 고침"
+          }
+        ],
+        "at": "end",
+        "line": 14,
+        "label": "계정에서 표시를 빼고 새로 고쳐요",
+        "note": {
+          "by": "then",
+          "refresh": "쿠키에는 처음부터 표시가 없었어요. 그대로 403이에요.",
+          "login": "계정 기록은 false가 됐지만 쿠키는 true예요. 이 쿠키가 끝나거나 세션을 끊을 때까지 들어갈 수 있어요."
+        }
+      },
+      "cases": [
+        {
+          "set": {
+            "then": "refresh"
+          },
+          "ask": "make-admin을 실행한 뒤 화면을 새로 고치면 무엇이 나올까요?",
+          "options": [
+            "403",
+            "200"
+          ],
+          "answer": "403",
+          "expect": {
+            "screen": "403 관리자만 볼 수 있어요"
+          },
+          "why": "proxy.ts는 계정 기록이 아니라 쿠키를 봐요. 쿠키에는 로그인할 때의 표시가 들어 있어요.",
+          "again": {
+            "ask": "이번에는 계정에서 표시를 빼고 새로 고쳐요. 무엇이 나올까요?",
+            "options": [
+              "403",
+              "200"
+            ],
+            "answer": "403",
+            "expect": {
+              "screen": "403 관리자만 볼 수 있어요"
+            },
+            "why": "쿠키의 admin이 바뀐 적이 없어요."
+          }
+        },
+        {
+          "set": {
+            "then": "login"
+          },
+          "ask": "make-admin을 실행한 뒤 로그아웃하고 다시 로그인하면 무엇이 나올까요?",
+          "options": [
+            "403",
+            "200"
+          ],
+          "answer": "200",
+          "expect": {
+            "screen": "200 주문 관리"
+          },
+          "why": "다시 로그인하면 새 표시가 담긴 쿠키를 받아요.",
+          "again": {
+            "ask": "직원이 그만두어 계정에서 표시를 뺐어요. 직원이 화면을 새로 고치면 무엇이 나올까요?",
+            "options": [
+              "403",
+              "200"
+            ],
+            "answer": "200",
+            "expect": {
+              "screen": "200 주문 관리"
+            },
+            "why": "이미 만든 쿠키는 옛 표시를 그대로 가져요. 바로 막으려면 3강처럼 revokeRefreshTokens로 세션도 끊어요."
+          }
+        }
+      ]
+    },
+    {
+      "scene": "react",
+      "slide": 25,
+      "name": "정리 함수와 구독 수",
+      "title": "화면을 오갈 때마다 구독은 몇 개가 남을까요?",
+      "why": "useEffect가 끊는 함수를 돌려줄 때와 돌려주지 않을 때, 살아 있는 구독과 알림 횟수를 견줘 봐요.",
+      "intro": "내 주문 화면을 처음 열었어요. 주문 구독이 하나 생겼어요.",
+      "file": "MyOrders.tsx (줄인 모양)",
+      "mount": "Cafe",
+      "setup": [
+        "type Order = { id: number; name: string; status: string };",
+        "type Snap = { docs: { data: () => Order }[] };",
+        "let saved: Order[] = [{ id: 1, name: \"아메리카노 2잔\", status: \"준비 중\" }];",
+        "const watchers = new Set<() => void>();",
+        "const q = \"내 주문\";",
+        "const snapOf = (): Snap => { const now = saved.map((o) => ({ ...o })); return { docs: now.map((o) => ({ data: () => o })) }; };",
+        "let alarms = 0; let changed = false;",
+        "let drawCount = () => {};",
+        "const onSnapshot = (_q: string, next: (snap: Snap) => void) => { let on = true; const tell = () => { if (!on) return; if (changed) alarms += 1; next(snapOf()); }; watchers.add(tell); drawCount(); Promise.resolve().then(tell); return () => { on = false; watchers.delete(tell); drawCount(); }; };",
+        "const change = () => { saved = [{ ...saved[0], status: \"완료\" }]; changed = true; watchers.forEach((tell) => tell()); drawCount(); };",
+        "function Count() { const [live, setLive] = useState(0); const [rang, setRang] = useState(0); useEffect(() => { drawCount = () => { setLive(watchers.size); setRang(alarms); }; drawCount(); }, []); return <section><p>살아 있는 주문 구독 {live}개</p><p>주문을 바꾼 뒤 불린 알림 함수 {rang}번</p></section>; }",
+        "function Cafe() { const [page, setPage] = useState(\"my\"); return <main><button onClick={() => setPage(\"menu\")}>메뉴</button><button onClick={() => setPage(\"my\")}>내 주문</button><button onClick={change}>서버에서 완료로 바꾸기</button><Count />{page === \"my\" ? <MyOrders /> : <p>메뉴 화면</p>}</main>; }"
+      ],
+      "code": [
+        "function MyOrders() {",
+        "  const [orders, setOrders] = useState<Order[]>([]);",
+        "",
+        "  useEffect(() => {",
+        "    const stopOrders = onSnapshot(q, (snap) => {",
+        "      setOrders(snap.docs.map((d) => d.data()));",
+        "    });",
+        "    %clean%",
+        "  }, []);",
+        "",
+        "  return (",
+        "    <section>",
+        "      {orders.map((o) => (",
+        "        <p key={o.id}>{o.id}번 {o.name} · {o.status}</p>",
+        "      ))}",
+        "    </section>",
+        "  );",
+        "}"
+      ],
+      "view": [
+        "screen"
+      ],
+      "foot": "브라우저 안에서 흉내 낸 Firestore이고, StrictMode를 끄고 셌어요. 개발 서버에서는 StrictMode가 효과를 한 번 더 돌려서 정리 함수가 없으면 들어올 때마다 2개씩 쌓여요. 25쪽의 12번은 그렇게 여섯 번 들어와서 센 값이에요.",
+      "knobs": [
+        {
+          "id": "clean",
+          "label": "정리 함수",
+          "options": [
+            {
+              "id": "on",
+              "label": "있음",
+              "code": "return () => stopOrders();"
+            },
+            {
+              "id": "off",
+              "label": "없음",
+              "code": "// return () => stopOrders();"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "do": [
+            {
+              "click": "메뉴"
+            }
+          ],
+          "at": "end",
+          "line": 8,
+          "label": "메뉴 화면으로 가요",
+          "note": {
+            "by": "clean",
+            "on": "MyOrders가 화면에서 빠질 때 React가 정리 함수를 불렀어요. 구독이 끊겼어요.",
+            "off": "MyOrders는 화면에서 빠졌는데 끊는 함수를 부른 곳이 없어요. 구독이 남았어요."
+          }
+        },
+        {
+          "do": [
+            {
+              "click": "내 주문"
+            }
+          ],
+          "at": "end",
+          "line": 5,
+          "label": "내 주문으로 돌아와요",
+          "note": {
+            "by": "clean",
+            "on": "새로 지켜보기 시작했어요. 살아 있는 구독은 하나예요.",
+            "off": "새 구독이 하나 더 생겨서 두 개예요."
+          }
+        },
+        {
+          "do": [
+            {
+              "click": "메뉴"
+            },
+            {
+              "click": "내 주문"
+            },
+            {
+              "click": "메뉴"
+            },
+            {
+              "click": "내 주문"
+            },
+            {
+              "click": "메뉴"
+            },
+            {
+              "click": "내 주문"
+            },
+            {
+              "click": "메뉴"
+            },
+            {
+              "click": "내 주문"
+            }
+          ],
+          "at": "end",
+          "line": 8,
+          "label": "메뉴와 내 주문을 네 번 더 오가요",
+          "note": {
+            "by": "clean",
+            "on": "몇 번을 오가도 지금 화면의 구독 하나만 살아 있어요.",
+            "off": "내 주문에 들어온 횟수만큼 쌓였어요."
+          }
+        },
+        {
+          "do": [
+            {
+              "click": "서버에서 완료로 바꾸기"
+            }
+          ],
+          "at": "end",
+          "line": 6,
+          "label": "서버에서 주문 하나를 바꿔요",
+          "note": {
+            "by": "clean",
+            "on": "지금 화면의 구독만 알림을 받아서 한 번 불렸어요.",
+            "off": "남은 구독마다 알림 함수가 한 번씩 불렸어요. 떠난 화면의 것도 불려요."
+          }
+        }
+      ],
+      "predict": {
+        "after": 1
+      },
+      "cases": [
+        {
+          "set": {
+            "clean": "on"
+          },
+          "ask": "정리 함수가 있어요. 내 주문에서 메뉴 화면으로 가면 살아 있는 주문 구독은 몇 개일까요?",
+          "options": [
+            "0개",
+            "1개",
+            "2개"
+          ],
+          "answer": "0개",
+          "expect": {
+            "screen": "살아 있는 주문 구독 0개"
+          },
+          "why": "useEffect가 돌려준 함수를 React가 화면에서 빠질 때 불러요. 그 함수가 구독을 끊어요."
+        },
+        {
+          "set": {
+            "clean": "off"
+          },
+          "after": 4,
+          "ask": "정리 함수가 없어요. 내 주문에 모두 여섯 번 들어온 뒤 주문 하나를 바꾸면 알림 함수는 몇 번 불릴까요?",
+          "options": [
+            "1번",
+            "2번",
+            "6번"
+          ],
+          "answer": "6번",
+          "expect": {
+            "screen": "주문을 바꾼 뒤 불린 알림 함수 6번"
+          },
+          "why": "들어올 때마다 구독이 하나씩 생겼고 끊은 것은 없어요. 화면에는 주문이 한 줄로 보이지만 알림 함수는 여섯 번 불려요."
+        }
+      ]
+    }
+  ]
+}
