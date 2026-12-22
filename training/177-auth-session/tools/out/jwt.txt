@@ -1,0 +1,4 @@
+$ node try-jwt.mjs
+{"alg":"HS256","typ":"JWT"}
+{"sub":"a","exp":1800000000}
+43 글자 서명

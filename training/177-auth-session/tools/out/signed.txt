@@ -1,0 +1,11 @@
+$ curl -i -c a.txt -d "user=a&password=pw-a" http://localhost:4100/login
+HTTP/1.1 303 See Other
+Content-Type: application/json; charset=utf-8
+Set-Cookie: session=a.1797977572.wfu4oCR9HAjvWBnjzdgG1vLmrWQSIbYSsnrKbBDXnzM; Path=/
+Location: /my-orders
+Date: Tue, 22 Dec 2026 21:12:52 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"ok":true}

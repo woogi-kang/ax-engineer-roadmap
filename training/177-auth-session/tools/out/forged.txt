@@ -1,0 +1,8 @@
+$ curl -b "session=a.1797977572.wfu4oCR9HAjvWBnjzdgG1vLmrWQSIbYSsnrKbBDXnzM" http://localhost:4100/my-orders
+[{"id":1,"userId":"a","menu":"라떼","price":5000},{"id":3,"userId":"a","menu":"녹차","price":4800}]
+$ curl -b "session=b.1797977572.wfu4oCR9HAjvWBnjzdgG1vLmrWQSIbYSsnrKbBDXnzM" http://localhost:4100/my-orders
+{"error":"로그인해 주세요"}
+$ curl -b "session=a.1798063972.wfu4oCR9HAjvWBnjzdgG1vLmrWQSIbYSsnrKbBDXnzM" http://localhost:4100/my-orders
+{"error":"로그인해 주세요"}
+$ curl -b "session=b" http://localhost:4100/my-orders
+{"error":"로그인해 주세요"}

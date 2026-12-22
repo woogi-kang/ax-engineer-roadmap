@@ -1,0 +1,41 @@
+<section id="lab" data-transition="none" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:44px;width:1728px;font-size:26px;font-weight:700;color:#5A3BB8">3. 서명 붙이기</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:56px;font-weight:700;line-height:1.2;color:#1D2330">눌러 보기: 이 쿠키는 통과할까요?</h2>
+<style>.pl button{font-family:'Noto Sans KR', Arial, sans-serif;font-size:28px;font-weight:700;height:64px;padding:0 24px;border-radius:14px;border:2px solid #CFCABF;background:#FFFFFF;color:#4A5262;cursor:pointer}.pl button.on{background:#5A3BB8;border-color:#5A3BB8;color:#FFFFFF}.pl button:focus-visible{outline:4px solid #2459C9;outline-offset:3px}</style>
+<p style="position:absolute;left:96px;top:196px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">보내는 쿠키</p>
+<div id="pl-c" class="pl" style="position:absolute;left:96px;top:240px;display:flex;flex-direction:row;gap:14px"><button data-v="same">받은 그대로</button><button data-v="name" class=on>이름을 b로</button><button data-v="late">기한을 하루 뒤로</button><button data-v="cut">서명을 지우고</button><button data-v="old">두 시간 전에 받은 것</button></div>
+<p style="position:absolute;left:96px;top:336px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">서버가 확인하는 것</p>
+<div id="pl-k" class="pl" style="position:absolute;left:96px;top:380px;display:flex;flex-direction:row;gap:14px"><button data-v="none" class=on>이름만 읽기</button><button data-v="sign">서명까지 확인</button><button data-v="both">서명과 기한 확인</button></div>
+<div id="pl-tok" style="position:absolute;left:96px;top:510px;width:1728px;height:160px;display:flex;flex-direction:row;gap:12px;align-items:center"><div style="height:150px;min-width:220px;border-radius:16px;border:3px solid #A33131;display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:700;color:#A33131;white-space:nowrap">b</div><div style="font-size:72px;font-weight:900;color:#6A7180">.</div><div style="height:150px;min-width:440px;border-radius:16px;border:3px solid #B26A00;display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:700;color:#B26A00;white-space:nowrap">기한</div><div style="font-size:72px;font-weight:900;color:#6A7180">.</div><div style="height:150px;min-width:600px;border-radius:16px;border:3px solid #5A3BB8;display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:700;color:#5A3BB8;white-space:nowrap">a의 서명</div></div>
+<p id="pl-say" style="position:absolute;left:96px;top:716px;width:1728px;font-size:76px;font-weight:900;line-height:1.3;color:#A33131">b로 통과해요</p>
+<p id="pl-why" style="position:absolute;left:96px;top:840px;width:1728px;font-size:40px;line-height:1.45;color:#4A5262">이름이 b이니 b라고 믿어요. 누가 고쳤는지 묻지 않았어요.</p>
+<script type="text/slide-js">
+const COOKIES = {"same": [["a", "기한", "a의 서명"], -1], "name": [["b", "기한", "a의 서명"], 0], "late": [["a", "늘린 기한", "a의 서명"], 1], "cut": [["a", "기한", ""], 2], "old": [["a", "지난 기한", "a의 서명"], -1]}, GOT = {"none": {"same": "a", "name": "b", "late": "a", "cut": "a", "old": "a"}, "sign": {"same": "a", "name": null, "late": null, "cut": null, "old": "a"}, "both": {"same": "a", "name": null, "late": null, "cut": null, "old": null}};
+// 눌러 보기 (177): which cookie passes which check. Runs inside the slide player as function(sec, api).
+// gen.py puts COOKIES and GOT above this file. GOT comes from running auth.mjs (tools/lab.mjs), so nothing is computed here.
+const $ = id => sec.querySelector('#' + id);
+const WHY = {
+  none: { same: '이름이 a이니 a라고 믿어요.', name: '이름이 b이니 b라고 믿어요. 누가 고쳤는지 묻지 않았어요.', late: '기한은 보지도 않아요.', cut: '서명이 없는 것도 몰라요.', old: '기한이 지난 것도 몰라요.' },
+  sign: { same: '다시 계산한 서명과 같아요.', name: 'b로 다시 계산한 서명은 a의 서명과 달라요.', late: '서명은 기한까지 묶어서 계산해요. 기한을 고쳐도 어긋나요.', cut: '견줄 서명이 없어요.', old: '서명은 진짜라서 통과해요. 기한을 안 보면 언제까지나 통해요.' },
+  both: { same: '서명도 맞고 기한도 남았어요.', name: 'b로 다시 계산한 서명은 a의 서명과 달라요.', late: '서명은 기한까지 묶어서 계산해요. 기한을 고쳐도 어긋나요.', cut: '견줄 서명이 없어요.', old: '서명은 맞지만 기한이 지났어요.' }
+};
+let c = 'name', k = 'none';
+function draw() {
+  for (const [id, v] of [['pl-c', c], ['pl-k', k]]) for (const b of $(id).querySelectorAll('button')) { b.classList.toggle('on', b.dataset.v === v); b.setAttribute('aria-pressed', b.dataset.v === v); }
+  const [parts, bad] = COOKIES[c];
+  $('pl-tok').innerHTML = parts.map((t, i) => {
+    const col = i === bad ? '#A33131' : ['#2459C9', '#B26A00', '#5A3BB8'][i];
+    return `<div style="height:150px;min-width:${[220, 440, 600][i]}px;border-radius:16px;border:3px ${t ? 'solid' : 'dashed'} ${col};display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:700;color:${col};white-space:nowrap">${t || '지웠어요'}</div>`;
+  }).join('<div style="font-size:72px;font-weight:900;color:#6A7180">.</div>');
+  const who = GOT[k][c];
+  const fooled = who && (c === 'name' || c === 'late' || c === 'cut' || c === 'old');
+  $('pl-say').textContent = who ? `${who}로 통과해요` : '막혔어요 (401)';
+  $('pl-say').style.color = who ? (fooled ? '#A33131' : '#1F8A4C') : (c === 'same' ? '#A33131' : '#1F8A4C');
+  $('pl-why').textContent = WHY[k][c];
+}
+$('pl-c').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { c = b.dataset.v; draw(); } });
+$('pl-k').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { k = b.dataset.v; draw(); } });
+return { enter() { c = 'name'; k = 'none'; draw(); } };
+</script>
+<aside>윗줄에서 보낼 쿠키를, 아랫줄에서 서버가 확인하는 것을 골라요. 처음에는 이름을 b로 고친 쿠키에 이름만 읽는 서버를 골라 뒀어요. b로 통과해요. 아랫줄을 서명까지 확인으로 바꾸면 막혀요. 다음에는 두 시간 전에 받은 쿠키를 골라 봐요. 서명은 진짜라서 서명까지만 보면 통과하고, 기한까지 봐야 막혀요. 결과는 auth.mjs의 함수를 확인하는 줄만 빼고 실제로 돌려 얻었어요.</aside>
+</section>
