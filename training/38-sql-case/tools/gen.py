@@ -1304,7 +1304,7 @@ for k, (lab, x) in enumerate(pts):
 o.append(p(f"position:absolute;left:1500px;top:{LY + 4}px;width:120px;height:56px;border-radius:14px;background:{NLBG};border:3px dashed {NL};text-align:center;font-family:{MONO};font-size:24px;font-weight:700;line-height:50px;color:{NL}", "NULL", bi("pop", 3) + DELAY(600)))
 o.append(p(f"position:absolute;left:96px;top:{LY - 34}px;font-size:23px;color:{SUB}", "작은 값", bi("rise", 3)))
 o.append(p(f"position:absolute;left:1640px;top:{LY - 34}px;font-size:23px;color:{SUB}", "큰 값", bi("rise", 3)))
-W("o-null", o, "NULL은 가장 큰 값처럼 서요. DESC면 맨 앞이에요. 구로구 회원을 이메일 순서로 세웠어요. 이메일이 비어 있는 박도현과 양다인이 맨 뒤에 섰어요. 수업 코드처럼 DESC로 큰 것부터 세우면 이 두 사람이 맨 앞에 와요. PostgreSQL은 NULL을 어떤 값보다 큰 값처럼 다뤄요. 아래 그림의 오른쪽 끝에 NULL이 있다고 생각하면 돼요. 1강에서 가격이 NULL인 상품이 DESC 맨 앞에 왔던 것과 같은 이유예요. 이메일이 있는 회원부터 보고 싶다면 이 순서가 불편해요. 다음 장에서 고쳐요." + REAL)
+W("o-null", o, "NULL은 가장 큰 값처럼 서요. DESC면 맨 앞이에요. 구로구 회원을 이메일 순서로 세웠어요. 이메일이 비어 있는 박도현과 양다인이 맨 뒤에 섰어요. DESC로 큰 것부터 세우면 이 두 사람이 맨 앞에 와요. PostgreSQL은 NULL을 어떤 값보다 큰 값처럼 다뤄요. 아래 그림의 오른쪽 끝에 NULL이 있다고 생각하면 돼요. 1강에서 가격이 NULL인 상품이 DESC 맨 앞에 왔던 것과 같은 이유예요. 이메일이 있는 회원부터 보고 싶다면 이 순서가 불편해요. 다음 장에서 고쳐요." + REAL)
 
 # =====================================================================
 # part 3: NULLS LAST / FIRST
@@ -1393,7 +1393,7 @@ o += [ta.html(), tb.html()]
 o += tag(ta, i9a, "테니스가 수영보다 먼저", RED, 1, at=ta.sx(i9a, "90000") + ta.sw("90000"))
 o += tag(tb, i9b, "가나다 순", GR, 2, at=tb.sx(i9b, "90000") + tb.sw("90000"))
 o.append(caption("shop_demo의 기본 정렬 규칙(en_US.utf8)은 한글을 가나다 순으로 세우지 않을 때가 있어요. 가나다 순이 꼭 필요하면 그 기준 뒤에 COLLATE \"C\"를 붙여요.", ta.y + ta.h + 36, 3, size=26))
-W("x-collate", o, "한글 이름은 가나다 순으로 안 설 때가 있어요. 수업 코드 그대로 수강료가 8만 원 이상인 강좌를 비싼 것부터, 같으면 이름순으로 세웠어요. 그런데 9만 원인 두 강좌에서 테니스 입문이 수영 고급반보다 먼저 나왔어요. ㅅ이 ㅌ보다 앞이니 수영이 먼저여야 해요. 데이터베이스를 만들 때 정해진 기본 정렬 규칙이 en_US.utf8인데, 이 규칙은 한글을 가나다 순으로 세우지 않을 때가 있어요. 가나다 순이 꼭 필요하면 오른쪽처럼 그 기준 뒤에 COLLATE C를 붙여요. 글자 번호 순서로 세우는데, 한글 글자 번호는 가나다 순서로 매겨져 있어요." + REAL)
+W("x-collate", o, "한글 이름은 가나다 순으로 안 설 때가 있어요. 수강료가 8만 원 이상인 강좌를 비싼 것부터, 같으면 이름순으로 세웠어요. 그런데 9만 원인 두 강좌에서 테니스 입문이 수영 고급반보다 먼저 나왔어요. ㅅ이 ㅌ보다 앞이니 수영이 먼저여야 해요. 데이터베이스를 만들 때 정해진 기본 정렬 규칙이 en_US.utf8인데, 이 규칙은 한글을 가나다 순으로 세우지 않을 때가 있어요. 가나다 순이 꼭 필요하면 오른쪽처럼 그 기준 뒤에 COLLATE C를 붙여요. 글자 번호 순서로 세우는데, 한글 글자 번호는 가나다 순서로 매겨져 있어요." + REAL)
 
 # =====================================================================
 # part 5: real situations
@@ -1415,7 +1415,7 @@ for k, (cname, col, bgc) in enumerate(cats):
     o.append(p(f"position:absolute;left:{RX + tw(cname, 28, mono=False) + 70:.0f}px;top:{y + 4}px;font-size:28px;font-weight:900;color:{col};white-space:nowrap", f"{len(names)}명", bi("pop", k + 1)))
     o.append(note(RX, y + 64, 1824 - RX, e(", ".join(names[:4]) + (" 외" if len(names) > 4 else "")), SUB, 23, k + 1))
 o.append(note(RX, 270 + 3 * 150 + 20, 1824 - RX, "등급별로 몇 명인지 SQL로 세는 GROUP BY는 4강에서 배워요.", SUB, 23, 4))
-W("e-fee", o, "첫 번째 실제 상황이에요. 영등포구 회원에게 다음 달 요금 안내문을 보내려고 해요. 수업 코드 그대로 1960년 이전 출생은 할인, 2000년 이후 출생은 청소년, 나머지는 일반이에요. 나이 순서로 보려고 birth_year로 세우고, 같은 해에 태어나면 이름순으로 세웠어요. 할인 2명, 일반 7명, 청소년 3명이에요. 지금은 눈으로 셌지만, 등급별로 몇 명인지 SQL로 세는 방법은 4강에서 GROUP BY로 배워요." + REAL)
+W("e-fee", o, "첫 번째 실제 상황이에요. 영등포구 회원에게 다음 달 요금 안내문을 보내려고 해요. 1960년 이전 출생은 할인, 2000년 이후 출생은 청소년, 나머지는 일반이에요. 나이 순서로 보려고 birth_year로 세우고, 같은 해에 태어나면 이름순으로 세웠어요. 할인 2명, 일반 7명, 청소년 3명이에요. 지금은 눈으로 셌지만, 등급별로 몇 명인지 SQL로 세는 방법은 4강에서 GROUP BY로 배워요." + REAL)
 
 o = frame("e-time", EB5, "시간표 만들기: 시작 시각으로 새벽, 오전, 오후, 저녁을 붙여요", C5)
 et = Q("e-time")
