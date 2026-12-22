@@ -5,7 +5,7 @@
  "cells": [
   {
    "id": "s0-config-1",
-   "page": 9,
+   "page": 8,
    "title": "Git에게 내 이름을 알려 줘요",
    "part": "2. 혼자 기록하기",
    "steps": [
@@ -33,7 +33,7 @@
   },
   {
    "id": "s1-init-1",
-   "page": 10,
+   "page": 9,
    "title": "폴더를 Git 저장소로 만들어요",
    "part": "2. 혼자 기록하기",
    "steps": [
@@ -44,7 +44,7 @@
     {
      "cmd": "git init",
      "out": [
-      "Initialized empty Git repository in /Users/kim/hello-git/.git/"
+      "Initialized empty Git repository in /home/kim/hello-git/.git/"
      ]
     },
     {
@@ -61,7 +61,7 @@
   },
   {
    "id": "s2-create-1",
-   "page": 11,
+   "page": 10,
    "title": "새 파일을 하나 만들어요",
    "part": "2. 혼자 기록하기",
    "steps": [
@@ -84,7 +84,7 @@
   },
   {
    "id": "s3-add-1",
-   "page": 12,
+   "page": 11,
    "title": "파일을 대기실에 올려요",
    "part": "2. 혼자 기록하기",
    "steps": [
@@ -108,7 +108,7 @@
   },
   {
    "id": "s4-commit-1",
-   "page": 13,
+   "page": 12,
    "title": "대기실에 올린 모습을 커밋해요",
    "part": "2. 혼자 기록하기",
    "steps": [
@@ -131,7 +131,7 @@
   },
   {
    "id": "s5-edit-1",
-   "page": 14,
+   "page": 13,
    "title": "커밋한 파일을 다시 고쳐요",
    "part": "2. 혼자 기록하기",
    "steps": [
@@ -153,7 +153,7 @@
   },
   {
    "id": "s6-mixed-1",
-   "page": 15,
+   "page": 14,
    "title": "add 한 뒤에 또 고치면 어떻게 될까요?",
    "part": "2. 혼자 기록하기",
    "steps": [
@@ -179,7 +179,7 @@
   },
   {
    "id": "s7-commit2-1",
-   "page": 16,
+   "page": 15,
    "title": "add, commit을 한 번 더 해요",
    "part": "2. 혼자 기록하기",
    "steps": [
@@ -205,16 +205,10 @@
   },
   {
    "id": "commit-why-1",
-   "page": 17,
+   "page": 16,
    "title": "한 달 뒤, 어느 쪽 기록을 읽고 싶나요?",
    "part": "2. 혼자 기록하기",
    "steps": [
-    {
-     "cmd": "",
-     "out": [
-      "아무렇게나"
-     ]
-    },
     {
      "cmd": "git log --oneline",
      "out": [
@@ -229,16 +223,10 @@
   },
   {
    "id": "commit-why-2",
-   "page": 17,
+   "page": 16,
    "title": "한 달 뒤, 어느 쪽 기록을 읽고 싶나요?",
    "part": "2. 혼자 기록하기",
    "steps": [
-    {
-     "cmd": "",
-     "out": [
-      "규칙대로"
-     ]
-    },
     {
      "cmd": "git log --oneline",
      "out": [
@@ -253,7 +241,7 @@
   },
   {
    "id": "s9-remote-1",
-   "page": 20,
+   "page": 19,
    "title": "GitHub 주소를 origin이라는 이름으로 등록해요",
    "part": "3. GitHub과 연결",
    "steps": [
@@ -274,7 +262,7 @@
   },
   {
    "id": "s10-push-1",
-   "page": 21,
+   "page": 20,
    "title": "내 커밋을 GitHub으로 보내요",
    "part": "3. GitHub과 연결",
    "steps": [
@@ -298,7 +286,7 @@
   },
   {
    "id": "s11-ahead-1",
-   "page": 22,
+   "page": 21,
    "title": "status는 깨끗한데, GitHub에는 없어요",
    "part": "3. GitHub과 연결",
    "steps": [
@@ -334,7 +322,7 @@
   },
   {
    "id": "s12-push2-1",
-   "page": 23,
+   "page": 22,
    "title": "한 번 더 push 해서 맞춰요",
    "part": "3. GitHub과 연결",
    "steps": [
@@ -357,7 +345,7 @@
   },
   {
    "id": "s13-clone-1",
-   "page": 24,
+   "page": 23,
    "title": "팀원이 저장소를 통째로 받아요",
    "part": "4. 함께 작업하기",
    "steps": [
@@ -388,7 +376,7 @@
   },
   {
    "id": "s13-clone-2",
-   "page": 24,
+   "page": 23,
    "title": "팀원이 저장소를 통째로 받아요",
    "part": "4. 함께 작업하기",
    "steps": [
@@ -416,7 +404,7 @@
   },
   {
    "id": "s14-fetch-1",
-   "page": 25,
+   "page": 24,
    "title": "GitHub 소식을 받아만 와요",
    "part": "4. 함께 작업하기",
    "steps": [
@@ -444,7 +432,7 @@
   },
   {
    "id": "s15-pull-1",
-   "page": 26,
+   "page": 25,
    "title": "받아서 내 것에 합쳐요",
    "part": "4. 함께 작업하기",
    "steps": [
@@ -464,7 +452,7 @@
   },
   {
    "id": "s16-oops-1",
-   "page": 30,
+   "page": 29,
    "title": "앗, 잘못 커밋했어요",
    "part": "5. 되돌리기",
    "steps": [
@@ -494,7 +482,7 @@
   },
   {
    "id": "s17-reset-1",
-   "page": 31,
+   "page": 30,
    "title": "push 전이면 reset으로 커밋을 취소해요",
    "part": "5. 되돌리기",
    "steps": [
@@ -517,7 +505,7 @@
   },
   {
    "id": "reflog-1",
-   "page": 33,
+   "page": 32,
    "title": "reset으로 지운 커밋, git reflog로 찾아요",
    "part": "5. 되돌리기",
    "steps": [
@@ -534,7 +522,7 @@
   },
   {
    "id": "reflog-2",
-   "page": 33,
+   "page": 32,
    "title": "reset으로 지운 커밋, git reflog로 찾아요",
    "part": "5. 되돌리기",
    "steps": [
@@ -548,14 +536,14 @@
   },
   {
    "id": "s18-revert-1",
-   "page": 34,
+   "page": 33,
    "title": "push 한 커밋은 revert로 되돌려요",
    "part": "5. 되돌리기",
    "steps": [
     {
-     "cmd": "",
+     "cmd": "git push origin main",
      "out": [
-      "# b81d4e2(실수한 커밋)을 이미 push한 상태"
+      "   e73617d..b81d4e2  main -> main"
      ]
     },
     {
@@ -568,22 +556,21 @@
     {
      "cmd": "git push origin main",
      "out": [
-      "To https://github.com/kim/hello-git.git",
       "   b81d4e2..c4e9a07  main -> main"
      ]
     }
    ]
   },
   {
-   "id": "err-lock-fix-1",
-   "page": 38,
-   "title": "이 메시지가 보이면 팻말만 떼요",
+   "id": "err-lock-1",
+   "page": 35,
+   "title": "index.lock은 Git의 ‘사용 중’ 팻말이에요",
    "part": "6. 문제 해결",
    "steps": [
     {
      "cmd": "git add hello.md",
      "out": [
-      "fatal: Unable to create '/Users/kim/hello-git/.git/index.lock': File exists.",
+      "fatal: Unable to create '/home/kim/hello-git/.git/index.lock': File exists.",
       "Another git process seems to be running in this repository, ..."
      ]
     }
@@ -591,7 +578,7 @@
   },
   {
    "id": "err-nothing-1",
-   "page": 39,
+   "page": 36,
    "title": "commit 했는데 아무 일도 없어요",
    "part": "6. 문제 해결",
    "steps": [
@@ -615,7 +602,7 @@
   },
   {
    "id": "err-upstream-1",
-   "page": 41,
+   "page": 38,
    "title": "git push만 쳤더니 멈춰요",
    "part": "6. 문제 해결",
    "steps": [
@@ -635,33 +622,19 @@
   },
   {
    "id": "err-rejected-1",
-   "page": 42,
-   "title": "push 했더니 rejected가 나와요",
+   "page": 39,
+   "title": "push가 거절되면 받아서 합친 뒤 다시 보내요",
    "part": "6. 문제 해결",
    "steps": [
     {
      "cmd": "git push origin main",
      "out": [
-      " ! [rejected]        main -> main (fetch first)",
-      "error: failed to push some refs to 'https://github.com/kim/hello-git.git'",
-      "hint: Updates were rejected because the remote contains work that you do not",
-      "hint: have locally. ..."
+      " ! [rejected]        main -> main (fetch first)"
      ]
-    }
-   ]
-  },
-  {
-   "id": "err-rejected-fix-1",
-   "page": 43,
-   "title": "pull 설정을 한 번 해 두고 받아서 합쳐요",
-   "part": "6. 문제 해결",
-   "steps": [
+    },
     {
      "cmd": "git pull origin main",
      "out": [
-      "From https://github.com/kim/hello-git",
-      " * branch            main       -> FETCH_HEAD",
-      "hint: You have divergent branches and need to specify how to reconcile them.",
       "fatal: Need to specify how to reconcile divergent branches."
      ]
     },
