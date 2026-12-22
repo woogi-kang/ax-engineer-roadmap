@@ -4,9 +4,9 @@
 
 | 종류 | 챕터 | 실행 | 수업 출력이 오는 곳 |
 | --- | --- | --- | --- |
-| `python` | 12~27, 45 | 브라우저 안 Pyodide(파이썬 3.14) | 챕터 `tools/run_nb.py`를 실제 Jupyter 커널로 실행한 출력 |
+| `python` | 12~28, 45 | 브라우저 안 Pyodide(파이썬 3.14) | 챕터 `tools/run_nb.py`를 실제 Jupyter 커널로 실행한 출력 |
 | `sql` | 36~43 | 브라우저 안 PGlite(PostgreSQL 19) | 챕터 `tools/demo.py`가 실제 `postgres:18` psql에서 담은 `tools/out.json` |
-| `replay` | 01~11, 28~35, 44, 46~53 | 실행하지 않아요. 친 명령이 맞으면 수업 출력을 보여 줘요 | 덱의 터미널 화면, `tools/out.json`, `tools/demo-output.txt`, 노트북 챕터는 `tools/demo.log` |
+| `replay` | 01~11, 29~35, 44, 46~53 | 실행하지 않아요. 친 명령이 맞으면 수업 출력을 보여 줘요 | 덱의 터미널 화면, `tools/out.json`, `tools/demo-output.txt`, 노트북 챕터는 `tools/demo.log` |
 
 32는 MySQL과 PostgreSQL 화면을 읽는 챕터라, 수업에서 실제로 친 SQL을 따라 치면 그 화면이 나오는 재생형이에요(프롬프트 `mysql>`, `cafe=#`은 step의 `ps`).
 47~53(머신러닝)은 브라우저에서 돌리지 않고, 수업에서 실제 Jupyter 커널로 실행한 출력을 보여 줘요. 셀 하나가 step 하나이고, 여러 줄 코드는 칸에 그대로 붙여 넣어 Ctrl+Enter(Mac은 Cmd+Enter)로 실행해요. 그림이 나오는 셀은 `note`로 슬라이드를 보라고 알려요.
