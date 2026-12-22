@@ -173,7 +173,7 @@ for k, tk in enumerate(CHUNKS):
 fx, fy = first_empty
 o.append(tag(xs + 14, fy + 52, "끝 신호와 토큰 수를 담은 조각", GRAY, 3, size=32))
 o.append(caption(fy + 160, "조각 하나가 대체로 토큰 하나예요. 채팅 화면에서 글자가 한 자씩 나오는 것이 이 조각들이에요.", 4))
-d.save("stream", o, "invoke 대신 stream을 부르면 답이 다 만들어질 때까지 기다리지 않고, 생기는 대로 조각을 하나씩 줘요. for 문으로 받으면서 바로 찍어요. 메뉴 세 개를 쉼표로 이어 달라고 했더니 열여섯 조각이 왔어요. 아메리카노가 다섯 조각인 것은 LLM API와 프롬프팅 1강에서 본 토큰 나누기 그대로예요. 끝의 빈 조각 둘은 다 끝났다는 신호와 토큰 수를 담은 마지막 조각이라 글자가 없어요. 1과목에서는 stream=True를 줬던 일을 이렇게 해요. 화면에 흘려 보이는 일은 LLM API와 프롬프팅 7강에서 FastAPI에 붙일 때 다시 해요." + RUNN, part=("p3", "스트리밍"))
+d.save("stream", o, "invoke 대신 stream을 부르면 답이 다 만들어질 때까지 기다리지 않고, 생기는 대로 조각을 하나씩 줘요. for 문으로 받으면서 바로 찍어요. 메뉴 세 개를 쉼표로 이어 달라고 했더니 열여섯 조각이 왔어요. 아메리카노가 다섯 조각인 것은 LLM API와 프롬프팅 1강에서 본 토큰 나누기 그대로예요. 끝의 빈 조각 둘은 다 끝났다는 신호와 토큰 수를 담은 마지막 조각이라 글자가 없어요. ollama 패키지라면 ollama.chat에 stream=True를 주는 일이에요. 코드의 flush=True는 조각을 받는 대로 바로 화면에 내보내라는 뜻이에요. 이 값이 없으면 파이썬이 글자를 모았다가 줄이 끝날 때 한꺼번에 보여 줘서 조각으로 온 티가 안 나요." + RUNN, part=("p3", "스트리밍"))
 
 ADD = '''chunks = list(model.stream("아메리카노, 라떼, 레몬 에이드를 쉼표로 이어 한 줄로 적어 주세요."))
 total = chunks[0]
@@ -313,7 +313,7 @@ rows_ = [['ollama.chat(model="…", messages=[…])', 'init_chat_model("ollama:�
 o.append(table(96, 210, 1728, [("1과목 (ollama)", 864), ("LangChain", 864)], rows_, fs=26, rowh=96,
                colors={(i, 1): (A if i in (1, 3) else MSG) for i in range(6)}, mono_cols=(0, 1), attrs=STAGGER(1, 80)))
 o.append(caption(210 + table_h(rows_, 96) + 40, "다른 회사 모델로 옮길 때는 init_chat_model 줄의 회사 글자와 설정, 그리고 패키지를 고쳐요.", 2))
-d.save("compare", o, "오늘 본 것을 1과목 코드와 한 표에 놓았어요. 왼쪽은 ollama 패키지에서만 맞는 이름이고, 오른쪽은 LangChain이 회사마다 맞춰 주는 이름이에요. 하는 일은 줄마다 같아요. 그래서 1과목에서 배운 내용은 하나도 버리지 않아요. 프롬프트를 어떻게 쓰는지, 왜 검사하는지는 그대로예요. 오른쪽으로 짜 두면 Ollama에서 연습한 코드를 회사의 클라우드 모델로 옮길 때 첫 줄과 패키지만 고쳐요. 첫 줄에서는 회사 글자를 바꾸고, seed처럼 그 회사가 안 받는 설정을 빼요. seed를 남기면 Anthropic은 모델을 부르는 순간 TypeError로 멈춰요.", part=("p6", "비교와 오류"))
+d.save("compare", o, "오늘 본 것을 1과목 코드와 한 표에 놓았어요. 넷째 줄의 stream=True만 1과목에서 안 써 본 값이에요. 왼쪽은 ollama 패키지에서만 맞는 이름이고, 오른쪽은 LangChain이 회사마다 맞춰 주는 이름이에요. 하는 일은 줄마다 같아요. 그래서 1과목에서 배운 내용은 하나도 버리지 않아요. 프롬프트를 어떻게 쓰는지, 왜 검사하는지는 그대로예요. 오른쪽으로 짜 두면 Ollama에서 연습한 코드를 회사의 클라우드 모델로 옮길 때 첫 줄과 패키지만 고쳐요. 첫 줄에서는 회사 글자를 바꾸고, seed처럼 그 회사가 안 받는 설정을 빼요. seed를 남기면 Anthropic은 모델을 부르는 순간 TypeError로 멈춰요.", part=("p6", "비교와 오류"))
 
 o = d.page("e_key", "6. 비교와 오류", "빈칸 이름이 틀리면 missing variables가 나와요")
 c = Code(96, 200, 1728, 'prompt.invoke({"text": "라떼는 고소한데 자리가 너무 좁아요."})', title="빈칸 이름을 틀린 코드", lang="py", fs=34, lh=1.7, sid="e_key")
@@ -348,7 +348,7 @@ o.append(t2.mark(3, 0, '{"분류": "좋음"}', A))
 d.save("e_brace", o, "틀에서는 중괄호가 빈칸 표시예요. 그래서 출력 형식 예시로 JSON을 그대로 넣으면, 그 안의 분류라는 글자까지 빈칸으로 읽어요. 앞 장과 같은 missing variables 오류가 나는데, 빠졌다는 이름이 이상하게 따옴표 붙은 분류예요. 글자 그대로의 중괄호를 쓰고 싶으면 두 번 겹쳐 써요. 채운 결과에서는 다시 하나로 돌아와요. LLM API와 프롬프팅 5강처럼 JSON 모양을 예시로 보여 줄 때 자주 만나요. 오류 메시지는 첫 줄만 보여 줬어요." + NORUN)
 
 o = d.page("e_pkg", "6. 비교와 오류", "다른 회사 모델은 그 회사 패키지가 있어야 만들어져요")
-c = Code(96, 200, 1728, 'init_chat_model("openai:gpt-5-mini")', title="회사만 바꾼 코드", lang="py", fs=34, lh=1.7, sid="e_pkg")
+c = Code(96, 200, 1728, 'init_chat_model("openai:gpt-6.1-terra")', title="회사만 바꾼 코드", lang="py", fs=34, lh=1.7, sid="e_pkg")
 o.append(c.html())
 o.append(c.mark(1, 0, "openai", SLATE))
 t = Term(96, 200 + c.h + 40, 1728, out_rows(O("159-11")), fs=28, title="터미널", sid="e_pkg")
@@ -357,7 +357,7 @@ o.append(t.box(2, t.find("requires"), "requires the langchain-openai package", E
 fx = Code(96, 200 + c.h + 40 + t.h + 40, 1728, "uv add langchain-openai", title="고치기", lang="sh", fs=34, lh=1.7, sid="e_pkg")
 o.append(f'<div{rise(3)}>' + fx.html() + '</div>')
 o.append(caption(200 + c.h + 40 + t.h + 40 + fx.h + 40, "패키지를 넣은 뒤에는 그 회사의 API 키도 있어야 실제로 불러요. 이 과목은 Ollama로만 실습해요.", 4))
-d.save("e_pkg", o, "init_chat_model은 회사 글자를 보고 그 회사의 연결 패키지를 찾아요. openai라고 적었는데 langchain-openai가 없으면 이 ImportError가 나요. 1강에서 anthropic으로 본 것과 같은 모양이에요. 메시지가 pip install을 권하지만 우리는 uv add로 넣어요. 패키지만 넣는다고 끝은 아니에요. 그 회사의 API 키를 환경 변수로 줘야 실제로 불러요. 이 과목은 키를 받지 않고 Ollama로만 실습해요." + NORUN)
+d.save("e_pkg", o, "init_chat_model은 회사 글자를 보고 그 회사의 연결 패키지를 찾아요. openai라고 적었는데 langchain-openai가 없으면 이 ImportError가 나요. 1강에서 anthropic으로 본 것과 같은 모양이에요. 콜론 뒤의 모델 이름은 예시예요. 회사는 옛 모델을 없애기도 하니 쓸 때마다 그 회사 문서에서 지금 있는 이름을 골라요. 메시지가 pip install을 권하지만 우리는 uv add로 넣어요. 패키지만 넣는다고 끝은 아니에요. 그 회사의 API 키를 환경 변수로 줘야 실제로 불러요. 이 과목은 키를 받지 않고 Ollama로만 실습해요." + NORUN)
 
 # =====================================================================================================================
 # part 7: 실제 상황
@@ -373,7 +373,7 @@ o.append(t.html())
 o.append(t.mark(2, 1, "ChatOllama", A))
 o.append(t.mark(3, 3, "ChatAnthropic", SLATE))
 o.append(caption(200 + c.h + 40 + t.h + 40, "개발할 때는 Ollama, 서비스에서는 회사 모델처럼 자리마다 다른 값을 줘요.", 4))
-d.save("x_config", o, "실제 서비스에서는 모델 이름을 코드에 적지 않고 환경 변수로 받는 일이 많아요. 위 코드는 LLM_MODEL 값을 그대로 init_chat_model에 넘겨요. 같은 코드를 값만 바꿔 두 번 실행했어요. ollama 값이면 ChatOllama가 만들어지고, anthropic 값이면 ChatAnthropic을 만들려다 패키지가 없다고 멈춰요. 코드는 한 글자도 안 바꿨어요. 그래서 이 코드에는 seed를 넣지 않았어요. 회사마다 안 받는 설정이 달라서, 값만 바꿔 쓸 코드에는 옮겨 갈 회사들이 모두 받는 설정만 적어요. 내 컴퓨터에서는 Ollama로 연습하고, 서비스 서버에서는 키가 있는 회사 모델로 돌리는 식이에요. 두 줄 모두 모델을 부르지는 않았어요." + NORUN, part=("p7", "실제 상황"))
+d.save("x_config", o, "실제 서비스에서는 모델 이름을 코드에 적지 않고 환경 변수로 받는 일이 많아요. 위 코드는 LLM_MODEL 값을 그대로 init_chat_model에 넘겨요. 같은 코드를 값만 바꿔 두 번 실행했어요. ollama 값이면 ChatOllama가 만들어지고, anthropic 값이면 ChatAnthropic을 만들려다 패키지가 없다고 멈춰요. 코드는 한 글자도 안 바꿨어요. 값은 맥과 Git Bash라면 LLM_MODEL=값 uv run 파일 이름처럼 명령 앞에 붙이고, PowerShell이라면 $env:LLM_MODEL에 먼저 넣어요. 안 넣으면 KeyError로 멈춰요. 그래서 이 코드에는 seed를 넣지 않았어요. 회사마다 안 받는 설정이 달라서, 값만 바꿔 쓸 코드에는 옮겨 갈 회사들이 모두 받는 설정만 적어요. 내 컴퓨터에서는 Ollama로 연습하고, 서비스 서버에서는 키가 있는 회사 모델로 돌리는 식이에요. 두 줄 모두 모델을 부르지는 않았어요." + NORUN, part=("p7", "실제 상황"))
 
 o = d.page("x_team", "7. 실제 상황", "팀이 같이 쓰는 틀은 빈칸 이름부터 물어봐요")
 t = Term(96, 210, 1728, [("py", l[4:]) if l.startswith(">>> ") else ("out", l) for l in O("159-14").split("\n")], fs=44, title="파이썬", sid="x_team")
