@@ -24,6 +24,7 @@ else:
         normalize_service_key,
     )
 
+# Fictional companies. The last (check) digit is wrong on purpose so no number matches a real business.
 REPLAY_NTS_STATUS: dict[str, dict[str, Any]] = {
     "2118812345": {
         "b_no": "2118812345",
@@ -43,8 +44,8 @@ REPLAY_NTS_STATUS: dict[str, dict[str, Any]] = {
         "end_dt": "",
         "utcc_yn": "N",
     },
-    "3148654321": {
-        "b_no": "3148654321",
+    "3148654320": {
+        "b_no": "3148654320",
         "company_name": "(주)구일엔지니어링",
         "b_stt": "폐업자",
         "b_stt_cd": "03",
