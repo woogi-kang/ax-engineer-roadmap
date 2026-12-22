@@ -72,8 +72,8 @@
       "page": 21,
       "part": "4. 색",
       "title": "같은 색을 세 가지로",
-      "goal": "세 줄이 모두 같은 파랑이에요. 한 줄만 바꿔 보세요.",
-      "code": "<style>\n  .a { color: royalblue; }\n  .b { color: #2459c9; }\n  .c { color: rgb(36, 89, 201); }\n</style>\n<p class=\"a\">이름</p>\n<p class=\"b\">#hex</p>\n<p class=\"c\">rgb()</p>\n"
+      "goal": "세 줄이 모두 같은 토마토색이에요. 한 줄만 바꿔 보세요.",
+      "code": "<style>\n  .a { color: tomato; }\n  .b { color: #ff6347; }\n  .c { color: rgb(255, 99, 71); }\n</style>\n<p class=\"a\">이름</p>\n<p class=\"b\">#hex</p>\n<p class=\"c\">rgb()</p>\n"
     },
     {
       "id": "c60j",

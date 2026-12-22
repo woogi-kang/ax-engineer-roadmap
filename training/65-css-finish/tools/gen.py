@@ -693,9 +693,9 @@ for k, l in enumerate(BODY1):
         n = 5 if m.group(1) == "grid-template-areas" else 1
         x, yy, w, h = ed.band(k, n)
         o.append(f'<div{fade(order_of[ch])} style="position:absolute;left:{x - 18:.0f}px;top:{yy + 4:.0f}px;width:8px;height:{h - 8:.0f}px;border-radius:4px;background:{CH[ch]}"></div>')
-o.append(p(f"position:absolute;left:96px;top:{y + 10}px;width:870px;font-size:24px;line-height:1.45;color:{SUB}", "회색 줄은 아래 규칙에 덮여서 원래도 안 쓰이던 값이에요. 합칠 때 빼요. @media 안의 body는 5번 칸에 그대로 둬요.", rise(6)))
+o.append(p(f"position:absolute;left:96px;top:{y + 10}px;width:870px;font-size:24px;line-height:1.45;color:{SUB}", "회색 줄은 아래 규칙에 덮여서 원래도 안 쓰이던 값이에요. 합칠 때 빼요. @media 안의 body는 5번 칸에 그대로 둬요. 뺄 값은 F12 기기 툴바로 폭을 390에 맞추고 찾아요. 넓은 창에서 @media에 져서 줄이 그어진 값은 휴대폰용이라 남겨요.", rise(6)))
 o.append(caption("합친 body 하나에 줄마다 어느 챕터에서 왔는지 색을 붙였어요.", 960, 6))
-W("merge", o, "11강까지의 파일에는 body 규칙이 7강에 한 번, 8강에 두 번, 10강에 한 번 있고 11강의 @media 안에 하나 더 있어요. 하나로 합칠 때는 줄마다 정말 쓰이는 값인지 봐요. 8강의 margin: 0은 10강의 margin: 0 auto에 덮여 있었어요. 덮인 줄은 빼고 남은 줄만 모아요. 넓은 화면의 두 칸 설정은 @media 안에 있으니 5번 칸에 그대로 둬요. 오른쪽 줄 옆 색은 그 줄이 온 챕터예요.")
+W("merge", o, "11강까지의 파일에는 body 규칙이 7강에 한 번, 8강에 두 번, 10강에 한 번 있고 11강의 @media 안에 하나 더 있어요. 하나로 합칠 때는 줄마다 정말 쓰이는 값인지 봐요. 8강의 margin: 0은 10강의 margin: 0 auto에 덮여 있었어요. 덮인 줄은 빼고 남은 줄만 모아요. 뺄 값은 F12 기기 툴바로 폭을 390에 맞추고 찾아요. 390에서는 @media가 모두 꺼져 있어서, 줄이 그어졌다면 기본 규칙끼리 겨뤄 진 값이에요. 넓은 창에서는 grid-template-columns: 1fr에도 줄이 그어지는데, @media에 진 휴대폰용 값이라 남겨요. 넓은 화면의 두 칸 설정은 @media 안에 있으니 5번 칸에 그대로 둬요. 오른쪽 줄 옆 색은 그 줄이 온 챕터예요.")
 
 # ---------- part 2: same ----------
 def px_diff(a, b):
@@ -718,7 +718,7 @@ o.append(f'<div id="same-badge"{rise(2)} style="position:absolute;left:{960 - 10
          + p("font-size:24px;font-weight:700;color:#FFFFFF", "다른 점") + p("font-size:58px;font-weight:900;line-height:1;color:#FFFFFF", f"{DIFF01}개") + '</div>')
 o.append(grow(3, "same-badge"))
 o.append(caption("두 화면을 점 하나하나 비교했어요. 줄은 줄었고 보이는 건 똑같아요.", 975, 3))
-W("same", o, f"정리하기 전 {len(S0)}줄과 정리한 뒤 {len(S1)}줄 파일로 같은 페이지를 열어 화면을 찍었어요. 두 그림을 점 하나하나 비교했더니 다른 점이 {DIFF01}개예요. 정리는 화면을 바꾸는 일이 아니라 고치기 쉬운 파일로 바꾸는 일이에요. 정리한 다음에는 꼭 화면이 그대로인지 Live Preview로 확인해요. 이 비교는 실제 Chromium 화면을 픽셀 단위로 비교한 결과예요." + REAL + FONTN)
+W("same", o, f"정리하기 전 {len(S0)}줄과 정리한 뒤 {len(S1)}줄 파일로 같은 페이지를 열어 화면을 찍었어요. 두 그림을 점 하나하나 비교했더니 다른 점이 {DIFF01}개예요. 정리는 화면을 바꾸는 일이 아니라 고치기 쉬운 파일로 바꾸는 일이에요. 정리한 다음에는 창 폭 390, 700, 1280에서 화면이 그대로인지 꼭 확인해요. 넓은 창 하나만 보면 휴대폰 화면이 깨진 것을 놓쳐요. 이 비교는 실제 Chromium 화면을 픽셀 단위로 비교한 결과이고, 폭 390, 700, 1280에서도 다른 점이 0개예요." + REAL + FONTN)
 
 # ---------- part 2: comments ----------
 o = [sec("comments")] + head("style.css 정리하기", "칸마다 주석으로 번호와 이름을 붙여요", CSSC)
@@ -966,7 +966,7 @@ o.append(tag(PX + PW - 420, PY + prow[(rl_, None)] + 20, "몇째 줄인지 →",
 o.append(box(3, PX + 30, round(PY + prow[(rw_, None)] - 6), 90, 50, GR, 4, 8))
 o.append(tag(PX + 150, PY + prow[(rw_, None)] + 20, "11강에서 다시 적은 h1이 이겼어요", GR, 3, 28))
 o.append(caption(f"위에 보이는 규칙일수록 이긴 규칙이에요. style.css 뒤 숫자는 줄 번호예요.", 960, 4))
-W("f12-strike", o, f"1파트에서 막혔던 장면을 F12로 풀어요. Elements에서 h1을 고르면 Styles에 이 태그에 걸린 규칙이 모두 나와요. 위에 있을수록 이긴 규칙이에요. 줄이 그어진 값은 다른 규칙에 져서 안 쓰이는 값이에요. 아래 {LL}번째 줄 규칙의 font-size에 줄이 그어져 있어요. {LW}번째 줄 규칙이 같은 속성을 다시 적어서 이겼기 때문이에요. color는 다시 적은 곳이 없어서 그대로 먹어요. 오른쪽 style.css 뒤 숫자를 보고 VS Code에서 그 줄로 가면 돼요. Styles 칸은 개발자 도구 프로토콜로 실제로 읽은 규칙과 줄 번호로 그린 그림이에요." + REAL + FONTN)
+W("f12-strike", o, f"1파트에서 막혔던 장면을 F12로 풀어요. Elements에서 h1을 고르면 Styles에 이 태그에 걸린 규칙이 모두 나와요. 위에 있을수록 이긴 규칙이에요. 줄이 그어진 값은 지금 창 폭에서 다른 규칙에 져서 안 쓰이는 값이에요. 지워도 되는 값인지는 F12 기기 툴바로 폭을 390에 맞추고 봐요. 넓은 창에서는 @media에 진 휴대폰용 값에도 줄이 그어져요. 아래 {LL}번째 줄 규칙의 font-size에 줄이 그어져 있어요. {LW}번째 줄 규칙이 같은 속성을 다시 적어서 이겼기 때문이에요. color는 다시 적은 곳이 없어서 그대로 먹어요. 오른쪽 style.css 뒤 숫자를 보고 VS Code에서 그 줄로 가면 돼요. Styles 칸은 개발자 도구 프로토콜로 실제로 읽은 규칙과 줄 번호로 그린 그림이에요." + REAL + FONTN)
 
 # ---------- part 5: F12 steps ----------
 o = [sec("f12-steps")] + head("F12로 규칙 찾기", "CSS가 안 먹으면 이 순서로 찾아요", CSSC)
@@ -1191,13 +1191,13 @@ TPL = ["/* 1. 변수: 색과 크기를 한곳에 */", ":root {", "  --main: #245
 o = [sec("x-new")] + head("실제 상황", "새 페이지는 빈 칸 여섯 개부터 만들어요", CSSC)
 ed = Ed(96, 196, 900, TPL, fname="style.css", fs=26, nums=list(range(1, len(TPL) + 1)), tid="ed-new", lh=1.42, folder="new-page")
 o.append(ed.html())
-CK = [("변수부터 정해요", "색, 간격, 모서리"), ("화면 위에서 아래 순서로 적어요", "머리, 본문, 옆 칸, 바닥"), ("같은 선택자는 한 번만 적어요", "고칠 때는 있던 규칙을 찾아 고쳐요"), ("@media는 맨 아래에 둬요", "다 쓰면 F12로 줄 그어진 값을 봐요")]
+CK = [("변수부터 정해요", "색, 간격, 모서리"), ("화면 위에서 아래 순서로 적어요", "머리, 본문, 옆 칸, 바닥"), ("같은 선택자는 한 번만 적어요", "고칠 때는 있던 규칙을 찾아 고쳐요"), ("@media는 맨 아래에 둬요", "다 쓰면 폭 390에서 줄 그어진 값을 찾아 지워요")]
 for i, (t_, s_) in enumerate(CK):
     y = 220 + i * 175
     o.append(f'<div{rise(i + 1)} style="position:absolute;left:1060px;top:{y}px;width:764px;height:150px;display:flex;flex-direction:row;align-items:center;gap:26px;border-bottom:2px solid {LINE}">'
              + num(i + 1, MAG, 40) + '<div style="display:flex;flex-direction:column;gap:6px">' + p(f"font-size:32px;font-weight:700;color:{INK}", e(t_)) + p(f"font-size:24px;color:{SUB}", e(s_)) + '</div></div>')
 o.append(caption("이 틀은 README 실습에 있어요. 복사해서 시작해요.", 975, 5, left=1060, w=764))
-W("x-new", o, "새 페이지를 만들 때는 빈 칸 여섯 개를 먼저 적고 시작해요. 변수를 먼저 정하고, 화면 위에서 아래 순서로 규칙을 채워요. 이미 있는 선택자는 새로 적지 말고 있던 규칙을 찾아 고쳐요. 화면 폭 규칙은 늘 맨 아래예요. 다 쓰고 나면 F12로 줄이 그어진 값이 없는지 한 번 봐요. 이 틀은 README 실습에도 넣어 뒀어요.")
+W("x-new", o, "새 페이지를 만들 때는 빈 칸 여섯 개를 먼저 적고 시작해요. 변수를 먼저 정하고, 화면 위에서 아래 순서로 규칙을 채워요. 이미 있는 선택자는 새로 적지 말고 있던 규칙을 찾아 고쳐요. 화면 폭 규칙은 늘 맨 아래예요. 다 쓰고 나면 F12 기기 툴바로 폭을 390에 맞추고 줄이 그어진 값이 있는지 봐요. 이때 그어진 값은 지워도 돼요. 넓은 창에서는 @media에 진 휴대폰용 값에도 줄이 그어지니 지우지 않아요. 이 틀은 README 실습에도 넣어 뒀어요.")
 
 # ---------- closing ----------
 o = [sec("trouble")] + head("정리", "막히면 이 표를 봐요", CSSC)

@@ -307,7 +307,7 @@ o = [sec("units")] + head("크기 단위", "px 말고도 기준에 따라 커지
 UN = [("px", GRAY, "화면 점 하나. 언제나 같은 크기", "border: 2px", "고정"),
       ("%", TB, "부모 상자 폭의 몇 %", "width: 50%", "부모"),
       ("rem", PH, "html 글자 크기(보통 16px)의 몇 배", "font-size: 1.25rem", "html 글자"),
-      ("em", OR, "부모 글자 크기의 몇 배", "padding: 0.5em", "부모 글자"),
+      ("em", OR, "그 태그 글자 크기의 몇 배", "padding: 0.5em", "그 태그 글자"),
       ("vw · vh", PC, "창 폭 · 창 높이의 1%", "min-height: 50vh", "창")]
 for j, h_ in enumerate(["단위", "뜻", "예", "무엇을 따라가요"]):
     o.append(p(f"position:absolute;left:{[96, 380, 1060, 1530][j]}px;top:206px;font-size:26px;font-weight:700;color:{GRAY}", h_))
@@ -316,11 +316,13 @@ for i, (u, c_, d, ex, base) in enumerate(UN):
     at_ = rise(1) + DELAY(i * 90)
     o.append(f'<div{at_} style="position:absolute;left:96px;top:{y}px;width:1728px;height:116px;border-top:2px solid {LINE}"></div>')
     o.append(p(f"position:absolute;left:96px;top:{y + 30}px;font-family:{MONO};font-size:40px;font-weight:700;color:{c_};white-space:nowrap", e(u), at_))
-    o.append(p(f"position:absolute;left:380px;top:{y + 34}px;width:650px;font-size:32px;font-weight:700;color:{INK};word-break:keep-all", e(d), at_))
+    o.append(p(f"position:absolute;left:380px;top:{y + (14 if u == 'em' else 34)}px;width:650px;font-size:32px;font-weight:700;color:{INK};word-break:keep-all", e(d), at_))
+    if u == "em":  # font-size is the one place where em looks at the parent
+        o.append(p(f"position:absolute;left:380px;top:{y + 62}px;width:650px;font-size:26px;font-weight:400;color:{SUB};word-break:keep-all", "font-size에 쓰면 부모 글자 크기의 몇 배", at_))
     o.append(p(f"position:absolute;left:1060px;top:{y + 36}px;font-family:{MONO};font-size:28px;font-weight:700;color:{c_};white-space:nowrap", e(ex), at_))
     o.append(at(1530, y + 32, wchip(base, c_, "#FFFFFF", 28), at_))
 o.append(caption("px는 8강까지 써 온 단위예요. 나머지 넷은 무엇을 기준으로 재느냐가 달라요.", 960, 2))
-W("units", o, "CSS 크기 단위는 기준이 무엇이냐로 나눠요. px는 화면 점 하나라서 언제나 같아요. 퍼센트는 부모 상자 폭을 따라가요. rem은 html 태그의 글자 크기, 보통 16px을 1로 봐요. em은 부모 글자 크기를 1로 봐요. vw와 vh는 창 폭과 창 높이의 1%예요. 다음 장부터 하나씩 실제 화면으로 봐요.")
+W("units", o, "CSS 크기 단위는 기준이 무엇이냐로 나눠요. px는 화면 점 하나라서 언제나 같아요. 퍼센트는 부모 상자 폭을 따라가요. rem은 html 태그의 글자 크기, 보통 16px을 1로 봐요. em은 그 태그의 글자 크기를 1로 봐요. 그래서 글자가 20px인 태그에 padding 0.5em을 주면 10px이에요. font-size에 쓴 em만 부모 글자 크기를 따라가요. vw와 vh는 창 폭과 창 높이의 1%예요. 다음 장부터 하나씩 실제 화면으로 봐요.")
 
 # ---------- img max-width ----------
 o = [sec("img")] + head("크기 단위", "max-width: 100%를 주면 그림이 화면 밖으로 안 나가요", CSSC)
@@ -378,7 +380,7 @@ o.append(why("글자 크기를 rem으로 적으면 브라우저 글꼴 크기를
 W("rem", o, "rem은 html 태그의 글자 크기를 1로 봐요. 보통은 16px이라 1rem이 16px, 2rem이 32px이에요. 눈이 나빠서 Chrome 설정의 모양에서 글꼴 크기를 크게로 바꾼 사람은 html 글자가 20px이 돼요. 아래 창이 그 설정으로 연 화면이에요. rem으로 적은 글자는 20px과 40px으로 같이 커졌지만 16px로 적은 첫 줄은 그대로예요. 그래서 글자 크기는 rem으로 적는 걸 권해요. 글꼴 크기 설정은 Chrome이 저장하는 값과 같은 방법으로 바꿔서 찍었어요." + REAL + FONTN)
 
 # ---------- em trap ----------
-o = [sec("em")] + head("크기 단위", "em은 부모 글자를 따라가서 겹치면 점점 커져요", CSSC)
+o = [sec("em")] + head("크기 단위", "font-size에 쓴 em은 부모 글자를 따라가서 겹치면 점점 커져요", CSSC)
 emw = 820
 e1 = Br(96, 196, emw, 470, "em", "127.0.0.1:3000/em.html", 0, tid="br-em", cw=700)
 e2 = Br(1004, 196, emw, 470, "rem-li", "127.0.0.1:3000/rem-li.html", 0, tid="br-reml", cw=700)
@@ -395,7 +397,7 @@ for k in range(3):
 o.append(at(96, 676, wchip("li { font-size: 1.2em; }", OR, "#F7EEDD", 26)))
 o.append(at(1004, 676, wchip("li { font-size: 1.2rem; }", PH, PHBG, 26), rise(3)))
 o.append(caption("목록 안의 목록은 부모 li가 이미 1.2배라 또 1.2배가 돼요. 글자 크기는 rem이 안전해요.", 960, 4))
-W("em", o, "em은 부모의 글자 크기를 1로 봐요. 4강에서 만든 목록 안의 목록에 li 1.2em을 주면 바깥 li는 16의 1.2배인 19.2px이에요. 안쪽 li는 부모 li가 이미 19.2px이라 다시 1.2배가 돼서 23.04px, 그 안은 27.648px로 점점 커져요. 오른쪽처럼 rem으로 바꾸면 늘 html 기준이라 셋 다 19.2px이에요. em은 버튼 안쪽 여백처럼 글자 크기에 맞춰 같이 커져야 하는 곳에만 써요." + REAL + FONTN)
+W("em", o, "font-size에 쓴 em은 부모의 글자 크기를 1로 봐요. 4강에서 만든 목록 안의 목록에 li 1.2em을 주면 바깥 li는 16의 1.2배인 19.2px이에요. 안쪽 li는 부모 li가 이미 19.2px이라 다시 1.2배가 돼서 23.04px, 그 안은 27.648px로 점점 커져요. 오른쪽처럼 rem으로 바꾸면 늘 html 기준이라 셋 다 19.2px이에요. padding이나 width에 쓴 em은 부모가 아니라 그 태그의 글자 크기를 따라가요. 그래서 em은 버튼 안쪽 여백처럼 글자 크기에 맞춰 같이 커져야 하는 곳에만 써요. padding 0.5em은 글자 16px 버튼에서 8px, 24px 버튼에서 12px이에요." + REAL + FONTN)
 
 # ---------- vh ----------
 o = [sec("vh")] + head("크기 단위", "vh는 창 높이를 따라가서 첫 화면을 꽉 채울 때 써요", CSSC)
