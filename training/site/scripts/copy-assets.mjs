@@ -72,11 +72,20 @@ function deck(srcDir, destDir, slides) {
     }
   }
   // 59~65강에서는 56강과 같은 예제의 첫 화면만 고쳐요. 기존 하위 페이지 링크를 유지해요.
+  // 프로필의 나머지 페이지(소개, 메시지 보내기, 블로그 글)는 그 강의의 시작 파일에서 먼저 채워요.
   if (["59-html-semantic", "60-css-basics", "61-css-box-model", "62-css-flex", "63-css-grid", "64-css-responsive", "65-css-finish"].includes(dir)) {
     for (const sub of ["cafe-site", "profile", "profile-start", "profile-div"]) {
       const project = path.join(destDir, "examples", sub);
       if (!fs.existsSync(path.join(project, "index.html"))) continue;
       const cafe = sub === "cafe-site";
+      const start = path.join(srcDir, "start");
+      if (sub === "profile" && fs.existsSync(start)) {
+        for (const file of fs.readdirSync(start, { recursive: true })) {
+          const from = path.join(start, file);
+          const to = path.join(project, file);
+          if (fs.statSync(from).isFile() && !fs.existsSync(to)) copy(from, to);
+        }
+      }
       for (const name of cafe ? ["menu.html", "location.html"] : ["about.html"]) {
         if (!fs.existsSync(path.join(project, name))) {
           copy(path.join(ROOT, "56-html-links-images", "example", cafe ? sub : "profile", name), path.join(project, name));
