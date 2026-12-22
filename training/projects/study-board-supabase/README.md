@@ -43,9 +43,10 @@ Vercel의 Next 서버가 글은 `pg`로 Supabase Postgres의 `posts` 표에서 �
 
 - `node -v`가 `v26`으로 시작하는지 봐요(예: `v26.14.0`).
 - Next.js 미니 프로젝트 [스터디 모집 게시판](../study-board)을 끝낸 폴더, 또는 그 예시 답안에서 시작해요. `data/posts.json`에 글 6개가 있고, `data/posts.ts`의 `getPosts`, `addPost`, `togglePostClosed`와 `app/actions.ts`의 `createPost`, `toggleClosed`, `components/PostForm.tsx`, `components/CloseButton.tsx`가 있는 상태예요.
+- 게시판에서 직접 쓴 글(p7 등)이나 마감한 글이 있으면 시작 파일 [posts.json](../study-board/starter/posts.json)을 다시 받아 `data/posts.json`에 덮어써요. 아래 완료 기준은 처음 글 6개로 적었어요.
 - supabase.com 계정과, [빌드와 배포](../../103-next-deploy)에서 만든 Vercel 계정을 써요. 무료 계정은 Supabase 프로젝트를 2개까지 만들어요. 카페 앱 프로젝트와 합쳐 2개면 돼요.
 - 연습 계정은 예시 주소 `a@example.com`, `b@example.com`으로 만들어요. 진짜 이메일은 쓰지 않아요.
-- 4단계의 로그인 파일 7개는 [로그인과 사용자별 데이터](../../115-supabase-auth)(Supabase 3강)에서 가져와요. 그 강의를 따라 한 `~/next-cafe`가 있으면 거기서 복사하고, 없으면 강의 슬라이드를 보고 만들어요. 파일마다 찾을 곳은 4단계 표에 있어요.
+- 4단계의 로그인 파일 7개는 [로그인과 사용자별 데이터](../../115-supabase-auth)(Supabase 3강)에서 가져와요. 그 강의를 따라 한 `~/next-cafe`가 있으면 거기서 복사하고, 없으면 강의의 실습 3번과 4번에 걸린 파일 링크에서 받아요. 파일마다 찾을 곳은 4단계 표에 있어요.
 - 이 프로젝트의 시작 파일은 없어요. 예시 답안의 파일이 프로젝트 어디로 가는지는 예시 답안 맨 위 표에 있어요.
 
 ## 단계
@@ -97,7 +98,7 @@ Vercel의 Next 서버가 글은 `pg`로 Supabase Postgres의 `posts` 표에서 �
 
 **완료 기준**
 - 5번 출력에 `p6 주말 아침 SQL 문제 풀이`부터 `p1 SQL 기초 문법 한 바퀴`까지 글 6줄이 찍히고, 마지막 줄이 `posts 표에 6개가 있어요`예요.
-- 6번 결과가 `(6 rows)`이고, `closed`는 p2만 `t`, `user_id`는 모두 비어 있어요.
+- 6번 결과가 여섯 줄이고, `closed`는 p2만 참, `user_id`는 모두 비어 있어요.
 
 <details><summary>힌트</summary>
 
@@ -115,7 +116,7 @@ Vercel의 Next 서버가 글은 `pg`로 Supabase Postgres의 `posts` 표에서 �
 1. `lib/db.ts`에 `server-only`와 `Pool` 하나를 둬요. `DATABASE_URL`이 없으면 오류를 던지고, dev에서는 `globalThis`에 걸어 둬요.
 2. `data/posts.ts`의 함수 이름(`getPosts`, `addPost`, `togglePostClosed`)은 그대로 두고 속만 SQL로 바꿔요.
 3. `getPosts`는 `"use cache"`와 `cacheTag("posts")`를 그대로 두고 `order by created_at desc`로 새 글부터 읽어요. 안에 `console.log("DB에서 글을 읽어요");`를 넣어요.
-4. 표의 한 줄을 앱의 `Post` 모양으로 옮기는 `toPost`를 만들어요. `created_at`은 `toISOString().slice(0, 10)`으로 `"2026-12-06"` 같은 글자로 바꿔요.
+4. 표의 한 줄을 앱의 `Post` 모양으로 옮기는 `toPost`를 만들어요. `created_at`은 `toLocaleDateString("sv-SE", { timeZone: "Asia/Seoul" })`로 `"2026-12-06"` 같은 한국 날짜 글자로 바꿔요.
 5. `addPost`는 `` `p${Date.now()}` ``로 새 번호를 지어 `insert ... returning`해요. `togglePostClosed`는 `update ... where id = $1 returning`이에요.
 6. `data/posts.json`과 `move-posts.mjs`를 지우고 `npm run dev`로 `/`와 `/posts/p6`을 열어요.
 
@@ -143,17 +144,17 @@ Vercel의 Next 서버가 글은 `pg`로 Supabase Postgres의 `posts` 표에서 �
 1. `npm install @supabase/supabase-js @supabase/ssr`로 설치해요.
 2. `.env.local`과 `.env.example`에 `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`를 더하고 `npm run dev`를 껐다 켜요.
 3. 대시보드의 Authentication › Sign In / Providers › Email에서 Confirm email을 꺼요.
-4. [로그인과 사용자별 데이터](../../115-supabase-auth)(Supabase 3강)의 로그인 파일 7개를 아래 자리에 만들어요. 쪽 번호는 그 강의 슬라이드의 쪽이에요.
+4. [로그인과 사용자별 데이터](../../115-supabase-auth)(Supabase 3강)의 로그인 파일 7개를 아래 자리에 만들어요.
 
    | 이 프로젝트의 파일 | 3강에서 찾는 곳 | 이 프로젝트에서 바꿀 곳 |
    | --- | --- | --- |
-   | `lib/supabase/server.ts` | README 핵심 개념의 코드, 9쪽 | 그대로 |
-   | `lib/supabase/proxy.ts` | 실습 3번, 10쪽 | 지키는 주소 `/my-orders` → `/new`. 바꾼 모양은 [supabase-proxy.ts](./solution/supabase-proxy.ts) |
-   | `proxy.ts` (프로젝트 맨 위) | 실습 3번, 11쪽 | 그대로 |
-   | `app/login/actions.ts` | 실습 4번, 12쪽 | `signUp`, `signIn`의 `redirect("/my-orders")` → `redirect("/")` |
-   | `components/LoginForm.tsx` | 실습 4번, 13쪽 | 그대로 |
+   | `lib/supabase/server.ts` | 실습 3번 | 그대로 |
+   | `lib/supabase/proxy.ts` | 실습 3번의 코드 칸 | 지키는 주소 `/my-orders` → `/new`. 실습 7번에서 더한 사장님 확인(`isAdmin`)은 넣지 않아요. 다 바꾼 모양은 [supabase-proxy.ts](./solution/supabase-proxy.ts) |
+   | `proxy.ts` (프로젝트 맨 위) | 실습 3번 | 그대로 |
+   | `app/login/actions.ts` | 실습 4번 | `signUp`, `signIn`의 `redirect("/my-orders")` → `redirect("/")` |
+   | `components/LoginForm.tsx` | 실습 4번 | 그대로 |
    | `app/login/page.tsx` | 실습 4번 | 그대로 (`LoginForm`만 그려요) |
-   | `components/UserMenu.tsx` | 실습 4번, 15쪽 | 그대로 |
+   | `components/UserMenu.tsx` | 실습 4번 | 그대로 |
 5. `app/layout.tsx`의 메뉴 줄 오른쪽에 `<Suspense fallback={null}><UserMenu /></Suspense>`를 넣어요.
 6. 로그아웃한 채 `curl -si http://localhost:3000/new | head -2`를 쳐요.
 7. `/login`에서 `a@example.com`과 6자 이상 비밀번호로 가입해요.
@@ -180,7 +181,7 @@ Vercel의 Next 서버가 글은 `pg`로 Supabase Postgres의 `posts` 표에서 �
 
 **할 일**
 1. `createPost`에서 zod 검사를 통과하면 `getClaims()`의 `sub`를 꺼내요. 없으면 "로그인하고 글을 써 주세요"를 돌려줘요.
-2. `addPost`에 `userId`를 더해 `user_id` 열에 넣어요.
+2. `data/posts.ts`의 `Post` 타입, 표에서 읽는 열 목록, `toPost`에 `userId`(표에서는 `user_id`)를 더해요. `addPost`도 `userId`를 받아 `user_id` 열에 넣어요.
 3. `togglePostClosed(id, userId)`는 `where id = $1 and user_id = $2`로 바꿔요. 바뀐 줄이 없으면 오류를 던져요.
 4. `toggleClosed`도 `getClaims()`에서 꺼낸 아이디를 넘겨요. 없으면 "로그인하고 마감해 주세요" 오류를 던져요.
 5. 상세 페이지는 로그인한 사람의 `sub`와 `post.userId`가 같을 때만 "글쓴이 메뉴"를 보여 줘요.
@@ -200,7 +201,9 @@ Vercel의 Next 서버가 글은 `pg`로 Supabase Postgres의 `posts` 표에서 �
 
 <details><summary>힌트</summary>
 
-버튼을 숨기는 것만으로는 막지 못해요. Server Action은 누구나 부를 수 있는 POST 주소라서, 실제로 막는 건 서버의 `where user_id = $2`예요. 누가 쓴 글인지는 SQL Editor에서 `select p.id, u.email, p.title, p.closed from posts p join auth.users u on u.id = p.user_id;`로 봐요.
+버튼을 숨기는 것만으로는 막지 못해요. Server Action은 누구나 부를 수 있는 POST 주소라서, 실제로 막는 건 서버의 `where user_id = $2`예요. 글쓴이 메뉴가 아무에게도 안 보이면 `toPost`에 `userId`가 빠졌는지 봐요.
+
+상세 페이지를 열 때마다 `npm run dev` 터미널에 `Error: Route "/posts/[id]": Next.js encountered uncached data during prerendering or a navigation.`이 찍히고 화면에 `1 Insight`가 떠요. 로그인한 사람을 확인하는 동안 바로 보여 줄 화면이 없다는 알림이에요. 글쓴이 메뉴와 build는 그대로 되니 두어도 돼요. 없애려면 `app/loading.tsx`를 `app/posts/[id]/`에도 복사해요.
 
 </details>
 
@@ -211,10 +214,10 @@ Vercel의 Next 서버가 글은 `pg`로 Supabase Postgres의 `posts` 표에서 �
 **목표**: 글쓰기 폼에서 고른 사진이 Storage의 `post-images`에 올라가고, 상세 페이지 맨 위에 보여요.
 
 **할 일**
-1. Storage에서 `post-images` 버킷을 만들고 Public bucket을 켜요.
+1. Storage에서 `post-images` 버킷을 만들고 Public bucket을 켜요. Supabase 4강 실습 1번처럼 파일 크기는 4MB까지, 종류는 `image/jpeg`, `image/png`, `image/webp`만 받게 정해요.
 2. `db/storage.sql`에 로그인한 사람(`authenticated`)이 `post-images`에 올릴 수 있는 insert 정책을 적어 SQL Editor에서 실행해요.
 3. `components/PostForm.tsx`의 버튼 위에 `<input name="photo" type="file" accept="image/*" />`를 더해요.
-4. `createPost`에서 사진을 골랐을 때만 `upload`로 올리고, `getPublicUrl`로 받은 주소를 `addPost`의 마지막 인자로 넘겨 `image` 열에 적어요.
+4. `createPost`에서 사진을 골랐을 때만 `upload`로 올리고, `getPublicUrl`로 받은 주소를 `addPost`의 마지막 인자로 넘겨 `image` 열에 적어요. `image`도 `Post` 타입, 열 목록, `toPost`에 더해요.
 5. `next.config.ts`의 `images.remotePatterns`에 `` new URL(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/**`) ``를 더해요.
 6. 상세 페이지 맨 위에 `post.image`가 있을 때만 `next/image`로 사진을 보여 줘요.
 7. a로 1MB보다 작은 사진을 골라 글을 하나 써요.
@@ -244,7 +247,7 @@ Vercel의 Next 서버가 글은 `pg`로 Supabase Postgres의 `posts` 표에서 �
 
 **할 일**
 1. `git status`로 `.env.local`이 커밋 목록에 없는지 봐요.
-2. 게시판을 GitHub에 올리고 Vercel에 연결해요.
+2. 게시판을 GitHub에 올리고 Vercel에 연결해요. 연결하자마자 도는 첫 배포는 값이 없어서 멈추는 게 맞아요.
 3. Vercel의 Settings › Environment Variables에 `DATABASE_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` 세 값을 넣고 다시 배포해요.
 4. 배포한 주소에서 a로 로그인해 사진과 함께 글을 써요.
 5. SQL Editor의 `posts` 표와 Storage의 `post-images`를 열어요.
@@ -259,7 +262,7 @@ Vercel의 Next 서버가 글은 `pg`로 Supabase Postgres의 `posts` 표에서 �
 
 <details><summary>힌트</summary>
 
-`getPosts`는 빌드할 때 표를 읽어서, `DATABASE_URL`이 없으면 빌드가 멈춰요. `NEXT_PUBLIC_` 값은 빌드할 때 코드에 적히니 바꾼 뒤에는 다시 배포해요.
+빌드 기록에 `TypeError: Invalid URL`이 있으면 `NEXT_PUBLIC_SUPABASE_URL`이 없는 거예요. `next.config.ts`가 이 값으로 사진 주소를 만들어서 가장 먼저 멈춰요. `getPosts`는 빌드할 때 표를 읽어서, `DATABASE_URL`이 없어도 빌드가 멈춰요. `NEXT_PUBLIC_` 값은 빌드할 때 코드에 적히니 바꾼 뒤에는 다시 배포해요.
 
 </details>
 
@@ -375,6 +378,8 @@ p1 SQL 기초 문법 한 바퀴
 posts 표에 6개가 있어요
 ```
 
+같은 `select`를 psql로 돌린 출력이에요. SQL Editor에서는 같은 값이 표로 나와요.
+
 ```sql
 select id, title, joined, capacity, closed, user_id from posts order by created_at desc;
 ```
@@ -407,7 +412,9 @@ function toPost(row: PostRow): Post {
     joined: row.joined,
     closed: row.closed,
     body: row.body,
-    createdAt: row.created_at.toISOString().slice(0, 10),
+    createdAt: row.created_at.toLocaleDateString("sv-SE", {
+      timeZone: "Asia/Seoul",
+    }),
     userId: row.user_id,
     image: row.image,
   };
@@ -554,7 +561,7 @@ HTTP/1.1 307 Temporary Redirect
 location: /login
 ```
 
-가입과 로그인, 사진 올리기, Vercel 배포는 Supabase와 Vercel 계정이 있어야 해서 출력 없이 코드만 실었어요. 실제 화면은 [로그인과 사용자별 데이터](../../115-supabase-auth)와 [파일 저장소 (Storage)](../../116-supabase-storage)의 실습 화면과 같은 흐름이에요.
+가입과 로그인, 사진 올리기, Vercel 배포는 각자의 Supabase와 Vercel 계정에서 되는 일이라 출력 없이 코드만 실었어요. 6단계의 상세 페이지 그림은 클라우드 프로젝트 대신 내 컴퓨터에 띄운 연습용 서버에 연결해 찍었어요. 실제 화면은 [로그인과 사용자별 데이터](../../115-supabase-auth)와 [파일 저장소 (Storage)](../../116-supabase-storage)의 실습 화면과 같은 흐름이에요.
 
 ---
 
