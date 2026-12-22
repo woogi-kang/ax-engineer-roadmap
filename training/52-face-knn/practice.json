@@ -327,13 +327,19 @@
      ]
     },
     {
-     "cmd": "for k in [1, 3, 5, 7, 9]:\n    m = KNeighborsClassifier(n_neighbors=k)\n    m.fit(X_train, y_train)\n    print(f\"K={k}: {m.score(X_test, y_test):.2%}\")",
+     "cmd": "X_fit, X_val, y_fit, y_val = train_test_split(\n    X_train, y_train, test_size=100, random_state=42, stratify=y_train\n)\nfor k in [1, 3, 5, 7, 9]:\n    m = KNeighborsClassifier(n_neighbors=k)\n    m.fit(X_fit, y_fit)\n    print(f\"K={k}: {m.score(X_val, y_val):.2%}\")",
      "out": [
-      "K=1: 95.00%",
-      "K=3: 92.00%",
-      "K=5: 87.00%",
-      "K=7: 79.00%",
-      "K=9: 76.00%"
+      "K=1: 89.00%",
+      "K=3: 73.00%",
+      "K=5: 71.00%",
+      "K=7: 68.00%",
+      "K=9: 58.00%"
+     ]
+    },
+    {
+     "cmd": "best = KNeighborsClassifier(n_neighbors=1)\nbest.fit(X_train, y_train)\nprint(f\"채점용: {best.score(X_test, y_test):.2%}\")",
+     "out": [
+      "채점용: 95.00%"
      ]
     },
     {
@@ -351,10 +357,7 @@
     },
     {
      "cmd": "show_person(0)\nshow_person(15)",
-     "out": [
-      "$ ls datasets",
-      "olivetti_py3.pkz"
-     ],
+     "out": [],
      "note": "그림이 그려져요. 그림은 슬라이드에서 봐요."
     }
    ]
