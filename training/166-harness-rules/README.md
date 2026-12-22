@@ -322,7 +322,7 @@ uv run add_menu.py
 | --- | --- | --- |
 | `Claude Code doesn't recognize the model "qwen3-4b-32k", so it assumes a context window of 1m tokens.` | Claude Code가 모르는 모델 이름이라 대화 창 크기를 짐작했어요 | 실습에는 문제없어요. 맞추려면 `CLAUDE_CODE_MAX_CONTEXT_TOKENS=32768`을 정하는데, 그러면 작은 창이라 요약이 자주 일어나 느려져요 |
 | `request (… tokens) exceeds the available context size` 오류가 나요 | 시스템 프롬프트와 도구 설명, 질문이 대화 창보다 커요 | `num_ctx`를 늘린 모델로 실행해요(0절) |
-| 답이 엉뚱하거나 도구를 안 불러요 | 도구 결과가 쌓여 대화 창을 넘으면 Ollama가 오래된 말부터 빼요. 맨 처음 부탁과 `CLAUDE.md` 규칙이 먼저 빠져요 | `ollama ps`의 `CONTEXT` 칸을 보고, `num_ctx`를 늘린 모델로 실행해요(0절) |
+| 답이 엉뚱하거나 도구를 안 불러요 | 도구 결과가 쌓여 대화 창을 넘으면 Ollama가 시스템 프롬프트와 마지막 말은 남기고 그 사이의 오래된 말부터 빼요. 맨 처음 부탁과 `CLAUDE.md` 규칙은 첫 말에 있어서 먼저 빠져요 | `ollama ps`의 `CONTEXT` 칸을 보고, `num_ctx`를 늘린 모델로 실행해요(0절) |
 | 한 번 묻는 데 몇 분이 걸려요 | 기본 도구 설명이 1만 토큰을 넘어요 | `--tools`로 필요한 도구만 켜요 |
 | `Claude requested permissions to read from … but you haven't granted it yet.` | 그 폴더를 읽을 권한을 받지 못했어요. `claude -p`에서는 물어볼 사람이 없어 거절돼요 | 프로젝트 폴더 안에서 실행하고, 필요하면 `--allowedTools`나 3강의 `settings.json`으로 열어요 |
 | 규칙을 적었는데 안 지켜요 | 규칙 파일은 부탁이에요 | 규칙을 짧고 구체적으로 고치고, 꼭 지킬 것은 3강의 권한과 훅으로 막아요 |

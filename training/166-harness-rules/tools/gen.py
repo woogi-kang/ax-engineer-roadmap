@@ -138,7 +138,7 @@ o.append(p(f"position:absolute;left:{96 + 4096 * 0.045 + 18:.0f}px;top:{by + 8}p
 o.append(f'<div{WIPE(3)}{DELAY(150)} style="position:absolute;left:96px;top:{by + 80}px;width:{32768 * 0.045:.0f}px;height:56px;border-radius:8px;background:{LIM}"></div>')
 o.append(p(f"position:absolute;left:{96 + 32768 * 0.045 + 18:.0f}px;top:{by + 88}px;font-family:{MONO};font-size:26px;font-weight:700;color:{LIM}", "32,768", fade(3)))
 o.append(why("4,096토큰에는 Claude Code의 시스템 프롬프트와 기본 도구 설명이 다 안 들어가요", 4))
-d.save("modelfile", o, "Claude Code는 질문 하나에도 시스템 프롬프트와 도구 설명으로 수천에서 만 토큰을 넘게 보내요. 그런데 그래픽 메모리가 24GiB보다 적은 컴퓨터에서 Ollama는 기본으로 4,096토큰만 열어 둬요. 내 창 크기는 ollama ps의 CONTEXT 칸에서 봐요. 시스템 프롬프트와 도구 설명이 창보다 크면 exceeds the available context size 오류가 나요. 처음에는 들어가도 도구 결과가 쌓여 넘치면, Ollama가 오래된 말부터 빼요. 맨 처음 부탁과 CLAUDE.md 규칙이 먼저 빠져서 엉뚱하게 움직여요. 그래서 빈 폴더에 Modelfile을 만들어요. FROM 줄은 받아 둔 모델, PARAMETER num_ctx 줄은 대화 창 크기예요. ollama create로 qwen3-4b-32k라는 새 이름의 모델을 만들면, 같은 모델 파일에 창만 32K로 연 모델이 생겨요. 아래 막대는 두 창의 크기를 비율대로 그린 그림이에요. 창을 늘리면 메모리를 더 써요.", part=("p2", "준비"))
+d.save("modelfile", o, "Claude Code는 질문 하나에도 시스템 프롬프트와 도구 설명으로 수천에서 만 토큰을 넘게 보내요. 그런데 그래픽 메모리가 24GiB보다 적은 컴퓨터에서 Ollama는 기본으로 4,096토큰만 열어 둬요. 내 창 크기는 ollama ps의 CONTEXT 칸에서 봐요. 시스템 프롬프트와 도구 설명이 창보다 크면 exceeds the available context size 오류가 나요. 처음에는 들어가도 도구 결과가 쌓여 넘치면, Ollama가 시스템 프롬프트와 마지막 말은 남기고 그 사이의 오래된 말부터 빼요. 맨 처음 부탁과 CLAUDE.md 규칙은 첫 말에 있어서 먼저 빠지고, 그래서 엉뚱하게 움직여요. 그래서 빈 폴더에 Modelfile을 만들어요. FROM 줄은 받아 둔 모델, PARAMETER num_ctx 줄은 대화 창 크기예요. ollama create로 qwen3-4b-32k라는 새 이름의 모델을 만들면, 같은 모델 파일에 창만 32K로 연 모델이 생겨요. 아래 막대는 두 창의 크기를 비율대로 그린 그림이에요. 창을 늘리면 메모리를 더 써요.", part=("p2", "준비"))
 
 o = d.page("env", "2. 준비", "환경 변수 셋으로 Claude Code를 내 Ollama에 보내요")
 c = Code(96, 200, 1728, 'export ANTHROPIC_BASE_URL=http://localhost:11434\nexport ANTHROPIC_AUTH_TOKEN=ollama\nexport ANTHROPIC_API_KEY=""\n\n# 같은 설정을 Ollama가 대신 해 주는 명령\nollama launch claude --model qwen3-4b-32k',
@@ -405,7 +405,7 @@ d.save("this_repo", o, "이 수업 자료를 만드는 레포에도 규칙 파�
 # wrap
 # =====================================================================================================================
 d.trouble([["Claude Code doesn't recognize the model <span style=\"white-space:nowrap\">\"qwen3-4b-32k\",</span> so it assumes a context window of 1m tokens.", "Claude Code가 모르는 모델 이름이라 창 크기를 짐작했어요", "실습에는 문제없어요. 맞추면 요약이 자주 일어나 느려져요"],
-           ["exceeds the available context size 오류가 나거나, 답이 엉뚱하고 도구를 안 불러요", "대화 창이 작아 요청이 안 들어가거나, 오래된 말부터 빠졌어요", "num_ctx를 늘린 모델로 실행해요"],
+           ["exceeds the available context size 오류가 나거나, 답이 엉뚱하고 도구를 안 불러요", "대화 창이 작아 요청이 안 들어가거나, 처음 부탁과 규칙이 빠졌어요", "num_ctx를 늘린 모델로 실행해요"],
            ["한 번 묻는 데 몇 분이 걸려요", "기본 도구 설명이 1만 토큰을 넘어요", "--tools로 필요한 도구만 켜요"],
            ["Claude requested permissions to read from … but you haven't granted it yet.", "claude -p에서는 물어볼 사람이 없어 거절돼요", "프로젝트 폴더 안에서 실행하고, 필요하면 <span style=\"white-space:nowrap\">--allowedTools</span>로 열어요"],
            ["규칙을 적었는데 안 지켜요", "규칙 파일은 부탁이에요", "짧고 구체적으로 고치고, 꼭 지킬 것은 3강의 권한과 훅으로 막아요"]],
