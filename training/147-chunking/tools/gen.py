@@ -306,11 +306,11 @@ o = d.page("cmp_code", "5. 검색 결과 비교", "같은 질문으로 두 조�
 c = Code(96, 200, 1728, CMP, title="compare.py", fs=22, sid="cmp_code")
 o.append(c.html())
 i_f, i_p, i_m = c.find("fixed += "), c.find("paragraphs += "), c.find("return max")
-o.append(c.mark(1, i_f, "split_fixed(path.read_text(encoding=\"utf-8\"), 60, 0)", ERR))
+o.append(c.mark(1, i_f, "split_fixed(path.read_text(encoding=\"utf-8\"), SIZE, 0)", ERR))
 o.append(c.mark(2, i_p, 'c["content"] for c in split_paragraphs(path)', DOC))
 o.append(c.under(3, i_m, "max(scored)", DIST))
 o.append(c.tag(3, i_m, "점수가 가장 높은 조각 하나", DIST))
-d.save("cmp_code", o, "compare.py는 같은 질문 하나로 두 조각 묶음을 각각 찾아요. 여섯 파일을 split_fixed로 60자씩 자른 묶음과, split_paragraphs로 자른 문단 18개의 content 묶음이에요. top1 함수는 조각들을 한 번에 임베딩하고, 질문도 임베딩해서, 2강의 cosine으로 점수를 매긴 뒤 max로 1등 하나를 돌려줘요. 1강의 max처럼 튜플의 첫 칸, 점수로 비교해요. 바꾼 것은 조각 묶음 하나뿐이라, 결과가 다르면 자른 방법 때문이에요.", part=("p5", "검색 결과 비교"))
+d.save("cmp_code", o, "compare.py는 같은 질문 하나로 두 조각 묶음을 각각 찾아요. 여섯 파일을 split_fixed로 60자씩 자른 묶음과, split_paragraphs로 자른 문단 18개의 content 묶음이에요. top1 함수는 조각들을 한 번에 임베딩하고, 질문도 임베딩해서, 2강의 cosine으로 점수를 매긴 뒤 max로 1등 하나를 돌려줘요. 1강의 max처럼 튜플의 첫 칸, 점수로 비교해요. 바꾼 것은 조각 묶음 하나뿐이라, 결과가 다르면 자른 방법 때문이에요. 자르는 글자 수는 파일 위쪽의 SIZE에 60으로 적어 뒀어요. 이 숫자를 바꿔 6파트의 표를 직접 만들어 볼 수 있어요.", part=("p5", "검색 결과 비교"))
 
 o = d.page("cmp_out", "5. 검색 결과 비교", "60자 조각은 끊긴 문장을, 문단 조각은 온전한 문장을 찾아요")
 rows = [("cmd", "uv run src/compare.py")] + [("you" if l.startswith("질문") else "out", l) for l in O("147-01").split("\n")]

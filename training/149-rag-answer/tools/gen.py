@@ -264,7 +264,7 @@ o.append(t2.mark(3, 2, NF, A))
 o.append(t2.tag(3, 3, "출처도 비웠어요", A))
 d.save("nf_const", o, "없을 때 쓸 문장은 코드 맨 위에 NOT_FOUND라는 이름으로 한 번만 적어 두고, build_prompt()의 지시에 그 문장을 끼워 넣어요. 주차 질문에 search()가 가져온 조각은 반려동물, 도장, 와이파이예요. 가장 가까운 것도 거리가 0.694로, 와이파이 질문의 1등 0.510보다 멀어요. 그래도 search()는 늘 3개를 넘겨요. 모델은 세 조각에 주차 이야기가 없다는 것을 알아보고 NOT_FOUND 문장을 글자 그대로 쓰고 출처를 비웠어요." + RUNN, part=("p4", "없을 때의 답"))
 
-o = d.page("nf_removed", "4. 없을 때의 답", "규칙 두 줄을 빼면 '모른다'를 매번 다르게 말해요")
+o = d.page("nf_removed", "4. 없을 때의 답", "규칙 두 가지를 빼면 '모른다'를 매번 다르게 말해요")
 DIFF = "- 아래 [자료]만 보고 손님 질문에 해요체 두 문장 안으로 답해요.\n- 자료에 답이 없으면 answer에 \"{NOT_FOUND}\"라고 쓰고 sources는 비워요."
 c = Code(96, 200, 1728, DIFF, title="[지시]에서 지운 곳", lang="txt", fs=28, sid="nf_removed")
 o.append(c.html())
@@ -401,8 +401,9 @@ o.append(c0.html())
 t = Term(96, 200 + c0.h + 24, 1728, out_rows(O("149-08")), fs=32, title="출력", sid="e_vec")
 o.append(t.html())
 o.append(t.box(1, 0, "vector type not found in the database", ERR, pad=8))
-fx = Code(96, 200 + c0.h + 24 + t.h + 44, 1728, "docker start vdb      # 4강 컨테이너를 켜요\nuv run src/store.py   # 확장, chunks 표, 조각 18개를 다시 넣어요\nuv run src/rag.py", title="고치기", lang="sh", fs=32, sid="e_vec")
+fx = Code(96, 200 + c0.h + 24 + t.h + 44, 1728, "docker start vdb\nuv run src/store.py\nuv run src/rag.py", title="고치기", lang="sh", fs=32, sid="e_vec")
 o.append(f'<div{rise(2)}>' + fx.html() + '</div>')
+o.append(caption(200 + c0.h + 24 + t.h + 44 + fx.h + 40, "4강 컨테이너를 켜고, store.py로 확장과 chunks 표와 조각 18개를 다시 넣은 뒤 rag.py를 돌려요.", 3))
 d.save("e_vec", o, "vdb 컨테이너를 지우고 새로 만들었거나, 다른 데이터베이스에 붙으면 이 오류가 나요. rag.py는 시작하자마자 register_vector()로 vector 타입을 찾는데, 새 데이터베이스에는 vector 확장도 chunks 표도 없어요. 그래서 표가 없다는 말보다 vector type not found가 먼저 나와요. 고치는 법은 4강에서 쓴 store.py를 한 번 더 돌리는 거예요. store.py가 확장을 켜고 표를 만들고 조각 18개를 넣어요. 이 출력은 확장이 없는 스키마로 붙여서 받았고, Traceback 앞줄은 뺐어요.")
 
 # =====================================================================================================================
@@ -441,8 +442,8 @@ d.save("x_handoff", o, "고객 상담 화면에 붙인다면 오늘 본 세 가�
 # =====================================================================================================================
 # wrap
 # =====================================================================================================================
-d.trouble([["출처에 \"2\", \"자리와 편의 시설\" 같은 이름", "&lt;doc&gt;에 id를 안 붙였어요", "&lt;doc id=\"파일#번호\"&gt;로 감싸고 지시에 id를 적으라고 써요"],
-           ["매뉴얼에 있는데 \"없다\"고 해요", "search()가 맞는 조각을 3등 안에 못 가져왔어요", "4강 search.py로 그 질문의 조각부터 봐요"],
+d.trouble([["출처에 \"2\", \"1\" 같은 번호만 와요", "&lt;doc&gt;에 id를 안 붙였어요", "&lt;doc id=\"파일#번호\"&gt;로 감싸고 지시에 id를 적으라고 써요"],
+           ["매뉴얼에 있는데 \"없다\"고 해요", "search()가 맞는 조각을 3등 안에 못 가져왔어요", "search.py의 questions에 그 질문을 적고 조각부터 봐요"],
            ["답에 원래 알던 내용이 섞여요", "지시에 \"자료만 보고\"가 없어요", "지시 칸 첫 줄에 넣어요"],
            ["답 글자에 sources: [...]가 보여요", "칸 안의 글자는 스키마가 못 막아요", "check()로 잡고, 7강처럼 지시 한 줄 더하기"],
            ["psycopg.ProgrammingError: vector type not found in the database", "확장과 chunks 표가 없는 데이터베이스예요", "docker start vdb, uv run src/store.py"]],

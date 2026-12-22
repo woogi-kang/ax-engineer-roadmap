@@ -24,8 +24,11 @@
     "graph_view",
     "ask_milk",
     "ask_both",
+    "pick",
     "facts_code",
     "side",
+    "many",
+    "hops",
     "no_edge",
     "loose",
     "e_auth",
@@ -59,7 +62,7 @@
     },
     "p6": {
       "description": "벡터 RAG와 비교",
-      "start": "facts_code"
+      "start": "pick"
     },
     "p7": {
       "description": "막히는 곳",

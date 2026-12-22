@@ -420,28 +420,28 @@
     "htmlSha256": "e5da5dda524490b0d38e458493a06df69ee4a0c9998ceedc9e93330f93ffdf64"
   },
   "145-why-rag/why-rag-slides.pdf": {
-    "htmlSha256": "c80bd07e6482f3d23ef78c8cc8be481640824164512aa3a145268e9b0dc3da7e"
+    "htmlSha256": "83f1aa72676c452a2a8d91d91bd863493c73f8a6c445c684f97cc2b769ba3c7a"
   },
   "146-embeddings/embeddings-slides.pdf": {
-    "htmlSha256": "ebf695fc57f8c2eee7d003c6d3c7151cac966ccf94ad7d01dd32ac99753b9d13"
+    "htmlSha256": "fed77b67819f1acce25c9f9082905dd72069dbe1cfb0ee29a517436e04427d9b"
   },
   "147-chunking/chunking-slides.pdf": {
-    "htmlSha256": "df8c0fdad895f1b74ddb80c277418b759a3580fb5662ece6abd9ded444063ce1"
+    "htmlSha256": "c45f50b031ddb563d3aebf2b5f27b3cd12f1b88965548ee4383238371916e2fd"
   },
   "148-pgvector/pgvector-slides.pdf": {
-    "htmlSha256": "3671293016e75a5298803a072e480b810f0a1dea12a852753d63653a99f05621"
+    "htmlSha256": "ad2ad820d9ceee296de14020b57e1dd04a53bee2c22fd2b4558ac979c16d771e"
   },
   "149-rag-answer/rag-answer-slides.pdf": {
-    "htmlSha256": "731fbb39c2fe8faff2abc46fe253583cf75ceab4eb3a0cd99192f8f62e0df0c6"
+    "htmlSha256": "5f4e32742f8b1ec1593d96e09cda7f428e465c2c6790d59d1a2ba6f9cad342d1"
   },
   "150-search-quality/search-quality-slides.pdf": {
-    "htmlSha256": "e64f5d317d4df28983217d48bea937cca3a3b634e71ba4aab86af9ec86b8615d"
+    "htmlSha256": "97b6ca03dd52942941076ceb1e7e86d5fd3123600c1b0c8d0515b98ec96e2697"
   },
   "151-rag-eval/rag-eval-slides.pdf": {
-    "htmlSha256": "c48576dab4a1535cc224025802510aaaeec01373c941c9eeee368884d788183f"
+    "htmlSha256": "3cc1d4e3e1b7086e691e33a7edfeeec50ca64458b57a481a8d95d31164664ca4"
   },
   "152-graph-rag/graph-rag-slides.pdf": {
-    "htmlSha256": "1df06aa313f35645f049089a27ea866daacb1a1cc0c9810d97e79fc1db932c5c"
+    "htmlSha256": "2ae07848ef662aa7ae4948363863c598967aa764d169a521779b294787c5bee7"
   },
   "153-tool-calling/tool-calling-slides.pdf": {
     "htmlSha256": "64dc99ec34158aa84bb8a05cb20a3c1fb902f58c980c0668d4c537dafba36114"

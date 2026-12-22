@@ -19,3 +19,19 @@ def search(conn, question: str, k: int = 3) -> list[tuple]:
         """,
         (Vector(q), k),
     ).fetchall()
+
+
+if __name__ == "__main__":
+    questions = [
+        "와이파이 비밀번호는 어디서 봐요?",
+        "생일인 달에 할인이 있나요?",
+        "애기 데리고 가도 되나요?",
+    ]
+    with psycopg.connect(DSN) as conn:
+        register_vector(conn)
+        for question in questions:
+            print("질문:", question)
+            for source, no, content, distance in search(conn, question):
+                first_line = content.splitlines()[0][:30]
+                print(f"  {distance:.3f}  {source} {no}번  {first_line}")
+            print()

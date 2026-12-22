@@ -1,0 +1,94 @@
+{
+ "v": 1,
+ "kind": "python",
+ "source": "tools/out/152-08의 사실 11개를 Pyodide로 돌린 값",
+ "cells": [
+  {
+   "id": "merge",
+   "chain": "merge",
+   "page": 10,
+   "title": "MERGE처럼 없을 때만 만들기",
+   "part": "Cypher 맛보기",
+   "code": "# 점은 (라벨, 이름) 모양이에요. 사실 네 개를 넣으면 점은 몇 개여야 할까요?\nFOUR = [(\"라떼\", \"우유\"), (\"바닐라 라떼\", \"우유\"), (\"라떼\", \"귀리 음료\"), (\"바닐라 라떼\", \"귀리 음료\")]\nnodes = []\n\n\ndef merge(label, name):\n    \"\"\"Cypher의 MERGE처럼 없을 때만 점을 만들어요.\"\"\"\n    nodes.append((label, name))\n\n\nfor menu, ingredient in FOUR:\n    merge(\"Menu\", menu)\n    merge(\"Ingredient\", ingredient)\n\nprint(\"점 수:\", len(nodes))\nprint(\"우유 점:\", nodes.count((\"Ingredient\", \"우유\")))",
+   "expect": [
+    "점 수: 4",
+    "우유 점: 1"
+   ],
+   "diff": "처음 코드는 CREATE처럼 부를 때마다 점을 만들어 8개가 돼요. 같은 점이 있으면 만들지 않게 고쳐서 4개, 우유 점 1개가 나오게 해 봐요."
+  },
+  {
+   "id": "all-pre",
+   "chain": "all",
+   "code": "FACTS = [\n    ('라떼', '바꿀 수 있음', '귀리 음료', 'allergy.md#1'),\n    ('바닐라 라떼', '바꿀 수 있음', '귀리 음료', 'allergy.md#1'),\n    ('라떼', '들어감', '우유', 'allergy.md#1'),\n    ('바닐라 라떼', '들어감', '우유', 'allergy.md#1'),\n    ('스콘', '들어감', '달걀', 'allergy.md#2'),\n    ('스콘', '들어감', '밀', 'allergy.md#2'),\n    ('아몬드 쿠키', '들어감', '견과류', 'allergy.md#2'),\n    ('치즈 케이크', '들어감', '달걀', 'allergy.md#2'),\n    ('치즈 케이크', '들어감', '밀', 'allergy.md#2'),\n    ('레몬 에이드', '섞일 수 있음', '우유', 'allergy.md#3'),\n    ('아메리카노', '섞일 수 있음', '우유', 'allergy.md#3'),\n]\n",
+   "hidden": true
+  },
+  {
+   "id": "all",
+   "chain": "all",
+   "page": 16,
+   "title": "우유와 이어진 메뉴를 모두 찾기",
+   "part": "그래프에 넣고 묻기",
+   "code": "# FACTS에는 수업에서 뽑은 사실 11개가 (메뉴, 관계, 재료, 출처) 모양으로 들어 있어요\n# MATCH (m:Menu)-[r:CONTAINS]->(:Ingredient {name: '우유'})를 파이썬으로 옮긴 코드예요\nRELATIONS = [\"들어감\"]\n\nfor menu, relation, ingredient, source in FACTS:\n    if ingredient == \"우유\" and relation in RELATIONS:\n        print(f\"{menu} | {relation} | {source}\")",
+   "expect": [
+    "라떼 | 들어감 | allergy.md#1",
+    "바닐라 라떼 | 들어감 | allergy.md#1",
+    "레몬 에이드 | 섞일 수 있음 | allergy.md#3",
+    "아메리카노 | 섞일 수 있음 | allergy.md#3"
+   ],
+   "diff": "처음 코드는 우유가 들어간 두 메뉴만 찾아요. 우유 알레르기 손님이 조심할 메뉴 넷이 다 나오게 관계를 더해 봐요. Cypher의 [r:CONTAINS|MAY_CONTAIN]과 같은 일이에요."
+  },
+  {
+   "id": "both-pre",
+   "chain": "both",
+   "code": "FACTS = [\n    ('라떼', '바꿀 수 있음', '귀리 음료', 'allergy.md#1'),\n    ('바닐라 라떼', '바꿀 수 있음', '귀리 음료', 'allergy.md#1'),\n    ('라떼', '들어감', '우유', 'allergy.md#1'),\n    ('바닐라 라떼', '들어감', '우유', 'allergy.md#1'),\n    ('스콘', '들어감', '달걀', 'allergy.md#2'),\n    ('스콘', '들어감', '밀', 'allergy.md#2'),\n    ('아몬드 쿠키', '들어감', '견과류', 'allergy.md#2'),\n    ('치즈 케이크', '들어감', '달걀', 'allergy.md#2'),\n    ('치즈 케이크', '들어감', '밀', 'allergy.md#2'),\n    ('레몬 에이드', '섞일 수 있음', '우유', 'allergy.md#3'),\n    ('아메리카노', '섞일 수 있음', '우유', 'allergy.md#3'),\n]\n",
+   "hidden": true
+  },
+  {
+   "id": "both",
+   "chain": "both",
+   "page": 17,
+   "title": "밀과 달걀이 둘 다 든 메뉴",
+   "part": "그래프에 넣고 묻기",
+   "code": "# FACTS에는 수업에서 뽑은 사실 11개가 (메뉴, 관계, 재료, 출처) 모양으로 들어 있어요\n# 밀만 들어간 연습용 메뉴를 하나 더해요\nfacts = FACTS + [(\"식빵 토스트\", \"들어감\", \"밀\", \"연습\")]\n\n\ndef menus_with(ingredient):\n    return {menu for menu, relation, item, source in facts if relation == \"들어감\" and item == ingredient}\n\n\nboth = menus_with(\"밀\") | menus_with(\"달걀\")\nprint(\"밀과 달걀이 둘 다 든 메뉴:\", sorted(both))",
+   "expect": [
+    "밀과 달걀이 둘 다 든 메뉴: ['스콘', '치즈 케이크']"
+   ],
+   "diff": "처음 코드는 둘 중 하나만 들어도 넣어서 식빵 토스트까지 나와요. 두 묶음에 모두 있는 메뉴만 남게 고쳐 봐요."
+  },
+  {
+   "id": "pick-pre",
+   "chain": "pick",
+   "code": "FACTS = [\n    ('라떼', '바꿀 수 있음', '귀리 음료', 'allergy.md#1'),\n    ('바닐라 라떼', '바꿀 수 있음', '귀리 음료', 'allergy.md#1'),\n    ('라떼', '들어감', '우유', 'allergy.md#1'),\n    ('바닐라 라떼', '들어감', '우유', 'allergy.md#1'),\n    ('스콘', '들어감', '달걀', 'allergy.md#2'),\n    ('스콘', '들어감', '밀', 'allergy.md#2'),\n    ('아몬드 쿠키', '들어감', '견과류', 'allergy.md#2'),\n    ('치즈 케이크', '들어감', '달걀', 'allergy.md#2'),\n    ('치즈 케이크', '들어감', '밀', 'allergy.md#2'),\n    ('레몬 에이드', '섞일 수 있음', '우유', 'allergy.md#3'),\n    ('아메리카노', '섞일 수 있음', '우유', 'allergy.md#3'),\n]\n",
+   "hidden": true
+  },
+  {
+   "id": "pick",
+   "chain": "pick",
+   "page": 18,
+   "title": "질문에서 고른 재료로 묻기",
+   "part": "벡터 RAG와 비교",
+   "code": "# FACTS에는 수업에서 뽑은 사실 11개가 들어 있어요. 재료 고르기는 모델 대신 정해 둔 답을 돌려줘요\nNOT_FOUND = \"매뉴얼에 없는 내용이에요. 직원에게 여쭤봐 주세요.\"\nPICKED = {\"우유 알레르기가 있어요\": \"우유\", \"견과류 알레르기가 있어요\": \"견과류\", \"새우 알레르기가 있어요\": \"없음\"}\n\n\ndef graph_facts(ingredient):\n    return [f\"{menu} -[{relation}]-> {item}\" for menu, relation, item, source in FACTS if item == ingredient]\n\n\nfor question in PICKED:\n    ingredient = PICKED[question]\n    facts = graph_facts(\"우유\")\n    print(question)\n    print(\"  \", facts if facts else NOT_FOUND)",
+   "expect": [
+    "우유 알레르기가 있어요",
+    "   ['라떼 -[들어감]-> 우유', '바닐라 라떼 -[들어감]-> 우유', '레몬 에이드 -[섞일 수 있음]-> 우유', '아메리카노 -[섞일 수 있음]-> 우유']",
+    "견과류 알레르기가 있어요",
+    "   ['아몬드 쿠키 -[들어감]-> 견과류']",
+    "새우 알레르기가 있어요",
+    "   매뉴얼에 없는 내용이에요. 직원에게 여쭤봐 주세요."
+   ],
+   "diff": "처음 코드는 재료가 우유로 박혀 있어서 견과류 손님에게도 우유 메뉴를 알려 줘요. 고른 재료를 넘기게 고쳐 봐요. 새우는 없음 문장이 나와야 해요."
+  },
+  {
+   "id": "hops",
+   "chain": "hops",
+   "page": 22,
+   "title": "재료의 재료까지 따라가기",
+   "part": "벡터 RAG와 비교",
+   "code": "# (만든 것, 들어간 재료) 모양이에요. 초코 케이크에는 재료의 재료로 우유가 들어가요\nPARTS = [\n    (\"라떼\", \"우유\"),\n    (\"바닐라 라떼\", \"우유\"),\n    (\"초코 케이크\", \"초콜릿 크림\"),\n    (\"초콜릿 크림\", \"생크림\"),\n    (\"생크림\", \"우유\"),\n]\nMENUS = [\"라떼\", \"바닐라 라떼\", \"초코 케이크\"]\n\n\ndef made_with(ingredient):\n    \"\"\"재료에서 거꾸로 선을 따라가며 만나는 것을 모아요.\"\"\"\n    found = set()\n    look = [ingredient]\n    while look:\n        now = look.pop()\n        for item, part in PARTS:\n            if part == now and item not in found:\n                found.add(item)\n    return found\n\n\nprint([menu for menu in MENUS if menu in made_with(\"우유\")])",
+   "expect": [
+    "['라떼', '바닐라 라떼', '초코 케이크']"
+   ],
+   "diff": "처음 코드는 한 칸만 따라가서 초코 케이크가 빠져요. 새로 찾은 것도 look에 넣어 이어서 따라가게 고쳐 봐요. 선 뒤에 {1,10}을 붙인 Cypher가 하는 일이에요."
+  }
+ ]
+}

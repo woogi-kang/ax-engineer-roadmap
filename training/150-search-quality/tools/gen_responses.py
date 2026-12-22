@@ -30,7 +30,7 @@ def run(name: str) -> str:
 def psql(sql: str) -> str:
     done = subprocess.run(["docker", "exec", "-i", "vdb", "psql", "-U", "postgres"], input=sql,
                           capture_output=True, text=True)
-    return (done.stdout + done.stderr).strip("\n").rstrip()
+    return done.stdout.strip("\n").rstrip()  # 이미 켠 확장이라는 NOTICE는 stderr로 와서 빼요
 
 
 save("150-01", run("filter.py"))

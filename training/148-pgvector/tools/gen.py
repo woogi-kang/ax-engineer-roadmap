@@ -103,7 +103,7 @@ o.append(arrow(1184, 635, 1288, 635, VEC, 3, 5, 16))
 o.append(arrow(1536, 428, 1536, 552, DB, 3, 5, 16))
 o.append(nbox(1296, 560, 480, 150, "ORDER BY … LIMIT 3", DB, "SQL이 가까운 조각을 줄 세워요", order=3, fs=28))
 o.append(caption(790, "1강의 RAG 그림에서 벡터 저장소와 찾기 칸을 오늘 만들어요.", 4))
-d.save("big", o, "오늘의 큰 그림이에요. 위 줄은 한 번만 해요. 3강의 문단 조각 18개를 임베딩해서 chunks라는 표에 꼬리표와 같이 넣어요. 이 일은 store.py가 해요. 아래 줄은 질문이 올 때마다 해요. 질문 하나만 임베딩하고, 그 벡터를 SQL에 넘겨서 거리가 가까운 순서로 줄을 세운 뒤 세 개만 가져와요. 이 일은 search.py가 해요. ORDER BY와 LIMIT은 오늘 처음 쓰는 SQL이에요.")
+d.save("big", o, "오늘의 큰 그림이에요. 위 줄은 한 번만 해요. 3강의 문단 조각 18개를 임베딩해서 chunks라는 표에 꼬리표와 같이 넣어요. 이 일은 store.py가 해요. 아래 줄은 질문이 올 때마다 해요. 질문 하나만 임베딩하고, 그 벡터를 SQL에 넘겨서 거리가 가까운 순서로 줄을 세운 뒤 세 개만 가져와요. 이 일은 search.py가 해요. ORDER BY와 LIMIT은 SQL 1강에서 쓴 그대로예요.")
 
 # =====================================================================================================================
 # part 2: pgvector 켜기
@@ -114,15 +114,16 @@ o.append(c.html())
 i_img = c.find("pgvector/pgvector:pg18")
 o.append(c.mark(1, i_img, "pgvector/pgvector:pg18", DB))
 o.append(c.tag(1, i_img, "공식 postgres:18 + pgvector 확장", DB))
+o.append(c.tag(4, c.find("docker exec"), "처음에는 몇 초 기다렸다가", GRAY))
 o.append(c.mark(2, 0, "--name vdb", GRAY))
 o.append(c.mark(2, 0, "POSTGRES_PASSWORD=cafe1234", GRAY))
 o.append(c.mark(2, 0, "-p 5432:5432", GRAY))
 tp = Term(96, 200 + c.h + 36, 1728, [("cmd", "docker ps --filter name=^vdb$ --format \"table {{.Names}}\\t{{.Image}}\\t{{.Ports}}\"")] + out_rows(O("148-13")), fs=28, title="터미널 · 켠 뒤", sid="run")
 o.append(f'<div{rise(3)}>' + tp.html() + '</div>')
 o.append(tp.mark(3, tp.find("vdb "), "0.0.0.0:5432->5432/tcp", DB))
-o.append(caption(tp.top + tp.h + 40, "Docker와 데이터베이스 6강의 pg 컨테이너가 켜져 있으면 5432번이 겹쳐요. docker stop pg로 먼저 꺼요.", 3))
+o.append(caption(tp.top + tp.h + 40, "5432번은 한 컨테이너만 써요. docker ps로 pg나 my-pg가 켜져 있는지 보고, docker stop 이름으로 먼저 꺼요.", 3))
 o.append(why("벡터 전용 데이터베이스를 따로 두지 않고, 쓰던 PostgreSQL 표에 꼬리표와 벡터를 같이 둬요", 4))
-d.save("run", o, "pgvector는 PostgreSQL에 벡터 칸과 거리 계산을 더하는 확장이에요. pgvector 개발진이 공식 postgres 18 이미지에 이 확장만 넣어 올린 이미지가 pgvector/pgvector:pg18이에요. Docker Hub의 공식 이미지 표시는 없지만, 그 위의 PostgreSQL은 공식 이미지 그대로라서 Docker와 데이터베이스 6강의 -e, -p, -v가 똑같이 통해요. 컨테이너 이름은 vdb, 비밀번호는 cafe1234로 이 과목 끝까지 같이 써요. 그 강의의 pg 컨테이너가 5432번 포트를 쓰고 있으면 겹치니까 먼저 꺼요. 켠 뒤 docker exec로 psql에 들어가요.", part=("p2", "pgvector 켜기"))
+d.save("run", o, "pgvector는 PostgreSQL에 벡터 칸과 거리 계산을 더하는 확장이에요. pgvector 개발진이 공식 postgres 18 이미지에 이 확장만 넣어 올린 이미지가 pgvector/pgvector:pg18이에요. Docker Hub의 공식 이미지 표시는 없지만, 그 위의 PostgreSQL은 공식 이미지 그대로라서 Docker와 데이터베이스 6강의 -e, -p, -v가 똑같이 통해요. 컨테이너 이름은 vdb, 비밀번호는 cafe1234로 이 과목 끝까지 같이 써요. 그 강의의 pg나 SQL 과목의 my-pg가 5432번 포트를 쓰고 있으면 겹치니까 docker ps로 찾아 먼저 꺼요. 처음 켤 때는 데이터베이스를 준비하느라 몇 초 걸려요. 바로 들어가면 접속이 안 될 수 있으니 조금 기다렸다가 docker exec로 psql에 들어가요.", part=("p2", "pgvector 켜기"))
 
 o = d.page("ext", "2. pgvector 켜기", "확장을 켜기 전에는 vector라는 자료형이 없어요")
 Q1 = "SELECT name, default_version, installed_version FROM pg_available_extensions WHERE name = 'vector';"
@@ -154,7 +155,7 @@ o.append(c.tag(3, i_sel, "코사인 거리", DIST))
 o.append(c.lsp(4, i_ord, 2))
 o.append(c.tag(4, i_ord, "거리가 작은 줄부터, 두 줄만", DB))
 o.append(lspot_off(5))
-d.save("toy_sql", o, "숫자 1,024개는 눈으로 볼 수 없으니 숫자 세 개짜리 벡터로 먼저 연습해요. toy 표에 vector(3) 칸을 만들어요. 괄호 안의 3이 숫자 개수예요. 벡터 값은 대괄호 안에 숫자를 쉼표로 적은 글자로 넣어요. 라떼와 카페라떼는 비슷하게, 주차는 전혀 다르게 숫자를 정했어요. SELECT에서 <=>는 두 벡터의 코사인 거리를 재는 연산자예요. ORDER BY distance는 거리가 작은 줄부터 세우고, LIMIT 2는 앞에서 두 줄만 가져와요. 이 두 SQL은 오늘 처음 써요.", part=("p3", "3차원으로 연습"))
+d.save("toy_sql", o, "숫자 1,024개는 눈으로 볼 수 없으니 숫자 세 개짜리 벡터로 먼저 연습해요. toy 표에 vector(3) 칸을 만들어요. 괄호 안의 3이 숫자 개수예요. 벡터 값은 대괄호 안에 숫자를 쉼표로 적은 글자로 넣어요. 라떼와 카페라떼는 비슷하게, 주차는 전혀 다르게 숫자를 정했어요. SELECT에서 <=>는 두 벡터의 코사인 거리를 재는 연산자예요. ORDER BY distance는 거리가 작은 줄부터 세우고, LIMIT 2는 앞에서 두 줄만 가져와요. 둘 다 SQL 1강에서 썼고, 이번에는 방금 잰 거리로 줄을 세우는 것만 달라요.", part=("p3", "3차원으로 연습"))
 
 T3 = O("148-03")
 o = d.page("toy_out", "3. 3차원으로 연습", "질문 벡터와 가까운 라떼, 카페라떼 순으로 나와요")
@@ -356,8 +357,8 @@ while seen[path[-1]]:
 path.reverse()
 o.append(f'<svg{WIPE(3)} viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none"><path d="M' + " L".join(f"{x:.0f},{y:.0f}" for x, y in path) + f'" stroke="{DIST}" stroke-width="5" fill="none"/></svg>')
 o.append(dot(1500, 560, "질문", Q, rise(3), fs=20))
-o.append(caption(880, "수만 줄이어도 몇십 번만 재고 끝나요. 대신 아주 가끔 진짜 1등을 놓칠 수 있어요(근사 검색).", 4))
-d.save("idx_why", o, "지금은 질문이 오면 데이터베이스가 18줄과의 거리를 하나하나 다 재요. 이걸 Seq Scan, 다 훑기라고 해요. 18줄이면 순식간이지만 문서가 수만 조각이면 질문마다 수만 번을 재야 해요. 인덱스는 책 뒤의 찾아보기 같은 거예요. pgvector의 HNSW 인덱스는 오른쪽처럼 벡터마다 가까운 이웃을 미리 이어 둬요. 질문이 오면 이 길을 따라 점점 가까운 쪽으로 옮겨 가서, 몇십 번만 재고 후보를 찾아요. 대신 길을 따라가다 진짜 1등을 놓치는 일이 아주 가끔 있어서 근사 검색이라고 불러요. 오른쪽 점과 길은 설명하려고 그린 그림이에요.", part=("p6", "인덱스"))
+o.append(caption(880, "수만 줄이어도 그중 일부만 재고 끝나요. 대신 아주 가끔 진짜 1등을 놓칠 수 있어요(근사 검색).", 4))
+d.save("idx_why", o, "지금은 질문이 오면 데이터베이스가 18줄과의 거리를 하나하나 다 재요. 이걸 Seq Scan, 다 훑기라고 해요. 18줄이면 순식간이지만 문서가 수만 조각이면 질문마다 수만 번을 재야 해요. 인덱스는 책 뒤의 찾아보기 같은 거예요. pgvector의 HNSW 인덱스는 오른쪽처럼 벡터마다 가까운 이웃을 미리 이어 둬요. 질문이 오면 이 길을 따라 점점 가까운 쪽으로 옮겨 가서, 표의 일부만 재고 후보를 찾아요. 대신 길을 따라가다 진짜 1등을 놓치는 일이 아주 가끔 있어서 근사 검색이라고 불러요. 오른쪽 점과 길은 설명하려고 그린 그림이에요.", part=("p6", "인덱스"))
 
 EX = SRC("explain.py")
 EX = EX[EX.index("    conn.execute(\n        \"CREATE INDEX"):EX.index("    for op")].rstrip()
@@ -434,7 +435,7 @@ d.save("x_scale", o, "회사 문서 수만 건을 넣는다면 몇 가지가 더
 d.trouble([['ERROR:  type "vector" does not exist', "확장을 켜지 않았어요", "CREATE EXTENSION vector;"],
            ["ERROR:  expected 3 dimensions, not 2", "칸의 차원과 숫자 개수가 달라요", "모델의 벡터 길이로 표를 다시 만들기"],
            [e(E8), "리스트를 그대로 넘겼어요", "Vector(리스트), register_vector(conn)"],
-           ["Bind for 0.0.0.0:5432 failed: port is already allocated", "Docker와 데이터베이스 6강의 pg 컨테이너가 5432번을 써요", "docker stop pg, 또는 -p 5433:5432와 DSN 포트"],
+           ["Bind for 0.0.0.0:5432 failed: port is already allocated", "다른 컨테이너(pg, my-pg)가 5432번을 써요", "docker ps로 찾아 stop, docker rm vdb 뒤 다시 run"],
            ["psycopg.OperationalError: … Connection refused", "vdb 컨테이너가 꺼져 있어요", "docker start vdb"],
            ["EXPLAIN에 Seq Scan만 나와요", "줄이 적거나 인덱스와 연산자가 달라요", "줄이 적으면 그대로, 연산자와 ops 맞추기"]],
           "오늘 만난 오류와 증상이에요. 위 세 줄은 오늘 실제로 받은 메시지예요. 포트와 연결 오류는 README의 문제 해결 표에서 옮겼어요. 마지막 줄은 오류가 아니라 정상일 수도 있으니 줄 수부터 봐요.", fs=23, rowh=108)
