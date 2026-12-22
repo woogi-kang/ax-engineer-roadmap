@@ -2,13 +2,14 @@
 // and opens it in Chromium (Playwright) for the browser pictures. Nothing on the slides is typed by hand:
 // the editor shows tools/out.json's text and the browser shows tools/img/<id>.png.
 // raw: what the student types. fmt: the file after saving (prettier --write), or the Prettier error when it can't.
-// Usage (in 55-html-text): node tools/demo.js /tmp/html-text-demo
+// Usage (in 55-html-text): node tools/demo.js /tmp/html-text-demo [ids...]
+// With ids (for example: em x-cafe) only those examples and their pictures are renewed.
 const { chromium } = require('playwright');
 const { execFileSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 
-const ROOT = process.argv[2] || '/tmp/html-text-demo';
+const ROOT = process.argv[2] || '/tmp/html-text-demo', ONLY = process.argv.slice(3);
 if (fs.existsSync(ROOT)) { console.error(ROOT + ' already exists. Pick a new folder.'); process.exit(1); }
 const HERE = __dirname;
 const IMG = path.join(HERE, 'img');
@@ -77,7 +78,7 @@ const EX = [
   ['strong', 'profile/practice.html', '연습', `<p><strong>매일 30분</strong>씩 코딩해요.</p>
 <p><b>매일 30분</b>씩 코딩해요.</p>`],
   ['em', 'profile/practice.html', '연습', `<p>저는 <em>파이썬</em>이 제일 좋아요.</p>
-<p>요즘 <i>Clean Code</i>라는 책을 읽어요.</p>`],
+<p>프랑스어 인사는 <i>Bonjour</i>예요.</p>`],
   ['span', 'profile/practice.html', '연습', `<p>오늘의 기분: 맑음</p>
 <p>오늘의 기분: <span>맑음</span></p>`],
   ['nest', 'profile/practice.html', '연습', `<p>과제는 <strong>꼭 <em>금요일</em>까지</strong> 내요.</p>`],
@@ -135,7 +136,7 @@ print("안녕하세요", name)</code></pre>`],
   ['x-cafe', 'cafe-site/index.html', '카페 하루', `<h1>카페 하루</h1>
 <h2>12월 영업 시간 안내</h2>
 <p><strong>12월 25일</strong>은 하루 쉬어요.</p>
-<p>평일: 오전 8시 ~ 오후 9시<br>주말: 오전 10시 ~ 오후 8시</p>
+<p>24일: 오전 9시 ~ 오후 3시<br>26일: 오전 9시 ~ 오후 6시</p>
 <hr>
 <h2>오늘의 메뉴</h2>
 <p>아메리카노 4,000원<br>카페라테 4,500원</p>
@@ -151,12 +152,13 @@ print("안녕하세요", name)</code></pre>`],
 <p><code>&amp;lt;</code>를 쓰면 &lt;가 보여요.</p>`],
 ];
 
-const out = { prettier: execFileSync('prettier', ['--version']).toString().trim(), ex: {} };
+const out = ONLY.length ? JSON.parse(fs.readFileSync(path.join(HERE, 'out.json'), 'utf8'))
+  : { prettier: execFileSync('prettier', ['--version']).toString().trim(), ex: {} };
 (async () => {
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 560, height: 300 }, deviceScaleFactor: 3 });
-  out.chromium = browser.version();
-  for (const [id, file, title, body] of EX) {
+  if (!ONLY.length) out.chromium = browser.version();
+  for (const [id, file, title, body] of EX.filter(([id]) => !ONLY.length || ONLY.includes(id))) {
     const dir = path.join(ROOT, id, path.dirname(file));
     fs.mkdirSync(dir, { recursive: true });
     const f = path.join(dir, path.basename(file));
@@ -185,6 +187,7 @@ const out = { prettier: execFileSync('prettier', ['--version']).toString().trim(
     out.ex[id] = r;
     console.log(id, r.error ? 'prettier error' : 'saved', r.height + 'px');
   }
+  if (!ONLY.length) {
   // the outline a screen reader or search engine reads: heading levels in order
   await page.goto('file://' + path.join(ROOT, 'outline', 'profile', 'index.html'));
   out.outline = await page.evaluate(() => [...document.querySelectorAll('h1,h2,h3,h4,h5,h6')].map(h => [h.tagName, h.textContent]));
@@ -197,6 +200,7 @@ const out = { prettier: execFileSync('prettier', ['--version']).toString().trim(
   out.closeDom = await page.evaluate(() => document.body.innerHTML.trim());
   await page.goto('file://' + path.join(ROOT, 'lt', 'profile', 'practice.html'));
   out.ltDom = await page.evaluate(() => document.body.innerHTML.trim());
+  }
   await browser.close();
   fs.writeFileSync(path.join(HERE, 'out.json'), JSON.stringify(out, null, 1) + '\n');
 })();
