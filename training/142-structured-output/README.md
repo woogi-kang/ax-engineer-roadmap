@@ -87,6 +87,8 @@ uv add pydantic
 
 ## 실습
 
+[src/plain.py](./src/plain.py), [src/order.py](./src/order.py), [src/contact.py](./src/contact.py)를 받아 `llm-cafe` 폴더에 나란히 둬요. 아래 명령은 모두 이 폴더에서 쳐요.
+
 ### 1. 말로만 부탁하기
 
 [src/plain.py](./src/plain.py)는 "JSON으로 정리해 주세요"라고만 하고 `json.loads()`로 읽어요.
@@ -352,6 +354,7 @@ Contact(name='김하늘', phone='010-1234-5678', pickup='내일 오전 10시')
 
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |
+| ``error: Failed to spawn: `plain.py` ``와 `No such file or directory`, `ModuleNotFoundError: No module named 'order'` | 실습 파일이 `llm-cafe` 폴더에 없어요 | 실습 첫머리의 파일 세 개를 받아 `llm-cafe`에 두고 그 폴더에서 쳐요 |
 | `json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)` | 답 앞뒤에 설명이나 ```` ``` ```` 표시가 붙었어요 | `format=`으로 스키마를 넘겨요 |
 | `ValidationError: … Input should be '아메리카노', '라떼' or '레몬 에이드'` | 메뉴에 없는 값이 왔어요 | 손님에게 주문을 다시 보여 주고 확인받아요. `Literal`에 `"없음"`을 더하면 고를 자리만 생겨요 |
 | `ValidationError: … Input should be greater than or equal to 1` | 개수가 0이나 음수예요. `format=`을 쓰면 이 오류 없이 1~20 안의 다른 수로 와요 | 손님에게 개수를 다시 여쭤요 |

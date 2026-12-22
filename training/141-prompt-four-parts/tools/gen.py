@@ -317,7 +317,7 @@ def run_count(answer_lines):
 
 
 o = d.page("parse", "4. 출력 형식", "분류: 줄이 있어야 프로그램이 개수를 셀 수 있어요")
-c = Code(96, 200, 1728, COUNT_CODE, title="count.py", fs=30, sid="parse", path="~/llm-cafe")
+c = Code(96, 200, 1728, COUNT_CODE, title="count.py · 뒷부분", fs=30, sid="parse", path="~/llm-cafe")
 o.append(c.html())
 o.append(c.mark(1, 2, 'line.startswith("분류:")', FMT))
 o.append(c.tag(1, 1, "답을 한 줄씩 나눈 리스트로 만들어요", A))
@@ -330,6 +330,7 @@ rows = [("dim", "# answers = 1번 프롬프트의 답 다섯 개"), ("ok", run_c
 t = Term(96, ty, 1728, rows, fs=30, title="파이썬", sid="parse")
 o.append(f'<div{rise(2)}>' + t.html() + '</div>')
 o.append(t.box(3, 3, t.rows[3][1], ERR))
+o.append(p(f"position:absolute;left:96px;top:{t.top + t.h + 24}px;width:1728px;font-size:28px;color:{GRAY}", "answers를 만드는 앞의 두 줄까지 담은 전체 코드는 README 실습 5에 있어요."))
 d.save("parse", o, "사장님이 원한 건 좋은 리뷰가 몇 개인지였어요. count.py의 이 다섯 줄은 답에서 분류:로 시작하는 줄을 찾아 개수를 세요. splitlines는 여러 줄 글자를 한 줄씩 나눈 리스트로 만들고, startswith는 줄이 그 글자로 시작하면 True를 돌려줘요. 1번 프롬프트의 답을 넣으면 좋음 1, 나쁨 1, 섞임 3이 나와요. 출력 형식을 뺀 답이나 0번의 긴 답을 넣으면 분류: 줄이 없어서 모두 0이에요. 모델의 답은 사람이 아니라 프로그램이 읽을 때가 많아요. 그래서 출력 형식 칸은 프로그램이 읽을 모양을 정하는 칸이에요. 모델이 분류: 긍정처럼 정하지 않은 값을 쓰면 counts에 긍정 칸이 없어서 KeyError로 멈춰요. 값까지 검사하는 방법은 5강에서 배워요. 아래 결과는 이 코드를 실제 답에 돌려 찍은 거예요." + RUNN)
 
 # =====================================================================================================================

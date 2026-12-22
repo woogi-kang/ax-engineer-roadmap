@@ -384,10 +384,10 @@
     "htmlSha256": "cd2a7e218f1fd8bed8284b9bc3020a200e008e2beb696f2e2e4996f1c49b34fb"
   },
   "129-python-errors-files/python-errors-files-slides.pdf": {
-    "htmlSha256": "8a32ec7e785df71c42c4053b161342f3ebf761ae6d1bd77638b99d7f90845d7e"
+    "htmlSha256": "beaf5ac5b7dfe98bc9502c4732c6427e6a79b8ba7000a6a2d755257c77eda442"
   },
   "130-http-rest/http-rest-slides.pdf": {
-    "htmlSha256": "e248c093a2bbfec33780d0b2a7bb1d09265a3f227a63fd1493cdc35fc2dbe10e"
+    "htmlSha256": "41179ed50b739239f7cf19692ad8ec2109f95dc9fa5c799c1cbf41c48e87ad71"
   },
   "extras/react-how-web-works/react-how-web-works-slides.pdf": {
     "htmlSha256": "3b350d90f4b98c22c47b0b0c3e65010ab98c6d9a1870df5f14cfe68d368713ba"
@@ -402,19 +402,19 @@
     "htmlSha256": "d4bca6b2e09bfee0eb1a6ed796b2c3c62c123ec20a67997da5196fdbc8771fa5"
   },
   "138-llm-how-it-works/llm-how-it-works-slides.pdf": {
-    "htmlSha256": "f6e60d6e168625d56f2602c99c0869757755b9e369e48fda2cb2b97f410bfe19"
+    "htmlSha256": "ba3bec4e17aabd81b3ff684db44402978945ff0ee377d0a4084a0d4bc27bafee"
   },
   "139-llm-first-call/llm-first-call-slides.pdf": {
-    "htmlSha256": "8d231c94ed5af8b25c4c1144ab66482180aa5c1323b2c124d30c108b713ca8ac"
+    "htmlSha256": "f6bfe3c7803f17d6e760672542b658c25abd75127b9c96a0d4f4092b6f595947"
   },
   "140-llm-conversation/llm-conversation-slides.pdf": {
-    "htmlSha256": "15bf848eace042599f43139f60c199411a025e2408e4395f76c4b33246a3baf9"
+    "htmlSha256": "b915ad80f90a50761330681e2294295dbe59625a7974fce2fcd9fa1a2a127da2"
   },
   "141-prompt-four-parts/prompt-four-parts-slides.pdf": {
-    "htmlSha256": "73ad21414e0a1d00511f6c4f05bdcad72e02cfb2702b02be6143cd16f909f41b"
+    "htmlSha256": "c2443e8211a83a7a7fde70f94bded067df4e2cfe656cec4eb7ef3a448b128363"
   },
   "142-structured-output/structured-output-slides.pdf": {
-    "htmlSha256": "4ab9ea5a94cafa5263954bb2d18d99e0f609c842f38bfc3eb0113045165af6fd"
+    "htmlSha256": "86df72a1aed449bf1b6ce8ef276c0bb99b24ec8709e4588c43c8d8506a0e2336"
   },
   "143-prompt-eval-injection/prompt-eval-injection-slides.pdf": {
     "htmlSha256": "8f3ea137d6bf587717478861501846a510a7add06f250dd08177974eb4be2a7a"

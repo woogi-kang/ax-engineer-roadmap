@@ -267,7 +267,7 @@ d.save("num_predict", o, "options에는 num_predict도 적을 수 있어요. 모
 # =====================================================================================================================
 fn = ASK.split("\n\n\n")[1]
 o = d.page("askfn", "6. 함수와 오류", "ask()는 묻고, 오류를 잡고, 답 글자만 돌려줘요")
-c = Code(96, 200, 1728, fn, title="ask.py", fs=24, sid="askfn", path="~/llm-cafe")
+c = Code(96, 200, 1728, fn, title="ask.py · 가운데 함수", fs=24, sid="askfn", path="~/llm-cafe")
 o.append(c.html())
 o.append(c.lsp(1, c.find("def ask"), 1))
 o.append(c.lsp(2, c.find("try:"), 6))
@@ -276,6 +276,7 @@ o.append(c.lsp(4, c.find("seconds ="), 3))
 o.append(lspot_off(5))
 o.append(c.tag(5, c.find("except ConnectionError"), "서버가 꺼졌을 때", ERR))
 o.append(c.tag(5, c.find("except ollama.ResponseError"), "모델 이름이 틀렸을 때", ERR))
+o.append(p(f"position:absolute;left:96px;top:{c.top + c.h + 20}px;width:1728px;font-size:28px;color:{GRAY}", "함수 위의 import와 MODEL, 아래의 반복문까지 담은 전체 코드는 README 실습 4에 있어요."))
 o.append(why("함수로 묶으면 메뉴가 30개여도 반복문 안에서 ask() 한 줄로 물어요", 5))
 d.save("askfn", o, "들어가기에서 본 ask.py의 함수예요. 한 줄씩 짚어 갈게요. 질문과 temperature를 받고 글자를 돌려준다고 타입 힌트로 적었어요. try 안에서 ollama.chat을 불러요. 서버가 꺼져 있으면 ConnectionError, 모델 이름이 틀리면 ollama.ResponseError가 나요. FastAPI 1강의 try except로 둘을 잡아 안내 문장을 돌려줘요. 그래서 프로그램이 멈추지 않고 다음 메뉴로 넘어가요. 잘 받았으면 토큰 수와 초를 한 줄 찍고 답 글자만 돌려줘요. 다음 장부터 두 except가 실제로 일하는 모습을 봐요.", part=("p6", "함수와 오류"))
 
@@ -292,7 +293,7 @@ raw = O("139-06").strip("`")
 t2 = Term(96, ry, 1728, [("cmd", "uv run main.py")] + out_rows(raw), fs=fit_fs([("out", raw)], 1728, 22), title="터미널 · try가 없는 main.py도 이름을 바꿔 실행", sid="e_model")
 o.append(f'<div{rise(3)}>' + t2.html() + '</div>')
 o.append(t2.box(4, 1, "(status code: 404)", ERR))
-d.save("e_model", o, "MODEL을 qwen9:4b처럼 없는 이름으로 바꿔 돌렸어요. 서버는 켜져 있으니 요청은 갔고, 서버가 그런 모델이 없다고 404로 답했어요. ollama 패키지는 이 답을 ollama.ResponseError로 바꿔서 던지고, ask가 except로 잡아 error.error의 문장을 안내에 붙였어요. 세 메뉴 모두 같은 안내가 나오고 프로그램은 끝까지 돌아요. 아래는 try가 없는 main.py의 이름도 바꿔 실행했을 때 마지막 줄이에요. ResponseError의 전체 이름과 404가 보여요. 1강의 file does not exist와 같은 원인이니 ollama list로 이름을 확인해요." + RUNN)
+d.save("e_model", o, "MODEL을 qwen9:4b처럼 없는 이름으로 바꿔 돌렸어요. 서버는 켜져 있으니 요청은 갔고, 서버가 그런 모델이 없다고 404로 답했어요. ollama 패키지는 이 답을 ollama.ResponseError로 바꿔서 던지고, ask가 except로 잡아 error.error의 문장을 안내에 붙였어요. 세 메뉴 모두 같은 안내가 나오고 프로그램은 끝까지 돌아요. 아래는 try가 없는 main.py의 이름도 바꿔 실행했을 때 마지막 줄이에요. ResponseError의 전체 이름과 404가 보여요. 1강의 file does not exist와 같은 원인이니 ollama list로 이름을 확인해요. 확인했으면 ask.py와 main.py의 MODEL을 원래 이름으로 되돌리고 다음 장으로 가요." + RUNN)
 
 o = d.page("e_server", "6. 함수와 오류", "서버가 꺼져 있으면 ConnectionError가 나요")
 r1 = [("cmd", "uv run main.py   # try가 없는 첫 예제")] + out_rows(O("139-12"))

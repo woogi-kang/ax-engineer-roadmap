@@ -15,5 +15,6 @@
 <div data-build-in="fade order 4" style="position:absolute;left:1428px;top:471.0px;width:388px;height:40.6px;background:#1F8A4C55;border-left:6px solid #1F8A4C;border-radius:4px"></div>
 <p data-build-in="count order 4" data-ms="1200" style="position:absolute;left:1420px;top:556px;font-size:64px;font-weight:900;color:#1F8A4C">3</p>
 <p data-build-in="fade order 4" style="position:absolute;left:1480px;top:578px;white-space:nowrap;font-size:30px;font-weight:700;line-height:1.35;color:#1F8A4C">건이 남아 있어요</p>
+<p data-build-in="fade order 4" style="position:absolute;left:96px;top:940px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#6A7180">앞에서 만든 orders.json이 있으면 먼저 지우고 실행해요. 남아 있으면 1건보다 큰 수부터 세요.</p>
 <aside>1파트의 사라지는 주문을 JSON 파일로 풀었어요. 세 단계예요. 먼저 orders.json을 읽어요. 처음에는 파일이 없으니 FileNotFoundError를 받아 빈 리스트로 시작해요. 다음으로 새 주문을 append로 더해요. 마지막으로 'w'로 열어 리스트 전체를 다시 적어요. 'w'는 있던 내용을 지우지만, 방금 읽은 주문을 모두 담아 다시 적으니 사라지지 않아요. 세 번 실행하니 1건, 2건, 3건으로 늘었어요. FastAPI 챕터에서 데이터베이스 없이 주문을 저장할 때 이 모양을 써요. 출력은 tools/demo.sh로 uv 0.14.0과 Python 3.15.3에서 실제로 실행한 결과예요.</aside>
 </section>
