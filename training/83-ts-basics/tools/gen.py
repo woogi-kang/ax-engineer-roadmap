@@ -1058,6 +1058,7 @@ tb.prompt_html = (lambda c, _f=tb.prompt_html: _f(c).replace("ts-basics %", "my-
 o.append(tb.html())
 o.append(tag(1036, tb.top + tb.h + 30, "build는 검사하고 멈춰요", RED, 3, 24, lead=False))
 o.append(note(1036, tb.top + tb.h + 100, 788, "저장할 때마다 빨간 줄을 보고, 올리기 전에는 npm run build로 한 번 더 검사해요.", INK, 30, rise(4)).replace("font-size:30px", "font-size:30px;font-weight:700"))
+o.append(p(f"position:absolute;left:1036px;top:850px;width:788px;font-size:26px;line-height:1.5;color:{GRAY};word-break:keep-all", "3강에서 App.tsx를 우리 카페 화면으로 바꿨으면 줄 번호가 달라요. const shop 줄과 h1만 바꿔서 보고, 본 뒤에는 되돌려요."))
 W("e-dev", o, "2강에서 만든 my-cafe 프로젝트에서도 같은 일이 있어요. App.tsx에 숫자 1004를 글자 타입 변수에 넣고 h1에서 그 변수를 썼더니 VS Code에 빨간 줄이 생겼어요. h1에서 쓰지 않으면 선언만 하고 안 썼다는 오류가 하나 더 나와요. 그런데 npm run dev로 켠 개발 서버는 아무 말 없이 화면을 띄워요. Vite는 빨리 보여 주려고 타입을 지우기만 하고 검사는 하지 않아요. 검사는 npm run build가 해요. package.json의 build 명령이 tsc -b로 먼저 검사하고 통과해야 vite build로 넘어가요. 그래서 오류가 있으면 Found 1 error를 찍고 멈춰요. 개발할 때는 빨간 줄을 보고, 올리기 전에는 npm run build로 한 번 더 확인해요." + f" 터미널 줄은 npm create vite@latest my-cafe -- --template react-ts로 만든 프로젝트(TypeScript {TS['react']['pkg']}, Vite 8)에서 실제로 실행한 출력이에요. App.tsx는 Vite 템플릿 모양 그대로라 Prettier를 거치지 않았고, 9번 줄에 shop 변수를 더하고 h1 글자를 {{shop}}으로 바꿨어요. npm run dev는 ready까지 기다렸다 멈췄어요.")
 
 o = [sec("x-cart")] + head(P6, "실제 상황 1: 장바구니에 수량을 글자로 넣으면 바로 알아요")

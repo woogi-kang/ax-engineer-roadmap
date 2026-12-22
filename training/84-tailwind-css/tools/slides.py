@@ -595,7 +595,7 @@ P6 = "6. 메뉴 카드 완성하기"
 o = [sec("xcard")] + head(P6, "카드 한 장을 클래스를 하나씩 더해 가며 만들어요", EYE)
 stp = [("card1", "배경과 여백", "bg-amber-50 p-10\nbg-white p-6"), ("card2", "카드 모양", "rounded-2xl\nborder\nborder-amber-200\nshadow-md"),
        ("card3", "글자", "text-2xl font-bold\ntext-amber-900\ntext-lg text-amber-700\nmt-2"), ("card4", "가운데", "mx-auto mt-6\nmax-w-sm")]
-o.append(lbl(96, 196, "1파트에서 본 태그만 있는 화면에서 시작해요", SUB, 26))
+o.append(lbl(96, 196, "<main><div><h2>아메리카노</h2><p>4500원</p></div></main>에서 시작해요. 1은 main과 div, 2와 4는 div, 3은 h2와 p에 붙여요", SUB, 26))
 for k, (sc_, t_, add) in enumerate(stp):
     x = 96 + k * 440
     b_ = BR(x, 310, 408, sc_, h_css=240, attrs=rise(1 + k))
@@ -603,7 +603,7 @@ for k, (sc_, t_, add) in enumerate(stp):
              + "".join(p(f"position:absolute;left:{x}px;top:{310 + b_.h + 24 + j * 40}px;font-family:{MONO};font-size:24px;font-weight:700;color:{GR};white-space:nowrap", "+ " + e(l)) for j, l in enumerate(add.split("\n")) if l)
              + '</div>')
 o.append(lbl(96, 900, "한 번에 다 적지 않고, 하나 더하고 저장해서 화면을 보고 또 더해요", INK, 30, 6, w=1728))
-W("xcard", o, "이제 앞에서 읽은 이름으로 메뉴 카드 한 장을 만들어 봐요. 출발점은 1파트에서 본, 태그만 있어서 글자만 보이는 화면이에요. 1단계에서 바깥에 bg-amber-50과 p-10, 카드에 bg-white와 p-6을 붙여 배경과 여백을 줬어요. 2단계에서 rounded-2xl, border, border-amber-200, shadow-md로 카드 모양을 냈어요. 3단계에서 메뉴 이름에 text-2xl, font-bold, text-amber-900을, 가격에 text-lg, text-amber-700, mt-2를 줬어요. 4단계에서 mx-auto, mt-6, max-w-sm으로 카드를 가운데로 모았어요. 이름 하나를 더하고 저장해서 화면을 보고 또 더하는 식으로 해요. 모르는 이름은 그때그때 문서에서 찾아요." + PRET + SHOT, ("p6", "메뉴 카드 완성하기"))
+W("xcard", o, "이제 앞에서 읽은 이름으로 메뉴 카드 한 장을 만들어 봐요. 출발점은 1파트처럼 태그만 있어서 글자만 보이는 화면이고, 바깥이 main, 카드가 div, 메뉴 이름이 h2, 가격이 p예요. 1단계에서 바깥에 bg-amber-50과 p-10, 카드에 bg-white와 p-6을 붙여 배경과 여백을 줬어요. 2단계에서 rounded-2xl, border, border-amber-200, shadow-md로 카드 모양을 냈어요. 3단계에서 메뉴 이름에 text-2xl, font-bold, text-amber-900을, 가격에 text-lg, text-amber-700, mt-2를 줬어요. 4단계에서 mx-auto, mt-6, max-w-sm으로 카드를 가운데로 모았어요. 이름 하나를 더하고 저장해서 화면을 보고 또 더하는 식으로 해요. 모르는 이름은 그때그때 문서에서 찾아요." + PRET + SHOT, ("p6", "메뉴 카드 완성하기"))
 
 # xsoldout
 o = [sec("xsoldout")] + head(P6, "품절 카드는 회색과 가운데 줄, 빨간 표시로 바꿔요", EYE)

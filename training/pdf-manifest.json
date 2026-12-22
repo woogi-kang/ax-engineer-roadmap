@@ -219,7 +219,7 @@
     "htmlSha256": "621ca3457ff0e0538bfe0df52169c3a6be278ae16395a02d388230abe86a8935"
   },
   "80-nvm-npm/nvm-npm-slides.pdf": {
-    "htmlSha256": "97181aaa38eb1fecddbbdc584fc10441a4afbb6890ce117e167adb93a3d3a889"
+    "htmlSha256": "9859bbbbdd3a3e69a490db8f54cfd97f428dc1e2a4a87645bcff348d302c5f6d"
   },
   "81-vite-react/vite-react-slides.pdf": {
     "htmlSha256": "9bd4df1b8df1b5b56da8e82b42478bf1c5db2ca23b423c14fb7fb16f3b709ffb"
@@ -228,10 +228,10 @@
     "htmlSha256": "b6f1931781ffaf5bf56bddb7cb23b46909a9652fc0d7a3c09aa1498a5d0927e7"
   },
   "83-ts-basics/ts-basics-slides.pdf": {
-    "htmlSha256": "5fa92325e82121619ecc67d88ebd93c47bf41449377515b00cb077e1ff29e72b"
+    "htmlSha256": "cf4ddf1889800e9c8f25f9bf32b678ce3d53df553d8977d2820655ef66c4165b"
   },
   "84-tailwind-css/tailwind-css-slides.pdf": {
-    "htmlSha256": "efd27093c4b51d85cb5e12ff35b5c550f89115756fa2eaf04f8673c047e0bf87"
+    "htmlSha256": "1b458d6de7906666fb67986f83277220cc995c9ce9e619849a730fd6bc21b48d"
   },
   "85-react-components/react-components-slides.pdf": {
     "htmlSha256": "2d1331d439d643111958c552a7eaa9ffc02b5f51af9ebcce3fb3ddd3a5359b5c"
