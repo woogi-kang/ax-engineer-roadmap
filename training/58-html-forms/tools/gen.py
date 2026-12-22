@@ -401,9 +401,9 @@ NAV = ['<p>', '  <a href="index.html">홈</a> | <a href="about.html">소개</a> 
 ed, G = editor("ed-nav", "about.html", NAV, 980, 236, 844, 24, start=7)
 o.append(ed)
 o.append(G.mark(3, 3, '<a href="contact.html">메시지 보내기</a>', N1))
-o.append(tag(980, G.y + G.h + 40, "3강의 메뉴 줄에 링크 하나를 더해요. index.html도 같게", L1, 3, 26, lead=False))
-o.append(caption("VS Code로 profile 폴더를 열고, contact.html을 Live Preview로 열어요(1강).", 960, 4))
-W("setup", o, "1강부터 만든 profile 폴더를 그대로 써요. 오늘은 파일 두 개를 더해요. contact.html은 메시지를 적는 페이지, thanks.html은 보낸 다음에 보이는 페이지예요. 3강에서 만든 메뉴 줄에는 메시지 보내기 링크를 하나 더해요. index.html과 about.html 두 곳에 같이 더해요. 화면은 1강처럼 Live Preview로 열어요. 주소는 127.0.0.1:3000으로 시작해요.")
+o.append(tag(980, G.y + G.h + 40, "about.html 메뉴 줄에 더해요. index.html은 ul 안에 li로", L1, 3, 26, lead=False))
+o.append(caption("VS Code로 profile 폴더를 열고, Show Preview를 켠 뒤 F5로 Chrome에서 봐요(1강).", 960, 4))
+W("setup", o, "1강부터 만든 profile 폴더를 그대로 써요. 오늘은 파일 두 개를 더해요. contact.html은 메시지를 적는 페이지, thanks.html은 보낸 다음에 보이는 페이지예요. 3강에서 만든 메뉴 줄에는 메시지 보내기 링크를 하나 더해요. about.html은 3강에서 만든 메뉴 줄 끝에 이어 적고, index.html은 4강에서 바꾼 ul 안에 li 한 줄로 넣어요. 화면은 1강처럼 Show Preview로 서버를 켜고 F5로 Chrome에서 봐요. VS Code 안 미리보기에서는 주소 뒤에 vscode-livepreview=true가 붙어 있을 수 있는데, 폼이 보낸 값이 아니에요. 주소는 127.0.0.1:3000으로 시작해요.")
 
 # ======================================================================
 # start: what we build
@@ -581,9 +581,10 @@ x, y, w, h = S1.el(name="qty")
 o.append(tag(x + w + 14, y + h / 2, "20을 적고 주문하기", L1, 1, 24))
 o.append(label(96, 210 + G.h + 40, "Chrome이 띄운 말풍선", RED, 28, fade(2)))
 o.append(label(96, 210 + G.h + 84, MSG["num-1"], INK, 32, fade(2)))
-o.append(label(96, 210 + G.h + 180, "숫자 말고 다른 글자는 칸에 들어가지 않고, 오른쪽 끝 위아래 화살표로 1씩 바꿔요", SUB, 28, rise(3)))
+o.append(label(96, 210 + G.h + 180, "Chrome에서는 숫자와 e, +, -, 점만 들어가요. 오른쪽 끝 위아래 화살표로 1씩 바꿔요", SUB, 28, rise(3)))
+o.append(label(96, 210 + G.h + 232, "보낸 뒤 화면까지 보려면 thanks.html을 cafe-site 폴더에도 복사해 둬요", SUB, 28, rise(3)))
 o.append(caption("수량, 나이, 인원처럼 숫자만 받을 칸에 써요. value=\"1\"로 처음 값을 넣어 뒀어요.", 960, 4))
-W("num", o, "카페 하루 주문서로 넘어가요. 폴더는 1강부터 쓰는 cafe-site예요. type을 number로 바꾸면 숫자만 들어가는 칸이 돼요. min과 max로 고를 수 있는 가장 작은 값과 가장 큰 값을 정해요. 수량을 1에서 10까지로 정해 두고 20을 적어 주문하기를 누르니 말풍선이 떴어요. 칸 오른쪽 끝의 작은 화살표로 1씩 올리고 내릴 수도 있어요. value는 앞에서처럼 처음에 넣어 둘 값이에요." + SHOT)
+W("num", o, "카페 하루 주문서로 넘어가요. 폴더는 1강부터 쓰는 cafe-site예요. 이 폴더에는 thanks.html이 없으니 README 실습 1에서 만든 파일을 복사해 둬요. 없으면 보낸 뒤 File not found가 떠요. type을 number로 바꾸면 숫자를 적는 칸이 돼요. 한글은 들어가지 않고, 1e2나 -1처럼 수를 적을 때 쓰는 e, 더하기, 빼기, 점은 들어가요. min과 max로 고를 수 있는 가장 작은 값과 가장 큰 값을 정해요. 수량을 1에서 10까지로 정해 두고 20을 적어 주문하기를 누르니 말풍선이 떴어요. 칸 오른쪽 끝의 작은 화살표로 1씩 올리고 내릴 수도 있어요. value는 앞에서처럼 처음에 넣어 둘 값이에요." + SHOT)
 
 # date
 o = [sec("date")] + H(2, "date 칸은 달력에서 날을 골라요")
@@ -771,7 +772,7 @@ for k, (x, t_, c_, bg) in enumerate([(96, 'method="get"', K2, K2BG), (984, 'meth
 rows = [("주소창과 방문 기록", "값이 보이고 남아요", "값이 안 보여요"), ("받는 쪽", "파일만 주는 서버도 주소는 받아요", "값을 꺼낼 서버 프로그램이 꼭 있어야 해요"), ("쓰는 곳", "검색창, 목록 거르기", "로그인, 회원 가입, 주문, 글쓰기")]
 o += plain_rows(96, 664, 1728, rows, [360, 620, 680], order0=3, rh=70, head_=["", "get", "post"], fs=27)
 o.append(caption("post 실습은 서버 프로그램을 배운 뒤에 해요. 오늘은 그림으로만 봐요.", 975, 6))
-W("post", o, "method를 post로 바꾸면 값을 주소가 아니라 요청의 안쪽에 담아 보내요. 그래서 주소창과 방문 기록에 비밀번호가 남지 않아요. 로그인, 회원 가입, 주문처럼 무언가를 저장하거나 숨겨야 하는 값은 post로 보내요. 대신 post로 보낸 값은 받는 쪽에서 꺼내 줄 서버 프로그램이 꼭 있어야 해요. Live Preview는 Docker와 데이터베이스 3강의 nginx처럼 있는 파일만 보여 주는 서버라서 post 값을 받아 줄 프로그램이 없어요. 그래서 오늘은 그림으로만 보고, 실습은 서버 프로그램을 배운 뒤에 해요. 이 장은 실행 화면이 아니라 설명 그림이에요.")
+W("post", o, "method를 post로 바꾸면 값을 주소가 아니라 요청의 안쪽에 담아 보내요. 그래서 주소창과 방문 기록에 비밀번호가 남지 않아요. 로그인, 회원 가입, 주문처럼 무언가를 저장하거나 주소에 남기면 안 되는 값은 post로 보내요. 보내는 길에서 값을 가려 주는 건 post가 아니라 https 주소예요. 대신 post로 보낸 값은 받는 쪽에서 꺼내 줄 서버 프로그램이 꼭 있어야 해요. Live Preview는 Docker와 데이터베이스 3강의 nginx처럼 있는 파일만 보여 주는 서버라서 post 값을 받아 줄 프로그램이 없어요. 그래서 오늘은 그림으로만 보고, 실습은 서버 프로그램을 배운 뒤에 해요. 이 장은 실행 화면이 아니라 설명 그림이에요.")
 
 # vs: earlier chapters
 o = [sec("vs")] + H(4, "앞에서 배운 것과 이어 보면")
@@ -838,7 +839,7 @@ for i, (t_, q) in enumerate(used):
     o.append(f'<svg{fade(1)}{DELAY(i * 60)} style="position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible" viewBox="0 0 1920 1080"><line x1="{x + w + 8:.0f}" y1="{y + h / 2:.0f}" x2="900" y2="{y + h / 2:.0f}" stroke="#C9CED8" stroke-width="2" stroke-dasharray="6 6"/></svg>')
     o.append(label(910, y + h / 2 - 18, t_, K6, 26, fade(1) + DELAY(i * 60), mono=False))
 o.append(urlstrip(96, 800, 1728, URL["x-contact-2"], {"name": N1, "email": N2, "topic": N3, "reply": N1, "msg": N2}, fs=24, attrs=rise(2), tid="xc-url"))
-o.append(caption("오늘 배운 칸을 모두 썼어요. 코드는 README의 실습 6에 있어요.", 975, 3))
+o.append(caption("글자 칸, 고르는 칸, 여러 줄 칸을 한 페이지에 모았어요. 코드는 README의 실습 6에 있어요.", 975, 3))
 W("x-contact", o, "프로필 페이지의 메시지 보내기를 완성했어요. 맨 위는 3강의 메뉴 줄이에요. 이름과 이메일은 label과 input으로 만들고 required를 붙였어요. 이메일에는 적는 모양을 placeholder로 보여 줘요. 무엇에 대한 이야기인지는 select로, 답장을 받을지는 radio 둘로 골라요. 하고 싶은 말은 textarea예요. 박지수라는 방문자가 채워서 보내니 주소에 다섯 짝이 순서대로 실렸어요. 전체 코드는 챕터 README의 실습 6에 있어요." + SHOT, ("p6", "실제 상황"))
 
 o = [sec("x-cafe")] + H(6, "카페 하루 주문서: 날짜를 빼먹으면 막고, 다 채우면 주문이 실려요")
