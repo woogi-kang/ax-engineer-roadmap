@@ -111,7 +111,7 @@
   {
    "id": "p3all-1",
    "page": 23,
-   "title": "표에는 둘 다 있고, 주문 현황은 Next.js 19강처럼 열려 있어요",
+   "title": "표에는 둘 다 있고, 전부 다루는 화면과 API는 사장님만 써요",
    "part": "3 · 하나씩 보기",
    "steps": [
     {
@@ -122,6 +122,26 @@
       "  1 | a@example.com | 민수     | [{\"qty\": 2, \"name\": \"아메리카노\", \"price\": 4500, \"menuId\": 1}] |  9000",
       "  2 | b@example.com | 민수     | [{\"qty\": 1, \"name\": \"모카\", \"price\": 5500, \"menuId\": 3}]       |  5500",
       "(2 rows)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p3all-2",
+   "page": 23,
+   "title": "표에는 둘 다 있고, 전부 다루는 화면과 API는 사장님만 써요",
+   "part": "3 · 하나씩 보기",
+   "steps": [
+    {
+     "cmd": "curl -s localhost:3000/api/orders",
+     "out": [
+      "{\"error\":\"로그인해 주세요\"}"
+     ]
+    },
+    {
+     "cmd": "curl -s -X DELETE localhost:3000/api/orders/1",
+     "out": [
+      "{\"error\":\"로그인해 주세요\"}"
      ]
     }
    ]

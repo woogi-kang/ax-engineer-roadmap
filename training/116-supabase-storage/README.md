@@ -14,7 +14,7 @@
 
 - `public` 폴더에 사진을 더 넣는 방법이 왜 사장님 화면에서 쓸 수 없는지 설명할 수 있어요.
 - 공개 버킷(`menu-images`)과 비공개 버킷(`receipts`)을 만들고 차이를 말할 수 있어요.
-- `db/storage.sql`의 정책 세 개가 각각 무엇을 누구에게 여는지 읽을 수 있어요.
+- `db/storage.sql`의 정책 세 개가 각각 무엇을 누구에게 여는지 읽고, 메뉴 사진은 사장님만 올리게 좁힐 수 있어요.
 - `/admin` 폼에서 고른 사진을 `upload`로 올리고, `getPublicUrl`로 받은 주소를 `addMenu`의 세 번째 인자로 넘겨 pg로 `menus.image`에 적을 수 있어요.
 - `next.config.ts`의 `images.remotePatterns`에 Storage 주소를 허락할 수 있어요.
 - 영수증을 첫 폴더가 내 아이디인 경로로 올리고, `createSignedUrl(경로, 60)`으로 60초 동안만 열리는 주소를 만들 수 있어요.
@@ -23,11 +23,11 @@
 
 ## 시작하기 전에
 
-- 3강의 끝 상태를 써요. `~/next-cafe`의 `data/menus.ts`와 `data/orders.ts`는 `lib/db.ts`의 pg로 표를 읽고 써요. `lib/supabase/server.ts`, 맨 위 `proxy.ts`, `/login`, `/my-orders`가 있고, 테스트 계정 `a@example.com`, `b@example.com`이 있어요.
+- 3강의 끝 상태를 써요. `~/next-cafe`의 `data/menus.ts`와 `data/orders.ts`는 `lib/db.ts`의 pg로 표를 읽고 써요. `lib/supabase/server.ts`, `lib/auth.ts`, 맨 위 `proxy.ts`, `/login`, `/my-orders`가 있어요. `a@example.com`은 사장님(`ADMIN_USER_ID`), `b@example.com`은 손님이에요. `/admin`은 사장님만 열어요.
 - `.env.local`의 `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `DATABASE_URL`은 Next.js 9강에서 배운 대로 둬요. 배포한 사이트는 Next.js 10강에서 넣은 Vercel 환경 변수를 그대로 써요.
 - 폼은 Next.js 11강의 Server Action과 Next.js 12강의 `useActionState`를 그대로 써요.
 - 올릴 사진을 하나 준비해요. 1MB보다 작은 사진으로 시작하고, 큰 사진은 5파트에서 따로 해 봐요.
-- 다루지 않아요: 사진 크기 바꾸기(Image Transformations), 큰 파일 나눠 올리기, 브라우저에서 바로 올리기, 지운 메뉴의 사진 정리, `/admin` 화면의 로그인 확인.
+- 다루지 않아요: 사진 크기 바꾸기(Image Transformations), 큰 파일 나눠 올리기, 브라우저에서 바로 올리기, 지운 메뉴의 사진 정리.
 
 ## 구성
 
@@ -36,7 +36,7 @@
 | 들어가기 | 1~2 | 표지, 순서 |
 | 1 · 왜 필요한가 | 3~5 | Next.js 19강의 메뉴 추가는 사진이 늘 `new.jpg`, 켜 둔 서버에 넣은 `public` 사진은 404, 표는 pg로 쓰고 파일은 supabase-js로 Storage에 올리는 큰 그림 |
 | 2 · 가장 작은 예제 | 6~12 | `menu-images`를 Public으로, `receipts`는 Public을 끄고 만들기, `/admin` 폼의 사진 칸, `createMenu`의 `upload`, 정책이 없을 때 막히는 장면, `db/storage.sql`의 첫 정책, 다시 올려서 생긴 `storage.objects` 한 줄 |
-| 3 · 하나씩 보기 | 13~24 | 로그아웃하고 올리면(예측 문제), 코드가 짓는 파일 이름, `getPublicUrl`은 주소 글자만, `addMenu`의 세 번째 인자, `remotePatterns`, `/menu`의 새 사진, 영수증 정책과 `uploadReceipt`, 60초 서명 주소, 60초 뒤 닫히는 주소, b 계정이 못 여는 a의 영수증 |
+| 3 · 하나씩 보기 | 13~24 | 손님이 Storage로 바로 보내면(예측 문제), 사장님만 올리게 정책 좁히기, 코드가 짓는 파일 이름, `getPublicUrl`은 주소 글자만, `addMenu`의 세 번째 인자, `remotePatterns`, `/menu`의 새 사진, 영수증 정책과 `uploadReceipt`, 60초 서명 주소, 60초 뒤 닫히는 주소, b 계정이 못 여는 a의 영수증 |
 | 4 · 비교 | 25~26 | 공개 버킷과 비공개 버킷, 표는 서버 코드가 지키고 파일은 Storage 정책이 지켜요 |
 | 5 · 오류와 함정 | 27~31 | 한글 파일 이름의 `Invalid key`, 같은 이름의 `already exists`, 확장자 없는 한글 이름, 1MB 넘는 사진, `bodySizeLimit` |
 | 6 · 실제 상황 | 32~34 | 사장님이 사진과 함께 메뉴 올리기, 손님이 영수증을 올리고 1분 안에 열기, 클라우드 프로젝트에서 달라지는 것 |
@@ -79,6 +79,7 @@ if (photo instanceof File && photo.size > 0) {
 const menu = await addMenu(result.data.name, result.data.price, image);
 ```
 
+- `createMenu` 맨 앞에는 3강에서 넣은 사장님 확인 줄이 그대로 있어야 해요. 위 코드는 그 아래, `addMenu` 바로 앞에 더해요.
 - `getPublicUrl`에는 `await`가 없어요. 서버에 묻지 않고 프로젝트 주소, `storage/v1/object/public`, 버킷 이름, 경로를 이어 붙인 글자예요. 없는 파일 이름을 줘도 주소가 나와요.
 - `addMenu(name, price, image = "/images/new.jpg")`는 Next.js 19강부터 쓰던 함수예요. 사진을 고르지 않으면 기본값이 들어가고, 고르면 Storage 주소가 `insert into menus (name, price, image)`로 들어가요.
 
@@ -94,7 +95,7 @@ images: {
 ```
 
 ```sql
--- db/storage.sql
+-- db/storage.sql (첫 정책은 실습 4에서 사장님만으로 좁혀요)
 create policy "로그인하면 메뉴 사진을 올려요"
 on storage.objects for insert to authenticated
 with check (bucket_id = 'menu-images');
@@ -127,7 +128,7 @@ using (
  receipts    | receipts    | f
 ```
 
-2. `/admin` 폼에 사진 칸(`components/MenuForm.tsx`)과 `createMenu`의 올리기 코드를 넣고, 로그인한 채로 바닐라 라떼와 사진을 골라 메뉴 추가를 눌러요. 정책이 없어서 이렇게 막혀요. 메뉴 줄도 들어가지 않아요.
+2. `/admin` 폼에 사진 칸(`components/MenuForm.tsx`)과 `createMenu`의 올리기 코드를 넣고, 사장님(a)으로 로그인해서 바닐라 라떼와 사진을 골라 메뉴 추가를 눌러요. 정책이 없어서 이렇게 막혀요. 메뉴 줄도 들어가지 않아요.
 
 ```
 사진을 못 올렸어요: new row violates row-level security policy
@@ -141,7 +142,57 @@ using (
  menu-images | 1797311946943.jpg | c9c2b1e7-ab3c-4453-9655-e463384b1ce4
 ```
 
-4. 로그아웃하고 `/admin`에서 같은 사진을 올려 봐요. 화면은 열리지만 Storage가 2번과 같은 문장으로 막아요. 로그인 쿠키가 없으면 supabase-js는 `anon` 역할로 요청하고, 정책은 `authenticated`에게만 열려 있어요.
+4. 첫 정책은 `to authenticated`라서 손님도 올릴 수 있어요. 3강에서 `/admin`을 막았지만 Storage는 주소가 따로 있어요. 요청에 쓰는 publishable 키도 브라우저에 실어도 되게 만든 키라서 비밀이 아니에요. next-cafe 맨 위에 `try-upload.mjs`를 만들어 화면을 거치지 않고 올려 봐요.
+
+```js
+import { readFile } from "node:fs/promises";
+import { createClient } from "@supabase/supabase-js";
+
+const [file, email, password] = process.argv.slice(2);
+const supabase = createClient(
+  process.env.NEXT_PUBLIC_SUPABASE_URL,
+  process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
+);
+
+if (email) {
+  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  if (error) throw error;
+}
+
+const { data, error } = await supabase.storage
+  .from("menu-images")
+  .upload(`try-${Date.now()}.jpg`, await readFile(file), {
+    contentType: "image/jpeg",
+  });
+console.log(error ? `막혔어요: ${error.message}` : `올라갔어요: ${data.path}`);
+```
+
+`vanilla.jpg`와 `비밀번호`는 내 것으로 바꿔요. 첫 줄은 로그인하지 않은 요청이고, 둘째 줄은 손님 b예요.
+
+```bash
+node --env-file=.env.local try-upload.mjs vanilla.jpg
+node --env-file=.env.local try-upload.mjs vanilla.jpg b@example.com '비밀번호'
+```
+
+```
+막혔어요: new row violates row-level security policy
+올라갔어요: try-1797946315369.jpg
+```
+
+로그인하지 않으면 `anon` 역할이라 막히지만, 가입한 손님은 누구나 공개 버킷에 파일을 넣어요. `사장님 UID`를 3강에서 `ADMIN_USER_ID`에 넣은 값으로 바꾸고 SQL Editor에서 Run을 눌러 정책을 좁혀요. `db/storage.sql`의 첫 정책도 아래 `create policy`로 바꿔 둬요.
+
+```sql
+drop policy "로그인하면 메뉴 사진을 올려요" on storage.objects;
+create policy "사장님만 메뉴 사진을 올려요"
+on storage.objects for insert to authenticated
+with check (
+  bucket_id = 'menu-images'
+  and (select auth.uid()) = '사장님 UID'
+);
+```
+
+b로 다시 올리면 `막혔어요`, `a@example.com`으로 올리면 `올라갔어요`가 나와요. 확인이 끝나면 `try-upload.mjs`를 지우고, 대시보드 Storage에서 `try-`로 시작하는 사진도 지워요.
+
 5. 공개 주소를 로그인 없이 열어 봐요.
 
 ```bash
@@ -185,7 +236,8 @@ upload: error new row violates row-level security policy
 | `addMenu(name, price, image)` | 사진 주소를 pg로 `menus.image`에 적어요 |
 | `supabase.storage.from("receipts").list(userId)` | 내 폴더의 파일 목록을 받아요 |
 | `supabase.storage.from("receipts").createSignedUrl(path, 60)` | 60초 동안 열리는 주소를 만들어요 |
-| `create policy … on storage.objects for insert to authenticated` | 로그인한 사람에게 올리기를 열어요 |
+| `create policy … on storage.objects for insert to authenticated` | 로그인한 사람에게 올리기를 열어요. 손님도 들어가요 |
+| `(select auth.uid()) = '사장님 UID'` | 정책 조건에 더하면 사장님만 올려요 |
 | `(storage.foldername(name))[1] = (select auth.uid())::text` | 첫 폴더가 내 아이디인 파일만 허락해요 |
 | `new URL(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/**`)` | `next/image`에 공개 버킷 주소를 허락해요 |
 | `experimental: { serverActions: { bodySizeLimit: "5mb" } }` | Server Action이 받는 폼 크기 한도를 올려요 |
@@ -194,7 +246,7 @@ upload: error new row violates row-level security policy
 
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |
-| `사진을 못 올렸어요: new row violates row-level security policy` | `storage.objects`에 정책이 없거나, 로그아웃 상태예요 | `db/storage.sql`을 실행하고 로그인해서 올려요 |
+| `사진을 못 올렸어요: new row violates row-level security policy` | `storage.objects`에 정책이 없거나, 정책에 적은 사장님 번호와 로그인한 계정이 달라요 | `db/storage.sql`을 실행하고, 정책의 번호가 `ADMIN_USER_ID`와 같은지 봐요 |
 | `upload: error new row violates row-level security policy` (영수증) | 경로의 첫 폴더가 내 아이디가 아니에요 | 경로를 `getClaims()`의 `sub`로 시작해요 |
 | `Invalid key: 라떼 사진.jpg` | 경로에 한글이 있어요. 빈칸만 있는 이름(`my photo.jpg`)은 올라가요 | 이름은 코드가 지어요(`Date.now()`와 확장자) |
 | `Invalid key: 1797312109079.바닐라` | 확장자 없는 한글 이름이라 `split(".").pop()`이 이름 전체를 돌려줘요 | 확장자가 있는 파일을 골라요 |
@@ -232,6 +284,7 @@ supabase-storage-slides.pdf    슬라이드 PDF (Git에 올리지 않아요)
 - 출력은 Supabase CLI 3.6.0의 로컬 스택, supabase-js 2.120.0, @supabase/ssr 0.12.7, pg 8.23.1, Next.js 16.5.1(Turbopack), React 19.3.1, Node.js v26.14.0에서 받았어요. 주소의 `127.0.0.1:58321`은 클라우드에서 `<프로젝트>.supabase.co`예요. 로컬 스택의 포트는 수업 기본값(54321)과 달라요.
 - 버킷 만들기 화면(6, 7쪽)은 로컬 Studio에서 찍었어요. 클라우드 대시보드 화면 두 장은 강사 계정에서 2026-12-16에 찍었어요. 6쪽 `dash-new-bucket.png`는 비어 있는 Create file bucket 창이라 이름 `menu-images`와 Public 스위치는 슬라이드 위 표시로 알려 줘요. 34쪽 `dash-buckets.png`는 연습으로 만든 `test` 버킷(PUBLIC)이 보이는 목록이에요. 조직 이름, 프로젝트 이름, 프로필 사진은 모자이크로 가렸어요. 두 장은 1배 해상도라 `Shot(..., dpr=1)`로 넣었어요.
 - 로컬 스택은 주소가 `127.0.0.1`이라 Next 16의 이미지 최적화가 사설 주소라며 거절해요(`hostname resolved to private IP`). `/menu` 화면(18, 32쪽)은 찍는 동안만 `next.config.ts`에 `images.dangerouslyAllowLocalIP: true`를 넣고 찍은 뒤 되돌렸어요. 수강생 코드와 클라우드 프로젝트에는 필요 없어요. `tools/pages/detour/next.config.ts`에는 31쪽 실험을 찍을 당시의 `dangerouslyAllowLocalIP` 줄도 그대로 남아 있어요.
+- 13쪽과 실습 4의 `try-upload.mjs` 출력은 로컬 스택이 아니라, 같은 정책을 넣은 PGlite와 Storage 응답을 흉내 낸 연습 서버에서 받았어요. 사장님만 올리게 좁힌 정책은 태그 `s116`에 없어요.
 - 화면을 찍을 때 개발 서버의 N 표시와 오류 창은 가렸어요. 30쪽 1MB 오류만 오류 창을 그대로 찍었어요(`NOHIDE=1`).
 - 테스트 계정은 로컬 스택에만 있는 `a@example.com`, `b@example.com`이에요. 비밀번호는 저장소에 두지 않고 실행할 때 `TEST_PW`로 넘겨요. 사진은 Pillow로 그린 그림이고, 영수증은 Chromium으로 그린 그림이에요.
 - 서명 주소의 `token`과 publishable key는 덱과 README에서 앞 글자만 남기고 가렸어요.

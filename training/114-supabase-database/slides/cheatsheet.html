@@ -14,12 +14,13 @@ pool.query("update … set sold_out = not sold_out where id = $1 …", [id])</p>
 <p style="position:absolute;left:1210px;top:192px;font-size:32px;font-weight:900;color:#5A3BB8">배포와 주의</p>
 <div style="position:absolute;left:1210px;top:250px;width:614px;height:142px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:150px;flex:none;font-size:23px;font-weight:700;color:#4A5262">배포</p><p style="flex:1;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:17px;line-height:30px;color:#1D2330;white-space:pre">Connect &gt; Transaction pooler
 postgres.[REF]:[YOUR-PASSWORD]@…:6543
-Vercel 환경 변수에 DATABASE_URL</p></div>
+Vercel에는 3강 뒤에 넣어요</p></div>
 <div style="position:absolute;left:1210px;top:392px;width:614px;height:112px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:150px;flex:none;font-size:23px;font-weight:700;color:#4A5262">RLS</p><p style="flex:1;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:17px;line-height:30px;color:#1D2330;white-space:pre">켜고 정책 없음
 Data API는 [ ], pg는 다 읽어요</p></div>
-<div style="position:absolute;left:1210px;top:504px;width:614px;height:172px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:150px;flex:none;font-size:23px;font-weight:700;color:#4A5262">하지 않기</p><p style="flex:1;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:17px;line-height:30px;color:#1D2330;white-space:pre">NEXT_PUBLIC_DATABASE_URL
+<div style="position:absolute;left:1210px;top:504px;width:614px;height:202px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:150px;flex:none;font-size:23px;font-weight:700;color:#4A5262">하지 않기</p><p style="flex:1;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:17px;line-height:30px;color:#1D2330;white-space:pre">NEXT_PUBLIC_DATABASE_URL
 클라이언트 컴포넌트에서 lib/db
+사장님 확인 없이 배포하기
 값을 SQL에 이어 붙이기
 Transaction 풀러에서 name 붙인 문장</p></div>
-<aside>오늘 쓴 것을 한 장에 모았어요. 왼쪽은 설치 명령, .env.local 한 줄, lib/db.ts의 핵심 두 줄, 세 함수의 SQL, 스크립트 실행법이에요. 오른쪽은 배포할 때의 연결 문자열 모양, RLS를 켜고 정책을 두지 않은 효과, 하지 않을 네 가지예요. 실습하다 모양이 기억나지 않으면 이 장을 열어 봐요.</aside>
+<aside>오늘 쓴 것을 한 장에 모았어요. 왼쪽은 설치 명령, .env.local 한 줄, lib/db.ts의 핵심 두 줄, 세 함수의 SQL, 스크립트 실행법이에요. 오른쪽은 배포할 때의 연결 문자열 모양, RLS를 켜고 정책을 두지 않은 효과, 하지 않을 다섯 가지예요. 배포는 3강에서 사장님 확인을 넣은 뒤에 해요. 실습하다 모양이 기억나지 않으면 이 장을 열어 봐요.</aside>
 </section>

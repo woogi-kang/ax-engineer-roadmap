@@ -4943,8 +4943,8 @@
   },
   "116-supabase-storage": {
     "page": 13,
-    "name": "로그아웃하고 /admin에서 사진을 올리면?",
-    "why": "115의 proxy는 로그아웃 상태로 /my-orders를 열 때만 로그인 화면으로 보내요. /admin 폼은 열리는데, 사진은 어디서 막힐까요?",
+    "name": "손님이 Storage로 바로 사진을 보내면?",
+    "why": "3강에서 /admin은 사장님만 열게 막았어요. 화면을 거치지 않고 Storage 주소로 바로 보내면 어디서 막힐까요?",
     "labels": [
       "로그인",
       "요청 역할",
@@ -4952,48 +4952,48 @@
     ],
     "frames": [
       [
-        "정책을 만든 뒤 로그인하고 올리기",
-        [
-          "a@example.com",
-          "authenticated",
-          "메뉴 추가"
-        ],
-        "첫 정책이 로그인한 사람에게 menu-images 올리기를 열어서 사진과 메뉴가 들어가요."
-      ],
-      [
-        "로그아웃하고 /admin 열기",
-        [
-          "없음",
-          "anon",
-          "폼이 열려요"
-        ],
-        "proxy는 /admin을 막지 않아서 화면과 폼이 그대로 열려요."
-      ],
-      [
-        "같은 사진으로 메뉴 추가",
+        "로그인하지 않고 보내기",
         [
           "없음",
           "anon",
           "RLS 오류"
         ],
-        "로그인 쿠키가 없으니 supabase-js가 anon으로 요청해요. 정책은 to authenticated라서 new row violates row-level security policy가 나와요."
+        "첫 정책은 to authenticated라서 new row violates row-level security policy가 나와요."
       ],
       [
-        "사진 없이 이름과 가격만",
+        "손님 b로 로그인하고 보내기",
         [
-          "없음",
-          "pg (postgres)",
-          "메뉴 줄 추가"
+          "b@example.com",
+          "authenticated",
+          "올라가요"
         ],
-        "표는 서버가 pg로 쓰니 Storage 정책이 끼어들지 않아요. 표의 권한은 서버 코드가 확인해야 해요."
+        "authenticated에는 가입한 손님도 들어가요. /admin을 막은 것과 상관없이 공개 버킷에 파일이 생겨요."
+      ],
+      [
+        "정책에 사장님 번호를 더하고 b로 다시",
+        [
+          "b@example.com",
+          "authenticated",
+          "RLS 오류"
+        ],
+        "(select auth.uid()) = '사장님 UID' 조건에 맞지 않아서 막혀요."
+      ],
+      [
+        "사장님 a로 보내기",
+        [
+          "a@example.com",
+          "authenticated",
+          "올라가요"
+        ],
+        "번호가 같아서 들어가요. /admin의 메뉴 추가도 이 정책을 거쳐요."
       ]
     ],
-    "ask": "로그아웃하고 /admin에서 사진을 골라 메뉴 추가를 누르면 어떻게 될까요?",
-    "answer": "Storage가 new row violates row-level security policy로 막아요",
-    "wrong": "proxy가 로그인 화면으로 보내요",
-    "hint": "115의 proxy가 로그인 화면으로 보내는 주소가 어디였는지 떠올려 보세요.",
-    "try": "로그아웃한 채로 사진 없이 이름과 가격만 보내면 어떻게 될까요?",
-    "check": "메뉴 줄은 들어가요. 표는 서버가 pg로 쓰니 Storage 정책이 막지 않아요. 관리 화면의 로그인 확인은 서버 코드가 맡아야 해요."
+    "ask": "첫 정책이 to authenticated일 때, 손님 b로 로그인한 스크립트가 menu-images에 바로 사진을 보내면 어떻게 될까요?",
+    "answer": "공개 버킷에 그대로 올라가요",
+    "wrong": "/admin을 막아 둬서 올라가지 않아요",
+    "hint": "authenticated에 누가 들어가는지 떠올려 보세요.",
+    "try": "정책에 사장님 번호 조건을 더한 뒤, 로그인하지 않고 보내면 어떻게 될까요?",
+    "check": "막혀요. 정책이 to authenticated라서 로그인하지 않은 anon은 들어가지 못해요."
   },
   "117-firebase-intro": {
     "page": 18,

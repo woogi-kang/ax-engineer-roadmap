@@ -331,8 +331,8 @@ o.append(fu.tint(3, li(fu, 102), 1, ERRC, 0.18))
 o.append(tag(1250, fu.cy(li(fu, 102)), "delete도 where id = $1로 한 줄만 지워요", ERRC, 3, 26, w=574))
 o.append(fu.tint(4, li(fu, 103), 1, SBC))
 o.append(tag(1250, fu.cy(li(fu, 103)), "rowCount는 지운 줄 수, 0이면 false", SBC, 4, 26, w=574))
-o.append(caption(fu.top + fu.h + 40, "Next.js 14강의 PATCH와 DELETE route는 그대로 두고, 두 함수 안만 pg로 바꿔요", 5, INK, 28))
-W("p3crud", o, "같은 data/orders.ts의 아래쪽이에요. 주문 상태를 바꾸는 updateOrderStatus와 주문을 지우는 deleteOrder도 이름과 인자는 Next.js 19강 그대로 두고 안만 pg로 바꿨어요. updateOrderStatus는 update 문에서 status를 $2로, 고를 주문을 $1로 넘겨요. where id = $1이 없으면 표의 모든 주문이 바뀌니 꼭 붙여요. returning을 붙이면 바뀐 줄을 다시 select하지 않고 바로 돌려받아요. 없는 번호면 rows가 비어서 undefined를 돌려줘요. deleteOrder는 delete 문으로 그 번호의 줄을 지우고, pg가 알려 주는 rowCount로 지운 줄이 있었는지 봐요. 0이면 false예요. Next.js 14강에서 만든 PATCH와 DELETE route는 이 두 함수의 결과가 undefined나 false일 때 404를 보내니, route 파일은 고치지 않아요. 지금 /admin은 Next.js 19강처럼 누구나 열 수 있어서, 누가 바꾸고 지울 수 있는지는 이 챕터에서 다루지 않아요." + PRET)
+o.append(caption(fu.top + fu.h + 40, "두 함수 안만 pg로 바꿔요. 이 함수를 부르는 PATCH와 DELETE에는 조금 뒤에 사장님 확인을 넣어요", 5, INK, 28))
+W("p3crud", o, "같은 data/orders.ts의 아래쪽이에요. 주문 상태를 바꾸는 updateOrderStatus와 주문을 지우는 deleteOrder도 이름과 인자는 Next.js 19강 그대로 두고 안만 pg로 바꿨어요. updateOrderStatus는 update 문에서 status를 $2로, 고를 주문을 $1로 넘겨요. where id = $1이 없으면 표의 모든 주문이 바뀌니 꼭 붙여요. returning을 붙이면 바뀐 줄을 다시 select하지 않고 바로 돌려받아요. 없는 번호면 rows가 비어서 undefined를 돌려줘요. deleteOrder는 delete 문으로 그 번호의 줄을 지우고, pg가 알려 주는 rowCount로 지운 줄이 있었는지 봐요. 0이면 false예요. Next.js 14강에서 만든 PATCH와 DELETE route는 이 두 함수의 결과가 undefined나 false일 때 404를 보내니, 그 부분은 그대로 둬요. 그런데 이 route는 누가 부르는지 보지 않아서, 지금은 로그인하지 않은 사람도 남의 주문을 바꾸고 지울 수 있어요. 세 장 뒤에서 사장님만 부르게 막아요." + PRET)
 
 o = [sec("p3cart")] + head(P3, "주문할 때 누가 주문하는지는 서버가 꺼내요", NXS)
 fc = ed("s115", "app/cart/actions.ts", 96, 184, 940, 21, 46, 60)
@@ -360,17 +360,27 @@ o.append(caption(w1.y + w1.h + 50, "/my-orders는 getClaims의 sub로 getMyOrder
 o.append(caption(w1.y + w1.h + 150, "로그아웃하고 /my-orders로 가면 proxy가 /login으로 보내요", 4, SUB, 28))
 W("p3ab", o, "두 계정으로 실험해요. a@example.com으로 아메리카노 2잔을 주문하고, 로그아웃한 뒤 b@example.com으로 가입해서 모카 1잔을 주문했어요. 둘 다 이름 칸에는 일부러 민수를 적었어요. 1파트에서 가릴 수 없던 바로 그 상황이에요. 이제 a의 내 주문에는 1번만, b의 내 주문에는 2번만 보여요. 페이지 코드는 하나인데, 요청마다 쿠키의 토큰이 다르니 sub도 다르고 getMyOrders가 고르는 줄도 달라요. 로그아웃하면 /login으로 가고, 그 상태로 /my-orders를 열면 proxy가 다시 /login으로 보내요." + SHOT)
 
-o = [sec("p3all")] + head(P3, "표에는 둘 다 있고, 주문 현황은 Next.js 19강처럼 열려 있어요", NXS)
+o = [sec("p3all")] + head(P3, "표에는 둘 다 있고, 전부 다루는 화면과 API는 사장님만 써요", NXS)
 q_ = "select o.id, u.email, o.customer, o.items, o.total from orders o left join auth.users u on u.id = o.user_id order by o.id"
 th, thh, cy = term(96, 184, 1728, [("cmd", f'psql "$DB" -c "{q_}"')] + psql_rows(T["orders-join.txt"]), 19, "psql · 로컬 Supabase (postgres 계정)")
 o.append(th)
 o.append(tint(1, 112, cy(3) - 15, 1696, 29, AUTH, 0.22))
 o.append(tint(1, 112, cy(4) - 15, 1696, 29, AUTH, 0.22))
-wo = win(96, 184 + thh + 30, 900, "orders-all", HOST + "/orders", 60, 360)
-o.append(up(wo.html(), 2))
-o.append(say(1040, wo.y + 20, 784, "/orders와 /admin은 Next.js 19강처럼 로그인 없이도 열려요", INK, 30, 3))
-o.append(say(1040, wo.y + 140, 784, "getOrders로 모든 주문을 읽으니까요. 관리자만 보게 하는 권한은 오늘 다루지 않아요", SUB, 26, 3, 400))
-W("p3all", o, "관리자 계정인 postgres로 표 전체를 보면 두 줄이 다 있어요. user_id를 auth.users와 이어 붙이면 1번은 a, 2번은 b의 주문이에요. 이름은 둘 다 민수지만 user_id로 정확히 가려져요. 아래는 주문 현황 /orders예요. 이 화면은 Next.js 19강과 똑같이 getOrders로 모든 주문을 읽어서, 로그인과 상관없이 누구나 볼 수 있어요. 관리 화면 /admin도 마찬가지예요. 가게 직원만 보게 하는 관리자 권한은 오늘 다루지 않아요. 오늘은 손님이 내 주문만 보는 데까지예요." + TERM + SHOT)
+# src/ holds the code of README step 7; it is not in tag s115
+src_ = open(os.path.join(HERE, "..", "src", "lib", "auth.ts")).read().rstrip("\n").split("\n")
+a_ = next(k for k, l in enumerate(src_) if l.startswith("export function isAdmin"))
+fa = Ed(96, 184 + thh + 26, 940, src_[a_:], fname="auth.ts", fs=20, start=a_ + 1, path="next-cafe › lib › auth.ts", clip=True, min_fs=16)
+o.append(up(fa.html(), 2))
+o.append(fa.tint(2, 1, 1, AUTH))
+o.append(fa.tint(3, 9, 2, ERRC, 0.18))
+gu = [("cmd", "curl -s localhost:3000/api/orders"), ("err", '{"error":"로그인해 주세요"}'),
+      ("cmd", "curl -s -X DELETE localhost:3000/api/orders/1"), ("err", '{"error":"로그인해 주세요"}')]
+tg, tgh, cg = term(1070, fa.top, 754, gu, 21, "터미널 · 쿠키 없이 부르면 401")
+o.append(up(tg, 3))
+y = fa.top + tgh + 24
+o.append(say(1070, y, 754, "손님 b로 로그인해도 403이에요", ERRC, 28, 4))
+o.append(say(1070, y + 56, 754, "주문 API와 /admin의 Server Action 맨 앞에서 확인하고, 화면은 proxy가 돌려보내요", INK, 26, 5, 400))
+W("p3all", o, "관리자 계정인 postgres로 표 전체를 보면 두 줄이 다 있어요. user_id를 auth.users와 이어 붙이면 1번은 a, 2번은 b의 주문이에요. 이름은 둘 다 민수지만 user_id로 정확히 가려져요. 그런데 모든 주문을 읽는 주문 현황과 주문 API, 메뉴를 고치는 관리 화면은 아직 아무나 쓸 수 있어요. 로그인하지 않은 curl로도 남의 주문을 읽고 지울 수 있었어요. 그래서 배포하기 전에 lib/auth.ts를 만들어요. isAdmin은 로그인한 사람의 번호가 env의 ADMIN_USER_ID와 같은지 봐요. 앞의 Boolean(userId)를 빼면 두 값이 모두 undefined일 때 통과해 버려요. denyUnlessAdmin은 로그인하지 않았으면 401, 손님이면 403을 돌려줘요. 이 확인을 주문 API의 GET, PATCH, DELETE와 관리 화면의 Server Action 세 개 맨 앞에 넣어요. 주문을 받는 POST는 로그인했는지 보고 sub를 user_id로 넘겨요. /admin과 /orders 화면은 proxy가 돌려보내지만, API와 Server Action은 화면 없이도 부를 수 있어서 안에서 한 번 더 확인해요. 고치는 자리는 교안 실습 7에 있어요. 위 터미널 줄은 로컬 Supabase에서, 아래 curl 줄은 로컬에서 띄운 앱에서 실제로 받은 결과이고, 터미널 창은 그림이에요.")
 
 o = [sec("p3rls")] + head(P3, "브라우저용 API로 orders를 부르면 무엇이 올까요", NXS)
 d2 = tl("dataapi-2.txt")
@@ -410,14 +420,14 @@ o = [sec("cmp1")] + head(P4, "Next.js 19강의 주문과 3강의 주문", RC)
 cols = [("", 420), ("Next.js 19강 (2강 끝)", 600), ("3강", 708)]
 rws = [("주문을 두는 곳", "data/orders.json 파일", "Supabase orders 표 (pg)"),
        ("누가 주문했나", "이름 칸 customer만", "user_id = getClaims의 sub"),
-       ("로그인 안 하고 주문", "그대로 들어가요", "로그인하고 주문해 주세요"),
+       ("로그인 안 하고 주문", "그대로 들어가요", "화면도 API도 받지 않아요"),
        ("내 주문만 보기", "없어요", "/my-orders · where user_id = $1"),
        ("배포한 서버에서", "파일을 함께 쓰지 못해요", "어느 서버든 같은 표를 읽어요"),
-       ("주문 현황 · 관리", "누구나 열어요", "그대로 누구나 열어요")]
-colors = {(k, 2): AUTH for k in range(5)}
+       ("주문 현황 · 관리", "누구나 열어요", "사장님만 · ADMIN_USER_ID")]
+colors = {(k, 2): AUTH for k in range(6)}
 colors.update({(k, 0): SUB for k in range(6)})
 o.append(rows_table(96, 196, 1728, cols, rws, 28, 100, 24, colors))
-W("cmp1", o, "Next.js 19강과 오늘을 한 표로 비교해요. 주문은 파일에서 표로 옮겼어요. 누가 주문했는지는 이름 칸이 아니라 user_id로 알아요. 로그인하지 않으면 주문을 받지 않고, 로그인한 사람은 /my-orders에서 자기 주문만 봐요. 표는 데이터베이스에 있으니 배포한 서버가 몇 대든 같은 줄을 읽어요. 바뀌지 않은 것도 있어요. 주문 현황과 관리 화면은 여전히 누구나 열 수 있어요. 관리자 권한은 오늘 다루지 않아요.")
+W("cmp1", o, "Next.js 19강과 오늘을 한 표로 비교해요. 주문은 파일에서 표로 옮겼어요. 누가 주문했는지는 이름 칸이 아니라 user_id로 알아요. 로그인하지 않으면 장바구니 화면도 /api/orders도 주문을 받지 않아요. 로그인한 사람은 /my-orders에서 자기 주문만 봐요. 표는 데이터베이스에 있으니 배포한 서버가 몇 대든 같은 줄을 읽어요. 주문 현황과 관리 화면은 ADMIN_USER_ID에 적은 사장님만 열어요. 로그인만 확인하면 모자라요. 방금 가입한 손님도 로그인한 사람이라서, 남의 주문을 읽고 지우는 일은 사장님인지까지 봐야 해요.")
 
 o = [sec("cmp2")] + head(P4, "user_id를 폼으로 받으면 누구든 바꿀 수 있어요", RC)
 fv = ed("e_form_user_id", "app/cart/actions.ts", 96, 184, 900, 21, 45, 50, path="잘못된 예 · app/cart/actions.ts")
@@ -543,14 +553,14 @@ o.append(say(1140, 700, 684, "Supabase 문서 · Auth의 SMTP 안내", GRAY, 20,
 o.append(caption(790, "수업에서는 Confirm email을 끄고 a@example.com, b@example.com으로 가입해요. 실제 서비스는 메일 서비스를 따로 연결해요", 4, INK, 28))
 W("rt2", o, "클라우드 프로젝트에서는 Confirm email이 켜진 채로 시작해요. 로컬과 다른 점이에요. 켜진 채로 수업을 하면 막혀요. Supabase가 기본으로 보내 주는 메일은 한 시간에 2통까지이고, 프로젝트 팀원으로 등록된 주소에만 보내요. 그 밖의 주소로 가입하면 Email address not authorized. 오류가 나요. 숫자는 요금제와 상관없이 같고, 예고 없이 바뀔 수 있다고 문서에 적혀 있어요. 그래서 수업에서는 Authentication 메뉴에서 Confirm email을 끄고, 예시 주소로 가입해요. 그러면 우리 코드처럼 가입하자마자 로그인돼요. 실제 서비스에서는 메일 발송 서비스를 따로 연결하고 다시 켜요. 왼쪽은 대시보드 화면을 다시 그린 그림이에요. Confirm email 스위치를 끈 모습이에요. 문서 내용은 supabase.com/docs/guides/auth/auth-smtp를 2026년 12월에 본 기준이에요.")
 
-o = [sec("rt3")] + head(P6, "Vercel에도 두 값을 넣어요", GR)
-o.append(cloudframe(96, 184, 1000, 560, "vercel_env_supabase", "Settings의 Environment Variables에 NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY를 더한 화면. 값은 가려서 찍어요.", "Vercel › 프로젝트 › Settings › Environment Variables"))
+o = [sec("rt3")] + head(P6, "사장님 확인을 넣은 뒤에 Vercel에 배포해요", GR)
+o.append(cloudframe(96, 184, 1000, 560, "vercel_env_supabase", "Settings의 Environment Variables에 NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY, DATABASE_URL, ADMIN_USER_ID를 넣은 화면. 값은 가려서 찍어요.", "Vercel › 프로젝트 › Settings › Environment Variables"))
 KS = f'<span style="font-family:{SANS};font-size:22px">'
-for k, (t_, c) in enumerate([("NEXT_PUBLIC_SUPABASE_URL", AUTH), ("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", AUTH), (f"DATABASE_URL {KS}(2강에서 넣었어요)</span>", DATA), (f"secret {KS}키는 넣지 않아요</span>", ERRC)]):
-    o.append(chip(1140, 200 + k * 96, t_, c, fade(k + 1), 21))
-o.append(say(1140, 600, 684, "NEXT_PUBLIC_ 값은 빌드할 때 들어가요. 넣은 뒤 Redeploy해요", INK, 26, 5))
-o.append(caption(790, "배포한 주소에서 가입하고 /my-orders가 열리면 끝이에요", 6, INK, 30))
-W("rt3", o, "배포한 앱도 같은 두 값이 필요해요. Next.js 10강에서 한 것처럼 Vercel 프로젝트의 Settings, Environment Variables에 NEXT_PUBLIC_SUPABASE_URL과 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY를 더해요. DATABASE_URL은 2강에서 이미 넣었어요. secret 키는 어디에도 넣지 않아요. NEXT_PUBLIC_으로 시작하는 값은 빌드할 때 코드에 들어가니, 값을 넣은 뒤에는 Redeploy를 눌러 다시 빌드해요. 빼먹으면 5파트에서 본 것처럼 모든 페이지가 500이에요. 배포한 주소에서 가입하고 내 주문이 열리면 끝이에요. Confirm email을 켜서 쓴다면 Authentication의 URL Configuration에서 Site URL도 배포 주소로 바꿔야 메일 링크가 그 주소로 와요. 왼쪽은 Vercel 화면을 다시 그린 그림이고 값은 예시예요.")
+for k, (t_, c) in enumerate([("NEXT_PUBLIC_SUPABASE_URL", AUTH), ("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", AUTH), ("DATABASE_URL", DATA), ("ADMIN_USER_ID", NXS), (f"secret {KS}키는 넣지 않아요</span>", ERRC)]):
+    o.append(chip(1140, 194 + k * 82, t_, c, fade(k + 1), 21))
+o.append(say(1140, 620, 684, "NEXT_PUBLIC_ 값은 빌드할 때 들어가요. 넣은 뒤 Redeploy해요", INK, 26, 6))
+o.append(caption(790, "배포한 주소의 /api/orders를 쿠키 없는 curl로 불러서 401이 오면 막힌 거예요", 7, INK, 30))
+W("rt3", o, "배포는 사장님 확인을 넣고, 쿠키 없는 curl에 401이 오는 것까지 본 뒤에 해요. 그 전에 배포하면 주소를 아는 누구나 메뉴와 주문을 지울 수 있어요. Next.js 10강에서 한 것처럼 Vercel 프로젝트의 Settings, Environment Variables에 NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY, DATABASE_URL, ADMIN_USER_ID를 넣어요. 뒤의 두 값은 서버만 읽어요. ADMIN_USER_ID를 빼먹으면 사장님도 관리 화면에 못 들어가요. secret 키는 어디에도 넣지 않아요. NEXT_PUBLIC_으로 시작하는 값은 빌드할 때 코드에 들어가니, 값을 넣은 뒤에는 Redeploy를 눌러 다시 빌드해요. NEXT_PUBLIC_ 두 값을 빼먹으면 5파트에서 본 것처럼 모든 페이지가 500이에요. 배포한 주소에서 가입해 내 주문이 열리는지 보고, 그 주소의 /api/orders를 쿠키 없는 curl로 불러 401이 오는지도 봐요. Confirm email을 켜서 쓴다면 Authentication의 URL Configuration에서 Site URL도 배포 주소로 바꿔야 메일 링크가 그 주소로 와요. 왼쪽은 Vercel 화면을 다시 그린 그림이고 값은 예시예요.")
 
 # =====================================================================================================================
 # wrap-up
@@ -571,7 +581,7 @@ W("trouble", o, "막힐 때 보는 표예요. 왼쪽 글자는 모두 오늘 실
 o = [sec("recap")] + head("정리", "오늘 배운 것", RC)
 items = [("Key", AUTH, "supabase-js와 @supabase/ssr을 설치하고 주소와 publishable 키를 .env.local에 넣었어요. secret 키는 쓰지 않아요"),
          ("Code", NXS, "server.ts는 await connection() 뒤에 만들고, 맨 위 proxy.ts가 요청마다 세션을 새로 고쳐요"),
-         ("Lock", AUTH, "가입, 로그인, 로그아웃은 Server Action이고, 누구인지는 getClaims의 sub로 확인해요"),
+         ("Lock", AUTH, "가입, 로그인, 로그아웃은 Server Action이고, 누구인지와 사장님인지는 getClaims의 sub로 확인해요"),
          ("Database", DATA, "orders 표는 서버의 pg로 읽고 써요. user_id는 폼이 아니라 토큰에서 꺼내요"),
          ("Verified", SBC, "RLS는 켜고 정책은 두지 않아요. publishable 키로 부르면 []라서 표는 서버만 다뤄요")]
 for k, (ic, c, t_) in enumerate(items):
@@ -579,11 +589,11 @@ for k, (ic, c, t_) in enumerate(items):
     o.append(f'<div{rise(k + 1)} style="position:absolute;left:96px;top:{y}px;width:1728px;height:120px;display:flex;flex-direction:row;align-items:center;gap:34px;border-bottom:2px solid {LINE}">'
              f'<x-icon name="{ic}" style="width:56px;height:56px;flex:none;color:{c}"></x-icon>'
              + p(f"flex:1;font-size:32px;line-height:1.4;color:{INK};word-break:keep-all", e(t_)) + '</div>')
-W("recap", o, "오늘 배운 것을 다섯 줄로 모았어요. 패키지 두 개와 env 두 값으로 시작했어요. 서버용 Supabase와 proxy로 쿠키 속 로그인 정보를 다뤘어요. 로그인 화면은 Server Action 세 개였어요. 주문 표는 pg로 다루고, 누가 주문했는지는 언제나 getClaims의 sub에서 꺼냈어요. RLS는 켜 두되 정책은 두지 않아서 브라우저용 API로는 아무것도 읽을 수 없어요. 다음 4강에서는 같은 나눔으로 메뉴 사진을 Storage에 올려요.")
+W("recap", o, "오늘 배운 것을 다섯 줄로 모았어요. 패키지 두 개와 env 두 값으로 시작했어요. 서버용 Supabase와 proxy로 쿠키 속 로그인 정보를 다뤘어요. 로그인 화면은 Server Action 세 개였어요. 주문 표는 pg로 다루고, 누가 주문했는지는 언제나 getClaims의 sub에서 꺼냈어요. 그 번호가 ADMIN_USER_ID와 같은 사장님만 관리 화면과 주문 API를 써요. RLS는 켜 두되 정책은 두지 않아서 브라우저용 API로는 아무것도 읽을 수 없어요. 다음 4강에서는 같은 나눔으로 메뉴 사진을 Storage에 올려요.")
 
 o = [sec("cheatsheet")] + head("정리", "한 장 요약", RC)
 CA = [("설치", "npm install @supabase/supabase-js @supabase/ssr"),
-      (".env.local", "NEXT_PUBLIC_SUPABASE_URL=…\nNEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=…"),
+      (".env.local", "NEXT_PUBLIC_SUPABASE_URL=…\nNEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=…\nADMIN_USER_ID=…"),
       ("서버에서", "const supabase = await createClient();\nconst { data } = await supabase.auth.getClaims();\nconst userId = data?.claims?.sub;"),
       ("Action", "await supabase.auth.signUp({ email, password });\nawait supabase.auth.signInWithPassword({ email, password });\nawait supabase.auth.signOut();")]
 CB = [("내 주문", "select … from orders\nwhere user_id = $1 order by id desc"),

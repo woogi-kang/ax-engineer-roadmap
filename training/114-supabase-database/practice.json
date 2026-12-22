@@ -356,7 +356,7 @@
   {
    "id": "rt4-1",
    "page": 31,
-   "title": "Vercel에도 DATABASE_URL을 넣어요. 빌드도 표를 읽어요",
+   "title": "사장님 확인을 넣기 전에는 배포하지 않아요",
    "part": "6 · 실제 상황",
    "steps": [
     {
@@ -373,7 +373,7 @@
   {
    "id": "rt4-2",
    "page": 31,
-   "title": "Vercel에도 DATABASE_URL을 넣어요. 빌드도 표를 읽어요",
+   "title": "사장님 확인을 넣기 전에는 배포하지 않아요",
    "part": "6 · 실제 상황",
    "steps": [
     {
