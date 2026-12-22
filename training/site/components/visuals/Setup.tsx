@@ -20,7 +20,8 @@ const items: ChoiceItem[] = labs.map(([dir, lesson, tests]) => ({
   note: "레퍼런스 구현으로 먼저 통과를 확인하고, starter로 바꿔 직접 채워요.",
   facts: [
     ["레퍼런스 실행", `pytest ${dir}/tests`],
-    ["직접 구현", `AX_LAB_TARGET=starter pytest ${dir}/tests`],
+    ["직접 구현 (macOS, Linux, Git Bash)", `AX_LAB_TARGET=starter pytest ${dir}/tests`],
+    ["직접 구현 (PowerShell)", `$env:AX_LAB_TARGET = "starter"; pytest ${dir}/tests; Remove-Item Env:AX_LAB_TARGET`],
     ["필요한 것", dir.startsWith("04") ? "Python 3.11+ · pytest (Ollama·상용 API 모드는 로컬 모델이나 키 필요)" : "Python 3.11+ · pytest"],
   ],
 }));

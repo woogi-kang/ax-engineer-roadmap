@@ -175,6 +175,8 @@ cd labs
 AX_LAB_TARGET=starter pytest 01-discovery/tests
 ```
 
+Windows에서는 Git Bash를 열고 그대로 쳐요. PowerShell은 명령 앞에 붙은 `AX_LAB_TARGET=starter`를 알아듣지 못해요. [실습 환경 준비](/ax/setup/) 2절의 방법으로 나눠 쳐요.
+
 5. 직접 작은 함수를 하나 써 봐요. `DatasetProfile`을 받아 카드의 “문제와 기준선” 표 행(관점, 현재 상태, 측정 방법, 근거)을 돌려주는 함수예요. 프로파일에 없는 처리 시간 행은 비워 두지 말고 “미측정”으로 돌려줘요.
 
 ---
