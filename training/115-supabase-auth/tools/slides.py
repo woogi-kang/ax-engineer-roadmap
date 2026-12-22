@@ -124,6 +124,7 @@ o.append(say(96, 196 + thh + 40, 1100, "supabase-js는 Supabase를 부르는 도
 W("min1", o, "먼저 패키지 두 개를 설치해요. @supabase/supabase-js는 Supabase의 Auth나 Storage를 부르는 공식 도구예요. @supabase/ssr은 로그인 정보를 쿠키에 담아서, 브라우저와 Next 서버가 같은 로그인 상태를 보게 해 줘요. 2강까지는 pg만 썼으니 supabase-js는 오늘 처음이에요. 설치하면 npm warn 줄이 많이 나와요. eslint 플러그인끼리 버전이 맞지 않는다는 경고라 오늘 설치와는 상관없어요. added 15 packages와 found 0 vulnerabilities가 나오면 끝이에요. package.json의 dependencies에 두 줄이 생겨요. 버전은 찍은 날 기준이에요." + TERM)
 
 o = [sec("min2")] + head(P2, ".env.local에 두 값을 더해요", BL)
+RES["files"]["s115"][".env.example"] = RES["files"]["s115"][".env.example"].replace("App Frameworks", "Framework")
 ex = ed("s115", ".env.example", 96, 196, 1100, 22, 6, 14)
 o.append(ex.html())
 o.append(ex.tint(1, li(ex, 11), 4, AUTH))
@@ -136,12 +137,12 @@ th, thh, _ = term(1250, 196, 574, [("dim", l) for l in LOG["dev-s114-env"][-1:]]
 o.append(up(th, 4))
 o.append(tag(1250, 196 + thh + 40, "저장하면 next dev가 다시 읽어요", NXS, 4, 26, False, w=574))
 o.append(tag(1250, 560, "주소와 publishable 키는 Supabase 대시보드 Connect 창에서 복사해요", AUTH, 3, 26, False, w=574))
-W("min2", o, "Next.js 9강에서 배운 대로 .env.local에 값을 넣어요. 위는 저장소에 올리는 .env.example이에요. 아래 두 줄이 오늘 더한 값이에요. NEXT_PUBLIC_SUPABASE_URL은 프로젝트 주소, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY는 publishable 키예요. 둘 다 Supabase 대시보드의 Connect 창에서 App Frameworks를 고르면 복사할 수 있어요. 아래 .env.local은 강사가 로컬 Supabase로 찍은 값이라 주소가 127.0.0.1이에요. 여러분은 클라우드 프로젝트의 https 주소를 넣어요. 키와 비밀번호는 가렸어요. 파일을 저장하면 next dev 터미널에 Reload env 줄이 찍히고 새 값을 읽어요. .env.example에는 진짜 값 대신 자리 표시만 적어요.")
+W("min2", o, "Next.js 9강에서 배운 대로 .env.local에 값을 넣어요. 위는 저장소에 올리는 .env.example이에요. 아래 두 줄이 오늘 더한 값이에요. NEXT_PUBLIC_SUPABASE_URL은 프로젝트 주소, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY는 publishable 키예요. 둘 다 Supabase 대시보드의 Connect 창에서 Framework 탭을 열고 Next.js와 App Router를 고르면 복사할 수 있어요. 아래 .env.local은 강사가 로컬 Supabase로 찍은 값이라 주소가 127.0.0.1이에요. 여러분은 클라우드 프로젝트의 https 주소를 넣어요. 키와 비밀번호는 가렸어요. 파일을 저장하면 next dev 터미널에 Reload env 줄이 찍히고 새 값을 읽어요. .env.example에는 진짜 값 대신 자리 표시만 적어요.")
 
 o = [sec("min3")] + head(P2, "브라우저에 보여도 되는 키, 숨겨야 하는 키", BL)
 cols = [("값", 640), ("어디에 두나", 380), ("이 값으로 할 수 있는 일", 708)]
 rws = [("DATABASE_URL (2강)", "서버만, NEXT_PUBLIC_ 없음", "postgres 계정으로 모든 표를 읽고 써요"),
-       ("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", "브라우저에 실려도 돼요", "RLS가 허락한 것만. 정책이 없으면 []"),
+       ("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", "브라우저에 실려도 돼요", "표 권한과 RLS가 허락한 것만 읽어요"),
        ("secret 키 (sb_secret_…)", "어디에도 넣지 않아요", "RLS를 건너뛰어요. 오늘은 쓰지 않아요")]
 o.append(rows_table(96, 190, 1728, cols, rws, 25, 84, 22, {(0, 0): DATA, (1, 0): AUTH, (2, 0): ERRC}, mono_cols=(0,)))
 d1 = tl("dataapi-1.txt")
@@ -151,7 +152,7 @@ th, thh, cy = term(96, 560, 1728, rows, 22, "터미널 · $PK는 publishable 키
 o.append(up(th, 1))
 o.append(tag(1000, cy(2), "publishable 키: 빈 배열", AUTH, 2, 26))
 o.append(tag(1000, cy(5), "secret 키: 네 줄이 다 와요", ERRC, 3, 26))
-W("min3", o, "키가 셋이라 헷갈리기 쉬워요. 2강의 DATABASE_URL은 비밀번호가 들어 있는 연결 문자열이에요. postgres 계정으로 들어가서 모든 표를 마음대로 읽고 쓰니, NEXT_PUBLIC_을 붙이지 않고 서버에서만 읽어요. 오늘 더한 publishable 키는 이름에 NEXT_PUBLIC_이 붙어서 브라우저에 실려도 돼요. 이 키로 할 수 있는 일은 RLS가 허락한 것뿐이에요. 아래 첫 번째 curl이 그 증거예요. publishable 키로 menus를 달라고 하면 정책이 없으니 빈 배열이 와요. 두 번째는 secret 키예요. RLS를 건너뛰어서 네 줄이 다 와요. 그래서 secret 키는 브라우저는 물론이고 어디에도 넣지 않아요. 표는 이미 서버의 pg로 읽고 있으니 secret 키가 필요한 곳이 없어요. 로컬 Supabase에서 찍었고 키는 변수로 가렸어요." + TERM)
+W("min3", o, "키가 셋이라 헷갈리기 쉬워요. 2강의 DATABASE_URL은 비밀번호가 들어 있는 연결 문자열이에요. postgres 계정으로 들어가서 모든 표를 마음대로 읽고 쓰니, NEXT_PUBLIC_을 붙이지 않고 서버에서만 읽어요. 오늘 더한 publishable 키는 이름에 NEXT_PUBLIC_이 붙어서 브라우저에 실려도 돼요. 이 키로 할 수 있는 일은 표 권한과 RLS가 허락한 것뿐이에요. 아래 첫 번째 curl이 그 증거예요. publishable 키로 menus를 달라고 하면 정책이 없으니 빈 배열이 와요. 1강에서 Grant API access 칸의 체크를 푼 프로젝트라면 표 권한부터 없어서 두 요청 모두 permission denied가 와요. 두 번째는 secret 키예요. RLS를 건너뛰어서 네 줄이 다 와요. 그래서 secret 키는 브라우저는 물론이고 어디에도 넣지 않아요. 표는 이미 서버의 pg로 읽고 있으니 secret 키가 필요한 곳이 없어요. 로컬 Supabase에서 찍었고 키는 변수로 가렸어요." + TERM)
 
 o = [sec("min4")] + head(P2, "lib/supabase/server.ts: 서버에서 쓰는 Supabase", BL)
 fs_ = ed("s115", "lib/supabase/server.ts", 96, 184, 1100, 17, 2, 30)
@@ -167,19 +168,19 @@ o.append(tag(1240, fs_.cy(li(fs_, 22)), "쿠키를 써요. 서버 컴포넌트�
 W("min4", o, "서버 쪽 Supabase를 만드는 함수예요. Supabase 문서의 Next.js 예제와 같은 모양이에요. createServerClient에 주소와 publishable 키를 넣고, 쿠키를 읽는 getAll과 쓰는 setAll을 알려 줘요. 로그인 정보가 쿠키에 있으니까요. 7번째 줄의 await connection()이 중요해요. 이 앱은 캐시 컴포넌트를 켜 두어서 Next가 페이지를 미리 그려 두려고 해요. 그런데 로그인 정보는 요청마다 달라요. connection()을 먼저 부르면 요청이 들어왔을 때 만들라고 Next에 알려 줘요. 이 줄을 빼면 어떻게 되는지는 5파트에서 실제 오류로 봐요. setAll의 try catch는 서버 컴포넌트에서는 쿠키를 쓸 수 없어서 넣었어요. 쿠키 새로 고침은 다음 장의 proxy가 맡아요." + PRET)
 
 o = [sec("min5")] + head(P2, "lib/supabase/proxy.ts: 요청마다 세션을 새로 고쳐요", BL)
-fa = ed("s115", "lib/supabase/proxy.ts", 96, 180, 1100, 17, 3, 15)
-fb = ed("s115", "lib/supabase/proxy.ts", 96, 180 + fa.h + 20, 1100, 17, 30, 42)
+fa = ed("s115", "lib/supabase/proxy.ts", 96, 180, 900, 17, 3, 28)
+fb = ed("s115", "lib/supabase/proxy.ts", 1020, 180, 804, 17, 28, 42)
 o += [fa.html(), fb.html()]
-o.append(fa.tint(1, li(fa, 7), 1, AUTH))
-o.append(tag(1240, fa.cy(li(fa, 7)), "server.ts와 같은 함수", AUTH, 1, 26))
 o.append(fa.tint(1, li(fa, 13), 1, NXS))
-o.append(tag(1240, fa.cy(li(fa, 13)), "요청의 쿠키를 읽어요", NXS, 1, 26))
-o.append(fb.tint(2, li(fb, 32), 1, AUTH))
-o.append(tag(1240, fb.cy(li(fb, 32)), "토큰을 확인하고 필요하면 새로 받아요", AUTH, 2, 26, w=580))
-o.append(fb.tint(3, li(fb, 35), 5, ERRC, 0.16))
-o.append(tag(1240, fb.cy(li(fb, 37)), "로그인 안 했으면 /my-orders 대신 /login", ERRC, 3, 26, w=580))
-W("min5", o, "proxy는 페이지보다 먼저 도는 코드예요. 여기서 하는 일은 두 가지예요. 첫째, 요청에 실린 쿠키로 Supabase를 만들고 getClaims를 불러요. 토큰이 곧 끝나면 이때 새 토큰을 받아 응답 쿠키에 실어 보내요. setAll이 그 일을 해요. 둘째, 로그인 안 한 사람이 /my-orders로 오면 /login으로 보내요. 31번째 줄 주석처럼 createServerClient와 getClaims 사이에는 다른 코드를 넣지 않아요. Supabase 문서가 이 순서를 지키라고 해요. 위 상자는 4~15번째 줄, 아래는 31~42번째 줄이고, 사이의 setAll 나머지는 응답에 쿠키를 옮겨 담는 코드예요." + PRET)
-
+o.append(fb.tint(1, li(fb, 32), 1, AUTH))
+o.append(tag(1020, fb.top + fb.h + 40, "요청의 쿠키로 토큰을 확인하고, 곧 끝나면 새로 받아요", AUTH, 1, 26, False, w=804))
+o.append(fa.tint(2, li(fa, 16), 3, OR))
+o.append(tag(1020, fb.top + fb.h + 118, "setAll 앞쪽: 요청에 적어요. 이번 페이지가 새 토큰을 읽어요", OR, 2, 26, False, w=804))
+o.append(fa.tint(3, li(fa, 20), 3, SBC))
+o.append(tag(1020, fb.top + fb.h + 196, "setAll 뒤쪽: 응답에 적어요. 브라우저가 새 토큰을 저장해요", SBC, 3, 26, False, w=804))
+o.append(fb.tint(4, li(fb, 35), 5, ERRC, 0.16))
+o.append(tag(1020, fb.top + fb.h + 274, "로그인 안 했으면 /my-orders 대신 /login", ERRC, 4, 26, False, w=804))
+W("min5", o, "proxy는 페이지보다 먼저 도는 코드예요. 여기서 하는 일은 두 가지예요. 첫째, 요청에 실린 쿠키로 Supabase를 만들고 getClaims를 불러요. 토큰이 곧 끝나면 이때 새 토큰을 받아요. 새 토큰을 쿠키에 적는 일은 setAll이 해요. 왼쪽 16번째 줄부터는 요청 쪽 쿠키에 적어요. 그래야 바로 뒤에 그릴 페이지가 새 토큰을 읽어요. 20번째 줄부터는 응답 쪽 쿠키에 적어요. 그래야 브라우저가 새 토큰을 저장하고 다음 요청에 실어 보내요. setAll을 비워 둬도 오류는 나지 않아서 빠뜨린 줄 모르기 쉬워요. 둘째, 로그인 안 한 사람이 /my-orders로 오면 /login으로 보내요. 31번째 줄 주석처럼 createServerClient와 getClaims 사이에는 다른 코드를 넣지 않아요. Supabase 문서가 이 순서를 지키라고 해요. 맨 위의 import 두 줄은 교안 실습 3에 있어요. 토큰이 새로 바뀌는 순간은 이 쪽의 실습 칸에서 넘겨 봐요." + PRET)
 o = [sec("min6")] + head(P2, "proxy.ts는 프로젝트 맨 위에 둬요", BL)
 fr = ed("s115", "proxy.ts", 96, 196, 1100, 22)
 o.append(fr.html())
@@ -380,7 +381,7 @@ o.append(up(tg, 3))
 y = fa.top + tgh + 24
 o.append(say(1070, y, 754, "손님 b로 로그인해도 403이에요", ERRC, 28, 4))
 o.append(say(1070, y + 56, 754, "주문 API와 /admin의 Server Action 맨 앞에서 확인하고, 화면은 proxy가 돌려보내요", INK, 26, 5, 400))
-W("p3all", o, "관리자 계정인 postgres로 표 전체를 보면 두 줄이 다 있어요. user_id를 auth.users와 이어 붙이면 1번은 a, 2번은 b의 주문이에요. 이름은 둘 다 민수지만 user_id로 정확히 가려져요. 그런데 모든 주문을 읽는 주문 현황과 주문 API, 메뉴를 고치는 관리 화면은 아직 아무나 쓸 수 있어요. 로그인하지 않은 curl로도 남의 주문을 읽고 지울 수 있었어요. 그래서 배포하기 전에 lib/auth.ts를 만들어요. isAdmin은 로그인한 사람의 번호가 env의 ADMIN_USER_ID와 같은지 봐요. 앞의 Boolean(userId)를 빼면 두 값이 모두 undefined일 때 통과해 버려요. denyUnlessAdmin은 로그인하지 않았으면 401, 손님이면 403을 돌려줘요. 이 확인을 주문 API의 GET, PATCH, DELETE와 관리 화면의 Server Action 세 개 맨 앞에 넣어요. 주문을 받는 POST는 로그인했는지 보고 sub를 user_id로 넘겨요. /admin과 /orders 화면은 proxy가 돌려보내지만, API와 Server Action은 화면 없이도 부를 수 있어서 안에서 한 번 더 확인해요. 고치는 자리는 교안 실습 7에 있어요. 위 터미널 줄은 로컬 Supabase에서, 아래 curl 줄은 로컬에서 띄운 앱에서 실제로 받은 결과이고, 터미널 창은 그림이에요.")
+W("p3all", o, "관리자 계정인 postgres로 표 전체를 보면 두 줄이 다 있어요. user_id를 auth.users와 이어 붙이면 1번은 a, 2번은 b의 주문이에요. 이름은 둘 다 민수지만 user_id로 정확히 가려져요. 그런데 모든 주문을 읽는 주문 현황과 주문 API, 메뉴를 고치는 관리 화면은 아직 아무나 쓸 수 있어요. 로그인하지 않은 curl로도 남의 주문을 읽고 지울 수 있었어요. 그래서 배포하기 전에 lib/auth.ts를 만들어요. isAdmin은 로그인한 사람의 번호가 env의 ADMIN_USER_ID와 같은지 봐요. 앞의 Boolean(userId)를 빼면 두 값이 모두 undefined일 때 통과해 버려요. denyUnlessAdmin은 로그인하지 않았으면 401, 손님이면 403을 돌려줘요. 이 확인을 주문 API의 GET, PATCH, DELETE와 관리 화면의 Server Action 세 개 맨 앞에 넣어요. Next.js 7강에서 만든 캐시 비우기 주소 /api/revalidate/menus와 /api/revalidate/notice에도 넣어요. 주문을 받는 POST는 로그인했는지 보고 sub를 user_id로 넘겨요. /admin과 /orders 화면은 proxy가 돌려보내지만, API와 Server Action은 화면 없이도 부를 수 있어서 안에서 한 번 더 확인해요. 고치는 자리는 교안 실습 7에 있어요. 위 터미널 줄은 로컬 Supabase에서, 아래 curl 줄은 로컬에서 띄운 앱에서 실제로 받은 결과이고, 터미널 창은 그림이에요.")
 
 o = [sec("p3rls")] + head(P3, "브라우저용 API로 orders를 부르면 무엇이 올까요", NXS)
 d2 = tl("dataapi-2.txt")
@@ -398,8 +399,8 @@ for i, a_, b_, od in [(1, d2[1], d2[2], 1), (6, d2[4], d2[5], 2), (11, d2[7], d2
 o.append(say(1400, cy(1) - 20, 420, "로그인 없이", "#8B949E", 26, 1))
 o.append(say(1400, cy(6) - 20, 420, "a의 토큰을 실어도", "#8B949E", 26, 2))
 o.append(say(1500, cy(11) - 20, 320, "넣으려 해도", "#8B949E", 26, 3))
-o.append(caption(184 + thh + 34, "정책이 없으니 publishable 키로는 읽기도 쓰기도 막혀요. orders 표는 서버의 pg로만 다뤄요", 4, SBC, 30))
-W("p3rls", o, "예측해 봐요. Supabase는 표마다 브라우저용 API를 자동으로 열어 줘요. publishable 키로 orders를 달라고 하면 무엇이 올까요. 로그인 없이 부르면 200과 빈 배열이 와요. a로 로그인해서 받은 토큰을 실어도 빈 배열이에요. a의 주문이 표에 있는데도요. 주문을 넣으려고 하면 403과 row-level security policy를 어겼다는 메시지가 와요. RLS를 켜고 정책을 하나도 만들지 않았기 때문이에요. 정책이 없으면 RLS는 아무것도 허락하지 않아요. 오류가 아니라 빈 배열이 온다는 점을 기억해요. 그래서 orders 표는 브라우저에서 직접 부를 수 없고, Next 서버의 pg로만 읽고 써요. 토큰은 a의 비밀번호로 Auth의 token 주소에서 받았고, 키와 토큰은 변수로 가렸어요. 응답 머리글이 길어서 sed로 상태 줄과 본문 줄만 남겼어요." + TERM)
+o.append(caption(184 + thh + 34, "정책이 없으니 읽기도 쓰기도 막혀요. 표 권한까지 없는 프로젝트라면 세 번 모두 permission denied for table orders예요", 4, SBC, 28))
+W("p3rls", o, "예측해 봐요. publishable 키로 브라우저용 API에 orders를 달라고 하면 무엇이 올까요. 이 API는 표 권한, GRANT를 준 표만 열어 줘요. 이 화면은 새 표에 권한을 저절로 주는 로컬 프로젝트에서 받았어요. 로그인 없이 부르면 200과 빈 배열이 와요. a로 로그인해서 받은 토큰을 실어도 빈 배열이에요. a의 주문이 표에 있는데도요. 주문을 넣으려고 하면 403과 row-level security policy를 어겼다는 메시지가 와요. RLS를 켜고 정책을 하나도 만들지 않았기 때문이에요. 정책이 없으면 RLS는 아무것도 허락하지 않아요. 1강에서 Grant API access 칸의 체크를 푼 프로젝트라면 표 권한부터 없어서, 세 요청 모두 permission denied for table orders 오류가 와요. 빈 배열이면 정책이 없는 것이고, permission denied면 표 권한이 없는 거예요. 어느 쪽이든 orders 표는 브라우저에서 직접 부를 수 없고, Next 서버의 pg로만 읽고 써요. 토큰은 a의 비밀번호로 Auth의 token 주소에서 받았고, 키와 토큰은 변수로 가렸어요. 응답 머리글이 길어서 sed로 상태 줄과 본문 줄만 남겼어요." + TERM)
 
 o = [sec("p3roles")] + head(P3, "역할을 나눠요: 로그인은 Auth, 표는 서버의 pg", NXS)
 o.append(panel(96, 200, 840, 330, "supabase-js + publishable 키", AUTH, None, "lib/supabase/server.ts, proxy.ts"))
@@ -410,8 +411,8 @@ for k, t_ in enumerate(["getMyOrders(userId) · where user_id = $1", "addOrder(c
     o.append(pill(1024, 320 + k * 86, 760, t_, DATA, 2, 24))
 o.append(arrow(936, 450, 984, 450, NXS, 3, 5, 16))
 o.append(nbox(96, 580, 1728, 150, "권한 확인은 서버 코드가 해요", NXS, "postgres 계정은 RLS를 건너뛰어요. 그래서 sub로 where를 거는 쪽이 서버 코드예요", 3, fs=34, submono=False))
-o.append(nbox(96, 780, 1728, 150, "브라우저용 Data API (publishable 키)", GRAY, "RLS를 켜고 정책을 두지 않아 menus도 orders도 []예요", 4, fs=30, submono=False))
-W("p3roles", o, "오늘 쓴 도구를 역할로 나눠 봐요. supabase-js는 로그인에만 써요. 가입, 로그인, 로그아웃, 그리고 지금 누구인지 확인하는 getClaims예요. 표는 2강처럼 pg가 DATABASE_URL로 읽고 써요. 이 연결은 postgres 계정이라 RLS를 건너뛰어요. 그래서 누구 줄을 보여 줄지는 데이터베이스가 아니라 서버 코드가 정해요. getClaims에서 꺼낸 sub를 where user_id = $1에 넣는 거예요. 브라우저용 Data API는 RLS를 켜고 정책을 두지 않아 문을 닫아 두었어요. 4강의 사진 올리기도 같은 나눔으로 가요. Storage는 supabase-js로, 표는 pg로요.")
+o.append(nbox(96, 780, 1728, 150, "브라우저용 Data API (publishable 키)", GRAY, "표 권한이나 RLS 정책이 없어서 menus도 orders도 읽지 못해요", 4, fs=30, submono=False))
+W("p3roles", o, "오늘 쓴 도구를 역할로 나눠 봐요. supabase-js는 로그인에만 써요. 가입, 로그인, 로그아웃, 그리고 지금 누구인지 확인하는 getClaims예요. 표는 2강처럼 pg가 DATABASE_URL로 읽고 써요. 이 연결은 postgres 계정이라 RLS를 건너뛰어요. 그래서 누구 줄을 보여 줄지는 데이터베이스가 아니라 서버 코드가 정해요. getClaims에서 꺼낸 sub를 where user_id = $1에 넣는 거예요. 브라우저용 Data API는 RLS를 켜고 정책을 두지 않아 문을 닫아 두었어요. 표 권한까지 없는 프로젝트라면 그보다 먼저 막혀요. 4강의 사진 올리기도 같은 나눔으로 가요. Storage는 supabase-js로, 표는 pg로요.")
 
 # =====================================================================================================================
 # Part 4: comparison
@@ -583,7 +584,7 @@ items = [("Key", AUTH, "supabase-js와 @supabase/ssr을 설치하고 주소와 p
          ("Code", NXS, "server.ts는 await connection() 뒤에 만들고, 맨 위 proxy.ts가 요청마다 세션을 새로 고쳐요"),
          ("Lock", AUTH, "가입, 로그인, 로그아웃은 Server Action이고, 누구인지와 사장님인지는 getClaims의 sub로 확인해요"),
          ("Database", DATA, "orders 표는 서버의 pg로 읽고 써요. user_id는 폼이 아니라 토큰에서 꺼내요"),
-         ("Verified", SBC, "RLS는 켜고 정책은 두지 않아요. publishable 키로 부르면 []라서 표는 서버만 다뤄요")]
+         ("Verified", SBC, "RLS는 켜고 정책은 두지 않아요. publishable 키로는 표를 못 읽어서 서버만 다뤄요")]
 for k, (ic, c, t_) in enumerate(items):
     y = 200 + k * 150
     o.append(f'<div{rise(k + 1)} style="position:absolute;left:96px;top:{y}px;width:1728px;height:120px;display:flex;flex-direction:row;align-items:center;gap:34px;border-bottom:2px solid {LINE}">'

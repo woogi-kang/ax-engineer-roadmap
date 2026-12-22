@@ -28,7 +28,7 @@ o = [sec("cmp2")] + head(P4, "표에 닿는 길은 두 가지예요. 이 과정�
 ROWS = [[cell("어디서"), cell("Next 서버 (", ("c", "lib/db.ts"), ")"), cell("브라우저나 서버에서 HTTP로")],
         [cell("무엇으로"), cell(("c", "DATABASE_URL", DATC), " (DB 비밀번호가 들어 있어요)"), cell("프로젝트 URL + ", ("c", "publishable", SBC), " 키")],
         [cell("누구로 들어가나"), cell(("c", "postgres"), " 역할"), cell(("c", "anon"), " 역할 (로그인하면 ", ("c", "authenticated"), ")")],
-        [cell("RLS"), cell("건너뛰어요. 권한 검사는 서버 코드가 해요"), cell("정책을 따라요. 정책이 없으면 ", ("c", "[]", ERRC))],
+        [cell("RLS"), cell("건너뛰어요. 권한 검사는 서버 코드가 해요"), cell("정책을 따라요. 권한이 있어도 정책이 없으면 ", ("c", "[]", ERRC))],
         [cell("이 과정에서"), cell("2강부터 표를 읽고 쓰는 일 모두"), cell(("c", "supabase-js", SBC), "로 3강 Auth, 4강 Storage만")]]
 o.append(table(96, 200, [("", 330), ("서버의 pg", 680), ("Data API · supabase-js", 718)], ROWS, 26, 108, colors={0: INK}))
 o.append(caption(890, "pg 쪽 열이 오늘 만든 길이에요. 오른쪽 열은 3강과 4강에서 로그인과 파일에만 써요", 2, SUB, 28))
@@ -217,9 +217,10 @@ o = [sec("trouble")] + head("막힐 때", "이 장면이 보이면 이렇게 고
 TR = [("DATABASE_URL이 없어요. .env.local을 확인하세요.", "줄이 없거나 이름이 달라요", "줄을 넣고 저장해요"),
       ("password authentication failed (28P01)", "비밀번호가 틀렸어요", "고친 뒤 dev를 다시 켜요"),
       ("connect ECONNREFUSED 127.0.0.1:5432", "node가 .env.local을 안 읽었어요", "node --env-file=.env.local"),
-      ("'server-only' cannot be imported from a Client Component", "클라이언트 컴포넌트가 lib/db를 불렀어요", "/api/menus를 fetch해요"),
+      ("You're importing a module that depends on \"server-only\" into a React Client Component module.", "클라이언트 컴포넌트가 lib/db를 불렀어요", "/api/menus를 fetch해요"),
       ("품절인데 주문 버튼이 보여요", "sold_out을 soldOut으로 안 옮겼어요", "toMenu를 거쳐요"),
-      ("Data API가 [ ]를 돌려줘요", "RLS 켜짐, 정책 없음", "정상이에요. 표는 pg로 읽어요"),
+      ("permission denied for table menus (42501)", "Data API에 표 권한이 없어요", "정상이에요. 표는 pg로 읽어요"),
+      ("Data API가 [ ]를 돌려줘요", "권한은 있고 RLS 정책이 없어요", "정상이에요. 표는 pg로 읽어요"),
       ("빌드에서 Failed to collect page data", "빌드 환경에 DATABASE_URL이 없어요", "3강 뒤에 Vercel에 넣어요")]
 rows_ = []
 for a_, b_, c_ in TR:
@@ -228,7 +229,7 @@ for a_, b_, c_ in TR:
                  + p(f"width:520px;flex:none;font-size:25px;color:{SUB}", e(b_))
                  + p(f"flex:1;font-size:25px;font-weight:700;color:{INK}", e(c_)) + '</div>')
 o.append(f'<div{STAGGER(1, 60)} style="position:absolute;left:96px;top:196px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
-W("trouble", o, "실습하다 막히면 이 표를 봐요. 왼쪽에서 지금 보이는 문구를 찾고, 가운데에서 원인을, 오른쪽에서 고치는 법을 봐요. 위의 네 줄은 5파트에서 직접 낸 오류이고, 품절 줄은 2파트, Data API 줄은 3파트, 빌드 줄은 6파트에서 본 장면이에요.")
+W("trouble", o, "실습하다 막히면 이 표를 봐요. 왼쪽에서 지금 보이는 문구를 찾고, 가운데에서 원인을, 오른쪽에서 고치는 법을 봐요. 위의 네 줄은 5파트에서 직접 낸 오류이고, 품절 줄은 2파트, Data API 두 줄은 3파트, 빌드 줄은 6파트에서 본 장면이에요.")
 
 o = [sec("recap")] + head("정리", "이럴 때 이렇게 해요")
 RCP = [("메뉴를 여러 서버가 같이 써야 해요", "Postgres 표", "db/menus.sql을 SQL Editor에서 Run", SBC),
@@ -249,12 +250,12 @@ W("recap", o, "오늘 배운 것을 언제 쓰는지로 정리해요. 메뉴를 
 
 o = [sec("cheatsheet", bg="#FFFFFF")] + head("한 장 요약", "Supabase Postgres를 pg로 붙일 때 쓰는 것")
 CA = [("설치", "npm install pg server-only\nnpm install -D @types/pg"),
-      (".env.local", "DATABASE_URL=postgresql://postgres:…@127.0.0.1:54322/postgres"),
+      (".env.local", "DATABASE_URL=postgresql://postgres.[PROJECT-REF]:…@…:6543/postgres"),
       ("lib/db.ts", 'import "server-only";\nexport const pool = globalForDb.pool ?? new Pool({ connectionString, max: 5 });'),
       ("SQL", 'pool.query<MenuRow>("select … from menus order by id")\npool.query("insert … values ($1, $2) returning …", [name, price])\npool.query("update … set sold_out = not sold_out where id = $1 …", [id])'),
       ("스크립트", "node --env-file=.env.local try.mjs")]
 CB = [("배포", "Connect > Transaction pooler\npostgres.[REF]:[YOUR-PASSWORD]@…:6543\nVercel에는 3강 뒤에 넣어요"),
-      ("RLS", "켜고 정책 없음\nData API는 [ ], pg는 다 읽어요"),
+      ("RLS", "켜고 정책 없음\nData API로는 못 읽고, pg는 다 읽어요"),
       ("하지 않기", "NEXT_PUBLIC_DATABASE_URL\n클라이언트 컴포넌트에서 lib/db\n사장님 확인 없이 배포하기\n값을 SQL에 이어 붙이기\nTransaction 풀러에서 name 붙인 문장")]
 
 

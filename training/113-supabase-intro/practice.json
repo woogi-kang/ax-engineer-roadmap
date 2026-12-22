@@ -75,7 +75,8 @@
      "cmd": "curl -s \"$URL/rest/v1/menus?select=id,name,price\" -H \"apikey: $KEY\"",
      "out": [
       "[]"
-     ]
+     ],
+     "note": "표 권한이 있는 프로젝트에서 받은 출력이에요. 권한이 없으면 42501 permission denied for table menus가 와요."
     }
    ]
   },
@@ -142,7 +143,8 @@
      "cmd": "psql \"postgresql://postgres:ab@cd@127.0.0.1:55322/postgres\" -c \"select 1\"",
      "out": [
       "psql: error: could not translate host name \"cd@127.0.0.1\" to address: Name or service not known"
-     ]
+     ],
+     "note": "리눅스에서 받은 문장이에요. 맥에서는 뒷부분이 nodename nor servname provided, or not known으로 나와요."
     },
     {
      "cmd": "psql \"postgresql://postgres:ab%40cd@127.0.0.1:55322/postgres\" -c \"select 1\"",

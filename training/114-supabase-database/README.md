@@ -27,7 +27,7 @@
 - **이 강의를 마친 앱은 아직 배포하지 않아요.** `/admin`이 로그인을 확인하지 않아서, 공용 데이터베이스를 붙여 배포하면 주소를 아는 누구나 메뉴를 더하고 지울 수 있어요. 배포는 3강 실습 7에서 사장님 확인을 넣은 뒤에 해요.
 - Next.js 19강에서 끝낸 `~/next-cafe`를 이어서 고쳐요. `/menu`, `/admin`(메뉴 추가와 품절 버튼), `/api/menus`, 키오스크 화면이 있고 Next.js 9강에서 만든 `.env.local`과 `.env.example`이 있어요. 공지 서버(`MENU_API_URL`, 127.0.0.1:8000)도 Next.js 19강처럼 켜 둬요.
 - 1강에서 만든 Supabase 프로젝트와, 그때 적어 둔 데이터베이스 비밀번호를 써요.
-- 슬라이드의 연습 화면은 로컬 Supabase(`npx supabase start`로 띄운 스택, DB 54322번 포트, Studio 54323번 포트)로 찍었어요. 로컬 스택을 쓰지 않으면 클라우드 프로젝트의 SQL Editor와 Transaction pooler 문자열로 똑같이 따라 하면 돼요. 클라우드 값을 넣는 법은 6파트와 실습 8에서 봐요.
+- 슬라이드의 연습 화면은 강사 컴퓨터에 띄운 로컬 Supabase로 찍었어요. 수강생은 1강에서 만든 클라우드 프로젝트로 따라 해요. 주소와 포트가 다를 뿐 순서와 코드는 같아요.
 - Docker와 데이터베이스 6강의 Postgres와 psql, SQL 1강~8강의 SQL(`create table`, `select`, `insert`, `update`, `where`), React 1강의 `npm install`, Next.js 9강의 `.env.local`과 `NEXT_PUBLIC_`, Next.js 10강의 Vercel 배포, Next.js 19강의 서버 액션과 `updateTag`를 배운 것으로 써요.
 - 다루지 않아요: `@supabase/supabase-js`(3강 Auth, 4강 Storage에서 처음 써요), RLS 정책 만들기, Data API로 표 읽기, 표 사이 관계, 마이그레이션 도구, ORM. 주문(`data/orders.json`)은 이번 챕터에서 그대로 JSON 파일에 둬요.
 
@@ -55,11 +55,11 @@
                               ▼
                          Supabase Postgres      menus 표, RLS 켜짐, 정책 없음
                               ▲
-브라우저 ··publishable 키··▶ Data API ··········  RLS가 막아서 []  (이 과정은 쓰지 않아요)
+브라우저 ··publishable 키··▶ Data API ··········  표를 못 읽어요  (이 과정은 쓰지 않아요)
 ```
 
 - 표는 서버의 `pg`로만 읽고 써요. `DATABASE_URL`의 사용자는 `postgres` 역할이고 표의 주인이라서 RLS를 건너뛰어요. 누가 무엇을 할 수 있는지는 서버 코드가 정해요.
-- `menus` 표에는 RLS를 켜고 정책을 만들지 않아요. 그래서 publishable 키로 Data API에 물으면 오류 없이 빈 배열 `[]`이 와요. 브라우저가 표를 바로 읽는 길을 닫아 두는 거예요.
+- `menus` 표에는 RLS를 켜고 정책을 만들지 않아요. publishable 키로 Data API에 물으면 표 권한이 없는 프로젝트는 `42501` `permission denied for table menus` 오류를, 권한이 있는 프로젝트는 빈 배열 `[]`을 돌려줘요. 어느 쪽이든 브라우저는 표를 바로 읽지 못해요.
 - `DATABASE_URL`에는 데이터베이스 비밀번호가 들어 있어요. `NEXT_PUBLIC_`을 붙이면 빌드할 때 브라우저용 파일에 글자 그대로 박혀요.
 - `Pool`은 연결 몇 개를 열어 두고 요청마다 빌려줘요. dev 서버는 파일을 저장할 때마다 모듈을 다시 읽어서, `globalThis`에 걸어 두지 않으면 저장할 때마다 Pool이 새로 생겨요.
 - 함수 이름(`getMenus`, `addMenu`, `toggleMenuSoldOut`)과 돌려주는 `Menu` 모양을 지켜서 부르는 쪽은 저장하는 곳이 바뀐 것을 몰라요.
@@ -96,14 +96,14 @@ if (process.env.NODE_ENV !== "production") {
 ```bash
 git status --short
 tail -8 data/menus.json
-git checkout data/menus.json
+git restore data/menus.json
 ```
 
 `data/menus.json`이 바뀌었다고 나와요. 연습으로 넣은 메뉴는 마지막 줄로 되돌려요.
 
 ### 2. 표 만들기
 
-`db/menus.sql` 파일을 만들어요. SQL Editor에 이 내용을 붙여 넣고 Run을 눌러요(로컬 스택이면 Studio 54323번 포트, 클라우드면 1강의 프로젝트 대시보드).
+`db/menus.sql` 파일을 만들어요. 1강에서 만든 프로젝트의 대시보드에서 SQL Editor를 열고, 이 내용을 붙여 넣고 Run을 눌러요.
 
 ```sql
 -- Supabase SQL Editor에 붙여 넣고 Run을 눌러요
@@ -146,14 +146,19 @@ npm install -D @types/pg
 
 ### 4. `.env.local`에 `DATABASE_URL` 넣기
 
-로컬 스택이면 `npx supabase status -o env`를 쳐서 나온 `DB_URL=` 줄의 값을 `.env.local` 맨 아래에 붙여요. 비밀번호 자리는 각자 화면의 값을 그대로 써요.
+1. 대시보드에서 1강의 프로젝트를 열고 위쪽의 Connect를 눌러요. Transaction pooler 문자열을 복사해요. 포트가 6543인 문자열이에요.
+2. `.env.local` 맨 아래에 `DATABASE_URL=`을 적고 그 뒤에 붙여요.
+3. `[YOUR-PASSWORD]`를 대괄호까지 지우고 1강에서 적어 둔 데이터베이스 비밀번호로 바꿔요. 화면에 따라 `[YOUR-DATABASE-PASSWORD]`처럼 보일 수 있어요. 비밀번호에 `@`, `:`, `/`가 있으면 퍼센트 인코딩해요(`@`는 `%40`).
 
-```bash
+```dotenv
 # Supabase 데이터베이스 (서버에서만 읽어요)
-DATABASE_URL=postgresql://postgres:비밀번호@127.0.0.1:54322/postgres
+DATABASE_URL=postgresql://postgres.[PROJECT-REF]:[YOUR-PASSWORD]@[POOLER-HOST]:6543/postgres
 ```
 
-클라우드 프로젝트로 할 때는 실습 8의 Transaction pooler 문자열을 넣어요. `npm run dev`를 켠 채로 저장하면 터미널에 `Reload env: .env.local`이 떠요. 처음 넣을 때는 이걸로 충분해요. 값을 바꿀 때는 dev를 껐다 켜요(문제 해결 참고).
+- Connect 창의 "Transaction pooler uses IPv6 by default" 안내는 전용 풀러 이야기예요. 그 아래 "Shared pooler"로 적힌 문자열은 공유 풀러라 IPv4로 붙어요. 무료 플랜의 Direct 문자열(`db.[PROJECT-REF].supabase.co:5432`)은 IPv6로만 붙어서 쓰지 않아요.
+- Transaction pooler는 prepared statement를 지원하지 않아요. `pg`는 쿼리에 `name`을 줄 때만 이름 붙인 문장을 만들어서, 이 과정의 코드처럼 `name` 없이 보내면 돼요.
+
+`npm run dev`를 켠 채로 저장하면 터미널에 `Reload env: .env.local`이 떠요. 처음 넣을 때는 이걸로 충분해요. 값을 바꿀 때는 dev를 껐다 켜요(문제 해결 참고).
 
 ### 5. `try.mjs`로 먼저 읽고, `lib/db.ts`와 `data/menus.ts` 바꾸기
 
@@ -256,11 +261,15 @@ export async function toggleMenuSoldOut(id: number): Promise<Menu> {
 
 `/menu`에서 라떼에 품절 표시가 붙는지 보고, `/admin`에서 바닐라라떼(6000원)를 추가해요. SQL Editor에서 `select id, name, price, sold_out from menus order by id;`를 실행하면 5번 줄에 바닐라라떼가 있어요.
 
-`/admin`에서 모카의 품절 버튼을 누르면 3번 줄의 `sold_out`이 `t`로 바뀌어요. 같은 표를 publishable 키로 Data API에 물으면 RLS 때문에 `HTTP 200`과 빈 배열 `[]`이 와요.
+`/admin`에서 모카의 품절 버튼을 누르면 3번 줄의 `sold_out`이 `t`로 바뀌어요. 같은 표를 publishable 키로 Data API에 물어볼 수도 있어요. 따라 치지 않아도 돼요.
 
 ```bash
-curl -s -w '\nHTTP %{http_code}\n' "http://127.0.0.1:54321/rest/v1/menus?select=id,name,price" -H "apikey: sb_publishable_…"
+URL=https://[PROJECT-REF].supabase.co
+KEY=sb_publishable_…
+curl -s -w '\nHTTP %{http_code}\n' "$URL/rest/v1/menus?select=id,name,price" -H "apikey: $KEY"
 ```
+
+1강에서 Grant API access 칸의 체크를 푼 프로젝트는 `permission denied for table menus`(`42501`)가, 켜 둔 프로젝트는 `HTTP 200`과 빈 배열 `[]`이 와요. 둘 다 정상이에요.
 
 ### 7. 메뉴 지우기 더하기
 
@@ -301,29 +310,17 @@ export async function removeMenu(id: number) {
 
 `/admin`에서 바닐라라떼의 삭제를 누르면 목록에서 사라지고, 표에는 네 줄이 남아요.
 
-### 8. 클라우드 값 (배포는 3강 뒤에 해요)
+### 8. `.env.example`에 자리 적기 (배포는 3강 뒤에 해요)
 
-**지금은 배포하지 않아요.** 배포하면 주소를 아는 누구나 `/admin`에서 메뉴를 지울 수 있어요. 여기서는 클라우드 프로젝트의 연결 문자열을 고르는 법만 봐요.
+**지금은 배포하지 않아요.** 배포하면 주소를 아는 누구나 `/admin`에서 메뉴를 지울 수 있어요. 오늘은 `.env.example`에 이름과 모양만 적어 둬요.
 
-Supabase 대시보드에서 프로젝트를 열고 위쪽의 Connect를 눌러 Transaction pooler 문자열을 복사해요. 모양은 이래요.
-
-```text
-postgresql://postgres.[PROJECT-REF]:[YOUR-PASSWORD]@aws-[INDEX]-[REGION].pooler.supabase.com:6543/postgres
-```
-
-- `[YOUR-PASSWORD]`는 대괄호까지 지우고 1강에서 적어 둔 데이터베이스 비밀번호로 바꿔요. 화면에 따라 `[YOUR-DATABASE-PASSWORD]`처럼 보일 수 있어요. 비밀번호에 `@`, `:`, `/`가 있으면 퍼센트 인코딩해요(`@`는 `%40`).
-- 무료 플랜의 Direct 문자열(`db.[REF].supabase.co:5432`)은 IPv6로만 붙어요. Connect 창의 "Transaction pooler uses IPv6 by default" 안내는 전용 풀러 이야기이고, 그 아래 "Shared pooler"로 적힌 문자열은 공유 풀러라 IPv4로 붙어요. Vercel 같은 서버리스는 짧은 연결을 많이 열어서 6543번 Transaction pooler를 써요.
-- Transaction pooler는 prepared statement를 지원하지 않아요. `pg`는 쿼리에 `name`을 줄 때만 이름 붙인 문장을 만들어서, 이 과정의 코드처럼 `name` 없이 보내면 돼요.
-
-`.env.example`에는 이름과 모양만 적어요.
-
-```bash
+```dotenv
 # Supabase 데이터베이스 연결 문자열 (서버에서만 읽어요, NEXT_PUBLIC_을 붙이지 않아요)
 # Supabase 대시보드 > Connect > Transaction pooler 값을 넣고 [YOUR-PASSWORD]를 바꿔요
 DATABASE_URL=postgresql://postgres.[PROJECT-REF]:[YOUR-PASSWORD]@[POOLER-HOST]:6543/postgres
 ```
 
-Vercel에는 아직 `DATABASE_URL`을 넣지 않아요. 3강 실습 7에서 사장님 확인을 넣고 쿠키 없는 `curl`이 막히는 것을 본 뒤에, Next.js 10강에서 본 Settings, Environment Variables에 이 문자열을 넣고 배포해요. `getMenus`는 빌드할 때 페이지를 미리 만들면서 표를 읽어서, 값이 없으면 빌드가 이렇게 멈춰요. 그래서 그 전에 `git push origin main`을 해도 이 앱은 배포되지 않아요.
+Vercel에는 아직 `DATABASE_URL`을 넣지 않아요. 3강 실습 7에서 사장님 확인을 넣고 쿠키 없는 `curl`이 막히는 것을 본 뒤에, Next.js 10강에서 본 Settings, Environment Variables에 `.env.local`과 같은 문자열을 넣고 배포해요. Vercel 같은 서버리스는 짧은 연결을 많이 열어서 6543번 Transaction pooler가 맞아요. `getMenus`는 빌드할 때 페이지를 미리 만들면서 표를 읽어서, 값이 없으면 빌드가 이렇게 멈춰요. 그래서 그 전에 `git push origin main`을 해도 이 앱은 배포되지 않아요.
 
 ```text
 Error: Failed to collect configuration for /api/menus
@@ -338,7 +335,6 @@ Error: Failed to collect page data for /api/menus
 | --- | --- |
 | `npm install pg server-only` | Postgres 드라이버와 서버 전용 표시를 설치해요 |
 | `npm install -D @types/pg` | `pg`의 타입을 개발용으로 설치해요 |
-| `npx supabase status -o env` | 로컬 스택의 `DB_URL`을 봐요 |
 | `node --env-file=.env.local try.mjs` | `.env.local`을 읽고 스크립트로 표를 읽어요 |
 | `select id, name, price, sold_out from menus order by id;` | 화면에서 바꾼 것이 표에 들어갔는지 봐요 |
 | `npx tsc --noEmit` | 타입 오류를 봐요. 열 이름이 틀린 것은 찾지 못해요 |
@@ -353,7 +349,8 @@ Error: Failed to collect page data for /api/menus
 | `connect ECONNREFUSED 127.0.0.1:5432` | `node`가 `.env.local`을 읽지 않았어요 | `node --env-file=.env.local`로 실행해요 |
 | `You're importing a module that depends on "server-only" into a React Client Component` | 클라이언트 컴포넌트가 `lib/db`를 불렀어요 | 클라이언트 컴포넌트는 지금처럼 `/api/menus`를 fetch해요 |
 | 품절인데 주문 버튼이 보여요 | `sold_out`을 `soldOut`으로 옮기지 않았어요 | `toMenu`를 거쳐 돌려줘요 |
-| Data API가 `[]`를 돌려줘요 | RLS가 켜져 있고 정책이 없어요 | 정상이에요. 표는 서버의 pg로 읽어요 |
+| Data API가 `permission denied for table menus` (`42501`)를 돌려줘요 | publishable 키의 역할에 표 권한(`GRANT`)이 없어요 | 정상이에요. 표는 서버의 pg로 읽어요 |
+| Data API가 `[]`를 돌려줘요 | 표 권한은 있고 RLS 정책이 없어요 | 정상이에요. 표는 서버의 pg로 읽어요 |
 | 빌드에서 `Failed to collect page data` | 빌드 환경에 `DATABASE_URL`이 없어요 | 내 컴퓨터면 `.env.local`을 확인해요. Vercel이면 3강에서 사장님 확인을 넣은 뒤에 환경 변수를 넣고 다시 배포해요 |
 | `.next/static`에서 연결 문자열이 보여요 | `NEXT_PUBLIC_DATABASE_URL`을 썼어요 | 이름은 `DATABASE_URL` 하나만 쓰고, 이미 올렸다면 데이터베이스 비밀번호를 바꿔요 |
 | `syntax error at or near "s"` (`42601`) | 값을 SQL 문자열에 이어 붙였어요 | 값은 `$1` 자리로 따로 보내요 |
@@ -371,7 +368,7 @@ Error: Failed to collect page data for /api/menus
 - SQL Editor와 Table Editor 화면(6~7쪽)은 로컬 Studio예요. 프로젝트 이름 자리와 왼쪽 메뉴 일부가 클라우드 대시보드와 달라요.
 - 데이터베이스 비밀번호와 키는 로컬 기본값이어도 앞부분만 남기고 가렸어요(`pos•••••`, `sb_publishable_…`). `capture.sh` 10단계의 sed가 `tools/out/`으로 옮기면서 가려요. 비밀번호는 `DBPW` 환경 변수로 넘겨요.
 - 터미널 장면은 실제 출력에서 필요한 줄만 옮겼어요. `npm install`의 `npm warn` 줄, 긴 오류의 나머지 줄, `git diff --stat`의 `package-lock.json` 줄의 `+` 표시는 잘랐고, `NEXT_PUBLIC_` 장면의 grep 결과는 한 줄을 두 줄로 나눠 옮겼어요.
-- 18쪽의 Pool 개수는 `lib/db.ts`에 `console.log("새 Pool을 만들어요")`를 잠깐 넣고, dev를 켠 채 파일을 네 번 저장하며 `/admin`의 품절 버튼을 누른 로그예요(없을 때 10번, 있을 때 2번). `console.log`를 넣은 자리는 기록하지 않았어요. 있을 때도 0이 아니라 2번인 까닭은 확인하지 않았어요.
+- 18쪽의 Pool 개수는 `lib/db.ts`에 `console.log("새 Pool을 만들어요")`를 잠깐 넣고, dev를 켠 채 파일을 네 번 저장하며 `/admin`의 품절 버튼을 누른 로그예요(없을 때 10번, 있을 때 2번). 있을 때도 2번인 것은 dev 서버가 주 스레드와 작업 스레드에서 `lib/db.ts`를 한 번씩 불러오고, `globalThis`가 스레드마다 따로 있기 때문이에요(Next.js 16.5.1에서 `threadId`를 찍어 확인, 2026-12-23). `console.log`를 넣은 자리는 기록하지 않았어요. 있을 때도 0이 아니라 2번인 까닭은 확인하지 않았어요.
 - 23쪽의 틀린 비밀번호는 dev를 켠 채 값만 바꾸면 옛 Pool이 남아 그대로 저장돼서, dev를 다시 켠 뒤의 로그와 화면을 썼어요.
 - 로컬 Data API는 키를 검사하지 않아서 키 없이 물어도 `[]`가 와요. 19쪽은 publishable 키를 붙인 요청만 보여 줘요.
 - 28쪽의 Connect 창은 강사 계정에서 2026-12-15에 찍었어요. 프로젝트 ID는 모자이크로 가렸어요.

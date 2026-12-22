@@ -45,18 +45,19 @@
 
 ```
 브라우저 ──▶ Next 서버 (next-cafe) ──▶ Supabase 프로젝트
-                                        ├─ Postgres      pg, DATABASE_URL       114
-                                        ├─ Auth          supabase-js            115
-                                        ├─ Storage       supabase-js            116
-                                        └─ Data API      표마다 주소, 이 과정은 RLS로 닫아 둬요
+                                        ├─ Postgres      pg, DATABASE_URL       2강
+                                        ├─ Auth          supabase-js            3강
+                                        ├─ Storage       supabase-js            4강
+                                        └─ Data API      표마다 주소, 이 과정은 닫아 두고 안 써요
 ```
 
-- Supabase 프로젝트 하나에 Postgres 데이터베이스, 표마다 주소가 생기는 Data API, 가입과 로그인을 맡는 Auth, 파일을 두는 Storage가 같이 켜져요. 늘 켜져 있어서 내 노트북을 꺼도 돼요.
+- Supabase 프로젝트 하나에 Postgres 데이터베이스, 표마다 주소가 생기는 Data API, 가입과 로그인을 맡는 Auth, 파일을 두는 Storage가 같이 켜져요. 내 노트북을 꺼도 켜져 있어요. 무료 플랜은 1주일 쉬면 멈춰요.
 - next-cafe는 셋을 써요. 표는 Next 서버가 `pg`로 Postgres에 바로 붙어 읽고 써요(2강). 로그인(3강)과 사진(4강)은 `supabase-js`가 프로젝트 주소와 publishable 키로 다뤄요.
-- 표마다 RLS를 켜고 정책을 두지 않아요. 그래서 publishable 키로 Data API에 물으면 빈 목록 `[]`이 와요. 브라우저가 표를 바로 읽지 못하게 막고, 누가 무엇을 읽을지는 서버 코드가 가려요.
+- Data API로 표를 읽으려면 두 가지를 차례로 지나야 해요. 먼저 그 역할에 표 권한(`GRANT`)이 있어야 하고, 그다음 RLS 정책이 보여 줄 줄을 골라요. 권한이 없으면 `42501` `permission denied for table menus` 오류가 오고, 권한은 있는데 정책이 없으면 빈 목록 `[]`이 와요.
+- 이 과정은 새 표에 권한이 저절로 붙지 않게 프로젝트를 만들고(실습 2), 표마다 RLS를 켜고 정책을 두지 않아요. 브라우저는 표를 바로 읽지 못하고, 누가 무엇을 읽을지는 서버 코드가 가려요.
 - publishable 키(`sb_publishable_…`)는 브라우저에 보여도 되는 키예요. secret 키(`sb_secret_…`)는 모든 규칙을 건너뛰는 서버 전용 키라서 이 과정에서는 쓰지 않아요. 예전 프로젝트의 anon 키와 service_role 키가 각각 이 둘의 예전 이름이에요.
 
-Connect 창의 연결 문자열(Supabase 문서, 2026-12-14에 읽은 값)
+Connect 창의 연결 문자열(Supabase 문서, 2026-12-23에 읽은 값)
 
 | 이름 | 모양 | 포트 | 인터넷 주소 | 쓰는 곳 |
 | --- | --- | --- | --- | --- |
@@ -75,12 +76,12 @@ Connect 창의 연결 문자열(Supabase 문서, 2026-12-14에 읽은 값)
 
 값을 넣는 일은 Next.js 9강에서 배운 대로 2강과 3강에서 `.env.local`과 `.env.example`에 해요. 오늘은 넣지 않아요.
 
-무료 플랜(supabase.com/pricing, 2026-12-14에 읽은 값)
+무료 플랜(supabase.com/pricing, 2026-12-23 확인)
 
 | 항목 | Free | Pro |
 | --- | --- | --- |
 | 가격 | $0 | 월 $25부터 |
-| 프로젝트 | 2개까지 | 첫 프로젝트 포함, 더 만들면 월 $10부터 |
+| 프로젝트 | 켜 둔 것 2개까지 | 첫 프로젝트 포함, 더 만들면 월 $10부터 |
 | 일시 중지 | 1주일 동안 안 쓰면 멈춰요 | 멈추지 않아요 |
 | 월간 사용자 (MAU) | 50,000명 | 100,000명 |
 | 데이터베이스 | 500MB | 디스크 8GB |
@@ -154,9 +155,10 @@ grep -n "new.jpg" data/menus.ts
 2. New project를 누르고 이름은 `next-cafe`로 적어요.
 3. 지역(Region)은 손님과 가까운 서울 근처를 골라요.
 4. Database password는 Generate로 만들고 따로 적어 둬요. 2강의 `DATABASE_URL`에 들어가요.
-5. Create new project를 누르고 프로젝트 화면이 열릴 때까지 기다려요.
+5. Data access 칸에서 **Grant API access to new tables automatically**의 체크를 풀어요. 켜 두면 새 표를 만들 때마다 Data API로 읽고 쓸 권한이 저절로 붙어요. 이 과정은 표를 서버에서 `pg`로만 읽어서 필요 없고, 화면에도 끄기를 권한다고 적혀 있어요. Enable Data API는 그대로 둬요.
+6. Create new project를 누르고 프로젝트 화면이 열릴 때까지 기다려요.
 
-무료 계정은 프로젝트를 2개까지 만들어요.
+무료로 켜 둘 수 있는 프로젝트는 2개까지예요. 멈춰 둔 프로젝트는 세지 않아요. 이 칸을 켜 둔 채 만든 프로젝트를 이미 쓰고 있어도 괜찮아요. 2강에서 표마다 RLS를 켜서 막아요.
 
 ### 3. 대시보드 둘러보기
 
@@ -226,7 +228,7 @@ curl -s "$URL/auth/v1/health" -H "apikey: $KEY"
 {"version":"v2.199.0","name":"GoTrue","description":"GoTrue is a user registration and authentication API"}
 ```
 
-2강에서 `menus` 표를 만들고 RLS를 켠 뒤 정책을 두지 않으면, 같은 주소가 빈 목록을 돌려줘요.
+2강에서 `menus` 표를 만들면 같은 주소의 대답이 달라져요. 실습 2에서 체크를 푼 프로젝트에는 표 권한이 없어서 `42501`과 `permission denied for table menus`가 든 JSON이 와요. 체크를 켜 둔 프로젝트는 권한이 저절로 붙어서 이 오류가 나지 않아요. 대신 RLS를 켜고 정책을 두지 않았으니 빈 목록이 와요.
 
 ```bash
 curl -s "$URL/rest/v1/menus?select=id,name,price" -H "apikey: $KEY"
@@ -236,7 +238,7 @@ curl -s "$URL/rest/v1/menus?select=id,name,price" -H "apikey: $KEY"
 []
 ```
 
-정상이에요. 이 과정은 브라우저가 표를 바로 읽지 못하게 막아 두고, 표는 서버가 `pg`로 읽어요.
+오류와 빈 목록 모두 정상이에요. 이 과정은 브라우저가 표를 바로 읽지 못하게 막아 두고, 표는 서버가 `pg`로 읽어요.
 
 ### 6. (따라 치지 않아도 돼요) 연결 문자열에서 자주 하는 실수
 
@@ -256,6 +258,8 @@ psql "postgresql://postgres:ab@cd@127.0.0.1:55322/postgres" -c "select 1"
 psql: error: could not translate host name "cd@127.0.0.1" to address: Name or service not known
 ```
 
+리눅스에서 받은 문장이에요. 맥에서는 뒷부분이 `nodename nor servname provided, or not known`으로 나와요.
+
 `@`를 `%40`으로 바꾸면 주소를 제대로 읽어요. 예시 비밀번호라 이번에는 `password authentication failed`가 나오지만, 서버는 찾았다는 뜻이에요. `#`은 `%23`, `/`는 `%2F`로 바꿔요. Generate로 만든 비밀번호는 특수문자가 없어서 이 문제를 피하기 쉬워요.
 
 ## 명령어 요약
@@ -273,10 +277,11 @@ psql: error: could not translate host name "cd@127.0.0.1" to address: Name or se
 
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |
-| 새 프로젝트가 안 만들어져요 | 무료 프로젝트 2개를 다 썼어요 | 안 쓰는 연습 프로젝트를 지워요 |
+| 새 프로젝트가 안 만들어져요 | 켜 둔 무료 프로젝트가 이미 2개예요 | 안 쓰는 프로젝트를 Settings의 General에서 Pause project로 멈춰요. 지우면 표와 데이터도 사라져요 |
 | 프로젝트가 멈춰 있어요 | 무료 프로젝트를 1주일 동안 안 썼어요 | 멈춘 화면에서 Resume project를 눌러요 |
 | `PGRST205` `Could not find the table` | 아직 그 표가 없어요 | 2강에서 표를 만들어요 |
-| publishable 키로 물었더니 `[]` | RLS를 켜고 정책이 없어요 | 정상이에요. 표는 서버가 `pg`로 읽어요 |
+| `42501` `permission denied for table menus` | publishable 키의 역할에 표 권한(`GRANT`)이 없어요 | 정상이에요. 표는 서버가 `pg`로 읽어요 |
+| publishable 키로 물었더니 `[]` | 표 권한은 있고 RLS 정책이 없어요 | 정상이에요. 표는 서버가 `pg`로 읽어요 |
 | `password authentication failed` | 비밀번호 자리를 안 바꿨거나 틀렸어요 | 적어 둔 비밀번호를 넣어요. 잊었다면 데이터베이스 설정에서 새로 만들어요 |
 | `could not translate host name` | 비밀번호의 특수문자를 그대로 넣었어요 | `@`는 `%40`처럼 바꿔요 |
 | Direct 문자열로 붙지 않아요 | 무료 플랜의 Direct는 IPv6만 돼요 | Transaction pooler 문자열을 써요 |
@@ -309,11 +314,13 @@ supabase-intro-slides.pdf    슬라이드 PDF (커밋하지 않아요)
 - 슬라이드 22의 psql 오류는 로컬 데이터베이스(55322번 포트)에 붙여 재현했어요. 클라우드에서는 주소와 포트가 pooler 값으로 바뀌어요.
 - Studio의 SQL Editor는 `demo.js`를 다시 돌릴 때마다 왼쪽의 저장된 쿼리 목록이 한 줄씩 늘어요. 캡처에 목록이 길게 보이면 Studio에서 지우고 다시 찍어요.
 - 키와 데이터베이스 비밀번호는 로컬 기본값이라도 `term.json`과 화면에 넣지 않아요. `terminal.py`와 `demo.js`가 `sb_publishable_`, `sb_secret_` 앞부분만 남기고 가려요.
-- 연결 문자열 표의 주소, 포트, IPv4와 IPv6, 사용자 이름 모양은 Supabase 문서(Connect to your database, 2026-12-14)를 옮겼어요. Transaction pooler는 prepared statement를 지원하지 않아요. `pg`는 쿼리에 이름을 붙이지 않으면 prepared statement를 만들지 않는다고 설명했지만, 클라우드 Transaction pooler에서 next-cafe를 직접 실행해 확인하지는 않았어요.
-- 요금과 한도는 supabase.com/pricing을 2026-12-14에 읽은 값이에요.
+- 연결 문자열 표의 주소, 포트, IPv4와 IPv6, 사용자 이름 모양은 Supabase 문서(Connect to your database, 2026-12-23)를 옮겼어요. Transaction pooler는 prepared statement를 지원하지 않아요. `pg`는 쿼리에 이름을 붙이지 않으면 prepared statement를 만들지 않는다고 설명했지만, 클라우드 Transaction pooler에서 next-cafe를 직접 실행해 확인하지는 않았어요.
+- 요금과 한도는 supabase.com/pricing을 2026-12-23에 다시 확인했어요. 멈춘 프로젝트를 2개에 세지 않는다는 내용은 Supabase 문서(Billing FAQ, 2026-12-23 확인)에 있어요.
 - 6쪽과 18쪽의 클라우드 화면은 강사 계정에서 2026-12-15에 찍었어요. 조직 이름과 프로젝트 ID는 모자이크로 가렸어요. 18쪽은 Connect 창의 Connection Method 칸만 잘라 썼어요.
 - 21쪽의 클라우드 화면 두 장도 강사 계정에서 2026-12-16에 찍었어요. 위는 일시 중지된 프로젝트 화면(`cloud-paused.png`, 안내 칸만 잘라 씀), 아래는 Settings > General의 Project availability(`cloud-pause-settings.png`)예요. 조직 이름, 프로젝트 이름, 멤버 이메일은 모자이크로 가렸어요. 1주일 쉬어 저절로 멈춘 프로젝트도 같은 화면인지는 확인하지 못했어요.
 - 이제 회색 점선 칸은 없어요. 다른 캡처를 바꿀 때는 `tools/out/shots/`에 같은 이름으로 넣고 `gen.py`를 다시 실행해요.
+- 새 표에 권한을 저절로 주는 칸은 이름이 두 가지예요. New project 화면(2026-12-15)에는 Grant API access to new tables automatically, Supabase 문서와 공지에는 Automatically expose new tables로 적혀 있어요. 공지(github.com/orgs/supabase/discussions/45329, 2026-12-22 확인)는 새 프로젝트는 2026-05-30부터, 모든 프로젝트는 2026-10-30부터 새 표에 권한을 저절로 주지 않는다고 해요. 그런데 2026-12-15 강사 화면에서는 칸이 켜져 있었어요. 수업 전에 지금 기본값을 확인해요.
+- 5번 실습과 슬라이드 12, 19의 `[]`와 4줄은 새 표에 권한을 저절로 주는 로컬 Supabase에서 받은 출력이에요. 권한이 없을 때의 `42501`은 Supabase 문서(Securing your API, 2026-12-22 확인)의 응답과 PGlite로 `set role anon`을 해서 확인했고, 클라우드 프로젝트에서는 돌려 보지 않았어요.
 - 클라우드 화면의 이름은 New project의 Region, Connect 창의 Direct connection, Transaction pooler, Session pooler, 멈춘 프로젝트의 Resume project, Settings의 Pause project로 확인했어요.
 
 다시 만들기(이 챕터 폴더에서):

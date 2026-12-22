@@ -5,27 +5,36 @@
       "questions": [
         {
           "id": "w1",
-          "q": "Next.js 19강의 장바구니로 두 사람이 모두 이름 칸에 `민수`를 적고 주문했어요. 무엇이 문제인가요?",
+          "q": "Next.js 19강의 장바구니에서 첫 손님은 이름 칸에 `지우`, 다음 손님은 `지우 `(끝에 빈칸)라고 적었어요. 주문한 사람을 이름으로 찾는 화면을 만들면 무엇이 문제인가요?",
           "choices": [
-            "두 번째 주문이 첫 주문을 덮어써요",
-            "장바구니가 이름만 받아서 누가 주문했는지 가릴 수 없어요",
-            "같은 이름은 주문이 막혀요"
+            "빈칸 때문에 두 번째 주문이 저장되지 않아요",
+            "같은 이름이면 두 손님의 주문이 섞여 보여요",
+            "두 번째 주문이 첫 주문을 덮어써요"
           ],
           "answer": 1,
-          "explain": "이름이 같으면 주문한 사람을 구분하지 못해요. 그래서 로그인한 사람으로 주문을 받고 내 주문만 보여 줘요.",
+          "notes": [
+            "`trim()`이 앞뒤 빈칸을 지우고 그대로 저장해요. 주문은 막히지 않아요.",
+            "",
+            "주문마다 번호가 달라서 덮어쓰지 않아요. 둘 다 `orders.json`에 남아요."
+          ],
+          "explain": "빈칸을 지우면 두 이름이 똑같이 `지우`예요. 이름은 겹칠 수 있어서, 누가 주문했는지는 로그인한 사람의 번호로 가려요.",
           "page": 3
         },
         {
           "id": "w2",
-          "q": "3강에서 로그인과 주문 표는 각각 무엇이 맡나요?",
+          "q": "로그인한 사람의 주문 개수를 세는 함수를 새로 만들려고 해요. 이 과정의 나눔대로라면 무엇으로 표를 읽나요?",
           "choices": [
-            "둘 다 supabase-js가 publishable 키로 맡아요",
-            "둘 다 서버의 `pg`가 `DATABASE_URL`로 맡아요",
-            "로그인은 supabase-js(publishable 키), 주문 표는 서버의 `pg`(`DATABASE_URL`)가 맡아요",
-            "로그인은 `pg`, 주문 표는 supabase-js가 맡아요"
+            "`supabase-js`와 publishable 키",
+            "`supabase-js`와 secret 키",
+            "서버의 `pg`와 `DATABASE_URL`"
           ],
           "answer": 2,
-          "explain": "누구인지는 Auth가 알려 주고, 그 사람 줄만 고르는 일은 서버 코드가 `pg`로 해요.",
+          "notes": [
+            "`supabase-js`는 로그인에만 써요. 이 키로는 `orders`를 읽지 못해요.",
+            "secret 키는 RLS를 건너뛰는 값이라 이 과정에서는 어디에도 넣지 않아요.",
+            ""
+          ],
+          "explain": "지금 누구인지는 `getClaims`가 알려 주고, 그 사람의 줄을 고르고 세는 일은 서버 코드가 `pg`로 해요.",
           "page": 5
         }
       ]
@@ -35,39 +44,54 @@
       "questions": [
         {
           "id": "m1",
-          "q": "`.env.local`의 세 값 가운데 서버만 읽어야 해서 `NEXT_PUBLIC_` 없이 두는 것은 무엇인가요?",
+          "q": "동료가 `.env.local`의 이름을 `NEXT_PUBLIC_DATABASE_URL`로 바꾸고, 브라우저에서 도는 `CartList.tsx`에서 이 값을 읽었어요. 가장 먼저 무엇을 해야 하나요?",
           "choices": [
-            "`DATABASE_URL`",
-            "프로젝트 주소",
-            "publishable 키"
+            "이름을 되돌리고 데이터베이스 비밀번호를 바꿔요",
+            "publishable 키를 새로 만들어요",
+            "`.env.example`에도 같은 이름을 적어요"
           ],
           "answer": 0,
-          "explain": "`DATABASE_URL`은 `postgres` 계정으로 모든 표를 읽고 쓰는 값이라 서버만 읽어요. 프로젝트 주소와 publishable 키는 브라우저에 실려도 돼요.",
+          "notes": [
+            "",
+            "새어 나간 것은 연결 문자열이에요. publishable 키는 원래 브라우저에 보여도 되는 값이에요.",
+            "이름을 맞추면 다른 사람도 비밀번호를 브라우저에 싣게 돼요."
+          ],
+          "explain": "`NEXT_PUBLIC_`이 붙은 값은 브라우저가 받는 파일에 들어가요. 연결 문자열에는 모든 표를 읽고 쓰는 비밀번호가 있어서, 한 번 나갔으면 비밀번호부터 바꿔요.",
           "page": 8
         },
         {
           "id": "m2",
-          "q": "로그인하지 않고 `curl -si http://localhost:3000/my-orders | head -2`를 쳤더니 아래처럼 나왔어요. 누가 돌려보냈나요?",
+          "q": "`/cart`도 로그인해야 열리게 하고 싶어요. 로그인하지 않은 사람을 페이지가 그려지기 전에 `/login`으로 보내려면 어디를 고치나요?",
           "code": "HTTP/1.1 307 Temporary Redirect\nlocation: /login",
           "choices": [
-            "`app/my-orders/page.tsx`가 그린 뒤 돌려보냈어요",
-            "맨 위 `proxy.ts`가 부른 `updateSession`이 `getClaims`로 확인하고, 페이지를 그리기 전에 돌려보냈어요",
-            "Supabase Auth 서버가 돌려보냈어요"
+            "`lib/supabase/proxy.ts`에서 주소를 보는 `if`",
+            "`components/LoginForm.tsx`의 `formAction`",
+            "`app/login/actions.ts`의 `redirect`"
           ],
-          "answer": 1,
-          "explain": "`lib/supabase/proxy.ts`의 `updateSession`이 로그인 안 한 채 `/my-orders`로 오면 `/login`으로 보내요. 페이지보다 먼저 돌아요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "로그인 화면의 버튼이 어떤 Action을 부를지 정하는 곳이에요. `/cart`로 온 요청은 지나가지 않아요.",
+            "로그인에 성공한 뒤에 어디로 갈지 정하는 줄이에요."
+          ],
+          "explain": "맨 위 `proxy.ts`가 요청마다 `updateSession`을 불러요. 그 안의 `if`가 주소와 로그인 여부를 보고 페이지보다 먼저 돌려보내요.",
           "page": 11
         },
         {
           "id": "m3",
-          "q": "`LoginForm`은 폼이 하나인데 로그인과 가입하기가 다른 Action을 불러요. 어떻게 나눴나요?",
+          "q": "`LoginForm`에 비밀번호 없이 들어오는 `둘러보기` 버튼을 더하고, `guest`라는 Server Action을 부르게 하려고 해요. 어떻게 달까요?",
           "choices": [
-            "`<form action>`에 두 함수를 쉼표로 적었어요",
-            "버튼마다 `formAction`을 달아서, 로그인은 `signIn`, 가입하기는 `signUp`을 불러요",
-            "`signIn` 안에서 가입 여부를 보고 `signUp`을 불러요"
+            "`<form>`의 `action`을 `guest`로 바꿔요",
+            "새 버튼에 `formAction`으로 달아요",
+            "`signIn` 안에서 `guest`를 불러요"
           ],
           "answer": 1,
-          "explain": "`useActionState`를 두 번 쓰고, 버튼마다 `formAction={inAction}`, `formAction={upAction}`을 달았어요.",
+          "notes": [
+            "폼 전체의 기본 Action이 바뀌어요. 버튼마다 다른 Action을 부르려는 목적과 달라요.",
+            "",
+            "로그인 버튼을 눌러도 `guest`가 함께 돌아요. 어느 버튼을 눌렀는지 가리지 못해요."
+          ],
+          "explain": "폼이 하나여도 버튼마다 `formAction`을 달면 누른 버튼의 Action만 돌아요. 로그인과 가입하기도 이렇게 나눴어요.",
           "page": 13
         }
       ]
@@ -77,39 +101,55 @@
       "questions": [
         {
           "id": "d1",
-          "q": "서버에서 지금 로그인한 사람을 확인할 때 `getSession` 대신 `getClaims`를 쓰는 까닭은 무엇인가요?",
+          "q": "쿠키에 든 토큰의 `email`을 누군가 `boss@example.com`으로 고쳐서 보냈어요. 서명은 고치지 못했어요. 서버의 `getClaims`와 `getSession`은 각각 어떻게 하나요?",
           "choices": [
-            "`getClaims`가 더 빨라서요",
-            "`getSession`은 로그아웃을 못 해서요",
-            "`getClaims`는 토큰 서명을 확인하고, `getSession`은 쿠키에 적힌 값을 그대로 믿어서요"
+            "둘 다 `boss@example.com`이라고 알려 줘요",
+            "`getClaims`만 거절하고 `getSession`은 그대로 믿어요",
+            "`getSession`만 거절하고 `getClaims`는 그대로 믿어요"
           ],
-          "answer": 2,
-          "explain": "쿠키 값을 바꿔도 `getSession`은 그대로 믿어요. `getClaims`는 서명이 안 맞으면 로그인 안 한 사람으로 봐요.",
+          "answer": 1,
+          "notes": [
+            "`getClaims`는 서명을 확인해요. 고친 토큰은 서명이 맞지 않아요.",
+            "",
+            "반대예요. 서명을 확인하지 않는 쪽이 `getSession`이에요."
+          ],
+          "explain": "`getSession`은 쿠키에 적힌 값을 그대로 돌려줘요. 그래서 서버에서 사람을 확인할 때는 서명까지 보는 `getClaims`를 써요.",
           "page": 17
         },
         {
           "id": "d2",
-          "q": "a와 b가 둘 다 이름을 `민수`로 주문했는데 각자의 `/my-orders`에는 자기 주문만 보여요. 무엇이 이걸 가르나요?",
+          "q": "`getMyOrders`의 SQL에서 실수로 `where user_id = $1`을 지웠어요. `orders`에는 RLS가 켜져 있고 정책은 없어요. a가 `/my-orders`를 열면 무엇이 보이나요?",
           "choices": [
-            "RLS 정책이 `user_id`별로 막아 줘요",
-            "`/my-orders`가 `getClaims`의 `sub`로 `getMyOrders`를 부르고, SQL의 `where user_id = $1`이 그 사람 줄만 골라요",
-            "이름 칸 `customer`와 이메일을 함께 비교해요"
+            "RLS가 막아서 아무 주문도 안 보여요",
+            "RLS가 걸러서 a의 주문만 보여요",
+            "a와 b의 주문이 모두 보여요"
           ],
-          "answer": 1,
-          "explain": "`pg`는 `postgres` 계정이라 RLS를 건너뛰어요. 그래서 `sub`로 `where`를 거는 서버 코드가 권한을 지켜요.",
+          "answer": 2,
+          "notes": [
+            "`pg`는 `postgres` 역할로 붙어서 RLS를 거치지 않아요. 막히는 쪽은 publishable 키로 부른 Data API예요.",
+            "줄을 고르던 것은 RLS가 아니라 SQL의 `where`였어요. 그 줄을 지웠어요.",
+            ""
+          ],
+          "explain": "서버의 `pg`는 모든 줄을 읽을 수 있어요. 누구의 줄을 보여 줄지는 서버 코드의 `where user_id = $1`이 정해요.",
           "page": 22
         },
         {
           "id": "d3",
-          "q": "publishable 키에 a의 토큰까지 실어 Data API로 `orders`를 읽으면 무엇이 오나요?",
+          "q": "1강에서 Grant API access 칸의 체크를 풀고 만든 프로젝트예요. publishable 키에 a의 토큰까지 실어 Data API로 `orders`를 읽으면 무엇이 오나요?",
           "choices": [
-            "a의 주문 한 줄",
-            "a와 b의 주문 두 줄",
-            "`HTTP/1.1 200 OK`와 빈 배열 `[]`",
-            "`HTTP/1.1 401 Unauthorized`"
+            "a의 주문만 담긴 배열",
+            "빈 배열 `[]`",
+            "`permission denied for table orders`",
+            "`new row violates row-level security policy`"
           ],
           "answer": 2,
-          "explain": "RLS를 켜고 정책을 두지 않아서 토큰을 실어도 읽을 수 있는 줄이 없어요. 넣으려 하면 `403`과 `new row violates row-level security policy`가 와요.",
+          "notes": [
+            "내 줄만 보여 주는 정책을 만든 적이 없어요. 그 전에 표 권한도 없어요.",
+            "표 권한이 있고 정책만 없을 때 오는 답이에요. 이 프로젝트는 표 권한부터 없어요.",
+            "",
+            "표 권한이 있을 때, 정책 없이 줄을 넣으면 나는 오류예요."
+          ],
+          "explain": "Postgres는 표 권한을 먼저 보고, 권한이 있을 때만 RLS로 줄을 골라요. 로그인한 토큰을 실어도 표 권한이 생기지는 않아요.",
           "page": 24
         }
       ]
@@ -119,26 +159,36 @@
       "questions": [
         {
           "id": "c1",
-          "q": "장바구니 폼에 숨은 칸 `user_id`를 두고 서버가 그 값으로 주문을 넣으면 어떤 일이 생기나요?",
+          "q": "장바구니 폼에 숨은 칸 `total`을 두고, 서버가 폼에서 받은 합계를 그대로 저장하게 바꿨어요. 어떤 일이 생길 수 있나요?",
           "choices": [
-            "a로 로그인한 채 DevTools에서 값을 b의 id로 바꾸면 b의 주문으로 들어가요",
-            "서버가 값을 검사해서 다른 id면 막아 줘요",
-            "숨은 칸은 브라우저가 바꿀 수 없어서 문제없어요"
+            "값을 0으로 바꿔 보내면 0원에 주문돼요",
+            "서버가 메뉴 가격과 달라서 저장을 거절해요",
+            "숨은 칸이라 손님은 값을 바꾸지 못해요"
           ],
           "answer": 0,
-          "explain": "폼 값은 브라우저가 보낸 것이라 바꾼 그대로 들어가요. 주문한 사람은 쿠키의 서명된 토큰에서 `getClaims`로 꺼내요.",
+          "notes": [
+            "",
+            "폼에서 받은 값을 그대로 저장하면 메뉴 가격과 견주는 코드가 없어요.",
+            "숨은 칸은 화면에서만 안 보여요. 개발자 도구로 누구나 바꿀 수 있어요."
+          ],
+          "explain": "`user_id`와 같은 문제예요. 폼에서 온 값은 브라우저가 마음대로 정해요. 사람은 토큰에서, 가격은 서버가 읽은 메뉴에서 가져와요.",
           "page": 27
         },
         {
           "id": "c2",
-          "q": "3강을 마치면 `/orders`와 `/admin`, 주문 API의 `GET`은 누가 쓸 수 있나요?",
+          "q": "방금 가입한 손님 c가 터미널에서 자기 쿠키를 실어 `DELETE /api/orders/1`을 보냈어요. 3강을 마친 앱은 무엇을 돌려주나요?",
           "choices": [
-            "누구나",
-            "로그인한 사람이면 누구나",
-            "`ADMIN_USER_ID`에 적은 사장님만"
+            "`200`과 함께 주문이 지워져요",
+            "`401`과 `로그인해 주세요`",
+            "`403`과 `사장님만 할 수 있어요`"
           ],
           "answer": 2,
-          "explain": "방금 가입한 손님도 로그인한 사람이에요. 그래서 로그인했는지만 보지 않고, `isAdmin`이 토큰의 `sub`를 `ADMIN_USER_ID`와 견줘요. 로그인하지 않으면 401, 손님이면 403이 와요.",
+          "notes": [
+            "로그인했는지만 보면 이렇게 돼요. 이 앱은 사장님인지까지 봐요.",
+            "쿠키가 없을 때 오는 답이에요. c는 로그인한 사람이에요.",
+            ""
+          ],
+          "explain": "`denyUnlessAdmin`이 토큰의 `sub`를 `ADMIN_USER_ID`와 견줘요. 로그인은 했지만 사장님이 아니면 403이에요.",
           "page": 26
         }
       ]
@@ -148,38 +198,54 @@
       "questions": [
         {
           "id": "e1",
-          "q": "`lib/supabase/server.ts`에서 `await connection();` 줄을 지우고 로그인해서 `/my-orders`를 열었어요. 어떤 오류가 나나요?",
+          "q": "`/my-orders`를 열면 ``unstable value `Date.now()` while prerendering`` 오류가 나요. `lib/supabase/server.ts`에서 무엇부터 확인하나요?",
           "choices": [
-            "prerendering 중에 `Date.now()` 값을 만났다는 Next.js 오류",
-            "`Your project's URL and Key are required to create a Supabase client!`",
-            "`Invalid login credentials`"
+            "맨 앞에 `await connection()`이 있는지",
+            "`setAll`이 `try`와 `catch`로 싸여 있는지",
+            "Supabase 주소와 publishable 키 이름이 맞는지"
           ],
           "answer": 0,
-          "explain": "로그인 정보는 요청마다 달라요. 미리 그려 두지 말고 요청 때 만들라고 `createClient` 맨 앞에서 `connection()`을 불러요.",
+          "notes": [
+            "",
+            "서버 컴포넌트에서 쿠키를 못 써서 넣은 줄이에요. 미리 그리는 것과는 상관없어요.",
+            "값이 없으면 `Your project's URL and Key are required`로 시작하는 오류가 나요."
+          ],
+          "explain": "로그인 정보는 요청마다 달라요. `connection()`을 먼저 불러야 Next가 미리 그려 두지 않고 요청이 올 때 만들어요.",
           "page": 30
         },
         {
           "id": "e2",
-          "q": "로그인하지 않았는데 `/my-orders`가 `200`으로 열리고, dev 로그에 `proxy.ts` 시간이 찍히지 않아요. 무엇을 고치나요?",
+          "q": "`/my-orders`를 여는 요청의 dev 로그가 아래처럼 찍혀요. 로그인하지 않았는데 `200`이에요. 무엇이 잘못됐나요?",
+          "code": " GET /my-orders 200 in 94ms (next.js: 16ms, application-code: 79ms)",
           "choices": [
-            "`proxy.ts`의 `matcher`에서 `/my-orders`를 빼요",
-            "`app` 안에 둔 `proxy.ts`를 프로젝트 맨 위, `package.json` 옆으로 옮겨요",
-            "`getClaims`를 `getSession`으로 바꿔요"
+            "`.env.local`에 `ADMIN_USER_ID`가 없어요",
+            "`matcher`가 `/my-orders`를 두 번 불러요",
+            "`proxy.ts`를 `app` 폴더 안에 뒀어요"
           ],
-          "answer": 1,
-          "explain": "`proxy.ts`는 맨 위에 있어야 요청마다 돌아요. 로그에 `proxy.ts` 시간이 찍히는지 보면 알 수 있어요.",
+          "answer": 2,
+          "notes": [
+            "사장님을 확인할 때 쓰는 값이에요. 없어도 `/my-orders`는 로그인한 사람만 열어요.",
+            "`matcher`는 어떤 요청에서 돌지 고를 뿐이에요. 로그에는 `proxy.ts`가 아예 없어요.",
+            ""
+          ],
+          "explain": "괄호 안에 `proxy.ts` 시간이 없으면 proxy가 돌지 않은 거예요. 프로젝트 맨 위, `package.json` 옆으로 옮겨요.",
           "page": 31
         },
         {
           "id": "e3",
-          "q": "`.env.local`에서 `NEXT_PUBLIC_SUPABASE` 두 줄이 빠지자 로그인과 상관없는 `/menu`까지 500이 나요. 왜 그런가요?",
+          "q": "팀원이 `.env.local`에 `NEXT_PUBLIC_SUPABASE_KEY=sb_publishable_…`라고 적었더니 로그인과 상관없는 `/about`까지 500이 나요. 왜 그런가요?",
           "choices": [
-            "`/menu`도 로그인해야 열리게 바뀌어서요",
-            "`DATABASE_URL`까지 같이 지워져서요",
-            "`proxy.ts`가 모든 요청에서 Supabase를 만드는데, 그때 두 값이 없어 오류가 나서요"
+            "publishable 키는 `/about`에서 못 쓰는 값이에요",
+            "코드가 찾는 이름과 달라서 proxy가 멈춰요",
+            "`NEXT_PUBLIC_`이 붙어서 서버가 값을 못 읽어요"
           ],
-          "answer": 2,
-          "explain": "`updateSession`의 `createServerClient`가 값이 없다며 멈춰요. 이름 오타도 같으니 `.env.example`에서 이름을 복사해 와요.",
+          "answer": 1,
+          "notes": [
+            "키 값은 맞아요. 페이지마다 쓸 수 있는 키가 따로 있지 않아요.",
+            "",
+            "`NEXT_PUBLIC_` 값은 서버에서도 읽어요. 브라우저에도 보인다는 점만 달라요."
+          ],
+          "explain": "코드는 `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`를 읽어요. proxy는 모든 페이지 앞에서 돌아서, 값이 없으면 어느 페이지든 500이에요.",
           "page": 32
         }
       ]
@@ -189,39 +255,53 @@
       "questions": [
         {
           "id": "r1",
-          "q": "Confirm email을 켠 프로젝트에서 가입하기를 눌렀더니 `메일함에서 확인 링크를 눌러 주세요`가 떴어요. 이 문구는 언제 나오나요?",
+          "q": "Confirm email을 켠 프로젝트에서 가입하기를 눌렀더니 `signUp`이 오류 없이 끝났는데 `data.session`이 비어 있어요. 이 사람은 지금 어떤 상태인가요?",
           "choices": [
-            "`signUp`은 성공했지만 `data.session`이 없을 때, 즉 메일 확인이 남았을 때예요",
-            "비밀번호가 6자보다 짧을 때예요",
-            "이미 가입한 이메일일 때예요"
+            "메일의 확인 링크를 아직 누르지 않았어요",
+            "비밀번호가 짧아서 가입이 거절됐어요",
+            "로그인까지 끝나 바로 주문할 수 있어요"
           ],
           "answer": 0,
-          "explain": "메일 확인이 켜져 있으면 가입 직후 세션이 없어요. 메일의 링크를 누른 뒤 다시 로그인하면 들어가요.",
+          "notes": [
+            "",
+            "거절되면 `error`에 까닭이 담겨 와요. 여기서는 오류가 없었어요.",
+            "로그인됐다면 `data.session`에 토큰이 들어 있어요."
+          ],
+          "explain": "가입은 됐지만 세션이 없으니 로그인한 상태가 아니에요. 메일의 링크를 누른 뒤에 로그인해요.",
           "page": 33
         },
         {
           "id": "r2",
-          "q": "클라우드 프로젝트에서 Confirm email을 켠 채 `a@example.com`으로 가입했더니 `Email address not authorized.`가 나와요. 수업에서는 어떻게 하나요?",
+          "q": "수업이 끝나고 진짜 손님을 받으려고 Confirm email을 다시 켰어요. 손님 메일로 확인 링크를 보내려면 무엇이 더 필요한가요?",
           "choices": [
-            "secret 키를 `.env.local`에 넣어요",
-            "Supabase 기본 메일은 프로젝트 팀원 주소로만 보내니, 수업에서는 Confirm email을 꺼요",
-            "한 시간 기다렸다가 다시 가입해요"
+            "손님마다 Supabase 프로젝트 팀원으로 초대해요",
+            "메일을 보내 줄 서비스(SMTP)를 연결해요",
+            "`.env.local`에 secret 키를 더해요"
           ],
           "answer": 1,
-          "explain": "기본 메일 발송은 팀원 주소로만, 한 시간에 2통까지예요. 실제 서비스는 메일 서비스(SMTP)를 따로 연결해요.",
+          "notes": [
+            "팀원이 되면 대시보드까지 열려요. 손님에게 줄 권한이 아니에요.",
+            "",
+            "secret 키는 RLS를 건너뛰는 값이에요. 메일 발송과는 상관없어요."
+          ],
+          "explain": "Supabase의 기본 메일은 프로젝트 팀원 주소로만, 한 시간에 2통까지 보내요. 실제 서비스는 메일 서비스를 따로 연결해요.",
           "page": 34
         },
         {
           "id": "r3",
-          "q": "Vercel에 배포할 때 환경 변수로 넣지 않는 것은 무엇인가요?",
+          "q": "Vercel에 배포했더니 a로 로그인해도 `/admin`에서 `/my-orders`로 돌아가요. 다른 화면은 잘 열려요. 환경 변수에서 무엇을 확인하나요?",
           "choices": [
-            "`NEXT_PUBLIC_SUPABASE_URL`",
-            "`NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`",
-            "`DATABASE_URL`",
-            "secret 키"
+            "`DATABASE_URL`에 비밀번호가 들어 있는지",
+            "`NEXT_PUBLIC_SUPABASE_URL`이 있는지",
+            "`ADMIN_USER_ID`가 a의 `id`와 같은지"
           ],
-          "answer": 3,
-          "explain": "secret 키는 넣지 않아요. `NEXT_PUBLIC_` 값은 빌드할 때 들어가니 넣은 뒤 Redeploy해요.",
+          "answer": 2,
+          "notes": [
+            "이 값이 틀리면 메뉴와 주문을 읽는 화면이 모두 열리지 않아요.",
+            "이 값이 없으면 모든 페이지가 500이에요.",
+            ""
+          ],
+          "explain": "로그인은 됐는데 사장님으로 알아보지 못한 거예요. 값을 고친 뒤에는 Redeploy해요.",
           "page": 35
         }
       ]
