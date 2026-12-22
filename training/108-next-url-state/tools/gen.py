@@ -5,7 +5,7 @@ menus because the page never reads it. The big picture: the address carries the 
 searchParams and draws the filtered list; the browser's MenuFilter only changes the address (router.replace). Part 2 is
 the smallest page that filters, part 3 reads it piece by piece (the three shapes of a value, the Promise, sort, q and
 sort together, the HTML that already holds the result). Part 4 builds MenuFilter (three hooks, URLSearchParams,
-router.replace and its dev log, push against replace on the back button, defaultValue, Link). Part 5 is the build table
+router.replace and its dev log, push against replace on the back button, defaultValue and following the address, Link). Part 5 is the build table
 (○ to ◐), loading.tsx first and the menus after it, getMenus still cached. Part 6 compares, part 7 shows the traps, part 8
 copies an address into a new tab and sends Hangul with curl.
 
