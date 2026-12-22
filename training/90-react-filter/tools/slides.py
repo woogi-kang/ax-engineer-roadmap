@@ -494,9 +494,9 @@ CMP = [("조건 두 개", 'menus.filter((m) => m.price <= 5000 && !m.soldOut)', 
        ("이름에 글자", 'menus.filter((m) => m.name.includes("라"))', 'df[df["name"].str.contains("라")]', "SELECT * FROM menus\nWHERE name LIKE '%라%';")]
 cx0 = [96, 700, 1250]
 CW = [580, 520, 574]
-heads = [("JavaScript", FN, "70·75·90"), ("pandas", DATA, "45"), ("SQL", SHOWN, "36")]
+heads = [("JavaScript", FN, "자바스크립트 5·6강, React 11강"), ("pandas", DATA, "데이터 분석 1강"), ("SQL", SHOWN, "SQL 1강")]
 for k, (nm, col, ch) in enumerate(heads):
-    o.append(p(f"position:absolute;left:{cx0[k]}px;top:190px;white-space:nowrap;font-size:32px;font-weight:900;color:{col}", f"{nm}  <span style='font-size:22px;font-weight:700;color:{GRAY}'>{ch}챕터</span>", fade(1)))
+    o.append(p(f"position:absolute;left:{cx0[k]}px;top:190px;white-space:nowrap;font-size:32px;font-weight:900;color:{col}", f"{nm}  <span style='font-size:22px;font-weight:700;color:{GRAY}'>{ch}</span>", fade(1)))
 for r, row in enumerate(CMP):
     yy = 310 + r * 290
     o.append(p(f"position:absolute;left:96px;top:{yy - 24}px;font-size:26px;font-weight:700;color:{GRAY}", row[0], fade(r + 1)))
@@ -505,7 +505,7 @@ for r, row in enumerate(CMP):
         o.append(f'<div{fade(r + 1)} style="position:absolute;left:{cx0[k]}px;top:{yy + 30}px;width:{w_}px;height:200px;box-sizing:border-box;border-radius:14px;background:#FFFFFF;border:3px solid {heads[k][1]};padding:22px 24px;overflow:hidden">'
                  + p(f"font-family:{MONO};font-size:{[24, 24, 24][k]}px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;color:{INK}", e(row[k + 1])) + '</div>')
 o.append(tag(96, 900, "도구는 달라도 조건에 true인 줄만 남긴다는 생각은 같아요", INK, 3, 30, lead=False))
-W("compare", o, "도구는 달라도 하는 일이 같아요. 자바스크립트의 filter는 칸마다 조건을 물어서 true인 칸만 남겨요. pandas에서 df에 조건을 넣어 고르는 것도 같고, SQL의 WHERE도 같아요. 조건 두 개를 이을 때 자바스크립트는 &&, pandas는 괄호를 씌운 &, SQL은 AND를 써요. 이름에 글자가 들어 있는지 볼 때는 includes, str.contains, LIKE를 써요. 코드는 각 챕터에서 배운 모양을 나란히 적은 것이고, 이 장에서는 실행하지 않았어요.")
+W("compare", o, "도구는 달라도 하는 일이 같아요. 자바스크립트의 filter는 칸마다 조건을 물어서 true인 칸만 남겨요. pandas에서 df에 조건을 넣어 고르는 것도 같고, SQL의 WHERE도 같아요. 조건 두 개를 이을 때 자바스크립트는 &&, pandas는 괄호를 씌운 &, SQL은 AND를 써요. 이름에 글자가 들어 있는지 볼 때는 includes, str.contains, LIKE를 써요. 코드는 각 강의에서 배운 모양을 나란히 적은 것이고, 이 장에서는 실행하지 않았어요.")
 
 # =====================================================================================================================
 # Part 5

@@ -228,7 +228,7 @@ o.append(f'<div{STAGGER(1, 70)} style="position:absolute;left:96px;top:200px;wid
 o.append(f'<div{rise(2)} style="position:absolute;left:96px;top:760px;width:1728px;height:160px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:2px solid {LINE};display:flex;flex-direction:row;align-items:center;gap:28px;padding:0 36px">'
          + p(f"font-size:28px;font-weight:700;color:{RC};white-space:nowrap", "7~10강 한 줄로")
          + p(f"font-size:28px;line-height:1.45;color:{INK}", "props로 값을 넘기고(7강), map으로 여러 장 그리고(8강), useState로 바뀌는 값을 두고(9강), 함수를 넘겨 자식이 부모의 값을 바꾸게 해요(10강).") + '</div>')
-W("recap", o, "오늘 배운 것을 언제 쓰는지로 정리해요. 여러 컴포넌트가 같은 값을 보면 가장 가까운 부모에 state를 둬요. 자식이 그 값을 바꾸고 싶으면 부모가 바꾸는 함수를 props로 넘겨요. 사이에 MenuList 같은 컴포넌트가 있으면 받은 함수를 그대로 한 번 더 넘겨요. 자식은 타입에 함수 모양을 적고, 버튼에 붙여서 불러요. 값 없이 알릴 때는 이름만 붙이고, 번호를 들고 알릴 때는 화살표 함수로 감싸요. 7강부터 10강까지를 한 줄로 이으면 아래 칸과 같아요. 서버에서 메뉴를 받아 오는 일은 아직 배우지 않았어요. 수업에서 배우면 이 카페 앱에 이어서 붙여요.")
+W("recap", o, "오늘 배운 것을 언제 쓰는지로 정리해요. 여러 컴포넌트가 같은 값을 보면 가장 가까운 부모에 state를 둬요. 자식이 그 값을 바꾸고 싶으면 부모가 바꾸는 함수를 props로 넘겨요. 사이에 MenuList 같은 컴포넌트가 있으면 받은 함수를 그대로 한 번 더 넘겨요. 자식은 타입에 함수 모양을 적고, 버튼에 붙여서 불러요. 값 없이 알릴 때는 이름만 붙이고, 번호를 들고 알릴 때는 화살표 함수로 감싸요. 7강부터 10강까지를 한 줄로 이으면 아래 칸과 같아요. 서버에서 메뉴를 받아 오는 일은 13강에서 이 카페 앱에 이어서 붙여요.")
 
 o = [sec("cheatsheet", bg="#FFFFFF")] + head("한 장 요약", "부모 함수를 자식에서 부를 때 쓰는 줄")
 CA = [("부모: state", "const [cart, setCart] = useState<Menu[]>([]);"), ("부모: 바꾸는 함수", "function handleAdd(id: number) {\n  setCart([...cart, menu]);\n}"),

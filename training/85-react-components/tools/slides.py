@@ -113,7 +113,7 @@ for k in range(3):
     o.append(node(x, 700, 270, 84, "OrderButton", BTN, 3, fs=24) if k == 0 else p(f"position:absolute;left:{x}px;top:700px;width:270px;height:84px;box-sizing:border-box;border-radius:14px;border:4px dashed {BTN};font-family:{MONO};font-size:24px;font-weight:700;color:{BTN};line-height:76px;padding-left:24px;white-space:nowrap", "&lt;OrderButton /&gt;", rise(3)))
 o.append(tag(TX + 1000 - 560 + 180, 742 - 120, "한 번 만들고 세 번 써요", BTN, 3, 26, lead=False))
 o.append(tag(TX, 960, "컴포넌트는 화면 조각 하나를 돌려주는 함수예요", INK, 5, 30, lead=False))
-W("big", o, "왼쪽은 오늘 끝에 만들 화면이에요. 모양은 지금과 같아요. 이 화면을 이름 붙은 조각으로 나눠 봐요. 맨 위 머리말은 Header, 카드 세 장이 든 메뉴 목록은 MenuList, 아래 가게 정보는 Footer예요. 담기 버튼은 OrderButton이라는 조각 하나를 만들어 카드마다 써요. 맨 위의 App이 이 조각들을 모아 한 화면을 만들어요. React에서는 이렇게 화면 조각 하나를 맡는 것을 컴포넌트라고 불러요. 컴포넌트는 화면 조각을 돌려주는 함수예요. 버튼 모양을 고칠 때는 OrderButton 한 곳만 고치면 세 버튼이 같이 바뀌어요." + SHOT)
+W("big", o, "왼쪽은 오늘 끝에 만들 화면이에요. 카드와 버튼은 지금과 같고, 영업시간과 꼬리말만 새로 생겨요. 이 화면을 이름 붙은 조각으로 나눠 봐요. 맨 위 머리말은 Header, 카드 세 장이 든 메뉴 목록은 MenuList, 아래 가게 정보는 Footer예요. 담기 버튼은 OrderButton이라는 조각 하나를 만들어 카드마다 써요. 맨 위의 App이 이 조각들을 모아 한 화면을 만들어요. React에서는 이렇게 화면 조각 하나를 맡는 것을 컴포넌트라고 불러요. 컴포넌트는 화면 조각을 돌려주는 함수예요. 버튼 모양을 고칠 때는 OrderButton 한 곳만 고치면 세 버튼이 같이 바뀌어요." + SHOT)
 
 # smallest component, in App.tsx
 o = [sec("smallest")] + head(P1, "화면 조각을 돌려주는 함수를 만들고, 태그처럼 불러요")
@@ -222,7 +222,7 @@ o.append(outline(1, *bp.rect(D["header"][0]["rect"], 5), HDR, 3))
 o.append(outline(2, *bp.rect(D["section"][0]["rect"], 5), MNU, 3))
 o.append(outline(3, *bp.rect(D["footer"][0]["rect"], 5), FTR, 3))
 o.append(tag(96, ep.top + ep.h + 50, f"App.tsx는 {len(ep.lines)}줄이 됐어요. 화면 순서가 한눈에 보여요", APP, 4, 28, lead=False))
-W("split", o, "같은 방법으로 머리말은 Header.tsx, 카드 세 장이 든 메뉴 목록은 MenuList.tsx, 가게 정보는 Footer.tsx로 옮겨요. 파일마다 함수를 하나 만들고 export default로 내보내요. App.tsx는 맨 위에서 셋을 import하고, return 안에는 <Header />, <MenuList />, <Footer /> 세 줄만 남아요. 이제 App.tsx만 봐도 화면이 위에서부터 머리말, 메뉴 목록, 꼬리말 순서라는 걸 알 수 있어요. 오른쪽 화면은 전과 똑같아요. 새 파일의 코드는 다음 장들에서 하나씩 봐요." + SHOT + PRET)
+W("split", o, "같은 방법으로 머리말은 Header.tsx, 카드 세 장이 든 메뉴 목록은 MenuList.tsx, 가게 정보는 Footer.tsx로 옮겨요. 파일마다 함수를 하나 만들고 export default로 내보내요. App.tsx는 맨 위에서 셋을 import하고, return 안에는 <Header />, <MenuList />, <Footer /> 세 줄만 남아요. 이제 App.tsx만 봐도 화면이 위에서부터 머리말, 메뉴 목록, 꼬리말 순서라는 걸 알 수 있어요. 오른쪽 화면에서 카드와 버튼은 그대로고, 영업시간과 꼬리말만 새로 생겼어요. 새 파일의 코드는 다음 장들에서 하나씩 봐요." + SHOT + PRET)
 
 # export default function
 o = [sec("exportfn")] + head(P2, "export default는 함수 앞에 붙여도 되고, 맨 아래에 따로 적어도 돼요")

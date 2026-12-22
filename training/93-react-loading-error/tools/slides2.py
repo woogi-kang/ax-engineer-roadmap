@@ -184,7 +184,7 @@ o.append(bsw.html())
 o.append(spot(3, *bsw.rect(pr("sw_down", "찾는"), 14), pad=8))
 o.append(spot_off(4))
 o.append(tag(BX, 196 + bsw.h + 30, "실패했는데 '메뉴가 없어요'라고 말해요", BADC, 3, 26, lead=False))
-W("er1", o, "console.error만 적고 setError를 빼먹으면 어떻게 될까요. 서버를 끄면 catch는 실행돼서 Console에는 오류가 찍히지만 error는 계속 null이에요. 화면은 loading이 꺼졌고 error도 없고 menus는 비어 있으니 찾는 메뉴가 없어요가 떠요. 서버가 고장 난 건데 메뉴가 없다고 거짓말하는 셈이에요. 이 코드는 오류 메시지가 하나도 안 나서 찾기 어려워요. 다행히 VS Code가 setError를 만들었는데 한 번도 읽지 않았다고 알려 줘요. 이런 회색, 빨간 줄은 그냥 넘기지 말고 읽어 봐요." + TSC + SHOT + PRET)
+W("er1", o, "console.error만 적고 setError를 빼먹으면 어떻게 될까요. 서버를 끄면 catch는 실행돼서 Console에는 오류가 찍히지만 error는 계속 null이에요. 화면은 loading이 꺼졌고 error도 없고 menus는 비어 있으니 찾는 메뉴가 없어요가 떠요. 서버가 고장 난 건데 메뉴가 없다고 거짓말하는 셈이에요. 화면에는 오류가 안 보여서 Console을 열어야 까닭을 알 수 있어요. 다행히 VS Code가 setError를 만들었는데 한 번도 읽지 않았다고 알려 줘요. 이런 회색, 빨간 줄은 그냥 넘기지 말고 읽어 봐요." + TSC + SHOT + PRET)
 
 o = [sec("er2")] + head(P5, "다시 시도할 때 error를 비우지 않으면 옛 오류가 남아요")
 e8 = ed("e_noreset", a=16, b=22, top=196, w=1110, fs=30)
