@@ -141,7 +141,7 @@ import { appendFileSync, readFileSync } from "node:fs";
 import { generateKeyPairSync } from "node:crypto";
 
 const FILE = ".env.local";
-if (readFileSync(FILE, "utf8").includes("FIREBASE_PRIVATE_KEY=")) {
+if (/^FIREBASE_PRIVATE_KEY=.+/m.test(readFileSync(FILE, "utf8"))) {
   console.log(".env.local에 이미 FIREBASE_PRIVATE_KEY가 있어요. 아무것도 바꾸지 않았어요");
   process.exit(0);
 }
@@ -334,7 +334,7 @@ match /menus/{id} {
 }
 ```
 
-규칙 파일을 저장하면 에뮬레이터 터미널에 `Rules updated.`가 뜨고 새 규칙을 써요. 이 줄이 안 보일 때만 에뮬레이터를 껐다 켜요. 끄면 옮긴 메뉴가 사라지니 `scripts/seed-menus.mjs`를 다시 실행해요. 브라우저에서 웹 SDK로 메뉴를 읽으면 `읽기 성공: 문서 4개`가 나오고, 쓰려고 하면 막혀요(5파트). 그런데 seed와 `/admin`의 추가는 잘 됐어요. Admin SDK는 이 규칙을 지나지 않기 때문이에요.
+규칙 파일을 저장하면 에뮬레이터 터미널에 `Rules updated.`가 뜨고 새 규칙을 써요. 이 줄이 안 보일 때만 에뮬레이터를 껐다 켜요. 끄면 옮긴 메뉴가 사라지니 `scripts/seed-menus.mjs`를 다시 실행해요. 브라우저에서 웹 SDK로 메뉴를 읽으면 `읽기 성공: 문서 4개`가 나오고, 쓰려고 하면 막혀요(5파트). 직접 보려면 [TryWrite.tsx](./tools/variants/e_browser_write/components/TryWrite.tsx)와 [app/try-write/page.tsx](./tools/variants/e_browser_write/app/try-write/page.tsx)를 같은 이름으로 만들고 `http://localhost:3000/try-write`를 열어요. 확인했으면 두 파일을 지워요. 그런데 seed와 `/admin`의 추가는 잘 됐어요. Admin SDK는 이 규칙을 지나지 않기 때문이에요.
 
 ### 7. (따라 치지 않아도 돼요) 관리자 둘이 같은 순간에 메뉴를 더하면
 

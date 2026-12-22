@@ -5,7 +5,7 @@ import { appendFileSync, readFileSync } from "node:fs";
 import { generateKeyPairSync } from "node:crypto";
 
 const FILE = ".env.local";
-if (readFileSync(FILE, "utf8").includes("FIREBASE_PRIVATE_KEY=")) {
+if (/^FIREBASE_PRIVATE_KEY=.+/m.test(readFileSync(FILE, "utf8"))) {
   console.log(".env.local에 이미 FIREBASE_PRIVATE_KEY가 있어요. 아무것도 바꾸지 않았어요");
   process.exit(0);
 }
