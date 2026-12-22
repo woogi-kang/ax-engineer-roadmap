@@ -3,7 +3,7 @@ T_BG, T_BAR, T_INK, T_DIM = "#181818", "#1F1F1F", "#CCCCCC", "#8B8B8B"
 FG = {"default": T_INK, "green": "#0DBC79", "cyan": "#11A8CD", "red": "#F14C4C", "brightred": "#F14C4C", "brightblack": "#8B8B8B",
       "brightblue": "#3B8EEA", "blue": "#2472C8", "brown": "#E5E510", "yellow": "#E5E510", "magenta": "#BC3FBC", "white": "#E5E5E5", "brightgreen": "#23D18B", "brightyellow": "#F5F543", "brightcyan": "#29B8DB"}
 T_TAB = 46
-REAL = " 터미널 줄은 /Users/haneul에서 실제로 친 명령의 출력 그대로예요(Node.js v26.14.0, npm 11.21.3, create-vite 9.4.0, Vite 8.4.1). 터미널 창은 그 출력으로 그린 그림이에요."
+REAL = " 터미널 줄은 /Users/haneul에서 실제로 친 명령의 출력 그대로예요(Node.js v26.14.0, npm 11.21.3, create-next-app 16.5.1). 터미널 창은 그 출력으로 그린 그림이에요."
 SHOT = " 브라우저 화면은 Playwright Chromium으로 실제로 띄워 찍은 그림이에요. 창 테두리는 그린 그림이에요."
 
 

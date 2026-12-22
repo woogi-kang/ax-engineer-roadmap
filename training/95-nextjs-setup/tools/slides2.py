@@ -158,7 +158,7 @@ o.append(tag(96, tn.top + tn.h + 46, "Next.js 16은 Node.js 20.9 이상이 있�
 tf = TT(96, tn.top + tn.h + 110, 1300, [cmd("next-cafe", "nvm use 26"), cmd("next-cafe", "npm run dev")] + lines(LN("dev")[3:7]), 28, prompt=False, attrs=rise(2), tid="en-f")
 o.append(tf.html())
 o.append(tag(tf.left + tf.w + 30, tf.cy(0), "React 1강의 nvm으로 수업 버전 26을 써요", GR, 2, 28, w=380))
-W("enode", o, "create-next-app은 Node.js 18에서도 끝까지 만들어져요. 그런데 npm run dev를 치면 You are using Node.js 18.20.8 줄과 함께 멈춰요. Next.js를 쓰려면 Node.js 20.9 이상이 필요하다는 뜻이에요. React 1강에서 Vite 만들기가 Node 18에서 멈췄던 것과 같은 종류의 오류예요. React 1강에서 배운 nvm으로 수업 버전 26을 쓰면 돼요. Mac은 nvm use 26, Windows는 관리자 권한 Git Bash에서 nvm use 26.14.0처럼 버전을 끝까지 적어요. 그다음 npm run dev를 다시 치면 켜져요." + REAL + " 아래 칸의 nvm use 줄은 nvm이 찍는 안내 한 줄을 빼고 보여 줘요. 위 칸은 Node.js 18.20.8로 실제로 실행했어요.")
+W("enode", o, "create-next-app은 Node.js 18에서도 끝까지 만들어져요. 그런데 npm run dev를 치면 You are using Node.js 18.20.8 줄과 함께 멈춰요. Next.js를 쓰려면 Node.js 20.9 이상이 필요하다는 뜻이에요. React 1강에서 Vite 만들기가 Node 18에서 멈췄던 것과 같은 종류의 오류예요. React 1강에서 배운 nvm으로 수업 버전 26을 쓰면 돼요. nvm use 26을 쳐요. Windows의 nvm-windows도 같은 명령이고, 관리자 권한 없이 쳐도 돼요. Windows에서는 고른 버전이 새 터미널에도 남아요. 그다음 npm run dev를 다시 치면 켜져요." + REAL + " 아래 칸의 nvm use 줄은 nvm이 찍는 안내 한 줄을 빼고 보여 줘요. 위 칸은 Node.js 18.20.8로 실제로 실행했어요.")
 
 o = [sec("ename")] + head(P5, "이름에 대문자를 쓰거나, 같은 폴더가 있으면 안 만들어져요")
 tu = TT(96, 200, 1728, [cmd("~", "npx create-next-app@latest NextCafe --yes")] + lines(LN("e_upper")), 28, prompt=False, tid="eu-t")
@@ -213,7 +213,7 @@ tt_ = TT(1100, bn.top + bn.h + 30, 724, [("line", [[errl, "red", False, False]])
 o.append(tt_.html())
 o.append(p(f"position:absolute;left:96px;top:{en.top + en.h + 110}px;width:960px;font-size:28px;line-height:1.5;color:{GR};font-weight:700;word-break:keep-all", "고치기: export default function Home() 로 다시 적어요", rise(3)))
 o.append(p(f"position:absolute;left:96px;top:{en.top + en.h + 180}px;width:960px;font-size:25px;line-height:1.5;color:{SUB};word-break:keep-all", "React 6강의 컴포넌트는 export default를 빼면 import에서 오류가 났어요. page.tsx는 import하는 곳이 없어도 Next.js가 default를 찾아요.", rise(3)))
-W("enoexport", o, "page.tsx의 함수 앞에서 export default를 지우고 저장했어요. 브라우저에는 화면 대신 빨간 오류 창이 떠요. The default export is not a React Component, default로 내보낸 것이 React 컴포넌트가 아니라는 뜻이에요. 내보낸 것이 아예 없으니 컴포넌트를 찾지 못한 거예요. 터미널에도 같은 줄이 빨갛게 찍혀요. React 6강에서는 export default를 빼면 import하는 쪽에서 오류가 났어요. page.tsx는 우리가 import하지 않지만, Next.js가 이 파일을 열어서 default로 내보낸 함수를 찾아요. 그래서 page.tsx에는 export default가 꼭 있어야 해요." + PRET + SHOT + " 오른쪽 아래 줄은 개발 서버 기록에 남은 실제 터미널 줄이에요.")
+W("enoexport", o, "page.tsx의 함수 앞에서 export default를 지우고 저장했어요. 브라우저에는 화면 대신 빨간 오류 창이 떠요. The default export is not a React Component, default로 내보낸 것이 React 컴포넌트가 아니라는 뜻이에요. 내보낸 것이 아예 없으니 컴포넌트를 찾지 못한 거예요. 터미널에도 같은 줄이 빨갛게 찍혀요. React 6강에서는 export default를 빼면 import하는 쪽에서 오류가 났어요. page.tsx는 우리가 import하지 않지만, Next.js가 이 파일을 열어서 default로 내보낸 함수를 찾아요. 그래서 page.tsx에는 export default가 꼭 있어야 해요. 지금 열어 보면 오류 창의 버전 옆에 (stale)이 붙어 있을 수 있어요. 더 새 버전의 Next.js가 나왔다는 표시라서 수업은 그대로 해도 돼요." + PRET + SHOT + " 오른쪽 아래 줄은 개발 서버 기록에 남은 실제 터미널 줄이에요.")
 
 # =====================================================================================================================
 # Part 6: real situations
