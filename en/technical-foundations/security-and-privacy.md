@@ -66,7 +66,7 @@ When models gain tools, persistent memory, and multi-step autonomy, risks extend
 | `ASI01` | Agent Goal Hijack | Plan-then-Execute separation, spotlighting untrusted data, goal-drift detection |
 | `ASI02` | Tool Misuse and Exploitation | Separate read/write tools, `additionalProperties: false` schema checks, Tool Guard |
 | `ASI03` | Identity and Privilege Abuse | Separate user, agent, and service identities; short-lived tokens; monotonic scope narrowing |
-| `ASI04` | Agentic Supply Chain Vulnerabilities | Pin hashes of the MCP `tools/list` tool definitions (name, description, input and output schemas, and so on) and re-approve on change ([Rug-Pull procedure](./tools-and-mcp.md)); inspect Skill scripts and licenses pre-install |
+| `ASI04` | Agentic Supply Chain Vulnerabilities | Pin hashes of the MCP `tools/list` tool definitions (name, description, input and output schemas, and so on) and re-approve on change ([Rug-Pull procedure](./tools-and-mcp.md#mcp-attack-surfaces-and-tool-guard-middleware)); inspect Skill scripts and licenses pre-install |
 | `ASI05` | Unexpected Code Execution (RCE) | MicroVM/kernel isolation (gVisor/Firecracker), read-only root FS, no raw shell invocation |
 | `ASI06` | Memory and Context Poisoning | Separate source systems from agent memory; tag provenance/version; verify deletion propagation |
 | `ASI07` | Insecure Inter-Agent Communication | Signed handoff envelopes, caller authentication, and schema validation between hops |

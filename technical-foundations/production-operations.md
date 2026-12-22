@@ -62,7 +62,7 @@
       "resource": {
         "attributes": [
           { "key": "service.name", "value": { "stringValue": "ax-desk-worker" } },
-          { "key": "ax.harness_version", "value": { "stringValue": "v1.0.3" } }
+          { "key": "ax.harness_version", "value": { "stringValue": "v0.9.2" } }
         ]
       },
       "scopeSpans": [

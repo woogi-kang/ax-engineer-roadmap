@@ -81,9 +81,13 @@ sequenceDiagram
     T->>P: Batch request (idempotency_key, revision)
     Note over P,DB: One transaction from lookup to save (BEGIN IMMEDIATE)
     P->>DB: Lookup settlement_runs by idempotency_key
-    alt Already PUBLISHED
+    alt Already PUBLISHED with the same body hash
         DB-->>P: Return stored result
         P-->>T: from_cache=true (skip external write)
+    else Same key, different body hash
+        P-->>T: Error (the content has changed)
+    else A higher revision is already published for the date
+        P-->>T: SUPERSEDED (published=false)
     else New run
         P->>P: Verify cutoff, row count, duplicate conflicts, ledger sum
         alt Conflicting duplicate or ledger mismatch
@@ -125,7 +129,7 @@ Attach an explicit idempotency envelope to every write request:
 
 `payload_sha256` is the 64-digit hexadecimal SHA-256 of the UTF-8 bytes of the body `{"order_count":2,"report_date":"2026-12-17","revision":2,"total_amount":46000}`. If the same key arrives with a different hash, the content has changed, so return an error instead of the stored result.
 
-Enforce a storage-level revision guard (`WHERE excluded.revision >= ...`) so a delayed older revision (`rev1`) never overwrites a newer published revision (`rev2`). When `revision` is equal, this guard accepts the later write, so identical concurrent requests must be stopped by the transaction or unique constraint above.
+Enforce a storage-level revision guard (`WHERE excluded.revision >= ...`) so a delayed older revision (`rev1`) never overwrites a newer published revision (`rev2`). When `revision` is equal, this guard accepts the later write, so identical concurrent requests must be stopped by the transaction or unique constraint above. A save stopped by the guard raises no error and ends with 0 changed rows. When 0 rows change, answer `SUPERSEDED` instead of `PUBLISHED`.
 
 ```sql
 INSERT INTO published_reports (

@@ -66,7 +66,7 @@ Claude Enterprise inference hooks는 실행 전 정책 판정을 적용하는 �
 | `ASI01` | Agent Goal Hijack | Plan-then-Execute 분리, 외부 데이터 Spotlighting, 목표 변경 탐지 |
 | `ASI02` | Tool Misuse and Exploitation | 읽기/쓰기 도구 분리, `additionalProperties: false` 인자 검증, Tool Guard |
 | `ASI03` | Identity and Privilege Abuse | 사용자·에이전트·서비스 계정 분리, 단기 토큰, 단조 축소 위임 |
-| `ASI04` | Agentic Supply Chain Vulnerabilities | MCP `tools/list`의 도구 정의(이름·설명·입출력 스키마 등) 해시 고정과 변경 시 재승인([Rug-Pull 대응 절차](./tools-and-mcp.md)), Skill·패키지 설치 전 코드·라이선스 검수 |
+| `ASI04` | Agentic Supply Chain Vulnerabilities | MCP `tools/list`의 도구 정의(이름·설명·입출력 스키마 등) 해시 고정과 변경 시 재승인([Rug-Pull 대응 절차](./tools-and-mcp.md#mcp-공격-표면과-도구-가드-미들웨어)), Skill·패키지 설치 전 코드·라이선스 검수 |
 | `ASI05` | Unexpected Code Execution (RCE) | 코드 실행 격리(gVisor·Firecracker), 읽기 전용 루트 FS, 셸 직접 호출 금지 |
 | `ASI06` | Memory and Context Poisoning | 업무 원본과 장기 메모리 분리, 출처·버전 태깅, 정정·삭제 전파 검증 |
 | `ASI07` | Insecure Inter-Agent Communication | 에이전트 간 서명된 핸드오프 봉투, 발신자 인증 및 스키마 검증 |

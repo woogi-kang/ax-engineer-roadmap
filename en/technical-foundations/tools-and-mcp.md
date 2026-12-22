@@ -127,7 +127,7 @@ The server returned this response:
     "content": [
       {
         "type": "text",
-        "text": "[\"A\", \"B\"]"
+        "text": "{\"return_ids\": [\"A\", \"B\"]}"
       }
     ],
     "structuredContent": {
