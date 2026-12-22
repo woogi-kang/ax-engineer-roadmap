@@ -281,7 +281,7 @@
    "id": "br2-1",
    "page": 16,
    "title": "순서를 바꾸면 +와 -가 뒤집혀요",
-   "part": "5. .gitignore",
+   "part": "4. git show와 브랜치 비교",
    "steps": [
     {
      "cmd": "git diff feature/login main",
@@ -399,7 +399,7 @@
    "id": "ig4-1",
    "page": 23,
    "title": "이미 커밋한 파일은 .gitignore로 숨겨지지 않아요",
-   "part": "7. 실제 상황",
+   "part": "6. 비교와 막힐 때",
    "steps": [
     {
      "cmd": "echo \"start\" > app.log",
@@ -563,7 +563,7 @@
    "id": "resolve-1",
    "page": 27,
    "title": "고친 뒤 add하고, 커밋 전에 --staged로 한 번 더 봐요",
-   "part": "요약",
+   "part": "7. 실제 상황",
    "steps": [
     {
      "cmd": "printf \"# 로그인하기\\n아이디\\n비밀번호 (8자 이상)\\n\" > login.md",
@@ -606,7 +606,7 @@
    "id": "ex2-1",
    "page": 28,
    "title": "커밋 전에 --stat으로 파일 목록부터 훑어요",
-   "part": "",
+   "part": "7. 실제 상황",
    "steps": [
     {
      "cmd": "echo \"회원가입 링크\" >> login.md",
