@@ -124,7 +124,8 @@
    "part": "5 · 오류와 함정",
    "steps": [
     {
-     "cmd": "node scripts/hello-firestore.mjs \"가가가…(101자)\"",
+     "cmd": "node scripts/hello-firestore.mjs \"$(node -p '\"가\".repeat(101)')\"",
+     "note": "$( ) 안의 명령이 가를 101번 이어 쓴 글자를 만들어 넣어요.",
      "out": [
       "[FirebaseError: 7 PERMISSION_DENIED:",
       "false for 'create' @ L7] {",
@@ -140,7 +141,8 @@
    "part": "5 · 오류와 함정",
    "steps": [
     {
-     "cmd": "node scripts/hello-firestore.mjs \"가가가…(101자)\"",
+     "cmd": "node scripts/hello-firestore.mjs \"$(node -p '\"가\".repeat(101)')\"",
+     "note": "$( ) 안의 명령이 가를 101번 이어 쓴 글자를 만들어 넣어요.",
      "out": [
       "새 문서 ID: ofyFnAJMUDJfbLvypQbl"
      ]

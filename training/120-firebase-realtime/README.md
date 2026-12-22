@@ -141,7 +141,7 @@ node --env-file=.env.local scripts/change-price.mjs 1 5000
 node --env-file=.env.local scripts/change-price.mjs 1 5200
 ```
 
-지켜보던 터미널에는 이렇게 찍혀요. 세 번째 알림에서 `stop()`을 불렀으니 5200원으로 바꿨을 때는 아무것도 찍히지 않아요. 끊은 뒤 1분쯤 지나면 스크립트도 끝나요. 바로 끄려면 `Ctrl+C`를 눌러요.
+지켜보던 터미널에는 이렇게 찍혀요. 세 번째 알림에서 `stop()`을 불렀으니 5200원으로 바꿨을 때는 아무것도 찍히지 않아요. 끊은 뒤 1분쯤 지나면 스크립트도 끝나요. 바로 끄려면 `Ctrl+C`를 눌러요. 확인했으면 `node --env-file=.env.local scripts/change-price.mjs 1 4500`으로 가격을 되돌려요.
 
 ```
 1번째 알림: 아메리카노 4500원
@@ -337,7 +337,7 @@ curl -s localhost:3000/api/orders
 [{"id":1,"items":[{"menuId":1,"name":"아메리카노","price":4500,"qty":2}],"total":9000,"status":"완료","createdAt":"2026-12-22T13:24:56.092Z"},{"id":2,"items":[{"menuId":3,"name":"모카","price":5500,"qty":1}],"total":5500,"status":"준비 중","createdAt":"2026-12-22T13:24:57.424Z"}]
 ```
 
-[app/api/orders/route.ts](./tools/pages/f120/app/api/orders/route.ts)에서 `GET` 함수와 안 쓰게 된 import(`connection`, `getOrders`)를, [lib/order-api.ts](./tools/pages/f120/lib/order-api.ts)에서 `fetchOrders`를 지워요. 첫째 명령을 다시 치면 이제 `405`예요. 그 주소에 GET이 없다는 뜻이에요.
+[app/api/orders/route.ts](./tools/pages/f120/app/api/orders/route.ts)에서 `GET` 함수와 안 쓰게 된 import(`connection`, `getOrders`)를, [lib/order-api.ts](./tools/pages/f120/lib/order-api.ts)에서 `fetchOrders`를 지워요. 첫째 명령을 다시 치면 이제 `405`예요. 그 주소에 GET이 없다는 뜻이에요. `app/api/revalidate` 폴더도 통째로 지워요. 로그인하지 않은 사람도 메뉴와 공지 캐시를 비울 수 있는 주소이고, 메뉴 캐시는 이제 `/admin`의 Action이 `updateTag`로 비워요.
 
 ### 9. 손님이 상태를 바꾸려고 하면
 
