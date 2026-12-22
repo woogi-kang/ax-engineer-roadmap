@@ -6,7 +6,9 @@ This project follows the intent of [Semantic Versioning](https://semver.org/) to
 
 ### Fixed
 
-- Moved the Lab 04 Anthropic provider default from `claude-sonnet-4-5`, retired on 2026-11-30, to `claude-sonnet-5-6`, and adapted the request parameters and the handling of replies with no tool call or cut-off output to the new model (verified with mocked replies only)
+- Moved the Lab 04 Anthropic provider default from `claude-sonnet-4-5`, retired on 2026-11-30, to `claude-sonnet-5-6`, and adapted the request parameters and the handling of replies with no tool call or cut-off output to the new model (a live API run on 2026-12-22 passed the `golden` and `holdout` release gates)
+- The Lab 04 eval report now lists fallback reasons with counts, so connection errors are not mistaken for poor model quality, and the `labs/` READMEs explain how to fix the macOS certificate error
+- Failed commercial API calls now keep the error message sent by the server, and `ANTHROPIC_BASE_URL` no longer causes a 404 when set without `/v1`
 
 ## [0.6.0] - 2026-12-17
 

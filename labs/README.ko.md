@@ -50,4 +50,6 @@ AX_LAB_TARGET=starter pytest 04-llm-engineering-eval/tests
 AX_PROVIDER=ollama AX_MODEL=qwen2.5:7b python3 04-llm-engineering-eval/solution/run_eval.py
 ```
 
+상용 API 결과가 전부 폴백이면 표 아래 `폴백 이유`를 먼저 확인한다. macOS에 python.org Python을 설치한 뒤 `CERTIFICATE_VERIFY_FAILED`가 나오면 `/Applications/Python 3.x/Install Certificates.command`를 한 번 실행하거나, 실행 명령 앞에 `SSL_CERT_FILE=/etc/ssl/cert.pem`을 붙인다.
+
 라이선스: [MIT License](../LICENSE)

@@ -69,6 +69,18 @@ def estimate_cost(model: str, input_tokens: int, output_tokens: int) -> float:
     return round((input_tokens * in_price + output_tokens * out_price) / 1_000_000, 6)
 
 
+def _describe_error(exc: Exception) -> str:
+    """Describe a failed call, adding the API's own message when the reply has one."""
+    text = f"{type(exc).__name__}: {exc}"
+    if isinstance(exc, urllib.error.HTTPError):
+        try:
+            message = json.loads(exc.read().decode("utf-8"))["error"]["message"]
+        except (OSError, ValueError, KeyError, TypeError):
+            return text
+        text = f"{text} - {' '.join(str(message).split())[:200]}"
+    return text
+
+
 _REVIEW_CUES = (
     "대신",
     "접수해",
@@ -342,7 +354,7 @@ class OpenAICompatibleProvider:
                 input_tokens=0,
                 output_tokens=0,
                 cost_usd=0.0,
-                error=f"{type(exc).__name__}: {exc}",
+                error=_describe_error(exc),
             )
 
         latency_ms = (time.perf_counter() - t0) * 1000.0
@@ -422,7 +434,8 @@ class AnthropicProvider:
     ) -> None:
         self.model = model
         self.api_key = api_key
-        self.base_url = base_url.rstrip("/")
+        # Official SDKs take the host without /v1, so accept ANTHROPIC_BASE_URL in both forms.
+        self.base_url = base_url.rstrip("/").removesuffix("/v1")
         self.api_version = api_version
         self.max_tokens = max_tokens
         self.effort = effort
@@ -459,7 +472,7 @@ class AnthropicProvider:
             body["tool_choice"] = {"type": "auto", "disable_parallel_tool_use": True}
 
         req = urllib.request.Request(
-            f"{self.base_url}/messages",
+            f"{self.base_url}/v1/messages",
             data=json.dumps(body).encode("utf-8"),
             headers={
                 "Content-Type": "application/json",
@@ -481,7 +494,7 @@ class AnthropicProvider:
                 input_tokens=0,
                 output_tokens=0,
                 cost_usd=0.0,
-                error=f"{type(exc).__name__}: {exc}",
+                error=_describe_error(exc),
             )
 
         latency_ms = (time.perf_counter() - t0) * 1000.0
@@ -585,7 +598,7 @@ class GeminiProvider:
                 input_tokens=0,
                 output_tokens=0,
                 cost_usd=0.0,
-                error=f"{type(exc).__name__}: {exc}",
+                error=_describe_error(exc),
             )
 
         latency_ms = (time.perf_counter() - t0) * 1000.0
