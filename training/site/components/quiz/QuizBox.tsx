@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, X, RotateCcw, Presentation, ArrowRight, ArrowLeft } from "lucide-react";
+import { plainInline, renderInline } from "@/lib/inline";
 
 export type ViewQ = { id: string; q: string; code?: string; codeHtml?: string; choices: string[]; answer: number; explain: string; page: number };
 export type ViewPart = { name: string; range: string; questions: ViewQ[] };
@@ -115,7 +116,7 @@ export default function QuizBox({ parts, no }: { parts: ViewPart[]; no: string }
               {finished && <option value="">파트 고르기</option>}
               {parts.map((p, k) => (
                 <option key={p.name} value={k}>
-                  {p.name}
+                  {plainInline(p.name)}
                 </option>
               ))}
             </select>
@@ -126,7 +127,7 @@ export default function QuizBox({ parts, no }: { parts: ViewPart[]; no: string }
       {item ? (
         <div className="qz-card" ref={card} tabIndex={-1} aria-label={`${pos + 1}번 문제`}>
           <p className="qz-meta">
-            {parts[item.part].name}
+            <span dangerouslySetInnerHTML={{ __html: renderInline(parts[item.part].name) }} />
             <span aria-hidden="true"> · </span>
             <button type="button" className="qz-pg" onClick={() => go(item.q.page)}>
               <Presentation aria-hidden="true" />

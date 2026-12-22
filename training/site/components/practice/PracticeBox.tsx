@@ -6,6 +6,7 @@ import HtmlCell, { type HtmlView } from "./HtmlCell";
 import DomCell, { type DomView } from "./DomCell";
 import ReactCell, { type ReactView } from "./ReactCell";
 import type { Kind } from "./engine";
+import { renderInline } from "@/lib/inline";
 
 export type PartView = { name: string; cells: (ViewCell | ReplayView | HtmlView | DomView | ReactView)[] };
 
@@ -26,7 +27,7 @@ export default function PracticeBox({ dir, kind, parts, size }: { dir: string; k
                 setAll(false);
               }}
             >
-              {p.name}
+              <span dangerouslySetInnerHTML={{ __html: renderInline(p.name) }} />
               <span className="muted"> {p.cells.length}</span>
             </button>
           ))}
