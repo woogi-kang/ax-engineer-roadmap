@@ -1,6 +1,6 @@
 import re
 
-PHONE_PATTERN = r"01[016789]-?\d{3,4}-?\d{4}"
+PHONE_PATTERN = r"(?<!\d)01[016789][ .-]?\d{3,4}[ .-]?\d{4}(?!\d)"
 # \w는 한글도 잡아서 "com이에요"까지 지워요. 영문과 숫자만 써요.
 EMAIL_PATTERN = r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+"
 PHONE = re.compile(PHONE_PATTERN)
