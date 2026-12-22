@@ -79,7 +79,7 @@ kim과 lee가 같은 GitHub 레포를 각자 clone해서, 이슈마다 이름표
 **목표**: 설정 파일이 든 첫 커밋이 GitHub에 올라가고, 레포 주인도 main에 바로 push할 수 없어요.
 
 **할 일**
-1. `study-notes`에 `README.md`를 만들고 첫 줄에 `# 스터디 노트`를 적어요.
+1. `study-notes`에 `README.md`를 만들고 첫 줄에 `# 스터디 노트`를 적고 줄 끝에서 Enter를 한 번 쳐요.
 2. `.gitignore`를 만들고 `.env` 한 줄을 적어요.
 3. `.env.example`을 만들고 `# 이름만 적고 값은 비워 둬요` 한 줄을 적어요. 이 레포는 아직 비밀 값이 없어서 이름도 없어요.
 4. `git init` 뒤 다섯 파일을 `git add`하고 `git commit -m "chore: 첫 설정 파일 추가"`로 첫 커밋을 만들어요.
@@ -92,7 +92,7 @@ kim과 lee가 같은 GitHub 레포를 각자 clone해서, 이슈마다 이름표
 **꼭 지킬 것**
 - 첫 커밋에 `.gitignore`와 `.env.example`이 같이 들어가요.
 - Do not allow bypassing the above settings를 빠뜨리지 않아요. 보호 규칙은 기본으로 레포 주인에게 걸리지 않아서, 이 칸이 꺼져 있으면 주인의 push는 그대로 올라가요.
-- 혼자 할 때는 Require approvals를 꺼요. 내 PR은 내가 승인할 수 없어서, 켜 두면 합치지 못해요.
+- 혼자 할 때는 Require approvals를 꺼요. 내 PR은 내가 승인할 수 없어서, 켜 두면 합치지 못해요. 짝이 있어서 켰다면 1로 두고, 4~6단계에서 PR마다 합치기 전에 상대가 `gh pr review 번호 --approve`를 쳐요.
 - `gh repo create`에 `--push`는 붙이지 않고, push는 따로 쳐요. `git push -u`도 쓰지 않아요.
 
 **완료 기준**
@@ -170,8 +170,8 @@ kim과 lee가 같은 GitHub 레포를 각자 clone해서, 이슈마다 이름표
 
 **할 일**
 1. 두 폴더 모두 main에서 `git pull origin main`으로 최신을 받은 뒤 이름표를 만들어요. kim은 `docs/meeting-time-kim`, lee는 `docs/meeting-time-lee`예요.
-2. kim은 `README.md` 둘째 줄에 `매주 화요일 저녁 8시에 모여요`를 적고 `docs: 모이는 시간 적기`로 커밋해 push하고 PR을 열어요.
-3. lee는 같은 둘째 줄에 `매주 수요일 저녁 7시에 모여요`를 적고 `docs: 모임 시간 추가`로 커밋해 push하고 PR을 열어요. 본문에 `Closes #3`을 적어요.
+2. kim은 `README.md` 둘째 줄에 `매주 화요일 저녁 8시에 모여요`를 적고 줄 끝에서 Enter를 한 번 친 뒤 저장해요. `docs: 모이는 시간 적기`로 커밋해 push하고 PR을 열어요.
+3. lee는 같은 둘째 줄에 `매주 수요일 저녁 7시에 모여요`를 적고, 역시 Enter를 한 번 친 뒤 저장해요. `docs: 모임 시간 추가`로 커밋해 push하고 PR을 열어요. 본문에 `Closes #3`을 적어요.
 4. kim의 PR을 먼저 `gh pr merge 번호 --merge`로 합쳐요.
 5. lee 폴더에서 `docs/meeting-time-lee` 이름표에 있는 채로 `git pull origin main`을 쳐요. 충돌이 나요.
 6. `README.md`를 열어 두 시간 가운데 한 줄만 남기고 충돌 표시 세 줄을 모두 지워요.
@@ -182,6 +182,7 @@ kim과 lee가 같은 GitHub 레포를 각자 clone해서, 이슈마다 이름표
 - 충돌은 main이 아니라 lee의 이름표에서 풀어요. main은 보호돼 있어서 바로 push할 수 없어요.
 - 충돌 표시 `<<<<<<<`, `=======`, `>>>>>>>`가 한 줄도 남으면 안 돼요.
 - 남기는 줄은 글자를 고치지 않아요. 새 시간으로 바꿔 적으면 그 줄은 충돌을 푼 커밋이 쓴 줄이 돼서, 6단계에서 처음 쓴 커밋을 찾을 수 없어요.
+- `README.md`의 마지막 줄은 늘 Enter로 끝내요. 줄바꿈이 없으면 다음 줄을 더하는 커밋이 앞줄까지 바꾼 것으로 기록돼서, 6단계의 `git blame`이 다른 커밋을 가리켜요. `git diff`에 `\ No newline at end of file`이 보이면 Enter를 치고 다시 저장해요.
 
 **완료 기준**
 - `git pull` 출력에 `CONFLICT (content): Merge conflict in README.md`가 나와요(아래 예시 답안).
@@ -205,7 +206,7 @@ kim과 lee가 같은 GitHub 레포를 각자 clone해서, 이슈마다 이름표
 
 **할 일**
 1. 두 폴더 가운데 하나를 골라 `git checkout main`, `git pull origin main`을 쳐요. 5단계가 끝난 폴더는 아직 자기 이름표에 있어서, 그대로 이름표를 만들면 옛 `README.md`에서 시작해 PR이 다시 충돌할 수 있어요.
-2. `git checkout -b docs/meeting-place`로 이름표를 만들어요. `README.md`에 모임 장소 한 줄을 틀리게 적고, `docs: 모임 장소 적기`로 커밋해 PR로 합쳐요. 장소 내용은 자유예요.
+2. `git checkout -b docs/meeting-place`로 이름표를 만들어요. `README.md` 맨 아래에 모임 장소 한 줄을 틀리게 적고 Enter를 친 뒤 저장해요. `docs: 모임 장소 적기`로 커밋해 PR로 합쳐요. 장소 내용은 자유예요.
 3. main으로 돌아와 `git pull origin main`을 치고, `git log --oneline`에서 `docs: 모임 장소 적기` 커밋의 해시를 찾아요.
 4. `git checkout -b fix/revert-place`로 되돌리기용 이름표를 만들어요.
 5. `git revert --no-edit 해시`로 되돌리는 커밋을 만들어요.
