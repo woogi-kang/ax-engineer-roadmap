@@ -43,7 +43,7 @@
       "start": "create"
     },
     "close": {
-      "description": "브랜치와 PR로 닫기",
+      "description": "이름표와 PR로 닫기",
       "start": "branch"
     },
     "board": {

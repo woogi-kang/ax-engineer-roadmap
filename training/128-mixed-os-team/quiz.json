@@ -8,40 +8,58 @@
           "q": "lee가 Windows에서 `cat -A README.md`를 쳤더니 아래처럼 나와요. 줄마다 붙은 `^M`은 무엇인가요?",
           "code": "# team-intro^M$\n^M$",
           "choices": [
-            "LF, 다음 줄로 가는 글자예요",
+            "다음 줄로 넘기는 LF예요",
             "줄이 끝났다는 표시예요",
-            "CR, Windows 편집기가 줄마다 하나 더 넣은 글자예요",
+            "LF 앞에 하나 더 붙은 CR이에요",
             "한글이 깨져서 생긴 글자예요"
           ],
           "answer": 2,
-          "explain": "`cat -A`에서 `^M`이 CR, `$`가 줄의 끝이에요. Windows 편집기는 줄마다 CR을 하나 더 넣어서 git은 모든 줄이 바뀐 것으로 봐요.",
+          "notes": [
+            "LF는 `cat -A`에서 따로 글자로 안 나와요. `$` 바로 뒤에서 줄이 바뀌는 것이 LF예요.",
+            "줄의 끝은 `$`로 나와요. `^M`은 그 앞에 있어요.",
+            "",
+            "이 파일에는 한글이 없어요. Windows 편집기가 저장할 때 넣은 글자예요."
+          ],
+          "explain": "Windows 편집기는 줄마다 CR을 하나 더 넣어요. 눈에는 같아 보여도 git은 모든 줄이 바뀐 것으로 봐요.",
           "page": 4
         },
         {
           "id": "e2",
-          "q": "Windows를 쓰는 lee와 Mac을 쓰는 kim이 `core.autocrlf`를 맞추려고 해요. 맞는 조합은 무엇인가요?",
+          "q": "Mac을 새로 산 park이 `git config core.autocrlf`를 쳤더니 아무것도 안 나와요. 무엇을 치면 되나요?",
           "choices": [
-            "lee `true`, kim `input`",
-            "lee `input`, kim `true`",
-            "lee `false`, kim `false`",
-            "둘 다 `true`"
+            "`git config --global core.autocrlf input`",
+            "`git config --global core.autocrlf true`",
+            "`git config --global core.autocrlf false`",
+            "`git add --renormalize .`"
           ],
           "answer": 0,
-          "explain": "Windows는 `true`로 add할 때 CRLF를 LF로 바꾸고 꺼낼 때 CRLF로 돌려요. Mac은 `input`으로 add할 때만 LF로 바꿔요. 둘 다 저장소에는 LF만 넣어요.",
+          "notes": [
+            "",
+            "Windows에 맞는 값이에요. Mac에서 쓰면 파일을 꺼낼 때 LF가 CRLF로 바뀌어요.",
+            "설정이 없는 것과 같아요. 메신저로 받은 CRLF 파일이 저장소에 그대로 들어가요.",
+            "이미 올라간 파일을 다시 add하는 명령이에요. 내 컴퓨터의 설정은 그대로예요."
+          ],
+          "explain": "아무것도 안 나오면 설정이 없는 거예요. Mac은 add할 때만 CRLF를 LF로 바꾸는 `input`을 써요. 처음 한 번만 치면 돼요.",
           "page": 5
         },
         {
           "id": "e3",
-          "q": "lee가 `git add lee.md`를 쳤더니 아래 경고가 떴어요. 무슨 뜻인가요?",
-          "code": "warning: in the working copy of 'lee.md', LF will be replaced by CRLF the next time Git touches it",
+          "q": "Mac을 쓰는 park이 메신저로 받은 `price.csv`를 add했더니 아래 경고가 떴어요. 다음에 할 일은 무엇인가요?",
+          "code": "warning: in the working copy of 'price.csv', CRLF will be replaced by LF the next time Git touches it",
           "choices": [
-            "add가 실패해서 다시 쳐야 해요",
-            "저장소에 CRLF로 들어갔다는 뜻이에요",
-            "파일이 깨졌으니 새로 만들어야 해요",
-            "add는 끝났고, 다음에 꺼낼 때 CRLF로 바꾸겠다는 알림이에요"
+            "`git add price.csv`를 다시 쳐요",
+            "파일을 지우고 다시 받아요",
+            "`git restore --staged price.csv`로 빼요",
+            "하던 대로 커밋해요"
           ],
           "answer": 3,
-          "explain": "오류가 아니에요. 저장소에는 LF로 들어가고, the next time Git touches it은 다음 checkout이나 pull 때를 말해요.",
+          "notes": [
+            "add는 이미 끝났어요. 다시 쳐도 바뀌는 것이 없어요.",
+            "파일은 멀쩡해요. 다시 받아도 CRLF라서 같은 경고가 떠요.",
+            "뺄 까닭이 없어요. 저장소에는 LF로 잘 들어가 있어요.",
+            ""
+          ],
+          "explain": "오류가 아니라 알림이에요. 저장소에는 LF로 들어갔고, 내 폴더의 파일은 git이 다시 꺼낼 때 LF가 된다는 뜻이에요.",
           "page": 6
         }
       ]
@@ -51,41 +69,60 @@
       "questions": [
         {
           "id": "a1",
-          "q": "각자 `core.autocrlf`를 맞추는 것만으로 부족해서 레포에 `.gitattributes`를 두는 까닭은 무엇인가요?",
+          "q": "다음 주에 팀원 다섯 명이 새로 들어와요. 각자 `core.autocrlf`를 맞추라고 알리는 대신 레포에 `.gitattributes`를 두면 무엇이 좋나요?",
           "choices": [
-            "`.gitattributes`가 있으면 `core.autocrlf`를 지워도 돼서요",
-            "커밋되는 파일이라 clone한 사람 모두 같은 규칙을 받아서요",
-            "`.gitattributes`는 GitHub에서만 동작해서요",
-            "Windows 팀원의 편집기 설정을 바꿔 줘서요"
+            "편집기가 저장할 때 LF로 바꿔 줘요",
+            "clone만 하면 모두 같은 규칙을 받아요",
+            "팀원의 `core.autocrlf` 값을 고쳐 줘요",
+            "이미 올라간 파일까지 저절로 고쳐져요"
           ],
           "answer": 1,
-          "explain": "각자 설정에만 맡기면 park처럼 한 명만 빠져도 저장소에 CRLF가 섞여요. `.gitattributes`는 레포에 올라가서 모두 같은 규칙을 따라요.",
+          "notes": [
+            "편집기는 그대로 CRLF로 저장해요. 바꾸는 것은 git이고, add할 때 바꿔요.",
+            "",
+            "각자의 설정값은 그대로예요. 규칙이 있는 파일에서는 git이 레포 규칙을 먼저 따를 뿐이에요.",
+            "전에 올라간 파일은 그대로 남아요. `git add --renormalize .`로 한 번 다시 add해야 해요."
+          ],
+          "explain": "`.gitattributes`는 커밋해서 올리는 파일이라 clone할 때 같이 와요. 한 명이 설정을 빠뜨려도 저장소에는 LF만 들어가요.",
           "page": 8
         },
         {
           "id": "a2",
-          "q": "kim이 `.gitattributes`를 add했는데, 이미 올라가 있던 README.md는 `git ls-files --eol`에 아직 `i/crlf`로 나와요. 다음에 칠 명령은 무엇인가요?",
+          "q": "규칙 파일을 커밋한 뒤 `git ls-files --eol`이 아래처럼 나와요. 저장소에 든 `orders.csv`를 LF로 바꾸려면 무엇을 치나요?",
+          "code": "i/lf    w/lf    attr/text=auto eol=lf     README.md\ni/crlf  w/crlf  attr/text=auto eol=lf     orders.csv",
           "choices": [
             "`git add --renormalize .`",
             "`git config --global core.autocrlf input`",
-            "`git rm --cached README.md`",
-            "`git pull origin main`"
+            "`git rm --cached orders.csv`",
+            "`git restore orders.csv`"
           ],
           "answer": 0,
-          "explain": "규칙 파일만 커밋하면 이미 올라간 파일은 그대로예요. `--renormalize`로 한 번 다시 add하면 README.md가 바뀐 파일로 잡혀요.",
+          "notes": [
+            "",
+            "앞으로 add할 파일에만 쓰이는 설정이에요. 이미 저장소에 든 CRLF는 그대로예요.",
+            "git이 파일을 그만 기억하게 해요. 커밋하면 레포에서 `orders.csv`가 사라져요.",
+            "저장소에 든 것을 내 폴더로 꺼내는 명령이에요. 저장소의 `i/crlf`는 안 바뀌어요."
+          ],
+          "explain": "`i/`가 저장소에 든 줄 끝이에요. `--renormalize`로 다시 add한 뒤 커밋하면 `i/lf`가 돼요. 내 폴더의 `w/crlf`는 파일을 지우고 `git restore`로 다시 꺼내면 LF가 돼요.",
           "page": 9
         },
         {
           "id": "a3",
-          "q": "lee의 `core.autocrlf`는 아직 `true`인데, 줄 끝 커밋을 pull한 뒤 `git ls-files --eol`에 `w/lf`가 나와요. 왜인가요?",
+          "q": "레포에 `*.bat text eol=crlf` 규칙이 있어요. `core.autocrlf`가 `input`인 kim이 이 레포를 새로 clone했어요. `git ls-files --eol`에서 `start.bat`은 어떻게 나오나요?",
           "choices": [
-            "pull이 lee의 `core.autocrlf`를 `input`으로 바꿔서요",
-            "Windows는 원래 LF로만 저장해서요",
-            "git이 레포 규칙 `eol=lf`를 각자의 설정보다 먼저 따라서요",
-            "kim의 작업 폴더가 그대로 복사돼서요"
+            "`i/lf` 와 `w/lf`",
+            "`i/crlf` 와 `w/lf`",
+            "`i/lf` 와 `w/crlf`",
+            "`i/crlf` 와 `w/crlf`"
           ],
           "answer": 2,
-          "explain": "`.gitattributes`에 `eol` 규칙이 있으면 git은 `core.autocrlf`보다 이 규칙을 먼저 따라요. 그래서 나머지 팀원은 pull만 하면 돼요.",
+          "notes": [
+            "`input`만 있다면 이렇게 나와요. 레포 규칙이 있으면 git은 그 규칙을 먼저 따라요.",
+            "저장소에는 늘 LF로 들어가요. `eol=crlf`는 꺼낼 때의 줄 끝이에요.",
+            "",
+            "내 폴더 쪽은 맞지만 저장소에는 LF로 들어가요. `text`가 붙은 파일은 add할 때 LF로 바뀌어요."
+          ],
+          "explain": "`eol` 규칙은 각자의 `core.autocrlf`보다 먼저예요. 그래서 Mac에서도 `start.bat`은 CRLF로 꺼내져요. Windows 배치 파일은 CRLF여야 해서 이렇게 둬요.",
           "page": 10
         }
       ]
@@ -95,42 +132,60 @@
       "questions": [
         {
           "id": "i1",
-          "q": "kim이 Mac Finder에서 `components/Menu.tsx`를 `menu.tsx`로 바꿨어요. 그런데 `git ls-files components`에는 아직 `components/Menu.tsx`가 나와요. 왜인가요?",
+          "q": "kim이 Mac Finder에서 `public/Logo.png`를 `logo.png`로 바꿨어요. 그런데 `git status`에는 `working tree clean`만 나와요. 왜인가요?",
           "choices": [
-            "Finder가 이름 바꾸기를 저장하지 않아서요",
-            "Mac 디스크가 대소문자를 안 가려서 `core.ignorecase`가 `true`라, git은 이름이 바뀐 줄 몰라요",
-            "`.gitattributes`가 이름을 대문자로 되돌려서요",
-            "push를 안 해서 GitHub 이름이 보여서요"
+            "Finder가 이름 바꾸기를 저장하지 않았어요",
+            "`.gitattributes`에 `*.png binary`가 있어요",
+            "바꾼 이름을 아직 push하지 않았어요",
+            "git이 두 이름을 같은 파일로 보고 있어요"
           ],
-          "answer": 1,
-          "explain": "Mac과 Windows 디스크는 `Menu.tsx`와 `menu.tsx`를 같은 파일로 봐요. 그래서 git clone이 `core.ignorecase`를 `true`로 켜 두고, git은 대문자 M으로 기억해요.",
+          "answer": 3,
+          "notes": [
+            "`ls public`에는 `logo.png`가 나와요. 디스크에서는 이름이 바뀌었어요.",
+            "줄 끝을 건드리지 말라는 규칙이에요. 파일 이름과는 상관없어요.",
+            "push와 상관없어요. `git status`는 내 폴더와 내 레포만 비교해요.",
+            ""
+          ],
+          "explain": "Mac과 Windows의 디스크는 대소문자를 가리지 않아요. 그래서 clone할 때 `core.ignorecase`가 `true`로 켜지고, git은 처음 이름인 `Logo.png`로 계속 기억해요.",
           "page": 11
         },
         {
           "id": "i2",
-          "q": "kim의 Mac에서는 빌드가 되는데, Linux 배포 서버에서는 아래 오류가 나요. 까닭은 무엇인가요?",
-          "code": "Error: Module not found: Can't resolve '@/components/menu'\n> 1 | import Menu from \"@/components/menu\";",
+          "q": "kim의 Mac에서는 빌드가 돼요. 같은 레포를 방금 clone한 lee의 Mac에서는 아래 오류가 나요. 까닭은 무엇인가요?",
+          "code": "$ git ls-files components\ncomponents/Cart.tsx\n$ npm run build\nError: Module not found: Can't resolve '@/components/cart'",
           "choices": [
-            "배포 서버에 Next.js가 설치되지 않았어요",
-            "import 경로에 `\\` 대신 `/`를 써서요",
-            "배포 서버의 줄 끝이 CRLF라서요",
-            "레포에는 아직 `Menu.tsx`가 있어서, 새로 받은 서버가 `menu`를 못 찾아서요"
+            "lee의 Mac 디스크만 대소문자를 구분해서요",
+            "레포에 있는 이름이 `Cart.tsx`라서요",
+            "lee가 `npm install`을 안 해서요",
+            "경로에 `\\` 대신 `/`를 써서요"
           ],
-          "answer": 3,
-          "explain": "kim의 폴더는 Finder로 이름을 바꿔서 이미 `menu.tsx`라 빌드가 돼요. 레포에는 `Menu.tsx`가 남아 있어서 새로 받은 곳에서는 이름이 달라요. 경로는 원래 `/`로 적는 게 맞아요.",
+          "answer": 1,
+          "notes": [
+            "Mac의 기본 디스크는 둘 다 구분하지 않아요. Next.js가 `import`에 적은 이름과 파일 이름을 글자 하나까지 비교해요.",
+            "",
+            "그때는 `next: command not found`가 먼저 나와요. 컴포넌트를 찾는 데까지 가지 못해요.",
+            "`import` 경로는 어느 운영체제에서나 `/`로 적어요."
+          ],
+          "explain": "kim의 폴더는 Finder로 이미 `cart.tsx`가 돼서 통과했어요. 새로 받은 곳에는 레포에 적힌 `Cart.tsx`가 와요. `git ls-files`의 이름과 `import`의 이름을 비교해 보면 보여요.",
           "page": 12
         },
         {
           "id": "i3",
-          "q": "이 오류를 고치려면 어떻게 이름을 바꾸나요?",
+          "q": "레포에는 `components/Cart.tsx`인데 `import`는 `@/components/cart`를 불러요. 파일 이름을 소문자로 고쳐서 팀원 모두 빌드되게 하려면 어떻게 하나요?",
           "choices": [
-            "`git mv components/Menu.tsx components/menu.tsx` 뒤 커밋해요",
-            "Finder에서 이름을 한 번 더 바꾸고 커밋해요",
-            "`git config core.ignorecase false`만 쳐요",
-            "`git rm --cached components/Menu.tsx`만 쳐요"
+            "`git mv components/Cart.tsx components/cart.tsx`를 치고 커밋해요",
+            "Finder에서 `cart.tsx`로 바꾸고 `git add .`를 친 뒤 커밋해요",
+            "`git config core.ignorecase false`를 치고 다시 빌드해요",
+            "`git rm --cached components/Cart.tsx`를 치고 커밋해요"
           ],
           "answer": 0,
-          "explain": "`git mv`는 디스크의 이름과 git이 기억하는 이름을 한 번에 바꿔요. 대소문자만 달라도 `renamed`로 잡혀요.",
+          "notes": [
+            "",
+            "git은 바뀐 줄 몰라서 `nothing to commit`이 나와요. 레포에는 `Cart.tsx`가 남아요.",
+            "내 컴퓨터의 설정만 바뀌어요. 레포에 적힌 이름은 그대로라 팀원은 계속 멈춰요.",
+            "레포에서 파일이 아예 빠져요. 새로 받은 팀원에게는 `Cart.tsx`도 `cart.tsx`도 없어요."
+          ],
+          "explain": "`git mv`는 디스크의 이름과 git이 기억하는 이름을 한 번에 바꿔요. `git status`에 `renamed`가 나오면 커밋해서 올려요.",
           "page": 13
         }
       ]
@@ -140,29 +195,41 @@
       "questions": [
         {
           "id": "x1",
-          "q": "kim이 Mac에서 `회의:12-17.md` 파일을 만들어 올렸어요. 무엇이 문제인가요?",
+          "q": "Mac을 쓰는 kim이 파일 네 개를 만들어 올렸어요. Windows를 쓰는 lee가 clone할 때 못 받는 파일은 무엇인가요?",
           "choices": [
-            "Mac에서도 파일이 안 만들어져요",
-            "`:`는 Windows가 파일 이름에 못 써서 Windows 팀원이 그 파일을 못 받아요",
-            "GitHub이 한글 파일 이름을 거절해요",
-            "Linux 배포 서버에서 `Module not found`가 나요"
+            "`회의록-12-17.md`",
+            "`가격표 (최종).csv`",
+            "`today's-menu.md`",
+            "`신메뉴?.md`"
           ],
-          "answer": 1,
-          "explain": "Windows는 `\\ / : * ? \" < > |`를 파일 이름에 못 써요. Mac에서는 만들어져도 Windows 팀원은 못 받아서 `회의-12-17.md`처럼 바꿔요.",
+          "answer": 3,
+          "notes": [
+            "빼기표는 Windows에서도 써요. `회의:12-17.md`처럼 `:`를 쓰면 못 받아요.",
+            "띄어쓰기와 괄호는 받아져요. 터미널에서 칠 때 따옴표로 감싸야 해서 불편할 뿐이에요.",
+            "작은따옴표는 써도 돼요. 못 쓰는 것은 큰따옴표예요.",
+            ""
+          ],
+          "explain": "Windows는 `\\ / : * ? \" < > |`를 파일 이름에 못 써요. Mac에서 `git mv`로 이름을 바꿔 올리면 lee도 받아요.",
           "page": 14
         },
         {
           "id": "x2",
-          "q": "lee가 Windows에서 올린 `setup.sh`를 kim이 pull해서 실행했더니 아래처럼 나와요. lee가 할 일은 무엇인가요?",
-          "code": " create mode 100644 setup.sh\n~/practice/team-intro $ ./setup.sh\nbash: ./setup.sh: Permission denied",
+          "q": "Mac을 쓰는 park이 pull로 받은 `deploy.sh`를 실행하니 아래처럼 멈춰요. park도 실행하고, 다음에 받는 팀원도 바로 실행하게 하려면 어떻게 하나요?",
+          "code": "$ git ls-files -s deploy.sh\n100644 985a268e92995c40344ba794fdc2d3e3dcf0ce39 0\tdeploy.sh\n$ ./deploy.sh\nzsh: permission denied: ./deploy.sh",
           "choices": [
-            "`.gitattributes`에 `*.sh text eol=crlf`를 적어요",
-            "`setup.sh`를 지우고 Mac에서 다시 만들어요",
-            "`git update-index --chmod=+x setup.sh` 뒤 커밋해요",
-            "`git config core.filemode false`를 쳐요"
+            "`bash deploy.sh`로 실행하고, 팀원에게도 그렇게 치라고 알려요",
+            "`git update-index --chmod=+x deploy.sh`를 치고 커밋해서 올려요",
+            "`chmod +x deploy.sh`를 치고, add하고 커밋해서 올려요",
+            "`.gitattributes`에 `*.sh text eol=lf`를 적고 커밋해서 올려요"
           ],
           "answer": 2,
-          "explain": "Windows 디스크에는 실행 권한 칸이 없어서 `100644`로 올라갔어요. git에 직접 `+x`를 적어 커밋하면 `mode change 100644 => 100755`가 돼요.",
+          "notes": [
+            "지금은 실행돼요. 그래도 레포에는 `100644`로 남아서 받는 사람마다 또 멈춰요.",
+            "기록에는 `100755`가 들어가지만 park의 파일에는 권한이 없어서 여전히 멈춰요. 권한 칸이 없는 Windows에서 쓰는 방법이에요.",
+            "",
+            "줄 끝 규칙이에요. 실행 권한은 그대로 `100644`예요."
+          ],
+          "explain": "Mac은 디스크에 실행 권한이 있어요. `chmod +x`로 켜고 add하면 `mode change 100644 => 100755`로 커밋돼요.",
           "page": 15
         }
       ]

@@ -83,7 +83,7 @@ create-next-app이 만든 `.gitignore`에는 `.env*`가 있지만 `certs/`가 �
 
 ### `.env.example`
 
-```bash
+```dotenv
 # 이름만 적고 값은 비워 둬요. cp .env.example .env.local 뒤 값을 채워요.
 
 # 데이터베이스 연결 주소 (서버에서만 읽어요. NEXT_PUBLIC_을 붙이지 않아요)
@@ -302,8 +302,9 @@ git pull origin main
 | 메시지 | 원인과 해결 |
 | --- | --- |
 | `remote: error: GH006: Protected branch update failed for refs/heads/main.` | main은 PR로만 바뀌어요. 6강 케이스 8처럼 `git branch 이름표`, `git reset --hard HEAD~1`, `git checkout 이름표`, `git push origin 이름표` 뒤 PR을 열어요 |
-| `! [rejected] main -> main (fetch first)` (첫 push) | GitHub에서 레포를 만들 때 README를 같이 만들었어요. `git pull origin main`을 쳐요 |
-| `fatal: refusing to merge unrelated histories` | 위 경우에 기록이 따로 시작했어요. 이때만 `git pull origin main --allow-unrelated-histories`로 한 번 합치고 push해요 |
+| `! [rejected] main -> main (fetch first)` (첫 push) | GitHub에서 레포를 만들 때 README를 같이 만들었어요. 그 레포에 README밖에 없으면 레포를 지우고(11강) 빈 레포로 다시 만드는 편이 쉬워요. 그대로 쓰려면 `git pull origin main`을 치고 아래 두 줄을 이어서 봐요 |
+| `fatal: Need to specify how to reconcile divergent branches.` | pull 설정이 없어요. 6강처럼 `git config --global pull.rebase false`를 한 번 치고 다시 pull해요 |
+| `fatal: refusing to merge unrelated histories` | GitHub의 README와 내 첫 커밋이 따로 시작한 기록이에요. 이때만 `git pull origin main --allow-unrelated-histories`를 쳐요. README.md가 양쪽에 있어서 `CONFLICT (add/add)`가 나요. 6강처럼 README.md를 열어 내 내용만 남기고 `git add README.md`, `git commit -m "chore: GitHub의 README와 합치기"`, `git push origin main`을 쳐요 |
 | `git status`에 `.env.example`이 안 나와요 | `.env*`가 숨겼어요. `.gitignore`의 `.env*` 아래에 `!.env.example` |
 | `.gitignore`에 적었는데 ` M .env.local`이 계속 나와요 | 이미 커밋한 파일이에요. `git rm --cached .env.local` 뒤 커밋하고, 비밀번호를 바꿔요 |
 | PR을 열었는데 본문 칸이 비어 있어요 | 템플릿이 아직 main에 없어요. 템플릿부터 main에 합쳐요 |

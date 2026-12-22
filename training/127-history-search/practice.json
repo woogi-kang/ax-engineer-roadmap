@@ -223,7 +223,7 @@
   {
    "id": "to-pr-1",
    "page": 11,
-   "title": "커밋 바로 위 Merge 줄에 PR 번호가 있어요",
+   "title": "Merge 줄에 PR 번호와 이름표가 있어요",
    "part": "3. 커밋에서 PR까지",
    "steps": [
     {
@@ -241,8 +241,47 @@
    ]
   },
   {
+   "id": "pr-check-1",
+   "page": 12,
+   "title": "그 PR에 정말 들었는지 뽑아 봐요",
+   "part": "3. 커밋에서 PR까지",
+   "steps": [
+    {
+     "cmd": "git log --oneline 8fbc9d7^1..8fbc9d7",
+     "out": [
+      "8fbc9d7 Merge pull request #15 from kim/feature/park-sale",
+      "dbe17f0 feat: 겨울 할인 아메리카노 4300원"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "pr-check-2",
+   "page": 12,
+   "title": "그 PR에 정말 들었는지 뽑아 봐요",
+   "part": "3. 커밋에서 PR까지",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "같은 PR을 Squash and merge로 합쳤다면"
+     ]
+    },
+    {
+     "cmd": "git log --oneline -3",
+     "out": [
+      "7e961b1 feat: 겨울 할인 아메리카노 4300원 (#15)",
+      "79e8147 style: menu.json 들여쓰기 4칸으로",
+      "d2379c9 docs: README에 영업시간 추가"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
    "id": "typo-1",
-   "page": 13,
+   "page": 14,
    "title": "파일 이름이 틀리면 --가 있을 때와 없을 때가 달라요",
    "part": "4. 함정과 실제 상황",
    "steps": [
@@ -259,7 +298,7 @@
   },
   {
    "id": "typo-2",
-   "page": 13,
+   "page": 14,
    "title": "파일 이름이 틀리면 --가 있을 때와 없을 때가 달라요",
    "part": "4. 함정과 실제 상황",
    "steps": [
@@ -272,7 +311,7 @@
   },
   {
    "id": "case1-1",
-   "page": 14,
+   "page": 15,
    "title": "상황 1 · \"아메리카노 4500원 아니었어요?\"",
    "part": "4. 함정과 실제 상황",
    "steps": [
@@ -312,7 +351,7 @@
   },
   {
    "id": "case2-1",
-   "page": 15,
+   "page": 16,
    "title": "상황 2 · README에서 영업시간 줄이 사라졌어요",
    "part": "4. 함정과 실제 상황",
    "steps": [
@@ -329,7 +368,7 @@
   },
   {
    "id": "case2-2",
-   "page": 15,
+   "page": 16,
    "title": "상황 2 · README에서 영업시간 줄이 사라졌어요",
    "part": "4. 함정과 실제 상황",
    "steps": [

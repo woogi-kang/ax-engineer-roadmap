@@ -114,7 +114,8 @@
      "cmd": "git push origin main",
      "out": [
       "To https://github.com/kim/cafe-app.git",
-      "   6ee52a4..60fca72  main -> main"
+      " ! [rejected]        main -> main (fetch first)",
+      "error: failed to push some refs to 'https://github.com/kim/cafe-app.git'"
      ],
      "cwd": "~/practice/cafe-app"
     }

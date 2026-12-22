@@ -478,18 +478,18 @@ o.append(h_)
 LX = L + tw_ + 60
 mi = next(i for i, l in enumerate(cl) if "Merge branch" in l[1])
 wi = next(i for i, l in enumerate(cl) if l[1].endswith(" wip"))
-for k, (ri, txt, col) in enumerate([(mi, "pull하다 생긴 합치기 커밋", OR), (wi, "무엇을 했는지 모르는 메시지", RED)], 1):
+for k, (ri, txt, col) in enumerate([(mi, "pull하다 생긴 merge 커밋", OR), (wi, "무엇을 했는지 모르는 메시지", RED)], 1):
     ln = ltext(cl[ri])
     o.append(pen_box(k, L + 18, ty(TY, ri, S) + 2, min(tw_ - 36, tw(ln, S) + 28), lh(S) - 4, col, 4))
     o.append(lab(LX, ty(TY, ri, S) + 4, txt, col, 28, order=k, at=DELAY(200)))
-pl = T("why-main", "git push origin main", 2)[:3]
+pl = T("why-main", "git push origin main", 3)[:3]  # park의 두 번째 push (거절)
 ph, pw, phh = term(pl, 0, 0, size=24, tid="t-park")
 PX, PY = RIGHT - pw, TY + th_ + 50
 ph, pw, phh = term(pl, PX, PY, size=24, tid="t-park", title="park의 터미널", shadow=SH_SAT, attrs=SLIDE(3, 300, 0))
 o.append(ph)
 o.append(lab(L, PY + 30, "park의 \"fix: 급하게 고침\"은<br>pull부터 하라며 거절됐어요", PARK, 30, order=3, at=DELAY(300)))
 o.append(caption("규칙이 없으면 서로 기다리지 않고 main에 바로 올려요.", 956))
-W("why-main", o, "두 번째 장면이에요. 규칙 없이 셋이 main에 바로 push했어요. park이 wip라는 커밋을 먼저 올렸고, lee는 push가 거절되자 git pull origin main으로 합친 뒤 다시 올렸어요. 이때 Merge branch 'main' of ... 커밋이 생겼어요. 그 사이 park의 급한 수정은 fetch first로 거절돼 아직 못 올라갔어요. 누가 무엇을 바꿨는지 보려면 커밋을 하나씩 열어 봐야 해요. 이번 자료의 뒷부분에서 main을 PR로만 바꾸게 막아서 이 장면을 없애요. 합치기 커밋이 왜 생기는지는 6강과 8강에서 봤어요. " + HOW)
+W("why-main", o, "두 번째 장면이에요. 규칙 없이 셋이 main에 바로 push했어요. park이 wip라는 커밋을 먼저 올렸고, lee는 push가 거절되자 git pull origin main으로 합친 뒤 다시 올렸어요. 이때 Merge branch 'main' of ... 커밋이 생겼어요. 그 사이 park의 급한 수정은 fetch first로 거절돼 아직 못 올라갔어요. 누가 무엇을 바꿨는지 보려면 커밋을 하나씩 열어 봐야 해요. 이번 자료의 뒷부분에서 main을 PR로만 바꾸게 막아서 이 장면을 없애요. merge 커밋이 왜 생기는지는 6강과 8강에서 봤어요. " + HOW)
 
 # ============================== map ==============================
 o = [sec("map")] + head("들어가기", "첫 세팅은 레포를 만든 사람이 한 번에 해요", INK)
@@ -931,7 +931,7 @@ o.append(at(30, 384, gh_button("Merge pull request", color="#94A3B8")))
 o.append('</div></div>')
 o.append(lab(PX, 760, "승인과 Approve 버튼은<br>13강 코드 리뷰에서 봐요", INK, 26, order=3, w=PW, at=DELAY(300)))
 o.append(caption("처음부터 이름표에서 일하면 이 장면은 생기지 않아요.", 956))
-W("via-branch", o, "거절된 커밋은 6강의 사례 8과 같은 순서로 이름표에 옮겨요. 첫 클릭에 앞 세 줄을 밝혀요. git branch feature/lee-menu로 지금 커밋에 이름표를 붙이고, git reset --hard HEAD~1로 main을 한 칸 되돌려요. 둘째 클릭에 뒤 네 줄을 밝혀요. git checkout으로 이름표로 옮겨 가서 git push origin feature/lee-menu로 이름표를 올려요. 셋째 클릭에 오른쪽 PR 화면이 들어와요. PR을 열면 승인 1명이 있을 때까지 Merge 버튼이 막혀 있어요. 승인하는 법은 13강(코드 리뷰와 PR 병합)에서 봐요. 처음부터 이름표에서 일했다면 이 장은 필요 없어요. " + HOW + " 실제 GitHub는 이름표를 처음 올릴 때 remote: Create a pull request for 'feature/lee-menu' 같은 안내 줄을 더 보내요. 대신한 서버는 그 줄을 보내지 않아서 빠졌어요. PR 화면은 다시 그렸어요.")
+W("via-branch", o, "거절된 커밋은 6강의 케이스 8과 같은 순서로 이름표에 옮겨요. 첫 클릭에 앞 세 줄을 밝혀요. git branch feature/lee-menu로 지금 커밋에 이름표를 붙이고, git reset --hard HEAD~1로 main을 한 칸 되돌려요. 둘째 클릭에 뒤 네 줄을 밝혀요. git checkout으로 이름표로 옮겨 가서 git push origin feature/lee-menu로 이름표를 올려요. 셋째 클릭에 오른쪽 PR 화면이 들어와요. PR을 열면 승인 1명이 있을 때까지 Merge 버튼이 막혀 있어요. 승인하는 법은 13강(코드 리뷰와 PR 병합)에서 봐요. 처음부터 이름표에서 일했다면 이 장은 필요 없어요. " + HOW + " 실제 GitHub는 이름표를 처음 올릴 때 remote: Create a pull request for 'feature/lee-menu' 같은 안내 줄을 더 보내요. 대신한 서버는 그 줄을 보내지 않아서 빠졌어요. PR 화면은 다시 그렸어요.")
 
 # ============================== merge-settings ==============================
 o = [sec("merge-settings")] + head(EB4, "합치기 버튼은 하나만 켜고, 합친 이름표는 자동으로 지워요", GR)
@@ -1055,9 +1055,9 @@ def kc(t):
     return f'<span style="font-family:{MONO};font-size:21px;font-weight:700">{e(t)}</span>'
 
 
-TRB = [("GH006: Protected branch update failed", "main은 PR로만 바뀌어요", "이름표로 옮겨 push한 뒤 PR (6강 사례 8)"),
-       ("! [rejected] main -> main (fetch first)", "GitHub에 내 컴퓨터에 없는 커밋이 있어요", kc("git pull origin main")),
-       ("fatal: refusing to merge unrelated histories", "GitHub에서 README를 만들어 기록이 둘이에요", kc("git pull origin main") + "<br>" + kc("--allow-unrelated-histories")),
+TRB = [("GH006: Protected branch update failed", "main은 PR로만 바뀌어요", "이름표로 옮겨 push한 뒤 PR (6강 케이스 8)"),
+       ("! [rejected] main -> main (fetch first)", "GitHub에 내 컴퓨터에 없는 커밋이 있어요", "빈 레포로 다시 만들기. 그대로 쓰면<br>" + kc("git pull origin main")),
+       ("fatal: refusing to merge unrelated histories", "GitHub에서 README를 만들어 기록이 둘이에요", kc("--allow-unrelated-histories") + " 붙여 pull<br>README.md 충돌은 내 것을 남겨요"),
        ("git status에 .env.example이 없어요", ".env*가 숨겼어요", ".gitignore에 " + kc("!.env.example")),
        (" M .env.local이 계속 나와요", "이미 커밋한 파일이에요", kc("git rm --cached .env.local") + ", 비밀번호 바꾸기"),
        ("PR 본문 칸이 비어 있어요", "템플릿이 아직 main에 없어요", "템플릿부터 main에 합치기"),
@@ -1072,7 +1072,7 @@ for q, a_, c_ in TRB:
           else f'<span style="font-size:24px;font-weight:700;color:{INK}">{e(q)}</span>')
     data.append([qh, e(a_), c_ if "<span" in c_ else e(c_)])
 o += rows(L, 246, 1728, data, cols, 96, order_of=lambda i: 1, at_of=lambda i: DELAY(i * 100), kind="rise")
-W("trouble", o, "막혔을 때 위에서부터 맞는 줄을 찾아요. 1번은 4파트에서 본 거절이에요. 2번과 3번은 GitHub에서 레포를 만들 때 README를 같이 만든 경우예요. 첫 push가 fetch first로 거절되고, pull하면 처음부터 기록이 따로 시작했다며 다시 거절돼요. 이때만 --allow-unrelated-histories를 붙여 한 번 합쳐요. 처음부터 빈 레포로 만들면 생기지 않아요. 4번은 2파트, 5번은 5파트 처음 장면이에요. 6번은 템플릿이 기본 브랜치에 있어야 쓸 수 있어서 생겨요. 7번은 바로 앞 장이에요. 1번에서 3번의 에러 문장은 tools/demo.sh에서 실제로 실행한 결과예요. 1번의 GitHub 쪽 문장은 문서와 실제 push 기록에서 옮겼어요.")
+W("trouble", o, "막혔을 때 위에서부터 맞는 줄을 찾아요. 1번은 4파트에서 본 거절이에요. 2번과 3번은 GitHub에서 레포를 만들 때 README를 같이 만든 경우예요. 첫 push가 fetch first로 거절되고, pull하면 처음부터 기록이 따로 시작했다며 다시 거절돼요. GitHub에 README밖에 없으면 레포를 지우고 빈 레포로 다시 만드는 편이 쉬워요. 그대로 쓰려면 이때만 --allow-unrelated-histories를 붙여 합쳐요. README.md가 양쪽에 있어서 충돌이 나니, 6강처럼 내 내용을 남기고 add, commit한 뒤 push해요. pull이 Need to specify how to reconcile divergent branches로 멈추면 git config --global pull.rebase false를 한 번 쳐요. 4번은 2파트, 5번은 5파트 처음 장면이에요. 6번은 템플릿이 기본 브랜치에 있어야 쓸 수 있어서 생겨요. 7번은 바로 앞 장이에요. 1번에서 3번의 에러 문장은 tools/demo.sh에서 실제로 실행한 결과예요. 1번의 GitHub 쪽 문장은 문서와 실제 push 기록에서 옮겼어요.")
 
 # ============================== checklist ==============================
 o = [f'<section id="checklist" data-transition="fade" style="background:{BG};color:{INK};font-family:{SANS};font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">',

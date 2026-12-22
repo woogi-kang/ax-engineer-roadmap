@@ -5,42 +5,60 @@
       "questions": [
         {
           "id": "r1",
-          "q": "`git revert`에 `--no-edit`를 붙이면 무엇이 달라지나요?",
+          "q": "kim이 `git revert --no-edit 1d726d0`을 쳤고, 오류 없이 끝났어요. 이 순간의 상태로 맞는 것은 무엇인가요?",
           "choices": [
-            "커밋을 만들지 않고 파일만 되돌려요",
-            "편집기를 열지 않고 기본 메시지 그대로 커밋을 만들어요",
-            "되돌리는 커밋을 만들고 push까지 해요",
-            "실수한 커밋을 기록에서 지워요"
+            "파일만 되돌아왔고 커밋은 직접 해야 해요",
+            "내 main에만 되돌리는 커밋이 생겼어요",
+            "GitHub에도 되돌리는 커밋이 올라갔어요",
+            "`git log`에서 `1d726d0`이 사라졌어요"
           ],
           "answer": 1,
-          "explain": "`--no-edit`는 편집기를 열고 닫는 단계만 건너뛰어요. 결과는 편집기에서 `:wq`로 닫은 뒤와 같아요.",
+          "notes": [
+            "커밋까지 만들어요. `git status`를 치면 새로 커밋할 것이 없어요.",
+            "",
+            "올리는 일은 `git push origin main`이 해요. 아직 팀원은 되돌린 것을 몰라요.",
+            "revert는 옛 커밋을 두고 새 커밋을 쌓아요. 지우는 명령은 reset이에요."
+          ],
+          "explain": "`--no-edit`는 편집기를 열고 닫는 단계만 건너뛰어요. 되돌리는 커밋이 하나 생기고, push는 따로 해요.",
           "page": 7
         },
         {
           "id": "r2",
-          "q": "kim이 revert한 뒤 `git log --oneline`을 쳤어요. 이 기록에서 알 수 있는 것은 무엇인가요?",
+          "q": "kim이 되돌렸다고 했는데 lee가 GitHub을 보니 그대로예요. kim의 화면은 아래와 같아요. kim이 칠 명령은 무엇인가요?",
           "code": "5ba62c5 (HEAD -> main) Revert \"chore: 안 쓰는 파일 정리\"\n1d726d0 (origin/main, origin/HEAD) chore: 안 쓰는 파일 정리\nd683da1 docs: 팀 이름 뒤에 인원 적기",
           "choices": [
-            "`1d726d0`이 지워지고 `5ba62c5`로 바뀌었어요",
-            "GitHub에도 `5ba62c5`가 이미 올라갔어요",
-            "`1d726d0`은 그대로 있고, 그 위에 되돌리는 커밋 `5ba62c5`가 쌓였어요",
-            "lee가 만든 커밋이 맨 위에 생겼어요"
+            "`git pull origin main`",
+            "`git revert --continue`",
+            "`git push origin main`",
+            "`git add lee.md`"
           ],
           "answer": 2,
-          "explain": "revert는 실수한 커밋을 두고 거꾸로 하는 새 커밋을 만들어요. `origin/main`이 아직 `1d726d0`에 있으니 GitHub에는 아직 안 올라갔어요.",
+          "notes": [
+            "GitHub에 kim이 안 받은 커밋은 없어요. 받아도 되돌리는 커밋은 내 컴퓨터에만 있어요.",
+            "충돌로 멈췄을 때 치는 명령이에요. 되돌리는 커밋은 이미 만들어졌어요.",
+            "",
+            "되돌린 파일은 커밋에 들어 있어요. 더 담을 것이 없어요."
+          ],
+          "explain": "`origin/main`이 아직 `1d726d0`에 있어요. 그 위의 `5ba62c5`는 kim의 컴퓨터에만 있으니 push해요.",
           "page": 8
         },
         {
           "id": "r3",
-          "q": "kim이 revert 커밋을 push했어요. lee는 무엇을 하면 되나요?",
+          "q": "kim이 `lee.md`를 지우는 커밋을 push했다가 바로 revert해서 또 push했어요. lee는 두 커밋을 아직 안 받았어요. lee가 `git pull origin main`을 치면 어떻게 되나요?",
           "choices": [
-            "`git pull origin main`만 하면 돼요",
-            "`git reset --hard HEAD~1`로 lee 기록도 맞춰요",
-            "`lee.md`를 직접 다시 만들어 커밋해요",
-            "`git push --force origin main`으로 자기 기록을 올려요"
+            "두 커밋을 다 받고 `lee.md`는 그대로 있어요",
+            "먼저 올라간 커밋만 받아 `lee.md`가 지워져요",
+            "지운 쪽과 되돌린 쪽이 부딪혀 충돌이 나요",
+            "바뀐 것이 없다며 `Already up to date.`가 나와요"
           ],
           "answer": 0,
-          "explain": "revert는 누구의 기록도 지우지 않아서 lee는 평소처럼 pull만 해요. Fast-forward로 `lee.md`가 돌아와요.",
+          "notes": [
+            "",
+            "pull은 GitHub의 끝까지 받아요. 중간에서 멈추지 않아요.",
+            "lee는 고친 것이 없어요. 앞으로 옮겨 가기만 하니 충돌이 안 나요.",
+            "파일은 그대로여도 커밋은 두 개 늘었어요. `Fast-forward`가 나와요."
+          ],
+          "explain": "지우는 커밋과 되돌리는 커밋이 차례로 들어와서 파일은 처음 모습이에요. 두 커밋은 기록에 남아요.",
           "page": 9
         }
       ]
@@ -50,42 +68,60 @@
       "questions": [
         {
           "id": "c1",
-          "q": "`e062c30 feat: 공지 추가` 뒤에 `32e9d32 docs: 공지에 장소 적기`를 커밋했어요. 둘 다 되돌리는 명령으로 맞는 것은 무엇인가요?",
+          "q": "kim이 `a41c2f0 feat: 할인 배너`와 `b7e90d3 style: 배너 색 바꾸기`를 차례로 커밋하고 둘 다 push했어요. 배너를 통째로 되돌리려면 무엇을 치나요?",
           "choices": [
-            "`git revert --no-edit e062c30 32e9d32`",
-            "`git revert --no-edit 32e9d32 e062c30`",
-            "`git revert --no-edit e062c30`",
-            "`git reset --hard HEAD~2`"
+            "`git revert --no-edit a41c2f0 b7e90d3`",
+            "`git revert --no-edit a41c2f0`",
+            "`git reset --hard HEAD~2`",
+            "`git revert --no-edit b7e90d3 a41c2f0`"
           ],
-          "answer": 1,
-          "explain": "새것부터 적어야 뒤 커밋이 고친 줄과 부딪히지 않아요. 적은 순서대로 하나씩 되돌리는 커밋이 두 개 생겨요.",
+          "answer": 3,
+          "notes": [
+            "옛것부터 되돌리면 뒤 커밋이 같은 파일을 고쳐 둬서 충돌로 멈춰요.",
+            "색을 바꾼 커밋이 뒤에 있어서 충돌이 나요. 두 커밋을 다 적어야 해요.",
+            "이미 push했으니 GitHub에는 두 커밋이 남아요. 다음 push가 거절돼요.",
+            ""
+          ],
+          "explain": "새것부터 적으면 색을 먼저 되돌리고 배너를 빼요. 되돌리는 커밋이 두 개 생겨요. push 전이었다면 reset도 돼요.",
           "page": 10
         },
         {
           "id": "c2",
-          "q": "`git revert --no-edit 4aab595`를 쳤더니 아래처럼 멈췄어요. 왜인가요?",
-          "code": "Auto-merging README.md\nCONFLICT (content): Merge conflict in README.md\nerror: could not revert 4aab595... docs: 팀 이름을 깃벗으로 정하기",
+          "q": "team.md의 첫 줄을 세 번 고쳤어요. 가운데 커밋 '팀 붙이기'만 되돌리려니 아래처럼 멈췄어요. 인원은 남기고 '팀'만 빼려면 무엇만 남겨 저장하나요?",
+          "code": "<<<<<<< HEAD\n# 깃벗 팀 (3명)\n=======\n# 깃벗\n>>>>>>> parent of 6dd30ea (docs: 팀 이름에 팀 붙이기)",
           "choices": [
-            "`4aab595`가 merge 커밋이라 `-m`이 필요해요",
-            "`4aab595`가 아직 push 전 커밋이라서요",
-            "`--no-edit`를 붙여서 메시지를 못 적었어요",
-            "`4aab595`가 고친 줄을 뒤 커밋 `d683da1`이 또 고쳐서 git이 정하지 못해요"
+            "`# 깃벗 팀 (3명)`",
+            "`# 깃벗`",
+            "`# 깃벗 (3명)`",
+            "`# 깃벗 팀`"
           ],
-          "answer": 3,
-          "explain": "되돌리려면 `# 깃벗 팀`을 `# team-intro`로 바꿔야 하는데, 지금 줄은 `# 깃벗 팀 (3명)`이에요. 어느 쪽으로 할지 git이 정하지 못해서 충돌이 나요.",
+          "answer": 2,
+          "notes": [
+            "지금 줄 그대로예요. 되돌리려던 '팀'이 남아요.",
+            "되돌린 커밋 바로 앞의 줄이에요. 그 뒤에 적은 인원까지 사라져요.",
+            "",
+            "인원만 빠지고 '팀'은 남았어요. 바라던 것과 거꾸로예요."
+          ],
+          "explain": "위쪽은 지금 줄, 아래쪽은 되돌릴 커밋 바로 앞의 줄이에요. 뒤 커밋이 더한 인원은 두고 '팀'만 빼면 돼요.",
           "page": 11
         },
         {
           "id": "c3",
-          "q": "README.md의 충돌 표시를 지우고 남길 내용만 적어 저장했어요. 다음에 칠 명령은 무엇인가요?",
+          "q": "revert하다 충돌이 났는데, 팀과 얘기해 보니 되돌리지 않기로 했어요. README.md에는 충돌 표시가 남아 있어요. 무엇을 치나요?",
           "choices": [
-            "`git add README.md` 뒤 `git revert --continue`",
-            "`git revert --continue` 뒤 `git add README.md`",
-            "`git revert --abort` 뒤 `git push origin main`",
-            "`git add README.md` 뒤 `git push origin main`"
+            "`git revert --abort`",
+            "`git revert --continue`",
+            "`git reset HEAD~1`",
+            "`git add README.md`"
           ],
           "answer": 0,
-          "explain": "고친 파일을 add해서 충돌을 풀었다고 알린 뒤 `--continue`로 되돌리기를 마저 끝내요. `--abort`는 revert 전으로 돌아가는 명령이에요.",
+          "notes": [
+            "",
+            "되돌리기를 마저 끝내는 명령이에요. 표시가 남아 있으면 `unmerged files` 오류로 멈춰요.",
+            "되돌리는 커밋은 아직 없어요. 멀쩡한 마지막 커밋이 풀려요.",
+            "충돌 표시가 든 채로 담겨요. 그대로 커밋하면 표시가 코드에 남아요."
+          ],
+          "explain": "`--abort`는 revert를 치기 전으로 돌려놔요. README.md의 충돌 표시도 없어져요.",
           "page": 12
         }
       ]
@@ -95,43 +131,59 @@
       "questions": [
         {
           "id": "m1",
-          "q": "PR로 합친 커밋을 되돌리려다 아래 오류가 났어요. 다음에 칠 명령은 무엇인가요?",
-          "code": "error: commit 4eb1e87ba0be1ccecd5179527529130a4d623cd8 is a merge but no -m option was given.\nfatal: revert failed",
+          "q": "합친 PR을 되돌리려고 `git revert --no-edit a91e0c2`를 쳤더니 아래처럼 멈췄어요. main을 기준으로 되돌리는 명령은 무엇인가요?",
+          "code": "error: commit a91e0c27… is a merge but no -m option was given.\nfatal: revert failed",
           "choices": [
-            "`git revert --no-edit 5404e6d`",
+            "`git revert --no-edit HEAD^2`",
             "`git revert --continue`",
-            "`git revert -m 1 --no-edit 4eb1e87`",
-            "`git revert -m 2 --no-edit 4eb1e87`"
+            "`git revert -m 2 --no-edit a91e0c2`",
+            "`git revert -m 1 --no-edit a91e0c2`"
           ],
-          "answer": 2,
-          "explain": "merge 커밋은 부모가 둘이라 어느 쪽을 기준으로 할지 `-m`으로 알려 줘요. GitHub에서 합친 PR은 main이 1번 부모라 거의 늘 `-m 1`이에요.",
+          "answer": 3,
+          "notes": [
+            "`HEAD^2`는 PR의 마지막 커밋이에요. 커밋이 여럿이면 나머지가 남아요.",
+            "아직 시작도 안 했어요. `no cherry-pick or revert in progress`가 나와요.",
+            "PR 쪽이 기준이 돼요. PR이 아니라 그사이 main에 들어온 변경이 빠져요.",
+            ""
+          ],
+          "explain": "합친 커밋은 부모가 둘이라 기준을 `-m`으로 알려 줘요. GitHub에서 합친 PR은 main이 1번 부모예요.",
           "page": 13
         },
         {
           "id": "m2",
-          "q": "`git log -1 4eb1e87`에 `Merge: 97cb7b9 5404e6d`가 보여요. 1번 부모는 무엇인가요?",
+          "q": "PR에 커밋이 세 개 있었고, Create a merge commit으로 합쳤어요. 합친 커밋을 `git revert -m 1 --no-edit`로 되돌리면 되돌리는 커밋은 몇 개 생기나요?",
           "choices": [
-            "`5404e6d`, feature/menu 이름표의 끝",
-            "`97cb7b9`, 합치기 전 main",
-            "`4eb1e87`, merge 커밋 자신",
-            "`d3901b1`, PR의 첫 커밋"
+            "네 개. PR의 커밋 셋과 합친 커밋을 하나씩 되돌려요",
+            "한 개. PR이 들여온 변경을 한꺼번에 빼요",
+            "세 개. PR의 커밋을 새것부터 하나씩 되돌려요"
           ],
           "answer": 1,
-          "explain": "`Merge:` 줄의 앞이 1번 부모(합치기 전 main), 뒤가 2번 부모(PR 이름표의 끝)예요.",
-          "page": 14
+          "notes": [
+            "합친 커밋 하나만 적었으니 그것만 되돌려요. PR의 커밋을 따로 되돌리지 않아요.",
+            "",
+            "PR의 커밋 셋은 기록에 그대로 있어요. 되돌리는 커밋은 적은 해시마다 하나예요."
+          ],
+          "explain": "합치기 전 main과 비교해서 달라진 것을 모두 빼는 커밋이 하나 생겨요. PR이 새로 만든 파일도 사라져요.",
+          "page": 15
         },
         {
           "id": "m3",
-          "q": "합쳐진 PR #3 화면에서 Revert 버튼을 눌렀어요. 그다음은 어떻게 되나요?",
+          "q": "lee가 합쳐진 PR #3에서 Revert 버튼을 눌러 새 PR이 열렸어요. 그런데 main에는 메뉴판이 그대로 있어요. 왜인가요?",
           "choices": [
-            "main에서 PR #3의 커밋이 바로 지워져요",
-            "feature/menu 브랜치가 지워지고 끝나요",
-            "되돌리는 새 PR이 만들어지고, 그 PR을 합쳐야 main이 바뀌어요",
-            "팀원 컴퓨터에서도 저절로 revert돼요"
+            "lee의 컴퓨터에서 pull을 안 받아서요",
+            "GitHub이 되돌리는 데 시간이 걸려서요",
+            "새로 열린 PR을 아직 합치지 않아서요",
+            "feature/menu 이름표가 아직 남아 있어서요"
           ],
           "answer": 2,
-          "explain": "버튼은 `git revert -m 1`을 GitHub에서 대신 해 주고 그 결과를 PR로 감싸요. 그 PR(#4)을 합쳐야 main이 바뀌어요.",
-          "page": 16
+          "notes": [
+            "GitHub의 main 이야기예요. 내 컴퓨터가 받았는지와 상관없어요.",
+            "기다려도 바뀌지 않아요. 사람이 PR을 합쳐야 해요.",
+            "",
+            "이름표를 지워도 main은 그대로예요. 합친 커밋이 이미 main에 있어요."
+          ],
+          "explain": "버튼은 되돌리는 커밋을 새 이름표에 만들고 PR로 열어 줘요. 이 PR도 리뷰를 받고 합쳐야 main이 바뀌어요.",
+          "page": 17
         }
       ]
     },
@@ -140,29 +192,41 @@
       "questions": [
         {
           "id": "f1",
-          "q": "push한 `1d726d0`을 `git reset --hard HEAD~1`로 지우고 push했더니 아래처럼 나왔어요. 왜 거절됐나요?",
+          "q": "kim이 push한 커밋을 `git reset --hard HEAD~1`로 지웠다가 push가 거절됐어요. hint대로 `git pull origin main`을 치면 지웠던 커밋은 어떻게 되나요?",
           "code": " ! [rejected]        main -> main (non-fast-forward)\nerror: failed to push some refs to 'https://github.com/kim/team-intro.git'",
           "choices": [
-            "GitHub에 쓰기 권한이 없어서요",
-            "pull 설정이 안 돼 있어서요",
-            "reset이 `1d726d0`을 GitHub에서도 이미 지워서요",
-            "GitHub이 한 칸 앞서 있어서, 그대로 올리면 `1d726d0`이 사라지기 때문이에요"
+            "GitHub에서도 같이 지워져요",
+            "충돌이 나서 어느 쪽을 남길지 골라야 해요",
+            "지운 채로 두고 push만 다시 되게 해 줘요",
+            "내 main에 다시 내려와 GitHub과 같아져요"
           ],
           "answer": 3,
-          "explain": "GitHub에는 아직 `1d726d0`이 있어서 kim의 main보다 한 칸 앞서요. hint대로 pull하면 `1d726d0`이 다시 내려오니, 처음부터 revert가 맞아요.",
+          "notes": [
+            "pull은 받기만 해요. GitHub의 기록을 바꾸지 않아요.",
+            "reset 뒤에 새로 만든 커밋이 없어요. 앞으로 옮겨 가기만 하니 충돌이 안 나요.",
+            "받고 나면 지우기 전으로 돌아가요. push할 것도 없어요.",
+            ""
+          ],
+          "explain": "GitHub에는 그 커밋이 아직 있어서 pull하면 돌아와요. 실수를 되돌리려면 받은 뒤에 revert하고 push해요.",
           "page": 18
         },
         {
           "id": "f2",
-          "q": "그사이 lee가 `cbb1b7c`를 push했는데 kim이 `git push --force origin main`을 쳤어요. 어떻게 되나요?",
+          "q": "kim이 `git push --force origin main`을 쳐서 lee가 올린 `cbb1b7c`가 GitHub에서 사라졌어요. lee의 컴퓨터에는 아직 있어요. lee가 치면 안 되는 명령은 무엇인가요?",
           "choices": [
-            "lee의 `cbb1b7c`는 GitHub에 그대로 남아요",
-            "`1d726d0`과 lee의 `cbb1b7c`가 GitHub에서 사라져요",
-            "lee의 커밋이 kim 커밋 뒤에 저절로 붙어요",
-            "`! [rejected]`가 나와서 아무것도 안 바뀌어요"
+            "`git fetch origin`",
+            "`git reset --hard origin/main`",
+            "`git log --oneline origin/main`",
+            "`git push origin main`"
           ],
           "answer": 1,
-          "explain": "`--force`는 GitHub의 기록을 kim 것으로 덮어써서 lee가 올린 커밋까지 지워요. lee는 fetch를 해 보고서야 알아서, 이 과정에서는 `--force`를 쓰지 않아요.",
+          "notes": [
+            "GitHub의 위치만 받아 와요. lee의 커밋은 그대로 있어요.",
+            "",
+            "GitHub 쪽 기록을 보기만 해요. 사라진 커밋을 확인할 때 좋아요.",
+            "lee의 main이 GitHub보다 앞서 있어서 그대로 올라가요. 사라진 커밋이 돌아와요."
+          ],
+          "explain": "지금은 lee의 컴퓨터가 `cbb1b7c`를 가진 마지막 자리예요. GitHub에 맞추면 그것까지 없어져요. 먼저 kim과 얘기하고 `git push origin main`으로 되살려요.",
           "page": 19
         }
       ]
@@ -172,42 +236,60 @@
       "questions": [
         {
           "id": "e1",
-          "q": "`30f8e40`으로 되돌린 PR을 다시 넣으려고 `git merge feature/menu`를 쳤더니 `Already up to date.`가 나와요. 어떻게 하나요?",
+          "q": "메뉴판 PR을 `30f8e40`으로 되돌렸어요. 이제 가격을 고쳐서 다시 넣으려고 해요. 무엇부터 하나요?",
           "choices": [
-            "`git revert --no-edit 30f8e40`으로 되돌린 커밋을 한 번 더 되돌려요",
-            "`git merge --no-edit feature/menu`로 다시 merge해요",
-            "feature/menu 브랜치를 지우고 PR을 새로 만들어요",
-            "`git reset --hard 4eb1e87`로 merge 커밋으로 돌아가요"
+            "`git revert --no-edit 30f8e40`으로 메뉴판을 살려요",
+            "feature/menu에 가격 커밋을 더하고 다시 merge해요",
+            "`git merge feature/menu`를 한 번 더 쳐요",
+            "`git reset --hard 30f8e40`으로 돌아가요"
           ],
           "answer": 0,
-          "explain": "PR 커밋은 이미 main 기록 안에 있어서 다시 merge해도 바뀌지 않아요. 되돌림을 되돌리면 `Reapply \"...\"` 커밋이 생기고 `menu.md`가 돌아와요.",
+          "notes": [
+            "",
+            "지운 파일을 고친 셈이라 `CONFLICT (modify/delete)`로 멈춰요. 앞의 커밋들은 이미 합친 것으로 봐요.",
+            "`Already up to date.`만 나와요. PR의 커밋은 이미 main 기록 안에 있어요.",
+            "되돌린 커밋으로 가는 거라 메뉴판이 없어요. push한 기록과도 어긋나요."
+          ],
+          "explain": "되돌린 커밋을 한 번 더 되돌리면 `Reapply \"...\"` 커밋이 생기고 menu.md가 돌아와요. 그 위에 가격을 고치는 커밋을 올려요.",
           "page": 20
         },
         {
           "id": "e2",
-          "q": "결제 키가 든 `.env`를 push한 뒤 `git revert`로 빼고 다시 push했어요. 이걸로 끝인가요?",
+          "q": "kim이 결제 키가 든 `.env`를 push했어요. 키는 방금 새로 발급받았어요. 내 폴더의 `.env`는 남기고 레포에서만 빼려면 어떻게 하나요?",
           "choices": [
-            "네, `ls -a`에 `.env`가 없으니 끝이에요",
-            "아니에요. `git reset --hard`로 기록을 지워야 해요",
-            "아니에요. `--force`로 기록을 덮어써야 해요",
-            "아니에요. 기록에 키가 남아서 키를 새로 발급받아 옛 키를 못 쓰게 해요"
+            "`git revert --no-edit 8dd0ac1`로 그 커밋을 되돌려요",
+            "`rm .env`로 지우고 커밋해서 push해요",
+            "`.gitignore`에 `.env`를 적고 push해요",
+            "`git rm --cached .env`로 빼고 `.gitignore`에 적어요"
           ],
           "answer": 3,
-          "explain": "revert는 기록을 지우지 않아서 `git show 8dd0ac1`에 키가 그대로 보여요. 그래서 키를 새로 발급받는 게 먼저예요.",
+          "notes": [
+            "레포에서는 빠지지만 내 폴더의 `.env`도 지워져요.",
+            "내 파일부터 지우는 거예요. 앱이 읽을 키가 없어져요.",
+            "이미 기록 대상인 파일은 `.gitignore`가 막지 못해요. 레포에 계속 남아요.",
+            ""
+          ],
+          "explain": "16강에서 본 순서예요. 옛 키는 지난 커밋에 남지만, 새로 발급받았으니 이미 못 쓰는 값이에요.",
           "page": 21
         },
         {
           "id": "e3",
-          "q": "`git fetch origin` 뒤 `git log --oneline`이 아래와 같아요. 맞는 설명은 무엇인가요?",
-          "code": "0b7deba (HEAD -> main) docs: 영업시간 적기\nf4320e8 (origin/main) Revert \"feat: 결제 키 설정 추가\"\n8dd0ac1 feat: 결제 키 설정 추가",
+          "q": "kim이 영업시간 커밋 두 개를 하나로 다시 만들고 싶어요. `git fetch origin` 뒤 기록이 아래와 같아요. 무엇을 치나요?",
+          "code": "7ad20f1 (HEAD -> main) docs: 영업시간 오타 고치기\n0b7deba docs: 영업시간 적기\nf4320e8 (origin/main) Revert \"feat: 결제 키 설정 추가\"",
           "choices": [
-            "`0b7deba`는 GitHub에도 있어서 revert해야 해요",
-            "`0b7deba`는 내 컴퓨터에만 있어서 reset으로 고쳐도 돼요",
-            "`f4320e8`은 아직 push 전이라 reset으로 고쳐도 돼요",
-            "`origin/main` 표시는 fetch 없이도 늘 최신이에요"
+            "`git revert --no-edit 7ad20f1 0b7deba`",
+            "`git reset HEAD~2`",
+            "`git reset HEAD~3`",
+            "`git push --force origin main`"
           ],
           "answer": 1,
-          "explain": "`origin/main` 표시보다 위는 아직 내 컴퓨터에만 있어요. `origin/main`부터 아래는 GitHub에도 있으니 revert해요.",
+          "notes": [
+            "되돌리는 커밋 두 개가 더 늘어요. 아직 나만 가진 커밋이니 고쳐 써도 돼요.",
+            "",
+            "`f4320e8`까지 풀려요. GitHub에 있는 커밋이라 다음 push가 거절돼요.",
+            "두 커밋이 그대로 올라가요. 올리고 나면 고쳐 쓸 수 없어요."
+          ],
+          "explain": "`origin/main` 위의 두 커밋은 내 컴퓨터에만 있어요. `git reset HEAD~2`로 풀면 적은 내용은 파일에 남으니 한 번에 다시 커밋해요.",
           "page": 22
         }
       ]

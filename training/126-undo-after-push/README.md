@@ -246,10 +246,12 @@ git status
 | --- | --- | --- |
 | `error: commit 4eb1e87... is a merge but no -m option was given.` | merge 커밋이에요 | `git revert -m 1 --no-edit 해시` |
 | `CONFLICT (content): Merge conflict in README.md` | 되돌릴 줄을 뒤 커밋이 또 고쳤어요 | 충돌 표시를 고치고 `git add`, `git revert --continue`. 그만두려면 `git revert --abort` |
+| `error: Your local changes to the following files would be overwritten by merge:`<br>`fatal: revert failed` | 되돌릴 파일을 고치던 중이에요. 아직 아무것도 안 바뀌었어요 | 고치던 것을 커밋하거나 `git stash`(7강)로 치운 뒤 다시 revert해요 |
 | `! [rejected]        main -> main (non-fast-forward)` | push한 커밋을 reset으로 지웠어요 | `git pull origin main`으로 다시 받은 뒤 revert해요. `--force`는 쓰지 않아요 |
 | `Already up to date.` | 되돌린 PR 이름표를 다시 merge했어요 | 되돌린 커밋을 `git revert --no-edit 해시`로 한 번 더 되돌려요 |
 | 편집기가 열리고 터미널이 멈춰요 | 커밋 메시지 화면이에요 | Esc, `:wq`, Enter. VS Code가 편집기면 탭을 닫아요 |
 | revert했는데 비밀 값이 GitHub 기록에 보여요 | revert는 기록을 지우지 않아요 | 키를 새로 발급받아 옛 키를 못 쓰게 해요. 16강 "API 키와 환경 변수 관리"를 봐요 |
+| 비밀 값을 넣은 커밋을 revert했더니 내 `.env`가 없어졌어요 | 파일을 넣은 커밋을 되돌려서 내 폴더에서도 빠졌어요 | `.gitignore`에 `.env`를 적은 뒤 파일을 새로 만들고 새 키를 넣어요. 다음에는 `git rm --cached .env`로 빼요. 내 파일은 남아요 |
 
 ## 강사용
 

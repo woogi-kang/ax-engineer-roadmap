@@ -76,7 +76,21 @@ PR은 "이 이름표를 main에 합쳐 달라"는 요청이에요. 같은 이름
 
 ## 실습
 
-두 사람이 짝을 지어 6강의 `~/practice/team-intro`에서 해요. A가 kim, B가 lee 역할이에요. B는 6강에서 협업자로 초대받아 있어야 해요. `#` 뒤는 설명이라 치지 않아도 돼요.
+두 사람이 짝을 지어 6강의 `~/practice/team-intro`에서 해요. A가 kim, B가 lee 역할이에요. B는 6강에서 협업자로 초대받아 있어야 해요. 각자 자기 컴퓨터에서 치고, `B의아이디`는 B의 GitHub 아이디로 바꿔요. `번호`에는 `gh pr create`가 마지막에 보여 주는 주소의 끝 숫자를 넣어요.
+
+### 혼자 한다면
+
+GitHub 계정 하나로도 승인만 빼고 다 해 볼 수 있어요. 같은 레포를 `git clone https://github.com/내아이디/team-intro.git team-intro-lee`로 하나 더 받아서 B의 컴퓨터로 써요. 아래 표에 적힌 곳만 다르게 해요.
+
+| 실습 | 혼자 할 때 |
+| --- | --- |
+| 1 | `gh pr create`에서 `--reviewer B의아이디`를 빼요 |
+| 2 | `~/practice/team-intro-lee`에서 쳐요. 내 PR에 줄 댓글과 제안을 남기고, Review changes에서 Comment를 골라 보내요. `gh pr review`는 `--request-changes` 대신 `--comment`를 붙여요 |
+| 3 | 다시 요청하는 단계만 건너뛰어요 |
+| 4 | `--approve` 줄을 건너뛰고 바로 합쳐요. 승인하는 장면은 학습 사이트의 바로 쳐 보기 칸에서 따라 쳐요 |
+| 5 | 리뷰어를 더하는 마지막 명령을 빼요 |
+
+내가 연 PR은 내가 승인할 수 없어요. 그래서 main에 승인 규칙을 걸었다면 혼자서는 합칠 수 없으니, 연습하는 동안 규칙을 꺼 둬요.
 
 ### 1. A: PR 열고 리뷰 요청하기
 
@@ -85,9 +99,24 @@ cd ~/practice/team-intro
 git checkout main
 git pull origin main
 git checkout -b feature/meeting-rules
-# README.md 끝에 "## 모임 규칙"과 규칙 세 줄을 적어요. 일부러 오타 하나를 넣어 봐요
+```
+
+VS Code로 README.md를 열어 맨 아래에 붙여 넣어요. 가운데 줄의 `먼져`는 B가 찾을 오타예요.
+
+```markdown
+
+## 모임 규칙
+
+- 모임은 매주 화요일 저녁 8시예요.
+- 늦으면 단톡방에 먼져 알려요.
+- 회의록은 돌아가며 써요.
+```
+
+마지막 줄 끝에서 Enter를 한 번 친 뒤 저장하고 올려요.
+
+```bash
 git add README.md
-git commit -m 'docs: 모임 규칙 추가'
+git commit -m "docs: 모임 규칙 추가"
 git push origin feature/meeting-rules
 gh pr create --title "docs: 모임 규칙 추가" --body "README에 모임 규칙 세 줄을 적었어요" --reviewer B의아이디
 ```
@@ -95,12 +124,15 @@ gh pr create --title "docs: 모임 규칙 추가" --body "README에 모임 규�
 ### 2. B: 받아 보고 리뷰 남기기
 
 ```bash
-gh pr status                  # Requesting a code review from you 아래에 PR이 보여요
-gh pr checkout 번호            # PR의 이름표로 옮겨 가요
+cd ~/practice/team-intro
+gh pr status
+gh pr checkout 번호
 tail -4 README.md
 ```
 
-웹 PR 화면의 Files changed 탭에서 오타 줄에 제안(suggestion)을, 규칙 세 줄에 여러 줄 댓글을 남겨요. 그다음 Review changes에서 Request changes를 골라 보내요. 터미널로 보내려면 이렇게 쳐요.
+`gh pr status`의 `Requesting a code review from you` 아래에 PR이 보여요. `gh pr checkout`은 PR의 이름표를 받아 그리로 옮겨 가요.
+
+웹 PR 화면의 Files changed 탭에서 오타 줄에 제안(suggestion)을, 규칙 세 줄에 여러 줄 댓글을 남겨요. 댓글에는 모이는 장소도 적어 달라고 써요. 그다음 Review changes에서 Request changes를 골라 보내요. 터미널로 보내려면 이렇게 쳐요.
 
 ```bash
 gh pr review 번호 --request-changes -b "오타 하나와 장소 한 줄을 댓글로 남겼어요"
@@ -108,14 +140,18 @@ gh pr review 번호 --request-changes -b "오타 하나와 장소 한 줄을 댓
 
 ### 3. A: 반영하고 다시 요청하기
 
-웹에서 제안 아래 Commit suggestion을 누르고 Commit changes까지 눌러요. 그다음 터미널에서 이어 가요.
+웹에서 제안 아래 Commit suggestion을 누르고 Commit changes까지 눌러요. 그 커밋은 GitHub에만 있으니 터미널에서 먼저 받아요.
 
 ```bash
-gh pr view 번호                              # Reviewers: B (Changes requested)
-git pull origin feature/meeting-rules        # 웹에서 만든 커밋 받기
-echo '- 장소는 온라인 회의방이에요.' >> README.md
+gh pr view 번호
+git pull origin feature/meeting-rules
+```
+
+`gh pr view`의 Reviewers 줄에는 `Changes requested`가 보여요. README.md를 열어 맨 아래에 `- 장소는 온라인 회의방이에요.` 한 줄을 더하고 저장해요.
+
+```bash
 git add README.md
-git commit -m 'docs: 모임 장소 추가'
+git commit -m "docs: 모임 장소 추가"
 git push origin feature/meeting-rules
 ```
 
@@ -123,26 +159,38 @@ git push origin feature/meeting-rules
 
 ### 4. B: 승인하고 A: 합치기
 
+B가 바뀐 곳을 받아서 보고 승인해요.
+
 ```bash
-git pull origin feature/meeting-rules        # B
-gh pr review 번호 --approve                   # B
-gh pr view 번호                               # A. Reviewers: B (Approved)
-gh pr merge 번호 --merge                      # A
-git checkout main                            # A
-git pull origin main                         # A
+git pull origin feature/meeting-rules
+gh pr review 번호 --approve
+```
+
+A가 Reviewers 줄의 `Approved`를 확인하고 합쳐요.
+
+```bash
+gh pr view 번호
+gh pr merge 번호 --merge
+git checkout main
+git pull origin main
 ```
 
 ### 5. 초안 PR 열어 보기
 
 ```bash
 git checkout -b feature/kim-photo
-echo '사진: 준비 중' >> kim.md
+echo "사진: 준비 중" >> kim.md
 git add kim.md
-git commit -m 'docs: kim 사진 자리 추가'
+git commit -m "docs: kim 사진 자리 추가"
 git push origin feature/kim-photo
 gh pr create --draft --title "docs: kim 사진 자리 추가" --body "사진은 다음 주에 넣을게요"
-gh pr view 번호                               # 첫 줄 상태가 Draft
-gh pr ready 번호                              # 리뷰 받을 준비 끝
+gh pr view 번호
+```
+
+이번 PR의 번호는 1번 실습과 달라요. `gh pr view`의 첫 줄 상태가 `Draft`예요. 리뷰 받을 준비가 되면 초안을 풀고 요청해요.
+
+```bash
+gh pr ready 번호
 gh pr edit 번호 --add-reviewer B의아이디
 ```
 
@@ -170,6 +218,7 @@ gh pr edit 번호 --add-reviewer B의아이디
 | 메시지 | 원인과 해결 |
 | --- | --- |
 | `! [rejected]  feature/meeting-rules -> feature/meeting-rules (fetch first)` | 웹에서 Commit suggestion으로 만든 커밋이 내 컴퓨터에 없어요. `git pull origin feature/meeting-rules` 뒤 다시 push |
+| `fatal: Need to specify how to reconcile divergent branches.` | pull 설정이 없어요. 6강처럼 `git config --global pull.rebase false`를 한 번 치고 다시 pull해요 |
 | `X Pull request kim/team-intro#5 is not mergeable: the base branch policy prohibits the merge.` | main에 승인 규칙이 켜져 있고 승인이 모자라요. 리뷰어에게 승인을 받아요. `--admin`으로 건너뛰지 않아요 |
 | `gh pr status`에 `- Review required` | 아직 아무도 승인하지 않았어요. `gh pr edit 번호 --add-reviewer 아이디`로 요청해요 |
 | `gh pr view`의 첫 줄이 `Draft • ...` | 초안 PR이라 합칠 수 없어요. `gh pr ready 번호` |

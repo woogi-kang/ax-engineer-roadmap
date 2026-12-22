@@ -155,8 +155,9 @@ git restore package-lock.json
 npm install > /dev/null 2>&1
 } > "$OUTF.tmp" 2>&1
 
-# ---------- scene 2: lock conflict (kim dayjs, lee TanStack Query) ----------
+# ---------- scene 2: lock conflict (kim dayjs on feature/open-date, lee TanStack Query merged into main) ----------
 cd "$KIM"
+git checkout -q -b feature/open-date
 npm install dayjs > /dev/null 2>&1
 cat > components/OpenDate.tsx <<'EOF'
 import dayjs from "dayjs";
@@ -227,8 +228,12 @@ run npm install
 echo; echo "\$ grep -c '\"node_modules/dayjs\"' package-lock.json"; grep -c '"node_modules/dayjs"' package-lock.json
 run git add package.json package-lock.json
 run git commit -m '"fix: package-lock.json 충돌 해결"'
-run git push origin main
+run git push origin feature/open-date
 } >> "$OUTF.tmp" 2>&1
+# stands in for merging kim's PR, so main keeps the same commit
+git push -q origin feature/open-date:main 2>/dev/null
+git checkout -q main
+git pull -q origin main
 
 # ---------- scene 3: park moves the menu server address to .env.example ----------
 mkdir -p "$W/cafe-server/api"

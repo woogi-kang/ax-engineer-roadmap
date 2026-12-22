@@ -257,7 +257,7 @@ def close_issue(n, by, reason="COMPLETED"):
         it.update(state="CLOSED", stateReason=reason, closedAt=now(), updatedAt=now(), closedBy=by)
 
 
-def do_merge(it, who):
+def do_merge(it, who, method="MERGE"):
     env = dict(os.environ, GIT_CONFIG_GLOBAL="/dev/null", GIT_CONFIG_NOSYSTEM="1", GIT_AUTHOR_NAME=who, GIT_AUTHOR_EMAIL=f"{who}@example.com", GIT_COMMITTER_NAME="GitHub",
                GIT_COMMITTER_EMAIL="noreply@github.com", GIT_AUTHOR_DATE="2026-12-01T10:00:00+09:00", GIT_COMMITTER_DATE="2026-12-01T10:00:00+09:00")
     with tempfile.TemporaryDirectory() as d:
@@ -265,7 +265,12 @@ def do_merge(it, who):
         subprocess.run(["git", "clone", "-q", "-b", it["base"], "--", bare(), w], env=env, check=True)
         before = subprocess.run(["git", "rev-parse", "HEAD"], cwd=w, capture_output=True, text=True).stdout.strip()
         msg = f"Merge pull request #{it['number']} from {it['author']}/{it['head']}"
-        r = subprocess.run(["git", "merge", "-q", "--no-ff", "-m", msg, "-m", it["title"], "origin/" + it["head"]], cwd=w, env=env, capture_output=True, text=True)
+        if method == "SQUASH":
+            r = subprocess.run(["git", "merge", "-q", "--squash", "origin/" + it["head"]], cwd=w, env=env, capture_output=True, text=True)
+            if not r.returncode:
+                r = subprocess.run(["git", "commit", "-q", "-m", f"{it['title']} (#{it['number']})"], cwd=w, env=env, capture_output=True, text=True)
+        else:
+            r = subprocess.run(["git", "merge", "-q", "--no-ff", "-m", msg, "-m", it["title"], "origin/" + it["head"]], cwd=w, env=env, capture_output=True, text=True)
         if r.returncode:
             print("MERGE FAIL", r.stdout, r.stderr, file=sys.stderr)
             raise RuntimeError("merge failed")
@@ -395,8 +400,10 @@ class H(http.server.BaseHTTPRequestHandler):
             return {"data": {"repository": {"hasIssuesEnabled": True},
                              "search": {"issueCount": len(nodes), "nodes": nodes, "pageInfo": {"hasNextPage": False, "endCursor": None}}}}
         if "mergePullRequest(" in text:
-            do_merge(by_id(var["input"]["pullRequestId"]), who)
+            do_merge(by_id(var["input"]["pullRequestId"]), who, var["input"].get("mergeMethod", "MERGE"))
             return {"data": {"mergePullRequest": {"clientMutationId": None}}}
+        if "addPullRequestReview(" in text:   # gh pr review: accepted, not stored
+            return {"data": {"addPullRequestReview": {"clientMutationId": None}}}
         if "closeIssue(" in text:
             inp = var["input"]
             it = by_id(inp["issueId"])

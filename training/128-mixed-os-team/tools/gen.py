@@ -467,7 +467,7 @@ W("warn", o, "이 경고는 오류가 아니라 알림이에요. add는 정상�
   "위는 lee예요. autocrlf가 true라서, 지금 LF인 lee.md를 다음에 꺼낼 때 CRLF로 바꿔 두겠다는 뜻이에요. Git Bash의 echo는 LF로 저장하거든요. "
   "아래는 kim이에요. autocrlf가 input이라서, CRLF로 된 menu.txt를 저장소에는 LF로 넣겠다는 뜻이에요. "
   "두 경고 모두 저장소에는 LF가 들어가요. 그래서 걱정할 일은 없어요. "
-  "경고 자체를 없애려면 2파트의 .gitattributes로 팀 규칙을 정해요. "
+  "경고를 안 보려면 다음 장처럼 편집기가 LF로 저장하게 맞춰요. 2파트의 .gitattributes를 넣어도 CRLF로 된 파일을 add하면 이 경고는 떠요. "
   "출력은 tools/demo.sh에서 실제로 실행한 결과예요.")
 
 # ---------- VS Code status bar (redrawn) ----------
@@ -565,13 +565,13 @@ for k, (r0, n, d) in enumerate(rsteps):
     o.append(run(k + 1, RX + 12, yc, RW - 24, lh(RS) * n))
     o.append(lab(LX, yc + lh(RS) * n // 2 - 19, d, INK, 28, order=k + 1, at=DIM("rn")))
 o.append(run_off(6))
-o.append(lab(L, RY0 + RH + 28, "i/는 저장소, w/는 내 작업 폴더예요. kim의 w/crlf는 다음에 파일을 꺼낼 때 LF가 돼요.", SUB, 28, order=6, w=1728))
+o.append(lab(L, RY0 + RH + 28, "i/는 저장소, w/는 내 작업 폴더예요. kim의 w/crlf는 README.md를 지우고 git restore로 다시 꺼내면 LF가 돼요.", SUB, 28, order=6, w=1728))
 o.append(why("규칙 파일만 커밋하면 이미 올라간 파일은 그대로라서, 한 번 다시 add해요.", order=2))
 W("renorm", o, ".gitattributes를 커밋해도 이미 저장소에 CRLF로 들어간 파일은 그대로예요. git add --renormalize .가 모든 파일을 새 규칙으로 다시 add해요. "
   "git ls-files --eol은 파일마다 줄 끝을 보여 줘요. i/는 저장소에 든 것, w/는 내 작업 폴더, attr/는 적용된 규칙이에요. "
   "lee가 autocrlf 없이 올린 README.md가 i/crlf로 보여요. kim이 규칙을 넣고 renormalize하자 README.md가 바뀐 파일로 잡혔어요. "
   "renormalize는 이미 git이 아는 파일만 다시 add해요. 새 파일 .gitattributes는 따로 add해요. "
-  "커밋한 뒤 i/lf가 됐어요. kim 폴더의 README.md는 아직 w/crlf인데, 다음 checkout이나 pull 때 LF로 꺼내져요. "
+  "커밋한 뒤 i/lf가 됐어요. kim 폴더의 README.md는 아직 w/crlf예요. 이름표를 옮기거나 다른 파일만 바뀐 pull을 받아도 그대로예요. git은 이 파일이 바뀔 때만 다시 꺼내거든요. 바로 맞추려면 rm README.md로 지우고 git restore README.md로 다시 꺼내요. "
   "이 커밋은 줄 끝만 바꾼 커밋이라 다른 작업과 섞지 않고 따로 만들어요. "
   "출력은 tools/demo.sh에서 실제로 실행한 결과예요. git status의 안내 줄과 커밋의 요약 줄은 그 부분은 빼고 옮겼어요.")
 

@@ -31,7 +31,7 @@ Next.js를 아직 배우지 않았다면 6강의 `team-intro`에서 해도 돼�
 | 들어가기 | 3–4 | 단톡방에서 정하면 생기는 일, 이슈에서 PR까지 한 줄로 보기 |
 | 1. 좋은 이슈 쓰기 | 5–7 | 제목, 할 일 체크박스, 완료 조건, 이슈 템플릿 |
 | 2. 담당자와 라벨 | 8–11 | `--assignee`, `--label`, `--assignee @me`, 라벨 두 개와 Milestone, `gh issue view` |
-| 3. 브랜치와 PR로 닫기 | 12–16 | 브랜치 이름과 커밋에 번호, PR 본문의 `Closes #3`, 합치면 닫히는 것, 닫는 낱말, main이 아닌 브랜치 |
+| 3. 이름표와 PR로 닫기 | 12–16 | 이름표와 커밋에 번호, PR 본문의 `Closes #3`, 합치면 닫히는 것, 닫는 낱말, main이 아닌 이름표 |
 | 4. Projects 보드 | 17 | Todo, In Progress, Done 칸과 자동으로 옮기기 |
 | 5. 실제 상황 | 18–19 | 너무 큰 이슈 쪼개기, 버그 제보 |
 | 정리 | 20–21 | 막힐 때 표, 한 장 요약 |
@@ -42,7 +42,7 @@ Next.js를 아직 배우지 않았다면 6강의 `team-intro`에서 해도 돼�
 
 1. 기능을 이슈로 적어요. `gh issue create`
 2. 담당자를 한 명 정해요. `--assignee lee`
-3. 이슈 번호를 넣은 브랜치에서 작업해요. 번호가 3이면 `feature/3-menu-list`예요.
+3. 이슈 번호를 넣은 이름표(브랜치)에서 작업해요. 번호가 3이면 `feature/3-menu-list`예요.
 4. PR 본문에 `Closes #3`을 적어요.
 5. PR을 main에 합치면 이슈 #3이 닫혀요.
 
@@ -54,13 +54,13 @@ Next.js를 아직 배우지 않았다면 6강의 `team-intro`에서 해도 돼�
 | 할 일 | `- [ ]` 체크박스 목록 | `- [ ] 가격에 천 단위 쉼표 넣기` |
 | 완료 조건 | 보고 확인할 수 있는 기준 | /menu에서 메뉴 6개가 이름, 가격과 함께 보여요 |
 
-자주 쓰는 모양은 `.github/ISSUE_TEMPLATE/` 폴더에 템플릿으로 저장해요. 파일 맨 위 `---` 사이에 `name`과 `about`을 꼭 적어야 하고, 기본 브랜치(main)에 있어야 New issue 목록에 나와요.
+자주 쓰는 모양은 `.github/ISSUE_TEMPLATE/` 폴더에 템플릿으로 저장해요. 파일 맨 위 `---` 사이에 `name`과 `about`을 꼭 적어야 하고, 기본 이름표(main)에 있어야 New issue 목록에 나와요.
 
 ### 닫는 낱말
 
 `close`, `closes`, `closed`, `fix`, `fixes`, `fixed`, `resolve`, `resolves`, `resolved` 뒤에 `#번호`를 적어요. 대문자와 콜론도 돼요. 여러 이슈는 `Closes #8, closes #9`처럼 번호마다 낱말을 붙여요.
 
-PR이 기본 브랜치(main)를 향할 때만 본문의 낱말이 동작해요. `dev` 같은 다른 브랜치로 합치면 이슈가 열린 채로 남아서 `gh issue close`로 직접 닫아요. 커밋 메시지에 `(#3)`만 적으면 이슈 화면에 커밋이 연결될 뿐 닫히지는 않아요.
+PR이 기본 이름표(main)를 향할 때만 본문의 낱말이 동작해요. `dev` 같은 다른 이름표로 합치면 이슈가 열린 채로 남아서 `gh issue close`로 직접 닫아요. 커밋 메시지에 `(#3)`만 적으면 이슈 화면에 커밋이 연결될 뿐 닫히지는 않아요.
 
 ### 라벨과 보드
 
@@ -200,7 +200,7 @@ gh issue list
 | --- | --- |
 | `could not add label: 'feature' not found` | 레포에 없는 라벨 이름이에요. `gh label list`로 이름을 보고 `enhancement`처럼 그대로 적어요 |
 | `GraphQL: Could not resolve to an issue or pull request with the number of 99.` | 없는 번호예요. `gh issue list`로 번호를 확인해요 |
-| PR을 합쳤는데 이슈가 Open이에요 | PR 본문에 닫는 낱말이 없거나 PR이 main이 아닌 브랜치로 갔어요. `gh issue close 번호` (슬라이드 16쪽) |
+| PR을 합쳤는데 이슈가 Open이에요 | PR 본문에 닫는 낱말이 없거나 PR이 main이 아닌 이름표로 갔어요. `gh issue close 번호` (슬라이드 16쪽) |
 | `--project`로 이슈를 보드에 바로 넣고 싶어요 | `project` 권한이 먼저 필요해요(`gh issue create --help`의 안내). `gh auth refresh -s project` |
 | 같은 이슈를 둘이 하고 있어요 | 담당자를 안 정했어요. `gh issue edit 번호 --add-assignee 아이디` |
 
@@ -224,7 +224,7 @@ issue-planning-slides.html  배포용 HTML
 issue-planning-slides.pdf   슬라이드 PDF
 ```
 
-장 배치는 Stageshow 원칙을 따라요. 장마다 주인공(터미널, 다시 그린 이슈 화면, 보드) 하나를 크게 두고, 설명은 카드 대신 지시선과 밑줄로 그 위에 붙여요. 강조는 `tools/HIGHLIGHT.md` 표에서 장마다 골라요. 큰 그림은 #3 표시가 다섯 단계를 따라 움직이고, 이슈 화면은 스포트라이트로 한 칸씩 짚어요. Markdown과 체크박스는 같은 색으로 짝지어 보여 주고, main이 아닌 브랜치로 합친 장면에서만 Open 줄이 흔들려요. 보드 장은 카드가 Done 칸으로 옮겨져요. 글자가 한 자씩 찍히는 효과는 쓰지 않아요.
+장 배치는 Stageshow 원칙을 따라요. 장마다 주인공(터미널, 다시 그린 이슈 화면, 보드) 하나를 크게 두고, 설명은 카드 대신 지시선과 밑줄로 그 위에 붙여요. 강조는 `tools/HIGHLIGHT.md` 표에서 장마다 골라요. 큰 그림은 #3 표시가 다섯 단계를 따라 움직이고, 이슈 화면은 스포트라이트로 한 칸씩 짚어요. Markdown과 체크박스는 같은 색으로 짝지어 보여 주고, main이 아닌 이름표로 합친 장면에서만 Open 줄이 흔들려요. 보드 장은 카드가 Done 칸으로 옮겨져요. 글자가 한 자씩 찍히는 효과는 쓰지 않아요.
 
 검사, HTML, PDF를 만드는 공용 도구(`check.js`, `build_player.js`, `export.js`)는 맨 위 [tools/](../tools)에 한 벌만 있어요. 명령은 이 폴더에서 쳐요. 슬라이드 HTML을 직접 고치지 말고 스크립트를 고친 뒤 다시 만들어요.
 
@@ -236,7 +236,7 @@ node ../tools/build_player.js slides issue-planning-slides.html
 node ../tools/export.js slides issue-planning-slides.pdf
 ```
 
-터미널 출력은 gh 2.89.0, git 2.43.0, Python 3.13에서 실제로 실행했어요. gh는 스크립트에서 진짜 github.com에 로그인할 수 없어서, `demo.sh`가 `unshare`로 따로 만든 네트워크 안에서 github.com과 api.github.com을 `mock_github.py`로 돌려요. gh와 git은 그대로 돌고 GitHub의 응답만 mock이 해요. 닫는 낱말이 기본 브랜치로 합칠 때만 동작하는 규칙은 docs.github.com의 Linking a pull request to an issue를 보고 mock에 옮겼어요. 담당자를 처음 보는 아이디로 적었을 때의 응답은 진짜 GitHub에서만 확인할 수 있어서 옮기지 않았어요.
+터미널 출력은 gh 2.89.0, git 2.43.0, Python 3.13에서 실제로 실행했어요. 승인하고 Squash로 합치는 줄은 맥의 gh 2.107.0에서 같은 mock으로 받았어요. gh는 스크립트에서 진짜 github.com에 로그인할 수 없어서, `demo.sh`가 `unshare`로 따로 만든 네트워크 안에서 github.com과 api.github.com을 `mock_github.py`로 돌려요. gh와 git은 그대로 돌고 GitHub의 응답만 mock이 해요. 닫는 낱말이 main으로 합칠 때만 동작하는 규칙은 docs.github.com의 Linking a pull request to an issue를 보고 mock에 옮겼어요. 담당자를 처음 보는 아이디로 적었을 때의 응답은 진짜 GitHub에서만 확인할 수 있어서 옮기지 않았어요.
 
 이슈 화면, 템플릿 목록, 단톡방, Projects 보드는 docs.github.com의 About issues, Configuring issue templates for your repository, Quickstart for Projects, Using the built-in automations를 보고 다시 그린 화면이에요.
 
