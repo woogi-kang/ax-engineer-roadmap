@@ -309,9 +309,16 @@
   {
    "id": "r6c1",
    "chain": "r6",
-   "code": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\n    def eat(self):\n        print(f\"{self.name}가 밥을 먹어요\")\n\n    def speak(self):\n        print(f\"{self.name}가 소리를 내요\")\n\nclass Dog(Animal):\n    def __init__(self, name, breed):\n        super().__init__(name)\n        self.breed = breed\n\n    def speak(self):\n        print(f\"{self.name}가 멍멍 짖어요\")\n\n    def fetch(self):\n        print(f\"{self.name}가 공을 물어 와요\")\n\na = Animal(\"하마\")\nd = Dog(\"초코\", \"푸들\")",
-   "expect": [],
-   "hidden": true
+   "code": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\n    def eat(self):\n        print(f\"{self.name}가 밥을 먹어요\")\n\n    def speak(self):\n        print(f\"{self.name}가 소리를 내요\")\n\nclass Dog(Animal):\n    def __init__(self, name, breed):\n        super().__init__(name)\n        self.breed = breed\n\n    def speak(self):\n        print(f\"{self.name}가 멍멍 짖어요\")\n\n    def fetch(self):\n        print(f\"{self.name}가 공을 물어 와요\")\n\na = Animal(\"하마\")\nd = Dog(\"초코\", \"푸들\")\na.speak()\nd.speak()\nd.eat()\nd.fetch()",
+   "expect": [
+    "하마가 소리를 내요",
+    "초코가 멍멍 짖어요",
+    "초코가 밥을 먹어요",
+    "초코가 공을 물어 와요"
+   ],
+   "page": 17,
+   "title": "파이썬은 어디서부터 찾을까요",
+   "part": "3. 상속"
   },
   {
    "id": "r6c2",
@@ -320,9 +327,7 @@
    "expect": [
     "하마가 소리를 내요"
    ],
-   "page": 12,
-   "title": "같은 이름의 메서드를 다시 적으면 자식 것이 쓰여요",
-   "part": "3. 상속"
+   "hidden": true
   },
   {
    "id": "r6c3",
@@ -331,9 +336,7 @@
    "expect": [
     "초코가 멍멍 짖어요"
    ],
-   "page": 12,
-   "title": "같은 이름의 메서드를 다시 적으면 자식 것이 쓰여요",
-   "part": "3. 상속"
+   "hidden": true
   },
   {
    "id": "r6c4",
@@ -351,9 +354,7 @@
    "expect": [
     "초코가 밥을 먹어요"
    ],
-   "page": 13,
-   "title": "super()로 부모 것을 부르고 조금만 더할 수도 있어요",
-   "part": "3. 상속"
+   "hidden": true
   },
   {
    "id": "r6c6",
@@ -363,9 +364,7 @@
     "AttributeError: 'Animal' object has no attribute 'fetch'"
    ],
    "err": true,
-   "page": 11,
-   "title": "자식 클래스에는 더 할 일을 적어요",
-   "part": "3. 상속"
+   "hidden": true
   },
   {
    "id": "r6c7",
@@ -374,9 +373,7 @@
    "expect": [
     "초코가 공을 물어 와요"
    ],
-   "page": 11,
-   "title": "자식 클래스에는 더 할 일을 적어요",
-   "part": "3. 상속"
+   "hidden": true
   },
   {
    "id": "r6c8",
@@ -414,6 +411,39 @@
     "초코"
    ],
    "hidden": true
+  },
+  {
+   "id": "r7c1",
+   "chain": "r7",
+   "code": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\n    def eat(self):\n        print(f\"{self.name}가 밥을 먹어요\")\n\nclass Dog(Animal):\n    pass\n\nd = Dog(\"초코\")\nd.eat()",
+   "expect": [
+    "초코가 밥을 먹어요"
+   ],
+   "page": 18,
+   "title": "Animal과 Dog를 차례로 만들기",
+   "part": "4. 복사와 상속 비교"
+  },
+  {
+   "id": "r7c2",
+   "chain": "r7",
+   "code": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\n    def eat(self):\n        print(f\"{self.name}가 사료를 먹어요\")\n\nd.eat()",
+   "expect": [
+    "초코가 밥을 먹어요"
+   ],
+   "page": 18,
+   "title": "Animal만 고쳐서 다시 만들기",
+   "part": "4. 복사와 상속 비교"
+  },
+  {
+   "id": "r7c3",
+   "chain": "r7",
+   "code": "class Dog(Animal):\n    pass\n\nd = Dog(\"초코\")\nd.eat()",
+   "expect": [
+    "초코가 사료를 먹어요"
+   ],
+   "page": 18,
+   "title": "Dog와 d도 다시 만들기",
+   "part": "4. 복사와 상속 비교"
   }
  ]
 }
