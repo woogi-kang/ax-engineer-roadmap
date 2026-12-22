@@ -85,9 +85,9 @@ info.txt처럼 엔터를 쳐도 화면에서는 한 줄로 붙어요. 문단이 
 **할 일**
 1. `apply.html`을 같은 뼈대로 만들고 제목 `참가 신청`과 인사말만 적어요. 폼은 4단계에서 넣어요.
 2. 두 페이지 `body` 맨 위에 같은 메뉴 줄을 넣어요. `행사 소개 | 판매자 | 시간표 | 오시는 길 | 참가 신청`처럼 `a`를 `|`로 나눠요.
-3. 판매자, 시간표, 오시는 길 제목에 `id`(`sellers`, `schedule`, `contact`)를 붙여요.
+3. `index.html`의 행사 소개 아래에 판매자 소개, 시간표, 오시는 길 제목(`h2`)을 먼저 적고 `id`(`sellers`, `schedule`, `contact`)를 붙여요. 판매자와 시간표의 내용은 3단계에서 채워요.
 4. 메뉴의 주소는 `index.html`, `index.html#sellers`, `index.html#schedule`, `index.html#contact`, `apply.html`로 적어요.
-5. 행사 소개 아래에 `figure`로 `images/market.png`와 설명 한 줄(`figcaption`)을 넣어요. `alt`를 적고 `width`만 320으로 줘요.
+5. 행사 소개 글 바로 아래에 `figure`로 `images/market.png`와 설명 한 줄(`figcaption`)을 넣어요. `alt`를 적고 `width`만 320으로 줘요.
 6. 오시는 길에 `images/map.png`(예시 답안은 `width="240"`), 전화(`tel:`) 링크, 새 탭으로 여는 큰 지도 링크(`target="_blank"`)를 넣어요.
 7. 맨 아래 저작권 줄에 메일(`mailto:`) 링크를 붙여요.
 
@@ -97,12 +97,12 @@ info.txt처럼 엔터를 쳐도 화면에서는 한 줄로 붙어요. 문단이 
 
 **완료 기준**
 - 두 페이지의 메뉴로 서로 오가고, `apply.html`에서 "시간표"를 누르면 주소가 `index.html#schedule`이 되며 시간표 제목 자리로 가요.
-- 골목 그림과 지도가 깨진 표시 없이 보이고, F12 Console에 404가 없어요.
+- 골목 그림과 지도가 깨진 표시 없이 보이고, F12 Console에 그림 주소의 404가 없어요. `favicon.ico` 404 한 줄은 떠도 괜찮아요.
 - "큰 지도에서 보기" 같은 지도 링크는 새 탭으로 열려요.
 
 <details><summary>힌트</summary>
 
-그림 자리에 깨진 표시와 alt 글만 보이면 F12 Console의 404 주소를 탐색기와 견줘요. `Images`와 `images`처럼 대소문자만 달라도 다른 폴더예요.
+그림 자리에 깨진 표시와 alt 글만 보이면 F12 Console의 404 주소를 탐색기와 견줘요. `Images`와 `images`처럼 대소문자만 달라도 다른 폴더예요. `favicon.ico`는 Chrome이 탭에 그릴 작은 그림을 스스로 찾다가 못 찾은 것이라 고칠 곳이 없어요.
 
 </details>
 
@@ -115,7 +115,7 @@ info.txt처럼 엔터를 쳐도 화면에서는 한 줄로 붙어요. 문단이 
 **할 일**
 1. 2단계의 `|` 메뉴를 `ul`과 `li`로 바꿔요. 두 페이지 모두예요.
 2. 판매자 8팀을 팀마다 제목(`h3`, 자리 번호 포함), 한 줄 소개(`p`), 파는 것 목록(`ul`)으로 적어요. 예: `A1 할머니 손뜨개`.
-3. `apply.html`에 참가 방법 세 줄을 `ol`로 적어요. 순서에 뜻이 있어서 `ol`이에요.
+3. `apply.html`에 참가 방법 제목(`h2`)과 세 줄을 `ol`로 적어요. 순서에 뜻이 있어서 `ol`이에요. 그 아래에 챙겨 오면 좋은 것도 제목(`h2`)과 `ul`로 적어요.
 4. info.txt의 시간표를 `table`로 옮겨요. `caption`, `thead`, `tbody`를 쓰고, 시간 칸은 `th`예요.
 5. "두 마당 같이"는 `colspan="2"`, "두 시간"은 `rowspan="2"`로 칸을 합쳐요.
 
@@ -139,7 +139,7 @@ info.txt처럼 엔터를 쳐도 화면에서는 한 줄로 붙어요. 문단이 
 **목표**: `apply.html`의 신청서를 보내면 적은 값이 `index.html` 주소 뒤에 `이름=값` 짝으로 실려요.
 
 **할 일**
-1. `apply.html`에 `<form action="index.html">`을 만들어요. `method`는 적지 않아요(get).
+1. `apply.html`의 참가 방법과 챙겨 오면 좋은 것 사이에 신청서 제목(`h2`)과 `<form action="index.html">`을 만들어요. `method`는 적지 않아요(get).
 2. info.txt의 "신청서에 받을 것"을 칸으로 만들어요. 글자 칸은 `text`, 이메일은 `email`, 함께 오는 사람은 `number`(`min` 1, `max` 4, `value` 1), 참가할 날은 `date`, 하고 싶은 말은 `textarea`예요.
 3. 파는 물건은 `select`와 `option`, 자리 크기는 `radio`(한 칸에 `checked`), 빌릴 것은 `checkbox`예요.
 4. 글자 칸마다 `label`의 `for`와 칸의 `id`를 맞춰요.
@@ -177,7 +177,7 @@ info.txt처럼 엔터를 쳐도 화면에서는 한 줄로 붙어요. 문단이 
 6. [validator.w3.org/nu](https://validator.w3.org/nu/)에서 Check by를 text input으로 고르고, 두 페이지를 하나씩 붙여 넣어 검사해요.
 
 **완료 기준**
-- 두 페이지 모두 검사 결과 맨 끝이 `Document checking completed. No errors found.`예요. Info 줄은 있어도 돼요.
+- 두 페이지 모두 검사 결과에 Error가 없고, `Document checking completed. No errors or warnings to show.`가 보여요. Info 줄은 있어도 돼요.
 - 화면은 4단계와 똑같아요. 칸 태그는 모양을 바꾸지 않아요.
 
 ![header, nav, main, section, article, aside, footer가 페이지의 어디를 맡는지 보여 주는 지도](./img/flea-market-semantic-map.png)
@@ -231,7 +231,7 @@ Prettier가 붙인 `/>` 때문에 나오는 `Info: Trailing slash on void elemen
 2. 가로로 놓기: 행사 소개의 그림과 글을 `div class="intro"`로 묶어 flex로 옆에 놓아요.
 3. 칸 나누기: 판매자 `article` 여덟 개를 `div class="cards"`로 묶어 grid 칸에 넣어요.
 4. 칸 나누기: 두 페이지 모두 `aside`를 `</main>` 다음으로 꺼내고, `body`에 `grid-template-areas`로 머리, 본문, 옆 칸, 바닥을 나눠요. 저장하고 화면을 봐요.
-5. 휴대폰 먼저: `head`에 viewport 줄(`<meta name="viewport" content="width=device-width, initial-scale=1.0" />`)을 다시 넣고, 그림에 `max-width: 100%`와 `height: auto`를 줘요. 글자 크기는 `rem`으로 바꿔요.
+5. 휴대폰 먼저: `head`에 viewport 줄(`<meta name="viewport" content="width=device-width, initial-scale=1.0" />`)을 다시 넣고, 그림에 `max-width: 100%`와 `height: auto`를 줘요. 글자 크기는 `rem`으로 바꾸고, 신청서의 `textarea`에는 `width: 100%`를 줘요.
 6. 휴대폰 먼저: 기본 규칙은 모두 한 칸(카드 1칸, 그림 위 글 아래)으로 써요.
 7. 휴대폰 먼저: 맨 아래에 `@media (width >= 600px)`(그림 옆 글, 카드 2칸)과 `@media (width >= 900px)`(카드 3칸, B1 카드 `grid-column: span 2`, 오른쪽 260px 옆 칸)을 더해요. 저장하고 화면을 봐요.
 8. 마무리: [CSS 정리와 마무리](../../65-css-finish)의 여섯 칸(1 변수, 2 기본, 3 머리와 메뉴, 4 본문, 5 옆 칸과 바닥, 6 화면 폭) 순서로 규칙을 옮기고 칸마다 주석을 달아요.
@@ -244,7 +244,7 @@ Prettier가 붙인 `/>` 때문에 나오는 `Info: Trailing slash on void elemen
 - B1 카드의 `grid-column: span 2`는 900px `@media` 안에만 둬요.
 
 **완료 기준**
-- 폭 390: 모두 한 줄로 쌓이고, 그림 아래에 글, 판매자 카드는 한 줄에 1장이에요.
+- 폭 390: 모두 한 줄로 쌓이고, 그림 아래에 글, 판매자 카드는 한 줄에 1장이에요. `index.html`도 `apply.html`도 옆으로 밀리지 않아요.
 - 폭 700: 그림 옆에 글이 오고, 판매자 카드는 한 줄에 2장, 오시는 길은 본문 아래에 있어요.
 - 폭 1280: 판매자 카드가 한 줄에 3장이고 B1 카드가 두 칸을 차지해 세 줄이 꽉 차요. 오시는 길은 오른쪽 260px 칸에 있어요.
 - 메뉴와 카드에 마우스를 올리면 색이 바뀌어요. `style.css`의 주석이 1번부터 6번 칸 순서예요.
@@ -252,6 +252,8 @@ Prettier가 붙인 `/>` 때문에 나오는 `Info: Trailing slash on void elemen
 <details><summary>힌트</summary>
 
 휴대폰 폭에서 카드가 두 칸으로 찌그러지면 B1 카드의 `grid-column: span 2`가 900px `@media` 밖에 있는 거예요. 넓은 창인데 `@media`가 안 먹으면 `@media`가 기본 규칙보다 위에 있거나 `900px`의 `px`가 빠졌는지 봐요. 옆 칸이 오른쪽으로 안 가면 `aside`가 아직 `main` 안에 있어요.
+
+`apply.html`만 휴대폰 폭에서 옆으로 밀리면 `textarea`를 봐요. `cols="40"`은 글자 40개 폭이라 글자를 `1rem`으로 키우면 휴대폰보다 넓어져요. grid의 `1fr` 칸은 안에 든 것보다 좁아지지 않으니 페이지 전체가 같이 늘어나요. `textarea { width: 100%; }`를 주면 칸 폭에 맞춰 줄어요.
 
 </details>
 
@@ -485,7 +487,7 @@ body {
 }
 ```
 
-검사기 결과예요. 웹 검사기와 같은 프로그램(vnu)에 `solution/index.html`을 넣어 실제로 돌렸어요. Info는 모두 Prettier가 붙인 `/>` 이야기라서 그대로 둬요.
+검사기 결과예요. 웹 검사기와 같은 프로그램(vnu)을 터미널에서 `solution/index.html`에 돌렸어요. 터미널에서는 끝 문장이 웹 화면과 조금 달라요. Info는 모두 Prettier가 붙인 `/>` 이야기라서 그대로 둬요.
 
 ```text
 Info: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
