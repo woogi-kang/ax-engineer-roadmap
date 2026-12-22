@@ -1,6 +1,6 @@
 # Supabase 4강 · 파일 저장소 (Storage)
 
-> Next.js 19강에서 `/admin`으로 추가한 메뉴는 사진이 늘 `/images/new.jpg`였어요. `public` 폴더에 사진을 더 넣어도 켜 둔 서버는 그 파일을 모르고, 배포한 사이트라면 사진 한 장마다 다시 배포해야 해요. 이번에는 사진과 영수증 같은 파일을 Supabase Storage의 버킷에 두고, 표에는 그 주소만 적어요. 역할은 3강까지와 같아요. 표 읽기와 쓰기는 서버에서 pg로 하고, 파일은 supabase-js의 Storage로 로그인 세션을 실어 올려요. 그래서 `storage.objects`의 정책이 실제로 열고 막아요. 실습은 3강에서 이어 쓰는 `~/next-cafe`와 로컬 Supabase(`npx supabase start`)로 해요.
+> Next.js 19강에서 `/admin`으로 추가한 메뉴는 사진이 늘 `/images/new.jpg`였어요. `public` 폴더에 사진을 더 넣어도 켜 둔 서버는 그 파일을 모르고, 배포한 사이트라면 사진 한 장마다 다시 배포해야 해요. 이번에는 사진과 영수증 같은 파일을 Supabase Storage의 버킷에 두고, 표에는 그 주소만 적어요. 역할은 3강까지와 같아요. 표 읽기와 쓰기는 서버에서 pg로 하고, 파일은 supabase-js의 Storage로 로그인 세션을 실어 올려요. 그래서 `storage.objects`의 정책이 실제로 열고 막아요. 실습은 3강에서 이어 쓰는 `~/next-cafe`와 1강에서 만든 Supabase 클라우드 프로젝트로 해요.
 
 <!-- curriculum:top -->
 
@@ -24,7 +24,8 @@
 ## 시작하기 전에
 
 - 3강의 끝 상태를 써요. `~/next-cafe`의 `data/menus.ts`와 `data/orders.ts`는 `lib/db.ts`의 pg로 표를 읽고 써요. `lib/supabase/server.ts`, `lib/auth.ts`, 맨 위 `proxy.ts`, `/login`, `/my-orders`가 있어요. `a@example.com`은 사장님(`ADMIN_USER_ID`), `b@example.com`은 손님이에요. `/admin`은 사장님만 열어요.
-- `.env.local`의 `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `DATABASE_URL`은 Next.js 9강에서 배운 대로 둬요. 배포한 사이트는 Next.js 10강에서 넣은 Vercel 환경 변수를 그대로 써요.
+- `.env.local`의 `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `DATABASE_URL`은 Next.js 9강에서 배운 대로 둬요. 배포한 사이트는 3강 실습 7에서 넣은 Vercel 환경 변수를 그대로 써요.
+- 슬라이드의 출력과 화면은 로컬 Supabase에서 받아서 주소가 `127.0.0.1`로 보여요. 내 화면에는 `<프로젝트>.supabase.co`로 나와요. 로컬 Supabase로 따라 하면 실습 6에서 `/menu`의 새 사진이 깨져요. 문제 해결 표의 `private IP` 줄을 봐요.
 - 폼은 Next.js 11강의 Server Action과 Next.js 12강의 `useActionState`를 그대로 써요.
 - 올릴 사진을 하나 준비해요. 1MB보다 작은 사진으로 시작하고, 큰 사진은 5파트에서 따로 해 봐요.
 - 다루지 않아요: 사진 크기 바꾸기(Image Transformations), 큰 파일 나눠 올리기, 브라우저에서 바로 올리기, 지운 메뉴의 사진 정리.
@@ -119,7 +120,7 @@ using (
 
 ## 실습
 
-1. 대시보드 Storage에서 New bucket을 눌러 `menu-images`를 만들고 Public bucket을 켜요. 같은 방법으로 `receipts`를 만들되 Public bucket은 꺼 둬요. 로컬 스택에서는 Studio(`http://127.0.0.1:54323`, 포트는 `npx supabase status`로 확인)의 같은 화면에서 만들어요.
+1. 대시보드 Storage에서 New bucket을 눌러 `menu-images`를 만들고 Public bucket을 켜요. 같은 방법으로 `receipts`를 만들되 Public bucket은 꺼 둬요.
 
 ```
      id      |    name     | public
@@ -253,6 +254,7 @@ upload: error new row violates row-level security policy
 | `The resource already exists` | 같은 경로의 파일이 이미 있어요 | 올릴 때마다 새 이름을 써요 |
 | `Error: Body exceeded 1 MB limit.`, `POST /admin 500` | Server Action은 기본 1MB까지 받아요. 사진은 Storage에 닿지도 못해요 | 사진을 줄이거나 `bodySizeLimit`을 올려요 |
 | `hostname "…" is not configured under images` | `remotePatterns`에 Storage 주소가 없거나, 배포한 곳에 `NEXT_PUBLIC_SUPABASE_URL`이 없어요 | `next.config.ts`와 환경 변수를 확인해요 |
+| `/menu`의 새 사진만 깨지고 개발 서버에 `hostname resolved to private IP ["127.0.0.1"]` | 로컬 Supabase를 쓰고 있어요. Next는 내 컴퓨터 안의 주소에서 받는 사진을 기본으로 거절해요 | 클라우드 프로젝트로 해요. 로컬로 계속하려면 개발하는 동안만 `next.config.ts`의 `images`에 `dangerouslyAllowLocalIP: true`를 넣고, 배포하기 전에 지워요. 켜 두면 서버가 내부 주소에 요청하게 만드는 길이 생겨요([Next.js 문서](https://nextjs.org/docs/app/api-reference/components/image#dangerouslyallowlocalip), 2026-12-22 확인) |
 | `"exp" claim timestamp check failed` | 서명 주소의 60초가 지났어요 | `/my-orders`를 새로고침해 새 주소를 받아요 |
 | `Object not found` | 경로가 틀렸거나, 남의 폴더라 select 정책이 막았어요 | 내 폴더의 파일인지 확인해요 |
 | `Bucket not found` (HTTP 400) | 비공개 버킷 파일을 공개 주소로 열었어요 | `createSignedUrl`을 써요 |

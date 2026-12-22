@@ -318,7 +318,7 @@ cmp = Shot(1260, 196, 564, "s115-menu-new-card", "3강 · 같은 폼", (0, 0, 10
 o.append(cmp.html())
 o.append(tag(1260, 196 + cmp.h + 40, "사진을 고르기 전에는 new.jpg", GRAY, 2, 24, lead=False))
 o.append(note(1260, 196 + cmp.h + 100, 564, "브라우저는 menus.image에 적힌 Storage 주소로 사진을 받아요.", SUB, 26, fade(3)))
-W("menu", o, "이제 /menu를 열면 바닐라 라떼 카드에 고른 사진이 나와요. 오른쪽 작은 화면은 3강에서 같은 폼으로 추가했을 때의 new.jpg예요. getMenus는 그대로 pg로 menus 표를 읽고, MenuCard는 image 칸의 주소를 next/image에 넘겨요. 사진 파일은 Storage에서 와요. 강사용 메모: 로컬 Supabase 스택은 주소가 127.0.0.1이라서 Next 16의 이미지 최적화가 사설 주소라며 거절해요. 이 화면은 캡처할 때만 next.config.ts에 images.dangerouslyAllowLocalIP: true를 더해서 찍었고, 찍은 뒤 되돌렸어요. 클라우드 프로젝트의 주소는 공개 주소라 이 설정이 필요 없어요." + LOCAL)
+W("menu", o, "이제 /menu를 열면 바닐라 라떼 카드에 고른 사진이 나와요. 오른쪽 작은 화면은 3강에서 같은 폼으로 추가했을 때의 new.jpg예요. getMenus는 그대로 pg로 menus 표를 읽고, MenuCard는 image 칸의 주소를 next/image에 넘겨요. 사진 파일은 Storage에서 와요. 새 사진만 깨져 보이면 로컬 Supabase를 쓰고 있는지 봐요. 로컬은 주소가 127.0.0.1이라서 Next 16이 사설 주소라며 거절해요. 클라우드 프로젝트의 주소는 공개 주소라 그런 일이 없어요. 이 화면은 로컬에서 찍어서, 찍는 동안만 next.config.ts에 images.dangerouslyAllowLocalIP: true를 더했다가 되돌렸어요." + LOCAL)
 
 o = [sec("rpol")] + head(P3, "receipts는 첫 폴더가 내 아이디일 때만 허락해요")
 pol = F("s116", "db/storage.sql")[7:20]
@@ -580,8 +580,8 @@ rows = [["주소", M("127.0.0.1:58321"), M("<프로젝트>.supabase.co")],
 o.append(grid(96, 200, ["", "이 덱의 출력(로컬)", "수업(클라우드)"], rows, [300, 640, 788], 25, 76, attrs=STAGGER(1)))
 o.append(Shot(1040, 720, 784, "dash-buckets", "supabase.com/dashboard/project/…/storage/files", (445, 293, 610, 104), tid="r3-c", dpr=1).html())
 o.append(note(1040, 935, 784, "강사 계정의 연습 버킷 test예요. 수업에서는 menu-images와 receipts가 보여요.", GRAY, 22))
-o.append(note(96, 740, 900, "next.config.ts가 NEXT_PUBLIC_SUPABASE_URL을 읽어요. Next.js 10강에서 Vercel에 넣은 값이 있어야 사진 주소를 허락해요.", INK, 26, fade(2)))
-W("rt3", o, "이 덱의 출력은 로컬 Supabase 스택에서 받았어요. 수업의 클라우드 프로젝트에서는 몇 가지가 달라요. 주소는 프로젝트 주소예요. 버킷은 대시보드의 Storage에서 만들고, db/storage.sql은 SQL Editor에서 실행해요. 클라우드의 사진 주소는 공개 주소라 dangerouslyAllowLocalIP는 필요 없어요. next.config.ts가 NEXT_PUBLIC_SUPABASE_URL로 허락할 주소를 만드니, Next.js 10강에서 Vercel 환경 변수에 넣은 값이 그대로 있어야 해요. 오른쪽 아래는 클라우드 대시보드의 버킷 목록이에요. 강사 계정에서 연습으로 만든 test 버킷이 PUBLIC으로 보여요. 수업에서는 menu-images가 PUBLIC으로, receipts는 표시 없이 보여요.")
+o.append(note(96, 740, 900, "next.config.ts가 NEXT_PUBLIC_SUPABASE_URL을 읽어요. 3강에서 Vercel에 넣은 값이 있어야 사진 주소를 허락해요.", INK, 26, fade(2)))
+W("rt3", o, "이 덱의 출력은 로컬 Supabase 스택에서 받았어요. 수업의 클라우드 프로젝트에서는 몇 가지가 달라요. 주소는 프로젝트 주소예요. 버킷은 대시보드의 Storage에서 만들고, db/storage.sql은 SQL Editor에서 실행해요. 클라우드의 사진 주소는 공개 주소라 dangerouslyAllowLocalIP는 필요 없어요. next.config.ts가 NEXT_PUBLIC_SUPABASE_URL로 허락할 주소를 만드니, 3강에서 Vercel 환경 변수에 넣은 값이 그대로 있어야 해요. 오른쪽 아래는 클라우드 대시보드의 버킷 목록이에요. 강사 계정에서 연습으로 만든 test 버킷이 PUBLIC으로 보여요. 수업에서는 menu-images가 PUBLIC으로, receipts는 표시 없이 보여요.")
 
 # =====================================================================================================================
 # wrap
@@ -592,10 +592,11 @@ rows = [[M("new row violates row-level security policy"), "db/storage.sql을 실
         [M("The resource already exists"), "같은 경로가 있어요. 올릴 때마다 새 이름(Date.now())"],
         [M("Body exceeded 1 MB limit."), "사진을 줄이거나 bodySizeLimit"],
         [M('hostname "…" is not configured under images'), "next.config.ts의 remotePatterns, 고친 뒤 개발 서버가 다시 켜져요"],
+        [M('hostname resolved to private IP ["127.0.0.1"]'), "로컬 Supabase예요. 클라우드 프로젝트로 하거나, 개발할 때만 dangerouslyAllowLocalIP를 켜요"],
         [M('"exp" claim timestamp check failed'), "서명 주소 60초가 지났어요. 새로고침"],
         [M("Object not found"), "경로가 틀렸거나, 남의 폴더라 정책이 막았어요"]]
-o.append(grid(96, 196, ["보이는 것", "확인할 곳"], rows, [880, 848], 22, 92))
-W("trouble", o, "막힐 때 보는 표예요. RLS 문장이 가장 흔해요. storage.sql을 실행했는지, 정책에 적은 번호가 로그인한 사장님 번호와 같은지, 영수증이라면 경로의 첫 폴더가 내 아이디인지 순서대로 봐요. Invalid key는 한글 이름, already exists는 같은 이름, Body exceeded는 1MB 한도예요. next/image 주소 문장은 next.config.ts, exp 문장은 시간이 지난 서명 주소예요. Object not found는 경로가 틀렸거나 남의 폴더일 때 나와요. 로컬 Supabase 스택으로 연습하는 사람만 hostname resolved to private IP를 볼 수 있어요. 그때만 연습용 컴퓨터에서 dangerouslyAllowLocalIP를 켜요.")
+o.append(grid(96, 196, ["보이는 것", "확인할 곳"], rows, [880, 848], 22, 88))
+W("trouble", o, "막힐 때 보는 표예요. RLS 문장이 가장 흔해요. storage.sql을 실행했는지, 정책에 적은 번호가 로그인한 사장님 번호와 같은지, 영수증이라면 경로의 첫 폴더가 내 아이디인지 순서대로 봐요. Invalid key는 한글 이름, already exists는 같은 이름, Body exceeded는 1MB 한도예요. next/image 주소 문장은 next.config.ts, exp 문장은 시간이 지난 서명 주소예요. Object not found는 경로가 틀렸거나 남의 폴더일 때 나와요. hostname resolved to private IP는 로컬 Supabase로 연습할 때만 나와요. 클라우드 프로젝트로 하면 나오지 않아요. 로컬로 계속한다면 개발할 때만 dangerouslyAllowLocalIP를 켜고 배포하기 전에 지워요.")
 
 o = [sec("recap")] + head("정리", "오늘 만든 것과 언제 쓰는지")
 rows = [["누구나 보는 파일 (메뉴 사진)", "공개 버킷, " + M("upload") + "와 " + M("getPublicUrl") + ", 주소는 표에"],
