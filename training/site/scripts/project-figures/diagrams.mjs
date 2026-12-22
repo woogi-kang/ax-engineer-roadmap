@@ -141,8 +141,8 @@ function conflict() {
   const row = (i, code, note, cls) => [node(24, 24 + i * 46, 372, 42, `<code>${code}</code>`, cls), text(414, 34 + i * 46, 202, note, cls)];
   return figure(640, 410, [arrow([[210, 304], [210, 332]])], [
     row(0, "# 스터디 노트", "그대로 둬요", "plain-row"),
-    row(1, "&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD", "<b>지울 줄</b>", "err"), row(2, "매주 수요일 저녁 7시에 모여요", "<b>내 것</b> (lee)", "ac"),
-    row(3, "=======", "<b>지울 줄</b>", "err"), row(4, "매주 화요일 저녁 8시에 모여요", "<b>받아 온 것</b> (kim)", "warn"),
+    row(1, "&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD", "<b>지울 줄</b>", "err"), row(2, "매주 수요일 저녁 7시에 모여요", "<b>내 것</b> (lee)", "ok"),
+    row(3, "=======", "<b>지울 줄</b>", "err"), row(4, "매주 화요일 저녁 8시에 모여요", "<b>받아 온 것</b> (kim)", "ac"),
     row(5, "&gt;&gt;&gt;&gt;&gt;&gt;&gt; 5bf46e6…", "<b>지울 줄</b>", "err"),
     node(24, 334, 372, 56, "<code># 스터디 노트<br>매주 수요일 저녁 7시에 모여요</code>", "ok"), text(414, 350, 202, "<b>고친 뒤</b> 두 줄", "ok"),
   ]);
