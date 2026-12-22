@@ -67,7 +67,7 @@ class Engine {
       practiceData(dir).then((data) => {
         if (this.pending?.id !== id) return;
         const cell = data.cells.find((c) => c.id === cellId);
-        if (!cell || data.kind !== this.kind) throw new Error("실습 데이터와 실행 환경을 확인해 주세요.");
+        if (!cell || (cell.kind ?? data.kind) !== this.kind) throw new Error("실습 데이터와 실행 환경을 확인해 주세요.");
         this.ensure().postMessage({ id, cell: jobOf(data, cell, code) });
       }).catch((err) => {
         if (this.pending?.id === id) this.stop(err.message);

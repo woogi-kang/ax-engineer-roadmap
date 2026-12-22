@@ -9,8 +9,10 @@ import { SecHead } from "@/components/ui";
 import PracticeBox, { type PartView } from "./PracticeBox";
 import "./practice.css";
 
+type AnyKind = "python" | "sql" | "js" | "replay" | "html" | "dom" | "react";
 type Cell = {
   id: string;
+  kind?: AnyKind; // 한 강의에 여러 종류를 섞을 때만 적어요. 없으면 파일의 kind예요
   code?: string;
   expect?: string[];
   page?: number;
@@ -23,10 +25,10 @@ type Cell = {
   cut?: number;
   steps?: { cmd: string; out: string[]; cwd?: string; note?: string }[];
 };
-type Data = { kind: "python" | "sql" | "js" | "replay" | "html" | "dom" | "react"; cells: Cell[]; prompt?: string; source?: string };
+type Data = { kind: AnyKind; cells: Cell[]; prompt?: string; source?: string };
 
 const MAX = 400; // 화면에 넣는 수업 출력 줄 수
-const SIZE = { python: "13MB", sql: "16MB", js: "", replay: "", html: "", dom: "", react: "" };
+const SIZE = { python: "13MB", sql: "16MB", js: "" };
 const LEAD = {
   html: "HTML과 CSS를 고쳐서 아래 미리보기를 확인하세요. 외부 리소스와 스크립트는 실행하지 않아요.",
   dom: "HTML과 자바스크립트를 고쳐서 바로 실행해 봐요. 격리된 미리보기 안에서 DOM과 이벤트가 동작해요.",
@@ -36,6 +38,7 @@ const LEAD = {
   sql: "SQL을 고쳐서 바로 실행해 봐요. 브라우저 안에서 PostgreSQL 19가 돌아가요. 수업은 PostgreSQL 18이라서 화면이 조금 다를 수 있어요.",
   replay: "수업에서 친 명령을 똑같이 쳐 봐요. 맞으면 수업에서 실제로 나온 화면이 나와요.",
 };
+const MIXED = "코드 칸은 고쳐서 바로 실행해요. 터미널 칸은 실행하지 않고, 수업에서 친 명령을 똑같이 치면 그때 나온 화면이 나와요.";
 
 export function practiceOf(dir: string): Data | null {
   const p = path.join(ROOT, dir, "practice.json");
@@ -48,20 +51,23 @@ export default function ChapterPractice({ dir, no }: { dir: string; no?: string 
   const data = practiceOf(dir);
   if (!data) return null;
   const parts: PartView[] = [];
-  let count = 0;
+  const kinds = new Set<AnyKind>();
   for (const c of data.cells) {
     if (c.hidden) continue;
     const name = (c.part || "실습").replace(/^\d+\.\s*/, "");
     let pt = parts.find((p) => p.name === name);
     if (!pt) parts.push((pt = { name, cells: [] }));
-    count++;
-    if (data.kind === "html" || data.kind === "dom" || data.kind === "react") {
-      pt.cells.push({ id: c.id, code: c.code ?? "", page: c.page, title: c.title, goal: c.goal });
-    } else if (data.kind === "replay") {
-      pt.cells.push({ id: c.id, page: c.page, title: c.title, steps: c.steps ?? [], diff: c.diff });
+    const kind = c.kind ?? data.kind;
+    kinds.add(kind);
+    if (kind === "html" || kind === "dom" || kind === "react") {
+      pt.cells.push({ kind, id: c.id, code: c.code ?? "", page: c.page, title: c.title, goal: c.goal });
+    } else if (kind === "replay") {
+      pt.cells.push({ kind, id: c.id, page: c.page, title: c.title, steps: c.steps ?? [], diff: c.diff });
     } else {
       const expect = c.expect ?? [];
       pt.cells.push({
+        kind,
+        size: SIZE[kind],
         id: c.id,
         code: c.code ?? "",
         expect: expect.slice(0, MAX),
@@ -73,7 +79,8 @@ export default function ChapterPractice({ dir, no }: { dir: string; no?: string 
       });
     }
   }
-  if (!count) return null;
+  if (!kinds.size) return null;
+  const count = parts.reduce((n, pt) => n + pt.cells.length, 0);
   // 데이터 순서(실행 흐름)와 상관없이 화면은 덱 쪽 순서로 보여 줘요.
   const first = (pt: PartView) => Math.min(...pt.cells.map((c) => c.page ?? 9999));
   for (const pt of parts) pt.cells.sort((a, b) => (a.page ?? 9999) - (b.page ?? 9999));
@@ -81,8 +88,8 @@ export default function ChapterPractice({ dir, no }: { dir: string; no?: string 
   return (
     <section className="sec practice" id="practice" aria-labelledby="practice-h">
       <SecHead title={<span id="practice-h">바로 쳐 보기</span>} right={<span className="cnt">실습 칸 {count}개</span>} />
-      <p className="pc-lead">{LEAD[data.kind]}</p>
-      <PracticeBox dir={dir} kind={data.kind} parts={parts} size={SIZE[data.kind]} />
+      <p className="pc-lead">{kinds.size > 1 ? MIXED : LEAD[[...kinds][0]]}</p>
+      <PracticeBox dir={dir} parts={parts} />
     </section>
   );
 }

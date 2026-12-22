@@ -84,16 +84,18 @@ for (const d of dirs) {
   let changed = false;
   for (const cell of data.cells) {
     if (cell.hidden || !cell.expect) continue;
+    const kind = cell.kind ?? data.kind; // 한 강의에 여러 종류를 섞은 칸(178)
+    if (!["python", "sql", "js"].includes(kind)) throw new Error(`${d} ${cell.id}: expect를 견줄 수 없는 종류예요 ${kind}`);
     total++;
     const job = jobOf(data, cell);
     let r;
-    if (data.kind === "python") {
+    if (kind === "python") {
       // numpy, pandas 같은 패키지: .pyodide-packages에 받아 둔 파일이 있으면 그걸 쓰고, 없으면 Pyodide 공식 CDN에서 받아요.
       const cache = path.join(import.meta.dirname, "..", ".pyodide-packages");
       py ??= await makePython(loadPyodide, fs.existsSync(cache) ? { packageCacheDir: cache } : {});
       if (data.packages) await py.loadPackages(data.packages);
       r = await py.run(job);
-    } else if (data.kind === "js") {
+    } else if (kind === "js") {
       js ??= makeJs();
       r = await js.run(job);
     } else {
