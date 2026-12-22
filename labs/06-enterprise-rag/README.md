@@ -1,6 +1,6 @@
 # Lab 06 · AX Desk `v0.6` — 엔터프라이즈 RAG, 권한·시점 필터링 및 보류(Abstention)
 
-> 대응 강의: [06강 · 지식과 검색(RAG)](https://axroadmap.com/ax/knowledge/) (Tier 2 · Engineering Track)
+> 대응 강의: [사내 지식 시스템](https://axroadmap.com/ax/knowledge/) (Tier 2 · Engineering Track)
 
 ## 목표
 

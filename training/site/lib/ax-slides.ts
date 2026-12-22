@@ -548,7 +548,7 @@ export const axSlides: Record<string, AxSlide[]> = {
       kind: "cover",
       title: "사내 지식 시스템 (RAG)",
       subtitle: "유사도 1위 문서가 정답은 아니에요. 권한과 시행일을 먼저 거르고, 근거가 분명하지 않으면 답을 미뤄요.",
-      points: ["검색 전(Pre-Retrieval) ACL(접근 권한) · 시행일 필터", "BM25(키워드) + 벡터 하이브리드 검색 + RRF(순위 합치기)", "원문 인용 강제와 답변 보류(Abstention)"],
+      points: ["검색 전(Pre-Retrieval) ACL(접근 권한) · 시행일 필터", "키워드 점수와 글자 겹침 점수의 순위를 합치는 하이브리드 검색(RRF)", "원문 인용 강제와 답변 보류(Abstention)"],
     },
     {
       kind: "cards",
@@ -557,7 +557,7 @@ export const axSlides: Record<string, AxSlide[]> = {
       items: [
         { badge: "01", title: "구판 · 내년 규정 혼선", desc: "유사도가 높다는 이유로 만료된 규정이나 내년에 시행할 규정을 답해요." },
         { badge: "02", title: "권한 밖 문서 유출", desc: "재무·인사 전용 문서를 검색해 일반 직원 답변에 내용을 섞어 보내요." },
-        { badge: "03", title: "키워드·동의어 편향", desc: "규정 코드(TR-02)는 벡터가 놓치고, 구어체(“밥값”)는 키워드가 놓쳐요." },
+        { badge: "03", title: "키워드·동의어 편향", desc: "규정 코드(TR-02)는 임베딩 검색이 놓치고, 규정에 없는 말(“밥값”)은 키워드 검색이 놓쳐요." },
         { badge: "04", title: "충돌하는 규정을 마음대로 절충", desc: "서로 다른 두 조항이 충돌할 때 평균을 내거나 하나를 마음대로 골라요." },
       ],
     },
@@ -567,8 +567,8 @@ export const axSlides: Record<string, AxSlide[]> = {
       title: "점수 계산 전에 권한과 날짜부터 잘라요",
       steps: [
         { step: "01", title: "검색 전 필터", desc: "로그인 역할(user_role)과 기준일(as_of_date)에 맞는 문서만 남겨요." },
-        { step: "02", title: "하이브리드 검색 + RRF", desc: "BM25(코드·정확한 용어)와 코사인 유사도(동의어)를 RRF로 합쳐요." },
-        { step: "03", title: "관련도 · 상충 검증", desc: "유효 문서가 없거나 같은 그룹에 충돌하는 조항이 2개 이상이면 보류해요." },
+        { step: "02", title: "하이브리드 검색 + RRF", desc: "BM25와 TF-IDF 코사인(글자 겹침)의 순위를 RRF로 합쳐요." },
+        { step: "03", title: "관련도 · 상충 검증", desc: "유효 문서가 없거나, 같은 묶음의 규정끼리 시행일이나 판이 어긋나면 보류해요." },
         { step: "04", title: "필수 원문 인용", desc: "문서 ID · 시행일 · 원문 그대로의 인용구를 함께 돌려줘요." },
       ],
     },
