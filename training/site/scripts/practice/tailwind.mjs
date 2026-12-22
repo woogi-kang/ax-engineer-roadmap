@@ -12,7 +12,7 @@ const TRACKS = ["React", "Next.js", "Supabase", "Firebase"];
 const FIRST = "84-tailwind-css"; // 이 강의 앞에서는 Tailwind를 쓰지 않아요
 
 // Tailwind 이름이 아닌 클래스예요. 앞은 직접 만든 CSS의 이름, 뒤는 교안이 일부러 틀리게 적은 이름이에요.
-const NOT_TAILWIND = new Set(["menu", "menu-title", "card", "card-name", "card-price", "text-ambr-900"]);
+const NOT_TAILWIND = new Set(["menu", "menu-title", "card", "card-name", "card-price", "text-ambr-900", "rounded-ful", "margin-top:", "8px"]);
 
 // 교안에 나온 이름만 넣으면 값을 바꿔 볼 때 화면이 그대로예요. 배운 종류는 옆의 값까지 함께 만들어요.
 const SPACE = "{0,0.5,1,1.5,2,2.5,3,3.5,4,5,6,7,8,9,10,11,12,14,16,20,24}";
