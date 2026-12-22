@@ -67,9 +67,10 @@ export MSYS_NO_PATHCONV=1
 | 쓰는 모양 | `-v cafe-html:/usr/share/nginx/html` | `-v ./site:/usr/share/nginx/html` |
 | 파일이 있는 곳 | Docker가 관리하는 곳 | 내 폴더 (VS Code로 열려요) |
 | 목록 보기 | `docker volume ls` | `ls site` |
+| 비어 있을 때 | 이미지의 기본 파일이 복사돼요 | 빈 채로 보여요. 기본 파일은 가려져요 |
 | 고르는 때 | 컨테이너가 만든 데이터를 남길 때 | 내가 고친 파일을 바로 보고 싶을 때 |
 
-`./`로 시작하면 내 폴더, 아니면 볼륨 이름이에요. `./`를 빼먹으면 오류 없이 새 볼륨이 생겨요.
+`./`로 시작하면 내 폴더, 아니면 볼륨 이름이에요. `./`를 빼먹으면 오류 없이 새 볼륨이 생겨요. 비어 있을 때 달라지는 점은 Docker 문서의 [볼륨](https://docs.docker.com/engine/storage/volumes/)과 [bind mount](https://docs.docker.com/engine/storage/bind-mounts/)에서 확인했어요(2026-12-22).
 
 ### compose.yaml
 
@@ -91,13 +92,23 @@ services:
 
 ### 1. 컨테이너 안에 들어가기
 
+홈 폴더에 실습 폴더 `cafe`와 그 안의 `site`를 만들어요.
+
 ```bash
+cd ~
+mkdir cafe
 cd cafe
+mkdir site
+```
+
+nginx를 켜고 안으로 들어가요.
+
+```bash
 docker run -d --name web -p 8080:80 nginx
 docker exec -it web bash
 ```
 
-프롬프트가 `root@0828f05b4674:/#`처럼 바뀌면 컨테이너 안이에요. 안에서 이렇게 쳐요.
+프롬프트가 `root@b349aaad33c0:/#`처럼 바뀌면 컨테이너 안이에요. 안에서 이렇게 쳐요.
 
 ```bash
 cd /usr/share/nginx/html
@@ -107,7 +118,7 @@ exit
 ```
 
 ```
-root@0828f05b4674:/usr/share/nginx/html# ls
+root@b349aaad33c0:/usr/share/nginx/html# ls
 50x.html  index.html
 ```
 
@@ -151,7 +162,7 @@ local     cafe-html
 
 ### 3. 내 폴더 연결하기
 
-`cafe` 폴더 안에 `site` 폴더를 만들고, VS Code로 `site/index.html`을 만들어요.
+컨테이너를 켜기 전에 VS Code로 `site/index.html`을 만들어요. 빈 폴더를 연결하면 컨테이너에서도 비어 보여서 페이지가 안 나와요.
 
 ```html
 <meta charset="utf-8">
@@ -231,10 +242,10 @@ docker compose up -d
 ```bash
 docker ps -a
 docker volume ls
-docker volume rm cafe-html site
+docker volume rm cafe-html
 ```
 
-컨테이너부터 지우고 볼륨을 지워요. 지운 볼륨의 파일은 되돌릴 수 없어요. `site`는 오류 장에서 `./`를 빼먹어 생긴 볼륨이에요. nginx 이미지는 3강에서 다시 쓰니 남겨 둬요.
+컨테이너부터 지우고 볼륨을 지워요. 지운 볼륨의 파일은 되돌릴 수 없어요. 목록에 `site`도 보이면 `./`를 빼먹어서 생긴 볼륨이에요. `docker volume rm site`로 지워요. 내 폴더 `~/cafe/site`는 그대로 남아요. nginx 이미지는 3강에서 다시 쓰니 남겨 둬요.
 
 ## 명령어 요약
 
