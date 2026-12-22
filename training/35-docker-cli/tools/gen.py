@@ -877,7 +877,7 @@ for k, (i, n, a_, b_) in enumerate(notes_):
     o.append(p(f"position:absolute;left:{LX}px;top:{y - 36:.0f}px;width:674px;font-family:{MONO};font-size:26px;font-weight:700;color:{C3};white-space:nowrap", e(a_), bi("rise", od) + DIM("sql")))
     o.append(p(f"position:absolute;left:{LX}px;top:{y + 4:.0f}px;width:674px;font-size:23px;line-height:1.4;color:{SUB}", e(b_), bi("rise", od) + DIM("sql")))
 o.append(lspot_off(6))
-W("w-sql", o, "수업 파일 shop_demo.sql은 데이터베이스와 표를 만들고 상품 다섯 개를 넣어요. 하나씩 읽어 봐요. 하이픈 두 개로 시작하는 줄은 주석, 사람이 읽는 설명이라 실행하지 않아요. DROP DATABASE IF EXISTS는 shop_demo이 있으면 지우고, 없으면 그냥 넘어가요. 그래서 이 파일은 몇 번을 실행해도 같은 결과가 나와요. 백슬래시 c는 6강에서 본 psql 명령이에요. 방금 만든 shop_demo으로 옮겨 가요. 표 product의 id는 SERIAL이라 1, 2, 3처럼 번호가 자동으로 붙어요. NOT NULL은 그 칸을 비워 둘 수 없다는 뜻이에요. 마지막 INSERT는 상품 다섯 줄을 한 번에 넣어요. 이 파일을 컨테이너 안의 psql에게 건네는 방법을 다음 장부터 봐요.", ("p3", "컨테이너 안에서 작업하기"))
+W("w-sql", o, "수업 파일 shop_demo.sql은 데이터베이스와 표를 만들고 상품 다섯 개를 넣어요. 하나씩 읽어 봐요. 하이픈 두 개로 시작하는 줄은 주석, 사람이 읽는 설명이라 실행하지 않아요. DROP DATABASE IF EXISTS는 shop_demo가 있으면 지우고, 없으면 그냥 넘어가요. 그래서 이 파일은 몇 번을 실행해도 같은 결과가 나와요. 백슬래시 c는 6강에서 본 psql 명령이에요. 방금 만든 shop_demo로 옮겨 가요. 표 product의 id는 SERIAL이라 1, 2, 3처럼 번호가 자동으로 붙어요. NOT NULL은 그 칸을 비워 둘 수 없다는 뜻이에요. 마지막 INSERT는 상품 다섯 줄을 한 번에 넣어요. 이 파일을 컨테이너 안의 psql에게 건네는 방법을 다음 장부터 봐요.", ("p3", "컨테이너 안에서 작업하기"))
 
 o = frame("w-cp", EB3, "docker cp는 내 폴더와 컨테이너 사이에서 파일을 복사해요", C3)
 o.append(f'<div id="cp-dir" style="position:absolute;left:96px;top:226px;width:520px;height:220px;background:{CARD};border:3px solid {INK};border-radius:20px"></div>')
@@ -934,7 +934,7 @@ sel0 = next(i for i, r in enumerate(rows) if r[0] == "$" and r[2] == SEL)
 o.append(spot(2, x=t.x + 10, y=round(t.top(sel0 + 1) - 6), w=t.w - 20, h=round(8 * t.lp + 12)))
 o.append(spot_off(3))
 o.append(caption("-f 파일은 파일 안의 SQL을 위에서부터 차례로 실행해요. 파일은 컨테이너 안에 있어야 해요.", t.y + t.h + 30, 3, size=28))
-W("w-f", o, "방법 1은 수업 자료의 첫 번째 방법이에요. docker cp로 넣어 둔 /tmp/shop_demo.sql을 psql -f로 실행해요. -f는 file, 파일이라는 뜻이에요. 파일 안의 SQL을 위에서부터 차례로 실행하고, 문장마다 결과를 한 줄씩 보여 줘요. 첫 줄 NOTICE는 shop_demo이 아직 없어서 DROP을 건너뛰었다는 알림이에요. 오류가 아니에요. You are now connected는 백슬래시 c 줄의 결과이고, INSERT 0 5는 다섯 줄이 들어갔다는 뜻이에요. 아래는 -c로 SELECT 한 문장을 실행해서 상품 다섯 개를 확인한 화면이에요. 이 방법은 파일이 컨테이너 안에 있어야 해서, 먼저 docker cp를 해야 해요." + REAL)
+W("w-f", o, "방법 1은 수업 자료의 첫 번째 방법이에요. docker cp로 넣어 둔 /tmp/shop_demo.sql을 psql -f로 실행해요. -f는 file, 파일이라는 뜻이에요. 파일 안의 SQL을 위에서부터 차례로 실행하고, 문장마다 결과를 한 줄씩 보여 줘요. 첫 줄 NOTICE는 shop_demo가 아직 없어서 DROP을 건너뛰었다는 알림이에요. 오류가 아니에요. You are now connected는 백슬래시 c 줄의 결과이고, INSERT 0 5는 다섯 줄이 들어갔다는 뜻이에요. 아래는 -c로 SELECT 한 문장을 실행해서 상품 다섯 개를 확인한 화면이에요. 이 방법은 파일이 컨테이너 안에 있어야 해서, 먼저 docker cp를 해야 해요." + REAL)
 
 o = frame("w-redirect", EB3, "방법 2. 내 폴더의 파일을 < 로 바로 넘겨요", C3)
 rows = [("$", P_KS, C("i-redirect"), {"-i": f'style="color:{OR}"', "< shop_demo.sql": f'style="color:{OR}"'})] + out_rows("i-redirect")
@@ -956,7 +956,7 @@ o.append(p(f"position:absolute;left:540px;top:{LY2 - 58}px;width:790px;text-alig
 o.append(f'<div{PATH(2, "rd-path", 1300)} style="position:absolute;left:1310px;top:{LY2 - 14}px;width:28px;height:28px;border-radius:7px;background:{C3};box-shadow:0 0 0 5px #FFFFFF"></div>')
 o.append(chip(1350, LY2 - 26, "psql (컨테이너 안)", C3, CPBG, 1, size=24, mono=False))
 o.append(caption("&lt; 는 파일 내용을 명령에 흘려 넣어요. -i가 그 내용을 컨테이너 안까지 이어 줘요. 복사할 필요가 없어요.", LY2 + 70, 3, size=27))
-W("w-redirect", o, "방법 2는 수업 자료의 두 번째 방법이에요. docker cp 없이 내 폴더의 파일을 바로 넘겨요. 명령 끝의 꺾쇠 shop_demo.sql은 이 파일 내용을 키보드 대신 명령에 흘려 넣으라는 뜻이에요. 그런데 그 내용은 내 컴퓨터에 있고, psql은 컨테이너 안에 있어요. -i 옵션이 내 쪽 입력을 컨테이너 안의 psql까지 이어 줘요. 결과는 방법 1과 같아요. 이번에는 shop_demo이 이미 있어서 NOTICE 없이 지우고 다시 만들었어요. 아래 그림처럼 방법 1은 복사하고 실행하는 두 단계, 방법 2는 한 단계예요. 파일을 고쳐 가며 여러 번 실행할 때는 방법 2가 편해요." + REAL)
+W("w-redirect", o, "방법 2는 수업 자료의 두 번째 방법이에요. docker cp 없이 내 폴더의 파일을 바로 넘겨요. 명령 끝의 꺾쇠 shop_demo.sql은 이 파일 내용을 키보드 대신 명령에 흘려 넣으라는 뜻이에요. 그런데 그 내용은 내 컴퓨터에 있고, psql은 컨테이너 안에 있어요. -i 옵션이 내 쪽 입력을 컨테이너 안의 psql까지 이어 줘요. 결과는 방법 1과 같아요. 이번에는 shop_demo가 이미 있어서 NOTICE 없이 지우고 다시 만들었어요. 아래 그림처럼 방법 1은 복사하고 실행하는 두 단계, 방법 2는 한 단계예요. 파일을 고쳐 가며 여러 번 실행할 때는 방법 2가 편해요." + REAL)
 
 o = frame("w-trap", EB3, "< 로 넘길 때 -it를 쓰면 거절돼요", C3)
 rows = [("$", P_KS, C("it-redirect"), {"-it": 'id="tr-it"'})] + out_rows("it-redirect") + [("o", ""), ("$", P_KS, C("i-redirect"), {"-i": 'id="tr-i"'})] + out_rows("i-redirect")[:2] + [("d", "…")]
@@ -1254,7 +1254,7 @@ rows = [("$", P_KS, SEL)] + [("o", l) for l in RA("sel")]
 t = Term(rows, 96, 476, size=25, w=1728, lh=1.5, tid="t-ec")
 o.append(f'<div{bi("rise", 4)}>' + t.html() + '</div>')
 o.append(caption("2, 3 대신 docker exec -i my-pg psql -U postgres &lt; shop_demo.sql 한 줄로 해도 돼요.", t.y + t.h + 26, 5, size=27))
-W("e-class", o, "예제 1은 오늘 수업 순서 그대로예요. 네 단계로 정리했어요. 첫째, docker run으로 my-pg를 켜요. docker logs my-pg에 ready 줄이 두 번 나오면 준비가 끝난 거예요. 둘째, docker cp로 shop_demo.sql을 컨테이너의 /tmp에 넣어요. 셋째, psql -f로 그 파일을 실행해요. 넷째, -d shop_demo과 -c로 SELECT를 실행해서 상품 다섯 개가 들어갔는지 확인해요. 아래가 마지막 단계의 실제 결과예요. 둘째와 셋째 단계는 3파트에서 본 방법 2, docker exec -i와 꺾쇠로 한 번에 할 수도 있어요. 카드의 명령은 백슬래시로 줄을 나눠 적었어요. 그대로 복사해서 쳐도 돼요." + REAL)
+W("e-class", o, "예제 1은 오늘 수업 순서 그대로예요. 네 단계로 정리했어요. 첫째, docker run으로 my-pg를 켜요. docker logs my-pg에 ready 줄이 두 번 나오면 준비가 끝난 거예요. 둘째, docker cp로 shop_demo.sql을 컨테이너의 /tmp에 넣어요. 셋째, psql -f로 그 파일을 실행해요. 넷째, -d shop_demo와 -c로 SELECT를 실행해서 상품 다섯 개가 들어갔는지 확인해요. 아래가 마지막 단계의 실제 결과예요. 둘째와 셋째 단계는 3파트에서 본 방법 2, docker exec -i와 꺾쇠로 한 번에 할 수도 있어요. 카드의 명령은 백슬래시로 줄을 나눠 적었어요. 그대로 복사해서 쳐도 돼요." + REAL)
 
 o = frame("e-compose", EB6, "예제 2. compose로 같은 일을 해요: 파일 두 개, 명령 세 줄", C6)
 o.append(f'<div style="position:absolute;left:96px;top:214px;width:520px;height:620px;background:{CARD};border:3px solid {INK};border-radius:20px"></div>')
