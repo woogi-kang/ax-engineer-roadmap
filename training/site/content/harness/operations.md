@@ -20,7 +20,7 @@ uv run evaluate.py --threshold 90
 
 ## 배포 전에 한 건을 바꿔 봐요
 
-R09가 ‘안내’라는 분류를 그대로 둔 채 점수가 94점에서 99점으로 올랐다고 가정해요. `tickets.csv`를 `tickets-r09.csv`로 복사하고, 복사본에서 R09 줄의 마지막 칸(`mock_score`)만 94에서 99로 바꿔요. A의 기준인 95점으로 다시 돌린 다음, 이 한 건을 막으려고 기준을 100점까지 올려 봐요.
+R09가 ‘안내’라는 분류를 그대로 둔 채 점수가 94점에서 99점으로 올랐다고 가정해요. `tickets.csv`를 `tickets-r09.csv`로 복사해요. 고객 문의 실습에서 만든 `tickets-r09.csv`가 있으면 지우고 새로 복사해요. 복사본에서 R09 줄의 마지막 칸(`mock_score`)만 94에서 99로 바꿔요. A의 기준인 95점으로 다시 돌린 다음, 이 한 건을 막으려고 기준을 100점까지 올려 봐요.
 
 ```bash
 uv run evaluate.py --tickets tickets-r09.csv --threshold 95
