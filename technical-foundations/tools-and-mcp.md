@@ -127,7 +127,7 @@ flowchart LR
     "content": [
       {
         "type": "text",
-        "text": "[\"A\", \"B\"]"
+        "text": "{\"return_ids\": [\"A\", \"B\"]}"
       }
     ],
     "structuredContent": {

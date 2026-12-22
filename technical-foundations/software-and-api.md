@@ -81,9 +81,13 @@ sequenceDiagram
     T->>P: 배치 요청 (idempotency_key, revision)
     Note over P,DB: 조회부터 저장까지 한 트랜잭션 (BEGIN IMMEDIATE)
     P->>DB: settlement_runs 조회 (idempotency_key)
-    alt 이미 PUBLISHED
+    alt 이미 PUBLISHED, 본문 해시도 같음
         DB-->>P: 저장된 결과 반환
         P-->>T: from_cache=true (외부 쓰기 생략)
+    else 같은 키인데 본문 해시가 다름
+        P-->>T: 오류 (내용이 바뀐 요청)
+    else 같은 날짜에 더 높은 revision이 이미 발행됨
+        P-->>T: SUPERSEDED (published=false)
     else 신규 요청
         P->>P: 마감 여부·건수·충돌 중복·원장 총액 대조
         alt 충돌 중복 또는 원장 불일치
@@ -125,7 +129,7 @@ SQLite와 스레드 두 개로 같은 키를 동시에 50번씩 보냈다(2026-1
 
 `payload_sha256`은 본문 `{"order_count":2,"report_date":"2026-12-17","revision":2,"total_amount":46000}`의 UTF-8 바이트를 SHA-256으로 해시한 64자리 16진수다. 같은 키로 다른 해시가 들어오면 내용이 바뀐 요청이므로 저장된 결과로 답하지 않고 오류로 돌려보낸다.
 
-늦게 도착한 이전 버전(`rev1`)이 최신 버전(`rev2`)을 덮어쓰지 못하도록 저장소 수준에서 버전 가드(`WHERE excluded.revision >= ...`)를 강제한다. 이 가드는 `revision`이 같으면 나중 것을 받아들인다. 동시에 들어온 같은 요청은 위의 트랜잭션이나 유일 제약으로 막는다.
+늦게 도착한 이전 버전(`rev1`)이 최신 버전(`rev2`)을 덮어쓰지 못하도록 저장소 수준에서 버전 가드(`WHERE excluded.revision >= ...`)를 강제한다. 이 가드는 `revision`이 같으면 나중 것을 받아들인다. 동시에 들어온 같은 요청은 위의 트랜잭션이나 유일 제약으로 막는다. 가드에 걸린 저장은 오류를 내지 않고 바뀐 행이 0으로 끝난다. 바뀐 행이 0이면 `PUBLISHED`가 아니라 `SUPERSEDED`로 답한다.
 
 ```sql
 INSERT INTO published_reports (
