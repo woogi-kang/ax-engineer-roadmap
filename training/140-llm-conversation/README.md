@@ -53,13 +53,36 @@
 - 서버는 요청 하나하나를 처음 보는 일로 받아요. "기억"은 우리 코드가 리스트에 쌓아서 다시 보내는 것이에요.
 - `system`은 모델이 대화 내내 지킬 규칙이에요. 리스트 맨 앞에 한 번 둬요.
 - 턴이 쌓일수록 매번 보내는 글이 길어져요. 읽는 토큰이 늘고, 느려지고, 클라우드 API라면 돈도 늘어요.
-- 리스트가 컨텍스트 창을 넘으면 앞부분이 잘려요. 무엇을 남길지는 우리가 정하는 게 안전해요. 시스템 규칙은 남기고, 오래된 말부터 잘라요.
+- 리스트가 컨텍스트 창을 넘으면 Ollama는 `system` 규칙과 마지막 말은 남기고 오래된 말부터 빼요. 뺐다고 알려 주지 않아서, 첫 말에 있던 이름을 어느새 몰라요.
+- 창이 넘칠 때까지 기다리지 않고, 얼마나 남길지 `trim()`으로 직접 정해요. 규칙과 최근 말만 보내면 읽는 토큰도 줄어요. 창 크기는 컴퓨터마다 다르니 `ollama ps`의 `CONTEXT` 칸에서 봐요.
+- 빼는 순서는 Ollama 0.40.25의 소스 코드에서 확인했어요(2026-12-22). 창을 실제로 넘겨 보지는 않았어요.
 
 ## 실습
 
 ### 1. 따로 보내면 잊어요
 
-[src/forget.py](./src/forget.py)는 두 질문을 각각 새 리스트로 보내요.
+`llm-cafe` 폴더에 `forget.py`를 만들고 아래 코드를 넣어요. 두 질문을 각각 새 리스트로 보내는 코드예요. 완성 코드는 [src/forget.py](./src/forget.py)에도 있어요.
+
+```python
+import ollama
+
+MODEL = "qwen3:4b-instruct-2507-q4_K_M"
+
+
+def once(text: str) -> str:
+    # 매번 새 리스트를 보내요. 앞에서 한 말은 들어 있지 않아요.
+    response = ollama.chat(
+        model=MODEL,
+        messages=[{"role": "user", "content": text}],
+        options={"temperature": 0, "seed": 7},
+    )
+    return response.message.content
+
+
+print(once("안녕하세요, 저는 지민이에요."))
+print("---")
+print(once("제 이름이 뭐였죠?"))
+```
 
 ```bash
 uv run forget.py
@@ -75,17 +98,39 @@ uv run forget.py
 
 ### 2. 리스트에 쌓아서 보내기
 
-[src/chat.py](./src/chat.py)의 `talk()`는 손님 말을 쌓고, 모델에 보내고, 모델의 답도 `assistant`로 쌓아요.
+이번에는 `chat.py`를 만들어요. `talk()`는 손님 말을 쌓고, 모델에 보내고, 모델의 답도 `assistant`로 쌓아요. 맨 아래에서 같은 `history`로 `talk()`를 세 번 불러요.
 
 ```python
+import ollama
+
+MODEL = "qwen3:4b-instruct-2507-q4_K_M"
+SYSTEM = "당신은 '우리 카페'의 주문 도우미예요. 메뉴는 아메리카노 4,000원, 라떼 4,500원, 레몬 에이드 5,000원뿐이에요. 해요체로 두 문장 안에 답해요."
+
+
 def talk(history: list[dict], text: str) -> str:
     history.append({"role": "user", "content": text})
-    response = ollama.chat(model=MODEL, messages=trim(history),
-                           options={"temperature": 0, "seed": 7})
+    response = ollama.chat(
+        model=MODEL,
+        messages=history,
+        options={"temperature": 0, "seed": 7},
+    )
     answer = response.message.content
     history.append({"role": "assistant", "content": answer})
-    ...
+    print(f"손님: {text}")
+    print(f"도우미: {answer}")
+    print(f"[이번에 읽은 토큰 {response.prompt_eval_count}]")
+    print()
+    return answer
+
+
+if __name__ == "__main__":
+    history = [{"role": "system", "content": SYSTEM}]
+    talk(history, "안녕하세요, 저는 지민이에요. 라떼 두 잔 주세요.")
+    talk(history, "하나는 레몬 에이드로 바꿀게요. 모두 얼마예요?")
+    talk(history, "제 이름이 뭐였죠?")
 ```
+
+슬라이드 6쪽의 코드는 4번까지 마친 모양이라 `messages=trim(history)`로 적혀 있어요. 지금은 `messages=history`로 두고 실행해요.
 
 ```bash
 uv run chat.py
@@ -157,9 +202,30 @@ uv run chat.py
 [이번에 읽은 토큰 456]
 ```
 
+비교가 끝나면 `"content": SYSTEM`으로 되돌려요.
+
 ### 4. 너무 많이 잘라 내기
 
-`KEEP = 6`을 `KEEP = 2`로 바꾸면 세 번째 질문 때 첫 말("지민이에요")이 잘려 나가요. 읽은 토큰은 줄었지만 이름을 몰라요.
+지금 코드는 쌓인 말을 전부 보내요. 최근 말만 남기는 `trim()`을 더해 볼게요. `chat.py`의 `SYSTEM` 줄 바로 아래에 이 코드를 넣어요.
+
+```python
+KEEP = 6  # 시스템 규칙 말고 최근 몇 개의 말만 남길지
+
+
+def trim(history: list[dict]) -> list[dict]:
+    """맨 앞의 시스템 규칙은 두고, 그 뒤로는 최근 KEEP개만 남겨요."""
+    return [history[0]] + history[1:][-KEEP:]
+```
+
+`talk()` 안의 `messages=history,`는 이렇게 바꿔요.
+
+```python
+        messages=trim(history),
+```
+
+여기까지 마친 모양이 [src/chat.py](./src/chat.py)예요. 다시 실행하면 2번과 똑같이 나와요. 세 번째 질문까지 쌓인 말이 다섯 개라서 `KEEP = 6`으로는 아직 아무것도 잘리지 않아요.
+
+이제 `KEEP = 6`을 `KEEP = 2`로 바꾸면 세 번째 질문 때 첫 말("지민이에요")이 잘려 나가요. 읽은 토큰은 줄었지만 이름을 몰라요.
 
 ```
 손님: 안녕하세요, 저는 지민이에요. 라떼 두 잔 주세요.
@@ -174,6 +240,8 @@ uv run chat.py
 도우미: 제 이름은 모르겠어요. 카페 도우미예요.
 [이번에 읽은 토큰 136]
 ```
+
+결과를 봤으면 `KEEP = 6`으로 되돌려요.
 
 ## 명령어 요약
 

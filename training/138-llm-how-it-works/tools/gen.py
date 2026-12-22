@@ -216,7 +216,7 @@ o.append(c.html())
 o.append(c.mark(1, c.find('"logprobs"'), '"logprobs": true', CH))
 o.append(c.mark(1, c.find('"top_logprobs"'), '"top_logprobs": 5', CH))
 ty = 200 + c.h + 30
-t = Term(96, ty, 700, [("cmd", "uv run src/top_tokens.py")] + out_rows(O("138-11")), fs=24, title="터미널", sid="candidates")
+t = Term(96, ty, 700, [("cmd", "uv run top_tokens.py")] + out_rows(O("138-11")), fs=24, title="터미널", sid="candidates")
 o.append(t.html())
 for k, (tk, pct) in enumerate((("'아'", 28.8), ("'라'", 28.7), ("'카'", 21.5), ("''", 8.2), ("'코'", 4.6))):
     y = ty + 20 + k * 62
@@ -224,7 +224,7 @@ for k, (tk, pct) in enumerate((("'아'", 28.8), ("'라'", 28.7), ("'카'", 21.5)
     o.append(f'<div{WIPE(2)}{DELAY(k * 100)} style="position:absolute;left:970px;top:{y + 6}px;width:{pct * 24:.0f}px;height:38px;border-radius:8px;background:{CH if k < 3 else "#C9C2E8"}"></div>')
     o.append(p(f"position:absolute;left:{990 + pct * 24:.0f}px;top:{y}px;font-family:{MONO};font-size:28px;font-weight:700;color:{CH}", f"{pct}%", fade(2)))
 o.append(p(f"position:absolute;left:860px;top:{ty + 20 + 5 * 62 + 10}px;width:964px;font-size:28px;font-weight:700;line-height:1.45;color:{CH};word-break:keep-all", "아메리카노, 라떼, 카페라떼의 첫 조각이 모두 20%대예요", rise(3)))
-d.save("candidates", o, "Ollama 서버에 curl로 직접 요청을 보내면 옵션을 더 줄 수 있어요. logprobs를 true로, top_logprobs를 5로 주면 답의 조각마다 후보 다섯 개와 그 확률을 같이 돌려줘요. 받은 JSON은 answer.json에 저장하고, src/top_tokens.py가 첫 조각의 후보만 뽑아 찍어요. logprob은 확률에 로그를 씌운 값이라 math.exp로 되돌려 퍼센트로 바꿨어요. 제일 많이 팔리는 음료를 물었더니 '아'와 '라'가 28.8퍼센트와 28.7퍼센트로 거의 같아요. '카'도 21.5퍼센트예요. 이번에는 temperature를 0으로 줘서 제일 높은 '아'를 골라 아메리카노가 됐어요. 빈 따옴표 후보는 한글 한 글자의 앞 반쪽이라 혼자서는 글자로 안 보여요." + RUNN)
+d.save("candidates", o, "Ollama 서버에 curl로 직접 요청을 보내면 옵션을 더 줄 수 있어요. logprobs를 true로, top_logprobs를 5로 주면 답의 조각마다 후보 다섯 개와 그 확률을 같이 돌려줘요. 받은 JSON은 answer.json에 저장하고, top_tokens.py가 첫 조각의 후보만 뽑아 찍어요. logprob은 확률에 로그를 씌운 값이라 math.exp로 되돌려 퍼센트로 바꿨어요. 제일 많이 팔리는 음료를 물었더니 '아'와 '라'가 28.8퍼센트와 28.7퍼센트로 거의 같아요. '카'도 21.5퍼센트예요. 이번에는 temperature를 0으로 줘서 제일 높은 '아'를 골라 아메리카노가 됐어요. 빈 따옴표 후보는 한글 한 글자의 앞 반쪽이라 혼자서는 글자로 안 보여요." + RUNN)
 
 CURL2 = '''curl -s http://localhost:11434/api/chat -d '{
   "model": "qwen3:4b-instruct-2507-q4_K_M",
@@ -254,7 +254,7 @@ rows_ = [[r.split(" · ")[0].replace("temperature ", ""), r.split(" · ")[1].spl
 cols = {(i, 2): (A if i < 3 else SET) for i in range(6)}
 o.append(table(96, 210, 1728, [("temperature", 400), ("몇 번째", 400), ("모델이 지은 이름", 928)], rows_, fs=32, rowh=96, colors=cols, mono_cols=(0,), attrs=STAGGER(1, 80)))
 o.append(caption(210 + table_h(rows_, 96) + 50, "새 메뉴 이름처럼 여러 답이 다 괜찮은 일에는 높게, 정답이 하나인 일에는 0으로 둬요.", 2))
-d.save("temp_runs", o, "같은 요청을 temperature만 바꿔 세 번씩 보냈어요. seed는 주지 않았어요. 0으로 보내면 세 번 다 바닐리아예요. 매번 제일 높은 후보만 고르니까요. 1.2로 올리면 자몽시원, 바나나 브라운지, 라벤더 민트로 매번 달라요. 확률이 낮은 후보도 자주 고르게 되거든요. 첫 장에서 같은 명령의 답이 달랐던 것도 ollama run이 temperature를 0보다 큰 기본값으로 쓰기 때문이에요. 새 메뉴 이름이나 광고 문구처럼 여러 답 중에 고르고 싶은 일은 높게, 가격 계산처럼 답이 하나인 일은 0으로 둬요. 1.2보다 더 올리면 말이 안 되는 글이 나오기 시작해요." + RUNN)
+d.save("temp_runs", o, "앞 장의 요청에서 seed를 지우고, temperature만 바꿔 세 번씩 보냈어요. 0으로 보내면 세 번 다 바닐리아예요. 매번 제일 높은 후보만 고르니까요. 1.2로 올리면 자몽시원, 바나나 브라운지, 라벤더 민트로 매번 달라요. 확률이 낮은 후보도 자주 고르게 되거든요. seed 7을 남겨 두면 1.2여도 고르는 순서가 같아서 같은 이름이 나와요. 첫 장에서 같은 명령의 답이 달랐던 것도 ollama run이 temperature를 0보다 큰 기본값으로 쓰기 때문이에요. 새 메뉴 이름이나 광고 문구처럼 여러 답 중에 고르고 싶은 일은 높게, 가격 계산처럼 답이 하나인 일은 0으로 둬요. 1.2보다 더 올리면 말이 안 되는 글이 나오기 시작해요." + RUNN)
 
 o = d.page("sure", "4. 다음 토큰 고르기", "후보가 하나로 몰린 질문은 흔들어도 답이 같아요")
 rr = [("cmd", "# 라떼가 한 잔에 4500원이에요. 3잔이면 얼마예요? 숫자만 답하세요.")] + out_rows(O("138-17"))

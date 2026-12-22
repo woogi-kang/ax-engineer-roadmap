@@ -71,6 +71,8 @@
 
 ### 1. 연습 서버 받아서 켜기 (서버 터미널)
 
+React 13강의 `http.server`가 켜져 있으면(슬라이드 3쪽) 그 터미널에서 먼저 `Ctrl+C`로 꺼요. 연습 서버도 같은 8000번을 써요.
+
 ```bash
 mkdir ~/http-lab
 cd ~/http-lab
@@ -220,6 +222,7 @@ main();
 
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |
+| 연습 서버를 켤 때 `OSError: [Errno 48] Address already in use` (Linux는 `[Errno 98]`) | 8000번에 다른 서버가 이미 켜져 있어요. 3쪽에서 켠 `http.server`일 때가 많아요 | 먼저 켠 터미널에서 `Ctrl+C`로 끄고 다시 켜요 |
 | `curl: (7) Failed to connect to localhost port 8000` | 서버가 꺼졌거나 포트가 달라요 | 서버 터미널이 켜져 있는지, 주소의 포트가 8000인지 봐요 |
 | `zsh: no matches found: localhost:8000/menus?maxPrice=5000` | zsh가 `?`를 파일 이름 패턴으로 읽어요 | 주소를 큰따옴표로 감싸요 |
 | `415 Unsupported Media Type` | `-H "Content-Type: application/json"`이나 fetch의 `headers`를 빠뜨렸어요 | 헤더를 붙이거나 `--json`을 써요 |

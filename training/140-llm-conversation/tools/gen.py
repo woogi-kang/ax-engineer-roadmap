@@ -216,15 +216,17 @@ o.append(f'<div{rise(1)} style="position:absolute;left:96px;top:290px;width:1728
          + "".join(f'<div style="width:{w}px;flex:none;height:100%;background:{bg};display:flex;align-items:center;justify-content:center"><p style="font-size:28px;font-weight:700;color:#FFFFFF;white-space:nowrap">{e(s)}</p></div>'
                    for s, w, bg in (("system", 184, SYS), ("user 1", 150, Q), ("assistant 1", 220, A), ("user 2", 150, Q), ("assistant 2", 220, A), ("…", 224, GRAY),
                                     ("user 40", 180, Q), ("assistant 40", 220, A), ("user 41", 180, Q))) + '</div>')
-# the window holds only the newest 4096 tokens: x 800..1824, the first four blocks (704px) fell out of it
+# the window keeps the system rule (x 96..280) and the newest messages (x 800..1824); the oldest three (520px) fell out
+# (Ollama v0.40.25 server/routes.go truncateNativeChatMessages, checked 2026-12-22)
+o.append(outline(1, 90, 280, 196, 180, SET, width=6, r=18))
 o.append(outline(1, 794, 280, 1036, 180, SET, width=6, r=18))
-o.append(p(f"position:absolute;left:800px;top:228px;font-family:{MONO};font-size:30px;font-weight:700;color:{SET}", "CONTEXT 4096", fade(1)))
-o.append(f'<div{rise(2)} style="position:absolute;left:96px;top:490px;width:704px;height:150px;box-sizing:border-box;border-radius:16px;border:4px dashed {ERR};display:flex;align-items:center;justify-content:center">'
-         + p(f"font-size:34px;font-weight:700;color:{ERR};white-space:nowrap", "넘친 앞부분: 지민이라는 이름, 규칙") + '</div>')
-o.append(tag(834, 565, "누가 자를지 모르면 규칙까지 잘릴 수 있어요", ERR, 2, size=34))
+o.append(p(f"position:absolute;left:96px;top:222px;font-size:30px;font-weight:700;color:{SET};white-space:nowrap", "CONTEXT 4096 안에 남는 말: system 규칙과 최근 말", fade(1)))
+o.append(f'<div{rise(2)} style="position:absolute;left:280px;top:490px;width:520px;height:150px;box-sizing:border-box;border-radius:16px;border:4px dashed {ERR};display:flex;align-items:center;justify-content:center">'
+         + p(f"font-size:34px;font-weight:700;color:{ERR};white-space:nowrap", "빠진 말: 지민이라는 이름") + '</div>')
+o.append(tag(834, 565, "오래된 말부터 빼고, 뺐다고 알려 주지 않아요", ERR, 2, size=34))
 o.append(f'<div{rise(3)} style="position:absolute;left:96px;top:710px;width:1728px;box-sizing:border-box;padding:36px 36px;border-radius:16px;background:#FFFFFF;border:3px solid {SET}">'
-         + p(f"font-size:32px;line-height:1.5;font-weight:700;color:{INK};word-break:keep-all", "그래서 무엇을 남길지 우리가 먼저 정해요. 규칙은 늘 남기고, 오래된 말부터 잘라요. 4파트의 trim()이 그 일을 해요.") + '</div>')
-d.save("window", o, "1강에서 ollama ps의 CONTEXT 칸이 4096이었어요. 모델이 한 번에 볼 수 있는 토큰 수예요. 턴마다 50토큰쯤 늘어나니, 이대로 수십 턴을 이어 가면 리스트가 이 창을 넘어요. 넘치면 서버가 앞부분을 덜어 내는데, 그 앞에는 손님 이름과 시스템 규칙이 있어요. 규칙이 사라지면 도우미가 우리 카페인 줄 모르게 되고, 앞 장처럼 답이 길어져 더 빨리 넘쳐요. 그래서 넘치기 전에 우리 코드가 직접 잘라요. 띠의 칸 수와 40턴은 흐름을 보여 주려고 그린 그림이에요.")
+         + p(f"font-size:32px;line-height:1.5;font-weight:700;color:{INK};word-break:keep-all", "얼마나 남길지는 우리가 먼저 정해요. 규칙과 최근 말만 보내면 읽는 토큰도 줄어요. 4파트의 trim()이 그 일을 해요.") + '</div>')
+d.save("window", o, "1강에서 ollama ps의 CONTEXT 칸이 4096이었어요. 모델이 한 번에 볼 수 있는 토큰 수예요. 컴퓨터에 따라 더 크게 열리기도 하니 내 값은 ollama ps로 봐요. 턴마다 50토큰쯤 늘어나니, 이대로 수십 턴을 이어 가면 리스트가 이 창을 넘어요. 그러면 Ollama가 system 규칙과 마지막 말은 남기고 오래된 말부터 빼요. 뺐다고 알려 주지도 않아요. 손님 이름은 첫 말에 있었으니 이름부터 사라져요. 그래서 창이 넘칠 때까지 기다리지 않고, 얼마나 남길지 우리 코드로 정해요. 빼는 순서는 Ollama 0.40.25의 소스 코드에서 2026년 12월 22일에 확인했고, 창을 실제로 넘겨 보지는 않았어요. 띠의 칸 수와 40턴은 흐름을 보여 주려고 그린 그림이에요.")
 
 # =====================================================================================================================
 # part 4: 잘라 내기
@@ -375,7 +377,7 @@ d.recap([("규칙을 정해요", "system", '{"role": "system", "content": SYSTEM
 d.cheatsheet("대화를 이어 가는 코드",
              ("세 역할", SYS, [("system", "대화 내내 지킬 규칙, 맨 앞에 한 번"), ("user", "사람이 한 말"), ("assistant", "모델이 한 말, 받은 답 그대로"),
                             ("history.append()", "말 하나를 리스트 끝에 붙여요"), ("messages=history", "쌓인 리스트를 통째로 보내요"), ("없는 role 이름", "오류 없이 그 말이 빠져요")]),
-             ("길이와 비용", TOK, [("prompt_eval_count", "이번 요청에서 읽은 토큰"), ("CONTEXT 4096", "넘치면 앞부분을 못 봐요"), ("history[0]", "시스템 규칙, 늘 남겨요"),
+             ("길이와 비용", TOK, [("prompt_eval_count", "이번 요청에서 읽은 토큰"), ("CONTEXT 4096", "넘치면 오래된 말부터 빠져요"), ("history[0]", "시스템 규칙, 늘 남겨요"),
                                 ("history[1:][-KEEP:]", "최근 KEEP개만"), ("KEEP을 줄이면", "토큰은 줄고 잊는 것은 늘어요"), ("요약해서 줄이기", "틀린 내용도 같이 남아요")]),
              "왼쪽은 세 역할과 리스트를 쌓는 코드, 오른쪽은 길이와 비용을 다루는 방법이에요. 4강부터는 이 리스트 안에 넣을 글을 잘 쓰는 방법을 배워요.", kw=(330, 330))
 

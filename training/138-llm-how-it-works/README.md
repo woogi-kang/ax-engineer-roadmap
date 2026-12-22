@@ -27,6 +27,7 @@
 | 터미널에서 명령 치기, 폴더 옮기기 | 터미널과 Git 1강 |
 | `curl 주소`로 요청 보내기 | Docker와 데이터베이스 3강 |
 | JSON 읽기 (`{ }`, `[ ]`, 이름과 값) | 자바스크립트 7강 |
+| `uv run 파일`로 파이썬 파일 실행하기 | 터미널과 Git 9강 |
 
 ### Ollama 설치
 
@@ -155,7 +156,33 @@ eval rate:            10.15 tokens/s
 
 ### 3. 다음 토큰 후보 보기
 
-`"logprobs": true`와 `"top_logprobs": 5`를 붙이면, 모델이 답의 토큰마다 어떤 후보를 놓고 골랐는지 함께 돌려줘요. 받은 JSON을 `answer.json`에 저장하고, [src/top_tokens.py](./src/top_tokens.py)로 첫 토큰의 후보 다섯 개와 확률만 뽑아 찍어요. `logprob`은 확률에 로그를 씌운 값이라 `math.exp()`로 되돌려요.
+`"logprobs": true`와 `"top_logprobs": 5`를 붙이면, 모델이 답의 토큰마다 어떤 후보를 놓고 골랐는지 함께 돌려줘요. 받은 JSON을 파일에 저장하고, 짧은 파이썬 코드로 첫 토큰의 후보 다섯 개와 확률만 뽑아 찍어요.
+
+먼저 연습 폴더를 만들어요.
+
+```bash
+mkdir ~/llm-lab
+cd ~/llm-lab
+```
+
+이 폴더에 `top_tokens.py`를 만들고 아래 코드를 넣어요. 완성 코드는 [src/top_tokens.py](./src/top_tokens.py)에도 있어요.
+
+```python
+import json
+import math
+
+# curl로 받아 둔 answer.json에서 첫 토큰의 후보와 확률을 찍어요.
+with open("answer.json", encoding="utf-8") as f:
+    data = json.load(f)
+
+first = data["logprobs"][0]
+print("고른 토큰:", repr(first["token"]))
+for cand in first["top_logprobs"]:
+    # logprob은 확률에 로그를 씌운 값이라 math.exp로 되돌려요.
+    print(f"  {repr(cand['token']):>6}  {math.exp(cand['logprob']):.1%}")
+```
+
+같은 폴더에서 요청을 보내 답을 `answer.json`에 저장하고, 방금 만든 파일을 실행해요.
 
 ```bash
 curl -s http://localhost:11434/api/chat -d '{
@@ -166,7 +193,7 @@ curl -s http://localhost:11434/api/chat -d '{
   "top_logprobs": 5,
   "options": {"temperature": 0}
 }' > answer.json
-uv run src/top_tokens.py
+uv run top_tokens.py
 ```
 
 ```
@@ -213,7 +240,13 @@ curl -s http://localhost:11434/api/chat -d '{
 }
 ```
 
-`temperature`를 0으로 두고 세 번 보내면 같은 이름이 나와요. 1.2로 바꿔 세 번 보내면 매번 달라져요.
+이 요청을 세 번 보내면 같은 이름이 나와요. 이번에는 `options` 줄을 아래처럼 바꿔요. `temperature`를 1.2로 올리고 `"seed": 7`은 지워요.
+
+```json
+  "options": {"temperature": 1.2}
+```
+
+세 번 보내면 이름이 매번 달라져요. 아래는 두 경우 모두 `seed` 없이 받은 기록이에요.
 
 ```
 temperature 0 · 1번째: 바닐리아
@@ -223,6 +256,8 @@ temperature 1.2 · 1번째: 자몽시원
 temperature 1.2 · 2번째: 바나나 브라운지
 temperature 1.2 · 3번째: 라벤더 민트
 ```
+
+`seed`는 무작위로 고르기를 어디서 시작할지 정하는 번호예요. `"seed": 7`을 남겨 두면 1.2여도 후보를 고르는 순서가 같아서 세 번 다 같은 이름이 나와요. Ollama 문서도 `seed`를 정하면 같은 프롬프트에 같은 글을 만든다고 적어요(2026-12-22 확인).
 
 ### 5. 지어낸 답 보기
 

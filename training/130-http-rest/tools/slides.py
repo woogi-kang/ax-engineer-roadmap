@@ -83,7 +83,7 @@ o.append(caption(920, "누가 보내고 누가 받든 오가는 말은 같아요
 W("big", o, "오늘의 큰 그림이에요. 왼쪽 손님이 서버에 부탁을 보내요. 이것을 요청이라고 해요. 서버는 부탁 하나에 답 하나를 돌려줘요. 이것을 응답이라고 해요. 오늘 장에서는 요청은 주황 실선으로 오른쪽으로, 응답은 청록 점선으로 왼쪽으로 그려요. 손님은 지금까지 여러 모양으로 만났어요. Docker와 데이터베이스 3강의 curl, HTML과 CSS 1강과 5강의 브라우저 주소창과 form, React 13강과 Next.js 6강의 fetch예요. 서버도 Docker와 데이터베이스 3강의 nginx, React 13강의 http.server, Next.js 6강의 Next 서버를 만났고, 다음 챕터부터 FastAPI로 직접 만들어요. 손님과 서버가 무엇이든 오가는 말의 모양은 같아요. 그 약속이 HTTP, HyperText Transfer Protocol이에요.")
 
 # the practice server
-o = [sec("start")] + head(P1, "연습 서버를 받아서 켜요")
+o = [sec("start")] + head(P1, "3쪽에서 켠 서버를 끄고, 연습 서버를 받아서 켜요")
 d_cmd, d_out, _ = cmdout("download", 0)
 l_cmd, l_out, _ = cmdout("download", 1)
 start_line = SC["start"][0]["out"].split("\n")[0]
@@ -100,7 +100,7 @@ o.append(p(f"position:absolute;left:96px;top:{ts.top + ts.h + 40}px;width:1080px
 o.append(p(f"position:absolute;left:1240px;top:{ts.top + ts.h + 44}px;font-size:26px;font-weight:700;color:{SUB}", "끌 때는 서버 터미널에서", fade(5)))
 o.append(keys(5, 1560, ts.top + ts.h + 30, "Ctrl+C", 28))
 o.append(why("서버 코드는 다음 챕터부터 FastAPI로 직접 짜요. 오늘은 미리 만든 서버로 요청과 응답만 봐요.", 6))
-W("start", o, "오늘 쓸 연습 서버를 받아요. 홈 폴더에 http-lab 폴더를 만들고 들어가서, curl -O로 파일을 받아요. -O는 받은 내용을 주소 끝의 이름 그대로 파일로 저장하는 옵션이에요. ls로 cafe_server.py가 생긴 걸 보고, uv run cafe_server.py로 켜요. 파이썬 기본 기능만 써서 설치할 패키지는 없어요. 카페 연습 서버를 켰어요가 나오면 8000번에서 기다리는 중이에요. 이 터미널은 서버가 쓰고 있으니 그대로 두고, VS Code에서 터미널을 하나 더 열어 손님 역할을 해요. 끌 때는 서버 터미널에서 Ctrl+C를 눌러요. 서버 안의 코드는 읽지 않아도 돼요. 같은 일을 하는 서버를 FastAPI로 직접 만드는 게 다음 챕터예요. 받는 화면은 같은 파일을 연습용 서버에 올려 실제로 받은 결과예요." + CURLN)
+W("start", o, "오늘 쓸 연습 서버를 받아서 켜요. 그 전에 3쪽에서 켠 http.server를 그 터미널에서 Ctrl+C로 꺼요. 둘 다 8000번을 써서, 켜 둔 채로는 연습 서버가 Address already in use 오류를 내고 켜지지 않아요. 홈 폴더에 http-lab 폴더를 만들고 들어가서, curl -O로 파일을 받아요. -O는 받은 내용을 주소 끝의 이름 그대로 파일로 저장하는 옵션이에요. ls로 cafe_server.py가 생긴 걸 보고, uv run cafe_server.py로 켜요. 파이썬 기본 기능만 써서 설치할 패키지는 없어요. 카페 연습 서버를 켰어요가 나오면 8000번에서 기다리는 중이에요. 이 터미널은 서버가 쓰고 있으니 그대로 두고, VS Code에서 터미널을 하나 더 열어 손님 역할을 해요. 끌 때는 서버 터미널에서 Ctrl+C를 눌러요. 서버 안의 코드는 읽지 않아도 돼요. 같은 일을 하는 서버를 FastAPI로 직접 만드는 게 다음 챕터예요. 받는 화면은 같은 파일을 연습용 서버에 올려 실제로 받은 결과예요." + CURLN)
 
 # =====================================================================================================================
 # Part 2: reading a request and a response
