@@ -45,11 +45,15 @@
 ## 준비
 
 - 도구: Docker와 uv를 써요. `docker --version`과 `uv --version`이 버전 번호를 찍으면 돼요.
-- 컨테이너: [Docker와 데이터베이스 7강](../../35-docker-cli)부터 쓰던 `my-pg` 컨테이너를 켜요. 없으면 [SQL 1강](../../36-sql-basics)과 같은 명령으로 새로 만들어요. `docker ps`의 `NAMES` 칸에 `my-pg`가 보이면 켜진 거예요.
+- 컨테이너: [Docker와 데이터베이스 7강](../../35-docker-cli)부터 쓰던 `my-pg` 컨테이너를 켜요. `docker ps`의 `NAMES` 칸에 `my-pg`가 보이면 켜진 거예요.
 
   ```bash
   docker start my-pg
-  # 컨테이너가 없을 때만
+  ```
+
+  `No such container`가 나오면 [SQL 1강](../../36-sql-basics)과 같은 명령으로 새로 만들어요. 새로 만들었으면 `docker logs --tail 3 my-pg`에 `ready to accept connections`가 보일 때 다음으로 가요. 처음 켤 때는 데이터베이스가 한 번 꺼졌다가 다시 켜지니, 몇 초 뒤에 한 번 더 봐요.
+
+  ```bash
   docker run -d --name my-pg -e POSTGRES_PASSWORD=cafe1234 -p 5432:5432 -v pgdata:/var/lib/postgresql postgres:18
   ```
 
