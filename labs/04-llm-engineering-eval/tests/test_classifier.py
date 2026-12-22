@@ -203,17 +203,52 @@ def test_providers_support_anthropic_gemini_ollama_and_empty_choices(monkeypatch
 
     # 3. Anthropic provider via build_provider
     monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-ant-test")
-    anth = build_provider("anthropic", "claude-sonnet-4-5")
+    monkeypatch.delenv("AX_MODEL", raising=False)
+    anth = build_provider("anthropic")
     assert isinstance(anth, AnthropicProvider)
+    assert anth.model == "claude-sonnet-5-6"
     anth_raw = {
-        "content": [{"type": "tool_use", "name": "ax_desk_classification", "input": expected_payload}],
+        "content": [
+            {"type": "thinking", "thinking": "", "signature": "sig"},
+            {"type": "tool_use", "name": "ax_desk_classification", "input": expected_payload},
+        ],
         "stop_reason": "tool_use",
         "usage": {"input_tokens": 60, "output_tokens": 25},
     }
-    with patch("urllib.request.urlopen", return_value=_FakeHTTPResponse(anth_raw)):
+    with patch("urllib.request.urlopen", return_value=_FakeHTTPResponse(anth_raw)) as anth_call:
         out_anth = classifier.classify_ticket(ticket, anth)
         assert out_anth.predicted_label == "안내"
-        assert out_anth.cost_usd > 0
+        assert out_anth.cost_usd == pytest.approx((60 * 2.00 + 25 * 10.00) / 1_000_000)
+
+    # 3-1. Request must avoid parameters that current Claude models reject with HTTP 400
+    anth_body = json.loads(anth_call.call_args.args[0].data.decode("utf-8"))
+    assert not {"temperature", "top_p", "top_k", "thinking"} & anth_body.keys()
+    assert anth_body["tool_choice"]["type"] == "auto"
+    assert anth_body["max_tokens"] > 1024
+    assert anth_body["output_config"] == {"effort": "low"}
+    assert anth_body["tools"][0]["strict"] is True
+    assert anth_body["tools"][0]["name"] in anth_body["system"]
+    confidence_schema = anth_body["tools"][0]["input_schema"]["properties"]["confidence"]
+    assert confidence_schema == {"type": "number"}
+    haiku = build_provider("anthropic", "claude-haiku-4-5")
+    assert isinstance(haiku, AnthropicProvider)
+    assert haiku.effort is None
+
+    # 3-2. tool_choice=auto may yield no tool call, and any reply may be cut short or refused
+    json_text = json.dumps(expected_payload, ensure_ascii=False)
+    for blocks, stop_reason, label, fallback in [
+        ([{"type": "text", "text": "반품 메뉴를 안내하면 됩니다."}], "end_turn", "검토", "invalid_json"),
+        ([{"type": "thinking", "thinking": "", "signature": "sig"}], "end_turn", "검토", "invalid_json"),
+        ([{"type": "text", "text": json_text}], "end_turn", "안내", None),
+        ([{"type": "text", "text": json_text}], "max_tokens", "검토", "provider_error"),
+        (anth_raw["content"], "schema_enforcement_failed", "검토", "provider_error"),
+        (anth_raw["content"], "refusal", "검토", "model_refusal"),
+    ]:
+        reply = {"content": blocks, "stop_reason": stop_reason, "usage": anth_raw["usage"]}
+        with patch("urllib.request.urlopen", return_value=_FakeHTTPResponse(reply)):
+            out_reply = classifier.classify_ticket(ticket, anth)
+        assert (out_reply.predicted_label, out_reply.fallback_reason) == (label, fallback), stop_reason
+        assert out_reply.cost_usd > 0  # Unusable replies are still billed
 
     # 4. Gemini provider via build_provider
     monkeypatch.setenv("GEMINI_API_KEY", "gem-test")

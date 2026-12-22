@@ -6,6 +6,7 @@
 10개 랩은 가상의 커머스 운영 도메인 **AX Desk**와 `v0.1`→`v1.0` 단계별 설계를 공유하되, 서로 강하게 결합된 단일 애플리케이션이 아니라 **외부 런타임 의존성 없이 독립 실행·테스트할 수 있는 Python 모듈**로 구성했다.
 
 - **실제 LLM 프로바이더 지원 범위**: Lab 04(`04-llm-engineering-eval/`)가 [`shared/providers.py`](./shared/providers.py)를 통해 기본 `mock` 외에도 `ollama`, `openai`, `anthropic`, `gemini` API 호출(표준 라이브러리 `urllib.request`)을 지원한다. 나머지 랩은 API 키나 GPU 없이 오프라인으로 결정론적 실행이 가능하다.
+- **Anthropic 기본 모델**: `AX_MODEL`을 지정하지 않으면 `claude-sonnet-5-6`을 호출한다(2026-12-22 공식 문서 확인). 이 모델은 `temperature`와 강제 `tool_choice`를 받지 않으므로 도구 호출이 없는 응답이 올 수 있다. Lab 04는 그 응답의 텍스트도 같은 스키마로 검증하고, 통과하지 못하면 `검토`로 보낸다. 자동 테스트는 모의 응답만 사용하며 실제 API를 호출하지 않는다.
 - **MCP 하네스 범위**: Lab 07(`07-agents-and-mcp/`)은 네트워크·stdio 데몬이 아니라 프로세스 내부에서 동작하는 MCP 호환 JSON-RPC 2.0 서버(`tools/list`, `tools/call`의 표준 `content` 블록 및 `structuredContent`)와 Tool Guard 검증 하네스다.
 
 ## 2-Tier 학습 구조
