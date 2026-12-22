@@ -132,6 +132,20 @@
       ]
     },
     {
+      "id": "p5f1",
+      "chain": "p5f1",
+      "page": 24,
+      "title": "고쳐 보기: 9시부터 18시 전까지만 true가 나와요",
+      "code": "const morning = 8;\nconst noon = 12;\nconst night = 20;\nconsole.log(9 <= morning < 18);\nconsole.log(9 <= noon < 18);\nconsole.log(9 <= night < 18);",
+      "expect": [
+        "false",
+        "true",
+        "false"
+      ],
+      "diff": "처음 코드는 세 줄이 모두 true예요. 시각은 그대로 두고 괄호 안의 조건만 고쳐서 false, true, false가 나오게 해 보세요.",
+      "part": "5. 오류와 함정"
+    },
+    {
       "id": "p6c1",
       "chain": "p6c1",
       "page": 28,

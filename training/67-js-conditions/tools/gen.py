@@ -553,7 +553,7 @@ W("smallest", o, "if 뒤 괄호 안의 조건이 true면 중괄호 안의 줄을
 # =====================================================================
 # Part 2: arithmetic
 # =====================================================================
-o = [sec("arith")] + head("산술 연산", "더하기부터 거듭제곱까지 파이썬과 같아요")
+o = [sec("arith")] + head("산술 연산", "더하기부터 거듭제곱까지 기호는 파이썬과 같아요")
 rows = replrows("arith", [0, 3, 4, 5, 6])
 c = Con(96, 210, 900, rows, fs=30, tid="con-ar", repl=True)
 o.append(c.html())
@@ -566,8 +566,9 @@ o.append(tag(1030, c.rcy(9), "// 뒤는 주석이라 7만 남아요", RED, 3, 28
 o.append(label(96, c.top + c.h + 20, "빼기 - 와 곱하기 * 도 파이썬과 같아요", SUB, 28, fade(2)))
 o.append(pycell(1440, 210, 384, ["7 // 2  # 몫"], ["3"], title="파이썬 프로그래밍 1강", fs=26, attrs=fade(4)))
 o.append(note(1440, 430, 384, "JS에는 몫 연산자가 없어요.", SUB, 26, fade(4)))
+o.append(note(1440, 500, 384, "음수의 나머지는 달라요. -7 % 3은 파이썬이 2, JS가 -1이에요.", SUB, 26, fade(4)))
 o.append(caption("% 나머지는 짝수와 홀수, 10잔마다 한 잔 같은 계산에 써요.", 962, 5))
-W("arith", o, "더하기, 빼기, 곱하기, 나누기, 나머지, 거듭제곱은 파이썬과 기호와 결과가 같아요. 7 나누기 2는 3.5처럼 소수까지 나와요. 7 나머지 2는 1이에요. 다른 점은 몫 연산자가 없다는 거예요. 파이썬 습관대로 7 // 2를 치면 // 뒤가 주석이 돼서 7만 남아요. 오류도 안 나니 조심해요. 몫을 구하는 Math 함수는 이 챕터에서 다루지 않아요." + CONR)
+W("arith", o, "더하기, 빼기, 곱하기, 나누기, 나머지, 거듭제곱은 파이썬과 기호가 같아요. 7 나누기 2는 3.5처럼 소수까지 나와요. 7 나머지 2는 1이에요. 우리 카페 주문처럼 0보다 큰 수를 계산할 때는 값도 같아요. 음수의 나머지는 달라요. -7 나머지 3은 파이썬이 2, 자바스크립트가 -1이에요. 0으로 나누면 파이썬은 오류로 멈추고, 자바스크립트는 Infinity가 나와요. 몫 연산자는 자바스크립트에 없어요. 파이썬 습관대로 7 // 2를 치면 // 뒤가 주석이 돼서 7만 남아요. 오류도 안 나니 조심해요. 몫을 구하는 Math 함수는 이 챕터에서 다루지 않아요." + CONR)
 
 # =====================================================================
 # assign
@@ -751,16 +752,16 @@ W("elseif", o, "조건이 셋 이상이면 else if를 이어 붙여요. 파이�
 # ternary
 # =====================================================================
 o = [sec("ternary")] + head("삼항 연산자", "조건 ? 참일 때 값 : 거짓일 때 값")
-LONG = ["const member = true;", "let discount;", "if (member) {", "  discount = 500;", "} else {", "  discount = 0;", "}"]
-o.append(f'<div id="tn-a"{MORPH_FROM()} style="position:absolute;left:96px;top:210px;width:1000px;height:330px;background:{ED_BG};border-radius:16px;padding:24px 36px;display:flex;flex-direction:column">'
-         + "".join(p(f"font-family:{MONO};font-size:32px;line-height:42px;white-space:pre", tok(f"l{k}", jsyn(l)) if k in (0,) else jsyn(l)) for k, l in enumerate(LONG))
+LONG = ["const member = true;", "let discount;", "if (member) {", "  discount = 500;", "} else {", "  discount = 0;", "}", 'console.log("할인", discount);']
+o.append(f'<div id="tn-a"{MORPH_FROM()} style="position:absolute;left:96px;top:210px;width:1000px;height:384px;background:{ED_BG};border-radius:16px;padding:24px 36px;display:flex;flex-direction:column">'
+         + "".join(p(f"font-family:{MONO};font-size:32px;line-height:42px;white-space:pre", tok(f"l{k}", jsyn(l)) if k in (0, 7) else jsyn(l)) for k, l in enumerate(LONG))
          .replace(jsyn("  discount = 500;"), "&#160;&#160;" + tok("v1", jsyn("discount")) + jsyn(" = ") + tok("a", jsyn("500")) + jsyn(";"))
          .replace(jsyn("  discount = 0;"), "&#160;&#160;" + jsyn("discount = ") + tok("b", jsyn("0")) + jsyn(";"))
          .replace(jsyn("if (member) {"), jsyn("if (") + tok("c", jsyn("member")) + jsyn(") {")) + '</div>')
-SHORT = f'{tok("l0", jsyn("const member = true;"))}<br>' + jsyn("const ") + tok("v1", jsyn("discount")) + jsyn(" = ") + tok("c", jsyn("member")) + f' <span style="color:{OR};font-weight:700">?</span> ' + tok("a", jsyn("500")) + f' <span style="color:{OR};font-weight:700">:</span> ' + tok("b", jsyn("0")) + jsyn(";")
-o.append(f'<div id="tn-b"{MORPH(1, "tn-a")} style="position:absolute;left:96px;top:210px;width:1000px;height:330px;background:{ED_BG};border-radius:16px;padding:24px 36px;display:flex;flex-direction:column;justify-content:center">'
+SHORT = f'{tok("l0", jsyn("const member = true;"))}<br>' + jsyn("const ") + tok("v1", jsyn("discount")) + jsyn(" = ") + tok("c", jsyn("member")) + f' <span style="color:{OR};font-weight:700">?</span> ' + tok("a", jsyn("500")) + f' <span style="color:{OR};font-weight:700">:</span> ' + tok("b", jsyn("0")) + jsyn(";") + "<br>" + tok("l7", jsyn('console.log("할인", discount);'))
+o.append(f'<div id="tn-b"{MORPH(1, "tn-a")} style="position:absolute;left:96px;top:210px;width:1000px;height:384px;background:{ED_BG};border-radius:16px;padding:24px 36px;display:flex;flex-direction:column;justify-content:center">'
          + p(f"font-family:{MONO};font-size:36px;line-height:64px;white-space:pre", SHORT) + '</div>')
-o.append(label(110, 560, "if와 else 여섯 줄이 한 줄이 돼요", SUB, 28, fade(1)))
+o.append(label(110, 606, "if와 else 여섯 줄이 한 줄이 돼요", SUB, 28, fade(1)))
 c = Con(1160, 210, 664, runrows("ternary"), fs=30, tid="con-tn", prompt=False, cmd="node main.js")
 o.append(c.html())
 c2 = Con(1160, c.top + c.h + 16, 664, runrows("ternary2"), fs=30, tid="con-tn2", prompt=False, tabs=False, cmd="node main.js")
@@ -843,7 +844,7 @@ o.append(shake(4, "con-nb"))
 o.append(tag(1060 + 20, c.top + c.h + 34, "M 하나를 골랐는데 세 줄이 찍혀요", RED, 4, 28, lead=False))
 o.append(fix(1060, 620, "console.log(...);", "console.log(...);\nbreak;", 5, 28))
 o.append(caption("case마다 끝에 break를 붙여요. 오류 메시지가 없어서 터미널 결과로만 알 수 있어요.", 962, 5))
-W("nobreak", o, "break가 없으면 맞는 case에서 시작해 switch 끝까지 아래로 계속 실행해요. size가 M이라 4번째 case M부터 시작했는데, 멈추라는 break가 없어서 L과 default 아래 줄까지 모두 실행됐어요. 그래서 세 줄이 찍혔어요. 오류 메시지가 없어서 결과를 보고 나서야 알아요. case마다 마지막 줄 뒤에 break를 붙여요." + CONN)
+W("nobreak", o, "break가 없으면 맞는 case에서 시작해 switch 끝까지 아래로 계속 실행해요. size가 M이라 5번 줄 case M부터 시작했는데, 멈추라는 break가 없어서 L과 default 아래 줄까지 모두 실행됐어요. 그래서 세 줄이 찍혔어요. 오류 메시지가 없어서 결과를 보고 나서야 알아요. case마다 마지막 줄 뒤에 break를 붙여요." + CONN)
 
 # =====================================================================
 # grouped cases
@@ -1028,12 +1029,12 @@ for k, (cid, v) in enumerate(RUNS):
              + p(f"flex:1;font-family:{MONO};font-size:30px;color:{DT['ink']}", e(logv(cid))) + '</div>')
 ROW_LINE = {0: 2, 1: 4, 2: 6}
 for k, li in ROW_LINE.items():
-    o.append(tag(ed.end(li) + 24, ed.cy(li), ["빈 글자는 거짓", "숫자면 0보다 커요", "NaN > 0 은 false"][k], [OR, GR, PUR][k], 1 + k, 24))
+    o.append(tag(ed.end(li) + 24, ed.cy(li), ["빈 글자는 거짓", "0보다 큰 숫자면", "NaN > 0 은 false"][k], [OR, GR, PUR][k], 1 + k, 24))
 c = Con(1040, 656, 784, runrows("xform_plus"), fs=28, tid="con-xf", prompt=False, tabs=False, cmd="node main.js")
 o.append(f'<div{rise(4)}>' + c.html() + '</div>')
 o.append(label(1040, 604, 'qtyText + 1 과 Number(qtyText) + 1', SUB, 26, rise(4), mono=True))
 o.append(caption("HTML과 CSS 5강의 폼 값은 글자로 와요. 비었는지 먼저 보고, Number()로 바꾼 뒤 계산해요.", 962, 5))
-W("x-form", o, "HTML과 CSS 5강에서 폼을 보내면 값이 주소에 글자로 실렸어요. JS로 그 값을 받아도 글자예요. 그래서 먼저 비었는지 보고, Number로 바꾼 뒤 0보다 큰지 확인해요. 빈 글자는 거짓으로 보니 느낌표를 붙이면 true가 되어 첫 블록이 실행돼요. 3잔은 NaN이 되고, NaN은 어떤 비교도 false라서 마지막 else로 가요. 바꾸지 않고 1을 더하면 31이 되니 계산 전에는 꼭 바꿔요. 폼에서 값을 꺼내는 코드는 이후 DOM 수업에서 배워요." + CONN)
+W("x-form", o, "HTML과 CSS 5강에서 폼을 보내면 값이 주소에 글자로 실렸어요. JS로 그 값을 받아도 글자예요. 그래서 먼저 비었는지 보고, Number로 바꾼 뒤 0보다 큰지 확인해요. 빈 글자는 거짓으로 보니 느낌표를 붙이면 true가 되어 첫 블록이 실행돼요. 3잔은 NaN이 되고, NaN은 0보다 큰지 물어도 false라서 마지막 else로 가요. 바꾸지 않고 1을 더하면 31이 되니 계산 전에는 꼭 바꿔요. 폼에서 값을 꺼내는 코드는 이후 DOM 수업에서 배워요." + CONN)
 
 # =====================================================================
 # closing

@@ -23,7 +23,7 @@
 ## 시작하기 전에
 
 - 1강에서 Node.js를 설치하고 만든 `~/js-basics` 폴더를 VS Code로 열어요(File > Open Folder). 고칠 파일은 `main.js` 하나예요.
-- Terminal > New Terminal(Windows `Ctrl+``, Mac `control+``)로 VS Code 아래쪽에 터미널을 열어요.
+- Terminal > New Terminal(Windows `Ctrl+` 뒤에 `` ` ``, Mac `control+` 뒤에 `` ` ``)로 VS Code 아래쪽에 터미널을 열어요.
 - `main.js`를 고쳐 저장한 뒤 터미널에 `node main.js`를 치면 `console.log` 결과가 찍혀요. 고칠 때마다 저장하고 다시 쳐요.
 - `7 + 2` 같은 짧은 식은 터미널에 `node`만 쳐서 `>`가 나오면 바로 쳐요. 나올 때는 `.exit`를 쳐요(1강).
 - 파이썬 프로그래밍 6강(`if` `elif` `else`, 한 줄 `if else`, `and` `or` `not`)과 비교하면서 봐요.
@@ -49,7 +49,9 @@
 갈림길         if (qty >= 10) { }     true면 중괄호 안을 실행
 ```
 
-- 산술 연산자는 파이썬과 같아요. 몫 `//`는 없어요. JS에서 `//` 뒤는 주석이라 `7 // 2`는 오류 없이 `7`이에요.
+- 산술 연산자의 기호는 파이썬과 같아요. 0보다 큰 수를 계산할 때는 값도 같아요. 나누어떨어질 때 `6 / 2`를 파이썬은 `3.0`, JS는 `3`으로 찍어요.
+- 음수의 나머지는 달라요. `-7 % 3`이 파이썬에서는 `2`, JS에서는 `-1`이에요. 0으로 나누면 파이썬은 `ZeroDivisionError`로 멈추고 JS는 `Infinity`가 나와요.
+- 몫 `//`는 없어요. JS에서 `//` 뒤는 주석이라 `7 // 2`는 오류 없이 `7`이에요.
 - `+`에 글자가 하나라도 끼면 이어 붙여요(`"1" + 1`은 `"11"`). `-` `*` `/`는 글자를 숫자로 바꿔 계산하고, 못 바꾸면 `NaN`이에요.
 - 파이썬은 `"1" + 1`, `"3" - 1`, `"3" / 2`에서 `TypeError`로 멈춰요. `*`만 달라요. `"3" * 2`가 JS에서는 `6`이고, 파이썬에서는 글자를 두 번 반복한 `'33'`이에요.
 - 폼이나 주소에서 온 값은 늘 글자예요. 계산하거나 비교하기 전에 `Number()`로 바꿔요. `Number("")`는 `0`이에요.
@@ -103,7 +105,17 @@
    true
    ```
 
-3. 10잔 이상일 때만 할인하도록 `if`를 넣어요. 도장 개수에 따라 다른 혜택은 `else if`로 써요.
+3. 1단계 코드에서 10잔 이상일 때만 할인하도록 `if`를 넣어요. 할인 줄을 아래처럼 중괄호로 감싸요.
+
+   ```javascript
+   if (qty >= 10) {
+     total = total * 0.9; // 단체 할인
+   }
+   ```
+
+   `qty`가 12면 `합계 48600`, 1이면 `합계 4500`이 나와야 해요. 두 값을 모두 넣어 확인해요.
+
+   도장 개수에 따라 다른 혜택은 `else if`로 써요. `main.js` 내용을 지우고 새로 적어요.
 
    ```javascript
    const stamp = 7;
@@ -120,7 +132,7 @@
    사이즈 업 무료
    ```
 
-4. 사이즈별 추가 요금을 `switch`로 써요. `break`를 지우고 저장해서 몇 줄이 찍히는지도 봐요(세 줄이 찍혀요).
+4. 사이즈별 추가 요금을 `switch`로 써요.
 
    ```javascript
    const size = "M";
@@ -143,13 +155,67 @@
    추가 요금 500원
    ```
 
-5. 모두 섞어서 사이즈, 단체 할인, 쿠폰까지 계산해요. 완성한 코드는 [examples/js-basics/order.js](examples/js-basics/order.js)이고, `main.js`에 붙여 넣으면 돼요.
+   이번에는 `break;` 세 줄을 모두 지워요. 몇 줄이 찍힐지 먼저 적어 보고 실행해요. `추가 요금 500원`부터 `없는 사이즈예요`까지 세 줄이 찍혀요. `case "M"` 아래의 `break;` 하나만 지우면 두 줄이에요.
+
+5. 사이즈, 단체 할인, 쿠폰을 한 코드에서 계산해요. 아래 네 가지를 위에서부터 차례로 옮겨요.
+
+   - 4500원짜리 음료를 12잔 주문해요.
+   - 사이즈가 M이면 한 잔에 500원, L이면 한 잔에 1000원을 더해요. 이번 주문은 L이에요.
+   - 10잔 이상이면 사이즈 요금까지 더한 금액에서 10%를 빼요.
+   - 쿠폰이 있으면 마지막에 1000원을 빼요. 쿠폰 칸에는 `"WELCOME"`을 넣어요.
 
    ```
    합계 58400
    ```
 
-6. 더 해 보기: 영업 시간 검사 [hours.js](examples/js-basics/hours.js)(`지금은 문을 닫았어요 10시에 열어요`)와 폼 수량 검사 [form.js](examples/js-basics/form.js)(`주문 수량 3`)를 `main.js`에 붙여 넣고, `day`, `hour`, `qtyText` 값을 바꿔 결과가 어떻게 달라지는지 봐요.
+   <details>
+   <summary>답 보기</summary>
+
+   ```javascript
+   const price = 4500;
+   const qty = 12;
+   const size = "L";
+   const coupon = "WELCOME";
+   let total = price * qty;
+   switch (size) {
+     case "M":
+       total += 500 * qty;
+       break;
+     case "L":
+       total += 1000 * qty;
+       break;
+   }
+   if (qty >= 10) {
+     total *= 0.9;
+   }
+   if (coupon) {
+     total -= 1000;
+   }
+   console.log("합계", total);
+   ```
+
+   </details>
+
+6. 더 해 보기: 폼 수량 검사 [form.js](examples/js-basics/form.js)를 `main.js`에 붙여 넣어요. `qtyText`를 `"3"`, `""`, `"3잔"`, `"0"`으로 바꾸며 어느 블록이 실행되는지 봐요.
+
+7. 더 해 보기: 영업 시간 검사 [hours.js](examples/js-basics/hours.js)를 붙여 넣고 `day`를 `"일"`, `hour`를 `23`으로 바꿔요. `지금은 문을 닫았어요 10시에 열어요`가 나와요. 그런데 다음 날인 월요일은 8시에 열어요. 밤 10시부터는 `내일 다시 와 주세요`를 찍도록 조건을 하나 더해 봐요.
+
+   <details>
+   <summary>답 보기</summary>
+
+   마지막 `else` 앞에 `else if`를 하나 넣어요.
+
+   ```javascript
+   if (hour >= open && hour < 22) {
+     console.log("지금 주문할 수 있어요");
+   } else if (hour >= 22) {
+     console.log("지금은 문을 닫았어요", "내일 다시 와 주세요");
+   } else {
+     console.log("지금은 문을 닫았어요", open + "시에 열어요");
+   }
+   ```
+
+   </details>
 
 ## 명령어 요약
 
@@ -180,7 +246,8 @@
 | `switch`가 여러 줄을 찍어요 | `break`를 빼먹었어요 | `case`마다 `break;` |
 | `switch`가 늘 `default`로 가요 | 숫자 `2`와 글자 `"2"`를 견줬어요 | 타입을 맞추거나 `Number()`로 바꿔요 |
 | `SyntaxError: Unexpected identifier 'qty'` | `if` 조건에 괄호가 없어요 | `if (qty > 3) {` |
-| `SyntaxError: Unexpected token '{'` | `elif`를 썼어요 | `} else if (조건) {` |
+| `SyntaxError: Unexpected token '{'` | `elif`를 썼거나 `else` 뒤에 `if`를 빼먹었어요 | `} else if (조건) {` |
+| `SyntaxError: Unexpected end of input` | 닫는 중괄호 `}`가 모자라요 | `{`마다 짝이 되는 `}`를 찾아 닫아요 |
 | `ReferenceError: True is not defined` | 대문자 `True`를 썼어요 | 소문자 `true` |
 
 ## 강사용
