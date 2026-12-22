@@ -53,7 +53,7 @@ cov.append(text(3, "cov-n", "1잔"))
 cov.append(text(4, "cov-n", "2잔"))
 cov.append(code_chip(CX, CY + 340, col("const ", SY["kw"], False) + "[" + col("qty", "#7FB2FF") + ", " + col("setQty", "#F2B25C") + "] = " + col("useState", SY["fn"], False) + "(" + col("0", "#5FD3C8") + ");", 27, rise(2)))
 cov.append(code_chip(CX, CY + 450, col("useEffect", SY["fn"], False) + "(() =&gt; { " + col("…", "#7EE0A1") + " }, " + col("[qty]", "#F28DC0") + ");", 27, rise(2)))
-W("cover", cov, "오늘은 버튼을 누르면 바뀌는 화면을 만들어요. 8강에서 메뉴 배열을 map으로 그려 카드 네 장을 만들었어요. 오늘은 카드마다 + 버튼을 달아 몇 잔인지 세요. 그냥 변수로는 화면이 안 바뀌어서 useState를 써요. 그리고 화면을 그린 다음에 할 일, 예를 들어 탭 제목 바꾸기나 타이머는 useEffect에 맡겨요. 이 덱은 수업 내용을 복습하도록 정리했어요.")
+W("cover", cov, "오늘은 버튼을 누르면 바뀌는 화면을 만들어요. 8강에서 메뉴 배열을 map으로 그려 카드 네 장을 만들었어요. 오늘은 카드마다 + 버튼을 달아 몇 잔인지 세어 봐요. 그냥 변수로는 화면이 안 바뀌어서 useState를 써요. 그리고 화면을 그린 다음에 할 일, 예를 들어 탭 제목 바꾸기나 타이머는 useEffect에 맡겨요. 이 덱은 수업 내용을 복습하도록 정리했어요.")
 ORDER.append("toc")
 
 # =====================================================================================================================
@@ -120,7 +120,7 @@ o.append(cursor_off(5))
 o.append(box(5, *bs.rect(qty_span("state", "state3"), 4), GR, 4, 8))
 o.append(tag(BX, 190 + bs.h + 50, "+를 세 번 누르면 3잔", GR, 5, 30, lead=False))
 o.append(why("let은 함수가 다시 불릴 때 0으로 돌아가요. useState는 값을 React가 맡아 둬서 다음에도 남아요", 6))
-W("smallest", o, "useState를 쓰면 화면이 따라 바뀌어요. 맨 위에서 react 패키지의 useState를 가져와요. 함수 안 첫 줄에서 useState(0)을 부르면 처음 값이 0인 칸이 생기고, 지금 값 qty와 값을 바꾸는 함수 setQty를 돌려줘요. 버튼의 onClick에서 setQty(qty + 1)을 부르면 React가 값을 1로 바꾸고 MenuCard를 다시 불러요. 세 번 누르니 3잔이에요. 변수 대신 이렇게 React가 기억하는 값을 state, 우리말로 상태라고 불러요. onClick에 함수를 넘기는 모양은 10강에서 자세히 봐요. 3번에서 8번 줄의 타입과 13번 줄의 이름 묶음은 접어서 ⋯로 보여 줘요." + SHOT + PRET)
+W("smallest", o, "useState를 쓰면 화면이 따라 바뀌어요. 맨 위에서 react 패키지의 useState를 가져와요. 함수 안 첫 줄에서 useState(0)을 부르면 처음 값이 0인 칸이 생기고, 지금 값 qty와 값을 바꾸는 함수 setQty를 돌려줘요. 버튼의 onClick에서 setQty(qty + 1)을 부르면 React가 값을 1로 바꾸고 MenuCard를 다시 불러요. 세 번 누르니 3잔이에요. 변수 대신 이렇게 React가 기억하는 값을 state, 우리말로 상태라고 불러요. onClick에 함수를 넘기는 모양은 10강에서 자세히 봐요. 3번에서 8번 줄의 타입과 14번 줄의 이름 묶음은 접어서 ⋯로 보여 줘요." + SHOT + PRET)
 
 # hook
 o = [sec("hook")] + head(P1, "use로 시작하는 React 함수를 hook이라고 불러요")
@@ -192,7 +192,7 @@ o.append(f'<div{rise(3)}>' + brd.html() + '</div>')
 o.append(box(3, *brd.rect(qty_span("render", "render1"), 4), GR, 4, 8))
 o.append(tag(660, 700, "라떼, 모카, 녹차는 다시 불리지 않아요", GR, 4, 28, lead=False, w=420))
 o.append(tag(660, 830, "같은 줄이 두 번씩 찍히는 까닭은 4파트에서 봐요", GRAY, 5, 24, lead=False, w=420))
-W("render", o, "setQty를 부르면 어느 함수가 다시 불리는지 Console로 확인해 봐요. MenuCard 맨 위에 console.log를 넣어 함수가 불릴 때마다 메뉴 이름과 qty를 찍어요. 처음 열면 카드 네 장을 그리느라 네 메뉴가 모두 찍혀요. 아메리카노 카드의 +를 한 번 누르면 아메리카노 1만 찍혀요. state가 바뀐 컴포넌트만 다시 불린다는 뜻이에요. 같은 줄이 두 번씩 찍히는 건 개발할 때만 React가 일부러 두 번 불러 보기 때문이에요. 4파트에서 자세히 봐요." + PRET + CONS)
+W("render", o, "setQty를 부르면 어느 함수가 다시 불리는지 Console로 확인해 봐요. MenuCard 맨 위에 console.log를 넣어 함수가 불릴 때마다 메뉴 이름과 qty를 찍어요. 처음 열면 카드 네 장을 그리느라 네 메뉴가 모두 찍혀요. 아메리카노 카드의 +를 한 번 누르면 아메리카노 1만 찍혀요. qty는 그 카드의 state라서 그 카드의 함수만 다시 불렸어요. state를 가진 컴포넌트가 다시 불리면 그 안에서 그리는 자식도 따라 불려요. 여기서는 카드 안에 자식이 없어서 카드 하나로 끝났어요. 19쪽의 검색어는 MenuList의 state라서, 검색어가 바뀌면 MenuList와 그 안의 카드가 같이 불려요. 같은 줄이 두 번씩 찍히는 건 개발할 때만 React가 일부러 두 번 불러 보기 때문이에요. 4파트에서 자세히 봐요." + PRET + CONS)
 
 # every card keeps its own
 o = [sec("each")] + head(P2, "카드마다 자기 qty를 따로 가져요")
@@ -334,8 +334,8 @@ W("object", o, "객체 state도 배열과 같아요. 라떼의 크기와 샷을 
 
 # compare with 75 and variables
 o = [sec("vs75")] + head(P2, "자바스크립트 9강에서는 화면을 직접 고쳤고, React에서는 state만 바꿔요")
-VX = [("75 · DOM", "count = count + 1;\ncountEl.textContent = `${count}잔`;", "값을 바꾸고 화면도 내가 직접 고쳐요", GRAY),
-      ("88 · React", "setQty(qty + 1);", "값만 바꾸면 화면은 React가 다시 그려요", RC)]
+VX = [("자바스크립트 9강", "count = count + 1;\ncountEl.textContent = `${count}잔`;", "값을 바꾸고 화면도 내가 직접 고쳐요", GRAY),
+      ("React 9강", "setQty(qty + 1);", "값만 바꾸면 화면은 React가 다시 그려요", RC)]
 for k, (h_, c_, s_, cc) in enumerate(VX):
     y = 210 + k * 250
     o.append(p(f"position:absolute;left:96px;top:{y + 40}px;width:260px;font-size:32px;font-weight:700;color:{cc}", e(h_), rise(1 + k)))
@@ -392,11 +392,11 @@ o.append(tag(eq.end(i_m) + 24, eq.cy(i_m), "8강의 map", GR, 2, 24))
 bq = Browser(0, 0, 520, "search1", h_css=330)
 bq2 = Browser(0, 0, 520, "search2", h_css=330)
 o.append(compare("cmp-search", BX, 190, 520, bq.h, bq.html(), bq2.html(), 50))
-o.append(sat_label(BX, 190 + bq.h + 14, "← 라를 쳤을 때 | 카를 쳤을 때 →", GRAY, rise(3)))
+o.append(sat_label(BX, 190 + bq.h + 14, "← 라를 쳤을 때 | 카를 쳤을 때(아래에 모카도 있어요) →", GRAY, rise(3)))
 FL = ["글자를 쳐요", "setKeyword", "MenuList 다시 불러요", "filter로 걸러요", "map으로 그려요"]
 for k, t_ in enumerate(FL):
     x = 96 + k * 352
     o.append(p(f"position:absolute;left:{x}px;top:860px;width:300px;height:70px;box-sizing:border-box;border-radius:12px;background:#FFFFFF;border:2px solid {RC};font-family:{MONO if t_.isascii() else SANS};font-size:24px;font-weight:700;color:{RC};text-align:center;line-height:66px;white-space:nowrap", e(t_), rise(4) + DELAY(k * 90)))
     if k:
         o.append(arrow(x - 48, 895, x - 6, 895, RC, 4, 4, 12))
-W("search", o, "검색창을 완성해요. MenuList가 다시 그려질 때마다 menus.filter로 이름에 keyword가 들어 있는 메뉴만 골라 shown에 담아요. 자바스크립트 5강의 filter와 자바스크립트 1강의 includes예요. 그리고 8강에서 menus.map으로 그리던 자리를 shown.map으로 바꿔요. 라를 치면 라떼만, 카를 치면 아메리카노만 남아요. 오른쪽 막대를 끌어 두 화면을 비교해 봐요. 걸러 낸 목록은 따로 state에 담지 않아요. keyword만 있으면 언제든 계산할 수 있으니까요. 칸을 비우면 빈 글자는 모든 이름에 들어 있어서 네 메뉴가 다 보여요." + SHOT + PRET)
+W("search", o, "검색창을 완성해요. MenuList가 다시 그려질 때마다 menus.filter로 이름에 keyword가 들어 있는 메뉴만 골라 shown에 담아요. 자바스크립트 5강의 filter와 자바스크립트 1강의 includes예요. 그리고 8강에서 menus.map으로 그리던 자리를 shown.map으로 바꿔요. 라를 치면 라떼만 남아요. 카를 치면 이름에 카가 든 아메리카노와 모카가 남아요. 오른쪽 막대를 끌어 두 화면을 비교해 봐요. 그림에는 맨 위 카드까지만 보여요. 걸러 낸 목록은 따로 state에 담지 않아요. keyword만 있으면 언제든 계산할 수 있으니까요. 칸을 비우면 빈 글자는 모든 이름에 들어 있어서 네 메뉴가 다 보여요." + SHOT + PRET)

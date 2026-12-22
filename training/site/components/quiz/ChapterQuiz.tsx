@@ -44,6 +44,7 @@ export default async function ChapterQuiz({ dir, no, parts }: { dir: string; no:
           codeHtml: q.code ? await highlightCode(q.code, q.verify === "py" ? "python" : fb) : undefined,
           choices: q.choices.map(renderInline),
           answer: q.answer,
+          notes: q.notes?.map(renderInline),
           explain: renderInline(q.explain),
           page: q.page,
         }))),
@@ -56,7 +57,7 @@ export default async function ChapterQuiz({ dir, no, parts }: { dir: string; no:
     <section className="sec quiz" id="quiz" aria-labelledby="quiz-h">
       <SecHead title={<span id="quiz-h">확인 문제</span>} right={<span className="cnt">{total}문제</span>} />
       <p className="quiz-lede">파트를 다 보면 풀어 보세요. 틀리면 그 내용이 있는 쪽으로 바로 넘어가요.</p>
-      <QuizBox parts={view} no={no} />
+      <QuizBox parts={view} />
     </section>
   );
 }

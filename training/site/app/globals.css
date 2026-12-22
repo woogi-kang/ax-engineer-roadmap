@@ -134,6 +134,9 @@ details.more > div p { margin: 6px 0; }
 .prose pre { background: var(--ide-bg); color: var(--syn-fg); border-radius: var(--r-m); padding: var(--sp-3) var(--sp-4); overflow-x: auto; font-size: var(--fs-ui); line-height: 1.65; tab-size: 4; }
 .prose pre code { background: none; padding: 0; border: 0; font-size: inherit; color: inherit; }
 .prose blockquote { margin: 12px 0; padding: 4px 14px; border-left: 3px solid var(--line2); color: var(--sub); }
+.prose summary { display: flex; align-items: center; gap: var(--sp-2); min-height: 40px; cursor: pointer; font-weight: var(--fw-semibold); color: var(--ac); }
+.prose summary::before { content: ""; flex: none; width: 7px; height: 7px; margin-inline: 3px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(-45deg); }
+.prose details[open] > summary::before { transform: rotate(45deg); }
 .prose img { max-width: 100%; height: auto; border-radius: var(--r-m); }
 /* 표 */
 .table-wrap, .tw { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-l); margin: var(--sp-3) 0; background: var(--card); box-shadow: var(--shadow-xs); }
