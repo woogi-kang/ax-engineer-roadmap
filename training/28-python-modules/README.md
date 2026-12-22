@@ -66,9 +66,11 @@
 | `for name, qty in cart_items.items():` | 바퀴마다 한 쌍을 `name`, `qty`에 나눠 담아요 |
 | `for p, q in self.items.items():` | `p`에 `Product` 객체, `q`에 수량 |
 
-앞의 `self.items`는 `__init__`에서 만든 칸 이름이고, 뒤의 `.items()`는 딕셔너리 메서드예요. 12~18쪽의 `play.py`는 `shopping-cart` 폴더에 새 파일로 만들고 `uv run play.py`로 실행해요.
+앞의 `self.items`는 `__init__`에서 만든 칸 이름이고, 뒤의 `.items()`는 딕셔너리 메서드예요. 12~18쪽의 `play.py`는 `shopping-cart` 폴더에 새 파일로 만들고 `uv run play.py`로 실행해요. 실습 7번을 하기 전이면 16~18쪽에서 테스트 영수증이 먼저 찍혀요.
 
-### import 모양
+### 파일을 나누는 이유와 import 모양
+
+상품을 고칠 때 `product.py`만 열면 돼서 찾기 쉬워요. `Product` 하나를 `cart.py`와 `main.py`가 복사 없이 같이 써요. 여럿이 일할 때 다른 파일을 맡으면 같은 줄을 동시에 고칠 일이 줄어요. 나눈 파일은 `import`로 이어요.
 
 | 모양 | 쓰는 법 | 고르는 때 |
 | --- | --- | --- |
@@ -335,7 +337,7 @@ VIP       5,000원 할인
 
 | 코드 | 하는 일 |
 | --- | --- |
-| `Tab` / `Shift+Tab` | 고른 줄을 4칸 안으로, 밖으로 (VS Code) |
+| `Tab` / `Shift+Tab` | 고른 줄을 4칸 안으로, 밖으로 (VS Code). 한 줄이면 줄 번호를 눌러 줄 전체를 골라요 |
 | `a, b = (1, 2)` | 튜플을 두 칸에 나눠 담기 |
 | `for p, q in d.items():` | 키와 값을 한 쌍씩 꺼내기 |
 | `import product` | 모듈을 통째로 불러와서 `product.Product`로 쓰기 |
@@ -354,7 +356,8 @@ VIP       5,000원 할인
 | 오류는 없는데 줄(`-----`)이 상품마다 찍혀요 | `print(line)`이 `for` 상자 안에 들어갔어요 | `for`와 같은 칸으로 꺼내요 |
 | `TypeError: cannot unpack non-iterable Product object` | 딕셔너리를 `.items()` 없이 돌아서 키 하나만 나왔어요 | `for p, q in cart.items.items():` |
 | `ValueError: too many values to unpack (expected 2)` | 글자 키를 `.items()` 없이 돌아서 글자로 쪼개졌어요 | `.items()`를 붙여요 |
-| `ModuleNotFoundError: No module named 'prodcut'` | 파일 이름 오타, 또는 다른 폴더에서 실행했어요 | 파일 이름을 확인하고 프로젝트 폴더에서 `uv run`해요 |
+| `ModuleNotFoundError: No module named 'prodcut'` | 파일 이름 오타이거나, 모듈 파일이 실행한 파일과 다른 폴더에 있어요 | 파일 이름을 확인하고 두 파일을 같은 폴더에 둬요 |
+| ``error: Failed to spawn: `main.py` `` | 그 파일이 없는 폴더에서 쳤어요 | `cd ~/shopping-cart`로 옮겨서 다시 쳐요 |
 | `ImportError: cannot import name 'product' from 'product'` | 모듈 안에 그 이름이 없어요. 대소문자가 달라요 | `Did you mean`에 나온 이름(`Product`)으로 고쳐요 |
 | `NameError: name 'Product' is not defined. Did you mean: 'product'?` | `import product`만 하고 `Product`라고 썼어요 | `product.Product(...)`로 쓰거나 `from product import Product`로 바꿔요 |
 | import했더니 테스트 출력이 먼저 나와요 | 테스트 코드가 `if __name__ == "__main__":` 밖에 있어요 | 테스트 코드를 그 안에 4칸 들여 넣어요 |
@@ -373,6 +376,7 @@ VIP       5,000원 할인
 ```bash
 bash tools/demo.sh
 python3 tools/gen.py slides
+python3 tools/practice.py
 node ../tools/check.js slides shots
 node ../tools/build_player.js slides python-modules-slides.html
 node ../tools/export.js slides python-modules-slides.pdf
