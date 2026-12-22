@@ -233,10 +233,10 @@ export const lessons: Lesson[] = [
     ] },
   { slug: "evidence", part: 5, adds: "증거 네 요소 · 공개 시뮬레이션 근거와 운영 근거 · 미확인 목록 · 자기 진단표 다시 채우기", title: "캡스톤 증거 패키지 작성", summary: "워크벤치 실행 결과와 감사 로그를 P단계 기준에 맞춘 증거 문서로 묶고 확인하지 못한 항목은 미확인으로 남겨요.", cover: "role",
     quizzes: [
-      {question: "브라우저 워크벤치의 감사 로그는 최근 8줄만 보여 줘요. 초기화하면 초기화 줄 1줄로 시작해요. 그 뒤 동작 11번을 하고 로그를 열면 앞에서 몇 줄이 안 보일까요?", options: ["3줄", "4줄", "8줄"], correct: 1, why: "초기화 줄 1줄과 동작 11줄을 더하면 12줄이에요. 8줄만 보이니 4줄이 사라져요. 그래서 동작마다 바로 옮겨 적어요."},
+      {question: "브라우저 워크벤치의 감사 로그는 최근 8줄만 보여 줘요. 초기화하면 초기화 줄 1줄로 시작해요. 그 뒤 동작 11번을 하고 로그를 열면 먼저 생긴 줄 가운데 몇 줄이 안 보일까요?", options: ["3줄", "4줄", "8줄"], correct: 1, why: "초기화 줄 1줄과 동작 11줄을 더하면 12줄이에요. 8줄만 보이니 4줄이 사라져요. 그래서 동작마다 바로 옮겨 적어요."},
       {question: "공공 API를 replay 모드로만 돌렸어요. 증거 문서에 어떻게 적을까요?", options: ["공공 API 4종 연동을 검증했다고 적어요", "공공 API 항목은 빼고 써요", "‘replay 응답으로 교차 검토’라고 쓰고 live 호출은 미확인 목록에 넣어요"], correct: 2, why: "replay는 저장된 응답이에요. 실행한 모드를 수행 환경에 적고, 하지 않은 live 호출은 지우지 말고 미확인으로 남겨요."},
       {question: "판정해 줄 동료를 구하지 못하고 혼자 시나리오를 모두 돌렸어요. 판정자 칸은 어떻게 채울까요?", options: ["‘자기 점검’으로 적고 통과 판정은 보류해요", "워크벤치에서 승인한 ‘이법무(legal)’를 판정자로 적어요", "모든 시나리오가 기대대로 나왔으니 통과로 적어요"], correct: 0, why: "구현자가 혼자 완료를 판정하지 않아요. 워크벤치 안의 승인자는 시험 대상인 모의 역할이라 판정자가 아니에요."},
-      {question: "로컬 서버에서 보고서를 반려했는데 감사 로그에 반려 이유가 남지 않아요. 어디를 고칠까요?", options: ["capstone/app/static/index.html의 반려 버튼 문구", "main.py의 ReportDecisionPayload에 이유 필드를 더하고 report_service.py의 decide_report()가 감사 로그 detail에 넣게 해요", "retrieval.py의 BM25 점수 계산"], correct: 1, why: "지금 decide_report()는 승인자와 파일 경로만 detail에 남겨요. 이유를 받는 입력과 기록하는 곳을 함께 바꿔야 P2의 ‘거절 이유’ 기준을 채워요."},
+      {question: "로컬 서버에서 보고서를 반려했는데 감사 로그에 반려 이유가 남지 않아요. 어디를 고칠까요?", options: ["static/index.html의 반려 버튼 옆에 이유를 적는 칸을 넣고, 적은 글을 보고서 목록 화면에 보여 줘요", "main.py의 ReportDecisionPayload로 이유를 받고 decide_report()가 감사 로그의 detail에 넣어요", "main.py의 get_audit_logs()에서 한 번에 돌려주는 줄 수를 20줄에서 100줄로 늘려 반려 줄을 찾아요"], correct: 1, why: "지금 decide_report()는 승인자와 파일 경로만 detail에 남겨요. 이유를 받는 입력과 기록하는 곳을 함께 바꿔야 P2의 ‘거절 이유’ 기준을 채워요. 화면에만 칸을 넣으면 서버로 가지 않고, 줄 수를 늘려도 기록하지 않은 이유는 나오지 않아요."},
     ] },
 ];
 export const axNumber = (index: number) => String(index + 1).padStart(2, "0");

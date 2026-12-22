@@ -1829,8 +1829,8 @@ export const axSlides: Record<string, AxSlide[]> = {
       kicker: "숫자로 보는 한계",
       title: "패키지에 그대로 적을 숫자",
       stats: [
-        { value: "8줄", label: "브라우저 감사 로그", note: "넘치면 앞줄이 사라지고 시각이 없어요" },
-        { value: "20개", label: "P1 최소 평가 사례", note: "확인 순서 세 가지로는 못 채워요" },
+        { value: "8줄", label: "브라우저 감사 로그", note: "넘치면 먼저 생긴 줄부터 사라지고 시각이 없어요" },
+        { value: "20개", label: "P1 최소 평가 사례", note: "‘확인해 볼 순서’ 네 가지로는 못 채워요" },
         { value: "0칸", label: "이 과정의 운영 근거", note: "‘해당 없음, 공개 시뮬레이션만 수행’" },
       ],
       takeaway: "채우지 못한 칸을 숨기지 않고 미확인으로 적으면, 다음 사람이 무엇을 확인해야 하는지 알 수 있어요.",
