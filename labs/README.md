@@ -50,6 +50,14 @@ AX_LAB_TARGET=starter pytest 04-llm-engineering-eval/tests
 AX_PROVIDER=ollama AX_MODEL=qwen2.5:7b python3 04-llm-engineering-eval/solution/run_eval.py
 ```
 
+These commands are written for macOS/Linux shells and Git Bash on Windows. On Windows, use `python` instead of `python3`. PowerShell has no `NAME=value command` syntax, so set the environment variable first and remove it when you are done; otherwise the next `pytest` in the same window also runs against starter. The same applies to the `AX_LAB_TARGET=starter` command in every lab (checked against the official docs on 2026-12-22, not run on Windows).
+
+```powershell
+$env:AX_LAB_TARGET = "starter"
+pytest 04-llm-engineering-eval/tests
+Remove-Item Env:AX_LAB_TARGET
+```
+
 If every ticket falls back on a commercial API, check the `폴백 이유` (fallback reasons) list under the table first. If it shows `CERTIFICATE_VERIFY_FAILED` on macOS with Python from python.org, run `/Applications/Python 3.x/Install Certificates.command` once, or put `SSL_CERT_FILE=/etc/ssl/cert.pem` before the command.
 
 ## License

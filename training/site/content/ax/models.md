@@ -61,12 +61,38 @@ flowchart TD
   "properties": {
     "label": { "type": "string", "enum": ["안내", "검토"] },
     "evidence": { "type": "string" },
-    "confidence": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+    "confidence": { "type": "number" }
   },
   "required": ["label", "evidence", "confidence"],
   "additionalProperties": false
 }
 ```
+
+`confidence`가 0과 1 사이인지는 스키마에 적지 않고 코드에서 검사해요. Anthropic API는 스키마에 `minimum`, `maximum` 같은 숫자 범위가 있으면 요청을 거절하고 400 오류를 돌려줘요. OpenAI는 숫자 범위를 받지만, 위처럼 범위를 빼면 같은 스키마를 두 곳에 쓸 수 있어요.
+
+```python
+import json
+
+
+def read_confidence(raw: str) -> float | None:
+    value = json.loads(raw).get("confidence")
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    return float(value) if 0 <= value <= 1 else None
+
+
+print(read_confidence('{"confidence": 0.93}'))
+print(read_confidence('{"confidence": 93}'))
+```
+
+실행 결과예요. 0.93을 93으로 적은 답은 숫자라서 스키마를 통과하지만, 이 검사에서 걸려요.
+
+```
+0.93
+None
+```
+
+랩의 `RESPONSE_JSON_SCHEMA`에는 `minimum`과 `maximum`이 들어 있어요. `labs/shared/providers.py`가 Anthropic으로 보낼 때 두 키를 빼 주기 때문에 랩에서는 오류가 나지 않아요. API를 직접 부를 때는 스키마에서 빼고 보내요.
 
 ### 실패 유형은 정상 `검토`와 나눠 기록해요
 
@@ -84,13 +110,13 @@ flowchart TD
 
 ### 공급사별로 스키마를 거는 곳
 
-“엄격 스키마로 강제한다”는 말은 공급사마다 다른 칸에 들어가요. 아래는 2026-12-19에 공식 문서에서 확인한 위치예요. 분류 결과처럼 **답 자체**를 스키마로 받는 경우와, [도구 호출 API로 직접 짜기](/ax/tool-calling/)처럼 **도구 인자**를 스키마로 받는 경우를 나눠요.
+“엄격 스키마로 강제한다”는 말은 공급사마다 다른 칸에 들어가요. 아래는 2026-12-19에 공식 문서에서 확인한 위치예요. 숫자 범위 규칙은 2026-12-22에 확인했어요. 분류 결과처럼 **답 자체**를 스키마로 받는 경우와, [도구 호출 API로 직접 짜기](/ax/tool-calling/)처럼 **도구 인자**를 스키마로 받는 경우를 나눠요.
 
 | 무엇을 | OpenAI | Anthropic |
 | :--- | :--- | :--- |
 | 답을 스키마로 받기 | Responses API는 `text.format`에 `type: "json_schema"`와 `strict: true`. Chat Completions는 `response_format`에 같은 내용 | `output_config.format`에 `type: "json_schema"`와 스키마. 베타 헤더 없이 써요(예전 `output_format`은 지원이 중단됐고, 쓰려면 베타 헤더가 필요하며 없으면 400 오류) |
 | 도구 인자를 스키마로 받기 | 함수 정의에 `strict: true` | 도구 정의에 `strict: true` |
-| 스키마 작성 조건 | 모든 객체에 `additionalProperties: false`, 모든 필드를 `required`에 넣고 선택값은 `null`을 허용해요 | 모든 객체에 `additionalProperties: false`가 필수예요(아니면 400 오류). 선택 필드는 `required`에서 빼면 되고, 한 요청의 엄격 도구와 JSON 출력을 합쳐 선택 필드는 24개까지예요 |
+| 스키마 작성 조건 | 모든 객체에 `additionalProperties: false`, 모든 필드를 `required`에 넣고 선택값은 `null`을 허용해요. 숫자 범위(`minimum`, `maximum`, `multipleOf`)를 받아요 | 모든 객체에 `additionalProperties: false`가 필수예요(아니면 400 오류). 숫자 범위(`minimum`, `maximum`, `multipleOf`)를 넣어도 400 오류예요. 선택 필드는 `required`에서 빼면 되고, 한 요청의 엄격 도구와 JSON 출력을 합쳐 선택 필드는 24개까지예요 |
 | 거절과 중단 | 거절은 별도 필드(Chat Completions `refusal`, Responses는 거절 콘텐츠)로 와요 | `stop_reason`이 `end_turn`일 때만 파싱해요. 거절이나 `max_tokens`로 끝나면 스키마에 안 맞을 수 있어요 |
 
 OpenAI 문서는 JSON 모드(`json_object`)가 올바른 JSON만 보장하고 스키마 준수는 보장하지 않는다고 적어요. 가능하면 구조화 출력을 쓰라고 해요. Anthropic 문서는 같은 스키마의 첫 요청이 문법을 준비하느라 느릴 수 있고, 출력 형식을 바꾸면 프롬프트 캐시가 무효가 된다고 적어요. 어느 쪽이든 위 표의 실패 사유 기록과 원문 근거 검사는 그대로 둬요. 스키마는 형식만 지키게 할 뿐, 근거가 원문에 있는지는 보지 않아요.
@@ -167,6 +193,8 @@ python3 04-llm-engineering-eval/solution/run_eval.py
 AX_PROVIDER=ollama AX_MODEL=qwen2.5:7b python3 04-llm-engineering-eval/solution/run_eval.py
 ```
 
+Windows에서는 Git Bash를 열고 `python3`만 `python`으로 바꿔 쳐요. PowerShell은 명령 앞에 붙은 `AX_LAB_TARGET=starter`를 알아듣지 못해요. [실습 환경 준비](/ax/setup/) 2절의 방법으로 나눠 쳐요.
+
 ---
 
 ## 공식 문서
@@ -174,5 +202,6 @@ AX_PROVIDER=ollama AX_MODEL=qwen2.5:7b python3 04-llm-engineering-eval/solution/
 - [OpenAI의 구조화 출력과 예외 처리](https://developers.openai.com/api/docs/guides/structured-outputs)
 - [OpenAI의 평가(Evals) 설계 가이드](https://developers.openai.com/api/docs/guides/evaluation-best-practices/)
 - [Claude의 JSON 스키마 설정](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
+- [Claude가 받는 스키마 키워드와 400 오류](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules)
 - [Gemini의 구조화 출력 예제](https://ai.google.dev/gemini-api/docs/structured-output)
 - [LangChain 구조화 출력](https://docs.langchain.com/oss/python/langchain/structured-output)

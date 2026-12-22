@@ -119,7 +119,7 @@ export const axSlides: Record<string, AxSlide[]> = {
         { step: "01", title: "저장소 받기", desc: "git clone으로 받고 labs 폴더로 이동해요." },
         { step: "02", title: "pytest 설치", desc: "가상 환경을 만들고 그 안에 pytest를 설치해요." },
         { step: "03", title: "레퍼런스 실행", desc: "pytest를 치고 105 passed를 확인해요." },
-        { step: "04", title: "starter로 바꾸기", desc: "AX_LAB_TARGET=starter를 붙여 실패 목록을 기록해요." },
+        { step: "04", title: "starter로 바꾸기", desc: "환경 변수 AX_LAB_TARGET을 starter로 정하고 실패 목록을 기록해요." },
       ],
     },
     {

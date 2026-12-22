@@ -46,7 +46,7 @@ export const lessons: Lesson[] = [
   { slug: "setup", part: 0, adds: "mock 모드 pytest · 브라우저 실습 · 코드 랩 지도", cover: "automation", title: "실습 환경 준비", summary: "API 키와 GPU 없이 코드 랩을 mock 모드로 한 번 통과시키고, 어떤 실습을 어디서 하는지 확인해요.",
     quizzes: [
       {question: "API 키 없이 labs를 실행하면 어떤 모드로 돌아갈까요?", options: ["실제 모델을 호출하는 live 모드", "기본 mock 모드", "실행할 수 없다"], correct: 1, why: "코드 랩은 기본값이 mock 모드라 API 키나 GPU 없이 테스트를 통과시켜 볼 수 있어요."},
-      {question: "직접 구현한 starter 코드로 테스트하려면 어떻게 할까요?", options: ["AX_LAB_TARGET=starter를 붙여 pytest를 실행한다", "solution 폴더를 지운다", "pytest에 --starter 옵션을 준다"], correct: 0, why: "환경 변수 AX_LAB_TARGET=starter를 주면 레퍼런스 구현 대신 starter 코드를 대상으로 같은 테스트를 실행해요."},
+      {question: "직접 구현한 starter 코드로 테스트하려면 어떻게 할까요?", options: ["환경 변수 AX_LAB_TARGET을 starter로 정하고 pytest를 실행한다", "solution 폴더를 지운다", "pytest에 --starter 옵션을 준다"], correct: 0, why: "AX_LAB_TARGET이 starter면 레퍼런스 구현 대신 starter 코드를 대상으로 같은 테스트를 실행해요. macOS, Linux, Git Bash는 명령 앞에 AX_LAB_TARGET=starter를 붙이고, PowerShell은 $env:AX_LAB_TARGET을 먼저 정해요."},
       {question: "코드를 설치하지 않는 수강생은 어디서 실습할까요?", options: ["실습을 건너뛴다", "강의 페이지와 연결된 브라우저 실습", "강사 컴퓨터에서만 가능하다"], correct: 1, why: "강의마다 Tier 1 과제와 브라우저 실습이 있어요. 서버나 API 키 없이 같은 판단 과정을 연습해요."},
     ] },
   { slug: "role", part: 1, adds: "역할 정의 · 책임 축 세 개 · 역할 경계 표 · 운영 모델 세 가지", title: "AX 엔지니어의 역할과 경계", summary: "AX 엔지니어가 맡는 책임과 업무 책임자·데이터 소유자·보안·법무가 내리는 결정을 나눠요.", project: "support",

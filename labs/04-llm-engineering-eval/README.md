@@ -44,3 +44,5 @@ python3 04-llm-engineering-eval/solution/run_eval.py
 # 4) 로컬 Ollama 또는 상용 API(openai / anthropic / gemini)로 실제 비교 실행
 AX_PROVIDER=ollama AX_MODEL=qwen2.5:7b python3 04-llm-engineering-eval/solution/run_eval.py
 ```
+
+Windows PowerShell에서는 `AX_LAB_TARGET=starter`처럼 명령 앞에 값을 붙일 수 없다. [Labs 안내의 빠른 시작](../README.ko.md#빠른-시작-외부-패키지api-키-없이-1분-안에-실행)에 있는 PowerShell 명령을 따른다.

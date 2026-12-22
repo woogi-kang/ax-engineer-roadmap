@@ -4,7 +4,7 @@
 
 <!-- visual -->
 
-위에서 랩을 하나 골라 보세요. 어느 강의와 이어지는지, 테스트가 몇 개인지, 어떤 명령으로 실행하는지 보여 줘요.
+위에서 랩을 하나 골라 보세요. 어느 강의와 이어지는지, 테스트가 몇 개인지, 어떤 명령으로 실행하는지 보여 줘요. ‘직접 구현’ 명령은 macOS, Linux, Windows Git Bash에서 치는 모양이에요. PowerShell에서는 2절처럼 나눠 쳐요.
 
 ---
 
@@ -33,7 +33,12 @@ cd labs
 pytest
 ```
 
-Windows PowerShell에서는 `source .venv/bin/activate` 대신 `.venv\Scripts\Activate.ps1`을 실행해요.
+Windows에서는 Git Bash(Git을 설치하면 함께 깔리는 터미널)를 열고, 위 명령 가운데 두 줄만 바꿔 쳐요. 뒤 강의에 나오는 `python3`도 Windows에서는 `python`으로 쳐요.
+
+| 위 명령 | Windows Git Bash |
+| :--- | :--- |
+| `python3 -m venv .venv` | `python -m venv .venv` |
+| `source .venv/bin/activate` | `source .venv/Scripts/activate` |
 
 레퍼런스 구현(`solution/`)을 대상으로 105개 테스트가 실행돼요. 끝에 `105 passed`가 나오면 준비가 끝난 거예요. 테스트 수는 2026-12-19에 저장소 테스트 코드로 셌어요.
 
@@ -42,6 +47,28 @@ Windows PowerShell에서는 `source .venv/bin/activate` 대신 `.venv\Scripts\Ac
 ```bash
 AX_LAB_TARGET=starter pytest 01-discovery/tests
 ```
+
+맨 앞에 붙인 값은 그 명령 한 번에만 쓰여요. 다음에 `pytest`만 치면 다시 `solution/`이 대상이에요.
+
+### Windows PowerShell을 쓴다면
+
+가상 환경은 `python -m venv .venv`로 만들고 `.venv\Scripts\Activate.ps1`로 켜요.
+
+`AX_LAB_TARGET=starter pytest 01-discovery/tests`는 PowerShell에 그대로 치면 돌아가지 않아요. PowerShell에는 명령 앞에 `이름=값`을 붙이는 문법이 없어서, 환경 변수를 먼저 정하고 `pytest`를 쳐요.
+
+```powershell
+$env:AX_LAB_TARGET = "starter"
+pytest 01-discovery/tests
+Remove-Item Env:AX_LAB_TARGET
+```
+
+첫 줄에서 정한 값은 PowerShell 창을 닫을 때까지 남아요. 마지막 줄로 지우지 않으면 다음에 치는 `pytest`도 `starter/`를 대상으로 돌아서 `105 passed`가 나오지 않아요.
+
+뒤 강의에서 `AX_LAB_TARGET=starter`로 시작하는 명령을 만나면 여기처럼 세 줄로 나눠 쳐요. `AX_PROVIDER=ollama AX_MODEL=...`처럼 값이 둘이면 한 줄에 하나씩 정하고, 끝나면 하나씩 지워요.
+
+이 절의 PowerShell 문법은 2026-12-22에 Microsoft와 파이썬 공식 문서로 확인했어요. Windows에서 직접 돌려 보지는 않았어요.
+
+### 스킬과 캡스톤 테스트
 
 한국형 스킬과 캡스톤 테스트는 저장소 루트에서 실행해요. 33개예요. 캡스톤은 FastAPI 앱이라 `fastapi`, `uvicorn`, `httpx`를 먼저 설치해요. 코드 랩과 달리 이 단계는 외부 패키지가 필요해요.
 
@@ -79,6 +106,9 @@ pytest skills/tests capstone/tests
 | `pytest: command not found` | 가상 환경을 켜지 않았거나 `pytest`를 설치하지 않았어요 | `source .venv/bin/activate`로 켠 뒤 `python -m pip install pytest`를 실행해요 |
 | `externally-managed-environment` | 시스템 파이썬에 직접 설치하려 했어요 | 2절처럼 가상 환경을 만들고 그 안에 설치해요 |
 | 문법 오류가 여러 파일에서 나요 | Python 버전이 3.11보다 낮아요 | `python3 --version`으로 확인하고 3.11 이상을 설치해요 |
+| PowerShell이 `AX_LAB_TARGET=starter`를 명령으로 알아듣고 멈춰요 | PowerShell에는 명령 앞에 `이름=값`을 붙이는 문법이 없어요 | 2절의 PowerShell 명령 세 줄로 나눠 쳐요 |
+| PowerShell에서 `Activate.ps1` 실행이 막혔다고 나와요 | Windows의 스크립트 실행 정책이 막았어요 | Git Bash에서 켜요. PowerShell을 계속 쓰려면 `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process`를 친 뒤 다시 켜요. 이 설정은 지금 창에만 적용돼요 |
+| `pytest`만 쳤는데 `starter/` 코드로 돌아서 실패해요 | `AX_LAB_TARGET`이 `starter`로 남아 있어요 | PowerShell은 `Remove-Item Env:AX_LAB_TARGET`, 다른 터미널은 `unset AX_LAB_TARGET`을 쳐요 |
 | starter에서 테스트가 실패해요 | TODO가 아직 비어 있어요 | 정상이에요. 실패 메시지를 보고 함수를 하나씩 채워요 |
 
 `04-llm-engineering-eval`은 `mock` 말고도 Ollama(내 컴퓨터에서 모델을 돌리는 도구)나 상용 API를 고를 수 있어요. 이때만 키나 로컬 모델이 필요해요. 이 과정의 다른 실습은 키 없이 끝나요.
@@ -96,7 +126,7 @@ pytest skills/tests capstone/tests
 ## Tier 2 · 엔지니어링 트랙
 
 1. 위 2절 명령으로 `105 passed`를 확인해요.
-2. `AX_LAB_TARGET=starter pytest 01-discovery/tests`를 실행하고, 실패한 테스트 이름 8개를 기록해요. 다음 강의에서 이 목록을 하나씩 지워요.
+2. `AX_LAB_TARGET=starter pytest 01-discovery/tests`를 실행하고(PowerShell은 2절의 세 줄), 실패한 테스트 이름 8개를 기록해요. 다음 강의에서 이 목록을 하나씩 지워요.
 
 ---
 
@@ -104,4 +134,7 @@ pytest skills/tests capstone/tests
 
 - [pytest 시작하기](https://docs.pytest.org/en/stable/getting-started.html)
 - [Python 다운로드](https://www.python.org/downloads/)
+- [파이썬 가상 환경(venv)](https://docs.python.org/ko/3/library/venv.html)
+- [PowerShell 환경 변수](https://learn.microsoft.com/ko-kr/powershell/module/microsoft.powershell.core/about/about_environment_variables)
+- [PowerShell 실행 정책](https://learn.microsoft.com/ko-kr/powershell/module/microsoft.powershell.core/about/about_execution_policies)
 - [AX Desk Labs 안내 (GitHub)](https://github.com/woogi-kang/ax-engineer-roadmap/tree/main/labs)
