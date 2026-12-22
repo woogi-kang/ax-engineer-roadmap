@@ -135,7 +135,7 @@ export default function MenuForm() {
 
 `app/admin/page.tsx`는 `<form …>`부터 `</form>`까지를 `<MenuForm />` 한 줄로 바꿔요. 위의 `import { createMenu } from "./actions";`는 `import MenuForm from "@/components/MenuForm";`으로 바꿔요.
 
-바닐라라떼 5200원을 넣고 눌러요. 버튼 아래에 `바닐라라떼 메뉴를 추가했어요`가 떠요. 액션 첫 줄에 `console.log("지난번 state:", prevState);`를 넣고 두 번 추가하면 `npm run dev` 터미널에 처음에는 `지난번 state: { message: '' }`, 다음에는 `지난번 state: { message: '바닐라라떼 메뉴를 추가했어요' }`가 찍혀요.
+바닐라라떼 5200원을 넣고 눌러요. 버튼 아래에 `바닐라라떼 메뉴를 추가했어요`가 떠요. 액션 첫 줄에 `console.log("지난번 state:", prevState);`를 넣고 두 번 추가하면 `npm run dev` 터미널에 처음에는 `지난번 state: { message: '' }`, 다음에는 `지난번 state: { message: '바닐라라떼 메뉴를 추가했어요' }`가 찍혀요. 확인했으면 넣은 바닐라라떼를 `data/menus.json`에서 모두 지우고 `/api/revalidate/menus`를 한 번 열어요.
 
 ### 3. Zod로 서버에서 검사하기
 
@@ -329,7 +329,7 @@ text-sm text-red-700">가격은 0원보다 커야 해요
 
 `data/menus.json`의 메뉴는 네 개 그대로예요. `400`만 나오면 값에 `&quot;`가 남은 것이고, `409`만 나오면 `id`가 옛 번호예요. 첫 명령으로 다시 꺼내요.
 
-마지막으로 이름에 앞뒤 빈칸을 넣은 `  바닐라라떼  `와 `5200`을 보내면 `바닐라라떼 메뉴를 추가했어요`가 뜨고, 파일에는 `"name": "바닐라라떼"`, `"price": 5200`(숫자)으로 저장돼요. 액션이 `values`가 아니라 검사를 마친 `result.data`를 저장하기 때문이에요.
+마지막으로 이름에 앞뒤 빈칸을 넣은 `  바닐라라떼  `와 `5200`을 보내면 `바닐라라떼 메뉴를 추가했어요`가 뜨고, 파일에는 `"name": "바닐라라떼"`, `"price": 5200`(숫자)으로 저장돼요. 액션이 `values`가 아니라 검사를 마친 `result.data`를 저장하기 때문이에요. 확인했으면 이 바닐라라떼도 지우고 `/api/revalidate/menus`를 한 번 열어요. 다음 강의는 메뉴 네 개에서 시작해요.
 
 ## 명령어 요약
 

@@ -278,6 +278,7 @@ useEffect(() => {
 다른 페이지에서 검색 결과로 바로 보내려면 3강의 `Link`에 주소를 적어요. 객체로 적으면 한글을 알아서 바꿔 줘요.
 
 ```tsx
+import Link from "next/link"; // app/page.tsx 맨 위
 // app/page.tsx 안, 오늘의 추천 아래 (className은 줄여 적었어요)
 <Link href={{ pathname: "/menu", query: { q: "모카" } }}>모카 보러 가기</Link>
 <Link href="/menu?sort=price-asc">싼 메뉴부터 보기</Link>
