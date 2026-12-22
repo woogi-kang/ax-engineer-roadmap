@@ -372,7 +372,7 @@
   "n": 2,
   "out": [
    "=================================",
-   "             우리 카페             ",
+   "            우리 카페            ",
    "=================================",
    "메뉴명        단가 수량      금액",
    "---------------------------------",
@@ -392,5 +392,34 @@
    "cake / latte / latte / latte / tea"
   ],
   "err": false
+ },
+ "none": {
+  "n": 1,
+  "out": [
+   "[1, 2, 3]",
+   "None"
+  ],
+  "err": false
+ },
+ "backup": {
+  "n": 1,
+  "out": [
+   "백업: []"
+  ],
+  "err": false
+ },
+ "backup-fixed": {
+  "n": 2,
+  "out": [
+   "백업: ['coffee', 'latte']"
+  ],
+  "err": false
+ },
+ "unpack-err": {
+  "n": 1,
+  "out": [
+   "ValueError: too many values to unpack (expected 2, got 3)"
+  ],
+  "err": true
  }
 }
