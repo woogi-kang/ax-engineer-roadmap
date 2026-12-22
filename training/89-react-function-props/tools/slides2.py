@@ -25,23 +25,24 @@ o = [sec("rule")] + head(P4, "어디에 둘지 두 가지만 물어봐요")
 QS = [("1", "이 값을 보는 컴포넌트가 어디어디인가요?", "그 컴포넌트들을 모두 그리는 가장 가까운 부모에 state를 둬요", APPC),
       ("2", "자식이 이 값을 바꾸고 싶나요?", "부모가 바꾸는 함수를 만들어 넘기고, 자식은 불러서 알리기만 해요", FN)]
 for k, (n, q, a_, c) in enumerate(QS):
-    y = 210 + k * 190
-    o.append(f'<div{rise(k + 1)} style="position:absolute;left:96px;top:{y}px;width:1728px;height:170px;display:flex;flex-direction:row;align-items:center;gap:36px;border-bottom:2px solid {LINE}">'
+    y = 200 + k * 170
+    o.append(f'<div{rise(k + 1)} style="position:absolute;left:96px;top:{y}px;width:1728px;height:150px;display:flex;flex-direction:row;align-items:center;gap:36px;border-bottom:2px solid {LINE}">'
              + p(f"width:84px;height:84px;flex:none;border-radius:50%;background:{c};color:#FFFFFF;font-size:44px;font-weight:900;line-height:84px;text-align:center", n)
              + '<div style="display:flex;flex-direction:column;gap:14px">' + p(f"font-size:38px;font-weight:700;color:{INK}", e(q)) + p(f"font-size:32px;color:{c};font-weight:700", e(a_)) + '</div></div>')
-# 88 vs 89
-TB = [("", "88", "89"), ("잔 수를 가진 곳", "MenuCard 네 장이 따로 (qty)", "App 한 곳 (cart)"),
+# 9강과 10강
+TB = [("", "9강", "10강"), ("잔 수를 가진 곳", "MenuCard 네 장이 따로 (qty)", "App 한 곳 (cart)"),
       ("모두 몇 잔인지", "아무도 몰라요", "cart.length로 바로 알아요"), ("카드가 하는 일", "setQty로 직접 바꿔요", "onAdd(id)로 알려요"),
+      ("검색해서 카드가 빠지면", "그 카드의 잔 수가 0으로 돌아가요", "잔 수가 그대로예요"),
       ("검색어를 가진 곳", "MenuList (keyword)", "MenuList 그대로")]
 rows_ = []
 for k, (a_, b_, c_) in enumerate(TB):
     hd = k == 0
-    rows_.append(f'<div style="height:{62 if hd else 70}px;display:flex;flex-direction:row;align-items:center;border-top:2px solid {LINE}">'
+    rows_.append(f'<div style="height:{62 if hd else 68}px;display:flex;flex-direction:row;align-items:center;border-top:2px solid {LINE}">'
                  + p(f"width:420px;font-size:26px;font-weight:700;color:{SUB}", e(a_))
                  + p(f"width:620px;font-size:28px;{'font-weight:700;' if hd else ''}color:{CARDC if hd else INK}", e(b_))
                  + p(f"flex:1;font-size:28px;{'font-weight:700;' if hd else ''}color:{APPC if hd else INK}", e(c_)) + '</div>')
-o.append(f'<div{STAGGER(3, 80)} style="position:absolute;left:96px;top:620px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
-W("rule", o, "state를 어디에 둘지 헷갈리면 두 가지를 물어봐요. 첫째, 이 값을 보는 컴포넌트가 어디어디인가요? 하나뿐이면 9강처럼 그 컴포넌트 안에 둬도 돼요. 여럿이면 그 컴포넌트들을 모두 그리는 가장 가까운 부모에 둬요. 둘째, 자식이 그 값을 바꾸고 싶나요? 그러면 부모가 바꾸는 함수를 만들어 props로 넘기고, 자식은 그 함수를 불러서 알리기만 해요. 아래 표는 9강과 10강을 나란히 놓은 거예요. 장바구니는 Header, 카드, Cart가 같이 보니 App으로 올려요. 검색어는 검색칸과 카드 목록만 보니 9강처럼 MenuList에 그대로 둬요. 무조건 App에 올리는 게 아니라, 보는 컴포넌트들의 가장 가까운 부모에 둬요.")
+o.append(f'<div{STAGGER(3, 80)} style="position:absolute;left:96px;top:560px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
+W("rule", o, "state를 어디에 둘지 헷갈리면 두 가지를 물어봐요. 첫째, 이 값을 보는 컴포넌트가 어디어디인가요? 하나뿐이면 9강처럼 그 컴포넌트 안에 둬도 돼요. 여럿이면 그 컴포넌트들을 모두 그리는 가장 가까운 부모에 둬요. 둘째, 자식이 그 값을 바꾸고 싶나요? 그러면 부모가 바꾸는 함수를 만들어 props로 넘기고, 자식은 그 함수를 불러서 알리기만 해요. 아래 표는 9강과 10강을 나란히 놓은 거예요. 장바구니는 Header, 카드, Cart가 같이 보니 App으로 올려요. 9강에서는 검색해서 카드가 화면에서 빠지면 그 카드의 잔 수도 버려졌어요. 잔 수를 App으로 올리면 카드가 빠져도 남아요. 검색어는 검색칸과 카드 목록만 보니 9강처럼 MenuList에 그대로 둬요. 무조건 App에 올리는 게 아니라, 보는 컴포넌트들의 가장 가까운 부모에 둬요.")
 
 o = [sec("vs")] + head(P4, "자바스크립트 9강의 이벤트, 자바스크립트 4강의 콜백과 나란히 보면")
 VS = [("", "자바스크립트 4강 콜백", "자바스크립트 9강 이벤트 (DOM)", "10강 함수 props"),
@@ -186,6 +187,8 @@ ex_ = ed("x_app", "components/MenuList.tsx", a=19, b=20, top=840, w=1226, fs=22)
 ex_.attrs = rise(5)
 o.append(ex_.html())
 o.append(tag(96, ex_.top + ex_.h + 20, "onSearch={setKeyword}: setKeyword도 함수라 그대로 넘겨요", FN, 5, 26, lead=False))
+bxa = Browser(1370, 190, 454, "x_app", h_css=800, attrs=rise(4))
+o.append(bxa.html())
 W("xapp", o, "7강부터 오늘까지 배운 것을 모아 작은 카페 앱을 만들었어요. App은 장바구니 cart를 갖고, Header에는 모두 몇 잔인지 count를, MenuList에는 onAdd를, Cart에는 items와 onRemove, onClear를 넘겨요. 검색어 keyword는 9강처럼 MenuList가 가져요. 이번에는 검색칸을 SearchBox 컴포넌트로 떼어 냈어요. SearchBox는 검색어를 받고, 글자를 칠 때마다 onSearch를 불러요. 여기에는 setKeyword를 그대로 넘겼어요. set 함수도 함수라서 handle 함수를 따로 만들지 않아도 돼요. 같은 방법이 App과 MenuList 두 곳에서 쓰였어요. 부모는 달라도 모양은 같아요. 값은 아래로 내려가고, 바꾸고 싶은 일은 함수를 불러 위로 올려요. 오른쪽은 담기를 세 번 누르고 '라'를 검색한 화면이에요. 장바구니는 그대로 남아 있어요. 전체 코드는 챕터 README에 있어요." + SHOT + PRET)
 
 # =====================================================================================================================

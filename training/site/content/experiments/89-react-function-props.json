@@ -1,0 +1,255 @@
+{
+ "scene": "react",
+ "slide": 16,
+ "title": "담기를 한 번 누르면 어느 함수가 다시 불리고, 화면은 어디가 바뀔까요?",
+ "why": "버튼은 카드에 있지만 담은 목록은 App에 있어요. 카드가 넣은 번호가 어디까지 가고, 어떤 함수가 다시 불리는지 한 단계씩 넘겨 봐요.",
+ "intro": "담은 메뉴의 번호는 App의 cart에 모으고, 검색어 keyword는 MenuList에 둬요. 카드에는 state가 없어요.",
+ "file": "App.tsx, MenuList.tsx, MenuCard.tsx",
+ "mount": "App",
+ "setup": [
+  "const menus = [{ id: 1, name: \"아메리카노\" }, { id: 2, name: \"라떼\" }, { id: 3, name: \"모카\" }, { id: 4, name: \"녹차\" }];",
+  "type MenuListProps = { onAdd: (id: number) => void };",
+  "type MenuCardProps = { id: number; name: string; onAdd: (id: number) => void };",
+  "function Header({ count }: { count: number }) { return <p>장바구니 {count}잔</p>; }"
+ ],
+ "code": [
+  "function App() {",
+  "  const [cart, setCart] = useState<number[]>([]);",
+  "",
+  "  function handleAdd(id: number) {",
+  "    setCart([...cart, id]);",
+  "  }",
+  "",
+  "  return (",
+  "    <main>",
+  "      <Header count={cart.length} />",
+  "      <MenuList onAdd={handleAdd} />",
+  "    </main>",
+  "  );",
+  "}",
+  "",
+  "function MenuList({ onAdd }: MenuListProps) {",
+  "  const [keyword, setKeyword] = useState(\"\");",
+  "  const shown = menus.filter((m) => m.name.includes(keyword));",
+  "",
+  "  return (",
+  "    <section>",
+  "      <input",
+  "        value={keyword}",
+  "        onChange={(e) => setKeyword(e.target.value)}",
+  "      />",
+  "      {shown.map((m) => (",
+  "        <MenuCard key={m.id} id={m.id} name={m.name} onAdd={onAdd} />",
+  "      ))}",
+  "    </section>",
+  "  );",
+  "}",
+  "",
+  "function MenuCard({ id, name, onAdd }: MenuCardProps) {",
+  "  return (",
+  "    <div>",
+  "      {name} <button onClick={() => onAdd(id)}>담기</button>",
+  "    </div>",
+  "  );",
+  "}"
+ ],
+ "view": [
+  "comps",
+  "screen"
+ ],
+ "foot": "StrictMode를 끄고 센 횟수예요. 개발 서버에서는 StrictMode가 함수를 한 번씩 더 불러 봐요.",
+ "knobs": [
+  {
+   "id": "who",
+   "label": "담을 메뉴",
+   "options": [
+    {
+     "id": "moca",
+     "label": "모카"
+    },
+    {
+     "id": "ame",
+     "label": "아메리카노"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "do": {
+    "by": "who",
+    "moca": [
+     {
+      "click": "담기",
+      "in": "모카"
+     }
+    ],
+    "ame": [
+     {
+      "click": "담기",
+      "in": "아메리카노"
+     }
+    ]
+   },
+   "at": "event",
+   "line": 36,
+   "label": {
+    "by": "who",
+    "moca": "모카 담기를 눌러요",
+    "ame": "아메리카노 담기를 눌러요"
+   },
+   "note": {
+    "by": "who",
+    "moca": "화살표 함수가 실행돼 onAdd(3)을 불러요. 3은 모카 카드가 props로 받은 id예요.",
+    "ame": "화살표 함수가 실행돼 onAdd(1)을 불러요. 1은 아메리카노 카드가 props로 받은 id예요."
+   }
+  },
+  {
+   "at": 5,
+   "label": "App의 handleAdd가 실행돼요",
+   "note": "카드가 부른 onAdd는 App이 만들어 MenuList를 거쳐 내려보낸 handleAdd예요. 번호를 더한 새 배열로 바꿔 달라고 부탁했고, 아직 아무 함수도 다시 불리지 않았어요."
+  },
+  {
+   "at": "end",
+   "line": 10,
+   "label": "React가 App부터 다시 불러요",
+   "note": "cart가 있는 App이 다시 불리고, App이 그리는 Header와 MenuList, 그 안의 카드 네 장도 따라 불려요. 화면에서 달라진 글자는 Header의 숫자뿐이에요."
+  }
+ ],
+ "predict": {
+  "after": 3
+ },
+ "again": {
+  "do": [
+   {
+    "type": "모"
+   },
+   {
+    "type": ""
+   }
+  ],
+  "at": "end",
+  "line": 24,
+  "label": "‘모’를 검색했다가 지워요",
+  "note": "검색어는 MenuList의 state라서 App과 Header는 불리지 않아요. 카드가 화면에서 빠졌다가 돌아왔지만 담은 번호는 App에 있어서 그대로예요."
+ },
+ "cases": [
+  {
+   "set": {
+    "who": "moca"
+   },
+   "ask": "cart가 바뀌면 어떤 함수가 다시 불릴까요?",
+   "options": [
+    "App과 Header",
+    "App, Header, MenuList와 모카 카드",
+    "App, Header, MenuList와 카드 네 장"
+   ],
+   "answer": "App, Header, MenuList와 카드 네 장",
+   "expect": {
+    "calls": {
+     "App과 Header": [
+      "App",
+      "Header"
+     ],
+     "App, Header, MenuList와 모카 카드": [
+      "App",
+      "Header",
+      "MenuList",
+      "MenuCard 모카"
+     ],
+     "App, Header, MenuList와 카드 네 장": [
+      "App",
+      "Header",
+      "MenuList",
+      "MenuCard 아메리카노",
+      "MenuCard 라떼",
+      "MenuCard 모카",
+      "MenuCard 녹차"
+     ]
+    }
+   },
+   "why": "state가 바뀐 컴포넌트가 다시 불리면 그 아래에 그리는 컴포넌트도 모두 불려요. 누르지 않은 카드도 마찬가지예요.",
+   "again": {
+    "ask": "검색 칸에 ‘모’를 넣었다가 지우면 장바구니는 몇 잔일까요?",
+    "options": [
+     "0잔",
+     "1잔"
+    ],
+    "answer": "1잔",
+    "expect": {
+     "rows": {
+      "0잔": [
+       "장바구니 0잔",
+       "아메리카노",
+       "라떼",
+       "모카",
+       "녹차"
+      ],
+      "1잔": [
+       "장바구니 1잔",
+       "아메리카노",
+       "라떼",
+       "모카",
+       "녹차"
+      ]
+     }
+    },
+    "why": "9강에서는 잔 수가 카드에 있어서 카드가 빠질 때 같이 버려졌어요. 지금은 화면에 계속 있는 App이 가지고 있어서 남아요."
+   }
+  },
+  {
+   "set": {
+    "who": "ame"
+   },
+   "ask": "컴포넌트 함수 일곱 개가 다시 불려요. 화면에서 글자가 바뀌는 곳은 몇 군데일까요?",
+   "options": [
+    "한 군데",
+    "두 군데",
+    "일곱 군데"
+   ],
+   "answer": "한 군데",
+   "expect": {
+    "rows": {
+     "한 군데": [
+      "장바구니 1잔",
+      "아메리카노",
+      "라떼",
+      "모카",
+      "녹차"
+     ],
+     "두 군데": null,
+     "일곱 군데": null
+    }
+   },
+   "why": "함수가 돌려준 결과를 앞의 것과 견줘서 달라진 곳만 고쳐요. 여기서는 장바구니 0잔이 1잔으로 바뀐 것뿐이에요.",
+   "again": {
+    "ask": "검색 칸에 ‘모’를 넣었다가 지우면 Header도 다시 불릴까요?",
+    "options": [
+     "다시 불려요",
+     "불리지 않아요"
+    ],
+    "answer": "불리지 않아요",
+    "expect": {
+     "calls": {
+      "불리지 않아요": [
+       "MenuList",
+       "MenuCard 아메리카노",
+       "MenuCard 라떼",
+       "MenuCard 모카",
+       "MenuCard 녹차"
+      ],
+      "다시 불려요": [
+       "Header",
+       "MenuList",
+       "MenuCard 아메리카노",
+       "MenuCard 라떼",
+       "MenuCard 모카",
+       "MenuCard 녹차"
+      ]
+     }
+    },
+    "why": "검색어는 MenuList의 state예요. MenuList와 그 아래만 다시 불리고, 위에 있는 App과 옆에 있는 Header는 그대로예요."
+   }
+  }
+ ]
+}

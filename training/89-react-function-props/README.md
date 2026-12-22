@@ -23,8 +23,8 @@
 
 ## 시작하기 전에
 
-- 2강의 `~/my-cafe`(Vite, React, TypeScript)와 5강의 Tailwind 설정을 그대로 써요. VS Code에서 `my-cafe` 폴더를 열고 터미널에서 `npm run dev`를 켜 둔 채 `http://localhost:5173`을 봐요.
-- 7강의 props(`MenuCard`에 `name`, `price`, `soldOut` 넘기기), 8강의 `src/data/menu.ts`와 `menus.map`, 9강의 `useState`와 배열 state(`useState<string[]>([])`처럼 꺾쇠로 타입 적기)를 배운 것으로 써요.
+- 2강의 `~/my-cafe`(Vite, React, TypeScript)와 5강의 Tailwind 설정을 그대로 써요. VS Code에서 `my-cafe` 폴더를 열고 터미널에서 `npm run dev`를 켜 둔 채 `http://localhost:5173`을 봐요. 앞 강의 파일이 없거나 다르면 [시작 파일](./start/)을 받아 `my-cafe` 폴더에 덮어써요. `my-cafe`부터 새로 만든다면 [2강 실습 1~2번](../81-vite-react)을 하고 `npm install tailwindcss @tailwindcss/vite`를 친 다음에 덮어써요.
+- 7강의 props(`MenuCard`에 `name`, `price` 넘기기), 8강의 `src/data/menu.ts`와 `menus.map`, 품절을 알리는 `soldOut`, 9강의 `useState`와 배열 state(`useState<string[]>([])`처럼 꺾쇠로 타입 적기)를 배운 것으로 써요.
 - 자바스크립트 4강의 콜백(함수를 괄호 없이 넘기기), 자바스크립트 9강의 `addEventListener`, 자바스크립트 6강의 `find` `reduce`, 자바스크립트 5강의 `filter`, 자바스크립트 11강의 펼치기 `...`를 이어서 생각해요.
 - 파일은 저장할 때 Prettier가 정리해요(큰따옴표와 세미콜론).
 - 서버에서 메뉴를 받아 오는 `fetch`는 아직 배우지 않았어요. 메뉴는 8강처럼 `menu.ts` 파일에 적어 둔 배열을 써요.
@@ -36,7 +36,7 @@
 | 들어가기 | 1~2 | 표지, 순서 |
 | 1 · 왜 부모가 갖나요 | 3~8 | 카드마다 따로 센 잔 수, `Header`에서 `qty`를 쓰면 나는 `Cannot find name 'qty'`, 값은 아래로 부탁은 위로 가는 큰 그림, App이 `count`와 `handleAdd`를 만들어 넘기기, `MenuList`가 받은 `onAdd`를 카드에 그대로 건네기, 카드가 `onClick={onAdd}`로 붙이기 |
 | 2 · 함수를 props로 넘기기 | 9~12 | `onAdd: () => void` 읽기, 자바스크립트 4강, 9강과 같은 이름만 넘기기, `handleAdd()`로 괄호를 붙이면 나는 `Too many re-renders`, `on~`과 `handle~` 이름 약속 |
-| 3 · 값을 들고 부르기 | 13~17 | 세 카드가 같은 줄을 찍는 Console, `() => onAdd(id)`, 그릴 때와 누를 때 비교표, 한 번 누르면 일어나는 다섯 단계, 장바구니 배열과 합계 |
+| 3 · 값을 들고 부르기 | 13~17 | 세 카드가 같은 줄을 찍는 Console, `() => onAdd(id)`, 그릴 때와 누를 때 비교표, 한 번 누르면 일어나는 일곱 단계와 다시 불리는 함수, 장바구니 배열과 합계 |
 | 4 · state는 누가 갖나요 | 18~20 | 카드와 장바구니가 같이 보는 값, 어디에 둘지 묻는 두 질문과 9강 비교(검색어는 `MenuList`에 그대로), 자바스크립트 4강, 9강과 React 10강 나란히 보기 |
 | 5 · 오류와 함정 | 21~24 | 카드에서 `onClick={onAdd(id)}`, `MenuList`에서 빠뜨린 `onAdd`, `MenuCard`에 붙인 `onClick`, 타입의 빈 괄호 |
 | 6 · 실제 상황 | 25~27 | `Cart` 컴포넌트로 장바구니 목록 보여 주기, 빼기와 비우기, 7~10강을 모은 작은 카페 앱 |
@@ -58,6 +58,7 @@ App            cart · handleAdd          (state와 바꾸는 함수는 부모�
 - 가운데 컴포넌트(`MenuList`)는 받은 함수를 `onAdd={onAdd}`로 그대로 아래에 넘겨요. 이 한 줄이 빠지면 카드는 함수를 못 받아요.
 - 받는 쪽 타입에는 함수 모양을 적어요. `() => void`는 넘기는 값도 돌려주는 값도 없는 함수, `(id: number) => void`는 숫자 하나를 받는 함수예요.
 - 값 없이 알릴 때는 `onClick={onAdd}`, 번호를 들고 알릴 때는 `onClick={() => onAdd(id)}`처럼 화살표 함수로 감싸요. 감싸지 않은 `onClick={onAdd(id)}`는 그리는 동안 실행돼요.
+- 실습 2번에서 담기를 한 번 누르면 `App`부터 `Header`, `MenuList`, 카드 네 장까지 함수가 다시 불려요. 그래도 화면에서 바뀌는 곳은 `Header`의 숫자뿐이에요. 직접 해 보기에서 단계마다 볼 수 있어요.
 - 받는 쪽 이름은 `on~`(`onAdd`, `onRemove`), 넘기는 함수는 `handle~`(`handleAdd`)로 지어요. `setKeyword`처럼 set 함수를 그대로 넘겨도 돼요.
 - 자식은 state를 직접 바꾸지 않아요. 바꾸는 코드는 모두 부모에 있어서 고칠 곳이 한 군데예요.
 
@@ -74,34 +75,48 @@ npm run dev
 
 ### 2. 함수를 넘기고 부르기 (1~2파트)
 
-`src/App.tsx`에서 숫자와 바꾸는 함수를 만들고 `MenuList`에 넘겨요.
+`src/App.tsx` 맨 위에 `import { useState } from "react";`를 더하고, `App` 안의 `return` 위에 숫자와 바꾸는 함수를 만들어요.
 
 ```tsx
-import { useState } from "react";
-import Header from "./components/Header";
-import MenuList from "./components/MenuList";
-import Footer from "./components/Footer";
+const [count, setCount] = useState(0);
 
-function App() {
-  const [count, setCount] = useState(0);
-
-  function handleAdd() {
-    setCount(count + 1);
-  }
-
-  return (
-    <main className="min-h-screen bg-amber-50 p-10">
-      <Header count={count} />
-      <MenuList onAdd={handleAdd} />
-      <Footer />
-    </main>
-  );
+function handleAdd() {
+  setCount(count + 1);
 }
-
-export default App;
 ```
 
-`src/components/Header.tsx`는 `type HeaderProps = { count: number };`를 더하고 `장바구니 {count}잔`을 보여 줘요. `src/components/MenuList.tsx`는 타입에 `onAdd: () => void;`를 적고, 카드를 그리는 줄에 `onAdd={onAdd}`를 더해요.
+`return` 안에서는 두 줄을 이렇게 바꿔요. `<main>`과 `<Footer />`는 그대로 둬요.
+
+```tsx
+<Header count={count} />
+<MenuList onAdd={handleAdd} />
+```
+
+`src/components/Header.tsx`는 잔 수를 받아서 보여 줘요.
+
+```tsx
+type HeaderProps = {
+  count: number;
+};
+
+export default function Header({ count }: HeaderProps) {
+  return (
+    <header>
+      <h1 className="text-center text-4xl font-bold text-amber-900">
+        우리 카페 메뉴
+      </h1>
+      <p className="mt-2 text-center text-amber-700">
+        매일 9시부터 21시까지 열어요
+      </p>
+      <p className="mx-auto mt-6 max-w-sm rounded-xl bg-amber-900 p-4 text-center text-lg font-bold text-white">
+        장바구니 {count}잔
+      </p>
+    </header>
+  );
+}
+```
+
+`src/components/MenuList.tsx`는 타입에 `onAdd: () => void;`를 적고, 카드를 그리는 줄에 `onAdd={onAdd}`를 더해요.
 
 ```tsx
 type MenuListProps = {
@@ -111,11 +126,50 @@ type MenuListProps = {
 function MenuList({ onAdd }: MenuListProps) {
 ```
 
-`src/components/MenuCard.tsx`도 타입에 `onAdd: () => void;`를 더하고, 담기 버튼에 `onClick={onAdd}`를 붙여요. 아메리카노 담기를 두 번, 모카 담기를 한 번 누르면 위쪽 숫자가 3잔이 돼요.
+`src/components/MenuCard.tsx`는 아래처럼 바꿔요. 잔 수는 이제 `App`이 가지고 있으니 9강에서 만든 `qty`, `minus`, −와 + 버튼은 지우고 담기 버튼 하나만 둬요.
+
+```tsx
+type MenuCardProps = {
+  name: string;
+  price: number;
+  soldOut: boolean;
+  onAdd: () => void;
+};
+
+function MenuCard({ name, price, soldOut, onAdd }: MenuCardProps) {
+  return (
+    <div className="mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100">
+      <h2 className="text-2xl font-bold text-amber-900">
+        {name}
+        {soldOut && (
+          <span className="ml-2 rounded-full bg-red-100 px-3 py-1 text-sm font-bold text-red-700">
+            품절
+          </span>
+        )}
+      </h2>
+      <p className="mt-2 text-lg text-amber-700">{price}원</p>
+      {soldOut ? (
+        <p className="mt-4 font-bold text-gray-400">오늘은 품절이에요</p>
+      ) : (
+        <button
+          className="mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white"
+          onClick={onAdd}
+        >
+          담기
+        </button>
+      )}
+    </div>
+  );
+}
+
+export default MenuCard;
+```
+
+아메리카노 담기를 두 번, 모카 담기를 한 번 누르면 위쪽 숫자가 3잔이 돼요.
 
 ### 3. 번호를 들고 부르기 (3파트)
 
-`MenuList`에서 카드에 `id={m.id}`를 넘기고, `MenuList`와 `MenuCard`의 타입을 둘 다 `onAdd: (id: number) => void;`로 바꾼 뒤 카드 버튼을 `onClick={() => onAdd(id)}`로 고쳐요. `App`은 `count` 대신 장바구니 배열을 가져요.
+`MenuList.tsx`에서 카드에 `id={m.id}`를 더 넘겨요. `MenuCard.tsx`는 타입에 `id: number;`를 더하고 `{ id, name, price, soldOut, onAdd }`로 꺼내 받아요. 두 파일의 `onAdd` 타입을 `(id: number) => void`로 바꾸고, 담기 버튼은 `onClick={() => onAdd(id)}`로 고쳐요. `App`은 `count` 대신 장바구니 배열을 가져요.
 
 ```tsx
 const [cart, setCart] = useState<Menu[]>([]);
@@ -130,16 +184,21 @@ function handleAdd(id: number) {
 const total = cart.reduce((sum, m) => sum + m.price, 0);
 ```
 
-`Menu` 타입과 `menus`는 `import { menus, type Menu } from "./data/menu";`로 가져오고, `Header`에는 `count={cart.length}`를 넘겨요. 아메리카노, 모카, 녹차를 하나씩 담으면 이렇게 보여요.
+`Menu` 타입과 `menus`는 `import { menus, type Menu } from "./data/menu";`로 가져와요. 값과 타입을 한 줄에서 가져올 때는 타입 이름 앞에 `type`을 붙여요. `return` 안에서는 `Header`에 넘기는 값을 바꾸고 그 아래에 합계를 보여 줘요.
 
+```tsx
+<Header count={cart.length} />
+<p className="mt-6 text-center text-xl font-bold text-amber-900">
+  합계 {total}원
+</p>
+<MenuList onAdd={handleAdd} />
 ```
-장바구니 3잔
-합계 14800원
-```
+
+아메리카노, 모카, 녹차를 하나씩 담으면 `장바구니 3잔`과 `합계 14800원`이 보여요.
 
 ### 4. 작은 카페 앱 완성 (6파트)
 
-`src/components`에 `SearchBox.tsx`, `Cart.tsx`를 만들고, `MenuList`의 검색 칸을 `SearchBox`로 바꿔요. `menu.ts`(8강), `Footer.tsx`(6강), `Header.tsx`(2번)는 그대로 쓰고, `MenuCard.tsx`는 3번에서 고친 모양이에요. 아래는 실제로 실행한 코드예요.
+`src/components`에 `SearchBox.tsx`와 `Cart.tsx`를 만들고 `MenuList.tsx`와 `App.tsx`를 고쳐요. `Header.tsx`는 2번, `MenuCard.tsx`는 3번에서 고친 그대로 써요. 다 만든 파일은 [11강 시작 파일](../90-react-filter/start)에 있어요.
 
 `src/components/SearchBox.tsx`
 
@@ -163,47 +222,10 @@ function SearchBox({ keyword, onSearch }: SearchBoxProps) {
 export default SearchBox;
 ```
 
-`src/components/MenuList.tsx`
+`src/components/MenuList.tsx`에는 위쪽에 `import SearchBox from "./SearchBox";`를 더하고, `<input`부터 `/>`까지를 아래 한 줄로 바꿔요. `keyword` state와 `useEffect`는 그대로 둬요.
 
 ```tsx
-import { useEffect, useState } from "react";
-import MenuCard from "./MenuCard";
-import SearchBox from "./SearchBox";
-import { menus } from "../data/menu";
-
-type MenuListProps = {
-  onAdd: (id: number) => void;
-};
-
-function MenuList({ onAdd }: MenuListProps) {
-  const [keyword, setKeyword] = useState("");
-  const shown = menus.filter((m) => m.name.includes(keyword));
-
-  useEffect(() => {
-    document.title = keyword ? `${keyword} 찾는 중 - 우리 카페` : "우리 카페";
-  }, [keyword]);
-
-  return (
-    <section>
-      <SearchBox keyword={keyword} onSearch={setKeyword} />
-      {shown.length === 0 && (
-        <p className="mt-4 text-center text-amber-700">찾는 메뉴가 없어요</p>
-      )}
-      {shown.map((m) => (
-        <MenuCard
-          key={m.id}
-          id={m.id}
-          name={m.name}
-          price={m.price}
-          soldOut={m.soldOut}
-          onAdd={onAdd}
-        />
-      ))}
-    </section>
-  );
-}
-
-export default MenuList;
+<SearchBox keyword={keyword} onSearch={setKeyword} />
 ```
 
 `src/components/Cart.tsx`
@@ -309,7 +331,7 @@ function App() {
 export default App;
 ```
 
-아메리카노를 두 번, 모카를 한 번 담고 검색 칸에 `라`를 치면 메뉴는 라떼만 남고 장바구니는 그대로예요. 검색어는 `MenuList` 안의 state라서 `App`의 장바구니와 따로 움직여요.
+아메리카노를 두 번, 모카를 한 번 담고 검색 칸에 `라`를 치면 메뉴는 라떼만 남고 장바구니는 그대로예요. 검색어는 `MenuList` 안의 state라서 `App`의 장바구니와 따로 움직여요. 검색 칸을 비워도 3잔이에요. 9강에서는 이렇게 검색했다 지우면 아메리카노가 0잔으로 돌아갔어요. 그때는 잔 수가 카드 안에 있어서 카드가 화면에서 빠질 때 같이 버려졌고, 지금은 `App`에 있어서 남아요.
 
 ```
 장바구니 3잔
@@ -322,12 +344,8 @@ export default App;
 
 | 명령 | 하는 일 |
 | --- | --- |
-| `npm run dev` | 개발 서버를 켜고 `http://localhost:5173`에서 화면을 봐요 |
 | `onAdd={handleAdd}` | 부모가 만든 함수를 괄호 없이 props로 넘겨요 |
-| `onAdd={onAdd}` | 가운데 컴포넌트가 받은 함수를 그대로 아래로 넘겨요 |
-| `onAdd: () => void;` | 값 없이 부르는 함수를 받는다고 타입에 적어요 |
 | `onAdd: (id: number) => void;` | 숫자 하나를 넣어 부르는 함수를 받는다고 적어요 |
-| `onClick={onAdd}` | 누르면 받은 함수를 값 없이 불러요 |
 | `onClick={() => onAdd(id)}` | 누르면 번호를 넣어 불러요 |
 | `onSearch={setKeyword}` | set 함수를 그대로 넘겨요 |
 
@@ -348,30 +366,24 @@ export default App;
 <summary>파일 구조와 다시 만드는 법</summary>
 
 ```
-slides/
-  deck.json        슬라이드 순서와 파트 구분
-  *.html           한 장에 한 파일 (1920×1080, 발표자 노트는 <aside>)
+slides/            한 장에 한 파일과 순서(deck.json)
 tools/
   pages.py         단계마다 my-cafe의 src 파일을 만들어요 (tools/pages/)
   demo.js          단계마다 Prettier, tsc, Vite 개발 서버, Chromium을 실제로 돌려 결과를 tools/out/에 저장해요
   base.py          편집기, 브라우저, Console, VS Code 밑줄 메시지 그림
   gen.py           장 생성 (slides.py, slides2.py를 차례로 실행)
-react-function-props-slides.html   배포용 HTML
-react-function-props-slides.pdf    슬라이드 PDF
+start/             실습을 시작할 때의 my-cafe 파일 (9강 끝)
 ```
 
-- 화면 캡처, Console, VS Code 빨간 밑줄 메시지는 모두 `demo.js`가 실제로 실행한 값이에요. Node.js v26.14.0, Vite 8.4.1, React 19.3.1, TypeScript 7.0.2, Tailwind CSS 4.3.5, Prettier 3.8.1, Chromium 158을 썼어요.
-- 프로젝트는 `/Users/haneul/my-cafe`에 두고 실행했어요. VS Code 창 모양은 그림으로 그렸어요.
+- 화면 캡처, Console, VS Code 빨간 밑줄 메시지는 모두 `demo.js`가 실제로 실행한 값이에요. Node.js v26.14.0, Vite 8.4.1, React 19.3.1, TypeScript 7.0.2, Tailwind CSS 4.3.5, Prettier 3.8.1, Chromium 158을 썼고, 프로젝트는 `/Users/haneul/my-cafe`에 뒀어요. VS Code 창 모양은 그림이에요.
 - `onClick={onAdd(id)}` 장의 Console 줄 수는 페이지를 연 뒤 2초 남짓 동안 찍힌 수라서 실행할 때마다 달라요.
-- 이 덱은 7강 `MenuCard`(name, price, soldOut), 8강 `menu.ts`, 9강의 끝 코드(`Header`, `MenuList`에 검색어 state, `Footer`, 카드 안 `qty` state)를 그대로 이어 써요. 9강의 끝 코드가 바뀌면 `tools/pages.py`의 카드와 MenuList를 같이 고쳐요.
+- 이 덱은 7강 `MenuCard`(name, price), 8강 `menu.ts`와 `soldOut`, 9강의 끝 코드(`Header`, `MenuList`에 검색어 state, `Footer`, 카드 안 `qty` state)를 그대로 이어 써요. 9강의 끝 코드가 바뀌면 `tools/pages.py`의 카드와 MenuList를 같이 고쳐요.
+- 덱 HTML과 PDF는 [덱 만들기 흐름](../DECK-GUIDE.md)대로 만들어요.
 
 ```bash
 python3 tools/pages.py
 node tools/demo.js
 python3 tools/gen.py slides
-node ../tools/check.js slides shots
-node ../tools/build_player.js slides react-function-props-slides.html
-node ../tools/export.js slides react-function-props-slides.pdf
 ```
 
 </details>
