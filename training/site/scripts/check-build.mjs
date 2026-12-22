@@ -110,11 +110,8 @@ for (const { dir } of cur.chapters) {
 const experiments = JSON.parse(fs.readFileSync(path.join(SITE, "content/experiments.json"), "utf8"));
 // 새 장면으로 옮긴 수업은 content/experiments/<폴더>.json에 따로 있어요. 슬라이드 쪽 번호는 slide에 적어요.
 const tryDir = path.join(SITE, "content/experiments");
-// 번외 장면은 content/experiments/extras/<주제>.json에 있어요. recorded/는 장면이 읽는 기록이라 빼요.
-const tryFiles = !fs.existsSync(tryDir) ? [] : fs.readdirSync(tryDir).concat(
-  fs.existsSync(path.join(tryDir, "extras")) ? fs.readdirSync(path.join(tryDir, "extras")).map(f => "extras/" + f) : []);
-for (const file of tryFiles) {
-  if (!file.endsWith(".json")) continue;
+for (const file of fs.existsSync(tryDir) ? fs.readdirSync(tryDir, { recursive: true }) : []) { // 번외는 extras/주제.json이에요.
+  if (!file.endsWith(".json") || file.startsWith("recorded" + path.sep)) continue;
   const data = JSON.parse(fs.readFileSync(path.join(tryDir, file), "utf8"));
   experiments[file.replace(/\.json$/, "")] = { page: (data.scenes?.[0] ?? data).slide };
 }
