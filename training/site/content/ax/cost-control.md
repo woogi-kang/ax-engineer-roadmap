@@ -303,7 +303,7 @@ for requests in (500, 1000, 2000, 3000):
 
 - [운영: 완료 업무당 총비용과 비용 한도](/roadmap/production-operations/)
 - [에이전트 시스템: 반복·비용·시간 한도](/roadmap/agent-systems/)
-- [OpenTelemetry GenAI Semantic Conventions](https://opentelemetry.io/docs/specs/semconv/gen-ai/)
+- [OpenTelemetry GenAI Semantic Conventions](https://github.com/open-telemetry/semantic-conventions-genai)
 - [Anthropic 프롬프트 캐싱](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
 - [OpenAI 프롬프트 캐싱](https://developers.openai.com/api/docs/guides/prompt-caching)
 - [Anthropic 스트리밍](https://platform.claude.com/docs/en/build-with-claude/streaming)

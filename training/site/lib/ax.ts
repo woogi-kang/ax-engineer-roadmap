@@ -8,7 +8,7 @@ export const projects = [
 export const advanced = [
   {slug: "start", title: "팀 지침과 스킬로 반품 초안 만들기", summary: "같은 업무 규칙을 Claude Code, Codex, Gemini 환경에 적용해요."},
   {slug: "workflow", title: "승인 절차와 도구 호출 훅 설계하기", summary: "초안을 만든 에이전트가 바로 발송하지 못하게 해요."},
-  {slug: "security", title: "데이터 전송 범위와 도구 권한 나누기", summary: "문의 내용과 도구에 따라 어디까지 허용할지 결정해요."},
+  {slug: "security", title: "데이터 전송 범위와 도구 권한 나누기", summary: "접수할 때 붙은 분류와 도구에 따라 어디까지 허용할지 정해요."},
   {slug: "operations", title: "오안내를 측정하고 이전 버전으로 복구하기", summary: "잘못된 안내를 찾아내고 자동화를 중단하는 기준을 세워요."},
 ] as const;
 

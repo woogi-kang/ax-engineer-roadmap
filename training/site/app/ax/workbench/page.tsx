@@ -99,10 +99,11 @@ export default function WorkbenchPage() {
         </p>
         <ol>
           <li>
-            <strong>준비해요.</strong> 저장소를 받고 가상 환경을 만드는 방법은 <Link href="/ax/setup/">실습 환경 준비</Link> 2절에 있어요. 마쳤다면 저장소 폴더(<code>ax-engineer-roadmap</code>)에서 가상 환경을 켜고 패키지를 설치해요. Windows PowerShell에서는 첫 줄 대신 <code>.venv\Scripts\Activate.ps1</code>을 쳐요.
+            <strong>준비해요.</strong> 저장소를 받고 가상 환경을 만드는 방법은 <Link href="/ax/setup/">실습 환경 준비</Link> 2절에 있어요. 마쳤다면 <code>labs</code> 폴더에서 가상 환경을 켜고 패키지를 설치한 다음, 저장소 맨 위 폴더로 나와요. Windows PowerShell에서는 첫 줄 대신 <code>.venv\Scripts\Activate.ps1</code>을 쳐요. uv 없이 준비했다면 둘째 줄을 <code>python -m pip install fastapi uvicorn httpx</code>로 바꿔요.
             <pre className="ax-code-cmd">
               <code>{`source .venv/bin/activate
-python -m pip install pytest fastapi uvicorn httpx`}</code>
+uv pip install fastapi uvicorn httpx
+cd ..`}</code>
             </pre>
           </li>
           <li>
