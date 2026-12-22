@@ -192,6 +192,7 @@ o.append(t.mark(2, None, "eval_count=53", TOK))
 o.append(t.mark(3, None, "total_duration=23362810980", TIME))
 o.append(t.mark(4, None, "done_reason='stop'", SET))
 o.append(caption(200 + t.h + 50, "한 줄로 길게 찍혀요. 필요한 값은 점(.)과 이름으로 하나씩 꺼내요.", 5))
+o.append(p(f"position:absolute;left:96px;top:{200 + t.h + 120}px;width:1728px;font-size:28px;color:{GRAY}", "다 봤으면 마지막 줄을 print(response.message.content)로 되돌려요."))
 d.save("whole", o, "마지막 줄을 print(response)로 바꿔서 돌려받은 객체를 통째로 찍었어요. 청록색 content가 답 글자이고, message라는 칸 안에 들어 있어요. 파란색 prompt_eval_count는 읽은 토큰, eval_count는 쓴 토큰이에요. total_duration은 걸린 시간이에요. 23362810980은 23초를 나노초로 적은 거예요. 이 실행은 다른 작업과 서버를 같이 써서 평소보다 오래 걸렸어요. done_reason의 stop은 모델이 스스로 답을 끝냈다는 뜻이고, 5파트에서 다른 값을 봐요. 1강의 curl에서 받은 JSON과 같은 칸들이에요. 실제로는 한 줄인데 읽기 좋게 칸 사이에서 줄을 나눴어요." + RUNN, part=("p4", "응답 꺼내기"))
 
 PEEK = MAIN.replace("print(response.message.content)", 'print(response.prompt_eval_count, response.eval_count)\nprint(response.total_duration / 1_000_000_000, "초")')
