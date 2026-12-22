@@ -147,6 +147,16 @@ git ls-files --eol
 
 `git status`에는 새 `.gitattributes`와 `modified: notice.md`가 보여요. 글자는 그대로고 줄 끝만 바뀌었어요. 커밋한 뒤에는 모든 줄이 `i/lf`예요.
 
+`notice.md`의 `w/crlf`는 그대로예요. 저장소는 LF가 됐지만 내 폴더의 파일은 git이 다시 꺼낼 때 바뀌어요. 지우고 다시 꺼내면 바로 맞춰져요.
+
+```bash
+rm notice.md
+git restore notice.md
+git ls-files --eol
+```
+
+이제 `notice.md`도 `w/lf`예요.
+
 팀 레포에는 한 명만 `~/practice/team-intro`에서 `git pull origin main`을 하고 위 명령을 친 뒤 `git push origin main`으로 올려요. 나머지 팀원은 pull만 하면 돼요. 줄 끝만 바꾼 커밋이라 다른 작업과 섞지 않아요.
 
 ### 3. 파일 이름 대소문자 바꾸기
@@ -240,8 +250,8 @@ git ls-files -s setup.sh
 | 메시지 | 원인과 해결 |
 | --- | --- |
 | `git diff --stat`에 `README.md \| 10 +++++-----`처럼 모든 줄이 바뀜 | Windows 편집기가 줄마다 CR을 넣었어요. `core.autocrlf`를 맞추고 레포에 `.gitattributes`를 둬요 (슬라이드 3–5, 8쪽) |
-| `warning: in the working copy of 'lee.md', LF will be replaced by CRLF the next time Git touches it` | 오류가 아니에요. add는 끝났고 저장소에는 LF로 들어가요. 다음 checkout 때 CRLF로 바꾸겠다는 알림이에요 (6쪽) |
-| `warning: in the working copy of 'menu.txt', CRLF will be replaced by LF the next time Git touches it` | 위와 같은 알림이에요. CRLF 파일을 저장소에는 LF로 넣어요 |
+| `warning: in the working copy of 'lee.md', LF will be replaced by CRLF the next time Git touches it` | 오류가 아니에요. add는 끝났고 저장소에는 LF로 들어가요. 이 파일을 다음에 꺼낼 때 CRLF로 바꾸겠다는 알림이에요 (6쪽) |
+| `warning: in the working copy of 'menu.txt', CRLF will be replaced by LF the next time Git touches it` | 위와 같은 알림이에요. CRLF 파일을 저장소에는 LF로 넣어요. `.gitattributes`가 있어도 떠요. VS Code에서 파일을 LF로 저장하면 안 떠요 (7쪽) |
 | `Error: Module not found: Can't resolve '@/components/menu'` | 레포에는 `Menu.tsx`, 코드는 `menu`를 찾아요. 내 폴더에서만 빌드된다면 `git ls-files`로 레포의 이름을 보고 `git mv`로 맞춰요 (12–13쪽) |
 | `git status`에 이름 바꾼 파일이 안 보여요 | 대소문자만 바꿨어요. `git mv`로 다시 바꿔요 |
 | `bash: ./setup.sh: Permission denied` (Mac zsh는 `zsh: permission denied: ./setup.sh`) | 실행 권한 없이 올라갔어요. Mac은 `chmod +x setup.sh`와 `git add setup.sh`, Windows는 `git update-index --chmod=+x setup.sh`를 친 뒤 커밋해요. 급하면 `bash setup.sh` (15쪽) |
