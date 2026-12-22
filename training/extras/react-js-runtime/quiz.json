@@ -1,0 +1,300 @@
+{
+ "parts": [
+  {
+   "part": "콜 스택",
+   "questions": [
+    {
+     "id": "s1",
+     "q": "`합계`를 찍는 순간 콜 스택에 쌓여 있는 칸은 아래에서부터 무엇일까요? `console.log`는 빼고 세요.",
+     "code": "function addTax(price) {\n  return price + price / 10;\n}\nfunction total(price) {\n  const sum = addTax(price);\n  console.log(\"합계\", sum);\n}\nfunction print() {\n  console.log(\"영수증\");\n  total(1000);\n}\nprint();",
+     "choices": [
+      "`main.js`, `print`, `total`, `addTax`",
+      "`total`",
+      "`main.js`, `print`, `total`"
+     ],
+     "answer": 2,
+     "notes": [
+      "`addTax`는 값을 돌려주고 이미 끝났어요. 끝난 함수의 칸은 바로 빠져요.",
+      "`total`이 끝나면 돌아갈 `print`와 `main.js`가 아래에 남아 있어요.",
+      ""
+     ],
+     "explain": "`print`가 `total`을 불렀고 둘 다 아직 끝나지 않았어요. `addTax`는 윗줄에서 불려 끝났으니 스택에 없어요.",
+     "page": 7
+    },
+    {
+     "id": "s2",
+     "q": "`checkStock`을 부른 줄을 찾아 고치려고 해요. `main.js`의 몇 번째 줄을 열어야 할까요?",
+     "code": "Error: 재고가 없어요\n    at checkStock (/Users/haneul/js-basics/main.js:3:11)\n    at addToCart (/Users/haneul/js-basics/main.js:7:3)\n    at Object.<anonymous> (/Users/haneul/js-basics/main.js:10:1)",
+     "choices": [
+      "3번째 줄",
+      "7번째 줄",
+      "10번째 줄"
+     ],
+     "answer": 1,
+     "notes": [
+      "`checkStock` 안에서 `throw`한 줄이에요. 부른 곳은 그 아래 칸이에요.",
+      "",
+      "`addToCart`를 부른 줄이에요. 한 칸 더 아래예요."
+     ],
+     "explain": "at 줄은 위 칸을 아래 칸이 불렀다고 읽어요. `checkStock` 바로 아래가 `addToCart`이고, 거기 적힌 7번째 줄에서 `checkStock`을 불렀어요.",
+     "page": 8
+    },
+    {
+     "id": "s3",
+     "q": "Console에 찍히는 글자는 무엇일까요?",
+     "code": "function pay() {\n  throw new Error(\"카드 오류\");\n}\nfunction order() {\n  try {\n    pay();\n    console.log(\"A\");\n  } catch (error) {\n    console.log(\"B\");\n  }\n  console.log(\"C\");\n}\n\ntry {\n  order();\n  console.log(\"D\");\n} catch (error) {\n  console.log(\"E\");\n}",
+     "choices": [
+      "`B`, `C`, `D`",
+      "`B`, `E`",
+      "`B`, `C`, `E`"
+     ],
+     "answer": 0,
+     "notes": [
+      "",
+      "`order` 안의 `catch`가 받으면 오류는 거기서 끝나요. 바깥 `catch`까지 내려가지 않아요.",
+      "`catch`가 받은 오류는 사라져요. `order`가 무사히 끝났으니 `D`로 이어져요."
+     ],
+     "explain": "`pay`에는 try가 없어서 칸이 빠지고, 아래 `order`의 `catch`가 받아 `B`를 찍어요. 그다음 줄 `C`, 돌아와서 `D`예요.",
+     "page": 9
+    }
+   ]
+  },
+  {
+   "part": "이벤트 루프와 태스크 큐",
+   "questions": [
+    {
+     "id": "l1",
+     "q": "반복문이 200ms 동안 스택을 붙잡고 있어요. 찍히는 순서는 무엇일까요?",
+     "code": "const start = Date.now();\nsetTimeout(() => console.log(\"A\"), 100);\nsetTimeout(() => console.log(\"B\"), 0);\nwhile (Date.now() - start < 200) {}\nconsole.log(\"C\");",
+     "choices": [
+      "`B`, `A`, `C`",
+      "`A`, `B`, `C`",
+      "`C`, `B`, `A`"
+     ],
+     "answer": 2,
+     "notes": [
+      "반복하는 동안 두 타이머가 다 됐지만 스택이 비지 않아서 `C`보다 먼저 나오지 못해요.",
+      "적은 순서가 아니라 다 된 순서로 줄을 서요. 게다가 `C`가 끝나야 줄에서 나와요.",
+      ""
+     ],
+     "explain": "동기 코드인 `C`가 먼저예요. 두 콜백은 그동안 다 된 순서대로 줄을 섰어요. 0ms인 `B`가 앞, 100ms인 `A`가 뒤예요.",
+     "page": 12
+    },
+    {
+     "id": "l2",
+     "q": "타이머에 300ms를 적었어요. `타이머` 글자는 시작하고 얼마쯤 뒤에 찍힐까요?",
+     "code": "const start = Date.now();\nsetTimeout(() => console.log(\"타이머\"), 300);\nwhile (Date.now() - start < 1000) {}",
+     "choices": [
+      "300ms쯤 뒤",
+      "1000ms쯤 뒤",
+      "1300ms쯤 뒤"
+     ],
+     "answer": 1,
+     "notes": [
+      "그때 콜백은 줄에 서기만 해요. 스택에는 아직 반복문이 있어요.",
+      "",
+      "타이머는 반복문과 상관없이 밖에서 시간을 재요. 반복이 끝난 뒤부터 다시 재지 않아요."
+     ],
+     "explain": "300ms는 줄에 서는 때예요. 반복문이 1000ms에 끝나 스택이 비면 바로 꺼내서 실행해요.",
+     "page": 13
+    },
+    {
+     "id": "l3",
+     "q": "버튼을 누르면 화면의 `msg` 글자는 어떻게 보일까요?",
+     "code": "button.addEventListener(\"click\", () => {\n  msg.textContent = \"계산 중\";\n  const start = Date.now();\n  while (Date.now() - start < 3000) {}\n  msg.textContent = \"끝\";\n});",
+     "choices": [
+      "3초 동안 그대로 있다가 `끝`으로 바뀌어요",
+      "`계산 중`이 3초 보이고 `끝`으로 바뀌어요",
+      "바로 `끝`으로 바뀌고 3초 동안 멈춰요"
+     ],
+     "answer": 0,
+     "notes": [
+      "",
+      "글자는 바꿨지만 브라우저가 그릴 틈이 없어요. 이 함수가 끝나야 스택이 비어요.",
+      "`끝`을 적는 줄은 반복문이 끝난 다음에야 실행돼요."
+     ],
+     "explain": "클릭 함수 하나가 3초 동안 스택을 붙잡아요. 화면은 이 함수가 끝난 뒤에 그려지고, 그때 글자는 이미 `끝`이에요.",
+     "page": 14
+    }
+   ]
+  },
+  {
+   "part": "마이크로태스크와 Promise",
+   "questions": [
+    {
+     "id": "m1",
+     "q": "`then` 안에서 타이머를 하나 더 맡겨요. 찍히는 순서는 무엇일까요?",
+     "code": "setTimeout(() => console.log(\"A\"), 0);\nPromise.resolve().then(() => {\n  console.log(\"B\");\n  setTimeout(() => console.log(\"C\"), 0);\n});\nPromise.resolve().then(() => console.log(\"D\"));\nconsole.log(\"E\");",
+     "choices": [
+      "`E`, `B`, `D`, `A`, `C`",
+      "`E`, `B`, `C`, `D`, `A`",
+      "`E`, `A`, `B`, `D`, `C`"
+     ],
+     "answer": 0,
+     "notes": [
+      "",
+      "`C`는 `B` 안에서 맡겼지만 `setTimeout`이라 태스크 큐의 맨 뒤에 서요.",
+      "태스크를 먼저 꺼냈어요. 스택이 비면 마이크로태스크 큐부터 비워요."
+     ],
+     "explain": "동기 코드 `E`, 마이크로태스크 `B`와 `D`, 태스크 `A`와 `C` 순서예요. `C`는 `B`를 실행할 때 맡겨서 `A`보다 뒤에 섰어요.",
+     "page": 16
+    },
+    {
+     "id": "m2",
+     "q": "타이머 콜백 안에서 `then`을 불러요. 찍히는 순서는 무엇일까요?",
+     "code": "setTimeout(() => {\n  console.log(\"1\");\n  Promise.resolve().then(() => console.log(\"2\"));\n}, 0);\nsetTimeout(() => console.log(\"3\"), 0);",
+     "choices": [
+      "`1`, `3`, `2`",
+      "`2`, `1`, `3`",
+      "`1`, `2`, `3`"
+     ],
+     "answer": 2,
+     "notes": [
+      "태스크 둘을 이어서 꺼냈어요. 태스크는 하나만 꺼내고 마이크로태스크 큐를 다시 봐요.",
+      "`2`는 첫 콜백이 실행돼야 줄을 서요. 처음에는 마이크로태스크 큐가 비어 있어요.",
+      ""
+     ],
+     "explain": "첫 태스크가 `1`을 찍고 `2`를 마이크로태스크 큐에 세워요. 다음 태스크로 가기 전에 그 큐를 비우니 `2`가 `3`보다 먼저예요.",
+     "page": 19
+    },
+    {
+     "id": "m3",
+     "q": "`new Promise`에 넘긴 함수 안에서도 글자를 찍어요. 찍히는 순서는 무엇일까요?",
+     "code": "const bell = new Promise((resolve) => {\n  console.log(\"A\");\n  resolve(\"라떼\");\n  console.log(\"B\");\n});\nbell.then((drink) => console.log(drink));\nconsole.log(\"C\");",
+     "choices": [
+      "`C`, `A`, `B`, `라떼`",
+      "`A`, `B`, `C`, `라떼`",
+      "`A`, `라떼`, `B`, `C`"
+     ],
+     "answer": 1,
+     "notes": [
+      "`new Promise`에 넘긴 함수가 나중에 실행된다고 봤어요. 그 함수는 지금 바로 실행돼요.",
+      "",
+      "`resolve`는 `then`의 함수를 부르지 않고 줄만 세워요. 스택이 비어야 실행돼요."
+     ],
+     "explain": "`new Promise`에 넘긴 함수는 동기 코드라 `A`, `B`를 바로 찍어요. `then`에 넘긴 함수만 마이크로태스크 큐에 서서 `C` 뒤에 나와요.",
+     "page": 18
+    }
+   ]
+  },
+  {
+   "part": "async와 await가 하는 일",
+   "questions": [
+    {
+     "id": "a1",
+     "q": "같은 `async` 함수를 두 번 이어서 불러요. 찍히는 순서는 무엇일까요?",
+     "code": "async function make(name) {\n  console.log(name, \"시작\");\n  await Promise.resolve();\n  console.log(name, \"끝\");\n}\n\nmake(\"라떼\");\nmake(\"모카\");\nconsole.log(\"접수\");",
+     "choices": [
+      "`라떼 시작`, `라떼 끝`, `모카 시작`, `모카 끝`, `접수`",
+      "`접수`, `라떼 시작`, `모카 시작`, `라떼 끝`, `모카 끝`",
+      "`라떼 시작`, `모카 시작`, `접수`, `라떼 끝`, `모카 끝`"
+     ],
+     "answer": 2,
+     "notes": [
+      "`await`가 다음 `make`까지 멈춘다고 봤어요. 멈추는 것은 그 함수의 뒷부분뿐이에요.",
+      "`async` 함수도 첫 `await` 전까지는 부른 자리에서 바로 실행돼요.",
+      ""
+     ],
+     "explain": "두 함수의 앞부분이 차례로 실행되고 `접수`가 찍혀요. 뒷부분 둘은 마이크로태스크 큐에 선 차례대로 나와요.",
+     "page": 21
+    },
+    {
+     "id": "a2",
+     "q": "`submit`을 부르면 Console에 어떤 일이 일어날까요?",
+     "code": "async function save() {\n  throw new Error(\"저장 실패\");\n}\n\nasync function submit() {\n  try {\n    save();\n    console.log(\"A\");\n  } catch (error) {\n    console.log(\"B\");\n  }\n  console.log(\"C\");\n}",
+     "choices": [
+      "`B`, `C`가 찍혀요",
+      "`A`, `C` 뒤에 오류가 남아요",
+      "`B`를 찍고 거기서 멈춰요"
+     ],
+     "answer": 1,
+     "notes": [
+      "`submit`이 `async`여도 `save()` 앞에 `await`가 없으면 try는 오류를 받지 못해요.",
+      "",
+      "`catch`가 불리지 않아요. `save`가 돌려준 것은 오류가 아니라 거부된 Promise예요."
+     ],
+     "explain": "`save()`는 거부된 Promise를 돌려주고, try는 기다리지 않고 `A`로 넘어가요. `await save()`로 바꾸면 `B`, `C`가 찍혀요.",
+     "page": 23
+    },
+    {
+     "id": "a3",
+     "q": "메뉴는 세 개예요. 무엇이 찍힐까요?",
+     "code": "async function loadMenus() {\n  return [\"아메리카노\", \"라떼\", \"모카\"];\n}\n\nconst menus = loadMenus();\nconsole.log(menus.length);",
+     "choices": [
+      "`undefined`",
+      "`3`",
+      "`0`",
+      "`TypeError`"
+     ],
+     "answer": 0,
+     "notes": [
+      "",
+      "`loadMenus()`가 배열을 바로 돌려준다고 봤어요. `await`를 붙여야 배열이 나와요.",
+      "빈 배열이 먼저 오는 것이 아니에요. 돌려받은 것은 배열이 아닌 Promise예요.",
+      "없는 속성을 읽는 것은 오류가 아니에요. 그래서 더 찾기 어려워요."
+     ],
+     "explain": "`async` 함수는 늘 Promise를 돌려줘요. Promise에는 `length`가 없어서 오류 없이 `undefined`가 나와요. `const menus = await loadMenus();`로 고쳐요.",
+     "page": 20
+    }
+   ]
+  },
+  {
+   "part": "함정과 실제 상황",
+   "questions": [
+    {
+     "id": "x1",
+     "q": "`await`가 0ms 타이머를 기다려요. 찍히는 순서는 무엇일까요?",
+     "code": "console.log(\"A\");\nsetTimeout(() => console.log(\"B\"), 0);\n\nasync function run() {\n  console.log(\"C\");\n  await new Promise((resolve) => setTimeout(resolve, 0));\n  console.log(\"D\");\n}\n\nrun().then(() => console.log(\"E\"));\nconsole.log(\"F\");",
+     "choices": [
+      "`A`, `C`, `F`, `D`, `E`, `B`",
+      "`A`, `F`, `C`, `B`, `D`, `E`",
+      "`A`, `C`, `F`, `B`, `D`, `E`"
+     ],
+     "answer": 2,
+     "notes": [
+      "`await` 다음 줄이 바로 마이크로태스크로 섰다고 봤어요. 기다리는 것이 타이머라서 그 타이머가 먼저 다 돼야 해요.",
+      "`run()`은 첫 `await` 전까지 바로 실행돼요. `C`가 `F`보다 먼저예요.",
+      ""
+     ],
+     "explain": "동기 코드는 `A`, `C`, `F`예요. 태스크 큐에는 `B`의 타이머와 `run`이 기다리는 타이머가 차례로 서요. `B` 다음 타이머가 `resolve`를 부르면 `D`, 이어서 `E`가 나와요.",
+     "page": 27
+    },
+    {
+     "id": "x2",
+     "q": "무거운 계산을 `await` 뒤로 옮겼어요. 찍히는 순서는 무엇일까요?",
+     "code": "const start = Date.now();\n\nasync function heavy() {\n  await Promise.resolve();\n  while (Date.now() - start < 1000) {}\n  console.log(\"A\");\n}\n\nsetTimeout(() => console.log(\"B\"), 100);\nheavy();\nconsole.log(\"C\");",
+     "choices": [
+      "`C`, `A`, `B`",
+      "`C`, `B`, `A`",
+      "`A`, `C`, `B`"
+     ],
+     "answer": 0,
+     "notes": [
+      "",
+      "`await` 뒤로 옮기면 계산이 다른 곳에서 돈다고 봤어요. 뒷부분도 같은 스택에서 돌아서 100ms 타이머가 기다려요.",
+      "`await`를 만나면 함수가 스택을 떠나요. 그사이 `C`가 먼저 찍혀요."
+     ],
+     "explain": "`C`를 찍고 나면 뒷부분이 마이크로태스크로 올라와 1초 동안 스택을 붙잡아요. 타이머는 100ms에 다 됐지만 `A` 다음에야 실행돼요.",
+     "page": 26
+    },
+    {
+     "id": "x3",
+     "q": "카페 앱에서 다시 시도를 눌렀는데 서버의 답이 3초 뒤에 와요. 그사이 검색창에 글자를 치면 어떻게 될까요?",
+     "choices": [
+      "답이 올 때까지 멈췄다가 한꺼번에 나와요",
+      "답을 기다리는 동안에도 바로 쳐져요",
+      "글자를 치는 순간 서버의 답을 버려요"
+     ],
+     "answer": 1,
+     "notes": [
+      "그것은 무거운 계산이 스택을 붙잡았을 때예요. 답을 기다리는 일은 브라우저가 맡아요.",
+      "",
+      "맡긴 요청은 그대로 기다려요. 답이 오면 `loadMenus` 뒷부분이 이어서 실행돼요."
+     ],
+     "explain": "`await`에서 `loadMenus`가 스택을 떠나 스택이 비어 있어요. 그래서 글자 치기 이벤트를 바로 꺼내 실행해요.",
+     "page": 28
+    }
+   ]
+  }
+ ]
+}

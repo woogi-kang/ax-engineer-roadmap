@@ -499,7 +499,7 @@
      "summary": "버튼 한 번에 일어나는 계기, 렌더, 커밋, effect. 가상 DOM과 재조정, key의 원리, state 스냅샷과 batching, 훅이 순서에 의존하는 이유, effect는 바깥과 맞추는 일",
      "slides": "react-internals-slides.html"},
     {"dir": "react-js-runtime", "title": "JavaScript 런타임과 비동기의 원리", "related": ["78-js-async", "93-react-loading-error"],
-     "summary": "콜 스택, 기다림을 맡는 브라우저와 Node, 태스크 큐와 마이크로태스크 큐, 이벤트 루프 한 바퀴, Promise와 async/await가 하는 일, async 함수 밖의 try가 catch를 못 하는 이유",
+     "summary": "콜 스택, 기다림을 맡는 브라우저와 Node, 태스크 큐와 마이크로태스크 큐, 이벤트 루프 한 바퀴, Promise와 async/await가 하는 일, await 없이 부르면 밖의 try가 catch를 못 하는 이유",
      "slides": "react-js-runtime-slides.html"}
   ],
   "projects": [

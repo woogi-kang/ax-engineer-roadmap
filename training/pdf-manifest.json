@@ -390,16 +390,16 @@
     "htmlSha256": "1f031e4c317e3a5144b7b105a897f836e0c5dec0e1b134bbd45038d9648662af"
   },
   "extras/react-how-web-works/react-how-web-works-slides.pdf": {
-    "htmlSha256": "41b81ae8a0d88c92e3adfb979bdc30b43b3f3b65b008cfa5796955a889059eba"
+    "htmlSha256": "3b350d90f4b98c22c47b0b0c3e65010ab98c6d9a1870df5f14cfe68d368713ba"
   },
   "extras/react-why/react-why-slides.pdf": {
-    "htmlSha256": "86c2e6ccde7f0a87b42d0f907300f015e10238b443511611c1e699c729b908ab"
+    "htmlSha256": "ca72c5dd9cdeecd681131948ddf431de270f632e8bc69ecfbb618b29cce2ae99"
   },
   "extras/react-internals/react-internals-slides.pdf": {
-    "htmlSha256": "963963876348b249fd7092429388a885f9a62b34c449f0b553aa382ae7ce69cd"
+    "htmlSha256": "5a88d34c82dced8c092e63609cf6c8f1ff2488e820fa1e207ee3fa7fd171384c"
   },
   "extras/react-js-runtime/react-js-runtime-slides.pdf": {
-    "htmlSha256": "693c438e61a3eada55357f5bbbd4e82edfbf5d305857fa51a867dead1b9b3159"
+    "htmlSha256": "d4bca6b2e09bfee0eb1a6ed796b2c3c62c123ec20a67997da5196fdbc8771fa5"
   },
   "138-llm-how-it-works/llm-how-it-works-slides.pdf": {
     "htmlSha256": "757e5707172f6ef9d7fe47d33a49c6938d410486942652d5784e7b866dc55808"

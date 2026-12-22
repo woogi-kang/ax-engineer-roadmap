@@ -350,12 +350,12 @@ o.append(arrow(1428, 290 + hs1 / 2 + 14, 1466, 290 + hs1 / 2 + 14, GRAY, 1, 5, 1
 hs2, s2 = shot(1474, 290, 350, "type-2", 76, rise(1), w_css=200)
 o.append(s2)
 sy = 290 + 14
-o.append(box(3, 1474 + 14 + 8 * SC - 5, sy + 30 * SC - 5, 185 * SC + 10, 21 * SC + 4, RED, 4, 6))
-o.append(box(2, 1474 + 14 + 8 * SC - 5, sy + 51 * SC + 1, 185 * SC + 10, 21 * SC + 4, GR, 4, 6))
-o.append(tag(1070, 290 + hs1 + 80, f'아래 칸(규칙 1): "{T2[1]}" 그대로', GR, 2, 28, lead=False))
-o.append(tag(1070, 290 + hs1 + 140, f'위 칸(규칙 2): 비었어요 (예전 input은 지워졌어요)', RED, 3, 28, lead=False))
+o.append(box(2, 1474 + 14 + 8 * SC - 5, sy + 29 * SC - 5, 153 * SC + 10, 21 * SC + 4, GR, 4, 6))
+o.append(box(3, 1474 + 14 + 8 * SC - 5, sy + 50 * SC + 1, 153 * SC + 10, 21 * SC + 4, RED, 4, 6))
+o.append(tag(1070, 290 + hs1 + 80, f'위 칸(규칙 1): "{T2[0]}" 그대로', GR, 2, 28, lead=False))
+o.append(tag(1070, 290 + hs1 + 140, '아래 칸(규칙 2): 비었어요 (예전 input은 지워졌어요)', RED, 3, 28, lead=False))
 o.append(caption(880, "종류가 바뀌면 그 아래 나무와 state가 통째로 사라져요", 4, color=INK))
-W("c2", o, "재조정의 규칙은 두 가지예요. 첫째, 같은 자리에 같은 종류의 태그나 컴포넌트가 오면 DOM과 state를 남기고 바뀐 속성만 고쳐요. 위 코드처럼 className만 바뀌면 input은 그대로 남아서 친 글자도 남아요. 둘째, 같은 자리에 다른 종류가 오면 옛것을 지우고 새로 만들어요. 아래 코드는 div와 section이 바뀌는데, 그러면 그 안의 input도 새로 만들어져서 친 글자가 사라져요. 실제로 두 칸에 샷 추가를 치고 넓게를 켰더니 위쪽 칸만 비었어요. 위쪽 칸이 규칙 2, 아래쪽 칸이 규칙 1이에요. 종류가 바뀌면 그 아래 나무와 state가 통째로 사라진다는 것을 기억해요." + REAL)
+W("c2", o, "재조정의 규칙은 두 가지예요. 첫째, 같은 자리에 같은 종류의 태그나 컴포넌트가 오면 DOM과 state를 남기고 바뀐 속성만 고쳐요. 위 코드처럼 className만 바뀌면 input은 그대로 남아서 친 글자도 남아요. 둘째, 같은 자리에 다른 종류가 오면 옛것을 지우고 새로 만들어요. 아래 코드는 div와 section이 바뀌는데, 그러면 그 안의 input도 새로 만들어져서 친 글자가 사라져요. 실제로 두 칸에 샷 추가를 치고 넓게를 켰더니 아래쪽 칸만 비었어요. 위쪽 칸이 규칙 1, 아래쪽 칸이 규칙 2예요. 종류가 바뀌면 그 아래 나무와 state가 통째로 사라진다는 것을 기억해요." + REAL)
 
 # --- list by position
 def list_col(x, y, names, color, order, w=300, h=74, gap=22, memo_at=None, ids=None, idcol=None):
@@ -738,7 +738,7 @@ o.append(cpu)
 o.append(p(f"position:absolute;left:96px;top:646px;font-size:24px;font-weight:700;color:{GRAY}", "push로 담기, 새 배열로 담기 순서로 누름", fade(3)))
 o.append(tag(96, 690 + hpu + 30, "새 배열로 담자 2가 찍혀요. push가 몰래 넣은 라떼가 이제야 보여요", RED, 4, 25, lead=False))
 o.append(p(f"position:absolute;left:1000px;top:780px;width:824px;font-size:25px;line-height:1.5;color:{SUB}", "React는 Object.is로 지난 값과 같은지 견줘요. <br>배열과 객체는 안의 내용이 아니라<br>같은 상자인지를 봐요.", fade(5)))
-W("p2", o, "React 9강에서 push로 고친 배열은 화면이 그대로라고 배웠어요. 까닭은 set 함수가 하는 비교에 있어요. React는 새 값이 지난 값과 같으면 렌더를 건너뛰어요. 이때 Object.is로 견주는데, <br>배열과 객체는 안의 내용이 아니라<br>같은 상자인지를 봐요. push는 같은 상자 A에 라떼를 넣고 같은 상자 A를 다시 넘겨서, React는 바뀐 게 없다고 판단해요. 실제로 push로 담기를 누르면 렌더가 찍히지 않았어요. 그다음 새 배열로 담기를 누르면 새 상자 B라서 렌더가 돌고, 2잔이 찍혔어요. push가 몰래 넣은 라떼가 그제야 화면에 보인 거예요." + REAL)
+W("p2", o, "React 9강에서 push로 고친 배열은 화면이 그대로라고 배웠어요. 까닭은 set 함수가 하는 비교에 있어요. React는 새 값이 지난 값과 같으면 렌더를 건너뛰어요. 이때 Object.is로 견주는데, 배열과 객체는 안의 내용이 아니라 같은 상자인지를 봐요. push는 같은 상자 A에 라떼를 넣고 같은 상자 A를 다시 넘겨서, React는 바뀐 게 없다고 판단해요. 실제로 push로 담기를 누르면 렌더가 찍히지 않았어요. 그다음 새 배열로 담기를 누르면 새 상자 B라서 렌더가 돌고, 2잔이 찍혔어요. push가 몰래 넣은 라떼가 그제야 화면에 보인 거예요." + REAL)
 
 LP = RES["loop"]["steps"][0]
 lp_rows = logs("loop", 0)
@@ -759,8 +759,8 @@ o.append(f'<svg{WIPE(2)} viewBox="0 0 1920 1080" style="position:absolute;left:0
 hcon, con = console2(96, 560, 1728, [[r[0], r[1].split(" but useEffect")[0] + " …", r[2], 1] for r in lp_rows[:1]], 22, 64, rise(3))
 o.append(con)
 o.append(p(f"position:absolute;left:96px;top:516px;font-size:24px;font-weight:700;color:{GRAY}", f"Console: 1.5초 동안 같은 오류가 {LP.get('logs_total', len(LP['logs'])) - 3}번 넘게 찍혀요", fade(3)))
-o.append(p(f"position:absolute;left:96px;top:{560 + hcon + 40}px;width:1728px;font-size:27px;color:{INK}", "고치기: 대괄호에 언제 다시 돌지 적고, 다음 값은 렌더 중에 계산할 수 있는지 먼저 봐요", fade(4)))
-W("p3", o, "effect는 대괄호가 없으면 렌더할 때마다 돌아요. 그 effect 안에서 set을 부르면 다음 렌더가 오고, 렌더가 끝나면 effect가 또 돌고, 또 set을 불러요. 렌더, 커밋, effect, set이 끝없이 이어지는 거예요. React는 이것도 한도를 두고 Maximum update depth exceeded 오류를 띄워요. 실제로 열어 두었더니 1.5초 동안 같은 오류가 천 번 넘게 찍혔어요. 대괄호에 언제 다시 돌지 적어요. 그 전에 이 값이 정말 effect로 맞출 일인지, 렌더 중에 계산하면 되는 값인지 먼저 봐요." + REAL)
+o.append(p(f"position:absolute;left:96px;top:{560 + hcon + 40}px;width:1728px;font-size:27px;color:{INK}", "고치기: 오류를 찍을 뿐 멈추지 않아요. 대괄호에 언제 다시 돌지 적고 새로고침해요", fade(4)))
+W("p3", o, "effect는 대괄호가 없으면 렌더할 때마다 돌아요. 그 effect 안에서 set을 부르면 다음 렌더가 오고, 렌더가 끝나면 effect가 또 돌고, 또 set을 불러요. 렌더, 커밋, effect, set이 끝없이 이어지는 거예요. React는 Maximum update depth exceeded 오류를 찍지만, 28쪽과 달리 멈추지는 않아요. 그대로 두면 계속 돌아서 탭이 느려져요. 실제로 열어 두었더니 1.5초 동안 같은 오류가 천 번 넘게 찍혔어요. 대괄호에 언제 다시 돌지 적고 페이지를 새로 고쳐요. 그 전에 이 값이 정말 effect로 맞출 일인지, 렌더 중에 계산하면 되는 값인지 먼저 봐요." + REAL)
 
 # =====================================================================================================================
 # 9. real situations
@@ -783,15 +783,15 @@ o.append(note(96, 890, 1728, "await 없이 부른 async 함수의 오류를 밖�
 W("x1", o, "React 14강에서 만든 메뉴 불러오기를 오늘의 그림으로 다시 읽어요. 첫 렌더는 데이터 없이 돌아요. loading은 true, menus는 빈 배열이에요. 커밋으로 화면의 HTML에 불러오는 중 글자가 들어가고, 그다음 effect가 돌아 fetch를 시작해요. 서버가 답하면 setMenus와 setLoading을 부르는데, batching 덕분에 렌더는 한 번만 돌아요. 렌더 2에서 loading은 false, menus는 4개라서 메뉴 카드가 그려져요. fetch는 첫 렌더와 커밋이 끝난 다음에야 시작하니 첫 렌더에는 늘 데이터가 없어요. 그래서 loading을 처음부터 true로 시작했어요. await 없이 부른 async 함수의 오류를 밖의 try가 못 잡은 까닭은 번외 「JavaScript 런타임과 비동기의 원리」에서 다뤄요.")
 
 o = [sec("x2")] + head(P[8], "검색창에 '라' 한 글자를 치면 React 안에서 일어나는 일")
-STEPS = [("① 계기", STC, "onChange에서 setKeyword(\"라\")"), ("② 렌더", RND, "MenuList를 다시 불러 filter로 shown 계산"),
+STEPS = [("① 계기", STC, "onChange에서 setKeyword(\"라\")"), ("② 렌더", RND, "MenuList를 다시 불러 filter로 shown 계산. 그 아래 MenuCard도 다시 불러요"),
          ("③ 재조정", CMP, "key로 카드끼리 짝: 라떼는 그대로, 나머지는 빠짐"), ("④ 커밋", CMT, "빠진 카드 DOM만 떼어 내요. 남은 카드와 입력칸은 손대지 않아요"),
-         ("⑤ effect", FX, "[keyword]가 바뀌었으니 탭 제목을 '라 검색'으로")]
+         ("⑤ effect", FX, "[keyword]가 바뀌었으니 탭 제목을 '라 찾는 중 - 우리 카페'로")]
 for k, (t, c, s) in enumerate(STEPS):
     y = 230 + k * 138
     o.append(f'<div{rise(1 + k)} style="position:absolute;left:96px;top:{y}px;width:1728px;height:116px;box-sizing:border-box;border-radius:14px;background:#FFFFFF;border:2px solid {LINE};border-left:10px solid {c};display:flex;align-items:center;gap:36px;padding:0 34px">'
              + p(f"width:200px;flex:none;font-size:32px;font-weight:900;color:{c}", t) + p(f"font-size:28px;color:{INK}", e(s)) + '</div>')
 o.append(caption(940, "입력칸 글자가 유지되는 건, 입력칸이 같은 자리에 같은 종류로 남아 있어서예요", 6, color=INK, size=28))
-W("x2", o, "React 11강의 검색창에 라를 한 글자 쳤을 때 React 안에서 일어나는 일을 오늘 배운 다섯 단계로 따라가요. onChange가 setKeyword를 불러 다음 렌더를 부탁해요. React는 MenuList를 다시 불러 filter로 shown을 새로 계산하고 새 엘리먼트 나무를 받아요. 재조정에서 key로 카드끼리 짝을 지어서, 이름에 라가 든 카드는 그대로 두고 나머지는 빠졌다고 판단해요. 커밋은 빠진 카드의 DOM만 떼어 내요. 남은 카드와 검색창은 손대지 않아서 친 글자와 커서가 그대로예요. 마지막으로 대괄호의 keyword가 바뀌었으니 effect가 탭 제목을 맞춰요. 이 장은 오늘의 원리로 React 11강의 앱을 풀어 쓴 설명이고, 탭 제목 effect는 9강의 예를 붙였다고 보면 돼요.")
+W("x2", o, "React 11강의 검색창에 라를 한 글자 쳤을 때 React 안에서 일어나는 일을 오늘 배운 순서로 따라가요. 재조정은 커밋할 곳을 찾는 일인데, 여기서는 칸을 따로 뒀어요. 라가 완성돼 들어왔다고 볼게요. 한글을 직접 치면 ㄹ에서 한 번 더 돌아요. 그때 카드가 모두 빠졌다가 라에서 라떼가 다시 만들어져요. onChange가 setKeyword를 불러 다음 렌더를 부탁해요. React는 MenuList를 다시 불러 filter로 shown을 새로 계산하고 새 엘리먼트 나무를 받아요. 바뀐 state를 가진 컴포넌트와 그 아래 자식들을 다시 부르니까 남은 MenuCard도 함께 불려요. 다시 불러도 결과가 같으면 DOM은 그대로예요. 재조정에서 key로 카드끼리 짝을 지어서, 이름에 라가 든 카드는 그대로 두고 나머지는 빠졌다고 판단해요. 커밋은 빠진 카드의 DOM만 떼어 내요. 남은 카드와 검색창은 손대지 않아서 친 글자와 커서가 그대로예요. 마지막으로 대괄호의 keyword가 바뀌었으니 effect가 탭 제목을 맞춰요. 이 장은 오늘의 원리로 React 11강의 앱을 풀어 쓴 설명이고, 탭 제목 effect는 9강의 예를 붙였다고 보면 돼요.")
 
 o = [sec("recap")] + head("정리", "막혔을 때 떠올릴 그림")
 RC_ = [("화면이 안 바뀌어요", "set을 불렀나요? 새 배열, 새 객체를 넘겼나요?", "5 · 8파트"),
