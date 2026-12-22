@@ -1,6 +1,6 @@
 # React 14강 · 로딩과 오류 상태 처리
 
-> 13강에서는 `useEffect` 안에서 `fetch`와 `async`/`await`로 파이썬 서버의 `api/menus.json`을 받아 왔어요. 서버가 빠르고 멀쩡할 때만 잘 돌아가요. 서버가 느리면 메뉴가 올 때까지 "찾는 메뉴가 없어요"가 뜨고, 서버가 꺼져 있으면 아무 안내 없이 같은 화면이 남아요. 이번에는 `loading`과 `error` state를 더하고, 자바스크립트 10강에서 배운 `try` `catch` `finally`를 `fetch`에 붙여 불러오는 중, 실패, 성공 세 화면을 나눠 보여 줘요. 수업에서 `try`와 `catch`를 `async` 함수 밖에 두었더니 오류가 잡히지 않았던 일도 시간 순서로 풀어요. 실습은 2강에서 만든 `~/my-cafe`를 이어서 고쳐요.
+> 13강에서는 `useEffect` 안에서 `fetch`와 `async`/`await`로 파이썬 서버의 `api/menus.json`을 받아 왔어요. 서버가 빠르고 멀쩡할 때만 잘 돌아가요. 서버가 느리면 메뉴가 올 때까지 "찾는 메뉴가 없어요"가 뜨고, 서버가 꺼져 있으면 아무 안내 없이 같은 화면이 남아요. 이번에는 `loading`과 `error` state를 더하고, 자바스크립트 10강에서 배운 `try` `catch` `finally`를 `fetch`에 붙여 불러오는 중, 실패, 성공 세 화면을 나눠 보여 줘요. 수업에서 `try`와 `catch`를 `async` 함수 밖에 두었더니 오류가 잡히지 않았던 일도 시간 순서로 풀어요. 실습은 13강까지 고친 `~/my-cafe`를 이어서 고쳐요.
 
 <!-- curriculum:top -->
 
@@ -23,7 +23,8 @@
 
 ## 시작하기 전에
 
-- 2강의 `~/my-cafe`(Vite, React, TypeScript)와 5강의 Tailwind 설정을 그대로 써요. VS Code에서 `my-cafe` 폴더를 열고 `npm run dev`를 켜 둔 채 `http://localhost:5173`을 봐요.
+- 13강까지 고친 `~/my-cafe`에서 시작해요. 앞 강의 파일이 없거나 다르면 [시작 파일](./start/)을 받아 `my-cafe` 폴더에 덮어써요. `my-cafe`부터 새로 만든다면 [2강 실습 1~2번](../81-vite-react)을 하고 `npm install tailwindcss @tailwindcss/vite`를 친 다음에 덮어써요. `~/cafe-server/api/menus.json`은 앱 폴더 밖이라 시작 파일에 없어요. 없으면 [13강 실습 1번](../92-react-fetch)으로 만들어요.
+- VS Code에서 `my-cafe` 폴더를 열고 `npm run dev`를 켜 둔 채 `http://localhost:5173`을 봐요.
 - 13강에서 만든 파이썬 서버(`python3 -m http.server 8000`)와 `api/menus.json`, Vite의 `server.proxy`(`/api`를 `http://localhost:8000`으로)가 있어야 해요. 서버를 껐다 켜는 장면이 나와요.
 - 9강의 `useState` `useEffect`, 13강의 `fetch`와 `async`/`await`, 자바스크립트 10강의 `try` `catch` `finally`, 자바스크립트 5강의 `filter`, 자바스크립트 11강의 펼치기를 배운 것으로 써요.
 - 이 챕터는 13강 다음이에요. 13강의 `MenuList`가 `useEffect` 안에서 `loadMenus` 함수를 만들어 부르는 모양에서 시작해요.
@@ -52,7 +53,7 @@ const [error, setError] = useState<string | null>(null);
 useEffect(() => {
   async function loadMenus() {
     try {
-      const res = await fetch("/api/menus.json");
+      const res = await fetch("/api/menus.json", { cache: "no-cache" });
       if (!res.ok) {
         throw new Error(`서버 응답 오류: ${res.status}`);
       }
@@ -70,6 +71,7 @@ useEffect(() => {
 ```
 
 - `try`는 `await`가 있는 줄을 감싸요. `loadMenus();`를 부르는 곳에 `try`를 두면 함수가 `Promise`만 돌려주고 `try`는 바로 끝나서, 나중에 터진 오류를 받을 `catch`가 없어요.
+- `{ cache: "no-cache" }`는 13강에서 붙인 그대로 둬요. 이 옵션이 없으면 서버를 꺼도 브라우저가 받아 둔 메뉴를 다시 써서 오류 화면이 안 나올 수 있어요. 슬라이드의 `fetch`에는 이 옵션이 없어요.
 - `fetch`는 404나 500도 "답이 왔다"며 끝나요. `res.ok`를 확인해 직접 `throw`해야 `catch`가 받아요.
 - 성공해도 실패해도 `loading`은 꺼야 해서 `finally`에 한 번만 적어요.
 - 화면은 `{loading && ...}`, `{error && ...}`, `{!loading && !error && ...}` 세 갈래로 나눠요.
@@ -115,6 +117,7 @@ npm run dev
 | `Failed to execute 'json' on 'Response': Unexpected end of JSON input` | 서버가 꺼져 빈 답이 왔어요 | `res.ok`로 먼저 거르고 서버를 켜요 |
 | `Argument of type '() => Promise<void>' is not assignable to parameter of type 'EffectCallback'.` | `useEffect(async () => ...)`로 썼어요 | 안쪽에 `async function`을 만들어 불러요 |
 | `'setError' is declared but its value is never read.` | `catch`에서 `setError`를 안 불렀어요 | `catch` 안에 `setError(...)`를 적어요 |
+| 서버를 껐는데도 메뉴 카드가 그대로 나와요 | 브라우저가 받아 둔 답을 다시 썼어요 | `fetch`에 `{ cache: "no-cache" }`를 붙였는지 봐요 |
 | 화면에 계속 "불러오는 중이에요" | `setLoading(false)`에 닿지 못해요 | `finally` 안으로 옮겨요 |
 | 오류 글과 메뉴 카드가 같이 보여요 | 다시 시도할 때 `error`를 안 비웠어요 | 시작할 때 `setError(null)`을 불러요 |
 
@@ -124,6 +127,7 @@ npm run dev
 <summary>파일 구조와 다시 만드는 법</summary>
 
 ```
+start/             이 챕터를 시작할 때의 my-cafe 파일 (앞 챕터를 끝낸 모양)
 slides/
   deck.json        슬라이드 순서와 파트 구분
   *.html           한 장에 한 파일 (1920×1080, 발표자 노트는 <aside>)
@@ -138,6 +142,7 @@ react-loading-error-slides.pdf    슬라이드 PDF
 
 - 화면 캡처, Console, VS Code 빨간 밑줄 메시지는 `demo.js`가 실제로 실행한 값이에요. Node.js v26.14.0, Vite 8.4.2, React 19.3.1, TypeScript 7.0.2, Tailwind CSS 4.3.5, Prettier 3.8.1, 리눅스의 Chromium을 썼어요. 글꼴이 수강생 화면과 다를 수 있어요.
 - 서버가 느린 화면은 서버 대신 Playwright가 요청을 3초 늦춰 찍었어요. 개발 중 `StrictMode`가 effect를 두 번 실행해서 Console 줄이 두 번씩 찍히지만, 슬라이드에는 한 번씩만 옮겼어요.
+- 슬라이드의 `fetch`는 `{ cache: "no-cache" }` 없이 찍었어요. 실습에서 이 옵션을 빼면 받아 둔 답 때문에 서버를 꺼도 카드가 나올 수 있어요.
 - 이 덱은 13강의 끝 모양(`useEffect` 안의 `async function loadMenus`와 `/api/menus.json`, Vite proxy)을 이어 써요. 13강의 코드가 바뀌면 `tools/pages.py`의 `base92` 단계를 같이 고쳐요.
 
 ```bash

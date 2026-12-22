@@ -15,5 +15,5 @@ d.addEventListener('pointerdown',e=>{on=true;d.setPointerCapture(e.pointerId);e.
 d.addEventListener('pointermove',e=>{if(on)set(pos(e));});d.addEventListener('pointerup',()=>on=false);
 return {enter(){set(66);}};</script>
 <p style="position:absolute;left:1000px;top:919px;width:824px;font-size:26px;font-weight:700;color:#2459C9">파란 막대를 오른쪽으로 끌면 고치기 전(4500원)이 보여요</p>
-<aside>첫 번째 실제 상황이에요. 1파트의 사장님 부탁을 다시 해 봐요. menus.json에서 4500을 4300으로 고치고 저장해요. 앱을 켜 둔 브라우저를 새로고침하면 4300원이 보여요. 오른쪽 그림의 막대를 끌면 고치기 전과 비교할 수 있어요. 앱 코드는 열지도 않았어요. 키오스크도 같은 파일을 부르게 하면 한 번에 같이 바뀌어요. 메뉴를 코드 밖으로 뺀 이유예요. 브라우저 화면은 이 프로젝트를 npm run dev로 띄우고 실제 Chromium에서 버튼을 눌러 찍은 캡처예요(글꼴은 리눅스의 나눔고딕이라 수강생 화면과 조금 달라요). 서버 요청 줄은 파이썬 서버(uv run python -m http.server 8000)를 실제로 켜고 찍힌 그대로예요.</aside>
+<aside>첫 번째 실제 상황이에요. 1파트의 사장님 부탁을 다시 해 봐요. menus.json에서 4500을 4300으로 고치고 저장해요. 앱을 켜 둔 브라우저를 새로고침하면 4300원이 보여요. 오른쪽 그림의 막대를 끌면 고치기 전과 비교할 수 있어요. 앱 코드는 열지도 않았어요. 실습 코드의 fetch에는 no-cache를 붙여 두었으니 새로고침 한 번이면 새 가격을 받아요. 옛 가격이 그대로면 그 옵션이 빠졌는지 봐요. 키오스크도 같은 파일을 부르게 하면 한 번에 같이 바뀌어요. 메뉴를 코드 밖으로 뺀 이유예요. 브라우저 화면은 이 프로젝트를 npm run dev로 띄우고 실제 Chromium에서 버튼을 눌러 찍은 캡처예요(글꼴은 리눅스의 나눔고딕이라 수강생 화면과 조금 달라요). 서버 요청 줄은 파이썬 서버(uv run python -m http.server 8000)를 실제로 켜고 찍힌 그대로예요.</aside>
 </section>

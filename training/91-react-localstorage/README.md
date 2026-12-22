@@ -1,6 +1,6 @@
 # React 12강 · localStorage에 데이터 저장하기
 
-> 10강의 장바구니는 새로고침하면 비어요. state는 메모리에만 있기 때문이에요. 이번에는 브라우저 서랍인 `localStorage`에 장바구니를 저장하고, 페이지를 다시 열 때 꺼내 와요. 9강의 `useEffect`는 짧게만 다시 보고, 저장과 불러오기에 집중해요. 실습은 10강에서 완성한 `~/my-cafe`를 이어서 고쳐요.
+> 10강의 장바구니는 새로고침하면 비어요. state는 메모리에만 있기 때문이에요. 이번에는 브라우저 서랍인 `localStorage`에 장바구니를 저장하고, 페이지를 다시 열 때 꺼내 와요. 9강의 `useEffect`는 짧게만 다시 보고, 저장과 불러오기에 집중해요. 실습은 11강까지 고친 `~/my-cafe`를 이어서 고쳐요.
 
 <!-- curriculum:top -->
 
@@ -21,7 +21,20 @@
 
 ## 시작하기 전에
 
-- 2강의 `~/my-cafe`와 10강에서 완성한 작은 카페 앱(`App`이 `cart` state와 `handleAdd` `handleRemove` `handleClear`를 갖고, `Header` `MenuList` `Cart` `Footer`를 그려요)을 그대로 써요.
+- 11강까지 고친 `~/my-cafe`에서 시작해요. `App`이 `cart` state와 `handleAdd` `handleRemove` `handleClear`를 갖고, `Header` `MenuList` `Cart` `Footer`를 그려요. 앞 강의 파일이 없거나 다르면 [시작 파일](./start/)을 받아 `my-cafe` 폴더에 덮어써요. `my-cafe`부터 새로 만든다면 [2강 실습 1~2번](../81-vite-react)을 하고 `npm install tailwindcss @tailwindcss/vite`를 친 다음에 덮어써요.
+- 먼저 아메리카노의 담기를 한 번 눌러 봐요. 장바구니 1잔이 되면 준비가 끝났어요. 0잔 그대로면 `MenuList.tsx`의 카드 줄에서 `id`나 `onAdd`가 빠진 거예요. 아래와 같은지 보고, `MenuCard.tsx`도 `id`와 `onAdd`를 받는 10강 모양인지 확인해요.
+
+```tsx
+<MenuCard
+  key={m.id}
+  id={m.id}
+  name={m.name}
+  price={m.price}
+  soldOut={m.soldOut}
+  onAdd={onAdd}
+/>
+```
+
 - 9강의 `useEffect(할 일, [언제])`, 자바스크립트 7강의 `JSON.stringify`와 `JSON.parse`, 자바스크립트 10강의 `try` `catch`, 자바스크립트 11강의 `??`를 배운 것으로 써요.
 - 서버에서 메뉴를 받는 `fetch`는 13강에서 배워요. 이 챕터는 서버 없이 브라우저 안에서만 저장해요.
 - 슬라이드의 화면과 Console은 실제 Vite 개발 서버를 Chromium으로 찍은 거예요. 찍은 환경은 수업과 같은 Node.js 26(v26.14.0)이고, Application 탭은 같은 값을 그림으로 다시 그렸어요.
