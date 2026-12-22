@@ -86,19 +86,19 @@ Route (app)
 3. 상세 페이지는 `params`에서 꺼낸 `id`를 `<h1>{id}번 글</h1>`처럼 그대로 보여 줘요.
 4. `app/layout.tsx`의 `html`을 `lang="ko"`로 바꿔요.
 5. `app/layout.tsx`의 `{children}` 위에 `Link`로 "모집 글"(`/`)과 "글쓰기"(`/new`) 메뉴 줄을 한 번만 적어요.
-6. `/`, `/new`, `/posts/p3`, `/posts/아무거나`를 차례로 열어요.
+6. `/`, `/new`, `/posts/p3`, `/posts/abc`를 차례로 열어요.
 
 **꼭 지킬 것**
 - 상세 페이지 폴더 이름은 대괄호까지 `[id]`예요. 주소의 글 번호가 `params`의 `id`로 들어와요.
 - 메뉴 줄은 `app/layout.tsx`에만 적어요. 페이지마다 따로 적지 않아요.
 
 **완료 기준**
-- `/posts/p3`에는 `p3번 글`, `/posts/아무거나`에는 `아무거나번 글`이 보여요.
+- `/posts/p3`에는 `p3번 글`, `/posts/abc`에는 `abc번 글`이 보여요.
 - `/`, `/new`, `/posts/p3` 세 화면 모두 맨 위에 "모집 글", "글쓰기" 메뉴 줄이 있어요.
 
 <details><summary>힌트</summary>
 
-`params`는 Promise라서 `const { id } = await params;`로 꺼내고, 그래서 page 함수에 `async`를 붙여요. 터미널에서 폴더를 만들 때는 대괄호를 따옴표로 감싸요(`mkdir -p "app/posts/[id]"`). 상세 페이지 왼쪽 아래에 뜨는 `1 Issue`는 2단계에서 `loading.tsx`를 두면 사라져요.
+`params`는 Promise라서 `const { id } = await params;`로 꺼내고, 그래서 page 함수에 `async`를 붙여요. 터미널에서 폴더를 만들 때는 대괄호를 따옴표로 감싸요(`mkdir -p "app/posts/[id]"`). 상세 페이지 왼쪽 아래에 뜨는 `1 Issue`는 주소 값을 기다리는 동안 보여 줄 화면이 없다는 알림이에요. 2단계에서 `app/loading.tsx`를 두면 `1 Insight`로 바뀌어요.
 
 </details>
 
@@ -127,6 +127,8 @@ Route (app)
 
 `error.tsx`는 버튼을 눌러야 해서 맨 첫 줄에 `"use client";`가 있어야 해요. 세 파일을 `app` 바로 아래에 두면 그 아래 주소(`/posts/[id]`, `/new`)도 모두 맡아요.
 
+`/posts/p3`에 남는 `1 Insight`는 목록에서 상세 페이지로 넘어갈 때 바로 보여 줄 화면이 없다는 알림이에요. 화면과 build에는 영향이 없으니 그대로 두고 넘어가도 돼요. 없애려면 `app/loading.tsx`를 `app/posts/[id]/`에도 복사해요. 3단계에서 없는 글(`/posts/p99`)을 열 때 뜨는 `1 Issue`도 같이 사라져요.
+
 </details>
 
 다시 볼 강의: [App Router 특수 파일](../../97-next-special-files)
@@ -147,7 +149,7 @@ Route (app)
 6. `/`를 새로 고친 뒤 브라우저 Console, `npm run dev` 터미널, 소스 보기(`Ctrl+U`)를 차례로 열어요.
 
 **꼭 지킬 것**
-- `"use client"`는 `components/JoinButton.tsx`에만 붙여요. page 파일과 `data/posts.ts`는 서버에서 돌아요.
+- 이 단계에서 만드는 파일 가운데 `"use client"`는 `components/JoinButton.tsx`에만 붙여요. page 파일과 `data/posts.ts`는 서버에서 돌아요.
 - 인원은 예시 답안에서 두 곳의 모양이 달라요. 목록은 빈칸 없이 `3/8명`, 신청 버튼 옆은 빈칸을 넣어 `1 / 5명`이에요. 한쪽으로 맞춰도 괜찮아요.
 
 **완료 기준**
@@ -197,7 +199,7 @@ Route (app)
 
 <details><summary>힌트</summary>
 
-인원은 `z.coerce.number({ error: "..." }).int("...")`에 `.min(2, "...")`, `.max(20, "...")`를 이어 붙여요. 글자에 쓰던 `min`과 `max`를 숫자에도 똑같이 써요. 날짜는 `createdAt: new Date().toISOString().slice(0, 10)` 한 줄을 그대로 적으면 `"2026-12-20"` 모양이 나와요. `updateTag`는 꼭 `redirect` 위에 적어요. `redirect` 아래 줄은 돌지 않아서 상세 페이지가 옛 목록을 읽고 "찾는 글이 없어요."가 나와요.
+인원은 `z.coerce.number({ error: "..." }).int("...")`에 `.min(2, "...")`, `.max(20, "...")`를 이어 붙여요. 글자에 쓰던 `min`과 `max`를 숫자에도 똑같이 써요. 날짜는 `createdAt: new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Seoul" })` 한 줄을 그대로 적으면 `"2026-12-20"` 모양이 나와요. `sv-SE`는 날짜를 이 모양으로 적는 스웨덴 표기예요. `toISOString()`은 세계 표준시로 적어서, 한국에서 아침 9시 전에 쓴 글에 하루 전 날짜가 붙어요. `updateTag`는 꼭 `redirect` 위에 적어요. `redirect` 아래 줄은 돌지 않아서 상세 페이지가 옛 목록을 읽고 "찾는 글이 없어요."가 나와요.
 
 </details>
 
@@ -246,7 +248,9 @@ Route (app)
 4. 맞는 글이 없으면 `"자바"에 맞는 글이 없어요`처럼 적어요.
 5. `components/PostFilter.tsx`를 `"use client"`로 만들어 검색칸과 정렬 상자(최신순, 남은 자리 많은 순)를 그려요.
 6. 값이 바뀌면 `useSearchParams`, `usePathname`, `useRouter`와 `URLSearchParams`로 주소만 `router.replace`로 바꿔요. 값을 비우면 그 칸을 주소에서 지워요.
-7. 검색칸에 "파이썬"을 치고 정렬을 "남은 자리 많은 순"으로 바꾼 뒤, 주소를 복사해 새 탭에서 열어요.
+7. 정렬 상자에는 `value`로 주소의 `sort`를 묶고, 검색칸은 `useRef`와 `useEffect`로 주소의 `q`가 바뀌면 따라가게 해요. 다른 링크로 옮겨 가도 옛 값이 남지 않아요.
+8. 검색칸에 "파이썬"을 치고 정렬을 "남은 자리 많은 순"으로 바꾼 뒤, 주소를 복사해 새 탭에서 열어요.
+9. 원래 탭에서 위쪽 메뉴의 "모집 글"을 눌러요.
 
 **꼭 지킬 것**
 - 주소의 이름은 `q`와 `sort`, 정렬 값은 `seats`예요. `/?q=파이썬&sort=seats`가 그대로 열려야 해요.
@@ -256,10 +260,11 @@ Route (app)
 - 검색칸을 비우고 "남은 자리 많은 순"을 고르면 시작 파일의 글은 p4, p1, p6, p3, p5, p2 순서예요. 남은 자리가 같은 글은 원래 순서를 지켜요. 4단계에서 쓴 글은 남은 자리 수에 맞는 곳에 끼어요.
 - 검색칸에 "자바"를 치면 `"자바"에 맞는 글이 없어요`가 나와요.
 - 새 탭에서 연 `/?q=파이썬&sort=seats`도 같은 글이 같은 순서로 나와요.
+- 메뉴의 "모집 글"을 누르면 주소가 `/`가 되고, 검색칸은 비고 정렬 상자는 최신순으로 돌아가요.
 
 <details><summary>힌트</summary>
 
-`searchParams`도 Promise라서 `await`로 꺼내요. 값은 글자, 배열, `undefined` 중 하나라서 `typeof q === "string" ? q : ""`로 글자일 때만 써요. 이제 `/`가 요청마다 만들어져서 build 표에서 ◐가 되는데, 2단계의 `app/loading.tsx`가 있어서 build가 멈추지 않아요.
+`searchParams`도 Promise라서 `await`로 꺼내요. 값은 글자, 배열, `undefined` 중 하나라서 `typeof q === "string" ? q : ""`로 글자일 때만 써요. 이제 `/`가 요청마다 만들어져서 build 표에서 ◐가 되는데, 2단계의 `app/loading.tsx`가 있어서 build가 멈추지 않아요. 메뉴를 눌렀는데 검색칸에 글자가 남으면 `defaultValue`만 쓴 거예요. `defaultValue`는 칸을 처음 만들 때 한 번만 쓰여요.
 
 </details>
 
@@ -376,7 +381,9 @@ export async function addPost(
     joined: 0,
     closed: false,
     body,
-    createdAt: new Date().toISOString().slice(0, 10),
+    createdAt: new Date().toLocaleDateString("sv-SE", {
+      timeZone: "Asia/Seoul",
+    }),
   };
   await writeFile(FILE, JSON.stringify([post, ...posts], null, 2));
   return post;

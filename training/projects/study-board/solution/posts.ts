@@ -46,7 +46,9 @@ export async function addPost(
     joined: 0,
     closed: false,
     body,
-    createdAt: new Date().toISOString().slice(0, 10),
+    createdAt: new Date().toLocaleDateString("sv-SE", {
+      timeZone: "Asia/Seoul",
+    }),
   };
   await writeFile(FILE, JSON.stringify([post, ...posts], null, 2));
   return post;

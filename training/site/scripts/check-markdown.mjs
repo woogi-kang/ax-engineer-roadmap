@@ -22,10 +22,7 @@ const ROOT = path.resolve(TRAINING, "..");
 const SKIP = new Set(["node_modules", ".git", ".claude", ".venv", "out", ".next", "slides", "decks"]);
 const DOCS = ["roadmap", "technical-foundations", "start-here", "delivery-lifecycle", "toolkit", "projects", "tracks", "case-studies", "organization-maturity", "learning-paths", "research"];
 // 아직 못 찍은 그림이에요. 찍어서 넣으면 여기서도 지워요.
-const WAITING = new Map([
-  ["queue-ticket-two-windows.png", "Firebase 에뮬레이터를 켜야 찍을 수 있어요"],
-  ["study-board-supabase-detail-photo.png", "Supabase 프로젝트가 있어야 찍을 수 있어요"],
-]);
+const WAITING = new Map([]);
 const args = process.argv.slice(2);
 const targets = args.length ? args.map((f) => path.resolve(f)) : [TRAINING, ...DOCS.map((d) => path.join(ROOT, d))];
 
