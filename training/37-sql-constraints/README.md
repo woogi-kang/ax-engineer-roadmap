@@ -79,7 +79,7 @@ docker exec -it my-pg psql -U postgres -d shop_demo
 | `CHECK` | 표\_열\_check | `product_price_check` |
 | `PRIMARY KEY` | 표\_pkey | `member_pkey` |
 | `FOREIGN KEY` | 표\_열\_fkey | `orders_member_id_fkey` |
-| `NOT NULL` | 이름 없음, 열 이름이 나와요 | `null value in column "name"` |
+| `NOT NULL` | 표\_열\_not\_null (18부터) | `member_name_not_null`. 오류에는 이름 대신 `null value in column "name"`처럼 열 이름이 나와요 |
 
 ### 번호를 자동으로 채우는 세 가지
 

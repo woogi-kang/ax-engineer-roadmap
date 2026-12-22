@@ -158,7 +158,7 @@
             "FROM, SELECT, WHERE, GROUP BY, HAVING, ORDER BY"
           ],
           "answer": 1,
-          "explain": "FROM으로 표를 고르고 WHERE로 줄을 거른 뒤 GROUP BY로 묶고 HAVING으로 묶음을 걸러요. SELECT는 그다음이라 AS 이름은 ORDER BY에서만 써요.",
+          "explain": "FROM으로 표를 고르고 WHERE로 줄을 거른 뒤 GROUP BY로 묶고 HAVING으로 묶음을 걸러요. SELECT는 그다음이라 WHERE와 HAVING에는 AS 이름을 못 쓰고, ORDER BY에는 써요. GROUP BY도 SELECT보다 먼저지만 PostgreSQL은 AS 이름을 받아 줘요.",
           "page": 28
         },
         {

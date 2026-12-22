@@ -70,7 +70,7 @@ Docker Desktop을 켜 두고 macOS 터미널이나 Windows Git Bash에서 따라
 | 돈, 할인율처럼 정확해야 하는 소수 | `NUMERIC(5, 2)` | 전체 5자리 중 소수 2자리, 가장 큰 값 999.99 |
 | 조금 틀려도 되는 소수 | `REAL`, `DOUBLE PRECISION` | 0.1 + 0.2가 0.30000000000000004 |
 | 예, 아니요 | `BOOLEAN` | psql은 `t`, `f`로 보여 줘요 |
-| 날짜, 시각 | `DATE`, `TIME`, `TIMESTAMP`, `TIMESTAMPTZ` | 컨테이너 시간대는 UTC, `TIMESTAMPTZ`만 시간대를 따라 바뀌어요 |
+| 날짜, 시각 | `DATE`, `TIME`, `TIMESTAMP`, `TIMESTAMPTZ` | 컨테이너 시간대는 UTC, `TIMESTAMPTZ`만 시간대를 따라 바뀌어요. 순간만 저장해서 입력한 시간대 이름은 남지 않아요 |
 
 `UUID`와 `JSON`은 이름만 봐요. 번호를 자동으로 매기는 `SERIAL`과 `IDENTITY`는 2강에서 배워요.
 
@@ -231,13 +231,52 @@ UPDATE 1
 
 ### 5. 겹치는 값 빼고 보기
 
-슬라이드 34쪽의 `member` 표(`tools/files.py`)를 만든 뒤 쳐요. 사는 구 `region`은 `VARCHAR(10)`이에요.
+슬라이드 34~37쪽에 나오는 회원 표 `member`를 먼저 만들어요.
+
+```sql
+CREATE TABLE member (
+    id INTEGER PRIMARY KEY,
+    name VARCHAR(20),
+    email TEXT,
+    grade VARCHAR(10),
+    points INTEGER,
+    joined DATE,
+    phone VARCHAR(13),
+    region VARCHAR(10)
+);
+INSERT INTO member VALUES
+(1, '김하늘', 'kim@gmail.com', 'silver', 42000, '2026-09-03', '010-1234-5678', '마포구'),
+(2, '이도윤', 'lee@naver.com', 'basic', 8000, '2026-10-05', NULL, '강남구'),
+(3, '박서연', 'park@gmail.com', 'basic', 31500, '2026-10-12', '010-2222-3333', '마포구'),
+(4, '최지우', 'choi@naver.com', 'basic', 0, '2026-10-20', NULL, '송파구'),
+(5, '정우진', 'jung@Gmail.com', 'gold', 57000, '2026-08-14', '010-9876-5432', '강남구'),
+(6, '강민서', 'kang@daum.net', 'basic', 12000, '2026-11-02', NULL, '마포구');
+SELECT * FROM member;
+```
+
+`INSERT 0 6`이 나오고, `SELECT`는 6줄을 보여 줘요. 전화번호를 안 남긴 회원은 `phone`이 `NULL`(빈칸)이에요.
+
+```
+ id |  name  |     email      | grade  | points |   joined   |     phone     | region
+----+--------+----------------+--------+--------+------------+---------------+--------
+  1 | 김하늘 | kim@gmail.com  | silver |  42000 | 2026-09-03 | 010-1234-5678 | 마포구
+  2 | 이도윤 | lee@naver.com  | basic  |   8000 | 2026-10-05 |               | 강남구
+  3 | 박서연 | park@gmail.com | basic  |  31500 | 2026-10-12 | 010-2222-3333 | 마포구
+  4 | 최지우 | choi@naver.com | basic  |      0 | 2026-10-20 |               | 송파구
+  5 | 정우진 | jung@Gmail.com | gold   |  57000 | 2026-08-14 | 010-9876-5432 | 강남구
+  6 | 강민서 | kang@daum.net  | basic  |  12000 | 2026-11-02 |               | 마포구
+(6 rows)
+```
+
+이제 사는 구 `region`에서 겹치는 값을 빼 봐요.
 
 ```sql
 SELECT region FROM member;
 SELECT DISTINCT region FROM member;
 SELECT DISTINCT region, grade FROM member;
 ```
+
+두 번째 문장의 결과예요.
 
 ```
  region
@@ -252,8 +291,12 @@ SELECT DISTINCT region, grade FROM member;
 
 ### 6. 연습 표 지우기
 
+2강에서 같은 이름의 `product`와 `member` 표를 새로 만들어요. 남겨 두면 `relation "member" already exists` 오류가 나니 슬라이드까지 다 따라 한 뒤 지워요.
+
 ```sql
 DROP TABLE IF EXISTS type_text;
+DROP TABLE IF EXISTS product;
+DROP TABLE IF EXISTS member;
 \q
 ```
 

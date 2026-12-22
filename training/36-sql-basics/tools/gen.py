@@ -891,7 +891,7 @@ o.append(note(RX, 290 + 2 * 190 + 30, 1824 - RX, "자동으로 늘어나는 번�
 W("t-bool", o, "BOOLEAN은 true와 false를 담고, psql은 t와 f로 보여 줘요. 상품이 지금 할인 중인지처럼 예, 아니요로 답하는 값에 써요. 넣을 때는 따옴표 없이 true, false로 적어요. 꺼내 보면 psql은 짧게 t와 f로 보여 줘요. WHERE on_sale = true로 할인 중인 상품만 고를 수 있어요. WHERE는 3파트에서 자세히 배워요. 오른쪽 두 가지는 이름만 알아 둬요. UUID는 겹치지 않게 만든 긴 아이디이고, JSON은 파이썬 프로그래밍 4강에서 배운 딕셔너리 모양 데이터를 그대로 담는 자료형이에요. 자동으로 1, 2, 3 늘어나는 번호는 2강에서 배워요." + REAL)
 
 # ---- date and time
-o = frame("t-time", EB2, "TIMESTAMPTZ는 시간대를 기억해서 보는 곳의 시각으로 바꿔 보여 줘요", C2)
+o = frame("t-time", EB2, "TIMESTAMPTZ는 순간을 저장하고, 보는 곳의 시각으로 바꿔 보여 줘요", C2)
 tm = [l for l in Q("t-time") if l.strip()]
 t = term_q(tm, 96, 206, size=19, tid="t-time", lh=1.42, w=1728)
 o.append(t.html())
@@ -906,13 +906,14 @@ o.append(hbox(t, i_s2, "2026-11-17 00:30:00+00", TEAL, 3, which="box", pad=8))
 o += tag(t, i_s2, "같은 순간을 UTC로", TEAL, 3)
 o.append(hbox(t, i_s2, "2026-11-17 09:30:00 ", GRAY, 3, which="ul"))
 SY = t.y + t.h + 30
-kinds = [("DATE", "날짜만"), ("TIME", "시각만"), ("TIMESTAMP", "날짜와 시각"), ("TIMESTAMPTZ", "날짜와 시각, 시간대까지")]
+kinds = [("DATE", "날짜만"), ("TIME", "시각만"), ("TIMESTAMP", "날짜와 시각"), ("TIMESTAMPTZ", "일어난 순간, 보는 곳의 시각으로")]
 xk = 96
 for nm, ds in kinds:
     o.append(mono(xk, SY, nm, C2, 25, 4))
     o.append(p(f"position:absolute;left:{xk + tw(nm, 25) + 14}px;top:{SY + 2}px;font-size:24px;color:{SUB};white-space:nowrap", e(ds), bi("rise", 4)))
     xk += tw(nm, 25) + 14 + tw(ds, 24, mono=False) + 56
-W("t-time", o, "TIMESTAMPTZ는 시간대를 기억해서 보는 곳의 시각으로 바꿔 보여 줘요. 먼저 SHOW TIME ZONE을 치면 Etc/UTC가 나와요. 컨테이너는 영국 기준 시간인 UTC로 돌아가서, 한국보다 9시간 늦어요. SET TIME ZONE으로 서울 시간을 고르고 같은 9시 30분을 네 칸에 넣었어요. DATE는 날짜만, TIME은 시각만, TIMESTAMP는 날짜와 시각을, TIMESTAMPTZ는 시간대까지 담아요. 다시 UTC로 바꿔 보면 TIMESTAMP 칸은 그대로 9시 30분이고, TIMESTAMPTZ 칸은 0시 30분 플러스 00으로 바뀌어요. 같은 순간을 UTC 시각으로 보여 준 거예요. 주문 시각처럼 언제 일어났는지가 중요한 값은 TIMESTAMPTZ를 쓰고, 생일이나 가입일처럼 날짜만 있으면 DATE를 써요. SET TIME ZONE은 지금 접속에만 적용돼요." + REAL)
+o.append(p(f"position:absolute;left:96px;top:{SY + 50}px;font-size:24px;color:{SUB};white-space:nowrap", "입력한 시간대 이름은 남지 않아요. 어느 지역에서 넣었는지도 필요하면 열을 따로 둬요.", bi("rise", 5)))
+W("t-time", o, "TIMESTAMPTZ는 순간을 저장하고, 보는 곳의 시각으로 바꿔 보여 줘요. 먼저 SHOW TIME ZONE을 치면 Etc/UTC가 나와요. 컨테이너는 영국 기준 시간인 UTC로 돌아가서, 한국보다 9시간 늦어요. SET TIME ZONE으로 서울 시간을 고르고 같은 9시 30분을 네 칸에 넣었어요. DATE는 날짜만, TIME은 시각만, TIMESTAMP는 날짜와 시각을 적은 그대로 담아요. TIMESTAMPTZ는 적은 시각을 UTC로 바꿔서 그 순간만 저장해요. 다시 UTC로 바꿔 보면 TIMESTAMP 칸은 그대로 9시 30분이고, TIMESTAMPTZ 칸은 0시 30분 플러스 00으로 바뀌어요. 같은 순간을 UTC 시각으로 보여 준 거예요. 서울 시간대에서 넣었다는 것은 표에 남지 않아요. 어느 지역에서 넣었는지도 알아야 하면 지역 열을 따로 둬요. 주문 시각처럼 언제 일어났는지가 중요한 값은 TIMESTAMPTZ를 쓰고, 생일이나 가입일처럼 날짜만 있으면 DATE를 써요. SET TIME ZONE은 지금 접속에만 적용돼요." + REAL)
 
 # =====================================================================
 # part 3: product table, INSERT, SELECT
@@ -1392,8 +1393,8 @@ for nm in ("이도윤", "최지우"):
 o.append(t.html())
 o.append(hbox(t, i_f, "joined BETWEEN '2026-10-01' AND '2026-10-31'", C6, 1))
 o.append(hbox(t, i_f, "phone IS NULL", NL, 1))
-o.append(note(96, t.y + t.h + 34, 1728, "회원 표 member는 이번 강의에서 배운 자료형으로 만들었어요. 가입일 joined는 DATE, 포인트 points는 INTEGER, 이메일 email은 TEXT, 사는 구 region은 VARCHAR(10)이에요.", SUB, 25, 3))
-W("e-find", o, "10월에 가입했는데 전화번호가 없는 회원을 찾아요. 이제 실제 상황 예제예요. 회원 여섯 명이 든 member 표를 만들었어요. 가입일 joined는 DATE, 포인트는 INTEGER, 이메일은 TEXT, 전화번호는 VARCHAR 13, 사는 구는 VARCHAR 10이에요. 전화번호를 안 남긴 회원은 NULL이라 빈칸이에요. 10월 가입은 날짜도 BETWEEN으로 고를 수 있어요. 날짜는 작은따옴표로 감싸요. 전화번호가 없는 건 IS NULL이에요. 두 조건을 AND로 이으면 이도윤과 최지우 두 명이 나와요. 이 회원들에게 전화번호를 남겨 달라고 알림을 보낼 수 있어요." + REAL, ("p6", "실제 상황 예제"))
+o.append(note(96, t.y + t.h + 34, 1728, "회원 표 member를 만드는 문장은 README의 실습 5에 있어요. 가입일 joined는 DATE, 포인트 points는 INTEGER, 이메일 email은 TEXT, 사는 구 region은 VARCHAR(10)이에요.", SUB, 25, 3))
+W("e-find", o, "10월에 가입했는데 전화번호가 없는 회원을 찾아요. 이제 실제 상황 예제예요. 회원 여섯 명이 든 member 표를 써요. 표를 만들고 여섯 명을 넣는 문장은 README의 실습 5에 있어요. 먼저 그 문장을 쳐 두면 37쪽까지 따라 할 수 있어요. 가입일 joined는 DATE, 포인트는 INTEGER, 이메일은 TEXT, 전화번호는 VARCHAR 13, 사는 구는 VARCHAR 10이에요. 전화번호를 안 남긴 회원은 NULL이라 빈칸이에요. 10월 가입은 날짜도 BETWEEN으로 고를 수 있어요. 날짜는 작은따옴표로 감싸요. 전화번호가 없는 건 IS NULL이에요. 두 조건을 AND로 이으면 이도윤과 최지우 두 명이 나와요. 이 회원들에게 전화번호를 남겨 달라고 알림을 보낼 수 있어요." + REAL, ("p6", "실제 상황 예제"))
 
 o = frame("e-region", EB6, "DISTINCT를 붙이면 겹치는 줄을 하나만 남겨요", C6)
 rg = Q("m-region")
@@ -1486,7 +1487,7 @@ o.append(caption("오류 아래 LINE 줄의 화살표(^)가 막힌 자리를 가
 W("trouble", o, "막히면 이렇게 풀어요. 열이 없다는 오류인데 내가 적은 건 값이었다면 큰따옴표를 쓴 거예요. 작은따옴표로 바꿔요. 프롬프트가 작은따옴표 샵으로 바뀌면 따옴표를 안 닫은 거라 Ctrl+C로 지우고 다시 쳐요. value too long은 칸의 길이보다 긴 글자, out of range는 정수 칸이 담을 크기를 넘은 거예요. invalid input syntax는 숫자 칸에 쉼표나 글자를 넣었을 때 나요. 등호 NULL은 오류 없이 0줄이 나오니 IS NULL로 바꿔요. UPDATE나 DELETE 뒤 숫자가 생각보다 크면 WHERE를 빼먹은 거예요. 되돌릴 수 없으니 늘 SELECT로 먼저 확인해요. 어떤 오류든 LINE 줄의 화살표가 막힌 자리를 가리켜요.")
 
 o = frame("cheatsheet", "정리", "한 장 요약", INK)
-groups = [("자료형 고르기", C2, [("VARCHAR(n) · TEXT", "글자, 길이를 막을 때만 n"), ("INTEGER (SMALLINT · BIGINT)", "정수, 21억까지"), ("NUMERIC(p, s)", "돈처럼 정확해야 하는 소수"), ("BOOLEAN · DATE · TIMESTAMPTZ", "참거짓, 날짜, 시간대 있는 시각")]),
+groups = [("자료형 고르기", C2, [("VARCHAR(n) · TEXT", "글자, 길이를 막을 때만 n"), ("INTEGER (SMALLINT · BIGINT)", "정수, 21억까지"), ("NUMERIC(p, s)", "돈처럼 정확해야 하는 소수"), ("BOOLEAN · DATE · TIMESTAMPTZ", "참거짓, 날짜, 일어난 순간")]),
           ("골라 보기", C3, [("WHERE = <> < >= AND OR", "조건에 맞는 줄"), ("IN (...) · BETWEEN a AND b", "긴 조건 줄이기"), ("LIKE '%글자%' · ILIKE · IS NULL", "글자 찾기, 빈 값"), ("ORDER BY 열 DESC LIMIT 3 OFFSET 3", "줄 세우고 자르기"), ("AS 새이름 · DISTINCT · COUNT(*)", "열 이름 붙이기, 겹침 빼기, 줄 수 세기")]),
           ("고치고 지우기", C4, [("UPDATE 표 SET 열 = 값 WHERE ...", "값 바꾸기"), ("DELETE FROM 표 WHERE ...", "줄 지우기"), ("... RETURNING *", "바뀐 줄 바로 보기"), ("DROP TABLE IF EXISTS 표", "없어도 오류 없이")])]
 GW = [560, 560, 560]

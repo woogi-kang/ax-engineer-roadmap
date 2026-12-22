@@ -109,7 +109,7 @@
    "part": "1 · 준비하고 접속하기",
    "steps": [
     {
-     "cmd": "uv init sports-app",
+     "cmd": "uv init --no-package sports-app",
      "out": [
       "Initialized project `sports-app` at `/home/kim/sports-app`"
      ]
@@ -123,13 +123,13 @@
      "out": [
       "Using CPython 3.13.18 interpreter at: /usr/local/bin/python3.13",
       "Creating virtual environment at: .venv",
-      "Resolved 4 packages in 374ms",
+      "Resolved 4 packages in 258ms",
       "Downloading psycopg-binary (3.7MiB)",
       " Downloaded psycopg-binary",
-      "Prepared 2 packages in 131ms",
+      "Prepared 2 packages in 275ms",
       "Installed 2 packages in 2ms",
-      " + psycopg==3.3.9",
-      " + psycopg-binary==3.3.9"
+      " + psycopg==3.3.10",
+      " + psycopg-binary==3.3.10"
      ],
      "cwd": "~/sports-app"
     }

@@ -905,8 +905,8 @@ tb, y0 = table(96, 232, ["오류에 나온 이름", "규칙", "짓는 법"], row
 o += tb
 o.append(f'<div{bi("rise", 6)} style="position:absolute;left:96px;top:{y0 + 5 * 96 + 44:.0f}px;width:1728px;height:130px;background:{T_BG};border-radius:18px;padding:0 34px;display:flex;flex-direction:column;justify-content:center">'
          + p(f"font-family:{MONO};font-size:24px;color:{TCOL['e']};white-space:pre", e('ERROR:  null value in column "name" of relation "member" violates not-null constraint'))
-         + p(f"font-size:22px;color:#BFC6D4;margin-top:8px", "NOT NULL은 이름이 없어요. 대신 열 이름이 나와요.") + '</div>')
-W("k-rule", o, "이름을 안 붙이면 PostgreSQL이 정해진 규칙으로 지어요. UNIQUE는 표 이름, 열 이름, key를 밑줄로 이어요. CHECK는 끝이 check, 기본 키는 표 이름 뒤에 pkey, 4파트에서 볼 외래 키는 fkey예요. 열 두 개로 만든 기본 키도 표 이름 뒤에 pkey예요. 그래서 ERROR 줄에서 이름의 끝만 봐도 어느 종류의 규칙에 걸렸는지 알 수 있어요. NOT NULL은 이름이 없고, 대신 어느 열이 비었는지 열 이름이 나와요. 이 표는 오늘 덱의 실제 오류에서 모았어요.")
+         + p(f"font-size:22px;color:#BFC6D4;margin-top:8px", "NOT NULL 오류에는 규칙 이름 대신 열 이름이 나와요. 이름은 18부터 member_name_not_null처럼 지어 둬요.") + '</div>')
+W("k-rule", o, "이름을 안 붙이면 PostgreSQL이 정해진 규칙으로 지어요. UNIQUE는 표 이름, 열 이름, key를 밑줄로 이어요. CHECK는 끝이 check, 기본 키는 표 이름 뒤에 pkey, 4파트에서 볼 외래 키는 fkey예요. 열 두 개로 만든 기본 키도 표 이름 뒤에 pkey예요. 그래서 ERROR 줄에서 이름의 끝만 봐도 어느 종류의 규칙에 걸렸는지 알 수 있어요. NOT NULL도 PostgreSQL 18부터 member_name_not_null처럼 표 이름, 열 이름, not_null을 이은 이름이 있어요. 다만 오류에는 그 이름 대신 어느 열이 비었는지 열 이름이 나와요. 이 표는 오늘 덱의 실제 오류에서 모았어요.")
 
 # =====================================================================
 # part 3: PRIMARY KEY, SERIAL, IDENTITY, composite
@@ -925,7 +925,7 @@ o += tag(t, e2, "비우면 안 돼요 (NOT NULL)", C1, 3, gap=40)
 o.append(lspot_t(t, ix, ix, 4))
 o.append(spot_off(5))
 o += tag(t, ix, "표에 하나만 둘 수 있어요", C3, 5, gap=48)
-W("p-pk", o, "Docker와 데이터베이스 4강에서 기본 키는 겹치지 않고 비울 수 없는 번호라고 했어요. 진동벨 번호처럼 행 하나를 가리키는 번호예요. id 뒤에 PRIMARY KEY를 붙이고 실제로 확인해 봐요. id 1을 두 번 넣으면 member_pkey에 걸려요. 오류 문장이 UNIQUE와 똑같은 duplicate key예요. id를 NULL로 넣으면 not-null 오류가 나요. NOT NULL과 같아요. 그래서 기본 키는 NOT NULL과 UNIQUE를 합친 규칙이에요. 백슬래시 d로 보면 id의 Nullable에 not null이 저절로 붙었고, 아래 Indexes에 member_pkey가 있어요. 기본 키는 표에 하나만 둘 수 있어요." + REAL, ("p3", "기본 키와 자동 번호"))
+W("p-pk", o, "Docker와 데이터베이스 4강에서 기본 키는 겹치지 않고 비울 수 없는 번호라고 했어요. 영수증의 주문 번호처럼 행 하나를 가리키는 번호예요. id 뒤에 PRIMARY KEY를 붙이고 실제로 확인해 봐요. id 1을 두 번 넣으면 member_pkey에 걸려요. 오류 문장이 UNIQUE와 똑같은 duplicate key예요. id를 NULL로 넣으면 not-null 오류가 나요. NOT NULL과 같아요. 그래서 기본 키는 NOT NULL과 UNIQUE를 합친 규칙이에요. 백슬래시 d로 보면 id의 Nullable에 not null이 저절로 붙었고, 아래 Indexes에 member_pkey가 있어요. 기본 키는 표에 하나만 둘 수 있어요." + REAL, ("p3", "기본 키와 자동 번호"))
 
 o = frame("p-sr", EB3, "SERIAL은 번호를 1, 2, 3 차례로 채워 줘요", C3)
 L = P("sr")
@@ -1230,7 +1230,7 @@ ix = li(t, "Indexes")
 o.append(lspot_t(t, ix, len(L) - 1, 4))
 o.append(spot_off(5))
 o += tag(t, len(L) - 1, "member_email_key가 없어졌어요", C5, 5, gap=40)
-W("a-drop", o, "규칙을 지울 때는 DROP CONSTRAINT 뒤에 규칙 이름을 적어요. 2파트에서 본 이름이 여기서 쓰여요. 이름을 모르면 먼저 백슬래시 d로 봐요. NOT NULL은 이름이 없어서 ALTER COLUMN name DROP NOT NULL로 빼요. 기본값은 SET DEFAULT로 바꿔요. 바꾼 기본값은 앞으로 넣는 행에만 쓰이고, 이미 있는 행의 값은 그대로예요. 백슬래시 d로 보면 Indexes에 member_pkey만 남고 member_email_key가 없어졌어요." + REAL)
+W("a-drop", o, "규칙을 지울 때는 DROP CONSTRAINT 뒤에 규칙 이름을 적어요. 2파트에서 본 이름이 여기서 쓰여요. 이름을 모르면 먼저 백슬래시 d로 봐요. NOT NULL의 이름은 백슬래시 d에 안 나와요. 그래서 열 이름을 적는 ALTER COLUMN name DROP NOT NULL로 빼요. 기본값은 SET DEFAULT로 바꿔요. 바꾼 기본값은 앞으로 넣는 행에만 쓰이고, 이미 있는 행의 값은 그대로예요. 백슬래시 d로 보면 Indexes에 member_pkey만 남고 member_email_key가 없어졌어요." + REAL)
 
 # =====================================================================
 # part 6: errors, traps, the shopping cart

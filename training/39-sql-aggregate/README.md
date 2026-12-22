@@ -94,6 +94,8 @@ PostgreSQL은 적은 순서와 다른 순서로 실행해요.
 
 그래서 `WHERE`에는 집계 함수를 못 쓰고(아직 안 묶었어요), `HAVING`에는 AS 이름을 못 써요(이름은 다음 단계인 `SELECT`에서 생겨요). `ORDER BY`에는 AS 이름을 써도 돼요.
 
+`GROUP BY`도 `SELECT`보다 먼저 실행되지만, PostgreSQL은 편하게 쓰라고 AS 이름을 받아 줘요. `SELECT enroll_month AS 신청월, COUNT(*) FROM enrollments GROUP BY 신청월;`이 오류 없이 실행돼요. 다른 데이터베이스에서는 오류가 날 수 있어요.
+
 ## 실습
 
 `docker exec -it my-pg psql -U postgres -d shop_demo`으로 들어가서 순서대로 쳐요. 출력은 실제 `postgres:18`에서 실행한 결과예요.
