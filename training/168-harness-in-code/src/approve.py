@@ -9,7 +9,7 @@ APPROVED = {"Bash": ["uv run main.py"]}
 
 
 async def ask_owner(tool_name: str, tool_input: dict, context) -> PermissionResultAllow | PermissionResultDeny:
-    """미리 허락하지 않은 도구를 쓰려 할 때마다 불려요. 4과목 4강의 사람 승인과 같은 자리예요."""
+    """미리 허락하지 않은 도구를 쓰려 할 때마다 불려요. LangChain과 LangGraph 4강의 사람 승인과 같은 자리예요."""
     command = tool_input.get("command", "")
     if command in APPROVED.get(tool_name, []):
         print(f"  (승인: {tool_name} {command})")

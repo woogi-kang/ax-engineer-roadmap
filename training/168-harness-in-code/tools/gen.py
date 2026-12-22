@@ -141,8 +141,9 @@ for k, (needle, col) in enumerate((("system_prompt=", AG), ("cwd=", RULE), ("set
     i = c.find(needle)
     o.append(c.band(1 if k < 1 else 2 if k < 3 else 3, i, i, col))
 o.append(c.lsp(4, c.find("async for message"), 2))
+o.append(c.tag(4, c.find("show(message)"), "메시지가 올 때마다 한 번씩 돌아요", AG))
 o.append(lspot_off(5))
-d.save("hello_code", o, "hello_sdk.py는 2강 첫 실습의 부탁을 SDK로 해요. ClaudeAgentOptions에 모델 이름, 시스템 프롬프트, 일할 폴더 cwd, 읽을 설정 setting_sources, 쓸 도구 tools, 묻지 않고 실행할 명령 allowed_tools를 적어요. 주석이 각 줄의 뜻이에요. 그리고 query에 질문과 옵션을 넘기면, 에이전트가 일하는 동안 메시지가 하나씩 흘러나와요. async for로 받아서 show 함수로 찍어요. 시스템 프롬프트만 두 가지로 바꿔 두 번 실행해요. 화면은 main 함수만 옮겼어요.")
+d.save("hello_code", o, "hello_sdk.py는 2강 첫 실습의 부탁을 SDK로 해요. ClaudeAgentOptions에 모델 이름, 시스템 프롬프트, 일할 폴더 cwd, 읽을 설정 setting_sources, 쓸 도구 tools, 묻지 않고 실행할 명령 allowed_tools를 적어요. 주석이 각 줄의 뜻이에요. 그리고 query에 질문과 옵션을 넘기면, 에이전트가 일하는 동안 메시지가 하나씩 흘러나와요. async for는 메시지가 올 때마다 한 번씩 도는 for예요. 다음 메시지가 올 때까지 기다렸다가 이어서 돌아요. README 1절의 stream.py로 에이전트 없이 먼저 볼 수 있어요. 받은 메시지는 show 함수로 찍어요. 시스템 프롬프트만 두 가지로 바꿔 두 번 실행해요. 화면은 main 함수만 옮겼어요.")
 
 SHOW = rd("show.py")
 o = d.page("show_py", "2. 띄우기", "show()는 메시지 종류마다 2강의 [도구] [결과] [답] 모양으로 찍어요")
@@ -249,7 +250,7 @@ o.append(lspot_off(4))
 o.append(c.mark(4, c.find('"permissionDecision"'), '"deny"', ERR))
 o.append(c.mark(4, c.find("allowed_tools="), '["Bash(rm *)"]', LIM))
 o.append(c.tag(4, c.find("allowed_tools="), "rm은 열어 뒀어요", LIM))
-d.save("hook_fn", o, "3강의 block_rm.py를 파이썬 함수로 옮겼어요. 함수는 input_data로 도구 입력을 받아요. 3강 스크립트가 표준 입력으로 받던 JSON과 같은 내용이에요. rm -rf가 있으면 종료 코드 대신 딕셔너리를 돌려줘요. permissionDecision을 deny로, permissionDecisionReason에 까닭과 다음에 할 일을 적어요. 막을 게 없으면 빈 딕셔너리를 돌려줘요. 옵션의 hooks에 PreToolUse와 HookMatcher로 Bash일 때 이 함수를 부르라고 적어요. allowed_tools로 rm은 묻지 않고 실행하게 열어 뒀어요. 화면에서는 설명 줄과 옵션의 앞부분을 줄였어요.", part=("p4", "코드 훅"))
+d.save("hook_fn", o, "3강의 block_rm.py를 파이썬 함수로 옮겼어요. 함수는 input_data로 도구 입력을 받아요. 3강 스크립트가 표준 입력으로 받던 JSON과 같은 내용이에요. rm -rf가 있으면 종료 코드 대신 딕셔너리를 돌려줘요. permissionDecision을 deny로, permissionDecisionReason에 까닭과 다음에 할 일을 적어요. 막을 게 없으면 빈 딕셔너리를 돌려줘요. 모양이 다르면 막지 못해요. 3강처럼 숫자 2를 돌려주거나 permissionDecision만 돌려주면 명령이 그대로 실행돼요. 옵션의 hooks에 PreToolUse와 HookMatcher로 Bash일 때 이 함수를 부르라고 적어요. allowed_tools로 rm은 묻지 않고 실행하게 열어 뒀어요. 화면에서는 설명 줄과 옵션의 앞부분을 줄였어요.", part=("p4", "코드 훅"))
 
 o = d.page("hook_run", "4. 코드 훅", "rm을 열어 뒀지만 함수 훅이 막아서 build가 그대로예요")
 t = Term(96, 200, 1728, [("cmd", "uv run code_hook.py")] + run_rows("168-03"), fs=27, title="터미널 · ~/harness/src", sid="hook_run")
@@ -286,7 +287,7 @@ o.append(c.band(2, c.find("return PermissionResultAllow"), c.find("return Permis
 o.append(c.band(2, c.find("return PermissionResultDeny"), c.find("return PermissionResultDeny"), ERR))
 o.append(c.mark(3, c.find("can_use_tool="), "can_use_tool=ask_owner", LIM))
 o.append(why("승인 함수가 없으면 위험한 도구를 아예 빼거나 모두 열어 두는 수밖에 없어요", 4))
-d.save("approve_code", o, "approve.py는 can_use_tool에 ask_owner 함수를 줘요. 모델이 미리 허락하지 않은 도구를 쓰려 할 때마다 이 함수가 불려요. 도구 이름과 입력을 받아서 PermissionResultAllow를 돌려주면 실행되고, PermissionResultDeny를 돌려주면 그 메시지가 모델에게 가요. 실제 서비스라면 여기서 사장님 화면에 승인 버튼을 띄우고 기다려요. 이 예제는 APPROVED 목록으로 대신 정했어요. uv run main.py만 허락해요. LangChain과 LangGraph 4강에서 쓰기 도구 앞에 사람 승인을 둔 것과 같은 자리예요. can_use_tool을 쓸 때는 질문을 글자 하나가 아니라 메시지를 흘려보내는 함수로 줘야 해요. 그 부분은 화면에서 뺐어요.", part=("p5", "사람 승인"))
+d.save("approve_code", o, "approve.py는 can_use_tool에 ask_owner 함수를 줘요. 모델이 미리 허락하지 않은 도구를 쓰려 할 때마다 이 함수가 불려요. 도구 이름과 입력을 받아서 PermissionResultAllow를 돌려주면 실행되고, PermissionResultDeny를 돌려주면 그 메시지가 모델에게 가요. 실제 서비스라면 여기서 사장님 화면에 승인 버튼을 띄우고 기다려요. 이 예제는 APPROVED 목록으로 대신 정했어요. uv run main.py만 허락해요. LangChain과 LangGraph 4강에서 쓰기 도구 앞에 사람 승인을 둔 것과 같은 자리예요. can_use_tool을 쓸 때는 질문을 글자 하나가 아니라 메시지를 내보내는 함수로 줘야 해요. 값을 하나 내보내고 멈추는 yield로 만들어요. 그 부분은 화면에서 뺐어요.", part=("p5", "사람 승인"))
 
 o = d.page("approve_run", "5. 사람 승인", "uv run main.py는 승인되고, rm -rf build는 거절됐어요")
 t = Term(96, 200, 1728, [("cmd", "uv run approve.py")] + run_rows("168-04"), fs=26, title="터미널 · ~/harness/src", sid="approve_run", lh=1.36)

@@ -6,7 +6,7 @@ from show import show
 
 
 async def block_rm(input_data: dict, tool_use_id: str | None, context) -> dict:
-    """167강의 block_rm.py를 파이썬 함수로 옮긴 훅이에요."""
+    """3강의 block_rm.py를 파이썬 함수로 옮긴 훅이에요."""
     command = input_data["tool_input"].get("command", "")
     if "rm -rf" in command:
         print(f"  (훅이 막음: {command})")

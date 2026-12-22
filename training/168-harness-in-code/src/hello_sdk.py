@@ -4,7 +4,7 @@ from claude_agent_sdk import ClaudeAgentOptions, query
 
 from show import show
 
-# 166강 0절의 환경 변수 셋(ANTHROPIC_BASE_URL 등)을 켜 둔 터미널에서 실행해요.
+# 2강 0절의 환경 변수 셋(ANTHROPIC_BASE_URL 등)을 켜 둔 터미널에서 실행해요.
 SYSTEM_PROMPTS = {
     "SDK 기본": None,  # 거의 비어 있는 시스템 프롬프트
     "Claude Code와 같게": {"type": "preset", "preset": "claude_code"},
