@@ -282,7 +282,7 @@
     "htmlSha256": "62a04f87336ed70a1f73bc39930f7e6b1ca0c827ed458bbfa3a5ecae1598d755"
   },
   "extras/agent-harness/agent-harness-slides.pdf": {
-    "htmlSha256": "c47f71f71e7aecfc1b99caa83ab6632256bcb09438cac03d6d806185fe186069"
+    "htmlSha256": "e26fc6a82a6a4e9d9a16b279709cb478ea66d8d6879979d7908d6ff6d8443d68"
   },
   "100-next-cache/next-cache-slides.pdf": {
     "htmlSha256": "653cd03a0705e2bfcfdd2104b118b55d62d6c37a2d7ca0cae15135c10ac47982"
@@ -480,19 +480,19 @@
     "htmlSha256": "fb527d65d3d761dc49b3acc905defbf615ce37257c635b0d0751a90cf04c4812"
   },
   "165-workflow-vs-agent/workflow-vs-agent-slides.pdf": {
-    "htmlSha256": "1170888031b1ad571f62457c41bf68aebe423601de1bdbbeca6858cf39ce9931"
+    "htmlSha256": "b164e933be1811f6efa9e64c2216023c977c2c7d3d5bee8d77c6aaf50661cd97"
   },
   "166-harness-rules/harness-rules-slides.pdf": {
-    "htmlSha256": "824d85d8dbb6de9ea35f918e1222eccdcab08e60b8259280fff9442108be373c"
+    "htmlSha256": "c01c0b629512ae3131bf2ab1b2e820de1baadedcbe0b1a230823b7bc16a42608"
   },
   "167-harness-skills-hooks/harness-skills-hooks-slides.pdf": {
-    "htmlSha256": "5cb43fd5c55cfaacd27b1ca9538877916a14957c615ecfeaf391e6324c7f2140"
+    "htmlSha256": "75f6e293727158fea8a78a0a2c0da22158be0d60e54493b0a63524d8565680b1"
   },
   "168-harness-in-code/harness-in-code-slides.pdf": {
-    "htmlSha256": "751ebe8123c426f4fe753385ea953cfda141fc3e5ceafb85f11f75e819ccc467"
+    "htmlSha256": "a45528613bf99af16aea8bd008c50cca24beae9b35513670386ff87795a949a6"
   },
   "169-subagents/subagents-slides.pdf": {
-    "htmlSha256": "a1c0ff37c3da9f518a70181d336cc65557563abd04ac755a09720771a33b05ca"
+    "htmlSha256": "9d933c4b72134606cf3b8bd426e88f914b81ee75ee67ace4b87e49366c3d871c"
   },
   "170-llm-cost/llm-cost-slides.pdf": {
     "htmlSha256": "f752397681a4e77e818445377111aed70ff252a6a67c07f9ec0ca9fc9ed0a677"
