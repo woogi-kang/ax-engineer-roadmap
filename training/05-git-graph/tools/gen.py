@@ -356,7 +356,7 @@ bp = [sec("bigpic")] + head("큰 그림", "Git Graph는 내 컴퓨터에 있는 
 # my computer band
 bp.append(f'<div style="position:absolute;left:96px;top:450px;width:1728px;height:590px;border:3px dashed #B9C2D3;border-radius:28px"></div>')
 bp.append(label(136, 470, 600, "내 컴퓨터", size=30, color=BL))
-bterm, _ = terminal([("$", "git commit -m ..."), ("$", "git push origin main"), ("$", "git fetch origin")], 136, 640, 520, size=28, tid="bp-term")
+bterm, _ = terminal([("$", 'git commit -m "feat: 버튼 추가"'), ("$", "git push origin main"), ("$", "git fetch origin")], 136, 640, 520, size=24, tid="bp-term")
 bp += bterm
 # repo: a column of dots
 RX, RY = 960, 560
@@ -475,8 +475,8 @@ ins += [spot_off(5), cursor_off(5)]
 ins += steps(1310, 250, 514, [("왼쪽 막대의 확장 아이콘", "Windows Ctrl+Shift+X<br>Mac Cmd+Shift+X"),
                               ("검색창에 git graph", None),
                               ("만든 사람이 mhutchie인지<br>보고 Install", None)], order0=2,
-             foot="설치가 끝나면 Install 자리에<br>톱니바퀴가 나와요.")
-W("install", ins, "확장 탭에서 mhutchie가 만든 Git Graph를 설치해요. VS Code 왼쪽 세로 막대에서 네모 네 개 모양 아이콘이 확장(Extensions)이에요. 검색 결과에 이름이 비슷한 확장이 여러 개 나오니 만든 사람을 꼭 봐요. 설치하고 VS Code를 다시 켤 필요는 없어요. 화면이 한국어로 되어 있으면 Install 대신 설치라고 나와요.")
+             foot="VS Code가 없으면 먼저<br>code.visualstudio.com에서 받아요.")
+W("install", ins, "확장 탭에서 mhutchie가 만든 Git Graph를 설치해요. VS Code가 아직 없으면 README 실습 1을 보고 먼저 설치해요. VS Code 왼쪽 세로 막대에서 네모 네 개 모양 아이콘이 확장(Extensions)이에요. 검색 결과에 이름이 비슷한 확장이 여러 개 나오니 만든 사람을 꼭 봐요. 설치가 끝나면 Install 자리에 톱니바퀴가 나와요. VS Code를 다시 켤 필요는 없어요. 화면이 한국어로 되어 있으면 Install 대신 설치라고 나와요.")
 
 op = [sec("open")] + head("설치하고 열기", "저장소 폴더를 열고, 아래 막대의 Git Graph를 눌러요", "#3A4150")
 VL, VT, VW, VH = 96, 200, 1150, 840
@@ -578,9 +578,11 @@ W("labels", lb, "굵은 글씨에 색 테두리인 이름표가 지금 있는 �
 # origin: GitHub panel beside my Git Graph
 og = [sec("origin")] + head("화면 읽기", "origin/main은 마지막으로 GitHub과 주고받은 위치예요", PUR)
 g, geo = gg(ST["sc3"], L=96, T=330, W=1060, s=1.75, cols=("commit",), pre="og-", win_h=408)
+GX, GY, GW_ = 1220, 330, 604
+# the moving commit sits under both windows: it leaves the GitHub card and disappears into my Git Graph
+og.append(f'<div{PATH(2, "og-road", 1300)} style="position:absolute;left:{1010-15}px;top:{GY+40-15}px;width:30px;height:30px;border-radius:50%;background:{LANE_C[0]};box-shadow:0 0 0 4px #1F1F1F"></div>')
 og += g
 og.append(label(96, 250, 700, "내 Git Graph", size=32, color=INK))
-GX, GY, GW_ = 1220, 330, 604
 og.append(f'<div id="og-gh" style="position:absolute;left:{GX}px;top:{GY}px;width:{GW_}px;height:408px;background:#FFFFFF;border:2px solid {HAIR};border-radius:20px;overflow:hidden;box-shadow:{SHADOW}">'
           f'<div style="height:72px;background:{PUR};display:flex;flex-direction:row;align-items:center;gap:14px;padding:0 26px"><x-icon name="Cloud" style="width:36px;height:36px;color:#FFFFFF"></x-icon>'
           + p("font-size:28px;font-weight:700;color:#FFFFFF", "GitHub · kim/hello-git") + '</div>'
@@ -595,7 +597,6 @@ og.append(f'<div style="position:absolute;left:96px;top:{GY + 480}px;width:1728p
 og.append(label(96, GY + 530, 1728, "팀원 lee가 올린 b9f30e5는 GitHub에만 있고 내 Git Graph에는 아직 없어요.", 1, size=36))
 og.append('<svg viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none">'
           f'<path id="og-road" d="M{GX+30},{GY+127} C{GX-60},{GY-60} 1100,{GY-60} 1010,{GY+40}" fill="none" stroke="none"/></svg>')
-og.append(f'<div{PATH(2, "og-road", 1300)} style="position:absolute;left:{1010-15}px;top:{GY+40-15}px;width:30px;height:30px;border-radius:50%;background:{LANE_C[0]};box-shadow:0 0 0 4px #1F1F1F"></div>')
 og.append(label(96, GY + 620, 1728, f'<span style="font-family:{MONO};color:{PUR}">git fetch origin</span>을 쳐야 내 컴퓨터로 받아지고 그림에 나타나요.', 2, size=32, color=SUB, weight=400))
 W("origin", og, "이름표가 main | origin 하나로 붙어 있어도 GitHub과 같다는 보장은 없어요. origin/main은 마지막으로 push하거나 fetch했을 때의 GitHub main 위치예요. 그 뒤에 팀원이 올린 커밋은 git fetch origin을 쳐야 내 컴퓨터로 받아지고 Git Graph에 나타나요. 2강에서 git log --oneline과 git log --oneline origin/main을 따로 쳐서 비교했던 걸 Git Graph는 한 화면에 보여 줘요.")
 
@@ -665,7 +666,7 @@ scene("sc3", "실습 3 · git push origin main", "origin이 main 옆에 붙어�
       [("uline", 1, (2, 21, 33), PUR), ("ringid", 2, "ref-B-0", PUR)])
 scene("sc4", "실습 4 · git fetch origin", "팀원 커밋이 받아지고 origin/main이 main보다 위로 가요", "sc4",
       [("#", "# 팀원 lee가 GitHub에 push했어요"), ("$", "git fetch origin"), ("o", "From https://github.com/kim/hello-git"), ("o", f"   {h7('B')}..{h7('L')}  main       -> origin/main")],
-      "팀원 lee가 GitHub에 커밋을 올렸어요. git fetch origin으로 받아 오면 lee의 커밋 b9f30e50이 맨 위에 생기고 origin/main 이름표가 붙어요. 작성자 칸에 lee가 보여요. 굵은 main은 아직 아래에 있어요. fetch는 기록만 받아 오고 내 파일은 바꾸지 않아서 내 폴더는 아직 예전 모습이에요.",
+      "팀원 lee가 GitHub에 커밋을 올렸어요. git fetch origin으로 받아 오면 lee의 커밋 b9f30e50이 맨 위에 생기고 origin/main 이름표가 붙어요. 작성자 칸에 lee가 보여요. 굵은 main은 아직 아래에 있어요. fetch는 기록만 받아 오고 내 파일은 바꾸지 않아서 내 폴더는 아직 예전 모습이에요. 혼자 할 때는 GitHub 웹에서 README.md를 고쳐 커밋하면 같은 그림이 나와요(README 실습 3).",
       [("zoom", 1, (0, 1, 1304)), ("zoomoff", 2)], color=GR)
 scene("sc5", "실습 5 · git pull origin main", "main이 올라가서 origin과 다시 붙어요", "sc5",
       [("$", "git pull origin main"), ("o", "From https://github.com/kim/hello-git"), ("o", " * branch            main       -> FETCH_HEAD"), ("o", f"Updating {h7('B')}..{h7('L')}"), ("o", "Fast-forward"),
