@@ -119,7 +119,7 @@ export const axSlides: Record<string, AxSlide[]> = {
       steps: [
         { step: "01", title: "저장소 받기", desc: "git clone으로 받고 labs 폴더로 이동해요." },
         { step: "02", title: "레퍼런스 실행", desc: "uv run pytest를 치면 가상 환경과 pytest를 준비하고 테스트까지 돌려요." },
-        { step: "03", title: "결과 확인", desc: "끝에 105 passed가 나왔는지 봐요. 다음부터는 가상 환경을 켜고 pytest만 쳐요." },
+        { step: "03", title: "결과 확인", desc: "끝에 114 passed가 나왔는지 봐요. 다음부터는 가상 환경을 켜고 pytest만 쳐요." },
         { step: "04", title: "starter로 바꾸기", desc: "환경 변수 AX_LAB_TARGET을 starter로 정하고 실패 목록을 기록해요." },
       ],
     },
@@ -128,7 +128,7 @@ export const axSlides: Record<string, AxSlide[]> = {
       kicker: "테스트 수",
       title: "랩마다 테스트 수가 달라요",
       stats: [
-        { value: "105", label: "코드 랩 10개", note: "2026-12-19 저장소 기준" },
+        { value: "114", label: "코드 랩 10개", note: "2026-12-23 저장소 기준" },
         { value: "24", label: "가장 많은 랩", note: "02 업무 분석 · 승인을 막아야 할 행위자 값 15개 포함" },
         { value: "33", label: "스킬·캡스톤", note: "FastAPI와 httpx 설치 뒤 실행" },
       ],
@@ -1445,7 +1445,7 @@ export const axSlides: Record<string, AxSlide[]> = {
       title: "이벤트마다 인덱스가 할 일이 달라요",
       items: [
         { badge: "미래 시행", title: "개정판 등록", desc: "새 판을 넣고 구판의 effective_until을 채워요. 기준일로 하나만 남겨요." },
-        { badge: "즉시 시행", title: "구판 기간 닫기", desc: "구판의 effective_until을 시행일 전날로 채워요. 통째로 빼면 개정 전 날짜의 질문에 답하지 못해요." },
+        { badge: "즉시 시행", title: "구판 기간 닫기", desc: "구판의 effective_until을 시행일 전날로 채워요. 통째로 빼면 개정 전 날짜의 질문에 틀린 답이 나갈 수 있어요." },
         { badge: "폐지", title: "기간만 닫기", desc: "후속 문서가 없으면 그 뒤 날짜의 질문은 보류해요. 실습의 숙박비 TR-04가 이 경우예요." },
         { badge: "잘못 올림", title: "철회 기록", desc: "새 판으로 덮지 말고 철회를 기록한 뒤 이전 판을 되살려요. 워크벤치에는 아직 없어요." },
       ],
