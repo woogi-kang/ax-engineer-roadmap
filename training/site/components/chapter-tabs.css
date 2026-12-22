@@ -1,0 +1,14 @@
+/* 수업 영역 탭: 슬라이드 아래에 붙어 영역을 전환해요. 개발 기초와 AX 강의가 같이 써요. */
+.tabs.lesson-links { position: sticky; top: var(--top-h); z-index: 5; margin: var(--sp-4) 0 0; background: var(--bg); gap: var(--sp-4); align-items: center; }
+.lesson-tab { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: var(--sp-3) 2px; font-size: var(--fs-ui); font-weight: var(--fw-semibold); color: var(--sub); border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; }
+.lesson-tab:hover { color: var(--ink); }
+.lesson-tab:focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; border-radius: var(--r-s); }
+.lesson-tab[aria-selected="true"] { color: var(--ac); border-color: var(--ac); }
+.lesson-tab-n { font-size: var(--fs-xs); font-weight: var(--fw-semibold); color: var(--mute); background: var(--hover); padding: 1px 6px; border-radius: var(--r-full); font-variant-numeric: tabular-nums; }
+.lesson-tab[aria-selected="true"] .lesson-tab-n { background: var(--ac-s); color: var(--ac); }
+.lesson-tab-all { margin-left: auto; font-size: var(--fs-xs); color: var(--mute); }
+.lesson-tab-all[aria-pressed="true"] { color: var(--ac); }
+
+@media (width <= 680px) {
+  .tabs.lesson-links { gap: var(--sp-5); }
+}

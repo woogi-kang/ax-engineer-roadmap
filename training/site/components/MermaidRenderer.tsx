@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
+import "./mermaid.css";
 
 function isDarkMode(): boolean {
   if (typeof document === "undefined") return false;
@@ -10,7 +12,9 @@ function isDarkMode(): boolean {
   return window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? false;
 }
 
-export default function MermaidRenderer({ dep }: { dep: string }) {
+/** 화면에 있는 Mermaid 도해를 그려요. 어느 화면에 도해가 들어와도 빠지지 않게 app/layout.tsx에서 한 번만 불러요. */
+export default function MermaidRenderer() {
+  const dep = usePathname();
   useEffect(() => {
     let cancelled = false;
 

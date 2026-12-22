@@ -10,6 +10,7 @@ import TopMenu from "@/components/TopMenu";
 import ThemeToggle from "@/components/ThemeToggle";
 import GitHubStars from "@/components/GitHubStars";
 import SideToggle from "@/components/SideToggle";
+import MermaidRenderer from "@/components/MermaidRenderer";
 import SearchDialog from "@/components/SearchDialog";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
@@ -132,6 +133,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </div>
         </div>
         <SearchDialog />
+        <MermaidRenderer />
         {cfAnalyticsToken ? (
           <script
             defer

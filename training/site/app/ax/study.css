@@ -459,11 +459,6 @@
 .ax-intro p { margin: 0; }
 .ax-graphic { margin: var(--sp-6) 0 0; border-radius: var(--r-l); border: 1px solid var(--line); padding: clamp(14px, 3vw, 26px); background: var(--card); box-shadow: var(--shadow-xs); }
 
-/* Mermaid 다이어그램 카드 */
-.ax-mermaid { margin: var(--sp-5) 0; padding: clamp(14px, 2.5vw, 24px); border: 1px solid var(--line); border-radius: var(--r-l); background: var(--card); overflow-x: auto; text-align: center; }
-.ax-mermaid svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
-.ax-mermaid .mermaid-fallback { margin: 0; text-align: left; font-size: var(--fs-sm); color: var(--sub); background: transparent; border: none; padding: 0; white-space: pre; }
-
 .ax-study .prose { max-width: var(--w-text); font-size: var(--fs-body); line-height: var(--lh-body); margin-top: var(--sp-8); }
 .ax-study .prose > :first-child { margin-top: 0; }
 .ax-study .prose h2 { font-size: var(--fs-h2); margin: var(--sp-10) 0 var(--sp-3); padding-top: var(--sp-5); border-top: 1px solid var(--line); }
