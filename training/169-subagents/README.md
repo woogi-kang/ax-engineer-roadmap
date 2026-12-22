@@ -34,7 +34,7 @@
 | 파트 | 쪽 | 내용 |
 | --- | :---: | --- |
 | 1 · 들어가기 | 3~5 | 대화 창이 차는 일, 서브에이전트 한 장 그림, 라떼 가격이 다른 두 파일 |
-| 2 · 서브에이전트 만들기 | 6~8 | `.claude/agents/price-checker.md`의 `tools`와 `model: inherit`, 기다리게 하는 설정과 모델 이름, `(서브)` 표시 |
+| 2 · 서브에이전트 만들기 | 6~8 | `.claude/agents/price-checker.md`의 `tools`와 `model: inherit`, 보고를 받고 답하게 하는 설정과 모델 이름, `(서브)` 표시 |
 | 3 · 혼자와 맡기기 | 9~13 | 혼자 할 때, 맡길 때, 어느 대화 창에 무엇이 쌓이나, 입력 합계 5,418과 8,442, 나눌 때와 나누지 않을 때 |
 | 4 · 권한 줄이기 | 14~15 | 읽기 담당에게 고치게 했더니 메인이 직접 고친 장면, 메인 쪽에서 막기 |
 | 5 · 코드로 정하기 | 16~18 | `AgentDefinition`, 레몬 에이드까지 다르다는 틀린 보고, 보고에 근거 적기 |
@@ -92,10 +92,10 @@ model: inherit
 ```
 
 - `tools: Read`로 읽기 도구만 줘요. 쓰지 않으면 메인의 도구를 모두 물려받아요.
-- `model: inherit`는 메인과 같은 모델을 쓰라는 뜻이에요. 정하지 않으면 메인 모델이 `sonnet` 같은 이름을 골라 서브에이전트에 붙일 수 있는데, 로컬 모델로 실습할 때는 그 이름의 모델이 없어요.
+- `model: inherit`는 메인과 같은 모델을 쓰라는 뜻이에요. 메인이 모델을 따로 고르지 않았을 때 쓰는 값이라서, 메인이 부를 때 `sonnet`을 고르면 그쪽이 먼저예요.
 - 아래 줄들은 이 담당의 시스템 프롬프트가 돼요.
 
-서브에이전트는 기본으로 뒤에서(background) 돌고, 메인은 끝나기를 기다리지 않을 수 있어요. 실습에서는 결과를 받고 끝나도록 환경 변수 하나를 더 켜요. 로컬 모델로 실습할 때는 모델 이름도 모두 로컬 모델로 돌려 둬요.
+서브에이전트는 기본으로 뒤에서(background) 돌아요. 메인이 먼저 답하고, `claude -p`는 서브에이전트가 끝나기를 최대 10분 기다렸다가 메인을 한 번 더 불러요. 답과 기록이 두 번으로 나뉘어 읽기 어려워서, 첫 줄로 한 번에 끝나게 해요. 아래 세 줄은 메인이 `sonnet` 같은 이름을 골라도 로컬 모델로 가게 해요.
 
 ```bash
 export CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1
@@ -259,7 +259,7 @@ uv run sdk_agents.py
 | --- | --- |
 | `.claude/agents/이름.md` (`name`, `description`, `tools`, `model`) | 서브에이전트 정하기 |
 | `--tools Agent,Read` | 메인이 서브에이전트를 부를 수 있게 하기 |
-| `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1` | 서브에이전트가 끝날 때까지 기다리기 |
+| `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1` | 서브에이전트를 뒤로 보내지 않고, 보고를 받은 뒤 답하기 |
 | `ANTHROPIC_DEFAULT_SONNET_MODEL` 등 | 모델 이름을 로컬 모델로 돌리기 |
 | `AgentDefinition(description=, prompt=, tools=, model=)`, `agents={…}` | SDK로 서브에이전트 정하기 |
 | `setting_sources=[]` | SDK가 폴더의 설정 파일을 읽지 않게 하기 |
@@ -268,9 +268,9 @@ uv run sdk_agents.py
 
 | 메시지·증상 | 원인 | 해결 |
 | --- | --- | --- |
-| `Async agent launched successfully.` 뒤 결과 없이 끝나요 | 서브에이전트가 뒤에서 돌고 메인은 기다리지 않았어요 | `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1` |
+| `Async agent launched successfully.` 뒤에 보고 없는 답이 먼저 나와요 | 서브에이전트가 뒤에서 돌아서 메인이 먼저 답했어요. 보고를 받은 답은 뒤에 한 번 더 나와요 | `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1` |
 | 서브에이전트가 "Read 도구가 없다"며 실패해요 | 메인에 준 도구(`--tools`)에 Read가 없어요 | 서브에이전트가 쓸 도구도 메인의 `--tools`에 넣어요 |
-| 서브에이전트가 모델 오류로 멈춰요 | `sonnet` 같은 모델 이름이 로컬에 없어요 | `model: inherit`, `ANTHROPIC_DEFAULT_*_MODEL` |
+| 서브에이전트가 모델 오류로 멈춰요 | 메인이 고른 `sonnet` 같은 모델이 로컬에 없어요. `model: inherit`만으로는 막지 못해요 | `ANTHROPIC_DEFAULT_*_MODEL` 세 줄을 켜요 |
 | 맡기라고 했는데 메인이 직접 해요 | 메인도 같은 도구를 가지고 있어요 | 메인의 도구를 줄이거나 deny·훅으로 막아요 |
 | 서브에이전트 보고가 틀렸어요 | 메인은 보고만 받아서 확인할 수 없어요 | 보고에 근거를 적게 하고 중요한 것은 다시 확인해요 |
 
@@ -285,8 +285,8 @@ python3 ../tools/fill_llm_responses.py 169-subagents
 ```
 
 - 출력은 2026-12-21 클라우드 작업 컴퓨터에서 받았어요. 2강과 같은 설정이고, 로그인 정보가 없는 빈 HOME으로 실행해서 Anthropic 계정, 구독, API 키를 쓰지 않았어요.
-- 처음 시험에서는 `--tools Task`(옛 이름)만 주고 실행했는데, 서브에이전트가 뒤에서 시작돼 메인이 먼저 끝났고, 서브에이전트는 Read가 없다며 실패했어요. 메인 모델은 서브에이전트 모델로 `sonnet`을 골랐어요. 문제 해결의 첫 세 줄이 그때 본 것이에요.
-- 서브에이전트를 부르는 도구 이름은 Claude Code 2.1.63부터 `Task`에서 `Agent`로 바뀌었고, `Task`도 별칭으로 받아요(Claude Code 문서 "Create custom subagents", 2026-12-21 확인). 기다리기 설정, 앞머리 칸(`tools`, `model: inherit`, `background` 등)도 같은 문서에서 확인했어요.
+- 처음 시험에서는 `--tools Task`(옛 이름)만 주고 실행했는데, 서브에이전트가 뒤에서 시작돼 메인이 먼저 답했고, 서브에이전트는 Read가 없다며 실패했어요. 메인 모델은 서브에이전트 모델로 `sonnet`을 골랐어요. 문제 해결의 첫 세 줄이 그때 본 것이에요.
+- 서브에이전트를 부르는 도구 이름은 Claude Code 2.1.63부터 `Task`에서 `Agent`로 바뀌었고, `Task`도 별칭으로 받아요(Claude Code 문서 "Create custom subagents", 2026-12-21 확인). 기다리기 설정, 앞머리 칸(`tools`, `model: inherit`, `background` 등)도 같은 문서에서 확인했어요. 모델을 고르는 순서는 같은 문서에서, `claude -p`가 뒤에서 도는 일을 기다리는 시간은 문서 "Run Claude Code programmatically"에서 다시 봤어요(2026-12-22 확인).
 - 169-03에서 메인이 고친 `menu.md`는 임시 폴더라 수업 폴더는 바뀌지 않아요.
 - 에이전트 팀(서로 메시지를 주고받는 여러 세션), 워크트리 나누기(`isolation: worktree`), 서브에이전트 기억(`memory`)은 다루지 않아요.
 - "현업에서는" 링크: /ax/multi-agent
@@ -295,7 +295,6 @@ python3 ../tools/fill_llm_responses.py 169-subagents
 
 ```bash
 python3 tools/gen.py slides
-python3 ../tools/blindcheck.py slides   # 브라우저 없이 겹침을 어림으로 봐요
 node ../tools/build_player.js slides subagents-slides.html
 node ../tools/export.js slides subagents-slides.pdf
 ```

@@ -154,22 +154,22 @@ o.append(c.tag(3, c.find("model:"), "메인과 같은 모델", AG))
 o.append(c.band(4, c.find("당신은"), c.find("3."), SUB_, 0.30))
 o.append(c.tag(4, c.find("당신은"), "이 담당의 시스템 프롬프트", SUB_))
 o.append(caption(200 + c.h + 40, "description은 메인이 이 담당을 언제 부를지 고를 때 읽어요. 3강 스킬의 설명과 같은 자리예요.", 5))
-d.save("agent_md", o, "서브에이전트는 프로젝트의 .claude/agents 폴더에 마크다운 파일 하나로 만들어요. 위쪽 칸에 name과 description을 적어요. description은 메인이 이 담당을 언제 부를지 고를 때 읽어요. tools에는 Read만 줬어요. 적지 않으면 메인의 도구를 모두 물려받아요. model을 inherit로 두면 메인과 같은 모델을 써요. 정하지 않으면 메인 모델이 sonnet 같은 이름을 골라 붙일 수 있는데, 로컬 모델로 실습할 때는 그런 이름의 모델이 없어요. 아래 줄들은 이 담당의 시스템 프롬프트가 돼요. 셋째 줄에 보고 모양을 정해 둔 것을 기억해 두세요.", part=("p2", "서브에이전트 만들기"))
+d.save("agent_md", o, "서브에이전트는 프로젝트의 .claude/agents 폴더에 마크다운 파일 하나로 만들어요. 위쪽 칸에 name과 description을 적어요. description은 메인이 이 담당을 언제 부를지 고를 때 읽어요. tools에는 Read만 줬어요. 적지 않으면 메인의 도구를 모두 물려받아요. model을 inherit로 두면 메인과 같은 모델을 써요. 메인이 모델을 따로 고르지 않았을 때 쓰는 값이에요. 메인이 sonnet을 골라도 로컬 모델로 가게 하려면 다음 쪽의 세 줄이 필요해요. 아래 줄들은 이 담당의 시스템 프롬프트가 돼요. 셋째 줄에 보고 모양을 정해 둔 것을 기억해 두세요.", part=("p2", "서브에이전트 만들기"))
 
-o = d.page("env", "2. 서브에이전트 만들기", "기다리게 하는 설정과 모델 이름 셋을 더 켜요")
+o = d.page("env", "2. 서브에이전트 만들기", "보고를 받고 답하게 하는 설정과 모델 이름 셋을 더 켜요")
 c = Code(96, 200, 1728, "export CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1\nexport ANTHROPIC_DEFAULT_SONNET_MODEL=qwen3-4b-32k\nexport ANTHROPIC_DEFAULT_OPUS_MODEL=qwen3-4b-32k\nexport ANTHROPIC_DEFAULT_HAIKU_MODEL=qwen3-4b-32k",
          title="2강 환경 변수 셋에 더해서", lang="sh", fs=34, sid="env", lh=1.75)
 o.append(c.html())
 o.append(c.band(1, 0, 0, LIM))
-o.append(c.tag(1, 0, "서브에이전트가 끝날 때까지 기다려요", LIM))
+o.append(c.tag(1, 0, "보고를 받은 뒤에 한 번만 답해요", LIM))
 o.append(c.band(2, 1, 3, AG))
 o.append(c.tag(2, 2, "어떤 이름을 골라도 로컬 모델로", AG))
 sy = 200 + c.h + 50
 o.append(f'<div{rise(3)} style="position:absolute;left:96px;top:{sy}px;width:1728px;height:230px;box-sizing:border-box;padding:0 32px;border-radius:16px;background:#FFFFFF;border:3px solid {ERR};display:flex;flex-direction:column;justify-content:center;gap:10px">'
          + p(f"font-size:26px;font-weight:700;color:{ERR}", "처음 시험에서 본 일 (이 설정이 없을 때)")
-         + p(f"font-size:31px;line-height:1.5;font-weight:700;color:{INK};word-break:keep-all", "서브에이전트가 뒤에서 시작돼 메인이 먼저 끝났고, 서브에이전트는 Read가 없다며 실패했어요.<br>메인은 서브에이전트 모델로 sonnet을 골랐어요.") + '</div>')
-o.append(why("서브에이전트는 기본으로 뒤에서 돌아서, claude -p는 결과를 받기 전에 끝날 수 있어요", 4))
-d.save("env", o, "2강의 환경 변수 셋에 네 개를 더 켜요. 서브에이전트는 기본으로 뒤에서 돌고, 메인은 끝나기를 기다리지 않을 수 있어요. 한 번 묻고 끝나는 claude -p에서는 결과를 받기 전에 끝나 버려요. CLAUDE_CODE_DISABLE_BACKGROUND_TASKS를 1로 두면 서브에이전트가 끝날 때까지 기다려요. 아래 셋은 메인 모델이 sonnet, opus, haiku 중 어떤 이름을 골라도 내 로컬 모델로 가게 해요. 아래 상자는 수업 준비 첫 시험에서 본 일이에요. 문제 해결 표의 첫 세 줄이 그때 본 것이에요. 서브에이전트를 부르는 도구 이름은 예전에 Task였고 지금은 Agent예요.")
+         + p(f"font-size:31px;line-height:1.5;font-weight:700;color:{INK};word-break:keep-all", "서브에이전트가 뒤에서 시작돼 메인이 먼저 답했고, 서브에이전트는 Read가 없다며 실패했어요.<br>메인은 서브에이전트 모델로 sonnet을 골랐어요.") + '</div>')
+o.append(why("서브에이전트는 기본으로 뒤에서 돌아서, 답과 기록이 두 번으로 나뉘어 읽기 어려워요", 4))
+d.save("env", o, "2강의 환경 변수 셋에 네 개를 더 켜요. 서브에이전트는 기본으로 뒤에서 돌아서, 메인이 먼저 답해요. claude -p는 서브에이전트가 끝나기를 최대 10분 기다렸다가 메인을 한 번 더 불러요. 그러면 답과 기록이 두 번으로 나뉘어 읽기 어려워요. CLAUDE_CODE_DISABLE_BACKGROUND_TASKS를 1로 두면 메인이 보고를 받은 뒤에 한 번만 답해요. 아래 셋은 메인 모델이 sonnet, opus, haiku 중 어떤 이름을 골라도 내 로컬 모델로 가게 해요. 아래 상자는 수업 준비 첫 시험에서 본 일이에요. 문제 해결 표의 첫 세 줄이 그때 본 것이에요. 서브에이전트를 부르는 도구 이름은 예전에 Task였고 지금은 Agent예요.")
 
 SR = rd("src", "show_run.py")
 o = d.page("mark", "2. 서브에이전트 만들기", "parent_tool_use_id가 있으면 서브에이전트 안에서 일어난 일이에요")
@@ -336,26 +336,26 @@ d.save("path", o, "이 과목에서 걸어온 길을 한 줄로 놓았어요. 1�
 # =====================================================================================================================
 # wrap
 # =====================================================================================================================
-d.trouble([["Async agent launched successfully. 뒤 결과 없이 끝나요", "서브에이전트가 뒤에서 돌고 메인이 기다리지 않았어요", "CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1"],
+d.trouble([["Async agent launched successfully. 뒤에 보고 없는 답이 먼저 나와요", "서브에이전트가 뒤에서 돌아서 메인이 먼저 답했어요", "CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1"],
            ["서브에이전트가 Read 도구가 없다며 실패해요", "메인의 --tools에 Read가 없어요", "서브에이전트가 쓸 도구도 메인의 --tools에 넣어요"],
-           ["서브에이전트가 모델 오류로 멈춰요", "sonnet 같은 모델 이름이 로컬에 없어요", "model: inherit, ANTHROPIC_DEFAULT_*_MODEL"],
+           ["서브에이전트가 모델 오류로 멈춰요", "메인이 고른 sonnet 같은 모델이 로컬에 없어요", "ANTHROPIC_DEFAULT_*_MODEL 세 줄을 켜요"],
            ["맡기라고 했는데 메인이 직접 해요", "메인도 같은 도구를 가지고 있어요", "메인의 도구를 줄이거나 deny·훅으로 막아요"],
            ["서브에이전트 보고가 틀렸어요", "메인은 보고만 받아서 확인할 수 없어요", "보고에 근거를 적게 하고 중요한 것은 다시 확인해요"]],
           "첫 세 줄은 수업 준비 첫 시험에서 실제로 겪은 일이에요. Async agent launched successfully는 서브에이전트가 뒤에서 시작됐다는 메시지예요. 뒤의 두 줄은 오늘 실행에서 본 장면이에요. 메인이 직접 고친 일과, 틀린 보고를 그대로 옮긴 일이에요. 둘 다 오류 메시지가 없어서 더 조심해야 해요.",
           cols=(("메시지·증상", 690), ("원인", 512), ("해결", 526)), fs=22, rowh=112)
 d.recap([("서브에이전트 만들기", ".claude/agents/", "name, description, tools: Read, model: inherit", RULE),
          ("메인이 맡기게 하기", "--tools Agent,Read", "서브에이전트가 쓸 도구도 메인에", TOOL),
-         ("끝까지 기다리기", "환경 변수", "CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1", LIM),
+         ("보고를 받고 답하기", "환경 변수", "CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1", LIM),
          ("코드로 정하기", "AgentDefinition", 'agents={"price-checker": price_checker}', SUB_),
          ("맡기면 안 되는 일 막기", "메인의 도구 줄이기", "--tools Agent,Read, deny, 훅", LIM),
          ("보고 확인하기", "근거 모양", "메뉴: main.py 가격 / menu.md 가격", RES)],
         "다음 과목 LLM 운영 1강에서는 호출마다 토큰과 시간을 기록하고 하루 비용을 어림해요.",
-        "오늘 쓴 것을 언제 쓰는지로 정리해요. 서브에이전트는 .claude/agents 폴더에 파일 하나로 만들고, tools와 model을 꼭 적어요. 메인에게는 Agent 도구와 서브에이전트가 쓸 도구를 같이 줘요. claude -p에서는 끝까지 기다리게 설정을 켜요. 코드로는 AgentDefinition과 agents 옵션이에요. 맡기면 안 되는 일은 메인 쪽에서 막고, 보고에는 근거를 적게 해요. 다음 과목 LLM 운영에서는 오늘 본 토큰 숫자를 비용으로 바꿔 보는 데서 시작해요.")
+        "오늘 쓴 것을 언제 쓰는지로 정리해요. 서브에이전트는 .claude/agents 폴더에 파일 하나로 만들고, tools와 model을 꼭 적어요. 메인에게는 Agent 도구와 서브에이전트가 쓸 도구를 같이 줘요. claude -p에서는 보고를 받고 한 번에 답하게 설정을 켜요. 코드로는 AgentDefinition과 agents 옵션이에요. 맡기면 안 되는 일은 메인 쪽에서 막고, 보고에는 근거를 적게 해요. 다음 과목 LLM 운영에서는 오늘 본 토큰 숫자를 비용으로 바꿔 보는 데서 시작해요.")
 d.cheatsheet("서브에이전트",
              ("만들고 부르기", SUB_, [(".claude/agents/이름.md", "서브에이전트 파일"), ("tools: Read", "이 담당이 쓸 도구"), ("model: inherit", "메인과 같은 모델"),
                                   ("--tools Agent,Read", "메인이 맡길 수 있게"), ("AgentDefinition", "코드로 정하기"), ("parent_tool_use_id", "서브 안의 일인지")]),
              ("오늘 본 것", LIM, [("5,418 / 8,442", "혼자 / 맡김, 메인의 입력 합계"), ("(서브) 줄", "파일 읽기는 서브 창에서"), ("직접 Edit", "메인이 맡기지 않고 고침"),
-                                ("레몬 에이드", "근거 없는 보고가 틀림"), ("DISABLE_BACKGROUND", "claude -p에서 기다리기"), ("나누기 기준", "창이 차거나 권한을 나눌 때")]),
+                                ("레몬 에이드", "근거 없는 보고가 틀림"), ("DISABLE_BACKGROUND", "보고를 받고 한 번에 답하기"), ("나누기 기준", "창이 차거나 권한을 나눌 때")]),
              "왼쪽은 서브에이전트를 만들고 부르는 법, 오른쪽은 오늘 실제로 본 장면이에요. 오른쪽 위 두 숫자를 기억하세요. 작은 일은 나누면 오히려 커져요. 나누기 전에 에이전트 하나와 좋은 하네스로 먼저 해 봐요.", kw=(370, 330))
 
 PARTS = [("Lightbulb", USER, "들어가기", "fill", "job"), ("Code", RULE, "서브에이전트 만들기", "agent_md", "mark"), ("Activity", SUB_, "혼자와 맡기기", "solo", "when"),

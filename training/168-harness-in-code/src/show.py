@@ -2,7 +2,7 @@ from claude_agent_sdk import AssistantMessage, ResultMessage, TextBlock, ToolUse
 
 
 def show(message) -> None:
-    """SDK가 주는 메시지를 166강 show_run.py와 같은 모양으로 찍어요."""
+    """SDK가 주는 메시지를 2강 show_run.py와 같은 모양으로 찍어요."""
     if isinstance(message, AssistantMessage):
         for block in message.content:
             if isinstance(block, ToolUseBlock):

@@ -138,7 +138,7 @@ o.append(p(f"position:absolute;left:{96 + 4096 * 0.045 + 18:.0f}px;top:{by + 8}p
 o.append(f'<div{WIPE(3)}{DELAY(150)} style="position:absolute;left:96px;top:{by + 80}px;width:{32768 * 0.045:.0f}px;height:56px;border-radius:8px;background:{LIM}"></div>')
 o.append(p(f"position:absolute;left:{96 + 32768 * 0.045 + 18:.0f}px;top:{by + 88}px;font-family:{MONO};font-size:26px;font-weight:700;color:{LIM}", "32,768", fade(3)))
 o.append(why("4,096토큰에는 Claude Code의 시스템 프롬프트와 기본 도구 설명이 다 안 들어가요", 4))
-d.save("modelfile", o, "Claude Code는 질문 하나에도 시스템 프롬프트와 도구 설명으로 수천에서 만 토큰을 넘게 보내요. 그런데 그래픽 메모리가 24GiB보다 적은 컴퓨터에서 Ollama는 기본으로 4,096토큰만 열어 둬요. 내 창 크기는 ollama ps의 CONTEXT 칸에서 봐요. 시스템 프롬프트와 도구 설명이 창보다 크면 exceeds the available context size 오류가 나요. 처음에는 들어가도 도구 결과가 쌓여 넘치면, Ollama가 오래된 말부터 빼요. 맨 처음 부탁과 CLAUDE.md 규칙이 먼저 빠져서 엉뚱하게 움직여요. 그래서 빈 폴더에 Modelfile을 만들어요. FROM 줄은 받아 둔 모델, PARAMETER num_ctx 줄은 대화 창 크기예요. ollama create로 qwen3-4b-32k라는 새 이름의 모델을 만들면, 같은 모델 파일에 창만 32K로 연 모델이 생겨요. 아래 막대는 두 창의 크기를 비율대로 그린 그림이에요. 창을 늘리면 메모리를 더 써요.", part=("p2", "준비"))
+d.save("modelfile", o, "Claude Code는 질문 하나에도 시스템 프롬프트와 도구 설명으로 수천에서 만 토큰을 넘게 보내요. 그런데 그래픽 메모리가 24GiB보다 적은 컴퓨터에서 Ollama는 기본으로 4,096토큰만 열어 둬요. 내 창 크기는 ollama ps의 CONTEXT 칸에서 봐요. 시스템 프롬프트와 도구 설명이 창보다 크면 exceeds the available context size 오류가 나요. 처음에는 들어가도 도구 결과가 쌓여 넘치면, Ollama가 시스템 프롬프트와 마지막 말은 남기고 그 사이의 오래된 말부터 빼요. 맨 처음 부탁과 CLAUDE.md 규칙은 첫 말에 있어서 먼저 빠지고, 그래서 엉뚱하게 움직여요. 그래서 빈 폴더에 Modelfile을 만들어요. FROM 줄은 받아 둔 모델, PARAMETER num_ctx 줄은 대화 창 크기예요. ollama create로 qwen3-4b-32k라는 새 이름의 모델을 만들면, 같은 모델 파일에 창만 32K로 연 모델이 생겨요. 아래 막대는 두 창의 크기를 비율대로 그린 그림이에요. 창을 늘리면 메모리를 더 써요.", part=("p2", "준비"))
 
 o = d.page("env", "2. 준비", "환경 변수 셋으로 Claude Code를 내 Ollama에 보내요")
 c = Code(96, 200, 1728, 'export ANTHROPIC_BASE_URL=http://localhost:11434\nexport ANTHROPIC_AUTH_TOKEN=ollama\nexport ANTHROPIC_API_KEY=""\n\n# 같은 설정을 Ollama가 대신 해 주는 명령\nollama launch claude --model qwen3-4b-32k',
@@ -212,7 +212,7 @@ o.append(t.mark(2, i_ans, "13,000원", RES))
 o.append(t.box(3, i_ans, "The sum of the order is", ERR))
 o.append(t.tag(3, i_ans, "3번은 지키고 2번은 놓쳤어요", ERR))
 o.append(caption(200 + t.h + 40, "작은 모델일수록 규칙을 놓치는 일이 잦아요. 큰 모델도 대화가 길어지면 잊어요.", 4))
-d.save("rule_run", o, "규칙 파일을 넣고 같은 명령을 실행했어요. 이번에는 main.py를 먼저 읽고, uv run main.py로 실행했어요. 1번 규칙을 지켰어요. 금액도 13,000원이라고 써서 3번 규칙도 지켰어요. 그런데 답이 영어로 나왔어요. 해요체로 짧게 쓰라는 2번 규칙은 놓친 거예요. 작은 모델일수록 이런 일이 잦지만, 큰 모델도 대화가 길어지면 규칙을 잊어요. 수업 준비 때는 규칙이 있는데도 main.py를 읽기만 하고 머릿속으로 계산한 적도 있었어요." + RUNN)
+d.save("rule_run", o, "규칙 파일을 넣고 같은 명령을 실행했어요. 이번에는 main.py를 먼저 읽고, uv run main.py로 실행했어요. 1번 규칙을 지켰어요. 금액도 13,000원이라고 써서 3번 규칙대로 나왔어요. 다만 규칙에 적은 예시 금액이 실제 합계와 똑같아서, 규칙을 따른 건지 예시를 베낀 건지는 이 실행만으로 몰라요. 예시를 9,500원으로 바꿔 다시 돌려 보면 알 수 있어요. 그런데 답이 영어로 나왔어요. 해요체로 짧게 쓰라는 2번 규칙은 놓친 거예요. 작은 모델일수록 이런 일이 잦지만, 큰 모델도 대화가 길어지면 규칙을 잊어요. 수업 준비 때는 규칙이 있는데도 main.py를 읽기만 하고 머릿속으로 계산한 적도 있었어요." + RUNN)
 
 o = d.page("score", "3. 규칙 없이, 규칙 넣고", "바뀐 건 규칙 파일 하나, 고른 명령과 금액 모양이 바뀌었어요")
 rows_ = [["실행 명령", "python3 main.py", "uv run main.py", "지킴"],
@@ -358,7 +358,7 @@ rows_ = [["uv run 파일이름으로 실행해요", "실행은 알아서 잘 해
 o.append(table(96, 220, 1728, [("이렇게", 680), ("이렇게는 말고", 480), ("까닭", 568)], rows_, fs=28, rowh=120,
                colors={(i, 0): RES for i in range(4)} | {(i, 1): ERR for i in range(4)}, attrs=STAGGER(1, 100)))
 o.append(caption(220 + table_h(rows_, 120) + 50, "\"잘\", \"보기 좋게\"는 모델마다 다르게 읽어요. 따라 칠 수 있는 글자로 써요.", 2))
-d.save("good_rules", o, "첫째, 명령은 그대로 적어요. '실행은 알아서 잘 해요'로는 무엇을 칠지 알 수 없어요. 둘째, 예를 들어요. 오늘 금액 규칙이 지켜진 데는 13,000원이라는 예가 한몫했어요. 셋째, 기계가 확인할 수 있게 써요. pytest가 통과해야 한다는 규칙은 지켰는지 바로 확인돼요. 넷째, 짧게 써요. 50줄 안팎에서 자주 틀리는 것 위주로 적어요.", part=("p6", "좋은 규칙"))
+d.save("good_rules", o, "첫째, 명령은 그대로 적어요. '실행은 알아서 잘 해요'로는 무엇을 칠지 알 수 없어요. 둘째, 예를 들어요. 보기 좋게 쓰라는 말보다 13,000원이라는 예가 분명해요. 대신 예시는 실제 답과 다른 값으로 적어요. 같으면 모델이 베꼈는지 알 수 없어요. 셋째, 기계가 확인할 수 있게 써요. pytest가 통과해야 한다는 규칙은 지켰는지 바로 확인돼요. 넷째, 짧게 써요. 50줄 안팎에서 자주 틀리는 것 위주로 적어요.", part=("p6", "좋은 규칙"))
 
 o = d.page("pointer", "6. 좋은 규칙", "가끔 필요한 긴 자료는 따로 두고 길만 적어요")
 c = Code(96, 200, 1728, RULES.rstrip() + "\n- 메뉴 설명은 `docs/menu.md`를 읽어요.", title="CLAUDE.md", lang="md", fs=36, sid="pointer")
@@ -405,7 +405,7 @@ d.save("this_repo", o, "이 수업 자료를 만드는 레포에도 규칙 파�
 # wrap
 # =====================================================================================================================
 d.trouble([["Claude Code doesn't recognize the model <span style=\"white-space:nowrap\">\"qwen3-4b-32k\",</span> so it assumes a context window of 1m tokens.", "Claude Code가 모르는 모델 이름이라 창 크기를 짐작했어요", "실습에는 문제없어요. 맞추면 요약이 자주 일어나 느려져요"],
-           ["exceeds the available context size 오류가 나거나, 답이 엉뚱하고 도구를 안 불러요", "대화 창이 작아 요청이 안 들어가거나, 오래된 말부터 빠졌어요", "num_ctx를 늘린 모델로 실행해요"],
+           ["exceeds the available context size 오류가 나거나, 답이 엉뚱하고 도구를 안 불러요", "대화 창이 작아 요청이 안 들어가거나, 처음 부탁과 규칙이 빠졌어요", "num_ctx를 늘린 모델로 실행해요"],
            ["한 번 묻는 데 몇 분이 걸려요", "기본 도구 설명이 1만 토큰을 넘어요", "--tools로 필요한 도구만 켜요"],
            ["Claude requested permissions to read from … but you haven't granted it yet.", "claude -p에서는 물어볼 사람이 없어 거절돼요", "프로젝트 폴더 안에서 실행하고, 필요하면 <span style=\"white-space:nowrap\">--allowedTools</span>로 열어요"],
            ["규칙을 적었는데 안 지켜요", "규칙 파일은 부탁이에요", "짧고 구체적으로 고치고, 꼭 지킬 것은 3강의 권한과 훅으로 막아요"]],

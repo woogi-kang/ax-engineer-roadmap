@@ -489,7 +489,7 @@
     {"dir": "terminal-path-help", "title": "터미널 환경에 적응하기", "related": ["01-linux-terminal", "02-git-basics", "09-python-uv"],
      "summary": "탐색기와 터미널 맞춰 보기(`cd ..` `cd -` `cd ~`), 위치에 따라 달라지는 명령, `-h`와 `--help`, origin과 main 이름의 관례, git과 uv 도움말 읽기",
      "slides": "terminal-path-help-slides.html"},
-    {"dir": "agent-harness", "title": "AI 에이전트 하네스 만들기", "related": ["09-python-uv"],
+    {"dir": "agent-harness", "title": "AI 에이전트 하네스 만들기", "related": ["09-python-uv", "166-harness-rules", "167-harness-skills-hooks", "169-subagents"],
      "summary": "Claude Code로 보는 규칙 파일(CLAUDE.md, AGENTS.md), 도구와 MCP, 권한과 훅, 검사, 스킬, 서브에이전트. 프롬프트, 컨텍스트, 루프, 그래프로 넓어진 AI 엔지니어링의 흐름",
      "slides": "agent-harness-slides.html"},
     {"dir": "ai-branding", "title": "AI로 서비스 로고 만들기", "related": ["65-css-finish", "101-next-metadata"],

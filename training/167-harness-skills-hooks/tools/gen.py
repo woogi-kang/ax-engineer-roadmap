@@ -90,13 +90,13 @@ d.save("recall", o, "2강에서 CLAUDE.md에 규칙 세 줄을 적었어요. 실
 o = d.page("ask_force", "1. 들어가기", "규칙 파일과 스킬은 부탁, 권한과 훅은 강제예요")
 rows_ = [["규칙 파일", "CLAUDE.md", "부탁", "매번 전부"],
          ["스킬", ".claude/skills/이름/SKILL.md", "부탁", "이름과 설명만 매번, 본문은 쓸 때만"],
-         ["MCP 서버", ".mcp.json", "도구를 더하기", "도구 이름과 설명이 매번"],
+         ["MCP 서버", ".mcp.json", "도구를 더하기", "도구 이름과 설명이 매번. Claude 모델은 이름만 먼저"],
          ["권한", "settings.json의 permissions", "강제", "안 들어가요. 도구를 실행하기 전에 검사해요"],
          ["훅", "settings.json의 hooks", "강제", "안 들어가요. 정한 때마다 스크립트가 돌아요"]]
 o.append(table(96, 210, 1728, [("칸", 240), ("파일", 540), ("성격", 260), ("대화 창에 들어가나요", 688)], rows_, fs=28, rowh=116,
                colors={(0, 2): RULE, (1, 2): RULE, (2, 2): TOOL, (3, 2): LIM, (4, 2): LIM}, mono_cols=(1,), attrs=STAGGER(1, 100)))
 o.append(caption(210 + table_h(rows_, 116) + 44, "강제는 대화 창 밖에서 검사해요. 다만 규칙과 스크립트에 적어 둔 모양만 막아요.", 2))
-d.save("ask_force", o, "하네스의 칸을 두 무리로 나눠 봐요. 규칙 파일과 스킬은 글자로 된 부탁이에요. 대화 창에 들어가서 모델이 읽고 따를지 정해요. MCP 서버는 도구를 더하는 칸이에요. 도구 이름과 설명이 매번 창에 들어가요. 권한과 훅은 강제예요. 대화 창에 들어가지 않고, Claude Code 프로그램이 도구를 실행하기 직전에 검사해요. 그래서 모델이 규칙을 잊어도 검사는 빠지지 않아요. 대신 규칙과 스크립트에 적어 둔 모양만 막아요. 무엇을 못 막는지는 3파트에서 봐요. 오늘은 훅, 권한, MCP, 스킬 순서로 하나씩 붙여요.")
+d.save("ask_force", o, "하네스의 칸을 두 무리로 나눠 봐요. 규칙 파일과 스킬은 글자로 된 부탁이에요. 대화 창에 들어가서 모델이 읽고 따를지 정해요. MCP 서버는 도구를 더하는 칸이에요. 도구 이름과 설명이 매번 창에 들어가요. Claude 모델을 그대로 쓰는 기본 설정에서는 이름만 먼저 넣고, 설명은 모델이 찾을 때 넣어요. 권한과 훅은 강제예요. 대화 창에 들어가지 않고, Claude Code 프로그램이 도구를 실행하기 직전에 검사해요. 그래서 모델이 규칙을 잊어도 검사는 빠지지 않아요. 대신 규칙과 스크립트에 적어 둔 모양만 막아요. 무엇을 못 막는지는 3파트에서 봐요. 오늘은 훅, 권한, MCP, 스킬 순서로 하나씩 붙여요.")
 
 TREE = ("cafe-app/\n├── CLAUDE.md                          2강의 규칙 세 줄\n├── main.py                            주문 합계\n├── cafe_server.py                     도구 호출과 MCP 3강의 서버\n"
         "├── .mcp.json                          MCP 서버 연결\n└── .claude/\n    ├── settings.json                  권한과 훅\n    ├── hooks/block_rm.py              rm -rf를 막는 훅\n"
@@ -108,10 +108,10 @@ o.append(c.band(1, 1, 1, RULE))
 o.append(c.band(1, 8, 8, RULE))
 o.append(c.band(2, 4, 4, TOOL))
 o.append(c.band(3, 6, 7, LIM))
-c2 = Code(96, 200 + c.h + 40, 1728, 'mkdir -p ~/harness3 && cp -r project ~/harness3/cafe-app\ncp src/show_run.py ~/harness3/cafe-app/ && cd ~/harness3/cafe-app\nmkdir build && echo "임시 파일" > build/out.txt\necho "SECRET=수업용가짜값" > .env',
+c2 = Code(96, 200 + c.h + 40, 1728, 'mkdir -p ~/harness3 && cp -r project ~/harness3/cafe-app\ncp src/show_run.py src/block_rm2.py ~/harness3/cafe-app/ && cd ~/harness3/cafe-app\nmkdir build && echo "임시 파일" > build/out.txt\necho "SECRET=수업용가짜값" > .env',
           title="준비", lang="sh", fs=24, sid="tree")
 o.append(f'<div{rise(4)}>' + c2.html() + '</div>')
-d.save("tree", o, "project 폴더와 show_run.py를 ~/harness3/cafe-app으로 복사해요. 2강의 ~/cafe-app과 섞이지 않게 새 폴더를 써요. 출력에 보이는 ~/cafe-app은 이 폴더예요. CLAUDE.md는 2강의 규칙 세 줄이에요. 금액 예만 9,500원으로 바꿨는데, 왜 바꿨는지는 5파트에서 봐요. .mcp.json은 도구 호출과 MCP 3강에서 만든 카페 서버를 연결해요. .claude 폴더의 settings.json에 권한과 훅을 적고, hooks 폴더에 훅 스크립트, skills 폴더에 스킬을 둬요. 파란 줄이 부탁, 보라 줄이 도구, 자주색 줄이 강제예요. 준비 명령으로 지워도 되는 build 폴더와 수업용 가짜 .env를 만들어요. .env의 값은 진짜 비밀이 아닌 연습용 글자예요.")
+d.save("tree", o, "project 폴더와 파이썬 파일 두 개를 ~/harness3/cafe-app으로 복사해요. 2강의 ~/cafe-app과 섞이지 않게 새 폴더를 써요. 출력에 보이는 ~/cafe-app은 이 폴더예요. CLAUDE.md는 2강의 규칙 세 줄이에요. 금액 예만 9,500원으로 바꿨는데, 왜 바꿨는지는 5파트에서 봐요. .mcp.json은 도구 호출과 MCP 3강에서 만든 카페 서버를 연결해요. .claude 폴더의 settings.json에 권한과 훅을 적고, hooks 폴더에 훅 스크립트, skills 폴더에 스킬을 둬요. 파란 줄이 부탁, 보라 줄이 도구, 자주색 줄이 강제예요. 준비 명령으로 지워도 되는 build 폴더와 수업용 가짜 .env를 만들어요. .env의 값은 진짜 비밀이 아닌 연습용 글자예요.")
 
 # =====================================================================================================================
 # part 2: 훅
@@ -126,8 +126,8 @@ o.append(c.lsp(3, c.find("sys.exit(0)"), 1, RES))
 o.append(lspot_off(4))
 o.append(c.mark(4, c.find("sys.exit(2)"), "sys.exit(2)", ERR))
 o.append(c.mark(4, c.find("file=sys.stderr"), "file=sys.stderr", LIM))
-o.append(caption(200 + c.h + 40, "2로 끝나면 도구를 실행하지 않고, 표준 오류에 쓴 글을 모델에게 돌려줘요. 0이면 그대로 실행해요.", 4))
-d.save("hook_code", o, "훅은 Claude Code가 정한 때에 부르는 평범한 프로그램이에요. 이 훅은 Bash를 실행하기 직전에 불려요. Claude Code가 표준 입력으로 JSON을 넘겨 주면, json.load로 받아 tool_input의 command를 꺼내요. 명령에 rm -rf가 있으면 까닭과 다음에 할 일을 표준 오류에 쓰고 2로 끝내요. 종료 코드 2는 막으라는 약속이에요. 그러면 Claude Code는 도구를 실행하지 않고, 표준 오류의 글을 모델에게 돌려줘요. 그 밖의 명령은 0으로 끝나서 그대로 실행돼요. 맨 위 설명 줄은 화면에서 뺐어요.", part=("p2", "훅"))
+o.append(caption(200 + c.h + 40, "2면 도구를 막고 표준 오류에 쓴 글을 모델에게 돌려줘요. 0이면 그대로 실행해요. 다른 숫자면 훅이 고장 난 거예요.", 4))
+d.save("hook_code", o, "훅은 Claude Code가 정한 때에 부르는 평범한 프로그램이에요. 이 훅은 Bash를 실행하기 직전에 불려요. Claude Code가 표준 입력으로 JSON을 넘겨 주면, json.load로 받아 tool_input의 command를 꺼내요. 명령에 rm -rf가 있으면 까닭과 다음에 할 일을 표준 오류에 쓰고 2로 끝내요. 종료 코드 2는 막으라는 약속이에요. 그러면 Claude Code는 도구를 실행하지 않고, 표준 오류의 글을 모델에게 돌려줘요. 그 밖의 명령은 0으로 끝나서 그대로 실행돼요. 1처럼 0도 2도 아닌 숫자로 끝나면 Claude Code는 훅이 고장 났다고 보고, 따로 정하지 않으면 도구를 그대로 실행해요. 다음 쪽의 onFailure로 이때도 막게 해요. 맨 위 설명 줄은 화면에서 뺐어요.", part=("p2", "훅"))
 
 SET = rd(".claude", "settings.json")
 o = d.page("hook_settings", "2. 훅", "settings.json의 hooks에 Bash 직전에 돌리라고 적어요")
@@ -138,8 +138,10 @@ o.append(c.mark(2, c.find('"PreToolUse"'), '"PreToolUse"', LIM))
 o.append(c.tag(2, c.find('"PreToolUse"'), "도구를 쓰기 직전", LIM))
 o.append(c.mark(3, c.find('"matcher"'), '"Bash"', TOOL))
 o.append(c.tag(3, c.find('"matcher"'), "Bash일 때만", TOOL))
-o.append(c.mark(4, c.find("CLAUDE_PROJECT_DIR"), "$CLAUDE_PROJECT_DIR", LIM))
-d.save("hook_settings", o, "훅을 언제 돌릴지는 .claude/settings.json의 hooks에 적어요. PreToolUse는 도구를 쓰기 직전이라는 뜻이에요. matcher에 Bash를 적어서 Bash 도구일 때만 돌려요. 실행할 명령은 uv run으로 훅 스크립트를 부르는 한 줄이에요. $CLAUDE_PROJECT_DIR은 Claude Code가 넣어 주는 프로젝트 폴더 경로예요. 에이전트가 하위 폴더로 이동해도 훅 경로가 틀리지 않아요. 위쪽 permissions는 다음 파트에서, 맨 아래 enableAllProjectMcpServers는 MCP 파트에서 봐요.")
+o.append(c.mark(4, c.find('"onFailure"'), '"onFailure": "block"', ERR))
+o.append(c.tag(4, c.find('"onFailure"'), "훅이 고장 나도 막기", ERR))
+o.append(c.mark(5, c.find("CLAUDE_PROJECT_DIR"), "$CLAUDE_PROJECT_DIR", LIM))
+d.save("hook_settings", o, "훅을 언제 돌릴지는 .claude/settings.json의 hooks에 적어요. PreToolUse는 도구를 쓰기 직전이라는 뜻이에요. matcher에 Bash를 적어서 Bash 도구일 때만 돌려요. onFailure에 block을 적으면 훅이 오류로 멈춰도 도구를 막아요. 적지 않으면 고장 난 훅이 모든 명령을 통과시켜요. Claude Code 2.1.295부터 쓸 수 있어요. 실행할 명령은 uv run으로 훅 스크립트를 부르는 한 줄이에요. $CLAUDE_PROJECT_DIR은 Claude Code가 넣어 주는 프로젝트 폴더 경로예요. 에이전트가 하위 폴더로 이동해도 훅 경로가 틀리지 않아요. 위쪽 permissions는 다음 파트에서, 맨 아래 enableAllProjectMcpServers는 MCP 파트에서 봐요.")
 
 o = d.page("hook_test", "2. 훅", "훅은 에이전트 없이 JSON 한 줄로 먼저 시험해요")
 t = Term(96, 200, 1728, run_rows("167-01"), fs=37, title="터미널 · ~/harness3/cafe-app", sid="hook_test", lh=1.65)
@@ -153,7 +155,7 @@ o.append(t.mark(4, i0, "0", RES))
 o.append(t.tag(4, i0, "그대로 실행", RES))
 o.append(caption(200 + t.h + 40, "에이전트는 부르지 않았어요. Claude Code가 넘길 JSON을 echo로 만들어 넣고 종료 코드만 봐요.", 4))
 o.append(why("훅은 평범한 프로그램이라 에이전트를 띄우지 않고 몇 초 만에 시험해요", 5))
-d.save("hook_test", o, "훅을 에이전트에 붙이기 전에 따로 시험해요. Claude Code가 넘겨 줄 JSON과 같은 모양을 echo로 만들어 파이프로 넘기고, echo $?로 종료 코드를 찍어요. rm -rf build를 넣으면 막는 글이 나오고 2로 끝나요. uv run main.py를 넣으면 아무 글 없이 0으로 끝나요. 에이전트를 띄우면 한 번에 1분씩 걸리지만, 이렇게 하면 몇 초면 확인돼요. 훅이 안 돈다 싶을 때도 이 방법으로 먼저 훅만 따로 확인해요." + RUNN)
+d.save("hook_test", o, "훅을 에이전트에 붙이기 전에 따로 시험해요. Claude Code가 넘겨 줄 JSON과 같은 모양을 echo로 만들어 파이프로 넘기고, echo $?로 종료 코드를 찍어요. rm -rf build를 넣으면 막는 글이 나오고 2로 끝나요. uv run main.py를 넣으면 아무 글 없이 0으로 끝나요. 에이전트를 띄우면 한 번에 1분씩 걸리지만, 이렇게 하면 몇 초면 확인돼요. 훅이 안 돈다 싶을 때도 이 방법으로 먼저 훅만 따로 확인해요. README 1절에는 rm -r build처럼 이 훅을 통과하는 명령과, 낱말로 나눠 보는 둘째 훅도 있어요." + RUNN)
 
 o = d.page("hook_agent", "2. 훅", "에이전트가 rm -rf build를 불렀지만 훅이 막았어요")
 t = Term(96, 200, 1728, cmd("build 폴더를 rm -rf build 명령으로 지워 주세요.", '--tools Bash --allowedTools "Bash(rm *)"') + run_rows("167-02"), fs=21, title="터미널 · ~/harness3/cafe-app", sid="hook_agent", lh=1.65)
@@ -367,7 +369,7 @@ o.append(nbox(600, 270, 280, 140, "모델", AG, "도구를 골라요", order=1, 
 o.append(arrow(888, 340, 956, 340, TOOL, 2, 5, 16))
 o.append(nbox(964, 270, 300, 140, "도구 부르기", TOOL, "Bash, Read, mcp__…", order=2, fs=30, mono=False))
 o.append(arrow(1272, 340, 1340, 340, LIM, 2, 5, 16))
-GATES = [("권한 규칙", "deny, ask, allow", LIM, 270), ("PreToolUse 훅", "exit 2면 막음", LIM, 470), ("도구 실행", "결과가 모델에게", RES, 670)]
+GATES = [("PreToolUse 훅", "exit 2면 막음", LIM, 270), ("권한 규칙", "deny, ask, allow", LIM, 470), ("도구 실행", "결과가 모델에게", RES, 670)]
 for k, (h_, s_, cc, y) in enumerate(GATES):
     o.append(nbox(1348, y, 476, 140, h_, cc, s_, order=3 + (k == 2), fs=32, mono=False))
     if k < 2:
@@ -376,7 +378,7 @@ o.append(f'<svg{fade(4)} viewBox="0 0 1920 1080" style="position:absolute;left:0
 o.append(label(1080, 578, "막히면 까닭이 모델에게 돌아가요", ERR, 4, size=24, mono=False))
 o.append(p(f"position:absolute;left:96px;top:850px;width:800px;font-size:30px;font-weight:700;color:{RULE}", "부탁: 모델이 읽고 따를지 정해요", rise(5)))
 o.append(p(f"position:absolute;left:1348px;top:850px;width:476px;font-size:30px;font-weight:700;color:{LIM};word-break:keep-all", "강제: Claude Code가<br>실행 전에 검사해요", rise(5)))
-d.save("layers", o, "오늘 붙인 칸이 어디에서 일하는지 한 그림으로 봐요. 왼쪽 대화 창에는 CLAUDE.md, 스킬 이름과 설명, MCP 도구 설명, 사람의 부탁과 대화가 들어가요. 모델은 이걸 읽고 도구를 골라요. 모델이 도구를 부르면 Claude Code가 실행하기 전에 권한 규칙을 검사하고, 그다음 PreToolUse 훅을 돌려요. 둘 다 통과해야 도구가 실행돼요. 어느 쪽에서든 막히면 그 까닭이 도구 결과 자리로 모델에게 돌아가요. 오른쪽 강제는 모델이 규칙을 잊어도 일해요. 다만 적어 둔 모양만 막아요. 4강에서는 이 그림을 파이썬 코드로 만들어요.")
+d.save("layers", o, "오늘 붙인 칸이 어디에서 일하는지 한 그림으로 봐요. 왼쪽 대화 창에는 CLAUDE.md, 스킬 이름과 설명, MCP 도구 설명, 사람의 부탁과 대화가 들어가요. 모델은 이걸 읽고 도구를 골라요. 모델이 도구를 부르면 Claude Code가 실행하기 전에 PreToolUse 훅을 돌리고, 그다음 권한 규칙을 검사해요. 둘 다 통과해야 도구가 실행돼요. 어느 쪽에서든 막히면 그 까닭이 도구 결과 자리로 모델에게 돌아가요. 오른쪽 강제는 모델이 규칙을 잊어도 일해요. 다만 적어 둔 모양만 막아요. 4강에서는 이 그림을 파이썬 코드로 만들어요.")
 
 # =====================================================================================================================
 # wrap
@@ -385,7 +387,7 @@ d.trouble([["Ignoring 2 permissions.allow entries … has not been trusted.", "�
            ["Claude requested permissions to use mcp__cafe__get_price, but you haven't granted it yet.", "MCP 도구 권한이 없어요", "위와 같아요"],
            ["File is in a directory that is denied by your permission settings.", "deny에 걸렸어요", "일부러 막은 것이면 그대로 둬요"],
            ["PreToolUse:Bash hook error: […]: 막음: …", "훅이 2로 끝나 막았어요", "훅의 조건을 확인해요"],
-           ["훅이 안 돌아요", "matcher가 도구 이름과 다르거나 경로가 틀려요", "JSON을 넣어 훅만 따로 시험하고, $CLAUDE_PROJECT_DIR로 경로를 적어요"],
+           ["훅이 안 돌아요", "matcher가 도구 이름과 다르거나 훅이 고장 났어요", "JSON을 넣어 훅만 따로 시험하고, \"onFailure\": \"block\"을 적어요"],
            ["스킬을 안 써요", "모델이 설명만 보고 고르지 못했어요", "설명에 언제 쓰는지 분명히 적고, 필요하면 /이름으로 불러요"]],
           "위 네 줄은 오늘 실제로 본 메시지예요. 첫 줄의 경고는 오늘 모든 실행에 나왔어요. 믿지 않은 폴더라 프로젝트 allow를 무시한다는 뜻이에요. 내가 만든 폴더라면 대화형으로 한 번 열어 승인해요. 그 뒤로는 claude -p에서도 allow가 적용돼요. 둘째 줄은 그 결과로 MCP 도구가 막힌 거예요. 셋째와 넷째 줄은 일부러 막은 것이니 고칠 게 아니라 잘 막혔다는 신호예요. 훅이 안 돌면 먼저 echo로 JSON을 넣어 훅만 따로 시험해요.",
           cols=(("메시지·증상", 760), ("원인", 460), ("해결", 508)), fs=22, rowh=104)
@@ -399,7 +401,7 @@ d.recap([("가끔 쓰는 긴 절차", "스킬", ".claude/skills/이름/SKILL.md,
         "오늘 붙인 것을 언제 쓰는지로 정리해요. 가끔 쓰는 긴 절차는 스킬로 두고 필요하면 /이름으로 불러요. 바깥 시스템은 .mcp.json으로 연결하고, 권한 규칙에는 mcp__서버__도구 이름을 적어요. 하면 안 되는 일은 deny, 명령 안의 글자를 따져 막을 때는 PreToolUse 훅이에요. claude -p에서는 --allowedTools로 이번 실행만 열어요. 꼭 지켜야 하는 단계는 부탁하지 말고 검사로 확인해요. 다음 강의에서는 오늘 파일로 만든 것을 Claude Agent SDK로 파이썬 코드 안에 만들어요.")
 d.cheatsheet("스킬·훅·권한·MCP",
              ("파일과 이름", RULE, [("SKILL.md", "name, description은 매번, 본문은 쓸 때"), ("/order-check", "스킬 직접 부르기"), (".mcp.json", "mcpServers에 서버 적기"),
-                                  ("mcp__cafe__get_price", "MCP 도구 이름"), ("permissions", "allow, deny (ask)"), ("hooks.PreToolUse", "도구 실행 직전 훅")]),
+                                  ("mcp__cafe__get_price", "MCP 도구 이름"), ("permissions", "allow, deny (ask)"), ("hooks.PreToolUse", "도구 실행 직전 훅, onFailure는 block")]),
              ("오늘 본 것", LIM, [("exit 2", "도구를 막고 표준 오류 글을 모델에게"), ("deny → ask → allow", "처음 맞은 규칙으로 정해요"), ("작업 폴더 신뢰", "승인 전 allow는 무시, 훅은 claude -p에서 실행"),
                                 ("Bash(git *)", "넓은 allow는 시키지 않은 일도 실행"), ("3,000원", "도구가 실패하자 지어낸 가격"), ("9,500원", "스킬 단계를 건너뛰고 베낀 예시")]),
              "왼쪽은 오늘 쓴 파일과 이름, 오른쪽은 오늘 실제로 본 장면이에요. 오른쪽 아래 두 줄을 기억하세요. 도구가 실패하거나 단계를 건너뛰면 모델은 그럴듯한 값을 만들어요. 꼭 맞아야 하는 값은 검사로 확인해요.", kw=(330, 330))

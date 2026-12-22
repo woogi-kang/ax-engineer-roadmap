@@ -8,6 +8,6 @@
 <div data-build-in="lspot-off order 4" style="position:absolute;left:0px;top:0px;width:1px;height:1px"></div>
 <div data-build-in="fade order 4" style="position:absolute;left:195px;top:625px;width:193px;height:35px;border-radius:6px;background:rgba(163,49,49,0.4);mix-blend-mode:screen"></div>
 <div data-build-in="fade order 4" style="position:absolute;left:1469px;top:582px;width:260px;height:35px;border-radius:6px;background:rgba(162,59,114,0.4);mix-blend-mode:screen"></div>
-<p data-build-in="rise order 4" style="position:absolute;left:96px;top:809px;width:1728px;font-size:30px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">2로 끝나면 도구를 실행하지 않고, 표준 오류에 쓴 글을 모델에게 돌려줘요. 0이면 그대로 실행해요.</p>
-<aside>훅은 Claude Code가 정한 때에 부르는 평범한 프로그램이에요. 이 훅은 Bash를 실행하기 직전에 불려요. Claude Code가 표준 입력으로 JSON을 넘겨 주면, json.load로 받아 tool_input의 command를 꺼내요. 명령에 rm -rf가 있으면 까닭과 다음에 할 일을 표준 오류에 쓰고 2로 끝내요. 종료 코드 2는 막으라는 약속이에요. 그러면 Claude Code는 도구를 실행하지 않고, 표준 오류의 글을 모델에게 돌려줘요. 그 밖의 명령은 0으로 끝나서 그대로 실행돼요. 맨 위 설명 줄은 화면에서 뺐어요.</aside>
+<p data-build-in="rise order 4" style="position:absolute;left:96px;top:809px;width:1728px;font-size:30px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">2면 도구를 막고 표준 오류에 쓴 글을 모델에게 돌려줘요. 0이면 그대로 실행해요. 다른 숫자면 훅이 고장 난 거예요.</p>
+<aside>훅은 Claude Code가 정한 때에 부르는 평범한 프로그램이에요. 이 훅은 Bash를 실행하기 직전에 불려요. Claude Code가 표준 입력으로 JSON을 넘겨 주면, json.load로 받아 tool_input의 command를 꺼내요. 명령에 rm -rf가 있으면 까닭과 다음에 할 일을 표준 오류에 쓰고 2로 끝내요. 종료 코드 2는 막으라는 약속이에요. 그러면 Claude Code는 도구를 실행하지 않고, 표준 오류의 글을 모델에게 돌려줘요. 그 밖의 명령은 0으로 끝나서 그대로 실행돼요. 1처럼 0도 2도 아닌 숫자로 끝나면 Claude Code는 훅이 고장 났다고 보고, 따로 정하지 않으면 도구를 그대로 실행해요. 다음 쪽의 onFailure로 이때도 막게 해요. 맨 위 설명 줄은 화면에서 뺐어요.</aside>
 </section>

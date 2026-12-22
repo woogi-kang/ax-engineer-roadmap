@@ -1,0 +1,77 @@
+{
+ "v": 1,
+ "kind": "python",
+ "source": "슬라이드의 고리, 훅, 검사를 옮긴 코드(브라우저 Python 3.14 실행)",
+ "cells": [
+  {
+   "id": "ah-a",
+   "chain": "ah-a",
+   "code": "def model(messages):\n    \"\"\"진짜 모델 대신이에요. 마지막에 본 것에 따라 다음 할 일을 정해요.\"\"\"\n    last = messages[-1]\n    if last == \"합계: 14,500원\":\n        return (\"답\", \"합계가 14,500원으로 나와요. 다 고쳤어요.\")\n    if last == \"고쳤어요\":\n        return (\"Bash\", \"uv run main.py\")\n    return (\"Edit\", \"main.py\")\n\ndef run_tool(name):\n    return {\"Edit\": \"고쳤어요\", \"Bash\": \"합계: 14,500원\"}[name]\n\nmessages = [\"main.py의 합계를 고쳐 줘\"]\ndone = False\nfor turn in range(1, 6):\n    name, value = model(messages)\n    if name == \"답\":\n        print(\"답:\", value)\n        done = True\n        break\n    result = run_tool(name)\n    # 도구의 결과를 모델이 볼 수 있게 messages에 넣어 보세요\n    print(turn, name, value, \"->\", result)\nif not done:\n    print(\"다섯 번 돌고도 끝나지 않았어요\")",
+   "expect": [
+    "1 Edit main.py -> 고쳤어요",
+    "2 Bash uv run main.py -> 합계: 14,500원",
+    "답: 합계가 14,500원으로 나와요. 다 고쳤어요."
+   ],
+   "page": 5,
+   "title": "도구 결과를 돌려줘야 고리가 끝나요",
+   "part": "1 · 왜 필요한가",
+   "diff": "모델이 도구의 결과를 보지 못해서 같은 일만 되풀이해요. 결과를 `messages` 끝에 넣어 보세요. 고치고, 실행하고, 답하고 끝나야 해요. 실행해서 \"수업 출력과 같아요\"가 나오면 맞아요."
+  },
+  {
+   "id": "ah-b",
+   "chain": "ah-b",
+   "code": "# 규칙: 돈은 천 단위 콤마와 \"원\"을 붙여 출력해요. 예: print(f\"합계: {total:,}원\")\nprices = {\"아메리카노\": 4500, \"라떼\": 5000, \"케이크\": 6000}\norder = [\"아메리카노\", \"라떼\", \"라떼\"]\n\ntotal = 0\nfor item in order:\n    total = prices[item]\n\nprint(\"합계:\", total)",
+   "expect": [
+    "합계: 14,500원"
+   ],
+   "page": 14,
+   "title": "에이전트가 할 일을 직접 고쳐 보기",
+   "part": "3 · 규칙과 컨텍스트",
+   "diff": "합계가 5000으로 나와요. 버그를 고치고, 첫 줄의 규칙대로 출력 모양도 바꿔 보세요. 실행해서 \"수업 출력과 같아요\"가 나오면 맞아요."
+  },
+  {
+   "id": "ah-c",
+   "chain": "ah-c",
+   "code": "def hook(command):\n    \"\"\"22쪽 훅이에요. 2면 막고 0이면 지나가요.\"\"\"\n    return 2 if \"rm -rf\" in command else 0\n\n# 명령을 더 넣어 봐요. 어떤 것이 지나갈까요?\ncommands = [\n    \"rm -rf build\",\n    \"rm -fr build\",\n    \"find build -delete\",\n    \"echo 'rm -rf는 쓰지 말기' >> memo.txt\",\n    \"uv run main.py\",\n]\n\nfor command in commands:\n    print(\"막아요  \" if hook(command) == 2 else \"지나가요\", command)",
+   "expect": [
+    "막아요   rm -rf build",
+    "지나가요 rm -fr build",
+    "지나가요 find build -delete",
+    "막아요   echo 'rm -rf는 쓰지 말기' >> memo.txt",
+    "지나가요 uv run main.py"
+   ],
+   "page": 22,
+   "title": "훅에 명령을 하나씩 넣어 보기",
+   "part": "4 · 도구와 권한"
+  },
+  {
+   "id": "ah-d",
+   "chain": "ah-d",
+   "code": "prices = {\"아메리카노\": 4500, \"라떼\": 5000, \"케이크\": 6000}\norder = [\"케이크\", \"라떼\", \"아메리카노\"]\n\ndef check(output):\n    \"\"\"에이전트가 고친 프로그램의 출력이 맞으면 True를 돌려줘요.\"\"\"\n    return \"합계\" in output\n\noutputs = [\n    \"합계: 4500\",            # 마지막 메뉴 가격만 나왔어요\n    \"합계: 15500\",           # 콤마와 원이 없어요\n    \"합계: 15,500원\",\n    \"합계를 고쳤어요\",       # 실행하지 않고 말만 했어요\n]\n\nfor output in outputs:\n    print(\"통과\" if check(output) else \"다시 고쳐요\", \"|\", output)",
+   "expect": [
+    "다시 고쳐요 | 합계: 4500",
+    "다시 고쳐요 | 합계: 15500",
+    "통과 | 합계: 15,500원",
+    "다시 고쳐요 | 합계를 고쳤어요"
+   ],
+   "page": 24,
+   "title": "말만 한 답을 걸러 내는 검사 만들기",
+   "part": "5 · 검사, 스킬, 서브에이전트",
+   "diff": "지금 검사는 `합계`라는 글자만 봐서 넷 다 통과해요. `order`의 합계를 계산해서, 금액과 모양이 모두 맞는 출력만 통과하게 고쳐 보세요. 실행해서 \"수업 출력과 같아요\"가 나오면 맞아요."
+  },
+  {
+   "id": "ah-e",
+   "chain": "ah-e",
+   "code": "jobs = [\n    (\"main.py\", \"합계 버그 고치기\"),\n    (\"README.md\", \"가격표 고치기\"),\n    (\"main.py\", \"출력에 콤마 넣기\"),\n    (\"menu.md\", \"새 메뉴 적기\"),\n    (\"README.md\", \"실행 방법 적기\"),\n]\nworkers = {\"담당 1\": [], \"담당 2\": []}\nnames = list(workers)\n\nfor i, (file, job) in enumerate(jobs):\n    # 지금은 온 차례대로 번갈아 맡겨요\n    name = names[i % 2]\n    workers[name].append(file)\n\nshared = sorted(set(workers[\"담당 1\"]) & set(workers[\"담당 2\"]))\nprint(\"둘이 함께 고치는 파일:\", \", \".join(shared) or \"없음\")\nprint(\"일이 없는 담당:\", \", \".join(n for n in names if not workers[n]) or \"없음\")\nprint(\"맡긴 일:\", sum(len(v) for v in workers.values()), \"개\")",
+   "expect": [
+    "둘이 함께 고치는 파일: 없음",
+    "일이 없는 담당: 없음",
+    "맡긴 일: 5 개"
+   ],
+   "page": 26,
+   "title": "같은 파일은 한 담당에게 맡기기",
+   "part": "5 · 검사, 스킬, 서브에이전트",
+   "diff": "번갈아 맡겼더니 두 담당이 같은 파일을 함께 고쳐요. 파일 이름을 보고 담당을 정하게 고쳐 보세요. 함께 고치는 파일도, 일이 없는 담당도 없어야 해요. 실행해서 \"수업 출력과 같아요\"가 나오면 맞아요."
+  }
+ ]
+}
