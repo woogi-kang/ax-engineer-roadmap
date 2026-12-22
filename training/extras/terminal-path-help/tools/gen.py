@@ -282,7 +282,7 @@ SYNC = [
     ("sync4", "뒤로(←)는 cd -예요", ["kim", "practice", "hello-uv"], "hello", "back",
      [("$", "~/practice/hello-uv", "cd .."), ("$", "~/practice", "pwd"), ("o", "/home/kim/practice"), ("$", "~/practice", "cd -"), ("o", "/home/kim/practice/hello-uv")], 3, None,
      "cd -는 바로 전 폴더로 돌아가고, 간 곳을 한 줄 알려 줘요.",
-     "cd -는 바로 전에 있던 폴더로 돌아가요. 탐색기의 뒤로 버튼과 같아요. cd 뒤에 빼기 기호 하나를 쳐요. cd -는 돌아간 곳의 전체 경로를 한 줄 출력해요. 위로(..)와 뒤로(-)는 달라요. 위로는 폴더 지도에서 한 칸 위, 뒤로는 내가 방금 있던 곳이에요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요."),
+     "cd -는 바로 전에 있던 폴더로 돌아가요. 탐색기의 뒤로 버튼과 같아요. cd 뒤에 빼기 기호 하나를 쳐요. cd -는 돌아간 곳의 경로를 한 줄 출력해요. Mac은 홈을 ~로 줄여 ~/practice/hello-uv처럼 보여 줘요. 위로(..)와 뒤로(-)는 달라요. 위로는 폴더 지도에서 한 칸 위, 뒤로는 내가 방금 있던 곳이에요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요."),
     ("sync5", "앞으로(→)는 cd -를 한 번 더 쳐요", ["kim", "practice"], "practice", "fwd",
      [("$", "~/practice", "cd -"), ("o", "/home/kim/practice/hello-uv"), ("$", "~/practice/hello-uv", "cd -"), ("o", "/home/kim/practice")], 2, None,
      "cd -는 바로 전 한 곳만 기억해요. 다시 치면 두 폴더를 오가요.",
@@ -450,9 +450,9 @@ o.append("".join(cl))
 o.append(lab(L, gy + 236, "parent directories는 이 위 폴더들이에요. 끝까지 없으면 fatal이 나요.", SUB, 28, order=3, w=1000))
 RG = [("$", "~/practice/team-intro", "ls -a"), ("o", ".  ..  .git  README.md"), ("$", "~/practice/team-intro", "git status")] + [("o", l) for l in STATUS_CLEAN[:1]]
 o.append(lab(1150, 210 - 6, "team-intro에서", GR, 30, order=4, at=DELAY(300)))
-o.append(term([("$", "~/practice/team-intro", "git status"), ("o", "On branch main"), ("o", "nothing to commit,"), ("o", "working tree clean")], 1150, 260, 674, size=28, tid="t-right", attrs=SLIDE(4, 420, 260), shadow=SH_SAT))
-o.append(lab(1150, 260 + theight(4, 28) + 30, "6강에서 clone한 폴더 안에는<br>숨김 폴더 .git이 있어요.", INK, 30, order=4, w=674, at=DELAY(300)))
-W("same-git", o, "git은 지금 폴더에서 .git이라는 숨김 폴더를 찾고, 없으면 한 칸씩 위로 올라가며 찾아요. 맨 위 / 까지 가도 없으면 not a git repository (or any of the parent directories)라고 말해요. 화면 폭 때문에 에러를 두 줄로, team-intro의 마지막 줄도 두 줄로 나눠 적었어요. team-intro는 6강에서 clone해서 .git이 있어요. 그래서 team-intro 안이나 그 아래 폴더에서 git status가 동작해요. 에러가 나면 cd로 저장소 폴더에 들어가요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.")
+o.append(term([("$", "~/practice/team-intro", "git status"), ("o", "On branch main"), ("o", "Your branch is up to date"), ("o", "with 'origin/main'."), ("o", ""), ("o", "nothing to commit,"), ("o", "working tree clean")], 1150, 260, 674, size=28, tid="t-right", attrs=SLIDE(4, 420, 260), shadow=SH_SAT))
+o.append(lab(1150, 260 + theight(7, 28) + 30, "6강에서 clone한 폴더 안에는<br>숨김 폴더 .git이 있어요.", INK, 30, order=4, w=674, at=DELAY(300)))
+W("same-git", o, "git은 지금 폴더에서 .git이라는 숨김 폴더를 찾고, 없으면 한 칸씩 위로 올라가며 찾아요. 맨 위 / 까지 가도 없으면 not a git repository (or any of the parent directories)라고 말해요. 화면 폭 때문에 에러와 team-intro의 긴 줄 두 개를 각각 두 줄로 나눠 적었어요. team-intro는 6강에서 clone해서 .git이 있어요. 그래서 team-intro 안이나 그 아래 폴더에서 git status가 동작해요. 에러가 나면 cd로 저장소 폴더에 들어가요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.")
 
 o = [sec("wrong-init")] + head(EB2, "홈 폴더에서 git init을 치면 홈 전체가 저장소가 돼요", RED)
 IL = [("$", "~", "pwd"), ("o", "/home/kim"), ("$", "~", "git init"), ("o", "Initialized empty Git repository in /home/kim/.git/"),
