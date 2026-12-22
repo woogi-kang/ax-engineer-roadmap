@@ -88,6 +88,9 @@ export default async function StartPage() {
         <p className="callout st-p1">
           어느 길이든 첫 실습은 같아요. <Link href="/roadmap/01-safe-assistant/">P1 · 안전한 보조 도구 →</Link>
         </p>
+        <p className="callout">
+          컴퓨터에 아무것도 깔려 있지 않아도 괜찮아요. 무엇을 언제 깔면 되는지부터 봐요. <Link href="/extras/dev-setup/">개발 환경 한 번에 준비하기 →</Link>
+        </p>
       </section>
 
       <section className="sec" aria-labelledby="how-connect">
