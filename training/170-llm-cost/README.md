@@ -60,11 +60,29 @@
 
 ## 실습
 
-이 강의 폴더의 [src](./src)와 [data](./data)를 프로젝트 폴더에 복사해요. `data/manual`은 RAG 과목과 같아요.
+이 강의 폴더의 [src](./src)와 [data](./data)를 새 프로젝트 폴더에 나란히 복사해요. `data/manual`은 RAG 과목과 같아요. 강의 폴더에서 아래 명령을 차례로 쳐요.
 
 ```bash
+mkdir ~/llm-cost
+cp -r src data ~/llm-cost/
+cd ~/llm-cost
+uv init --bare
 uv add ollama
 ```
+
+```
+llm-cost/
+├── pyproject.toml          # uv init --bare가 만들어요
+├── src/
+│   ├── usage.py            # 호출마다 기록, 단가표
+│   ├── log_costs.py        # 1절
+│   ├── shorter.py          # 2절
+│   └── cache_demo.py       # 3절
+└── data/
+    └── manual/             # 매뉴얼 파일 6개
+```
+
+`cache_demo.py`는 `src` 옆의 `data/manual`을 읽어요. 그래서 두 폴더를 나란히 두고, 명령은 늘 `llm-cost` 폴더에서 `uv run src/파일이름.py`로 쳐요.
 
 ### 1. 호출마다 기록하기
 
@@ -88,7 +106,7 @@ def cost(input_tokens: int, output_tokens: int, model: str) -> float:
 [src/log_costs.py](./src/log_costs.py)는 리뷰 다섯 개를 분류하고 답글 하나를 써요. 그 묶음을 하루 1만 번 돌린다고 치고 모델마다 값을 셈해요.
 
 ```bash
-uv run log_costs.py
+uv run src/log_costs.py
 ```
 
 ```
@@ -116,7 +134,7 @@ uv run log_costs.py
 출력이 입력보다 다섯 배 비싸서, 답 길이가 비용을 가장 크게 바꿔요. [src/shorter.py](./src/shorter.py)는 같은 리뷰에 세 가지로 답글을 받아요. 길이를 정하지 않고, 두 문장으로 정하고, 두 문장에 더해 `num_predict=30`으로 출력 토큰 상한을 걸어요.
 
 ```bash
-uv run shorter.py
+uv run src/shorter.py
 ```
 
 ```
@@ -144,7 +162,7 @@ for question in ["와이파이 비밀번호는 어디서 봐요?", "생일 할�
 ```
 
 ```bash
-uv run cache_demo.py
+uv run src/cache_demo.py
 ```
 
 ```
@@ -187,6 +205,8 @@ Sonnet 5.5 입력 값(세 번): 캐시 없이 0.00497달러, 캐시를 읽으면
 | 첫 호출만 몇 초 더 걸려요 | 모델을 메모리에 올리고, 앞부분을 처음 읽어요 | 정상이에요. 시간을 잴 때 첫 호출은 따로 봐요 |
 | 두 번째도 빨라지지 않아요 | 앞부분이 매번 달라요(날짜, 무작위 순서 등) | 바뀌는 값은 프롬프트 뒤로 옮겨요 |
 | 답이 중간에 잘려요 | `num_predict` 상한에 걸렸어요 | 길이는 프롬프트로 정하고 상한은 넉넉하게 둬요 |
+| `Failed to spawn: log_costs.py` | `src/`를 빼고 쳤거나 다른 폴더에서 쳤어요 | `llm-cost` 폴더에서 `uv run src/파일이름.py`로 쳐요 |
+| `매뉴얼을 찾지 못했어요` | `data` 폴더가 `src` 옆에 없어요 | `llm-cost` 안에 `src`와 `data`를 나란히 둬요 |
 | 어림한 값과 청구서가 달라요 | 모델마다 토큰 세는 방법이 다르고, 재시도·에이전트 반복이 빠졌어요 | 실제 응답의 사용량 칸(`usage`)을 기록해 합쳐요 |
 
 ## 강사용

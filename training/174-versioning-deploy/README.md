@@ -17,7 +17,7 @@
 - 모델 이름, 모델 ID, 프롬프트 판을 설정 파일 한곳에 적고, 기록에도 남겨요.
 - 설치된 모델의 ID를 확인해서, 평가하지 않은 모델 파일로 서비스가 뜨지 않게 해요.
 - 모델이 없거나 정한 시간 안에 답하지 못하면 다음 모델로, 그것도 안 되면 정해 둔 문장으로 넘겨요.
-- LangChain의 `with_fallbacks()`로 같은 대비책을 한 줄로 붙여요.
+- LangChain의 `with_fallbacks()`로 다음 모델에 넘기는 대비책을 한 줄로 붙여요.
 - 새 판을 손님 일부에게만 먼저 내보내고(카나리), 판별로 결과를 비교하고, 비율을 0으로 바꿔 되돌려요.
 
 ## 시작하기 전에
@@ -56,9 +56,12 @@
 
 ## 실습
 
-이 강의 폴더의 [src](./src)를 프로젝트 폴더에 복사해요. `prompts/`와 `data/reviews.json`은 3강과 같아요.
+이 강의 폴더의 [src](./src)를 통째로 복사해 새 프로젝트 폴더로 써요. `prompts/`와 `data/reviews.json`은 3강과 같아요. 강의 폴더에서 아래 명령을 차례로 쳐요.
 
 ```bash
+cp -r src ~/llm-deploy
+cd ~/llm-deploy
+uv init --bare
 uv add ollama langchain langchain-ollama
 ```
 
@@ -113,7 +116,7 @@ $ echo $?
 
 ### 2. 막히면 다음 길로
 
-[src/fallback.py](./src/fallback.py)는 (모델, 기다릴 초) 목록을 차례로 시도해요. `ollama.Client(timeout=초)`는 그 시간 안에 답이 없으면 `httpx.TimeoutException`을 내요. 모든 길이 막히면 정해 둔 문장을 돌려줘요.
+[src/fallback.py](./src/fallback.py)는 (모델, 기다릴 초) 목록을 차례로 시도해요. `ollama.Client(timeout=초)`는 그 시간 안에 답이 없으면 시간 초과 오류를 내요. 모든 길이 막히면 정해 둔 문장을 돌려줘요.
 
 ```python
 def ask_with_fallback(plans: list) -> str:
@@ -124,13 +127,20 @@ def ask_with_fallback(plans: list) -> str:
             response = client.chat(model=model, messages=QUESTION, options={"temperature": 0, "seed": 7})
             seconds = time.perf_counter() - start
             return f"  [{model}, {seconds:.1f}초] {response.message.content}"
-        except (ollama.ResponseError, httpx.TimeoutException) as error:
+        except (ollama.ResponseError, httpx.TransportError, ConnectionError) as error:
             print(f"  {model} 실패: {type(error).__name__}")
     seconds = time.perf_counter() - start
     return f"  [정해 둔 문장, {seconds:.1f}초] {LAST_REPLY}"
 ```
 
-- `except (A, B)`는 두 종류 오류를 함께 받아요. 다른 오류(코드 실수)는 받지 않아서 그대로 드러나요.
+- `except (A, B, C)`는 괄호 안의 오류를 모두 받아요. 모델을 부르다 막히는 경우를 셋으로 나눠 적었어요. 다른 오류(코드 실수)는 받지 않아서 그대로 드러나요.
+
+| 오류 | 나는 때 |
+| --- | --- |
+| `ollama.ResponseError` | 서버가 오류로 답했을 때. 없는 모델이면 404예요 |
+| `httpx.TransportError` | 시간 초과이거나, 답을 받는 도중에 연결이 끊겼을 때 |
+| `ConnectionError` | 서버가 꺼져 있어서 연결하지 못했을 때 |
+
 - 성공하면 `return`으로 바로 함수를 끝내요. 반복이 끝까지 돌았다면 모든 길이 실패한 거예요.
 
 ```bash
@@ -150,6 +160,24 @@ uv run fallback.py
 - 0.5초 안에 답이 없으면 기다리지 않고 정해 둔 문장을 줬어요. 손님은 오류 대신 안내를 받아요.
 - 대비책으로 넘어간 횟수도 2강처럼 기록해요. 넘어가는 일이 잦으면 첫 길에 문제가 있다는 신호예요.
 
+서버가 아예 꺼졌을 때도 확인해요. Ollama를 끄는 대신, 아무것도 떠 있지 않은 주소를 `OLLAMA_HOST`로 이번 한 번만 알려 줘요.
+
+```bash
+OLLAMA_HOST=127.0.0.1:11999 uv run fallback.py
+```
+
+```
+== 큰 모델이 없을 때
+  qwen3:14b 실패: ConnectionError
+  qwen3:4b-instruct-2507-q4_K_M 실패: ConnectionError
+  [정해 둔 문장, 0.0초] 지금 답이 늦어지고 있어요. 잠시 뒤 다시 물어봐 주세요.
+== 모델이 0.5초 안에 답하지 못할 때
+  qwen3:4b-instruct-2507-q4_K_M 실패: ConnectionError
+  [정해 둔 문장, 0.0초] 지금 답이 늦어지고 있어요. 잠시 뒤 다시 물어봐 주세요.
+```
+
+- 두 모델이 같은 서버에 있어서 서버가 꺼지면 둘 다 실패해요. 마지막 길을 모델로 두지 않은 까닭이에요. `except`에서 `ConnectionError`를 빼면 여기서 프로그램이 멈춰요.
+
 LangChain에서는 모델에 `with_fallbacks()`를 붙여요. [src/fallback_lc.py](./src/fallback_lc.py)
 
 ```python
@@ -168,6 +196,7 @@ qwen3:4b-instruct-2507-q4_K_M → 비가 내리는 날, 따뜻한 커피와 함�
 
 - 큰 모델이 실패했다는 말은 따로 찍히지 않고, 답을 낸 모델 이름만 `response_metadata`에 남았어요. 어느 쪽이 답했는지 꼭 기록해야 나중에 품질 차이를 찾을 수 있어요.
 - `with_fallbacks()`는 에이전트(`create_agent`)나 체인에 넣는 모델에도 그대로 붙여요.
+- `fallback.py`와 다른 점이 둘 있어요. 따로 정하지 않으면 오류 종류를 가리지 않고 다음 모델로 넘어가요. 그리고 정해 둔 문장이 없어서, 모든 모델이 실패하면 오류가 그대로 나요. 손님에게 내보낼 때는 `model.invoke()`를 `try`로 감싸고 `except`에서 정해 둔 문장을 돌려줘요.
 
 ### 3. 일부에게만 먼저 내보내기
 
@@ -235,7 +264,7 @@ v2: 손님 0명, 맞힘 0
 | `ollama list` | 설치된 모델과 ID |
 | `ollama.list().models`, `model.digest[:12]` | 파이썬에서 ID 읽기 |
 | `ollama.Client(timeout=초)` | 그 시간까지만 기다려요 |
-| `except (ollama.ResponseError, httpx.TimeoutException)` | 없는 모델과 시간 초과를 받아요 |
+| `except (ollama.ResponseError, httpx.TransportError, ConnectionError)` | 없는 모델, 시간 초과와 끊긴 연결, 꺼진 서버를 받아요 |
 | `model.with_fallbacks([다른 모델])` | LangChain 대비책 |
 | `response.response_metadata["model"]` | 실제로 답한 모델 |
 | `zlib.crc32(글자.encode()) % 100` | 손님을 0~99 칸에 고르게 나눠요 |

@@ -1,14 +1,28 @@
 name: LLM 평가
 
-on:
-  pull_request:
-    paths:
-      - "prompts/**"
-      - "config.py"
-      - "data/**"
+on: pull_request
 
 jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      eval: ${{ steps.diff.outputs.eval }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+      - id: diff
+        name: 평가할 파일이 바뀌었는지 보기
+        run: |
+          if git diff --quiet HEAD~1 -- prompts config.py data run_eval.py; then
+            echo "eval=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "eval=yes" >> "$GITHUB_OUTPUT"
+          fi
+
   eval:
+    needs: changes
+    if: needs.changes.outputs.eval == 'yes'
     runs-on: ubuntu-latest
     services:
       ollama:
@@ -17,7 +31,7 @@ jobs:
           - 11434:11434
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10
+      - uses: astral-sh/setup-uv@v10.4.2
       - name: 모델 받기
         run: |
           curl -s http://localhost:11434/api/pull -d '{"model": "qwen3:4b-instruct-2507-q4_K_M", "stream": false}'

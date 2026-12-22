@@ -10,7 +10,7 @@
 
 <!-- /curriculum:top -->
 
-> 모델 응답 칸은 Ollama 0.40.25와 Qwen3 4B Instruct 2507(Q4_K_M)로 실제로 받은 결과예요. GitHub Actions 파일은 문법만 확인했고, GitHub에서 실제로 돌려 보지는 않았어요.
+> 모델 응답 칸은 Ollama 0.40.25와 Qwen3 4B Instruct 2507(Q4_K_M)로 실제로 받은 결과예요. GitHub Actions 파일은 문법과 각 단계의 명령을 내 컴퓨터에서 확인했고, GitHub에서 실제로 돌려 보지는 않았어요.
 
 ## 학습 목표
 
@@ -40,7 +40,7 @@ ollama list   # qwen3:4b-instruct-2507-q4_K_M이 있어야 해요
 | 1 · 들어가기 | 3~5 | 한 줄로 줄인 v3, 손으로 써 볼 때와 열 개를 다 돌릴 때, 큰 그림 |
 | 2 · 점수로 막기 | 6~10 | 평가셋, `config.py`의 판과 바닥 점수, `run_eval.py`, v2 통과와 `echo $?`, 종료 코드 0과 1 |
 | 3 · 나빠진 프롬프트 | 11~12 | v3가 바닥에 걸려 1로 끝나는 모습, 틀린 항목 읽기 |
-| 4 · PR마다 돌리기 | 13~15 | `on`과 `paths`, `services`, `steps`, PR에 빨간 X가 붙는 흐름(그림) |
+| 4 · PR마다 돌리기 | 13~15 | 바뀐 파일을 먼저 보는 `changes`, 평가하는 `eval`과 `services`, PR에 빨간 X가 붙는 흐름(그림) |
 | 5 · 심판 맞춰 보기 | 16~20 | 사람 판정, `judge_vs_human.py`, 일치율 75%, 다른 두 건 읽기, 심판 점수를 쓰는 때 |
 | 정리 | 21~23 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
 
@@ -82,11 +82,11 @@ eval-ci/
 
 ### 1. 점수로 막기
 
-[config.py](./project/config.py)는 서비스가 쓰는 프롬프트 파일을 정해요. 프롬프트를 바꿀 때는 새 파일을 만들고 이 줄을 고쳐요.
+[config.py](./project/config.py)는 서비스가 쓰는 프롬프트 파일을 정해요. 프롬프트를 바꿀 때는 새 파일을 만들고 두 줄을 함께 고쳐요. 지금까지 쓰던 판을 `BASELINE_PROMPT`로 옮기고, 새 파일을 `CURRENT_PROMPT`에 적어요.
 
 ```python
-CURRENT_PROMPT = "prompts/classify_v2.txt"
-BASELINE_PROMPT = "prompts/classify_v1.txt"  # 비교할 지난 판
+CURRENT_PROMPT = "prompts/classify_v2.txt"  # 서비스가 쓸 새 판
+BASELINE_PROMPT = "prompts/classify_v1.txt"  # 지금까지 쓰던 판. 새 판과 비교해요
 MIN_SCORE = 0.8  # 이보다 낮으면 통과시키지 않아요
 ```
 
@@ -131,7 +131,7 @@ $ echo $?
 
 ### 2. 나빠진 프롬프트가 막히는지
 
-누군가 "답을 더 짧게" 하려고 v3를 만들었다고 해요. [classify_v3.txt](./project/prompts/classify_v3.txt)는 섞임을 빼먹었어요. `config.py`의 `CURRENT_PROMPT`를 `"prompts/classify_v3.txt"`로 고치고 다시 돌려요.
+누군가 "답을 더 짧게" 하려고 v3를 만들었다고 해요. [classify_v3.txt](./project/prompts/classify_v3.txt)는 섞임을 빼먹었어요. 바닥 점수에 걸리는지부터 보려고, `config.py`의 `CURRENT_PROMPT`만 `"prompts/classify_v3.txt"`로 고치고 다시 돌려요.
 
 ```bash
 uv run run_eval.py
@@ -156,22 +156,47 @@ $ echo $?
 - 틀린 항목이 찍히니 무엇이 빠졌는지 바로 보여요. 점수만 남기지 말고 틀린 항목을 꼭 찍어요.
 - 확인이 끝나면 `CURRENT_PROMPT`를 v2로 되돌려요.
 
+바닥을 넘는 판은 지난 판과 비교해야 걸려요. 지금 손님이 쓰는 v2는 100%예요. 여기서 리뷰 하나를 틀려 90%가 되는 v4를 만들었다고 해요. `config.py`를 어떻게 고쳤는지에 따라 결과가 달라요.
+
+| `config.py`에서 고친 것 | 마지막 줄 | 종료 코드 |
+| --- | --- | :---: |
+| `CURRENT_PROMPT`만 v4로 | `통과: 80% → 90%` | 0 |
+| `CURRENT_PROMPT`는 v4로, `BASELINE_PROMPT`는 v2로 | `실패: 지난 판(100%)보다 점수가 내려갔어요(90%).` | 1 |
+
+- 첫 줄은 v4를 두 판 전인 v1(80%)과 비교해서 통과했어요. 그대로 병합하면 손님은 100%짜리 대신 90%짜리를 받아요.
+- 그래서 새 판을 낼 때마다 지금까지 쓰던 판을 `BASELINE_PROMPT`로 옮겨요. PR을 볼 때도 이 줄이 함께 바뀌었는지 확인해요.
+- v4는 설명하려고 만든 판이라 폴더에 없어요. 표는 모델 대신 정해 둔 답을 돌려주는 연습용 서버로 `run_eval.py`를 돌린 결과예요.
+
 ### 3. PR마다 저절로 돌리기
 
-GitHub Actions는 저장소의 `.github/workflows/` 폴더에 있는 YAML 파일을 읽어요. 파일에 적힌 때(PR이 올라올 때 등)가 되면 GitHub의 컴퓨터를 하나 빌려 단계를 차례로 실행해요. 한 단계라도 0이 아닌 번호로 끝나면 PR에 빨간 X가 붙고, 모두 0이면 초록 체크가 붙어요.
+GitHub Actions는 저장소의 `.github/workflows/` 폴더에 있는 YAML 파일을 읽어요. 파일에 적힌 때(PR이 올라올 때 등)가 되면 GitHub의 컴퓨터를 빌려 단계를 차례로 실행해요. 한 단계라도 0이 아닌 번호로 끝나면 PR에 빨간 X가 붙고, 모두 0이면 초록 체크가 붙어요.
 
-[llm-eval.yml](./project/.github/workflows/llm-eval.yml)을 읽어 봐요.
+[llm-eval.yml](./project/.github/workflows/llm-eval.yml)을 읽어 봐요. 일(job)이 두 개예요. `changes`가 평가할 파일이 바뀌었는지 먼저 보고, 바뀌었을 때만 `eval`이 모델을 받아 점수를 내요.
 
 ```yaml
-on:
-  pull_request:
-    paths:
-      - "prompts/**"
-      - "config.py"
-      - "data/**"
+on: pull_request
 
 jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      eval: ${{ steps.diff.outputs.eval }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+      - id: diff
+        name: 평가할 파일이 바뀌었는지 보기
+        run: |
+          if git diff --quiet HEAD~1 -- prompts config.py data run_eval.py; then
+            echo "eval=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "eval=yes" >> "$GITHUB_OUTPUT"
+          fi
+
   eval:
+    needs: changes
+    if: needs.changes.outputs.eval == 'yes'
     runs-on: ubuntu-latest
     services:
       ollama:
@@ -180,7 +205,7 @@ jobs:
           - 11434:11434
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10
+      - uses: astral-sh/setup-uv@v10.4.2
       - name: 모델 받기
         run: |
           curl -s http://localhost:11434/api/pull -d '{"model": "qwen3:4b-instruct-2507-q4_K_M", "stream": false}'
@@ -190,15 +215,21 @@ jobs:
 
 | 줄 | 뜻 |
 | --- | --- |
-| `on: pull_request` + `paths` | PR에서 프롬프트, 설정, 평가셋이 바뀌었을 때만 돌아요. 화면 글자만 고친 PR에서는 돌지 않아요 |
+| `on: pull_request` | PR이 올라오거나 PR에 커밋이 더해질 때마다 돌아요 |
+| `fetch-depth: 2` | PR을 합친 결과와 합치기 전, 커밋 두 개를 받아요 |
+| `git diff --quiet HEAD~1 -- 파일들` | 합치기 전(`HEAD~1`)과 비교해요. 적은 파일이 그대로면 0, 바뀌었으면 1로 끝나요 |
+| `>> "$GITHUB_OUTPUT"` | 다음 job이 읽을 값을 남겨요. 여기서는 `eval=yes`나 `eval=no`예요 |
+| `needs: changes`, `if:` | `changes`가 끝난 뒤, `yes`일 때만 `eval`을 돌려요 |
 | `runs-on: ubuntu-latest` | GitHub가 빌려주는 리눅스 컴퓨터에서 돌아요 |
-| `services: ollama` | 그 컴퓨터 옆에 Ollama 컨테이너를 같이 띄워요. Docker와 데이터베이스 과목에서 띄운 것과 같은 공식 이미지예요 |
+| `services: ollama` | 빌린 컴퓨터 옆에 Ollama 컨테이너를 같이 띄워요. Docker와 데이터베이스 과목에서 띄운 것과 같은 공식 이미지예요 |
 | `uses: actions/checkout@v7` | 저장소 파일을 받아요 |
-| `uses: astral-sh/setup-uv@v10` | uv를 설치해요 |
+| `uses: astral-sh/setup-uv@v10.4.2` | uv를 설치해요. 골뱅이 뒤는 판이에요. setup-uv에는 `v10`처럼 앞자리만 적은 판이 없어서 끝까지 적어요 |
 | `run: |` | 아래 줄들을 터미널 명령으로 실행해요. 모델을 받고 평가를 돌려요 |
 
-- 평가 단계가 `sys.exit(1)`로 끝나면 이 PR은 실패로 표시돼요. 저장소 설정에서 "이 검사를 통과해야 병합할 수 있음"을 켜 두면, 점수를 떨어뜨린 프롬프트는 병합되지 않아요.
-- 빌린 컴퓨터에는 GPU가 없어서 모델 받기와 평가가 오래 걸릴 수 있어요. 그래서 `paths`로 필요한 PR에서만 돌려요.
+- 평가 단계가 `sys.exit(1)`로 끝나면 이 PR은 실패로 표시돼요. 저장소 설정에서 `changes`와 `eval` 두 검사를 "통과해야 병합할 수 있음"으로 걸면, 점수를 떨어뜨린 프롬프트는 병합되지 않아요.
+- 빌린 컴퓨터에는 GPU가 없어서 모델 받기와 평가가 오래 걸릴 수 있어요. 그래서 프롬프트를 안 건드린 PR에서는 `eval`을 건너뛰어요. GitHub는 `if`로 건너뛴 job을 성공으로 쳐서 병합을 막지 않아요.
+- `changes`도 함께 거는 까닭이 있어요. `changes`가 오류로 멈추면 뒤의 `eval`은 건너뛰고 병합을 막지 않아요. `eval`만 걸면 평가 없이 병합될 수 있어요.
+- `on: pull_request` 아래에 `paths:`를 적어 정한 파일이 바뀐 PR에서만 돌리는 짧은 방법도 있어요. 병합 조건으로 건 검사에는 쓰지 않아요. 건너뛴 워크플로의 검사가 대기(`Pending`)로 남아서, 프롬프트와 상관없는 PR까지 병합이 막혀요.
 - 회사에서는 Ollama 대신 클라우드 모델 API를 부르는 경우가 많아요. 그때 키는 파일에 쓰지 않고 저장소의 Secrets에 넣어 `${{ secrets.키이름 }}`으로 꺼내요. 평가 한 번마다 비용이 드니 1강처럼 토큰 수도 함께 남겨요.
 - 직접 해 보려면 `eval-ci` 폴더를 내 GitHub 저장소로 올리고, 브랜치에서 프롬프트를 고쳐 PR을 열어요. 선택 실습이에요.
 
@@ -248,7 +279,9 @@ uv run judge_vs_human.py
 | `echo $?` | 바로 앞 명령의 종료 코드를 찍어요 |
 | `f"{0.8:.0%}"` | `80%`로 찍어요 |
 | `.github/workflows/이름.yml` | GitHub Actions 파일 자리 |
-| `on: pull_request` + `paths:` | 정한 파일이 바뀐 PR에서만 돌려요 |
+| `on: pull_request` | PR마다 돌려요 |
+| `git diff --quiet HEAD~1 -- 파일` | 파일이 그대로면 0, 바뀌었으면 1로 끝나요 |
+| `needs:` + `if:` | 앞 job의 값을 보고 돌릴지 정해요. 건너뛰면 성공으로 쳐요 |
 | `services:` | 검사 컴퓨터 옆에 컨테이너를 띄워요 |
 | `${{ secrets.이름 }}` | 저장소에 넣어 둔 비밀 값을 꺼내요 |
 
@@ -258,7 +291,10 @@ uv run judge_vs_human.py
 | --- | --- | --- |
 | 돌릴 때마다 점수가 달라요 | `temperature`가 0이 아니거나 `seed`가 없어요 | 둘 다 고정해요. 그래도 모델이나 Ollama 판이 바뀌면 달라질 수 있어서, 판을 적어 둬요 |
 | 맞는 답인데 틀렸다고 나와요 | 모델이 "섞임." 처럼 마침표나 빈칸을 붙였어요 | `.strip().strip(".")`으로 다듬고 비교해요 |
-| PR을 올렸는데 Actions가 안 돌아요 | `paths`에 맞는 파일을 바꾸지 않았거나, 파일이 `.github/workflows/` 밖에 있어요 | 바꾼 파일과 파일 자리를 확인해요 |
+| PR을 올렸는데 Actions가 안 돌아요 | 파일이 `.github/workflows/` 밖에 있어요 | 파일 자리를 확인해요 |
+| `eval`이 건너뛴 것(Skipped)으로 나와요 | 평가할 파일을 바꾸지 않은 PR이에요 | 정상이에요. 평가할 파일이 더 있으면 `git diff` 줄 끝에 더해요 |
+| 검사가 `Pending`에서 안 끝나고 병합이 막혀요 | 병합 조건으로 건 워크플로에 `paths:`를 적었어요 | `paths:`를 빼고 `changes`처럼 job 안에서 가려요 |
+| `Unable to resolve action …, unable to find version …` | `uses:` 줄에 없는 판을 적었어요 | 그 액션의 릴리스 페이지에 있는 판을 끝까지 적어요 |
 | Actions에서 `Connection refused` | 모델 받기 전에 Ollama 컨테이너가 덜 떴어요 | 모델 받기 단계 앞에 잠깐 기다리는 줄을 넣고 다시 돌려요 |
 | 심판 결과가 JSON이 아니라는 `ValidationError` | `format=`을 빠뜨렸어요 | `format=Verdict.model_json_schema()`를 넣어요 |
 
@@ -282,7 +318,9 @@ node ../tools/export.js slides eval-ci-slides.pdf
 ```
 
 - 응답은 2026-12-21 클라우드 작업 컴퓨터의 Ollama 0.40.25 컨테이너에서 받았어요. `gen_responses.py`는 `project`를 임시 폴더에 복사해 돌리고, 172-02는 그 복사본의 `config.py`만 v3로 바꿔요.
-- `llm-eval.yml`은 YAML 문법만 확인했어요. 이 저장소의 워크플로가 아니라 강의 폴더 안의 예시라서 이 저장소에서는 돌지 않아요. 수업 전에 강사 저장소에 올려 한 번 돌려 보고, 걸린 시간과 화면을 덱에 넣어요. 버전(`actions/checkout@v7`, `astral-sh/setup-uv@v10`)은 2026-12-21 각 릴리스 페이지 기준이에요.
+- `llm-eval.yml`은 이 저장소의 워크플로가 아니라 강의 폴더 안의 예시라서 이 저장소에서는 돌지 않아요. 문법은 `actionlint`로 보고, `git diff` 단계는 합친 커밋을 `--depth 2`로 받은 연습 저장소에서, 모델 받기와 평가 단계는 가짜 Ollama 서버로 돌려 확인했어요(2026-12-22). GitHub에서는 아직 돌리지 않았어요. 수업 전에 강사 저장소에 올려 한 번 돌려 보고, 걸린 시간과 화면을 덱에 넣어요.
+- 판(`actions/checkout@v7`, `astral-sh/setup-uv@v10.4.2`)은 2026-12-22에 각 저장소의 태그에서 확인했어요. [setup-uv는 v8.0.0부터](https://github.com/astral-sh/setup-uv/releases/tag/v8.0.0) `v8`, `v8.0` 같은 앞자리 태그를 만들지 않아요. 건너뛴 검사와 병합 조건은 [GitHub 문서](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/troubleshooting-required-status-checks)를 봤어요(2026-12-22 확인).
+- 2절의 v4 표는 v2와 답이 같고 "뷰는 예쁜데 커피가 너무 써요."만 나쁨으로 답하는 가짜 서버로 `run_eval.py`를 돌린 결과예요.
 - `replies.json`의 사람 판정은 교안을 만들며 제가 붙인 값이에요. 강사가 다시 판정해서 바꿔도 돼요. 바꾸면 일치율도 다시 받아요.
 - `agree += same`은 참을 1, 거짓을 0으로 더해요. 수강생이 물으면 `if same: agree += 1`과 같다고 설명해요.
 - "현업에서는" 링크: /ax/evaluation

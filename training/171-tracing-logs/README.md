@@ -50,7 +50,7 @@ docker start vdb
 - **구간(span)**: 일 하나의 시작과 끝이에요. 이름, 걸린 시간, 속성(토큰 수 같은 값), 상태(정상, 오류)를 가져요.
 - **추적(trace)**: 요청 하나에 속한 구간들의 나무예요. 맨 위 구간 아래 단계 구간들이 매달려요. LangChain과 LangGraph 7강의 실행 기록과 같은 생각이에요.
 - **로그(log)**: 요청이 끝났을 때 남기는 한 줄이에요. 추적이 "한 요청을 자세히" 보는 것이라면, 로그는 "많은 요청을 모아" 셈하는 데 써요. 둘은 추적 번호로 이어요.
-- **OpenTelemetry**: 구간과 추적을 만드는 표준 도구예요. 어느 회사 화면(Jaeger, Grafana, Datadog 등)으로 보낼지는 내보내는 부품(exporter)만 바꾸면 돼요. LangSmith는 LLM에 맞춘 화면이고, OpenTelemetry는 서비스 전체(웹 서버, DB, LLM)를 같은 방식으로 재요.
+- **OpenTelemetry**: 구간과 추적을 만드는 표준 도구예요. 어느 회사 화면(Jaeger, Grafana, Datadog 등)으로 보낼지는 내보내는 부품(exporter)으로 정하고, 구간을 여는 코드는 그대로 둬요. LangSmith는 LLM에 맞춘 화면이고, OpenTelemetry는 서비스 전체(웹 서버, DB, LLM)를 같은 방식으로 재요.
 
 | 남겨요 | 남기지 않아요 |
 | --- | --- |
@@ -61,15 +61,18 @@ docker start vdb
 
 ## 실습
 
-이 강의 폴더의 [src](./src)를 프로젝트 폴더에 복사해요. `search.py`, `rag.py`는 RAG 5강과 같아요.
+이 강의 폴더의 [src](./src)를 통째로 복사해 새 프로젝트 폴더로 써요. `search.py`, `rag.py`는 RAG 5강과 같아요. 강의 폴더에서 아래 명령을 차례로 쳐요.
 
 ```bash
+cp -r src ~/tracing-logs
+cd ~/tracing-logs
+uv init --bare
 uv add ollama "psycopg[binary]" pgvector pydantic opentelemetry-sdk
 ```
 
 ### 1. 구간으로 재기
 
-[src/telemetry.py](./src/telemetry.py)는 OpenTelemetry를 준비해요. 끝난 구간을 `MemoryExporter`가 목록에 모으고, `show_trace()`가 한 요청의 구간을 들여 써서 찍어요. 실제 서비스에서는 `MemoryExporter` 자리에 Jaeger나 Grafana로 보내는 부품을 둬요.
+[src/telemetry.py](./src/telemetry.py)는 OpenTelemetry를 준비해요. 끝난 구간을 `MemoryExporter`가 목록에 모으고, `show_trace()`가 한 요청의 구간을 들여 써서 찍어요. 실제 서비스에서는 Jaeger나 Grafana로 보내는 부품을 하나 더 붙여요(3절).
 
 [src/traced_rag.py](./src/traced_rag.py)의 `answer()`는 RAG 5강의 `answer()`를 네 구간으로 나눠요.
 
@@ -155,16 +158,35 @@ uv run analyze.py
 
 | 하고 싶은 것 | 이렇게 |
 | --- | --- |
-| 화면에서 추적 보기 | `MemoryExporter` 대신 OTLP 내보내기(`opentelemetry-exporter-otlp`)로 Jaeger, Grafana Tempo 등에 보내요 |
+| 화면에서 추적 보기 | OTLP 내보내기를 하나 더 붙여 Jaeger, Grafana Tempo 등에 보내요. 코드는 아래에 있어요 |
 | LLM 단계만 자세히 | LangChain과 LangGraph 7강의 LangSmith, 또는 OpenTelemetry를 받는 LLM 전용 도구 |
 | 웹 서버까지 한 추적으로 | FastAPI 과목 뒤 미니 프로젝트에서 요청 처리에 같은 추적 번호를 이어요 |
 | 기록 보관 | 기간을 정해 지우고, 접근할 수 있는 사람을 정해요 |
+
+추적 화면으로 보내는 부품은 패키지를 하나 더 넣고 붙여요.
+
+```bash
+uv add opentelemetry-exporter-otlp-proto-http
+```
+
+`telemetry.py`의 `provider.add_span_processor(SimpleSpanProcessor(exporter))` 바로 아래에 세 줄을 더해요.
+
+```python
+from opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter
+from opentelemetry.sdk.trace.export import BatchSpanProcessor
+provider.add_span_processor(BatchSpanProcessor(OTLPSpanExporter()))
+```
+
+- `MemoryExporter`는 지우지 않아요. `show_trace()`가 그 안의 `spans` 목록을 읽어요. `exporter = MemoryExporter()`를 `exporter = OTLPSpanExporter()`로 바꾸면 첫 요청에서 프로그램이 멈춰요.
+- `SimpleSpanProcessor`는 구간이 끝날 때마다 하나씩 보내고, 다 보낼 때까지 요청이 기다려요. 목록에 담는 수업에서는 괜찮지만, 밖으로 보낼 때는 모아서 보내는 `BatchSpanProcessor`를 써요.
+- 주소를 적지 않으면 내 컴퓨터의 `http://localhost:4318/v1/traces`로 보내요. 받는 프로그램이 없으면 끝날 때 몇 초 더 걸리면서 `Transient error … Connection refused`가 찍혀요. 구간 나무와 `requests.jsonl`은 그대로 나와요. Jaeger를 띄우는 실습은 이 강의에서 하지 않아요.
 
 ## 명령어 요약
 
 | 코드 | 하는 일 |
 | --- | --- |
 | `TracerProvider()`, `SimpleSpanProcessor(exporter)`, `trace.set_tracer_provider(…)` | 추적 준비 |
+| `provider.add_span_processor(BatchSpanProcessor(OTLPSpanExporter()))` | 추적 화면으로 보내는 부품 하나 더 붙이기 |
 | `tracer = trace.get_tracer("이름")` | 구간을 만들 도구 |
 | `with tracer.start_as_current_span("이름") as span:` | 구간 열기 |
 | `span.set_attribute("키", 값)` | 속성 붙이기 |
@@ -178,6 +200,7 @@ uv run analyze.py
 | --- | --- | --- |
 | `ollama._types.ResponseError: model 'qwen3:14b' not found (status code: 404)` | 받지 않은 모델 이름이에요 | `ollama list`로 이름을 확인해요. 운영에서는 5강처럼 다른 모델로 넘겨요 |
 | 구간이 하나도 안 찍혀요 | `set_tracer_provider()` 전에 `get_tracer()`를 불렀거나 내보내기를 붙이지 않았어요 | `telemetry.py`처럼 준비를 먼저 해요 |
+| `AttributeError: 'OTLPSpanExporter' object has no attribute 'spans'` | `MemoryExporter`를 지우고 그 자리에 넣었어요 | `MemoryExporter`는 두고 `add_span_processor()`로 하나 더 붙여요 |
 | 자식 구간이 맨 위로 따로 나와요 | `with` 블록 밖에서 구간을 열었어요 | 단계 구간을 `rag.answer` 블록 안에서 열어요 |
 | 실패한 요청의 기록이 없어요 | 예외가 나서 기록 줄까지 가지 못했어요 | `try`/`except`로 감싸고, 기록은 `except` 뒤에서 남겨요 |
 | `psycopg.OperationalError: … Connection refused` | `vdb` 컨테이너가 꺼져 있어요 | `docker start vdb` |
@@ -205,7 +228,7 @@ node ../tools/export.js slides tracing-logs-slides.pdf
 
 - 응답은 2026-12-21 클라우드 작업 컴퓨터의 Ollama 0.40.25 컨테이너와 `pgvector/pgvector:pg18` 컨테이너에서 받았어요. 앞선 시험에서는 첫 요청의 `embed`가 1,316ms였어요. 임베딩 모델을 메모리에 올리는 시간이에요.
 - 처음에는 모델 이름을 "qwen3:없는-모델"로 줬는데 `invalid model name (status code: 400)`이 나왔어요. 실제로 자주 보는 "받지 않은 모델"(404)이 나오도록 `qwen3:14b`로 바꿨어요.
-- 내보내기를 Jaeger로 바꾸는 실습, 지표(metric), 로그 수집기(Loki 등)는 다루지 않아요. 덱에는 Jaeger 화면 그림을 한 장 넣을 수 있어요. Jaeger 이미지는 Docker 공식 이미지가 아니라 Jaeger 프로젝트가 올린 이미지라서, 실습에 넣는다면 pgvector처럼 CLAUDE.md에 예외로 밝혀요.
+- Jaeger로 보내는 실습, 지표(metric), 로그 수집기(Loki 등)는 다루지 않아요. 덱에는 Jaeger 화면 그림을 한 장 넣을 수 있어요. Jaeger 이미지는 Docker 공식 이미지가 아니라 Jaeger 프로젝트가 올린 이미지라서, 실습에 넣는다면 pgvector처럼 CLAUDE.md에 예외로 밝혀요.
 - "현업에서는" 링크: /ax/operations
 
 </details>

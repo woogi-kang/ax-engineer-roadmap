@@ -196,10 +196,10 @@ o.append(c.mark(1, 4, "ollama.Client(timeout=timeout)", TIME))
 o.append(c.tag(1, 4, "이 초까지만 기다려요", TIME))
 o.append(c.mark(2, 7, "return", OK))
 o.append(c.tag(2, 7, "성공하면 바로 끝", OK))
-o.append(c.mark(3, 8, "(ollama.ResponseError, httpx.TimeoutException)", ERR))
+o.append(c.mark(3, 8, "(ollama.ResponseError, httpx.TransportError, ConnectionError)", ERR))
 o.append(c.tag(4, 11, "모든 길이 막히면 정해 둔 문장", Q))
 o.append(why("손님은 오류 화면 대신 늦거나 짧아도 답을 받아요", 4))
-d.save("fallback_code", o, "fallback.py의 ask_with_fallback은 모델 이름과 기다릴 초를 짝지은 목록을 받아요. 차례로 ollama.Client를 timeout과 함께 만들어 불러요. 그 초 안에 답이 없으면 httpx.TimeoutException이 나요. 성공하면 return으로 바로 함수를 끝내요. 반복이 끝까지 돌았다는 건 모든 길이 실패했다는 뜻이라, 마지막 줄에서 정해 둔 문장을 돌려줘요. except에 괄호로 두 오류를 함께 적었어요. 없는 모델과 시간 초과만 받고, 다른 오류, 예를 들면 코드 실수는 받지 않아서 그대로 드러나요. except Exception으로 다 받으면 실수도 대비책 뒤로 숨어요.", part=("p3", "대비책"))
+d.save("fallback_code", o, "fallback.py의 ask_with_fallback은 모델 이름과 기다릴 초를 짝지은 목록을 받아요. 차례로 ollama.Client를 timeout과 함께 만들어 불러요. 그 초 안에 답이 없으면 시간 초과 오류가 나요. 성공하면 return으로 바로 함수를 끝내요. 반복이 끝까지 돌았다는 건 모든 길이 실패했다는 뜻이라, 마지막 줄에서 정해 둔 문장을 돌려줘요. except에 괄호로 세 오류를 함께 적었어요. ResponseError는 없는 모델처럼 서버가 오류로 답했을 때, TransportError는 시간 초과이거나 도중에 연결이 끊겼을 때, ConnectionError는 서버가 꺼져 있을 때 나요. 다른 오류, 예를 들면 코드 실수는 받지 않아서 그대로 드러나요. except Exception으로 다 받으면 실수도 대비책 뒤로 숨어요.", part=("p3", "대비책"))
 
 L3 = O("174-03").split("\n")
 o = d.page("fallback_out", "3. 대비책", "큰 모델이 없으면 작은 모델이, 늦으면 정해 둔 문장이 답해요")
@@ -212,7 +212,7 @@ o.append(t.mark(2, 3, f"[{M}, 4.0초]", A))
 o.append(t.mark(3, None, "실패: ReadTimeout", ERR))
 o.append(t.mark(4, None, "[정해 둔 문장, 0.5초]", Q))
 o.append(caption(200 + t.h + 50, "대비책으로 넘어간 횟수도 2강처럼 기록해요. 잦아지면 첫 길에 문제가 있다는 신호예요.", 4))
-d.save("fallback_out", o, "위는 첫 길에 받지 않은 큰 모델 qwen3:14b를 둔 경우예요. 404 ResponseError로 바로 실패하고, 다음 길인 작은 모델이 4초 만에 답했어요. 답 끝의 이모지는 모델이 붙인 그대로예요. 실제로는 첫 길이 클라우드 모델이고, 키 문제나 서비스 장애로 실패하면 작은 모델이나 다른 회사 모델로 넘기는 모양이에요. 아래는 기다릴 시간을 0.5초로 준 경우예요. 스트리밍 없이 부르면 답 전체가 끝나야 돌아와서, 0.5초 안에 한 문장을 다 못 쓰고 ReadTimeout이 났어요. 손님은 오류 대신 지금 답이 늦어지고 있다는 안내를 받았어요." + RUNN)
+d.save("fallback_out", o, "위는 첫 길에 받지 않은 큰 모델 qwen3:14b를 둔 경우예요. 404 ResponseError로 바로 실패하고, 다음 길인 작은 모델이 4초 만에 답했어요. 답 끝의 이모지는 모델이 붙인 그대로예요. 실제로는 첫 길이 클라우드 모델이고, 키 문제나 서비스 장애로 실패하면 작은 모델이나 다른 회사 모델로 넘기는 모양이에요. 아래는 기다릴 시간을 0.5초로 준 경우예요. 스트리밍 없이 부르면 답 전체가 끝나야 돌아와서, 0.5초 안에 한 문장을 다 못 쓰고 ReadTimeout이 났어요. 손님은 오류 대신 지금 답이 늦어지고 있다는 안내를 받았어요. 이어서 OLLAMA_HOST에 빈 주소를 주고 한 번 더 돌려요. 서버가 꺼진 것과 같아서 ConnectionError가 찍히고, 이때도 정해 둔 문장이 나와요." + RUNN)
 
 o = d.page("chain", "3. 대비책", "마지막 길은 모델이 아닌 정해 둔 문장으로 둬요")
 CH_ = [("큰 모델", "qwen3:14b · 60초", "없는 모델, 404", ERR), ("작은 모델", f"{M} · 60초", "4.0초에 답", A), ("정해 둔 문장", "LAST_REPLY", "늘 바로 돌려줘요", Q)]
@@ -228,7 +228,7 @@ o.append(p(f"position:absolute;left:96px;top:660px;width:1728px;font-size:36px;l
 o.append(caption(790, "첫 요청만 늘 시간 초과라면 모델을 메모리에 올리는 시간이에요. 띄울 때 한 번 미리 불러 둬요.", 4))
 d.save("chain", o, "앞 장의 길을 그림으로 옮겼어요. 대비책은 첫 길이 막히면 정해 둔 다음 길로 가는 거예요. 마지막 길을 모델로 두면 모델이 모두 막혔을 때 결국 오류가 나요. 그래서 마지막은 모델이 아닌 정해 둔 문장으로 둬서 손님이 오류 화면을 보지 않게 해요. 실무에서는 첫 길이 클라우드의 큰 모델, 다음이 다른 회사 모델이나 로컬 모델이에요. 모델마다 답의 질이 다르니, 어느 길이 답했는지 꼭 기록해요. 첫 요청만 시간 초과가 잦다면 모델을 메모리에 올리는 시간 때문이에요. 서비스를 띄울 때 한 번 미리 불러 두거나, 첫 요청만 시간을 넉넉히 줘요.")
 
-o = d.page("lc_fallback", "3. 대비책", "LangChain은 with_fallbacks() 한 줄로 같은 일을 해요")
+o = d.page("lc_fallback", "3. 대비책", "LangChain은 with_fallbacks() 한 줄로 다음 모델에 넘겨요")
 c = Code(96, 200, 1728, src("fallback_lc.py"), title="fallback_lc.py", lang="py", fs=24, sid="lc_fallback")
 o.append(c.html())
 o.append(c.mark(1, c.find("with_fallbacks"), "main.with_fallbacks([backup])", SET))
@@ -238,8 +238,8 @@ ty = 200 + c.h + 40
 t = Term(96, ty, 1728, rows, fs=fit_fs(rows, 1728, 26), title="터미널", sid="lc_fallback")
 o.append(t.html())
 o.append(t.mark(3, 1, M, SET))
-o.append(caption(ty + t.h + 40, "큰 모델이 실패했다는 말은 따로 안 찍혀요. 누가 답했는지 꼭 기록해요.", 4))
-d.save("lc_fallback", o, "LangChain에서는 모델에 with_fallbacks를 붙여요. LangChain과 LangGraph 1강의 init_chat_model로 큰 모델과 작은 모델을 만들고, 큰 모델에 작은 모델 목록을 붙였어요. 큰 모델이 실패하면 저절로 작은 모델로 넘어가요. 출력에는 큰 모델이 실패했다는 말이 없고, 답한 모델의 이름만 response_metadata에 남았어요. 그래서 이 값을 꼭 기록해야 나중에 어느 쪽 답이 문제였는지 찾을 수 있어요. with_fallbacks를 붙인 모델은 create_agent나 체인에 그대로 넣어 써요. 시간 초과는 모델을 만들 때 timeout 옵션으로 정해요." + RUNN.replace("Ollama", "langchain 1.7.0, langchain-ollama 1.2.0, Ollama", 1))
+o.append(caption(ty + t.h + 40, "큰 모델이 실패했다는 말은 따로 안 찍혀요. 모든 모델이 실패하면 정해 둔 문장 대신 오류가 나요.", 4))
+d.save("lc_fallback", o, "LangChain에서는 모델에 with_fallbacks를 붙여요. LangChain과 LangGraph 1강의 init_chat_model로 큰 모델과 작은 모델을 만들고, 큰 모델에 작은 모델 목록을 붙였어요. 큰 모델이 실패하면 저절로 작은 모델로 넘어가요. 출력에는 큰 모델이 실패했다는 말이 없고, 답한 모델의 이름만 response_metadata에 남았어요. 그래서 이 값을 꼭 기록해야 나중에 어느 쪽 답이 문제였는지 찾을 수 있어요. 앞의 fallback.py와 다른 점이 둘 있어요. 따로 정하지 않으면 오류 종류를 가리지 않고 넘어가고, 모든 모델이 실패하면 정해 둔 문장 대신 오류가 나요. 그래서 손님에게 내보낼 때는 try로 감싸 정해 둔 문장을 돌려줘요. with_fallbacks를 붙인 모델은 create_agent나 체인에 그대로 넣어 써요. 시간 초과는 모델을 만들 때 timeout 옵션으로 정해요." + RUNN.replace("Ollama", "langchain 1.7.0, langchain-ollama 1.2.0, Ollama", 1))
 
 # =====================================================================================================================
 # part 4: 나눠 내보내기
@@ -345,7 +345,7 @@ d.trouble([["멈춤: 이름은 같은데 모델 파일이 달라요.", "MODEL_ID
 d.recap([("판을 한곳에 모아요", "config.py", 'MODEL_ID = "7d17a4cf14ec"', SET),
          ("띄우기 전에 확인해요", "check_pins.py", "model.digest[:12] != MODEL_ID → exit 1", OK),
          ("느리면 넘겨요", "timeout", "ollama.Client(timeout=0.5)", TIME),
-         ("막히면 다음 길로", "fallback", "except (ResponseError, TimeoutException)", ERR),
+         ("막히면 다음 길로", "fallback", "except (ResponseError, TransportError, ConnectionError)", ERR),
          ("LangChain에서", "with_fallbacks", "main.with_fallbacks([backup])", A),
          ("일부에게 먼저", "crc32", "zlib.crc32(id.encode()) % 100 < 비율", V2)],
         "다음은 미니 프로젝트예요. 앞 과목의 RAG나 에이전트에 이 과목의 비용, 기록, 평가, 가드레일, 배포를 붙여요.",

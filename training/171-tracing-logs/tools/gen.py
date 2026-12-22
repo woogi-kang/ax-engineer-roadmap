@@ -135,8 +135,8 @@ o.append(c.lsp(2, 16, 4))
 o.append(c.tag(2, 18, "구간이 끝날 때마다 exporter로 보내요", TIME))
 o.append(c.tag(3, 20, "구간을 만드는 도구, 이름은 서비스 이름", TIME))
 o.append(lspot_off(3))
-o.append(why("구간을 어디로 보낼지는 내보내기 부품 한 줄만 바꾸면 돼요", 4))
-d.save("setup", o, "telemetry.py는 OpenTelemetry를 한 번 준비해요. OpenTelemetry는 구간과 추적을 만드는 표준 도구예요. 위의 MemoryExporter는 우리가 만든 내보내기 부품이에요. 끝난 구간을 받아 spans 목록에 모아 둬요. 아래 네 줄이 준비예요. TracerProvider를 만들고, 구간이 끝날 때마다 바로 exporter로 넘기는 SimpleSpanProcessor를 붙이고, 이 provider를 전체에 등록해요. 마지막 줄의 get_tracer로 구간을 열 도구를 받아요. 실무에서는 MemoryExporter 자리에 Jaeger나 Grafana로 보내는 부품을 끼워요. 나머지 코드는 하나도 안 바뀌어요.", part=("p2", "구간 재기"))
+o.append(why("구간을 어디로 보낼지는 내보내기 부품이 정해요. 화면으로 보낼 때는 하나 더 붙여요", 4))
+d.save("setup", o, "telemetry.py는 OpenTelemetry를 한 번 준비해요. OpenTelemetry는 구간과 추적을 만드는 표준 도구예요. 위의 MemoryExporter는 우리가 만든 내보내기 부품이에요. 끝난 구간을 받아 spans 목록에 모아 둬요. 아래 네 줄이 준비예요. TracerProvider를 만들고, 구간이 끝날 때마다 바로 exporter로 넘기는 SimpleSpanProcessor를 붙이고, 이 provider를 전체에 등록해요. 마지막 줄의 get_tracer로 구간을 열 도구를 받아요. 실무에서는 Jaeger나 Grafana로 보내는 부품을 하나 더 붙여요. 구간을 여는 코드는 그대로 둬요. MemoryExporter를 지우고 그 자리에 넣으면, 구간 나무를 찍는 show_trace가 spans 목록을 못 찾아서 멈춰요.", part=("p2", "구간 재기"))
 
 o = d.page("span_code", "2. 구간 재기", "with 블록 안에서 연 구간은 바깥 구간의 자식이 돼요")
 c = Code(96, 200, 1728, src("traced_rag.py", 23, 46), title="traced_rag.py", lang="py", fs=18, sid="span_code")
@@ -328,15 +328,16 @@ d.save("median", o, "세 요청의 시간을 줄에 찍었어요. 평균을 내�
 # =====================================================================================================================
 # part 5: 실제 상황
 # =====================================================================================================================
-o = d.page("exporters", "5. 실제 상황", "내보내기 부품만 바꾸면 Jaeger나 Grafana 화면으로 보내요")
+o = d.page("exporters", "5. 실제 상황", "내보내기를 하나 더 붙이면 Jaeger나 Grafana 화면으로도 보내요")
 o.append(nbox(96, 415, 420, 160, "같은 구간", TIME, "traced_rag.py 그대로", order=1, fs=34, mono=False))
 EXP = [("MemoryExporter", "오늘 수업, 파이썬 목록", GRAY), ("OTLP 내보내기", "Jaeger, Grafana Tempo 화면", TIME), ("LLM 전용 도구", "LangSmith 등, OpenTelemetry를 받는 곳", A)]
 for k, (h, s, col) in enumerate(EXP):
     y = 230 + k * 190
     o.append(arrow(524, 495, 760, y + 75, col, 2 + k, 4, 16))
     o.append(nbox(770, y, 1054, 150, h, col, s, order=2 + k, fs=34))
-o.append(caption(850, "구간을 여는 코드는 그대로 두고, telemetry.py의 exporter 한 줄만 바꿔요.", 4))
-d.save("exporters", o, "오늘은 끝난 구간을 파이썬 목록에 모아 직접 찍었어요. 실무에서는 opentelemetry-exporter-otlp 패키지의 OTLP 내보내기를 붙여서, Jaeger나 Grafana Tempo 같은 추적 화면으로 보내요. 그 화면에서 요청마다 2파트에서 그린 막대 그림을 보고, 추적 번호나 속성으로 찾아요. OpenTelemetry를 받는 LLM 전용 도구로 보낼 수도 있어요. 어느 쪽이든 traced_rag.py의 with 블록은 하나도 안 바뀌고, telemetry.py의 exporter만 바꿔요. 표준을 쓰는 이유가 이거예요. 화면 회사를 바꿔도 재는 코드는 그대로예요. Jaeger 이미지를 띄우는 실습은 이 강의에서 하지 않아요.", part=("p5", "실제 상황"))
+o.append(caption(820, "구간을 여는 코드와 MemoryExporter는 그대로 두고, telemetry.py에 내보내기를 하나 더 붙여요.", 5))
+o.append(p(f"position:absolute;left:96px;top:884px;font-family:{MONO};font-size:28px;font-weight:700;color:{TIME};white-space:nowrap", "provider.add_span_processor(BatchSpanProcessor(OTLPSpanExporter()))", fade(5)))
+d.save("exporters", o, "오늘은 끝난 구간을 파이썬 목록에 모아 직접 찍었어요. 실무에서는 OTLP 내보내기를 하나 더 붙여서, Jaeger나 Grafana Tempo 같은 추적 화면으로도 보내요. 그 화면에서 요청마다 2파트에서 그린 막대 그림을 보고, 추적 번호나 속성으로 찾아요. OpenTelemetry를 받는 LLM 전용 도구로 보낼 수도 있어요. 어느 쪽이든 traced_rag.py의 with 블록은 하나도 안 바뀌고, telemetry.py에 맨 아래 한 줄을 더해요. MemoryExporter는 지우지 않아요. show_trace가 그 안의 spans 목록을 읽어서, 지우면 첫 요청에서 멈춰요. SimpleSpanProcessor는 구간마다 바로 보내고, BatchSpanProcessor는 모았다가 한꺼번에 보내요. 밖으로 보낼 때는 모아 보내는 쪽을 써요. 표준을 쓰는 이유가 이거예요. 화면 회사를 바꿔도 재는 코드는 그대로예요. Jaeger 이미지를 띄우는 실습은 이 강의에서 하지 않아요.", part=("p5", "실제 상황"))
 
 o = d.page("tools_cmp", "5. 실제 상황", "LangSmith는 LLM 단계를, OpenTelemetry는 서비스 전체를 재요")
 TC_ = [["무엇을 재요", "모델, 도구, 체인 단계", "웹 서버, DB, 모델, 무엇이든", "요청 하나의 결과"],

@@ -64,9 +64,12 @@
 
 ## 실습
 
-이 강의 폴더의 [src](./src)를 프로젝트 폴더에 복사해요.
+이 강의 폴더의 [src](./src)를 통째로 복사해 새 프로젝트 폴더로 써요. 강의 폴더에서 아래 명령을 차례로 쳐요.
 
 ```bash
+cp -r src ~/guardrails
+cd ~/guardrails
+uv init --bare
 uv add ollama langchain langchain-ollama
 ```
 

@@ -4,7 +4,7 @@ from opentelemetry.sdk.trace.export import SimpleSpanProcessor, SpanExporter, Sp
 
 
 class MemoryExporter(SpanExporter):
-    """끝난 구간(span)을 목록에 모아요. 실제 서비스에서는 이 자리에 Jaeger, Grafana 같은 곳으로 보내는 것을 둬요."""
+    """끝난 구간(span)을 목록에 모아요. 아래 show_trace()가 이 목록을 읽어서 찍어요."""
 
     def __init__(self) -> None:
         self.spans = []
