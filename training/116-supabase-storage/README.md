@@ -52,7 +52,7 @@
                           │                              (storage.objects 정책이 열고 막아요)
                           └── pg · insert ───────────▶ menus 표의 image 칸 (주소 글자)
 
-/menu ── next/image ──▶ menus.image의 공개 주소로 Storage에서 사진을 받아요
+/menu ── next/image ──▶ Next 서버가 menus.image의 주소로 Storage에서 사진을 받아 크기를 줄여 줘요
 ```
 
 - 버킷은 파일을 담는 곳이에요. 공개 버킷의 파일은 주소만 알면 누구나 열어요. 비공개 버킷의 파일은 정책이 허락한 사람이 만든 서명 주소로만 열려요.
@@ -61,6 +61,7 @@
 
 ```ts
 // app/admin/actions.ts (createMenu 가운데)
+let image: string | undefined;
 const photo = formData.get("photo");
 if (photo instanceof File && photo.size > 0) {
   const supabase = await createClient();
@@ -82,7 +83,7 @@ const menu = await addMenu(result.data.name, result.data.price, image);
 
 - `createMenu` 맨 앞에는 3강에서 넣은 사장님 확인 줄이 그대로 있어야 해요. 위 코드는 그 아래, `addMenu` 바로 앞에 더해요.
 - `getPublicUrl`에는 `await`가 없어요. 서버에 묻지 않고 프로젝트 주소, `storage/v1/object/public`, 버킷 이름, 경로를 이어 붙인 글자예요. 없는 파일 이름을 줘도 주소가 나와요.
-- `addMenu(name, price, image = "/images/new.jpg")`는 Next.js 19강부터 쓰던 함수예요. 사진을 고르지 않으면 기본값이 들어가고, 고르면 Storage 주소가 `insert into menus (name, price, image)`로 들어가요.
+- `addMenu`는 3강까지 이름과 가격만 받았어요. 오늘 세 번째 자리에 `image = "/images/new.jpg"`를 더해요. 사진을 고르지 않으면 기본값이 들어가고, 고르면 Storage 주소가 `insert into menus (name, price, image)`로 들어가요.
 
 ```ts
 // next.config.ts (images 부분)
@@ -120,7 +121,12 @@ using (
 
 ## 실습
 
-1. 대시보드 Storage에서 New bucket을 눌러 `menu-images`를 만들고 Public bucket을 켜요. 같은 방법으로 `receipts`를 만들되 Public bucket은 꺼 둬요.
+1. 대시보드 Storage에서 New bucket을 눌러 `menu-images`를 만들고 Public bucket을 켜요. 같은 방법으로 `receipts`를 만들되 Public bucket은 꺼 둬요. `menu-images`에는 같은 창에서 두 가지를 더 정해요.
+
+- Restrict file size를 켜고 4MB로 정해요.
+- Restrict MIME types를 켜고 `image/jpeg`, `image/png`, `image/webp`만 적어요.
+
+사진 칸에 쓸 `accept="image/*"`는 고르는 창에서 사진만 보여 주는 설정이고, 다른 파일이 오는 것을 막지는 못해요. 버킷에 정해 두면 맞지 않는 파일을 Storage가 거절해요([Supabase 문서](https://supabase.com/docs/guides/storage/buckets/creating-buckets#restricting-uploads), 2026-12-23 확인).
 
 ```
      id      |    name     | public
@@ -129,7 +135,23 @@ using (
  receipts    | receipts    | f
 ```
 
-2. `/admin` 폼에 사진 칸(`components/MenuForm.tsx`)과 `createMenu`의 올리기 코드를 넣고, 사장님(a)으로 로그인해서 바닐라 라떼와 사진을 골라 메뉴 추가를 눌러요. 정책이 없어서 이렇게 막혀요. 메뉴 줄도 들어가지 않아요.
+2. 오늘 고치거나 새로 만드는 파일 전체는 [src](./src)에서 받아요. 먼저 `data/menus.ts`의 `addMenu`가 세 번째 인자로 사진 주소를 받게 고쳐요.
+
+```ts
+export async function addMenu(
+  name: string,
+  price: number,
+  image = "/images/new.jpg",
+): Promise<Menu> {
+  const { rows } = await pool.query<MenuRow>(
+    "insert into menus (name, price, image) values ($1, $2, $3) returning id, name, price, sold_out, image",
+    [name, price, image],
+  );
+  return toMenu(rows[0]);
+}
+```
+
+`components/MenuForm.tsx`의 가격 칸 다음에 `<input name="photo" type="file" accept="image/*" />`를 더하고, `app/admin/actions.ts`의 `createMenu`에 핵심 개념의 올리기 코드를 넣어요. 사장님(a)으로 로그인해서 바닐라 라떼와 사진을 골라 메뉴 추가를 눌러요. 정책이 없어서 이렇게 막혀요. 메뉴 줄도 들어가지 않아요.
 
 ```
 사진을 못 올렸어요: new row violates row-level security policy
@@ -210,7 +232,21 @@ curl -s -o /dev/null -w "%{http_code} %{content_type} %{size_download}\n" "<menu
 Invalid src prop (…/storage/v1/object/public/menu-images/1797311946943.jpg) on `next/image`, hostname "127.0.0.1" is not configured under images in your `next.config.js`
 ```
 
-7. `/my-orders`에 영수증 칸(`ReceiptForm`, `Receipts`, `uploadReceipt`)을 넣고 a로 로그인해서 영수증을 올려요. 링크를 눌러 열고, 1분이 지난 뒤 같은 링크를 다시 열어 봐요.
+7. `/my-orders`에 영수증 칸을 넣어요. `app/my-orders` 폴더에 새 파일 세 개를 만들어요.
+
+- [actions.ts](./src/app/my-orders/actions.ts): 영수증을 내 아이디 폴더에 올리는 `uploadReceipt`예요.
+- [ReceiptForm.tsx](./src/app/my-orders/ReceiptForm.tsx): 파일 칸과 버튼이에요. Next.js 12강의 `useActionState`로 `uploadReceipt`를 불러요.
+- [Receipts.tsx](./src/app/my-orders/Receipts.tsx): 내 폴더의 목록과 60초짜리 링크를 보여 줘요.
+
+[page.tsx](./src/app/my-orders/page.tsx)에서는 두 컴포넌트를 import하고, 주문 목록 다음의 `</main>` 바로 위에 아래 세 줄을 넣어요. `userId`는 3강에서 `getClaims`로 꺼낸 값이에요.
+
+```tsx
+<h2 className="mt-10 text-2xl font-bold text-amber-900">영수증</h2>
+<ReceiptForm />
+<Receipts userId={userId} />
+```
+
+a로 로그인해서 영수증을 올려요. 링크를 눌러 열고, 1분이 지난 뒤 같은 링크를 다시 열어 봐요.
 
 ```
 200 image/png 22897
@@ -241,7 +277,7 @@ upload: error new row violates row-level security policy
 | `(select auth.uid()) = '사장님 UID'` | 정책 조건에 더하면 사장님만 올려요 |
 | `(storage.foldername(name))[1] = (select auth.uid())::text` | 첫 폴더가 내 아이디인 파일만 허락해요 |
 | `new URL(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/**`)` | `next/image`에 공개 버킷 주소를 허락해요 |
-| `experimental: { serverActions: { bodySizeLimit: "5mb" } }` | Server Action이 받는 폼 크기 한도를 올려요 |
+| `experimental: { serverActions: { bodySizeLimit: "4mb" } }` | Server Action이 받는 폼 크기 한도를 올려요 |
 
 ## 문제 해결
 
@@ -252,8 +288,10 @@ upload: error new row violates row-level security policy
 | `Invalid key: 라떼 사진.jpg` | 경로에 한글이 있어요. 빈칸만 있는 이름(`my photo.jpg`)은 올라가요 | 이름은 코드가 지어요(`Date.now()`와 확장자) |
 | `Invalid key: 1797312109079.바닐라` | 확장자 없는 한글 이름이라 `split(".").pop()`이 이름 전체를 돌려줘요 | 확장자가 있는 파일을 골라요 |
 | `The resource already exists` | 같은 경로의 파일이 이미 있어요 | 올릴 때마다 새 이름을 써요 |
-| `Error: Body exceeded 1 MB limit.`, `POST /admin 500` | Server Action은 기본 1MB까지 받아요. 사진은 Storage에 닿지도 못해요 | 사진을 줄이거나 `bodySizeLimit`을 올려요 |
-| `hostname "…" is not configured under images` | `remotePatterns`에 Storage 주소가 없거나, 배포한 곳에 `NEXT_PUBLIC_SUPABASE_URL`이 없어요 | `next.config.ts`와 환경 변수를 확인해요 |
+| `Error: Body exceeded 1 MB limit.`, `POST /admin 500` | Server Action은 기본 1MB까지 받아요. 사진은 Storage에 닿지도 못해요 | 먼저 사진을 줄여요. 큰 사진을 받아야 하면 `bodySizeLimit`을 `"4mb"`까지 올려요. Vercel 함수는 요청 하나를 기본 4.5MB까지만 받아서([Vercel 문서](https://vercel.com/docs/functions/limitations), 2026-12-23 확인) 더 올려도 배포한 곳에서는 막혀요 |
+| `mime type … is not supported` | 버킷의 Restrict MIME types에 없는 종류의 파일이에요 | jpg, png, webp 사진을 골라요 |
+| 개발 서버의 `hostname "…" is not configured under images` | `next.config.ts`의 `remotePatterns`에 Storage 주소가 없어요 | 실습 6의 줄을 더해요. 운영 빌드에서는 이 문장 없이 사진만 깨지고, 사진 주소를 열면 `"url" parameter is not allowed`가 보여요 |
+| 빌드나 `npm run dev`가 `TypeError: Invalid URL`, `input: 'undefined/storage/v1/object/public/**'`로 멈춰요 | `NEXT_PUBLIC_SUPABASE_URL`이 없어서 `next.config.ts`가 주소를 못 만들어요 | 내 컴퓨터는 `.env.local`, Vercel은 환경 변수에 값을 넣고 다시 빌드해요 |
 | `/menu`의 새 사진만 깨지고 개발 서버에 `hostname resolved to private IP ["127.0.0.1"]` | 로컬 Supabase를 쓰고 있어요. Next는 내 컴퓨터 안의 주소에서 받는 사진을 기본으로 거절해요 | 클라우드 프로젝트로 해요. 로컬로 계속하려면 개발하는 동안만 `next.config.ts`의 `images`에 `dangerouslyAllowLocalIP: true`를 넣고, 배포하기 전에 지워요. 켜 두면 서버가 내부 주소에 요청하게 만드는 길이 생겨요([Next.js 문서](https://nextjs.org/docs/app/api-reference/components/image#dangerouslyallowlocalip), 2026-12-22 확인) |
 | `"exp" claim timestamp check failed` | 서명 주소의 60초가 지났어요 | `/my-orders`를 새로고침해 새 주소를 받아요 |
 | `Object not found` | 경로가 틀렸거나, 남의 폴더라 select 정책이 막았어요 | 내 폴더의 파일인지 확인해요 |
@@ -286,7 +324,10 @@ supabase-storage-slides.pdf    슬라이드 PDF (Git에 올리지 않아요)
 - 출력은 Supabase CLI 3.6.0의 로컬 스택, supabase-js 2.120.0, @supabase/ssr 0.12.7, pg 8.23.1, Next.js 16.5.1(Turbopack), React 19.3.1, Node.js v26.14.0에서 받았어요. 주소의 `127.0.0.1:58321`은 클라우드에서 `<프로젝트>.supabase.co`예요. 로컬 스택의 포트는 수업 기본값(54321)과 달라요.
 - 버킷 만들기 화면(6, 7쪽)은 로컬 Studio에서 찍었어요. 클라우드 대시보드 화면 두 장은 강사 계정에서 2026-12-16에 찍었어요. 6쪽 `dash-new-bucket.png`는 비어 있는 Create file bucket 창이라 이름 `menu-images`와 Public 스위치는 슬라이드 위 표시로 알려 줘요. 34쪽 `dash-buckets.png`는 연습으로 만든 `test` 버킷(PUBLIC)이 보이는 목록이에요. 조직 이름, 프로젝트 이름, 프로필 사진은 모자이크로 가렸어요. 두 장은 1배 해상도라 `Shot(..., dpr=1)`로 넣었어요.
 - 로컬 스택은 주소가 `127.0.0.1`이라 Next 16의 이미지 최적화가 사설 주소라며 거절해요(`hostname resolved to private IP`). `/menu` 화면(18, 32쪽)은 찍는 동안만 `next.config.ts`에 `images.dangerouslyAllowLocalIP: true`를 넣고 찍은 뒤 되돌렸어요. 수강생 코드와 클라우드 프로젝트에는 필요 없어요. `tools/pages/detour/next.config.ts`에는 31쪽 실험을 찍을 당시의 `dangerouslyAllowLocalIP` 줄도 그대로 남아 있어요.
+- 버킷에 크기와 종류 제한을 거는 단계는 클라우드 프로젝트에서 직접 해 보지 않았어요. 칸 이름은 6쪽의 클라우드 화면에서, `mime type … is not supported`는 Supabase Storage 저장소의 오류 코드(github.com/supabase/storage, 2026-12-23 확인)에서 옮겼어요.
+- 실습 칸의 정책 SQL은 `storage.objects`, `storage.foldername`, `auth.uid()`를 흉내 낸 작은 표로 브라우저 안 PostgreSQL에서 돌아요. 오류 문장 끝의 `for table "objects"`는 데이터베이스가 붙이는 말이라 Storage의 응답에는 없어요.
 - 13쪽과 실습 4의 `try-upload.mjs` 출력은 로컬 스택이 아니라, 같은 정책을 넣은 PGlite와 Storage 응답을 흉내 낸 연습 서버에서 받았어요. 사장님만 올리게 좁힌 정책은 태그 `s116`에 없어요.
+- 31쪽의 화면과 터미널은 `bodySizeLimit`이 `"5mb"`일 때 찍었어요. Vercel 한도에 맞춰 `"4mb"`로 바꾼 뒤 1.7MB 사진이 올라가는 것을 연습 서버에서 다시 확인했어요(2026-12-23).
 - 화면을 찍을 때 개발 서버의 N 표시와 오류 창은 가렸어요. 30쪽 1MB 오류만 오류 창을 그대로 찍었어요(`NOHIDE=1`).
 - 테스트 계정은 로컬 스택에만 있는 `a@example.com`, `b@example.com`이에요. 비밀번호는 저장소에 두지 않고 실행할 때 `TEST_PW`로 넘겨요. 사진은 Pillow로 그린 그림이고, 영수증은 Chromium으로 그린 그림이에요.
 - 서명 주소의 `token`과 publishable key는 덱과 README에서 앞 글자만 남기고 가렸어요.
