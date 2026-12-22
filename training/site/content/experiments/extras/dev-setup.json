@@ -5,29 +5,29 @@
       "slide": 7,
       "title": "받은 파일은 나를 따라올까?",
       "why": "스크립트를 받고 나서 No such file or directory가 나오는 일이 많아요. 파일이 있는 폴더와 내가 있는 폴더가 달라서예요.",
-      "start": { "cwd": "", "tree": { "Downloads": { "check.sh": null }, "practice": {} } },
+      "start": { "cwd": "", "tree": { "Downloads": { "check.sh": null } } },
       "intro": "브라우저로 check.sh를 받았어요. 파일은 Downloads(다운로드) 폴더에 있고, 나는 홈 폴더에 있어요.",
       "steps": [
-        { "run": "mkdir practice/setup", "note": "practice 안에 빈 폴더 setup이 생겼어요." },
-        { "run": "cd practice/setup", "note": "내 위치만 setup으로 바뀌었어요. 받은 파일은 Downloads에 그대로 있어요." },
+        { "run": "mkdir setup", "note": "홈 폴더 안에 빈 폴더 setup이 생겼어요." },
+        { "run": "cd setup", "note": "내 위치만 setup으로 바뀌었어요. 받은 파일은 Downloads에 그대로 있어요." },
         { "run": "mv ~/Downloads/check.sh .", "note": "맨 뒤의 점은 지금 폴더예요. check.sh가 setup으로 옮겨졌어요." },
         { "run": "ls", "note": "check.sh가 보여요. 이제 이 폴더에서 bash check.sh를 칠 수 있어요." }
       ],
       "predict": {
         "after": 2,
-        "ask": "cd practice/setup 직후 setup 폴더에는 파일이 몇 개 있을까요?",
+        "ask": "cd setup 직후 setup 폴더에는 파일이 몇 개 있을까요?",
         "options": ["0개", "1개"],
         "answer": "0개",
-        "expect": { "count": ["practice/setup"] },
+        "expect": { "count": ["setup"] },
         "why": "cd는 내 위치만 바꿔요. 이때 bash check.sh를 치면 파일이 없다고 나와요. 다음 줄의 mv로 옮겨야 해요."
       },
       "again": {
         "run": "cd ~",
         "ask": "마지막 화면에서 cd ~를 치면 check.sh는 어느 폴더에 있을까요?",
-        "options": ["Downloads", "practice", "setup"],
+        "options": ["Downloads", "홈 폴더", "setup"],
         "answer": "setup",
         "expect": { "where": "check.sh" },
-        "why": "나만 홈 폴더로 돌아가고 파일은 setup에 남아요. 홈 폴더에서 실행하려면 bash practice/setup/check.sh처럼 자리를 같이 적어요."
+        "why": "나만 홈 폴더로 돌아가고 파일은 setup에 남아요. 홈 폴더에서 실행하려면 bash setup/check.sh처럼 자리를 같이 적어요."
       }
     },
     {
