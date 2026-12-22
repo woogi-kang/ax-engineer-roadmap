@@ -65,7 +65,7 @@
 
 ## 실습
 
-과제: 11강까지 만든 `~/profile/style.css`를 정리하고, 변수와 마우스 반응을 더해요. 단계마다 저장하고 Live Preview 화면이 그대로인지(1~2단계) 또는 어떻게 바뀌는지(3~4단계) 봐요.
+과제: 11강까지 만든 `~/profile/style.css`를 정리하고, 변수와 마우스 반응을 더해요. 단계마다 저장하고 Live Preview 화면이 그대로인지(1, 2단계) 또는 어떻게 바뀌는지(3, 4단계) 봐요.
 
 1. F12를 열고 제목(`김하늘`)을 오른쪽 클릭해서 검사를 눌러요. Styles 탭에서 `font-size`에 줄이 그어진 `h1` 규칙과 오른쪽의 `style.css:줄 번호`를 찾아요.
 
@@ -235,7 +235,7 @@ css-finish-slides.pdf    슬라이드 PDF
 - `transition` 장의 색 칸은 마우스를 올리고 뗀 뒤 실제 화면에서 읽은 배경색이에요(칸 하나가 화면 한 장면).
 - 15장(두 줄로 바꾸는 테마)은 가운데 막대를 끄는 눌러 보기 장이에요. PDF에는 막대가 놓인 처음 화면이 들어가요.
 - 중첩(20장)은 MDN에서 2026년 6월부터 Baseline(널리 지원)으로 분류된 기능이라 읽기만 하는 참고 장으로 뒀어요.
-- `s0.css`는 11강의 실제 끝 CSS(`64-css-responsive/examples/profile/style.css`)예요. 7~11강의 끝 모양이 바뀌면 `tools/stages/s0.css`를 바꾸고, `s1`~`s4`와 `examples/`를 같은 규칙으로 맞춘 뒤 `node tools/shots.js`를 다시 쳐요.
+- `s0.css`는 11강의 실제 끝 CSS(`64-css-responsive/examples/profile/style.css`)예요. 7~11강의 끝 모양이 바뀌면 `tools/stages/s0.css`를 바꾸고, `s1`부터 `s4`까지와 `examples/`를 같은 규칙으로 맞춘 뒤 `node tools/shots.js`를 다시 쳐요.
 - Prettier 3.10.3으로 정리한 모양이에요. Node.js v22.23.5에서 만들었어요.
 
 검사, HTML, PDF를 만드는 공용 도구(`check.js`, `build_player.js`, `export.js`)는 맨 위 [tools/](../tools)에 한 벌만 있어요. 명령은 이 폴더에서 쳐요.
