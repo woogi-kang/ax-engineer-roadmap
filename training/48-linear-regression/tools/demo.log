@@ -305,6 +305,12 @@ LinearRegression()
 MAE 2510.4045478767703 2510.4045478767703
 R2  0.8041321769128468 0.7564233484113125
 
+--- [8] 'print(f"MAE = {mean_absolute_error(y, y_pred):,.0f}")\nprint(f"MSE = {mean_squared_error(y, y_pred):,.0f}")\nprint(f"RMSE = {root_mean_squared_error(y, y_pred):,.0f}")\nprint(f"R2 = {r2_score(y, y_pred)}")'
+MAE = 2,510
+MSE = 17,697,259
+RMSE = 4,207
+R2 = 0.8041321769128468
+
 === x-normal: 특이 매물 빼고 다시 학습
 --- [1] 'import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt'
 --- [2] 'import platform\n\nos_name = platform.system()\nif os_name == "Windows":\n    plt.rcParams["font.family"] = "Malgun Gothic"\nelif os_name == "Darwin":\n    plt.rcParams["font.family"] = "AppleGothic"'
