@@ -12,6 +12,7 @@ import {
   makeSql,
   marks,
   norm,
+  results,
   preludeOf,
   splitSql,
 } from "./index.mjs";
@@ -43,6 +44,13 @@ test("compare normalizes trailing spaces, blank lines, and memory addresses", ()
     ma: [false, true],
     mb: [false, true, true],
   });
+
+test("results drops echoed psql statements so formatting does not matter", () => {
+  const mine = ["shop_demo=# SELECT name FROM members;", " name", "------", " kim", "(1 row)"];
+  const cls = ["shop_demo=# SELECT name", "shop_demo-# FROM members;", " name", "------", " kim", "(1 row)"];
+  assert.deepEqual(results(mine), results(cls));
+  assert.deepEqual(results(["shop_demo=*# SELECT 1;", " 1"]), [" 1"]);
+});
 });
 
 test("SQL display width accounts for Korean, CJK, emoji, and ASCII", () => {

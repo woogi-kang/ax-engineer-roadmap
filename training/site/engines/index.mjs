@@ -10,4 +10,4 @@ export {
 } from "./sql-core.mjs";
 export { formatValue, makeJs } from "./js-core.mjs";
 export { jobOf, preludeOf } from "./practice.mjs";
-export { compare, marks, norm } from "./compare.mjs";
+export { compare, marks, norm, results } from "./compare.mjs";
