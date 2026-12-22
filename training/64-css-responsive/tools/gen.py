@@ -211,14 +211,15 @@ for v, c_ in [(0, GRAY), (600, TB), (900, PC), (1280, GRAY)]:
 BANDS = [(0, 600, PH, PHBG, "기본 규칙: 카드 1칸"), (600, 900, TB, TBBG, "600px 이상: 카드 2칸"), (900, 1280, PC, PCBG, "900px 이상: 3칸 + aside")]
 for i, (a_, b_, c_, bg, t_) in enumerate(BANDS):
     x1, x2 = RX0 + a_ * sc + 8, RX0 + b_ * sc - 8
-    o.append(f'<div{WIPE(i + 1)} style="position:absolute;left:{x1:.0f}px;top:{RY - 64}px;width:{x2 - x1:.0f}px;height:44px;border-radius:10px;background:{bg};border:2px solid {c_}"></div>')
-    o.append(p(f"position:absolute;left:{x1:.0f}px;top:{RY - 60}px;width:{x2 - x1:.0f}px;text-align:center;font-size:24px;font-weight:700;line-height:36px;color:{c_};white-space:nowrap", e(t_), rise(i + 1)))
-ph = Phone(250, 196, 270, 580, "s5-phone", 0, tid="big-ph", attrs=rise(1))
+    o.append(f'<div style="position:absolute;left:{x1:.0f}px;top:{RY - 64}px;width:{x2 - x1:.0f}px;height:44px;border-radius:10px;background:{bg};border:2px solid {c_}"></div>')
+    o.append(p(f"position:absolute;left:{x1:.0f}px;top:{RY - 60}px;width:{x2 - x1:.0f}px;text-align:center;font-size:24px;font-weight:700;line-height:36px;color:{c_};white-space:nowrap", e(t_)))
+# 세 화면은 처음부터 보여요. 손잡이를 먼저 끌어도 바뀌는 게 보이게, 카드가 있는 곳(전체 캡처의 y0)부터 잘라요.
+ph = Phone(250, 196, 270, 580, "s5-phone", 1290, tid="big-ph")
 o.append(ph.html())
-tb = Br(720, 196, 480, 580, "s5-700", PROF, 0, tid="big-tb", cw=700)
-o.append(tb.html().replace('id="big-tb"', f'id="big-tb"{rise(2)}', 1))
-pc = Br(1260, 196, 560, 580, "s5-1280", PROF, 0, tid="big-pc", cw=1280)
-o.append(pc.html().replace('id="big-pc"', f'id="big-pc"{rise(3)}', 1))
+tb = Br(720, 196, 480, 580, "s5-700-full", PROF, 1140, tid="big-tb", cw=700)
+o.append(tb.html())
+pc = Br(1290, 196, 500, 580, "s5-1280-full", PROF, 246, tid="big-pc", cw=1280)
+o.append(pc.html())
 o.append(f'<div id="big-h" style="position:absolute;left:{RX0 + 700 * sc - 24:.0f}px;top:{RY - 21}px;width:48px;height:48px;border-radius:50%;background:{CSSC};color:#FFFFFF;font-size:24px;font-weight:900;line-height:48px;text-align:center;cursor:ew-resize;touch-action:none">&#8646;</div>')
 o.append(f'<p id="big-t" style="position:absolute;left:{RX0}px;top:{RY + 88}px;width:{RX1 - RX0}px;text-align:center;font-size:28px;font-weight:700;line-height:1.35;color:{INK};white-space:nowrap">동그란 손잡이를 끌어 창 폭을 바꿔 보세요</p>')
 o.append("""<script type="text/slide-js">const h=sec.querySelector('#big-h'),t=sec.querySelector('#big-t'),P=['big-ph','big-tb','big-pc'].map(i=>sec.querySelector('#'+i));
@@ -230,7 +231,7 @@ h.addEventListener('pointerdown',e=>{on=true;h.setPointerCapture(e.pointerId);e.
 h.addEventListener('touchstart',e=>e.stopPropagation(),{passive:true});
 h.addEventListener('pointermove',e=>{if(on)set(at(e));});h.addEventListener('pointerup',()=>on=false);
 return {enter(){on=false;put(700);P.forEach(e=>e.style.filter='');t.textContent=first;}};</script>""" % (RX0, sc))
-W("big", o, "오늘의 큰 그림이에요. HTML 파일 하나, style.css 하나로 세 화면을 만들어요. 아래 막대는 창 폭이에요. 휴대폰처럼 600px보다 좁으면 기본 규칙만 써서 카드가 한 줄에 한 장이에요. 600px부터는 카드 두 장, 900px부터는 세 장에 오른쪽 aside까지 놓여요. 600과 900이라는 숫자는 이 페이지에 맞게 고른 값이고, 고르는 법은 4파트에서 봐요. 막대 위 동그란 손잡이를 끌면 그 폭에서 켜지는 규칙과 화면이 같이 바뀌어요. 599px과 600px, 899px과 900px에서 멈춰 보세요. 위 세 화면은 같은 파일을 창 폭만 바꿔서 실제로 찍은 거예요." + REAL + PHN + FONTN)
+W("big", o, "오늘의 큰 그림이에요. HTML 파일 하나, style.css 하나로 세 화면을 만들어요. 아래 막대는 창 폭이에요. 휴대폰처럼 600px보다 좁으면 기본 규칙만 써서 카드가 한 줄에 한 장이에요. 600px부터는 카드 두 장, 900px부터는 세 장에 오른쪽 aside까지 놓여요. 600과 900이라는 숫자는 이 페이지에 맞게 고른 값이고, 고르는 법은 4파트에서 봐요. 막대 위 동그란 손잡이를 끌면 그 폭에서 켜지는 규칙과 화면이 같이 바뀌어요. 599px과 600px, 899px과 900px에서 멈춰 보세요. 위 세 화면은 같은 파일을 창 폭만 바꿔서 실제로 찍고, 카드가 있는 곳까지 내려서 보여 준 거예요." + REAL + PHN + FONTN)
 
 # ---------- smallest @media ----------
 o = [sec("smallest")] + head("가장 작은 예제", "@media 안의 규칙은 창이 600px 이상일 때만 켜져요", CSSC)
