@@ -66,7 +66,8 @@ class DurableWorkflowEngine:
        so state survives process restarts.
     2. Implement `submit_action(...)`:
        - If `action_key` already exists in SQLite, return the stored result with
-         `replayed=True` without calling `create_return_fn` again.
+         `replayed=True` without calling `create_return_fn` again. If the stored `ticket_id`
+         differs from the new one, raise `ValueError` with "conflict" in the message.
        - If `requires_approval=True`, persist a `PENDING_APPROVAL` checkpoint and return.
        - If `requires_approval=False`, execute immediately and persist `COMPLETED`
          (or `COMPENSATION_REQUIRED` / `COMPENSATED` on downstream failure).
@@ -86,6 +87,7 @@ class DurableWorkflowEngine:
          `ValueError` with the state name in the message.
     5. Implement `resume_action(...)`:
        - If already `COMPLETED` or `COMPENSATED`, return existing result with `replayed=True`.
+       - If the request was `REJECTED`, raise `ValueError` with "rejected" in the message.
        - Enforce atomic transition from `APPROVED` where `approved_version == request_version`.
          Check and change the state in one conditional `UPDATE`: the tests let two workers read
          the same `APPROVED` row before either one writes.
