@@ -1,0 +1,4 @@
+$ uv run report.py wed.txt | uv run bars.py
+건너뜀: 모카 5500 두잔
+############# 아메리카노
+########## 라떼

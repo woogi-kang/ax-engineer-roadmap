@@ -514,5 +514,8 @@
   },
   "extras/dev-setup/dev-setup-slides.pdf": {
     "htmlSha256": "4231ee7c47a4b321b9284118c72856e3d43497be5044d1ac96e678845c3a35fe"
+  },
+  "175-python-cli/python-cli-slides.pdf": {
+    "htmlSha256": "12c1a8f7c45e846d73f913753afb94ae1b2bd9822fc3d82ee83ffd2cf96f8d9d"
   }
 }

@@ -1,0 +1,12 @@
+$ uv run report.py wed.txt > wed-report.txt
+Traceback (most recent call last):
+  File "/Users/haneul/cafe-report/report.py", line 46, in <module>
+    main()
+    ~~~~^^
+  File "/Users/haneul/cafe-report/report.py", line 35, in main
+    orders = read_orders(f)
+  File "/Users/haneul/cafe-report/report.py", line 9, in read_orders
+    orders.append((menu, int(price), int(qty)))
+                                     ~~~^^^^^
+ValueError: invalid literal for int() with base 10: '두잔'
+$ cat wed-report.txt

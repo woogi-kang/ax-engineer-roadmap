@@ -1,0 +1,52 @@
+<section id="paths" data-transition="none" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:44px;width:1728px;font-size:26px;font-weight:700;color:#B26A00">3. 파이프와 표준 오류</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:56px;font-weight:700;line-height:1.2;color:#1D2330">눌러 보기: 보내는 길과 받는 곳을 바꿔 봐요</h2>
+<style>.pl button{font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;font-weight:700;height:64px;padding:0 26px;border-radius:14px;border:2px solid #CFCABF;background:#FFFFFF;color:#4A5262;cursor:pointer}.pl button.on{background:#B26A00;border-color:#B26A00;color:#FFFFFF}.pl button:focus-visible{outline:4px solid #2459C9;outline-offset:3px}</style>
+<p style="position:absolute;left:96px;top:190px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">‘건너뜀’을 보내는 길</p>
+<div id="pl-way" class="pl" style="position:absolute;left:96px;top:234px;display:flex;flex-direction:row;gap:14px"><button data-v="out" class="on">print(...)</button><button data-v="err">print(..., file=sys.stderr)</button></div>
+<p style="position:absolute;left:984px;top:190px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">명령 끝에 붙이는 것</p>
+<div id="pl-end" class="pl" style="position:absolute;left:984px;top:234px;display:flex;flex-direction:row;gap:14px"><button data-v="" >없음</button><button data-v="file">&gt; wed-report.txt</button><button data-v="pipe" class="on">| uv run bars.py</button></div>
+<p style="position:absolute;left:96px;top:420px;width:320px;height:260px;border-radius:24px;background:#1B2029;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:40px;font-weight:700;color:#F2C46D">report.py</p>
+<p style="position:absolute;left:440px;top:396px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#B26A00;text-align:left;">표준 출력</p>
+<p style="position:absolute;left:440px;top:656px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#A33131;text-align:left;">표준 오류</p>
+<svg viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><path id="pl-o" d="M430,470 L1040,470" stroke="#B26A00" stroke-width="54" fill="none" stroke-opacity=".22"/><path id="pl-e" d="M430,620 L1040,620" stroke="#A33131" stroke-width="54" fill="none" stroke-opacity=".16"/></svg>
+<div id="pl-ro" style="position:absolute;left:560px;top:446px;height:48px;display:flex;flex-direction:row;gap:10px;align-items:center"></div>
+<div id="pl-re" style="position:absolute;left:560px;top:596px;height:48px;display:flex;flex-direction:row;gap:10px;align-items:center"></div>
+<div id="pl-to" style="position:absolute;left:1060px;top:420px;width:764px;height:100px;border-radius:18px;background:#FFFFFF;border:3px solid #B26A00;display:flex;align-items:center;padding:0 28px"><p id="pl-tot" style="font-size:34px;font-weight:700;color:#1D2330">bars.py</p></div>
+<div style="position:absolute;left:1060px;top:570px;width:764px;height:100px;border-radius:18px;background:#FFFFFF;border:3px solid #A33131;display:flex;align-items:center;padding:0 28px"><p style="font-size:34px;font-weight:700;color:#1D2330">화면</p></div>
+<div id="pl-term" style="position:absolute;left:96px;top:716px;width:1728px;height:300px;background:#1B2029;border-radius:18px;padding:24px 32px;display:flex;flex-direction:column;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;overflow:hidden;"><div style="height:44px;flex:none;display:flex;flex-direction:row;gap:10px;align-items:flex-start"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div><p style="margin:-4px 0 0 14px;font-family:'Noto Sans KR', Arial, sans-serif;font-size:20px;font-weight:700;line-height:1.2;color:#8A93A3">실제로 돌린 화면</p></div><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#8A93A3">&#160;</p></div>
+<script type="text/slide-js">
+const RUNS = {"out|": ["$ uv run report.py wed.txt", "건너뜀: 모카 5500 두잔", "아메리카노 13500", "라떼 10000"], "out|file": ["$ uv run report.py wed.txt > wed-report.txt", "$ cat wed-report.txt", "건너뜀: 모카 5500 두잔", "아메리카노 13500", "라떼 10000"], "out|pipe": ["$ uv run report.py wed.txt | uv run bars.py", "Traceback (most recent call last):", "  File \"/Users/haneul/cafe-report/bars.py\", line 4, in <module>", "    menu, won = line.split()", "    ^^^^^^^^^", "ValueError: too many values to unpack (expected 2, got 4)"], "err|": ["$ uv run report.py wed.txt", "건너뜀: 모카 5500 두잔", "아메리카노 13500", "라떼 10000"], "err|file": ["$ uv run report.py wed.txt > wed-report.txt", "건너뜀: 모카 5500 두잔", "$ cat wed-report.txt", "아메리카노 13500", "라떼 10000"], "err|pipe": ["$ uv run report.py wed.txt | uv run bars.py", "건너뜀: 모카 5500 두잔", "############# 아메리카노", "########## 라떼"]};
+// 눌러 보기 (175): where the notice line goes (stdout or stderr) x what the command ends with (nothing, > file, | bars.py).
+// Runs inside the slide player as function(sec, api). gen.py puts RUNS (six real runs from tools/out) above this file.
+const $ = id => sec.querySelector('#' + id);
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const TO = { '': '화면', file: 'wed-report.txt 파일', pipe: 'bars.py' };
+let way = 'out', end = 'pipe';
+
+function chip(text, bad) {
+  return `<p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:22px;font-weight:700;line-height:44px;height:44px;padding:0 14px;border-radius:10px;white-space:nowrap;`
+    + (bad ? 'background:#A33131;color:#FFFFFF' : 'background:#FFFFFF;color:#1D2330') + `">${esc(text)}</p>`;
+}
+function draw() {
+  for (const [id, v] of [['pl-way', way], ['pl-end', end]])
+    for (const b of $(id).querySelectorAll('button')) { b.classList.toggle('on', b.dataset.v === v); b.setAttribute('aria-pressed', b.dataset.v === v); }
+  const out = [chip('매출 두 줄', false)], err = [];
+  (way === 'out' ? out : err).unshift(chip('건너뜀: …', true));
+  $('pl-ro').innerHTML = out.join('');
+  $('pl-re').innerHTML = err.join('') || '<p style="font-size:24px;color:#6A7180;line-height:44px">나가는 글이 없어요</p>';
+  $('pl-tot').textContent = TO[end];
+  const box = $('pl-term');
+  while (box.children.length > 1) box.lastChild.remove();
+  for (const t of RUNS[way + '|' + end]) {
+    const cmd = t.startsWith('$ ');
+    const red = /^(ValueError|건너뜀)/.test(t);
+    box.insertAdjacentHTML('beforeend', `<p style="height:36px;font-size:24px;line-height:36px;white-space:pre;color:${cmd ? '#F2C46D' : red ? '#FF9C94' : '#D8DEE9'}">${cmd ? '<span style="color:#8FB3FF">~/cafe-report $</span> ' + esc(t.slice(2)) : esc(t)}</p>`);
+  }
+}
+$('pl-way').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { way = b.dataset.v; draw(); } });
+$('pl-end').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { end = b.dataset.v; draw(); } });
+return { enter() { way = 'out'; end = 'pipe'; draw(); } };
+</script>
+<aside>앞의 두 장에서 본 것을 직접 바꿔 봐요. 왼쪽 단추는 건너뜀 글을 어느 길로 보낼지, 오른쪽 단추는 명령 끝에 무엇을 붙일지 골라요. 가운데 그림에서 글이 어디로 가는지, 아래 화면에 실제 결과가 어떻게 나오는지 견줘요. print로 보내고 파일로 저장하면 보고서 파일 안에 건너뜀 줄이 들어가요. 화면에는 아무것도 안 나와서 틀린 줄이 있었는지 모르고 지나가요. 표준 오류로 바꾸면 화면에는 안내가, 파일에는 매출만 남아요. 여섯 가지 모두 출력은 tools/demo.py에서 실제로 실행한 결과예요.</aside>
+</section>

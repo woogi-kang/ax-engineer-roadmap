@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/28-python-modules/python-modules-slides.html) · [PDF 받기](https://axroadmap.com/decks/28-python-modules/python-modules-slides.pdf) | [파이썬 프로그래밍 16강 · 캡슐화와 property](../27-python-encapsulation) | [Docker와 데이터베이스 1강 · 컨테이너 실행하기](../29-docker-basics) |
+| [브라우저로 열기](https://axroadmap.com/decks/28-python-modules/python-modules-slides.html) · [PDF 받기](https://axroadmap.com/decks/28-python-modules/python-modules-slides.pdf) | [파이썬 프로그래밍 16강 · 캡슐화와 property](../27-python-encapsulation) | [파이썬 프로그래밍 18강 · 파이썬 명령줄 도구](../175-python-cli) |
 
 <!-- /curriculum:top -->
 
@@ -394,6 +394,6 @@ node ../tools/export.js slides python-modules-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 파이썬 프로그래밍 16강 · 캡슐화와 property](../27-python-encapsulation) · [커리큘럼](../README.md) · [다음: Docker와 데이터베이스 1강 · 컨테이너 실행하기 →](../29-docker-basics)
+[← 이전: 파이썬 프로그래밍 16강 · 캡슐화와 property](../27-python-encapsulation) · [커리큘럼](../README.md) · [다음: 파이썬 프로그래밍 18강 · 파이썬 명령줄 도구 →](../175-python-cli)
 
 <!-- /curriculum:nav -->
