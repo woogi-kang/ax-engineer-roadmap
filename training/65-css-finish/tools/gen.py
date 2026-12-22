@@ -506,7 +506,7 @@ W("setup", o, "11강에서 끝난 profile 폴더를 그대로 써요. VS Code에
 # ---------- why ----------
 o = [sec("why")] + head("왜 필요한가", "7강에서 쓴 제목 크기를 바꿨는데 화면이 그대로예요", CSSC)
 G = sample("s0-h1")
-K64 = next(i for i, l in enumerate(G) if l.startswith("/* 64-2"))
+K64 = next(i for i, l in enumerate(G) if l.startswith("/* 11강: 글자 크기"))
 WL = G[11:15] + ["⋯"] + G[K64:K64 + 4]
 WN = list(range(12, 16)) + [""] + list(range(K64 + 1, K64 + 5))
 ed = Ed(96, 196, 800, WL, fname="style.css", fs=30, nums=WN, tid="ed-why", lh=1.6)
@@ -557,7 +557,7 @@ for r_, sname in enumerate(SELS):
 CNT = {sn: sum(1 for l in S0 if (l.strip().endswith("{") or l.strip().endswith(",")) and sn in [t.strip() for t in l.strip().rstrip("{").rstrip(",").split(",")]) for sn in SELS}
 KN = {4: "네", 5: "다섯", 6: "여섯"}
 o.append(caption(f"챕터마다 아래에 덧붙이다 보니 body는 {KN[CNT['body']]} 번, header는 {KN[CNT['header']]} 번 나와요. 오늘은 이걸 한 번씩만 남겨요.", 960, 7))
-W("why-map", o, "11강까지 끝난 style.css를 위에서 아래로 펼쳐 봤어요. 맨 위 띠는 어느 챕터에서 쓴 줄인지예요. 아래 막대 하나가 그 선택자를 적은 자리예요. body는 7강, 8강, 10강, 11강에서 따로 적었고, @media 안까지 세면 여섯 번이에요. 고치려면 여섯 곳을 다 봐야 하고, 어느 줄이 이기는지도 따져야 해요. 막대 색은 그 줄을 쓴 챕터의 색이에요.")
+W("why-map", o, "11강까지 끝난 style.css를 위에서 아래로 펼쳐 봤어요. 맨 위 띠는 어느 챕터에서 쓴 줄인지예요. 아래 막대 하나가 그 선택자를 적은 자리예요. body는 7강, 8강, 10강, 11강에서 따로 적었고, 8강에서는 두 번 적었어요. @media 안까지 세면 모두 다섯 번이에요. 고치려면 다섯 곳을 다 봐야 하고, 어느 줄이 이기는지도 따져야 해요. 막대 색은 그 줄을 쓴 챕터의 색이에요.")
 
 # ---------- big picture ----------
 o = [sec("big")] + head("큰 그림", "7강부터 12강까지 쌓은 것이 이 한 페이지예요", CSSC)
@@ -723,7 +723,7 @@ W("same", o, f"정리하기 전 {len(S0)}줄과 정리한 뒤 {len(S1)}줄 파�
 # ---------- part 2: comments ----------
 o = [sec("comments")] + head("style.css 정리하기", "칸마다 주석으로 번호와 이름을 붙여요", CSSC)
 CM = ["/* 2. 머리와 메뉴 */", "header {", "  grid-area: header;", "  padding: 24px;", "  /* background-color: #e5ecfa; */", "  border-radius: 0 0 16px 16px;", "}"]
-ed = Ed(96, 196, 980, CM, fname="style.css", fs=34, nums=list(range(29, 36)), tid="ed-cm", lh=1.5)
+ed = Ed(96, 196, 980, CM, fname="style.css", fs=34, nums=list(range(30, 37)), tid="ed-cm", lh=1.5)
 o.append(ed.html())
 o.append(tag(1110, ed.cy(0), "/* 로 열고 */ 로 닫아요. 브라우저가 읽지 않아요", GR, 1, 28))
 o.append(edbox(ed, 4, 1, GR2, 2))
@@ -755,11 +755,11 @@ for k, i in enumerate(G24):
     o.append(edtag(ed1, k, owner(S1, i), "#9AA4B2", 1, 28))
 for k, i in enumerate(GBL):
     o.append(edtag(ed2, k, owner(S1, i), "#9AA4B2", 1, 28))
-o.append(p(f"position:absolute;left:96px;top:{196 + ed1.h + 40}px;width:860px;font-size:34px;font-weight:700;line-height:1.45;color:{INK};word-break:keep-all", f"넓은 화면에서 간격을 32px로 키우려면 {len(G24)}줄을 찾아 고쳐요", rise(2)))
+o.append(p(f"position:absolute;left:96px;top:{196 + ed1.h + 40}px;width:860px;font-size:34px;font-weight:700;line-height:1.45;color:{INK};word-break:keep-all", f"간격을 32px로 키우려면 nav ul을 뺀 {len(G24) - 1}줄을 찾아 고쳐요", rise(2)))
 o.append(p(f"position:absolute;left:1010px;top:{196 + ed2.h + 40}px;width:814px;font-size:34px;font-weight:700;line-height:1.45;color:{INK};word-break:keep-all", f"제목과 메뉴를 초록으로 바꾸려면 {len(GBL)}줄을 찾아 고쳐요", rise(3)))
 o.append(p(f"position:absolute;left:1010px;top:{196 + ed2.h + 150}px;width:814px;font-size:28px;line-height:1.45;color:{SUB};word-break:keep-all", "4파트에서 마우스 반응을 더하면 같은 파란색이 두 줄 더 늘어요.", rise(3)))
 o.append(caption("하나라도 빠뜨리면 색과 간격이 어긋나요. 오류 메시지도 없어요.", 960, 4))
-W("var-why", o, f"정리한 파일에서 VS Code 검색(Ctrl+Shift+F, Mac은 Cmd+Shift+F)으로 24px을 찾으면 {len(G24)}줄이 나와요. body의 칸 사이, header와 main의 안쪽 여백 같은 간격이에요. 넓은 화면에서 간격을 32px로 키우려면 이 줄을 다 찾아 고쳐야 해요. 파란색도 제목과 메뉴 두 곳에 적혀 있어요. 하나라도 빠뜨리면 색이 어긋나는데 오류 메시지는 없어요. 값을 한곳에 모아 두는 방법이 변수예요.")
+W("var-why", o, f"정리한 파일에서 VS Code 검색(Ctrl+Shift+F, Mac은 Cmd+Shift+F)으로 24px을 찾으면 {len(G24)}줄이 나와요. body의 칸 사이, header와 main의 안쪽 여백 같은 간격이에요. 넓은 화면에서 간격을 32px로 키우려면 이 가운데 다섯 줄을 골라 고쳐야 해요. nav ul의 24px은 메뉴 글자 사이라서 같이 키우지 않아요. 값이 같아도 쓰임이 다르면 따로 봐야 해서 더 헷갈려요. 파란색도 제목과 메뉴 두 곳에 적혀 있어요. 하나라도 빠뜨리면 색이 어긋나는데 오류 메시지는 없어요. 값을 한곳에 모아 두는 방법이 변수예요.")
 
 # ---------- part 3: variable basics ----------
 o = [sec("var-basic")] + head("CSS 변수", ":root에 --이름으로 적고 var(--이름)으로 꺼내 써요", CSSC)
@@ -773,7 +773,7 @@ x1_ = ed.cx(1, "  --main")
 x2_ = ed.cx(5, "  color: var(--main")
 o.append(link(3, x1_ - 70, ed.cy(1) + 24, x2_ - 90, ed.cy(5) - 26, GR2, 4))
 o.append(p(f"position:absolute;left:96px;top:760px;font-size:26px;font-weight:700;color:{GRAY}", "앞에서 배운 변수와 같은 생각이에요", rise(4)))
-CMPV = [("12 파이썬", 'main = "#2459c9"'), ("66 자바스크립트", 'const main = "#2459c9";'), ("65 CSS", "--main: #2459c9;")]
+CMPV = [("파이썬 1강", 'main = "#2459c9"'), ("HTML과 CSS 12강", "--main: #2459c9;")]
 for i, (t_, c_) in enumerate(CMPV):
     o.append(f'<div{rise(4)} style="position:absolute;left:{96 + i * 590}px;top:810px;display:flex;flex-direction:column;gap:8px">' + p(f"font-size:24px;color:{SUB}", e(t_)) + chip(c_, INK, "#ECEDEF", 26) + '</div>')
 o.append(why("값을 한 줄에 적어 두면, 바꿀 때 그 한 줄만 고쳐요.", 5))
@@ -795,8 +795,9 @@ ri, ROOT4 = rule(S4, ":root")
 ed = Ed(1140, 196, 684, ROOT4, fname="style.css", fs=28, nums=list(range(ri + 1, ri + 1 + len(ROOT4))), tid="ed-root", lh=1.5)
 o.append(ed.html())
 o.append(p(f"position:absolute;left:1140px;top:{196 + ed.h + 24}px;font-size:26px;color:{SUB}", "12강에서 쓰는 이름 아홉 개", fade(5)))
+o.append(p(f"position:absolute;left:1140px;top:{196 + ed.h + 74}px;width:684px;font-size:26px;line-height:1.5;color:{SUB};word-break:keep-all", "변수 칸이 맨 앞 1번이 돼요. 기본은 2번, 화면 폭은 6번으로 번호가 하나씩 밀려요.", fade(5)))
 o.append(caption("이름만 보고 어디에 쓰는 값인지 알 수 있게 지어요.", 975, 5, w=1000))
-W("var-names", o, "변수 이름은 값이 아니라 쓰임으로 지어요. --blue라고 지었다가 초록으로 바꾸면 이름과 값이 어긋나요. 16px도 간격과 모서리 둥글기에 같이 쓰이니까 --size 하나로 묶으면 안 돼요. 모서리는 --radius, 간격은 --gap으로 나눠요. 이름은 대소문자를 가려서 --Main과 --main은 다른 변수예요. 오른쪽이 오늘 완성할 파일의 :root예요. 색 일곱 개와 크기 두 개예요.")
+W("var-names", o, "변수 이름은 값이 아니라 쓰임으로 지어요. --blue라고 지었다가 초록으로 바꾸면 이름과 값이 어긋나요. 16px도 간격과 모서리 둥글기에 같이 쓰이니까 --size 하나로 묶으면 안 돼요. 모서리는 --radius, 간격은 --gap으로 나눠요. 이름은 대소문자를 가려서 --Main과 --main은 다른 변수예요. 오른쪽이 오늘 완성할 파일의 :root예요. 색 일곱 개와 크기 두 개예요. 이 변수 칸이 파일 맨 앞에 1번으로 들어가요. 2파트에서 붙인 번호는 하나씩 밀려서 기본이 2번, 머리와 메뉴가 3번, 화면 폭이 6번이 돼요. 실습도 이 여섯 칸 번호로 해요.")
 
 # ---------- part 3: theme slider ----------
 o = [sec("var-theme")] + head("CSS 변수", "두 줄만 바꿔서 페이지 색을 통째로 바꿔요", CSSC)
@@ -857,7 +858,7 @@ for k, (nm, lab, c) in enumerate((("end", "보통", GRAY), ("hover-nav", "마우
     o.append(p(f"position:absolute;left:{x}px;top:640px;font-size:26px;font-weight:700;color:{c}", lab, rise(3 + k)))
     o.append(f'<div{rise(3 + k)} style="position:absolute;left:{x}px;top:690px;width:442px;border-radius:12px;overflow:hidden;border:2px solid {LINE}">' + crop_xy(nm, 30, 22, 260, 78, 442) + '</div>')
 o.append(why("누를 수 있는 곳이라는 걸 마우스를 올리기만 해도 알려 줘요.", 5))
-W("hover", o, "선택자 뒤에 쌍점과 hover를 붙이면 마우스가 그 태그 위에 있는 동안만 먹는 규칙이 돼요. 메뉴 링크에 마우스를 올리면 바탕이 파란색, 글자가 흰색이 돼요. 마우스를 떼면 원래 규칙으로 돌아가요. 링크는 원래 인라인이라 padding이 줄 간격에 안 맞게 걸려서, display: block으로 상자로 만든 뒤 padding으로 누르는 칸을 넓혔어요. 색은 3파트의 var(--main)을 그대로 써요." + REAL + FONTN)
+W("hover", o, "선택자 뒤에 쌍점과 hover를 붙이면 마우스가 그 태그 위에 있는 동안만 먹는 규칙이 돼요. 메뉴 링크에 마우스를 올리면 바탕이 파란색, 글자가 흰색이 돼요. 마우스를 떼면 원래 규칙으로 돌아가요. 링크는 원래 인라인이라 padding이 줄 간격에 안 맞게 걸려서, display: block으로 상자로 만든 뒤 padding으로 누르는 칸을 넓혔어요. 링크 양옆에 여백이 14px씩 생겨서 메뉴 사이가 벌어져 보여요. 그래서 nav ul의 gap은 24px에서 8px로 줄여요. 색은 3파트의 var(--main)을 그대로 써요." + REAL + FONTN)
 
 # ---------- part 4: hover on cards ----------
 o = [sec("hover-card")] + head("마우스에 반응하기", ":hover는 링크가 아닌 태그에도 붙어요", CSSC)
@@ -911,7 +912,7 @@ o.append(label(96, 196 + max(ed1.h, ed2.h) + 24, "오늘 쓰는 모양", GR, 28)
 o.append(label(1004, 196 + max(ed1.h, ed2.h) + 24, "중첩한 모양 · 화면은 같아요", GRAY, 28, fade(1)))
 amp = [k for k, l in enumerate(NEST) if "&:hover" in l][0]
 o.append(edtag(ed2, amp, "&는 바깥 선택자 자리", BL2, 2, 24))
-o.append(caption(f"2026년 6월부터 주요 브라우저가 모두 읽어요. 두 화면은 다른 점 {DIFFN}개예요. 수업에서는 왼쪽처럼 풀어 써요.", 960, 3))
+o.append(caption(f"2023년 12월부터 주요 브라우저가 모두 읽어요. 두 화면은 다른 점 {DIFFN}개예요. 수업에서는 왼쪽처럼 풀어 써요.", 960, 3))
 W("nest", o, f"참고로 읽기만 하는 장이에요. 요즘 CSS는 규칙 안에 규칙을 넣을 수 있어요. 오른쪽처럼 nav 안에 a를, a 안에 &:hover를 넣으면 왼쪽과 같은 뜻이에요. &는 바깥 선택자를 그대로 가져다 쓴다는 표시예요. 2026년 6월에 주요 브라우저가 모두 지원한 지 오래된 기능으로 분류됐어요(MDN Baseline). 두 파일로 찍은 화면은 다른 점이 {DIFFN}개예요. 다른 사람의 CSS에서 이 모양을 보면 읽을 수 있으면 돼요. 오늘 파일은 왼쪽처럼 풀어 써요.")
 
 # ---------- part 5: F12 crossed-out values ----------
@@ -1012,7 +1013,7 @@ def lines_of(lines, sel, start=0):
 # a variable name with a typo
 T = sample("e-typo")
 L, N = lines_of(T, "header")
-o, ed, br = errframe("e-typo", "변수 이름을 틀리면 그 줄은 없던 일이 돼요", L, N, "e-typo", 0)
+o, ed, br = errframe("e-typo", "변수 이름을 틀리면 값이 빈 채로 이겨요", L, N, "e-typo", 0)
 k = [i for i, l in enumerate(L) if "bnad" in l][0]
 o.append(edbox(ed, k, 1, RED2, 1))
 o.append(edtag(ed, k, "철자가 달라요", RED2, 1, 24))
@@ -1021,8 +1022,9 @@ x_, y_, w_, h_ = br.box(hb_, 0)
 o.append(obox(x_, y_, w_, h_, RED, fade(2), 5, dash=True, r=10))
 o.append(tag(br.X(600), br.Y(150), "머리 띠 색이 없어요", RED, 2, 30, lead=False))
 o.append(fix(96, 196 + ed.h + 50, "var(--bnad)", "var(--band)", 3, 30, 820))
-o.append(caption("오류 메시지도 F12 경고도 없어요. 화면이 이상하면 var( ) 안의 이름부터 봐요.", 960, 4))
-W("e-typo", o, "var 괄호 안의 이름을 --bnad로 잘못 적었어요. 그런 변수가 없으니 이 줄은 없던 일이 되고, 머리 띠의 배경이 투명해져요. 오류 메시지는 없고, F12 Styles에서도 줄이 그어지지 않고 멀쩡한 줄처럼 보여요. 실제로 개발자 도구 프로토콜로 읽어 보니 이 줄은 쓰이는 줄로 나와요. 그래서 색이 안 나오면 var 안의 이름과 :root의 이름을 한 글자씩 맞춰 봐요." + REAL + FONTN)
+o.append(note(96, 660, 820, "위에 다른 배경색을 적어 뒀어도 돌아오지 않아요. 이 줄이 이겼는데 꺼낼 값이 없어서 투명해져요.", SUB, 28, rise(3)))
+o.append(caption("오류 메시지도 ⚠도 없어요. 대신 F12에서 없는 변수는 이름이 회색, 있는 변수는 파란색이에요.", 960, 4))
+W("e-typo", o, "var 괄호 안의 이름을 --bnad로 잘못 적었어요. 그런 변수는 없지만 이 줄은 버려지지 않아요. 다른 배경색을 이긴 채로 남는데 꺼낼 값이 없어서 머리 띠의 배경이 투명해져요. 위에 #e5ecfa를 적어 뒀어도 그 색으로 돌아가지 않아요. color처럼 안쪽 태그가 물려받는 속성이면 부모의 글자색이 돼요. 오류 메시지는 없고, F12 Styles에 ⚠와 줄도 없어요. 대신 이름 색이 달라요. 없는 변수는 회색이고, 있는 변수는 파란색이에요. 색이 안 나오면 var 안의 이름과 :root의 이름을 한 글자씩 맞춰 봐요." + REAL + FONTN)
 
 # a variable used without var()
 T = sample("e-novar")
@@ -1036,8 +1038,9 @@ o.append(ph)
 bad_i = [pi_ for pi_, pr in enumerate(NR[0]["props"]) if pr["state"] == "invalid"][0]
 o.append(tag(966 + 520, 196 + prow[(0, bad_i)] + 17, "⚠ 값이 틀렸어요", RED, 2, 26))
 o.append(fix(96, 196 + ed.h + 50, "background-color: --band;", "background-color: var(--band);", 3, 30))
+o.append(note(96, 660, 1300, "이 줄은 통째로 버려져요. 위에 다른 배경색을 적어 뒀다면 그 색이 남아요. 값이 빈 채로 이기는 앞 장과 달라요.", SUB, 28, rise(3)))
 o.append(caption("이번에는 F12 Styles에 ⚠와 줄이 그어져요. 변수는 꼭 var( )에 넣어 꺼내요.", 960, 4))
-W("e-novar", o, "변수 이름만 적고 var로 감싸지 않으면 CSS는 --band를 색 이름으로 읽으려다 실패해요. 이번에는 F12 Styles에서 그 줄에 노란 경고 표시와 줄이 그어져요. 값을 잘못 적었다는 뜻이에요. 머리 띠 배경은 앞 장처럼 투명해져요. 변수를 꺼낼 때는 늘 var 괄호 안에 이름을 넣어요. 오른쪽 Styles 칸은 개발자 도구 프로토콜로 실제로 읽은 값으로 그린 그림이에요.")
+W("e-novar", o, "변수 이름만 적고 var로 감싸지 않으면 CSS는 --band를 색 이름으로 읽으려다 실패해요. 이번에는 F12 Styles에서 그 줄에 노란 경고 표시와 줄이 그어져요. 값을 잘못 적었다는 뜻이에요. 이 줄은 통째로 버려져서, 위에 적은 배경색이 있으면 그 색이 남아요. 이름을 틀린 앞 장은 줄이 이긴 채로 값만 비어서 위의 색도 안 나왔어요. 이 파일에는 다른 배경색이 없어서 두 장 모두 투명해 보여요. 변수를 꺼낼 때는 늘 var 괄호 안에 이름을 넣어요. 오른쪽 Styles 칸은 개발자 도구 프로토콜로 실제로 읽은 값으로 그린 그림이에요.")
 
 # a variable declared inside header
 T = sample("e-scope")
@@ -1134,7 +1137,7 @@ for key, lab, c, od in LAY:
     x_, y_, w_, h_ = lb.box(bx, 4)
     o.append(obox(x_, y_, w_, h_, c, fade(od), 4, dash=(c == PUR), r=8))
     o.append(p(f"position:absolute;left:{x_ + w_ - tw(lab, 20) * 0.9 - 30:.0f}px;top:{(y_ + h_ + 8) if key == "aside" else (y_ + 6):.0f}px;font-family:{SANS};font-size:20px;font-weight:700;color:#FFFFFF;background:{c};border-radius:6px;padding:1px 10px;white-space:nowrap", e(lab), fade(od)))
-QS = [("한 줄로 나란히 놓나요?", "flex", "62", OR, "메뉴, 사진과 소개"), ("가로세로 칸으로 나누나요?", "grid", "63", PUR, "페이지 칸, 공부 일기 카드"), ("위에서 아래로 쌓기만 하나요?", "아무것도 안 써요", "59 · 61", GRAY, "글, 목록, 표")]
+QS = [("한 줄로 나란히 놓나요?", "flex", "62", OR, "메뉴, 사진과 소개"), ("가로세로 칸으로 나누나요?", "grid", "63", PUR, "페이지 칸, 공부 일기 카드"), ("위에서 아래로 쌓기만 하나요?", "아무것도 안 써요", "6강 · 8강", GRAY, "글, 목록, 표")]
 for i, (q, a, ch, c, ex) in enumerate(QS):
     y = 220 + i * 230
     o.append(f'<div{rise(i + 1)} style="position:absolute;left:920px;top:{y}px;width:904px;height:200px;display:flex;flex-direction:column;justify-content:center;gap:10px;border-bottom:2px solid {LINE}">'
