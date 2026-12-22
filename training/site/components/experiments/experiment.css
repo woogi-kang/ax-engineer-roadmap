@@ -25,7 +25,7 @@
 #interactive button:hover:enabled { border-color: var(--ac); }
 #interactive button:disabled { opacity: .55; cursor: default; }
 #interactive button.link { padding-inline: 6px; min-width: 40px; background: none; border: none; }
-#interactive button[data-step] { width: auto; padding: 0 11px; }
+#interactive button[data-step] { width: auto; padding: 0 11px; gap: 0; }
 #interactive button[aria-pressed=true] { background: var(--ac-s); color: var(--ac); border-color: var(--ac); }
 #interactive button.primary { background: var(--ac); color: var(--ac-ink); border-color: var(--ac); }
 #interactive button.ok { background: var(--ok-s); color: var(--ok); border-color: var(--ok); }
@@ -36,7 +36,7 @@
 #interactive .exp-step-count { font-size: var(--fs-sm); color: var(--mute); font-variant-numeric: tabular-nums; }
 #interactive .exp-step-tag { display: inline-block; margin-right: 6px; padding: 2px 8px; border-radius: var(--r-s); background: var(--hover); color: var(--sub); font-size: var(--fs-xs); font-weight: var(--fw-bold); vertical-align: 0.1em; }
 #interactive .tile-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-#interactive .tile-diff { font-size: var(--fs-xs); font-weight: var(--fw-bold); padding: 1px 6px; border-radius: var(--r-full); background: var(--ac); color: var(--ac-ink); }
+#interactive .tile-diff { flex: none; white-space: nowrap; font-size: var(--fs-xs); font-weight: var(--fw-bold); padding: 1px 6px; border-radius: var(--r-full); background: var(--ac); color: var(--ac-ink); }
 #interactive .exp-q-label { margin: 0 0 6px; font-size: var(--fs-xs); font-weight: var(--fw-bold); color: var(--ac); }
 #interactive .exp-fb { margin-top: 10px; padding: 10px 12px; border-radius: var(--r-s); border-left: 3px solid var(--line2); font-size: var(--fs-ui); }
 #interactive .exp-fb.ok { background: var(--ok-s); color: var(--ok); border-color: var(--ok); }
@@ -124,7 +124,8 @@
   #interactive .chart text { font-size: var(--fs-h3); }
   #interactive :is(td,th) { padding-inline: 5px; }
   #interactive button { padding-inline: 9px; }
-  #interactive button[data-step] { width: 35px; }
+  #interactive button[data-step] { width: 40px; padding: 0; }
+  #interactive .exp-step-word { display: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
   #interactive .is-moving { animation: chapter-step .45s ease-out; }
