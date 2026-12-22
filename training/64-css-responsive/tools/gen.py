@@ -38,6 +38,7 @@ PHBG, TBBG, PCBG = "#E5ECFA", "#E6F4EC", "#ECE7F8"
 REAL = " 브라우저 화면은 실제 Chromium으로 연 캡처예요."
 PHN = " 휴대폰 화면은 Chromium의 휴대폰 모드(390 × 844, F12 기기 툴바와 같은 방식)로 찍었어요."
 FONTN = " 리눅스에서 찍어서 맑은 고딕 대신 나눔고딕으로 보여요."
+FONTM = " 글꼴은 맑은 고딕 대신 나눔고딕으로 찍었어요."  # shots taken outside Linux with NanumGothic
 WHY_TOP = 958
 
 
@@ -143,7 +144,7 @@ ORDER.append("toc")
 
 # ---------- setup ----------
 o = [sec("setup")] + head("들어가기", "10강까지 만든 profile 폴더를 이어서 고쳐요", WEB)
-TREE = [("profile/", INK, 0, True, None), (".vscode/", GRAY, 1, True, "54 실행 설정"), ("images/", GRAY, 1, True, None), ("me.png", GRAY, 2, False, "56 사진"),
+TREE = [("profile/", INK, 0, True, None), (".vscode/", GRAY, 1, True, "1강 실행 설정"), ("images/", GRAY, 1, True, None), ("me.png", GRAY, 2, False, "3강 사진"),
         ("index.html", WEB, 1, False, "head에 한 줄 더해요"), ("style.css", WEB, 1, False, "오늘 고칠 파일")]
 for i, (n_, c_, d, folder, t_) in enumerate(TREE):
     y = 230 + i * 84
@@ -151,14 +152,14 @@ for i, (n_, c_, d, folder, t_) in enumerate(TREE):
     o.append(p(f"position:absolute;left:{96 + d * 56}px;top:{y}px;font-family:{MONO};font-size:34px;font-weight:700;line-height:64px;color:{c_};white-space:nowrap", e(s_), (rise(1) + DELAY(i * 60)) if i else ""))
     if t_:
         o.append(tag(96 + d * 56 + tw(s_, 34) + 30, y + 32, t_, WEB if c_ == WEB else GRAY, 1, 28))
-STEPS = [("VS Code에서 profile 폴더 열기", "54"), ("index.html을 Live Preview로 띄우기", "127.0.0.1:3000"), ("F5로 Chrome 창 열기", "1강의 launch.json, F12를 쓰려고요"),
+STEPS = [("VS Code에서 profile 폴더 열기", "1강"), ("index.html을 Live Preview로 띄우기", "127.0.0.1:3000"), ("F5로 Chrome 창 열기", "1강의 launch.json, F12를 쓰려고요"),
          ("F12의 기기 툴바로 휴대폰 크기 보기", "2파트에서 배워요")]
 for i, (t_, s2) in enumerate(STEPS):
     y = 240 + i * 160
     o.append(f'<div{rise(2 + i)} style="position:absolute;left:1010px;top:{y}px;width:810px;display:flex;flex-direction:row;align-items:center;gap:26px">'
              + num(i + 1, WEB, 40) + '<div style="display:flex;flex-direction:column;gap:4px">' + p(f"font-size:32px;font-weight:700;color:{INK}", e(t_)) + p(f"font-size:24px;color:{GRAY}", e(s2)) + '</div></div>')
-o.append(caption("9강의 flex, 10강의 grid 규칙은 그대로 두고 그 위에 더해 가요.", 940, 6))
-W("setup", o, "10강까지 만든 profile 폴더를 그대로 써요. VS Code에서 폴더를 열고 index.html을 Live Preview로 띄워 둬요. 휴대폰 크기로 보려면 개발자 도구가 필요해서, 1강에서 만든 launch.json으로 F5를 눌러 Chrome 창을 열어요. 오늘은 index.html의 head에 한 줄을 더하고, 나머지는 모두 style.css에서 고쳐요.")
+o.append(caption("기본 규칙은 한 칸으로 고치고, 두 칸과 세 칸은 @media로 옮겨요.", 940, 6))
+W("setup", o, "10강까지 만든 profile 폴더를 그대로 써요. VS Code에서 폴더를 열고 index.html을 Live Preview로 띄워 둬요. 휴대폰 크기로 보려면 개발자 도구가 필요해서, 1강에서 만든 launch.json으로 F5를 눌러 Chrome 창을 열어요. 오늘은 index.html의 head에 한 줄을 더하고, 나머지는 모두 style.css에서 고쳐요. 9강의 flex와 10강의 grid 규칙은 지우지 않아요. 기본값만 휴대폰에 맞게 한 칸으로 고치고, 두 칸과 세 칸은 @media 안으로 옮겨요.")
 
 # ---------- why: the phone shrinks the page ----------
 o = [sec("why")] + head("왜 필요한가", "10강에서 만든 페이지를 휴대폰으로 열면 글자가 깨알만 해요", CSSC)
@@ -218,7 +219,18 @@ tb = Br(720, 196, 480, 580, "s5-700", PROF, 0, tid="big-tb", cw=700)
 o.append(tb.html().replace('id="big-tb"', f'id="big-tb"{rise(2)}', 1))
 pc = Br(1260, 196, 560, 580, "s5-1280", PROF, 0, tid="big-pc", cw=1280)
 o.append(pc.html().replace('id="big-pc"', f'id="big-pc"{rise(3)}', 1))
-W("big", o, "오늘의 큰 그림이에요. HTML 파일 하나, style.css 하나로 세 화면을 만들어요. 아래 막대는 창 폭이에요. 휴대폰처럼 600px보다 좁으면 기본 규칙만 써서 카드가 한 줄에 한 장이에요. 600px부터는 카드 두 장, 900px부터는 세 장에 오른쪽 aside까지 놓여요. 600과 900이라는 숫자는 이 페이지에 맞게 고른 값이고, 고르는 법은 4파트에서 봐요. 위 세 화면은 같은 파일을 창 폭만 바꿔서 실제로 찍은 거예요." + REAL + PHN + FONTN)
+o.append(f'<div id="big-h" style="position:absolute;left:{RX0 + 700 * sc - 24:.0f}px;top:{RY - 21}px;width:48px;height:48px;border-radius:50%;background:{CSSC};color:#FFFFFF;font-size:24px;font-weight:900;line-height:48px;text-align:center;cursor:ew-resize;touch-action:none">&#8646;</div>')
+o.append(f'<p id="big-t" style="position:absolute;left:{RX0}px;top:{RY + 88}px;width:{RX1 - RX0}px;text-align:center;font-size:28px;font-weight:700;line-height:1.35;color:{INK};white-space:nowrap">동그란 손잡이를 끌어 창 폭을 바꿔 보세요</p>')
+o.append("""<script type="text/slide-js">const h=sec.querySelector('#big-h'),t=sec.querySelector('#big-t'),P=['big-ph','big-tb','big-pc'].map(i=>sec.querySelector('#'+i));
+const X0=%d,K=%s,first=t.textContent,T=['기본 규칙만 켜져서 카드 1칸','기본 규칙 + 600px 규칙, 카드 2칸','기본 규칙 + 600px 규칙 + 900px 규칙, 카드 3칸과 aside'];
+const put=w=>{h.style.left=(X0+w*K-24)+'px';};
+const set=w=>{w=Math.round(Math.max(320,Math.min(1280,w)));put(w);const k=w>=900?2:w>=600?1:0;P.forEach((e,i)=>e.style.filter=i===k?'':'grayscale(1) opacity(.3)');t.textContent='창 '+w+'px: '+T[k];};
+let on=false;const at=e=>{const S=sec.getBoundingClientRect();return ((e.clientX-S.left)/(S.width/1920)-X0)/K;};
+h.addEventListener('pointerdown',e=>{on=true;h.setPointerCapture(e.pointerId);e.stopPropagation();});
+h.addEventListener('touchstart',e=>e.stopPropagation(),{passive:true});
+h.addEventListener('pointermove',e=>{if(on)set(at(e));});h.addEventListener('pointerup',()=>on=false);
+return {enter(){on=false;put(700);P.forEach(e=>e.style.filter='');t.textContent=first;}};</script>""" % (RX0, sc))
+W("big", o, "오늘의 큰 그림이에요. HTML 파일 하나, style.css 하나로 세 화면을 만들어요. 아래 막대는 창 폭이에요. 휴대폰처럼 600px보다 좁으면 기본 규칙만 써서 카드가 한 줄에 한 장이에요. 600px부터는 카드 두 장, 900px부터는 세 장에 오른쪽 aside까지 놓여요. 600과 900이라는 숫자는 이 페이지에 맞게 고른 값이고, 고르는 법은 4파트에서 봐요. 막대 위 동그란 손잡이를 끌면 그 폭에서 켜지는 규칙과 화면이 같이 바뀌어요. 599px과 600px, 899px과 900px에서 멈춰 보세요. 위 세 화면은 같은 파일을 창 폭만 바꿔서 실제로 찍은 거예요." + REAL + PHN + FONTN)
 
 # ---------- smallest @media ----------
 o = [sec("smallest")] + head("가장 작은 예제", "@media 안의 규칙은 창이 600px 이상일 때만 켜져요", CSSC)
@@ -300,11 +312,11 @@ o.append(spot(2, target="dt-bar", pad=6, r=8))
 o.append(spot(3, 96 + (1160 - 242) // 2, TBY + 70, 242 + 40, 600, pad=10, r=10))
 o.append(spot_off(4))
 o.append(caption("휴대폰 모양 아이콘을 누르면 위에 폭과 높이 칸이 생겨요. 숫자를 바꾸거나 오른쪽 손잡이를 끌어요.", 960, 4, 96, 1728))
-W("devtools", o, "컴퓨터에서 휴대폰 크기를 보려면 F12를 누르고 왼쪽 위의 휴대폰 모양 아이콘을 눌러요. 단축키는 Windows가 Ctrl+Shift+M, Mac이 Cmd+Shift+M이에요. 그러면 페이지 위에 Dimensions 줄이 생겨요. Responsive로 두고 폭 칸에 390을 넣으면 요즘 휴대폰 크기예요. 목록에서 iPhone 같은 기기 이름을 골라도 돼요. 페이지 오른쪽 손잡이를 끌면 폭이 바뀌면서 @media 규칙이 켜지고 꺼지는 게 보여요. Live Preview 미리보기 창에는 이 도구가 없어서 F5로 연 Chrome에서 해요. 개발자 도구 창은 슬라이드에 그린 그림이고, 가운데 페이지만 실제 캡처예요." + PHN + FONTN)
+W("devtools", o, "컴퓨터에서 휴대폰 크기를 보려면 F12를 누르고 왼쪽 위의 휴대폰 모양 아이콘을 눌러요. 단축키는 Windows가 Ctrl+Shift+M, Mac이 Cmd+Shift+M이에요. 그러면 페이지 위에 Dimensions 줄이 생겨요. Responsive로 두고 폭 칸에 390을 넣으면 요즘 휴대폰 크기예요. 목록에서 iPhone 같은 기기 이름을 골라도 돼요. 페이지 오른쪽 손잡이를 끌면 폭이 바뀌면서 @media 규칙이 켜지고 꺼지는 게 보여요. Live Preview 미리보기 창에서는 이 도구가 바로 안 보여서 F5로 연 Chrome에서 해요. 개발자 도구 창은 슬라이드에 그린 그림이고, 가운데 페이지만 실제 캡처예요." + PHN + FONTN)
 
 # ---------- units map ----------
 o = [sec("units")] + head("크기 단위", "px 말고도 기준에 따라 커지고 작아지는 단위가 있어요", CSSC)
-UN = [("px", GRAY, "화면 점 하나. 언제나 같은 크기", "border: 2px", "고정"),
+UN = [("px", GRAY, "CSS가 쓰는 기본 길이. 기준을 안 따라가요", "border: 2px", "고정"),
       ("%", TB, "부모 상자 폭의 몇 %", "width: 50%", "부모"),
       ("rem", PH, "html 글자 크기(보통 16px)의 몇 배", "font-size: 1.25rem", "html 글자"),
       ("em", OR, "그 태그 글자 크기의 몇 배", "padding: 0.5em", "그 태그 글자"),
@@ -322,7 +334,7 @@ for i, (u, c_, d, ex, base) in enumerate(UN):
     o.append(p(f"position:absolute;left:1060px;top:{y + 36}px;font-family:{MONO};font-size:28px;font-weight:700;color:{c_};white-space:nowrap", e(ex), at_))
     o.append(at(1530, y + 32, wchip(base, c_, "#FFFFFF", 28), at_))
 o.append(caption("px는 8강까지 써 온 단위예요. 나머지 넷은 무엇을 기준으로 재느냐가 달라요.", 960, 2))
-W("units", o, "CSS 크기 단위는 기준이 무엇이냐로 나눠요. px는 화면 점 하나라서 언제나 같아요. 퍼센트는 부모 상자 폭을 따라가요. rem은 html 태그의 글자 크기, 보통 16px을 1로 봐요. em은 그 태그의 글자 크기를 1로 봐요. 그래서 글자가 20px인 태그에 padding 0.5em을 주면 10px이에요. font-size에 쓴 em만 부모 글자 크기를 따라가요. vw와 vh는 창 폭과 창 높이의 1%예요. 다음 장부터 하나씩 실제 화면으로 봐요.")
+W("units", o, "CSS 크기 단위는 기준이 무엇이냐로 나눠요. px는 CSS가 쓰는 기본 길이라서 부모나 창이 바뀌어도 같은 값이에요. 퍼센트는 부모 상자 폭을 따라가요. rem은 html 태그의 글자 크기, 보통 16px을 1로 봐요. em은 그 태그의 글자 크기를 1로 봐요. 그래서 글자가 20px인 태그에 padding 0.5em을 주면 10px이에요. font-size에 쓴 em만 부모 글자 크기를 따라가요. vw와 vh는 창 폭과 창 높이의 1%예요. 다음 장부터 하나씩 실제 화면으로 봐요.")
 
 # ---------- img max-width ----------
 o = [sec("img")] + head("크기 단위", "max-width: 100%를 주면 그림이 화면 밖으로 안 나가요", CSSC)
@@ -418,14 +430,13 @@ W("vh", o, "vh는 창 높이의 1%예요. min-height 50vh를 주면 창 높이�
 # ---------- units on the profile ----------
 o = [sec("units-pick")] + head("크기 단위", "프로필에는 그림에 max-width, 글자에 rem을 줬어요", CSSC)
 F2 = cssfile("s2")
-i1 = F2.index("/* 64-1: 그림이 화면보다 커지지 않게 */")
+i1 = F2.index("/* 11강: 그림이 화면보다 커지지 않게 */")
 lines = [l for l in F2[i1:] if l.strip()]
-lines = ["/* 64-1 */" if l.startswith("/* 64-1") else "/* 64-2 */" if l.startswith("/* 64-2") else l for l in lines]
 UPN = [k + 1 for k, l in enumerate(F2) if k >= i1 and l.strip()]
 ed = Ed(96, 196, 760, lines, fname="style.css", fs=28, nums=UPN, gutter=78, tid="ed-up", lh=1.42, folder="profile")
 o.append(ed.html())
 CALC = [("h1", "44px", "2.5rem", "40px"), ("h2", "30px", "1.75rem", "28px"), (".hello", "22px", "1.25rem", "20px")]
-for j, h_ in enumerate(["", "10강까지", "64", "보통 설정에서"]):
+for j, h_ in enumerate(["", "10강까지", "11강", "보통 설정에서"]):
     o.append(p(f"position:absolute;left:{[940, 1120, 1340, 1600][j]}px;top:210px;font-size:24px;font-weight:700;color:{GRAY}", h_))
 for i, (s_, a_, b_, c_) in enumerate(CALC):
     y = 270 + i * 90
@@ -438,7 +449,7 @@ PICK = [("글자 크기", "rem", PH), ("그림 폭", "max-width: 100%", TB), ("�
 for i, (k, v, c_) in enumerate(PICK):
     o.append(f'<div{rise(3)}{DELAY(i * 80)} style="position:absolute;left:940px;top:{650 + i * 58}px;display:flex;flex-direction:row;align-items:center;gap:20px">'
              + p(f"width:260px;font-size:28px;color:{INK}", e(k)) + p(f"font-family:{MONO};font-size:28px;font-weight:700;color:{c_}", e(v)) + '</div>')
-W("units-pick", o, "프로필 style.css 맨 아래에 두 묶음을 더해요. 64-1은 모든 img에 max-width 100%와 height auto를 줘서 사진이 화면 밖으로 나가지 않게 해요. 64-2는 제목과 인사말 글자 크기를 rem으로 바꿔요. px 값을 16으로 나누면 rem 값이에요. 44px을 그대로 옮기면 2.75rem인데, 휴대폰에서 제목이 너무 커서 2.5rem, 40px로 조금 줄였어요. 오른쪽 아래는 어디에 어떤 단위를 쓰는지 정리한 표예요. 테두리처럼 늘 같아야 하는 건 px로 둬요.")
+W("units-pick", o, "프로필 style.css 맨 아래에 두 묶음을 더해요. 첫 묶음은 모든 img에 max-width 100%와 height auto를 줘서 사진이 화면 밖으로 나가지 않게 해요. 둘째 묶음은 제목과 인사말 글자 크기를 rem으로 바꿔요. px 값을 16으로 나누면 rem 값이에요. 44px을 그대로 옮기면 2.75rem인데, 휴대폰에서 제목이 너무 커서 2.5rem, 40px로 조금 줄였어요. 오른쪽 아래는 어디에 어떤 단위를 쓰는지 정리한 표예요. 테두리처럼 늘 같아야 하는 건 px로 둬요.")
 
 # ---------- @media anatomy ----------
 o = [sec("anatomy")] + head("미디어 쿼리", "@media는 조건이 참일 때만 안의 규칙을 켜는 상자예요", CSSC)
@@ -508,10 +519,10 @@ o.append(p(f"position:absolute;left:96px;top:540px;width:780px;font-size:28px;li
 o.append(p(f"position:absolute;left:96px;top:700px;width:780px;font-size:28px;line-height:1.5;color:{SUB};word-break:keep-all", "휴대폰은 좋아졌지만 컴퓨터도 한 칸이에요. 다음 장부터 넓은 창 규칙을 더해요.", rise(4)))
 p3 = Phone(960, 196, 340, 800, "s3-phone", 0, tid="ph-pb", attrs=rise(3))
 o.append(p3.html())
-b3 = Br(1360, 196, 460, 560, "s3-1280", PROF, 0, tid="br-pb", cw=1280)
+b3 = Br(1360, 196, 460, 560, "s3-1280", PROF, 1190, tid="br-pb", cw=1280)
 o.append(b3.html().replace('id="br-pb"', f'id="br-pb"{rise(4)}', 1))
 o.append(label(1360, 780, "컴퓨터 1280px: 카드가 한 줄에 1장", RED, 26, rise(4)))
-W("phone-base", o, "휴대폰 먼저로 바꾸는 첫 단계예요. 10강에서 .cards에 준 repeat 3, 1fr을 1fr 하나로 바꿔요. 칸이 하나라 카드가 한 줄에 한 장씩 쌓여요. body의 grid도 칸을 하나로 하고, areas를 header, main, aside, footer가 위에서 아래로 쌓이는 모양으로 바꿔요. 9강에서 가로로 놓은 소개 사진과 글은 flex-direction column으로 세로로 쌓아요. 가운데 휴대폰 화면이 보기 좋아졌어요. 대신 오른쪽 컴퓨터 화면도 카드가 한 장씩이라 휑해요. 이제 넓은 창 규칙을 더해요." + REAL + PHN + FONTN)
+W("phone-base", o, "휴대폰 먼저로 바꾸는 첫 단계예요. 10강에서 .cards에 준 repeat 3, 1fr을 1fr 하나로 바꿔요. 칸이 하나라 카드가 한 줄에 한 장씩 쌓여요. body의 grid도 칸을 하나로 하고, areas를 header, main, aside, footer가 위에서 아래로 쌓이는 모양으로 바꿔요. 9강에서 가로로 놓은 소개 사진과 글은 flex-direction column으로 세로로 쌓아요. 가운데 휴대폰 화면이 보기 좋아졌어요. 대신 오른쪽 컴퓨터 화면도 카드가 한 장씩이라 휑해요. 오른쪽 창은 공부 일기부터 그 아래 aside까지 내려서 찍었어요. 이제 넓은 창 규칙을 더해요." + REAL + PHN + FONTM)
 
 # ---------- step: 600 ----------
 o = [sec("at600")] + head("미디어 쿼리", "600px 이상에서는 카드 2칸, 소개는 가로로 놓아요", CSSC)
@@ -532,7 +543,7 @@ o.append(p(f"position:absolute;left:96px;top:{196 + ed.h + 40}px;width:820px;fon
 W("at600", o, "600px 이상 규칙이에요. 중괄호 안에 규칙 두 개가 들어 있어요. 첫째, .intro를 다시 가로(row)로 놓고 세로 가운데에 맞춰요. 둘째, 카드 칸을 repeat 2, 1fr, 같은 너비 두 칸으로 바꿔요. 오른쪽은 창을 700px로 연 화면이에요. 사진과 소개 글이 나란히 놓였어요. 이 창에서 카드 칸은 브라우저가 실제로 계산한 값으로 318px 두 칸이에요." + REAL + FONTN)
 
 # ---------- step: 900 ----------
-o = [sec("at900")] + head("미디어 쿼리", "900px 이상에서는 63의 3칸과 오른쪽 aside를 되살려요", CSSC)
+o = [sec("at900")] + head("미디어 쿼리", "900px 이상에서는 10강의 3칸과 오른쪽 aside를 되살려요", CSSC)
 M9 = css_lines("s5", "@media (width >= 900px)")
 ed = Ed(96, 196, 820, M9, fname="style.css", fs=28, start=cssfile("s5").index("@media (width >= 900px) {") + 1, tid="ed-900", lh=1.45, folder="profile")
 o.append(ed.html())
@@ -592,8 +603,8 @@ o.append(p(f"position:absolute;left:1160px;top:760px;width:660px;font-size:28px;
 W("breakpoint", o, "600과 900은 어떻게 골랐을까요? MDN은 기기 크기에 맞추지 말고 내용이 깨지기 시작하는 곳에서 나누라고 해요. 왼쪽은 900px 이상 규칙이 700px 창에서도 켜진 화면이에요. 카드 한 칸이 112px밖에 안 되고 소개 글이 좁은 틈에 끼어요. 이렇게 창을 넓은 쪽부터 천천히 줄이다가 글이 끊기거나 칸이 찌그러지는 폭을 찾고, 그 폭에 @media를 걸어요. 이 페이지에서는 900px 아래에서 aside 자리가 모자라고, 600px 아래에서 카드 두 칸이 좁아져서 그 두 숫자를 골랐어요." + REAL + FONTN)
 
 # ---------- compare with 61-63 ----------
-o = [sec("compare")] + head("앞에서 배운 것과 비교", "8~10강의 값은 그대로 두고, 11강은 언제 켤지를 정해요", CSSC)
-CP = [("8강", "max-width: 1080px", "넓어지지 않게 한계를 정해요", "모든 창에서 같아요", GRAY),
+o = [sec("compare")] + head("앞에서 배운 것과 비교", "8~10강의 속성을 그대로 쓰고, 11강은 언제 켤지를 정해요", CSSC)
+CP = [("8강", "max-width: 720px", "넓어지지 않게 한계를 정해요", "모든 창에서 같아요", GRAY),
       ("9강", "flex-direction: row", "가로로 놓아요", "모든 창에서 같아요", GRAY),
       ("10강", "repeat(3, 1fr)", "칸을 3개로 나눠요", "모든 창에서 같아요", GRAY),
       ("11강", "@media (width >= 900px) { ... }", "위의 값을 창 폭에 따라 바꿔요", "900px 이상에서만", CSSC)]
@@ -639,11 +650,11 @@ o.append(box(1, round(ed.left + ed.gut) - 6, round(ed.ly(0)), bw, round(5 * 26 *
 o.append(box(2, round(ed.left + ed.gut) - 6, round(ed.ly(7)), bw, round(5 * 26 * 1.45), RED, 5, 8))
 o.append(at(ed.left + ed.gut + 300, ed.ly(4) - 2, chip("위: 3칸", OR, "#FFFFFF", 24), fade(1)))
 o.append(at(ed.left + ed.gut + 300, ed.ly(11) - 2, chip("아래: 1칸이 이겨요", RED, "#FFFFFF", 24), fade(2)))
-be = Br(940, 196, 880, 740, "err-order-1280", PROF, 520, tid="br-eo", cw=1280)
+be = Br(940, 196, 880, 740, "err-order-1280", PROF, 1180, tid="br-eo", cw=1280)
 o.append(be.html())
 o.append(at(940 + 880 - 220, 210 + 62, wchip("창 1280px", RED, "#FFFFFF", 26)))
 o.append(fix(96, 870, "@media를 위에", "@media는 기본 규칙 아래에", 3, 26, 840))
-W("e-order", o, "@media를 style.css 맨 위에 적으면 넓은 창에서도 카드가 한 칸이에요. 조건은 참이라 3칸 규칙이 켜지긴 해요. 그런데 아래에 기본 규칙 .cards 1fr이 또 있어서, 7강에서 배운 대로 나중에 적은 규칙이 이겨요. 오류 메시지는 없어요. @media 묶음은 늘 기본 규칙보다 아래, 파일 맨 끝에 둬요." + REAL + FONTN)
+W("e-order", o, "@media를 style.css 맨 위에 적으면 넓은 창에서도 카드가 한 칸이에요. 조건은 참이라 3칸 규칙이 켜지긴 해요. 그런데 아래에 기본 규칙 .cards 1fr이 또 있어서, 7강에서 배운 대로 나중에 적은 규칙이 이겨요. 오류 메시지는 없어요. @media 묶음은 늘 기본 규칙보다 아래, 파일 맨 끝에 둬요. 오른쪽 창은 공부 일기 카드까지 내려서 찍었어요." + REAL + FONTM)
 
 # unit
 EU = ["@media (width >= 600px) {", "  ...", "}", "@media (width >= 900) {", "  .cards {", "    grid-template-columns: repeat(3, 1fr);", "  }", "  ...", "}"]
@@ -651,12 +662,12 @@ o, ed = errframe("e-unit", "숫자에 px를 빼면 그 @media가 통째로 꺼�
 l3 = EU[3]
 o.append(ring(1, round(ed.cx(3, l3[:l3.index("900")]) - 8), round(ed.ly(3)), round(tw("900)", 26)) + 16, 42, RED, 5))
 o.append(fix(96, 700, "(width >= 900)", "(width >= 900px)", 2, 28, 820))
-be = Br(940, 196, 880, 740, "err-unit-1280", PROF, 380, tid="br-eu", cw=1280)
+be = Br(940, 196, 880, 740, "err-unit-1280", PROF, 1120, tid="br-eu", cw=1280)
 o.append(be.html())
 o.append(at(940 + 880 - 220, 210 + 62, wchip("창 1280px", RED, "#FFFFFF", 26)))
 ce = re.search(r'"\.cards":\{"cols":"([^"]+)"', log("err-unit-1280")).group(1).split()
 o.append(p(f"position:absolute;left:96px;top:800px;width:820px;font-size:28px;line-height:1.5;color:{INK};word-break:keep-all", f"1280px 창인데 카드가 {len(ce)}칸이고 aside가 아래로 내려갔어요. 600px 규칙만 켜진 모양이에요.", rise(3)))
-W("e-unit", o, "넓은 창인데 600px 모양에서 멈추면 900 뒤에 px가 있는지 봐요. 길이에는 단위가 꼭 필요해요. 단위가 없으면 브라우저가 그 조건을 읽지 못하고 그 @media 상자를 통째로 꺼요. 오류 메시지는 없어서 화면만 보고 찾아야 해요. 오른쪽은 1280px 창인데도 카드가 두 칸이고 aside가 맨 아래로 내려간 화면이에요." + REAL + FONTN)
+W("e-unit", o, "넓은 창인데 600px 모양에서 멈추면 900 뒤에 px가 있는지 봐요. 길이에는 단위가 꼭 필요해요. 단위가 없으면 브라우저가 그 조건을 읽지 못하고 그 @media 상자를 통째로 꺼요. 오류 메시지는 없어서 화면만 보고 찾아야 해요. 오른쪽은 1280px 창인데도 카드가 두 칸이고 aside가 맨 아래로 내려간 화면이에요." + REAL + FONTM)
 
 # reversed
 ER = ["@media (width <= 900px) {", "  .cards {", "    grid-template-columns: repeat(3, 1fr);", "  }", "  ...", "}"]
@@ -664,14 +675,14 @@ o, ed = errframe("e-reverse", "부등호를 거꾸로 쓰면 좁은 창에서 3�
 l0 = ER[0]
 o.append(ring(1, round(ed.cx(0, l0[:l0.index("<=")]) - 6), round(ed.ly(0)), round(tw("<=", 26)) + 12, 42, RED, 5))
 o.append(fix(96, 560, "(width <= 900px)", "(width >= 900px)", 2, 28, 820))
-r7 = Br(940, 196, 420, 600, "err-reverse-700", PROF, 0, tid="br-er7", cw=700)
-r12 = Br(1400, 196, 420, 600, "err-reverse-1280", PROF, 0, tid="br-er12", cw=1280)
+r7 = Br(940, 196, 420, 600, "err-reverse-700", PROF, 1120, tid="br-er7", cw=700)
+r12 = Br(1400, 196, 420, 600, "err-reverse-1280", PROF, 566, tid="br-er12", cw=1280)
 o.append(r7.html())
 o.append(r12.html())
-o.append(at(940, 820, wchip("창 700px: 좁은데 3칸 + aside", RED, "#FFFFFF", 24)))
-o.append(at(1400, 820, wchip("창 1280px: 넓은데 2칸", RED, "#FFFFFF", 24)))
+o.append(at(940, 820, wchip("창 700px: 좁은데 카드 3칸", RED, "#FFFFFF", 24)))
+o.append(at(1400, 820, wchip("창 1280px: 넓은데 카드 2칸", RED, "#FFFFFF", 24)))
 o.append(p(f"position:absolute;left:96px;top:680px;width:820px;font-size:28px;line-height:1.5;color:{INK};word-break:keep-all", ">=는 이상(넓을 때), <=는 이하(좁을 때)예요. 휴대폰 먼저로 쓰면 늘 >=예요.", rise(3)))
-W("e-reverse", o, "부등호 방향을 거꾸로 쓰면 넓은 창과 좁은 창의 모양이 뒤바뀌어요. width <= 900px은 900px 이하, 좁을 때 켜지는 조건이에요. 그래서 700px 창에서 3칸과 aside가 켜져 찌그러지고, 1280px 창에서는 600px 규칙만 남아 2칸이에요. 휴대폰 먼저로 쓰면 아래에 더하는 규칙은 늘 넓을 때라서 >=만 써요. 옛 모양으로 바꿔 읽으면 min-width가 >=, max-width가 <=예요." + REAL + FONTN)
+W("e-reverse", o, "부등호 방향을 거꾸로 쓰면 넓은 창과 좁은 창의 모양이 뒤바뀌어요. width <= 900px은 900px 이하, 좁을 때 켜지는 조건이에요. 그래서 700px 창에서 3칸과 aside가 켜져 찌그러지고, 1280px 창에서는 600px 규칙만 남아 2칸이에요. 휴대폰 먼저로 쓰면 아래에 더하는 규칙은 늘 넓을 때라서 >=만 써요. 옛 모양으로 바꿔 읽으면 min-width가 >=, max-width가 <=예요. 두 창 모두 공부 일기 카드가 보이게 내려서 찍었어요." + REAL + FONTM)
 
 # ---------- real: profile at three widths ----------
 o = [sec("x-profile")] + head("실제 상황", "프로필 페이지 하나가 세 화면에 맞게 바뀌어요", CSSC)
@@ -722,18 +733,18 @@ W("x-cafe", o, "카페 하루 첫 페이지도 프로필과 같은 600과 900으
 
 # ---------- closing ----------
 o = [sec("trouble")] + head("정리", "막히면 이 표를 봐요", CSSC)
-TR = [("휴대폰에서 페이지가 통째로 작아요", "viewport 줄이 없어요", '<meta name="viewport" ...>'), ("휴대폰에서 옆으로 밀려요", "고정 폭 그림이나 칸이 화면보다 넓어요", "max-width: 100%;"),
+TR = [("휴대폰에서 페이지가 통째로 작아요", "viewport 줄이 없어요", '<meta name="viewport" ...>'), ("그림이 화면 밖으로 나가요", "그림 폭이 화면보다 넓어요", "img { max-width: 100%; }"), ("휴대폰에서 옆으로 밀려요", "세 칸이나 260px 열이 그대로예요", "기본 열은 1fr 하나로"),
       ("넓은 창인데 @media가 안 먹어요", "@media가 기본 규칙보다 위에 있어요", "@media는 맨 아래"), ("한 @media만 통째로 안 켜져요", "숫자에 단위가 빠졌어요", "(width >= 900px)"),
       ("좁은 창과 넓은 창이 뒤바뀌어요", "부등호가 거꾸로예요", "휴대폰 먼저는 >="), ("휴대폰에서 칸이 둘로 찌그러져요", "1칸 grid에 span 2가 남았어요", "span은 @media 안에")]
 for j, h_ in enumerate(["이렇게 보이면", "이래서예요", "이렇게 고쳐요"]):
     o.append(p(f"position:absolute;left:{[96, 700, 1300][j]}px;top:200px;font-size:28px;font-weight:700;color:{GRAY}", h_))
 for i, (a, b, c) in enumerate(TR):
-    y = 260 + i * 112
-    o.append(f'<div{rise(1)}{DELAY(i * 80)} style="position:absolute;left:96px;top:{y}px;width:1728px;height:100px;border-top:2px solid {LINE}"></div>')
+    y = 250 + i * 98
+    o.append(f'<div{rise(1)}{DELAY(i * 80)} style="position:absolute;left:96px;top:{y}px;width:1728px;height:88px;border-top:2px solid {LINE}"></div>')
     o.append(p(f"position:absolute;left:96px;top:{y + 26}px;width:580px;font-size:29px;font-weight:700;color:{RED};word-break:keep-all", e(a), rise(1) + DELAY(i * 80)))
     o.append(p(f"position:absolute;left:700px;top:{y + 26}px;width:570px;font-size:28px;color:{INK};word-break:keep-all", e(b), rise(1) + DELAY(i * 80)))
     o.append(p(f"position:absolute;left:1300px;top:{y + 26}px;width:520px;font-family:{MONO};font-size:26px;font-weight:700;color:{GR};word-break:keep-all", e(c), rise(1) + DELAY(i * 80)))
-W("trouble", o, "막히면 이 표를 봐요. 모두 오류 메시지 없이 화면만 이상한 경우예요. 휴대폰에서 페이지가 통째로 작으면 viewport 줄을 봐요. 옆으로 밀리면 고정 폭 그림에 max-width 100%를 줘요. 넓은 창에서 @media가 안 먹으면 순서를, 한 묶음만 안 켜지면 단위를, 모양이 뒤바뀌면 부등호를 봐요. 휴대폰에서 칸이 둘로 찌그러지면 span이 남았는지 봐요. 그리고 F12 기기 툴바로 폭을 바꿔 가며 확인해요.")
+W("trouble", o, "막히면 이 표를 봐요. 모두 오류 메시지 없이 화면만 이상한 경우예요. 휴대폰에서 페이지가 통째로 작으면 viewport 줄을 봐요. 그림이 화면 밖으로 나가면 그림에 max-width 100%를 줘요. 페이지가 옆으로 밀리면 칸을 봐요. 260px 열이나 카드 세 칸은 max-width로는 줄지 않아서, 기본 규칙의 열을 1fr 하나로 바꾸고 여러 칸은 @media 안에 둬요. 넓은 창에서 @media가 안 먹으면 순서를, 한 묶음만 안 켜지면 단위를, 모양이 뒤바뀌면 부등호를 봐요. 휴대폰에서 칸이 둘로 찌그러지면 span이 남았는지 봐요. 그리고 F12 기기 툴바로 폭을 바꿔 가며 확인해요.")
 
 o = [sec("recap")] + head("정리", "오늘 쓴 것을 언제 쓰는지 한 장에 모았어요", CSSC)
 RC = [("viewport 줄", PH, "휴대폰이 기기 폭으로 그리게 해요", '<meta name="viewport" ...>'), ("max-width: 100%", TB, "그림이 칸보다 커지지 않아요", "img { max-width: 100%; }"),
@@ -787,7 +798,7 @@ for i, (ic, c, h, a, b) in enumerate(parts_):
              f'<p style="flex:1;font-size:40px;font-weight:700;color:{INK}">{e(h)}</p><p style="font-size:28px;color:{GRAY}">{page[a]}–{page[b]}쪽</p></div>')
 t.append(f'<p style="position:absolute;left:96px;top:880px;font-size:30px;color:{SUB}">{page["setup"]}쪽은 준비, {page["trouble"]}–{page["cheatsheet"]}쪽은 막힐 때와 정리, 한 장 요약이에요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
-    f.write("\n".join(t) + "\n<aside>" + e("1파트에서 휴대폰으로 연 63 페이지가 왜 깨지는지와 큰 그림을 보고, 2파트에서 viewport 줄과 F12 기기 툴바를 배워요. 3파트는 %, rem, em, vh 같은 크기 단위, 4파트는 @media로 휴대폰 먼저 쓰는 법이에요. 5파트는 화면만 이상한 오류 넷, 6파트는 프로필과 카페 하루를 세 화면에 맞춰 완성해요.") + "</aside>\n</section>\n")
+    f.write("\n".join(t) + "\n<aside>" + e("1파트에서 휴대폰으로 연 10강 페이지가 왜 깨지는지와 큰 그림을 보고, 2파트에서 viewport 줄과 F12 기기 툴바를 배워요. 3파트는 %, rem, em, vh 같은 크기 단위, 4파트는 @media로 휴대폰 먼저 쓰는 법이에요. 5파트는 화면만 이상한 오류 넷, 6파트는 프로필과 카페 하루를 세 화면에 맞춰 완성해요.") + "</aside>\n</section>\n")
 deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-20T09:00:00Z"}, "lists": "css", "title": "반응형 화면 만들기", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},

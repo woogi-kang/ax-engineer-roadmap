@@ -1,0 +1,151 @@
+{
+  "v": 1,
+  "kind": "html",
+  "source": "수업 덱의 코드를 브라우저 안에서 바로 고쳐 보는 칸이에요",
+  "cells": [
+    {
+      "id": "c64a",
+      "page": 7,
+      "part": "1 · 왜 필요한가와 큰 그림",
+      "title": "켜지는 폭 바꾸기",
+      "goal": "배경이 아직 하얘요. 이 미리보기 창은 200px보다 넓고 1000px보다 좁아요. 조건의 1000px을 200px로 바꿔 보세요. 조건이 참이 되면서 배경이 파래져요.",
+      "code": "<style>\n  @media (width >= 1000px) {\n    body {\n      background-color: #e5ecfa;\n    }\n  }\n</style>\n<p>창 폭에 따라 배경이 바뀌어요.</p>\n"
+    },
+    {
+      "id": "c64b",
+      "page": 5,
+      "part": "1 · 왜 필요한가와 큰 그림",
+      "title": "옆으로 밀리는 칸 고치기",
+      "goal": "두 칸이 400px씩 고정이라 오른쪽이 잘려요. 미리보기를 옆으로 밀어 보면 남은 칸이 나와요. 400px 400px를 1fr로 바꿔 보세요. 한 칸이 되어 화면 안에 다 들어와요.",
+      "code": "<style>\n  .cards {\n    display: grid;\n    grid-template-columns: 400px 400px;\n    gap: 8px;\n  }\n  article {\n    background-color: #f7e9cf;\n    border: 2px solid #b26a00;\n    padding: 8px;\n  }\n</style>\n<div class=\"cards\">\n  <article>1</article>\n  <article>2</article>\n  <article>3</article>\n  <article>4</article>\n</div>\n"
+    },
+    {
+      "id": "c64c",
+      "page": 11,
+      "part": "3 · 크기 단위",
+      "title": "그림이 밖으로 못 나가게",
+      "goal": "가로 1200px 그림이라 오른쪽이 잘려요. .photo에 max-width: 100%;와 height: auto; 두 줄을 더해 보세요. 가운데 동그라미까지 다 보여요. height: auto를 빼면 그림이 세로로 길쭉해져요.",
+      "code": "<style>\n  .photo {\n    width: 1200px;\n    height: 400px;\n  }\n</style>\n<img class=\"photo\" alt=\"노을\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='400'%3E%3Crect width='1200' height='400' fill='%23f2b27a'/%3E%3Ccircle cx='600' cy='200' r='120' fill='%23c2410c'/%3E%3C/svg%3E\" />\n"
+    },
+    {
+      "id": "c64d",
+      "page": 12,
+      "part": "3 · 크기 단위",
+      "title": "px와 % 견주기",
+      "goal": "위 상자는 어디서나 160px이고, 아래 상자는 부모 폭의 절반이에요. 50%를 100%로 바꾸면 부모를 꽉 채워요. 160px도 100%로 바꾸면 두 상자의 폭이 같아져요.",
+      "code": "<style>\n  .a {\n    width: 160px;\n    background-color: #dbe7ff;\n  }\n  .b {\n    width: 50%;\n    background-color: #f7e9cf;\n  }\n</style>\n<p class=\"a\">160px 상자</p>\n<p class=\"b\">50% 상자</p>\n"
+    },
+    {
+      "id": "c64e",
+      "page": 13,
+      "part": "3 · 크기 단위",
+      "title": "rem은 html 글자를 따라가요",
+      "goal": "html의 16px을 24px로 바꿔 보세요. rem으로 적은 두 줄은 같이 커지고, 16px로 적은 첫 줄만 그대로예요. 브라우저 글꼴 크기를 키운 사람에게 생기는 일과 같아요.",
+      "code": "<style>\n  html {\n    font-size: 16px;\n  }\n  .a {\n    font-size: 16px;\n  }\n  .b {\n    font-size: 1rem;\n  }\n  .c {\n    font-size: 2rem;\n  }\n</style>\n<p class=\"a\">16px 글자</p>\n<p class=\"b\">1rem 글자</p>\n<p class=\"c\">2rem 글자</p>\n"
+    },
+    {
+      "id": "c64f",
+      "page": 14,
+      "part": "3 · 크기 단위",
+      "title": "점점 커지는 목록 멈추기",
+      "goal": "안쪽 목록으로 갈수록 글자가 커져요. 1.4em을 1.4rem으로 바꿔 보세요. 세 줄의 글자 크기가 같아져요.",
+      "code": "<style>\n  li {\n    font-size: 1.4em;\n  }\n</style>\n<ul>\n  <li>파이썬\n    <ul>\n      <li>pandas\n        <ul>\n          <li>DataFrame</li>\n        </ul>\n      </li>\n    </ul>\n  </li>\n</ul>\n"
+    },
+    {
+      "id": "c64g",
+      "page": 14,
+      "part": "3 · 크기 단위",
+      "title": "글자를 따라 커지는 여백",
+      "goal": "두 버튼의 padding은 똑같이 0.5em 1em인데 큰 버튼의 여백이 더 넓어요. 0.5em 1em을 8px 16px로 바꿔 보세요. 큰 버튼은 글자만 크고 여백은 작은 버튼과 같아져요.",
+      "code": "<style>\n  button {\n    padding: 0.5em 1em;\n  }\n  .small {\n    font-size: 16px;\n  }\n  .big {\n    font-size: 32px;\n  }\n</style>\n<button class=\"small\">저장</button>\n<button class=\"big\">저장</button>\n"
+    },
+    {
+      "id": "c64h",
+      "page": 15,
+      "part": "3 · 크기 단위",
+      "title": "창 높이의 절반 띠",
+      "goal": "색 띠가 미리보기 창 높이의 절반이에요. 50vh를 100vh로 바꿔 보세요. 창 하나를 띠가 꽉 채우고, 아래 글은 밀어 내려야 보여요.",
+      "code": "<style>\n  body {\n    margin: 0;\n  }\n  .hero {\n    min-height: 50vh;\n    background-color: #f1dfc4;\n  }\n</style>\n<div class=\"hero\">카페 하루</div>\n<p>오늘의 메뉴</p>\n"
+    },
+    {
+      "id": "c64i",
+      "page": 17,
+      "part": "4 · 미디어 쿼리",
+      "title": "@media 상자 안 채우기",
+      "goal": "카드가 한 줄에 하나예요. 이 미리보기 창은 200px보다 넓고 1000px보다 좁아요. 빈 @media 상자 안에 .cards { grid-template-columns: repeat(2, 1fr); }를 적어 보세요. 두 칸이 되면 상자가 켜진 거예요.",
+      "code": "<style>\n  .cards {\n    display: grid;\n    grid-template-columns: 1fr;\n    gap: 8px;\n  }\n  article {\n    background-color: #f7e9cf;\n    border: 2px solid #b26a00;\n    padding: 8px;\n  }\n  @media (width >= 200px) {\n    \n  }\n</style>\n<div class=\"cards\">\n  <article>1</article>\n  <article>2</article>\n  <article>3</article>\n  <article>4</article>\n</div>\n"
+    },
+    {
+      "id": "c64j",
+      "page": 18,
+      "part": "4 · 미디어 쿼리",
+      "title": "아래에 적은 상자가 이겨요",
+      "goal": "지금은 두 칸 상자만 켜져 있어요. 이 미리보기 창은 200px보다 넓고 1000px보다 좁아요. 둘째 상자의 1000px을 300px로 바꿔 보세요. 두 상자가 다 켜지고, 아래에 적은 세 칸이 이겨요. 휴대폰이 아주 작아서 안 바뀌면 200px로 적어요.",
+      "code": "<style>\n  .cards {\n    display: grid;\n    grid-template-columns: 1fr;\n    gap: 8px;\n  }\n  article {\n    background-color: #f7e9cf;\n    border: 2px solid #b26a00;\n    padding: 8px;\n  }\n  @media (width >= 200px) {\n    .cards {\n      grid-template-columns: repeat(2, 1fr);\n    }\n  }\n  @media (width >= 1000px) {\n    .cards {\n      grid-template-columns: repeat(3, 1fr);\n    }\n  }\n</style>\n<div class=\"cards\">\n  <article>1</article>\n  <article>2</article>\n  <article>3</article>\n  <article>4</article>\n  <article>5</article>\n  <article>6</article>\n</div>\n"
+    },
+    {
+      "id": "c64k",
+      "page": 19,
+      "part": "4 · 미디어 쿼리",
+      "title": "옛 모양을 부등호로 옮기기",
+      "goal": "옛 글에서 가져온 조건이에요. (min-width: 200px)를 부등호 모양으로 옮겨 적어 보세요. 배경이 그대로 파라면 같은 뜻으로 옮긴 거예요. 하얘졌다면 부등호 방향이나 px를 다시 봐요.",
+      "code": "<style>\n  @media (min-width: 200px) {\n    body {\n      background-color: #e5ecfa;\n    }\n  }\n</style>\n<p>min-width는 가장 좁을 때가 200px이라는 뜻이에요.</p>\n"
+    },
+    {
+      "id": "c64l",
+      "page": 23,
+      "part": "4 · 미디어 쿼리",
+      "title": "@media 없이 칸 수 바꾸기",
+      "goal": "칸 수가 셋으로 정해져 있어요. repeat(3, 1fr)을 repeat(auto-fit, minmax(90px, 1fr))로 바꿔 보세요. 90px 칸이 들어가는 만큼 생겨요. 90px를 200px로 키우면 칸 수가 줄어요.",
+      "code": "<style>\n  .cards {\n    display: grid;\n    grid-template-columns: repeat(3, 1fr);\n    gap: 8px;\n  }\n  article {\n    background-color: #f7e9cf;\n    border: 2px solid #b26a00;\n    padding: 8px;\n  }\n</style>\n<div class=\"cards\">\n  <article>1</article>\n  <article>2</article>\n  <article>3</article>\n  <article>4</article>\n  <article>5</article>\n  <article>6</article>\n  <article>7</article>\n  <article>8</article>\n</div>\n"
+    },
+    {
+      "id": "c64m",
+      "page": 27,
+      "part": "5 · 오류와 함정",
+      "title": "위에 적은 @media 옮기기",
+      "goal": "조건은 참인데 카드가 한 칸이에요. 아래에 적은 기본 규칙이 이겨서예요. @media 상자를 통째로 잘라 .cards 규칙 아래에 붙여 보세요. 세 칸이 돼요.",
+      "code": "<style>\n  @media (width >= 200px) {\n    .cards {\n      grid-template-columns: repeat(3, 1fr);\n    }\n  }\n  .cards {\n    display: grid;\n    grid-template-columns: 1fr;\n    gap: 8px;\n  }\n  article {\n    background-color: #f7e9cf;\n    border: 2px solid #b26a00;\n    padding: 8px;\n  }\n</style>\n<div class=\"cards\">\n  <article>1</article>\n  <article>2</article>\n  <article>3</article>\n  <article>4</article>\n  <article>5</article>\n  <article>6</article>\n</div>\n"
+    },
+    {
+      "id": "c64n",
+      "page": 28,
+      "part": "5 · 오류와 함정",
+      "title": "단위가 빠진 조건",
+      "goal": "창이 200px보다 넓은데 카드가 한 칸이에요. 조건에서 빠진 것을 찾아 채워 보세요. 채우면 세 칸이 돼요.",
+      "code": "<style>\n  .cards {\n    display: grid;\n    grid-template-columns: 1fr;\n    gap: 8px;\n  }\n  article {\n    background-color: #f7e9cf;\n    border: 2px solid #b26a00;\n    padding: 8px;\n  }\n  @media (width >= 200) {\n    .cards {\n      grid-template-columns: repeat(3, 1fr);\n    }\n  }\n</style>\n<div class=\"cards\">\n  <article>1</article>\n  <article>2</article>\n  <article>3</article>\n  <article>4</article>\n  <article>5</article>\n  <article>6</article>\n</div>\n"
+    },
+    {
+      "id": "c64o",
+      "page": 29,
+      "part": "5 · 오류와 함정",
+      "title": "거꾸로 쓴 부등호",
+      "goal": "넓은 창에서 세 칸을 켜려던 규칙이에요. 이 미리보기 창은 200px보다 넓고 1000px보다 좁아요. 지금은 200px보다 좁아야 켜져요. 부등호 방향을 바꿔 보세요. 세 칸이 돼요.",
+      "code": "<style>\n  .cards {\n    display: grid;\n    grid-template-columns: 1fr;\n    gap: 8px;\n  }\n  article {\n    background-color: #f7e9cf;\n    border: 2px solid #b26a00;\n    padding: 8px;\n  }\n  @media (width <= 200px) {\n    .cards {\n      grid-template-columns: repeat(3, 1fr);\n    }\n  }\n</style>\n<div class=\"cards\">\n  <article>1</article>\n  <article>2</article>\n  <article>3</article>\n  <article>4</article>\n  <article>5</article>\n  <article>6</article>\n</div>\n"
+    },
+    {
+      "id": "c64p",
+      "page": 30,
+      "part": "6 · 실제 상황",
+      "title": "넓을 때만 사진 옆에 글 놓기",
+      "goal": "휴대폰 모양은 사진 아래에 글이에요. 빈 @media 상자 안에 .intro { flex-direction: row; align-items: center; }를 적어 보세요. 사진 옆에 글이 나란히 서요.",
+      "code": "<style>\n  .intro {\n    display: flex;\n    flex-direction: column;\n    gap: 16px;\n  }\n  .me {\n    width: 80px;\n    height: 80px;\n    flex: none;\n    border-radius: 50%;\n    background-color: #bfd3e6;\n  }\n  @media (width >= 200px) {\n    \n  }\n</style>\n<div class=\"intro\">\n  <div class=\"me\"></div>\n  <p>안녕하세요. 김하늘이에요. 파이썬을 배우고 있어요.</p>\n</div>\n"
+    },
+    {
+      "id": "c64q",
+      "page": 31,
+      "part": "6 · 실제 상황",
+      "title": "한 칸 판에 남은 span 2",
+      "goal": "한 칸이어야 할 메뉴판이 두 칸으로 쪼개지고 너비도 서로 달라요. .pick 규칙을 빈 @media 상자 안으로 옮겨 보세요. 이 미리보기 창은 1000px보다 좁아서 상자가 꺼지고, 카드가 한 줄에 하나씩 가지런해져요.",
+      "code": "<style>\n  .cards {\n    display: grid;\n    grid-template-columns: 1fr;\n    gap: 8px;\n  }\n  article {\n    background-color: #f7e9cf;\n    border: 2px solid #b26a00;\n    padding: 8px;\n  }\n  .pick {\n    grid-column: span 2;\n  }\n  @media (width >= 1000px) {\n    \n  }\n</style>\n<div class=\"cards\">\n  <article>아메리카노</article>\n  <article class=\"pick\">오늘의 추천 카페라테</article>\n  <article>초코라테</article>\n  <article>녹차</article>\n</div>\n"
+    },
+    {
+      "id": "c64r",
+      "page": 32,
+      "part": "6 · 실제 상황",
+      "title": "이름 옆으로 메뉴 올리기",
+      "goal": "좁은 창에서는 가게 이름 아래에 메뉴가 있어요. 이 미리보기 창은 200px보다 넓고 1000px보다 좁아요. 조건의 1000px을 200px로 바꿔 보세요. 이름은 왼쪽 끝, 메뉴는 오른쪽 끝으로 가서 한 줄이 돼요.",
+      "code": "<style>\n  header {\n    display: flex;\n    flex-direction: column;\n    background-color: #f1dfc4;\n    padding: 8px;\n  }\n  @media (width >= 1000px) {\n    header {\n      flex-direction: row;\n      justify-content: space-between;\n    }\n  }\n</style>\n<header>\n  <b>카페 하루</b>\n  <span>메뉴 오시는 길</span>\n</header>\n"
+    }
+  ]
+}
