@@ -170,7 +170,7 @@ o.append(tag(1180, 196 + bhh + 40, "누르면 왼쪽 창이 열려요", SUB, 1, 
 o.append(card(1180, 420, 644, 290, p(f"font-size:28px;font-weight:700;line-height:1.5;color:{INK}", "fetch가 끝나야 페이지를<br>보낼 수 있다는 안내예요")
          + p(f"margin-top:14px;font-size:26px;line-height:1.6;color:{SUB}", "고치는 길 1: 기다리는 화면 주기<br>고치는 길 2: 결과 저장하기 (use cache)"), 3, LOADC))
 o.append(caption(760, "1번이 4강에서 만든 loading.tsx예요", 4, LOADC, 30, 1180, 644))
-W("min3", o, "메뉴는 잘 나오는데 개발 서버가 왼쪽 아래에 1 Issue를 띄워요. 눌러 보면 Next.js encountered uncached data during prerendering이라고 해요. create-next-app의 권장 설정에는 Cache Components가 켜져 있어요. 이 설정에서는 페이지를 미리 만들어 두려다가 fetch를 만나면, 답이 올 때까지 페이지 전체가 멈춘다고 알려 줘요. 오류가 아니라 개선 안내예요. 고치는 길은 두 가지예요. 하나는 기다리는 동안 보여 줄 화면을 주는 것이고, 다른 하나는 결과를 저장해 두는 'use cache'예요. 저장해 두기는 오늘 다루지 않아요. 첫 번째 길이 4강에서 만든 loading.tsx예요." + OVL + SHOT)
+W("min3", o, "메뉴는 잘 나오는데 개발 서버가 왼쪽 아래에 1 Issue를 띄워요. 눌러 보면 Next.js encountered uncached data during prerendering이라고 해요. create-next-app의 권장 설정에는 Cache Components가 켜져 있어요. 이 설정에서는 페이지를 미리 만들어 두려다가 fetch를 만나면, 답이 올 때까지 페이지 전체가 멈춘다고 알려 줘요. 개발 서버에서는 화면이 나오지만, 이대로 npm run build를 치면 이 페이지에서 멈춰요. 고치는 길은 두 가지예요. 하나는 기다리는 동안 보여 줄 화면을 주는 것이고, 다른 하나는 결과를 저장해 두는 'use cache'예요. 저장해 두기는 오늘 다루지 않아요. 첫 번째 길이 4강에서 만든 loading.tsx예요." + OVL + SHOT)
 
 o = [sec("min4")] + head(P2, "4강의 loading.tsx를 다시 넣으면 기다리는 동안 안내가 떠요")
 ex, eys, exh = explorer(96, 196, 420, [(0, "app", "open"), (1, "menu", "open"), (2, "error.tsx", "tsx"), (2, "loading.tsx", "tsx", LOADC), (2, "page.tsx", "tsx"), (1, "layout.tsx", "tsx"), (1, "page.tsx", "tsx")], 24)

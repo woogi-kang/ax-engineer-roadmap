@@ -65,7 +65,7 @@
             "무료인지 유료인지예요"
           ],
           "answer": 1,
-          "explain": "React는 `createRoot`로 내가 불러 쓰지만, Next.js는 주소 `/`로 들어오면 정해진 자리의 `app/page.tsx` 함수를 직접 불러요.",
+          "explain": "React는 `createRoot`로 내가 불러 쓰지만, 주소 `/`의 화면은 Next.js가 정해진 자리의 `app/page.tsx` 함수를 불러서 만들어요.",
           "page": 9
         },
         {

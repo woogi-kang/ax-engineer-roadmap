@@ -143,7 +143,7 @@ npm run dev
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |
 | `Access to fetch at 'http://localhost:8000/api/menus.json' from origin 'http://localhost:3000' has been blocked by CORS policy` | React 14강처럼 브라우저 컴포넌트에서 8000번에 `fetch`했어요 | `fetch`를 page(서버)로 옮겨요 |
-| 왼쪽 아래 `1 Issue`, `uncached data during prerendering` | 기다리는 동안 보여 줄 화면이 없어요 | `app/menu/loading.tsx`를 둬요 |
+| 왼쪽 아래 `1 Issue`, `uncached data during prerendering` | 기다리는 동안 보여 줄 화면이 없어요. 개발 서버에서는 화면이 나오지만 `npm run build`는 멈춰요 | `app/menu/loading.tsx`를 둬요 |
 | `Failed to parse URL from /api/menus.json` | 서버 `fetch`에 짧은 주소를 적었어요 | `http://localhost:8000`부터 끝까지 적어요 |
 | `TypeError: menus.map is not a function`, `TS2740` | `res.json()` 앞의 `await`가 빠졌어요 | `await res.json()`으로 적어요 |
 | `is an async Client Component. Only Server Components can be async at the moment.` | async page에 `'use client'`를 붙였어요 | `'use client'`를 지우고 버튼만 따로 나눠요 |

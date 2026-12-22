@@ -173,6 +173,20 @@ export default function NotFound() {
 
 마지막으로 `app/not-found.tsx`를 만들어 `localhost:3000/nothing` 같은 없는 주소의 안내도 바꿔요.
 
+두 주소 모두 없다는 안내가 뜨지만 서버가 보내는 상태 번호는 달라요. 개발 서버를 켜 둔 채 다른 터미널에서 물어봐요.
+
+```bash
+curl -s -o /dev/null -w "%{http_code}\n" http://localhost:3000/menu/99
+curl -s -o /dev/null -w "%{http_code}\n" http://localhost:3000/nothing
+```
+
+```
+200
+404
+```
+
+`/menu/99`는 `loading.tsx` 화면을 먼저 보내요. 이때 상태 번호 200이 함께 나가서, 뒤에 `notFound()`를 불러도 404로 바꾸지 못해요. `/nothing`은 맞는 폴더가 없다는 것을 보내기 전에 알아서 404예요. 그래서 상태 번호만 보고 없는 메뉴인지 가려내면 안 돼요. 검색 로봇에게는 따로 알려요. Next.js가 두 화면의 HTML에 모두 `<meta name="robots" content="noindex"/>`를 넣어서 검색 결과에 올리지 말라고 해요([Next.js 공식 문서](https://nextjs.org/docs/app/api-reference/file-conventions/not-found), 2026-12-22 확인).
+
 ## 명령어 요약
 
 | 코드 | 하는 일 |

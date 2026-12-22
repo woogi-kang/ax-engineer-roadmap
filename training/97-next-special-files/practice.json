@@ -82,7 +82,7 @@
   {
    "id": "s4-not-found",
    "page": 24,
-   "title": "not-found.tsx 배치와 없는 메뉴·주소 404 확인하기",
+   "title": "없는 메뉴는 200, 없는 주소는 404인지 확인하기",
    "part": "5. not-found",
    "steps": [
     {
@@ -94,20 +94,28 @@
      ]
     },
     {
-     "cmd": "curl -I http://localhost:3000/menu/99",
+     "cmd": "curl -s -o /dev/null -w \"%{http_code}\\n\" http://localhost:3000/menu/99",
      "cwd": "~/next-cafe",
      "out": [
-      "HTTP/1.1 404 Not Found",
-      "Content-Type: text/html; charset=utf-8"
-     ]
+      "200"
+     ],
+     "note": "화면에는 '찾는 메뉴가 없어요.'가 떠요. loading.tsx 화면을 먼저 보내면서 상태 번호가 200으로 정해졌어요"
     },
     {
-     "cmd": "curl -I http://localhost:3000/nothing",
+     "cmd": "curl -s -o /dev/null -w \"%{http_code}\\n\" http://localhost:3000/nothing",
      "cwd": "~/next-cafe",
      "out": [
-      "HTTP/1.1 404 Not Found",
-      "Content-Type: text/html; charset=utf-8"
-     ]
+      "404"
+     ],
+     "note": "맞는 폴더가 없어서 보내기 전에 404로 정해져요"
+    },
+    {
+     "cmd": "curl -s http://localhost:3000/menu/99 | grep -o '<meta name=\"robots\"[^>]*>'",
+     "cwd": "~/next-cafe",
+     "out": [
+      "<meta name=\"robots\" content=\"noindex\"/>"
+     ],
+     "note": "상태가 200이어도 이 줄이 검색 로봇에게 결과에 올리지 말라고 알려요"
     }
    ]
   },

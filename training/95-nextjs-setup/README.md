@@ -207,7 +207,85 @@ export const metadata: Metadata = {
       lang="ko"
 ```
 
-7. React 6강에서 만든 `src/components` 폴더를 `next-cafe` 맨 위에 `components`로 복사하고, `app/page.tsx`에서 `@/`로 불러요.
+7. `next-cafe` 맨 위에 `components` 폴더를 만들고, 아래 접은 칸의 파일 네 개를 그 안에 만들어요. React 6강에서 만든 메뉴판과 한 글자도 다르지 않아요. React 14강까지 고친 `my-cafe`의 `components`를 그대로 복사하면 `useState`와 `useEffect` 때문에 Build Error가 나요. 까닭은 5강에서 봐요.
+
+<details>
+<summary>components 폴더에 만들 파일 네 개</summary>
+
+```tsx
+// components/OrderButton.tsx
+function OrderButton() {
+  return (
+    <button className="mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white">
+      담기
+    </button>
+  );
+}
+
+export default OrderButton;
+```
+
+```tsx
+// components/Header.tsx
+export default function Header() {
+  return (
+    <header>
+      <h1 className="text-center text-4xl font-bold text-amber-900">
+        우리 카페 메뉴
+      </h1>
+      <p className="mt-2 text-center text-amber-700">
+        매일 9시부터 21시까지 열어요
+      </p>
+    </header>
+  );
+}
+```
+
+```tsx
+// components/MenuList.tsx
+import OrderButton from "./OrderButton";
+
+function MenuList() {
+  return (
+    <section>
+      <div className="mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100">
+        <h2 className="text-2xl font-bold text-amber-900">아메리카노</h2>
+        <p className="mt-2 text-lg text-amber-700">4500원</p>
+        <OrderButton />
+      </div>
+      <div className="mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100">
+        <h2 className="text-2xl font-bold text-amber-900">라떼</h2>
+        <p className="mt-2 text-lg text-amber-700">5000원</p>
+        <OrderButton />
+      </div>
+      <div className="mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100">
+        <h2 className="text-2xl font-bold text-amber-900">모카</h2>
+        <p className="mt-2 text-lg text-amber-700">5500원</p>
+        <OrderButton />
+      </div>
+    </section>
+  );
+}
+
+export default MenuList;
+```
+
+```tsx
+// components/Footer.tsx
+function Footer() {
+  return (
+    <footer className="mt-10 text-center text-sm text-amber-700">
+      우리구 커피로 1 · 전화 02-123-4567
+    </footer>
+  );
+}
+
+export default Footer;
+```
+
+</details>
+
+네 파일을 저장했으면 `app/page.tsx`에서 `@/`로 불러요.
 
 ```tsx
 import Header from "@/components/Header";

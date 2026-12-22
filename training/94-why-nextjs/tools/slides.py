@@ -187,7 +187,7 @@ o.append(nbox(1494, DY, 330, 150, "내 코드", NC, "Home()", 3, fs=32))
 o.append(arrow(1322, DY + 75, 1484, DY + 75, NC, 3, 5, 20))
 o.append(p(f"position:absolute;left:984px;top:{DY + 176}px;width:840px;font-size:28px;font-weight:700;color:{NC}", "Next.js가 정해진 때에 내 함수를 불러요", fade(3)))
 o.append(caption(950, "부르는 방향이 거꾸로예요. 그래서 프레임워크는 파일 이름과 자리를 정해 둬요", 4, size=28))
-W("lib_fw", o, "라이브러리와 프레임워크는 누가 누구를 부르느냐로 나눠요. 왼쪽은 React 3강에서 읽은 my-cafe의 main.tsx예요. 우리가 createRoot를 부르고 render에 App을 넣어서, 우리가 React를 불러 화면을 그렸어요. React처럼 내가 필요할 때 가져다 부르는 도구를 라이브러리라고 해요. 오른쪽은 Next.js 프로젝트의 app/page.tsx예요. Home 함수를 만들어 내보내기만 하고 부르는 줄은 없어요. 손님이 주소 /로 들어오면 Next.js가 이 함수를 찾아서 불러요. 이렇게 틀이 내 코드를 부르는 도구를 프레임워크라고 해요. 내 코드를 찾아서 부르려면 어디에 무엇이 있는지 정해져 있어야 하니까, 프레임워크는 파일 이름과 자리를 정해 둬요." + RUN)
+W("lib_fw", o, "라이브러리와 프레임워크는 누가 누구를 부르느냐로 나눠요. 왼쪽은 React 3강에서 읽은 my-cafe의 main.tsx예요. 우리가 createRoot를 부르고 render에 App을 넣어서, 우리가 React를 불러 화면을 그렸어요. React처럼 내가 필요할 때 가져다 부르는 도구를 라이브러리라고 해요. 오른쪽은 Next.js 프로젝트의 app/page.tsx예요. Home 함수를 만들어 내보내기만 하고 부르는 줄은 없어요. 주소 /의 화면이 필요할 때 Next.js가 이 함수를 찾아서 불러요. 개발 서버는 페이지를 열 때마다 부르고, 완성본은 npm run build 때 미리 불러 HTML로 저장해 둬요. 이렇게 틀이 내 코드를 부르는 도구를 프레임워크라고 해요. 내 코드를 찾아서 부르려면 어디에 무엇이 있는지 정해져 있어야 하니까, 프레임워크는 파일 이름과 자리를 정해 둬요." + RUN)
 
 # lib_fw2: the files each project starts from
 o = [sec("lib_fw2")] + head(P2, "Next.js 프로젝트에는 index.html도 main.tsx도 없어요", BL)
@@ -243,14 +243,14 @@ o.append(tag(TX, mp.cy(0) + 4, "MenuCard와 메뉴 데이터 불러오기", NC, 
 o.append(p(f"position:absolute;left:{TX + 34}px;top:{mp.cy(1) - 2:.0f}px;font-size:22px;color:{GRAY};white-space:nowrap", "@/는 프로젝트 맨 위 폴더예요 (2강)", fade(1)))
 i_ex = mp.find("export default")
 o.append(mp.lsp(2, i_ex))
-o.append(tag(TX, mp.cy(i_ex), "주소 /로 오면 Next.js가 부를 함수", NC, 2, 26, w=640))
+o.append(tag(TX, mp.cy(i_ex), "Next.js가 불러 주소 /의 화면을 만드는 함수", NC, 2, 26, w=640))
 i_map = mp.find("menus.map")
 o.append(mp.lsp(3, i_map, 8))
 o.append(tag(TX, mp.cy(i_map + 3), "React 8강의 map, React 7강의 props 그대로", RC, 3, 26, w=640))
 o.append(lspot_off(4))
 o.append(p(f"position:absolute;left:{TX}px;top:{mp.top + mp.h - 110:.0f}px;width:640px;font-size:30px;font-weight:700;line-height:1.45;color:{INK};word-break:keep-all", "파일 이름 page.tsx와 자리 app/만 정해진 대로 두면 돼요", fade(4)))
 o.append(why("page.tsx라는 이름이 '이 폴더 주소의 화면'이라는 뜻이라, 주소를 따로 등록하지 않아요.", 5))
-W("min_code", o, "Next.js로 만든 메뉴판 코드는 지금까지 쓴 React와 똑같아요. 이 파일은 next-cafe의 app/page.tsx예요. 맨 위 두 줄은 MenuCard와 메뉴 데이터를 불러와요. @/는 프로젝트 맨 위 폴더를 가리키는 줄임말이고 2강에서 봐요. export default로 내보낸 Home 함수가 주소 /의 화면이에요. 손님이 들어오면 Next.js가 이 함수를 불러요. 안쪽의 menus.map과 MenuCard에 props를 넘기는 모양은 React 7강, 8강에서 배운 그대로예요. 다른 점은 파일 이름이 page.tsx이고 app 폴더 안에 있다는 것뿐이에요. 메뉴 데이터는 React 8강처럼 data/menu.ts에 적어 뒀어요. 서버에서 받아 오는 방법은 6강에서 해요." + RUN)
+W("min_code", o, "Next.js로 만든 메뉴판 코드는 지금까지 쓴 React와 똑같아요. 이 파일은 next-cafe의 app/page.tsx예요. 맨 위 두 줄은 MenuCard와 메뉴 데이터를 불러와요. @/는 프로젝트 맨 위 폴더를 가리키는 줄임말이고 2강에서 봐요. export default로 내보낸 Home 함수가 주소 /의 화면이에요. Next.js가 이 함수를 불러서 화면을 만들어요. 안쪽의 menus.map과 MenuCard에 props를 넘기는 모양은 React 7강, 8강에서 배운 그대로예요. 다른 점은 파일 이름이 page.tsx이고 app 폴더 안에 있다는 것뿐이에요. 메뉴 데이터는 React 8강처럼 data/menu.ts에 적어 뒀어요. 서버에서 받아 오는 방법은 6강에서 해요." + RUN)
 
 # min_src: view source compared
 o = [sec("min_src")] + head(P3, "소스 보기를 하면 Next.js의 HTML에는 메뉴가 들어 있어요", BL)

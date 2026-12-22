@@ -22,7 +22,7 @@
 
 ## 시작하기 전에
 
-- 4강까지 만든 `~/next-cafe`(Next.js 16.5.1, 위쪽 메뉴 막대가 있는 `app/layout.tsx`, `<main className="p-10">` 안에서 `await getMenus()`를 하는 `app/menu/page.tsx`, `app/menu/loading.tsx`와 `error.tsx`)를 그대로 써요. 메뉴 카드는 React 9강의 `MenuCard`를 `components/MenuCard.tsx`로 가져와서 시작해요. VS Code에서 `next-cafe` 폴더를 열고 `npm run dev`를 켜 둔 채 `http://localhost:3000/menu`를 봐요.
+- 4강까지 만든 `~/next-cafe`(Next.js 16.5.1, 위쪽 메뉴 막대가 있는 `app/layout.tsx`, `<main className="p-10">` 안에서 `await getMenus()`를 하는 `app/menu/page.tsx`, `app/menu/loading.tsx`와 `error.tsx`)를 그대로 써요. 메뉴 카드는 React 9강의 `MenuCard`에서 수량 버튼 자리를 비운 모양으로 시작해요. 코드는 실습 0번에 있어요. VS Code에서 `next-cafe` 폴더를 열고 `npm run dev`를 켜 둔 채 `http://localhost:3000/menu`를 봐요.
 - React 9강의 `useState`와 `useEffect`, 자바스크립트 9강의 `onClick`, React 7강의 props와 `children`, React 10강의 함수 props, React 12강의 `localStorage`, 자바스크립트 7강의 `fs`, React 3강의 소스 보기(`Ctrl+U`, Mac `Cmd+Option+U`)를 배운 것으로 써요.
 - Node.js는 수업 기준 26이에요. Next.js 16은 Node.js 20.9 이상이 있어야 켜져요.
 - 파일은 저장할 때 Prettier가 정리해요(큰따옴표와 세미콜론).
@@ -80,6 +80,71 @@ export default function QtyButton({ price }: QtyButtonProps) {
 
 ## 실습
 
+0. 4강의 메뉴 페이지는 링크 목록이라 `MenuCard`를 부르지 않아요. 먼저 카드 목록으로 바꿔요. React 9강의 `MenuCard`에 `id`와 `Link`를 더하고, 수량 버튼 자리는 글자 한 줄로 비워 둬요. 버튼까지 그대로 가져오면 `useState` 때문에 3쪽의 Build Error가 떠요.
+
+`components/MenuCard.tsx`
+
+```tsx
+import Link from "next/link";
+
+type MenuCardProps = {
+  id: number;
+  name: string;
+  price: number;
+  soldOut: boolean;
+};
+
+export default function MenuCard({ id, name, price, soldOut }: MenuCardProps) {
+  return (
+    <div className="rounded-xl border border-amber-200 bg-white p-4">
+      <h2 className="text-2xl font-bold text-amber-900">
+        <Link href={`/menu/${id}`}>{name}</Link>
+        {soldOut && (
+          <span className="ml-2 rounded-full bg-red-100 px-3 py-1 text-sm text-red-700">
+            품절
+          </span>
+        )}
+      </h2>
+      <p className="mt-2 text-lg text-amber-700">{price}원</p>
+      {soldOut ? (
+        <p className="mt-4 font-bold text-gray-400">오늘은 품절이에요</p>
+      ) : (
+        <p className="mt-4 text-amber-700">수량 버튼 자리</p>
+      )}
+    </div>
+  );
+}
+```
+
+`app/menu/page.tsx`
+
+```tsx
+import MenuCard from "@/components/MenuCard";
+import { getMenus } from "@/data/menus";
+
+export default async function MenuPage() {
+  const list = await getMenus();
+  return (
+    <main className="p-10">
+      <h1 className="text-4xl font-bold text-amber-900">메뉴</h1>
+      <div className="mt-6 space-y-3">
+        {list.map((m) => (
+          <MenuCard
+            key={m.id}
+            id={m.id}
+            name={m.name}
+            price={m.price}
+            soldOut={m.soldOut}
+          />
+        ))}
+      </div>
+    </main>
+  );
+}
+```
+
+저장하고 `http://localhost:3000/menu`를 열면 카드 네 장이 보여요. 품절인 라떼를 뺀 세 장에 "수량 버튼 자리"가 적혀 있어요.
+
 1. `npm run dev`를 켠 터미널을 보이게 두고 `components/MenuCard.tsx`의 함수 첫 줄에 로그를 넣어요. 저장하고 `http://localhost:3000/menu`를 새로고침해요.
 
 ```tsx
@@ -96,16 +161,59 @@ MenuCard를 그려요: 녹차
 
 2. 브라우저에서 `Ctrl+U`(Mac `Cmd+Option+U`)로 소스 보기를 열고 `아메리카노`를 찾아요. React 3강의 Vite 프로젝트와 달리 메뉴 글자가 HTML에 들어 있어요.
 
-3. `components/QtyButton.tsx`를 만들어 위 "핵심 개념"의 코드를 넣고(빼기와 더하기는 React 9강과 같아요), `MenuCard.tsx`에서 수량 자리에 `<QtyButton price={price} />`를 놓아요. `MenuCard.tsx`에는 `"use client"`를 적지 않아요.
+3. 버튼 부분만 `components/QtyButton.tsx`로 만들어요. 빼기와 더하기는 React 9강과 같아요.
+
+```tsx
+"use client";
+
+import { useState } from "react";
+
+type QtyButtonProps = {
+  price: number;
+};
+
+export default function QtyButton({ price }: QtyButtonProps) {
+  const [qty, setQty] = useState(0);
+
+  function minus() {
+    if (qty > 0) {
+      setQty(qty - 1);
+    }
+  }
+
+  return (
+    <div className="mt-4 flex items-center">
+      <button
+        className="rounded-lg bg-amber-700 px-4 py-2 font-bold text-white"
+        onClick={() => minus()}
+      >
+        −
+      </button>
+      <span className="mx-4 text-xl font-bold text-amber-900">{qty}잔</span>
+      <button
+        className="rounded-lg bg-amber-700 px-4 py-2 font-bold text-white"
+        onClick={() => setQty(qty + 1)}
+      >
+        +
+      </button>
+      <span className="ml-auto text-lg font-bold text-amber-900">
+        {qty * price}원
+      </span>
+    </div>
+  );
+}
+```
+
+`MenuCard.tsx`는 맨 위에서 `QtyButton`을 가져오고, "수량 버튼 자리" 줄을 `<QtyButton price={price} />`로 바꿔요. `MenuCard.tsx`에는 `"use client"`를 적지 않아요.
 
 ```tsx
 import Link from "next/link";
 import QtyButton from "./QtyButton";
 ```
 
-4. 더하기를 두 번 눌러 `2잔`과 `9000원`이 되는지 봐요. 브라우저 Console에는 `QtyButton` 쪽 로그만 찍히고, `MenuCard` 로그는 앞에 `Server` 표시를 달고 나와요.
+4. `QtyButton` 함수 첫 줄에도 `console.log("QtyButton을 그려요:", price);`를 넣고, 아메리카노의 더하기를 두 번 눌러 `2잔`과 `9000원`이 되는지 봐요. 누를 때마다 브라우저 Console에 `QtyButton` 로그가 새로 찍혀요. `MenuCard` 로그는 앞에 `Server` 표시를 달고 처음에만 나와요. 다 봤으면 두 파일의 로그를 지워요.
 
-5. 공지 파일을 읽는 서버 컴포넌트를 만들어요. 프로젝트 맨 위에 `data/notice.txt`를 두고 `components/Notice.tsx`를 만들어요.
+5. 공지 파일을 읽는 서버 컴포넌트를 만들어요. `data/notice.txt`에 `이번 주는 모카 원두를 바꿨어요.` 한 줄을 적고 `components/Notice.tsx`를 만들어요.
 
 ```tsx
 import { readFileSync } from "fs";
@@ -119,13 +227,92 @@ export default function Notice() {
 }
 ```
 
-6. 펼치고 접는 `components/Fold.tsx`(`"use client"`, `children: ReactNode`, `useState(false)`)를 만들고, `app/menu/page.tsx`에서 `Notice`를 `Fold` 태그 사이에 넣어요. 공지 펼치기를 누르면 서버가 읽은 공지가 나와요.
+`app/menu/page.tsx`에서 `import Notice from "@/components/Notice";`로 가져와 카드 목록 바로 위에 `<Notice />`를 놓아요.
+
+```tsx
+      <div className="mt-6 space-y-3">
+        <Notice />
+```
+
+6. 펼치고 접는 `components/Fold.tsx`를 만들어요.
+
+```tsx
+"use client";
+
+import { useState } from "react";
+import type { ReactNode } from "react";
+
+type FoldProps = {
+  children: ReactNode;
+};
+
+export default function Fold({ children }: FoldProps) {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div>
+      <button
+        className="rounded-lg bg-amber-700 px-4 py-2 font-bold text-white"
+        onClick={() => setOpen(!open)}
+      >
+        {open ? "공지 접기" : "공지 펼치기"}
+      </button>
+      {open && children}
+    </div>
+  );
+}
+```
+
+`app/menu/page.tsx`에서 `import Fold from "@/components/Fold";`로 가져와 `Notice`를 `Fold` 태그 사이에 넣어요. 공지 펼치기를 누르면 서버가 읽은 공지가 나와요.
 
 ```tsx
 <Fold>
   <Notice />
 </Fold>
 ```
+
+7. 검색칸 `components/MenuSearch.tsx`를 만들어요(28쪽). 메뉴는 page가 받아 props로 넘기고, 거르기만 브라우저가 해요.
+
+```tsx
+"use client";
+
+import { useState } from "react";
+import type { Menu } from "@/data/menus";
+
+type MenuSearchProps = {
+  menus: Menu[];
+};
+
+export default function MenuSearch({ menus }: MenuSearchProps) {
+  const [keyword, setKeyword] = useState("");
+  const shown = menus.filter((m) => m.name.includes(keyword));
+
+  return (
+    <div>
+      <input
+        className="w-full rounded-lg border border-amber-300 bg-white px-4 py-2"
+        value={keyword}
+        onChange={(e) => setKeyword(e.target.value)}
+        placeholder="메뉴 이름으로 찾기"
+      />
+      <ul className="mt-4">
+        {shown.map((m) => (
+          <li
+            key={m.id}
+            className="border-b border-amber-200 py-2 text-lg text-amber-900"
+          >
+            {m.name} {m.price}원
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+```
+
+`app/menu/page.tsx`에서 `import MenuSearch from "@/components/MenuSearch";`로 가져오고, `<div className="mt-6 space-y-3">`부터 `</div>`까지를 `<MenuSearch menus={list} />` 한 줄로 바꿔요. 검색칸에 `카`를 치면 아메리카노와 모카만 남아요.
+
+8. 메뉴 페이지를 5번 모양(`<Notice />`와 카드 목록)으로 되돌려요. 6강이 이 모양에서 시작해요. `Fold.tsx`와 `MenuSearch.tsx`는 지우지 않고 둬요.
 
 ## 명령어 요약
 

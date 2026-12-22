@@ -251,7 +251,7 @@ FT0 = ecm.top + ecm.h + 84
 o.append(sat_label(96, FT0, "next-cafe/", INK, rise(2), 26))
 for k, (n_, c_, d) in enumerate([("app/", LAYC, 1), ("page.tsx", PAGEC, 2), ("components/", OR, 1), ("Header.tsx  MenuList.tsx  Footer.tsx  OrderButton.tsx", OR, 2)]):
     o.append(tree_row(96, FT0 + 36 + k * 40, n_, c_, d, 22, rise(2) + DELAY(k * 70)))
-o.append(p(f"position:absolute;left:310px;top:{FT0 + 36 + 2 * 40}px;font-size:22px;line-height:50px;color:{SUB};white-space:nowrap", "← React 6강에서 그대로 복사", rise(2)))
+o.append(p(f"position:absolute;left:310px;top:{FT0 + 36 + 2 * 40}px;font-size:22px;line-height:50px;color:{SUB};white-space:nowrap", "← React 6강에서 만든 모양 그대로", rise(2)))
 bcm = Browser(1150, 196, 674, "comp.png", "localhost:3000", h_css=725, y0=0, tid="xm-b")
 o.append(bcm.html())
 bad = Browser(1150, 740, 674, "badpath.png", "localhost:3000", h_css=170, y0=74, x0=110, w_css=720, attrs=rise(3), tid="xb-b")
@@ -259,7 +259,7 @@ o.append(bad.html())
 o.append(box(3, *bad.rect([140, 180, 440, 26], 6), RED, 4, 8))
 o.append(p(f"position:absolute;left:1150px;top:{bad.top - 40}px;font-size:22px;font-weight:700;color:{RED}", "@/component 로 s를 빠뜨리면", rise(3)))
 o.append(why("@/ 로 적으면 page.tsx가 어느 폴더 깊이에 있든 ../ 를 세지 않고 같은 경로로 불러요", 4))
-W("xcomp", o, "두 번째 실제 상황이에요. React 6강에서 Vite 프로젝트에 만든 Header, MenuList, Footer, OrderButton 컴포넌트를 Next.js로 옮겨요. React 6강의 src 안 components 폴더를 next-cafe 맨 위에 그대로 복사했어요. 파일은 한 글자도 안 고쳤어요. page.tsx에서는 at 빗금 components로 불러요. at 빗금은 프로젝트 맨 위 폴더를 뜻하는 짧은 경로예요. 3파트의 tsconfig.json에 적혀 있던 별명이에요. React 6강처럼 점 점 빗금으로 적어도 되지만, 페이지가 폴더 안쪽으로 깊어지면 점 점을 몇 번 적을지 세야 해요. 저장하면 React 6강의 메뉴판이 그대로 나와요. 아래 작은 창은 components의 s를 빠뜨린 경우예요. Module not found, 그 경로를 찾을 수 없다는 빨간 창이 떠요. React 6강에서 본 Vite의 Failed to resolve import와 같은 오류예요." + PRET + SHOT)
+W("xcomp", o, "두 번째 실제 상황이에요. React 6강에서 Vite 프로젝트에 만든 Header, MenuList, Footer, OrderButton 컴포넌트를 Next.js로 옮겨요. next-cafe 맨 위에 components 폴더를 만들고, React 6강에서 만든 모양 그대로 네 파일을 넣었어요. React 14강까지 고친 my-cafe의 components를 복사하면 useState와 useEffect 때문에 빌드 오류가 나요. 그 까닭은 5강에서 봐요. 6강 모양 코드는 README 실습 7번에 있어요. page.tsx에서는 at 빗금 components로 불러요. at 빗금은 프로젝트 맨 위 폴더를 뜻하는 짧은 경로예요. 3파트의 tsconfig.json에 적혀 있던 별명이에요. React 6강처럼 점 점 빗금으로 적어도 되지만, 페이지가 폴더 안쪽으로 깊어지면 점 점을 몇 번 적을지 세야 해요. 저장하면 React 6강의 메뉴판이 그대로 나와요. 아래 작은 창은 components의 s를 빠뜨린 경우예요. Module not found, 그 경로를 찾을 수 없다는 빨간 창이 떠요. React 6강에서 본 Vite의 Failed to resolve import와 같은 오류예요." + PRET + SHOT)
 
 o = [sec("xwhich")] + head(P6, "무엇을 바꾸려면 어느 파일을 열까요")
 WH = [("첫 화면의 글자와 모양", "app/page.tsx", PAGEC),
