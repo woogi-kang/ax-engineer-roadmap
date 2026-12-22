@@ -1045,6 +1045,7 @@ o.append(hd.under(1, 0, '<button id="add" ', 'onclick="addOne()"', RED, 5))
 ed = jed("onclick", 96, hd.top + hd.h + 24, 28, maxw=980)
 o.append(ed.html())
 o.append(tag(96, ed.top + ed.h + 40, "두 번 누르면 2잔. 잘 돌아가요", GRAY, None, 26, lead=False))
+o.append(tag(96, ed.top + ed.h + 86, "봤으면 버튼에서 onclick=\"addOne()\"을 지우고 다음으로 가요", RED, 4, 26, lead=False))
 RS = [("화면과 동작을 나눠 고쳐요", "index.html은 화면, main.js는 동작. 버튼 글자를 고칠 때 JS를 건드리지 않아요"),
       ("버튼이 30개여도 한 번에 붙여요", "querySelectorAll과 for...of. onclick은 태그마다 적어야 해요"),
       ("동작을 찾을 곳이 한 군데예요", "무슨 일이 일어나는지 main.js만 보면 돼요")]
@@ -1054,7 +1055,7 @@ for k, (t1, t2) in enumerate(RS):
              + num(k + 1, GR, 40) + '<div style="display:flex;flex-direction:column;gap:8px">' + p(f"font-size:32px;font-weight:700;color:{INK};word-break:keep-all", e(t1))
              + p(f"font-size:25px;line-height:1.5;color:{SUB};word-break:keep-all", e(t2)) + '</div></div>')
 o.append(why("HTML은 화면, main.js는 동작: 한쪽을 고쳐도 다른 쪽은 그대로예요", 4))
-W("onclick", o, "버튼 태그에 onclick 속성을 적고 그 안에 함수를 부르는 코드를 적어도 동작해요. 옛 코드나 인터넷 예제에서 자주 보여요. 그런데 수업에서는 main.js에 addEventListener로 적어요. 8강에서 파일을 나눈 이유와 같아요. index.html은 화면이고 main.js는 동작이라, 버튼 글자를 바꿀 때 JS를 건드리지 않아요. 버튼이 30개면 onclick은 30번 적어야 하지만 addEventListener는 for...of 한 번이면 돼요. 동작이 궁금하면 main.js 한 곳만 보면 돼요. onclick은 읽을 줄만 알면 돼요." + SHOT + PRET, ("p5", "앞에서 배운 것과 비교"))
+W("onclick", o, "버튼 태그에 onclick 속성을 적고 그 안에 함수를 부르는 코드를 적어도 동작해요. 옛 코드나 인터넷 예제에서 자주 보여요. 그런데 수업에서는 main.js에 addEventListener로 적어요. 8강에서 파일을 나눈 이유와 같아요. index.html은 화면이고 main.js는 동작이라, 버튼 글자를 바꿀 때 JS를 건드리지 않아요. 버튼이 30개면 onclick은 30번 적어야 하지만 addEventListener는 for...of 한 번이면 돼요. 동작이 궁금하면 main.js 한 곳만 보면 돼요. onclick은 읽을 줄만 알면 돼요. 다 봤으면 버튼에서 onclick을 지워요. 남겨 두면 다음 장부터 누를 때 함수가 한 번 더 불려서 화면과 다르게 나와요." + SHOT + PRET, ("p5", "앞에서 배운 것과 비교"))
 
 o = [sec("compare")] + head(P5, "4강의 setTimeout, HTML과 CSS 5강의 form, node와 나란히 보면")
 CMP = [("함수를 언제 불러요", ("setTimeout(함수, 2000) · 4강", "2초가 지나면"), ("addEventListener(\"click\", 함수)", "사람이 누르면")),
@@ -1090,7 +1091,7 @@ FIX = Ed(96, ed.top + ed.h + 30, ed.w, ['addButton.addEventListener("click", add
 o.append(FIX.html())
 o.append(tag(96, FIX.top + FIX.h + 36, "고친 줄: 이름만 넘겨요", GR, 4, 26, lead=False))
 o.append(caption("addOne()은 지금 불러서 나온 값(undefined)을 넘겨요. 함수를 넘기려면 괄호를 빼요.", 950, 5))
-W("eparen", o, "가장 많이 하는 실수예요. 이름을 넘길 때 습관처럼 괄호를 붙였어요. addOne()은 지금 바로 함수를 부르라는 뜻이에요. 그래서 페이지를 열 때 한 번 불려서 벌써 1잔이에요. 그리고 함수가 돌려준 값을 addEventListener에 넘겨요. addOne은 return이 없으니 undefined를 돌려줘요. 브라우저는 undefined를 받고 아무것도 맡지 않아요. 오류도 안 나요. 그래서 눌러도 그대로예요. 4강의 setTimeout에서 본 함정과 같아요. 괄호를 빼고 이름만 넘겨요." + SHOT + PRET, ("p6", "오류와 함정"))
+W("eparen", o, "가장 많이 하는 실수예요. 이름을 넘길 때 습관처럼 괄호를 붙였어요. addOne()은 지금 바로 함수를 부르라는 뜻이에요. 그래서 페이지를 열 때 한 번 불려서 벌써 1잔이에요. 그리고 함수가 돌려준 값을 addEventListener에 넘겨요. addOne은 return이 없으니 undefined를 돌려줘요. 브라우저는 undefined를 받고 아무것도 맡지 않아요. 오류도 안 나요. 그래서 눌러도 그대로예요. 4강의 setTimeout에서 본 함정과 같아요. 괄호를 빼고 이름만 넘겨요. 눌렀을 때 잔 수가 늘면 20쪽에서 적은 onclick이 버튼에 남아 있는지 봐요." + SHOT + PRET, ("p6", "오류와 함정"))
 
 o = [sec("enull")] + head(P6, "아이디 오타면 null에서 addEventListener를 찾다가 멈춰요")
 ed = jed("enull", 96, 200, 26, lh=1.4, extra=1400)
@@ -1125,6 +1126,7 @@ ed = jed("eprevent", 96, 200, 26, lh=1.4)
 o.append(ed.html())
 o.append(ed.ringw(1, 4, "  event.", "preventdefault", RED))
 o.append(tag(96, ed.top + ed.h + 46, "D는 대문자: preventDefault", GR, 1, 28, lead=False))
+o.append(tag(560, ed.top + ed.h + 46, "index.html은 16쪽 주문서로 바꾸고 해요", GRAY, None, 26, lead=False))
 cn = con(96, ed.top + ed.h + 96, 1100, crows("eprevent"), 24, row_attrs={0: rise(2)})
 o.append(cn.html())
 o.append(f'<div{fade(3)} style="position:absolute;left:{cn.left}px;top:{cn.top + CON_TAB}px;width:{cn.w}px;height:{cn.h - CON_TAB}px;background:#FFFFFF;border-radius:0 0 14px 14px"></div>')
@@ -1136,10 +1138,12 @@ o.append(f'<div{rise(4)} style="position:absolute;left:1240px;top:{br.y + br.h +
          + f'<div style="width:28px;height:28px;flex:none;border-radius:6px;background:#1A73E8;display:flex;align-items:center;justify-content:center;color:#FFFFFF;font-size:22px;font-weight:900">✓</div>'
          + p(f"font-size:26px;line-height:1.45;color:{INK};word-break:keep-all", "Console 톱니바퀴 → <b>Preserve log</b>를 켜면 넘어가도 줄이 남아요") + '</div>')
 o.append(caption("함수가 오류로 멈춰도 원래 하던 일은 해요. 막는 줄이 실행되지 않았으니까요.", 950, 5))
-W("eprevent", o, "preventDefault의 D를 소문자로 적었어요. 그런 함수는 없어서 TypeError가 나고 함수가 거기서 멈춰요. 문제는 막는 줄이 실행되지 못했다는 거예요. 그래서 브라우저는 원래 하던 대로 페이지를 옮겨요. 오류 줄은 찍히자마자 페이지가 새로 열리며 Console과 함께 지워져요. 눈으로는 그냥 페이지가 새로 열린 것처럼 보여요. 이럴 땐 Console 오른쪽 위 톱니바퀴를 눌러 Preserve log를 켜요. 페이지를 옮겨도 Console 줄이 남아서 오류를 읽을 수 있어요." + SHOT + PRET)
+W("eprevent", o, "preventDefault의 D를 소문자로 적었어요. index.html은 16쪽의 주문서로 바꾸고 해요. 그런 함수는 없어서 TypeError가 나고 함수가 거기서 멈춰요. 문제는 막는 줄이 실행되지 못했다는 거예요. 그래서 브라우저는 원래 하던 대로 페이지를 옮겨요. 오류 줄은 찍히자마자 페이지가 새로 열리며 Console과 함께 지워져요. 눈으로는 그냥 페이지가 새로 열린 것처럼 보여요. 이럴 땐 Console 오른쪽 위 톱니바퀴를 눌러 Preserve log를 켜요. 페이지를 옮겨도 Console 줄이 남아서 오류를 읽을 수 있어요." + SHOT + PRET)
 
 o = [sec("estring")] + head(P6, "칸의 value는 늘 글자라서, 1 + \"2\"가 12가 돼요")
-ed = jed("estring", 96, 200, 25, lh=1.45)
+hd = hed("estring", 96, 190, 20, lh=1.35, maxw=1000)
+o.append(hd.html())
+ed = jed("estring", 96, hd.top + hd.h + 14, 21, lh=1.34)
 o.append(ed.html())
 o.append(ed.under(1, 6, "  count = count + ", "moreInput.value", RED, 5))
 br = Br(1140, 200, 684, [("estring/load", ""), ("estring/c1", fade(2))], cw=380, ch=150)
@@ -1149,14 +1153,14 @@ o.append(cursor(2, bx, by))
 o.append(cursor_off(3))
 cn = con(1140, br.y + br.h + 24, 684, crows("estring"), 26, row_attrs={0: rise(2)})
 o.append(cn.html())
-FX = jed("estringfix", 96, ed.top + ed.h + 40, 25, a=7, b=7, attrs=rise(3))
+FX = jed("estringfix", 96, ed.top + ed.h + 14, 21, a=7, b=7, attrs=rise(3))
 o.append(FX.html())
 o.append(FX.under(3, 0, "  count = count + ", "Number(moreInput.value)", GR, 5))
 cn2 = con(1140, cn.top + cn.h + 24, 684, crows("estringfix"), 26)
 o.append(addattr(cn2.html(), rise(3)))
 o.append(tag(cn2.left + 400, cn2.cy(0), "고친 뒤: 3잔", GR, 3, 24, lead=False))
 o.append(caption("숫자 칸(type=\"number\")이어도 value는 글자예요. 2강의 Number()로 바꿔서 더해요.", 950, 4))
-W("estring", o, "1잔이 있을 때 2잔을 더 담았더니 3잔이 아니라 12잔이 나왔어요. input 칸의 value는 숫자 칸이어도 늘 글자예요. Console에 typeof를 찍으면 string이에요. 2강에서 숫자와 글자를 더하면 글자로 이어 붙인다고 배웠어요. 그래서 1과 글자 2가 이어져 12가 돼요. 오류가 없어서 알아채기 어려워요. 2강의 Number로 글자를 숫자로 바꾼 뒤 더하면 3이 돼요. Console에서 12는 검은 글자, 3은 파란 숫자로 보이는 차이도 단서예요." + SHOT + PRET)
+W("estring", o, "index.html은 h1 아래를 화면의 다섯 줄로 바꾸고 해요. 1잔이 있을 때 2잔을 더 담았더니 3잔이 아니라 12잔이 나왔어요. input 칸의 value는 숫자 칸이어도 늘 글자예요. Console에 typeof를 찍으면 string이에요. 2강에서 숫자와 글자를 더하면 글자로 이어 붙인다고 배웠어요. 그래서 1과 글자 2가 이어져 12가 돼요. 오류가 없어서 알아채기 어려워요. 2강의 Number로 글자를 숫자로 바꾼 뒤 더하면 3이 돼요. Console에서 12는 검은 글자, 3은 파란 숫자로 보이는 차이도 단서예요." + SHOT + PRET)
 
 # =====================================================================================================================
 # Part 7: real situations
@@ -1207,7 +1211,7 @@ W("xorder", o, "4파트의 주문서를 완성해요. index.html에는 주문을
 o = [sec("xsearch")] + head(P7, "검색 칸에 칠 때마다 메뉴를 걸러 보여 줘요")
 ed = jed("xsearch", 96, 196, 22, a=7, lh=1.34)
 o.append(ed.html())
-o.append(p(f"position:absolute;left:{ed.left + 20}px;top:{ed.top + ed.h + 16}px;font-size:22px;color:{GRAY}", "1~6번 줄은 8강과 같은 menus 배열이에요"))
+o.append(p(f"position:absolute;left:{ed.left + 20}px;top:{ed.top + ed.h + 16}px;font-size:22px;color:{GRAY}", "1~6번 줄은 8강과 같은 menus 배열이고, index.html은 실습 9에 있어요"))
 br = Br(1260, 196, 564, [("xsearch/load", ""), ("xsearch/ra", fade(3)), ("xsearch/ka", fade(4))], cw=320, ch=250)
 o.append(br.html())
 o.append(ed.lsp(1, 5, 1, bar=GRAY))
@@ -1217,7 +1221,7 @@ o.append(lspot_off(5))
 LB = [(1, '목록 비우기: textContent = ""', GRAY), (2, "칠 때마다 5강의 filter와 1강의 includes", EVC), (3, "열 때 한 번은 메뉴 넷 모두", GR), (4, "라떼는 8강의 .soldout으로 줄 긋기", PUR)]
 for k, (o_, t_, c_) in enumerate(LB):
     o.append(tag(1260, br.y + br.h + 50 + k * 70, t_, c_, o_, 26, lead=False, w=564))
-W("xsearch", o, "검색 칸에 글자를 칠 때마다 메뉴판을 걸러 보여 줘요. show 함수는 받은 메뉴 배열로 목록을 그려요. 먼저 ul의 textContent를 빈 글자로 바꿔 안의 li를 모두 지우고, 8강처럼 li를 만들어 붙여요. 품절이면 8강의 soldout class를 붙여 줄을 그어요. 검색 칸에는 input 이벤트를 붙였어요. 칠 때마다 value를 꺼내 5강의 filter와 1강의 includes로 이름에 그 글자가 든 메뉴만 골라 show에 넘겨요. 페이지를 열 때는 맨 아래 줄이 한 번 실행돼서 메뉴 넷이 다 보여요. 라를 치면 라떼, 카를 치면 아메리카노와 모카가 남아요. 한글은 글자를 만드는 중에도 input이 불려요. ㄹ만 친 순간에는 이름에 ㄹ이 든 메뉴가 없어서 목록이 비고 0개가 됐다가, 라가 되면 라떼가 나와요. 고장이 아니에요." + SHOT + PRET)
+W("xsearch", o, "검색 칸에 글자를 칠 때마다 메뉴판을 걸러 보여 줘요. index.html은 실습 9의 네 줄로 바꾸고 해요. show 함수는 받은 메뉴 배열로 목록을 그려요. 먼저 ul의 textContent를 빈 글자로 바꿔 안의 li를 모두 지우고, 8강처럼 li를 만들어 붙여요. 품절이면 8강의 soldout class를 붙여 줄을 그어요. 검색 칸에는 input 이벤트를 붙였어요. 칠 때마다 value를 꺼내 5강의 filter와 1강의 includes로 이름에 그 글자가 든 메뉴만 골라 show에 넘겨요. 페이지를 열 때는 맨 아래 줄이 한 번 실행돼서 메뉴 넷이 다 보여요. 라를 치면 라떼, 카를 치면 아메리카노와 모카가 남아요. 한글은 글자를 만드는 중에도 input이 불려요. ㄹ만 친 순간에는 이름에 ㄹ이 든 메뉴가 없어서 목록이 비고 0개가 됐다가, 라가 되면 라떼가 나와요. 고장이 아니에요." + SHOT + PRET)
 
 # =====================================================================================================================
 # end

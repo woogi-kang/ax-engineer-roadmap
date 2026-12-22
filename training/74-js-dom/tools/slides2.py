@@ -63,7 +63,7 @@ bl = Browser(1220, eh2.top + eh2.h + 70, 604, shot("loop"), attrs=rise(3), y0=by
 o.append(sat_label(1220, bl.top - 34, "결과 (메뉴판 부분)", CHG, rise(3)))
 o.append(bl.html())
 o.append(tag(1220, bl.top + bl.h + 44, "배열 네 칸이 li 네 개가 됐어요", CHG, 3, 26, lead=False))
-W("loop", o, "앞 장의 세 단계를 반복문에 넣어요. menus는 5강에서 쓴 메뉴 객체 배열이에요. index.html도 여기서 한 번 바꿔요. 손으로 적은 li 세 줄을 지워서 ul을 비워 두고, 뒤에서 쓸 빈 p 태그 count도 미리 넣어요. 오늘의 메뉴 줄은 준비 중으로 적어 둬요. 이 body를 30쪽까지 그대로 써요. for...of로 메뉴를 하나씩 꺼내 m에 담고, li를 만들고, 템플릿 문자열로 이름과 가격을 넣고, ul에 붙여요. 배열이 네 칸이라 li도 네 개가 붙어요. 메뉴가 바뀌면 배열만 고치면 되고, HTML은 손대지 않아요. 5강에서 터미널에 찍던 배열이 이제 화면의 메뉴판이 됐어요." + SHOT + PRET)
+W("loop", o, "앞 장의 세 단계를 반복문에 넣어요. menus는 5강에서 쓴 메뉴 객체 배열이에요. index.html도 여기서 한 번 바꿔요. 손으로 적은 li 세 줄을 지워서 ul을 비워 두고, 뒤에서 쓸 빈 p 태그 count도 미리 넣어요. 오늘의 메뉴 줄은 준비 중으로 적어 둬요. 이 body를 30쪽까지 그대로 써요. 23, 26, 27쪽 그림만 처음 body로 찍었는데, 되돌리지 않고 해도 돼요. for...of로 메뉴를 하나씩 꺼내 m에 담고, li를 만들고, 템플릿 문자열로 이름과 가격을 넣고, ul에 붙여요. 배열이 네 칸이라 li도 네 개가 붙어요. 메뉴가 바뀌면 배열만 고치면 되고, HTML은 손대지 않아요. 5강에서 터미널에 찍던 배열이 이제 화면의 메뉴판이 됐어요." + SHOT + PRET)
 
 o = [sec("soldout")] + head(P4, "if로 품절 메뉴에만 class를 붙여요")
 eso = ed("soldout", "main.js", 96, 200, 1040, fs=24)
@@ -114,7 +114,7 @@ ce = Con(1040, 650, 784, con_rows("ehead"), 22, attrs=rise(1))
 o.append(ce.html())
 o.append(tag(1040, ce.top + ce.h + 46, "고치기: script를 body 맨 끝으로 옮겨요", GR, 3, 28, lead=False))
 o.append(tag(1040, ce.top + ce.h + 100, "찾을 태그를 다 읽은 뒤에 JS가 돌아요", GR, 3, 26, lead=False))
-W("ehead", o, "script 태그를 head 안에 두면 이런 오류가 나요. Cannot set properties of null (setting 'textContent'), null에 textContent를 넣을 수 없다는 뜻이에요. 브라우저는 HTML을 위에서부터 읽다가 script를 만나면 그 자리에서 main.js를 돌려요. 그때는 아직 body를 읽기 전이라 h1이 DOM에 없어요. 그래서 querySelector가 null을 돌려주고, null에 글자를 넣으려다 오류가 나요. script를 body 맨 끝으로 옮기면 위의 태그를 다 읽은 뒤에 돌아요. 다른 곳에서 미리 넣는 방법도 있지만 오늘은 body 맨 끝으로 맞춰요." + CONS + PRET)
+W("ehead", o, "script 태그를 head 안에 두면 이런 오류가 나요. Cannot set properties of null (setting 'textContent'), null에 textContent를 넣을 수 없다는 뜻이에요. 브라우저는 HTML을 위에서부터 읽다가 script를 만나면 그 자리에서 main.js를 돌려요. 그때는 아직 body를 읽기 전이라 h1이 DOM에 없어요. 그래서 querySelector가 null을 돌려주고, null에 글자를 넣으려다 오류가 나요. script를 body 맨 끝으로 옮기면 위의 태그를 다 읽은 뒤에 돌아요. 다른 곳에서 미리 넣는 방법도 있지만 오늘은 body 맨 끝으로 맞춰요. 그림은 처음 body로 찍었어요. 20쪽에서 바꾼 body와 메뉴판 코드로 하면 괄호 안이 reading 'append'로 나와요. 까닭은 같아요." + CONS + PRET)
 
 o = [sec("ehash")] + head(P5, "#을 빼면 today라는 태그를 찾아서 null이에요", RED)
 eh4 = ed("ehash", "main.js", 96, 210, 1100, fs=30)
@@ -153,9 +153,10 @@ eld.marks, eld.mark_order = {li_i: RED}, 2
 o.append(eld.html())
 bd = Browser(1180, 210, 644, shot("edot"), attrs=rise(2))
 o.append(bd.html())
+o.append(tag(96, eld.top + eld.h + 50, '20쪽에서 body를 바꿨으면 21쪽 반복문의 "soldout"에 점을 넣어 봐요. 라떼 줄이 똑같이 안 바뀌어요', GRAY, 2, 26, lead=False, w=1000))
 o.append(tag(1180, bd.top + bd.h + 46, "class 이름이 .soldout이 돼서 CSS가 못 알아봐요", RED, 2, 26, lead=False, w=644))
 o.append(tag(1180, bd.top + bd.h + 140, '고치기: classList.add("soldout")', GR, 3, 28, lead=False, w=644))
-W("edot", o, "CSS에서 .soldout으로 적던 습관대로 점을 넣으면 오류는 안 나지만 모양이 그대로예요. Elements를 보면 class=\".soldout\"처럼 점까지 class 이름이 됐어요. CSS의 .soldout은 이름이 soldout인 class를 고르는 선택자라서 이 li를 못 알아봐요. querySelector는 선택자를 받아서 점을 붙이고, classList는 class 이름을 받아서 점을 안 붙여요. 헷갈리면 Elements에서 class 칸을 확인해요." + ELS + SHOT + PRET)
+W("edot", o, "CSS에서 .soldout으로 적던 습관대로 점을 넣으면 오류는 안 나지만 모양이 그대로예요. Elements를 보면 class=\".soldout\"처럼 점까지 class 이름이 됐어요. CSS의 .soldout은 이름이 soldout인 class를 고르는 선택자라서 이 li를 못 알아봐요. querySelector는 선택자를 받아서 점을 붙이고, classList는 class 이름을 받아서 점을 안 붙여요. 헷갈리면 Elements에서 class 칸을 확인해요. 그림은 처음 body로 찍었어요. 20쪽에서 바꾼 body에는 latte라는 id가 없으니, 21쪽 반복문의 classList.add 안에 점을 넣어 봐요. 라떼 줄의 class가 똑같이 .soldout이 돼요." + ELS + SHOT + PRET)
 
 o = [sec("esrc")] + head(P5, "script 파일 이름이 틀리면 Console에 404가 떠요", RED)
 a = find_line("esrc", "index.html", "<script")
@@ -171,7 +172,7 @@ o.append(tag(96, cs.top + cs.h + 100, "고치기: 파일 목록의 이름과 한
 bsr = Browser(1180, 210, 644, shot("esrc"), attrs=rise(2))
 o.append(bsr.html())
 o.append(tag(1180, bsr.top + bsr.h + 46, "main.js가 아예 안 돌아서 제목도 그대로예요", GRAY, 2, 26, lead=False, w=644))
-W("esrc", o, "main.js를 mian.js로 잘못 적었어요. 브라우저는 127.0.0.1:3000/mian.js를 달라고 했다가 404를 받아요. HTML과 CSS 3강에서 그림 경로가 틀렸을 때 본 그 404예요. main.js는 아예 읽히지 않아서 화면은 HTML 그대로이고, JS 오류도 없어요. 화면이 하나도 안 바뀌면 Console에서 404 줄부터 찾아요. 파일 이름과 폴더 위치를 VS Code 파일 목록과 맞춰 봐요. 개발자 도구를 언제 열었는지에 따라 앞쪽 문구가 달라요. 켜 둔 채 새로고침하면 GET으로 시작하는 줄로 나오는데, 끝에 404 (Not Found)가 붙는 것은 같아요." + " Console 줄은 Chromium이 이 페이지를 열 때 실제로 남긴 기록이에요. Live Preview 서버도 없는 파일에는 404를 돌려줘요." + SHOT + PRET)
+W("esrc", o, "main.js를 mian.js로 잘못 적었어요. 브라우저는 127.0.0.1:3000/mian.js를 달라고 했다가 404를 받아요. HTML과 CSS 3강에서 그림 경로가 틀렸을 때 본 그 404예요. main.js는 아예 읽히지 않아서 화면은 HTML 그대로이고, JS 오류도 없어요. 화면이 하나도 안 바뀌면 Console에서 404 줄부터 찾아요. 파일 이름과 폴더 위치를 VS Code 파일 목록과 맞춰 봐요. 개발자 도구를 언제 열었는지에 따라 앞쪽 문구가 달라요. 켜 둔 채 새로고침하면 GET으로 시작하는 줄로 나오는데, 끝에 404 (Not Found)가 붙는 것은 같아요." + " Console 줄은 Chromium이 이 페이지를 열 때 실제로 남긴 기록이에요. Live Preview 서버도 없는 파일에는 404를 돌려줘요. 그림은 처음 body로 찍었어요. 20쪽에서 바꾼 body로 하면 메뉴판이 빈 채로 남아요." + SHOT + PRET)
 
 # =====================================================================================================================
 # Part 6: real cases
