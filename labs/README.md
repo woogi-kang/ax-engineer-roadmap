@@ -30,7 +30,7 @@ Every module shares the same workflow problem and architecture, branching by rol
 | 06 | `v0.6` | [`06-enterprise-rag/`](./06-enterprise-rag/) | 10 tests | 18-policy Hybrid Search (BM25 + sparse TF-IDF cosine + RRF), pre-retrieval ACL & effective-date filters, conflict-aware grounded abstention |
 | 07 | `v0.7` | [`07-agents-and-mcp/`](./07-agents-and-mcp/) | 9 tests | In-process MCP-compatible JSON-RPC 2.0 read-only harness, Tool Guard (allowlist, loop detection, step/cost budgets), human handoff |
 | 08 | `v0.8` | [`08-hitl-workflows/`](./08-hitl-workflows/) | 9 tests | SQLite Durable HITL engine, idempotency-key (`K1→B-71`) & crash recovery (`IN_PROGRESS` reconciliation), approval queue, optimistic versioning, compensating transactions |
-| 09 | `v0.9` | [`09-enterprise-security/`](./09-enterprise-security/) | 10 tests | AI Gateway: 5-type Korean PII redaction (incl. foreign RRN), prompt-injection blocking, URL-parsed dual-egress boundary, RBAC cache isolation, audit logging |
+| 09 | `v0.9` | [`09-enterprise-security/`](./09-enterprise-security/) | 14 tests | AI Gateway: 5-type Korean PII redaction (incl. foreign RRN), prompt-injection blocking, URL-parsed dual-egress boundary, RBAC cache isolation, audit logging |
 | 10 | `v1.0` | [`10-llmops-operations/`](./10-llmops-operations/) | 9 tests | OTLP/JSON tracing (`resourceSpans`), explicit-denominator SLI/SLO, canary comparison, circuit breaker, automatic rollback & incident memo |
 
 ## Quickstart (Runs in Under 1 Minute — No API Keys or GPU Required)

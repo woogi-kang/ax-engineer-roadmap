@@ -87,9 +87,9 @@ R17 경로에 맞춰 채운 예시는 아래와 같아요. 행과 통제는 가�
 2. `detect_prompt_injection`으로 인젝션 패턴을 찾아요.
 3. 모델 주소와 수집기 주소의 외부 송출을 막아요.
 4. `required_role`이 사용자 역할에 있는지 확인해요.
-5. 역할별 캐시를 확인해요.
+5. 여럿이 같이 봐도 되는 답이면 캐시를 확인해요.
 
-2단계의 `INJECTION_PATTERNS`는 한국어, 영어, 도구 오염 세 묶음의 정규식이에요. 두 층이 하는 일을 비교하면 아래와 같아요.
+2단계의 `INJECTION_PATTERNS`는 한국어, 영어, 도구 호출 유도 세 묶음의 정규식이에요. 두 층이 하는 일을 비교하면 아래와 같아요.
 
 | 항목 | 패턴 필터 | 서버 측 권한 검사 |
 | :--- | :--- | :--- |
@@ -158,7 +158,7 @@ R17 경로에 맞춰 채운 예시는 아래와 같아요. 행과 통제는 가�
 
 ### 읽을 코드와 짚을 위치
 
-- `labs/09-enterprise-security/solution/security_gateway.py`의 `INJECTION_PATTERNS`와 `detect_prompt_injection`: 한국어, 영어, 도구 오염 세 묶음의 정규식이에요. 테스트 `test_prompt_injection_korean_and_english_blocked_with_security_violation`과 `test_tool_poisoning_attempt_blocked_before_answer_fn`이 어떤 문장으로 확인하는지 읽어요.
+- `labs/09-enterprise-security/solution/security_gateway.py`의 `INJECTION_PATTERNS`와 `detect_prompt_injection`: 한국어, 영어, 도구 호출 유도 세 묶음의 정규식이에요. 테스트 `test_prompt_injection_korean_and_english_blocked_with_security_violation`과 `test_tool_call_injection_blocked_before_answer_fn`이 어떤 문장으로 확인하는지 읽어요.
 - 같은 파일의 `EnterpriseSecurityGateway.handle_request`: 인젝션 탐지가 송출 경계와 RBAC(역할 기반 접근 제어) 검사보다 먼저 와요. 탐지되면 바로 `BLOCKED`를 돌려줘서, 감사 로그에는 뒤 단계의 판정이 남지 않아요. 4절의 두 번째 판정 기준을 지키려면 무엇을 바꿔야 할지 적어요.
 - 같은 함수의 RBAC 검사(`req.required_role not in req.user.roles`): 역할 이름만 비교하고 데이터 주인은 보지 않아요. `required_role`을 누가 채우는지도 확인해요.
 - `labs/07-agents-and-mcp/solution/mcp_server.py`의 `MCPServer.handle_request`: `list_returns`와 `get_pickup_status`에서 주문 주인과 `caller_customer_id`가 다르면 `-32003`을 돌려줘요. 문장 필터 없이도 바꿔 쓴 인젝션의 `O-99` 조회가 여기서 막혀요. 테스트 `test_mcp_enforces_customer_ownership_on_order_and_return`이 이 동작을 확인해요.

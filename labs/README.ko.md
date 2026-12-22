@@ -30,7 +30,7 @@
 | 06 | `v0.6` | [`06-enterprise-rag/`](./06-enterprise-rag/) | 10 tests | 18건 사내 규정 Hybrid Search(BM25+희소 TF-IDF 코사인+RRF), Pre-Retrieval ACL·시행일 필터, 충돌 감지 보류 |
 | 07 | `v0.7` | [`07-agents-and-mcp/`](./07-agents-and-mcp/) | 9 tests | 프로세스 내 MCP 호환 JSON-RPC 2.0 읽기 전용 하네스, Tool Guard(Allowlist·루프·스텝/비용 예산), 핸드오프 |
 | 08 | `v0.8` | [`08-hitl-workflows/`](./08-hitl-workflows/) | 9 tests | SQLite Durable HITL 엔진, 멱등 키(`K1→B-71`)·장애 복구(`IN_PROGRESS` 정합성 회복), 승인 큐·낙관적 버전·보상 트랜잭션 |
-| 09 | `v0.9` | [`09-enterprise-security/`](./09-enterprise-security/) | 10 tests | AI Gateway: 한국어 PII 5종(외국인등록번호 포함) 마스킹, 프롬프트 인젝션 차단, URL 파싱 기반 이중 송출 경계, RBAC 캐시 격리, 감사 로그 |
+| 09 | `v0.9` | [`09-enterprise-security/`](./09-enterprise-security/) | 14 tests | AI Gateway: 한국어 PII 5종(외국인등록번호 포함) 마스킹, 프롬프트 인젝션 차단, URL 파싱 기반 이중 송출 경계, RBAC 캐시 격리, 감사 로그 |
 | 10 | `v1.0` | [`10-llmops-operations/`](./10-llmops-operations/) | 9 tests | OTLP/JSON 트레이싱(`resourceSpans`), 분모 명시 SLI/SLO, 카나리 비교, Circuit Breaker·자동 롤백·장애 메모 |
 
 ## 빠른 시작 (외부 패키지·API 키 없이 1분 안에 실행)

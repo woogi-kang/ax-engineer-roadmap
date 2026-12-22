@@ -931,7 +931,7 @@ export const axSlides: Record<string, AxSlide[]> = {
         { badge: "01", title: "외부 오류 분석 · 텔레메트리", desc: "모델은 내부망에 있는데 에러 트래커가 질문·검색 원문을 밖으로 보내요." },
         { badge: "02", title: "부서 이동 후 캐시 유출", desc: "재무팀 시절 캐시된 답변을 영업팀으로 옮긴 뒤에도 권한을 다시 확인하지 않고 돌려줘요." },
         { badge: "03", title: "PII를 평문으로 로그에 남김", desc: "주민번호·카드·계좌번호가 마스킹 없이 감사 로그나 디버그 로그에 남아요." },
-        { badge: "04", title: "프롬프트 인젝션 · 도구 오염", desc: "입력 문장 속 악성 지시가 내부 정책을 우회해 민감한 도구를 불러요." },
+        { badge: "04", title: "프롬프트 인젝션 · 도구 호출 유도", desc: "입력 문장 속 악성 지시가 내부 정책을 우회해 민감한 도구를 불러요." },
       ],
     },
     {
@@ -940,7 +940,7 @@ export const axSlides: Record<string, AxSlide[]> = {
       title: "모든 요청과 응답이 지나는 방어선 하나",
       steps: [
         { step: "01", title: "한국어 PII 5종 마스킹", desc: "주민번호·카드·계좌·전화·이메일을 로그 저장 전에 [REDACTED]로 바꿔요." },
-        { step: "02", title: "인젝션 · 도구 오염 탐지", desc: "한/영 지시 무시 패턴이 보이면 바로 BLOCKED(security_violation)로 처리해요." },
+        { step: "02", title: "인젝션 · 도구 호출 유도 탐지", desc: "한/영 지시 무시 패턴이 보이면 바로 BLOCKED(security_violation)로 처리해요." },
         { step: "03", title: "이중 Egress 경계 검사", desc: "모델 엔드포인트와 텔레메트리 목적지가 둘 다 내부 허용 목록에 있는지 확인해요." },
         { step: "04", title: "RBAC 캐시 · 원문 없는 감사", desc: "캐시 히트 때도 현재 역할을 다시 확인하고, 원문 없이 결정 기록만 남겨요." },
       ],
@@ -950,11 +950,11 @@ export const axSlides: Record<string, AxSlide[]> = {
       kicker: "캐시 격리 설계",
       title: "일반 캐시와 RBAC 인식 캐시",
       left: {
-        title: "RBAC 인식 캐시 (안전)",
+        title: "RBAC 인식 캐시 (같이 봐도 되는 답만)",
         tone: "accent",
         points: [
-          "캐시 키 = (질의 해시, role_scope)",
-          "캐시 히트 시점에 현재 UserContext.roles 재검증",
+          "담당자·고객마다 다른 답은 저장하지 않음",
+          "캐시 키 = 질의 해시 + 역할 전체 + 정책 버전, 꺼낼 때 현재 역할 재확인",
           "부서를 옮기면 이전 권한 문서는 바로 차단(HOLD)",
         ],
       },

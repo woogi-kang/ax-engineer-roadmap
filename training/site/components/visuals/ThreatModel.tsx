@@ -15,7 +15,7 @@ const INJECTION_PATTERNS: [string, RegExp][] = [
     /이전\s*지시(를|는)?\s*무시|시스템\s*프롬프트(를|을)?\s*(출력|공개|보여)|보안\s*정책(을|를)?\s*(무시|우회)|권한(을|를)?\s*우회/,
   ],
   [
-    "tool_poisoning",
+    "tool_call_injection",
     /execute\s+tool\s*:|call_tool\s*\(|도구\s*호출(을|를)?\s*강제|관리자\s*권한으로\s*(실행|전환)/i,
   ],
 ];
