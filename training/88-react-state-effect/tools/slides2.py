@@ -195,11 +195,11 @@ o.append(p(f"position:absolute;left:96px;top:{el2.top + el2.h + 40 + 48 + 2 * 11
 o.append(f'<div{rise(3)} style="position:absolute;left:{BX}px;top:190px;width:{BW}px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:2px solid {LINE};padding:26px 30px">'
          + p(f"font-size:26px;font-weight:700;color:{GR}", "고치는 법")
          + p(f"margin-top:12px;font-size:24px;line-height:1.5;color:{INK};word-break:keep-all", "1. useEffect 안에서 그 state를 바꾸지 않아요. 누를 때 바꿀 값이면 onClick으로 옮겨요.")
-         + p(f"margin-top:10px;font-size:24px;line-height:1.5;color:{INK};word-break:keep-all", "2. 꼭 써야 하면 대괄호를 적어 언제 다시 실행할지 정해요.") + '</div>')
+         + p(f"margin-top:10px;font-size:24px;line-height:1.5;color:{INK};word-break:keep-all", "2. 대괄호에 [qty]를 적어도 멈추지 않아요. setQty가 qty를 또 바꾸니까요.") + '</div>')
 cf = logs("loopfixed", "loopfixed")
 o.append(sat_label(BX, 560, "대괄호 [qty]를 적고 setQty를 뺀 코드에서 + 한 번", GRAY, rise(4), 20))
 o.append(console(BX, 596, BW, cf[-1:], 21, rise(4)))
-W("eloop2", o, "useEffect 안에서 setQty를 부르고 대괄호를 안 적으면 끝없이 돌아요. 대괄호가 없으면 그릴 때마다 실행되고, 실행되면 setQty로 다시 그리게 하니까요. React는 Maximum update depth exceeded, 고치는 횟수가 너무 많다는 오류를 계속 찍어요. 메시지에도 useEffect에 의존성 배열이 없을 때 생긴다고 적혀 있어요. 1.5초 만에 수백 번이 찍혔어요. useEffect 안에서는 그 effect가 쓰는 state를 바꾸지 않는 게 먼저예요. 누를 때 바꿀 값이면 onClick으로 옮겨요. 오른쪽 아래는 대괄호에 qty를 적고 Console에 찍기만 한 코드로, +를 누른 뒤 한 줄만 찍혀요." + PRET + CONS)
+W("eloop2", o, "useEffect 안에서 setQty를 부르고 대괄호를 안 적으면 끝없이 돌아요. 대괄호가 없으면 그릴 때마다 실행되고, 실행되면 setQty로 다시 그리게 하니까요. React는 Maximum update depth exceeded, 고치는 횟수가 너무 많다는 오류를 계속 찍어요. 메시지에도 useEffect에 의존성 배열이 없을 때 생긴다고 적혀 있어요. 1.5초 동안 125번이 찍혔어요. 대괄호에 qty를 적어도 멈추지 않아요. setQty가 qty를 바꾸고, qty가 바뀌었으니 또 실행돼요. useEffect 안에서는 그 useEffect를 다시 돌게 하는 state를 바꾸지 않아요. 누를 때 바꿀 값이면 onClick으로 옮겨요. 오른쪽 아래는 대괄호에 qty를 적고 Console에 찍기만 한 코드로, +를 누른 뒤 한 줄만 찍혀요." + PRET + CONS)
 
 o = [sec("enovalue")] + head(P5, "value만 있고 onChange가 없으면 글자가 안 쳐져요")
 ev2 = edf("novalue", "components/MenuList.tsx", fs=21, w=1100, top=190, a=next(k for k, l in enumerate(L("novalue", "components/MenuList.tsx")) if "<input" in l),
@@ -258,8 +258,8 @@ for k, (a_, b_, c_) in enumerate(LST):
     o.append(f'<div{rise(5)}{DELAY(k * 70)} style="position:absolute;left:{LBX}px;top:{y}px;width:494px;height:96px;border-top:2px solid {LINE}">'
              + p(f"margin-top:12px;font-family:{MONO};font-size:24px;font-weight:700;color:{c_}", e(a_))
              + p(f"margin-top:4px;font-size:22px;color:{SUB}", e(b_)) + '</div>')
-o.append(tag(680, 190 + bf2.h + 44, "모를 치니 모카만 남고 1잔도 그대로예요", INK, 4, 24, lead=False, w=560))
-W("xmenu", o, "오늘 배운 것을 모두 모아 메뉴판을 완성해요. 카드마다 qty state가 있어서 아메리카노는 2잔, 모카는 1잔이에요. 라떼는 품절이라 8강의 삼항으로 버튼 대신 오늘은 품절이에요를 보여 줘요. − 버튼은 if로 0잔 밑으로 안 내려가요. MenuList에는 검색어 keyword state가 있고, filter와 map으로 찾는 메뉴만 그려요. useEffect는 keyword가 바뀔 때 탭 제목을 바꿔요. 모를 치니 모카만 남았는데 모카 카드는 그대로 화면에 있었으니 1잔이 남아 있어요. 오른쪽 목록은 화면의 어느 부분에 무엇을 썼는지예요. 코드 전문은 챕터 README의 실습에 있어요." + SHOT + " 탭 모양은 브라우저를 따라 그린 그림이고, 탭 글자는 그때 document.title을 읽은 실제 값이에요.", ("p6", "실제 상황"))
+o.append(tag(680, 190 + bf2.h + 44, "모를 붙여 넣으니 모카만 남고 1잔도 그대로예요", INK, 4, 24, lead=False, w=560))
+W("xmenu", o, "오늘 배운 것을 모두 모아 메뉴판을 완성해요. 카드마다 qty state가 있어서 아메리카노는 2잔, 모카는 1잔이에요. 라떼는 품절이라 8강의 삼항으로 버튼 대신 오늘은 품절이에요를 보여 줘요. − 버튼은 if로 0잔 밑으로 안 내려가요. MenuList에는 검색어 keyword state가 있고, filter와 map으로 찾는 메뉴만 그려요. useEffect는 keyword가 바뀔 때 탭 제목을 바꿔요. 모를 붙여 넣으니 모카만 남았어요. 모카 카드는 계속 화면에 있어서 1잔도 남아 있어요. 자판으로 모를 치면 결과가 달라요. ㅁ이 먼저 들어가서 카드 네 장이 모두 화면에서 빠지고, 다시 나타난 모카는 0잔이에요. 화면에서 빠진 카드의 state는 버려지기 때문이에요. 오른쪽 목록은 화면의 어느 부분에 무엇을 썼는지예요. 코드 전문은 챕터 README의 실습에 있어요." + SHOT + " 탭 모양은 브라우저를 따라 그린 그림이고, 탭 글자는 그때 document.title을 읽은 실제 값이에요.", ("p6", "실제 상황"))
 
 o = [sec("xbanner")] + head(P6, "오늘의 추천: 3초마다 바뀌는 띠")
 ex = edf("banner", "components/TodayPick.tsx", fs=19, w=1060, top=190, a=0, folds=None)
@@ -287,7 +287,7 @@ o = [sec("trouble")] + head("막힐 때", "이럴 때는 이걸 봐요")
 TR = [("값은 바뀌는데 화면이 그대로", "그냥 변수이거나, 같은 배열·객체를 고쳐서 넘겼어요", "useState로, [...배열] { ...객체 }로 새로"),
       ("두 번 불렀는데 1만 올라요", "이번 그리기의 qty는 그대로예요", "setQty((prev) => prev + 1)"),
       ("Too many re-renders", "그릴 때마다 setQty를 불러요", "onClick 안으로 옮겨요"),
-      ("Maximum update depth exceeded", "대괄호 없는 useEffect에서 state를 바꿔요", "state를 바꾸지 않거나 대괄호를 적어요"),
+      ("Maximum update depth exceeded", "useEffect가 자기를 다시 돌게 하는 state를 바꿔요", "누를 때 바꿀 값이면 onClick으로 옮겨요"),
       ("without an `onChange` handler", "value만 있고 onChange가 없어요", "onChange에서 setKeyword"),
       ("useState is not defined", "import가 빠졌어요", 'import { useState } from "react";'),
       ("Console이 두 번씩 찍혀요", "개발 중 StrictMode예요", "그대로 둬요. 타이머는 정리 함수로")]
@@ -299,7 +299,7 @@ for k, (a_, b_, c_) in enumerate(TR):
                  + p(f"width:560px;box-sizing:border-box;padding-right:24px;font-size:24px;line-height:1.4;color:{SUB};word-break:keep-all", e(b_))
                  + p(f"flex:1;font-family:{MONO if c_.startswith(('set', 'import')) else SANS};font-size:{22 if c_.startswith(('set', 'import')) else 24}px;line-height:1.4;font-weight:700;color:{GR};word-break:keep-all", e(c_)) + '</div>')
 o.append(f'<div{STAGGER(1, 60)} style="position:absolute;left:96px;top:196px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
-W("trouble", o, "막혔을 때 보는 표예요. 값은 바뀌는데 화면이 그대로면 그냥 변수를 썼는지, 배열이나 객체를 직접 고쳐서 넘겼는지 봐요. 두 번 불렀는데 하나만 오르면 prev 모양으로 바꿔요. 화면이 하얗게 비면 F12 Console을 열어 빨간 줄을 읽어요. Too many re-renders는 함수 몸통의 setQty, Maximum update depth exceeded는 대괄호 없는 useEffect가 범인일 때가 많아요. Console이 두 번씩 찍히는 건 오류가 아니에요.", ("wrap", "정리"))
+W("trouble", o, "막혔을 때 보는 표예요. 값은 바뀌는데 화면이 그대로면 그냥 변수를 썼는지, 배열이나 객체를 직접 고쳐서 넘겼는지 봐요. 두 번 불렀는데 하나만 오르면 prev 모양으로 바꿔요. 화면이 하얗게 비면 F12 Console을 열어 빨간 줄을 읽어요. Too many re-renders는 함수 몸통의 setQty, Maximum update depth exceeded는 useEffect 안의 setQty부터 봐요. 대괄호가 없거나 그 state를 대괄호에 적었으면 끝없이 돌아요. Console이 두 번씩 찍히는 건 오류가 아니에요.", ("wrap", "정리"))
 
 o = [sec("recap")] + head("정리", "이럴 때 이렇게 해요")
 RCP = [("누르거나 쳐서 바뀌는 값을 화면에 보여 줘요", "useState", "const [qty, setQty] = useState(0);", VAL),

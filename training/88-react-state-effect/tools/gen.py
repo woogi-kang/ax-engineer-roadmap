@@ -96,7 +96,8 @@ def logs(state, shot, keep=None):
             continue
         kind = "error" if c["type"] in ("error", "pageerror") else "info"
         if c["type"] == "pageerror":
-            t = "Uncaught Error: " + t
+            # Playwright의 pageerror 글에는 오류 종류가 빠져 있어요. 없는 이름을 부른 오류만 ReferenceError예요.
+            t = ("Uncaught ReferenceError: " if t.endswith("is not defined") else "Uncaught Error: ") + t
         rows.append((kind, t, ""))
     return rows
 

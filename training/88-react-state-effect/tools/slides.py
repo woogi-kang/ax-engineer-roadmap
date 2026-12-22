@@ -192,7 +192,7 @@ o.append(f'<div{rise(3)}>' + brd.html() + '</div>')
 o.append(box(3, *brd.rect(qty_span("render", "render1"), 4), GR, 4, 8))
 o.append(tag(660, 700, "라떼, 모카, 녹차는 다시 불리지 않아요", GR, 4, 28, lead=False, w=420))
 o.append(tag(660, 830, "같은 줄이 두 번씩 찍히는 까닭은 4파트에서 봐요", GRAY, 5, 24, lead=False, w=420))
-W("render", o, "setQty를 부르면 어느 함수가 다시 불리는지 Console로 확인해 봐요. MenuCard 맨 위에 console.log를 넣어 함수가 불릴 때마다 메뉴 이름과 qty를 찍어요. 처음 열면 카드 네 장을 그리느라 네 메뉴가 모두 찍혀요. 아메리카노 카드의 +를 한 번 누르면 아메리카노 1만 찍혀요. state가 바뀐 컴포넌트만 다시 불린다는 뜻이에요. 같은 줄이 두 번씩 찍히는 건 개발할 때만 React가 일부러 두 번 불러 보기 때문이에요. 4파트에서 자세히 봐요." + PRET + CONS)
+W("render", o, "setQty를 부르면 어느 함수가 다시 불리는지 Console로 확인해 봐요. MenuCard 맨 위에 console.log를 넣어 함수가 불릴 때마다 메뉴 이름과 qty를 찍어요. 처음 열면 카드 네 장을 그리느라 네 메뉴가 모두 찍혀요. 아메리카노 카드의 +를 한 번 누르면 아메리카노 1만 찍혀요. qty는 그 카드의 state라서 그 카드의 함수만 다시 불렸어요. state를 가진 컴포넌트가 다시 불리면 그 안에서 그리는 자식도 따라 불려요. 여기서는 카드 안에 자식이 없어서 카드 하나로 끝났어요. 19쪽의 검색어는 MenuList의 state라서, 검색어가 바뀌면 MenuList와 그 안의 카드가 같이 불려요. 같은 줄이 두 번씩 찍히는 건 개발할 때만 React가 일부러 두 번 불러 보기 때문이에요. 4파트에서 자세히 봐요." + PRET + CONS)
 
 # every card keeps its own
 o = [sec("each")] + head(P2, "카드마다 자기 qty를 따로 가져요")
@@ -334,8 +334,8 @@ W("object", o, "객체 state도 배열과 같아요. 라떼의 크기와 샷을 
 
 # compare with 75 and variables
 o = [sec("vs75")] + head(P2, "자바스크립트 9강에서는 화면을 직접 고쳤고, React에서는 state만 바꿔요")
-VX = [("75 · DOM", "count = count + 1;\ncountEl.textContent = `${count}잔`;", "값을 바꾸고 화면도 내가 직접 고쳐요", GRAY),
-      ("88 · React", "setQty(qty + 1);", "값만 바꾸면 화면은 React가 다시 그려요", RC)]
+VX = [("자바스크립트 9강", "count = count + 1;\ncountEl.textContent = `${count}잔`;", "값을 바꾸고 화면도 내가 직접 고쳐요", GRAY),
+      ("React 9강", "setQty(qty + 1);", "값만 바꾸면 화면은 React가 다시 그려요", RC)]
 for k, (h_, c_, s_, cc) in enumerate(VX):
     y = 210 + k * 250
     o.append(p(f"position:absolute;left:96px;top:{y + 40}px;width:260px;font-size:32px;font-weight:700;color:{cc}", e(h_), rise(1 + k)))

@@ -38,7 +38,7 @@
 | --- | --- | --- |
 | 들어가기 | 1~2 | 표지, 순서 |
 | 1 · 왜 state가 필요할까요 | 3~6 | 변수를 올려도 0잔 그대로인 카드, 함수를 다시 불러 그리는 큰 그림, 가장 작은 `useState`, hook이란 |
-| 2 · useState 하나씩 | 7~17 | 두 칸 읽기, 누른 카드만 다시 불리기, 카드마다 따로인 qty, setQty 다음 줄의 옛값, 두 번 불러도 1, `prev`, `push`와 펼치기, `useState<string[]>`, 객체 state, 자바스크립트 9강과 비교 |
+| 2 · useState 하나씩 | 7~17 | 두 칸 읽기, +를 누른 카드만 다시 불리기, 카드마다 따로인 qty, setQty 다음 줄의 옛값, 두 번 불러도 1, `prev`, `push`와 펼치기, `useState<string[]>`, 객체 state, 자바스크립트 9강과 비교 |
 | 3 · 입력창과 state | 18~19 | `value`와 `onChange`, 친 글자로 메뉴 거르기 |
 | 4 · useEffect | 20~25 | 그린 다음에 할 일, `useEffect(할 일, [언제])`와 탭 제목, 대괄호 세 가지, StrictMode의 두 번 실행, 정리하지 않은 타이머, 정리 함수 |
 | 5 · 오류와 함정 | 26~30 | -2잔과 `if`, `Too many re-renders`, `Maximum update depth exceeded`, `onChange` 없는 `value`, `useState is not defined` |
@@ -52,12 +52,42 @@
                          (qty는 React가 기억해 둔 1)
 ```
 
-- React는 컴포넌트 함수를 불러 돌려받은 JSX로 화면을 그려요. `let qty = 0`을 바꿔도 React는 몰라서 다시 그리지 않고, 다시 불러도 첫 줄에서 0으로 돌아가요.
-- `useState(처음 값)`은 `[지금 값, 바꾸는 함수]` 두 칸을 돌려줘요. 바꾸는 함수를 부르면 React가 값을 바꿔 두고 그 컴포넌트를 다시 불러요. state가 바뀐 컴포넌트만 다시 불리고, 카드마다 state 칸이 따로 있어요.
-- `setQty`는 지금 `qty` 변수를 바꾸지 않아요. 바뀐 값은 다음에 그릴 때 받아요. 그래서 바로 다음 줄의 `qty`는 옛값이고, `setQty(qty + 1)`을 두 번 적어도 1만 올라요. 앞의 결과에 이어서 바꿀 때는 `setQty((prev) => prev + 1)`로 적어요.
-- 배열과 객체 state는 원래 것을 고쳐서 넘기면 React가 같은 것으로 보고 다시 그리지 않아요. 자바스크립트 11강의 펼치기로 새 배열, 새 객체를 만들어 넘겨요.
-- 입력창은 `value={keyword}`로 state를 보여 주고, `onChange`에서 `setKeyword(e.target.value)`로 바꿔요. 둘은 늘 같이 적어요.
-- `useEffect(() => { 할 일 }, [값])`은 화면을 그린 다음에 할 일을 맡아요. 대괄호에 적은 값이 바뀌었을 때만 다시 실행해요.
+### 변수를 올렸는데 왜 화면은 0잔일까요?
+
+`let qty = 0;`을 만들고 버튼에서 `qty = qty + 1`을 하면, Console에는 1, 2, 3이 찍히는데 카드는 계속 0잔이에요. React는 컴포넌트 함수를 불러 돌려받은 JSX로 화면을 그려요. 변수만 바꾸면 React가 몰라서 함수를 다시 부르지 않아요. 다시 부른다고 해도 첫 줄에서 0으로 돌아가요.
+
+`const [qty, setQty] = useState(0);`은 `[지금 값, 바꾸는 함수]` 두 칸을 돌려줘요. `setQty`를 부르면 React가 새 값을 기억해 두고 함수를 다시 불러요. 괄호 안의 `0`은 맨 처음에만 써요. `use`로 시작하는 이런 함수를 hook이라고 부르고, `if`나 `for` 안이 아니라 컴포넌트 함수 맨 위에 적어요.
+
+### 버튼을 한 번 눌렀는데 왜 한 잔만 늘까요?
+
+두 잔씩 올리려고 `setQty(qty + 1);`을 두 줄 적었어요. 0잔에서 한 번 누르면 2잔이 아니라 1잔이에요. `setQty`는 지금 `qty`를 고치지 않고, 다음에 그릴 때 쓸 값을 부탁만 해요. 이번 클릭이 끝날 때까지 `qty`는 0이라서 두 줄 모두 "1로 바꿔 주세요"가 돼요. 바로 다음 줄에서 `console.log(qty)`를 해도 0이 찍혀요.
+
+앞의 결과에 이어서 바꾸려면 값 대신 함수를 넘겨요. `setQty((prev) => prev + 1);`을 두 줄 적으면 첫 번째가 0을 받아 1을, 두 번째가 그 1을 받아 2를 돌려줘요. 3잔에서 시작하면 두 방식은 각각 몇 잔이 될까요? 먼저 예상하고 '직접 해 보기'의 1번 장면에서 맞춰 보세요.
+
+### 어느 함수가 다시 불릴까요?
+
+state가 바뀌면 그 state를 가진 컴포넌트가 다시 불리고, 그 안에서 그리는 자식 컴포넌트도 따라 불려요.
+
+| 바꾼 것 | state가 있는 곳 | 다시 불리는 함수 |
+| --- | --- | --- |
+| 모카 카드의 + | 모카 카드의 `qty` | 모카 카드의 `MenuCard` 하나 |
+| 검색창의 글자 | `MenuList`의 `keyword` | `MenuList`와 그 안에 보이는 `MenuCard` 모두 |
+
+카드 네 장은 같은 함수로 그리지만 `qty`는 카드마다 따로 있어요. React는 카드가 화면에 있는 동안만 그 카드의 `qty`를 기억해요. 검색으로 카드가 화면에서 빠지면 수량도 버려지고, 다시 나타난 카드는 0잔에서 시작해요. '직접 해 보기'의 2번 장면에서 볼 수 있어요.
+
+### 배열에 넣었는데 왜 화면이 그대로일까요?
+
+`orders.push("라떼"); setOrders(orders);`라고 적으면 화면이 안 바뀌어요. 넘긴 배열이 아까 그 배열이라서, React는 바뀐 것이 없다고 보고 다시 그리지 않아요. 자바스크립트 11강의 펼치기로 새 배열을 만들어 `setOrders([...orders, "라떼"]);`처럼 넘겨요. 객체도 `setOption({ ...option, size: "L" });`처럼 새로 만들어요.
+
+### 입력창에 친 글자는 어디에 있을까요?
+
+`value={keyword}`를 적은 칸에는 친 글자가 아니라 state의 값이 보여요. 그래서 `onChange`를 빼면 아무리 쳐도 칸이 그대로예요. `onChange`에서 `setKeyword(e.target.value)`를 불러야 글자가 state에 담기고, `MenuList`가 다시 불리면서 칸과 목록이 같이 바뀌어요. 거른 목록 `shown`은 `keyword`로 그때그때 계산할 수 있어서 state로 따로 두지 않아요.
+
+### 탭 제목이나 타이머는 어디에 적을까요?
+
+컴포넌트 함수는 그릴 때마다 다시 불려요. 함수 몸통에 `setInterval`을 적으면 그릴 때마다 타이머가 하나씩 늘어요. `document.title`을 바꾸거나 타이머를 켜는 일은 `useEffect(() => { 할 일 }, [값])`에 맡기고, 언제 실행할지 대괄호로 정해요.
+
+React는 화면의 HTML을 고친 다음에 `useEffect`를 실행해요. 자료에서 "그린 다음"이라고 하면 이 뜻이에요. 바뀐 화면이 눈에 보이기 전에 실행될 때도 있고, 보인 뒤에 실행될 때도 있어요. `모`를 붙여 넣으면 목록이 먼저 바뀌고 탭 제목이 나중에 바뀌어요. '직접 해 보기'의 3번 장면이 이 순서예요.
 
 | 대괄호 | 실행되는 때 |
 | --- | --- |
@@ -65,8 +95,11 @@
 | `[]` | 처음 한 번 |
 | `[qty]` | 처음, 그리고 `qty`가 바뀔 때 |
 
-- `useEffect`에서 함수를 돌려주면 정리 함수가 돼요. 다시 실행하기 직전과 화면에서 사라질 때 불려서, `setInterval`로 켠 타이머를 `clearInterval`로 꺼요.
-- `npm run dev`로 개발할 때는 `main.tsx`의 `<StrictMode>`가 컴포넌트와 `useEffect`를 처음에 한 번 더 실행해 봐요. Console이 두 번씩 찍혀도 지우지 않아요. 정리 함수를 빠뜨리면 이때 드러나요.
+`useEffect` 안에서 `setQty(qty + 1)`처럼 자기를 다시 돌게 하는 state를 바꾸면 끝없이 돌아요. 대괄호에 `[qty]`를 적어도 똑같아요. 누를 때 바꿀 값이면 `useEffect`가 아니라 `onClick`에서 바꿔요.
+
+### 타이머가 왜 1초에 2씩 올라갈까요?
+
+`npm run dev`로 개발할 때는 `main.tsx`의 `<StrictMode>`가 컴포넌트 함수를 그릴 때마다 두 번 부르고, `useEffect`를 처음에 한 번 더 실행해요. 타이머를 끄는 코드가 없으면 두 개가 같이 돌아서 1초에 2씩 올라가요. `useEffect`에서 함수를 돌려주면 정리 함수가 돼요. 다시 실행하기 직전과 화면에서 사라질 때 불리니, 여기서 `clearInterval`로 타이머를 꺼요. Console이 두 번씩 찍히는 것은 정상이라 `<StrictMode>`는 지우지 않아요.
 
 ## 실습
 
@@ -195,9 +228,20 @@ export default MenuList;
 
 검색창에 `모`를 치면 모카 카드만 남고 탭 제목이 `모 찾는 중 - 우리 카페`로 바뀌어요. 칸을 비우면 네 메뉴가 다시 보이고 탭 제목은 `우리 카페`예요.
 
+이번에는 아메리카노를 2잔, 모카를 1잔으로 만든 다음 자판으로 `모`를 쳤다가 지워 보세요. 두 카드는 몇 잔으로 보일까요? 먼저 예상하고 눌러 봐요.
+
+<details>
+<summary>결과와 까닭 보기</summary>
+
+둘 다 0잔이에요. 코드를 잘못 적은 것이 아니에요. `모`를 치면 `ㅁ`이 먼저 들어가는데, 낱글자 `ㅁ`이 이름에 든 메뉴는 없어서 카드 네 장이 모두 화면에서 빠져요. 화면에서 빠진 카드의 `qty`는 버려지고, 다시 나타난 카드는 0잔에서 시작해요. `모`를 붙여 넣으면 모카는 계속 화면에 있어서 1잔이 남아요.
+
+검색해도 수량이 남게 하려면 수량을 카드가 아니라 부모가 가지고 있어야 해요. state를 부모에 두는 방법은 10강에서 배워요.
+
+</details>
+
 ### 4. 정리 함수가 있는 타이머 (덤)
 
-`src/components/WaitTimer.tsx`를 만들고 `App.tsx`의 `<main>` 안에 `<WaitTimer />`를 넣어 보세요(맨 위에 `import WaitTimer from "./components/WaitTimer";`). 1초에 1씩 올라가요. 정리 함수(`return () => { ... }`)를 지우고 저장하면 1초에 2씩 올라가는 것도 확인해 봐요.
+`src/components/WaitTimer.tsx`를 만들고 `App.tsx`의 `<main>` 안에 `<WaitTimer />`를 넣어 보세요(맨 위에 `import WaitTimer from "./components/WaitTimer";`). 1초에 1씩 올라가요. 이제 정리 함수(`return () => { ... }`)를 지우고 저장한 다음 페이지를 새로 고침해 보세요. 1초에 2씩 올라가요. 저장만 하면 타이머가 하나만 다시 켜져서 그대로 1씩 올라가니, 꼭 새로 고침해요. 정리 함수를 되돌려 놓은 다음에도 새로 고침해야 1씩으로 돌아와요.
 
 ```tsx
 import { useEffect, useState } from "react";
@@ -250,11 +294,12 @@ export default WaitTimer;
 | 두 번 불렀는데 1만 올라요 | 이번 클릭 동안 `qty`는 옛값 그대로예요 | `setQty((prev) => prev + 1)` |
 | `Type 'string' is not assignable to type 'never'.` | 빈 배열 `useState([])`라서 무엇을 담을지 몰라요 | `useState<string[]>([])` |
 | `Too many re-renders. React limits the number of renders to prevent an infinite loop.` | 함수 몸통에서 `setQty`를 불러 그릴 때마다 또 바꿔요 | 버튼의 `onClick` 안으로 옮겨요 |
-| `Maximum update depth exceeded.` | 대괄호 없는 `useEffect`에서 state를 바꿔요 | `useEffect` 안에서 그 state를 바꾸지 않거나 대괄호를 적어요 |
+| `Maximum update depth exceeded.` | `useEffect`가 자기를 다시 돌게 하는 state를 바꿔요. 대괄호가 없을 때도, 그 state를 대괄호에 적었을 때도 끝없이 돌아요 | 누를 때 바꿀 값이면 `onClick`으로 옮겨요 |
+| 검색했다 지우면 수량이 0잔이에요 | 카드가 화면에서 빠질 때 그 카드의 state도 버려져요 | 오류가 아니에요. 수량을 부모에 두는 방법은 10강에서 배워요 |
 | `You provided a `value` prop to a form field without an `onChange` handler.` | `value`만 있고 `onChange`가 없어서 글자가 안 쳐져요 | `onChange={(e) => setKeyword(e.target.value)}`를 같이 적어요 |
 | `useState is not defined`, `Cannot find name 'useState'.` | 맨 위 `import` 줄이 빠졌어요 | `import { useState } from "react";` |
 | Console이 두 번씩 찍혀요 | 개발 중 `<StrictMode>`가 한 번 더 실행해 봐요 | 그대로 둬요. 타이머는 정리 함수로 꺼요 |
-| 타이머가 1초에 2씩 올라요 | 정리 함수가 없어서 StrictMode가 켠 타이머 두 개가 같이 돌아요 | `return () => { clearInterval(id); };` |
+| 타이머가 1초에 2씩 올라요 | 정리 함수가 없어서 StrictMode가 켠 타이머 두 개가 같이 돌아요 | `return () => { clearInterval(id); };`를 적고 페이지를 새로 고침해요 |
 
 ## 강사용
 
