@@ -34,7 +34,8 @@ export function lessonFiles(dir: string) {
 
 /** 레포 안 경로(README가 있는 폴더 기준)를 사이트 주소로 바꿔요. */
 export function mapRepoLink(fromDir: string, href: string): string {
-  if (/^([a-z]+:|#|\/\/)/i.test(href)) return href;
+  // "/"로 시작하면 이미 사이트 주소예요(예: 미니 프로젝트 그림 /projects/...)
+  if (/^([a-z]+:|#|\/)/i.test(href)) return href;
   const [p, hash = ""] = href.split("#");
   const h = hash ? `#${hash}` : "";
   if (!p) return h;
