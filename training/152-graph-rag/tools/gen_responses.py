@@ -18,6 +18,7 @@ SRC = HERE.parent / "src"
 OUT = HERE / "out"
 OUT.mkdir(exist_ok=True)
 
+# 규칙 두 개가 한 줄에 있어요. 152-06은 이 줄을 통째로 뺀 결과예요.
 STRICT = "[사실]에 없는 말(안전하다, 괜찮다 같은 판단)은 쓰지 않아요. 표나 꾸밈 없이 세 문장 안으로 써요.\n"
 
 
@@ -38,7 +39,14 @@ save("152-01", run(SRC, ["docker", "exec", "-i", "graph", "cypher-shell", "-u", 
 save("152-02", run(SRC, [sys.executable, "extract.py"]))
 save("152-03", run(SRC, [sys.executable, "load.py"]))
 save("152-04", run(SRC, [sys.executable, "graph_ask.py"]))
-save("152-05", run(SRC, [sys.executable, "graph_rag.py"]))
+answers = run(SRC, [sys.executable, "graph_rag.py"]).split("\n\n질문: ")
+for case_id, text in zip(("152-05", "152-15", "152-16"), answers):   # 우유, 견과류, 새우 질문
+    save(case_id, text if text.startswith("질문: ") else "질문: " + text)
+save("152-14", run(SRC, [sys.executable, "many_cards.py"]))   # 모델과 데이터베이스는 쓰지 않아요
+hops = (SRC / "hops.cypher").read_text(encoding="utf-8")
+save("152-17", run(SRC, ["docker", "exec", "-i", "graph", "cypher-shell", "-u", "neo4j", "-p", "cafe12345"], hops))
+run(SRC, ["docker", "exec", "graph", "cypher-shell", "-u", "neo4j", "-p", "cafe12345",
+          "MATCH (n) WHERE n.name IN ['초코 케이크', '초콜릿 크림', '생크림'] DETACH DELETE n"])
 
 work = Path(tempfile.mkdtemp())
 try:
@@ -48,6 +56,7 @@ try:
     assert STRICT in code
     (work / "graph_rag.py").write_text(code.replace(STRICT, ""), encoding="utf-8")
     loose = run(work, [sys.executable, "graph_rag.py"])
+    loose = loose.split("\n\n질문: ")[0]   # 우유 질문만
     save("152-06", loose[loose.index("== 그래프 RAG =="):])
 finally:
     shutil.rmtree(work)
