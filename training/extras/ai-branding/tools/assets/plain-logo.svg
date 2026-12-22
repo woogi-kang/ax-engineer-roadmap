@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 583 200" width="583" height="200" role="img" aria-label="모임콕">
+  <title>모임콕</title>
+  <!-- 심벌: 세 사람이 모인 핀 -->
+  <g transform="translate(20 20)">
+    <path d="M70 156C55 138 14 108 14 66a56 56 0 1 1 112 0c0 42-41 72-56 90z" fill="#FF5A47"/>
+    <g fill="#FFFFFF">
+      <circle cx="70" cy="44" r="15"/>
+      <circle cx="51" cy="78" r="15"/>
+      <circle cx="89" cy="78" r="15"/>
+    </g>
+  </g>
+  <!-- 글자: 폰트 없이 선으로 그림 -->
+  <g fill="none" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(200 40)" stroke="#24213A">
+      <path d="M18 12H82V54H18Z M50 76V100 M8 100H92"/>
+    </g>
+    <g transform="translate(325 40)" stroke="#24213A">
+      <circle cx="33" cy="34" r="23"/>
+      <path d="M82 10V62 M20 76H82V110H20Z"/>
+    </g>
+    <g transform="translate(450 40)" stroke="#FF5A47">
+      <path d="M18 10H80V46 M20 28H80 M50 60V74 M8 74H92 M18 94H80V114"/>
+    </g>
+  </g>
+</svg>
