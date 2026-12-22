@@ -44,7 +44,7 @@ LLM 시스템은 입력, 검색, 모델, 프롬프트, 도구, 정책, 외부 �
 | **Holdout 세트** | 배포 전 릴리스 게이트 최종 판정 | 개발·튜닝 중 미열람 유지, 운영에서 새로 발견된 실패를 정기 편입·버전 고정 |
 
 LLM-as-a-Judge를 보조 평가기로 쓸 때는 모델 점수를 그대로 믿지 않고 사람 판정으로 보정(calibration)한다.
-- **판정자 일치도**: 도메인 담당자 2명 이상의 합의 표본(최소 30~50건)과 비교해 **Cohen's κ(카파) ≥ 0.75** 수준을 확인한 뒤 보조 지표로 사용한다.
+- **판정자 일치도**: 도메인 담당자 2명 이상의 합의 표본(최소 30~50건)과 비교해 **Cohen's κ(카파) ≥ 0.75** 수준을 확인한 뒤 보조 지표로 사용한다. 30~50건과 0.75는 이 로드맵이 정한 시작 기준이며 외부 표준에서 가져온 값이 아니다. 업무 위험에 맞게 조정하고 정한 까닭을 남긴다. κ는 관측한 일치율(`p_o`)에서 우연히 맞을 일치율(`p_e`)을 덜어 낸 값으로, `κ = (p_o − p_e) ÷ (1 − p_e)`로 구한다. 계산 예시는 [평가 설계 심화 강의](https://axroadmap.com/ax/evaluation/)에 있다.
 - **편향 차단**: 쌍대 비교(pairwise)에서는 A/B 순서를 뒤집어 위치 편향(position bias)을 점검하고, 긴 답변에 가점을 주는 장황함 편향(verbosity bias)을 루브릭에 명시해 통제하며, 가능하면 생성 모델과 다른 계열의 모델을 판정기로 분리한다.
 
 ### CI 릴리스 게이트와 평가 하네스 선택
@@ -61,9 +61,75 @@ release_gate:
     min_schema_compliance: 0.98    # JSON Schema 준수율
     min_evidence_grounding: 1.00   # 원문 근거 일치율
     max_fallback_rate: 0.05        # 파싱·타임아웃 폴백 상한
-    max_p95_latency_ms: 1500       # p95 지연 상한
+    max_p95_latency_ms: 1500       # 분류 호출 한 번의 전체 시간(p95) 상한
     min_pass_pow_3: 0.95           # 3회 독립 반복 모두 성공 비율
 ```
+
+`max_p95_latency_ms`는 분류 호출 한 번이 끝날 때까지의 시간이다. 운영 문서의 [p95 첫 토큰 시간 1.5초와 종단 간 지연 8.0초](./production-operations.md#정량-slo비용-통제와-자동-롤백)와는 재는 구간이 다르다. 첫 토큰 시간은 답이 나오기 시작할 때까지, 종단 간 지연은 검색과 도구 호출까지 더한 요청 전체다. 숫자가 같아도 서로 바꿔 쓰지 않는다.
+
+[`labs/shared/eval_runner.py`](../labs/shared/eval_runner.py)의 `ReleaseGate`에는 앞의 다섯 기준만 있다. 뒤의 두 기준(`max_p95_latency_ms`, `min_pass_pow_3`)을 그대로 넘기면 `TypeError`가 난다. YAML을 읽거나 같은 사례를 여러 번 돌리는 코드도 랩에는 없다. 아래 `gate.py`는 YAML을 읽어 평가를 세 번 돌리고, 뒤의 두 기준까지 함께 판정한다. 위 YAML을 `release_gate.yaml`로 저장하고 두 파일을 `labs/04-llm-engineering-eval/solution/`에 둔다.
+
+```python
+import sys
+from pathlib import Path
+
+import yaml
+
+LABS = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(LABS))
+from classifier import classify_ticket
+from shared.eval_runner import ReleaseGate, load_tickets, run_eval
+from shared.providers import MockProvider
+
+gate_file, model = sys.argv[1:3]
+conf = yaml.safe_load(Path(gate_file).read_text(encoding="utf-8"))["release_gate"]
+limits = conf["thresholds"]
+max_p95 = limits.pop("max_p95_latency_ms")  # ReleaseGate에 없는 두 기준은 따로 뺀다
+min_pass3 = limits.pop("min_pass_pow_3")
+
+split = conf["dataset_split"]
+tickets = load_tickets(LABS / "shared/datasets/ax_desk_tickets.jsonl", split=split)
+correct = {t.ticket_id: [] for t in tickets}
+provider = MockProvider(model)
+
+
+def classify(ticket):
+    out = classify_ticket(ticket, provider)
+    correct[ticket.ticket_id].append(out.predicted_label == ticket.expected_label)
+    return out
+
+
+reasons = []
+for n in (1, 2, 3):  # 같은 사례를 세 번 돌린다
+    report = run_eval(model_name=model, tickets=tickets, classify_fn=classify, split_label=split)
+    failed = report.check_gate(ReleaseGate(**limits))[1]
+    if report.p95_latency_ms > max_p95:
+        failed.append(f"p95_latency_ms={report.p95_latency_ms} exceeds max {max_p95}")
+    reasons += [f"{n}회차 {reason}" for reason in failed]
+
+pass3 = sum(all(results) for results in correct.values()) / len(correct)  # 세 번 모두 맞은 사례만 센다
+if pass3 < min_pass3:
+    reasons.append(f"pass^3={pass3:.2%} below min {min_pass3:.2%}")
+
+print("\n".join(reasons) or f"통과: pass^3={pass3:.2%}")
+sys.exit(1 if reasons else 0)
+```
+
+```bash
+cd labs/04-llm-engineering-eval/solution
+uv run --no-project --with pyyaml python gate.py release_gate.yaml mock-aggressive-v1
+echo $?
+```
+
+```text
+1회차 false_auto_guide=2 exceeds max 0
+2회차 false_auto_guide=2 exceeds max 0
+3회차 false_auto_guide=2 exceeds max 0
+pass^3=90.00% below min 95.00%
+1
+```
+
+`mock-safe-v1`로 바꾸면 `통과: pass^3=100.00%`가 나오고 종료 코드는 `0`이다(PyYAML 6.0.5, 2026-12-22 실행). 모의 모델은 매번 같은 답을 내므로 이 결과에서는 `pass^3`이 한 번 돌린 정확도와 같다. 실제 모델을 연결해야 답이 흔들리는 사례가 드러난다. CI는 종료 코드가 `0`이 아니면 검사를 실패로 표시한다. PR에 거는 방법은 [평가를 자동으로](https://axroadmap.com/chapters/172-eval-ci/) 강의에서 다룬다.
 
 OpenAI 호스팅 Evals 플랫폼은 `2026-11-30`에 종료됐고 레거시 `openai/evals` 저장소만으로는 최신 에이전트·CI 평가를 다루기 어렵다. 운영 환경에서는 유지보수가 활발한 오픈소스 평가 하네스를 목적에 맞게 고른다.
 
@@ -91,7 +157,7 @@ OpenAI 호스팅 Evals 플랫폼은 `2026-11-30`에 종료됐고 레거시 `open
 
 실행 가능한 코드 랩과 평가 러너:
 - Golden/Holdout 분할, 구조화 출력·원문 근거 검증, 3-Mode Provider 평가: [`labs/04-llm-engineering-eval/`](../labs/04-llm-engineering-eval/README.md)
-- 분모 명시 `false_auto_guide_rate`와 `ReleaseGate` 구현체: [`labs/shared/eval_runner.py`](../labs/shared/eval_runner.py)
+- 분모 명시 `false_auto_guide_rate`와 `ReleaseGate`(위 YAML의 앞 다섯 기준) 구현체: [`labs/shared/eval_runner.py`](../labs/shared/eval_runner.py)
 
 ## 확인할 결과
 

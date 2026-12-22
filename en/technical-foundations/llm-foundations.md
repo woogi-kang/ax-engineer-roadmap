@@ -19,6 +19,12 @@ LLMs generate outputs probabilistically. Input formats and model names do not de
 
 ## How to decide
 
+### Tokens and generation controls
+
+A model reads and writes text in tokens. Price, context window, and output limits are all counted in tokens. The same sentence has a different token count on different models, so measure it from the usage in the response instead of estimating from characters.
+
+An answer is built by scoring candidates for the next token and choosing one at a time. That is why the same input can give different answers. Lowering `temperature` concentrates choices on likely candidates, but even 0 does not guarantee the same answer ([Claude glossary](https://platform.claude.com/docs/en/about-claude/glossary), checked 2026-12-22). Some APIs do not accept this value at all ([API and SDK changes](./software-and-api.md#api-and-sdk-changes)). Do not rely on one setting for reproducibility: pin the model version, evaluate repeated runs on the same input, and validate against a schema.
+
 ### Rule, classification, retrieval, or generation
 
 - Use deterministic rules for explicit conditions.
@@ -31,6 +37,16 @@ Separate the stages so failures can be diagnosed independently.
 ### RAG versus source query
 
 RAG can support policy and manual questions. Live order, inventory, and approval status should come from source systems. Do not treat a retrieval index as the source of truth.
+
+### Prompting, retrieval, and fine-tuning
+
+| Method | What it changes | Problem it fits | Example in the return workflow | Limit |
+|---|---|---|---|---|
+| Prompting | Instructions and examples in the request | The task or output format is ambiguous | Add "answer `human_review` for requests the policy does not cover" to the instructions | Facts the model does not know do not appear by rewording instructions |
+| Retrieval (RAG) | Material placed in the request | The model lacks current policy or internal facts | Find the return-policy clause in force and include it | Material that retrieval misses is not reflected; input tokens grow with the material |
+| Fine-tuning | The model itself (training changes the weights) | Format or tone varies even with instructions and examples | Train the support tone on reviewed answers | Needs retraining when policy changes and cannot show the source of an answer; personal data in training material must also be reviewed |
+
+Measure a baseline with prompting first, then choose by the cause of the failed cases. When facts are missing, consider retrieval. When facts are right but format and tone vary, consider fine-tuning. They are not successive stages but answers to different problems, so they can be combined. Compare every change on the same evaluation set. [OpenAI accuracy guide](https://developers.openai.com/api/docs/guides/optimizing-llm-accuracy) (checked 2026-12-22).
 
 ### Context selection and compaction
 
@@ -54,9 +70,11 @@ Concatenating long history naively raises both input-token cost and Time To Firs
 | 4 | Current task state + recent turns | 500–2,000 tokens | Dynamic | Exclude approval scope, prohibited actions, and open IDs from compaction |
 | 5 | Output + reasoning reserve | 800–2,000 tokens | Reserved | Set explicit `max_output_tokens`; route truncation to hold or retry |
 
+Each provider has a minimum cacheable length. On the Claude API it is 512, 1,024, 2,048, or 4,096 tokens depending on the model; on OpenAI it is 1,024 tokens for GPT-5.6 and later. A shorter prefix is processed without an error and simply is not cached. If slot 1 is 800 tokens and only that part is marked for caching, the cost does not change on models whose minimum is 1,024 tokens or more. Check whether slots 1 and 2 together pass the minimum of the model in use, and confirm with the cache token counts in the response. On the Claude API, nothing was cached if `cache_creation_input_tokens` and `cache_read_input_tokens` are both 0. [Claude prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching), [OpenAI prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching) (checked 2026-12-22).
+
 ### Structured output and deterministic validation loop
 
-Contract every machine-consumed output with a JSON Schema rather than free-form prose. When a provider supports `strict` constrained decoding, grammar enforcement eliminates syntax errors during sampling, **but schema compliance alone never proves factual accuracy or source grounding.** Pair schema checks with deterministic evidence verification and a bounded repair loop (at most 1–2 retries before falling back to human review).
+Contract every machine-consumed output with a JSON Schema rather than free-form prose. When a provider supports `strict` constrained decoding, grammar enforcement can reduce syntax errors during sampling, **but schema compliance alone never proves factual accuracy or source grounding.** Pair schema checks with deterministic evidence verification and a bounded repair loop (at most 1–2 retries before falling back to human review).
 
 ```json
 {
@@ -74,7 +92,8 @@ Contract every machine-consumed output with a JSON Schema rather than free-form 
 }
 ```
 
-- **Constrained decoding (`strict: true`)**: Prefer when missing keys, wrong types, or out-of-enum values would break downstream parsers.
+- **Check provider limits before sending**: The schema above is our own validation contract, and a provider may reject it as is. Structured outputs on the Claude API return `400` when `minimum` or `maximum` is present, and accept `minLength` and `maxLength` without enforcing them. OpenAI structured outputs support these keywords. Remove keywords the provider rejects before sending, then validate the answer in code against the full original schema. Support also differs by model, so check again when changing models. [Claude schema rules](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules), [OpenAI structured outputs](https://developers.openai.com/api/docs/guides/structured-outputs) (checked 2026-12-22). The table in the [LLM engineering lesson](https://axroadmap.com/ax/models/) (Korean) compares where each provider takes the schema.
+- **Constrained decoding (`strict: true`)**: Prefer it because it greatly reduces missing keys, wrong types, and out-of-enum values that would break downstream parsers. An answer that ends in a refusal or hits the output limit may not match the schema. Check the stop reason first and handle such answers separately.
 - **Post-hoc validation + deterministic repair**: Verify in code that `evidence_quote` appears verbatim in the input or retrieved source. If grounding fails or JSON parsing fails after bounded retries, downgrade safely to `human_review` and record `fallback_reason`.
 
 ### Hybrid RAG with pre-retrieval ACL and effective-date filters
@@ -159,5 +178,7 @@ Runnable repository code labs:
 ## Sources
 
 - [`PRIMARY_OFFICIAL` Anthropic, Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) (published 2025-09-29; rechecked 2026-12-17)
+- [`PRIMARY_OFFICIAL` Claude API, Glossary](https://platform.claude.com/docs/en/about-claude/glossary) · [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) · [Structured outputs, Schema rules](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules) (verified 2026-12-22)
+- [`PRIMARY_OFFICIAL` OpenAI API, Optimizing LLM accuracy](https://developers.openai.com/api/docs/guides/optimizing-llm-accuracy) · [Prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching) · [Structured outputs](https://developers.openai.com/api/docs/guides/structured-outputs) (verified 2026-12-22)
 - [`PRIMARY_OFFICIAL` roadmap.sh, AI Agents Roadmap](https://roadmap.sh/ai-agents) (rechecked 2026-12-17)
 - [`PRIMARY_REPOSITORY` AI Agents content](https://github.com/nilbuild/developer-roadmap/tree/master/roadmaps/ai-agents/content)

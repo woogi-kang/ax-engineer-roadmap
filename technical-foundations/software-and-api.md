@@ -42,6 +42,20 @@ MCP 연결이 있어도 필요한 업무 기능이나 권한을 제공하는지�
 
 사용자가 즉시 결과를 기다려야 하고 작업이 짧으면 동기를 고려한다. 외부 시스템이 느리거나 작업이 길고 재시도가 필요하면 비동기 작업과 상태 조회를 고려한다.
 
+비동기 작업은 무엇이 시작시키는지에 따라 준비할 것이 다르다. 이벤트는 "수거 완료"처럼 일어난 일을 알리는 기록이고, 웹훅과 큐는 그 기록을 전하는 방법이다.
+
+| 방법 | 시작하는 때 | 반품 업무의 예 | 먼저 정할 것 |
+|---|---|---|---|
+| 배치 | 정한 시각에 모인 건을 한꺼번에 처리 | 매일 오전에 전날 반품을 정산 | 마감 여부 확인, 다시 돌릴 때의 중복 방지 |
+| 웹훅 | 상대 시스템이 일이 생길 때마다 우리 주소로 HTTP 요청을 보냄 | 택배사가 수거 완료를 알림 | 보낸 쪽 확인(서명), 바로 `2xx`로 답하고 처리는 뒤로 넘기기, 같은 알림이 두 번 올 때의 처리 |
+| 큐 | 할 일을 저장소에 쌓아 두고 작업자가 꺼내 처리 | 안내 문자 발송을 작업자 여럿이 나눠 처리 | 실패한 건의 재시도 횟수와 격리(DLQ), 순서를 지켜야 하는지 |
+
+### 인증과 인가
+
+인증(authentication)은 요청한 쪽이 누구인지 확인하는 일이고, 인가(authorization)는 그 요청자가 이 대상에 이 작업을 해도 되는지 판정하는 일이다. HTTP에서는 유효한 자격증명이 없으면 `401`, 자격증명은 확인했지만 권한이 모자라면 `403`으로 답한다([RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.2), 확인일 2026-12-22).
+
+상담원의 토큰이 유효하면 인증은 통과한 것이다. 그 상담원이 주문 `O-99`를 취소해도 되는지는 서버가 요청마다 따로 판정한다. 로그인만 확인하고 대상 확인을 빠뜨리면, 유효한 계정으로 다른 고객의 주문 번호를 넣어 조회하거나 바꿀 수 있다.
+
 ### API·SDK 변경
 
 모델 이름이 같아도 API 버전, SDK, 도구 스키마가 달라지면 요청이나 인증 처리가 즉시 깨질 수 있다. 예를 들어 Claude API `2026-10-21`과 대응하는 주요 SDK 버전에서는 다음 두 가지 호환성 파괴(breaking change)가 발생한다.
@@ -65,9 +79,10 @@ sequenceDiagram
     participant DLQ as 격리 큐 (dlq_events)
 
     T->>P: 배치 요청 (idempotency_key, revision)
+    Note over P,DB: 조회부터 저장까지 한 트랜잭션 (BEGIN IMMEDIATE)
     P->>DB: settlement_runs 조회 (idempotency_key)
     alt 이미 PUBLISHED
-        DB-->>P: 캐시된 결과 반환
+        DB-->>P: 저장된 결과 반환
         P-->>T: from_cache=true (외부 쓰기 생략)
     else 신규 요청
         P->>P: 마감 여부·건수·충돌 중복·원장 총액 대조
@@ -75,12 +90,24 @@ sequenceDiagram
             P->>DLQ: 실패 원인·상세 기록 후 중단
             P-->>T: FAILED_DLQ (운영자 검토)
         else 검증 통과
-            P->>DB: 원자적 트랜잭션 (settlement_runs + ON CONFLICT revision 가드)
-            DB-->>P: 반영 완료
-            P-->>T: PUBLISHED
+            P->>DB: settlement_runs 추가 + published_reports 저장 (revision 가드)
+            alt 저장 성공
+                DB-->>P: COMMIT
+                P-->>T: PUBLISHED
+            else 유일 제약 위반 (다른 요청이 먼저 저장)
+                P->>DB: ROLLBACK 뒤 저장된 결과 다시 조회
+                P-->>T: from_cache=true (외부 쓰기 생략)
+            end
         end
     end
 ```
+
+조회와 저장 사이에 다른 요청이 끼면 두 요청이 모두 "신규"로 판단해 두 번 발행한다. 아래 둘 중 하나로 막는다.
+
+- **조회부터 한 트랜잭션에 넣는다.** SQLite에서는 `BEGIN IMMEDIATE`가 조회 전에 쓰기 잠금을 잡는다. 둘째 요청은 첫 요청이 끝난 뒤 저장된 결과를 읽는다. 그동안 다른 쓰기도 기다리므로 이 안에서 외부 API를 부르지 않는다.
+- **`settlement_runs.idempotency_key`에 유일 제약을 건다.** 둘이 동시에 "신규"로 판단해도 둘째 저장이 유일 제약에 걸린다. 오류로 끝내지 않고 되돌린 뒤 저장된 결과를 다시 읽어 `from_cache=true`로 답한다. 그림의 마지막 갈래가 이 경우다. PostgreSQL의 기본 격리 수준(Read Committed)에서는 조회와 저장을 트랜잭션으로 묶기만 해서는 이 틈이 닫히지 않으므로 유일 제약을 쓴다.
+
+SQLite와 스레드 두 개로 같은 키를 동시에 50번씩 보냈다(2026-12-22 실행). 두 장치가 모두 없으면 50번 다 두 요청이 함께 발행했고, 둘 중 하나만 있어도 50번 다 한 번만 발행했다. 잠금과 격리 수준은 [SQLite 트랜잭션](https://www.sqlite.org/lang_transaction.html), [PostgreSQL 격리 수준](https://www.postgresql.org/docs/current/transaction-iso.html) 문서를 따랐다(확인일 2026-12-22).
 
 외부 쓰기 요청에는 최소한 아래 형태의 멱등 봉투(envelope)를 부여한다.
 
@@ -91,12 +118,14 @@ sequenceDiagram
   "target_date": "2026-12-17",
   "revision": 2,
   "approved_version": 2,
-  "payload_sha256": "e3b0c44298fc1c149afbf4c8996fb924",
+  "payload_sha256": "45f37e03352d634ee49a71c10ce0c1cef368535aad2547eb0c5ff995ddf59730",
   "attempt": 1
 }
 ```
 
-늦게 도착한 이전 버전(`rev1`)이 최신 버전(`rev2`)을 덮어쓰지 못하도록 저장소 수준에서 버전 가드(`WHERE excluded.revision >= ...`)를 강제한다.
+`payload_sha256`은 본문 `{"order_count":2,"report_date":"2026-12-17","revision":2,"total_amount":46000}`의 UTF-8 바이트를 SHA-256으로 해시한 64자리 16진수다. 같은 키로 다른 해시가 들어오면 내용이 바뀐 요청이므로 저장된 결과로 답하지 않고 오류로 돌려보낸다.
+
+늦게 도착한 이전 버전(`rev1`)이 최신 버전(`rev2`)을 덮어쓰지 못하도록 저장소 수준에서 버전 가드(`WHERE excluded.revision >= ...`)를 강제한다. 이 가드는 `revision`이 같으면 나중 것을 받아들인다. 동시에 들어온 같은 요청은 위의 트랜잭션이나 유일 제약으로 막는다.
 
 ```sql
 INSERT INTO published_reports (
@@ -110,8 +139,19 @@ ON CONFLICT(report_date) DO UPDATE SET
 WHERE excluded.revision >= published_reports.revision;
 ```
 
-- **재시도 허용**: 일시적 네트워크 타임아웃(`503`, `429`), 읽기 조회, 또는 동일 `idempotency_key`로 부작용 중복이 차단된 쓰기만 지수 백오프(exponential backoff + jitter)로 재시도한다.
+- **재시도 허용**: 서버가 지금은 처리할 수 없다고 답한 `503`, `429` 응답과 읽기 조회는 지수 백오프(exponential backoff + jitter)로 재시도한다. `Retry-After` 헤더가 있으면 그 시간을 먼저 따른다. 쓰기는 동일 `idempotency_key`로 부작용 중복이 차단된 경우에만 재시도한다.
+- **결과 먼저 확인**: 타임아웃은 서버가 거절한 것이 아니라 응답을 받지 못한 것이다. 쓰기가 이미 반영됐을 수 있으므로 같은 키로 결과를 먼저 조회하고, 반영되지 않은 것을 확인한 뒤에 다시 보낸다. 조회할 방법이 없으면 보류하고 담당자에게 넘긴다.
 - **즉시 격리(DLQ)**: 동일 주문 ID에 금액·상태가 서로 다른 충돌 중복, 원장 합계 불일치, `400/403` 계약 오류는 재시도해도 해결되지 않으므로 즉시 `dlq_events`에 격리하고 담당자에게 넘긴다.
+
+### 테스트 세 층과 CI/CD
+
+| 층 | 확인하는 범위 | 정산 파이프라인의 예 |
+|---|---|---|
+| 단위 테스트 | 외부 연결 없이 함수 하나 | 같은 주문 ID에 금액이 다르면 충돌로 판정하는가 |
+| 통합 테스트 | 데이터베이스나 시험용 API를 실제로 붙인 경계 | 같은 `idempotency_key`를 두 번 보내면 저장된 행이 하나인가 |
+| 종단 간 테스트 | 사용자가 하는 순서 그대로 시작부터 끝까지 | 담당자가 승인하면 보고서가 발행되고 감사 기록이 남는가 |
+
+아래층은 빠르고 실패한 자리를 찾기 쉽다. 위층은 느리지만 연결에서 생기는 문제를 잡는다. 그래서 단위 테스트를 가장 많이 두고, 종단 간 테스트는 멈추면 안 되는 업무 흐름 몇 개로 줄인다. CI는 커밋이나 PR마다 이 테스트를 자동으로 돌려 실패한 변경이 합쳐지지 않게 하고, CD는 통과한 판을 정해 둔 절차로 배포한다.
 
 ### 직접 구축과 기존 SaaS
 
@@ -161,5 +201,7 @@ WHERE excluded.revision >= published_reports.revision;
 ## 출처
 
 - [`PRIMARY_OFFICIAL` MDN, HTTP overview](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview)
+- [`PRIMARY_OFFICIAL` RFC 9110, HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html) (2026-12-22 확인)
+- [`PRIMARY_OFFICIAL` SQLite, Transactions](https://www.sqlite.org/lang_transaction.html) · [PostgreSQL, Transaction Isolation](https://www.postgresql.org/docs/current/transaction-iso.html) (2026-12-22 확인)
 - [`PRIMARY_OFFICIAL` Claude API, Migration guide 2026-10-21](https://platform.claude.com/docs/en/api/migration-2026-10-21) (API 버전일 2026-10-21, 2026-12-17 재확인)
 - [`PRIMARY_REPOSITORY` roadmap.sh AI Agents, backend·REST API prerequisites](https://github.com/nilbuild/developer-roadmap/tree/master/roadmaps/ai-agents/content)

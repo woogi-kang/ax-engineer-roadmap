@@ -36,7 +36,7 @@ LLM 시스템에서는 같은 자연어가 명령으로도, 데이터로도 쓰�
 
 ### 정책 서버가 응답하지 않을 때
 
-정책 판단의 시간 초과·오류·연결 실패 때 차단할 작업과 계속 허용할 작업을 미리 정한다. 위험한 쓰기는 정책 확인을 못 했다는 이유로 승인 없이 실행하지 않는다. 경보 담당자, 수동 처리, 복구 뒤 누락·중복 확인을 함께 정한다.
+정책 판단의 시간 초과·오류·연결 실패 때 차단할 작업과 계속 허용할 작업을 미리 정한다. 정책 서버가 답하지 않으면 위험한 쓰기는 실행하지 않는다. 경보 담당자, 수동 처리, 복구 뒤 누락·중복 확인을 함께 정한다.
 
 Claude Enterprise inference hooks는 실행 전 정책 판정을 적용하는 공급자 사례다. 정책 서버 장애 시 차단 또는 허용 설정이 있으므로 실제 적용 범위와 장애 동작을 시험해야 한다. [공식 안내](https://platform.claude.com/docs/en/manage-claude/inference-hooks), [발표 기록](https://platform.claude.com/docs/en/release-notes/overview) (beta 종료일 2026-10-20, 확인일 2026-10-26).
 
@@ -99,7 +99,7 @@ flowchart LR
 - **인공지능기본법 시행령 제23조**: 외부 이용자 대상 고지·표시 의무와 제4항 내부 업무 용도 예외의 적용 범위를 법무와 확인한다. 내부 예외가 개인정보 보호나 계약상 비밀유지 의무를 면제하지는 않는다.
 - **개인정보보호법(PIPA) 제29조(안전조치 의무)와 한국어 PII 5종 마스킹**: 외부 모델·로그로 나가기 전 게이트웨이에서 주민등록번호(`RRN`), 카드번호(`CARD`), 휴대전화(`PHONE`), 이메일(`EMAIL`), 계좌번호(`ACCOUNT`)를 길이·특이도 순으로 탐지·마스킹하고 마스킹 건수를 감사 로그에 남긴다.
 - **망분리·VPC 자체 서빙과 이중 송출 경계(Dual-Egress Boundary)**: 내부망 전용 데이터는 VPC·온프레미스 서빙으로 제한한다. 이때 추론 엔드포인트(`target_endpoint`)뿐 아니라 트레이스·로그 수집 주소(`telemetry_endpoint`)도 내부망(`internal://`)으로 제한해 관측 파이프라인을 통한 우회 유출을 막는다.
-- **HWPX·전자결재 HITL 경계**: 사내 규정·계약·기안서(`.hwpx`) 생성과 전자결재 상신은 자동 확정하지 않고 `legal`/`exec` 역할의 승인·반려 큐를 거치며, 승인 상태가 반영된 산출물 버전과 감사 기록을 함께 보존한다.
+- **HWPX·전자결재 HITL 경계**: 사내 규정·계약·기안서(`.hwpx`) 생성과 전자결재 상신은 자동 확정하지 않고 `legal`/`exec` 역할의 승인·반려 큐를 거치며, 승인 상태가 반영된 산출물 버전과 추가만 하는(append-only) 감사 기록을 함께 보존한다. 코드가 추가만 하더라도 DB 쓰기 권한이 있으면 기록을 고치거나 지울 수 있다. [`capstone`](../capstone/README.md)의 `audit_logs`도 이런 일반 SQLite 표다. 고칠 수 없는 기록이 필요하면 덮어쓰기와 삭제를 막는 저장소를 쓰거나, 기록하는 계정과 관리하는 계정의 권한을 나눈다.
 
 ## 직접 해볼 것
 
@@ -148,9 +148,9 @@ flowchart LR
 
 ## 출처
 
-- [`PRIMARY_OFFICIAL` 개인정보보호위원회, 생성형 AI 개인정보 처리 안내서 주요 내용](https://m.pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS212&mCode=C040030000&nttId=11360) — 2026-12-17 재확인
+- [`PRIMARY_OFFICIAL` 개인정보보호위원회, 생성형 인공지능(AI) 개발·활용을 위한 개인정보 처리 안내서(2025.8.)](https://www.pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS217&mCode=D010030000&nttId=11439) (2025-08-22 게시, PDF 첨부) · [공개 보도자료](https://www.pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=C020010000&nttId=11410) (2025-08-06) (2026-12-22 확인)
 - [`PRIMARY_OFFICIAL` 국가법령정보센터, 인공지능기본법 시행령 제23조](https://www.law.go.kr/lsLinkCommonInfo.do?lspttninfSeq=198075) (현행 시행일 2026-08-20, 2026-12-17 재확인)
-- [`PRIMARY_OFFICIAL` OWASP GenAI Security Project (Top 10 for Agentic Applications 2026, ASI01–ASI10)](https://genai.owasp.org/) — 2026-12-17 확인
-- [`PRIMARY_OFFICIAL` Model Context Protocol 2026-07-28, Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) · [Discovery](https://modelcontextprotocol.io/specification/2026-07-28/server/discover) — 2026-12-22 확인
+- [`PRIMARY_OFFICIAL` OWASP Top 10 for Agentic Applications for 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/) · [ASI01–ASI10 항목 목록](https://genai.owasp.org/top-10-for-agentic-applications-2026/) (2026-12-22 확인)
+- [`PRIMARY_OFFICIAL` Model Context Protocol 2026-07-28, Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) · [Discovery](https://modelcontextprotocol.io/specification/2026-07-28/server/discover) (2026-12-22 확인)
 - [`PRIMARY_OFFICIAL` OWASP Top 10 for LLM Applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/) — 2026-12-17 재확인
 - [`PRIMARY_OFFICIAL` NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework) — 2026-12-17 재확인
