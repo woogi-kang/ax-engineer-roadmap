@@ -93,10 +93,10 @@ export default async function ChapterBody({
   const applied = projects.filter(project => project.basics.some(id => id === dir));
   const withNotes = slides.filter((s) => s.note);
   const files = lessonFiles(dir);
-  const practiceData = no ? practiceOf(dir) : null;
+  const practiceData = practiceOf(dir);
   const practiceCount = practiceData?.cells.filter((cell) => !cell.hidden).length ?? 0;
   const practice = practiceCount > 0;
-  const quizData = no ? loadQuiz(dir) : null;
+  const quizData = loadQuiz(dir);
   const quizCount = quizData?.parts.reduce((sum, part) => sum + part.questions.length, 0) ?? 0;
   const quiz = quizCount > 0;
   const interactive = hasExperiment(dir);
@@ -130,8 +130,8 @@ export default async function ChapterBody({
           </section>
         </div>
       )}
-      {no && practice && <div id="panel-practice" role="tabpanel" aria-labelledby="tab-practice" hidden><ChapterPractice dir={dir} no={no} /></div>}
-      {no && quiz && <div id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden><ChapterQuiz dir={dir} no={no} parts={chapterInfo(dir).parts} /></div>}
+      {practice && <div id="panel-practice" role="tabpanel" aria-labelledby="tab-practice" hidden><ChapterPractice dir={dir} no={no} /></div>}
+      {quiz && <div id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden><ChapterQuiz dir={dir} no={no} parts={chapterInfo(dir).parts} /></div>}
       {ref && (
         <div id="panel-ref" role="tabpanel" aria-labelledby="tab-ref" hidden>
           <section aria-label="찾아보기" className="lesson lesson-ref">

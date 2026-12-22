@@ -1,5 +1,5 @@
 // 챕터 화면의 "확인 문제" 자리예요. 챕터 화면(app/chapters/[dir]/page.tsx)이 "바로 쳐 보기" 다음, 교안 절 위에서 불러요.
-// 데이터는 챕터 폴더의 quiz.json이에요. 문제가 없는 챕터는 null을 돌려줘요.
+// 데이터는 챕터 폴더의 quiz.json이에요. 번외는 extras/<이름>/quiz.json이고 no가 없어요. 문제가 없는 챕터는 null을 돌려줘요.
 // 틀리면 "다시 보기" 버튼이 window.dispatchEvent(new CustomEvent("deck-go", { detail: 쪽 }))로 위 슬라이드를 그 쪽으로 열어요.
 import type { Part } from "@/lib/chapter";
 import { renderInline } from "@/lib/inline";
@@ -24,11 +24,13 @@ const langOfChapter = (no: number) =>
             : no >= 80
               ? "tsx"
               : "bash";
+/** 번외는 번호가 없어서 이름으로 정해요: react-로 시작하면 tsx, 나머지는 터미널 */
+const langOfExtra = (dir: string) => (dir.startsWith("extras/react-") ? "tsx" : "bash");
 
-export default async function ChapterQuiz({ dir, no, parts }: { dir: string; no: string; parts: Part[] }) {
+export default async function ChapterQuiz({ dir, no, parts }: { dir: string; no?: string; parts: Part[] }) {
   const quiz = loadQuiz(dir);
   if (!quiz) return null;
-  const fb = langOfChapter(parseInt(no, 10));
+  const fb = no ? langOfChapter(parseInt(no, 10)) : langOfExtra(dir);
   const view: ViewPart[] = await Promise.all(
     quiz.parts
     .filter((p) => p.questions.length)

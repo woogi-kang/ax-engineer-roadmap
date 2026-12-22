@@ -1,5 +1,5 @@
-// 확인 문제(quiz.json) 점검: node scripts/check-quiz.mjs [챕터 폴더 일부]
-// 모든 챕터의 quiz.json을 읽어 형식, 파트 이름(README 구성 표와 같은지), 쪽 번호(그 파트 안인지, 덱 장 수 안인지),
+// 확인 문제(quiz.json) 점검: node scripts/check-quiz.mjs [챕터 폴더 일부. 번외는 extras/이름]
+// 모든 챕터와 번외의 quiz.json을 읽어 형식, 파트 이름(README 구성 표와 같은지), 쪽 번호(그 파트 안인지, 덱 장 수 안인지),
 // 정답 번호, 겹친 보기와 id를 봐요. verify가 "py"인 문제는 code를 python3로 실행해서 출력이 정답 보기와 같은지 봐요.
 // 하나라도 틀리면 실패로 끝나요.
 const OLD_NAME = new RegExp("K" + "ANT");
@@ -28,7 +28,7 @@ const parts = (md) =>
     });
 const norm = (s) => s.replace(/`/g, "").trim();
 
-for (const c of cur.chapters) {
+for (const c of [...cur.chapters, ...cur.extras.map((e) => ({ ...e, dir: "extras/" + e.dir }))]) {
   if (only && !c.dir.includes(only)) continue;
   const f = path.join(ROOT, c.dir, "quiz.json");
   if (!fs.existsSync(f)) continue;

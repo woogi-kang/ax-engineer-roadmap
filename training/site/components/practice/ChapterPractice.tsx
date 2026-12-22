@@ -43,7 +43,7 @@ export function practiceOf(dir: string): Data | null {
   return JSON.parse(fs.readFileSync(p, "utf8"));
 }
 
-export default function ChapterPractice({ dir, no }: { dir: string; no: string }) {
+export default function ChapterPractice({ dir, no }: { dir: string; no?: string }) {
   void no;
   const data = practiceOf(dir);
   if (!data) return null;
