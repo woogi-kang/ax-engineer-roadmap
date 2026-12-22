@@ -615,10 +615,10 @@ o.append(f'<div{rise(4)} style="position:absolute;left:1060px;top:200px;width:4p
 o.append(p(f"position:absolute;left:1120px;top:206px;font-size:34px;font-weight:900;color:{INK}", "Windows", rise(4)))
 o.append(p(f"position:absolute;left:1120px;top:262px;width:704px;font-size:24px;line-height:1.5;color:{SUB};word-break:keep-all", "Windows는 이름이 같은 다른 프로그램 nvm-windows를 써요.", rise(4)))
 o.append(cmdcard(1120, 330, 704, "1. 자바스크립트 1강에서 깐 Node 먼저 지우기", "winget uninstall OpenJS.NodeJS.LTS", RED, rise(4), 22))
-o.append(cmdcard(1120, 480, 704, "2. nvm-windows 설치", "winget install -e --id CoreyButler.NVMforWindows", NVM, rise(5), 22))
-o.append(p(f"position:absolute;left:1120px;top:640px;width:704px;font-size:26px;line-height:1.5;color:{INK};word-break:keep-all", "3. Git Bash를 닫고 관리자 권한으로 다시 열어요. nvm use가 Node 위치를 바꾸려면 관리자 권한이 필요해요.", rise(6)))
+o.append(cmdcard(1120, 480, 704, "2. nvm-windows 설치", "winget install nvm-windows", NVM, rise(5), 22))
+o.append(p(f"position:absolute;left:1120px;top:640px;width:704px;font-size:26px;line-height:1.5;color:{INK};word-break:keep-all", "3. Git Bash를 닫고 새로 열어 nvm env를 쳐요. Version 줄에 2로 시작하는 번호가 보이면 끝이에요.", rise(6)))
 o.append(whybox("Node를 지우고 다시 깔지 않고, 버전 여러 개를 나란히 둘 수 있어요."))
-W("nvm-install", o, "nvm을 설치해요. Mac은 두 줄을 쳐요. 첫 줄 touch ~/.zshrc는 터미널이 켜질 때 읽는 설정 파일을 준비해요. 새 Mac에는 이 파일이 없어요. 없는 채로 설치하면 Profile not found가 나오고, 터미널을 새로 열어도 nvm을 못 찾아요. 이미 있으면 내용은 그대로예요. 둘째 줄이 nvm 공식 설치 명령이에요. curl이 설치 스크립트를 받아 bash로 실행해요. 설치는 홈 폴더에 .nvm 폴더를 만들고, ~/.zshrc 맨 아래에 nvm을 불러오는 세 줄을 더해요. 그래서 터미널을 닫고 새로 열어야 nvm 명령이 생겨요. nvm -v를 쳐서 버전 번호가 나오면 끝이에요. Windows는 이름은 같지만 다른 사람이 만든 nvm-windows를 써요. 자바스크립트 1강에서 깐 Node.js를 먼저 지우고 winget으로 설치해요. nvm-windows는 Node 위치를 바꿀 때 관리자 권한이 필요해서, Git Bash를 마우스 오른쪽 버튼으로 눌러 관리자 권한으로 실행해요. 명령 모양이 조금 다른 곳은 이 파트 마지막 장에 표로 모았어요." + " 설치 명령은 2026-12-19에 nvm 공식 README에서 확인한 최신 v0.42.0이에요. nvm -v 줄은 nvm 0.42.0으로 실제로 친 결과이고, ~/.zshrc의 세 줄은 그 버전 설치 스크립트가 더하는 줄 그대로예요. 다른 장의 nvm 출력은 0.41.0으로 찍었고, 0.42.0에서 같은 명령을 다시 쳐서 버전 숫자 말고는 같은 줄이 나오는 것을 확인했어요. Windows 칸은 nvm-windows 안내대로 적은 명령이고, 이 덱을 만들 때 실행해 보지는 않았어요. Mac은 brew로도 nvm을 깔 수 있지만 nvm은 brew 설치를 공식으로 지원하지 않아서 공식 명령을 써요.", ("p2", "nvm으로 Node 버전 고르기"))
+W("nvm-install", o, "nvm을 설치해요. Mac은 두 줄을 쳐요. 첫 줄 touch ~/.zshrc는 터미널이 켜질 때 읽는 설정 파일을 준비해요. 새 Mac에는 이 파일이 없어요. 없는 채로 설치하면 Profile not found가 나오고, 터미널을 새로 열어도 nvm을 못 찾아요. 이미 있으면 내용은 그대로예요. 둘째 줄이 nvm 공식 설치 명령이에요. curl이 설치 스크립트를 받아 bash로 실행해요. 설치는 홈 폴더에 .nvm 폴더를 만들고, ~/.zshrc 맨 아래에 nvm을 불러오는 세 줄을 더해요. 그래서 터미널을 닫고 새로 열어야 nvm 명령이 생겨요. nvm -v를 쳐서 버전 번호가 나오면 끝이에요. Windows는 이름은 같지만 다른 사람이 만든 nvm-windows를 써요. 자바스크립트 1강에서 깐 Node.js가 남아 있으면 그 Node가 먼저 쓰일 수 있어서, 먼저 지우고 winget으로 설치해요. 설치한 뒤 Git Bash를 새로 열고 nvm env로 버전을 봐요. 관리자 권한으로 열지 않아도 돼요. 명령 모양이 조금 다른 곳은 이 파트 마지막 장에 표로 모았어요." + " 설치 명령은 2026-12-19에 nvm 공식 README에서 확인한 최신 v0.42.0이에요. nvm -v 줄은 nvm 0.42.0으로 실제로 친 결과이고, ~/.zshrc의 세 줄은 그 버전 설치 스크립트가 더하는 줄 그대로예요. 다른 장의 nvm 출력은 0.41.0으로 찍었고, 0.42.0에서 같은 명령을 다시 쳐서 버전 숫자 말고는 같은 줄이 나오는 것을 확인했어요. Windows 칸은 nvm-windows 안내대로 적은 명령이고, 이 덱을 만들 때 실행해 보지는 않았어요. Mac은 brew로도 nvm을 깔 수 있지만 nvm은 brew 설치를 공식으로 지원하지 않아서 공식 명령을 써요.", ("p2", "nvm으로 Node 버전 고르기"))
 
 o = [sec("nvm-install-node")] + head(P2, "nvm install 버전으로 Node를 받아요. --lts는 오래 고쳐 주는 최신 버전이에요")
 BAR = lambda ls: [("#" * 73 + " 100.0%") if l.startswith("####") else l for l in ls]
@@ -685,21 +685,21 @@ o.append(sh.html())
 o.append(sh.mark(3, 0, 1, "Found '/Users/haneul/npm-practice/", ".nvmrc", NVM))
 o.append(sh.under(3, 0, 2, "Now using node ", "v26.14.0", V26))
 o.append(note(780, sh.top + sh.h + 40, 1044, "echo 26 > .nvmrc는 .nvmrc 파일을 만들고 26을 적는 명령이에요. VS Code에서 새 파일로 만들어도 같아요.", SUB, 26, rise(3)))
-o.append(note(96, 700, 1728, "Windows의 nvm-windows는 .nvmrc를 읽지 않아요. 파일을 열어 보고 nvm use 26처럼 직접 쳐요.", INK, 28, rise(4)))
+o.append(note(96, 700, 1728, "Windows의 nvm-windows는 nvm use를 안 쳐도 이 폴더에서 .nvmrc의 버전을 써요. node -v로 확인해요.", INK, 28, rise(4)))
 o.append(whybox("프로젝트마다 맞는 버전을 외우지 않고 폴더에 적어 둬요. 받은 사람도 같은 버전을 써요."))
-W("nvmrc", o, "프로젝트 폴더 맨 위에 .nvmrc라는 파일을 만들고 버전 번호를 적어 둬요. 그 폴더에서 nvm use만 치면 nvm이 파일을 찾아 그 버전으로 바꿔 줘요. 터미널을 보면 Found 줄에서 .nvmrc를 찾았고, 그 안의 26으로 바꿨다고 나와요. 이 파일은 GitHub에도 같이 올려요. 프로젝트를 받은 친구도 같은 버전을 쓸 수 있어요. 파일 이름이 점으로 시작해서 Mac의 Finder에서는 숨겨져 보여요. VS Code 탐색기와 ls -a로는 보여요. Windows의 nvm-windows는 이 파일을 읽지 않아서 파일을 열어 보고 nvm use 26처럼 직접 쳐요." + REAL + " 실행하기 전에는 22를 쓰고 있었어요.")
+W("nvmrc", o, "프로젝트 폴더 맨 위에 .nvmrc라는 파일을 만들고 버전 번호를 적어 둬요. 그 폴더에서 nvm use만 치면 nvm이 파일을 찾아 그 버전으로 바꿔 줘요. 터미널을 보면 Found 줄에서 .nvmrc를 찾았고, 그 안의 26으로 바꿨다고 나와요. 이 파일은 GitHub에도 같이 올려요. 프로젝트를 받은 친구도 같은 버전을 쓸 수 있어요. 파일 이름이 점으로 시작해서 Mac의 Finder에서는 숨겨져 보여요. VS Code 탐색기와 ls -a로는 보여요. Windows의 nvm-windows는 .nvmrc가 있는 폴더에서 적힌 버전을 저절로 써요. 그래서 nvm use 대신 node -v로 확인해요." + REAL + " 실행하기 전에는 22를 쓰고 있었어요.")
 
 o = [sec("mac-win")] + head(P2, "Mac과 Windows는 하는 일이 같고 명령 몇 개만 달라요")
-rows = [("설치", "공식 설치 명령 (curl … | bash)", "winget install -e --id CoreyButler.NVMforWindows"),
+rows = [("설치", "공식 설치 명령 (curl … | bash)", "winget install nvm-windows"),
         ("받기", "nvm install 26", "nvm install 26"),
         ("LTS 받기", "nvm install --lts", "nvm install lts"),
-        ("바꾸기", "nvm use 26", "nvm use 26 (관리자 권한 Git Bash)"),
-        ("목록", "nvm ls", "nvm list"),
-        ("지금 버전", "nvm current", "nvm current"),
+        ("바꾸기", "nvm use 26", "nvm use 26"),
+        ("목록", "nvm ls", "nvm ls"),
+        ("지금 버전", "nvm current", "node -v"),
         ("기본 버전", "nvm alias default 26", "마지막에 nvm use 한 버전이 계속 남아요"),
-        (".nvmrc", "nvm use", "읽지 않아요, nvm use 26")]
+        (".nvmrc", "nvm use", "그 폴더에서 저절로 맞춰져요")]
 o.append(table(96, 200, 1728, ["할 일", "Mac (nvm)", "Windows (nvm-windows)"], [(e(a), e(b), e(c)) for a, b, c in rows], [280, 620, 828], fs=28, rowh=82, mono=[1, 2], attrs=STAGGER(1)))
-W("mac-win", o, "Mac의 nvm과 Windows의 nvm-windows는 다른 프로그램이지만 하는 일은 같아요. 받기, 바꾸기, 지금 버전 보기는 명령이 같아요. LTS는 Windows에서 빼기표 두 개 없이 lts라고 적어요. 목록은 Windows에서 nvm list예요. Windows는 nvm use가 컴퓨터 전체의 Node를 바꿔서, 터미널을 새로 열어도 마지막에 고른 버전이 그대로 남아요. 그래서 default를 따로 정하지 않아요. .nvmrc는 Windows에서 읽지 않으니 파일을 열어 보고 직접 쳐요." + " Windows 칸은 nvm-windows 안내 글에 적힌 명령이고, 이 덱을 만들 때 실행해 보지는 않았어요.")
+W("mac-win", o, "Mac의 nvm과 Windows의 nvm-windows는 다른 프로그램이지만 하는 일은 같아요. 받기, 바꾸기, 목록 보기는 명령이 같아요. LTS는 Windows에서 빼기표 두 개 없이 lts라고 적어요. 지금 버전은 Windows에서 node -v로 봐요. Windows는 nvm use가 컴퓨터 전체의 Node를 바꿔서, 터미널을 새로 열어도 마지막에 고른 버전이 그대로 남아요. 그래서 default를 따로 정하지 않아요. .nvmrc가 있는 폴더에서는 Windows가 적힌 버전을 저절로 써요." + " Windows 칸은 2026-12-22에 본 nvm-windows 2.1.0 공식 문서에 적힌 명령이고, 직접 실행해 보지는 않았어요.")
 
 # =====================================================================================================================
 # Part 3: npm init
@@ -794,7 +794,7 @@ o.append(sh.mark(3, 0, 2, "> ", "node main.js", NPM))
 o.append(tag(1080, sh.top + sh.h + 36, "npm이 scripts를 읽고 대신 친 명령", NPM, 3, 24, lead=False))
 o.append(link(3, ed.left + ed.end(9) + 12, ed.cy(9), sh.x("> ") - 8, sh.cy(0, 2), NPM))
 o.append(note(1080, sh.top + sh.h + 96, 744, "start 말고 다른 이름은 npm run 이름으로 쳐요. npm run start도 npm start와 같아요.", INK, 28, rise(4)))
-o.append(whybox("긴 명령을 외우지 않고, 어느 프로젝트든 npm start로 켜요."))
+o.append(whybox("긴 명령을 외우지 않고 이름으로 불러요. 이름은 프로젝트마다 달라서 npm run으로 먼저 봐요."))
 W("scripts", o, "package.json의 scripts 칸에 명령을 이름 붙여 적어 둘 수 있어요. start라는 이름으로 node main.js를 적었어요. 쉼표를 빼먹지 않게 조심해요. 이제 터미널에서 npm start를 치면 npm이 scripts를 읽고 node main.js를 대신 쳐 줘요. 꺾쇠로 시작하는 두 줄이 npm이 보여 주는 안내예요. 첫 줄은 어느 프로젝트의 어떤 이름인지, 둘째 줄은 실제로 친 명령이에요. start는 자주 써서 npm start로 줄여 쳐요. 다른 이름은 npm run 뒤에 이름을 적어요. 다음 시간 React 프로젝트에서는 npm run dev를 쳐요. dev도 scripts에 적힌 이름이에요." + REAL)
 
 o = [sec("npm-run")] + head(P4, "npm run만 치면 이 프로젝트의 scripts 목록이 나와요")
@@ -869,14 +869,14 @@ def errslide(sid, title, blocks, mark, fixes, notes, section=None, fs=26, extra=
     W(sid, o, notes, section)
 
 
-NV = out("nonvm")
-errslide("e-nonvm", "nvm: command not found는 터미널이 nvm을 아직 모른다는 뜻이에요",
-         [(H, "nvm -v", [l for l in NV if "command not found" in l])], (0, 0, "", "bash: nvm: command not found"),
+errslide("e-nonvm", "command not found: nvm은 터미널이 nvm을 아직 모른다는 뜻이에요",
+         [(H, "nvm -v", ["zsh: command not found: nvm"])], (0, 0, "", "zsh: command not found: nvm"),
          [(None, "터미널을 닫고 새로 열어요. 설치 직후 열려 있던 터미널은 nvm을 몰라요."),
           ("tail -3 ~/.zshrc", "그래도 안 되면 설치가 더한 세 줄이 있는지 봐요."),
           ("touch ~/.zshrc", "세 줄이 없거나 설치할 때 Profile not found가 나왔으면 이걸 치고 다시 설치해요.")],
-         "설치를 마쳤는데 nvm을 치면 command not found가 나와요. 터미널은 켜질 때 ~/.zshrc를 읽어서 nvm을 불러와요. 설치하기 전부터 열려 있던 터미널은 그 줄을 읽은 적이 없어서 nvm을 몰라요. 터미널을 닫고 새로 열면 대부분 해결돼요. VS Code 터미널도 휴지통 아이콘으로 닫고 새로 열어요. 그래도 안 되면 tail로 ~/.zshrc 마지막 세 줄을 봐서 설치가 더한 줄이 있는지 확인해요. 새 Mac에는 ~/.zshrc가 없어서, touch를 빼먹고 설치했다면 이 줄이 없고 tail은 No such file or directory라고 해요. 그때는 touch ~/.zshrc를 치고 설치 명령을 다시 쳐요. 그다음 터미널을 새로 열어요. Windows는 nvm-windows를 설치한 뒤 Git Bash를 새로 열어요." + " 이 줄은 nvm을 불러오지 않은 bash에서 실제로 친 결과예요. Mac의 zsh에서는 같은 뜻으로 zsh: command not found: nvm이라고 나와요. 아래 세 줄은 nvm 0.42.0 설치 스크립트가 ~/.zshrc에 더하는 줄 그대로예요.", ("p5", "자주 나는 오류"),
-         extra=[p("position:absolute;left:96px;top:706px;font-size:26px;font-weight:700;color:" + GRAY, "tail -3 ~/.zshrc에 이 세 줄이 보이면 설치는 된 거예요", rise(4)),
+         "설치를 마쳤는데 nvm을 치면 command not found가 나와요. 터미널은 켜질 때 ~/.zshrc를 읽어서 nvm을 불러와요. 설치하기 전부터 열려 있던 터미널은 그 줄을 읽은 적이 없어서 nvm을 몰라요. 터미널을 닫고 새로 열면 대부분 해결돼요. VS Code 터미널도 휴지통 아이콘으로 닫고 새로 열어요. 그래도 안 되면 tail로 ~/.zshrc 마지막 세 줄을 봐서 설치가 더한 줄이 있는지 확인해요. 새 Mac에는 ~/.zshrc가 없어서, touch를 빼먹고 설치했다면 이 줄이 없고 tail은 No such file or directory라고 해요. 그때는 touch ~/.zshrc를 치고 설치 명령을 다시 쳐요. 그다음 터미널을 새로 열어요. Windows는 nvm-windows를 설치한 뒤 Git Bash를 새로 열어요." + " 이 줄은 nvm을 불러오지 않은 Mac의 zsh에서 실제로 친 결과예요. Git Bash에서는 같은 뜻으로 bash: nvm: command not found라고 나와요. 아래 세 줄은 nvm 0.42.0 설치 스크립트가 ~/.zshrc에 더하는 줄 그대로예요.", ("p5", "자주 나는 오류"),
+         extra=[p("position:absolute;left:900px;top:396px;width:924px;text-align:right;font-size:24px;color:" + GRAY, "Git Bash에서는 bash: nvm: command not found로 나와요", rise(2)),
+                p("position:absolute;left:96px;top:706px;font-size:26px;font-weight:700;color:" + GRAY, "tail -3 ~/.zshrc에 이 세 줄이 보이면 설치는 된 거예요", rise(4)),
                 f'<div{rise(4)} style="position:absolute;left:96px;top:756px;width:1728px;box-sizing:border-box;border-radius:12px;background:{ED_BG};padding:20px 28px">'
                 + "".join(p(f"font-family:{MONO};font-size:22px;line-height:1.6;color:#D4D4D4;white-space:pre", e(l)) for l in ZR) + '</div>'])
 
@@ -912,7 +912,7 @@ o.append(sh.mark(4, 0, 0, ".  ..  .gitignore  ", ".nvmrc", NVM))
 TX = 1290
 for b, txt, col, od in [(0, "node_modules가 없어요", NM, None), (1, ".nvmrc대로 26으로", V26, 1), (2, "package.json대로 받기", NPM, 2), (3, "scripts의 start 실행", GR, 3)]:
     o.append(tag(TX, sh.cy(b, -1), txt, col, od, 26))
-W("x-friend", o, "친구가 GitHub에 올린 카페 프로젝트를 받았다고 해 봐요. ls -a로 보면 node_modules는 없고 .nvmrc, .gitignore, package.json, package-lock.json, main.js가 있어요. 먼저 nvm use로 .nvmrc에 적힌 26으로 바꿔요. 그다음 npm install로 package.json에 적힌 패키지를 받아요. 마지막으로 npm start로 실행해요. 어떤 Node 프로젝트를 받아도 이 세 줄로 시작해요. 무엇을 실행할지 모르면 npm run으로 scripts부터 봐요." + REAL + " 받은 프로젝트는 연습 폴더의 파일을 friend-cafe 폴더로 옮겨서 만들었어요.", ("p6", "실제 상황"))
+W("x-friend", o, "친구가 GitHub에 올린 카페 프로젝트를 받았다고 해 봐요. ls -a로 보면 node_modules는 없고 .nvmrc, .gitignore, package.json, package-lock.json, main.js가 있어요. 먼저 nvm use로 .nvmrc에 적힌 26으로 바꿔요. 그다음 npm install로 package.json에 적힌 패키지를 받아요. 마지막으로 npm start로 실행해요. nvm use와 npm install은 다른 Node 프로젝트를 받아도 똑같이 쳐요. 마지막 줄은 프로젝트마다 달라요. scripts에 start가 없는 프로젝트도 많아서, npm run으로 이름부터 보고 그 이름으로 켜요." + REAL + " 받은 프로젝트는 연습 폴더의 파일을 friend-cafe 폴더로 옮겨서 만들었어요.", ("p6", "실제 상황"))
 
 o = [sec("x-vite")] + head(P6, "Node 26으로 바꾸면 1파트에서 멈춘 명령이 첫 질문까지 가요")
 VT = [l for l in out("vite26")]
@@ -937,7 +937,7 @@ W("x-vite", o, "1파트에서 Node 18 때문에 멈춘 명령을 다시 쳐요. 
 # end
 # =====================================================================================================================
 o = [sec("trouble")] + head("정리", "막혔을 때 보는 표")
-rows = [("npm create vite가 SyntaxError로 멈춰요", "node -v로 버전 보기, nvm use 26"), ("nvm: command not found", "터미널 닫고 새로 열기"), ("새 터미널마다 버전이 돌아가요", "nvm alias default 26"),
+rows = [("npm create vite가 SyntaxError로 멈춰요", "node -v로 버전 보기, nvm use 26"), ("command not found: nvm", "터미널 닫고 새로 열기"), ("새 터미널마다 버전이 돌아가요", "nvm alias default 26"),
         ("Could not read package.json", "pwd로 폴더 보고 cd로 프로젝트 폴더에"), ('Missing script: "dev"', "npm run으로 이름 보기"), ("Cannot find module '이름'", "npm install"),
         ("404 Not Found", "패키지 이름 철자 보기")]
 o.append(table(96, 196, 1728, ["이런 게 보이면", "이렇게 해요"], [(e(a), e(b)) for a, b in rows], [860, 868], fs=28, rowh=86, mono=[1], attrs=STAGGER(1)))
@@ -972,7 +972,7 @@ def sheet(x, title, color, rows):
 
 o += sheet(96, "nvm: Node 버전", NVM, CA)
 o += sheet(984, "npm: 패키지와 실행", NPM, CB)
-W("cheatsheet", o, "nvm과 npm에서 자주 쓰는 줄을 한 장에 모았어요. 왼쪽은 Node 버전을 고르는 nvm, 오른쪽은 프로젝트에서 쓰는 npm이에요. Windows의 nvm-windows는 목록이 nvm list, LTS가 nvm install lts예요. 실습하다 기억나지 않으면 이 장을 열어 봐요.")
+W("cheatsheet", o, "nvm과 npm에서 자주 쓰는 줄을 한 장에 모았어요. 왼쪽은 Node 버전을 고르는 nvm, 오른쪽은 프로젝트에서 쓰는 npm이에요. Windows의 nvm-windows는 LTS가 nvm install lts이고, 지금 버전은 node -v로 봐요. 실습하다 기억나지 않으면 이 장을 열어 봐요.")
 
 # ---------- order and toc ----------
 PARTS = [("Warning", V18, "버전이 하나뿐이면", "why-vite", "big"), ("Settings", NVM, "nvm으로 Node 버전 고르기", "nvm-install", "mac-win"),

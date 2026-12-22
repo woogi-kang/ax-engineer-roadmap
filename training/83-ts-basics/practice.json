@@ -1,14 +1,22 @@
 {
  "v": 1,
  "kind": "react",
- "source": "83-ts-basics 덱의 TypeScript 실습 코드",
+ "source": "83-ts-basics 덱의 TypeScript 실습 코드와 npx tsc(TypeScript 7.0.2) 검사 출력",
  "cells": [
+  {
+   "id": "e1-wrong-arg",
+   "page": 8,
+   "title": "틀린 코드 고치기: 글자를 넘긴 샷 추가",
+   "part": "2 · 검사하고 실행하기",
+   "goal": "실행하면 오류 없이 라떼 값이 5,000500원으로 나와요. 이 칸은 타입을 지우고 실행만 해서, 타입을 어겨도 알려 주지 않아요. 맨 위 주석이 같은 코드를 npx tsc로 검사한 출력이에요(길어서 줄을 나눴어요). 줄 번호와 메시지를 읽고 고쳐서 라떼가 5500원이 나오게 해 봐요.",
+   "code": "// npx tsc --noEmit main.ts\n// main.ts:12:30 - error TS2345:\n// Argument of type 'string' is\n// not assignable to parameter of\n// type 'number'.\n\nfunction addShot(price: number, shot: number): number {\n  return price + shot;\n}\n\nconsole.log(\"아메리카노: \" + addShot(4500, 500) + \"원\");\nconsole.log(\"라떼: \" + addShot(\"5,000\", 500) + \"원\");\n"
+  },
   {
    "id": "s0-basic-types",
    "page": 11,
    "title": "변수, 배열, 객체에 타입 적기",
    "part": "3 · 값, 배열, 객체에 타입",
-   "goal": "string, number, boolean과 배열·객체 타입을 적고 값을 출력해 봐요.",
+   "goal": "string, number, boolean과 배열·객체 타입을 적고 값을 출력해 봐요. 이 칸은 타입을 지우고 실행만 해요. 타입을 어겨도 알려 주지 않으니 검사는 VS Code와 npx tsc로 해요.",
    "code": "const cafeName: string = \"우리 카페\";\nconst price: number = 4500;\nconst isOpen: boolean = true;\n\nconst prices: number[] = [4500, 5000, 5500];\nconst featured: { name: string; price: number } = {\n  name: \"아메리카노\",\n  price: 4500,\n};\n\nconsole.log(cafeName, isOpen ? \"영업 중\" : \"준비 중\");\nconsole.log(\"대표 메뉴:\", featured.name, featured.price + \"원\");\nconsole.log(\"메뉴 수:\", prices.length, \"첫 가격:\", price);\n"
   },
   {
@@ -16,8 +24,16 @@
    "page": 15,
    "title": "type으로 메뉴 객체 모양에 이름 붙이기",
    "part": "4 · type과 interface",
-   "goal": "Menu 타입을 정의해 배열에 담고 품절이 아닌 메뉴만 골라 출력해 봐요.",
+   "goal": "Menu 타입을 정의해 배열에 담고 품절이 아닌 메뉴만 골라 출력해 봐요. 이 칸은 타입을 지우고 실행만 해요. 타입을 어겨도 알려 주지 않으니 검사는 VS Code와 npx tsc로 해요.",
    "code": "type Menu = {\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n\nconst menus: Menu[] = [\n  { name: \"아메리카노\", price: 4500, soldOut: false },\n  { name: \"라떼\", price: 5000, soldOut: true },\n  { name: \"모카\", price: 5500, soldOut: false },\n];\n\nconst available = menus.filter((m) => !m.soldOut);\nconsole.log(\"전체 메뉴 수:\", menus.length);\nconsole.log(\"주문 가능:\", available.map((m) => `${m.name}(${m.price}원)`).join(\", \"));\n"
+  },
+  {
+   "id": "e2-wrong-key",
+   "page": 15,
+   "title": "틀린 코드 고치기: 품절인데 주문이 돼요",
+   "part": "4 · type과 interface",
+   "goal": "모카는 품절인데 실행하면 주문 가능에 나와요. 맨 위 주석이 npx tsc로 검사한 출력이에요. 메시지에서 고칠 이름을 찾아 아메리카노만 남게 해 봐요.",
+   "code": "// npx tsc --noEmit main.ts\n// main.ts:18:30 - error TS2561:\n// Object literal may only specify\n// known properties, but 'soldout'\n// does not exist in type 'Menu'.\n// Did you mean to write\n// 'soldOut'?\n\ntype Menu = {\n  name: string;\n  price: number;\n  soldOut?: boolean;\n};\n\nconst menus: Menu[] = [\n  { name: \"아메리카노\", price: 4500 },\n  { name: \"라떼\", price: 5000, soldOut: true },\n  { name: \"모카\", price: 5500, soldout: true },\n];\n\nconst available = menus.filter((m) => !m.soldOut);\nconsole.log(\"주문 가능: \" + available.map((m) => m.name).join(\", \"));\n"
   },
   {
    "id": "s2-optional",
@@ -42,6 +58,14 @@
    "part": "4 · type과 interface",
    "goal": "interface로 객체 모양을 정의하고 함수 매개변수에 적용해 출력해 봐요.",
    "code": "interface CafeMenu {\n  name: string;\n  price: number;\n  iceOnly?: boolean;\n}\n\nfunction formatMenu(item: CafeMenu): string {\n  const tag = item.iceOnly ? \" [ICE ONLY]\" : \"\";\n  return `${item.name}${tag} - ${item.price}원`;\n}\n\nconsole.log(formatMenu({ name: \"아메리카노\", price: 4500 }));\nconsole.log(formatMenu({ name: \"아인슈페너\", price: 6000, iceOnly: true }));\n"
+  },
+  {
+   "id": "e3-wrong-cart",
+   "page": 27,
+   "title": "틀린 코드 고치기: 세 잔인데 21잔이 나와요",
+   "part": "6 · 오류와 실제 상황",
+   "goal": "두 잔과 한 잔을 담았는데 실행하면 모두 21잔이 나와요. 맨 위 주석의 검사 출력을 읽고, 넣은 값과 적은 타입 중 틀린 쪽을 고쳐 3잔이 나오게 해 봐요. 이 칸은 타입을 지우고 실행만 해요. 타입을 어겨도 알려 주지 않으니 검사는 VS Code와 npx tsc로 해요.",
+   "code": "// npx tsc --noEmit main.ts\n// main.ts:10:17 - error TS2322:\n// Type 'string' is not assignable\n// to type 'number'.\n\ntype CartItem = { name: string; qty: number };\n\nconst cart: CartItem[] = [\n  { name: \"아메리카노\", qty: 2 },\n  { name: \"라떼\", qty: \"1\" },\n];\n\nconst cups = cart.reduce((sum, item) => sum + item.qty, 0);\nconsole.log(\"모두 \" + cups + \"잔\");\n"
   },
   {
    "id": "s5-fn-cart",

@@ -111,8 +111,8 @@ VS = [("첫 페이지", "index.html, 목록을 적어 둠", "index.html, 빈 #ro
       ("화면 만들기", "createElement, append", "App의 JSX를 render"), ("모양", "style.css를 link로", "index.css, App.css를 import"),
       ("그림", "images/ 폴더, 경로로", "src/assets에서 import, public"), ("띄우기", "Live Preview (3000)", "npm run dev (5173)"),
       ("브라우저가 읽는 것", "우리가 쓴 파일 그대로", "Vite가 바꾼 JS")]
-o.append(p(f"position:absolute;left:520px;top:196px;font-size:30px;font-weight:900;color:{GRAY}", "74 ~/js-web"))
-o.append(p(f"position:absolute;left:1180px;top:196px;font-size:30px;font-weight:900;color:{APPC}", "82 ~/my-cafe"))
+o.append(p(f"position:absolute;left:520px;top:196px;font-size:30px;font-weight:900;color:{GRAY}", "자바스크립트 8강 ~/js-web"))
+o.append(p(f"position:absolute;left:1180px;top:196px;font-size:30px;font-weight:900;color:{APPC}", "React 3강 ~/my-cafe"))
 rr = []
 for k, (a_, b_, c_) in enumerate(VS):
     y = 256 + k * 96
@@ -159,10 +159,10 @@ cy_ = bn.top + bn.h + 40
 o.append(underline(2, 1052, 1052 + tw("does not provide an export named 'default'", 22) * 0.62, cy_ + DT_TAB + 6 + 9 + 33 * 2 + 30, RED, 5))
 fix = ed_lines("src/App.tsx", ["export default App;"], 96, 640, 820, fs=32, attrs=rise(3))
 fix.start = 5
-o.append(sat_label(96, 604, "고치기: 마지막 줄을 되살려요", GR, rise(3)))
+o.append(sat_label(96, 604, "고치기: 마지막 줄을 되살려 저장하고 새로고침(F5)해요", GR, rise(3)))
 o.append(fix.html())
 o.append(note(96, fix.top + fix.h + 30, 820, "main.tsx의 <b>import App from './App.tsx'</b>가 가져갈 것을 못 찾았다는 뜻이에요.", SUB, 26, rise(3)))
-W("enoexport", o, "App.tsx 마지막 줄 export default App을 지우고 저장해 봐요. 화면이 하얗게 비어요. F12의 Console에는 Uncaught SyntaxError: The requested module '/src/App.tsx' does not provide an export named 'default'가 나와요. App.tsx가 기본으로 내보내는 것이 없다는 뜻이에요. main.tsx 4줄 import App from './App.tsx'가 가져갈 것을 못 찾아서 아무것도 그리지 못했어요. 마지막 줄에 export default App을 되살리면 돌아와요. 화면이 하얗게 비면 먼저 F12 Console을 여는 습관을 들여요." + SHOT + " Console 줄은 그때 Chromium이 알린 오류 문구를 그대로 옮긴 그림이에요." + PRET)
+W("enoexport", o, "App.tsx 마지막 줄 export default App을 지우고 저장한 다음 새로고침(F5, Mac은 Cmd+R)해 봐요. 화면이 하얗게 비어요. F12의 Console에는 Uncaught SyntaxError: The requested module '/src/App.tsx' does not provide an export named 'default'가 나와요. App.tsx가 기본으로 내보내는 것이 없다는 뜻이에요. main.tsx 4줄 import App from './App.tsx'가 가져갈 것을 못 찾아서 아무것도 그리지 못했어요. 마지막 줄에 export default App을 되살려 저장하고 한 번 더 새로고침하면 돌아와요. 파일을 불러오다 멈춘 페이지는 저장만으로 다시 그려지지 않아요. 화면이 하얗게 비면 먼저 F12 Console을 여는 습관을 들여요." + SHOT + " Console 줄은 그때 Chromium이 알린 오류 문구를 그대로 옮긴 그림이에요." + PRET)
 
 # two parents → overlay
 o = [sec("etwo")] + head(P4, "return 안에 태그를 두 덩어리로 두면 Vite가 빨간 창을 띄워요", RED)
@@ -311,7 +311,7 @@ W("recap", o, "오늘 따라간 길을 정리해요. index.html은 빈 자리 #r
 
 o = [sec("cheatsheet", bg="#FFFFFF")] + head("한 장 요약", "my-cafe 폴더 지도와 명령", GRAY)
 CA = [("index.html", "탭 이름, lang, 빈 #root", WEB), ("src/main.tsx", "#root에 App을 render, 거의 안 고침", MAINC), ("src/App.tsx", "화면 내용(JSX), 가장 자주 고침", APPC),
-      ("src/index.css", "페이지 전체 모양", CSSC), ("src/App.css", "App 안의 모양", CSSC), ("src/assets/", "import해서 쓰는 그림", APPC),
+      ("src/index.css", "페이지 전체 모양", CSSC), ("src/App.css", "App에서 쓸 모양", CSSC), ("src/assets/", "import해서 쓰는 그림", APPC),
       ("public/", "이름 그대로 쓰는 파일", PUB), ("vite.config.ts", "Vite 설정(포트 등)", CFG), ("package.json", "scripts, 패키지 목록", CFG), ("node_modules/", "열지 않아요", GRAY)]
 CB = [("npm run dev", "개발 서버 켜기 (localhost:5173)"), ("Ctrl+C", "개발 서버 끄기"), ("npm run build", "완성본을 dist에"), ("npm run preview", "dist 미리 보기"),
       ("npm run lint", "코드 검사 (oxlint)"), ("Ctrl+U", "소스 보기, Mac Cmd+Option+U"), ("F12", "Elements, Console")]

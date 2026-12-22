@@ -787,7 +787,8 @@ tt = Term(96, 640, 1300, [("out", ["ts-basics % \x1b[1mls\x1b[22m"]), ("out", cl
 o.append(tt.html())
 o.append(box(4, tt.left + 20, tt.ry(1) + 2, ttw("main.js", 26) + 16, tt.lh, TSB, 3, 6))
 o.append(note(96, tt.top + tt.h + 30, 1728, "React 프로젝트에서는 이 일을 Vite가 저장할 때마다 대신해요. 오늘은 --noEmit으로 검사만 해요.", INK, 28, rise(5)))
-W("emit", o, "tsc가 타입을 지우는 모습을 한 번 봐요. --noEmit 없이 npx tsc main.ts를 치면 같은 폴더에 main.js가 생겨요. 왼쪽 main.ts와 비교하면 : number 두 곳이 사라졌어요. 맨 위 use strict 줄과 네 칸 들여쓰기는 tsc가 바꾼 모양이고 뜻은 같아요. 브라우저와 node가 실행하는 것은 이 JS예요. React 프로젝트에서는 Vite가 이 일을 저장할 때마다 해 줘서 main.js 같은 파일을 직접 볼 일이 없어요. 오늘은 node main.ts로 바로 실행하니까 JS 파일을 만들 필요가 없어서 --noEmit으로 검사만 해요. 생긴 main.js는 지워도 돼요." + REALT + " 오른쪽 main.js는 tsc가 만든 파일을 그대로 옮겼어요.")
+o.append(note(96, tt.top + tt.h + 82, 1728, "비교가 끝나면 main.js를 지워요. 열어 두면 같은 이름이 두 파일에 있다고 main.ts에 빨간 줄이 생겨요.", RED, 28, rise(6)))
+W("emit", o, "tsc가 타입을 지우는 모습을 한 번 봐요. --noEmit 없이 npx tsc main.ts를 치면 같은 폴더에 main.js가 생겨요. 왼쪽 main.ts와 비교하면 : number 두 곳이 사라졌어요. 맨 위 use strict 줄과 네 칸 들여쓰기는 tsc가 바꾼 모양이고 뜻은 같아요. 브라우저와 node가 실행하는 것은 이 JS예요. React 프로젝트에서는 Vite가 이 일을 저장할 때마다 해 줘서 main.js 같은 파일을 직접 볼 일이 없어요. 오늘은 node main.ts로 바로 실행하니까 JS 파일을 만들 필요가 없어서 --noEmit으로 검사만 해요. 비교가 끝나면 main.js를 지워요. VS Code에 main.js를 열어 두면 같은 이름이 두 파일에 있다고 봐서, 멀쩡한 main.ts의 addShot에 Duplicate function implementation이라는 빨간 줄이 생겨요. 코드가 틀린 게 아니니 main.ts는 고치지 않아요. main.js를 지우거나 탭을 닫으면 사라져요." + REALT + " 오른쪽 main.js는 tsc가 만든 파일을 그대로 옮겼어요.")
 
 # =====================================================================================================================
 # Part 3: values, arrays, objects
@@ -888,7 +889,8 @@ o.append(tag(1136, 440, "그냥 실행하면 그 줄에서 멈춰요", RED, 3, 2
 c2 = nterm("optional-ok", 96, ed.top + ed.h + 124, 960, 19)
 o.append(f'<div{rise(4)}>' + c2.html() + '</div>')
 o.append(tag(96, c2.top - 30, "그 줄을 지우고 자바스크립트 11강의 ??로 채우면", GR, 4, 24, lead=False))
-W("optional", o, "주문 메모처럼 있을 때도 없을 때도 있는 키는 이름 뒤에 물음표를 붙여요. memo?: string은 memo가 없어도 되고, 있으면 글자라는 뜻이에요. 그래서 메모 없는 주문 a도 빨간 줄이 없어요. 대신 a.memo.length처럼 바로 꺼내면 빨간 줄이에요. a.memo가 undefined일 수 있다는 경고예요. 정말로 그냥 실행하면 오른쪽처럼 그 줄에서 TypeError로 멈춰요. TypeScript는 실행하기 전에 이 자리를 짚어 준 거예요. 자바스크립트 11강에서 배운 ?? 로 없을 때 쓸 값을 정하면 빨간 줄이 사라지고 요청 없음과 샷 추가가 찍혀요." + REALTS + REALN + " 오류 아래 Node 안쪽 at 줄은 한 줄로 줄였어요." + PRET)
+o.append(note(1136, con.top + con.h + 24, 688, "React 3강의 getElementById('root')! 끝에 붙은 !는 '없을 리 없어요'라고 검사기에 알려 주는 표시예요. 실행할 때 챙겨 주지는 않아요.", INK, 24, rise(5)))
+W("optional", o, "주문 메모처럼 있을 때도 없을 때도 있는 키는 이름 뒤에 물음표를 붙여요. memo?: string은 memo가 없어도 되고, 있으면 글자라는 뜻이에요. 그래서 메모 없는 주문 a도 빨간 줄이 없어요. 대신 a.memo.length처럼 바로 꺼내면 빨간 줄이에요. a.memo가 undefined일 수 있다는 경고예요. 정말로 그냥 실행하면 오른쪽처럼 그 줄에서 TypeError로 멈춰요. TypeScript는 실행하기 전에 이 자리를 짚어 준 거예요. 자바스크립트 11강에서 배운 ?? 로 없을 때 쓸 값을 정하면 빨간 줄이 사라지고 요청 없음과 샷 추가가 찍혀요. 3강 main.tsx의 getElementById('root') 끝에 붙은 느낌표도 같은 이야기예요. getElementById는 못 찾으면 null을 줘서 그냥 쓰면 빨간 줄이 생겨요. 느낌표는 index.html에 #root가 꼭 있으니 없을 때를 묻지 말라는 표시예요. 검사만 넘어가고 정말로 없으면 실행하다 멈춰요. 그래서 우리 코드에서는 ??를 먼저 써요." + REALTS + REALN + " 오류 아래 Node 안쪽 at 줄은 한 줄로 줄였어요." + PRET)
 
 o = [sec("union")] + head(P4, '"S" | "M" | "L"처럼 넣을 수 있는 값을 정해 둘 수 있어요')
 ed = eds("union", 96, 196, 1000, 30)
@@ -981,8 +983,8 @@ W("fn-callback", o, "자바스크립트 5강과 6강에서 배운 filter, map, r
 o = [sec("compare")] + head(P5, "문법은 자바스크립트 1~12강의 JS 그대로예요. 달라지는 건 알려 주는 때예요")
 rows = [["실수", "JS (node main.js)", "TypeScript (빨간 줄)"],
         ['addShot(5000, "500")', "5000500 (자바스크립트 2강)", "글자를 숫자 자리에 못 넣어요"],
-        ["latte.prcie", "undefined, NaN (70)", "Did you mean 'price'?"],
-        ["total(4500)", "NaN (69)", "Expected 2 arguments"],
+        ["latte.prcie", "undefined, NaN (자바스크립트 5강)", "Did you mean 'price'?"],
+        ["total(4500)", "NaN (자바스크립트 4강)", "Expected 2 arguments"],
         ["a.memo.length", "실행 중 TypeError (자바스크립트 11강)", "possibly 'undefined'"],
         ["if 안의 오타", "그 줄이 실행될 때", "저장할 때 바로"]]
 o.append(table(96, 210, 1728, rows[0], rows[1:], [520, 560, 648], fs=28, rowh=96, mono=[0], colors={1: JSY, 2: TSB, ("h", 1): JSY, ("h", 2): TSB}, attrs=STAGGER(1)))
@@ -1037,11 +1039,13 @@ W("e-runtime", o, "TypeScript가 못 잡는 경우도 있어요. 자바스크립
 o = [sec("e-dev")] + head(P6, "React 프로젝트의 npm run dev는 타입 검사를 안 해요")
 app = TS["react"]["app"].split("\n")
 ln = TS["react"]["errLine"]
-seg = app[ln - 3:ln + 1]
-ed = Ed(96, 196, 900, seg, fname="App.tsx", fs=28, folder="my-cafe", start=ln - 2)
+h1 = next(k for k, l in enumerate(app) if "<h1>{shop}</h1>" in l)
+seg = app[ln - 3:ln] + ["", app[h1]]
+ed = Ed(96, 196, 900, seg, fname="App.tsx", fs=26, folder="my-cafe", nums=[ln - 2, ln - 1, ln, ln + 1, h1 + 1], raw_html={3: f'<span style="color:{ED_LN}">  …</span>'})
 o.append(ed.html())
 x = ed.cx(2, "  const ")
-o.append(squig(1, x, x + tw("shop", 28), ed.ly(2) + ed.fs * ed.lh - 9))
+o.append(squig(1, x, x + tw("shop", 26), ed.ly(2) + ed.fs * ed.lh - 9))
+o.append(tag(ed.end(4) + 20, ed.cy(4), "제목에서 shop을 써요", OR, 1, 22))
 o.append(hover(ed.left + 60, ed.top + ed.h + 12, 780, "Type 'number' is not assignable to type 'string'.", "2322", 1))
 dev = clean(TS["react"]["dev"])
 td = Term(96, ed.top + ed.h + 110, 900, [("out", dev)], 19, cmd="npm run dev", prompt=False, lh=1.35, attrs=rise(2))
@@ -1054,7 +1058,7 @@ tb.prompt_html = (lambda c, _f=tb.prompt_html: _f(c).replace("ts-basics %", "my-
 o.append(tb.html())
 o.append(tag(1036, tb.top + tb.h + 30, "build는 검사하고 멈춰요", RED, 3, 24, lead=False))
 o.append(note(1036, tb.top + tb.h + 100, 788, "저장할 때마다 빨간 줄을 보고, 올리기 전에는 npm run build로 한 번 더 검사해요.", INK, 30, rise(4)).replace("font-size:30px", "font-size:30px;font-weight:700"))
-W("e-dev", o, "2강에서 만든 my-cafe 프로젝트에서도 같은 일이 있어요. App.tsx에 숫자 1004를 글자 타입 변수에 넣었더니 VS Code에 빨간 줄이 생겼어요. 그런데 npm run dev로 켠 개발 서버는 아무 말 없이 화면을 띄워요. Vite는 빨리 보여 주려고 타입을 지우기만 하고 검사는 하지 않아요. 검사는 npm run build가 해요. package.json의 build 명령이 tsc -b로 먼저 검사하고 통과해야 vite build로 넘어가요. 그래서 오류가 있으면 Found 1 error를 찍고 멈춰요. 개발할 때는 빨간 줄을 보고, 올리기 전에는 npm run build로 한 번 더 확인해요." + f" 터미널 줄은 npm create vite@latest my-cafe -- --template react-ts로 만든 프로젝트(TypeScript {TS['react']['pkg']}, Vite 8)에서 실제로 실행한 출력이에요. App.tsx는 Vite 템플릿 모양 그대로라 Prettier를 거치지 않았고, 9번 줄에 shop 변수를 더하고 h1 글자를 {{shop}}으로 바꿨어요. npm run dev는 ready까지 기다렸다 멈췄어요.")
+W("e-dev", o, "2강에서 만든 my-cafe 프로젝트에서도 같은 일이 있어요. App.tsx에 숫자 1004를 글자 타입 변수에 넣고 h1에서 그 변수를 썼더니 VS Code에 빨간 줄이 생겼어요. h1에서 쓰지 않으면 선언만 하고 안 썼다는 오류가 하나 더 나와요. 그런데 npm run dev로 켠 개발 서버는 아무 말 없이 화면을 띄워요. Vite는 빨리 보여 주려고 타입을 지우기만 하고 검사는 하지 않아요. 검사는 npm run build가 해요. package.json의 build 명령이 tsc -b로 먼저 검사하고 통과해야 vite build로 넘어가요. 그래서 오류가 있으면 Found 1 error를 찍고 멈춰요. 개발할 때는 빨간 줄을 보고, 올리기 전에는 npm run build로 한 번 더 확인해요." + f" 터미널 줄은 npm create vite@latest my-cafe -- --template react-ts로 만든 프로젝트(TypeScript {TS['react']['pkg']}, Vite 8)에서 실제로 실행한 출력이에요. App.tsx는 Vite 템플릿 모양 그대로라 Prettier를 거치지 않았고, 9번 줄에 shop 변수를 더하고 h1 글자를 {{shop}}으로 바꿨어요. npm run dev는 ready까지 기다렸다 멈췄어요.")
 
 o = [sec("x-cart")] + head(P6, "실제 상황 1: 장바구니에 수량을 글자로 넣으면 바로 알아요")
 ed = eds("x-cart", 96, 196, 1180, 24)
@@ -1099,23 +1103,23 @@ o.append(note(1230, 210, 594, "tag?: 는 없어도 되는 키예요. 꺼낼 때 
 con = nterm("x-card-ok", 1230, 560, 594, 22)
 o.append(tag(1230, 530, "soldOut: false를 채우면", GR, 3, 24, lead=False))
 o.append(f'<div{rise(3)}>' + con.html() + '</div>')
-o.append(note(1230, 330, 594, "6강에서 이 데이터를 메뉴 카드 컴포넌트로 화면에 그려요. 모양을 먼저 정해 두면 카드에 빠진 값이 없어요.", INK, 26, rise(4)))
-W("x-card", o, "6강에서 메뉴 카드 컴포넌트를 만들 때 쓸 데이터의 모양을 미리 정해요. Menu에 이름, 가격, 품절 여부를 꼭 있는 키로 두고, 인기 같은 태그는 물음표를 붙여 없어도 되게 했어요. cardText는 자바스크립트 2강의 삼항 연산자와 자바스크립트 11강의 ??로 카드에 들어갈 글자를 만들어요. 모카에 soldOut을 빠뜨렸더니 빨간 줄이에요. JS였다면 soldOut이 undefined라서 품절이 아닌 것처럼 보여 아무도 모르고 지나갔을 거예요. soldOut: false를 채우면 오른쪽 아래처럼 카드 세 줄이 찍혀요." + REALTS + REALN + PRET)
+o.append(note(1230, 330, 594, "7강에서 이 데이터를 메뉴 카드 컴포넌트에 넘겨 화면에 그려요. 모양을 먼저 정해 두면 카드에 빠진 값이 없어요.", INK, 26, rise(4)))
+W("x-card", o, "7강에서 메뉴 카드 컴포넌트를 만들 때 쓸 데이터의 모양을 미리 정해요. Menu에 이름, 가격, 품절 여부를 꼭 있는 키로 두고, 인기 같은 태그는 물음표를 붙여 없어도 되게 했어요. cardText는 자바스크립트 2강의 삼항 연산자와 자바스크립트 11강의 ??로 카드에 들어갈 글자를 만들어요. 모카에 soldOut을 빠뜨렸더니 빨간 줄이에요. JS였다면 soldOut이 undefined라서 품절이 아닌 것처럼 보여 아무도 모르고 지나갔을 거예요. soldOut: false를 채우면 오른쪽 아래처럼 카드 세 줄이 찍혀요." + REALTS + REALN + PRET)
 
 # =====================================================================================================================
 # end
 # =====================================================================================================================
 o = [sec("trouble")] + head("막힐 때", "이렇게 보이면 이것부터 봐요")
 TR = [("node main.ts가 오류를 내요", "node -v가 22.18 이상인지 봐요. 낮으면 1강의 nvm으로 바꿔요"),
-      ("npx tsc가 안 돼요", "ts-basics 폴더에서 npm install -D typescript를 했는지 봐요"),
+      ("This is not the tsc command you are looking for", "TypeScript가 없는 폴더예요. ts-basics에서 npm install -D typescript를 해요"),
       ("빨간 줄이 있는데 실행은 돼요", "node와 npm run dev는 검사를 안 해요. 빨간 줄부터 고쳐요"),
       ("Parameter ... implicitly has an 'any' type", "매개변수 뒤에 : number 같은 타입을 적어요"),
       ("... is not assignable to type ...", "넣는 값과 적은 타입 중 틀린 쪽을 고쳐요"),
       ("Property ... does not exist on type", "키 이름 오타예요. Did you mean을 봐요"),
       ("... is possibly 'undefined'", "?가 붙은 키예요. ?? 나 ?. 로 없을 때를 챙겨요"),
-      ("Cannot redeclare block-scoped variable 'name'", "name, open은 브라우저에 이미 있는 이름이라 다른 이름을 써요")]
+      ("Cannot redeclare block-scoped variable 'name'", "npx tsc로 만든 main.js가 열려 있으면 지워요. 아니면 name, open처럼 브라우저에 이미 있는 이름이니 바꿔요")]
 o.append(table(96, 200, 1728, ["이렇게 보이면", "이렇게 해요"], [[e(a), e(b)] for a, b in TR], [800, 928], fs=24, rowh=88, mono=[], attrs=STAGGER(1)))
-W("trouble", o, "막혔을 때 보는 표예요. node main.ts가 안 되면 Node 버전부터 봐요. 22.18부터 .ts 파일을 바로 실행해요. npx tsc가 안 되면 그 폴더에 TypeScript를 설치했는지 봐요. 빨간 줄이 있어도 실행이 되는 것은 정상이에요. 실행은 검사를 안 하니까 빨간 줄은 직접 고쳐요. 영어 메시지는 6파트 첫 장의 세 가지 말부터 찾아요. 마지막 줄은 main.ts에 import도 export도 없으면 파일 전체가 한 공간이라서, 브라우저에 이미 있는 name, open 같은 이름과 겹칠 때 나요. 6강에서 import와 export를 쓰면 파일마다 따로가 돼서 사라져요." + " 마지막 줄의 메시지는 변수 이름을 open으로 지었을 때 npx tsc가 낸 실제 메시지(open 자리)를 name으로 바꿔 적었어요.", ("end", "정리"))
+W("trouble", o, "막혔을 때 보는 표예요. node main.ts가 안 되면 Node 버전부터 봐요. 22.18부터 .ts 파일을 바로 실행해요. This is not the tsc command가 나오면 TypeScript를 설치하지 않은 폴더예요. npx가 이름만 같은 다른 패키지를 받아 실행한 거예요. 빨간 줄이 있어도 실행이 되는 것은 정상이에요. 실행은 검사를 안 하니까 빨간 줄은 직접 고쳐요. 영어 메시지는 6파트 첫 장의 세 가지 말부터 찾아요. 마지막 줄은 두 가지 까닭으로 나요. 하나는 npx tsc main.ts로 만든 main.js를 열어 둔 경우예요. 두 파일에 같은 이름이 있다고 보는 거라 main.js를 지우면 사라져요. 다른 하나는 이름이 겹친 경우예요. main.ts에 import도 export도 없으면 파일 전체가 한 공간이라서, 브라우저에 이미 있는 name, open 같은 이름과 겹칠 때 나요. 6강에서 import와 export를 쓰면 파일마다 따로가 돼서 사라져요." + " 마지막 줄의 메시지는 변수 이름을 open으로 지었을 때 npx tsc가 낸 실제 메시지(open 자리)를 name으로 바꿔 적었어요.", ("end", "정리"))
 
 o = [sec("recap")] + head("정리", "이럴 때 이렇게 적어요")
 RC = [("변수에 값을 바로 넣을 때", "let price = 5000;", "안 적어도 알아내요"),
@@ -1128,8 +1132,8 @@ for k, (a, b_, c) in enumerate(RC):
     y = 200 + k * 100
     o.append(f'<div{rise(1)}{DELAY(k * 70)} style="position:absolute;left:96px;top:{y}px;width:1728px;height:100px;display:flex;flex-direction:row;align-items:center;border-top:2px solid {LINE}">'
              + p(f"width:520px;font-size:30px;font-weight:700;color:{INK}", e(a)) + p(f"width:820px;font-family:{MONO};font-size:30px;color:{TSB};white-space:pre", e(b_)) + p(f"font-size:26px;color:{SUB}", e(c)) + '</div>')
-o.append(p(f"position:absolute;left:96px;top:840px;width:1728px;font-size:32px;font-weight:700;line-height:1.5;color:{INK}", "다음: 5강에서 Tailwind CSS로 my-cafe를 꾸미고, 6강에서 메뉴 카드를 컴포넌트로 나눠요.", rise(2)))
-W("recap", o, "오늘 배운 것을 언제 적는지로 정리해요. 값을 바로 넣는 변수는 TypeScript가 알아내니까 안 적어도 돼요. 함수 매개변수는 꼭 적어요. 빈 배열로 시작할 때는 무엇을 담을지 몰라서 적어 줘요. 여러 곳에 쓰는 객체 모양은 type으로 이름을 붙여요. 없어도 되는 키는 물음표를 붙이고 꺼낼 때 ??로 챙겨요. 고를 값이 정해진 것은 세로 막대로 이어서 오타를 막아요. 다음 5강에서는 Tailwind CSS로 my-cafe를 꾸미고, 6강에서 메뉴 카드를 컴포넌트로 나눠요. .tsx 파일에서도 빨간 줄은 오늘처럼 읽으면 돼요.")
+o.append(p(f"position:absolute;left:96px;top:840px;width:1728px;font-size:32px;font-weight:700;line-height:1.5;color:{INK}", "다음: 5강에서 Tailwind CSS로 my-cafe를 꾸미고, 6강에서 화면을 컴포넌트로 나눠요.", rise(2)))
+W("recap", o, "오늘 배운 것을 언제 적는지로 정리해요. 값을 바로 넣는 변수는 TypeScript가 알아내니까 안 적어도 돼요. 함수 매개변수는 꼭 적어요. 빈 배열로 시작할 때는 무엇을 담을지 몰라서 적어 줘요. 여러 곳에 쓰는 객체 모양은 type으로 이름을 붙여요. 없어도 되는 키는 물음표를 붙이고 꺼낼 때 ??로 챙겨요. 고를 값이 정해진 것은 세로 막대로 이어서 오타를 막아요. 다음 5강에서는 Tailwind CSS로 my-cafe를 꾸미고, 6강에서 화면을 컴포넌트로 나눠요. .tsx 파일에서도 빨간 줄은 오늘처럼 읽으면 돼요.")
 
 o = [sec("cheatsheet")] + head("한 장 요약", "TypeScript 기초 한눈에 보기")
 

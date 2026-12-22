@@ -1,7 +1,7 @@
 # Slides of deck 82, part 1 and 2. Run through gen.py, which defines the helpers.
 
 SC = R["scen"]
-NEXT_TS, NEXT_TW, NEXT_COMP = "83", "84", "85"
+NEXT_TS, NEXT_TW, NEXT_COMP = "4강", "5강", "6강"
 
 # =====================================================================================================================
 # cover
@@ -25,7 +25,7 @@ ORDER.append("toc")
 # =====================================================================================================================
 P1 = "1. 화면은 어디서 오나요"
 idx = src("index.html")
-o = [sec("why")] + head(P1, "제목을 바꾸려고 index.html을 열었는데 글자가 없어요")
+o = [sec("why")] + head(P1, "화면에 보이는 글자가 index.html에는 없어요")
 ew = ed("index.html", idx, 96, 196, 860, fs=27)
 o.append(ew.html())
 BX, BW = 1010, 814
@@ -34,12 +34,12 @@ y0 = max(0, h1r[1] - 260)
 b = Browser(BX, 196, BW, SC["base"]["shot"], "localhost:5173", h_css=470, y0=y0, tid="why-b")
 o.append(b.html())
 o.append(box(1, *b.rect(h1r, 10), APPC, 5, 10))
-o.append(tag(BX, b.top + b.h + 44, "화면에는 Get started가 있어요", APPC, 1, 28, lead=False))
+o.append(tag(BX, b.top + b.h + 44, "2강에서 처음 본 화면에는 Get started가 있어요", APPC, 1, 28, lead=False))
 li = 9
 o.append(ew.ringw(2, li, "    ", '<div id="root"></div>', RED, 6))
-o.append(tag(ew.left, ew.top + ew.h + 44, "그런데 파일의 body에는 빈 div 하나뿐이에요", RED, 2, 28, lead=False))
-o.append(caption("이 글자는 어디서 왔고, 어느 파일을 고쳐야 바뀔까요?", 960, 3))
-W("why", o, "2강에서 npm run dev로 띄운 첫 화면이에요. 가운데 큰 글씨 Get started를 우리 카페로 바꾸고 싶어요. HTML과 CSS 1강부터 6강까지 HTML을 배웠으니 index.html부터 열어요. 그런데 body 안에는 id가 root인 빈 div 하나와 script 한 줄뿐이에요. Get started라는 글자도, 버튼도, 그림도 없어요. 파일에는 없는데 화면에는 있어요. 이 글자는 어디서 왔을까요? 오늘은 이 질문에 답하면서 프로젝트의 파일을 하나씩 읽어요." + TPL + SHOT, ("p1", "화면은 어디서 오나요"))
+o.append(tag(ew.left, ew.top + ew.h + 44, "파일의 body에는 빈 div 하나뿐이에요", RED, 2, 28, lead=False))
+o.append(caption("App.tsx에 적은 글자가 어떤 길을 지나 이 화면에 나올까요?", 960, 3))
+W("why", o, "지난 강의에서 App.tsx의 Get started를 우리 카페로 바꾸니 화면의 큰 글씨가 바뀌었어요. 오른쪽 그림은 바꾸기 전, 2강에서 처음 띄운 화면이에요. HTML과 CSS 1강부터 6강까지 배운 대로라면 화면의 글자는 index.html에 있어야 해요. 그런데 열어 보면 body 안에는 id가 root인 빈 div 하나와 script 한 줄뿐이에요. 제목도, 버튼도, 그림도 없어요. App.tsx에 적은 글자가 어떤 길을 지나 화면에 나왔을까요? 오늘은 이 질문에 답하면서 프로젝트의 파일을 하나씩 읽어요." + TPL + SHOT, ("p1", "화면은 어디서 오나요"))
 
 # source vs Elements
 o = [sec("source")] + head(P1, "소스 보기는 비어 있고, Elements에는 화면 내용이 다 있어요")
@@ -142,7 +142,7 @@ for g, title, sub, od in groups:
 W("map", o, "VS Code 왼쪽 탐색기에 보이는 my-cafe 폴더 전체예요. 파일이 많아 보여도 다섯 덩어리예요. index.html은 첫 페이지예요. src는 우리가 고치는 코드와 그림이 들어 있는 곳이고, 수업에서 고치는 파일은 거의 여기 있어요. public은 이름을 바꾸지 않고 그대로 내보내는 파일이에요. 회색은 설정 파일이에요. Vite, TypeScript, 코드 검사, Git이 읽는 파일이라 처음엔 그대로 둬요. node_modules는 npm install이 받은 패키지 폴더예요. 1강에서 본 것처럼 열어 볼 일도, GitHub에 올릴 일도 없어요. 순서는 VS Code 탐색기처럼 폴더 먼저, 그다음 파일을 이름순으로 두었어요." + " 파일 목록은 create-vite 9.4.0으로 만들고 npm install까지 한 실제 폴더예요.")
 
 # smallest
-o = [sec("smallest")] + head(P1, "App.tsx를 세 줄로 바꾸면 화면이 통째로 바뀌어요")
+o = [sec("smallest")] + head(P1, "App.tsx를 다섯 줄로 바꾸면 화면이 통째로 바뀌어요")
 hello = R["hello"]
 eh = ed("src/App.tsx", hello, 96, 200, 860, fs=34)
 o.append(eh.html())
@@ -156,7 +156,7 @@ o.append(f'<div{rise(2)}>' + hb.html() + '</div>')
 o.append(box(3, *hb.rect(SC["hello"]["rects"][0], 10), APPC, 5, 10))
 o.append(tag(1010, hb.top + hb.h + 44, "새로고침 없이 바로 바뀌어요", APPC, 3, 28, lead=False))
 o.append(why("화면 내용은 App.tsx 한 곳에 모여 있어서, 이 파일만 고치면 화면이 바뀌어요.", 4))
-W("smallest", o, "가장 짧게 확인해 봐요. App.tsx를 열어 내용을 모두 지우고 이 다섯 줄만 남겨요. return 뒤에 h1 태그로 우리 카페라고 적었어요. 저장하면 터미널에 hmr update /src/App.tsx 한 줄이 찍혀요. Vite가 바뀐 파일만 브라우저에 다시 보냈다는 뜻이에요. 브라우저를 보면 그림과 버튼은 사라지고 우리 카페만 남았어요. 새로고침을 누르지 않았는데 바뀌었어요. 2강에서 글자 하나 바꿔 본 그 장면이에요. 화면에 나오는 내용은 모두 App.tsx에서 왔다는 게 확인됐어요. 글자가 왼쪽 위에 붙은 건 index.css의 모양 때문이고, 뒤에서 봐요." + " 저장 전 템플릿 파일은 작은따옴표에 세미콜론이 없지만, 저장할 때 Prettier가 정리해서 큰따옴표와 세미콜론이 붙을 수 있어요. 뜻은 같아요." + TERMN + SHOT)
+W("smallest", o, "가장 짧게 확인해 봐요. App.tsx를 열어 내용을 모두 지우고 이 다섯 줄만 남겨요. return 뒤에 h1 태그로 우리 카페라고 적었어요. 저장하면 터미널에 hmr update /src/App.tsx 한 줄이 찍혀요. Vite가 바뀐 파일만 브라우저에 다시 보냈다는 뜻이에요. 브라우저를 보면 그림과 버튼은 사라지고 우리 카페만 남았어요. 새로고침을 누르지 않았는데 바뀌었어요. 2강에서 글자 하나 바꿔 본 그 장면이에요. 화면에 나오는 내용은 모두 App.tsx에서 왔다는 게 확인됐어요. 글자가 위쪽 가운데에 놓인 건 index.css의 모양 때문이고, 뒤에서 봐요." + " 저장 전 템플릿 파일은 작은따옴표에 세미콜론이 없지만, 저장할 때 Prettier가 정리해서 큰따옴표와 세미콜론이 붙을 수 있어요. 뜻은 같아요." + TERMN + SHOT)
 
 # =====================================================================================================================
 # Part 2: index.html → main.tsx → App.tsx
@@ -176,7 +176,7 @@ o.append(tag(ei.end(6) + 24, ei.cy(6), "탭 이름은 여기서 바꿔요", GR, 
 # 74 comparison satellite
 old = ["<ul id=\"menu\">", "  <li>아메리카노 4500원</li>", "  …", "</ul>", '<script src="main.js"></script>']
 CX74 = 1150
-o.append(sat_label(CX74, 560, "74 js-web/index.html의 body 끝", GRAY, rise(4)))
+o.append(sat_label(CX74, 560, "자바스크립트 8강 index.html의 body 끝", GRAY, rise(4)))
 o.append(f'<div{rise(4)} style="position:absolute;left:{CX74}px;top:600px;width:674px;padding:22px 28px;box-sizing:border-box;border-radius:14px;background:#FFFFFF;border:2px solid {LINE}">'
          + "".join(p(f"font-family:{MONO};font-size:24px;line-height:1.6;white-space:pre;color:{INK}", e(l)) for l in old) + '</div>')
 o.append(tag(CX74, 880, "자바스크립트 8강은 목록을 HTML에 적고 JS가 고쳤어요", GRAY, 4, 24, lead=False))
@@ -200,7 +200,7 @@ o.append(em.under(6, 5, gi[:gi.index("document")], "document.getElementById('roo
 o.append(em.ringw(6, 5, gi[:gi.index("!)")], "!", RED, 3))
 o.append(note(96, em.top + em.h + 40, 1060, "<b>getElementById('root')</b>는 자바스크립트 8강의 querySelector('#root')와 같은 일을 해요. <b>!</b>는 \"꼭 있어요\"라고 TypeScript에 알리는 표시예요(4강).", SUB, 26, rise(6)))
 o.append(note(96, em.top + em.h + 140, 1060, "<b>StrictMode</b>는 개발할 때만 실수를 더 꼼꼼히 알려 주는 상자예요. 화면에는 안 보여요.", SUB, 26, rise(7)))
-W("main", o, "두 번째 파일 main.tsx예요. 아홉 줄이 전부예요. 1, 2줄은 react와 react-dom에서 도구를 가져와요. 1강에서 npm install로 받은 패키지예요. 3줄은 페이지 전체에 쓰는 index.css를 붙여요. 4줄은 옆 파일 App.tsx에서 App을 가져와요. 6줄이 중요해요. document.getElementById('root')로 index.html의 빈 div를 찾아요. 자바스크립트 8강의 querySelector('#root')와 같은 일이에요. 끝의 느낌표는 그 div가 꼭 있다고 TypeScript에 알려 주는 표시이고, 4강에서 다시 봐요. createRoot로 그 자리를 React에 맡기고, render로 App을 그려 넣어요. 7~9줄의 StrictMode는 개발하는 동안만 실수를 더 꼼꼼히 알려 주는 상자라 화면에는 보이지 않아요. main.tsx는 처음 만든 뒤로 거의 고치지 않아요." + TPL)
+W("main", o, "두 번째 파일 main.tsx예요. 열 줄이 전부예요. 1, 2줄은 react와 react-dom에서 도구를 가져와요. 1강에서 npm install로 받은 패키지예요. 3줄은 페이지 전체에 쓰는 index.css를 붙여요. 4줄은 옆 파일 App.tsx에서 App을 가져와요. 6줄이 중요해요. document.getElementById('root')로 index.html의 빈 div를 찾아요. 자바스크립트 8강의 querySelector('#root')와 같은 일이에요. 끝의 느낌표는 그 div가 꼭 있다고 TypeScript에 알려 주는 표시이고, 4강에서 다시 봐요. createRoot로 그 자리를 React에 맡기고, render로 App을 그려 넣어요. 7~9줄의 StrictMode는 개발하는 동안만 실수를 더 꼼꼼히 알려 주는 상자라 화면에는 보이지 않아요. main.tsx는 처음 만든 뒤로 거의 고치지 않아요." + TPL)
 
 # render = 74 append
 o = [sec("render")] + head(P2, "render는 자바스크립트 8강의 querySelector와 append를 한 번에 해요", MAINC)
@@ -218,8 +218,8 @@ def pair(t, c, od):
     return f'<span{MARK(od)} style="background:rgba({int(cc[0:2], 16)},{int(cc[2:4], 16)},{int(cc[4:6], 16)},0.18);border-radius:6px;padding:2px 0">{t}</span>'
 s74 = {0: "const menuList = " + pair(light('document.querySelector("#menu")'), DOMC, 1) + light(";"), 1: light("menuList.") + pair(light("append(li)"), GR, 2) + light(";")}
 srt = {0: light("createRoot(") + pair(light("document.getElementById('root')!"), DOMC, 1) + light(")"), 1: light("  .") + pair(light("render(<App />)").replace("&lt;App", "&lt;App"), GR, 2)}
-o.append(codecard(96, 200, 860, L74, "74 main.js: 찾고, 붙이고", GRAY, "", s74))
-o.append(codecard(1000, 200, 824, LRT, "82 main.tsx: 찾고, 그려 넣고", MAINC, "", srt))
+o.append(codecard(96, 200, 860, L74, "자바스크립트 8강 main.js: 찾고, 붙이고", GRAY, "", s74))
+o.append(codecard(1000, 200, 824, LRT, "my-cafe main.tsx: 찾고, 그려 넣고", MAINC, "", srt))
 o.append(tag(96, 470, "찾기", DOMC, 1, 30, lead=False))
 o.append(tag(260, 470, "붙이기", GR, 2, 30, lead=False))
 # Elements before / after
@@ -304,7 +304,7 @@ o.append(why("JSX와 타입 검사(4강)를 쓰려고 .tsx로 적어요. 브라�
 W("tsx", o, "App.tsx와 main.tsx는 이름 끝이 .tsx예요. TypeScript를 뜻하는 ts에 JSX를 뜻하는 x가 붙었어요. 문제는 브라우저가 TypeScript도 JSX도 읽지 못한다는 거예요. 그래서 npm run dev로 켠 Vite가 중간에서 바꿔 줘요. 오른쪽은 브라우저가 /src/App.tsx를 요청했을 때 Vite가 실제로 보낸 내용이에요. 이름은 App.tsx지만 안은 브라우저가 읽는 JS예요. return 뒤의 태그가 _jsxDEV라는 함수 부르기로 바뀌었어요. 이 코드는 읽을 필요가 없어요. 우리는 왼쪽처럼 쓰고, 바꾸는 일은 Vite에 맡긴다는 것만 기억해요. 그래서 npm run dev를 끄면 화면도 안 떠요." + " 오른쪽 칸은 개발 서버에 /src/App.tsx를 요청해 받은 실제 응답의 일부예요(앞쪽 import 줄 생략)." + TPL)
 
 # CSS by import
-o = [sec("css")] + head(P2, "CSS도 import로 붙여요: index.css는 전체, App.css는 App", CSSC)
+o = [sec("css")] + head(P2, "CSS도 import로 붙여요. 어디까지 꾸밀지는 선택자가 정해요", CSSC)
 mi = ed_lines("src/main.tsx", ["import './index.css'"], 96, 220, 820, fs=30)
 mi.start = 3
 o.append(sat_label(96, 182, "main.tsx 3줄", MAINC))
@@ -314,7 +314,7 @@ ri0 = next(i for i, l in enumerate(ic) if l.startswith("#root"))
 ein = ed("src/index.css", src("src/index.css"), 96, mi.top + mi.h + 70, 820, fs=24, a=ri0, b=ri0 + 10, attrs=rise(1))
 o.append(ein.html())
 o.append(arrow(400, mi.top + mi.h + 8, 400, mi.top + mi.h + 62, CSSC, 1, 4))
-o.append(tag(96, ein.top + ein.h + 40, "#root 폭, 가운데 정렬, 글꼴처럼 페이지 전체 모양", CSSC, 1, 24, lead=False))
+o.append(tag(96, ein.top + ein.h + 40, "#root 폭, 가운데 정렬, 글꼴처럼 페이지 전체에 쓸 모양", CSSC, 1, 24, lead=False))
 ap = ed_lines("src/App.tsx", ["import './App.css'"], 1000, 220, 824, fs=30, attrs=rise(2))
 ap.start = 5
 o.append(sat_label(1000, 182, "App.tsx 5줄", APPC, rise(2)))
@@ -323,8 +323,8 @@ acs = flines(src("src/App.css"))
 eac = ed("src/App.css", src("src/App.css"), 1000, ap.top + ap.h + 70, 824, fs=24, a=0, b=10, attrs=rise(2))
 o.append(eac.html())
 o.append(arrow(1300, ap.top + ap.h + 8, 1300, ap.top + ap.h + 62, CSSC, 2, 4))
-o.append(tag(1000, eac.top + eac.h + 40, ".counter 버튼처럼 App 안의 모양", CSSC, 2, 24, lead=False))
+o.append(tag(1000, eac.top + eac.h + 40, ".counter는 그 버튼에만, p라고 적으면 페이지의 모든 p에 맞아요", CSSC, 2, 24, lead=False))
 o.append(why('HTML과 CSS 7강에서는 HTML에 &lt;link&gt;로 붙였어요. 여기서는 그 CSS를 쓰는 코드 파일이 직접 import해요.', 3))
-W("css", o, "CSS 파일은 두 개예요. index.css는 main.tsx 3줄이 import해요. #root의 폭과 가운데 정렬, 글꼴처럼 페이지 전체에 쓰는 모양이 들어 있어요. 앞에서 우리 카페가 가운데 놓이고 큰 글씨로 나온 것도 이 파일 때문이에요. App.css는 App.tsx 5줄이 import해요. Count is 0 버튼의 보라색 같은 App 안의 모양이 들어 있어요. HTML과 CSS 7강에서는 HTML의 head에 link 태그로 style.css를 붙였어요. Vite 프로젝트에서는 그 CSS를 쓰는 코드 파일이 import로 붙여요. 안에 적는 CSS 문법은 HTML과 CSS 7강, 8강에서 배운 것과 같아요. 모양을 클래스 이름으로 바로 다는 방법은 " + NEXT_TW + "의 Tailwind에서 배워요." + TPL + " CSS 칸은 파일의 앞부분만 보여 줘요.")
+W("css", o, "CSS 파일은 두 개예요. index.css는 main.tsx 3줄이 import해요. #root의 폭과 가운데 정렬, 글꼴처럼 페이지 전체에 쓰는 모양이 들어 있어요. 앞에서 우리 카페가 가운데 놓이고 큰 글씨로 나온 것도 이 파일 때문이에요. App.css는 App.tsx 5줄이 import해요. Count is 0 버튼의 보라색처럼 App에서 쓸 모양이 들어 있어요. 이렇게 나눠 두는 건 찾기 쉽게 하려는 약속이에요. 어디까지 꾸밀지는 파일이 아니라 선택자가 정해요. App.css에 p를 적으면 App 밖에 있는 p까지, 페이지의 모든 p가 바뀌어요. 그래서 .counter처럼 클래스 이름으로 좁혀 적어요. HTML과 CSS 7강에서는 HTML의 head에 link 태그로 style.css를 붙였어요. Vite 프로젝트에서는 그 CSS를 쓰는 코드 파일이 import로 붙여요. 안에 적는 CSS 문법은 HTML과 CSS 7강, 8강에서 배운 것과 같아요. 모양을 클래스 이름으로 바로 다는 방법은 " + NEXT_TW + "의 Tailwind에서 배워요." + TPL + " CSS 칸은 파일의 앞부분만 보여 줘요.")
 
 exec(open(os.path.join(HERE, "slides2.py")).read())

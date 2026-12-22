@@ -5,26 +5,54 @@
       "questions": [
         {
           "id": "w1",
-          "q": "JS에서 `addShot(5000, \"500\")`이나 `latte.prcie * 2`를 실행했을 때 가장 위험한 점은 무엇인가요?",
+          "q": "`main.js`에 아래 코드를 적고 `node main.js`로 실행했어요. 무엇이 나오나요?",
+          "code": "const cake = { name: \"치즈케이크\", price: 6000 };\nconsole.log(cake.pirce + 500);",
           "choices": [
-            "오류 없이 `5000500`이나 `NaN` 같은 틀린 값이 그대로 나오고 지나가요",
-            "컴퓨터가 바로 꺼져요",
-            "`node` 명령이 실행되지 않아요"
+            "`6500`",
+            "`NaN`",
+            "`TypeError`"
           ],
-          "answer": 0,
-          "explain": "JS는 오류를 내지 않고 잘못된 값을 찍고 지나가거나, `if` 안의 오타처럼 그 줄이 실행될 때야 뒤늦게 터져요.",
+          "notes": [
+            "키 이름이 `pirce`로 틀렸어요. 없는 키를 꺼내면 6000이 아니라 `undefined`가 나와요.",
+            "",
+            "JS는 없는 키를 꺼내도 `undefined`를 줄 뿐 멈추지 않아요. 그래서 틀린 줄도 모르고 지나가요."
+          ],
+          "answer": 1,
+          "explain": "`undefined + 500`은 숫자가 아니라서 `NaN`이에요. 오류가 없으니 화면을 보고 나서야 알게 돼요. 같은 코드를 `main.ts`에 적으면 `pirce` 아래에 빨간 줄이 생겨요.",
           "page": 3
         },
         {
           "id": "w2",
-          "q": "TypeScript 파일(`.ts`)이 실행되는 과정으로 맞는 것은 무엇인가요?",
+          "q": "밤 10시가 넘어야 실행되는 `if` 안에 오타가 있어요. 낮에 `node main.js`로 열 번 돌렸을 때는 멀쩡했어요. 낮에 이 오타를 찾으려면 어떻게 하나요?",
           "choices": [
-            "브라우저와 Node가 타입 문법을 그대로 실행해요",
-            "타입으로 실행 전에 검사한 뒤, 실행할 때는 타입을 지운 JS를 Node나 브라우저가 실행해요",
-            "실행할 때마다 VS Code가 자동으로 코드를 지워요"
+            "`node main.js`를 더 여러 번 돌려요",
+            "`main.js`를 VS Code에서 다시 저장해요",
+            "`main.ts`에 옮겨 `npx tsc`로 검사해요"
           ],
-          "answer": 1,
-          "explain": "타입은 실행 전 검사에만 쓰이고 실행할 때는 지워져요. 그래서 실행 결과는 JS와 같아요.",
+          "notes": [
+            "낮에는 그 줄이 실행되지 않아요. 몇 번을 돌려도 오류가 나지 않아요.",
+            "저장할 때 정리되는 것은 코드 모양이에요. `.js` 파일의 틀린 이름은 짚어 주지 않아요.",
+            ""
+          ],
+          "answer": 2,
+          "explain": "TypeScript는 실행하지 않고 모든 줄을 읽어요. 그래서 밤에만 도는 줄의 오타도 낮에 찾아요.",
+          "page": 4
+        },
+        {
+          "id": "w3",
+          "q": "빨간 줄이 없는 `main.ts`에서 타입만 모두 지워 `main.js`로 저장했어요. 두 파일을 각각 실행하면 출력은 어떻게 다른가요?",
+          "choices": [
+            "똑같아요",
+            "`main.ts`가 더 빨라요",
+            "`main.js`는 숫자가 글자로 나와요"
+          ],
+          "notes": [
+            "",
+            "`node`는 `main.ts`를 받으면 타입을 지우고 남은 JS를 실행해요. 실행하는 코드는 같아요.",
+            "타입은 값을 바꾸지 않아요. `4500`은 타입을 적든 안 적든 숫자예요."
+          ],
+          "answer": 0,
+          "explain": "타입은 검사할 때만 쓰고 실행할 때는 지워져요. 계산은 남은 JS가 하니 결과가 같아요.",
           "page": 6
         }
       ]
@@ -34,38 +62,54 @@
       "questions": [
         {
           "id": "r1",
-          "q": "`npx tsc --noEmit main.ts` 명령이 하는 일은 무엇인가요?",
+          "q": "`npx tsc --noEmit main.ts`를 치니 이 줄이 나왔어요. `main.ts`에서 어디를 보나요?",
+          "code": "main.ts:12:40 - error TS2345: Argument of type 'string' is not assignable to parameter of type 'number'.",
           "choices": [
-            "`main.ts`를 바로 실행해서 결과를 출력해요",
-            "TypeScript 패키지를 삭제해요",
-            "JS 파일을 만들지 않고 타입 오류만 검사해요"
+            "12번째 줄, 40번째 칸",
+            "40번째 줄, 12번째 칸",
+            "2345번째 줄"
           ],
-          "answer": 2,
-          "explain": "`--noEmit`은 `.js` 파일을 내보내지 않고 검사만 한다는 뜻이에요. 오류가 없으면 아무것도 출력하지 않고 조용히 끝나요.",
+          "notes": [
+            "",
+            "파일 이름 다음 숫자가 줄이고, 그다음이 칸이에요.",
+            "`TS2345`는 오류의 종류를 나타내는 번호예요. 검색할 때 써요."
+          ],
+          "answer": 0,
+          "explain": "`파일:줄:칸` 순서로 읽어요. 그 자리를 고치고 다시 검사했을 때 아무것도 나오지 않으면 통과예요.",
           "page": 8
         },
         {
           "id": "r2",
-          "q": "`main.ts`에 빨간 줄(타입 오류)이 있는 상태로 `node main.ts`를 실행하면 어떻게 되나요?",
+          "q": "친구가 `node main.ts`로 실행하니 잘 돌아갔다며 타입도 다 맞다고 해요. 무엇이라고 말해 줄까요?",
           "choices": [
-            "타입 검사 없이 타입을 지우고 그냥 실행해요",
-            "Node가 타입 검사를 해서 실행을 막아요",
-            "VS Code가 자동으로 오류를 고쳐서 실행해요"
+            "맞아요. 타입이 틀리면 `node`가 멈춰요",
+            "아직 몰라요. `node`는 검사하지 않아요",
+            "맞아요. `node`가 틀린 값을 고쳐 줘요"
           ],
-          "answer": 0,
-          "explain": "검사와 실행은 따로예요. `node main.ts`는 빨간 줄이 있어도 그냥 실행해요. 실행하기 전에 빨간 줄을 보거나 `npx tsc --noEmit main.ts`로 검사해서 고쳐요.",
+          "notes": [
+            "`node`는 타입을 지우고 남은 JS만 실행해요. 타입이 틀려도 멈추지 않아요.",
+            "",
+            "`node`는 값을 고치지 않아요. `\"500\"`을 넘기면 글자 그대로 이어 붙여요."
+          ],
+          "answer": 1,
+          "explain": "검사와 실행은 따로예요. 타입이 맞는지는 VS Code의 빨간 줄이나 `npx tsc --noEmit main.ts`로 확인해요.",
           "page": 9
         },
         {
           "id": "r3",
-          "q": "`npx tsc main.ts`처럼 `--noEmit`을 빼고 실행하면 어떤 파일이 생기나요?",
+          "q": "`npx tsc main.ts`를 치고 생긴 `main.js`를 열었더니, 멀쩡하던 `main.ts`의 함수 이름에 `Duplicate function implementation.` 빨간 줄이 생겼어요. 어떻게 하나요?",
           "choices": [
-            "`package.json` 파일이 새로 생겨요",
-            "타입 표기가 지워진 `main.js` 파일이 생겨요",
-            "`main.ts` 원본이 지워져요"
+            "`main.ts`의 함수 이름을 바꿔요",
+            "`npx tsc main.ts`를 한 번 더 쳐요",
+            "`main.js`를 지워요"
           ],
-          "answer": 1,
-          "explain": "`--noEmit`을 빼면 TypeScript 컴파일러(`tsc`)가 타입을 지운 순수 자바스크립트 파일 `main.js`를 만들어요.",
+          "notes": [
+            "`main.ts`는 틀리지 않았어요. 이름을 바꿔도 다시 `main.js`를 만들면 또 겹쳐요.",
+            "`main.js`가 새로 생길 뿐이에요. 열려 있으면 빨간 줄도 그대로예요.",
+            ""
+          ],
+          "answer": 2,
+          "explain": "두 파일에 같은 이름의 함수가 있다고 보는 거예요. `main.js`는 언제든 다시 만들 수 있으니 비교가 끝나면 지워요.",
           "page": 10
         }
       ]
@@ -75,38 +119,54 @@
       "questions": [
         {
           "id": "t1",
-          "q": "`let price = 5000;`처럼 값을 바로 넣은 변수에 `: number`를 적지 않고 `price = \"오천 원\";`을 쓰면 어떻게 되나요?",
+          "q": "`let count = 0;`이라고만 적고 다음 줄에 `count = \"한 잔\";`을 적었어요. 어떻게 되나요?",
           "choices": [
-            "타입을 안 적었으니 오류가 안 나요",
-            "`5000`이 글자로 자동 변환돼요",
-            "TypeScript가 처음 값 `5000`을 보고 `number`로 알아내서 빨간 줄이 생겨요"
+            "타입을 안 적었으니 그냥 넘어가요",
+            "`count`가 글자 타입으로 바뀌어요",
+            "숫자 자리라 빨간 줄이 생겨요"
+          ],
+          "notes": [
+            "타입을 안 적어도 처음 넣은 값을 보고 타입을 정해요.",
+            "`let`은 값을 바꿀 수 있지만, 처음 정해진 타입은 바뀌지 않아요.",
+            ""
           ],
           "answer": 2,
-          "explain": "값을 바로 넣으면 TypeScript가 타입을 스스로 알아내요. 그래서 보통 변수에는 생략하고, 값이 나중에 들어오는 함수 매개변수나 빈 배열에 꼭 적어요.",
+          "explain": "`0`을 넣는 순간 `count`는 `number`예요. 그래서 바로 값을 넣는 변수에는 타입을 따로 안 적어도 돼요.",
           "page": 12
         },
         {
           "id": "t2",
-          "q": "숫자만 담는 배열 `prices`의 타입을 바르게 적은 것은 무엇인가요?",
+          "q": "하루 매출을 하나씩 `push`할 빈 배열을 만들어요. 숫자만 담으려면 어떻게 적나요?",
           "choices": [
-            "`const prices: number[] = [];`",
-            "`const prices: [number] = [];`",
-            "`const prices: array = [];`"
+            "`const sales: number[] = [];`",
+            "`const sales: [number] = [];`",
+            "`const sales: number = [];`"
+          ],
+          "notes": [
+            "",
+            "`[number]`는 칸이 꼭 하나인 배열이라는 뜻이에요. 빈 배열을 넣으면 바로 빨간 줄이 생겨요.",
+            "`number`는 숫자 하나라는 뜻이에요. 배열을 넣을 수 없어요."
           ],
           "answer": 0,
-          "explain": "배열은 칸에 들어갈 타입 뒤에 `[]`를 붙여 `number[]`처럼 적어요. 그러면 문자열을 `push`할 때 빨간 줄로 막아 줘요.",
+          "explain": "칸에 담을 타입 뒤에 `[]`를 붙여요. 빈 배열은 무엇을 담을지 값으로 알 수 없어서 꼭 적어 줘요.",
           "page": 13
         },
         {
           "id": "t3",
-          "q": "`const mocha: { name: string; price: number } = { name: \"모카\" };`처럼 `price`를 빼먹으면 어떤 오류가 나나요?",
+          "q": "좌석 정보를 이렇게 적었어요. 빨간 줄의 메시지는 어느 것인가요?",
+          "code": "const seat: { number: string; open: boolean } = { number: \"A1\" };",
           "choices": [
-            "`price`가 자동으로 `0`으로 채워져요",
-            "`Property 'price' is missing` 빨간 줄이 생겨요",
-            "오류 없이 통과해요"
+            "`Property 'open' does not exist on type …`",
+            "`Property 'open' is missing in type …`",
+            "`Type 'string' is not assignable to type …`"
+          ],
+          "notes": [
+            "`open`은 타입에 있는 키예요. 이 메시지는 타입에 없는 이름을 꺼낼 때 나와요.",
+            "",
+            "`number`라는 키의 타입은 `string`이고 `\"A1\"`도 글자예요. 넣은 값의 종류는 맞아요."
           ],
           "answer": 1,
-          "explain": "객체 모양에 적어 둔 필수 키가 빠지면 `is missing` 오류로 바로 알려 줘요.",
+          "explain": "`{ number: string; open: boolean }`이라고 정했으니 두 키가 모두 있어야 해요. `open: true`를 채우면 사라져요.",
           "page": 14
         }
       ]
@@ -116,39 +176,54 @@
       "questions": [
         {
           "id": "i1",
-          "q": "아래 코드에서 `a.memo.length`에 빨간 줄이 생기는 까닭은 무엇인가요?",
-          "code": "type Order = {\n  menu: string;\n  qty: number;\n  memo?: string;\n};\nconst a: Order = { menu: \"라떼\", qty: 1 };\nconsole.log(a.memo.length);",
+          "q": "전화번호를 안 남긴 손님도 있어요. `c.phone.length`에 빨간 줄이 생겼을 때 어떻게 고치나요?",
+          "code": "type Customer = { name: string; phone?: string };\n\nconst c: Customer = { name: \"하늘\" };\nconsole.log(c.phone.length);",
           "choices": [
-            "`Order`의 `qty`가 숫자이기 때문이에요",
-            "`string`에는 `length` 속성이 없기 때문이에요",
-            "`memo?`는 없어도 되는 키라서 `undefined`일 수 있기 때문이에요"
+            "`phone?`에서 `?`를 지워요",
+            "`c.phone?.length ?? 0`으로 꺼내요",
+            "`node main.ts`로 실행해 확인해요"
           ],
-          "answer": 2,
-          "explain": "`?`를 붙인 키는 생략할 수 있어 `undefined`일 가능성이 있어요. 꺼낼 때는 `??`나 `?.`로 없을 때를 챙겨야 해요.",
+          "notes": [
+            "그러면 전화번호 없는 손님 `c`를 만들 수 없어요. 빨간 줄이 `const c` 줄로 옮겨 가요.",
+            "",
+            "실행하면 그 줄에서 `TypeError`로 멈춰요. 빨간 줄이 미리 알려 준 일이에요."
+          ],
+          "answer": 1,
+          "explain": "`?`가 붙은 키는 없을 수 있어요. 꺼낼 때 `?.`와 `??`로 없을 때 쓸 값을 정해 줘요.",
           "page": 16
         },
         {
           "id": "i2",
-          "q": "`type Size = \"S\" | \"M\" | \"L\";`로 타입을 정했을 때 `sizePrice(\"XL\")`를 호출하면 어떻게 되나요?",
+          "q": "`type Temp = \"hot\" | \"ice\";`로 정하고 `const drink: Temp = \"Hot\";`을 적었어요. 어떻게 되나요?",
           "choices": [
-            "정해 둔 값에 없는 `\"XL\"`이라 빨간 줄이 생겨요",
-            "`\"XL\"`이 자동으로 `\"L\"`로 바뀌어요",
-            "글자이기만 하면 모두 통과해요"
+            "정한 값과 달라 빨간 줄이 생겨요",
+            "대소문자는 구별하지 않아 통과해요",
+            "글자이기만 하면 되니 통과해요"
+          ],
+          "notes": [
+            "",
+            "`\"Hot\"`과 `\"hot\"`은 다른 글자예요. 적어 둔 값과 똑같아야 해요.",
+            "글자면 다 되는 타입은 `string`이에요. `Temp`에는 두 값만 들어가요."
           ],
           "answer": 0,
-          "explain": "`|`(또는)로 고를 수 있는 값을 정해 두면 정해진 값 밖의 오타나 잘못된 값을 실행 전에 잡아 줘요.",
+          "explain": "`Did you mean '\"hot\"'?`이라고 고칠 값까지 알려 줘요. 고를 값을 정해 두면 이런 오타를 실행 전에 잡아요.",
           "page": 17
         },
         {
           "id": "i3",
-          "q": "`type`과 `interface`의 차이로 맞는 것은 무엇인가요?",
+          "q": "셋 가운데 `interface`로는 적을 수 없어서 `type`을 써야 하는 것은 무엇인가요?",
           "choices": [
-            "`interface`는 `=`를 꼭 써야 하고 `type`은 `=`를 쓰지 않아요",
-            "객체 모양에 이름 붙이기는 둘 다 되지만, `\"S\" | \"M\" | \"L\"`처럼 고를 값 정하기는 `type`만 돼요",
-            "`interface`만 배열 타입 `Menu[]`에 쓸 수 있어요"
+            "이름과 가격이 있는 메뉴",
+            "없어도 되는 메모가 있는 주문",
+            "`\"매장\"`이나 `\"포장\"`만 되는 값"
           ],
-          "answer": 1,
-          "explain": "객체 모양을 정의할 때는 둘 다 쓸 수 있지만, 유니온(`\"S\" | \"M\" | \"L\"`)은 `type`만 가능해요. 한 프로젝트에서는 스타일을 하나로 맞춰 써요.",
+          "notes": [
+            "객체 모양이라 `interface Menu { … }`로도 적을 수 있어요.",
+            "`interface`에도 `memo?: string`처럼 `?`를 붙일 수 있어요.",
+            ""
+          ],
+          "answer": 2,
+          "explain": "`interface`는 객체 모양에만 이름을 붙여요. `|`로 고를 값을 정하는 것은 `type`만 돼요. 이 수업은 하나로 맞추려고 `type`을 써요.",
           "page": 18
         }
       ]
@@ -158,26 +233,54 @@
       "questions": [
         {
           "id": "fn1",
-          "q": "`function total(price: number, qty: number): number`에서 괄호 뒤 `: number`는 무엇을 뜻하나요?",
+          "q": "이 함수의 `return` 줄에 빨간 줄이 생겼어요. 까닭은 무엇인가요?",
+          "code": "function label(name: string, price: number): string {\n  return price;\n}",
           "choices": [
-            "매개변수의 개수예요",
-            "함수를 호출할 수 있는 횟수예요",
-            "함수가 `return`으로 돌려줄 값의 타입이에요"
+            "글자를 돌려준다고 적고 숫자를 돌려줬어요",
+            "받은 `name`을 함수 안에서 쓰지 않았어요",
+            "`price`에 `number`를 적으면 안 돼요"
           ],
-          "answer": 2,
-          "explain": "매개변수 뒤의 `: 타입`은 받는 값의 타입, 닫는 괄호 `)` 뒤의 `: 타입`은 돌려줄 값의 타입이에요.",
+          "notes": [
+            "",
+            "안 쓴 매개변수는 이 검사에서 틀린 것으로 보지 않아요.",
+            "가격은 숫자가 맞아요. 틀린 쪽은 돌려주는 값이에요."
+          ],
+          "answer": 0,
+          "explain": "괄호 뒤의 `: string`은 돌려줄 값의 타입이에요. `name + price`처럼 글자를 돌려주거나, 숫자를 돌려줄 함수라면 `: number`로 적어요.",
           "page": 19
         },
         {
           "id": "fn2",
-          "q": "`const menus: Menu[] = [...];`에서 `menus.filter((m) => !m.soldOut)`처럼 `m`에 타입을 안 적어도 되는 까닭은 무엇인가요?",
+          "q": "`function addShot(price: number, shot = 500)`으로 고치고 `addShot(4500)`을 불렀어요. 검사와 실행 결과는 어떻게 되나요?",
           "choices": [
-            "TypeScript가 `menus`가 `Menu[]`인 것을 보고 `m`이 `Menu`라는 걸 스스로 알아내기 때문이에요",
-            "화살표 함수에는 타입을 적을 수 없기 때문이에요",
-            "`filter`는 타입 검사를 하지 않기 때문이에요"
+            "인자가 모자라 빨간 줄이 생겨요",
+            "검사는 통과하지만 `NaN`이 나와요",
+            "검사도 통과하고 `5000`이 나와요"
           ],
-          "answer": 0,
-          "explain": "`filter`, `map`, `reduce`에 넘긴 콜백의 매개변수는 배열의 타입을 보고 TypeScript가 자동으로 알아내요.",
+          "notes": [
+            "`= 500`이 없을 때 나오는 오류예요. 기본값이 있으면 빼고 불러도 돼요.",
+            "`shot`이 비어 있지 않아요. 안 넘기면 기본값 `500`이 들어가요.",
+            ""
+          ],
+          "answer": 2,
+          "explain": "기본값을 적은 매개변수는 빼도 돼요. 게다가 `500`을 보고 `shot`이 `number`라는 것도 알아내요.",
+          "page": 20
+        },
+        {
+          "id": "fn3",
+          "q": "`menus`는 `Menu[]`예요. `menus.map((m) => m.prcie)`처럼 `m`에 타입을 안 적었어요. 오타를 잡아 주나요?",
+          "choices": [
+            "못 잡아요. `m`의 타입을 몰라요",
+            "잡아요. `m`이 `Menu`인 걸 알아요",
+            "못 잡아요. `map` 안은 검사하지 않아요"
+          ],
+          "notes": [
+            "`menus`에 `Menu[]`라고 적혀 있어서 한 칸인 `m`이 `Menu`라는 걸 알아요.",
+            "",
+            "`map`에 넘긴 함수 안도 다른 줄과 똑같이 검사해요."
+          ],
+          "answer": 1,
+          "explain": "배열에 타입이 있으면 `filter`, `map`, `reduce`에 넘긴 함수의 매개변수는 적지 않아도 돼요. 따로 만든 함수의 매개변수에는 적어야 해요.",
           "page": 21
         }
       ]
@@ -187,38 +290,53 @@
       "questions": [
         {
           "id": "e1",
-          "q": "`function addShot(price, shot)`처럼 매개변수에 타입을 안 적었더니 `Parameter 'price' implicitly has an 'any' type.` 빨간 줄이 생겼어요. 어떻게 고치나요?",
+          "q": "`function hello(name)`에 `Parameter 'name' implicitly has an 'any' type.`이 나왔어요. 어떻게 고치나요?",
           "choices": [
-            "함수 이름을 대문자로 바꿔요",
-            "`price: number, shot: number`처럼 매개변수 뒤에 타입을 적어요",
-            "`return` 줄을 지워요"
+            "`name: any`로 적어요",
+            "`name: string`으로 적어요",
+            "`name`을 괄호에서 빼요"
+          ],
+          "notes": [
+            "빨간 줄은 사라지지만 아무 값이나 통과해서 더는 틀린 값을 잡아 주지 못해요.",
+            "",
+            "이름을 받을 수 없게 돼요. 부르는 쪽 `hello(\"하늘\")`에도 빨간 줄이 생겨요."
           ],
           "answer": 1,
-          "explain": "`any`는 아무 값이나 된다는 뜻이라 검사할 게 없어져요. 매개변수에는 꼭 `: number`처럼 타입을 적어요.",
+          "explain": "`any`는 아무 값이나 된다는 뜻이에요. 이 함수가 받을 값이 무엇인지 정해서 적어요.",
           "page": 24
         },
         {
           "id": "e2",
-          "q": "`const order: Order = JSON.parse('{ \"menu\": \"라떼\", \"qty\": \"2\" }');`처럼 밖에서 들어온 JSON을 읽었는데 `order.qty + 1`이 `21`이 되었어요. TypeScript가 왜 못 잡았나요?",
+          "q": "`price: number`인 `Menu`에 `JSON.parse`로 읽은 메뉴를 담았어요. 검사는 조용했는데 `menu.price + 500`이 `4500500`이에요. 어떻게 고치나요?",
           "choices": [
-            "`Order`에 `qty`가 없기 때문이에요",
-            "TypeScript는 숫자 덧셈을 검사하지 않기 때문이에요",
-            "`JSON.parse`는 실행 중에 밖에서 들어온 문자열을 읽기 때문에, 실행 전 검사 단계에서는 `qty`가 글자인지 모르기 때문이에요"
+            "`Number(menu.price) + 500`으로 계산해요",
+            "`npx tsc`로 한 번 더 검사해요",
+            "`price: number`를 `price: string`으로 바꿔요"
           ],
-          "answer": 2,
-          "explain": "타입은 실행할 때 지워지므로 `JSON.parse`처럼 밖에서 들어온 값은 `Number()`로 바꾸거나 직접 확인해야 해요.",
+          "notes": [
+            "",
+            "검사기는 실행 전에 밖에서 들어올 값을 볼 수 없어요. 몇 번을 돌려도 조용해요.",
+            "글자라고 적으면 글자끼리 이어 붙이는 것이 맞는 일이 돼요. 값은 그대로 `4500500`이에요."
+          ],
+          "answer": 0,
+          "explain": "`JSON.parse`가 준 `price`는 `\"4500\"`이었어요. 밖에서 들어온 값은 타입을 적은 대로 믿을 뿐이라, 쓰기 전에 숫자로 바꾸거나 확인해요.",
           "page": 25
         },
         {
           "id": "e3",
-          "q": "React 프로젝트(`my-cafe`)에서 빨간 줄이 있는데도 `npm run dev`가 화면을 띄웠어요. 타입 오류까지 꼭 검사해서 막아 주는 명령은 무엇인가요?",
+          "q": "`my-cafe`가 `npm run dev`에서는 잘 보였는데 `npm run build`는 `Found 1 error`로 멈췄어요. 까닭은 무엇인가요?",
           "choices": [
-            "`npm run build`",
-            "`npm run dev`",
-            "`npm install`"
+            "개발 서버가 켜져 있어서예요",
+            "`build`한 코드에만 타입이 남아서예요",
+            "`build`는 타입부터 검사해서예요"
           ],
-          "answer": 0,
-          "explain": "`npm run dev`는 빠른 개발을 위해 타입 검사를 하지 않아요. `npm run build`는 `tsc -b && vite build`를 실행해서 타입 오류가 있으면 빌드를 멈춰요.",
+          "notes": [
+            "개발 서버를 켜 둔 채로도 `build`는 돼요. 멈춘 까닭은 메시지에 적혀 있어요.",
+            "`dist`의 JS에도 타입은 없어요. 두 명령 모두 타입을 지운 코드를 만들어요.",
+            ""
+          ],
+          "answer": 2,
+          "explain": "`npm run build`는 `tsc -b`로 검사하고 통과해야 `vite build`로 넘어가요. `npm run dev`는 검사하지 않으니 개발할 때는 빨간 줄을 직접 봐요.",
           "page": 26
         }
       ]
