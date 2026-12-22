@@ -669,7 +669,7 @@ card = (f'<div id="hub" style="position:absolute;left:1260px;top:214px;width:564
         + f'<div style="width:56px;height:56px;flex:none;border-radius:12px;background:{PGBG};display:flex;align-items:center;justify-content:center"><x-icon name="Database" style="width:32px;height:32px;color:{PG}"></x-icon></div>'
         + p(f"font-family:{MONO};font-size:34px;font-weight:700;color:{INK}", "postgres") + '</div>'
         + p(f"align-self:flex-start;height:40px;padding:0 14px;border-radius:8px;background:#E7F0FF;font-size:22px;font-weight:700;line-height:40px;color:{DK};white-space:nowrap", "Docker Official Image")
-        + p(f"font-size:24px;line-height:1.5;color:{SUB}", "PostgreSQL 팀과 Docker가 함께 관리해요")
+        + p(f"font-size:24px;line-height:1.5;color:{SUB}", "PostgreSQL Docker 커뮤니티가 관리해요")
         + p(f"font-size:22px;font-weight:700;color:{GRAY};margin-top:6px", "태그 고르기")
         + '<div style="display:flex;flex-direction:row;gap:12px">'
         + "".join(p(f"height:44px;padding:0 16px;border-radius:10px;background:{PG if k == 0 else '#EEF0F3'};font-family:{MONO};font-size:24px;font-weight:700;line-height:44px;color:{'#FFFFFF' if k == 0 else SUB};white-space:nowrap", e(tg)) for k, tg in enumerate(["18", "17", "latest"])) + '</div></div>')
@@ -686,8 +686,8 @@ t = Term([("$", P_HOME, RUN), ("o", D["run"][0]["out"][0]), ("o", ""), ("$", P_H
 o.append(t.html())
 o.append(spot(4, target=None, x=round(t.sx(5, "Up 2 seconds") - 6), y=round(t.top(5) - 4), w=round(t.sw("Up 2 seconds   0.0.0.0:5432->5432/tcp") + 12), h=round(t.lp + 8)))
 o.append(spot_off(5))
-o.append(caption("새로 나온 건 -e 하나예요. 나머지는 1강의 docker run 그대로예요.", t.y + t.h + 40, 5, size=30))
-W("r-run", o, "docker run 한 줄로 PostgreSQL 서버를 켜요. 대부분 1강에서 배운 옵션이에요. -d로 뒤에서 켜고, --name으로 이름을 pg로 붙이고, -p로 포트를 열어요. PostgreSQL은 5432번 포트에서 접속을 기다려서 5432:5432로 열어요. 새로 나온 건 -e예요. -e POSTGRES_PASSWORD는 관리자 계정의 비밀번호를 정해요. 이 값이 없으면 켜지자마자 꺼지는데, 5파트에서 실제로 봐요. 터미널에는 긴 컨테이너 ID 한 줄만 나와요. docker ps로 보면 STATUS가 Up이고 PORTS에 5432번이 열려 있어요." + REAL)
+o.append(caption("새로 나온 건 -e 하나예요. 5강처럼 나만 쓰려면 -p 127.0.0.1:5432:5432로 적어요.", t.y + t.h + 40, 5, size=30))
+W("r-run", o, "docker run 한 줄로 PostgreSQL 서버를 켜요. 대부분 1강에서 배운 옵션이에요. -d로 뒤에서 켜고, --name으로 이름을 pg로 붙이고, -p로 포트를 열어요. PostgreSQL은 5432번 포트에서 접속을 기다려서 5432:5432로 열어요. 이렇게 열면 같은 와이파이의 다른 기기에서도 들어올 수 있어요. 여럿이 쓰는 와이파이에서는 5강처럼 -p 127.0.0.1:5432:5432로 적어요. 새로 나온 건 -e예요. -e POSTGRES_PASSWORD는 관리자 계정의 비밀번호를 정해요. 이 값이 없으면 켜지자마자 꺼지는데, 5파트에서 실제로 봐요. 터미널에는 긴 컨테이너 ID 한 줄만 나와요. docker ps로 보면 STATUS가 Up이고 PORTS에 5432번이 열려 있어요." + REAL)
 
 o = frame("r-env", EB1, "-e로 건네는 이름 세 개가 계정과 데이터베이스를 정해요", C1)
 envs = [("POSTGRES_PASSWORD", "관리자 비밀번호", "꼭 적어야 해요", "cafe1234"),
@@ -903,8 +903,8 @@ pr = next(i for i, r in enumerate(rows2) if r[0] == "m")
 o.append(pen_box(2, round(t2.tx - 6), round(t2.top(pr) - 2), round(t2.sw("postgres=>") + 12), round(t2.lp + 4), US))
 er = next(i for i, r in enumerate(rows2) if r[0] == "e")
 o += tag(t2, er, "만들 권한이 없어요", RED, 3)
-o.append(caption("앱이 쓸 계정은 관리자 대신 일반 계정으로 만들어요. 실수로 데이터베이스를 지우지 못해요.", t2.y + t2.h + 32, 3, size=28))
-W("u-roles", o, "관리자는 =#, 일반 계정은 =>로 표시가 달라요. postgres로 들어가서 CREATE USER로 계정 app을 만들었어요. WITH PASSWORD 뒤에 비밀번호를 작은따옴표로 적어요. PostgreSQL은 계정을 role이라고 불러서 CREATE ROLE이라고 답해요. 백슬래시 du로 계정 목록을 보면 postgres에는 Superuser, 관리자 표시가 붙어 있고 app은 비어 있어요. 아래는 app으로 들어간 모습이에요. 표시 끝이 =#이 아니라 =>예요. 관리자가 아니라는 뜻이에요. 여기서 CREATE DATABASE를 치면 permission denied, 권한이 없다는 오류가 나요. 실제 앱이 데이터베이스에 붙을 때는 이렇게 권한을 줄인 계정을 써요. 실수로 데이터베이스를 지우는 일을 막아 줘요. 일반 계정에 표를 쓸 권한을 주는 법은 다음에 배워요." + REAL, ("p3", "계정과 접속 방법"))
+o.append(caption("실제 앱은 관리자 대신 일반 계정을 써요. app은 아직 표도 못 만들어요. 권한 주기(GRANT)는 이 과정에서 다루지 않아요.", t2.y + t2.h + 32, 3, size=28))
+W("u-roles", o, "관리자는 =#, 일반 계정은 =>로 표시가 달라요. postgres로 들어가서 CREATE USER로 계정 app을 만들었어요. WITH PASSWORD 뒤에 비밀번호를 작은따옴표로 적어요. PostgreSQL은 계정을 role이라고 불러서 CREATE ROLE이라고 답해요. 백슬래시 du로 계정 목록을 보면 postgres에는 Superuser, 관리자 표시가 붙어 있고 app은 비어 있어요. 아래는 app으로 들어간 모습이에요. 표시 끝이 =#이 아니라 =>예요. 관리자가 아니라는 뜻이에요. 여기서 CREATE DATABASE를 치면 permission denied, 권한이 없다는 오류가 나요. 실제 앱이 데이터베이스에 붙을 때는 이렇게 권한을 줄인 계정을 써요. 실수로 데이터베이스를 지우는 일을 막아 줘요. 다만 app은 막 만들어서 표를 만들지도, 남이 만든 표를 읽지도 못해요. 앱에 쓰려면 GRANT로 필요한 권한을 줘야 하는데, 권한 주기는 이 과정에서 다루지 않아요. 여기서는 표시가 어떻게 다른지만 봐요." + REAL, ("p3", "계정과 접속 방법"))
 
 o = frame("u-env", EB3, "POSTGRES_USER를 주면 그 이름이 관리자가 되고 postgres는 없어요", C3)
 rows = [("$", P_HOME, C("u-run"), {"-e POSTGRES_USER=cafe": f'style="color:{"#E07FB0"}"'}), ("o", idshort("u-run")), ("o", ""),
@@ -1131,7 +1131,8 @@ pgi = next(i for i, r in enumerate(rows) if r[1].rstrip().endswith("   pg") and 
 t_ = t
 o.append(pen_box(2, round(t.sx(pgi, "0.0.0.0:5432") - 8), round(t.top(pgi) - 2), round(t.sw("0.0.0.0:5432->5432/tcp   pg") + 16), round(t.lp + 4), OR))
 o.append(caption("앞의 pg가 5432번을 쓰는 중이에요. 하나를 끄거나, 내 컴퓨터 쪽 번호만 -p 5433:5432로 바꿔요.", t.y + t.h + 36, 3, size=28))
-W("x-port", o, "5432번을 이미 쓰고 있으면 port is already allocated가 나요. 1강에서 본 포트 겹침이 PostgreSQL에서도 나요. pg가 5432번을 쓰는 중에 pg3을 같은 포트로 켜려고 하니, 컨테이너는 만들어졌지만 켜지지 못하고 오류가 났어요. docker ps -a로 보면 pg3은 Created에 머물러 있고, 5432번은 pg가 쓰고 있어요. PostgreSQL을 컴퓨터에 직접 설치해 둔 사람도 같은 오류를 만나요. 설치한 PostgreSQL이 5432번을 쓰고 있어서예요. 안 쓰는 쪽을 끄거나, 둘 다 써야 하면 3파트의 pg2처럼 -p 5433:5432로 내 컴퓨터 쪽 번호만 바꿔요. 컨테이너 안의 PostgreSQL은 그대로 5432에서 기다려요. Created로 남은 pg3은 docker rm pg3으로 지워요. 긴 오류 줄은 화면 폭에 맞춰 줄만 바꿨어요." + REAL)
+o.append(caption("직접 설치한 PostgreSQL과 겹치면 address already in use로 나오기도 해요. docker ps에는 안 보여요.", t.y + t.h + 92, 3, size=26, color=SUB))
+W("x-port", o, "5432번을 이미 쓰고 있으면 port is already allocated가 나요. 1강에서 본 포트 겹침이 PostgreSQL에서도 나요. pg가 5432번을 쓰는 중에 pg3을 같은 포트로 켜려고 하니, 컨테이너는 만들어졌지만 켜지지 못하고 오류가 났어요. docker ps -a로 보면 pg3은 Created에 머물러 있고, 5432번은 pg가 쓰고 있어요. PostgreSQL을 컴퓨터에 직접 설치해 둔 사람도 포트가 겹쳐요. 이때는 docker ps에 아무것도 안 보이고, 글이 address already in use로 나오기도 해요. 안 쓰는 쪽을 끄거나, 둘 다 써야 하면 3파트의 pg2처럼 -p 5433:5432로 내 컴퓨터 쪽 번호만 바꿔요. 컨테이너 안의 PostgreSQL은 그대로 5432에서 기다려요. Created로 남은 pg3은 docker rm pg3으로 지워요. 긴 오류 줄은 화면 폭에 맞춰 줄만 바꿨어요." + REAL)
 
 o = frame("x-sql", EB5, "psql에서 자주 하는 실수 두 가지예요", C5)
 ss = S("s-semi")
@@ -1249,19 +1250,19 @@ o.append(ed2)
 o.append(lband(1, g2, 2, color=GR))
 lgi = [l for l in RA("i-logs")]
 ri = next(i for i, l in enumerate(lgi) if "running /docker-entrypoint-initdb.d" in l)
-logrows = [("$", P_CAFE, C("i-up")), ("d", "…"), ("$", P_CAFE, C("i-logs")), ("d", "…")] + [("o", l.replace("/usr/local/bin/docker-entrypoint.sh: ", "… ")) for l in lgi[ri:ri + 4]]
+logrows = [("$", P_CAFE, C("e-down")), ("d", "…"), ("$", P_CAFE, C("i-up")), ("d", "…"), ("$", P_CAFE, C("i-logs")), ("d", "…")] + [("o", l.replace("/usr/local/bin/docker-entrypoint.sh: ", "… ")) for l in lgi[ri:ri + 4]]
 t = Term(logrows, 96, g2["top"] + g2["h"] + 26, size=19, w=1000, lh=1.5, tid="t-ei1")
 o.append(t.html())
-t.band(4, order=2, color="rgba(127,209,139,.2)")
+t.band(6, order=2, color="rgba(127,209,139,.2)")
 isq = [l.rstrip() for l in RA("i-sql")]
 isq = [l for l in isq if not l.startswith("psql (18") and not l.startswith('Type "help"') and l.strip() and not l.startswith("cafe=# \\q")]
 rows2 = [("$", P_CAFE, C("i-sql"))] + psql_rows(isq)
 t2 = Term(rows2, 1140, 214, size=17, w=684, lh=1.5, tid="t-ei2")
 o.append(t2.html())
 mi = next(i for i, r in enumerate(rows2) if "americano" in r[1] and "4000" in r[1])
-o.append(link(3, t.x + t.w + 6, t.top(4) + t.lp / 2, t2.x - 6, t2.top(mi) + t2.lp / 2, GR))
+o.append(link(3, t.x + t.w + 6, t.top(6) + t.lp / 2, t2.x - 6, t2.top(mi) + t2.lp / 2, GR))
 o.append(caption("볼륨이 비어 있을 때만 실행해요. 다시 넣으려면 down -v 뒤에 up -d예요.", t2.y + t2.h + 40, 4, left=1140, width=684, size=27))
-W("e-init", o, "init 폴더에 SQL 파일을 두면 처음 켤 때 메뉴가 들어가요. 매번 메뉴 표를 손으로 만들기는 번거로워요. ~/cafe-pg 안에 init 폴더를 만들고 menu.sql에 CREATE TABLE과 INSERT 세 줄을 적어 뒀어요. compose.yaml의 volumes에 ./init:/docker-entrypoint-initdb.d 한 줄을 더해요. 2강에서 배운 내 폴더 연결이에요. 앞 장 끝에서 down -v로 볼륨을 지웠으니 데이터 폴더가 비어 있어요. up -d로 켜고 logs를 보면 running docker-entrypoint-initdb.d/menu.sql 다음에 CREATE TABLE과 INSERT가 찍혀요. POSTGRES_DB로 정한 cafe 안에 실행돼요. 들어가서 백슬래시 dt와 SELECT를 치면 메뉴 세 개가 들어 있어요. 이 폴더도 5파트에서 본 비밀번호처럼 데이터 폴더가 비어 있을 때 처음 한 번만 실행해요. menu.sql을 고쳐서 다시 넣고 싶으면 down -v로 볼륨을 지우고 up -d를 쳐요. 5강 MySQL에서도 같은 폴더 이름을 썼어요. logs는 필요한 줄만 옮겼고, 앞의 긴 경로는 …로 줄였어요." + REAL)
+W("e-init", o, "init 폴더에 SQL 파일을 두면 처음 켤 때 메뉴가 들어가요. 매번 메뉴 표를 손으로 만들기는 번거로워요. ~/cafe-pg 안에 init 폴더를 만들고 menu.sql에 CREATE TABLE과 INSERT 세 줄을 적어 뒀어요. compose.yaml의 volumes에 ./init:/docker-entrypoint-initdb.d 한 줄을 더해요. 2강에서 배운 내 폴더 연결이에요. 이 파일은 볼륨이 비어 있을 때만 실행돼요. 앞 장에서 쓰던 볼륨이 남아 있으니 먼저 down -v로 볼륨까지 지워요. 쌓인 주문도 같이 지워지니 연습할 때만 쳐요. up -d로 켜고 logs를 보면 running docker-entrypoint-initdb.d/menu.sql 다음에 CREATE TABLE과 INSERT가 찍혀요. POSTGRES_DB로 정한 cafe 안에 실행돼요. 들어가서 백슬래시 dt와 SELECT를 치면 메뉴 세 개가 들어 있어요. 이 폴더도 5파트에서 본 비밀번호처럼 데이터 폴더가 비어 있을 때 처음 한 번만 실행해요. menu.sql을 고쳐서 다시 넣고 싶으면 down -v로 볼륨을 지우고 up -d를 쳐요. 5강 MySQL에서도 같은 폴더 이름을 썼어요. logs는 필요한 줄만 옮겼고, 앞의 긴 경로는 …로 줄였어요." + REAL)
 
 # =====================================================================
 # wrap-up: MySQL comparison, trouble, cheatsheet

@@ -671,7 +671,7 @@ o.append(t.html())
 pieces = [("docker run -d --name db", "1강에서 배운 대로 뒤에서 켜고 이름은 db", DK, None),
           ("-e MYSQL_ROOT_PASSWORD=cafe1234", "관리자(root) 비밀번호 · 꼭 있어야 해요", MAG, "rr-e1"),
           ("-e MYSQL_DATABASE=cafe", "처음 켤 때 cafe 데이터베이스를 만들어요", MAG, "rr-e2"),
-          ("-p 3306:3306", "MySQL이 기다리는 3306번 포트를 열어요", DK, None),
+          ("-p 3306:3306", "3306번 포트를 열어요 · 나만 쓰려면 127.0.0.1:3306:3306", DK, None),
           ("mysql:8.4", "받아 둔 이미지", DK, None)]
 y0 = t.y + t.h + 50
 for k, (pc, lab, col, pid) in enumerate(pieces):
@@ -680,7 +680,7 @@ for k, (pc, lab, col, pid) in enumerate(pieces):
     o.append(p(f"position:absolute;left:96px;top:{y}px;font-family:{MONO};font-size:36px;font-weight:700;line-height:1.4;color:{col};white-space:nowrap", e(pc), i_ + bi("rise", 1 if k == 0 or k > 2 else 2) + DELAY(k * 80)))
     o += leader(96 + tw(pc, 36) + 24, y + 25, 1020, col, 1 if k == 0 or k > 2 else 2, e(lab), size=28)
 o.append(caption("-e 두 개만 새로 나왔어요. 다음 장에서 봐요.", y0 + 5 * 92 + 20, 3, size=30, color=MAG))
-W("r-run", o, "docker run 한 줄로 MySQL 서버를 켜요. 길어 보이지만 대부분 1강에서 배운 옵션이에요. -d로 뒤에서 켜고, --name으로 이름을 db로 붙이고, -p로 포트를 열어요. MySQL은 3306번 포트에서 접속을 기다려서 3306:3306으로 열어요. 오늘은 컨테이너 안에서 접속해서 -p가 없어도 되지만, 나중에 내 컴퓨터의 파이썬 앱이 붙을 때 필요해서 미리 열어 둬요. 새로 나온 건 -e 두 개예요. MYSQL_ROOT_PASSWORD는 관리자 root의 비밀번호, MYSQL_DATABASE는 처음 켤 때 만들 데이터베이스 이름이에요. 앱이 쓸 계정을 만드는 -e 두 개는 3파트에서 더해요. 터미널에는 긴 컨테이너 ID 한 줄만 나와요." + REAL)
+W("r-run", o, "docker run 한 줄로 MySQL 서버를 켜요. 길어 보이지만 대부분 1강에서 배운 옵션이에요. -d로 뒤에서 켜고, --name으로 이름을 db로 붙이고, -p로 포트를 열어요. MySQL은 3306번 포트에서 접속을 기다려서 3306:3306으로 열어요. 오늘은 컨테이너 안에서 접속해서 -p가 없어도 되지만, 나중에 내 컴퓨터의 파이썬 앱이 붙을 때 필요해서 미리 열어 둬요. 이렇게 열면 같은 와이파이의 다른 기기에서도 들어올 수 있어요. 카페나 학교처럼 여럿이 쓰는 와이파이에서는 앞에 127.0.0.1을 붙여 -p 127.0.0.1:3306:3306으로 적어요. 그러면 내 컴퓨터에서만 들어와요. 새로 나온 건 -e 두 개예요. MYSQL_ROOT_PASSWORD는 관리자 root의 비밀번호, MYSQL_DATABASE는 처음 켤 때 만들 데이터베이스 이름이에요. 앱이 쓸 계정을 만드는 -e 두 개는 3파트에서 더해요. 터미널에는 긴 컨테이너 ID 한 줄만 나와요." + REAL)
 
 o = frame("r-env", EB2, "-e로 컨테이너에 설정값(환경 변수)을 건네요", C2)
 ev = RA("env")
@@ -1139,7 +1139,7 @@ o.append(caption("<span style=\"font-family:" + MONO + "\">docker compose exec �
 W("c-up", o, "docker compose up -d로 켜고, 서비스 이름 db로 들어가요. ~/cafe-db 폴더에서 up -d를 치면 네트워크, 볼륨, 컨테이너가 차례로 만들어져요. 볼륨 이름이 cafe-db_cafe-data예요. compose는 폴더 이름을 앞에 붙여서 다른 폴더의 볼륨과 겹치지 않게 해요. docker compose ps로 보면 컨테이너 이름은 cafe-db-db-1이에요. 이 긴 이름을 칠 필요 없이 docker compose exec 뒤에 서비스 이름 db를 적으면 돼요. 3강에서 docker exec cafe-web-1로 친 것과 같은 일을 더 짧게 하는 거예요. 처음 켤 때는 앞에서처럼 10초쯤 기다렸다가 들어가요." + REAL)
 
 o = frame("cmp", EB4, "2강, 3강에서 쓴 컨테이너와 무엇이 같고 다를까요", C4)
-hd = ["", "30, 31 · nginx", "33 · MySQL"]
+hd = ["", "2강, 3강 · nginx", "5강 · MySQL"]
 rws = [("설정 건네기", "설정 파일을 -v ./conf로", "-e 환경 변수로"),
        ("볼륨에 담는 것", "./site의 html 파일 (내가 고쳐요)", "/var/lib/mysql 표 파일 (MySQL만 고쳐요)"),
        ("들어가기", "docker exec -it web bash", "docker exec -it db mysql -u root -p"),
@@ -1217,7 +1217,7 @@ o.append(t.html())
 bi_ = [i for i, r in enumerate(t.rows) if "Bind for" in r[1]][0]
 o.append(underline(1, round(t.sx(bi_, "Bind for")), round(min(t.end(bi_), t.sx(bi_, "Bind for") + t.sw("Bind for 0.0.0.0:3306 failed: port is already allocated"))), round(t.top(bi_) + t.lp - 3), RED))
 yb = t.y + t.h + 50
-o.append(p(f"position:absolute;left:96px;top:{yb}px;width:1728px;font-size:30px;font-weight:700;line-height:1.5;color:{INK}", "앞의 db가 3306번을 쓰는 중이라 db2가 못 켜졌어요. 내 컴퓨터에 MySQL을 직접 설치해 둬도 같은 오류가 나요.", bi("fade", 2)))
+o.append(p(f"position:absolute;left:96px;top:{yb}px;width:1728px;font-size:30px;font-weight:700;line-height:1.5;color:{INK}", "앞의 db가 3306번을 쓰는 중이라 db2가 못 켜졌어요. 내 컴퓨터에 직접 설치한 MySQL과 겹쳐도 못 켜져요.", bi("fade", 2)))
 py_ = yb + 110
 o.append(p(f"position:absolute;left:96px;top:{py_}px;font-family:{MONO};font-size:52px;font-weight:700;line-height:1.3;white-space:pre", f'<span style="color:{GRAY}">-p </span><span id="xp-a" style="color:{GR}">3307</span><span style="color:{GRAY}">:</span><span style="color:{MY}">3306</span>'))
 m1 = 96 + tw("-p ", 52) + tw("3307", 52) / 2
@@ -1225,8 +1225,8 @@ m2 = 96 + tw("-p 3307:", 52) + tw("3306", 52) / 2
 for mx, dy, lab_, c_ in [(m1, 84, "내 컴퓨터 쪽만 바꿔요", GR), (m2, 34, "컨테이너 안 MySQL은 그대로", MY)]:
     o.append(f'<div{bi("fade", 3)} style="position:absolute;left:{mx - 1:.0f}px;top:{py_ + 72}px;width:2px;height:{dy}px;background:{c_}"></div>')
     o.append(p(f"position:absolute;left:{mx - 14:.0f}px;top:{py_ + 72 + dy + 8}px;font-size:24px;font-weight:700;line-height:1.35;color:{c_};white-space:nowrap", lab_, bi("pop", 3)))
-o.append(p(f"position:absolute;left:1000px;top:{yb + 120}px;width:824px;font-size:28px;line-height:1.6;color:{SUB}", "먼저 docker ps로 3306번을 쓰는 컨테이너가 있는지 보고, 안 쓰는 것이면 꺼요.", bi("fade", 3)))
-W("x-port", o, "1강에서 본 포트 겹침이 3306번에서도 나요. 앞의 db가 3306번을 쓰는 중에 db2를 같은 포트로 켜려고 하니 port is already allocated가 나왔어요. 이미 MySQL을 컴퓨터에 직접 설치해 둔 사람도 같은 오류를 만나요. 설치한 MySQL이 3306번을 쓰고 있어서예요. 먼저 docker ps로 3306번을 쓰는 컨테이너가 있는지 보고 안 쓰는 것이면 꺼요. 둘 다 써야 하면 -p 3307:3306처럼 앞쪽, 내 컴퓨터 쪽 번호만 바꿔요. 컨테이너 안의 MySQL은 그대로 3306에서 기다려요. 긴 오류 줄은 화면 폭에 맞춰 줄만 바꿨어요." + REAL)
+o.append(p(f"position:absolute;left:1000px;top:{yb + 120}px;width:824px;font-size:28px;line-height:1.6;color:{SUB}", "docker ps로 3306번을 쓰는 컨테이너를 찾아 안 쓰면 꺼요.<br>거기 안 보이면 직접 설치한 MySQL이에요. 오류 글이<br>address already in use로 나오기도 해요. 3307을 써요.", bi("fade", 3)))
+W("x-port", o, "1강에서 본 포트 겹침이 3306번에서도 나요. 앞의 db가 3306번을 쓰는 중에 db2를 같은 포트로 켜려고 하니 port is already allocated가 나왔어요. 먼저 docker ps로 3306번을 쓰는 컨테이너가 있는지 보고 안 쓰는 것이면 꺼요. MySQL을 컴퓨터에 직접 설치해 둔 사람도 포트가 겹쳐요. 이때는 docker ps에 아무것도 안 보이고, 글이 address already in use로 나오기도 해요. 설치한 MySQL을 끄거나 3307번을 써요. 둘 다 써야 하면 -p 3307:3306처럼 앞쪽, 내 컴퓨터 쪽 번호만 바꿔요. 컨테이너 안의 MySQL은 그대로 3306에서 기다려요. 긴 오류 줄은 화면 폭에 맞춰 줄만 바꿨어요." + REAL)
 
 o = frame("x-sql", EB5, "SQL을 칠 때 자주 하는 실수 두 가지예요", C5)
 sm = sess_rows("semi")

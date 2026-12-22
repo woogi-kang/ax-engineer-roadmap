@@ -11,6 +11,7 @@ docker rm my-pg
 docker volume rm pgdata
 docker rmi postgres:18</p>
 <p data-build-in="rise order 3" style="position:absolute;left:96px;top:762px;width:1728px;font-size:27px;font-weight:700;line-height:1.45;color:#1D2330">빈 ps -a, 빈 volume ls, 빈 images가 다 지운 모습이에요.</p>
+<p data-build-in="rise order 3" style="position:absolute;left:96px;top:812px;width:1040px;font-size:24px;font-weight:700;line-height:1.45;color:#4A5262">volume ls에 긴 이름이 남았으면 -v 없이 켰던 컨테이너의 볼륨이에요.<br>docker volume rm 뒤에 그 이름을 적어 지워요.</p>
 <p data-build-in="rise order 3" style="position:absolute;left:1190px;top:730px;width:634px;font-size:24px;font-weight:700;line-height:1.45;color:#4A5262">이미지는 다음 수업에 또 쓸 거라면 남겨 둬요. 지우면 다음에 pull부터 다시 해요.</p>
-<aside>예제 3은 다 쓴 것을 정리하는 순서예요. 컨테이너, 볼륨, 이미지 순서로 지워요. compose로 켰다면 docker compose down -v 한 줄로 컨테이너와 볼륨, 네트워크까지 지워져요. 그다음 docker rmi로 이미지를 지워요. ps -a, volume ls, images가 모두 비면 다 지운 거예요. docker run으로 켰다면 stop, rm, volume rm, rmi를 차례로 쳐요. 순서를 바꾸면 2파트와 4파트에서 본 오류가 나요. 볼륨을 지우면 상품 데이터도 사라지니 다시 쓸 거라면 남겨요. 이미지도 다음 수업에 또 쓸 거라면 남겨 두는 게 좋아요. 터미널 출력은 tools/demo.py로 실제 Docker와 postgres:18 이미지를 실행한 결과예요.</aside>
+<aside>예제 3은 다 쓴 것을 정리하는 순서예요. 컨테이너, 볼륨, 이미지 순서로 지워요. compose로 켰다면 docker compose down -v 한 줄로 컨테이너와 볼륨, 네트워크까지 지워져요. 그다음 docker rmi로 이미지를 지워요. ps -a, volume ls, images가 모두 비면 다 지운 거예요. volume ls에 긴 이름이 남아 있으면 덜 지운 게 아니라, 예전에 -v 없이 켰던 컨테이너의 볼륨이에요. 안 쓸 거면 docker volume rm 뒤에 이름을 적어 하나씩 지워요. cafe-data처럼 이름을 붙인 볼륨은 다른 강의의 데이터이니 확인하고 지워요. docker run으로 켰다면 stop, rm, volume rm, rmi를 차례로 쳐요. 순서를 바꾸면 2파트와 4파트에서 본 오류가 나요. 볼륨을 지우면 상품 데이터도 사라지니 다시 쓸 거라면 남겨요. 이미지도 다음 수업에 또 쓸 거라면 남겨 두는 게 좋아요. 터미널 출력은 tools/demo.py로 실제 Docker와 postgres:18 이미지를 실행한 결과예요.</aside>
 </section>

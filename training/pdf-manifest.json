@@ -84,25 +84,25 @@
     "htmlSha256": "2e8921888d1bc59e8c6969493b2b648be44fe5143756518345a3b23b45a91c0d"
   },
   "29-docker-basics/docker-basics-slides.pdf": {
-    "htmlSha256": "c322d3fcbf3c9a7882fa3b8f5a69d9f9741fcf32d301ffb81d9e494edc20426d"
+    "htmlSha256": "eda53e6dd7a7a6f6a65ef60d874c62a71a7f66b1fb9985b76e5f3ddd61f020df"
   },
   "30-docker-image/docker-image-slides.pdf": {
-    "htmlSha256": "2bd7cc098d8fb7f2412e00fe19a4c048b1efc3806a4177f7c9411662478e8488"
+    "htmlSha256": "bd8699f50626fe815a28531e7e8aa04c6bc1d006a664f0d010f19dcc6146bbff"
   },
   "31-nginx-basics/nginx-basics-slides.pdf": {
-    "htmlSha256": "a063217cd641ef4dc7a02666e5ba0bec7725ca6ab748b9aff178bb93eaddaf28"
+    "htmlSha256": "0c1717d09277f0e12f0b35f9277a1c6adc6a70e3185b586c7743b4a730f74d1a"
   },
   "32-database-basics/database-basics-slides.pdf": {
-    "htmlSha256": "3b641fa912a59507e074754885759c36b2d06d4786031421eb0a948a2dda1ef2"
+    "htmlSha256": "89f3840c2126b2af5bd60cdd0c01e770a8a25989dd3cc338050d41343f3e2429"
   },
   "33-docker-mysql/docker-mysql-slides.pdf": {
-    "htmlSha256": "d3dfbfe4a41490415e96f185112a98683c347f6be3e660b774974f2ac1d0cf36"
+    "htmlSha256": "a7161ce413b93ffe13c0b1f574879d198cd20d8f3cee05e6870d39c2726b5656"
   },
   "34-docker-postgres/docker-postgres-slides.pdf": {
-    "htmlSha256": "052e60b2dcf9bf9dd760d3c5837261c77d958324abb050efba749d230b950ef1"
+    "htmlSha256": "72cd77d131db5b5e9d0f8ddd4f73b179e8c2641bfa5a79f5ba5510e789114c43"
   },
   "35-docker-cli/docker-cli-slides.pdf": {
-    "htmlSha256": "145c26e9e82a9944fba18f1b04ffa32f43a6bf8bff6965279d39a5af0557ee28"
+    "htmlSha256": "d80005c290a432fba3139e287bb91c1122add0e6f5f1d991eb8d45ad45728abd"
   },
   "36-sql-basics/sql-basics-slides.pdf": {
     "htmlSha256": "e6062c2045fefaa52afb68b7b603f0ca66b99e6c2806b5c41b8663b45cbb2f05"

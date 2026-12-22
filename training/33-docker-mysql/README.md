@@ -29,7 +29,7 @@
 | `docker exec -it`, 볼륨 `-v 이름:경로`, `docker volume ls` `rm`, `compose.yaml`, `docker compose up -d` `ps` `down` | 2강 |
 | `docker exec 이름 명령`으로 명령 하나만 실행하기 | 3강 |
 
-Docker Desktop을 켜 두고 따라 쳐요. 터미널은 macOS 터미널이나 Windows Git Bash를 써요. Windows Git Bash에서는 2강처럼 새 창마다 `export MSYS_NO_PATHCONV=1`을 먼저 쳐요.
+Docker Desktop을 켜 두고 따라 쳐요. 터미널은 macOS 터미널이나 Windows Git Bash를 써요. Windows Git Bash에서는 2강처럼 새 창마다 `export MSYS_NO_PATHCONV=1`을 먼저 쳐요. `docker`로 시작하는 줄은 내 터미널(`~ $`)에서, SQL은 `mysql>` 안에서 쳐요. `mysql>`에서 `docker …`를 치면 SQL로 읽어서 `->`만 나와요. `exit`로 나와서 다시 쳐요.
 
 ## 구성
 
@@ -96,6 +96,8 @@ docker logs db
 … /usr/sbin/mysqld: ready for connections. Version: '8.4.13'  socket: '/var/run/mysqld/mysqld.sock'  port: 3306  MySQL Community Server - GPL.
 ```
 
+`-p 3306:3306`으로 열면 같은 와이파이의 다른 기기에서도 들어올 수 있어요. 여럿이 쓰는 와이파이에서는 `-p 127.0.0.1:3306:3306`으로 적어요. 내 컴퓨터에서만 들어와요([Docker 문서](https://docs.docker.com/engine/network/port-publishing/), 2026-12-22 확인). `compose.yaml`에도 `"127.0.0.1:3306:3306"`으로 적을 수 있어요.
+
 ```bash
 docker exec db env
 docker exec -it db mysql -u root -p
@@ -161,10 +163,13 @@ docker stop db
 docker rm db
 docker run -d --name db -e MYSQL_ROOT_PASSWORD=cafe1234 -e MYSQL_DATABASE=cafe -e MYSQL_USER=cafe -e MYSQL_PASSWORD=cafe5678 -p 3306:3306 mysql:8.4
 docker logs db
-docker exec -it db mysql -u cafe -p cafe
 ```
 
-비밀번호는 `cafe5678`이에요.
+새로 켰으니 준비를 다시 해요. `docker logs db`에 `port: 3306`이 보이면 들어가요. 비밀번호는 `cafe5678`이에요.
+
+```bash
+docker exec -it db mysql -u cafe -p cafe
+```
 
 ```sql
 SHOW DATABASES;
@@ -194,8 +199,9 @@ docker exec db mysql -u root -pcafe1234 cafe -e "SHOW TABLES;"
 docker stop db
 docker rm db
 docker run -d --name db -e MYSQL_ROOT_PASSWORD=cafe1234 -e MYSQL_DATABASE=cafe -p 3306:3306 mysql:8.4
-docker exec -it db mysql -u root -p cafe
 ```
+
+`docker logs db`에 `port: 3306`이 보이면 `docker exec -it db mysql -u root -p cafe`로 들어가요.
 
 ```
 mysql> SELECT * FROM orders;
@@ -208,7 +214,7 @@ orders 표가 없대요. 앞에서 넣은 주문은 정말 지워졌을까요? �
 - `docker rm`은 컨테이너만 지워요. 표와 주문은 볼륨에 남아 있어요.
 - 새로 켠 db는 새 볼륨을 받아요. 그래서 예전 표가 안 보여요.
 
-이번에는 이름 있는 볼륨을 붙여요.
+`exit`로 나와서, 이번에는 이름 있는 볼륨을 붙여요.
 
 ```bash
 docker stop db
@@ -216,7 +222,7 @@ docker rm db
 docker run -d --name db -e MYSQL_ROOT_PASSWORD=cafe1234 -e MYSQL_DATABASE=cafe -p 3306:3306 -v cafe-data:/var/lib/mysql mysql:8.4
 ```
 
-10초쯤 기다렸다가 들어가서 2번처럼 orders 표를 만들고 `(1, 'latte', 2)`를 넣어요. 그다음 지우고 볼륨 목록을 봐요.
+`port: 3306`이 보이면 들어가서 2번처럼 orders 표를 만들고 `(1, 'latte', 2)`를 넣은 뒤 `exit`로 나와요. 그다음 내 터미널에서 db를 지우고 볼륨 목록을 봐요.
 
 ```bash
 docker stop db
@@ -235,10 +241,9 @@ local     cafe-data
 
 ```bash
 docker run -d --name db -e MYSQL_ROOT_PASSWORD=cafe1234 -e MYSQL_DATABASE=cafe -p 3306:3306 -v cafe-data:/var/lib/mysql mysql:8.4
-docker exec -it db mysql -u root -p cafe
 ```
 
-`SELECT * FROM orders;`를 치면 1번 주문이 그대로 나와요. 다 봤으면 db를 지우고 볼륨도 지워요.
+`port: 3306`이 보이면 들어가서 `SELECT * FROM orders;`를 쳐요. 1번 주문이 그대로 나와요. 다 봤으면 `exit`로 나와서 db를 지우고 볼륨도 지워요.
 
 ```bash
 docker stop db
@@ -276,17 +281,15 @@ volumes:
 ```bash
 docker compose up -d
 docker compose ps
+```
+
+`docker compose logs db`에 `port: 3306`이 보이면 들어가요.
+
+```bash
 docker compose exec db mysql -u root -p cafe
 ```
 
-```
-[+] up 3/3
- ✔ Network cafe-db_default  Created
- ✔ Volume cafe-db_cafe-data Created
- ✔ Container cafe-db-db-1   Started
-```
-
-orders 표를 만들고 주문을 넣은 뒤 `docker compose down`으로 꺼요. 다시 `docker compose up -d`로 켜면 주문이 그대로 있어요. `down`은 볼륨을 남겨요.
+orders 표를 만들고 주문을 넣은 뒤 `exit`로 나와서 `docker compose down`으로 꺼요. 다시 `docker compose up -d`로 켜면 주문이 그대로 있어요. `down`은 볼륨을 남겨요.
 
 ### 6. SQL 파일로 메뉴 표 채우기
 
@@ -313,10 +316,9 @@ INSERT INTO menu VALUES (3, 'cake', 5000);
 docker compose down -v
 docker compose up -d
 docker compose logs db
-docker compose exec db mysql -u root -p cafe
 ```
 
-logs에 `running /docker-entrypoint-initdb.d/menu.sql`이 보이고, `SELECT * FROM menu;`로 메뉴 세 개가 나와요. 다 봤으면 `docker compose down`으로 꺼요.
+logs에 `running /docker-entrypoint-initdb.d/menu.sql`이 보이고, 마지막 줄에 `port: 3306`이 나오면 들어가요. `docker compose exec db mysql -u root -p cafe`로 들어가서 `SELECT * FROM menu;`를 치면 메뉴 세 개가 나와요. 다 봤으면 `exit`로 나와서 `docker compose down`으로 꺼요.
 
 ## 명령어 요약
 
@@ -344,12 +346,12 @@ logs에 `running /docker-entrypoint-initdb.d/menu.sql`이 보이고, `SELECT * F
 | `ERROR 2002 (HY000): Can't connect to local MySQL server through socket` | 아직 준비 중이에요 | `docker logs db`에 `port: 3306`이 나오면 다시 들어가요 |
 | `ERROR 1045 (28000): Access denied for user 'root'@'localhost' (using password: YES)` | 비밀번호가 틀렸어요 | 다시 쳐요. `docker exec db env`로 정한 값을 봐요 |
 | 새 비밀번호로 켰는데 `ERROR 1045` | 볼륨에 예전 데이터가 있어서 `-e`를 읽지 않았어요 | 예전 비밀번호로 들어가요. 처음부터 하려면 `docker volume rm cafe-data` (표도 지워져요) |
-| `Bind for 0.0.0.0:3306 failed: port is already allocated` | 다른 컨테이너나 직접 설치한 MySQL이 3306을 써요 | `docker ps`로 찾아 끄거나 `-p 3307:3306` |
-| `mysql>` 대신 `->`가 나와요 | 끝의 `;`가 빠졌어요 | `;`를 치고 Enter |
+| `Bind for 0.0.0.0:3306 failed: port is already allocated` 또는 `address already in use` | 다른 컨테이너나 직접 설치한 MySQL이 3306을 써요 | `docker ps`로 찾아 꺼요. 거기 안 보이면 설치한 MySQL을 끄거나 `-p 3307:3306` |
+| `mysql>` 대신 `->`가 나와요 | 끝의 `;`가 빠졌거나 `docker …`를 `mysql>`에서 쳤어요 | SQL이면 `;`를 치고 Enter. `docker` 명령이면 `\c`로 지우고 `exit`로 나와요 |
 | `ERROR 1064 (42000): You have an error in your SQL syntax` | 철자나 문법이 틀렸어요(`order`는 SQL 낱말) | `near` 뒤에 적힌 곳 근처를 고쳐요 |
 | `ERROR 1146 (42S02): Table 'cafe.orders' doesn't exist` | 이 데이터베이스에 표가 없어요. `-v` 없이 켰던 컨테이너를 지우고 다시 켰을 수도 있어요 | `SHOW TABLES;`로 봐요. 예전 표는 `docker volume ls`의 긴 이름 볼륨에 남아 있어요. 다음부터 이름 있는 볼륨을 붙여요 |
 | `ERROR 1044 (42000): Access denied for user 'cafe'@'%' to database 'shop'` | 앱 계정은 cafe만 쓸 수 있어요 | 새 데이터베이스는 root로 만들어요 |
-| `ERROR 1062`, `ERROR 1366` | 같은 기본 키, 타입이 다른 값(32에서 봤어요) | id를 바꾸거나 타입에 맞는 값을 넣어요 |
+| `ERROR 1062`, `ERROR 1366` | 같은 기본 키, 타입이 다른 값(4강에서 봤어요) | id를 바꾸거나 타입에 맞는 값을 넣어요 |
 | `menu.sql`이 실행되지 않아요 | 볼륨에 데이터가 있어서 처음 준비를 건너뛰었어요 | `docker compose down -v` 뒤 `up -d` (연습할 때만) |
 
 ## 강사용
@@ -358,9 +360,7 @@ logs에 `running /docker-entrypoint-initdb.d/menu.sql`이 보이고, `SELECT * F
 <summary>파일 구조와 다시 만드는 법</summary>
 
 ```
-slides/
-  deck.json        슬라이드 순서와 파트 구분 (gen.py가 만들어요)
-  *.html           한 장에 한 파일 (1920×1080, 발표자 노트는 <aside>)
+slides/            한 장에 한 파일과 순서(deck.json). gen.py가 만들어요
 tools/
   files.py         실습 파일 내용 (compose.yaml 두 단계, init/menu.sql)
   ptyrun.py        mysql처럼 키보드로 치는 명령을 가짜 터미널에서 실행
@@ -373,7 +373,7 @@ docker-mysql-slides.html  배포용 HTML
 docker-mysql-slides.pdf   슬라이드 PDF
 ```
 
-검사, HTML, PDF를 만드는 공용 도구는 맨 위 [tools/](../tools)에 한 벌만 있어요. 명령은 이 폴더에서 쳐요. demo 스크립트는 Docker 데몬이 있어야 하고, db 컨테이너와 cafe-data 볼륨을 지우고 시작해요. demo.py를 먼저 돌리고 나머지 둘을 돌려요.
+검사, HTML, PDF를 만드는 공용 도구는 맨 위 [tools/](../tools)에 한 벌만 있어요. 명령은 이 폴더에서 쳐요. demo 스크립트는 Docker 데몬이 있어야 하고, 그 컴퓨터의 모든 컨테이너와 모든 볼륨을 지우고 시작하니 연습용 환경에서만 돌려요. demo.py를 먼저 돌리고 나머지 둘을 돌려요.
 
 ```bash
 uv run -q --with pyte python tools/demo.py

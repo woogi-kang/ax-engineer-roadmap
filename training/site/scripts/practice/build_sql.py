@@ -52,7 +52,7 @@ def find_file(chapter, name):
 
 def scene_opts(chapter):
     """demo.py의 scene(이름, 입력, setup=/pre=/seed=/keep=) 호출을 읽어 장면마다 숨은 준비를 알아내요.
-    fresh()가 있는 demo.py는 장면마다 shop_demo을 새로 만들어요(keep=True면 앞 장면에 이어서)."""
+    fresh()가 있는 demo.py는 장면마다 shop_demo를 새로 만들어요(keep=True면 앞 장면에 이어서)."""
     path = os.path.join(ROOT, chapter, "tools", "demo.py")
     src = open(path, encoding="utf8").read()
     tree = ast.parse(src)

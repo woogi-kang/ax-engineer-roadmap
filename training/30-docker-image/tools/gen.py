@@ -630,27 +630,29 @@ o.append(browser(1040, 380, 784, 460, "localhost:8080", page_menu(True, 3, 1.15)
 o.append(cursor(3, 1200, 410))
 o.append(cursor_off(4))
 o.append(caption("VS Code에서 저장하고 새로 고치기만 하면 돼요.", 870, 3, left=1040, width=784, size=30, color=GR))
-o.append(p(f"position:absolute;left:96px;top:{g['top'] + g['h'] + 40:.0f}px;width:900px;font-size:30px;line-height:1.5;color:{SUB}", "<b style=\"color:" + INK + "\">./</b>로 시작하면 내 폴더, 아니면 볼륨 이름이에요.", bi("fade", 4)))
-W("v-bind", o, "볼륨 이름 대신 ./site처럼 내 폴더를 적으면 그 폴더가 컨테이너 안 경로에 그대로 연결돼요. 앞의 ./는 터미널과 Git 1강에서 배운 지금 폴더라는 뜻이에요. 그래서 ~/cafe 폴더에서 쳐야 해요. VS Code로 site/index.html에 카페라테 한 줄을 더하고 저장해요. 브라우저를 새로 고치면 바로 보여요. 컨테이너 안에 들어가지 않고 내 편집기로 고치는 거예요. ./를 빼고 site만 적으면 site라는 이름의 볼륨이 새로 생겨요. 4파트에서 그 장면을 봐요." + REAL)
+o.append(p(f"position:absolute;left:96px;top:{g['top'] + g['h'] + 40:.0f}px;width:900px;font-size:30px;font-weight:700;line-height:1.5;color:{INK}", "먼저 VS Code로 site/index.html을 만들고 켜요."))
+o.append(p(f"position:absolute;left:96px;top:{g['top'] + g['h'] + 100:.0f}px;width:900px;font-size:30px;line-height:1.5;color:{SUB}", "<b style=\"color:" + INK + "\">./</b>로 시작하면 내 폴더, 아니면 볼륨 이름이에요.", bi("fade", 4)))
+W("v-bind", o, "볼륨 이름 대신 ./site처럼 내 폴더를 적으면 그 폴더가 컨테이너 안 경로에 그대로 연결돼요. 앞의 ./는 터미널과 Git 1강에서 배운 지금 폴더라는 뜻이에요. 그래서 ~/cafe 폴더에서 쳐야 해요. 켜기 전에 VS Code로 site/index.html을 만들어 둬요. 빈 폴더를 연결하면 컨테이너에서도 빈 폴더로 보여서 페이지가 안 나와요. 켠 다음에는 카페라테 한 줄을 더하고 저장해요. 브라우저를 새로 고치면 바로 보여요. 컨테이너 안에 들어가지 않고 내 편집기로 고치는 거예요. ./를 빼고 site만 적으면 site라는 이름의 볼륨이 새로 생겨요. 4파트에서 그 장면을 봐요." + REAL)
 
 o = frame("v-cmp", EB2, "남길 때는 볼륨, 고치면서 볼 때는 폴더 연결을 써요", GR)
 hd = ["", "볼륨 이름", "내 폴더 연결"]
 rows = [("쓰는 모양", "-v cafe-html:경로", "-v ./site:경로"), ("파일이 있는 곳", "Docker가 관리하는 곳", "내 폴더 (VS Code로 열려요)"),
-        ("목록 보기", "docker volume ls", "ls site"), ("고르는 때", "컨테이너가 만든 데이터를 남길 때", "내가 고친 파일을 바로 보고 싶을 때")]
+        ("목록 보기", "docker volume ls", "ls site"), ("비어 있을 때", "이미지의 기본 파일이 복사돼요", "빈 채로 보여요. 기본 파일은 가려져요"),
+        ("고르는 때", "컨테이너가 만든 데이터를 남길 때", "내가 고친 파일을 바로 보고 싶을 때")]
 xs, wd = [96, 480, 1160], [380, 660, 664]
 o.append(p(f"position:absolute;left:{xs[1]}px;top:222px;font-size:30px;font-weight:700;color:{GR}", hd[1]))
 o.append(p(f"position:absolute;left:{xs[2]}px;top:222px;font-size:30px;font-weight:700;color:{BL}", hd[2]))
 for i, r in enumerate(rows):
-    y = 290 + i * 140
+    y = 290 + i * 114
     o.append(f'<div style="position:absolute;left:96px;top:{y}px;width:1728px;height:2px;background:{LINE}"></div>')
     for k, c_ in enumerate(r):
         mono = c_.startswith("-v") or c_.startswith("docker") or c_.startswith("ls")
-        o.append(p(f"position:absolute;left:{xs[k]}px;top:{y + 46}px;width:{wd[k]}px;{'font-family:' + MONO + ';' if mono else ''}font-size:30px;font-weight:{700 if k == 0 or mono else 500};color:{INK if k else SUB};white-space:nowrap",
+        o.append(p(f"position:absolute;left:{xs[k]}px;top:{y + 34}px;width:{wd[k]}px;{'font-family:' + MONO + ';' if mono else ''}font-size:30px;font-weight:{700 if k == 0 or mono else 500};color:{INK if k else SUB};white-space:nowrap",
                    e(c_), bi("rise", 1) + DELAY(i * 90) if k else ""))
-o.append(f'<div style="position:absolute;left:96px;top:{290 + 4 * 140}px;width:1728px;height:2px;background:{LINE}"></div>')
-o.append(pen_box(2, xs[2] + round(tw("-v ", 30)) - 7, 290 + 38, round(tw("./", 30)) + 6, 58, BL))
+o.append(f'<div style="position:absolute;left:96px;top:{290 + 5 * 114}px;width:1728px;height:2px;background:{LINE}"></div>')
+o.append(pen_box(2, xs[2] + round(tw("-v ", 30)) - 7, 290 + 26, round(tw("./", 30)) + 6, 58, BL))
 o.append(caption("3파트 compose와 5파트 예제에서는 폴더 연결을 써요.", 900, 2, size=30, color=SUB))
-W("v-cmp", o, "두 가지 -v를 나란히 놓았어요. 볼륨 이름을 적으면 Docker가 알아서 정한 곳에 저장해요. 지워지면 안 되는 데이터를 남길 때 써요. 데이터베이스처럼 컨테이너가 계속 쓰는 파일이 그런 예예요. 폴더 연결은 내 컴퓨터의 폴더를 그대로 보여 줘서 VS Code로 고치고 바로 확인할 때 좋아요. 둘을 가르는 건 이름 앞의 ./ 하나예요. 이후 compose와 실습 예제에서는 폴더 연결을 써요.")
+W("v-cmp", o, "두 가지 -v를 나란히 놓았어요. 볼륨 이름을 적으면 Docker가 알아서 정한 곳에 저장해요. 지워지면 안 되는 데이터를 남길 때 써요. 데이터베이스처럼 컨테이너가 계속 쓰는 파일이 그런 예예요. 폴더 연결은 내 컴퓨터의 폴더를 그대로 보여 줘서 VS Code로 고치고 바로 확인할 때 좋아요. 비어 있을 때도 달라요. 빈 볼륨을 붙이면 Docker가 이미지에 있던 기본 파일을 볼륨에 복사해 줘요. 빈 폴더를 연결하면 복사하지 않고, 이미지의 기본 파일이 가려져요. 둘을 가르는 건 이름 앞의 ./ 하나예요. 이후 compose와 실습 예제에서는 폴더 연결을 써요.")
 
 # =====================================================================
 # part 3: compose
