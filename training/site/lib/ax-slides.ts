@@ -956,12 +956,13 @@ export const axSlides: Record<string, AxSlide[]> = {
     {
       kind: "steps",
       kicker: "5단계 AI 보안 게이트웨이",
-      title: "모든 요청과 응답이 지나는 방어선 하나",
+      title: "모든 요청이 모델보다 먼저 지나는 검사 다섯 가지",
       steps: [
         { step: "01", title: "한국어 PII 5종 마스킹", desc: "주민번호·카드·계좌·전화·이메일을 로그 저장 전에 [REDACTED]로 바꿔요." },
         { step: "02", title: "인젝션 · 도구 호출 유도 탐지", desc: "한/영 지시 무시 패턴이 보이면 바로 BLOCKED(security_violation)로 처리해요." },
-        { step: "03", title: "이중 Egress 경계 검사", desc: "모델 엔드포인트와 텔레메트리 목적지가 둘 다 내부 허용 목록에 있는지 확인해요." },
-        { step: "04", title: "RBAC 캐시 · 원문 없는 감사", desc: "캐시 히트 때도 현재 역할을 다시 확인하고, 원문 없이 결정 기록만 남겨요." },
+        { step: "03", title: "이중 Egress 경계 검사", desc: "설정에 적힌 모델 주소와 수집기 주소가 둘 다 사내인지 확인해요. 밖이면 BLOCKED(egress_blocked)예요." },
+        { step: "04", title: "RBAC 권한 검증", desc: "문서에 필요한 역할이 지금 없으면 답을 만들지 않고 HOLD(rbac_denied)로 보류해요." },
+        { step: "05", title: "RBAC 응답 캐시", desc: "여럿이 같이 봐도 되는 답만 저장하고, 꺼낼 때 현재 역할을 다시 확인해요." },
       ],
     },
     {
@@ -994,7 +995,7 @@ export const axSlides: Record<string, AxSlide[]> = {
       stats: [
         { value: "5종", label: "한국어 PII 자동 마스킹", note: "주민·카드·계좌·전화·이메일" },
         { value: "2경로", label: "Egress 동시 검증", note: "모델 + 오류/텔레메트리 목적지" },
-        { value: "0건", label: "감사 로그 평문 PII", note: "결정·사유·마스킹 건수만 기록" },
+        { value: "0건", label: "감사 로그 평문 PII", note: "시각·요청 번호·정책 버전·역할·판정·사유·가린 건수·캐시 여부만 기록" },
       ],
       takeaway: "보안 정책은 문서로 선언하는 게 아니라 게이트웨이 미들웨어와 회귀 테스트로 강제해요.",
     },

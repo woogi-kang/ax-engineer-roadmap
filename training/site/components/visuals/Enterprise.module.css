@@ -115,6 +115,61 @@
 .diagnosis strong { color: var(--ink); font-size: 16px; }
 .diagnosis .warning { color: var(--err); }
 
+.filter {
+  display: grid;
+  gap: 10px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line2);
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.filter p { margin: 0; color: var(--sub); }
+.filter small { color: var(--sub); font-size: 14px; }
+.samples { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.samples button {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--line2);
+  border-radius: var(--r-s);
+  background: var(--card);
+  color: var(--sub);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.samples button:hover { border-color: var(--ac); }
+.samples button[aria-pressed="true"] { border-color: var(--ac); background: var(--ac-s); color: var(--ink); }
+.field { display: grid; gap: 6px; }
+.field span { font-size: 14px; color: var(--sub); }
+
+.field input {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--line2);
+  border-radius: var(--r-s);
+  background: var(--card);
+  color: var(--ink);
+  font: 16px/1.4 var(--font-mono);
+}
+
+.passed {
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--err-line);
+  border-radius: var(--r-s);
+  background: var(--err-s);
+}
+
+.passed strong { color: var(--err); }
+.passed[data-masked="true"] { border-color: var(--ok-line); background: var(--ok-s); }
+.passed[data-masked="true"] strong { color: var(--ok); }
+.passed code { font-family: var(--font-mono); font-size: 14px; }
+
 @container (max-width: 24rem) {
   .source, .route button { font-size: 14px; gap: 4px; }
   .route button { width: 88%; padding: 4px; }
