@@ -31,4 +31,5 @@ log = SRC / "requests.jsonl"
 log.unlink(missing_ok=True)
 save("171-01", run("traced_rag.py"))
 save("171-02", run("analyze.py"))
+save("171-04", run("broken_answer.py"))
 log.unlink(missing_ok=True)

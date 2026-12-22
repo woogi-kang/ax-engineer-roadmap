@@ -139,7 +139,7 @@ o.append(why("구간을 어디로 보낼지는 내보내기 부품이 정해요.
 d.save("setup", o, "telemetry.py는 OpenTelemetry를 한 번 준비해요. OpenTelemetry는 구간과 추적을 만드는 표준 도구예요. 위의 MemoryExporter는 우리가 만든 내보내기 부품이에요. 끝난 구간을 받아 spans 목록에 모아 둬요. 아래 네 줄이 준비예요. TracerProvider를 만들고, 구간이 끝날 때마다 바로 exporter로 넘기는 SimpleSpanProcessor를 붙이고, 이 provider를 전체에 등록해요. 마지막 줄의 get_tracer로 구간을 열 도구를 받아요. 실무에서는 Jaeger나 Grafana로 보내는 부품을 하나 더 붙여요. 구간을 여는 코드는 그대로 둬요. MemoryExporter를 지우고 그 자리에 넣으면, 구간 나무를 찍는 show_trace가 spans 목록을 못 찾아서 멈춰요.", part=("p2", "구간 재기"))
 
 o = d.page("span_code", "2. 구간 재기", "with 블록 안에서 연 구간은 바깥 구간의 자식이 돼요")
-c = Code(96, 200, 1728, src("traced_rag.py", 23, 46), title="traced_rag.py", lang="py", fs=18, sid="span_code")
+c = Code(96, 200, 1728, src("traced_rag.py", 24, 47), title="traced_rag.py", lang="py", fs=18, sid="span_code")
 o.append(c.html())
 o.append(c.mark(1, 0, 'tracer.start_as_current_span("rag.answer")', TIME))
 o.append(c.tag(1, 0, "부모 구간", TIME))
@@ -150,7 +150,7 @@ o.append(c.tag(2, c.find('"embed"'), "자식 구간 넷", TIME))
 for n in ('"rows"', '"tokens.input"', '"tokens.output"', '"problems"'):
     i = c.find(n)
     o.append(c.under(3, i, c.lines[i].strip(), lt(TOK), width=3))
-d.save("span_code", o, "traced_rag.py의 answer는 RAG 5강의 answer를 그대로 두고 단계마다 with 블록으로 감쌌어요. 맨 바깥 with가 rag.answer 구간을 열어요. 그 안에서 연 embed, db.search, llm.generate, validate 구간은 저절로 rag.answer의 자식이 돼요. with 블록에 들어갈 때 구간이 시작하고, 나올 때 끝나요. 그래서 시간을 직접 빼서 셈할 필요가 없어요. 파란 밑줄은 구간에 값을 붙이는 set_attribute예요. 찾은 조각 수, 입력과 출력 토큰 수, 검사에서 나온 문제 수를 붙였어요. 오류 처리는 조금 뒤에 따로 봐요.")
+d.save("span_code", o, "traced_rag.py의 answer는 RAG 5강의 answer를 그대로 두고 단계마다 with 블록으로 감쌌어요. 맨 바깥 with가 rag.answer 구간을 열어요. 그 안에서 연 embed, db.search, llm.generate, validate 구간은 저절로 rag.answer의 자식이 돼요. with 블록에 들어갈 때 구간이 시작하고, 나올 때 끝나요. 그래서 시간을 직접 빼서 셈할 필요가 없어요. validate 안의 parse는 답을 읽는 함수인데, 깨진 답의 오류 문장에서 답 글자를 빼요. 파란 밑줄은 구간에 값을 붙이는 set_attribute예요. 찾은 조각 수, 입력과 출력 토큰 수, 검사에서 나온 문제 수를 붙였어요. 오류 처리는 조금 뒤에 따로 봐요.")
 
 o = d.page("tree", "2. 구간 재기", "모델 부르기가 4,143ms 중 4,103ms예요")
 rows = [("cmd", "uv run traced_rag.py")] + out_rows("\n".join(L[0:6]))
@@ -170,7 +170,7 @@ for k, (n, s_, ms) in enumerate(WF):
 d.save("tree", o, "traced_rag.py를 돌리면 요청마다 구간 나무가 찍혀요. 맨 위 rag.answer가 4143ms, 그 아래 들여 쓴 줄이 자식 구간이에요. 임베딩 35ms, DB 찾기 5ms, 검사는 1ms도 안 걸렸어요. 모델 부르기가 4103ms로 거의 전부예요. 그러니 늦다는 문의를 받으면 DB 인덱스가 아니라 모델 쪽을 봐야 해요. 답 길이를 줄이거나, 더 작은 모델을 쓰거나, 1강의 캐시를 쓰는 쪽이에요. 아래 막대는 이 숫자를 단계 순서대로 이어 붙여 그린 그림이에요. 이 그림이 Jaeger 같은 화면이 보여 주는 모양이에요." + RUNN)
 
 o = d.page("attrs", "2. 구간 재기", "set_attribute로 붙인 값이 구간 옆에 함께 찍혀요")
-c = Code(96, 200, 1728, src("traced_rag.py", 34, 42), title="traced_rag.py", lang="py", fs=22, sid="attrs")
+c = Code(96, 200, 1728, src("traced_rag.py", 35, 43), title="traced_rag.py", lang="py", fs=22, sid="attrs")
 o.append(c.html())
 rows = out_rows("\n".join(L[3:5]))
 ty = 200 + c.h + 90
@@ -208,7 +208,7 @@ o.append(shake(1, "errterm"))
 o.append(t.mark(2, 1, "[오류] ResponseError", ERR))
 o.append(t.mark(3, 2, "168ms", TIME))
 o.append(t.mark(3, 3, "1ms", TIME))
-c = Code(96, 200 + t.h + 40, 1728, src("traced_rag.py", 49, 52), title="traced_rag.py", lang="py", fs=28, sid="error_span")
+c = Code(96, 200 + t.h + 40, 1728, src("traced_rag.py", 50, 53), title="traced_rag.py", lang="py", fs=28, sid="error_span")
 o.append(f'<div{rise(2)}>' + c.html() + '</div>')
 o.append(c.mark(2, 1, "root.record_exception(error)", ERR))
 o.append(c.mark(2, 2, "trace.StatusCode.ERROR", ERR))
@@ -235,8 +235,8 @@ d.save("no_try", o, "try/except가 없으면 어떻게 되는지 짧은 파일�
 # part 3: 요청 기록
 # =====================================================================================================================
 o = d.page("record_code", "3. 요청 기록", "요청이 끝나면 JSON 한 줄을 파일 끝에 덧붙여요")
-c1 = Code(96, 200, 1728, src("traced_rag.py", 18, 22), title="traced_rag.py", lang="py", fs=20, sid="record_code")
-c2 = Code(96, 200 + c1.h + 20, 1728, src("traced_rag.py", 47, 58), title="traced_rag.py", lang="py", fs=20, sid="record_code")
+c1 = Code(96, 200, 1728, src("traced_rag.py", 19, 23), title="traced_rag.py", lang="py", fs=20, sid="record_code")
+c2 = Code(96, 200 + c1.h + 20, 1728, src("traced_rag.py", 48, 59), title="traced_rag.py", lang="py", fs=20, sid="record_code")
 o += [c1.html(), c2.html()]
 o.append(c1.mark(1, 3, '"question_chars": len(question)', Q))
 o.append(c1.mark(1, 2, "uuid.uuid4().hex[:8]", SET))
@@ -281,7 +281,7 @@ o.append(arrow(884, 308, 1036, 364, SET, 2, 4, 16))
 c = Code(96, 620, 1728, "request_id = uuid.uuid4().hex[:8]\nroot.set_attribute(\"request.id\", request_id)\nrecord[\"trace_id\"] = format(root.get_span_context().trace_id, \"032x\")[:12]",
          title="traced_rag.py에서 세 줄", lang="py", fs=30, sid="ids")
 o.append(f'<div{rise(3)}>' + c.html() + '</div>')
-d.save("ids", o, "로그와 추적은 번호로 이어요. 요청 번호는 uuid4로 만든 무작위 글자 앞 8자리예요. 이 번호를 기록 한 줄에도 넣고, 맨 위 구간에도 request.id 속성으로 붙였어요. 그래서 실패한 줄에서 75cc7de0을 보고 그 요청의 구간 나무를 찾을 수 있어요. trace_id는 OpenTelemetry가 요청마다 만드는 추적 번호예요. 원래 32자리 16진수인데, 기록에는 앞 12자리만 남겼어요. 손님 문의를 받으면 손님 화면이나 서버 응답에 요청 번호를 보여 주고, 그 번호로 찾아가는 방법도 많이 써요. 두 카드의 값은 세 번째 요청의 실제 출력이에요. 아래 세 줄은 traced_rag.py에서 떨어진 줄을 모은 거예요." + RUNN)
+d.save("ids", o, "로그와 추적은 번호로 이어요. 요청 번호는 uuid4로 만든 무작위 글자 앞 8자리예요. 이 번호를 기록 한 줄에도 넣고, 맨 위 구간에도 request.id 속성으로 붙였어요. 그래서 실패한 줄에서 75cc7de0을 보고 그 요청의 구간 나무를 찾을 수 있어요. trace_id는 OpenTelemetry가 요청마다 만드는 추적 번호예요. 원래 32자리 16진수인데, 기록에는 앞 12자리만 남겼어요. 추적 화면은 32자리가 모두 있어야 찾으니, 그 화면을 쓸 때는 자르지 않고 남겨요. 손님 문의를 받으면 손님 화면이나 서버 응답에 요청 번호를 보여 주고, 그 번호로 찾아가는 방법도 많이 써요. 두 카드의 값은 세 번째 요청의 실제 출력이에요. 아래 세 줄은 traced_rag.py에서 떨어진 줄을 모은 거예요." + RUNN)
 
 # =====================================================================================================================
 # part 4: 기록 읽기
@@ -308,8 +308,8 @@ o.append(t.mark(2, 2, "4,143ms", TIME))
 o.append(t.mark(2, 2, "3,676ms", TIME))
 o.append(t.mark(3, 4, "trace ec1e64547ac0", SET))
 o.append(t.tag(3, len(t.rows) - 1, "확인 필요 줄은 이번엔 없어요", GRAY, size=32))
-o.append(caption(200 + t.h + 50, "로그로 몇 개가 왜 실패했는지 보고, 추적 번호로 그 하나를 자세히 봐요.", 4))
-d.save("analyze_out", o, "analyze.py를 돌리면 요청 3개 중 1개가 실패해서 실패율 33%예요. 가장 느린 요청은 4143ms, 가운데 값은 3676ms예요. 출력 토큰은 성공한 두 요청을 합쳐 63개예요. 실패한 요청은 요청 번호, 추적 번호, 까닭이 한 줄에 나와서, 그 추적 번호로 2파트의 구간 나무를 찾아가요. 검사에서 문제가 나온 요청이 있었다면 확인 필요 줄이 찍혔을 텐데, 이번에는 없었어요. 그런 요청은 RAG 7강처럼 평가 질문으로 옮기고, 다음 강의에서 그 평가를 자동으로 돌려요." + RUNN)
+o.append(caption(200 + t.h + 50, "로그로 몇 개가 왜 실패했는지 보고, 요청 번호로 그 하나를 자세히 봐요.", 4))
+d.save("analyze_out", o, "analyze.py를 돌리면 요청 3개 중 1개가 실패해서 실패율 33%예요. 가장 느린 요청은 4143ms, 가운데 값은 3676ms예요. 출력 토큰은 성공한 두 요청을 합쳐 63개예요. 실패한 요청은 요청 번호, 추적 번호, 까닭이 한 줄에 나와요. 2파트의 구간 나무 첫 줄에 같은 요청 번호가 찍혀 있으니 그 번호로 찾아가요. 추적 번호는 Jaeger 같은 추적 화면에서 찾을 때 써요. 검사에서 문제가 나온 요청이 있었다면 확인 필요 줄이 찍혔을 텐데, 이번에는 없었어요. 그런 요청은 RAG 7강처럼 평가 질문으로 옮기고, 다음 강의에서 그 평가를 자동으로 돌려요." + RUNN)
 
 o = d.page("median", "4. 기록 읽기", "평균 2,664ms는 실제 손님이 기다린 시간과 멀어요")
 X0, SCL = 140, 1600 / 4500
@@ -353,7 +353,7 @@ d.save("tools_cmp", o, "LangChain과 LangGraph 7강에서 쓴 LangSmith와 오�
 # wrap
 # =====================================================================================================================
 d.trouble([["ResponseError: model 'qwen3:14b' not found (status code: 404)", "받지 않은 모델 이름이에요", "ollama list로 이름 확인, 운영에서는 5강처럼 다른 모델로"],
-           ["구간이 하나도 안 찍혀요", "set_tracer_provider 전에 get_tracer를 불렀거나 내보내기가 없어요", "telemetry.py처럼 준비를 먼저 해요"],
+           ["구간이 하나도 안 찍혀요", "set_tracer_provider 전에 구간을 열었거나 내보내기가 없어요", "telemetry.py처럼 준비를 먼저 해요"],
            ["자식 구간이 맨 위로 따로 나와요", "with 블록 밖에서 구간을 열었어요", "단계 구간을 rag.answer 블록 안에서 열어요"],
            ["실패한 요청의 기록이 없어요", "예외로 기록 줄까지 가지 못했어요", "try/except로 감싸고 기록은 그 뒤에서"],
            ["psycopg.OperationalError: … Connection refused", "vdb 컨테이너가 꺼져 있어요", "docker start vdb"]],
@@ -365,7 +365,7 @@ d.recap([("요청 하나를 단계로 재요", "구간", 'with tracer.start_as_c
          ("기록과 추적을 이어요", "trace_id", "root.get_span_context().trace_id", SET),
          ("모아서 셈해요", "analyze.py", "실패율, 가장 느린 값, 가운데 값", OK)],
         "다음 강의에서는 프롬프트를 고칠 때마다 평가셋 점수를 자동으로 재고, 점수가 내려가면 실패로 막아요.",
-        "오늘 쓴 것을 언제 쓰는지로 정리해요. 요청 하나를 단계로 나눠 재고 싶으면 with 블록으로 구간을 열고, 토큰 수 같은 값은 set_attribute로 붙여요. 실패는 record_exception과 set_status로 구간에 적어요. 요청이 끝나면 JSON 한 줄을 덧붙이고, 그 줄에 추적 번호를 넣어 나무로 찾아가요. 줄이 쌓이면 실패율과 가운데 값을 셈해요. 오늘 기록에서 확인 필요로 모은 요청은 다음 강의의 평가셋으로 가요.")
+        "오늘 쓴 것을 언제 쓰는지로 정리해요. 요청 하나를 단계로 나눠 재고 싶으면 with 블록으로 구간을 열고, 토큰 수 같은 값은 set_attribute로 붙여요. 실패는 record_exception과 set_status로 구간에 적어요. 요청이 끝나면 JSON 한 줄을 덧붙이고, 그 줄에 요청 번호와 추적 번호를 넣어 나무로 찾아가요. 줄이 쌓이면 실패율과 가운데 값을 셈해요. 오늘 기록에서 확인 필요로 모은 요청은 다음 강의의 평가셋으로 가요.")
 d.cheatsheet("추적과 로그 코드와 낱말",
              ("코드", TIME, [("TracerProvider()", "추적 준비"), ("get_tracer(\"이름\")", "구간을 만들 도구"), ("start_as_current_span", "with로 구간 열기"),
                            ("set_attribute(키, 값)", "구간에 값 붙이기"), ("record_exception", "구간에 오류 적기"), ("uuid4().hex[:8]", "요청 번호")]),
