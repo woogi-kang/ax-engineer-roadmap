@@ -256,7 +256,7 @@ def trim(history: list[dict]) -> list[dict]:
 
 | 증상 | 원인 | 해결 |
 | --- | --- | --- |
-| 두 번째 질문부터 앞 내용을 몰라요 | `assistant` 답을 `history`에 안 쌓았거나, 매번 새 리스트를 만들었어요 | `talk()`처럼 질문과 답을 둘 다 `append`해요 |
+| 두 번째 질문부터 앞 내용을 몰라요 | `assistant` 답을 `history`에 안 쌓았거나, 매번 새 리스트를 만들었어요 | `talk()`처럼 질문과 답을 둘 다 `append`해요. `chat.py` 맨 아래에 `print("보낸 역할:", *(m["role"] for m in history))`를 넣으면 무엇이 빠졌는지 보여요 |
 | 에러는 안 나는데 무엇을 물어도 메뉴만 되풀이해요 | `role`에 `"bot"`처럼 없는 이름을 썼어요. Ollama는 막지 않고, 모델은 질문을 손님 말로 읽지 못해요 | `system`, `user`, `assistant` 중 하나로 써요 |
 | 규칙을 자꾸 어겨요 | 시스템 규칙이 잘려 나갔거나 맨 앞이 아니에요 | `trim()`이 `history[0]`을 항상 남기는지 확인해요 |
 | 대화가 길어질수록 느려져요 | 매번 쌓인 말을 전부 다시 읽어요 | `KEEP`을 정해 오래된 말을 잘라요 |
@@ -275,7 +275,7 @@ python3 ../tools/fill_llm_responses.py 140-llm-conversation
 - 버전: `ollama`(파이썬) 0.6.5, 서버 Ollama 0.40.25.
 - 응답은 2026-12-21 클라우드 작업 컴퓨터의 Ollama 0.40.25 컨테이너에서 받았어요. 모델 파일은 Ollama 라이브러리 대신 Docker Hub `ai/qwen3:4b-instruct-2507-q4_K_M`(같은 Qwen3 4B Instruct 2507 Q4_K_M GGUF)이에요. Mac에서 라이브러리 모델로 다시 돌리면 답 글자가 조금 다를 수 있어요.
 
-슬라이드에만 쓰는 출력(역할 이름 오타, `assistant`를 안 쌓은 `talk()`, 메뉴에 없는 주문, 요약해서 줄이기, 같은 말을 `user`로 보낼 때와 `system`만 보낼 때의 토큰 수)은 `tools/gen_slides_extra.py`가 `tools/out/140-05.txt`~`140-09.txt`로 받아요. 슬라이드 원본은 `tools/gen.py`가 만들어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.
+슬라이드에만 쓰는 출력(역할 이름 오타, `assistant`를 안 쌓은 `talk()`, 메뉴에 없는 주문, 요약해서 줄이기, 같은 말을 `user`로 보낼 때와 `system`만 보낼 때의 토큰 수)은 `tools/gen_slides_extra.py`가 `tools/out/140-05.txt`~`140-09.txt`로 받아요. 슬라이드 원본은 `tools/gen.py`가 만들어요. 실습 칸은 `tools/practice.py`가 만들어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.
 
 ```bash
 uv run --with ollama tools/gen_slides_extra.py

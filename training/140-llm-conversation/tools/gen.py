@@ -314,7 +314,7 @@ d.save("e_role", o, f"role에 user 대신 bot이라고 적어 보냈어요. Olla
 T6 = turns(O("140-06"))
 sent6 = O("140-06").strip().split("\n")[-1]
 o = d.page("e_noanswer", "5. 비교와 오류", "모델 답을 쌓지 않으면 손님 말만 이어져서 앞 질문에 또 답해요")
-c = Code(96, 200, 1728, '    answer = response.message.content\n    # history.append({"role": "assistant", "content": answer})  <- 이 줄을 뺐어요', title="chat.py · talk() 안", fs=24, sid="e_noanswer")
+c = Code(96, 200, 1728, '    answer = response.message.content\n    # history.append({"role": "assistant", "content": answer})  <- 이 줄을 뺐어요\n\n    # 맨 아래, talk()를 세 번 부른 뒤에 한 줄 더해요\n    print("보낸 역할:", *(m["role"] for m in history))', title="chat.py · 바꾼 두 곳", fs=22, sid="e_noanswer")
 o.append(c.html())
 o.append(c.mark(1, 1, '# history.append({"role": "assistant", "content": answer})', ERR, alpha=0.3))
 rows = [("cmd", "uv run chat.py")]
@@ -322,12 +322,12 @@ for cu, an, tk in T6:
     rows += [("you", "손님: " + cu)] + [("ai", l) for l in an] + [("dim", f"[이번에 읽은 토큰 {tk}]")]
 rows += [("out", sent6)]
 ty = 200 + c.h + 24
-t = Term(96, ty, 1728, rows, fs=fit_fs(rows, 1728, 30), title="터미널", sid="e_noanswer")
+t = Term(96, ty, 1728, rows, fs=fit_fs(rows, 1728, 26), title="터미널", sid="e_noanswer")
 o.append(t.html())
 o.append(t.box(2, t.find("모르겠어요. 지민이예요"), "제 이름은 모르겠어요. 지민이예요.", ERR))
 o.append(t.mark(3, t.find("4,500 + 5,000"), "라떼 하나와 레몬 에이드 하나는 4,500 + 5,000 = 9,500원이에요.", ERR, alpha=0.3))
 o.append(t.mark(4, len(t.rows) - 1, "system user user user", Q))
-d.save("e_noanswer", o, "talk에서 assistant를 쌓는 줄을 주석으로 막고 돌렸어요. 오류는 없고, 2턴은 오히려 9,500원으로 맞게 답했어요. 문제는 3턴이에요. 이름을 묻자 모르겠다고 했다가 지민이라고 하고, 묻지도 않은 합계를 또 말해요. 마지막 줄처럼 리스트에는 system 뒤로 손님 말만 세 개 이어져 있어서, 모델은 아직 답을 못 받은 질문이 쌓였다고 보고 앞 질문까지 한꺼번에 답한 거예요. 모델이 앞에서 무엇이라고 답했는지 모르니 앞뒤가 맞지 않는 대화가 돼요. 받은 답은 꼭 assistant로 쌓아요." + RUNN)
+d.save("e_noanswer", o, "talk에서 assistant를 쌓는 줄을 주석으로 막고, 맨 아래에 리스트의 역할을 찍는 한 줄을 더해서 돌렸어요. 오류는 없고, 2턴은 오히려 9,500원으로 맞게 답했어요. 문제는 3턴이에요. 이름을 묻자 모르겠다고 했다가 지민이라고 하고, 묻지도 않은 합계를 또 말해요. 마지막 줄처럼 리스트에는 system 뒤로 손님 말만 세 개 이어져 있어서, 모델은 아직 답을 못 받은 질문이 쌓였다고 보고 앞 질문까지 한꺼번에 답한 거예요. 모델이 앞에서 무엇이라고 답했는지 모르니 앞뒤가 맞지 않는 대화가 돼요. 받은 답은 꼭 assistant로 쌓아요." + RUNN)
 
 # =====================================================================================================================
 # part 6: 실제 상황
