@@ -25,7 +25,7 @@
 - 1강의 끝 상태를 써요. `~/next-cafe`에 웹 SDK(`firebase`)와 `lib/firebase/client.ts`, 손님 한마디(`reviews`)용 `firestore.rules`, `firebase.json`이 있어요. 메뉴는 아직 `data/menus.json`에 있어요.
 - Firebase Emulator Suite를 1강처럼 켜요. 프로젝트 ID는 `demo-next-cafe`예요. `demo-`로 시작하는 ID는 클라우드에 연결하지 않는 연습용이에요.
 - Next.js 7강의 `"use cache"`, `cacheLife`, `cacheTag`, `updateTag`, Next.js 9강의 `.env.local`과 `NEXT_PUBLIC_`, Next.js 10강의 Vercel 환경 변수, Next.js 11강의 Server Action, Supabase 2강의 `server-only`와 `node --env-file`을 배운 것으로 써요.
-- 슬라이드의 출력과 화면은 모두 에뮬레이터에 붙인 앱에서 받았어요. 서비스 계정 키도 연습용으로 만든 가짜 키예요. 클라우드 프로젝트로 할 때는 콘솔에서 받은 진짜 키를 같은 자리에 넣어요.
+- 슬라이드의 출력과 화면은 모두 에뮬레이터에 붙인 앱에서 받았어요. 서비스 계정 키도 실습 3에서 만드는 연습용 키예요. 콘솔과 Google 계정 없이 끝까지 할 수 있어요.
 - 다루지 않아요: 실시간 구독(`onSnapshot`), 복합 색인, 하위 컬렉션, 로그인(3강), 주문 옮기기(3강), Cloud Functions.
 
 ## 구성
@@ -142,11 +142,63 @@ Run `npm audit` for details.
 
 ### 3. 서비스 계정 키와 `.env.local`
 
-클라우드 프로젝트에서는 Firebase 콘솔 › 프로젝트 설정 › 서비스 계정 › 새 비공개 키 생성을 눌러 JSON 키 파일을 받아요. 이 파일은 코드 폴더 밖에 두고 저장소에 올리지 않아요. 키 파일에서 쓰는 칸은 `project_id`, `client_email`, `private_key` 셋이에요.
+Admin SDK는 서비스 계정 키가 있어야 켜져요. 에뮬레이터는 이 키가 진짜인지 확인하지 않지만, `cert`가 읽을 수 있는 모양이어야 해요. 그래서 연습용 키를 하나 만들어요. Firebase 콘솔과 Google 계정은 필요 없어요. `scripts/make-demo-key.mjs`를 만들어요.
+
+```js
+// scripts/make-demo-key.mjs
+// 에뮬레이터 연습용 서비스 계정 값을 만들어 .env.local 끝에 더해요.
+// 실행: node scripts/make-demo-key.mjs
+import { appendFileSync, readFileSync } from "node:fs";
+import { generateKeyPairSync } from "node:crypto";
+
+const FILE = ".env.local";
+if (readFileSync(FILE, "utf8").includes("FIREBASE_PRIVATE_KEY=")) {
+  console.log(".env.local에 이미 FIREBASE_PRIVATE_KEY가 있어요. 아무것도 바꾸지 않았어요");
+  process.exit(0);
+}
+
+const { privateKey } = generateKeyPairSync("rsa", {
+  modulusLength: 2048,
+  publicKeyEncoding: { type: "spki", format: "pem" },
+  privateKeyEncoding: { type: "pkcs8", format: "pem" },
+});
+// 여러 줄짜리 키를 \n 글자가 든 한 줄로 바꿔요
+const oneLine = privateKey.replaceAll("\n", "\\n");
+
+appendFileSync(
+  FILE,
+  `
+FIREBASE_PROJECT_ID=demo-next-cafe
+FIREBASE_CLIENT_EMAIL=firebase-adminsdk@demo-next-cafe.iam.gserviceaccount.com
+FIREBASE_PRIVATE_KEY="${oneLine}"
+FIRESTORE_EMULATOR_HOST=127.0.0.1:8080
+`,
+);
+console.log("연습용 키를 만들어 .env.local에 네 줄을 더했어요");
+```
+
+```bash
+node scripts/make-demo-key.mjs
+```
+
+```
+연습용 키를 만들어 .env.local에 네 줄을 더했어요
+```
+
+`.env.local`을 열면 1강에서 넣은 값 아래에 네 줄이 더 있어요. 키는 만들 때마다 다르고 한 줄이 아주 길어서 여기서는 가운데를 줄였어요. 아래 글을 복사하지 말고 스크립트가 넣은 값을 그대로 써요.
+
+```
+FIREBASE_PROJECT_ID=demo-next-cafe
+FIREBASE_CLIENT_EMAIL=firebase-adminsdk@demo-next-cafe.iam.gserviceaccount.com
+FIREBASE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\nMIIE…-----END PRIVATE KEY-----\n"
+FIRESTORE_EMULATOR_HOST=127.0.0.1:8080
+```
+
+이 키는 내 컴퓨터에서 만든 것이라 진짜 Firebase 프로젝트에는 들어가지 못해요. `.env.local`을 고친 뒤에는 `npm run dev`를 껐다 켜요.
 
 `.env.example`에는 이름만 적어요.
 
-```bash
+```
 # 서비스 계정 키 JSON에서 옮겨요 (서버 전용, NEXT_PUBLIC_ 붙이지 않아요)
 FIREBASE_PROJECT_ID=
 FIREBASE_CLIENT_EMAIL=
@@ -155,16 +207,7 @@ FIREBASE_PRIVATE_KEY=
 FIRESTORE_EMULATOR_HOST=
 ```
 
-`.env.local`에는 값을 넣어요. 아래는 에뮬레이터 연습용 값이고, 키는 가렸어요.
-
-```bash
-FIREBASE_PROJECT_ID=demo-next-cafe
-FIREBASE_CLIENT_EMAIL=firebase-adminsdk@demo-next-cafe.iam.gserviceaccount.com
-FIREBASE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\nMIIE…-----END PRIVATE KEY-----\n"
-FIRESTORE_EMULATOR_HOST=127.0.0.1:8080
-```
-
-`private_key`는 여러 줄짜리 글이라 큰따옴표로 감싸 한 줄로 붙여 넣어요. 키 파일에 적힌 `\n`을 그대로 둬요. `.env.local`을 고친 뒤에는 `npm run dev`를 껐다 켜요.
+클라우드 프로젝트에 붙일 때는 콘솔에서 받은 진짜 키로 바꿔요. Firebase 콘솔 › 프로젝트 설정 › 서비스 계정 › 새 비공개 키 생성을 누르면 JSON 키 파일이 내려와요. 이 파일은 코드 폴더 밖에 두고 저장소에 올리지 않아요. `project_id`, `client_email`, `private_key` 세 칸을 옮기고, `private_key`는 파일에 적힌 `\n`을 그대로 둔 채 큰따옴표로 감싸 한 줄로 붙여 넣어요. `FIRESTORE_EMULATOR_HOST` 줄은 지워요.
 
 ### 4. `lib/firebase/admin.ts`와 메뉴 옮기기
 
@@ -196,11 +239,16 @@ await batch.commit();
 console.log(`메뉴 ${menus.length}개를 옮겼어요`);
 ```
 
-에뮬레이터를 켠 터미널은 그대로 두고, 다른 터미널에서 실행해요.
+에뮬레이터를 1강과 같은 명령으로 켜고, 이 터미널은 그대로 둬요.
 
 ```bash
-npx firebase emulators:start --project demo-next-cafe   # 1강과 같아요 (터미널 1)
-node --env-file=.env.local scripts/seed-menus.mjs        # 터미널 2
+npx firebase emulators:start --project demo-next-cafe
+```
+
+새 터미널을 열어 메뉴를 옮겨요.
+
+```bash
+node --env-file=.env.local scripts/seed-menus.mjs
 ```
 
 ```
@@ -302,7 +350,7 @@ match /menus/{id} {
 }
 ```
 
-규칙 파일을 저장하면 에뮬레이터 터미널에 `Rules updated.`가 뜨고 새 규칙을 써요. 이 줄이 안 보이면 에뮬레이터를 껐다 켜요. 브라우저에서 웹 SDK로 메뉴를 읽으면 `읽기 성공: 문서 4개`가 나오고, 쓰려고 하면 막혀요(5파트). 그런데 seed와 `/admin`의 추가는 잘 됐어요. Admin SDK는 이 규칙을 지나지 않기 때문이에요.
+규칙 파일을 저장하면 에뮬레이터 터미널에 `Rules updated.`가 뜨고 새 규칙을 써요. 이 줄이 안 보일 때만 에뮬레이터를 껐다 켜요. 끄면 옮긴 메뉴가 사라지니 `scripts/seed-menus.mjs`를 다시 실행해요. 브라우저에서 웹 SDK로 메뉴를 읽으면 `읽기 성공: 문서 4개`가 나오고, 쓰려고 하면 막혀요(5파트). 그런데 seed와 `/admin`의 추가는 잘 됐어요. Admin SDK는 이 규칙을 지나지 않기 때문이에요.
 
 ### 7. (따라 치지 않아도 돼요) 관리자 둘이 같은 순간에 메뉴를 더하면
 
@@ -328,7 +376,8 @@ node --env-file=.env.local race.mjs
 | 명령 | 하는 일 |
 | --- | --- |
 | `npm install firebase-admin server-only` | 서버용 Firebase와 서버 전용 표시를 설치해요 |
-| `npx firebase emulators:start --project demo-next-cafe` | 1강처럼 에뮬레이터를 켜요. 규칙을 고친 뒤에도 다시 켜요 |
+| `npx firebase emulators:start --project demo-next-cafe` | 1강처럼 에뮬레이터를 켜요. 규칙은 저장하면 다시 읽어요 |
+| `node scripts/make-demo-key.mjs` | 연습용 서비스 계정 키를 만들어 `.env.local`에 넣어요 |
 | `node --env-file=.env.local scripts/seed-menus.mjs` | `data/menus.json`의 메뉴 네 개를 `menus` 컬렉션에 옮겨요 |
 | `npm run dev` | `/menu`, `/admin`을 열고 dev 로그에서 진짜 읽기와 `Cache` 줄을 봐요 |
 | `git diff --stat f117 f118` | 1강에서 바뀐 파일을 봐요 |
@@ -339,12 +388,13 @@ node --env-file=.env.local race.mjs
 | --- | --- | --- |
 | `FirebaseError: [code=permission-denied]: PERMISSION_DENIED: false for 'update' @ L14` | 브라우저의 웹 SDK로 `menus`에 썼어요. `L14`는 `firestore.rules`의 `allow write: if false;` 줄이에요 | 메뉴는 Server Action에서 서버가 바꿔요 |
 | `You're importing a module that depends on "server-only" into a React Client Component module.` | `"use client"` 컴포넌트가 `lib/firebase/admin.ts`를 불러왔어요 | 서버 컴포넌트에서 읽어 props로 넘기거나 `/api/menus`를 불러요 |
+| `FirebaseAppError: Failed to parse private key.` (`seed-menus.mjs`를 실행할 때) | 교안이나 슬라이드의 줄인 키(`MIIE…`)를 그대로 붙여 넣었어요 | `.env.local`에서 `FIREBASE_PROJECT_ID`부터 네 줄을 지우고 `node scripts/make-demo-key.mjs`를 다시 실행해요 |
 | `Error: Failed to parse private key.` (원인 칸 `DECODER routines::unsupported`), `/menu`가 500 | 키를 큰따옴표 없이 붙여 넣어 `\n`이 두 글자로 남았고, `replace`가 없어요 | `admin.ts`의 `replace(/\\n/g, "\n")`를 두고, 키는 큰따옴표로 감싸요 |
 | `Service account object must contain a string "project_id" property.`, `next build`가 `/api/menus`에서 멈춰요 | 빌드하는 곳에 세 값이 없어요 | `.env.local`이나 Vercel 환경 변수에 세 값을 넣어요 |
 | `TypeError: Cannot read properties of undefined (reading 'replace')` | `node`로 seed를 돌리면서 `.env.local`을 읽지 않았어요 | `node --env-file=.env.local scripts/seed-menus.mjs` |
 | ``The `credentials` option is deprecated. Please use the `auth` object constructor instead.`` | 우리 코드에는 `credentials`가 없어요. `cert`로 넘긴 키를 패키지 안쪽에서 다룰 때 찍혀요 | 그대로 둬요. 메뉴도 옮겨지고 빌드도 성공해요 |
 | `6 ALREADY_EXISTS: entity already exists` (메뉴 추가) | 다음 번호를 트랜잭션 밖에서 정했어요 | `runTransaction` 안에서 읽고 `tx.create`해요 |
-| 규칙을 고쳤는데 그대로예요 | 파일을 저장하지 않았거나, 에뮬레이터가 바뀐 파일을 놓쳤어요 | 저장한 뒤 터미널에 `Rules updated.`가 뜨는지 보고, 안 뜨면 에뮬레이터를 껐다 켜요 |
+| 규칙을 고쳤는데 그대로예요 | 파일을 저장하지 않았거나, 에뮬레이터가 바뀐 파일을 놓쳤어요 | 저장한 뒤 터미널에 `Rules updated.`가 뜨는지 보고, 안 뜨면 에뮬레이터를 껐다 켜고 메뉴를 다시 옮겨요 |
 | 빌드는 되는데 `.next/static`에 키가 보여요 | 키 이름에 `NEXT_PUBLIC_`을 붙였어요 | 이름에서 `NEXT_PUBLIC_`을 빼고, 이미 배포했다면 콘솔에서 그 키를 지우고 새로 만들어요 |
 
 ## 자료

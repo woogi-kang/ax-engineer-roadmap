@@ -141,6 +141,25 @@ next-cafe@0.1.0 ~/next-cafe
 }
 ```
 
+`rules`에 적은 `firestore.rules`도 같은 폴더에 지금 만들어요. 누가 무엇을 읽고 쓸 수 있는지 정하는 파일이고, 한 줄씩 보는 일은 실습 8에서 해요.
+
+```
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 손님 한마디: 누구나 읽고, 100자까지 쓸 수 있어요
+    match /reviews/{id} {
+      allow read: if true;
+      allow create: if request.resource.data.text is string
+                    && request.resource.data.text.size() > 0
+                    && request.resource.data.text.size() <= 100;
+    }
+  }
+}
+```
+
+이 파일 없이 켜면 `Cloud Firestore rules file … does not exist.` 경고가 나오고, 에뮬레이터가 모든 읽기와 쓰기를 허락해요. 나중에 파일을 만들어도 다시 읽지 않아요.
+
 ```bash
 java -version
 npx firebase emulators:start --project demo-next-cafe
@@ -286,24 +305,9 @@ setReviews(snap.docs.map((d) => ({ id: d.id, text: d.data().text })));
 
 `npm run dev`로 개발 서버를 켜고 http://localhost:3000/about 에서 한마디를 남겨요. 새 글이 목록 맨 위에 붙어요. 스크립트로 쓴 문서도 같은 목록에 보여요.
 
-### 8. `firestore.rules`
+### 8. `firestore.rules`가 쓰기를 막는 장면
 
-```
-rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    // 손님 한마디: 누구나 읽고, 100자까지 쓸 수 있어요
-    match /reviews/{id} {
-      allow read: if true;
-      allow create: if request.resource.data.text is string
-                    && request.resource.data.text.size() > 0
-                    && request.resource.data.text.size() <= 100;
-    }
-  }
-}
-```
-
-에뮬레이터는 이 파일을 저장하면 저절로 다시 읽어요. 101자를 남기면 입력 칸 아래에 `PERMISSION_DENIED: false for 'create' @ L7`이 떠요. 스크립트로 보내도 같아요.
+실습 3에서 만든 규칙은 `reviews`를 누구나 읽게 하고, `text`가 글자이면서 1자부터 100자까지일 때만 새로 쓰게 해요. 101자를 남기면 입력 칸 아래에 `PERMISSION_DENIED: false for 'create' @ L7`이 떠요. 스크립트로 보내도 같아요.
 
 ```
 [FirebaseError: 7 PERMISSION_DENIED: 
@@ -313,13 +317,24 @@ false for 'create' @ L7] {
 
 `@ L7`은 `firestore.rules`의 7번째 줄이에요. 그 줄에서 시작하는 `allow create`가 거짓이 됐어요.
 
+규칙도 바꿔 봐요. `100`을 `5`로 고쳐 저장하면 에뮬레이터 터미널에 아래 두 줄이 뜨고, 그때부터 여섯 글자만 돼도 막혀요. 앞에서 쓴 한마디는 그대로 있어요. 확인한 뒤 `100`으로 되돌려 저장해요.
+
+```
+i  firestore: Change detected, updating rules...
+✔  firestore: Rules updated.
+```
+
 ### 9. 에뮬레이터 데이터 남기기
 
 에뮬레이터는 끄면 데이터가 사라져요. 남기려면 켤 때 옵션을 붙여요.
 
 ```bash
 npx firebase emulators:start --project demo-next-cafe --export-on-exit=./emulator-data
-# Ctrl+C로 끄면 ./emulator-data에 써 둬요
+```
+
+`Ctrl+C`로 끄면 `./emulator-data`에 써 둬요. 다음에는 그 폴더를 읽으면서 켜요.
+
+```bash
 npx firebase emulators:start --project demo-next-cafe --import=./emulator-data --export-on-exit
 ```
 
@@ -351,6 +366,7 @@ i  Automatically exporting data using --export-on-exit "./emulator-data" please 
 | 목록이 비어 있고 오류 글도 없어요, Console에 `Could not reach Cloud Firestore backend` | 에뮬레이터가 꺼져 있어요 | 에뮬레이터 터미널에 `All emulators ready!`가 있는지 봐요 |
 | 스크립트가 `UNAVAILABLE … ECONNREFUSED 127.0.0.1:8080`만 찍고 끝나지 않아요 | 에뮬레이터가 꺼져 있어요 | Ctrl+C로 멈추고 에뮬레이터부터 켜요 |
 | `PERMISSION_DENIED … false for 'create' @ L7` | 규칙의 조건을 넘었어요 | 글자 수와 필드 이름을 확인해요 |
+| 101자를 남겼는데 그대로 저장돼요 | `firestore.rules` 없이 켜서 모두 허락하고 있어요. 나중에 만든 파일은 읽지 않아요 | 파일을 만들었는지 보고 에뮬레이터를 껐다 켜요. 앞에서 쓴 한마디는 사라져요 |
 | `false for 'list' @ L6` | 테스트 모드 규칙의 날짜가 지났어요 | 날짜를 늘리지 말고 컬렉션마다 허락할 일을 적어요 |
 | `Firestore has already been started and its settings can no longer be changed` | 첫 요청 뒤에 다른 주소로 다시 연결했어요 | 연결은 `client.ts` 한 곳에서만 해요 |
 | 다시 켰더니 데이터가 없어요 | 에뮬레이터는 데이터를 메모리에만 둬요 | `--export-on-exit`와 `--import`를 붙여요 |

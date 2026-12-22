@@ -134,8 +134,9 @@ o.append(box(3, 804, c2(i_ui) - 14, 560, 28, BRW, 3))
 i_tab = next(i for i, (k_, l) in enumerate(rows2) if "Authentication" in l and "9099" in l)
 o.append(box(4, 804, c2(i_tab) - 14, 1000, 24 * 2 + 4, BRW, 3))
 o.append(say(96, 196 + fj.h + 110, 640, "demo-로 시작하는 프로젝트 ID는 콘솔에 만들지 않아도 돼요. 에뮬레이터 밖의 진짜 서비스에는 닿지 않아요.", INK, 26, 2, 400))
+o.append(say(96, 196 + fj.h + 240, 1400, "firestore.rules(18쪽)를 먼저 만들고 켜요. 없으면 모든 읽기와 쓰기를 허락해요", FB, 26, 1))
 o.append(why("--project demo-next-cafe: 진짜 프로젝트 없이 연습용 이름으로 켜요"))
-W("min2", o, "에뮬레이터는 Firestore와 Authentication을 내 컴퓨터에서 흉내 내는 프로그램이에요. 켜는 명령은 npx firebase emulators:start --project demo-next-cafe예요. 켤 에뮬레이터와 포트는 firebase.json에 적어 두었어요. Authentication은 9099, Firestore는 8080, 화면으로 보는 Emulator UI는 4000번이에요. 프로젝트 ID를 demo-로 시작하게 주면 CLI가 데모 프로젝트로 알아봐요. 주황 줄에 적힌 대로 에뮬레이터는 데모 설정으로 돌고, 에뮬레이터가 없는 다른 서비스에 가려 하면 실패해요. 그래서 콘솔에 프로젝트를 만들지 않고, 로그인도 하지 않고 연습할 수 있어요. All emulators ready가 보이면 다 켜진 거예요. 이 터미널은 켜 둔 채로 두고, 다른 명령은 새 터미널에서 쳐요. 에뮬레이터는 Java로 돌아서 JDK가 있어야 해요. 버전 문제는 5파트에서 봐요." + TERM + " 강의 준비 컴퓨터에서만 나온 줄 세 종류는 뺐어요. 공지 문구를 받아 오지 못했다는 줄, IPv6(::1) 포트 경고, 같은 데모 ID로 다른 에뮬레이터가 떠 있다는 경고예요. 에뮬레이터 표의 테두리 선은 슬라이드 글꼴에서 폭이 달라 창 밖으로 넘쳐서 뺐어요.")
+W("min2", o, "에뮬레이터는 Firestore와 Authentication을 내 컴퓨터에서 흉내 내는 프로그램이에요. 켜는 명령은 npx firebase emulators:start --project demo-next-cafe예요. 켤 에뮬레이터와 포트는 firebase.json에 적어 두었어요. 맨 위 rules에는 보안 규칙 파일 이름을 적어요. 켜기 전에 18쪽의 firestore.rules를 먼저 만들어요. 그 파일이 없으면 에뮬레이터는 모든 읽기와 쓰기를 허락하고, 나중에 만들어도 다시 읽지 않아요. Authentication은 9099, Firestore는 8080, 화면으로 보는 Emulator UI는 4000번이에요. 프로젝트 ID를 demo-로 시작하게 주면 CLI가 데모 프로젝트로 알아봐요. 주황 줄에 적힌 대로 에뮬레이터는 데모 설정으로 돌고, 에뮬레이터가 없는 다른 서비스에 가려 하면 실패해요. 그래서 콘솔에 프로젝트를 만들지 않고, 로그인도 하지 않고 연습할 수 있어요. All emulators ready가 보이면 다 켜진 거예요. 이 터미널은 켜 둔 채로 두고, 다른 명령은 새 터미널에서 쳐요. 에뮬레이터는 Java로 돌아서 JDK가 있어야 해요. 버전 문제는 5파트에서 봐요." + TERM + " 강의 준비 컴퓨터에서만 나온 줄 세 종류는 뺐어요. 공지 문구를 받아 오지 못했다는 줄, IPv6(::1) 포트 경고, 같은 데모 ID로 다른 에뮬레이터가 떠 있다는 경고예요. 에뮬레이터 표의 테두리 선은 슬라이드 글꼴에서 폭이 달라 창 밖으로 넘쳐서 뺐어요.")
 
 o = [sec("min3")] + head(P2, "스크립트 하나로 첫 문서를 써요")
 hs = ed("f117", "scripts/hello-firestore.mjs", 96, 196, 1010, 20, 7, 20)
@@ -309,7 +310,7 @@ o.append(f'<div{rise(4)} style="position:absolute;left:96px;top:{196 + ru.h + 40
          + p(f"font-size:30px;font-weight:900;color:{ERRC}", "적지 않은 일은 모두 막혀요")
          + p(f"margin-top:10px;font-size:26px;line-height:1.5;color:{INK};word-break:keep-all", "고치기(update), 지우기(delete), 다른 컬렉션 읽기와 쓰기는 이 파일에 없어서 허락되지 않아요") + '</div>')
 o.append(why("request.resource.data: 새로 쓰려는 문서의 필드예요. 쓰기 전에 검사해요"))
-W("p3rules", o, "브라우저가 Firestore에 바로 쓰니까 아무 글이나 들어오지 않게 막는 곳이 필요해요. firestore.rules가 그 일을 해요. 5번째 줄의 match /reviews/{id}는 reviews 컬렉션의 모든 문서에 아래 규칙을 붙여요. 6번째 줄은 읽기를 누구에게나 허락해요. 손님 한마디는 모두가 보는 글이라서요. 7번째 줄부터는 새로 쓰기 규칙이에요. request.resource.data는 브라우저가 쓰려는 문서의 필드예요. text가 글자이고, 0자보다 길고, 100자 이하일 때만 쓰기를 허락해요. 규칙에 적지 않은 일은 모두 막혀요. 그래서 남이 쓴 한마디를 고치거나 지울 수 없고, 다른 컬렉션에도 쓸 수 없어요. 에뮬레이터는 firebase.json에 적은 이 파일을 읽고, 파일을 저장하면 저절로 다시 읽어요. 진짜 프로젝트에 올리는 일은 2강에서 다뤄요.")
+W("p3rules", o, "브라우저가 Firestore에 바로 쓰니까 아무 글이나 들어오지 않게 막는 곳이 필요해요. firestore.rules가 그 일을 해요. 5번째 줄의 match /reviews/{id}는 reviews 컬렉션의 모든 문서에 아래 규칙을 붙여요. 6번째 줄은 읽기를 누구에게나 허락해요. 손님 한마디는 모두가 보는 글이라서요. 7번째 줄부터는 새로 쓰기 규칙이에요. request.resource.data는 브라우저가 쓰려는 문서의 필드예요. text가 글자이고, 0자보다 길고, 100자 이하일 때만 쓰기를 허락해요. 규칙에 적지 않은 일은 모두 막혀요. 그래서 남이 쓴 한마디를 고치거나 지울 수 없고, 다른 컬렉션에도 쓸 수 없어요. 에뮬레이터는 켤 때 firebase.json에 적은 이 파일을 읽고, 그 뒤로는 저장할 때마다 다시 읽어요. 켤 때 파일이 없었다면 모든 읽기와 쓰기를 허락하고, 나중에 만든 파일은 읽지 않아요. 그때는 에뮬레이터를 껐다 켜요. 진짜 프로젝트에 올리는 일은 4강에서 다뤄요.")
 
 # =====================================================================================================================
 # Part 4: comparisons

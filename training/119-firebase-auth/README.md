@@ -23,7 +23,7 @@
 
 - 2강의 끝 상태를 써요. `~/next-cafe`에 웹 SDK(`firebase`), Admin SDK(`firebase-admin`), `lib/firebase/client.ts`, `lib/firebase/admin.ts`, `menus` 컬렉션, `firestore.rules`, `firebase.json`이 있어요. 주문은 아직 `data/orders.json`에 있어요.
 - 새로 설치할 패키지는 없어요. 로그인은 이미 설치한 `firebase`의 `firebase/auth`, 서버 쪽은 `firebase-admin`의 `firebase-admin/auth`를 써요.
-- Firebase Emulator Suite를 1강, 2강처럼 켜요. 프로젝트 ID는 `demo-next-cafe`예요. 에뮬레이터를 새로 켰으면 2강의 `scripts/seed-menus.mjs`로 메뉴를 다시 넣어요.
+- Firebase Emulator Suite를 1강, 2강처럼 켜요. 프로젝트 ID는 `demo-next-cafe`예요. 에뮬레이터를 끄면 메뉴와 계정, 주문이 모두 사라지니 실습이 끝날 때까지 켜 둬요. 새로 켰으면 2강의 `scripts/seed-menus.mjs`로 메뉴를 다시 넣고, 계정도 다시 가입해요.
 - Next.js 11강의 Server Action, Next.js 12강의 useActionState, Next.js 14강의 `/api/orders`와 Route Handler, Supabase 3강의 `proxy.ts`와 내 주문을 배운 것으로 써요.
 - 예시 계정은 `a@example.com`과 `b@example.com`이에요. 비밀번호는 6자 이상 아무 값이나 넣어요.
 - 슬라이드의 출력과 화면은 모두 에뮬레이터에 붙인 앱에서 받았어요. 실제 Google 계정이 있어야 찍을 수 있는 콘솔 화면 두 장은 자리만 두었어요.
@@ -162,12 +162,12 @@ export const adminAuth = getAuth(app);
 
 `.env.example`에 한 칸을 더하고, `.env.local`에는 연습할 때만 값을 넣어요.
 
-```bash
+```
 # 에뮬레이터로 연습할 때만 127.0.0.1:9099
 FIREBASE_AUTH_EMULATOR_HOST=
 ```
 
-```bash
+```
 FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099
 ```
 
@@ -434,7 +434,7 @@ match /orders/{id} {
 }
 ```
 
-`request.auth`는 웹 SDK가 실어 보낸 로그인, `resource.data`는 읽으려는 문서의 내용이에요. 주문은 서버가 Admin SDK로 넣으니 `write: if false`에 막히지 않아요. 규칙을 고쳤으면 에뮬레이터를 껐다 켜요.
+`request.auth`는 웹 SDK가 실어 보낸 로그인, `resource.data`는 읽으려는 문서의 내용이에요. 주문은 서버가 Admin SDK로 넣으니 `write: if false`에 막히지 않아요. 파일을 저장하면 에뮬레이터 터미널에 `Rules updated.`가 뜨고 새 규칙을 써요. 에뮬레이터는 끄지 않아요. 끄면 실습 8에서 만든 계정과 주문이 사라져요.
 
 `/my-orders` 안의 `components/MyOrders.tsx`는 브라우저에서 읽어요.
 
@@ -458,7 +458,7 @@ useEffect(() => {
 }, []);
 ```
 
-a로 아메리카노 2잔을 주문하고 로그아웃한 뒤, b로 가입해 모카 1잔을 주문해요. a의 `/my-orders`에는 `1번 아메리카노 2잔 · 9000원 · 준비 중`만, b의 `/my-orders`에는 `2번 모카 1잔 · 5500원 · 준비 중`만 보여요. 컬렉션에는 두 문서가 다 있어요.
+실습 8에서 a로 한 주문이 1번이에요. a로 `/my-orders`를 확인하고 로그아웃한 뒤, b로 가입해 모카 1잔을 주문해요. a의 `/my-orders`에는 `1번 아메리카노 2잔 · 9000원 · 준비 중`만, b의 `/my-orders`에는 `2번 모카 1잔 · 5500원 · 준비 중`만 보여요. 컬렉션에는 두 문서가 다 있어요.
 
 ### 10. (따라 치지 않아도 돼요) 쿠키에 따라 달라지는 `POST /api/orders`
 
@@ -484,7 +484,7 @@ HTTP/1.1 201 Created
 
 | 명령 | 하는 일 |
 | --- | --- |
-| `npx firebase emulators:start --project demo-next-cafe` | Firestore와 Authentication 에뮬레이터를 켜요. 규칙을 고친 뒤에도 다시 켜요 |
+| `npx firebase emulators:start --project demo-next-cafe` | Firestore와 Authentication 에뮬레이터를 켜요. 규칙은 저장하면 다시 읽어요 |
 | `node --env-file=.env.local scripts/seed-menus.mjs` | 에뮬레이터를 새로 켰을 때 메뉴 네 개를 다시 넣어요(2강) |
 | `npm run dev` | `/login`에서 가입하고, `/cart`에서 주문하고, `/my-orders`에서 내 주문을 봐요 |
 | `curl -sI localhost:3000/my-orders` | 쿠키 없이 부르면 `307`과 `location: /login`이 와요 |
@@ -498,12 +498,12 @@ HTTP/1.1 201 Created
 | 로그인하고 주문해 주세요 | 쿠키가 가짜거나, 기간이 지났거나, 끊긴 세션이에요 | 다시 로그인해요 |
 | `Property userId is undefined on object. for 'list' @ L18` (코드 `permission-denied`) | 쿼리에 `where`가 없어서 남의 문서가 섞일 수 있어요. 규칙은 거름망이 아니에요 | `where("userId", "==", user.uid)`를 넣어요 |
 | `Firebase: Error (auth/wrong-password).` | 에뮬레이터의 예전 코드예요. `MESSAGES` 표에는 `auth/invalid-credential`만 있어요 | 연습 중에는 그대로 둬도 돼요. 표에 이 코드를 더하면 한국어로 나와요 |
-| `Firebase: Error (auth/user-not-found).` | 가입하지 않은 메일이에요(에뮬레이터) | 가입하기부터 해요 |
+| `Firebase: Error (auth/user-not-found).` | 가입하지 않은 메일이에요(에뮬레이터). 에뮬레이터를 껐다 켜도 계정이 사라져서 이렇게 떠요 | 가입하기부터 해요 |
 | 이미 가입한 이메일이에요 | `auth/email-already-in-use` | 로그인 버튼으로 들어가요 |
 | 비밀번호는 6자 이상이어야 해요 | `auth/weak-password` | 6자 이상으로 적어요 |
 | `{"error":"로그인이 필요해요"}` (401) | `POST /api/orders`에 쿠키가 없어요 | 로그인한 브라우저에서 보내요 |
 | 로그아웃했는데 위쪽 메뉴가 로그아웃 그대로예요 | 쿠키만 지워지고 웹 SDK 로그인은 IndexedDB에 남았어요 | 로그아웃 버튼은 `signOut`과 `DELETE /api/session`을 둘 다 해요. 쿠키 기간이 지났다면 다시 로그인해요 |
-| 규칙을 고쳤는데 그대로예요 | 에뮬레이터가 켤 때 읽은 규칙을 써요 | 에뮬레이터를 껐다 켜요 |
+| 규칙을 고쳤는데 그대로예요 | 파일을 저장하지 않았거나, 에뮬레이터가 바뀐 파일을 놓쳤어요 | 저장한 뒤 터미널에 `Rules updated.`가 뜨는지 봐요. 안 뜰 때만 에뮬레이터를 껐다 켜고 `seed-menus.mjs`와 가입부터 다시 해요 |
 | ``The `credentials` option is deprecated.`` | 2강과 같은 경고예요 | 그대로 둬요 |
 
 ## 자료
