@@ -686,8 +686,8 @@ xp = ses("expired")
 o.append(term(xp, L, 400, 1728, size=26, tid="t-xp", title="터미널"))
 o.append(under(1, xp, 6, xp[6][1], L, 400, 26, T_ERR))
 o.append(lab(L, 790, "같은 쿠키인데 6초 뒤에는 401이에요.", INK, 42, order=1))
-o.append(lab(L, 860, "누가 쿠키를 베껴 가도 기한까지만 쓸 수 있어요. 확인했으면 60 * 60으로 되돌려요.", SUB, 34, order=1))
-W("expire", o, "기한은 쿠키가 새어 나갔을 때 피해를 줄이는 장치예요. auth.mjs의 LIFE를 잠깐 5로 바꾸고 로그인한 다음 6초를 기다렸다가 다시 보내요. 서명은 그대로인데 로그인해 주세요가 나와요. 짧으면 안전하지만 자주 로그인해야 하고, 길면 편하지만 베껴 간 쿠키도 오래 통해요. 그래서 앱마다 기한이 달라요. 기한은 서버가 확인해요. 뒤에서 배울 Max-Age는 브라우저에게 하는 부탁이라 손님이 무시할 수 있어요. " + RUN)
+o.append(lab(L, 860, "누가 쿠키를 베껴 가도 기한까지만 쓸 수 있어요. 확인했으면 60 * 60으로 되돌리고 다시 로그인해요.", SUB, 34, order=1))
+W("expire", o, "기한은 쿠키가 새어 나갔을 때 피해를 줄이는 장치예요. auth.mjs의 LIFE를 잠깐 5로 바꾸고 로그인한 다음 6초를 기다렸다가 다시 보내요. 서명은 그대로인데 로그인해 주세요가 나와요. LIFE를 되돌려도 이미 받은 쿠키의 기한은 그대로라 다시 로그인해야 해요. 짧으면 안전하지만 자주 로그인해야 하고, 길면 편하지만 베껴 간 쿠키도 오래 통해요. 그래서 앱마다 기한이 달라요. 기한은 서버가 확인해요. 뒤에서 배울 Max-Age는 브라우저에게 하는 부탁이라 손님이 무시할 수 있어요. " + RUN)
 
 o = [sec("jwt")] + head(EB3, "JWT도 서명된 토큰의 한 모양이에요", PUR)
 jw = ses("jwt")
@@ -795,7 +795,7 @@ o += [lab(L + 400, 340, "하는 일", GRAY, 28), lab(L + 1090, 340, "막는 것"
 o += rows(L, 390, 1728, data, [(0, 380, ""), (400, 670, f"font-size:33px;font-weight:700;color:{INK}"), (1090, 638, f"font-size:32px;color:{SUB}")], 116, order_of=lambda i: i + 1, kind="rise")
 o.append(caption("Max-Age는 브라우저에게 하는 부탁이라 기한은 서버도 확인해요. Secure는 https로 배포할 때 붙여요.", 900, order=4))
 o.append(progress(5))
-W("attrs", o, "서명이 고친 쿠키를 막았다면, 이 설정들은 쿠키가 새어 나가거나 엉뚱한 곳에서 쓰이는 것을 막아요. sessionCookie 함수의 마지막 줄에 이어 적으면 돼요. HttpOnly와 SameSite는 바로 다음 두 장에서 눈으로 봐요. Secure는 https로 갈 때만 쿠키를 싣게 해요. 크롬은 localhost를 예외로 봐주지만 사파리는 http localhost로 Secure 쿠키를 보내지 않는다고 MDN의 브라우저 표에 적혀 있어요. 그래서 연습에서는 뺐어요. 인터넷에 올릴 때는 https를 쓰고 Secure를 꼭 붙여요. Firebase 3강의 쿠키에는 네 가지가 다 있어요. " + RUN, ("keep", "쿠키와 비밀번호 지키기"))
+W("attrs", o, "서명이 고친 쿠키를 막았다면, 이 설정들은 쿠키가 새어 나가거나 엉뚱한 곳에서 쓰이는 것을 막아요. sessionCookie 함수의 마지막 줄에 이어 적으면 돼요. HttpOnly와 SameSite는 바로 다음 두 장에서 눈으로 봐요. Secure는 https로 갈 때만 쿠키를 싣게 해요. 크롬은 localhost를 예외로 봐주지만 사파리는 http localhost로 Secure 쿠키를 보내지 않는다고 MDN의 브라우저 표에 적혀 있어요. 그래서 연습에서는 뺐어요. 인터넷에 올릴 때는 https를 쓰고 Secure를 꼭 붙여요. Firebase 3강의 쿠키에는 네 가지가 다 있어요. Supabase 3강의 로그인 쿠키에는 HttpOnly가 없어요. 브라우저에서 도는 코드도 그 쿠키를 읽어야 해서예요. 그래서 끼어든 스크립트를 막는 일이 더 중요해요. " + RUN, ("keep", "쿠키와 비밀번호 지키기"))
 
 o = [sec("httponly")] + head(EB5, "HttpOnly를 붙이면 스크립트가 쿠키를 못 읽어요", GR)
 dc = BROWSER["plain"]["documentCookie"].replace("만료", "기한")
@@ -938,7 +938,7 @@ for i, (t, c, rr) in enumerate(groups):
 o.append(hair(L, 816, 1728))
 o.append(lab(L, 846, "손님이 보낸 글은 서버만 아는 것과 맞춰 본 다음에 믿어요.", INK, 38))
 o.append(lab(L, 912, "로그인을 붙인 뒤에는 남의 번호를 꼭 한 번 넣어 봐요.", INK, 38))
-W("cheatsheet", o, "왼쪽은 누구인지 묻는 일, 가운데는 해도 되는지 묻는 일, 오른쪽은 쿠키를 지키는 설정이에요. 왼쪽과 오른쪽은 실제 앱에서 도구가 많이 맡아 줘요. 가운데는 우리 코드에 직접 적어야 해요. 아래 두 줄만 기억해도 남의 주문이 새는 일은 대부분 막아요.")
+W("cheatsheet", o, "왼쪽은 누구인지 묻는 일, 가운데는 해도 되는지 묻는 일, 오른쪽은 쿠키를 지키는 설정이에요. 왼쪽은 실제 앱에서 도구가 많이 맡아 줘요. 오른쪽은 도구마다 기본값이 달라서 DevTools에서 한 번 확인해요. 가운데는 우리 코드에 직접 적어야 해요. 아래 두 줄만 기억해도 남의 주문이 새는 일은 대부분 막아요.")
 
 # ---------- toc (page numbers from ORDER) ----------
 page = {sid: i + 1 for i, sid in enumerate(ORDER)}
