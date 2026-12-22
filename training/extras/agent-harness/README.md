@@ -73,7 +73,7 @@
 | `find build -delete` | 지나가요 (종료 코드 0) | 못 막아요 |
 | `uv run python -c "import shutil; shutil.rmtree('build')"` | 지나가요 (종료 코드 0) | 못 막아요 |
 
-지우면 안 되는 파일은 일을 맡기기 전에 커밋하거나 다른 곳에 복사하고, 연습은 빈 폴더에서 해요. 더 막으려면 `/sandbox`로 샌드박스를 켜요(macOS, Linux, WSL2). 명령이 작업 폴더 밖에 쓰지 못하게 해 주지만, 작업 폴더 안의 파일을 지우는 일은 막지 않아요. 규칙과 샌드박스의 한계는 Claude Code 문서 [Configure permissions](https://code.claude.com/docs/en/permissions)와 [샌드박스](https://code.claude.com/docs/en/sandboxing)에서 확인했어요(2026-12-22).
+지우면 안 되는 파일은 일을 맡기기 전에 커밋하거나 다른 곳에 복사하고, 연습은 빈 폴더에서 해요. 더 막으려면 `/sandbox`로 샌드박스를 켜요(macOS, Linux, WSL2). 명령이 작업 폴더 밖에 쓰지 못하게 해 주지만, 작업 폴더 안의 파일을 지우는 일은 막지 않아요. auto 모드에서는 샌드박스에 막힌 명령을 Claude가 묻지 않고 밖에서 다시 돌릴 수 있어요. 이것까지 막으려면 `/sandbox`에서 Strict sandbox mode도 켜요. 규칙과 샌드박스의 한계는 Claude Code 문서 [Configure permissions](https://code.claude.com/docs/en/permissions)와 [샌드박스](https://code.claude.com/docs/en/sandboxing)에서 확인했어요(2026-12-23).
 
 ### 다른 도구에서도 같아요
 
