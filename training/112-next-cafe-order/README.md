@@ -79,11 +79,13 @@
 
 | | `placeOrder`(Server Action) | `POST /api/orders`(14강 Route Handler) | `OrderAdmin`(18강 `useMutation`) |
 | --- | --- | --- | --- |
-| 부르는 쪽 | 우리 앱의 `<form action>` | `fetch`, curl, 다른 앱 누구나 | 버튼의 `onClick`에서 `fetch` |
+| 부르는 쪽 | 우리 앱의 `<form action>`이 쓰라고 만들어요. 번호를 알면 밖에서도 불려요 | `fetch`, curl, 다른 앱 누구나 | 버튼의 `onClick`에서 `fetch` |
 | 보내는 것 | FormData(`items`는 JSON 글자) | JSON 본문 | JSON 본문(`PATCH`) |
 | 검사와 저장 | 같은 모양의 zod, `addOrder` | 같은 모양의 zod, `addOrder` | zod, `updateOrderStatus` |
 | 돌려받는 것 | `{ message, orderId }`가 `state`로 | 201과 주문, 실패면 400과 `{ error }` | 주문 JSON, `onSuccess`에서 `invalidateQueries` |
 | 기다리는 중 | `useActionState`의 `pending` | 직접 만들어요 | `mutation.isPending` |
+
+`placeOrder`도 누구나 부를 수 있는 공개 POST 주소예요(11강). 주소와 번호를 Next가 정해서 다른 앱이 쓰기에 불편할 뿐, 막힌 것은 아니에요. 그래서 zod 검사와 품절 확인을 `POST /api/orders`와 똑같이 해요.
 
 ## 실습
 

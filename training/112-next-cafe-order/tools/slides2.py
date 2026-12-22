@@ -43,7 +43,7 @@ o = [sec("cmp1")] + head(P6, "placeOrder와 POST /api/orders는 같은 addOrder�
 LX, RX, CW = 96, 1004, 820
 o.append(p(f"position:absolute;left:{LX}px;top:196px;font-size:30px;font-weight:900;color:{ACT}", "placeOrder (Server Action)"))
 o.append(p(f"position:absolute;left:{RX}px;top:196px;font-size:30px;font-weight:900;color:{SRV}", "POST /api/orders (14강 Route Handler)"))
-o.append(card(LX, 250, CW, 120, p(f"font-family:{MONO};font-size:24px;color:{INK}", "&lt;form action={formAction}&gt;") + p(f"margin-top:8px;font-size:22px;color:{SUB}", "우리 앱의 폼만 불러요 · FormData")))
+o.append(card(LX, 250, CW, 120, p(f"font-family:{MONO};font-size:24px;color:{INK}", "&lt;form action={formAction}&gt;") + p(f"margin-top:8px;font-size:22px;color:{SUB}", "우리 앱의 폼이 쓰라고 만든 입구, 밖에서도 불려요 · FormData")))
 pc = 'curl -i -X POST localhost:3000/api/orders -H "Content-Type: application/json" -d \'{"customer":"바다","items":[{"menuId":4,"qty":1}]}\''
 o.append(card(RX, 250, CW, 120, p(f"font-family:{MONO};font-size:17px;line-height:1.45;color:{INK};word-break:break-all", e(pc)) + p(f"margin-top:6px;font-size:22px;color:{SUB}", "fetch, curl, 다른 앱 누구나 · JSON 본문"), 1))
 o.append(nbox(560, 420, 800, 110, "같은 모양의 zod → addOrder", SRV, "data/orders.ts (14강)", 2, fs=32))
@@ -55,7 +55,7 @@ okb = next(l for l in ok_ if l.startswith("{"))
 badb = next(l for l in bad_ if l.startswith("{"))
 o.append(jcard(LX, 590, CW, "돌려받는 것: state", e(cart_post(1)) + "<br>" + e(cart_post(0)), ACT, rise(3), 20, sub="실패도 200 응답의 값이에요. pending은 useActionState가 줘요"))
 o.append(jcard(RX, 590, CW, "돌려받는 것: 응답", f'<b style="color:{OKC}">{e(ok_[0])}</b><br>{e(okb)}<br><b style="color:{ERRC}">{e(bad_[0])}</b><br>{e(badb)}', SRV, rise(3), 18, sub="상태 코드로 성공과 실패를 나눠요. 기다리는 표시는 직접 만들어요"))
-W("cmp1", o, "14강에서 만든 POST /api/orders도 주문을 받아요. 둘 다 같은 모양의 zod로 검사하고 같은 addOrder로 저장해요. 다른 점은 부르는 쪽과 돌려받는 모양이에요. placeOrder는 우리 앱의 form만 부를 수 있고, FormData를 받아 결과를 state로 돌려줘요. 실패해도 응답은 200이고 값 안의 message와 errors로 알려요. POST /api/orders는 주소가 있어서 fetch, curl, 다른 앱 누구나 JSON으로 부를 수 있고, 201과 400 같은 상태 코드로 성공과 실패를 나눠요. 우리 앱의 주문 폼에는 placeOrder가, 다른 앱이나 키오스크가 주문할 때는 API가 맞아요. 왼쪽 두 값은 4파트에서 브라우저가 실제로 받은 응답이고, 오른쪽 두 응답은 그 curl 명령으로 받은 실제 응답의 첫 줄과 본문이에요(실패 쪽은 items를 []로 보냈어요). 머리글 줄은 뺐어요.")
+W("cmp1", o, "14강에서 만든 POST /api/orders도 주문을 받아요. 둘 다 같은 모양의 zod로 검사하고 같은 addOrder로 저장해요. 다른 점은 부르는 쪽과 돌려받는 모양이에요. placeOrder는 우리 앱의 폼이 쓰라고 만든 입구예요. 주소와 번호를 Next가 정해서 다른 앱이 쓰기에 불편할 뿐, 막힌 것은 아니에요. 11강에서 본 것처럼 번호를 알면 누구나 POST로 부를 수 있어요. 그래서 zod 검사를 API와 똑같이 해요. placeOrder는 FormData를 받아 결과를 state로 돌려줘요. 실패해도 응답은 200이고 값 안의 message와 errors로 알려요. POST /api/orders는 주소가 있어서 fetch, curl, 다른 앱 누구나 JSON으로 부를 수 있고, 201과 400 같은 상태 코드로 성공과 실패를 나눠요. 우리 앱의 주문 폼에는 placeOrder가, 다른 앱이나 키오스크가 주문할 때는 API가 맞아요. 왼쪽 두 값은 4파트에서 브라우저가 실제로 받은 응답이고, 오른쪽 두 응답은 그 curl 명령으로 받은 실제 응답의 첫 줄과 본문이에요(실패 쪽은 items를 []로 보냈어요). 머리글 줄은 뺐어요.")
 
 o = [sec("cmp2")] + head(P6, "useActionState는 폼 결과를, useMutation은 버튼의 요청을 맡아요")
 e1 = edn("components/OrderForm.tsx", [(13, 13), None, (36, 36), None, (57, 57)], 96, 196, 1728, 22, tid="e1")

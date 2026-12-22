@@ -166,10 +166,10 @@
           "choices": [
             "`placeOrder`는 `addOrder`를 쓰지 않고 직접 `menus.json`에 써요",
             "`POST /api/orders`는 우리 앱의 `<form action={...}>`에서만 부를 수 있어요",
-            "둘 다 같은 Zod 검사와 `addOrder`를 쓰지만, `placeOrder`는 우리 앱 폼 전용으로 `state`를 돌려주고 `POST /api/orders`는 누구나 JSON으로 부르며 `201`/`400` 상태 코드로 답해요"
+            "둘 다 같은 Zod 검사와 `addOrder`를 써요. `placeOrder`는 우리 앱의 폼이 쓰라고 만들어 결과를 `state`로 돌려주고, `POST /api/orders`는 JSON을 받아 `201`/`400` 상태 코드로 답해요"
           ],
           "answer": 2,
-          "explain": "핵심 저장 로직(`addOrder`)을 한 곳에 두어 두 입구 모두 같은 검사와 가격 계산을 거쳐요.",
+          "explain": "핵심 저장 로직(`addOrder`)을 한 곳에 두어 두 입구 모두 같은 검사와 가격 계산을 거쳐요. `placeOrder`도 번호를 알면 누구나 POST로 부를 수 있으니 검사를 빼면 안 돼요.",
           "page": 23
         },
         {
