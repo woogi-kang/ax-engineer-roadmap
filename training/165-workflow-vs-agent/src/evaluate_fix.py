@@ -37,7 +37,8 @@ for round_no in range(1, 4):
             break
         problems = [judged.feedback]
     print("  고칠 점:", " / ".join(problems))
-    draft = ask(WRITER, f"리뷰: {review}\n지난 답글: {draft}\n고칠 점: {' '.join(problems)}\n고친 답글만 써요.")
+    if round_no < 3:  # 마지막 검사 뒤에는 다시 쓰지 않아요
+        draft = ask(WRITER, f"리뷰: {review}\n지난 답글: {draft}\n고칠 점: {' '.join(problems)}\n고친 답글만 써요.")
 
 if not passed:
-    print("세 번 고쳐도 통과하지 못해서 사람에게 넘겨요.")
+    print("세 번 검사해도 통과하지 못해서 사람에게 넘겨요.")
