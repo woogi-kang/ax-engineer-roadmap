@@ -15,22 +15,22 @@
     "htmlSha256": "e5ca129d60fac04810594dd33d284fbfe16a89670991f0c2633411dd5d815e68"
   },
   "06-team-repo/team-repo-slides.pdf": {
-    "htmlSha256": "45d26ae368d6d3e067431ab6d146d65727e0f94068fe99a9a6a748f5a910badc"
+    "htmlSha256": "2e49b1b9ae84a3485a56da20a69151db701d80adb78417774e327b35f7293a65"
   },
   "07-git-restore-stash/git-restore-stash-slides.pdf": {
-    "htmlSha256": "4ce196e9372b9925d466c5ee7f75e26d2d44bcb105856fa8412877d11d8e0df8"
+    "htmlSha256": "58880f18ee540f043c8ab395f4308977df7a7332c10e292fefc25b2697cd8e99"
   },
   "08-git-merge-ways/git-merge-ways-slides.pdf": {
-    "htmlSha256": "2867fd4916456287c50d81434197aaf86ace9209f825d3a6c6780ebdb5824be8"
+    "htmlSha256": "2c4e724706179662a6b523dc00b2eaf48c5f530e56814a64f4afd31150ae6d31"
   },
   "09-python-uv/python-uv-slides.pdf": {
     "htmlSha256": "45b22c4c6784851a8215860ead5dac5540a84e8c08345e32370d4d51423f4347"
   },
   "10-vscode-jupyter/vscode-jupyter-slides.pdf": {
-    "htmlSha256": "d5a93ff0aa4d7161798946f2680ce841a9a77113afcd4e6ac22b6af5ca651d6a"
+    "htmlSha256": "7fc1dcd64762c2213e9d319e8fb11477b243533433a13987ffad30f01517735a"
   },
   "11-gh-cli/gh-cli-slides.pdf": {
-    "htmlSha256": "94428713bad13589562553512e5e58de9f1b566017632121676df50a2543075b"
+    "htmlSha256": "71e4d93b6f077b22e2f5f89084cb8001a93f0808d8463980d8a15030445e1cf1"
   },
   "12-python-basics/python-basics-slides.pdf": {
     "htmlSha256": "dbc32143ad00f22845d00613f3beb206118c5c388ee5221ec2a991f5decff486"
@@ -279,7 +279,7 @@
     "htmlSha256": "3e0ff58be0129270e9c397b66d28c90a908a936061580022f484e1d332c29b70"
   },
   "extras/terminal-path-help/terminal-path-help-slides.pdf": {
-    "htmlSha256": "62a04f87336ed70a1f73bc39930f7e6b1ca0c827ed458bbfa3a5ecae1598d755"
+    "htmlSha256": "8830b2781f74f6731b43e2664c341de1be0da5a0b379ffc589062fa01c77bc04"
   },
   "extras/agent-harness/agent-harness-slides.pdf": {
     "htmlSha256": "c47f71f71e7aecfc1b99caa83ab6632256bcb09438cac03d6d806185fe186069"
