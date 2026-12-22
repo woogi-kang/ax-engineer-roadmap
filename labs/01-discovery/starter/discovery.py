@@ -98,6 +98,9 @@ def classify_rule_baseline(ticket: Ticket) -> RulePrediction:
        -> return "검토" (matched_rule="risk_keyword:<kw>").
     4. If any safe guide/policy keyword appears -> return "안내" (matched_rule="guide_keyword:<kw>").
     5. Otherwise fail-closed to "검토" (matched_rule="default_review").
+
+    Read only the 40 golden tickets when you choose keywords. Do not open the holdout
+    tickets, and run the holdout test once after the golden test passes.
     """
     raise NotImplementedError("Lab 01 starter TODO: implement classify_rule_baseline()")
 
