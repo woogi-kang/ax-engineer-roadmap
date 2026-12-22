@@ -416,14 +416,14 @@ for i, (t, d) in enumerate(GOOD):
     o.append(f'<div{rise(1)}{DELAY(i * 100)} style="position:absolute;left:96px;top:{300 + i * 140}px;width:820px;height:128px;display:flex;flex-direction:row;align-items:center;gap:20px;border-bottom:2px solid {LINE}">'
              + p(f"font-size:34px;font-weight:900;color:{GR}", "✓") + '<div style="display:flex;flex-direction:column;gap:4px">' + p(f"font-size:31px;font-weight:700;color:{INK}", e(t)) + p(f"font-size:25px;color:{SUB}", e(d)) + '</div></div>')
 o.append(p(f"position:absolute;left:1000px;top:236px;width:824px;font-size:30px;font-weight:700;color:{RED}", "새로 생긴 벽", rise(2)))
-BAD = [("같은 일을 되풀이해요", "6쪽 실행에서 코드를 두 번 읽었어요"), ("프로젝트 방식을 몰라요", "uv run 대신 python3로 돌리다 막혔어요"), ("언제 멈출지 모델이 정해요", "확인을 못 했는데도 끝냈어요")]
+BAD = [("같은 일을 되풀이해요", "6쪽 실행에서 거절된 명령을 거의 그대로 다시 불렀어요"), ("프로젝트 방식을 몰라요", "uv run 대신 python3로 돌리다 막혔어요"), ("언제 멈출지 모델이 정해요", "확인을 못 했는데도 끝냈어요")]
 for i, (t, d) in enumerate(BAD):
     o.append(f'<div{rise(2)}{DELAY(i * 100)} style="position:absolute;left:1000px;top:{300 + i * 140}px;width:824px;height:128px;display:flex;flex-direction:row;align-items:center;gap:20px;border-bottom:2px solid {LINE}">'
              + p(f"font-size:34px;font-weight:900;color:{RED}", "!") + '<div style="display:flex;flex-direction:column;gap:4px">' + p(f"font-size:31px;font-weight:700;color:{INK}", e(t)) + p(f"font-size:25px;color:{SUB}", e(d)) + '</div></div>')
 o.append(p(f"position:absolute;left:96px;top:760px;width:1728px;font-size:31px;line-height:1.55;color:{INK}",
            "Claude Code, Codex CLI, Antigravity CLI가 모두 이 루프 위에서 돌아요.", rise(3)))
 o.append(caption("루프를 어디로, 얼마나 돌릴지 정하는 장치가 필요해졌어요.", 950, 4))
-W("loop2", o, "루프 단계에서는 모델이 직접 해 보고, 결과를 보고, 다시 고쳐요. 사람이 실행 결과를 복사해서 붙여 주던 일을 도구가 대신해요. 오류가 나면 모델이 스스로 다른 방법을 골라요. 대신 새 벽이 생겼어요. 앞에서 본 실행처럼 같은 파일을 두 번 읽기도 하고, 프로젝트가 uv run을 쓴다는 것을 몰라 막히기도 해요. 확인을 못 했는데도 모델이 끝났다고 판단하면 거기서 멈춰요. 그래서 루프를 어디로, 얼마나 돌릴지 정하는 장치가 필요해졌어요.")
+W("loop2", o, "루프 단계에서는 모델이 직접 해 보고, 결과를 보고, 다시 고쳐요. 사람이 실행 결과를 복사해서 붙여 주던 일을 도구가 대신해요. 오류가 나면 모델이 스스로 다른 방법을 골라요. 대신 새 벽이 생겼어요. 앞에서 본 실행처럼 거절된 명령을 거의 그대로 다시 부르기도 하고, 프로젝트가 uv run을 쓴다는 것을 몰라 막히기도 해요. 확인을 못 했는데도 모델이 끝났다고 판단하면 거기서 멈춰요. 그래서 루프를 어디로, 얼마나 돌릴지 정하는 장치가 필요해졌어요.")
 
 # graph
 o = [sec("graph")] + head(EB[1], "그래프: 단계와 갈림길을 미리 그려 둬요", K2)
@@ -576,10 +576,10 @@ TC_ = ["H:{", "H:  " + sp('"name"', GRAY) + ': ' + sp('"Bash"', K4) + ',', "H:  
 o.append(code(1020, 260, 804, TC_, 26, None, tid="tc", attrs=rise(1), pad=24))
 o.append(p(f"position:absolute;left:1020px;top:650px;width:804px;font-size:28px;color:{SUB}", '돌아온 결과  <span style="font-family:' + MONO + ';font-weight:700;color:' + GR + '">합계: 14,500원</span>', rise(2)))
 o.append(label(96, 540, "Claude Code의 기본 도구", GRAY, 26, rise(3)))
-o.append(chipline(["Read", "Edit", "Write", "Bash", "Grep", "Glob", "WebSearch", "Task (서브에이전트)"], 96, 586, K4, K4BG, 26, 14, rise(3)).replace("display:flex;flex-direction:row;flex-wrap:wrap", "width:860px;display:flex;flex-direction:row;flex-wrap:wrap"))
+o.append(chipline(["Read", "Edit", "Write", "Bash", "WebSearch", "Agent (서브에이전트)"], 96, 586, K4, K4BG, 26, 14, rise(3)).replace("display:flex;flex-direction:row;flex-wrap:wrap", "width:860px;display:flex;flex-direction:row;flex-wrap:wrap"))
 o.append(label(96, 790, "도구를 직접 만들 땐 설명을 구체적으로", GRAY, 26, rise(4)))
 o.append(fix(96, 840, "run: 실행해요", "uv_run: 프로젝트 가상환경으로 파이썬 파일을 실행해요", 4, 28))
-W("tools", o, "도구는 이름, 설명, 입력 칸으로 생겼어요. 모델은 도구를 직접 만지지 않고, 도구 설명을 읽은 뒤 어떤 도구를 어떤 값으로 부를지 글로 적어요. 그러면 하네스가 그 도구를 대신 실행하고 결과를 돌려줘요. 오른쪽은 3파트 실행에서 모델이 실제로 적은 호출이에요. command 칸에 uv run main.py를 넣었고, 결과로 합계 14,500원이 돌아왔어요. Claude Code에는 파일 읽기, 고치기, 명령 실행 같은 기본 도구가 있어요. MCP로 도구를 직접 붙일 때는 설명을 구체적으로 써야 모델이 제때 골라요." + REAL)
+W("tools", o, "도구는 이름, 설명, 입력 칸으로 생겼어요. 모델은 도구를 직접 만지지 않고, 도구 설명을 읽은 뒤 어떤 도구를 어떤 값으로 부를지 글로 적어요. 그러면 하네스가 그 도구를 대신 실행하고 결과를 돌려줘요. 오른쪽은 3파트 실행에서 모델이 실제로 적은 호출이에요. command 칸에 uv run main.py를 넣었고, 결과로 합계 14,500원이 돌아왔어요. Claude Code에는 파일 읽기, 고치기, 명령 실행 같은 기본 도구가 있어요. 파일을 찾는 Grep과 Glob은 Windows에는 기본으로 있고, 맥과 리눅스, WSL에서는 기본으로 빠져 있어요. MCP로 도구를 직접 붙일 때는 설명을 구체적으로 써야 모델이 제때 골라요." + REAL)
 
 # MCP
 o = [sec("mcp")] + head(EB[3], "MCP는 에이전트와 서비스를 잇는 공통 규격이에요", K4)
@@ -598,7 +598,7 @@ o.append(svg(f'<g{WIPE(1)} fill="none" stroke="#C9CED8" stroke-width="5">{mr}</g
 o.append(f'<div{PATH(2, "mcp1")} style="position:absolute;left:{1410 - 14}px;top:{MY - 75 - 14}px;width:28px;height:28px;border-radius:50%;background:{OR};border:4px solid #FFFFFF"></div>')
 o.append(label(96, 780, "서버 하나를 붙이는 명령", GRAY, 24, rise(3)))
 o.append(term(96, 826, 1728, [("$", "claude mcp add --transport http github https://api.githubcopilot.com/mcp/")], 28, tid="t-mcp", attrs=rise(3)))
-W("mcp", o, "MCP는 에이전트와 외부 서비스를 잇는 공통 규격이에요. 노트북의 USB-C 포트처럼, 서비스가 MCP 서버를 하나 만들어 두면 어떤 에이전트든 같은 방식으로 꽂아 써요. GitHub 서버를 붙이면 이슈와 PR을 읽고 쓰는 도구가 생기고, PostgreSQL 서버를 붙이면 SQL 9강에서 파이썬으로 하던 조회를 에이전트가 해요. Anthropic이 2024년 11월에 공개했고, 지금은 AGENTS.md와 같은 Agentic AI Foundation이 관리해요. 아래 명령은 Claude Code에 GitHub의 공식 MCP 서버를 붙이는 예예요. 실제로 붙이려면 GitHub 로그인이 더 필요해요.")
+W("mcp", o, "MCP는 에이전트와 외부 서비스를 잇는 공통 규격이에요. 노트북의 USB-C 포트처럼, 서비스가 MCP 서버를 하나 만들어 두면 어떤 에이전트든 같은 방식으로 꽂아 써요. GitHub 서버를 붙이면 이슈와 PR을 읽고 쓰는 도구가 생기고, PostgreSQL 서버를 붙이면 SQL 9강에서 파이썬으로 하던 조회를 에이전트가 해요. Anthropic이 2024년 11월에 공개했고, 지금은 AGENTS.md와 같은 Agentic AI Foundation이 관리해요. 아래 명령은 Claude Code에 GitHub의 공식 MCP 서버를 붙이는 예예요. 실제로 붙이려면 GitHub 개인 토큰을 --header로 넣어야 연결돼요. 토큰은 비밀번호처럼 다뤄요.")
 
 # permissions
 o = [sec("perm")] + head(EB[3], "권한: 무엇을 묻고 무엇을 바로 할지 정해요", K4)
@@ -625,18 +625,18 @@ o.append(node(1140, 260, 240, 84, "Bash", "실제 실행", GR, GRBG, fs=30, sfs=
 o.append(arrow(80, "#C9CED8", "", "position:absolute;left:370px;top:245px"))
 o.append(arrow(80, "#C9CED8", "", "position:absolute;left:890px;top:245px"))
 o.append(p(f"position:absolute;left:1300px;top:232px;width:524px;font-size:26px;line-height:1.45;color:{RED}", "종료 코드 2면 여기서 멈추고<br>이유가 모델에게 전달돼요", rise(1)))
-HP = ["import json", "import sys", "", "data = json.load(sys.stdin)", 'command = data["tool_input"].get("command", "")', "", 'if "rm -rf" in command:', '    print("rm -rf는 막아 두었어요. ...", file=sys.stderr)', "    sys.exit(2)"]
+HP = ["import json", "import sys", "", "data = json.load(sys.stdin)", 'command = data["tool_input"].get("command", "")', "", 'if "rm -rf" in command:', '    print("rm -rf는 막아 두었어요.",', '          "지울 파일을 하나씩 적어 주세요.",', "          file=sys.stderr)", "    sys.exit(2)"]
 HT = 360
-o.append(code(96, HT, 1000, HP, 25, ".claude/hooks/block_rm.py", tid="hp", pad=22))
-HJ = ['"hooks": {', '  "PreToolUse": [{', '    "matcher": "Bash",', '    "hooks": [{', '      "type": "command",', '      "command":', '        "python3 .claude/hooks/block_rm.py"', "    }]", "  }]", "}"]
-o.append(code(1140, HT, 684, HJ, 23, ".claude/settings.json", tid="hj", pad=22, attrs=rise(4)))
+o.append(code(96, HT, 800, HP, 25, ".claude/hooks/block_rm.py", tid="hp", pad=22))
+HJ = ['"hooks": {', '  "PreToolUse": [{', '    "matcher": "Bash",', '    "hooks": [{', '      "type": "command",', '      "onFailure": "block",', '      "command":', '        "python3 \\"$CLAUDE_PROJECT_DIR/.claude/hooks/block_rm.py\\""', "    }]", "  }]", "}"]
+o.append(code(930, HT, 894, HJ, 21, ".claude/settings.json", tid="hj", pad=22, attrs=rise(4)))
 HB = 1000
-for k, (i, t) in enumerate([(3, "도구 이름과 입력이 JSON으로 들어와요"), (6, "명령에 rm -rf가 있으면"), (8, "2로 끝내서 막아요")]):
+for k, (i, t) in enumerate([(3, "도구 이름과 입력이 JSON으로 들어와요"), (6, "명령에 rm -rf가 있으면"), (10, "2로 끝내서 막아요")]):
     y = cly(HT, i, 25, pad=22)
-    o.append(lspot(k + 1, 96 + 2, HT + 2, 996, 58 + 22 * 2 + 9 * 37.5, y, 37.5, bg="#FFFFFF", bar=K4))
+    o.append(lspot(k + 1, 96 + 2, HT + 2, 796, 58 + 22 * 2 + 11 * 37.5, y, 37.5, bg="#FFFFFF", bar=K4))
 o.append(lspot_off(4))
 o.append(caption("훅은 모델이 잊어도 돌아요. 대신 찾는 글자만 막아서 rm -fr이나 find -delete는 통과해요.", 950, 5))
-W("hooks", o, "훅은 도구가 돌기 직전이나 직후에 끼어드는 검문소예요. PreToolUse 훅은 모델이 도구를 부른 뒤, 실제로 실행되기 전에 돌아요. 훅에는 도구 이름과 입력이 JSON으로 들어와요. 이 파이썬 파일은 명령에 rm -rf가 있으면 이유를 적고 종료 코드 2로 끝내요. 종료 코드 2를 받으면 Claude Code는 도구를 실행하지 않고, 그 이유를 모델에게 전해요. 연결은 settings.json의 hooks에 적어요. matcher가 Bash라서 Bash를 부를 때만 이 훅이 돌아요. 규칙 파일은 모델이 잊을 수 있지만 훅은 코드라서 Bash를 부를 때마다 돌아요. 대신 이 스크립트는 rm -rf라는 글자만 찾아요. rm -fr build, rm -r -f build, find build -delete를 넣어 보면 모두 종료 코드 0이라 그대로 실행돼요. 파일을 고친 뒤 검사를 돌리는 PostToolUse 훅도 같은 방식이에요.")
+W("hooks", o, "훅은 도구가 돌기 직전이나 직후에 끼어드는 검문소예요. PreToolUse 훅은 모델이 도구를 부른 뒤, 실제로 실행되기 전에 돌아요. 훅에는 도구 이름과 입력이 JSON으로 들어와요. 이 파이썬 파일은 명령에 rm -rf가 있으면 이유를 적고 종료 코드 2로 끝내요. 종료 코드 2를 받으면 Claude Code는 도구를 실행하지 않고, 그 이유를 모델에게 전해요. 연결은 settings.json의 hooks에 적어요. matcher가 Bash라서 Bash를 부를 때만 이 훅이 돌아요. $CLAUDE_PROJECT_DIR은 프로젝트 폴더 경로예요. 빼고 적으면 에이전트가 하위 폴더로 옮겼을 때 파이썬이 훅 파일을 못 찾고 2로 끝나서 모든 Bash 명령이 막혀요. onFailure는 훅이 고장 났을 때도 막으라는 뜻이에요. 규칙 파일은 모델이 잊을 수 있지만 훅은 코드라서 Bash를 부를 때마다 돌아요. 대신 이 스크립트는 rm -rf라는 글자만 찾아요. rm -fr build, rm -r -f build, find build -delete를 넣어 보면 모두 종료 코드 0이라 그대로 실행돼요. 파일을 고친 뒤 검사를 돌리는 PostToolUse 훅도 같은 방식이에요.")
 
 # hook run
 o = [sec("hook-run")] + head(EB[3], "rm -rf를 시키자 훅이 막고, 모델은 다른 길을 찾았어요", K4)
@@ -747,8 +747,8 @@ W("pitfalls", o, "자주 걸리는 함정을 모았어요. 두 파일이 다 있
 
 # real 1: this repo
 o = [sec("ex-repo")] + head(EB[5], "실제 예 1: 이 수업 자료 레포의 하네스", K6)
-ER = [("규칙 파일", "CLAUDE.md", "수업 규칙, 덱 만들기 다섯 단계, 글쓰기 지침", K3),
-      ("긴 절차", "tools/DESIGN.md, HIGHLIGHT.md", "덱을 만들 때만 읽어요", K5),
+ER = [("규칙 파일", "CLAUDE.md", "수업 규칙, 글쓰기 지침", K3),
+      ("긴 절차", "DECK-GUIDE.md, tools/DESIGN.md", "덱을 만들 때만 읽어요", K5),
       ("검사", "check.js, boxcheck.js, playshots.js", "넘친 글자, 모든 장 스크린샷", K5),
       ("한 곳에서 고치기", "curriculum.json + build_readme.py --check", "README 표가 어긋나면 알려 줘요", K5),
       ("나눠 맡기기", "챕터마다 작업 하나", "여러 챕터를 동시에 만들어요", K5),
@@ -758,7 +758,7 @@ for i, (k, f_, d, c) in enumerate(ER):
              + p(f"width:300px;flex:none;font-size:30px;font-weight:700;color:{c}", e(k))
              + '<div style="display:flex;flex-direction:column;gap:4px">' + p(f"font-family:{fam(f_)};font-size:28px;font-weight:700;color:{INK}", e(f_)) + p(f"font-size:25px;color:{SUB}", e(d)) + '</div></div>')
 o.append(caption("지금 보는 이 덱도 이 하네스를 거쳐 만들었어요.", 950, 4))
-W("ex-repo", o, "첫 번째 실제 예는 지금 보는 수업 자료 레포예요. CLAUDE.md에 수업 규칙과 덱 만들기 다섯 단계를 적어 두었어요. 덱 디자인처럼 긴 절차는 tools 폴더의 문서로 떼어 내고 덱을 만들 때만 읽어요. 글자가 넘치는지는 boxcheck, 모든 장의 모습은 playshots 스크린샷으로 검사해요. README 표는 curriculum.json 한 곳에서만 고치고 --check로 어긋남을 찾아요. 여러 챕터는 작업을 나눠 동시에 만들어요. 마지막에는 강사가 전후 미리보기를 본 뒤에 main에 올려요. 사람이 확인하는 단계도 하네스의 한 칸이에요.")
+W("ex-repo", o, "첫 번째 실제 예는 지금 보는 수업 자료 레포예요. CLAUDE.md에 수업 규칙과 글쓰기 지침을 적어 두었어요. 덱 만들기처럼 긴 절차는 DECK-GUIDE.md와 tools 폴더의 문서로 떼어 내고 덱을 만들 때만 읽어요. 글자가 넘치는지는 boxcheck, 모든 장의 모습은 playshots 스크린샷으로 검사해요. README 표는 curriculum.json 한 곳에서만 고치고 --check로 어긋남을 찾아요. 여러 챕터는 작업을 나눠 동시에 만들어요. 마지막에는 강사가 전후 미리보기를 본 뒤에 main에 올려요. 사람이 확인하는 단계도 하네스의 한 칸이에요.")
 
 # real 2: build up
 o = [sec("ex-build")] + head(EB[5], "실제 예 2: 카페 주문 프로젝트에 하네스를 쌓아요", K6)

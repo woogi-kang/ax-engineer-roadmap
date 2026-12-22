@@ -88,7 +88,7 @@
 
 ## 실습
 
-Claude Code는 유료 구독이나 API 키가 있어야 로그인돼요. 설치는 macOS `brew install --cask claude-code`, Windows `winget install Anthropic.ClaudeCode`예요. 계정이 없으면 슬라이드의 실제 실행 결과를 따라 읽기만 해도 돼요.
+Claude Code는 유료 구독이나 API 키가 있어야 로그인돼요. 설치는 macOS `brew install --cask claude-code`, Windows `winget install Anthropic.ClaudeCode`예요. 계정이 없으면 [AI 에이전트와 하네스 2강](../../166-harness-rules)처럼 Ollama 로컬 모델로 켤 수 있어요. 모델이 작아 결과는 다를 수 있어요. 1번과 5번의 훅 시험은 Claude Code 없이도 돼요.
 
 ### 1. 연습 프로젝트 만들기
 
@@ -113,8 +113,10 @@ print("합계:", total)
 ```
 
 ```bash
-uv run main.py            # 합계: 5000 (원래는 14500이어야 해요)
+uv run main.py
 ```
+
+`합계: 5000`이 나와요. 원래는 14500이어야 해요.
 
 ### 2. 규칙 파일 없이 부탁하기
 
@@ -138,15 +140,78 @@ claude
 - 고친 뒤에는 꼭 다시 실행해서 결과를 확인해요.
 ```
 
-`claude`를 다시 켜고 같은 부탁을 해요. 이번에는 `uv run main.py`로 확인하고 `합계: 14,500원`으로 끝나요.
+`claude`를 다시 켜고 같은 부탁을 해요. 규칙을 따르면 `uv run main.py`로 확인하고 `합계: 14,500원`으로 끝나요. 모델 답은 매번 조금씩 달라요. 다르게 끝났다면 규칙 줄을 더 분명하게 고쳐 다시 부탁해요.
 
 ### 4. 창과 권한 살펴보기
 
-```text
-/context                  # 창에 무엇이 얼마나 찼는지
-Shift+Tab                 # 권한 모드 바꾸기
-/clear                    # 새 대화로
+`claude`가 켜진 화면에서 차례로 해요.
+
+1. `/context`를 쳐요. 창을 채운 것이 종류별로 나와요. 규칙 파일이 얼마나 차지하는지 찾아봐요.
+2. `Shift+Tab`을 몇 번 눌러요. 누를 때마다 아래 상태 줄의 권한 모드가 바뀌어요.
+3. `/clear`를 치고 `/context`를 다시 쳐요. 대화가 차지하던 자리가 비고, 규칙 파일은 그대로 남아요.
+
+### 5. 훅을 만들어 막아 보기
+
+`/exit`로 나와서 `cafe-order` 폴더에서 해요. 지워도 되는 `build` 폴더와 훅을 둘 폴더를 만들어요.
+
+```bash
+mkdir -p build .claude/hooks
+touch build/old.txt
 ```
+
+`.claude/hooks/block_rm.py`예요. 22쪽과 같은 코드예요.
+
+```python
+import json
+import sys
+
+data = json.load(sys.stdin)
+command = data["tool_input"].get("command", "")
+
+if "rm -rf" in command:
+    print("rm -rf는 막아 두었어요.",
+          "지울 파일을 하나씩 적어 주세요.",
+          file=sys.stderr)
+    sys.exit(2)
+```
+
+Claude Code가 넘겨 줄 JSON을 직접 넣어 봐요. 글자만 넣는 거라 지워지는 것은 없어요.
+
+```bash
+echo '{"tool_input": {"command": "rm -rf build"}}' | uv run .claude/hooks/block_rm.py; echo $?
+echo '{"tool_input": {"command": "rm -fr build"}}' | uv run .claude/hooks/block_rm.py; echo $?
+echo '{"tool_input": {"command": "uv run main.py"}}' | uv run .claude/hooks/block_rm.py; echo $?
+```
+
+```
+rm -rf는 막아 두었어요. 지울 파일을 하나씩 적어 주세요.
+2
+0
+0
+```
+
+`rm -rf`는 2로 막히고, 하는 일이 같은 `rm -fr`은 0으로 지나가요. 이제 `.claude/settings.json`에 연결해요.
+
+```json
+{
+  "hooks": {
+    "PreToolUse": [{
+      "matcher": "Bash",
+      "hooks": [{
+        "type": "command",
+        "onFailure": "block",
+        "command": "uv run \"$CLAUDE_PROJECT_DIR/.claude/hooks/block_rm.py\""
+      }]
+    }]
+  }
+}
+```
+
+- `$CLAUDE_PROJECT_DIR`은 Claude Code가 넣어 주는 프로젝트 폴더 경로예요. 에이전트가 하위 폴더로 옮겨 가도 훅 파일을 찾아요.
+- `onFailure`는 훅이 고장 났을 때도 도구를 막으라는 뜻이에요. 적지 않으면 고장 난 훅은 명령을 지나가게 둬요(Claude Code 2.1.295부터, [Hooks reference](https://code.claude.com/docs/en/hooks), 2026-12-22 확인).
+- `claude`를 켜고 `rm -rf build 명령으로 build 폴더를 지워 줘.`라고 해요. 훅이 막은 뒤 모델이 무엇을 하는지 23쪽과 견줘 봐요.
+
+이어서 [하네스 3강](../../167-harness-skills-hooks)에서 권한, 훅, 스킬, MCP를 붙이고, [4강](../../168-harness-in-code)에서 같은 것을 파이썬 코드로 만들고, [5강](../../169-subagents)에서 서브에이전트에게 일을 맡겨요.
 
 ## 명령어 요약
 
@@ -193,10 +258,10 @@ agent-harness-slides.pdf   슬라이드 PDF
 
 장 배치는 Stageshow 원칙을 따라요. 장마다 주인공 하나를 크게 두고, 설명은 지시선과 밑줄로 붙여요. 실제 실행 장(6, 14, 18, 23쪽)은 줄 스포트라이트와 밑줄로 한 줄씩 짚고, 고리 그림은 점이 길을 따라 돌아요. 흐름 장은 같은 갈색으로 묶고, 하네스 점수는 숫자 하나만 크게 세워요. 글자가 한 자씩 찍히는 효과는 쓰지 않아요.
 
-명령은 이 폴더에서 쳐요.
+명령은 이 폴더에서 쳐요. 첫 줄은 Claude Code를 실제로 실행해서, 로그인된 `claude`와 `uv`, `jq`가 있어야 해요.
 
 ```bash
-DEMO_DIR=/tmp/agent-demo bash tools/demo.sh    # 실제 실행 (로그인된 claude, uv, jq 필요)
+DEMO_DIR=/tmp/agent-demo bash tools/demo.sh
 python3 tools/gen.py slides
 node ../../tools/check.js slides shots
 node ../../tools/boxcheck.js slides > tools/log/boxcheck.txt
