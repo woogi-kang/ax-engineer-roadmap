@@ -1479,7 +1479,7 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <section id="c1" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;padding:96px;display:flex;flex-direction:column;word-break:keep-all">
 <p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:24px;font-weight:700;color:#1F8A4C">5부 · 브랜치로 일할 때 · 케이스 1 · lee</p>
 <h2 id="title" style="position:absolute;left:96px;top:86px;width:1728px;font-size:50px;font-weight:700;line-height:1.2;color:#1D2330">일을 시작할 땐 main을 받고 새 브랜치를 만들어요</h2>
-<p id="situ" style="position:absolute;left:96px;top:193px;width:1728px;font-size:28px;line-height:1.4;color:#4A5262">앞 파트 실습을 마친 팀이 이제 각자 브랜치에서 일해요. lee가 자기소개를 쓰려고 해요.</p>
+<p id="situ" style="position:absolute;left:96px;top:193px;width:1728px;font-size:28px;line-height:1.4;color:#4A5262">교안의 5부 준비 칸으로 레포를 맞춘 뒤 시작해요. lee가 새 브랜치에서 자기소개를 쓰려고 해요.</p>
 <div id="term" style="position:absolute;left:96px;top:259px;width:1728px;height:635px;background:#1B2029;border-radius:20px;padding:22px 32px;display:flex;flex-direction:column;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-variant-ligatures:none">
 <div style="height:40px;margin-bottom:12px;display:flex;flex-direction:row;gap:12px;align-items:center;border-bottom:1px solid #343B48"><div style="width:16px;height:16px;border-radius:8px;background:#1F8A4C"></div><p style="font-family:'Noto Sans KR', Arial, sans-serif;font-size:22px;font-weight:700;line-height:1;color:#FFFFFF">lee의 터미널</p><p style="font-size:20px;line-height:1;color:#8C95A6">~/team-intro</p></div>
 <p style="font-size:44px;line-height:1.36;white-space:pre;font-weight:700;color:#F2C46D">$ git checkout main</p>
@@ -1500,7 +1500,7 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
   <circle cx="12" cy="12" r="10"></circle>
   <path d="m9 12 2 2 4-4"></path>
 </svg></x-icon><p style="font-size:32px;font-weight:700;line-height:1.5;color:#1D2330">순서는 늘 같아요. main으로 가서 pull, 그다음 새 브랜치.</p></div>
-<aside>브랜치를 만들기 전에 main을 최신으로 맞추는 게 첫 단계예요. 오래된 main에서 브랜치를 만들면 팀원이 이미 합친 내용 없이 시작해서 나중에 충돌이 나기 쉬워요. 3강 7부의 순서와 같아요. 이 파트의 출력은 tools/cases.sh로 새 저장소에서 실제로 실행했어요. README.md는 # 깃벗 팀, 소개: 준비 중, ## 멤버 세 부분으로 시작해요. 해시는 앞 파트와 달라요.</aside>
+<aside>브랜치를 만들기 전에 main을 최신으로 맞추는 게 첫 단계예요. 오래된 main에서 브랜치를 만들면 팀원이 이미 합친 내용 없이 시작해서 나중에 충돌이 나기 쉬워요. 3강 7부의 순서와 같아요. 이 파트는 README.md 하나만 있는 레포에서 시작해요. README.md는 # 깃벗 팀, 소개: 준비 중, ## 멤버 세 부분이에요. 3부까지 마친 레포에는 kim.md와 lee.md가 이미 있어서 다음 장의 commit이 nothing to commit으로 끝나요. 따라 치려면 교안의 5부 준비 칸부터 쳐요. 출력은 tools/cases.sh로 새 저장소에서 실제로 실행해서 해시가 내 화면과 달라요.</aside>
 </section>
 <section id="c2" data-transition="magic" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;padding:96px;display:flex;flex-direction:column;word-break:keep-all">
 <p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:24px;font-weight:700;color:#1F8A4C">5부 · 브랜치로 일할 때 · 케이스 2 · lee</p>
@@ -1598,7 +1598,7 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
   <circle cx="12" cy="12" r="10"></circle>
   <path d="m9 12 2 2 4-4"></path>
 </svg></x-icon><p style="font-size:32px;font-weight:700;line-height:1.5;color:#1D2330">PR 순서와 상관없이 둘 다 Merge돼요. 끝나면 각자 main에서 pull 해요.</p></div>
-<aside>2부의 다른 파일 장면을 브랜치로 한 거예요. GitHub이 #2를 합친 뒤에도 #3은 다른 파일만 고쳐서 바로 합칠 수 있어요. 둘 다 합친 뒤 kim과 lee 모두 main으로 가서 pull 해요. lee 쪽 출력도 같아요. pull의 From 줄과 log 아래 세 줄은 뺐어요.</aside>
+<aside>2부의 다른 파일 장면을 브랜치로 한 거예요. GitHub이 #2를 합친 뒤에도 #3은 다른 파일만 고쳐서 바로 합칠 수 있어요. 둘 다 합친 뒤 kim과 lee 모두 main으로 가서 pull 해요. lee 쪽 출력도 같아요. checkout 출력, pull의 From 줄, log의 아래 줄들은 뺐어요.</aside>
 </section>
 <section id="c5-pr" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;padding:96px;display:flex;flex-direction:column;word-break:keep-all">
 <p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:24px;font-weight:700;color:#1F8A4C">5부 · 브랜치로 일할 때 · 케이스 5 · GitHub</p>
@@ -1774,7 +1774,7 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
   <path d="M9 18h6"></path>
   <path d="M10 22h4"></path>
 </svg></x-icon><p style="font-size:32px;font-weight:700;line-height:1.5;color:#1D2330">branch로 이름표를 붙이고, main만 한 칸 되돌리고, 그 브랜치로 옮겨요. push한 뒤라면 팀에 먼저 알려요.</p></div>
-<aside>커밋은 그대로 두고 이름표만 옮기는 방법이에요. git branch 이름은 지금 커밋에 새 이름표만 붙여요. 그다음 main을 3강에서 배운 reset --hard로 한 칸 되돌려요. --hard는 커밋 안 한 변경을 지우니 git status가 깨끗한지 먼저 봐요. 마지막으로 새 브랜치로 옮기면 커밋이 거기 있어요. 이미 push했다면 되돌리지 말고 팀에 말한 뒤 revert를 써요. echo, add 줄과 status의 On branch main 줄, 안내 줄, 마지막 log의 아래 줄들은 뺐어요.</aside>
+<aside>커밋은 그대로 두고 이름표만 옮기는 방법이에요. git branch 이름은 지금 커밋에 새 이름표만 붙여요. 그다음 main을 3강에서 배운 reset --hard로 한 칸 되돌려요. --hard는 커밋 안 한 변경을 지우니 git status가 깨끗한지 먼저 봐요. 마지막으로 새 브랜치로 옮기면 커밋이 거기 있어요. 이미 push했다면 되돌리지 말고 팀에 말한 뒤 revert를 써요. echo, add 줄과 checkout 출력, status의 On branch main 줄, 안내 줄, 마지막 log의 아래 줄들은 뺐어요.</aside>
 </section>
 <section id="cheatsheet" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;padding:96px;display:flex;flex-direction:column;word-break:keep-all">
 <h2 style="position:absolute;left:96px;top:72px;width:1728px;font-size:56px;font-weight:700;line-height:1.2;color:#1D2330">한 장 요약</h2>

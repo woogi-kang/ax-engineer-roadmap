@@ -207,7 +207,7 @@ cat README.md
 
 ## 팀 작업 케이스 (5부)
 
-브랜치와 Pull Request로 일할 때 자주 만나는 경우예요. 막히면 슬라이드 27쪽의 찾기 표에서 메시지로 쪽수를 찾아요.
+브랜치와 Pull Request로 일할 때 자주 만나는 경우예요. 막히면 슬라이드 27쪽의 찾기 표에서 메시지로 쪽수를 찾아요. 처음부터 따라 치려면 표 아래 "5부 준비 칸"부터 쳐요.
 
 | # | 쪽 | 상황 | 이렇게 해요 |
 | :---: | :---: | --- | --- |
@@ -221,6 +221,98 @@ cat README.md
 | 8 | 39 | main에 커밋해 버림 (push 전) | `git branch feature/이름`, `git reset --hard HEAD~1`, `git checkout feature/이름` |
 
 케이스 6, 7에서 커밋하지 않고 잠깐 치워 두는 stash는 [07](../07-git-restore-stash)에서 배워요. 케이스 8의 `--hard`는 커밋 안 한 변경을 지우니 `git status`가 깨끗한지 먼저 봐요. 이미 push했다면 되돌리지 말고 팀에 알려요.
+
+### 5부 준비 칸
+
+5부 화면은 파일이 `README.md` 하나뿐인 레포에서 시작해요. 3부까지 마친 레포에는 `kim.md`와 `lee.md`가 이미 있어서, 그대로 치면 29쪽의 commit이 `nothing to commit`으로 끝나요. kim이 먼저 시작 모양을 맞춰요. `git rm`은 파일을 지우고 대기실에도 올려요. 앞에서 쌓은 커밋은 그대로 남아요.
+
+```bash
+git checkout main
+git pull origin main
+git rm kim.md lee.md
+printf '# 깃벗 팀\n\n소개: 준비 중\n\n## 멤버\n' > README.md
+git add README.md
+git commit -m "docs: 5부 시작 모양으로 맞추기"
+git push origin main
+```
+
+lee는 `git pull origin main`으로 받은 뒤 28쪽부터 쳐요. 해시는 화면과 달라요. PR은 30쪽처럼 GitHub에서 만들고 Merge 버튼도 직접 눌러요. 혼자라면 2번 실습처럼 사람이 바뀔 때마다 그 사람 폴더로 먼저 가요.
+
+케이스 4부터는 화면에 나온 명령보다 먼저 칠 명령이 있어요.
+
+<details>
+<summary>케이스 4~8에서 먼저 칠 명령</summary>
+
+**케이스 4 (32쪽)** kim이 새 브랜치에서 올려요.
+
+```bash
+git checkout main
+git pull origin main
+git checkout -b feature/kim-intro
+echo "안녕하세요, kim이에요" > kim.md
+git add kim.md
+git commit -m "docs: kim 자기소개 추가"
+git push origin feature/kim-intro
+```
+
+lee는 31쪽에서 만든 `feature/lee-hobby`에서 올려요. PR 두 개를 만들어 차례로 Merge한 뒤, kim과 lee가 모두 32쪽을 쳐요.
+
+```bash
+echo "취미: 보드게임" >> lee.md
+git add lee.md
+git commit -m "docs: lee 취미 추가"
+git push origin feature/lee-hobby
+```
+
+**케이스 5 (33~35쪽)** kim이 `소개:` 줄을 고쳐 올려요.
+
+```bash
+git checkout -b feature/team-about
+printf '# 깃벗 팀\n\n소개: 깃 공부 모임\n\n## 멤버\n' > README.md
+git add README.md
+git commit -m "docs: 팀 소개 쓰기"
+git push origin feature/team-about
+```
+
+lee도 같은 줄을 고쳐 올려요. PR 두 개를 만들고 kim의 PR만 Merge하면 lee의 PR이 33쪽처럼 막혀요. 35쪽까지 푼 뒤 lee의 PR도 Merge하고, kim과 lee가 모두 main으로 가서 pull해요.
+
+```bash
+git checkout -b feature/team-about-lee
+printf '# 깃벗 팀\n\n소개: 매주 화요일 스터디\n\n## 멤버\n' > README.md
+git add README.md
+git commit -m "docs: 팀 소개에 모임 날짜 쓰기"
+git push origin feature/team-about-lee
+```
+
+**케이스 6 (36~37쪽)** kim이 새 브랜치를 올리고, PR을 만들어 Merge해요. lee는 아직 pull하지 않고 main에서 36쪽을 쳐요.
+
+```bash
+git checkout -b feature/kim-member
+echo "- kim" >> README.md
+git add README.md
+git commit -m "docs: 멤버에 kim 추가"
+git push origin feature/kim-member
+```
+
+**케이스 7 (38쪽)** kim이 새 브랜치에서 `kim.md`를 한 번 커밋해 둬요.
+
+```bash
+git checkout main
+git pull origin main
+git checkout -b feature/kim-hobby
+echo "취미: 등산" >> kim.md
+git add kim.md
+git commit -m "docs: kim 취미 추가"
+```
+
+**케이스 8 (39쪽)** 38쪽을 마친 kim이 main에서 고쳐요.
+
+```bash
+echo "- 다음 모임: 11월 5일" >> README.md
+git add README.md
+```
+
+</details>
 
 ## 명령어 요약
 
