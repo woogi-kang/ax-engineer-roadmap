@@ -5,7 +5,7 @@
 # =====================================================================================================================
 P4 = "4. useEffect"
 o = [sec("fxwhy")] + head(P4, "화면을 그린 다음에 할 일은 useEffect에 맡겨요")
-TL = [("1", "컴포넌트 함수 실행", "JSX를 돌려줘요 (그리기)", RC), ("2", "React가 화면에 반영", "브라우저에 카드가 보여요", RC), ("3", "useEffect 안의 일", "그린 다음에 실행해요", FX)]
+TL = [("1", "컴포넌트 함수 실행", "JSX를 돌려줘요 (그리기)", RC), ("2", "React가 화면에 반영", "화면의 HTML을 고쳐요", RC), ("3", "useEffect 안의 일", "그린 다음에 실행해요", FX)]
 for k, (n_, t_, s_, c_) in enumerate(TL):
     x = 96 + k * 590
     o.append(f'<div{rise(1 + k)} style="position:absolute;left:{x}px;top:240px;width:530px;height:200px;box-sizing:border-box;border-radius:18px;background:#FFFFFF;border:{4 if k == 2 else 2}px solid {c_ if k == 2 else LINE};padding:30px 34px">'
@@ -14,7 +14,7 @@ for k, (n_, t_, s_, c_) in enumerate(TL):
              + p(f"margin-top:8px;font-size:24px;color:{SUB}", e(s_)) + '</div>')
     if k:
         o.append(arrow(x - 52, 340, x - 10, 340, GRAY, 1 + k, 4, 14))
-EX = [("탭 제목 바꾸기", "document.title = …", "21쪽"), ("타이머 켜고 끄기", "setInterval / clearInterval", "24~25쪽"), ("서버에서 메뉴 받아 오기", "fetch, 백엔드 수업에서", "이름만")]
+EX = [("탭 제목 바꾸기", "document.title = …", "21쪽"), ("타이머 켜고 끄기", "setInterval / clearInterval", "24~25쪽"), ("서버에서 메뉴 받아 오기", "fetch, React 13강에서", "이름만")]
 for k, (a_, b_, c_) in enumerate(EX):
     y = 520 + k * 120
     o.append(f'<div{rise(4)}{DELAY(k * 90)} style="position:absolute;left:{96 + 2 * 590}px;top:{y}px;width:530px;height:100px;box-sizing:border-box;border-radius:14px;background:#EEF7F1;border:2px solid #B7DDC4;padding:14px 26px">'
@@ -23,7 +23,7 @@ for k, (a_, b_, c_) in enumerate(EX):
     o.append(f'<svg{fade(4)} viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px"><path d="M{96 + 2 * 590 - 18},{y + 50} L{96 + 2 * 590 - 60},{y + 50} L{96 + 2 * 590 - 60},445" fill="none" stroke="{FX}" stroke-width="2"/></svg>')
 o.append(note(96, 540, 1040, "컴포넌트 함수는 화면 모양을 돌려주는 곳이에요.<br>탭 제목, 타이머처럼 화면 밖을 건드리는 일은 그린 다음으로 미뤄요.", INK, 30, rise(5)))
 o.append(tag(96, 960, "React 화면 밖의 일을 그리기와 떼어 두는 칸이 useEffect예요", INK, 6, 30, lead=False))
-W("fxwhy", o, "useEffect는 화면을 다 그린 다음에 실행할 일을 맡아요. React가 화면을 그리는 순서를 다시 봐요. 먼저 컴포넌트 함수를 불러 JSX를 받고, 그걸 브라우저 화면에 반영해요. useEffect에 넣은 함수는 그다음에 실행돼요. 어떤 일을 여기에 넣냐면, React가 그리는 화면 밖을 건드리는 일이에요. 브라우저 탭의 제목을 바꾸거나, 1초마다 숫자를 올리는 타이머를 켜거나, 서버에서 메뉴를 받아 오는 일이에요. 서버에서 받아 오는 fetch는 자바스크립트 12강의 비동기와 이어지는데, 서버를 배우는 백엔드 수업에서 다뤄요. 오늘은 탭 제목과 타이머로 연습해요.", ("p4", "useEffect"))
+W("fxwhy", o, "useEffect는 화면을 다 그린 다음에 실행할 일을 맡아요. React가 화면을 그리는 순서를 다시 봐요. 먼저 컴포넌트 함수를 불러 JSX를 받고, 그걸 브라우저 화면에 반영해요. useEffect에 넣은 함수는 그다음에 실행돼요. 어떤 일을 여기에 넣냐면, React가 그리는 화면 밖을 건드리는 일이에요. 브라우저 탭의 제목을 바꾸거나, 1초마다 숫자를 올리는 타이머를 켜거나, 서버에서 메뉴를 받아 오는 일이에요. 서버에서 받아 오는 fetch는 React 13강에서 다뤄요. 오늘은 탭 제목과 타이머로 연습해요.", ("p4", "useEffect"))
 
 # shape + title example
 o = [sec("shape")] + head(P4, "useEffect(할 일, [언제]) 두 칸을 넘겨요")
@@ -98,7 +98,7 @@ o.append(box(3, 1144, 190 + 48 - 2, 686, 52 * 3 + 4, GRAY, 3, 8))
 o.append(tag(1150, 190 + 48 + 52 * 6 + 40, "그리고, 정리하고, 다시 그려 봐요", RC, 3, 26, lead=False))
 o.append(note(96, em_.top + em_.h + 60, 1000, "StrictMode는 npm run dev로 개발할 때만 이렇게 해요.<br>정리 함수를 빠뜨린 곳이 있으면 이때 드러나요(다음 장).", INK, 28, rise(4)))
 o.append(tag(96, 960, "지우지 말고 두세요. 두 번 찍혀도 잘못된 게 아니에요", INK, 5, 28, lead=False))
-W("strict", o, "처음 열 때 Console에 A, B, C가 두 번씩 찍힌 까닭은 main.tsx의 StrictMode 때문이에요. 2강에서 Vite가 프로젝트를 만들 때 App을 StrictMode로 감싸 뒀어요. StrictMode는 개발 중에만 컴포넌트를 한 번 그리고, 지운 셈 치고, 다시 그려 봐요. 그래서 useEffect도 두 번 실행돼요. 2파트에서 그려요 줄이 두 번씩 찍힌 것도 같은 까닭이에요. 왜 이런 일을 하냐면, 뒷정리를 빠뜨린 코드가 있으면 이때 문제가 바로 보이거든요. 다음 장의 타이머가 그 예예요. 수강생이 배포하는 화면에서는 한 번만 실행돼요. StrictMode 줄은 지우지 않아요." + CONS + " main.tsx는 Vite가 만든 그대로라 작은따옴표와 세미콜론 없는 모양이에요.")
+W("strict", o, "처음 열 때 Console에 A, B, C가 두 번씩 찍힌 까닭은 main.tsx의 StrictMode 때문이에요. 2강에서 Vite가 프로젝트를 만들 때 App을 StrictMode로 감싸 뒀어요. StrictMode는 개발 중에만 두 가지를 더 해요. 컴포넌트가 처음 화면에 나올 때 useEffect를 실행하고, 정리하고, 한 번 더 실행해요. 컴포넌트 함수는 그릴 때마다 두 번씩 불러요. 2파트에서 그려요 줄이 두 번씩 찍힌 것은 함수를 두 번 부르기 때문이에요. 왜 이런 일을 하냐면, 뒷정리를 빠뜨린 코드가 있으면 이때 문제가 바로 보이거든요. 다음 장의 타이머가 그 예예요. 수강생이 배포하는 화면에서는 한 번만 실행돼요. StrictMode 줄은 지우지 않아요." + CONS + " main.tsx는 Vite가 만든 그대로라 작은따옴표와 세미콜론 없는 모양이에요.")
 
 # timer without cleanup
 o = [sec("timerbad")] + head(P4, "타이머를 정리하지 않으면 1초에 2씩 올라가요")
@@ -299,7 +299,7 @@ for k, (a_, b_, c_) in enumerate(TR):
                  + p(f"width:560px;box-sizing:border-box;padding-right:24px;font-size:24px;line-height:1.4;color:{SUB};word-break:keep-all", e(b_))
                  + p(f"flex:1;font-family:{MONO if c_.startswith(('set', 'import')) else SANS};font-size:{22 if c_.startswith(('set', 'import')) else 24}px;line-height:1.4;font-weight:700;color:{GR};word-break:keep-all", e(c_)) + '</div>')
 o.append(f'<div{STAGGER(1, 60)} style="position:absolute;left:96px;top:196px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
-W("trouble", o, "막혔을 때 보는 표예요. 값은 바뀌는데 화면이 그대로면 그냥 변수를 썼는지, 배열이나 객체를 직접 고쳐서 넘겼는지 봐요. 두 번 불렀는데 하나만 오르면 prev 모양으로 바꿔요. 화면이 하얗게 비면 F12 Console을 열어 빨간 줄을 읽어요. Too many re-renders는 함수 몸통의 setQty, Maximum update depth exceeded는 useEffect 안의 setQty부터 봐요. 대괄호가 없거나 그 state를 대괄호에 적었으면 끝없이 돌아요. Console이 두 번씩 찍히는 건 오류가 아니에요.", ("wrap", "정리"))
+W("trouble", o, "막혔을 때 보는 표예요. 값은 바뀌는데 화면이 그대로면 그냥 변수를 썼는지, 배열이나 객체를 직접 고쳐서 넘겼는지 봐요. 두 번 불렀는데 하나만 오르면 prev 모양으로 바꿔요. 화면이 하얗게 비면 F12 Console을 열어 빨간 줄을 읽어요. Too many re-renders는 함수 몸통에서 부른 setQty나, 화살표 없이 onClick={setQty(qty + 1)}로 적은 줄을 봐요. Maximum update depth exceeded는 useEffect 안의 setQty부터 봐요. 대괄호가 없거나 그 state를 대괄호에 적었으면 끝없이 돌아요. Console이 두 번씩 찍히는 건 오류가 아니에요.", ("wrap", "정리"))
 
 o = [sec("recap")] + head("정리", "이럴 때 이렇게 해요")
 RCP = [("누르거나 쳐서 바뀌는 값을 화면에 보여 줘요", "useState", "const [qty, setQty] = useState(0);", VAL),

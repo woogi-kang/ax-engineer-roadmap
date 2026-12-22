@@ -1,6 +1,6 @@
 # React 9강 · useState와 useEffect
 
-> 8강에서 메뉴 배열을 `map`으로 그려 카드 네 장을 만들었어요. 이번에는 카드마다 + 버튼을 달아 몇 잔인지 세요. 그냥 변수를 올려서는 화면이 바뀌지 않아서, React가 기억하는 값인 state(`useState`)를 써요. 검색창의 글자도 state에 담아 메뉴를 거르고, 화면을 그린 다음에 할 일(탭 제목, 타이머)은 `useEffect`에 맡겨요. 실습은 2강에서 만든 `~/my-cafe`를 이어서 고쳐요.
+> 8강에서 메뉴 배열을 `map`으로 그려 카드 네 장을 만들었어요. 이번에는 카드마다 + 버튼을 달아 몇 잔인지 세어 봐요. 그냥 변수를 올려서는 화면이 바뀌지 않아서, React가 기억하는 값인 state(`useState`)를 써요. 검색창의 글자도 state에 담아 메뉴를 거르고, 화면을 그린 다음에 할 일(탭 제목, 타이머)은 `useEffect`에 맡겨요. 실습은 2강에서 만든 `~/my-cafe`를 이어서 고쳐요.
 
 <!-- curriculum:top -->
 
@@ -85,9 +85,11 @@ state가 바뀌면 그 state를 가진 컴포넌트가 다시 불리고, 그 안
 
 ### 탭 제목이나 타이머는 어디에 적을까요?
 
+`setInterval(할 일, 1000)`은 할 일을 1초(1000밀리초)마다 되풀이해서 불러요. 자바스크립트 4강의 `setTimeout`은 한 번만 불렀어요. 켠 타이머를 끄려면 `setInterval`이 돌려준 번호를 `id`에 담아 두었다가 `clearInterval(id)`를 불러요.
+
 컴포넌트 함수는 그릴 때마다 다시 불려요. 함수 몸통에 `setInterval`을 적으면 그릴 때마다 타이머가 하나씩 늘어요. `document.title`을 바꾸거나 타이머를 켜는 일은 `useEffect(() => { 할 일 }, [값])`에 맡기고, 언제 실행할지 대괄호로 정해요.
 
-React는 화면의 HTML을 고친 다음에 `useEffect`를 실행해요. 자료에서 "그린 다음"이라고 하면 이 뜻이에요. 바뀐 화면이 눈에 보이기 전에 실행될 때도 있고, 보인 뒤에 실행될 때도 있어요. `모`를 붙여 넣으면 목록이 먼저 바뀌고 탭 제목이 나중에 바뀌어요. '직접 해 보기'의 3번 장면이 이 순서예요.
+React는 화면의 HTML을 고친 다음에 `useEffect`를 실행해요. 자료에서 "그린 다음"이라고 하면 이 뜻이에요. 바뀐 화면이 눈에 보이기 전에 실행될 때도 있고, 보인 뒤에 실행될 때도 있어요. 그래서 탭 제목처럼 조금 늦게 바뀌어도 괜찮은 일을 맡겨요. `모`를 붙여 넣으면 목록이 먼저 바뀌고 탭 제목이 나중에 바뀌어요. '직접 해 보기'의 3번 장면이 이 순서예요.
 
 | 대괄호 | 실행되는 때 |
 | --- | --- |
@@ -95,11 +97,11 @@ React는 화면의 HTML을 고친 다음에 `useEffect`를 실행해요. 자료�
 | `[]` | 처음 한 번 |
 | `[qty]` | 처음, 그리고 `qty`가 바뀔 때 |
 
-`useEffect` 안에서 `setQty(qty + 1)`처럼 자기를 다시 돌게 하는 state를 바꾸면 끝없이 돌아요. 대괄호에 `[qty]`를 적어도 똑같아요. 누를 때 바꿀 값이면 `useEffect`가 아니라 `onClick`에서 바꿔요.
+대괄호에 `[qty]`를 적은 `useEffect` 안에서 `setQty(qty + 1)`을 부르면 끝없이 돌아요. `qty`가 바뀌어서 다시 실행되고, 실행되면서 `qty`를 또 바꾸거든요. 대괄호를 아예 빼도 그릴 때마다 실행되니 똑같이 끝나지 않아요. 누를 때 바꿀 값이면 `useEffect`가 아니라 `onClick`에서 바꿔요.
 
 ### 타이머가 왜 1초에 2씩 올라갈까요?
 
-`npm run dev`로 개발할 때는 `main.tsx`의 `<StrictMode>`가 컴포넌트 함수를 그릴 때마다 두 번 부르고, `useEffect`를 처음에 한 번 더 실행해요. 타이머를 끄는 코드가 없으면 두 개가 같이 돌아서 1초에 2씩 올라가요. `useEffect`에서 함수를 돌려주면 정리 함수가 돼요. 다시 실행하기 직전과 화면에서 사라질 때 불리니, 여기서 `clearInterval`로 타이머를 꺼요. Console이 두 번씩 찍히는 것은 정상이라 `<StrictMode>`는 지우지 않아요.
+실습 4에서 1초에 1씩 올라가는 타이머를 만들어요. 그런데 타이머를 끄는 코드를 빠뜨리면 1초에 2씩 올라가요. `npm run dev`로 개발할 때는 `main.tsx`의 `<StrictMode>`가 컴포넌트 함수를 그릴 때마다 두 번 부르고, `useEffect`를 처음에 한 번 더 실행하기 때문이에요. 끄는 코드가 없으니 타이머 두 개가 같이 돌아요. `useEffect`에서 함수를 돌려주면 정리 함수가 돼요. 다시 실행하기 직전과 화면에서 사라질 때 불리니, 여기서 `clearInterval`로 타이머를 꺼요. Console이 두 번씩 찍히는 것은 정상이라 `<StrictMode>`는 지우지 않아요.
 
 ## 실습
 
@@ -181,7 +183,7 @@ function MenuCard({ name, price, soldOut }: MenuCardProps) {
 export default MenuCard;
 ```
 
-아메리카노의 +를 두 번, 모카의 +를 한 번 누르면 아메리카노 2잔, 모카 1잔이에요. 라떼와 녹차는 0잔 그대로예요.
+아메리카노의 +를 두 번, 모카의 +를 한 번 누르면 아메리카노 2잔, 모카 1잔이에요. 녹차는 0잔 그대로예요. 라떼는 품절이라 잔 수 대신 `오늘은 품절이에요`가 보여요.
 
 ### 3. 검색창과 탭 제목 달기
 
@@ -241,7 +243,7 @@ export default MenuList;
 
 ### 4. 정리 함수가 있는 타이머 (덤)
 
-`src/components/WaitTimer.tsx`를 만들고 `App.tsx`의 `<main>` 안에 `<WaitTimer />`를 넣어 보세요(맨 위에 `import WaitTimer from "./components/WaitTimer";`). 1초에 1씩 올라가요. 이제 정리 함수(`return () => { ... }`)를 지우고 저장한 다음 페이지를 새로 고침해 보세요. 1초에 2씩 올라가요. 저장만 하면 타이머가 하나만 다시 켜져서 그대로 1씩 올라가니, 꼭 새로 고침해요. 정리 함수를 되돌려 놓은 다음에도 새로 고침해야 1씩으로 돌아와요.
+1초마다 숫자가 올라가는 타이머를 만들어요. `src/components/WaitTimer.tsx`를 만들고 아래 코드를 적어요.
 
 ```tsx
 import { useEffect, useState } from "react";
@@ -270,6 +272,10 @@ function WaitTimer() {
 export default WaitTimer;
 ```
 
+1. `App.tsx` 맨 위에 `import WaitTimer from "./components/WaitTimer";`를 적고, `<main>` 안에 `<WaitTimer />`를 넣어요. 숫자가 1초에 1씩 올라가요.
+2. `WaitTimer.tsx`에서 정리 함수(`return () => {`부터 `};`까지 세 줄)를 지우고 저장한 다음 페이지를 새로 고침해요. 이번에는 1초에 2씩 올라가요. 저장만 하면 타이머가 하나만 다시 켜져서 그대로 1씩 올라가니, 꼭 새로 고침해요.
+3. 정리 함수를 되돌려 놓고 저장한 다음 다시 새로 고침해요. 1초에 1씩으로 돌아와요.
+
 ## 명령어 요약
 
 | 코드 | 하는 일 |
@@ -293,10 +299,10 @@ export default WaitTimer;
 | 값은 바뀌는데 화면이 그대로 | 그냥 변수(`let`)를 바꿨거나, 배열과 객체를 `push`나 `option.size =`로 고쳐서 같은 것을 넘겼어요 | `useState`를 쓰고, 펼치기로 새 배열과 새 객체를 만들어 넘겨요 |
 | 두 번 불렀는데 1만 올라요 | 이번 클릭 동안 `qty`는 옛값 그대로예요 | `setQty((prev) => prev + 1)` |
 | `Type 'string' is not assignable to type 'never'.` | 빈 배열 `useState([])`라서 무엇을 담을지 몰라요 | `useState<string[]>([])` |
-| `Too many re-renders. React limits the number of renders to prevent an infinite loop.` | 함수 몸통에서 `setQty`를 불러 그릴 때마다 또 바꿔요 | 버튼의 `onClick` 안으로 옮겨요 |
+| `Too many re-renders. React limits the number of renders to prevent an infinite loop.` | 함수 몸통에서 `setQty`를 불러 그릴 때마다 또 바꿔요. `onClick={setQty(qty + 1)}`처럼 적어도 누르기 전에, 그리는 동안 바로 불려요 | 버튼의 `onClick` 안으로 옮기고, `onClick={() => setQty(qty + 1)}`처럼 화살표 함수로 감싸요 |
 | `Maximum update depth exceeded.` | `useEffect`가 자기를 다시 돌게 하는 state를 바꿔요. 대괄호가 없을 때도, 그 state를 대괄호에 적었을 때도 끝없이 돌아요 | 누를 때 바꿀 값이면 `onClick`으로 옮겨요 |
 | 검색했다 지우면 수량이 0잔이에요 | 카드가 화면에서 빠질 때 그 카드의 state도 버려져요 | 오류가 아니에요. 수량을 부모에 두는 방법은 10강에서 배워요 |
-| `You provided a `value` prop to a form field without an `onChange` handler.` | `value`만 있고 `onChange`가 없어서 글자가 안 쳐져요 | `onChange={(e) => setKeyword(e.target.value)}`를 같이 적어요 |
+| ``You provided a `value` prop to a form field without an `onChange` handler.`` | `value`만 있고 `onChange`가 없어서 글자가 안 쳐져요 | `onChange={(e) => setKeyword(e.target.value)}`를 같이 적어요 |
 | `useState is not defined`, `Cannot find name 'useState'.` | 맨 위 `import` 줄이 빠졌어요 | `import { useState } from "react";` |
 | Console이 두 번씩 찍혀요 | 개발 중 `<StrictMode>`가 한 번 더 실행해 봐요 | 그대로 둬요. 타이머는 정리 함수로 꺼요 |
 | 타이머가 1초에 2씩 올라요 | 정리 함수가 없어서 StrictMode가 켠 타이머 두 개가 같이 돌아요 | `return () => { clearInterval(id); };`를 적고 페이지를 새로 고침해요 |
