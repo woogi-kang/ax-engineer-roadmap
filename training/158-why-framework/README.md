@@ -65,7 +65,9 @@ uv add ollama "langchain==1.7.0" "langchain-ollama==1.2.0"
 
 ## 실습
 
-이 강의 폴더의 [src](./src)를 프로젝트 폴더에 복사해요. `cafe_tools.py`는 도구 호출과 MCP 1강과 같은 파일이에요.
+3과목까지 쓰던 `llm-cafe` 폴더에서 이어 해요. 폴더가 없으면 `uv init --no-package llm-cafe`로 만들고 그 안에서 위의 `uv add`를 쳐요.
+
+[src](./src)를 받아 풀면 `src` 폴더가 나와요. 폴더째 두지 말고, 그 안의 파이썬 파일 세 개를 꺼내 `llm-cafe`에 바로 넣어요. `pyproject.toml`과 같은 자리예요. `cafe_tools.py`는 도구 호출과 MCP 1강과 같은 파일이라 덮어써도 돼요.
 
 ### 1. 직접 짠 루프
 
@@ -112,7 +114,11 @@ uv run lc_agent.py
 - 최종 답은 1번과 같아요. 같은 모델, 같은 도구, 같은 루프라서예요.
 - `result["messages"]`에 대화 전체가 남아 있어요. `human`(사람), `ai`(모델), `tool`(도구 결과) 메시지가 1강에서 우리가 `messages`에 쌓던 순서 그대로예요.
 - 루프, 도구 이름으로 함수 찾기, 도구 결과 메시지 만들기를 우리가 쓰지 않았어요. 함수의 docstring으로 도구 설명을 만드는 것도 LangChain이 했어요.
-- 대신 루프를 몇 번까지 돌지, 없는 도구가 오면 어떻게 할지도 우리 코드에서 안 보여요. 4강에서 미들웨어로 다시 정해요.
+
+대신 언제 멈출지와 없는 도구가 오면 어떻게 할지가 우리 코드에서 안 보여요. 규칙이 없어진 것은 아니고, `langchain` 1.7.0 안에 이런 기본값이 있어요.
+
+- 모델과 도구 칸을 합쳐 9,999번 지나면 `GraphRecursionError`로 멈춰요. 도구만 끝없이 고르는 가짜 모델로 돌려 보니 모델을 5,000번 부른 뒤에 멈췄어요. 직접 짠 루프는 다섯 번이었으니 차이가 커요. 4강에서 이 횟수를 우리 코드에 다시 적어요.
+- 모델이 없는 도구를 고르면 멈추지 않고 모델에게 `Error: get_weather is not a valid tool, try one of [get_price, get_hours].`라고 알려 줘요. 모델은 이 글을 보고 다시 골라요.
 
 ### 3. 옛 예제가 안 도는 까닭
 
@@ -155,7 +161,9 @@ ModuleNotFoundError: No module named 'langchain.llms'
 | `ModuleNotFoundError: No module named 'langchain.chains'` | 1.0 전의 예제예요 | 새 코드는 `create_agent`로, 꼭 옛 코드가 필요하면 `langchain-classic` |
 | ``ImportError: Initializing ChatOllama requires the langchain-ollama package. Please install it with `pip install langchain-ollama` `` | 회사별 패키지를 안 넣었어요 | `uv add langchain-ollama` |
 | `TypeError: Messages.create() got an unexpected keyword argument 'seed'` (OpenAI는 `Responses.create()`) | 바꾼 회사가 `seed`를 안 받아요 | 모델 줄에서 `seed=7`을 빼요 |
-| `httpx.ConnectError: [Errno 111] Connection refused` | Ollama 서버가 꺼져 있어요 | LLM 1강처럼 Ollama를 켜요 |
+| `httpx.ConnectError: [Errno 61] Connection refused` (리눅스는 111) | `lc_agent.py`를 돌렸는데 Ollama 서버가 꺼져 있어요 | LLM 1강처럼 Ollama를 켜요 |
+| `ConnectionError: Failed to connect to Ollama. Please check that Ollama is downloaded, running and accessible.` | `raw_loop.py`에서 만나는 같은 문제예요. `ollama` 패키지가 오류를 풀어서 알려 줘요 | LLM 1강처럼 Ollama를 켜요 |
+| ``error: Failed to spawn: `raw_loop.py` `` | 파이썬 파일이 `src` 안에 있거나 다른 폴더에서 쳤어요 | 파일을 `llm-cafe`에 바로 꺼내 놓고 그 폴더에서 쳐요 |
 
 ## 강사용
 
@@ -170,7 +178,7 @@ python3 ../tools/fill_llm_responses.py 158-why-framework
 - 버전(2026-12-21 PyPI): `langchain` 1.7.0, `langchain-core` 1.9.5, `langchain-ollama` 1.2.0, `langgraph` 1.3.5, `langchain-classic` 1.1.0.
 - 응답은 2026-12-21 클라우드 작업 컴퓨터의 Ollama 0.40.25 컨테이너에서 받았어요. 모델 파일은 Ollama 라이브러리 대신 Docker Hub `ai/qwen3:4b-instruct-2507-q4_K_M`(같은 Qwen3 4B Instruct 2507 Q4_K_M GGUF)이에요. Mac에서 라이브러리 모델로 다시 돌리면 답 글자가 조금 다를 수 있어요.
 - `langchain-classic`의 사용법, LCEL(`|`로 잇기), LangChain 바깥의 다른 프레임워크(LlamaIndex, Pydantic AI 등)는 1강에서 다루지 않아요. 다른 프레임워크는 /ax/agent-frameworks로 연결해요.
-- 문제 해결의 `ImportError`와 `ConnectError` 문구는 같은 날 실제로 확인했어요(패키지를 숨긴 채 불러 보기, 닫힌 포트로 불러 보기).
+- 문제 해결의 `ImportError`와 `ConnectError` 문구는 같은 날 실제로 확인했어요(패키지를 숨긴 채 불러 보기, 닫힌 포트로 불러 보기). 맥의 61번과 `raw_loop.py`의 문구, 기본 멈춤 횟수, 없는 도구의 답은 2026-12-22에 `langchain` 1.7.0과 가짜 모델로 확인했어요.
 - `seed`의 `TypeError`는 2026-12-22에 `langchain-anthropic` 1.9.2와 `langchain-openai` 1.8.11을 가짜 서버에 이어 확인했어요. 회사 API는 부르지 않았어요. 요청을 보내기 전에 회사 SDK가 막는 오류예요. `temperature`는 [Claude 모델 지원 중단 문서](https://platform.claude.com/docs/en/about-claude/model-deprecations)의 API parameter deprecations 표에서 확인했어요.
 - "현업에서는" 링크: /ax/agent-frameworks
 

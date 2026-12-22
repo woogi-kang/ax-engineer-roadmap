@@ -301,7 +301,7 @@ c2 = Code(96, 200 + c1.h + 40, 1728, src("lc_agent.py", 7, 7), title="lc_agent.p
 o.append(f'<div{rise(3)}>' + c2.html() + '</div>')
 o.append(c2.tag(3, 0, "이 줄 어디에도 없어요", SET))
 o.append(caption(200 + c1.h + 40 + c2.h + 40, "기본값은 프레임워크 안에 있어요. 4강에서 미들웨어로 횟수 제한을 우리 코드에 다시 적어요.", 4))
-d.save("limits", o, "직접 짠 루프에는 우리가 정한 규칙이 두 개 있었어요. 다섯 바퀴를 넘으면 멈추고 정해 둔 문장을 돌려줘요. 모델이 없는 도구 이름을 대면 없다고 알려 줘요. create_agent 줄에는 이런 규칙이 하나도 안 보여요. 없어진 게 아니라 기본값이 프레임워크 안에 숨어 있어요. 작은 모델이 같은 도구를 계속 부르면 어디서 멈추는지 코드만 봐서는 몰라요. 4강에서 ToolCallLimitMiddleware와 ModelCallLimitMiddleware로 이 숫자를 우리 코드에 직접 적어요.")
+d.save("limits", o, "직접 짠 루프에는 우리가 정한 규칙이 두 개 있었어요. 다섯 바퀴를 넘으면 멈추고 정해 둔 문장을 돌려줘요. 모델이 없는 도구 이름을 대면 없다고 알려 줘요. create_agent 줄에는 이런 규칙이 하나도 안 보여요. 없어진 게 아니라 기본값이 프레임워크 안에 숨어 있어요. langchain 1.7.0은 칸을 합쳐 9,999번 지나야 GraphRecursionError로 멈춰요. 작은 모델이 같은 도구만 계속 고르면 모델을 5,000번 부른 뒤예요. 없는 도구를 고르면 멈추지 않고, 쓸 수 있는 도구 이름을 적은 오류 글을 모델에게 돌려줘요. 4강에서 ToolCallLimitMiddleware와 ModelCallLimitMiddleware로 이 숫자를 우리 코드에 직접 적어요.")
 
 o = d.page("deep_error", "4. 가려지는 것", "오류가 나면 Traceback이 프레임워크 안쪽을 지나와요")
 rows = [("py", "init_chat_model('ollama:qwen3:4b-instruct-2507-q4_K_M', base_url='http://localhost:11999').invoke('안녕')")] + out_rows(O("158-12"))
@@ -320,7 +320,7 @@ o.append(t.tag(2, i_oll + 1, "langchain_ollama", MSG, size=22))
 o.append(t.rows_band(3, i_http, i_http + 4, GRAY, 0.20))
 o.append(t.box(4, len(t.rows) - 1, "httpx.ConnectError: [Errno 111] Connection refused", ERR))
 o.append(caption(196 + t.h + 26, "맨 아래 줄부터 읽어요. Connection refused는 Ollama 서버가 꺼졌다는 뜻이에요.", 4))
-d.save("deep_error", o, "Ollama가 없는 포트로 부르면 이런 Traceback이 나와요. 우리 코드는 맨 위 한 줄이고, 그 아래로 langchain_core 네 줄, langchain_ollama 네 줄, ollama 패키지, httpx를 지나 맨 아래 오류에 닿아요. 직접 짠 코드에서는 ollama.chat 한 줄 아래가 바로 httpx였는데, 그 사이에 프레임워크 층이 두 겹 생겼어요. 그래도 읽는 법은 같아요. 맨 아래 줄을 먼저 봐요. httpx.ConnectError와 Connection refused면 LLM API와 프롬프팅 1강처럼 Ollama를 켜요. 화면은 마지막 Traceback 칸만 남기고, 파일 경로 앞부분과 코드 줄은 줄였어요." + NORUN)
+d.save("deep_error", o, "Ollama가 없는 포트로 부르면 이런 Traceback이 나와요. 우리 코드는 맨 위 한 줄이고, 그 아래로 langchain_core 네 줄, langchain_ollama 네 줄, ollama 패키지, httpx를 지나 맨 아래 오류에 닿아요. 직접 짠 raw_loop.py라면 ollama 패키지가 Failed to connect to Ollama라는 말로 바꿔서 짧게 알려 줘요. LangChain을 거치면 그 말이 안 나오고 안쪽 httpx의 오류가 그대로 올라와요. 그래도 읽는 법은 같아요. 맨 아래 줄을 먼저 봐요. httpx.ConnectError와 Connection refused면 LLM API와 프롬프팅 1강처럼 Ollama를 켜요. 앞의 번호는 맥에서 61, 리눅스에서 111이에요. 화면은 마지막 Traceback 칸만 남기고, 파일 경로 앞부분과 코드 줄은 줄였어요." + NORUN)
 
 # =====================================================================================================================
 # part 5: 세 도구의 지도
@@ -423,7 +423,7 @@ o.append(t.mark(2, t.find("langchain-core"), "1.9.5", NODE))
 o.append(t.mark(2, t.find("langgraph"), "1.3.5", NODE))
 o.append(t.tag(2, t.find("langgraph"), "적지 않았는데 같이 왔어요", NODE, size=32))
 o.append(caption(200 + c.h + 40 + t.h + 40, "LangChain은 몇 달마다 판이 올라요. 이 과목 코드는 이 네 숫자로 맞춰 두었어요.", 3))
-d.save("pin", o, "설치할 때 버전을 등호 두 개로 적어요. 그러면 몇 달 뒤에 받아도 이 과목과 같은 판이 와요. 아래는 설치된 네 패키지의 버전이에요. 우리가 적은 것은 langchain과 langchain-ollama 둘인데, langchain-core와 langgraph도 앞 파트에서 본 범위 안의 판으로 같이 왔어요. LangChain은 판이 자주 올라서 버전을 안 적으면 한 학기 사이에도 예제가 깨질 수 있어요. 회사 코드를 읽을 때도 pyproject.toml이나 uv.lock에서 이 숫자부터 봐요." + NORUN)
+d.save("pin", o, "설치할 때 버전을 등호 두 개로 적어요. 그러면 적은 두 패키지는 몇 달 뒤에 받아도 같은 판이 와요. 딸려 오는 langchain-core 같은 패키지는 그날의 최신이 와서 화면과 끝자리가 다를 수 있어요. 딸려 오는 것까지 똑같이 맞추려면 uv.lock 파일을 같이 써요. 아래는 설치된 네 패키지의 버전이에요. 우리가 적은 것은 langchain과 langchain-ollama 둘인데, langchain-core와 langgraph도 앞 파트에서 본 범위 안의 판으로 같이 왔어요. LangChain은 판이 자주 올라서 버전을 안 적으면 한 학기 사이에도 예제가 깨질 수 있어요. 회사 코드를 읽을 때도 pyproject.toml이나 uv.lock에서 이 숫자부터 봐요." + NORUN)
 
 # =====================================================================================================================
 # wrap
