@@ -43,13 +43,6 @@
 
 ## 핵심 개념
 
-```
-try 상자      오류가 날 수 있는 줄을 넣어요
-except 상자   그 종류의 오류가 나면 여기로 와요 (다른 종류는 그대로 멈춰요)
-finally 상자  성공해도 실패해도 마지막에 실행돼요
-raise         내가 정한 오류를 일으켜요
-```
-
 - 오류 메시지는 맨 아래 줄부터 읽어요. 콜론 앞이 오류 종류(`ValueError`), 뒤가 설명이에요. 그 위의 `File ... line 숫자`가 내 코드의 줄이에요.
 - 파일은 `with`로 열어요. 상자가 끝나면 파일이 저절로 닫혀요. `"w"`는 열 때 비우고 새로 적기, `"a"`는 끝에 이어 적기, 빼면 읽기예요.
 - `encoding="utf-8"`은 늘 적어요. Python 3.15부터 기본값이 UTF-8이 됐지만 3.14 이하의 Windows는 cp949로 읽고 써서 한글이 깨질 수 있어요.
@@ -117,26 +110,38 @@ for name, q in orders:
 
 ### 4. finally
 
+모카는 메뉴에 없어서 `KeyError`가 나요. 이 코드에는 `KeyError`를 받는 `except`가 없어요.
+
 ```python
-def take(q):
+menu = {"라떼": 5000}
+
+
+def take(name, q):
     try:
-        print(int(q), "잔 접수")
+        print(menu[name] * int(q), "원")
     except ValueError:
         print("다시 적어 주세요:", q)
     finally:
         print("진동벨을 드려요")
 
 
-take("2")
-take("두 잔")
+take("라떼", "2")
+take("라떼", "두 잔")
+take("모카", "1")
 ```
 
 ```
-2 잔 접수
+10000 원
 진동벨을 드려요
 다시 적어 주세요: 두 잔
 진동벨을 드려요
+진동벨을 드려요
+Traceback (most recent call last):
+  ⋮ (File 줄은 줄였어요)
+KeyError: '모카'
 ```
+
+이번에는 `finally:` 줄을 지우고 `print("진동벨을 드려요")`를 `try`와 같은 칸에 맞춰 적어요. 모카를 받을 때도 안내가 나올까요? 예상을 적고 실행해요. 앞의 네 줄은 같고, 모카의 안내는 나오지 않은 채 `KeyError`로 멈춰요. 받지 않은 오류로 멈출 때도 할 일은 `finally`에 둬야 해요.
 
 ### 5. 파일에 이어 적고 한 줄씩 읽기
 
@@ -178,22 +183,7 @@ with open("orders.txt", encoding="utf-8") as f:
 
 ### 6. 없는 파일은 빈 값에서 시작하기
 
-`orders.txt`를 지우고 실행해요.
-
-```python
-try:
-    with open("orders.txt", encoding="utf-8") as f:
-        text = f.read()
-except FileNotFoundError:
-    text = ""
-    print("아직 주문이 없어요")
-print("읽은 글자 수:", len(text))
-```
-
-```
-아직 주문이 없어요
-읽은 글자 수: 0
-```
+처음 실행할 때는 읽을 파일이 아직 없어요. `except FileNotFoundError:`로 받아서 빈 값으로 시작하면 멈추지 않아요. `orders.txt`로 해 보는 코드는 20쪽에 있고, 아래 8번이 같은 모양이에요.
 
 ### 7. JSON 파일에 쓰고 읽기
 
@@ -203,17 +193,12 @@ import json
 orders = [{"menu": "아메리카노", "qty": 2}, {"menu": "라떼", "qty": 1}]
 with open("orders.json", "w", encoding="utf-8") as f:
     json.dump(orders, f, ensure_ascii=False, indent=2)
-print("저장했어요")
-```
-
-```python
-import json
 
 with open("orders.json", encoding="utf-8") as f:
-    orders = json.load(f)
-print(type(orders))
-print(orders[1]["menu"], orders[1]["qty"], "잔")
-print("모두", sum([o["qty"] for o in orders]), "잔")
+    back = json.load(f)
+print(type(back))
+print(back[1]["menu"], back[1]["qty"], "잔")
+print("모두", sum([o["qty"] for o in back]), "잔")
 ```
 
 ```
@@ -278,12 +263,81 @@ print(order_line("라떼", 2, "얼음 적게"))
 
 ### 10. 실제 상황: store.py와 주문 접수
 
-`store.py`에 파일 일을 모으고 `main.py`에서 불러 써요. 전체 코드는 31~37쪽과 [tools/scenes.py](tools/scenes.py)의 `STORE`, `X_MAIN`, `X_SUM`에 있어요. `main.py`를 두 번 실행하면 두 번째는 3건부터 이어서 세요.
+8번에서 쓴 `orders.json`을 지우고 시작해요. 파일을 읽고 쓰는 일은 `store.py`에 모아요(35~37쪽).
+
+```python
+import json
+
+FILE = "orders.json"
+
+
+def load_orders() -> list[dict]:
+    try:
+        with open(FILE, encoding="utf-8") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return []
+
+
+def save_orders(orders: list[dict]) -> None:
+    with open(FILE, "w", encoding="utf-8") as f:
+        json.dump(orders, f, ensure_ascii=False, indent=2)
+```
+
+`main.py`에서 두 함수를 불러 써요. 저장한 뒤 `uv run main.py`를 두 번 실행해요.
+
+```python
+from store import load_orders, save_orders
+
+
+def add_order(menu: str, qty: int) -> int:
+    if qty < 1:
+        raise ValueError("수량은 1잔 이상이에요")
+    orders = load_orders()
+    orders.append({"menu": menu, "qty": qty})
+    save_orders(orders)
+    return len(orders)
+
+
+for menu, qty in [("아메리카노", 2), ("라떼", 0), ("모카", 1)]:
+    try:
+        count = add_order(menu, qty)
+        print(f"{menu} 접수, 지금까지 {count}건")
+    except ValueError as e:
+        print(f"{menu} 접수 안 함: {e}")
+```
 
 ```
 아메리카노 접수, 지금까지 1건
 라떼 접수 안 함: 수량은 1잔 이상이에요
 모카 접수, 지금까지 2건
+```
+
+두 번째 실행은 3건부터 이어서 세요. `orders.json`을 지우지 않고 처음 실행했다면 몇 건부터 나왔을까요? 8번에서 적은 3건이 파일에 남아 있어서 4건부터예요.
+
+`summary.py`는 메뉴마다 몇 잔인지 세요. `uv run summary.py`로 실행해요.
+
+```python
+import json
+
+from store import load_orders
+
+
+def count_by_menu(orders: list[dict]) -> dict[str, int]:
+    counts: dict[str, int] = {}
+    for o in orders:
+        counts[o["menu"]] = counts.get(o["menu"], 0) + o["qty"]
+    return counts
+
+
+try:
+    print(count_by_menu(load_orders()))
+except json.JSONDecodeError as e:
+    print("orders.json이 깨졌어요:", e)
+```
+
+```
+{'아메리카노': 4, '모카': 2}
 ```
 
 ## 명령어 요약
@@ -323,38 +377,14 @@ print(order_line("라떼", 2, "얼음 적게"))
 <details>
 <summary>파일 구조와 다시 만드는 법</summary>
 
-```
-slides/
-  deck.json        슬라이드 순서와 파트 구분
-  *.html           한 장에 한 파일 (1920×1080, 발표자 노트는 <aside>)
-tools/
-  scenes.py        장마다 쓰는 코드와 실행 순서
-  run_scenes.py    장마다 프로젝트를 새로 복사해 실제로 실행하고 out.json에 적어요
-  demo.sh          uv 프로젝트를 만들고 run_scenes.py를 돌려요
-  out.json         실행 결과
-  gen_base.py      장 그리기 도구(파이썬 프로그래밍 17강의 gen.py에서 가져왔어요)
-  gen.py           이 챕터의 장 생성
-python-errors-files-slides.html   배포용 HTML
-python-errors-files-slides.pdf    슬라이드 PDF
-```
+`tools/scenes.py`에 장마다 쓰는 코드가 있어요. `tools/demo.sh`가 그 코드를 실제로 실행해 `tools/out.json`에 적고, `tools/gen.py`가 둘을 읽어 `slides/`의 장을 만들어요. 배포하는 파일은 `python-errors-files-slides.html`과 같은 이름의 PDF예요.
 
 - 터미널 출력은 `tools/demo.sh`가 `HOME=/Users/haneul`에서 uv 0.14.0과 Python 3.15.3으로 실제로 실행한 값이에요. 실행할 때마다 프로젝트를 새로 복사해서 앞 장의 파일이 남지 않아요.
 - json 모듈 안쪽의 오류 줄(파이썬 설치 폴더의 `json/__init__.py` 등)은 우리 코드가 아니라서 슬라이드에서 "json 모듈 안쪽 줄은 줄였어요" 한 줄로 줄였어요.
-- Python 3.15부터 `open()`의 기본 글자 규칙이 UTF-8이에요(PEP 686). 3.14 이하의 Windows를 생각해서 `encoding="utf-8"`은 늘 적어요.
-- uv 0.12부터 `uv init`이 패키지 구조(`src/`)를 만들어서 `--no-package`를 붙였어요.
 - VS Code 말풍선(27쪽)은 그림이에요. FastAPI의 `BaseModel`(30쪽)은 "참고, 읽기만"으로 미리 보여 주는 칸이에요.
 - 다루지 않은 것: `try`의 `else`, 내 오류 클래스 만들기, 다시 던지기, `pathlib`, `csv`, mypy 같은 타입 검사기, `Optional` `Union` `Any`, `TypedDict` `dataclass`, Pydantic 실습.
 
-검사, HTML, PDF를 만드는 공용 도구는 맨 위 [tools/](../tools)에 한 벌만 있어요. 명령은 이 폴더에서 쳐요.
-
-```bash
-bash tools/demo.sh
-python3 tools/gen.py slides
-node ../tools/check.js slides shots
-node ../tools/boxcheck.js slides
-node ../tools/build_player.js slides python-errors-files-slides.html
-node ../tools/export.js slides python-errors-files-slides.pdf
-```
+검사, HTML, PDF를 만드는 공용 도구는 맨 위 [tools/](../tools)의 `check.js`, `boxcheck.js`, `build_player.js`, `export.js`예요. 이 폴더에서 `node ../tools/build_player.js slides python-errors-files-slides.html`처럼 쳐요. 실습 칸은 `python3 tools/practice.py`가 맞는 답을 실행해 `practice.json`에 적어요.
 
 </details>
 

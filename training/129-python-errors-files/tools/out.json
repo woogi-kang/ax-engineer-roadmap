@@ -119,10 +119,41 @@
    {
     "cmd": "uv run main.py",
     "out": [
-     "2 잔 접수",
+     "10000 원",
      "진동벨을 드려요",
      "다시 적어 주세요: 두 잔",
-     "진동벨을 드려요"
+     "진동벨을 드려요",
+     "진동벨을 드려요",
+     "Traceback (most recent call last):",
+     "  File \"/Users/haneul/cafe-orders/main.py\", line 15, in <module>",
+     "    take(\"모카\", \"1\")",
+     "    ~~~~^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-orders/main.py\", line 6, in take",
+     "    print(menu[name] * int(q), \"원\")",
+     "          ~~~~^^^^^^",
+     "KeyError: '모카'"
+    ]
+   }
+  ],
+  "files": {}
+ },
+ "t-finally-off": {
+  "runs": [
+   {
+    "cmd": "uv run main.py",
+    "out": [
+     "10000 원",
+     "진동벨을 드려요",
+     "다시 적어 주세요: 두 잔",
+     "진동벨을 드려요",
+     "Traceback (most recent call last):",
+     "  File \"/Users/haneul/cafe-orders/main.py\", line 14, in <module>",
+     "    take(\"모카\", \"1\")",
+     "    ~~~~^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-orders/main.py\", line 6, in take",
+     "    print(menu[name] * int(q), \"원\")",
+     "          ~~~~^^^^^^",
+     "KeyError: '모카'"
     ]
    }
   ],
