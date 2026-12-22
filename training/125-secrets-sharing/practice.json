@@ -135,7 +135,7 @@
   },
   {
    "id": "push-block-1",
-   "page": 11,
+   "page": 12,
    "title": "토큰 모양의 값은 GitHub가 push를 막아요",
    "part": "3. GitHub push protection",
    "steps": [
@@ -171,7 +171,7 @@
   },
   {
    "id": "push-limit-1",
-   "page": 12,
+   "page": 13,
    "title": "push protection이 모든 비밀을 잡지는 않아요",
    "part": "3. GitHub push protection",
    "steps": [
@@ -193,7 +193,7 @@
   },
   {
    "id": "untrack-1",
-   "page": 16,
+   "page": 17,
    "title": "이제 .env.local을 git 기록 대상에서 빼요",
    "part": "4. 새어 나갔을 때",
    "steps": [
@@ -254,8 +254,8 @@
   },
   {
    "id": "lee-pull-1",
-   "page": 17,
-   "title": "팀원이 pull하면 그 사람의 .env.local도 지워져요",
+   "page": 18,
+   "title": "팀원은 pull한 뒤 .env.local을 새로 만들어요",
    "part": "4. 새어 나갔을 때",
    "steps": [
     {
@@ -293,8 +293,8 @@
   },
   {
    "id": "lee-pull-2",
-   "page": 17,
-   "title": "팀원이 pull하면 그 사람의 .env.local도 지워져요",
+   "page": 18,
+   "title": "팀원은 pull한 뒤 .env.local을 새로 만들어요",
    "part": "4. 새어 나갔을 때",
    "steps": [
     {
@@ -312,7 +312,7 @@
   },
   {
    "id": "history-1",
-   "page": 18,
+   "page": 19,
    "title": "지난 커밋에는 옛 비밀번호가 그대로 있어요",
    "part": "4. 새어 나갔을 때",
    "steps": [

@@ -56,12 +56,9 @@ who lee; git clone -q $URL 2>/dev/null; cd cafe-app
 r ls -a
 r cat .env.local
 
-step "rotate: 새 비밀번호를 .env.local에 (kim)"
-who kim
-printf 'MENU_API_URL=http://localhost:8000\nNEXT_PUBLIC_SHOP_PHONE=02-123-4567\nDATABASE_URL=%s\n' "$NEW" > .env.local
-r git status --short
-
+# the password itself is already changed in Supabase, and the new one is only in the vault and Vercel
 step "untrack: 기록 대상에서 빼고 .gitignore"
+who kim
 r git rm --cached .env.local
 printf '.env*\n!.env.example\n' > .gitignore
 printf '# 우리 카페 앱에 필요한 환경 변수 이름이에요. 값은 팀 볼트에서 받아요.\nMENU_API_URL=http://localhost:8000\nNEXT_PUBLIC_SHOP_PHONE=02-123-4567\nDATABASE_URL=postgresql://postgres.[PROJECT-REF]:[YOUR-PASSWORD]@[POOLER-HOST]:6543/postgres\n' > .env.example
@@ -71,6 +68,10 @@ t; r git add .gitignore .env.example
 r git commit -m '"chore: .env.local을 기록에서 빼고 .env.example 추가"'
 r git push origin main
 r ls -a
+
+step "rotate: 새 비밀번호는 기록에서 뺀 뒤에 .env.local에 (kim)"
+printf 'MENU_API_URL=http://localhost:8000\nNEXT_PUBLIC_SHOP_PHONE=02-123-4567\nDATABASE_URL=%s\n' "$NEW" > .env.local
+r git status --short
 
 step "history: 지난 커밋에는 옛 값이 남아요"
 r git log --oneline -- .env.local
