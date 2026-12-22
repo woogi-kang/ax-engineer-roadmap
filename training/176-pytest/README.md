@@ -302,7 +302,7 @@ git add report.py
 uv run pytest -q && git commit -m "docs: report.py에 주석 추가"
 ```
 
-`9 passed`가 나온 다음 커밋이 만들어져요. 실패할 때 정말 멈추는지 궁금하면 `report.py`의 `>=`를 `>`로 바꾸고 같은 명령을 쳐요. `git log --oneline`에 새 커밋이 생기지 않아요. 확인했으면 되돌려요.
+`9 passed`가 나온 다음 커밋이 만들어져요. 실패할 때 정말 멈추는지 궁금하면 `report.py`의 `>=`를 `>`로 바꾸고 같은 명령을 쳐요. `git log --oneline`에 새 커밋이 생기지 않아요. 확인했으면 `>=`로 되돌리고 `git add report.py`를 다시 쳐요. 틀린 줄이 대기실에 남아 있어서예요.
 
 ### 11. 테스트부터 써 보기
 
