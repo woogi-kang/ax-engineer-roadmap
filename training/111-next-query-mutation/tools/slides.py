@@ -59,7 +59,7 @@ rows = trunc([("cmd", PC[0][2:]), ("out", PC[1])], 1728, 20)
 tp, tph, tpl = term(96, 196 + bw.h + 30, 1728, rows, 20, "터미널", rise(3))
 o.append(tp)
 o.append(underline(3, 96 + 24 + tw("$ ", 20) + tw("curl -X ", 20), 96 + 24 + tw("$ ", 20) + tw("curl -X PATCH", 20), tpl(0) + 16, WRITE, 4))
-W("why", o, "17강에서 만든 주문 현황 화면이에요. useQuery가 5초마다 주문을 다시 받아서 보여 주지만, 보기만 해요. 주문을 다 만들었다고 표시하려면 14강에서 만든 PATCH /api/orders/1을 curl로 쳐야 해요. 주문 하나에 명령 한 줄이에요. 손님이 몰리는 시간에 터미널을 붙잡고 있을 수는 없어요. 그래서 가게 쪽 화면에 완료로 바꾸기 버튼을 만들어요." + SHOT + TERM)
+W("why", o, "17강에서 만든 주문 현황 화면이에요. 실습처럼 orders.json을 비우고 주문 세 개를 새로 넣어서 번호가 1, 2, 3이에요. useQuery가 5초마다 주문을 다시 받아서 보여 주지만, 보기만 해요. 주문을 다 만들었다고 표시하려면 14강에서 만든 PATCH /api/orders/1을 curl로 쳐야 해요. 주문 하나에 명령 한 줄이에요. 손님이 몰리는 시간에 터미널을 붙잡고 있을 수는 없어요. 그래서 가게 쪽 화면에 완료로 바꾸기 버튼을 만들어요." + SHOT + TERM)
 
 o = [sec("why2")] + head(P1, "버튼에서 PATCH만 부르면, 서버는 완료인데 화면은 준비 중이에요")
 PL = F("plain:components/OrderAdmin.tsx")

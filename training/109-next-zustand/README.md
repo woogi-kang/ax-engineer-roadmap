@@ -187,7 +187,7 @@ export const useCartStore = create<CartStore>()(
 
 ### 5. 요청마다 store 만들기 (5파트)
 
-먼저 `create`로 만든 store가 서버에서 어떻게 쓰이는지 실험해요. store 파일 맨 위에 `console.log("cart store를 만들어요");`를 넣고, 서버에서 store를 읽고 쓰는 실험용 [components/ServerPeek.tsx](./tools/variants/leak/ServerPeek.tsx)를 만들어요. `app/menu/page.tsx`에서는 `const { q, sort, add } = await searchParams;`로 받고 `<MenuFilter />` 아래에 `<ServerPeek add={add === "1"} />`를 둬요. 주소에 `?add=1`이 있으면 모카 한 잔을 담아요. `npm run build`와 `npm start`로 띄운 뒤 바다, 하늘(`/menu?add=1`), 바다 순서로 열면 터미널에 이렇게 찍혀요.
+먼저 `create`로 만든 store가 서버에서 어떻게 쓰이는지 실험해요. `QtyButton`과 `CartCount`의 `console.log`는 터미널에도 찍히니 지우고 시작해요. store 파일 맨 위에 `console.log("cart store를 만들어요");`를 넣고, 서버에서 store를 읽고 쓰는 실험용 [components/ServerPeek.tsx](./tools/variants/leak/ServerPeek.tsx)를 만들어요. `app/menu/page.tsx`에서는 `const { q, sort, add } = await searchParams;`로 받고 `<MenuFilter />` 아래에 `<ServerPeek add={add === "1"} />`를 둬요. 주소에 `?add=1`이 있으면 모카 한 잔을 담아요. `npm run build`와 `npm start`로 띄운 뒤 바다, 하늘(`/menu?add=1`), 바다 순서로 열면 터미널에 이렇게 찍혀요.
 
 ```
 cart store를 만들어요

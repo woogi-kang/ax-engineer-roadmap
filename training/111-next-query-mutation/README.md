@@ -74,9 +74,11 @@
 
 ## 실습
 
-먼저 주문을 세 개 넣어요. 14강의 `POST /api/orders`예요. 라떼는 품절이라 모카와 녹차를 골랐어요.
+17강에서 넣은 주문을 지우고 주문 세 개를 새로 넣어요. 지워야 번호가 1번부터 시작해요. 14강의 `POST /api/orders`예요. 라떼는 품절이라 모카와 녹차를 골랐어요.
 
 ```bash
+cd ~/next-cafe
+echo "[]" > data/orders.json
 curl -X POST http://localhost:3000/api/orders -H "Content-Type: application/json" -d '{"customer":"하늘","items":[{"menuId":1,"qty":2}]}'
 curl -X POST http://localhost:3000/api/orders -H "Content-Type: application/json" -d '{"customer":"바다","items":[{"menuId":3,"qty":1},{"menuId":4,"qty":1}]}'
 curl -X POST http://localhost:3000/api/orders -H "Content-Type: application/json" -d '{"customer":"구름","items":[{"menuId":1,"qty":1}]}'
@@ -298,7 +300,7 @@ PATCH가 성공한 다음 `invalidateQueries`가 같은 키를 다시 받아서 
   },
 ```
 
-주문을 다시 "준비 중"으로 돌려 두고 1번을 눌러요. PATCH 응답은 29ms, 다시 받기 GET의 응답은 44ms에 왔어요. 돌려주는 값이 없으니 `useMutation`은 PATCH만 기다리고 34ms에 `isPending`을 false로 바꿔요. 다시 받기 GET은 아직 오는 중이라 목록은 "준비 중"이고, 버튼이 16ms 동안 "완료로 바꾸기"로 돌아와요(세 번 돌려 16ms, 23ms, 20ms). 그 틈에 또 누를 수도 있어요. 서버가 느리면 틈도 길어져요. 다시 받기 GET을 일부러 1.5초 늦추고 누른 지 0.5초 뒤에 보면, 감싼 모양은 1번 버튼이 "완료로 바꾸기"로 돌아와 있고, 돌려주는 모양은 계속 "바꾸는 중"이에요. 확인했으면 중괄호 없는 모양으로 되돌려요.
+터미널에서 `curl -X PATCH http://localhost:3000/api/orders/1 -H "Content-Type: application/json" -d '{"status":"준비 중"}'`을 쳐서 1번을 "준비 중"으로 돌려요. 화면을 새로고침하고 1번을 눌러요. PATCH 응답은 29ms, 다시 받기 GET의 응답은 44ms에 왔어요. 돌려주는 값이 없으니 `useMutation`은 PATCH만 기다리고 34ms에 `isPending`을 false로 바꿔요. 다시 받기 GET은 아직 오는 중이라 목록은 "준비 중"이고, 버튼이 16ms 동안 "완료로 바꾸기"로 돌아와요(세 번 돌려 16ms, 23ms, 20ms). 그 틈에 또 누를 수도 있어요. 서버가 느리면 틈도 길어져요. 다시 받기 GET을 일부러 1.5초 늦추고 누른 지 0.5초 뒤에 보면, 감싼 모양은 1번 버튼이 "완료로 바꾸기"로 돌아와 있고, 돌려주는 모양은 계속 "바꾸는 중"이에요. 확인했으면 중괄호 없는 모양으로 되돌려요.
 
 **한 가지 바꿔 보기 2**: 1번을 누르고 끝나기 전에 2번을 누르면, 1번 버튼이 "완료로 바꾸기"로 돌아와 또 눌려요. 세 줄이 `mutation` 하나를 같이 써서 `variables`에는 마지막에 누른 2만 남기 때문이에요. 주문 한 줄을 컴포넌트로 나누면 줄마다 `mutation`이 따로 생겨요.
 
