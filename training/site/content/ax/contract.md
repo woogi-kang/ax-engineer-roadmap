@@ -234,10 +234,9 @@ python3 01-discovery/solution/run_discovery.py "반품 배송비가 얼마예요
 
 ### 실행 및 검증 명령어
 
-규칙을 고치는 동안에는 Golden 시험만 돌려요. Holdout 문의는 아직 열어 보지 않아요.
+규칙을 고치는 동안에는 Golden 시험만 돌려요. Holdout 문의는 아직 열어 보지 않아요. 4절에서 쓰던 `labs` 폴더에서 이어서 쳐요.
 
 ```bash
-cd labs
 AX_LAB_TARGET=starter pytest 01-discovery/tests -k golden
 ```
 

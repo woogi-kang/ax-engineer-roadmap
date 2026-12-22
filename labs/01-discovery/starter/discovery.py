@@ -159,10 +159,11 @@ def validate_execution_contract(contract: ExecutionContract) -> ContractValidati
     """Validate an AX Execution Contract before any engineering begins.
 
     TODO:
-    Reject if:
-    - task_name, owner, success_metric, metric_denominator, data_boundary, or rollback_plan is blank.
-    - in_scope_actions or out_of_scope_actions is empty.
-    - in_scope_actions and out_of_scope_actions share any overlapping action.
-    - max_false_auto_rate is outside [0.0, 0.05].
+    Reject if (start each error string with the name in quotes, the tests look for it):
+    - task_name, owner, success_metric, metric_denominator, data_boundary, or rollback_plan is
+      blank: "missing_" plus the field name, e.g. "missing_owner".
+    - in_scope_actions or out_of_scope_actions is empty: "missing_in_scope", "missing_out_of_scope".
+    - in_scope_actions and out_of_scope_actions share any overlapping action: "scope_overlap".
+    - max_false_auto_rate is outside [0.0, 0.05]: "invalid_max_false_auto_rate".
     """
     raise NotImplementedError("Lab 01 starter TODO: implement validate_execution_contract()")

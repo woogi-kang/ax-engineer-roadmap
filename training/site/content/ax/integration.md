@@ -230,7 +230,7 @@ caller=personal-kim on_behalf=* tool=list_returns target=O-17 ALLOW (personal_ke
 
 1. 위 다섯 위치마다 ‘지금 믿는 값’, ‘그 값을 넣는 쪽’, ‘바꿀 위치’를 한 줄씩 적어요.
 2. 확인 결과를 저장하면 회수한 뒤 몇 건이 통과하는지 코드로 세어 봐요. 회수 직전에 확인 결과를 저장했고 그 뒤로 분당 2건씩 호출한다고 두고, 저장 시간 0분·5분·15분의 건수를 4절 표와 맞춰요. 저장소에는 이 시나리오용 테스트가 없어요.
-3. 원본 `labs/07-agents-and-mcp/tests/`의 9개 테스트는 지금 `caller_customer_id` 시그니처를 기준으로 써 있어요. 시그니처를 바꾸면 이 테스트도 함께 고쳐야 해요. 바꾸기 전과 후에 `cd labs && pytest 07-agents-and-mcp/tests`를 실행해 기존 동작이 유지되는지 확인해요.
+3. 원본 `labs/07-agents-and-mcp/tests/`의 9개 테스트는 지금 `caller_customer_id` 시그니처를 기준으로 써 있어요. 시그니처를 바꾸면 이 테스트도 함께 고쳐야 해요. 바꾸기 전과 후에 `labs` 폴더에서 `pytest 07-agents-and-mcp/tests`를 실행해 기존 동작이 유지되는지 확인해요.
 
 <details>
 <summary>2번 풀이 확인하기</summary>
