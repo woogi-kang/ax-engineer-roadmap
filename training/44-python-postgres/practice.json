@@ -6,8 +6,8 @@
   {
    "id": "psql-auto",
    "page": 22,
-   "title": "psycopg가 SQL을 보내고 결과 줄을 파이썬 값으로 바꿔 줘요",
-   "part": "들어가기",
+   "title": "psql은 UPDATE 한 줄마다 바로 저장해요",
+   "part": "4 · 저장되는 순간",
    "steps": [
     {
      "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
@@ -31,8 +31,8 @@
   {
    "id": "e-nopq",
    "page": 24,
-   "title": "가장 작은 예제: 접속하고, 묻고, 받아요",
-   "part": "들어가기",
+   "title": "[binary]를 빼고 설치하면 libpq를 못 찾아요",
+   "part": "5 · 비교와 오류",
    "steps": [
     {
      "cmd": "uv run main.py",
@@ -63,8 +63,8 @@
   {
    "id": "e-closed",
    "page": 8,
-   "title": "가장 작은 예제: 접속하고, 묻고, 받아요",
-   "part": "들어가기",
+   "title": "with 블록 안에서만 연결이 열려 있어요",
+   "part": "1 · 준비하고 접속하기",
    "steps": [
     {
      "cmd": "uv run main.py",
@@ -85,8 +85,8 @@
   {
    "id": "receipt",
    "page": 31,
-   "title": "가장 작은 예제: 접속하고, 묻고, 받아요",
-   "part": "들어가기",
+   "title": "실제 상황 3 · 회원 한 명의 11월 신청 내역을 영수증처럼 찍어요",
+   "part": "6 · 실제 상황",
    "steps": [
     {
      "cmd": "uv run main.py",
@@ -138,8 +138,8 @@
   {
    "id": "e-nomod",
    "page": 24,
-   "title": "with 블록 안에서만 연결이 열려 있어요",
-   "part": "1 · 준비하고 접속하기",
+   "title": "uv add를 안 하면 psycopg를 못 찾아요",
+   "part": "5 · 비교와 오류",
    "steps": [
     {
      "cmd": "uv run main.py",
@@ -158,8 +158,8 @@
   {
    "id": "hello",
    "page": 5,
-   "title": "with 블록 안에서만 연결이 열려 있어요",
-   "part": "1 · 준비하고 접속하기",
+   "title": "가장 작은 예제: 접속하고, 묻고, 받아요",
+   "part": "들어가기",
    "steps": [
     {
      "cmd": "uv run main.py",
@@ -173,8 +173,8 @@
   {
    "id": "fetchall",
    "page": 9,
-   "title": "with 블록 안에서만 연결이 열려 있어요",
-   "part": "1 · 준비하고 접속하기",
+   "title": "fetchall: 줄 하나가 튜플 하나, 모두 모아 리스트예요",
+   "part": "2 · 결과 꺼내기",
    "steps": [
     {
      "cmd": "uv run main.py",
@@ -193,8 +193,8 @@
   {
    "id": "fetchone",
    "page": 11,
-   "title": "with 블록 안에서만 연결이 열려 있어요",
-   "part": "1 · 준비하고 접속하기",
+   "title": "fetchone은 첫 줄 하나, 줄이 없으면 None이에요",
+   "part": "2 · 결과 꺼내기",
    "steps": [
     {
      "cmd": "uv run main.py",
@@ -210,8 +210,8 @@
   {
    "id": "dictrow",
    "page": 12,
-   "title": "with 블록 안에서만 연결이 열려 있어요",
-   "part": "1 · 준비하고 접속하기",
+   "title": "dict_row를 붙이면 열 이름으로 꺼내요",
+   "part": "2 · 결과 꺼내기",
    "steps": [
     {
      "cmd": "uv run main.py",
@@ -228,8 +228,8 @@
   {
    "id": "list",
    "page": 13,
-   "title": "with 블록 안에서만 연결이 열려 있어요",
-   "part": "1 · 준비하고 접속하기",
+   "title": "강좌 목록을 표처럼 찍어요",
+   "part": "2 · 결과 꺼내기",
    "steps": [
     {
      "cmd": "uv run main.py",
@@ -256,8 +256,8 @@
   {
    "id": "param",
    "page": 14,
-   "title": "with 블록 안에서만 연결이 열려 있어요",
-   "part": "1 · 준비하고 접속하기",
+   "title": "바뀌는 값 자리에 %s를 적고, 값은 따로 넘겨요",
+   "part": "3 · %s로 값 넣기",
    "steps": [
     {
      "cmd": "uv run main.py",
@@ -277,8 +277,8 @@
   {
    "id": "param2",
    "page": 15,
-   "title": "with 블록 안에서만 연결이 열려 있어요",
-   "part": "1 · 준비하고 접속하기",
+   "title": "%s가 여러 개면 튜플에 적은 순서대로 들어가요",
+   "part": "3 · %s로 값 넣기",
    "steps": [
     {
      "cmd": "uv run main.py",
@@ -295,8 +295,8 @@
   {
    "id": "inject-bad",
    "page": 16,
-   "title": "with 블록 안에서만 연결이 열려 있어요",
-   "part": "1 · 준비하고 접속하기",
+   "title": "값을 f-string으로 붙이면 40명이 다 나와요",
+   "part": "3 · %s로 값 넣기",
    "steps": [
     {
      "cmd": "uv run main.py",
@@ -311,8 +311,8 @@
   {
    "id": "inject-ok",
    "page": 16,
-   "title": "with 블록 안에서만 연결이 열려 있어요",
-   "part": "1 · 준비하고 접속하기",
+   "title": "값을 %s로 넘기면 0명이 나와요",
+   "part": "3 · %s로 값 넣기",
    "steps": [
     {
      "cmd": "uv run main.py",
@@ -327,8 +327,8 @@
   {
    "id": "seats",
    "page": 29,
-   "title": "with 블록 안에서만 연결이 열려 있어요",
-   "part": "1 · 준비하고 접속하기",
+   "title": "실제 상황 1 · 11월에 강좌마다 남은 자리를 보여 줘요",
+   "part": "6 · 실제 상황",
    "steps": [
     {
      "cmd": "uv run main.py",
@@ -356,8 +356,8 @@
   {
    "id": "e-port",
    "page": 25,
-   "title": "with 블록 안에서만 연결이 열려 있어요",
-   "part": "1 · 준비하고 접속하기",
+   "title": "포트를 5433으로 적으면 연결이 안 돼요",
+   "part": "5 · 비교와 오류",
    "steps": [
     {
      "cmd": "uv run main.py",
@@ -378,8 +378,8 @@
   {
    "id": "e-pw",
    "page": 25,
-   "title": "with 블록 안에서만 연결이 열려 있어요",
-   "part": "1 · 준비하고 접속하기",
+   "title": "비밀번호가 틀리면 접속이 막혀요",
+   "part": "5 · 비교와 오류",
    "steps": [
     {
      "cmd": "uv run main.py",
@@ -399,8 +399,8 @@
   {
    "id": "e-fetch",
    "page": 26,
-   "title": "with 블록 안에서만 연결이 열려 있어요",
-   "part": "1 · 준비하고 접속하기",
+   "title": "fetchone에 괄호를 빼면 값 대신 메서드가 찍혀요",
+   "part": "5 · 비교와 오류",
    "steps": [
     {
      "cmd": "uv run main.py",
@@ -414,8 +414,8 @@
   {
    "id": "e-tuple",
    "page": 27,
-   "title": "with 블록 안에서만 연결이 열려 있어요",
-   "part": "1 · 준비하고 접속하기",
+   "title": "쉼표가 빠진 (값)은 튜플이 아니라 글자예요",
+   "part": "5 · 비교와 오류",
    "steps": [
     {
      "cmd": "uv run main.py",
@@ -468,8 +468,8 @@
   {
    "id": "e-tuple-ok",
    "page": 27,
-   "title": "with 블록 안에서만 연결이 열려 있어요",
-   "part": "1 · 준비하고 접속하기",
+   "title": "쉼표를 붙인 (값,)은 제대로 넘어가요",
+   "part": "5 · 비교와 오류",
    "steps": [
     {
      "cmd": "uv run main.py",
@@ -483,8 +483,8 @@
   {
    "id": "e-quote",
    "page": 27,
-   "title": "with 블록 안에서만 연결이 열려 있어요",
-   "part": "1 · 준비하고 접속하기",
+   "title": "%s에 따옴표를 붙이면 값이 들어갈 자리를 못 찾아요",
+   "part": "5 · 비교와 오류",
    "steps": [
     {
      "cmd": "uv run main.py",
@@ -504,8 +504,8 @@
   {
    "id": "e-col",
    "page": 28,
-   "title": "with 블록 안에서만 연결이 열려 있어요",
-   "part": "1 · 준비하고 접속하기",
+   "title": "SQL의 열 이름이 표와 다르면 HINT가 맞는 이름을 알려 줘요",
+   "part": "5 · 비교와 오류",
    "steps": [
     {
      "cmd": "uv run main.py",
@@ -531,8 +531,8 @@
   {
    "id": "enroll",
    "page": 19,
-   "title": "psql과 파이썬은 같은 SQL을 다른 손으로 보내요",
-   "part": "5 · 비교와 오류",
+   "title": "실행하면 psql에서도 188번 줄이 보여요",
+   "part": "4 · 저장되는 순간",
    "steps": [
     {
      "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
@@ -567,8 +567,8 @@
   {
    "id": "why",
    "page": 3,
-   "title": "psql과 파이썬은 같은 SQL을 다른 손으로 보내요",
-   "part": "5 · 비교와 오류",
+   "title": "psql 화면은 사람이 읽고, 프로그램은 값을 받아 써야 해요",
+   "part": "들어가기",
    "steps": [
     {
      "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
@@ -587,8 +587,8 @@
   {
    "id": "rollback",
    "page": 21,
-   "title": "설치 오류 두 가지: uv add를 안 했거나 [binary]를 뺐어요",
-   "part": "5 · 비교와 오류",
+   "title": "두 번째 신청에서 멈추면 첫 번째 신청도 저장되지 않아요",
+   "part": "4 · 저장되는 순간",
    "steps": [
     {
      "cmd": "uv run main.py",
@@ -620,8 +620,8 @@
   {
    "id": "dup",
    "page": 30,
-   "title": "설치 오류 두 가지: uv add를 안 했거나 [binary]를 뺐어요",
-   "part": "5 · 비교와 오류",
+   "title": "실제 상황 2 · 없는 강좌와 이미 한 신청을 먼저 막아요",
+   "part": "6 · 실제 상황",
    "steps": [
     {
      "cmd": "uv run main.py",
@@ -648,8 +648,8 @@
   {
    "id": "nocommit",
    "page": 22,
-   "title": "설치 오류 두 가지: uv add를 안 했거나 [binary]를 뺐어요",
-   "part": "5 · 비교와 오류",
+   "title": "commit()을 빼면 저장되지 않고, 넣으면 저장돼요",
+   "part": "4 · 저장되는 순간",
    "steps": [
     {
      "cmd": "uv run main.py",
@@ -690,7 +690,7 @@
   {
    "id": "e-stopped",
    "page": 25,
-   "title": "설치 오류 두 가지: uv add를 안 했거나 [binary]를 뺐어요",
+   "title": "my-pg를 꺼 두면 연결이 안 돼요",
    "part": "5 · 비교와 오류",
    "steps": [
     {

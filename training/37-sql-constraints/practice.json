@@ -100,7 +100,7 @@
     "(2 rows)"
    ],
    "page": 7,
-   "title": "NOT NULL을 붙인 열은 비워 둘 수 없어요",
+   "title": "DEFAULT는 값을 안 적은 칸을 채워 줘요",
    "part": "1. 빈칸과 기본값",
    "diff": "now()는 실행한 그 순간의 시각이라 수업 화면과 달라요."
   },
@@ -124,8 +124,8 @@
     "INSERT 0 1"
    ],
    "page": 9,
-   "title": "NOT NULL을 붙인 열은 비워 둘 수 없어요",
-   "part": "1. 빈칸과 기본값"
+   "title": "UNIQUE를 붙인 열에는 같은 값이 두 번 못 들어가요",
+   "part": "2. 겹침과 범위"
   },
   {
    "id": "ck",
@@ -176,7 +176,7 @@
     "INSERT 0 1"
    ],
    "page": 11,
-   "title": "CHECK는 괄호 안 조건이 맞는 값만 받아요",
+   "title": "CONSTRAINT 이름을 붙이면 오류에 내 이름이 나와요",
    "part": "2. 겹침과 범위"
   },
   {
@@ -222,7 +222,7 @@
     "(2 rows)"
    ],
    "page": 14,
-   "title": "PRIMARY KEY는 NOT NULL과 UNIQUE를 합친 규칙이에요",
+   "title": "SERIAL은 번호를 1, 2, 3 차례로 채워 줘요",
    "part": "3. 기본 키와 자동 번호"
   },
   {
@@ -520,7 +520,7 @@
     "(1 row)"
    ],
    "page": 23,
-   "title": "만들 때는 부모부터, 지울 때는 자식부터예요",
+   "title": "ON DELETE CASCADE를 붙이면 자식 행도 같이 지워져요",
    "part": "4. 표끼리 잇기"
   },
   {
@@ -547,7 +547,7 @@
     "DETAIL:  Key (id)=(1) is referenced from table \"orders\"."
    ],
    "page": 24,
-   "title": "만들 때는 부모부터, 지울 때는 자식부터예요",
+   "title": "RESTRICT는 자식 행이 있으면 부모를 못 지우게 해요",
    "part": "4. 표끼리 잇기"
   },
   {
@@ -578,7 +578,7 @@
     "(1 row)"
    ],
    "page": 24,
-   "title": "만들 때는 부모부터, 지울 때는 자식부터예요",
+   "title": "SET NULL은 부모를 지우면 자식의 번호를 비워요",
    "part": "4. 표끼리 잇기"
   },
   {
@@ -609,8 +609,8 @@
     "ALTER TABLE"
    ],
    "page": 28,
-   "title": "TRUNCATE로 비우고 RESTART IDENTITY로 번호를 1부터 세요",
-   "part": "4. 표끼리 잇기"
+   "title": "ALTER TABLE ... ADD CONSTRAINT로 만든 표에 규칙을 더해요",
+   "part": "5. 나중에 규칙 바꾸기"
   },
   {
    "id": "al-col-pre",
@@ -724,7 +724,7 @@
     "INSERT 0 1"
    ],
    "page": 33,
-   "title": "NULL은 UNIQUE, CHECK, DEFAULT를 그냥 지나가요",
+   "title": "비면 안 되는 열에는 NOT NULL을 같이 붙여요",
    "part": "6. 오류와 실제 상황"
   },
   {
@@ -754,7 +754,7 @@
     "CREATE TABLE"
    ],
    "page": 35,
-   "title": "NULL은 UNIQUE, CHECK, DEFAULT를 그냥 지나가요",
+   "title": "규칙을 붙여 member, product, cart_item을 만들어요",
    "part": "6. 오류와 실제 상황"
   },
   {
@@ -921,7 +921,7 @@
     "(0 rows)"
    ],
    "page": 27,
-   "title": "TRUNCATE로 비우고 RESTART IDENTITY로 번호를 1부터 세요",
+   "title": "이어진 표를 혼자 비우면 막히고, 같이 적으면 비워져요",
    "part": "4. 표끼리 잇기"
   },
   {

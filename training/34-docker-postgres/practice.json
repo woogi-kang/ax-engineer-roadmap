@@ -103,8 +103,8 @@
   {
    "id": "early",
    "page": 27,
-   "title": "docker exec -it로 컨테이너 안의 psql을 열어요",
-   "part": "1. PostgreSQL 컨테이너 켜기",
+   "title": "켜자마자 들어가면 아직 준비 중이라 접속이 안 돼요",
+   "part": "5. 자주 나는 오류",
    "steps": [
     {
      "cmd": "docker exec -it pg psql -U postgres",
@@ -170,8 +170,8 @@
   {
    "id": "du",
    "page": 16,
-   "title": "docker exec -it로 컨테이너 안의 psql을 열어요",
-   "part": "1. PostgreSQL 컨테이너 켜기",
+   "title": "\\du로 계정과 권한을 봐요",
+   "part": "3. 계정과 접속 방법",
    "steps": [
     {
      "cmd": "docker exec -it pg psql -U postgres",
@@ -193,8 +193,8 @@
   {
    "id": "g-gone",
    "page": 21,
-   "title": "\\c shop으로 옮기면 앞의 이름이 shop=#로 바뀌어요",
-   "part": "2. 데이터베이스와 표 만들기",
+   "title": "새로 켠 pg에는 shop이 없어서 접속이 안 돼요",
+   "part": "4. 볼륨과 compose",
    "steps": [
     {
      "cmd": "docker exec -it pg psql -U postgres -d shop",
@@ -207,8 +207,8 @@
   {
    "id": "g-gone2",
    "page": 21,
-   "title": "\\c shop으로 옮기면 앞의 이름이 shop=#로 바뀌어요",
-   "part": "2. 데이터베이스와 표 만들기",
+   "title": "\\l로 봐도 shop이 목록에 없어요",
+   "part": "4. 볼륨과 compose",
    "steps": [
     {
      "cmd": "docker exec -it pg psql -U postgres",
@@ -449,8 +449,8 @@
   {
    "id": "s-db",
    "page": 11,
-   "title": "-v 없이 켠 pg를 지웠다 켜면 예전 데이터베이스가 안 보여요",
-   "part": "4. 볼륨과 compose",
+   "title": "CREATE DATABASE로 만들고 \\l로 목록을 봐요",
+   "part": "2. 데이터베이스와 표 만들기",
    "steps": [
     {
      "cmd": "docker exec -it pg psql -U postgres",
@@ -480,8 +480,8 @@
   {
    "id": "s-c",
    "page": 12,
-   "title": "-v 없이 켠 pg를 지웠다 켜면 예전 데이터베이스가 안 보여요",
-   "part": "4. 볼륨과 compose",
+   "title": "\\c shop으로 옮기면 앞의 이름이 shop=#로 바뀌어요",
+   "part": "2. 데이터베이스와 표 만들기",
    "steps": [
     {
      "cmd": "docker exec -it pg psql -U postgres",
@@ -499,8 +499,8 @@
   {
    "id": "s-table",
    "page": 13,
-   "title": "-v 없이 켠 pg를 지웠다 켜면 예전 데이터베이스가 안 보여요",
-   "part": "4. 볼륨과 compose",
+   "title": "CREATE TABLE로 표를 만들고 \\dt, \\d로 확인해요",
+   "part": "2. 데이터베이스와 표 만들기",
    "steps": [
     {
      "cmd": "docker exec -it pg psql -U postgres -d shop",
@@ -535,8 +535,8 @@
   {
    "id": "s-insert",
    "page": 14,
-   "title": "-v 없이 켠 pg를 지웠다 켜면 예전 데이터베이스가 안 보여요",
-   "part": "4. 볼륨과 compose",
+   "title": "INSERT로 행을 넣고 SELECT로 꺼내 봐요",
+   "part": "2. 데이터베이스와 표 만들기",
    "steps": [
     {
      "cmd": "docker exec -it pg psql -U postgres -d shop",
@@ -570,8 +570,8 @@
   {
    "id": "s-semi",
    "page": 29,
-   "title": "-v 없이 켠 pg를 지웠다 켜면 예전 데이터베이스가 안 보여요",
-   "part": "4. 볼륨과 compose",
+   "title": ";를 빠뜨리면 shop-#로 바뀌어 기다려요",
+   "part": "5. 자주 나는 오류",
    "steps": [
     {
      "cmd": "docker exec -it pg psql -U postgres -d shop",
@@ -595,8 +595,8 @@
   {
    "id": "s-typo",
    "page": 29,
-   "title": "-v 없이 켠 pg를 지웠다 켜면 예전 데이터베이스가 안 보여요",
-   "part": "4. 볼륨과 compose",
+   "title": "이름을 틀리면 does not exist가 나와요",
+   "part": "5. 자주 나는 오류",
    "steps": [
     {
      "cmd": "docker exec -it pg psql -U postgres",
@@ -615,8 +615,8 @@
   {
    "id": "s-drop",
    "page": 15,
-   "title": "-v 없이 켠 pg를 지웠다 켜면 예전 데이터베이스가 안 보여요",
-   "part": "4. 볼륨과 compose",
+   "title": "DROP으로 지워요. 들어가 있는 데이터베이스는 못 지워요",
+   "part": "2. 데이터베이스와 표 만들기",
    "steps": [
     {
      "cmd": "docker exec -it pg psql -U postgres -d shop",
@@ -653,8 +653,8 @@
   {
    "id": "u-app",
    "page": 16,
-   "title": "-v 없이 켠 pg를 지웠다 켜면 예전 데이터베이스가 안 보여요",
-   "part": "4. 볼륨과 compose",
+   "title": "CREATE USER로 app 계정을 만들고 \\du로 봐요",
+   "part": "3. 계정과 접속 방법",
    "steps": [
     {
      "cmd": "docker exec -it pg psql -U postgres",
@@ -718,8 +718,8 @@
   {
    "id": "logs",
    "page": 8,
-   "title": "-v pg-data:/var/lib/postgresql을 붙이면 지웠다 켜도 남아요",
-   "part": "4. 볼륨과 compose",
+   "title": "logs에 ready to accept connections가 두 번 나오면 준비 끝이에요",
+   "part": "1. PostgreSQL 컨테이너 켜기",
    "steps": [
     {
      "cmd": "docker logs pg",
@@ -982,8 +982,8 @@
   {
    "id": "ps",
    "page": 6,
-   "title": "비밀번호 -e를 빠뜨리면 켜지자마자 꺼져요",
-   "part": "5. 자주 나는 오류",
+   "title": "docker ps로 켜졌는지 봐요",
+   "part": "1. PostgreSQL 컨테이너 켜기",
    "steps": [
     {
      "cmd": "docker ps",
@@ -1062,8 +1062,8 @@
   {
    "id": "g-rerun",
    "page": 21,
-   "title": "켜자마자 들어가면 아직 준비 중이라 접속이 안 돼요",
-   "part": "5. 자주 나는 오류",
+   "title": "지운 뒤 볼륨 없이 새로 켜요",
+   "part": "4. 볼륨과 compose",
    "steps": [
     {
      "cmd": "docker run -d --name pg -e POSTGRES_PASSWORD=cafe1234 -p 5432:5432 postgres:18",
@@ -1165,8 +1165,8 @@
   {
    "id": "c-up",
    "page": 25,
-   "title": "compose down 하고 다음 날 up 해도 어제 주문이 남아 있어요",
-   "part": "6. 실제 상황 예제",
+   "title": "docker compose up -d로 켜요",
+   "part": "4. 볼륨과 compose",
    "steps": [
     {
      "cmd": "docker compose up -d",
@@ -1368,8 +1368,8 @@
   {
    "id": "g-make",
    "page": 21,
-   "title": "5강 MySQL과 컨테이너 쪽에서 다른 점이에요",
-   "part": "정리",
+   "title": "볼륨 없이 켠 pg에 shop과 주문 두 줄을 만들어요",
+   "part": "4. 볼륨과 compose",
    "steps": [
     {
      "cmd": "docker exec -it pg psql -U postgres",
@@ -1395,8 +1395,8 @@
   {
    "id": "e-down",
    "page": 32,
-   "title": "한 장 요약",
-   "part": "정리",
+   "title": "다 쓰면 down -v로 볼륨까지 지워요",
+   "part": "6. 실제 상황 예제",
    "steps": [
     {
      "cmd": "docker compose down -v",
@@ -1413,8 +1413,8 @@
   {
    "id": "i-up",
    "page": 33,
-   "title": "한 장 요약",
-   "part": "정리",
+   "title": "init 폴더를 붙여 처음 켜요",
+   "part": "6. 실제 상황 예제",
    "steps": [
     {
      "cmd": "docker compose up -d",
@@ -1431,8 +1431,8 @@
   {
    "id": "i-down",
    "page": 33,
-   "title": "한 장 요약",
-   "part": "정리",
+   "title": "down -v로 볼륨까지 지워야 init이 다시 돌아요",
+   "part": "6. 실제 상황 예제",
    "steps": [
     {
      "cmd": "docker compose down -v",

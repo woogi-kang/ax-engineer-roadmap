@@ -76,7 +76,7 @@
     "(9 rows)"
    ],
    "page": 6,
-   "title": "SELECT 결과를 보고 INSERT에 손으로 옮겨 적으면 느리고 틀려요",
+   "title": "INSERT 뒤에 VALUES 대신 SELECT를 붙이면 고른 줄이 다 들어가요",
    "part": "들어가기"
   },
   {
@@ -147,7 +147,7 @@
     "HINT:  You will need to rewrite or cast the expression."
    ],
    "page": 10,
-   "title": "VALUES 열 줄이 SELECT 세 줄로 줄어요",
+   "title": "UNION으로 합친 날짜 글자는 text가 돼서 DATE 열에 못 들어가요",
    "part": "1. 다른 표에서 골라 넣기"
   },
   {

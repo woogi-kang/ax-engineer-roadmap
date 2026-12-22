@@ -6,8 +6,8 @@
   {
    "id": "daemon-off",
    "page": 33,
-   "title": "컨테이너 실행하기",
-   "part": "",
+   "title": "failed to connect to the docker API가 나오면 Docker Desktop을 켜요",
+   "part": "5 · 자주 나는 오류",
    "steps": [
     {
      "cmd": "docker ps",
@@ -216,7 +216,7 @@
   {
    "id": "restart",
    "page": 25,
-   "title": "-d로 뒤에서 켜고, --name으로 이름을 붙여요",
+   "title": "docker restart는 끄고 켜기를 한 번에 해요",
    "part": "4 · 컨테이너 켜고 끄기",
    "steps": [
     {
@@ -351,8 +351,8 @@
   {
    "id": "port",
    "page": 29,
-   "title": "Conflict. The container name이 나오면 이름이 겹친 거예요",
-   "part": "5 · 자주 나는 오류",
+   "title": "-p 8080:80은 내 컴퓨터 8080번 문을 컨테이너 80번 문에 이어요",
+   "part": "4 · 컨테이너 켜고 끄기",
    "steps": [
     {
      "cmd": "docker run -d --name web -p 8080:80 nginx",
@@ -453,8 +453,8 @@
   {
    "id": "two",
    "page": 30,
-   "title": "port is already allocated가 나오면 내 컴퓨터 문이 이미 쓰이고 있어요",
-   "part": "5 · 자주 나는 오류",
+   "title": "같은 이미지로 두 개를 켤 때는 이름과 내 컴퓨터 문을 다르게 줘요",
+   "part": "4 · 컨테이너 켜고 끄기",
    "steps": [
     {
      "cmd": "docker run -d --name web2 -p 8081:80 nginx",
@@ -619,8 +619,8 @@
   {
    "id": "logs",
    "page": 31,
-   "title": "컨테이너를 지우면 안에 쌓인 기록도 같이 사라져요",
-   "part": "6 · 실습",
+   "title": "docker logs로 컨테이너가 남긴 기록을 봐요",
+   "part": "4 · 컨테이너 켜고 끄기",
    "steps": [
     {
      "cmd": "docker logs web",

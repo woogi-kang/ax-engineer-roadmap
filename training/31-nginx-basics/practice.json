@@ -6,8 +6,8 @@
   {
    "id": "p-order0",
    "page": 18,
-   "title": "웹 서버와 리버스 프록시 (nginx)",
-   "part": "들어가기",
+   "title": "설정을 다시 읽기 전에는 /order/가 404예요",
+   "part": "2. 리버스 프록시",
    "steps": [
     {
      "cmd": "curl localhost/order/",
@@ -27,8 +27,8 @@
   {
    "id": "p-reload",
    "page": 18,
-   "title": "웹 서버와 리버스 프록시 (nginx)",
-   "part": "들어가기",
+   "title": "설정을 고치면 nginx -t로 검사하고 reload로 다시 읽혀요",
+   "part": "2. 리버스 프록시",
    "steps": [
     {
      "cmd": "curl localhost/order/",
@@ -398,7 +398,7 @@
   {
    "id": "p-closed",
    "page": 19,
-   "title": "연습용 앱 whoami는 받은 요청을 글자로 돌려줘요",
+   "title": "8001번은 밖으로 열지 않아서 연결이 안 돼요",
    "part": "2. 리버스 프록시",
    "steps": [
     {
@@ -451,7 +451,7 @@
   {
    "id": "p-curl",
    "page": 17,
-   "title": "밖으로 열린 문은 nginx의 80번 하나예요",
+   "title": "localhost는 홈페이지, localhost/menu/는 앱이 대답해요",
    "part": "2. 리버스 프록시",
    "steps": [
     {
@@ -726,7 +726,7 @@
   {
    "id": "x-local",
    "page": 22,
-   "title": "proxy_pass 끝의 / 하나로 앱이 받는 경로가 달라져요",
+   "title": "proxy_pass에 localhost를 적으면 502가 나와요",
    "part": "3. 자주 나는 오류",
    "steps": [
     {
@@ -793,8 +793,8 @@
   {
    "id": "x-port",
    "page": 25,
-   "title": "예제 2 · 이벤트 앱을 붙여도 다른 주소는 그대로예요",
-   "part": "4. 실제 상황 예제",
+   "title": "80번을 다른 프로그램이 쓰고 있으면 8080:80으로 바꿔요",
+   "part": "3. 자주 나는 오류",
    "steps": [
     {
      "cmd": "docker compose down",
@@ -853,7 +853,7 @@
   {
    "id": "r-site",
    "page": 26,
-   "title": "예제 2 · 이벤트 앱을 붙여도 다른 주소는 그대로예요",
+   "title": "예제 1 · 카페 홈페이지와 앱 둘을 주소 하나로 열어요",
    "part": "4. 실제 상황 예제",
    "steps": [
     {
@@ -980,8 +980,8 @@
   {
    "id": "x-local-log",
    "page": 22,
-   "title": "한 장 요약",
-   "part": "정리",
+   "title": "502의 까닭을 nginx 기록에서 찾아요",
+   "part": "3. 자주 나는 오류",
    "steps": [
     {
      "cmd": "docker compose logs web",
@@ -1087,8 +1087,8 @@
   {
    "id": "r-down",
    "page": 27,
-   "title": "한 장 요약",
-   "part": "정리",
+   "title": "다 쓰면 compose down으로 넷을 한 번에 지워요",
+   "part": "4. 실제 상황 예제",
    "steps": [
     {
      "cmd": "docker compose down",
