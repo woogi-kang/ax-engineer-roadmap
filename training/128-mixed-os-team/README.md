@@ -75,7 +75,9 @@ Git for Windows 설치 화면의 기본 선택 `Checkout Windows-style, commit U
 
 ### 대소문자를 가리지 않는 디스크
 
-Mac의 기본 디스크(APFS)와 Windows의 NTFS는 `Menu.tsx`와 `menu.tsx`를 같은 파일로 봐요. 그래서 git clone이 `core.ignorecase`를 `true`로 켜 두고, Finder나 탐색기에서 대소문자만 바꾸면 git은 이름이 바뀐 줄 몰라요. 배포 서버(Linux)는 대소문자를 가려서 그때 처음 `Module not found`가 나요. 대소문자를 바꿀 때는 `git mv`를 써요.
+Mac의 기본 디스크(APFS)와 Windows의 NTFS는 `Menu.tsx`와 `menu.tsx`를 같은 파일로 봐요. 그래서 git clone이 `core.ignorecase`를 `true`로 켜 두고, Finder나 탐색기에서 대소문자만 바꾸면 git은 이름이 바뀐 줄 몰라요. 내 디스크의 파일은 `menu.tsx`인데 레포에는 `Menu.tsx`로 남아요.
+
+이때 `import` 줄도 `menu`로 고치면 내 폴더에서는 이름이 맞아서 빌드돼요. 레포를 새로 받은 배포 서버와 팀원의 폴더에는 `Menu.tsx`가 오니 `Module not found`가 나요. Next.js는 `import`에 적은 이름을 디스크의 이름과 대소문자까지 비교해서, 새로 받은 Mac에서도 똑같이 멈춰요. 대소문자를 바꿀 때는 `git mv`를 써요.
 
 ### 실행 권한
 
@@ -83,63 +85,141 @@ Windows 디스크에는 실행 권한 칸이 없어서 git clone이 `core.filemo
 
 ## 실습
 
-터미널에서 한 줄씩 쳐요. `#` 뒤는 설명이라 치지 않아도 돼요. 6강의 `~/practice/team-intro`가 있다고 생각하고 적었어요. 레포를 망가뜨리고 싶지 않다면 `cd ~/practice` 뒤에 `git clone https://github.com/kim/team-intro.git eol-test`로 하나 더 받아서 해 봐요.
+6강의 `team-intro`를 새 폴더에 하나 더 받아서 해요. `내아이디`는 레포를 만든 사람의 GitHub 아이디로 바꿔요. 마지막 줄이 GitHub과의 연결을 끊어서 연습 커밋이 팀 레포에 올라가지 않아요.
+
+```bash
+cd ~/practice
+git clone https://github.com/내아이디/team-intro.git eol-test
+cd eol-test
+git remote remove origin
+```
 
 ### 1. 내 설정과 레포 상태 보기
 
+먼저 줄 끝 설정이 없는 팀원 park이 CRLF 파일을 올린 상황을 만들어요. 첫 줄과 마지막 줄은 이 폴더에서만 설정을 껐다가 되돌리는 명령이에요.
+
 ```bash
-cd ~/practice/team-intro
-git config core.autocrlf        # Windows는 true, Mac은 input이 나와야 해요
-git config core.ignorecase      # Mac과 Windows는 true
-git ls-files --eol              # i/crlf가 있으면 저장소에 CRLF가 들어간 파일이에요
-file README.md                  # with CRLF line terminators가 보이면 CRLF
+git config core.autocrlf false
+printf '# 공지\r\n- 월요일 10시에 만나요\r\n' > notice.md
+git add notice.md
+git commit -m "docs: 공지 추가"
+git config --unset core.autocrlf
 ```
 
-설정이 없거나 다르면 각자 한 번만 맞춰요.
+이제 설정과 레포 상태를 봐요.
 
 ```bash
-git config --global core.autocrlf true      # Windows
-git config --global core.autocrlf input     # Mac
+git config core.autocrlf
+git config core.ignorecase
+git ls-files --eol
+file notice.md
 ```
 
-### 2. 레포에 줄 끝 규칙 넣기 (팀에서 한 명만)
+| 명령 | 볼 것 |
+| --- | --- |
+| `git config core.autocrlf` | Windows는 `true`, Mac은 `input` |
+| `git config core.ignorecase` | Mac과 Windows 모두 `true` |
+| `git ls-files --eol` | `notice.md` 줄에 `i/crlf`. 저장소에 CRLF가 들어갔다는 뜻이에요 |
+| `file notice.md` | `with CRLF line terminators` |
+
+`core.autocrlf`가 비어 있거나 다르면 한 번만 맞춰요. Windows는 이 명령이에요.
 
 ```bash
-cd ~/practice/team-intro
-git pull origin main
+git config --global core.autocrlf true
+```
+
+Mac은 이 명령이에요.
+
+```bash
+git config --global core.autocrlf input
+```
+
+### 2. 레포에 줄 끝 규칙 넣기
+
+```bash
 printf '* text=auto eol=lf\n*.bat text eol=crlf\n*.png binary\n' > .gitattributes
 git add .gitattributes
-git add --renormalize .         # 이미 올라간 파일을 새 규칙으로 다시 add
-git status                      # 줄 끝만 바뀐 파일이 modified로 보여요
+git add --renormalize .
+git status
 git commit -m "chore: 줄 끝을 LF로 맞추기"
-git ls-files --eol              # 모든 줄이 i/lf
-git push origin main
+git ls-files --eol
 ```
 
-나머지 팀원은 `git pull origin main`만 하면 돼요. 줄 끝만 바꾼 커밋이라 다른 작업과 섞지 않고 따로 올려요.
+`git status`에는 새 `.gitattributes`와 `modified: notice.md`가 보여요. 글자는 그대로고 줄 끝만 바뀌었어요. 커밋한 뒤에는 모든 줄이 `i/lf`예요.
+
+팀 레포에는 한 명만 `~/practice/team-intro`에서 `git pull origin main`을 하고 위 명령을 친 뒤 `git push origin main`으로 올려요. 나머지 팀원은 pull만 하면 돼요. 줄 끝만 바꾼 커밋이라 다른 작업과 섞지 않아요.
 
 ### 3. 파일 이름 대소문자 바꾸기
 
-Next.js 프로젝트처럼 `components` 폴더가 있는 레포에서 해 봐요. 없으면 아무 파일로 해도 돼요.
-
 ```bash
-git mv components/Menu.tsx components/menu.tsx
-git status                      # renamed: components/Menu.tsx -> components/menu.tsx
-git ls-files components         # git이 기억하는 이름이 menu.tsx인지 확인
-git commit -m "fix: Menu.tsx 이름을 menu.tsx로 바꾸기"
-git push origin main
+mkdir components
+echo "export default function Menu() { return <p>메뉴</p>; }" > components/Menu.tsx
+git add components/Menu.tsx
+git commit -m "feat: Menu 컴포넌트 추가"
 ```
 
-> **주의** 이미 Finder나 탐색기에서 이름을 바꿨다면 원래 이름으로 돌린 뒤 `git mv`로 다시 바꿔요. `git ls-files`에 보이는 이름과 `import` 경로의 이름이 글자 하나까지 같아야 Linux에서 빌드돼요.
+Finder나 탐색기에서 `Menu.tsx`를 `menu.tsx`로 바꾸고, git이 아는 이름과 비교해요.
+
+```bash
+ls components
+git status
+git ls-files components
+```
+
+`ls`는 `menu.tsx`인데 `git status`는 `working tree clean`이고 `git ls-files`는 `components/Menu.tsx`예요. 이 레포를 새로 받으면 어떤 이름으로 오는지 봐요.
+
+```bash
+cd ~/practice
+git clone eol-test eol-test-new
+ls eol-test-new/components
+```
+
+새 폴더에는 `Menu.tsx`가 와요. 코드가 `@/components/menu`를 불러온다면 내 폴더에서는 빌드되고, 새로 받은 팀원과 배포 서버에서는 `Module not found`가 나요. Finder나 탐색기에서 이름을 `Menu.tsx`로 돌려놓고 `git mv`로 다시 바꿔요.
+
+```bash
+cd ~/practice/eol-test
+git mv components/Menu.tsx components/menu.tsx
+git status
+git ls-files components
+git commit -m "fix: Menu.tsx 이름을 menu.tsx로 바꾸기"
+```
+
+이번에는 `git status`에 `renamed`가 나오고 `git ls-files`도 `components/menu.tsx`예요.
+
+> **주의** `git ls-files`에 보이는 이름과 `import` 경로의 이름이 글자 하나까지 같아야 해요. 앱이라면 push하기 전에 새 폴더에 clone해서 `npm install`과 `npm run build`를 돌려 봐요. 내 폴더에서 놓친 이름 차이가 여기서 나와요.
 
 ### 4. 스크립트에 실행 권한 주기
 
 ```bash
-git ls-files -s setup.sh        # 맨 앞이 100644면 실행 권한이 없어요
-git update-index --chmod=+x setup.sh
-git commit -m "fix: setup.sh에 실행 권한 주기"   # mode change 100644 => 100755
-git push origin main
+printf '#!/bin/bash\necho "설치를 시작해요"\n' > setup.sh
+git add setup.sh
+git commit -m "chore: 설치 스크립트 추가"
+git ls-files -s setup.sh
+./setup.sh
 ```
+
+`git ls-files -s`의 맨 앞이 `100644`면 실행 권한이 없어요. Mac에서는 `./setup.sh`가 `permission denied`로 멈춰요. 권한을 주는 명령은 운영체제마다 달라요. Mac은 파일에 권한을 주고 다시 add해요.
+
+```bash
+chmod +x setup.sh
+git add setup.sh
+```
+
+Windows는 디스크에 실행 권한 칸이 없어서 git에 직접 적어요.
+
+```bash
+git update-index --chmod=+x setup.sh
+```
+
+그다음은 같아요.
+
+```bash
+git commit -m "fix: setup.sh에 실행 권한 주기"
+git ls-files -s setup.sh
+./setup.sh
+```
+
+커밋 결과에 `mode change 100644 => 100755 setup.sh`가 나오면 돼요. 실습이 끝나면 `eol-test`와 `eol-test-new` 폴더는 지워도 돼요.
 
 ## 명령어 요약
 
@@ -162,9 +242,9 @@ git push origin main
 | `git diff --stat`에 `README.md \| 10 +++++-----`처럼 모든 줄이 바뀜 | Windows 편집기가 줄마다 CR을 넣었어요. `core.autocrlf`를 맞추고 레포에 `.gitattributes`를 둬요 (슬라이드 3–5, 8쪽) |
 | `warning: in the working copy of 'lee.md', LF will be replaced by CRLF the next time Git touches it` | 오류가 아니에요. add는 끝났고 저장소에는 LF로 들어가요. 다음 checkout 때 CRLF로 바꾸겠다는 알림이에요 (6쪽) |
 | `warning: in the working copy of 'menu.txt', CRLF will be replaced by LF the next time Git touches it` | 위와 같은 알림이에요. CRLF 파일을 저장소에는 LF로 넣어요 |
-| `Error: Module not found: Can't resolve '@/components/menu'` | 레포에는 `Menu.tsx`, 코드는 `menu`를 찾아요. `git ls-files`로 이름을 보고 `git mv`로 맞춰요 (12–13쪽) |
+| `Error: Module not found: Can't resolve '@/components/menu'` | 레포에는 `Menu.tsx`, 코드는 `menu`를 찾아요. 내 폴더에서만 빌드된다면 `git ls-files`로 레포의 이름을 보고 `git mv`로 맞춰요 (12–13쪽) |
 | `git status`에 이름 바꾼 파일이 안 보여요 | 대소문자만 바꿨어요. `git mv`로 다시 바꿔요 |
-| `bash: ./setup.sh: Permission denied` (Mac zsh는 `zsh: permission denied: ./setup.sh`) | 실행 권한 없이 올라갔어요. `git update-index --chmod=+x setup.sh` 뒤 커밋해요. 급하면 `bash setup.sh` (15쪽) |
+| `bash: ./setup.sh: Permission denied` (Mac zsh는 `zsh: permission denied: ./setup.sh`) | 실행 권한 없이 올라갔어요. Mac은 `chmod +x setup.sh`와 `git add setup.sh`, Windows는 `git update-index --chmod=+x setup.sh`를 친 뒤 커밋해요. 급하면 `bash setup.sh` (15쪽) |
 | Windows에서 clone하면 파일 하나가 안 받아져요 | 파일 이름에 `\ / : * ? " < > \|` 중 하나가 있어요. Mac에서 그 파일을 `git mv`로 바꿔 올려요 (14쪽) |
 
 ## 강사용
@@ -205,7 +285,7 @@ node ../tools/export.js slides mixed-os-team-slides.pdf
 | Windows 편집기가 저장한 CRLF 파일 | `printf '...\r\n'`으로 같은 바이트를 만들어요 |
 | lee(Windows)의 경고 | Linux에서 `core.autocrlf true`. 경고 문장은 운영체제와 상관없이 git이 같게 출력해요 |
 | Mac의 대소문자 무시 | `core.ignorecase true`만으로는 Linux 디스크가 `Menu.tsx`를 `deleted`로 보여서, 하드 링크(`ln components/menu.tsx components/Menu.tsx`)로 두 이름이 한 파일을 가리키게 만들었어요. 그러면 Mac처럼 `git status`에 `app/page.tsx`만 나와요. 하드 링크라서 `git mv` 뒤 `ls`에 두 이름이 다 보이므로 그 출력은 넣지 않았어요 |
-| Mac에서 빌드가 통과하는 장면 | 실행하지 않았어요. git 문서의 `core.ignoreCase` 설명을 기준으로 적었어요 |
+| Mac에서 빌드가 통과하는 장면 | Mac(APFS)에서 Next.js 16.5.1로 따로 확인했어요. 디스크 이름을 `menu.tsx`로 바꾼 폴더에서는 빌드가 통과하고, 그 레포를 같은 Mac의 새 폴더에 clone하면 `Module not found`로 멈춰요. Windows는 확인하지 못했어요 |
 | Windows의 실행 권한 없음 | `core.filemode false`로 커밋. `Permission denied` 줄은 `bash -i`로 실행한 출력이에요 |
 | Windows가 못 쓰는 파일 이름 | 재현 못 했어요(Linux에서는 clone이 돼요). Microsoft 문서만 근거로 그렸어요 |
 | VS Code 상태 막대 | 다시 그린 화면이에요. 문구와 `files.eol` 기본값은 VS Code 소스로 확인했어요 |

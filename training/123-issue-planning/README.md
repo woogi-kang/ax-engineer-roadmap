@@ -18,6 +18,12 @@
 - 누가 무엇을 맡았는지, 어디까지 끝났는지 물어봐야 알아요.
 - PR을 합친 뒤에도 이슈가 열린 채로 쌓여 있어요.
 
+## 시작하기 전에
+
+실습은 [터미널과 Git 12강 · 팀 저장소 처음 설정하기](../121-team-repo-setup)에서 GitHub에 올린 `~/practice/cafe-app`에서 해요. 폴더가 없으면 12강 실습 0번부터 4번까지 먼저 해요. 앞 강의 파일이 없거나 다르면 [시작 파일](./start/)을 받아 cafe-app 폴더에 덮어써요. gh는 11강에서 로그인했어야 하니 `gh auth status`로 확인해요.
+
+Next.js를 아직 배우지 않았다면 6강의 `team-intro`에서 해도 돼요. 이때는 `cd ~/practice/team-intro`로 들어가고, `app/menu/page.tsx` 대신 `menu.md`에 메뉴 이름과 가격을 적어요. `npm run dev`는 건너뛰어요.
+
 ## 구성
 
 | 파트 | 쪽 | 내용 |
@@ -36,7 +42,7 @@
 
 1. 기능을 이슈로 적어요. `gh issue create`
 2. 담당자를 한 명 정해요. `--assignee lee`
-3. 이슈 번호를 넣은 브랜치에서 작업해요. `feature/3-menu-list`
+3. 이슈 번호를 넣은 브랜치에서 작업해요. 번호가 3이면 `feature/3-menu-list`예요.
 4. PR 본문에 `Closes #3`을 적어요.
 5. PR을 main에 합치면 이슈 #3이 닫혀요.
 
@@ -62,52 +68,116 @@ PR이 기본 브랜치(main)를 향할 때만 본문의 낱말이 동작해요. 
 
 ## 실습
 
-6강에서 만든 팀 레포나 연습용 레포에서 해요. 아래 `lee`는 팀원의 GitHub 아이디로 바꿔요. `#` 뒤는 설명이라 치지 않아도 돼요.
+팀원 자리의 `lee`는 팀원의 GitHub 아이디로 바꿔요. 혼자라면 `lee`와 `kim` 자리에 `@me`를 적어요. `@me`는 지금 로그인한 나예요.
+
+이슈와 PR은 번호를 같이 세서 사람마다 번호가 달라요. `gh issue create`와 `gh pr create`가 마지막에 보여 주는 주소의 끝 숫자가 번호예요. 아래 명령의 `이슈번호`, `PR번호`, `큰이슈번호` 자리에는 내 화면에 나온 숫자를 넣어요.
 
 ### 1. 본문 파일을 만들고 이슈 만들기
 
-```bash
-cd ~/practice
-cat > menu-list.md << 'EOF'
+VS Code로 `~/practice` 폴더에 `menu-list.md`를 만들고 아래 내용을 저장해요.
+
+```markdown
 메뉴 목록 화면을 만들어요.
 
 ## 할 일
 - [ ] 메뉴 데이터 만들기 (이름, 가격)
-- [ ] /menu 화면에 카드로 보여 주기
+- [ ] /menu 화면에 목록으로 보여 주기
 - [ ] 가격에 천 단위 쉼표 넣기
 
 ## 완료 조건
 - /menu에서 메뉴 6개가 이름, 가격과 함께 보여요
-EOF
-cd cafe-app
-gh issue create --title "메뉴 목록 화면 만들기" --assignee lee --label enhancement --body-file ../menu-list.md
-gh issue list --assignee lee
-gh issue list --assignee @me     # 맡은 사람이 자기 컴퓨터에서
-gh issue view 3                  # 번호는 위에서 나온 번호로
 ```
-
-### 2. 번호를 넣은 브랜치에서 작업하고 PR로 닫기
 
 ```bash
-git checkout -b feature/3-menu-list
-# app/menu/page.tsx를 만들고 저장
-git add app/menu/page.tsx
-git commit -m "feat: 메뉴 목록 화면 추가 (#3)"
-git push origin feature/3-menu-list
-gh pr create --title "feat: 메뉴 목록 화면" --body "Closes #3"
-gh pr merge 4 --merge            # 레포를 만든 사람이나 리뷰를 마친 팀원이
-gh issue list --state closed     # #3이 닫혔는지 보기
+cd ~/practice/cafe-app
+gh issue create --title "메뉴 목록 화면 만들기" --assignee lee --label enhancement --body-file ../menu-list.md
+gh issue list --assignee lee
+gh issue view 이슈번호
 ```
+
+`gh issue create`는 `https://github.com/내아이디/cafe-app/issues/2`처럼 끝나요. 이 주소라면 이슈번호는 2예요. 맡은 사람은 자기 컴퓨터에서 `gh issue list --assignee @me`로 자기 일을 봐요.
+
+### 2. 번호를 넣은 이름표에서 작업하고 PR로 닫기
+
+```bash
+git checkout main
+git pull origin main
+git checkout -b feature/이슈번호-menu-list
+mkdir -p app/menu
+```
+
+`app/menu/page.tsx`를 만들고 아래 내용을 저장해요.
+
+```tsx
+const menus = [
+  { id: 1, name: "아메리카노", price: 4500 },
+  { id: 2, name: "라떼", price: 5000 },
+  { id: 3, name: "모카", price: 5500 },
+  { id: 4, name: "녹차", price: 4800 },
+  { id: 5, name: "카푸치노", price: 5000 },
+  { id: 6, name: "유자차", price: 5500 },
+];
+
+export default function MenuPage() {
+  return (
+    <main>
+      <h1>메뉴</h1>
+      <ul>
+        {menus.map((menu) => (
+          <li key={menu.id}>
+            {menu.name} {menu.price.toLocaleString("ko-KR")}원
+          </li>
+        ))}
+      </ul>
+    </main>
+  );
+}
+```
+
+`npm run dev`를 켜고 `http://localhost:3000/menu`에서 메뉴 6개를 확인한 뒤 Ctrl+C로 꺼요. 이슈에 적은 완료 조건과 맞으면 올려요.
+
+```bash
+git add app/menu/page.tsx
+git commit -m "feat: 메뉴 목록 화면 추가 (#이슈번호)"
+git push origin feature/이슈번호-menu-list
+gh pr create --title "feat: 메뉴 목록 화면" --body "Closes #이슈번호"
+gh pr view PR번호
+```
+
+팀이면 13강처럼 리뷰와 승인을 받은 뒤에 합쳐요. 혼자라면 바로 합쳐요. 12강에서 합치기 버튼을 Squash 하나만 켰으니 `--squash`를 붙여요.
+
+```bash
+gh pr merge PR번호 --squash
+gh issue list --state closed
+git checkout main
+git pull origin main
+```
+
+닫힌 이슈 목록에 `메뉴 목록 화면 만들기`가 나오면 돼요. 이슈를 직접 닫지 않았는데 PR을 합치면서 닫혔어요.
 
 ### 3. 큰 이슈 쪼개기
 
+먼저 쪼갤 큰 이슈를 하나 만들어요. 주소 끝 숫자가 `큰이슈번호`예요.
+
 ```bash
-gh issue create --title "장바구니에 메뉴 담기" --assignee kim --label enhancement --body "#7에서 나눴어요"
-gh issue create --title "장바구니 수량 바꾸기" --assignee lee --label enhancement --body "#7에서 나눴어요"
-gh issue close 7 --comment "#8, #9로 나눴어요"
+gh issue create --title "장바구니 기능 만들기" --assignee kim --label enhancement --body "담기, 수량 바꾸기, 주문하기"
 ```
 
-> **주의** `Closes #3`은 PR이 main으로 갈 때만 동작해요. `gh pr view 번호`에서 `into main`인지 확인해요.
+할 일마다 새 이슈를 만들고, 본문에 큰 이슈의 번호를 남겨요.
+
+```bash
+gh issue create --title "장바구니에 메뉴 담기" --assignee kim --label enhancement --body "#큰이슈번호에서 나눴어요"
+gh issue create --title "장바구니 수량 바꾸기" --assignee lee --label enhancement --body "#큰이슈번호에서 나눴어요"
+```
+
+큰 이슈는 나눈 이슈의 번호를 댓글로 남기고 닫아요. `새번호1`과 `새번호2`는 방금 만든 두 이슈의 번호예요.
+
+```bash
+gh issue close 큰이슈번호 --comment "#새번호1, #새번호2로 나눴어요"
+gh issue list
+```
+
+> **주의** `Closes #이슈번호`는 PR이 main으로 갈 때만 동작해요. `gh pr view PR번호`에서 `into main`인지 확인해요. `gh issue close`에 PR의 번호를 넣으면 그 PR이 닫히니, 치기 전에 번호를 한 번 더 봐요.
 
 ## 명령어 요약
 

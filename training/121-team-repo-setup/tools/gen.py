@@ -591,7 +591,7 @@ for i, l in enumerate(cl):
         o.append(lead(LX - 14, y, tx(L, len(l[1]), S) + 30, y, RED if c == RED else GRAY, order=od))
         o.append(lab(LX, y - 20, notes_[l[1]], RED if c == RED else SUB, 28, order=od, at=DELAY(200)))
 o.append(caption("?? 여덟 줄이 git add . 한 번에 다 올라가요.", 956))
-W("status-before", o, "실제 세팅을 처음부터 해요. kim의 cafe-app 폴더에는 코드 말고도 .env.local, certs, node_modules, .next가 있어요. git init 뒤 아무것도 숨기지 않고 git status --short를 치면 여덟 줄이 다 ??로 나와요. 이대로 git add .을 치면 첫 장면처럼 전부 올라가요. 첫 클릭에 비밀 값 두 줄을 빨갛게, 둘째 클릭에 다시 생기는 폴더 두 줄을 회색으로 표시해요. 연습 폴더라서 node_modules와 .next 안에는 작은 파일 하나씩만 넣었어요. 실제 Next.js 프로젝트는 node_modules만 수백 MB예요. " + HOW, ("ignore", "올리지 않을 파일 고르기"))
+W("status-before", o, "실제 세팅을 처음부터 해요. create-next-app은 원래 첫 커밋까지 만들어 주니, 실습에서는 --disable-git을 붙여 git 기록이 없는 상태에서 시작해요. kim의 cafe-app 폴더에는 코드 말고도 .env.local, certs, node_modules, .next가 있어요. git init 뒤 아무것도 숨기지 않고 git status --short를 치면 여덟 줄이 다 ??로 나와요. 이대로 git add .을 치면 첫 장면처럼 전부 올라가요. 첫 클릭에 비밀 값 두 줄을 빨갛게, 둘째 클릭에 다시 생기는 폴더 두 줄을 회색으로 표시해요. 연습 폴더라서 node_modules와 .next 안에는 작은 파일 하나씩만 넣었어요. 실제 Next.js 프로젝트는 node_modules만 수백 MB예요. " + HOW, ("ignore", "올리지 않을 파일 고르기"))
 
 # ============================== next-default ==============================
 o = [sec("next-default")] + head(EB2, "create-next-app의 .gitignore로는 두 군데가 모자라요", RED)

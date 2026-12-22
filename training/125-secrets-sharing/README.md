@@ -69,43 +69,82 @@
 
 ## 실습
 
-연습 레포 `cafe-app`에서 해요. 아래 비밀번호는 지어낸 값이에요. 진짜 비밀번호로 연습하지 않아요.
+새 폴더 `~/practice/secrets-lab`에서 해요. `.env.local`을 일부러 커밋해 보는 실습이라 `cafe-app`에서는 하지 않아요. 아래 비밀번호는 모두 지어낸 값이에요. 진짜 비밀번호로 연습하지 않고, 이 폴더는 GitHub에 올리지 않아요.
 
-### 1. 기록 대상에서 빼고 `.env.example` 올리기
+### 1. 실수한 레포 만들기
 
-`.env.local`이 이미 커밋된 레포라고 해 볼게요. 키를 먼저 바꾼 뒤에 해요. `.env.example`은 `.env.local`을 복사하지 않고 이름과 자리 표시만 새로 적어요. 복사하면 값까지 올라가기 쉬워요.
+`.gitignore` 없이 `git add .`을 쳐서 비밀 값이 같이 커밋되는 상황이에요.
 
 ```bash
-cd ~/practice/cafe-app
-git rm --cached .env.local
-printf '.env*\n!.env.example\n' > .gitignore
-printf 'MENU_API_URL=http://localhost:8000\nNEXT_PUBLIC_SHOP_PHONE=02-123-4567\nDATABASE_URL=postgresql://postgres.[PROJECT-REF]:[YOUR-PASSWORD]@[POOLER-HOST]:6543/postgres\n' > .env.example
-git status --short
-git check-ignore -v .env.local
-git add .gitignore .env.example
-git commit -m "chore: .env.local을 기록에서 빼고 .env.example 추가"
-git push origin main
+mkdir -p ~/practice/secrets-lab
+cd ~/practice/secrets-lab
+git init
+echo "# secrets-lab" > README.md
+echo "MENU_API_URL=http://localhost:8000" > .env.local
+echo "DATABASE_URL=postgresql://cafe_user:old-pass-1111@db.example.com:5432/cafe" >> .env.local
+git add .
+git commit -m "docs: README 추가"
 ```
 
-`git status --short`에서 `.env.local` 앞에 `D`가 보이고, `git check-ignore -v`가 `.gitignore:1:.env*	.env.local`을 보여 주면 돼요.
+커밋 결과에 `create mode 100644 .env.local`이 보여요. 커밋 메시지는 README 이야기뿐이라 비밀 값이 들어간 줄 모르고 지나가기 쉬워요.
 
-### 2. 지난 커밋에 남은 값 확인하기
+### 2. 키를 바꾸고 기록 대상에서 빼기
+
+진짜라면 가장 먼저 DB 비밀번호부터 새로 만들어요. 여기서는 새 비밀번호를 `new-pass-2222`라고 해 볼게요. 새 값을 `.env.local`에 넣기 전에, git이 이 파일을 더는 기록하지 않게 해요.
+
+```bash
+git rm --cached .env.local
+echo ".env*" >> .gitignore
+echo '!.env.example' >> .gitignore
+echo "MENU_API_URL=http://localhost:8000" > .env.example
+echo "DATABASE_URL=postgresql://cafe_user:[YOUR-PASSWORD]@db.example.com:5432/cafe" >> .env.example
+git status --short
+git check-ignore -v .env.local
+```
+
+`>>`는 파일 끝에 줄을 더해요. `>`로 적으면 원래 있던 `.gitignore`가 지워지니 조심해요. 느낌표가 든 줄은 작은따옴표로 감싸요. 큰따옴표로 감싸면 터미널이 느낌표를 다른 뜻으로 읽어요. `.env.example`은 `.env.local`을 복사하지 않고 이름과 자리 표시만 새로 적어요. 복사하면 값까지 올라가기 쉬워요.
+
+`git status --short`와 `git check-ignore -v`가 이렇게 나오면 돼요.
+
+```
+D  .env.local
+?? .env.example
+?? .gitignore
+.gitignore:1:.env*	.env.local
+```
+
+```bash
+git add .gitignore .env.example
+git commit -m "chore: .env.local을 기록에서 빼고 .env.example 추가"
+```
+
+이제 VS Code로 `.env.local`을 열어 `old-pass-1111`을 `new-pass-2222`로 바꿔요. `git status --short`에 아무것도 안 나오면 새 값은 기록되지 않아요.
+
+### 3. 지난 커밋에 남은 값 확인하기
 
 ```bash
 git log --oneline -- .env.local
 git show HEAD~1:.env.local
 ```
 
-뺀 뒤에도 하나 전 커밋에는 옛 비밀번호가 그대로 보여요. 그래서 키 바꾸기가 먼저예요.
+`git log`에는 커밋이 두 개 나와요. 넣은 커밋과 뺀 커밋이에요. `git show`에는 옛 비밀번호 `old-pass-1111`이 그대로 보여요. 파일을 빼도 지난 커밋에는 남으니까, 키 바꾸기가 먼저예요.
 
-### 3. 새 팀원이 받을 때
+### 4. 새 팀원이 받을 때
+
+GitHub 대신 내 컴퓨터의 폴더를 받아서 팀원 lee 역할을 해요.
 
 ```bash
-git clone https://github.com/kim/cafe-app.git
-cd cafe-app
-cp .env.example .env.local     # [YOUR-PASSWORD] 자리에 볼트의 값을 넣어요
-git status --short             # 아무것도 안 나오면 .env.local이 무시되고 있어요
+cd ~/practice
+git clone secrets-lab secrets-lab-lee
+cd secrets-lab-lee
+ls -a
+cp .env.example .env.local
+git status --short
 ```
+
+`ls -a`에 `.env.example`은 있고 `.env.local`은 없어요. 복사한 뒤 `[YOUR-PASSWORD]` 자리에 볼트에서 받은 값을 넣어요. 마지막 줄이 아무것도 안 보여 주면 `.env.local`이 무시되고 있다는 뜻이에요.
+
+실습이 끝나면 `secrets-lab`과 `secrets-lab-lee` 폴더는 지워도 돼요.
 
 ## 명령어 요약
 

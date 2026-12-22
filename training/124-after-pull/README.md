@@ -10,7 +10,7 @@
 
 <!-- /curriculum:top -->
 
-Next.js 1~10강과 6강 팀 저장소 수업을 본 뒤에 보면 좋아요. 예제는 수업에서 만든 우리 카페 앱(`cafe-app`)을 kim, lee, park 세 사람이 같이 고치는 상황이에요. 비밀 값을 팀원에게 전하는 방법은 [터미널과 Git 16강 · API 키와 환경 변수 관리](../125-secrets-sharing)에서, 충돌 표시를 읽는 기본은 [06](../06-team-repo)에서 다뤄요.
+Next.js 1~10강과 6강 팀 저장소 수업을 본 뒤에 보면 좋아요. 예제는 12강에서 만든 우리 카페 앱(`cafe-app`)을 kim, lee, park 세 사람이 같이 고치는 상황이에요. 비밀 값을 팀원에게 전하는 방법은 [터미널과 Git 16강 · API 키와 환경 변수 관리](../125-secrets-sharing)에서, 충돌 표시를 읽는 기본은 [06](../06-team-repo)에서 다뤄요.
 
 ## 이런 분께 맞아요
 
@@ -18,6 +18,12 @@ Next.js 1~10강과 6강 팀 저장소 수업을 본 뒤에 보면 좋아요. 예
 - `package-lock.json`에 충돌이 났는데 어디를 고쳐야 할지 모르겠어요.
 - 팀원은 되는데 나만 `undefined`가 들어간 에러가 나요.
 - 막히면 일단 `.next`부터 지우고 봐요.
+
+## 시작하기 전에
+
+실습은 [터미널과 Git 12강 · 팀 저장소 처음 설정하기](../121-team-repo-setup)에서 만들고 14강에서 메뉴 화면을 넣은 `~/practice/cafe-app`에서 해요. 폴더가 없으면 12강 실습 0번부터 5번까지 먼저 해요. 앞 강의 파일이 없거나 다르면 [시작 파일](./start/)을 받아 cafe-app 폴더에 덮어써요.
+
+12강을 건너뛰고 Next.js 10강에서 올린 `next-cafe`로 해도 돼요. 이때는 두 줄을 바꿔요. 실습 1번의 clone 주소는 `https://github.com/내아이디/next-cafe.git`, 실습 2번의 첫 줄은 `cd ~/next-cafe`예요. `app/page.tsx`는 통째로 바꾸지 말고 dayjs 두 줄과 `<p>` 두 줄만 더해요.
 
 ## 구성
 
@@ -69,55 +75,153 @@ pull 뒤에는 보통 `npm install`이면 돼요. `npm ci`는 lock에 적힌 그
 
 ## 실습
 
-Next.js 10강에서 GitHub에 올린 `cafe-app`이 `~/practice/cafe-app`에 있다고 생각하고 적었어요. 같은 저장소를 폴더 하나에 더 clone해서 팀원 역할을 해요. `내아이디`는 내 GitHub 아이디로 바꿔요. `#` 뒤는 설명이라 치지 않아도 돼요.
+같은 레포를 받은 폴더 두 개로 kim과 lee를 번갈아 맡아요. `~/practice/cafe-app`이 내(kim) 컴퓨터, `~/practice/cafe-app-lee`가 팀원 lee의 컴퓨터예요. `내아이디`는 내 GitHub 아이디로, `PR번호`는 `gh pr create`가 보여 준 주소의 끝 숫자로 바꿔요.
 
-### 1. 팀원이 패키지를 넣은 상황 만들기
+### 1. 팀원이 패키지와 설정을 바꾼 상황 만들기 (lee)
+
+`cafe-app-lee`는 12강 실습 5번에서 받은 폴더예요. 없으면 먼저 받아요.
 
 ```bash
 cd ~/practice
 git clone https://github.com/내아이디/cafe-app.git cafe-app-lee
 cd cafe-app-lee
 npm install
-npm install dayjs                   # 팀원이 패키지를 넣어요
-git add package.json package-lock.json
-git commit -m "chore: dayjs 설치"
-git push origin main
+cp .env.example .env.local
 ```
 
-### 2. 내 폴더에서 pull 받고 읽기
+이름표를 만들고 패키지, Node 버전, 환경 변수 이름을 하나씩 더해요.
+
+```bash
+cd ~/practice/cafe-app-lee
+git checkout main
+git pull origin main
+git checkout -b feature/lee-holiday
+npm pkg set engines.node=">=26"
+npm install dayjs
+echo 26 > .nvmrc
+echo "NEXT_PUBLIC_SHOP_PHONE=02-123-4567" >> .env.example
+```
+
+`npm pkg set`은 `package.json`의 값을 고치는 명령이에요. 여기서는 이 앱이 Node 26 이상에서 돈다고 적어요. `npm install`에서 `npm warn`으로 시작하는 긴 경고가 나와도 마지막에 `added 1 package`가 보이면 설치된 거예요. 이어서 `app/page.tsx`를 아래처럼 고쳐요. dayjs로 쉬는 날을 적고, 전화번호는 환경 변수에서 읽어요.
+
+```tsx
+import dayjs from "dayjs";
+
+const holiday = dayjs("2026-12-25").format("M월 D일");
+
+export default function Home() {
+  return (
+    <main>
+      <h1>우리 카페</h1>
+      <p>영업시간 9시~21시</p>
+      <p>{holiday}은 쉬어요</p>
+      <p>{`전화 ${process.env.NEXT_PUBLIC_SHOP_PHONE}`}</p>
+    </main>
+  );
+}
+```
+
+12강에서 main을 막아 뒀으니 PR로 합쳐요.
+
+```bash
+git add .nvmrc .env.example app/page.tsx package.json package-lock.json
+git commit -m "feat: 첫 화면에 쉬는 날과 전화번호 넣기"
+git push origin feature/lee-holiday
+gh pr create --title "feat: 첫 화면에 쉬는 날과 전화번호 넣기" --body "dayjs를 넣었어요. 새 환경 변수 NEXT_PUBLIC_SHOP_PHONE이 필요해요."
+gh pr merge PR번호 --squash
+```
+
+### 2. pull 받고 에러 읽기 (kim)
 
 ```bash
 cd ~/practice/cafe-app
+git checkout main
 git pull origin main
-git diff --stat HEAD@{1}            # package.json, package-lock.json이 보여요
-git diff HEAD@{1} -- package.json   # + "dayjs" 한 줄
-ls node_modules/dayjs               # No such file or directory
-npm install                         # added 1 package
-ls node_modules/dayjs
+git diff --stat HEAD@{1}
+```
+
+`git diff --stat HEAD@{1}`은 pull 바로 다음에 쳐야 맞아요. 바뀐 파일이 다섯 개 보여요.
+
+```
+ .env.example      |  1 +
+ .nvmrc            |  1 +
+ app/page.tsx      |  6 ++++++
+ package-lock.json | 10 ++++++++++
+ package.json      |  4 ++++
+ 5 files changed, 22 insertions(+)
+```
+
+아무것도 맞추지 않고 켜 봐요.
+
+```bash
 npm run dev
 ```
 
-### 3. 환경 변수 맞추기
+`http://localhost:3000`을 열면 500 에러가 나고, 터미널에 이렇게 나와요.
 
-```bash
-git diff HEAD@{1} -- .env.example   # 늘어난 이름이 있는지 봐요
-cp .env.example .env.local          # .env.local이 아예 없을 때만. 있으면 늘어난 줄만 더해요
-cat .env.local
-npm run dev                         # 시작 화면에 - Environments: .env.local
+```
+⨯ ./app/page.tsx:1:1
+Error: Module not found: Can't resolve 'dayjs'
 ```
 
-### 4. Node 버전 맞추기
+`package.json`에는 dayjs가 있는데 내 `node_modules`에는 없어서예요. Ctrl+C로 끄고 확인한 뒤 받아요.
+
+```bash
+git diff HEAD@{1} -- package.json
+ls node_modules/dayjs
+npm install
+npm run dev
+```
+
+`ls`는 `No such file or directory`, `npm install`은 `added 1 package`로 나와요. 다시 켜면 화면이 떠요.
+
+### 3. 환경 변수 맞추기 (kim)
+
+화면 마지막 줄이 `전화 undefined`예요. 개발 서버는 켜 둔 채 새 터미널을 열어요.
+
+```bash
+cd ~/practice/cafe-app
+git diff HEAD@{1} -- .env.example
+echo "NEXT_PUBLIC_SHOP_PHONE=02-123-4567" >> .env.local
+```
+
+`git diff`의 `+` 줄이 새로 생긴 이름이에요. `.env.local`에 같은 이름을 더하면 개발 서버가 `Reload env: .env.local`을 찍고, 새로고침한 화면이 `전화 02-123-4567`로 바뀌어요. 이미 쓰던 `.env.local`이 있으면 `cp .env.example .env.local`을 치지 않아요. 내 값이 예시 값으로 덮여요. 비밀 값이면 예시 값 대신 팀 공유 볼트에서 받아요(16강).
+
+### 4. Node 버전 맞추기 (kim)
 
 ```bash
 cat .nvmrc
 node -v
-nvm use                             # Windows의 nvm-windows는 nvm use 26처럼 버전을 적어요
+nvm use
+```
+
+`.nvmrc`가 26이고 `node -v`가 `v26`으로 시작하면 맞아요. Windows의 nvm-windows는 `nvm use 26`처럼 버전을 적어요. 버전이 다를 때 나오는 경고도 일부러 만들어 봐요. 있지도 않은 99 이상을 요구하게 바꾸고 `npm install`을 쳐요.
+
+```bash
+npm pkg set engines.node=">=99"
 npm install
 ```
 
-> **주의** `package-lock.json`에 충돌이 나면 파일을 열어 손으로 고치지 않아요. `package.json`만 고친 뒤 `git restore --theirs package-lock.json`, `npm install`, `git add package.json package-lock.json`, `git commit -m "fix: package-lock.json 충돌 해결"` 순서로 해요.
+출력에 이 줄이 섞여 나와요. `npm warn`이라 설치는 끝까지 돼요.
 
-실습이 끝나면 `cafe-app-lee` 폴더는 지워도 돼요.
+```
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'cafe-app@0.1.0',
+npm warn EBADENGINE   required: { node: '>=99' },
+npm warn EBADENGINE   current: { node: 'v26.14.0', npm: '11.21.3' }
+npm warn EBADENGINE }
+```
+
+봤으면 두 파일을 되돌려요(7강).
+
+```bash
+git restore package.json package-lock.json
+git status
+```
+
+`working tree clean`이면 끝이에요.
+
+> **주의** `package-lock.json`에 충돌이 나면 파일을 열어 손으로 고치지 않아요. `package.json`만 고친 뒤 `git restore --theirs package-lock.json`, `npm install`, `git add package.json package-lock.json`, `git commit -m "fix: package-lock.json 충돌 해결"` 순서로 해요.
 
 ## 명령어 요약
 
