@@ -1071,7 +1071,7 @@ o.append(label(960, 400, "SGD 500 epoch, 크기를 맞춘 열", K4, 26, fade(5))
 o.append(img(960, 444, IW, "main-3.png", fade(5), tid="im-sc"))
 o.append(grow(6, "im-sc"))
 o.append(caption("푼 문제 수: 0.41(문제 1개에) → 3.29(표준편차 7.89개에). 같은 자로 재야 막대를 비교할 수 있어요.", 950, 6))
-W("barh", o, "기울기를 가로 막대로 비교해 봐요. barh는 가로 막대 그래프를 그려요. 첫째 칸은 막대 이름, 둘째 칸은 막대 길이, color는 색이에요. coef_df는 열 이름과 기울기를 데이터 분석 1강처럼 딕셔너리로 묶은 표예요. 왼쪽은 크기를 안 맞춘 LinearRegression의 기울기예요. 푼 문제 수는 0.41로 아주 작아 보여요. 문제 1개당 0.41점이라서 그래요. 오른쪽은 크기를 맞춘 SGD의 기울기예요. 이번에는 문제 수가 3.29로 수면 시간과 비슷해요. 표준편차 하나, 곧 문제 7.89개만큼 늘 때 3.29점이라는 뜻이에요. 크기를 맞춰야 같은 자로 잰 기울기가 돼서 막대를 나란히 비교할 수 있어요. 오른쪽 그래프는 500 epoch를 마친 sgd_curve로 그려서, 21쪽의 197 epoch 숫자와 조금 달라요. 이 장의 두 그래프는 이해를 도우려고 더했어요." + IMGN)
+W("barh", o, "기울기를 가로 막대로 비교해 봐요. barh는 가로 막대 그래프를 그려요. 첫째 칸은 막대 이름, 둘째 칸은 막대 길이, color는 색이에요. coef_df는 열 이름과 기울기를 데이터 분석 1강처럼 딕셔너리로 묶은 표예요. 왼쪽은 크기를 안 맞춘 LinearRegression의 기울기예요. 푼 문제 수는 0.41로 아주 작아 보여요. 문제 1개당 0.41점이라서 그래요. 오른쪽은 크기를 맞춘 SGD의 기울기예요. 이번에는 푼 문제 수가 3.29로 수면 시간과 비슷해요. 표준편차 하나, 곧 문제 7.89개만큼 늘 때 3.29점이라는 뜻이에요. 크기를 맞춰야 같은 자로 잰 기울기가 돼서 막대를 나란히 비교할 수 있어요. 오른쪽 그래프는 500 epoch를 마친 sgd_curve로 그려서, 21쪽의 197 epoch 숫자와 조금 달라요. 이 장의 두 그래프는 이해를 도우려고 더했어요." + IMGN)
 
 o = [sec("vs")] + head(EB4, "LinearRegression과 SGDRegressor 나란히 보기", K4)
 VR = [("찾는 방법", "공식으로 한 번에 계산", "조금씩 고쳐 가며 (경사 하강법)"), ("스케일링", "없어도 돼요", "꼭 해요"), ("fit에 넣는 표", "X_train", "X_train_scaled"),
@@ -1178,8 +1178,8 @@ for k, (t_, c_, bg, m_) in enumerate(FL):
     if k:
         o.append(f'<svg{WIPE(k)} style="position:absolute;left:1512px;top:{NY + k * ST - 62}px;width:40px;height:56px" viewBox="0 0 40 56"><rect x="13" y="0" width="14" height="32" fill="#9AA0AB"/><polygon points="2,30 38,30 20,54" fill="#9AA0AB"/></svg>')
 o.append(note(1240, NY + 4 * ST, 584, "LinearRegression은 바꾸지 않은 표로 77.32점. 두 모델이 0.4점 차이예요.", SUB, 26, fade(4)))
-o.append(caption("transform을 빼먹으면 245점이 나와요(5파트). 새 학생도 학습용 자로 재요.", 950, 5))
-W("x-new", o, "실제로 써 봐요. 공부 4시간, 수면 7시간, 문제 30개를 푼 새 학생의 점수를 예측해요. 3강처럼 열 이름이 같은 표를 만들고, SGD 모델에 넣기 전에 scaler.transform으로 바꿔요. fit_transform이 아니라 transform이에요. 학습용 7명으로 만든 자로 재야 해요. 바꾼 값은 0.55, 0.13, 1.21이고 예측은 77.73점이에요. LinearRegression은 스케일링이 필요 없어서 원래 표를 그대로 넣었고 77.32점이 나왔어요. transform을 빼먹고 sgd.predict(new)를 하면 경고와 함께 245점이 나와요." + REAL, ("p6", "실제 상황"))
+o.append(caption("transform을 빼먹으면 245점이 나와요. 5파트의 249점과 같은 까닭이에요.", 950, 5))
+W("x-new", o, "실제로 써 봐요. 공부 4시간, 수면 7시간, 문제 30개를 푼 새 학생의 점수를 예측해요. 3강처럼 열 이름이 같은 표를 만들고, SGD 모델에 넣기 전에 scaler.transform으로 바꿔요. fit_transform이 아니라 transform이에요. 학습용 7명으로 만든 자로 재야 해요. 바꾼 값은 0.55, 0.13, 1.21이고 예측은 77.73점이에요. LinearRegression은 스케일링이 필요 없어서 원래 표를 그대로 넣었고 77.32점이 나왔어요. transform을 빼먹고 sgd.predict(new)를 하면 경고와 함께 245점이 나와요. 5파트에서 채점용 첫 학생이 249점으로 나온 것과 같은 까닭이에요. 4시간을 표준편차 4개로 읽었어요." + REAL, ("p6", "실제 상황"))
 
 o = [sec("x-seed")] + head(EB6, "random_state만 바꿔도 3명 채점 점수가 0.89에서 0.98까지 흔들려요", K6)
 CFS[0] = 22
