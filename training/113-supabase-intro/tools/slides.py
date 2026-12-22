@@ -108,7 +108,7 @@ h_, hh = shot(900, 200, 924, 700, "cloud-new-project", "New project 화면: 이�
 o.append(h_)
 o.append(outline(5, 1408, 678, 300, 56, SUPA, 4, 8))
 o.append(why("데이터베이스 비밀번호는 2강의 DATABASE_URL에 들어가요. 만들 때 따로 적어 둬요"))
-W("min1", o, "supabase.com에 들어가 Start your project를 눌러요. GitHub 계정으로 가입하면 따로 비밀번호를 만들 필요가 없어요. New project를 누르고 이름을 next-cafe로 적어요. 지역은 손님과 가까운 곳을 고르는데, 우리는 서울 근처를 골라요. 데이터베이스 비밀번호는 Generate로 만들고 비밀번호 관리 앱이나 메모에 따로 적어 둬요. 2강에서 next-cafe 서버가 데이터베이스에 붙을 때 이 비밀번호를 연결 문자열에 넣어요. Create new project를 누르고 잠시 기다리면 프로젝트 화면이 열려요. 무료 계정은 프로젝트를 2개까지 만들 수 있어요. Data access 칸에서는 Grant API access to new tables automatically의 체크를 풀어요. 켜 두면 새 표를 만들 때마다 Data API로 읽고 쓸 권한이 저절로 붙어요. 이 과정은 표를 서버에서 pg로만 읽어서 필요 없고, 화면에도 끄기를 권한다고 적혀 있어요. 켜 둔 채 만든 프로젝트를 이미 쓰고 있어도 괜찮아요. 2강에서 표마다 RLS를 켜서 막아요. 오른쪽은 체크를 풀기 전의 클라우드 New project 화면이고(2026-12-15), 조직 이름은 가렸어요.")
+W("min1", o, "supabase.com에 들어가 Start your project를 눌러요. GitHub 계정으로 가입하면 따로 비밀번호를 만들 필요가 없어요. New project를 누르고 이름을 next-cafe로 적어요. 지역은 손님과 가까운 곳을 고르는데, 우리는 서울 근처를 골라요. 데이터베이스 비밀번호는 Generate로 만들고 비밀번호 관리 앱이나 메모에 따로 적어 둬요. 2강에서 next-cafe 서버가 데이터베이스에 붙을 때 이 비밀번호를 연결 문자열에 넣어요. Create new project를 누르고 잠시 기다리면 프로젝트 화면이 열려요. 무료로 켜 둘 수 있는 프로젝트는 2개까지예요. 멈춰 둔 프로젝트는 세지 않아요. Data access 칸에서는 Grant API access to new tables automatically의 체크를 풀어요. 켜 두면 새 표를 만들 때마다 Data API로 읽고 쓸 권한이 저절로 붙어요. 이 과정은 표를 서버에서 pg로만 읽어서 필요 없고, 화면에도 끄기를 권한다고 적혀 있어요. 켜 둔 채 만든 프로젝트를 이미 쓰고 있어도 괜찮아요. 2강에서 표마다 RLS를 켜서 막아요. 오른쪽은 체크를 풀기 전의 클라우드 New project 화면이고(2026-12-15), 조직 이름은 가렸어요.")
 
 o = [sec("min2")] + head(P2, "프로젝트를 열면 왼쪽 막대에 메뉴가 모여 있어요")
 h_, hh, XS, YS = pic(96, 230, 110, "studio-home", (0, 100, 96, 566))
@@ -360,7 +360,7 @@ W("cmp3", o, "두 키의 차이를 같은 표로 봐요. 2강에서 만들 menus
 
 o = [sec("cmp4")] + head(P4, "무료 플랜으로 이 과정 끝까지 가요")
 FP = [("가격", "$0", "월 $25부터"),
-      ("프로젝트", "2개까지", "첫 프로젝트 포함, 더 만들면 월 $10부터"),
+      ("프로젝트", "켜 둔 것 2개까지", "첫 프로젝트 포함, 더 만들면 월 $10부터"),
       ("일시 중지", "1주일 동안 안 쓰면 멈춰요", "멈추지 않아요"),
       ("월간 사용자 (MAU)", "50,000명", "100,000명"),
       ("데이터베이스", "500MB", "디스크 8GB"),
@@ -368,7 +368,7 @@ FP = [("가격", "$0", "월 $25부터"),
       ("내보내는 데이터", "5GB", "250GB"),
       ("백업", "없어요", "매일, 7일 보관")]
 rows_ = [f'<div style="height:60px;box-sizing:border-box;padding:0 12px;display:flex;flex-direction:row;align-items:center">'
-         + p(f"width:400px;font-size:24px;color:{GRAY}", "supabase.com/pricing · 2026-12-14")
+         + p(f"width:400px;font-size:24px;color:{GRAY}", "2026-12-23 확인")
          + p(f"width:620px;font-size:28px;font-weight:900;color:{SUPA}", "Free")
          + p(f"flex:1;font-size:28px;font-weight:900;color:{GRAY}", "Pro") + '</div>']
 for k, (a_, b_, c_) in enumerate(FP):
@@ -379,8 +379,8 @@ for k, (a_, b_, c_) in enumerate(FP):
                  + p(f"flex:1;font-size:25px;color:{SUB}", e(c_)) + '</div>')
 o.append(f'<div{WIPE(1)} style="position:absolute;left:96px;top:190px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
 o.append(tint(2, 96, 190 + 60 + 84, 1728, 168, ERRC, 0.10, 8))
-o.append(caption(940, "연습 프로젝트는 2개까지예요. 1주일 넘게 쉬면 Resume project로 다시 켜요", 2, size=28))
-W("cmp4", o, "supabase.com/pricing의 Free와 Pro를 나란히 놓았어요. Free는 돈이 들지 않고, 한 달 사용자 5만 명, 데이터베이스 500MB, 파일 1GB까지 써요. next-cafe 같은 연습 앱이나 사이드 프로젝트에는 넉넉해요. 기억할 것은 빨간 두 줄이에요. 무료 프로젝트는 2개까지만 만들 수 있고, 1주일 동안 요청이 없으면 일시 중지돼요. 멈춘 프로젝트는 대시보드에서 다시 켤 수 있어요. 무료 플랜에는 자동 백업이 없어서 중요한 데이터는 SQL로 내려받아 두는 습관이 좋아요. 이 표에 없는 Edge Functions 호출 50만 번, Realtime 동시 접속 200개, 로그 1일 보관도 무료 한도예요." + PRICE)
+o.append(caption(940, "켜 둔 연습 프로젝트는 2개까지예요. 1주일 넘게 쉬면 Resume project로 다시 켜요", 2, size=28))
+W("cmp4", o, "supabase.com/pricing의 Free와 Pro를 나란히 놓았어요. Free는 돈이 들지 않고, 한 달 사용자 5만 명, 데이터베이스 500MB, 파일 1GB까지 써요. next-cafe 같은 연습 앱이나 사이드 프로젝트에는 넉넉해요. 기억할 것은 빨간 두 줄이에요. 무료로 켜 둘 수 있는 프로젝트는 2개까지이고, 1주일 동안 요청이 없으면 일시 중지돼요. 멈춘 프로젝트는 대시보드에서 다시 켤 수 있어요. 무료 플랜에는 자동 백업이 없어서 중요한 데이터는 SQL로 내려받아 두는 습관이 좋아요. 이 표에 없는 Edge Functions 호출 50만 번, Realtime 동시 접속 200개, 로그 1일 보관도 무료 한도예요." + PRICE)
 
 # =====================================================================================================================
 # Part 5: errors and traps
@@ -394,12 +394,12 @@ o.append(h2_)
 RX = 1160
 ER3 = [("멈춘 프로젝트", "1주일 동안 요청이 없으면 일시 중지돼요. 데이터는 남아 있어요", ERRC),
        ("다시 켜기", "멈춘 화면의 Resume project를 누르고 기다려요. 화면에 적힌 날짜가 지나면 다시 켤 수 없고 백업만 내려받아요", BRW),
-       ("새 프로젝트가 안 만들어지면", "무료는 2개까지예요. 안 쓰는 연습 프로젝트를 지워요", DATA),
+       ("새 프로젝트가 안 만들어지면", "켜 둔 무료 프로젝트는 2개까지예요. 안 쓰는 것은 Pause project로 멈춰요. 지우면 데이터도 사라져요", DATA),
        ("백업 습관", "무료 플랜은 백업이 없어요. 중요한 표는 SQL로 내려받아 둬요", SUPA)]
 for k, (a_, b_, c) in enumerate(ER3):
     o.append(p(f"position:absolute;left:{RX}px;top:{206 + k * 170}px;font-size:29px;font-weight:900;color:{c}", e(a_), fade(k + 1) if k else ""))
     o.append(note(RX, 252 + k * 170, 664, e(b_), SUB, 25, fade(k + 1) if k else ""))
-W("er1", o, "무료 프로젝트는 1주일 동안 요청이 하나도 없으면 일시 중지돼요. 지워지는 것은 아니고 데이터는 그대로 있어요. 1강을 듣고 2강까지 1주일 넘게 쉬었다면 next-cafe가 데이터베이스에 붙지 않을 수 있어요. 그럴 때는 먼저 대시보드를 열어 봐요. 위 화면처럼 프로젝트가 멈췄다고 나오면 Resume project를 누르고 잠시 기다려요. 화면에 적힌 날짜까지는 언제든 다시 켤 수 있고, 그 날짜가 지나면 다시 켤 수 없고 백업만 내려받을 수 있어요. 아래 화면은 Settings의 General이에요. Pause project로 안 쓰는 프로젝트를 직접 멈출 수도 있어요. 무료 계정은 프로젝트를 2개까지 만들 수 있어요. 새 프로젝트가 안 만들어지면 안 쓰는 연습 프로젝트를 지워 자리를 비워요. 무료 플랜에는 자동 백업이 없어서 중요한 표는 SQL로 내려받아 두는 습관을 들여요." + PRICE)
+W("er1", o, "무료 프로젝트는 1주일 동안 요청이 하나도 없으면 일시 중지돼요. 지워지는 것은 아니고 데이터는 그대로 있어요. 1강을 듣고 2강까지 1주일 넘게 쉬었다면 next-cafe가 데이터베이스에 붙지 않을 수 있어요. 그럴 때는 먼저 대시보드를 열어 봐요. 위 화면처럼 프로젝트가 멈췄다고 나오면 Resume project를 누르고 잠시 기다려요. 화면에 적힌 날짜까지는 언제든 다시 켤 수 있고, 그 날짜가 지나면 다시 켤 수 없고 백업만 내려받을 수 있어요. 아래 화면은 Settings의 General이에요. Pause project로 안 쓰는 프로젝트를 직접 멈출 수도 있어요. 무료로 켜 둘 수 있는 프로젝트는 2개까지이고, 멈춘 프로젝트는 세지 않아요. 새 프로젝트가 안 만들어지면 안 쓰는 프로젝트를 Pause project로 멈춰 자리를 비워요. 지우면 표와 데이터도 같이 사라져요. 무료 플랜에는 자동 백업이 없어서 중요한 표는 SQL로 내려받아 두는 습관을 들여요." + PRICE)
 
 o = [sec("er2")] + head(P5, "비밀번호 자리를 그대로 두거나 특수문자를 그냥 넣으면")
 R = T("url_placeholder") + [("out", "")] + T("url_at") + [("out", "")] + T("url_enc")
@@ -467,7 +467,7 @@ W("rt1", o, "next-cafe에 Supabase를 붙이는 순서예요. 오늘 1강에서�
 o = [sec("rt2")] + head(P6, "주말에 만드는 사이드 프로젝트에 잘 맞는 까닭 네 가지")
 RS = [("Database", "SQL을 그대로 써요", "SQL 1강~9강에서 배운 SELECT, JOIN이 그대로 돌아가요. 새 문법을 배울 필요가 없어요", DATA),
       ("Code", "서버를 따로 짓지 않아요", "데이터베이스, 로그인, 파일 저장소가 프로젝트 하나에 같이 켜져요", SUPA),
-      ("Star", "무료로 끝까지 해 봐요", "사용자 5만 명, 데이터베이스 500MB까지 무료예요 (2026-12-14)", BRW),
+      ("Star", "무료로 끝까지 해 봐요", "사용자 5만 명, 데이터베이스 500MB까지 무료예요 (2026-12-23)", BRW),
       ("Archive", "나중에 옮길 수 있어요", "오픈 소스이고 속은 Postgres라 SQL로 내려받아 다른 곳으로 옮겨요", AUTHC)]
 cards_ = []
 for k, (ic, t, d, c) in enumerate(RS):
@@ -480,7 +480,7 @@ o.append(caption(920, "혼자 만들어 보는 동안에는 서버보다 앱에 
 W("rt2", o, "Supabase가 사이드 프로젝트에 잘 맞는 까닭을 네 가지로 정리해요. 첫째, 이미 배운 SQL을 그대로 써요. 둘째, 서버를 따로 짓지 않아요. 데이터베이스, 로그인, 파일 저장소가 프로젝트 하나에 같이 켜져서, 주말 이틀을 서버 만드는 데 쓰지 않아도 돼요. 셋째, 무료 플랜으로 끝까지 해 볼 수 있어요. 넷째, 나중에 옮길 수 있어요. Supabase는 오픈 소스이고 속은 Postgres라서, 데이터를 SQL로 내려받아 직접 띄운 Postgres로 옮길 수 있어요. next-cafe도 표를 pg로 읽기 때문에 DATABASE_URL만 바꾸면 다른 Postgres로 옮기기 쉬워요." + PRICE)
 
 o = [sec("rt3")] + head(P6, "2강 전에 챙길 것")
-CK = [("next-cafe 프로젝트를 만들었어요", "무료 계정은 2개까지", SUPA),
+CK = [("next-cafe 프로젝트를 만들었어요", "무료로 켜 두는 것은 2개까지", SUPA),
       ("데이터베이스 비밀번호를 따로 적어 두었어요", "DATABASE_URL의 비밀번호 자리에 넣어요", ERRC),
       ("Connect 창에서 Transaction pooler 문자열을 찾았어요", "포트가 6543인 문자열", DATA),
       ("SQL Editor에서 select 한 줄을 돌려 봤어요", "Role postgres로 돌아요", BL),
@@ -498,7 +498,7 @@ W("rt3", o, "2강을 시작하기 전에 다섯 가지를 확인해요. next-caf
 # wrap up
 # =====================================================================================================================
 o = [sec("trouble")] + head("막힐 때", "이런 장면이 보이면 여기를 봐요")
-TR = [("새 프로젝트가 만들어지지 않아요", "무료 프로젝트 2개를 다 썼어요", "안 쓰는 프로젝트를 지워요"),
+TR = [("새 프로젝트가 만들어지지 않아요", "켜 둔 무료 프로젝트가 2개예요", "안 쓰는 것을 Pause project로 멈춰요"),
       ("프로젝트가 멈춰 있어요", "무료 프로젝트를 1주일 안 썼어요", "멈춘 화면에서 Resume project"),
       ("PGRST205 Could not find the table", "아직 그 표가 없어요", "2강에서 표를 만들어요"),
       ("42501 permission denied for table menus", "표 권한(GRANT)이 없어요", "정상이에요. 표는 pg로 읽어요"),
@@ -536,7 +536,7 @@ CA = [("DATABASE_URL", "postgresql://postgres.[PROJECT-REF]:\n  [YOUR-DATABASE-P
       ("3강의 두 줄", "NEXT_PUBLIC_SUPABASE_URL=https://[PROJECT-REF].supabase.co\nNEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_…"),
       ("특수문자", "@ 는 %40   # 은 %23   / 는 %2F"),
       ("확인 SQL", "select current_user, version();")]
-CB = [("무료 플랜", "프로젝트 2개 · 1주일 안 쓰면 멈춤\nDB 500MB · 파일 1GB(하나 50MB)\n월간 사용자 5만 명 · 백업 없음"),
+CB = [("무료 플랜", "켜 둔 프로젝트 2개 · 1주일 안 쓰면 멈춤\nDB 500MB · 파일 1GB(하나 50MB)\n월간 사용자 5만 명 · 백업 없음"),
       ("키", "publishable  브라우저에 보여도 돼요\nsecret       서버 전용, 이 과정은 안 써요"),
       ("연결 문자열", "Direct       5432 · IPv6\nSession      5432 · IPv4\nTransaction  6543 · IPv4"),
       ("다음", "2강 Database · 3강 Auth · 4강 Storage")]
