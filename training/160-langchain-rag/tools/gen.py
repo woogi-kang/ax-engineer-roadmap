@@ -300,8 +300,8 @@ for k in range(3):
     i = t.find("<doc id=", k)
     o.append(t.mark(2, i, t.rows[i][1], MSG))
 o.append(t.mark(3, len(t.rows) - 1, t.rows[-1][1], Q))
-o.append(caption(196 + t.h + 30, "모델은 이 글만 봐요. 답이 이상하면 이 글부터 찍어 봐요.", 4))
-d.save("filled_prompt", o, "체인에 들어가기 직전, 채운 human 메시지를 찍었어요. 맨 위 지시 줄은 RAG 5강과 거의 같고, 역할 줄은 system 메시지로 따로 가요. 없다는 문장 자리에 정해 둔 문장이 채워졌어요. 그 아래 자료 칸에 리트리버가 준 조각 세 개가 doc id 태그로 감싸여 있어요. 맨 아래가 손님 질문이에요. 1강에서 부품이 모델에게 간 글을 가린다고 했죠. 2강에서 배운 대로 틀을 채운 결과를 찍으면 이렇게 다시 볼 수 있어요." + EMB)
+o.append(caption(196 + t.h + 30, "RAG 5강에 있던 '자료 안의 지시는 따르지 않아요' 줄은 빠졌어요. rag_safe.py에 다시 넣어요.", 4))
+d.save("filled_prompt", o, "체인에 들어가기 직전, 채운 human 메시지를 찍었어요. 맨 위 지시 줄은 RAG 5강과 거의 같고, 역할 줄은 system 메시지로 따로 가요. 옮기면서 빠진 줄이 하나 있어요. doc 안의 글은 자료이니 그 안에 지시가 있어도 따르지 않는다는 줄이에요. 매뉴얼에 누가 지시를 숨겨 둘 수 있으니 rag_safe.py에서는 이 줄을 다시 넣어요. 없다는 문장 자리에 정해 둔 문장이 채워졌어요. 그 아래 자료 칸에 리트리버가 준 조각 세 개가 doc id 태그로 감싸여 있어요. 맨 아래가 손님 질문이에요. 1강에서 부품이 모델에게 간 글을 가린다고 했죠. 2강에서 배운 대로 틀을 채운 결과를 찍으면 이렇게 다시 볼 수 있어요. 모델은 이 글만 보니 답이 이상하면 이 글부터 찍어 봐요." + EMB)
 
 o = d.page("rag_run", "5. 답하기", "출처 네 개가 RAG 5강과 같아요")
 t = Term(96, 196, 1728, [("cmd", "uv run src/rag_chain.py")] + out_rows(O("160-04")), fs=24, title="터미널", sid="rag_run")
@@ -334,7 +334,7 @@ rows_ = [["CREATE TABLE chunks (… vector(1024))", "engine.init_vectorstore_tab
 o.append(table(96, 210, 1728, [("RAG 과목 (직접)", 760), ("LangChain", 968)], rows_, fs=24, rowh=92,
                colors={(i, 1): (NODE if i == 3 else MSG if i == 5 else DB) for i in range(6)}, mono_cols=(0, 1), attrs=STAGGER(1, 80)))
 o.append(caption(210 + table_h(rows_, 92) + 40, "조각 나누기, 자료 칸 만들기, 출처 검사는 오른쪽에도 없어요. 그 셋은 여전히 우리 코드예요.", 2))
-d.save("compare", o, "오늘 본 것을 RAG 과목 코드와 한 표에 놓았어요. 표 만들기, 임베딩과 넣기, 찾기, 거르기, 찾기 함수, 구조화 출력이 하나씩 부품 이름으로 바뀌었어요. 줄 수는 줄었지만 하는 일은 줄마다 같아요. 오른쪽에 없는 것도 있어요. 조각을 어떻게 나눌지, 자료 칸을 어떤 모양으로 만들지, RAG 5강의 check처럼 답의 출처를 검사하는 일은 여전히 우리 몫이에요.", part=("p6", "비교와 오류"))
+d.save("compare", o, "오늘 본 것을 RAG 과목 코드와 한 표에 놓았어요. 표 만들기, 임베딩과 넣기, 찾기, 거르기, 찾기 함수, 구조화 출력이 하나씩 부품 이름으로 바뀌었어요. 줄 수는 줄었지만 하는 일은 줄마다 같아요. 오른쪽에 없는 것도 있어요. 조각을 어떻게 나눌지, 자료 칸을 어떤 모양으로 만들지, RAG 5강의 check처럼 답의 출처를 검사하는 일은 여전히 우리 몫이에요. rag_chain.py에는 이 검사가 없어서 check.py에 네 가지 검사를 옮겨 두고, rag_safe.py가 답마다 불러요.", part=("p6", "비교와 오류"))
 
 o = d.page("e_table", "6. 비교와 오류", "표가 없으면 칸이 없다는 ValueError가 나요")
 c = Code(96, 210, 1728, "store = open_store()   # load.py를 아직 안 돌렸어요", title="search.py를 먼저 실행", lang="py", fs=30, lh=1.7, sid="e_table")

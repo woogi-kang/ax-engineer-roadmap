@@ -19,7 +19,7 @@
     "mcp_code",
     "mcp_run",
     "mcp_schema",
-    "versions",
+    "old_client",
     "middleware",
     "limits_code",
     "limit_end",

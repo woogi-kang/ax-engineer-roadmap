@@ -1,6 +1,6 @@
 """160강 README의 응답 칸을 실제로 실행해서 만들어요.
 
-2과목 4강의 vdb 컨테이너를 켜고 이 폴더에서 실행해요.
+RAG 4강의 vdb 컨테이너를 켜고 이 폴더에서 실행해요.
 
     uv run --with langchain==1.7.0 --with langchain-ollama==1.2.0 --with langchain-postgres==0.0.19 --with "psycopg[binary]" tools/gen_responses.py
 

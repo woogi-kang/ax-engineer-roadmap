@@ -1,0 +1,99 @@
+{
+ "v": 1,
+ "kind": "python",
+ "source": "tools/gen_practice.py",
+ "cells": [
+  {
+   "id": "ready",
+   "chain": "g",
+   "page": 7,
+   "title": "준비",
+   "part": "2 · 멈추기",
+   "hidden": true,
+   "code": "\"\"\"브라우저 실습 칸에서 쓰는 작은 LangGraph 흉내예요. Pyodide에는 langgraph가 없어요.\n\n5강과 6강에 나온 부분만 langgraph 1.3.5와 같은 순서, 같은 오류 문구로 움직여요.\ngen_practice.py가 이 파일을 practice.json의 숨은 칸에 넣고, 같은 칸을 진짜 langgraph로도 돌려 견줘요.\n\"\"\"\n\nimport sys\nimport types\n\nSTART, END = \"__start__\", \"__end__\"\n\n\nclass InvalidUpdateError(Exception):\n    pass\n\n\nclass _Stop(Exception):\n    pass\n\n\nclass Message:\n    KINDS = {\"user\": \"human\", \"assistant\": \"ai\"}\n\n    def __init__(self, role, content):\n        self.type, self.content = self.KINDS.get(role, role), content\n\n\nclass Interrupt:\n    def __init__(self, value):\n        self.value = value\n\n    def __repr__(self):\n        return f\"Interrupt(value={self.value!r})\"\n\n\nclass Command:\n    def __init__(self, resume=None):\n        self.resume = resume\n\n\nclass InMemorySaver:\n    def __init__(self):\n        self.box = {}\n\n\nclass MessagesState(dict):\n    __annotations__ = {\"messages\": list}\n\n\n_answers = []  # 지금 도는 노드가 받을 resume 값\n\n\ndef interrupt(value):\n    \"\"\"받을 값이 있으면 돌려주고, 없으면 노드를 여기서 멈춰요.\"\"\"\n    if _answers:\n        return _answers.pop(0)\n    raise _Stop(Interrupt(value))\n\n\nclass StateGraph:\n    def __init__(self, schema):\n        self.keys = list(schema.__annotations__)\n        self.nodes, self.edges, self.routes = {}, {}, {}\n\n    def add_node(self, name, func):\n        if name in self.nodes:\n            raise ValueError(f\"Node `{name}` already present.\")\n        self.nodes[name] = func\n\n    def add_edge(self, a, b):\n        self.edges[a] = b\n\n    def add_conditional_edges(self, a, func, names=None):\n        self.routes[a] = (func, names)\n\n    def compile(self, checkpointer=None):\n        for a in [*self.edges, *self.routes]:\n            if a != START and a not in self.nodes:\n                raise ValueError(f\"Found edge starting at unknown node '{a}'\")\n        if START not in self.edges and START not in self.routes:\n            raise ValueError(\"Graph must have an entrypoint: add at least one edge from START to another node\")\n        for b in self.edges.values():\n            if b != END and b not in self.nodes:\n                raise ValueError(f\"Found edge ending at unknown node `{b}`\")\n        for a, (func, names) in self.routes.items():\n            for b in names or []:\n                if b != END and b not in self.nodes:\n                    raise ValueError(f\"At '{a}' node, '{func.__name__}' branch found unknown target '{b}'\")\n        return Graph(self, checkpointer)\n\n\nclass Graph:\n    def __init__(self, builder, saver):\n        self.b, self.saver = builder, saver\n\n    def _merge(self, state, change):\n        for key, value in change.items():\n            if key not in self.b.keys:\n                continue  # 상태에 없는 키는 조용히 버려요\n            if key == \"messages\":\n                items = value if isinstance(value, list) else [value]\n                items = [Message(m[\"role\"], m[\"content\"]) if isinstance(m, dict) else m for m in items]\n                value = state.get(\"messages\", []) + items\n            state[key] = value\n\n    def _next(self, name, state):\n        if name in self.b.routes:\n            func, names = self.b.routes[name]\n            to = func(dict(state))\n            if names is not None and to not in names:\n                raise KeyError(to)\n            if to != END and to not in self.b.nodes:\n                print(f\"Task {name} with path ('__pregel_pull', '{name}') wrote to unknown channel branch:to:{to}, ignoring it.\", file=sys.stderr)\n                return END\n            return to\n        return self.b.edges.get(name, END)\n\n    def _thread(self, config):\n        if self.saver is None:\n            return None\n        thread = (config or {}).get(\"configurable\", {}).get(\"thread_id\")\n        if thread is None:\n            raise ValueError(\"Checkpointer requires one or more of the following 'configurable' keys: thread_id, checkpoint_ns, checkpoint_id\")\n        return thread\n\n    def _run(self, given, config):\n        thread = self._thread(config)\n        saved = self.saver.box.get(thread) if self.saver else None\n        state, at, done = dict(saved[0]) if saved else {}, None, []\n        if isinstance(given, Command):\n            if self.saver is None:\n                raise RuntimeError(\"Cannot use Command(resume=...) without checkpointer\")\n            if saved:\n                at, done = saved[1], saved[2] + [given.resume]\n            else:\n                done = [given.resume]\n        elif given is not None:\n            self._merge(state, given)\n        elif saved:\n            at, done = saved[1], saved[2]\n        if at is None:\n            at = self._next(START, state)\n        yield \"values\", dict(state)\n        while at != END:\n            _answers[:] = done\n            try:\n                change = self.b.nodes[at](dict(state))\n            except _Stop as stop:\n                self._save(thread, state, at, done)\n                yield \"stop\", stop.args[0]\n                return\n            finally:\n                _answers.clear()\n            if change is not None and not isinstance(change, dict):\n                raise InvalidUpdateError(f\"Expected dict, got {change}\")\n            done = []\n            self._merge(state, change or {})\n            known = {k: v for k, v in (change or {}).items() if k in self.b.keys}\n            now, at = at, self._next(at, state)\n            self._save(thread, state, at, [])\n            yield \"updates\", {now: known or None}\n            yield \"values\", dict(state)\n\n    def _save(self, thread, state, at, done):\n        if self.saver is not None:\n            self.saver.box[thread] = (dict(state), at, done)\n\n    def invoke(self, given, config=None):\n        result = {}\n        for kind, value in self._run(given, config):\n            if kind == \"values\":\n                result = value\n            if kind == \"stop\":\n                result = {**result, \"__interrupt__\": [value]}\n        return result\n\n    def stream(self, given, config=None, stream_mode=\"updates\"):\n        for kind, value in self._run(given, config):\n            if kind == stream_mode:\n                yield value\n            if kind == \"stop\":\n                yield {\"__interrupt__\": (value,)}\n\n    def get_state(self, config):\n        state, at, _ = self.saver.box.get(self._thread(config), ({}, END, []))\n        return types.SimpleNamespace(values=dict(state), next=() if at == END else (at,))\n\n\nfor _name, _things in {\n    \"langgraph\": {},\n    \"langgraph.graph\": {\"START\": START, \"END\": END, \"StateGraph\": StateGraph, \"MessagesState\": MessagesState},\n    \"langgraph.types\": {\"Command\": Command, \"interrupt\": interrupt, \"Interrupt\": Interrupt},\n    \"langgraph.checkpoint\": {},\n    \"langgraph.checkpoint.memory\": {\"InMemorySaver\": InMemorySaver},\n}.items():\n    _module = types.ModuleType(_name)\n    _module.__dict__.update(_things)\n    sys.modules[_name] = _module\n"
+  },
+  {
+   "id": "stop",
+   "chain": "g",
+   "page": 7,
+   "title": "큰 주문은 사장님께 묻고 멈추기",
+   "part": "2 · 멈추기",
+   "code": "# 할 일: owner_check가 사장님께 주문과 개수를 보여 주고 멈추게 고쳐요.\n# 여기서는 작은 LangGraph 흉내로 돌아요. 내 컴퓨터의 langgraph에서도 같은 코드가 돌아요.\nfrom typing import TypedDict\n\nfrom langgraph.checkpoint.memory import InMemorySaver\nfrom langgraph.graph import END, START, StateGraph\nfrom langgraph.types import Command, interrupt\n\n\nclass OrderState(TypedDict):\n    order: str\n    count: int\n    approved: bool\n\n\ndef owner_check(state: OrderState) -> dict:\n    # 지금은 묻지 않고 통과시켜요. 여기서 멈추고 사장님의 결정을 받아요.\n    return {\"approved\": True}\n\n\nbuilder = StateGraph(OrderState)\nbuilder.add_node(\"owner_check\", owner_check)\nbuilder.add_edge(START, \"owner_check\")\ngraph = builder.compile(checkpointer=InMemorySaver())\nconfig = {\"configurable\": {\"thread_id\": \"order-31\"}}\n\nresult = graph.invoke({\"order\": \"스콘\", \"count\": 40}, config)\nif \"__interrupt__\" in result:\n    print(\"사장님 화면:\", result[\"__interrupt__\"][0].value)\n    print(\"다음 노드:\", graph.get_state(config).next)\n    result = graph.invoke(Command(resume={\"action\": \"reject\"}), config)\nprint(\"승인:\", result[\"approved\"])",
+   "expect": [
+    "사장님 화면: {'order': '스콘', 'count': 40}",
+    "다음 노드: ('owner_check',)",
+    "승인: False"
+   ],
+   "diff": "owner_check에서 interrupt()로 order와 count를 넘기고, 돌려받은 결정의 action이 approve일 때만 approved를 True로 돌려줘요. 아래에서 사장님은 거절해요."
+  },
+  {
+   "id": "edit",
+   "chain": "g",
+   "page": 11,
+   "title": "금액을 고쳐서 승인하기",
+   "part": "3 · 이어 가기",
+   "code": "# 할 일: 사장님이 환불 금액을 고쳐서 승인할 수 있게 ask_owner를 고쳐요.\n# 여기서는 작은 LangGraph 흉내로 돌아요. 내 컴퓨터의 langgraph에서도 같은 코드가 돌아요.\nfrom typing import TypedDict\n\nfrom langgraph.checkpoint.memory import InMemorySaver\nfrom langgraph.graph import END, START, StateGraph\nfrom langgraph.types import Command, interrupt\n\n\nclass RefundState(TypedDict):\n    order: str\n    amount: int\n    approved: bool\n\n\ndef ask_owner(state: RefundState) -> dict:\n    decision = interrupt({\"order\": state[\"order\"], \"amount\": state[\"amount\"]})\n    return {\"approved\": decision[\"action\"] == \"approve\"}\n\n\ndef refund(state: RefundState) -> dict:\n    print(f\"환불 처리: {state['order']} {state['amount']:,}원\")\n    return {}\n\n\ndef after_ask(state: RefundState) -> str:\n    return \"refund\" if state[\"approved\"] else END\n\n\ndef build(checkpointer):\n    builder = StateGraph(RefundState)\n    builder.add_node(\"ask_owner\", ask_owner)\n    builder.add_node(\"refund\", refund)\n    builder.add_edge(START, \"ask_owner\")\n    builder.add_conditional_edges(\"ask_owner\", after_ask, [\"refund\", END])\n    builder.add_edge(\"refund\", END)\n    return builder.compile(checkpointer=checkpointer)\n\n\ngraph = build(InMemorySaver())\nconfig = {\"configurable\": {\"thread_id\": \"refund-8\"}}\ngraph.invoke({\"order\": \"케이크 2조각\", \"amount\": 13000}, config)\n\n# 한 조각은 이미 드셨어요. 사장님이 금액을 고쳐서 승인해요.\nresult = graph.invoke(Command(resume={\"action\": \"edit\", \"amount\": 6500}), config)\nprint(\"승인:\", result[\"approved\"])",
+   "expect": [
+    "환불 처리: 케이크 2조각 6,500원",
+    "승인: True"
+   ],
+   "diff": "사장님이 edit을 골랐는데 환불이 안 됐어요. action이 edit이면 결정에 담긴 금액으로 바꾸고 승인하게 ask_owner를 고쳐요."
+  },
+  {
+   "id": "shared",
+   "chain": "g",
+   "page": 14,
+   "title": "다른 프로그램에서도 보이게 저장하기",
+   "part": "4 · DB에 저장",
+   "code": "# 할 일: 두 프로그램이 같은 저장소(DISK)를 보게 고쳐요.\n# 여기서는 작은 LangGraph 흉내로 돌아요. 내 컴퓨터의 langgraph에서도 같은 코드가 돌아요.\nfrom typing import TypedDict\n\nfrom langgraph.checkpoint.memory import InMemorySaver\nfrom langgraph.graph import END, START, StateGraph\nfrom langgraph.types import Command, interrupt\n\n\nclass RefundState(TypedDict):\n    order: str\n    amount: int\n    approved: bool\n\n\ndef ask_owner(state: RefundState) -> dict:\n    decision = interrupt({\"order\": state[\"order\"], \"amount\": state[\"amount\"]})\n    return {\"approved\": decision[\"action\"] == \"approve\"}\n\n\ndef refund(state: RefundState) -> dict:\n    print(f\"환불 처리: {state['order']} {state['amount']:,}원\")\n    return {}\n\n\ndef after_ask(state: RefundState) -> str:\n    return \"refund\" if state[\"approved\"] else END\n\n\ndef build(checkpointer):\n    builder = StateGraph(RefundState)\n    builder.add_node(\"ask_owner\", ask_owner)\n    builder.add_node(\"refund\", refund)\n    builder.add_edge(START, \"ask_owner\")\n    builder.add_conditional_edges(\"ask_owner\", after_ask, [\"refund\", END])\n    builder.add_edge(\"refund\", END)\n    return builder.compile(checkpointer=checkpointer)\n\n\n# 프로그램 밖에 있는 저장소예요. 수업에서는 PostgreSQL이 이 자리에 있어요.\nDISK = InMemorySaver()\n\n\ndef morning_program() -> None:\n    graph = build(InMemorySaver())\n    graph.invoke({\"order\": \"라떼 2잔\", \"amount\": 9000}, {\"configurable\": {\"thread_id\": \"refund-2\"}})\n    print(\"아침 프로그램: 요청을 받고 끝났어요.\")\n\n\ndef evening_program() -> None:\n    graph = build(InMemorySaver())\n    saved = graph.get_state({\"configurable\": {\"thread_id\": \"refund-2\"}})\n    print(\"저녁 프로그램:\", saved.values, saved.next)\n\n\nmorning_program()\nevening_program()",
+   "expect": [
+    "아침 프로그램: 요청을 받고 끝났어요.",
+    "저녁 프로그램: {'order': '라떼 2잔', 'amount': 9000} ('ask_owner',)"
+   ],
+   "diff": "저녁 프로그램이 아침에 받은 요청을 못 찾아요. 두 프로그램이 저마다 만든 메모리 대신 DISK를 쓰게 고쳐요."
+  },
+  {
+   "id": "stock",
+   "chain": "g",
+   "page": 19,
+   "title": "재고가 두 번 빠지는 노드 나누기",
+   "part": "5 · 다시 실행 함정",
+   "code": "# 할 일: 재고를 한 번만 빼되, 사장님을 기다리는 동안에도 빠져 있게 고쳐요.\n# 여기서는 작은 LangGraph 흉내로 돌아요. 내 컴퓨터의 langgraph에서도 같은 코드가 돌아요.\nfrom typing import TypedDict\n\nfrom langgraph.checkpoint.memory import InMemorySaver\nfrom langgraph.graph import END, START, StateGraph\nfrom langgraph.types import Command, interrupt\n\n\nstock = {\"스콘\": 50}\n\n\nclass OrderState(TypedDict):\n    count: int\n    approved: bool\n\n\ndef reserve_and_wait(state: OrderState) -> dict:\n    stock[\"스콘\"] -= state[\"count\"]  # 다른 손님에게 팔리지 않게 미리 빼 둬요.\n    decision = interrupt({\"count\": state[\"count\"]})\n    return {\"approved\": decision[\"action\"] == \"approve\"}\n\n\nbuilder = StateGraph(OrderState)\nbuilder.add_node(\"reserve_and_wait\", reserve_and_wait)\nbuilder.add_edge(START, \"reserve_and_wait\")\ngraph = builder.compile(checkpointer=InMemorySaver())\nconfig = {\"configurable\": {\"thread_id\": \"order-31\"}}\n\ngraph.invoke({\"count\": 20}, config)\nprint(\"기다리는 동안 재고:\", stock[\"스콘\"])\ngraph.invoke(Command(resume={\"action\": \"approve\"}), config)\nprint(\"승인한 뒤 재고:\", stock[\"스콘\"])",
+   "expect": [
+    "기다리는 동안 재고: 30",
+    "승인한 뒤 재고: 30"
+   ],
+   "diff": "스콘 20개 주문인데 재고가 40개 빠졌어요. 기다리는 동안에도, 승인한 뒤에도 재고가 30이 되게 노드를 나눠요."
+  },
+  {
+   "id": "guard",
+   "chain": "g",
+   "page": 21,
+   "title": "두 번 누른 버튼과 잘못 누른 번호 막기",
+   "part": "6 · 비교와 오류",
+   "code": "# 할 일: 기다리는 건이 없으면 '기다리는 환불이 없어요'를 찍고 멈추게 approve를 고쳐요.\n# 여기서는 작은 LangGraph 흉내로 돌아요. 내 컴퓨터의 langgraph에서도 같은 코드가 돌아요.\nfrom typing import TypedDict\n\nfrom langgraph.checkpoint.memory import InMemorySaver\nfrom langgraph.graph import END, START, StateGraph\nfrom langgraph.types import Command, interrupt\n\n\nclass RefundState(TypedDict):\n    order: str\n    amount: int\n    approved: bool\n\n\ndef ask_owner(state: RefundState) -> dict:\n    decision = interrupt({\"order\": state[\"order\"], \"amount\": state[\"amount\"]})\n    return {\"approved\": decision[\"action\"] == \"approve\"}\n\n\ndef refund(state: RefundState) -> dict:\n    print(f\"환불 처리: {state['order']} {state['amount']:,}원\")\n    return {}\n\n\ndef after_ask(state: RefundState) -> str:\n    return \"refund\" if state[\"approved\"] else END\n\n\ndef build(checkpointer):\n    builder = StateGraph(RefundState)\n    builder.add_node(\"ask_owner\", ask_owner)\n    builder.add_node(\"refund\", refund)\n    builder.add_edge(START, \"ask_owner\")\n    builder.add_conditional_edges(\"ask_owner\", after_ask, [\"refund\", END])\n    builder.add_edge(\"refund\", END)\n    return builder.compile(checkpointer=checkpointer)\n\n\ngraph = build(InMemorySaver())\ngraph.invoke({\"order\": \"스콘 1개\", \"amount\": 3500}, {\"configurable\": {\"thread_id\": \"refund-3\"}})\n\n\ndef approve(thread_id: str) -> None:\n    config = {\"configurable\": {\"thread_id\": thread_id}}\n    # 이어 가기 전에 여기서 확인해요.\n    graph.invoke(Command(resume={\"action\": \"approve\"}), config)\n    print(f\"{thread_id}: 승인했어요\")\n\n\napprove(\"refund-3\")\napprove(\"refund-3\")  # 버튼을 두 번 눌렀어요.\napprove(\"refund-33\")  # 번호를 잘못 눌렀어요.",
+   "expect": [
+    "환불 처리: 스콘 1개 3,500원",
+    "refund-3: 승인했어요",
+    "refund-3: 기다리는 환불이 없어요",
+    "refund-33: 기다리는 환불이 없어요"
+   ],
+   "diff": "두 번 누른 승인도 승인했다고 하고, 없는 번호는 KeyError로 멈춰요. get_state(config)로 기다리는 건이 있는지 먼저 봐요. 없으면 ‘번호: 기다리는 환불이 없어요’를 찍고 돌아가요."
+  },
+  {
+   "id": "inbox",
+   "chain": "g",
+   "page": 24,
+   "title": "사라진 환불 요청 찾기",
+   "part": "7 · 실제 상황",
+   "code": "# 할 일: 환불 요청 세 건이 모두 대기 목록에 남게 thread_id를 고쳐요.\n# 여기서는 작은 LangGraph 흉내로 돌아요. 내 컴퓨터의 langgraph에서도 같은 코드가 돌아요.\nfrom typing import TypedDict\n\nfrom langgraph.checkpoint.memory import InMemorySaver\nfrom langgraph.graph import END, START, StateGraph\nfrom langgraph.types import Command, interrupt\n\n\nclass RefundState(TypedDict):\n    order: str\n    amount: int\n    approved: bool\n\n\ndef ask_owner(state: RefundState) -> dict:\n    decision = interrupt({\"order\": state[\"order\"], \"amount\": state[\"amount\"]})\n    return {\"approved\": decision[\"action\"] == \"approve\"}\n\n\ndef refund(state: RefundState) -> dict:\n    print(f\"환불 처리: {state['order']} {state['amount']:,}원\")\n    return {}\n\n\ndef after_ask(state: RefundState) -> str:\n    return \"refund\" if state[\"approved\"] else END\n\n\ndef build(checkpointer):\n    builder = StateGraph(RefundState)\n    builder.add_node(\"ask_owner\", ask_owner)\n    builder.add_node(\"refund\", refund)\n    builder.add_edge(START, \"ask_owner\")\n    builder.add_conditional_edges(\"ask_owner\", after_ask, [\"refund\", END])\n    builder.add_edge(\"refund\", END)\n    return builder.compile(checkpointer=checkpointer)\n\n\ngraph = build(InMemorySaver())\n\nREQUESTS = [\n    {\"number\": 101, \"name\": \"민지\", \"order\": \"케이크 1조각\", \"amount\": 6500},\n    {\"number\": 102, \"name\": \"도윤\", \"order\": \"라떼 2잔\", \"amount\": 9000},\n    {\"number\": 103, \"name\": \"민지\", \"order\": \"스콘 1개\", \"amount\": 3500},\n]\n\n\ndef thread_of(request: dict) -> str:\n    return request[\"name\"]\n\n\nfor request in REQUESTS:\n    config = {\"configurable\": {\"thread_id\": thread_of(request)}}\n    graph.invoke({\"order\": request[\"order\"], \"amount\": request[\"amount\"]}, config)\n\n# 승인함: 겹치지 않는 thread_id마다 기다리는 환불을 찾아요.\ntotal = 0\nfor thread_id in dict.fromkeys(thread_of(request) for request in REQUESTS):\n    saved = graph.get_state({\"configurable\": {\"thread_id\": thread_id}})\n    if saved.next:\n        print(\"대기:\", saved.values[\"order\"], f\"{saved.values['amount']:,}원\")\n        total += saved.values[\"amount\"]\nprint(f\"합계 {total:,}원\")",
+   "expect": [
+    "대기: 케이크 1조각 6,500원",
+    "대기: 라떼 2잔 9,000원",
+    "대기: 스콘 1개 3,500원",
+    "합계 19,000원"
+   ],
+   "diff": "요청은 세 건인데 대기 목록에는 두 건만 있어요. 오류는 없어요. thread_of를 고쳐서 세 건, 합계 19,000원이 나오게 해요."
+  }
+ ]
+}

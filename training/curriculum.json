@@ -438,7 +438,7 @@
      "commands": "`PGEngine.from_connection_string()` `PGVectorStore.create_sync()` `similarity_search_with_score()` `as_retriever()`", "slides": "langchain-rag-slides.html", "level": "응용", "keyword": "PGVectorStore"},
     {"dir": "161-langchain-agent", "title": "에이전트와 도구", "short": "에이전트와 도구", "track": "AI",
      "goal": "@tool과 MCP 서버의 도구를 create_agent()에 주고, 호출 횟수를 막고, 주문 같은 일은 사람이 승인하게 해요",
-     "commands": "`@tool` `create_agent(..., system_prompt=...)` `MultiServerMCPClient` `ToolCallLimitMiddleware` `HumanInTheLoopMiddleware`", "slides": "langchain-agent-slides.html", "level": "응용", "keyword": "@tool · 미들웨어"},
+     "commands": "`@tool` `create_agent(..., system_prompt=...)` `MCPAdapter` `ToolCallLimitMiddleware` `HumanInTheLoopMiddleware`", "slides": "langchain-agent-slides.html", "level": "응용", "keyword": "@tool · 미들웨어"},
     {"dir": "162-langgraph-state", "title": "LangGraph 1: 상태와 분기", "short": "LangGraph 1: 상태와 분기", "track": "AI",
      "goal": "상태, 노드, 엣지로 리뷰 답글 그래프를 그리고, 조건 엣지로 분기하고, thread_id로 대화를 기억하게 해요",
      "commands": "`StateGraph(State)` `add_node()` `add_conditional_edges()` `stream_mode=\"updates\"` `InMemorySaver()` `thread_id`", "slides": "langgraph-state-slides.html", "level": "응용", "keyword": "StateGraph"},

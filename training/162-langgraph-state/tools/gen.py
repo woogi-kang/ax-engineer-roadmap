@@ -418,7 +418,7 @@ o.append(p(f"position:absolute;left:1004px;top:{ly}px;width:820px;font-size:36px
 o.append(p(f"position:absolute;left:1004px;top:{ly + 76}px;width:820px;font-family:{MONO};font-size:34px;color:{ST};white-space:nowrap",
            "[1, 2, 3] + [4] → [1, 2, 3, 4]", rise(3)))
 o.append(caption(ly + 190, "모델에는 SYSTEM 뒤에 이 목록이 통째로 들어가요. 대화가 길어지면 토큰도 늘어요.", 4))
-d.save("log", o, "table-1에 두 번 물은 뒤 상태의 messages를 하나씩 찍었어요. human과 ai가 번갈아 네 개 있어요. 우리가 넘긴 건 손님 말 두 개뿐이고, 도우미 말 두 개는 chat 노드가 돌려준 값이 끝에 붙은 거예요. 아래는 두 상태의 차이예요. 리뷰 그래프의 label은 새 값이 오면 바꿔 쓰고, messages는 목록 끝에 붙여요. 대화가 길어질수록 모델에 들어가는 토큰도 늘어나니, 오래된 기록을 줄이는 방법은 6과목 비용 강의에서 다뤄요. 기록 1번과 2번 줄은 앞 장의 출력과 같은 대화를 다시 돌린 결과예요." + RUNN)
+d.save("log", o, "table-1에 두 번 물은 뒤 상태의 messages를 하나씩 찍었어요. human과 ai가 번갈아 네 개 있어요. 우리가 넘긴 건 손님 말 두 개뿐이고, 도우미 말 두 개는 chat 노드가 돌려준 값이 끝에 붙은 거예요. 아래는 두 상태의 차이예요. 리뷰 그래프의 label은 새 값이 오면 바꿔 쓰고, messages는 목록 끝에 붙여요. 대화가 길어질수록 모델에 들어가는 토큰도 늘어나니, 오래된 기록을 줄이는 방법은 LLM 운영 1강에서 다뤄요. 기록 1번과 2번 줄은 앞 장의 출력과 같은 대화를 다시 돌린 결과예요." + RUNN)
 
 # =====================================================================================================================
 # part 6: 비교와 오류
@@ -494,7 +494,7 @@ def pick_desk(state: AskState) -> str:
 builder.add_conditional_edges("sort_question", pick_desk,
                               ["order_desk", "refund_desk", "other_desk"])'''
 o = d.page("desk_code", "7. 실제 상황", "문의를 주문, 환불, 기타로 나눠 담당 노드로 보내요")
-c = Code(96, 200, 1160, DESK, title="tools/gen_slides_extra.py", fs=24, sid="desk_code")
+c = Code(96, 200, 1160, DESK, title="desk_graph.py", fs=24, sid="desk_code")
 o.append(c.html())
 o.append(c.lsp(1, 0, 2))
 o.append(c.lsp(2, 4, 6))
@@ -509,7 +509,7 @@ for y, name, lab in zip(ys, ("order_desk", "refund_desk", "other_desk"), ("주�
     o.append(svg_line(3, 1350, y, 1500, y, ST))
     o.append(label(1424, y - 32, lab, ST, 3, size=28, mono=False))
 o.append(caption(c.top + c.h + 46, "담당 노드의 답은 정해 둔 문장이에요. 모델은 분류에서만 한 번 불러요.", 4, w=1160))
-d.save("desk_code", o, "배운 것을 섞어서 카페 문의 창구를 만들어요. 손님 문의를 주문, 환불, 기타 셋으로 분류하는 노드 sort_question이 있고, 담당 노드 셋이 있어요. 분류는 리뷰 그래프처럼 with_structured_output과 Literal로 셋 중 하나만 나오게 해요. pick_desk가 분류 결과를 보고 담당 노드 이름을 돌려주고, 조건부 엣지가 그 노드로 보내요. 담당 노드는 정해 둔 안내 문장을 돌려줘서 모델을 부르지 않아요. 전체 코드는 이 강의 폴더의 tools/gen_slides_extra.py에 있어요.", part=("p7", "실제 상황"))
+d.save("desk_code", o, "배운 것을 섞어서 카페 문의 창구를 만들어요. 손님 문의를 주문, 환불, 기타 셋으로 분류하는 노드 sort_question이 있고, 담당 노드 셋이 있어요. 분류는 리뷰 그래프처럼 with_structured_output과 Literal로 셋 중 하나만 나오게 해요. pick_desk가 분류 결과를 보고 담당 노드 이름을 돌려주고, 조건부 엣지가 그 노드로 보내요. 담당 노드는 정해 둔 안내 문장을 돌려줘서 모델을 부르지 않아요. 전체 코드는 이 강의 폴더의 src/desk_graph.py에 있어요.", part=("p7", "실제 상황"))
 
 o = d.page("desk_run", "7. 실제 상황", "주차 문의가 주문 담당으로 갔어요. 분류가 틀렸어요")
 t = Term(96, 200, 1728, out_rows(O("162-12"), "ai"), fs=29, title="터미널 · 문의 세 개를 stream으로", sid="desk_run")
@@ -520,7 +520,7 @@ pk = t.find("주차")
 o.append(t.box(2, pk + 1, "'topic': '주문'", ERR, pad=-1, width=3))
 o.append(t.tag(2, pk + 1, "기타여야 해요", ERR))
 o.append(caption(t.top + t.h + 44, "길은 코드대로 갔어요. 틀린 건 분류예요. 7강에서 이런 예를 모아 채점해요.", 3))
-d.save("desk_run", o, "문의 세 개를 stream의 updates로 넣었어요. 아이스 라떼 포장 문의는 주문, 상한 케이크 환불 문의는 환불로 가서 맞는 담당이 답했어요. 그런데 주차 문의도 주문으로 분류돼서 주문 담당이 답했어요. 그래프의 길은 코드대로 정확히 갔어요. 틀린 건 모델의 분류예요. 분류 프롬프트에 기타의 예시가 하나도 없어서 그래요. 이렇게 틀리는 문의를 모아 두고 프롬프트를 고칠 때마다 점수를 매기는 방법을 7강에서 배워요." + RUNN)
+d.save("desk_run", o, "문의 세 개를 stream의 updates로 넣었어요. 아이스 라떼 포장 문의는 주문, 상한 케이크 환불 문의는 환불로 가서 맞는 담당이 답했어요. 그런데 주차 문의도 주문으로 분류돼서 주문 담당이 답했어요. 그래프의 길은 코드대로 정확히 갔어요. 틀린 건 모델의 분류예요. 분류 프롬프트에는 셋을 나누는 기준도 예시도 없어요. 예시를 더하면 나아지는지는 다시 재 봐야 알아요. 이렇게 틀리는 문의를 모아 두고 프롬프트를 고칠 때마다 점수를 매기는 방법을 7강에서 배워요." + RUNN)
 
 # =====================================================================================================================
 # wrap

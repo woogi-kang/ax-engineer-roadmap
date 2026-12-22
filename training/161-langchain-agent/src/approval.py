@@ -1,19 +1,14 @@
 import asyncio
+from pathlib import Path
 
 from langchain.agents import create_agent
 from langchain.agents.middleware import HumanInTheLoopMiddleware
 from langchain.chat_models import init_chat_model
-from langchain_mcp_adapters.client import MultiServerMCPClient
+from langchain.mcp import MCPAdapter
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.types import Command
 
-SERVERS = {
-    "cafe": {
-        "transport": "stdio",
-        "command": "uv",
-        "args": ["run", "--quiet", "--with", "mcp==2.4.0", "cafe_server.py"],
-    }
-}
+SERVER = Path("cafe_server.py")
 model = init_chat_model("ollama:qwen3:4b-instruct-2507-q4_K_M", temperature=0, seed=7)
 
 # 실제 화면이라면 버튼으로 받을 사장님의 결정이에요. 첫 주문은 승인, 둘째는 거절해요.
@@ -21,7 +16,8 @@ DECISIONS = [{"type": "approve"}, {"type": "reject", "message": "지금은 재�
 
 
 async def main() -> None:
-    tools = await MultiServerMCPClient(SERVERS).get_tools()
+    async with MCPAdapter(SERVER) as adapter:
+        tools = await adapter.list_tools()
     agent = create_agent(
         model,
         tools=tools,
@@ -39,6 +35,7 @@ async def main() -> None:
         print("멈춤:", request["name"], request["args"])
         print("사장님 결정:", decision["type"])
 
+        # 결정은 멈춘 도구 수만큼, 같은 순서로 보내요. 여기서는 주문이 하나라 결정도 하나예요.
         result = await agent.ainvoke(Command(resume={"decisions": [decision]}), config)
         print("[tool]", result["messages"][-2].text)
         print("[ai]", result["messages"][-1].content)

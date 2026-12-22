@@ -4,8 +4,8 @@
 
     uv run --with langchain==1.7.0 --with langchain-ollama==1.2.0 tools/gen_responses.py
 
-결과는 tools/out/164-NN.txt에만 저장해요. LangSmith 계정이 있어야 하는 164-05, 164-06은
-여기서 만들지 않아요. 계정이 있는 컴퓨터에서 README의 명령을 실행하고 출력을 넣어요.
+결과는 tools/out/164-NN.txt에만 저장해요. 164-05(키 없이 켰을 때의 메시지)는 키가 없으면 401로 거절하는
+연습용 주소를 내 컴퓨터에 띄워 따로 받았어요. LangSmith 계정이 있어야 나오는 출력은 싣지 않아요.
 """
 
 import json

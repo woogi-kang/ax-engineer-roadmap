@@ -1,9 +1,8 @@
 """161강 슬라이드에만 쓰는 실제 출력을 받아요. README 응답 칸(gen_responses.py)과 따로 둬요.
 
-    uv run --with langchain==1.7.0 --with langchain-ollama==1.2.0 --with langchain-mcp-adapters==0.3.2 tools/gen_slides_extra.py
+    uv run --with "langchain[mcp]==1.7.0" --with langchain-ollama==1.2.0 --with mcp==2.4.0 tools/gen_slides_extra.py
 
-카페 서버는 mcp 2.4.0이 설치된 파이썬으로 띄워요. 기본은 uv run --quiet --with mcp==2.4.0 이고,
-MCP_PYTHON 환경 변수에 mcp 2.4.0 가상 환경의 파이썬을 주면 그걸로 띄워요(작업 컴퓨터는 이 방법을 썼어요).
+카페 서버는 MCPAdapter가 이 파일을 돌리는 파이썬으로 띄워요.
 결과는 tools/out/161-07.txt~161-12.txt에 저장돼요. 모델을 부르는 것은 11 한 번이고, 주문은 승인 전에 멈춰서
 orders.json은 생기지 않아요.
 """
@@ -12,6 +11,7 @@ import asyncio
 import json
 import os
 import sys
+import warnings
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -23,17 +23,13 @@ os.chdir(SRC)
 from langchain.agents import create_agent  # noqa: E402
 from langchain.agents.middleware import HumanInTheLoopMiddleware  # noqa: E402
 from langchain.chat_models import init_chat_model  # noqa: E402
-from langchain_mcp_adapters.client import MultiServerMCPClient  # noqa: E402
 from langgraph.checkpoint.memory import InMemorySaver  # noqa: E402
 from langgraph.types import Command  # noqa: E402
 
 from cafe_tools import get_price  # noqa: E402
 
-MCP_PYTHON = os.environ.get("MCP_PYTHON")
-SERVER = ({"transport": "stdio", "command": MCP_PYTHON, "args": ["cafe_server.py"]} if MCP_PYTHON else
-          {"transport": "stdio", "command": "uv", "args": ["run", "--quiet", "--with", "mcp==2.4.0", "cafe_server.py"]})
-SERVER["env"] = dict(os.environ)  # 작업 컴퓨터의 프록시 설정을 서버에도 넘겨요(수강생 컴퓨터에서는 필요 없어요).
-SERVERS = {"cafe": SERVER}
+with warnings.catch_warnings(record=True) as caught:  # 12 불러올 때 나오는 베타 경고
+    from langchain.mcp import MCPAdapter  # noqa: E402
 
 
 def save(case_id, text):
@@ -41,15 +37,7 @@ def save(case_id, text):
     print("저장", case_id)
 
 
-# 12 어댑터와 mcp 2.4.0을 한 프로젝트에 같이 설치하려 할 때 (uv pip compile로 풀이만 해 봐요)
-import subprocess  # noqa: E402
-import tempfile  # noqa: E402
-
-with tempfile.TemporaryDirectory() as tmp:
-    (Path(tmp) / "req.in").write_text("langchain-mcp-adapters==0.3.2\nmcp==2.4.0\n", encoding="utf-8")
-    done = subprocess.run(["uv", "pip", "compile", "req.in"], capture_output=True, text=True, cwd=tmp, timeout=120,
-                          stdin=subprocess.DEVNULL, env={k: v for k, v in os.environ.items() if k != "UV_NATIVE_TLS"})
-save("161-12", "\n".join(l.rstrip() for l in done.stderr.strip().splitlines() if not l.startswith("warning:")))
+save("161-12", f"{type(caught[0].message).__name__}: {caught[0].message}")
 
 # 07 @tool이 만든 객체의 종류, 함수처럼 부를 때
 lines = [">>> type(get_price).__name__", f"'{type(get_price).__name__}'", '>>> get_price("라떼")']
@@ -61,7 +49,8 @@ save("161-07", "\n".join(lines))
 
 
 async def main():
-    tools = await MultiServerMCPClient(SERVERS).get_tools()
+    async with MCPAdapter(Path("cafe_server.py")) as adapter:
+        tools = await adapter.list_tools()
 
     # 08 MCP 서버에서 불러온 도구 두 개의 입력 스키마
     lines = []

@@ -84,7 +84,7 @@ except (OutputParserException, ValidationError) as err:
     save("159-10", "\n".join(str(err).splitlines()[:3]))
 
 # 11 회사 패키지를 안 넣고 다른 회사 모델을 만들 때
-save("159-11", last_line("from langchain.chat_models import init_chat_model\ninit_chat_model('openai:gpt-5-mini')"))
+save("159-11", last_line("from langchain.chat_models import init_chat_model\ninit_chat_model('openai:gpt-6.1-terra')"))
 
 # 12 prompt | model의 종류
 save("159-12", f">>> type(prompt | model).__name__\n'{type(prompt | model).__name__}'")
