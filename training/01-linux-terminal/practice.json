@@ -531,9 +531,13 @@
      "cmd": "ls",
      "out": [
       "folder  my  notes  todo.md",
-      "",
       "# 이렇게 고쳐요"
      ],
+     "cwd": "~/practice"
+    },
+    {
+     "cmd": "rm -r my folder",
+     "out": [],
      "cwd": "~/practice"
     },
     {
@@ -542,9 +546,14 @@
      "cwd": "~/practice"
     },
     {
-     "cmd": "ls",
+     "cmd": "touch \"my folder/a.md\"",
+     "out": [],
+     "cwd": "~/practice"
+    },
+    {
+     "cmd": "ls \"my folder\"",
      "out": [
-      "'my folder'"
+      "a.md"
      ],
      "cwd": "~/practice"
     }
