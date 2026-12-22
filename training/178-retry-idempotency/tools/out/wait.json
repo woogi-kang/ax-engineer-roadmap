@@ -1,0 +1,48 @@
+[
+ {
+  "key": "k-5",
+  "a": [
+   "shop_demo=# BEGIN;",
+   "BEGIN",
+   "shop_demo=*# INSERT INTO cafe_order",
+   "shop_demo-*#   (idem_key, menu_id, qty)",
+   "shop_demo-*# VALUES ('k-5', 1, 2)",
+   "shop_demo-*# ON CONFLICT (idem_key)",
+   "shop_demo-*# DO NOTHING;",
+   "INSERT 0 1",
+   "shop_demo=*# COMMIT;",
+   "COMMIT"
+  ],
+  "b": [
+   "shop_demo=# INSERT INTO cafe_order",
+   "shop_demo-#   (idem_key, menu_id, qty)",
+   "shop_demo-# VALUES ('k-5', 1, 2)",
+   "shop_demo-# ON CONFLICT (idem_key)",
+   "shop_demo-# DO NOTHING;",
+   "INSERT 0 0"
+  ]
+ },
+ {
+  "key": "k-6",
+  "a": [
+   "shop_demo=# BEGIN;",
+   "BEGIN",
+   "shop_demo=*# INSERT INTO cafe_order",
+   "shop_demo-*#   (idem_key, menu_id, qty)",
+   "shop_demo-*# VALUES ('k-6', 1, 2)",
+   "shop_demo-*# ON CONFLICT (idem_key)",
+   "shop_demo-*# DO NOTHING;",
+   "INSERT 0 1",
+   "shop_demo=*# ROLLBACK;",
+   "ROLLBACK"
+  ],
+  "b": [
+   "shop_demo=# INSERT INTO cafe_order",
+   "shop_demo-#   (idem_key, menu_id, qty)",
+   "shop_demo-# VALUES ('k-6', 1, 2)",
+   "shop_demo-# ON CONFLICT (idem_key)",
+   "shop_demo-# DO NOTHING;",
+   "INSERT 0 1"
+  ]
+ }
+]

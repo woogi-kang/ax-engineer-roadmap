@@ -1,0 +1,15 @@
+$ uv run send_all.py
+k1-0001 {'menuId': 1, 'qty': 2}
+  1번째: None 답을 못 받았어요: timed out
+  0.7초 기다려요 (길어야 1초)
+  2번째: None 답을 못 받았어요: timed out
+  0.8초 기다려요 (길어야 2초)
+  3번째: None 답을 못 받았어요: timed out
+  1.4초 기다려요 (길어야 4초)
+  4번째: None 답을 못 받았어요: timed out
+  dead_letter에 남겼어요
+k1-0002 {'menuId': 9, 'qty': 1}
+  1번째: 400 {"error": "9번 메뉴는 없어요"}
+  dead_letter에 남겼어요
+k1-0003 {'menuId': 3, 'qty': 1}
+  1번째: 201 {"id": 5, "menuId": 3, "qty": 1}

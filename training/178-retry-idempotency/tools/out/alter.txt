@@ -1,0 +1,4 @@
+shop_demo=# TRUNCATE cafe_order RESTART IDENTITY;
+TRUNCATE TABLE
+shop_demo=# ALTER TABLE cafe_order ADD COLUMN idem_key TEXT NOT NULL UNIQUE;
+ALTER TABLE

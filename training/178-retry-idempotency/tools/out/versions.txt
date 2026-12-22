@@ -1,0 +1,11 @@
+$ uv --version
+uv 0.14.0 (5fa93ac02 2026-12-17 aarch64-apple-darwin)
+$ uv run python -V
+Python 3.14.1
+$ curl --version | head -1
+curl 8.7.1 (x86_64-apple-darwin25.0) libcurl/8.7.1 (SecureTransport) LibreSSL/3.3.6 zlib/1.2.12 nghttp2/1.68.1
+shop_demo=# SHOW server_version;
+ server_version
+-----------------
+ 17.8 (Homebrew)
+(1 row)
