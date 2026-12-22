@@ -1,0 +1,4 @@
+$ uv run try_min.py
+{'모카': 5500}
+$ uv run report.py tue.txt --total
+30500

@@ -1,0 +1,7 @@
+$ cat mon.txt tue.txt wed.txt | REPORT_MIN=20000 uv run report.py - > sum.txt
+건너뜀: 모카 5500 두잔
+$ echo $?
+0
+$ cat sum.txt
+아메리카노 36000
+라떼 30000

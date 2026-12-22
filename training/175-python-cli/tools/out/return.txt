@@ -1,0 +1,4 @@
+$ uv run report.py sun.txt
+파일이 없어요: sun.txt
+$ echo $?
+0

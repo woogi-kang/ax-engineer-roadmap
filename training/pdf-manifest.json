@@ -511,5 +511,8 @@
   },
   "extras/ai-branding/ai-branding-slides.pdf": {
     "htmlSha256": "e5e09972d734dfaee7d51d91a867bfba8e49516db5eb121c233ec360a16fda51"
+  },
+  "175-python-cli/python-cli-slides.pdf": {
+    "htmlSha256": "12c1a8f7c45e846d73f913753afb94ae1b2bd9822fc3d82ee83ffd2cf96f8d9d"
   }
 }

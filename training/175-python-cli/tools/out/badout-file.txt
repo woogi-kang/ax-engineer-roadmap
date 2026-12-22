@@ -1,0 +1,5 @@
+$ uv run report.py wed.txt > wed-report.txt
+$ cat wed-report.txt
+건너뜀: 모카 5500 두잔
+아메리카노 13500
+라떼 10000

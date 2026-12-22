@@ -1,0 +1,6 @@
+$ cat mon.txt tue.txt | uv run report.py -
+아메리카노 22500
+라떼 20000
+모카 16500
+$ cat mon.txt tue.txt | uv run report.py - --total
+59000

@@ -1,0 +1,4 @@
+$ uv run key_check.py
+CAFE_API_KEY가 없어요
+$ echo $?
+1
