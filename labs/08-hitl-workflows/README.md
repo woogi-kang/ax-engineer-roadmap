@@ -15,6 +15,8 @@ AX Desk 반품 대리 접수(`R05` · `K1` · `B-71`)를 처리하는 **SQLite �
 2. **Interrupt / Resume 승인 체크포인트**
    - 고위험 작업(`requires_approval=True`)은 실행을 멈추고 `PENDING_APPROVAL` 상태로 체크포인트한다.
    - `record_decision(action_key, decision="approve"|"reject", reviewer_id=..., reason=...)`로 검토자 ID와 결정 사유를 기록한다.
+   - 엔진을 만들 때 넘긴 `approver_ids`에 있는 검토자만 승인하거나 반려할 수 있다. 목록에 없는 `svc-ax-desk`나 `system`이 부르면 `ApprovalBoundaryError`로 막고, 목록을 넘기지 않으면 아무도 결정할 수 없다.
+   - 랩의 `reviewer_id`는 호출자가 넘긴 문자열이다. 운영 환경에서는 서버가 로그인 세션에서 검토자를 확인하고 승인 권한을 조회해야 한다.
    - `reject`된 작업은 `resume_action()`을 호출해도 실행되지 않는다.
 3. **낙관적 버전 잠금 (Stale Approval 차단)**
    - 승인 이후 고객이 회수지나 수량을 수정(`update_request_payload`)하면 `request_version`이 증가하고 상태가 `PENDING_APPROVAL`로 되돌아간다.

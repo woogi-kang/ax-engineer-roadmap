@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import sqlite3
-from collections.abc import Iterator
+from collections.abc import Iterable, Iterator
 from contextlib import closing, contextmanager
 from dataclasses import dataclass
 from datetime import datetime, timezone
@@ -47,6 +47,10 @@ class ApprovalDecision:
     decided_at: str
 
 
+class ApprovalBoundaryError(PermissionError):
+    """Raised when an actor without approval permission attempts an approval/rejection."""
+
+
 def _utc_now() -> str:
     return datetime.now(timezone.utc).isoformat()
 
@@ -69,8 +73,11 @@ class DurableWorkflowEngine:
         create_return_fn: CreateReturnFn | None = None,
         notify_or_refund_fn: NotifyOrRefundFn | None = None,
         compensate_fn: CompensateFn | None = None,
+        approver_ids: Iterable[str] = (),
     ) -> None:
+        """Fail closed: without ``approver_ids`` nobody can approve or reject."""
         self.db_path = str(db_path)
+        self._approver_ids = frozenset(approver_ids)
         self._create_return_fn = create_return_fn or _default_create_return
         self._notify_or_refund_fn = notify_or_refund_fn
         self._compensate_fn = compensate_fn or _default_compensate
@@ -241,6 +248,12 @@ class DurableWorkflowEngine:
             raise ValueError(f"decision must be 'approve' or 'reject', got {decision!r}")
         if not reviewer_id.strip():
             raise ValueError("reviewer_id must not be empty")
+        # In a real service, take the reviewer from the authenticated session on the server,
+        # never from a value the caller typed in, and look up the approval permission there.
+        if reviewer_id.strip() not in self._approver_ids:
+            raise ApprovalBoundaryError(
+                f"Reviewer {reviewer_id!r} cannot {decision} {action_key}"
+            )
 
         row = self._fetch_row(action_key)
         if row is None:

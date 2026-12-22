@@ -61,11 +61,17 @@ Saga는 여러 단계를 차례로 실행하다 한 단계가 실패하면 앞 �
 
 | 현재 상태 | 허용되는 다음 행동 |
 | :--- | :--- |
-| `PENDING_APPROVAL` (검토 대기) | 누락 정보를 확인해 `approve`하거나 사유를 남겨 `reject`해요. |
+| `PENDING_APPROVAL` (검토 대기) | 승인자 목록에 있는 담당자가 누락 정보를 확인해 `approve`하거나 사유를 남겨 `reject`해요. |
 | `APPROVED` (승인됨) | `approved_version == request_version`일 때만 `IN_PROGRESS`로 전이해요. |
 | `IN_PROGRESS` (접수 중) | 결과를 기다려요. 다른 담당자나 워커는 조회만 해요. |
 | `COMPENSATION_REQUIRED` (보상 필요) | 생성된 `B-71`에 멱등 보상 함수를 실행해 `COMPENSATED`로 정리해요. |
 | `COMPLETED` (접수 완료) | 접수 번호 `B-71`을 안내해요. 같은 `K1`으로 다시 요청하면 캐시된 결과만 돌려줘요. |
+
+### 승인은 목록에 있는 사람만
+
+`record_decision`은 엔진을 만들 때 넘긴 승인자 목록(`approver_ids`)에 있는 검토자의 결정만 기록해요. 서비스 계정 `svc-ax-desk`나 `system`이 승인을 시도하면 `ApprovalBoundaryError`가 나고 상태는 `PENDING_APPROVAL` 그대로예요. 목록을 넘기지 않으면 아무도 승인할 수 없어요. 이름만 보고 막으면 뚫리는 까닭은 「[업무 분석과 재설계](/ax/analysis/)」에서 봤어요.
+
+이 랩도 `reviewer_id`를 부르는 쪽이 넘긴 글자로 받아요. 실제 서비스에서는 서버가 로그인 정보로 검토자를 확인하고 승인 권한을 조회한 뒤에 이 함수를 불러야 해요.
 
 ### 동시 실행을 막는 조건부 UPDATE
 
@@ -127,7 +133,7 @@ AX Desk `v0.8` 레퍼런스 엔진(`SQLite` 영속화)에서 5가지 장애·경
 ### 구현 과제 (`labs/08-hitl-workflows/starter/workflow_engine.py`)
 
 - `submit_action(action_key, ticket_id, payload)`에 SQLite 영속 멱등성 키 검사 구현 (`B-71` 커밋 후 응답 유실 재시도 시 `replayed=True`)
-- 고위험 작업의 `PENDING_APPROVAL` 체크포인트 저장 및 `record_decision(approve/reject, reviewer_id)` 기록
+- 고위험 작업의 `PENDING_APPROVAL` 체크포인트 저장 및 `record_decision(approve/reject, reviewer_id)` 기록. `approver_ids`에 없는 검토자는 `ApprovalBoundaryError`로 차단
 - `update_request_payload()`로 버전 증가 시 기존 승인을 무효화하고 `approved_version == request_version` 조건부 전이 강제
 - 하위 환불/알림 실패 시 `COMPENSATION_REQUIRED` 기록 및 `compensate()` 멱등 실행
 

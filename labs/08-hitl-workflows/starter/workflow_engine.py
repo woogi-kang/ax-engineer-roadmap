@@ -6,6 +6,7 @@ Fill in the TODOs below and run:
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable
@@ -38,6 +39,10 @@ class ApprovalDecision:
     decided_at: str
 
 
+class ApprovalBoundaryError(PermissionError):
+    """Raised when an actor without approval permission attempts an approval/rejection."""
+
+
 def _default_create_return(action_key: str, ticket_id: str, payload: dict[str, Any]) -> str:
     return f"B-{ticket_id}-{action_key}"
 
@@ -60,6 +65,9 @@ class DurableWorkflowEngine:
          (or `COMPENSATION_REQUIRED` / `COMPENSATED` on downstream failure).
     3. Implement `record_decision(...)`:
        - Validate `decision in {"approve", "reject"}` and non-empty `reviewer_id`.
+       - Raise `ApprovalBoundaryError` if `reviewer_id.strip()` is not in `self._approver_ids`.
+         In a real service, take the reviewer from the authenticated session on the server,
+         never from a value the caller typed in, and look up the approval permission there.
        - Transition `PENDING_APPROVAL` -> `APPROVED` (with `approved_version = request_version`)
          or `REJECTED`, and record an immutable event in `approval_events`.
     4. Implement `update_request_payload(...)`:
@@ -88,8 +96,11 @@ class DurableWorkflowEngine:
         create_return_fn: CreateReturnFn | None = None,
         notify_or_refund_fn: NotifyOrRefundFn | None = None,
         compensate_fn: CompensateFn | None = None,
+        approver_ids: Iterable[str] = (),
     ) -> None:
+        """Fail closed: without ``approver_ids`` nobody can approve or reject."""
         self.db_path = str(db_path)
+        self._approver_ids = frozenset(approver_ids)
         self._create_return_fn = create_return_fn or _default_create_return
         self._notify_or_refund_fn = notify_or_refund_fn
         self._compensate_fn = compensate_fn or _default_compensate

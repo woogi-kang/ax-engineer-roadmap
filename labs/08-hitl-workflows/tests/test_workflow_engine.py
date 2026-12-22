@@ -28,6 +28,8 @@ def _load_target_module() -> ModuleType:
 
 wf = _load_target_module()
 
+APPROVERS = frozenset({"manager-kim", "manager-lee"})
+
 
 def test_high_risk_action_pauses_at_pending_approval_and_survives_restart(tmp_path: Path) -> None:
     db_file = tmp_path / "ax_desk_wf.db"
@@ -54,16 +56,32 @@ def test_approve_and_resume_completes_return_and_records_reviewer() -> None:
         calls.append(action_key)
         return "B-71"
 
-    engine = wf.DurableWorkflowEngine(":memory:", create_return_fn=create_return)
+    # Without an approver list, nobody can approve
+    with wf.DurableWorkflowEngine(":memory:") as no_approvers:
+        no_approvers.submit_action("K1", "R05", {"item": "키보드", "qty": 1}, requires_approval=True)
+        with pytest.raises(wf.ApprovalBoundaryError):
+            no_approvers.record_decision("K1", decision="approve", reviewer_id="manager-kim")
+
+    engine = wf.DurableWorkflowEngine(
+        ":memory:", create_return_fn=create_return, approver_ids=APPROVERS
+    )
     engine.submit_action("K1", "R05", {"item": "키보드", "qty": 1}, requires_approval=True)
+
+    # A service account, a bot, and a person without permission can neither approve nor reject
+    for outsider in ("svc-ax-desk", "system", "batch-job", "manager-park"):
+        for attempt in ("approve", "reject"):
+            with pytest.raises(wf.ApprovalBoundaryError):
+                engine.record_decision("K1", decision=attempt, reviewer_id=outsider, reason="확인")
+    assert engine.get_state_history("K1") == ["PENDING_APPROVAL"]
+
     decision = engine.record_decision(
         "K1",
         decision="approve",
-        reviewer_id="agent-kim",
+        reviewer_id="manager-kim",
         reason="주문 및 수량 확인 완료",
     )
     assert decision.decision == "approve"
-    assert decision.reviewer_id == "agent-kim"
+    assert decision.reviewer_id == "manager-kim"
     assert decision.approved_version == 1
 
     res = engine.resume_action("K1")
@@ -82,12 +100,14 @@ def test_reject_prevents_execution_and_blocks_resume() -> None:
         called = True
         return "B-99"
 
-    engine = wf.DurableWorkflowEngine(":memory:", create_return_fn=create_return)
+    engine = wf.DurableWorkflowEngine(
+        ":memory:", create_return_fn=create_return, approver_ids=APPROVERS
+    )
     engine.submit_action("K2", "R08", {"item": "모니터", "qty": 1}, requires_approval=True)
     decision = engine.record_decision(
         "K2",
         decision="reject",
-        reviewer_id="lead-park",
+        reviewer_id="manager-lee",
         reason="반품 기한 초과",
     )
     assert decision.decision == "reject"
@@ -109,9 +129,11 @@ def test_idempotent_retry_after_network_drop_returns_existing_b71_without_duplic
         create_calls += 1
         return "B-71"
 
-    engine = wf.DurableWorkflowEngine(db_file, create_return_fn=create_return)
+    engine = wf.DurableWorkflowEngine(
+        db_file, create_return_fn=create_return, approver_ids=APPROVERS
+    )
     engine.submit_action("K1", "R05", {"item": "키보드", "qty": 1}, requires_approval=True)
-    engine.record_decision("K1", decision="approve", reviewer_id="agent-kim")
+    engine.record_decision("K1", decision="approve", reviewer_id="manager-kim")
 
     # Server commits B-71, then network response drops before reaching client
     with pytest.raises(ConnectionError):
@@ -131,9 +153,9 @@ def test_idempotent_retry_after_network_drop_returns_existing_b71_without_duplic
 
 
 def test_payload_change_after_approval_invalidates_stale_version() -> None:
-    engine = wf.DurableWorkflowEngine(":memory:")
+    engine = wf.DurableWorkflowEngine(":memory:", approver_ids=APPROVERS)
     engine.submit_action("K6", "R06", {"pickup_address": "서울시 강남구"}, requires_approval=True)
-    engine.record_decision("K6", decision="approve", reviewer_id="agent-lee")
+    engine.record_decision("K6", decision="approve", reviewer_id="manager-lee")
 
     # Customer edits pickup address before execution (version 1 -> 2)
     new_ver = engine.update_request_payload("K6", {"pickup_address": "서울시 마포구"})
@@ -144,7 +166,7 @@ def test_payload_change_after_approval_invalidates_stale_version() -> None:
         engine.resume_action("K6")
 
     # Re-approve version 2 -> now resume succeeds
-    decision = engine.record_decision("K6", decision="approve", reviewer_id="agent-lee")
+    decision = engine.record_decision("K6", decision="approve", reviewer_id="manager-lee")
     assert decision.approved_version == 2
     res = engine.resume_action("K6")
     assert res.state == "COMPLETED"
@@ -171,9 +193,10 @@ def test_partial_failure_marks_compensation_required_and_compensates_idempotentl
         create_return_fn=create_return,
         notify_or_refund_fn=failing_refund,
         compensate_fn=compensate,
+        approver_ids=APPROVERS,
     )
     engine.submit_action("K7", "R07", {"amount": 46000}, requires_approval=True)
-    engine.record_decision("K7", decision="approve", reviewer_id="agent-kim")
+    engine.record_decision("K7", decision="approve", reviewer_id="manager-kim")
 
     # Downstream fails after B-71 creation -> marks COMPENSATION_REQUIRED
     failed = engine.resume_action("K7", auto_compensate=False)
@@ -238,9 +261,11 @@ def test_crash_recovery_reconciles_in_progress_actions_to_completed_compensated_
         raise RuntimeError("worker SIGKILL mid-request")
 
     # 1. Worker crashes while K-OK is IN_PROGRESS; reconciliation finds downstream succeeded with B-901
-    with wf.DurableWorkflowEngine(db_file, create_return_fn=crashing_create) as crashed_engine:
+    with wf.DurableWorkflowEngine(
+        db_file, create_return_fn=crashing_create, approver_ids=APPROVERS
+    ) as crashed_engine:
         crashed_engine.submit_action("K-OK", "R10", {"item": "키보드"}, requires_approval=True)
-        crashed_engine.record_decision("K-OK", decision="approve", reviewer_id="agent-kim")
+        crashed_engine.record_decision("K-OK", decision="approve", reviewer_id="manager-kim")
         with pytest.raises(RuntimeError, match="SIGKILL"):
             crashed_engine.resume_action("K-OK")
         stuck = crashed_engine.lookup_action("K-OK")
@@ -264,9 +289,11 @@ def test_crash_recovery_reconciles_in_progress_actions_to_completed_compensated_
         assert replay.replayed is True
 
     # 2. Worker crashes after partial downstream side effect; recovery compensates to COMPENSATED
-    with wf.DurableWorkflowEngine(db_file, create_return_fn=crashing_create) as crashed_engine:
+    with wf.DurableWorkflowEngine(
+        db_file, create_return_fn=crashing_create, approver_ids=APPROVERS
+    ) as crashed_engine:
         crashed_engine.submit_action("K-COMP", "R11", {"item": "마우스"}, requires_approval=True)
-        crashed_engine.record_decision("K-COMP", decision="approve", reviewer_id="agent-kim")
+        crashed_engine.record_decision("K-COMP", decision="approve", reviewer_id="manager-kim")
         with pytest.raises(RuntimeError, match="SIGKILL"):
             crashed_engine.resume_action("K-COMP")
 
@@ -282,9 +309,11 @@ def test_crash_recovery_reconciles_in_progress_actions_to_completed_compensated_
         assert comp.compensation_id == "COMP-B-902"
 
     # 3. Worker crashes before downstream call; recovery resets to APPROVED so resume succeeds
-    with wf.DurableWorkflowEngine(db_file, create_return_fn=crashing_create) as crashed_engine:
+    with wf.DurableWorkflowEngine(
+        db_file, create_return_fn=crashing_create, approver_ids=APPROVERS
+    ) as crashed_engine:
         crashed_engine.submit_action("K-RETRY", "R12", {"item": "모니터"}, requires_approval=True)
-        crashed_engine.record_decision("K-RETRY", decision="approve", reviewer_id="agent-kim")
+        crashed_engine.record_decision("K-RETRY", decision="approve", reviewer_id="manager-kim")
         with pytest.raises(RuntimeError, match="SIGKILL"):
             crashed_engine.resume_action("K-RETRY")
 
