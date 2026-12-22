@@ -265,7 +265,7 @@ useEffect(() => {
   }
 }, [q]);
 
-<input ref={input} defaultValue={q} /> // 나머지 속성은 그대로 둬요
+<input ref={input} defaultValue={q} /* 나머지 속성은 그대로 둬요 */ />
 ```
 
 - `useRef`로 만든 `input`을 `ref`에 달면 `input.current`가 화면의 그 입력칸이에요. 칸을 그리기 전에는 `null`이라 먼저 확인해요.
