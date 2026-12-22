@@ -446,6 +446,12 @@
    "part": "5 · 자주 나는 오류",
    "steps": [
     {
+     "cmd": "",
+     "out": [
+      "# 34쪽에서 지운 web을 이 명령으로 다시 켜 뒀어요. 같은 명령을 한 번 더 쳐 봐요."
+     ]
+    },
+    {
      "cmd": "docker run -d --name web -p 8080:80 nginx",
      "out": [
       "docker: Error response from daemon: Conflict. The container name \"/web\" is already in use by container \"ba5cd077165e1aac0f8ca6822ed77da447719a626a1aca498dbb8fa2cec90ae5\". You have to remove (or rename) that container to be able to reuse that name.",
@@ -461,6 +467,12 @@
    "title": "port is already allocated가 나오면 내 컴퓨터 문이 이미 쓰이고 있어요",
    "part": "5 · 자주 나는 오류",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# web이 8080번으로 켜져 있어요. 30쪽에서 켠 web2가 남아 있으면 stop, rm으로 먼저 지워요."
+     ]
+    },
     {
      "cmd": "docker run -d --name web2 -p 8080:80 nginx",
      "out": [
@@ -494,6 +506,12 @@
    "title": "이미지를 쓰는 컨테이너가 남아 있으면 rmi가 안 돼요",
    "part": "5 · 자주 나는 오류",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# web과 web2를 모두 stop, rm으로 지운 다음이에요."
+     ]
+    },
     {
      "cmd": "docker rmi nginx",
      "out": [
@@ -604,6 +622,12 @@
    "title": "컨테이너를 지우면 안에 쌓인 기록도 같이 사라져요",
    "part": "6 · 실습",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# web을 8080번으로 다시 켜고, localhost:8080을 네 번 연 다음이에요."
+     ]
+    },
     {
      "cmd": "docker logs web",
      "out": [

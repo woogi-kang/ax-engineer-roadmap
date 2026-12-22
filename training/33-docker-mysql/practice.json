@@ -53,6 +53,22 @@
    ]
   },
   {
+   "id": "ps",
+   "page": 6,
+   "title": "docker ps로 db가 켜졌는지 봐요",
+   "part": "1. MySQL 컨테이너 켜기",
+   "steps": [
+    {
+     "cmd": "docker ps",
+     "out": [
+      "CONTAINER ID   IMAGE       COMMAND                  CREATED         STATUS         PORTS                               NAMES",
+      "f761cbba159d   mysql:8.4   \"docker-entrypoint.s…\"   3 seconds ago   Up 2 seconds   0.0.0.0:3306->3306/tcp, 33060/tcp   db"
+     ],
+     "cwd": "~"
+    }
+   ]
+  },
+  {
    "id": "early",
    "page": 27,
    "title": "켜지자마자 들어가면 아직 준비 중이라 접속이 안 돼요",
@@ -226,10 +242,16 @@
   },
   {
    "id": "u-root",
-   "page": 11,
+   "page": 17,
    "title": "root는 새 데이터베이스를 만들 수 있어요",
-   "part": "2. 데이터베이스와 표 만들기",
+   "part": "3. 계정과 접속 방법",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# 같은 db에 이번에는 root로 들어가요. 비밀번호는 cafe1234예요."
+     ]
+    },
     {
      "cmd": "docker exec -it db mysql -u root -p",
      "out": [
@@ -668,8 +690,8 @@
   },
   {
    "id": "vls",
-   "page": 21,
-   "title": "표는 컨테이너 안 /var/lib/mysql 폴더에 저장돼요",
+   "page": 22,
+   "title": "db를 지워도 cafe-data 볼륨은 목록에 남아 있어요",
    "part": "4. 볼륨과 compose",
    "steps": [
     {
@@ -686,65 +708,102 @@
    ]
   },
   {
-   "id": "c-ls",
-   "page": 21,
-   "title": "표는 컨테이너 안 /var/lib/mysql 폴더에 저장돼요",
+   "id": "vlogs",
+   "page": 22,
+   "title": "볼륨을 붙여 켠 뒤에도 logs로 준비됐는지 봐요",
    "part": "4. 볼륨과 compose",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# cafe-data 볼륨을 붙여 다시 켰어요."
+     ]
+    },
+    {
+     "cmd": "docker logs db",
+     "out": [
+      "2026-11-12 04:38:58+00:00 [Note] [Entrypoint]: Entrypoint script for MySQL Server 8.4.13-1.el9 started.",
+      "2026-11-12 04:38:58+00:00 [Note] [Entrypoint]: Switching to dedicated user 'mysql'",
+      "2026-11-12 04:38:58+00:00 [Note] [Entrypoint]: Entrypoint script for MySQL Server 8.4.13-1.el9 started.",
+      "'/var/lib/mysql/mysql.sock' -> '/var/run/mysqld/mysqld.sock'",
+      "2026-11-12T04:38:58.868442Z 0 [System] [MY-015015] [Server] MySQL Server - start.",
+      "2026-11-12T04:38:59.119386Z 0 [System] [MY-010116] [Server] /usr/sbin/mysqld (mysqld 8.4.13) starting as process 1",
+      "2026-11-12T04:38:59.119394Z 0 [System] [MY-015150] [Server] Server version with update: '8.4.13.0'",
+      "2026-11-12T04:38:59.124793Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.",
+      "2026-11-12T04:38:59.305671Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.",
+      "2026-11-12T04:38:59.455794Z 0 [Warning] [MY-010068] [Server] CA certificate ca.pem is self signed.",
+      "2026-11-12T04:38:59.455837Z 0 [System] [MY-013602] [Server] Channel mysql_main configured to support TLS. Encrypted connections are now supported for this channel.",
+      "2026-11-12T04:38:59.457089Z 0 [Warning] [MY-011810] [Server] Insecure configuration for --pid-file: Location '/var/run/mysqld' in the path is accessible to all OS users. Consider choosing a different directory.",
+      "2026-11-12T04:38:59.472760Z 0 [System] [MY-011323] [Server] X Plugin ready for connections. Bind-address: '0.0.0.0' port: 33060, socket: /var/run/mysqld/mysqlx.sock",
+      "2026-11-12T04:38:59.472793Z 0 [System] [MY-010931] [Server] /usr/sbin/mysqld: ready for connections. Version: '8.4.13'  socket: '/var/run/mysqld/mysqld.sock'  port: 3306  MySQL Community Server - GPL."
+     ],
+     "cwd": "~",
+     "note": "볼륨에 데이터가 있어서 Initializing database files 줄이 없어요."
+    }
+   ]
+  },
+  {
+   "id": "kept",
+   "page": 22,
+   "title": "지웠다 다시 켜도 주문 한 줄이 남아 있어요",
+   "part": "4. 볼륨과 compose",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# 컨테이너를 지우고 -v cafe-data:/var/lib/mysql을 붙여 다시 켰어요."
+     ]
+    },
+    {
+     "cmd": "docker exec -it db mysql -u root -p cafe",
+     "out": [
+      "Enter password:",
+      "Welcome to the MySQL monitor.  Commands end with ; or \\g.",
+      "Server version: 8.4.13 MySQL Community Server - GPL",
+      "…"
+     ],
+     "cwd": "~"
+    },
+    {
+     "cmd": "SELECT * FROM orders;",
+     "out": [
+      "+----+-------+------+",
+      "| id | menu  | qty  |",
+      "+----+-------+------+",
+      "|  1 | latte |    2 |",
+      "+----+-------+------+",
+      "1 row in set (0.00 sec)"
+     ],
+     "ps": "mysql>",
+     "note": "지우기 전에 넣은 주문이 그대로 있어요."
+    },
+    {
+     "cmd": "exit",
+     "out": [
+      "Bye"
+     ],
+     "ps": "mysql>"
+    }
+   ]
+  },
+  {
+   "id": "c-ls",
+   "page": 23,
+   "title": "compose.yaml을 저장한 폴더인지 ls로 봐요",
+   "part": "4. 볼륨과 compose",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# 앞에서 켠 db는 지웠어요. 새 폴더 ~/cafe-db에 compose.yaml을 저장한 다음이에요."
+     ]
+    },
     {
      "cmd": "ls",
      "out": [
       "compose.yaml"
      ],
      "cwd": "~/cafe-db"
-    }
-   ]
-  },
-  {
-   "id": "c-vls",
-   "page": 21,
-   "title": "표는 컨테이너 안 /var/lib/mysql 폴더에 저장돼요",
-   "part": "4. 볼륨과 compose",
-   "steps": [
-    {
-     "cmd": "docker volume ls",
-     "out": [
-      "DRIVER    VOLUME NAME",
-      "local     6f905fce70f28f0e0dfef399f47c89cc13d3bf8b8cf8e54412862b62c4bb98e9",
-      "local     92628abe6013a6625188bddb8a2fc5912a8d5b14d0e818eea83a71d84142cecb",
-      "local     332072dcbc8da0c324da55f8d40acdae2b5fc620b481a400e4fc13ce17b79fa6",
-      "local     ace0f11ddc32746a9d435f83aa69c7221090384c5256ee9f1b79f0e4f67f2886",
-      "local     cafe-db_cafe-data"
-     ],
-     "cwd": "~/cafe-db",
-     "note": "폴더 이름이 앞에 붙은 cafe-db_cafe-data가 생겼어요. 긴 이름은 -v 없이 켰던 것들이에요."
-    }
-   ]
-  },
-  {
-   "id": "c-vls2",
-   "page": 21,
-   "title": "표는 컨테이너 안 /var/lib/mysql 폴더에 저장돼요",
-   "part": "4. 볼륨과 compose",
-   "steps": [
-    {
-     "cmd": "",
-     "out": [
-      "# docker compose down을 친 다음이에요."
-     ]
-    },
-    {
-     "cmd": "docker volume ls",
-     "out": [
-      "DRIVER    VOLUME NAME",
-      "local     6f905fce70f28f0e0dfef399f47c89cc13d3bf8b8cf8e54412862b62c4bb98e9",
-      "local     92628abe6013a6625188bddb8a2fc5912a8d5b14d0e818eea83a71d84142cecb",
-      "local     332072dcbc8da0c324da55f8d40acdae2b5fc620b481a400e4fc13ce17b79fa6",
-      "local     ace0f11ddc32746a9d435f83aa69c7221090384c5256ee9f1b79f0e4f67f2886",
-      "local     cafe-db_cafe-data"
-     ],
-     "cwd": "~/cafe-db",
-     "note": "down은 볼륨을 남겨요. cafe-db_cafe-data가 그대로 있어요."
     }
    ]
   },
@@ -779,6 +838,27 @@
       "cafe-db-db-1   mysql:8.4   \"docker-entrypoint.s…\"   db        10 seconds ago   Up 9 seconds   0.0.0.0:3306->3306/tcp, 33060/tcp"
      ],
      "cwd": "~/cafe-db"
+    }
+   ]
+  },
+  {
+   "id": "c-vls",
+   "page": 24,
+   "title": "폴더 이름이 앞에 붙은 볼륨이 생겼어요",
+   "part": "4. 볼륨과 compose",
+   "steps": [
+    {
+     "cmd": "docker volume ls",
+     "out": [
+      "DRIVER    VOLUME NAME",
+      "local     6f905fce70f28f0e0dfef399f47c89cc13d3bf8b8cf8e54412862b62c4bb98e9",
+      "local     92628abe6013a6625188bddb8a2fc5912a8d5b14d0e818eea83a71d84142cecb",
+      "local     332072dcbc8da0c324da55f8d40acdae2b5fc620b481a400e4fc13ce17b79fa6",
+      "local     ace0f11ddc32746a9d435f83aa69c7221090384c5256ee9f1b79f0e4f67f2886",
+      "local     cafe-db_cafe-data"
+     ],
+     "cwd": "~/cafe-db",
+     "note": "폴더 이름이 앞에 붙은 cafe-db_cafe-data가 생겼어요. 긴 이름은 -v 없이 켰던 것들이에요."
     }
    ]
   },
@@ -838,93 +918,6 @@
       "Bye"
      ],
      "ps": "mysql>"
-    }
-   ]
-  },
-  {
-   "id": "c-up2",
-   "page": 24,
-   "title": "docker compose up -d로 켜고, 서비스 이름 db로 들어가요",
-   "part": "4. 볼륨과 compose",
-   "steps": [
-    {
-     "cmd": "docker compose up -d",
-     "out": [
-      "[+] up 2/2",
-      " ✔ Network cafe-db_default Created                                          0.0s",
-      " ✔ Container cafe-db-db-1  Started                                          0.2s"
-     ],
-     "cwd": "~/cafe-db",
-     "note": "볼륨은 이미 있어서 Created 줄에 안 나와요."
-    }
-   ]
-  },
-  {
-   "id": "c-kept",
-   "page": 24,
-   "title": "docker compose up -d로 켜고, 서비스 이름 db로 들어가요",
-   "part": "4. 볼륨과 compose",
-   "steps": [
-    {
-     "cmd": "",
-     "out": [
-      "# down으로 껐다가 up -d로 다시 켰어요."
-     ]
-    },
-    {
-     "cmd": "docker compose exec db mysql -u root -p cafe",
-     "out": [
-      "Enter password:",
-      "Welcome to the MySQL monitor.  Commands end with ; or \\g.",
-      "Server version: 8.4.13 MySQL Community Server - GPL",
-      "…"
-     ],
-     "cwd": "~/cafe-db"
-    },
-    {
-     "cmd": "INSERT INTO orders VALUES (3, 'americano', 3);",
-     "out": [
-      "Query OK, 1 row affected (0.00 sec)"
-     ],
-     "ps": "mysql>"
-    },
-    {
-     "cmd": "SELECT * FROM orders;",
-     "out": [
-      "+----+-----------+------+",
-      "| id | menu      | qty  |",
-      "+----+-----------+------+",
-      "|  1 | latte     |    2 |",
-      "|  2 | cake      |    1 |",
-      "|  3 | americano |    3 |",
-      "+----+-----------+------+",
-      "3 rows in set (0.00 sec)"
-     ],
-     "ps": "mysql>",
-     "note": "어제 넣은 1번, 2번도 그대로예요."
-    },
-    {
-     "cmd": "exit",
-     "out": [
-      "Bye"
-     ],
-     "ps": "mysql>"
-    }
-   ]
-  },
-  {
-   "id": "ps",
-   "page": 26,
-   "title": "비밀번호 -e를 빠뜨리면 켜지자마자 꺼져요",
-   "part": "5. 자주 나는 오류",
-   "steps": [
-    {
-     "cmd": "docker ps",
-     "out": [
-      "CONTAINER ID   IMAGE       COMMAND                  CREATED         STATUS         PORTS                               NAMES",
-      "f761cbba159d   mysql:8.4   \"docker-entrypoint.s…\"   3 seconds ago   Up 2 seconds   0.0.0.0:3306->3306/tcp, 33060/tcp   db"
-     ],
-     "cwd": "~"
     }
    ]
   },
@@ -989,46 +982,17 @@
    ]
   },
   {
-   "id": "vlogs",
-   "page": 8,
-   "title": "볼륨을 붙여 켠 뒤에도 logs로 준비됐는지 봐요",
-   "part": "1. MySQL 컨테이너 켜기",
-   "steps": [
-    {
-     "cmd": "",
-     "out": [
-      "# cafe-data 볼륨을 붙여 다시 켰어요."
-     ]
-    },
-    {
-     "cmd": "docker logs db",
-     "out": [
-      "2026-11-12 04:38:58+00:00 [Note] [Entrypoint]: Entrypoint script for MySQL Server 8.4.13-1.el9 started.",
-      "2026-11-12 04:38:58+00:00 [Note] [Entrypoint]: Switching to dedicated user 'mysql'",
-      "2026-11-12 04:38:58+00:00 [Note] [Entrypoint]: Entrypoint script for MySQL Server 8.4.13-1.el9 started.",
-      "'/var/lib/mysql/mysql.sock' -> '/var/run/mysqld/mysqld.sock'",
-      "2026-11-12T04:38:58.868442Z 0 [System] [MY-015015] [Server] MySQL Server - start.",
-      "2026-11-12T04:38:59.119386Z 0 [System] [MY-010116] [Server] /usr/sbin/mysqld (mysqld 8.4.13) starting as process 1",
-      "2026-11-12T04:38:59.119394Z 0 [System] [MY-015150] [Server] Server version with update: '8.4.13.0'",
-      "2026-11-12T04:38:59.124793Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.",
-      "2026-11-12T04:38:59.305671Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.",
-      "2026-11-12T04:38:59.455794Z 0 [Warning] [MY-010068] [Server] CA certificate ca.pem is self signed.",
-      "2026-11-12T04:38:59.455837Z 0 [System] [MY-013602] [Server] Channel mysql_main configured to support TLS. Encrypted connections are now supported for this channel.",
-      "2026-11-12T04:38:59.457089Z 0 [Warning] [MY-011810] [Server] Insecure configuration for --pid-file: Location '/var/run/mysqld' in the path is accessible to all OS users. Consider choosing a different directory.",
-      "2026-11-12T04:38:59.472760Z 0 [System] [MY-011323] [Server] X Plugin ready for connections. Bind-address: '0.0.0.0' port: 33060, socket: /var/run/mysqld/mysqlx.sock",
-      "2026-11-12T04:38:59.472793Z 0 [System] [MY-010931] [Server] /usr/sbin/mysqld: ready for connections. Version: '8.4.13'  socket: '/var/run/mysqld/mysqld.sock'  port: 3306  MySQL Community Server - GPL."
-     ],
-     "cwd": "~",
-     "note": "볼륨에 데이터가 있어서 Initializing database files 줄이 없어요."
-    }
-   ]
-  },
-  {
    "id": "nopw",
    "page": 26,
    "title": "비밀번호 -e를 빠뜨리면 켜지자마자 꺼져요",
    "part": "5. 자주 나는 오류",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# 앞의 db는 지운 다음이에요. 이번에는 -e 없이 켜 봐요."
+     ]
+    },
     {
      "cmd": "docker run -d --name db mysql:8.4",
      "out": [
@@ -1252,7 +1216,7 @@
     {
      "cmd": "",
      "out": [
-      "# cafe1234로 켰던 cafe-data 볼륨을 그대로 붙이고 비밀번호만 new5678로 바꿔요."
+      "# 앞의 db는 지웠어요. cafe1234로 켰던 cafe-data 볼륨을 그대로 붙이고 비밀번호만 new5678로 바꿔요."
      ]
     },
     {
@@ -1346,6 +1310,12 @@
    "part": "6. 실제 상황 예제",
    "steps": [
     {
+     "cmd": "",
+     "out": [
+      "# 24쪽에서 켜고 주문 두 개를 넣은 ~/cafe-db예요."
+     ]
+    },
+    {
      "cmd": "docker compose down",
      "out": [
       "[+] down 2/2",
@@ -1357,9 +1327,107 @@
    ]
   },
   {
+   "id": "c-vls2",
+   "page": 32,
+   "title": "down 뒤에도 볼륨은 남아 있어요",
+   "part": "6. 실제 상황 예제",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# docker compose down을 친 다음이에요."
+     ]
+    },
+    {
+     "cmd": "docker volume ls",
+     "out": [
+      "DRIVER    VOLUME NAME",
+      "local     6f905fce70f28f0e0dfef399f47c89cc13d3bf8b8cf8e54412862b62c4bb98e9",
+      "local     92628abe6013a6625188bddb8a2fc5912a8d5b14d0e818eea83a71d84142cecb",
+      "local     332072dcbc8da0c324da55f8d40acdae2b5fc620b481a400e4fc13ce17b79fa6",
+      "local     ace0f11ddc32746a9d435f83aa69c7221090384c5256ee9f1b79f0e4f67f2886",
+      "local     cafe-db_cafe-data"
+     ],
+     "cwd": "~/cafe-db",
+     "note": "down은 볼륨을 남겨요. cafe-db_cafe-data가 그대로 있어요."
+    }
+   ]
+  },
+  {
+   "id": "c-up2",
+   "page": 32,
+   "title": "다음 날 docker compose up -d로 다시 켜요",
+   "part": "6. 실제 상황 예제",
+   "steps": [
+    {
+     "cmd": "docker compose up -d",
+     "out": [
+      "[+] up 2/2",
+      " ✔ Network cafe-db_default Created                                          0.0s",
+      " ✔ Container cafe-db-db-1  Started                                          0.2s"
+     ],
+     "cwd": "~/cafe-db",
+     "note": "볼륨은 이미 있어서 Created 줄에 안 나와요."
+    }
+   ]
+  },
+  {
+   "id": "c-kept",
+   "page": 32,
+   "title": "어제 주문 아래에 오늘 주문을 더해요",
+   "part": "6. 실제 상황 예제",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# down으로 껐다가 up -d로 다시 켰어요."
+     ]
+    },
+    {
+     "cmd": "docker compose exec db mysql -u root -p cafe",
+     "out": [
+      "Enter password:",
+      "Welcome to the MySQL monitor.  Commands end with ; or \\g.",
+      "Server version: 8.4.13 MySQL Community Server - GPL",
+      "…"
+     ],
+     "cwd": "~/cafe-db"
+    },
+    {
+     "cmd": "INSERT INTO orders VALUES (3, 'americano', 3);",
+     "out": [
+      "Query OK, 1 row affected (0.00 sec)"
+     ],
+     "ps": "mysql>"
+    },
+    {
+     "cmd": "SELECT * FROM orders;",
+     "out": [
+      "+----+-----------+------+",
+      "| id | menu      | qty  |",
+      "+----+-----------+------+",
+      "|  1 | latte     |    2 |",
+      "|  2 | cake      |    1 |",
+      "|  3 | americano |    3 |",
+      "+----+-----------+------+",
+      "3 rows in set (0.00 sec)"
+     ],
+     "ps": "mysql>",
+     "note": "어제 넣은 1번, 2번도 그대로예요."
+    },
+    {
+     "cmd": "exit",
+     "out": [
+      "Bye"
+     ],
+     "ps": "mysql>"
+    }
+   ]
+  },
+  {
    "id": "c-down2",
    "page": 32,
-   "title": "예제 1 · 오늘 문을 닫고 내일 열어도 어제 주문이 남아요",
+   "title": "다 봤으면 docker compose down으로 꺼요",
    "part": "6. 실제 상황 예제",
    "steps": [
     {
@@ -1375,8 +1443,8 @@
   },
   {
    "id": "i-skip",
-   "page": 32,
-   "title": "예제 1 · 오늘 문을 닫고 내일 열어도 어제 주문이 남아요",
+   "page": 33,
+   "title": "볼륨이 남은 채로 켜면 menu.sql을 건너뛰어요",
    "part": "6. 실제 상황 예제",
    "steps": [
     {
@@ -1398,8 +1466,8 @@
   },
   {
    "id": "i-skip-sql",
-   "page": 32,
-   "title": "예제 1 · 오늘 문을 닫고 내일 열어도 어제 주문이 남아요",
+   "page": 33,
+   "title": "표가 orders뿐이고 menu는 없어요",
    "part": "6. 실제 상황 예제",
    "steps": [
     {
@@ -1593,13 +1661,13 @@
   {
    "id": "sql",
    "page": 15,
-   "title": "표를 만들고 두 줄을 넣은 뒤 SELECT로 봐요",
+   "title": "SELECT * FROM orders;로 넣은 주문을 모두 봐요",
    "part": "2. 데이터베이스와 표 만들기",
    "steps": [
     {
      "cmd": "",
      "out": [
-      "# orders 표를 만들고 주문 두 개를 넣어요."
+      "# 13쪽에서 orders에 주문 두 개를 넣어 뒀어요."
      ]
     },
     {
@@ -1611,27 +1679,6 @@
       "…"
      ],
      "cwd": "~"
-    },
-    {
-     "cmd": "CREATE TABLE orders (id INT PRIMARY KEY, menu VARCHAR(20), qty INT);",
-     "out": [
-      "Query OK, 0 rows affected (0.01 sec)"
-     ],
-     "ps": "mysql>"
-    },
-    {
-     "cmd": "INSERT INTO orders VALUES (1, 'latte', 2);",
-     "out": [
-      "Query OK, 1 row affected (0.01 sec)"
-     ],
-     "ps": "mysql>"
-    },
-    {
-     "cmd": "INSERT INTO orders VALUES (2, 'americano', 1);",
-     "out": [
-      "Query OK, 1 row affected (0.00 sec)"
-     ],
-     "ps": "mysql>"
     },
     {
      "cmd": "SELECT * FROM orders;",
@@ -1664,7 +1711,7 @@
     {
      "cmd": "",
      "out": [
-      "# 첫 줄 끝에 ;를 빠뜨려 봐요. ->가 나오면 ;만 쳐요."
+      "# orders에 주문 두 개가 있는 db예요. 첫 줄 끝에 ;를 빠뜨려 봐요. ->가 나오면 ;만 쳐요."
      ]
     },
     {
@@ -1804,50 +1851,6 @@
       "ERROR 1366 (HY000): Incorrect integer value: 'many' for column 'qty' at row 1"
      ],
      "ps": "mysql>"
-    },
-    {
-     "cmd": "exit",
-     "out": [
-      "Bye"
-     ],
-     "ps": "mysql>"
-    }
-   ]
-  },
-  {
-   "id": "kept",
-   "page": 22,
-   "title": "지웠다 다시 켜도 주문 한 줄이 남아 있어요",
-   "part": "4. 볼륨과 compose",
-   "steps": [
-    {
-     "cmd": "",
-     "out": [
-      "# 컨테이너를 지우고 -v cafe-data:/var/lib/mysql을 붙여 다시 켰어요."
-     ]
-    },
-    {
-     "cmd": "docker exec -it db mysql -u root -p cafe",
-     "out": [
-      "Enter password:",
-      "Welcome to the MySQL monitor.  Commands end with ; or \\g.",
-      "Server version: 8.4.13 MySQL Community Server - GPL",
-      "…"
-     ],
-     "cwd": "~"
-    },
-    {
-     "cmd": "SELECT * FROM orders;",
-     "out": [
-      "+----+-------+------+",
-      "| id | menu  | qty  |",
-      "+----+-------+------+",
-      "|  1 | latte |    2 |",
-      "+----+-------+------+",
-      "1 row in set (0.00 sec)"
-     ],
-     "ps": "mysql>",
-     "note": "지우기 전에 넣은 주문이 그대로 있어요."
     },
     {
      "cmd": "exit",

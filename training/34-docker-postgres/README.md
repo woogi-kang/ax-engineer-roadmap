@@ -377,7 +377,7 @@ tools/
 docker-postgres-slides.*       배포용 HTML과 PDF
 ```
 
-`demo.py`는 Docker가 켜진 리눅스에서 약 5분 걸려요. 밖에서 붙는 장면은 `--add-host host.docker.internal:host-gateway`로 만들었어요. Mac과 Windows의 Docker Desktop은 이 옵션 없이도 같은 이름을 써요.
+`demo.py`는 Docker가 켜진 리눅스에서 약 5분 걸려요. 시작할 때 모든 컨테이너와 볼륨을 지우니 연습용 환경에서만 돌려요. 밖에서 붙는 장면은 `--add-host host.docker.internal:host-gateway`로 만들었어요. Mac과 Windows의 Docker Desktop은 이 옵션 없이도 같은 이름을 써요.
 
 ```bash
 uv run --with pyte python tools/demo.py
