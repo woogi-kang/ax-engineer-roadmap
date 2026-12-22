@@ -125,6 +125,7 @@ class MCPServer:
            - Extract params["name"] and params["arguments"].
            - Enforce customer ownership for list_returns(order_id) and get_pickup_status(return_id).
              Return JSON-RPC error code -32003 if caller_customer_id does not match the resource owner.
+           - Unknown order_id: return an empty list. Unknown return_id or policy topic: error code -32004.
            - Return the CallToolResult fields this lab uses:
              {"jsonrpc": "2.0", "id": req_id, "result": {
                  "content": [{"type": "text", "text": json.dumps(payload, ensure_ascii=False)}],

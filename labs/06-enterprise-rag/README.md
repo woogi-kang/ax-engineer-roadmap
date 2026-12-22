@@ -14,7 +14,7 @@
    - 만료된 구판(`TR-01`, `RET-02`)과 시행 예정판(`TR-03`)은 검색 풀에 절대 진입하지 않는다.
 2. **하이브리드 검색 + RRF (`hybrid_search`)**
    - 한국어 공백 토큰과 2-gram(바이그램)을 함께 추출해 복합어(`출장식비`/`식비`, `반품배송비`/`배송비`)와 규정 코드(`TR-02`, `RET-04`)를 모두 색인한다.
-   - **BM25**(`k1=1.5, b=0.75`)와 **TF-IDF 코사인 유사도**를 각각 계산한 뒤, **Reciprocal Rank Fusion(RRF, `k=60`)**으로 순위를 결합한다.
+   - **BM25**(`k1=1.5, b=0.75`)와 **TF-IDF 코사인 유사도**(토큰 값은 `(1 + ln(빈도)) × (ln((N + 1) / (df + 1)) + 1)`)를 각각 계산한 뒤, **Reciprocal Rank Fusion(RRF, `k=60`)**으로 순위를 결합한다.
    - 두 점수가 모두 0인 문서는 결과에서 제외한다.
 3. **필수 인용(Mandatory Citation) 및 보류(Abstention) (`answer_query`)**
    - 검색 결과가 없거나 최상위 점수가 임계치 미만(`vector_score < min_vector_score`, 기본 `0.12`)이면 `status="abstain"`을 반환한다(`abstain_reason="no_authorized_policy"` 또는 `"low_relevance"`).
