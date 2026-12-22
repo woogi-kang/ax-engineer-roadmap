@@ -116,8 +116,11 @@ Turn anything whose state changes step by step into a scene. Each lesson has one
 Never type the on-screen values by hand. The scene file holds only code and explanations. The screen, state, queued updates and Console for each step are recorded from real React.
 
 1. Write a short component in `code` using syntax the learner already knows. Mark the parts learners can change as `%name%` and list the choices in `knobs`.
-2. List the stopping points in `steps`. `at` is a line number, `event` (the moment of the click or input), `commit` (the moment the screen changes) or `end` (after everything finishes). A line you stop at must end with `;`.
-3. Write `ask`, `options`, `answer` and `why` in `cases` for every combination of choices. Put the final screen or tab title that proves the answer in `expect`.
+2. List the actions and stopping points in `steps`.
+   - `do` is a list of actions. `{ "click": "+", "in": "모카" }` presses the + button on the card that contains “모카”. `{ "type": "모" }` replaces the whole value of the input, and `{ "wait": 1000 }` moves timers forward by one second.
+   - `at` is a line number, `event` (the moment of the action), `commit` (the moment the screen changes) or `end` (after everything finishes). For a line number, use the line where the statement starts. Show the `end` of one action before starting the next.
+   - Use `only` for a step that appears under certain choices. `line`, `label` and `note` can differ by choice with `{ "by": "knob name" }`.
+3. Write `ask`, `options`, `answer` and `why` in `cases` for every combination of choices, and put the evidence for the answer in `expect` as shown below. Do not give the answer away in `title`, `why` or `intro`.
 4. In explanations, write `{qty}` instead of a number so the recorded value is filled in. Use `{앞.qty}` for the previous step’s value and `{로그}` for that step’s Console output.
 5. Record and check with the commands below. Record again after changing code or steps. Recordings go to `site/content/experiments/recorded/` and are committed to Git.
 
@@ -126,6 +129,13 @@ cd "$COURSE/site"
 node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/record-react.mjs "${LESSON##*/}"
 node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-try.mjs
 ```
+
+| `expect` | What to write | Passes when |
+| --- | --- | --- |
+| `screen`, `title`, `log` | One line of screen text, the tab title, or one Console line from this step | The recording contains that line, and the line contains the answer but no other option. |
+| `rows`, `calls` | One entry per option. `rows` is the full list of screen lines, `calls` is the list of functions run in this step | Only the entry for the answer matches the recording. Use `null` for an option you cannot write down. |
+
+Add responses by address in `fetch` and starting values for `localStorage` in `storage` to record code that uses a server or saved data. Time then moves only as far as each `wait`. `<select>`, `<textarea>`, `<form>`, checkboxes, `alert` and any code that makes React raise an error or warning cannot be recorded yet. The recorder stops with an error that says why.
 
 Scenes are recorded without StrictMode. If learners will see double calls in development, say so in the scene’s `foot`.
 

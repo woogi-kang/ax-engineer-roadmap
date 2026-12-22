@@ -112,11 +112,14 @@ node "$COURSE/tools/playshots.js" "$HTML" "$REVIEW/played"
 
 #### React 장면
 
-화면에 보일 값을 손으로 적지 않습니다. 장면 파일에는 코드와 설명만 쓰고, 단계별 화면·state·요청·Console은 실제 React로 돌려 기록합니다.
+화면에 보일 값을 손으로 적지 않습니다. 장면 파일에는 코드와 설명만 쓰고, 단계별 화면, state, 쌓인 부탁, Console은 실제 React로 돌려 기록합니다.
 
 1. `code`에 그 강의에서 배운 문법으로 짧은 컴포넌트를 씁니다. 바꿔 볼 자리는 `%이름%`으로 비우고 `knobs`에 선택지를 적습니다.
-2. `steps`에 멈출 곳을 적습니다. `at`은 줄 번호, `event`(누르거나 입력한 순간), `commit`(화면을 고친 순간), `end`(모두 끝난 뒤) 가운데 하나입니다. 줄 번호로 멈추려면 그 줄이 `;`로 끝나야 합니다.
-3. `cases`에 선택지 조합마다 `ask`, `options`, `answer`, `why`를 씁니다. `expect`에는 정답의 근거가 되는 마지막 화면이나 탭 제목을 적습니다.
+2. `steps`에 조작과 멈출 곳을 적습니다.
+   - `do`는 조작 목록입니다. `{ "click": "+", "in": "모카" }`는 ‘모카’라고 적힌 카드의 + 버튼을 누릅니다. `{ "type": "모" }`는 입력창 글자를 통째로 바꾸고, `{ "wait": 1000 }`은 타이머를 1초 보냅니다.
+   - `at`은 줄 번호, `event`(조작한 순간), `commit`(화면을 고친 순간), `end`(모두 끝난 뒤) 가운데 하나입니다. 줄 번호는 문장이 시작하는 줄을 적습니다. 다음 조작 전에는 앞 조작의 `end`까지 보여 줍니다.
+   - 특정 조건에서만 나오는 단계에는 `only`를 적습니다. `line`, `label`, `note`는 `{ "by": "조건 이름" }`으로 조건마다 다르게 쓸 수 있습니다.
+3. `cases`에 선택지 조합마다 `ask`, `options`, `answer`, `why`를 쓰고, `expect`에 정답의 근거를 아래 표대로 적습니다. 제목과 소개(`title`, `why`, `intro`)에서 답을 먼저 말하지 않습니다.
 4. 설명에 들어갈 값은 숫자 대신 `{qty}`처럼 씁니다. 기록한 값이 들어갑니다. 앞 단계의 값은 `{앞.qty}`, 그 단계의 Console은 `{로그}`입니다.
 5. 아래 명령으로 기록하고 검사합니다. 코드나 단계를 고치면 다시 기록합니다. 기록 파일은 `site/content/experiments/recorded/`에 생기고 Git에 함께 올립니다.
 
@@ -125,6 +128,13 @@ cd "$COURSE/site"
 node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/record-react.mjs "${LESSON##*/}"
 node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-try.mjs
 ```
+
+| `expect` | 적는 것 | 통과 조건 |
+| --- | --- | --- |
+| `screen`, `title`, `log` | 화면 글자 한 줄, 탭 제목, 이 단계에 찍힌 Console 한 줄 | 기록에 그 줄이 있고, 줄 안에 정답만 있고 다른 보기는 없습니다. |
+| `rows`, `calls` | 보기마다 하나씩. `rows`는 화면 글자 줄 전체, `calls`는 이 단계에서 불린 함수 | 정답에 적은 것만 기록과 같습니다. 적을 수 없는 보기는 `null`로 둡니다. |
+
+`fetch`에 주소별 응답을, `storage`에 `localStorage`의 처음 값을 적으면 서버나 저장소를 쓰는 코드도 기록할 수 있습니다. 이때 시간은 `wait`로 보낸 만큼만 갑니다. `<select>`, `<textarea>`, `<form>`, 체크박스, `alert`, React가 오류나 경고를 내는 코드는 아직 기록하지 못합니다. 이런 코드를 넣으면 까닭을 적은 오류로 멈춥니다.
 
 StrictMode를 끄고 기록합니다. 개발 중에 두 번 불리는 것과 다르면 장면의 `foot`에 밝힙니다.
 
