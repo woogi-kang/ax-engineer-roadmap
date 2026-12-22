@@ -922,7 +922,7 @@ o = frame("p-create", EB3, "product 표를 만들 때 열 이름 옆에 자료�
 cl_ = Q("p-create")
 t = term_q(cl_, 96, 214, size=23, tid="t-create", lh=1.45)
 o.append(t.html())
-whys = {"id INTEGER PRIMARY KEY": ("겹치지 않는 번호, 기본 키(32)", PG),
+whys = {"id INTEGER PRIMARY KEY": ("겹치지 않는 번호, 기본 키", PG),
         "name VARCHAR(100)": ("상품 이름은 100자까지", BL),
         "category VARCHAR(20)": ("분류는 짧게 20자까지", BL),
         "price INTEGER": ("원 단위 가격이라 정수", GR),
