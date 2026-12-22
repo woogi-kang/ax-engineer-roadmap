@@ -69,7 +69,7 @@ This repository ships runnable reference implementations for practicing the core
 | P1. Safe Assistant | [`01-discovery`](../../labs/01-discovery/README.md), [`04-llm-engineering-eval`](../../labs/04-llm-engineering-eval/README.md), [`06-enterprise-rag`](../../labs/06-enterprise-rag/README.md) | [`capstone/`](../../capstone/README.md) (latest-version indexing & citations) |
 | P2. Human-Approved Workflow | [`02-process-redesign`](../../labs/02-process-redesign/README.md), [`08-hitl-workflows`](../../labs/08-hitl-workflows/README.md) | [`capstone/`](../../capstone/README.md) (`legal`/`exec` approval queue) |
 | P3. Sandbox Integration | [`03-reliable-automation`](../../labs/03-reliable-automation/README.md), [`07-agents-and-mcp`](../../labs/07-agents-and-mcp/README.md), [`09-enterprise-security`](../../labs/09-enterprise-security/README.md) | [`skills/kr-public-api`](../../skills/kr-public-api/SKILL.md) (Replay/Live dual mode) |
-| P4. Production Pilot / Simulation | [`05-local-llm-serving`](../../labs/05-local-llm-serving/README.md), [`10-llmops-operations`](../../labs/10-llmops-operations/README.md) | [`labs/README.md`](../../labs/README.md) (`pytest` 114 tests) |
+| P4. Production Pilot / Simulation | [`05-local-llm-serving`](../../labs/05-local-llm-serving/README.md), [`10-llmops-operations`](../../labs/10-llmops-operations/README.md) | [`labs/README.md`](../../labs/README.md) (run all ten labs with `pytest`) |
 | P5. Second-Workflow Reuse | [`labs/shared/eval_runner.py`](../../labs/shared/eval_runner.py) | [`skills/hwpx-kit`](../../skills/hwpx-kit/SKILL.md), [`skills/kr-public-api`](../../skills/kr-public-api/SKILL.md), [`capstone/`](../../capstone/README.md) |
 
 ## Common submission package

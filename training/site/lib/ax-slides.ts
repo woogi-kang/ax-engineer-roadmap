@@ -43,11 +43,11 @@ export const axSlides: Record<string, AxSlide[]> = {
     {
       kind: "cards",
       kicker: "일곱 축",
-      title: "숫자마다 답하는 질문이 달라요",
+      title: "자주 헷갈리는 네 축은 답하는 질문이 달라요",
       items: [
         { badge: "P1–P5", title: "실행 근거", desc: "보조, 승인, 샌드박스, 제한 운영, 두 번째 업무 재사용 중 어디까지 근거를 만들었나요?" },
         { badge: "A0–A4", title: "자율성", desc: "AI에 사람 수행부터 제한적 자동 실행까지 어느 권한을 주나요?" },
-        { badge: "F–L", title: "개인 숙련도", desc: "Foundation, Builder, Operator, Lead 중 어떤 책임을 맡을 수 있나요?" },
+        { badge: "네 단계", title: "개인 숙련도", desc: "Foundation, Builder, Operator, Lead 중 어떤 책임을 맡을 수 있나요?" },
         { badge: "M0–M4", title: "조직 성숙도", desc: "여러 업무에서 같은 운영 능력을 반복할 수 있나요?" },
       ],
     },
@@ -57,8 +57,9 @@ export const axSlides: Record<string, AxSlide[]> = {
       title: "여섯 파트와 근거를 모으는 P단계",
       steps: [
         { step: "1", title: "문제 정의·재설계", desc: "실행 계약서와 현재·목표 흐름표로 P1부터 쓰는 공통 제출물을 준비해요." },
-        { step: "2", title: "LLM 측정", desc: "평가셋과 출처, 거절 기준으로 P1 근거를 모아요." },
-        { step: "3–4", title: "연결과 배포 경계", desc: "권한 매트릭스와 데이터 경로도로 P2·P3 근거를 모으고 P4를 준비해요." },
+        { step: "2", title: "LLM 측정", desc: "모델 채택 기준표와 평가셋으로 P1 근거를 모아요." },
+        { step: "3", title: "데이터·시스템 연결", desc: "데이터 계약서, 연결 명세서, 에이전트 안전 경계표로 P2·P3 근거를 모아요." },
+        { step: "4", title: "배포 경계", desc: "데이터 경로도와 권한 매트릭스로 P3 근거를 더하고 P4를 준비해요." },
         { step: "5", title: "운영과 정착", desc: "런북, 인수인계, 재사용 기록으로 P4·P5 근거를 모아요." },
       ],
     },
