@@ -243,7 +243,7 @@ local     shop-demo_pgdata
 
 `compose.yaml`에서 포트 같은 값을 고쳤으면 `docker compose up -d`를 다시 쳐요. 달라진 컨테이너만 새로 만들고 볼륨은 그대로 붙여요. `docker compose restart`는 고친 내용을 읽지 않아요([Docker 문서](https://docs.docker.com/reference/cli/docker/compose/restart/), 2026-12-22 확인).
 
-직접 옮겨 봐요. 아래 명령을 `~/web-demo/compose.yaml`로 적고 `docker compose config`로 확인해요.
+직접 옮겨 봐요. `~/web-demo` 폴더를 만들고 아래 명령을 그 안의 `compose.yaml`로 적어요. 다 적었으면 그 폴더에서 `docker compose config`로 확인해요.
 
 ```bash
 docker run -d --name web -p 8080:80 -v ./site:/usr/share/nginx/html nginx
