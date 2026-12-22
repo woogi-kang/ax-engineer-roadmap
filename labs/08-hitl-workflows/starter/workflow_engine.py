@@ -43,6 +43,13 @@ class ApprovalBoundaryError(PermissionError):
     """Raised when an actor without approval permission attempts an approval/rejection."""
 
 
+class DownstreamRejectedError(RuntimeError):
+    """Raised by a downstream function only when the other system clearly answered "no".
+
+    Any other exception (timeout, dropped connection, unexpected error) means the outcome is unknown.
+    """
+
+
 def _default_create_return(action_key: str, ticket_id: str, payload: dict[str, Any]) -> str:
     return f"B-{ticket_id}-{action_key}"
 
@@ -68,25 +75,36 @@ class DurableWorkflowEngine:
        - Raise `ApprovalBoundaryError` if `reviewer_id.strip()` is not in `self._approver_ids`.
          In a real service, take the reviewer from the authenticated session on the server,
          never from a value the caller typed in, and look up the approval permission there.
-       - Transition `PENDING_APPROVAL` -> `APPROVED` (with `approved_version = request_version`)
+       - Raise `ValueError` with "stale" in the message if `expected_version`, the version the
+         reviewer actually saw, differs from the current `request_version`.
+       - Transition `PENDING_APPROVAL` -> `APPROVED` (with `approved_version = expected_version`)
          or `REJECTED`, and record an immutable event in `approval_events`.
     4. Implement `update_request_payload(...)`:
        - Update payload, increment `request_version`, and reset `APPROVED` back to
          `PENDING_APPROVAL` so stale approvals cannot execute.
+       - Accept edits only in `PENDING_APPROVAL` or `APPROVED`. In any other state raise
+         `ValueError` with the state name in the message.
     5. Implement `resume_action(...)`:
        - If already `COMPLETED` or `COMPENSATED`, return existing result with `replayed=True`.
        - Enforce atomic transition from `APPROVED` where `approved_version == request_version`.
+         Check and change the state in one conditional `UPDATE`: the tests let two workers read
+         the same `APPROVED` row before either one writes.
        - Commit `receipt_id` immediately after `create_return_fn` succeeds; if
          `simulate_response_drop=True`, raise `ConnectionError` AFTER commit.
-       - If `notify_or_refund_fn` raises an exception, mark `COMPENSATION_REQUIRED`
+       - If `notify_or_refund_fn` raises `DownstreamRejectedError`, mark `COMPENSATION_REQUIRED`
          and run idempotent compensation when `auto_compensate=True`.
+       - If it raises anything else, the outcome is unknown: record the error, stay `IN_PROGRESS`,
+         and return the current result without compensating.
     6. Implement `recover_in_progress_action(...)`:
        - Reconcile rows left stuck in `IN_PROGRESS` after a mid-execution crash to
          `COMPLETED` (when `downstream_succeeded=True`), `COMPENSATION_REQUIRED` / `COMPENSATED`
          (when a receipt exists and `downstream_succeeded=False`), or back to `APPROVED`
          (when no external receipt was created yet).
+       - Put a row stuck in `COMPENSATING` back to `COMPENSATION_REQUIRED` and compensate again.
     7. Implement `compensate(...)`, `lookup_action(...)`, and `get_state_history(...)`,
        explicitly closing file-backed SQLite connections (e.g., via `contextlib.closing`).
+       - `compensate(...)` first moves `COMPENSATION_REQUIRED` -> `COMPENSATING` with a conditional
+         `UPDATE`, so only one of two workers calls `compensate_fn`, then records `COMPENSATED`.
     """
 
     def __init__(
@@ -134,6 +152,7 @@ class DurableWorkflowEngine:
         *,
         decision: str,
         reviewer_id: str,
+        expected_version: int,
         reason: str = "",
     ) -> ApprovalDecision:
         raise NotImplementedError("Lab 08 starter TODO: implement record_decision()")

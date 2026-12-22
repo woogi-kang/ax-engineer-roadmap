@@ -155,6 +155,7 @@ def analyze_process(steps: list[ProcessStep]) -> ProcessSummary:
 
     TODO:
     - Validate that active_work_min >= 0, wait_min >= 0, and owner in VALID_STEP_OWNERS.
+      Raise ValueError otherwise, and say "owner" in the message for an unknown owner.
     - total_elapsed_min = sum(s.active_work_min + s.wait_min for s in steps)
     - operator_active_min = sum(s.active_work_min for s in steps if s.owner == "human")
     - system_active_min = sum(s.active_work_min for s in steps if s.owner == "system")
@@ -178,7 +179,9 @@ def compare_as_is_to_be(
 
     TODO:
     - Analyze both as_is_steps and to_be_steps via analyze_process().
-    - Compute elapsed_saved_min_per_run and active_saved_min_per_run.
+    - Compute elapsed_saved_min_per_run = as_is.total_elapsed_min - to_be.total_elapsed_min.
+    - Compute active_saved_min_per_run from human work, AS-IS minus TO-BE.
+      Human work = operator_active_min + approver_active_min (the approver's review time counts too).
     - gross_monthly_saved_min = active_saved_min_per_run * working_days_per_month
     - net_monthly_saved_min = gross_monthly_saved_min - monthly_maintenance_min
     - monthly_net_benefit_krw = (net_monthly_saved_min / 60.0) * hourly_rate_krw - monthly_tool_cost_krw

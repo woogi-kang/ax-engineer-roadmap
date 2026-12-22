@@ -41,7 +41,7 @@ Choose repetition counts and samples for the workflow's risk and cost. First ver
 | Split | Purpose | Access and refresh rules |
 |---|---|---|
 | **Golden set** | Prompt, retrieval, and tool iteration plus fast dev regression | Visible to implementers; balanced across normal, edge, failure, and adversarial cases |
-| **Holdout set** | Final pre-release gate adjudication | Held out during tuning; refreshed periodically with newly discovered production failures under version control |
+| **Holdout set** | Final pre-release gate adjudication | Held out during tuning; refreshed periodically with newly collected production cases that were not used for any fix, under version control (failures used for a fix go to the Golden set) |
 
 When using an LLM-as-a-Judge as an auxiliary scorer, calibrate it against human judgment before trusting its output:
 - **Inter-rater agreement**: Compare against a double-annotated human sample (at least 30–50 cases) and verify **Cohen's κ ≥ 0.75** before enabling the judge in CI. The 30–50 cases and 0.75 are starting criteria set by this roadmap, not values taken from an external standard. Adjust them to the workflow's risk and record why. κ removes the agreement expected by chance (`p_e`) from the observed agreement (`p_o`): `κ = (p_o − p_e) ÷ (1 − p_e)`. The [evaluation design lesson](https://axroadmap.com/ax/evaluation/) (Korean) works through an example.

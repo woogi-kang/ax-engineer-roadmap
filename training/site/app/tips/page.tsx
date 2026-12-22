@@ -57,7 +57,7 @@ export default function TipsPage() {
           target="_blank"
           rel="noopener noreferrer"
         >
-          cd labs &amp;&amp; pytest · 105T
+          cd labs &amp;&amp; pytest · 114T
         </a>
       </header>
 

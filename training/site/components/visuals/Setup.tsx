@@ -2,7 +2,7 @@ import ChoiceDemo, { type ChoiceItem } from "./ChoiceDemo";
 
 // 테스트 수는 2026-12-23에 labs/*/tests의 테스트 함수와 매개변수로 셌어요. 합계 114개예요.
 const labs: [string, string, number][] = [
-  ["01-discovery", "AX 엔지니어의 역할", 8],
+  ["01-discovery", "문제 발견과 실행 계약", 8],
   ["02-process-redesign", "업무 분석과 재설계", 24],
   ["03-reliable-automation", "업무 자동화", 9],
   ["04-llm-engineering-eval", "LLM 엔지니어링", 9],

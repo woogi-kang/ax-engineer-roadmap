@@ -47,7 +47,7 @@ pytest
 AX_LAB_TARGET=starter pytest 04-llm-engineering-eval/tests
 
 # 3) Run Lab 04 evaluation against local Ollama or a commercial API (openai/anthropic/gemini)
-AX_PROVIDER=ollama AX_MODEL=qwen2.5:7b python3 04-llm-engineering-eval/solution/run_eval.py
+AX_PROVIDER=ollama AX_MODEL=qwen3:4b-instruct-2507-q4_K_M python3 04-llm-engineering-eval/solution/run_eval.py
 ```
 
 These commands are written for macOS/Linux shells and Git Bash on Windows. On Windows, use `python` instead of `python3`. PowerShell has no `NAME=value command` syntax, so set the environment variable first and remove it when you are done; otherwise the next `pytest` in the same window also runs against starter. The same applies to the `AX_LAB_TARGET=starter` command in every lab (checked against the official docs on 2026-12-22, not run on Windows).

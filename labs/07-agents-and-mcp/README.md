@@ -35,8 +35,8 @@ AX Desk 고객 문의 에이전트를 위한 **프로세스 안에서 도는 학
    - **엄격한 인자 검증**: 도구별 필수 키와 비어 있지 않은 문자열 타입을 검사하고, 허용되지 않은 추가 키가 있으면 차단(`blocked_invalid_args`)한다.
    - **중복 호출 루프 탐지**: 이미 성공한 `name + arguments` 조합을 다시 호출하면 즉시 차단(`blocked_duplicate`)해 무한 루프를 막는다.
 3. **에이전트 루프 컨트롤러 및 구조화 인계 (`AgentController.run`)**
-   - **스텝 예산(`max_steps=2`)**과 **비용 예산(`max_cost_usd`)**을 초과하기 전에 루프를 멈추고 담당자 인계(`status="handoff"`)로 전환한다.
-   - 주문 `O-17`에 동일한 검정 셔츠 반품 `A`, `B`가 함께 접수되어 취소 대상을 특정할 수 없는 경우처럼 모호함이 남으면, **확인한 사실(`verified_facts`)**, **남은 질문(`open_questions`)**, **실행 이력(`actions_taken`)**, **중단 사유(`stop_reason`)**를 담은 구조화 `HandoffSummary`를 생성한다.
+   - **스텝 예산**(`max_steps=2`)과 **비용 예산**(`max_cost_usd`)을 초과하기 전에 루프를 멈추고 담당자 인계(`status="handoff"`)로 전환한다.
+   - 주문 `O-17`에 동일한 검정 셔츠 반품 `A`, `B`가 함께 접수되어 취소 대상을 특정할 수 없는 경우처럼 모호함이 남으면, **확인한 사실**(`verified_facts`), **남은 질문**(`open_questions`), **실행 이력**(`actions_taken`), **중단 사유**(`stop_reason`)를 담은 구조화 `HandoffSummary`를 생성한다.
 
 ## 실행 방법
 

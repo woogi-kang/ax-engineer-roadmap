@@ -255,7 +255,7 @@ export default function Home() {
                   <Check size={14} aria-hidden="true" />
                   지체상금률 충돌 탐지 (0.15% &gt; 0.10%) · HITL 승인 대기
                 </span>
-                <span>105 + 33 tests</span>
+                <span>114 + 33 tests</span>
               </div>
             </div>
           </div>

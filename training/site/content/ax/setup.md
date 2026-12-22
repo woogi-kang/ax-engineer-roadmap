@@ -13,7 +13,7 @@
 | 트랙 | 대상 | 하는 일 | 필요한 것 |
 | :--- | :--- | :--- | :--- |
 | Tier 1 · 실무 설계 | 기획자, PM, 운영 담당자, 입문자 | 강의 도해, 브라우저 실습, 설계 질문지 | 브라우저 |
-| Tier 2 · 엔지니어링 | 백엔드·풀스택·데이터·AI 엔지니어 | `labs/`의 `starter/`를 구현하고 `pytest` 통과 | Python 3.11 이상, `pytest`, Git |
+| Tier 2 · 엔지니어링 | 백엔드·풀스택·데이터·AI 엔지니어 | `labs/`의 `starter/`를 구현하고 `pytest` 통과 | Git, uv(파이썬 3.11 이상과 `pytest`를 준비해 줘요) |
 
 두 트랙은 같은 가상 업무(AX Desk 반품 문의와 사내 규정)를 써요. Tier 1만 해도 과정을 따라갈 수 있어요.
 
@@ -21,26 +21,53 @@
 
 ## 2. 코드 랩을 한 번 통과시켜요
 
-저장소를 받아 가상 환경(프로젝트마다 따로 쓰는 파이썬 설치 공간)을 만들고, `labs` 폴더에서 `pytest`를 실행해요. macOS의 Homebrew 파이썬처럼 시스템 전체에 패키지를 설치하지 못하게 막아 둔 환경이 있어서 가상 환경을 먼저 만들어요.
+터미널이 처음이면 [터미널 기본 명령어](/chapters/01-linux-terminal/), Git이 처음이면 [Git 시작하기](/chapters/02-git-basics/)를 먼저 봐요. 파이썬은 [파이썬 개발 환경 만들기](/chapters/09-python-uv/)에서 깐 uv로 돌려요.
+
+저장소를 받고 `labs` 폴더에서 `uv run pytest`를 쳐요.
 
 ```bash
-git clone https://github.com/woogi-kang/ax-engineer-roadmap.git
-cd ax-engineer-roadmap
+git clone --depth 1 https://github.com/woogi-kang/ax-engineer-roadmap.git
+cd ax-engineer-roadmap/labs
+uv run pytest
+```
+
+`--depth 1`은 지난 기록을 빼고 지금 파일만 받는 옵션이에요. 그래도 200MB쯤 돼서 느린 인터넷에서는 오래 걸려요(2026-12-22 기준).
+
+`uv run`은 3.11 이상인 파이썬을 찾아 `labs/.venv`에 가상 환경(프로젝트마다 따로 쓰는 파이썬 설치 공간)을 만들고, 그 안에 `pytest`를 깔아 실행해요.
+
+레퍼런스 구현(`solution/`)을 대상으로 114개 테스트가 실행돼요. 끝에 `114 passed`가 나오면 준비가 끝난 거예요. 테스트 수는 2026-12-23에 저장소 테스트 코드로 셌어요.
+
+### 가상 환경 켜기
+
+아래 절부터 뒤 강의까지 명령은 `pytest`나 `python3`로 시작해요. `labs` 폴더에서 가상 환경을 켜 두면 그대로 칠 수 있어요. 지금 창에서는 둘째 줄만 치면 돼요. 터미널을 새로 열면 다시 꺼져 있으니, 저장소를 받은 자리에서 두 줄을 모두 쳐요.
+
+```bash
+cd ax-engineer-roadmap/labs
+source .venv/bin/activate
+```
+
+프롬프트 앞에 `(ax-desk-labs)`가 보이면 켜진 거예요. 켜지 않고 `uv run pytest 01-discovery/tests`처럼 명령 앞에 `uv run`을 붙여도 돼요.
+
+Windows에서는 Git Bash(Git을 설치하면 함께 깔리는 터미널)를 열고 `source .venv/Scripts/activate`로 켜요. 뒤 강의에 나오는 `python3`는 Windows에서 `python`으로 쳐요.
+
+<details>
+<summary>uv를 쓸 수 없는 컴퓨터라면</summary>
+
+회사 컴퓨터처럼 uv를 깔 수 없으면 파이썬 3.11 이상으로 가상 환경을 직접 만들어요. macOS의 Homebrew 파이썬처럼 시스템 전체에 패키지를 설치하지 못하게 막아 둔 환경이 있어서 가상 환경을 먼저 만들어요.
+
+```bash
+cd ax-engineer-roadmap/labs
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install pytest
-cd labs
 pytest
 ```
 
-Windows에서는 Git Bash(Git을 설치하면 함께 깔리는 터미널)를 열고, 위 명령 가운데 두 줄만 바꿔 쳐요. 뒤 강의에 나오는 `python3`도 Windows에서는 `python`으로 쳐요.
+Windows Git Bash에서는 `python3 -m venv .venv`를 `python -m venv .venv`로, 켜는 명령을 `source .venv/Scripts/activate`로 바꿔 쳐요.
 
-| 위 명령 | Windows Git Bash |
-| :--- | :--- |
-| `python3 -m venv .venv` | `python -m venv .venv` |
-| `source .venv/bin/activate` | `source .venv/Scripts/activate` |
+</details>
 
-레퍼런스 구현(`solution/`)을 대상으로 114개 테스트가 실행돼요. 끝에 `114 passed`가 나오면 준비가 끝난 거예요. 테스트 수는 2026-12-23에 저장소 테스트 코드로 셌어요.
+### `starter/`로 바꿔 시험하기
 
 직접 구현할 때는 환경 변수 `AX_LAB_TARGET=starter`를 붙여요. 같은 테스트가 `starter/` 코드를 대상으로 돌아가요. `starter/`에는 직접 채울 자리가 `TODO` 주석으로 비어 있어서, 처음에는 테스트가 실패하는 게 정상이에요.
 
@@ -52,7 +79,7 @@ AX_LAB_TARGET=starter pytest 01-discovery/tests
 
 ### Windows PowerShell을 쓴다면
 
-가상 환경은 `python -m venv .venv`로 만들고 `.venv\Scripts\Activate.ps1`로 켜요.
+가상 환경은 `labs` 폴더에서 `.venv\Scripts\Activate.ps1`로 켜요.
 
 `AX_LAB_TARGET=starter pytest 01-discovery/tests`는 PowerShell에 그대로 치면 돌아가지 않아요. PowerShell에는 명령 앞에 `이름=값`을 붙이는 문법이 없어서, 환경 변수를 먼저 정하고 `pytest`를 쳐요.
 
@@ -70,13 +97,15 @@ Remove-Item Env:AX_LAB_TARGET
 
 ### 스킬과 캡스톤 테스트
 
-한국형 스킬과 캡스톤 테스트는 저장소 루트에서 실행해요. 33개예요. 캡스톤은 FastAPI 앱이라 `fastapi`, `uvicorn`, `httpx`를 먼저 설치해요. 코드 랩과 달리 이 단계는 외부 패키지가 필요해요.
+한국형 스킬과 캡스톤 테스트는 저장소 맨 위 폴더에서 실행해요. 33개예요. 캡스톤은 FastAPI 앱이라 코드 랩과 달리 외부 패키지가 필요해요. 가상 환경을 켠 `labs` 폴더에서 이어서 쳐요.
 
 ```bash
+uv pip install fastapi uvicorn httpx
 cd ..
-python -m pip install fastapi uvicorn httpx
 pytest skills/tests capstone/tests
 ```
+
+끝에 `33 passed`가 나오면 돼요. uv 없이 준비했다면 첫 줄을 `python -m pip install fastapi uvicorn httpx`로 바꿔 쳐요.
 
 ---
 
@@ -103,9 +132,11 @@ pytest skills/tests capstone/tests
 
 | 증상 | 원인 | 해결 |
 | :--- | :--- | :--- |
-| `pytest: command not found` | 가상 환경을 켜지 않았거나 `pytest`를 설치하지 않았어요 | `source .venv/bin/activate`로 켠 뒤 `python -m pip install pytest`를 실행해요 |
-| `externally-managed-environment` | 시스템 파이썬에 직접 설치하려 했어요 | 2절처럼 가상 환경을 만들고 그 안에 설치해요 |
-| 문법 오류가 여러 파일에서 나요 | Python 버전이 3.11보다 낮아요 | `python3 --version`으로 확인하고 3.11 이상을 설치해요 |
+| `pytest: command not found` | 가상 환경이 꺼져 있어요. 터미널을 새로 열 때마다 꺼진 채로 시작해요 | `labs` 폴더에서 `source .venv/bin/activate`를 쳐요 |
+| `source: no such file or directory: .venv/bin/activate` | 지금 폴더에 `.venv`가 없어요 | `pwd`로 `labs` 폴더인지 봐요. `labs`인데도 없으면 `uv run pytest`를 한 번 쳐서 만들어요 |
+| `ModuleNotFoundError: No module named 'shared'` | 저장소 맨 위 폴더에서 `pytest`를 쳤어요 | `cd labs`로 옮겨 다시 쳐요. `shared`는 `labs` 안에 있는 폴더라 따로 설치하지 않아요 |
+| `externally-managed-environment` | 시스템 파이썬에 직접 설치하려 했어요 | `labs/.venv`를 켜고 그 안에 설치해요 |
+| 가상 환경에서 `python3 --version`이 3.11보다 낮게 나와요 | uv 없이 낮은 버전으로 가상 환경을 만들었어요. 3.9에서도 랩 테스트는 통과해서 알아차리기 어려워요 | 3.11 이상을 설치하고 `.venv`를 지운 뒤 다시 만들어요. 이 과정은 3.11 이상을 기준으로 해요 |
 | PowerShell이 `AX_LAB_TARGET=starter`를 명령으로 알아듣고 멈춰요 | PowerShell에는 명령 앞에 `이름=값`을 붙이는 문법이 없어요 | 2절의 PowerShell 명령 세 줄로 나눠 쳐요 |
 | PowerShell에서 `Activate.ps1` 실행이 막혔다고 나와요 | Windows의 스크립트 실행 정책이 막았어요 | Git Bash에서 켜요. PowerShell을 계속 쓰려면 `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process`를 친 뒤 다시 켜요. 이 설정은 지금 창에만 적용돼요 |
 | `pytest`만 쳤는데 `starter/` 코드로 돌아서 실패해요 | `AX_LAB_TARGET`이 `starter`로 남아 있어요 | PowerShell은 `Remove-Item Env:AX_LAB_TARGET`, 다른 터미널은 `unset AX_LAB_TARGET`을 쳐요 |
@@ -125,14 +156,15 @@ pytest skills/tests capstone/tests
 
 ## Tier 2 · 엔지니어링 트랙
 
-1. 위 2절 명령으로 `114 passed`를 확인해요.
-2. `AX_LAB_TARGET=starter pytest 01-discovery/tests`를 실행하고(PowerShell은 2절의 세 줄), 실패한 테스트 이름 8개를 기록해요. 다음 강의에서 이 목록을 하나씩 지워요.
+1. ‘이론 정리’ 탭 2절의 명령으로 `114 passed`를 확인해요.
+2. `AX_LAB_TARGET=starter pytest 01-discovery/tests`를 실행하고(PowerShell은 2절의 세 줄), 실패한 테스트 이름 8개를 기록해요. [문제 발견과 실행 계약](/ax/contract/)에서 함수를 채우며 이 목록을 하나씩 지워요.
 
 ---
 
 ## 공식 문서
 
 - [pytest 시작하기](https://docs.pytest.org/en/stable/getting-started.html)
+- [uv로 프로젝트 명령 실행하기(uv run)](https://docs.astral.sh/uv/concepts/projects/run/)
 - [Python 다운로드](https://www.python.org/downloads/)
 - [파이썬 가상 환경(venv)](https://docs.python.org/ko/3/library/venv.html)
 - [PowerShell 환경 변수](https://learn.microsoft.com/ko-kr/powershell/module/microsoft.powershell.core/about/about_environment_variables)

@@ -35,7 +35,7 @@ export default function Role() {
       <svg aria-hidden="true" className={s.fork} viewBox="0 0 400 55" preserveAspectRatio="none">
         {requests.map(({route}, i) => (
           <g key={route} transform={i === 1 ? "translate(400) scale(-1 1)" : undefined}>
-            <path pathLength="1" data-active={choice === i} d="M200 1 V9 C200 36 100 13 100 42 V52"/>
+            <path data-active={choice === i} d="M200 1 V9 C200 36 100 13 100 42 V52"/>
           </g>
         ))}
       </svg>
