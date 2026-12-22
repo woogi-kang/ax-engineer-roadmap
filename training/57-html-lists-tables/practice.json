@@ -64,16 +64,16 @@
       "page": 22,
       "part": "2. 표",
       "title": "colspan으로 옆 칸 합치기",
-      "goal": "colspan 값을 바꿔 보세요. 합친 만큼 td를 빼야 해요.",
-      "code": "<table border=\"1\">\n  <tr>\n    <th colspan=\"2\">월요일</th>\n  </tr>\n  <tr>\n    <td>오전</td>\n    <td>오후</td>\n  </tr>\n</table>\n"
+      "goal": "colspan을 2에서 3으로 바꿔 보세요. 월요일이 세 칸을 차지해서 화요일이 넷째 칸으로 밀려요. 2로 되돌린 다음 화요일에도 오후 칸을 넣어 보세요. 아래 줄 끝에 <td>오후</td>를 더하고 화요일에 colspan=\"2\"를 붙이면 두 줄 모두 4칸이에요.",
+      "code": "<table border=\"1\">\n  <tr>\n    <th colspan=\"2\">월요일</th>\n    <th>화요일</th>\n  </tr>\n  <tr>\n    <td>오전</td>\n    <td>오후</td>\n    <td>오전</td>\n  </tr>\n</table>\n"
     },
     {
       "id": "h57i",
       "page": 23,
       "part": "2. 표",
       "title": "rowspan으로 아래 칸 합치기",
-      "goal": "rowspan을 2에서 3으로 바꿔 보세요. 칸 수가 안 맞아서 모양이 흐트러져요.",
-      "code": "<table border=\"1\">\n  <tr>\n    <td rowspan=\"2\">커피</td>\n    <td>라떼</td>\n  </tr>\n  <tr>\n    <td>아메리카노</td>\n  </tr>\n</table>\n"
+      "goal": "rowspan을 2에서 3으로 바꿔 보세요. 커피 칸이 셋째 줄까지 내려와서 차와 녹차가 오른쪽으로 한 칸씩 밀려요. 3을 그대로 둔 채 아메리카노 줄 아래에 <tr><td>카푸치노</td></tr>를 넣어 보세요. 커피가 세 줄이 되면서 차와 녹차가 제자리로 돌아와요.",
+      "code": "<table border=\"1\">\n  <tr>\n    <td rowspan=\"2\">커피</td>\n    <td>라떼</td>\n  </tr>\n  <tr>\n    <td>아메리카노</td>\n  </tr>\n  <tr>\n    <td>차</td>\n    <td>녹차</td>\n  </tr>\n</table>\n"
     }
   ]
 }

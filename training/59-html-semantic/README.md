@@ -111,6 +111,8 @@ Info: Trailing slash on void elements has no effect and interacts badly with unq
 Document checking completed. No errors found.
 ```
 
+`No errors found`는 규칙을 어긴 곳이 없다는 뜻이에요. 태그를 알맞게 골랐는지는 알려 주지 않아요. 완성한 페이지에서 `nav`와 `aside`, `header`와 `footer`를 서로 바꿔 넣어도 같은 결과가 나와요. 칸마다 슬라이드 20쪽의 질문을 위에서부터 물어보며 직접 확인해요.
+
 두 번째 예제 [examples/cafe-site/index.html](examples/cafe-site/index.html)은 카페 하루 첫 페이지를 같은 칸으로 나눈 모양이에요. 메뉴 하나하나가 article, 주소와 전화번호가 footer예요.
 
 ## 명령어 요약
@@ -135,7 +137,7 @@ Document checking completed. No errors found.
 
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |
-| 화면이 하나도 안 바뀌어요 | 정상이에요. 칸 태그는 화면을 바꾸지 않아요 | 검사기로 확인해요 |
+| 화면이 하나도 안 바뀌어요 | 정상이에요. 칸 태그는 화면을 바꾸지 않아요 | F12로 개발자 도구를 열어 태그 이름이 바뀌었는지 확인해요 |
 | `Error: A document must not include more than one visible “main” element.` | main을 두 번 썼어요 | main 하나 안에서 section으로 나눠요 |
 | `Error: Duplicate ID “contact”.` | 같은 id를 두 번 썼어요 | 두 번째 칸에 다른 이름을 붙여요 |
 | `Warning: Section lacks heading. ...` | section에 제목이 없어요 | h2를 넣거나 div로 바꿔요 |

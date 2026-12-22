@@ -725,8 +725,8 @@ for i, (q, nm) in enumerate(QS):
     o.append(f'<div{rise(1 + i // 3)}{DELAY((i % 3) * 80)} style="position:absolute;left:96px;top:{y}px;width:1728px;height:80px;display:flex;flex-direction:row;align-items:center;gap:24px;border-bottom:2px solid {LINE}">'
              + num(i + 1, TC[nm], 30) + p(f"flex:1;font-size:30px;color:{INK}", e(q)) + p(f"font-size:28px;color:{GRAY}", "예 →" if nm != "div" else "→")
              + p(f"width:200px;flex:none;font-family:{MONO};font-size:30px;font-weight:700;color:#FFFFFF;background:{TC[nm]};border-radius:10px;padding:4px 0;text-align:center", e(f"<{nm}>")) + '</div>')
-o.append(caption("맞는 이름이 있으면 그 태그, 없으면 div예요. 헷갈리면 검사기가 알려 줘요.", 960, 4))
-W("choose", o, "태그를 고를 때는 위에서부터 차례로 물어봐요. 페이지 맨 위의 이름과 인사말이면 header, 메뉴 묶음이면 nav, 이 페이지의 주인공 내용 전체면 main이에요. main 안에서는 따로 떼어도 말이 되는 글이면 article, 빼도 되는 덤이면 aside, 제목이 붙는 묶음이면 section이에요. 맨 아래 저작권 줄은 footer예요. 아무것도 맞지 않고 묶기만 하고 싶으면 div를 써요. 완벽하게 고르지 못해도 화면이 깨지지는 않아요. 5파트의 검사기가 잘못 쓴 곳을 알려 줘요.")
+o.append(caption("맞는 이름이 있으면 그 태그, 없으면 div예요. 알맞게 골랐는지는 검사기가 알려 주지 않아요.", 960, 4))
+W("choose", o, "태그를 고를 때는 위에서부터 차례로 물어봐요. 페이지 맨 위의 이름과 인사말이면 header, 메뉴 묶음이면 nav, 이 페이지의 주인공 내용 전체면 main이에요. main 안에서는 따로 떼어도 말이 되는 글이면 article, 빼도 되는 덤이면 aside, 제목이 붙는 묶음이면 section이에요. 맨 아래 저작권 줄은 footer예요. 아무것도 맞지 않고 묶기만 하고 싶으면 div를 써요. 잘못 골라도 화면은 그대로예요. 5파트의 검사기도 main을 두 번 쓴 것처럼 규칙을 어긴 곳만 알려 줘요. 메뉴를 aside로 감싸도 오류를 내지 않아요. 그래서 태그를 알맞게 골랐는지는 이 표로 직접 확인해요.")
 
 # ---------- part 4: attributes ----------
 LOG = open(os.path.join(HERE, "demo.log")).read()
@@ -831,7 +831,7 @@ o.append(caption("title 속성은 덧붙이는 설명이에요. 꼭 필요한 �
 W("title", o, "넷째 title 속성은 마우스를 올리면 잠깐 뜨는 말풍선이에요. 메뉴의 소개 링크에 title=\"김하늘을 더 자세히 소개해요\"를 붙이면 마우스를 올렸을 때 이 글이 떠요. 말풍선은 화면 캡처에 찍히지 않아서 그림으로 그렸어요. 1강에서 배운 head의 title 태그와 이름이 같아서 헷갈려요. head의 title은 브라우저 탭에 뜨는 페이지 이름이고, 오늘 배운 title은 아무 태그에나 붙이는 속성이에요. 탭 이름 '김하늘의 프로필'은 실제 페이지에서 읽은 값이에요. 말풍선은 휴대폰이나 키보드로는 보기 어려워서, 꼭 알아야 할 내용은 화면 글자로 적어요." + REAL)
 
 # ---------- part 5: the validator and errors ----------
-o = [sec("validator")] + head("검사기와 오류", "W3C 검사기에 붙여 넣으면 잘못 쓴 곳을 알려 줘요", K5)
+o = [sec("validator")] + head("검사기와 오류", "W3C 검사기에 붙여 넣으면 규칙에 어긋난 곳을 알려 줘요", K5)
 o.append(f'<div{rise(1)} style="position:absolute;left:96px;top:196px;width:820px;height:520px;background:#FFFFFF;border:2px solid {LINE};border-radius:16px;overflow:hidden">'
          + f'<div style="height:{BR_BAR}px;background:#E9EBEF;border-bottom:2px solid #D3D7DE;display:flex;align-items:center;padding:0 20px">'
          + f'<div style="flex:1;height:38px;border-radius:19px;background:#FFFFFF;display:flex;align-items:center;padding:0 20px">' + p(f"font-size:21px;color:{SUB}", "validator.w3.org/nu") + '</div></div>'
@@ -852,8 +852,8 @@ for k, (kind, d) in enumerate([("Error", "꼭 고쳐요. HTML 규칙에 어긋�
     c, bg = VK[kind]
     o.append(f'<div{rise(4)}{DELAY(k * 90)} style="position:absolute;left:980px;top:{660 + k * 66}px;display:flex;flex-direction:row;align-items:center;gap:18px">'
              + p(f"width:150px;flex:none;font-size:26px;font-weight:900;color:{c};background:{bg};border-radius:8px;padding:2px 0;text-align:center", kind) + p(f"font-size:26px;color:{INK}", e(d)) + '</div>')
-o.append(caption("Error가 없으면 'No errors found'가 나와요. 화면이 멀쩡해도 꼭 한 번 돌려요.", 960, 5))
-W("validator", o, "HTML은 잘못 써도 브라우저가 알아서 고쳐서 보여 줘요. 그래서 화면만 보면 틀린 곳을 모르고 지나가요. W3C는 HTML 규칙을 정하는 단체이고, validator.w3.org/nu가 그 규칙으로 파일을 검사해 줘요. Check by에서 text input을 고르고 index.html 내용을 통째로 붙여 넣은 뒤 Check를 눌러요. 결과는 세 가지예요. 빨간 Error는 규칙에 어긋나서 꼭 고쳐야 하고, 주황 Warning은 살펴보고 고치는 게 좋고, 파란 Info는 참고만 해요. 완성한 프로필 페이지는 Info 두 줄만 나왔어요. 줄 끝 /는 Prettier가 붙인 모양이라 그대로 둬도 돼요. 왼쪽 검사기 화면은 그림이고, 오른쪽 결과는 실제 출력을 한국어 줄 번호로만 바꿔 옮겼어요." + VNU, ("p5", "검사기와 오류"))
+o.append(caption("Error가 없으면 'No errors found'가 나와요. 태그를 알맞게 골랐다는 뜻은 아니에요.", 960, 5))
+W("validator", o, "HTML은 잘못 써도 브라우저가 알아서 고쳐서 보여 줘요. 그래서 화면만 보면 틀린 곳을 모르고 지나가요. W3C는 HTML 규칙을 정하는 단체이고, validator.w3.org/nu가 그 규칙으로 파일을 검사해 줘요. Check by에서 text input을 고르고 index.html 내용을 통째로 붙여 넣은 뒤 Check를 눌러요. 결과는 세 가지예요. 빨간 Error는 규칙에 어긋나서 꼭 고쳐야 하고, 주황 Warning은 살펴보고 고치는 게 좋고, 파란 Info는 참고만 해요. 완성한 프로필 페이지는 Info 두 줄만 나왔어요. 줄 끝 /는 Prettier가 붙인 모양이라 그대로 둬도 돼요. No errors found는 규칙을 어긴 곳이 없다는 뜻이에요. 같은 페이지에서 nav와 aside, header와 footer를 서로 바꿔 넣고 검사해도 똑같이 No errors found가 나왔어요. 태그를 알맞게 골랐는지는 20쪽 표로 직접 확인해요. 왼쪽 검사기 화면은 그림이고, 오른쪽 결과는 실제 출력을 한국어 줄 번호로만 바꿔 옮겼어요." + VNU, ("p5", "검사기와 오류"))
 
 
 def errslide(sid, rel, nums, marks, title, good, cap, notes, extra=None, fs=24, msgs=None):
@@ -986,7 +986,7 @@ W("x-cafe", o, "두 번째 예제는 3강부터 만든 카페 하루의 첫 페�
 
 # ---------- closing ----------
 o = [sec("trouble")] + head("정리", "막히면 검사기 결과의 첫 줄부터 읽어요", RED)
-TBL = [("화면이 하나도 안 바뀌었어요", "정상이에요. 칸 이름은 화면을 바꾸지 않아요", "검사기로 확인"),
+TBL = [("화면이 하나도 안 바뀌었어요", "정상이에요. 칸 이름은 화면을 바꾸지 않아요", "F12로 태그 이름 확인"),
        ("Error: A document must not include more than one visible “main” element.", "main을 두 번 썼어요", "main 하나 + section"),
        ("Error: Duplicate ID “contact”.", "같은 id를 두 번 썼어요", "id=\"github\"처럼 다른 이름"),
        ("Warning: Section lacks heading. Consider using “h2”-“h6” elements ...", "section에 제목이 없어요", "h2 넣기, 아니면 div"),
@@ -997,7 +997,7 @@ for i, (q, a_, cmd) in enumerate(TBL):
              + '<div style="flex:1;display:flex;flex-direction:column;gap:4px">' + p(f"font-size:24px;font-weight:700;color:{RED};white-space:nowrap", e(q)) + p(f"font-size:26px;color:{INK}", e(a_)) + '</div>'
              + p(f"width:470px;flex:none;font-family:{MONO};font-size:24px;font-weight:700;color:{GR};white-space:pre", '✓ ' + e(cmd)) + '</div>')
 o.append(caption("화면이 멀쩡해도 검사기를 한 번 돌려요. Error부터 고쳐요.", 940, 4))
-W("trouble", o, "막히면 이 표를 봐요. 첫째, 화면이 안 바뀌는 건 고장이 아니에요. 칸 이름은 원래 화면을 바꾸지 않아요. 둘째부터 다섯째는 검사기가 실제로 내는 문장이에요. main 두 개, 겹친 id, 제목 없는 section, p 안의 div예요. 마지막으로 저장해도 Prettier가 줄을 맞추지 않으면 태그 짝이 어긋났거나 p 안에 div가 들어간 경우가 많아요. 여는 태그를 클릭해서 짝이 되는 닫는 태그를 찾아봐요.", ("trouble", "정리"))
+W("trouble", o, "막히면 이 표를 봐요. 첫째, 화면이 안 바뀌는 건 고장이 아니에요. 칸 이름은 원래 화면을 바꾸지 않아요. F12로 개발자 도구를 열어 태그 이름이 바뀌었는지 봐요. 둘째부터 다섯째는 검사기가 실제로 내는 문장이에요. main 두 개, 겹친 id, 제목 없는 section, p 안의 div예요. 마지막으로 저장해도 Prettier가 줄을 맞추지 않으면 태그 짝이 어긋났거나 p 안에 div가 들어간 경우가 많아요. 여는 태그를 클릭해서 짝이 되는 닫는 태그를 찾아봐요.", ("trouble", "정리"))
 
 o = [sec("recap")] + head("정리", "칸마다 이름 붙이기: 언제 어떤 태그를 쓰나요", K1)
 RC = [("header", "페이지 맨 위의 이름, 인사말", "김하늘, 인사말, 메뉴"), ("nav", "메뉴 링크 묶음", "홈, 소개, 연락처"), ("main", "주인공 내용 전체 (하나만)", "소개부터 요즘 듣는 노래까지"),
