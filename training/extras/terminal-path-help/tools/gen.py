@@ -258,7 +258,7 @@ o.append(lab(1512, ty(WT_Y, 1, WT_S) + 2, "pwd = 주소 줄", BL, 30, order=2, a
 o.append(lead(1500, ty(WT_Y, 3, WT_S) + lh(WT_S) // 2, int(tx(WT_X, 20, WT_S)) + 16, ty(WT_Y, 3, WT_S) + lh(WT_S) // 2, BL, order=3))
 o.append(lab(1512, ty(WT_Y, 3, WT_S) + 2, "ls = 창 안", BL, 30, order=3, at=DELAY(250)))
 o.append(lab(L, EX_Y + EX_H + 60, "둘 다 practice 폴더 안이에요.<br>터미널은 물어봐야 알려 줘요.", INK, 34, w=820, lid="caption"))
-W("why", o, "탐색기와 터미널은 같은 practice 폴더 안에 있어요. 왼쪽 탐색기(Mac은 Finder, Windows는 파일 탐색기)는 열린 폴더와 안에 든 것을 그림으로 보여 줘요. 터미널은 그림이 없어서 프롬프트, pwd, ls로 물어봐야 해요. 첫 클릭에 프롬프트의 ~/practice, 둘째 클릭에 pwd 결과를 짚어요. 이번 자료의 첫 부분은 탐색기에서 하던 일을 터미널 명령과 하나씩 맞춰 보는 거예요. 탐색기 그림은 Mac과 Windows를 단순하게 섞어 그렸어요.")
+W("why", o, "탐색기와 터미널은 같은 practice 폴더 안에 있어요. 왼쪽 탐색기(Mac은 Finder, Windows는 파일 탐색기)는 열린 폴더와 안에 든 것을 그림으로 보여 줘요. 터미널은 그림이 없어서 프롬프트, pwd, ls로 물어봐야 해요. 화면을 누를 때마다 프롬프트의 ~/practice, pwd 결과, ls 결과에 차례로 표시가 생겨요. 이번 자료의 첫 부분은 탐색기에서 하던 일을 터미널 명령과 하나씩 맞춰 보는 거예요. 탐색기 그림은 Mac과 Windows를 단순하게 섞어 그렸어요.")
 
 # ---------- part 1: explorer and terminal in sync ----------
 EB1 = "1. 탐색기와 터미널 맞춰 보기"
@@ -270,7 +270,7 @@ SYNC = [
     ("sync1", "폴더 더블클릭은 cd practice예요", ["kim", "practice"], "practice", None,
      [("$", "~", "pwd"), ("o", "/home/kim"), ("$", "~", "cd practice"), ("$", "~/practice", "ls"), ("o", OUT_LS["practice"])], 2, "더블클릭",
      "프롬프트가 ~에서 ~/practice로 바뀌었어요. 주소 줄도 같이 바뀌었어요.",
-     "탐색기에서 practice 폴더를 더블클릭하면 창이 practice 안으로 바뀌어요. 터미널에서는 cd practice가 같은 일을 해요. 프롬프트 앞부분이 ~에서 ~/practice로 바뀐 것을 짚어 주세요. ls 결과 hello-uv, team-intro는 탐색기 창에 보이는 두 폴더와 같아요."),
+     "탐색기에서 practice 폴더를 더블클릭하면 창이 practice 안으로 바뀌어요. 터미널에서는 cd practice가 같은 일을 해요. 프롬프트 앞부분이 ~에서 ~/practice로 바뀌었는지 봐요. ls 결과 hello-uv, team-intro는 탐색기 창에 보이는 두 폴더와 같아요."),
     ("sync2", "한 칸 더 들어가기도 cd예요", ["kim", "practice", "hello-uv"], "hello", None,
      [("$", "~", "cd practice"), ("$", "~/practice", "ls"), ("o", OUT_LS["practice"]), ("$", "~/practice", "cd hello-uv"), ("$", "~/practice/hello-uv", "ls"), ("o", OUT_LS["hello"])], 3, "더블클릭",
      "주소 줄 kim › practice › hello-uv는 /home/kim/practice/hello-uv와 같은 길이에요.",
@@ -278,7 +278,7 @@ SYNC = [
     ("sync3", "위 폴더(↑)는 cd ..이에요", ["kim", "practice"], "practice", "up",
      [("$", "~/practice", "cd hello-uv"), ("$", "~/practice/hello-uv", "ls"), ("o", OUT_LS["hello"]), ("$", "~/practice/hello-uv", "cd .."), ("$", "~/practice", "pwd"), ("o", "/home/kim/practice")], 3, None,
      "..은 한 칸 위 폴더예요. 1강에서 본 기호예요.",
-     "Windows 탐색기의 위쪽 화살표, Mac Finder의 Cmd+↑가 cd ..과 같아요. hello-uv에서 한 칸 위 폴더인 practice로 올라갔어요. 주소 줄에서 hello-uv가 빠진 것을 보여 주세요."),
+     "Windows 탐색기의 위쪽 화살표, Mac Finder의 Cmd+↑가 cd ..과 같아요. hello-uv에서 한 칸 위 폴더인 practice로 올라갔어요. 탐색기 주소 줄에서도 hello-uv가 빠졌어요."),
     ("sync4", "뒤로(←)는 cd -예요", ["kim", "practice", "hello-uv"], "hello", "back",
      [("$", "~/practice/hello-uv", "cd .."), ("$", "~/practice", "pwd"), ("o", "/home/kim/practice"), ("$", "~/practice", "cd -"), ("o", "/home/kim/practice/hello-uv")], 3, None,
      "cd -는 바로 전 폴더로 돌아가고, 간 곳을 한 줄 알려 줘요.",
@@ -427,7 +427,7 @@ o.append(ring(4, int(tx(984, 0, 30)), ty(260, 1, 30) + 4, int(18 * 30 * CW), lh(
 o.append(lab(L, 260 + h + 40, "명령 뒤의 파일 이름은 지금 폴더에서 찾아요.", INK, 34, order=3, w=1728))
 o.append(lab(L, 260 + h + 96, "No such file or directory가 보이면 명령을 고치기 전에 pwd와 ls부터 쳐요.", SUB, 30, order=4, w=1728))
 o.append(progress(2))
-W("same-uv", o, "같은 명령인데, 서 있는 폴더가 달라서 결과가 달라요. practice에는 main.py가 없어서 uv가 Failed to spawn, No such file or directory를 보여 줘요. hello-uv로 들어가서 치면 9강에서 본 Hello from hello-uv!가 나와요. 두 터미널의 ls 결과에서 main.py가 있는지부터 비교해 보여 주세요. 화면 폭 때문에 긴 줄은 나눠 적었어요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.", ("cwd", "위치가 맞아야 명령이 동작해요"))
+W("same-uv", o, "같은 명령인데, 서 있는 폴더가 달라서 결과가 달라요. practice에는 main.py가 없어서 uv가 Failed to spawn, No such file or directory를 보여 줘요. hello-uv로 들어가서 치면 9강에서 본 Hello from hello-uv!가 나와요. 두 터미널의 ls 결과에 main.py가 있는지부터 비교해 봐요. 화면 폭 때문에 긴 줄은 나눠 적었어요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.", ("cwd", "위치가 맞아야 명령이 동작해요"))
 
 o = [sec("same-git")] + head(EB2, "git status도 저장소 폴더 안에서만 동작해요", GR)
 GL = [("$", "~/practice", "git status"), ("e", "fatal: not a git repository"), ("e", "(or any of the parent directories): .git")]
@@ -485,7 +485,7 @@ for i, (r0, n, d) in enumerate(steps):
     o.append(run(i + 1, FX0 + 12, yc, 1140 - 24, lh(FS) * n))
 o.append(run_off(5))
 o.append(caption("rm -rf 뒤에는 꼭 .git만 적어요. 점 하나라도 빠지면 다른 것이 지워져요.", 880, order=5))
-W("init-fix", o, "홈 폴더를 저장소로 만든 것은 .git 폴더 하나라서, 그 폴더만 지우면 원래대로 돌아와요. 1번 pwd로 홈 폴더인지 꼭 확인해요. 프로젝트 폴더에서 치면 그 프로젝트의 기록이 지워져요. 2번 ls -a는 화면 폭에 맞춰 한 줄로 옮겼어요. 3번 rm -rf .git은 출력이 없어요. 1강에서 본 대로 rm -rf는 묻지 않고 지우니 .git을 정확히 적어요. 4번처럼 not a git repository가 나오면 정상이에요. 그 아래의 practice/team-intro는 자기 .git이 있어서 그대로 저장소예요. 혼자 하기 불안하면 강사에게 화면을 보여 주고 같이 해요.")
+W("init-fix", o, "홈 폴더를 저장소로 만든 것은 .git 폴더 하나라서, 그 폴더만 지우면 원래대로 돌아와요. 1번 pwd로 홈 폴더인지 꼭 확인해요. 프로젝트 폴더에서 치면 그 프로젝트의 기록이 지워져요. 2번 ls -a는 화면 폭에 맞춰 한 줄로 옮겼어요. 3번 rm -rf .git은 출력이 없어요. 1강에서 본 대로 rm -rf는 묻지 않고 지우니 .git을 정확히 적어요. 4번처럼 not a git repository가 나오면 정상이에요. 그 아래의 practice/team-intro는 자기 .git이 있어서 그대로 저장소예요. 지우기 불안하면 3번 대신 mv .git git-backup을 쳐서 이름만 바꿔요. 폴더를 잘못 골랐으면 mv git-backup .git으로 되돌려요. 며칠 써 보고 이상이 없으면 홈 폴더에서 rm -rf git-backup으로 지워요.")
 
 o = [sec("habit")] + head(EB2, "치기 전에 보고, 친 뒤에 다시 봐요", GR)
 CX, CY, R = 700, 600, 270
@@ -880,7 +880,7 @@ for i, (t, c, rr) in enumerate(groups):
 o.append(hair(L, 820, 1728))
 o.append(lab(L, 850, "치기 전에 어디인지 보고, 친 뒤에 잘 됐는지 봐요.", INK, 36))
 o.append(lab(L, 912, "대시 하나는 한 글자(-h), 대시 둘은 단어(--help). 헷갈리면 --help.", SUB, 30))
-W("cheatsheet", o, "오늘 본 내용을 세 묶음으로 모았어요. 어디에 있는지는 pwd, ls, git status로 보고, cd 네 가지로 옮겨 다녀요. 막히면 --help나 -h로 도움말을 봐요. 설명서 화면이 열리면 q로 나와요. 수업 중에 터미널이 이상하면 이 장을 띄워 두고 위에서부터 하나씩 쳐 봐요.")
+W("cheatsheet", o, "오늘 본 내용을 세 묶음으로 모았어요. 어디에 있는지는 pwd, ls, git status로 보고, cd 네 가지로 옮겨 다녀요. 막히면 --help나 -h로 도움말을 봐요. 설명서 화면이 열리면 q로 나와요. 터미널이 이상하면 이 장을 띄워 두고 위에서부터 하나씩 쳐 봐요.")
 
 # ---------- toc (page numbers from ORDER) ----------
 page = {sid: i + 1 for i, sid in enumerate(ORDER)}

@@ -623,7 +623,10 @@
     },
     {
      "cmd": "git checkout main",
-     "out": []
+     "out": [
+      "Switched to branch 'main'",
+      "Your branch is up to date with 'origin/main'."
+     ]
     },
     {
      "cmd": "git pull origin main",
@@ -848,9 +851,7 @@
     },
     {
      "cmd": "git branch feature/next-meeting",
-     "out": [
-      "# 지금 커밋에 브랜치 이름표를 하나 더 붙여요"
-     ]
+     "out": []
     },
     {
      "cmd": "git status",
@@ -867,7 +868,9 @@
     },
     {
      "cmd": "git checkout feature/next-meeting",
-     "out": []
+     "out": [
+      "Switched to branch 'feature/next-meeting'"
+     ]
     },
     {
      "cmd": "git log --oneline",

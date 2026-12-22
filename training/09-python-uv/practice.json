@@ -353,7 +353,10 @@
    "steps": [
     {
      "cmd": "git clone https://github.com/kim/hello-uv.git",
-     "out": []
+     "out": [
+      "Cloning into 'hello-uv'...",
+      "done."
+     ]
     },
     {
      "cmd": "cd hello-uv",

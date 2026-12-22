@@ -78,7 +78,9 @@
    "steps": [
     {
      "cmd": "git checkout -b feature/login-button",
-     "out": []
+     "out": [
+      "Switched to a new branch 'feature/login-button'"
+     ]
     },
     {
      "cmd": "git commit -m \"feat: 로그인 버튼 추가\"",
@@ -102,7 +104,9 @@
    "steps": [
     {
      "cmd": "git checkout main",
-     "out": []
+     "out": [
+      "Switched to branch 'main'"
+     ]
     },
     {
      "cmd": "git merge feature/login-button",
@@ -179,7 +183,9 @@
    "steps": [
     {
      "cmd": "git checkout feature/login-button",
-     "out": []
+     "out": [
+      "Switched to branch 'feature/login-button'"
+     ]
     },
     {
      "cmd": "git rebase main",
@@ -231,7 +237,9 @@
    "steps": [
     {
      "cmd": "git checkout main",
-     "out": []
+     "out": [
+      "Switched to branch 'main'"
+     ]
     },
     {
      "cmd": "git merge feature/login-button",
@@ -294,7 +302,10 @@
    "steps": [
     {
      "cmd": "git fetch origin",
-     "out": []
+     "out": [
+      "From https://github.com/kim/merge-lab",
+      "   6d19f01..c4ea069  main       -> origin/main"
+     ]
     },
     {
      "cmd": "git log --oneline",
@@ -513,7 +524,9 @@
    "steps": [
     {
      "cmd": "git rebase main",
-     "out": []
+     "out": [
+      "Successfully rebased and updated refs/heads/feature/login-button."
+     ]
     },
     {
      "cmd": "git push origin feature/login-button",
@@ -561,7 +574,9 @@
    "steps": [
     {
      "cmd": "git checkout main",
-     "out": []
+     "out": [
+      "Switched to branch 'main'"
+     ]
     },
     {
      "cmd": "git pull origin main",
@@ -572,7 +587,9 @@
     },
     {
      "cmd": "git checkout feature/login-button",
-     "out": []
+     "out": [
+      "Switched to branch 'feature/login-button'"
+     ]
     },
     {
      "cmd": "git rebase main",
@@ -622,7 +639,9 @@
    "steps": [
     {
      "cmd": "git checkout main",
-     "out": []
+     "out": [
+      "Switched to branch 'main'"
+     ]
     },
     {
      "cmd": "git pull origin main",

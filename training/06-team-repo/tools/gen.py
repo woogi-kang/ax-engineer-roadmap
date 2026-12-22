@@ -717,12 +717,12 @@ def pr_page(sid, title, num, author, branch, ok, notes, n):
     W(sid, o, notes)
 
 
-case("c1", "lee", "일을 시작할 땐 main을 받고 새 브랜치를 만들어요", "앞 파트 실습을 마친 팀이 이제 각자 브랜치에서 일해요. lee가 자기소개를 쓰려고 해요.",
+case("c1", "lee", "일을 시작할 땐 main을 받고 새 브랜치를 만들어요", "교안의 5부 준비 칸으로 레포를 맞춘 뒤 시작해요. lee가 새 브랜치에서 자기소개를 쓰려고 해요.",
      [("$", "git checkout main"), ("o", "Already on 'main'"), ("o", "Your branch is up to date with 'origin/main'."),
       ("$", "git pull origin main"), ("o", "From https://github.com/kim/team-intro"), ("o", " * branch            main       -> FETCH_HEAD"), ("o", "Already up to date."),
       ("$", "git checkout -b feature/lee-intro"), ("g", "Switched to a new branch 'feature/lee-intro'")],
      "순서는 늘 같아요. main으로 가서 pull, 그다음 새 브랜치.",
-     "브랜치를 만들기 전에 main을 최신으로 맞추는 게 첫 단계예요. 오래된 main에서 브랜치를 만들면 팀원이 이미 합친 내용 없이 시작해서 나중에 충돌이 나기 쉬워요. 3강 7부의 순서와 같아요. 이 파트의 출력은 tools/cases.sh로 새 저장소에서 실제로 실행했어요. README.md는 # 깃벗 팀, 소개: 준비 중, ## 멤버 세 부분으로 시작해요. 해시는 앞 파트와 달라요.",
+     "브랜치를 만들기 전에 main을 최신으로 맞추는 게 첫 단계예요. 오래된 main에서 브랜치를 만들면 팀원이 이미 합친 내용 없이 시작해서 나중에 충돌이 나기 쉬워요. 3강 7부의 순서와 같아요. 이 파트는 README.md 하나만 있는 레포에서 시작해요. README.md는 # 깃벗 팀, 소개: 준비 중, ## 멤버 세 부분이에요. 3부까지 마친 레포에는 kim.md와 lee.md가 이미 있어서 다음 장의 commit이 nothing to commit으로 끝나요. 따라 치려면 교안의 5부 준비 칸부터 쳐요. 출력은 tools/cases.sh로 새 저장소에서 실제로 실행해서 해시가 내 화면과 달라요.",
      (0, "lspot", GR, [(0, 3), (3, 4), (7, 2)]), start=True)
 case("c2", "lee", "커밋하고 내 브랜치를 push해요", "lee.md를 만들어 커밋했어요. main이 아니라 feature/lee-intro를 올려요.",
      [("$", 'echo "안녕하세요, lee예요" > lee.md'), ("$", "git add lee.md"), ("$", 'git commit -m "docs: lee 자기소개 추가"'),
@@ -747,7 +747,7 @@ case("c4", "kim", "다른 파일을 고친 PR 두 개는 둘 다 바로 합쳐�
       ("$", "git log --oneline"), ("o", "fe01e60 (HEAD -> main, origin/main, origin/HEAD) Merge pull request #3 from kim/feature/lee-hobby"),
       ("o", "d3c72b9 Merge pull request #2 from kim/feature/kim-intro")],
      "PR 순서와 상관없이 둘 다 Merge돼요. 끝나면 각자 main에서 pull 해요.",
-     "2부의 다른 파일 장면을 브랜치로 한 거예요. GitHub이 #2를 합친 뒤에도 #3은 다른 파일만 고쳐서 바로 합칠 수 있어요. 둘 다 합친 뒤 kim과 lee 모두 main으로 가서 pull 해요. lee 쪽 출력도 같아요. pull의 From 줄과 log 아래 세 줄은 뺐어요.",
+     "2부의 다른 파일 장면을 브랜치로 한 거예요. GitHub이 #2를 합친 뒤에도 #3은 다른 파일만 고쳐서 바로 합칠 수 있어요. 둘 다 합친 뒤 kim과 lee 모두 main으로 가서 pull 해요. lee 쪽 출력도 같아요. checkout 출력, pull의 From 줄, log의 아래 줄들은 뺐어요.",
      (9, "spot", BL, 2), tcol=GR)
 pr_page("c5-pr", "같은 줄을 고친 PR은 Merge 버튼이 막혀요", 5, "lee", "feature/team-about-lee", False,
         "kim의 PR #4가 README.md의 소개 줄을 깃 공부 모임으로 바꿔 먼저 합쳐졌어요. lee도 같은 줄을 매주 화요일 스터디로 바꿔 PR #5를 올렸어요. GitHub이 충돌을 알려 주고 Merge 버튼을 막아요. GitHub 웹에서 Resolve conflicts로 풀 수도 있지만 수업에서는 3부처럼 터미널에서 풀어요.", 5)
@@ -793,7 +793,7 @@ case("c8", "kim", "main에 커밋했는데 아직 push 전이면 브랜치로 �
       ("$", "git checkout feature/next-meeting"), ("$", "git log --oneline"),
       ("o", "308f513 (HEAD -> feature/next-meeting) docs: 다음 모임 날짜 추가"), ("o", "e5b4340 (origin/main, origin/HEAD, main) Merge pull request #6 ...")],
      "branch로 이름표를 붙이고, main만 한 칸 되돌리고, 그 브랜치로 옮겨요. push한 뒤라면 팀에 먼저 알려요.",
-     "커밋은 그대로 두고 이름표만 옮기는 방법이에요. git branch 이름은 지금 커밋에 새 이름표만 붙여요. 그다음 main을 3강에서 배운 reset --hard로 한 칸 되돌려요. --hard는 커밋 안 한 변경을 지우니 git status가 깨끗한지 먼저 봐요. 마지막으로 새 브랜치로 옮기면 커밋이 거기 있어요. 이미 push했다면 되돌리지 말고 팀에 말한 뒤 revert를 써요. echo, add 줄과 status의 On branch main 줄, 안내 줄, 마지막 log의 아래 줄들은 뺐어요.",
+     "커밋은 그대로 두고 이름표만 옮기는 방법이에요. git branch 이름은 지금 커밋에 새 이름표만 붙여요. 그다음 main을 3강에서 배운 reset --hard로 한 칸 되돌려요. --hard는 커밋 안 한 변경을 지우니 git status가 깨끗한지 먼저 봐요. 마지막으로 새 브랜치로 옮기면 커밋이 거기 있어요. 이미 push했다면 되돌리지 말고 팀에 말한 뒤 revert를 써요. echo, add 줄과 checkout 출력, status의 On branch main 줄, 안내 줄, 마지막 log의 아래 줄들은 뺐어요.",
      (2, "lspot", BL, [(2, 2), (7, 2), (9, 4)]), tcol=BL)
 
 # cheatsheet: five columns split by hairlines

@@ -15,10 +15,10 @@
     "htmlSha256": "6482a5ef634cf68fd409073a8e6f0855fc3fcc5e840e0a0456c78a922e65bbaf"
   },
   "06-team-repo/team-repo-slides.pdf": {
-    "htmlSha256": "2e49b1b9ae84a3485a56da20a69151db701d80adb78417774e327b35f7293a65"
+    "htmlSha256": "04d730ee126edab6e8c83d46e9b358b41e6feeb7867a365f2ee7cabe9493f44e"
   },
   "07-git-restore-stash/git-restore-stash-slides.pdf": {
-    "htmlSha256": "58880f18ee540f043c8ab395f4308977df7a7332c10e292fefc25b2697cd8e99"
+    "htmlSha256": "3c4ba89ba3f7565e316ffe895286056fa2ed4c264eea4ce5cc68b82ee58e25c3"
   },
   "08-git-merge-ways/git-merge-ways-slides.pdf": {
     "htmlSha256": "2c4e724706179662a6b523dc00b2eaf48c5f530e56814a64f4afd31150ae6d31"
@@ -279,7 +279,7 @@
     "htmlSha256": "3e0ff58be0129270e9c397b66d28c90a908a936061580022f484e1d332c29b70"
   },
   "extras/terminal-path-help/terminal-path-help-slides.pdf": {
-    "htmlSha256": "8830b2781f74f6731b43e2664c341de1be0da5a0b379ffc589062fa01c77bc04"
+    "htmlSha256": "0313cd1c0297d12f27010a21d1f5c43fd9862998c2a67116032d006024540573"
   },
   "extras/agent-harness/agent-harness-slides.pdf": {
     "htmlSha256": "e26fc6a82a6a4e9d9a16b279709cb478ea66d8d6879979d7908d6ff6d8443d68"
