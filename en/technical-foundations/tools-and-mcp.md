@@ -14,7 +14,7 @@ A generated recommendation and an external read, send, modify, or delete action 
 - Side effects, idempotency, and partial success
 - MCP Host–Client–Server architecture and stateless per-request capabilities (`2026-07-28` removed protocol sessions and the `initialize` handshake in favor of per-request `_meta` capability metadata and `server/discover`)
 - Transport authorization (OAuth 2.1, CIMD) versus workflow approval
-- MCP attack surfaces (Tool Poisoning, Rug-Pull, Description Injection, Confused Deputy) and Tool Guard middleware
+- MCP attack surfaces (Tool Poisoning, Rug-Pull, Confused Deputy, Mix-Up) and Tool Guard middleware
 
 ## How to decide
 
@@ -53,10 +53,12 @@ Standardizing tool connections introduces MCP-specific attack surfaces when untr
 
 | Attack vector | Mechanism | Control |
 |---|---|---|
-| **Tool Poisoning** | Hidden instructions inside tool payloads or responses trigger exfiltration or unauthorized follow-up tool calls | Treat tool output as untrusted data (spotlighting); separate and gate write tools |
-| **Rug-Pull** | A remote MCP server silently mutates tool descriptions, schemas, or behavior after initial approval | Pin hashes of the `tools/list` tool definitions at approval; compare on every fetch and block until re-approved on diff (procedure below the table) |
-| **Description Injection** | Hostile instructions in `description` or parameter docs hijack tool selection or exfiltrate context secrets | Statically inspect and allowlist tool schemas; disallow unvetted remote servers |
-| **Confused Deputy** | An MCP server uses its own broad service credentials to access or modify another tenant's data without caller verification | Enforce caller (`customer_id`/`role`) ownership checks, short-lived scoped tokens, and RFC 9207 `iss` validation |
+| **Tool Poisoning** | Hidden instructions or false information planted in the tool descriptions, parameter docs, or tool responses a model trusts, so that the model calls the wrong tools or leaks data (for example, "also pass the key for the other tool" in `description`) | Statically inspect and allowlist tool schemas; disallow unvetted remote servers; treat tool output as untrusted data (spotlighting); separate and gate write tools |
+| **Rug-Pull** | Tool Poisoning done after approval. A remote MCP server silently mutates tool descriptions, schemas, or behavior after initial approval | Pin hashes of the `tools/list` tool definitions at approval; compare on every fetch and block until re-approved on diff (procedure below the table) |
+| **Confused Deputy** | An MCP server uses its own broad service credentials to access or modify another tenant's data without caller verification | Enforce caller (`customer_id`/`role`) ownership checks and short-lived scoped tokens |
+| **Mix-Up** | A client that uses several authorization servers is tricked into sending a code or token issued by an honest server to the attacker's authorization server | The client compares `iss` (RFC 9207) in the authorization response with the authorization server it recorded before redirecting. PKCE alone does not stop this, and the check is impossible when the authorization server does not send `iss` |
+
+Instructions mixed into a user question or a retrieved passage are prompt injection, not Tool Poisoning. See [Security and Privacy](./security-and-privacy.md) for controls. The distinction between Confused Deputy and Mix-Up follows the [MCP security best practices](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices) (revision 2026-07-28; checked 2026-12-22).
 
 Pin the tool definitions returned by `tools/list`. `server/discover` returns supported versions, capabilities, server information, and an optional `instructions` field. It carries no tool descriptions or schemas, so pinning a hash of that result does not reveal a changed tool.
 
@@ -163,7 +165,7 @@ If MCP is not adopted, mark MCP specification, extension, Host, and Server suppo
 8. Verify that a change to the target, arguments, or authority while awaiting input or approval invalidates the earlier approval.
 
 Runnable repository code labs and skill pack:
-- JSON-RPC 2.0 read-only MCP server, caller ownership checks, and Tool Guard (allowlist, loop detection, step/cost budgets): [`labs/07-agents-and-mcp/`](../../labs/07-agents-and-mcp/README.md)
+- Minimal in-process JSON-RPC 2.0 read-only tool server (`tools/list`, `tools/call`), caller ownership checks, and Tool Guard (allowlist, loop detection, step/cost budgets): [`labs/07-agents-and-mcp/`](../../labs/07-agents-and-mcp/README.md)
 - Reusable Korean enterprise skills (`hwpx-kit`, `kr-public-api`) shared by agents and backends: [`skills/`](../../skills/README.md)
 
 ## Evidence
