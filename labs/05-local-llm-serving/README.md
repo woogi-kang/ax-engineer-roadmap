@@ -4,7 +4,7 @@
 
 ## 목표
 
-AX Desk의 민감 문의(외부 API 전송 불가)를 사내 GPU 서버에서 서빙하기 전에, **VRAM 용량(가중치 + KV 캐시 + 활성화 여유)**, **동시 요청 기준 SLA 지연(TTFT·TPOT)**, **외부 API 대비 Build-vs-Buy 손익분기점(TCO)**을 코드로 계산하고 검증한다.
+AX Desk의 민감 문의(외부 API 전송 불가)를 사내 GPU 서버에서 서빙하기 전에, **VRAM 용량**(가중치 + KV 캐시 + 활성화 여유), **동시 요청 기준 SLA 지연**(TTFT·TPOT), **외부 API 대비 Build-vs-Buy 손익분기점**(TCO)을 코드로 계산하고 검증한다.
 
 ## 프로덕션 요구사항 (Engineering Spec)
 

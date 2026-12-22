@@ -4,7 +4,7 @@
 
 ## 목표
 
-스케줄과 웹훅이 겹쳐 들어오거나 마감 전 빈 파일·중복 주문 충돌이 발생해도 **단 한 번만 정확한 보고서를 발행**하고, 이상 데이터는 **DLQ(Dead Letter Queue)**로 격리하며 이전 정상 보고서를 보존하는 SQLite 기반 정산 파이프라인을 구현한다.
+스케줄과 웹훅이 겹쳐 들어오거나 마감 전 빈 파일·중복 주문 충돌이 발생해도 **단 한 번만 정확한 보고서를 발행**하고, 이상 데이터는 **DLQ**(Dead Letter Queue)로 격리하며 이전 정상 보고서를 보존하는 SQLite 기반 정산 파이프라인을 구현한다.
 
 ## 프로덕션 요구사항 (Engineering Spec)
 
@@ -18,7 +18,7 @@
    - `order.business_date == batch.report_date`인 행만 집계 대상으로 삼는다.
    - 필터링된 행 수가 `batch.expected_row_count`와 다르면 발행을 중단하고 `dlq_events`에 `reason="row_count_mismatch"`를 기록한다.
 4. **중복 주문 처리와 금액 충돌 격리 (`conflicting_duplicate_order`)**
-   - 같은 `order_id`에 **동일한 `(amount, status)`**가 반복되면 정확 중복으로 보고 1건만 집계한다.
+   - 같은 `order_id`에 **동일한** `(amount, status)`가 반복되면 정확 중복으로 보고 1건만 집계한다.
    - 같은 `order_id`에 **서로 다른 금액 또는 상태**가 충돌하면(권위 있는 타임스탬프 없음) 집계를 즉시 중단하고 `dlq_events`에 `reason="conflicting_duplicate_order"`를 기록한다. 이때 **이전에 검증된 정상 보고서는 덮어쓰지 않고 보존**한다.
 5. **취소 주문 제외 및 원본 원장 대조 (`reconciliation_mismatch`)**
    - `status == "cancelled"` 주문은 건수와 합계에서 제외한다.

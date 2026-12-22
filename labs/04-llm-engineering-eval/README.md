@@ -13,7 +13,7 @@ AX Desk 고객 문의 자동 분류기(`안내` vs `검토`)를 **프로덕션 �
    - 사내/로컬(`mock`, `ollama`)이 아닌 외부 프로바이더일 경우, 모델 호출 전에 즉시 `검토`로 회수하고 `fallback_reason="external_api_blocked"`를 기록한다.
 2. **엄격한 구조화 출력 검증 (Schema Validation)**
    - 모델 응답은 `{"label": "안내"|"검토", "evidence": str, "confidence": float(0..1)}` 형식이어야 하며, 추가 키나 타입 불일치를 허용하지 않는다.
-   - JSON 파싱 실패·잘림·거절(`refused`)·타임아웃(`error`) 발생 시 모두 **Fail-Closed(`검토`)**로 처리하고, 정상 `검토`와 구분해 `fallback_reason`을 남긴다.
+   - JSON 파싱 실패·잘림·거절(`refused`)·타임아웃(`error`) 발생 시 모두 **Fail-Closed**(`검토`)로 처리하고, 정상 `검토`와 구분해 `fallback_reason`을 남긴다.
 3. **근거 원문 검증 (Verbatim Evidence Grounding)**
    - `evidence`가 비어 있거나 원본 `ticket.message`에 그대로 포함(`evidence in ticket.message`)되지 않으면 환각 근거로 간주한다.
    - `evidence_grounded=False`로 기록하고 강제로 `검토`로 내린다.
