@@ -5,40 +5,54 @@
       "questions": [
         {
           "id": "n1",
-          "q": "`name VARCHAR(20) NOT NULL`인 `member` 표에 `INSERT INTO member (id, email) VALUES (1, 'kim@mail.com');`을 치면 어떻게 되나요?",
+          "q": "`name VARCHAR(20) NOT NULL`인 `member` 표에 `INSERT INTO member (id, name) VALUES (1, '');`를 쳤어요. 어떻게 되나요?",
           "choices": [
-            "name 칸이 빈칸(NULL)인 채로 들어가요",
-            "`ERROR: null value in column \"name\" ... violates not-null constraint`가 나요",
-            "name에 빈 글자 `''`가 들어가요",
-            "email만 들어가고 id는 빠져요"
+            "`NOT NULL`에 걸려서 막혀요",
+            "이름이 NULL로 바뀌어 들어가요",
+            "이름이 빈 글자인 채로 들어가요"
           ],
-          "answer": 1,
-          "explain": "`NOT NULL`을 붙인 열은 비워 둘 수 없어요. name을 빼고 넣으니 not-null 규칙에 걸리고, DETAIL에 막힌 행 `(1, null, kim@mail.com)`이 나와요.",
+          "answer": 2,
+          "notes": [
+            "`''`는 글자 수가 0인 글자 값이에요. 값이 있으니 `NOT NULL`을 지나가요.",
+            "PostgreSQL은 빈 글자를 NULL로 바꾸지 않아요.",
+            ""
+          ],
+          "explain": "`NOT NULL`은 값이 아예 없는 NULL만 막아요. 빈 이름까지 막으려면 다음 파트의 `CHECK (name <> '')`를 같이 붙여요.",
           "page": 6
         },
         {
           "id": "n2",
-          "q": "`points INTEGER DEFAULT 0` 열이 있어요. `INSERT INTO member (id, name, points) VALUES (2, 'lee', 500);`으로 넣으면 points는 얼마인가요?",
+          "q": "`joined_at TIMESTAMPTZ DEFAULT now()` 열을 적지 않고 kim을 넣고, 10분 뒤에 lee를 넣었어요. 두 줄의 `joined_at`에는 무엇이 들어 있나요?",
           "choices": [
-            "`0`",
-            "`500`",
-            "`500`과 `0`을 더한 값",
-            "NULL"
+            "둘 다 표를 만든 시각",
+            "저마다 줄을 넣은 시각",
+            "둘 다 `SELECT`를 친 시각"
           ],
           "answer": 1,
-          "explain": "`DEFAULT`는 그 열을 안 적었을 때만 쓰여요. lee는 points를 500으로 직접 적었으니 500이 들어가요. id와 name만 적은 kim은 0이었어요.",
+          "notes": [
+            "`now()`는 표를 만들 때가 아니라 줄을 넣을 때마다 계산해요.",
+            "",
+            "넣을 때 정해진 값이 저장돼요. 나중에 다시 봐도 바뀌지 않아요."
+          ],
+          "explain": "`DEFAULT now()`는 그 열을 안 적은 줄이 들어올 때마다 그 순간의 시각을 넣어요. 그래서 가입 시각이나 주문 시각에 써요.",
           "page": 7
         },
         {
           "id": "n3",
           "q": "표에 어떤 `NOT NULL`과 `DEFAULT`가 붙었는지 psql에서 확인하는 명령은 무엇인가요?",
           "choices": [
+            "`\\d member`",
             "`\\dt member`",
             "`SELECT * FROM member;`",
-            "`\\d member`",
             "`\\l member`"
           ],
-          "answer": 2,
+          "answer": 0,
+          "notes": [
+            "",
+            "표 이름과 소유자만 한 줄로 보여 줘요. 열은 나오지 않아요.",
+            "들어 있는 값만 나와요. 붙은 규칙은 보이지 않아요.",
+            "`\\l`은 데이터베이스 목록을 보는 명령이에요."
+          ],
           "explain": "`\\d 표 이름`을 치면 열마다 Nullable 칸에 `not null`, Default 칸에 기본값(`0`, `now()`)이 나와요.",
           "page": 8
         }
@@ -49,41 +63,56 @@
       "questions": [
         {
           "id": "u1",
-          "q": "`price INTEGER CHECK (price > 0)`, `stock INTEGER CHECK (stock >= 0)`인 표에 넣을 수 있는 행은 무엇인가요?",
+          "q": "`score INTEGER CHECK (score >= 0 AND score < 100)`인 열에 넣을 수 없는 값은 무엇인가요?",
           "choices": [
-            "`(1, 'earphone', 0, 3)`",
-            "`(1, 'earphone', 89000, -1)`",
-            "`(1, 'earphone', -89000, 3)`",
-            "`(1, 'earphone', 89000, 0)`"
+            "`0`",
+            "`99`",
+            "`50`",
+            "`100`"
           ],
           "answer": 3,
-          "explain": "price는 0보다 커야 하고 stock은 0 이상이면 돼요. 재고 0개는 들어가요. 0원은 `product_price_check`, 재고 -1개는 `product_stock_check`에 걸려요.",
+          "notes": [
+            "`score >= 0`은 0도 받아요.",
+            "0 이상이고 100보다 작아서 들어가요.",
+            "두 조건에 모두 맞아요.",
+            ""
+          ],
+          "explain": "`score < 100`은 100을 받지 않아요. 100점도 받으려면 `score <= 100`으로 적어요. 경계 값을 하나씩 넣어 보면 실수를 빨리 찾아요.",
           "page": 10
         },
         {
           "id": "u2",
-          "q": "이름을 붙이지 않은 규칙에 걸렸더니 오류에 `member_email_key`가 나왔어요. 어떤 규칙인가요?",
+          "q": "이름을 붙이지 않은 규칙에 걸렸더니 오류에 `orders_member_id_fkey`가 나왔어요. 어떤 규칙인가요?",
           "choices": [
-            "member 표 email 열의 `UNIQUE`",
-            "member 표의 기본 키",
-            "member 표 email 열의 `CHECK`",
-            "member 표를 가리키는 외래 키"
+            "orders 표 member_id 열의 외래 키",
+            "orders 표 member_id 열의 `UNIQUE`",
+            "member 표 id 열의 기본 키"
           ],
           "answer": 0,
-          "explain": "PostgreSQL은 `표_열_key`로 `UNIQUE` 이름을 지어요. `CHECK`는 끝이 `_check`, 기본 키는 `표_pkey`, 외래 키는 `_fkey`예요.",
+          "notes": [
+            "",
+            "`UNIQUE`의 이름은 `orders_member_id_key`처럼 `_key`로 끝나요.",
+            "기본 키의 이름은 `member_pkey`처럼 표 이름 뒤에 `_pkey`가 붙어요."
+          ],
+          "explain": "이름의 끝을 보면 규칙의 종류를 알 수 있어요. `_fkey`는 외래 키, `_key`는 `UNIQUE`, `_check`는 `CHECK`, `_pkey`는 기본 키예요.",
           "page": 12
         },
         {
           "id": "u3",
-          "q": "`CONSTRAINT sale_lower CHECK (sale_price < price)`처럼 이름을 직접 붙이면 무엇이 좋은가요?",
+          "q": "이 표에 정가와 할인가가 같은 `(1, 'tumbler', 15000, 15000)`을 넣으면 어떻게 되나요?",
+          "code": "CREATE TABLE product (\n  id INTEGER,\n  name VARCHAR(20) NOT NULL,\n  price INTEGER,\n  sale_price INTEGER,\n  CONSTRAINT price_positive CHECK (price > 0),\n  CONSTRAINT sale_lower CHECK (sale_price < price)\n);",
           "choices": [
-            "규칙이 더 빨리 검사돼요",
-            "오류에 내가 지은 이름이 나와서 무엇이 틀렸는지 바로 보여요",
-            "NULL도 막아 줘요",
-            "같은 표에 규칙을 하나만 둘 수 있어요"
+            "들어가요",
+            "`sale_lower`에 걸려요",
+            "`price_positive`에 걸려요"
           ],
           "answer": 1,
-          "explain": "할인가가 정가보다 크면 `violates check constraint \"sale_lower\"`가 나와요. 나중에 `DROP CONSTRAINT`로 규칙을 지울 때도 이 이름을 써요.",
+          "notes": [
+            "`sale_price < price`는 할인가가 정가보다 작을 때만 참이에요. 같은 값은 거짓이에요.",
+            "",
+            "정가 15000은 0보다 커서 이 규칙은 지나가요."
+          ],
+          "explain": "오류에 `violates check constraint \"sale_lower\"`가 나와요. 이름을 직접 붙이면 할인가 규칙에 걸렸다는 것이 바로 보여요. 같은 값도 받으려면 `<=`로 적어요.",
           "page": 11
         }
       ]
@@ -93,41 +122,57 @@
       "questions": [
         {
           "id": "p1",
-          "q": "`id SERIAL PRIMARY KEY` 표에 kim(1), lee(2)가 있어요. `INSERT INTO member VALUES (3, 'park');`으로 3을 직접 넣은 뒤 `INSERT INTO member (name) VALUES ('choi');`를 치면 어떻게 되나요?",
+          "q": "`id SERIAL PRIMARY KEY` 표에 이름만 적어 세 명을 넣었어요(1, 2, 3번). 3번을 `DELETE`로 지우고 choi를 이름만 적어 넣으면 choi는 몇 번인가요?",
           "choices": [
-            "choi가 4번으로 들어가요",
-            "choi가 3번으로 들어가고 park은 지워져요",
-            "번호표 기계가 3을 꺼내서 `duplicate key ... \"member_pkey\"` 오류가 나요",
-            "SERIAL 열에는 직접 넣을 수 없어서 park부터 막혀요"
+            "3번",
+            "1번",
+            "4번"
           ],
           "answer": 2,
-          "explain": "직접 넣은 번호는 번호표 기계를 지나지 않아요. 기계는 다음 번호로 3을 꺼내고 이미 있는 3과 겹쳐요. 같은 INSERT를 한 번 더 치면 4로 들어가요.",
-          "page": 15
+          "notes": [
+            "비어 있는 번호를 다시 쓰지 않아요. 번호표 기계는 이미 3을 꺼냈어요.",
+            "번호를 1부터 다시 세려면 `TRUNCATE ... RESTART IDENTITY`로 비워야 해요.",
+            ""
+          ],
+          "explain": "번호표 기계는 꺼낸 번호를 기억하고 다음 번호를 줘요. 지운 줄이 있으면 번호 사이가 비지만 괜찮아요.",
+          "page": 14
         },
         {
           "id": "p2",
           "q": "번호를 직접 넣는 실수를 ERROR로 막는 번호 열은 무엇인가요?",
           "choices": [
             "`id SERIAL PRIMARY KEY`",
+            "`id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY`",
             "`id INTEGER GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY`",
-            "`id INTEGER PRIMARY KEY`",
-            "`id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY`"
+            "`id INTEGER PRIMARY KEY`"
           ],
-          "answer": 3,
-          "explain": "ALWAYS는 번호를 늘 PostgreSQL이 만든다는 뜻이라 3을 직접 넣으면 `cannot insert a non-DEFAULT value into column \"id\"`가 나요. SERIAL과 BY DEFAULT는 받아 줘서 나중에 겹쳐요.",
+          "answer": 1,
+          "notes": [
+            "직접 넣은 번호도 받아요. 나중에 자동 번호와 겹칠 수 있어요.",
+            "",
+            "`BY DEFAULT`는 안 적었을 때만 번호를 만들어요. 직접 적은 번호는 그대로 받아요.",
+            "번호를 만들어 주지 않아서 늘 직접 넣어야 해요."
+          ],
+          "explain": "`ALWAYS`는 번호를 늘 PostgreSQL이 만든다는 뜻이에요. 3을 직접 넣으면 `cannot insert a non-DEFAULT value into column \"id\"`가 나요.",
           "page": 17
         },
         {
           "id": "p3",
-          "q": "`PRIMARY KEY (order_id, product_id)` 표에 `(1, 1, 1), (1, 2, 2), (2, 1, 1)`이 있어요. 막히는 INSERT는 무엇인가요?",
+          "q": "수강 표 `enroll`의 기본 키가 `PRIMARY KEY (student_id, class_id)`이고 `(7, 3), (7, 5), (8, 3)`이 들어 있어요. 더 넣을 수 있는 쌍은 무엇인가요?",
           "choices": [
-            "`(1, 3, 1)`",
-            "`(1, 1, 5)`",
-            "`(2, 2, 1)`",
-            "`(3, 1, 1)`"
+            "`(7, 5)`",
+            "`(8, 3)`",
+            "`(NULL, 3)`",
+            "`(8, 5)`"
           ],
-          "answer": 1,
-          "explain": "복합 기본 키는 두 값의 쌍이 겹치면 막아요. order_id 1이나 product_id 1은 여러 번 나와도 되고, 이미 있는 쌍 `(1, 1)`만 `order_item_pkey`에 걸려요.",
+          "answer": 3,
+          "notes": [
+            "이미 있는 쌍이라 `enroll_pkey`에 걸려요.",
+            "이미 있는 쌍이에요. 8번 학생은 다른 수업이면 더 넣을 수 있어요.",
+            "기본 키에 든 열은 비울 수 없어서 not-null 오류가 나요.",
+            ""
+          ],
+          "explain": "복합 기본 키는 두 값의 쌍이 겹치는지 봐요. 8도 5도 이미 나왔지만 `(8, 5)`라는 쌍은 처음이라 들어가요.",
           "page": 18
         }
       ]
@@ -137,42 +182,56 @@
       "questions": [
         {
           "id": "f1",
-          "q": "`member_id INTEGER REFERENCES member (id)`인 orders 표에 kim(1)의 주문이 있어요. `DELETE FROM member WHERE id = 1;`은 어떻게 되나요?",
+          "q": "회원이 1번과 2번뿐이고, `orders`의 `member_id`는 `REFERENCES member (id)`예요. `UPDATE orders SET member_id = 5 WHERE id = 1;`을 치면 어떻게 되나요?",
           "choices": [
-            "`is still referenced from table \"orders\"` 오류로 막혀요",
-            "kim과 kim의 주문이 같이 지워져요",
-            "kim만 지워지고 주문의 member_id는 NULL이 돼요",
-            "kim만 지워지고 주문은 그대로 1번을 가리켜요"
+            "외래 키에 걸려서 바뀌지 않아요",
+            "주문의 회원이 5번으로 바뀌어요",
+            "`member`에 5번 회원이 생겨요"
           ],
           "answer": 0,
-          "explain": "`ON DELETE`를 안 적으면 자식 행이 있는 부모 행의 DELETE를 막아요. 주문이 없는 lee는 `DELETE 1`로 지워졌어요.",
-          "page": 22
+          "notes": [
+            "",
+            "5번은 `member`에 없는 번호예요. 외래 키는 부모 표에 있는 번호만 받아요.",
+            "외래 키는 막기만 해요. 부모 표에 줄을 만들어 주지 않아요."
+          ],
+          "explain": "외래 키는 `INSERT`뿐 아니라 `UPDATE`도 검사해요. 오류에도 `insert or update on table \"orders\"`라고 나와요.",
+          "page": 21
         },
         {
           "id": "f2",
-          "q": "회원이 탈퇴해도 주문 기록은 남기고 누구 것인지만 비우고 싶어요. 외래 키 뒤에 무엇을 붙이나요?",
+          "q": "게시글을 지우면 그 글에 달린 댓글도 같이 지우고 싶어요. 댓글 표의 `post_id INTEGER REFERENCES post (id)` 뒤에 무엇을 붙이나요?",
           "choices": [
-            "`ON DELETE CASCADE`",
-            "`ON DELETE RESTRICT`",
             "`ON DELETE SET NULL`",
+            "`ON DELETE RESTRICT`",
+            "`ON DELETE CASCADE`",
             "아무것도 안 붙여요"
           ],
           "answer": 2,
-          "explain": "`SET NULL`은 부모 행을 지우면 자식의 외래 키 칸을 NULL로 바꿔요. `CASCADE`는 자식 행까지 지우고, `RESTRICT`나 안 적으면 DELETE를 막아요.",
+          "notes": [
+            "댓글은 남고 `post_id`만 비어요. 어느 글의 댓글인지 알 수 없게 돼요.",
+            "댓글이 달린 글을 지울 수 없게 막아요.",
+            "",
+            "안 적으면 댓글이 달린 글의 `DELETE`를 막아요."
+          ],
+          "explain": "`CASCADE`는 부모 줄을 지울 때 그 번호를 쓰던 자식 줄도 같이 지워요. 글이 없으면 뜻이 없는 댓글이나 장바구니에 붙여요.",
           "page": 24
         },
         {
           "id": "f3",
-          "q": "orders가 member를 가리켜요. 두 표를 비우고 번호도 1부터 다시 세려면 무엇을 치나요?",
+          "q": "번호를 자동으로 채우는 `member` 표에 다섯 명이 있었어요. `TRUNCATE member;`로 비우고 한 명을 넣으면 몇 번인가요?",
           "choices": [
-            "`TRUNCATE member RESTART IDENTITY;`",
-            "`DELETE FROM orders, member;`",
-            "`DROP TABLE member;`",
-            "`TRUNCATE orders, member RESTART IDENTITY;`"
+            "1번",
+            "6번",
+            "5번"
           ],
-          "answer": 3,
-          "explain": "부모만 비우면 `cannot truncate a table referenced in a foreign key constraint`가 나요. 쉼표로 같이 적으면 한 번에 비워지고, 같이 비우니 적는 순서는 상관없어요.",
-          "page": 27
+          "answer": 1,
+          "notes": [
+            "1번부터 다시 세려면 `TRUNCATE member RESTART IDENTITY;`로 적어요.",
+            "",
+            "5번은 이미 꺼낸 번호예요. 기계는 그다음 번호를 줘요."
+          ],
+          "explain": "`TRUNCATE`는 줄만 비워요. 번호표 기계는 그대로라 6번이에요.",
+          "page": 26
         }
       ]
     },
@@ -181,28 +240,55 @@
       "questions": [
         {
           "id": "a1",
-          "q": "email에 `kim@mail.com`이 두 번 들어 있는 표에 `ALTER TABLE member ADD CONSTRAINT member_email_key UNIQUE (email);`을 치면 어떻게 되나요?",
+          "q": "`member` 표에 `points`가 -50인 회원이 한 명 있어요. `ALTER TABLE member ADD CONSTRAINT points_ok CHECK (points >= 0);`을 치면 어떻게 되나요?",
           "choices": [
-            "규칙이 붙고 겹친 행 하나가 지워져요",
-            "`could not create unique index` 오류가 나고 규칙이 안 붙어요",
-            "규칙은 붙고 앞으로 들어올 행만 검사해요",
-            "겹친 이메일이 NULL로 바뀌어요"
+            "규칙이 붙고, 그 회원은 그대로 남아요",
+            "규칙이 붙고, 그 회원의 포인트가 0이 돼요",
+            "오류가 나고 규칙이 안 붙어요"
           ],
-          "answer": 1,
-          "explain": "규칙은 지금 들어 있는 행까지 검사해요. 1강의 UPDATE로 겹친 이메일부터 고친 뒤 다시 치면 `ALTER TABLE`이 나와요.",
+          "answer": 2,
+          "notes": [
+            "규칙은 이미 들어 있는 줄까지 검사해요. 어긋난 줄이 있으면 붙지 않아요.",
+            "값을 대신 고쳐 주지 않아요. 고치는 일은 `UPDATE`로 직접 해요.",
+            ""
+          ],
+          "explain": "`check constraint \"points_ok\" of relation \"member\" is violated by some row`가 나요. `UPDATE`로 -50을 고친 뒤 다시 쳐요.",
           "page": 28
         },
         {
           "id": "a2",
           "q": "member 표의 name 열에 붙은 `NOT NULL`을 빼는 문장은 무엇인가요?",
           "choices": [
+            "`ALTER TABLE member ALTER COLUMN name DROP NOT NULL;`",
             "`ALTER TABLE member DROP CONSTRAINT name;`",
             "`ALTER TABLE member DROP NOT NULL;`",
-            "`ALTER TABLE member ALTER COLUMN name DROP NOT NULL;`",
-            "`ALTER TABLE member ADD COLUMN name NULL;`"
+            "`ALTER TABLE member ADD COLUMN name VARCHAR(20) NULL;`"
           ],
-          "answer": 2,
-          "explain": "`NOT NULL`과 `DEFAULT`는 열 이름을 적는 `ALTER COLUMN`으로 바꿔요. `DROP CONSTRAINT` 뒤에는 열 이름이 아니라 규칙 이름을 적어요. PostgreSQL 18부터는 `NOT NULL`에도 `member_name_not_null` 같은 이름이 있어서 그 이름으로도 뺄 수 있어요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "`DROP CONSTRAINT` 뒤에는 열 이름이 아니라 규칙 이름을 적어요. `name`이라는 규칙은 없어요.",
+            "어느 열인지 적지 않아서 `syntax error`가 나요.",
+            "열을 새로 더하는 문장이에요. `name`이 이미 있어서 오류가 나요."
+          ],
+          "explain": "`NOT NULL`과 `DEFAULT`는 열 이름을 적는 `ALTER COLUMN`으로 바꿔요. PostgreSQL 18부터는 `NOT NULL`에도 `member_name_not_null` 같은 이름이 있어서 그 이름으로도 뺄 수 있어요.",
+          "page": 30
+        },
+        {
+          "id": "a3",
+          "q": "`points`가 0인 회원이 세 명 있어요. `ALTER TABLE member ALTER COLUMN points SET DEFAULT 100;`을 치면 이 세 명의 포인트는 얼마인가요?",
+          "choices": [
+            "100",
+            "0",
+            "NULL"
+          ],
+          "answer": 1,
+          "notes": [
+            "기본값은 앞으로 `points`를 안 적고 넣는 줄에만 쓰여요.",
+            "",
+            "이미 들어 있는 값을 비우지 않아요."
+          ],
+          "explain": "`SET DEFAULT`는 다음에 넣을 줄의 기본값만 바꿔요. 있던 줄까지 바꾸려면 `UPDATE`를 따로 쳐요.",
           "page": 30
         }
       ]
@@ -212,41 +298,56 @@
       "questions": [
         {
           "id": "x1",
-          "q": "`email VARCHAR(50) UNIQUE`, `points INTEGER DEFAULT 0 CHECK (points >= 0)`인 표에 `(1, NULL, NULL), (2, NULL, NULL)`을 넣었어요. 어떻게 되나요?",
+          "q": "`age INTEGER CHECK (age >= 14)`인 회원 표에 나이를 모르는 회원을 `age` 자리에 NULL을 적어 넣었어요. 어떻게 되나요?",
           "choices": [
-            "email이 겹쳐서 UNIQUE 오류가 나요",
-            "points에 DEFAULT 0이 들어가요",
-            "points가 CHECK에 걸려요",
-            "두 줄 다 들어가고 email과 points가 비어 있어요"
+            "들어가고 나이 칸이 비어 있어요",
+            "`CHECK`에 걸려서 막혀요",
+            "나이가 14로 바뀌어 들어가요"
           ],
-          "answer": 3,
-          "explain": "NULL은 없는 값끼리 겹친다고 보지 않아서 UNIQUE를 지나가요. NULL을 직접 적으면 DEFAULT도 안 쓰이고, CHECK도 통과해요. 그래서 비면 안 되는 열에는 `NOT NULL`을 같이 붙여요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "`CHECK`는 조건이 거짓일 때만 막아요. NULL과 견준 답은 거짓이 아니라 모름이에요.",
+            "`CHECK`는 값을 고치지 않아요. 받거나 막기만 해요."
+          ],
+          "explain": "NULL은 `CHECK`를 지나가요. 나이를 꼭 받아야 하면 `age INTEGER NOT NULL CHECK (age >= 14)`로 적어요.",
           "page": 32
         },
         {
           "id": "x2",
-          "q": "`PRIMARY KEY (member_id, product_id)`인 cart_item에 (1, 2)가 이미 있어요. 같은 상품을 하나 더 담으려면 어떻게 하나요?",
+          "q": "이 오류는 무엇을 하다가 났나요?",
+          "code": "ERROR:  update or delete on table \"product\" violates foreign key constraint \"cart_item_product_id_fkey\" on table \"cart_item\"\nDETAIL:  Key (id)=(2) is still referenced from table \"cart_item\".",
           "choices": [
-            "`INSERT INTO cart_item VALUES (1, 2, 1);`을 한 번 더 쳐요",
-            "`UPDATE cart_item SET qty = qty + 1 WHERE member_id = 1 AND product_id = 2;`로 수량을 늘려요",
-            "`DELETE`로 지운 뒤 수량 1로 다시 넣어요",
-            "product 표에 같은 상품을 하나 더 넣어요"
+            "없는 상품 번호를 장바구니에 담다가",
+            "같은 상품을 장바구니에 두 번 담다가",
+            "장바구니에 담긴 상품을 지우다가"
           ],
-          "answer": 1,
-          "explain": "같은 쌍을 또 넣으면 `cart_item_pkey`에 걸려요. 파이썬 프로그래밍 17강의 `get(product, 0) + qty`처럼 이미 있는 줄의 qty를 UPDATE로 늘려요.",
-          "page": 36
+          "answer": 2,
+          "notes": [
+            "그때는 `insert or update on table \"cart_item\"`으로 시작하고, DETAIL이 `is not present in table \"product\"`예요.",
+            "그때는 `duplicate key value violates unique constraint \"cart_item_pkey\"`가 나요.",
+            ""
+          ],
+          "explain": "`update or delete on table \"product\"`는 부모 표에서 지우거나 번호를 바꾸다가 막혔다는 뜻이에요. DETAIL의 `still referenced`는 아직 쓰는 자식 줄이 있다는 말이에요.",
+          "page": 31
         },
         {
           "id": "x3",
-          "q": "member_id에 `ON DELETE CASCADE`를 붙인 cart_item이 있어요. kim(회원 1)을 지우면 kim의 장바구니는 어떻게 되나요?",
+          "q": "`stock INTEGER NOT NULL DEFAULT 0 CHECK (stock >= 0)`인 표에 재고가 3개인 이어폰이 있어요. 다섯 개를 팔았다고 `UPDATE product SET stock = stock - 5 WHERE id = 1;`을 치면 재고는 얼마인가요?",
           "choices": [
-            "같이 지워지고 다른 회원의 줄만 남아요",
-            "외래 키 오류로 kim이 안 지워져요",
-            "member_id가 NULL로 바뀌어 남아요",
-            "그대로 남아 없는 회원을 가리켜요"
+            "`-2`",
+            "`0`",
+            "NULL",
+            "`3`"
           ],
-          "answer": 0,
-          "explain": "`CASCADE`는 부모 행을 지우면 그 번호를 쓰던 자식 행도 같이 지워요. 실제로 `DELETE 1` 뒤 lee의 텀블러 한 줄만 남았어요.",
+          "answer": 3,
+          "notes": [
+            "계산한 값은 -2지만 `CHECK`에 걸려서 저장되지 않아요.",
+            "0까지만 줄이고 멈추지 않아요. 문장이 통째로 실패해요.",
+            "실패한 `UPDATE`는 값을 바꾸지 않아요.",
+            ""
+          ],
+          "explain": "`UPDATE`도 규칙을 지나요. `product_stock_check`에 걸려서 문장이 실패하고 재고는 3개 그대로예요.",
           "page": 37
         }
       ]
