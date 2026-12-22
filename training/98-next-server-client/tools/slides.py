@@ -67,13 +67,13 @@ i_u = e0.find("useState")
 o.append(e0.boxw(1, i_u, "useState", ERR))
 i_s = e0.find("const [qty")
 o.append(e0.tint(1, i_s, 1, ERR, 0.22))
-o.append(tag(96, e0.top + e0.h + 40, "React 9강과 같은 코드, 바뀐 건 프로젝트(Vite → Next.js)뿐이에요", INK, 1, 26, lead=False))
+o.append(tag(96, e0.top + e0.h + 40, "useState 줄은 React 9강 그대로, 바뀐 건 프로젝트(Vite → Next.js)예요", INK, 1, 26, lead=False))
 OW = 920
 h0, img0 = ov(904, 196, OW, "why", attrs=rise(2), tid="why-ov")
 o.append(img0)
 o.append(ovbox(3, "why", 904, 196, OW, (44, 188, 1890, 280), ERR, 5))
 o.append(tline(904, 196 + h0 + 26, "useState는 Client Component에서만 쓸 수 있대요", ERR, 3, 28))
-W("why", o, "4강에서 만든 next-cafe의 메뉴 페이지에 React 9강의 MenuCard를 그대로 가져왔어요. 카드마다 빼기와 더하기 버튼이 있고 useState로 잔 수를 세는 코드예요. 저장하고 localhost:3000/menu를 열면 Next.js가 빨간 Build Error 창을 띄워요. 코드는 React 9강과 한 글자도 다르지 않아요. 바뀐 건 Vite 프로젝트에서 Next.js 프로젝트로 옮겼다는 것뿐이에요. 오류 문장은 useState를 React Server Component 모듈에 가져왔고, 이 기능은 Client Component에서만 쓸 수 있다고 말해요." + PRET + OVL + CLIP)
+W("why", o, "4강에서 만든 next-cafe의 메뉴 페이지에 React 9강의 MenuCard를 그대로 가져왔어요. 카드마다 빼기와 더하기 버튼이 있고 useState로 잔 수를 세는 코드예요. 저장하고 localhost:3000/menu를 열면 Next.js가 빨간 Build Error 창을 띄워요. 상세 페이지로 가는 Link와 id만 더했고, useState 줄은 React 9강 그대로예요. 달라진 건 Vite 프로젝트에서 Next.js 프로젝트로 옮겼다는 거예요. 오류 문장은 useState를 React Server Component 모듈에 가져왔고, 이 기능은 Client Component에서만 쓸 수 있다고 말해요." + PRET + OVL + CLIP)
 
 o = [sec("why2")] + head(P1, "오류 창의 세 군데만 읽으면 돼요")
 OW2 = 1180

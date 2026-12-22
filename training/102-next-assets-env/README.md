@@ -182,7 +182,7 @@ const LATTE =
 5. `app/page.tsx`에 `import { Jua } from "next/font/google";`를 넣고 제목 `className`에 `${jua.className}`을 더해요. Network 탭에서 `fonts.googleapis.com` 요청이 없는지 봐요.
 6. `app/layout.tsx`의 `Geist`를 `Noto_Sans_KR`로 바꾸고 `body`의 `className`에 `notoSansKr.className`을 더해요. 8강의 `metadata`는 그대로 둬요.
 7. `next-cafe` 맨 위 폴더에 `.env.local`을 만들고 `MENU_API_URL=http://localhost:8000`을 적어요. `data/menus.ts`와 `components/Notice.tsx`의 주소 앞부분을 `${process.env.MENU_API_URL}`로 바꾸고 `npm run dev`를 다시 켜요.
-8. 파이썬 서버를 `uv run python -m http.server 8001`로 다시 켜고, `.env.local`의 8000만 8001로 바꿔요. 메뉴가 그대로 나오는지 봐요. 확인하면 8000으로 되돌려요.
+8. 파이썬 서버를 `uv run python -m http.server 8001`로 다시 켜고, `.env.local`의 8000만 8001로 바꿔요. `npm run dev`도 `Ctrl+C`로 껐다 켜고 `/menu`를 열어요. 8001번 터미널에 요청 두 줄이 찍히면 바뀐 거예요. 새로고침만 하면 7강의 `use cache`가 저장한 메뉴가 나와서 요청이 안 가요. 확인하면 8000으로 되돌리고 두 서버를 다시 켜요.
 9. 전화번호를 보여 주는 `components/CallButton.tsx`(`'use client'`)를 만들고 `app/page.tsx`의 `</main>` 바로 위에 `<CallButton />`을 넣어요(맨 위 `import CallButton from "@/components/CallButton";`). 처음에는 아래 코드의 이름을 `SHOP_PHONE`으로 적고, `.env.local`에도 `SHOP_PHONE=02-123-4567`을 적어요. 버튼을 누르면 번호 자리가 비어 있어요. 두 곳의 이름을 `NEXT_PUBLIC_SHOP_PHONE`으로 바꾸고 `npm run dev`를 다시 켜면 번호가 보여요.
 
 ```tsx
@@ -236,12 +236,12 @@ git status --short .env*
 
    1. `~/cafe-server/api/menus.json`의 메뉴마다 `image` 칸을 더해요. 아메리카노라면 `"image": "/images/americano.jpg"`예요.
    2. `data/menus.ts`의 `Menu` 타입에 `image: string;`을 더해요.
-   3. `components/MenuCard.tsx`가 props로 `image`를 받아 제목 위에 `Image`를 그려요. `width={448}`, `height={336}`이에요.
+   3. `components/MenuCard.tsx` 맨 위에 `import Image from "next/image";`를 더하고, props로 `image`를 받아 제목 위에 `Image`를 그려요. `width={448}`, `height={336}`이에요.
    4. `app/menu/page.tsx`의 `<MenuCard`에 `image={m.image}`를 넘겨요.
 
    `/menu`에 사진이 안 나오고 `An empty string ("") was passed to the src attribute.` 오류가 뜨면 옛 메모에 `image`가 없는 거예요. `http://localhost:3000/api/revalidate/menus`를 연 뒤 새로고침해요.
 
-13. 메뉴 상세의 큰 사진은 먼저 받게 해요. `app/menu/[id]/page.tsx`의 `<main className="p-10">` 바로 아래에 홈과 같은 크기의 `Image`를 넣어요. `src={menu.image}`, `alt={menu.name}`으로 적고 `preload`를 한 줄 더해요.
+13. 메뉴 상세의 큰 사진은 먼저 받게 해요. `app/menu/[id]/page.tsx`에도 같은 `import` 줄을 더하고, `<main className="p-10">` 바로 아래에 홈과 같은 크기의 `Image`를 넣어요. `src={menu.image}`, `alt={menu.name}`으로 적고 `preload`를 한 줄 더해요.
 
    `/menu/3`의 소스 보기에서 `<link rel="preload" as="image"`를 찾아봐요. `preload`를 지우고 새로고침하면 이 줄이 없어지고 `img`에 `loading="lazy"`가 붙어요. 확인했으면 `preload`를 되돌려요.
 

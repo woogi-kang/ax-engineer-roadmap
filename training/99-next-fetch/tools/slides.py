@@ -243,7 +243,7 @@ o.append(es.html().replace("<div style=\"position:absolute", "<div" + rise(2) + 
 o.append(tag(1380, es.top + es.h + 40, "fetch는 MenuList로 옮겨요", SUB, 2, 22, lead=False, w=444))
 o.append(caption(760, "처음에는 loading.tsx면 충분해요. 일부만 기다리게 하고 싶을 때 Suspense를 써요", 4, INK, 28))
 o.append(why("Suspense는 기다릴 컴포넌트만 감싸서 나머지 화면을 먼저 보내요", 4))
-W("p3susp", o, "둘 다 3초 늦은 서버로 1초에 찍었어요. 왼쪽은 loading.tsx예요. page 전체가 loading.tsx로 바뀌어서 layout의 메뉴 막대만 남고 page의 제목과 공지도 안 보여요. 오른쪽은 page에서 fetch하는 코드를 MenuList 컴포넌트로 옮기고 Suspense로 감싼 모양이에요. fallback에 기다리는 동안 보여 줄 화면을 넣어요. 제목과 공지는 바로 보이고, 목록 자리만 기다려요. loading.tsx도 속에서는 Next가 Suspense로 감싸 주는 거예요. 처음에는 loading.tsx면 충분하고, 화면 일부만 기다리게 하고 싶을 때 Suspense를 직접 써요." + PRET + SHOT)
+W("p3susp", o, "둘 다 3초 늦은 서버로 1초에 찍었어요. 왼쪽은 loading.tsx예요. page 전체가 loading.tsx로 바뀌어서 layout의 메뉴 막대만 남고 page의 제목과 공지도 안 보여요. 오른쪽은 page에서 fetch하는 코드를 MenuList 컴포넌트로 옮기고 Suspense로 감싼 모양이에요. fallback에 기다리는 동안 보여 줄 화면을 넣어요. 제목과 공지는 바로 보이고, 목록 자리만 기다려요. loading.tsx도 속에서는 Next가 Suspense로 감싸 주는 거예요. 처음에는 loading.tsx면 충분하고, 화면 일부만 기다리게 하고 싶을 때 Suspense를 직접 써요. 따라 해 봤으면 page를 되돌리고 MenuList.tsx는 지워요. 다음 강의는 이 파일 없이 이어져요." + PRET + SHOT)
 
 o = [sec("p3off")] + head(P3, "파이썬 서버를 끄면 4강의 error.tsx가 떠요")
 bf = Browser(96, 196, 560, "final_off", h_css=210)
