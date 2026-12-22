@@ -283,21 +283,22 @@ ORDER.append("toc")
 o = [sec("ready")] + head("들어가기", "8강에서 쓰던 노트북을 다시 열어요", JP)
 o.append(f'<div id="nb-bar" style="position:absolute;left:96px;top:210px;width:1728px;height:76px;background:#ECEAE3;border-radius:14px;display:flex;flex-direction:row;align-items:center;padding:0 24px;gap:22px">'
          + p(f"font-family:{MONO};font-size:26px;font-weight:700;color:{INK};white-space:nowrap", NB)
-         + "".join(p(f"font-size:22px;color:{SUB};white-space:nowrap", e(t)) for t in ["+ Code", "+ Markdown", "▷ Run All", "↻ Restart", "Variables"]) + '<div style="flex:1"></div>'
+         + "".join(p(f"font-size:22px;color:{SUB};white-space:nowrap", e(t), ' id="nb-restart"' if "Restart" in t else "") for t in ["+ Code", "+ Markdown", "▷ Run All", "↻ Restart", "Variables"]) + '<div style="flex:1"></div>'
          + p(f"font-size:22px;font-weight:700;color:{GR};background:#E6F4EC;border-radius:8px;padding:6px 14px;white-space:nowrap", ".venv (Python 3.14.6)", ' id="kernel"') + '</div>')
-steps = [("VS Code로 hello-uv 폴더 열기", None), ("탐색기에서 " + NB + " 열기", None), ("오른쪽 위 커널이 .venv인지 보기", None), ("셀에 적고", "Shift+Enter")]
+steps = [("VS Code로 hello-uv 폴더 열기", None), ("탐색기에서 " + NB + " 열기", None), ("오른쪽 위 커널이 .venv인지 보기", None), ("↻ Restart로 앞 강의의 변수 지우기", None), ("셀에 적고", "Shift+Enter")]
 for i, (s, k) in enumerate(steps):
     y = 360 + i * 100
     o.append(f'<div data-build-in="rise order 1"{DELAY(i * 90)} style="position:absolute;left:96px;top:{y}px;width:860px;height:84px;display:flex;flex-direction:row;align-items:center;gap:22px;border-bottom:2px solid {LINE}">'
              + p(f"width:52px;height:52px;flex:none;border-radius:50%;background:{JP};color:#FFFFFF;font-size:28px;font-weight:900;line-height:52px;text-align:center", str(i + 1))
              + p(f"font-size:30px;font-weight:700;color:{INK};white-space:nowrap", e(s)) + (kbd(k) + p(f"font-size:30px;font-weight:700;color:{INK}", "로 실행") if k else "") + '</div>')
 o.append(cursor(2, target="kernel"))
-o.append(cursor_off(3))
+o.append(cursor(3, target="nb-restart"))
+o.append(cursor_off(4))
 o.append(p(f"position:absolute;left:1060px;top:360px;font-size:24px;font-weight:700;color:{GRAY}", "이번 챕터에서 다시 쓰는 것"))
 done = [("print의 sep, end", "2강"), ("copy()", "2강"), ("get, stock[name] -= 1", "4강"), ("sorted(..., reverse=True)", "5강"), ("if, for", "6, 7강"), ("def, return, None", "8강")]
 o += rows(1060, 400, [520, 160], done, None, 74, None, 27)
-o.append(caption("기억이 안 나는 줄은 오른쪽 챕터를 먼저 다시 봐요.", 900, 3))
-W("ready", o, "1강부터 쓰던 basics.ipynb에 이어서 적어요. 터미널과 Git 9강에서 만든 hello-uv 폴더를 VS Code로 열고 노트북을 열어요. 오른쪽 위 커널이 .venv인지 꼭 확인해요. 2강의 print sep, end와 copy, 4강의 get과 재고 줄이기, 5강의 sorted reverse를 다시 만나요. 8강의 def와 return은 이번 챕터 내내 써요. 슬라이드의 출력은 tools/demo.sh가 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요. 셀 번호는 파트마다 [1]부터 다시 셌어요.")
+o.append(caption("기억이 안 나는 줄은 오른쪽 챕터를 먼저 다시 봐요.", 900, 4))
+W("ready", o, "1강부터 쓰던 basics.ipynb에 이어서 적어요. 터미널과 Git 9강에서 만든 hello-uv 폴더를 VS Code로 열고 노트북을 열어요. 오른쪽 위 커널이 .venv인지 꼭 확인해요. 이번에는 Restart를 누르고 시작해요. 앞 강의 셀에서 만든 total이나 name이 커널에 남아 있으면, 오늘 볼 NameError 대신 옛값이 찍혀요. 2강의 print sep, end와 copy, 4강의 get과 재고 줄이기, 5강의 sorted reverse를 다시 만나요. 8강의 def와 return은 이번 챕터 내내 써요. 슬라이드의 출력은 tools/demo.sh가 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요. 셀 번호는 파트마다 [1]부터 다시 셌어요.")
 
 # ---------- part 1 ----------
 o = [sec("s-why")] + head(EB1, "8강의 함수로 쓰다 보면 두 군데서 막혀요", K1)
@@ -315,7 +316,7 @@ o.append(p(f"position:absolute;left:1000px;top:196px;font-size:28px;font-weight:
 o += cell({"id": "c-w3", "lines": ["def calc():", "    total = 4500 * 2", "", "calc()", "print(total)"], "n": 3, "out": ["NameError: name 'total' is not defined"], "err": True}, 1000, 244, 824, sel=False, attrs=at("rise", 3))
 o.append(out_ring(1000, 244, 5, 0, "NameError: name 'total' is not defined", 4))
 o.append(caption("오늘은 기본값과 변수가 보이는 범위를 배워요.", 944, 5))
-W("s-why", o, "8강의 함수로는 같은 값을 매번 적어야 하고, 함수 안에서 만든 값은 밖에서 안 보여요. 카페 주문은 대부분 M 사이즈인데도 매번 M을 적어야 해요. 빼면 8강에서 본 TypeError가 나요. 오른쪽은 다른 문제예요. calc 안에서 total을 만들었는데 밖에서 찍으면 그런 이름이 없다고 해요. 오늘은 이 두 가지를 풀어요. 하나는 기본값이고, 다른 하나는 변수가 보이는 범위예요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p1", "왜 필요한가"))
+W("s-why", o, "8강의 함수로는 같은 값을 매번 적어야 하고, 함수 안에서 만든 값은 밖에서 안 보여요. 카페 주문은 대부분 M 사이즈인데도 매번 M을 적어야 해요. 빼면 8강에서 본 TypeError가 나요. 오른쪽은 다른 문제예요. calc 안에서 total을 만들었는데 밖에서 찍으면 그런 이름이 없다고 해요. NameError 대신 숫자가 찍히면 앞 강의 셀에서 만든 total이 남아 있는 거예요. Restart를 누르고 다시 실행해요. 오늘은 이 두 가지를 풀어요. 하나는 기본값이고, 다른 하나는 변수가 보이는 범위예요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p1", "왜 필요한가"))
 
 # ---------- s-big: default slots on the left, the scope picture as the hero on the right ----------
 o = [sec("s-big")] + head(EB1, "기본값은 미리 채운 칸, 변수는 안과 밖이 달라요", K1)
@@ -389,7 +390,7 @@ o.append(var_box("v-k2", "size", ['', '"L"'], 576, 640, BL, 300, 220, "", 64, [N
 o.append(var_box("v-k3", "qty", ["1"], 916, 640, GRAY, 220, 220, "", 64))
 o.append(tag(1180, 750, "넣지 않아서 기본값", GRAY, 3, 28))
 o.append(tag(cx(96, 9), oy(T, 2, 0), "칸 이름을 보고 제자리에 들어가요", K2, 2))
-W("k-keyword", o, "키워드 인자는 칸 이름을 보고 들어가서, 적는 순서를 바꿔도 돼요. size=\"L\"을 먼저 적어도 size 칸에, menu_name=\"tea\"는 menu_name 칸에 들어가요. qty는 넣지 않았으니 기본값 1이에요. 8강에서 order(2, \"latte\")로 순서가 바뀌어 이상하게 찍혔던 문제를 이렇게 피할 수 있어요. 적은 순서대로 들어가는 인자는 위치 인자, 이름을 붙인 인자는 키워드 인자라고 해요. 둘을 같이 쓸 때는 위치 인자를 앞에 적어요." + REAL)
+W("k-keyword", o, "키워드 인자는 칸 이름을 보고 들어가서, 적는 순서를 바꿔도 돼요. size=\"L\"을 먼저 적어도 size 칸에, menu_name=\"tea\"는 menu_name 칸에 들어가요. qty는 넣지 않았으니 기본값 1이에요. 8강에서 order(2, \"latte\")로 순서가 바뀌어 이상하게 찍혔던 문제를 이렇게 피할 수 있어요. 적은 순서대로 들어가는 인자는 위치 인자, 이름을 붙인 인자는 키워드 인자라고 해요. 둘을 같이 쓸 때는 위치 인자를 앞에 적어요. 칸 이름을 siz=\"L\"처럼 틀리면 TypeError가 나고 끝에 Did you mean 'size'?라고 알려 줘요." + REAL)
 
 o = [sec("k-rule")] + head(EB2, "기본값과 키워드 인자는 뒤에 적어요", K2)
 T1, T2 = 210, 580
@@ -434,9 +435,12 @@ o.append(f'<div{at("rise", 2)} style="position:absolute;left:1220px;top:{T + 250
          + p(f"font-family:{MONO};font-size:32px;font-weight:700;line-height:1.2;color:#B4B9C3;text-decoration:line-through;padding:6px 22px;border:3px dashed #C9CED8;border-radius:999px;align-self:flex-start", "total = 9000") + '</div>')
 o.append(tag(1240, T + 500, "끝나면 상자째 사라져요", GRAY, 2, 28, False))
 o.append(out_ring(96, T, 6, 2, "NameError: name 'total' is not defined", 3))
-o.append(caption("함수 안의 값을 밖에서 쓰려면 8강처럼 return으로 돌려받아요.", 944, 4))
+o.append(p(f"position:absolute;left:96px;top:776px;font-size:28px;font-weight:700;color:{GR}", "밖에서 쓰려면 두 줄이 다 있어야 해요", at("fade", 4)))
+for x, code, why in [(96, "return total", "함수 안 맨 끝에서 돌려주기"), (900, "total = calc()", "밖에서 받아 담기")]:
+    o.append(f'<div{at("rise", 4)} style="position:absolute;left:{x}px;top:832px;display:flex;flex-direction:row;align-items:center;gap:22px">' + chip(code, GR, K5BG, 32) + p(f"font-size:28px;font-weight:700;color:{SUB};white-space:nowrap", why) + '</div>')
+o.append(caption("return total만 적고 calc()로 부르면 NameError가 그대로 나요.", 944, 5))
 FS[0] = 30
-W("l-local", o, "함수 안에서 만든 변수는 함수가 끝나면 사라져서 밖에서 쓸 수 없어요. calc 안에서 total을 만들고 찍으면 9000이 잘 찍혀요. 그런데 밖에서 total을 찍으면 그런 이름이 없다는 NameError가 나요. 함수 안에서 만든 변수는 함수를 부르는 동안만 있다가, 함수가 끝나면 상자째 사라지기 때문이에요. 이런 변수를 지역 변수라고 해요. 함수 안의 값을 밖에서 쓰려면 8강에서 배운 대로 return으로 돌려받아요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p3", "지역 변수"))
+W("l-local", o, "함수 안에서 만든 변수는 함수가 끝나면 사라져서 밖에서 쓸 수 없어요. calc 안에서 total을 만들고 찍으면 9000이 잘 찍혀요. 그런데 밖에서 total을 찍으면 그런 이름이 없다는 NameError가 나요. 함수 안에서 만든 변수는 함수를 부르는 동안만 있다가, 함수가 끝나면 상자째 사라지기 때문이에요. 이런 변수를 지역 변수라고 해요. 함수 안의 값을 밖에서 쓰려면 두 줄이 필요해요. 함수 안 맨 끝에 return total을 적고, 밖에서 total = calc()로 받아 담아요. return만 적고 calc()로 부르면 돌려받은 값을 담지 않아서 NameError가 그대로예요. 혹시 밖에서 다른 숫자가 찍히면 앞에서 실행한 셀의 total이 남아 있는 거예요. 함수 안의 9000이 보인 게 아니에요. Restart를 누르고 이 셀만 다시 실행해 봐요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p3", "지역 변수"))
 
 o = [sec("l-param")] + head(EB3, "매개변수도 함수 안에서만 쓰는 변수예요", K3)
 FS[0] = 32
@@ -450,7 +454,7 @@ o.append(tag(1240, T + 250, "부를 때 넣은 값이 담긴 칸", K3, 1, 28, Fa
 o.append(out_ring(96, T, 5, 2, "NameError: name 'name' is not defined", 2))
 o.append(caption("그래서 8강의 calc_total(cart, menu)에서 menu 칸은 바깥 menu와 이름만 같아요.", 944, 3))
 FS[0] = 30
-W("l-param", o, "매개변수도 지역 변수라서 함수가 끝나면 사라져요. greet(\"kim\")을 부르는 동안 name에 kim이 담겨 있다가 함수가 끝나면 사라져요. 그래서 밖에서 name을 찍으면 NameError가 나요. 덕분에 매개변수 이름은 바깥 변수와 겹쳐도 서로 섞이지 않아요. 8강의 calc_total(cart, menu)에서 menu 칸은 바깥의 menu 딕셔너리와 이름만 같은 다른 칸이었어요. 밖에서 쓰려면 인자로 넣거나 return한 값을 받아요." + REAL)
+W("l-param", o, "매개변수도 지역 변수라서 함수가 끝나면 사라져요. greet(\"kim\")을 부르는 동안 name에 kim이 담겨 있다가 함수가 끝나면 사라져요. 그래서 밖에서 name을 찍으면 NameError가 나요. 앞에서 name을 만든 셀을 실행했다면 그 값이 찍히니 Restart부터 눌러요. 덕분에 매개변수 이름은 바깥 변수와 겹쳐도 서로 섞이지 않아요. 8강의 calc_total(cart, menu)에서 menu 칸은 바깥의 menu 딕셔너리와 이름만 같은 다른 칸이었어요. 밖에서 쓰려면 인자로 넣거나 return한 값을 받아요." + REAL)
 
 o = [sec("l-life")] + head(EB3, "부를 때마다 처음부터 새로 만들어요", K3)
 FS[0] = 34
@@ -595,8 +599,8 @@ o += cell({"id": "c-n2", "lines": ["def add_one(n):", "    n += 1", '    print("
 o.append(var_box("v-x", "밖 x", "1", 1180, T, K4, 300, 220))
 o.append(var_box("v-n", "안 n", ["1", "2"], 1524, T, K3, 300, 220, "", 72, [None, 1]))
 o.append(tag(cx(96, 12), ly(T, 1), "n에 새 값 2를 넣어요", K3, 1))
-o += rows(96, 690, [440, 600, 580], [("n += 1", "새 값을 넣어요", "밖은 그대로"), ("cart.append(...)", "받은 리스트를 고쳐요", "밖도 바뀌어요"), ("stock[name] -= 1", "받은 딕셔너리 칸을 고쳐요", "밖도 바뀌어요")], 2, 80, None, 30, [K3, K5, K5], "mi")
-W("m-int", o, "숫자를 넘기고 안에서 = 로 새 값을 넣으면 밖의 변수는 그대로예요. 안에서 n += 1을 하면 n은 2가 되지만 밖의 x는 1 그대로예요. n += 1은 n이라는 이름에 새 값 2를 넣는 일이라서 x와는 상관이 없어요. 앞 장의 append는 받은 리스트 자체를 고쳐서 밖에서도 바뀌었어요. 리스트나 딕셔너리를 메서드나 [키]로 고치면 밖도 바뀌어요." + REAL)
+o += rows(96, 690, [440, 600, 580], [("n += 1", "숫자와 글자는 새 값을 넣어요", "밖은 그대로"), ("cart.append(...)", "받은 리스트를 고쳐요", "밖도 바뀌어요"), ('cart += ["cake"]', "리스트의 +=도 받은 리스트를 고쳐요", "밖도 바뀌어요"), ("stock[name] -= 1", "받은 딕셔너리 칸을 고쳐요", "밖도 바뀌어요")], 2, 66, None, 30, [K3, K5, K5, K5], "mi")
+W("m-int", o, "숫자를 넘기고 안에서 = 로 새 값을 넣으면 밖의 변수는 그대로예요. 안에서 n += 1을 하면 n은 2가 되지만 밖의 x는 1 그대로예요. n += 1은 n이라는 이름에 새 값 2를 넣는 일이라서 x와는 상관이 없어요. 앞 장의 append는 받은 리스트 자체를 고쳐서 밖에서도 바뀌었어요. 같은 +=라도 리스트에 쓰면 달라요. cart += [\"cake\"]는 append처럼 받은 리스트 뒤에 이어 붙여서 밖도 바뀌어요. 리스트나 딕셔너리를 메서드나 [키]로 고칠 때도 밖이 바뀌어요." + REAL)
 
 o = [sec("m-dict")] + head(EB5, "딕셔너리를 넘기면 재고를 바로 줄일 수 있어요", K5)
 FS[0] = 36
@@ -677,7 +681,7 @@ o += cell({"id": "c-x4", "lines": PT, "n": 4, "out": ["{'kim': 750, 'lee': 1325}
 o.append(underline(1, cx(96, 36), cx(96, 42), ly(T, 0) + 22, K2))
 o.append(tag(cx(96, 45), ly(T, 0), "평소 5%, 행사 때만 rate=10", K2, 1, 26))
 o.append(underline(2, cx(96, 19), cx(96, 36), ly(T, 1) + 22, K4))
-o.append(tag(cx(96, 19), ly(T, 2), "처음 온 손님은 0에서 시작 (15)", K4, 2, 26, False))
+o.append(tag(cx(96, 19), ly(T, 2), "처음 온 손님은 0에서 시작 (4강)", K4, 2, 26, False))
 o += rows(96, 690, [360, 300, 300], [("kim 9000", "+ 450", "750"), ("lee 6500", "+ 325", "325"), ("lee 10000, rate=10", "+ 1000", "1325")], 3, 74, ["부르기", "더한 값", "합"], 28)
 o.append(tag(1180, 820, "return 없이 받은 딕셔너리에 쌓여요", K5, 6, 28, False))
 W("x-point", o, "포인트 딕셔너리를 넘겨, 적립률 기본값과 get으로 손님별 포인트를 쌓아요. 적립률 rate는 기본값 5%이고, 행사 때만 rate=10으로 넣어요. 처음 온 lee는 딕셔너리에 키가 없어서 4강에서 배운 get(name, 0)으로 0에서 시작해요. kim은 300에 9000원의 5%인 450을 더해 750이 돼요. 받은 딕셔너리에 바로 넣으니 return 없이도 밖의 points에 쌓여요." + REAL)
@@ -686,7 +690,7 @@ W("x-point", o, "포인트 딕셔너리를 넘겨, 적립률 기본값과 get으
 o = [sec("trouble")] + head("정리", "막히면 오류의 마지막 줄을 봐요", RED)
 tr = [("SyntaxError: parameter without a default follows ...", "def 줄에서 기본값 칸을 앞에 뒀어요", "기본값 칸을 뒤로"),
       ("SyntaxError: positional argument follows keyword ...", "부를 때 이름 없는 값을 뒤에 적었어요", "위치 인자를 앞으로"),
-      ("NameError: name 'total' is not defined", "함수 안의 지역 변수를 밖에서 썼어요", "return으로 돌려받기"),
+      ("NameError: name 'total' is not defined", "함수 안의 지역 변수를 밖에서 썼어요", "return하고 받아 담기"),
       ("UnboundLocalError: cannot access local variable", "안에서 바깥 변수를 읽다가 바꿨어요", "인자로 받고 return"),
       ("안에서 바꿨는데 밖이 그대로예요", "안에서 = 로 새 지역 변수를 만들었어요", "x = 함수(x)로 받기"),
       ("함수에 넘긴 리스트가 바뀌었어요", "받은 리스트를 append로 고쳤어요", "copy()로 복사해 쓰기"),
@@ -701,7 +705,7 @@ for i, (q, a_, cmd) in enumerate(tr):
              + p(f"width:520px;flex:none;font-size:25px;color:{SUB}", e(a_))
              + p(f"width:260px;flex:none;font-size:25px;font-weight:700;color:{INK};white-space:nowrap", e(cmd)) + '</div>')
 o.append(caption("헷갈리면 함수 안과 밖에서 print로 같은 변수를 찍어 비교해요.", 944, 2))
-W("trouble", o, "빨간 줄은 오류 메시지, 주황 줄은 오류 없이 결과만 이상한 경우예요. 1번과 2번은 기본값과 키워드 인자의 순서 규칙이에요. 3번과 4번은 지역 변수와 전역 변수를 섞어 쓸 때 나요. 5번부터 7번은 오류 메시지가 없어서 더 찾기 어려워요. 함수 안과 밖에서 같은 변수를 찍어 보면 어느 상자의 값인지 보여요.", ("trouble", "정리"))
+W("trouble", o, "빨간 줄은 오류 메시지, 주황 줄은 오류 없이 결과만 이상한 경우예요. 1번과 2번은 기본값과 키워드 인자의 순서 규칙이에요. 3번과 4번은 지역 변수와 전역 변수를 섞어 쓸 때 나요. 3번은 함수 안에 return total을 적고, 밖에서 total = calc()로 받아 담아야 풀려요. 5번부터 7번은 오류 메시지가 없어서 더 찾기 어려워요. 함수 안과 밖에서 같은 변수를 찍어 보면 어느 상자의 값인지 보여요.", ("trouble", "정리"))
 
 o = [f'<section id="cheatsheet" data-transition="fade" style="background:#F6F5F1;color:{INK};font-family:{SANS};font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">',
      f'<h2 style="position:absolute;left:96px;top:72px;font-size:64px;font-weight:700;line-height:1.15;color:{INK}">한 장 요약</h2>']

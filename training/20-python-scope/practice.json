@@ -310,6 +310,65 @@
    "page": 25,
    "title": "적립 함수: get과 기본값으로 포인트 쌓기",
    "part": "6. 실습"
+  },
+  {
+   "id": "r7c1",
+   "chain": "r7",
+   "code": "def order(menu_name, size=\"M\", qty=1):\n    print(f\"{menu_name} {size} {qty}잔\")\n\norder(\"latte\", siz=\"L\")",
+   "expect": [
+    "TypeError: order() got an unexpected keyword argument 'siz'. Did you mean 'size'?"
+   ],
+   "err": true,
+   "page": 8,
+   "title": "칸 이름을 붙이면 순서를 바꿔도 돼요",
+   "part": "2. 기본값과 키워드 인자"
+  },
+  {
+   "id": "r8c1",
+   "chain": "r8",
+   "code": "def order(menu_name, size=\"M\", qty=1):\n    print(f\"{menu_name} {size} {qty}잔\")\n\norder(\"latte\", menu_name=\"tea\")",
+   "expect": [
+    "TypeError: order() got multiple values for argument 'menu_name'"
+   ],
+   "err": true,
+   "page": 8,
+   "title": "칸 이름을 붙이면 순서를 바꿔도 돼요",
+   "part": "2. 기본값과 키워드 인자"
+  },
+  {
+   "id": "r9c1",
+   "chain": "r9",
+   "code": "total = 100\n\ndef calc():\n    total = 4500 * 2\n    print(\"안:\", total)\n\ncalc()\nprint(\"밖:\", total)",
+   "expect": [
+    "안: 9000",
+    "밖: 100"
+   ],
+   "page": 11,
+   "title": "함수 안에서 만든 변수는 밖에서 안 보여요",
+   "part": "3. 지역 변수"
+  },
+  {
+   "id": "r10c1",
+   "chain": "r10",
+   "code": "def add_cake(cart):\n    cart += [\"cake\"]\n\ndef change_cart(cart):\n    cart = [\"tea\"]\n\nmy_cart = [\"coffee\"]\nadd_cake(my_cart)\nchange_cart(my_cart)\nprint(my_cart)",
+   "expect": [
+    "['coffee', 'cake']"
+   ],
+   "page": 20,
+   "title": "숫자는 안에서 바꿔도 밖이 그대로예요",
+   "part": "5. 리스트와 딕셔너리 넘기기"
+  },
+  {
+   "id": "r11c1",
+   "chain": "r11",
+   "code": "def calc():\n    total = 4500 * 2\n\ncalc()\nprint(\"밖:\", total)",
+   "expect": [
+    "밖: 9000"
+   ],
+   "page": 11,
+   "title": "함수 안에서 만든 변수는 밖에서 안 보여요",
+   "part": "3. 지역 변수",
+   "diff": "`calc` 안에서 만든 9000을 밖에서 찍으려고 해요. 안에서 돌려주는 줄과 밖에서 받아 담는 줄, 두 군데를 고쳐서 `밖: 9000`이 나오게 해 보세요."
   }
  ]
 }
