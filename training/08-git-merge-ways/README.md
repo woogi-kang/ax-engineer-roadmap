@@ -15,7 +15,7 @@
 이 챕터를 마치면 다음을 할 수 있어요.
 
 - 같은 갈라진 기록을 fast-forward, merge, rebase, squash로 합쳤을 때 그래프가 어떻게 다른지 그려요.
-- 합치기 커밋이 생기는지, 커밋 해시가 바뀌는지로 네 방법을 구분해요.
+- merge 커밋(합치기 커밋)이 생기는지, 커밋 해시가 바뀌는지로 네 방법을 구분해요.
 - `git pull`의 설정 세 가지(`pull.rebase false`, `pull.rebase true`, `pull.ff only`)가 각각 어떤 합치기인지 말해요.
 - GitHub PR의 Create a merge commit, Squash and merge, Rebase and merge 버튼을 명령과 연결해요.
 - 충돌은 어느 방법이든 같은 줄이면 난다는 걸 알고, rebase 중 충돌을 이어 가거나 그만둬요.
@@ -50,7 +50,7 @@ A ── B ── C             main
 | 방법 | 명령 | 새로 생기는 커밋 | D, E 해시 | main 기록 |
 | --- | --- | --- | --- | --- |
 | fast-forward | `git merge 브랜치` (갈라지지 않았을 때) | 없음 | 그대로 | 한 줄 |
-| merge | `git merge 브랜치`, `git merge --no-ff 브랜치` | 합치기 커밋 M | 그대로 | 두 줄이 만나요 |
+| merge | `git merge 브랜치`, `git merge --no-ff 브랜치` | merge 커밋 M | 그대로 | 두 줄이 만나요 |
 | rebase | 브랜치에서 `git rebase main`, main에서 `git merge 브랜치` | D', E' | 바뀌어요 | 한 줄 |
 | squash | `git merge --squash 브랜치` 뒤 `git commit -m "..."` | S 하나 | main에 없어요 | 한 줄, 커밋 하나 |
 
@@ -60,7 +60,7 @@ A ── B ── C             main
 
 | 설정 | 갈라졌을 때 pull이 하는 일 | 수업 |
 | --- | --- | --- |
-| `pull.rebase false` | merge로 합쳐요. 합치기 커밋이 생겨요 | 이 설정 하나만 써요 |
+| `pull.rebase false` | merge로 합쳐요. merge 커밋이 생겨요 | 이 설정 하나만 써요 |
 | `pull.rebase true` | 내 커밋을 받은 커밋 뒤로 rebase해요. 내 커밋 해시가 바뀌어요 | 보기만 해요 |
 | `pull.ff only` | fast-forward만 받아요. 갈라졌으면 `fatal: Not possible to fast-forward, aborting.`로 멈춰요 | 보기만 해요 |
 | 설정 없음 | `fatal: Need to specify how to reconcile divergent branches.`로 멈추고 위 세 줄을 힌트로 보여 줘요 | 6강에서 false로 설정 |
@@ -71,7 +71,7 @@ A ── B ── C             main
 
 | 버튼 | 같은 명령 | GitHub main에 남는 것 |
 | --- | --- | --- |
-| Create a merge commit | `git merge --no-ff` | `Merge pull request #1 from kim/feature/login-button` 합치기 커밋 |
+| Create a merge commit | `git merge --no-ff` | `Merge pull request #1 from kim/feature/login-button` merge 커밋 |
 | Squash and merge | `git merge --squash` | `feat: 로그인 버튼 추가 (#1)` 커밋 하나 |
 | Rebase and merge | `git rebase` 뒤 fast-forward | 새 해시의 D', E' |
 
@@ -89,11 +89,12 @@ A ── B ── C             main
 
 ## 실습
 
-수업 저장소와 팀 레포는 건드리지 않아요. 연습용 저장소를 새로 만들고, 방법마다 폴더를 `cp -r`로 복사해서 같은 출발점에서 해 봐요. push는 하지 않아요.
+수업 저장소와 팀 레포는 건드리지 않아요. 홈 폴더에 연습용 저장소를 새로 만들고, 방법마다 폴더를 `cp -r`로 복사해서 같은 출발점에서 해 봐요. push는 하지 않아요.
 
 ### 1. 출발점 만들기
 
 ```bash
+cd ~
 mkdir merge-lab
 cd merge-lab
 git init
@@ -164,7 +165,7 @@ cd ..
 
 ### 3. 갈라졌을 때
 
-merge부터 해요. 합치기 커밋이 생겨요. 편집기가 열리면 그대로 저장하고 닫아요.
+merge부터 해요. merge 커밋이 생겨요. 편집기가 열리면 그대로 저장하고 닫아요.
 
 ```bash
 cd try-merge
@@ -202,13 +203,59 @@ git branch -D feature/login-button
 cd ..
 ```
 
-네 폴더를 VS Code Git Graph(5강)로 열어 슬라이드 그림과 비교해 봐요.
+`ff-lab`, `noff-lab`, `try-merge`, `try-rebase`, `try-squash` 다섯 폴더를 VS Code Git Graph(5강)로 열어 슬라이드 그림과 비교해 봐요.
 
 ### 4. rebase 중 충돌이 나면
 
-1. 표시 줄 세 개를 지우고 남길 내용으로 고쳐요.
+충돌을 일부러 만들어요. `merge-lab`을 한 번 더 복사하고, main과 새 브랜치에서 `login.md` 첫 줄을 서로 다르게 고쳐요.
+
+```bash
+cp -r merge-lab try-conflict
+cd try-conflict
+git checkout -b feature/login-title
+```
+
+`try-conflict` 폴더의 `login.md` 첫 줄을 `# 로그인하기`로 고쳐 저장한 뒤 커밋하고 main으로 가요.
+
+```bash
+git add login.md
+git commit -m "feat: 로그인 제목 바꾸기"
+git checkout main
+```
+
+이번에는 같은 첫 줄을 `# 로그인 페이지`로 고쳐 저장해요. 커밋하고 브랜치로 돌아와 rebase해요.
+
+```bash
+git add login.md
+git commit -m "feat: 로그인 제목 다듬기"
+git checkout feature/login-title
+git rebase main
+```
+
+`CONFLICT (content): Merge conflict in login.md`가 나오며 멈춰요. 이렇게 풀어요.
+
+1. 표시 줄 세 개를 지우고 남길 내용으로 고쳐요. 여기서는 충돌이 난 자리에 `# 로그인하기` 줄만 남기고 저장해요.
 2. `git add 파일`
 3. `git rebase --continue` 로 다음 커밋을 이어서 옮겨요. 편집기가 열리면 그대로 저장하고 닫아요.
+
+```bash
+git add login.md
+git rebase --continue
+git log --oneline
+```
+
+`Successfully rebased`가 나오면 끝났어요. 내 커밋이 main의 커밋 위에 올라가 있어요. 해시는 사람마다 달라요.
+
+```
+Successfully rebased and updated refs/heads/feature/login-title.
+dfeb16d (HEAD -> feature/login-title) feat: 로그인 제목 바꾸기
+852cc76 (main) feat: 로그인 제목 다듬기
+5f0e750 docs: README 추가
+8932d24 feat: 아이디 입력 추가
+0bf608e feat: 로그인 화면 추가
+```
+
+`# 로그인 페이지`만 남기면 main과 똑같아져서 옮길 변경이 없어요. 그러면 내 커밋은 기록에 남지 않아요.
 
 헷갈리면 `git rebase --abort`로 rebase 전 모습으로 돌아가요. 내 브랜치에서 쳤어도 `<<<<<<< HEAD` 쪽은 main 내용이고, 아래쪽이 내 커밋이에요.
 
@@ -216,8 +263,8 @@ cd ..
 
 | 명령 | 하는 일 |
 | --- | --- |
-| `git merge 브랜치` | 갈라지지 않았으면 fast-forward, 갈라졌으면 합치기 커밋 |
-| `git merge --no-ff 브랜치` | fast-forward가 될 때도 합치기 커밋 만들기 |
+| `git merge 브랜치` | 갈라지지 않았으면 fast-forward, 갈라졌으면 merge 커밋 |
+| `git merge --no-ff 브랜치` | fast-forward가 될 때도 merge 커밋 만들기 |
 | `git rebase main` | 지금 브랜치 커밋을 main 끝 뒤로 옮겨 붙이기 (push 전에만) |
 | `git rebase --continue` | rebase 충돌을 풀고 add한 뒤 이어 가기 |
 | `git rebase --abort` | rebase 그만두고 전 모습으로 |
@@ -233,7 +280,7 @@ cd ..
 | `fatal: Not possible to fast-forward, aborting.` | `pull.ff only`가 설정돼 있어요. `git config --global --unset pull.ff`로 지우고 다시 pull |
 | `error: the branch '...' is not fully merged.` | squash나 Rebase and merge로 합쳤어요. 변경이 main에 있는 걸 확인하고 `git branch -D 브랜치` |
 | `error: could not apply ...` 와 `CONFLICT` | rebase 중 충돌이에요. 고치고 `git add` 뒤 `git rebase --continue`, 그만두려면 `git rebase --abort` |
-| rebase 뒤 push가 `! [rejected] ... (non-fast-forward)` | push한 브랜치를 rebase했어요. pull하면 같은 커밋이 기록에 두 번 들어가니 더 치지 말고 강사에게 물어봐요 |
+| rebase 뒤 push가 `! [rejected] ... (non-fast-forward)` | push한 브랜치를 rebase했어요. pull하면 같은 커밋이 기록에 두 번 들어가요. 그 브랜치에서 `git reset --hard origin/브랜치`로 GitHub에 있는 모습으로 되돌리고, `git pull origin main`으로 합친 뒤 `git push origin 브랜치`를 쳐요. `reset --hard`는 커밋하지 않은 변경과 rebase 뒤에 새로 만든 커밋을 지워요. 둘 다 없을 때만 쳐요 |
 | `interactive rebase in progress` 가 status에 보여요 | rebase가 멈춘 상태예요. 충돌을 풀고 `--continue` 하거나 `--abort` |
 
 ## 강사용
@@ -264,7 +311,7 @@ node ../tools/build_player.js slides git-merge-ways-slides.html
 node ../tools/export.js slides git-merge-ways-slides.pdf
 ```
 
-터미널 출력은 `tools/demo.sh`로 git 2.43에서 실제로 실행해 옮겼어요. 방법마다 같은 출발점을 폴더째 복사해서 시작해요. GitHub 자리는 내 컴퓨터의 빈 저장소로 대신하고 주소만 `https://github.com/kim/merge-lab.git`으로 보이게 했어요. 팀원 lee와 GitHub의 Squash and merge 버튼은 같은 저장소를 하나 더 clone해서 흉내 냈어요. 날짜를 고정해서 해시가 매번 같게 나와요. 실제 상황 예제(31–33쪽)는 `demo.sh` 12단계에서 GitHub 자리 저장소를 하나 더 만들어 실행해요. pull 합치기 커밋 메시지에 폴더 경로가 들어가서 `/tmp/merge-demo`에서 실행해야 be1e0e1이 나와요. 화면 폭 때문에 뺀 줄은 발표자 노트에 적어 두었어요.
+터미널 출력은 `tools/demo.sh`로 git 2.43에서 실제로 실행해 옮겼어요. 방법마다 같은 출발점을 폴더째 복사해서 시작해요. GitHub 자리는 내 컴퓨터의 빈 저장소로 대신하고 주소만 `https://github.com/kim/merge-lab.git`으로 보이게 했어요. 팀원 lee와 GitHub의 Squash and merge 버튼은 같은 저장소를 하나 더 clone해서 흉내 냈어요. 날짜를 고정해서 해시가 매번 같게 나와요. 실제 상황 예제(31–33쪽)는 `demo.sh` 12단계에서 GitHub 자리 저장소를 하나 더 만들어 실행해요. pull merge 커밋 메시지에 폴더 경로가 들어가서 `/tmp/merge-demo`에서 실행해야 be1e0e1이 나와요. 화면 폭 때문에 뺀 줄은 발표자 노트에 적어 두었어요.
 
 </details>
 

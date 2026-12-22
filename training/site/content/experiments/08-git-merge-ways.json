@@ -19,7 +19,7 @@
   "steps": [
     { "run": "git rebase main", "note": "D와 E의 수정을 C 위에 다시 만들었어요. 메시지는 같지만 부모가 달라져서 해시가 새로 나왔어요. 옛 D와 E는 기록에서 빠져요." },
     { "run": "git switch main", "note": "main으로 옮겨 갔어요." },
-    { "run": "git merge feature", "note": "C에서 새 E까지 한 줄로 이어져서 main이 앞으로만 옮겨 갔어요(fast-forward). 합치기 커밋이 없어요." }
+    { "run": "git merge feature", "note": "C에서 새 E까지 한 줄로 이어져서 main이 앞으로만 옮겨 갔어요(fast-forward). merge 커밋이 없어요." }
   ],
   "predict": {
     "after": 1,
@@ -35,6 +35,6 @@
     "options": ["4개", "5개", "6개"],
     "answer": "5개",
     "expect": { "count": "main", "map": { "4": "4개", "5": "5개", "6": "6개" } },
-    "why": "A, B, C 뒤에 새 D와 새 E가 한 줄로 붙어 다섯 개예요. 일반 merge였다면 옛 D, E와 합치기 커밋까지 여섯 개였을 거예요."
+    "why": "A, B, C 뒤에 새 D와 새 E가 한 줄로 붙어 다섯 개예요. 일반 merge였다면 옛 D, E와 merge 커밋까지 여섯 개였을 거예요."
   }
 }

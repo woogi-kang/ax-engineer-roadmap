@@ -161,6 +161,11 @@ r git push origin $B
 step "10b 힌트대로 pull하면 같은 커밋이 두 번"
 at 21; r git pull origin $B
 r git log --oneline
+step "10c GitHub에 있는 모습으로 되돌리고 main은 pull로 받기"
+r git reset --hard origin/$B
+at 22; r git pull origin main
+r git push origin $B
+r git log --oneline
 
 step "11 GitHub에서 Squash and merge 한 뒤"
 fresh split gh
