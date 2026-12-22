@@ -149,7 +149,7 @@ stateDiagram-v2
 | `WORKING` | `APPROVED`(승인 뒤 실행 대기), `IN_PROGRESS` |
 | `RECONCILING` | 따로 없음. 접수 함수가 응답 없이 끝나면 `IN_PROGRESS`에 남고, 원본을 확인한 뒤 `recover_in_progress_action()`으로 정리 |
 | `COMPLETED` | `COMPLETED` |
-| `FAILED` | `COMPENSATION_REQUIRED`, 보상까지 끝나면 `COMPENSATED` |
+| `FAILED` | `COMPENSATION_REQUIRED`, 보상하는 동안 `COMPENSATING`, 보상까지 끝나면 `COMPENSATED` |
 | `CANCELLED` | `REJECTED`(승인 거절) |
 
 반복 폭주와 비용 폭등을 막으려면 모델 프롬프트가 아니라 컨트롤러 코드에서 스텝·비용 서킷브레이커 설정을 강제한다.

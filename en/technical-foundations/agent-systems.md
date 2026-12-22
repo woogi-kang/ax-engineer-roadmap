@@ -149,7 +149,7 @@ stateDiagram-v2
 | `WORKING` | `APPROVED` (approved, waiting to run), `IN_PROGRESS` |
 | `RECONCILING` | No separate state. When the submission function ends without a response the action stays `IN_PROGRESS`; after checking the source it is settled with `recover_in_progress_action()` |
 | `COMPLETED` | `COMPLETED` |
-| `FAILED` | `COMPENSATION_REQUIRED`, then `COMPENSATED` once compensation finishes |
+| `FAILED` | `COMPENSATION_REQUIRED`, `COMPENSATING` while compensation runs, then `COMPENSATED` once it finishes |
 | `CANCELLED` | `REJECTED` (approval denied) |
 
 Enforce step, time, and cost circuit-breakers in controller code rather than prompts:
