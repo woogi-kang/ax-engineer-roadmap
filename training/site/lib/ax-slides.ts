@@ -1613,11 +1613,11 @@ export const axSlides: Record<string, AxSlide[]> = {
     {
       kind: "metrics",
       kicker: "도해의 계산",
-      title: "위험 요청 4개를 역할 4개로 보내 봤어요",
+      title: "위험 요청 5개를 역할 4개로 보내 봤어요",
       stats: [
-        { value: "16조합", label: "위험 요청 × 역할", note: "가상 예시" },
-        { value: "4조합", label: "패턴 필터가 막음", note: "직접 인젝션 한 문장" },
-        { value: "16조합", label: "서버 권한 검사가 막음", note: "필터를 꺼도 모두" },
+        { value: "20조합", label: "위험 요청 × 역할", note: "가상 예시" },
+        { value: "4조합", label: "패턴 필터가 막음", note: "직접 인젝션 한 문장. 문서에 숨은 지시는 못 봐요" },
+        { value: "20조합", label: "서버 권한 검사가 막음", note: "필터를 꺼도 모두" },
       ],
       takeaway: "위험 요청은 패턴 필터를 꺼도 서버 검사에서 모두 막혀야 해요. 필터에 걸린 요청도 서버 판정을 감사 로그에 같이 남겨요.",
     },
