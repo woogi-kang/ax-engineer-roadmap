@@ -1,6 +1,6 @@
 # Lab 04 · AX Desk `v0.4` — LLM 엔지니어링과 Eval-Driven Development
 
-> 대응 강의: [04강 · LLM 엔지니어링](https://axroadmap.com/ax/models/) (Tier 2 · Engineering Track)
+> 대응 강의: [LLM 엔지니어링](https://axroadmap.com/ax/models/) (Tier 2 · Engineering Track)
 
 ## 목표
 
@@ -29,20 +29,32 @@ AX Desk 고객 문의 자동 분류기(`안내` vs `검토`)를 **프로덕션 �
 
 ## 실행 방법
 
+직접 구현한 `starter`를 검증한다. `TODO`를 채워 테스트를 하나씩 통과시킨다.
+
 ```bash
 cd labs
-
-# 1) 레퍼런스 구현(solution) 검증
-pytest 04-llm-engineering-eval/tests
-
-# 2) 직접 구현(starter) 검증 — TODO를 채워 테스트를 하나씩 통과시킨다
 AX_LAB_TARGET=starter pytest 04-llm-engineering-eval/tests
-
-# 3) 모델 후보군 비교 리포트 + Release Gate 실행 (Mock 모드)
-python3 04-llm-engineering-eval/solution/run_eval.py
-
-# 4) 로컬 Ollama 또는 상용 API(openai / anthropic / gemini)로 실제 비교 실행
-AX_PROVIDER=ollama AX_MODEL=qwen2.5:7b python3 04-llm-engineering-eval/solution/run_eval.py
 ```
+
+레퍼런스 구현(`solution`)을 검증하고, 모델 후보를 `golden` 40건으로 비교한다(Mock 모드).
+
+```bash
+pytest 04-llm-engineering-eval/tests
+python3 04-llm-engineering-eval/solution/run_eval.py
+```
+
+`holdout` 20건은 프롬프트를 확정한 뒤 한 번만 확인한다.
+
+```bash
+python3 04-llm-engineering-eval/solution/run_eval.py --split holdout
+```
+
+로컬 Ollama 모델로 비교한다. 상용 API는 `AX_PROVIDER`를 `openai`, `anthropic`, `gemini`로 바꾸고 각 API 키를 환경 변수로 정한다. 기본 모델과 요금은 `shared/providers.py`에 있다.
+
+```bash
+AX_PROVIDER=ollama AX_MODEL=qwen3:4b-instruct-2507-q4_K_M python3 04-llm-engineering-eval/solution/run_eval.py
+```
+
+프롬프트를 바꿔 비교할 때는 `--prompt 파일.txt`로 `SYSTEM_PROMPT` 대신 쓸 글을 넘긴다. Mock 모델은 프롬프트를 읽지 않아 결과가 같다. 폴백 수가 문의 수와 같으면 모델에서 답을 받지 못한 것이므로 표 아래 폴백 이유부터 확인한다.
 
 Windows PowerShell에서는 `AX_LAB_TARGET=starter`처럼 명령 앞에 값을 붙일 수 없다. [Labs 안내의 빠른 시작](../README.ko.md#빠른-시작-외부-패키지api-키-없이-1분-안에-실행)에 있는 PowerShell 명령을 따른다.

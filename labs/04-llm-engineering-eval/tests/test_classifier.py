@@ -6,6 +6,8 @@ import importlib.util
 import io
 import json
 import os
+import subprocess
+import sys
 import urllib.error
 from pathlib import Path
 from types import ModuleType
@@ -44,7 +46,7 @@ classifier = _load_target_module()
 
 class _FakeExternalProvider:
     name = "openai"
-    model = "gpt-4.1-mini"
+    model = "gpt-6-luna"
 
     def __init__(self) -> None:
         self.called = False
@@ -147,6 +149,15 @@ def test_safe_model_passes_release_gate_on_golden_and_holdout(split: str) -> Non
     assert report.false_auto_guide == 0
     assert report.estimated_agent_minutes < report.baseline_agent_minutes
 
+    # The runner prints one split at a time, so tuning on golden never reveals holdout results
+    args = [] if split == "golden" else ["--split", split]
+    env = {k: v for k, v in os.environ.items() if not k.startswith("AX_")} | {"PYTHONIOENCODING": "utf-8"}
+    cli = subprocess.run(
+        [sys.executable, str(LAB_DIR / "solution" / "run_eval.py"), *args],
+        capture_output=True, text=True, encoding="utf-8", env=env, check=True,
+    )
+    assert [line.split()[6] for line in cli.stdout.splitlines() if line.startswith("===")] == [f"split={split}"]
+
 
 def test_release_gate_rejects_aggressive_model_with_mixed_intent_failures() -> None:
     tickets = load_tickets(DATASET_PATH, split="golden")
@@ -185,7 +196,7 @@ def test_providers_support_anthropic_gemini_ollama_and_empty_choices(monkeypatch
     with patch("urllib.request.urlopen", return_value=_FakeHTTPResponse({"choices": [], "usage": {}})):
         openai_provider = OpenAICompatibleProvider(
             name="openai",
-            model="gpt-4.1-mini",
+            model="gpt-6-luna",
             base_url="https://api.openai.com/v1",
             api_key="sk-test",
         )
@@ -212,6 +223,20 @@ def test_providers_support_anthropic_gemini_ollama_and_empty_choices(monkeypatch
         assert out_ollama.predicted_label == "안내"
         assert captured_bodies[0]["response_format"] == {"type": "json_object"}
         assert "strict" not in json.dumps(captured_bodies[0])
+        assert captured_bodies[0]["temperature"] == 0
+
+    # 2-1. OpenAI default must not send temperature, and only Luna gets reasoning_effort="none"
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-test")
+    monkeypatch.delenv("AX_MODEL", raising=False)
+    for model, effort in ((None, "none"), ("gpt-6-sol", None)):
+        captured_bodies.clear()
+        with patch("urllib.request.urlopen", side_effect=_capture_ollama):
+            out_openai = classifier.classify_ticket(ticket, build_provider("openai", model))
+        assert out_openai.predicted_label == "안내"
+        assert "temperature" not in captured_bodies[0]
+        assert captured_bodies[0].get("reasoning_effort") == effort
+        assert captured_bodies[0]["response_format"]["json_schema"]["strict"] is True  # type: ignore[index]
+    assert build_provider("openai").model == "gpt-6-luna"
 
     # 3. Anthropic provider via build_provider
     monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-ant-test")
@@ -276,8 +301,9 @@ def test_providers_support_anthropic_gemini_ollama_and_empty_choices(monkeypatch
 
     # 4. Gemini provider via build_provider
     monkeypatch.setenv("GEMINI_API_KEY", "gem-test")
-    gem = build_provider("gemini", "gemini-2.5-flash")
+    gem = build_provider("gemini")
     assert isinstance(gem, GeminiProvider)
+    assert gem.model == "gemini-3.5-flash-lite"
     gem_raw = {
         "candidates": [
             {
@@ -285,9 +311,9 @@ def test_providers_support_anthropic_gemini_ollama_and_empty_choices(monkeypatch
                 "finishReason": "STOP",
             }
         ],
-        "usageMetadata": {"promptTokenCount": 55, "candidatesTokenCount": 20},
+        "usageMetadata": {"promptTokenCount": 55, "candidatesTokenCount": 20, "thoughtsTokenCount": 10},
     }
     with patch("urllib.request.urlopen", return_value=_FakeHTTPResponse(gem_raw)):
         out_gem = classifier.classify_ticket(ticket, gem)
         assert out_gem.predicted_label == "안내"
-        assert out_gem.cost_usd > 0
+        assert out_gem.cost_usd == pytest.approx((55 * 0.30 + (20 + 10) * 2.50) / 1_000_000, abs=1e-6)

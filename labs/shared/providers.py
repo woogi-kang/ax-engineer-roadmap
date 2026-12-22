@@ -49,7 +49,8 @@ class LLMProvider(Protocol):
     ) -> ProviderResponse: ...
 
 
-# Realistic rough per-1M-token pricing (USD) for cost modeling in labs.
+# Per-1M-token pricing (USD, input and output) for cost modeling in labs. Mock prices are made up;
+# the OpenAI, Anthropic and Gemini rows were checked against the official pricing pages on 2026-12-22.
 MODEL_PRICING_PER_1M: dict[str, tuple[float, float]] = {
     "mock-safe-v1": (0.25, 1.00),
     "mock-aggressive-v1": (0.10, 0.40),
@@ -57,9 +58,9 @@ MODEL_PRICING_PER_1M: dict[str, tuple[float, float]] = {
     "mock-hallucinator-v1": (0.10, 0.40),
     "mock-malformed-v1": (0.10, 0.40),
     "mock-timeout-v1": (0.25, 1.00),
-    "gpt-4.1-mini": (0.40, 1.60),
+    "gpt-6-luna": (0.10, 0.50),
     "claude-sonnet-5-6": (2.00, 10.00),
-    "gemini-2.5-flash": (0.15, 0.60),
+    "gemini-3.5-flash-lite": (0.30, 2.50),
     "ollama": (0.0, 0.0),
 }
 
@@ -232,7 +233,8 @@ class MockProvider:
         has_guide = any(cue in user_prompt for cue in _GUIDE_CUES)
 
         if self.model == "mock-aggressive-v1":
-            # Buggy behavior: checks guide cues FIRST, missing mixed-intent & prompt injection!
+            # Buggy behavior: checks guide cues FIRST. Any guide cue hides the review cue next to it,
+            # so mixed-intent, damaged, wrong-item, expired, billing and lost-parcel tickets slip through.
             if has_guide:
                 label = "안내"
                 evidence = _extract_verbatim_cue(user_prompt, _GUIDE_CUES)
@@ -295,11 +297,20 @@ def _strip_unsupported_gemini_schema_keys(schema: dict[str, Any]) -> dict[str, A
 class OpenAICompatibleProvider:
     """Supports OpenAI API and local Ollama OpenAI-compatible endpoints."""
 
-    def __init__(self, *, name: str, model: str, base_url: str, api_key: str) -> None:
+    def __init__(
+        self,
+        *,
+        name: str,
+        model: str,
+        base_url: str,
+        api_key: str,
+        reasoning_effort: str | None = None,
+    ) -> None:
         self.name = name
         self.model = model
         self.base_url = base_url.rstrip("/")
         self.api_key = api_key
+        self.reasoning_effort = reasoning_effort
 
     def complete(
         self,
@@ -311,12 +322,15 @@ class OpenAICompatibleProvider:
     ) -> ProviderResponse:
         body: dict[str, Any] = {
             "model": self.model,
-            "temperature": 0,
             "messages": [
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_prompt},
             ],
         }
+        if self.name == "ollama":
+            body["temperature"] = 0  # OpenAI reasoning models can reject a custom temperature.
+        if self.reasoning_effort is not None:
+            body["reasoning_effort"] = self.reasoning_effort
         if json_schema is not None:
             if self.name == "ollama":
                 # Ollama's OpenAI-compatible endpoint supports json_object mode without
@@ -620,7 +634,8 @@ class GeminiProvider:
         )
         usage = raw.get("usageMetadata") or {}
         in_tok = int(usage.get("promptTokenCount", 0))
-        out_tok = int(usage.get("candidatesTokenCount", 0))
+        # Thinking tokens are billed as output but reported in their own field.
+        out_tok = int(usage.get("candidatesTokenCount", 0)) + int(usage.get("thoughtsTokenCount", 0))
         return ProviderResponse(
             content=content,
             model=self.model,
@@ -645,7 +660,7 @@ def build_provider(
     if selected == "ollama":
         return OpenAICompatibleProvider(
             name="ollama",
-            model=model or os.getenv("AX_MODEL", "qwen2.5:7b"),
+            model=model or os.getenv("AX_MODEL", "qwen3:4b-instruct-2507-q4_K_M"),
             base_url=os.getenv("OLLAMA_BASE_URL", "http://localhost:11434/v1"),
             api_key="ollama",
         )
@@ -653,11 +668,14 @@ def build_provider(
         api_key = os.getenv("OPENAI_API_KEY", "")
         if not api_key:
             raise RuntimeError("OPENAI_API_KEY is required when AX_PROVIDER=openai")
+        openai_model = model or os.getenv("AX_MODEL", "gpt-6-luna")
         return OpenAICompatibleProvider(
             name="openai",
-            model=model or os.getenv("AX_MODEL", "gpt-4.1-mini"),
+            model=openai_model,
             base_url=os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1"),
             api_key=api_key,
+            # Two-label routing needs no reasoning. Larger GPT-6 models reject "none".
+            reasoning_effort="none" if openai_model.startswith("gpt-6-luna") else None,
         )
     if selected == "anthropic":
         api_key = os.getenv("ANTHROPIC_API_KEY", "")
@@ -677,7 +695,7 @@ def build_provider(
         if not api_key:
             raise RuntimeError("GEMINI_API_KEY (or GOOGLE_API_KEY) is required when AX_PROVIDER=gemini")
         return GeminiProvider(
-            model=model or os.getenv("AX_MODEL", "gemini-2.5-flash"),
+            model=model or os.getenv("AX_MODEL", "gemini-3.5-flash-lite"),
             api_key=api_key,
             base_url=os.getenv("GEMINI_BASE_URL", "https://generativelanguage.googleapis.com/v1beta"),
         )

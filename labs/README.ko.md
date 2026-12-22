@@ -47,7 +47,7 @@ pytest
 AX_LAB_TARGET=starter pytest 04-llm-engineering-eval/tests
 
 # 3) 로컬 Ollama 또는 상용 API(openai/anthropic/gemini)로 Lab 04 Eval 실행
-AX_PROVIDER=ollama AX_MODEL=qwen2.5:7b python3 04-llm-engineering-eval/solution/run_eval.py
+AX_PROVIDER=ollama AX_MODEL=qwen3:4b-instruct-2507-q4_K_M python3 04-llm-engineering-eval/solution/run_eval.py
 ```
 
 위 명령은 macOS·Linux 셸과 Windows Git Bash 기준이다. Windows에서는 `python3`를 `python`으로 바꾼다. PowerShell에는 명령 앞에 `이름=값`을 붙이는 문법이 없으므로 환경 변수를 먼저 정하고, 끝나면 지운다. 지우지 않으면 같은 창의 다음 `pytest`도 starter를 대상으로 실행된다. 모든 랩의 `AX_LAB_TARGET=starter` 명령에 똑같이 적용한다(2026-12-22 공식 문서 확인, Windows 실행은 미검증).
