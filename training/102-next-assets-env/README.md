@@ -19,6 +19,7 @@
 - `next/font/google`로 글꼴을 불러 `className`으로 입히고, 사이트 전체 글꼴은 `layout.tsx`의 `body`에 입힐 수 있어요.
 - `.env.local`에 값을 적고 `process.env.이름`으로 읽을 수 있어요.
 - `NEXT_PUBLIC_`이 붙은 값과 안 붙은 값이 어디에서 읽히는지 구별하고, 비밀 키에는 붙이지 않아요.
+- 비밀 키를 화면에 그리거나 `'use client'` 컴포넌트에 props로 넘기면 손님이 받는 HTML에 들어간다는 것을 소스 보기로 확인할 수 있어요.
 - `.env.local`이 GitHub에 올라가지 않는 까닭을 알고, `.env.example`로 적어야 할 이름을 알려 줄 수 있어요.
 
 ## 시작하기 전에
@@ -108,9 +109,22 @@ NEXT_PUBLIC_SHOP_PHONE=02-123-4567
 const res = await fetch(`${process.env.MENU_API_URL}/api/menus.json`);
 ```
 
-- `NEXT_PUBLIC_`이 없는 값은 서버에서만 읽혀요. `'use client'` 컴포넌트에서는 `undefined`예요.
+- `NEXT_PUBLIC_`이 없는 값은 브라우저 JS 파일에 들어가지 않아요. 그래서 `'use client'` 컴포넌트가 브라우저에서 읽으면 `undefined`예요.
 - `NEXT_PUBLIC_`이 붙은 값은 빌드할 때 브라우저 JS 파일에 글자 그대로 들어가요. 공개해도 되는 값에만 붙여요.
 - create-next-app이 만든 `.gitignore`의 `.env*` 줄 때문에 `.env.local`은 GitHub에 올라가지 않아요.
+
+### `NEXT_PUBLIC_`만 안 붙이면 비밀 키는 안전할까요?
+
+아니에요. 안 붙이면 값이 JS 파일에 박히지 않을 뿐이에요. 서버가 읽은 값을 화면 쪽으로 넘기면 손님이 받는 HTML에 그대로 들어가고, 소스 보기(`Ctrl+U`)로 누구나 볼 수 있어요. 가짜 키 `demo-secret-123`을 넣고 `npm run build`와 `npm start`로 띄워 확인한 결과예요(Next.js 16.5.1).
+
+| 비밀 키를 쓴 곳 | JS 파일 | 손님이 받는 HTML |
+| --- | --- | --- |
+| 서버 컴포넌트가 화면에 그려요 | 없어요 | 들어 있어요 |
+| `'use client'` 컴포넌트가 화면에 그려요 | 없어요 | 들어 있어요. 첫 HTML은 서버가 그려요 |
+| `'use client'` 컴포넌트에 props로 넘기고 그리지는 않아요 | 없어요 | 들어 있어요. 화면에는 안 보여요 |
+| 서버에서 `fetch`할 때만 쓰고 결과만 넘겨요 | 없어요 | 없어요 |
+
+비밀 키는 마지막 줄처럼만 써요. Next.js 공식 문서도 클라이언트 컴포넌트에 넘기기 전에 필요한 값만 남기라고 해요([데이터 보안](https://nextjs.org/docs/app/guides/data-security), 확인일 2026-12-22).
 
 ## 실습
 
@@ -154,6 +168,74 @@ git status --short .env*
 ?? .env.example
 ```
 
+### 가짜 키로 소스 보기
+
+화면에 안 보이는 키가 HTML에 들어가는 것을 직접 확인해요. 진짜 키는 쓰지 않아요.
+
+1. `.env.local` 맨 아래에 `PAY_API_KEY=demo-secret-123`을 더해요.
+2. 아래 두 파일을 만들어요. 키는 props로 넘기기만 하고 화면에는 그리지 않아요.
+
+```tsx
+// components/PayButton.tsx
+"use client";
+
+export default function PayButton({ apiKey }: { apiKey?: string }) {
+  return (
+    <button
+      className="mt-6 rounded-lg bg-amber-700 px-4 py-2 font-bold text-white"
+      onClick={() => alert(apiKey ? "결제할 수 있어요" : "준비 중이에요")}
+    >
+      결제하기
+    </button>
+  );
+}
+```
+
+```tsx
+// app/key-test/page.tsx
+import PayButton from "@/components/PayButton";
+
+export default function KeyTestPage() {
+  return (
+    <main className="p-10">
+      <h1 className="text-4xl font-bold text-amber-900">키 확인</h1>
+      <PayButton apiKey={process.env.PAY_API_KEY} />
+    </main>
+  );
+}
+```
+
+3. `http://localhost:3000/key-test`를 열어요. 화면에는 제목과 버튼만 보여요. `Ctrl+U`(Mac `Cmd+Option+U`)로 소스를 열고 `demo-secret-123`을 찾아봐요. 터미널에서는 이렇게 찾아요.
+
+```bash
+curl -s http://localhost:3000/key-test | grep -o "demo-secret-123"
+```
+
+```
+demo-secret-123
+```
+
+4. 키 대신 키가 있는지만 넘기게 네 곳을 고쳐요.
+
+| 파일 | 지금 | 이렇게 고쳐요 |
+| --- | --- | --- |
+| `page.tsx` | `return (` 바로 위 | `const ready = process.env.PAY_API_KEY !== undefined;`를 더해요 |
+| `page.tsx` | `apiKey={process.env.PAY_API_KEY}` | `ready={ready}` |
+| `PayButton.tsx` | `{ apiKey }: { apiKey?: string }` | `{ ready }: { ready: boolean }` |
+| `PayButton.tsx` | `alert(apiKey ? …)` | `alert(ready ? …)` |
+
+5. 다시 세어 보면 0이에요. 버튼에는 `true`만 갔어요.
+
+```bash
+curl -s http://localhost:3000/key-test | grep -c "demo-secret-123"
+```
+
+```
+0
+```
+
+6. 확인했으면 `app/key-test` 폴더, `components/PayButton.tsx`, `.env.local`의 `PAY_API_KEY` 줄을 지워요.
+
 ## 명령어 요약
 
 | 명령 | 하는 일 |
@@ -180,7 +262,8 @@ git status --short .env*
 | `Missing weight for Jua. Available weights: 400` | 고정 굵기 글꼴에 `weight`가 없어요 | `weight: "400"`을 적어요 |
 | `Failed to parse URL from undefined/api/menus.json` | `.env.local`이 없거나 이름 철자가 달라요 | 파일과 철자를 확인하고 `npm run dev`를 다시 켜요 |
 | 브라우저 Console에 `undefined` | `'use client'`에서 `NEXT_PUBLIC_`이 없는 값을 읽었어요 | 공개해도 되는 값이면 `NEXT_PUBLIC_`을 붙여요 |
-| `Hydration failed because the server rendered HTML didn't match the client.` | 서버 전용 값을 `'use client'` 화면에 그렸어요 | `NEXT_PUBLIC_`을 붙이거나 서버 컴포넌트에서 그려요 |
+| `Hydration failed because the server rendered HTML didn't match the client.` | 서버 전용 값을 `'use client'` 화면에 그렸어요. 첫 HTML에는 이미 값이 들어 있어요 | 공개해도 되는 값이면 `NEXT_PUBLIC_`을 붙여요. 비밀 키면 화면에 그리는 코드를 지워요 |
+| 소스 보기에 비밀 키가 보여요 | 키를 화면에 그렸거나 `'use client'` 컴포넌트에 props로 넘겼어요 | 서버에서 `fetch`할 때만 쓰고 결과만 넘겨요. 이미 배포했다면 그 키를 버리고 새로 받아요 |
 | `Image with src … was detected as the Largest Contentful Paint (LCP).` | 맨 위 큰 사진이 `lazy`예요 | 그 사진에 `preload`를 붙여요 |
 
 ## 강사용

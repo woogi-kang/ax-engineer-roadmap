@@ -73,7 +73,7 @@ o.append(nconsole(1160, 196 + cch + 30, 664, [("info", "브라우저에서 읽�
 ts_, tsh_, _ = term(1160, 196 + cch + 160, 664, [("out", "서버에서 읽은 값: 02-123-4567"), ("out", " GET / 200 in 36ms")], 20, "npm run dev · page.tsx의 console.log", rise(4))
 o.append(ts_)
 o.append(tag(1160, 196 + cch + 160 + tsh_ + 34, "같은 값을 서버(page.tsx)에서는 읽어요", NXS, 4, 23, lead=False, w=664))
-W("env3", o, "가게 전화번호도 .env.local에 SHOP_PHONE으로 적고, 전화번호 보기 버튼으로 보여 주려고 했어요. 버튼은 누르는 일이라 5강에서 배운 'use client' 컴포넌트예요. 버튼을 누르면 전화: 뒤가 비어 있고, 브라우저 Console에는 undefined가 찍혀요. 같은 값을 page.tsx에서 console.log로 찍으면 npm run dev 터미널에 02-123-4567이 나와요. 서버에서는 읽히고 브라우저에서는 안 읽히는 거예요. .env.local의 값은 기본으로 서버에서만 쓰여요. 브라우저로 가는 코드에는 들어가지 않아서, 비밀 키를 넣어도 손님 화면으로 새어 나가지 않아요." + PRET + SHOT + CONS + TERM)
+W("env3", o, "가게 전화번호도 .env.local에 SHOP_PHONE으로 적고, 전화번호 보기 버튼으로 보여 주려고 했어요. 버튼은 누르는 일이라 5강에서 배운 'use client' 컴포넌트예요. 버튼을 누르면 전화: 뒤가 비어 있고, 브라우저 Console에는 undefined가 찍혀요. 같은 값을 page.tsx에서 console.log로 찍으면 npm run dev 터미널에 02-123-4567이 나와요. 서버에서는 읽히고 브라우저에서는 안 읽히는 거예요. NEXT_PUBLIC_이 없는 값은 브라우저가 받는 JS 파일에 들어가지 않아요. 그렇다고 비밀 키가 저절로 지켜지지는 않아요. 서버가 읽은 값을 화면에 그리거나 'use client' 컴포넌트에 props로 넘기면 손님이 받는 HTML에 그대로 들어가요. 비밀 키는 서버에서 fetch할 때만 쓰고 결과만 넘겨요." + PRET + SHOT + CONS + TERM)
 
 o = [sec("env4")] + head(P4, "브라우저에서도 쓸 값은 이름 앞에 NEXT_PUBLIC_을 붙여요")
 eq = ed("e_public", ".env.local", left=96, top=196, w=1000, fs=22, path="next-cafe › .env.local")
@@ -107,16 +107,17 @@ o.append(tg)
 o.append(tag(96, 196 + eg.h + 40 + tgh + 34, "34번째 줄 .env* 때문에 git이 무시해요", ENVC, 2, 23, lead=False))
 o.append(note(96, 196 + eg.h + 40 + tgh + 90, 860, "create-next-app이 .gitignore에 처음부터 넣어 둔 줄이에요.", SUB, 24, fade(2)))
 TBL = [("", "MENU_API_URL", "NEXT_PUBLIC_SHOP_PHONE"), ("서버 (page, getMenus)", "읽어요", "읽어요"), ("'use client' 컴포넌트", "undefined", "읽어요"),
-       ("브라우저 JS 파일", "안 들어가요", "글자 그대로 들어가요"), ("넣어도 되는 값", "비밀 키, 서버 주소", "공개해도 되는 값만")]
+       ("브라우저 JS 파일", "안 들어가요", "글자 그대로 들어가요"), ("화면에 그리거나 props로 넘기면", "HTML에 들어가요", "HTML에도 들어가요"),
+       ("이렇게 써요", "서버에서 fetch할 때만", "공개해도 되는 값만")]
 rows_ = []
 for k, r in enumerate(TBL):
     cols = []
     for j, c in enumerate(r):
-        col = (ENVC if j else INK) if k == 0 else (ERRC if c in ("undefined", "글자 그대로 들어가요") else INK if j else SUB)
+        col = (ENVC if j else INK) if k == 0 else (ERRC if c in ("undefined", "글자 그대로 들어가요", "HTML에 들어가요") else INK if j else SUB)
         cols.append(p(f"width:{260 if j == 0 else 280}px;flex:none;font-family:{MONO if k == 0 and j else SANS};font-size:{20 if k == 0 and j == 2 else 24}px;font-weight:{900 if k == 0 or j else 500};color:{col};word-break:keep-all", e(c)))
     rows_.append(f'<div style="height:96px;display:flex;flex-direction:row;align-items:center;gap:12px;border-top:2px solid {LINE}">' + "".join(cols) + '</div>')
 o.append(f'<div{STAGGER(3, 70)} style="position:absolute;left:1020px;top:196px;width:840px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
-W("env5", o, ".env.local은 내 컴퓨터에만 두는 파일이에요. create-next-app이 만든 .gitignore에 .env*라는 줄이 처음부터 들어 있어서, .env로 시작하는 파일은 git이 무시해요. git check-ignore -v로 물어보면 .gitignore 34번째 줄 때문에 무시한다고 알려 줘요. 그래서 git add .를 쳐도 .env.local은 올라가지 않아요. 오른쪽 표는 두 이름을 비교한 거예요. NEXT_PUBLIC_이 없는 값은 서버에서만 읽히고 브라우저 JS에 들어가지 않아요. NEXT_PUBLIC_이 붙은 값은 브라우저 JS에 글자로 박히니 공개해도 되는 값만 넣어요. 친구가 어떤 값을 적어야 하는지는 7파트에서 .env.example로 알려 줘요." + TERM)
+W("env5", o, ".env.local은 내 컴퓨터에만 두는 파일이에요. create-next-app이 만든 .gitignore에 .env*라는 줄이 처음부터 들어 있어서, .env로 시작하는 파일은 git이 무시해요. git check-ignore -v로 물어보면 .gitignore 34번째 줄 때문에 무시한다고 알려 줘요. 그래서 git add .를 쳐도 .env.local은 올라가지 않아요. 오른쪽 표는 두 이름을 비교한 거예요. NEXT_PUBLIC_이 없는 값은 브라우저 JS에 들어가지 않아요. 그래도 화면에 그리거나 'use client' 컴포넌트에 props로 넘기면 손님이 받는 HTML에 들어가요. 가짜 키 demo-secret-123으로 build해서 소스 보기로 확인했어요. 비밀 키는 서버에서 fetch할 때만 쓰고 결과만 넘겨요. NEXT_PUBLIC_이 붙은 값은 브라우저 JS에 글자로 박히니 공개해도 되는 값만 넣어요. 친구가 어떤 값을 적어야 하는지는 7파트에서 .env.example로 알려 줘요." + TERM)
 
 # =====================================================================================================================
 # Part 5: compare
@@ -199,7 +200,7 @@ DF = ['<CallButton>', '  <p className="mt-2 text-...">', '-   02-123-4567']
 o.append(card(1040, 196 + ohh + 30, 784, 170, "".join(p(f"font-family:{MONO};font-size:22px;line-height:1.6;white-space:pre;color:{ERRC if l.lstrip().startswith('-') else INK}", e(l)) for l in DF), 3, ERRC))
 o.append(tag(1040, 196 + ohh + 236, "React가 찍은 차이: - 줄은 서버 HTML에만 있어요", ERRC, 3, 23, lead=False, w=784))
 o.append(card(96, 196 + eh_.h + 40, 880, 200, p(f"font-size:26px;font-weight:700;line-height:1.5;color:{INK}", "서버가 그린 HTML: 전화: 02-123-4567<br>브라우저가 다시 그린 화면: 전화:<br>" + f'<span style="color:{ENVC}">고치기: NEXT_PUBLIC_SHOP_PHONE</span>'), 4, ERRC))
-W("er5", o, "env3에서 버튼을 눌러야 보이던 전화번호를 처음부터 보이게 바꾸면 다른 오류가 나요. 'use client' 컴포넌트도 5강에서 본 것처럼 첫 HTML은 서버가 그려요. 서버에서는 SHOP_PHONE이 읽혀서 HTML에 번호가 들어가요. 그런데 브라우저에서 다시 그릴 때는 값이 비어 있어요. 두 결과가 달라서 Hydration failed 오류가 나요. 오류 창 아래의 diff에 서버 쪽에만 02-123-4567이 있다고 보여 줘요. 브라우저에서도 보여야 하는 값이면 NEXT_PUBLIC_을 붙여요." + PRET + OVL)
+W("er5", o, "env3에서 버튼을 눌러야 보이던 전화번호를 처음부터 보이게 바꾸면 다른 오류가 나요. 'use client' 컴포넌트도 5강에서 본 것처럼 첫 HTML은 서버가 그려요. 서버에서는 SHOP_PHONE이 읽혀서 HTML에 번호가 들어가요. 그런데 브라우저에서 다시 그릴 때는 값이 비어 있어요. 두 결과가 달라서 Hydration failed 오류가 나요. 오류 창 아래의 diff에 서버 쪽에만 02-123-4567이 있다고 보여 줘요. 브라우저에서도 보여야 하는 값이면 NEXT_PUBLIC_을 붙여요. 비밀 키라면 붙이지 말고 화면에 그리는 코드를 지워요. 첫 HTML에는 이미 값이 들어 있어요." + PRET + OVL)
 
 # =====================================================================================================================
 # Part 7: real situations
@@ -293,7 +294,7 @@ CA = [("page.tsx", 'import Image from "next/image";\nimport { Jua } from "next/f
       ("next.config", 'images: {\n  remotePatterns: [\n    new URL("https://example.com/photos/**"),\n  ],\n},')]
 CB = [(".env.local", "MENU_API_URL=http://localhost:8000\nNEXT_PUBLIC_SHOP_PHONE=02-123-4567"),
       ("코드", "process.env.MENU_API_URL\nprocess.env.NEXT_PUBLIC_SHOP_PHONE"),
-      ("하지 않기", "비밀 키에 NEXT_PUBLIC_\n.env.local을 git에 올리기\nImage에 width, height 빼기")]
+      ("하지 않기", "비밀 키에 NEXT_PUBLIC_\n비밀 키를 화면이나 props로 넘기기\n.env.local을 git에 올리기\nImage에 width, height 빼기")]
 
 
 def sheet(x, title, color, rows, w=840):
@@ -311,7 +312,7 @@ def sheet(x, title, color, rows, w=840):
 
 o += sheet(96, "사진과 글꼴", IMGC, CA, 1000)
 o += sheet(1150, "환경 변수와 함정", ENVC, CB, 674)
-W("cheatsheet", o, "오늘 쓴 줄을 한 장에 모았어요. 왼쪽은 page.tsx에서 사진과 글꼴을 쓰는 모양과 next.config의 remotePatterns예요. remotePatterns는 수업처럼 protocol, hostname, pathname으로 나눠 적어도 되고, 여기처럼 new URL 한 줄로 적어도 돼요. 오른쪽은 .env.local과 코드에서 읽는 모양, 하지 말아야 할 세 가지예요.")
+W("cheatsheet", o, "오늘 쓴 줄을 한 장에 모았어요. 왼쪽은 page.tsx에서 사진과 글꼴을 쓰는 모양과 next.config의 remotePatterns예요. remotePatterns는 수업처럼 protocol, hostname, pathname으로 나눠 적어도 되고, 여기처럼 new URL 한 줄로 적어도 돼요. 오른쪽은 .env.local과 코드에서 읽는 모양, 하지 말아야 할 네 가지예요.")
 
 # ---------- order and toc ----------
 PARTS = [("Lightbulb", ERRC, "왜 필요한가", "why", "big"), ("Globe", IMGC, "이미지", "img1", "img6"), ("Code", FONTC, "글꼴", "font1", "font4"),

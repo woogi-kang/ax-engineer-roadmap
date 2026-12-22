@@ -161,10 +161,10 @@
           "choices": [
             "Production 주소를 즉시 덮어써요",
             "`main`이 아닌 브랜치는 무시해요",
-            "손님이 보는 Production 주소는 그대로 두고, 링크를 받은 사람만 볼 수 있는 별도의 Preview(미리보기) 주소를 만들어요"
+            "손님이 보는 Production 주소는 그대로 두고, 로그인한 나와 허락한 사람만 여는 Preview(미리보기) 주소를 따로 만들어요"
           ],
           "answer": 2,
-          "explain": "PR을 열면 Vercel이 미리보기 주소를 댓글로 달아 줘서 팀원이 확인한 뒤 merge할 수 있어요.",
+          "explain": "새 프로젝트의 Preview 주소는 Vercel Authentication이 지켜서 주소만 알아서는 열리지 않아요. 친구에게 보여 주려면 그 배포의 Share에서 공유 링크를 만들어요.",
           "page": 21
         }
       ]

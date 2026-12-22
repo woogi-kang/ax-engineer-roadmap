@@ -39,10 +39,11 @@ o.append(nbox(96, 196 + tbh_ + 230, 400, 130, "new-menu", GHC, "git push origin 
 o.append(arrow(510, 196 + tbh_ + 125, 760, 196 + tbh_ + 125, VER, 1, 5, 18))
 o.append(arrow(510, 196 + tbh_ + 295, 760, 196 + tbh_ + 295, OR, 2, 5, 18))
 o.append(card(780, 196 + tbh_ + 50, 1044, 150, p(f"font-size:28px;font-weight:900;color:{VER}", "Production · 손님이 보는 주소") + p(f"margin-top:8px;font-family:{MONO};font-size:24px;color:{INK}", VURL_HOST), 1, VER))
-o.append(card(780, 196 + tbh_ + 220, 1044, 150, p(f"font-size:28px;font-weight:900;color:{OR}", "Preview · 링크를 받은 사람만") + p(f"margin-top:8px;font-family:{MONO};font-size:24px;color:{INK}", "next-cafe-git-new-menu-haneul.vercel.app"), 2, OR))
-o.append(card(1010, 196, 814, 240, p(f"font-size:26px;font-weight:700;line-height:1.5;color:{INK};word-break:keep-all", "Pull Request를 열면 Vercel이 미리보기 주소를 댓글로 달아 줘요(11)")
-              + p(f"margin-top:12px;font-size:24px;line-height:1.5;color:{SUB};word-break:keep-all", "팀원이 눌러 보고, merge하면 main이 바뀌어 Production이 다시 배포돼요"), 3, GHC))
-W("preview", o, "main이 아닌 브랜치도 배포돼요. 터미널과 Git 3강에서 배운 대로 git switch -c로 new-menu 브랜치를 만들어 메뉴판을 고치고 git push origin new-menu로 올려요. Vercel은 이 브랜치를 Preview 배포로 만들고 브랜치 이름이 들어간 주소를 따로 줘요. 손님이 보는 Production 주소는 그대로예요. 터미널과 Git 11강에서 배운 Pull Request를 열면 Vercel이 미리보기 주소를 댓글로 달아 줘서 팀원이 눌러 보고 의견을 줄 수 있어요. merge하면 main이 바뀌고 Production이 다시 배포돼요." + VDRAW + " 미리보기 주소는 Vercel이 정하는 모양을 따른 예시예요.")
+o.append(card(780, 196 + tbh_ + 220, 1044, 150, p(f"font-size:28px;font-weight:900;color:{OR}", "Preview · 로그인한 나와 허락한 사람만") + p(f"margin-top:8px;font-family:{MONO};font-size:24px;color:{INK}", "next-cafe-git-new-menu-haneul.vercel.app"), 2, OR))
+o.append(card(780, 196 + tbh_ + 390, 1044, 130, p(f"font-size:26px;font-weight:900;color:{INK}", "친구에게는 공유 링크를 만들어 보내요") + p(f"margin-top:8px;font-size:22px;color:{SUB}", "Deployments에서 배포 고르기 → Share → Anyone with the link (Hobby는 계정에 하나)"), 4, OR))
+o.append(card(1010, 196, 814, 240, p(f"font-size:26px;font-weight:700;line-height:1.5;color:{INK};word-break:keep-all", "Pull Request를 열면 Vercel이 미리보기 주소를 댓글로 달아 줘요")
+              + p(f"margin-top:12px;font-size:24px;line-height:1.5;color:{SUB};word-break:keep-all", "허락한 팀원이 눌러 보고, merge하면 main이 바뀌어 Production이 다시 배포돼요"), 3, GHC))
+W("preview", o, "main이 아닌 브랜치도 배포돼요. 터미널과 Git 3강에서 배운 대로 git switch -c로 new-menu 브랜치를 만들어 메뉴판을 고치고 git push origin new-menu로 올려요. Vercel은 이 브랜치를 Preview 배포로 만들고 브랜치 이름이 들어간 주소를 따로 줘요. 손님이 보는 Production 주소는 그대로예요. Preview 주소는 아무에게나 열리지 않아요. 새 프로젝트에는 Vercel Authentication이 켜져 있어서 Vercel에 로그인한 나와 허락한 사람만 볼 수 있고, 친구가 열면 로그인 화면이 나와요. 친구에게 보여 주려면 Deployments에서 그 배포를 고르고 Share에서 Anyone with the link를 골라 공유 링크를 보내요. Hobby에서는 계정에 하나만 만들 수 있어요. 터미널과 Git 11강에서 배운 Pull Request를 열면 Vercel이 미리보기 주소를 댓글로 달아 줘서 허락한 팀원이 눌러 보고 의견을 줄 수 있어요. merge하면 main이 바뀌고 Production이 다시 배포돼요. 보호 설정과 공유 링크는 Vercel 공식 문서에서 확인했어요(확인일 2026-12-22)." + VDRAW + " 미리보기 주소는 Vercel이 정하는 모양을 따른 예시예요.")
 
 # =====================================================================================================================
 # Part 6: compare

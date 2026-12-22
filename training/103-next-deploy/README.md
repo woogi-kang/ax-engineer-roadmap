@@ -19,6 +19,7 @@
 - GitHub 레포를 Vercel에 Import해 배포하고, 빠진 환경 변수를 Settings의 Environment Variables에 넣은 뒤 Redeploy할 수 있어요.
 - Vercel 서버에서 `localhost`가 Vercel 서버 자신을 가리킨다는 것을 알고, 누구나 닿는 https 주소를 넣을 수 있어요.
 - `git push origin main`이 Production, 다른 브랜치 push가 Preview 배포가 된다는 것을 알아요.
+- Preview 주소는 기본 설정에서 로그인한 나와 허락한 사람에게만 열린다는 것을 알고, 친구에게는 공유 링크로 보여 줄 수 있어요.
 
 ## 시작하기 전에
 
@@ -61,6 +62,26 @@
 | 누가 열어요 | 나 | 나(확인용) | 누구나 |
 | 코드를 고치면 | 저장하면 바로 | 다시 build | push하면 다시 배포 |
 | 환경 변수 | `.env.local` | `.env.local` | Settings의 Environment Variables |
+
+### Preview 주소를 친구에게 보내면 열릴까요?
+
+바로 열리지 않아요. Vercel은 새 프로젝트에 Vercel Authentication(Vercel 로그인을 확인하는 보호 설정)을 켜 둬요. 손님이 보는 Production 주소는 누구나 열지만, 브랜치를 push해서 생긴 Preview 주소는 Vercel에 로그인한 나와 내가 허락한 사람에게만 열려요. 친구가 열면 메뉴 대신 Vercel 로그인 화면이 나와요. 아직 공개하지 않은 메뉴와 가격이 새지 않게 막아 주는 설정이에요.
+
+| 주소 | 누가 열 수 있나요 |
+| --- | --- |
+| Production(`next-cafe-haneul.vercel.app`) | 누구나 |
+| Preview(`next-cafe-git-new-menu-haneul.vercel.app`) | 로그인한 나와 허락한 사람, 공유 링크를 받은 사람 |
+| 배포마다 따로 생기는 주소 | Preview와 같아요. 친구에게는 Production 주소를 보내요 |
+
+친구에게 Preview를 보여 줄 때는 공유 링크를 만들어요.
+
+1. 프로젝트의 Deployments에서 보여 줄 Preview 배포를 골라요.
+2. Share를 누르고 Anyone with the link를 골라 링크를 복사해요.
+3. 다 봤으면 같은 자리에서 Only people with access로 되돌려요. 보낸 링크가 더는 열리지 않아요.
+
+공유 링크는 로그인 없이 열리니 받은 사람이 다른 곳에 옮기면 그 사람도 볼 수 있어요. Hobby 요금제에서는 공유 링크도, 허락할 수 있는 바깥 사람도 계정에 하나씩이에요. 보호를 끄는 설정(Settings의 Deployment Protection)도 있지만, 끄면 이미 만든 배포까지 모두 공개돼요. 연습할 때도 켜 둬요.
+
+Vercel 공식 문서의 [Vercel Authentication](https://vercel.com/docs/deployment-protection/methods-to-protect-deployments/vercel-authentication)과 [Sharable Links](https://vercel.com/docs/deployment-protection/methods-to-bypass-deployment-protection/sharable-links)를 보고 적었어요(확인일 2026-12-22). 팀에서 기본값을 바꿔 두었다면 다를 수 있어요.
 
 ## 실습
 
@@ -175,7 +196,7 @@ git push origin main
 | `npm start` | `.next`를 실행해요(build 먼저) |
 | `git check-ignore -v .env.local` | 파일이 올라가지 않는 까닭(`.gitignore`의 몇째 줄)을 보여 줘요 |
 | `git push origin main` | Vercel이 Production으로 다시 배포해요 |
-| `git push origin new-menu` | 다른 브랜치는 Preview 주소로 배포돼요 |
+| `git push origin new-menu` | 다른 브랜치는 Preview 주소로 배포돼요. 나와 허락한 사람만 열어요 |
 
 ## 문제 해결
 
@@ -189,6 +210,7 @@ git push origin main
 | 고쳤는데 화면이 그대로(`npm start`) | start는 build한 `.next`를 실행해요 | 다시 build하거나 push해요 |
 | 가격을 바꿨는데 그대로(○ 1h) | build 때 받아 둔 메뉴를 1시간 동안 써요(7강) | `/api/revalidate/menus`를 열어요 |
 | 환경 변수를 바꿨는데 그대로 | 환경 변수는 새 배포부터 적용돼요 | Redeploy해요 |
+| 친구가 Preview 주소를 열면 Vercel 로그인 화면이 나와요 | Preview는 기본 설정에서 로그인한 나와 허락한 사람에게만 열려요 | 그 배포의 Share에서 Anyone with the link를 골라 공유 링크를 보내요 |
 
 ## 강사용
 

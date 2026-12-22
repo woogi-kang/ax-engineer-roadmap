@@ -121,6 +121,45 @@
      ]
     }
    ]
+  },
+  {
+   "id": "s6-key-in-html",
+   "page": 21,
+   "title": "화면에 안 그린 가짜 키가 손님이 받는 HTML에 있는지 찾기",
+   "part": "4. 환경 변수",
+   "steps": [
+    {
+     "cmd": "grep -n \"PAY_API_KEY\" app/key-test/page.tsx",
+     "cwd": "~/next-cafe",
+     "out": [
+      "8:      <PayButton apiKey={process.env.PAY_API_KEY} />"
+     ],
+     "note": "키를 'use client' 버튼에 props로 넘겼어요. 화면에는 그리지 않아요."
+    },
+    {
+     "cmd": "curl -s http://localhost:3000/key-test | grep -o \"demo-secret-123\"",
+     "cwd": "~/next-cafe",
+     "out": [
+      "demo-secret-123"
+     ],
+     "note": "손님이 받는 HTML에 키가 그대로 들어 있어요. page.tsx를 고쳐서 키가 있는지만 넘겨 봐요."
+    },
+    {
+     "cmd": "grep -n \"PAY_API_KEY\" app/key-test/page.tsx",
+     "cwd": "~/next-cafe",
+     "out": [
+      "5:  const ready = process.env.PAY_API_KEY !== undefined;"
+     ]
+    },
+    {
+     "cmd": "curl -s http://localhost:3000/key-test | grep -c \"demo-secret-123\"",
+     "cwd": "~/next-cafe",
+     "out": [
+      "0"
+     ],
+     "note": "이제 HTML에 키가 없어요. 버튼에는 true만 갔어요."
+    }
+   ]
   }
  ]
 }
