@@ -98,9 +98,11 @@ v26.14.0
 
 ## 문제 해결
 
+오류 창의 버전 옆에 `(stale)`이 보이면 더 새 버전의 Next.js가 나왔다는 표시예요. 수업은 그대로 해도 돼요.
+
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |
-| `You are using Node.js 18.20.8. For Next.js, Node.js version ">=20.9.0" is required.` | Node.js가 낮아요 | `nvm use 26`, 새 터미널에서도 쓰려면 `nvm alias default 26` |
+| `You are using Node.js 18.20.8. For Next.js, Node.js version ">=20.9.0" is required.` | Node.js가 낮아요 | `nvm use 26`, Mac에서 새 터미널에도 쓰려면 `nvm alias default 26` |
 | ``You're importing a module that depends on `useState` into a React Server Component module.`` | Next.js의 `page.tsx`는 처음에 서버에서 돌아서 `useState`를 바로 못 써요 | 누르면 바뀌는 부분을 브라우저용 컴포넌트로 떼어 `'use client'`를 붙여요(5강) |
 | `TypeError: Cannot read properties of undefined (reading 'getItem')` | 서버에는 브라우저의 `localStorage`가 없어요 | `localStorage`를 쓰는 부분도 브라우저용 컴포넌트로 옮겨요(5강) |
 | `npm run build` 뒤 `dist` 폴더가 없어요 | Next.js는 `.next` 폴더를 만들어요 | `npm start`로 켜요. Next.js 앱은 Node.js가 도는 곳에 올려요 |
