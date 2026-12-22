@@ -53,7 +53,7 @@ const want = new Set();
 for (const { packages } of practice.values()) {
   const stack = [...(packages ?? [])];
   while (stack.length) {
-    const n = stack.pop();
+    const n = stack.pop().replaceAll("_", "-"); // pydantic은 pydantic_core에 기댄다고 적혀 있는데 표에는 pydantic-core로 있어요.
     if (want.has(n)) continue;
     if (!lock.packages[n]) throw new Error(`Pyodide에 없는 패키지예요: ${n}`);
     want.add(n);

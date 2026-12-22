@@ -42,7 +42,7 @@ const hasPackages = (names) => {
   const seen = new Set();
   const stack = [...names];
   while (stack.length) {
-    const n = stack.pop();
+    const n = stack.pop().replaceAll("_", "-"); // pydantic은 pydantic_core에 기댄다고 적혀 있는데 표에는 pydantic-core로 있어요.
     if (seen.has(n)) continue;
     seen.add(n);
     const p = pyLock.packages[n];
