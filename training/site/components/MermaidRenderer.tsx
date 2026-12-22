@@ -87,6 +87,8 @@ export default function MermaidRenderer() {
           const { svg } = await mermaid.render(id, source);
           if (cancelled) return;
           el.innerHTML = svg;
+          const drawn = el.querySelector("svg");
+          drawn?.style.setProperty("--natural", `${Math.round(drawn.viewBox.baseVal.width)}px`);
           el.dataset.rendered = "true";
         } catch {
           // Keep readable fallback text if Mermaid encounters an unexpected syntax issue.
