@@ -212,18 +212,66 @@ Disallow: /api/
 Sitemap: http://localhost:3000/sitemap.xml
 ```
 
-9. 6강의 키오스크 화면(`app/kiosk/page.tsx`)을 검색에서 빼요.
+9. 6강의 키오스크 화면을 검색에서 빼요. `app/kiosk/page.tsx`를 아래처럼 고쳐요. 맨 위 `import type` 줄과 `metadata`를 더한 모양이에요.
 
 ```tsx
+// app/kiosk/page.tsx
+import type { Metadata } from "next";
+import KioskBoard from "@/components/KioskBoard";
+
 export const metadata: Metadata = {
   title: "키오스크",
   robots: {
     index: false,
   },
 };
+
+export default function KioskPage() {
+  return (
+    <main className="p-10">
+      <h1 className="text-4xl font-bold text-amber-900">
+        지금 주문할 수 있어요
+      </h1>
+      <KioskBoard />
+    </main>
+  );
+}
 ```
 
-head에 `<meta name="robots" content="noindex"/>`가 생겨요.
+`http://localhost:3000/kiosk`를 열고 소스를 보면 head에 `<meta name="robots" content="noindex"/>`가 있어요.
+
+6강에서 키오스크 화면을 안 만들었다면 고칠 파일이 없어요. 위 파일을 새로 만들고, 메뉴를 받아 그리는 `components/KioskBoard.tsx`도 만들어요. 이 파일이 없으면 `Module not found: Can't resolve '@/components/KioskBoard'`가 나와요.
+
+```tsx
+// components/KioskBoard.tsx
+"use client";
+
+import { useEffect, useState } from "react";
+import type { Menu } from "@/data/menus";
+
+export default function KioskBoard() {
+  const [menus, setMenus] = useState<Menu[]>([]);
+
+  useEffect(() => {
+    async function load() {
+      const res = await fetch("/api/menus");
+      setMenus(await res.json());
+    }
+
+    load();
+  }, []);
+
+  return (
+    <ul className="mt-6 space-y-2 text-xl text-amber-900">
+      {menus.map((m) => (
+        <li key={m.id}>
+          {m.name} {m.price}원
+        </li>
+      ))}
+    </ul>
+  );
+}
+```
 
 ## 명령어 요약
 

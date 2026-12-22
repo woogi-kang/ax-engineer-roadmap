@@ -40,7 +40,17 @@
       "import type { NextConfig } from \"next\";",
       "",
       "const nextConfig: NextConfig = {",
+      "  /* config options here */",
       "  cacheComponents: true,",
+      "  partialPrefetching: true,",
+      "  turbopack: {",
+      "    rules: {",
+      "      \"*.css\": {",
+      "        loaders: [\"@tailwindcss/turbopack\"],",
+      "        as: \"*.css\",",
+      "      },",
+      "    },",
+      "  },",
       "  images: {",
       "    remotePatterns: [",
       "      {",
@@ -53,7 +63,8 @@
       "};",
       "",
       "export default nextConfig;"
-     ]
+     ],
+     "note": "images 칸만 더했어요. 있던 줄은 지우지 않아요."
     }
    ]
   },

@@ -72,11 +72,12 @@
      ]
     },
     {
-     "cmd": "curl -s http://localhost:3000/menu | grep -o \"4300원\"",
+     "cmd": "curl -s http://localhost:3000/menu | grep -oE \"4300(<!-- -->)?원\"",
      "cwd": "~/next-cafe",
      "out": [
-      "4300원"
-     ]
+      "4300<!-- -->원"
+     ],
+     "note": "React가 {menu.price}와 원을 서버에서 따로 그려서 HTML에는 둘 사이에 <!-- -->가 들어가요. 브라우저 화면에는 4300원으로 보여요."
     }
    ]
   },

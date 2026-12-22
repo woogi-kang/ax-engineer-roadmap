@@ -83,7 +83,20 @@ export default function Home() {
 
 ```ts
 // next.config.ts
+import type { NextConfig } from "next";
+
 const nextConfig: NextConfig = {
+  /* config options here */
+  cacheComponents: true,
+  partialPrefetching: true,
+  turbopack: {
+    rules: {
+      "*.css": {
+        loaders: ["@tailwindcss/turbopack"],
+        as: "*.css",
+      },
+    },
+  },
   images: {
     remotePatterns: [
       {
@@ -94,9 +107,12 @@ const nextConfig: NextConfig = {
     ],
   },
 };
+
+export default nextConfig;
 ```
 
 - 다른 사이트 사진은 허락한 곳만 Next 서버가 대신 받아 줄여요. `next.config.ts`를 고치면 개발 서버가 스스로 다시 켜져요.
+- 맨 아래 `images` 칸만 더한 거예요. create-next-app이 적어 둔 줄은 지우지 않아요. `cacheComponents`를 지우면 7강의 `"use cache"` 때문에 build가 멈추고, `turbopack` 칸을 지우면 Tailwind 스타일이 사라져요.
 
 ```bash
 # .env.local (프로젝트 맨 위 폴더, git에 안 올라가요)
@@ -258,6 +274,8 @@ curl -s http://localhost:3000/key-test | grep -c "demo-secret-123"
 | --- | --- | --- |
 | `Image with src "/images/mocha.jpg" is missing required "width" property.` | `Image`에 칸 크기가 없어요 | `width`와 `height`를 적어요 |
 | `hostname "raw.githubusercontent.com" is not configured under images in your next.config.js` | 다른 사이트 사진을 허락하지 않았어요 | `next.config.ts`의 `remotePatterns`에 적어요 |
+| `To use "use cache", please enable the feature flag cacheComponents in your Next.js config.` | `next.config.ts`를 통째로 바꿔서 `cacheComponents: true`가 없어졌어요 | 위의 전체 파일처럼 있던 줄을 되돌리고 `images` 칸만 더해요 |
+| `Parsing CSS source code failed` 경고가 나오고 화면에 색과 여백이 없어요 | `next.config.ts`의 `turbopack` 칸이 없어졌어요 | `turbopack` 칸을 되돌려요 |
 | `upstream image http://localhost:8000/images/mocha.jpg hostname resolved to private IP ["127.0.0.1"]` | 내 컴퓨터 주소 사진은 기본으로 막혀요 | 사진은 `public/images`에 두고 `/images/`로 불러요 |
 | `Missing weight for Jua. Available weights: 400` | 고정 굵기 글꼴에 `weight`가 없어요 | `weight: "400"`을 적어요 |
 | `Failed to parse URL from undefined/api/menus.json` | `.env.local`이 없거나 이름 철자가 달라요 | 파일과 철자를 확인하고 `npm run dev`를 다시 켜요 |
