@@ -19,11 +19,11 @@ A prototype demonstrates successful runs. Operations must detect failed runs, id
 
 ### Logs, metrics, and traces
 
-One request leaves three kinds of record. This example is the request that handled ticket `T-2026-041`.
+One request leaves three kinds of record. This example is the request that handled ticket `T-2026-041` (the date and the middle of `trace_id` are left out).
 
 ```text
 Log: one event on one line
-  {"time":"2026-12-22T01:00:01.850Z","level":"INFO","trace_id":"4bf92f3577b34da6a3ce929d0e0e4736","workflow_id":"T-2026-041","event":"ticket_classified","latency_ms":1850}
+  {"time":"01:00:01.850Z","trace_id":"4bf9…4736","workflow_id":"T-2026-041","event":"classified"}
 
 Metric: numbers summed over many requests
   ax_requests_total{status="ok"} 3293

@@ -19,11 +19,11 @@
 
 ### 로그, 메트릭, 트레이스
 
-같은 요청 하나도 세 가지 모양으로 남는다. 아래는 문의 `T-2026-041`을 처리한 요청의 예시다.
+같은 요청 하나도 세 가지 모양으로 남는다. 아래는 문의 `T-2026-041`을 처리한 요청의 예시다(날짜와 `trace_id` 가운데는 줄였다).
 
 ```text
 로그: 일어난 일 한 건을 한 줄로
-  {"time":"2026-12-22T01:00:01.850Z","level":"INFO","trace_id":"4bf92f3577b34da6a3ce929d0e0e4736","workflow_id":"T-2026-041","event":"ticket_classified","latency_ms":1850}
+  {"time":"01:00:01.850Z","trace_id":"4bf9…4736","workflow_id":"T-2026-041","event":"classified"}
 
 메트릭: 여러 요청을 모은 숫자
   ax_requests_total{status="ok"} 3293
