@@ -46,7 +46,9 @@ def edit(code: str, changes: list[tuple[str, str]]) -> str:
 
 
 def build(folder: Path, source: str, cells: list[dict], mini: bool = True) -> None:
-    """cells: id, page, part, title, goal, code, answer(고칠 곳 목록), wrong(이름 → 고칠 곳 목록)"""
+    """cells: id, page, part, title, goal, code, answer(고칠 곳 목록), wrong(이름 → 고칠 곳 목록)
+
+    langgraph를 쓰지 않는 강의는 mini=False로 불러요. 준비 칸을 넣지 않고 칸마다 따로 돌아요."""
     out = [{"id": "ready", "chain": "g", "page": cells[0]["page"], "title": "준비", "part": cells[0]["part"],
             "hidden": True, "code": MINI.read_text(encoding="utf-8")}] if mini else []
     tries = {}
@@ -65,7 +67,7 @@ def build(folder: Path, source: str, cells: list[dict], mini: bool = True) -> No
             if name != "맞는 답" and lines == goal:
                 raise SystemExit(f"{c['id']} {name}: 고치지 않아도 수업 출력과 같아요")
             print(f"{c['id']} {name}: {lines[-1]}")
-        out.append({"id": c["id"], "chain": "g", "page": c["page"], "title": c["title"], "part": c["part"],
+        out.append({"id": c["id"], "chain": "g" if mini else c["id"], "page": c["page"], "title": c["title"], "part": c["part"],
                     "code": tries[c["id"], "처음 코드"], "expect": goal, "diff": c["goal"]})
     data = {"v": 1, "kind": "python", "source": source, "cells": out}
     (folder / "practice.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

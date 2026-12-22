@@ -5,7 +5,7 @@ LangSmith 계정은 쓰지 않아요. 모두 내 컴퓨터의 LocalTracer와 평
 
     uv run --with langchain==1.7.0 --with langchain-ollama==1.2.0 tools/gen_slides_extra.py
 
-결과는 tools/out/164-07.txt~164-10.txt에 저장돼요. 164-05, 164-06은 LangSmith 계정이 있어야 하는 README 칸이라 비워 둬요.
+결과는 tools/out/164-07.txt~164-10.txt에 저장돼요. LangSmith 계정이 있어야 나오는 출력은 받지 않아요.
 
 - 164-07 실행 기록 안의 모델 호출(llm) 실행 하나에 남는 정보 (좋은 리뷰, 모델 1번)
 - 164-08 분류 프롬프트에 섞임 예시 한 줄을 더한 뒤 같은 데이터셋으로 분류만 다시 채점 (모델 8번)
