@@ -185,7 +185,7 @@ o.append(head_label(1010, RY + 256, "함수 안에 그냥 new QueryClient()", ER
 for k in range(3):
     o.append(nbox(1010 + k * 280, RY + 296, 240, 64, f"새 보관함 {k + 1}", ERRC, None, 5, fs=24))
 o.append(why("다시 그릴 때마다 새 보관함을 만들면 받아 둔 주문이 비어요", 6))
-W("client", o, "QueryClient를 왜 useState로 만들까요. React는 state가 바뀌거나 부모가 다시 그리면 컴포넌트 함수를 다시 불러요. 함수 안에 그냥 new QueryClient()라고 쓰면 다시 그릴 때마다 새 보관함이 생겨서, 그때까지 받아 둔 주문이 담긴 캐시가 비어요. useState에 함수를 넘기면 그 함수는 처음 한 번만 불리고, 다음부터는 처음 만든 보관함을 그대로 돌려줘요. 16강의 CartStoreProvider가 store를 만든 모양과 똑같아요. 파일 맨 위, 함수 밖에 만들면 안 되느냐고요. 그러면 Next 서버에서는 여러 손님의 요청이 보관함 하나를 같이 쓰게 돼요. 그래서 TanStack Query 공식 문서도 이 모양을 권해요. 오른쪽 아래 그림은 이 규칙을 나타낸 그림이에요." + PRET)
+W("client", o, "QueryClient를 왜 useState로 만들까요. React는 state가 바뀌거나 부모가 다시 그리면 컴포넌트 함수를 다시 불러요. 함수 안에 그냥 new QueryClient()라고 쓰면 다시 그릴 때마다 새 보관함이 생겨서, 그때까지 받아 둔 주문이 담긴 캐시가 비어요. useState에 함수를 넘기면 그 함수는 처음 한 번만 불리고, 다음부터는 처음 만든 보관함을 그대로 돌려줘요. 16강의 CartStoreProvider가 store를 만든 모양과 똑같아요. 파일 맨 위, 함수 밖에 만들면 안 되느냐고요. 그러면 Next 서버에서는 여러 손님의 요청이 보관함 하나를 같이 쓰게 돼요. TanStack Query 공식 문서의 Pages Router 예제도 이렇게 useState로 만들어요. App Router 안내는 같은 일을 getQueryClient라는 함수로 해요. 오른쪽 아래 그림은 이 규칙을 나타낸 그림이에요." + PRET)
 
 # queryKey
 o = [sec("querykey")] + head(P3, "queryKey는 캐시 칸의 이름이에요. 같은 이름이면 같은 칸을 봐요")

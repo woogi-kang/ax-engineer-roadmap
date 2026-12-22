@@ -24,6 +24,7 @@
 ## 시작하기 전에
 
 - 16강의 끝 모양 `~/next-cafe`를 이어서 고쳐요. `app/layout.tsx`가 `CartStoreProvider`로 감싸져 있고, 장바구니는 `stores/cart-store.ts`(Zustand, `persist`)에 있어요.
+- 앞 강의 파일이 없거나 다르면 [시작 파일](./start/)을 받아 `~/next-cafe` 폴더에 덮어써요. 점으로 시작하는 파일은 Finder에 안 보이니 `unzip -o ~/Downloads/110-next-tanstack-query-start.zip -d ~/next-cafe`로 풀어요. 폴더부터 없으면 `npx create-next-app@latest next-cafe`(추천 기본값)로 먼저 만들어요. 덮어쓴 뒤 `cp .env.example .env.local`과 `npm install zod zustand`를 쳐요. 메뉴 사진은 들어 있지 않으니 `public/images`에 아무 사진이나 `americano.jpg`, `latte.jpg`, `mocha.jpg`, `greentea.jpg`, `new.jpg`라는 이름으로 넣어요.
 - 14강에서 만든 Route Handler를 그대로 써요. `GET /api/orders`는 `data/orders.json`을 읽어 돌려주고, `POST /api/orders`는 주문을 더하고, `PATCH /api/orders/[id]`는 상태를 `준비 중`이나 `완료`로 바꿔요. 처음 `data/orders.json`은 빈 배열 `[]`이에요.
 - React 13강의 `~/cafe-server` 파이썬 서버(`uv run python -m http.server 8000`)를 켜 둬요. 공지(`Notice`)를 거기서 받아요.
 - React 13강의 `fetch`와 `useEffect`, React 14강의 `loading`과 `error` state와 `res.ok` 뒤 `throw`, 5강의 `'use client'`, 6강의 서버 컴포넌트에서 `await fetch`, 7강의 `use cache`, 10강의 build Route 표, 14강의 `curl`로 API 부르기를 배운 것으로 써요.
@@ -46,24 +47,13 @@
 
 ## 핵심 개념
 
-```
-브라우저 (/orders)                                   Next 서버
-┌──────────────────────────────┐  GET /api/orders   ┌──────────────────────┐
-│ OrderBoard                   │ ─────────────────▶ │ app/api/orders       │
-│   useQuery(["orders"])       │ ◀───────────────── │ data/orders.json     │
-│                              │   5초마다 다시     │ (주문의 진짜 주인)   │
-│ QueryClient 캐시             │                    └──────────────────────┘
-│   ["orders"]: 주문 사본      │
-│                              │
-│ Zustand 장바구니             │  서버에 보내지 않아요
-│   (브라우저가 주인)          │
-└──────────────────────────────┘
-```
+장바구니와 주문 목록의 주인이 누구인지는 4쪽 그림에 있어요.
 
 - 서버 상태는 서버가 진짜 주인이고 내 화면은 사본이에요. 그래서 받는 중, 실패, 낡음, 다시 받기를 챙겨야 해요. 클라이언트 상태(장바구니)는 내 브라우저가 주인이라 이런 걱정이 없어요.
 - `QueryClient`는 받은 데이터를 담아 두는 캐시 보관함이에요. 앱에 하나만 두고 `QueryClientProvider`로 아래 컴포넌트가 같이 쓰게 해요.
 - `queryKey`는 캐시 칸의 이름이에요. 같은 이름을 쓰면 같은 칸의 데이터를 같이 보고, 요청도 한 번만 나가요.
 - `staleTime`은 받은 데이터를 얼마 동안 신선하다고 볼지, `refetchInterval`은 몇 밀리초마다 다시 받을지 정해요. 둘은 따로 움직여요.
+- `staleTime`이 지나도 캐시가 지워지지는 않아요. 지우는 때는 `gcTime`이 정해요. 기본값은 5분이라, 그 칸을 보는 화면이 5분 동안 하나도 없으면 지워요([TanStack Query 기본값](https://tanstack.com/query/latest/docs/framework/react/guides/important-defaults), 2026-12-23 확인).
 
 | | 장바구니 | 주문 목록 |
 | --- | --- | --- |
@@ -80,7 +70,7 @@ React 13강, 14강처럼 `useEffect`로 직접 만들면 `useState` 네 개(`ord
 | 실패 | `error` state, `catch`에서 넣기 | `isError` (세 번 더 시도한 뒤) |
 | 다시 받기 | `setInterval`과 `clearInterval` | `refetchInterval: 5000` |
 | 같은 데이터를 쓰는 두 컴포넌트 | 요청 두 번 | 같은 `queryKey`라 요청 한 번 |
-| 다른 화면에 갔다 오기 | 다시 처음부터 "불러오는 중" | 캐시를 바로 보여 주고 `staleTime`이 지났으면 다시 받기 |
+| 다른 화면에 갔다 오기 | 다시 처음부터 "불러오는 중" | 떠난 지 5분 안이면 캐시를 바로 보여 주고, `staleTime`이 지났으면 뒤에서 다시 받기 |
 
 `QueryClient`는 `useState(() => new QueryClient())`로 만들어요. 컴포넌트 안에 그냥 `new QueryClient()`라고 쓰면 React가 다시 그릴 때 새 보관함이 생겨 캐시가 비어요. 파일 맨 위에 두면 서버에서는 여러 손님의 요청이 한 보관함을 같이 쓰게 돼요.
 
@@ -102,12 +92,7 @@ cd ~/next-cafe
 npm install @tanstack/react-query @tanstack/react-query-devtools
 ```
 
-`package.json`의 `dependencies`에 두 줄이 생겨요.
-
-```
-    "@tanstack/react-query": "^5.108.7",
-    "@tanstack/react-query-devtools": "^5.108.7",
-```
+`package.json`의 `dependencies`에 두 패키지가 생겨요.
 
 `app/providers.tsx`를 새로 만들어요. `QueryClient`는 `useState`에 함수로 넘겨 처음 한 번만 만들어요. 16강의 `CartStoreProvider`도 여기로 옮겨요.
 
@@ -325,7 +310,28 @@ Route (app)                 Revalidate  Expire
 …
 ```
 
-한 가지 바꿔 보기: `refetchInterval: 5000`을 지우고 저장해요. 이제 curl로 주문을 넣어도 화면이 그대로예요. 다른 메뉴로 갔다가 60초 뒤 돌아오면 그때 다시 받아요(`staleTime` 60초). 확인했으면 다시 넣어요.
+**한 가지 바꿔 보기 1**: `refetchInterval: 5000`을 지우고 저장해요. 이제 curl로 주문을 넣어도 화면이 그대로예요. 다른 메뉴로 갔다가 60초 뒤 돌아오면 그때 다시 받아요(`staleTime` 60초). 확인했으면 다시 넣어요.
+
+**한 가지 바꿔 보기 2**: 카운터 태블릿처럼 계속 켜 두는 화면에서 서버가 잠깐 끊기면 어떻게 될까요? `/orders`에 주문이 보이는 채로 `npm run dev`를 끄고 15초쯤 기다려요. 세 번 더 해 보고도 실패하면 `isError`가 되어, 잘 보이던 목록이 "주문을 불러오지 못했어요" 한 줄로 바뀌어요. 이때 전에 받은 주문은 `data`에 그대로 있어요. 그래서 `if (isError)`를 `if (!data)`로 바꾸고, 목록 위에 안내 한 줄을 더하면 목록이 남아요.
+
+```tsx
+  if (!data) {
+    return (
+      <p className="mt-6 text-lg text-red-700">주문을 불러오지 못했어요</p>
+    );
+  }
+
+  return (
+    <div className="mt-6">
+      {isError && (
+        <p className="mb-2 font-bold text-red-700">새 주문을 못 받고 있어요</p>
+      )}
+      {/* 받은 시각과 목록은 그대로 */}
+    </div>
+  );
+```
+
+받은 시각이 멈춰 있으니 언제까지의 목록인지도 알 수 있어요. `npm run dev`를 다시 켜면 다음 5초 차례에 안내가 사라져요. 이 모양은 그대로 둬도 돼요.
 
 ## 명령어 요약
 
@@ -356,35 +362,9 @@ Route (app)                 Revalidate  Expire
 <details>
 <summary>파일 구조와 다시 만드는 법</summary>
 
-```
-slides/              한 장에 한 파일 (1920×1080, 발표자 노트는 <aside>)
-tools/
-  start/             17강 끝 모양 next-cafe (app, components, data, stores, lib)
-                     17강에서 새로 생긴 파일: app/providers.tsx, app/orders/page.tsx,
-                     components/OrderBoard.tsx, lib/order-api.ts (app/layout.tsx는 Providers로 바뀜)
-  root/              next.config.ts, .env.example, .gitignore (9강)
-  cafe-server/api/   notice.json
-  make_images.py     9강의 메뉴 그림을 그려요
-  demo.js            start를 실제로 띄워 화면, 터미널, tsc, build 결과를 받아요 (ONLY=traps로 함정만)
-  variants/          일부러 바꾼 코드 (useEffect 버전, Provider 없음, 'use client' 없음, 주소 오타 등)
-  out/               demo.js가 받은 값 res.json과 화면 캡처 shots/
-  gen.py, base.py,   슬라이드 HTML과 deck.json을 만들어요 (python3 tools/gen.py slides)
-  slides.py, slides2.py
-next-tanstack-query-slides.html
-next-tanstack-query-slides.pdf
-```
+`start/`는 16강 끝 모양, `tools/start/`는 17강 끝 모양이에요. 17강에서 새로 생긴 파일은 `app/providers.tsx`, `app/orders/page.tsx`, `components/OrderBoard.tsx`, `lib/order-api.ts`이고 `app/layout.tsx`는 `Providers`로 바뀌어요. 일부러 바꾼 코드는 `tools/variants/`에 있어요. `demo.js`가 앱을 띄워 화면, 터미널, tsc, build 결과를 `tools/out/`에 남기고(`ONLY=traps`로 함정만), 장은 `gen.py`(base.py, slides.py, slides2.py)가 만들어요.
 
 출력은 실제 Next.js 16.5.1, React 19.3.1, @tanstack/react-query 5.108.7, @tanstack/react-query-devtools 5.108.7, zod 4.6.7, zustand 5.1.0, TypeScript 5.9.3을 Node.js v26.14.0에서 실행해 옮겼고 경로는 ~/next-cafe로 바꿔 적었어요. 같은 기계에서 여러 강의를 함께 돌려서 dev 서버는 3110번 포트로 띄웠고, 출력과 명령의 포트는 수강생이 쓰는 3000으로 바꿔 적었어요. 화면은 `tools/demo.js`가 Chromium으로 `/orders`를 열어 찍은 실제 캡처이고 시각은 Asia/Seoul이에요. 주문은 화면을 연 채 curl로 넣었어요. 5초 간격 다시 받기(dev 터미널에 `GET /api/orders`가 약 5.0초 간격), 같은 키를 쓰는 두 컴포넌트(16초 동안 `useEffect` 버전은 `GET /api/orders` 10번, `useQuery` 버전은 4번), `staleTime` 60초(`refetchInterval`을 뺀 뒤 10.9초에 돌아오면 다시 받지 않고 61.2초에 돌아오면 다시 받음), 실패 뒤 세 번 더 시도(주소를 `/api/order`로 틀리면 404가 0.0, 1.0, 3.2, 7.3초에 찍히고 약 7초 뒤 `isError`)는 `tools/variants`의 코드로 바꿔 돌린 뒤 되돌려 확인했어요. Devtools가 build에서 빠지는 것은 dev 화면에는 TanStack 로고 버튼이 있고 `npm run start` 화면에는 없으며, build한 `.next/static`에 Devtools 코드가 한 파일도 없는 것으로 확인했어요. 받은 시각 문구는 `toLocaleTimeString("ko-KR")`을 Asia/Seoul 시간대에서 실행한 값이에요. build 때 Noto Sans KR 글꼴은 Google Fonts에서 실제로 받았어요.
-
-16강 끝 모양에서 시작해 17강 파일을 넣어요. 켠 뒤에는 "실습"의 curl을 그대로 쳐요.
-
-```bash
-cp -r tools/start/app tools/start/components tools/start/lib ~/next-cafe/
-cd ~/next-cafe
-npm install @tanstack/react-query @tanstack/react-query-devtools
-echo "[]" > data/orders.json
-npm run dev
-```
 
 </details>
 
