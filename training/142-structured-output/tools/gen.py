@@ -123,6 +123,7 @@ o.append(c.mark(3, c.find("qty:"), "Field(ge=1, le=20)", FMT))
 o.append(c.tag(3, c.find("qty:"), "1 이상 20 이하", FMT))
 o.append(c.tag(4, c.find("option:"), "안 오면 빈 글자", GRAY))
 o.append(c.tag(4, c.find("items:"), "Item의 리스트", OBJ))
+o.append(p(f"position:absolute;left:96px;top:{c.top + c.h + 20}px;width:1728px;font-size:28px;color:{GRAY}", "전체 코드는 이 강의 폴더의 src/order.py예요. llm-cafe 폴더에 받아 두고, 화면에서는 볼 부분만 봐요."))
 o.append(why("모양을 한곳에 적어 두면 Ollama에 넘길 때와 검사할 때 같은 틀을 써요", 5))
 d.save("model_cls", o, "uv add pydantic으로 넣은 Pydantic의 BaseModel을 물려받아 클래스를 만들어요. 파이썬 프로그래밍 15강의 상속이에요. 칸마다 이름과 타입 힌트를 적어요. menu는 Literal로 아메리카노, 라떼, 레몬 에이드 셋 중 하나만 받아요. qty는 정수이고 Field로 1부터 20까지만 받아요. option은 기본값이 빈 글자라 안 와도 돼요. Order는 Item의 리스트 하나를 items라는 칸에 담아요. 이 클래스 두 개가 오늘 모든 일의 기준이에요.", part=("p2", "모양 정하기"))
 
@@ -360,6 +361,7 @@ t = Term(1216, 400, 608, [("ok", X10[1]), ("out", "번호가 원문에 있어요
 o.append(f'<div{rise(3)}>' + t.html() + '</div>')
 o.append(t.mark(4, t.find("번호가 원문에"), "번호가 원문에 있어요", OBJ))
 o.append(caption(200 + c.h + 40, "주문서, 예약, 문의처럼 글에서 값을 뽑아 저장하는 일은 모두 같은 틀로 해요.", 5))
+o.append(p(f"position:absolute;left:96px;top:{200 + c.h + 100}px;width:1728px;font-size:28px;color:{GRAY}", "전체 코드는 이 강의 폴더의 src/contact.py예요. 화면은 볼 부분만 옮겼어요."))
 d.save("x_contact", o, "구조화 출력은 주문 말고도 많이 써요. 케이크를 찾으러 온다는 손님 메시지에서 이름, 전화번호, 찾으러 오는 때를 뽑아 Contact 클래스로 받았어요. 순서는 order.py와 같아요. 클래스로 모양을 정하고, format으로 넘기고, 검사해요. 이렇게 뽑은 값은 객체라서 바로 데이터베이스에 저장하거나 예약표에 넣을 수 있어요. 다만 전화번호처럼 틀리면 곤란한 값은 원문과 한 번 더 맞춰 봐요. contact.phone이 손님 글에 그대로 들어 있는지 in으로 보면 모델이 숫자를 바꿔 쓴 경우를 잡아요. 하이픈을 빼고 적어도 다르다고 나와요. 앞에 contact.phone을 한 번 더 둔 건 빈 글자 때문이에요. 빈 글자는 어떤 글에도 들어 있다고 나와서, 번호가 비었을 때도 걸러야 해요. 다르다고 나오면 저장하지 않고 손님에게 다시 여쭤요. 2강의 클라우드 API 비교에서 본 것처럼 손님 개인정보를 밖의 서버로 보낼 때는 더 조심해요." + RUNN)
 
 # =====================================================================================================================

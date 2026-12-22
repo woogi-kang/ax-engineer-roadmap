@@ -216,7 +216,7 @@ o.append(c.html())
 o.append(c.mark(1, c.find('"logprobs"'), '"logprobs": true', CH))
 o.append(c.mark(1, c.find('"top_logprobs"'), '"top_logprobs": 5', CH))
 ty = 200 + c.h + 30
-t = Term(96, ty, 700, [("cmd", "uv run top_tokens.py")] + out_rows(O("138-11")), fs=24, title="터미널", sid="candidates")
+t = Term(96, ty, 700, [("cmd", "uv run top_tokens.py")] + out_rows(O("138-11")), fs=24, title="터미널 · top_tokens.py 코드는 README 실습 3", sid="candidates")
 o.append(t.html())
 for k, (tk, pct) in enumerate((("'아'", 28.8), ("'라'", 28.7), ("'카'", 21.5), ("''", 8.2), ("'코'", 4.6))):
     y = ty + 20 + k * 62

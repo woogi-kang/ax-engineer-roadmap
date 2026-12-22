@@ -439,6 +439,7 @@ for k, (sc, code, ttl, col) in enumerate([("f-w2", F_W2, '"w"로 두 번 실행'
     nl = len(runs(sc)[2]["out"])
     o.append(trow(k + 1, tg, ix(2, 0), nl, col))
     o.append(label(96, g["top"] + g["h"] + 20, "한 줄만 남아요. 열 때마다 비워요." if k == 0 else "두 줄이 쌓였어요. 끝에 이어 적어요.", col, k + 1, size=30))
+o.append(label(96, 940, "'a' 쪽은 orders.txt를 지우고 처음부터 실행했어요. 남아 있으면 그 줄 뒤에 더 쌓여요.", GRAY, 2, size=28))
 W("f-modes", o, "같은 코드를 여는 방법만 바꿔서 두 번씩 실행했어요. 왼쪽 'w'는 열 때마다 파일을 비우고 새로 적어서, 두 번 실행해도 한 줄만 남아요. 오른쪽 'a'는 있던 내용 끝에 이어 적어서 두 줄이 쌓였어요. 주문을 차곡차곡 모으려면 'a'예요. 1파트의 사라지는 주문 문제가 여기서 풀려요. 다만 'a'는 적기만 해서, 몇 건인지 세려면 4파트처럼 읽어 와야 해요." + REAL)
 
 o = [sec("f-read")] + head(EB3, "read는 통째로, for는 한 줄씩 읽어요", FILE_C)
@@ -475,6 +476,7 @@ o.append(ibox(3, g, 4, 1, 2, TRY))
 o.append(ibox(3, g, 4, 4, 5, EXC))
 o.append(trow(3, tg, ix(0, 0), 2, EXC))
 o.append(label(1200, tg["top"] + tg["h"] + 20, "빈 글자로 시작해요", EXC, 3, size=26))
+o.append(label(96, 940, "앞에서 만든 orders.txt가 있으면 먼저 지우고 실행해요. 남아 있으면 이 오류가 나지 않아요.", GRAY, 3, size=28))
 W("f-notfound", o, "주문을 아직 한 번도 안 받았다면 orders.txt가 없어요. 없는 파일을 읽으려고 열면 FileNotFoundError가 나고 프로그램이 멈춰요. 파일이 없는 건 처음 실행할 때마다 생기는 정상적인 상황이에요. 그래서 2파트의 try와 except로 받아서, 파일이 없으면 빈 글자로 시작하게 했어요. 3파트와 2파트가 만나는 자리예요. 4파트에서 이 모양을 그대로 JSON 파일에 써요." + REAL)
 
 # =====================================================================================
@@ -558,6 +560,7 @@ o.append(trow(4, tg, ix(1, 0), 1, GR))
 o.append(trow(4, tg, ix(2, 0), 1, GR))
 o.append(p(f"position:absolute;left:1420px;top:{tg['top'] + tg['h'] + 30:.0f}px;font-size:64px;font-weight:900;color:{GR}", "3", COUNT(4)))
 o.append(label(1480, tg["top"] + tg["h"] + 52, "건이 남아 있어요", GR, 4, size=30))
+o.append(label(96, 940, "앞에서 만든 orders.json이 있으면 먼저 지우고 실행해요. 남아 있으면 1건보다 큰 수부터 세요.", GRAY, 4, size=28))
 W("j-cycle", o, "1파트의 사라지는 주문을 JSON 파일로 풀었어요. 세 단계예요. 먼저 orders.json을 읽어요. 처음에는 파일이 없으니 FileNotFoundError를 받아 빈 리스트로 시작해요. 다음으로 새 주문을 append로 더해요. 마지막으로 'w'로 열어 리스트 전체를 다시 적어요. 'w'는 있던 내용을 지우지만, 방금 읽은 주문을 모두 담아 다시 적으니 사라지지 않아요. 세 번 실행하니 1건, 2건, 3건으로 늘었어요. FastAPI 챕터에서 데이터베이스 없이 주문을 저장할 때 이 모양을 써요." + REAL)
 
 # =====================================================================================
@@ -731,6 +734,7 @@ o.append(trow(3, tg, ix(0, 1), 1, EXC))
 o.append(trow(4, tg, ix(1, 0), 1, GR))
 o.append(trow(4, tg, ix(1, 2), 1, GR))
 o.append(label(1190, tg["top"] + tg["h"] + 24, "라떼 0잔만 빼고 받아요. 두 번째 실행은 3건부터 이어서 세요.", GR, 4, size=28, w=634))
+o.append(label(96, 940, "25쪽에서 만든 orders.json을 지우고 시작해요. 남아 있으면 그 건수부터 이어서 세요.", GRAY, 4, size=28))
 W("x-orders", o, "main.py는 store.py의 두 함수를 파이썬 프로그래밍 17강처럼 import해서 써요. add_order에는 타입 힌트를 붙였고, 수량이 1보다 작으면 raise로 막아요. 아래 for는 try로 받아서 라떼 0잔만 빼고 나머지를 계속 받아요. 주문을 받을 때마다 파일을 읽고, 더하고, 다시 적어요. 두 번 실행하면 두 번째는 3건, 4건으로 이어져요. 1파트의 세 문제, 사라지는 주문, 멈추는 프로그램, 모르는 타입이 모두 풀렸어요." + REAL)
 
 o = [sec("x-sum")] + head(EB6, "실제 상황 2: 메뉴별 잔 수 세기와 깨진 파일", GR)

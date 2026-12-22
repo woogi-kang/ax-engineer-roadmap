@@ -150,6 +150,7 @@ o.append(lspot_off(4))
 o.append(c.mark(4, c.find('"role": "user"'), '"user"', Q))
 o.append(c.mark(4, c.find('"role": "assistant"'), '"assistant"', A))
 o.append(c.tag(4, c.find('"role": "assistant"'), "받은 답을 그대로 쌓아요", A))
+o.append(p(f"position:absolute;left:96px;top:{c.top + c.h + 20}px;width:1728px;font-size:28px;color:{GRAY}", "전체 코드는 README 실습 2에 있어요. trim은 4파트에서 만드니, 지금은 messages=history로 둬요."))
 o.append(why("받은 답을 assistant로 쌓아야 다음 요청에 앞의 대화가 같이 가요", 4))
 d.save("talk", o, "chat.py의 talk 함수예요. 한 줄씩 볼게요. 먼저 손님 말을 role user로 history에 붙여요. 그다음 history를 trim으로 줄여서 ollama.chat에 보내요. trim은 4파트에서 봐요. 답이 오면 그 글자를 role assistant로 history에 또 붙여요. history는 함수 밖에서 만든 리스트라서, 파이썬 프로그래밍 9강에서 본 것처럼 함수 안에서 붙인 말이 밖에도 남아요. 그래서 다음 talk를 부를 때 앞의 말이 모두 같이 가요.", part=("p2", "세 역할"))
 

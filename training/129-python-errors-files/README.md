@@ -183,7 +183,7 @@ with open("orders.txt", encoding="utf-8") as f:
 
 ### 6. 없는 파일은 빈 값에서 시작하기
 
-처음 실행할 때는 읽을 파일이 아직 없어요. `except FileNotFoundError:`로 받아서 빈 값으로 시작하면 멈추지 않아요. `orders.txt`로 해 보는 코드는 20쪽에 있고, 아래 8번이 같은 모양이에요.
+처음 실행할 때는 읽을 파일이 아직 없어요. `except FileNotFoundError:`로 받아서 빈 값으로 시작하면 멈추지 않아요. `orders.txt`로 해 보는 코드는 20쪽에 있어요. 앞에서 만든 `orders.txt`가 폴더에 남아 있으니 먼저 지우고 실행해요. 지우지 않으면 오류 없이 글자 수만 나와요. 아래 8번이 같은 모양이에요.
 
 ### 7. JSON 파일에 쓰고 읽기
 
