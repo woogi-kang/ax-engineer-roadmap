@@ -249,9 +249,9 @@ o.append(b3.html())
 o.append(p(f"position:absolute;left:96px;top:{210 + b1.h + 18}px;font-size:26px;font-weight:700;color:{BADC}", "1. 서버가 꺼진 채로 열었어요", fade(1)))
 o.append(p(f"position:absolute;left:1264px;top:{210 + b3.h + 18}px;font-size:26px;font-weight:700;color:{OKC}", "3. 서버를 켜고 다시 시도를 눌렀어요", fade(3)))
 TY = 330
-o.append(f'<div{rise(2)} style="position:absolute;left:700px;top:{TY}px;width:500px;box-sizing:border-box;padding:22px 26px;border-radius:14px;background:#14181F;box-shadow:0 18px 40px rgba(29,35,48,0.18)">'
+o.append(f'<div{rise(2)} style="position:absolute;left:700px;top:{TY}px;width:500px;box-sizing:border-box;padding:22px 18px;border-radius:14px;background:#14181F;box-shadow:0 18px 40px rgba(29,35,48,0.18)">'
          + p(f"font-family:{MONO};font-size:22px;line-height:1.6;color:#8D97AA", "파이썬 서버 터미널")
-         + p(f"font-family:{MONO};font-size:22px;line-height:1.6;color:#F6F5F1", "$ python3 -m http.server 8000")
+         + p(f"font-family:{MONO};font-size:22px;line-height:1.6;color:#F6F5F1", "$ uv run python -m http.server 8000")
          + p(f"font-family:{MONO};font-size:22px;line-height:1.6;color:#8D97AA", "Serving HTTP on :: port 8000") + '</div>')
 o.append(p(f"position:absolute;left:700px;top:{TY + 170}px;width:500px;text-align:center;font-size:26px;font-weight:700;color:{INK}", "2. 터미널에서 서버를 켜요", fade(2)))
 bt = next(x["rect"] for x in dom("retry_down")["button"] if x["text"] == "다시 시도")
@@ -284,7 +284,7 @@ W("rt3", o, "완성한 MenuList에서 화면을 그리는 JSX예요. 네 덩어�
 o = [sec("rt4")] + head(P6, "세 화면은 직접 만들어 봐야 믿을 수 있어요")
 WAYS = [("서버를 꺼요", "파이썬 서버 터미널에서 Ctrl+C", "full_down", "502가 와요. 안내 글이 나와요", BADC, None),
         ("주소를 틀려요", 'fetch("/api/menu.json")', "e404", "404가 와요. res.ok가 막아 줘요", WAIT, None),
-        ("서버가 늦게 답해요", "기다리는 동안 보이는 화면", "full_slow", "불러오는 중이에요가 떠요", TRYC, None)]
+        ("서버가 늦게 답해요", "fetch 위에 3초 기다리는 줄을 넣어요", "full_slow", "불러오는 중이에요가 떠요", TRYC, None)]
 CW_ = 548
 for k, (t, how, shot, res_, c, _) in enumerate(WAYS):
     x = 96 + k * (CW_ + 42)
@@ -298,13 +298,13 @@ for k, (t, how, shot, res_, c, _) in enumerate(WAYS):
         bb = Browser(x, 310, CW_, shot, h_css=168, y0=206)
         o.append(bb.html().replace(f"<div style=\"position:absolute;left:{x}px", "<div" + rise(od) + f" style=\"position:absolute;left:{x}px", 1))
     o.append(p(f"position:absolute;left:{x}px;top:580px;width:{CW_}px;font-size:28px;font-weight:700;line-height:1.4;color:{c}", e(res_), rise(od)))
-o.append(f'<div{rise(4)} style="position:absolute;left:96px;top:700px;width:1728px;box-sizing:border-box;padding:30px 36px;border-radius:16px;background:#FFFFFF;border:2px solid {LINE};display:flex;flex-direction:row;align-items:center;gap:36px">'
+o.append(f'<div{rise(4)} style="position:absolute;left:96px;top:652px;width:1728px;box-sizing:border-box;padding:26px 36px;border-radius:16px;background:#FFFFFF;border:2px solid {LINE};display:flex;flex-direction:row;align-items:center;gap:36px">'
          + p(f"flex:none;font-size:30px;font-weight:900;color:{RC}", "확인 순서")
          + '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px 30px;flex:1">'
-         + "".join(p(f"font-size:26px;line-height:1.4;color:{INK}", f'<b style="color:{RC}">{i}</b>&nbsp; ' + e(t)) for i, t in enumerate(["서버를 끄고 새로고침해요", "안내 글과 다시 시도를 봐요", "서버를 켜고 다시 시도해요", "메뉴가 나오는지 봐요", "주소를 틀려 404를 봐요", "주소를 원래대로 고쳐요"], 1))
+         + "".join(p(f"font-size:26px;line-height:1.4;color:{INK}", f'<b style="color:{RC}">{i}</b>&nbsp; ' + e(t)) for i, t in enumerate(["3초 기다리는 줄을 넣고 새로고침해요", "불러오는 중을 보고 그 줄을 지워요", "서버를 끄고 새로고침해요", "안내 글과 다시 시도를 봐요", "서버를 켜고 다시 시도해요", "메뉴가 나오는지 봐요", "주소를 틀려 404를 봐요", "주소를 원래대로 고쳐요"], 1))
          + '</div></div>')
 o.append(p("position:absolute;left:96px;top:880px;width:1728px;font-size:28px;line-height:1.45;font-weight:700;color:" + INK + ";word-break:keep-all", '서버를 껐는데도 메뉴 카드가 그대로면 fetch에 { cache: "no-cache" }를 붙였는지 봐요. 브라우저가 받아 둔 메뉴를 다시 쓴 거예요', rise(4)))
-W("rt4", o, "직접 만든 로딩과 오류 화면은 한 번씩 눈으로 봐야 해요. 서버를 끄는 건 파이썬 서버를 켠 터미널에서 Ctrl+C만 치면 돼요. 그러면 502가 오고 안내 글이 나와요. 주소를 한 글자 틀리면 404가 와요. res.ok 확인 덕분에 Console에 서버 응답 오류 404가 그대로 찍혀요. 서버가 늦게 답하면 그동안 불러오는 중이에요가 떠요. 아래 순서대로 한 번씩 해 보고, 마지막에는 주소를 원래대로 고쳐 둬요. 느린 서버 화면은 이 덱을 만들 때 요청을 3초 늦게 답하게 해서 찍었어요." + SHOT + CONS)
+W("rt4", o, "직접 만든 로딩과 오류 화면은 한 번씩 눈으로 봐야 해요. 서버를 끄는 건 파이썬 서버를 켠 터미널에서 Ctrl+C만 치면 돼요. 그러면 502가 오고 안내 글이 나와요. 주소를 한 글자 틀리면 404가 와요. res.ok 확인 덕분에 Console에 서버 응답 오류 404가 그대로 찍혀요. 서버가 늦게 답하면 그동안 불러오는 중이에요가 떠요. 내 컴퓨터의 서버는 금방 답해서 그냥 열면 이 글이 눈에 안 보여요. fetch 바로 위에 await new Promise((resolve) => setTimeout(resolve, 3000)); 한 줄을 잠깐 넣고 새로고침해요. 자바스크립트 12강에서 쓴 모양이에요. 다 봤으면 이 줄을 지워요. 아래 순서대로 한 번씩 해 보고, 마지막에는 주소를 원래대로 고쳐 둬요. 느린 서버 화면은 이 덱을 만들 때 요청을 3초 늦게 답하게 해서 찍었어요." + SHOT + CONS)
 
 # =====================================================================================================================
 # wrap up
@@ -330,7 +330,7 @@ CA = [("state 셋", 'const [menus, setMenus] = useState<Menu[]>([]);\nconst [loa
       ("effect 안", "useEffect(() => {\n  async function loadMenus() { … }\n  loadMenus();\n}, []);"),
       ("하지 않기", "try { loadMenus(); } catch …\nuseEffect(async () => { … })")]
 CB = [("함수 안", "try {\n  const res = await fetch(url);\n  if (!res.ok) {\n    throw new Error(`서버 응답 오류: ${res.status}`);\n  }\n  setMenus(await res.json());\n} catch (err) {\n  console.error(err);\n  setError(\"…를 불러오지 못했어요\");\n} finally {\n  setLoading(false);\n}"),
-      ("화면 세 갈래", "{loading && <p>불러오는 중…</p>}\n{error && <p>{error}</p>}\n{!loading && !error && …카드}")]
+      ("안내 글 셋", "{loading && <p>불러오는 중…</p>}\n{error && <p>{error}</p>}\n{!loading && !error && shown.length === 0 &&\n  <p>찾는 메뉴가 없어요</p>}")]
 
 
 def sheet(x, title, color, rows, w=840):
@@ -347,7 +347,7 @@ def sheet(x, title, color, rows, w=840):
 
 o += sheet(96, "state와 effect", APPC if False else BL, CA)
 o += sheet(984, "함수 안과 화면", OKC, CB)
-W("cheatsheet", o, "서버 데이터의 loading과 error를 다룰 때 쓰는 줄을 한 장에 모았어요. 왼쪽 위는 state 셋이고, 그 아래는 effect 안에서 async 함수를 만들어 부르는 모양이에요. 맨 아래는 하지 말아야 할 두 모양이에요. 오른쪽 위는 함수 안의 try, catch, finally와 res.ok 확인이에요. 오른쪽 아래는 loading, error, 카드 세 갈래 화면이에요. 실습하다 모양이 기억나지 않으면 이 장을 열어 봐요.")
+W("cheatsheet", o, "서버 데이터의 loading과 error를 다룰 때 쓰는 줄을 한 장에 모았어요. 왼쪽 위는 state 셋이고, 그 아래는 effect 안에서 async 함수를 만들어 부르는 모양이에요. 맨 아래는 하지 말아야 할 두 모양이에요. 오른쪽 위는 함수 안의 try, catch, finally와 res.ok 확인이에요. 오른쪽 아래는 불러오는 중, 오류, 결과 없음 안내 글 세 갈래예요. 실습하다 모양이 기억나지 않으면 이 장을 열어 봐요.")
 
 # ---------- order and toc ----------
 PARTS = [("Lightbulb", WAIT, "왜 필요한가", "why", "big"), ("Clock", OKC, "loading state", "lo1", "lo3"), ("Lock", TRYC, "try / catch / finally", "tc1", "tc6"),

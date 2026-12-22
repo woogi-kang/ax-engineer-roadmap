@@ -25,7 +25,7 @@
 
 - 13강까지 고친 `~/my-cafe`에서 시작해요. 앞 강의 파일이 없거나 다르면 [시작 파일](./start/)을 받아 `my-cafe` 폴더에 덮어써요. `my-cafe`부터 새로 만든다면 [2강 실습 1~2번](../81-vite-react)을 하고 `npm install tailwindcss @tailwindcss/vite`를 친 다음에 덮어써요. `~/cafe-server/api/menus.json`은 앱 폴더 밖이라 시작 파일에 없어요. 없으면 [13강 실습 1번](../92-react-fetch)으로 만들어요.
 - VS Code에서 `my-cafe` 폴더를 열고 `npm run dev`를 켜 둔 채 `http://localhost:5173`을 봐요.
-- 13강에서 만든 파이썬 서버(`python3 -m http.server 8000`)와 `api/menus.json`, Vite의 `server.proxy`(`/api`를 `http://localhost:8000`으로)가 있어야 해요. 서버를 껐다 켜는 장면이 나와요.
+- 13강에서 만든 파이썬 서버(`uv run python -m http.server 8000`)와 `api/menus.json`, Vite의 `server.proxy`(`/api`를 `http://localhost:8000`으로)가 있어야 해요. 서버를 껐다 켜는 장면이 나와요.
 - 9강의 `useState` `useEffect`, 13강의 `fetch`와 `async`/`await`, 자바스크립트 10강의 `try` `catch` `finally`, 자바스크립트 5강의 `filter`, 자바스크립트 11강의 펼치기를 배운 것으로 써요.
 - 이 챕터는 13강 다음이에요. 13강의 `MenuList`가 `useEffect` 안에서 `loadMenus` 함수를 만들어 부르는 모양에서 시작해요.
 - 파일은 저장할 때 Prettier가 정리해요(큰따옴표와 세미콜론).
@@ -70,11 +70,11 @@ useEffect(() => {
 }, []);
 ```
 
-- `try`는 `await`가 있는 줄을 감싸요. `loadMenus();`를 부르는 곳에 `try`를 두면 함수가 `Promise`만 돌려주고 `try`는 바로 끝나서, 나중에 터진 오류를 받을 `catch`가 없어요.
+- `try`는 `await`가 있는 줄을 감싸요. `async` 함수는 안에서 난 오류를 부른 곳으로 던지지 않아요. 거부된(rejected) `Promise`에 담아 돌려줘요. `loadMenus();`처럼 `await` 없이 부르면 `try`는 그 `Promise`를 기다리지 않고 끝나서 `catch`가 불리지 않아요. 첫 `await`보다 먼저 `throw`해서 `try`가 아직 실행 중일 때도 마찬가지예요.
 - `{ cache: "no-cache" }`는 13강에서 붙인 그대로 둬요. 이 옵션이 없으면 서버를 꺼도 브라우저가 받아 둔 메뉴를 다시 써서 오류 화면이 안 나올 수 있어요. 슬라이드의 `fetch`에는 이 옵션이 없어요.
 - `fetch`는 404나 500도 "답이 왔다"며 끝나요. `res.ok`를 확인해 직접 `throw`해야 `catch`가 받아요.
 - 성공해도 실패해도 `loading`은 꺼야 해서 `finally`에 한 번만 적어요.
-- 화면은 `{loading && ...}`, `{error && ...}`, `{!loading && !error && ...}` 세 갈래로 나눠요.
+- 안내 글은 `{loading && ...}`, `{error && ...}`, `{!loading && !error && shown.length === 0 && ...}` 세 갈래로 나눠요. 메뉴 카드를 그리는 `shown.map`은 그대로 둬요.
 - `useEffect`에 넘기는 함수는 정리 함수만 돌려줄 수 있어서 `async`를 붙이지 않고, 안쪽에 `async function`을 만들어 불러요.
 
 ## 실습
@@ -83,7 +83,7 @@ useEffect(() => {
 
 ```bash
 cd ~/cafe-server
-python3 -m http.server 8000
+uv run python -m http.server 8000
 ```
 
 ```bash
@@ -93,10 +93,49 @@ npm run dev
 
 1. `MenuList.tsx`에 `loading`과 `error` state를 만들어요.
 2. `loadMenus` 안에 `try` `catch` `finally`를 넣고, `await fetch` 다음에 `res.ok`를 확인해요.
-3. JSX에 `{loading && ...}`, `{error && ...}`, `{!loading && !error && shown.length === 0 && ...}`를 더해요.
-4. 파이썬 서버를 `Ctrl+C`로 끄고 페이지를 새로 열어 "메뉴를 불러오지 못했어요"가 뜨는지 봐요.
-5. 서버를 다시 켜고 `tryCount` state를 더한 다시 시도 버튼을 눌러 메뉴가 나오는지 봐요.
-6. 주소를 `/api/menu.json`으로 틀려서 404가 `catch`로 오는지 봐요.
+3. 9강에서 적은 `{shown.length === 0 && (...)}` 덩어리를 아래 세 덩어리로 바꿔요. 옛 덩어리를 남겨 두면 서버가 꺼졌을 때 오류 글과 "찾는 메뉴가 없어요"가 같이 나와요.
+
+   ```tsx
+   {loading && (
+     <p className="mt-6 text-center text-lg text-amber-700">
+       메뉴를 불러오는 중이에요…
+     </p>
+   )}
+   {error && (
+     <p className="mx-auto mt-6 max-w-sm rounded-xl bg-red-50 p-4 text-center font-bold text-red-700">
+       {error}
+     </p>
+   )}
+   {!loading && !error && shown.length === 0 && (
+     <p className="mt-4 text-center text-amber-700">찾는 메뉴가 없어요</p>
+   )}
+   ```
+
+4. 불러오는 중 화면을 눈으로 봐요. 내 컴퓨터의 서버는 금방 답해서 그냥 열면 안내 글이 안 보여요. `try` 안의 `fetch` 줄 바로 위에 3초를 기다리는 줄을 잠깐 넣고 새로고침해요. "메뉴를 불러오는 중이에요…"가 3초 동안 보이면 이 줄을 지워요.
+
+   ```tsx
+   await new Promise((resolve) => setTimeout(resolve, 3000));
+   ```
+
+5. 파이썬 서버를 `Ctrl+C`로 끄고 페이지를 새로 열어 "메뉴를 불러오지 못했어요"가 뜨는지 봐요.
+6. 다시 시도 버튼을 달아요. 서버는 아직 켜지 않아요. `const [tryCount, setTryCount] = useState(0);`을 만들고, `loadMenus`의 `try` 위에 `setLoading(true);`와 `setError(null);`을 적어요. 메뉴를 불러오는 `useEffect`의 대괄호는 `[tryCount]`로 바꿔요. `{error && (...)}` 덩어리는 아래처럼 버튼이 있는 상자로 바꿔요.
+
+   ```tsx
+   {error && (
+     <div className="mx-auto mt-6 max-w-sm rounded-xl bg-red-50 p-4 text-center font-bold text-red-700">
+       <p>{error}</p>
+       <button
+         className="mt-3 rounded-full bg-red-700 px-5 py-2 text-white"
+         onClick={() => setTryCount(tryCount + 1)}
+       >
+         다시 시도
+       </button>
+     </div>
+   )}
+   ```
+
+   페이지를 새로 열어 버튼이 보이면 서버를 다시 켜고 눌러요. 메뉴가 나오면 돼요.
+7. 주소를 `/api/menu.json`으로 틀려서 404가 `catch`로 오는지 봐요. Console에 `Error: 서버 응답 오류: 404`가 나와요. 다 봤으면 주소를 원래대로 고쳐요.
 
 ## 명령어 요약
 
