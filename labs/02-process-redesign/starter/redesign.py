@@ -9,6 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from enum import Enum
+from typing import Iterable
 
 
 class TicketState(str, Enum):
@@ -31,18 +32,27 @@ ALLOWED_TRANSITIONS: dict[TicketState, frozenset[TicketState]] = {
     TicketState.COMPLETED: frozenset(),
 }
 
+# Only tickets rated "low" may take the automatic path. "medium", "high", and unknown tiers
+# have to stop at PENDING_APPROVAL.
+AUTO_GUIDE_RISK_TIERS: frozenset[str] = frozenset({"low"})
+
 VALID_STEP_OWNERS: frozenset[str] = frozenset({"human", "system", "approver"})
 
 
-def is_valid_human_actor(actor: str) -> bool:
-    """Validate that an actor identifier represents an explicit human approver.
+def passes_actor_name_check(actor: str) -> bool:
+    """Reject identifiers that are malformed or obviously automated.
+
+    Passing this check does NOT mean the actor is a human: ``svc-returns``, ``batch-job``,
+    and ``반품봇`` all pass. It only catches an automated account that was added to the
+    approver list by mistake. ``TicketStateMachine`` decides who may approve with
+    ``approver_ids``.
 
     TODO:
     - Require a well-formed non-empty identifier starting with a letter.
     - Reject automated/non-human identifiers: empty, ``system``, ``bot``, ``ai_*``,
       ``*agent*``, ``llm``, ``gpt*``, ``claude*``, ``gemini*``, ``auto*``, ``model*``, etc.
     """
-    raise NotImplementedError("Lab 02 starter TODO: implement is_valid_human_actor()")
+    raise NotImplementedError("Lab 02 starter TODO: implement passes_actor_name_check()")
 
 
 class IllegalStateTransitionError(ValueError):
@@ -50,7 +60,7 @@ class IllegalStateTransitionError(ValueError):
 
 
 class ApprovalBoundaryError(PermissionError):
-    """Raised when a non-human actor attempts an approval/rejection decision."""
+    """Raised when an actor without approval permission attempts an approval/rejection."""
 
 
 @dataclass(frozen=True)
@@ -66,8 +76,18 @@ class TransitionRecord:
 class TicketStateMachine:
     """Explicit state machine with audit trail for AX Desk tickets."""
 
-    def __init__(self, ticket_id: str, initial_state: TicketState = TicketState.RECEIVED) -> None:
+    def __init__(
+        self,
+        ticket_id: str,
+        initial_state: TicketState = TicketState.RECEIVED,
+        *,
+        risk_tier: str = "high",
+        approver_ids: Iterable[str] = (),
+    ) -> None:
+        """Defaults are fail-closed: an unrated ticket is high risk and nobody can approve it."""
         self.ticket_id = ticket_id
+        self._risk_tier = risk_tier
+        self._approver_ids = frozenset(approver_ids)
         self._state = initial_state
         self._audit_log: list[TransitionRecord] = []
 
@@ -85,11 +105,16 @@ class TicketStateMachine:
         TODO:
         1. Check ALLOWED_TRANSITIONS[self._state]; if to_state is not allowed,
            raise IllegalStateTransitionError.
-        2. If to_state in {TicketState.APPROVED, TicketState.REJECTED}:
-           - Reject if not is_valid_human_actor(actor) (raise ApprovalBoundaryError).
+        2. If to_state is TicketState.AUTO_GUIDED and self._risk_tier is not in
+           AUTO_GUIDE_RISK_TIERS, raise IllegalStateTransitionError.
+        3. If to_state in {TicketState.APPROVED, TicketState.REJECTED}:
+           - Reject if actor.strip() is not in self._approver_ids (raise ApprovalBoundaryError).
+           - Reject if not passes_actor_name_check(actor) (raise ApprovalBoundaryError).
            - Reject if not reason.strip() (raise ValueError).
-        3. Update self._state and append a TransitionRecord with UTC ISO timestamp.
-        4. Return the created TransitionRecord.
+           In a real service, take the actor from the authenticated session on the server,
+           never from a value the caller typed in, and look up the approval permission there.
+        4. Update self._state and append a TransitionRecord with UTC ISO timestamp.
+        5. Return the created TransitionRecord.
         """
         raise NotImplementedError("Lab 02 starter TODO: implement TicketStateMachine.transition()")
 

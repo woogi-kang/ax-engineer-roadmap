@@ -23,7 +23,7 @@ Every module shares the same workflow problem and architecture, branching by rol
 | Lab | Version | Directory | Tests | Core Engineering Deliverables |
 | :--- | :--- | :--- | :--- | :--- |
 | 01 | `v0.1` | [`01-discovery/`](./01-discovery/) | 8 tests | 60-ticket profiling, rule baseline, ROI/break-even calculator, Execution Contract validation |
-| 02 | `v0.2` | [`02-process-redesign/`](./02-process-redesign/) | 24 tests | Explicit ticket state machine (blocks illegal transitions & automated HITL actors), AS-IS/TO-BE bottleneck analyzer (with approver active time) |
+| 02 | `v0.2` | [`02-process-redesign/`](./02-process-redesign/) | 24 tests | Explicit ticket state machine (blocks illegal transitions, auto-guiding of tickets that are not low risk, and approvals by actors not on the approver list), AS-IS/TO-BE bottleneck analyzer (with approver active time) |
 | 03 | `v0.3` | [`03-reliable-automation/`](./03-reliable-automation/) | 9 tests | SQLite atomic (`BEGIN IMMEDIATE`) idempotent settlement pipeline, cutoff-delay hold, conflicting duplicate DLQ isolation, source-of-truth reconciliation |
 | 04 | `v0.4` | [`04-llm-engineering-eval/`](./04-llm-engineering-eval/) | 9 tests | Structured output, source-grounding verification, live/offline provider layer (`mock`/`ollama`/`openai`/`anthropic`/`gemini`), Golden/Holdout Release Gate |
 | 05 | `v0.5` | [`05-local-llm-serving/`](./05-local-llm-serving/) | 8 tests | VRAM & KV-cache capacity sizing, concurrency TTFT/TPOT SLA estimator, Build-vs-Buy TCO model |

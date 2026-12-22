@@ -18,7 +18,9 @@
      - `APPROVED -> COMPLETED`
      - `REJECTED -> COMPLETED`
    - `RECEIVED -> COMPLETED`, `AUTO_GUIDED -> APPROVED`, `PENDING_APPROVAL -> COMPLETED`, 종료 상태(`COMPLETED`) 이후 재전이 등 **불법 전이는 `IllegalStateTransitionError`로 즉시 차단**한다.
-   - **HITL 승인 경계**: `PENDING_APPROVAL -> APPROVED | REJECTED` 전이는 자동화 주체(`system`, `ai_bot`, 빈 문자열)가 수행할 수 없으며, 사람 승인자(`actor`)와 사유(`reason`)가 필수다.
+   - **위험 등급 경계**: `TRIAGED -> AUTO_GUIDED`는 `risk_tier="low"`인 건만 통과시킨다. 나머지 등급은 `IllegalStateTransitionError`로 막고 `PENDING_APPROVAL`로만 보낸다. 등급을 넘기지 않은 건은 `high`로 본다.
+   - **HITL 승인 경계**: `PENDING_APPROVAL -> APPROVED | REJECTED` 전이는 `approver_ids`에 등록된 승인자(`actor`)만 수행할 수 있으며 사유(`reason`)가 필수다. 목록을 넘기지 않으면 아무도 승인할 수 없다.
+   - **이름 검사의 한계**: `passes_actor_name_check()`는 `system`, `ai_bot` 같은 자동 계정이 승인자 목록에 잘못 들어갔을 때 거르는 보조 검사다. `svc-returns`, `batch-job`, `반품봇`은 이 검사를 통과하므로 이름만으로 사람이라고 판정하지 않는다. 랩의 `actor`는 호출자가 넘긴 문자열이다. 운영 환경에서는 서버가 로그인 세션에서 사용자를 확인하고 승인 권한을 조회해야 한다.
    - 모든 정상 전이는 불변 감사 로그(`TransitionRecord`)에 `(ticket_id, from_state, to_state, actor, reason, timestamp_utc)`로 남긴다.
 2. **AS-IS vs TO-BE 병목 분석기 (`analyze_process`, `compare_as_is_to_be`)**
    - 각 단계(`ProcessStep`)를 **직접 작업 시간(`active_work_min`)**과 **승인·대기 시간(`wait_min`)**, 수행 주체(`owner`: `human` / `system` / `approver`)로 분리해 집계한다.
@@ -29,7 +31,7 @@
 ## 통과 기준
 
 - `pytest 02-process-redesign/tests` 전체 통과 (8개 테스트)
-- 정상 경로(자동 안내 경로 + 승인/반려 경로) 및 불법 전이·AI 자가 승인 차단 검증
+- 정상 경로(자동 안내 경로 + 승인/반려 경로) 및 불법 전이, 저위험이 아닌 건의 자동 안내, 승인자 목록 밖 계정의 승인 차단 검증
 - AS-IS(40분 경과 / 25분 작업) vs TO-BE(27분 경과 / 10분 작업, 3.6개월 회수, 6개월 ROI 50%) 및 고정 승인 시각 병목 감지 검증
 
 ## 실행 방법

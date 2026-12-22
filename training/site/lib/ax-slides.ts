@@ -315,8 +315,8 @@ export const axSlides: Record<string, AxSlide[]> = {
       steps: [
         { step: "01", title: "RECEIVED → TRIAGED", desc: "모든 요청은 분류 단계를 거쳐야 하고 완료로 바로 갈 수 없어요." },
         { step: "02", title: "AUTO_GUIDED", desc: "오류 비용이 낮은 단순 안내만 자동 경로로 완료해요." },
-        { step: "03", title: "PENDING_APPROVAL", desc: "대리 접수·예외 건은 반드시 사람 승인 대기 상태에서 멈춰요." },
-        { step: "04", title: "APPROVED / REJECTED", desc: "사람 행위자 ID와 사유가 모두 있어야 승인·반려가 기록돼요." },
+        { step: "03", title: "PENDING_APPROVAL", desc: "대리 접수·예외처럼 위험 등급이 low가 아닌 건은 사람 승인 대기에서 멈춰요." },
+        { step: "04", title: "APPROVED / REJECTED", desc: "승인자 목록에 있는 ID와 사유가 모두 있어야 승인·반려가 기록돼요." },
       ],
     },
     {
@@ -336,7 +336,7 @@ export const axSlides: Record<string, AxSlide[]> = {
       title: "재설계를 끝내기 전에 꼭 확인할 3가지",
       items: [
         { badge: "입력", title: "마감 기준과 시간대 고정", desc: "전날 최종 주문의 기준 시각(KST)과 빠졌을 때 동작을 문서로 정해요." },
-        { badge: "권한", title: "승인자·사유 필수 강제", desc: "시스템 계정이 승인 상태를 스스로 통과하지 못하게 코드로 막아요." },
+        { badge: "권한", title: "승인자·사유 필수 강제", desc: "이름으로 사람인지 짐작하지 않아요. 서버가 로그인한 사람의 승인 권한을 확인해요." },
         { badge: "감사", title: "바꿀 수 없는 상태 이동 기록", desc: "누가 언제 어떤 사유로 상태를 바꿨는지 추적할 수 있어야 해요." },
       ],
     },

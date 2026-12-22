@@ -72,7 +72,7 @@ export const lessons: Lesson[] = [
   { slug: "analysis", version: "v0.2", part: 1, adds: "명시적 상태 머신 · 승인 대기 병목 분석", lab: "02-process-redesign", title: "업무 분석과 재설계", summary: "반복 작업과 대기 시간을 구분하고 자동화의 효과를 계산해요.", project: "report",
     quizzes: [{question: "하루에 15분을 절약하고 매달 20일 일해요. 월 점검에 1시간이 들면 매달 몇 시간이 남을까요?", options: ["5시간", "4시간", "6시간"], correct: 1, why: "15분 × 20일은 300분이에요. 매달 점검하는 60분을 빼면 240분, 즉 4시간이 남아요."},
       {question: "담당자 작업을 25분에서 10분으로 줄였는데, 팀장은 매일 9시 40분에만 승인해요. 업무가 끝나는 시각을 당기려면 무엇부터 바꿀까요?", options: ["승인 일정이나 임계치를 승인자와 다시 정한다", "집계 스크립트를 더 빠르게 고친다", "보고서 양식을 더 짧게 만든다"], correct: 0, why: "9시 40분 고정 승인에서는 작업 시간이 줄어도 경과 시간이 40분 그대로예요. 병목인 승인 대기를 고쳐야 완료 시각이 당겨져요."},
-      {question: "PENDING_APPROVAL 건을 ai_bot이 사유를 적어 APPROVED로 바꾸려 해요. 어떻게 될까요?", options: ["사유가 있으니 승인된다", "COMPLETED로 바로 넘어간다", "ApprovalBoundaryError로 막힌다"], correct: 2, why: "APPROVED와 REJECTED 전이는 system, ai_bot이 할 수 없어요. 사유가 있어도 사람이 아닌 주체의 승인은 막아요."},
+      {question: "승인자 목록에는 manager-kim만 있어요. 서비스 계정 svc-returns가 사유를 적어 PENDING_APPROVAL 건을 APPROVED로 바꾸려 해요. 어떻게 될까요?", options: ["사유가 있으니 승인된다", "이름에 bot이나 system이 없으니 승인된다", "ApprovalBoundaryError로 막힌다"], correct: 2, why: "승인자 목록에 없는 계정은 이름과 사유가 어떻든 막아요. svc-returns는 이름 검사를 통과해서, 이름만 봤다면 승인됐을 거예요."},
       {question: "원본 파일 양식이 매주 바뀌어 월 점검이 300분이 됐고 maintenance_erases_savings 경고가 떴어요. 어디부터 고칠까요?", options: ["승인 대기 시간을 줄인다", "원본 파일 양식부터 표준화한다", "집계 스크립트를 다시 짠다"], correct: 1, why: "점검 300분이 절감 300분을 모두 지워서 순절감이 0분이 됐어요. 코드를 고치기 전에 원본 양식부터 맞춰야 점검 시간이 줄어요."},
     ] },
   { slug: "automation", version: "v0.3", part: 1, adds: "멱등 정산 파이프라인 · DLQ · 원장 대조", lab: "03-reliable-automation", title: "업무 자동화", summary: "스케줄과 웹훅이 늦거나 두 번 와도 파이썬과 SQLite로 보고서를 한 번만 발행해요.", project: "report",

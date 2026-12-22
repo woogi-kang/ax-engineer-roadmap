@@ -23,7 +23,7 @@
 | 강 | 버전 | 디렉터리 | 테스트 | 핵심 엔지니어링 산출물 |
 | :--- | :--- | :--- | :--- | :--- |
 | 01 | `v0.1` | [`01-discovery/`](./01-discovery/) | 8 tests | 60건 티켓 프로파일링, Rule Baseline, ROI/손익분기점, Execution Contract 검증 |
-| 02 | `v0.2` | [`02-process-redesign/`](./02-process-redesign/) | 24 tests | 명시적 티켓 상태 머신(불법 전이·비인간 승인자 차단), AS-IS/TO-BE 병목 분석기(승인자 작업 시간 포함) |
+| 02 | `v0.2` | [`02-process-redesign/`](./02-process-redesign/) | 24 tests | 명시적 티켓 상태 머신(불법 전이, 저위험이 아닌 건의 자동 안내, 승인자 목록 밖 승인 차단), AS-IS/TO-BE 병목 분석기(승인자 작업 시간 포함) |
 | 03 | `v0.3` | [`03-reliable-automation/`](./03-reliable-automation/) | 9 tests | SQLite 원자적(`BEGIN IMMEDIATE`) 멱등 정산 파이프라인, 마감 지연 보류, 충돌 중복 DLQ 격리, 원본 대조 |
 | 04 | `v0.4` | [`04-llm-engineering-eval/`](./04-llm-engineering-eval/) | 9 tests | 구조화 출력, 원문 근거 검증, 실시간·오프라인 프로바이더(`mock`/`ollama`/`openai`/`anthropic`/`gemini`), Golden/Holdout Release Gate |
 | 05 | `v0.5` | [`05-local-llm-serving/`](./05-local-llm-serving/) | 8 tests | VRAM·KV Cache 용량 산정, 동시성 TTFT/TPOT SLA 추정, Build-vs-Buy TCO |

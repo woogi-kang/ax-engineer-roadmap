@@ -3,18 +3,31 @@
 from __future__ import annotations
 
 from redesign import (
+    ApprovalBoundaryError,
+    IllegalStateTransitionError,
     ProcessStep,
     TicketState,
     TicketStateMachine,
     compare_as_is_to_be,
+    passes_actor_name_check,
 )
 
 
 def main() -> None:
     print("=== AX Desk v0.2 · Ticket State Machine Audit Demo ===")
-    sm = TicketStateMachine("T016")
+    sm = TicketStateMachine("T016", risk_tier="high", approver_ids={"ops-manager-kim"})
     sm.transition(TicketState.TRIAGED, actor="system", reason="mixed_intent_detected")
+    try:
+        sm.transition(TicketState.AUTO_GUIDED, actor="system", reason="sent_return_guide")
+    except IllegalStateTransitionError as exc:
+        print(f"  blocked: {exc}")
     sm.transition(TicketState.PENDING_APPROVAL, actor="system", reason="proxy_return_request")
+    for actor in ("ai_bot", "svc-returns", "batch-job", "반품봇"):
+        name_check = "pass" if passes_actor_name_check(actor) else "fail"
+        try:
+            sm.transition(TicketState.APPROVED, actor=actor, reason="order_verified")
+        except ApprovalBoundaryError:
+            print(f"  blocked: {actor} (name check: {name_check}, not in approver_ids)")
     sm.transition(TicketState.APPROVED, actor="ops-manager-kim", reason="verified_order_and_customer")
     sm.transition(TicketState.COMPLETED, actor="system", reason="return_ticket_issued")
     for rec in sm.audit_log:

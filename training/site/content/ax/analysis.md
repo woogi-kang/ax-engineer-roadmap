@@ -22,13 +22,13 @@
 
 ## 2. 아키텍처와 트레이드오프: 명시적 상태 머신 + HITL 승인 경계
 
-AX Desk `v0.2`는 모든 티켓과 보고서 흐름을 **유한 상태 머신**(Finite State Machine, 정해진 상태와 허용된 이동만 있는 모델)으로 모델링해요. 허용되지 않은 상태 전이와 사람이 아닌 주체(`system`, `ai_bot`)의 승인은 코드 레벨에서 바로 막아요. 승인과 반려를 사람만 하도록 두는 이 경계를 HITL(Human-in-the-Loop, 사람이 판단 단계에 들어가는 방식)이라고 불러요.
+AX Desk `v0.2`는 모든 티켓과 보고서 흐름을 **유한 상태 머신**(Finite State Machine, 정해진 상태와 허용된 이동만 있는 모델)으로 모델링해요. 코드는 세 가지를 막아요. 허용되지 않은 상태 이동, 위험 등급(`risk_tier`)이 `low`가 아닌 건의 자동 안내, 승인자 목록(`approver_ids`)에 없는 계정의 승인과 반려예요. 등급을 적지 않은 건은 `high`로 봐요. 승인과 반려를 사람만 하도록 두는 이 경계를 HITL(Human-in-the-Loop, 사람이 판단 단계에 들어가는 방식)이라고 불러요.
 
 ```mermaid
 stateDiagram-v2
     [*] --> RECEIVED
     RECEIVED --> TRIAGED: 분류 완료
-    TRIAGED --> AUTO_GUIDED: 단순 절차 안내
+    TRIAGED --> AUTO_GUIDED: 단순 절차 안내 (위험 등급 low)
     TRIAGED --> PENDING_APPROVAL: 대리 접수 · 예외
     AUTO_GUIDED --> COMPLETED: 안내 발송
     PENDING_APPROVAL --> APPROVED: 사람 승인 (사유 필수)
@@ -37,6 +37,22 @@ stateDiagram-v2
     REJECTED --> COMPLETED
     COMPLETED --> [*]
 ```
+
+### 이름만 보고 사람인지 정하면 뚫려요
+
+봇의 승인을 막으려고 하면 이름에 `system`, `bot`, `gpt`가 있는지 보는 검사부터 떠올라요. 아래 표는 승인자 목록에 `ops-manager-kim`만 넣고, 여러 계정으로 대리 반품 문의 `T016`을 승인해 본 결과예요. 막힌 계정은 모두 `ApprovalBoundaryError`를 받았어요.
+
+| 승인을 시도한 계정 | 이름 검사 | 승인자 목록 | 결과 |
+| :--- | :--- | :--- | :--- |
+| `ai_bot` | 걸림 | 없음 | 막힘 |
+| `svc-returns` (반품 처리 서비스 계정) | **통과** | 없음 | 막힘 |
+| `batch-job` (예약 작업) | **통과** | 없음 | 막힘 |
+| `반품봇` | **통과** | 없음 | 막힘 |
+| `ops-manager-kim` | 통과 | 있음 | 승인됨 |
+
+이름 검사만 있었다면 `svc-returns`, `batch-job`, `반품봇`이 반품을 승인했을 거예요. 새 계정은 계속 생기니 막을 이름을 미리 다 적어 둘 수 없어요. 그래서 랩은 승인해도 되는 사람을 적어 두고 목록에 없으면 모두 막아요. 이름 검사는 승인자 목록에 자동 계정을 잘못 넣은 실수를 거르는 데만 써요.
+
+이 랩을 실제 서비스에 그대로 옮기면 안 돼요. `actor`는 부르는 쪽이 넘긴 글자라서, 누구든 `ops-manager-kim`이라고 적으면 통과해요. 실제 서비스에서는 서버가 로그인 정보로 누구인지 확인하고, 그 사람에게 승인 권한이 있는지 권한 표에서 찾아요. 호출한 쪽이 적어 낸 이름을 믿으면 생기는 문제는 「[시스템 통합: 인증·권한·시크릿](/ax/integration/)」에서, 검토자와 승인한 버전을 기록하는 법은 「[워크플로우 설계](/ax/workflow/)」에서 봐요.
 
 ### 프로세스 개선 방식별 트레이드오프
 
@@ -55,8 +71,9 @@ stateDiagram-v2
 | 검증 항목 | 프로덕션 규칙 | 위반 시 동작 |
 | :--- | :--- | :--- |
 | **허용 전이 테이블** | `RECEIVED -> TRIAGED`, `TRIAGED -> AUTO_GUIDED \| PENDING_APPROVAL`, `PENDING_APPROVAL -> APPROVED \| REJECTED`, `AUTO_GUIDED \| APPROVED \| REJECTED -> COMPLETED` | `IllegalStateTransitionError` 발생, 상태 불변 |
+| **자동 안내 조건** | `risk_tier`가 `low`인 건만 `AUTO_GUIDED`로 이동. 나머지는 `PENDING_APPROVAL`로만 이동 | `IllegalStateTransitionError` 발생, 상태 불변 |
 | **종료 상태 불변성** | `COMPLETED` 이후 어떤 상태로도 재전이 불가 | `IllegalStateTransitionError` 발생 |
-| **HITL 승인 경계** | `APPROVED`, `REJECTED` 전이는 `system`, `ai_bot`, 빈 문자열 불가 | `ApprovalBoundaryError` 발생 |
+| **HITL 승인 경계** | `APPROVED`, `REJECTED` 전이는 `approver_ids`에 있는 계정만 가능. `system`, `ai_bot` 같은 이름은 목록에 있어도 불가 | `ApprovalBoundaryError` 발생 |
 | **승인·반려 사유 필수** | `APPROVED`, `REJECTED` 시 비어 있지 않은 `reason` 필수 | `ValueError` 발생 |
 | **감사 로그(`audit_log`)** | 모든 정상 전이에 `(ticket_id, from_state, to_state, actor, reason, timestamp_utc)` 기록 | 사후 감사 및 책임 추적 가능 |
 
@@ -104,8 +121,8 @@ stateDiagram-v2
 
 ### 구현 과제 (`labs/02-process-redesign/starter/redesign.py`)
 
-- `TicketStateMachine.transition()`: 허용 전이 테이블 검증, `RECEIVED -> COMPLETED` 및 `AUTO_GUIDED -> APPROVED` 등 불법 전이 차단, `COMPLETED` 재전이 차단, 불변 `audit_log` 기록
-- HITL 경계 검증: `ai_bot`/`system`의 승인·반려 시도를 `ApprovalBoundaryError`로 차단하고 빈 사유 거부
+- `TicketStateMachine.transition()`: 허용 전이 테이블 검증, `RECEIVED -> COMPLETED` 및 `AUTO_GUIDED -> APPROVED` 등 불법 전이 차단, `risk_tier`가 `low`가 아닌 건의 `AUTO_GUIDED` 이동 차단, `COMPLETED` 재전이 차단, 불변 `audit_log` 기록
+- HITL 경계 검증: `approver_ids`에 없는 계정(`svc-returns`, `batch-job` 등)의 승인·반려 시도를 `ApprovalBoundaryError`로 차단하고 빈 사유 거부. 이름 검사 `passes_actor_name_check()`는 목록에 잘못 들어간 `ai_bot`, `system`을 거르는 보조 검사로만 사용
 - `analyze_process()` & `compare_as_is_to_be()`: 경과 시간·작업 시간·승인 대기 분리 집계, 고정 승인 병목(`approval_wait_dominates`) 및 유지보수 잠식(`maintenance_erases_savings`) 자동 감지
 
 ### 실행 및 검증 명령어
