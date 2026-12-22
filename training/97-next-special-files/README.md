@@ -23,6 +23,7 @@
 ## 시작하기 전에
 
 - 2강에서 만든 `~/next-cafe`(create-next-app 16.5.1, 추천 설정)와 3강의 페이지(`/`, `/menu`, `/menu/[id]`, `/about`), `/about/map`, `data/menus.ts`, 메뉴 줄(`nav`)이 든 `app/layout.tsx`를 그대로 써요. 상세 페이지는 3강에서 없는 번호를 `if`로 "없는 메뉴예요" 한 줄로 막아 둔 모양이에요. VS Code에서 `next-cafe` 폴더를 열고 `npm run dev`를 켜 둔 채 `http://localhost:3000`을 봐요.
+- 앞 강의 파일이 없거나 다르면 [시작 파일](./start/)을 받아 `next-cafe` 폴더에 덮어써요. `next-cafe` 폴더부터 없으면 2강의 `npx create-next-app@latest next-cafe`(추천 기본값)를 먼저 해요.
 - 자바스크립트 12강의 `Promise`와 `setTimeout`, 자바스크립트 10강의 `throw`, React 6강의 `export default`, React 7강의 `children`, React 14강의 `loading`과 `error` state를 배운 것으로 써요.
 - 이 덱은 Next.js 16.5.1, React 19.3.1, Node.js 26.14.0에서 실제로 실행해서 만들었어요.
 
@@ -59,10 +60,10 @@ app/
   page.tsx            /
   menu/
     error.tsx         /menu와 /menu/3의 오류
-    loading.tsx       /menu를 기다리는 동안
+    loading.tsx       /menu와 그 아래 주소를 기다리는 동안
     page.tsx          /menu
     [id]/
-      loading.tsx     /menu/3을 기다리는 동안
+      loading.tsx     /menu/3을 기다리는 동안(안내 글을 바꿀 때)
       not-found.tsx   notFound()를 불렀을 때
       page.tsx        /menu/3
 ```
@@ -93,7 +94,15 @@ export default function Loading() {
 }
 ```
 
-`serverOn`을 `false`로 바꾸고 `app/menu/error.tsx`를 만들어요. 첫 줄의 `"use client"`를 빼면 `must be a Client Component` 오류가 나요.
+위 폴더의 `loading.tsx`가 아래 주소까지 맡아요. 이 파일 하나로 3강에서 남은 상세 페이지의 `1 Issue`도 사라져요([Next.js 공식 문서](https://nextjs.org/docs/app/api-reference/file-conventions/loading), 2026-12-23 확인). 상세 페이지의 안내 글을 바꾸고 싶으면 `app/menu/[id]/loading.tsx`를 따로 둬요. 가까운 파일이 먼저 쓰여요.
+
+```tsx
+export default function Loading() {
+  return <p className="p-10 text-xl text-amber-700">메뉴를 찾는 중이에요…</p>;
+}
+```
+
+`serverOn`을 `false`로 바꾸고 `app/menu/error.tsx`를 만들어요. 첫 줄의 `"use client"`를 빼면 `must be a Client Component` 오류가 나요. 버튼이 없어도 똑같이 나요.
 
 ```tsx
 "use client";
@@ -173,6 +182,21 @@ export default function NotFound() {
 
 마지막으로 `app/not-found.tsx`를 만들어 `localhost:3000/nothing` 같은 없는 주소의 안내도 바꿔요.
 
+```tsx
+import Link from "next/link";
+
+export default function NotFound() {
+  return (
+    <main className="p-10">
+      <p className="text-xl font-bold text-amber-900">없는 주소예요.</p>
+      <Link href="/" className="mt-4 inline-block text-amber-800 underline">
+        홈으로
+      </Link>
+    </main>
+  );
+}
+```
+
 두 주소 모두 없다는 안내가 뜨지만 서버가 보내는 상태 번호는 달라요. 개발 서버를 켜 둔 채 다른 터미널에서 물어봐요.
 
 ```bash
@@ -199,6 +223,8 @@ curl -s -o /dev/null -w "%{http_code}\n" http://localhost:3000/nothing
 | `notFound()` | `next/navigation`에서 가져와 가장 가까운 not-found.tsx를 보여요 |
 
 ## 문제 해결
+
+오류 창의 버전 옆에 `(stale)`이 보이면 더 새 버전의 Next.js가 나왔다는 표시예요. 수업은 그대로 해도 돼요.
 
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |

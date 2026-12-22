@@ -13,6 +13,7 @@
      "cmd": "find app -maxdepth 3 -name \"*.tsx\" | sort",
      "cwd": "~/next-cafe",
      "out": [
+      "app/about/map/page.tsx",
       "app/about/page.tsx",
       "app/layout.tsx",
       "app/menu/[id]/page.tsx",
@@ -24,8 +25,8 @@
      "cmd": "grep -n \"children\" app/layout.tsx",
      "cwd": "~/next-cafe",
      "out": [
-      "12:export default function RootLayout({ children }: { children: React.ReactNode }) {",
-      "20:        {children}"
+      "21:export default function RootLayout({ children }: LayoutProps<\"/\">) {",
+      "33:        {children}"
      ]
     }
    ]
@@ -49,7 +50,7 @@
      "cmd": "curl -s -o /dev/null -w \"status=%{http_code} time=%{time_total}s\\n\" http://localhost:3000/menu",
      "cwd": "~/next-cafe",
      "out": [
-      "status=200 time=2.048s"
+      "status=200 time=2.014731s"
      ]
     }
    ]
