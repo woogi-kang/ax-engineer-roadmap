@@ -244,7 +244,7 @@ o.append(side(c, 3, c.find("def get_price") + 2, "1강과 같은 함수", DESC))
 o.append(c.mark(4, c.find("mcp.run()"), "mcp.run()", SRV))
 o.append(side(c, 4, c.find("mcp.run()") - 1, "stdio로 열고 기다려요", SRV))
 o.append(why("도구를 서버로 빼 두면 어느 호스트든 이 파일을 그대로 켜서 써요", 5))
-d.save("server_code", o, "src/server.py예요. MCPServer로 cafe라는 서버를 하나 만들어요. 함수 위의 @mcp.tool()처럼 @로 시작하는 줄을 데코레이터라고 해요. 지금은 아래 함수를 이 서버의 도구로 등록한다는 표시로 읽으면 돼요. 함수는 1강의 get_price와 같아요. 1강처럼 함수 이름, 타입 힌트, docstring이 도구 설명이 돼요. mcp.run()은 아무것도 안 적으면 stdio로 열려서 요청을 기다려요. 그래서 이 파일을 혼자 켜면 아무것도 안 찍고 멈춰 있는 게 정상이에요. Ctrl+C로 꺼요.", part=("p4", "열 줄짜리 서버"))
+d.save("server_code", o, "src/server.py예요. MCPServer로 cafe라는 서버를 하나 만들어요. 함수 위의 @mcp.tool()처럼 @로 시작하는 줄을 데코레이터라고 해요. 지금은 아래 함수를 이 서버의 도구로 등록한다는 표시로 읽으면 돼요. 함수는 1강의 get_price와 같아요. 1강처럼 함수 이름, 타입 힌트, docstring이 도구 설명이 돼요. mcp.run()은 아무것도 안 적으면 stdio로 열려서 요청을 기다려요. 그래서 이 파일을 혼자 켜면 아무것도 안 찍고 멈춰 있는 게 정상이에요. 끌 때는 Ctrl+D로 입력을 닫아요. Windows는 Ctrl+Z를 누르고 Enter예요. 글자를 기다리는 중이라 Ctrl+C는 한 번으로 안 꺼질 수 있어요.", part=("p4", "열 줄짜리 서버"))
 
 CL = src("client.py")
 o = d.page("client_code", "4. 열 줄짜리 서버", "Client로 서버를 켜고 도구 목록을 받아 불러요")
@@ -380,7 +380,7 @@ d.save("print", o, "서버 도구 안에 확인용 print 한 줄을 넣고 clien
 # part 6: 2026-07-28판
 # =====================================================================================================================
 NOCAPS = '''echo '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_price","arguments":{"menu":"라떼"},"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28"}}}' | uv run server.py'''
-o = d.page("no_caps", "6. 2026-07-28판", "요청마다 봉투가 다 있어야 서버가 받아 줘요")
+o = d.page("no_caps", "6. 2026-07-28판", "판 번호와 할 수 있는 일은 꼭 있어야 서버가 받아 줘요")
 rows = [("cmd", NOCAPS)] + out_rows(O("154-03"))
 t = Term(96, 200, 1728, rows, fs=25, lh=1.9, title="터미널", sid="no_caps")
 o.append(t.html())
@@ -389,10 +389,11 @@ i = t.find("missing")
 o.append(t.box(2, i, "missing the required envelope key(s)", lt(ERR)))
 o.append(t.mark(3, t.find("clientCapabilities", 0 if "clientCapabilities" in t.rows[i][1] else 0), "clientCapabilities", SET))
 ky = 200 + t.h + 40
-keys = [("protocolVersion", "명세 판 번호", "2026-07-28"), ("clientInfo", "클라이언트 이름과 판", '{"name": "mcp", ...}'), ("clientCapabilities", "클라이언트가 할 수 있는 일", "{}")]
-rr = [[f'<span style="font-family:{MONO};color:{SET};font-weight:700">{e(k_)}</span>', e(v_), f'<span style="font-family:{MONO}">{e(x_)}</span>'] for k_, v_, x_ in keys]
-o.append(table(96, ky, 1728, [("_meta 봉투의 열쇠", 600), ("뜻", 600), ("우리 클라이언트가 보낸 값", 528)], rr, fs=32, rowh=104, attrs=rise(4)))
-d.save("no_caps", o, "서버에 직접 한 줄을 넣어 봤어요. 판 번호만 넣고 clientCapabilities를 빼서 보냈더니 오류가 왔어요. 봉투에 꼭 있어야 하는 열쇠가 빠졌다는 뜻이에요. 2026-07-28판의 요청에는 아래 표의 세 가지가 늘 붙어요. 판 번호, 클라이언트 이름, 클라이언트가 할 수 있는 일이에요. 우리 클라이언트는 할 수 있는 일이 없어서 빈 중괄호를 보냈는데, 빈 것이라도 칸은 있어야 해요. 직접 JSON을 쓰지 말고 SDK의 Client를 쓰면 이런 칸을 알아서 채워요. -32602는 JSON-RPC에서 인자가 잘못됐다는 오류 번호예요." + RUNM, part=("p6", "2026-07-28판"))
+keys = [("protocolVersion", "명세 판 번호", "2026-07-28", "옛 방식 요청으로 읽어요"), ("clientInfo", "클라이언트 이름과 판", '{"name": "mcp", ...}', "받아 줘요. 넣기를 권해요"),
+        ("clientCapabilities", "클라이언트가 할 수 있는 일", "{}", "위의 오류가 와요")]
+rr = [[f'<span style="font-family:{MONO};color:{SET};font-weight:700">{e(k_)}</span>', e(v_), f'<span style="font-family:{MONO}">{e(x_)}</span>', e(w_)] for k_, v_, x_, w_ in keys]
+o.append(table(96, ky, 1728, [("_meta 봉투의 열쇠", 430), ("뜻", 450), ("우리가 보낸 값", 428), ("빠지면", 420)], rr, fs=30, rowh=104, attrs=rise(4)))
+d.save("no_caps", o, "서버에 직접 한 줄을 넣어 봤어요. 판 번호만 넣고 clientCapabilities를 빼서 보냈더니 오류가 왔어요. 봉투에 꼭 있어야 하는 열쇠가 빠졌다는 뜻이에요. SDK의 Client는 아래 표의 세 가지를 요청마다 붙여요. 맨 오른쪽 칸은 server.py에 하나씩 빼고 보내 본 결과예요. 판 번호가 없으면 서버가 옛 방식 요청으로 읽어요. 다음 장에서 봐요. 클라이언트 이름은 없어도 받아 주지만, 누가 보냈는지 알 수 있게 명세가 넣기를 권해요. 할 수 있는 일은 없으면 오류예요. 우리 클라이언트는 할 수 있는 일이 없어서 빈 중괄호를 보냈는데, 빈 것이라도 칸은 있어야 해요. 직접 JSON을 쓰지 말고 SDK의 Client를 쓰면 이런 칸을 알아서 채워요. -32602는 JSON-RPC에서 인자가 잘못됐다는 오류 번호예요." + RUNM, part=("p6", "2026-07-28판"))
 
 OLD1 = '''echo '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}' | uv run server.py'''
 o = d.page("old_way", "6. 2026-07-28판", "봉투가 없으면 옛 방식으로 읽고 연결 절차부터 하래요")
@@ -462,7 +463,7 @@ d.save("x_company", o, "회사에 이미 주문 시스템이 있다고 해 봐�
 # wrap
 # =====================================================================================================================
 d.trouble([["ModuleNotFoundError: No module named 'mcp.server.fastmcp'", "SDK 1.x 예제를 따라 했어요", "from mcp.server.mcpserver import MCPServer"],
-           ["uv run server.py가 아무것도 안 하고 멈춰 있어요", "stdio 서버는 입력을 기다려요", "정상이에요. 클라이언트가 켜고 꺼요. Ctrl+C"],
+           ["uv run server.py가 아무것도 안 하고 멈춰 있어요", "stdio 서버는 입력을 기다려요", "정상이에요. 클라이언트가 켜고 꺼요. 직접 켰으면 Ctrl+D"],
            ["params._meta is missing the required envelope key(s)", "요청에 봉투 값이 빠졌어요", "직접 쓰지 말고 SDK의 Client를 써요"],
            ["Received request before initialization was complete", "_meta 없는 옛 방식 요청이에요", "initialize부터 하거나 Client를 써요"],
            ["Failed to parse JSONRPC message from server", "서버에서 print()로 stdout에 썼어요", "print(..., file=sys.stderr)"]],
