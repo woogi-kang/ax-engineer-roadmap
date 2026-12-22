@@ -230,6 +230,42 @@ P1 기준의 ‘20개’는 사례 수만 세지 않아요. 출처가 충돌하�
 4. 같은 함수의 `add_audit_log()` 호출에서 `detail`에 담기는 값을 확인해요. P2의 “수정과 거절 이유가 다음 평가에 반영된다”와 “승인 기록만으로 누가 무엇을 허용했는지 재구성할 수 있다”를 채우려면 무엇이 더 필요한지 적어요. 이유를 받으려면 `capstone/app/main.py`의 `ReportDecisionPayload`도 바꿔야 해요. 보고서가 어느 문서 버전으로 만들어졌는지 남길 위치도 함께 정해요. 권한이 없어 막힌 승인 시도까지 남기려면 어디에 기록할지도 적어요. 지금은 로그를 남기기 전에 `PermissionError`로 끝나요.
 5. `capstone/tests/test_workbench.py`에서 `test_report_generation_hitl_approval_and_hwpx_download`와 `test_rbac_blocks_unauthorized_audit_logs_and_restricted_reports`를 읽어요. 3·4번을 고치면 영향받을 단언(assert)을 골라 적어요. 역할을 `X-AX-Role` 헤더로 받는다는 점은 증거 문서의 미확인 목록에 “운영 인증(SSO/OIDC) 미연동”으로 옮겨요.
 
+<details>
+<summary>풀이 확인하기</summary>
+
+2026-12-23에 돌린 결과예요. 저장소가 바뀌면 숫자가 달라질 수 있으니 여러분이 돌린 값을 적어요.
+
+**1. 요약 줄**
+
+`33 passed`가 나와요. 뒤에 붙는 경고 수와 시간은 컴퓨터마다 달라요.
+
+**2. 네 값이 들어갈 칸**
+
+`public_api_mode`는 ‘수행 환경’에 적어요. 나머지 셋은 처음 돌린 값이면 ‘최초 평가 결과’, 고친 뒤 다시 돌린 값이면 ‘재평가 결과’에 적어요. 질문을 “시방서 지체상금률 리스크 검토”로 보내면 로그에 이렇게 남아요.
+
+| 역할 | `public_api_mode` | `excluded_superseded` | `excluded_by_acl` | `high_findings` |
+| :--- | :--- | :--- | :--- | :--- |
+| `staff` | `replay` | 2 | 3 | 0 |
+| `legal` | `replay` | 2 | 0 | 1 |
+
+`legal`로 사업자 번호 `314-86-54320`까지 넣어 보고서를 만들면 `high_findings`가 2로 늘어요. 그래서 증거 문서에는 질문과 입력값도 함께 적어요.
+
+**3. `decide_report()`가 확인하는 것**
+
+보고서가 있는지(404), 승인할 수 있는 역할인지(403), 결정 값이 `APPROVED`나 `REJECTED`인지(400)를 차례로 봐요. 이미 결정한 보고서를 막는 검사는 없어요. `exec`로 승인한 보고서에 `legal`로 반려를 보내면 200이 오고 상태가 `REJECTED`로 바뀌어요.
+
+검사는 `status_label = …` 줄 앞에 넣어요. 그 아래부터 HWPX 파일을 새로 만드니 더 늦으면 파일이 먼저 바뀌어요. `report["status"]`가 `DRAFT`가 아니면 `ValueError`를 내게 하면 두 번째 결정은 400으로 막혀요.
+
+**4. `detail`에 더 필요한 것**
+
+지금은 승인자 이름과 파일 경로뿐이에요. 결정한 이유, 바뀌기 전 상태, 근거로 쓴 문서와 버전이 더 있어야 누가 무엇을 보고 허용했는지 다시 짤 수 있어요. 이유는 `ReportDecisionPayload`에 `reason`을 더하고 `decide_report()`까지 넘겨요. 문서 버전은 초안을 만들 때 정해지니 `REPORT_DRAFT_CREATED` 로그의 `detail`에 남겨요. 막힌 승인 시도는 `PermissionError`를 내기 바로 앞에서 `add_audit_log()`를 부르면 남아요.
+
+**5. 영향을 받을 단언**
+
+3번 검사만 넣으면 기존 시험은 모두 통과해요. 같은 보고서를 두 번 결정하는 시험이 없어서예요. 새 시험을 하나 더해요. 4번의 `reason`을 꼭 적는 칸으로 만들면 `test_report_generation_hitl_approval_and_hwpx_download`가 실패해요. 요청에 이유가 없어 403보다 먼저 422가 오니 `assert denied.status_code == 403`에서 멈춰요. 그 아래 승인 요청에도 이유를 넣어야 해요. `test_rbac_blocks_unauthorized_audit_logs_and_restricted_reports`는 결정 요청을 보내지 않아 그대로 통과해요.
+
+</details>
+
 ---
 
 ## 공식 문서

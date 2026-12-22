@@ -237,6 +237,39 @@ flowchart TD
 3. `capstone/app/skill_bridge.py`의 `get_hwpx_tool()`을 읽어요. 스킬을 찾는 경로가 세 가지예요(`AX_SKILLS_DIR`, 설치된 패키지, 저장소 안 폴더). `skills/ax_kr_skills/__init__.py`에는 `__version__`이 있어요. 캡스톤이 실제로 어느 경로와 어느 버전을 불러왔는지 남기는 곳이 있는지 찾아요. 없다면 표준화와 확장의 중단 신호(어느 업무가 어떤 버전을 쓰는지 알 수 없음)와 연결해, 기록을 넣을 위치를 적어요.
 4. 고칠 위치를 정했다면 `capstone/tests/test_workbench.py`와 `skills/tests/test_kr_public_api.py`의 테스트 이름을 읽고 영향을 받을 테스트를 골라 적어요.
 
+<details>
+<summary>풀이 확인하기</summary>
+
+2026-12-23에 저장소 코드를 읽고 돌려 본 답이에요. 그 뒤 코드가 바뀌었다면 다를 수 있어요.
+
+**1. 단계마다 고치는 파일**
+
+| 단계 | 파일 | 허브 쪽 기존 파일을 고치나요 |
+| :--- | :--- | :--- |
+| 1. 모듈 추가 | `connectors/`에 새 파일(예: `kr_dart.py`) | 아니요. 새 파일만 생겨요 |
+| 2. 검색 함수 둘 구현 | 1번에서 만든 파일 | 아니요 |
+| 3. 등록과 시험 | `connectors/registry.py`, `skills/tests/` | 네. `registry.py`를 고쳐요 |
+
+3단계가 병목이 생길 자리예요. 커넥터를 하나 더할 때마다 허브 팀이 `registry.py` 변경을 검토해야 해요.
+
+**2. `register_connector()`**
+
+스포크 팀은 `register_connector()`를 써요. 자기 코드에서 부르면 되니 허브 파일은 그대로예요. 이 함수를 확인하는 시험은 지금 없어요. 같은 `connector_id`를 다시 등록하면 경고 없이 먼저 있던 커넥터를 덮어쓴다는 점도 알아 둬요.
+
+시험은 `skills/tests/test_kr_public_api.py`의 `test_list_connectors_contains_phase1_apis` 아래에 넣어요. 가짜 커넥터를 등록해 `get_connector()`로 꺼내 보고, 이미 있는 이름으로 등록하면 어떻게 할지도 정해서 확인해요. 등록한 커넥터는 시험이 끝날 때 빼야 다른 시험에 남지 않아요.
+
+**3. 어느 버전을 불러왔는지**
+
+남기는 곳이 없어요. `get_hwpx_tool()`은 불러온 모듈만 돌려주고, `capstone/app/`에는 `__version__`을 읽는 코드가 없어요. 그래서 중단 신호가 떠도 이 업무가 어느 버전을 쓰는지 답할 수 없어요.
+
+기록은 세 갈래가 모듈을 돌려주기 직전에 남겨요. 설치된 패키지로 불러왔다면 `ax_kr_skills.__version__`을 적어요. 나머지 두 갈래는 폴더에서 바로 읽어서 패키지 버전을 알 수 없으니 파일 경로와 저장소 커밋을 적어요. 요청마다 불리는 함수라 서버를 켤 때 한 번만 남기거나, 보고서를 만들 때 감사 로그의 `detail`에 넣어요.
+
+**4. 영향을 받을 시험**
+
+`registry.py`를 고치면 `test_list_connectors_contains_phase1_apis`부터 봐요. `skill_bridge.py`는 범위가 넓어요. `get_hwpx_tool()`이 실패하게 바꿔 돌리니 `test_workbench.py`의 시험 13개 중 10개가 실패했어요. 서버를 켤 때 샘플 문서를 만드는 코드도 이 함수를 불러서예요. 함수 이름을 직접 부르는 시험만 고르면 네 개라 나머지 여섯 개를 놓쳐요.
+
+</details>
+
 ---
 
 ## 공식 문서

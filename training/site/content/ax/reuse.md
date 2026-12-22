@@ -250,6 +250,40 @@ E03은 분류 지침을 고치지 않아도 검토로 가요. 경로 검사가 �
 3. `labs/07-agents-and-mcp/solution/agent_loop.py`의 `HandoffSummary`를 읽어요. 필드는 `verified_facts`, `open_questions`, `actions_taken`, `stop_reason` 네 개예요. 이 강의의 공통 필드 다섯 개와 비교해 빠진 것을 적어요. 교환용 확장 필드를 이 클래스에 넣을지, 따로 둘지 정하고 이유를 적어요. 클래스를 고친다면 `labs/07-agents-and-mcp/tests/test_agent_mcp.py`에서 영향받을 테스트를 골라요. `test_agent_produces_structured_handoff_for_ambiguous_o17_black_shirts`가 첫 후보예요.
 4. P5 프로젝트가 재사용 레퍼런스로 드는 `skills/hwpx-kit/SKILL.md`와 `capstone/README.md`를 읽어요. 같은 스킬을 CLI(터미널에서 치는 명령)와 라이브러리 두 방식으로 쓰는 구조를 찾아요. 이 구조를 반품과 교환이 같이 쓰는 채점 흐름에 옮긴다면 무엇을 공통으로 두고 무엇을 업무별 설정으로 남길지 적어요.
 
+<details>
+<summary>풀이 확인하기</summary>
+
+네 문항 모두 2026-12-23에 저장소 코드를 읽고 고쳐 돌려 본 답이에요.
+
+**1. `evaluate.py`에서 반품에 묶인 곳**
+
+| 곳 | 결정 | 이유 |
+| :--- | :--- | :--- |
+| 맨 위 문서 문자열 | 인자로 받거나 교환용으로 따로 | “반품 문의”라는 말이 `--help`에 그대로 나와요 |
+| `route()`의 경로 이름과 전송 범위 값 | 그대로 | Tier 1의 E03처럼 업무 종류와 상관없이 같은 뜻이에요 |
+| 정답 검사 `{"안내", "검토"}` | 그대로 | 교환 문의도 두 갈래로 나눠요 |
+| `REVIEW_MINUTES`, `CORRECTION_MINUTES` | 인자로 | 교환 문의로 다시 재야 하는 값이에요 |
+
+시간을 인자로 받으려면 네 군데를 함께 고쳐요. `main()`에 `--review-minutes`와 `--correction-minutes`를 더하고, `evaluate()`가 두 값을 받게 바꿔요. 상수를 쓰는 두 줄(`minutes = …`와 “전부 수동 검토 시”를 출력하는 줄)은 받은 값으로 계산하게 하고, `evaluate()`를 부르는 줄에서 두 값을 넘겨요. 기본값을 3과 6으로 두면 반품 결과는 한 글자도 바뀌지 않아요. 고친 뒤에는 이것부터 확인해요.
+
+**2. `run_eval()`과 비교**
+
+`run_eval()`이 덜 고쳐요. 부르는 쪽에서 값만 다르게 넘기면 되고 파일은 그대로예요. `evaluate.py`는 상수를 고치면 반품 결과까지 바뀌고, 복사하면 같은 코드가 두 벌이 돼요.
+
+`ReleaseGate`의 기본값은 이렇게 나눌 수 있어요. 형식 준수율(`min_schema_compliance`)과 근거 확인율(`min_evidence_grounding`)은 업무와 상관없는 품질 기준이라 같이 써요. 자동 안내 비율(`min_auto_coverage`)과 대체 경로 비율(`max_fallback_rate`)은 문의 구성에 따라 달라지니 업무마다 정해요. 오안내 허용 건수(`max_false_auto_guide`)는 0에서 같이 시작해도, 올릴지는 그 업무의 책임자가 정해요.
+
+**3. `HandoffSummary`에 없는 것**
+
+공통 필드 다섯 개 가운데 문의 번호와 고객이 원하는 조치가 없어요. `verified_facts`는 확인한 사실, `open_questions`는 남은 질문, `stop_reason`은 멈춘 이유예요. `actions_taken`은 공통 필드에 없던 칸이에요.
+
+바꿀 옵션과 재고 확인 결과는 따로 두는 쪽을 권해요. 이 클래스에 넣으면 반품 인계 메모에도 늘 빈칸이 생겨요. 빠진 공통 필드 두 개를 기본값 없이 넣어 보면 `HandoffSummary`를 만드는 줄에서 `TypeError`가 나고, 시험 9개 중 인계를 확인하는 5개가 실패해요. 첫 후보로 고른 시험도 그중 하나예요. 그 줄에서 새 값을 넘기게 고쳐야 다시 통과해요.
+
+**4. 두 방식으로 쓰는 구조**
+
+`skills/hwpx-kit/scripts/hwpx_tool.py` 하나를 두 곳에서 써요. 터미널에서는 `parse`, `create`, `fill` 명령으로 부르고, 캡스톤은 `get_hwpx_tool()`로 같은 파일을 불러와 함수를 써요. 채점 흐름에 옮기면 CSV를 읽고, 정답과 비교하고, 건수와 시간을 세는 함수가 공통이에요. 파일 이름, 기준점, 시간 값, 안내 문구는 업무별 설정으로 남겨요.
+
+</details>
+
 ---
 
 ## 공식 문서
