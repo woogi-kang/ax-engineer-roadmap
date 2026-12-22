@@ -698,7 +698,7 @@ export const axSlides: Record<string, AxSlide[]> = {
       title: "승인형 자동화에서 중복·꼬임이 생기는 4가지 원인",
       items: [
         { badge: "01", title: "응답 유실 후 재클릭", desc: "서버는 B-71을 만들었는데 응답만 끊겨, 다시 요청하면 B-72가 중복으로 생겨요." },
-        { badge: "02", title: "승인 도중 요청 변경", desc: "담당자가 보던 내용과 다른 수정본이 이전 승인으로 그대로 실행돼요." },
+        { badge: "02", title: "승인 도중 요청 변경", desc: "담당자가 버전 1을 보는 동안 고객이 버전 2로 바꾸면, 본 적 없는 요청이 승인돼요." },
         { badge: "03", title: "부분 실패 방치", desc: "반품 접수는 됐는데 환불·알림이 실패해 반쪽 상태로 남아요." },
         { badge: "04", title: "메모리에만 둔 상태", desc: "승인을 기다리는 동안 서버가 재시작되면 진행 중이던 워크플로우가 사라져요." },
       ],
@@ -710,8 +710,8 @@ export const axSlides: Record<string, AxSlide[]> = {
       steps: [
         { step: "01", title: "멱등 키(K1) 먼저 조회", desc: "이미 처리된 K1이면 새 접수를 만들지 않고 기존 결과(B-71)를 돌려줘요." },
         { step: "02", title: "승인 체크포인트 저장", desc: "고위험 작업은 SQLite/DB에 PENDING_APPROVAL로 저장하고 멈춰요." },
-        { step: "03", title: "낙관적 버전 검증", desc: "요청을 고치면 request_version을 올려 기존 승인을 무효로 하고 다시 승인받아요." },
-        { step: "04", title: "커밋 + 보상 트랜잭션", desc: "뒤 단계가 실패하면 COMPENSATION_REQUIRED를 거쳐 안전하게 보상 처리해요." },
+        { step: "03", title: "낙관적 버전 검증", desc: "담당자가 본 버전과 승인한 버전을 지금 버전과 견줘요. 다르면 거절하고 다시 승인받아요." },
+        { step: "04", title: "커밋 + 보상 또는 조회", desc: "뒤 단계가 거절되면 보상하고, 응답이 끊기면 IN_PROGRESS에 두고 결과부터 조회해요." },
       ],
     },
     {
@@ -732,8 +732,31 @@ export const axSlides: Record<string, AxSlide[]> = {
         tone: "neutral",
         points: [
           "서버가 실제 업무 처리를 커밋할 때 발급",
-          "응답이 유실돼도 K1 조회로 B-71을 되찾을 수 있음",
+          "응답이 유실되면 주문 시스템에 K1을 조회해 B-71을 되찾음",
           "고객·담당자에게 전달되는 최종 업무 결과 ID",
+        ],
+      },
+    },
+    {
+      kind: "compare",
+      kicker: "실패 나누기",
+      title: "거절과 응답 끊김은 다음 행동이 달라요",
+      left: {
+        title: "거절 (안 된 것이 확실함)",
+        tone: "accent",
+        points: [
+          "예: 결제 시스템이 해지된 계좌라며 환불을 거절",
+          "COMPENSATION_REQUIRED로 기록하고 B-71을 취소",
+          "두 워커가 불러도 보상 함수는 한 번만 실행",
+        ],
+      },
+      right: {
+        title: "응답 끊김 (됐는지 모름)",
+        tone: "warn",
+        points: [
+          "예: 환불을 요청했는데 시간 초과",
+          "보상하지 않고 IN_PROGRESS에 둔 채 상대 시스템을 조회",
+          "조회 결과를 recover_in_progress_action에 알려 상태를 옮김",
         ],
       },
     },
@@ -742,9 +765,9 @@ export const axSlides: Record<string, AxSlide[]> = {
       kicker: "신뢰성 기준",
       title: "재시도해도 결과는 정확히 한 번(Exactly-Once Effect)",
       stats: [
-        { value: "1건", label: "K1 중복 재시도로 생긴 건수", note: "replayed=True로 기존 B-71 반환" },
-        { value: "v+1", label: "수정 시 버전 무효화", note: "구버전 승인 실행 원천 차단" },
-        { value: "Saga", label: "부분 실패 보상 완료", note: "COMPENSATION_REQUIRED → COMPENSATED" },
+        { value: "1건", label: "K1을 다시 보내도 남는 접수", note: "엔진에 저장된 B-71을 replayed=True로 반환" },
+        { value: "v+1", label: "수정할 때마다 오르는 버전", note: "본 버전이나 승인한 버전이 지금과 다르면 거절" },
+        { value: "Saga", label: "부분 실패 보상 완료", note: "COMPENSATION_REQUIRED를 거쳐 COMPENSATED" },
       ],
       takeaway: "승인 대기가 몇 시간에서 며칠 걸리는 업무일수록 상태 영속화(DB에 남기기)와 버전 잠금이 꼭 필요해요.",
     },

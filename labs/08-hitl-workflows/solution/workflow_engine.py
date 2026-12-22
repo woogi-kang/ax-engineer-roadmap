@@ -21,6 +21,7 @@ STATE_REJECTED = "REJECTED"
 STATE_IN_PROGRESS = "IN_PROGRESS"
 STATE_COMPLETED = "COMPLETED"
 STATE_COMPENSATION_REQUIRED = "COMPENSATION_REQUIRED"
+STATE_COMPENSATING = "COMPENSATING"
 STATE_COMPENSATED = "COMPENSATED"
 
 
@@ -49,6 +50,13 @@ class ApprovalDecision:
 
 class ApprovalBoundaryError(PermissionError):
     """Raised when an actor without approval permission attempts an approval/rejection."""
+
+
+class DownstreamRejectedError(RuntimeError):
+    """Raised by a downstream function only when the other system clearly answered "no".
+
+    Any other exception (timeout, dropped connection, unexpected error) means the outcome is unknown.
+    """
 
 
 def _utc_now() -> str:
@@ -242,8 +250,10 @@ class DurableWorkflowEngine:
         *,
         decision: str,
         reviewer_id: str,
+        expected_version: int,
         reason: str = "",
     ) -> ApprovalDecision:
+        """Record a decision on ``expected_version``, the version the reviewer actually saw."""
         if decision not in {"approve", "reject"}:
             raise ValueError(f"decision must be 'approve' or 'reject', got {decision!r}")
         if not reviewer_id.strip():
@@ -262,18 +272,23 @@ class DurableWorkflowEngine:
             raise ValueError(
                 f"Cannot record decision for {action_key} in state {row['state']}"
             )
+        if row["request_version"] != expected_version:
+            raise ValueError(
+                f"Stale view of {action_key}: reviewer saw version {expected_version}, "
+                f"current version is {row['request_version']}"
+            )
 
         now = _utc_now()
         next_state = STATE_APPROVED if decision == "approve" else STATE_REJECTED
-        approved_version = row["request_version"] if decision == "approve" else 0
+        approved_version = expected_version if decision == "approve" else 0
         error_msg = None if decision == "approve" else (reason or "rejected_by_reviewer")
 
         with self._transaction() as conn:
-            conn.execute(
+            cur = conn.execute(
                 """
                 UPDATE workflows
                 SET state = ?, approved_version = ?, error = ?, updated_at = ?
-                WHERE action_key = ? AND state = ?
+                WHERE action_key = ? AND state = ? AND request_version = ?
                 """,
                 (
                     next_state,
@@ -282,8 +297,11 @@ class DurableWorkflowEngine:
                     now,
                     action_key,
                     STATE_PENDING_APPROVAL,
+                    expected_version,
                 ),
             )
+            if cur.rowcount != 1:
+                raise RuntimeError(f"Concurrent decision or edit detected for {action_key}")
             conn.execute(
                 """
                 INSERT INTO approval_events (
@@ -321,22 +339,33 @@ class DurableWorkflowEngine:
         row = self._fetch_row(action_key)
         if row is None:
             raise KeyError(f"Unknown action_key: {action_key}")
-        if row["state"] in {STATE_IN_PROGRESS, STATE_COMPLETED, STATE_COMPENSATED}:
-            raise ValueError(f"Cannot modify payload in terminal/active state {row['state']}")
+        # Once execution starts (or the request is rejected), a new request needs a new action_key.
+        if row["state"] not in {STATE_PENDING_APPROVAL, STATE_APPROVED}:
+            raise ValueError(f"Cannot modify payload of {action_key} in state {row['state']}")
 
         new_version = int(row["request_version"]) + 1
         payload_json = json.dumps(new_payload, ensure_ascii=False, sort_keys=True)
         now = _utc_now()
 
         with self._transaction() as conn:
-            conn.execute(
+            cur = conn.execute(
                 """
                 UPDATE workflows
                 SET payload_json = ?, request_version = ?, state = ?, updated_at = ?
-                WHERE action_key = ?
+                WHERE action_key = ? AND state = ? AND request_version = ?
                 """,
-                (payload_json, new_version, STATE_PENDING_APPROVAL, now, action_key),
+                (
+                    payload_json,
+                    new_version,
+                    STATE_PENDING_APPROVAL,
+                    now,
+                    action_key,
+                    row["state"],
+                    row["request_version"],
+                ),
             )
+            if cur.rowcount != 1:
+                raise RuntimeError(f"Concurrent transition detected for {action_key}")
             self._record_state(conn, action_key, STATE_PENDING_APPROVAL)
 
         return new_version
@@ -384,9 +413,17 @@ class DurableWorkflowEngine:
                 SET state = ?, updated_at = ?
                 WHERE action_key = ?
                   AND state = ?
-                  AND approved_version = request_version
+                  AND approved_version = ?
+                  AND request_version = ?
                 """,
-                (STATE_IN_PROGRESS, now, action_key, STATE_APPROVED),
+                (
+                    STATE_IN_PROGRESS,
+                    now,
+                    action_key,
+                    STATE_APPROVED,
+                    row["approved_version"],
+                    row["request_version"],
+                ),
             )
             if cur.rowcount != 1:
                 raise RuntimeError(f"Concurrent or stale transition detected for {action_key}")
@@ -403,12 +440,15 @@ class DurableWorkflowEngine:
                 (receipt_id, _utc_now(), action_key),
             )
 
-        # Step 2: Optional downstream notification / refund step
+        # Step 2: Optional downstream notification / refund step.
+        # Only a clear rejection leads to compensation. For any other error the refund may have
+        # gone through, so stay IN_PROGRESS until someone looks up the result and calls
+        # recover_in_progress_action().
         if self._notify_or_refund_fn is not None:
             try:
                 self._notify_or_refund_fn(receipt_id, ticket_id, payload)
-            except Exception as exc:  # noqa: BLE001 - intentional partial-failure capture
-                err_msg = f"downstream_failed: {exc}"
+            except DownstreamRejectedError as exc:
+                err_msg = f"downstream_rejected: {exc}"
                 with self._transaction() as conn:
                     conn.execute(
                         """
@@ -424,6 +464,15 @@ class DurableWorkflowEngine:
                 failed_row = self._fetch_row(action_key)
                 assert failed_row is not None
                 return self._row_to_result(failed_row, replayed=False)
+            except Exception as exc:  # noqa: BLE001 - the outcome is unknown, not failed
+                with self._transaction() as conn:
+                    conn.execute(
+                        "UPDATE workflows SET error = ?, updated_at = ? WHERE action_key = ?",
+                        (f"outcome_unknown: {exc}", _utc_now(), action_key),
+                    )
+                unknown_row = self._fetch_row(action_key)
+                assert unknown_row is not None
+                return self._row_to_result(unknown_row, replayed=False)
 
         # Step 3: Mark COMPLETED durably
         with self._transaction() as conn:
@@ -456,7 +505,9 @@ class DurableWorkflowEngine:
         reason: str = "crash_recovery",
         auto_compensate: bool = True,
     ) -> ActionResult:
-        """Reconcile an action stuck in ``IN_PROGRESS`` after a worker crash.
+        """Reconcile an action stuck in ``IN_PROGRESS`` after a crash or a lost reply.
+
+        Call this only after looking up the result in the downstream system.
 
         - If ``downstream_succeeded=True``: commits ``external_ref`` (or persisted ``receipt_id``)
           and transitions ``IN_PROGRESS -> COMPLETED``.
@@ -465,6 +516,8 @@ class DurableWorkflowEngine:
           ``COMPENSATED`` when ``auto_compensate=True``).
         - If ``downstream_succeeded=False`` and no receipt exists: transitions safely back
           ``IN_PROGRESS -> APPROVED`` so the action can be retried via ``resume_action()``.
+        - An action stuck in ``COMPENSATING`` goes back to ``COMPENSATION_REQUIRED``. The
+          compensation then runs again, so ``compensate_fn`` must be idempotent per receipt.
         """
         row = self._fetch_row(action_key)
         if row is None:
@@ -473,10 +526,13 @@ class DurableWorkflowEngine:
         if row["state"] in {STATE_COMPLETED, STATE_COMPENSATED}:
             return self._row_to_result(row, replayed=True)
 
-        if row["state"] != STATE_IN_PROGRESS:
+        stuck_state = row["state"]
+        if stuck_state not in {STATE_IN_PROGRESS, STATE_COMPENSATING}:
             raise ValueError(
-                f"Cannot recover {action_key} in state {row['state']}; expected {STATE_IN_PROGRESS}"
+                f"Cannot recover {action_key} in state {stuck_state}; expected {STATE_IN_PROGRESS}"
             )
+        if stuck_state == STATE_COMPENSATING and downstream_succeeded:
+            raise ValueError(f"{action_key} is already being compensated")
 
         resolved_receipt = (external_ref or row["receipt_id"] or "").strip() or None
         now = _utc_now()
@@ -516,7 +572,7 @@ class DurableWorkflowEngine:
                         reason,
                         now,
                         action_key,
-                        STATE_IN_PROGRESS,
+                        stuck_state,
                     ),
                 )
                 if cur.rowcount != 1:
@@ -560,6 +616,16 @@ class DurableWorkflowEngine:
         receipt_id = row["receipt_id"]
         if not receipt_id:
             raise ValueError(f"No receipt_id recorded for {action_key}")
+
+        # Same guard as resume_action(): only one caller wins the right to run the compensation
+        with self._transaction() as conn:
+            cur = conn.execute(
+                "UPDATE workflows SET state = ?, updated_at = ? WHERE action_key = ? AND state = ?",
+                (STATE_COMPENSATING, _utc_now(), action_key, STATE_COMPENSATION_REQUIRED),
+            )
+            if cur.rowcount != 1:
+                raise RuntimeError(f"Concurrent compensation detected for {action_key}")
+            self._record_state(conn, action_key, STATE_COMPENSATING)
 
         comp_id = self._compensate_fn(receipt_id, row["ticket_id"], row["error"] or "")
         with self._transaction() as conn:
