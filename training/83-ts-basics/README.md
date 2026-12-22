@@ -32,7 +32,7 @@
 | --- | --- | --- |
 | 들어가기 | 1~2 | 표지, 순서 |
 | 1 · 왜 TypeScript인가 | 3~6 | 오류 없이 틀린 값이 나오는 JS, `if` 안의 오타가 밤에 터지는 장면, 같은 코드를 `main.ts`에 적으면 생기는 빨간 줄, 큰 그림 |
-| 2 · 검사하고 실행하기 | 7~10 | `~/ts-basics`에 설치, `npx tsc --noEmit`으로 검사, `node main.ts`는 검사 없이 실행, 타입을 지운 `main.js` |
+| 2 · 검사하고 실행하기 | 7~10 | `~/ts-basics`에 설치, `npx tsc --noEmit main.ts`로 검사, `node main.ts`는 검사 없이 실행, 타입을 지운 `main.js` |
 | 3 · 값, 배열, 객체에 타입 | 11~14 | `: string` `: number` `: boolean`, 값을 넣으면 알아내는 타입, `number[]`, 객체 모양 |
 | 4 · type과 interface | 15~18 | `type Menu`, 없어도 되는 키 `?`, 고를 값 `"S" \| "M" \| "L"`, `interface`와 비교 |
 | 5 · 함수에 타입 | 19~22 | 매개변수와 돌려줄 값, 빠진 인자와 기본값, `filter` `map` `reduce`의 매개변수, JS와 비교표 |
@@ -206,6 +206,7 @@ console.log(`합계 ${cartTotal(cart)}원`);
 | `npx tsc --noEmit main.ts` | 파일을 검사만 하기 (JS 파일은 안 만들어요) |
 | `npx tsc main.ts` | 타입을 지운 `main.js` 만들기 |
 | `node main.ts` | 타입을 지우고 실행 (검사는 안 해요, Node.js 22.18 이상) |
+| `npx tsc -b` | React 프로젝트의 타입을 검사만 하기 |
 | `npm run build` | React 프로젝트에서 검사한 뒤 빌드 (오류가 있으면 멈춰요) |
 | `let price: number = 5000;` | 변수에 타입 적기 |
 | `const prices: number[] = [];` | 숫자만 담는 배열 |
@@ -220,7 +221,8 @@ console.log(`합계 ${cartTotal(cart)}원`);
 | --- | --- | --- |
 | `node main.ts`가 오류를 내요 | Node.js가 22.18보다 낮아요 | `node -v`를 보고 1강의 nvm으로 수업 버전(26)으로 바꿔요 |
 | `npx tsc`가 TypeScript를 못 찾아요 | 그 폴더에 설치하지 않았어요 | `cd ~/ts-basics` 뒤 `npm install -D typescript` |
-| 빨간 줄이 있는데 실행은 돼요 | `node`와 `npm run dev`는 검사를 안 해요 | 빨간 줄부터 고치고 `npx tsc --noEmit`으로 확인해요 |
+| 빨간 줄이 있는데 실행은 돼요 | `node`와 `npm run dev`는 검사를 안 해요 | 빨간 줄부터 고치고 다시 검사해요. `~/ts-basics`에서는 `npx tsc --noEmit main.ts`, `my-cafe` 같은 React 프로젝트에서는 `npx tsc -b`예요 |
+| `my-cafe`에서 `npx tsc --noEmit`은 조용한데 `npm run build`는 오류를 내요 | React 프로젝트 맨 위의 `tsconfig.json`에는 검사할 파일이 적혀 있지 않아요. 그래서 이 명령은 아무 파일도 검사하지 않고 끝나요 | `npx tsc -b`나 `npm run build`로 검사해요 |
 | `Parameter 'price' implicitly has an 'any' type.` | 매개변수에 타입을 안 적었어요 | `price: number`처럼 적어요 |
 | `Type 'string' is not assignable to type 'number'.` | 숫자 자리에 글자를 넣었어요 | 넣는 값이나 적은 타입 중 틀린 쪽을 고쳐요 |
 | `Property 'prcie' does not exist on type ...` | 없는 키 이름(오타)이에요 | `Did you mean` 뒤의 이름으로 고쳐요 |

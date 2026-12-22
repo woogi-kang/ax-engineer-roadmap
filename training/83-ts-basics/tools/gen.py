@@ -1154,7 +1154,7 @@ CA = [("설치", "npm install -D typescript"), ("검사", "npx tsc --noEmit main
 CB = [("객체 모양", "type Menu = { name: string };"), ("없어도 됨", "memo?: string;"), ("고르기", 'type Size = "S" | "M" | "L";'), ("interface", "interface Menu { name: string }"), ("매개변수", "function f(qty: number) { }"), ("돌려줄 값", "function f(): string { }"), ("기본값", "function f(qty = 1) { }")]
 o += sheet(96, "검사와 실행", TSB, CA)
 o += sheet(984, "타입 적기", TYC, CB)
-W("cheatsheet", o, "한 장 요약이에요. 왼쪽은 설치, 검사, 실행 명령과 값에 타입 적기예요. 검사는 npx tsc --noEmit, 실행은 node main.ts로 따로 해요. React 프로젝트에서는 npm run build가 검사까지 해요. 오른쪽은 객체 모양, 없어도 되는 키, 고를 값, interface, 함수 매개변수와 돌려줄 값이에요. 복습할 때 이 장만 띄워 놓고 main.ts에 하나씩 쳐 봐요.")
+W("cheatsheet", o, "한 장 요약이에요. 왼쪽은 설치, 검사, 실행 명령과 값에 타입 적기예요. 검사는 npx tsc --noEmit main.ts, 실행은 node main.ts로 따로 해요. React 프로젝트에서는 npx tsc -b로 검사하고, npm run build도 검사부터 해요. 오른쪽은 객체 모양, 없어도 되는 키, 고를 값, interface, 함수 매개변수와 돌려줄 값이에요. 복습할 때 이 장만 띄워 놓고 main.ts에 하나씩 쳐 봐요.")
 
 # ---------- order and toc ----------
 PARTS = [("Warning", RED, "왜 TypeScript인가", "why-js", "big"), ("Play", TSB, "검사하고 실행하기", "setup", "emit"),

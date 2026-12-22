@@ -598,16 +598,17 @@ o = [sec("nvm-install")] + head(P2, "nvm을 설치하고 터미널을 새로 열
 
 
 def cmdcard(x, y, w, label, cmd, color, attrs="", fs=26):
+    cmds = [cmd] if isinstance(cmd, str) else cmd
     return (f'<div{attrs} style="position:absolute;left:{x}px;top:{y}px;width:{w}px;box-sizing:border-box;border-radius:14px;background:#FFFFFF;border:3px solid {color};padding:18px 24px">'
             + p(f"font-size:22px;font-weight:700;color:{color}", label)
-            + p(f"margin-top:8px;font-family:{MONO};font-size:{fs}px;line-height:1.45;color:{INK};word-break:break-all", e(cmd)) + '</div>')
+            + "".join(p(f"margin-top:8px;font-family:{MONO};font-size:{fs}px;line-height:1.45;color:{INK};word-break:break-all", e(c)) for c in cmds) + '</div>')
 
 
 o.append(p(f"position:absolute;left:96px;top:206px;font-size:34px;font-weight:900;color:{INK}", "Mac", rise(1)))
-o.append(cmdcard(96, 262, 860, "1. 터미널에 붙여 넣기 (nvm 공식 설치 명령)", CURL, NVM, rise(1)))
-o.append(p(f"position:absolute;left:96px;top:420px;width:860px;font-size:26px;line-height:1.5;color:{INK};word-break:keep-all", "2. 설치가 ~/.zshrc 맨 아래에 nvm을 불러오는 줄을 더해요. 터미널을 닫고 새로 열어요.", rise(2)))
+o.append(cmdcard(96, 262, 860, "1. 터미널에 두 줄 치기 (둘째 줄이 nvm 공식 설치 명령)", ["touch ~/.zshrc", CURL], NVM, rise(1)))
+o.append(p(f"position:absolute;left:96px;top:470px;width:860px;font-size:26px;line-height:1.5;color:{INK};word-break:keep-all", "2. 설치가 ~/.zshrc 맨 아래에 nvm을 불러오는 줄을 더해요. 터미널을 닫고 새로 열어요.", rise(2)))
 ZR = ["export NVM_DIR=\"$HOME/.nvm\"", "[ -s \"$NVM_DIR/nvm.sh\" ] && \\. \"$NVM_DIR/nvm.sh\"  # This loads nvm", "[ -s \"$NVM_DIR/bash_completion\" ] && \\. \"$NVM_DIR/bash_completion\"  # This loads nvm bash_completion"]
-sh = Sh(96, 540, 860, [(H, "nvm -v", out("nvmv"))], fs=26, attrs=rise(3), prompt=H)
+sh = Sh(96, 590, 860, [(H, "nvm -v", out("nvmv"))], fs=26, attrs=rise(3), prompt=H)
 o.append(sh.html())
 o.append(tag(96, sh.top + sh.h + 36, "3. 버전 번호가 나오면 끝", NVM, 3, 26, lead=False))
 o.append(f'<div{rise(4)} style="position:absolute;left:1060px;top:200px;width:4px;height:740px;background:{LINE}"></div>')
@@ -617,7 +618,7 @@ o.append(cmdcard(1120, 330, 704, "1. 자바스크립트 1강에서 깐 Node 먼�
 o.append(cmdcard(1120, 480, 704, "2. nvm-windows 설치", "winget install -e --id CoreyButler.NVMforWindows", NVM, rise(5), 22))
 o.append(p(f"position:absolute;left:1120px;top:640px;width:704px;font-size:26px;line-height:1.5;color:{INK};word-break:keep-all", "3. Git Bash를 닫고 관리자 권한으로 다시 열어요. nvm use가 Node 위치를 바꾸려면 관리자 권한이 필요해요.", rise(6)))
 o.append(whybox("Node를 지우고 다시 깔지 않고, 버전 여러 개를 나란히 둘 수 있어요."))
-W("nvm-install", o, "nvm을 설치해요. Mac은 nvm 공식 설치 명령을 터미널에 붙여 넣어요. curl이 설치 스크립트를 받아 bash로 실행하는 한 줄이에요. 설치는 홈 폴더에 .nvm 폴더를 만들고, 터미널이 켜질 때 읽는 ~/.zshrc 맨 아래에 nvm을 불러오는 세 줄을 더해요. 그래서 터미널을 닫고 새로 열어야 nvm 명령이 생겨요. nvm -v를 쳐서 버전 번호가 나오면 끝이에요. Windows는 이름은 같지만 다른 사람이 만든 nvm-windows를 써요. 자바스크립트 1강에서 깐 Node.js를 먼저 지우고 winget으로 설치해요. nvm-windows는 Node 위치를 바꿀 때 관리자 권한이 필요해서, Git Bash를 마우스 오른쪽 버튼으로 눌러 관리자 권한으로 실행해요. 명령 모양이 조금 다른 곳은 이 파트 마지막 장에 표로 모았어요." + " 설치 명령은 2026-12-19에 nvm 공식 README에서 확인한 최신 v0.42.0이에요. nvm -v 줄은 nvm 0.42.0으로 실제로 친 결과이고, ~/.zshrc의 세 줄은 그 버전 설치 스크립트가 더하는 줄 그대로예요. 다른 장의 nvm 출력은 0.41.0으로 찍었고, 0.42.0에서 같은 명령을 다시 쳐서 버전 숫자 말고는 같은 줄이 나오는 것을 확인했어요. Windows 칸은 nvm-windows 안내대로 적은 명령이고, 이 덱을 만들 때 실행해 보지는 않았어요. Mac은 brew로도 nvm을 깔 수 있지만 nvm은 brew 설치를 공식으로 지원하지 않아서 공식 명령을 써요.", ("p2", "nvm으로 Node 버전 고르기"))
+W("nvm-install", o, "nvm을 설치해요. Mac은 두 줄을 쳐요. 첫 줄 touch ~/.zshrc는 터미널이 켜질 때 읽는 설정 파일을 준비해요. 새 Mac에는 이 파일이 없어요. 없는 채로 설치하면 Profile not found가 나오고, 터미널을 새로 열어도 nvm을 못 찾아요. 이미 있으면 내용은 그대로예요. 둘째 줄이 nvm 공식 설치 명령이에요. curl이 설치 스크립트를 받아 bash로 실행해요. 설치는 홈 폴더에 .nvm 폴더를 만들고, ~/.zshrc 맨 아래에 nvm을 불러오는 세 줄을 더해요. 그래서 터미널을 닫고 새로 열어야 nvm 명령이 생겨요. nvm -v를 쳐서 버전 번호가 나오면 끝이에요. Windows는 이름은 같지만 다른 사람이 만든 nvm-windows를 써요. 자바스크립트 1강에서 깐 Node.js를 먼저 지우고 winget으로 설치해요. nvm-windows는 Node 위치를 바꿀 때 관리자 권한이 필요해서, Git Bash를 마우스 오른쪽 버튼으로 눌러 관리자 권한으로 실행해요. 명령 모양이 조금 다른 곳은 이 파트 마지막 장에 표로 모았어요." + " 설치 명령은 2026-12-19에 nvm 공식 README에서 확인한 최신 v0.42.0이에요. nvm -v 줄은 nvm 0.42.0으로 실제로 친 결과이고, ~/.zshrc의 세 줄은 그 버전 설치 스크립트가 더하는 줄 그대로예요. 다른 장의 nvm 출력은 0.41.0으로 찍었고, 0.42.0에서 같은 명령을 다시 쳐서 버전 숫자 말고는 같은 줄이 나오는 것을 확인했어요. Windows 칸은 nvm-windows 안내대로 적은 명령이고, 이 덱을 만들 때 실행해 보지는 않았어요. Mac은 brew로도 nvm을 깔 수 있지만 nvm은 brew 설치를 공식으로 지원하지 않아서 공식 명령을 써요.", ("p2", "nvm으로 Node 버전 고르기"))
 
 o = [sec("nvm-install-node")] + head(P2, "nvm install 버전으로 Node를 받아요. --lts는 오래 고쳐 주는 최신 버전이에요")
 BAR = lambda ls: [("#" * 73 + " 100.0%") if l.startswith("####") else l for l in ls]
@@ -872,10 +873,11 @@ NV = out("nonvm")
 errslide("e-nonvm", "nvm: command not found는 터미널이 nvm을 아직 모른다는 뜻이에요",
          [(H, "nvm -v", [l for l in NV if "command not found" in l])], (0, 0, "", "bash: nvm: command not found"),
          [(None, "터미널을 닫고 새로 열어요. 설치 직후 열려 있던 터미널은 nvm을 몰라요."),
-          ("tail -3 ~/.zshrc", "그래도 안 되면 설치가 더한 세 줄이 있는지 봐요. 없으면 설치 명령을 다시 쳐요.")],
-         "설치를 마쳤는데 nvm을 치면 command not found가 나와요. 터미널은 켜질 때 ~/.zshrc를 읽어서 nvm을 불러와요. 설치하기 전부터 열려 있던 터미널은 그 줄을 읽은 적이 없어서 nvm을 몰라요. 터미널을 닫고 새로 열면 대부분 해결돼요. VS Code 터미널도 휴지통 아이콘으로 닫고 새로 열어요. 그래도 안 되면 tail로 ~/.zshrc 마지막 세 줄을 봐서 설치가 더한 줄이 있는지 확인해요. Windows는 nvm-windows를 설치한 뒤 Git Bash를 새로 열어요." + " 이 줄은 nvm을 불러오지 않은 bash에서 실제로 친 결과예요. Mac의 zsh에서는 같은 뜻으로 zsh: command not found: nvm이라고 나와요. 아래 세 줄은 nvm 0.42.0 설치 스크립트가 ~/.zshrc에 더하는 줄 그대로예요.", ("p5", "자주 나는 오류"),
-         extra=[p("position:absolute;left:96px;top:640px;font-size:26px;font-weight:700;color:" + GRAY, "tail -3 ~/.zshrc에 이 세 줄이 보이면 설치는 된 거예요", rise(4)),
-                f'<div{rise(4)} style="position:absolute;left:96px;top:690px;width:1728px;box-sizing:border-box;border-radius:12px;background:{ED_BG};padding:20px 28px">'
+          ("tail -3 ~/.zshrc", "그래도 안 되면 설치가 더한 세 줄이 있는지 봐요."),
+          ("touch ~/.zshrc", "세 줄이 없거나 설치할 때 Profile not found가 나왔으면 이걸 치고 다시 설치해요.")],
+         "설치를 마쳤는데 nvm을 치면 command not found가 나와요. 터미널은 켜질 때 ~/.zshrc를 읽어서 nvm을 불러와요. 설치하기 전부터 열려 있던 터미널은 그 줄을 읽은 적이 없어서 nvm을 몰라요. 터미널을 닫고 새로 열면 대부분 해결돼요. VS Code 터미널도 휴지통 아이콘으로 닫고 새로 열어요. 그래도 안 되면 tail로 ~/.zshrc 마지막 세 줄을 봐서 설치가 더한 줄이 있는지 확인해요. 새 Mac에는 ~/.zshrc가 없어서, touch를 빼먹고 설치했다면 이 줄이 없고 tail은 No such file or directory라고 해요. 그때는 touch ~/.zshrc를 치고 설치 명령을 다시 쳐요. 그다음 터미널을 새로 열어요. Windows는 nvm-windows를 설치한 뒤 Git Bash를 새로 열어요." + " 이 줄은 nvm을 불러오지 않은 bash에서 실제로 친 결과예요. Mac의 zsh에서는 같은 뜻으로 zsh: command not found: nvm이라고 나와요. 아래 세 줄은 nvm 0.42.0 설치 스크립트가 ~/.zshrc에 더하는 줄 그대로예요.", ("p5", "자주 나는 오류"),
+         extra=[p("position:absolute;left:96px;top:706px;font-size:26px;font-weight:700;color:" + GRAY, "tail -3 ~/.zshrc에 이 세 줄이 보이면 설치는 된 거예요", rise(4)),
+                f'<div{rise(4)} style="position:absolute;left:96px;top:756px;width:1728px;box-sizing:border-box;border-radius:12px;background:{ED_BG};padding:20px 28px">'
                 + "".join(p(f"font-family:{MONO};font-size:22px;line-height:1.6;color:#D4D4D4;white-space:pre", e(l)) for l in ZR) + '</div>'])
 
 errslide("e-nopkg", "ENOENT는 package.json이 없는 폴더에서 쳤다는 뜻이에요",

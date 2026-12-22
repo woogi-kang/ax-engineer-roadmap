@@ -75,11 +75,14 @@ nvm (컴퓨터에 하나)                       npm (프로젝트마다)
 
 ### 1. nvm 설치
 
-Mac은 nvm 공식 설치 명령을 터미널에 붙여 넣어요. 설치가 `~/.zshrc` 맨 아래에 nvm을 불러오는 세 줄을 더해요. 터미널을 닫고 새로 연 뒤 버전을 확인해요.
+Mac은 터미널에 아래 두 줄을 쳐요. 첫 줄은 터미널이 켜질 때 읽는 설정 파일 `~/.zshrc`를 준비해요. 새 Mac에는 이 파일이 없어서, 바로 설치하면 `Profile not found`가 나오고 새 터미널에서도 nvm을 못 찾아요. 파일이 이미 있으면 `touch`는 내용을 바꾸지 않아요. 둘째 줄이 nvm 공식 설치 명령이에요.
 
 ```bash
+touch ~/.zshrc
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.42.0/install.sh | bash
 ```
+
+설치가 `~/.zshrc` 맨 아래에 nvm을 불러오는 세 줄을 더해요. 터미널을 닫고 새로 연 뒤 버전을 확인해요.
 
 ```bash
 nvm -v
@@ -215,7 +218,8 @@ npm start
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |
 | `SyntaxError: The requested module 'node:util' does not provide an export named 'styleText'` | Node 18에서 `npm create vite`를 쳤어요 | `node -v`로 보고 `nvm use 26` |
-| `nvm: command not found` | 설치 전부터 열려 있던 터미널이에요 | 터미널을 닫고 새로 열어요. 그래도 안 되면 `tail -3 ~/.zshrc` |
+| `nvm: command not found` | 설치 전부터 열려 있던 터미널이거나, `~/.zshrc`에 nvm을 불러오는 세 줄이 없어요 | 터미널을 닫고 새로 열어요. 그래도 안 되면 `tail -3 ~/.zshrc`로 세 줄이 있는지 봐요. 없으면 바로 아래 줄처럼 해요 |
+| `=> Profile not found. Tried ~/.bashrc, ...` | 새 Mac이라 `~/.zshrc`가 없어서, 설치가 세 줄을 적지 못했어요 | `touch ~/.zshrc`를 치고 설치 명령을 다시 쳐요. 끝나면 터미널을 새로 열어요 |
 | 새 터미널마다 18로 돌아가요 | default가 처음 받은 18이에요 | `nvm alias default 26` |
 | `npm error enoent Could not read package.json` | `package.json`이 없는 폴더에서 쳤어요 | `pwd`로 보고 `cd`로 프로젝트 폴더에 들어가요 |
 | `npm error Missing script: "dev"` | `scripts`에 그 이름이 없어요 | `npm run`으로 쓸 수 있는 이름을 봐요 |
@@ -242,6 +246,7 @@ nvm-npm-slides.pdf    슬라이드 PDF
 ```
 
 - 설치 명령은 2026-12-19에 nvm 공식 README에서 확인한 최신 v0.42.0이에요. `nvm -v` 출력은 0.42.0으로 다시 쳤고, 다른 nvm 출력은 0.42.0에서도 버전 숫자 말고는 같은 줄이 나와요.
+- 셸 설정 파일이 하나도 없는 빈 홈 폴더에서 0.42.0 설치 스크립트를 돌리면 `Profile not found`가 나오고 새 zsh에서 nvm을 못 찾아요. `touch ~/.zshrc` 뒤 다시 돌리면 세 줄이 들어가고 `nvm -v`가 0.42.0이에요(2026-12-22 macOS에서 실행).
 - 출력은 리눅스(linux-x64)에서 nvm 0.41.0, Node v26.14.0(npm 11.21.3), v22.23.5(npm 10.9.9), v18.20.8(npm 10.8.2)로 실제로 실행해서 옮겼어요. 경로는 `/Users/haneul`로 맞췄어요. Mac에서는 다운로드 파일 이름이 `darwin-arm64`로 나와요.
 - Windows 칸(nvm-windows)은 안내 글대로 적은 명령이고 실행해 보지 않았어요. nvm-windows는 `.nvmrc`를 읽지 않고, `nvm use`에 관리자 권한이 필요해요.
 - create-vite 9.4.0과 vite 8.4.1은 Node `^20.19.0 || >=22.12.0`을 바라요.
