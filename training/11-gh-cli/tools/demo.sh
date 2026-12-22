@@ -2,7 +2,8 @@
 # Runs every gh and git command the deck shows, so the slides carry real output.
 # gh cannot log in to the real github.com from a script, so github.com and api.github.com
 # point to tools/mock_github.py on this machine for the run (a self-signed certificate).
-# gh 2.89 and git run unchanged; only the answers from "GitHub" come from the mock.
+# gh and git run unchanged; only the answers from "GitHub" come from the mock.
+# demo-output.txt was made with gh 2.89. demo.py answers the login questions in the order gh 2.103 and later ask them.
 # Needs root (edits /etc/hosts, listens on 443, makes /home/kim), openssl, python3 with pexpect.
 # Usage: bash tools/demo.sh > /tmp/gh-cli.log 2>&1          (slides)
 #        bash tools/demo.sh practice > /tmp/gh-practice.log 2>&1 (README 실습 1~5)

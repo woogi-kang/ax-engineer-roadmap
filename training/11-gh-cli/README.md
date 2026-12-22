@@ -61,13 +61,15 @@ gh는 git을 대신하지 않아요. 커밋과 push는 계속 git으로 해요.
 | 질문 | 고를 것 |
 | --- | --- |
 | Where do you use GitHub? | GitHub.com |
+| How would you like to authenticate GitHub CLI? | Login with a web browser |
 | What is your preferred protocol for Git operations on this host? | HTTPS |
 | Authenticate Git with your GitHub credentials? | Yes |
-| How would you like to authenticate GitHub CLI? | Login with a web browser |
+
+gh 2.107.0에서 나오는 순서예요(2026-12-22 확인). gh 2.102까지는 로그인 방법을 마지막에 물었어요. 순서가 다르게 나오면 질문 글을 보고 같은 답을 골라요. 첫 답 아래 `! Did you know`로 시작하는 줄은 안내라서 지나가요.
 
 화살표로 고르고 Enter로 정해요. 질문이 끝나면 터미널에 나온 여덟 글자 코드를 브라우저(`github.com/login/device`)에 넣고 Continue, Authorize github를 눌러요.
 
-세 번째 질문에서 Yes를 고르면 git도 gh 로그인을 써요. 2강의 첫 push에서 뜨던 로그인 창이나 토큰 입력 창이 더는 뜨지 않아요.
+`Authenticate Git` 질문에서 Yes를 고르면 git도 gh 로그인을 써요. 2강의 첫 push에서 뜨던 로그인 창이나 토큰 입력 창이 더는 뜨지 않아요.
 
 ### 토큰과 권한(scope)
 
@@ -116,7 +118,7 @@ Windows는 winget으로 설치하고, 끝나면 Git Bash를 다시 열어요.
 winget install --id GitHub.cli -e
 ```
 
-설치됐는지 보고 로그인해요. `gh auth login`이 물으면 `GitHub.com`, `HTTPS`, `Yes`, `Login with a web browser`를 차례로 골라요.
+설치됐는지 보고 로그인해요. `gh auth login`이 물으면 `GitHub.com`, `Login with a web browser`, `HTTPS`, `Yes`를 차례로 골라요.
 
 ```bash
 gh --version
@@ -128,6 +130,8 @@ gh auth status
 첫 번째 `gh auth status`는 아직 로그인 전이라고 나와요. 로그인한 뒤에는 `Logged in to github.com account 내아이디`가 나와요.
 
 ### 2. 이미 있는 레포 받고 보기
+
+`kim` 자리에는 팀장 아이디를 적어요. 팀 레포가 없으면 `kim/team-intro` 대신 2강에서 올린 `내아이디/hello-git`으로 하고, `cd hello-git`으로 들어가요.
 
 6강에서 받은 폴더가 이미 있으면 `gh repo clone` 줄은 건너뛰어요.
 
@@ -241,6 +245,7 @@ gh repo list
 | 메시지 | 원인과 해결 |
 | --- | --- |
 | `gh: command not found` | 설치 직후 터미널이 gh를 몰라요. 터미널을 닫고 다시 열어요 |
+| Windows Git Bash에서 `gh auth login`이 `Incorrect function`으로 끝나요 | Git for Windows가 오래된 판이에요. `winget upgrade --id Git.Git`으로 올리고 Git Bash를 다시 열어요. 당장은 `winpty gh auth login`으로 쳐요 |
 | `You are not logged into any GitHub hosts` | 로그인 전이에요. `gh auth login` |
 | `HTTP 403: Must have admin rights to Repository.` 와 `needs the "delete_repo" scope` | 지우기 권한이 없어요. `gh auth refresh -h github.com -s delete_repo` 뒤 다시 지워요 (슬라이드 26–28쪽) |
 | `failed to run git: fatal: not a git repository` | 레포 폴더 밖에서 `gh repo view`, `gh pr list`를 쳤어요. `pwd`로 보고 레포 폴더로 `cd` |
@@ -281,7 +286,7 @@ node ../tools/build_player.js slides gh-cli-slides.html
 node ../tools/export.js slides gh-cli-slides.pdf
 ```
 
-gh는 스크립트로 진짜 github.com에 로그인할 수 없어요. 그래서 `tools/demo.sh`가 잠깐 `/etc/hosts`에서 github.com과 api.github.com을 이 컴퓨터로 돌리고, `tools/mock_github.py`가 GitHub 대신 응답해요. gh 2.89.0과 git 2.43은 그대로 실행돼요. 질문 화면, 코드 안내, ✓ 줄, 403 뒤의 `gh auth refresh` 안내, 표 모양은 gh가 실제로 출력한 글자예요. 레포 이름, 코드(`8F2A-71C4`), 이슈와 PR 번호, 403 메시지 본문은 mock 서버가 돌려준 값이라 실제와 다를 수 있어요. `remote:`로 시작하는 줄과 받은 바이트 수도 진짜 GitHub과 조금 달라요. 커밋 해시는 실행할 때마다 달라요.
+gh는 스크립트로 진짜 github.com에 로그인할 수 없어요. 그래서 `tools/demo.sh`가 잠깐 `/etc/hosts`에서 github.com과 api.github.com을 이 컴퓨터로 돌리고, `tools/mock_github.py`가 GitHub 대신 응답해요. gh 2.89.0과 git 2.43은 그대로 실행돼요. 로그인 질문 네 개와 `gh --version`은 2026-12-22에 gh 2.107.0을 터미널에서 실행해 옮겼어요. 코드 안내, ✓ 줄, 403 뒤의 `gh auth refresh` 안내, 표 모양은 gh가 실제로 출력한 글자예요. 레포 이름, 코드(`8F2A-71C4`), 이슈와 PR 번호, 403 메시지 본문은 mock 서버가 돌려준 값이라 실제와 다를 수 있어요. `remote:`로 시작하는 줄과 받은 바이트 수도 진짜 GitHub과 조금 달라요. 커밋 해시는 실행할 때마다 달라요.
 
 `saved in plain text` 줄은 이 환경에 비밀 보관함이 없어서 나왔어요. Mac 키체인, Windows 자격 증명 관리자가 있으면 보통 나오지 않아요. 설치 화면(brew, winget), 브라우저 화면은 이 환경에서 실행할 수 없어서 출력을 옮기지 않고 단순하게 그렸어요.
 

@@ -35,8 +35,8 @@ if __name__ == "__main__":
     show(K, "gh --version")
     show(K, "gh auth status")
     print("== part 2 login")
-    show(K, "gh auth login", [(b"Where do you use", "ENTER"), (b"preferred protocol", "ENTER"), (b"Authenticate Git", "Y+ENTER"),
-                              (b"How would you like", "ENTER"), (b"Press Enter", "ENTER")])
+    show(K, "gh auth login", [(b"Where do you use", "ENTER"), (b"How would you like", "ENTER"), (b"preferred protocol", "ENTER"),
+                              (b"Authenticate Git", "Y+ENTER"), (b"Press Enter", "ENTER")])
     show(K, "gh auth status")
     show(K, "cat ~/.gitconfig")
     print("== part 3 clone")

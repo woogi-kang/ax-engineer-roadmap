@@ -4,7 +4,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import demo  # noqa: F401  (importing demo.py makes a fresh /home/kim and the mock repos)
 from demo import show, K, R
 
-LOGIN = [(b"Where do you use", "ENTER"), (b"preferred protocol", "ENTER"), (b"Authenticate Git", "Y+ENTER"), (b"How would you like", "ENTER"), (b"Press Enter", "ENTER")]
+LOGIN = [(b"Where do you use", "ENTER"), (b"How would you like", "ENTER"), (b"preferred protocol", "ENTER"), (b"Authenticate Git", "Y+ENTER"), (b"Press Enter", "ENTER")]
 print("== 1")
 show(K, "gh --version")
 show(K, "gh auth status")
