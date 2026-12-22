@@ -145,14 +145,14 @@ o.append(lspot_off(3))
 o.append(tag(es.left + es.end(ll) - es.left + 20, es.cy(ll), "style.css 붙이기", CSSC, 1, 22))
 o.append(tag(es.left + es.end(sl) - es.left + 20, es.cy(sl), "body 맨 끝에 main.js", JSC, 2, 22))
 STEPS = [("폴더 만들고 VS Code로 열기", "mkdir ~/js-web · File > Open Folder"), ("index.html에서 Show Preview", "Live Preview (HTML과 CSS 1강) · 127.0.0.1:3000"),
-         ("미리보기 메뉴의 Open in Browser", "또는 HTML과 CSS 1강의 F5로 Chrome 창 열기"), ("F12로 개발자 도구 열기", "Mac은 Cmd+Option+I · Console, Elements 탭")]
+         ("미리보기 메뉴의 Open in External Browser", "예전 판은 Open in Browser · 주소를 Chrome에 쳐도 돼요"), ("F12로 개발자 도구 열기", "Mac은 Cmd+Option+I · Console, Elements 탭")]
 for i, (t_, s2) in enumerate(STEPS):
     y = 220 + i * 168
     o.append(f'<div{rise(3 + i if i < 2 else 4)} style="position:absolute;left:1040px;top:{y}px;width:784px;display:flex;flex-direction:row;align-items:center;gap:26px">'
              + num(i + 1, WEB, 40) + '<div style="display:flex;flex-direction:column;gap:4px">' + p(f"font-size:32px;font-weight:700;color:{INK};word-break:keep-all", e(t_)) + p(f"font-size:24px;color:{GRAY}", e(s2)) + '</div></div>')
 o.append(keys(4, 1124, 880, "F12", 26))
 o.append(why("script를 body 맨 끝에 두면, 위의 태그를 브라우저가 다 읽은 뒤에 JS가 돌아요.", 2))
-W("setup", o, "실습 폴더는 js-web이에요. 1강의 js-basics와 따로 만들어요. 안에 index.html, style.css, main.js 세 파일을 둬요. index.html의 head에는 HTML과 CSS 7강처럼 link로 style.css를 붙이고, body 맨 끝에는 script 태그로 main.js를 붙여요. 맨 끝에 두는 까닭은 오류 장에서 다시 봐요. 화면은 HTML과 CSS 1강에서 쓴 Live Preview로 띄워요. index.html을 열고 Show Preview를 누르면 127.0.0.1:3000 주소로 열려요. 개발자 도구를 쓰려면 미리보기 창 메뉴의 Open in Browser로 같은 주소를 브라우저에서 열거나, HTML과 CSS 1강에서 만든 launch.json으로 F5를 눌러 Chrome 창을 열어요. 그다음 F12, Mac은 Cmd+Option+I로 개발자 도구를 열어요. 오늘은 Console과 Elements 탭을 써요. 파일을 저장하면 Live Preview가 페이지를 다시 불러서 main.js도 다시 돌아요." + PRET)
+W("setup", o, "실습 폴더는 js-web이에요. 1강의 js-basics와 따로 만들어요. 안에 index.html, style.css, main.js 세 파일을 둬요. index.html의 head에는 HTML과 CSS 7강처럼 link로 style.css를 붙이고, body 맨 끝에는 script 태그로 main.js를 붙여요. 맨 끝에 두는 까닭은 오류 장에서 다시 봐요. 화면은 HTML과 CSS 1강에서 쓴 Live Preview로 띄워요. index.html을 열고 Show Preview를 누르면 127.0.0.1:3000 주소로 열려요. 개발자 도구를 쓰려면 미리보기 창 메뉴의 Open in External Browser로 같은 주소를 브라우저에서 열어요. 예전 판 Live Preview에서는 이 메뉴 이름이 Open in Browser예요. Chrome 주소창에 127.0.0.1:3000/index.html을 직접 쳐도 돼요. F5로 열고 싶으면 HTML과 CSS 1강에서 만든 ~/profile/.vscode 폴더를 js-web 안에 복사해요. launch.json이 없는 폴더에서 F5를 누르면 디버거를 고르는 목록만 떠요. 그다음 F12, Mac은 Cmd+Option+I로 개발자 도구를 열어요. 오늘은 Console과 Elements 탭을 써요. 파일을 저장하면 Live Preview가 페이지를 다시 불러서 main.js도 다시 돌아요." + PRET)
 
 # smallest
 o = [sec("smallest")] + head(P1, "querySelector로 찾고 textContent로 글자를 바꿔요")
@@ -314,7 +314,7 @@ o.append(tag(tx0, DY0 + 110, "textContent는 태그 안의 글자만이에요", 
 bb = Browser(1180, 440, 644, shot("textread"), attrs=rise(1))
 o.append(bb.html())
 o.append(box(2, *bb.rect(by_id(dom("textread"), "today")["trect"], 6), CHG, 4, 8))
-o.append(why("태그는 그대로 두고 안쪽 글자만 꺼내거나 바꿀 수 있어요.", 3))
+o.append(why("태그 이름과 속성은 빼고 화면에 보이는 글자만 필요할 때 이걸 써요.", 3))
 W("textread", o, "찾은 요소를 변수에 담아 두면 여러 번 쓰기 편해요. 첫 줄은 id가 today인 p를 찾아 today에 담아요. 둘째 줄의 today.textContent는 그 p 안의 글자예요. 태그와 속성은 빼고 글자만 나와요. Console에 오늘의 메뉴: 라떼가 찍혔어요. 글자를 찍을 때 Console은 따옴표 없이 보여 줘요." + CONS + SHOT + PRET)
 
 o = [sec("textwrite")] + head(P3, "textContent에 값을 넣으면 화면 글자가 바뀌어요")
@@ -328,6 +328,7 @@ pre = lines_of("textwrite", "main.js")[2]
 sx = ewt.cx(2, pre[:pre.index("`")])
 o.append(underline(2, sx, sx + tw(pre[pre.index("`"):-1], ewt.fs), ewt.ly(2) + ewt.fs * ewt.lh - 3, OR, 5))
 o.append(tag(96, ewt.top + ewt.h + 40 + cw.h + 40, "백틱과 ${ }는 1강의 템플릿 문자열이에요", OR, 2, 26, lead=False))
+o.append(tag(96, ewt.top + ewt.h + 40 + cw.h + 100, "안에 다른 태그가 있으면 그 태그까지 지워지고 글자만 남아요. li가 든 ul에는 넣지 않아요.", RED, 3, 26, lead=False, w=1000))
 _t = by_id(dom("textwrite"), "today")["rect"]
 _n = node_at(dom("textwrite"), lambda n: ("class", "notice") in [tuple(a) for a in n["attrs"]])["rect"]
 CY0, CH = _n[1] - 4, _t[1] + _t[3] + 12 - (_n[1] - 4)
@@ -339,7 +340,7 @@ o.append(b0.html())
 o.append(arrow(1500, b0.top + b0.h + 16, 1500, b1.top - 16, CHG, 3, 5))
 o.append(b1.html())
 o.append(box(3, *b1.rect(by_id(dom("textwrite"), "today")["trect"], 6), CHG, 4, 8))
-W("textwrite", o, "textContent는 읽기만 하는 게 아니에요. 등호로 값을 넣으면 그 태그의 글자가 바뀌고, 브라우저가 화면을 바로 다시 그려요. 셋째 줄은 1강에서 배운 템플릿 문자열로 글자를 만들어 넣어요. 변수 pick이 모카라서 오늘의 메뉴: 모카가 돼요. 넣은 뒤 다시 찍으면 바뀐 글자가 나와요. 변수에 담긴 값을 화면에 보여 주는 가장 흔한 방법이에요." + " 오른쪽 그림은 페이지에서 바뀐 부분만 잘라 보여 줘요." + CONS + SHOT + PRET)
+W("textwrite", o, "textContent는 읽기만 하는 게 아니에요. 등호로 값을 넣으면 그 태그의 글자가 바뀌고, 브라우저가 화면을 바로 다시 그려요. 셋째 줄은 1강에서 배운 템플릿 문자열로 글자를 만들어 넣어요. 변수 pick이 모카라서 오늘의 메뉴: 모카가 돼요. 넣은 뒤 다시 찍으면 바뀐 글자가 나와요. 변수에 담긴 값을 화면에 보여 주는 가장 흔한 방법이에요. 조심할 점이 하나 있어요. 등호로 넣으면 태그 안에 있던 것이 모두 지워지고 새 글자만 남아요. li가 세 개 든 ul의 textContent에 글자를 넣으면 li 세 개가 사라져요. 그래서 목록에는 뒤에 배울 append로 붙여요." + " 오른쪽 그림은 페이지에서 바뀐 부분만 잘라 보여 줘요." + CONS + SHOT + PRET)
 
 # classList.add
 o = [sec("classadd")] + head(P3, "classList.add로 class를 붙이면 CSS 모양이 입혀져요")
@@ -392,6 +393,6 @@ TY_ = ejr.top + ejr.h + 60
 for k, (m_, what) in enumerate([("classList.add(\"이름\")", "class 붙이기"), ("classList.remove(\"이름\")", "class 떼기")]):
     o.append(f'<div{rise(3)} style="position:absolute;left:96px;top:{TY_ + k * 76}px;width:1000px;height:76px;display:flex;flex-direction:row;align-items:center;border-top:2px solid {LINE}">'
              + p(f"width:560px;font-family:{MONO};font-size:28px;color:{INK}", light(m_)) + p(f"font-size:28px;color:{SUB}", what) + '</div>')
-W("classrm", o, "반대로 붙어 있는 class를 떼어 볼게요. 이번에는 index.html에 라떼를 처음부터 class=\"soldout\"으로 적어 두었어요. JS가 돌기 전에는 줄이 그어져 있어요. 라떼가 다시 들어왔다고 치고 classList.remove로 soldout을 떼면 원래 모양으로 돌아와요. 붙일 때는 add, 뗄 때는 remove예요. 두 메서드 모두 괄호 안에 점 없이 class 이름만 적어요. 다음 9강에서는 버튼을 누를 때마다 붙였다 뗐다 해요." + " 위 그림은 JS를 끈 Chromium, 아래 그림은 켠 Chromium의 캡처이고, 메뉴 목록 부분만 잘라 보여 줘요." + SHOT + PRET)
+W("classrm", o, "반대로 붙어 있는 class를 떼어 볼게요. 이번에는 index.html에 라떼를 처음부터 class=\"soldout\"으로 적어 두었어요. JS가 돌기 전에는 줄이 그어져 있어요. 라떼가 다시 들어왔다고 치고 classList.remove로 soldout을 떼면 원래 모양으로 돌아와요. 붙일 때는 add, 뗄 때는 remove예요. 두 메서드 모두 괄호 안에 점 없이 class 이름만 적어요." + " 위 그림은 JS를 끈 Chromium, 아래 그림은 켠 Chromium의 캡처이고, 메뉴 목록 부분만 잘라 보여 줘요." + SHOT + PRET)
 
 exec(open(os.path.join(HERE, "slides2.py")).read())

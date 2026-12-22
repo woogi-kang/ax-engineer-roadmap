@@ -52,15 +52,18 @@ o.append(el_.lsp(1, 0, 6))
 o.append(el_.lsp(2, f0 - 2))
 o.append(el_.lsp(3, f0, 5))
 o.append(lspot_off(4))
-a = find_line("loop", "index.html", "<ul")
-eh2 = ed("loop", "index.html", 1220, 200, 604, fs=20, a=a - 2, b=a + 1, dedent=4, attrs=rise(1))
-o.append(sat_label(1220, 166, "index.html: ul은 비어 있어요", WEB, rise(1)))
+a = find_line("xboard", "index.html", "<body>")
+eh2 = ed("xboard", "index.html", 1220, 200, 604, fs=19, a=a, b=a + 8, dedent=2, attrs=rise(1))
+o.append(sat_label(1220, 166, "index.html: body를 이렇게 바꿔요. 30쪽까지 그대로 써요", WEB, rise(1)))
 o.append(eh2.html())
-bl = Browser(1220, eh2.top + eh2.h + 70, 604, shot("loop"), attrs=rise(3))
-o.append(sat_label(1220, bl.top - 34, "결과", CHG, rise(3)))
+i_ul = next(i for i, l in enumerate(eh2.lines) if "<ul" in l)
+o.append(eh2.ringw(1, i_ul, eh2.lines[i_ul][:eh2.lines[i_ul].index("<ul")], '<ul id="menu"></ul>', JSC))
+by0 = by_tag(dom("loop"), "h2")["rect"][1] - 8
+bl = Browser(1220, eh2.top + eh2.h + 70, 604, shot("loop"), attrs=rise(3), y0=by0, h_css=by_id(dom("loop"), "menu")["rect"][1] + by_id(dom("loop"), "menu")["rect"][3] + 16 - by0)
+o.append(sat_label(1220, bl.top - 34, "결과 (메뉴판 부분)", CHG, rise(3)))
 o.append(bl.html())
 o.append(tag(1220, bl.top + bl.h + 44, "배열 네 칸이 li 네 개가 됐어요", CHG, 3, 26, lead=False))
-W("loop", o, "앞 장의 세 단계를 반복문에 넣어요. menus는 5강에서 쓴 메뉴 객체 배열이에요. index.html의 ul은 비워 두었어요. for...of로 메뉴를 하나씩 꺼내 m에 담고, li를 만들고, 템플릿 문자열로 이름과 가격을 넣고, ul에 붙여요. 배열이 네 칸이라 li도 네 개가 붙어요. 메뉴가 바뀌면 배열만 고치면 되고, HTML은 손대지 않아요. 5강에서 터미널에 찍던 배열이 이제 화면의 메뉴판이 됐어요." + SHOT + PRET)
+W("loop", o, "앞 장의 세 단계를 반복문에 넣어요. menus는 5강에서 쓴 메뉴 객체 배열이에요. index.html도 여기서 한 번 바꿔요. 손으로 적은 li 세 줄을 지워서 ul을 비워 두고, 뒤에서 쓸 빈 p 태그 count도 미리 넣어요. 오늘의 메뉴 줄은 준비 중으로 적어 둬요. 이 body를 30쪽까지 그대로 써요. for...of로 메뉴를 하나씩 꺼내 m에 담고, li를 만들고, 템플릿 문자열로 이름과 가격을 넣고, ul에 붙여요. 배열이 네 칸이라 li도 네 개가 붙어요. 메뉴가 바뀌면 배열만 고치면 되고, HTML은 손대지 않아요. 5강에서 터미널에 찍던 배열이 이제 화면의 메뉴판이 됐어요." + SHOT + PRET)
 
 o = [sec("soldout")] + head(P4, "if로 품절 메뉴에만 class를 붙여요")
 eso = ed("soldout", "main.js", 96, 200, 1040, fs=24)
@@ -69,9 +72,9 @@ i0 = find_line("soldout", "main.js", "if (m.soldOut)")
 o.append(eso.lsp(1, 2))
 o.append(eso.lsp(2, i0, 3, bar=CHG))
 o.append(lspot_off(3))
-bs = Browser(1220, 200, 604, shot("soldout"), attrs=rise(2))
+bs = Browser(1220, 200, 604, shot("xboard"), attrs=rise(2))
 o.append(bs.html())
-lat = by_tag(dom("soldout"), "li", 1)
+lat = by_tag(dom("xboard"), "li", 1)
 o.append(box(3, *bs.rect(lat["trect"], 6), CHG, 4, 8))
 o.append(tag(1220, bs.top + bs.h + 50, "soldOut이 true인 라떼만 회색 줄이에요", CHG, 3, 26, lead=False, w=604))
 o.append(tag(1220, bs.top + bs.h + 140, "모양은 style.css의 .soldout이 정해요", CSSC, 4, 24, lead=False, w=604))
@@ -163,11 +166,12 @@ o.append(es5.ringw(1, 2, pre[:pre.index("mian.js")], "mian.js", RED))
 cs = Con(96, es5.top + es5.h + 40, 1000, con_rows("esrc"), 24, attrs=rise(2))
 o.append(cs.html())
 o.append(tag(96, cs.top + cs.h + 46, "404는 그런 파일이 없다는 뜻이에요 (HTML과 CSS 3강)", RED, 2, 28, lead=False))
+o.append(tag(96, cs.top + cs.h + 154, "F12를 켜 둔 채 새로고침하면 GET …/mian.js net::ERR_ABORTED 404 (Not Found)로 보여요. 끝의 404가 같아요", GRAY, 3, 24, lead=False, w=1000))
 o.append(tag(96, cs.top + cs.h + 100, "고치기: 파일 목록의 이름과 한 글자씩 맞춰 봐요", GR, 3, 28, lead=False))
 bsr = Browser(1180, 210, 644, shot("esrc"), attrs=rise(2))
 o.append(bsr.html())
 o.append(tag(1180, bsr.top + bsr.h + 46, "main.js가 아예 안 돌아서 제목도 그대로예요", GRAY, 2, 26, lead=False, w=644))
-W("esrc", o, "main.js를 mian.js로 잘못 적었어요. 브라우저는 127.0.0.1:3000/mian.js를 달라고 했다가 404를 받아요. HTML과 CSS 3강에서 그림 경로가 틀렸을 때 본 그 404예요. main.js는 아예 읽히지 않아서 화면은 HTML 그대로이고, JS 오류도 없어요. 화면이 하나도 안 바뀌면 Console에서 404 줄부터 찾아요. 파일 이름과 폴더 위치를 VS Code 파일 목록과 맞춰 봐요." + " Console 줄은 Chromium이 이 페이지를 열 때 실제로 남긴 기록이에요. Live Preview 서버도 없는 파일에는 404를 돌려줘요." + SHOT + PRET)
+W("esrc", o, "main.js를 mian.js로 잘못 적었어요. 브라우저는 127.0.0.1:3000/mian.js를 달라고 했다가 404를 받아요. HTML과 CSS 3강에서 그림 경로가 틀렸을 때 본 그 404예요. main.js는 아예 읽히지 않아서 화면은 HTML 그대로이고, JS 오류도 없어요. 화면이 하나도 안 바뀌면 Console에서 404 줄부터 찾아요. 파일 이름과 폴더 위치를 VS Code 파일 목록과 맞춰 봐요. 개발자 도구를 언제 열었는지에 따라 앞쪽 문구가 달라요. 켜 둔 채 새로고침하면 GET으로 시작하는 줄로 나오는데, 끝에 404 (Not Found)가 붙는 것은 같아요." + " Console 줄은 Chromium이 이 페이지를 열 때 실제로 남긴 기록이에요. Live Preview 서버도 없는 파일에는 404를 돌려줘요." + SHOT + PRET)
 
 # =====================================================================================================================
 # Part 6: real cases
@@ -181,13 +185,19 @@ o.append(exc.lsp(1, 0, 2))
 o.append(exc.lsp(2, 2, 2))
 o.append(lspot_off(3))
 o.append(tag(96, exc.top + exc.h + 40, "앞 줄(1~17)은 품절 장의 메뉴판 코드 그대로예요", GRAY, None, 24, lead=False))
-o.append(tag(96, exc.top + exc.h + 90, "filter는 70, 고른 배열의 length가 개수예요", OR, 1, 26, lead=False))
+o.append(tag(96, exc.top + exc.h + 90, "filter는 5강에서 배웠어요. 고른 배열의 length가 개수예요", OR, 1, 26, lead=False))
 bx = Browser(1260, 210, 564, shot("xcount"), attrs=rise(2))
 o.append(bx.html())
 cn = by_id(dom("xcount"), "count")
 o.append(box(3, *bx.rect(cn["trect"], 6), CHG, 4, 8))
 o.append(tag(1260, bx.top + bx.h + 46, "품절이 바뀌면 숫자도 같이 바뀌어요", CHG, 3, 26, lead=False, w=564))
-W("xcount", o, "메뉴판 아래에 주문 가능한 메뉴와 품절 메뉴가 몇 개인지 보여 줘요. 5강에서 배운 filter로 품절이 아닌 메뉴만 고른 ready와 품절인 메뉴만 고른 sold를 만들어요. 고른 배열의 length가 개수예요. id가 count인 p를 찾아 템플릿 문자열로 글자를 넣어요. 배열에서 라떼의 soldOut을 false로 바꾸면 메뉴판의 줄과 이 숫자가 함께 바뀌어요. 개수를 손으로 세어 적지 않아도 돼요." + SHOT + PRET, ("p6", "실제 상황"))
+a = find_line("xcount", "index.html", "<ul")
+ehc = ed("xcount", "index.html", 96, exc.top + exc.h + 170, 1120, fs=22, a=a, b=a + 2, dedent=4, attrs=rise(2))
+o.append(sat_label(96, ehc.top - 34, "index.html: 20쪽에서 바꾼 body에 있는 두 줄", WEB, rise(2)))
+o.append(ehc.html())
+o.append(ehc.ringw(2, 1, "", '<p id="count"></p>', JSC))
+o.append(tag(96, ehc.top + ehc.h + 40, "이 빈 줄이 없으면 count가 null이라 Cannot set properties of null이 나요", RED, 2, 26, lead=False))
+W("xcount", o, "메뉴판 아래에 주문 가능한 메뉴와 품절 메뉴가 몇 개인지 보여 줘요. 5강에서 배운 filter로 품절이 아닌 메뉴만 고른 ready와 품절인 메뉴만 고른 sold를 만들어요. 고른 배열의 length가 개수예요. id가 count인 p를 찾아 템플릿 문자열로 글자를 넣어요. 이 p는 20쪽에서 index.html에 미리 넣어 둔 빈 태그예요. 지웠다면 querySelector가 null을 돌려줘서 앞에서 본 오류가 나요. 배열에서 라떼의 soldOut을 false로 바꾸면 메뉴판의 줄과 이 숫자가 함께 바뀌어요. 개수를 손으로 세어 적지 않아도 돼요." + SHOT + PRET, ("p6", "실제 상황"))
 
 o = [sec("xtoday")] + head(P6, "번호 하나만 바꾸면 오늘의 메뉴가 바뀌어요", GR)
 t0 = find_line("xtoday2", "main.js", "const pick")
@@ -226,8 +236,8 @@ o = [sec("vs")] + head("정리", "node로 돌릴 때와 브라우저에서 돌�
 VS = [("실행", "node main.js", "Live Preview로 index.html 열기"), ("결과가 나오는 곳", "VS Code 터미널", "브라우저 화면, F12 Console"),
       ("document", "없어요 (ReferenceError)", "있어요, HTML로 만든 DOM"), ("console.log", "터미널에 찍혀요", "F12 Console에 찍혀요"),
       ("다시 돌리기", "저장하고 node main.js", "저장하면 Live Preview가 다시 불러요"), ("공통", "변수, if, for, 함수, 배열, 객체 (1강~7강)", "똑같이 돌아요")]
-o.append(p(f"position:absolute;left:556px;top:210px;font-size:30px;font-weight:900;color:{GRAY}", "Node.js (66~72)"))
-o.append(p(f"position:absolute;left:1190px;top:210px;font-size:30px;font-weight:900;color:{DOMC}", "브라우저 (74부터)"))
+o.append(p(f"position:absolute;left:556px;top:210px;font-size:30px;font-weight:900;color:{GRAY}", "Node.js (1강~7강)"))
+o.append(p(f"position:absolute;left:1190px;top:210px;font-size:30px;font-weight:900;color:{DOMC}", "브라우저 (8강부터)"))
 rows_ = []
 for k, (a_, b_, c_) in enumerate(VS):
     rows_.append(f'<div style="height:96px;display:flex;flex-direction:row;align-items:center;border-top:2px solid {LINE}">'
@@ -242,7 +252,7 @@ TR = [("document is not defined", "node main.js로 실행했어요", "Live Previ
       ("화면이 하나도 안 바뀌어요", "main.js가 안 읽혔어요", "Console의 404 줄, 파일 이름을 봐요"),
       ("오류 없이 목록이 비어요", "append를 빼먹었어요", "Elements에서 ul 안을 열어 봐요"),
       ("class를 붙였는데 모양이 그대로", "class 이름에 점을 넣었어요", 'classList.add("soldout")'),
-      ("고친 내용이 안 나와요", "저장하지 않았어요", "탭의 흰 점을 보고 저장해요"),
+      ("고친 내용이 안 나와요", "다른 폴더의 파일이거나 저장 전이에요", "js-web을 열었는지, 저장했는지 봐요"),
       ("Console에서 바꾼 게 사라져요", "새로고침하면 처음부터 다시 돌아요", "남길 코드는 main.js에 적어요")]
 o.append(p(f"position:absolute;left:96px;top:196px;font-size:26px;font-weight:700;color:{GRAY}", "보이는 것"))
 o.append(p(f"position:absolute;left:740px;top:196px;font-size:26px;font-weight:700;color:{GRAY}", "까닭"))
@@ -255,7 +265,7 @@ for k, (a_, b_, c_) in enumerate(TR):
                  + p(f"width:550px;box-sizing:border-box;padding-right:24px;font-size:26px;line-height:1.4;color:{SUB}", e(b_))
                  + p(f"flex:1;font-family:{MONO if c_.startswith('classList') else SANS};font-size:26px;line-height:1.4;font-weight:700;color:{GR}", e(c_)) + '</div>')
 o.append(f'<div{STAGGER(1, 60)} style="position:absolute;left:96px;top:244px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
-W("trouble", o, "막혔을 때 보는 표예요. document is not defined는 node로 돌렸다는 뜻이니 브라우저에서 열어요. Cannot set properties of null은 querySelector가 못 찾았다는 뜻이에요. script가 head에 있는지, 선택자에 샵과 점을 맞게 붙였는지 봐요. 화면이 하나도 안 바뀌면 main.js가 안 읽혔을 수 있으니 Console에서 404를 찾아요. 오류가 없는데 이상하면 Elements를 열어 DOM을 직접 봐요. 오늘 본 함정 셋은 오류 없이 화면만 달랐어요.")
+W("trouble", o, "막혔을 때 보는 표예요. document is not defined는 node로 돌렸다는 뜻이니 브라우저에서 열어요. Cannot set properties of null은 querySelector가 못 찾았다는 뜻이에요. script가 head에 있는지, 선택자에 샵과 점을 맞게 붙였는지 봐요. 화면이 하나도 안 바뀌면 main.js가 안 읽혔을 수 있으니 Console에서 404를 찾아요. 오류가 없는데 이상하면 Elements를 열어 DOM을 직접 봐요. 오늘 본 함정 셋은 오류 없이 화면만 달랐어요. 고친 내용이 안 나올 때는 저장부터 의심하기 쉬운데, 이름이 같은 main.js가 다른 폴더에도 있어서 그쪽을 고치고 있을 때도 많아요. VS Code 왼쪽 위의 폴더 이름이 js-web인지 먼저 봐요.")
 
 o = [sec("recap")] + head("정리", "이럴 때 이걸 써요")
 RC = [("태그 하나 찾기", "querySelector", 'document.querySelector("#today")', JSC),
@@ -272,7 +282,7 @@ for k, (when, what, code, c) in enumerate(RC):
                  + p(f"flex:1;font-family:{MONO};font-size:25px;color:{SUB};white-space:pre", light(code)) + '</div>')
 o.append(f'<div{STAGGER(1, 70)} style="position:absolute;left:96px;top:200px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
 o.append(f'<div{rise(2)} style="position:absolute;left:96px;top:830px;width:1728px;height:130px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:2px solid {LINE};display:flex;flex-direction:row;align-items:center;gap:28px;padding:0 36px">'
-         + p(f"font-size:28px;font-weight:700;color:{WEB};white-space:nowrap", "다음 75")
+         + p(f"font-size:28px;font-weight:700;color:{WEB};white-space:nowrap", "다음 9강")
          + p(f"font-size:28px;line-height:1.45;color:{INK}", "이벤트: 버튼을 누르거나 글자를 칠 때 함수를 불러서, 오늘 배운 DOM 바꾸기를 그때그때 해요.") + '</div>')
 W("recap", o, "오늘 배운 것을 언제 쓰는지로 정리해요. 태그 하나를 찾을 때는 querySelector, 글자를 읽거나 바꿀 때는 textContent, 모양을 바꿀 때는 classList로 CSS class를 붙이고 떼요. 새 태그는 createElement로 만들고 append로 붙여요. 배열을 화면 목록으로 만들 때는 for...of 안에서 만들고 꾸미고 붙여요. 오늘 코드는 페이지를 열 때 한 번만 돌았어요. 다음 9강에서는 버튼을 누를 때마다 돌게 만들어요.")
 
