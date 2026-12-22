@@ -69,7 +69,7 @@
     {
      "id": "s2",
      "q": "받은 스크립트에서 `sudo`를 세었더니 아래처럼 나왔어요. 다음에 할 일로 알맞은 것은 무엇인가요?",
-     "code": "~/practice/setup $ grep -c sudo setup.sh\n3",
+     "code": "~/setup $ grep -c sudo setup.sh\n3",
      "choices": [
       "3번 실행해야 끝나는 스크립트이니 세 번 실행해요",
       "오류가 세 개라서 파일을 다시 받아요",

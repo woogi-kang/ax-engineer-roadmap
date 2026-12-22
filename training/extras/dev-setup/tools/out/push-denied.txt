@@ -1,5 +1,5 @@
-~ % cd practice/first-push
-~/practice/first-push % git push origin main
+~ % cd first-push
+~/first-push % git push origin main
 Username for 'https://github.com': kim
 Password for 'https://kim@github.com': 
 remote: Invalid username or token. Password authentication is not supported for Git operations.

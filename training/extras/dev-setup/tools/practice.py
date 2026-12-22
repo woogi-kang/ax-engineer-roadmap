@@ -5,7 +5,7 @@ Usage: python3 tools/practice.py (run tools/demo.py first)
 import json, os, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SETUP, FIRST = "~/practice/setup", "~/practice/first-push"
+SETUP, FIRST = "~/setup", "~/first-push"
 
 
 def out(name):
