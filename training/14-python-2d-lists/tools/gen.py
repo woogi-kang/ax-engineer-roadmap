@@ -360,14 +360,14 @@ W("ready", o, "터미널과 Git 9강에서 만든 hello-uv 폴더를 열고 1, 2
 # ---------- part 1: in / not in ----------
 o = [sec("in-why")] + head(EB1, "count나 index로 있는지 물으면 한 번 더 따져야 해요", T1)
 T, Wd = 240, 1180
-c = {"id": "c-iw", "lines": ['menu = ["coffee", "latte", "cake"]', 'print(menu.count("juice"))', 'menu.index("juice")'], "n": 1, "out": ["0", "ValueError: 'juice' is not in list"]}
+c = {"id": "c-iw", "lines": ['menu = ["coffee", "latte", "cake"]', 'print(menu.count("juice"))', 'menu.index("juice")'], "n": 1, "out": ["0", "ValueError: list.index(x): x not in list"]}
 o += cell(c, 96, T, Wd)
 o.append(LS(1, 96, T, Wd, 3, 1, bar=T1))
 o.append(tag(tx(96, ["0"]), oy(T, 3, 0), "0개라서 없다는 뜻이에요", T1, 1))
 o.append(LS(2, 96, T, Wd, 3, 2, bar=RED))
 o.append(shake(2, "c-iw-o1"))
 o.append(lspot_off(3))
-EW = tw("ValueError: 'juice' is not in list")
+EW = tw("ValueError: list.index(x): x not in list")
 o.append(box(2, cx(96) - 12, oy(T, 3, 1) - 27, EW + 24, 54))
 o.append(tag(cx(96) + EW + 40, oy(T, 3, 1), "없으면 오류로 멈춰요", RED, 2))
 o.append(p(f"position:absolute;left:96px;top:660px;font-size:32px;font-weight:700;color:{T1}", "있는지만 묻고 싶을 때는 이렇게 써요", bi("fade", 3)))
@@ -610,7 +610,7 @@ o += rule_rows(1000, 240, 824, [[("[90, 100, 77]", "code", INK), ("267", "code",
                widths, rh=96, head_=["row", "sum(row)", "total", "count"], fs=30, orders=[2, 3, 4])
 o.append(p(f"position:absolute;left:1000px;top:198px;font-size:24px;font-weight:700;color:{GRAY}", "for가 한 번 돌 때마다", bi("fade", 1)))
 o.append(f'<div{bi("rise", 5)} style="position:absolute;left:1000px;top:690px;width:824px;display:flex;flex-direction:column;gap:14px">'
-         + mono("755 / 9 = 83.888...", 40, INK) + p(f"font-size:30px;font-weight:700;color:{T6}", ":.1f 로 소수점 한 자리만 보여 줘요 (13)") + '</div>')
+         + mono("755 / 9 = 83.888...", 40, INK) + p(f"font-size:30px;font-weight:700;color:{T6}", ":.1f 로 소수점 한 자리만 보여 줘요 (2강)") + '</div>')
 o.append(caption("total과 count는 for 앞에서 0으로 한 번만 시작해요.", 6))
 o = [re.sub(r'<p( id="c-mt-o0")', lambda m: "<p" + m.group(1) + COUNT(5), x) for x in o]
 W("m-total", o, "2강의 for 합계 장처럼 for 앞에서 total을 0으로 시작해요. 이번에는 행마다 sum(row)를 더해서 표 전체의 합계를 쌓아요. count에는 len(row)를 더해서 칸 수를 세요. 세 행을 돌고 나면 total은 755, count는 9예요. 평균은 755 나누기 9라 83.888...인데, 2강에서 배운 .1f로 소수점 한 자리만 보여 줘요. total = 0을 for 안에 넣으면 행마다 0으로 돌아가서 합계가 쌓이지 않아요." + REAL)
@@ -686,7 +686,7 @@ cmp_rows = [["만들기", (two("[90, 85, 77]"), "code"), (two("[[90, 85, 77], ..
             ["더하기", (two("xs.append(5)"), "code"), (two("scores.append([80, 70, 60])"), "code")],
             ["in", (two("85 in xs"), "code"), (two("85 in scores", "[0]"), "code")],
             ["자르기", (two("xs[:2]"), "code"), (two("scores[:2]  scores[1]", "[:2]"), "code")]]
-o += rule_rows(96, 236, 1728, cmp_rows, [220, 560, 860], rh=88, head_=["", "리스트 (13)", "2차원 리스트 (14)"], fs=30, orders=[1] * 7, delay=80)
+o += rule_rows(96, 236, 1728, cmp_rows, [220, 560, 860], rh=88, head_=["", "리스트 (2강)", "2차원 리스트 (3강)"], fs=30, orders=[1] * 7, delay=80)
 o.append(caption("안쪽까지 가려면 번호를 하나 더 붙여요.", 3))
 W("m-compare", o, "2강에서 배운 리스트와 이번 2차원 리스트를 나란히 놓았어요. 만들기, 꺼내기, len, for, append, in, 자르기를 모두 같은 문법으로 써요. 다른 점은 안쪽까지 가려면 번호를 하나 더 붙인다는 것뿐이에요. 색이 다른 부분이 그 번호예요. len(scores)와 for row in scores는 바깥 리스트, 행 단위로 움직인다는 것도 같이 기억해요.")
 
@@ -728,7 +728,7 @@ W("m-trap", o, "2강에서 a * 2처럼 리스트에 곱하기를 하면 값이 �
 o = [sec("m-err")] + head(EB2, "번호가 넘치면 IndexError, 개수가 다르면 ValueError예요", T6)
 errs = [("scores[5][0]", "IndexError: list index out of range", "행은 0~3번, 네 개뿐이에요", 13, "out of range"),
         ("scores[0][9]", "IndexError: list index out of range", "0행 안의 칸도 0~3번이에요", 14, "out of range"),
-        ("kor, eng, math = scores[0]", "ValueError: too many values to unpack (expected 3)", "한 행에 값이 네 개예요", 15, "expected 3")]
+        ("kor, eng, math = scores[0]", "ValueError: too many values to unpack (expected 3, got 4)", "한 행에 값이 네 개예요", 15, "expected 3, got 4")]
 Wd = 1160
 for k, (code, err, why, n_, key) in enumerate(errs):
     T = 236 + k * 200
@@ -740,7 +740,7 @@ o.append(shake(1, "c-me0-o0"))
 o.append(f'<div{bi("rise", 4)} style="position:absolute;left:96px;top:{236 + 3 * 200 + 10}px;display:flex;flex-direction:row;align-items:center;gap:28px">'
          + p(f"font-size:32px;font-weight:700;color:{GR}", "확인하기") + mono("len(scores)", 32, INK) + p(f"font-size:30px;color:{SUB}", "행 수 4") + mono("len(scores[0])", 32, INK) + p(f"font-size:30px;color:{SUB}", "열 수 4") + '</div>')
 o.append(caption("두 IndexError는 메시지가 같아요. 앞 번호와 뒤 번호 중 어느 쪽이 넘쳤는지 len으로 봐요.", 5))
-W("m-err", o, "2차원 리스트에서 자주 나는 오류예요. 행과 열을 하나씩 더해서 scores는 이제 4행 4열이에요. scores[5][0]은 없는 5행을 꺼내서 IndexError예요. scores[0][9]는 0행은 있지만 그 안에 9열이 없어서 같은 IndexError예요. 메시지가 같으니까 앞 번호와 뒤 번호 중 어느 쪽이 넘쳤는지 len으로 확인해요. 한 행에 값이 네 개인데 변수를 세 개만 적어서 꺼내 담으면 ValueError가 나요. 변수 개수를 값 개수에 맞춰요." + REAL)
+W("m-err", o, "2차원 리스트에서 자주 나는 오류예요. 행과 열을 하나씩 더해서 scores는 이제 4행 4열이에요. scores[5][0]은 없는 5행을 꺼내서 IndexError예요. scores[0][9]는 0행은 있지만 그 안에 9열이 없어서 같은 IndexError예요. 메시지가 같으니까 앞 번호와 뒤 번호 중 어느 쪽이 넘쳤는지 len으로 확인해요. 한 행에 값이 네 개인데 변수를 세 개만 적어서 꺼내 담으면 ValueError가 나요. expected 3은 왼쪽 변수 수, got 4는 행에 든 값 수예요. 변수 개수를 값 개수에 맞춰요." + REAL)
 
 # ---------- part 3: real examples ----------
 o = [sec("x-report")] + head(EB3, "이름을 넣은 성적표를 칸 맞춰 찍어요", T3)
@@ -756,7 +756,7 @@ o.append(LS(2, 96, T, Wd, 7, 5, bar=T3))
 o.append(tag(TXc, ly(T, 5), "한 행의 값 네 개를 변수 네 개에", T3, 2))
 o.append(lspot_off(3))
 o.append(underline(3, cx(96, '    print(f"{name:<6}'), cx(96, '    print(f"{name:<6}{kor:>5}'), ly(T, 6) + 22, T3))
-o.append(tag(TXc, ly(T, 6), ":>5 는 오른쪽 맞춤 다섯 칸 (13)", T3, 3))
+o.append(tag(TXc, ly(T, 6), ":>5 는 오른쪽 맞춤 다섯 칸 (2강)", T3, 3))
 o.append(link(4, cx(96, '    print(f"{name:<6}{kor:>5}{eng:>5}{math:>5}")') + 50, ly(T, 6), cx(96, "park     60   75   99") + 16, oy(T, 7, 4), T3))
 o.append(tag(tx(96, ["park     60   75   99"]) + 40, oy(T, 7, 4), "학생이 늘어도 for 두 줄은 그대로예요", T3, 4, lead=False))
 o.append(caption("for 뒤 변수 개수가 행의 값 개수와 같아야 해요. 다르면 ValueError예요.", 5))
@@ -776,7 +776,7 @@ x_, y_, w_, h_ = g.rect(0, 1)
 o.append(cursor(1, x_ + w_ * 0.84, y_ + h_ * 0.78))
 o.append(g.value_cell(0, 1, "X", bi("pop", 1), color=INK, bg="#F8E6E6", border=RED))
 o.append(cursor_off(2))
-o.append(tag(tx(96, ["O X X O"]), oy(T, 8, 1), "join으로 행마다 한 줄 (13)", T3, 2))
+o.append(tag(tx(96, ["O X X O"]), oy(T, 8, 1), "join으로 행마다 한 줄 (2강)", T3, 2))
 x_, y_, w_, h_ = g.row_rect(2)
 o.append(lit(x_ - 8, y_ - 8, w_ + 16, h_ + 16, 3, T3, None, r=16))
 o.append(tag(tx(96, ["O X X O"]), oy(T, 8, 3), "2행의 찬 자리 2개", T3, 3))
@@ -811,7 +811,7 @@ W("x-cafe", o, "세 번째 예제는 카페의 사흘 판매표예요. 행은 �
 o = [sec("trouble")] + head("정리", "막히면 오류의 마지막 줄을 봐요", RED)
 tr = [("TypeError: 'in <string>' requires string as left operand, not int", "문자열 안에 숫자를 물었어요", '"3" in word'),
       ("IndexError: list index out of range", "행이나 열 번호가 넘쳤어요", "len()으로 확인"),
-      ("ValueError: too many values to unpack (expected 3)", "행의 값 개수와 변수 개수가 달라요", "변수를 값 수만큼"),
+      ("ValueError: too many values to unpack (expected 3, got 4)", "행의 값 개수와 변수 개수가 달라요", "변수를 값 수만큼"),
       ("[[9, 0, 0], [9, 0, 0], [9, 0, 0]]", "칸 하나만 바꿨는데 모든 행이 바뀌었어요", "행을 직접 적기"),
       ("95 in scores  →  False", "in은 바깥 한 겹만 봐요", "95 in scores[1]"),
       ('"P" in word  →  False', "대문자와 소문자가 달라요", '"p" in word')]
