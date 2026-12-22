@@ -330,10 +330,10 @@ o.append(bs.html())
 inp = dom("ex_search_full")["input"][0]["rect"]
 o.append(box(3, *bs.rect(inp, 6), DRAWER, 5, 12))
 o.append(tag(BX - 40, 200 + bs.h + 36, "새로고침 뒤: 검색칸과 3잔이 그대로", EFF, 3, 26, lead=False))
-o.append(p(f"position:absolute;left:96px;top:{xs.top + xs.h + 40}px;width:1130px;font-size:28px;line-height:1.6;color:{SUB};word-break:keep-all", "글자는 이미 글자라서 JSON을 거치지 않아요. 비었을 때를 위한 <b>??</b>는 자바스크립트 11강에서 배운 그대로예요.", fade(4)))
+o.append(p(f"position:absolute;left:96px;top:{xs.top + xs.h + 40}px;width:1130px;font-size:28px;line-height:1.6;color:{SUB};word-break:keep-all", "<b>shown</b> 줄은 11강에서 만든 그대로 두고 나머지만 옮겨요. 글자는 이미 글자라서 JSON을 거치지 않아요. 비었을 때를 위한 <b>??</b>는 자바스크립트 11강에서 배운 그대로예요.", fade(4)))
 o.append(sat_label(96, xs.top + xs.h + 150, "서랍에 이름이 둘이에요", DRAWER, fade(5), 24))
 o.append(drawer(96, xs.top + xs.h + 190, 1130, [("keyword", "모"), ("cart", short(FULL, 44))], 5, 24))
-W("xsearch", o, "검색어도 새로고침하면 사라지니까 같은 방법으로 기억할 수 있어요. 처음 값은 getItem으로 읽고, 없으면 자바스크립트 11강에서 배운 ??로 빈 글자를 써요. 검색어는 이미 글자라서 JSON을 거칠 필요가 없어요. 저장은 keyword가 바뀔 때 실행되는 effect에서 setItem으로 해요. 오른쪽은 모카 검색어 모를 입력하고 새로고침한 화면이에요. 검색칸에 글자가 남아 있고 장바구니도 3잔이에요. 서랍에 이름만 다르게 붙이면 여러 값을 따로 기억할 수 있어요." + PRET + SHOT + CLIP)
+W("xsearch", o, "검색어도 새로고침하면 사라지니까 같은 방법으로 기억할 수 있어요. 처음 값은 getItem으로 읽고, 없으면 자바스크립트 11강에서 배운 ??로 빈 글자를 써요. 검색어는 이미 글자라서 JSON을 거칠 필요가 없어요. 저장은 keyword가 바뀔 때 실행되는 effect에서 setItem으로 해요. 화면의 shown 줄은 이름만 거르는 짧은 모양이라, 그대로 옮기면 11강에서 만든 분류와 품절, 가격 조건이 사라져요. 오른쪽은 모카 검색어 모를 입력하고 새로고침한 화면이에요. 검색칸에 글자가 남아 있고 장바구니도 3잔이에요. 서랍에 이름만 다르게 붙이면 여러 값을 따로 기억할 수 있어요." + PRET + SHOT + CLIP)
 
 # what localStorage is not
 o = [sec("where")] + head(P6, "어디에 둘까요: state, localStorage, 서버")

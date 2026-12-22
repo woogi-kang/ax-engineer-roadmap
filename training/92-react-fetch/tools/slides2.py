@@ -240,7 +240,7 @@ o.append(arrow(1538, 655, 1466, 655, GRAY, 5, 5, 20))
 o.append(arrow(1320, 594, 1320, 346, RED, 5, 6, 22, dash=True))
 o.append(label(1320, 470, "또", RED, 5, 30, mono=False))
 o.append(caption(800, "서버 요청처럼 그리기 밖에서 할 일은 useEffect 안에 둬요", 8, INK, 30, x=1180, w=644))
-W("e_loop", o, f"fetch를 useEffect 밖, 컴포넌트 함수 몸통에 바로 쓰면 요청이 끝없이 가요. 그릴 때마다 fetch를 부르고, 답이 오면 setMenus가 다시 그리게 하고, 다시 그리면 또 fetch를 불러요. 고리가 닫히지 않아요. 서버 터미널에 요청 줄이 쉬지 않고 찍혀서, 이 장면을 찍는 몇 초 동안 {NT}줄이 찍혔어요. 화면은 멀쩡해 보여서 터미널을 봐야 알아요. 서버 요청처럼 그리기 밖에서 할 일은 늘 useEffect 안에 둬요. 코드의 then은 자바스크립트 12강에서 본 Promise의 then이에요." + PRET + SRV)
+W("e_loop", o, f"fetch를 useEffect 밖, 컴포넌트 함수 몸통에 바로 쓰면 요청이 끝없이 가요. 그릴 때마다 fetch를 부르고, 답이 오면 setMenus가 다시 그리게 하고, 다시 그리면 또 fetch를 불러요. 고리가 닫히지 않아요. 서버 터미널에 요청 줄이 쉬지 않고 찍혀서, 이 장면을 찍는 몇 초 동안 {NT}줄이 찍혔어요. 화면은 멀쩡해 보여서 터미널을 봐야 알아요. 브라우저가 받아 둔 답을 다시 쓰면 터미널에 줄이 안 찍힐 수도 있어요. 그때는 실습처럼 fetch에 cache: no-cache를 붙이면 줄이 찍혀요. 서버 요청처럼 그리기 밖에서 할 일은 늘 useEffect 안에 둬요. 코드의 then은 자바스크립트 12강에서 본 Promise의 then이에요." + PRET + SRV)
 
 # e_noawait
 o = [sec("e_noawait")] + head(P5, "res.json() 앞에 await를 빼면 data는 배열이 아니에요")

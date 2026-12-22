@@ -294,7 +294,7 @@ bc = Browser(1290, eT.top + eT.h + 40, 534, "children", y0=hdr["rect"][1] - 16, 
 bc.attrs = rise(3)
 o.append(bc.html())
 o.append(why("children으로 받으면 제목 칸 하나로 커피, 디저트처럼 안에 든 것이 다른 구역을 만들어요.", 4))
-W("children", o, "메뉴 위에 커피라는 구역 제목을 달고 싶어요. 제목과 안에 든 카드를 묶는 MenuSection 컴포넌트를 만들어요. MenuList는 <MenuSection title=\"커피\">로 열고, 카드 세 장을 넣은 뒤 </MenuSection>으로 닫아요. title은 지금까지처럼 속성으로 넘긴 props예요. 여는 태그와 닫는 태그 사이에 넣은 카드 세 장은 children이라는 이름의 props로 자식에게 넘어가요. MenuSection은 { title, children }으로 꺼내 받고, 그리고 싶은 자리에 {children}을 적어요. children의 타입은 React가 그릴 수 있는 것이라는 뜻의 ReactNode예요. 맨 위에 import type { ReactNode } from \"react\";로 가져와요. type만 가져올 때는 import 뒤에 type을 붙여요." + SHOT + PRET)
+W("children", o, "메뉴 위에 커피라는 구역 제목을 달고 싶어요. 제목과 안에 든 카드를 묶는 MenuSection 컴포넌트를 만들어요. MenuList는 <MenuSection title=\"커피\">로 열고, 카드 세 장을 넣은 뒤 </MenuSection>으로 닫아요. title은 지금까지처럼 속성으로 넘긴 props예요. 여는 태그와 닫는 태그 사이에 넣은 카드 세 장은 children이라는 이름의 props로 자식에게 넘어가요. MenuSection은 { title, children }으로 꺼내 받고, 그리고 싶은 자리에 {children}을 적어요. children의 타입은 React가 그릴 수 있는 것이라는 뜻의 ReactNode예요. 라떼 줄은 짧게 보이려고 size를 뺐어요. 앞에서 넣은 size=\"L\"은 그대로 둬요. 맨 위에 import type { ReactNode } from \"react\";로 가져와요. type만 가져올 때는 import 뒤에 type을 붙여요." + SHOT + PRET)
 
 o = [sec("readonly")] + head(P3, "받은 props를 고치면 화면이 하얗게 비어요")
 eR = eds("readonly", MC, a=7, b=13, top=196, w=1100, fs=26)

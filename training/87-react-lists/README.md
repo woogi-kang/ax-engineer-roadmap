@@ -202,6 +202,48 @@ console.log(c);
 
 `c`는 `{ }`로 열고 `return`을 빼서 돌려준 값이 없어요.
 
+### 7. 더 해 보기: 디저트 목록
+
+31쪽의 디저트 목록이에요. `src/data/menu.ts` 맨 아래에 배열을 하나 더해요.
+
+```tsx
+export const desserts: Menu[] = [
+  { id: 101, name: "치즈케이크", price: 6000, soldOut: false },
+  { id: 102, name: "쿠키", price: 3000, soldOut: false },
+];
+```
+
+`src/components/DessertList.tsx`
+
+```tsx
+import MenuCard from "./MenuCard";
+import { desserts } from "../data/menu";
+
+function DessertList() {
+  return (
+    <section>
+      <h2 className="mt-10 text-center text-3xl font-bold text-amber-900">
+        디저트
+      </h2>
+      {desserts.map((m) => (
+        <MenuCard
+          key={m.id}
+          name={m.name}
+          price={m.price}
+          soldOut={m.soldOut}
+        />
+      ))}
+    </section>
+  );
+}
+
+export default DessertList;
+```
+
+`App.tsx`에 `import DessertList from "./components/DessertList";`를 더하고 `<MenuList />` 바로 아래에 `<DessertList />`를 놓아요. 메뉴 아래에 치즈케이크와 쿠키 카드가 나와요.
+
+9강은 4번까지 한 모양에서 시작해요. 해 봤으면 `App.tsx`에 더한 두 줄을 빼고 `DessertList.tsx`를 지워요. 남겨 두면 10강에서 카드에 새 props를 더한 뒤 `npm run build`가 이 파일 때문에 멈춰요. `desserts` 배열은 남겨도 돼요.
+
 ## 명령어 요약
 
 | 명령 | 하는 일 |
