@@ -14,33 +14,51 @@
             "대기실에 파일을 올리는 방법"
           ],
           "answer": 1,
+          "notes": [
+            "커밋을 취소하는 명령은 `git reset`이에요. 이 안내는 커밋하지 않은 변경을 다뤄요.",
+            "",
+            "받아 오는 명령은 `git fetch`나 `git pull`이에요. `discard changes`는 변경을 버린다는 뜻이에요.",
+            "대기실에 올리는 안내는 `git add <file>...` 줄이에요. 이 화면에서는 그 줄을 뺐어요."
+          ],
           "explain": "`git restore <file>`은 작업 폴더의 고친 내용을 버리는 명령이에요. status의 괄호 안 안내가 다음에 칠 명령을 알려 줘요.",
           "page": 5
         },
         {
           "id": "r2",
-          "q": "login.md를 덮어써서 아래 `git diff`가 나왔어요. `git restore login.md`를 치면 어떻게 되나요?",
-          "code": "@@ -1,3 +1 @@\n-# 로그인\n-아이디\n-비밀번호\n+로그인 버튼",
+          "q": "카페 메뉴를 고치다가 `git diff`를 봤어요. add는 아직 안 했어요. `git restore menu.md`를 치면 파일에 무엇이 남나요?",
+          "code": "-아메리카노 4000\n+아메리카노 4500\n 라테 4500\n+유자차 5000",
           "choices": [
-            "`+` 줄은 사라지고 `-` 세 줄이 돌아와요",
-            "`-` 세 줄이 사라지고 `+` 줄만 남아요",
-            "마지막 커밋이 지워져요",
-            "두 모습이 충돌 표시로 함께 남아요"
+            "아메리카노 4500, 라테 4500, 유자차 5000",
+            "아메리카노 4000, 라테 4500",
+            "아메리카노 4000, 라테 4500, 유자차 5000",
+            "아메리카노 4500, 라테 4500"
           ],
-          "answer": 0,
-          "explain": "`-` 줄은 원래 있던 줄, `+` 줄은 새로 생긴 줄이에요. restore를 치면 `+` 줄이 사라지고 `-` 줄이 돌아와요. 그래서 버리기 전에 `+` 줄 중 남길 게 있는지 봐요.",
+          "answer": 1,
+          "notes": [
+            "`+` 줄은 새로 고친 내용이에요. restore를 치면 이 두 줄이 사라져요.",
+            "",
+            "restore는 파일을 통째로 되돌려요. 마음에 드는 새 줄만 골라 남기지 않아요.",
+            "고친 값 4500도 `+` 줄이에요. 유자차와 함께 사라져요."
+          ],
+          "explain": "`-` 줄은 원래 있던 줄, `+` 줄은 새로 생긴 줄이에요. restore를 치면 `+` 두 줄이 사라지고 `-` 줄이 돌아와요. 유자차를 남기고 싶었다면 버리기 전에 `git diff`에서 알아챘어야 해요.",
           "page": 6
         },
         {
           "id": "r3",
           "q": "`git restore`로 버린 줄을 다시 찾을 수 있나요?",
           "choices": [
-            "`git reflog`로 찾을 수 있어요",
-            "휴지통에서 꺼내면 돼요",
-            "`git revert`로 되돌릴 수 있어요",
-            "찾을 수 없어요. 커밋하지 않은 변경은 Git에 기록이 없어요"
+            "`git reflog`에서 버리기 전 모습을 찾아요",
+            "컴퓨터 휴지통에서 파일을 꺼내요",
+            "`git revert`로 버린 일을 취소해요",
+            "커밋한 적이 없어서 찾을 수 없어요"
           ],
           "answer": 3,
+          "notes": [
+            "reflog는 이름표가 옮겨 다닌 커밋만 기억해요. 커밋하지 않은 줄은 적혀 있지 않아요.",
+            "Git은 버린 내용을 휴지통으로 보내지 않고 파일을 바로 덮어써요.",
+            "`git revert`는 이미 한 커밋을 취소하는 커밋을 만들어요. 커밋한 적이 없으면 쓸 수 없어요.",
+            ""
+          ],
           "explain": "커밋하지 않은 변경은 Git에 기록이 없어요. reflog도 커밋만 기억해서 소용없어요. 먼저 `git diff`로 보고, 남길 게 있으면 커밋부터 해요.",
           "page": 8
         }
@@ -59,20 +77,33 @@
             "`git stash`"
           ],
           "answer": 2,
+          "notes": [
+            "memo.md는 아직 커밋한 적이 없고 대기실에 방금 올린 모습 그대로예요. 쳐도 대기실에 남아요.",
+            "커밋을 취소하고 고친 파일까지 되돌려요. 대기실에서 하나만 내리는 일이 아니에요.",
+            "",
+            "대기실과 작업 폴더의 변경을 모두 서랍에 넣어요. memo.md만 내리지 못해요."
+          ],
           "explain": "`git restore --staged 파일`은 대기실에서만 내려요. memo.md 파일은 작업 폴더에 그대로 남고, 처음 만든 파일이라 다시 Untracked가 돼요.",
           "page": 10
         },
         {
           "id": "s2",
-          "q": "login.md에 `아이디 저장` 줄을 붙여 add한 뒤 `git restore --staged login.md`를 쳤어요. `아이디 저장` 줄은 어떻게 되나요?",
+          "q": "`우유` 한 줄만 있는 shop.md를 커밋했어요. 그 뒤 아래처럼 쳤어요. 마지막 `cat`에는 무엇이 나오나요?",
+          "code": "echo \"달걀\" >> shop.md\ngit add shop.md\necho \"빵\" >> shop.md\ngit restore shop.md\ncat shop.md",
           "choices": [
-            "작업 폴더에 그대로 남아요",
-            "파일에서 사라져요",
-            "바로 커밋돼요",
-            "서랍(stash)으로 들어가요"
+            "우유",
+            "우유, 달걀, 빵",
+            "우유, 달걀",
+            "달걀"
           ],
-          "answer": 0,
-          "explain": "`--staged`가 붙으면 대기실만 바꿔요. `git diff`에 `+아이디 저장`이 그대로 나와요. 이 줄까지 버리려면 이어서 `git restore login.md`를 한 번 더 쳐요.",
+          "answer": 2,
+          "notes": [
+            "처음 커밋한 모습이에요. `git restore --staged shop.md`까지 먼저 쳤다면 이렇게 돼요.",
+            "빵은 작업 폴더에만 있던 줄이라 대기실 모습으로 덮어쓰면 사라져요.",
+            "",
+            "대기실에는 우유와 달걀이 함께 있어요. 파일 전체 모습을 가져오니 우유도 남아요."
+          ],
+          "explain": "`git restore`는 대기실 모습을 작업 폴더로 가져와요. 대기실에는 달걀까지 올린 모습이 있어서 빵만 사라져요. 달걀까지 버리려면 `git restore --staged shop.md`를 먼저 치고 `git restore shop.md`를 쳐요.",
           "page": 11
         }
       ]
@@ -91,21 +122,33 @@
             "`git stash drop`"
           ],
           "answer": 1,
+          "notes": [
+            "pull은 할 수 있게 되지만, 고치던 내용이 사라지고 되찾을 수 없어요.",
+            "",
+            "push는 커밋을 올리는 명령이에요. 커밋하지 않은 변경은 그대로 남아서 pull이 또 멈춰요.",
+            "drop은 서랍에 있는 것을 지워요. 아직 넣은 것도 없고, 고치던 파일은 그대로예요."
+          ],
           "explain": "덜 끝난 변경은 `git stash`로 서랍에 넣어요. 작업 폴더가 마지막 커밋 모습으로 돌아가서 pull할 수 있어요. restore는 고친 내용을 버려요.",
           "page": 12
         },
         {
           "id": "t2",
-          "q": "`git stash list`가 아래처럼 나와요. 가장 최근에 넣은 것은 어느 줄인가요?",
-          "code": "stash@{0}: WIP on main: dd746b3 feat: 비밀번호 재설정에 이메일 안내 추가\nstash@{1}: WIP on main: dd746b3 feat: 비밀번호 재설정에 이메일 안내 추가",
+          "q": "`git stash list`가 아래처럼 나와요. 지금 main에 있는데 `git stash pop`을 치면 무엇이 나오나요?",
+          "code": "stash@{0}: WIP on feature/coupon: cb95f54 feat: 쿠폰 칸 추가\nstash@{1}: WIP on main: 8feeb6f feat: 장바구니 화면 추가",
           "choices": [
-            "`stash@{1}`",
-            "둘 다 같은 시각에 넣어서 알 수 없어요",
-            "`dd746b3` 커밋",
-            "`stash@{0}`"
+            "main에서 넣은 장바구니 작업",
+            "두 작업이 한꺼번에",
+            "지금 브랜치와 이름이 같은 `stash@{1}`",
+            "feature/coupon에서 넣은 쿠폰 작업"
           ],
           "answer": 3,
-          "explain": "새로 넣은 것이 늘 `{0}`이고 예전 것은 `{1}`로 밀려요. pop은 맨 위 `{0}`부터 꺼내요. `dd746b3`은 넣을 때의 마지막 커밋이에요.",
+          "notes": [
+            "번호가 클수록 먼저 넣은 거예요. main에서 넣은 장바구니 작업은 아직 서랍에 남아요.",
+            "pop은 한 번에 하나만 꺼내요. 두 개를 꺼내려면 두 번 쳐요.",
+            "pop은 지금 있는 브랜치를 따지지 않아요. 번호만 보고 맨 위 것을 꺼내요.",
+            ""
+          ],
+          "explain": "새로 넣은 것이 늘 `{0}`이고 pop은 맨 위 `{0}`부터 꺼내요. 쿠폰 작업이 main에 얹혀서 헷갈리거나 충돌이 날 수 있어요. 치기 전에 `on` 뒤의 브랜치 이름을 보고, 넣었던 브랜치로 돌아가서 꺼내요.",
           "page": 14
         },
         {
@@ -119,6 +162,12 @@
             "충돌이 나서 서랍을 남겼다는 뜻이에요"
           ],
           "answer": 0,
+          "notes": [
+            "",
+            "고친 내용은 작업 폴더로 돌아왔어요. 지운 것은 서랍에 있던 사본이에요.",
+            "서랍은 내 컴퓨터에만 있어요. push해도 올라가지 않아요.",
+            "충돌이 나서 남겼을 때는 `The stash entry is kept in case you need it again.`이 나와요."
+          ],
           "explain": "pop은 서랍에서 꺼내 작업 폴더에 다시 얹고, 꺼낸 서랍은 지워요. Dropped 줄이 서랍에서 지웠다는 뜻이에요. 서랍은 내 컴퓨터에만 있어요.",
           "page": 16
         }
@@ -129,20 +178,26 @@
       "questions": [
         {
           "id": "v1",
-          "q": "`git restore 파일`과 `git reset HEAD~1`의 차이로 맞는 것은 무엇인가요?",
+          "q": "어제 login.md를 커밋했고 오늘 같은 파일을 더 고쳤어요. add는 안 했어요. 어제 커밋은 남기고 오늘 고친 것만 버리려면 무엇을 치나요?",
           "choices": [
-            "둘 다 커밋을 하나 취소해요",
-            "restore는 이름표를 옮기고, reset은 파일만 바꿔요",
-            "restore는 커밋은 그대로 두고 파일만 바꾸고, reset은 이름표를 한 칸 뒤로 옮겨 커밋을 취소해요",
-            "restore는 push한 뒤에만, reset은 push 전에만 써요"
+            "`git reset HEAD~1`",
+            "`git reset --hard HEAD~1`",
+            "`git restore login.md`",
+            "`git restore --staged login.md`"
           ],
           "answer": 2,
-          "explain": "restore는 커밋을 건드리지 않고 ① ②의 파일만 바꿔요. reset은 이름표를 뒤로 옮겨 커밋을 취소해요. 커밋하기 전에는 restore, 커밋한 뒤에는 reset이나 revert예요.",
+          "notes": [
+            "어제 커밋이 취소돼요. 오늘 고친 내용은 오히려 파일에 그대로 남아요.",
+            "어제 커밋까지 없어져요. 남기려던 커밋이라 쓰면 안 돼요.",
+            "",
+            "대기실만 되돌리는 명령이에요. add한 게 없어서 파일은 그대로예요."
+          ],
+          "explain": "restore는 커밋을 그대로 두고 파일만 바꿔요. reset은 이름표를 뒤로 옮겨 커밋을 취소해요. 커밋하기 전 변경을 버릴 때는 restore, push 전에 커밋을 취소할 때는 reset이에요.",
           "page": 17
         },
         {
           "id": "v2",
-          "q": "고치던 게 있는데 버릴지 남길지 모르겠어요. 덱에서 가장 안전하다고 한 것은 무엇인가요?",
+          "q": "고치던 게 있는데 버릴지 남길지 아직 정하지 못했어요. 나중에 어느 쪽으로든 갈 수 있는 방법은 무엇인가요?",
           "choices": [
             "`git restore 파일`",
             "`git stash`로 치웠다가 `git stash pop`",
@@ -150,7 +205,13 @@
             "`git reset --hard HEAD~1`"
           ],
           "answer": 1,
-          "explain": "stash는 지우지 않고 서랍에 넣어 두니 가장 안전해요. restore는 되찾을 수 없어요.",
+          "notes": [
+            "마음이 바뀌어도 버린 내용을 되찾을 수 없어요.",
+            "",
+            "모든 파일의 변경을 한 번에 버려요. 되찾을 수 없는 건 같아요.",
+            "마지막 커밋과 고치던 내용이 함께 사라져요."
+          ],
+          "explain": "stash는 지우지 않고 서랍에 넣어 둬요. 필요하면 `git stash pop`으로 꺼내고, 필요 없으면 `git stash drop`으로 지워요. restore로 버린 변경은 되찾을 수 없어요.",
           "page": 18
         }
       ]
@@ -168,20 +229,32 @@
             "`git stash drop`으로 남은 서랍을 지워요"
           ],
           "answer": 3,
+          "notes": [
+            "한 번 더 꺼내면 이미 풀어 둔 파일에 같은 변경을 또 얹으려고 해요.",
+            "충돌을 풀어 둔 내용이 있어요. 버리는 명령은 필요 없어요.",
+            "푼 결과를 다시 서랍에 넣게 돼요. 서랍에는 같은 작업이 두 개 쌓여요.",
+            ""
+          ],
           "explain": "충돌이 나면 pop이 서랍을 비우지 않아요. 파일에 반영한 뒤 `git stash drop`으로 서랍을 지우고, 늘 하던 대로 커밋하고 push해요.",
           "page": 20
         },
         {
           "id": "m2",
-          "q": "새로 만든 파일만 있는데 `git stash`를 쳤더니 `No local changes to save`가 나와요. 어떻게 하나요?",
+          "q": "커밋했던 login.md를 고치고 signup.md를 새로 만들었어요. add 없이 `git stash`를 치고 `git status`를 보면 어떻게 나오나요?",
           "choices": [
-            "`git add 파일`로 올린 뒤 `git stash`해요",
-            "`git stash pop`을 먼저 쳐요",
-            "`git restore --staged 파일`을 쳐요",
-            "`git config --global pull.rebase false`를 쳐요"
+            "`signup.md`가 Untracked로 남아 있어요",
+            "`nothing to commit, working tree clean`이 나와요",
+            "`login.md`가 modified로 남아 있어요",
+            "`No local changes to save`가 나오고 둘 다 남아 있어요"
           ],
           "answer": 0,
-          "explain": "Git이 아직 모르는 Untracked 파일은 stash에 들어가지 않아요. `git add`로 올린 뒤 stash해요.",
+          "notes": [
+            "",
+            "새 파일은 Git이 아직 몰라서 서랍에 들어가지 않아요. 작업 폴더에 남아 있어요.",
+            "고친 login.md는 서랍에 들어갔어요. 남는 건 새로 만든 signup.md예요.",
+            "Git이 아는 파일에 고친 게 하나라도 있으면 stash가 돼요. 이 메시지는 새 파일만 있을 때 나와요."
+          ],
+          "explain": "stash는 Git이 아는 파일의 변경만 넣어요. login.md는 서랍으로 들어가고 signup.md는 그대로 남아요. 새 파일도 넣으려면 `git add signup.md`를 먼저 쳐요.",
           "page": 21
         }
       ]
@@ -193,26 +266,39 @@
           "id": "w1",
           "q": "팀원이 먼저 push했고 나는 고치던 중이에요. 받고 나서 커밋하는 순서로 맞는 것은 무엇인가요?",
           "choices": [
-            "`git stash pop`, `git pull origin main`, `git stash`",
-            "`git pull origin main`, `git stash`, `git stash pop`",
+            "`git stash pop`, `git pull origin main`, `git stash`, add와 commit, `git push origin main`",
+            "`git pull origin main`, `git stash`, `git stash pop`, add와 commit, `git push origin main`",
             "`git stash`, `git pull origin main`, `git stash pop`, add와 commit, `git push origin main`",
-            "`git restore login.md`, `git pull origin main`, `git push origin main`"
+            "`git restore login.md`, `git pull origin main`, add와 commit, `git push origin main`"
           ],
           "answer": 2,
+          "notes": [
+            "아직 넣은 게 없는데 먼저 꺼내요. 고치던 게 그대로라 pull에서 멈춰요.",
+            "고치던 게 있는 채로 pull부터 쳐서 멈춰요. stash가 먼저예요.",
+            "",
+            "restore가 고치던 내용을 버려요. 받을 수는 있지만 내 작업이 사라져요."
+          ],
           "explain": "stash, pull, pop으로 받은 뒤 add, commit, push해요. stash를 쓰면 팀원 커밋 위에 내 커밋이 올라가서 `git log`가 merge 커밋 없이 한 줄로 이어져요.",
           "page": 22
         },
         {
           "id": "w2",
-          "q": "feature/login에서 stash하고 main으로 가서 급한 일을 마쳤어요. 서랍은 어디에서 꺼내야 하나요?",
+          "q": "급한 일을 마치고 main에 있어요. `git stash list`에 아래 한 줄이 있어요. 하던 결제 작업을 이어서 하려면 어떤 순서로 치나요?",
+          "code": "stash@{0}: WIP on feature/pay: 7fe649e feat: 결제 화면 추가",
           "choices": [
-            "main에서 바로 `git stash pop`",
-            "넣었던 feature/login으로 돌아가서 `git stash pop`",
-            "어느 브랜치든 서랍이 따로 있어서 상관없어요",
-            "GitHub에서 받아 와야 해요"
+            "`git stash pop`, `git checkout feature/pay`",
+            "`git checkout feature/pay`, `git stash pop`",
+            "`git stash drop`, `git checkout feature/pay`",
+            "`git checkout feature/pay`, `git pull origin feature/pay`"
           ],
           "answer": 1,
-          "explain": "서랍은 저장소에 하나라 다른 브랜치에서도 같은 서랍이 보여요. 다른 브랜치에서 pop하면 그 브랜치에 얹혀서 헷갈려요. stash list의 `on feature/login` 부분을 보고 넣었던 브랜치에서 꺼내요.",
+          "notes": [
+            "main에 결제 작업이 얹혀요. 그대로 커밋하면 덜 끝난 작업이 main에 들어가요.",
+            "",
+            "drop은 꺼내지 않고 지워요. 결제 작업이 사라져요.",
+            "서랍은 내 컴퓨터에만 있어요. pull로 받아 올 수 없어요."
+          ],
+          "explain": "서랍은 저장소에 하나라 어느 브랜치에서든 같은 것이 보여요. `on feature/pay` 부분을 보고 넣었던 브랜치로 먼저 돌아가서 꺼내요.",
           "page": 23
         }
       ]

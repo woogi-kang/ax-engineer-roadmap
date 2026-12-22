@@ -1,6 +1,6 @@
 # 터미널과 Git 7강 · 변경 취소와 임시 저장 (restore, stash)
 
-> 커밋하기 전의 변경을 다루는 명령 세 가지를 배워요. 고친 걸 버리는 `git restore`, add를 취소하는 `git restore --staged`, 고치던 걸 잠깐 치워 두는 `git stash`예요. 2강의 네 칸 그림과 `hello-git` 저장소의 `login.md`를 그대로 써요.
+> 커밋하기 전의 변경을 다루는 명령 세 가지를 배워요. 고친 걸 버리는 `git restore`, add를 취소하는 `git restore --staged`, 고치던 걸 잠깐 치워 두는 `git stash`예요. 2강의 네 칸 그림을 다시 쓰고, 세 줄짜리 `login.md`가 있는 새 저장소에서 연습해요.
 
 <!-- curriculum:top -->
 
@@ -76,9 +76,30 @@ pull이나 checkout이 `Please commit your changes or stash them`으로 멈추�
 
 ## 실습
 
+### 준비. 연습용 저장소 만들기
+
+앞에서 쓰던 `hello-git`에는 커밋이 여러 개 쌓여 있어서 결과가 다르게 나와요. 커밋이 하나뿐인 저장소를 새로 만들어요. GitHub에서 `hello-restore`라는 빈 저장소를 먼저 만들어요. README 추가는 체크하지 않아요. 주소의 `kim`은 내 GitHub 아이디로 바꿔요.
+
+```bash
+mkdir -p ~/practice
+cd ~/practice
+mkdir hello-restore
+cd hello-restore
+git init
+echo "# 로그인" > login.md
+echo "아이디" >> login.md
+echo "비밀번호" >> login.md
+git add login.md
+git commit -m "feat: 로그인 화면 추가"
+git remote add origin https://github.com/kim/hello-restore.git
+git push origin main
+```
+
+슬라이드 화면에는 저장소 이름이 `hello-git`으로 나와요. 파일 내용과 명령은 같아요.
+
 ### 1. 망친 파일 되돌리기
 
-GitHub에 올라간 커밋이 하나 있는 `hello-git` 저장소에서 시작해요. `login.md`에는 `# 로그인`, `아이디`, `비밀번호` 세 줄이 있어요.
+`login.md`에는 `# 로그인`, `아이디`, `비밀번호` 세 줄이 있어요.
 
 첫 줄은 실수예요. `>>` 대신 `>`를 써서 파일을 통째로 덮어써요.
 
@@ -186,7 +207,39 @@ git push origin main
 
 ### 4. pop에서 충돌이 나면
 
-팀원과 내가 같은 줄을 고쳤으면 `git stash pop`에서 충돌이 나요.
+팀원과 내가 같은 줄을 고쳤으면 `git stash pop`에서 충돌이 나요. 같은 저장소를 옆 폴더에 한 번 더 clone해서 팀원 몫까지 해 봐요.
+
+```bash
+cd ~/practice
+git clone https://github.com/kim/hello-restore.git hello-lee
+cd hello-lee
+```
+
+`hello-lee` 폴더의 `login.md`를 편집기로 열어 마지막 줄 `비밀번호 찾기`를 `비밀번호 재설정`으로 고치고 저장해요. 그다음 올려요.
+
+```bash
+git add login.md
+git commit -m "fix: 비밀번호 찾기를 재설정으로 바꾸기"
+git push origin main
+```
+
+이제 내 차례예요. `hello-restore` 폴더의 `login.md`에서 같은 마지막 줄을 `비밀번호 찾기 (이메일)`로 고치고 저장해요. 커밋하지 않고 서랍에 넣었다가 꺼내요.
+
+```bash
+cd ~/practice/hello-restore
+git stash
+git pull origin main
+git stash pop
+```
+
+`git stash pop`에서 이런 줄이 나와요.
+
+```
+CONFLICT (content): Merge conflict in login.md
+The stash entry is kept in case you need it again.
+```
+
+`login.md`를 열면 두 사람이 고친 줄이 표시와 함께 들어 있어요.
 
 ```
 <<<<<<< Updated upstream

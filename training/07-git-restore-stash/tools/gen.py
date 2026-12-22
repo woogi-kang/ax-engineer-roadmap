@@ -599,7 +599,7 @@ o += T.html()
 x, y, w_, h_ = T.line_box(8)
 o.append(shake(1, T.tid))
 o.append(box(2, x - 4, y - 4, w_ + 8, h_ + 8, RED))
-W("st0", o, "고치던 파일을 pull이 덮을 수 있으면 Git이 멈추고, 커밋하거나 stash 하라고 알려 줘요. 팀원 lee가 login.md 제목을 로그인 페이지로 고쳐 push했어요. 나는 같은 파일에 비밀번호 찾기를 쓰던 중이고, 아직 커밋하기엔 덜 끝났어요. 상자 친 줄이 해결 방법이에요. 같은 파일을 둘 다 고쳤을 때만 이 메시지가 나와요.")
+W("st0", o, "고치던 파일을 pull이 덮을 수 있으면 Git이 멈추고, 커밋하거나 stash 하라고 알려 줘요. 팀원 lee가 login.md 제목을 로그인 페이지로 고쳐 push했어요. 나는 같은 파일에 비밀번호 찾기를 쓰던 중이고, 아직 커밋하기엔 덜 끝났어요. 상자 친 줄이 해결 방법이에요. 같은 파일을 둘 다 고쳤을 때 이 메시지가 나와요. 내 커밋과 GitHub 커밋이 갈라져 있으면, git add만 해 둔 다른 파일 때문에 막히기도 해요. 그때도 git stash로 똑같이 풀어요.")
 
 o = stash_frame("st1", "git stash로 고치던 걸 서랍에 넣어요")
 o.append(doc("wd-doc", "wd", VW, "고치는 중", "red", marks={4: "add"}))

@@ -4,32 +4,6 @@
  "source": "07-git-restore-stash 덱의 터미널 화면(챕터 도구로 실제 실행한 출력)",
  "cells": [
   {
-   "id": "cover-1",
-   "page": 1,
-   "title": "변경 취소와 임시 저장 (restore, stash)",
-   "part": "들어가기",
-   "steps": [
-    {
-     "cmd": "git restore login.md",
-     "out": [
-      "  고친 걸 버려요"
-     ]
-    },
-    {
-     "cmd": "git stash",
-     "out": [
-      "  서랍에 넣어요"
-     ]
-    },
-    {
-     "cmd": "git stash pop",
-     "out": [
-      "  서랍에서 꺼내요"
-     ]
-    }
-   ]
-  },
-  {
    "id": "r1-1",
    "page": 5,
    "title": "실수로 login.md를 덮어썼어요",
