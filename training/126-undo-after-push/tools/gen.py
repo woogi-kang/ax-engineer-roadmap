@@ -690,7 +690,7 @@ check_real(gl[:5], "merge-pull")
 check_real(gl[5:], "merge-err")
 o.append(term(gl, L, GY, GW, size=GS_, tid="t-merr"))
 o.append(pen_box(1, L + 16, ty(GY, 6, GS_), GW - 32, lh(GS_) * 2, RED, 4))
-for k, (sub, t, c, yy) in enumerate([("is a merge", "합치기 커밋이에요", PUR, 640), ("no -m option was given", "어느 쪽을 기준으로 할지<br>알려 주지 않았어요", RED, 640)]):
+for k, (sub, t, c, yy) in enumerate([("is a merge", "merge 커밋이에요", PUR, 640), ("no -m option was given", "어느 쪽을 기준으로 할지<br>알려 주지 않았어요", RED, 640)]):
     x0, w0 = span_of(L, GS_, gl[6], sub)
     o.append(underline(2 + k, int(x0), int(x0 + w0), ty(GY, 6, GS_) + lh(GS_) - 3, c))
     lx = (760, 1130)[k]
@@ -699,7 +699,7 @@ for k, (sub, t, c, yy) in enumerate([("is a merge", "합치기 커밋이에요",
     o.append(lab(lx, yy, sub, c, 28, mono=True, order=2 + k))
     o.append(lab(lx, yy + 46, t, INK, 28, order=2 + k, w=600))
 o.append(caption("PR을 Create a merge commit으로 합친 커밋은 부모가 둘이라 이 메시지가 나와요.", 860, order=4, size=30))
-W("merge-err", o, "PR을 합친 merge 커밋을 그냥 revert하면 멈춰요. lee가 feature/menu 이름표에서 메뉴판을 만들고 PR #3을 올렸고, kim이 8강에서 본 Create a merge commit으로 합쳤어요. 그런데 메뉴판을 다음 주에 공개하기로 해서 되돌리려고 해요. git은 is a merge but no -m option was given이라며 멈춰요. 합치기 커밋에는 부모가 둘이라 어느 쪽을 기준으로 되돌릴지 알려 줘야 해요. 다음 장에서 부모 둘을 봐요. fatal: revert failed라도 아무것도 바뀌지 않았으니 걱정하지 않아도 돼요. PR #3 merge는 스크립트에서 git merge --no-ff로 GitHub과 같은 merge 커밋을 만들었어요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.", ("merge", "merge 커밋과 PR"))
+W("merge-err", o, "PR을 합친 merge 커밋을 그냥 revert하면 멈춰요. lee가 feature/menu 이름표에서 메뉴판을 만들고 PR #3을 올렸고, kim이 8강에서 본 Create a merge commit으로 합쳤어요. 그런데 메뉴판을 다음 주에 공개하기로 해서 되돌리려고 해요. git은 is a merge but no -m option was given이라며 멈춰요. merge 커밋에는 부모가 둘이라 어느 쪽을 기준으로 되돌릴지 알려 줘야 해요. 다음 장에서 부모 둘을 봐요. fatal: revert failed라도 아무것도 바뀌지 않았으니 걱정하지 않아도 돼요. PR #3 merge는 스크립트에서 git merge --no-ff로 GitHub과 같은 merge 커밋을 만들었어요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.", ("merge", "merge 커밋과 PR"))
 
 # parents
 o = [sec("parents")] + head(P3, "merge 커밋에는 부모가 둘이에요", PUR)
@@ -934,17 +934,17 @@ o.append(term(zl, L, ZY, ZW, size=ZS, tid="t-secret", title="kim · ~/practice/c
 lsl = [i for i, l in enumerate(zl) if l[0] == "o" and l[1].startswith(".  ..")][0]
 x0, w0 = span_of(L, ZS, zl[lsl], zl[lsl][1])
 o.append(underline(1, int(x0), int(x0 + w0), ty(ZY, lsl, ZS) + lh(ZS) - 4, GR))
-o.append(lab(1320, ty(ZY, lsl, ZS) - 12, "파일은 없어졌어요", GR, 28, order=1))
+o.append(lab(1320, ty(ZY, lsl, ZS) - 12, "내 폴더의 .env도<br>같이 없어졌어요", RED, 28, order=1))
 kl_ = len(zl) - 1
 o.append(spot(2, L + 16, ty(ZY, kl_, ZS), int(tw(zl[kl_][1], ZS)) + 40, lh(ZS), pad=10, r=10))
-o.append(lab(1320, ty(ZY, kl_, ZS) - 100, "그런데 기록에는<br>키가 그대로 있어요", RED, 30, order=2, w=504))
+o.append(lab(1320, ty(ZY, kl_, ZS) - 34, "그런데 기록에는<br>키가 그대로 있어요", RED, 30, order=2, w=504))
 o.append(spot_off(3))
 ZB = ZY + theight(len(zl), ZS) + 36
 o.append(lab(L, ZB + 4, "할 일", SUB, 26, order=3))
 o.append(lab(L + 110, ZB, "1. 키를 새로 발급받아 옛 키를 못 쓰게 해요", INK, 30, order=3))
-o.append(lab(L + 110, ZB + 50, "2. revert로 파일을 빼요", INK, 30, order=3))
+o.append(lab(L + 110, ZB + 50, "2. git rm --cached .env와 .gitignore로 빼요. 내 파일은 남아요", INK, 30, order=3))
 o.append(lab(L + 110, ZB + 104, "자세한 순서는 16강 'API 키와 환경 변수 관리'를 봐요", SUB, 24, order=3))
-W("secret", o, "비밀 값을 push했다면 revert만으로는 부족해요. 키를 새로 발급받는 게 먼저예요. revert하면 파일은 사라지지만, git show 8dd0ac1을 치면 키가 그대로 보여요. GitHub에서도 그 커밋을 열면 누구나 볼 수 있어요. 그래서 키를 발급한 서비스에서 옛 키를 폐기하고 새 키를 받아요. 그다음 revert로 파일을 빼고 .gitignore에 .env를 넣어요. 기록에서까지 지우는 방법은 이 과정에서 다루지 않아요. 자세한 순서는 16강(API 키와 환경 변수 관리)을 봐요. 화면의 키는 데모용 가짜 값이에요. git show는 커밋 줄, 메시지, 키가 든 줄만 남기고 나머지는 …로 줄였어요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.")
+W("secret", o, "비밀 값을 push했다면 revert만으로는 부족해요. 키를 새로 발급받는 게 먼저예요. revert하면 파일은 사라지지만, git show 8dd0ac1을 치면 키가 그대로 보여요. GitHub에서도 그 커밋을 열면 누구나 볼 수 있어요. 그래서 키를 발급한 서비스에서 옛 키를 폐기하고 새 키를 받아요. revert로 뺄 때는 하나 더 있어요. .env를 넣은 커밋을 되돌리는 거라 내 폴더의 .env도 같이 지워져요. 화면의 ls -a에도 없어요. 내 파일은 남기고 레포에서만 빼려면 16강처럼 git rm --cached .env를 치고 .gitignore에 .env를 적어 커밋해요. 이미 revert했다면 .gitignore에 .env부터 적고, .env를 새로 만들어 새 키를 넣어요. 기록에서까지 지우는 방법은 이 과정에서 다루지 않아요. 자세한 순서는 16강(API 키와 환경 변수 관리)을 봐요. 화면의 키는 데모용 가짜 값이에요. git show는 커밋 줄, 메시지, 키가 든 줄만 남기고 나머지는 …로 줄였어요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.")
 
 # pushed or not
 o = [sec("pushed")] + head(P5, "실제 상황 3 · push했는지 헷갈릴 때", OR)
@@ -989,6 +989,7 @@ W("summary", o, "push 전이면 고쳐 쓰고, push 뒤면 되돌리는 커밋�
 o = [sec("trouble")] + head("정리", "되돌리다 막히면 이 표를 봐요", RED)
 tr = [("is a merge but no -m option was given", "merge 커밋이에요", "git revert -m 1 --no-edit 해시"),
       ("CONFLICT (content): Merge conflict in", "뒤 커밋이 같은 줄을 고쳤어요", "고치고 add, git revert --continue"),
+      ("Your local changes to the following files", "되돌릴 파일을 고치던 중이에요", "커밋하거나 git stash 뒤 다시 revert"),
       ("! [rejected] ... (non-fast-forward)", "push한 커밋을 reset했어요", "git pull origin main 뒤 revert"),
       ("Already up to date.", "되돌린 PR을 다시 merge했어요", "git revert --no-edit 되돌린커밋"),
       ("편집기가 열리고 멈춰요", "메시지를 고치는 화면이에요", "Esc, :wq, Enter")]
@@ -996,14 +997,14 @@ o.append(lab(L, 216, "보이는 것", GRAY, 24))
 o.append(lab(L + 700, 216, "까닭", GRAY, 24))
 o.append(lab(L + 1160, 216, "칠 것", GRAY, 24))
 for i, (q, a_, c_) in enumerate(tr):
-    y = 266 + i * 120
+    y = 262 + i * 108
     o.append(hair(L, y, 1728))
     isen = q.isascii()
-    o.append(lab(L, y + 34, e(q), RED if isen else INK, 26 if isen else 28, mono=isen, order=1, at=DELAY(i * 120)))
+    o.append(lab(L, y + 34, e(q), RED if isen else INK, 25 if isen else 28, mono=isen, order=1, at=DELAY(i * 120)))
     o.append(lab(L + 700, y + 34, e(a_), SUB, 28, order=1, at=DELAY(i * 120)))
     o.append(lab(L + 1160, y + 34, e(c_), INK, 26, mono=True, order=1, at=DELAY(i * 120)))
-o.append(hair(L, 266 + len(tr) * 120, 1728))
-W("trouble", o, "막혔을 때 메시지로 줄을 찾아요. 1번은 13쪽, 2번은 11쪽과 12쪽이에요. 충돌을 풀다 그만두려면 git revert --abort예요. 3번은 17쪽이에요. 이미 reset을 쳤다면 pull로 다시 받은 뒤 revert하면 돼요. 4번은 20쪽이에요. 5번은 6쪽이고, VS Code가 편집기면 탭을 닫아요. 표의 영어 메시지는 실제 출력의 앞부분이에요.")
+o.append(hair(L, 262 + len(tr) * 108, 1728))
+W("trouble", o, "막혔을 때 메시지로 줄을 찾아요. 1번은 13쪽, 2번은 11쪽과 12쪽이에요. 충돌을 풀다 그만두려면 git revert --abort예요. 3번은 되돌릴 파일을 고치다가 커밋하지 않고 revert를 쳤을 때 나와요. 뒤에 would be overwritten by merge와 revert failed가 이어져요. 아무것도 바뀌지 않았으니, 고치던 것을 커밋하거나 7강의 git stash로 치우고 다시 쳐요. 4번은 17쪽이에요. 이미 reset을 쳤다면 pull로 다시 받은 뒤 revert하면 돼요. 5번은 20쪽이에요. 6번은 6쪽이고, VS Code가 편집기면 탭을 닫아요. 표의 영어 메시지는 실제 출력의 앞부분이에요.")
 
 # ---------- toc ----------
 page = {sid: i + 1 for i, sid in enumerate(ORDER)}
@@ -1011,7 +1012,7 @@ tr_path = os.path.join(OUT, "trouble.html")
 with open(tr_path) as f:
     s = f.read()
 s = (s.replace("13쪽", f"{page['merge-err']}쪽").replace("11쪽과 12쪽", f"{page['conflict']}쪽과 {page['resolve']}쪽")
-     .replace("3번은 17쪽", f"3번은 {page['reset-push']}쪽").replace("4번은 20쪽", f"4번은 {page['rerevert']}쪽").replace("5번은 6쪽", f"5번은 {page['edit']}쪽"))
+     .replace("4번은 17쪽", f"4번은 {page['reset-push']}쪽").replace("5번은 20쪽", f"5번은 {page['rerevert']}쪽").replace("6번은 6쪽", f"6번은 {page['edit']}쪽"))
 with open(tr_path, "w") as f:
     f.write(s)
 for sid, a, b in (("resolve", "6쪽처럼", f"{page['edit']}쪽처럼"), ("button-after", "15쪽에서", f"{page['m1']}쪽에서")):
